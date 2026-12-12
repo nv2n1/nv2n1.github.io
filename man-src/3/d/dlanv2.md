@@ -18,8 +18,7 @@ description: "dlanv2.f –"
 <p> <code>DLANV2</code> computes the Schur factorization of a real 2-by-2 nonsymmetric matrix in standard form. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  DLANV2 computes the Schur factorization of a real 2-by-2 nonsymmetric
  matrix in standard form:
@@ -30,11 +29,10 @@ description: "dlanv2.f –"
  2) AA = DD and BB*CC &lt; 0, so that AA + or - sqrt(BB*CC) are complex
  conjugate eigenvalues.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>A</i> </dd>
+<dd> <i>A</i> </dd>
 <pre>
           A is DOUBLE PRECISION
 </pre>
@@ -80,29 +78,26 @@ description: "dlanv2.f –"
           SN is DOUBLE PRECISION
           Parameters of the rotation matrix.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   Modified by V. Sima, Research Institute for Informatics, Bucharest,
   Romania, to reduce the risk of cancellation errors,
   when computing real eigenvalues, and to ensure, if possible, that
   abs(RT1R) &gt;= abs(RT2R).
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 128 of file dlanv2.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

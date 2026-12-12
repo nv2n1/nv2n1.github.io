@@ -4,6 +4,7 @@ name: "pdltips"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pdltips/"
+description: "PDL::Tips - Small tidbits of useful arcana. Programming tidbits and such."
 ---
 
 PDL::Tips - Small tidbits of useful arcana. Programming tidbits and such. 

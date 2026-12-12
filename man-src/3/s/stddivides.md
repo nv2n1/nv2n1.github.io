@@ -4,6 +4,7 @@ name: "stddivides"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddivides/"
+description: "std::divides<void> - std::divides<void>"
 ---
 
 std::divides&lt;void&gt; - std::divides&lt;void&gt;
@@ -23,7 +24,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the quotient of two arguments 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the quotient of two arguments 
 operator() <i>(public member function)</i> 
 
  

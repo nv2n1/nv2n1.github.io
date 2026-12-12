@@ -15,8 +15,7 @@ description: "webpmux – command line tool to create WebP Mux/container file."
  <code>webpmux -strip</code> <i>STRIP_OPTIONS</i> <i>INPUT</i> <code>-o</code> <i>OUTPUT</i><br/>
  <code>webpmux -frame</code> <i>FRAME_OPTIONS</i> <code>[ -frame &#8230; ] [ -loop</code> <i>LOOP_COUNT</i> <code>]</code> </p>
 <dl>
-<dt>
-</dt><dd> <code>[ -bgcolor</code> <i>BACKGROUND_COLOR</i> <code>] -o</code> <i>OUTPUT</i></dd></dl>
+<dd> <code>[ -bgcolor</code> <i>BACKGROUND_COLOR</i> <code>] -o</code> <i>OUTPUT</i></dd></dl>
 <p> <code>webpmux -info</code> <i>INPUT</i><br/>
  <code>webpmux [-h|-help]</code><br/>
  <code>webpmux -version</code></p>
@@ -70,18 +69,15 @@ description: "webpmux – command line tool to create WebP Mux/container file."
 <h3>INPUT</h3>
 <dl>
 <dt>Input file in WebP format.</dt>
-<dd>
-</dd></dl>
+</dl>
 <h3>OUTPUT (-o)</h3>
 <dl>
 <dt>Output file in WebP format.</dt>
-<dd>
-</dd></dl>
+</dl>
 <h3>Note:</h3>
 <dl>
 <dt>The nature of EXIF, XMP and ICC data is not checked and is assumed to be valid.</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>BUGS</h2>
 <p> Please report all bugs to our issue tracker: <a rel="nofollow" href="http://code.google.com/p/webp/issues">http://code.google.com/p/webp/issues</a><br/>
  Patches welcome! See this page to get started: <a rel="nofollow" href="http://www.webmproject.org/code/contribute/submitting-patches/">http://www.webmproject.org/code/contribute/submitting-patches/</a> </p>
@@ -97,8 +93,7 @@ description: "webpmux – command line tool to create WebP Mux/container file."
  webpmux -strip exif exif_container.webp -o without_exif.webp<br/>
  webpmux -frame anim_1.webp +100 -frame anim_2.webp +100+50+50 -loop 10 </p>
 <dl>
-<dt>
-</dt><dd> -bgcolor 255,255,255,255 -o anim_container.webp</dd></dl>
+<dd> -bgcolor 255,255,255,255 -o anim_container.webp</dd></dl>
 <p> webpmux -get frame 2 anim_container.webp -o frame_2.webp </p>
 <h2>AUTHORS</h2>
 <p> <code>webpmux</code> is written by the WebP team.<br/>

@@ -4,6 +4,7 @@ name: "stdexperimentalerase_ifstdunordered_set"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalerase_ifstdunordered_set/"
+description: "std::experimental::erase_if(std::unordered_set) - std::experimental::erase_if(std::unordered_set)"
 ---
 
 std::experimental::erase_if(std::unordered_set) - std::experimental::erase_if(std::unordered_set)
@@ -39,6 +40,6 @@ Linear.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;removes elements satisfying specific criteria 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;removes elements satisfying specific criteria 
 remove <i>(function template)</i> 
 remove_if 

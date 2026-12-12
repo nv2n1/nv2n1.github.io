@@ -4,6 +4,7 @@ name: "stdexperimentalrangesreadable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesreadable/"
+description: "std::experimental::ranges::Readable - std::experimental::ranges::Readable"
 ---
 
 std::experimental::ranges::Readable - std::experimental::ranges::Readable

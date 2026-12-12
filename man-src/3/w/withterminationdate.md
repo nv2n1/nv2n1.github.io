@@ -4,6 +4,7 @@ name: "withterminationdate"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-withterminationdate/"
+description: "QuantLib::MakeVanillaSwap - helper class"
 ---
 
 QuantLib::MakeVanillaSwap - helper class 

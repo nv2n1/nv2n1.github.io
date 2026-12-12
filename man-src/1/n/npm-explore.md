@@ -11,8 +11,7 @@ description: "npm-explore – Browse an installed package"
 <p> <code>npm-explore</code> &#8211; Browse an installed package </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm explore &lt;pkg&gt; [ -- &lt;command&gt;]
 </pre>
@@ -22,8 +21,7 @@ npm explore &lt;pkg&gt; [ -- &lt;command&gt;]
 <p> If a command is specified, then it is run in the subshell, which then immediately terminates. </p>
 <p> This is particularly handy in the case of git submodules in the <code>node_modules</code> folder: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm explore some-dependency -- git pull origin master
 </pre>

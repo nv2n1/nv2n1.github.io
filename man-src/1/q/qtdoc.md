@@ -19,13 +19,11 @@ description: "qtdoc – Open a Qt(TM) help page in Konqueror"
 <h2>ENVIRONMENT</h2>
 <p> <code>QTDIR</code></p>
 <dl>
-<dt>
-</dt><dd> The directory beneath which Qt(TM) is installed. The main Qt(TM) help page is expected to be in $<code>QTDIR</code>/doc/html/.</dd></dl>
+<dd> The directory beneath which Qt(TM) is installed. The main Qt(TM) help page is expected to be in $<code>QTDIR</code>/doc/html/.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To display the help on the class QString: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>qtdoc</code><code>QString</code>
 </pre>
@@ -37,5 +35,4 @@ description: "qtdoc – Open a Qt(TM) help page in Konqueror"
 <h2>AUTHOR</h2>
 <p> <code>Ben Burton</code> &lt;bab [at] debian.org&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>

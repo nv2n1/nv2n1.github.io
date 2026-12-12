@@ -4,6 +4,7 @@ name: "stdios_baseevent"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdios_baseevent/"
+description: "std::ios_base::event - std::ios_base::event"
 ---
 
 std::ios_base::event - std::ios_base::event

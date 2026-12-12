@@ -12,23 +12,15 @@ description: "memcached_mget_execute – Retrieving data from the server"
 <h2>SYNOPSIS</h2>
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
-<dt><code>memcached_result_st * memcached_fetch_result(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, memcached_result_st<i>&nbsp;<wbr>*result</i>, memcached_return_t<i>&nbsp;<wbr>*error</i>)</dt>
-<dd>
-</dd><dt><code>char * memcached_get(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, size_t<i>&nbsp;<wbr>*value_length</i>, uint32_t<i>&nbsp;<wbr>*flags</i>, memcached_return_t<i>&nbsp;<wbr>*error</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_mget(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char * const<i>&nbsp;<wbr>*keys</i>, const size_t<i>&nbsp;<wbr>*key_length</i>, size_t<i>&nbsp;<wbr>number_of_keys</i>)</dt>
-<dd>
-</dd><dt><code>char * memcached_get_by_key(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*group_key</i>, size_t<i>&nbsp;<wbr>group_key_length</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, size_t<i>&nbsp;<wbr>*value_length</i>, uint32_t<i>&nbsp;<wbr>*flags</i>, memcached_return_t<i>&nbsp;<wbr>*error</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_mget_by_key(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*group_key</i>, size_t<i>&nbsp;<wbr>group_key_length</i>, const char * const<i>&nbsp;<wbr>*keys</i>, const size_t<i>&nbsp;<wbr>*key_length</i>, size_t<i>&nbsp;<wbr>number_of_keys</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_fetch_execute(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, <i>memcached_execute_fn</i><i>&nbsp;<wbr>*callback</i>, void<i>&nbsp;<wbr>*context</i>, uint32_t<i>&nbsp;<wbr>number_of_callbacks</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_mget_execute(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char * const<i>&nbsp;<wbr>*keys</i>, const size_t<i>&nbsp;<wbr>*key_length</i>, size_t<i>&nbsp;<wbr>number_of_keys</i>, <i>memcached_execute_fn</i><i>&nbsp;<wbr>*callback</i>, void<i>&nbsp;<wbr>*context</i>, uint32_t<i>&nbsp;<wbr>number_of_callbacks</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_mget_execute_by_key(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*group_key</i>, size_t<i>&nbsp;<wbr>group_key_length</i>, const char * const<i>&nbsp;<wbr>*keys</i>, const size_t<i>&nbsp;<wbr>*key_length</i>, size_t<i>&nbsp;<wbr>number_of_keys</i>, <i>memcached_execute_fn</i><i>&nbsp;<wbr>*callback</i>, void<i>&nbsp;<wbr>*context</i>, uint32_t<i>&nbsp;<wbr>number_of_callbacks</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t (*memcached_execute_fn)(const memcached_st</code><i>&nbsp;<wbr>*ptr</i>, memcached_result_st<i>&nbsp;<wbr>*result</i>, void<i>&nbsp;<wbr>*context</i>)</dt>
+<dt><code>memcached_result_st * memcached_fetch_result(memcached_st</code><i>&nbsp;*ptr</i>, memcached_result_st<i>&nbsp;*result</i>, memcached_return_t<i>&nbsp;*error</i>)</dt>
+<dt><code>char * memcached_get(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, size_t<i>&nbsp;*value_length</i>, uint32_t<i>&nbsp;*flags</i>, memcached_return_t<i>&nbsp;*error</i>)</dt>
+<dt><code>memcached_return_t memcached_mget(memcached_st</code><i>&nbsp;*ptr</i>, const char * const<i>&nbsp;*keys</i>, const size_t<i>&nbsp;*key_length</i>, size_t<i>&nbsp;number_of_keys</i>)</dt>
+<dt><code>char * memcached_get_by_key(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*group_key</i>, size_t<i>&nbsp;group_key_length</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, size_t<i>&nbsp;*value_length</i>, uint32_t<i>&nbsp;*flags</i>, memcached_return_t<i>&nbsp;*error</i>)</dt>
+<dt><code>memcached_return_t memcached_mget_by_key(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*group_key</i>, size_t<i>&nbsp;group_key_length</i>, const char * const<i>&nbsp;*keys</i>, const size_t<i>&nbsp;*key_length</i>, size_t<i>&nbsp;number_of_keys</i>)</dt>
+<dt><code>memcached_return_t memcached_fetch_execute(memcached_st</code><i>&nbsp;*ptr</i>, <i>memcached_execute_fn</i><i>&nbsp;*callback</i>, void<i>&nbsp;*context</i>, uint32_t<i>&nbsp;number_of_callbacks</i>)</dt>
+<dt><code>memcached_return_t memcached_mget_execute(memcached_st</code><i>&nbsp;*ptr</i>, const char * const<i>&nbsp;*keys</i>, const size_t<i>&nbsp;*key_length</i>, size_t<i>&nbsp;number_of_keys</i>, <i>memcached_execute_fn</i><i>&nbsp;*callback</i>, void<i>&nbsp;*context</i>, uint32_t<i>&nbsp;number_of_callbacks</i>)</dt>
+<dt><code>memcached_return_t memcached_mget_execute_by_key(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*group_key</i>, size_t<i>&nbsp;group_key_length</i>, const char * const<i>&nbsp;*keys</i>, const size_t<i>&nbsp;*key_length</i>, size_t<i>&nbsp;number_of_keys</i>, <i>memcached_execute_fn</i><i>&nbsp;*callback</i>, void<i>&nbsp;*context</i>, uint32_t<i>&nbsp;number_of_callbacks</i>)</dt>
+<dt><code>memcached_return_t (*memcached_execute_fn)(const memcached_st</code><i>&nbsp;*ptr</i>, memcached_result_st<i>&nbsp;*result</i>, void<i>&nbsp;*context</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

@@ -5,12 +5,12 @@ name: "nettee"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nettee/"
+description: "nettee – a network \"tee\" program"
 ---
 
 <dl>
 <dt>nettee &#8211; a network &quot;tee&quot; program</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>SYNOPSIS</h2>
 <p> <code>nettee</code> <i>[options]</i> </p>
 <h2>DESCRIPTION</h2>
@@ -35,9 +35,9 @@ url: "/docs/linux/man/1-nettee/"
 <dt><code>-i</code></dt>
 <dd> Print version, license, and copyright information. </dd>
 <dt><code>-in</code><i> &lt;SRC&gt;</i></dt>
-<dd> Reads data from <i>&lt;SRC&gt;</i> which may have one of three values: <code>nettee</code> reads from the upstream node; <code>&#8211;</code> reads from stdin; <code>socket</code> read the output of a command from a socket; <code>filename</code> reads from a file. If no <code>-in</code> option is present the programs reads data from the upstream node. </dd>
+<dd> Reads data from <i>&lt;SRC&gt;</i> which may have one of three values: <code>nettee</code> reads from the upstream node; <code>--</code> reads from stdin; <code>socket</code> read the output of a command from a socket; <code>filename</code> reads from a file. If no <code>-in</code> option is present the programs reads data from the upstream node. </dd>
 <dt><code>-out</code><i> &lt;DST&gt;</i></dt>
-<dd> Writes data locally to <i>&lt;DST&gt;</i> which may have one of three values: <code>none</code> writes nothing locally; <code>&#8211;</code> writes to stdout; <code>socket</code> write the datastream to a command through a socket; <code>filename</code> writes to a file. If no <code>-out</code> option is present the program writes data to stdout. </dd>
+<dd> Writes data locally to <i>&lt;DST&gt;</i> which may have one of three values: <code>none</code> writes nothing locally; <code>--</code> writes to stdout; <code>socket</code> write the datastream to a command through a socket; <code>filename</code> writes to a file. If no <code>-out</code> option is present the program writes data to stdout. </dd>
 <dt><code>-next</code><i> &lt;HOSTLISTS&gt;</i></dt>
 <dd> Writes data to downstream destination[s] <code>hostlist1(,hostlist2(,hostlist3(&#8230;)))</code> where the hostlist entries are separated by commas or spaces. A hostlist consists of either a single hostname, or a comma separated list of hostnames enclosed in square brackets. Example: <code>node1,[node2,node3],[node4,node5,node6],node7.</code> The bracketed form allows for automatic failover if unreachable nodes are encountered and if <code>-connf</code> is specified. The first hostname in the list is tried, then the next, and so on. There may be 1-8 hostlists. The number of hostlists controls the topology of the distribution chain. Use a linear distribution chain (a single hostlist) when all nodes share a single network switch. Use a forked distribution chain (multiple hostlist) when nodes are connected to two or more network switches. The End of Chain condition (no downstream write) is indicated by a <i>&lt;HOSTS&gt;</i> value of <code>.</code> , , or <code>_EOC_.</code> An End of Chain condition is also indicated by the absence of an <code>-next</code> option. If End of Chain is indicated there may not be any other hostslists specified. </dd>
 <dt><code>-cmd</code><i> &lt;COMMAND&gt;</i></dt>
@@ -47,7 +47,7 @@ url: "/docs/linux/man/1-nettee/"
 <dt><code>-name</code><i> &lt;STRING&gt;</i></dt>
 <dd> Specify the node name used in messages (&lt;=127 characters). If not supplied the values of the environmental variables <code>MYHOSTNAME</code> and <code>HOSTNAME</code> are first checked, and if those are not defined, the result of a <code>gethostname()</code> call is used. </dd>
 <dt><code>-log</code><i> &lt;LDST&gt;</i></dt>
-<dd> Errors and messages are written to <i>&lt;LDST&gt;</i> which may have one of two values: <code>&#8211;</code> writes to stderr or <code>filename</code> writes to a file. If no <code>-log</code> option is present the program writes messages to stderr. </dd>
+<dd> Errors and messages are written to <i>&lt;LDST&gt;</i> which may have one of two values: <code>--</code> writes to stderr or <code>filename</code> writes to a file. If no <code>-log</code> option is present the program writes messages to stderr. </dd>
 <dt><code>-p,-port</code><i> &lt;PORT&gt;</i></dt>
 <dd> First of two consecutive ports use for communication. If no <code>-port</code> option is present the program uses the default value of 9997. </dd>
 <dt><code>-v</code><i> &lt;VERBOSE&gt;</i></dt>
@@ -60,7 +60,7 @@ url: "/docs/linux/man/1-nettee/"
 <dd> Wait for the next node to boot or attach to the network. If not specified and the next node is not reachable <code>nettee</code> will exit with an error no matter what the <code>-t</code><i> &lt;WAIT&gt;</i> and <code>-iconnf</code><i> &lt;WAIT&gt;</i> timeout values are. </dd>
 <dt><code>-colwf</code></dt>
 <dd> Continue on Local Write Failure. Normally the failure of a write of the data stream to the local output will be fatal and the entire distribution chain will collapse immediately. (Typically this happens when data is written to disk and a partition fills or there is an ownership problem. A complete disk failure may initially present this way but often goes on to crash the node, resulting also in a network write failure.) When <code>-colwf</code> is set and a local write failure occurs on a node that node will continue to relay data down the chain. The node that failed will not have correctly processed the data stream locally but all other nodes will be unaffected by this failure. The top node will emit an error message when this occurs so that a subsequent analysis with other tools may locate the node(s) which failed. This option may only be employed on a node that reads data from an upstream node.<br/>
-&nbsp;<wbr></dd>
+&nbsp;</dd>
 <dt><code>-conwf</code></dt>
 <dd> Continue on Network Write Failure. Normally the failure of a write of the data stream to the next node will be fatal and the entire distribution chain will collapse immediately. (Typically this happens when a node crashes while nettee is running.) When <code>-conwf</code> is set and a network write failure occurs on a node (indicating that the next node has failed) the node will continue to process the data stream locally but will make no further attempts to transfer data to the next node in the chain. This allows the data transfer to complete on a chain down to the node above a failed node. The top node will emit an error message when this occurs so that a subsequent analysis with other tools may locate the node(s) which failed. This option may only be employed on a node that reads data from an upstream node </dd>
 <dt><code>-connf</code><i> &lt;WAIT&gt;</i></dt>

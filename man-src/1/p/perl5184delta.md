@@ -24,8 +24,7 @@ description: "perl5184delta – what is new for perl v5.18.4"
 <h3>Platform-Specific Notes</h3>
 <dl>
 <dt>Win32</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&bull;</dt>
 <dd> Introduced by perl #113536 &lt;<a rel="nofollow" href="https://rt.perl.org/Public/Bug/Display.html?id=113536">https://rt.perl.org/Public/Bug/Display.html?id=113536</a>&gt;, a memory leak on every call to <tt>&quot;system&quot;</tt> and backticks (<tt>&quot; `` &quot;</tt>), on most Win32 Perls starting from 5.18.0 has been fixed. The memory leak only occurred if you enabled pseudo-fork in your build of Win32 Perl, and were running that build on Server 2003 R2 or newer OS. The leak does not appear on WinXP SP3. [perl #121676 &lt;<a rel="nofollow" href="https://rt.perl.org/Public/Bug/Display.html?id=121676">https://rt.perl.org/Public/Bug/Display.html?id=121676</a>&gt;]</dd></dl>

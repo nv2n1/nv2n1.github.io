@@ -167,7 +167,7 @@ std::vector&lt; int &gt; non_q_atoms_</code></pre>
  }
  )
  )</pre>
-<p>&nbsp;<wbr>The default units are Bohr which can be overridden with unit=angstrom. The atom_labels array can be omitted. The atoms and geometry arrays are required. </p>
+<p>&nbsp;The default units are Bohr which can be overridden with unit=angstrom. The atom_labels array can be omitted. The atoms and geometry arrays are required. </p>
 <p> As a special case, an atom can be given with the symbol Q or the name charge. Such centers are treated as <code>point</code> charges and not given basis functions. The values of the charges must be specified with a charge vector in the <code>Molecule</code> input. Since the charge vector assign charges to all centers, including atoms, it is easiest to place all <code>point</code> charge centers first in the geometry, and then give a charge vector with a number of elements equal to the number of <code>point</code> charges. The following example shows a water molecule interacting with a <code>point</code> charge having value 0.1: </p>
 <pre>molecule&lt;Molecule&gt;: (
  unit=angstrom
@@ -191,7 +191,7 @@ std::vector&lt; int &gt; non_q_atoms_</code></pre>
  }
  )
  )</pre>
-<p>&nbsp;<wbr>Only the symmetry unique atoms need to be specified. Nonunique atoms can be given too, however, numerical errors in the geometry specification can result in the generation of extra atoms so be careful.&nbsp;<wbr></p>
+<p>&nbsp;Only the symmetry unique atoms need to be specified. Nonunique atoms can be given too, however, numerical errors in the geometry specification can result in the generation of extra atoms so be careful.&nbsp;</p>
 <h2>Constructor &amp; Destructor Documentation</h2>
 <h3>sc::Molecule::Molecule (const <code>Ref</code>&lt; <code>KeyVal</code> &gt; &amp; input)</h3>
 <p>The <code>Molecule</code> <code>KeyVal</code> constructor is used to generate a <code>Molecule</code> object from the input. Several examples are given in the <code>Molecule</code> class overview. The full list of keywords that are accepted is below. </p>

@@ -4,6 +4,7 @@ name: "ncl_kurv2"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_kurv2/"
+description: "KURV2 - does interpolation for parametric curves"
 ---
 
 KURV2 - does interpolation for parametric curves

@@ -18,19 +18,17 @@ description: "chbgv.f –"
 <p> <code>CHBGST</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CHBGV computes all the eigenvalues, and optionally, the eigenvectors
  of a complex generalized Hermitian-definite banded eigenproblem, of
  the form A*x=(lambda)*B*x. Here A and B are assumed to be Hermitian
  and banded, and B is also positive definite.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOBZ</i> </dd>
+<dd> <i>JOBZ</i> </dd>
 <pre>
           JOBZ is CHARACTER*1
           = 'N':  Compute eigenvalues only;
@@ -126,18 +124,16 @@ INFO is INTEGER = 0 : successful exit &lt; 0 : if INFO = -i, the i - th argument
                     The factorization of B could not be completed and
                     no eigenvalues or eigenvectors were computed.
 </code></pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 183 of file chbgv.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

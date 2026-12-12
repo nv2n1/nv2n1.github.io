@@ -10,7 +10,7 @@ description: "tcxmlcheck – Check information in smil input file"
 
 <p> tcxmlcheck &#8211; Check information in smil input file</p>
 <h2>SYNOPSIS</h2>
-<p> <code>tcxmlcheck</code> [ <code>options</code> ] [ <code>&#8211;</code> ]</p>
+<p> <code>tcxmlcheck</code> [ <code>options</code> ] [ <code>--</code> ]</p>
 <h2>COPYRIGHT</h2>
 <p> <code>tcxmlcheck</code> is Copyright (C) by Malanchini Marzio</p>
 <h2>DESCRIPTION</h2>

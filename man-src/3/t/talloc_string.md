@@ -72,7 +72,7 @@ description: "The talloc string functions. –"
 <p> Use this very carefully as it produces a different result than <code>talloc_asprintf_append()</code> when a zero character is in the middle of the destination string. </p>
 <pre>* char *str_a = talloc_strdup(NULL, &quot;hello world&quot;);
 * char *str_b = talloc_strdup(NULL, &quot;hello world&quot;);
-* str_a[5] = str_b[5] = '&nbsp;<wbr>'
+* str_a[5] = str_b[5] = '&nbsp;'
 *
 * char *app = talloc_asprintf_append(str_a, &quot;%s&quot;, &quot;, hello&quot;);
 * char *buf = talloc_strdup_append_buffer(str_b, &quot;%s&quot;, &quot;, hello&quot;);
@@ -130,7 +130,7 @@ description: "The talloc string functions. –"
 <p> Use this very carefully as it produces a different result than <code>talloc_strdup_append()</code> when a zero character is in the middle of the destination string. </p>
 <pre>* char *str_a = talloc_strdup(NULL, &quot;hello world&quot;);
 * char *str_b = talloc_strdup(NULL, &quot;hello world&quot;);
-* str_a[5] = str_b[5] = '&nbsp;<wbr>'
+* str_a[5] = str_b[5] = '&nbsp;'
 *
 * char *app = talloc_strdup_append(str_a, &quot;, hello&quot;);
 * char *buf = talloc_strdup_append_buffer(str_b, &quot;, hello&quot;);
@@ -187,7 +187,7 @@ description: "The talloc string functions. –"
 <p> Use this very carefully as it produces a different result than <code>talloc_strndup_append()</code> when a zero character is in the middle of the destination string. </p>
 <pre>* char *str_a = talloc_strdup(NULL, &quot;hello world&quot;);
 * char *str_b = talloc_strdup(NULL, &quot;hello world&quot;);
-* str_a[5] = str_b[5] = '&nbsp;<wbr>'
+* str_a[5] = str_b[5] = '&nbsp;'
 *
 * char *app = talloc_strndup_append(str_a, &quot;, hello&quot;, 7);
 * char *buf = talloc_strndup_append_buffer(str_b, &quot;, hello&quot;, 7);

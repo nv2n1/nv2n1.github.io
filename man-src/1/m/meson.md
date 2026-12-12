@@ -23,9 +23,9 @@ description: "meson – a high productivity build system"
 <p> <code>meson [</code> <i>options</i> <code>] [</code> <i>build directory</i> <code>] [</code> <i>source directory</i> <code>]</code> </p>
 <h3>options:</h3>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> print version number</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> print command line help </dd>
 </dl>
 <h2>The configure command</h2>
@@ -41,15 +41,15 @@ description: "meson – a high productivity build system"
 <p> If build directory is omitted, the current directory is used instead. </p>
 <h3>options:</h3>
 <dl>
-<dt><code>&#8211;targets</code></dt>
+<dt><code>--targets</code></dt>
 <dd> print all top level targets (executables, libraries, etc)</dd>
-<dt><code>&#8211;target-files</code></dt>
+<dt><code>--target-files</code></dt>
 <dd> print the source files of the given target</dd>
-<dt><code>&#8211;buildsystem-files</code></dt>
+<dt><code>--buildsystem-files</code></dt>
 <dd> print all files that make up the build system (meson.build, meson_options.txt etc)</dd>
-<dt><code>&#8211;tests</code></dt>
+<dt><code>--tests</code></dt>
 <dd> print all unit tests</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> print command line help </dd>
 </dl>
 <h2>The test command</h2>
@@ -60,33 +60,33 @@ description: "meson – a high productivity build system"
 <p> <code>git bisect run meson test -C build_dir</code> </p>
 <h3>options:</h3>
 <dl>
-<dt><code>&#8211;repeat</code></dt>
+<dt><code>--repeat</code></dt>
 <dd> run tests as many times as specified</dd>
-<dt><code>&#8211;gdb</code></dt>
+<dt><code>--gdb</code></dt>
 <dd> run tests under gdb</dd>
-<dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd> list all available tests</dd>
-<dt><code>&#8211;wrapper</code></dt>
+<dt><code>--wrapper</code></dt>
 <dd> invoke all tests via the given wrapper (e.g. valgrind)</dd>
 <dt><code>-C</code></dt>
 <dd> Change into the given directory before running tests (must be root of build directory).</dd>
-<dt><code>&#8211;suite</code></dt>
+<dt><code>--suite</code></dt>
 <dd> run tests in this suite</dd>
-<dt><code>&#8211;no-suite</code></dt>
+<dt><code>--no-suite</code></dt>
 <dd> do not run tests in this suite</dd>
-<dt><code>&#8211;no-stdsplit</code></dt>
+<dt><code>--no-stdsplit</code></dt>
 <dd> do not split stderr and stdout in test logs</dd>
-<dt><code>&#8211;benchmark</code></dt>
+<dt><code>--benchmark</code></dt>
 <dd> run benchmarks instead of tests</dd>
-<dt><code>&#8211;logbase</code></dt>
+<dt><code>--logbase</code></dt>
 <dd> base of file name to use for writing test logs</dd>
-<dt><code>&#8211;num-processes</code></dt>
+<dt><code>--num-processes</code></dt>
 <dd> how many parallel processes to use to run tests</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> do not redirect stdout and stderr</dd>
 <dt><code>-t</code></dt>
 <dd> a multiplier to use for test timeout values (usually something like 100 for Valgrind)</dd>
-<dt><code>&#8211;setup</code></dt>
+<dt><code>--setup</code></dt>
 <dd> use the specified test setup </dd>
 </dl>
 <h2>The wrap command</h2>

@@ -39,11 +39,11 @@ description: "fax – make, send, receive, view or print a fax"
 <p> The <code>-v</code> option displays verbose messages. </p>
 <p> Other features of the fax script are documented within the script: </p>
 <dl>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> a directory that lets you specify recipients by name instead of number </dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> the <code>fax new</code> command to create a simple cover page and start up a text editor </dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> the <code>fax makefont</code> command converts a Postscript font to a bit-mapped font for use in headers or text </dd>
 </dl>
 <h2>RESOLUTION</h2>

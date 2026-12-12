@@ -4,6 +4,7 @@ name: "stdregex_iterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregex_iterator/"
+description: "std::regex_iterator<BidirIt,CharT,Traits>::regex_iterator - std::regex_iterator<BidirIt,CharT,Traits>::regex_iterator"
 ---
 
 std::regex_iterator&lt;BidirIt,CharT,Traits&gt;::regex_iterator - std::regex_iterator&lt;BidirIt,CharT,Traits&gt;::regex_iterator

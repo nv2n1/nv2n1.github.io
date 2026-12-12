@@ -4,6 +4,7 @@ name: "stdfilesystemdirectory_iteratoroperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemdirectory_iteratoroperator/"
+description: "std::filesystem::directory_iterator::operator= - std::filesystem::directory_iterator::operator="
 ---
 
 std::filesystem::directory_iterator::operator= - std::filesystem::directory_iterator::operator=

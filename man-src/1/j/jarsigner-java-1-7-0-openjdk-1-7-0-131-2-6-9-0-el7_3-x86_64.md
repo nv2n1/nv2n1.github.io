@@ -170,8 +170,7 @@ description: "jarsigner – Signs and verifies Java Archive (JAR) files."
 <dd>Specifies the password that is required to access the keystore. This is only needed when signing (not verifying) a JAR file. In that case, if a <code>-storepass</code> option is not provided at the command line, then the user is prompted for the password. </dd>
 <p> If the modifier <code>env</code> or <code>file</code> is not specified, then the password has the value <i>argument</i>. Otherwise, the password is retrieved as follows:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>env</code>: Retrieve the password from the environment variable named <code>argument</code>.</dd>
 <dt>&bull;</dt>
@@ -182,8 +181,7 @@ description: "jarsigner – Signs and verifies Java Archive (JAR) files."
 <dd>Specifies the password used to protect the private key of the keystore entry addressed by the alias specified on the command line. The password is required when using <code>jarsigner</code> to sign a JAR file. If no password is provided on the command line, and the required password is different from the store password, then the user is prompted for it. </dd>
 <p> If the modifier <code>env</code> or <code>file</code> is not specified, then the password has the value <code>argument</code>. Otherwise, the password is retrieved as follows:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>env</code>: Retrieve the password from the environment variable named <code>argument</code>.</dd>
 <dt>&bull;</dt>

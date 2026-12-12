@@ -13,8 +13,7 @@ description: "ata_id_xfermask – Compute xfermask from the given IDENTIFY data"
 <h2>Arguments</h2>
 <p><i>id</i></p>
 <dl>
-<dd>
-</dd><dd>IDENTIFY data to compute xfer mask from</dd></dl>
+<dd>IDENTIFY data to compute xfer mask from</dd></dl>
 <h2>Description</h2>
 <p>Compute the xfermask for this device. This is not as trivial as it seems if we must consider early devices correctly. </p>
 <p> FIXME: pre IDE drive timing (do we care ?). </p>

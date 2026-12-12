@@ -32,8 +32,7 @@ description: "pmlogreduce – temporal reduction of Performance Co-Pilot archive
 <dt><code>-v</code><i> volsamples</i></dt>
 <dd> The <i>output</i> archive is potentially a multi-volume data set, and the <code>-v</code> option causes <code>pmlogreduce</code> to start a new volume after <i>volsamples</i> log records have been written to the <i>output</i> archive.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Independent of any <code>-v</code> option, each volume of an archive is limited to no more than 2^31 bytes, so <i>pmlogreduce</i> will automatically create a new volume for the archive before this limit is reached.</dd></dl>
 </dl>
 <dl>

@@ -4,6 +4,7 @@ name: "stdacoshstdcomplex"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdacoshstdcomplex/"
+description: "std::acosh(std::complex) - std::acosh(std::complex)"
 ---
 
 std::acosh(std::complex) - std::acosh(std::complex)
@@ -37,7 +38,7 @@ If the implementation supports IEEE floating-point arithmetic,
 * If z is (NaN,y) (for any finite y), the result is (NaN,NaN) and FE_INVALID may be raised. 
 * If z is (NaN,+∞), the result is (+∞,NaN) 
 * If z is (NaN,NaN), the result is (NaN,NaN) 
-&nbsp;<wbr>&nbsp;1. ↑ per C11_DR471, this holds for non-zero x only. If z is (0,NaN), the result should be (NaN,π/2) 
+&nbsp;&nbsp;1. ↑ per C11_DR471, this holds for non-zero x only. If z is (0,NaN), the result should be (NaN,π/2) 
 
 <h2>Notes</h2>
 
@@ -76,28 +77,28 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;acosh(0.500000,0.000000) = (0.000000,-1.047198) 
-&nbsp;<wbr>&nbsp;acosh(0.500000,-0.000000) (the other side of the cut) = (0.000000,1.047198) 
-&nbsp;<wbr>&nbsp;acosh(1.000000,1.000000) = (1.061275,0.904557) 
-&nbsp;<wbr>&nbsp;i*acos(1.000000,1.000000) = (1.061275,0.904557)
+&nbsp;&nbsp;acosh(0.500000,0.000000) = (0.000000,-1.047198) 
+&nbsp;&nbsp;acosh(0.500000,-0.000000) (the other side of the cut) = (0.000000,1.047198) 
+&nbsp;&nbsp;acosh(1.000000,1.000000) = (1.061275,0.904557) 
+&nbsp;&nbsp;i*acos(1.000000,1.000000) = (1.061275,0.904557)
 
 <h2>See also</h2>
 
 acos(std::complex) computes arc cosine of a complex number (arccos(z)) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 asinh(std::complex) computes area hyperbolic sine of a complex number 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 atanh(std::complex) computes area hyperbolic tangent of a complex number 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;computes hyperbolic cosine of a complex number (ch(z)) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;computes hyperbolic cosine of a complex number (ch(z)) 
 cosh(std::complex) <i>(function template)</i> 
 acosh 
 acoshf 
 acoshl computes the inverse hyperbolic cosine (arcosh(x)) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

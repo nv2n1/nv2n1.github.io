@@ -10,28 +10,28 @@ description: "gramps – Genealogical Research and Analysis Management Programmi
 
 <p> gramps &#8211; Genealogical Research and Analysis Management Programming System. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>gramps</code> [<code>-?|&#8211;help</code>] [<code>&#8211;usage</code>] [<code>&#8211;version</code>] [<code>-l</code>] [<code>-u|&#8211;force-unlock</code>] [<code>-O|&#8211;open=</code> <i>DATABASE</i> [<code>-f|&#8211;format=</code> <i>FORMAT</i>]] [<code>-i|&#8211;import=</code> <i>FILE</i> [<code>-f|&#8211;format=</code> <i>FORMAT</i>]] [<code>-i|&#8211;import=</code> <i>&#8230;</i>] [<code>-e|&#8211;export=</code> <i>FILE</i> [<code>-f|&#8211;format=</code> <i>FORMAT</i>]] [<code>-a|&#8211;action=</code> <i>ACTION</i>] [<code>-p|&#8211;options=</code> <i>OPTIONSTRING</i>]] [ <i>FILE</i> ] [<code>&#8211;version</code>] </p>
+<p> <code>gramps</code> [<code>-?|--help</code>] [<code>--usage</code>] [<code>--version</code>] [<code>-l</code>] [<code>-u|--force-unlock</code>] [<code>-O|--open=</code> <i>DATABASE</i> [<code>-f|--format=</code> <i>FORMAT</i>]] [<code>-i|--import=</code> <i>FILE</i> [<code>-f|--format=</code> <i>FORMAT</i>]] [<code>-i|--import=</code> <i>&#8230;</i>] [<code>-e|--export=</code> <i>FILE</i> [<code>-f|--format=</code> <i>FORMAT</i>]] [<code>-a|--action=</code> <i>ACTION</i>] [<code>-p|--options=</code> <i>OPTIONSTRING</i>]] [ <i>FILE</i> ] [<code>--version</code>] </p>
 <h2>DESCRIPTION</h2>
 <p> <i>Gramps</i> is a Free/OpenSource genealogy program. It is written in Python, using the GTK+/GNOME interface. Gramps should seem familiar to anyone who has used other genealogy programs before such as <i>Family Tree Maker (TM)</i>, <i>Personal Ancestral Files (TM)</i>, or the GNU Geneweb. It supports importing of the ever popular GEDCOM format which is used world wide by almost all other genealogy software. </p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>gramps</code><i> FILE</i></dt>
 <dd> When <i>FILE</i> is given (without any flags) as a family tree name or as a family tree database directory, then it is opened and an interactive session is started. If FILE is a file format understood by GRAMPS, an empty family tree is created whose name is based on the <i>FILE</i> name and the data is imported into it. The rest of the options is ignored. This way of launching is suitable for using gramps as a handler for genealogical data in e.g. web browsers. This invocation can accept any data format native to gramps, see below. </dd>
-<dt><code>-f,&#8211;format=</code><i> FORMAT</i></dt>
+<dt><code>-f,--format=</code><i> FORMAT</i></dt>
 <dd> Explicitly specify format of <i>FILE</i> given by preceding <code>-i</code>, or <code>-e</code> option. If the <code>-f</code> option is not given for any <i>FILE</i>, the format of that file is guessed according to its extension or MIME-type. </dd>
 <p> Formats available for output are <code>gramps-xml</code> (guessed if <i>FILE</i> ends with <code>.gramps</code>), <code>gedcom</code> (guessed if <i>FILE</i> ends with <code>.ged</code>), or any file export available through the GRAMPS plugin system. </p>
 <p> Formats available for import are <code>grdb</code>, <code>gramps-xml</code>, <code>gedcom</code>, <code>gramps-pkg</code> (guessed if <i>FILE</i> ends with <code>.gpkg</code>), and <code>geneweb</code> (guessed if <i>FILE</i> ends with <code>.gw</code>). </p>
 <p> Formats available for export are <code>gramps-xml</code>, <code>gedcom</code>, <code>gramps-pkg</code>, <code>wft</code> (guessed if <i>FILE</i> ends with <code>.wft</code>), <code>geneweb</code>, and <code>iso</code> (never guessed, always specify with <code>-f</code> option). </p>
 <dt><code>-l</code></dt>
 <dd> Print a list of known family trees. </dd>
-<dt><code>-u,&#8211;force-unlock</code></dt>
+<dt><code>-u,--force-unlock</code></dt>
 <dd> Unlock a locked database. </dd>
-<dt><code>-O,&#8211;open=</code><i> DATABASE</i></dt>
+<dt><code>-O,--open=</code><i> DATABASE</i></dt>
 <dd> Open <i>DATABASE</i> which must be an existing database directory or existing family tree name. If no action, import or export options are given on the command line then an interactive session is started using that database. </dd>
-<dt><code>-i,&#8211;import=</code><i> FILE</i></dt>
+<dt><code>-i,--import=</code><i> FILE</i></dt>
 <dd> Import data from <i>FILE</i>. If you haven&#8217;t specified a database then a temporary database is used; this is deleted when you exit gramps. </dd>
 <p> When more than one input file is given, each has to be preceded by <code>-i</code> flag. The files are imported in the specified order, i.e. <code>-i</code> <i>FILE1</i> <code>-i</code> <i>FILE2</i> and <code>-i</code> <i>FILE2</i> <code>-i</code> <i>FILE1</i> might produce different gramps IDs in the resulting database. </p>
-<dt><code>-a,&#8211;action=</code><i> ACTION</i></dt>
+<dt><code>-a,--action=</code><i> ACTION</i></dt>
 <dd> Perform <i>ACTION</i> on the imported data. This is done after all imports are successfully completed. Currently available actions are <code>summary</code> (same as Reports-&gt;View-&gt;Summary), <code>check</code> (same as Tools-&gt;Database Processing-&gt;Check and Repair), <code>report</code> (generates report), and <code>tool</code> (runs a plugin tool). Both <code>report</code> and <code>tool</code> need the <i>OPTIONSTRING</i> supplied by the <code>-p</code> flag). </dd>
 <p> The <i>OPTIONSTRING</i> should satisfy the following conditions:<br/>
  It must not contain any spaces. If some arguments need to include spaces, the string should be enclosed with quotation marks, i.e., follow the shell syntax. Option string is a list of pairs with name and value (separated by the equality sign). The name and value pairs must be separated by commas. </p>
@@ -46,9 +46,9 @@ description: "gramps – Genealogical Research and Analysis Management Programmi
 </dl>
 <p> When more than one output action is given, each has to be preceded by <code>-a</code> flag. The actions are performed one by one, in the specified order. </p>
 <dl>
-<dt><code>-d,&#8211;debug=</code><i> LOGGER_NAME</i></dt>
+<dt><code>-d,--debug=</code><i> LOGGER_NAME</i></dt>
 <dd> Enables debug logs for development and testing. Look at the source code for details</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Prints the version number of gramps and then exits </dd>
 </dl>
 <h2>Operation</h2>

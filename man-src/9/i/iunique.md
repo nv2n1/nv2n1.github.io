@@ -10,12 +10,11 @@ description: "iunique – get a unique inode number"
 <p>iunique &#8211; get a unique inode number</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ino_t iunique(struct super_block&nbsp;<wbr>*&nbsp;<wbr></code><i>sb</i><code>, ino_t&nbsp;<wbr></code><i>max_reserved</i><code>);</code></dt></dl>
+<dt> <code>ino_t iunique(struct super_block&nbsp;*&nbsp;</code><i>sb</i><code>, ino_t&nbsp;</code><i>max_reserved</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>sb</i></p>
 <dl>
-<dd>
-</dd><dd>superblock</dd></dl>
+<dd>superblock</dd></dl>
 <p> <i>max_reserved</i></p>
 <dl>
 <dd>highest reserved inode number</dd></dl>

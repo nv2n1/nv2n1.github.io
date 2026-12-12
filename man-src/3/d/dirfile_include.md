@@ -16,8 +16,7 @@ description: "dirfile_include — add a format file fragment to a dirfile"
 <h2>DESCRIPTION</h2>
 <dd>The <code>dirfile_include</code>() adds the format file fragment specified by the path <i>include_file</i> to the specified dirfile, possibly creating the fragment. This occurs as if, in the existing fragment indexed by <i>parent_fragment</i>, the following directive were present:</dd>
 <dl>
-<dt>
-</dt><dd> <code>/INCLUDE </code><i>&lt;include_file&gt;</i> (see <code><a href="/docs/linux/man/5-dirfile-format/">dirfile-format</a></code>(5)). If a parser callback function had been specified when the dirfile was opened using <code><a href="/docs/linux/man/3-dirfile_cbopen/">dirfile_cbopen</a></code>(3), or added later with <code><a href="/docs/linux/man/3-dirfile_parser_callback/">dirfile_parser_callback</a></code>(3), this callback function will be called if a syntax error is encountered while parsing the included fragment. </dd>
+<dd> <code>/INCLUDE </code><i>&lt;include_file&gt;</i> (see <code><a href="/docs/linux/man/5-dirfile-format/">dirfile-format</a></code>(5)). If a parser callback function had been specified when the dirfile was opened using <code><a href="/docs/linux/man/3-dirfile_cbopen/">dirfile_cbopen</a></code>(3), or added later with <code><a href="/docs/linux/man/3-dirfile_parser_callback/">dirfile_parser_callback</a></code>(3), this callback function will be called if a syntax error is encountered while parsing the included fragment. </dd>
 <p> The <i>flags</i> argument should be a bitwise-or&#8217;d collection of the following flags, or zero if no flags are desired:</p>
 <dt><code>GD_BIG_ENDIAN</code></dt>
 <dd> Specifies that raw data on disk is stored as big-endian data (most significant byte first). Specifying this flag along with the contradictory <code>GD_LITTLE_ENDIAN</code> will cause the library to assume that the endianness of the data is opposite to that of the native architecture. </dd>

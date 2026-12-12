@@ -48,7 +48,7 @@ description: "tificc – little cms ICC profile applier for TIFF."
 <dt><code>-t NUM</code></dt>
 <dd> Rendering intent </dd>
 <pre>
-<dl><dt></dt><dd>0=Perceptual [default]
+<dl><dd>0=Perceptual [default]
 1=Relative colorimetric
 2=Saturation
 3=Absolute colorimetric

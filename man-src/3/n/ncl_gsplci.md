@@ -4,6 +4,7 @@ name: "ncl_gsplci"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gsplci/"
+description: "GSPLCI (Polyline color index) - sets the polyline color index."
 ---
 
 GSPLCI (Polyline color index) - sets the polyline color index.

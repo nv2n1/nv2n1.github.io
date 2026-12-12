@@ -13,8 +13,7 @@ description: "crypto_free_akcipher – free AKCIPHER tfm handle"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>AKCIPHER tfm handle allocated with <code>crypto_alloc_akcipher</code></dd></dl>
+<dd>AKCIPHER tfm handle allocated with <code>crypto_alloc_akcipher</code></dd></dl>
 <h2>Authors</h2>
 <p><code>Stephan Mueller</code> &lt;smueller [at] chronox.de&gt;</p>
 <dl>

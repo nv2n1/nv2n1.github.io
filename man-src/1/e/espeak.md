@@ -10,18 +10,17 @@ description: "espeak – A multi-lingual software speech synthesizer."
 
 <p> espeak &#8211; A multi-lingual software speech synthesizer. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>espeak</code> [<i>options</i>]&nbsp;<wbr>[<i>words</i>]</p>
+<p> <code>espeak</code> [<i>options</i>]&nbsp;[<i>words</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>espeak</code> is a software speech synthesizer for English, and some other languages.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-f</code><i>file</i></dt>
 <dd> Text file to speak.</dd>
-<dt><code>&#8211;stdin</code></dt>
+<dt><code>--stdin</code></dt>
 <dd> Read text input from stdin instead of a file</dd>
-<dt>If neither <code>-f</code> nor <code>&#8211;stdin</code>, <i>words</i> are spoken, or if none then text is spoken from stdin, each line separately.</dt>
-<dd>
-</dd><dt><code>-a</code><i>integer</i></dt>
+<dt>If neither <code>-f</code> nor <code>--stdin</code>, <i>words</i> are spoken, or if none then text is spoken from stdin, each line separately.</dt>
+<dt><code>-a</code><i>integer</i></dt>
 <dd> Amplitude, 0 to 20, default is 10.</dd>
 <dt><code>-g</code><i>integer</i></dt>
 <dd> Word gap. Pause between words, units of 10 ms at the default speed.</dd>
@@ -49,27 +48,27 @@ description: "espeak – A multi-lingual software speech synthesizer."
 <dd> Write phonemes mnemonics and translation trace to stdout.</dd>
 <dt><code>-z</code></dt>
 <dd> No final sentence pause at the end of the text.</dd>
-<dt><code>&#8211;compile</code><i></i>[<code>=</code>voicename]</dt>
+<dt><code>--compile</code><i></i>[<code>=</code>voicename]</dt>
 <dd> Compile the pronunciation rules and dictionary in the current directory. The <i>voicename</i> is optional and specifies which language to use.</dd>
-<dt><code>&#8211;ipa</code><i></i>[<code>=</code>ipa]</dt>
+<dt><code>--ipa</code><i></i>[<code>=</code>ipa]</dt>
 <dd> Write phonemes to stdout using International Phonetic Alphabet. If <i>ipa</i> is 1 use ties, if 2 use ZWJ, if 3 separate with &quot;_&quot;.</dd>
-<dt><code>&#8211;path=</code><i>path</i></dt>
+<dt><code>--path=</code><i>path</i></dt>
 <dd> Specifies the directory containing the espeak-data directory.</dd>
-<dt><code>&#8211;pho</code></dt>
-<dd> Write mbrola phoneme data (.pho) to stdout or to the file in <code>&#8211;phonout</code>.</dd>
-<dt><code>&#8211;phonout=</code><i>filename</i></dt>
+<dt><code>--pho</code></dt>
+<dd> Write mbrola phoneme data (.pho) to stdout or to the file in <code>--phonout</code>.</dd>
+<dt><code>--phonout=</code><i>filename</i></dt>
 <dd> Write output from <code>-x</code>, <code>-X</code> commands and mbrola phoneme data to this file.</dd>
-<dt><code>&#8211;punct</code><i></i>[<code>=</code>characters]</dt>
+<dt><code>--punct</code><i></i>[<code>=</code>characters]</dt>
 <dd> Speak the names of punctuation characters during speaking. If <i>characters</i> is omitted, all punctuation is spoken.</dd>
-<dt><code>&#8211;split=</code><i>minutes</i></dt>
+<dt><code>--split=</code><i>minutes</i></dt>
 <dd> Starts a new WAV file every <i>minutes</i>. Used with <code>-w</code>.</dd>
-<dt><code>&#8211;stdout</code></dt>
+<dt><code>--stdout</code></dt>
 <dd> Write speech output to stdout.</dd>
-<dt><code>&#8211;voices</code><i></i>[<code>=</code>language]</dt>
+<dt><code>--voices</code><i></i>[<code>=</code>language]</dt>
 <dd> Lists the available voices. If <i>language</i> is present then only those voices which are suitable for that language are listed.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version information.</dd></dl>
 <h2>AUTHOR</h2>
 <p> eSpeak was written by Jonathan Duddington &lt;jonsd [at] jsd.clara.co.uk&gt;. The webpage for this package can be found at <a rel="nofollow" href="http://espeak.sourceforge.net/.">http://espeak.sourceforge.net/.</a> </p>

@@ -4,6 +4,7 @@ name: "stdtry_lock"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtry_lock/"
+description: "std::try_lock - std::try_lock"
 ---
 
 std::try_lock - std::try_lock
@@ -90,38 +91,38 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;bar: 1 
-&nbsp;<wbr>&nbsp;foo: 1 
-&nbsp;<wbr>&nbsp;foo: 2 
-&nbsp;<wbr>&nbsp;bar: 2 
-&nbsp;<wbr>&nbsp;foo: 3 
-&nbsp;<wbr>&nbsp;overall: 5 
-&nbsp;<wbr>&nbsp;bar: 1 
-&nbsp;<wbr>&nbsp;foo: 1 
-&nbsp;<wbr>&nbsp;bar: 2 
-&nbsp;<wbr>&nbsp;foo: 2 
-&nbsp;<wbr>&nbsp;bar: 3 
-&nbsp;<wbr>&nbsp;overall: 10 
-&nbsp;<wbr>&nbsp;bar: 1 
-&nbsp;<wbr>&nbsp;foo: 1 
-&nbsp;<wbr>&nbsp;bar: 2 
-&nbsp;<wbr>&nbsp;foo: 2 
-&nbsp;<wbr>&nbsp;overall: 14 
-&nbsp;<wbr>&nbsp;bar: 1 
-&nbsp;<wbr>&nbsp;foo: 1 
-&nbsp;<wbr>&nbsp;bar: 2 
-&nbsp;<wbr>&nbsp;overall: 17 
-&nbsp;<wbr>&nbsp;foo: 1 
-&nbsp;<wbr>&nbsp;bar: 1 
-&nbsp;<wbr>&nbsp;foo: 2 
-&nbsp;<wbr>&nbsp;overall: 20 
-&nbsp;<wbr>&nbsp;Done processing 
-&nbsp;<wbr>&nbsp;foo: 0 
-&nbsp;<wbr>&nbsp;bar: 0 
-&nbsp;<wbr>&nbsp;overall: 20
+&nbsp;&nbsp;bar: 1 
+&nbsp;&nbsp;foo: 1 
+&nbsp;&nbsp;foo: 2 
+&nbsp;&nbsp;bar: 2 
+&nbsp;&nbsp;foo: 3 
+&nbsp;&nbsp;overall: 5 
+&nbsp;&nbsp;bar: 1 
+&nbsp;&nbsp;foo: 1 
+&nbsp;&nbsp;bar: 2 
+&nbsp;&nbsp;foo: 2 
+&nbsp;&nbsp;bar: 3 
+&nbsp;&nbsp;overall: 10 
+&nbsp;&nbsp;bar: 1 
+&nbsp;&nbsp;foo: 1 
+&nbsp;&nbsp;bar: 2 
+&nbsp;&nbsp;foo: 2 
+&nbsp;&nbsp;overall: 14 
+&nbsp;&nbsp;bar: 1 
+&nbsp;&nbsp;foo: 1 
+&nbsp;&nbsp;bar: 2 
+&nbsp;&nbsp;overall: 17 
+&nbsp;&nbsp;foo: 1 
+&nbsp;&nbsp;bar: 1 
+&nbsp;&nbsp;foo: 2 
+&nbsp;&nbsp;overall: 20 
+&nbsp;&nbsp;Done processing 
+&nbsp;&nbsp;foo: 0 
+&nbsp;&nbsp;bar: 0 
+&nbsp;&nbsp;overall: 20
 
 <h2>See also</h2>
 
 lock locks specified mutexes, blocks if any are unavailable 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

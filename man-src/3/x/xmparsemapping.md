@@ -242,8 +242,7 @@ str_include, call_data</i>)
 <dt><code>XmNincludeStatus</code></dt>
 <dd>Specifies how the result of the mapping is to be included in the compound string being constructed. Unless the value is <code>XmINVOKE</code>, the result of the mapping is the value of <code>XmNsubstitute</code>. Following are the possible values for <code>XmNincludeStatus</code>:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmINSERT</code></dt>
 <dd>Concatenate the result to the compound string being constructed and continue parsing.</dd>
 <dt><code>XmINVOKE</code></dt>
@@ -258,8 +257,7 @@ str_include, call_data</i>)
 <dt><code>XmNpatternType</code></dt>
 <dd>Specifies the type of the pattern that is the value of <code>XmNpattern</code>. Following are the possible values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmCHARSET_TEXT</code></dd>
 <dt> &bull;</dt>

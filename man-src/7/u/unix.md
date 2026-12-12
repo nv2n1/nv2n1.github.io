@@ -21,8 +21,8 @@ description: "unix – sockets for local interprocess communication"
 <h3>Address format</h3>
 <p> A UNIX domain socket address is represented in the following structure: </p>
 <p>struct sockaddr_un { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sa_family_t sun_family;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;AF_UNIX&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sun_path[108];&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Pathname&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;sa_family_t sun_family;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;AF_UNIX&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sun_path[108];&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Pathname&nbsp;*/ }; </p>
 <p>The <i>sun_family</i> field always contains <code>AF_UNIX</code>. On Linux, <i>sun_path</i> is 108 bytes in size; see also NOTES, below. </p>
 <p>Various systems calls (for example, <code><a href="/docs/linux/man/2-bind/">bind</a></code>(2), <code><a href="/docs/linux/man/2-connect/">connect</a></code>(2), and <code><a href="/docs/linux/man/2-sendto/">sendto</a></code>(2)) take a <i>sockaddr_un</i> argument as input. Some other system calls (for example, <code><a href="/docs/linux/man/2-getsockname/">getsockname</a></code>(2), <code><a href="/docs/linux/man/2-getpeername/">getpeername</a></code>(2), <code><a href="/docs/linux/man/2-recvfrom/">recvfrom</a></code>(2), and <code><a href="/docs/linux/man/2-accept/">accept</a></code>(2)) return an argument of this type. </p>
 <p>Three types of address are distinguished in the <i>sockaddr_un</i> structure: </p>
@@ -31,7 +31,7 @@ description: "unix – sockets for local interprocess communication"
 <dd> <p> <i>pathname</i>: a UNIX domain socket can be bound to a null-terminated filesystem pathname using <code><a href="/docs/linux/man/2-bind/">bind</a></code>(2). When the address of a pathname socket is returned (by one of the system calls noted above), its length is </p>
  </dd>
 <dd> <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;offsetof(struct sockaddr_un, sun_path)&nbsp;+&nbsp;strlen(sun_path)&nbsp;+&nbsp;1 </p>
+&nbsp;&nbsp;&nbsp;&nbsp;offsetof(struct sockaddr_un, sun_path)&nbsp;+&nbsp;strlen(sun_path)&nbsp;+&nbsp;1 </p>
  </dd>
 <dd> <p> and <i>sun_path</i> contains the null-terminated pathname. (On Linux, the above <code>offsetof</code>() expression equates to the same value as <i>sizeof(sa_family_t)</i>, but some other implementations include other fields before <i>sun_path</i>, so the <code>offsetof</code>() expression more portably describes the size of the address structure.) </p>
  </dd>
@@ -134,9 +134,9 @@ description: "unix – sockets for local interprocess communication"
 <dd> <p> Send or receive UNIX credentials. This can be used for authentication. The credentials are passed as a <i>struct ucred</i> ancillary message. This structure is defined in <i>&lt;sys/socket.h&gt;</i> as follows: </p>
  </dd>
 <dd> <p> struct ucred { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid_t pid;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Process ID of the sending process&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uid_t uid;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;User ID of the sending process&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gid_t gid;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Group ID of the sending process&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;pid_t pid;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Process ID of the sending process&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uid_t uid;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;User ID of the sending process&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;gid_t gid;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Group ID of the sending process&nbsp;*/ }; </p>
  </dd>
 <dd> <p> Since glibc 2.8, the <code>_GNU_SOURCE</code> feature test macro must be defined (before including <i>any</i> header files) in order to obtain the definition of this structure. </p>
  </dd>
@@ -153,7 +153,7 @@ description: "unix – sockets for local interprocess communication"
 <p>At least one byte of real data should be sent when sending ancillary data. On Linux, this is required to successfully send ancillary data over a UNIX domain stream socket. When sending ancillary data over a UNIX domain datagram socket, it is not necessary on Linux to send any accompanying real data. However, portable applications should also include at least one byte of real data when sending ancillary data over a datagram socket. </p>
 <p>When receiving from a stream socket, ancillary data forms a kind of barrier for the received data. For example, suppose that the sender transmits as follows: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>1.</dt>
 <dd> <p> <code><a href="/docs/linux/man/2-sendmsg/">sendmsg</a></code>(2) of four bytes, with no ancillary data. </p>
@@ -250,13 +250,13 @@ description: "unix – sockets for local interprocess communication"
 <p>In addition, some implementations don&#8217;t require a null terminator when binding a socket (the <i>addrlen</i> argument is used to determine the length of <i>sun_path</i>) and when the socket address is retrieved on these implementations, there is no null terminator in <i>sun_path</i>. </p>
 <p>Applications that retrieve socket addresses can (portably) code to handle the possibility that there is no null terminator in <i>sun_path</i> by respecting the fact that the number of valid bytes in the pathname is: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;strnlen(addr.sun_path, addrlen - offsetof(sockaddr_un, sun_path)) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;strnlen(addr.sun_path, addrlen - offsetof(sockaddr_un, sun_path)) </p>
 <p>Alternatively, an application can retrieve the socket address by allocating a buffer of size <i>sizeof(struct sockaddr_un)+1</i> that is zeroed out before the retrieval. The retrieving call can specify <i>addrlen</i> as <i>sizeof(struct sockaddr_un)</i>, and the extra zero byte ensures that there will be a null terminator for the string returned in <i>sun_path</i>: </p>
 <p>void *addrp; </p>
 <p>addrlen = sizeof(struct sockaddr_un); addrp = malloc(addrlen + 1); if (addrp == NULL) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Handle error&nbsp;*/&nbsp;; memset(addrp, 0, addrlen + 1); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Handle error&nbsp;*/&nbsp;; memset(addrp, 0, addrlen + 1); </p>
 <p>if (getsockname(sfd, (struct sockaddr *) addrp, &amp;addrlen)) == -1) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;handle error&nbsp;*/&nbsp;; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;handle error&nbsp;*/&nbsp;; </p>
 <p>printf(&quot;sun_path = %s\n&quot;, ((struct sockaddr_un *) addrp)-&gt;sun_path); </p>
 <p>This sort of messiness can be avoided if it is guaranteed that the applications that <i>create</i> pathname sockets follow the rules outlined above under <i>Pathname sockets</i>.  </p>
 <h2>EXAMPLES</h2>
@@ -274,200 +274,200 @@ description: "unix – sockets for local interprocess communication"
 &nbsp;*/ </p>
 <p>#include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;string.h&gt; #include &lt;sys/socket.h&gt; #include &lt;sys/un.h&gt; #include &lt;unistd.h&gt; #include &quot;connection.h&quot; </p>
 <p>int main(int argc, char *argv[]) { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sockaddr_un name; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int down_flag&nbsp;=&nbsp;0; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int ret; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int connection_socket; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int data_socket; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int result; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char buffer[BUFFER_SIZE]; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sockaddr_un name; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int down_flag&nbsp;=&nbsp;0; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int ret; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int connection_socket; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int data_socket; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int result; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char buffer[BUFFER_SIZE]; </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Create local socket.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Create local socket.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;connection_socket&nbsp;=&nbsp;socket(AF_UNIX, SOCK_SEQPACKET, 0); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(connection_socket&nbsp;==&nbsp;-1)&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;socket&quot;); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;connection_socket&nbsp;=&nbsp;socket(AF_UNIX, SOCK_SEQPACKET, 0); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(connection_socket&nbsp;==&nbsp;-1)&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;socket&quot;); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/* <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*&nbsp;For portability clear the whole structure, since some <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*&nbsp;implementations have additional&nbsp;(nonstandard)&nbsp;fields in <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*&nbsp;the structure. <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/* <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;For portability clear the whole structure, since some <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;implementations have additional&nbsp;(nonstandard)&nbsp;fields in <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;the structure. <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;memset(&amp;name, 0, sizeof(name)); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;memset(&amp;name, 0, sizeof(name)); </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Bind socket to socket name.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Bind socket to socket name.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;name.sun_family&nbsp;=&nbsp;AF_UNIX; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;strncpy(name.sun_path, SOCKET_NAME, sizeof(name.sun_path)&nbsp;- 1); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;name.sun_family&nbsp;=&nbsp;AF_UNIX; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;strncpy(name.sun_path, SOCKET_NAME, sizeof(name.sun_path)&nbsp;- 1); </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ret&nbsp;=&nbsp;bind(connection_socket,&nbsp;(const struct sockaddr&nbsp;*)&nbsp;&amp;name, <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sizeof(name)); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(ret&nbsp;==&nbsp;-1)&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;bind&quot;); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;ret&nbsp;=&nbsp;bind(connection_socket,&nbsp;(const struct sockaddr&nbsp;*)&nbsp;&amp;name, <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sizeof(name)); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(ret&nbsp;==&nbsp;-1)&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;bind&quot;); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/* <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*&nbsp;Prepare for accepting connections. The backlog size is set <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*&nbsp;to 20. So while one request is being processed other requests <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*&nbsp;can be waiting. <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/* <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Prepare for accepting connections. The backlog size is set <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;to 20. So while one request is being processed other requests <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;can be waiting. <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ret&nbsp;=&nbsp;listen(connection_socket, 20); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(ret&nbsp;==&nbsp;-1)&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;listen&quot;); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;ret&nbsp;=&nbsp;listen(connection_socket, 20); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(ret&nbsp;==&nbsp;-1)&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;listen&quot;); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;This is the main loop for handling connections.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;This is the main loop for handling connections.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(;;)&nbsp;{ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(;;)&nbsp;{ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Wait for incoming connection.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Wait for incoming connection.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;data_socket&nbsp;=&nbsp;accept(connection_socket, NULL, NULL); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(data_socket&nbsp;==&nbsp;-1)&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;accept&quot;); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data_socket&nbsp;=&nbsp;accept(connection_socket, NULL, NULL); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(data_socket&nbsp;==&nbsp;-1)&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;accept&quot;); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;result&nbsp;=&nbsp;0; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(;;)&nbsp;{ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result&nbsp;=&nbsp;0; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(;;)&nbsp;{ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Wait for next data packet.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Wait for next data packet.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ret&nbsp;=&nbsp;read(data_socket, buffer, sizeof(buffer)); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(ret&nbsp;==&nbsp;-1)&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;read&quot;); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ret&nbsp;=&nbsp;read(data_socket, buffer, sizeof(buffer)); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(ret&nbsp;==&nbsp;-1)&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;read&quot;); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Ensure buffer is 0-terminated.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Ensure buffer is 0-terminated.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;buffer[sizeof(buffer)&nbsp;- 1]&nbsp;=&nbsp;0; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;buffer[sizeof(buffer)&nbsp;- 1]&nbsp;=&nbsp;0; </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Handle commands.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Handle commands.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(!strncmp(buffer,&nbsp;&quot;DOWN&quot;, sizeof(buffer)))&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;down_flag&nbsp;=&nbsp;1; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(!strncmp(buffer,&nbsp;&quot;DOWN&quot;, sizeof(buffer)))&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;down_flag&nbsp;=&nbsp;1; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(!strncmp(buffer,&nbsp;&quot;END&quot;, sizeof(buffer)))&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(!strncmp(buffer,&nbsp;&quot;END&quot;, sizeof(buffer)))&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Add received summand.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Add received summand.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;result&nbsp;+=&nbsp;atoi(buffer); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result&nbsp;+=&nbsp;atoi(buffer); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Send result.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Send result.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sprintf(buffer,&nbsp;&quot;%d&quot;, result); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ret&nbsp;=&nbsp;write(data_socket, buffer, sizeof(buffer)); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(ret&nbsp;==&nbsp;-1)&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;write&quot;); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sprintf(buffer,&nbsp;&quot;%d&quot;, result); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ret&nbsp;=&nbsp;write(data_socket, buffer, sizeof(buffer)); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(ret&nbsp;==&nbsp;-1)&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;write&quot;); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Close socket.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Close socket.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;close(data_socket); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;close(data_socket); </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Quit on DOWN command.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Quit on DOWN command.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(down_flag)&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(down_flag)&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;close(connection_socket); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;close(connection_socket); </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Unlink the socket.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Unlink the socket.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unlink(SOCKET_NAME); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;unlink(SOCKET_NAME); </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); } </p>
 <p>/* <br/>
 &nbsp;*&nbsp;File client.c <br/>
 &nbsp;*/ </p>
 <p>#include &lt;errno.h&gt; #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;string.h&gt; #include &lt;sys/socket.h&gt; #include &lt;sys/un.h&gt; #include &lt;unistd.h&gt; #include &quot;connection.h&quot; </p>
 <p>int main(int argc, char *argv[]) { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sockaddr_un addr; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int ret; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int data_socket; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char buffer[BUFFER_SIZE]; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sockaddr_un addr; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int ret; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int data_socket; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char buffer[BUFFER_SIZE]; </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Create local socket.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Create local socket.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;data_socket&nbsp;=&nbsp;socket(AF_UNIX, SOCK_SEQPACKET, 0); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(data_socket&nbsp;==&nbsp;-1)&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;socket&quot;); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;data_socket&nbsp;=&nbsp;socket(AF_UNIX, SOCK_SEQPACKET, 0); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(data_socket&nbsp;==&nbsp;-1)&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;socket&quot;); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/* <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*&nbsp;For portability clear the whole structure, since some <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*&nbsp;implementations have additional&nbsp;(nonstandard)&nbsp;fields in <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*&nbsp;the structure. <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/* <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;For portability clear the whole structure, since some <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;implementations have additional&nbsp;(nonstandard)&nbsp;fields in <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;the structure. <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;memset(&amp;addr, 0, sizeof(addr)); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;memset(&amp;addr, 0, sizeof(addr)); </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Connect socket to socket address&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Connect socket to socket address&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;addr.sun_family&nbsp;=&nbsp;AF_UNIX; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;strncpy(addr.sun_path, SOCKET_NAME, sizeof(addr.sun_path)&nbsp;- 1); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;addr.sun_family&nbsp;=&nbsp;AF_UNIX; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;strncpy(addr.sun_path, SOCKET_NAME, sizeof(addr.sun_path)&nbsp;- 1); </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ret&nbsp;=&nbsp;connect(data_socket,&nbsp;(const struct sockaddr&nbsp;*)&nbsp;&amp;addr, <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sizeof(addr)); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(ret&nbsp;==&nbsp;-1)&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;The server is down.\n&quot;); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;ret&nbsp;=&nbsp;connect(data_socket,&nbsp;(const struct sockaddr&nbsp;*)&nbsp;&amp;addr, <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sizeof(addr)); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(ret&nbsp;==&nbsp;-1)&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;The server is down.\n&quot;); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Send arguments.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Send arguments.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(int i&nbsp;=&nbsp;1;&nbsp;i&nbsp;&lt;&nbsp;argc;&nbsp;++i)&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ret&nbsp;=&nbsp;write(data_socket, argv[i], strlen(argv[i])&nbsp;+&nbsp;1); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(ret&nbsp;==&nbsp;-1)&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;write&quot;); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(int i&nbsp;=&nbsp;1;&nbsp;i&nbsp;&lt;&nbsp;argc;&nbsp;++i)&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ret&nbsp;=&nbsp;write(data_socket, argv[i], strlen(argv[i])&nbsp;+&nbsp;1); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(ret&nbsp;==&nbsp;-1)&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;write&quot;); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Request result.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Request result.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;strcpy(buffer,&nbsp;&quot;END&quot;); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ret&nbsp;=&nbsp;write(data_socket, buffer, strlen(buffer)&nbsp;+&nbsp;1); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(ret&nbsp;==&nbsp;-1)&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;write&quot;); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;strcpy(buffer,&nbsp;&quot;END&quot;); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;ret&nbsp;=&nbsp;write(data_socket, buffer, strlen(buffer)&nbsp;+&nbsp;1); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(ret&nbsp;==&nbsp;-1)&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;write&quot;); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Receive result.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Receive result.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ret&nbsp;=&nbsp;read(data_socket, buffer, sizeof(buffer)); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(ret&nbsp;==&nbsp;-1)&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;read&quot;); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;ret&nbsp;=&nbsp;read(data_socket, buffer, sizeof(buffer)); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(ret&nbsp;==&nbsp;-1)&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;read&quot;); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Ensure buffer is 0-terminated.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Ensure buffer is 0-terminated.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;buffer[sizeof(buffer)&nbsp;- 1]&nbsp;=&nbsp;0; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;buffer[sizeof(buffer)&nbsp;- 1]&nbsp;=&nbsp;0; </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Result&nbsp;=&nbsp;%s\n&quot;, buffer); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Result&nbsp;=&nbsp;%s\n&quot;, buffer); </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Close socket.&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Close socket.&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;close(data_socket); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;close(data_socket); </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); } </p>
 <p>For an example of the use of <code>SCM_RIGHTS</code> see <code><a href="/docs/linux/man/3-cmsg/">cmsg</a></code>(3).  </p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/2-recvmsg/">recvmsg</a></code>(2), <code><a href="/docs/linux/man/2-sendmsg/">sendmsg</a></code>(2), <code><a href="/docs/linux/man/2-socket/">socket</a></code>(2), <code><a href="/docs/linux/man/2-socketpair/">socketpair</a></code>(2), <code><a href="/docs/linux/man/3-cmsg/">cmsg</a></code>(3), <code><a href="/docs/linux/man/7-capabilities/">capabilities</a></code>(7), <code><a href="/docs/linux/man/7-credentials/">credentials</a></code>(7), <code><a href="/docs/linux/man/7-socket/">socket</a></code>(7), <code><a href="/docs/linux/man/7-udp/">udp</a></code>(7)  </p>

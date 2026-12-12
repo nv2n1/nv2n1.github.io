@@ -17,8 +17,7 @@ description: "hcrypto miscellaneous functions –"
 <p> As descriped in PKCS5, convert a password, salt, and iteration counter into a crypto key. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>password</i> Password.<br/>
+<dd> <i>password</i> Password.<br/>
  <i>password_len</i> Length of password.<br/>
  <i>salt</i> Salt<br/>
  <i>salt_len</i> Length of salt.<br/>
@@ -27,7 +26,6 @@ description: "hcrypto miscellaneous functions –"
  <i>key</i> the output key.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> 1 on success, non 1 on failure.</dd></dl>
+<dd> 1 on success, non 1 on failure.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for Heimdal crypto library from the source code. </p>

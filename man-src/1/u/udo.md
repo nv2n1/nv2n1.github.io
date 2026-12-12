@@ -19,97 +19,97 @@ description: "udo – convert files from UDO into different formats"
 <p> The name of the source file has to be the last option. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a, &#8211;ascii</code></dt>
+<dt><code>-a, --ascii</code></dt>
 <dd> The source file will be converted to ASCII.</dd>
-<dt><code>&#8211;amg</code></dt>
+<dt><code>--amg</code></dt>
 <dd> The source file will be converted to AmigaGuide.</dd>
-<dt><code>&#8211;aqv, &#8211;quickview</code></dt>
+<dt><code>--aqv, --quickview</code></dt>
 <dd> The source file will be converted to Apple QuickView.</dd>
-<dt><code>-c, &#8211;c</code></dt>
+<dt><code>-c, --c</code></dt>
 <dd> A C sourcecode will be generated from the source file. Normal text becomes comment, the content of the sourcecode environment becomes C code.</dd>
-<dt><code>&#8211;check</code></dt>
+<dt><code>--check</code></dt>
 <dd> Additional checkings will be activated.</dd>
-<dt><code>-d, &#8211;no-idxfile</code></dt>
+<dt><code>-d, --no-idxfile</code></dt>
 <dd> Suppresse the generation of index files.</dd>
-<dt><code>&#8211;drc</code></dt>
+<dt><code>--drc</code></dt>
 <dd> The source file will be converted to David&#8217;s Readme Compiler format.</dd>
 <dt><code>-D symbol</code></dt>
 <dd> Set the symbol `symbol&#8217; which can be tested in the source file with <i>!ifset</i></dd>
-<dt><code>&#8211;force-long</code></dt>
+<dt><code>--force-long</code></dt>
 <dd> Force files with long file names.</dd>
-<dt><code>&#8211;force-short</code></dt>
+<dt><code>--force-short</code></dt>
 <dd> Force files with short file names (8+3).</dd>
-<dt><code>-f, &#8211;pdflatex</code></dt>
+<dt><code>-f, --pdflatex</code></dt>
 <dd> The source file will be converted to PDFLaTeX sourcecode.</dd>
-<dt><code>-g, &#8211;helptag</code></dt>
+<dt><code>-g, --helptag</code></dt>
 <dd> The source file will be converted to HP Helptag SGML.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Outputs a help page and quits.</dd>
-<dt><code>-h, &#8211;html</code></dt>
+<dt><code>-h, --html</code></dt>
 <dd> The source file will be converted to HTML.</dd>
-<dt><code>-hh, &#8211;htmlhelp</code></dt>
+<dt><code>-hh, --htmlhelp</code></dt>
 <dd> The source file will be converted to HTML-Help.</dd>
-<dt><code>-H, &#8211;hold</code></dt>
+<dt><code>-H, --hold</code></dt>
 <dd> You have to press a key before <code>UDO</code> finishes.</dd>
-<dt><code>-i, &#8211;info</code></dt>
+<dt><code>-i, --info</code></dt>
 <dd> The source file will be converted to GNU Texinfo.</dd>
-<dt><code>&#8211;ipf</code></dt>
+<dt><code>--ipf</code></dt>
 <dd> The source file will be converted to OS/2 IPF format.</dd>
-<dt><code>&#8211;lyx</code></dt>
+<dt><code>--lyx</code></dt>
 <dd> The source file will be converted to LyX.</dd>
-<dt><code>-l, &#8211;no-logfile</code></dt>
+<dt><code>-l, --no-logfile</code></dt>
 <dd> When using the Option -o <code>UDO</code> doesn&#8217;t save a log file.</dd>
-<dt><code>-m, &#8211;man</code></dt>
+<dt><code>-m, --man</code></dt>
 <dd> The source file will be converted to a manualpage.</dd>
-<dt><code>&#8211;map</code></dt>
+<dt><code>--map</code></dt>
 <dd> Generate a C header file with jump id&#8217;s for the WinHelp format.</dd>
-<dt><code>&#8211;map-gfa</code></dt>
+<dt><code>--map-gfa</code></dt>
 <dd> Generate a GFA Basic header file with jump id&#8217;s for the WinHelp format.</dd>
-<dt><code>&#8211;map-pas</code></dt>
+<dt><code>--map-pas</code></dt>
 <dd> Generate a Pascal header file with jump id&#8217;s for the WinHelp format.</dd>
-<dt><code>&#8211;map-vb</code></dt>
+<dt><code>--map-vb</code></dt>
 <dd> Generate a VisualBasic header file with jump id&#8217;s for the WinHelp format.</dd>
-<dt><code>-n, &#8211;nroff</code></dt>
+<dt><code>-n, --nroff</code></dt>
 <dd> The source file will be converted to Nroff.</dd>
-<dt><code>-o F, &#8211;outfile F</code></dt>
+<dt><code>-o F, --outfile F</code></dt>
 <dd> <code>UDO</code> writes the output into the file named &quot;F&quot;.</dd>
-<dt><code>-P, &#8211;pascal</code></dt>
+<dt><code>-P, --pascal</code></dt>
 <dd> A Pascal sourcecode will be generated from the source file. Normal text becomes comment, the content of the sourcecode environment becomes Pascal code.</dd>
-<dt><code>-p, &#8211;pchelp</code></dt>
+<dt><code>-p, --pchelp</code></dt>
 <dd> The source file will be converted to Pure C Help.</dd>
-<dt><code>&#8211;ps</code></dt>
+<dt><code>--ps</code></dt>
 <dd> The source file will be converted to PostScript.</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> <code>UDO</code> won&#8217;t print anything to STDOUT or STDERR.</dd>
-<dt><code>-r, &#8211;rtf</code></dt>
+<dt><code>-r, --rtf</code></dt>
 <dd> The source file will be converted to RTF.</dd>
-<dt><code>&#8211;save-upr</code></dt>
+<dt><code>--save-upr</code></dt>
 <dd> Generate an additional project filr (.upr). There information about outfiles, infiles, nodes and index entries are listed.</dd>
-<dt><code>-s, &#8211;stg</code></dt>
+<dt><code>-s, --stg</code></dt>
 <dd> The source file will be converted to ST-Guide.</dd>
-<dt><code>&#8211;test</code></dt>
+<dt><code>--test</code></dt>
 <dd> When using this option <code>UDO</code> won&#8217;t save a destination file.</dd>
-<dt><code>-t, &#8211;tex</code></dt>
+<dt><code>-t, --tex</code></dt>
 <dd> The source file will be converted to LaTeX.</dd>
-<dt><code>&#8211;tree</code></dt>
+<dt><code>--tree</code></dt>
 <dd> When using this option <code>UDO</code> will save a file with the suffix .ut?. In this file you will see a tree with all files your source file includes.</dd>
-<dt><code>-u, &#8211;udo</code></dt>
+<dt><code>-u, --udo</code></dt>
 <dd> Generate one file in udo format containing all included source files. This allows one to put all source files into one udo file.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> <code>UDO</code> will print some status information wile converting the source file.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Outputs version information and quits <code>UDO</code></dd>
-<dt><code>-v, &#8211;vision</code></dt>
+<dt><code>-v, --vision</code></dt>
 <dd> The source file will be converted to Turbo Vision Help.</dd>
-<dt><code>-w, &#8211;win</code></dt>
+<dt><code>-w, --win</code></dt>
 <dd> The source file will be converted to Windows Help.</dd>
-<dt><code>-w4, &#8211;win4</code></dt>
+<dt><code>-w4, --win4</code></dt>
 <dd> The source file will be converted to Windows Help 4.</dd>
-<dt><code>-W, &#8211;no-warnings</code></dt>
+<dt><code>-W, --no-warnings</code></dt>
 <dd> Warnings will be suppressed. Error messages will still be printed.</dd>
-<dt><code>-x, &#8211;linuxdoc</code></dt>
+<dt><code>-x, --linuxdoc</code></dt>
 <dd> The source file will be converted to Linuxdoc-SGML.</dd>
-<dt><code>-y, &#8211;no-hypfile</code></dt>
+<dt><code>-y, --no-hypfile</code></dt>
 <dd> <code>UDO</code> doesn&#8217;t save a file with syllabification hints (.uh?) when using the option -o.</dd>
 <dt><code>-@ F</code></dt>
 <dd> <code>UDO</code> will read the options from the file named &quot;F&quot;.</dd></dl>
@@ -118,7 +118,7 @@ description: "udo – convert files from UDO into different formats"
 <dt><code>udo file.u</code></dt>
 <dd>
 <p> Convert the source file `file.u&#8217; to ASCII (default) and print the output to the standard output and error messages to the standard error output.</p>
-</dd><dt><code>udo &#8211;tex -o output.tex file.u</code></dt>
+</dd><dt><code>udo --tex -o output.tex file.u</code></dt>
 <dd>
 <p> Convert the source file `file.u&#8217; to LaTeX and write the output to the file named `output.tex&#8217;. Warnings, error messages and additional information will be written to the log file named `output.ult&#8217;.</p>
 </dd><dt><code>udo -s -y -l -o ! file.u</code></dt>

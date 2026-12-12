@@ -198,7 +198,7 @@ class FooType
 </pre>
 <dt><i>&lt;para&gt;XML_TEXT&lt;/para&gt;</i></dt>
 <dd> Insert a paragraph of <i>XML_TEXT</i><br/>
-&nbsp;<wbr>. This is for use within other tags, such as <i>&lt;example/&gt;</i> , <i>&lt;remarks/&gt;</i> , <i>&lt;returns/&gt;</i> , <i>&lt;term/&gt;</i> and <i>&lt;description/&gt;</i> (see <i>&lt;list/&gt;</i> , above), and most other elements. </dd>
+&nbsp;. This is for use within other tags, such as <i>&lt;example/&gt;</i> , <i>&lt;remarks/&gt;</i> , <i>&lt;returns/&gt;</i> , <i>&lt;term/&gt;</i> and <i>&lt;description/&gt;</i> (see <i>&lt;list/&gt;</i> , above), and most other elements. </dd>
 <p> For example, </p>
 <pre>
         &lt;para&gt;This is a paragraph of text.&lt;/para&gt;
@@ -293,6 +293,6 @@ class FooType
 <h2>MAILING LISTS</h2>
 <dl>
 <dt>Visit <a rel="nofollow" href="http://lists.ximian.com/mailman/listinfo/mono-docs-list">http://lists.ximian.com/mailman/listinfo/mono-docs-list</a> for details.</dt>
-<dd></dd></dl>
+</dl>
 <h2>WEB SITE</h2>
 <p> Visit <a rel="nofollow" href="http://www.mono-project.com">http://www.mono-project.com</a> for details </p>

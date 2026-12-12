@@ -4,6 +4,7 @@ name: "ncl_nngetaspects"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nngetaspects/"
+description: "NNGETASPECTS - retrieve the aspect at a specified coordinate."
 ---
 
 NNGETASPECTS - retrieve the aspect at a specified coordinate.

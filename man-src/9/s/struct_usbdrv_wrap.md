@@ -4,6 +4,7 @@ name: "struct_usbdrv_wrap"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_usbdrv_wrap/"
+description: "struct_usbdrv_wrap - wrapper for driver-model structure"
 ---
 
 struct_usbdrv_wrap - wrapper for driver-model structure

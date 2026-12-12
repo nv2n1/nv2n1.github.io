@@ -42,10 +42,10 @@ description: "jobstats – print historic job information or timeline view"
 <dt><i>file</i></dt>
 <dd> Job accounting file. If no file is given then <i>$SGE_ROOT/$SGE_CELL/common/accounting</i> will be used.</dd></dl>
 <h2>EXAMPLES</h2>
-<p>&nbsp;<wbr>&nbsp;jobstats -start_jid 1070 sge_runs.acct<br/>
-&nbsp;<wbr>&nbsp;jobstats -start_jid -10<br/>
-&nbsp;<wbr>&nbsp;jobstats -html<br/>
-&nbsp;<wbr>&nbsp;jobstats -timeline -start_jid 1080<br/>
-&nbsp;<wbr>&nbsp;jobstats -tformat&nbsp;&#8216;%b_%e_%H:%M:%S&#8217;</p>
+<p>&nbsp;&nbsp;jobstats -start_jid 1070 sge_runs.acct<br/>
+&nbsp;&nbsp;jobstats -start_jid -10<br/>
+&nbsp;&nbsp;jobstats -html<br/>
+&nbsp;&nbsp;jobstats -timeline -start_jid 1080<br/>
+&nbsp;&nbsp;jobstats -tformat&nbsp;&#8216;%b_%e_%H:%M:%S&#8217;</p>
 <h2>FILES</h2>
 <p> <i>$SGE_ROOT/$SGE_CELL/common/accounting</i> </p>

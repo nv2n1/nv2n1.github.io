@@ -18,15 +18,12 @@ description: "git-verify-commit – Check the GPG signature of commits"
 <h2>OPTIONS</h2>
 <p> &#8211;raw</p>
 <dl>
-<dt>
-</dt><dd> Print the raw gpg status output to standard error instead of the normal human-readable output.</dd></dl>
+<dd> Print the raw gpg status output to standard error instead of the normal human-readable output.</dd></dl>
 <p> -v, &#8211;verbose</p>
 <dl>
-<dt>
-</dt><dd> Print the contents of the commit object before validating it.</dd></dl>
+<dd> Print the contents of the commit object before validating it.</dd></dl>
 <p> &lt;commit&gt;&#8230;</p>
 <dl>
-<dt>
-</dt><dd> SHA-1 identifiers of Git commit objects.</dd></dl>
+<dd> SHA-1 identifiers of Git commit objects.</dd></dl>
 <h2>GIT</h2>
 <p> Part of the <code><a href="/docs/linux/man/1-git/">git</a></code>(1) suite </p>

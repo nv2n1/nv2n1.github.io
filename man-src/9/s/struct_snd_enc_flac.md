@@ -4,6 +4,7 @@ name: "struct_snd_enc_flac"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_snd_enc_flac/"
+description: "struct_snd_enc_flac -"
 ---
 
 struct_snd_enc_flac -

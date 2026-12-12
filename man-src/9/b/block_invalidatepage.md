@@ -13,8 +13,7 @@ description: "block_invalidatepage – invalidate part or all of a buffer-backed
 <h2>Arguments</h2>
 <p><i>page</i></p>
 <dl>
-<dd>
-</dd><dd>the page which is affected</dd></dl>
+<dd>the page which is affected</dd></dl>
 <p> <i>offset</i></p>
 <dl>
 <dd>start of the range to invalidate</dd></dl>

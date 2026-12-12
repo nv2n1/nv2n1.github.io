@@ -4,6 +4,7 @@ name: "stdsystem_category"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdsystem_category/"
+description: "std::system_category - std::system_category"
 ---
 
 std::system_category - std::system_category
@@ -43,18 +44,18 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Category: generic 
-&nbsp;<wbr>&nbsp;Value: 33 
-&nbsp;<wbr>&nbsp;Message: Numerical argument out of domain 
-&nbsp;<wbr>&nbsp;Category: system 
-&nbsp;<wbr>&nbsp;Value: 10001 
-&nbsp;<wbr>&nbsp;Message: Unknown error 10001
+&nbsp;&nbsp;Category: generic 
+&nbsp;&nbsp;Value: 33 
+&nbsp;&nbsp;Message: Numerical argument out of domain 
+&nbsp;&nbsp;Category: system 
+&nbsp;&nbsp;Value: 10001 
+&nbsp;&nbsp;Message: Unknown error 10001
 
 <h2>See also</h2>
 
 generic_category identifies the generic error category 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
 errc the std::error_condition enumeration listing all standard &lt;cerrno&gt; macro constants 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 <i>(C++11)</i> 

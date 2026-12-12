@@ -29,43 +29,31 @@ description: "csv – process CSV files from the command line"
 <h3>Command line options</h3>
 <p> The following options are passed to Text::CSV. When preceded by the prefix &#8220;output_&#8221;, the destination is affected. Otherwise these options affect both input and output.</p>
 <dl>
-<dt><code>&#8211;quote_char</code></dt>
-<dd>
-</dd><dt><code>&#8211;escape_char</code></dt>
-<dd>
-</dd><dt><code>&#8211;sep_char</code></dt>
-<dd>
-</dd><dt><code>&#8211;eol</code></dt>
-<dd>
-</dd><dt><code>&#8211;always_quote</code></dt>
-<dd>
-</dd><dt><code>&#8211;binary</code></dt>
-<dd>
-</dd><dt><code>&#8211;keep_meta_info</code></dt>
-<dd>
-</dd><dt><code>&#8211;allow_loose_quotes</code></dt>
-<dd>
-</dd><dt><code>&#8211;allow_loose_escapes</code></dt>
-<dd>
-</dd><dt><code>&#8211;allow_whitespace</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbatim</code></dt>
-<dd></dd></dl>
+<dt><code>--quote_char</code></dt>
+<dt><code>--escape_char</code></dt>
+<dt><code>--sep_char</code></dt>
+<dt><code>--eol</code></dt>
+<dt><code>--always_quote</code></dt>
+<dt><code>--binary</code></dt>
+<dt><code>--keep_meta_info</code></dt>
+<dt><code>--allow_loose_quotes</code></dt>
+<dt><code>--allow_loose_escapes</code></dt>
+<dt><code>--allow_whitespace</code></dt>
+<dt><code>--verbatim</code></dt>
+</dl>
 <p> <code>NOTE</code>: <i>binary</i> is set to 1 by default in <code>csv</code>. The other options have their Text::CSV defaults. </p>
 <p> The following additional options are available:</p>
 <dl>
-<dt><code>&#8211;input</code>, <code>-i</code></dt>
-<dd>
-</dd><dt><code>&#8211;output</code>, <code>-o</code></dt>
+<dt><code>--input</code>, <code>-i</code></dt>
+<dt><code>--output</code>, <code>-o</code></dt>
 <dd> Filenames for input and output. &#8220;-&#8221; means stdio. Useful to trigger TSV mode (<tt>&quot;--from_tsv&quot;</tt> and <tt>&quot;--to_tsv&quot;</tt>).</dd>
-<dt><code>&#8211;columns</code>, <code>-c</code></dt>
+<dt><code>--columns</code>, <code>-c</code></dt>
 <dd> Column numbers may be specified using this option.</dd>
-<dt><code>&#8211;fields</code>, <code>-f</code></dt>
+<dt><code>--fields</code>, <code>-f</code></dt>
 <dd> When this option is specified, the first line of the input file is considered as a header line. This option takes a comma-separated list of column-names from the first line. </dd>
 <p> For convenience, this option also accepts a comma-separated list of column numbers as well. Multiple &#8211;fields options are allowed, and both column names and numbers can be mixed together.</p>
-<dt><code>&#8211;from_tsv</code>, <code>&#8211;from-tsv</code></dt>
-<dd>
-</dd><dt><code>&#8211;to_tsv</code>, <code>&#8211;to-tsv</code></dt>
+<dt><code>--from_tsv</code>, <code>--from-tsv</code></dt>
+<dt><code>--to_tsv</code>, <code>--to-tsv</code></dt>
 <dd> Use tabs instead of commas as the delimiter. When <code>csv</code> has the input or output filenames available, this is inferred when they end with <tt>&quot;.tsv&quot;</tt>. To disable this dwimmery, you may say <tt>&quot;--to_tsv=0&quot;</tt> and <tt>&quot;--from_tsv=0&quot;</tt>.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> Text::CSV, Text::CSV_XS</p>

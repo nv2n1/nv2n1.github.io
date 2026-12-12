@@ -12,7 +12,7 @@ description: "savage – S3 Savage video driver"
 <pre><code>Section &#34;Device&#34;</code>
 <code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
 <code> Driver &#34;savage&#34;</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>savage </code> is an Xorg driver for the S3 Savage family video accelerator chips. 2D, 3D, and Xv acceleration is supported on all chips except the Savage2000 (2D only). Dualhead operation is supported on MX, IX, and SuperSavage chips. The <code>savage</code> driver supports PCI and AGP boards with the following chips:</p>
@@ -48,16 +48,14 @@ description: "savage – S3 Savage video driver"
 <p> The following driver <code>Options</code> are supported:</p>
 <dl>
 <dt><code>Option &#34;HWCursor&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;SWCursor&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
+<dt><code>Option &#34;SWCursor&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
 <dd>These two options interact to specify hardware or software cursor. If the SWCursor option is specified, any HWCursor setting is ignored. Thus, either &#34;HWCursor off&#34; or &#34;SWCursor on&#34; will force the use of the software cursor. On Savage/MX and Savage/IX chips which are connected to LCDs, a software cursor will be forced, because the Savage hardware cursor does not correctly track the automatic panel expansion feature. Default: hardware cursor.</dd>
 <dt><code>Option &#34;NoAccel&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
 <dd>Disable or enable acceleration. Default: acceleration is enabled.</dd>
 <dt><code>Option &#34;AccelMethod&#34; &#34;</code><i>string</i><code>&#34;</code></dt>
 <dd>Chooses between available acceleration architectures. Valid options are <code>XAA</code> and <code>EXA.</code> XAA is the traditional acceleration architecture and support for it is very stable. EXA is a newer acceleration architecture with better performance for the Render and Composite extensions, but the rendering code for it is newer and possibly unstable. The default is <code>XAA.</code></dd>
 <dt><code>Option &#34;Rotate&#34; &#34;CW&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;Rotate&#34; &#34;CCW&#34;</code></dt>
+<dt><code>Option &#34;Rotate&#34; &#34;CCW&#34;</code></dt>
 <dd>Rotate the desktop 90 degrees clockwise or counterclockwise. This option forces the ShadowFB option on, and disables acceleration and the RandR extension. Default: no rotation.</dd>
 <dt><code>Option &#34;ShadowFB&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
 <dd>Enable or disable use of the shadow framebuffer layer. This option disables acceleration. Default: off.</dd>

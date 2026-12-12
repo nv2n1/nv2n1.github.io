@@ -5,6 +5,7 @@ name: "mlx4dv_set_context_attr"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx4dv_set_context_attr/"
+description: "mlx4dv_set_context_attr - Set context attributes"
 ---
 
 mlx4dv_set_context_attr - Set context attributes 
@@ -12,8 +13,7 @@ mlx4dv_set_context_attr - Set context attributes
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx4dv.h&gt;
 int mlx4dv_set_context_attr(struct ibv_context *context,
                             enum mlx4dv_set_ctx_attr_type attr_type,
@@ -35,8 +35,7 @@ int mlx4dv_set_context_attr(struct ibv_context *context,
 </dt><dd> The type of the provided attribute.
 </dd><dt>attr
 </dt><dd> Pointer to the attribute to be set. ## attr_type
-</dd><dt>
-</dt><dd> 
+</dd><dd> 
 enum mlx4dv_set_ctx_attr_type {
     /* Attribute type uint8_t */
     MLX4DV_SET_CTX_ATTR_LOG_WQS_RANGE_SZ = 0,
@@ -46,8 +45,7 @@ enum mlx4dv_set_ctx_attr_type {
 </dt><dd> Change the LOG WQs Range size for RSS
 </dd><dt>MLX4DV_SET_CTX_ATTR_BUF_ALLOCATORS
 </dt><dd> Provide an external buffer allocator
-</dd><dt>
-</dt><dd> <pre><code>
+</dd><dd> <pre><code>
 struct mlx4dv_ctx_allocators {
     void *(*alloc)(size_t size, void *priv_data);
     void (*free)(void *ptr, void *priv_data);

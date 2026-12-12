@@ -16,12 +16,10 @@ description: "ppmtoxpm – convert a portable pixmap into an X11 pixmap"
 <p> Reads a portable pixmap as input. Produces X11 pixmap (version 3) as output which can be loaded directly by the XPM library. </p>
 <p> For example, to convert the file &quot;dot&quot; (found in /usr/include/X11/bitmaps), from xbm to xpm one could specify</p>
 <dl>
-<dt>
-</dt><dd> xbmtopbm dot | ppmtoxpm -name dot</dd></dl>
+<dd> xbmtopbm dot | ppmtoxpm -name dot</dd></dl>
 <p> or, with a rgb text file (in the local directory)</p>
 <dl>
-<dt>
-</dt><dd> xbmtopbm dot | ppmtoxpm -name dot -rgb rgb.txt </dd>
+<dd> xbmtopbm dot | ppmtoxpm -name dot -rgb rgb.txt </dd>
 </dl>
 <h2>OPTIONS</h2>
 <dl>
@@ -45,8 +43,8 @@ description: "ppmtoxpm – convert a portable pixmap into an X11 pixmap"
 <p> Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is hereby granted, provided that the above copyright notice appear in all copies and that both that copyright notice and this permission notice appear in supporting documentation. This software is provided &quot;as is&quot; without express or implied warranty. </p>
 <p> This tool was developed for Schlumberger Technologies, ATE Division, and with their permission is being made available to the public with the above copyright notice and permission notice. </p>
 <p> Upgraded to XPM2 by<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;Paul Breslaw, Mecasoft SA, Zurich, Switzerland&nbsp;(paul [at] mecazh.uu.ch)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;Thu Nov&nbsp;<wbr>&nbsp;8 16:01:17 1990 </p>
+&nbsp;&nbsp;&nbsp;Paul Breslaw, Mecasoft SA, Zurich, Switzerland&nbsp;(paul [at] mecazh.uu.ch)<br/>
+&nbsp;&nbsp;&nbsp;Thu Nov&nbsp;&nbsp;8 16:01:17 1990 </p>
 <p> Upgraded to XPM version 3 by<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;Arnaud Le Hors&nbsp;(lehors [at] mirsa.inria.fr)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;Tue Apr 9 1991 </p>
+&nbsp;&nbsp;&nbsp;Arnaud Le Hors&nbsp;(lehors [at] mirsa.inria.fr)<br/>
+&nbsp;&nbsp;&nbsp;Tue Apr 9 1991 </p>

@@ -4,6 +4,7 @@ name: "strreplace"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-strreplace/"
+description: "strreplace - Replace all occurrences of character in string."
 ---
 
 strreplace - Replace all occurrences of character in string.
@@ -15,7 +16,7 @@ strreplace - Replace all occurrences of character in string.
 <h2>Arguments</h2>
 
 <i>s</i>
-<dl><dd></dd><dd>The string to operate on.</dd></dl>
+<dl><dd>The string to operate on.</dd></dl>
  
 
  <i>old</i>

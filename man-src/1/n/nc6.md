@@ -83,29 +83,23 @@ description: "nc6 – network swiss army knife"
 <dd> The idle timeout is optional and is specified with the -t or &#8211;idle-timeout option. If no data is sent or received from the remote host in the specified time, nc6 will exit with a non-zero exit status. The default is to not timeout idle connections.</dd>
 <dt>*</dt>
 <dd> The hold timeouts specify how long the connection should be held open after a given endpoint can no longer be read from (because EOF was received). When the hold timeout occurs for a given endpoint, no more data is read from the opposite endpoint. After data read from the timed out endpoint has been sent, then the connection is closed and nc6 exits.</dd>
-<dt>
-</dt><dd> For example, setting the hold time of the local endpoint to 5 would cause reading from the remote system to stop 5 seconds after stdin is closed (eg. by using ^D to send EOF). All buffered data to be sent to the remote system is then sent, after which nc6 exits successfully (if no errors occurred).</dd>
-<dt>
-</dt><dd> By default, the hold timeout is disabled for the local endpoint (essentially an &#8216;infinite&#8217; timeout), and the hold timeout is set to 0 for the remote endpoint (an &#8216;instant&#8217; timeout). This means that nc6 effectively exits immediately when the read from the remote server is closed.</dd>
-<dt>
-</dt><dd> In half close mode (see &quot;HALF CLOSE&quot;) all hold timeouts are disabled by default.</dd></dl>
+<dd> For example, setting the hold time of the local endpoint to 5 would cause reading from the remote system to stop 5 seconds after stdin is closed (eg. by using ^D to send EOF). All buffered data to be sent to the remote system is then sent, after which nc6 exits successfully (if no errors occurred).</dd>
+<dd> By default, the hold timeout is disabled for the local endpoint (essentially an &#8216;infinite&#8217; timeout), and the hold timeout is set to 0 for the remote endpoint (an &#8216;instant&#8217; timeout). This means that nc6 effectively exits immediately when the read from the remote server is closed.</dd>
+<dd> In half close mode (see &quot;HALF CLOSE&quot;) all hold timeouts are disabled by default.</dd></dl>
 <h2>FILE TRANSFER</h2>
 <p> netcat6 can be used to transfer files and data streams efficiently, using the &#8216;-x&#8217; or &#8216;&#8211;transfer&#8217; command line option (or the &#8216;-X&#8217; and &#8216;&#8211;rev-transfer&#8217; equivalents for transfer in the opposite direction). For example, to transfer a file from machine &#8216;foo.example.com&#8217; to machine &#8216;bar.example.com&#8217;, one would use the following technique. On &#8216;bar&#8217;, set up a listening nc6 on any local port:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> bar$ nc6 -x -l -p 7676 &gt; targetfile </p>
 </dd></dl>
 <p> Then on &#8216;foo&#8217;, use nc6 to send the file to the listening nc6:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> foo$ nc6 -x bar.example.com 7676 &lt; sourcefile </p>
 </dd></dl>
 <p> You can also use file transfer mode to pipe the output of programs over networks. For example, you can use tar with nc6 to copy entire directories:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> bar$ nc6 -x -l -p 7676 | tar xpzf &#8211; </p>
 <p> foo$ tar cpzf &#8211; /home | nc6 -x bar.example.com 7676 </p>
 </dd></dl>
@@ -121,5 +115,5 @@ description: "nc6 – network swiss army knife"
 <h2>COPYRIGHT</h2>
 <p> GPL.</p>
 <h2>AUTHORS</h2>
-<p>&nbsp;<wbr>Mauro Tortonesi&nbsp;<wbr>&lt;mauro [at] deepspace6.net&gt;<br/>
-&nbsp;<wbr>Chris Leishman&nbsp;<wbr>&lt;chris [at] leishman.org&gt; The original netcat was written by a guy we know as the Hobbit &lt;hobbit [at] avian.org&gt;. </p>
+<p>&nbsp;Mauro Tortonesi&nbsp;&lt;mauro [at] deepspace6.net&gt;<br/>
+&nbsp;Chris Leishman&nbsp;&lt;chris [at] leishman.org&gt; The original netcat was written by a guy we know as the Hobbit &lt;hobbit [at] avian.org&gt;. </p>

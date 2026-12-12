@@ -10,12 +10,11 @@ description: "add_marker_len – compute the length of the marker in data area"
 <p>add_marker_len &#8211; compute the length of the marker in data area</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>u32 add_marker_len(struct nand_bbt_descr&nbsp;<wbr>*&nbsp;<wbr></code><i>td</i><code>);</code></dt></dl>
+<dt> <code>u32 add_marker_len(struct nand_bbt_descr&nbsp;*&nbsp;</code><i>td</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>td</i></p>
 <dl>
-<dd>
-</dd><dd>BBT descriptor used for computation</dd></dl>
+<dd>BBT descriptor used for computation</dd></dl>
 <h2>Description</h2>
 <p>The length will be 0 if the marker is located in OOB area.</p>
 <h2>Author</h2>

@@ -61,46 +61,40 @@ $ virt - filesystems - a win.img-- all-- long --uuid - h Name Type VFS Label Siz
 <p> For machine-readable output, use <i>&#8211;csv</i> to get Comma-Separated Values.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display brief help.</dd>
 <dt><code>-a</code> file</dt>
-<dd>
-</dd><dt><code>&#8211;add</code> file</dt>
+<dt><code>--add</code> file</dt>
 <dd> Add <i>file</i> which should be a disk image from a virtual machine. If the virtual machine has multiple block devices, you must supply all of them with separate <i>-a</i> options. </dd>
 <p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format=..</i> option.</p>
 <dt><code>-a </code><code>URI</code></dt>
-<dd>
-</dd><dt><code>&#8211;add </code><code>URI</code></dt>
+<dt><code>--add </code><code>URI</code></dt>
 <dd> Add a remote disk. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> Display everything. This is currently the same as specifying these options: <i>&#8211;filesystems</i>, <i>&#8211;extra</i>, <i>&#8211;partitions</i>, <i>&#8211;block-devices</i>, <i>&#8211;logical-volumes</i>, <i>&#8211;volume-groups</i>, <i>&#8211;physical-volumes</i>. (More may be added to this list in future). </dd>
 <p> See also <i>&#8211;long</i>.</p>
-<dt><code>&#8211;blkdevs</code></dt>
-<dd>
-</dd><dt><code>&#8211;block-devices</code></dt>
+<dt><code>--blkdevs</code></dt>
+<dt><code>--block-devices</code></dt>
 <dd> Display block devices.</dd>
 <dt><code>-c</code> URI</dt>
-<dd>
-</dd><dt><code>&#8211;connect</code> URI</dt>
+<dt><code>--connect</code> URI</dt>
 <dd> If using libvirt, connect to the given <i></i><i>URI</i><i></i>. If omitted, then we connect to the default libvirt hypervisor. </dd>
 <p> If you specify guest block devices directly (<i>-a</i>), then libvirt is not used at all.</p>
-<dt><code>&#8211;csv</code></dt>
+<dt><code>--csv</code></dt>
 <dd> Write out the results in CSV format (comma-separated values). This format can be imported easily into databases and spreadsheets, but read &#8220;NOTE ABOUT CSV FORMAT&#8221; below.</dd>
 <dt><code>-d</code> guest</dt>
-<dd>
-</dd><dt><code>&#8211;domain</code> guest</dt>
+<dt><code>--domain</code> guest</dt>
 <dd> Add all the disks from the named libvirt guest. Domain UUIDs can be used instead of names.</dd>
-<dt><code>&#8211;echo-keys</code></dt>
+<dt><code>--echo-keys</code></dt>
 <dd> When prompting for keys and passphrases, virt-filesystems normally turns echoing off so you cannot see what you are typing. If you are not worried about Tempest attacks and there is no one else in the room you can specify this flag to see what you are typing.</dd>
-<dt><code>&#8211;extra</code></dt>
+<dt><code>--extra</code></dt>
 <dd> This causes filesystems that are not ordinary, mountable filesystems to be displayed. This category includes swapspace, and filesystems that are empty or contain unknown data. </dd>
 <p> This option implies <i>&#8211;filesystems</i>.</p>
-<dt><code>&#8211;filesystems</code></dt>
+<dt><code>--filesystems</code></dt>
 <dd> Display mountable filesystems. If no display option was selected then this option is implied. </dd>
 <p> With <i>&#8211;extra</i>, non-mountable filesystems are shown too.</p>
-<dt><code>&#8211;format=raw|qcow2|..</code></dt>
-<dd>
-</dd><dt><code>&#8211;format</code></dt>
+<dt><code>--format=raw|qcow2|..</code></dt>
+<dt><code>--format</code></dt>
 <dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>&#8211;format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
 <p> For example: </p>
 <pre>
@@ -113,55 +107,43 @@ $ virt - filesystems - a win.img-- all-- long --uuid - h Name Type VFS Label Siz
 <p> forces raw format (no auto-detection) for <i>disk.img</i> and reverts to auto-detection for <i>another.img</i>. </p>
 <p> If you have untrusted raw-format guest disk images, you should use this option to specify the disk format. This avoids a possible security problem with malicious guests (CVE-2010-3851).</p>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;human-readable</code></dt>
+<dt><code>--human-readable</code></dt>
 <dd> In <i>&#8211;long</i> mode, display sizes in human-readable format.</dd>
-<dt><code>&#8211;keys-from-stdin</code></dt>
+<dt><code>--keys-from-stdin</code></dt>
 <dd> Read key or passphrase parameters from stdin. The default is to try to read passphrases from the user by opening <i>/dev/tty</i>.</dd>
 <dt><code>-l</code></dt>
-<dd>
-</dd><dt><code>&#8211;long</code></dt>
+<dt><code>--long</code></dt>
 <dd> Display extra columns of data (&#8220;long format&#8221;). </dd>
 <p> A title row is added unless you also specify <i>&#8211;no-title</i>. </p>
 <p> The extra columns displayed depend on what output you select, and the ordering of columns may change in future versions. Use the title row, <i>&#8211;csv</i> output and/or <i>csvtool</i>(1) to match columns to data in external programs. </p>
 <p> Use <i>-h</i> if you want sizes to be displayed in human-readable format. The default is to show raw numbers of <i>bytes</i>. </p>
 <p> Use <i>&#8211;uuid</i> to display UUIDs too.</p>
-<dt><code>&#8211;lvs</code></dt>
-<dd>
-</dd><dt><code>&#8211;logvols</code></dt>
-<dd>
-</dd><dt><code>&#8211;logical-volumes</code></dt>
+<dt><code>--lvs</code></dt>
+<dt><code>--logvols</code></dt>
+<dt><code>--logical-volumes</code></dt>
 <dd> Display LVM logical volumes. In this mode, these are displayed irrespective of whether the LVs contain filesystems.</dd>
-<dt><code>&#8211;no-title</code></dt>
+<dt><code>--no-title</code></dt>
 <dd> In <i>&#8211;long</i> mode, don&#8217;t add a title row. </dd>
 <p> Note that the order of the columns is not fixed, and may change in future versions of virt-filesystems, so using this option may give you unexpected surprises.</p>
-<dt><code>&#8211;parts</code></dt>
-<dd>
-</dd><dt><code>&#8211;partitions</code></dt>
+<dt><code>--parts</code></dt>
+<dt><code>--partitions</code></dt>
 <dd> Display partitions. In this mode, these are displayed irrespective of whether the partitions contain filesystems.</dd>
-<dt><code>&#8211;pvs</code></dt>
-<dd>
-</dd><dt><code>&#8211;physvols</code></dt>
-<dd>
-</dd><dt><code>&#8211;physical-volumes</code></dt>
+<dt><code>--pvs</code></dt>
+<dt><code>--physvols</code></dt>
+<dt><code>--physical-volumes</code></dt>
 <dd> Display LVM physical volumes.</dd>
-<dt><code>&#8211;uuid</code></dt>
-<dd>
-</dd><dt><code>&#8211;uuids</code></dt>
+<dt><code>--uuid</code></dt>
+<dt><code>--uuids</code></dt>
 <dd> In <i>&#8211;long</i> mode, display UUIDs as well.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enable verbose messages for debugging.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version number and exit.</dd>
-<dt><code>&#8211;vgs</code></dt>
-<dd>
-</dd><dt><code>&#8211;volgroups</code></dt>
-<dd>
-</dd><dt><code>&#8211;volume-groups</code></dt>
+<dt><code>--vgs</code></dt>
+<dt><code>--volgroups</code></dt>
+<dt><code>--volume-groups</code></dt>
 <dd> Display LVM volume groups.</dd>
 <dt><code>-x</code></dt>
 <dd> Enable tracing of libguestfs API calls.</dd></dl>

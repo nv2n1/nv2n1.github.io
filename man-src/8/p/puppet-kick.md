@@ -22,7 +22,7 @@ description: "puppet-kick – Remotely control puppet agent"
 <p> The specific changes required are:</p>
 <dl>
 <dt>&bull;</dt>
-<dd>Set <code>listen = true</code> in the agent&#8217;s <code>puppet.conf</code> file (or <code>&#8211;listen</code> on the command line)</dd>
+<dd>Set <code>listen = true</code> in the agent&#8217;s <code>puppet.conf</code> file (or <code>--listen</code> on the command line)</dd>
 <dt>&bull;</dt>
 <dd>Configure the node&#8217;s firewall to allow incoming connections on port 8139</dd>
 <dt>&bull;</dt>
@@ -33,8 +33,7 @@ description: "puppet-kick – Remotely control puppet agent"
  method save
  auth any
  allow workstation.example.com</pre>
-</dd><dd>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> This example would allow the machine <code>workstation.example.com</code> to trigger a Puppet run; adjust the &quot;allow&quot; directive to suit your site. You may also use <code>allow *</code> to allow anyone to trigger a Puppet run, but that makes it possible to interfere with your site by triggering excessive Puppet runs. </p>
 <p> See <code><a rel="nofollow" href="http://docs.puppetlabs.com/guides/rest_auth_conf.html">http://docs.puppetlabs.com/guides/rest_auth_conf.html</a></code> for more details about security settings.</p>
 <h2>Options</h2>

@@ -11,22 +11,22 @@ description: "pactl – Control a running PulseAudio sound server"
 <p> pactl &#8211; Control a running PulseAudio sound server </p>
 <h2>SYNOPSIS</h2>
 <p> <code>pactl [</code><i>options</i><code>] </code><i>COMMAND</i><code> [</code><i>ARGS &#8230;</i><code>] </p>
-<p> pactl &#8211;help </p>
-<p> pactl &#8211;version </code></p>
+<p> pactl --help </p>
+<p> pactl --version </code></p>
 <h2>DESCRIPTION</h2>
 <p> <i>pactl</i> can be used to issue control commands to the PulseAudio sound server. </p>
 <p> <i>pactl</i> only exposes a subset of the available operations. For the full set use the <code><a href="/docs/linux/man/1-pacmd/">pacmd</a>(1)</code>.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h | &#8211;help</code></dt>
+<dt><code>-h | --help</code></dt>
 <dd> Show help.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version information.</dd>
-<dt><code>-s | &#8211;server</code><i>=SERVER</i></dt>
+<dt><code>-s | --server</code><i>=SERVER</i></dt>
 <dd> Choose the server to connect to.</dd>
-<dt><code>-f | &#8211;format</code><i>=FORMAT</i></dt>
+<dt><code>-f | --format</code><i>=FORMAT</i></dt>
 <dd> Choose output format, available options are &quot;text&quot; or &quot;json&quot;.</dd>
-<dt><code>-n | &#8211;client-name</code><i>=NAME</i></dt>
+<dt><code>-n | --client-name</code><i>=NAME</i></dt>
 <dd> Specify the client name <i>pactl</i> shall pass to the server when connecting.</dd></dl>
 <h2>COMMANDS</h2>
 <p> When supplied as arguments to the commands below, the special names @DEFAULT_SINK@, @DEFAULT_SOURCE@ and @DEFAULT_MONITOR@ can be used to specify the default sink, source and monitor respectively.</p>

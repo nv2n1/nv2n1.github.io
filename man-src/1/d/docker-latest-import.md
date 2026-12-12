@@ -10,22 +10,21 @@ description: "docker-import – Create an empty filesystem image and import the 
 
 <p> docker-import &#8211; Create an empty filesystem image and import the contents of the tarball (.tar, .tar.gz, .tgz, .bzip, .tar.xz, .txz) into it, then optionally tag it. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker import</code> [<code>-c</code>|<code>&#8211;change</code>[=<i>[]</i>]] [<code>-m</code>|<code>&#8211;message</code>[=<i>MESSAGE</i>]] [<code>&#8211;help</code>] file|URL|<code>&#8211;</code>[REPOSITORY[:TAG]] </p>
+<p> <code>docker import</code> [<code>-c</code>|<code>--change</code>[=<i>[]</i>]] [<code>-m</code>|<code>--message</code>[=<i>MESSAGE</i>]] [<code>--help</code>] file|URL|<code>--</code>[REPOSITORY[:TAG]] </p>
 <h2>OPTIONS</h2>
-<p> <code>-c</code>, <code>&#8211;change</code>=[]<br/>
+<p> <code>-c</code>, <code>--change</code>=[]<br/>
 Apply specified Dockerfile instructions while importing the image<br/>
 Supported Dockerfile instructions: CMD|ENTRYPOINT|ENV|EXPOSE|ONBUILD|USER|VOLUME|WORKDIR </p>
-<p> <code>&#8211;help</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Print usage statement </p>
-<p> <code>-m</code>, <code>&#8211;message</code>=&quot;&quot;<br/>
+<p> <code>--help</code><br/>
+&nbsp;&nbsp;Print usage statement </p>
+<p> <code>-m</code>, <code>--message</code>=&quot;&quot;<br/>
 Set commit message for imported image </p>
 <h2>DESCRIPTION</h2>
 <p> Create a new filesystem image from the contents of a tarball (.tar, .tar.gz, .tgz, .bzip, .tar.xz, .txz) into it, then optionally tag it. </p>
 <h2>EXAMPLES</h2>
 <h2>Import from a remote location</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # docker import <a rel="nofollow" href="http://example.com/exampleimage.tgz">http://example.com/exampleimage.tgz</a> example/imagerepo
 </pre>
@@ -33,24 +32,21 @@ Set commit message for imported image </p>
 <h2>Import from a local file</h2>
 <p> Import to docker via pipe and stdin: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # cat exampleimage.tgz | docker import - example/imagelocal
 </pre>
 </dd></dl>
 <p> Import with a commit message. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # cat exampleimage.tgz | docker import --message &quot;New image imported from tarball&quot; - exampleimagelocal:new
 </pre>
 </dd></dl>
 <p> Import to a Docker image from a local file. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # docker import /path/to/exampleimage.tgz 
 </pre>
@@ -58,16 +54,14 @@ Set commit message for imported image </p>
 <h2>Import from a local file and tag</h2>
 <p> Import to docker via pipe and stdin: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # cat exampleimageV2.tgz | docker import - example/imagelocal:V-2.0
 </pre>
 </dd></dl>
 <h2>Import from a local directory</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # tar -c . | docker import - exampleimagedir
 </pre>
@@ -75,8 +69,7 @@ Set commit message for imported image </p>
 <h2>Apply specified Dockerfile instructions while importing the image</h2>
 <p> This example sets the docker image ENV variable DEBUG to true by default. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # tar -c . | docker import -c=&quot;ENV DEBUG true&quot; - exampleimagedir
 </pre>

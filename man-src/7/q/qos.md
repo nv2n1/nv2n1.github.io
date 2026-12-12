@@ -23,7 +23,7 @@ description: "qos – Quality of Service specification"
 <dt><code>aal0</code></dt>
 <dd>(&quot;raw ATM&quot;)</dd>
 <dt><code>aal5</code></dt>
-<dd></dd></dl>
+</dl>
 <p> If both, the traffic class and the AAL type are specified, they are separated by a comma. </p>
 <p> If more parameters are supplied, the traffic class and AAL type must be followed by a colon. Traffic parameters can be specified independently for the transmit and the receive direction. Their parameter lists are prefixed with <code>tx:</code> and <code>rx:</code>, respectively. If both parameter lists are present, the <code>tx:</code> list must precede the <code>rx:</code> list. If a parameter is equal for both directions, it can be placed in a common parameter list (without prefix). The general format is as follows: </p>
 <p> <i>class_and_aal</i><code>:</code><i>common_list</i>,tx:<i>list</i><code>,rx:</code><i>list</i> </p>

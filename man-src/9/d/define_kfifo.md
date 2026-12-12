@@ -14,8 +14,7 @@ description: "DEFINE_KFIFO – macro to define and initialize a fifo"
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>name of the declared fifo datatype</dd></dl>
+<dd>name of the declared fifo datatype</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>type of the fifo elements</dd></dl>

@@ -4,6 +4,7 @@ name: "ncl_ppunpo"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ppunpo/"
+description: "PPUNPO - generates and returns the boundary of the \"union\" polygon, which consists of all points that are inside either or both of the clip polygon and the..."
 ---
 
 PPUNPO - generates and returns the boundary of the &quot;union&quot; polygon, which consists of all points that are inside either or both of the clip polygon and the subject polygon.

@@ -4,6 +4,7 @@ name: "pmix_init"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-pmix_init/"
+description: "PMIx_Init - Initialize the PMIx Client"
 ---
 
 PMIx_Init - Initialize the PMIx Client

@@ -4,6 +4,7 @@ name: "ncl_lined"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_lined/"
+description: "LINED - Draws a line segment between two points whose user coordinates are given."
 ---
 
 LINED - Draws a line segment between two points whose user coordinates are given. 

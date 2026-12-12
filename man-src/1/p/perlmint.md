@@ -5,6 +5,7 @@ name: "perlmint"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlmint/"
+description: "README.mint - Perl version 5 on Atari MiNT"
 ---
 
 README.mint - Perl version 5 on Atari MiNT 

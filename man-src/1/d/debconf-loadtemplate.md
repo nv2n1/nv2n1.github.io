@@ -5,6 +5,7 @@ name: "debconf-loadtemplate"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-debconf-loadtemplate/"
+description: "debconf-loadtemplate - load template file into debconf database"
 ---
 
 debconf-loadtemplate - load template file into debconf database 

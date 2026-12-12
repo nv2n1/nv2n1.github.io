@@ -106,61 +106,61 @@ bwm-ng -o csv -c 0
 <h3>INPUT</h3>
 <p> These options specify the method to gather the data as well as different options for them.</p>
 <dl>
-<dt><code>-i, &#8211;input </code><i>method</i></dt>
+<dt><code>-i, --input </code><i>method</i></dt>
 <dd> selects which method to use. It can be one of the above (see <code>INPUT METHODS</code>) if support for it was compiled in.</dd>
-<dt><code>-f, &#8211;procfile </code><i>filename</i></dt>
+<dt><code>-f, --procfile </code><i>filename</i></dt>
 <dd> selects the file to parse in <code>proc input method</code>. This is usually <i>/proc/net/dev</i>.</dd>
-<dt><code> &#8211;diskstatsfile </code><i>filename</i></dt>
+<dt><code> --diskstatsfile </code><i>filename</i></dt>
 <dd> selects the file to parse in <code>disk input method</code>. This is usually <i>/proc/diskstats</i>.</dd>
-<dt><code> &#8211;partitionsfile </code><i>filename</i></dt>
+<dt><code> --partitionsfile </code><i>filename</i></dt>
 <dd> selects the file to parse in <code>disk input method</code> on older Kernel. This is usually <i>/proc/partitions</i>.</dd>
-<dt><code>-n, &#8211;netstat </code><i>path</i></dt>
+<dt><code>-n, --netstat </code><i>path</i></dt>
 <dd> specifies the binary to execute for <code>netstat input method</code>. Because this may be a security flaw support for this option is <i>not</i> compiled in <code>bwm-ng </code> by default. </dd>
 </dl>
 <h3>OUTPUT</h3>
 <p> These options select the way to output the data and several options for the output.</p>
 <dl>
-<dt><code>-o, &#8211;output </code><i>method</i></dt>
+<dt><code>-o, --output </code><i>method</i></dt>
 <dd> selects which method to use for output. It can be one of the above (see <code>OUTPUT METHODS</code>) if support for it was compiled in.</dd>
-<dt><code>-u, &#8211;unit </code><i>value</i></dt>
+<dt><code>-u, --unit </code><i>value</i></dt>
 <dd> selects which unit to show. It can be one of <i>bytes</i>, <i>bits</i>, <i>packets</i> or <i>errors</i>.</dd>
-<dt><code>-T, &#8211;type </code><i>value</i></dt>
+<dt><code>-T, --type </code><i>value</i></dt>
 <dd> specifies the type of stats to show. Use one of <i>rate</i> for the current rate/s, <i>max</i> for the maximal value achieved since startup of <code>bwm-ng</code>, <i>sum</i> for the total sum counted since startup of <code>bwm-ng</code> or <i>avg</i> for the average over the last 30 seconds.</dd>
-<dt><code>-c, &#8211;count </code><i>number</i></dt>
+<dt><code>-c, --count </code><i>number</i></dt>
 <dd> number of outputs for <i>Plain</i> and <i>CSV</i> output mode. Use &#8216;1&#8217; for once single output. Using &#8216;0&#8217; in <i>CSV</i> mode will skip first output that always consists of zero values.</dd>
-<dt><code>-C, &#8211;csvchar </code><i>char</i></dt>
+<dt><code>-C, --csvchar </code><i>char</i></dt>
 <dd> specifies the delimiter char for <i>CSV</i> mode. The default is &#8216;;&#8217;.</dd>
-<dt><code>-F, &#8211;outfile </code><i>filename</i></dt>
+<dt><code>-F, --outfile </code><i>filename</i></dt>
 <dd> specifies the use of a <i>outfile</i> instead of <i>stdout</i>. This option only affects <i>CSV</i> and <i>HTML</i> mode.</dd>
-<dt><code>-R, &#8211;htmlrefresh </code><i>seconds</i></dt>
+<dt><code>-R, --htmlrefresh </code><i>seconds</i></dt>
 <dd> sets the <i>HTML</i> Meta refresh field to seconds in <i>HTML</i> mode. This will result in a reload of the page every <i>n</i> seconds by the browser. If this is set you want to use <i>&#8211;htmlheader</i> as well.</dd>
-<dt><code>-H, &#8211;htmlheader </code><i>[value]</i></dt>
+<dt><code>-H, --htmlheader </code><i>[value]</i></dt>
 <dd> if this option is used, <code>bwm-ng</code> will print the correct <i>HTML</i> header (&lt;html&gt;&lt;/html&gt;) including Meta fields before and after data. This is only useful in <i>HTML</i> mode. <i>value</i> can be 0 (off) or 1 (on), if the value is not given &#8216;1&#8217; is used.</dd>
-<dt><code>-N, &#8211;ansiout </code></dt>
+<dt><code>-N, --ansiout </code></dt>
 <dd> disable ANSI Codes for Plain output.</dd>
-<dt><code> &#8211;longdisknames </code></dt>
+<dt><code> --longdisknames </code></dt>
 <dd> show long realnames of disks in Darwin (ioservice input) </dd>
 </dl>
 <h3>OTHER</h3>
 <p> These options specify the general behavior of <code>bwm-ng</code>.</p>
 <dl>
-<dt><code>-t, &#8211;timeout </code><i>msec</i></dt>
+<dt><code>-t, --timeout </code><i>msec</i></dt>
 <dd> displays and gathers stats every <i>n</i> msec (1msec = 1/1000sec). The default is 500msec.</dd>
-<dt><code>-d, &#8211;dynamic </code><i>[value]</i></dt>
+<dt><code>-d, --dynamic </code><i>[value]</i></dt>
 <dd> shows bytes and bits with dynamic unit like K, M or G (Kilo, Mega, Giga). <i>value</i> can be 0 (off) or 1 (on), without a value &#8216;1&#8217; is used.</dd>
-<dt><code>-a, &#8211;allif </code><i>[mode]</i></dt>
+<dt><code>-a, --allif </code><i>[mode]</i></dt>
 <dd> specifies whether only up and selected interfaces (<i>mode</i>=0), all which are up but maybe not selected (<i>mode</i>=1) or all, even down and not selected interfaces (<i>mode</i>=2). If no interface list given (<i>&#8211;interfaces</i>) <i>mode</i>=1 and <i>mode</i>=2 are the same.</dd>
-<dt><code>-I, &#8211;interfaces </code><i>list</i></dt>
+<dt><code>-I, --interfaces </code><i>list</i></dt>
 <dd> show only interfaces which are in this comma separated list (<code>whitelist</code>). If the list is prefixed by a &#8216;%&#8217; its meaning is negated and interfaces in this list are hidden from output (<code>blacklist</code>). (Example: %eth0,tun0)</dd>
-<dt><code>-S, &#8211;sumhidden </code><i>[value]</i></dt>
+<dt><code>-S, --sumhidden </code><i>[value]</i></dt>
 <dd> if given and the optional value is not 0, count also hidden and not shown interfaces for total value.</dd>
-<dt><code>-A, &#8211;avglength </code><i>seconds</i></dt>
+<dt><code>-A, --avglength </code><i>seconds</i></dt>
 <dd> sets the span in which the stats for average mode are collected. Default is 30 seconds or 2*<i>timeout</i>.</dd>
-<dt><code>-D, &#8211;daemon </code><i>[value]</i></dt>
+<dt><code>-D, --daemon </code><i>[value]</i></dt>
 <dd> fork into background and daemonize if given and the optional value is not 0. This only affects <i>HTML</i> and <i>CSV</i> mode and <i>&#8211;outfile</i> is required.</dd>
-<dt><code>-h, &#8211;help </code><i></i></dt>
+<dt><code>-h, --help </code><i></i></dt>
 <dd> show a help of command line options.</dd>
-<dt><code>-V, &#8211;version </code><i></i></dt>
+<dt><code>-V, --version </code><i></i></dt>
 <dd> print version info </dd>
 </dl>
 <h2>CONFIGFILE</h2>

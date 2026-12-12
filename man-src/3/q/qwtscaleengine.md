@@ -189,8 +189,7 @@ description: "QwtScaleEngine –"
 <p> Margins can be used to leave a minimum amount of space between the enclosed intervals and the boundaries of the scale. </p>
 <p> <code>Warning:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd><code>QwtLogScaleEngine</code> measures the margins in decades.</dd></dl>
 </dl>

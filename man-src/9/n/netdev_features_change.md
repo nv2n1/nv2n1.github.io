@@ -4,6 +4,7 @@ name: "netdev_features_change"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_features_change/"
+description: "netdev_features_change - device changes features"
 ---
 
 netdev_features_change - device changes features
@@ -15,7 +16,7 @@ netdev_features_change - device changes features
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device to cause notification</dd></dl>
+<dl><dd>device to cause notification</dd></dl>
 
 <h2>Description</h2>
 

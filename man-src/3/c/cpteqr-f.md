@@ -33,7 +33,7 @@ description: "cpteqr.f –"
  tridiagonal form, however, may preclude the possibility of obtaining
  high relative accuracy in the small eigenvalues of the original
  matrix, if these eigenvalues range over many orders of magnitude.)</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>COMPZ</i> </dd>
@@ -85,7 +85,7 @@ description: "cpteqr.f –"
  &gt; N the SVD algorithm failed to converge;
  if INFO = N+i, i off-diagonal elements of the
  bidiagonal factor did not converge to zero.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

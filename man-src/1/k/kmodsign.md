@@ -10,7 +10,7 @@ description: "kmodsign – Kernel module signing tool"
 
 <p> kmodsign &#8211; Kernel module signing tool </p>
 <h2>SYNOPSIS</h2>
-<p> <code>kmodsign</code> [<i>,-dpkD/</i>] <i>,&lt;hash algo&gt; &lt;key&gt; &lt;x509&gt; &lt;module&gt; /</i>[<i>,&lt;dest&gt;/</i>]</p>
+<p> <code>kmodsign</code> [<i>-dpkD</i>] <i>&lt;hash algo&gt; &lt;key&gt; &lt;x509&gt; &lt;module&gt; </i>[<i>&lt;dest&gt;</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> Sign a kernel module image for use with an enforcing kernel.</p>
 <h2>OPTIONS</h2>

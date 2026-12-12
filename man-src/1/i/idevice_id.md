@@ -15,23 +15,23 @@ description: "idevice_id – Prints device name or a list of attached devices."
 <p> Prints device name or a list of attached devices. The UDID is a 40-digit hexadecimal number of the device for which the name should be retrieved. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-l, &#8211;list</code></dt>
+<dt><code>-l, --list</code></dt>
 <dd> list UDID of all attached devices</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> enable communication debugging.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> prints usage information.</dd>
 </dl>
 <h2>AUTHORS</h2>
-<p>&nbsp;<wbr>Zach C. </p>
-<p>&nbsp;<wbr>Jonathan Beck </p>
-<p>&nbsp;<wbr>Matt Colyer </p>
-<p>&nbsp;<wbr>Martin Aumueller </p>
-<p>&nbsp;<wbr>Christophe Fergeau </p>
-<p>&nbsp;<wbr>Martin S. </p>
-<p>&nbsp;<wbr>Paul Sladen </p>
-<p>&nbsp;<wbr>Patrick Walton </p>
-<p>&nbsp;<wbr>Zoltan Balaton </p>
-<p>&nbsp;<wbr>Nikias Bassen </p>
-<p>&nbsp;<wbr>Todd Zullinger </p>
+<p>&nbsp;Zach C. </p>
+<p>&nbsp;Jonathan Beck </p>
+<p>&nbsp;Matt Colyer </p>
+<p>&nbsp;Martin Aumueller </p>
+<p>&nbsp;Christophe Fergeau </p>
+<p>&nbsp;Martin S. </p>
+<p>&nbsp;Paul Sladen </p>
+<p>&nbsp;Patrick Walton </p>
+<p>&nbsp;Zoltan Balaton </p>
+<p>&nbsp;Nikias Bassen </p>
+<p>&nbsp;Todd Zullinger </p>
 <p> Man page written to conform with Debian by Julien Lavergne. </p>

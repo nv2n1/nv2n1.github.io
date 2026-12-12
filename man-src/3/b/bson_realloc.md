@@ -28,8 +28,7 @@ bson_realloc(void *mem,
 <p> If there was a failure to allocate <code>num_bytes</code> bytes, the process will be aborted. </p>
 <p> <code>NOTE</code></p>
 <dl>
-<dt>
-</dt><dd> This function will abort on failure to allocate memory.</dd></dl>
+<dd> This function will abort on failure to allocate memory.</dd></dl>
 <h2>RETURNS</h2>
 <p> A pointer to a memory region which <code>HAS NOT</code> been zeroed. </p>
 <h2>COLOPHON</h2>

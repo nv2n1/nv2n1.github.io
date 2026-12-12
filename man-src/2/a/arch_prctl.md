@@ -22,13 +22,11 @@ int arch_prctl(int code, unsigned long *addr);
 <dl>
 <dt><code>ARCH_SET_CPUID</code> (since Linux 4.12)</dt>
 <dd> Enable (<i>addr != 0</i>) or disable (<i>addr == 0</i>) the <i>cpuid</i> instruction for the calling thread. The instruction is enabled by default. If disabled, any execution of a <i>cpuid</i> instruction will instead generate a <code>SIGSEGV</code> signal. This feature can be used to emulate <i>cpuid</i> results that differ from what the underlying hardware would have produced (e.g., in a paravirtualization setting).</dd>
-<dt>
-</dt><dd> The <code>ARCH_SET_CPUID</code> setting is preserved across <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) and <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) but reset to the default (i.e., <i>cpuid</i> enabled) on <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2).</dd>
+<dd> The <code>ARCH_SET_CPUID</code> setting is preserved across <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) and <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) but reset to the default (i.e., <i>cpuid</i> enabled) on <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2).</dd>
 <dt><code>ARCH_GET_CPUID</code> (since Linux 4.12)</dt>
 <dd> Return the setting of the flag manipulated by <code>ARCH_SET_CPUID</code> as the result of the system call (1 for enabled, 0 for disabled). <i>addr</i> is ignored.</dd>
 <dt>Subfunctions for x86-64 only are:</dt>
-<dd>
-</dd><dt><code>ARCH_SET_FS</code></dt>
+<dt><code>ARCH_SET_FS</code></dt>
 <dd> Set the 64-bit base for the <i>FS</i> register to <i>addr</i>.</dd>
 <dt><code>ARCH_GET_FS</code></dt>
 <dd> Return the 64-bit base value for the <i>FS</i> register of the calling thread in the <i>unsigned long</i> pointed to by <i>addr</i>.</dd>

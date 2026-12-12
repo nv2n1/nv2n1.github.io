@@ -4,6 +4,7 @@ name: "stdweibull_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdweibull_distributionreset/"
+description: "std::weibull_distribution<RealType>::reset - std::weibull_distribution<RealType>::reset"
 ---
 
 std::weibull_distribution&lt;RealType&gt;::reset - std::weibull_distribution&lt;RealType&gt;::reset

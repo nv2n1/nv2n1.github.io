@@ -4,6 +4,7 @@ name: "rpc_remove_pipe_dir_object"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_remove_pipe_dir_object/"
+description: "rpc_remove_pipe_dir_object - remove a rpc_pipe_dir_object from a directory"
 ---
 
 rpc_remove_pipe_dir_object - remove a rpc_pipe_dir_object from a directory
@@ -15,7 +16,7 @@ rpc_remove_pipe_dir_object - remove a rpc_pipe_dir_object from a directory
 <h2>Arguments</h2>
 
 <i>net</i>
-<dl><dd></dd><dd>pointer to struct net</dd></dl>
+<dl><dd>pointer to struct net</dd></dl>
  
 
  <i>pdh</i>

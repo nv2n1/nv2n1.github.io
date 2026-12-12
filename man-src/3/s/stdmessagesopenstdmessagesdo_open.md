@@ -4,6 +4,7 @@ name: "stdmessagesopenstdmessagesdo_open"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmessagesopenstdmessagesdo_open/"
+description: "std::messages<CharT>::open,std::messages<CharT>::do_open - std::messages<CharT>::open,std::messages<CharT>::do_open"
 ---
 
 std::messages&lt;CharT&gt;::open,std::messages&lt;CharT&gt;::do_open - std::messages&lt;CharT&gt;::open,std::messages&lt;CharT&gt;::do_open
@@ -57,8 +58,8 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;&quot;No match&quot; in German: Keine Übereinstimmung 
-&nbsp;<wbr>&nbsp;&quot;Memory exhausted&quot; in German: Speicher erschöpft
+&nbsp;&nbsp;&quot;No match&quot; in German: Keine Übereinstimmung 
+&nbsp;&nbsp;&quot;Memory exhausted&quot; in German: Speicher erschöpft
 
 <h2>See also</h2>
 

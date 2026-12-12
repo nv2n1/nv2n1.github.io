@@ -10,7 +10,7 @@ description: "rancid-run – run rancid for each of the groups"
 
 <p> rancid-run &#8211; run rancid for each of the groups</p>
 <h2>SYNOPSIS</h2>
-<p> <code>rancid-run</code> [<code>-V</code>] [<code>-f&nbsp;<wbr></code>rancid.conf]&nbsp;<wbr>[<code>-f&nbsp;<wbr></code>rancid.conf]&nbsp;<wbr>[<code>-m&nbsp;<wbr></code>mail_rcpt]&nbsp;<wbr>[<code>-r&nbsp;<wbr></code>device_name]&nbsp;<wbr>[group [group &#8230;]]</p>
+<p> <code>rancid-run</code> [<code>-V</code>] [<code>-f&nbsp;</code>rancid.conf]&nbsp;[<code>-f&nbsp;</code>rancid.conf]&nbsp;[<code>-m&nbsp;</code>mail_rcpt]&nbsp;[<code>-r&nbsp;</code>device_name]&nbsp;[group [group &#8230;]]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>rancid-run</code> is a <i><a href="/docs/linux/man/1-sh/">sh</a></i>(1) script to run <i><a href="/docs/linux/man/1-rancid/">rancid</a></i>(1) for a set of rancid group(s). </p>
 <p> <code>rancid-run</code> reads <code><a href="/docs/linux/man/5-rancid-conf/">rancid.conf</a></code>(5) to configure itself, then uses <i><a href="/docs/linux/man/1-control_rancid/">control_rancid</a></i>(1) to run <i><a href="/docs/linux/man/1-rancid/">rancid</a></i>(1) for each rancid group. The set of rancid groups can either be provided as command-line arguments or via the <i>LIST_OF_GROUPS</i> variable in <code><a href="/docs/linux/man/5-rancid-conf/">rancid.conf</a></code>(5), if the group argument is omitted. </p>

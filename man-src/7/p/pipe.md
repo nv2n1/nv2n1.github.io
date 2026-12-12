@@ -60,10 +60,8 @@ description: "pipe – overview of pipes and FIFOs"
 <dd>Starting with Linux 4.9, checks against the limits are performed only when increasing a pipe&#8217;s capacity; an unprivileged user can always decrease a pipe&#8217;s capacity.</dd>
 <dt>(3)</dt>
 <dd>The accounting and checking against the limits were done as follows:</dd>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>(a)</dt>
 <dd>Test whether the user has exceeded the limit.</dd>
 <dt>(b)</dt>

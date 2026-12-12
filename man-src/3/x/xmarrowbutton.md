@@ -212,8 +212,7 @@ description: "XmArrowButton — The ArrowButton widget class"
 <dt><code>XmNarrowDirection</code></dt>
 <dd>Sets the arrow direction. The values for this resource are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmARROW_UP</code></dd>
 <dt> &bull;</dt>

@@ -10,7 +10,7 @@ description: "flumotion-worker – streaming media server worker"
 
 <p> flumotion-worker &#8211; streaming media server worker</p>
 <h2>SYNOPSIS</h2>
-<p> <code>flumotion-worker</code> [ <code>&#8211;</code> ] [ <code>&#8211;debug</code> <i>debug configuration</i> ] [ <code>-L</code> <i>logdir</i> ] [ <code>-R</code> <i>rundir</i> ] [ <code>-H</code> <i>host</i> ] [ <code>-P</code> <i>port</i> ] [ <code>-T</code> <i>protocol</i> ] [ <code>-n</code> <i>name</i> ] [ <code>-D</code> ] [ <code>&#8211;daemonize-to=</code> <i>directory</i> ] [ <code>-F</code> <i>ports</i> | <code>&#8211;random-feederports</code> ] <code>-u username</code> <code>-p password</code> </p>
+<p> <code>flumotion-worker</code> [ <code>--</code> ] [ <code>--debug</code> <i>debug configuration</i> ] [ <code>-L</code> <i>logdir</i> ] [ <code>-R</code> <i>rundir</i> ] [ <code>-H</code> <i>host</i> ] [ <code>-P</code> <i>port</i> ] [ <code>-T</code> <i>protocol</i> ] [ <code>-n</code> <i>name</i> ] [ <code>-D</code> ] [ <code>--daemonize-to=</code> <i>directory</i> ] [ <code>-F</code> <i>ports</i> | <code>--random-feederports</code> ] <code>-u username</code> <code>-p password</code> </p>
 <h2>DESCRIPTION</h2>
 <p> <code>flumotion-worker</code> is the part of flumotion that actually performs all the real work of encoding, streaming, etc. In a flumotion system, there will be a single manager, and could be several workers running on different systems (this is useful to distribute the load of, for instance, video encoding). You need to have a minimum of one worker for flumotion to function correctly. </p>
 <p> You should start flumotion-manager first, then connect flumotion-worker to the running manager. </p>
@@ -51,16 +51,14 @@ description: "flumotion-worker – streaming media server worker"
 <p> In the unlikely event of something in flumotion not working, you might want to debug it. The flumotion tools ( <code>flumotion-worker</code> , <code>flumotion-admin</code> , and <code>flumotion-manager</code> ) all alow you to turn on debugging output in two different ways. </p>
 <p> Firstly, you can use an environment variable, FLU_DEBUG. Secondly, you can launch the program with a -d or &#8211;debug switch. Either approach allows you to specify a debug configuration string with the following syntax: </p>
 <dl>
-<dt>
-</dt><dd> <code>name1:n1,name2:n2,name3:n3</code></dd></dl>
+<dd> <code>name1:n1,name2:n2,name3:n3</code></dd></dl>
 <p> In this syntax, the &#8216;name&#8217; variables can be replaced with the name of a particular module within flumotion (such as &#8216;admin&#8217;, &#8216;twisted&#8217;, etc.). You can also use &#8216;*&#8217; to specify all modules. The &#8216;n&#8217; variables are numbers from 1 to 5, larger numbers corresponding to more verbose output (ERROR, WARN, INFO, DEBUG, and LOG). At level 4, full debugging information is emitted. </p>
 <p> You can also use an abbreviated form where you just supply a single number, thisuses that debug level for all modules. Thus the simplest way to enable full debug output for all modules is to use &#8216;-d 4&#8217; on the command line. </p>
 <p> A more complex example would be &#8216;-d *:3,admin:4&#8217; to set the logging level for the admin module to DEBUG, and for all other modules to INFO. </p>
 <h2>EXAMPLES</h2>
 <p> Simple example, starting flumotion-worker connecting to a manager using TCP, default host and port, and with the username &#8216;user&#8217; and the password &#8216;test&#8217; </p>
 <dl>
-<dt>
-</dt><dd> flumotion-worker -v -T tcp -u user -p test &#8211;feederports=8060-8080</dd></dl>
+<dd> flumotion-worker -v -T tcp -u user -p test &#8211;feederports=8060-8080</dd></dl>
 <h2>BUGS</h2>
 <p> Hopefully none. If you find any bugs, please report them at <a rel="nofollow" href="https://core.fluendo.com/trac/cgi-bin/trac.cgi">https://core.fluendo.com/trac/cgi-bin/trac.cgi</a> </p>
 <h2>SEE ALSO</h2>

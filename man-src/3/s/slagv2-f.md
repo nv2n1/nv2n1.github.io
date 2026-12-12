@@ -35,7 +35,7 @@ description: "slagv2.f –"
  [ b11 0 ] := [ CSL SNL ] [ b11 b12 ] [ CSR -SNR ]
  [ 0 b22 ] [ -SNL CSL ] [ 0 b22 ] [ SNR CSR ]
  where b11 &gt;= b22 &gt; 0.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>A</i> </dd>
@@ -75,7 +75,7 @@ description: "slagv2.f –"
 <p><i>SNR</i> </p>
 <pre> SNR is REAL
  The sine of the right rotation matrix.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

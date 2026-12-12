@@ -4,6 +4,7 @@ name: "stdfilesystemremovestdfilesystemremove_all"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemremovestdfilesystemremove_all/"
+description: "std::filesystem::remove,std::filesystem::remove_all - std::filesystem::remove,std::filesystem::remove_all"
 ---
 
 std::filesystem::remove,std::filesystem::remove_all - std::filesystem::remove,std::filesystem::remove_all
@@ -59,9 +60,9 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Deleted 2 files or directories
+&nbsp;&nbsp;Deleted 2 files or directories
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;erases a file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erases a file 
 remove <i>(function)</i> 

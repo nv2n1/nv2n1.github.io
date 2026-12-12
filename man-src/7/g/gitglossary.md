@@ -63,7 +63,7 @@ description: "gitglossary – A Git Glossary"
 <p> detached HEAD</p>
 <dl>
 <dd>Normally the HEAD stores the name of a branch, and commands that operate on the history HEAD represents operate on the history leading to the tip of the branch the HEAD points at. However, Git also allows you to check out an arbitrary commit that isn&#8217;t necessarily the tip of any particular branch. The HEAD in such a state is called &quot;detached&quot;. </dd>
-<p> Note that commands that operate on the history of the current branch (e.g. <code>git commit</code> to build a new history on top of it) still work while the HEAD is detached. They update the HEAD to point at the tip of the updated history without affecting any branch. Commands that update or inquire information <i>about</i> the current branch (e.g. <code>git branch &#8211;set-upstream-to</code> that sets what remote-tracking branch the current branch integrates with) obviously do not work, as there is no (real) current branch to ask about in this state.</dl>
+<p> Note that commands that operate on the history of the current branch (e.g. <code>git commit</code> to build a new history on top of it) still work while the HEAD is detached. They update the HEAD to point at the tip of the updated history without affecting any branch. Commands that update or inquire information <i>about</i> the current branch (e.g. <code>git branch --set-upstream-to</code> that sets what remote-tracking branch the current branch integrates with) obviously do not work, as there is no (real) current branch to ask about in this state.</dl>
 <p> directory</p>
 <dl>
 <dd>The list you get with &quot;ls&quot; :-)</dd></dl>
@@ -210,7 +210,7 @@ description: "gitglossary – A Git Glossary"
 <dd>A commit object contains a (possibly empty) list of the logical predecessor(s) in the line of development, i.e. its parents.</dd></dl>
 <p> pickaxe</p>
 <dl>
-<dd>The term pickaxe refers to an option to the diffcore routines that help select changes that add or delete a given text string. With the <code>&#8211;pickaxe-all</code> option, it can be used to view the full changeset that introduced or removed, say, a particular line of text. See <code><a href="/docs/linux/man/1-git-diff/">git-diff</a></code>(1).</dd></dl>
+<dd>The term pickaxe refers to an option to the diffcore routines that help select changes that add or delete a given text string. With the <code>--pickaxe-all</code> option, it can be used to view the full changeset that introduced or removed, say, a particular line of text. See <code><a href="/docs/linux/man/1-git-diff/">git-diff</a></code>(1).</dd></dl>
 <p> plumbing</p>
 <dl>
 <dd>Cute name for core Git.</dd></dl>
@@ -272,10 +272,10 @@ description: "gitglossary – A Git Glossary"
 <dd>&quot;Secure Hash Algorithm 1&quot;; a cryptographic hash function. In the context of Git used as a synonym for object name.</dd></dl>
 <p> shallow clone</p>
 <dl>
-<dd>Mostly a synonym to shallow repository but the phrase makes it more explicit that it was created by running <code>git clone &#8211;depth=&#8230;</code> command.</dd></dl>
+<dd>Mostly a synonym to shallow repository but the phrase makes it more explicit that it was created by running <code>git clone --depth=&#8230;</code> command.</dd></dl>
 <p> shallow repository</p>
 <dl>
-<dd>A shallow repository has an incomplete history some of whose commits have parents cauterized away (in other words, Git is told to pretend that these commits do not have the parents, even though they are recorded in the commit object). This is sometimes useful when you are interested only in the recent history of a project even though the real history recorded in the upstream is much larger. A shallow repository is created by giving the <code>&#8211;depth</code> option to <code><a href="/docs/linux/man/1-git-clone/">git-clone</a></code>(1), and its history can be later deepened with <code><a href="/docs/linux/man/1-git-fetch/">git-fetch</a></code>(1).</dd></dl>
+<dd>A shallow repository has an incomplete history some of whose commits have parents cauterized away (in other words, Git is told to pretend that these commits do not have the parents, even though they are recorded in the commit object). This is sometimes useful when you are interested only in the recent history of a project even though the real history recorded in the upstream is much larger. A shallow repository is created by giving the <code>--depth</code> option to <code><a href="/docs/linux/man/1-git-clone/">git-clone</a></code>(1), and its history can be later deepened with <code><a href="/docs/linux/man/1-git-fetch/">git-fetch</a></code>(1).</dd></dl>
 <p> stash entry</p>
 <dl>
 <dd>An object used to temporarily store the contents of a dirty working directory and the index for future reuse.</dd></dl>

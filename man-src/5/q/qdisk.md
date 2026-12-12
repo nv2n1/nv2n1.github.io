@@ -47,7 +47,7 @@ description: "qdisk – a disk-based quorum daemon for CMAN / Linux-Cluster"
 <h2>2.2. Scoring &amp; Heuristics</h2>
 <p>The administrator can configure up to 10 purely arbitrary heuristics, and must exercise caution in doing so. At least one administrator- defined heuristic is required for operation, but it is generally a good idea to have more than one heuristic. By default, only nodes scoring over 1/2 of the total maximum score will claim they are available via the quorum disk, and a node (master or otherwise) whose score drops too low will remove itself (usually, by rebooting). </p>
 <p> The heuristics themselves can be any command executable by &#8216;sh -c&#8217;. For example, in early testing the following was used: </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> &lt;<code>heuristic </code><i>program</i><code>=&quot;</code>[ -f /quorum ]<code>&quot; </code><i>score</i><code>=&quot;</code>10<code>&quot; </code><i>interval</i><code>=&quot;</code>2<code>&quot;/&gt;</code> </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;<code>heuristic </code><i>program</i><code>=&quot;</code>[ -f /quorum ]<code>&quot; </code><i>score</i><code>=&quot;</code>10<code>&quot; </code><i>interval</i><code>=&quot;</code>2<code>&quot;/&gt;</code> </p>
 <p> This is a literal sh-ism which tests for the existence of a file called &quot;/quorum&quot;. Without that file, the node would claim it was unavailable. This is an awful example, and should never, ever be used in production, but is provided as an example as to what one could do&#8230; </p>
 <p> Typically, the heuristics should be snippets of shell code or commands which help determine a node&#8217;s usefulness to the cluster or clients. Ideally, you want to add traces for all of your network paths (e.g. check links, or ping routers), and methods to detect availability of shared storage.</p>
 <h2>2.3. Master Election</h2>
@@ -92,7 +92,7 @@ description: "qdisk – a disk-based quorum daemon for CMAN / Linux-Cluster"
 <h2>3.3.1. Quorum Disk Timings</h2>
 <p>Qdiskd should not be used in environments requiring failure detection times of less than approximately 10 seconds. </p>
 <p> Qdiskd will attempt to automatically configure timings based on the totem timeout and the TKO. If configuring manually, Totem&#8217;s token timeout <code>must</code> be set to a value at least 1 interval greater than the the following function: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>interval&nbsp;<wbr>*&nbsp;<wbr>(tko&nbsp;<wbr>+&nbsp;<wbr>master_wait&nbsp;<wbr>+&nbsp;<wbr>upgrade_wait) </p>
+<p>&nbsp;&nbsp;interval&nbsp;*&nbsp;(tko&nbsp;+&nbsp;master_wait&nbsp;+&nbsp;upgrade_wait) </p>
 <p> So, if you have an interval of 2, a tko of 7, master_wait of 2 and upgrade_wait of 2, the token timeout should be at least 24 seconds (24000 msec). </p>
 <p> It is recommended to have at least 3 intervals to reduce the risk of quorum loss during heavy I/O load. As a rule of thumb, using a totem timeout more than 2x of qdiskd&#8217;s timeout will result in good behavior. </p>
 <p> An improper timing configuration will cause CMAN to give up on qdiskd, causing a temporary loss of quorum during master transition.</p>

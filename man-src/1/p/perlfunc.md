@@ -107,11 +107,11 @@ description: "perlfunc – Perl builtin functions"
 <h3>Alphabetical Listing of Perl Functions</h3>
 <dl>
 <dt>-X FILEHANDLE</dt>
-<dd>  </dd>
+
 <dt>-X EXPR</dt>
-<dd>  </dd>
+
 <dt>-X DIRHANDLE</dt>
-<dd>  </dd>
+
 <dt>-X</dt>
 <dd> <p> A file test, where X is one of the letters listed below. This unary operator takes one argument, either a filename, a filehandle, or a dirhandle, and tests the associated file to see if something is true about it. If the argument is omitted, tests <code>$_</code>, except for <code>&quot;-t&quot;</code>, which tests STDIN. Unless otherwise documented, it returns <code>1</code> for true and <code>&#8216;&#8216;</code> for false. If the file doesn&#8217;t exist or can&#8217;t be examined, it returns <code>&quot;undef&quot;</code> and sets <code>$!</code> (errno). With the exception of the <code>&quot;-l&quot;</code> test they all follow symbolic links because they use <code>&quot;stat()&quot;</code> and not <code>&quot;lstat()&quot;</code> (so dangling symlinks can&#8217;t be examined and will therefore report failure). </p>
 <p> Despite the funny names, precedence is the same as any other named unary operator. The operator may be any of: </p>
@@ -180,7 +180,7 @@ description: "perlfunc – Perl builtin functions"
 </code></pre>
  </dd>
 <dt>abs VALUE</dt>
-<dd>  </dd>
+
 <dt>abs</dt>
 <dd> <p> Returns the absolute value of its argument. If VALUE is omitted, uses <code>$_</code>. </p>
  </dd>
@@ -189,7 +189,7 @@ description: "perlfunc – Perl builtin functions"
 <p> On systems that support a close-on-exec flag on files, the flag will be set for the newly opened file descriptor, as determined by the value of <code>$^F</code>. See ``$^F&#8217;&#8216; in perlvar. </p>
  </dd>
 <dt>alarm SECONDS</dt>
-<dd>  </dd>
+
 <dt>alarm</dt>
 <dd> <p> Arranges to have a SIGALRM delivered to this process after the specified number of wallclock seconds has elapsed. If SECONDS is not specified, the value stored in <code>$_</code> is used. (On some machines, unfortunately, the elapsed time may be up to one second less or more than you specified because of how seconds are counted, and process scheduling may delay the delivery of the signal even further.) </p>
 <p> Only one timer may be counting at once. Each call disables the previous timer, and an argument of <code>0</code> may be supplied to cancel the previous timer without starting a new one. The returned value is the amount of time remaining on the previous timer. </p>
@@ -225,7 +225,7 @@ description: "perlfunc – Perl builtin functions"
 <dd> <p> Binds a network address to a socket, just as <code><a href="/docs/linux/man/2-bind/">bind</a></code>(2) does. Returns true if it succeeded, false otherwise. NAME should be a packed address of the appropriate type for the socket. See the examples in ``Sockets: Client/Server Communication&#8217;&#8216; in perlipc. </p>
  </dd>
 <dt>binmode FILEHANDLE, LAYER</dt>
-<dd>  </dd>
+
 <dt>binmode FILEHANDLE</dt>
 <dd> <p> Arranges for FILEHANDLE to be read or written in ``binary&#8217;&#8216; or ``text&#8217;&#8216; mode on systems where the run-time libraries distinguish between binary and text files. If FILEHANDLE is an expression, the value is taken as the name of the filehandle. Returns true on success, otherwise it returns <code>&quot;undef&quot;</code> and sets <code>$!</code> (errno). </p>
 <p> On some systems (in general, DOS- and Windows-based systems) <code>&quot;binmode&quot;</code> is necessary when you&#8217;re not working with a text file. For the sake of portability it is a good idea always to use it when appropriate, and never to use it when it isn&#8217;t appropriate. Also, people can set their I/O to be by default UTF8-encoded Unicode, not bytes. </p>
@@ -243,7 +243,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``binmode&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>bless REF,CLASSNAME</dt>
-<dd>  </dd>
+
 <dt>bless REF</dt>
 <dd> <p> This function tells the thingy referenced by REF that it is now an object in the CLASSNAME package. If CLASSNAME is an empty string, it is interpreted as referring to the <code>&quot;main&quot;</code> package. If CLASSNAME is omitted, the current package is used. Because a <code>&quot;bless&quot;</code> is often the last thing in a constructor, it returns the reference for convenience. Always use the two-argument version if a derived class might inherit the method doing the blessing. See perlobj for more about the blessing (and blessings) of objects. </p>
 <p> Consider always blessing objects in CLASSNAMEs that are mixed case. Namespaces with all lowercase names are considered reserved for Perl pragmas. Builtin types have all uppercase names. To prevent confusion, you may wish to avoid such package names as well. It is advised to avoid the class name <code>0</code>, because much code erroneously uses the result of <code>&quot;ref&quot;</code> as a truth value. </p>
@@ -254,7 +254,7 @@ description: "perlfunc – Perl builtin functions"
 <p> <code>&quot;break&quot;</code> is available only if the <code>&quot;switch&quot;</code> feature is enabled or if it is prefixed with <code>&quot;CORE::&quot;</code>. The <code>&quot;switch&quot;</code> feature is enabled automatically with a <code>&quot;use v5.10&quot;</code> (or higher) declaration in the current scope. </p>
  </dd>
 <dt>caller EXPR</dt>
-<dd>  </dd>
+
 <dt>caller</dt>
 <dd> <p> Returns the context of the current pure perl subroutine call. In scalar context, returns the caller&#8217;s package name if there <i>is</i> a caller (that is, if we&#8217;re in a subroutine or <code>&quot;eval&quot;</code> or <code>&quot;require&quot;</code>) and the undefined value otherwise. caller never returns XS subs and they are skipped. The next pure perl sub will appear instead of the XS sub in caller&#8217;s return values. In list context, caller returns </p>
 <pre><code>       # 0 1 2
@@ -274,11 +274,11 @@ description: "perlfunc – Perl builtin functions"
 <p> Be aware that setting <code>@DB::args</code> is <i>best effort</i>, intended for debugging or generating backtraces, and should not be relied upon. In particular, as <code>@_</code> contains aliases to the caller&#8217;s arguments, Perl does not take a copy of <code>@_</code>, so <code>@DB::args</code> will contain modifications the subroutine makes to <code>@_</code> or its contents, not the original values at call time. <code>@DB::args</code>, like <code>@_</code>, does not hold explicit references to its elements, so under certain cases its elements may have become freed and reallocated for other variables or temporary values. Finally, a side effect of the current implementation is that the effects of <code>&quot;shift @_&quot;</code> can <i>normally</i> be undone (but not <code>&quot;pop @_&quot;</code> or other splicing, <i>and</i> not if a reference to <code>@_</code> has been taken, <i>and</i> subject to the caveat about reallocated elements), so <code>@DB::args</code> is actually a hybrid of the current state and initial state of <code>@_</code>. Buyer beware. </p>
  </dd>
 <dt>chdir EXPR</dt>
-<dd>  </dd>
+
 <dt>chdir FILEHANDLE</dt>
-<dd>  </dd>
+
 <dt>chdir DIRHANDLE</dt>
-<dd>  </dd>
+
 <dt>chdir</dt>
 <dd> <p> Changes the working directory to EXPR, if possible. If EXPR is omitted, changes to the directory specified by <code>$ENV{HOME}</code>, if set; if not, changes to the directory specified by <code>$ENV{LOGDIR}</code>. (Under VMS, the variable <code>$ENV{&#8216;SYS$LOGIN&#8217;}</code> is also checked, and used if it is set.) If neither is set, <code>&quot;chdir&quot;</code> does nothing and fails. It returns true on success, false otherwise. See the example under <code>&quot;die&quot;</code>. </p>
 <p> On systems that support <code><a href="/docs/linux/man/2-fchdir/">fchdir</a></code>(2), you may pass a filehandle or directory handle as the argument. On systems that don&#8217;t support <code><a href="/docs/linux/man/2-fchdir/">fchdir</a></code>(2), passing handles raises an exception. </p>
@@ -305,9 +305,9 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``chmod&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>chomp VARIABLE</dt>
-<dd>  </dd>
+
 <dt>chomp( LIST )</dt>
-<dd>  </dd>
+
 <dt>chomp</dt>
 <dd> <p> This safer version of <code>&quot;chop&quot;</code> removes any trailing string that corresponds to the current value of <code>$/</code> (also known as <code>$INPUT_RECORD_SEPARATOR</code> in the <code>&quot;English&quot;</code> module). It returns the total number of characters removed from all its arguments. It&#8217;s often used to remove the newline from the end of an input record when you&#8217;re worried that the final record may be missing its newline. When in paragraph mode (<code>&quot;$/ = &#8216;&#8216;&quot;</code>), it removes all trailing newlines from the string. When in slurp mode (<code>&quot;$/ = undef&quot;</code>) or fixed-length record mode (<code>$/</code> is a reference to an integer or the like; see perlvar), <code>&quot;chomp&quot;</code> won&#8217;t remove anything. If VARIABLE is omitted, it chomps <code>$_</code>. Example: </p>
 <pre><code>    while (&lt;&gt;) {
@@ -325,9 +325,9 @@ description: "perlfunc – Perl builtin functions"
 <p> Note that parentheses are necessary when you&#8217;re chomping anything that is not a simple variable. This is because <code>&quot;chomp $cwd = `pwd`;&quot;</code> is interpreted as <code>&quot;(chomp $cwd) = `pwd`;&quot;</code>, rather than as <code>&quot;chomp( $cwd = `pwd` )&quot;</code> which you might expect. Similarly, <code>&quot;chomp $a, $b&quot;</code> is interpreted as <code>&quot;chomp($a), $b&quot;</code> rather than as <code>&quot;chomp($a, $b)&quot;</code>. </p>
  </dd>
 <dt>chop VARIABLE</dt>
-<dd>  </dd>
+
 <dt>chop( LIST )</dt>
-<dd>  </dd>
+
 <dt>chop</dt>
 <dd> <p> Chops off the last character of a string and returns the character chopped. It is much more efficient than <code>&quot;s/.$//s&quot;</code> because it neither scans nor copies the string. If VARIABLE is omitted, chops <code>$_</code>. If VARIABLE is a hash, it chops the hash&#8217;s values, but not its keys, resetting the <code>&quot;each&quot;</code> iterator in the process. </p>
 <p> You can actually chop anything that&#8217;s an lvalue, including an assignment. </p>
@@ -358,7 +358,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``chown&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>chr NUMBER</dt>
-<dd>  </dd>
+
 <dt>chr</dt>
 <dd> <p> Returns the character represented by that NUMBER in the character set. For example, <code>&quot;chr(65)&quot;</code> is <code>&quot;A&quot;</code> in either ASCII or Unicode, and chr(0x263a) is a Unicode smiley face. </p>
 <p> Negative values give the Unicode replacement character (<code>chr</code>(0xfffd)), except under the bytes pragma, where the low eight bits of the value (truncated to an integer) are used. </p>
@@ -368,14 +368,14 @@ description: "perlfunc – Perl builtin functions"
 <p> See perlunicode for more about Unicode. </p>
  </dd>
 <dt>chroot FILENAME</dt>
-<dd>  </dd>
+
 <dt>chroot</dt>
 <dd> <p> This function works like the system call by the same name: it makes the named directory the new root directory for all further pathnames that begin with a <code>&quot;/&quot;</code> by your process and all its children. (It doesn&#8217;t change your current working directory, which is unaffected.) For security reasons, this call is restricted to the superuser. If FILENAME is omitted, does a <code>&quot;chroot&quot;</code> to <code>$_</code>. </p>
 <p> <code>NOTE:</code> It is good security practice to do <code>&quot;chdir(&quot;/&quot;)&quot;</code> (<code>&quot;chdir&quot;</code> to the root directory) immediately after a <code>&quot;chroot&quot;</code>. </p>
 <p> Portability issues: ``chroot&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>close FILEHANDLE</dt>
-<dd>  </dd>
+
 <dt>close</dt>
 <dd> <p> Closes the file or pipe associated with the filehandle, flushes the IO buffers, and closes the system file descriptor. Returns true if those operations succeed and if no error was reported by any PerlIO layer. Closes the currently selected filehandle if the argument is omitted. </p>
 <p> You don&#8217;t have to close FILEHANDLE if you are immediately going to do another <code>&quot;open&quot;</code> on it, because <code>&quot;open&quot;</code> closes it for you. (See <code>&quot;open&quot;</code>.) However, an explicit <code>&quot;close&quot;</code> on an input file resets the line counter (<code>$.</code>), while the implicit close done by <code>&quot;open&quot;</code> does not. </p>
@@ -401,7 +401,7 @@ description: "perlfunc – Perl builtin functions"
 <dd> <p> Attempts to connect to a remote socket, just like <code><a href="/docs/linux/man/2-connect/">connect</a></code>(2). Returns true if it succeeded, false otherwise. NAME should be a packed address of the appropriate type for the socket. See the examples in ``Sockets: Client/Server Communication&#8217;&#8216; in perlipc. </p>
  </dd>
 <dt>continue BLOCK</dt>
-<dd>  </dd>
+
 <dt>continue</dt>
 <dd> <p> When followed by a BLOCK, <code>&quot;continue&quot;</code> is actually a flow control statement rather than a function. If there is a <code>&quot;continue&quot;</code> BLOCK attached to a BLOCK (typically in a <code>&quot;while&quot;</code> or <code>&quot;foreach&quot;</code>), it is always executed just before the conditional is about to be evaluated again, just like the third part of a <code>&quot;for&quot;</code> loop in C. Thus it can be used to increment a loop variable, even when the loop has been continued via the <code>&quot;next&quot;</code> statement (which is similar to the C <code>&quot;continue&quot;</code> statement). </p>
 <p> <code>&quot;last&quot;</code>, <code>&quot;next&quot;</code>, or <code>&quot;redo&quot;</code> may appear within a <code>&quot;continue&quot;</code> block; <code>&quot;last&quot;</code> and <code>&quot;redo&quot;</code> behave as if they had been executed within the main block. So will <code>&quot;next&quot;</code>, but since it will execute a <code>&quot;continue&quot;</code> block, it may be more entertaining. </p>
@@ -419,7 +419,7 @@ description: "perlfunc – Perl builtin functions"
 <p> When there is no BLOCK, <code>&quot;continue&quot;</code> is a function that falls through the current <code>&quot;when&quot;</code> or <code>&quot;default&quot;</code> block instead of iterating a dynamically enclosing <code>&quot;foreach&quot;</code> or exiting a lexically enclosing <code>&quot;given&quot;</code>. In Perl 5.14 and earlier, this form of <code>&quot;continue&quot;</code> was only available when the <code>&quot;switch&quot;</code> feature was enabled. See feature and ``Switch Statements&#8217;&#8216; in perlsyn for more information. </p>
  </dd>
 <dt>cos EXPR</dt>
-<dd>  </dd>
+
 <dt>cos</dt>
 <dd> <p> Returns the cosine of EXPR (expressed in radians). If EXPR is omitted, takes the cosine of <code>$_</code>. </p>
 <p> For the inverse cosine operation, you may use the <code>&quot;Math::Trig::acos&quot;</code> function, or use this relation: </p>
@@ -477,7 +477,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``dbmopen&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>defined EXPR</dt>
-<dd>  </dd>
+
 <dt>defined</dt>
 <dd> <p> Returns a Boolean value telling whether EXPR has a value other than the undefined value <code>&quot;undef&quot;</code>. If EXPR is not present, <code>$_</code> is checked. </p>
 <p> Many operations return <code>&quot;undef&quot;</code> to indicate failure, end of file, system error, uninitialized variable, and other exceptional conditions. This function allows you to distinguish <code>&quot;undef&quot;</code> from other values. (A simple Boolean test will not distinguish among <code>&quot;undef&quot;</code>, zero, the empty string, and <code>&quot;0&quot;</code>, which are all equally false.) Note that since <code>&quot;undef&quot;</code> is a valid scalar, its presence doesn&#8217;t <i>necessarily</i> indicate an exceptional condition: <code>&quot;pop&quot;</code> returns <code>&quot;undef&quot;</code> when its argument is an empty array, <i>or</i> when the element to return happens to be <code>&quot;undef&quot;</code>. </p>
@@ -630,9 +630,9 @@ description: "perlfunc – Perl builtin functions"
 </code></pre>
  </dd>
 <dt>dump LABEL</dt>
-<dd>  </dd>
+
 <dt>dump EXPR</dt>
-<dd>  </dd>
+
 <dt>dump</dt>
 <dd> <p> This function causes an immediate core dump. See also the <code>-u</code> command-line switch in perlrun, which does the same thing. Primarily this is so that you can use the <code>undump</code> program (not supplied) to turn your core dump into an executable binary after having initialized all your variables at the beginning of the program. When the new binary is executed it will begin by executing a <code>&quot;goto LABEL&quot;</code> (with all the restrictions that <code>&quot;goto&quot;</code> suffers). Think of it as a goto with an intervening core dump and reincarnation. If <code>&quot;LABEL&quot;</code> is omitted, restarts the program from the top. The <code>&quot;dump EXPR&quot;</code> form, available starting in Perl 5.18.0, allows a name to be computed at run time, being otherwise identical to <code>&quot;dump LABEL&quot;</code>. </p>
 <p> <code>WARNING</code>: Any files opened at the time of the dump will <i>not</i> be open any more when the program is reincarnated, with possible resulting confusion by Perl. </p>
@@ -641,7 +641,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``dump&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>each HASH</dt>
-<dd>  </dd>
+
 <dt>each ARRAY</dt>
 <dd> <p> When called on a hash in list context, returns a 2-element list consisting of the key and value for the next element of a hash. In Perl 5.12 and later only, it will also return the index and value for the next element of an array so that you can iterate over it; older Perls consider this a syntax error. When called in scalar context, returns only the key (not the value) in a hash, or the index in an array. </p>
 <p> Hash entries are returned in an apparently random order. The actual random order is specific to a given hash; the exact same series of operations on two hashes may result in a different order for each hash. Any insertion into the hash may change the order, as will any deletion, with the exception that the most recent key returned by <code>&quot;each&quot;</code> or <code>&quot;keys&quot;</code> may be deleted without changing the order. So long as a given hash is unmodified you may rely on <code>&quot;keys&quot;</code>, <code>&quot;values&quot;</code> and <code>&quot;each&quot;</code> to repeatedly return the same order as each other. See ``Algorithmic Complexity Attacks&#8217;&#8216; in perlsec for details on why hash order is randomized. Aside from the guarantees provided here the exact details of Perl&#8217;s hash algorithm and the hash traversal order are subject to change in any release of Perl. </p>
@@ -671,9 +671,9 @@ description: "perlfunc – Perl builtin functions"
 <p> See also <code>&quot;keys&quot;</code>, <code>&quot;values&quot;</code>, and <code>&quot;sort&quot;</code>. </p>
  </dd>
 <dt>eof FILEHANDLE</dt>
-<dd>  </dd>
+
 <dt>eof ()</dt>
-<dd>  </dd>
+
 <dt>eof</dt>
 <dd> <p> Returns 1 if the next read on FILEHANDLE will return end of file <i>or</i> if FILEHANDLE is not open. FILEHANDLE may be an expression whose value gives the real filehandle. (Note that this function actually reads a character and then <code>&quot;ungetc&quot;</code>s it, so isn&#8217;t useful in an interactive context.) Do not read from a terminal file (or call <code>&quot;eof(FILEHANDLE)&quot;</code> on it) after end-of-file is reached. File types such as terminals may lose the end-of-file condition if you do. </p>
 <p> An <code>&quot;eof&quot;</code> without an argument uses the last file read. Using <code>&quot;eof()&quot;</code> with empty parentheses is different. It refers to the pseudo file formed from the files listed on the command line and accessed via the <code>&quot;&lt;&gt;&quot;</code> operator. Since <code>&quot;&lt;&gt;&quot;</code> isn&#8217;t explicitly opened, as a normal filehandle is, an <code>&quot;eof()&quot;</code> before <code>&quot;&lt;&gt;&quot;</code> has been used will cause <code>@ARGV</code> to be examined to determine if input is available. Similarly, an <code>&quot;eof()&quot;</code> after <code>&quot;&lt;&gt;&quot;</code> has returned end-of-file will assume you are processing another <code>@ARGV</code> list, and if you haven&#8217;t set <code>@ARGV</code>, will read input from <code>&quot;STDIN&quot;</code>; see ``I/O Operators&#8217;&#8216; in perlop. </p>
@@ -697,9 +697,9 @@ description: "perlfunc – Perl builtin functions"
 <p> Practical hint: you almost never need to use <code>&quot;eof&quot;</code> in Perl, because the input operators typically return <code>&quot;undef&quot;</code> when they run out of data or encounter an error. </p>
  </dd>
 <dt>eval EXPR</dt>
-<dd>  </dd>
+
 <dt>eval BLOCK</dt>
-<dd>  </dd>
+
 <dt>eval</dt>
 <dd> <p> <code>&quot;eval&quot;</code> in all its forms is used to execute a little Perl program, trapping any errors encountered so they don&#8217;t crash the calling program. </p>
 <p> Plain <code>&quot;eval&quot;</code> with no argument is just <code>&quot;eval EXPR&quot;</code>, where the expression is understood to be contained in <code>$_</code>. Thus there are only two real <code>&quot;eval&quot;</code> forms; the one with an EXPR is often called ``string eval&#8217;&#8216;. In a string eval, the value of the expression (which is itself determined within scalar context) is first parsed, and if there were no errors, executed as a block within the lexical context of the current Perl program. This form is typically used to delay parsing and subsequent execution of the text of EXPR until run time. Note that the value is parsed every time the <code>&quot;eval&quot;</code> executes. </p>
@@ -723,13 +723,13 @@ description: "perlfunc – Perl builtin functions"
 <p> There are some different considerations for each form: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>String eval</dt>
 <dd> <p> Since the return value of EXPR is executed as a block within the lexical context of the current Perl program, any outer lexical variables are visible to it, and any package variable settings or subroutine and format definitions remain afterwards. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>Under the &quot;unicode_eval&quot; feature</dt>
 <dd> <p> If this feature is enabled (which is the default under a <code>&quot;use 5.16&quot;</code> or higher declaration), EXPR is considered to be in the same encoding as the surrounding program. Thus if <code>&quot;use utf8&quot;</code> is in effect, the string will be treated as being UTF-8 encoded. Otherwise, the string is considered to be a sequence of independent bytes. Bytes that correspond to ASCII-range code points will have their normal meanings for operators in the string. The treatment of the other bytes depends on if the <code>&quot;&#8216;unicode_strings&quot;&quot;</code> feature is in effect. </p>
@@ -741,7 +741,7 @@ description: "perlfunc – Perl builtin functions"
 <dd> <p> In this case, the behavior is problematic and is not so easily described. Here are two bugs that cannot easily be fixed without breaking existing programs: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> It can lose track of whether something should be encoded as UTF-8 or not. </p>
@@ -759,7 +759,7 @@ description: "perlfunc – Perl builtin functions"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 </dl>
 <dl>
@@ -808,9 +808,9 @@ description: "perlfunc – Perl builtin functions"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>evalbytes EXPR</dt>
-<dd>  </dd>
+
 <dt>evalbytes</dt>
 <dd> <p> This function is similar to a string eval, except it always parses its argument (or <code>$_</code> if EXPR is omitted) as a string of independent bytes. </p>
 <p> If called when <code>&quot;use utf8&quot;</code> is in effect, the string will be assumed to be encoded in UTF-8, and <code>&quot;evalbytes&quot;</code> will make a temporary copy to work from, downgraded to non-UTF-8. If this is not possible (because one or more characters in it require UTF-8), the <code>&quot;evalbytes&quot;</code> will fail with the error stored in <code>$@</code>. </p>
@@ -827,7 +827,7 @@ description: "perlfunc – Perl builtin functions"
 <p> <code>&quot;evalbytes&quot;</code> is available starting in Perl v5.16. To access it, you must say <code>&quot;CORE::evalbytes&quot;</code>, but you can omit the <code>&quot;CORE::&quot;</code> if the <code>&quot;evalbytes&quot;</code> feature is enabled. This is enabled automatically with a <code>&quot;use v5.16&quot;</code> (or higher) declaration in the current scope. </p>
  </dd>
 <dt>exec LIST</dt>
-<dd>  </dd>
+
 <dt>exec PROGRAM LIST</dt>
 <dd> <p> The <code>&quot;exec&quot;</code> function executes a system command <i>and never returns</i>; use <code>&quot;system&quot;</code> instead of <code>&quot;exec&quot;</code> if you want it to return. It fails and returns false only if the command does not exist <i>and</i> it is executed directly instead of via your system&#8217;s command shell (see below). </p>
 <p> Since it&#8217;s a common mistake to use <code>&quot;exec&quot;</code> instead of <code>&quot;system&quot;</code>, Perl warns you if <code>&quot;exec&quot;</code> is called in void context and if there is a following statement that isn&#8217;t <code>&quot;die&quot;</code>, <code>&quot;warn&quot;</code>, or <code>&quot;exit&quot;</code> (if warnings are enabled---but you always do that, right?). If you <i>really</i> want to follow an <code>&quot;exec&quot;</code> with some other statement, you can use one of these styles to avoid the warning: </p>
@@ -893,7 +893,7 @@ description: "perlfunc – Perl builtin functions"
 </code></pre>
  </dd>
 <dt>exit EXPR</dt>
-<dd>  </dd>
+
 <dt>exit</dt>
 <dd> <p> Evaluates EXPR and exits immediately with that value. Example: </p>
 <pre><code>    my $ans = &lt;STDIN&gt;;
@@ -905,12 +905,12 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``exit&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>exp EXPR</dt>
-<dd>  </dd>
+
 <dt>exp</dt>
 <dd> <p> Returns <i>e</i> (the natural logarithm base) to the power of EXPR. If EXPR is omitted, gives <code>&quot;exp($_)&quot;</code>. </p>
  </dd>
 <dt>fc EXPR</dt>
-<dd>  </dd>
+
 <dt>fc</dt>
 <dd> <p> Returns the casefolded version of EXPR. This is the internal function implementing the <code>&quot;\F&quot;</code> escape in double-quoted strings. </p>
 <p> Casefolding is the process of mapping strings to a form where case differences are erased; comparing two strings in their casefolded form is effectively a way of asking if two strings are equal, regardless of case. </p>
@@ -955,7 +955,7 @@ description: "perlfunc – Perl builtin functions"
 <dd> <p> A special token that returns the name of the file in which it occurs. </p>
  </dd>
 <dt>fileno FILEHANDLE</dt>
-<dd>  </dd>
+
 <dt>fileno DIRHANDLE</dt>
 <dd> <p> Returns the file descriptor for a filehandle or directory handle, or undefined if the filehandle is not open. If there is no real file descriptor at the OS level, as can happen with filehandles connected to memory objects via <code>&quot;open&quot;</code> with a reference for the third argument, -1 is returned. </p>
 <p> This is mainly useful for constructing bitmaps for <code>&quot;select&quot;</code> and low-level POSIX tty-handling operations. If FILEHANDLE is an expression, the value is taken as an indirect filehandle, generally its name. </p>
@@ -1031,7 +1031,7 @@ description: "perlfunc – Perl builtin functions"
 <p> If you are trying to use this instead of <code>&quot;write&quot;</code> to capture the output, you may find it easier to open a filehandle to a scalar (<code>&quot;open my $fh, &quot;&gt;&quot;, \$output&quot;</code>) and write to that instead. </p>
  </dd>
 <dt>getc FILEHANDLE</dt>
-<dd>  </dd>
+
 <dt>getc</dt>
 <dd> <p> Returns the next character from the input file attached to FILEHANDLE, or the undefined value at end of file or if there was an error (in the latter case <code>$!</code> is set). If FILEHANDLE is omitted, reads from STDIN. This is not particularly efficient. However, it cannot be used by itself to fetch single characters without waiting for the user to hit enter. For that, try something more like: </p>
 <pre><code>    if ($BSD_STYLE) {
@@ -1083,63 +1083,63 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``getpriority&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>getpwnam NAME</dt>
-<dd>  </dd>
+
 <dt>getgrnam NAME</dt>
-<dd>  </dd>
+
 <dt>gethostbyname NAME</dt>
-<dd>  </dd>
+
 <dt>getnetbyname NAME</dt>
-<dd>  </dd>
+
 <dt>getprotobyname NAME</dt>
-<dd>  </dd>
+
 <dt>getpwuid UID</dt>
-<dd>  </dd>
+
 <dt>getgrgid GID</dt>
-<dd>  </dd>
+
 <dt>getservbyname NAME,PROTO</dt>
-<dd>  </dd>
+
 <dt>gethostbyaddr ADDR,ADDRTYPE</dt>
-<dd>  </dd>
+
 <dt>getnetbyaddr ADDR,ADDRTYPE</dt>
-<dd>  </dd>
+
 <dt>getprotobynumber NUMBER</dt>
-<dd>  </dd>
+
 <dt>getservbyport PORT,PROTO</dt>
-<dd>  </dd>
+
 <dt>getpwent</dt>
-<dd>  </dd>
+
 <dt>getgrent</dt>
-<dd>  </dd>
+
 <dt>gethostent</dt>
-<dd>  </dd>
+
 <dt>getnetent</dt>
-<dd>  </dd>
+
 <dt>getprotoent</dt>
-<dd>  </dd>
+
 <dt>getservent</dt>
-<dd>  </dd>
+
 <dt>setpwent</dt>
-<dd>  </dd>
+
 <dt>setgrent</dt>
-<dd>  </dd>
+
 <dt>sethostent STAYOPEN</dt>
-<dd>  </dd>
+
 <dt>setnetent STAYOPEN</dt>
-<dd>  </dd>
+
 <dt>setprotoent STAYOPEN</dt>
-<dd>  </dd>
+
 <dt>setservent STAYOPEN</dt>
-<dd>  </dd>
+
 <dt>endpwent</dt>
-<dd>  </dd>
+
 <dt>endgrent</dt>
-<dd>  </dd>
+
 <dt>endhostent</dt>
-<dd>  </dd>
+
 <dt>endnetent</dt>
-<dd>  </dd>
+
 <dt>endprotoent</dt>
-<dd>  </dd>
+
 <dt>endservent</dt>
 <dd> <p> These routines are the same as their counterparts in the system C library. In list context, the return values from the various get routines are as follows: </p>
 <pre><code> # 0 1 2 3 4
@@ -1226,7 +1226,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``getsockopt&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>glob EXPR</dt>
-<dd>  </dd>
+
 <dt>glob</dt>
 <dd> <p> In list context, returns a (possibly empty) list of filename expansions on the value of EXPR such as the standard Unix shell <i>/bin/csh</i> would do. In scalar context, glob iterates through such filename expansions, returning undef when the list is exhausted. This is the internal function implementing the <code>&quot;&lt;*.c&gt;&quot;</code> operator, but you can use it directly. If EXPR is omitted, <code>$_</code> is used. The <code>&quot;&lt;*.c&gt;&quot;</code> operator is discussed in more detail in ``I/O Operators&#8217;&#8216; in perlop. </p>
 <p> Note that <code>&quot;glob&quot;</code> splits its arguments on whitespace and treats each segment as separate pattern. As such, <code>&quot;glob(&quot;*.c *.h&quot;)&quot;</code> matches all files with a <i>.c</i> or <i>.h</i> extension. The expression <code>&quot;glob(&quot;.* *&quot;)&quot;</code> matches all files in the current working directory. If you want to glob filenames that might contain whitespace, you&#8217;ll have to use extra quotes around the spacey filename to protect it. For example, to glob filenames that have an <code>&quot;e&quot;</code> followed by a space followed by an <code>&quot;f&quot;</code>, use one of: </p>
@@ -1246,16 +1246,16 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``glob&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>gmtime EXPR</dt>
-<dd>  </dd>
+
 <dt>gmtime</dt>
 <dd> <p> Works just like <code>&quot;localtime&quot;</code> but the returned values are localized for the standard Greenwich time zone. </p>
 <p> Note: When called in list context, <code>$isdst</code>, the last value returned by gmtime, is always <code>0</code>. There is no Daylight Saving Time in GMT. </p>
 <p> Portability issues: ``gmtime&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>goto LABEL</dt>
-<dd>  </dd>
+
 <dt>goto EXPR</dt>
-<dd>  </dd>
+
 <dt>goto &amp;NAME</dt>
 <dd> <p> The <code>&quot;goto LABEL&quot;</code> form finds the statement labeled with LABEL and resumes execution there. It can&#8217;t be used to get out of a block or subroutine given to <code>&quot;sort&quot;</code>. It can be used to go almost anywhere else within the dynamic scope, including out of subroutines, but it&#8217;s usually better to use some other construct such as <code>&quot;last&quot;</code> or <code>&quot;die&quot;</code>. The author of Perl has never felt the need to use this form of <code>&quot;goto&quot;</code> (in Perl, that is; C is another matter). (The difference is that C does not offer named loops combined with loop control. Perl does, and this replaces most structured uses of <code>&quot;goto&quot;</code> in other languages.) </p>
 <p> The <code>&quot;goto EXPR&quot;</code> form expects to evaluate <code>&quot;EXPR&quot;</code> to a code reference or a label name. If it evaluates to a code reference, it will be handled like <code>&quot;goto &amp;NAME&quot;</code>, below. This is especially useful for implementing tail recursion via <code>&quot;goto __SUB__&quot;</code>. </p>
@@ -1268,7 +1268,7 @@ description: "perlfunc – Perl builtin functions"
 <p> NAME needn&#8217;t be the name of a subroutine; it can be a scalar variable containing a code reference or a block that evaluates to a code reference. </p>
  </dd>
 <dt>grep BLOCK LIST</dt>
-<dd>  </dd>
+
 <dt>grep EXPR,LIST</dt>
 <dd> <p> This is similar in spirit to, but not the same as, <code><a href="/docs/linux/man/1-grep/">grep</a></code>(1) and its relatives. In particular, it is not limited to using regular expressions. </p>
 <p> Evaluates the BLOCK or EXPR for each element of LIST (locally setting <code>$_</code> to each element) and returns the list value consisting of those elements for which the expression evaluated to true. In scalar context, returns the number of times the expression was true. </p>
@@ -1281,7 +1281,7 @@ description: "perlfunc – Perl builtin functions"
 <p> See also <code>&quot;map&quot;</code> for a list composed of the results of the BLOCK or EXPR. </p>
  </dd>
 <dt>hex EXPR</dt>
-<dd>  </dd>
+
 <dt>hex</dt>
 <dd> <p> Interprets EXPR as a hex string and returns the corresponding numeric value. If EXPR is omitted, uses <code>$_</code>. </p>
 <pre><code>    print hex '0xAf'; # prints '175'
@@ -1295,12 +1295,12 @@ description: "perlfunc – Perl builtin functions"
 <dd> <p> There is no builtin <code>&quot;import&quot;</code> function. It is just an ordinary method (subroutine) defined (or inherited) by modules that wish to export names to another module. The <code>&quot;use&quot;</code> function calls the <code>&quot;import&quot;</code> method for the package used. See also <code>&quot;use&quot;</code>, perlmod, and Exporter. </p>
  </dd>
 <dt>index STR,SUBSTR,POSITION</dt>
-<dd>  </dd>
+
 <dt>index STR,SUBSTR</dt>
 <dd> <p> The index function searches for one string within another, but without the wildcard-like behavior of a full regular-expression pattern match. It returns the position of the first occurrence of SUBSTR in STR at or after POSITION. If POSITION is omitted, starts searching from the beginning of the string. POSITION before the beginning of the string or after its end is treated as if it were the beginning or the end, respectively. POSITION and the return value are based at zero. If the substring is not found, <code>&quot;index&quot;</code> returns -1. </p>
  </dd>
 <dt>int EXPR</dt>
-<dd>  </dd>
+
 <dt>int</dt>
 <dd> <p> Returns the integer portion of EXPR. If EXPR is omitted, uses <code>$_</code>. You should not use this function for rounding: one because it truncates towards <code>0</code>, and two because machine representations of floating-point numbers can sometimes produce counterintuitive results. For example, <code>&quot;int(-6.725/0.025)&quot;</code> produces -268 rather than the correct -269; that&#8217;s because it&#8217;s really more like -268.99999999999994315658 instead. Usually, the <code>&quot;sprintf&quot;</code>, <code>&quot;printf&quot;</code>, or the <code>&quot;POSIX::floor&quot;</code> and <code>&quot;POSIX::ceil&quot;</code> functions will serve you better than will <code>&quot;int&quot;</code>. </p>
  </dd>
@@ -1330,7 +1330,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Beware that unlike <code>&quot;split&quot;</code>, <code>&quot;join&quot;</code> doesn&#8217;t take a pattern as its first argument. Compare <code>&quot;split&quot;</code>. </p>
  </dd>
 <dt>keys HASH</dt>
-<dd>  </dd>
+
 <dt>keys ARRAY</dt>
 <dd> <p> Called in list context, returns a list consisting of all the keys of the named hash, or in Perl 5.12 or later only, the indices of an array. Perl releases prior to 5.12 will produce a syntax error if you try to use an array argument. In scalar context, returns the number of keys or indices. </p>
 <p> Hash entries are returned in an apparently random order. The actual random order is specific to a given hash; the exact same series of operations on two hashes may result in a different order for each hash. Any insertion into the hash may change the order, as will any deletion, with the exception that the most recent key returned by <code>&quot;each&quot;</code> or <code>&quot;keys&quot;</code> may be deleted without changing the order. So long as a given hash is unmodified you may rely on <code>&quot;keys&quot;</code>, <code>&quot;values&quot;</code> and <code>&quot;each&quot;</code> to repeatedly return the same order as each other. See ``Algorithmic Complexity Attacks&#8217;&#8216; in perlsec for details on why hash order is randomized. Aside from the guarantees provided here the exact details of Perl&#8217;s hash algorithm and the hash traversal order are subject to change in any release of Perl. Tied hashes may behave differently to Perl&#8217;s hashes with respect to changes in order on insertion and deletion of items. </p>
@@ -1364,7 +1364,7 @@ description: "perlfunc – Perl builtin functions"
 <p> See also <code>&quot;each&quot;</code>, <code>&quot;values&quot;</code>, and <code>&quot;sort&quot;</code>. </p>
  </dd>
 <dt>kill SIGNAL, LIST</dt>
-<dd>  </dd>
+
 <dt>kill SIGNAL</dt>
 <dd> <p> Sends a signal to a list of processes. Returns the number of arguments that were successfully used to signal (which is not necessarily the same as the number of processes actually killed, e.g. where a process group is killed). </p>
 <pre><code>    my $cnt = kill 'HUP', $child1, $child2;
@@ -1383,9 +1383,9 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``kill&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>last LABEL</dt>
-<dd>  </dd>
+
 <dt>last EXPR</dt>
-<dd>  </dd>
+
 <dt>last</dt>
 <dd> <p> The <code>&quot;last&quot;</code> command is like the <code>&quot;break&quot;</code> statement in C (as used in loops); it immediately exits the loop in question. If the LABEL is omitted, the command refers to the innermost enclosing loop. The <code>&quot;last EXPR&quot;</code> form, available starting in Perl 5.18.0, allows a label name to be computed at run time, and is otherwise identical to <code>&quot;last LABEL&quot;</code>. The <code>&quot;continue&quot;</code> block, if any, is not executed: </p>
 <pre><code>    LINE: while (&lt;STDIN&gt;) {
@@ -1399,14 +1399,14 @@ description: "perlfunc – Perl builtin functions"
 <p> Unlike most named operators, this has the same precedence as assignment. It is also exempt from the looks-like-a-function rule, so <code>&quot;last (&quot;foo&quot;).&quot;bar&quot;&quot;</code> will cause ``bar&#8217;&#8216; to be part of the argument to <code>&quot;last&quot;</code>. </p>
  </dd>
 <dt>lc EXPR</dt>
-<dd>  </dd>
+
 <dt>lc</dt>
 <dd> <p> Returns a lowercased version of EXPR. This is the internal function implementing the <code>&quot;\L&quot;</code> escape in double-quoted strings. </p>
 <p> If EXPR is omitted, uses <code>$_</code>. </p>
 <p> What gets returned depends on several factors: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>If &quot;use bytes&quot; is in effect:</dt>
 <dd> <p> The results follow ASCII rules. Only the characters <code>&quot;A-Z&quot;</code> change, to <code>&quot;a-z&quot;</code> respectively. </p>
@@ -1426,16 +1426,16 @@ description: "perlfunc – Perl builtin functions"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>lcfirst EXPR</dt>
-<dd>  </dd>
+
 <dt>lcfirst</dt>
 <dd> <p> Returns the value of EXPR with the first character lowercased. This is the internal function implementing the <code>&quot;\l&quot;</code> escape in double-quoted strings. </p>
 <p> If EXPR is omitted, uses <code>$_</code>. </p>
 <p> This function behaves the same way under various pragmas, such as in a locale, as <code>&quot;lc&quot;</code> does. </p>
  </dd>
 <dt>length EXPR</dt>
-<dd>  </dd>
+
 <dt>length</dt>
 <dd> <p> Returns the length in <i>characters</i> of the value of EXPR. If EXPR is omitted, returns the length of <code>$_</code>. If EXPR is undefined, returns <code>&quot;undef&quot;</code>. </p>
 <p> This function cannot be used on an entire array or hash to find out how many elements these have. For that, use <code>&quot;scalar @array&quot;</code> and <code>&quot;scalar keys %hash&quot;</code>, respectively. </p>
@@ -1457,7 +1457,7 @@ description: "perlfunc – Perl builtin functions"
 <p> The <code>&quot;delete local EXPR&quot;</code> construct can also be used to localize the deletion of array/hash elements to the current block. See ``Localized deletion of elements of composite types&#8217;&#8216; in perlsub. </p>
  </dd>
 <dt>localtime EXPR</dt>
-<dd>  </dd>
+
 <dt>localtime</dt>
 <dd> <p> Converts a time as returned by the time function to a 9-element list with the time analyzed for the local time zone. Typically used as follows: </p>
 <pre><code>    # 0 1 2 3 4 5 6 7 8
@@ -1500,7 +1500,7 @@ description: "perlfunc – Perl builtin functions"
 <p> <code>&quot;lock&quot;</code> is a ``weak keyword&#8217;&#8216;; this means that if you&#8217;ve defined a function by this name (before any calls to it), that function will be called instead. If you are not under <code>&quot;use threads::shared&quot;</code> this does nothing. See threads::shared. </p>
  </dd>
 <dt>log EXPR</dt>
-<dd>  </dd>
+
 <dt>log</dt>
 <dd> <p> Returns the natural logarithm (base <i>e</i>) of EXPR. If EXPR is omitted, returns the log of <code>$_</code>. To get the log of another base, use basic algebra: The base-N log of a number is equal to the natural log of that number divided by the natural log of N. For example: </p>
 <pre><code>    sub log10 {
@@ -1511,11 +1511,11 @@ description: "perlfunc – Perl builtin functions"
 <p> See also <code>&quot;exp&quot;</code> for the inverse operation. </p>
  </dd>
 <dt>lstat FILEHANDLE</dt>
-<dd>  </dd>
+
 <dt>lstat EXPR</dt>
-<dd>  </dd>
+
 <dt>lstat DIRHANDLE</dt>
-<dd>  </dd>
+
 <dt>lstat</dt>
 <dd> <p> Does the same thing as the <code>&quot;stat&quot;</code> function (including setting the special <code>&quot;_&quot;</code> filehandle) but stats a symbolic link instead of the file the symbolic link points to. If symbolic links are unimplemented on your system, a normal <code>&quot;stat&quot;</code> is done. For much more detailed information, please see the documentation for <code>&quot;stat&quot;</code>. </p>
 <p> If EXPR is omitted, stats <code>$_</code>. </p>
@@ -1525,7 +1525,7 @@ description: "perlfunc – Perl builtin functions"
 <dd> <p> The match operator. See ``Regexp Quote-Like Operators&#8217;&#8216; in perlop. </p>
  </dd>
 <dt>map BLOCK LIST</dt>
-<dd>  </dd>
+
 <dt>map EXPR,LIST</dt>
 <dd> <p> Evaluates the BLOCK or EXPR for each element of LIST (locally setting <code>$_</code> to each element) and composes a list of the results of each such evaluation. Each element of LIST may produce zero, one, or more elements in the generated list, so the number of elements in the generated list may differ from that in LIST. In scalar context, returns the total number of elements so generated. In list context, returns the generated list. </p>
 <pre><code>    my @chars = map(chr, @numbers);
@@ -1566,9 +1566,9 @@ description: "perlfunc – Perl builtin functions"
 <p> to get a list of anonymous hashes each with only one entry apiece. </p>
  </dd>
 <dt>mkdir FILENAME,MODE</dt>
-<dd>  </dd>
+
 <dt>mkdir FILENAME</dt>
-<dd>  </dd>
+
 <dt>mkdir</dt>
 <dd> <p> Creates the directory specified by FILENAME, with permissions specified by MODE (as modified by <code>&quot;umask&quot;</code>). If it succeeds it returns true; otherwise it returns false and sets <code>$!</code> (errno). MODE defaults to 0777 if omitted, and FILENAME defaults to <code>$_</code> if omitted. </p>
 <p> In general, it is better to create directories with a permissive MODE and let the user modify that with their <code>&quot;umask&quot;</code> than it is to supply a restrictive MODE and give the user no way to be more permissive. The exceptions to this rule are when the file or directory should be kept private (mail files, for instance). The documentation for <code>&quot;umask&quot;</code> discusses the choice of MODE in more detail. </p>
@@ -1595,11 +1595,11 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``msgsnd&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>my VARLIST</dt>
-<dd>  </dd>
+
 <dt>my TYPE VARLIST</dt>
-<dd>  </dd>
+
 <dt>my VARLIST : ATTRS</dt>
-<dd>  </dd>
+
 <dt>my TYPE VARLIST : ATTRS</dt>
 <dd> <p> A <code>&quot;my&quot;</code> declares the listed variables to be local (lexically) to the enclosing block, file, or <code>&quot;eval&quot;</code>. If more than one variable is listed, the list must be placed in parentheses. </p>
 <p> The exact semantics and interface of TYPE and ATTRS are still evolving. TYPE may be a bareword, a constant declared with <code>&quot;use constant&quot;</code>, or <code>&quot;__PACKAGE__&quot;</code>. It is currently bound to the use of the fields pragma, and attributes are handled using the attributes pragma, or starting from Perl 5.8.0 also via the Attribute::Handlers module. See ``Private Variables via <code>my()</code>&#8216;&#8216; in perlsub for details. </p>
@@ -1608,9 +1608,9 @@ description: "perlfunc – Perl builtin functions"
 </code></pre>
  </dd>
 <dt>next LABEL</dt>
-<dd>  </dd>
+
 <dt>next EXPR</dt>
-<dd>  </dd>
+
 <dt>next</dt>
 <dd> <p> The <code>&quot;next&quot;</code> command is like the <code>&quot;continue&quot;</code> statement in C; it starts the next iteration of the loop: </p>
 <pre><code>    LINE: while (&lt;STDIN&gt;) {
@@ -1625,18 +1625,18 @@ description: "perlfunc – Perl builtin functions"
 <p> Unlike most named operators, this has the same precedence as assignment. It is also exempt from the looks-like-a-function rule, so <code>&quot;next (&quot;foo&quot;).&quot;bar&quot;&quot;</code> will cause ``bar&#8217;&#8216; to be part of the argument to <code>&quot;next&quot;</code>. </p>
  </dd>
 <dt>no MODULE VERSION LIST</dt>
-<dd>  </dd>
+
 <dt>no MODULE VERSION</dt>
-<dd>  </dd>
+
 <dt>no MODULE LIST</dt>
-<dd>  </dd>
+
 <dt>no MODULE</dt>
-<dd>  </dd>
+
 <dt>no VERSION</dt>
 <dd> <p> See the <code>&quot;use&quot;</code> function, of which <code>&quot;no&quot;</code> is the opposite. </p>
  </dd>
 <dt>oct EXPR</dt>
-<dd>  </dd>
+
 <dt>oct</dt>
 <dd> <p> Interprets EXPR as an octal string and returns the corresponding value. (If EXPR happens to start off with <code>&quot;0x&quot;</code>, interprets it as a hex string. If EXPR starts off with <code>&quot;0b&quot;</code>, it is interpreted as a binary string. Leading whitespace is ignored in all three cases.) The following will handle decimal, binary, octal, and hex in standard Perl notation: </p>
 <pre><code>    $val = oct($val) if $val =~ /^0/;
@@ -1649,13 +1649,13 @@ description: "perlfunc – Perl builtin functions"
 <p> Leading white space is ignored without warning, as too are any trailing non-digits, such as a decimal point (<code>&quot;oct&quot;</code> only handles non-negative integers, not negative integers or floating point). </p>
  </dd>
 <dt>open FILEHANDLE,EXPR</dt>
-<dd>  </dd>
+
 <dt>open FILEHANDLE,MODE,EXPR</dt>
-<dd>  </dd>
+
 <dt>open FILEHANDLE,MODE,EXPR,LIST</dt>
-<dd>  </dd>
+
 <dt>open FILEHANDLE,MODE,REFERENCE</dt>
-<dd>  </dd>
+
 <dt>open FILEHANDLE</dt>
 <dd> <p> Opens the file whose filename is given by EXPR, and associates it with FILEHANDLE. </p>
 <p> Simple examples to open a file for reading: </p>
@@ -1837,17 +1837,17 @@ description: "perlfunc – Perl builtin functions"
 <p> See the example at <code>&quot;readdir&quot;</code>. </p>
  </dd>
 <dt>ord EXPR</dt>
-<dd>  </dd>
+
 <dt>ord</dt>
 <dd> <p> Returns the numeric value of the first character of EXPR. If EXPR is an empty string, returns 0. If EXPR is omitted, uses <code>$_</code>. (Note <i>character</i>, not byte.) </p>
 <p> For the reverse, see <code>&quot;chr&quot;</code>. See perlunicode for more about Unicode. </p>
  </dd>
 <dt>our VARLIST</dt>
-<dd>  </dd>
+
 <dt>our TYPE VARLIST</dt>
-<dd>  </dd>
+
 <dt>our VARLIST : ATTRS</dt>
-<dd>  </dd>
+
 <dt>our TYPE VARLIST : ATTRS</dt>
 <dd> <p> <code>&quot;our&quot;</code> makes a lexical alias to a package (i.e. global) variable of the same name in the current package for use within the current lexical scope. </p>
 <p> <code>&quot;our&quot;</code> has the same scoping rules as <code>&quot;my&quot;</code> or <code>&quot;state&quot;</code>, meaning that it is only valid within a lexical scope. Unlike <code>&quot;my&quot;</code> and <code>&quot;state&quot;</code>, which both declare new (lexical) variables, <code>&quot;our&quot;</code> only creates an alias to an existing variable: a package variable of the same name. </p>
@@ -1980,13 +1980,13 @@ description: "perlfunc – Perl builtin functions"
 <p> The following rules apply: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Each letter may optionally be followed by a number indicating the repeat count. A numeric repeat count may optionally be enclosed in brackets, as in <code>&quot;pack(&quot;C[80]&quot;, @arr)&quot;</code>. The repeat count gobbles that many values from the LIST when used with all format types other than <code>&quot;a&quot;</code>, <code>&quot;A&quot;</code>, <code>&quot;Z&quot;</code>, <code>&quot;b&quot;</code>, <code>&quot;B&quot;</code>, <code>&quot;h&quot;</code>, <code>&quot;H&quot;</code>, <code>&quot;@&quot;</code>, <code>&quot;.&quot;</code>, <code>&quot;x&quot;</code>, <code>&quot;X&quot;</code>, and <code>&quot;P&quot;</code>, where it means something else, described below. Supplying a <code>&quot;*&quot;</code> for the repeat count instead of a number means to use however many items are left, except for: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <code>&quot;@&quot;</code>, <code>&quot;x&quot;</code>, and <code>&quot;X&quot;</code>, where it is equivalent to <code>0</code>. </p>
@@ -2117,7 +2117,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Here are some concerns to keep in mind when using an endianness modifier: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Exchanging signed integers between different platforms works only when all platforms store them in the same format. Most platforms store signed integers in two&#8217;s-complement notation, so usually this is not an issue. </p>
@@ -2133,7 +2133,7 @@ description: "perlfunc – Perl builtin functions"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> Real numbers (floats and doubles) are in native machine format only. Due to the multiplicity of floating-point formats and the lack of a standard ``network&#8217;&#8216; representation for them, no facility for interchange has been made. This means that packed floating-point data written on one machine may not be readable on another, even if both use IEEE floating-point arithmetic (because the endianness of the memory representation is not part of the IEEE spec). See also perlport. </p>
 <p> If you know <i>exactly</i> what you&#8217;re doing, you can use the <code>&quot;&gt;&quot;</code> or <code>&quot;&lt;&quot;</code> modifiers to force big- or little-endian byte-order on floating-point values. </p>
@@ -2251,11 +2251,11 @@ description: "perlfunc – Perl builtin functions"
 <p> The same template may generally also be used in <code>&quot;unpack&quot;</code>. </p>
  </dd></dl>
 <dt>package NAMESPACE</dt>
-<dd>  </dd>
+
 <dt>package NAMESPACE VERSION</dt>
-<dd>  </dd>
+
 <dt>package NAMESPACE BLOCK</dt>
-<dd>  </dd>
+
 <dt>package NAMESPACE VERSION BLOCK</dt>
 <dd> <p> Declares the BLOCK or the rest of the compilation unit as being in the given namespace. The scope of the package declaration is either the supplied code BLOCK or, in the absence of a BLOCK, from the declaration itself through the end of current scope (the enclosing block, file, or <code>&quot;eval&quot;</code>). That is, the forms without a BLOCK are operative through the end of the current scope, just like the <code>&quot;my&quot;</code>, <code>&quot;state&quot;</code>, and <code>&quot;our&quot;</code> operators. All unqualified dynamic identifiers in this scope will be in the given namespace, except where overridden by another <code>&quot;package&quot;</code> declaration or when they&#8217;re one of the special identifiers that qualify into <code>&quot;main::&quot;</code>, like <code>&quot;STDOUT&quot;</code>, <code>&quot;ARGV&quot;</code>, <code>&quot;ENV&quot;</code>, and the punctuation variables. </p>
 <p> A package statement affects dynamic variables only, including those you&#8217;ve used <code>&quot;local&quot;</code> on, but <i>not</i> lexically-scoped variables, which are created with <code>&quot;my&quot;</code>, <code>&quot;state&quot;</code>, or <code>&quot;our&quot;</code>. Typically it would be the first declaration in a file included by <code>&quot;require&quot;</code> or <code>&quot;use&quot;</code>. You can switch into a package in more than one place, since this only determines which default symbol table the compiler uses for the rest of that block. You can refer to identifiers in other packages than the current one by prefixing the identifier with the package name and a double colon, as in <code>$SomePack::var</code> or <code>&quot;ThatPack::INPUT_HANDLE&quot;</code>. If package name is omitted, the <code>&quot;main&quot;</code> package as assumed. That is, <code>$::sail</code> is equivalent to <code>$main::sail</code> (as well as to <code>&quot;$main&#8217;sail&quot;</code>, still seen in ancient code, mostly from Perl 4). </p>
@@ -2272,14 +2272,14 @@ description: "perlfunc – Perl builtin functions"
 <p> On systems that support a close-on-exec flag on files, that flag is set on all newly opened file descriptors whose <code>&quot;fileno&quot;</code>s are <i>higher</i> than the current value of <code>$^F</code> (by default 2 for <code>&quot;STDERR&quot;</code>). See ``$^F&#8217;&#8216; in perlvar. </p>
  </dd>
 <dt>pop ARRAY</dt>
-<dd>  </dd>
+
 <dt>pop</dt>
 <dd> <p> Pops and returns the last value of the array, shortening the array by one element. </p>
 <p> Returns the undefined value if the array is empty, although this may also happen at other times. If ARRAY is omitted, pops the <code>@ARGV</code> array in the main program, but the <code>@_</code> array in subroutines, just like <code>&quot;shift&quot;</code>. </p>
 <p> Starting with Perl 5.14, an experimental feature allowed <code>&quot;pop&quot;</code> to take a scalar expression. This experiment has been deemed unsuccessful, and was removed as of Perl 5.24. </p>
  </dd>
 <dt>pos SCALAR</dt>
-<dd>  </dd>
+
 <dt>pos</dt>
 <dd> <p> Returns the offset of where the last <code>&quot;m//g&quot;</code> search left off for the variable in question (<code>$_</code> is used when the variable is not specified). This offset is in characters unless the (no-longer-recommended) <code>&quot;use bytes&quot;</code> pragma is in effect, in which case the offset is in bytes. Note that 0 is a valid match offset. <code>&quot;undef&quot;</code> indicates that the search position is reset (usually due to match failure, but can also be because no match has yet been run on the scalar). </p>
 <p> <code>&quot;pos&quot;</code> directly accesses the location used by the regexp engine to store the offset, so assigning to <code>&quot;pos&quot;</code> will change that offset, and so will also influence the <code>&quot;\G&quot;</code> zero-width assertion in regular expressions. Both of these effects take place for the next match, so you can&#8217;t affect the position with <code>&quot;pos&quot;</code> during the current match, such as in <code>&quot;(?{pos() = 5})&quot;</code> or <code>&quot;s//pos() = 5/e&quot;</code>. </p>
@@ -2287,11 +2287,11 @@ description: "perlfunc – Perl builtin functions"
 <p> Because a failed <code>&quot;m//gc&quot;</code> match doesn&#8217;t reset the offset, the return from <code>&quot;pos&quot;</code> won&#8217;t change either in this case. See perlre and perlop. </p>
  </dd>
 <dt>print FILEHANDLE LIST</dt>
-<dd>  </dd>
+
 <dt>print FILEHANDLE</dt>
-<dd>  </dd>
+
 <dt>print LIST</dt>
-<dd>  </dd>
+
 <dt>print</dt>
 <dd> <p> Prints a string or a list of strings. Returns true if successful. FILEHANDLE may be a scalar variable containing the name of or a reference to the filehandle, thus introducing one level of indirection. (NOTE: If FILEHANDLE is a variable and the next token is a term, it may be misinterpreted as an operator unless you interpose a <code>&quot;+&quot;</code> or put parentheses around the arguments.) If FILEHANDLE is omitted, prints to the last selected (see <code>&quot;select&quot;</code>) output handle. If LIST is omitted, prints <code>$_</code> to the currently selected output handle. To use FILEHANDLE alone to print the content of <code>$_</code> to it, you must use a bareword filehandle like <code>&quot;FH&quot;</code>, not an indirect one like <code>$fh</code>. To set the default output handle to something other than STDOUT, use the select operation. </p>
 <p> The current value of <code>$,</code> (if any) is printed between each LIST item. The current value of <code>&quot;$\&quot;</code> (if any) is printed after the entire LIST has been printed. Because print takes a LIST, anything in the LIST is evaluated in list context, including any subroutines whose return lists you pass to <code>&quot;print&quot;</code>. Be careful not to follow the print keyword with a left parenthesis unless you want the corresponding right parenthesis to terminate the arguments to the print; put parentheses around all arguments (or interpose a <code>&quot;+&quot;</code>, but that doesn&#8217;t look as good). </p>
@@ -2302,18 +2302,18 @@ description: "perlfunc – Perl builtin functions"
 <p> Printing to a closed pipe or socket will generate a SIGPIPE signal. See perlipc for more on signal handling. </p>
  </dd>
 <dt>printf FILEHANDLE FORMAT, LIST</dt>
-<dd>  </dd>
+
 <dt>printf FILEHANDLE</dt>
-<dd>  </dd>
+
 <dt>printf FORMAT, LIST</dt>
-<dd>  </dd>
+
 <dt>printf</dt>
 <dd> <p> Equivalent to <code>&quot;print FILEHANDLE sprintf(FORMAT, LIST)&quot;</code>, except that <code>&quot;$\&quot;</code> (the output record separator) is not appended. The FORMAT and the LIST are actually parsed as a single list. The first argument of the list will be interpreted as the <code>&quot;printf&quot;</code> format. This means that <code>&quot;printf(@_)&quot;</code> will use <code>$_[0]</code> as the format. See sprintf for an explanation of the format argument. If <code>&quot;use locale&quot;</code> (including <code>&quot;use locale &#8216;:not_characters&#8217;&quot;</code>) is in effect and <code>&quot;POSIX::setlocale&quot;</code> has been called, the character used for the decimal separator in formatted floating-point numbers is affected by the <code>&quot;LC_NUMERIC&quot;</code> locale setting. See perllocale and POSIX. </p>
 <p> For historical reasons, if you omit the list, <code>$_</code> is used as the format; to use FILEHANDLE without a list, you must use a bareword filehandle like <code>&quot;FH&quot;</code>, not an indirect one like <code>$fh</code>. However, this will rarely do what you want; if <code>$_</code> contains formatting codes, they will be replaced with the empty string and a warning will be emitted if warnings are enabled. Just use <code>&quot;print&quot;</code> if you want to print the contents of <code>$_</code>. </p>
 <p> Don&#8217;t fall into the trap of using a <code>&quot;printf&quot;</code> when a simple <code>&quot;print&quot;</code> would do. The <code>&quot;print&quot;</code> is more efficient and less error prone. </p>
  </dd>
 <dt>prototype FUNCTION</dt>
-<dd>  </dd>
+
 <dt>prototype</dt>
 <dd> <p> Returns the prototype of a function as a string (or <code>&quot;undef&quot;</code> if the function has no prototype). FUNCTION is a reference to, or the name of, the function whose prototype you want to retrieve. If FUNCTION is omitted, <code>$_</code> is used. </p>
 <p> If FUNCTION is a string starting with <code>&quot;CORE::&quot;</code>, the rest is taken as a name for a Perl builtin. If the builtin&#8217;s arguments cannot be adequately expressed by a prototype (such as <code>&quot;system&quot;</code>), <code>&quot;prototype&quot;</code> returns <code>&quot;undef&quot;</code>, because the builtin does not really behave like a Perl function. Otherwise, the string describing the equivalent prototype is returned. </p>
@@ -2328,11 +2328,11 @@ description: "perlfunc – Perl builtin functions"
 <p> Starting with Perl 5.14, an experimental feature allowed <code>&quot;push&quot;</code> to take a scalar expression. This experiment has been deemed unsuccessful, and was removed as of Perl 5.24. </p>
  </dd>
 <dt>q/STRING/</dt>
-<dd>  </dd>
+
 <dt>qq/STRING/</dt>
-<dd>  </dd>
+
 <dt>qw/STRING/</dt>
-<dd>  </dd>
+
 <dt>qx/STRING/</dt>
 <dd> <p> Generalized quotes. See ``Quote-Like Operators&#8217;&#8216; in perlop. </p>
  </dd>
@@ -2340,7 +2340,7 @@ description: "perlfunc – Perl builtin functions"
 <dd> <p> Regexp-like quote. See ``Regexp Quote-Like Operators&#8217;&#8216; in perlop. </p>
  </dd>
 <dt>quotemeta EXPR</dt>
-<dd>  </dd>
+
 <dt>quotemeta</dt>
 <dd> <p> Returns the value of EXPR with all the ASCII non-``word&#8217;&#8216; characters backslashed. (That is, all ASCII characters not matching <code>&quot;/[A-Za-z_0-9]/&quot;</code> will be preceded by a backslash in the returned string, regardless of any locale settings.) This is the internal function implementing the <code>&quot;\Q&quot;</code> escape in double-quoted strings. (See below for the behavior on non-ASCII code points.) </p>
 <p> If EXPR is omitted, uses <code>$_</code>. </p>
@@ -2373,7 +2373,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Quoting characters that have the other 3 properties is done to enhance the readability of the regular expression and not because they actually need to be quoted for regular expression purposes (characters with the White_Space property are likely to be indistinguishable on the page or screen from those with the Pattern_White_Space property; and the other two properties contain non-printing characters). </p>
  </dd>
 <dt>rand EXPR</dt>
-<dd>  </dd>
+
 <dt>rand</dt>
 <dd> <p> Returns a random fractional number greater than or equal to <code>0</code> and less than the value of EXPR. (EXPR should be positive.) If EXPR is omitted, the value <code>1</code> is used. Currently EXPR with the value <code>0</code> is also special-cased as <code>1</code> (this was undocumented before Perl 5.8.0 and is subject to change in future versions of Perl). Automatically calls <code>&quot;srand&quot;</code> unless <code>&quot;srand&quot;</code> has already been called. See also <code>&quot;srand&quot;</code>. </p>
 <p> Apply <code>&quot;int&quot;</code> to the value returned by <code>&quot;rand&quot;</code> if you want random integers instead of random fractional numbers. For example, </p>
@@ -2384,7 +2384,7 @@ description: "perlfunc – Perl builtin functions"
 <p> &quot;rand&quot;<code> is not cryptographically secure. You should not rely on it in security-sensitive situations.</code> As of this writing, a number of third-party CPAN modules offer random number generators intended by their authors to be cryptographically secure, including: Data::Entropy, Crypt::Random, Math::Random::Secure, and Math::TrulyRandom. </p>
  </dd>
 <dt>read FILEHANDLE,SCALAR,LENGTH,OFFSET</dt>
-<dd>  </dd>
+
 <dt>read FILEHANDLE,SCALAR,LENGTH</dt>
 <dd> <p> Attempts to read LENGTH <i>characters</i> of data into variable SCALAR from the specified FILEHANDLE. Returns the number of characters actually read, <code>0</code> at end of file, or undef if there was an error (in the latter case <code>$!</code> is also set). SCALAR will be grown or shrunk so that the last character actually read is the last character of the scalar after the read. </p>
 <p> An OFFSET may be specified to place the read data at some place in the string other than the beginning. A negative OFFSET specifies placement at that many characters counting backwards from the end of the string. A positive OFFSET greater than the length of SCALAR results in the string being padded to the required size with <code>&quot;\0&quot;</code> bytes before the result of the read is appended. </p>
@@ -2410,7 +2410,7 @@ description: "perlfunc – Perl builtin functions"
 </code></pre>
  </dd>
 <dt>readline EXPR</dt>
-<dd>  </dd>
+
 <dt>readline</dt>
 <dd> <p> Reads from the filehandle whose typeglob is contained in EXPR (or from <code>*ARGV</code> if EXPR is not provided). In scalar context, each call reads and returns the next line until end-of-file is reached, whereupon the subsequent call returns <code>&quot;undef&quot;</code>. In list context, reads until end-of-file is reached and returns a list of lines. Note that the notion of ``line&#8217;&#8216; used here is whatever you may have defined with <code>$/</code> (or <code>$INPUT_RECORD_SEPARATOR</code> in English). See ``$/&#8216;&#8216; in perlvar. </p>
 <p> When <code>$/</code> is set to <code>&quot;undef&quot;</code>, when <code>&quot;readline&quot;</code> is in scalar context (i.e., file slurp mode), and when an empty file is read, it returns <code>&#8216;&#8216;</code> the first time, followed by <code>&quot;undef&quot;</code> subsequently. </p>
@@ -2437,13 +2437,13 @@ description: "perlfunc – Perl builtin functions"
 <p> Like the <code>&quot;&lt;EXPR&gt;&quot;</code> operator, if a <code>&quot;readline&quot;</code> expression is used as the condition of a <code>&quot;while&quot;</code> or <code>&quot;for&quot;</code> loop, then it will be implicitly assigned to <code>$_</code>. If either a <code>&quot;readline&quot;</code> expression or an explicit assignment of a <code>&quot;readline&quot;</code> expression to a scalar is used as a <code>&quot;while&quot;</code>/<code>&quot;for&quot;</code> condition, then the condition actually tests for definedness of the expression&#8217;s value, not for its regular truth value. </p>
  </dd>
 <dt>readlink EXPR</dt>
-<dd>  </dd>
+
 <dt>readlink</dt>
 <dd> <p> Returns the value of a symbolic link, if symbolic links are implemented. If not, raises an exception. If there is a system error, returns the undefined value and sets <code>$!</code> (errno). If EXPR is omitted, uses <code>$_</code>. </p>
 <p> Portability issues: ``readlink&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>readpipe EXPR</dt>
-<dd>  </dd>
+
 <dt>readpipe</dt>
 <dd> <p> EXPR is executed as a system command. The collected standard output of the command is returned. In scalar context, it comes back as a single (potentially multi-line) string. In list context, returns a list of lines (however you&#8217;ve defined lines with <code>$/</code> (or <code>$INPUT_RECORD_SEPARATOR</code> in English)). This is the internal function implementing the <code>&quot;qx/EXPR/&quot;</code> operator, but you can use it directly. The <code>&quot;qx/EXPR/&quot;</code> operator is discussed in more detail in ``I/O Operators&#8217;&#8216; in perlop. If EXPR is omitted, uses <code>$_</code>. </p>
  </dd>
@@ -2452,9 +2452,9 @@ description: "perlfunc – Perl builtin functions"
 <p> Note that if the socket has been marked as <code>&quot;:utf8&quot;</code>, <code>&quot;recv&quot;</code> will throw an exception. The <code>&quot;:encoding(...)&quot;</code> layer implicitly introduces the <code>&quot;:utf8&quot;</code> layer. See <code>&quot;binmode&quot;</code>. </p>
  </dd>
 <dt>redo LABEL</dt>
-<dd>  </dd>
+
 <dt>redo EXPR</dt>
-<dd>  </dd>
+
 <dt>redo</dt>
 <dd> <p> The <code>&quot;redo&quot;</code> command restarts the loop block without evaluating the conditional again. The <code>&quot;continue&quot;</code> block, if any, is not executed. If the LABEL is omitted, the command refers to the innermost enclosing loop. The <code>&quot;redo EXPR&quot;</code> form, available starting in Perl 5.18.0, allows a label name to be computed at run time, and is otherwise identical to <code>&quot;redo LABEL&quot;</code>. Programs that want to lie to themselves about what was just input normally use this command: </p>
 <pre><code>    # a simpleminded Pascal comment stripper
@@ -2480,7 +2480,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Unlike most named operators, this has the same precedence as assignment. It is also exempt from the looks-like-a-function rule, so <code>&quot;redo (&quot;foo&quot;).&quot;bar&quot;&quot;</code> will cause ``bar&#8217;&#8216; to be part of the argument to <code>&quot;redo&quot;</code>. </p>
  </dd>
 <dt>ref EXPR</dt>
-<dd>  </dd>
+
 <dt>ref</dt>
 <dd> <p> Examines the value of EXPR, expecting it to be a reference, and returns a string giving information about the reference and the type of referent. If EXPR is not specified, <code>$_</code> will be used. </p>
 <p> If the operand is not a reference, then the empty string will be returned. An empty string will only be returned in this situation. <code>&quot;ref&quot;</code> is often useful to just test whether a value is a reference, which can be done by comparing the result to the empty string. It is a common mistake to use the result of <code>&quot;ref&quot;</code> directly as a truth value: this goes wrong because <code>0</code> (which is false) can be returned for a reference. </p>
@@ -2496,9 +2496,9 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``rename&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>require VERSION</dt>
-<dd>  </dd>
+
 <dt>require EXPR</dt>
-<dd>  </dd>
+
 <dt>require</dt>
 <dd> <p> Demands a version of Perl specified by VERSION, or demands some semantics specified by EXPR or by <code>$_</code> if EXPR is not supplied. </p>
 <p> VERSION may be either a literal such as v5.24.1, which will be compared to <code>$^V</code> (or <code>$PERL_VERSION</code> in English), or a numeric argument of the form 5.024001, which will be compared to <code>$]</code>. An exception is raised if VERSION is greater than the version of the current Perl interpreter. Compare with <code>&quot;use&quot;</code>, which can do a similar check at compile time. </p>
@@ -2575,7 +2575,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Subroutine references are the simplest case. When the inclusion system walks through <code>@INC</code> and encounters a subroutine, this subroutine gets called with two parameters, the first a reference to itself, and the second the name of the file to be included (e.g., <i>Foo/Bar.pm</i>). The subroutine should return either nothing or else a list of up to four values in the following order: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>1.</dt>
 <dd> <p> A reference to a scalar, containing any initial source code to prepend to the file or generator output. </p>
@@ -2624,7 +2624,7 @@ description: "perlfunc – Perl builtin functions"
 <p> For a yet-more-powerful import facility, see <code>&quot;use&quot;</code> and perlmod. </p>
  </dd></dl>
 <dt>reset EXPR</dt>
-<dd>  </dd>
+
 <dt>reset</dt>
 <dd> <p> Generally used in a <code>&quot;continue&quot;</code> block at the end of a loop to clear variables and reset <code>&quot;m?pattern?&quot;</code> searches so that they work again. The expression is interpreted as a list of single characters (hyphens allowed for ranges). All variables (scalars, arrays, and hashes) in the current package beginning with one of those letters are reset to their pristine state. If the expression is omitted, one-match searches (<code>&quot;m?pattern?&quot;</code>) are reset to match again. Only resets variables or searches in the current package. Always returns 1. Examples: </p>
 <pre><code>    reset 'X'; # reset all X variables
@@ -2635,7 +2635,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Resets only package variables; lexical variables are unaffected, but they clean themselves up on scope exit anyway, so you&#8217;ll probably want to use them instead. See <code>&quot;my&quot;</code>. </p>
  </dd>
 <dt>return EXPR</dt>
-<dd>  </dd>
+
 <dt>return</dt>
 <dd> <p> Returns from a subroutine, <code>&quot;eval&quot;</code>, <code>&quot;do FILE&quot;</code>, <code>&quot;sort&quot;</code> block or regex eval block (but not a <code>&quot;grep&quot;</code> or <code>&quot;map&quot;</code> block) with the value given in EXPR. Evaluation of EXPR may be in list, scalar, or void context, depending on how the return value will be used, and the context may vary from one execution to the next (see <code>&quot;wantarray&quot;</code>). If no EXPR is given, returns an empty list in list context, the undefined value in scalar context, and (of course) nothing at all in void context. </p>
 <p> (In the absence of an explicit <code>&quot;return&quot;</code>, a subroutine, <code>&quot;eval&quot;</code>, or <code>&quot;do FILE&quot;</code> automatically returns the value of the last expression evaluated.) </p>
@@ -2661,12 +2661,12 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``rewinddir&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>rindex STR,SUBSTR,POSITION</dt>
-<dd>  </dd>
+
 <dt>rindex STR,SUBSTR</dt>
 <dd> <p> Works just like <code>&quot;index&quot;</code> except that it returns the position of the <i>last</i> occurrence of SUBSTR in STR. If POSITION is specified, returns the last occurrence beginning at or before that position. </p>
  </dd>
 <dt>rmdir FILENAME</dt>
-<dd>  </dd>
+
 <dt>rmdir</dt>
 <dd> <p> Deletes the directory specified by FILENAME if that directory is empty. If it succeeds it returns true; otherwise it returns false and sets <code>$!</code> (errno). If FILENAME is omitted, uses <code>$_</code>. </p>
 <p> To remove a directory tree recursively (<code>&quot;rm -rf&quot;</code> on Unix) look at the <code>&quot;rmtree&quot;</code> function of the File::Path module. </p>
@@ -2675,11 +2675,11 @@ description: "perlfunc – Perl builtin functions"
 <dd> <p> The substitution operator. See ``Regexp Quote-Like Operators&#8217;&#8216; in perlop. </p>
  </dd>
 <dt>say FILEHANDLE LIST</dt>
-<dd>  </dd>
+
 <dt>say FILEHANDLE</dt>
-<dd>  </dd>
+
 <dt>say LIST</dt>
-<dd>  </dd>
+
 <dt>say</dt>
 <dd> <p> Just like <code>&quot;print&quot;</code>, but implicitly appends a newline. <code>&quot;say LIST&quot;</code> is simply an abbreviation for <code>&quot;{ local $\ = &quot;\n&quot;; print LIST }&quot;</code>. To use FILEHANDLE without a LIST to print the contents of <code>$_</code> to it, you must use a bareword filehandle like <code>&quot;FH&quot;</code>, not an indirect one like <code>$fh</code>. </p>
 <p> <code>&quot;say&quot;</code> is available only if the <code>&quot;say&quot;</code> feature is enabled or if it is prefixed with <code>&quot;CORE::&quot;</code>. The <code>&quot;say&quot;</code> feature is enabled automatically with a <code>&quot;use v5.10&quot;</code> (or higher) declaration in the current scope. </p>
@@ -2722,7 +2722,7 @@ description: "perlfunc – Perl builtin functions"
 <dd> <p> Sets the current position for the <code>&quot;readdir&quot;</code> routine on DIRHANDLE. POS must be a value returned by <code>&quot;telldir&quot;</code>. <code>&quot;seekdir&quot;</code> also has the same caveats about possible directory compaction as the corresponding system library routine. </p>
  </dd>
 <dt>select FILEHANDLE</dt>
-<dd>  </dd>
+
 <dt>select</dt>
 <dd> <p> Returns the currently selected filehandle. If FILEHANDLE is supplied, sets the new current default filehandle for output. This has two effects: first, a <code>&quot;write&quot;</code> or a <code>&quot;print&quot;</code> without a filehandle default to this FILEHANDLE. Second, references to variables related to output will refer to this output channel. </p>
 <p> For example, to set the top-of-form format for more than one output channel, you might do the following: </p>
@@ -2799,7 +2799,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``semop&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>send SOCKET,MSG,FLAGS,TO</dt>
-<dd>  </dd>
+
 <dt>send SOCKET,MSG,FLAGS</dt>
 <dd> <p> Sends a message on a socket. Attempts to send the scalar MSG to the SOCKET filehandle. Takes the same flags as the system call of the same name. On unconnected sockets, you must specify a destination to <i>send to</i>, in which case it does a <code><a href="/docs/linux/man/2-sendto/">sendto</a></code>(2) syscall. Returns the number of characters sent, or the undefined value on error. The <code><a href="/docs/linux/man/2-sendmsg/">sendmsg</a></code>(2) syscall is currently unimplemented. See ``UDP: Message Passing&#8217;&#8216; in perlipc for examples. </p>
 <p> Note that if the socket has been marked as <code>&quot;:utf8&quot;</code>, <code>&quot;send&quot;</code> will throw an exception. The <code>&quot;:encoding(...)&quot;</code> layer implicitly introduces the <code>&quot;:utf8&quot;</code> layer. See <code>&quot;binmode&quot;</code>. </p>
@@ -2822,7 +2822,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``setsockopt&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>shift ARRAY</dt>
-<dd>  </dd>
+
 <dt>shift</dt>
 <dd> <p> Shifts the first value of the array off and returns it, shortening the array by 1 and moving everything down. If there are no elements in the array, returns the undefined value. If ARRAY is omitted, shifts the <code>@_</code> array within the lexical scope of subroutines and formats, and the <code>@ARGV</code> array outside a subroutine and also within the lexical scopes established by the <code>&quot;eval STRING&quot;</code>, <code>&quot;BEGIN {}&quot;</code>, <code>&quot;INIT {}&quot;</code>, <code>&quot;CHECK {}&quot;</code>, <code>&quot;UNITCHECK {}&quot;</code>, and <code>&quot;END {}&quot;</code> constructs. </p>
 <p> Starting with Perl 5.14, an experimental feature allowed <code>&quot;shift&quot;</code> to take a scalar expression. This experiment has been deemed unsuccessful, and was removed as of Perl 5.24. </p>
@@ -2840,7 +2840,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``shmget&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>shmread ID,VAR,POS,SIZE</dt>
-<dd>  </dd>
+
 <dt>shmwrite ID,STRING,POS,SIZE</dt>
 <dd> <p> Reads or writes the System V shared memory segment ID starting at position POS for size SIZE by attaching to it, copying in/out, and detaching from it. When reading, VAR must be a variable that will hold the data read. When writing, if STRING is too long, only SIZE bytes are used; if STRING is too short, nulls are written to fill out SIZE bytes. Return true if successful, false on error. <code>&quot;shmread&quot;</code> taints the variable. See also ``SysV IPC&#8217;&#8216; in perlipc and the documentation for <code>&quot;IPC::SysV&quot;</code> and the <code>&quot;IPC::Shareable&quot;</code> module from CPAN. </p>
 <p> Portability issues: ``shmread&#8217;&#8216; in perlport and ``shmwrite&#8217;&#8216; in perlport. </p>
@@ -2855,7 +2855,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Returns <code>1</code> for success; on error, returns <code>&quot;undef&quot;</code> if the first argument is not a valid filehandle, or returns <code>0</code> and sets <code>$!</code> for any other failure. </p>
  </dd>
 <dt>sin EXPR</dt>
-<dd>  </dd>
+
 <dt>sin</dt>
 <dd> <p> Returns the sine of EXPR (expressed in radians). If EXPR is omitted, returns sine of <code>$_</code>. </p>
 <p> For the inverse sine operation, you may use the <code>&quot;Math::Trig::asin&quot;</code> function, or use this relation: </p>
@@ -2863,7 +2863,7 @@ description: "perlfunc – Perl builtin functions"
 </code></pre>
  </dd>
 <dt>sleep EXPR</dt>
-<dd>  </dd>
+
 <dt>sleep</dt>
 <dd> <p> Causes the script to sleep for (integer) EXPR seconds, or forever if no argument is given. Returns the integer number of seconds actually slept. </p>
 <p> May be interrupted if the process receives a signal such as <code>&quot;SIGALRM&quot;</code>. </p>
@@ -2895,9 +2895,9 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``socketpair&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>sort SUBNAME LIST</dt>
-<dd>  </dd>
+
 <dt>sort BLOCK LIST</dt>
-<dd>  </dd>
+
 <dt>sort LIST</dt>
 <dd> <p> In list context, this sorts the LIST and returns the sorted list value. In scalar context, the behaviour of <code>&quot;sort&quot;</code> is undefined. </p>
 <p> If SUBNAME or BLOCK is omitted, <code>&quot;sort&quot;</code>s in standard string comparison order. If SUBNAME is specified, it gives the name of a subroutine that returns an integer less than, equal to, or greater than <code>0</code>, depending on how the elements of the list are to be ordered. (The <code>&quot;&lt;=&gt;&quot;</code> and <code>&quot;cmp&quot;</code> operators are extremely useful in such routines.) SUBNAME may be a scalar variable name (unsubscripted), in which case the value provides the name of (or a reference to) the actual subroutine to use. In place of a SUBNAME, you can provide a BLOCK as an anonymous, in-line sort subroutine. </p>
@@ -3035,11 +3035,11 @@ description: "perlfunc – Perl builtin functions"
 </code></pre>
  </dd>
 <dt>splice ARRAY,OFFSET,LENGTH,LIST</dt>
-<dd>  </dd>
+
 <dt>splice ARRAY,OFFSET,LENGTH</dt>
-<dd>  </dd>
+
 <dt>splice ARRAY,OFFSET</dt>
-<dd>  </dd>
+
 <dt>splice ARRAY</dt>
 <dd> <p> Removes the elements designated by OFFSET and LENGTH from an array, and replaces them with the elements of LIST, if any. In list context, returns the elements removed from the array. In scalar context, returns the last element removed, or <code>&quot;undef&quot;</code> if no elements are removed. The array grows or shrinks as necessary. If OFFSET is negative then it starts that far from the end of the array. If LENGTH is omitted, removes everything from OFFSET onward. If LENGTH is negative, removes the elements from OFFSET onward except for -LENGTH elements at the end of the array. If both OFFSET and LENGTH are omitted, removes everything. If OFFSET is past the end of the array and a LENGTH was provided, Perl issues a warning, and splices at the end of the array. </p>
 <p> The following equivalences hold (assuming <code>&quot;$#a &gt;= $i&quot;</code> ) </p>
@@ -3065,11 +3065,11 @@ description: "perlfunc – Perl builtin functions"
 <p> Starting with Perl 5.14, an experimental feature allowed <code>&quot;splice&quot;</code> to take a scalar expression. This experiment has been deemed unsuccessful, and was removed as of Perl 5.24. </p>
  </dd>
 <dt>split /PATTERN/,EXPR,LIMIT</dt>
-<dd>  </dd>
+
 <dt>split /PATTERN/,EXPR</dt>
-<dd>  </dd>
+
 <dt>split /PATTERN/</dt>
-<dd>  </dd>
+
 <dt>split</dt>
 <dd> <p> Splits the string EXPR into a list of strings and returns the list in list context, or the size of the list in scalar context. (Prior to Perl 5.11, it also overwrote <code>@_</code> with the list in void and scalar context. If you target old perls, beware.) </p>
 <p> If only PATTERN is given, EXPR defaults to <code>$_</code>. </p>
@@ -3180,7 +3180,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Between the <code>&quot;%&quot;</code> and the format letter, you may specify several additional attributes controlling the interpretation of the format. In order, these are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>format parameter index</dt>
 <dd> <p> An explicit format parameter index, such as <code>&quot;2$&quot;</code>. By default sprintf will format the next unused argument in the list, but this allows you to take the arguments out of order: </p>
@@ -3375,7 +3375,7 @@ description: "perlfunc – Perl builtin functions"
 <dd> <p> If <code>&quot;use locale&quot;</code> (including <code>&quot;use locale &#8216;:not_characters&#8217;&quot;</code>) is in effect and <code>&quot;POSIX::setlocale&quot;</code> has been called, the character used for the decimal separator in formatted floating-point numbers is affected by the <code>&quot;LC_NUMERIC&quot;</code> locale. See perllocale and POSIX. </p>
  </dd></dl>
 <dt>sqrt EXPR</dt>
-<dd>  </dd>
+
 <dt>sqrt</dt>
 <dd> <p> Return the positive square root of EXPR. If EXPR is omitted, uses <code>$_</code>. Works only for non-negative operands unless you&#8217;ve loaded the <code>&quot;Math::Complex&quot;</code> module. </p>
 <pre><code>    use Math::Complex;
@@ -3383,7 +3383,7 @@ description: "perlfunc – Perl builtin functions"
 </code></pre>
  </dd>
 <dt>srand EXPR</dt>
-<dd>  </dd>
+
 <dt>srand</dt>
 <dd> <p> Sets and returns the random number seed for the <code>&quot;rand&quot;</code> operator. </p>
 <p> The point of the function is to ``seed&#8217;&#8216; the <code>&quot;rand&quot;</code> function so that <code>&quot;rand&quot;</code> can produce a different sequence each time you run your program. When called with a parameter, <code>&quot;srand&quot;</code> uses that for the seed; otherwise it (semi-)randomly chooses a seed. In either case, starting with Perl 5.14, it returns the seed. To signal that your code will work <i>only</i> on Perls of a recent vintage: </p>
@@ -3396,11 +3396,11 @@ description: "perlfunc – Perl builtin functions"
 <p> &quot;rand&quot;<code> is not cryptographically secure. You should not rely on it in security-sensitive situations.</code> As of this writing, a number of third-party CPAN modules offer random number generators intended by their authors to be cryptographically secure, including: Data::Entropy, Crypt::Random, Math::Random::Secure, and Math::TrulyRandom. </p>
  </dd>
 <dt>stat FILEHANDLE</dt>
-<dd>  </dd>
+
 <dt>stat EXPR</dt>
-<dd>  </dd>
+
 <dt>stat DIRHANDLE</dt>
-<dd>  </dd>
+
 <dt>stat</dt>
 <dd> <p> Returns a 13-element list giving the status info for a file, either the file opened via FILEHANDLE or DIRHANDLE, or named by EXPR. If EXPR is omitted, it stats <code>$_</code> (not <code>&quot;_&quot;</code>!). Returns the empty list if <code>&quot;stat&quot;</code> fails. Typically used as follows: </p>
 <pre><code>    my ($dev,$ino,$mode,$nlink,$uid,$gid,$rdev,$size,
@@ -3489,28 +3489,28 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``stat&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>state VARLIST</dt>
-<dd>  </dd>
+
 <dt>state TYPE VARLIST</dt>
-<dd>  </dd>
+
 <dt>state VARLIST : ATTRS</dt>
-<dd>  </dd>
+
 <dt>state TYPE VARLIST : ATTRS</dt>
 <dd> <p> <code>&quot;state&quot;</code> declares a lexically scoped variable, just like <code>&quot;my&quot;</code>. However, those variables will never be reinitialized, contrary to lexical variables that are reinitialized each time their enclosing block is entered. See ``Persistent Private Variables&#8217;&#8216; in perlsub for details. </p>
 <p> If more than one variable is listed, the list must be placed in parentheses. With a parenthesised list, <code>&quot;undef&quot;</code> can be used as a dummy placeholder. However, since initialization of state variables in such lists is currently not possible this would serve no purpose. </p>
 <p> <code>&quot;state&quot;</code> is available only if the <code>&quot;state&quot;</code> feature is enabled or if it is prefixed with <code>&quot;CORE::&quot;</code>. The <code>&quot;state&quot;</code> feature is enabled automatically with a <code>&quot;use v5.10&quot;</code> (or higher) declaration in the current scope. </p>
  </dd>
 <dt>study SCALAR</dt>
-<dd>  </dd>
+
 <dt>study</dt>
 <dd> <p> At this time, <code>&quot;study&quot;</code> does nothing. This may change in the future. </p>
 <p> Prior to Perl version 5.16, it would create an inverted index of all characters that occurred in the given SCALAR (or <code>$_</code> if unspecified). When matching a pattern, the rarest character from the pattern would be looked up in this index. Rarity was based on some static frequency tables constructed from some C programs and English text. </p>
  </dd>
 <dt>sub NAME BLOCK</dt>
-<dd>  </dd>
+
 <dt>sub NAME (PROTO) BLOCK</dt>
-<dd>  </dd>
+
 <dt>sub NAME : ATTRS BLOCK</dt>
-<dd>  </dd>
+
 <dt>sub NAME (PROTO) : ATTRS BLOCK</dt>
 <dd> <p> This is subroutine definition, not a real function <i>per se</i>. Without a BLOCK it&#8217;s just a forward declaration. Without a NAME, it&#8217;s an anonymous function declaration, so does return a value: the CODE ref of the closure just created. </p>
 <p> See perlsub and perlref for details about subroutines and references; see attributes and Attribute::Handlers for more information about attributes. </p>
@@ -3521,9 +3521,9 @@ description: "perlfunc – Perl builtin functions"
 <p> This token is only available under <code>&quot;use v5.16&quot;</code> or the <code>&quot;current_sub&quot;</code> feature. See feature. </p>
  </dd>
 <dt>substr EXPR,OFFSET,LENGTH,REPLACEMENT</dt>
-<dd>  </dd>
+
 <dt>substr EXPR,OFFSET,LENGTH</dt>
-<dd>  </dd>
+
 <dt>substr EXPR,OFFSET</dt>
 <dd> <p> Extracts a substring out of EXPR and returns it. First character is at offset zero. If OFFSET is negative, starts that far back from the end of the string. If LENGTH is omitted, returns everything through the end of the string. If LENGTH is negative, leaves that many characters off the end of the string. </p>
 <pre><code>    my $s = &quot;The black cat climbed the green tree&quot;;
@@ -3583,7 +3583,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``syscall&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>sysopen FILEHANDLE,FILENAME,MODE</dt>
-<dd>  </dd>
+
 <dt>sysopen FILEHANDLE,FILENAME,MODE,PERMS</dt>
 <dd> <p> Opens the file whose filename is given by FILENAME, and associates it with FILEHANDLE. If FILEHANDLE is an expression, its value is used as the real filehandle wanted; an undefined scalar will be suitably autovivified. This function calls the underlying operating system&#8217;s <code><a href="/docs/linux/man/2-open/">open</a></code>(2) function with the parameters FILENAME, MODE, and PERMS. </p>
 <p> Returns true on success and <code>&quot;undef&quot;</code> otherwise. </p>
@@ -3599,7 +3599,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``sysopen&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>sysread FILEHANDLE,SCALAR,LENGTH,OFFSET</dt>
-<dd>  </dd>
+
 <dt>sysread FILEHANDLE,SCALAR,LENGTH</dt>
 <dd> <p> Attempts to read LENGTH bytes of data into variable SCALAR from the specified FILEHANDLE, using <code><a href="/docs/linux/man/2-read/">read</a></code>(2). It bypasses buffered IO, so mixing this with other kinds of reads, <code>&quot;print&quot;</code>, <code>&quot;write&quot;</code>, <code>&quot;seek&quot;</code>, <code>&quot;tell&quot;</code>, or <code>&quot;eof&quot;</code> can cause confusion because the perlio or stdio layers usually buffer data. Returns the number of bytes actually read, <code>0</code> at end of file, or undef if there was an error (in the latter case <code>$!</code> is also set). SCALAR will be grown or shrunk so that the last byte actually read is the last byte of the scalar after the read. </p>
 <p> An OFFSET may be specified to place the read data at some place in the string other than the beginning. A negative OFFSET specifies placement at that many characters counting backwards from the end of the string. A positive OFFSET greater than the length of SCALAR results in the string being padded to the required size with <code>&quot;\0&quot;</code> bytes before the result of the read is appended. </p>
@@ -3617,7 +3617,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Returns the new position, or the undefined value on failure. A position of zero is returned as the string <code>&quot;0 but true&quot;</code>; thus <code>&quot;sysseek&quot;</code> returns true on success and false on failure, yet you can still easily determine the new position. </p>
  </dd>
 <dt>system LIST</dt>
-<dd>  </dd>
+
 <dt>system PROGRAM LIST</dt>
 <dd> <p> Does exactly the same thing as <code>&quot;exec&quot;</code>, except that a fork is done first and the parent process waits for the child process to exit. Note that argument processing varies depending on the number of arguments. If there is more than one argument in LIST, or if LIST is an array with more than one value, starts the program given by the first element of the list with arguments given by the rest of the list. If there is only one scalar argument, the argument is checked for shell metacharacters, and if there are any, the entire argument is passed to the system&#8217;s command shell for parsing (this is <code>&quot;/bin/sh -c&quot;</code> on Unix platforms, but varies on other platforms). If there are no shell metacharacters in the argument, it is split into words and passed directly to <code>&quot;execvp&quot;</code>, which is more efficient. On Windows, only the <code>&quot;system PROGRAM LIST&quot;</code> syntax will reliably avoid using the shell; <code>&quot;system LIST&quot;</code>, even with more than one element, will fall back to the shell if the first spawn fails. </p>
 <p> Perl will attempt to flush all files opened for output before any operation that may do a fork, but this may not be supported on some platforms (see perlport). To be safe, you may need to set <code>$|</code> (<code>$AUTOFLUSH</code> in English) or call the <code>&quot;autoflush&quot;</code> method of <code>&quot;IO::Handle&quot;</code> on any open handles. </p>
@@ -3647,16 +3647,16 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``system&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>syswrite FILEHANDLE,SCALAR,LENGTH,OFFSET</dt>
-<dd>  </dd>
+
 <dt>syswrite FILEHANDLE,SCALAR,LENGTH</dt>
-<dd>  </dd>
+
 <dt>syswrite FILEHANDLE,SCALAR</dt>
 <dd> <p> Attempts to write LENGTH bytes of data from variable SCALAR to the specified FILEHANDLE, using <code><a href="/docs/linux/man/2-write/">write</a></code>(2). If LENGTH is not specified, writes whole SCALAR. It bypasses buffered IO, so mixing this with reads (other than <code>&quot;sysread)&quot;</code>), <code>&quot;print&quot;</code>, <code>&quot;write&quot;</code>, <code>&quot;seek&quot;</code>, <code>&quot;tell&quot;</code>, or <code>&quot;eof&quot;</code> may cause confusion because the perlio and stdio layers usually buffer data. Returns the number of bytes actually written, or <code>&quot;undef&quot;</code> if there was an error (in this case the errno variable <code>$!</code> is also set). If the LENGTH is greater than the data available in the SCALAR after the OFFSET, only as much data as is available will be written. </p>
 <p> An OFFSET may be specified to write the data from some part of the string other than the beginning. A negative OFFSET specifies writing that many characters counting backwards from the end of the string. If SCALAR is of length zero, you can only use an OFFSET of 0. </p>
 <p> <code>WARNING</code>: If the filehandle is marked <code>&quot;:utf8&quot;</code>, <code>&quot;syswrite&quot;</code> will raise an exception. The <code>&quot;:encoding(...)&quot;</code> layer implicitly introduces the <code>&quot;:utf8&quot;</code> layer. Alternately, if the handle is not marked with an encoding but you attempt to write characters with code points over 255, raises an exception. See <code>&quot;binmode&quot;</code>, <code>&quot;open&quot;</code>, and the open pragma. </p>
  </dd>
 <dt>tell FILEHANDLE</dt>
-<dd>  </dd>
+
 <dt>tell</dt>
 <dd> <p> Returns the current position <i>in bytes</i> for FILEHANDLE, or -1 on error. FILEHANDLE may be an expression whose value gives the name of the actual filehandle. If FILEHANDLE is omitted, assumes the file last read. </p>
 <p> Note the emphasis on bytes: even if the filehandle has been set to operate on characters (for example using the <code>&quot;:encoding(UTF-8)&quot;</code> I/O layer), the <code>&quot;seek&quot;</code>, <code>&quot;tell&quot;</code>, and <code>&quot;sysseek&quot;</code> family of functions use byte offsets, not character offsets, because seeking to a character offset would be very slow in a UTF-8 file. </p>
@@ -3757,7 +3757,7 @@ description: "perlfunc – Perl builtin functions"
 <dd> <p> The transliteration operator. Same as <code>&quot;y///&quot;</code>. See ``Quote-Like Operators&#8217;&#8216; in perlop. </p>
  </dd>
 <dt>truncate FILEHANDLE,LENGTH</dt>
-<dd>  </dd>
+
 <dt>truncate EXPR,LENGTH</dt>
 <dd> <p> Truncates the file opened on FILEHANDLE, or named by EXPR, to the specified length. Raises an exception if truncate isn&#8217;t implemented on your system. Returns true if successful, <code>&quot;undef&quot;</code> on error. </p>
 <p> The behavior is undefined if LENGTH is greater than the length of the file. </p>
@@ -3765,21 +3765,21 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``truncate&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>uc EXPR</dt>
-<dd>  </dd>
+
 <dt>uc</dt>
 <dd> <p> Returns an uppercased version of EXPR. This is the internal function implementing the <code>&quot;\U&quot;</code> escape in double-quoted strings. It does not attempt to do titlecase mapping on initial letters. See <code>&quot;ucfirst&quot;</code> for that. </p>
 <p> If EXPR is omitted, uses <code>$_</code>. </p>
 <p> This function behaves the same way under various pragmas, such as in a locale, as <code>&quot;lc&quot;</code> does. </p>
  </dd>
 <dt>ucfirst EXPR</dt>
-<dd>  </dd>
+
 <dt>ucfirst</dt>
 <dd> <p> Returns the value of EXPR with the first character in uppercase (titlecase in Unicode). This is the internal function implementing the <code>&quot;\u&quot;</code> escape in double-quoted strings. </p>
 <p> If EXPR is omitted, uses <code>$_</code>. </p>
 <p> This function behaves the same way under various pragmas, such as in a locale, as <code>&quot;lc&quot;</code> does. </p>
  </dd>
 <dt>umask EXPR</dt>
-<dd>  </dd>
+
 <dt>umask</dt>
 <dd> <p> Sets the umask for the process to EXPR and returns the previous value. If EXPR is omitted, merely returns the current umask. </p>
 <p> The Unix permission <code>&quot;rwxr-x---&quot;</code> is represented as three sets of three bits, or three octal digits: <code>0750</code> (the leading 0 indicates octal and isn&#8217;t one of the digits). The <code>&quot;umask&quot;</code> value is such a number representing disabled permissions bits. The permission (or ``mode&#8217;&#8216;) values you pass <code>&quot;mkdir&quot;</code> or <code>&quot;sysopen&quot;</code> are modified by your umask, so even if you tell <code>&quot;sysopen&quot;</code> to create a file with permissions <code>0777</code>, if your umask is <code>0022</code>, then the file will actually be created with permissions <code>0755</code>. If your <code>&quot;umask&quot;</code> were <code>0027</code> (group can&#8217;t write; others can&#8217;t read, write, or execute), then passing <code>&quot;sysopen&quot;</code> <code>0666</code> would create a file with mode <code>0640</code> (because <code>&quot;0666 &amp;~ 027&quot;</code> is <code>0640</code>). </p>
@@ -3789,7 +3789,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``umask&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>undef EXPR</dt>
-<dd>  </dd>
+
 <dt>undef</dt>
 <dd> <p> Undefines the value of EXPR, which must be an lvalue. Use only on a scalar value, an array (using <code>&quot;@&quot;</code>), a hash (using <code>&quot;%&quot;</code>), a subroutine (using <code>&quot;&amp;&quot;</code>), or a typeglob (using <code>&quot;*&quot;</code>). Saying <code>&quot;undef $hash{$key}&quot;</code> will probably not do what you expect on most predefined variables or DBM list values, so don&#8217;t do that; see <code>&quot;delete&quot;</code>. Always returns the undefined value. You can omit the EXPR, in which case nothing is undefined, but you still get an undefined value that you could, for instance, return from a subroutine, assign to a variable, or pass as a parameter. Examples: </p>
 <pre><code>    undef $foo;
@@ -3805,7 +3805,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Note that this is a unary operator, not a list operator. </p>
  </dd>
 <dt>unlink LIST</dt>
-<dd>  </dd>
+
 <dt>unlink</dt>
 <dd> <p> Deletes a list of files. On success, it returns the number of files it successfully deleted. On failure, it returns false and sets <code>$!</code> (errno): </p>
 <pre><code>    my $unlinked = unlink 'a', 'b', 'c';
@@ -3821,7 +3821,7 @@ description: "perlfunc – Perl builtin functions"
 <p> If LIST is omitted, <code>&quot;unlink&quot;</code> uses <code>$_</code>. </p>
  </dd>
 <dt>unpack TEMPLATE,EXPR</dt>
-<dd>  </dd>
+
 <dt>unpack TEMPLATE</dt>
 <dd> <p> <code>&quot;unpack&quot;</code> does the reverse of <code>&quot;pack&quot;</code>: it takes a string and expands it out into a list of values. (In scalar context, it returns merely the first value produced.) </p>
 <p> If EXPR is omitted, unpacks the <code>$_</code> string. See perlpacktut for an introduction to this function. </p>
@@ -3860,13 +3860,13 @@ description: "perlfunc – Perl builtin functions"
 <dd> <p> Breaks the binding between a variable and a package. (See tie.) Has no effect if the variable is not tied. </p>
  </dd>
 <dt>use Module VERSION LIST</dt>
-<dd>  </dd>
+
 <dt>use Module VERSION</dt>
-<dd>  </dd>
+
 <dt>use Module LIST</dt>
-<dd>  </dd>
+
 <dt>use Module</dt>
-<dd>  </dd>
+
 <dt>use VERSION</dt>
 <dd> <p> Imports some semantics into the current package from the named module, generally by aliasing certain subroutine or variable names into your package. It is exactly equivalent to </p>
 <pre><code>    BEGIN { require Module; Module-&gt;import( LIST ); }
@@ -3937,7 +3937,7 @@ description: "perlfunc – Perl builtin functions"
 <p> Portability issues: ``utime&#8217;&#8216; in perlport. </p>
  </dd>
 <dt>values HASH</dt>
-<dd>  </dd>
+
 <dt>values ARRAY</dt>
 <dd> <p> In list context, returns a list consisting of all the values of the named hash. In Perl 5.12 or later only, will also return a list of the values of an array; prior to that release, attempting to use an array argument will produce a syntax error. In scalar context, returns the number of values. </p>
 <p> Hash entries are returned in an apparently random order. The actual random order is specific to a given hash; the exact same series of operations on two hashes may result in a different order for each hash. Any insertion into the hash may change the order, as will any deletion, with the exception that the most recent key returned by <code>&quot;each&quot;</code> or <code>&quot;keys&quot;</code> may be deleted without changing the order. So long as a given hash is unmodified you may rely on <code>&quot;keys&quot;</code>, <code>&quot;values&quot;</code> and <code>&quot;each&quot;</code> to repeatedly return the same order as each other. See ``Algorithmic Complexity Attacks&#8217;&#8216; in perlsec for details on why hash order is randomized. Aside from the guarantees provided here the exact details of Perl&#8217;s hash algorithm and the hash traversal order are subject to change in any release of Perl. Tied hashes may behave differently to Perl&#8217;s hashes with respect to changes in order on insertion and deletion of items. </p>
@@ -4195,9 +4195,9 @@ description: "perlfunc – Perl builtin functions"
 <p> See perlvar for details on setting <code>%SIG</code> entries and for more examples. See the Carp module for other kinds of warnings using its <code>&quot;carp&quot;</code> and <code>&quot;cluck&quot;</code> functions. </p>
  </dd>
 <dt>write FILEHANDLE</dt>
-<dd>  </dd>
+
 <dt>write EXPR</dt>
-<dd>  </dd>
+
 <dt>write</dt>
 <dd> <p> Writes a formatted record (possibly multi-line) to the specified FILEHANDLE, using the format associated with that file. By default the format for a file is the one having the same name as the filehandle, but the format for the current output channel (see the <code>&quot;select&quot;</code> function) may be set explicitly by assigning the name of the format to the <code>$~</code> variable. </p>
 <p> Top of form processing is handled automatically: if there is insufficient room on the current page for the formatted record, the page is advanced by writing a form feed and a special top-of-page format is used to format the new page header before the record is written. By default, the top-of-page format is the name of the filehandle with <code>&quot;_TOP&quot;</code> appended, or <code>&quot;top&quot;</code> in the current package if the former does not exist. This would be a problem with autovivified filehandles, but it may be dynamically set to the format of your choice by assigning the name to the <code>$^</code> variable while that filehandle is selected. The number of lines remaining on the current page is in variable <code>&quot;$-&quot;</code>, which can be set to <code>0</code> to force a new page. </p>
@@ -4211,20 +4211,20 @@ description: "perlfunc – Perl builtin functions"
 <p> <i>perldata</i> </p>
 <dl>
 <dt>__DATA__</dt>
-<dd>  </dd>
+
 <dt>__END__</dt>
 <dd> <p> These keywords are documented in ``Special Literals&#8217;&#8216; in perldata. </p>
  </dd></dl>
 <p> <i>perlmod</i> </p>
 <dl>
 <dt>BEGIN</dt>
-<dd>  </dd>
+
 <dt>CHECK</dt>
-<dd>  </dd>
+
 <dt>END</dt>
-<dd>  </dd>
+
 <dt>INIT</dt>
-<dd>  </dd>
+
 <dt>UNITCHECK</dt>
 <dd> <p> These compile phase keywords are documented in ``BEGIN, UNITCHECK, CHECK, INIT and END&#8217;&#8216; in perlmod. </p>
  </dd></dl>
@@ -4236,27 +4236,27 @@ description: "perlfunc – Perl builtin functions"
 <p> <i>perlop</i> </p>
 <dl>
 <dt>and</dt>
-<dd>  </dd>
+
 <dt>cmp</dt>
-<dd>  </dd>
+
 <dt>eq</dt>
-<dd>  </dd>
+
 <dt>ge</dt>
-<dd>  </dd>
+
 <dt>gt</dt>
-<dd>  </dd>
+
 <dt>le</dt>
-<dd>  </dd>
+
 <dt>lt</dt>
-<dd>  </dd>
+
 <dt>ne</dt>
-<dd>  </dd>
+
 <dt>not</dt>
-<dd>  </dd>
+
 <dt>or</dt>
-<dd>  </dd>
+
 <dt>x</dt>
-<dd>  </dd>
+
 <dt>xor</dt>
 <dd> <p> These operators are documented in perlop. </p>
  </dd></dl>
@@ -4268,19 +4268,19 @@ description: "perlfunc – Perl builtin functions"
 <p> <i>perlsyn</i> </p>
 <dl>
 <dt>else</dt>
-<dd>  </dd>
+
 <dt>elsif</dt>
-<dd>  </dd>
+
 <dt>for</dt>
-<dd>  </dd>
+
 <dt>foreach</dt>
-<dd>  </dd>
+
 <dt>if</dt>
-<dd>  </dd>
+
 <dt>unless</dt>
-<dd>  </dd>
+
 <dt>until</dt>
-<dd>  </dd>
+
 <dt>while</dt>
 <dd> <p> These flow-control keywords are documented in ``Compound Statements&#8217;&#8216; in perlsyn. </p>
  </dd>
@@ -4289,9 +4289,9 @@ description: "perlfunc – Perl builtin functions"
 <p> See the documentation for flow-control keywords in ``Compound Statements&#8217;&#8216; in perlsyn. </p>
  </dd>
 <dt>default</dt>
-<dd>  </dd>
+
 <dt>given</dt>
-<dd>  </dd>
+
 <dt>when</dt>
 <dd> <p> These flow-control keywords related to the experimental switch feature are documented in ``Switch Statements&#8217;&#8216; in perlsyn. </p>
  </dd></dl>

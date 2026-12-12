@@ -11,7 +11,7 @@ description: "NetworkManager.conf – NetworkManager configuration file"
 <h2>Synopsis</h2>
 <p>/etc/NetworkManager/NetworkManager.conf, /etc/NetworkManager/conf.d/<i>name</i>.conf, /run/NetworkManager/conf.d/<i>name</i>.conf, /usr/lib/NetworkManager/conf.d/<i>name</i>.conf, /var/lib/NetworkManager/NetworkManager-intern.conf</p>
 <h2>Description</h2>
-<p>NetworkManager.conf is the configuration file for NetworkManager. It is used to set up various aspects of NetworkManager&#8217;s behavior. The location of the main file and configuration directories may be changed through use of the <code>&#8211;config</code>, <code>&#8211;config-dir</code>, <code>&#8211;system-config-dir</code>, and <code>&#8211;intern-config</code> argument for NetworkManager, respectively. </p>
+<p>NetworkManager.conf is the configuration file for NetworkManager. It is used to set up various aspects of NetworkManager&#8217;s behavior. The location of the main file and configuration directories may be changed through use of the <code>--config</code>, <code>--config-dir</code>, <code>--system-config-dir</code>, and <code>--intern-config</code> argument for NetworkManager, respectively. </p>
 <p> If a default NetworkManager.conf is provided by your distribution&#8217;s packages, you should not modify it, since your changes may get overwritten by package updates. Instead, you can add additional .conf files to the /etc/NetworkManager/conf.d directory. These will be read in order, with later files overriding earlier ones. Packages might install further configuration snippets to /usr/lib/NetworkManager/conf.d. This directory is parsed first, even before NetworkManager.conf. Scripts can also put per-boot configuration into /run/NetworkManager/conf.d. This directory is parsed second, also before NetworkManager.conf. The loading of a file /run/NetworkManager/conf.d/<i>name</i>.conf can be prevented by adding a file /etc/NetworkManager/conf.d/<i>name</i>.conf. Likewise, a file /usr/lib/NetworkManager/conf.d/<i>name</i>.conf can be shadowed by putting a file of the same name to either /etc/NetworkManager/conf.d or /run/NetworkManager/conf.d. </p>
 <p> NetworkManager can overwrite certain user configuration options via D-Bus or other internal operations. In this case it writes those changes to /var/lib/NetworkManager/NetworkManager-intern.conf. This file is not intended to be modified by the user, but it is read last and can shadow user configuration from NetworkManager.conf. </p>
 <p> Certain settings from the configuration can be reloaded at runtime either by sending SIGHUP signal or via D-Bus&#8217; Reload call. </p>
@@ -151,7 +151,7 @@ unmanaged-devices=mac:00:22:68:1c:59:b1;mac:00:1E:65:30:D1:C4;interface-name:eth
 <dd>If set to true, then interfaces listed in /etc/network/interfaces are managed by NetworkManager. If set to false, then any interface listed in /etc/network/interfaces will be ignored by NetworkManager. Remember that NetworkManager controls the default route, so because the interface is ignored, NetworkManager may assign the default route to some other interface. </dd>
 <p> The default value is false.</dl>
 <h2>Logging Section</h2>
-<p>This section controls NetworkManager&#8217;s logging. Any settings here are overridden by the <code>&#8211;log-level</code> and <code>&#8211;log-domains</code> command-line options. </p>
+<p>This section controls NetworkManager&#8217;s logging. Any settings here are overridden by the <code>--log-level</code> and <code>--log-domains</code> command-line options. </p>
 <p> <i>level</i></p>
 <dl>
 <dd>The default logging verbosity level. One of OFF, ERR, WARN, INFO, DEBUG, TRACE. The ERR level logs only critical errors. WARN logs warnings that may reflect operation. INFO logs various informational messages that are useful for tracking state and operations. DEBUG enables verbose logging for debugging purposes. TRACE enables even more verbose logging then DEBUG level. Subsequent levels also log all messages from earlier levels; thus setting the log level to INFO also logs error and warning messages.</dd></dl>
@@ -276,22 +276,22 @@ ipv6.ip6-privacy=0</pre>
 <p>Not all properties can be overwritten, only the following properties are supported to have their default values configured (see <code><a href="/docs/linux/man/5-nm-settings/">nm-settings</a></code>(5) for details). </p>
 <p> <i>802-1x.auth-timeout</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>cdma.mtu</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>connection.auth-retries</i></p>
 <dl>
 <dd>If left unspecified, the default value is 3 tries before failing the connection.</dd></dl>
 <p> <i>connection.autoconnect-slaves</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>connection.mud-url</i></p>
 <dl>
 <dd>If unspecified, MUD URL defaults to &quot;none&quot;.</dd></dl>
 <p> <i>connection.lldp</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>connection.llmnr</i></p>
 <dl>
 <dd>If unspecified, the ultimate default values depends on the DNS plugin. With systemd-resolved the default currently is &quot;yes&quot; (2) and for all other plugins &quot;no&quot; (0).</dd></dl>
@@ -303,34 +303,34 @@ ipv6.ip6-privacy=0</pre>
 <dd>If unspecified, the ultimate default values depends on the DNS plugin. With systemd-resolved the default currently is global setting and for all other plugins &quot;no&quot; (0).</dd></dl>
 <p> <i>connection.stable-id</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ethernet.cloned-mac-address</i></p>
 <dl>
 <dd>If left unspecified, it defaults to &quot;preserve&quot;.</dd></dl>
 <p> <i>ethernet.generate-mac-address-mask</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ethernet.mtu</i></p>
 <dl>
 <dd>If configured explicitly to 0, the MTU is not reconfigured during device activation unless it is required due to IPv6 constraints. If left unspecified, a DHCP/IPv6 SLAAC provided value is used or the MTU is not reconfigured during activation.</dd></dl>
 <p> <i>ethernet.wake-on-lan</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>gsm.mtu</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>hostname.from-dhcp</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>hostname.from-dns-lookup</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>hostname.only-from-default</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>hostname.priority</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>infiniband.mtu</i></p>
 <dl>
 <dd>If configured explicitly to 0, the MTU is not reconfigured during device activation unless it is required due to IPv6 constraints. If left unspecified, a DHCP/IPv6 SLAAC provided value is used or the MTU is left unspecified on activation.</dd></dl>
@@ -339,10 +339,10 @@ ipv6.ip6-privacy=0</pre>
 <dd>If configured explicitly to 0, the MTU is not reconfigured during device activation unless it is required due to IPv6 constraints. If left unspecified, a DHCP/IPv6 SLAAC provided value is used or a default of 1500.</dd></dl>
 <p> <i>ipv4.dad-timeout</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ipv4.dhcp-client-id</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ipv4.dhcp-iaid</i></p>
 <dl>
 <dd>If left unspecified, it defaults to &quot;ifname&quot;.</dd></dl>
@@ -360,10 +360,10 @@ ipv6.ip6-privacy=0</pre>
 <dd>If unspecified or zero, use 50 for VPN profiles and 100 for other profiles.</dd></dl>
 <p> <i>ipv4.required-timeout</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ipv4.route-metric</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ipv4.route-table</i></p>
 <dl>
 <dd>If left unspecified, routes are only added to the main table. Note that this is different from explicitly selecting the main table 254, because of how NetworkManager removes extraneous routes from the tables.</dd></dl>
@@ -390,10 +390,10 @@ ipv6.ip6-privacy=0</pre>
 <dd>If ipv6.ip6-privacy is unset, use the content of &quot;/proc/sys/net/ipv6/conf/default/use_tempaddr&quot; as last fallback.</dd></dl>
 <p> <i>ipv6.required-timeout</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ipv6.route-metric</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ipv6.route-table</i></p>
 <dl>
 <dd>If left unspecified, routes are only added to the main table. Note that this is different from explicitly selecting the main table 254, because of how NetworkManager removes extraneous routes from the tables.</dd></dl>
@@ -411,7 +411,7 @@ ipv6.ip6-privacy=0</pre>
 <dd>If left unspecified, it defaults to &quot;preserve&quot;.</dd></dl>
 <p> <i>wifi.generate-mac-address-mask</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>wifi.mac-address-randomization</i></p>
 <dl>
 <dd>If left unspecified, MAC address randomization is disabled. This setting is deprecated for wifi.cloned-mac-address.</dd></dl>
@@ -429,10 +429,10 @@ ipv6.ip6-privacy=0</pre>
 <dd>If left unspecified, the default value &quot;optional&quot; will be used.</dd></dl>
 <p> <i>wifi.wake-on-wlan</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>wireguard.mtu</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h3>Sections</h3>
 <p>You can configure multiple connection sections, by having different sections with a name that all start with &quot;connection&quot;. Example: </p>
 <dl>

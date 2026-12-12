@@ -53,8 +53,7 @@ description: "ypserv.conf – configuration file for ypserv and rpc.ypxfrd"
 <dt><code>security</code></dt>
 <dd>one of <i>none</i>, <i>port</i>, <i>deny</i>:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>none</i></dt>
 <dd>always allow access.</dd>
 <dt><i>port</i></dt>

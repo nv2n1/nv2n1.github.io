@@ -4,6 +4,7 @@ name: "request_dma"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-request_dma/"
+description: "request_dma - request and reserve a system DMA channel"
 ---
 
 request_dma - request and reserve a system DMA channel
@@ -15,7 +16,7 @@ request_dma - request and reserve a system DMA channel
 <h2>Arguments</h2>
 
 <i>dmanr</i>
-<dl><dd></dd><dd>DMA channel number</dd></dl>
+<dl><dd>DMA channel number</dd></dl>
  
 
  <i>device_id</i>

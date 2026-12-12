@@ -4,6 +4,7 @@ name: "stdios_baseregister_callback"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdios_baseregister_callback/"
+description: "std::ios_base::register_callback - std::ios_base::register_callback"
 ---
 
 std::ios_base::register_callback - std::ios_base::register_callback
@@ -92,7 +93,7 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Memory exhausted : 2,295,079,096 
-&nbsp;<wbr>&nbsp;Speicher erschöpft : 3,139,423,551 
-&nbsp;<wbr>&nbsp;メモリーが足りません : 3,837,351,114 
-&nbsp;<wbr>&nbsp;Память исчерпана : 3,742,732,851
+&nbsp;&nbsp;Memory exhausted : 2,295,079,096 
+&nbsp;&nbsp;Speicher erschöpft : 3,139,423,551 
+&nbsp;&nbsp;メモリーが足りません : 3,837,351,114 
+&nbsp;&nbsp;Память исчерпана : 3,742,732,851

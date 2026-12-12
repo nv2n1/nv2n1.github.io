@@ -23,19 +23,19 @@ description: "nsdb-create-fsl – create a fileset location (FSL) record on an N
 <p> The third parameter specifies the hostname of the fileserver where the fileset replica resides. The fourth parameter specifies the export path of that replica. The <code><a href="/docs/linux/man/8-nsdb-create-fsn/">nsdb-create-fsn</a></code>(8) command does not verify that a replica exists at that location.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-d, &#8211;debug</dt>
+<dt><code>-d, --debug</dt>
 <dd>Enables debugging messages during operation.</dd>
-<dt>-?, &#8211;help</dt>
+<dt>-?, --help</dt>
 <dd>Displays <a href="/docs/linux/man/8-nsdb-create-fsl/">nsdb-create-fsl</a></code>(8) version information and a usage message on <i>stderr</i>.</dd>
-<dt><code>-D, &#8211;binddn=</code><i>bind-distinguished-name</i></dt>
-<dd>Specifies a distinguished name of an entity used to bind to the LDAP server where the NSDB resides. If the <code>&#8211;binddn</code> option is not specified, the value of the FEDFS_NSDB_ADMIN environment variable is consulted. If this variable is not set, the NSDB connection parameter database is searched for this DN. If none of these is specified, or if this entity does not have permission to modify this area of the server&#8217;s DIT, the <code><a href="/docs/linux/man/8-nsdb-create-fsl/">nsdb-create-fsl</a></code>(8) command fails.</dd>
-<dt><code>-e, &#8211;nce=</code><i>NSDB-container-entry-distinguished-name</i></dt>
-<dd>Specifies the distinguished name of the NSDB Container Entry under which this FSL record is to be created. If the <code>&#8211;nce</code> option is not specified, the value of the FEDFS_NSDB_NCE environment variable is consulted. If this variable is not set, then the NSDB connection parameter database is searched for this DN. If none of these is specified, the <code><a href="/docs/linux/man/8-nsdb-create-fsl/">nsdb-create-fsl</a></code>(8) command fails.</dd>
-<dt><code>-l, &#8211;nsdbname=</code><i>NSDB-hostname</i></dt>
-<dd>Specifies the hostname of the NSDB where the new FSL record should reside. If the <code>&#8211;nsdbname</code> option is not specified, the value of the FEDFS_NSDB_HOST environment variable is consulted. If the variable is not set and the <code>&#8211;nsdbname</code> option is not specified, the <code><a href="/docs/linux/man/8-nsdb-create-fsl/">nsdb-create-fsl</a></code>(8) command fails.</dd>
-<dt><code>-r, &#8211;nsdbport=</code><i>NSDB-port</i></dt>
-<dd>Specifies the IP port of the NSDB where the new FSL record should reside. If the <code>&#8211;nsdbport</code> option is not specified, the value of the FEDFS_NSDB_PORT environment variable is consulted. The default value if the variable is not set is 389.</dd>
-<dt><code>-o, &#8211;serverport=</code><i>file-server-port</i></dt>
+<dt><code>-D, --binddn=</code><i>bind-distinguished-name</i></dt>
+<dd>Specifies a distinguished name of an entity used to bind to the LDAP server where the NSDB resides. If the <code>--binddn</code> option is not specified, the value of the FEDFS_NSDB_ADMIN environment variable is consulted. If this variable is not set, the NSDB connection parameter database is searched for this DN. If none of these is specified, or if this entity does not have permission to modify this area of the server&#8217;s DIT, the <code><a href="/docs/linux/man/8-nsdb-create-fsl/">nsdb-create-fsl</a></code>(8) command fails.</dd>
+<dt><code>-e, --nce=</code><i>NSDB-container-entry-distinguished-name</i></dt>
+<dd>Specifies the distinguished name of the NSDB Container Entry under which this FSL record is to be created. If the <code>--nce</code> option is not specified, the value of the FEDFS_NSDB_NCE environment variable is consulted. If this variable is not set, then the NSDB connection parameter database is searched for this DN. If none of these is specified, the <code><a href="/docs/linux/man/8-nsdb-create-fsl/">nsdb-create-fsl</a></code>(8) command fails.</dd>
+<dt><code>-l, --nsdbname=</code><i>NSDB-hostname</i></dt>
+<dd>Specifies the hostname of the NSDB where the new FSL record should reside. If the <code>--nsdbname</code> option is not specified, the value of the FEDFS_NSDB_HOST environment variable is consulted. If the variable is not set and the <code>--nsdbname</code> option is not specified, the <code><a href="/docs/linux/man/8-nsdb-create-fsl/">nsdb-create-fsl</a></code>(8) command fails.</dd>
+<dt><code>-r, --nsdbport=</code><i>NSDB-port</i></dt>
+<dd>Specifies the IP port of the NSDB where the new FSL record should reside. If the <code>--nsdbport</code> option is not specified, the value of the FEDFS_NSDB_PORT environment variable is consulted. The default value if the variable is not set is 389.</dd>
+<dt><code>-o, --serverport=</code><i>file-server-port</i></dt>
 <dd>Specifies the IP port of the file server a client should mount to access this fileset location. The default value if this option is not specified is 2049.</dd></dl>
 <h2>Exit Codes</h2>
 <p>The NSDB returns a value that reflects the success of the requested operation.</p>
@@ -83,20 +83,20 @@ description: "nsdb-create-fsl – create a fileset location (FSL) record on an N
 <h2>Examples</h2>
 <p>Suppose you are the FedFS administrator of the <i>example.net</i> FedFS domain and that you have created a new FSN for some fileset. The new FSN looks like:</p>
 <dl>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>FSN UUID: 8e246ddc-7b46-11e0-8252-000c297fd679</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>NSDB: nsdb.example.net:389</p>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>FSN UUID: 8e246ddc-7b46-11e0-8252-000c297fd679</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>NSDB: nsdb.example.net:389</p>
 </dl>
 <p> Further suppose the NSDB <i>nsdb.example.net:389</i> has an NSDB Container Entry whose distinguished name is <i>o=fedfs</i>, and that an FSN record for the above UUID already exists. Finally, a replica of this fileset exists at <i>fileserver.example.net:/export/path</i>. To create a corresponding FSL record, you might use:</p>
 <dl>
 <dd>$ nsdb-create-fsl -D cn=Manager -e o=fedfs \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-l nsdb.example.net \</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>8e246ddc-7b46-11e0-8252-000c297fd679 \</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>323c5068-7c11-11e0-8d38-000c297fd679 \</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>fileserver.example.net /export/path</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-l nsdb.example.net \</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>8e246ddc-7b46-11e0-8252-000c297fd679 \</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>323c5068-7c11-11e0-8d38-000c297fd679 \</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fileserver.example.net /export/path</p>
 <p> Enter NSDB password:<br/>
  Successfully created FSL record<br/>
-&nbsp;<wbr>&nbsp;<wbr>fedfsFslUuid=323c5068-7c11-11e0-8d38-000c297fd679,<br/>
-&nbsp;<wbr>&nbsp;<wbr>fedfsFsnUuid=8e246ddc-7b46-11e0-8252-000c297fd679,o=fedfs </p>
+&nbsp;&nbsp;fedfsFslUuid=323c5068-7c11-11e0-8d38-000c297fd679,<br/>
+&nbsp;&nbsp;fedfsFsnUuid=8e246ddc-7b46-11e0-8252-000c297fd679,o=fedfs </p>
 </dl>
 <p> A new unpopulated NFS FSL record is created on <i>nsdb.example.net:389</i> as a child of the FSN record with a distinguished name of</p>
 <dl>

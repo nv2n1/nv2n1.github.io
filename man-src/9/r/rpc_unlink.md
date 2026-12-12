@@ -4,6 +4,7 @@ name: "rpc_unlink"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_unlink/"
+description: "rpc_unlink - remove a pipe"
 ---
 
 rpc_unlink - remove a pipe
@@ -15,7 +16,7 @@ rpc_unlink - remove a pipe
 <h2>Arguments</h2>
 
 <i>dentry</i>
-<dl><dd></dd><dd>dentry for the pipe, as returned from rpc_mkpipe</dd></dl>
+<dl><dd>dentry for the pipe, as returned from rpc_mkpipe</dd></dl>
 
 <h2>Description</h2>
 

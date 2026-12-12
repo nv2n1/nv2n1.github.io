@@ -16,60 +16,60 @@ description: "chktex – finds typographic errors in LaTeX."
 <h2>OPTIONS</h2>
 <p> Miscellaneous options:</p>
 <dl>
-<dt><code>-h &#8211;help</code></dt>
+<dt><code>-h --help</code></dt>
 <dd> Print a help screen.</dd>
-<dt><code>-i &#8211;license</code></dt>
+<dt><code>-i --license</code></dt>
 <dd> Show distribution information.</dd>
-<dt><code>-l &#8211;localrc</code></dt>
+<dt><code>-l --localrc</code></dt>
 <dd> Read local .chktexrc formatted file.</dd>
-<dt><code>-d &#8211;debug</code></dt>
+<dt><code>-d --debug</code></dt>
 <dd> Debug information. Give it a number.</dd>
-<dt><code>-r &#8211;reset</code></dt>
+<dt><code>-r --reset</code></dt>
 <dd> Reset settings to default.</dd></dl>
 <p> Muting warning messages:</p>
 <dl>
-<dt><code>-w &#8211;warnon</code></dt>
+<dt><code>-w --warnon</code></dt>
 <dd> Makes msg # given a warning and turns it on.</dd>
-<dt><code>-e &#8211;erroron</code></dt>
+<dt><code>-e --erroron</code></dt>
 <dd> Makes msg # given an error and turns it on.</dd>
-<dt><code>-m &#8211;msgon</code></dt>
+<dt><code>-m --msgon</code></dt>
 <dd> Makes msg # given a message and turns it on.</dd>
-<dt><code>-n &#8211;nowarn</code></dt>
+<dt><code>-n --nowarn</code></dt>
 <dd> Mutes msg # given.</dd>
-<dt><code>-L &#8211;nolinesupp</code></dt>
+<dt><code>-L --nolinesupp</code></dt>
 <dd> Do not allow per-line suppressions. These are TeX comments of the form <i>% chktex ##.</i> </dd>
 </dl>
 <p> Output control flags:</p>
 <dl>
-<dt><code>-v &#8211;verbosity</code></dt>
+<dt><code>-v --verbosity</code></dt>
 <dd> How errors are displayed. Default 1, 0=Less, 2=Fancy, 3=lacheck.</dd>
-<dt><code>-V &#8211;pipeverb</code></dt>
+<dt><code>-V --pipeverb</code></dt>
 <dd> How errors are displayed when stdout != tty. Defaults to the same as -v.</dd>
-<dt><code>-s &#8211;splitchar</code></dt>
+<dt><code>-s --splitchar</code></dt>
 <dd> String used to split fields when doing -v0</dd>
-<dt><code>-o &#8211;output</code></dt>
+<dt><code>-o --output</code></dt>
 <dd> Redirect error report to a file.</dd>
-<dt><code>-q &#8211;quiet</code></dt>
+<dt><code>-q --quiet</code></dt>
 <dd> Shuts up about version information.</dd>
-<dt><code>-p &#8211;pseudoname</code></dt>
+<dt><code>-p --pseudoname</code></dt>
 <dd> Input file-name when reporting.</dd>
-<dt><code>-f &#8211;format</code></dt>
+<dt><code>-f --format</code></dt>
 <dd> Format to use for output </dd>
 </dl>
 <p> Boolean switches (1 -&gt; enables / 0 -&gt; disables):</p>
 <dl>
-<dt><code>-b &#8211;backup</code></dt>
+<dt><code>-b --backup</code></dt>
 <dd> Backup output file.</dd>
-<dt><code>-x &#8211;wipeverb</code></dt>
+<dt><code>-x --wipeverb</code></dt>
 <dd> Ignore contents of `erb&#8217; commands.</dd>
-<dt><code>-g &#8211;globalrc</code></dt>
+<dt><code>-g --globalrc</code></dt>
 <dd> Read global .chktexrc file.</dd>
-<dt><code>-I &#8211;inputfiles</code></dt>
+<dt><code>-I --inputfiles</code></dt>
 <dd> Execute \input statements.</dd>
-<dt><code>-H &#8211;headererr</code></dt>
+<dt><code>-H --headererr</code></dt>
 <dd> Show errors found in front of egin{document}</dd></dl>
 <dl>
-<dt><code>-W &#8211;version</code></dt>
+<dt><code>-W --version</code></dt>
 <dd> Version information </dd>
 </dl>
 <p> If no LaTeX files are specified on the command line, we will read from stdin. For explanation of warning/error messages, please consult the main document /usr/share/doc/chktex/ChkTeX.dvi.gz. </p>

@@ -13,8 +13,7 @@ description: "jbd2_journal_dirty_metadata – mark a buffer as containing dirty 
 <h2>Arguments</h2>
 <p><i>handle</i></p>
 <dl>
-<dd>
-</dd><dd>transaction to add buffer to.</dd></dl>
+<dd>transaction to add buffer to.</dd></dl>
 <p> <i>bh</i></p>
 <dl>
 <dd>buffer to mark</dd></dl>

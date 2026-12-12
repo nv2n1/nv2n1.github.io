@@ -12,33 +12,33 @@ description: "bt-adapter – a bluetooth agent"
 <h2>SYNOPSIS</h2>
 <p> bt-agent [OPTION&#8230;] </p>
 <p> Help Options:<br/>
-&nbsp;<wbr>&nbsp;<wbr>-h, &#8211;help </p>
+&nbsp;&nbsp;-h, &#8211;help </p>
 <p> Application Options:<br/>
-&nbsp;<wbr>&nbsp;<wbr>-c, &#8211;capability=&lt;capability&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>-p, &#8211;pin<br/>
-&nbsp;<wbr>&nbsp;<wbr>-d, &#8211;daemon</p>
+&nbsp;&nbsp;-c, &#8211;capability=&lt;capability&gt;<br/>
+&nbsp;&nbsp;-p, &#8211;pin<br/>
+&nbsp;&nbsp;-d, &#8211;daemon</p>
 <h2>DESCRIPTION</h2>
 <p> This interactive utility is used to manage incoming Bluetooth requests (eg. request of pincode, request of authorize a connection/service request, etc).</p>
 <h2>OPTIONS</h2>
-<p> <code>-h, &#8211;help</code><br/>
-&nbsp;<wbr>Show help </p>
-<p> <code>-c, &#8211;capability &lt;capability&gt;</code><br/>
-&nbsp;<wbr>Specify the input and output capabilities of the agent.<br/>
-&nbsp;<wbr>`capability`&nbsp;<wbr>can be one of:<br/>
-&nbsp;<wbr>&nbsp;<wbr>DisplayOnly<br/>
-&nbsp;<wbr>&nbsp;<wbr>DisplayYesNo&nbsp;<wbr>(default)<br/>
-&nbsp;<wbr>&nbsp;<wbr>KeyboardOnly<br/>
-&nbsp;<wbr>&nbsp;<wbr>NoInputNoOutput<br/>
-&nbsp;<wbr>(if this option does not defined &#8211;&nbsp;<wbr>`DisplayYesNo&#8217;&nbsp;<wbr>will be used) </p>
-<p> <code>-p, &#8211;pin &lt;file path&lt;gt</code>&gt;<br/>
-&nbsp;<wbr>Use a file that holds a list of authorization codes for each device by name or mac address.<br/>
-&nbsp;<wbr>The contents of the file should be in this format:<br/>
-&nbsp;<wbr>&nbsp;<wbr>AA:BB:CC:DD:EE:FF&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>123456&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>RemoteDeviceName&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(accept any pin code)<br/>
-&nbsp;<wbr>If a pin file is included, it will check the passkey of the pairing device against the key included in the file. It will automatically authorize the device if the key matches, otherwise it will request the user for manual authorization. </p>
-<p> <code>-d, &#8211;daemon</code><br/>
-&nbsp;<wbr>Run the agent as a background process&nbsp;<wbr>(as a daemon).<br/>
-&nbsp;<wbr>The agent will rely on a pin file and request no manual user authorization. Any devices that attempt to pair without a valid passkey defined in the pin file will be automatically rejected.</p>
+<p> <code>-h, --help</code><br/>
+&nbsp;Show help </p>
+<p> <code>-c, --capability &lt;capability&gt;</code><br/>
+&nbsp;Specify the input and output capabilities of the agent.<br/>
+&nbsp;`capability`&nbsp;can be one of:<br/>
+&nbsp;&nbsp;DisplayOnly<br/>
+&nbsp;&nbsp;DisplayYesNo&nbsp;(default)<br/>
+&nbsp;&nbsp;KeyboardOnly<br/>
+&nbsp;&nbsp;NoInputNoOutput<br/>
+&nbsp;(if this option does not defined &#8211;&nbsp;`DisplayYesNo&#8217;&nbsp;will be used) </p>
+<p> <code>-p, --pin &lt;file path&lt;gt</code>&gt;<br/>
+&nbsp;Use a file that holds a list of authorization codes for each device by name or mac address.<br/>
+&nbsp;The contents of the file should be in this format:<br/>
+&nbsp;&nbsp;AA:BB:CC:DD:EE:FF&nbsp;&nbsp;&nbsp;&nbsp;123456&nbsp;&nbsp;&nbsp;&nbsp;<br/>
+&nbsp;&nbsp;RemoteDeviceName&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(accept any pin code)<br/>
+&nbsp;If a pin file is included, it will check the passkey of the pairing device against the key included in the file. It will automatically authorize the device if the key matches, otherwise it will request the user for manual authorization. </p>
+<p> <code>-d, --daemon</code><br/>
+&nbsp;Run the agent as a background process&nbsp;(as a daemon).<br/>
+&nbsp;The agent will rely on a pin file and request no manual user authorization. Any devices that attempt to pair without a valid passkey defined in the pin file will be automatically rejected.</p>
 <h2>AUTHOR</h2>
 <p> Alexander Orlenko &lt;zxteam [at] gmail.com&gt;.</p>
 <h2>SEE ALSO</h2>

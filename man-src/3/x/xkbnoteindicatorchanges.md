@@ -11,12 +11,11 @@ description: "XkbNoteIndicatorChanges – Notes the changes in a changes structu
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>void XkbNoteIndicatorChanges</code> <code>(XkbIndicatorChangesPtr </code><i>old</i><code>,</code> <code>XkbIndicatorNotifyEvent *</code><i>new</i><code>,</code> <code>unsigned int </code><i>wanted</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; old</i></dt>
-<dd>
-</dd><dd>XkbIndicatorChanges structure to be updated</dd>
+<dd>XkbIndicatorChanges structure to be updated</dd>
 <dt><i>&#8211; new</i></dt>
 <dd>event from which changes are to be copied</dd>
 <dt><i>&#8211; wanted</i></dt>

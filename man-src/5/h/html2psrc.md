@@ -16,14 +16,14 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <h2>File Format</h2>
 <p>A configuration file can include other configuration files. This is done with:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>@import &quot;<i>filename</i>&quot;;</dd></dl>
 <p> The rest of the configuration file consists of zero or more blocks. A block is given by a block name, followed by the block definition, as in:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>BODY {</dd></dl>
 <dl>
@@ -35,16 +35,16 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <p> The block definition, enclosed by curly braces: { }, consists of key-value pairs and/or other blocks. A key-value pair consists of the key name followed by a colon, followed by the value. Blocks and key-value pairs are separated by semicolons. The semicolon may be omitted after a block. </p>
 <p> Several blocks can share the same definition. The block names are then separated be commas, as in:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>H2, H4, H6 { font-style: italic }</dd></dl>
 <p> A comment in a configuration file starts with the characters &quot;/*&quot; and ends with &quot;*/&quot;:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>@html2ps {</dd></dl>
 <dl>
@@ -54,8 +54,7 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <p> Notations </p>
 <p> Here are some definitions of terms used below: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Flag:</code></dt>
 <dd>A value of either 0 (absence, inactive etc) or 1 (presence, active etc).</dd>
 <dt><code>Absolute size:</code></dt>
@@ -68,9 +67,9 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <p> CSS2 blocks </p>
 <p> All blocks, except one: the @html2ps block, coincides with a subset of the Cascading Style Sheets, level 2 CSS2 Specification (<a rel="nofollow" href="http://www.w3.org/TR/REC-CSS2/">http://www.w3.org/TR/REC-CSS2/</a>). The following default settings for html2ps illustrate just about everything that currently can be used from the CSS2 specification:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>BODY {</dd></dl>
 <dl>
@@ -141,8 +140,7 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <p> This block is used to specify parameters that are specific to html2ps, and not covered by CSS2. The @html2ps block has several sub-blocks and key-value pairs, these are described in this section.</p>
 <dl>
 <dt>The <i>package</i> block</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>This block is used to specify which program packages are installed on the system. Typically, this is done in the global configuration file.</dd>
 <dl>
 <dt><code>PerlMagick</code></dt>
@@ -171,8 +169,7 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dd>A colon separated list of directories where the executables from the program packages are. It is only necessary to include directories that are not in the PATH for a typical user.</dd></dl>
 </dl>
 <dt>The <i>paper</i> block</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>The paper size is defined in this block. The size can either be given as one of the recognized paper types or by giving explicit values for the paper height and width. As of version 1.0 beta2, one can also use the @page block in CSS2 for the paper size. The paper block is kept for backwards compatibility. Also, one can only specify explicit dimensions in @page, not any paper types by name.</dd>
 <dl>
 <dt><code>type</code></dt>
@@ -183,8 +180,7 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dd>An absolute size specifying the paper width.</dd></dl>
 </dl>
 <dt>The <i>option</i> block</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>This block is used to set default values for the command line options. The key in the key-value pair is the option name, in either its long or short form.</dd>
 <dl>
 <dt><code>twoup</code></dt>
@@ -196,8 +192,7 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dt><code>toc</code></dt>
 <dd>Generate a table of contents (ToC). The value should be a string consisting of one of the letters &#8216;f&#8217;, &#8216;h&#8217;, or &#8216;t&#8217;, optionally combined with the letter &#8216;b&#8217;:</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>b</code></dt>
 <dd>The ToC will be printed first. This requires that Ghostscript is installed.</dd>
 <dt><code>f</code></dt>
@@ -245,9 +240,9 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dt><code>original</code></dt>
 <dd>Use PostScript original images if they exist. For example, if a document contains an image figure.gif, and an encapsulated PostScript file named figure.ps exists in the same directory, that file will be use instead. This only work for documents read as local files. Note: if the PostScript file is large or contains bitmap images, this must be combined with the -D option. In HTML 4.0 this can be achieved in a much better way with:</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>&lt;OBJECT data=&quot;figure.ps&quot; type=&quot;application/postscript&quot;&gt;</dd></dl>
 <dl>
@@ -281,8 +276,7 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dt><code>web</code></dt>
 <dd>Process a web of documents by recursively retrieve and convert documents that are referenced with hyperlinks. When dealing with remote documents it will of course be necessary to impose restrictions, to avoid downloading the entire web&#8230; The value should be a string consisting of one of the letters &#8216;a&#8217;, &#8216;b&#8217;, &#8216;l&#8217;, &#8216;r&#8217;, or &#8216;s&#8217;, optionally combined with a combination of the letters &#8216;p&#8217;, &#8216;L&#8217;, and a positive integer:</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>a</code></dt>
 <dd>Follow all links.</dd>
 <dt><code>b</code></dt>
@@ -304,8 +298,7 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dt><code>duplex</code></dt>
 <dd>Generate postscript code for single or double sided printing. No default, valid values are:</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0</code></dt>
 <dd>Single sided.</dd>
 <dt><code>1</code></dt>
@@ -315,16 +308,14 @@ description: "html2psrc – configuration file format for html2ps(1)"
 </dl>
 </dl>
 <dt>The <i>margin</i> block</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>This block is used to specify page margins. The left, right, top and bottom margins, previously defined with this block, should now be defined using the @page construction from CSS2.</dd>
 <dl>
 <dt><code>middle</code></dt>
 <dd>An absolute size for the distance between the columns when printing two columns per page, default is 2cm.</dd></dl>
 </dl>
 <dt>The <i>xref</i> block</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>At every hyperlink (to within the set of converted documents) it is possible to have a cross reference inserted. The <i>xref</i> block is used to control this function.</dd>
 <dl>
 <dt><code>text</code></dt>
@@ -333,14 +324,12 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dd>The number of passes used to insert the cross references. Normally, only one pass is run. But since the insertion of the page numbers may effect the page breaks, it might for large documents with many links be necessary with more than one pass to get the cross references right. The default is 1.</dd></dl>
 </dl>
 <dt>The <i>quote</i> block</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Language specific quotation marks are defined in this block. These quotation marks are used with the HTML 4.01 element Q for short quotations. Quotation marks are predefined for a few languages (English, Swedish, Danish, Norwegian (also Nynorsk and Bokm&aring;l), Finnish, Spanish, French, German and Italian). It is possible to define different quotation marks for quotes within quotes. </dd>
 <p> A quotation mark is defined as a string, using the same encoding as the converted document (normally ISO-8859-1), and/or with character entities. Note that quotation mark characters for several languages are not included in ISO-8859-1, and their corresponding character entities were not been defined prior to HTML 4.0. </p>
 <p> Quotation marks for a language can be defined explicitly in a sub-block of the quote block. One can also identify the set of quotation marks with another previously defined language, using a key-value pair. The sub-block/key name should equal the language code as defined in ISO 639. The language sub-block can have the following key-values: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>open</code></dt>
 <dd>The quote opening character(s).</dd>
 <dt><code>close</code></dt>
@@ -352,9 +341,9 @@ description: "html2psrc – configuration file format for html2ps(1)"
 </dl>
 <p> Example: English and Spanish use the same set of quotation marks &#8211; at least according to my book on typography. These (already known to html2ps) are defined with:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>quote {</dd></dl>
 <dl>
@@ -371,8 +360,7 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dd>}</dd></dl>
 </dl>
 <dt>The <i>toc</i> block</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>When a table of contents (ToC) is generated from document headings and titles, the appearance is controlled by this block.</dd>
 <dl>
 <dt><code>heading</code></dt>
@@ -383,8 +371,7 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dd>The ToC entries are indented proportional to the corresponding heading level. This value specifies the size of the indentation. The default is 1em.</dd></dl>
 </dl>
 <dt>The <i>titlepage</i> block</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>When a title page is generated, its appearance is controlled by this block.</dd>
 <dl>
 <dt><code>content</code></dt>
@@ -393,12 +380,10 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dd>The size of the top margin on the title page, The default is 4cm.</dd></dl>
 </dl>
 <dt>The <i>font</i> block</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Currently, html2ps recognizes the fonts: Times, New-Century-Schoolbook, Helvetica, Helvetica-Narrow, Palatino, Avantgarde, Bookman, and Courier. To add a new font (family), choose a name (consisting of letters, digits, hyphens, and underscores) for the font. Then define a sub-block to the font block, with the same name as the chosen font name. This block can contain two key-value pairs: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>names</code></dt>
 <dd>A string containing four PostScript font names, separated by whitespace, corresponding to the font styles normal, italic, bold, and bold-italic. If less than four names are given, the first is used for the missing names. Note that PostScript font names are case sensitive.</dd>
 <dt><code>files</code></dt>
@@ -406,9 +391,9 @@ description: "html2psrc – configuration file format for html2ps(1)"
 </dl>
 <p> Example: A font &#8216;myfont&#8217; has its four font styles defined in local files. To use this font in all tables in the converted documents, one can use something like:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>TABLE { font-family: myfont } </dd>
 <p> @html2ps {</dl>
@@ -427,12 +412,10 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dd>}</dd></dl>
 </dl>
 <dt>The <i>hyphenation</i> block</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Hyphenation pattern files for different languages are specified in sub-blocks within this block. The blocks names should equal the language code as defined in ISO 639. These language blocks can contain the following two key-values: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>file</code></dt>
 <dd>A hyphenation pattern file in TeX format for this language.</dd>
 <dt><code>extfile</code></dt>
@@ -440,9 +423,9 @@ description: "html2psrc – configuration file format for html2ps(1)"
 </dl>
 <p> For example, for English (with language code &#8216;en&#8217;) one can have a block like:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>en {</dd></dl>
 <dl>
@@ -460,8 +443,7 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dd>A positive integer defining the minimum number of letters that must follow the hyphen when a word is hyphenated. The default is 3.</dd></dl>
 </dl>
 <dt>The <i>header</i> block</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>This block is used to specify page headers. It is possible to define left, center, and right headers. Different headers for odd and even pages can be specified. Some symbols can be used that will expand to document title, author, date etc. See below.</dd>
 <dl>
 <dt><code>left</code></dt>
@@ -496,8 +478,7 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dd>A flag indicating whether the headers given by the left and right keys should change place on even pages. Typically used for double sided printing. The default is 1.</dd></dl>
 </dl>
 <dt>The <i>footer</i> block</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>This block is used to specify page footers. It is possible to define left, center, and right footers. Different footers for odd and even pages can be specified. Some symbols can be used that will expand to document title, author, date etc. See below.</dd>
 <dl>
 <dt><code>left</code></dt>
@@ -532,8 +513,7 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dd>A flag indicating whether the footers given by the left and right keys should change place on even pages. Typically used for double sided printing. The default is 1.</dd></dl>
 </dl>
 <dt>The <i>frame</i> block</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>The appearance of the optional frame (drawn on each page) is controlled by this block.</dd>
 <dl>
 <dt><code>width</code></dt>
@@ -544,8 +524,7 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dd>The colour of the frame, default is black.</dd></dl>
 </dl>
 <dt>The <i>justify</i> block</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>This block specifies the maximum amount of extra space inserted between words and letters when text justification is in effect.</dd>
 <dl>
 <dt><code>word</code></dt>
@@ -554,8 +533,7 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dd>Maximum amount of extra space inserted between letters within words. The default is 0pt.</dd></dl>
 </dl>
 <dt>The <i>draft</i> block</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>It is possible to have some text written in a large font diagonally across each page. Typically this is a word, written in a very light colour, indicating that the document is a draft.</dd>
 <dl>
 <dt><code>text</code></dt>
@@ -574,8 +552,7 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dd>The default is &quot;F0F0F0&quot;.</dd></dl>
 </dl>
 <dt>The <i>colour</i> block</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>The 16 standard colour names from HTML 4.01 (although their use in HTML elements are now deprecated) are recognized by html2ps. Use this block to extend this list of colours. This is done with key-value pairs, where the key is the colour name, and the value is the colour given as a hexadecimal RGB value, for example: &quot;brown: A52A2A;&quot;.</dd></dl>
 <p> <code>Key-value pairs in the @html2ps block</code></p>
 <dt><code>html2psrc</code></dt>
@@ -618,29 +595,28 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <p>The following symbols can be used on the title page, the page headers/footers, and in the heading for the table of contents: </p>
 <p> Symbols of the form &quot;$[<i>name</i>]&quot; will expand to the value of the content attribute of META elements, having either of the attributes &quot;name=<i>name</i>&quot; or &quot;http-equiv=<i>name</i>&quot; (case insensitive string matching). For example, when a document containing:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>&lt;META name=&quot;expires&quot; content=&quot;31 Dec 2011&quot;&gt;</dd></dl>
 <p> is converted, using a configuration file with:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>footer { left: &quot;Expires: $[expires]&quot; }</dd></dl>
 <p> this left footer will be inserted:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>Expires: 31 Dec 2011</dd></dl>
 <p> In addition, these symbols are defined: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>$T</code></dt>
 <dd>Current document title.</dd>
 <dt><code>$A</code></dt>
@@ -662,9 +638,9 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <p> If there is more than one user of the program on the system, each user can also have a personal configuration file with his/hers own personal preferences. (On a single user system one can use the global configuration file for this purpose as well.) </p>
 <p> One may also develop a collection of configuration files for typical situations. These files are placed in a directory that is searched by html2ps (the search path is defined with the environment variable HTML2PSPATH). For example, to print a document as slides &#8211; in landscape mode, with large text in Helvetica, and a thick frame &#8211; one can create a configuration file, called &#8216;slides&#8217; say, containing:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>@html2ps {</dd></dl>
 <dl>
@@ -692,38 +668,38 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <p> PRE { font-size: 18pt }</dl>
 <p> Then use the command:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>html2ps -f slides &#8230;</dd></dl>
 <p> to convert the document. Note that with this command the file &#8216;slides&#8217; is used instead of the personal configuration file. If you want both to be used, giving precedence to definitions made in the file &#8216;slides&#8217;, use the command:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>html2ps -f :slides &#8230;</dd></dl>
 <p> (The page breaks between the slides can for example be generated by adding &#8216;&lt;HR class=PAGE-BREAK&gt;&#8217; to the HTML document.) </p>
 <p> For features that are frequently turned on and off, and that cannot be controlled by command line options, it may be a good idea to create small configuration files as &quot;building blocks&quot;. For example a file &#8216;A4&#8217; for printing on A4 paper (if you have some other default paper type):</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>@html2ps { paper { type: A4 } }</dd></dl>
 <p> and a file &#8216;hnum&#8217; for automatic numbering of headings:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>@html2ps { seq-number: 1 }</dd></dl>
 <p> Combining this with the previous example: to convert a document for printing on A4 sized slides with all headings numbered, use the command:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>html2ps -f :slides:A4:hnum &#8230;</dd></dl>
 <h2>See Also</h2>

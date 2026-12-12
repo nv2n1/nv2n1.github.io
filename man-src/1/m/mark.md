@@ -48,7 +48,7 @@ description: "mark – manipulate message sequences"
 <dt>msgs</dt>
 <dd> The current message, or <code>all</code> if <code>-list</code> is specified.</dd>
 <dt>-nozero</dt>
-<dd></dd></dl>
+</dl>
 <h2>CONTEXT</h2>
 <p> If a folder is given, it will become the current folder.</p>
 <h2>HELPFUL HINTS</h2>

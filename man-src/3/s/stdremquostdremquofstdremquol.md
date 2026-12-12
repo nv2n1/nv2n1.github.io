@@ -102,34 +102,34 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;cos(pi * 0.25) = 0.707107<br/>
-&nbsp;<wbr>&nbsp;cos(pi * 1.25) = -0.707107<br/>
-&nbsp;<wbr>&nbsp;cos(pi * 2.25) = 0.707107<br/>
-&nbsp;<wbr>&nbsp;cos(pi * 0.25) = 0.707107<br/>
-&nbsp;<wbr>&nbsp;cos(pi * 1.25) = -0.707107<br/>
-&nbsp;<wbr>&nbsp;cos(pi * 2.25) = 0.707107<br/>
-&nbsp;<wbr>&nbsp;cos(pi * 1000000000000.25) = 0.707123<br/>
-&nbsp;<wbr>&nbsp;cos(pi * 1000000000001.25) = -0.707117<br/>
-&nbsp;<wbr>&nbsp;cos(pi * 1000000000000.25) = 0.707107<br/>
-&nbsp;<wbr>&nbsp;cos(pi * 1000000000001.25) = -0.707107<br/>
-&nbsp;<wbr>&nbsp;remquo(+Inf, 1) = -nan<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FE_INVALID raised</p>
+<p>&nbsp;&nbsp;cos(pi * 0.25) = 0.707107<br/>
+&nbsp;&nbsp;cos(pi * 1.25) = -0.707107<br/>
+&nbsp;&nbsp;cos(pi * 2.25) = 0.707107<br/>
+&nbsp;&nbsp;cos(pi * 0.25) = 0.707107<br/>
+&nbsp;&nbsp;cos(pi * 1.25) = -0.707107<br/>
+&nbsp;&nbsp;cos(pi * 2.25) = 0.707107<br/>
+&nbsp;&nbsp;cos(pi * 1000000000000.25) = 0.707123<br/>
+&nbsp;&nbsp;cos(pi * 1000000000001.25) = -0.707117<br/>
+&nbsp;&nbsp;cos(pi * 1000000000000.25) = 0.707107<br/>
+&nbsp;&nbsp;cos(pi * 1000000000001.25) = -0.707107<br/>
+&nbsp;&nbsp;remquo(+Inf, 1) = -nan<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FE_INVALID raised</p>
 <h2>See also</h2>
 <p>div(int)<br/>
 ldiv<br/>
 lldiv computes quotient and remainder of integer division<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 fmod<br/>
 fmodf<br/>
 fmodl remainder of the floating point division operation<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 remainder<br/>
 remainderf<br/>
 remainderl signed remainder of the division operation<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

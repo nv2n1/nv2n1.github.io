@@ -22,8 +22,7 @@ description: "QuantLib::AnalyticDiscreteGeometricAveragePriceAsianEngine – Pri
 <dd>implement correct theta, rho, and dividend-rho calculation</dd></dl>
 <p> <code>Tests</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>the correctness of the returned value is tested by reproducing results available in literature.</dd>
 <dt>*</dt>

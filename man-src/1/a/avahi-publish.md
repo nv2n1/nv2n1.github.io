@@ -19,23 +19,23 @@ description: "avahi-publish-service – Register an mDNS/DNS-SD service or host 
 <h2>OPTIONS</h2>
 <p> When calling in service registration mode, specify a DNS-SD service name (e.g. &quot;Lennart&#8217;s Files&quot;), a service type (e.g. _http._tcp) and an IP port number for the service, optionally followed by any number of TXT record strings on the command line. When calling in address/host name registration mode specify a fully qualified host name and an address (IPv4 or IPv6).</p>
 <dl>
-<dt><code>-s | &#8211;service</code></dt>
+<dt><code>-s | --service</code></dt>
 <dd> Register a service. avahi-publish-service is equivalent to avahi-publish -s.</dd>
-<dt><code>-a | &#8211;address</code></dt>
+<dt><code>-a | --address</code></dt>
 <dd> Register an address/host name mapping. avahi-publish-address is equivalent to avahi-publish -a.</dd>
-<dt><code>-v | &#8211;verbose</code></dt>
+<dt><code>-v | --verbose</code></dt>
 <dd> Enable verbose mode.</dd>
-<dt><code>-H | &#8211;host=</code> <i>HOSTNAME</i></dt>
+<dt><code>-H | --host=</code> <i>HOSTNAME</i></dt>
 <dd> Specify a host name for this service, in case it doesn&#8217;t reside on the local host. This host name needs to be fully qualified and resolvable using mDNS or unicast DNS.</dd>
-<dt><code>-d | &#8211;domain=</code> <i>DOMAIN</i></dt>
+<dt><code>-d | --domain=</code> <i>DOMAIN</i></dt>
 <dd> Publish the service in the specified domain. If omitted the Avahi daemon will publish it in its default domain (usually .local).</dd>
-<dt><code>&#8211;subtype=</code> <i>SUBTYPE</i></dt>
+<dt><code>--subtype=</code> <i>SUBTYPE</i></dt>
 <dd> Register the service with an additional subtype in addition to the main type. DNS-SD subtypes have the form _anon._sub._<a href="ftp://ftp._tcp">ftp._tcp</a>, where _anon is the identifier of the subtype and _<a href="ftp://ftp._tcp">ftp._tcp</a> is the main type. You may pass this option multiple times to register the service with multiple subtypes.</dd>
-<dt><code>-f | &#8211;no-fail</code></dt>
+<dt><code>-f | --no-fail</code></dt>
 <dd> Don&#8217;t fail if the daemon is not found running. Instead, wait until it appears. If it disconnects, try to reconnect.</dd>
-<dt><code>-h | &#8211;help</code></dt>
+<dt><code>-h | --help</code></dt>
 <dd> Show help</dd>
-<dt><code>-V | &#8211;version</code></dt>
+<dt><code>-V | --version</code></dt>
 <dd> Show version information.</dd></dl>
 <h2>AUTHORS</h2>
 <p> The Avahi Developers &lt;avahi (at) lists (dot) freedesktop (dot) org&gt;; Avahi is available from <code><a rel="nofollow" href="http://avahi.org/">http://avahi.org/</a></code></p>

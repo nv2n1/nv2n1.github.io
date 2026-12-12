@@ -18,9 +18,9 @@ description: "test – check file types and compare values"
 <h2>DESCRIPTION</h2>
 <p> Exit with the status determined by EXPRESSION.</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> An omitted EXPRESSION defaults to false. Otherwise, EXPRESSION is true or false and sets exit status. It is one of:</p>
 <dl>
@@ -102,7 +102,7 @@ description: "test – check file types and compare values"
 <dd> FILE exists and execute (or search) permission is granted</dd></dl>
 <p> Except for <code>-h</code> and <code>-L</code>, all FILE-related tests dereference symbolic links. Beware that parentheses need to be escaped (e.g., by backslashes) for shells. INTEGER may also be <code>-l</code> STRING, which evaluates to the length of STRING. </p>
 <p> NOTE: Binary <code>-a</code> and <code>-o</code> are inherently ambiguous. Use &#8216;test EXPR1 &amp;&amp; test EXPR2&#8217; or &#8216;test EXPR1 || test EXPR2&#8217; instead. </p>
-<p> NOTE: [ honors the <code>&#8211;help</code> and <code>&#8211;version</code> options, but test does not. test treats each of those as it treats any other nonempty STRING. </p>
+<p> NOTE: [ honors the <code>--help</code> and <code>--version</code> options, but test does not. test treats each of those as it treats any other nonempty STRING. </p>
 <p> NOTE: your shell may have its own version of test and/or [, which usually supersedes the version described here. Please refer to your shell&#8217;s documentation for details about the options it supports.</p>
 <h2>AUTHOR</h2>
 <p> Written by Kevin Braunsdorf and Matthew Bradburn.</p>

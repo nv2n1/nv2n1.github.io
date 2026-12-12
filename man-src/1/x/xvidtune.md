@@ -25,8 +25,7 @@ description: "xvidtune – video mode tuner for Xorg"
 <code>Down</code>
 </pre>
 <dl>
-<dt>
-</dt><dd> Adjust the video mode so that the display will be moved in the appropriate direction.</dd></dl>
+<dd> Adjust the video mode so that the display will be moved in the appropriate direction.</dd></dl>
 <pre>
 <code>Wider</code>
 <code>Narrower</code>
@@ -34,8 +33,7 @@ description: "xvidtune – video mode tuner for Xorg"
 <code>Taller</code>
 </pre>
 <dl>
-<dt>
-</dt><dd> Adjust the video mode so that the display size is altered appropriately.</dd></dl>
+<dd> Adjust the video mode so that the display size is altered appropriately.</dd></dl>
 <dl>
 <dt><code>Quit</code></dt>
 <dd> Exit the program.</dd>
@@ -66,12 +64,10 @@ description: "xvidtune – video mode tuner for Xorg"
 <code>BlankDelay2</code>
 </pre>
 <dl>
-<dt>
-</dt><dd> Set the blank delay values. This affects screen wrapping. Acceptable values are in the range 0-7. The values may be incremented or decremented with the `+&#8217; and `-&#8216; buttons, or by pressing the `+&#8217; or `-&#8216; keys in the text field.</dd></dl>
+<dd> Set the blank delay values. This affects screen wrapping. Acceptable values are in the range 0-7. The values may be incremented or decremented with the `+&#8217; and `-&#8216; buttons, or by pressing the `+&#8217; or `-&#8216; keys in the text field.</dd></dl>
 <p> For S3-864/868 based cards <i>InvertVCLK</i> and <i>BlankDelay1</i> may be useful. For S3 Trio32/Trio64 cards only <i>InvertVCLK</i> is available. At the moment there are no default settings available for these chips in the video mode extension and thus this feature is disabled in xvidtune. It can be enabled by setting any of the optional S3 commands in the screen section of xorg.conf, e.g. using</p>
 <dl>
-<dt>
-</dt><dd> <code>blank_delay </code><i>*</i> 0</dd></dl>
+<dd> <code>blank_delay </code><i>*</i> 0</dd></dl>
 <h2>OPTIONS</h2>
 <p> <i>xvidtune</i> accepts the standard X Toolkit command line options as well as the following:</p>
 <dl>

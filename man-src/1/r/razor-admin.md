@@ -5,6 +5,7 @@ name: "razor-admin"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-razor-admin/"
+description: "\"razor-admin\" - Razor Registering Agent"
 ---
 
 &quot;razor-admin&quot; - Razor Registering Agent 

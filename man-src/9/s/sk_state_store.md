@@ -13,8 +13,7 @@ description: "sk_state_store – update sk->sk_state"
 <h2>Arguments</h2>
 <p><i>sk</i></p>
 <dl>
-<dd>
-</dd><dd>socket pointer</dd></dl>
+<dd>socket pointer</dd></dl>
 <p> <i>newstate</i></p>
 <dl>
 <dd>new state</dd></dl>

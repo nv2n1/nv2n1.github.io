@@ -20,8 +20,7 @@ Request function
 <dt><i>ordering</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_CLIP_ORDERING_UNSORTED</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_CLIP_ORDERING_Y_SORTED</i></dt>

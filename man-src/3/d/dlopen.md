@@ -118,40 +118,40 @@ description: "dlclose, dlopen, dlmopen – open and close a shared object"
 <p> $ <code>cc dlopen_demo.c -ldl</code> $ <code>./a.out</code> -0.416147</p>
 <h3>Program source</h3>
 <p> #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;dlfcn.h&gt; #include &lt;gnu/lib-names.h&gt; /* Defines LIBM_SO (which will be a<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;string such as&nbsp;&quot;libm.so.6&quot;)&nbsp;*/ int main(void) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void&nbsp;*handle;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;double&nbsp;(*cosine)(double);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;*error; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle&nbsp;=&nbsp;dlopen(LIBM_SO, RTLD_LAZY);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(!handle)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;%s
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;string such as&nbsp;&quot;libm.so.6&quot;)&nbsp;*/ int main(void) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;*handle;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;double&nbsp;(*cosine)(double);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*error; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;handle&nbsp;=&nbsp;dlopen(LIBM_SO, RTLD_LAZY);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(!handle)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;%s
 &quot;, dlerror());<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;dlerror();&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Clear any existing error&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cosine&nbsp;=&nbsp;(double&nbsp;(*)(double))&nbsp;dlsym(handle,&nbsp;&quot;cos&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;According to the ISO C standard, casting between function<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pointers and&nbsp;&#8216;void&nbsp;*&#8217;, as done above, produces undefined results.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;POSIX.1-2001 and POSIX.1-2008 accepted this state of affairs and<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;proposed the following workaround: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*(void&nbsp;**)&nbsp;(&amp;cosine)&nbsp;=&nbsp;dlsym(handle,&nbsp;&quot;cos&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;This&nbsp;(clumsy)&nbsp;cast conforms with the ISO C standard and will<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;avoid any compiler warnings. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;The 2013 Technical Corrigendum 1 to POSIX.1-2008 improved matters<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;by requiring that conforming implementations support casting<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8216;void&nbsp;*&#8217;&nbsp;to a function pointer.&nbsp;<wbr>&nbsp;Nevertheless, some compilers<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(e.g., gcc with the&nbsp;&#8216;-pedantic&#8217;&nbsp;option)&nbsp;may complain about the<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cast used in this program.&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;error&nbsp;=&nbsp;dlerror();<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(error&nbsp;!=&nbsp;NULL)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;%s
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;dlerror();&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Clear any existing error&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;cosine&nbsp;=&nbsp;(double&nbsp;(*)(double))&nbsp;dlsym(handle,&nbsp;&quot;cos&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;According to the ISO C standard, casting between function<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pointers and&nbsp;&#8216;void&nbsp;*&#8217;, as done above, produces undefined results.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;POSIX.1-2001 and POSIX.1-2008 accepted this state of affairs and<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;proposed the following workaround: </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*(void&nbsp;**)&nbsp;(&amp;cosine)&nbsp;=&nbsp;dlsym(handle,&nbsp;&quot;cos&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This&nbsp;(clumsy)&nbsp;cast conforms with the ISO C standard and will<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;avoid any compiler warnings. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The 2013 Technical Corrigendum 1 to POSIX.1-2008 improved matters<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by requiring that conforming implementations support casting<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8216;void&nbsp;*&#8217;&nbsp;to a function pointer.&nbsp;&nbsp;Nevertheless, some compilers<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(e.g., gcc with the&nbsp;&#8216;-pedantic&#8217;&nbsp;option)&nbsp;may complain about the<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cast used in this program.&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;error&nbsp;=&nbsp;dlerror();<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(error&nbsp;!=&nbsp;NULL)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;%s
 &quot;, error);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;%f
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%f
 &quot;,&nbsp;(*cosine)(2.0));<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;dlclose(handle);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;dlclose(handle);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-ld/">ld</a></code>(1), <code><a href="/docs/linux/man/1-ldd/">ldd</a></code>(1), <code><a href="/docs/linux/man/1-pldd/">pldd</a></code>(1), <code><a href="/docs/linux/man/3-dl_iterate_phdr/">dl_iterate_phdr</a></code>(3), <code><a href="/docs/linux/man/3-dladdr/">dladdr</a></code>(3), <code><a href="/docs/linux/man/3-dlerror/">dlerror</a></code>(3), <code><a href="/docs/linux/man/3-dlinfo/">dlinfo</a></code>(3), <code><a href="/docs/linux/man/3-dlsym/">dlsym</a></code>(3), <code><a href="/docs/linux/man/7-rtld-audit/">rtld-audit</a></code>(7), <code><a href="/docs/linux/man/8-ld-so/">ld.so</a></code>(8), <code><a href="/docs/linux/man/8-ldconfig/">ldconfig</a></code>(8) </p>
 <p> gcc info pages, ld info pages</p>

@@ -13,12 +13,11 @@ description: "mbchk – check the format of a Multiboot kernel"
 <p> <code>mbchk</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Check if the format of FILE complies with the Multiboot Specification. </p>
-<p> <code>-q</code>, <code>&#8211;quiet</code> suppress all normal output <code>-h</code>, <code>&#8211;help</code> display this help and exit <code>-v</code>, <code>&#8211;version</code> output version information and exit.</p>
+<p> <code>-q</code>, <code>--quiet</code> suppress all normal output <code>-h</code>, <code>--help</code> display this help and exit <code>-v</code>, <code>--version</code> output version information and exit.</p>
 <h2>REPORTING BUGS</h2>
 <p> Report bugs to &lt;bug-grub [at] gnu.org&gt;.</p>
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>mbchk</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>mbchk</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info mbchk</code></dd></dl>
+<dd> <code>info mbchk</code></dd></dl>
 <p> should give you access to the complete manual. </p>

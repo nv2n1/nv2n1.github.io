@@ -4,6 +4,7 @@ name: "ncl_dspnt3d"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dspnt3d/"
+description: "DSPNT3D- Interpolate at a single point (or points) in 3D in double precision"
 ---
 
 DSPNT3D- Interpolate at a single point (or points) in 3D in double precision

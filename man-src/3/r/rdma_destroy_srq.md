@@ -4,6 +4,7 @@ name: "rdma_destroy_srq"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_destroy_srq/"
+description: "rdma_destroy_srq - Deallocate a SRQ."
 ---
 
 rdma_destroy_srq - Deallocate a SRQ.

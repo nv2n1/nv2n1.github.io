@@ -16,37 +16,37 @@ description: "dvdbackup – Tool to backup DVDs"
 <h2>OPTIONS</h2>
 <p> A summary of options is included below.</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> print a brief usage message</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> print version information</dd>
-<dt><code>-I, &#8211;info</code></dt>
+<dt><code>-I, --info</code></dt>
 <dd> for information about the DVD</dd>
-<dt><code>-M, &#8211;mirror</code></dt>
+<dt><code>-M, --mirror</code></dt>
 <dd> backup the whole DVD</dd>
-<dt><code>-F, &#8211;feature</code></dt>
+<dt><code>-F, --feature</code></dt>
 <dd> backup the main feature of the DVD</dd>
-<dt><code>-T X, &#8211;titleset=X</code></dt>
+<dt><code>-T X, --titleset=X</code></dt>
 <dd> backup title set X</dd>
-<dt><code>-t X, &#8211;title=X</code></dt>
+<dt><code>-t X, --title=X</code></dt>
 <dd> backup title X</dd>
-<dt><code>-s X, &#8211;start=X</code></dt>
+<dt><code>-s X, --start=X</code></dt>
 <dd> backup from chapter X</dd>
-<dt><code>-e X, &#8211;end=X</code></dt>
+<dt><code>-e X, --end=X</code></dt>
 <dd> backup to chapter X</dd>
-<dt><code>-i DEVICE, &#8211;input=DEVICE</code></dt>
+<dt><code>-i DEVICE, --input=DEVICE</code></dt>
 <dd> where DEVICE is your DVD device. This switch only needs to be used if your DVD device node is not /dev/dvd</dd>
-<dt><code>-o DIRECTORY, &#8211;output=DIRECTORY</code></dt>
+<dt><code>-o DIRECTORY, --output=DIRECTORY</code></dt>
 <dd> where DIRECTORY is your backup target. If not given, the current working directory will be used.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> print more information about progress</dd>
-<dt><code>-n NAME, &#8211;name=NAME</code></dt>
+<dt><code>-n NAME, --name=NAME</code></dt>
 <dd> (optional) set the title &#8211; useful if autodetection fails</dd>
-<dt><code>-a 0, &#8211;aspect=0</code></dt>
+<dt><code>-a 0, --aspect=0</code></dt>
 <dd> to get aspect ratio 4:3 instead of 16:9 if both are present</dd>
-<dt><code>-r {a,b,m}, &#8211;error={a,b,m}</code></dt>
+<dt><code>-r {a,b,m}, --error={a,b,m}</code></dt>
 <dd> select read error handling: a=abort, b=skip block, m=skip multiple blocks (default)</dd>
-<dt><code>-p, &#8211;progress</code></dt>
+<dt><code>-p, --progress</code></dt>
 <dd> print progress information while copying VOBs</dd></dl>
 <h2>Option notes</h2>
 <p> <code>-a</code> is option to the <code>-F</code> switch and has no effect on other options<br/>
@@ -66,9 +66,9 @@ description: "dvdbackup – Tool to backup DVDs"
 <dd> backups the main feature of the DVD. This action creates a valid DVD-Video structure of the feature title set. Note that this will not result in an image immediately watchable &#8211; you will need another program like dvdauthor to help construct the IFO files. </dd>
 <p> dvdbackup defaults to get the 16:9 version of the main feature if a 4:3 is also present on the DVD. To get the 4:3 version use <code>-a</code> 0. </p>
 <p> dvdbackup makes it best to make a intelligent guess what is the main feature of the DVD &#8211; in case it fails please send a bug report.</p>
-<dt><code>dvdbackup -T</code><i>&nbsp;<wbr>2</i></dt>
+<dt><code>dvdbackup -T</code><i>&nbsp;2</i></dt>
 <dd> backups the title set <i>2</i> i.e. all VTS_02_X.XXX files. This action creates a valid DVD-Video structure of the specified title set. Note that this will not result in an image immediately watchable &#8211; you will need another program like dvdauthor to help construct the IFO files.</dd>
-<dt><code>dvdbackup -t</code><i>&nbsp;<wbr>1</i></dt>
+<dt><code>dvdbackup -t</code><i>&nbsp;1</i></dt>
 <dd> backups the title 1. This action backups all cells that forms the specified title. Note that there can be sector gaps in between one cell and another. dvdbackup will backup all sectors that belongs to the title but will skip sectors that are not a part of the title.</dd>
 <dt><code>dvdbackup -t </code><i>1</i><code> -s </code><i>20</i><code> -e </code><i>25</dt>
 <dd> This action will backup chapter 20 to 25 in title 1, as with the backup of a title there can be sector gaps between one chapter (cell) and on other. dvdbackup will backup all sectors that belongs to the title 1 chapter 20 to 25 but will skip sectors that are not a part of the title 1 chapter 20 to 25. </dd>

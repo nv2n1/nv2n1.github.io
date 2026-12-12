@@ -13,61 +13,52 @@ description: "vpIdentity3, vpIdentity4, vpNormalize3, vpMatrixVectorMult4, vpMat
 <p> void</p>
 <dl COMPACT>
 <dt> <code>vpIdentity3(</code><i>m_dst</i><code>)</code></dt>
-<dd>
-</dd><dd>vpMatrix3 <i>m_dst;</i> </dd>
+<dd>vpMatrix3 <i>m_dst;</i> </dd>
 </dl>
 <p> void</p>
 <dl COMPACT>
 <dt> <code>vpIdentity4(</code><i>m_dst</i><code>)</code></dt>
-<dd>
-</dd><dd>vpMatrix4 <i>m_dst;</i> </dd>
+<dd>vpMatrix4 <i>m_dst;</i> </dd>
 </dl>
 <p> vpResult</p>
 <dl COMPACT>
 <dt> <code>vpNormalize3(</code><i>v_src1</i><code>)</code></dt>
-<dd>
-</dd><dd>vpVector3 <i>v_src1;</i> </dd>
+<dd>vpVector3 <i>v_src1;</i> </dd>
 </dl>
 <p> void</p>
 <dl COMPACT>
 <dt> <code>vpMatrixVectorMult4(</code><i>v_dst, m_src1, v_src1</i><code>)</code></dt>
-<dd>
-</dd><dd>vpVector4 <i>v_dst;</i></dd>
+<dd>vpVector4 <i>v_dst;</i></dd>
 <dd>vpMatrix4 <i>m_src1;</i></dd>
 <dd>vpVector4 <i>v_src1;</i> </dd>
 </dl>
 <p> void</p>
 <dl COMPACT>
 <dt> <code>vpMatrixMult4(</code><i>m_dst, m_src1, m_src2</i><code>)</code></dt>
-<dd>
-</dd><dd>vpVector4 <i>m_dst, m_src1, m_src2;</i> </dd>
+<dd>vpVector4 <i>m_dst, m_src1, m_src2;</i> </dd>
 </dl>
 <p> void</p>
 <dl COMPACT>
 <dt> <code>vpCrossProduct(</code><i>v_dst, v_src1, v_src2</i><code>)</code></dt>
-<dd>
-</dd><dd>vpVector3 <i>v_dst, v_src1, v_src2;</i> </dd>
+<dd>vpVector3 <i>v_dst, v_src1, v_src2;</i> </dd>
 </dl>
 <p> vpResult</p>
 <dl COMPACT>
 <dt> <code>vpSolveSystem4(</code><i>m_src1, b, count</i><code>)</code></dt>
-<dd>
-</dd><dd>vpMatrix4 <i>m_src1;</i></dd>
+<dd>vpMatrix4 <i>m_src1;</i></dd>
 <dd>vpVector4 <i>b[];</i></dd>
 <dd>int <i>count;</i> </dd>
 </dl>
 <p> void</p>
 <dl COMPACT>
 <dt> <code>vpSetVector3(</code><i>v_dst, x, y, z</i><code>)</code></dt>
-<dd>
-</dd><dd>vpVector3 <i>v_dst;</i></dd>
+<dd>vpVector3 <i>v_dst;</i></dd>
 <dd>double <i>x, y, z;</i> </dd>
 </dl>
 <p> void</p>
 <dl COMPACT>
 <dt> <code>vpSetVector4(</code><i>v_dst, x, y, z, w</i><code>)</code></dt>
-<dd>
-</dd><dd>vpVector4 <i>v_dst;</i></dd>
+<dd>vpVector4 <i>v_dst;</i></dd>
 <dd>double <i>x, y, z, w;</i></dd></dl>
 <h2>Arguments</h2>
 <dl COMPACT>

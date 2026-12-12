@@ -60,8 +60,8 @@ description: "perl586delta – what is new for perl v5.8.6"
 <p> Localising <tt>$^D</tt> no longer generates a diagnostic message about valid -D flags.</p>
 <h2>New or Changed Diagnostics</h2>
 <p> For -t and -T,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;Too late for&nbsp;&#8220;-T&#8221;&nbsp;option has been changed to the more informative<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8220;-T&#8221;&nbsp;is on the&nbsp;#!&nbsp;line, it must also be used on the command line</p>
+&nbsp;&nbsp;&nbsp;Too late for&nbsp;&#8220;-T&#8221;&nbsp;option has been changed to the more informative<br/>
+&nbsp;&nbsp;&nbsp;&#8220;-T&#8221;&nbsp;is on the&nbsp;#!&nbsp;line, it must also be used on the command line</p>
 <h2>Changed Internals</h2>
 <p> From now on all applications embedding perl will behave as if perl were compiled with -DPERL_USE_SAFE_PUTENV. See &#8220;Environment access&#8221; in the <i></i><i>INSTALL</i><i></i> file for details. </p>
 <p> Most <tt>&quot;C&quot;</tt> source files now have comments at the top explaining their purpose, which should help anyone wishing to get an overview of the implementation.</p>

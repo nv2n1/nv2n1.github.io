@@ -4,6 +4,7 @@ name: "lintiantagstandard"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintiantagstandard/"
+description: "Lintian::Tag::Standard - standard tag with arguments concatenated by space"
 ---
 
 Lintian::Tag::Standard - standard tag with arguments concatenated by space 

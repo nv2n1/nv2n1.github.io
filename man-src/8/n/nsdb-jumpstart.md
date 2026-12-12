@@ -9,11 +9,11 @@ description: "nsdb-jumpstart – Administer a basic FedFS NSDB using OpenLDAP"
 
 <p>nsdb-jumpstart &#8211; Administer a basic FedFS NSDB using OpenLDAP</p>
 <h2>Synopsis</h2>
-<p><code>nsdb-jumpstart</code> [<code>-h</code>,<code>&#8211;help</code>] [<code>&#8211;version</code>] </p>
-<p> <code>nsdb-jumpstart</code> [<code>&#8211;statedir</code>= <i>statedir</i>] <code>install</code> [<code>&#8211;security</code>= <i>mode</i>] </p>
-<p> <code>nsdb-jumpstart</code> [<code>&#8211;statedir</code>= <i>statedir</i>] <code>status</code> </p>
-<p> <code>nsdb-jumpstart</code> [<code>&#8211;statedir</code>= <i>statedir</i>] <code>backup</code> </p>
-<p> <code>nsdb-jumpstart</code> [<code>&#8211;statedir</code>= <i>statedir</i>] <code>restore</code> [<i>backup-name</i>]</p>
+<p><code>nsdb-jumpstart</code> [<code>-h</code>,<code>--help</code>] [<code>--version</code>] </p>
+<p> <code>nsdb-jumpstart</code> [<code>--statedir</code>= <i>statedir</i>] <code>install</code> [<code>--security</code>= <i>mode</i>] </p>
+<p> <code>nsdb-jumpstart</code> [<code>--statedir</code>= <i>statedir</i>] <code>status</code> </p>
+<p> <code>nsdb-jumpstart</code> [<code>--statedir</code>= <i>statedir</i>] <code>backup</code> </p>
+<p> <code>nsdb-jumpstart</code> [<code>--statedir</code>= <i>statedir</i>] <code>restore</code> [<i>backup-name</i>]</p>
 <h2>Introduction</h2>
 <p>RFC 5716 introduces the Federated File System (FedFS, for short). FedFS is an extensible standardized mechanism by which system administrators construct a coherent namespace across multiple file servers using <i>file system referrals</i>. For further details, see <code><a href="/docs/linux/man/7-fedfs/">fedfs</a></code>(7). </p>
 <p> A FedFS domain&#8217;s namespace is joined together via <i>junctions</i>. When a file-access client encounters a junction on a file server, the file server provides a list of locations where that client can access the target file set to which the juntion refers. </p>
@@ -27,7 +27,7 @@ description: "nsdb-jumpstart – Administer a basic FedFS NSDB using OpenLDAP"
 <p>The <code>install</code> subcommand sets up an empty NSDB, ready to be used in a FedFS domain. The new NSDB replaces any OpenLDAP configuration that may already exist on the system. OpenLDAP must already be installed on the system. </p>
 <p> Once the new NSDB is running, FedFS fileset location information is stored as records in a Directory Information Tree under the NCE. This information is managed with commands like <code><a href="/docs/linux/man/8-nsdb-create-fsn/">nsdb-create-fsn</a></code>(8). </p>
 <p> A handful of parameters are needed to set up the new NSDB. These are gathered via a brief interview. The domain name and administrator credentials are provided during this interview. Passwords are not checked for strength, however blank passwords are not permitted. </p>
-<p> The baseline security requirements for the NSDB are specified at install time using the <code>&#8211;security=</code> option. See the <code>SECURITY</code> section for an in-depth discussion. </p>
+<p> The baseline security requirements for the NSDB are specified at install time using the <code>--security=</code> option. See the <code>SECURITY</code> section for an in-depth discussion. </p>
 <p> Once set up with the <code>install</code> subcommand, OpenLDAP listens for LDAP queries on the standard LDAP port (389). The underlying LDAP server can be configured like any other OpenLDAP server using the new-style <i>cn=config</i> configuration interface. </p>
 <p> To display the current status of the NSDB service on the local host, use the <code>status</code> subcommand. Information about the local NSDB service is displayed, including whether the LDAP service is started, whether it actually is an NSDB, and whether TLS security is required to use it. </p>
 <p> The <code><a href="/docs/linux/man/8-nsdb-jumpstart/">nsdb-jumpstart</a></code>(8) command also provides backup and restore facilities. The <code>backup</code> subcommand saves location information stored on the local NSDB to a dated LDIF file. LDIF files created by the <code>backup</code> command are stored in the <i>/var/lib/fedfs/nsdb-backup</i> directory by default. </p>
@@ -38,7 +38,7 @@ description: "nsdb-jumpstart – Administer a basic FedFS NSDB using OpenLDAP"
 <dl>
 <dt><code>install</code></dt>
 <dd>Replace the OpenLDAP configuration on the local system with a ready-built NSDB. The user is asked to confirm before action is taken.</dd>
-<dd>Specifying the <code>&#8211;security=</code> option sets the transport security that the NSDB requires clients to use when communicating with it.</dd>
+<dd>Specifying the <code>--security=</code> option sets the transport security that the NSDB requires clients to use when communicating with it.</dd>
 <dt><code>status</code></dt>
 <dd>Display the status of the NSDB on the local system. This subcommand takes no arguments.</dd>
 <dt><code>backup</code></dt>
@@ -48,17 +48,17 @@ description: "nsdb-jumpstart – Administer a basic FedFS NSDB using OpenLDAP"
 <h3>Command line options</h3>
 <p>The following options are specified before the subcommand on the command line.</p>
 <dl>
-<dt><code>&#8211;help</dt>
+<dt><code>--help</dt>
 <dd>Displays usage and copyright information, then exit.</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd>Displays fedfs-utils version information, then exit.</dd>
-<dt>&#8211;stateidr=</code><i>pathname</i></dt>
+<dt>--stateidr=</code><i>pathname</i></dt>
 <dd>Specifies the pathname of the local directory under which NSDB data is maintained. By default, this directory is <i>/var/lib/fedfs</i>.</dd></dl>
 <h3>Subcommand options</h3>
 <dl>
-<dt><code>&#8211;security=</code><i>mode</i></dt>
+<dt><code>--security=</code><i>mode</i></dt>
 <dd>Selects the security mode of the NSDB. This option may be specified only on the <code>install</code> subcommand. Valid <i>mode</i> values are <code>none</code> and <code>tls</code>.</dd></dl>
-<p> If <code>none</code> is specified, or the <code>&#8211;security=</code> option is not specified, clients can connect to this NSDB in the clear. </p>
+<p> If <code>none</code> is specified, or the <code>--security=</code> option is not specified, clients can connect to this NSDB in the clear. </p>
 <p> If <code>tls</code> is specified, the <code>install</code> subcommand creates a self-signed x.509 certificate, and configures the NSDB so that clients are required to use TLS when connecting to the NSDB.</p>
 <h2>Exit Codes</h2>
 <p>The <code><a href="/docs/linux/man/8-nsdb-jumpstart/">nsdb-jumpstart</a></code>(8) command returns one of two values upon exit.</p>
@@ -100,9 +100,9 @@ The NCE is: ou=fedfs,dc=example,dc=net</code></pre>
  #</dl>
 <h2>Security</h2>
 <p>The NSDB created by the <code><a href="/docs/linux/man/8-nsdb-jumpstart/">nsdb-jumpstart</a></code>(8) command allows anonymous read access to the NCE and all entries under it. The LDAP server&#8217;s rootDSE is also readable by anyone. An NSDB client must bind with administrator privileges to update NSDB records for a FedFS domain. ACLs may be adjusted after the NSDB is set up with <code><a href="/docs/linux/man/8-nsdb-jumpstart/">nsdb-jumpstart</a></code>(8). </p>
-<p> Before binding, however, NSDB clients must connect to the NSDB to use it. The <code>&#8211;security=</code> setting determines what type of transport layer security is required to connect to the NSDB. </p>
-<p> When the <code>&#8211;security=none</code> option is specified during NSDB setup, or if no <code>&#8211;security=</code> setting is specified, NSDB clients can connect to the NSDB using an unencrypted connection to the standard LDAP port (389). </p>
-<p> By specifying the <code>&#8211;security=tls</code> option on the <code><a href="/docs/linux/man/8-nsdb-jumpstart/">nsdb-jumpstart</a></code>(8) command, a self-signed x.509 certificate is created that NSDB clients must use to authenticate the NSDB and its contents. The underlying LDAP server requires the use of TLS and the use of AES or better encryption when a client access the NSDB. The NSDB never authenticates its clients. </p>
+<p> Before binding, however, NSDB clients must connect to the NSDB to use it. The <code>--security=</code> setting determines what type of transport layer security is required to connect to the NSDB. </p>
+<p> When the <code>--security=none</code> option is specified during NSDB setup, or if no <code>--security=</code> setting is specified, NSDB clients can connect to the NSDB using an unencrypted connection to the standard LDAP port (389). </p>
+<p> By specifying the <code>--security=tls</code> option on the <code><a href="/docs/linux/man/8-nsdb-jumpstart/">nsdb-jumpstart</a></code>(8) command, a self-signed x.509 certificate is created that NSDB clients must use to authenticate the NSDB and its contents. The underlying LDAP server requires the use of TLS and the use of AES or better encryption when a client access the NSDB. The NSDB never authenticates its clients. </p>
 <p> To use this NSDB, the new certificate material must be distributed to NSDB clients (fileservers and administrative systems) and installed using the <code><a href="/docs/linux/man/8-nsdbparams/">nsdbparams</a></code>(8) command, or it can be transferred directly to NSDB clients that are running the <code><a href="/docs/linux/man/8-rpc-fedfsd/">rpc.fedfsd</a></code>(8) daemon. </p>
 <p> The use of a transport encryption mechanism such as TLS is strongly recommended to protect NSDB requests on untrusted networks. SASL is currently not supported for the NSDB protocol.</p>
 <h2>Files</h2>

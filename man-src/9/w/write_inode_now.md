@@ -4,6 +4,7 @@ name: "write_inode_now"
 section: "9"
 letter: "w"
 url: "/docs/linux/man/9-write_inode_now/"
+description: "write_inode_now - write an inode to disk"
 ---
 
 write_inode_now - write an inode to disk
@@ -15,7 +16,7 @@ write_inode_now - write an inode to disk
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>inode to write to disk</dd></dl>
+<dl><dd>inode to write to disk</dd></dl>
  
 
  <i>sync</i>

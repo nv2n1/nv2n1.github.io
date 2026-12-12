@@ -17,54 +17,52 @@ description: "tuna – program for tuning running processes"
 <p><code>tuna</code> has both <i>action</i> options and <i>modifier</i> options. Modifier options must be specified on the command-line before the actions they are intended to modify. Any modifier option applies to following actions on the same command-line until it is over-ridden.</p>
 <dl>
 <dt><i>Actions</i></dt>
-<dd>
-</dd><dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Print a list of options. <code>tuna</code> will exit after this action, ignoring the remainder of the command-line.</dd>
-<dt><code>-g</code>, <code>&#8211;gui</code></dt>
+<dt><code>-g</code>, <code>--gui</code></dt>
 <dd>Start the GUI. Actions that follow this on the command-line will be processed without waiting for the GUI to complete.</dd>
-<dt><code>-a</code>, <code>&#8211;config_file_apply=profilename</code></dt>
+<dt><code>-a</code>, <code>--config_file_apply=profilename</code></dt>
 <dd>Apply changes described in profile</dd>
-<dt><code>-l</code>, <code>&#8211;config_file_list</code></dt>
+<dt><code>-l</code>, <code>--config_file_list</code></dt>
 <dd>List preloaded profiles</dd>
-<dt><code>-i</code>, <code>&#8211;isolate</code></dt>
+<dt><code>-i</code>, <code>--isolate</code></dt>
 <dd>Move all threads away from CPU-LIST. Requires <code>-c</code> or <code>-S</code>.</dd>
-<dt><code>-I</code>, <code>&#8211;include</code></dt>
+<dt><code>-I</code>, <code>--include</code></dt>
 <dd>Allow all threads to run on CPU-LIST. Requires <code>-c</code> or <code>-S</code>.</dd>
-<dt><code>-m</code>, <code>&#8211;move</code></dt>
+<dt><code>-m</code>, <code>--move</code></dt>
 <dd>Move selected entities to CPU-LIST. Requires <code>-c</code> and either <code>-t</code> or <code>-q</code>.</dd>
-<dt><code>-p</code>, <code>&#8211;priority</code>=<i>[POLICY:]</i>RTPRIO</dt>
+<dt><code>-p</code>, <code>--priority</code>=<i>[POLICY:]</i>RTPRIO</dt>
 <dd>Set thread scheduler tunables: POLICY and RTPRIO. POLICY is one of OTHER, FIFO, RR, or BATCH. If <code>-t</code> is not set, <code>-p</code> will act as a Modifier saving the sched tunables for future Actions, for example <code>-r</code>.</dd>
-<dt><code>-P</code>, <code>&#8211;show_threads</code></dt>
+<dt><code>-P</code>, <code>--show_threads</code></dt>
 <dd>Show thread list.</dd>
-<dt><code>-s</code>, <code>&#8211;save</code>=<i>FILENAME</i></dt>
+<dt><code>-s</code>, <code>--save</code>=<i>FILENAME</i></dt>
 <dd>Save kthreads sched tunables to FILENAME.</dd>
-<dt><code>-r</code>, <code>&#8211;run</code>=<i>&quot;COMMAND&quot;</i></dt>
-<dd>Run the COMMAND. If arguments are passed, the entire command line must be provided inside &quot;quotes&quot;. Modifiers <code>-c</code> and <code>-p</code> can be used to set the affinity and scheduler tunables of the given COMMAND. The arg[0] (i.e. the command) will be set in THREAD-LIST. Likewise the <code>-t</code>, the COMMAND accepts the prefix <code>+</code> and <code>&#8211;</code> as wildcards in order to be appended or removed from THREAD-LIST, respectively.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-r</code>, <code>--run</code>=<i>&quot;COMMAND&quot;</i></dt>
+<dd>Run the COMMAND. If arguments are passed, the entire command line must be provided inside &quot;quotes&quot;. Modifiers <code>-c</code> and <code>-p</code> can be used to set the affinity and scheduler tunables of the given COMMAND. The arg[0] (i.e. the command) will be set in THREAD-LIST. Likewise the <code>-t</code>, the COMMAND accepts the prefix <code>+</code> and <code>--</code> as wildcards in order to be appended or removed from THREAD-LIST, respectively.</dd>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd>Show version</dd>
-<dt><code>-W</code>, <code>&#8211;what_is</code></dt>
+<dt><code>-W</code>, <code>--what_is</code></dt>
 <dd>Provides help about selected entities. Requires <code>-t</code>.</dd>
-<dt><code>-x</code>, <code>&#8211;spread</code></dt>
+<dt><code>-x</code>, <code>--spread</code></dt>
 <dd>Spread selected entities over CPU-LIST. Requires at least one of <code>-t</code> or <code>-q</code>. The specified threads and IRQs are each assigned to one cpu in CPU-LIST.</dd>
 <dt><i>Modifiers</i></dt>
-<dd>
-</dd><dt><code>-c</code>, <code>&#8211;cpus</code>=<i>CPU-LIST</i></dt>
+<dt><code>-c</code>, <code>--cpus</code>=<i>CPU-LIST</i></dt>
 <dd>CPU-LIST affected by commands. Requires a CPU number or a comma-separated list of CPU numbers.</dd>
-<dt><code>-C</code>, <code>&#8211;affect_children</code></dt>
+<dt><code>-C</code>, <code>--affect_children</code></dt>
 <dd>Operation will affect children threads.</dd>
-<dt><code>-f</code>, <code>&#8211;filter</code></dt>
-<dd>Disable display of selected CPUs in <code>&#8211;gui</code>. Requires <code>-cR.</dd>
-<dt>-G</code>, <code>&#8211;cgroup</code></dt>
+<dt><code>-f</code>, <code>--filter</code></dt>
+<dd>Disable display of selected CPUs in <code>--gui</code>. Requires <code>-cR.</dd>
+<dt>-G</code>, <code>--cgroup</code></dt>
 <dd>Display the processes with the type of cgroups they are in. Requires <code>-PR.</dd>
-<dt>-K</code>, <code>&#8211;no_kthreads</code></dt>
+<dt>-K</code>, <code>--no_kthreads</code></dt>
 <dd>Operations will not affect kernel threads.</dd>
-<dt><code>-q</code>, <code>&#8211;irqs</code>=<i>IRQ-LIST</i></dt>
+<dt><code>-q</code>, <code>--irqs</code>=<i>IRQ-LIST</i></dt>
 <dd>IRQ-LIST affected by commands. Requires an IRQ number or a comma-separated list of IRQ numbers.</dd>
-<dt><code>-S</code>, <code>&#8211;sockets</code>=<i>CPU-SOCKET-LIST</i></dt>
+<dt><code>-S</code>, <code>--sockets</code>=<i>CPU-SOCKET-LIST</i></dt>
 <dd>CPU-SOCKET-LIST affected by commands. Requires a socket number or a comma-separated list of socket numbers.</dd>
-<dt><code>-t</code>, <code>&#8211;threads</code>=<i>THREAD-LIST</i></dt>
-<dd>THREAD-LIST affected by commands. Requires a thread number or thread name, or a comma-separated list of thread numbers and/or names. Thread names may contain wildcards. Be sure to quote or escape any wildcard specifications. If only <code>&#8211;</code> is passed as argument, the THREAD-LIST will be cleared.</dd>
-<dt><code>-U</code>, <code>&#8211;no_uthreads</code></dt>
+<dt><code>-t</code>, <code>--threads</code>=<i>THREAD-LIST</i></dt>
+<dd>THREAD-LIST affected by commands. Requires a thread number or thread name, or a comma-separated list of thread numbers and/or names. Thread names may contain wildcards. Be sure to quote or escape any wildcard specifications. If only <code>--</code> is passed as argument, the THREAD-LIST will be cleared.</dd>
+<dt><code>-U</code>, <code>--no_uthreads</code></dt>
 <dd>Operations will not affect user threads.</dd></dl>
 <h2>Usage Examples</h2>
 <p>If for instance the Ethernet NICs have multiple queues for both receive and transmit, each with its own IRQ, the Ethernet IRQs can be associated with a CPU socket:</p>

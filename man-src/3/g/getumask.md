@@ -17,9 +17,9 @@ description: "getumask – get file creation mask"
 <h2>DESCRIPTION</h2>
 <p> This function returns the current file creation mask. It is equivalent to </p>
 <p> mode_t getumask(void) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mode_t mask&nbsp;=&nbsp;umask(&nbsp;0&nbsp;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;umask(mask);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return mask; } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;mode_t mask&nbsp;=&nbsp;umask(&nbsp;0&nbsp;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;umask(mask);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;return mask; } </p>
 <p> except that it is documented to be thread-safe (that is, shares a lock with the <code><a href="/docs/linux/man/2-umask/">umask</a></code>(2) library call).</p>
 <h2>CONFORMING TO</h2>
 <p> This is a vaporware GNU extension.</p>

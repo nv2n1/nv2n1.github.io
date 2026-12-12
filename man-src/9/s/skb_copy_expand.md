@@ -13,8 +13,7 @@ description: "skb_copy_expand – copy and expand sk_buff"
 <h2>Arguments</h2>
 <p><i>skb</i></p>
 <dl>
-<dd>
-</dd><dd>buffer to copy</dd></dl>
+<dd>buffer to copy</dd></dl>
 <p> <i>newheadroom</i></p>
 <dl>
 <dd>new free bytes at head</dd></dl>

@@ -17,7 +17,7 @@ description: "radtest – send packets to a RADIUS server, show reply"
 <dl>
 <dt>-d <i>raddb_directory</i></dt>
 <dd> The directory that contains the RADIUS dictionary files. Defaults to <i>/etc/raddb</i>. </dd>
-<dt>-P&nbsp;<wbr><i>proto</i></dt>
+<dt>-P&nbsp;<i>proto</i></dt>
 <dd> Use <i>proto</i> transport protocol (&quot;tcp&quot; or &quot;udp&quot;). Only available if FreeRADIUS is compiled with TCP transport support. </dd>
 <dt>-t <i>pap/chap/mschap/eap-md5</i></dt>
 <dd> Choose the authentiction method to use. e.g. &quot;-t pap&quot;, &quot;-t chap&quot;, &quot;-t mschap&quot;, or &quot;-t eap-md5&quot;,. Defaults to &quot;pap&quot;. Using EAP-MD5 requires that the &quot;radeapclient&quot; program is installed. </dd>

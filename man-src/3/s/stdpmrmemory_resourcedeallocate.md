@@ -18,5 +18,5 @@ Equivalent to do_deallocate(p, bytes, alignment);. </p>
 <p>Throws nothing.</p>
 <h2>See also</h2>
 <p>do_deallocate deallocates memory<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(virtual private member function)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(virtual private member function)<br/>
 <code>[virtual]</code> </p>

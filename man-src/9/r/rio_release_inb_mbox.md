@@ -13,8 +13,7 @@ description: "rio_release_inb_mbox – release inbound mailbox message service"
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>RIO master port from which to release the mailbox resource</dd></dl>
+<dd>RIO master port from which to release the mailbox resource</dd></dl>
 <p> <i>mbox</i></p>
 <dl>
 <dd>Mailbox number to release</dd></dl>

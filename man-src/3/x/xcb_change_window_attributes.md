@@ -22,8 +22,7 @@ Request function
 <dt><i>value_mask</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_CW_BACK_PIXMAP</i></dt>
 <dd>Overrides the default background-pixmap. The background pixmap and window must have the same root and same depth. Any size pixmap can be used, although some sizes may be faster than others. </dd>
 <p> If <i>XCB_BACK_PIXMAP_NONE</i> is specified, the window has no defined background. The server may fill the contents with the previous screen contents or with contents of its own choosing. </p>
@@ -59,7 +58,7 @@ Request function
 <dd>If a cursor is specified, it will be used whenever the pointer is in the window. If None is speci- fied, the parent&#8217;s cursor will be used when the pointer is in the window, and any change in the parent&#8217;s cursor will cause an immediate change in the displayed cursor.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>value_list</i></dt>
 <dd>Values for each of the attributes specified in the bitmask <i>value_mask</i>. The order has to correspond to the order of possible <i>value_mask</i> bits. See the example.</dd></dl>
 <h2>Description</h2>

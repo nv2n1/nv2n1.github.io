@@ -26,7 +26,7 @@ ssize_t strfmon_l(char *s, size_t max, locale_t locale,
 <dd>The ( flag indicates that negative amounts should be enclosed between parentheses. The + flag indicates that signs should be handled in the default way, that is, amounts are preceded by the locale&#8217;s sign indication, for example, nothing for positive, &quot;-&quot; for negative.</dd>
 <dt><code>!</code></dt>
 <dd>Omit the currency symbol.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd>Left justify all fields. The default is right justification.</dd></dl>
 <p> Next, there may be a field width: a decimal digit string specifying a minimum field width in bytes. The default is 0. A result smaller than this width is padded with spaces (on the left, unless the left-justify flag was given). </p>
 <p> Next, there may be a left precision of the form &quot;#&quot; followed by a decimal digit string. If the number of digits left of the radix character is smaller than this, the representation is padded on the left with the numeric fill character. Grouping characters are not counted in this field width. </p>

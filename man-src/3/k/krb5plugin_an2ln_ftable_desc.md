@@ -19,8 +19,7 @@ description: "krb5plugin_an2ln_ftable_desc –"
 <p> The plugin for krb5_aname_to_lname(3) consists of a data symbol referencing a structure of type krb5plugin_an2ln_ftable, with four fields: </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>init</i> Plugin initialization function (see <a href="/docs/linux/man/7-krb5-plugin/">krb5-plugin</a>(7))<br/>
+<dd> <i>init</i> Plugin initialization function (see <a href="/docs/linux/man/7-krb5-plugin/">krb5-plugin</a>(7))<br/>
  <i>minor_version</i> The plugin minor version number (0)<br/>
  <i>fini</i> Plugin finalization function<br/>
  <i>an2ln</i> Plugin aname_to_lname function</dd></dl>

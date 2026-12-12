@@ -4,6 +4,7 @@ name: "stdshared_mutexshared_mutex"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_mutexshared_mutex/"
+description: "std::shared_mutex::~shared_mutex - std::shared_mutex::~shared_mutex"
 ---
 
 std::shared_mutex::~shared_mutex - std::shared_mutex::~shared_mutex

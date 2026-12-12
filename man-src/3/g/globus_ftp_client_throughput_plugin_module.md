@@ -40,8 +40,7 @@ description: "Throughput Performance Plugin –"
  <i>dest_url</i> dest of the transfer (GLOBUS_NULL if &#8216;get&#8217;)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>n/a</dd></dl>
 </dl>
@@ -55,8 +54,7 @@ description: "Throughput Performance Plugin –"
  <i>success</i> indicates whether this transfer completed successfully or was interrupted (by error or abort)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>n/a</dd></dl>
 </dl>
@@ -89,8 +87,7 @@ description: "Throughput Performance Plugin –"
 <dd><i>user_specific</i> this is user specific data either created by this copy method, or the value passed to init</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>a pointer to a user specific piece of data</dd>
 <dt>&bull;</dt>
@@ -104,8 +101,7 @@ description: "Throughput Performance Plugin –"
 <dd><i>user_specific</i> this is user specific data created by the copy method</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>n/a</dd></dl>
 </dl>
@@ -118,8 +114,7 @@ description: "Throughput Performance Plugin –"
 <dd><i>plugin</i> plugin previously initialized with init (above)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_SUCCESS</dd>
 <dt>&bull;</dt>
@@ -133,8 +128,7 @@ description: "Throughput Performance Plugin –"
  <i>user_specific</i> pointer to storage for user_specific pointer</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_SUCCESS</dd>
 <dt>&bull;</dt>
@@ -155,8 +149,7 @@ description: "Throughput Performance Plugin –"
  <i>user_specific</i> a pointer to some user specific data that will be provided to all callbacks</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_SUCCESS</dd>
 <dt>&bull;</dt>
@@ -174,8 +167,7 @@ description: "Throughput Performance Plugin –"
  <i>destroy_cb</i> func to be called when a copy is to be destroyed</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>Error on NULL arguments</dd>
 <dt>&bull;</dt>

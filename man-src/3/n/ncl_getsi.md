@@ -4,6 +4,7 @@ name: "ncl_getsi"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_getsi/"
+description: "GETSI - returns the exponents which define the plotting range in the plotter address unit coordinate system."
 ---
 
 GETSI - returns the exponents which define the plotting range in the plotter address unit coordinate system.

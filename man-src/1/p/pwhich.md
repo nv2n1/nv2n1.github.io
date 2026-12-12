@@ -5,6 +5,7 @@ name: "pwhich"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pwhich/"
+description: "pwhich - Perl-only `which'"
 ---
 
 pwhich - Perl-only `which' 

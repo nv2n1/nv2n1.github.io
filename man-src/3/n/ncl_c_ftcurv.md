@@ -4,6 +4,7 @@ name: "ncl_c_ftcurv"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftcurv/"
+description: "c_ftcurv - 1D interpolation for non-periodic functions"
 ---
 
 c_ftcurv - 1D interpolation for non-periodic functions

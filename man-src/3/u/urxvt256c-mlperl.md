@@ -127,30 +127,20 @@ description: "urxvtperl – rxvt-unicode's embedded perl interpreter"
 <dt>on_focus_out $term</dt>
 <dd>Called whenever the window loses keyboard focus, before rxvt-unicode does focus out processing.</dd>
 <dt>on_configure_notify $term, $event</dt>
-<dd>
-</dd><dt>on_property_notify $term, $event</dt>
-<dd>
-</dd><dt>on_key_press $term, $event, $keysym, $octets</dt>
-<dd>
-</dd><dt>on_key_release $term, $event, $keysym</dt>
-<dd>
-</dd><dt>on_button_press $term, $event</dt>
-<dd>
-</dd><dt>on_button_release $term, $event</dt>
-<dd>
-</dd><dt>on_motion_notify $term, $event</dt>
-<dd>
-</dd><dt>on_map_notify $term, $event</dt>
-<dd>
-</dd><dt>on_unmap_notify $term, $event</dt>
+<dt>on_property_notify $term, $event</dt>
+<dt>on_key_press $term, $event, $keysym, $octets</dt>
+<dt>on_key_release $term, $event, $keysym</dt>
+<dt>on_button_press $term, $event</dt>
+<dt>on_button_release $term, $event</dt>
+<dt>on_motion_notify $term, $event</dt>
+<dt>on_map_notify $term, $event</dt>
+<dt>on_unmap_notify $term, $event</dt>
 <dd>Called whenever the corresponding X event is received for the terminal. If the hook returns true, then the event will be ignored by rxvt-unicode. </dd>
 <p> The event is a hash with most values as named by Xlib (see the XEvent manpage), with the additional members <tt>&quot;row&quot;</tt> and <tt>&quot;col&quot;</tt>, which are the (real, not screen-based) row and column under the mouse cursor. </p>
 <p> <tt>&quot;on_key_press&quot;</tt> additionally receives the string rxvt-unicode would output, if any, in locale-specific encoding.</p>
 <dt>on_client_message $term, $event</dt>
-<dd>
-</dd><dt>on_wm_protocols $term, $event</dt>
-<dd>
-</dd><dt>on_wm_delete_window $term, $event</dt>
+<dt>on_wm_protocols $term, $event</dt>
+<dt>on_wm_delete_window $term, $event</dt>
 <dd>Called when various types of ClientMessage events are received (all with format=32, WM_PROTOCOLS or WM_PROTOCOLS:WM_DELETE_WINDOW).</dd>
 <dt>on_bell $term</dt>
 <dd>Called on receipt of a bell character.</dd></dl>
@@ -182,12 +172,9 @@ description: "urxvtperl – rxvt-unicode's embedded perl interpreter"
 <dt>$time = urxvt::NOW</dt>
 <dd>Returns the &#8220;current time&#8221; (as per the event loop).</dd>
 <dt>urxvt::CurrentTime</dt>
-<dd>
-</dd><dt>urxvt::ShiftMask, LockMask, ControlMask, Mod1Mask, Mod2Mask, Mod3Mask, Mod4Mask, Mod5Mask, Button1Mask, Button2Mask, Button3Mask, Button4Mask, Button5Mask, AnyModifier</dt>
-<dd>
-</dd><dt>urxvt::NoEventMask, KeyPressMask, KeyReleaseMask, ButtonPressMask, ButtonReleaseMask, EnterWindowMask, LeaveWindowMask, PointerMotionMask, PointerMotionHintMask, Button1MotionMask, Button2MotionMask, Button3MotionMask, Button4MotionMask, Button5MotionMask, ButtonMotionMask, KeymapStateMask, ExposureMask, VisibilityChangeMask, StructureNotifyMask, ResizeRedirectMask, SubstructureNotifyMask, SubstructureRedirectMask, FocusChangeMask, PropertyChangeMask, ColormapChangeMask, OwnerGrabButtonMask</dt>
-<dd>
-</dd><dt>urxvt::KeyPress, KeyRelease, ButtonPress, ButtonRelease, MotionNotify, EnterNotify, LeaveNotify, FocusIn, FocusOut, KeymapNotify, Expose, GraphicsExpose, NoExpose, VisibilityNotify, CreateNotify, DestroyNotify, UnmapNotify, MapNotify, MapRequest, ReparentNotify, ConfigureNotify, ConfigureRequest, GravityNotify, ResizeRequest, CirculateNotify, CirculateRequest, PropertyNotify, SelectionClear, SelectionRequest, SelectionNotify, ColormapNotify, ClientMessage, MappingNotify</dt>
+<dt>urxvt::ShiftMask, LockMask, ControlMask, Mod1Mask, Mod2Mask, Mod3Mask, Mod4Mask, Mod5Mask, Button1Mask, Button2Mask, Button3Mask, Button4Mask, Button5Mask, AnyModifier</dt>
+<dt>urxvt::NoEventMask, KeyPressMask, KeyReleaseMask, ButtonPressMask, ButtonReleaseMask, EnterWindowMask, LeaveWindowMask, PointerMotionMask, PointerMotionHintMask, Button1MotionMask, Button2MotionMask, Button3MotionMask, Button4MotionMask, Button5MotionMask, ButtonMotionMask, KeymapStateMask, ExposureMask, VisibilityChangeMask, StructureNotifyMask, ResizeRedirectMask, SubstructureNotifyMask, SubstructureRedirectMask, FocusChangeMask, PropertyChangeMask, ColormapChangeMask, OwnerGrabButtonMask</dt>
+<dt>urxvt::KeyPress, KeyRelease, ButtonPress, ButtonRelease, MotionNotify, EnterNotify, LeaveNotify, FocusIn, FocusOut, KeymapNotify, Expose, GraphicsExpose, NoExpose, VisibilityNotify, CreateNotify, DestroyNotify, UnmapNotify, MapNotify, MapRequest, ReparentNotify, ConfigureNotify, ConfigureRequest, GravityNotify, ResizeRequest, CirculateNotify, CirculateRequest, PropertyNotify, SelectionClear, SelectionRequest, SelectionNotify, ColormapNotify, ClientMessage, MappingNotify</dt>
 <dd>Various constants for use in X calls and event processing.</dd></dl>
 <h3>RENDITION</h3>
 <p>Rendition bitsets contain information about colour, font, font styles and similar information for each screen cell. </p>
@@ -200,14 +187,11 @@ description: "urxvtperl – rxvt-unicode's embedded perl interpreter"
 <dt>$rendbit = urxvt::RS_Bold, urxvt::RS_Italic, urxvt::RS_Blink, urxvt::RS_RVid, urxvt::RS_Uline</dt>
 <dd>Return the bit that enabled bold, italic, blink, reverse-video and underline, respectively. To enable such a style, just logically OR it into the bitset.</dd>
 <dt>$foreground = urxvt::GET_BASEFG $rend</dt>
-<dd>
-</dd><dt>$background = urxvt::GET_BASEBG $rend</dt>
+<dt>$background = urxvt::GET_BASEBG $rend</dt>
 <dd>Return the foreground/background colour index, respectively.</dd>
 <dt>$rend = urxvt::SET_FGCOLOR $rend, $new_colour</dt>
-<dd>
-</dd><dt>$rend = urxvt::SET_BGCOLOR $rend, $new_colour</dt>
-<dd>
-</dd><dt>$rend = urxvt::SET_COLOR $rend, $new_fg, $new_bg</dt>
+<dt>$rend = urxvt::SET_BGCOLOR $rend, $new_colour</dt>
+<dt>$rend = urxvt::SET_COLOR $rend, $new_fg, $new_bg</dt>
 <dd>Replace the foreground/background colour in the rendition mask with the specified one.</dd>
 <dt>$value = urxvt::GET_CUSTOM $rend</dt>
 <dd>Return the &#8220;custom&#8221; value: Every rendition has 5 bits for use by extensions. They can be set and changed as you like and are initially zero.</dd>
@@ -229,10 +213,8 @@ description: "urxvtperl – rxvt-unicode's embedded perl interpreter"
 <dt>$guard = $self-&gt;on ($hook_name =&gt; $cb[, $hook_name =&gt; $cb..])</dt>
 <dd>Similar to the <tt>&quot;enable&quot;</tt> enable, but installs additional callbacks for the given hook(s) (that is, it doesn&#8217;t replace existing callbacks), and returns a guard object. When the guard object is destroyed the callbacks are disabled again.</dd>
 <dt>$self-&gt;bind_action ($hotkey, $action)</dt>
-<dd>
-</dd><dt>$self-&gt;x_resource ($pattern)</dt>
-<dd>
-</dd><dt>$self-&gt;x_resource_boolean ($pattern)</dt>
+<dt>$self-&gt;x_resource ($pattern)</dt>
+<dt>$self-&gt;x_resource_boolean ($pattern)</dt>
 <dd>These methods support an additional <tt>&quot;%&quot;</tt> prefix for <tt>$action</tt> or <tt>$pattern</tt> when called on an extension object, compared to the <tt>&quot;urxvt::term&quot;</tt> methods of the same name &#8211; see the description of these methods in the <tt>&quot;urxvt::term&quot;</tt> class for details.</dd></dl>
 <h3>The urxvt::anyevent Class</h3>
 <p>The sole purpose of this class is to deliver an interface to the <tt>&quot;AnyEvent&quot;</tt> module &#8211; any module using it will work inside urxvt without further programming. The only exception is that you cannot wait on condition variables, but non-blocking condvar use is ok. </p>
@@ -298,10 +280,8 @@ description: "urxvtperl – rxvt-unicode's embedded perl interpreter"
 <dt>($row, $col) = $term-&gt;screen_cur ([$row, $col])</dt>
 <dd>Return the current coordinates of the text cursor position and optionally set it (which is usually bad as applications don&#8217;t expect that).</dd>
 <dt>($row, $col) = $term-&gt;selection_mark ([$row, $col])</dt>
-<dd>
-</dd><dt>($row, $col) = $term-&gt;selection_beg ([$row, $col])</dt>
-<dd>
-</dd><dt>($row, $col) = $term-&gt;selection_end ([$row, $col])</dt>
+<dt>($row, $col) = $term-&gt;selection_beg ([$row, $col])</dt>
+<dt>($row, $col) = $term-&gt;selection_end ([$row, $col])</dt>
 <dd>Return the current values of the selection mark, begin or end positions. </dd>
 <p> When arguments are given, then the selection coordinates are set to <tt>$row</tt> and <tt>$col</tt>, and the selection screen is set to the current screen.</p>
 <dt>$screen = $term-&gt;selection_screen ([$screen])</dt>
@@ -323,8 +303,7 @@ description: "urxvtperl – rxvt-unicode's embedded perl interpreter"
 <p> This method returns an urxvt::overlay object. The overlay will be visible as long as the perl object is referenced. </p>
 <p> The methods currently supported on <tt>&quot;urxvt::overlay&quot;</tt> objects are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>$overlay-&gt;set ($x, $y, $text[, $rend])</dt>
 <dd>Similar to <tt>&quot;$term-&gt;ROW_t&quot;</tt> and <tt>&quot;$term-&gt;ROW_r&quot;</tt> in that it puts text in rxvt-unicode&#8217;s special encoding and an array of rendition values at a specific position inside the overlay. </dd>
 <p> If <tt>$rend</tt> is missing, then the rendition will not be changed.</p>
@@ -334,7 +313,7 @@ description: "urxvtperl – rxvt-unicode's embedded perl interpreter"
 <dd>If hidden, display the overlay again.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>$popup = $term-&gt;popup ($event)</dt>
 <dd>Creates a new <tt>&quot;urxvt::popup&quot;</tt> object that implements a popup menu. The <tt>$event</tt> <i>must</i> be the event causing the menu to pop up (a button event, currently).</dd>
 <dt>$cellwidth = $term-&gt;strwidth ($string)</dt>
@@ -377,36 +356,22 @@ description: "urxvtperl – rxvt-unicode's embedded perl interpreter"
 <dt>$term-&gt;set_urgency ($set)</dt>
 <dd>Enable/disable the urgency hint on the toplevel window.</dd>
 <dt>$term-&gt;focus_in</dt>
-<dd>
-</dd><dt>$term-&gt;focus_out</dt>
-<dd>
-</dd><dt>$term-&gt;key_press ($state, $keycode[, $time])</dt>
-<dd>
-</dd><dt>$term-&gt;key_release ($state, $keycode[, $time])</dt>
+<dt>$term-&gt;focus_out</dt>
+<dt>$term-&gt;key_press ($state, $keycode[, $time])</dt>
+<dt>$term-&gt;key_release ($state, $keycode[, $time])</dt>
 <dd>Deliver various fake events to to terminal.</dd>
 <dt>$window_width = $term-&gt;width</dt>
-<dd>
-</dd><dt>$window_height = $term-&gt;height</dt>
-<dd>
-</dd><dt>$font_width = $term-&gt;fwidth</dt>
-<dd>
-</dd><dt>$font_height = $term-&gt;fheight</dt>
-<dd>
-</dd><dt>$font_ascent = $term-&gt;fbase</dt>
-<dd>
-</dd><dt>$terminal_rows = $term-&gt;nrow</dt>
-<dd>
-</dd><dt>$terminal_columns = $term-&gt;ncol</dt>
-<dd>
-</dd><dt>$has_focus = $term-&gt;focus</dt>
-<dd>
-</dd><dt>$is_mapped = $term-&gt;mapped</dt>
-<dd>
-</dd><dt>$max_scrollback = $term-&gt;saveLines</dt>
-<dd>
-</dd><dt>$nrow_plus_saveLines = $term-&gt;total_rows</dt>
-<dd>
-</dd><dt>$topmost_scrollback_row = $term-&gt;top_row</dt>
+<dt>$window_height = $term-&gt;height</dt>
+<dt>$font_width = $term-&gt;fwidth</dt>
+<dt>$font_height = $term-&gt;fheight</dt>
+<dt>$font_ascent = $term-&gt;fbase</dt>
+<dt>$terminal_rows = $term-&gt;nrow</dt>
+<dt>$terminal_columns = $term-&gt;ncol</dt>
+<dt>$has_focus = $term-&gt;focus</dt>
+<dt>$is_mapped = $term-&gt;mapped</dt>
+<dt>$max_scrollback = $term-&gt;saveLines</dt>
+<dt>$nrow_plus_saveLines = $term-&gt;total_rows</dt>
+<dt>$topmost_scrollback_row = $term-&gt;top_row</dt>
 <dd>Return various integers describing terminal characteristics.</dd>
 <dt>$x_display = $term-&gt;display_id</dt>
 <dd>Return the DISPLAY used by rxvt-unicode.</dd>
@@ -419,10 +384,8 @@ description: "urxvtperl – rxvt-unicode's embedded perl interpreter"
 <dt>@argv = $term-&gt;argv</dt>
 <dd>Return the argument vector as this terminal, similar to <tt>@ARGV</tt>, but includes the program name as first element.</dd>
 <dt>$modifiermask = $term-&gt;ModLevel3Mask</dt>
-<dd>
-</dd><dt>$modifiermask = $term-&gt;ModMetaMask</dt>
-<dd>
-</dd><dt>$modifiermask = $term-&gt;ModNumLockMask</dt>
+<dt>$modifiermask = $term-&gt;ModMetaMask</dt>
+<dt>$modifiermask = $term-&gt;ModNumLockMask</dt>
 <dd>Return the modifier masks corresponding to the &#8220;ISO Level 3 Shift&#8221; (often AltGr), the meta key (often Alt) and the num lock key, if applicable.</dd>
 <dt>$screen = $term-&gt;current_screen</dt>
 <dd>Returns the currently displayed screen (0 primary, 1 secondary).</dd>
@@ -450,8 +413,7 @@ description: "urxvtperl – rxvt-unicode's embedded perl interpreter"
 <dt>$line = $term-&gt;line ($row_number)</dt>
 <dd>Create and return a new <tt>&quot;urxvt::line&quot;</tt> object that stores information about the logical line that row <tt>$row_number</tt> is part of. It supports the following methods:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>$text = $line-&gt;t ([$new_text])</dt>
 <dd>Returns or replaces the full text of the line, similar to <tt>&quot;ROW_t&quot;</tt></dd>
 <dt>$rend = $line-&gt;r ([$new_rend])</dt>
@@ -459,8 +421,7 @@ description: "urxvtperl – rxvt-unicode's embedded perl interpreter"
 <dt>$length = $line-&gt;l</dt>
 <dd>Returns the length of the line in cells, similar to <tt>&quot;ROW_l&quot;</tt>.</dd>
 <dt>$rownum = $line-&gt;beg</dt>
-<dd>
-</dd><dt>$rownum = $line-&gt;end</dt>
+<dt>$rownum = $line-&gt;end</dt>
 <dd>Return the row number of the first/last row of the line, respectively.</dd>
 <dt>$offset = $line-&gt;offset_of ($row, $col)</dt>
 <dd>Returns the character offset of the given row|col pair within the logical line. Works for rows outside the line, too, and returns corresponding offsets outside the string.</dd>
@@ -468,14 +429,13 @@ description: "urxvtperl – rxvt-unicode's embedded perl interpreter"
 <dd>Translates a string offset into terminal coordinates again.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>$text = $term-&gt;special_encode $string</dt>
 <dd>Converts a perl string into the special encoding used by rxvt-unicode, where one character corresponds to one screen cell. See <tt>&quot;$term-&gt;ROW_t&quot;</tt> for details.</dd>
 <dt>$string = $term-&gt;special_decode $text</dt>
 <dd>Converts rxvt-unicodes text representation into a perl string. See <tt>&quot;$term-&gt;ROW_t&quot;</tt> for details.</dd>
 <dt>$success = $term-&gt;grab_button ($button, $modifiermask[, $window = $term-&gt;vt])</dt>
-<dd>
-</dd><dt>$term-&gt;ungrab_button ($button, $modifiermask[, $window = $term-&gt;vt])</dt>
+<dt>$term-&gt;ungrab_button ($button, $modifiermask[, $window = $term-&gt;vt])</dt>
 <dd>Register/unregister a synchronous button grab. See the XGrabButton manpage.</dd>
 <dt>$success = $term-&gt;grab ($eventtime[, $sync])</dt>
 <dd>Calls XGrabPointer and XGrabKeyboard in asynchronous (default) or synchronous (<tt>$sync</tt> is true). Also remembers the grab timestamp.</dd>
@@ -488,34 +448,20 @@ description: "urxvtperl – rxvt-unicode's embedded perl interpreter"
 <dt>$term-&gt;ungrab</dt>
 <dd>Calls XUngrabPointer and XUngrabKeyboard for the most recent grab. Is called automatically on evaluation errors, as it is better to lose the grab in the error case as the session.</dd>
 <dt>$atom = $term-&gt;XInternAtom ($atom_name[, $only_if_exists])</dt>
-<dd>
-</dd><dt>$atom_name = $term-&gt;XGetAtomName ($atom)</dt>
-<dd>
-</dd><dt>@atoms = $term-&gt;XListProperties ($window)</dt>
-<dd>
-</dd><dt>($type,$format,$octets) = $term-&gt;XGetWindowProperty ($window, $property)</dt>
-<dd>
-</dd><dt>$term-&gt;XChangeProperty ($window, $property, $type, $format, $octets)</dt>
-<dd>
-</dd><dt>$term-&gt;XDeleteProperty ($window, $property)</dt>
-<dd>
-</dd><dt>$window = $term-&gt;DefaultRootWindow</dt>
-<dd>
-</dd><dt>$term-&gt;XReparentWindow ($window, $parent, [$x, $y])</dt>
-<dd>
-</dd><dt>$term-&gt;XMapWindow ($window)</dt>
-<dd>
-</dd><dt>$term-&gt;XUnmapWindow ($window)</dt>
-<dd>
-</dd><dt>$term-&gt;XMoveResizeWindow ($window, $x, $y, $width, $height)</dt>
-<dd>
-</dd><dt>($x, $y, $child_window) = $term-&gt;XTranslateCoordinates ($src, $dst, $x, $y)</dt>
-<dd>
-</dd><dt>$term-&gt;XChangeInput ($window, $add_events[, $del_events])</dt>
-<dd>
-</dd><dt>$keysym = $term-&gt;XStringToKeysym ($string)</dt>
-<dd>
-</dd><dt>$string = $term-&gt;XKeysymToString ($keysym)</dt>
+<dt>$atom_name = $term-&gt;XGetAtomName ($atom)</dt>
+<dt>@atoms = $term-&gt;XListProperties ($window)</dt>
+<dt>($type,$format,$octets) = $term-&gt;XGetWindowProperty ($window, $property)</dt>
+<dt>$term-&gt;XChangeProperty ($window, $property, $type, $format, $octets)</dt>
+<dt>$term-&gt;XDeleteProperty ($window, $property)</dt>
+<dt>$window = $term-&gt;DefaultRootWindow</dt>
+<dt>$term-&gt;XReparentWindow ($window, $parent, [$x, $y])</dt>
+<dt>$term-&gt;XMapWindow ($window)</dt>
+<dt>$term-&gt;XUnmapWindow ($window)</dt>
+<dt>$term-&gt;XMoveResizeWindow ($window, $x, $y, $width, $height)</dt>
+<dt>($x, $y, $child_window) = $term-&gt;XTranslateCoordinates ($src, $dst, $x, $y)</dt>
+<dt>$term-&gt;XChangeInput ($window, $add_events[, $del_events])</dt>
+<dt>$keysym = $term-&gt;XStringToKeysym ($string)</dt>
+<dt>$string = $term-&gt;XKeysymToString ($keysym)</dt>
 <dd>Various X or X-related functions. The <tt>$term</tt> object only serves as the source of the display, otherwise those functions map more-or-less directly onto the X functions of the same name.</dd></dl>
 <h3>The urxvt::popup Class</h3>
 <dl>
@@ -619,13 +565,10 @@ description: "urxvtperl – rxvt-unicode's embedded perl interpreter"
 <p>This variable controls the verbosity level of the perl extension. Higher numbers indicate more verbose output.</p>
 <dl>
 <dt>== 0 &#8211; fatal messages</dt>
-<dd>
-</dd><dt>&gt;= 3 &#8211; script loading and management</dt>
-<dd>
-</dd><dt>&gt;=10 &#8211; all called hooks</dt>
-<dd>
-</dd><dt>&gt;=11 &#8211; hook return values</dt>
-<dd></dd></dl>
+<dt>&gt;= 3 &#8211; script loading and management</dt>
+<dt>&gt;=10 &#8211; all called hooks</dt>
+<dt>&gt;=11 &#8211; hook return values</dt>
+</dl>
 <h2>Author</h2>
 <pre> Marc Lehmann &lt;schmorp [at] schmorp.de&gt;
  <a rel="nofollow" href="http://software.schmorp.de/pkg/rxvt-unicode">http://software.schmorp.de/pkg/rxvt-unicode</a></pre>

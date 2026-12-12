@@ -5,6 +5,7 @@ name: "fedpkg-copr"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fedpkg-copr/"
+description: "fedpkg-copr - COPR dist-git client based on fedpkg"
 ---
 
 fedpkg-copr - COPR dist-git client based on fedpkg 
@@ -28,13 +29,11 @@ fedpkg-copr - COPR dist-git client based on fedpkg
  There are two differences in COPR dist-git when compared to Fedora dist-git: 
 
 <dl>
-<dt>
-</dt><dd> &bull; COPR repo URLs take form of /&lt;username&gt;/&lt;projectname&gt;/&lt;packagename&gt;.git</dd></dl>
+<dd> &bull; COPR repo URLs take form of /&lt;username&gt;/&lt;projectname&gt;/&lt;packagename&gt;.git</dd></dl>
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Other than just default branches are supported: mga6, cauldron, and custom</dd></dl>
+<dd> &bull; Other than just default branches are supported: mga6, cauldron, and custom</dd></dl>
 
 <h2>AUTHORS</h2>
 

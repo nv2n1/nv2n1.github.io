@@ -5,6 +5,7 @@ name: "perlqnx"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlqnx/"
+description: "perlqnx - Perl version 5 on QNX"
 ---
 
 perlqnx - Perl version 5 on QNX 
@@ -134,4 +135,4 @@ perlqnx - Perl version 5 on QNX
 
 
 <dt><a HREF="#lbAI">AUTHOR</a>
-</dt><dd></dd></dl>
+</dt></dl>

@@ -4,6 +4,7 @@ name: "vsl-query"
 section: "7"
 letter: "v"
 url: "/docs/linux/man/7-vsl-query/"
+description: "Varnish VSL Query Expressions -"
 ---
 
 Varnish VSL Query Expressions -

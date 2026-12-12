@@ -4,6 +4,7 @@ name: "vm_insert_pfn_prot"
 section: "9"
 letter: "v"
 url: "/docs/linux/man/9-vm_insert_pfn_prot/"
+description: "vm_insert_pfn_prot - insert single pfn into user vma with specified pgprot"
 ---
 
 vm_insert_pfn_prot - insert single pfn into user vma with specified pgprot
@@ -15,7 +16,7 @@ vm_insert_pfn_prot - insert single pfn into user vma with specified pgprot
 <h2>Arguments</h2>
 
 <i>vma</i>
-<dl><dd></dd><dd>user vma to map to</dd></dl>
+<dl><dd>user vma to map to</dd></dl>
  
 
  <i>addr</i>

@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-installsieve/"
 description: "installsieve – user utility for managing sieve scripts"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p> installsieve &#8211; user utility for managing sieve scripts </p>
 <h2>SYNOPSIS</h2>

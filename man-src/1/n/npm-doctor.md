@@ -11,8 +11,7 @@ description: "npm-doctor – Check your environments"
 <p> <code>npm-doctor</code> &#8211; Check your environments </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm doctor
 </pre>

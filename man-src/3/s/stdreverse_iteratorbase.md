@@ -4,6 +4,7 @@ name: "stdreverse_iteratorbase"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdreverse_iteratorbase/"
+description: "std::reverse_iterator<Iter>::base - std::reverse_iterator<Iter>::base"
 ---
 
 std::reverse_iterator&lt;Iter&gt;::base - std::reverse_iterator&lt;Iter&gt;::base
@@ -56,12 +57,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;*it == 3, *r_it.base() == 3 
-&nbsp;<wbr>&nbsp;*r_it == 2, *(r_it.base()-1) == 2 
-&nbsp;<wbr>&nbsp;0 1 2 3 4 5
+&nbsp;&nbsp;*it == 3, *r_it.base() == 3 
+&nbsp;&nbsp;*r_it == 2, *(r_it.base()-1) == 2 
+&nbsp;&nbsp;0 1 2 3 4 5
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;accesses the pointed-to element 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;accesses the pointed-to element 
 operator* <i>(public member function)</i> 
 operator-&gt; 

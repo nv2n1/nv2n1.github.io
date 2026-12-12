@@ -4,6 +4,7 @@ name: "snd_dma_alloc_pages"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_dma_alloc_pages/"
+description: "snd_dma_alloc_pages - allocate the buffer area according to the given type"
 ---
 
 snd_dma_alloc_pages - allocate the buffer area according to the given type
@@ -15,7 +16,7 @@ snd_dma_alloc_pages - allocate the buffer area according to the given type
 <h2>Arguments</h2>
 
 <i>type</i>
-<dl><dd></dd><dd>the DMA buffer type</dd></dl>
+<dl><dd>the DMA buffer type</dd></dl>
  
 
  <i>device</i>

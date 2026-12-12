@@ -28,32 +28,24 @@ description: "hugin_hdrmerge – Merge overlapping images"
 <dl>
 <dl>
 <dt>a &#8211; all debug files (can only be used alone)</dt>
-<dd>
-</dd><dt>w &#8211; calculated weights from each iteration</dt>
-<dd>
-</dd><dt>r &#8211; result image from each iteration</dt>
-<dd>
-</dd><dt>s &#8211; source images before processing</dt>
-<dd></dd></dl>
+<dt>w &#8211; calculated weights from each iteration</dt>
+<dt>r &#8211; result image from each iteration</dt>
+<dt>s &#8211; source images before processing</dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If verbose &gt;= 3, all debug files are output unless specified</dd></dl>
 <dt><code>-a</code> <i>calcs</i></dt>
 <dd> Apply one or more advanced calculations, can be one or more of:</dd>
 <dl>
 <dl>
 <dt>b &#8211; biasing weights logarithmically</dt>
-<dd>
-</dd><dt>c &#8211; choose pixels with highest weight instead of averaging (overrides options <code>-a</code> <i>b</i> and <code>-a</code> <i>d</i>)</dt>
-<dd>
-</dd><dt>d &#8211; choose a pixel with the highest weight instead of averaging when all pixel weights are within 10% of each other</dt>
-<dd>
-</dd><dt>h &#8211; favour a high signal to noise ratio</dt>
-<dd>
-</dd><dt>i &#8211; ignore alpha channel</dt>
-<dd></dd></dl>
+<dt>c &#8211; choose pixels with highest weight instead of averaging (overrides options <code>-a</code> <i>b</i> and <code>-a</code> <i>d</i>)</dt>
+<dt>d &#8211; choose a pixel with the highest weight instead of averaging when all pixel weights are within 10% of each other</dt>
+<dt>h &#8211; favour a high signal to noise ratio</dt>
+<dt>i &#8211; ignore alpha channel</dt>
+</dl>
 </dl>
 <dl>
 </dl>

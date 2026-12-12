@@ -30,8 +30,7 @@ description: "dptest – test cases for QDBM Depot"
 <dd> Perform updating operations selected at random.</dd></dl>
 <p> Options feature the following. </p>
 <dl>
-<dt>
-</dt><dd> <code>-s</code> : make the file sparse.<br/>
+<dd> <code>-s</code> : make the file sparse.<br/>
  <code>-wb</code> : use the function `dpgetwb&#8217; instead of the function `dpget&#8217;.<br/>
  <code>-c</code> : perform comparison test with map of Cabin.</dd></dl>
 <p> This command returns 0 on success, another on failure. The environment variable `QDBMDBGFD&#8217; specifies the file descriptor to output the history of updating the variable `dpecode&#8217;. </p>

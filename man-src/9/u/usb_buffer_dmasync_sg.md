@@ -4,6 +4,7 @@ name: "usb_buffer_dmasync_sg"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_buffer_dmasync_sg/"
+description: "usb_buffer_dmasync_sg - synchronize DMA and CPU view of scatterlist buffer(s)"
 ---
 
 usb_buffer_dmasync_sg - synchronize DMA and CPU view of scatterlist buffer(s)
@@ -15,7 +16,7 @@ usb_buffer_dmasync_sg - synchronize DMA and CPU view of scatterlist buffer(s)
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device to which the scatterlist will be mapped</dd></dl>
+<dl><dd>device to which the scatterlist will be mapped</dd></dl>
  
 
  <i>is_in</i>

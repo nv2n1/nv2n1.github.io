@@ -12,8 +12,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <h3>Common Columns</h3>
 <p>Most tables contain two special columns, named <code>other_config</code> and <code>external_ids</code>46 These columns have the same form and purpose each place that they appear, so we describe them here to save space later46</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>other_config</code>: map of string-string pairs</dt>
 <dd>Key-value pairs for configuring rarely used features46 Supported keys, along with the forms taken by their values, are documented individually for each table46</dd>
 <dd>A few tables do not have <code>other_config</code> columns because no key-value pairs have yet been defined for them46</dd>
@@ -63,8 +62,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dl>
 <dt> <i>Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>bridges</code></dt>
 <dd>set of <code>Bridge</code>s </dd>
 <dt> <code>ssl</code></dt>
@@ -92,16 +90,14 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Status:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>next_cfg</code></dt>
 <dd>integer </dd>
 <dt> <code>cur_cfg</code></dt>
 <dd>integer </dd>
 <dt> <i>Statistics:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config : enable-statistics</code></dt>
 <dd>optional string, either <code>true</code> or <code>false</code> </dd>
 <dt> <code>statistics : cpu</code></dt>
@@ -119,8 +115,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Version Reporting:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>ovs_version</code></dt>
 <dd>optional string </dd>
 <dt> <code>db_version</code></dt>
@@ -132,8 +127,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Capabilities:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>datapath_types</code></dt>
 <dd>set of strings </dd>
 <dt> <code>iface_types</code></dt>
@@ -141,15 +135,13 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Database Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>manager_options</code></dt>
 <dd>set of <code>Manager</code>s</dd></dl>
 </dl>
 <dt> <i>Common Columns:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config</code></dt>
 <dd>map of string-string pairs </dd>
 <dt> <code>external_ids</code></dt>
@@ -176,8 +168,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>This option allows for improvement46 When <code>ovs-vswitchd</code> starts with this value set as <code>true</code>, it will neither flush or expire previously set datapath flows nor will it send and receive any packets to or from the datapath46 When this value is later set to <code>false</code>, <code>ovs-vswitchd</code> will start receiving packets from the datapath and re-setup the flows46</dd>
 <dd>Thus, with this option, the procedure for a hot-upgrade of <code>ovs-vswitchd</code> becomes roughly the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Stop <code>ovs-vswitchd</code>46</dd>
 <dt>2.</dt>
@@ -226,8 +217,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>statistics : memory</code>: optional string</dt>
 <dd>A comma-separated list of integers, each of which represents a quantity of memory in kilobytes that describes the operating system on which Open vSwitch is running46 In respective order, these values are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Total amount of RAM allocated to the OS46</dd>
 <dt>2.</dt>
@@ -243,8 +233,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>statistics : process_NAME</code>: optional string</dt>
 <dd>One such key-value pair, with <code>NAME</code> replaced by a process name, will exist for each running Open vSwitch daemon process, with <i>name</i> replaced by the daemon&#8217;s name (e46g46 <code>process_ovs-vswitchd</code>)46 The value is a comma-separated list of integers46 The integers represent the following, with memory measured in kilobytes and durations in milliseconds:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>The process&#8217;s virtual memory size46</dd>
 <dt>2.</dt>
@@ -258,14 +247,13 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt>6.</dt>
 <dd>The duration for which the process has been running46</dd></dl>
 </dl>
-<dd>The interpretation of some of these values depends on whether the process was started with the <code>&#8211;monitor</code>46 If it was not, then the crash count will always be 0 and the two durations will always be the same46 If <code>&#8211;monitor</code> was given, then the crash count may be positive; if it is, the latter duration is the amount of time since the most recent crash and restart46</dd>
+<dd>The interpretation of some of these values depends on whether the process was started with the <code>--monitor</code>46 If it was not, then the crash count will always be 0 and the two durations will always be the same46 If <code>--monitor</code> was given, then the crash count may be positive; if it is, the latter duration is the amount of time since the most recent crash and restart46</dd>
 <dd>There will be one key-value pair for each file in Open vSwitch&#8217;s &#8220;run directory&#8221; (usually <code>/var/run/openvswitch</code>) whose name ends in <code>46pid</code>, whose contents are a process ID, and which is locked by a running process46 The <i>name</i> is taken from the pidfile&#8217;s name46</dd>
 <dd>Currently Open vSwitch is only able to obtain all of the above detail on Linux systems46 On other systems, the same key-value pairs will be present but the values will always be the empty string46</dd>
 <dt><code>statistics : file_systems</code>: optional string</dt>
 <dd>A space-separated list of information on local, writable file systems46 Each item in the list describes one file system and consists in turn of a comma-separated list of the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Mount point, e46g46 <code>/</code> or <code>/var/log</code>46 Any spaces or commas in the mount point are replaced by underscores46</dd>
 <dt>2.</dt>
@@ -301,9 +289,8 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> <i>Common Columns:</i> The overall purpose of these columns is described under <code>Common Columns</code> at the beginning of this document46</p>
 <dl>
 <dt><code>other_config</code>: map of string-string pairs</dt>
-<dd>
-</dd><dt><code>external_ids</code>: map of string-string pairs</dt>
-<dd></dd></dl>
+<dt><code>external_ids</code>: map of string-string pairs</dt>
+</dl>
 <h2>Bridge TABLE</h2>
 <p>Configuration for a bridge within an <code>Open_vSwitch</code>46 </p>
 <p> A <code>Bridge</code> record represents an Ethernet switch with one or more &#8220;ports,&#8221; which are the <code>Port</code> records pointed to by the <code>Bridge</code>&#8216;s <code>ports</code> column46</p>
@@ -311,8 +298,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dl>
 <dt> <i>Core Features:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>name</code></dt>
 <dd>immutable string (must be unique within table) </dd>
 <dt> <code>ports</code></dt>
@@ -332,8 +318,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>OpenFlow Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>controller</code></dt>
 <dd>set of <code>Controller</code>s </dd>
 <dt> <code>flow_tables</code></dt>
@@ -357,13 +342,10 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Spanning Tree Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dd>
-</dd><dl>
+<dl>
 <dt> <i>STP Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>stp_enable</code></dt>
 <dd>boolean </dd>
 <dt> <code>other_config : stp-system-id</code></dt>
@@ -385,8 +367,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>STP Status:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>status : stp_bridge_id</code></dt>
 <dd>optional string </dd>
 <dt> <code>status : stp_designated_root</code></dt>
@@ -398,13 +379,10 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Rapid Spanning Tree:</i></dt>
 <dl>
-<dd>
-</dd><dd>
-</dd><dl>
+<dl>
 <dt> <i>RSTP Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>rstp_enable</code></dt>
 <dd>boolean </dd>
 <dt> <code>other_config : rstp-address</code></dt>
@@ -424,8 +402,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>RSTP Status:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>rstp_status : rstp_bridge_id</code></dt>
 <dd>optional string </dd>
 <dt> <code>rstp_status : rstp_root_id</code></dt>
@@ -443,15 +420,13 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Multicast Snooping Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>mcast_snooping_enable</code></dt>
 <dd>boolean</dd></dl>
 </dl>
 <dt> <i>Other Features:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>datapath_type</code></dt>
 <dd>string </dd>
 <dt> <code>external_ids : bridge-id</code></dt>
@@ -469,8 +444,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Common Columns:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config</code></dt>
 <dd>map of string-string pairs </dd>
 <dt> <code>external_ids</code></dt>
@@ -507,8 +481,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>fail_mode</code>: optional string, either <code>secure</code> or <code>standalone</code></dt>
 <dd>When a controller is configured, it is, ordinarily, responsible for setting up all flows on the switch46 Thus, if the connection to the controller fails, no new network connections can be set up46 If the connection to the controller stays down long enough, no packets can pass through the switch at all46 This setting determines the switch&#8217;s response to such a situation46 It may be set to one of the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>standalone</code></dt>
 <dd>If no message is received from the controller for three times the inactivity probe interval (see <code>inactivity_probe</code>), then Open vSwitch will take over responsibility for setting up flows46 In this mode, Open vSwitch causes the bridge to act like an ordinary MAC-learning switch46 Open vSwitch will continue to retry connecting to the controller in the background and, when the connection succeeds, it will discontinue its standalone behavior46</dd>
 <dt><code>secure</code></dt>
@@ -523,8 +496,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>datapath_version</code>: string</dt>
 <dd>Reports the version number of the Open vSwitch datapath in use46 This allows management software to detect and report discrepancies between Open vSwitch userspace and datapath versions46 (The <code>ovs_version</code> column in the <code>Open_vSwitch</code> reports the Open vSwitch userspace version46) The version reported depends on the datapath in use:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>When the kernel module included in the Open vSwitch source tree is used, this column reports the Open vSwitch version from which the module was taken46</dd>
 <dt>&bull;</dt>
@@ -546,7 +518,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>protocols</code>: set of strings, one of <code>OpenFlow11</code>, <code>OpenFlow10</code>, <code>OpenFlow13</code>, <code>OpenFlow12</code>, <code>OpenFlow15</code>, or <code>OpenFlow14</code></dt>
 <dd>List of OpenFlow protocols that may be used when negotiating a connection with a controller46 OpenFlow 1460, 1461, 1462, and 1463 are enabled by default if this column is empty46</dd>
 <dd>OpenFlow 1464 is not enabled by default because its implementation is missing features46</dd>
-<dd>OpenFlow 1465 has the same risks as OpenFlow 1464, but it is even more experimental because the OpenFlow 1465 specification is still under development and thus subject to change46 Pass <code>&#8211;enable-of15</code> to <code>ovs-vswitchd</code> to allow OpenFlow 1465 to be enabled46</dd></dl>
+<dd>OpenFlow 1465 has the same risks as OpenFlow 1464, but it is even more experimental because the OpenFlow 1465 specification is still under development and thus subject to change46 Pass <code>--enable-of15</code> to <code>ovs-vswitchd</code> to allow OpenFlow 1465 to be enabled46</dd></dl>
 <p> <i>Spanning Tree Configuration:</i> The IEEE 802461D Spanning Tree Protocol (STP) is a network protocol that ensures loop-free topologies46 It allows redundant links to be included in the network to provide automatic backup paths if the active links fails46 </p>
 <p> These settings configure the slower-to-converge but still widely supported version of Spanning Tree Protocol, sometimes known as 802461D-199846 Open vSwitch also supports the newer Rapid Spanning Tree Protocol (RSTP), documented later in the section titled <code>Rapid Spanning Tree Configuration</code>46 </p>
 <p> <i>STP Configuration:</i></p>
@@ -630,8 +602,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>Controls forwarding of BPDUs and other network control frames when NORMAL action is invoked46 When this option is <code>false</code> or unset, frames with reserved Ethernet addresses (see table below) will not be forwarded46 When this option is <code>true</code>, such frames will not be treated specially46</dd>
 <dd>The above general rule has the following exceptions:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>If STP is enabled on the bridge (see the <code>stp_enable</code> column in the <code>Bridge</code> table), the bridge processes all received STP packets and never passes them to OpenFlow or forwards them46 This is true even if STP is disabled on an individual port46</dd>
 <dt>&bull;</dt>
@@ -640,8 +611,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>Set this option to <code>true</code> if the Open vSwitch bridge connects different Ethernet networks and is not configured to participate in STP46</dd>
 <dd>This option affects packets with the following destination MAC addresses:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>01:80:c2:00:00:00</code></dt>
 <dd>IEEE 802461D Spanning Tree Protocol (STP)46</dd>
 <dt><code>01:80:c2:00:00:01</code></dt>
@@ -671,9 +641,8 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> <i>Common Columns:</i> The overall purpose of these columns is described under <code>Common Columns</code> at the beginning of this document46</p>
 <dl>
 <dt><code>other_config</code>: map of string-string pairs</dt>
-<dd>
-</dd><dt><code>external_ids</code>: map of string-string pairs</dt>
-<dd></dd></dl>
+<dt><code>external_ids</code>: map of string-string pairs</dt>
+</dl>
 <h2>Port TABLE</h2>
 <p>A port within a <code>Bridge</code>46 </p>
 <p> Most commonly, a port has exactly one &#8220;interface,&#8221; pointed to by its <code>interfaces</code> column46 Such a port logically corresponds to a port on a physical Ethernet switch46 A port with more than one interface is a &#8220;bonded port&#8221; (see <code>Bonding Configuration</code>)46 </p>
@@ -686,8 +655,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>set of 1 or more <code>Interface</code>s </dd>
 <dt> <i>VLAN Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>vlan_mode</code></dt>
 <dd>optional string, one of <code>access</code>, <code>native-tagged</code>, <code>native-untagged</code>, or <code>trunk</code> </dd>
 <dt> <code>tag</code></dt>
@@ -699,16 +667,14 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Bonding Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>bond_mode</code></dt>
 <dd>optional string, one of <code>active-backup</code>, <code>balance-tcp</code>, or <code>balance-slb</code> </dd>
 <dt> <code>other_config : bond-hash-basis</code></dt>
 <dd>optional string, containing an integer </dd>
 <dt> <i>Link Failure Detection:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config : bond-detect-mode</code></dt>
 <dd>optional string, either <code>miimon</code> or <code>carrier</code> </dd>
 <dt> <code>other_config : bond-miimon-interval</code></dt>
@@ -720,8 +686,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>LACP Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>lacp</code></dt>
 <dd>optional string, one of <code>active</code>, <code>passive</code>, or <code>off</code> </dd>
 <dt> <code>other_config : lacp-system-id</code></dt>
@@ -735,8 +700,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Rebalancing Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config : bond-rebalance-interval</code></dt>
 <dd>optional string, containing an integer, in range 0 to 10,000</dd></dl>
 </dl>
@@ -745,13 +709,10 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Spanning Tree Protocol:</i></dt>
 <dl>
-<dd>
-</dd><dd>
-</dd><dl>
+<dl>
 <dt> <i>STP Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config : stp-enable</code></dt>
 <dd>optional string, either <code>true</code> or <code>false</code> </dd>
 <dt> <code>other_config : stp-port-num</code></dt>
@@ -763,8 +724,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>STP Status:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>status : stp_port_id</code></dt>
 <dd>optional string </dd>
 <dt> <code>status : stp_state</code></dt>
@@ -778,13 +738,10 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Rapid Spanning Tree Protocol:</i></dt>
 <dl>
-<dd>
-</dd><dd>
-</dd><dl>
+<dl>
 <dt> <i>RSTP Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config : rstp-enable</code></dt>
 <dd>optional string, either <code>true</code> or <code>false</code> </dd>
 <dt> <code>other_config : rstp-port-priority</code></dt>
@@ -802,8 +759,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>RSTP Status:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>rstp_status : rstp_port_id</code></dt>
 <dd>optional string </dd>
 <dt> <code>rstp_status : rstp_port_role</code></dt>
@@ -819,8 +775,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>RSTP Statistics:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>rstp_statistics : rstp_tx_count</code></dt>
 <dd>optional integer </dd>
 <dt> <code>rstp_statistics : rstp_rx_count</code></dt>
@@ -834,8 +789,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Multicast Snooping:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config : mcast-snooping-flood</code></dt>
 <dd>optional string, either <code>true</code> or <code>false</code> </dd>
 <dt> <code>other_config : mcast-snooping-flood-reports</code></dt>
@@ -843,8 +797,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Other Features:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>qos</code></dt>
 <dd>optional <code>QoS</code> </dd>
 <dt> <code>mac</code></dt>
@@ -860,13 +813,10 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>optional string </dd>
 <dt> <i>Port Statistics:</i></dt>
 <dl>
-<dd>
-</dd><dd>
-</dd><dl>
+<dl>
 <dt> <i>Statistics: STP transmit and receive counters:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>statistics : stp_tx_count</code></dt>
 <dd>optional integer </dd>
 <dt> <code>statistics : stp_rx_count</code></dt>
@@ -878,8 +828,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Common Columns:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config</code></dt>
 <dd>map of string-string pairs </dd>
 <dt> <code>external_ids</code></dt>
@@ -894,8 +843,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>The port&#8217;s interfaces46 If there is more than one, this is a bonded Port46</dd></dl>
 <p> <i>VLAN Configuration:</i> Bridge ports support the following types of VLAN configuration:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>trunk</dt>
 <dd>A trunk port carries packets on one or more specified VLANs specified in the <code>trunks</code> column (often, on every VLAN)46 A packet that ingresses on a trunk port is in the VLAN specified in its 802461Q header, or VLAN 0 if the packet has no 802461Q header46 A packet that egresses through a trunk port will have an 802461Q header if it has a nonzero VLAN ID46</dd>
 <dd>Any packet that ingresses on a trunk port tagged with a VLAN that the port does not trunk is dropped46</dd>
@@ -912,8 +860,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>vlan_mode</code>: optional string, one of <code>access</code>, <code>native-tagged</code>, <code>native-untagged</code>, or <code>trunk</code></dt>
 <dd>The VLAN mode of the port, as described above46 When this column is empty, a default mode is selected as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>If <code>tag</code> contains a value, the port is an access port46 The <code>trunks</code> column should be empty46</dd>
 <dt>&bull;</dt>
@@ -932,8 +879,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> <i>Bonding Configuration:</i> A port that has more than one interface is a &#8220;bonded port46&#8221; Bonding allows for load balancing and fail-over46 </p>
 <p> The following types of bonding will work with any kind of upstream switch46 On the upstream switch, do not configure the interfaces as a bond:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>balance-slb</code></dt>
 <dd>Balances flows among slaves based on source MAC address and output VLAN, with periodic rebalancing as traffic patterns change46</dd>
 <dt><code>active-backup</code></dt>
@@ -941,8 +887,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <p> The following modes require the upstream switch to support 802463ad with successful LACP negotiation46 If LACP negotiation fails and other-config:lacp-fallback-ab is true, then <code>active-backup</code> mode is used:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>balance-tcp</code></dt>
 <dd>Balances flows among slaves based on L2, L3, and L4 protocol information such as destination MAC address, IP address, and TCP port46</dd></dl>
 </dl>
@@ -1061,7 +1006,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>external_ids : fake-bridge-id-*</code>: optional string</dt>
 <dd>External IDs for a fake bridge (see the <code>fake_bridge</code> column) are defined by prefixing a <code>Bridge</code> <code>external_ids</code> key with <code>fake-bridge-</code>, e46g46 <code>fake-bridge-xs-network-uuids</code>46</dd>
 <dt><code>other_config : transient</code>: optional string, either <code>true</code> or <code>false</code></dt>
-<dd>If set to <code>true</code>, the port will be removed when <code>ovs-ctl start &#8211;delete-transient-ports</code> is used46</dd>
+<dd>If set to <code>true</code>, the port will be removed when <code>ovs-ctl start --delete-transient-ports</code> is used46</dd>
 <dt><code>bond_active_slave</code>: optional string</dt>
 <dd>For a bonded port, record the mac address of the current active slave46</dd></dl>
 <p> <i>Port Statistics:</i> Key-value pairs that report port statistics46 The update period is controlled by <code>other_config:stats-update-interval</code> in the <code>Open_vSwitch</code> table46 </p>
@@ -1076,17 +1021,15 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> <i>Common Columns:</i> The overall purpose of these columns is described under <code>Common Columns</code> at the beginning of this document46</p>
 <dl>
 <dt><code>other_config</code>: map of string-string pairs</dt>
-<dd>
-</dd><dt><code>external_ids</code>: map of string-string pairs</dt>
-<dd></dd></dl>
+<dt><code>external_ids</code>: map of string-string pairs</dt>
+</dl>
 <h2>Interface TABLE</h2>
 <p>An interface within a <code>Port</code>46</p>
 <h3>Summary:</h3>
 <dl>
 <dt> <i>Core Features:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>name</code></dt>
 <dd>immutable string (must be unique within table) </dd>
 <dt> <code>ifindex</code></dt>
@@ -1099,8 +1042,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>optional string </dd>
 <dt> <i>OpenFlow Port Number:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>ofport</code></dt>
 <dd>optional integer </dd>
 <dt> <code>ofport_request</code></dt>
@@ -1110,15 +1052,13 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>System-Specific Details:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>type</code></dt>
 <dd>string</dd></dl>
 </dl>
 <dt> <i>Tunnel Options:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>options : remote_ip</code></dt>
 <dd>optional string </dd>
 <dt> <code>options : local_ip</code></dt>
@@ -1137,22 +1077,19 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>optional string, either <code>true</code> or <code>false</code> </dd>
 <dt> <i>Tunnel Options: vxlan only:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>options : exts</code></dt>
 <dd>optional string</dd></dl>
 </dl>
 <dt> <i>Tunnel Options: gre, ipsec_gre, geneve, and vxlan:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>options : csum</code></dt>
 <dd>optional string, either <code>true</code> or <code>false</code></dd></dl>
 </dl>
 <dt> <i>Tunnel Options: ipsec_gre only:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>options : peer_cert</code></dt>
 <dd>optional string </dd>
 <dt> <code>options : certificate</code></dt>
@@ -1166,15 +1103,13 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Patch Options:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>options : peer</code></dt>
 <dd>optional string</dd></dl>
 </dl>
 <dt> <i>Interface Status:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>admin_state</code></dt>
 <dd>optional string, either <code>down</code> or <code>up</code> </dd>
 <dt> <code>link_state</code></dt>
@@ -1206,13 +1141,10 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Statistics:</i></dt>
 <dl>
-<dd>
-</dd><dd>
-</dd><dl>
+<dl>
 <dt> <i>Statistics: Successful transmit and receive counters:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>statistics : rx_packets</code></dt>
 <dd>optional integer </dd>
 <dt> <code>statistics : rx_bytes</code></dt>
@@ -1224,8 +1156,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Statistics: Receive errors:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>statistics : rx_dropped</code></dt>
 <dd>optional integer </dd>
 <dt> <code>statistics : rx_frame_err</code></dt>
@@ -1239,8 +1170,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Statistics: Transmit errors:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>statistics : tx_dropped</code></dt>
 <dd>optional integer </dd>
 <dt> <code>statistics : collisions</code></dt>
@@ -1252,8 +1182,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Ingress Policing:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>ingress_policing_rate</code></dt>
 <dd>integer, at least 0 </dd>
 <dt> <code>ingress_policing_burst</code></dt>
@@ -1261,13 +1190,10 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Bidirectional Forwarding Detection (BFD):</i></dt>
 <dl>
-<dd>
-</dd><dd>
-</dd><dl>
+<dl>
 <dt> <i>BFD Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>bfd : enable</code></dt>
 <dd>optional string, either <code>true</code> or <code>false</code> </dd>
 <dt> <code>bfd : min_rx</code></dt>
@@ -1295,8 +1221,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>BFD Status:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>bfd_status : state</code></dt>
 <dd>optional string, one of <code>down</code>, <code>init</code>, <code>up</code>, or <code>admin_down</code> </dd>
 <dt> <code>bfd_status : forwarding</code></dt>
@@ -1314,8 +1239,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Connectivity Fault Management:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>cfm_mpid</code></dt>
 <dd>optional integer </dd>
 <dt> <code>cfm_flap_count</code></dt>
@@ -1357,8 +1281,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Bonding Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config : lacp-port-id</code></dt>
 <dd>optional string, containing an integer, in range 1 to 65,535 </dd>
 <dt> <code>other_config : lacp-port-priority</code></dt>
@@ -1368,8 +1291,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Virtual Machine Identifiers:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>external_ids : attached-mac</code></dt>
 <dd>optional string </dd>
 <dt> <code>external_ids : iface-id</code></dt>
@@ -1387,22 +1309,19 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>VLAN Splinters:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config : enable-vlan-splinters</code></dt>
 <dd>optional string, either <code>true</code> or <code>false</code></dd></dl>
 </dl>
 <dt> <i>Auto Attach Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>lldp : enable</code></dt>
 <dd>optional string, either <code>true</code> or <code>false</code></dd></dl>
 </dl>
 <dt> <i>Common Columns:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config</code></dt>
 <dd>map of string-string pairs </dd>
 <dt> <code>external_ids</code></dt>
@@ -1421,8 +1340,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>mac</code>: optional string</dt>
 <dd>Ethernet address to set for this interface46 If unset then the default MAC address is used:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>For the local interface, the default is the lowest-numbered MAC address among the other bridge ports, either the value of the <code>mac</code> in its <code>Port</code> record, if set, or its actual MAC (for bonded ports, the MAC of its slave whose name is first in alphabetical order)46 Internal ports and bridge ports that are used as port mirroring destinations (see the <code>Mirror</code> table) are ignored46</dd>
 <dt>&bull;</dt>
@@ -1448,8 +1366,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>type</code>: string</dt>
 <dd>The interface type46 The types supported by a particular instance of Open vSwitch are listed in the <code>iface_types</code> column in the <code>Open_vSwitch</code> table46 The following types are defined:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>system</code></dt>
 <dd>An ordinary network device, e46g46 <code>eth0</code> on Linux46 Sometimes referred to as &#8220;external interfaces&#8221; since they are generally connected to hardware external to that on which the Open vSwitch is running46 The empty string is a synonym for <code>system</code>46</dd>
 <dt><code>internal</code></dt>
@@ -1482,8 +1399,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>options : remote_ip</code>: optional string</dt>
 <dd>Required46 The remote tunnel endpoint, one of:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>An IPv4 address (not a DNS name), e46g46 <code>1924616846046123</code>46 Only unicast endpoints are supported46</dd>
 <dt>&bull;</dt>
@@ -1493,8 +1409,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>options : local_ip</code>: optional string</dt>
 <dd>Optional46 The tunnel destination IP that received packets must match46 Default is to match all addresses46 If specified, may be one of:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>An IPv4 address (not a DNS name), e46g46 <code>192461684612463</code>46</dd>
 <dt>&bull;</dt>
@@ -1505,8 +1420,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>options : in_key</code>: optional string</dt>
 <dd>Optional46 The key that received packets must contain, one of:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>0</code>46 The tunnel receives packets with no key or with a key of 046 This is equivalent to specifying no <code>options:in_key</code> at all46</dd>
 <dt>&bull;</dt>
@@ -1514,12 +1428,10 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt>&bull;</dt>
 <dd>The word <code>flow</code>46 The tunnel accepts packets with any key46 The key will be placed in the <code>tun_id</code> field for matching in the flow table46 The <code>ovs-ofctl</code> manual page contains additional information about matching fields in OpenFlow flows46</dd></dl>
 </dl>
-<dd>
-</dd><dt><code>options : out_key</code>: optional string</dt>
+<dt><code>options : out_key</code>: optional string</dt>
 <dd>Optional46 The key to be set on outgoing packets, one of:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>0</code>46 Packets sent through the tunnel will have no key46 This is equivalent to specifying no <code>options:out_key</code> at all46</dd>
 <dt>&bull;</dt>
@@ -1540,8 +1452,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>options : exts</code>: optional string</dt>
 <dd>Optional46 Comma separated list of optional VXLAN extensions to enable46 The following extensions are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>gbp</code>: VXLAN-GBP allows to transport the group policy context of a packet across the VXLAN tunnel to other network peers46 See the field description of <code>tun_gbp_id</code> and <code>tun_gbp_flags</code> in <a href="/docs/linux/man/8-ovs-ofctl/">ovs-ofctl</a>(8) for additional information46 (<code><a rel="nofollow" href="https://tools46ietf46org/html/draft-smith-vxlan-group-policy">https://tools46ietf46org/html/draft-smith-vxlan-group-policy</a></code>)</dd></dl>
 </dl>
@@ -1633,8 +1544,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> Policing is a simple form of quality-of-service that simply drops packets received in excess of the configured rate46 Due to its simplicity, policing is usually less accurate and less effective than egress QoS (which is configured using the <code>QoS</code> and <code>Queue</code> tables)46 </p>
 <p> Policing is currently implemented only on Linux46 The Linux implementation uses a simple &#8220;token bucket&#8221; approach:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>The size of the bucket corresponds to <code>ingress_policing_burst</code>46 Initially the bucket is full46</dd>
 <dt>&bull;</dt>
@@ -1735,8 +1645,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>When <code>true</code>, and <code>other_config:cfm_extended</code> is true, the CFM module operates in demand mode46 When in demand mode, traffic received on the <code>Interface</code> is used to indicate liveness46 CCMs are still transmitted and received46 At least one CCM must be received every 100 * <code>other_config:cfm_interval</code> amount of time46 Otherwise, even if traffic are received, the CFM module will raise the connectivity fault46</dd>
 <dd>Demand mode has a couple of caveats:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>To ensure that ovs-vswitchd has enough time to pull statistics from the datapath, the fault detection interval is set to 3465 * MAX(<code>other_config:cfm_interval</code>, 500) ms46</dd>
 <dt>&bull;</dt>
@@ -1779,8 +1688,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> When VLAN splinters are enabled on a particular interface, Open vSwitch creates a VLAN device for each in-use VLAN46 For sending traffic tagged with a VLAN on the interface, it substitutes the VLAN device46 Traffic received on the VLAN device is treated as if it had been received on the interface on the particular VLAN46 </p>
 <p> VLAN splinters consider a VLAN to be in use if:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>The VLAN is the <code>tag</code> value in any <code>Port</code> record46</dd>
 <dt>&bull;</dt>
@@ -1803,9 +1711,8 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> <i>Common Columns:</i> The overall purpose of these columns is described under <code>Common Columns</code> at the beginning of this document46</p>
 <dl>
 <dt><code>other_config</code>: map of string-string pairs</dt>
-<dd>
-</dd><dt><code>external_ids</code>: map of string-string pairs</dt>
-<dd></dd></dl>
+<dt><code>external_ids</code>: map of string-string pairs</dt>
+</dl>
 <h2>Flow_Table TABLE</h2>
 <p>Configuration for a particular OpenFlow table46</p>
 <h3>Summary:</h3>
@@ -1814,8 +1721,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>optional string </dd>
 <dt> <i>Eviction Policy:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>flow_limit</code></dt>
 <dd>optional integer, at least 0 </dd>
 <dt> <code>overflow_policy</code></dt>
@@ -1825,15 +1731,13 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Classifier Optimization:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>prefixes</code></dt>
 <dd>set of up to 3 strings</dd></dl>
 </dl>
 <dt> <i>Common Columns:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>external_ids</code></dt>
 <dd>map of string-string pairs</dd></dl>
 </dl>
@@ -1844,8 +1748,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>The table&#8217;s name46 Set this column to change the name that controllers will receive when they request table statistics, e46g46 <code>ovs-ofctl dump-tables</code>46 The name does not affect switch behavior46</dd></dl>
 <p> <i>Eviction Policy:</i> Open vSwitch supports limiting the number of flows that may be installed in a flow table, via the <code>flow_limit</code> column46 When adding a flow would exceed this limit, by default Open vSwitch reports an error, but there are two ways to configure Open vSwitch to instead delete (&#8220;evict&#8221;) a flow to make room for the new one:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Set the <code>overflow_policy</code> column to <code>evict</code>46</dd>
 <dt>&bull;</dt>
@@ -1853,8 +1756,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <p> When a flow must be evicted due to overflow, the flow to evict is chosen through an approximation of the following algorithm46 This algorithm is used regardless of how eviction was enabled:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Divide the flows in the table into groups based on the values of the fields or subfields specified in the <code>groups</code> column, so that all of the flows in a given group have the same values for those fields46 If a flow does not specify a given field, that field&#8217;s value is treated as 046 If <code>groups</code> is empty, then all of the flows in the flow table are treated as a single group46</dd>
 <dt>2.</dt>
@@ -1871,8 +1773,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>overflow_policy</code>: optional string, either <code>refuse</code> or <code>evict</code></dt>
 <dd>Controls the switch&#8217;s behavior when an OpenFlow flow table modification request would add flows in excess of <code>flow_limit</code>46 The supported values are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>refuse</code></dt>
 <dd>Refuse to add the flow or flows46 This is also the default policy when <code>overflow_policy</code> is unset46</dd>
 <dt><code>evict</code></dt>
@@ -1893,9 +1794,8 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>The keyword <code>none</code> is recognized as an explicit override of the default values, causing no prefix fields to be tracked46</dd>
 <dd>To set the prefix fields, the flow table record needs to exist:</dd>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>ovs-vsctl set Bridge br0 flow_tables:0=@N1 &#8212; &#8211;id=@N1 create Flow_Table name=table0</code></dt>
+<dl>
+<dt><code>ovs-vsctl set Bridge br0 flow_tables:0=@N1 &#8212; --id=@N1 create Flow_Table name=table0</code></dt>
 <dd>Creates a flow table record for the OpenFlow table number 046</dd>
 <dt><code>ovs-vsctl set Flow_Table table0 prefixes=ip_dst,ip_src</code></dt>
 <dd>Enables prefix tracking for IP source and destination address fields46</dd></dl>
@@ -1904,7 +1804,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> <i>Common Columns:</i> The overall purpose of these columns is described under <code>Common Columns</code> at the beginning of this document46</p>
 <dl>
 <dt><code>external_ids</code>: map of string-string pairs</dt>
-<dd></dd></dl>
+</dl>
 <h2>QoS TABLE</h2>
 <p>Quality of Service (QoS) configuration for each Port that references it46</p>
 <h3>Summary:</h3>
@@ -1915,15 +1815,13 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>map of integer-<code>Queue</code> pairs, key in range 0 to 4,294,967,295 </dd>
 <dt> <i>Configuration for linux-htb and linux-hfsc:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config : max-rate</code></dt>
 <dd>optional string, containing an integer</dd></dl>
 </dl>
 <dt> <i>Common Columns:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config</code></dt>
 <dd>map of string-string pairs </dd>
 <dt> <code>external_ids</code></dt>
@@ -1935,32 +1833,27 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>type</code>: string</dt>
 <dd>The type of QoS to implement46 The currently defined types are listed below:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>linux-htb</code></dt>
 <dd>Linux &#8220;hierarchy token bucket&#8221; classifier46 See <a href="/docs/linux/man/8-tc-htb/">tc-htb</a>(8) (also at <code><a rel="nofollow" href="http://linux46die46net/man/8/tc-htb">http://linux46die46net/man/8/tc-htb</a></code>) and the HTB manual (<code><a rel="nofollow" href="http://luxik46cdi46cz/~devik/qos/htb/manual/userg46htm">http://luxik46cdi46cz/~devik/qos/htb/manual/userg46htm</a></code>) for information on how this classifier works and how to configure it46</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>linux-hfsc</code></dt>
 <dd>Linux &quot;Hierarchical Fair Service Curve&quot; classifier46 See <code><a rel="nofollow" href="http://linux-ip46net/articles/hfsc46en/">http://linux-ip46net/articles/hfsc46en/</a></code> for information on how this classifier works46</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>linux-sfq</code></dt>
 <dd>Linux &#8220;Stochastic Fairness Queueing&#8221; classifier46 See <code><a href="/docs/linux/man/8-tc-sfq/">tc-sfq</a></code>(8) (also at <code><a rel="nofollow" href="http://linux46die46net/man/8/tc-sfq">http://linux46die46net/man/8/tc-sfq</a></code>) for information on how this classifier works46</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>linux-codel</code></dt>
 <dd>Linux &#8220;Controlled Delay&#8221; classifier46 See <code><a href="/docs/linux/man/8-tc-codel/">tc-codel</a></code>(8) (also at <code><a rel="nofollow" href="http://man746org/linux/man-pages/man8/tc-codel46846html">http://man746org/linux/man-pages/man8/tc-codel46846html</a></code>) for information on how this classifier works46</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>linux-fq_codel</code></dt>
 <dd>Linux &#8220;Fair Queuing with Controlled Delay&#8221; classifier46 See <code><a href="/docs/linux/man/8-tc-fq_codel/">tc-fq_codel</a></code>(8) (also at <code><a rel="nofollow" href="http://man746org/linux/man-pages/man8/tc-fq_codel46846html">http://man746org/linux/man-pages/man8/tc-fq_codel46846html</a></code>) for information on how this classifier works46</dd></dl>
 </dl>
@@ -1974,9 +1867,8 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> <i>Common Columns:</i> The overall purpose of these columns is described under <code>Common Columns</code> at the beginning of this document46</p>
 <dl>
 <dt><code>other_config</code>: map of string-string pairs</dt>
-<dd>
-</dd><dt><code>external_ids</code>: map of string-string pairs</dt>
-<dd></dd></dl>
+<dt><code>external_ids</code>: map of string-string pairs</dt>
+</dl>
 <h2>Queue TABLE</h2>
 <p>A configuration for a port output queue, used in configuring Quality of Service (QoS) features46 May be referenced by <code>queues</code> column in <code>QoS</code> table46</p>
 <h3>Summary:</h3>
@@ -1985,8 +1877,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>optional integer, in range 0 to 63 </dd>
 <dt> <i>Configuration for linux-htb QoS:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config : min-rate</code></dt>
 <dd>optional string, containing an integer, at least 1 </dd>
 <dt> <code>other_config : max-rate</code></dt>
@@ -1998,8 +1889,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Configuration for linux-hfsc QoS:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config : min-rate</code></dt>
 <dd>optional string, containing an integer, at least 1 </dd>
 <dt> <code>other_config : max-rate</code></dt>
@@ -2007,8 +1897,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Common Columns:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config</code></dt>
 <dd>map of string-string pairs </dd>
 <dt> <code>external_ids</code></dt>
@@ -2038,9 +1927,8 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> <i>Common Columns:</i> The overall purpose of these columns is described under <code>Common Columns</code> at the beginning of this document46</p>
 <dl>
 <dt><code>other_config</code>: map of string-string pairs</dt>
-<dd>
-</dd><dt><code>external_ids</code>: map of string-string pairs</dt>
-<dd></dd></dl>
+<dt><code>external_ids</code>: map of string-string pairs</dt>
+</dl>
 <h2>Mirror TABLE</h2>
 <p>A port mirror within a <code>Bridge</code>46 </p>
 <p> A port mirror configures a bridge to send selected frames to special &#8220;mirrored&#8221; ports, in addition to their normal destinations46 Mirroring traffic may also be referred to as SPAN or RSPAN, depending on how the mirrored traffic is sent46 </p>
@@ -2052,8 +1940,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>string </dd>
 <dt> <i>Selecting Packets for Mirroring:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>select_all</code></dt>
 <dd>boolean </dd>
 <dt> <code>select_dst_port</code></dt>
@@ -2065,8 +1952,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Mirroring Destination Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>output_port</code></dt>
 <dd>optional weak reference to <code>Port</code> </dd>
 <dt> <code>output_vlan</code></dt>
@@ -2074,8 +1960,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Statistics: Mirror counters:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>statistics : tx_packets</code></dt>
 <dd>optional integer </dd>
 <dt> <code>statistics : tx_bytes</code></dt>
@@ -2083,8 +1968,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Common Columns:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>external_ids</code></dt>
 <dd>map of string-string pairs</dd></dl>
 </dl>
@@ -2124,13 +2008,12 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> <i>Common Columns:</i> The overall purpose of these columns is described under <code>Common Columns</code> at the beginning of this document46</p>
 <dl>
 <dt><code>external_ids</code>: map of string-string pairs</dt>
-<dd></dd></dl>
+</dl>
 <h2>Controller TABLE</h2>
 <p>An OpenFlow controller46 </p>
 <p> Open vSwitch supports two kinds of OpenFlow controllers:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Primary controllers</dt>
 <dd>This is the kind of controller envisioned by the OpenFlow 1460 specification46 Usually, a primary controller implements a network policy by taking charge of the switch&#8217;s flow table46</dd>
 <dd>Open vSwitch initiates and maintains persistent connections to primary controllers, retrying the connection each time it fails or drops46 The <code>fail_mode</code> column in the <code>Bridge</code> table applies to primary controllers46</dd>
@@ -2145,8 +2028,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dl>
 <dt> <i>Core Features:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>target</code></dt>
 <dd>string </dd>
 <dt> <code>connection_mode</code></dt>
@@ -2154,8 +2036,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Controller Failure Detection and Handling:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>max_backoff</code></dt>
 <dd>optional integer, at least 1,000 </dd>
 <dt> <code>inactivity_probe</code></dt>
@@ -2163,22 +2044,19 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Asynchronous Messages:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>enable_async_messages</code></dt>
 <dd>optional boolean </dd>
 <dt> <i>Controller Rate Limiting:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>controller_rate_limit</code></dt>
 <dd>optional integer, at least 100 </dd>
 <dt> <code>controller_burst_limit</code></dt>
 <dd>optional integer, at least 25 </dd>
 <dt> <i>Controller Rate Limiting Statistics:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>status : packet-in-TYPE-bypassed</code></dt>
 <dd>optional string, containing an integer, at least 0 </dd>
 <dt> <code>status : packet-in-TYPE-queued</code></dt>
@@ -2194,8 +2072,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Additional In-Band Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>local_ip</code></dt>
 <dd>optional string </dd>
 <dt> <code>local_netmask</code></dt>
@@ -2205,8 +2082,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Controller Status:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>is_connected</code></dt>
 <dd>boolean </dd>
 <dt> <code>role</code></dt>
@@ -2222,15 +2098,13 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Connection Parameters:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config : dscp</code></dt>
 <dd>optional string, containing an integer</dd></dl>
 </dl>
 <dt> <i>Common Columns:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>external_ids</code></dt>
 <dd>map of string-string pairs </dd>
 <dt> <code>other_config</code></dt>
@@ -2244,8 +2118,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>Connection method for controller46</dd>
 <dd>The following connection methods are currently supported for primary controllers:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ssl:</code><i>ip</i>[<code>:</code><i>port</i>]</dt>
 <dd>The specified SSL <i>port</i> on the host at the given <i>ip</i>, which must be expressed as an IP address (not a DNS name)46 The <code>ssl</code> column in the <code>Open_vSwitch</code> table must point to a valid SSL configuration when this form is used46</dd>
 <dd>If <i>port</i> is not specified, it defaults to 665346</dd>
@@ -2256,8 +2129,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dd>The following connection methods are currently supported for service controllers:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>pssl:</code>[<i>port</i>][<code>:</code><i>ip</i>]</dt>
 <dd>Listens for SSL connections on the specified TCP <i>port</i>46 If <i>ip</i>, which must be expressed as an IP address (not a DNS name), is specified, then connections are restricted to the specified local IP address (either IPv4 or IPv6)46 If <i>ip</i> is an IPv6 address, wrap it in square brackets, e46g46 <code>pssl:6653:[::1]</code>46</dd>
 <dd>If <i>port</i> is not specified, it defaults to 665346 If <i>ip</i> is not specified then it listens only on IPv4 (but not IPv6) addresses46 The <code>ssl</code> column in the <code>Open_vSwitch</code> table must point to a valid SSL configuration when this form is used46</dd>
@@ -2271,8 +2143,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>connection_mode</code>: optional string, either <code>in-band</code> or <code>out-of-band</code></dt>
 <dd>If it is specified, this setting must be one of the following strings that describes how Open vSwitch contacts this OpenFlow controller over the network:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>in-band</code></dt>
 <dd>In this mode, this controller&#8217;s OpenFlow traffic travels over the bridge associated with the controller46 With this setting, Open vSwitch allows traffic to and from the controller regardless of the contents of the OpenFlow flow table46 (Otherwise, Open vSwitch would never be able to connect to the controller, because it did not have a flow to enable it46) This is the most common connection mode because it is not necessary to maintain two independent networks46</dd>
 <dt><code>out-of-band</code></dt>
@@ -2325,8 +2196,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>role</code>: optional string, one of <code>slave</code>, <code>other</code>, or <code>master</code></dt>
 <dd>The level of authority this controller has on the associated bridge46 Possible values are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>other</code></dt>
 <dd>Allows the controller access to all OpenFlow features46</dd>
 <dt><code>master</code></dt>
@@ -2339,8 +2209,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>status : state</code>: optional string, one of <code>ACTIVE</code>, <code>VOID</code>, <code>CONNECTING</code>, <code>IDLE</code>, or <code>BACKOFF</code></dt>
 <dd>The state of the connection to the controller:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>VOID</code></dt>
 <dd>Connection is disabled46</dd>
 <dt><code>BACKOFF</code></dt>
@@ -2364,9 +2233,8 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> <i>Common Columns:</i> The overall purpose of these columns is described under <code>Common Columns</code> at the beginning of this document46</p>
 <dl>
 <dt><code>external_ids</code>: map of string-string pairs</dt>
-<dd>
-</dd><dt><code>other_config</code>: map of string-string pairs</dt>
-<dd></dd></dl>
+<dt><code>other_config</code>: map of string-string pairs</dt>
+</dl>
 <h2>Manager TABLE</h2>
 <p>Configuration for a database connection to an Open vSwitch database (OVSDB) client46 </p>
 <p> This table primarily configures the Open vSwitch database (<code>ovsdb-server</code>), not the Open vSwitch switch (<code>ovs-vswitchd</code>)46 The switch does read the table to determine what connections should be treated as in-band46 </p>
@@ -2375,8 +2243,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dl>
 <dt> <i>Core Features:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>target</code></dt>
 <dd>string (must be unique within table) </dd>
 <dt> <code>connection_mode</code></dt>
@@ -2384,8 +2251,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Client Failure Detection and Handling:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>max_backoff</code></dt>
 <dd>optional integer, at least 1,000 </dd>
 <dt> <code>inactivity_probe</code></dt>
@@ -2393,8 +2259,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Status:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>is_connected</code></dt>
 <dd>boolean </dd>
 <dt> <code>status : last_error</code></dt>
@@ -2418,15 +2283,13 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Connection Parameters:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config : dscp</code></dt>
 <dd>optional string, containing an integer</dd></dl>
 </dl>
 <dt> <i>Common Columns:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>external_ids</code></dt>
 <dd>map of string-string pairs </dd>
 <dt> <code>other_config</code></dt>
@@ -2440,8 +2303,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>Connection method for managers46</dd>
 <dd>The following connection methods are currently supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ssl:</code><i>ip</i>[<code>:</code><i>port</i>]</dt>
 <dd>The specified SSL <i>port</i> on the host at the given <i>ip</i>, which must be expressed as an IP address (not a DNS name)46 The <code>ssl</code> column in the <code>Open_vSwitch</code> table must point to a valid SSL configuration when this form is used46</dd>
 <dd>If <i>port</i> is not specified, it defaults to 664046</dd>
@@ -2461,8 +2323,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>connection_mode</code>: optional string, either <code>in-band</code> or <code>out-of-band</code></dt>
 <dd>If it is specified, this setting must be one of the following strings that describes how Open vSwitch contacts this OVSDB client over the network:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>in-band</code></dt>
 <dd>In this mode, this connection&#8217;s traffic travels over a bridge managed by Open vSwitch46 With this setting, Open vSwitch allows traffic to and from the client regardless of the contents of the OpenFlow flow table46 (Otherwise, Open vSwitch would never be able to connect to the client, because it did not have a flow to enable it46) This is the most common connection mode because it is not necessary to maintain two independent networks46</dd>
 <dt><code>out-of-band</code></dt>
@@ -2484,8 +2345,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dt><code>status : state</code>: optional string, one of <code>ACTIVE</code>, <code>VOID</code>, <code>CONNECTING</code>, <code>IDLE</code>, or <code>BACKOFF</code></dt>
 <dd>The state of the connection to the manager:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>VOID</code></dt>
 <dd>Connection is disabled46</dd>
 <dt><code>BACKOFF</code></dt>
@@ -2520,9 +2380,8 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> <i>Common Columns:</i> The overall purpose of these columns is described under <code>Common Columns</code> at the beginning of this document46</p>
 <dl>
 <dt><code>external_ids</code>: map of string-string pairs</dt>
-<dd>
-</dd><dt><code>other_config</code>: map of string-string pairs</dt>
-<dd></dd></dl>
+<dt><code>other_config</code>: map of string-string pairs</dt>
+</dl>
 <h2>NetFlow TABLE</h2>
 <p>A NetFlow target46 NetFlow is a protocol that exports a number of details about terminating IP flows, such as the principals involved and duration46</p>
 <h3>Summary:</h3>
@@ -2539,8 +2398,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>boolean </dd>
 <dt> <i>Common Columns:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>external_ids</code></dt>
 <dd>map of string-string pairs</dd></dl>
 </dl>
@@ -2562,7 +2420,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> <i>Common Columns:</i> The overall purpose of these columns is described under <code>Common Columns</code> at the beginning of this document46</p>
 <dl>
 <dt><code>external_ids</code>: map of string-string pairs</dt>
-<dd></dd></dl>
+</dl>
 <h2>Ssl Table</h2>
 <p>SSL configuration for an Open_vSwitch46</p>
 <h3>Summary:</h3>
@@ -2577,8 +2435,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>boolean </dd>
 <dt> <i>Common Columns:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>external_ids</code></dt>
 <dd>map of string-string pairs</dd></dl>
 </dl>
@@ -2596,7 +2453,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> <i>Common Columns:</i> The overall purpose of these columns is described under <code>Common Columns</code> at the beginning of this document46</p>
 <dl>
 <dt><code>external_ids</code>: map of string-string pairs</dt>
-<dd></dd></dl>
+</dl>
 <h2>sFlow TABLE</h2>
 <p>A set of sFlow(R) targets46 sFlow is a protocol for remote monitoring of switches46</p>
 <h3>Summary:</h3>
@@ -2613,8 +2470,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>set of 1 or more strings </dd>
 <dt> <i>Common Columns:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>external_ids</code></dt>
 <dd>map of string-string pairs</dd></dl>
 </dl>
@@ -2634,14 +2490,13 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> <i>Common Columns:</i> The overall purpose of these columns is described under <code>Common Columns</code> at the beginning of this document46</p>
 <dl>
 <dt><code>external_ids</code>: map of string-string pairs</dt>
-<dd></dd></dl>
+</dl>
 <h2>Ipfix Table</h2>
 <p>Configuration for sending packets to IPFIX collectors46 </p>
 <p> IPFIX is a protocol that exports a number of details about flows46 The IPFIX implementation in Open vSwitch samples packets at a configurable rate, extracts flow information from those packets, optionally caches and aggregates the flow information, and sends the result to one or more collectors46 </p>
 <p> IPFIX in Open vSwitch can be configured two different ways:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>With <code>per-bridge sampling</code>, Open vSwitch performs IPFIX sampling automatically on all packets that pass through a bridge46 To configure per-bridge sampling, create an <code>IPFIX</code> record and point a <code>Bridge</code> table&#8217;s <code>ipfix</code> column to it46 The <code>Flow_Sample_Collector_Set</code> table is not used for per-bridge sampling46</dd>
 <dt>&bull;</dt>
@@ -2658,8 +2513,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>optional integer, in range 0 to 4,294,967,295 </dd>
 <dt> <i>Per-Bridge Sampling:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>sampling</code></dt>
 <dd>optional integer, in range 1 to 4,294,967,295 </dd>
 <dt> <code>obs_domain_id</code></dt>
@@ -2675,8 +2529,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 </dl>
 <dt> <i>Common Columns:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>external_ids</code></dt>
 <dd>map of string-string pairs</dd></dl>
 </dl>
@@ -2701,8 +2554,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>Set to <code>true</code> to enable sampling and reporting tunnel header 7-tuples in IPFIX flow records46 Tunnel sampling is disabled by default46</dd>
 <dd>The following enterprise entities report the sampled tunnel info:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>tunnelType:</dt>
 <dd>ID: 891, and enterprise ID 6876 (VMware)46</dd>
 <dd>type: unsigned 8-bit integer46</dd>
@@ -2746,7 +2598,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> <i>Common Columns:</i> The overall purpose of these columns is described under <code>Common Columns</code> at the beginning of this document46</p>
 <dl>
 <dt><code>external_ids</code>: map of string-string pairs</dt>
-<dd></dd></dl>
+</dl>
 <h2>Flow_Sample_Collector_Set TABLE</h2>
 <p>A set of IPFIX collectors of packet samples generated by OpenFlow <code>sample</code> actions46 This table is used only for IPFIX flow-based sampling, not for per-bridge sampling (see the <code>IPFIX</code> table for a description of the two forms)46</p>
 <h3>Summary:</h3>
@@ -2758,8 +2610,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <dd>optional <code>IPFIX</code> </dd>
 <dt> <i>Common Columns:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>external_ids</code></dt>
 <dd>map of string-string pairs</dd></dl>
 </dl>
@@ -2775,7 +2626,7 @@ description: "ovs-vswitchd46conf46db – Open_vSwitch database schema"
 <p> <i>Common Columns:</i> The overall purpose of these columns is described under <code>Common Columns</code> at the beginning of this document46</p>
 <dl>
 <dt><code>external_ids</code>: map of string-string pairs</dt>
-<dd></dd></dl>
+</dl>
 <h2>AutoAttach TABLE</h2>
 <p>Auto Attach configuration within a bridge46 The IETF Auto-Attach SPBM draft standard describes a compact method of using IEEE 802461AB Link Layer Discovery Protocol (LLDP) together with a IEEE 802461aq Shortest Path Bridging (SPB) network to automatically attach network devices to individual services in a SPB network46 The intent here is to allow network applications and devices using OVS to be able to easily take advantage of features offered by industry standard SPB networks46 </p>
 <p> Auto Attach (AA) uses LLDP to communicate between a directly connected Auto Attach Client (AAC) and Auto Attach Server (AAS)46 The LLDP protocol is extended to add two new Type-Length-Value tuples (TLVs)46 The first new TLV supports the ongoing discovery of directly connected AA correspondents46 Auto Attach operates by regularly transmitting AA discovery TLVs between the AA client and AA server46 By exchanging these discovery messages, both the AAC and AAS learn the system name and system description of their peer46 In the OVS context, OVS operates as the AA client and the AA server resides on a switch at the edge of the SPB network46 </p>

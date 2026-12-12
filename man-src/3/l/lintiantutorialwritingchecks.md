@@ -4,6 +4,7 @@ name: "lintiantutorialwritingchecks"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintiantutorialwritingchecks/"
+description: "Lintian::Tutorial::WritingChecks -- Writing checks for Lintian"
 ---
 
 Lintian::Tutorial::WritingChecks -- Writing checks for Lintian 

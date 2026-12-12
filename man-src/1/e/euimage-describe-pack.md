@@ -24,14 +24,14 @@ description: "euimage-describe-pack – ***TECH PREVIEW***"
 <dd> the image pack to show info for (required)</dd></dl>
 <h3>optional arguments:</h3>
 <dl>
-<dt><code>&#8211;show-empty-fields</code></dt>
+<dt><code>--show-empty-fields</code></dt>
 <dd> show empty values as &quot;(nil)&quot;</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> show debugging output</dd>
-<dt><code>&#8211;debugger</code></dt>
+<dt><code>--debugger</code></dt>
 <dd> launch interactive debugger on error</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show the program&#8217;s version and exit</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> show this help message and exit </dd>
 </dl>

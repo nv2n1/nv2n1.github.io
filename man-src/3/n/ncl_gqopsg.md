@@ -4,6 +4,7 @@ name: "ncl_gqopsg"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqopsg/"
+description: "GQOPSG (Inquire name of open segment) - returns the name of the currently open segment."
 ---
 
 GQOPSG (Inquire name of open segment) - returns the name of the currently open segment.

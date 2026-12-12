@@ -15,8 +15,7 @@ description: "ocamlobjinfo – dump information about OCaml compiled objects"
 <p> Dump information contained in OCaml compiled objects. It works on .cmi, .cmo, .cma, .cmx, .cmxa, .cmxs files and pure bytecode executables. </p>
 <p> <code>ocamlobjinfo</code> is able to show information regarding: </p>
 <dl>
-<dt>
-</dt><dd> module names </dd>
+<dd> module names </dd>
 <p> unit names </p>
 <p> declared primitives </p>
 <p> imported interfaces </p>

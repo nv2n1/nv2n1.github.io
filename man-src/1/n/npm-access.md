@@ -11,8 +11,7 @@ description: "npm-access – Set access level on published packages"
 <p> <code>npm-access</code> &#8211; Set access level on published packages </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm access public[&lt;package&gt;] npm access restricted[&lt;package&gt;] npm access grant&lt;read - only | read - write&gt;&lt;scope : team&gt;[&lt;package&gt;] npm access revoke&lt;scope : team&gt;[&lt;package&gt;] npm access 2fa - required[&lt;package&gt;] npm access 2fa - not -required[&lt;package&gt;] npm access ls - packages [&lt;user&gt; | &lt;scope&gt; | &lt; scope:team &gt; ] npm access ls - collaborators[&lt;package&gt;[&lt;user&gt;]] npm access edit[&lt;package&gt;]
 </code></pre>
@@ -37,9 +36,9 @@ npm access public[&lt;package&gt;] npm access restricted[&lt;package&gt;] npm ac
 </dl>
 </dl>
 <h3>Details</h3>
-<p> <code>npm access</code> always operates directly on the current registry, configurable from the command line using <code>&#8211;registry=&lt;registry url&gt;</code>. </p>
+<p> <code>npm access</code> always operates directly on the current registry, configurable from the command line using <code>--registry=&lt;registry url&gt;</code>. </p>
 <p> Unscoped packages are <i>always public</i>. </p>
-<p> Scoped packages <i>default to restricted</i>, but you can either publish them as public using <code>npm publish &#8211;access=public</code>, or set their access as public using <code>npm access public</code> after the initial publish. </p>
+<p> Scoped packages <i>default to restricted</i>, but you can either publish them as public using <code>npm publish --access=public</code>, or set their access as public using <code>npm access public</code> after the initial publish. </p>
 <p> You must have privileges to set the access of a package:</p>
 <dl>
 <dl>
@@ -51,8 +50,8 @@ npm access public[&lt;package&gt;] npm access restricted[&lt;package&gt;] npm ac
 <dd> You have been given read-write privileges for a package, either as a member of a team or directly as an owner. </dd>
 </dl>
 </dl>
-<p> If you have two-factor authentication enabled then you&#8217;ll have to pass in an otp with <code>&#8211;otp</code> when making access changes. </p>
-<p> If your account is not paid, then attempts to publish scoped packages will fail with an HTTP 402 status code (logically enough), unless you use <code>&#8211;access=public</code>. </p>
+<p> If you have two-factor authentication enabled then you&#8217;ll have to pass in an otp with <code>--otp</code> when making access changes. </p>
+<p> If your account is not paid, then attempts to publish scoped packages will fail with an HTTP 402 status code (logically enough), unless you use <code>--access=public</code>. </p>
 <p> Management of teams and team memberships is done with the <code>npm team</code> command.</p>
 <h3>See Also</h3>
 <dl>

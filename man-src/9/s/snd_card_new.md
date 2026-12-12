@@ -4,6 +4,7 @@ name: "snd_card_new"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_card_new/"
+description: "snd_card_new - create and initialize a soundcard structure"
 ---
 
 snd_card_new - create and initialize a soundcard structure
@@ -15,7 +16,7 @@ snd_card_new - create and initialize a soundcard structure
 <h2>Arguments</h2>
 
 <i>parent</i>
-<dl><dd></dd><dd>the parent device object</dd></dl>
+<dl><dd>the parent device object</dd></dl>
  
 
  <i>idx</i>

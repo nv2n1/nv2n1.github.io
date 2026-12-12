@@ -4,6 +4,7 @@ name: "stdwcscmp"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdwcscmp/"
+description: "std::wcscmp - std::wcscmp"
 ---
 
 std::wcscmp - std::wcscmp
@@ -52,22 +53,22 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Андропов 
-&nbsp;<wbr>&nbsp;Брежнев 
-&nbsp;<wbr>&nbsp;Горбачёв 
-&nbsp;<wbr>&nbsp;Ленин 
-&nbsp;<wbr>&nbsp;Маленков 
-&nbsp;<wbr>&nbsp;Сталин 
-&nbsp;<wbr>&nbsp;Хрущёв 
-&nbsp;<wbr>&nbsp;Черненко
+&nbsp;&nbsp;Андропов 
+&nbsp;&nbsp;Брежнев 
+&nbsp;&nbsp;Горбачёв 
+&nbsp;&nbsp;Ленин 
+&nbsp;&nbsp;Маленков 
+&nbsp;&nbsp;Сталин 
+&nbsp;&nbsp;Хрущёв 
+&nbsp;&nbsp;Черненко
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares a certain amount of characters from two wide strings 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares a certain amount of characters from two wide strings 
 wcsncmp <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares a certain amount of wide characters from two arrays 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares a certain amount of wide characters from two arrays 
 wmemcmp <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares two strings 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares two strings 
 strcmp <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares two wide strings in accordance to the current locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares two wide strings in accordance to the current locale 
 wcscoll <i>(function)</i> 

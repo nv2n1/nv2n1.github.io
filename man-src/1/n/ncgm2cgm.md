@@ -10,14 +10,14 @@ description: "cgm2ncgm ncgm2cgm – filter NCAR CGM to/from vanilla CGM"
 
 <p> cgm2ncgm ncgm2cgm &#8211; filter <code>NCAR CGM</code> to/from vanilla <code>CGM</code></p>
 <h2>SYNOPSIS</h2>
-<p> <code>ncgm2cgm</code> [&nbsp;<wbr><code>-s&nbsp;<wbr></code><i>output block size</i>&nbsp;<wbr>] [&nbsp;<wbr><code>-V&nbsp;<wbr>] </p>
-<p> cgm2ncgm</code> [&nbsp;<wbr><code>-s&nbsp;<wbr></code><i>input block size</i>&nbsp;<wbr>] [&nbsp;<wbr><code>-V&nbsp;<wbr>] </p>
+<p> <code>ncgm2cgm</code> [&nbsp;<code>-s&nbsp;</code><i>output block size</i>&nbsp;] [&nbsp;<code>-V&nbsp;] </p>
+<p> cgm2ncgm</code> [&nbsp;<code>-s&nbsp;</code><i>input block size</i>&nbsp;] [&nbsp;<code>-V&nbsp;] </p>
 <p> </code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>ncgm2cgm</code> and <code>cgm2ncgm</code> are filters for converting back and forth between <code>NCAR Computer Graphics Metafile</code> (CGM) and vanilla CGM. <code>ncgm2cgm</code> strips the wrapper from NCAR CGM records while cgm2ncgm restores it. I/O is done from standard in/out respectively. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-s</code><i>&nbsp;<wbr>size</i></dt>
+<dt><code>-s</code><i>&nbsp;size</i></dt>
 <dd> Set block size in bytes for reads/writes of vanilla CGM. The default blocking factor is 1024.</dd>
 <dt><code>-V</code></dt>
 <dd> Print the version number and then exit.</dd></dl>

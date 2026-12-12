@@ -16,17 +16,17 @@ description: "cgsnapshot – generate the configuration file for given controlle
 <dl>
 <dt><code>-b file</code></dt>
 <dd> Display only variables from the blacklist. The default location of the blacklist is <code>/etc/cgsnapshot_blacklist.conf.</code> This list contains all variables which should be ignored by the <code>cgsnapshot</code> If the variable is blacklisted, it will not be displayed. If it is not present on the blacklist, the whitelist is checked. </dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> display this help and exit </dd>
-<dt><code>-f, &#8211;file</code></dt>
+<dt><code>-f, --file</code></dt>
 <dd> Redirect the output to output_file </dd>
-<dt><code>-s, &#8211;silent</code></dt>
+<dt><code>-s, --silent</code></dt>
 <dd> Ignore all warnings </dd>
-<dt><code>-t, &#8211;strict</code></dt>
+<dt><code>-t, --strict</code></dt>
 <dd> Do not display the variables which are not on the whitelist </dd>
 <dt><code>-w file</code></dt>
 <dd> Set the blacklist configuration file. This list contains all variables which should be displayed by <code>cgsnapshot</code> If the variable is not blacklisted, the whitelist is checked. If the variable is on the whitelist, it is displayed by <code>cgsnapshot</code> If the variable is not on the whitelist, the variable is displayed and a warning message is produced. By default the whitelist is not used. </dd>
-<p> The warning message can be omitted using the <code>-s, &#8211;silent</code> flag. If the <code>-t, &#8211;strict</code> flag is used, the variable which is not on the whitelist is not displayed. </p>
+<p> The warning message can be omitted using the <code>-s, --silent</code> flag. If the <code>-t, --strict</code> flag is used, the variable which is not on the whitelist is not displayed. </p>
 <dt><code>controller</code></dt>
 <dd> defines the controller whose hierarchies will be output </dd>
 </dl>

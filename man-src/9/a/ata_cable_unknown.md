@@ -13,8 +13,7 @@ description: "ata_cable_unknown – return unknown PATA cable."
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>port</dd></dl>
+<dd>port</dd></dl>
 <h2>Description</h2>
 <p>Helper method for drivers which have no PATA cable detection.</p>
 <h2>Author</h2>

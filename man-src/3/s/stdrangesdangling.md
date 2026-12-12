@@ -25,6 +25,6 @@ In other words, after replacing the type (e.g. an iterator type) in a well-forme
 <p>&nbsp;This section is incomplete<br/>
 &nbsp;Reason: no example </p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains iterator type or subrange type of a Range which also models __ForwardingRange<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains iterator type or subrange type of a Range which also models __ForwardingRange<br/>
 safe_iterator_t (alias template)<br/>
 safe_subrange_t </p>

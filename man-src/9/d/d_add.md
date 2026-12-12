@@ -13,8 +13,7 @@ description: "d_add – add dentry to hash queues"
 <h2>Arguments</h2>
 <p><i>entry</i></p>
 <dl>
-<dd>
-</dd><dd>dentry to add</dd></dl>
+<dd>dentry to add</dd></dl>
 <p> <i>inode</i></p>
 <dl>
 <dd>The inode to attach to this dentry</dd></dl>

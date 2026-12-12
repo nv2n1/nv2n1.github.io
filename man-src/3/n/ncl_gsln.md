@@ -4,6 +4,7 @@ name: "ncl_gsln"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gsln/"
+description: "GSLN (Set line type) - sets the line type to solid or various dashed patterns."
 ---
 
 GSLN (Set line type) - sets the line type to solid or various dashed patterns.
@@ -13,7 +14,7 @@ GSLN (Set line type) - sets the line type to solid or various dashed patterns.
  void gset_linetype(Gint linetype);
 <h2>Description</h2><dl COMPACT><dt>LTYPE
 </dt><dd>(Integer, Input) - The type of polyline to be drawn. Options are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&lt; 0
+</dd><dl COMPACT><dl COMPACT><dt>&lt; 0
 </dt><dd>Implementation dependent (not used in NCAR GKS-0A)
 </dd><dt>1
 </dt><dd>Solid line (default)

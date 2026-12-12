@@ -63,7 +63,7 @@ description: "dstemr.f –"
  floating-point standard in their handling of infinities and NaNs.
  This permits the use of efficient inner loops avoiding a check for
  zero divisors.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>JOBZ</i> </dd>
@@ -192,7 +192,7 @@ description: "dstemr.f –"
  Here, the digit X = ABS( IINFO ) &lt; 10, where IINFO is
  the nonzero error code returned by DLARRE or
  DLARRV, respectively.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -205,10 +205,10 @@ description: "dstemr.f –"
 <p> <code>Contributors: </code></p>
 <dl COMPACT>
 <dd>Beresford Parlett, University of California, Berkeley, USA </dd>
-<p>&nbsp;<wbr>Jim Demmel, University of California, Berkeley, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Inderjit Dhillon, University of Texas, Austin, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Osni Marques, LBNL/NERSC, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Christof Voemel, University of California, Berkeley, USA&nbsp;<wbr></dl>
+<p>&nbsp;Jim Demmel, University of California, Berkeley, USA&nbsp; </p>
+<p>&nbsp;Inderjit Dhillon, University of Texas, Austin, USA&nbsp; </p>
+<p>&nbsp;Osni Marques, LBNL/NERSC, USA&nbsp; </p>
+<p>&nbsp;Christof Voemel, University of California, Berkeley, USA&nbsp;</dl>
 <p> Definition at line 311 of file dstemr.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

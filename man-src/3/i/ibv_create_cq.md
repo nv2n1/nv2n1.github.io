@@ -32,5 +32,4 @@ int ibv_destroy_cq(struct ibv_cq *cq);
 <h2>AUTHORS</h2>
 <dl>
 <dt>Dotan Barak &lt;dotanba [at] gmail.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

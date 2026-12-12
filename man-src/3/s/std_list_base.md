@@ -24,7 +24,7 @@ description: "std::_List_base< _Tp, _Alloc > –"
 <h3>Protected Types</h3>
 <p>typedef _Alloc::template<br/>
  rebind&lt; <code>_List_node</code>&lt; _Tp &gt; </p>
-<p>&nbsp;<wbr>&gt;::other&nbsp;<wbr><code>_Node_alloc_type</code>&quot; </p>
+<p>&nbsp;&gt;::other&nbsp;<code>_Node_alloc_type</code>&quot; </p>
 <p> typedef _Alloc::template<br/>
  rebind&lt; _Tp &gt;::other <code>_Tp_alloc_type</code>&quot;</p>
 <h3>Protected Member Functions</h3>

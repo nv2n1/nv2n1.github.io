@@ -18,15 +18,13 @@ description: "mkfs.xfs – construct an XFS filesystem"
 <dd><code>mkfs.xfs /dev/sda1</code></dd></dl>
 <p> The metadata log can be placed on another device to reduce the number of disk seeks. To create a filesystem on the first partition on the first SCSI disk with a 10MiB log located on the first partition on the second SCSI disk, use:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>mkfs.xfs -l logdev=/dev/sdb1,size=10m /dev/sda1</code></dt></dl>
 </dl>
 <dd>Each of the <i>option</i> elements in the argument list above can be given as multiple comma-separated suboptions if multiple suboptions apply to the same option. Equivalently, each main option can be given multiple times with different suboptions. For example, <code>-l internal,size=10m</code> and <code>-l internal -l size=10m</code> are equivalent. </dd>
 <p> In the descriptions below, sizes are given in sectors, bytes, blocks, kilobytes, megabytes, gigabytes, etc. Sizes are treated as hexadecimal if prefixed by 0x or 0X, octal if prefixed by 0, or decimal otherwise. The following lists possible multiplication suffixes:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>s</code>&nbsp;&#8211; multiply by sector size (default = 512, see <code>-s</code></dt>
 <dd>option below).</dd>
 <dt> <code>b</code>&nbsp;&#8211; multiply by filesystem block size (default = 4K, see <code>-b</code></dt>
@@ -49,8 +47,7 @@ description: "mkfs.xfs – construct an XFS filesystem"
 <dt><code>-m</code><i> global_metadata_options</i></dt>
 <dd>These options specify metadata format options that either apply to the entire filesystem or aren&#8217;t easily characterised by a specific functionality group. The valid <i>global_metadata_options</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>crc=</code><i>value</i></dt>
 <dd>This is used to create a filesystem which maintains and checks CRC information in all metadata objects on disk. The value is either 0 to disable the feature, or 1 to enable the use of CRCs.</dd>
 <dd>CRCs enable enhanced error detection due to hardware issues, whilst the format changes also improves crash recovery algorithms and the ability of various tools to validate and repair metadata corruptions when they are found. The CRC algorithm used is CRC32c, so the overhead is dependent on CPU architecture as some CPUs have hardware acceleration of this algorithm. Typically the overhead of calculating and checking the CRCs is not noticeable in normal operation.</dd>
@@ -73,8 +70,7 @@ description: "mkfs.xfs – construct an XFS filesystem"
 <dt><code>-d</code><i> data_section_options</i></dt>
 <dd>These options specify the location, size, and other parameters of the data section of the filesystem. The valid <i>data_section_options</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>agcount=</code><i>value</i></dt>
 <dd>This is used to specify the number of allocation groups. The data section of the filesystem is divided into allocation groups to improve the performance of XFS. More allocation groups imply that more parallelism can be achieved when allocating blocks and inodes. The minimum allocation group size is 16 MiB; the maximum size is just under 1 TiB. The data section of the filesystem is divided into <i>value</i> allocation groups (default value is scaled automatically based on the underlying device size).</dd>
 <dt><code>agsize=</code><i>value</i></dt>
@@ -103,8 +99,7 @@ description: "mkfs.xfs – construct an XFS filesystem"
 <dd>This option specifies the inode size of the filesystem, and other inode allocation parameters. The XFS inode contains a fixed-size part and a variable-size part. The variable-size part, whose size is affected by this option, can contain: directory data, for small directories; attribute data, for small attribute sets; symbolic link data, for small symbolic links; the extent list for the file, for files with a small number of extents; and the root of a tree describing the location of extents for the file, for files with a large number of extents.</dd>
 <dd>The valid <i>inode_options</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>size=</code><i>value</i><code> | log=</code><i>value</i><code> | perblock=</code><i>value</i></dt>
 <dd>The inode size is specified either as a <i>value</i> in bytes with <code>size=</code>, a base two logarithm <i>value</i> with <code>log=</code>, or as the number fitting in a filesystem block with <code>perblock=</code>. The minimum (and default) <i>value</i> is 256 bytes without crc, 512 bytes with crc enabled. The maximum <i>value</i> is 2048 (2 KiB) subject to the restriction that the inode size cannot exceed one half of the filesystem block size.</dd>
 <dd>XFS uses 64-bit inode numbers internally; however, the number of significant bits in an inode number is affected by filesystem geometry. In practice, filesystem size and inode size are the predominant factors. The Linux kernel (on 32 bit hardware platforms) and most applications cannot currently handle inode numbers greater than 32 significant bits, so if no inode size is given on the command line, <code>mkfs.xfs</code> will attempt to choose a size such that inode numbers will be &lt; 32 bits. If an inode size is specified, or if a filesystem is sufficiently large, <code>mkfs.xfs</code> will warn if this will create inode numbers &gt; 32 significant bits.</dd>
@@ -127,8 +122,7 @@ description: "mkfs.xfs – construct an XFS filesystem"
 <dt><code>-l</code><i> log_section_options</i></dt>
 <dd>These options specify the location, size, and other parameters of the log section of the filesystem. The valid <i>log_section_options</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>internal[=</code><i>value</i><code>]</code></dt>
 <dd>This is used to specify that the log section is a piece of the data section instead of being another device or logical volume. The <i>value</i> is either 0 or 1, with 1 signifying that the log is internal. If the <i>value</i> is omitted, 1 is assumed.</dd>
 <dt><code>logdev=</code><i>device</i></dt>
@@ -152,8 +146,7 @@ description: "mkfs.xfs – construct an XFS filesystem"
 <dt><code>-n</code><i> naming_options</i></dt>
 <dd>These options specify the version and size parameters for the naming (directory) area of the filesystem. The valid <i>naming_options</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>size=</code><i>value</i><code> | log=</code><i>value</i></dt>
 <dd>The block size is specified either as a <i>value</i> in bytes with <code>size=</code>, or as a base two logarithm <i>value</i> with <code>log=</code>. The block size must be a power of 2 and cannot be less than the filesystem block size. The default size <i>value</i> for version 2 directories is 4096 bytes (4 KiB), unless the filesystem block size is larger than 4096, in which case the default <i>value</i> is the filesystem block size. For version 1 directories the block size is the same as the filesystem block size.</dd>
 <dt><code>version=</code><i>value</i></dt>
@@ -164,7 +157,7 @@ description: "mkfs.xfs – construct an XFS filesystem"
 <dd>This feature allows the inode type to be stored in the directory structure so that the <code><a href="/docs/linux/man/3-readdir/">readdir</a></code>(3) and <code><a href="/docs/linux/man/2-getdents/">getdents</a></code>(2) do not need to look up the inode to determine the inode type. </dd>
 <p> The <i>value</i> is either 0 or 1, with 1 signifying that filetype information will be stored in the directory structure. The default value is 1. </p>
 <p> When CRCs are enabled (the default), the ftype functionality is always enabled, and cannot be turned off.</p>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt><code>-p</code><i> protofile</i></dt>
 <dd>If the optional <code>-p</code><i> protofile</i> argument is given, <code>mkfs.xfs</code> uses <i>protofile</i> as a prototype file and takes its directions from that file. The blocks and inodes specifiers in the <i>protofile</i> are provided for backwards compatibility, but are otherwise unused. The syntax of the protofile is defined by a number of tokens separated by spaces or newlines. Note that the line numbers are not part of the syntax but are meant to help you in the following discussion of the file contents. </dd>
@@ -188,12 +181,12 @@ description: "mkfs.xfs – construct an XFS filesystem"
 <dd>The lines 3 through 11 specify the files and directories you want to include in this filesystem. Line 3 defines the root directory. Other directories and files that you want in the filesystem are indicated by lines 4 through 6 and lines 8 through 10. Line 11 contains symbolic link syntax.</dd>
 <dd>Notice the dollar sign (<code>$</code>) syntax on line 7. This syntax directs the <code>mkfs.xfs</code> command to terminate the branch of the filesystem it is currently on and then continue from the directory specified by the next line, in this case line 8. It must be the last character on a line. The colon on line 12 introduces a comment; all characters up until the following newline are ignored. Note that this means you cannot have a file in a prototype file whose name contains a colon. The <code>$</code> on lines 13 and 14 end the process, since no additional specifications follow.</dd>
 <dd>File specifications provide the following:</dd>
-<dd>&nbsp;<wbr>&nbsp;*&nbsp;file mode </dd>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;user ID </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;group ID </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;the file&#8217;s beginning contents</dl>
+<dd>&nbsp;&nbsp;*&nbsp;file mode </dd>
+<p>&nbsp;&nbsp;*&nbsp;user ID </p>
+<p>&nbsp;&nbsp;*&nbsp;group ID </p>
+<p>&nbsp;&nbsp;*&nbsp;the file&#8217;s beginning contents</dl>
 <dl>
-<dd>A 6-character string defines the mode for a file. The first character of this string defines the file type. The character range for this first character is <code>-bcdpl.</code> A file may be a regular file, a block special file, a character special file, directory files, named pipes (first-in, first out files), and symbolic links. The second character of the mode string is used to specify setuserID mode, in which case it is <code>u</code>. If setuserID mode is not specified, the second character is <code>&#8211;</code>. The third character of the mode string is used to specify the setgroupID mode, in which case it is <code>g</code>. If setgroupID mode is not specified, the third character is <code>&#8211;</code>. The remaining characters of the mode string are a three digit octal number. This octal number defines the owner, group, and other read, write, and execute permissions for the file, respectively. For more information on file permissions, see the <code><a href="/docs/linux/man/1-chmod/">chmod</a></code>(1) command.</dd>
+<dd>A 6-character string defines the mode for a file. The first character of this string defines the file type. The character range for this first character is <code>-bcdpl.</code> A file may be a regular file, a block special file, a character special file, directory files, named pipes (first-in, first out files), and symbolic links. The second character of the mode string is used to specify setuserID mode, in which case it is <code>u</code>. If setuserID mode is not specified, the second character is <code>--</code>. The third character of the mode string is used to specify the setgroupID mode, in which case it is <code>g</code>. If setgroupID mode is not specified, the third character is <code>--</code>. The remaining characters of the mode string are a three digit octal number. This octal number defines the owner, group, and other read, write, and execute permissions for the file, respectively. For more information on file permissions, see the <code><a href="/docs/linux/man/1-chmod/">chmod</a></code>(1) command.</dd>
 <dd>Following the mode character string are two decimal number tokens that specify the user and group IDs of the file&#8217;s owner.</dd>
 <dd>In a regular file, the next token specifies the pathname from which the contents and size of the file are copied. In a block or character special file, the next token are two decimal numbers that specify the major and minor device numbers. When a file is a symbolic link, the next token specifies the contents of the link. </dd>
 <p> When the file is a directory, the <code>mkfs.xfs</code> command creates the entries <code>dot</code> (.) and <code>dot-dot</code> (..) and then reads the list of names and file specifications in a recursive manner for all of the entries in the directory. A scan of the protofile is always terminated with the dollar ( <code>$</code> ) token.</p>
@@ -202,8 +195,7 @@ description: "mkfs.xfs – construct an XFS filesystem"
 <dt><code>-r</code><i> realtime_section_options</i></dt>
 <dd>These options specify the location, size, and other parameters of the real-time section of the filesystem. The valid <i>realtime_section_options</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>rtdev=</code><i>device</i></dt>
 <dd>This is used to specify the <i>device</i> which should contain the real-time section of the filesystem. The suboption value is the name of a block device.</dd>
 <dt><code>extsize=</code><i>value</i></dt>

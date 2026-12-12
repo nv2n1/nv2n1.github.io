@@ -5,6 +5,7 @@ name: "pods"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pods/"
+description: "pods - print out all pod paths"
 ---
 
 pods - print out all pod paths 

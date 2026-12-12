@@ -5,6 +5,7 @@ name: "zrun"
 section: "1"
 letter: "z"
 url: "/docs/linux/man/1-zrun/"
+description: "zrun - automatically uncompress arguments to command"
 ---
 
 zrun - automatically uncompress arguments to command 

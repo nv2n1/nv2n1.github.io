@@ -21,12 +21,10 @@ description: "XClearArea, XClearWindow – clear area or window"
 <dt><i>w</i></dt>
 <dd>Specifies the window.</dd>
 <dt><i>width</i></dt>
-<dd>
-</dd><dt><i>height</i></dt>
+<dt><i>height</i></dt>
 <dd>Specify the width and height, which are the dimensions of the rectangle.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the x and y coordinates, which are relative to the origin of the window and specify the upper-left corner of the rectangle.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XClearArea</code> function paints a rectangular area in the specified window according to the specified dimensions with the window&#8217;s background pixel or pixmap. The subwindow-mode effectively is <code>ClipByChildren</code>. If width is zero, it is replaced with the current width of the window minus x. If height is zero, it is replaced with the current height of the window minus y. If the window has a defined background tile, the rectangle clipped by any children is filled with this tile. If the window has background <code>None</code>, the contents of the window are not changed. In either case, if exposures is <code>True</code>, one or more <code>Expose</code> events are generated for regions of the rectangle that are either visible or are being retained in a backing store. If you specify a window whose class is <code>InputOnly</code>, a <code>BadMatch</code> error results. </p>

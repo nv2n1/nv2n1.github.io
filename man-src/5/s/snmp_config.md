@@ -76,7 +76,7 @@ path to file must be either absolute, starting with '/',
 or relative. The relative path is then relative to the directory
 where the parent file with 'includeFile' directive resides.
 The included file name does not need to have '.conf' suffix.
-<dl><dt></dt><dd># include a all *.conf files in a directory
+<dl><dd># include a all *.conf files in a directory
 includeDir /etc/snmp/config.d
 </dd></dl>
 This will search specified directory for all files with '.conf'

@@ -10,13 +10,13 @@ description: "expr – evaluate expressions"
 
 <p> expr &#8211; evaluate expressions </p>
 <h2>SYNOPSIS</h2>
-<p> <code>expr</code> <i>,EXPRESSION/</i><br/>
- <code>expr</code> <i>,OPTION/</i></p>
+<p> <code>expr</code> <i>EXPRESSION</i><br/>
+ <code>expr</code> <i>OPTION</i></p>
 <h2>DESCRIPTION</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> Print the value of EXPRESSION to standard output. A blank line below separates increasing precedence groups. EXPRESSION may be:</p>
 <dl>
@@ -58,8 +58,7 @@ description: "expr – evaluate expressions"
 <dd> length of STRING</dd>
 <dt>+ TOKEN</dt>
 <dd> interpret TOKEN as a string, even if it is a</dd>
-<dt>
-</dt><dd> keyword like &#8216;match&#8217; or an operator like &#8216;/&#8217;</dd>
+<dd> keyword like &#8216;match&#8217; or an operator like &#8216;/&#8217;</dd>
 <dt>( EXPRESSION )</dt>
 <dd> value of EXPRESSION</dd></dl>
 <p> Beware that many operators need to be escaped or quoted for shells. Comparisons are arithmetic if both ARGs are numbers, else lexicographical. Pattern matches return the string matched between \( and \) or null; if \( and \) are not used, they return the number of characters matched or 0. </p>

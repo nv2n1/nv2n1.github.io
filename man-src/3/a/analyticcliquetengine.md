@@ -18,8 +18,7 @@ description: "QuantLib::AnalyticCliquetEngine – Pricing engine for Cliquet opt
 <p>Pricing engine for Cliquet options using analytical formulae. </p>
 <p> <code>Tests</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>the correctness of the returned value is tested by reproducing results available in literature.</dd>
 <dt>*</dt>

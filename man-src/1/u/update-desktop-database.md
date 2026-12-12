@@ -10,7 +10,7 @@ description: "update-desktop-database – Build cache database of MIME types han
 
 <p> update-desktop-database &#8211; Build cache database of MIME types handled by desktop files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>update-desktop-database [-q|&#8211;quiet] [-v|&#8211;verbose] [DIRECTORY&#8230;]</code></p>
+<p> <code>update-desktop-database [-q|--quiet] [-v|--verbose] [DIRECTORY&#8230;]</code></p>
 <h2>DESCRIPTION</h2>
 <p> The <i>update-desktop-database</i> program is a tool to build a cache database of the MIME types handled by desktop files. </p>
 <p> The cache database contains the list of MIME types that can be handled by desktop files, as well as, for each MIME type, a list of desktop files that can handle this MIME type. This cache database ease the work of applications that need to find an application that can open a document of a specific MIME type: those applications will not have to parse all the desktop files existing on the system, and can instead parse this cache database. </p>
@@ -30,23 +30,20 @@ description: "update-desktop-database – Build cache database of MIME types han
 <h2>EXAMPLE</h2>
 <p> Here is a simple example of a cache database:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 &nbsp;[MIME Cache]<br/>
 &nbsp;application/x-shellscript=gedit.desktop;<br/>
 &nbsp;text/plain=gedit.desktop;gvim.desktop;<br/>
 &nbsp;video/webm=totem.desktop;</dd></dl>
 <p> This cache database is created with three desktop files, each containing a <code>MimeType</code> key:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 &nbsp;<code>gedit.desktop</code>: MimeType=text/plain;application/x-shellscript;<br/>
 &nbsp;<code>gvim.desktop</code>: MimeType=text/plain;<br/>
 &nbsp;<code>totem.desktop</code>: MimeType=video/webm;</dd></dl>
 <h2>FILES</h2>
 <p> <code>$XDG_DATA_DIRS/applications/mimeinfo.cache</code></p>
 <dl>
-<dt>
-</dt><dd> This file is the cache database created by <i>update-desktop-database</i>.</dd></dl>
+<dd> This file is the cache database created by <i>update-desktop-database</i>.</dd></dl>
 <h2>BUGS</h2>
 <p> If you find bugs in the <i>update-desktop-database</i> program, please report these on <a rel="nofollow" href="https://bugs.freedesktop.org.">https://bugs.freedesktop.org.</a> </p>

@@ -21,7 +21,7 @@ description: "csyconv.f –"
 <pre> CSYCONV convert A given by TRF into L and D and vice-versa.
  Get Non-diag elements of D (returned in workspace) and 
  apply or reverse permutation done in TRF.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -54,7 +54,7 @@ description: "csyconv.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

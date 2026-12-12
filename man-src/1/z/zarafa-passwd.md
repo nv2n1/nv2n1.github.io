@@ -20,23 +20,19 @@ description: "zarafa-passwd – Change Zarafa user password."
 <p> zarafa-passwd needs an action command with the appropriate options. Valid actions are: </p>
 <p> <code>-u</code> <i>username</i></p>
 <dl>
-<dt>
-</dt><dd> Update the password. Valid parameters are: <i>[-p]</i> and <i>-o</i> </dd>
+<dd> Update the password. Valid parameters are: <i>[-p]</i> and <i>-o</i> </dd>
 <p> Default the password can be entered on the password prompt. The password will not be shown.</dl>
 <h2>OPTIONS</h2>
 <p> The options used by actions are as follows: </p>
 <p> <code>-p</code> <i>&#8216;new password&#8217;</i></p>
 <dl>
-<dt>
-</dt><dd> Set new password for a user. This option is only valid with the <i>-o</i>.</dd></dl>
+<dd> Set new password for a user. This option is only valid with the <i>-o</i>.</dd></dl>
 <p> <code>-o</code> <i>oldpassword</i></p>
 <dl>
-<dt>
-</dt><dd> old password of a user. This option is only valid with the <i>-p</i>.</dd></dl>
-<p> <code>&#8211;host</code>, <code>-h</code> <i>path</i></p>
+<dd> old password of a user. This option is only valid with the <i>-p</i>.</dd></dl>
+<p> <code>--host</code>, <code>-h</code> <i>path</i></p>
 <dl>
-<dt>
-</dt><dd> Connect to the Zarafa server through <i>path</i>, e.g. file:///path/to/socket. Default: file:///var/run/zarafa. This option can always be specified.</dd></dl>
+<dd> Connect to the Zarafa server through <i>path</i>, e.g. file:///path/to/socket. Default: file:///var/run/zarafa. This option can always be specified.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Zarafa.</p>
 <h2>SEE ALSO</h2>

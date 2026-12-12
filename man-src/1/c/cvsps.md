@@ -45,25 +45,25 @@ description: "CVSps – create patchset information from CVS"
 <dd> show very verbose parsing messages</dd>
 <dt><code>-t</code></dt>
 <dd> show some brief memory usage statistics</dd>
-<dt><code>&#8211;norc</code></dt>
+<dt><code>--norc</code></dt>
 <dd> when invoking cvs, ignore the .cvsrc file</dd>
-<dt><code>&#8211;summary-first</code></dt>
+<dt><code>--summary-first</code></dt>
 <dd> when multiple patchset diffs are being generated, put the patchset summary for all patchsets at the beginning of the output.</dd>
-<dt><code>&#8211;test-log &lt;captured cvs log file&gt;</code></dt>
+<dt><code>--test-log &lt;captured cvs log file&gt;</code></dt>
 <dd> for testing changes, you can capture cvs log output, then test against this captured file instead of hammering some poor CVS server</dd>
-<dt><code>&#8211;bkcvs</code></dt>
+<dt><code>--bkcvs</code></dt>
 <dd> (see note below) for use in parsing the BK-&gt;CVS tree log formats only. This enables some hacks which are not generally applicable.</dd>
-<dt><code>&#8211;no-rlog</code></dt>
+<dt><code>--no-rlog</code></dt>
 <dd> disable the use of rlog internally. Note: rlog is required for stable PatchSet numbering. Use with care.</dd>
-<dt><code>&#8211;diff-opts &lt;option string&gt;</code></dt>
+<dt><code>--diff-opts &lt;option string&gt;</code></dt>
 <dd> send a custom set of options to diff, for example to increase the number of context lines, or change the diff format.</dd>
-<dt><code>&#8211;cvs-direct (&#8211;no-cvs-direct)</code></dt>
+<dt><code>--cvs-direct (--no-cvs-direct)</code></dt>
 <dd> enable (disable) built-in cvs client code. This enables the &#8216;pipelining&#8217; of multiple requests over a single client, reducing the overhead of handshaking and authentication to one per PatchSet instead of one per file.</dd>
-<dt><code>&#8211;debuglvl &lt;bitmask&gt;</code></dt>
+<dt><code>--debuglvl &lt;bitmask&gt;</code></dt>
 <dd> enable various debug output channels.</dd>
 <dt><code>-Z &lt;compression&gt;</code></dt>
 <dd> A value 1-9 which specifies amount of compression. A value of 0 disables compression.</dd>
-<dt><code>&#8211;root &lt;cvsroot&gt;</code></dt>
+<dt><code>--root &lt;cvsroot&gt;</code></dt>
 <dd> Override the setting of CVSROOT (overrides working dir. and environment). For &#8211;cvs-direct only.</dd>
 <dt><code>-q</code></dt>
 <dd> Be quiet about warnings.</dd>
@@ -89,8 +89,7 @@ description: "CVSps – create patchset information from CVS"
 <h2>NOTE ON DATE FORMATS</h2>
 <p> All dates are reported in localtime. This can be overridden (as usual) using the TZ environment variable. Dates as arguments must be in the format &#8216;yyyy/mm/dd hh:mm:ss&#8217;; for example,</p>
 <dl>
-<dt>
-</dt><dd> $ cvsps -d &#8216;2004/05/01 00:00:00&#8217; -d &#8216;2004/07/07 12:00:00&#8217;</dd></dl>
+<dd> $ cvsps -d &#8216;2004/05/01 00:00:00&#8217; -d &#8216;2004/07/07 12:00:00&#8217;</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>cvs</code>(<code>1</code>), <code>ci</code>(<code>1</code>), <code>co</code>(<code>1</code>), <code>cvs</code>(<code>5</code>), <code>cvsbug</code>(<code>8</code>), <code>diff</code>(<code>1</code>), <code>grep</code>(<code>1</code>), <code>patch</code>(<code>1</code>), <code>rcs</code>(<code>1</code>), <code>rcsdiff</code>(<code>1</code>), <code>rcsmerge</code>(<code>1</code>), <code>rlog</code>(<code>1</code>).</p>
 <h2>REPORTING BUGS</h2>

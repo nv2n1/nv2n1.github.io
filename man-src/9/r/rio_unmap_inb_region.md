@@ -13,8 +13,7 @@ description: "rio_unmap_inb_region – – Unmap the inbound memory region"
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>Master port</dd></dl>
+<dd>Master port</dd></dl>
 <p> <i>lstart</i></p>
 <dl>
 <dd>physical address of memory region to be unmapped</dd></dl>

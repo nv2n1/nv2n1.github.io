@@ -26,7 +26,7 @@ description: "dump.f2fs – retrieve directory and file entries from an F2FS-for
 <dd>Specify a block address to retrieve its metadata information.</dd>
 <dt><code>-d</code><i> debug-level</i></dt>
 <dd>Specify the level of debugging options. The default number is 0, which shows basic debugging messages.</dd>
-<dt></dt></dl>
+</dl>
 <h2>Author</h2>
 <dd>Initial checking code was written by Byoung Geun Kim &lt;bgbg.kim [at] samsung.com&gt;.</dd>
 <h2>Availability</h2>

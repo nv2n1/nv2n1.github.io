@@ -83,14 +83,14 @@ description: "gammu-smsd-tables – description of tables for database backends 
  when message has been sent <code>DeliveryDateTime</code> (timestamp)<br/>
  Time of receiving delivery report (if it has been enabled). <code>Status</code> (enum(&#8216;SendingOK&#8217;, &#8216;SendingOKNoReport&#8217;, &#8216;SendingError&#8217;, &#8216;DeliveryOK&#8217;, &#8216;DeliveryFailed&#8217;, &#8216;DeliveryPending&#8217;, &#8216;DeliveryUnknown&#8217;, &#8216;Error&#8217;))<br/>
  Status of message sending. SendingError mens that phone failed to send the message, Error indicates some other error while processing message.<br/>
-&nbsp;<wbr><code>SendingOK</code>&nbsp;<wbr>&#8211; Message has been sent, waiting for delivery report.<br/>
-&nbsp;<wbr><code>SendingOKNoReport</code>&nbsp;<wbr>&#8211; Message has been sent without asking for delivery report.<br/>
-&nbsp;<wbr><code>SendingError</code>&nbsp;<wbr>&#8211; Sending has failed.<br/>
-&nbsp;<wbr><code>DeliveryOK</code>&nbsp;<wbr>&#8211; Delivery report arrived and reported success.<br/>
-&nbsp;<wbr><code>DeliveryFailed</code>&nbsp;<wbr>&#8211; Delivery report arrived and reports failure.<br/>
-&nbsp;<wbr><code>DeliveryPending</code>&nbsp;<wbr>&#8211; Delivery report announced pending deliver.<br/>
-&nbsp;<wbr><code>DeliveryUnknown</code>&nbsp;<wbr>&#8211; Delivery report reported unknown status.<br/>
-&nbsp;<wbr><code>Error</code>&nbsp;<wbr>&#8211; Some other error happened during sending&nbsp;<wbr>(usually bug in SMSD). <code>StatusError</code> (integer)<br/>
+&nbsp;<code>SendingOK</code>&nbsp;&#8211; Message has been sent, waiting for delivery report.<br/>
+&nbsp;<code>SendingOKNoReport</code>&nbsp;&#8211; Message has been sent without asking for delivery report.<br/>
+&nbsp;<code>SendingError</code>&nbsp;&#8211; Sending has failed.<br/>
+&nbsp;<code>DeliveryOK</code>&nbsp;&#8211; Delivery report arrived and reported success.<br/>
+&nbsp;<code>DeliveryFailed</code>&nbsp;&#8211; Delivery report arrived and reports failure.<br/>
+&nbsp;<code>DeliveryPending</code>&nbsp;&#8211; Delivery report announced pending deliver.<br/>
+&nbsp;<code>DeliveryUnknown</code>&nbsp;&#8211; Delivery report reported unknown status.<br/>
+&nbsp;<code>Error</code>&nbsp;&#8211; Some other error happened during sending&nbsp;(usually bug in SMSD). <code>StatusError</code> (integer)<br/>
  Status of delivery from delivery report message, codes are defined in GSM specification. <code>Text</code> (text)<br/>
  SMS text encoded using hex values <code>DestinationNumber</code> (varchar(20))<br/>
  decoded destination number for SMS <code>Coding</code> (enum(&#8216;Default_No_Compression&#8217;, &#8216;Unicode_No_Compression&#8217;, &#8216;8bit&#8217;, &#8216;Default_Compression&#8217;, &#8216;Unicode_Compression&#8217;))<br/>
@@ -120,8 +120,8 @@ description: "gammu-smsd-tables – description of tables for database backends 
 <h2>Example</h2>
 <h3>Creating tables</h3>
 <p>SQL scripts to create all needed tables for most databases are included in Gammu documentation (docs/sql). As well as some PHP scripts interacting with the database. For example to create SQLite tables, issue following command:<br/>
-&nbsp;<wbr><br/>
-&nbsp;<wbr>sqlite3 smsd.db&nbsp;<wbr>&lt;&nbsp;<wbr>docs/sql/sqlite.sql</p>
+&nbsp;<br/>
+&nbsp;sqlite3 smsd.db&nbsp;&lt;&nbsp;docs/sql/sqlite.sql</p>
 <h3>Injecting a message using SQL</h3>
 <p>To send a message, you can either use <a href="/docs/linux/man/1-gammu-smsd-inject/">gammu-smsd-inject</a>(1), which does all the magic for you, or you can insert the message manually. The simplest example is short text message: </p>
 <pre><code>INSERT INTO outbox (
@@ -137,35 +137,35 @@ Coding
 );</code></pre>
 <h3>Injecting long message using SQL</h3>
 <p>Inserting multipart messages is a bit more tricky, you need to construct also UDH header. For example long text message would look like (please note that each UDH needs to contain number of parts and sequence position as last two bytes, the D3 value in example is message reference number, it can be anything):<br/>
-&nbsp;<wbr>INSERT INTO outbox&nbsp;<wbr>(<br/>
-&nbsp;<wbr>&nbsp;<wbr>CreatorID,<br/>
-&nbsp;<wbr>&nbsp;<wbr>MultiPart,<br/>
-&nbsp;<wbr>&nbsp;<wbr>DestinationNumber,<br/>
-&nbsp;<wbr>&nbsp;<wbr>UDH,<br/>
-&nbsp;<wbr>&nbsp;<wbr>TextDecoded,<br/>
-&nbsp;<wbr>&nbsp;<wbr>Coding<br/>
-&nbsp;<wbr>)&nbsp;<wbr>VALUES&nbsp;<wbr>(<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8216;Gammu 1.23.91&#8217;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8216;true&#8217;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8216;123465&#8217;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8216;050003D30201&#8217;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8216;Mqukqirip ya konej eqniu rejropocejor hugiygydewl tfej nrupxujob xuemymiyliralj. Te tvyjuh qaxumur ibewfoiws zuucoz tdygu gelum L ejqigqesykl kya jdytbez&#8217;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8216;Default_No_Compression&#8217;<br/>
-&nbsp;<wbr>)<br/>
-&nbsp;<wbr>INSERT INTO outbox_multipart&nbsp;<wbr>(<br/>
-&nbsp;<wbr>&nbsp;<wbr>SequencePosition,<br/>
-&nbsp;<wbr>&nbsp;<wbr>UDH,<br/>
-&nbsp;<wbr>&nbsp;<wbr>Class,<br/>
-&nbsp;<wbr>&nbsp;<wbr>TextDecoded,<br/>
-&nbsp;<wbr>&nbsp;<wbr>ID,<br/>
-&nbsp;<wbr>&nbsp;<wbr>Coding<br/>
-&nbsp;<wbr>)&nbsp;<wbr>VALUES&nbsp;<wbr>(<br/>
-&nbsp;<wbr>&nbsp;<wbr>2,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8216;050003D30202&#8217;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8216;u xewz qisubevumxyzk ufuylehyzc. Nse xobq dfolizygqysj t bvowsyhyhyemim ovutpapeaempye giuuwbib.&#8217;,&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;ID_OF_INSERTED_RECORD_IN_OUBOX_TABLE&gt;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8216;Default_No_Compression&#8217;<br/>
-&nbsp;<wbr>) </p>
+&nbsp;INSERT INTO outbox&nbsp;(<br/>
+&nbsp;&nbsp;CreatorID,<br/>
+&nbsp;&nbsp;MultiPart,<br/>
+&nbsp;&nbsp;DestinationNumber,<br/>
+&nbsp;&nbsp;UDH,<br/>
+&nbsp;&nbsp;TextDecoded,<br/>
+&nbsp;&nbsp;Coding<br/>
+&nbsp;)&nbsp;VALUES&nbsp;(<br/>
+&nbsp;&nbsp;&#8216;Gammu 1.23.91&#8217;,<br/>
+&nbsp;&nbsp;&#8216;true&#8217;,<br/>
+&nbsp;&nbsp;&#8216;123465&#8217;,<br/>
+&nbsp;&nbsp;&#8216;050003D30201&#8217;,<br/>
+&nbsp;&nbsp;&#8216;Mqukqirip ya konej eqniu rejropocejor hugiygydewl tfej nrupxujob xuemymiyliralj. Te tvyjuh qaxumur ibewfoiws zuucoz tdygu gelum L ejqigqesykl kya jdytbez&#8217;,<br/>
+&nbsp;&nbsp;&#8216;Default_No_Compression&#8217;<br/>
+&nbsp;)<br/>
+&nbsp;INSERT INTO outbox_multipart&nbsp;(<br/>
+&nbsp;&nbsp;SequencePosition,<br/>
+&nbsp;&nbsp;UDH,<br/>
+&nbsp;&nbsp;Class,<br/>
+&nbsp;&nbsp;TextDecoded,<br/>
+&nbsp;&nbsp;ID,<br/>
+&nbsp;&nbsp;Coding<br/>
+&nbsp;)&nbsp;VALUES&nbsp;(<br/>
+&nbsp;&nbsp;2,<br/>
+&nbsp;&nbsp;&#8216;050003D30202&#8217;,<br/>
+&nbsp;&nbsp;&#8216;u xewz qisubevumxyzk ufuylehyzc. Nse xobq dfolizygqysj t bvowsyhyhyemim ovutpapeaempye giuuwbib.&#8217;,&nbsp;<br/>
+&nbsp;&nbsp;&lt;ID_OF_INSERTED_RECORD_IN_OUBOX_TABLE&gt;,<br/>
+&nbsp;&nbsp;&#8216;Default_No_Compression&#8217;<br/>
+&nbsp;) </p>
 <h2>See Also</h2>
 <p>Database backends: <a href="/docs/linux/man/7-gammu-smsd-mysql/">gammu-smsd-mysql</a>(7), <a href="/docs/linux/man/7-gammu-smsd-pgsql/">gammu-smsd-pgsql</a>(7), <a href="/docs/linux/man/7-gammu-smsd-dbi/">gammu-smsd-dbi</a>(7) </p>
 <p> <a href="/docs/linux/man/1-gammu-smsd/">gammu-smsd</a>(1), <a href="/docs/linux/man/5-gammu-smsdrc/">gammu-smsdrc</a>(5), <a href="/docs/linux/man/1-gammu/">gammu</a>(1), <a href="/docs/linux/man/5-gammurc/">gammurc</a>(5)</p>

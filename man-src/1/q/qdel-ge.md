@@ -35,8 +35,7 @@ description: "qdel – delete Grid Engine jobs from queues"
 <dd> If set, specifies the default Grid Engine cell. To address a Grid Engine cell <i>qdel</i> uses (in the order of precedence): </dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> The name of the cell specified in the environment variable GE_CELL, if it is set. </dd>
+<dd> The name of the cell specified in the environment variable GE_CELL, if it is set. </dd>
 <p> The name of the default cell, i.e. <code>default</code>. </p>
 </dl>
 </dl>

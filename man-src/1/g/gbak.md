@@ -22,20 +22,16 @@ description: "gbak — backup /restore Firebird database"
 <dt><code>-user</code> <i>string</i></dt>
 <dd> User name to use when connecting to the database.</dd>
 <dt><code>-ro</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>-role</code> <i>string</i></dt>
+<dt><code>-role</code> <i>string</i></dt>
 <dd> SQL role to use when connecting to theh database.</dd>
 <dt><code>-pas</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>-password</code> <i>string</i></dt>
+<dt><code>-password</code> <i>string</i></dt>
 <dd> Password to use when connecting to the database.</dd>
 <dt><code>-se</code></dt>
-<dd>
-</dd><dt><code>-service</code></dt>
+<dt><code>-service</code></dt>
 <dd> Use services manager when talking to the database.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>-verify</code></dt>
+<dt><code>-verify</code></dt>
 <dd> Report each action. </dd>
 <p> Displays verbose information about what metadata is being processed, what table is being backed up/restored and how many records are processed.</p>
 <dt><code>-y</code> <i>string</i></dt>
@@ -45,95 +41,75 @@ description: "gbak — backup /restore Firebird database"
 <h2>BACKUP OPTIONS</h2>
 <dl>
 <dt><code>-b</code></dt>
-<dd>
-</dd><dt><code>-backup_database</code></dt>
+<dt><code>-backup_database</code></dt>
 <dd> Turns on backup mode.</dd>
 <dt><code>-co</code></dt>
-<dd>
-</dd><dt><code>-convert</code></dt>
+<dt><code>-convert</code></dt>
 <dd> Converts external tables into tables. </dd>
 <p> Normally external tables are ignored during backup and restore. With the <code>-convert</code> option external tables are included in the backup as any other regular table. When such a backup is restored, these previously external tables are created as regular tables.</p>
 <dt><code>-fa</code> <i>number</i></dt>
-<dd>
-</dd><dt><code>-factor</code> <i>number</i></dt>
+<dt><code>-factor</code> <i>number</i></dt>
 <dd> Blocking factor. Output is written in block of <i>number</i> bytes. Useful when backing up to a tape.</dd>
 <dt><code>-g</code></dt>
-<dd>
-</dd><dt><code>-garbage_collect</code></dt>
+<dt><code>-garbage_collect</code></dt>
 <dd> Inhibits garbage collection. </dd>
 <p> Normally Firebird runs a garbage collector when reading through the tables. Since the backup process reads all the tables, this forces garbage collection of the whole database. Using this switch speeds up the backup process and also can help in some cases of backing up damaged databases.</p>
 <dt><code>-ig</code></dt>
-<dd>
-</dd><dt><code>-ignore</code></dt>
+<dt><code>-ignore</code></dt>
 <dd> Ignores records with bad checksums. </dd>
 <p> This option should be used only when backing up damaged databases.</p>
 <dt><code>-l</code></dt>
-<dd>
-</dd><dt><code>-limbo</code></dt>
+<dt><code>-limbo</code></dt>
 <dd> Ignores transactions in limbo.</dd>
 <dt><code>-m</code></dt>
-<dd>
-</dd><dt><code>-metadata_only</code></dt>
+<dt><code>-metadata_only</code></dt>
 <dd> Backs up metadata only. No table content is included in the backup.</dd>
 <dt><code>-nt</code></dt>
 <dd> Uses non-transportable backup format. </dd>
 <p> Non-transportable backups can be restored only on machines using the same byte order.</p>
 <dt><code>-o</code></dt>
-<dd>
-</dd><dt><code>-old_descriptions</code></dt>
+<dt><code>-old_descriptions</code></dt>
 <dd> Saves old-style metadata descriptions.</dd></dl>
 <h2>RESTORE OPTIONS</h2>
 <dl>
 <dt><code>-c</code></dt>
-<dd>
-</dd><dt><code>-create</code></dt>
+<dt><code>-create</code></dt>
 <dd> Turns on restore mode. </dd>
 <p> <i>target</i> database will be created and must not exist.</p>
 <dt><code>-r</code> [<code>o</code>]</dt>
-<dd>
-</dd><dt><code>-recreate_database</code> [<code>overwrite</code>]</dt>
+<dt><code>-recreate_database</code> [<code>overwrite</code>]</dt>
 <dd> Like <code>-create_database</code>, but by adding <tt>&quot;overwrite&quot;</tt> any existing database is overwritten.</dd>
 <dt><code>-rep</code></dt>
-<dd>
-</dd><dt><code>-replace_database</code></dt>
+<dt><code>-replace_database</code></dt>
 <dd> Turns on restore mode. Target database is overwritten if it exists.</dd>
 <dt><code>-bu</code> <i>number</i></dt>
-<dd>
-</dd><dt><code>-buffers</code> <i>number</i></dt>
+<dt><code>-buffers</code> <i>number</i></dt>
 <dd> When creating target database, ignore information about database buffers stored in the backup and use specified number.</dd>
 <dt><code>-e</code></dt>
-<dd>
-</dd><dt><code>-expand</code></dt>
+<dt><code>-expand</code></dt>
 <dd> Normally, Firebird uses RLE compression for strings when storing them on disk. This option turns this compression off.</dd>
 <dt><code>-i</code></dt>
-<dd>
-</dd><dt><code>-inactive</code></dt>
+<dt><code>-inactive</code></dt>
 <dd> Restore indexes in inactive state. This can be used to restore a backup, containing data inconsistent with foreign key/unique constraints. </dd>
 <p> Note that since version 3.0 gbak leaves any problematic indices in inactive state automatically.</p>
 <dt><code>-k</code></dt>
-<dd>
-</dd><dt><code>-kill</code></dt>
+<dt><code>-kill</code></dt>
 <dd> Does not restore database shadow files.</dd>
 <dt><code>-mo</code> <i>access</i></dt>
-<dd>
-</dd><dt><code>-mode</code> <i>access</i></dt>
+<dt><code>-mode</code> <i>access</i></dt>
 <dd> Restores the database with given <i>access</i>. </dd>
 <p> Valid values for <i>access</i> are <tt>&quot;read_only&quot;</tt> and <tt>&quot;read_write&quot;</tt>. The default is to restore the database with its original access mode.</p>
 <dt><code>-n</code></dt>
-<dd>
-</dd><dt><code>-no_validity</code></dt>
+<dt><code>-no_validity</code></dt>
 <dd> Restores the database without its validity constraints. This includes foreign key, unique and check constraints. Useful for restoring a backup, containing inconsistent data.</dd>
 <dt><code>-o</code></dt>
-<dd>
-</dd><dt><code>-one_at_a_time</code></dt>
+<dt><code>-one_at_a_time</code></dt>
 <dd> Commits restoring transaction after each table.</dd>
 <dt><code>-p</code> <i>number</i></dt>
-<dd>
-</dd><dt><code>-page_size</code> <i>number</i></dt>
+<dt><code>-page_size</code> <i>number</i></dt>
 <dd> Override page size stored in the backup. Valid values are 1024, 2048, 4096, 8192, 16384 and 32768.</dd>
 <dt><code>-use_</code></dt>
-<dd>
-</dd><dt><code>-use_all_space</code></dt>
+<dt><code>-use_all_space</code></dt>
 <dd> Normally, Fireburd reserves some space on each data page for further use. This reserved space is used for newly inserted data and for keeping older versions of the data. Having space reserved for this purpose &#8220;near&#8221; to the data speeds up modifications. If the database will be used mainly for read operations, specifying this option will save disk space.</dd>
 <dt><code>-fix_fss_metadata</code> <i>string</i></dt>
 <dd> When restoring metadata, in case it is not valid UTF8, try to convert it from the specified character set. Useful when table descriptions are given in some national non-UTF8 encoding, which was possible with Firebird before version 2.5.</dd>

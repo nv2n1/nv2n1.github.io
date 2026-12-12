@@ -17,7 +17,7 @@ description: "jv-convert – Convert file from one encoding to another"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>--encoding</code><i>name</i></dt>
-<dd>  </dd>
+
 <dt><code>--from</code><i>name</i></dt>
 <dd> <p> Use <i>name</i> as the input encoding. The default is the current locale&#8217;s encoding. </p>
  </dd>

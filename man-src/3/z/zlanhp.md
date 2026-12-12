@@ -36,7 +36,7 @@ description: "zlanhp.f –"
  normI denotes the infinity norm of a matrix (maximum row sum) and
  normF denotes the Frobenius norm of a matrix (square root of sum of
  squares). Note that max(abs(A(i,j))) is not a consistent matrix norm.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>NORM</i> </dd>
@@ -66,7 +66,7 @@ description: "zlanhp.f –"
 <pre> WORK is DOUBLE PRECISION array, dimension (MAX(1,LWORK)),
  where LWORK &gt;= N when NORM = 'I' or '1' or 'O'; otherwise,
  WORK is not referenced.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

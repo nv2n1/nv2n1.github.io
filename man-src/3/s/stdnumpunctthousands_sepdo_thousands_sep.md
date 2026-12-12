@@ -43,9 +43,9 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;default locale: 12345678<br/>
-&nbsp;<wbr>&nbsp;locale with modified numpunct: 1 2 3 4 5 6 7 8</p>
+<p>&nbsp;&nbsp;default locale: 12345678<br/>
+&nbsp;&nbsp;locale with modified numpunct: 1 2 3 4 5 6 7 8</p>
 <h2>See also</h2>
 <p>do_grouping provides the numbers of digits between each pair of thousands separators<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function)</i><br/>
 <code>[virtual]</code> </p>

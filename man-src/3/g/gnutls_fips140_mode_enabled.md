@@ -15,7 +15,7 @@ description: "gnutls_fips140_mode_enabled – API function"
 <h2>ARGUMENTS</h2>
 <dl>
 <dt> void</dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> Checks whether this library is in FIPS140 mode.</p>
 <h2>RETURNS</h2>

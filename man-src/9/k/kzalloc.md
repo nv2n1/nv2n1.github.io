@@ -4,6 +4,7 @@ name: "kzalloc"
 section: "9"
 letter: "k"
 url: "/docs/linux/man/9-kzalloc/"
+description: "kzalloc - allocate memory. The memory is set to zero."
 ---
 
 kzalloc - allocate memory. The memory is set to zero.
@@ -15,7 +16,7 @@ kzalloc - allocate memory. The memory is set to zero.
 <h2>Arguments</h2>
 
 <i>size</i>
-<dl><dd></dd><dd>how many bytes of memory are required.</dd></dl>
+<dl><dd>how many bytes of memory are required.</dd></dl>
  
 
  <i>flags</i>

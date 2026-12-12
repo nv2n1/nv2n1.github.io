@@ -5,6 +5,7 @@ name: "perlos2"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlos2/"
+description: "perlos2 - Perl under OS/2, DOS, Win0.3*, Win0.95 and WinNT."
 ---
 
 perlos2 - Perl under OS/2, DOS, Win0.3*, Win0.95 and WinNT. 
@@ -629,8 +630,7 @@ Failed Test Status Wstat Total Fail Failed List of failed-- -- -- -- -- -- -- --
  The reasons for most important skipped tests are:
 <dl>
 <dt><i>op/fs.t</i>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt>18
 </dt><dd> Checks <tt>&quot;atime&quot;</tt> and <tt>&quot;mtime&quot;</tt> of <tt>&quot;stat()&quot;</tt> - unfortunately, HPFS provides only 2sec time granularity (for compatibility with FAT?).
@@ -1079,7 +1079,7 @@ int main(int argc, char **argv, char **env)
 </dd><dt>&quot;Cwd::extLibpath_set( path [, type ] )&quot;
 </dt><dd> Set current value of extended library search path. If <tt>&quot;type&quot;</tt> is present and positive, works with &lt;END_LIBPATH&gt;, if negative, works with <tt>&quot;LIBPATHSTRICT&quot;</tt>, otherwise with <tt>&quot;BEGIN_LIBPATH&quot;</tt>.
 </dd><dt>&quot;OS2::Error(do_harderror,do_exception)&quot;
-</dt><dd> Returns<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&quot;undef&quot;</tt> if it was not called yet, otherwise bit 1 is
+</dt><dd> Returns<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&quot;undef&quot;</tt> if it was not called yet, otherwise bit 1 is
  set if on the previous call do_harderror was enabled, bit 2 is set if on previous call do_exception was enabled. 
  This function enables/disables error popups associated with hardware errors (Disk not ready etc.) and software exceptions. 
  I know of no way to find out the state of popups <i>before</i> the first call to this function.
@@ -1168,8 +1168,7 @@ int main(int argc, char **argv, char **env)
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Note that <tt>&quot;kill -9&quot;</tt> does not work with the current version of EMX.</dd></dl>
 
 <dt>&bull;
@@ -1238,8 +1237,7 @@ extern int Perl_hab_GET(void);
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  To get an <tt>&quot;HMQ&quot;</tt>, the extension should call <tt>&quot;hmq = perl_hmq_GET(serve)&quot;</tt> in C. After this call is performed, <tt>&quot;hmq&quot;</tt> may be accessed as <tt>&quot;Perl_hmq&quot;</tt>. 
  To signal to Perl that HMQ is not needed any more, call <tt>&quot;perl_hmq_UNSET(serve)&quot;</tt>. Perl process will automatically morph/unmorph itself into/from a PM process if HMQ is needed/not-needed. Perl will automatically enable/disable <tt>&quot;WM_QUIT&quot;</tt> message during shutdown if the message queue is served/not-served. 
  <b>NOTE</b>. If during a shutdown there is a message queue which did not disable WM_QUIT, and which did not process the received WM_QUIT message, the shutdown will be automatically cancelled. Do not call <tt>perl_hmq_GET(1)</tt> unless you are going to process messages on an orderly basis.</dd></dl>
@@ -1622,50 +1620,17 @@ LIBRARY 'perlE0AC' INITINSTANCE TERMINSTANCE
 
 
 <dt><a HREF="#lbAJ">Frequently asked questions</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAP">INSTALLATION</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAT">Accessing documentation</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBB">BUILD</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBL">Building a binary distribution</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBM">Building custom <i>.EXE</i> files</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBP">Build FAQ</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBX">Specific (mis)features of OS/2 port</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbCI">Perl flavors</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbCQ">ENVIRONMENT</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbCX">Evolution</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbDH">BUGS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbDI">AUTHOR</a>
-</dt><dd>
-</dd><dt><a HREF="#lbDJ">SEE ALSO</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAP">INSTALLATION</a>
+</dt><dt><a HREF="#lbAT">Accessing documentation</a>
+</dt><dt><a HREF="#lbBB">BUILD</a>
+</dt><dt><a HREF="#lbBL">Building a binary distribution</a>
+</dt><dt><a HREF="#lbBM">Building custom <i>.EXE</i> files</a>
+</dt><dt><a HREF="#lbBP">Build FAQ</a>
+</dt><dt><a HREF="#lbBX">Specific (mis)features of OS/2 port</a>
+</dt><dt><a HREF="#lbCI">Perl flavors</a>
+</dt><dt><a HREF="#lbCQ">ENVIRONMENT</a>
+</dt><dt><a HREF="#lbCX">Evolution</a>
+</dt><dt><a HREF="#lbDH">BUGS</a>
+</dt><dt><a HREF="#lbDI">AUTHOR</a>
+</dt><dt><a HREF="#lbDJ">SEE ALSO</a>
+</dt></dl>

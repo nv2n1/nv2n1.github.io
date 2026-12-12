@@ -4,6 +4,7 @@ name: "custodia"
 section: "7"
 letter: "c"
 url: "/docs/linux/man/7-custodia/"
+description: "custodia(7) Linux manual page"
 ---
 
 cutodia

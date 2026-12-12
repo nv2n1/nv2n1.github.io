@@ -13,12 +13,9 @@ description: "Lintian::File::Path – Lintian representation of a path entry in 
 <h2>Instance Methods</h2>
 <dl COMPACT>
 <dt>init_from_tar_output</dt>
-<dd>
-</dd><dt>get_quoted_filename</dt>
-<dd>
-</dd><dt>unescape_c_style</dt>
-<dd>
-</dd><dt>magic(COUNT)</dt>
+<dt>get_quoted_filename</dt>
+<dt>unescape_c_style</dt>
+<dt>magic(COUNT)</dt>
 <dd>Returns the specified COUNT of magic bytes for the file.</dd>
 <dt>get_interpreter</dt>
 <dd>Returns the interpreter for the file if it is a script.</dd>
@@ -78,8 +75,7 @@ description: "Lintian::File::Path – Lintian representation of a path entry in 
 <dd>Returns the path to this object on the file system, which must be a regular file, a hardlink or a directory. </dd>
 <p> This method may fail if:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>The object is neither a directory or a file-like object (e.g. a named pipe).</dd>
 <dt>&bull;</dt>
@@ -94,7 +90,7 @@ description: "Lintian::File::Path – Lintian representation of a path entry in 
 <dd>dir then assert resolve_path returns a defined entry, for which &#8220;is_dir&#8221; returns a truth value.</dd></dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt>is_open_ok</dt>
 <dd>Returns a truth value if it is safe to attempt open a read handle to the underlying file object. </dd>
 <p> Returns a truth value if the path may be opened.</p>
@@ -132,8 +128,7 @@ description: "Lintian::File::Path – Lintian representation of a path entry in 
 <p> If the path is a symlink this method can be used to determine if the symlink is relative or absolute. This is <i>not</i> true for hardlinks, where the link target is always relative to the root. </p>
 <p> NB: Even for symlinks, a leading &#8220;./&#8221; will be stripped.</p>
 <dt>normalized</dt>
-<dd>
-</dd><dt>faux</dt>
+<dt>faux</dt>
 <dd>Returns a truth value if this entry absent in the package. This can happen if a package does not include all intermediate directories.</dd>
 <dt>size</dt>
 <dd>Returns the size of the path in bytes. </dd>
@@ -141,12 +136,9 @@ description: "Lintian::File::Path – Lintian representation of a path entry in 
 <dt>date</dt>
 <dd>Return the modification date as YYYY-MM-DD.</dd>
 <dt>time</dt>
-<dd>
-</dd><dt>perm</dt>
-<dd>
-</dd><dt>path_info</dt>
-<dd>
-</dd><dt>owner</dt>
+<dt>perm</dt>
+<dt>path_info</dt>
+<dt>owner</dt>
 <dd>Returns the owner of the path entry as a username. </dd>
 <p> NB: If only numerical owner information is available in the package, this may return a numerical owner (except uid 0 is always mapped to &#8220;root&#8221;)</p>
 <dt>group</dt>
@@ -162,32 +154,22 @@ description: "Lintian::File::Path – Lintian representation of a path entry in 
 <dd>Return the data from <code><a href="/docs/linux/man/1-file/">file</a></code>(1) if it has been collected. </dd>
 <p> Note this is only defined for files as Lintian only runs <code><a href="/docs/linux/man/1-file/">file</a></code>(1) on files.</p>
 <dt>java_info</dt>
-<dd>
-</dd><dt>script</dt>
-<dd>
-</dd><dt>strings</dt>
-<dd>
-</dd><dt>objdump</dt>
-<dd>
-</dd><dt>control</dt>
-<dd>
-</dd><dt>&quot;basedir&quot;</dt>
-<dd>
-</dd><dt>index</dt>
-<dd>
-</dd><dt>parent_dir</dt>
-<dd>
-</dd><dt>child_table</dt>
-<dd>
-</dd><dt>sorted_children</dt>
+<dt>script</dt>
+<dt>strings</dt>
+<dt>objdump</dt>
+<dt>control</dt>
+<dt>&quot;basedir&quot;</dt>
+<dt>index</dt>
+<dt>parent_dir</dt>
+<dt>child_table</dt>
+<dt>sorted_children</dt>
 <dd>Returns the parent directory entry of this entry as a Lintian::File::Path. </dd>
 <p> NB: Returns <tt>&quot;undef&quot;</tt> for the &#8220;root&#8221; dir.</p>
 <dt>&quot;childnames&quot;</dt>
-<dd>
-</dd><dt>parent_dir</dt>
+<dt>parent_dir</dt>
 <dd>Return the parent dir entry of this the path entry.</dd>
 <dt>dereferenced</dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p>Originally written by Niels Thykier &lt;niels [at] thykier.net&gt; for Lintian.</p>
 <h2>See Also</h2>

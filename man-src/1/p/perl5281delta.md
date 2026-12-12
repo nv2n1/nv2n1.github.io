@@ -5,6 +5,7 @@ name: "perl5281delta"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perl5281delta/"
+description: "perl5281delta - what is new for perl v5.28.1"
 ---
 
 perl5281delta - what is new for perl v5.28.1 
@@ -98,18 +99,10 @@ perl5281delta - what is new for perl v5.28.1
 
 
 <dt><a HREF="#lbAG">Incompatible Changes</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAH">Modules and Pragmata</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAJ">Selected Bug Fixes</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAK">Acknowledgements</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAL">Reporting Bugs</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAM">Give Thanks</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAN">SEE ALSO</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAH">Modules and Pragmata</a>
+</dt><dt><a HREF="#lbAJ">Selected Bug Fixes</a>
+</dt><dt><a HREF="#lbAK">Acknowledgements</a>
+</dt><dt><a HREF="#lbAL">Reporting Bugs</a>
+</dt><dt><a HREF="#lbAM">Give Thanks</a>
+</dt><dt><a HREF="#lbAN">SEE ALSO</a>
+</dt></dl>

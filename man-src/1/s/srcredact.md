@@ -66,8 +66,7 @@ description: "srcredact – a program for redaction of text files"
 </dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The pattern names should be separated by commas, and the list may be enclosed in quotes to prevent shell expansion, e.g </p>
 <pre>
   -c &quot;TeX, c, shell&quot;

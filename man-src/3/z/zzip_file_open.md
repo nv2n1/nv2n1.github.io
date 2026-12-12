@@ -4,6 +4,7 @@ name: "zzip_file_open"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_file_open/"
+description: "zzip_file_open - ..."
 ---
 
 zzip_file_open - ...

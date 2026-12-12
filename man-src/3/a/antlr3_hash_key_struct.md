@@ -24,7 +24,7 @@ description: "ANTLR3_HASH_KEY_struct –"
 <p>used if type is ANTLR3_HASH_TYPE_INT </p>
 <p> Referenced by antlr3HashGetI(), antlr3HashPutI(), and antlr3HashRemoveI().</p>
 <h3>union { &#8230; }</h3>
-<p><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> <code>ANTLR3_HASH_KEY_struct::key</code>&quot;</p>
+<p><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> <code>ANTLR3_HASH_KEY_struct::key</code>&quot;</p>
 <p> Referenced by antlr3HashFree(), antlr3HashGet(), antlr3HashGetI(), antlr3HashPut(), antlr3HashPutI(), antlr3HashRemove(), and antlr3HashRemoveI().</p>
 <h3><code>pANTLR3_UINT8</code> <code>ANTLR3_HASH_KEY_struct::sKey</code></h3>
 <p>Used if type is ANTLR3_HASH_TYPE_STR. </p>

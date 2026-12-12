@@ -5,6 +5,7 @@ name: "fribidi_remove_bidi_marks"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fribidi_remove_bidi_marks/"
+description: "fribidi_remove_bidi_marks - remove bidi marks out of an string"
 ---
 
 fribidi_remove_bidi_marks - remove bidi marks out of an string 
@@ -15,15 +16,15 @@ fribidi_remove_bidi_marks - remove bidi marks out of an string
 
  extern FriBidiStrIndex fribidi_remove_bidi_marks 
  ( 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>FriBidiChar *str,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>FriBidiChar *str,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>const FriBidiStrIndex len,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>const FriBidiStrIndex len,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>FriBidiStrIndex *positions_to_this,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>FriBidiStrIndex *positions_to_this,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>FriBidiStrIndex *position_from_this_list,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>FriBidiStrIndex *position_from_this_list,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>FriBidiLevel *embedding_levels
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>FriBidiLevel *embedding_levels
  
  ); </b>
 

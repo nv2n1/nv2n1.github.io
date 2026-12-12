@@ -18,31 +18,31 @@ description: "AllTray – Dock any program into the system tray."
 <h2>OPTIONS</h2>
 <p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code>-h</code> <code>&#8211;help</code></dt>
+<dt><code>-h</code> <code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>-v</code> <code>&#8211;version</code></dt>
+<dt><code>-v</code> <code>--version</code></dt>
 <dd> Show version of program.</dd>
-<dt><code>-d</code> <code>&#8211;debug</code></dt>
+<dt><code>-d</code> <code>--debug</code></dt>
 <dd> Show debug messages.</dd>
-<dt><code>-s</code> <code>&#8211;show</code></dt>
+<dt><code>-s</code> <code>--show</code></dt>
 <dd> Do not hide window after start.</dd>
-<dt><code>-i</code> <code>&#8211;icon</code></dt>
+<dt><code>-i</code> <code>--icon</code></dt>
 <dd> Use a PNG image as an icon.</dd>
-<dt><code>-l</code> <code>&#8211;large_icons</code></dt>
+<dt><code>-l</code> <code>--large_icons</code></dt>
 <dd> allow large icons (&gt; 24&#215;24).</dd>
-<dt><code>-st</code> <code>&#8211;sticky</code></dt>
+<dt><code>-st</code> <code>--sticky</code></dt>
 <dd> visible on all workspaces.</dd>
-<dt><code>-stask</code> <code>&#8211;skip-taskbar</code></dt>
+<dt><code>-stask</code> <code>--skip-taskbar</code></dt>
 <dd> not visible in taskbar.</dd>
-<dt><code>-na</code> <code>&#8211;no-alltray</code></dt>
+<dt><code>-na</code> <code>--no-alltray</code></dt>
 <dd> no &quot;(Alltray)&quot; in window title.</dd>
-<dt><code>-m</code> <code>&#8211;menu</code></dt>
+<dt><code>-m</code> <code>--menu</code></dt>
 <dd> Add entry &quot;menu text:command&quot; to popdown menu.</dd>
-<dt><code>-t</code> <code>&#8211;title</code></dt>
+<dt><code>-t</code> <code>--title</code></dt>
 <dd> Show title change for &lt;sec&gt; seconds. Probably most usefull for xmms.</dd>
-<dt><code>-g</code> <code>&#8211;geometry</code></dt>
+<dt><code>-g</code> <code>--geometry</code></dt>
 <dd> initial position. see man X.</dd>
-<dt><code>-conf</code> <code>&#8211;configure</code></dt>
+<dt><code>-conf</code> <code>--configure</code></dt>
 <dd> show KDE configuration dialog.</dd></dl>
 <h2>HOMEPAGE</h2>
 <p> <a rel="nofollow" href="http://alltray.sourceforge.net">http://alltray.sourceforge.net</a></p>

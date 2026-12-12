@@ -18,22 +18,22 @@ description: "ioctl_getfsmap – retrieve the physical layout of the filesystem"
 <p> This <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) operation retrieves physical extent mappings for a filesystem. This information can be used to discover which files are mapped to a physical block, examine free space, or find known bad blocks, among other things. </p>
 <p> The sole argument to this operation should be a pointer to a single <i>struct fsmap_head</i>: </p>
 <p> struct fsmap {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 fmr_device;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Device ID&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 fmr_flags;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Mapping flags&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 fmr_physical;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Device offset of segment&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 fmr_owner;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Owner ID&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 fmr_offset;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;File offset of segment&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 fmr_length;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Length of segment&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 fmr_reserved[3];&nbsp;/*&nbsp;Must be zero&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 fmr_device;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Device ID&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 fmr_flags;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Mapping flags&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 fmr_physical;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Device offset of segment&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 fmr_owner;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Owner ID&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 fmr_offset;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;File offset of segment&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 fmr_length;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Length of segment&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 fmr_reserved[3];&nbsp;/*&nbsp;Must be zero&nbsp;*/ }; </p>
 <p> struct fsmap_head {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 fmh_iflags;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Control flags&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 fmh_oflags;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Output flags&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 fmh_count;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;#&nbsp;of entries in array incl. input&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 fmh_entries;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;#&nbsp;of entries filled in&nbsp;(output)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 fmh_reserved[6];&nbsp;<wbr>&nbsp;/*&nbsp;Must be zero&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct fsmap fmh_keys[2];&nbsp;<wbr>&nbsp;/*&nbsp;Low and high keys for<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the mapping search&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct fsmap fmh_recs[];&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Returned records&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 fmh_iflags;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Control flags&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 fmh_oflags;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Output flags&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 fmh_count;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;#&nbsp;of entries in array incl. input&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 fmh_entries;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;#&nbsp;of entries filled in&nbsp;(output)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 fmh_reserved[6];&nbsp;&nbsp;/*&nbsp;Must be zero&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;struct fsmap fmh_keys[2];&nbsp;&nbsp;/*&nbsp;Low and high keys for<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the mapping search&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct fsmap fmh_recs[];&nbsp;&nbsp;&nbsp;/*&nbsp;Returned records&nbsp;*/ }; </p>
 <p> The two <i>fmh_keys</i> array elements specify the lowest and highest reverse-mapping key for which the application would like physical mapping information. A reverse mapping key consists of the tuple (device, block, owner, offset). The owner and offset fields are part of the key because some filesystems support sharing physical blocks between multiple files and therefore may return multiple mappings for a given physical block. </p>
 <p> Filesystem mappings are copied into the <i>fmh_recs</i> array, which immediately follows the header data.</p>
 <h3>Fields of struct fsmap_head</h3>
@@ -72,8 +72,7 @@ description: "ioctl_getfsmap – retrieve the physical layout of the filesystem"
 <p> Generally, the value of the <i>fmr_owner</i> field for non-metadata extents should be an inode number. However, filesystems are under no obligation to report inode numbers; they may instead report <code>FMR_OWN_UNKNOWN</code> if the inode number cannot easily be retrieved, if the caller lacks sufficient privilege, if the filesystem does not support stable inode numbers, or for any other reason. If a filesystem wishes to condition the reporting of inode numbers based on process capabilities, it is strongly urged that the <code>CAP_SYS_ADMIN</code> capability be used for this purpose.</p>
 <dl>
 <dt>The following special owner values are generic to all filesystems:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>FMR_OWN_FREE</code></dt>
 <dd> Free space.</dd>

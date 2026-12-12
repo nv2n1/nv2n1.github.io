@@ -27,32 +27,25 @@ description: "reporter-mantisbt – Reports problem to Mantis Bug Tracker."
 <p> If not specified, CONFFILE defaults to /etc/libreport/plugins/mantisbt.conf. Configuration file lines should have <i>PARAM = VALUE</i> format. The parameters are: </p>
 <p> <i>Login</i></p>
 <dl>
-<dt>
-</dt><dd> Login to MantisBT account.</dd></dl>
+<dd> Login to MantisBT account.</dd></dl>
 <p> <i>Password</i></p>
 <dl>
-<dt>
-</dt><dd> Password to MantisBT account.</dd></dl>
+<dd> Password to MantisBT account.</dd></dl>
 <p> <i>MantisbtURL</i></p>
 <dl>
-<dt>
-</dt><dd> MantisBT HTTP(S) address. (default: m[blue]<code><a rel="nofollow" href="http://localhost/mantisbt">http://localhost/mantisbt</a></code>m[])</dd></dl>
+<dd> MantisBT HTTP(S) address. (default: m[blue]<code><a rel="nofollow" href="http://localhost/mantisbt">http://localhost/mantisbt</a></code>m[])</dd></dl>
 <p> <i>SSLVerify</i></p>
 <dl>
-<dt>
-</dt><dd> Use yes/true/on/1 to verify server&#8217;s SSL certificate. (default: no)</dd></dl>
+<dd> Use yes/true/on/1 to verify server&#8217;s SSL certificate. (default: no)</dd></dl>
 <p> <i>Project</i></p>
 <dl>
-<dt>
-</dt><dd> Project issue field value. Useful if you needed different project than specified in /etc/os-release</dd></dl>
+<dd> Project issue field value. Useful if you needed different project than specified in /etc/os-release</dd></dl>
 <p> <i>ProjectVersion</i></p>
 <dl>
-<dt>
-</dt><dd> Version issue field value. Useful if you needed different project version than specified in /etc/os-release</dd></dl>
+<dd> Version issue field value. Useful if you needed different project version than specified in /etc/os-release</dd></dl>
 <p> <i>CreatePrivate</i></p>
 <dl>
-<dt>
-</dt><dd> Create private MantisBT issue. (default: no)</dd></dl>
+<dd> Create private MantisBT issue. (default: no)</dd></dl>
 <p> Parameters can be overridden via $Mantisbt_PARAM environment variables.</p>
 <h3>Formatting configuration files</h3>
 <p> Lines starting with # are ignored. </p>
@@ -60,22 +53,18 @@ description: "reporter-mantisbt – Reports problem to Mantis Bug Tracker."
 <p> Format: </p>
 <p> &quot;%summary</p>
 <dl>
-<dt>
-</dt><dd> summary format&quot;</dd></dl>
+<dd> summary format&quot;</dd></dl>
 <p> &quot;section</p>
 <dl>
-<dt>
-</dt><dd> element1[,element2]&#8230;&quot; The literal text line to be added to MantisBT Description or Additional information. Can be empty. (Empty lines are NOT ignored!) </dd>
+<dd> element1[,element2]&#8230;&quot; The literal text line to be added to MantisBT Description or Additional information. Can be empty. (Empty lines are NOT ignored!) </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Summary format is a line of text, where % element % is replaced by text element's content, and [[...%element%...]] block is used only if % element % exists.[[...]] blocks can nest.
 </code></pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Sections can be:
 - %summary: issue Summary format string.
@@ -85,8 +74,7 @@ Sections can be:
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Description and Additional information MantisBT's fields:
 All text, double colons (::) and lists of comma-separated elements which
@@ -96,8 +84,7 @@ under the '%Additional info::' are stored in the 'Additional information' field.
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 For example:
 |:: comment               |  (Description)
@@ -112,8 +99,7 @@ For example:
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Elements can be:
 - problem directory element names, which get formatted as
@@ -134,8 +120,7 @@ Elements can be:
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Nonexistent elements are silently ignored.
 If none of elements exists, the section will not be created.
@@ -145,8 +130,7 @@ If none of elements exists, the section will not be created.
 <h3>Integration with ABRT events</h3>
 <p> <i>reporter-mantisbt</i> can be used as an ABRT reporter. Example fragment for /etc/libreport/report_event.conf: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # Report Python crashes
 EVENT=report_CentOSBugTracker analyzer=Python
@@ -156,86 +140,66 @@ EVENT=report_CentOSBugTracker analyzer=Python
 <h2>OPTIONS</h2>
 <p> -d DIR</p>
 <dl>
-<dt>
-</dt><dd> Path to problem directory.</dd></dl>
+<dd> Path to problem directory.</dd></dl>
 <p> -c CONFFILE</p>
 <dl>
-<dt>
-</dt><dd> Path to configuration file.</dd></dl>
+<dd> Path to configuration file.</dd></dl>
 <p> -f</p>
 <dl>
-<dt>
-</dt><dd> Force reporting even if this problem is already reported.</dd></dl>
+<dd> Force reporting even if this problem is already reported.</dd></dl>
 <p> -F CONF_FORMAT_FILE</p>
 <dl>
-<dt>
-</dt><dd> Formatting file for new issues. Default: /etc/libreport/plugins/mantisbt_format.conf</dd></dl>
+<dd> Formatting file for new issues. Default: /etc/libreport/plugins/mantisbt_format.conf</dd></dl>
 <p> -A CONF_FORMAT_FILE</p>
 <dl>
-<dt>
-</dt><dd> Formatting file for duplicates. Default: /etc/libreport/plugins/mantisbt_formatdup.conf</dd></dl>
+<dd> Formatting file for duplicates. Default: /etc/libreport/plugins/mantisbt_formatdup.conf</dd></dl>
 <p> -t[ID]</p>
 <dl>
-<dt>
-</dt><dd> Upload FILEs to the already created issue on MantisBT site.</dd></dl>
+<dd> Upload FILEs to the already created issue on MantisBT site.</dd></dl>
 <p> -h, &#8211;duphash DUPHASH</p>
 <dl>
-<dt>
-</dt><dd> Search in MantisBT by abrt&#8217;s DUPHASH and print ISSUE_ID.</dd></dl>
+<dd> Search in MantisBT by abrt&#8217;s DUPHASH and print ISSUE_ID.</dd></dl>
 <p> -r TRACKER_NAME</p>
 <dl>
-<dt>
-</dt><dd> Set the last url from reporter_to element which is prefixed with TRACKER_NAME to URL field in MantisBT.</dd></dl>
+<dd> Set the last url from reporter_to element which is prefixed with TRACKER_NAME to URL field in MantisBT.</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> Environment variables take precedence over values provided in the configuration file. </p>
 <p> <i>Mantisbt_Login</i></p>
 <dl>
-<dt>
-</dt><dd> Login to MantisBT account.</dd></dl>
+<dd> Login to MantisBT account.</dd></dl>
 <p> <i>Mantisbt_Password</i></p>
 <dl>
-<dt>
-</dt><dd> Password to MantisBT account.</dd></dl>
+<dd> Password to MantisBT account.</dd></dl>
 <p> <i>Mantisbt_MantisbtURL</i></p>
 <dl>
-<dt>
-</dt><dd> MantisBT HTTP(S) address. (default: m[blue]<code><a rel="nofollow" href="http://localhost/mantisbt">http://localhost/mantisbt</a></code>m[])</dd></dl>
+<dd> MantisBT HTTP(S) address. (default: m[blue]<code><a rel="nofollow" href="http://localhost/mantisbt">http://localhost/mantisbt</a></code>m[])</dd></dl>
 <p> <i>Mantisbt_SSLVerify</i></p>
 <dl>
-<dt>
-</dt><dd> Use yes/true/on/1 to verify server&#8217;s SSL certificate. (default: no)</dd></dl>
+<dd> Use yes/true/on/1 to verify server&#8217;s SSL certificate. (default: no)</dd></dl>
 <p> <i>Mantisbt_Project</i></p>
 <dl>
-<dt>
-</dt><dd> Project issue field value. Useful if you needed different project than specified in /etc/os-release</dd></dl>
+<dd> Project issue field value. Useful if you needed different project than specified in /etc/os-release</dd></dl>
 <p> <i>Mantisbt_ProjectVersion</i></p>
 <dl>
-<dt>
-</dt><dd> Version issue field value. Useful if you needed different project version than specified in /etc/os-release</dd></dl>
+<dd> Version issue field value. Useful if you needed different project version than specified in /etc/os-release</dd></dl>
 <p> <i>Mantisbt_CreatePrivate</i></p>
 <dl>
-<dt>
-</dt><dd> Create private MantisBT issue. (default: no)</dd></dl>
+<dd> Create private MantisBT issue. (default: no)</dd></dl>
 <h2>FILES</h2>
 <p> /usr/share/libreport/conf.d/plugins/mantisbt.conf</p>
 <dl>
-<dt>
-</dt><dd> Readonly default configuration files.</dd></dl>
+<dd> Readonly default configuration files.</dd></dl>
 <p> /etc/libreport/plugins/mantisbt.conf</p>
 <dl>
-<dt>
-</dt><dd> Configuration file.</dd></dl>
+<dd> Configuration file.</dd></dl>
 <p> /etc/libreport/plugins/mantisbt_format.conf</p>
 <dl>
-<dt>
-</dt><dd> Configure formating for reporting.</dd></dl>
+<dd> Configure formating for reporting.</dd></dl>
 <p> /etc/libreport/plugins/mantisbt_formatdup.conf</p>
 <dl>
-<dt>
-</dt><dd> Configure formating for reporting duplicates.</dd></dl>
+<dd> Configure formating for reporting duplicates.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/5-report_event-conf/">report_event.conf</a>(5), <a href="/docs/linux/man/5-mantisbt_format-conf/">mantisbt_format.conf</a>(5), <a href="/docs/linux/man/5-mantisbt_formatdup-conf/">mantisbt_formatdup.conf</a>(5)</p>
 <h2>AUTHORS</h2>
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

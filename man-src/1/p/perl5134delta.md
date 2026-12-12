@@ -170,8 +170,7 @@ foo $a &lt; $b;
 <h3>Platform-Specific Notes</h3>
 <dl>
 <dt>Win32</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&bull;</dt>
 <dd> Fixed a possible hang in <i>t/op/readline.t</i>.</dd>

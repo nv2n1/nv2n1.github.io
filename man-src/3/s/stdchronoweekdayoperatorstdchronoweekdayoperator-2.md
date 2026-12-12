@@ -4,6 +4,7 @@ name: "stdchronoweekdayoperatorstdchronoweekdayoperator-2"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoweekdayoperatorstdchronoweekdayoperator-2/"
+description: "std::chrono::weekday::operator+=,std::chrono::weekday::operator-= - std::chrono::weekday::operator+=,std::chrono::weekday::operator-="
 ---
 
 std::chrono::weekday::operator+=,std::chrono::weekday::operator-= - std::chrono::weekday::operator+=,std::chrono::weekday::operator-=
@@ -38,6 +39,6 @@ operator++ increments or decrements the weekday
 operator++(int) <i>(public member function)</i> 
 operator-- 
 operator--(int) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;performs arithmetic on weekdays 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;performs arithmetic on weekdays 
 operator+ <i>(function)</i> 
 operator- 

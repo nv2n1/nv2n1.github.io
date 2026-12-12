@@ -15,52 +15,52 @@ description: "ogmmerge – Merge multimedia streams into an OGG/OGM file"
 <p> This program takes the input from several media files and joins their streams (all of them or just a selection) into an OGM. It was formerly known as &#8216;oggmerge&#8217; and is based on the &#8216;oggmerge&#8217; CVS module from Xiph&#8217;s repository (&lt;<a rel="nofollow" href="http://www.xiph.org/">http://www.xiph.org/</a>&gt;). </p>
 <p> Global options:</p>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Increase verbosity.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Suppress status output.</dd>
-<dt><code>-o</code>, <code>&#8211;output</code> <i>out</i></dt>
+<dt><code>-o</code>, <code>--output</code> <i>out</i></dt>
 <dd> Write to the file &#8216;<i>out</i>&#8216;.</dd></dl>
 <p> Options that can be used for each input file:</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;astreams</code> &lt;<i>n</i>,<i>m</i>,&#8230;&gt;</dt>
+<dt><code>-a</code>, <code>--astreams</code> &lt;<i>n</i>,<i>m</i>,&#8230;&gt;</dt>
 <dd> Copy the <i>n</i>&#8216;th audio stream, NOT the stream with the serial no. <i>n</i>. Default: copy all audio streams.</dd>
-<dt><code>-d</code>, <code>&#8211;vstreams</code> &lt;<i>n</i>,<i>m</i>,&#8230;&gt;</dt>
+<dt><code>-d</code>, <code>--vstreams</code> &lt;<i>n</i>,<i>m</i>,&#8230;&gt;</dt>
 <dd> Copy the <i>n</i>&#8216;th video stream, NOT the stream with the serial no. <i>n</i>. Default: copy all video streams.</dd>
-<dt><code>-t</code>, <code>&#8211;tstreams</code> &lt;<i>n</i>,<i>m</i>,&#8230;&gt;</dt>
+<dt><code>-t</code>, <code>--tstreams</code> &lt;<i>n</i>,<i>m</i>,&#8230;&gt;</dt>
 <dd> Copy the <i>n</i>&#8216;th text stream, NOT the stream with the serial no. <i>n</i>. Default: copy all text streams.</dd>
-<dt><code>-A</code>, <code>&#8211;noaudio</code></dt>
+<dt><code>-A</code>, <code>--noaudio</code></dt>
 <dd> Don&#8217;t copy any audio stream from this file.</dd>
-<dt><code>-D</code>, <code>&#8211;novideo</code></dt>
+<dt><code>-D</code>, <code>--novideo</code></dt>
 <dd> Don&#8217;t copy any video stream from this file.</dd>
-<dt><code>-T</code>, <code>&#8211;notext</code></dt>
+<dt><code>-T</code>, <code>--notext</code></dt>
 <dd> Don&#8217;t copy any text stream from this file.</dd>
-<dt><code>-s</code>, <code>&#8211;sync</code> &lt;<i>d</i>[,<i>o</i>[/<i>p</i>]]&gt;</dt>
+<dt><code>-s</code>, <code>--sync</code> &lt;<i>d</i>[,<i>o</i>[/<i>p</i>]]&gt;</dt>
 <dd> Synchronize manually, delay the audio stream by <i>d</i> ms.<br/>
  <i>d</i> &gt; 0: Pad with silent samples.<br/>
  <i>d</i> &lt; 0: Remove samples from the beginning.<br/>
  <i>o</i>/<i>p</i>: adjust the timestamps by <i>o</i>/<i>p</i> to fix linear drifts. <i>p</i> defaults to 1000 if omitted. Both <i>o</i> and <i>p</i> can be floating point numbers.<br/>
  Defaults: no manual synch correction (which is the same as <i>d</i> = 0 and <i>o</i>/<i>p</i> = 1.0).</dd>
-<dt><code>-r</code>, <code>&#8211;range</code> &lt;<i>start</i>&#8211;<i>end</i>&gt;</dt>
+<dt><code>-r</code>, <code>--range</code> &lt;<i>start</i>&#8211;<i>end</i>&gt;</dt>
 <dd> Only process from <i>start</i> to <i>end</i>. Both values take the form &#8216;<i>HH:MM:SS.mmm</i>&#8216; or &#8216;<i>SS.mmm</i>&#8216;, e.g. &#8217;00:01:00.500&#8217; or &#8216;60.500&#8217;. If one of <i>start</i> or <i>end</i> is omitted then it defaults to 0 or to end of the file respectively.<br/>
  If you want to split a file into smaller ones I strongly suggest you use <code><a href="/docs/linux/man/1-ogmsplit/">ogmsplit</a>(1)</code> as it can do a much better job than using the <code>-r</code> option.</dd>
-<dt><code>-c</code>, <code>&#8211;comment</code> &#8216;<i>A=B#C=D</i>&#8216; or &#8216;<i>@filename</i>&#8216;</dt>
+<dt><code>-c</code>, <code>--comment</code> &#8216;<i>A=B#C=D</i>&#8216; or &#8216;<i>@filename</i>&#8216;</dt>
 <dd> Set additional comment fields for the streams. Sensitive values would be &#8216;<i>LANGUAGE=English</i>&#8216; or &#8216;<i>TITLE=Ally McBeal</i>&#8216;. If the parameter starts with &#8216;@&#8217; then the comments will be read from a file with the same name without the leading &#8216;@&#8217;. <code>-c</code> can be specified multiple times per file. The comments will all be concatenated.</dd>
-<dt><code>-f</code>, <code>&#8211;fourcc</code> &lt;<i>FourCC</i>&gt;</dt>
+<dt><code>-f</code>, <code>--fourcc</code> &lt;<i>FourCC</i>&gt;</dt>
 <dd> Forces the FourCC to the specified value. Works only for video streams. Note that you cannot simply use a hex editor and change the FourCC by hand as the OGG file format uses checksums which would be wrong after such a change.</dd>
-<dt><code>&#8211;omit-empty-packets</code></dt>
+<dt><code>--omit-empty-packets</code></dt>
 <dd> Normally, when a subtitle entry should be removed, an empty packet is created and inserted with the appropriate timestamp. With this option these empty packets are omitted completely.</dd>
-<dt><code>&#8211;old-headers</code></dt>
+<dt><code>--old-headers</code></dt>
 <dd> Assume that the input file has been created with an older version of <code>ogmmerge</code> ( &lt; 1.1). This may be needed if ogmmerge cannot read such a file correctly.</dd>
-<dt><code>&#8211;nav-seek</code> &lt;<i>filename</i>&gt;</dt>
+<dt><code>--nav-seek</code> &lt;<i>filename</i>&gt;</dt>
 <dd> Use an external AVI index file as generated by <code>aviindex</code> from the transcode package. Can be used if an AVI file has a broken index.</dd></dl>
 <p> Other options:</p>
 <dl>
-<dt><code>-l</code>, <code>&#8211;list-types</code></dt>
+<dt><code>-l</code>, <code>--list-types</code></dt>
 <dd> List supported input file types.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show usage information.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Show version information.</dd></dl>
 <h2>USAGE</h2>
 <p> For each file the user can select which tracks <code>ogmmerge</code> should take. They are all put into the file specified with &#8216;-o&#8217;. A list of known (and supported) source formats can be obtained with the &#8216;-l&#8217; option.</p>
@@ -76,7 +76,7 @@ description: "ogmmerge – Merge multimedia streams into an OGG/OGM file"
  $ <code>ogmmerge -o MM-complete.ogm MyMovie-with-sound.ogm MyMovie-add-audio.ogg</code> </p>
 <p> The same result can be achieved with </p>
 <p> $ <code>ogmmerge -o MM-complete.ogm -A MyMovie.avi MyMovie.ogg \</code> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>MyMovie-add-audio.ogg</code> </p>
+<p>&nbsp;&nbsp;<code>MyMovie-add-audio.ogg</code> </p>
 <p> Now fire up mplayer and enjoy. If you have multiple audio tracks (or even video tracks) then you can tell mplayer which track to play with the &#8216;<code>-vid</code>&#8216; and &#8216;<code>-aid</code>&#8216; parameters. These are 0-based and do not distinguish between video and audio. </p>
 <p> If you need an audio track synchronized you can do that easily with </p>
 <p> $ <code>ogmmerge -o goodsync.ogm -A source.avi -s 200 outofsync.ogg</code> </p>
@@ -90,8 +90,8 @@ description: "ogmmerge – Merge multimedia streams into an OGG/OGM file"
 <dt>1.</dt>
 <dd> extract a raw subtitle stream from the source:<br/>
  $ <code>tccat -i /path/to/copied/dvd/ -T 1 -L | \ </dd>
-<p>&nbsp;<wbr>tcextract -x ps1 -t vob -a 0x20 |&nbsp;<wbr>\ </p>
-<p>&nbsp;<wbr>subtitle2pgm -o mymovie</code></p>
+<p>&nbsp;tcextract -x ps1 -t vob -a 0x20 |&nbsp;\ </p>
+<p>&nbsp;subtitle2pgm -o mymovie</code></p>
 <dt>2.</dt>
 <dd> convert the resulting PGM images to text with <code>gocr</code>:<br/>
  $ <code>pgm2txt mymovie</code></dd>
@@ -103,15 +103,15 @@ description: "ogmmerge – Merge multimedia streams into an OGG/OGM file"
  $ <code>srttool -s -w -i mymovie.srtx -o mymovie.srt</code></dd></dl>
 <p> The resulting file can be used as another input file for <code>ogmmerge</code>: </p>
 <p> $ <code>ogmmerge -o mymovie.ogm -c &#8216;TITLE=My Movie&#8217; mymovie.avi \ </p>
-<p>&nbsp;<wbr>-c LANGUAGE=English mymovie.ogg -c LANGUAGE=English mymovie.srt</code></p>
+<p>&nbsp;-c LANGUAGE=English mymovie.ogg -c LANGUAGE=English mymovie.srt</code></p>
 <h2>FILE SIZE</h2>
 <p> Using OGG as the container format introduces overhead &#8211; each OGG packet has a header, and each OGG packet can span one or more OGG pages, which itself again contain headers. Several tests show that the overhead is bigger than the overhead introduced by AVI (comparing video only files and files with video and MP3 audio). </p>
 <p> The overhead is defined as <i>file size</i> &#8211; <i>raw stream size</i>. <code>mencoder</code> prints the raw stream size after encoding, so you&#8217;ll be able to get that information rather easily. </p>
 <p> Most of the times you want to calculate the overhead prior to encoding in order to adjust the bitrate accordingly. Unfortunately the overhead per frame is not constant &#8211; only the percentage is constant. This percentage is calculated as 100 * (<i>OGG size</i> &#8211; <i>raw size</i>) / <i>raw size</i> and seems to be somewhere between <code>1.1%</code> and <code>1.2%</code>. This depends on the number of streams and the stream types used. </p>
 <p> The <i>raw size</i> itself can be approximated by </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>frames</i>&nbsp;<wbr>*&nbsp;<wbr><i>vbitrate</i><br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>frames</i>&nbsp;*&nbsp;<i>vbitrate</i><br/>
  <i>raw size</i> = ( &#8212;&#8212;&#8212;&#8212;&#8212;&#8211; + <i>length</i> * <i>abitrate</i> ) / 8 * 1000 * 1024 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>frames per sec</i><br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>frames per sec</i><br/>
  assuming that <i>vbitrate</i> and <i>abitrate</i> are given in kbit/s = 1000 bit/s, and <i>length</i> is given in seconds.</p>
 <h2>NOTES</h2>
 <p> What works:</p>
@@ -169,17 +169,17 @@ description: "ogmmerge – Merge multimedia streams into an OGG/OGM file"
 <p> The general class definitions for the readers and the packetizers can be found in <code>ogmmerge.h</code>. </p>
 <p> The main loop expects that the queues managed by the demuxer&#8217;s packetizers are filled with at least one page after a call to the demuxer&#8217;s <code>read()</code> function. The demuxer must make sure that enough data is passed to each of its associated packetizers. Have a look at <code>r_ogm.cpp</code>. </p>
 <p> A possible setup might look like this: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+-&gt;&nbsp;<wbr>&nbsp;<wbr>p_video </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+-&gt;&nbsp;<wbr>&nbsp;<wbr>r_avi&nbsp;<wbr>&nbsp;<wbr>-+ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+-&gt;&nbsp;<wbr>&nbsp;<wbr>p_pcm </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+-&gt;&nbsp;&nbsp;p_video </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+-&gt;&nbsp;&nbsp;r_avi&nbsp;&nbsp;-+ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+-&gt;&nbsp;&nbsp;p_pcm </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br/>
  <code>ogmmerge</code> -+-&gt; r_ogm &#8212;&gt; p_vorbis </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+-&gt;&nbsp;<wbr>&nbsp;<wbr>p_video </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+-&gt;&nbsp;<wbr>&nbsp;<wbr>r_ogm&nbsp;<wbr>&nbsp;<wbr>-+-&gt;&nbsp;<wbr>&nbsp;<wbr>p_vorbis </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+-&gt;&nbsp;<wbr>&nbsp;<wbr>p_vorbis </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+-&gt;&nbsp;&nbsp;p_video </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+-&gt;&nbsp;&nbsp;r_ogm&nbsp;&nbsp;-+-&gt;&nbsp;&nbsp;p_vorbis </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+-&gt;&nbsp;&nbsp;p_vorbis </p>
 <p> One AVI source with a video and an audio track, one OGG/OGM source with only one Vorbis track, another OGG/OGM source with a video and two Vorbis tracks.</p>
 <h2>AUTHOR</h2>
 <p> <i>ogmmerge</i> was written by Moritz Bunkus &lt;moritz [at] bunkus.org&gt;.</p>

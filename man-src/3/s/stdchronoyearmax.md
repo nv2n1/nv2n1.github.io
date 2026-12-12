@@ -4,6 +4,7 @@ name: "stdchronoyearmax"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoyearmax/"
+description: "std::chrono::year::max - std::chrono::year::max"
 ---
 
 std::chrono::year::max - std::chrono::year::max

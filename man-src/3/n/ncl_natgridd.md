@@ -4,6 +4,7 @@ name: "ncl_natgridd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_natgridd/"
+description: "NATGRIDD - primary double precision Fortran entry for natural neighbor gridding"
 ---
 
 <pre><code>NATGRIDD - primary double precision Fortran entry for natural neighbor gridding</code></pre>

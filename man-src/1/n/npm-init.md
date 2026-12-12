@@ -11,8 +11,7 @@ description: "npm-init – create a package.json file"
 <p> <code>npm-init</code> &#8211; create a package.json file </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm init[--force | -f | --yes | -y | --scope] npm init&lt;@scope&gt;(same as `npx&lt;@scope&gt; / create`)
     npm init[&lt;@scope&gt; / ]&lt;name&gt;(same as `npx[&lt;@scope&gt; / ] create - &lt;name&gt;`)
@@ -21,16 +20,14 @@ npm init[--force | -f | --yes | -y | --scope] npm init&lt;@scope&gt;(same as `np
 <h3>Examples</h3>
 <p> Create a new React-based project using <code>create-react-app</code> <i><a rel="nofollow" href="https://npm.im/create-react-app">https://npm.im/create-react-app</a></i>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm init react-app ./my-react-app
 </pre>
 </dd></dl>
 <p> Create a new <code>esm</code>-compatible package using <code>create-esm</code> <i><a rel="nofollow" href="https://npm.im/create-esm">https://npm.im/create-esm</a></i>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ mkdir my-esm-lib &amp;&amp; cd my-esm-lib
 $ npm init esm --yes
@@ -38,8 +35,7 @@ $ npm init esm --yes
 </dd></dl>
 <p> Generate a plain old package.json using legacy init: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ mkdir my-npm-pkg &amp;&amp; cd my-npm-pkg
 $ git init
@@ -48,8 +44,7 @@ $ npm init
 </dd></dl>
 <p> Generate it without having it ask any questions: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm init -y
 </pre>
@@ -68,8 +63,8 @@ $ npm init -y
 <dd> <code>npm init @usr</code> -&gt; <code>npx @usr/create</code> </dd>
 </dl>
 </dl>
-<p> Any additional options will be passed directly to the command, so <code>npm init foo &#8211;hello</code> will map to <code>npx create-foo &#8211;hello</code>. </p>
-<p> If the initializer is omitted (by just calling <code>npm init</code>), init will fall back to legacy init behavior. It will ask you a bunch of questions, and then write a package.json for you. It will attempt to make reasonable guesses based on existing fields, dependencies, and options selected. It is strictly additive, so it will keep any fields and values that were already set. You can also use <code>-y</code>/<code>&#8211;yes</code> to skip the questionnaire altogether. If you pass <code>&#8211;scope</code>, it will create a scoped package.</p>
+<p> Any additional options will be passed directly to the command, so <code>npm init foo --hello</code> will map to <code>npx create-foo --hello</code>. </p>
+<p> If the initializer is omitted (by just calling <code>npm init</code>), init will fall back to legacy init behavior. It will ask you a bunch of questions, and then write a package.json for you. It will attempt to make reasonable guesses based on existing fields, dependencies, and options selected. It is strictly additive, so it will keep any fields and values that were already set. You can also use <code>-y</code>/<code>--yes</code> to skip the questionnaire altogether. If you pass <code>--scope</code>, it will create a scoped package.</p>
 <h3>See Also</h3>
 <dl>
 <dl>

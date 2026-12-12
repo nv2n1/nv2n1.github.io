@@ -52,17 +52,17 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;In Lithuanian ISO-8859-4 locale:<br/>
-&nbsp;<wbr>&nbsp;The single-byte character 0x41 widens to 0x41<br/>
-&nbsp;<wbr>&nbsp;The single-byte character 0xdf widens to 0xdf<br/>
-&nbsp;<wbr>&nbsp;The single-byte character 0xf9 widens to 0x173<br/>
-&nbsp;<wbr>&nbsp;In Lithuanian UTF-8 locale:<br/>
-&nbsp;<wbr>&nbsp;The single-byte character 0x41 widens to 0x41<br/>
-&nbsp;<wbr>&nbsp;The single-byte character 0xdf failed to widen<br/>
-&nbsp;<wbr>&nbsp;The single-byte character 0xf9 failed to widen</p>
+<p>&nbsp;&nbsp;In Lithuanian ISO-8859-4 locale:<br/>
+&nbsp;&nbsp;The single-byte character 0x41 widens to 0x41<br/>
+&nbsp;&nbsp;The single-byte character 0xdf widens to 0xdf<br/>
+&nbsp;&nbsp;The single-byte character 0xf9 widens to 0x173<br/>
+&nbsp;&nbsp;In Lithuanian UTF-8 locale:<br/>
+&nbsp;&nbsp;The single-byte character 0x41 widens to 0x41<br/>
+&nbsp;&nbsp;The single-byte character 0xdf failed to widen<br/>
+&nbsp;&nbsp;The single-byte character 0xf9 failed to widen</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;narrows a wide character to a single-byte narrow character, if possible<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;narrows a wide character to a single-byte narrow character, if possible<br/>
 wctob <i>(function)</i><br/>
 do_widen converts a character or characters from char to charT<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::ctype&lt;CharT&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::ctype&lt;CharT&gt;)</i><br/>
 <code>[virtual]</code> </p>

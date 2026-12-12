@@ -4,6 +4,7 @@ name: "stdpmrmemory_resourcedo_allocate"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpmrmemory_resourcedo_allocate/"
+description: "std::pmr::memory_resource::do_allocate - std::pmr::memory_resource::do_allocate"
 ---
 
 std::pmr::memory_resource::do_allocate - std::pmr::memory_resource::do_allocate
@@ -31,5 +32,5 @@ LWG_2843 C++17 handling of unsupported alignment contradictory throws an excepti
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;allocates memory 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;allocates memory 
 allocate <i>(public member function)</i> 

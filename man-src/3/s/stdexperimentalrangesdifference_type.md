@@ -4,6 +4,7 @@ name: "stdexperimentalrangesdifference_type"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesdifference_type/"
+description: "std::experimental::ranges::difference_type - std::experimental::ranges::difference_type"
 ---
 
 std::experimental::ranges::difference_type - std::experimental::ranges::difference_type
@@ -59,7 +60,7 @@ using difference_type_t = typename ranges::difference_type&lt;T&gt;::type;
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;specifies that a Semiregular type can be incremented with pre- and post-increment operators 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specifies that a Semiregular type can be incremented with pre- and post-increment operators 
 WeaklyIncrementable (concept) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compatibility traits class that collects an iterator's associated types 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compatibility traits class that collects an iterator's associated types 
 iterator_traits (alias template) 

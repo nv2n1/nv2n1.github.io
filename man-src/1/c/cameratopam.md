@@ -37,8 +37,7 @@ description: "cameratopam – convert raw camera image to PAM"
 <dt><code>-balance_camera</code></dt>
 <dd> Use the color balance specified by the camera. If <code>cameratopam</code> can&#8217;t find this, it prints a warning and reverts to the default. </dd>
 <dt><code>-red_scale=</code><i>float</i></dt>
-<dd>
-</dd><dt><code>-blue_scale</code><i>float</i></dt>
+<dt><code>-blue_scale</code><i>float</i></dt>
 <dd> Further adjust the color balance by multiplying the red and blue channels by these values. Both default to 1.0. </dd>
 <dt><code>-bright=</code><i>float</i></dt>
 <dd> Change the output brightness. Default is 1.0. </dd>

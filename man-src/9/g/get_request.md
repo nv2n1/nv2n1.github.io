@@ -13,8 +13,7 @@ description: "get_request – get a free request"
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>request_queue to allocate request from</dd></dl>
+<dd>request_queue to allocate request from</dd></dl>
 <p> <i>op</i></p>
 <dl>
 <dd>REQ_OP_READ/REQ_OP_WRITE</dd></dl>

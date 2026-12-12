@@ -4,6 +4,7 @@ name: "vm_unmap_aliases"
 section: "9"
 letter: "v"
 url: "/docs/linux/man/9-vm_unmap_aliases/"
+description: "vm_unmap_aliases - unmap outstanding lazy aliases in the vmap layer"
 ---
 
 vm_unmap_aliases - unmap outstanding lazy aliases in the vmap layer
@@ -15,7 +16,7 @@ vm_unmap_aliases - unmap outstanding lazy aliases in the vmap layer
 <h2>Arguments</h2>
 
 <i>void</i>
-<dl><dd></dd><dd>no arguments</dd></dl>
+<dl><dd>no arguments</dd></dl>
 
 <h2>Description</h2>
 

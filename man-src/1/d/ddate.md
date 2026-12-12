@@ -39,8 +39,7 @@ description: "ddate – convert Gregorian dates to Discordian dates"
 <dt>%X</dt>
 <dd> Number of days remaining until X-Day. (Not valid if the SubGenius options are not compiled in.)</dd>
 <dt>%{</dt>
-<dd>
-</dd><dt>%}</dt>
+<dt>%}</dt>
 <dd> Used to enclose the part of the string which is to be replaced with the words &quot;St. Tib&#8217;s Day&quot; if the current day is St. Tib&#8217;s Day.</dd>
 <dt>%.</dt>
 <dd> Try it and see.</dd></dl>

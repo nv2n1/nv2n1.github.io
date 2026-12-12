@@ -16,24 +16,24 @@ description: "rec_control – control pdns_recursor"
 <p> The commands that can be passed to the recursor are described on <a rel="nofollow" href="http://doc.powerdns.com/md/recursor/running/#rec_control-commands">http://doc.powerdns.com/md/recursor/running/#rec_control-commands</a></p>
 <h2>EXAMPLES</h2>
 <p> To stop the recursor by hand, run: </p>
-<p> #&nbsp;<wbr>rec_control quit </p>
+<p> #&nbsp;rec_control quit </p>
 <p> To dump the cache to disk, execute: </p>
-<p> #&nbsp;<wbr>rec_control dump-cache&nbsp;<wbr>/tmp/the-cache</p>
+<p> #&nbsp;rec_control dump-cache&nbsp;/tmp/the-cache</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> provide this helpful message.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;socket-dir=</code>PATH</dt>
+<dt><code>--socket-dir=</code>PATH</dt>
 <dd> Where the controlsocket will live.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;socket-pid=</code>PID</dt>
+<dt><code>--socket-pid=</code>PID</dt>
 <dd> When running in SMP mode, pid of pdns_recursor to control.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;timeout=</code>NUM</dt>
+<dt><code>--timeout=</code>NUM</dt>
 <dd> Number of seconds to wait for the remote PowerDNS Recursor to respond. Set to 0 for infinite.</dd>
 <dl>
 </dl>

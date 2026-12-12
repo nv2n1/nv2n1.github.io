@@ -9,24 +9,24 @@ description: "siggen – signature gathering routine for Tripwire"
 
 <p>siggen &#8211; signature gathering routine for Tripwire</p>
 <h2>Synopsis</h2>
-<p><code>siggen</code> [ <code>-t</code>|<code>&#8211;terse</code> ] [ <code>-h</code>|<code>&#8211;hexadecimal</code> ] [ <code>-a</code>|<code>&#8211;all</code> ] [ <code>-C</code>|<code>&#8211;CRC32</code> ] [ <code>-S</code>|<code>&#8211;SHA</code> ] [ <code>-h</code>|<code>&#8211;HAVAL</code> ] <i>file1</i>,,,</p>
+<p><code>siggen</code> [ <code>-t</code>|<code>--terse</code> ] [ <code>-h</code>|<code>--hexadecimal</code> ] [ <code>-a</code>|<code>--all</code> ] [ <code>-C</code>|<code>--CRC32</code> ] [ <code>-S</code>|<code>--SHA</code> ] [ <code>-h</code>|<code>--HAVAL</code> ] <i>file1</i>,,,</p>
 <h2>Description</h2>
 <p><code>siggen</code> is a utility that displays the hash function values for the specified files.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-t</code><i>, </i><code>&#8211;terse</code></dt>
+<dt><code>-t</code><i>, </i><code>--terse</code></dt>
 <dd>Terse mode. Prints requested hashes for a given file on one line, delimited by spaces, with no extraneous information.</dd>
-<dt><code>-h</code><i>, </i><code>&#8211;hexadecimal</code></dt>
+<dt><code>-h</code><i>, </i><code>--hexadecimal</code></dt>
 <dd>Display results in hexadecimal rather than base64 notation.</dd>
-<dt><code>-a</code><i>, </i><code>&#8211;all</code></dt>
+<dt><code>-a</code><i>, </i><code>--all</code></dt>
 <dd>Display all hash function values (default).</dd>
-<dt><code>-C</code><i>, </i><code>&#8211;CRC32</code></dt>
+<dt><code>-C</code><i>, </i><code>--CRC32</code></dt>
 <dd>Display CRC-32, POSIX 1003.2 compliant 32-bit Cyclic Redundancy Check.</dd>
-<dt><code>-M</code><i>, </i><code>&#8211;MD5</code></dt>
+<dt><code>-M</code><i>, </i><code>--MD5</code></dt>
 <dd>Display MD5, the RSA Data Security, Inc. Message Digest Algorithm.</dd>
-<dt><code>-S</code><i>, </i><code>&#8211;SHA</code></dt>
+<dt><code>-S</code><i>, </i><code>--SHA</code></dt>
 <dd>Display SHA, <i>Tripwire</i>&#8216;s implementation of the NIST Secure Hash Standard, SHS (NIST FIPS 180).</dd>
-<dt><code>-H</code><i>, </i><code>&#8211;HAVAL</code></dt>
+<dt><code>-H</code><i>, </i><code>--HAVAL</code></dt>
 <dd>Display Haval value, a 128-bit hash code.</dd>
 <dt><i>file1</i> [ <i>file2&#8230; </i>]</dt>
 <dd>List of filesystem objects for which to display values.</dd></dl>

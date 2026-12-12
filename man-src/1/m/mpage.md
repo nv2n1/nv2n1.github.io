@@ -10,7 +10,7 @@ description: "mpage – print multiple pages per sheet on PostScript printer"
 
 <p> mpage &#8211; print multiple pages per sheet on PostScript printer</p>
 <h2>SYNOPSIS</h2>
-<p> <code>mpage</code> [<code>-1248aAceEfHloOrRStTuUvVxX</code>] [<code>-b</code><i>&nbsp;<wbr>papersize</i>] [<code>-B</code>[<i>num</i>[<code>lrtb</code>]]&#8230;] [<code>-C</code> [<i>encoding</i>]] [<code>-da</code><i>|</i><code>p</code>] [<code>-D</code><i>&nbsp;<wbr>dateformat</i>] [<code>-F</code><i>&nbsp;<wbr>fontname</i>] [<code>-h</code><i>&nbsp;<wbr>header</i>] [<code>-j</code><i>&nbsp;<wbr>first</i>[-<i>last</i>][%<i>interval</i>]] [<code>-J</code><i>&nbsp;<wbr>startpageno</i>] [<code>-L</code><i>&nbsp;<wbr>lines</i>] [<code>-m</code>[<i>num</i>[<code>lrtb</code>]]&#8230;] [<code>-M</code>[<i>num</i>[<code>lrtb</code>]]&#8230;] [<code>-p</code>[<i>prprog</i>]] [<code>-P</code>[<i>printer</i>]] [<code>-s</code><i>&nbsp;<wbr>tabstop</i>] [<code>-W</code><i>&nbsp;<wbr>width</i>] [<code>-z</code><i>&nbsp;<wbr>printcmd</i>] [<code>-Z</code><i>&nbsp;<wbr>printcmd_args</i>] [<i>file</i>&nbsp;<wbr>&#8230;] </p>
+<p> <code>mpage</code> [<code>-1248aAceEfHloOrRStTuUvVxX</code>] [<code>-b</code><i>&nbsp;papersize</i>] [<code>-B</code>[<i>num</i>[<code>lrtb</code>]]&#8230;] [<code>-C</code> [<i>encoding</i>]] [<code>-da</code><i>|</i><code>p</code>] [<code>-D</code><i>&nbsp;dateformat</i>] [<code>-F</code><i>&nbsp;fontname</i>] [<code>-h</code><i>&nbsp;header</i>] [<code>-j</code><i>&nbsp;first</i>[-<i>last</i>][%<i>interval</i>]] [<code>-J</code><i>&nbsp;startpageno</i>] [<code>-L</code><i>&nbsp;lines</i>] [<code>-m</code>[<i>num</i>[<code>lrtb</code>]]&#8230;] [<code>-M</code>[<i>num</i>[<code>lrtb</code>]]&#8230;] [<code>-p</code>[<i>prprog</i>]] [<code>-P</code>[<i>printer</i>]] [<code>-s</code><i>&nbsp;tabstop</i>] [<code>-W</code><i>&nbsp;width</i>] [<code>-z</code><i>&nbsp;printcmd</i>] [<code>-Z</code><i>&nbsp;printcmd_args</i>] [<i>file</i>&nbsp;&#8230;] </p>
 <h2>DESCRIPTION</h2>
 <p> <i>mpage</i> reads plain text files or PostScript documents and prints them on a PostScript printer with the text reduced in size so that several pages appear on one sheet of paper. This is useful for viewing large printouts on a small amount of paper. It uses ISO 8859.1 to print 8-bit characters. </p>
 <p> The following options are recognized (note that arguments to options may be separated from the option by spaces, except for <code>-B</code>, <code>-m</code>, <code>-M</code>, <code>-p</code> and <code>-P</code>): Also when mpage encounters &#8212; as option it will stop parsing arguments and the remaining arguments are interpreted as filenames. </p>
@@ -48,7 +48,7 @@ description: "mpage – print multiple pages per sheet on PostScript printer"
 <dt><code>-F</code><i>fontname</i></dt>
 <dd> Specify font. (<i>default</i> Courier). Check your printer for supported fonts. Note: this has almost nothing to do with the fonts used for your X-windows/KDE/Gnome environment. </dd>
 <dt><code>-h</code><i>header</i></dt>
-<dd> This is used only when the <code>-p</code> or <code>-H</code> switch is used and is passed as the &quot;<code>-h</code><i>&nbsp;<wbr>header</i>&quot; option to <code>pr</code>(<code>1</code>) or as the header for <code>-H</code>. </dd>
+<dd> This is used only when the <code>-p</code> or <code>-H</code> switch is used and is passed as the &quot;<code>-h</code><i>&nbsp;header</i>&quot; option to <code>pr</code>(<code>1</code>) or as the header for <code>-H</code>. </dd>
 <dt><code>-H</code></dt>
 <dd> Create header line for each logical page separated from page text by a horizontal line. Unless <code>-h</code> is given, the header consist of last file modification time, filename and page number, all in bold and slightly larger font. This option only applies to non-postscript files. </dd>
 <dt><code>-I</code><i>indent</i></dt>
@@ -56,16 +56,12 @@ description: "mpage – print multiple pages per sheet on PostScript printer"
 <dt><code>-j</code><i>first</i>[<i>-last</i>][<i>%interval</i>]</dt>
 <dd> Print just the selected sheets, specified by a number, starting at 1. Here <i>last</i> defaults to the end of data, <i>interval</i> to 1. Several <code>-j</code> options can be given (upto MAXJARGS, default 100) to create a complex selection of pages. Thus <code>-j</code><i>1-10</i> selects the first 10 sheets, while <code>-j</code><i> 1%2</i> prints just the odd-numbered sheets and <code>-j</code><i> 2%2</i> prints just the even ones. </dd>
 <p> You can do double-sided printing, in two passes, as follows. If you use 3-hole punched paper, put it in the printer such that the holes will appear at the top of the page &#8212; on the right as you pull out the printer tray, in our Laser writer II NTX. Print the odd-numbered sheets with</p>
-<dt>
-</dt><dd>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> mpage &#8230; -j 1%2 &#8230;</dd>
-<dt>
-</dt><dd> Note the number of pages it reports. (Only half this many will really be printed). When printing finishes, if mpage reported an <i>odd</i> number of pages, remove the last one from the stack, since there will be no even-numbered sheet to match it. Then arrange the stack of paper for printing on the other side. (If it&#8217;s punched, the holes will now be on the left.) On our II NTX, the paper comes out blank-side up; replace it in the tray still blank-side up but rotated 180 degrees. For other printers, you figure it out. Now print the even-numbered sheets in reverse order with</dd>
-<dt>
-</dt><dd>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> mpage &#8230; -r -j 2%2 &#8230;</dd>
-<dt>
-</dt><dd> hoping no one else reaches the printer before you do. </dd>
+<dd>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; mpage &#8230; -j 1%2 &#8230;</dd>
+<dd> Note the number of pages it reports. (Only half this many will really be printed). When printing finishes, if mpage reported an <i>odd</i> number of pages, remove the last one from the stack, since there will be no even-numbered sheet to match it. Then arrange the stack of paper for printing on the other side. (If it&#8217;s punched, the holes will now be on the left.) On our II NTX, the paper comes out blank-side up; replace it in the tray still blank-side up but rotated 180 degrees. For other printers, you figure it out. Now print the even-numbered sheets in reverse order with</dd>
+<dd>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; mpage &#8230; -r -j 2%2 &#8230;</dd>
+<dd> hoping no one else reaches the printer before you do. </dd>
 <dt><code>-J</code><i>startpageno</i></dt>
 <dd> Set the start value of the sheet page count to <i>startpageno</i> instead of 1. </dd>
 <dt><code>-k</code></dt>
@@ -107,7 +103,7 @@ description: "mpage – print multiple pages per sheet on PostScript printer"
 <dt><code>-V</code></dt>
 <dd> Print version information and exit. </dd>
 <dt><code>-W</code><i>width</i></dt>
-<dd> Adjust the page reduction parameters so that a line with <i>width</i> characters long will fit in the space of one page. This overrides the default values normally supplied. (See <code>-l</code>.) If used in conjunction with <code>-p</code> then this value is passed to the s <code><a href="/docs/linux/man/1-pr/">pr</a></code>(1) program as well. See also the <code>-L</code>&nbsp;<wbr>option on font sizes. </dd>
+<dd> Adjust the page reduction parameters so that a line with <i>width</i> characters long will fit in the space of one page. This overrides the default values normally supplied. (See <code>-l</code>.) If used in conjunction with <code>-p</code> then this value is passed to the s <code><a href="/docs/linux/man/1-pr/">pr</a></code>(1) program as well. See also the <code>-L</code>&nbsp;option on font sizes. </dd>
 <dt><code>-x</code></dt>
 <dd> Force usage display, which also shows current defaults. </dd>
 <dt><code>-X [header]</code></dt>
@@ -115,15 +111,14 @@ description: "mpage – print multiple pages per sheet on PostScript printer"
 <dt><code>-z</code><i>printcommand</i></dt>
 <dd> Specify command to use to send output to. Default is <code>lpr </code> (1) for BSD style spooler, <code>lp</code> (1) for SYSV style spooler. You can specify command line options, but note <code>-Z</code>. For example <code>-zlp</code> for system V Unix. </dd>
 <dt><code>-Z</code><i>printprog_queuename_arg</i></dt>
-<dd> Specify what option to use for the &quot;<code>-z</code><i>&nbsp;<wbr>printcommand</i>&quot; to specify a printqueue. For example <code>-zlp -Z-d</code> for system V Unix. Default is <code>-P</code> for BSD style spooler, <code>-d</code> for SYSV style spooler. </dd>
+<dd> Specify what option to use for the &quot;<code>-z</code><i>&nbsp;printcommand</i>&quot; to specify a printqueue. For example <code>-zlp -Z-d</code> for system V Unix. Default is <code>-P</code> for BSD style spooler, <code>-d</code> for SYSV style spooler. </dd>
 </dl>
 <h2>ENVIRONMENT</h2>
 <p> <i>mpage</i> examines the <code>PRINTER</code> (or <code>LPDEST</code> for SYSV style spooler) environment variable to override its default printer. </p>
 <p> The <code>MPAGE_LIB</code> environment variable can be used to control where the character encoding files (<code>-C</code>) can be found. </p>
 <p> <i>mpage</i> also examines the <code>MPAGE</code> environment variable for default option settings. Any option or combination of options can be specified in the <code>MPAGE</code> environment variable. For example, if MPAGE is set to the string:</p>
 <dl>
-<dt>
-</dt><dd> <code>-2oPqms -L60</code></dd></dl>
+<dd> <code>-2oPqms -L60</code></dd></dl>
 <p> it would (in the absence of other command line arguments) print 2 pages per sheet, 60 lines per page, with outlines, on the printer named <code>qms</code> (overriding the <code>PRINTER</code>/<code>LPDEST</code> environment variable, if it exists.) In the environment variable, white space is used as an option delimiter, and no quoting is recognized. </p>
 <p> Any command line options will override both the <code>PRINTER</code> and <code>MPAGE</code> environment variables. </p>
 <h2>FILES</h2>
@@ -138,8 +133,7 @@ description: "mpage – print multiple pages per sheet on PostScript printer"
 <p> Version 2.5.6, Released Januari 2008.<br/>
  Location:</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.mesa.nl/pub/mpage">http://www.mesa.nl/pub/mpage</a><br/>
+<dd> <a rel="nofollow" href="http://www.mesa.nl/pub/mpage">http://www.mesa.nl/pub/mpage</a><br/>
  <a href="ftp://ftp.mesa.nl/pub/mpage">ftp://ftp.mesa.nl/pub/mpage</a></dd></dl>
 <h2>AUTHORS</h2>
 <p> Marcel Mol &lt;marcel [at] mesa.nl&gt; (current maintainer). </p>

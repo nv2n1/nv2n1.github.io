@@ -5,6 +5,7 @@ name: "perlmachten"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlmachten/"
+description: "README.machten - Perl version 5 on Power MachTen systems"
 ---
 
 README.machten - Perl version 5 on Power MachTen systems 

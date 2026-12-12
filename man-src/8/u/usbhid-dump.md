@@ -17,23 +17,23 @@ description: "usbhid-dump – dump USB HID device report descriptors and streams
 <p> The default stream dumping timeout is 60 seconds and could be changed with the -t option.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Output a help message and exit.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd>Output version information and exit.</dd>
-<dt><code>-s, -a, &#8211;address=bus[:dev]</code></dt>
+<dt><code>-s, -a, --address=bus[:dev]</code></dt>
 <dd>Limit interfaces by bus number and device address. Both 1-255, decimal. Zeroes match any bus or device.</dd>
-<dt><code>-d, -m, &#8211;model=vid[:pid]</code></dt>
+<dt><code>-d, -m, --model=vid[:pid]</code></dt>
 <dd>Limit interfaces by device vendor and product IDs. Both 1-FFFF, hexadecimal. Zeroes match any vendor or product.</dd>
-<dt><code>-i, &#8211;interface=NUMBER</code></dt>
+<dt><code>-i, --interface=NUMBER</code></dt>
 <dd>Limit interfaces by number (0-254), decimal. 255 matches any interface.</dd>
-<dt><code>-e, &#8211;entity=STRING</code></dt>
+<dt><code>-e, --entity=STRING</code></dt>
 <dd>The entity to dump: either &quot;descriptor&quot;, &quot;stream&quot; or &quot;all&quot;. The value can be abbreviated down to one letter. The default is &quot;descriptor&quot;.</dd>
-<dt><code>-t, &#8211;stream-timeout=NUMBER</code></dt>
+<dt><code>-t, --stream-timeout=NUMBER</code></dt>
 <dd>Stream interrupt transfer timeout, ms. Zero means infinity. The default is 60000 (60 seconds).</dd>
-<dt><code>-p, &#8211;stream-paused</code></dt>
+<dt><code>-p, --stream-paused</code></dt>
 <dd>Start with the stream dump output paused.</dd>
-<dt><code>-f, &#8211;stream-feedback</code></dt>
+<dt><code>-f, --stream-feedback</code></dt>
 <dd>Enable stream dumping feedback: print a dot to stderr for every transfer dumped.</dd></dl>
 <h2>Signals</h2>
 <dl>

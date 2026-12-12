@@ -16,23 +16,23 @@ description: "memusagestat – generate graphic from memory profiling data"
 <p> The red line in the graph shows the heap usage (allocated memory) and the green line shows the stack usage. The x-scale is either the number of memory-handling function calls or (if the <i>-t</i> option is specified) time.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-o&nbsp;</code><i>file</i>,&nbsp;<code>&#8211;output=</code><i>file</i></dt>
+<dt><code>-o&nbsp;</code><i>file</i>,&nbsp;<code>--output=</code><i>file</i></dt>
 <dd> Name of the output file.</dd>
-<dt><code>-s&nbsp;</code><i>string</i>,&nbsp;<code>&#8211;string=</code><i>string</i></dt>
+<dt><code>-s&nbsp;</code><i>string</i>,&nbsp;<code>--string=</code><i>string</i></dt>
 <dd> Use <i>string</i> as the title inside the output graph.</dd>
-<dt><code>-t</code>,&nbsp;<code>&#8211;time</code></dt>
+<dt><code>-t</code>,&nbsp;<code>--time</code></dt>
 <dd> Use time (rather than number of function calls) as the scale for the X axis.</dd>
-<dt><code>-T</code>,&nbsp;<code>&#8211;total</code></dt>
+<dt><code>-T</code>,&nbsp;<code>--total</code></dt>
 <dd> Also draw a graph of total memory consumption.</dd>
-<dt><code>-x&nbsp;</code><i>size</i>,&nbsp;<code>&#8211;x-size=</code><i>size</i></dt>
+<dt><code>-x&nbsp;</code><i>size</i>,&nbsp;<code>--x-size=</code><i>size</i></dt>
 <dd> Make the output graph <i>size</i> pixels wide.</dd>
-<dt><code>-y&nbsp;</code><i>size</i>,&nbsp;<code>&#8211;y-size=</code><i>size</i></dt>
+<dt><code>-y&nbsp;</code><i>size</i>,&nbsp;<code>--y-size=</code><i>size</i></dt>
 <dd> Make the output graph <i>size</i> pixels high.</dd>
-<dt><code>-?</code>,&nbsp;<code>&#8211;help</code></dt>
+<dt><code>-?</code>,&nbsp;<code>--help</code></dt>
 <dd> Print a help message and exit.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Print a short usage message and exit.</dd>
-<dt><code>-V</code>,&nbsp;<code>&#8211;version</code></dt>
+<dt><code>-V</code>,&nbsp;<code>--version</code></dt>
 <dd> Print version information and exit.</dd></dl>
 <h2>BUGS</h2>
 <p> To report bugs, see</p>

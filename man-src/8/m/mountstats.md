@@ -9,7 +9,7 @@ description: "mountstats – Displays various NFS client per-mount statistics"
 
 <p>mountstats &#8211; Displays various NFS client per-mount statistics</p>
 <h2>Synopsis</h2>
-<p><code>mountstats</code> [<code>-h</code>|<code>&#8211;help</code>] [<code>-v</code>|<code>&#8211;version</code>] [<code>-f</code>|<code>&#8211;file</code> <i>infile</i>] [<code>-S</code>|<code>&#8211;since</code> <i>sincefile</i>] [ [<code>-n</code>|<code>&#8211;nfs</code>] | [<code>-r</code>|<code>&#8211;rpc</code>] | [<code>-R</code>|<code>&#8211;raw</code>] ] [<i>mountpoint</i>]<i>&#8230;</i> <code>mountstats iostat</code> [<code>-h</code>|<code>&#8211;help</code>] [<code>-v</code>|<code>&#8211;version</code>] [<code>-f</code>|<code>&#8211;file</code> <i>infile</i>] [<code>-S</code>|<code>&#8211;since</code> <i>sincefile</i>] [<i>interval</i>] [<i>count</i>] [<i>mountpoint</i>]<i>&#8230;</i> <code>mounstats nfsstat</code> [<code>-h</code>|<code>&#8211;help</code>] [<code>-v</code>|<code>&#8211;version</code>] [<code>-f</code>|<code>&#8211;file</code> <i>infile</i>] [<code>-S</code>|<code>&#8211;since</code> <i>sincefile</i>] [<code>-3</code>] [<code>-4</code>] [<i>mountpoint</i>]<i>&#8230;</i> </p>
+<p><code>mountstats</code> [<code>-h</code>|<code>--help</code>] [<code>-v</code>|<code>--version</code>] [<code>-f</code>|<code>--file</code> <i>infile</i>] [<code>-S</code>|<code>--since</code> <i>sincefile</i>] [ [<code>-n</code>|<code>--nfs</code>] | [<code>-r</code>|<code>--rpc</code>] | [<code>-R</code>|<code>--raw</code>] ] [<i>mountpoint</i>]<i>&#8230;</i> <code>mountstats iostat</code> [<code>-h</code>|<code>--help</code>] [<code>-v</code>|<code>--version</code>] [<code>-f</code>|<code>--file</code> <i>infile</i>] [<code>-S</code>|<code>--since</code> <i>sincefile</i>] [<i>interval</i>] [<i>count</i>] [<i>mountpoint</i>]<i>&#8230;</i> <code>mounstats nfsstat</code> [<code>-h</code>|<code>--help</code>] [<code>-v</code>|<code>--version</code>] [<code>-f</code>|<code>--file</code> <i>infile</i>] [<code>-S</code>|<code>--since</code> <i>sincefile</i>] [<code>-3</code>] [<code>-4</code>] [<i>mountpoint</i>]<i>&#8230;</i> </p>
 <h2>Description</h2>
 <p>The <code>mountstats</code> command displays various NFS client statisitics for each given <i>mountpoint</i>. </p>
 <p> If no <i>mountpoint</i> is given, statistics will be displayed for all NFS mountpoints on the client.</p>
@@ -25,28 +25,28 @@ description: "mountstats – Displays various NFS client per-mount statistics"
 <h2>Options</h2>
 <h3>Options valid for all sub-commands</h3>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>show the help message and exit</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd>show program&#8217;s version number and exit</dd>
-<dt><code>-f </code><i>infile</i>, <code>&#8211;file </code><i>infile</dt>
-<dd>Read stats from infile</i> instead of <i>/proc/self/mountstats</i>. <i>infile</i> must be in the same format as <i>/proc/self/mountstats</i>. This may be used with the <code>-S</code>|<code>&#8211;since</code> options to display the delta between two different points in time. This may not be used with the <i>interval</i> or <i>count</i> options of the <code>iostat</code> sub-command.</dd>
-<dt><code>-S </code><i>sincefile</i>, <code>&#8211;since </code><i>sincefile</dt>
-<dd>Show difference between current stats and those in sincefile</i>. <i>sincefile</i> must be in the same format as <i>/proc/self/mountstats</i>. This may be used with the <code>-f</code>|<code>&#8211;file</code> options to display the delta between two different points in time. This may not be used with the <i>interval</i> or <i>count</i> options of the <code>iostat</code> sub-command.</dd></dl>
+<dt><code>-f </code><i>infile</i>, <code>--file </code><i>infile</dt>
+<dd>Read stats from infile</i> instead of <i>/proc/self/mountstats</i>. <i>infile</i> must be in the same format as <i>/proc/self/mountstats</i>. This may be used with the <code>-S</code>|<code>--since</code> options to display the delta between two different points in time. This may not be used with the <i>interval</i> or <i>count</i> options of the <code>iostat</code> sub-command.</dd>
+<dt><code>-S </code><i>sincefile</i>, <code>--since </code><i>sincefile</dt>
+<dd>Show difference between current stats and those in sincefile</i>. <i>sincefile</i> must be in the same format as <i>/proc/self/mountstats</i>. This may be used with the <code>-f</code>|<code>--file</code> options to display the delta between two different points in time. This may not be used with the <i>interval</i> or <i>count</i> options of the <code>iostat</code> sub-command.</dd></dl>
 <h3>Options specific to the mountstats sub-command</h3>
-<p><code>-n, &#8211;nfs</code> Display only the NFS statistics</p>
+<p><code>-n, --nfs</code> Display only the NFS statistics</p>
 <dl>
-<dt><code>-r, &#8211;rpc</code></dt>
+<dt><code>-r, --rpc</code></dt>
 <dd>Display only the RPC statistics</dd>
-<dt><code>-R, &#8211;raw</code></dt>
-<dd>Display only the raw statistics. This is intended for use with the <code>-f</code>|<code>&#8211;file</code> and <code>-S</code>|<code>&#8211;since</code> options.</dd></dl>
+<dt><code>-R, --raw</code></dt>
+<dd>Display only the raw statistics. This is intended for use with the <code>-f</code>|<code>--file</code> and <code>-S</code>|<code>--since</code> options.</dd></dl>
 <h3>Options specific to the iostat sub-command</h3>
 <dl>
 <dt><i>interval</i></dt>
-<dd>Specifies the amount of time in seconds between each report. The first report contains statistics for the time since each file system was mounted. Each subsequent report contains statistics collected during the interval since the previous report. This may not be used with the <code>-f</code>|<code>&#8211;file</code> or <code>-S</code>|<code>&#8211;since</code> options.</dd></dl>
+<dd>Specifies the amount of time in seconds between each report. The first report contains statistics for the time since each file system was mounted. Each subsequent report contains statistics collected during the interval since the previous report. This may not be used with the <code>-f</code>|<code>--file</code> or <code>-S</code>|<code>--since</code> options.</dd></dl>
 <dl>
 <dt><i>count</i></dt>
-<dd>Determines the number of reports generated at <i>interval</i> seconds apart. If the <i>interval</i> parameter is specified without the <i>count</i> parameter, the command generates reports continuously. This may not be used with the <code>-f</code>|<code>&#8211;file</code> or <code>-S</code>|<code>&#8211;since</code> options.</dd></dl>
+<dd>Determines the number of reports generated at <i>interval</i> seconds apart. If the <i>interval</i> parameter is specified without the <i>count</i> parameter, the command generates reports continuously. This may not be used with the <code>-f</code>|<code>--file</code> or <code>-S</code>|<code>--since</code> options.</dd></dl>
 <h3>Options specific to the nfsstat sub-command</h3>
 <dl>
 <dt><code>-3</code></dt>
@@ -56,7 +56,7 @@ description: "mountstats – Displays various NFS client per-mount statistics"
 <h2>Files</h2>
 <dl>
 <dt><code>/proc/self/mountstats</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code>iostat</code>(8), <code><a href="/docs/linux/man/8-nfsiostat/">nfsiostat</a></code>(8), <code><a href="/docs/linux/man/8-nfsstat/">nfsstat</a></code>(8)</p>
 <h2>Author</h2>

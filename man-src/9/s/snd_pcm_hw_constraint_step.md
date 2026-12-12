@@ -4,6 +4,7 @@ name: "snd_pcm_hw_constraint_step"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_hw_constraint_step/"
+description: "snd_pcm_hw_constraint_step - add a hw constraint step rule"
 ---
 
 snd_pcm_hw_constraint_step - add a hw constraint step rule
@@ -15,7 +16,7 @@ snd_pcm_hw_constraint_step - add a hw constraint step rule
 <h2>Arguments</h2>
 
 <i>runtime</i>
-<dl><dd></dd><dd>PCM runtime instance</dd></dl>
+<dl><dd>PCM runtime instance</dd></dl>
  
 
  <i>cond</i>

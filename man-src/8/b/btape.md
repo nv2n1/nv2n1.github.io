@@ -7,7 +7,7 @@ url: "/docs/linux/man/8-btape/"
 description: "btape – Bacula's Tape interface test program"
 ---
 
-<p>&nbsp;<wbr>btape &#8211; Bacula&#8217;s Tape interface test program</p>
+<p>&nbsp;btape &#8211; Bacula&#8217;s Tape interface test program</p>
 <h2>Synopsis</h2>
 <p><code>btape</code> [<i>options</i>] <i>device-name</i></p>
 <h2>Description</h2>
@@ -17,11 +17,11 @@ description: "btape – Bacula's Tape interface test program"
 <dl>
 <dt><code>-?</code></dt>
 <dd>Show summary of options and commands.</dd>
-<dt><code>-b&nbsp;<wbr></code><i>bootstrap</i></dt>
+<dt><code>-b&nbsp;</code><i>bootstrap</i></dt>
 <dd>Specify a bootstrap file.</dd>
-<dt><code>-c&nbsp;<wbr></code><i>config</i></dt>
+<dt><code>-c&nbsp;</code><i>config</i></dt>
 <dd>Specify configuration file.</dd>
-<dt><code>-d&nbsp;<wbr></code><i>nn</i></dt>
+<dt><code>-d&nbsp;</code><i>nn</i></dt>
 <dd>Set debug level to <i>nn</i>.</dd>
 <dt><code>-p</code></dt>
 <dd>Proceed inspite of I/O errors.</dd>

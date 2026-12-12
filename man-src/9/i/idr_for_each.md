@@ -13,8 +13,7 @@ description: "idr_for_each – iterate through all stored pointers"
 <h2>Arguments</h2>
 <p><i>idp</i></p>
 <dl>
-<dd>
-</dd><dd>idr handle</dd></dl>
+<dd>idr handle</dd></dl>
 <p> <i>fn</i></p>
 <dl>
 <dd>function to be called for each pointer</dd></dl>

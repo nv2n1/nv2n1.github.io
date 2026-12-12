@@ -44,17 +44,17 @@ description: "puppet-doc – Generate Puppet documentation and references"
 <dl>
 <dd>
 <pre>$ puppet doc --outputdir /tmp/rdoc --mode rdoc /path/to/manifests</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> or</p>
 <dl>
 <dd>
 <pre>$ puppet doc /etc/puppet/manifests/site.pp</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> or</p>
 <dl>
 <dd>
 <pre>$ puppet doc -m pdf -r configuration</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <h2>Author</h2>
 <p>Luke Kanies</p>
 <h2>Copyright</h2>

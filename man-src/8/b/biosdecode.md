@@ -41,13 +41,13 @@ description: "biosdecode – BIOS information decoder"
 <dd>FJKEYINF (Application Panel, Fujitsu-specific)  <code>biosdecode</code> started its life as a part of <code>dmidecode</code> but as more entry point types were added, it was moved to a different program.</dd>
 <h2>Options</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;dev-mem FILE</code></dt>
+<dt><code>-d</code>, <code>--dev-mem FILE</code></dt>
 <dd>Read memory from device <code>FILE</code> (default: <code>/dev/mem</code>)</dd>
-<dt> <code>&#8211;pir full</code></dt>
+<dt> <code>--pir full</code></dt>
 <dd>Decode the details of the PCI IRQ routing table</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Display usage information and exit</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Display the version and exit</dd></dl>
 <h2>Files</h2>
 <p><i>/dev/mem</i></p>

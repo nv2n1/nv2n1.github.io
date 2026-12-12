@@ -27,18 +27,18 @@ description: "update-python-modules – byte-compile python modules"
 <dd>A legacy file listing directories where to find private modules.</dd></dl>
 <h2>Options</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show summary of options.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Detail all actions while they are performed.</dd>
-<dt><code>-b, &#8211;bytecompile</code></dt>
+<dt><code>-b, --bytecompile</code></dt>
 <dd>Only accept to work on private modules. When given this option, <code>update-python-modules</code> will fail if passed references to public modules.</dd>
-<dt><code>-i, &#8211;install</code></dt>
+<dt><code>-i, --install</code></dt>
 <dd>Only accept to work on public modules. When given this option, <code>update-python-modules</code> will fail if passed references to public modules.</dd>
-<dt><code>-c, &#8211;clean</code></dt>
+<dt><code>-c, --clean</code></dt>
 <dd>Clean modules instead of installing them.</dd>
-<dt><code>-a, &#8211;rebuild-all</code></dt>
-<dd>Rebuild all private modules. This is necessary when the default python version was changed, for example. .TP <code>-f, &#8211;force-rebuild-all</code> Clean all modules (public and private), and rebuild them.</dd></dl>
+<dt><code>-a, --rebuild-all</code></dt>
+<dd>Rebuild all private modules. This is necessary when the default python version was changed, for example. .TP <code>-f, --force-rebuild-all</code> Clean all modules (public and private), and rebuild them.</dd></dl>
 <h2>Files</h2>
 <dl>
 <dt><i>/usr/lib/pymodules/python</i>X.Y<i>/</i></dt>

@@ -5,6 +5,7 @@ name: "perlpacktut"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlpacktut/"
+description: "perlpacktut - tutorial on \"pack\" and \"unpack\""
 ---
 
 perlpacktut - tutorial on &quot;pack&quot; and &quot;unpack&quot; 
@@ -913,12 +914,7 @@ my $advice = pack('all u can in a van');
 
 
 <dt><a HREF="#lbAX">Packing and Unpacking C Structures</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBD">Pack Recipes</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBE">Funnies Section</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBF">Authors</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbBD">Pack Recipes</a>
+</dt><dt><a HREF="#lbBE">Funnies Section</a>
+</dt><dt><a HREF="#lbBF">Authors</a>
+</dt></dl>

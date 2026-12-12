@@ -4,6 +4,7 @@ name: "stdfilesystemrecursive_directory_iteratoroperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemrecursive_directory_iteratoroperator/"
+description: "std::filesystem::recursive_directory_iterator::operator= - std::filesystem::recursive_directory_iterator::operator="
 ---
 
 std::filesystem::recursive_directory_iterator::operator= - std::filesystem::recursive_directory_iterator::operator=

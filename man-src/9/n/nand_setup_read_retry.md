@@ -13,8 +13,7 @@ description: "nand_setup_read_retry – [INTERN] Set the READ RETRY mode"
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>retry_mode</i></p>
 <dl>
 <dd>the retry mode to use</dd></dl>

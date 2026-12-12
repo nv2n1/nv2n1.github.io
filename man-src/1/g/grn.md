@@ -200,91 +200,91 @@ description: "grn – groff preprocessor for gremlin files"
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>0&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>BOTLEFT</td>
 <td>bottom-left-justified text
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>1&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>BOTRIGHT</td>
 <td>bottom-right-justified text
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>2&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>CENTCENT</td>
 <td>center-justified text
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>3&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>3&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>VECTOR</td>
 <td>vector
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>ARC</td>
 <td>arc
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>5&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>5&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>CURVE</td>
 <td>curve
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>6&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>6&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>POLYGON</td>
 <td>polygon
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>7&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>7&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>BSPLINE</td>
 <td>b-spline
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>BEZIER</td>
 <td>B&eacute;zier
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>10&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>10&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>TOPLEFT</td>
 <td>top-left-justified text
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>11&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>11&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>TOPCENT</td>
 <td>top-center-justified text
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>12&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>12&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>TOPRIGHT</td>
 <td>top-right-justified text
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>13&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>13&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>CENTLEFT</td>
 <td>left-center-justified text
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>14&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>14&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>CENTRIGHT</td>
 <td>right-center-justified text
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>15&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>15&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>BOTCENT</td>
 <td>bottom-center-justified text
 </td>
@@ -306,37 +306,37 @@ description: "grn – groff preprocessor for gremlin files"
 <p> <center></p>
 <table>
 <tr VALIGN=top>
-<td ALIGN=right>1 &#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>1 &#8211;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center></td>
 <td>thin dotted lines
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>2 &#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>2 &#8211;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center></td>
 <td>thin dot-dashed lines
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>3 &#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>3 &#8211;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center></td>
 <td>thick solid lines
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>4 &#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>4 &#8211;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center></td>
 <td>thin dashed lines
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>5 &#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>5 &#8211;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center></td>
 <td>thin solid lines
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>6 &#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>6 &#8211;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center></td>
 <td>medium solid lines
 </td>
@@ -347,25 +347,25 @@ description: "grn – groff preprocessor for gremlin files"
 <p> <center></p>
 <table>
 <tr VALIGN=top>
-<td ALIGN=right>1 &#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>1 &#8211;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center></td>
 <td>roman (R font in groff)
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>2 &#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>2 &#8211;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center></td>
 <td>italics (I font in groff)
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>3 &#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>3 &#8211;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center></td>
 <td>bold (B font in groff)
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>4 &#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>4 &#8211;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center></td>
 <td>special (S font in groff)
 </td>

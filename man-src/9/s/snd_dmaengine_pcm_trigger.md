@@ -4,6 +4,7 @@ name: "snd_dmaengine_pcm_trigger"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_dmaengine_pcm_trigger/"
+description: "snd_dmaengine_pcm_trigger - dmaengine based PCM trigger implementation"
 ---
 
 snd_dmaengine_pcm_trigger - dmaengine based PCM trigger implementation
@@ -15,7 +16,7 @@ snd_dmaengine_pcm_trigger - dmaengine based PCM trigger implementation
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>PCM substream</dd></dl>
+<dl><dd>PCM substream</dd></dl>
  
 
  <i>cmd</i>

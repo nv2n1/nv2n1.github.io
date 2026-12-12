@@ -52,10 +52,8 @@ int mount(const char *source, const char *target,
 <dt>(d)</dt>
 <dd> more than 24 hours have passed since the inode was written to disk.</dd></dl>
 </dl>
-<dt>
-</dt><dd> This mount option significantly reduces writes needed to update the inode&#8217;s timestamps, especially mtime and atime. However, in the event of a system crash, the atime and mtime fields on disk might be out of date by up to 24 hours.</dd>
-<dt>
-</dt><dd> Examples of workloads where this option could be of significant benefit include frequent random writes to preallocated files, as well as cases where the <code>MS_STRICTATIME</code> mount option is also enabled. (The advantage of combining <code>MS_STRICTATIME</code> and <code>MS_LAZYTIME</code> is that <code><a href="/docs/linux/man/2-stat/">stat</a></code>(2) will return the correctly updated atime, but the atime updates will be flushed to disk only in the cases listed above.)</dd>
+<dd> This mount option significantly reduces writes needed to update the inode&#8217;s timestamps, especially mtime and atime. However, in the event of a system crash, the atime and mtime fields on disk might be out of date by up to 24 hours.</dd>
+<dd> Examples of workloads where this option could be of significant benefit include frequent random writes to preallocated files, as well as cases where the <code>MS_STRICTATIME</code> mount option is also enabled. (The advantage of combining <code>MS_STRICTATIME</code> and <code>MS_LAZYTIME</code> is that <code><a href="/docs/linux/man/2-stat/">stat</a></code>(2) will return the correctly updated atime, but the atime updates will be flushed to disk only in the cases listed above.)</dd>
 <dt><code>MS_MANDLOCK</code></dt>
 <dd> Permit mandatory locking on files in this filesystem. (Mandatory locking must still be enabled on a per-file basis, as described in <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2).) Since Linux 4.5, this mount option requires the <code>CAP_SYS_ADMIN</code> capability and a kernel configured with the <code>CONFIG_MANDATORY_FILE_LOCKING</code> option.</dd>
 <dt><code>MS_NOATIME</code></dt>
@@ -119,10 +117,8 @@ int mount(const char *source, const char *target,
 <dd> Make this mount point private. Mount and unmount events do not propagate into or out of this mount point.</dd>
 <dt><code>MS_SLAVE</code></dt>
 <dd> If this is a shared mount point that is a member of a peer group that contains other members, convert it to a slave mount. If this is a shared mount point that is a member of a peer group that contains no other members, convert it to a private mount. Otherwise, the propagation type of the mount point is left unchanged.</dd>
-<dt>
-</dt><dd> When a mount point is a slave, mount and unmount events propagate into this mount point from the (master) shared peer group of which it was formerly a member. Mount and unmount events under this mount point do not propagate to any peer.</dd>
-<dt>
-</dt><dd> A mount point can be the slave of another peer group while at the same time sharing mount and unmount events with a peer group of which it is a member.</dd>
+<dd> When a mount point is a slave, mount and unmount events propagate into this mount point from the (master) shared peer group of which it was formerly a member. Mount and unmount events under this mount point do not propagate to any peer.</dd>
+<dd> A mount point can be the slave of another peer group while at the same time sharing mount and unmount events with a peer group of which it is a member.</dd>
 <dt><code>MS_UNBINDABLE</code></dt>
 <dd> Make this mount unbindable. This is like a private mount, and in addition this mount can&#8217;t be bind mounted. When a recursive bind mount (<code>mount</code>() with the <code>MS_BIND</code> and <code>MS_REC</code> flags) is performed on a directory subtree, any unbindable mounts within the subtree are automatically pruned (i.e., not replicated) when replicating that subtree to produce the target subtree.</dd></dl>
 <p> By default, changing the propagation type affects only the <i>target</i> mount point. If the <code>MS_REC</code> flag is also specified in <i>mountflags</i>, then the propagation type of all mount points under <i>target</i> is also changed. </p>
@@ -142,10 +138,8 @@ int mount(const char *source, const char *target,
 <dd> A component of a path was not searchable. (See also <code><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></code>(7).)</dd>
 <dt><code>EACCES</code></dt>
 <dd> Mounting a read-only filesystem was attempted without giving the <code>MS_RDONLY</code> flag.</dd>
-<dt>
-</dt><dd> The filesystem may be read-only for various reasons, including: it resides on a read-only optical disk; it is resides on a device with a physical switch that has been set to mark the device read-only; the filesystem implementation was compiled with read-only support; or errors were detected when initially mounting the filesystem, so that it was marked read-only and can&#8217;t be remounted as read-write (until the errors are fixed).</dd>
-<dt>
-</dt><dd> Some filesystems instead return the error <code>EROFS</code> on an attempt to mount a read-only filesystem.</dd>
+<dd> The filesystem may be read-only for various reasons, including: it resides on a read-only optical disk; it is resides on a device with a physical switch that has been set to mark the device read-only; the filesystem implementation was compiled with read-only support; or errors were detected when initially mounting the filesystem, so that it was marked read-only and can&#8217;t be remounted as read-write (until the errors are fixed).</dd>
+<dd> Some filesystems instead return the error <code>EROFS</code> on an attempt to mount a read-only filesystem.</dd>
 <dt><code>EACCES</code></dt>
 <dd> The block device <i>source</i> is located on a filesystem mounted with the <code>MS_NODEV</code> option.</dd>
 <dt><code>EBUSY</code></dt>

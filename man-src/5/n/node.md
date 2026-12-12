@@ -20,8 +20,7 @@ description: "node.perms – LinuxNode permissions file."
 <dt><code>type</code></dt>
 <dd>This is matched against the type of the connection to user. Possible values for this field are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>*</code></dt>
 <dd>matches any type of connection.</dd>
 <dt><code>ax25</code></dt>
@@ -46,8 +45,7 @@ description: "node.perms – LinuxNode permissions file."
 <dt><code>permissions</code></dt>
 <dd>This field represents a a bitmask of operations the user is permitted to do. It is a sum of the values listed here:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>1</code></dt>
 <dd>permits logging in even if no other permissions are given.</dd>
 <dt><code>2</code></dt>

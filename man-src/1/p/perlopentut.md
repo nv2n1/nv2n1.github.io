@@ -5,6 +5,7 @@ name: "perlopentut"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlopentut/"
+description: "perlopentut - simple recipes for opening files and pipes in Perl"
 ---
 
 perlopentut - simple recipes for opening files and pipes in Perl 

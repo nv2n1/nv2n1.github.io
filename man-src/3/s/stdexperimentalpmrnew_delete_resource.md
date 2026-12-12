@@ -4,6 +4,7 @@ name: "stdexperimentalpmrnew_delete_resource"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpmrnew_delete_resource/"
+description: "std::experimental::pmr::new_delete_resource - std::experimental::pmr::new_delete_resource"
 ---
 
 std::experimental::pmr::new_delete_resource - std::experimental::pmr::new_delete_resource

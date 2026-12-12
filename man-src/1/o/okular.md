@@ -16,56 +16,44 @@ description: "okular – a universal document viewer"
 <p> <code>okular</code></p>
 <dd>is aimed to show documents in different formats.</dd>
 <h2>GENERIC OPTIONS</h2>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show help about options.</dd></dl>
-<p> <code>&#8211;help-qt</code></p>
+<dd> Show help about options.</dd></dl>
+<p> <code>--help-qt</code></p>
 <dl>
-<dt>
-</dt><dd> Show Qt specific options.</dd></dl>
-<p> <code>&#8211;help-kde</code></p>
+<dd> Show Qt specific options.</dd></dl>
+<p> <code>--help-kde</code></p>
 <dl>
-<dt>
-</dt><dd> Show KDE specific options.</dd></dl>
-<p> <code>&#8211;help-all</code></p>
+<dd> Show KDE specific options.</dd></dl>
+<p> <code>--help-all</code></p>
 <dl>
-<dt>
-</dt><dd> Show all options.</dd></dl>
-<p> <code>&#8211;author</code></p>
+<dd> Show all options.</dd></dl>
+<p> <code>--author</code></p>
 <dl>
-<dt>
-</dt><dd> Show author information.</dd></dl>
-<p> <code>-v, &#8211;version</code></p>
+<dd> Show author information.</dd></dl>
+<p> <code>-v, --version</code></p>
 <dl>
-<dt>
-</dt><dd> Show version information.</dd></dl>
-<p> <code>&#8211;license</code></p>
+<dd> Show version information.</dd></dl>
+<p> <code>--license</code></p>
 <dl>
-<dt>
-</dt><dd> Show license information.</dd></dl>
+<dd> Show license information.</dd></dl>
 <p> <code>&#8212;</code></p>
 <dl>
-<dt>
-</dt><dd> End of options.</dd></dl>
+<dd> End of options.</dd></dl>
 <h2>OKULAR OPTIONS</h2>
-<p> <code>-p, &#8211;page </code><i>number</i></p>
+<p> <code>-p, --page </code><i>number</i></p>
 <dl>
-<dt>
-</dt><dd> Open a given page in the document.</dd></dl>
-<p> <code>&#8211;presentation</code></p>
+<dd> Open a given page in the document.</dd></dl>
+<p> <code>--presentation</code></p>
 <dl>
-<dt>
-</dt><dd> Start the document in presentation mode.</dd></dl>
-<p> <code>&#8211;unique</code></p>
+<dd> Start the document in presentation mode.</dd></dl>
+<p> <code>--unique</code></p>
 <dl>
-<dt>
-</dt><dd> Unique instance control.</dd></dl>
+<dd> Unique instance control.</dd></dl>
 <h2>ARGUMENTS</h2>
 <p> <code>URL</code></p>
 <dl>
-<dt>
-</dt><dd> An address of the document to be opened. For PDF, can be given as <i>document_name</i>#<i>named_destination</i> where <i>named_destination</i> is a particular named destination embedded in the document.</dd></dl>
+<dd> An address of the document to be opened. For PDF, can be given as <i>document_name</i>#<i>named_destination</i> where <i>named_destination</i> is a particular named destination embedded in the document.</dd></dl>
 <h2>FEEDBACK</h2>
 <p> On IRC, irc.freenode.net #okular or via email, okular-devel [at] kde.org or on the web, &lt;m[blue]<code><a rel="nofollow" href="http://okular.kde.org/">http://okular.kde.org/</a></code>m[]&gt;</p>
 <h2>SEE ALSO</h2>
@@ -80,5 +68,4 @@ description: "okular – a universal document viewer"
 <h2>AUTHOR</h2>
 <p> <code>Yuri Chornoivan</code> &lt;yurchor [at] ukr.net&gt;</p>
 <dl>
-<dt>
-</dt><dd> Okular man page.</dd></dl>
+<dd> Okular man page.</dd></dl>

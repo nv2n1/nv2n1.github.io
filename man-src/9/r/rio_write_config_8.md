@@ -13,8 +13,7 @@ description: "rio_write_config_8 – Write 8 bits to configuration space"
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device</dd></dl>
+<dd>RIO device</dd></dl>
 <p> <i>offset</i></p>
 <dl>
 <dd>Offset into device configuration space</dd></dl>

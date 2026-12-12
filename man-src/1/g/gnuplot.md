@@ -26,12 +26,12 @@ description: "gnuplot – an interactive plotting program"
 <p> Load and save capability. </p>
 <p> Support for a huge variety of output devices and file formats.</p>
 <h2>OPTIONS</h2>
-<p> <code>-p, &#8211;persist</code> lets plot windows survive after main gnuplot program exits. </p>
+<p> <code>-p, --persist</code> lets plot windows survive after main gnuplot program exits. </p>
 <p> <code>-c scriptname ARG1 ARG2 &#8230;, load script using gnuplot&#8217;s &quot;call&quot; mechanism and pass it the remainder of the command line as arguments </p>
-<p> -d, &#8211;default</code> settings. Do not read from gnuplotrc or ~/.gnuplot on entry. </p>
+<p> -d, --default</code> settings. Do not read from gnuplotrc or ~/.gnuplot on entry. </p>
 <p> <code>-e &quot;command list&quot;</code> executes the requested commands before loading the next input file. </p>
-<p> <code>-s, &#8211;slow</code> wait for slow font initialization rather than continuing with an error. </p>
-<p> <code>-h, &#8211;help</code> print summary of usage </p>
+<p> <code>-s, --slow</code> wait for slow font initialization rather than continuing with an error. </p>
+<p> <code>-h, --help</code> print summary of usage </p>
 <p> <code>-V</code> show current version</p>
 <h2>X11 OPTIONS</h2>
 <p> For terminal type x11, <i>gnuplot</i> accepts the standard X Toolkit options and resources such as geometry, font, and background. See the X(1) man page for a description of common options. For additional X options specific to gnuplot, type <i>help x11</i> on the gnuplot command line. These options have no effect on other terminal types.</p>

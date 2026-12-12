@@ -4,6 +4,7 @@ name: "xigrabdevice"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xigrabdevice/"
+description: "XIGrabDevice, XIUngrabDevice - grab or ungrab the device."
 ---
 
 XIGrabDevice, XIUngrabDevice - grab or ungrab the device. 

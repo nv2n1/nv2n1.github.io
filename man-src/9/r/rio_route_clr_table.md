@@ -13,8 +13,7 @@ description: "rio_route_clr_table – Clear a switch routing table"
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device</dd></dl>
+<dd>RIO device</dd></dl>
 <p> <i>table</i></p>
 <dl>
 <dd>Routing table ID</dd></dl>

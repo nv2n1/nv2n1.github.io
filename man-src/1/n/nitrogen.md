@@ -37,8 +37,7 @@ description: "nitrogen – X11 background previewer and setter"
 <h2>FILES</h2>
 <p> <i>~/.config/nitrogen/</i></p>
 <dl>
-<dt>
-</dt><dd> Holds the configuration for saved backgrounds.</dd></dl>
+<dd> Holds the configuration for saved backgrounds.</dd></dl>
 <h2>BUGS</h2>
 <p> There are probably plenty of them. Report all bugs to Dave Foster &lt;daf [at] minuslab.net&gt;.</p>
 <h2>AUTHORS</h2>

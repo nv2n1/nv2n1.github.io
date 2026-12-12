@@ -4,6 +4,7 @@ name: "munin"
 section: "8"
 letter: "m"
 url: "/docs/linux/man/8-munin/"
+description: "munin - Munin manpage hub"
 ---
 
 munin - Munin manpage hub
@@ -13,11 +14,11 @@ munin - Munin manpage hub
 Munin is a group of programs to gather data from hosts, graph them, create html-pages, and optionally warn contacts about any off-limit values. 
 
  The Munin master contains the following programs: 
-&nbsp;<wbr>munin-update - to gather data from machines running munin-node. 
-&nbsp;<wbr>munin-graph&nbsp;<wbr>&nbsp;<wbr>- to create graphs from data contained in rrd-files. 
-&nbsp;<wbr>munin-limits - to check for any off-limit values. 
-&nbsp;<wbr>munin-html&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- to draw html-pages on an Munin installation 
-&nbsp;<wbr>munin-cron&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- to batch other munin programs
+&nbsp;munin-update - to gather data from machines running munin-node. 
+&nbsp;munin-graph&nbsp;&nbsp;- to create graphs from data contained in rrd-files. 
+&nbsp;munin-limits - to check for any off-limit values. 
+&nbsp;munin-html&nbsp;&nbsp;&nbsp;- to draw html-pages on an Munin installation 
+&nbsp;munin-cron&nbsp;&nbsp;&nbsp;- to batch other munin programs
 
 <h2>See Also</h2>
 

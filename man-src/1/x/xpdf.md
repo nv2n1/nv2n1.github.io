@@ -15,17 +15,14 @@ description: "xpdf – Portable Document Format (PDF) file viewer for X (version
 <p> <code>Xpdf</code> is a viewer for Portable Document Format (PDF) files. (These are also sometimes also called &#8216;Acrobat&#8217; files, from the name of Adobe&#8217;s PDF software.) Xpdf runs under the X Window System on UNIX, VMS, and OS/2. </p>
 <p> To run xpdf, simply type: </p>
 <dl>
-<dt>
-</dt><dd> xpdf file.pdf</dd></dl>
+<dd> xpdf file.pdf</dd></dl>
 <p> where <i>file.pdf</i> is your PDF file. The file name can be followed by a number specifying the page which should be displayed first, e.g.: </p>
 <dl>
-<dt>
-</dt><dd> xpdf file.pdf 18</dd></dl>
+<dd> xpdf file.pdf 18</dd></dl>
 <p> You can also give a named destination, prefixed with &#8216;+&#8217; in place of the page number. (This is only useful with PDF files that provide named destination targets.) </p>
 <p> You can also start xpdf without opening any files: </p>
 <dl>
-<dt>
-</dt><dd> xpdf</dd></dl>
+<dd> xpdf</dd></dl>
 <h2>CONFIGURATION FILE</h2>
 <p> Xpdf reads a configuration file at startup. It first tries to find the user&#8217;s private config file, ~/.xpdfrc. If that doesn&#8217;t exist, it looks for a system-wide config file, typically /usr/local/etc/xpdfrc (but this location can be changed when xpdf is built). See the <code><a href="/docs/linux/man/5-xpdfrc/">xpdfrc</a></code>(5) man page for details.</p>
 <h2>OPTIONS</h2>
@@ -94,7 +91,7 @@ description: "xpdf – Portable Document Format (PDF) file viewer for X (version
 <dt><code>-v</code></dt>
 <dd> Print copyright and version information.</dd>
 <dt><code>-h</code></dt>
-<dd> Print usage information. (<code>-help</code> and <code>&#8211;help</code> are equivalent.)</dd></dl>
+<dd> Print usage information. (<code>-help</code> and <code>--help</code> are equivalent.)</dd></dl>
 <p> Several other standard X options and resources will work as expected:</p>
 <dl>
 <dt><code>-display</code><i> display</i></dt>
@@ -210,7 +207,7 @@ description: "xpdf – Portable Document Format (PDF) file viewer for X (version
 <dd> Set the zoom factor to 125%.</dd>
 <dt><code>+</code></dt>
 <dd> Zoom in (increment the zoom factor by 1).</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Zoom out (decrement the zoom factor by 1).</dd>
 <dt><code>z</code></dt>
 <dd> Set the zoom factor to &#8216;page&#8217; (fit page to window).</dd>
@@ -223,20 +220,16 @@ description: "xpdf – Portable Document Format (PDF) file viewer for X (version
 <h2>WEB BROWSERS</h2>
 <p> If you want to run xpdf automatically from netscape or mosaic (and probably other browsers) when you click on a link to a PDF file, you need to edit (or create) the files <i>.mime.types</i> and <i>.mailcap</i> in your home directory. In <i>.mime.types</i> add the line: </p>
 <dl>
-<dt>
-</dt><dd> application/pdf pdf</dd></dl>
+<dd> application/pdf pdf</dd></dl>
 <p> In <i>.mailcap</i> add the lines: </p>
 <dl>
-<dt>
-</dt><dd> # Use xpdf to view PDF files.</dd></dl>
+<dd> # Use xpdf to view PDF files.</dd></dl>
 <dl>
-<dt>
-</dt><dd> application/pdf; xpdf -q %s</dd></dl>
+<dd> application/pdf; xpdf -q %s</dd></dl>
 <p> Make sure that xpdf is on your executable search path. </p>
 <p> When you click on a URL link in a PDF file, xpdf will execute the command specified by the urlCommand config file option, replacing an occurrence of &#8216;%s&#8217; with the URL. For example, to call netscape with the URL, add this line to your config file: </p>
 <dl>
-<dt>
-</dt><dd> urlCommand &quot;netscape -remote &#8216;openURL(%s)&#8217;&quot;</dd></dl>
+<dd> urlCommand &quot;netscape -remote &#8216;openURL(%s)&#8217;&quot;</dd></dl>
 <h2>COMMANDS</h2>
 <p> Xpdf&#8217;s key and mouse bindings are user-configurable, using the bind and unbind options in the config file (see <code><a href="/docs/linux/man/5-xpdfrc/">xpdfrc</a></code>(5)). The bind command allows you to bind a key or mouse button to a sequence of one or more commands.</p>
 <h3>Available Commands</h3>
@@ -468,16 +461,13 @@ description: "xpdf – Portable Document Format (PDF) file viewer for X (version
 <h2>REMOTE SERVER MODE</h2>
 <p> Xpdf can be started in remote server mode by specifying a server name (in addition to the file name and page number). For example: </p>
 <dl>
-<dt>
-</dt><dd> xpdf -remote myServer file.pdf</dd></dl>
+<dd> xpdf -remote myServer file.pdf</dd></dl>
 <p> If there is currently no xpdf running in server mode with the name &#8216;myServer&#8217;, a new xpdf window will be opened. If another command: </p>
 <dl>
-<dt>
-</dt><dd> xpdf -remote myServer another.pdf 9</dd></dl>
+<dd> xpdf -remote myServer another.pdf 9</dd></dl>
 <p> is issued, a new copy of xpdf will not be started. Instead, the first xpdf (the server) will load <i>another.pdf</i> and display page nine. If the file name is the same: </p>
 <dl>
-<dt>
-</dt><dd> xpdf -remote myServer another.pdf 4</dd></dl>
+<dd> xpdf -remote myServer another.pdf 4</dd></dl>
 <p> the xpdf server will simply display the specified page. </p>
 <p> The -raise option tells the server to raise its window; it can be specified with or without a file name and page number. </p>
 <p> The -quit option tells the server to close its window and exit.</p>

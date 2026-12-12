@@ -22,7 +22,7 @@ description: "zgttrs.f –"
  A * X = B, A**T * X = B, or A**H * X = B,
  with a tridiagonal matrix A using the LU factorization computed
  by ZGTTRF.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>TRANS</i> </dd>
@@ -69,7 +69,7 @@ description: "zgttrs.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -k, the k-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

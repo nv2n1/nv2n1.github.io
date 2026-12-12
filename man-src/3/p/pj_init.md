@@ -48,7 +48,7 @@ main(int argc, char **argv) {
  }
  exit(0);
 } </tt>
-<br></pre>
+<br/></pre>
 <h2>Library</h2>
 <p>libproj.a &#8211; library of projections and support procedures</p>
 <h2>See Also</h2>

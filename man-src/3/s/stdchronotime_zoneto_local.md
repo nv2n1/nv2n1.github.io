@@ -4,6 +4,7 @@ name: "stdchronotime_zoneto_local"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronotime_zoneto_local/"
+description: "std::chrono::time_zone::to_local - std::chrono::time_zone::to_local"
 ---
 
 std::chrono::time_zone::to_local - std::chrono::time_zone::to_local

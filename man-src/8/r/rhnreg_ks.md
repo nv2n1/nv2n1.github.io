@@ -14,39 +14,39 @@ description: "rhnreg_ks – A program for non interactively registering systems 
 <p>rhnreg_ks is a utility for registering a system with the &quot;<code>Red Hat Satellite</code>&quot;. It is designed to be used in a non-interactive environment (a kickstart style install, for example). All the information can be specified on the command line or stdin. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;profilename</code></dt>
+<dt><code>--profilename</code></dt>
 <dd>Specify the profile name that should be used as an identifier for the system in Red Hat Satellite </dd>
-<dt><code>&#8211;username</code></dt>
+<dt><code>--username</code></dt>
 <dd>The username to register the system with under Red Hat Satellite. This can be an existing Red Hat Satellite username, or a new username. </dd>
-<dt><code>&#8211;password</code></dt>
-<dd>The password associated with the username specified with the <code>&#8211;username</code> option. This is an unencrypted password. </dd>
-<dt><code>&#8211;activationkey</code></dt>
+<dt><code>--password</code></dt>
+<dd>The password associated with the username specified with the <code>--username</code> option. This is an unencrypted password. </dd>
+<dt><code>--activationkey</code></dt>
 <dd>Specify/use a serial number to associate with the system. This is optional, but activation keys can really simplify the registration process. Learn more about activation keys in the online RHN documentation. </dd>
-<dt><code>&#8211;contactinfo</code></dt>
+<dt><code>--contactinfo</code></dt>
 <dd>This option has been deprecated. Please login to the server web user interface and update your contactinfo. </dd>
-<dt><code>&#8211;nohardware</code></dt>
+<dt><code>--nohardware</code></dt>
 <dd>Do not probe or upload any hardware information. </dd>
-<dt><code>&#8211;nopackages</code></dt>
+<dt><code>--nopackages</code></dt>
 <dd>Do not profile or upload any package information. </dd>
-<dt><code>&#8211;novirtinfo</code></dt>
+<dt><code>--novirtinfo</code></dt>
 <dd>Do not profile or upload any virtualization information. </dd>
-<dt><code>&#8211;norhnsd</code></dt>
+<dt><code>--norhnsd</code></dt>
 <dd>Do not start rhnsd after completion. </dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd>Register the system even if it has already been registered. </dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Show the version of rhnreg_ks. </dd>
-<dt><code>&#8211;proxy</code></dt>
+<dt><code>--proxy</code></dt>
 <dd>Specify a HTTP proxy to use. </dd>
-<dt><code>&#8211;proxyUser</code></dt>
+<dt><code>--proxyUser</code></dt>
 <dd>Specify a username to use with an authenticated HTTP proxy. </dd>
-<dt><code>&#8211;proxyPassword</code></dt>
+<dt><code>--proxyPassword</code></dt>
 <dd>Specify a password to use with an authenticated HTTP proxy. </dd>
-<dt><code>&#8211;sslCACert</code></dt>
+<dt><code>--sslCACert</code></dt>
 <dd>Specify a path to a SSL CA certificate to use. </dd>
-<dt><code>&#8211;serverUrl</code></dt>
+<dt><code>--serverUrl</code></dt>
 <dd>Specify a URL to as the server. </dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show a help message and exit. </dd>
 </dl>
 <h2>Files</h2>

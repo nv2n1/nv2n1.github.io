@@ -53,9 +53,8 @@ description: "cgrules.conf – libcgroup configuration file"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/cgrules.conf</code></dt>
-<dd>
-</dd><dt>default libcgroup configuration file</dt>
-<dd></dd></dl>
+<dt>default libcgroup configuration file</dt>
+</dl>
 <h2>See Also</h2>
 <p>cgconfig.conf (5), cgclassify (1), cgred.conf (5) </p>
 <h2>Bugs</h2>

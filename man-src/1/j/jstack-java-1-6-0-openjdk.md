@@ -15,14 +15,12 @@ description: "jstack – Stack Trace"
 <h2>Parameters</h2>
 <p>Options are mutually exclusive. Option, if used, should follow immediately after the command name. See OPTIONS. </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>pid</dt>
 <dd>process id for which the stack trace is to be printed. The process must be a Java process. To get a list of Java processes running on a machine, jps may be used.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>executable</dt>
 <dd>Java executable from which the core dump was produced. </dd>
 <dt>core</dt>
@@ -38,12 +36,11 @@ description: "jstack – Stack Trace"
 <dd>
 <pre><code>jstack -J-d64 -m pid</code></pre>
 </dd></dl>
-<p> <code>NOTE &#8211; This utility is unsupported and may or may not be available in future versions of the JDK. The only form of jstack that is available on Windows platforms is</code> </p>
+<p> <code>NOTE -- This utility is unsupported and may or may not be available in future versions of the JDK. The only form of jstack that is available on Windows platforms is</code> </p>
 <pre><code> jstack pid </code></pre>
 <h2>Options</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>-F</dt>
 <dd>Forces a stack dump when &#8216;jstack pid&#8217; does not respond.</dd>
 <dt>-m</dt>
@@ -56,8 +53,7 @@ description: "jstack – Stack Trace"
 </dl>
 <h2>See Also</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>pstack(1)</dd>
 <dt>o</dt>
@@ -69,4 +65,4 @@ description: "jstack – Stack Trace"
 </dl>
 <h2>Known Bugs</h2>
 <p>Mixed mode stack trace, the -m option, does not work with the remote debug server. </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

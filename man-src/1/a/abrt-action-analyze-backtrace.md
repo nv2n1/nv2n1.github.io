@@ -5,6 +5,7 @@ name: "abrt-action-analyze-backtrace"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-action-analyze-backtrace/"
+description: "abrt-action-analyze-backtrace - Analyzes C/C++ backtrace, generates duplication hash, backtrace rating, and identifies crash function in problem directory DIR."
 ---
 
 abrt-action-analyze-backtrace - Analyzes C/C++ backtrace, generates duplication hash, backtrace rating, and identifies crash function in problem directory DIR. 
@@ -30,8 +31,7 @@ abrt-action-analyze-backtrace - Analyzes C/C++ backtrace, generates duplication 
  Example usage in report_event.conf: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 EVENT=analyze analyzer=CCpp
         abrt-action-generate-backtrace || exit $?
         abrt-action-analyze-backtrace
@@ -43,22 +43,19 @@ EVENT=analyze analyzer=CCpp
 
  -d DIR
 <dl>
-<dt>
-</dt><dd> Path to problem directory.</dd></dl>
+<dd> Path to problem directory.</dd></dl>
  
 
  -v
 <dl>
-<dt>
-</dt><dd> Be more verbose. Can be given multiple times.</dd></dl>
+<dd> Be more verbose. Can be given multiple times.</dd></dl>
 
 <h2>AUTHORS</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>
 
 <h2>SEE ALSO</h2>
 

@@ -4,6 +4,7 @@ name: "stdregex_traitstransform_primary"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregex_traitstransform_primary/"
+description: "std::regex_traits<CharT>::transform_primary - std::regex_traits<CharT>::transform_primary"
 ---
 
 std::regex_traits&lt;CharT&gt;::transform_primary - std::regex_traits&lt;CharT&gt;::transform_primary
@@ -45,7 +46,7 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;true 
+&nbsp;&nbsp;true 
 
  
 

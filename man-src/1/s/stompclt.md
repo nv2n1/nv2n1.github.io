@@ -37,103 +37,103 @@ description: "stompclt – versatile STOMP client"
 <p> See the &#8220;EXAMPLES&#8221; sections for concrete examples.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;callback-code</code> <i></i><i>CODE</i><i></i></dt>
+<dt><code>--callback-code</code> <i></i><i>CODE</i><i></i></dt>
 <dd> execute the given Perl code on each message, see the &#8220;CALLBACK&#8221; section below for more information</dd>
-<dt><code>&#8211;callback-data</code> <i>KEY=VALUE&#8230;</i></dt>
+<dt><code>--callback-data</code> <i>KEY=VALUE&#8230;</i></dt>
 <dd> pass this data to the user supplied callback code, see the &#8220;CALLBACK&#8221; section below for more information</dd>
-<dt><code>&#8211;callback-path</code> <i></i><i>PATH</i><i></i></dt>
+<dt><code>--callback-path</code> <i></i><i>PATH</i><i></i></dt>
 <dd> execute the Perl code in the given file on each message, see the &#8220;CALLBACK&#8221; section below for more information</dd>
-<dt><code>&#8211;config</code>, <code>&#8211;conf</code>, <code>&#8211;cfg</code> <i></i><i>PATH</i><i></i></dt>
+<dt><code>--config</code>, <code>--conf</code>, <code>--cfg</code> <i></i><i>PATH</i><i></i></dt>
 <dd> use the given configuration file, see the &#8220;CONFIGURATION FILE&#8221; section below for more information</dd>
-<dt><code>&#8211;config-general</code> <i>KEY=VALUE&#8230;</i></dt>
+<dt><code>--config-general</code> <i>KEY=VALUE&#8230;</i></dt>
 <dd> use the given Config::General options when creating the configuration parser</dd>
-<dt><code>&#8211;count</code>, <code>-c</code> <i></i><i>INTEGER</i><i></i></dt>
-<dd> process at most the given number of messages; note: when using an incoming broker, to avoid consuming more messages, it is recommended to enable the <code>&#8211;reliable</code> option</dd>
-<dt><code>&#8211;daemon</code> | <code>&#8211;no-daemon</code></dt>
+<dt><code>--count</code>, <code>-c</code> <i></i><i>INTEGER</i><i></i></dt>
+<dd> process at most the given number of messages; note: when using an incoming broker, to avoid consuming more messages, it is recommended to enable the <code>--reliable</code> option</dd>
+<dt><code>--daemon</code> | <code>--no-daemon</code></dt>
 <dd> detach <code>stompclt</code> so that it becomes a daemon running in the background; debug, warning and error messages will get sent to syslog; this option can be negated</dd>
-<dt><code>&#8211;debug</code>, <code>-d</code></dt>
+<dt><code>--debug</code>, <code>-d</code></dt>
 <dd> show debugging information</dd>
-<dt><code>&#8211;duration</code> <i></i><i>SECONDS</i><i></i></dt>
+<dt><code>--duration</code> <i></i><i>SECONDS</i><i></i></dt>
 <dd> process messages during at most the given number of seconds and then stop; can be fractional</dd>
-<dt><code>&#8211;heart-beat</code> | <code>&#8211;no-heart-beat</code></dt>
+<dt><code>--heart-beat</code> | <code>--no-heart-beat</code></dt>
 <dd> enable STOMP 1.1 heart-beats between <code>stompclt</code> and the broker(s); this option can be negated</dd>
-<dt><code>&#8211;help</code>, <code>-h</code>, <code>-?</code></dt>
+<dt><code>--help</code>, <code>-h</code>, <code>-?</code></dt>
 <dd> show some help</dd>
-<dt><code>&#8211;incoming-broker-auth</code> <i></i><i>STRING</i><i></i></dt>
+<dt><code>--incoming-broker-auth</code> <i></i><i>STRING</i><i></i></dt>
 <dd> use this authentication string (see Authen::Credential) to authenticate to the incoming broker; this option can be given multiple times</dd>
-<dt><code>&#8211;incoming-broker-connect</code> <i>KEY=VALUE&#8230;</i></dt>
+<dt><code>--incoming-broker-connect</code> <i>KEY=VALUE&#8230;</i></dt>
 <dd> use these options in the STOMP CONNECT frame sent to the incoming broker</dd>
-<dt><code>&#8211;incoming-broker-sockopts</code> <i>KEY=VALUE&#8230;</i></dt>
+<dt><code>--incoming-broker-sockopts</code> <i>KEY=VALUE&#8230;</i></dt>
 <dd> use these socket options when connecting to the incoming broker</dd>
-<dt><code>&#8211;incoming-broker-stomp-debug</code> <i></i><i>STRING</i><i></i></dt>
+<dt><code>--incoming-broker-stomp-debug</code> <i></i><i>STRING</i><i></i></dt>
 <dd> set the STOMP debug flags (see Net::STOMP::Client) when interacting with the incoming broker</dd>
-<dt><code>&#8211;incoming-broker-type</code> <i></i><i>STRING</i><i></i></dt>
+<dt><code>--incoming-broker-type</code> <i></i><i>STRING</i><i></i></dt>
 <dd> set the incoming broker type; this can be useful when using STOMP features which are broker specific</dd>
-<dt><code>&#8211;incoming-broker-uri</code> <i></i><i>URI</i><i></i></dt>
+<dt><code>--incoming-broker-uri</code> <i></i><i>URI</i><i></i></dt>
 <dd> use this connection URI (see Net::STOMP::Client) to connect to the incoming broker</dd>
-<dt><code>&#8211;incoming-queue</code> <i>KEY=VALUE&#8230;</i></dt>
+<dt><code>--incoming-queue</code> <i>KEY=VALUE&#8230;</i></dt>
 <dd> read incoming messages from the given message queue (see Messaging::Message::Queue)</dd>
-<dt><code>&#8211;lazy</code> | <code>&#8211;no-lazy</code></dt>
+<dt><code>--lazy</code> | <code>--no-lazy</code></dt>
 <dd> initialize the outgoing module only after having received the first message; this option can be negated</dd>
-<dt><code>&#8211;list</code>, <code>-l</code></dt>
+<dt><code>--list</code>, <code>-l</code></dt>
 <dd> show all supported options</dd>
-<dt><code>&#8211;loop</code> | <code>&#8211;no-loop</code></dt>
+<dt><code>--loop</code> | <code>--no-loop</code></dt>
 <dd> when using an incoming message queue, loop over it; this option can be negated</dd>
-<dt><code>&#8211;manual</code>, <code>-m</code></dt>
+<dt><code>--manual</code>, <code>-m</code></dt>
 <dd> show this manual</dd>
-<dt><code>&#8211;outgoing-broker-auth</code> <i></i><i>STRING</i><i></i></dt>
+<dt><code>--outgoing-broker-auth</code> <i></i><i>STRING</i><i></i></dt>
 <dd> use this authentication string (see Authen::Credential) to authenticate to the outgoing broker; this option can be given multiple times</dd>
-<dt><code>&#8211;outgoing-broker-connect</code> <i>KEY=VALUE&#8230;</i></dt>
+<dt><code>--outgoing-broker-connect</code> <i>KEY=VALUE&#8230;</i></dt>
 <dd> use these options in the STOMP CONNECT frame sent to the outgoing broker</dd>
-<dt><code>&#8211;outgoing-broker-sockopts</code> <i>KEY=VALUE&#8230;</i></dt>
+<dt><code>--outgoing-broker-sockopts</code> <i>KEY=VALUE&#8230;</i></dt>
 <dd> use these socket options when connecting to the outgoing broker</dd>
-<dt><code>&#8211;outgoing-broker-stomp-debug</code> <i></i><i>STRING</i><i></i></dt>
+<dt><code>--outgoing-broker-stomp-debug</code> <i></i><i>STRING</i><i></i></dt>
 <dd> set the STOMP debug flags (see Net::STOMP::Client) when interacting with the outgoing broker</dd>
-<dt><code>&#8211;outgoing-broker-type</code> <i></i><i>STRING</i><i></i></dt>
+<dt><code>--outgoing-broker-type</code> <i></i><i>STRING</i><i></i></dt>
 <dd> set the outgoing broker type; this can be useful when using STOMP features which are broker specific</dd>
-<dt><code>&#8211;outgoing-broker-uri</code> <i></i><i>URI</i><i></i></dt>
+<dt><code>--outgoing-broker-uri</code> <i></i><i>URI</i><i></i></dt>
 <dd> use this connection URI (see Net::STOMP::Client) to connect to the outgoing broker</dd>
-<dt><code>&#8211;outgoing-queue</code> <i>KEY=VALUE&#8230;</i></dt>
+<dt><code>--outgoing-queue</code> <i>KEY=VALUE&#8230;</i></dt>
 <dd> store outgoing messages into the given message queue (see Messaging::Message::Queue)</dd>
-<dt><code>&#8211;pidfile</code> <i></i><i>PATH</i><i></i></dt>
+<dt><code>--pidfile</code> <i></i><i>PATH</i><i></i></dt>
 <dd> use this pid file</dd>
-<dt><code>&#8211;prefetch</code> <i></i><i>INTEGER</i><i></i></dt>
+<dt><code>--prefetch</code> <i></i><i>INTEGER</i><i></i></dt>
 <dd> set the prefetch value (i.e. the maximum number of messages to received without acknowledging them) on the incoming broker</dd>
-<dt><code>&#8211;quit</code></dt>
-<dd> tell another instance of <code>stompclt</code> (identified by its pid file, as specified by the <code>&#8211;pidfile</code> option) to quit</dd>
-<dt><code>&#8211;reliable</code> | <code>&#8211;no-reliable</code></dt>
+<dt><code>--quit</code></dt>
+<dd> tell another instance of <code>stompclt</code> (identified by its pid file, as specified by the <code>--pidfile</code> option) to quit</dd>
+<dt><code>--reliable</code> | <code>--no-reliable</code></dt>
 <dd> use STOMP features for more reliable messaging (i.e. client side acknowledgments and receipts) at the cost of less performance; this option can be negated</dd>
-<dt><code>&#8211;remove</code> | <code>&#8211;no-remove</code></dt>
+<dt><code>--remove</code> | <code>--no-remove</code></dt>
 <dd> when using an incoming message queue, remove the processed messages; this option can be negated</dd>
-<dt><code>&#8211;statistics</code>, <code>-s</code> | <code>&#8211;no-statistics</code></dt>
+<dt><code>--statistics</code>, <code>-s</code> | <code>--no-statistics</code></dt>
 <dd> report statistics at the end of the execution; this option can be negated</dd>
-<dt><code>&#8211;status</code></dt>
-<dd> get the status of another instance of <code>stompclt</code> (identified by its pid file, as specified by the <code>&#8211;pidfile</code> option); the exit code will be zero if the instance is alive and non-zero otherwise</dd>
-<dt><code>&#8211;subscribe</code> <i>KEY=VALUE&#8230;</i></dt>
+<dt><code>--status</code></dt>
+<dd> get the status of another instance of <code>stompclt</code> (identified by its pid file, as specified by the <code>--pidfile</code> option); the exit code will be zero if the instance is alive and non-zero otherwise</dd>
+<dt><code>--subscribe</code> <i>KEY=VALUE&#8230;</i></dt>
 <dd> use these options in the STOMP SUBSCRIBE frame used with the incoming broker; this option can be given multiple times</dd>
-<dt><code>&#8211;timeout-broker</code> <i></i><i>SECONDS</i><i></i></dt>
+<dt><code>--timeout-broker</code> <i></i><i>SECONDS</i><i></i></dt>
 <dd> use this timeout when interacting with the broker (e.g. getting receipts back); can be fractional</dd>
-<dt><code>&#8211;timeout-client</code> <i></i><i>SECONDS</i><i></i></dt>
+<dt><code>--timeout-client</code> <i></i><i>SECONDS</i><i></i></dt>
 <dd> use this timeout for the client heart-beat; can be fractional (default: 40)</dd>
-<dt><code>&#8211;timeout-connect</code> <i></i><i>SECONDS</i><i></i></dt>
+<dt><code>--timeout-connect</code> <i></i><i>SECONDS</i><i></i></dt>
 <dd> use this timeout when connecting to the broker; can be fractional</dd>
-<dt><code>&#8211;timeout-disconnect</code> <i></i><i>SECONDS</i><i></i></dt>
+<dt><code>--timeout-disconnect</code> <i></i><i>SECONDS</i><i></i></dt>
 <dd> use this timeout when disconnecting from the broker; can be fractional (default: 60)</dd>
-<dt><code>&#8211;timeout-flush</code> <i></i><i>SECONDS</i><i></i></dt>
+<dt><code>--timeout-flush</code> <i></i><i>SECONDS</i><i></i></dt>
 <dd> use this timeout when attempting to send the last bytes to the broker just before disconnecting; can be fractional (default: 60)</dd>
-<dt><code>&#8211;timeout-inactivity</code> <i></i><i>SECONDS</i><i></i></dt>
+<dt><code>--timeout-inactivity</code> <i></i><i>SECONDS</i><i></i></dt>
 <dd> use this timeout in the incoming module to stop <code>stompclt</code> when no new messages have been received (aka drain mode); can be fractional</dd>
-<dt><code>&#8211;timeout-linger</code> <i></i><i>SECONDS</i><i></i></dt>
+<dt><code>--timeout-linger</code> <i></i><i>SECONDS</i><i></i></dt>
 <dd> when stopping <code>stompclt</code>, use this timeout to finish interacting with the broker; can be fractional</dd>
-<dt><code>&#8211;timeout-server</code> <i></i><i>SECONDS</i><i></i></dt>
+<dt><code>--timeout-server</code> <i></i><i>SECONDS</i><i></i></dt>
 <dd> use this timeout for the server heart-beat; can be fractional (default: 10)</dd>
-<dt><code>&#8211;timeout-status</code> <i></i><i>SECONDS</i><i></i></dt>
-<dd> use this timeout when checking the status with <code>&#8211;status</code>; can be fractional</dd>
-<dt><code>&#8211;unsubscribe</code> <i>KEY=VALUE&#8230;</i></dt>
-<dd> use these options in the STOMP UNSUBSCRIBE frame used with the incoming broker; this option can be given multiple times and should match the <code>&#8211;subscribe</code> options</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--timeout-status</code> <i></i><i>SECONDS</i><i></i></dt>
+<dd> use this timeout when checking the status with <code>--status</code>; can be fractional</dd>
+<dt><code>--unsubscribe</code> <i>KEY=VALUE&#8230;</i></dt>
+<dd> use these options in the STOMP UNSUBSCRIBE frame used with the incoming broker; this option can be given multiple times and should match the <code>--subscribe</code> options</dd>
+<dt><code>--version</code></dt>
 <dd> display version information</dd>
-<dt><code>&#8211;window</code> <i></i><i>INTEGER</i><i></i></dt>
+<dt><code>--window</code> <i></i><i>INTEGER</i><i></i></dt>
 <dd> keep at most the given number of not-yet-acknowledged messages in memory</dd></dl>
 <p> To list all the available options in a compact form, type: </p>
 <pre>
@@ -180,10 +180,10 @@ description: "stompclt – versatile STOMP client"
 <dd> displaying: the code can print any part of the message</dd>
 <dt>&bull;</dt>
 <dd> copying: the code can store a copy of the message into files or message queues</dd></dl>
-<p> To use callbacks, the <code>&#8211;callback-path</code> or <code>&#8211;callback-code</code> option must be used. The Perl code must provide functions with the following signature:</p>
+<p> To use callbacks, the <code>--callback-path</code> or <code>--callback-code</code> option must be used. The Perl code must provide functions with the following signature:</p>
 <dl>
 <dt>start(DATA)</dt>
-<dd> (optional) this will be called when the program starts, with the supplied data (see the <code>&#8211;callback-data</code> option) as a hash reference</dd>
+<dd> (optional) this will be called when the program starts, with the supplied data (see the <code>--callback-data</code> option) as a hash reference</dd>
 <dt>check(MESSAGE)</dt>
 <dd> (mandatory) this will be called when the program has one message to process; it will be given the message (see Messaging::Message) and must return either a message (it could be the same one or a new one) or a string describing why the message has been dropped</dd>
 <dt><i>idle()</i></dt>
@@ -232,19 +232,19 @@ EOF
   $ stompclt ... --callback-code 'return(&quot;skip&quot;) unless $bdy =~ /error/'
 </pre>
 <h2>SUBSCRIPTIONS</h2>
-<p> In the case of an incoming broker, <code>stompclt</code> deals with the subscriptions defined by the <code>&#8211;subscribe</code> option. </p>
-<p> Regardless of the <code>&#8211;reliable</code> option, subscriptions are always made using receipts. Also, if missing, an <tt>&quot;id&quot;</tt> header is always added. </p>
+<p> In the case of an incoming broker, <code>stompclt</code> deals with the subscriptions defined by the <code>--subscribe</code> option. </p>
+<p> Regardless of the <code>--reliable</code> option, subscriptions are always made using receipts. Also, if missing, an <tt>&quot;id&quot;</tt> header is always added. </p>
 <p> Here is for instance how to create a named durable topic subscription using Apollo: </p>
 <pre>
   $ stompclt ... --subscribe 'destination=/topic/foo persistent=true id=mysub'
 </pre>
 <p> By default, when it finishes, <code>stompclt</code> does not unsubscribe. It simply disconnects from the broker and the latter will perform the necessary cleanup when terminating the STOMP connection. </p>
-<p> If the <code>&#8211;unsubscribe</code> option is given, even if it is empty, <code>stompclt</code> will explicitly unsubscribe before disconnecting, also using receipts. </p>
+<p> If the <code>--unsubscribe</code> option is given, even if it is empty, <code>stompclt</code> will explicitly unsubscribe before disconnecting, also using receipts. </p>
 <p> Here is for instance how to destroy, when <code>stompclt</code> ends, the durable topic subscription created above: </p>
 <pre>
   $ stompclt ... --unsubscribe 'persistent=true'
 </pre>
-<p> There is no need to give the subscription <tt>&quot;id&quot;</tt> in the <code>&#8211;unsubscribe</code> option because, by default, it comes from the matching <code>&#8211;subscribe</code> option.</p>
+<p> There is no need to give the subscription <tt>&quot;id&quot;</tt> in the <code>--unsubscribe</code> option because, by default, it comes from the matching <code>--subscribe</code> option.</p>
 <h2>UDP SUPPORT</h2>
 <p> <code>stompclt</code> has experimental UDP support (outgoing only). This has been tested with Apollo. </p>
 <p> To use it, simply specify an outgoing URI that uses UDP such as: </p>
@@ -305,7 +305,7 @@ EOF<br/>
 }<br/>
 EOF</p>
 <h3>TAPPING</h3>
-<p> Callback code can also be used to tap messages, i.e. get a copy of all messages processed by <code>stompclt</code>. Here is some callback code for this purpose that could for instance be merged with the shoveling code above. It also shows how to use the <code>&#8211;callback-data</code> option: </p>
+<p> Callback code can also be used to tap messages, i.e. get a copy of all messages processed by <code>stompclt</code>. Here is some callback code for this purpose that could for instance be merged with the shoveling code above. It also shows how to use the <code>--callback-data</code> option: </p>
 <pre><code>
 callback - code = &lt;&lt; EOF
                       my($queue);

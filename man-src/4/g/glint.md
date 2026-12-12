@@ -12,7 +12,7 @@ description: "glint – GLINT/Permedia video driver"
 <pre><code>Section N'34'DeviceN'34'</code>
 <code> Identifier N'34'</code><i>devname</i><code>N'34'</code>
 <code> Driver N'34'glintN'34'</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>glint </code> is an Xorg driver for 3Dlabs &amp; Texas Instruments GLINT/Permedia based video cards. The driver is rather fully accelerated, and provides support for the following framebuffer depths: 8, 15 (may give bad results with FBDev support), 16, 24 (32 bpp recommended, 24 bpp has problems), 30, and an 8+24 overlay mode.</p>
@@ -45,7 +45,7 @@ description: "glint – GLINT/Permedia video driver"
 <dd>Enable or disable block writes for the various Permedia 2 chips. This improves acceleration in general, but disables it for some special cases. Default: off.</dd>
 <dt><code>Option N&#8217;34&#8217;FireGL3000N&#8217;34&#8217; N&#8217;34&#8217;</code><i>boolean</i><code>N&#8217;34&#8217;</code></dt>
 <dd>If you have a card of the same name, turn this on. Default: off.</dd>
-<dt></dt></dl>
+</dl>
 <h2>See Also</h2>
 <dd><a href="/docs/linux/man/1-xorg/">Xorg</a>(1), <a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a>(5), <a href="/docs/linux/man/1-xserver/">Xserver</a>(1), <a href="/docs/linux/man/7-x/">X</a>(7)</dd>
 <h2>Authors</h2>

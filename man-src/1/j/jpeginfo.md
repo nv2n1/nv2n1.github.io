@@ -17,29 +17,29 @@ description: "jpeginfo – prints information and tests integrity of JPEG/JFIF f
 <p> Options may be either the traditional POSIX one letter options, or the GNU style long options. POSIX style options start with a single &#8220;-&#8221;, while GNU long options start with &#8220;&#8211;&#8221;. </p>
 <p> Options offered by <i>jpeginfo</i> are the following:</p>
 <dl>
-<dt><code>-c, &#8211;check</code></dt>
+<dt><code>-c, --check</code></dt>
 <dd> Check files also for errors. (default is just to read the headers).</dd>
-<dt><code>-C, &#8211;comments</code></dt>
+<dt><code>-C, --comments</code></dt>
 <dd> Display file comments (from COM markers).</dd>
-<dt><code>-d, &#8211;delete</code></dt>
+<dt><code>-d, --delete</code></dt>
 <dd> Delete files that have errors. (default is not to delete any files).</dd>
-<dt><code>-f&lt;filename&gt;, &#8211;file&lt;filename&gt;</code></dt>
+<dt><code>-f&lt;filename&gt;, --file&lt;filename&gt;</code></dt>
 <dd> Read filenames to process from given file. To use standard input (stdin) use &#8216;-&#8216; as a filename. This is alternative to default where filenames are given as parameters to the program.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display short usage information and exits.</dd>
-<dt><code>-5, &#8211;md5</code></dt>
+<dt><code>-5, --md5</code></dt>
 <dd> Calculates MD5 checksum for each file.</dd>
-<dt><code>-i, &#8211;info</code></dt>
+<dt><code>-i, --info</code></dt>
 <dd> Displays even more information about each picture. Prints image coding (Huffman/Arithmetic), density (in dpi/dpc), and whether CCIR601 sampling was used or not.</dd>
-<dt><code>-l, &#8211;lsstyle</code></dt>
+<dt><code>-l, --lsstyle</code></dt>
 <dd> Uses alternate listing format (ls -l style).</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Enables verbose mode (positively chatty).</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Displays program version.</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Quiet mode, output just the jpeg infos.</dd>
-<dt><code>-m&lt;mode&gt;, &#8211;mode=&lt;mode&gt;</code></dt>
+<dt><code>-m&lt;mode&gt;, --mode=&lt;mode&gt;</code></dt>
 <dd> Sets the delete mode, meaningful only when used with <i>-d</i> flag. <i>Mode</i> can be one of the following:</dd>
 <dl>
 <dl>
@@ -59,5 +59,5 @@ description: "jpeginfo – prints information and tests integrity of JPEG/JFIF f
 <h2>COPYING</h2>
 <p> Copyright (C) 1996-1998 Timo Kokkonen </p>
 <p> This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.<br/>
-&nbsp;<wbr>This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.<br/>
-&nbsp;<wbr>You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA. </p>
+&nbsp;This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.<br/>
+&nbsp;You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA. </p>

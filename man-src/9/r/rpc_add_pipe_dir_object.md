@@ -4,6 +4,7 @@ name: "rpc_add_pipe_dir_object"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_add_pipe_dir_object/"
+description: "rpc_add_pipe_dir_object - associate a rpc_pipe_dir_object to a directory"
 ---
 
 rpc_add_pipe_dir_object - associate a rpc_pipe_dir_object to a directory
@@ -15,7 +16,7 @@ rpc_add_pipe_dir_object - associate a rpc_pipe_dir_object to a directory
 <h2>Arguments</h2>
 
 <i>net</i>
-<dl><dd></dd><dd>pointer to struct net</dd></dl>
+<dl><dd>pointer to struct net</dd></dl>
  
 
  <i>pdh</i>

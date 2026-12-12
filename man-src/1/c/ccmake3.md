@@ -72,64 +72,64 @@ Visual Studio &gt;= 8
 <dt><code>-Wno-error=deprecated</code></dt>
 <dd> Make deprecated macro and function warnings not errors. </dd>
 <p> Make warnings for usage of deprecated macros and functions, that are meant for the author of the CMakeLists.txt files, not errors.</p>
-<dt><code>&#8211;help,-help,-usage,-h,-H,/?</code></dt>
+<dt><code>--help,-help,-usage,-h,-H,/?</code></dt>
 <dd> Print usage information and exit. </dd>
 <p> Usage describes the basic command line interface and its options.</p>
-<dt><code>&#8211;version,-version,/V [&lt;f&gt;]</code></dt>
+<dt><code>--version,-version,/V [&lt;f&gt;]</code></dt>
 <dd> Show program name/version banner and exit. </dd>
 <p> If a file is specified, the version is written into it. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-full [&lt;f&gt;]</code></dt>
+<dt><code>--help-full [&lt;f&gt;]</code></dt>
 <dd> Print all help manuals and exit. </dd>
 <p> All manuals are printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-manual &lt;man&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-manual &lt;man&gt; [&lt;f&gt;]</code></dt>
 <dd> Print one help manual and exit. </dd>
 <p> The specified manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-manual-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-manual-list [&lt;f&gt;]</code></dt>
 <dd> List help manuals available and exit. </dd>
-<p> The list contains all manuals for which help may be obtained by using the <code>&#8211;help-manual</code> option followed by a manual name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-command &lt;cmd&gt; [&lt;f&gt;]</code></dt>
+<p> The list contains all manuals for which help may be obtained by using the <code>--help-manual</code> option followed by a manual name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-command &lt;cmd&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one command and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-commands/">cmake-commands</a>(7)</code> manual entry for <code>&lt;cmd&gt;</code> is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-command-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-command-list [&lt;f&gt;]</code></dt>
 <dd> List commands with help available and exit. </dd>
-<p> The list contains all commands for which help may be obtained by using the <code>&#8211;help-command</code> option followed by a command name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-commands [&lt;f&gt;]</code></dt>
+<p> The list contains all commands for which help may be obtained by using the <code>--help-command</code> option followed by a command name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-commands [&lt;f&gt;]</code></dt>
 <dd> Print cmake-commands manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-commands/">cmake-commands</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-module &lt;mod&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-module &lt;mod&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one module and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-modules/">cmake-modules</a>(7)</code> manual entry for <code>&lt;mod&gt;</code> is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-module-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-module-list [&lt;f&gt;]</code></dt>
 <dd> List modules with help available and exit. </dd>
-<p> The list contains all modules for which help may be obtained by using the <code>&#8211;help-module</code> option followed by a module name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-modules [&lt;f&gt;]</code></dt>
+<p> The list contains all modules for which help may be obtained by using the <code>--help-module</code> option followed by a module name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-modules [&lt;f&gt;]</code></dt>
 <dd> Print cmake-modules manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-modules/">cmake-modules</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-policy &lt;cmp&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-policy &lt;cmp&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one policy and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-policies/">cmake-policies</a>(7)</code> manual entry for <code>&lt;cmp&gt;</code> is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-policy-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-policy-list [&lt;f&gt;]</code></dt>
 <dd> List policies with help available and exit. </dd>
-<p> The list contains all policies for which help may be obtained by using the <code>&#8211;help-policy</code> option followed by a policy name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-policies [&lt;f&gt;]</code></dt>
+<p> The list contains all policies for which help may be obtained by using the <code>--help-policy</code> option followed by a policy name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-policies [&lt;f&gt;]</code></dt>
 <dd> Print cmake-policies manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-policies/">cmake-policies</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-property &lt;prop&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-property &lt;prop&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one property and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-properties/">cmake-properties</a>(7)</code> manual entries for <code>&lt;prop&gt;</code> are printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-property-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-property-list [&lt;f&gt;]</code></dt>
 <dd> List properties with help available and exit. </dd>
-<p> The list contains all properties for which help may be obtained by using the <code>&#8211;help-property</code> option followed by a property name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-properties [&lt;f&gt;]</code></dt>
+<p> The list contains all properties for which help may be obtained by using the <code>--help-property</code> option followed by a property name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-properties [&lt;f&gt;]</code></dt>
 <dd> Print cmake-properties manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-properties/">cmake-properties</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-variable &lt;var&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-variable &lt;var&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one variable and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-variables/">cmake-variables</a>(7)</code> manual entry for <code>&lt;var&gt;</code> is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-variable-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-variable-list [&lt;f&gt;]</code></dt>
 <dd> List variables with help available and exit. </dd>
-<p> The list contains all variables for which help may be obtained by using the <code>&#8211;help-variable</code> option followed by a variable name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-variables [&lt;f&gt;]</code></dt>
+<p> The list contains all variables for which help may be obtained by using the <code>--help-variable</code> option followed by a variable name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-variables [&lt;f&gt;]</code></dt>
 <dd> Print cmake-variables manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-variables/">cmake-variables</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</dl>
 <h2>SEE ALSO</h2>

@@ -4,6 +4,7 @@ name: "ikiwiki-mass-rebuild"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-ikiwiki-mass-rebuild/"
+description: "ikiwiki-mass-rebuild - rebuild all ikiwiki wikis on a system"
 ---
 
 ikiwiki-mass-rebuild - rebuild all ikiwiki wikis on a system 

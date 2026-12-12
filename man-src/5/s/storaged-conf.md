@@ -9,7 +9,7 @@ description: "storaged.conf – The storaged configuration file"
 
 <p>storaged.conf &#8211; The storaged configuration file</p>
 <h2>Description</h2>
-<p>The storaged project provides additional functionality via pluggable modules. These plugins can be inserted into the daemon either by D-Bus call <code>org.storaged.Storaged.Manager.EnableModules()</code> or by running the storaged daemon with <code>&#8211;force-load-modules</code> command line option. </p>
+<p>The storaged project provides additional functionality via pluggable modules. These plugins can be inserted into the daemon either by D-Bus call <code>org.storaged.Storaged.Manager.EnableModules()</code> or by running the storaged daemon with <code>--force-load-modules</code> command line option. </p>
 <p> It is also possible to configure the modules loading behavior via the configuration file placed at <i>/etc/storaged/storaged.conf</i>.</p>
 <h2>Configuration File</h2>
 <p>The default configuration file <code>storaged.conf</code> looks like this: </p>

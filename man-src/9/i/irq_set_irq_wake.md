@@ -4,6 +4,7 @@ name: "irq_set_irq_wake"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-irq_set_irq_wake/"
+description: "irq_set_irq_wake - control irq power management wakeup"
 ---
 
 irq_set_irq_wake - control irq power management wakeup
@@ -15,7 +16,7 @@ irq_set_irq_wake - control irq power management wakeup
 <h2>Arguments</h2>
 
 <i>irq</i>
-<dl><dd></dd><dd>interrupt to control</dd></dl>
+<dl><dd>interrupt to control</dd></dl>
  
 
  <i>on</i>

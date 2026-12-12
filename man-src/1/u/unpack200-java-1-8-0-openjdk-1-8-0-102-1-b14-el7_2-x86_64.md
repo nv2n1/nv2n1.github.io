@@ -23,7 +23,7 @@ description: "unpack200 – Transforms a packed file produced by pack200(1) into
 <h2>Options</h2>
 <dl COMPACT>
 <dt>-Hvalue &#8211;deflate-hint=<i>value</i></dt>
-<dd>Sets the deflation to be <code>true</code>, <code>false</code>, or <code>keep</code> on all entries within a JAR file. The default mode is <code>keep</code>. If the value is <code>true</code> or <code>false</code>, then the <code>&#8211;deflate=hint</code> option overrides the default behavior and sets the deflation mode on all entries within the output JAR file.</dd>
+<dd>Sets the deflation to be <code>true</code>, <code>false</code>, or <code>keep</code> on all entries within a JAR file. The default mode is <code>keep</code>. If the value is <code>true</code> or <code>false</code>, then the <code>--deflate=hint</code> option overrides the default behavior and sets the deflation mode on all entries within the output JAR file.</dd>
 <dt>-r &#8211;remove-pack-file</dt>
 <dd>Removes the input pack file.</dd>
 <dt>-v &#8211;verbose</dt>

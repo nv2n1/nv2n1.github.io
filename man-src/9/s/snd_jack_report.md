@@ -4,6 +4,7 @@ name: "snd_jack_report"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_jack_report/"
+description: "snd_jack_report - Report the current status of a jack"
 ---
 
 snd_jack_report - Report the current status of a jack
@@ -15,7 +16,7 @@ snd_jack_report - Report the current status of a jack
 <h2>Arguments</h2>
 
 <i>jack</i>
-<dl><dd></dd><dd>The jack to report status for</dd></dl>
+<dl><dd>The jack to report status for</dd></dl>
  
 
  <i>status</i>

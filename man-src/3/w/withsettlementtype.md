@@ -4,6 +4,7 @@ name: "withsettlementtype"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-withsettlementtype/"
+description: "QuantLib::MakeSwaption - helper class"
 ---
 
 QuantLib::MakeSwaption - helper class 

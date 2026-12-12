@@ -12,7 +12,7 @@ description: "apt-get – APT package handling utility — command-line interfac
 <pre><code>apt-get [-asqdyfmubV] [-o=config_string] [-c=config_file] [-t=target_release] [-a=architecture] {update | upgrade | dselect-upgrade | dist-upgrade | install pkg [{=pkg_version_number | /target_release}]...  | remove pkg...  | purge pkg...  | source pkg [{=pkg_version_number | /target_release}]...  | build-dep pkg [{=pkg_version_number | /target_release}]...  | download pkg [{=pkg_version_number | /target_release}]...  | check | clean | autoclean | autoremove | {-v | --version} | {-h | --help}}</code></pre>
 <h2>Description</h2>
 <p><code>apt-get</code></p>
-<dd>is the command-line tool for handling packages, and may be considered the user&#8217;s &quot;back-end&quot; to other tools using the APT library. Several &quot;front-end&quot; interfaces exist, such as <code>aptitude</code>(8), <code><a href="/docs/linux/man/8-synaptic/">synaptic</a></code>(8) and <code>wajig</code>(1). Unless the <code>-h</code>, or <code>&#8211;help</code> option is given, one of the commands below must be present. <code>update</code></dd>
+<dd>is the command-line tool for handling packages, and may be considered the user&#8217;s &quot;back-end&quot; to other tools using the APT library. Several &quot;front-end&quot; interfaces exist, such as <code>aptitude</code>(8), <code><a href="/docs/linux/man/8-synaptic/">synaptic</a></code>(8) and <code>wajig</code>(1). Unless the <code>-h</code>, or <code>--help</code> option is given, one of the commands below must be present. <code>update</code></dd>
 <dl>
 <dd>update is used to resynchronize the package index files from their sources. The indexes of available packages are fetched from the location(s) specified in /etc/apt/sources.list. For example, when using a Debian archive, this command retrieves and scans the Packages.gz files, so that information about new and updated packages is available. An update should always be performed before an upgrade or dist-upgrade. Please be aware that the overall progress meter will be incorrect as the size of the package files cannot be known in advance.</dd></dl>
 <p> <code>upgrade</code></p>
@@ -38,10 +38,10 @@ description: "apt-get – APT package handling utility — command-line interfac
 <dd>purge is identical to remove except that packages are removed and purged (any configuration files are deleted too).</dd></dl>
 <p> <code>source</code></p>
 <dl>
-<dd>source causes <code>apt-get</code> to fetch source packages. APT will examine the available packages to decide which source package to fetch. It will then find and download into the current directory the newest available version of that source package while respecting the default release, set with the option APT::Default-Release, the <code>-t</code> option or per package with the pkg/release syntax, if possible. The arguments are interpreted as binary and source package names. See the <code>&#8211;only-source</code> option if you want to change that. Source packages are tracked separately from binary packages via deb-src lines in the <code><a href="/docs/linux/man/5-sources-list/">sources.list</a></code>(5) file. This means that you will need to add such a line for each repository you want to get sources from; otherwise you will probably get either the wrong (too old/too new) source versions or none at all. If the <code>&#8211;compile</code> option is specified then the package will be compiled to a binary .deb using <code>dpkg-buildpackage</code> for the architecture as defined by the <code>&#8211;host-architecture</code> option. If <code>&#8211;download-only</code> is specified then the source package will not be unpacked. A specific source version can be retrieved by postfixing the source name with an equals and then the version to fetch, similar to the mechanism used for the package files. This enables exact matching of the source package name and version, implicitly enabling the APT::Get::Only-Source option. Note that source packages are not installed and tracked in the <code>dpkg</code> database like binary packages; they are simply downloaded to the current directory, like source tarballs.</dd></dl>
+<dd>source causes <code>apt-get</code> to fetch source packages. APT will examine the available packages to decide which source package to fetch. It will then find and download into the current directory the newest available version of that source package while respecting the default release, set with the option APT::Default-Release, the <code>-t</code> option or per package with the pkg/release syntax, if possible. The arguments are interpreted as binary and source package names. See the <code>--only-source</code> option if you want to change that. Source packages are tracked separately from binary packages via deb-src lines in the <code><a href="/docs/linux/man/5-sources-list/">sources.list</a></code>(5) file. This means that you will need to add such a line for each repository you want to get sources from; otherwise you will probably get either the wrong (too old/too new) source versions or none at all. If the <code>--compile</code> option is specified then the package will be compiled to a binary .deb using <code>dpkg-buildpackage</code> for the architecture as defined by the <code>--host-architecture</code> option. If <code>--download-only</code> is specified then the source package will not be unpacked. A specific source version can be retrieved by postfixing the source name with an equals and then the version to fetch, similar to the mechanism used for the package files. This enables exact matching of the source package name and version, implicitly enabling the APT::Get::Only-Source option. Note that source packages are not installed and tracked in the <code>dpkg</code> database like binary packages; they are simply downloaded to the current directory, like source tarballs.</dd></dl>
 <p> <code>build-dep</code></p>
 <dl>
-<dd>build-dep causes apt-get to install/remove packages in an attempt to satisfy the build dependencies for a source package. By default the dependencies are satisfied to build the package natively. If desired a host-architecture can be specified with the <code>&#8211;host-architecture</code> option instead. The arguments are interpreted as binary or source package names. See the <code>&#8211;only-source</code> option if you want to change that.</dd></dl>
+<dd>build-dep causes apt-get to install/remove packages in an attempt to satisfy the build dependencies for a source package. By default the dependencies are satisfied to build the package natively. If desired a host-architecture can be specified with the <code>--host-architecture</code> option instead. The arguments are interpreted as binary or source package names. See the <code>--only-source</code> option if you want to change that.</dd></dl>
 <p> <code>satisfy</code></p>
 <dl>
 <dd>satisfy causes apt-get to satisfy the given dependency strings. The dependency strings may have build profiles and architecture restriction list as in build dependencies. They may optionally be prefixed with &quot;Conflicts: &quot; to unsatisfy the dependency string. Multiple strings of the same type can be specified. </dd>
@@ -68,149 +68,149 @@ apt-get satisfy &quot;foo&quot; &quot;Conflicts: bar&quot; &quot;baz (&gt;&gt; 1
 <dd>changelog tries to download the changelog of a package and displays it through <code>sensible-pager</code>. By default it displays the changelog for the version that is installed. However, you can specify the same options as for the <code>install</code> command.</dd></dl>
 <p> <code>indextargets</code></p>
 <dl>
-<dd>Displays by default a deb822 formatted listing of information about all data files (aka index targets) <code>apt-get update</code> would download. Supports a <code>&#8211;format</code> option to modify the output format as well as accepts lines of the default output to filter the records by. The command is mainly used as an interface for external tools working with APT to get information as well as filenames for downloaded files so they can use them as well instead of downloading them again on their own. Detailed documentation is omitted here and can instead be found in the file /usr/share/doc/apt/acquire-additional-files.md.gz shipped by the apt-doc package.</dd></dl>
+<dd>Displays by default a deb822 formatted listing of information about all data files (aka index targets) <code>apt-get update</code> would download. Supports a <code>--format</code> option to modify the output format as well as accepts lines of the default output to filter the records by. The command is mainly used as an interface for external tools working with APT to get information as well as filenames for downloaded files so they can use them as well instead of downloading them again on their own. Detailed documentation is omitted here and can instead be found in the file /usr/share/doc/apt/acquire-additional-files.md.gz shipped by the apt-doc package.</dd></dl>
 <h2>Options</h2>
-<p>All command line options may be set using the configuration file, the descriptions indicate the configuration option to set. For boolean options you can override the config file by using something like <code>-f-</code>,<code>&#8211;no-f</code>, <code>-f=no</code> or several other variations. </p>
-<p> <code>&#8211;no-install-recommends</code></p>
+<p>All command line options may be set using the configuration file, the descriptions indicate the configuration option to set. For boolean options you can override the config file by using something like <code>-f-</code>,<code>--no-f</code>, <code>-f=no</code> or several other variations. </p>
+<p> <code>--no-install-recommends</code></p>
 <dl>
 <dd>Do not consider recommended packages as a dependency for installing. Configuration Item: APT::Install-Recommends.</dd></dl>
-<p> <code>&#8211;install-suggests</code></p>
+<p> <code>--install-suggests</code></p>
 <dl>
 <dd>Consider suggested packages as a dependency for installing. Configuration Item: APT::Install-Suggests.</dd></dl>
-<p> <code>-d</code>, <code>&#8211;download-only</code></p>
+<p> <code>-d</code>, <code>--download-only</code></p>
 <dl>
 <dd>Download only; package files are only retrieved, not unpacked or installed. Configuration Item: APT::Get::Download-Only.</dd></dl>
-<p> <code>-f</code>, <code>&#8211;fix-broken</code></p>
+<p> <code>-f</code>, <code>--fix-broken</code></p>
 <dl>
-<dd>Fix; attempt to correct a system with broken dependencies in place. This option, when used with install/remove, can omit any packages to permit APT to deduce a likely solution. If packages are specified, these have to completely correct the problem. The option is sometimes necessary when running APT for the first time; APT itself does not allow broken package dependencies to exist on a system. It is possible that a system&#8217;s dependency structure can be so corrupt as to require manual intervention (which usually means using <code>dpkg &#8211;remove</code> to eliminate some of the offending packages). Use of this option together with <code>-m</code> may produce an error in some situations. Configuration Item: APT::Get::Fix-Broken.</dd></dl>
-<p> <code>-m</code>, <code>&#8211;ignore-missing</code>, <code>&#8211;fix-missing</code></p>
+<dd>Fix; attempt to correct a system with broken dependencies in place. This option, when used with install/remove, can omit any packages to permit APT to deduce a likely solution. If packages are specified, these have to completely correct the problem. The option is sometimes necessary when running APT for the first time; APT itself does not allow broken package dependencies to exist on a system. It is possible that a system&#8217;s dependency structure can be so corrupt as to require manual intervention (which usually means using <code>dpkg --remove</code> to eliminate some of the offending packages). Use of this option together with <code>-m</code> may produce an error in some situations. Configuration Item: APT::Get::Fix-Broken.</dd></dl>
+<p> <code>-m</code>, <code>--ignore-missing</code>, <code>--fix-missing</code></p>
 <dl>
 <dd>Ignore missing packages; if packages cannot be retrieved or fail the integrity check after retrieval (corrupted package files), hold back those packages and handle the result. Use of this option together with <code>-f</code> may produce an error in some situations. If a package is selected for installation (particularly if it is mentioned on the command line) and it could not be downloaded then it will be silently held back. Configuration Item: APT::Get::Fix-Missing.</dd></dl>
-<p> <code>&#8211;no-download</code></p>
+<p> <code>--no-download</code></p>
 <dl>
-<dd>Disables downloading of packages. This is best used with <code>&#8211;ignore-missing</code> to force APT to use only the .debs it has already downloaded. Configuration Item: APT::Get::Download.</dd></dl>
-<p> <code>-q</code>, <code>&#8211;quiet</code></p>
+<dd>Disables downloading of packages. This is best used with <code>--ignore-missing</code> to force APT to use only the .debs it has already downloaded. Configuration Item: APT::Get::Download.</dd></dl>
+<p> <code>-q</code>, <code>--quiet</code></p>
 <dl>
 <dd>Quiet; produces output suitable for logging, omitting progress indicators. More q&#8217;s will produce more quiet up to a maximum of 2. You can also use <code>-q=#</code> to set the quiet level, overriding the configuration file. Note that quiet level 2 implies <code>-y</code>; you should never use -qq without a no-action modifier such as -d, &#8211;print-uris or -s as APT may decide to do something you did not expect. Configuration Item: quiet.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;simulate</code>, <code>&#8211;just-print</code>, <code>&#8211;dry-run</code>, <code>&#8211;recon</code>, <code>&#8211;no-act</code></p>
+<p> <code>-s</code>, <code>--simulate</code>, <code>--just-print</code>, <code>--dry-run</code>, <code>--recon</code>, <code>--no-act</code></p>
 <dl>
 <dd>No action; perform a simulation of events that would occur based on the current system state but do not actually change the system. Locking will be disabled (<code>Debug::NoLocking</code>) so the system state could change while <code>apt-get</code> is running. Simulations can also be executed by non-root users which might not have read access to all apt configuration distorting the simulation. A notice expressing this warning is also shown by default for non-root users (<code>APT::Get::Show-User-Simulation-Note</code>). Configuration Item: APT::Get::Simulate. </dd>
 <p> Simulated runs print out a series of lines, each representing a <code>dpkg</code> operation: configure (Conf), remove (Remv) or unpack (Inst). Square brackets indicate broken packages, and empty square brackets indicate breaks that are of no consequence (rare).</dl>
-<p> <code>-y</code>, <code>&#8211;yes</code>, <code>&#8211;assume-yes</code></p>
+<p> <code>-y</code>, <code>--yes</code>, <code>--assume-yes</code></p>
 <dl>
 <dd>Automatic yes to prompts; assume &quot;yes&quot; as answer to all prompts and run non-interactively. If an undesirable situation, such as changing a held package, trying to install an unauthenticated package or removing an essential package occurs then apt-get will abort. Configuration Item: APT::Get::Assume-Yes.</dd></dl>
-<p> <code>&#8211;assume-no</code></p>
+<p> <code>--assume-no</code></p>
 <dl>
 <dd>Automatic &quot;no&quot; to all prompts. Configuration Item: APT::Get::Assume-No.</dd></dl>
-<p> <code>&#8211;no-show-upgraded</code></p>
+<p> <code>--no-show-upgraded</code></p>
 <dl>
 <dd>Do not show a list of all packages that are to be upgraded. Configuration Item: APT::Get::Show-Upgraded.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;verbose-versions</code></p>
+<p> <code>-V</code>, <code>--verbose-versions</code></p>
 <dl>
 <dd>Show full versions for upgraded and installed packages. Configuration Item: APT::Get::Show-Versions.</dd></dl>
-<p> <code>-a</code>, <code>&#8211;host-architecture</code></p>
+<p> <code>-a</code>, <code>--host-architecture</code></p>
 <dl>
-<dd>This option controls the architecture packages are built for by <code>apt-get source &#8211;compile</code> and how cross-builddependencies are satisfied. By default is it not set which means that the host architecture is the same as the build architecture (which is defined by APT::Architecture). Configuration Item: APT::Get::Host-Architecture.</dd></dl>
-<p> <code>-P</code>, <code>&#8211;build-profiles</code></p>
+<dd>This option controls the architecture packages are built for by <code>apt-get source --compile</code> and how cross-builddependencies are satisfied. By default is it not set which means that the host architecture is the same as the build architecture (which is defined by APT::Architecture). Configuration Item: APT::Get::Host-Architecture.</dd></dl>
+<p> <code>-P</code>, <code>--build-profiles</code></p>
 <dl>
-<dd>This option controls the activated build profiles for which a source package is built by <code>apt-get source &#8211;compile</code> and how build dependencies are satisfied. By default no build profile is active. More than one build profile can be activated at a time by concatenating them with a comma. Configuration Item: APT::Build-Profiles.</dd></dl>
-<p> <code>-b</code>, <code>&#8211;compile</code>, <code>&#8211;build</code></p>
+<dd>This option controls the activated build profiles for which a source package is built by <code>apt-get source --compile</code> and how build dependencies are satisfied. By default no build profile is active. More than one build profile can be activated at a time by concatenating them with a comma. Configuration Item: APT::Build-Profiles.</dd></dl>
+<p> <code>-b</code>, <code>--compile</code>, <code>--build</code></p>
 <dl>
 <dd>Compile source packages after downloading them. Configuration Item: APT::Get::Compile.</dd></dl>
-<p> <code>&#8211;ignore-hold</code></p>
+<p> <code>--ignore-hold</code></p>
 <dl>
 <dd>Ignore package holds; this causes <code>apt-get</code> to ignore a hold placed on a package. This may be useful in conjunction with dist-upgrade to override a large number of undesired holds. Configuration Item: APT::Ignore-Hold.</dd></dl>
-<p> <code>&#8211;with-new-pkgs</code></p>
+<p> <code>--with-new-pkgs</code></p>
 <dl>
 <dd>Allow installing new packages when used in conjunction with upgrade. This is useful if the update of an installed package requires new dependencies to be installed. Instead of holding the package back upgrade will upgrade the package and install the new dependencies. Note that upgrade with this option will never remove packages, only allow adding new ones. Configuration Item: APT::Get::Upgrade-Allow-New.</dd></dl>
-<p> <code>&#8211;no-upgrade</code></p>
+<p> <code>--no-upgrade</code></p>
 <dl>
 <dd>Do not upgrade packages; when used in conjunction with install, no-upgrade will prevent packages on the command line from being upgraded if they are already installed. Configuration Item: APT::Get::Upgrade.</dd></dl>
-<p> <code>&#8211;only-upgrade</code></p>
+<p> <code>--only-upgrade</code></p>
 <dl>
 <dd>Do not install new packages; when used in conjunction with install, only-upgrade will install upgrades for already installed packages only and ignore requests to install new packages. Configuration Item: APT::Get::Only-Upgrade.</dd></dl>
-<p> <code>&#8211;allow-downgrades</code></p>
+<p> <code>--allow-downgrades</code></p>
 <dl>
 <dd>This is a dangerous option that will cause apt to continue without prompting if it is doing downgrades. It should not be used except in very special situations. Using it can potentially destroy your system! Configuration Item: APT::Get::allow-downgrades. Introduced in APT 1.1.</dd></dl>
-<p> <code>&#8211;allow-remove-essential</code></p>
+<p> <code>--allow-remove-essential</code></p>
 <dl>
 <dd>Force yes; this is a dangerous option that will cause apt to continue without prompting if it is removing essentials. It should not be used except in very special situations. Using it can potentially destroy your system! Configuration Item: APT::Get::allow-remove-essential. Introduced in APT 1.1.</dd></dl>
-<p> <code>&#8211;allow-change-held-packages</code></p>
+<p> <code>--allow-change-held-packages</code></p>
 <dl>
 <dd>Force yes; this is a dangerous option that will cause apt to continue without prompting if it is changing held packages. It should not be used except in very special situations. Using it can potentially destroy your system! Configuration Item: APT::Get::allow-change-held-packages. Introduced in APT 1.1.</dd></dl>
-<p> <code>&#8211;force-yes</code></p>
+<p> <code>--force-yes</code></p>
 <dl>
-<dd>Force yes; this is a dangerous option that will cause apt to continue without prompting if it is doing something potentially harmful. It should not be used except in very special situations. Using force-yes can potentially destroy your system! Configuration Item: APT::Get::force-yes. This is deprecated and replaced by <code>&#8211;allow-unauthenticated</code> , <code>&#8211;allow-downgrades</code> , <code>&#8211;allow-remove-essential</code> , <code>&#8211;allow-change-held-packages</code> in 1.1.</dd></dl>
-<p> <code>&#8211;print-uris</code></p>
+<dd>Force yes; this is a dangerous option that will cause apt to continue without prompting if it is doing something potentially harmful. It should not be used except in very special situations. Using force-yes can potentially destroy your system! Configuration Item: APT::Get::force-yes. This is deprecated and replaced by <code>--allow-unauthenticated</code> , <code>--allow-downgrades</code> , <code>--allow-remove-essential</code> , <code>--allow-change-held-packages</code> in 1.1.</dd></dl>
+<p> <code>--print-uris</code></p>
 <dl>
 <dd>Instead of fetching the files to install their URIs are printed. Each URI will have the path, the destination file name, the size and the expected MD5 hash. Note that the file name to write to will not always match the file name on the remote site! This also works with the source and update commands. When used with the update command the MD5 and size are not included, and it is up to the user to decompress any compressed files. Configuration Item: APT::Get::Print-URIs.</dd></dl>
-<p> <code>&#8211;purge</code></p>
+<p> <code>--purge</code></p>
 <dl>
-<dd>Use purge instead of remove for anything that would be removed. An asterisk (&quot;*&quot;) will be displayed next to packages which are scheduled to be purged. <code>remove &#8211;purge</code> is equivalent to the <code>purge</code> command. Configuration Item: APT::Get::Purge.</dd></dl>
-<p> <code>&#8211;reinstall</code></p>
+<dd>Use purge instead of remove for anything that would be removed. An asterisk (&quot;*&quot;) will be displayed next to packages which are scheduled to be purged. <code>remove --purge</code> is equivalent to the <code>purge</code> command. Configuration Item: APT::Get::Purge.</dd></dl>
+<p> <code>--reinstall</code></p>
 <dl>
 <dd>Re-install packages that are already installed and at the newest version. Configuration Item: APT::Get::ReInstall.</dd></dl>
-<p> <code>&#8211;list-cleanup</code></p>
+<p> <code>--list-cleanup</code></p>
 <dl>
 <dd>This option is on by default; use &#8211;no-list-cleanup to turn it off. When it is on, <code>apt-get</code> will automatically manage the contents of /var/lib/apt/lists to ensure that obsolete files are erased. The only reason to turn it off is if you frequently change your sources list. Configuration Item: APT::Get::List-Cleanup.</dd></dl>
-<p> <code>-t</code>, <code>&#8211;target-release</code>, <code>&#8211;default-release</code></p>
+<p> <code>-t</code>, <code>--target-release</code>, <code>--default-release</code></p>
 <dl>
 <dd>This option controls the default input to the policy engine; it creates a default pin at priority 990 using the specified release string. This overrides the general settings in /etc/apt/preferences. Specifically pinned packages are not affected by the value of this option. In short, this option lets you have simple control over which distribution packages will be retrieved from. Some common examples might be <code>-t &#8216;2.1*&#8217;</code>, <code>-t unstable</code> or <code>-t sid</code>. Configuration Item: APT::Default-Release; see also the <code><a href="/docs/linux/man/5-apt_preferences/">apt_preferences</a></code>(5) manual page.</dd></dl>
-<p> <code>&#8211;trivial-only</code></p>
+<p> <code>--trivial-only</code></p>
 <dl>
-<dd>Only perform operations that are &#8216;trivial&#8217;. Logically this can be considered related to <code>&#8211;assume-yes</code>; where <code>&#8211;assume-yes</code> will answer yes to any prompt, <code>&#8211;trivial-only</code> will answer no. Configuration Item: APT::Get::Trivial-Only.</dd></dl>
-<p> <code>&#8211;mark-auto</code></p>
+<dd>Only perform operations that are &#8216;trivial&#8217;. Logically this can be considered related to <code>--assume-yes</code>; where <code>--assume-yes</code> will answer yes to any prompt, <code>--trivial-only</code> will answer no. Configuration Item: APT::Get::Trivial-Only.</dd></dl>
+<p> <code>--mark-auto</code></p>
 <dl>
 <dd>After successful installation, mark all freshly installed packages as automatically installed, which will cause each of the packages to be removed when no more manually installed packages depend on this package. This is equally to running <code>apt-mark auto</code> for all installed packages. Configuration Item: APT::Get::Mark-Auto.</dd></dl>
-<p> <code>&#8211;no-remove</code></p>
+<p> <code>--no-remove</code></p>
 <dl>
 <dd>If any packages are to be removed apt-get immediately aborts without prompting. Configuration Item: APT::Get::Remove.</dd></dl>
-<p> <code>&#8211;auto-remove</code>, <code>&#8211;autoremove</code></p>
+<p> <code>--auto-remove</code>, <code>--autoremove</code></p>
 <dl>
 <dd>If the command is either install or remove, then this option acts like running the autoremove command, removing unused dependency packages. Configuration Item: APT::Get::AutomaticRemove.</dd></dl>
-<p> <code>&#8211;only-source</code></p>
+<p> <code>--only-source</code></p>
 <dl>
 <dd>Only has meaning for the source and build-dep commands. Indicates that the given source names are not to be mapped through the binary table. This means that if this option is specified, these commands will only accept source package names as arguments, rather than accepting binary package names and looking up the corresponding source package. Configuration Item: APT::Get::Only-Source.</dd></dl>
-<p> <code>&#8211;diff-only</code>, <code>&#8211;dsc-only</code>, <code>&#8211;tar-only</code></p>
+<p> <code>--diff-only</code>, <code>--dsc-only</code>, <code>--tar-only</code></p>
 <dl>
 <dd>Download only the diff, dsc, or tar file of a source archive. Configuration Item: APT::Get::Diff-Only, APT::Get::Dsc-Only, and APT::Get::Tar-Only.</dd></dl>
-<p> <code>&#8211;arch-only</code></p>
+<p> <code>--arch-only</code></p>
 <dl>
 <dd>Only process architecture-dependent build-dependencies. Configuration Item: APT::Get::Arch-Only.</dd></dl>
-<p> <code>&#8211;indep-only</code></p>
+<p> <code>--indep-only</code></p>
 <dl>
 <dd>Only process architecture-independent build-dependencies. Configuration Item: APT::Get::Indep-Only.</dd></dl>
-<p> <code>&#8211;allow-unauthenticated</code></p>
+<p> <code>--allow-unauthenticated</code></p>
 <dl>
 <dd>Ignore if packages can&#8217;t be authenticated and don&#8217;t prompt about it. This can be useful while working with local repositories, but is a huge security risk if data authenticity isn&#8217;t ensured in another way by the user itself. The usage of the <code>Trusted</code> option for <code><a href="/docs/linux/man/5-sources-list/">sources.list</a></code>(5) entries should usually be preferred over this global override. Configuration Item: APT::Get::AllowUnauthenticated.</dd></dl>
-<p> <code>&#8211;no-allow-insecure-repositories</code></p>
+<p> <code>--no-allow-insecure-repositories</code></p>
 <dl>
 <dd>Forbid the update command to acquire unverifiable data from configured sources. APT will fail at the update command for repositories without valid cryptographically signatures. See also <code><a href="/docs/linux/man/8-apt-secure/">apt-secure</a></code>(8) for details on the concept and the implications. Configuration Item: Acquire::AllowInsecureRepositories.</dd></dl>
-<p> <code>&#8211;allow-releaseinfo-change</code></p>
+<p> <code>--allow-releaseinfo-change</code></p>
 <dl>
 <dd>Allow the update command to continue downloading data from a repository which changed its information of the release contained in the repository indicating e.g a new major release. APT will fail at the update command for such repositories until the change is confirmed to ensure the user is prepared for the change. See also <code><a href="/docs/linux/man/8-apt-secure/">apt-secure</a></code>(8) for details on the concept and configuration. </dd>
 <p> Specialist options (&#8211;allow-releaseinfo-change-<i>field</i>) exist to allow changes only for certain fields like origin, label, codename, suite, version and defaultpin. See also <code><a href="/docs/linux/man/5-apt_preferences/">apt_preferences</a></code>(5). Configuration Item: Acquire::AllowReleaseInfoChange.</dl>
-<p> <code>&#8211;show-progress</code></p>
+<p> <code>--show-progress</code></p>
 <dl>
 <dd>Show user friendly progress information in the terminal window when packages are installed, upgraded or removed. For a machine parsable version of this data see README.progress-reporting in the apt doc directory. Configuration Items: Dpkg::Progress and Dpkg::Progress-Fancy.</dd></dl>
-<p> <code>&#8211;with-source</code> <i>filename</i></p>
+<p> <code>--with-source</code> <i>filename</i></p>
 <dl>
-<dd>Adds the given file as a source for metadata. Can be repeated to add multiple files. See <code>&#8211;with-source</code> description in <code><a href="/docs/linux/man/8-apt-cache/">apt-cache</a></code>(8) for further details.</dd></dl>
-<p> <code>-e</code><i>any</i>, <code>&#8211;error-on=</code><i>any</i></p>
+<dd>Adds the given file as a source for metadata. Can be repeated to add multiple files. See <code>--with-source</code> description in <code><a href="/docs/linux/man/8-apt-cache/">apt-cache</a></code>(8) for further details.</dd></dl>
+<p> <code>-e</code><i>any</i>, <code>--error-on=</code><i>any</i></p>
 <dl>
 <dd>Fail the update command if any error occured, even a transient one.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Show a short usage summary.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
 <dd>Show the program version.</dd></dl>
-<p> <code>-c</code>, <code>&#8211;config-file</code></p>
+<p> <code>-c</code>, <code>--config-file</code></p>
 <dl>
 <dd>Configuration File; Specify a configuration file to use. The program will read the default configuration file and then this configuration file. If configuration settings need to be set before the default configuration files are parsed specify a file with the <code>APT_CONFIG</code> environment variable. See <code><a href="/docs/linux/man/5-apt-conf/">apt.conf</a></code>(5) for syntax information.</dd></dl>
-<p> <code>-o</code>, <code>&#8211;option</code></p>
+<p> <code>-o</code>, <code>--option</code></p>
 <dl>
-<dd>Set a Configuration Option; This will set an arbitrary configuration option. The syntax is <code>-o Foo::Bar=bar</code>. <code>-o</code> and <code>&#8211;option</code> can be used multiple times to set different options.</dd></dl>
+<dd>Set a Configuration Option; This will set an arbitrary configuration option. The syntax is <code>-o Foo::Bar=bar</code>. <code>-o</code> and <code>--option</code> can be used multiple times to set different options.</dd></dl>
 <h2>Files</h2>
 <p>/etc/apt/sources.list</p>
 <dl>
@@ -251,10 +251,10 @@ apt-get satisfy &quot;foo&quot; &quot;Conflicts: bar&quot; &quot;baz (&gt;&gt; 1
 <h2>Authors</h2>
 <p><code>Jason Gunthorpe</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>APT team</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Notes</h2>
 <dl>
 <dt> 1.</dt>

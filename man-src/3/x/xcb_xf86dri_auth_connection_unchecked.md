@@ -22,7 +22,7 @@ xcb_xf86dri_auth_connection_cookie_t xcb_xf86dri_auth_connection(xcb_connection_
 } <code>xcb_xf86dri_auth_connection_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_xf86dri_auth_connection_reply_t *<code>xcb_xf86dri_auth_connection_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_xf86dri_auth_connection_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);
+<dd>xcb_xf86dri_auth_connection_reply_t *<code>xcb_xf86dri_auth_connection_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_xf86dri_auth_connection_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);
 </dd></dl>
 <h2>Request Arguments</h2>
 <dl>

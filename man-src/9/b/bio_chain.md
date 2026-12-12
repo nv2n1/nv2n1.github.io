@@ -4,6 +4,7 @@ name: "bio_chain"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bio_chain/"
+description: "bio_chain - chain bio completions"
 ---
 
 bio_chain - chain bio completions
@@ -15,7 +16,7 @@ bio_chain - chain bio completions
 <h2>Arguments</h2>
 
 <i>bio</i>
-<dl><dd></dd><dd>the target bio</dd></dl>
+<dl><dd>the target bio</dd></dl>
  
 
  <i>parent</i>

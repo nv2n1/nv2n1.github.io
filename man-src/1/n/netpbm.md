@@ -500,34 +500,22 @@ description: "netpbm – package of graphics manipulation programs and libraries
 <dd> Make an image lined so it looks like an old TV</dd>
 <dt><code>pbmto4425 </code></dt>
 <dd> Display PBM image on AT&amp;T 4425 ASCII terminal with gfx chars<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;</dd></dl>
 <h3>Uncatalogued As Yet</h3>
 <dl>
 <dt><code>pnmtoddif</code></dt>
-<dd>
-</dd><dt><code>pnmtosgi</code></dt>
-<dd>
-</dd><dt><code>pnmtosir</code></dt>
-<dd>
-</dd><dt><code>ppmflash</code></dt>
-<dd>
-</dd><dt><code>ppmqvga</code></dt>
-<dd>
-</dd><dt><code>ppmtomitsu</code></dt>
-<dd>
-</dd><dt><code>ppmtopjxl</code></dt>
-<dd>
-</dd><dt><code>sgitopnm</code></dt>
-<dd>
-</dd><dt><code>sirtopnm</code></dt>
-<dd>
-</dd><dt><code>spottopgm</code></dt>
-<dd>
-</dd><dt><code>xvminitoppm</code></dt>
-<dd>
-</dd><dt><code>zeisstopnm</code></dt>
-<dd>
-</dd></dl>
+<dt><code>pnmtosgi</code></dt>
+<dt><code>pnmtosir</code></dt>
+<dt><code>ppmflash</code></dt>
+<dt><code>ppmqvga</code></dt>
+<dt><code>ppmtomitsu</code></dt>
+<dt><code>ppmtopjxl</code></dt>
+<dt><code>sgitopnm</code></dt>
+<dt><code>sirtopnm</code></dt>
+<dt><code>spottopgm</code></dt>
+<dt><code>xvminitoppm</code></dt>
+<dt><code>zeisstopnm</code></dt>
+</dl>
 <h2>The Netpbm Libraries</h2>
 <p> The Netpbm programming libraries, <code><a href="/docs/linux/man/3-libpbm/">libpbm</a></code>(3), <code><a href="/docs/linux/man/3-libpgm/">libpgm</a></code>(3), <code><a href="/docs/linux/man/3-libppm/">libppm</a></code>(3), and <code><a href="/docs/linux/man/3-libpnm/">libpnm</a></code>(3), make it easy to write programs that manipulate graphic images. Their main function is to read and write files in the Netpbm format, and because the Netpbm package contains converters for all the popular graphics formats, if your program reads and writes the Netpbm formats, you can use it with any formats. </p>
 <p> But the libraries also contain some utility functions, such as character drawing and RGB/YCrCb conversion. </p>
@@ -573,12 +561,12 @@ description: "netpbm – package of graphics manipulation programs and libraries
 <p> Latex2html converts Latex document source to HTML document source. Part of that involves graphics, and Latex2html uses Netpbm tools for some of that. But Latex2html through its history has had some rather esoteric codependencies with Netpbm. Older Latex2html doesn&#8217;t work with current Netpbm. Latex2html-99.2beta8 works, though. </p>
 <h3>Other Graphics Formats</h3>
 <p> People never seem to tire of inventing new graphics formats, often completely redundant with pre-existing ones. Netpbm cannot keep up with them. Here is a list of a few that we know Netpbm does <i>not</i> handle (yet). </p>
-<p>&nbsp;<wbr>&nbsp;CAL&nbsp;(originated by US Department Of Defense, favored by architects). <a rel="nofollow" href="http://www.landfield.com/faqs/graphics/fileformats-faq/part3/section-24.html">http://www.landfield.com/faqs/graphics/fileformats-faq/part3/section-24.html</a> </p>
-<p>&nbsp;<wbr>&nbsp;array formats dx, general, netcdf, CDF, hdf, cm </p>
-<p>&nbsp;<wbr>&nbsp;CGM+ </p>
-<p>&nbsp;<wbr>&nbsp;Windows Meta File&nbsp;(.WMF).&nbsp;<wbr>&nbsp;Libwmf converts from WMF to things like&nbsp; Latex, PDF, PNG. Some of these can be input to Netpbm. </p>
-<p>&nbsp;<wbr>&nbsp;Microsoft Word, RTF.&nbsp;<wbr>&nbsp;Microsoft keeps a proprietary hold on these formats. Any software you see that can handle them is likely to cost money. </p>
-<p>&nbsp;<wbr>&nbsp;DXF&nbsp;(AutoCAD) </p>
+<p>&nbsp;&nbsp;CAL&nbsp;(originated by US Department Of Defense, favored by architects). <a rel="nofollow" href="http://www.landfield.com/faqs/graphics/fileformats-faq/part3/section-24.html">http://www.landfield.com/faqs/graphics/fileformats-faq/part3/section-24.html</a> </p>
+<p>&nbsp;&nbsp;array formats dx, general, netcdf, CDF, hdf, cm </p>
+<p>&nbsp;&nbsp;CGM+ </p>
+<p>&nbsp;&nbsp;Windows Meta File&nbsp;(.WMF).&nbsp;&nbsp;Libwmf converts from WMF to things like&nbsp; Latex, PDF, PNG. Some of these can be input to Netpbm. </p>
+<p>&nbsp;&nbsp;Microsoft Word, RTF.&nbsp;&nbsp;Microsoft keeps a proprietary hold on these formats. Any software you see that can handle them is likely to cost money. </p>
+<p>&nbsp;&nbsp;DXF&nbsp;(AutoCAD) </p>
 <h2>HISTORY</h2>
 <p> Netpbm has a long history, starting with Jef Poskanzer&#8217;s <code>Pbmplus</code> package in 1988. The file <i>HISTORY</i> in the Netpbm source code contains a historical overview as well as a detailed history release by release. </p>
 <h2>AUTHOR</h2>

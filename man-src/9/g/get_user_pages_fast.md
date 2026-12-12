@@ -13,8 +13,7 @@ description: "get_user_pages_fast – pin user pages in memory"
 <h2>Arguments</h2>
 <p><i>start</i></p>
 <dl>
-<dd>
-</dd><dd>starting user address</dd></dl>
+<dd>starting user address</dd></dl>
 <p> <i>nr_pages</i></p>
 <dl>
 <dd>number of pages from start to pin</dd></dl>

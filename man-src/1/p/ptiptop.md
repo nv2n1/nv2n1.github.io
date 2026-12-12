@@ -31,20 +31,20 @@ description: "tiptop – display hardware performance counters for Linux tasks"
 <dd> display the command line of the task instead of its name. (toggle) </dd>
 <dt>&#8212;<code>cpu-min</code> VALUE</dt>
 <dd> %CPU activity threshold. Below this value, a task is considered<br/>
-&nbsp;<wbr>idle and is not reported&nbsp;<wbr>(unless idle-mode is on, see flag -i). </dd>
+&nbsp;idle and is not reported&nbsp;(unless idle-mode is on, see flag -i). </dd>
 <dt>&#8211;<code>d</code> VALUE</dt>
 <dd> Specify the delay between refreshes. VALUE can be fractional. It must be larger than 0.01. </dd>
 <dt>&#8211;<code>E</code> FILENAME</dt>
 <dd> Specify file where errors are logged. By default errors are logged to stderr in batch-mode, and a temporary file in live-mode. </dd>
 <dt>&#8212;<code>epoch</code></dt>
 <dd> Print the Epoch at each refresh. In batch-mode, it is printed at the beginning of each row. In live-mode, it is at the bottom of the display. (toggle) </dd>
-<dt>&#8211;<code>h &#8211;help</code></dt>
+<dt>&#8211;<code>h --help</code></dt>
 <dd> Print a brief help message and exit. </dd>
 <dt>&#8211;<code>H</code></dt>
 <dd> Show threads. (toggle) </dd>
 <dt>&#8211;<code>i</code></dt>
 <dd> Show idle tasks. (toggle) </dd>
-<dt>&#8211;<code>K &#8211;kernel</code></dt>
+<dt>&#8211;<code>K --kernel</code></dt>
 <dd> Include kernel activity in the reported values. This is only possible is the user is root, the tiptop executable is setuid root, or the paranoia level is low enough. (toggle) </dd>
 <pre>
 See file /proc/sys/kernel/perf_event_paranoid
@@ -60,7 +60,7 @@ See file /proc/sys/kernel/perf_event_paranoid
 <dd> Specify the filename for the output of batch mode. </dd>
 <dt>&#8212;<code>only-conf</code></dt>
 <dd> Only screens defined in configuration file displayed (no default). </dd>
-<dt>&#8211;<code>p &#8211;pid</code> VALUE</dt>
+<dt>&#8211;<code>p --pid</code> VALUE</dt>
 <dd> Filters processes according to VALUE. VALUE can be either the numeric value PID, or a string. In case of a string, all tasks whose names or command lines (depending on the display, see -c) contain VALUE are reported. </dd>
 <dt>&#8211;<code>S</code> VALUE</dt>
 <dd> Start tiptop with screen number VALUE if VALUE is an integer. Otherwise looks for the first screen whose name contains VALUE. </dd>
@@ -133,15 +133,15 @@ See file /proc/sys/kernel/perf_event_paranoid
 <dt>Options</dt>
 <dd> Options can be specified on an &lt;options&gt; block. </dd>
 <p> &lt;options&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;option name=&quot;option1&quot;&nbsp;<wbr>value=&quot;value_option1&quot;/&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;option name=&quot;option2&quot;&nbsp;<wbr>value=&quot;value_option2&quot;/&gt;<br/>
-&nbsp;<wbr>&#8230; &lt;/options&gt; </p>
+&nbsp;&nbsp;&lt;option name=&quot;option1&quot;&nbsp;value=&quot;value_option1&quot;/&gt;<br/>
+&nbsp;&nbsp;&lt;option name=&quot;option2&quot;&nbsp;value=&quot;value_option2&quot;/&gt;<br/>
+&nbsp;&#8230; &lt;/options&gt; </p>
 <p> Recognized options listed below, with their corresponding command line option. </p>
 <p> cpu_threshold (&#8211;cpu-min), delay (-d), idle (-i), max_iter (-n), show_cmdline (-c), show_epoch (&#8211;epoch), show_kernel (-K), show_timestamp (&#8211;timestamp), show_threads (-H), show_user (-U), watch_name (-w), sticky (&#8211;sticky), watch_uid (-w) </p>
 <dt>Screens</dt>
 <dd> Screens are defined inside a &lt;screen&gt; block. A screen is made of counters and columns. A screen has a name and an optional description. </dd>
 <p> &lt;screen name=&quot;my_screen&quot; desc=&quot;what this screen is about&quot;&gt;<br/>
-&nbsp;<wbr>&#8230;. &lt;/screen&gt; </p>
+&nbsp;&#8230;. &lt;/screen&gt; </p>
 <p> Counters must provide an alias (used for further reference) and a configuration. The configuration is either a predefined value, or the actual value that must be provided to the perf_even_open system call (typically found in vendor architecture manuals). </p>
 <p> Predefined values are: CPU_CYCLES, INSTRUCTIONS, CACHE_REFERENCES, CACHE_MISSES, BRANCH_INSTRUCTIONS, BRANCH_MISSES, and BUS_CYCLES. </p>
 <pre>
@@ -230,7 +230,7 @@ See file /proc/sys/kernel/perf_event_paranoid
 <p> To mitigate the limitation of the maximum number of open files, tiptop tries to close the events attached to idle processes. If this is a problem, see the flag &#8211;no-collect. </p>
 <h2>BUGS</h2>
 <p> Send bug reports to:<br/>
-Erven Rohou&nbsp;<wbr>&lt;erven.rohou [at] inria.fr&gt; </p>
+Erven Rohou&nbsp;&lt;erven.rohou [at] inria.fr&gt; </p>
 <h2>AUTHOR</h2>
 <p> Written by Erven Rohou. </p>
 <h2>SEE ALSO</h2>

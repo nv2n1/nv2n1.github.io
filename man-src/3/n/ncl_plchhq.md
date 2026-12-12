@@ -4,6 +4,7 @@ name: "ncl_plchhq"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_plchhq/"
+description: "PCHIQU - Draws high quality characters. By default, it uses the same database as the old NCAR Graphics routine PWRITX, but it can also use characters from..."
 ---
 
 PCHIQU - Draws high quality characters. By default, it uses the same database as the old NCAR Graphics routine PWRITX, but it can also use characters from any of the fontcap-defined databases, it has an improved interface, and it has many more capabilities than PWRITX. 
@@ -29,7 +30,7 @@ CALL PCHIQU (XPOS,YPOS,CHRS,SIZE,ANGD,CNTR)
 </dt><dd>(an input constant or variable of type CHARACTER) specifies the characters to be drawn. The number of characters in CHRS is taken to be LEN(CHRS); to use characters &quot;m&quot; through &quot;n&quot; from a character variable CHRV, use the FORTRAN-77 substring notation &quot;CHRV(m:n)&quot;. CHRS may contain characters to be drawn and &quot;function codes&quot;, which are used for various purposes. The possible function codes are completely described in the programmer document for Plotchar and are summarized in a later section of this man page.
 </dd><dt>SIZE
 </dt><dd>(an input expression of type REAL) specifies the desired character size. If the internal parameter 'MA' is zero, then the following comments apply:
-</dd><dl><dd></dd><dl><dt>&bull;
+</dd><dl><dl><dt>&bull;
 </dt><dd>If SIZE is less than or equal to zero, its absolute value specifies the size as a multiple of the digitized size. On a 1024x1024 grid, principal-size capitals are about 'PW' units wide by 'PH' units high and the vertical spacing between lines is 'PV' units (by default, 'PW', 'PH', and 'PV' are 16, 21, and 32). Indexical-size capitals are 'IW' units wide by 'IH' units high and the vertical spacing between lines is 'IV' units (by default, 'IW', 'IH', and 'IV' are 12, 13, and 20). Cartographic-size capitals are 'CW' units wide by 'CH' units high and the vertical spacing between lines is 'CV' units (by default, 'CW', 'CH', and 'CV' are 8, 9, and 14). 
  Example: Using CHRS = 'ABC' and SIZE = -2. will write three characters, each of which is about 32/1024 of the plotter frame in width.
 </dd><dt>&bull;
@@ -52,7 +53,7 @@ CALL PCHIQU (XPOS,YPOS,CHRS,SIZE,ANGD,CNTR)
 </dt><dd>(an input expression of type REAL) is the angle, in degrees counterclockwise from the positive X axis, at which the character string is to be written. If the internal parameter 'TE' is nonzero (by default, it is zero) and if ANGD is exactly 360., then no characters are drawn by PCHIQU; it just computes the distances, in the fractional coordinate system, from the point (XPOS,YPOS) to the left edge, the right edge, the bottom edge, and the top edge of a box enclosing the string. These are stored as the values of the parameters 'DL', 'DR', 'DB', and 'DT' and may be retrieved by calls to PCGETR.
 </dd><dt>CNTR
 </dt><dd>(an input expression of type REAL) is the centering option. If the internal parameter 'CE' is zero (the default), then
-</dd><dl><dd></dd><dl><dt>&bull;
+</dd><dl><dl><dt>&bull;
 </dt><dd>CNTR = -1. means that (XPOS,YPOS) is the center of the left edge of the first character (if that character is to be written &quot;across&quot; the frame) or the center of the top edge of the first character (if that character is to be written &quot;down&quot; the frame).
 </dd><dt>&bull;
 </dt><dd>CNTR = 1. means that (XPOS,YPOS) is the center of the right edge of the last character (if the writing direction at the end of the character string is &quot;across&quot; the frame) or the center of the bottom edge of the last character (if the writing direction at the end of the character string is &quot;down&quot; the frame).

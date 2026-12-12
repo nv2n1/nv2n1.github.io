@@ -13,8 +13,7 @@ description: "vm_map_ram – map pages linearly into kernel virtual address (vma
 <h2>Arguments</h2>
 <p><i>pages</i></p>
 <dl>
-<dd>
-</dd><dd>an array of pointers to the pages to be mapped</dd></dl>
+<dd>an array of pointers to the pages to be mapped</dd></dl>
 <p> <i>count</i></p>
 <dl>
 <dd>number of pages</dd></dl>

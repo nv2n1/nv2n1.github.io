@@ -4,6 +4,7 @@ name: "sget"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sget/"
+description: "sget - find or create a superblock"
 ---
 
 sget - find or create a superblock
@@ -15,7 +16,7 @@ sget - find or create a superblock
 <h2>Arguments</h2>
 
 <i>type</i>
-<dl><dd></dd><dd>filesystem type superblock should belong to</dd></dl>
+<dl><dd>filesystem type superblock should belong to</dd></dl>
  
 
  <i>test</i>

@@ -18,12 +18,10 @@ description: "Lintian::Spelling — Lintian spell checks shared between multiple
 <dt>check_spelling(TEXT,[ EXCEPTIONS,] CODEREF)</dt>
 <dd>Performs a spelling check of TEXT. Call CODEREF once for each unique misspelling with the following arguments:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>The misspelled word/phrase</dt>
-<dd>
-</dd><dt>The correct word/phrase</dt>
-<dd></dd></dl>
+<dt>The correct word/phrase</dt>
+</dl>
 </dl>
 <dl COMPACT>
 <dd>If EXCEPTIONS is given, it will be used as a hash ref of exceptions. Any lowercase word appearing as a key of this hash ref will never be considered a spelling mistake (exception being if it is a part of a multiword misspelling). </dd>
@@ -31,12 +29,10 @@ description: "Lintian::Spelling — Lintian spell checks shared between multiple
 <dt>check_spelling_picky(TEXT, CODEREF)</dt>
 <dd>Performs a spelling check of TEXT. Call CODEREF once for each unique misspelling with the following arguments:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>The misspelled word/phrase</dt>
-<dd>
-</dd><dt>The correct word/phrase</dt>
-<dd></dd></dl>
+<dt>The correct word/phrase</dt>
+</dl>
 </dl>
 <dl COMPACT>
 <dd>This method performs some pickier corrections &#8211; such as checking for common capitalization mistakes &#8211; which would are not included in check_spelling as they are not appropriate for some files, such as changelogs. </dd>

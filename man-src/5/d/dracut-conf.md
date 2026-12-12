@@ -14,37 +14,37 @@ description: "dracut.conf – configuration file(s) for dracut"
 <p><i>dracut.conf</i> is loaded during the initialisation phase of dracut. Command line parameter will overwrite any values set here. <i>*.conf</i> files are read from /usr/lib/dracut/dracut.conf.d and /etc/dracut.conf.d. Files with the same name in /etc/dracut.conf.d will replace files in /usr/lib/dracut/dracut.conf.d. The files are then read in alphanumerical order and will overwrite parameters set in <i>/etc/dracut.conf</i>. Each line specifies an attribute and a value. A <i>#</i> indicates the beginning of a comment; following characters, up to the end of the line are not interpreted. dracut command line options will overwrite any values set here. Configuration files must have the extension .conf; other extensions are ignored.</p>
 <dl>
 <dd> <code>Warning</code> <br/>
- Space-separated lists have to have a leading and trailing space!  <code>dracutmodules+=</code>&quot;&nbsp;<wbr><i>&lt;dracut modules&gt;</i>&nbsp;<wbr>&quot;</dd>
+ Space-separated lists have to have a leading and trailing space!  <code>dracutmodules+=</code>&quot;&nbsp;<i>&lt;dracut modules&gt;</i>&nbsp;&quot;</dd>
 <dl>
 <dd>Specify a space-separated list of dracut modules to call when building the initramfs. Modules are located in <i>/usr/lib/dracut/modules.d</i>.</dd></dl>
-<p> <code>omit_dracutmodules+=</code>&quot;&nbsp;<wbr><i>&lt;dracut modules&gt;</i>&nbsp;<wbr>&quot;</p>
+<p> <code>omit_dracutmodules+=</code>&quot;&nbsp;<i>&lt;dracut modules&gt;</i>&nbsp;&quot;</p>
 <dl>
 <dd>Omit a space-separated list of dracut modules.</dd></dl>
-<p> <code>add_dracutmodules+=</code>&quot;&nbsp;<wbr><i>&lt;dracut modules&gt;</i>&nbsp;<wbr>&quot;</p>
+<p> <code>add_dracutmodules+=</code>&quot;&nbsp;<i>&lt;dracut modules&gt;</i>&nbsp;&quot;</p>
 <dl>
 <dd>Add a space-separated list of dracut modules.</dd></dl>
-<p> <code>drivers+=</code>&quot;&nbsp;<wbr><i>&lt;kernel modules&gt;</i>&nbsp;<wbr>&quot;</p>
+<p> <code>drivers+=</code>&quot;&nbsp;<i>&lt;kernel modules&gt;</i>&nbsp;&quot;</p>
 <dl>
 <dd>Specify a space-separated list of kernel modules to exclusively include in the initramfs. The kernel modules have to be specified without the &quot;.ko&quot; suffix.</dd></dl>
-<p> <code>add_drivers+=</code>&quot;&nbsp;<wbr><i>&lt;kernel modules&gt;</i>&nbsp;<wbr>&quot;</p>
+<p> <code>add_drivers+=</code>&quot;&nbsp;<i>&lt;kernel modules&gt;</i>&nbsp;&quot;</p>
 <dl>
 <dd>Specify a space-separated list of kernel modules to add to the initramfs. The kernel modules have to be specified without the &quot;.ko&quot; suffix.</dd></dl>
-<p> <code>omit_drivers+=</code>&quot;&nbsp;<wbr><i>&lt;kernel modules&gt;</i>&nbsp;<wbr>&quot;</p>
+<p> <code>omit_drivers+=</code>&quot;&nbsp;<i>&lt;kernel modules&gt;</i>&nbsp;&quot;</p>
 <dl>
 <dd>Specify a space-separated list of kernel modules not to add to the initramfs. The kernel modules have to be specified without the &quot;.ko&quot; suffix.</dd></dl>
-<p> <code>filesystems+=</code>&quot;&nbsp;<wbr><i>&lt;filesystem names&gt;</i>&nbsp;<wbr>&quot;</p>
+<p> <code>filesystems+=</code>&quot;&nbsp;<i>&lt;filesystem names&gt;</i>&nbsp;&quot;</p>
 <dl>
 <dd>Specify a space-separated list of kernel filesystem modules to exclusively include in the generic initramfs.</dd></dl>
 <p> <code>drivers_dir=</code>&quot;<i>&lt;kernel modules directory&gt;</i>&quot;</p>
 <dl>
 <dd>Specify the directory, where to look for kernel modules</dd></dl>
-<p> <code>fw_dir+=</code>&quot;&nbsp;<wbr>:<i>&lt;dir&gt;</i>[:<i>&lt;dir&gt;</i>&nbsp;<wbr>&#8230;]&nbsp;<wbr>&quot;</p>
+<p> <code>fw_dir+=</code>&quot;&nbsp;:<i>&lt;dir&gt;</i>[:<i>&lt;dir&gt;</i>&nbsp;&#8230;]&nbsp;&quot;</p>
 <dl>
 <dd>Specify additional directories, where to look for firmwares, separated by :</dd></dl>
-<p> <code>install_items+=</code>&quot;&nbsp;<wbr><i>&lt;file&gt;</i>[ <i>&lt;file&gt;</i>&nbsp;<wbr>&#8230;]&nbsp;<wbr>&quot;</p>
+<p> <code>install_items+=</code>&quot;&nbsp;<i>&lt;file&gt;</i>[ <i>&lt;file&gt;</i>&nbsp;&#8230;]&nbsp;&quot;</p>
 <dl>
 <dd>Specify additional files to include in the initramfs, separated by spaces.</dd></dl>
-<p> <code>install_optional_items+=</code>&quot;&nbsp;<wbr><i>&lt;file&gt;</i>[ <i>&lt;file&gt;</i>&nbsp;<wbr>&#8230;]&nbsp;<wbr>&quot;</p>
+<p> <code>install_optional_items+=</code>&quot;&nbsp;<i>&lt;file&gt;</i>[ <i>&lt;file&gt;</i>&nbsp;&#8230;]&nbsp;&quot;</p>
 <dl>
 <dd>Specify additional files to include in the initramfs, separated by spaces, if they exist.</dd></dl>
 <p> <code>do_strip=</code>&quot;<i>{yes|no}</i>&quot;</p>
@@ -76,10 +76,10 @@ can be any directory name found in /dev/disk. E.g. &quot;by-uuid&quot;, &quot;by
  If chrooted to another root other than the real root device, use &#8211;fstab and provide a valid <i>/etc/fstab</i>.  <code>use_fstab=</code>&quot;<i>{yes|no}</i>&quot;</dd>
 <dl>
 <dd>Use <i>/etc/fstab</i> instead of <i>/proc/self/mountinfo</i>.</dd></dl>
-<p> <code>add_fstab+=</code>&quot;&nbsp;<wbr><i>&lt;filename&gt;</i>&nbsp;<wbr>&quot;</p>
+<p> <code>add_fstab+=</code>&quot;&nbsp;<i>&lt;filename&gt;</i>&nbsp;&quot;</p>
 <dl>
 <dd>Add entries of <i>&lt;filename&gt;</i> to the initramfs /etc/fstab.</dd></dl>
-<p> <code>add_device+=</code>&quot;&nbsp;<wbr><i>&lt;device&gt;</i>&nbsp;<wbr>&quot;</p>
+<p> <code>add_device+=</code>&quot;&nbsp;<i>&lt;device&gt;</i>&nbsp;&quot;</p>
 <dl>
 <dd>Bring up <i>&lt;device&gt;</i> in initramfs, <i>&lt;device&gt;</i> should be the device name. This can be useful in hostonly mode for resume support when your swap is on LVM an encrypted partition.</dd></dl>
 <p> <code>mdadmconf=</code>&quot;<i>{yes|no}</i>&quot;</p>
@@ -88,7 +88,7 @@ can be any directory name found in /dev/disk. E.g. &quot;by-uuid&quot;, &quot;by
 <p> <code>lvmconf=</code>&quot;<i>{yes|no}</i>&quot;</p>
 <dl>
 <dd>Include local <i>/etc/lvm/lvm.conf</i> (default=yes)</dd></dl>
-<p> <code>fscks=</code>&quot;&nbsp;<wbr><i>&lt;fsck tools&gt;</i>&nbsp;<wbr>&quot;</p>
+<p> <code>fscks=</code>&quot;&nbsp;<i>&lt;fsck tools&gt;</i>&nbsp;&quot;</p>
 <dl>
 <dd>Add a space-separated list of fsck tools. If nothing is specified, the default is: &quot;umount mount /sbin/fsck* xfs_db xfs_check xfs_repair e2fsck jfs_fsck reiserfsck btrfsck&quot;. The installation is opportunistic (non-existing tools are ignored).</dd></dl>
 <p> <code>nofscks=</code>&quot;<i>{yes|no}</i>&quot;</p>

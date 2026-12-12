@@ -132,15 +132,11 @@ foreach
 <p> Also, support for the following methods has been added:</p>
 <dl>
 <dt><i>bpi()</i>, <i>bcos()</i>, <i>bsin()</i>, <i>batan()</i>, <i>batan2()</i></dt>
-<dd>
-</dd><dt><i>bmuladd()</i></dt>
-<dd>
-</dd><dt><i>bexp()</i>, <i>bnok()</i></dt>
-<dd>
-</dd><dt><i>from_hex()</i>, <i>from_oct()</i>, and <i>from_bin()</i></dt>
-<dd>
-</dd><dt><i>as_oct()</i></dt>
-<dd></dd></dl>
+<dt><i>bmuladd()</i></dt>
+<dt><i>bexp()</i>, <i>bnok()</i></dt>
+<dt><i>from_hex()</i>, <i>from_oct()</i>, and <i>from_bin()</i></dt>
+<dt><i>as_oct()</i></dt>
+</dl>
 <p> In addition, the default math-backend (Calc (Perl) and FastCalc (XS)) now support storing numbers in parts with 9 digits instead of 7 on Perls with either 64bit integer or long double support. This means math operations scale better and are thus faster for really big numbers.</p>
 <h3>New Core Modules</h3>
 <dl>

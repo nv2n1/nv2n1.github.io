@@ -13,8 +13,7 @@ description: "ata_do_set_mode – Program timings and issue SET FEATURES – XFE
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>link on which timings will be programmed</dd></dl>
+<dd>link on which timings will be programmed</dd></dl>
 <p> <i>r_failed_dev</i></p>
 <dl>
 <dd>out parameter for failed device</dd></dl>

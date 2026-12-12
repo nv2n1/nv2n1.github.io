@@ -17,19 +17,17 @@ description: "chpr.f –"
 <h3>subroutine chpr (characterUPLO, integerN, realALPHA, complex, dimension(*)X, integerINCX, complex, dimension(*)AP)</h3>
 <p> <code>CHPR</code> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CHPR    performs the hermitian rank 1 operation
     A := alpha*x*x**H + A,
  where alpha is a real scalar, x is an n element vector and A is an
  n by n hermitian matrix, supplied in packed form.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>UPLO</i> </dd>
+<dd> <i>UPLO</i> </dd>
 <pre>
           UPLO is CHARACTER*1
            On entry, UPLO specifies whether the upper or lower
@@ -86,22 +84,19 @@ description: "chpr.f –"
            not be set, they are assumed to be zero, and on exit they
            are set to zero.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   Level 2 Blas routine.
   -- Written on 22-October-1986.
@@ -110,7 +105,7 @@ description: "chpr.f –"
      Sven Hammarling, Nag Central Office.
      Richard Hanson, Sandia National Labs.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 131 of file chpr.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

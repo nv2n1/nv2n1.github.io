@@ -13,8 +13,7 @@ description: "sas_disable_tlr – setting TLR flags"
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>scsi device struct</dd></dl>
+<dd>scsi device struct</dd></dl>
 <h2>Description</h2>
 <p>Seting tlr_enabled flag to 0.</p>
 <h2>Authors</h2>

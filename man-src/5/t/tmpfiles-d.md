@@ -82,10 +82,10 @@ L /tmp/foobar - - - - /dev/null</pre>
 <dd>Create a directory. The mode and ownership will be adjusted if specified. Contents of this directory are subject to time based cleanup if the age argument is specified.</dd></dl>
 <p> <i>D</i></p>
 <dl>
-<dd>Similar to <i>d</i>, but in addition the contents of the directory will be removed when <code>&#8211;remove</code> is used.</dd></dl>
+<dd>Similar to <i>d</i>, but in addition the contents of the directory will be removed when <code>--remove</code> is used.</dd></dl>
 <p> <i>e</i></p>
 <dl>
-<dd>Adjust the mode and ownership of existing directories and remove their contents based on age. Lines of this type accept shell-style globs in place of normal path names. Contents of the directories are subject to time based cleanup if the age argument is specified. If the age argument is &quot;0&quot;, contents will be unconditionally deleted every time <code>systemd-tmpfiles &#8211;clean</code> is run. </dd>
+<dd>Adjust the mode and ownership of existing directories and remove their contents based on age. Lines of this type accept shell-style globs in place of normal path names. Contents of the directories are subject to time based cleanup if the age argument is specified. If the age argument is &quot;0&quot;, contents will be unconditionally deleted every time <code>systemd-tmpfiles --clean</code> is run. </dd>
 <p> For this entry to be useful, at least one of the mode, user, group, or age arguments must be specified, since otherwise this entry has no effect. As an exception, an entry with no effect may be useful when combined with <i>!</i>, see the examples.</dl>
 <p> <i>v</i></p>
 <dl>
@@ -156,7 +156,7 @@ L /tmp/foobar - - - - /dev/null</pre>
 <p> <i>A</i>, <i>A+</i></p>
 <dl>
 <dd>Same as <i>a</i> and <i>a+</i>, but recursive. Does not follow symlinks.</dd></dl>
-<p> If the exclamation mark (&quot;!&quot;) is used, this line is only safe to execute during boot, and can break a running system. Lines without the exclamation mark are presumed to be safe to execute at any time, e.g. on package upgrades. <code>systemd-tmpfiles</code> will take lines with an exclamation mark only into consideration, if the <code>&#8211;boot</code> option is given. </p>
+<p> If the exclamation mark (&quot;!&quot;) is used, this line is only safe to execute during boot, and can break a running system. Lines without the exclamation mark are presumed to be safe to execute at any time, e.g. on package upgrades. <code>systemd-tmpfiles</code> will take lines with an exclamation mark only into consideration, if the <code>--boot</code> option is given. </p>
 <p> For example: </p>
 <dl>
 <dd>
@@ -165,7 +165,7 @@ d /tmp/.X11-unix 1777 root root 10d
 # Unlink the X11 lock files
 r! /tmp/.X[0-9]*-lock</pre>
 </dd></dl>
-<p> The second line in contrast to the first one would break a running system, and will only be executed with <code>&#8211;boot</code>. </p>
+<p> The second line in contrast to the first one would break a running system, and will only be executed with <code>--boot</code>. </p>
 <p> If the minus sign (&quot;-&quot;) is used, this line failing to run successfully during create (and only create) will not cause the execution of <code>systemd-tmpfiles</code> to return an error. </p>
 <p> For example: </p>
 <dl>
@@ -240,7 +240,7 @@ d /tmp/foo/bar - - - - bmA:1h -</pre>
 <tr VALIGN=top>
 <td> &quot;%C&quot; </td>
 <td> System or user cache directory </td>
-<td> In <code>&#8211;user</code> mode, this is the same as <i>$XDG_CACHE_HOME</i>, and /var/cache otherwise.
+<td> In <code>--user</code> mode, this is the same as <i>$XDG_CACHE_HOME</i>, and /var/cache otherwise.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -276,7 +276,7 @@ d /tmp/foo/bar - - - - bmA:1h -</pre>
 <tr VALIGN=top>
 <td> &quot;%L&quot; </td>
 <td> System or user log directory </td>
-<td> In <code>&#8211;user</code> mode, this is the same as <i>$XDG_CONFIG_HOME</i> with /log appended, and /var/log otherwise.
+<td> In <code>--user</code> mode, this is the same as <i>$XDG_CONFIG_HOME</i> with /log appended, and /var/log otherwise.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -300,13 +300,13 @@ d /tmp/foo/bar - - - - bmA:1h -</pre>
 <tr VALIGN=top>
 <td> &quot;%S&quot; </td>
 <td> System or user state directory </td>
-<td> In <code>&#8211;user</code> mode, this is the same as <i>$XDG_CONFIG_HOME</i>, and /var/lib otherwise.
+<td> In <code>--user</code> mode, this is the same as <i>$XDG_CONFIG_HOME</i>, and /var/lib otherwise.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> &quot;%t&quot; </td>
 <td> System or user runtime directory </td>
-<td> In <code>&#8211;user</code> mode, this is the same <i>$XDG_RUNTIME_DIR</i>, and /run/ otherwise.
+<td> In <code>--user</code> mode, this is the same <i>$XDG_RUNTIME_DIR</i>, and /run/ otherwise.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -369,7 +369,7 @@ d /run/uscreens 0755 root screen 10d12h</pre>
 <p> Contents of /run/screens and /run/uscreens will be cleaned up after 10 and 10&#189; days, respectively. <code>Example 2. Create a directory with a SMACK attribute</code> </p>
 <pre><code>D /run/cups - - - -
 t /run/cups - - - - security.SMACK64=printing user.attr-with-spaces=&quot;foo bar&quot;</code></pre>
-<p> The directory will be owned by root and have default mode. Its contents are not subject to time based cleanup, but will be obliterated when <code>systemd-tmpfiles &#8211;remove</code> runs. <code>Example 3. Create a directory and prevent its contents from cleanup</code> <code>abrt</code>(1), needs a directory created at boot with specific mode and ownership and its content should be preserved from the automatic cleanup applied to the contents of /var/tmp:</p>
+<p> The directory will be owned by root and have default mode. Its contents are not subject to time based cleanup, but will be obliterated when <code>systemd-tmpfiles --remove</code> runs. <code>Example 3. Create a directory and prevent its contents from cleanup</code> <code>abrt</code>(1), needs a directory created at boot with specific mode and ownership and its content should be preserved from the automatic cleanup applied to the contents of /var/tmp:</p>
 <dl>
 <dd>
 <pre># /usr/lib/tmpfiles.d/tmp.conf

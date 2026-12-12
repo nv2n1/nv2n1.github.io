@@ -18,8 +18,7 @@ description: "XmStringDirectionCreate — A compound string function that create
 <dt><i>direction</i></dt>
 <dd>Specifies the value of the direction component. The possible values are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmSTRING_DIRECTION_L_TO_R</code></dt>
 <dd>Specifies left to right display.</dd>
 <dt><code>XmSTRING_DIRECTION_R_TO_L</code></dt>

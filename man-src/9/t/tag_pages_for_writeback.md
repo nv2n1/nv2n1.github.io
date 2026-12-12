@@ -4,6 +4,7 @@ name: "tag_pages_for_writeback"
 section: "9"
 letter: "t"
 url: "/docs/linux/man/9-tag_pages_for_writeback/"
+description: "tag_pages_for_writeback - tag pages to be written by write_cache_pages"
 ---
 
 tag_pages_for_writeback - tag pages to be written by write_cache_pages
@@ -15,7 +16,7 @@ tag_pages_for_writeback - tag pages to be written by write_cache_pages
 <h2>Arguments</h2>
 
 <i>mapping</i>
-<dl><dd></dd><dd>address space structure to write</dd></dl>
+<dl><dd>address space structure to write</dd></dl>
  
 
  <i>start</i>

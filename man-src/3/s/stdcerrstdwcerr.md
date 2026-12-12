@@ -43,15 +43,15 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;This output from main is not tie()&#8217;d to cout<br/>
-&nbsp;<wbr>&nbsp;Output from thread&#8230;This output is tie()&#8217;d to cout<br/>
-&nbsp;<wbr>&nbsp;&#8230;thread calls flush()</p>
+<p>&nbsp;&nbsp;This output from main is not tie()&#8217;d to cout<br/>
+&nbsp;&nbsp;Output from thread&#8230;This output is tie()&#8217;d to cout<br/>
+&nbsp;&nbsp;&#8230;thread calls flush()</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;initializes standard stream objects<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initializes standard stream objects<br/>
 Init <i>(public member class of std::ios_base)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes to the standard C error stream stderr<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes to the standard C error stream stderr<br/>
 clog (global object)<br/>
 wclog<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes to the standard C output stream stdout<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes to the standard C output stream stdout<br/>
 cout (global object)<br/>
 wcout </p>

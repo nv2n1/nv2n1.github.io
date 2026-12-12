@@ -4,6 +4,7 @@ name: "snd_soc_dapm_get_pin_switch"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_dapm_get_pin_switch/"
+description: "snd_soc_dapm_get_pin_switch - Get information for a pin switch"
 ---
 
 snd_soc_dapm_get_pin_switch - Get information for a pin switch
@@ -15,7 +16,7 @@ snd_soc_dapm_get_pin_switch - Get information for a pin switch
 <h2>Arguments</h2>
 
 <i>kcontrol</i>
-<dl><dd></dd><dd>mixer control</dd></dl>
+<dl><dd>mixer control</dd></dl>
  
 
  <i>ucontrol</i>

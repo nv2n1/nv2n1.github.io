@@ -28,8 +28,7 @@ description: "jfs_tune – adjust tunable file system parameters on JFS"
 <dt><code>-U</code><i> UUID</i></dt>
 <dd>Set the universally unique identifier (UUID) of the file system or external journal device to <i>UUID</i>. The format of the UUID is a series of hex digits separated by hyphens, like this: &quot;c1b9d5a2-f162-11cf-9ece-0020afc76f16&quot;. The <i>UUID</i> parameter may also be one of the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>clear</i></dt>
 <dd>clear the file system UUID</dd>
 <dt><i>random</i></dt>

@@ -15,25 +15,25 @@ description: "sylpheed – a GTK+ based, lightweight, and fast email client"
 <p> <i>sylpheed</i> is an X based fast email client. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;compose [ADDRESS]</code></dt>
+<dt><code>--compose [ADDRESS]</code></dt>
 <dd> Open the composition window.</dd>
-<dt><code>&#8211;attach [FILE [FILE]&#8230;]</code></dt>
+<dt><code>--attach [FILE [FILE]&#8230;]</code></dt>
 <dd> Open the composition window with FILE attached.</dd>
-<dt><code>&#8211;receive</code></dt>
+<dt><code>--receive</code></dt>
 <dd> Receive the new messages from the server.</dd>
-<dt><code>&#8211;receive-all</code></dt>
+<dt><code>--receive-all</code></dt>
 <dd> Receive the new messages of all accounts from the servers.</dd>
-<dt><code>&#8211;send</code></dt>
+<dt><code>--send</code></dt>
 <dd> Send all queued messages.</dd>
-<dt><code>&#8211;status [FOLDER]</code></dt>
+<dt><code>--status [FOLDER]</code></dt>
 <dd> Show the total number of the message.</dd>
-<dt><code>&#8211;status-full [FOLDER]</code></dt>
+<dt><code>--status-full [FOLDER]</code></dt>
 <dd> Show the status of each folder</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Enter the debug mode.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show this message.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version. </dd>
 </dl>
 <h2>SEE ALSO</h2>

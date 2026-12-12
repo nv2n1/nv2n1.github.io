@@ -4,6 +4,7 @@ name: "popcon-largest-unused"
 section: "8"
 letter: "p"
 url: "/docs/linux/man/8-popcon-largest-unused/"
+description: "popcon-largest-unused - List size of unused packages"
 ---
 
 popcon-largest-unused - List size of unused packages

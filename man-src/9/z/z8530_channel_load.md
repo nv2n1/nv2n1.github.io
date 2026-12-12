@@ -13,8 +13,7 @@ description: "z8530_channel_load – Load channel data"
 <h2>Arguments</h2>
 <p><i>c</i></p>
 <dl>
-<dd>
-</dd><dd>Z8530 channel to configure</dd></dl>
+<dd>Z8530 channel to configure</dd></dl>
 <p> <i>rtable</i></p>
 <dl>
 <dd>table of register, value pairs FIXME: ioctl to allow user uploaded tables</dd></dl>

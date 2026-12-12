@@ -23,7 +23,7 @@ xcb_glx_make_current_cookie_t xcb_glx_make_current(xcb_connection_t *conn, xcb_g
 } <code>xcb_glx_make_current_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_glx_make_current_reply_t *<code>xcb_glx_make_current_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_glx_make_current_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);
+<dd>xcb_glx_make_current_reply_t *<code>xcb_glx_make_current_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_glx_make_current_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);
 </dd></dl>
 <h2>Request Arguments</h2>
 <dl>

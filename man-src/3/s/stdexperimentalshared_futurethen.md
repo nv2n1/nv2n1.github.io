@@ -4,6 +4,7 @@ name: "stdexperimentalshared_futurethen"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalshared_futurethen/"
+description: "std::experimental::shared_future<T>::then - std::experimental::shared_future<T>::then"
 ---
 
 std::experimental::shared_future&lt;T&gt;::then - std::experimental::shared_future&lt;T&gt;::then

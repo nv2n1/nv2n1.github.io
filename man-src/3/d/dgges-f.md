@@ -17,8 +17,7 @@ description: "dgges.f –"
 <p> <code> DGGES computes the eigenvalues, the Schur form, and, optionally, the matrix of Schur vectors for GE matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl COMPACT>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DGGES computes for a pair of N-by-N real nonsymmetric matrices (A,B),
  the generalized eigenvalues, the generalized real Schur form (S,T),
@@ -47,11 +46,10 @@ description: "dgges.f –"
  and the pair of corresponding 2-by-2 blocks in S and T will have a
  complex conjugate pair of generalized eigenvalues.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> <i>JOBVSL</i> </dd>
+<dd> <i>JOBVSL</i> </dd>
 <pre>
           JOBVSL is CHARACTER*1
           = 'N':  do not compute the left Schur vectors;
@@ -213,18 +211,16 @@ description: "dgges.f –"
                       be caused due to scaling.
                 =N+3: reordering failed in DTGSEN.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 283 of file dgges.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code.</p>

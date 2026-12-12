@@ -21,38 +21,36 @@ description: "include_server.py – conservative approximation of include depend
 <h2>OPTION SUMMARY</h2>
 <p> The following options are understood by include_server.py.</p>
 <dl>
-<dt><code>-dPAT, &#8211;debug_pattern=PAT </code></dt>
+<dt><code>-dPAT, --debug_pattern=PAT </code></dt>
 <dd> Bit vector for turning on warnings and debugging<br/>
-&nbsp;<wbr>1&nbsp;<wbr>=&nbsp;<wbr>warnings<br/>
-&nbsp;<wbr>2&nbsp;<wbr>=&nbsp;<wbr>trace some functions<br/>
-&nbsp;<wbr>other powers of two: see include_server/basics.py.</dd>
-<dt><code>-e, &#8211;email</code></dt>
+&nbsp;1&nbsp;=&nbsp;warnings<br/>
+&nbsp;2&nbsp;=&nbsp;trace some functions<br/>
+&nbsp;other powers of two: see include_server/basics.py.</dd>
+<dt><code>-e, --email</code></dt>
 <dd> Send email to &#8216;distcc-pump-errors&#8217; or if defined, the value of enviroment variable DISTCC_EMAILLOG_WHOM_TO_BLAME, when include server gets in trouble. The default is to not send email.</dd>
-<dt><code>&#8211;email_bound NUMBER</code></dt>
+<dt><code>--email_bound NUMBER</code></dt>
 <dd> Maximal number of emails to send (in addition to a final email). Default: 3.</dd>
-<dt><code>&#8211;no-email</code></dt>
+<dt><code>--no-email</code></dt>
 <dd> Do not send email. This is the default.</dd>
-<dt><code>&#8211;path_observation_re=RE </code></dt>
+<dt><code>--path_observation_re=RE </code></dt>
 <dd> Issue warning message whenever a filename is resolved to a realpath that is matched by RE, which is a regular expression in Python syntax. This is useful for finding out where files included actually come from. Use RE=&quot;&quot; to find them all. Note: warnings must be enabled with at least -d1.</dd>
-<dt><code>&#8211;pid_file FILEPATH</code></dt>
+<dt><code>--pid_file FILEPATH</code></dt>
 <dd> The pid of the include server is written to file FILEPATH. This allows a script such a <code>pump</code> to tear down the include server.</dd>
-<dt><code>-s, &#8211;statistics</code></dt>
+<dt><code>-s, --statistics</code></dt>
 <dd> Print information to stdout about include analysis.</dd>
-<dt><code>&#8211;stat_reset_triggers=LIST </code></dt>
+<dt><code>--stat_reset_triggers=LIST </code></dt>
 <dd> Flush stat caches when the timestamp of any filepath in LIST changes or the filepath comes in or out of existence. LIST is a colon separated string of filepaths, possibly containing simple globs (as allowed by Python&#8217;s glob module). Print a warning whenever such a change happens (if warnings are enabled). This option allows limited exceptions to distcc_pump&#8217;s normal assumption that source files are not modified during the build.</dd>
-<dt><code>-t, &#8211;time </code></dt>
+<dt><code>-t, --time </code></dt>
 <dd> Print elapsed, user, and system time to stderr.</dd>
-<dt><code>&#8211;unsafe_absolute_includes </code></dt>
+<dt><code>--unsafe_absolute_includes </code></dt>
 <dd> Do preprocessing on the compilation server even if includes of absolute filepaths are encountered. Normally the include-server will fall back on local preprocessing if it detects any absolute includes. Thus, this flag is useful for preventing such fallbacks when the absolute includes are a false alarm, either because the absolute include is discarded during preprocessing or because the absolutely included file exists on the compilation servers.</dd>
-<dt>
-</dt><dd> More precisely, with &#8211;unsafe_absolute_includes absolute includes are ignored for the purposes of gathering the include closure. Using this option may lead to incorrect results because (1) the header may actually be included on the compilation server and it may not be the same as on the client, (2) the include directives of the header are not further analyzed.</dd>
-<dt>
-</dt><dd> The option is useful for compiling code that has such hardcoded absolute locations of header files inside conditional directives (e.g. &quot;#ifdef&quot;) that render the includes irrelevant. More precisely, these includes must be eliminated during preprocessing for the actual configuration. Then the question of existence of the header file is moot and the remote compilation is sound. This is often the case if such includes are meant for unusual configurations different from the actual configuration.</dd>
-<dt><code>-v, &#8211;verify</code></dt>
+<dd> More precisely, with &#8211;unsafe_absolute_includes absolute includes are ignored for the purposes of gathering the include closure. Using this option may lead to incorrect results because (1) the header may actually be included on the compilation server and it may not be the same as on the client, (2) the include directives of the header are not further analyzed.</dd>
+<dd> The option is useful for compiling code that has such hardcoded absolute locations of header files inside conditional directives (e.g. &quot;#ifdef&quot;) that render the includes irrelevant. More precisely, these includes must be eliminated during preprocessing for the actual configuration. Then the question of existence of the header file is moot and the remote compilation is sound. This is often the case if such includes are meant for unusual configurations different from the actual configuration.</dd>
+<dt><code>-v, --verify</code></dt>
 <dd> Verify that files in CPP closure are contained in closure calculated by include processor.</dd>
-<dt><code>-w, &#8211;write_include_closure </code></dt>
+<dt><code>-w, --write_include_closure </code></dt>
 <dd> Write a .d_approx file which lists all the included files calculated by the include server; with -x, additionally write the included files as calculated by CPP to a .d_exact file.</dd>
-<dt><code>-x, &#8211;exact_analysis</code></dt>
+<dt><code>-x, --exact_analysis</code></dt>
 <dd> Use CPP instead, do not omit system headers files. </dd>
 </dl>
 <h2>INCLUDE SERVER SYMPTOMS AND ISSUES</h2>
@@ -66,8 +64,7 @@ description: "include_server.py – conservative approximation of include depend
 <dl>
 <dt><code>Warning: Filepath must be relative but isn&#8217;t</code></dt>
 <dd> The include server does not accept absolute filepaths, such as /usr/include/stdio.h, in include directives, because there is no guarantee that this header on the compilation server machine will be the same as that on the client. The include server gives up analyzing the include closure. The distcc client cannot use pump-mode.</dd>
-<dt>
-</dt><dd> To overcome this problem in a not always reliable way, set the environment variable INCLUDE_SERVER_ARGS=&#8217;&#8211;unsafe_absolute_includes&#8217; when invoking the pump script to pass the &#8211;unsafe_absolute_includes option to the include server.</dd></dl>
+<dd> To overcome this problem in a not always reliable way, set the environment variable INCLUDE_SERVER_ARGS=&#8217;&#8211;unsafe_absolute_includes&#8217; when invoking the pump script to pass the &#8211;unsafe_absolute_includes option to the include server.</dd></dl>
 <dl>
 <dt><code>Warning: Absolute filepath &#8230; was IGNORED</code></dt>
 <dd> The &#8211;unsafe_absolute_includes is in use. This situation happens under the same circumstances as when &quot;Filepath must be relative but isn&#8217;t&quot; is issued, but in this case the include will provide an answer to the distcc client.</dd></dl>
@@ -93,14 +90,14 @@ description: "include_server.py – conservative approximation of include depend
 <dd> This yields inconsistent results of course.</dd></dl>
 <dl>
 <dt><code>A source or header file changed during the build.</code></dt>
-<dd> The build system rewrites a file. For Linux kernel 2.6, this happens for &#8216;include/linux/compile.h&#8217; and &#8216;include/asm/asm-offsets.h&#8217;. This condition is fixed by letting the include server know that it must reset its caches when a stat of any of the files changes. Practically, this is done by gathering the files in a colon-separated list and then setting the INCLUDE_SERVER_ARGS environment variable when invoking the pump script, so that it passes the <code>&#8211;stat_reset_triggers</code> option; for example, </dd>
+<dd> The build system rewrites a file. For Linux kernel 2.6, this happens for &#8216;include/linux/compile.h&#8217; and &#8216;include/asm/asm-offsets.h&#8217;. This condition is fixed by letting the include server know that it must reset its caches when a stat of any of the files changes. Practically, this is done by gathering the files in a colon-separated list and then setting the INCLUDE_SERVER_ARGS environment variable when invoking the pump script, so that it passes the <code>--stat_reset_triggers</code> option; for example, </dd>
 <p>INCLUDE_SERVER_ARGS=&quot;&#8211;stat_reset_triggers=include/linux/compile.h:include/asm/asm-offsets.h&quot;</dl>
 <dl>
 <dt><code>A header file is potentially included, but does not exist, and is then later included.</code></dt>
 <dd> This occurs when some header foo.h includes another header file trick.h, but the trick.h file has not yet been generated and the inclusion is actually ignored because of preprocessing directives. The include server will probe for the existence of trick.h, because it overapproximates all possible ways directives actually evaluate. The file trick.h is determined not to exist. If it is later generated, and then really included, then the include server will falsely believe that the file still does not exist. The solution to this problem is to make the build system generate trick.h before the first time any header file is included that makes a syntactic reference to trick.h</dd></dl>
 <dl>
-<dt><code>The include server was started with &#8211;unsafe_absolute_includes</code>.</dt>
-<dd> This is a problem if there are header files locally that do not exist remotely and that are actually used. Such includes are often protected by conditional directives that evaluate so that are actually used on only specific and often uncommon platforms. If you are not compiling for such a platform, then it may be correct to use <code>&#8211;unsafe_absolute_include</code>.</dd></dl>
+<dt><code>The include server was started with --unsafe_absolute_includes</code>.</dt>
+<dd> This is a problem if there are header files locally that do not exist remotely and that are actually used. Such includes are often protected by conditional directives that evaluate so that are actually used on only specific and often uncommon platforms. If you are not compiling for such a platform, then it may be correct to use <code>--unsafe_absolute_include</code>.</dd></dl>
 <dl>
 <dt><code>The include server has calculated the wrong includes.</code></dt>
 <dd> We do not know of such a situation. </dd>

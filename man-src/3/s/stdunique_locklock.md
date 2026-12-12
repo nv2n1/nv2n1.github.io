@@ -4,6 +4,7 @@ name: "stdunique_locklock"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdunique_locklock/"
+description: "std::unique_lock<Mutex>::lock - std::unique_lock<Mutex>::lock"
 ---
 
 std::unique_lock&lt;Mutex&gt;::lock - std::unique_lock&lt;Mutex&gt;::lock
@@ -69,30 +70,30 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;0, initial counter: 1 
-&nbsp;<wbr>&nbsp;1, initial counter: 2 
-&nbsp;<wbr>&nbsp;2, initial counter: 3 
-&nbsp;<wbr>&nbsp;3, initial counter: 4 
-&nbsp;<wbr>&nbsp;4, initial counter: 5 
-&nbsp;<wbr>&nbsp;5, initial counter: 6 
-&nbsp;<wbr>&nbsp;6, initial counter: 7 
-&nbsp;<wbr>&nbsp;7, initial counter: 8 
-&nbsp;<wbr>&nbsp;8, initial counter: 9 
-&nbsp;<wbr>&nbsp;9, initial counter: 10 
-&nbsp;<wbr>&nbsp;6, final counter: 11 
-&nbsp;<wbr>&nbsp;3, final counter: 12 
-&nbsp;<wbr>&nbsp;4, final counter: 13 
-&nbsp;<wbr>&nbsp;2, final counter: 14 
-&nbsp;<wbr>&nbsp;5, final counter: 15 
-&nbsp;<wbr>&nbsp;0, final counter: 16 
-&nbsp;<wbr>&nbsp;1, final counter: 17 
-&nbsp;<wbr>&nbsp;7, final counter: 18 
-&nbsp;<wbr>&nbsp;9, final counter: 19 
-&nbsp;<wbr>&nbsp;8, final counter: 20
+&nbsp;&nbsp;0, initial counter: 1 
+&nbsp;&nbsp;1, initial counter: 2 
+&nbsp;&nbsp;2, initial counter: 3 
+&nbsp;&nbsp;3, initial counter: 4 
+&nbsp;&nbsp;4, initial counter: 5 
+&nbsp;&nbsp;5, initial counter: 6 
+&nbsp;&nbsp;6, initial counter: 7 
+&nbsp;&nbsp;7, initial counter: 8 
+&nbsp;&nbsp;8, initial counter: 9 
+&nbsp;&nbsp;9, initial counter: 10 
+&nbsp;&nbsp;6, final counter: 11 
+&nbsp;&nbsp;3, final counter: 12 
+&nbsp;&nbsp;4, final counter: 13 
+&nbsp;&nbsp;2, final counter: 14 
+&nbsp;&nbsp;5, final counter: 15 
+&nbsp;&nbsp;0, final counter: 16 
+&nbsp;&nbsp;1, final counter: 17 
+&nbsp;&nbsp;7, final counter: 18 
+&nbsp;&nbsp;9, final counter: 19 
+&nbsp;&nbsp;8, final counter: 20
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tries to lock the associated mutex, returns if the mutex is not available 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tries to lock the associated mutex, returns if the mutex is not available 
 try_lock <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unlocks the associated mutex 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unlocks the associated mutex 
 unlock <i>(public member function)</i> 

@@ -17,7 +17,7 @@ description: "pam_ecryptfs – PAM module for eCryptfs"
 <dl>
 <dt><code>unwrap</code></dt>
 <dd>Use the login passphrase to unwrap an eCryptfs mount passphrase.</dd>
-<dt></dt></dl>
+</dl>
 <h2>Module Services Provided</h2>
 <dd>The services <code>auth</code>, and <code>session</code> are supported.</dd>
 <h2>Examples</h2>
@@ -35,8 +35,7 @@ description: "pam_ecryptfs – PAM module for eCryptfs"
 <p><code><a href="/docs/linux/man/7-ecryptfs/">ecryptfs</a></code>(7), <code><a href="/docs/linux/man/5-pam-conf/">pam.conf</a></code>(5), <code>pam.d</code>(8), <code><a href="/docs/linux/man/8-pam/">pam</a></code>(8)</p>
 <dl>
 <dt><i>/usr/share/doc/ecryptfs-utils/ecryptfs-faq.html</i></dt>
-<dd>
-</dd><dt><i><a rel="nofollow" href="http://ecryptfs.org/">http://ecryptfs.org/</a></i></dt>
+<dt><i><a rel="nofollow" href="http://ecryptfs.org/">http://ecryptfs.org/</a></i></dt>
 <dd>
 <h2>Author</h2>
 <p>This manpage was written by Dustin Kirkland &lt;kirkland [at] ubuntu.com&gt; for Ubuntu systems (but may be used by others). Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 2 or any later version published by the Free Software Foundation. </p>

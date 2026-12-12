@@ -10,7 +10,7 @@ description: "rrddump – dump the contents of an RRD to XML format"
 
 <p> rrddump &#8211; dump the contents of an RRD to XML format </p>
 <h2>SYNOPSIS</h2>
-<p> <code>rrdtool</code> <code>dump</code> <i>filename.rrd</i> [<i>filename.xml</i>] [<code>&#8211;header</code>|<code>-h</code>&nbsp;<wbr>{none,xsd,dtd}] [<code>&#8211;no-header</code>] [<code>&#8211;daemon</code>&nbsp;<wbr><i>address</i>] &gt;&nbsp;<wbr><i>filename.xml</i></p>
+<p> <code>rrdtool</code> <code>dump</code> <i>filename.rrd</i> [<i>filename.xml</i>] [<code>--header</code>|<code>-h</code>&nbsp;{none,xsd,dtd}] [<code>--no-header</code>] [<code>--daemon</code>&nbsp;<i>address</i>] &gt;&nbsp;<i>filename.xml</i></p>
 <h2>DESCRIPTION</h2>
 <p> The <code>dump</code> function writes the contents of an <code>RRD</code> in human readable (?) XML format to a file or to stdout. This format can be read by rrdrestore. Together they allow you to transfer your files from one computer architecture to another as well to manipulate the contents of an <code>RRD</code> file in a somewhat more convenient manner.</p>
 <dl>
@@ -18,12 +18,12 @@ description: "rrddump – dump the contents of an RRD to XML format"
 <dd> The name of the <code>RRD</code> you want to dump.</dd>
 <dt><i>filename.xml</i></dt>
 <dd> The (optional) filename that you want to write the XML output to. If not specified, the XML will be printed to stdout.</dd>
-<dt><code>&#8211;header</code>|<code>-h</code> {none,xsd,dtd}</dt>
+<dt><code>--header</code>|<code>-h</code> {none,xsd,dtd}</dt>
 <dd> By default RRDtool will add a dtd header to the xml file. Here you can customize this to and xsd header or no header at all.</dd>
-<dt><code>&#8211;no-header</code></dt>
+<dt><code>--no-header</code></dt>
 <dd> A shortcut for &#8211;header=none. </dd>
 <p> If you want to restore the dump with RRDtool 1.2 you should use the &#8211;no-header option since 1.2 can not deal with xml headers.</p>
-<dt><code>&#8211;daemon</code> <i>address</i></dt>
+<dt><code>--daemon</code> <i>address</i></dt>
 <dd> Address of the rrdcached daemon. If specified, a <tt>&quot;flush&quot;</tt> command is sent to the server before reading the RRD files. This allows <code>rrdtool</code> to return fresh data even if the daemon is configured to cache values for a long time. For a list of accepted formats, see the <code>-l</code> option in the rrdcached manual. </dd>
 <pre>
  rrdtool dump --daemon unix:/var/run/rrdcached.sock /var/lib/rrd/foo.rrd

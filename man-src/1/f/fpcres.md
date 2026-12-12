@@ -20,6 +20,5 @@ description: "fpcres – The Free Pascal resource compiler program."
 <p> fpcres has a small number of options to control it&#8217;s behaviour: </p>
 <h2>SEE ALSO</h2>
 <dl>
-<dt>
-</dt><dd> <code><a href="/docs/linux/man/1-fpcmake/">fpcmake</a></code>(1) <code><a href="/docs/linux/man/1-ppc386/">ppc386</a></code>(1) <code><a href="/docs/linux/man/1-make/">make</a></code>(1) </dd>
+<dd> <code><a href="/docs/linux/man/1-fpcmake/">fpcmake</a></code>(1) <code><a href="/docs/linux/man/1-ppc386/">ppc386</a></code>(1) <code><a href="/docs/linux/man/1-make/">make</a></code>(1) </dd>
 </dl>

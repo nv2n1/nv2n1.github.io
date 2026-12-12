@@ -89,10 +89,10 @@ description: "fsck – check and repair a Linux filesystem"
 <p> <code>-V</code></p>
 <dl>
 <dd>Produce verbose output, including all filesystem-specific commands that are executed.</dd></dl>
-<p> <code>-?</code>, <code>&#8211;help</code></p>
+<p> <code>-?</code>, <code>--help</code></p>
 <dl>
 <dd>Display help text and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Display version information and exit.</dd></dl>
 <h2>Filesystem Specific Options</h2>

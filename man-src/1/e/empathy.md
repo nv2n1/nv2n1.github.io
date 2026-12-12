@@ -16,11 +16,11 @@ description: "empathy – GNOME multi-protocol chat and call client"
 <p> The main user interface consists of a contact list window and an icon in the notification area.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-n</code>,&nbsp;<wbr><code>&#8211;no-connect</code></dt>
+<dt><code>-n</code>,&nbsp;<code>--no-connect</code></dt>
 <dd> Don&#8217;t connect on startup</dd>
-<dt><code>-h</code>,&nbsp;<wbr><code>&#8211;start-hidden</code></dt>
+<dt><code>-h</code>,&nbsp;<code>--start-hidden</code></dt>
 <dd> Don&#8217;t display the contact list or any other dialogs on startup</dd>
-<dt><code>-v</code>,&nbsp;<wbr><code>&#8211;version</code></dt>
+<dt><code>-v</code>,&nbsp;<code>--version</code></dt>
 <dd> Show version</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>

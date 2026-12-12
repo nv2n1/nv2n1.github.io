@@ -4,6 +4,7 @@ name: "phy_ethtool_set_eee"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_ethtool_set_eee/"
+description: "phy_ethtool_set_eee - set EEE supported and status"
 ---
 
 phy_ethtool_set_eee - set EEE supported and status
@@ -15,7 +16,7 @@ phy_ethtool_set_eee - set EEE supported and status
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>target phy_device struct</dd></dl>
+<dl><dd>target phy_device struct</dd></dl>
  
 
  <i>data</i>

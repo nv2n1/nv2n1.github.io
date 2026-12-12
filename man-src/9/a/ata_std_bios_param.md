@@ -13,8 +13,7 @@ description: "ata_std_bios_param – generic bios head/sector/cylinder calculato
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI device for which BIOS geometry is to be determined</dd></dl>
+<dd>SCSI device for which BIOS geometry is to be determined</dd></dl>
 <p> <i>bdev</i></p>
 <dl>
 <dd>block device associated with <i>sdev</i></dd></dl>

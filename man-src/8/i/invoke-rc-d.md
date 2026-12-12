@@ -42,8 +42,8 @@ description: "invoke-rc.d – executes System-V style init script actions"
 <p>Should an init script be executed, <code>invoke-rc.d</code> always returns the status code returned by the init script. Init scripts should not return status codes in the 100+ range (which is reserved in Debian and by the LSB). The status codes returned by invoke-rc.d proper are:</p>
 <dl>
 <dt><code>0</code></dt>
-<dd><i>Success</i>. Either the init script was run and returned exit status 0 (note that a fallback action may have been run instead of the one given in the command line), or it was not run because of runlevel/local policy constrains and <code>&#8211;disclose-deny</code> is not in effect.</dd>
-<dt><code>1 &#8211; 99</code></dt>
+<dd><i>Success</i>. Either the init script was run and returned exit status 0 (note that a fallback action may have been run instead of the one given in the command line), or it was not run because of runlevel/local policy constrains and <code>--disclose-deny</code> is not in effect.</dd>
+<dt><code>1 -- 99</code></dt>
 <dd>Reserved for init.d script, usually indicates a failure.</dd>
 <dt><code>100</code></dt>
 <dd><code>Init script ID (</code><i>name</i><code>) unknown.</code> This means the init script was not registered successfully through <code>update-rc.d</code> or that the init script does not exist.</dd>
@@ -54,9 +54,9 @@ description: "invoke-rc.d – executes System-V style init script actions"
 <dt><code>103</code></dt>
 <dd><i>Syntax error.</i></dd>
 <dt><code>104</code></dt>
-<dd><i>Action allowed</i>. Init script would be run, but <code>&#8211;query</code> is in effect.</dd>
+<dd><i>Action allowed</i>. Init script would be run, but <code>--query</code> is in effect.</dd>
 <dt><code>105</code></dt>
-<dd><i>Behavior uncertain</i>. It cannot be determined if action should be carried out or not, and <code>&#8211;query</code> is in effect.</dd>
+<dd><i>Behavior uncertain</i>. It cannot be determined if action should be carried out or not, and <code>--query</code> is in effect.</dd>
 <dt><code>106</code></dt>
 <dd><i>Fallback action requested</i>. The policy layer denied the requested action, and supplied an allowed fallback action to be used instead.</dd></dl>
 <h2>Init Script Policy</h2>

@@ -4,6 +4,7 @@ name: "ncl_rgbhsv"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_rgbhsv/"
+description: "RGBHSV - Converts a color specification given in the Red, Green, Blue (RGB) color space to color values in the Hue, Saturation, and Value (HSV) color space."
 ---
 
 RGBHSV - Converts a color specification given in the Red, Green, Blue (RGB) color space to color values in the Hue, Saturation, and Value (HSV) color space.

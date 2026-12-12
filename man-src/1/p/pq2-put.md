@@ -21,13 +21,13 @@ description: "pq2-put – Register one or more datasets in a dataset meta-reposi
 <dd> Path to the file with the list of files in the dataset or directory with the files containing the file lists of the datasets to be registered; in the first case wildcards &#8216;*&#8217; can be specified in the file name, i.e. &#8216;&lt;dir&gt;/fil*&#8217; is ok but &#8216;&lt;dir&gt;/*/file&#8217; is not. In all cases the name of the dataset is the name of the file finally used. The format of the file is described below.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display help information.</dd>
-<dt><code>-k</code>, <code>&#8211;keep</code></dt>
+<dt><code>-k</code>, <code>--keep</code></dt>
 <dd> Keep the temporary files created during the analysis under $TMPDIR</dd>
 <dt><code>-v</code></dt>
 <dd> Verbose mode</dd>
-<dt><code>-d</code> &lt;<i>datasetfile</i>&gt;, <code>&#8211;dataset</code> &lt;<i>datasetfile</i>&gt;</dt>
+<dt><code>-d</code> &lt;<i>datasetfile</i>&gt;, <code>--dataset</code> &lt;<i>datasetfile</i>&gt;</dt>
 <dd> Alternative way to define path to the file with the list of files.</dd>
 <dt><code>-o</code> &lt;<i>options</i>&gt;</dt>
 <dd> Options for registering datasets; a combination of: </dd>
@@ -37,19 +37,19 @@ description: "pq2-put – Register one or more datasets in a dataset meta-reposi
      T   Trust the information already present in the dataset
      V   verify (scan) information in the dataset (can be very slow)
 </pre>
-<dt><code>&#8211;overwrite</code></dt>
+<dt><code>--overwrite</code></dt>
 <dd> Alternative to &#8216;-o O&#8217;.</dd>
-<dt><code>&#8211;update</code></dt>
+<dt><code>--update</code></dt>
 <dd> Alternative to &#8216;-o U&#8217;.</dd>
-<dt><code>&#8211;trust</code></dt>
+<dt><code>--trust</code></dt>
 <dd> Alternative to &#8216;-o T&#8217;.</dd>
-<dt><code>&#8211;tree=</code>&lt;<i>default-tree-name</i>&gt;</dt>
+<dt><code>--tree=</code>&lt;<i>default-tree-name</i>&gt;</dt>
 <dd> Set the name of the default tree name to &#8216;default-tree-name&#8217; (option &#8216;T&#8217; or &#8211;trust only); this allows to skip the tree name specification during Process when more TTree (or derivative) objects are available in the files.</dd>
-<dt><code>&#8211;staged</code></dt>
+<dt><code>--staged</code></dt>
 <dd> Assume all files online or staged (option &#8216;T&#8217; or &#8211;trust only).</dd>
-<dt><code>-u</code> &lt;<i>serverurl</i>&gt;, <code>&#8211;url</code>=&lt;<i>serverurl</i>&gt;</dt>
+<dt><code>-u</code> &lt;<i>serverurl</i>&gt;, <code>--url</code>=&lt;<i>serverurl</i>&gt;</dt>
 <dd> URL of the PROOF master or data server providing the information; for data servers, it must include the directory. Can also be specified via the environment variables PQ2PROOFURL or PQ2DSSRVURL (see ENVIRONMENT VARIABLES).&quot;</dd>
-<dt><code>-t</code> &lt;<i>dir</i>&gt;, <code>&#8211;tmpdir</code>=&lt;<i>dir</i>&gt;</dt>
+<dt><code>-t</code> &lt;<i>dir</i>&gt;, <code>--tmpdir</code>=&lt;<i>dir</i>&gt;</dt>
 <dd> Directory for temporary files; defualt is /tmp/&lt;username&gt;.</dd></dl>
 <h2>FORMAT OF THE FILES</h2>
 <p> The name of the file defining the dataset is the name of the dataset. The files must contain one line per each file in the dataset with the full file URL. If available, additional information can be specified on the same line with the following keywords: </p>

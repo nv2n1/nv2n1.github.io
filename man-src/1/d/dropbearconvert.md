@@ -26,9 +26,9 @@ description: "dropbearconvert – convert between Dropbear and OpenSSH private k
 <dt><i>output_file</i></dt>
 <dd> The path to write the converted private key file. For client authentication ~/.ssh/id_dropbear is loaded by default</dd></dl>
 <h2>EXAMPLE</h2>
-<p>&nbsp;<wbr>#&nbsp;<wbr>dropbearconvert openssh dropbear&nbsp;<wbr>~/.ssh/id_rsa&nbsp;<wbr>~/.ssh/id_dropbear</p>
+<p>&nbsp;#&nbsp;dropbearconvert openssh dropbear&nbsp;~/.ssh/id_rsa&nbsp;~/.ssh/id_dropbear</p>
 <h2>AUTHOR</h2>
 <p> Matt Johnston (matt [at] ucc.asn.au).</p>
 <h2>SEE ALSO</h2>
-<p>&nbsp;<wbr><a href="/docs/linux/man/1-dropbearkey/">dropbearkey</a>(1),&nbsp;<wbr><a href="/docs/linux/man/1-ssh-keygen/">ssh-keygen</a>(1) </p>
+<p>&nbsp;<a href="/docs/linux/man/1-dropbearkey/">dropbearkey</a>(1),&nbsp;<a href="/docs/linux/man/1-ssh-keygen/">ssh-keygen</a>(1) </p>
 <p> <a rel="nofollow" href="https://matt.ucc.asn.au/dropbear/dropbear.html">https://matt.ucc.asn.au/dropbear/dropbear.html</a> </p>

@@ -18,61 +18,61 @@ description: "PERFQUERY –"
 <p> Note: For PortCounters, ExtendedCounters, and resets, multiple ports can be specified by either a comma separated list or a port range. See examples below.</p>
 <h3>Options</h3>
 <dl>
-<dt><code>-x, &#8211;extended</code></dt>
+<dt><code>-x, --extended</code></dt>
 <dd>show extended port counters rather than (basic) port counters. Note that extended port counters attribute is optional.</dd>
-<dt><code>-X, &#8211;xmtsl</code></dt>
+<dt><code>-X, --xmtsl</code></dt>
 <dd>show transmit data SL counter. This is an optional counter for QoS.</dd>
-<dt><code>-S, &#8211;rcvsl</code></dt>
+<dt><code>-S, --rcvsl</code></dt>
 <dd>show receive data SL counter. This is an optional counter for QoS.</dd>
-<dt><code>-D, &#8211;xmtdisc</code></dt>
+<dt><code>-D, --xmtdisc</code></dt>
 <dd>show transmit discard details. This is an optional counter.</dd>
-<dt><code>-E, &#8211;rcverr</code></dt>
+<dt><code>-E, --rcverr</code></dt>
 <dd>show receive error details. This is an optional counter.</dd>
-<dt><code>-D, &#8211;xmtdisc</code></dt>
+<dt><code>-D, --xmtdisc</code></dt>
 <dd>show transmit discard details. This is an optional counter.</dd>
-<dt><code>-T, &#8211;extended_speeds</code></dt>
+<dt><code>-T, --extended_speeds</code></dt>
 <dd>show extended speeds port counters. This is an optional counter.</dd>
-<dt><code>&#8211;oprcvcounters</code></dt>
+<dt><code>--oprcvcounters</code></dt>
 <dd>show Rcv Counters per Op code. This is an optional counter.</dd>
-<dt><code>&#8211;flowctlcounters</code></dt>
+<dt><code>--flowctlcounters</code></dt>
 <dd>show flow control counters. This is an optional counter.</dd>
-<dt><code>&#8211;vloppackets</code></dt>
+<dt><code>--vloppackets</code></dt>
 <dd>show packets received per Op code per VL. This is an optional counter.</dd>
-<dt><code>&#8211;vlopdata</code></dt>
+<dt><code>--vlopdata</code></dt>
 <dd>show data received per Op code per VL. This is an optional counter.</dd>
-<dt><code>&#8211;vlxmitflowctlerrors</code></dt>
+<dt><code>--vlxmitflowctlerrors</code></dt>
 <dd>show flow control update errors per VL. This is an optional counter.</dd>
-<dt><code>&#8211;vlxmitcounters</code></dt>
+<dt><code>--vlxmitcounters</code></dt>
 <dd>show ticks waiting to transmit counters per VL. This is an optional counter.</dd>
-<dt><code>&#8211;swportvlcong</code></dt>
+<dt><code>--swportvlcong</code></dt>
 <dd>show sw port VL congestion. This is an optional counter.</dd>
-<dt><code>&#8211;rcvcc</code></dt>
+<dt><code>--rcvcc</code></dt>
 <dd>show Rcv congestion control counters. This is an optional counter.</dd>
-<dt><code>&#8211;slrcvfecn</code></dt>
+<dt><code>--slrcvfecn</code></dt>
 <dd>show SL Rcv FECN counters. This is an optional counter.</dd>
-<dt><code>&#8211;slrcvbecn</code></dt>
+<dt><code>--slrcvbecn</code></dt>
 <dd>show SL Rcv BECN counters. This is an optional counter.</dd>
-<dt><code>&#8211;xmitcc</code></dt>
+<dt><code>--xmitcc</code></dt>
 <dd>show Xmit congestion control counters. This is an optional counter.</dd>
-<dt><code>&#8211;vlxmittimecc</code></dt>
+<dt><code>--vlxmittimecc</code></dt>
 <dd>show VL Xmit Time congestion control counters. This is an optional counter.</dd>
-<dt><code>-c, &#8211;smplctl</code></dt>
+<dt><code>-c, --smplctl</code></dt>
 <dd>show port samples control.</dd>
-<dt><code>-a, &#8211;all_ports</code></dt>
+<dt><code>-a, --all_ports</code></dt>
 <dd>show aggregated counters for all ports of the destination lid, reset all counters for all ports, or if multiple ports are specified, aggregate the counters of the specified ports. If the destination lid does not support the AllPortSelect flag, all ports will be iterated through to emulate AllPortSelect behavior.</dd>
-<dt><code>-l, &#8211;loop_ports</code></dt>
+<dt><code>-l, --loop_ports</code></dt>
 <dd>If all ports are selected by the user (either through the <code>-a</code> option or port 255) or multiple ports are specified iterate through each port rather than doing than aggregate operation.</dd>
-<dt><code>-r, &#8211;reset_after_read</code></dt>
+<dt><code>-r, --reset_after_read</code></dt>
 <dd>reset counters after read</dd>
-<dt><code>-R, &#8211;Reset_only</code></dt>
+<dt><code>-R, --Reset_only</code></dt>
 <dd>only reset counters</dd></dl>
 <h3>Addressing Flags</h3>
-<p><code>-G, &#8211;Guid</code> The address specified is a Port GUID </p>
-<p> <code>-L, &#8211;Lid</code> The address specified is a LID </p>
-<p> <code>-s, &#8211;sm_port &lt;smlid&gt;</code> use &#8216;smlid&#8217; as the target lid for SA queries.</p>
+<p><code>-G, --Guid</code> The address specified is a Port GUID </p>
+<p> <code>-L, --Lid</code> The address specified is a LID </p>
+<p> <code>-s, --sm_port &lt;smlid&gt;</code> use &#8216;smlid&#8217; as the target lid for SA queries.</p>
 <h3>Port Selection flags</h3>
-<p><code>-C, &#8211;Ca &lt;ca_name&gt;</code> use the specified ca_name. </p>
-<p> <code>-P, &#8211;Port &lt;ca_port&gt;</code> use the specified ca_port.</p>
+<p><code>-C, --Ca &lt;ca_name&gt;</code> use the specified ca_name. </p>
+<p> <code>-P, --Port &lt;ca_port&gt;</code> use the specified ca_port.</p>
 <h3>Local port Selection</h3>
 <p>Multiple port/Multiple CA support: when no IB device or port is specified (see the &quot;local umad parameters&quot; below), the libibumad library selects the port to use by the following criteria:</p>
 <dl>
@@ -93,16 +93,16 @@ ibaddr -C mthca0 -P 2 # use the specified port only.</pre>
 <dd>raise the IB debugging level. May be used several times (-ddd or -d -d -d).</dd>
 <dt><code>-e</code></dt>
 <dd>show send and receive errors (timeouts and others) </dd>
-<p> <code>-h, &#8211;help</code> show the usage message</p>
-<dt><code>-v, &#8211;verbose</code></dt>
+<p> <code>-h, --help</code> show the usage message</p>
+<dt><code>-v, --verbose</code></dt>
 <dd>increase the application verbosity level. May be used several times (-vv or -v -v -v) </dd>
-<p> <code>-V, &#8211;version</code> show the version info.</dl>
+<p> <code>-V, --version</code> show the version info.</dl>
 <h3>Configuration flags</h3>
-<p><code>-t, &#8211;timeout &lt;timeout_ms&gt;</code> override the default timeout for the solicited mads.</p>
+<p><code>-t, --timeout &lt;timeout_ms&gt;</code> override the default timeout for the solicited mads.</p>
 <dl>
-<dt><code>-y, &#8211;m_key &lt;key&gt;</code></dt>
+<dt><code>-y, --m_key &lt;key&gt;</code></dt>
 <dd>use the specified M_key for requests. If non-numeric value (like &#8216;x&#8217;) is specified then a value will be prompted for. </dd>
-<p> <code>&#8211;config, -z &lt;config_file&gt;</code> Specify alternate config file. Default: /etc/infiniband-diags/ibdiag.conf</dl>
+<p> <code>--config, -z &lt;config_file&gt;</code> Specify alternate config file. Default: /etc/infiniband-diags/ibdiag.conf</dl>
 <h3>Files</h3>
 <h3>Config File</h3>
 <p>/etc/infiniband-diags/ibdiag.conf </p>

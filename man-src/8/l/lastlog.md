@@ -16,25 +16,25 @@ description: "lastlog – reports the most recent login of all users or of a giv
 <dd>formats and prints the contents of the last login log /var/log/lastlog file. The <i>login-name</i>, <i>port</i>, and <i>last login time</i> will be printed. The default (no flags) causes lastlog entries to be printed, sorted by their order in /etc/passwd.</dd>
 <h2>Options</h2>
 <p>The options which apply to the <code>lastlog</code> command are: </p>
-<p> <code>-b</code>, <code>&#8211;before</code>&nbsp;<i>DAYS</i></p>
+<p> <code>-b</code>, <code>--before</code>&nbsp;<i>DAYS</i></p>
 <dl>
 <dd>Print only lastlog records older than <i>DAYS</i>.</dd></dl>
-<p> <code>-C</code>, <code>&#8211;clear</code></p>
+<p> <code>-C</code>, <code>--clear</code></p>
 <dl>
-<dd>Clear lastlog record of a user. This option can be used only together with <code>-u</code> (<code>&#8211;user</code>)).</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd>Clear lastlog record of a user. This option can be used only together with <code>-u</code> (<code>--user</code>)).</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help message and exit.</dd></dl>
-<p> <code>-R</code>, <code>&#8211;root</code>&nbsp;<i>CHROOT_DIR</i></p>
+<p> <code>-R</code>, <code>--root</code>&nbsp;<i>CHROOT_DIR</i></p>
 <dl>
 <dd>Apply changes in the <i>CHROOT_DIR</i> directory and use the configuration files from the <i>CHROOT_DIR</i> directory.</dd></dl>
-<p> <code>-S</code>, <code>&#8211;set</code></p>
+<p> <code>-S</code>, <code>--set</code></p>
 <dl>
-<dd>Set lastlog record of a user to the current time. This option can be used only together with <code>-u</code> (<code>&#8211;user</code>)).</dd></dl>
-<p> <code>-t</code>, <code>&#8211;time</code>&nbsp;<i>DAYS</i></p>
+<dd>Set lastlog record of a user to the current time. This option can be used only together with <code>-u</code> (<code>--user</code>)).</dd></dl>
+<p> <code>-t</code>, <code>--time</code>&nbsp;<i>DAYS</i></p>
 <dl>
 <dd>Print the lastlog records more recent than <i>DAYS</i>.</dd></dl>
-<p> <code>-u</code>, <code>&#8211;user</code>&nbsp;<i>LOGIN</i>|<i>RANGE</i></p>
+<p> <code>-u</code>, <code>--user</code>&nbsp;<i>LOGIN</i>|<i>RANGE</i></p>
 <dl>
 <dd>Print the lastlog record of the specified user(s). </dd>
 <p> The users can be specified by a login name, a numerical user ID, or a <i>RANGE</i> of users. This <i>RANGE</i> of users can be specified with a min and max values (<i>UID_MIN-UID_MAX</i>), a max value (<i>-UID_MAX</i>), or a min value (<i>UID_MIN-</i>).</dl>

@@ -11,7 +11,7 @@ description: "CURLOPT_DNS_USE_GLOBAL_CACHE – enable/disable global DNS cache"
 <h2>Synopsis</h2>
 <p>#include &lt;curl/curl.h&gt; </p>
 <p> CURLcode curl_easy_setopt(CURL *handle, CURLOPT_DNS_USE_GLOBAL_CACHE,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>long enable);</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;long enable);</p>
 <h2>Description</h2>
 <p>Pass a long. If the <i>enable</i> value is 1, it tells curl to use a global DNS cache that will survive between easy handle creations and deletions. This is not thread-safe and this will use a global variable. </p>
 <p> <code>WARNING:</code> this option is considered obsolete. Stop using it. Switch over to using the share interface instead! See <i><a href="/docs/linux/man/3-curlopt_share/">CURLOPT_SHARE</a>(3)</i> and <i><a href="/docs/linux/man/3-curl_share_init/">curl_share_init</a>(3)</i>.</p>

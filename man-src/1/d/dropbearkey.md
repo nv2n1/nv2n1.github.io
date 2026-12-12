@@ -28,9 +28,9 @@ description: "dropbearkey – create private keys for the use with dropbear(8) o
 <p> Dropbear does not support encrypted keys.</p>
 <h2>EXAMPLE</h2>
 <p> generate a host-key:<br/>
-&nbsp;<wbr>#&nbsp;<wbr>dropbearkey -t rsa -f&nbsp;<wbr>/etc/dropbear/dropbear_rsa_host_key </p>
+&nbsp;#&nbsp;dropbearkey -t rsa -f&nbsp;/etc/dropbear/dropbear_rsa_host_key </p>
 <p> extract a public key suitable for authorized_keys from private key:<br/>
-&nbsp;<wbr>#&nbsp;<wbr>dropbearkey -y -f id_rsa | grep&nbsp;<wbr>&quot;^ssh-rsa&nbsp;<wbr>&quot;&nbsp;<wbr>&gt;&gt;&nbsp;<wbr>authorized_keys</p>
+&nbsp;#&nbsp;dropbearkey -y -f id_rsa | grep&nbsp;&quot;^ssh-rsa&nbsp;&quot;&nbsp;&gt;&gt;&nbsp;authorized_keys</p>
 <h2>AUTHOR</h2>
 <p> Matt Johnston (matt [at] ucc.asn.au).<br/>
  Gerrit Pape (pape [at] smarden.org) wrote this manual page.</p>

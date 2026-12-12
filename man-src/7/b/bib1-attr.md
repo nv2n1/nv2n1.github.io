@@ -4,6 +4,7 @@ name: "bib1-attr"
 section: "7"
 letter: "b"
 url: "/docs/linux/man/7-bib1-attr/"
+description: "bib1-attr - Bib-1 Attribute Set"
 ---
 
 bib1-attr - Bib-1 Attribute Set

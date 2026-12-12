@@ -4,6 +4,7 @@ name: "stdmbrtoc8"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmbrtoc8/"
+description: "std::mbrtoc8 - std::mbrtoc8"
 ---
 
 std::mbrtoc8 - std::mbrtoc8
@@ -46,5 +47,5 @@ The first of the following that applies:
 <h2>See also</h2>
 
 c8rtomb converts UTF-8 string to narrow multibyte encoding 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 (C++20) 

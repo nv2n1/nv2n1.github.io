@@ -13,8 +13,7 @@ description: "usb_hcd_pci_remove – shutdown processing for PCI-based HCDs"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>USB Host Controller being removed</dd></dl>
+<dd>USB Host Controller being removed</dd></dl>
 <h2>Context</h2>
 <p>!<code>in_interrupt</code></p>
 <h2>Description</h2>

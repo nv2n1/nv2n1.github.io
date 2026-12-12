@@ -14,10 +14,8 @@ description: "memcached_behavior_get – libmemcached Documentation"
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
 <dt><code>memcached_behavior_t</code></dt>
-<dd>
-</dd><dt><code>uint64_t memcached_behavior_get(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, <i>memcached_behavior_t</i><i>&nbsp;<wbr>flag</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_behavior_set(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, <i>memcached_behavior_t</i><i>&nbsp;<wbr>flag</i>, uint64_t<i>&nbsp;<wbr>data</i>)</dt>
+<dt><code>uint64_t memcached_behavior_get(memcached_st</code><i>&nbsp;*ptr</i>, <i>memcached_behavior_t</i><i>&nbsp;flag</i>)</dt>
+<dt><code>memcached_return_t memcached_behavior_set(memcached_st</code><i>&nbsp;*ptr</i>, <i>memcached_behavior_t</i><i>&nbsp;flag</i>, uint64_t<i>&nbsp;data</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

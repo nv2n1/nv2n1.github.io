@@ -19,11 +19,11 @@ description: "hdifftopam – convert horizontal difference image to original PAM
 <dl>
 <dt><code>-pnm</code></dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>This option tells&nbsp;<wbr><code>hdifftopam</code>&nbsp;<wbr>to create a PNM image&nbsp;<wbr>(i.e. PGM or<br/>
-&nbsp;<wbr>&nbsp;<wbr>PPM).&nbsp;<wbr>&nbsp;<wbr>Without it,&nbsp;<wbr><code>hdifftopam</code>&nbsp;<wbr>creates a PAM image&nbsp;<wbr>(with a<br/>
-&nbsp;<wbr>&nbsp;<wbr>tuple type of&nbsp;<wbr>&quot;unhdiff&quot;).&nbsp;<wbr>&nbsp;<wbr>If the PAM does not have the proper depth<br/>
-&nbsp;<wbr>&nbsp;<wbr>to be a PGM or PPM&nbsp;<wbr>(i.e. 1 or 3)&nbsp;<wbr>and you specify&nbsp;<wbr><code>-pnm</code>,<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>hdifftopam</code>&nbsp;<wbr>fails. </dd>
+&nbsp;&nbsp;This option tells&nbsp;<code>hdifftopam</code>&nbsp;to create a PNM image&nbsp;(i.e. PGM or<br/>
+&nbsp;&nbsp;PPM).&nbsp;&nbsp;Without it,&nbsp;<code>hdifftopam</code>&nbsp;creates a PAM image&nbsp;(with a<br/>
+&nbsp;&nbsp;tuple type of&nbsp;&quot;unhdiff&quot;).&nbsp;&nbsp;If the PAM does not have the proper depth<br/>
+&nbsp;&nbsp;to be a PGM or PPM&nbsp;(i.e. 1 or 3)&nbsp;and you specify&nbsp;<code>-pnm</code>,<br/>
+&nbsp;&nbsp;<code>hdifftopam</code>&nbsp;fails. </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-pamtohdiff/">pamtohdiff</a></code>(1) </p>

@@ -45,7 +45,7 @@ description: "ctgsyl.f –"
  Dif[(A,D),(B,E)]. That is, the reciprocal of a lower bound on the
  reciprocal of the smallest singular value of Z.
  This is a level-3 BLAS algorithm.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>TRANS</i> </dd>
@@ -149,7 +149,7 @@ description: "ctgsyl.f –"
  &lt;0: If INFO = -i, the i-th argument had an illegal value.
  &gt;0: (A, D) and (B, E) have common or very close
  eigenvalues.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -165,8 +165,8 @@ description: "ctgsyl.f –"
 <p> <code>References: </code></p>
 <dl COMPACT>
 <dd>[1] B. Kagstrom and P. Poromaa, LAPACK-Style Algorithms and Software for Solving the Generalized Sylvester Equation and Estimating the Separation between Regular Matrix Pairs, Report UMINF &#8211; 93.23, Department of Computing Science, Umea University, S-901 87 Umea, Sweden, December 1993, Revised April 1994, Also as LAPACK Working Note 75. To appear in ACM Trans. on Math. Software, Vol 22, No 1, 1996. </dd>
-<p>&nbsp;<wbr>[2]&nbsp;<wbr>B. Kagstrom, A Perturbation Analysis of the Generalized Sylvester Equation&nbsp;<wbr>(AR &#8211; LB, DR &#8211; LE&nbsp;<wbr>)&nbsp;<wbr>=&nbsp;<wbr>(C, F), SIAM J. Matrix Anal. Appl., H(4):1045-1060, 1994.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>[3]&nbsp;<wbr>B. Kagstrom and L. Westin, Generalized Schur Methods with Condition Estimators for Solving the Generalized Sylvester Equation, IEEE Transactions on Automatic Control, Vol. 34, No. 7, July 1989, pp 745-751.&nbsp;<wbr></dl>
+<p>&nbsp;[2]&nbsp;B. Kagstrom, A Perturbation Analysis of the Generalized Sylvester Equation&nbsp;(AR &#8211; LB, DR &#8211; LE&nbsp;)&nbsp;=&nbsp;(C, F), SIAM J. Matrix Anal. Appl., H(4):1045-1060, 1994.&nbsp; </p>
+<p>&nbsp;[3]&nbsp;B. Kagstrom and L. Westin, Generalized Schur Methods with Condition Estimators for Solving the Generalized Sylvester Equation, IEEE Transactions on Automatic Control, Vol. 34, No. 7, July 1989, pp 745-751.&nbsp;</dl>
 <p> Definition at line 294 of file ctgsyl.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

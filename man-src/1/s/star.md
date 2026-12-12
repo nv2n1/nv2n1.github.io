@@ -10,11 +10,11 @@ description: "star – unique standard tape archiver"
 
 <p> star - unique standard tape archiver  </p>
 <h2>SYNOPSIS</h2>
-<p> <code>star&nbsp;<wbr></code> <i>command</i> [<i>options</i>] [<code>-find</code>] <i>file1 ... filen</i> [<i>find_expr</i>] <br/>
+<p> <code>star&nbsp;</code> <i>command</i> [<i>options</i>] [<code>-find</code>] <i>file1 ... filen</i> [<i>find_expr</i>] <br/>
  <code>ustar</code> <i>command</i> [<i>options</i>] [<code>-find</code>] <i>file1 ... filen</i> [<i>find_expr</i>] <br/>
- <code>tar&nbsp;<wbr>&nbsp;<wbr></code> <i>command</i> [<i>options</i>] <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code> <i>file1 ... filen</i> <br/>
- <code>star&nbsp;<wbr></code> <code>-copy&nbsp;<wbr>&nbsp;<wbr></code> [<i>options</i>] [<code>-find</code>] <i>file1 ...</i> [<i>f_expr</i>] directory <br/>
- <code>star&nbsp;<wbr></code> <code>-copy&nbsp;<wbr>&nbsp;<wbr></code> [<i>options</i>] <code>-C</code> <i>from_directory . to_directory</i>  </p>
+ <code>tar&nbsp;&nbsp;</code> <i>command</i> [<i>options</i>] <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code> <i>file1 ... filen</i> <br/>
+ <code>star&nbsp;</code> <code>-copy&nbsp;&nbsp;</code> [<i>options</i>] [<code>-find</code>] <i>file1 ...</i> [<i>f_expr</i>] directory <br/>
+ <code>star&nbsp;</code> <code>-copy&nbsp;&nbsp;</code> [<i>options</i>] <code>-C</code> <i>from_directory . to_directory</i>  </p>
 <h2>DESCRIPTION</h2>
 <p> <code>Star</code> is a very fast <code><a href="/docs/linux/man/1-tar/">tar</a></code>(1) like tape archiver with improved functionality. </p>
 <p> <code>Star</code> archives and extracts multiple files to and from a single file called a <i>tarfile. </i> A <i>tarfile</i> is usually a magnetic tape, but it can be any file. In all cases, appearance of a directory name refers to the files and (recursively) subdirectories of that directory. </p>
@@ -91,19 +91,19 @@ description: "star – unique standard tape archiver"
 <p> Note that the <code>p7zip</code> program currently does not operate on a pipe but on a /tmp file copy and thus limits the maximum archive size. </p>
  </dd>
 <dt><code>-0</code></dt>
-<dd>  </dd>
+
 <dt><code>-1</code></dt>
-<dd>  </dd>
+
 <dt><code>-2</code></dt>
-<dd>  </dd>
+
 <dt><code>-3</code></dt>
-<dd>  </dd>
+
 <dt><code>-4</code></dt>
-<dd>  </dd>
+
 <dt><code>-5</code></dt>
-<dd>  </dd>
+
 <dt><code>-6</code></dt>
-<dd>  </dd>
+
 <dt><code>-7</code></dt>
 <dd> <p> Select an archive entry from <code>/etc/default/star</code>. The format for the archive entries is the same as the format in <code>/etc/default/tar</code> in Solaris. </p>
  </dd>
@@ -114,7 +114,7 @@ description: "star – unique standard tape archiver"
 <dd> <p> Generate a tape archive in <i>headertype</i> format. If this option is used in extract/list mode this forces <code>star</code> to interpret the headers to be of type <i>headertype.</i> As <code>star</code> even in case of a user selected extract archive format does format checking, it may be that you will not be able to unpack a specific archive with all possible forced archive formats. Selecting the old <code>tar</code> format for extraction will always work though. Valid parameter for <i>headertype</i> are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>help</code></dt>
 <dd> <p> Print a help message about possible header types. </p>
@@ -177,7 +177,7 @@ description: "star – unique standard tape archiver"
 <dt><code>crc</code></dt>
 <dd> <p> This format is similar to the <code>asc</code> cpio format but in addition uses a simple byte based checksum called here as <code>CRC</code>. This algorithm is simple Sum32 -- not a polynomial CRC. Try to avoid the <code>crc</code> archive format because of its limited portability. </p>
  </dd></dl>
-<p> All <code>tar</code> archive formats may be interchanged if the archive contains no files that may not be archived by using the old <code>tar</code> format. Archives in the <i>xstar </i> format may be extracted by any 100% POSIX compliant <code>tar</code> implementation if they contain no files with pathnames &gt;&nbsp;<wbr>100+130 chars and if they contain no sparse files that have been archived by using the <code>-sparse</code> option. </dl>
+<p> All <code>tar</code> archive formats may be interchanged if the archive contains no files that may not be archived by using the old <code>tar</code> format. Archives in the <i>xstar </i> format may be extracted by any 100% POSIX compliant <code>tar</code> implementation if they contain no files with pathnames &gt;&nbsp;100+130 chars and if they contain no sparse files that have been archived by using the <code>-sparse</code> option. </dl>
  </p>
 <dt><code>-ask_remove</code></dt>
 <dd> <p> obsoleted by -ask-remove </p>
@@ -186,7 +186,7 @@ description: "star – unique standard tape archiver"
 <dd> <p> Ask to remove non writable files on extraction. By default, <code>star</code> will not overwrite files that are read only. If this option is in effect, <code>star</code> will ask whether it should remove these files to allow the extraction of a file in the following way: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>remove &#8216;</code><i>filename</i><code>&#8216; ? Y(es)/N(o) :</code> </p>
  </dd></dl>
@@ -199,15 +199,15 @@ description: "star – unique standard tape archiver"
  </dd>
 <dt><code>-block-number</code></dt>
 <dd> <p> Print the archive block number (archive offset / 512) at the beginning of each line when in verbose mode. This allows to write backup scripts that archive the offsets for files and that use </p>
-<p> <code><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>mt fsr</code><i> blockno</i> </p>
+<p> <code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>mt fsr</code><i> blockno</i> </p>
 <p> to skip to the tape block number of interest in a fast way<br/>
  if a single file needs to be restored. </p>
  </dd>
 <dt><code>blocks=</code>#, <code>b=</code># </dt>
-<dd> <p> Set the blocking factor of the <i>tarfile</i> to #&nbsp;<wbr>times 512 bytes (unless a different multiplication factor has been specified - see <code>bs=</code> option for possible multiplication factors). Changing the blocking factor only makes sense when the archive is located on a real tape device or when the archive is accessed via the remote tape protocol (see <code>f=</code> option below). The default is to use a blocking factor of 20 i.e. 10 kBytes. Increasing the blocksize will speed up the backup. For portability with very old <code>tar</code> implementations (pre BSD 4.2 or pre AT&amp;T SVR4), blocksize should not be more than 10 kBytes. For POSIX.1-1988 compatibility, blocksize should be no more than 10 kBytes. For POSIX.1-2001 compatibility, blocksize should be no more than 32 kBytes. Most systems also have a hardware limitation for the blocksize, 32 kBytes and 63 kBytes are common limits on many systems. The upper limit in any case is the size of the buffer RAM in the tape drive. Make a test if you want to make sure that the target system will handle the intended blocksize. If you use <code>star</code> for data exchange via tape, it is a good idea to use a blocksize of 10 kBytes unless you are sure that the reading system will handle a larger blocksize. If you use <code>star</code> for backup purposes with recent hardware (e.g. DLT tape drives), a blocksize of 256 kBytes results in sufficient speed and seems to be a good choice. <code>Star</code> allows block sizes up to 2 GByte if the system does not impose a smaller limit. If you want to determine the blocking factor when reading an unknown <code>tar</code> archive on tape, specify a blocking factor that is higher than the supposed blocking factor of the tape. <code>Star </code> then will determine the blocking factor by reading the first record of the tape and print a message: </p>
+<dd> <p> Set the blocking factor of the <i>tarfile</i> to #&nbsp;times 512 bytes (unless a different multiplication factor has been specified - see <code>bs=</code> option for possible multiplication factors). Changing the blocking factor only makes sense when the archive is located on a real tape device or when the archive is accessed via the remote tape protocol (see <code>f=</code> option below). The default is to use a blocking factor of 20 i.e. 10 kBytes. Increasing the blocksize will speed up the backup. For portability with very old <code>tar</code> implementations (pre BSD 4.2 or pre AT&amp;T SVR4), blocksize should not be more than 10 kBytes. For POSIX.1-1988 compatibility, blocksize should be no more than 10 kBytes. For POSIX.1-2001 compatibility, blocksize should be no more than 32 kBytes. Most systems also have a hardware limitation for the blocksize, 32 kBytes and 63 kBytes are common limits on many systems. The upper limit in any case is the size of the buffer RAM in the tape drive. Make a test if you want to make sure that the target system will handle the intended blocksize. If you use <code>star</code> for data exchange via tape, it is a good idea to use a blocksize of 10 kBytes unless you are sure that the reading system will handle a larger blocksize. If you use <code>star</code> for backup purposes with recent hardware (e.g. DLT tape drives), a blocksize of 256 kBytes results in sufficient speed and seems to be a good choice. <code>Star</code> allows block sizes up to 2 GByte if the system does not impose a smaller limit. If you want to determine the blocking factor when reading an unknown <code>tar</code> archive on tape, specify a blocking factor that is higher than the supposed blocking factor of the tape. <code>Star </code> then will determine the blocking factor by reading the first record of the tape and print a message: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>star: Blocksize = # records.</code> </p>
  </dd></dl>
@@ -223,12 +223,12 @@ description: "star – unique standard tape archiver"
 <dd> <p> run the input or output through a <code>bzip2</code> pipe - see option <code>-z </code> <code>-Z</code> and <code>-j</code> below. As the <code>-bz</code> the <code>-j</code> the <code>-Z</code> and the <code>-z</code> option are non standard, it makes sense to omit the <code>-bz</code> the <code>-j</code> the <code>-Z</code> and the <code>-z</code> options inside shell scripts if you are going to extract a compressed archive that is located inside a plain file as <code>star</code> will auto detect compression and choose the right decompression option to extract. </p>
  </dd>
 <dt><code>C=</code><i>dir</i></dt>
-<dd>  </dd>
+
 <dt><code>-C</code><i> dir</i></dt>
 <dd> <p> Perform a <code><a href="/docs/linux/man/2-chdir/">chdir</a></code>(2) operation to <i>dir</i> before storing or extracting the next files. In all cases, <code>star </code> will perform the <code><a href="/docs/linux/man/2-chdir/">chdir</a></code>(2) operation relative to the current working directory of the shell. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>&bull;</code></dt>
 <dd> <p> In list mode (with the <code>-t</code> flag), <code>star</code> ignores all <i>-C</i> options. </p>
@@ -274,7 +274,7 @@ description: "star – unique standard tape archiver"
  </dd>
 <dt><code>-data-change-warn</code></dt>
 <dd> <p> If the size of a file changes while the file is being archived, treat this condition as a warning only that does not cause a non zero exit code. A warning message is still written if the condition is not otherwise ignored by another rule from an <code>errctl=</code> option. The <code>-data-change-warn</code> option works as if the last error control option was </p>
-<p> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><code>errctl=</code><i>&quot;WARN|GROW|SHRINK <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>*&quot;</i><br/>
+<p> <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code>errctl=</code><i>&quot;WARN|GROW|SHRINK <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>*&quot;</i><br/>
  </p>
 <p> The <code>-e</code> option or an <code>ABORT</code> entry in a condition set up by <code>errctl=</code> has a higher precedence than the <code>-data-change-warn</code> option. This option is ignored in extract or list mode. </p>
  </dd>
@@ -285,7 +285,7 @@ description: "star – unique standard tape archiver"
 <dd> <p> Comma separated list of diffopts. Valid members in <i>optlst</i> are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>help</code></dt>
 <dd> <p> Print a summary of possible members of the diffopts list. </p>
@@ -411,12 +411,12 @@ description: "star – unique standard tape archiver"
  </dd>
 <dt><code>-e</code></dt>
 <dd> <p> Exit immediately with exit status -3 (253) if any unexpected error occurs. The <code>-e</code> option works as if the last error control option was </p>
-<p> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><code>errctl=</code><i>&quot;ABORT|ALL|DIFF <code>&nbsp;<wbr>&nbsp;<wbr></code>*&quot;</i><br/>
+<p> <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code>errctl=</code><i>&quot;ABORT|ALL|DIFF <code>&nbsp;&nbsp;</code>*&quot;</i><br/>
  </p>
 <p> This allows to use the <code>errctl=</code> option together with the <code>-e</code> option and thus to ignore some error conditions while aborting on all other conditions. </p>
  </dd>
 <dt><code>errctl=</code><i> name</i></dt>
-<dd>  </dd>
+
 <dt><code>errctl=</code><i> error control spec</i></dt>
 <dd> <p> Add the content from file <i>name</i> to the error control definitions or add <i>error control spec</i> to the error control definitions. More than one error control file and more than one <i>error control spec</i> as well as a mixture of both forms is possible. </p>
 <p> The reason for using error control is to make <code>star</code> quiet about error conditions that are known to be irrelevant on the quality of the archive or restore run or to tell <code>star </code> to abort on certain error conditions instead of trying to continue with the archive. </p>
@@ -425,7 +425,7 @@ description: "star – unique standard tape archiver"
 <p> The list of error conditions to be handled may use one or more (in this case separated by a &#8216;|&#8216; character) identifiers from the list below: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>ABORT</code></dt>
 <dd> <p> If this meta condition is included in an error condition, <code>star</code> aborts (exits) as soon as possible after this error condition has been seen instead of making <code>star</code> quiet about the condition. This error condition flag may only be used together with at another error condition or a list of error conditions (separated by a &#8216;|&#8216; character). </p>
@@ -532,7 +532,7 @@ description: "star – unique standard tape archiver"
 <p> In order to make the evaluation of the <code>find</code> expression more convenient, <code>star</code> implements additional <code>find primaries</code> that have side effects on the file meta data. <code>Star</code> implements the following additional <code>find</code> primaries: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-chgrp</code><i> gname</i></dt>
 <dd> <p> The primary always evaluates as true; it sets the group of the file to <i>gname</i>. </p>
@@ -781,7 +781,7 @@ description: "star – unique standard tape archiver"
 <dd> <p> PAX style privileges string. Several characters (each has its own meaning). The following characters are defined: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>a</code></dt>
 <dd> <p> Do not preserve file access times. This option is currently ignored. </p>
@@ -827,7 +827,7 @@ description: "star – unique standard tape archiver"
 <dd> <p> obsoleted by -refresh-old-files </p>
  </dd>
 <dt><code>-refresh-old-files</code></dt>
-<dd>  </dd>
+
 <dt><code>-refresh</code></dt>
 <dd> <p> Do not create new files. Only already existing files may be overwritten from <i>tarfile </i> if either newer versions are present in the archive or if the <code>-U</code> flag is used. This allows to overwrite files by more recent files from an archive that contains more files than the target directory should contain. The option <code>-refresh-old-files</code> is the same as the <code>-refresh</code> option. </p>
  </dd>
@@ -852,7 +852,7 @@ description: "star – unique standard tape archiver"
  </dd>
 <dt><code>-s</code><i> replstr</i></dt>
 <dd> <p> Modify file or archive member names named by a pattern according to the substitution expression <i>replstr</i>. The format of <i>replstr</i> is: </p>
-<p> <code><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>-s&nbsp;<wbr></code><i>/old/new/[gp]</i> </p>
+<p> <code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>-s&nbsp;</code><i>/old/new/[gp]</i> </p>
 <p> The<br/>
  <code>old</code> pattern may use regular expressions and the <code>new</code> string may contain the special character &#8216;&amp;&#8216;. The character &#8216;&amp;&#8216; is substituted by the string that matches the <code>old</code> pattern. The optional trailing &#8216;g&#8217; means global substitution. If &#8216;g&#8217; is not used, a substitution pattern is only used once on a name. If the optional trailing &#8216;p&#8217; is used, the substitution is printed to standard error. </p>
 <p> Up to 100 substitute options may be used. If more than one substitute option has been specified, <code>star</code> will loop over all substitute patterns until one matches. </p>
@@ -925,7 +925,7 @@ description: "star – unique standard tape archiver"
 <dd> <p> Do interactive creation, extraction or renaming. For every file that matches the list of patterns and that has a more recent modification time in the <code>tar</code> archive (if in extract mode and the -U option is not specified) <code>star </code> prints its name and asks: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>get/put ? Y(es)/N(o)/C(hange name) :</code> </p>
  </dd></dl>
@@ -943,7 +943,7 @@ description: "star – unique standard tape archiver"
 <dd> <p> Use the file <i>filename</i> as a file containing a list of path names to be excluded from the store/create/list/diff operation. The file <i>filename</i> must contain a list of path names, each on a separate line. Be careful with white space and note that path names in the list may not contain new lines. Multiple <code>-X</code> options may be used. Each argument must refer to a file containing path names. The <code>-X</code> option has precedence before other options that select files to be included in the operation. See also <code>list=</code> option. </p>
  </dd>
 <dt><code>-xattr</code></dt>
-<dd>  </dd>
+
 <dt><code>-xattr-linux</code></dt>
 <dd> <p> Store and extract extended file attributes as found on Linux systems. This option only makes sense when creating or extracting <code>exustar</code> archives as it is based on POSIX.1-2001 extended tar headers. </p>
 <p> The method used in the current implementation could be used to store and extract extended file attributes from BSD too. Note that the current implementation is not generic enough to cover more general extended file attribute implementations as found on Solaris. If <code>star</code> starts to implement a method that covers extended file attributes on Solaris, the new method will be used then <code>-xattr</code> has been specified and <code>-xattr-linux</code> will refer to the old method. The method used with <code>-xattr-linux</code> may go away in the future. </p>
@@ -999,10 +999,10 @@ description: "star – unique standard tape archiver"
 <p> Detecting renamed files only works if <code>star</code>, while in backup mode, scans the whole file system tree for each full and incremental backup. This will work in case no files are excluded and the dump starts at the root directory of a file system. In case that no files are renamed from excluded parts to included parts, partial backups may be taken also. Partial backups only make sense if a complete directory sub tree is excluded (e.g. by using the <code>pat=</code> option) or if a partial backup starts at a sub directory that is not the root directory of the file system. </p>
 <p> To create a level 0 dump call: </p>
 <p> <code>star -c -xdev -sparse -acl -link-dirs level=0 -wtardumps \</code> <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>f=</code><i>archive-name</i> -C /<i>filestem-mount-point</i> . </p>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;f=</code><i>archive-name</i> -C /<i>filestem-mount-point</i> . </p>
 <p> To create a level 1 dump call: </p>
 <p> <code>star -c -xdev -sparse -acl -link-dirs level=1 -wtardumps \</code> <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>f=</code><i>archive-name</i> -C /<i>filestem-mount-point</i> . </p>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;f=</code><i>archive-name</i> -C /<i>filestem-mount-point</i> . </p>
 <p> Do not forget the dot at the end of the command line that specifies the directory to start the operation. </p>
 <p> Backups from live filesystems should be avoided. On operating systems that support <code>file system snapshots</code>, backups should be made from a read-only mount of a snapshot. Be careful that all files that have been created between setting up a snapshot and starting an incremental backup may be missing from all backups unless the <code>dumpdate=</code><i>name</i> option is used. </p>
 <p> If the system that is going to be backed up is not acting as a file server, it makes sense to shut down all services that may result in inconsistent file states before setting up the filesystem snapshot. After the filesystem snapshot has been set up, the services may be restarted. </p>
@@ -1010,10 +1010,10 @@ description: "star – unique standard tape archiver"
 <p> <code>Star</code> includes options that help to deal with <code>file system snapshots</code>. The following example backs up a file system on Solaris using a file system snapshot: </p>
 <p> <code>echo &gt; /tmp/snapstamp</code> </p>
 <p> <code>mount -r `fssnap -F ufs -o \</code> <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>backing-store=/var/tmp/EXPORT-NFS.snap /export/nfs` /mnt</code> </p>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;backing-store=/var/tmp/EXPORT-NFS.snap /export/nfs` /mnt</code> </p>
 <p> <code>star -c -xdev -sparse -acl -link-dirs level=0 -wtardumps \</code> <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>f=</code><i>archive-name</i> dumpdate=/tmp/snapstamp \ <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>fs-name=/export/nfs -C /mnt .</code> </p>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;f=</code><i>archive-name</i> dumpdate=/tmp/snapstamp \ <br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;fs-name=/export/nfs -C /mnt .</code> </p>
 <p> First a file with a current time stamp is created, then a snapshot for /export/nfs is created and mounted on /mnt. The following <code>star</code> command then creates a level 0 backup from the file system using the time the snapshot was created and the original mount point of the file system for /etc/tardumps and the archive header. </p>
 <p> Note that if the backup is done on a live file system, it may be unreliable. A typical problem problem in this context is caused by growing log files. As growing files are not a real problem with backups, the best way of dealing with growing files is to set up a <code>star</code> error control file (see <code>errctl=</code> option) and to tell <code>star </code> to ignore growing files.  </p>
 <h2>BACKUP SCHEDULES</h2>
@@ -1063,13 +1063,13 @@ description: "star – unique standard tape archiver"
 <p> <code>Star</code> may be used to synchronize filesystem content. To do this, an initial copy of the current content of the source filesystem needs to be performed first. </p>
 <p> To create an initial copy of a filesystem call: </p>
 <p> <code>star -c -xdev -sparse -acl -link-dirs level=0 -wtardumps \</code> <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-C /</code><i>filestem-mount-point</i> . | \ <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>star -xpU -restore -C /</code><i>extract-target-dir</i> </p>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;-C /</code><i>filestem-mount-point</i> . | \ <br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;star -xpU -restore -C /</code><i>extract-target-dir</i> </p>
 <p> In order to perform subsequent synchronization of the target filesystem with the content of the source filesystem, a modified incremental dump/restore procedure may be used. </p>
 <p> To copy incremental content of a filesystem call: </p>
 <p> <code>star -c -xdev -sparse -acl -link-dirs level=1 -wtardumps \</code> <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-cumulative -C /</code><i>filestem-mount-point</i> . | \ <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>star -xpU -restore -C /</code><i>extract-target-dir</i> </p>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;-cumulative -C /</code><i>filestem-mount-point</i> . | \ <br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;star -xpU -restore -C /</code><i>extract-target-dir</i> </p>
 <p> Note that like with backups in general, copies from a live filesystem should be avoided. On operating systems that support <code>file system snapshots</code>, copies should be made from a read-only mount of a snapshot. Be careful that all files that have been created between setting up a snapshot and starting an incremental copy may be missing from all copies unless the <code>dumpdate=</code><i>name</i> option is used. </p>
 <p> See section <code>INCREMENTAL BACKUPS</code> to learn how to modify the command line in case <code>file system snapshots</code> are used.  </p>
 <h2>SIGNALS</h2>
@@ -1252,7 +1252,7 @@ description: "star – unique standard tape archiver"
 <dd> <p> Default values can be set for the following options in /etc/default/star. For example: CDR_FIFOSIZE=64m </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>STAR_FIFOSIZE</code></dt>
 <dd> <p> Sets the default size of the FIFO (see also <code>fs=</code># option). </p>
@@ -1261,19 +1261,19 @@ description: "star – unique standard tape archiver"
 <dd> <p> Sets the maximum size of the FIFO (see also <code>fs=</code># option). Setting <code>STAR_FIFOSIZE_MAX</code> in <code>/etc/default/star</code> allows to overwrite global values from backup scripts for machines with less memory. </p>
  </dd>
 <dt><code>archive0=</code></dt>
-<dd>  </dd>
+
 <dt><code>archive1=</code></dt>
-<dd>  </dd>
+
 <dt><code>archive2=</code></dt>
-<dd>  </dd>
+
 <dt><code>archive3=</code></dt>
-<dd>  </dd>
+
 <dt><code>archive4=</code></dt>
-<dd>  </dd>
+
 <dt><code>archive5=</code></dt>
-<dd>  </dd>
+
 <dt><code>archive6=</code></dt>
-<dd>  </dd>
+
 <dt><code>archive7=</code></dt>
 <dd> <p> Archive entries for the <code>-[0..7]</code> option. </p>
 <p> A correct <code>archive?=</code> line has 3..4 space separated entries. The first is the device entry (e.g. <i>archive0=/dev/tape</i>). The second is the blocking factor in 512 byte units. The third is the maximum media size in 1024 byte units. If this entry contains a 0, then the media size is unlimited. The fourth entry is optional. If it contains a &#8216;n&#8217; or a &#8216;N&#8217;, then the archive device is not a tape. </p>

@@ -20,8 +20,7 @@ description: "Lintian::Processable::Binary::Class – Lintian interface to binar
 <dt>is_pkg_class ([TYPE])</dt>
 <dd>Returns a truth value if the package is the given TYPE of special package. TYPE can be one of &#8220;transitional&#8221;, &#8220;debug&#8221; or &#8220;any-meta&#8221;. If omitted it defaults to &#8220;any-meta&#8221;. The semantics for these values are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>transitional</dt>
 <dd>The package is (probably) a transitional package (e.g. it is probably empty, just depend on stuff will eventually disappear.) </dd>
 <p> Guessed from package description.</p>
@@ -37,7 +36,7 @@ description: "Lintian::Processable::Binary::Class – Lintian interface to binar
 <p> Guessed from the &#8220;Auto-Built-Package&#8221; field.</dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>Author</h2>
 <p>Originally written by Frank Lichtenheld &lt;djpig [at] debian.org&gt; for Lintian. Amended by Felix Lechner &lt;felix.lechner [at] lease-up.com&gt; for Lintian.</p>

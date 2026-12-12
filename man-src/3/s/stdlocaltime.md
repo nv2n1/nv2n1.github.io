@@ -4,6 +4,7 @@ name: "stdlocaltime"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlocaltime/"
+description: "std::localtime - std::localtime"
 ---
 
 std::localtime - std::localtime
@@ -48,11 +49,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;UTC: Fri Sep 15 14:16:29 2017 GMT 
-&nbsp;<wbr>&nbsp;local: Fri Sep 15 14:16:29 2017 UTC 
-&nbsp;<wbr>&nbsp;Singapore: Fri Sep 15 22:16:29 2017 SGT
+&nbsp;&nbsp;UTC: Fri Sep 15 14:16:29 2017 GMT 
+&nbsp;&nbsp;local: Fri Sep 15 14:16:29 2017 UTC 
+&nbsp;&nbsp;Singapore: Fri Sep 15 22:16:29 2017 SGT
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts time since epoch to calendar time expressed as Universal Coordinated Time 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts time since epoch to calendar time expressed as Universal Coordinated Time 
 gmtime <i>(function)</i> 

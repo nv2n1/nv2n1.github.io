@@ -23,9 +23,9 @@ description: "file65 – print information for o65 object files"
 <dd> Print <code><a href="/docs/linux/man/1-xa/">xa</a></code>(1) &quot;ROMmable&quot; parameter for another file behind this one in the same ROM, located at the specified offset.</dd>
 <dt><code>-A offset</code></dt>
 <dd> Does the same thing as <code>-a</code> but only prints the starting address of the next file in the ROM.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version of program. </dd>
 </dl>
 <h2>SEE ALSO</h2>

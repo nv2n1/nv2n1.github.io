@@ -23,10 +23,8 @@ description: "snmpcmd – options and behaviour common to most of the Net-SNMP c
 <dd> Dump (in hexadecimal) the raw SNMP packets sent and received.</dd>
 <dt><code>-D</code><i>[TOKEN[,&#8230;]]</i></dt>
 <dd> Turn on debugging output for the given <i>TOKEN</i>(s). Try <i>ALL</i> for extremely verbose output.</dd>
-<dt>
-</dt><dt><code>-h, &#8211;help</code></dt>
-<dd>
-</dd><dd> Display a brief usage message and then exit.</dd>
+<dt><code>-h, --help</code></dt>
+<dd> Display a brief usage message and then exit.</dd>
 <dt><code>-H</code></dt>
 <dd> Display a list of configuration file directives understood by the command and then exit.</dd>
 <dt><code>-I</code><i> [brRhu]</i></dt>
@@ -35,14 +33,11 @@ description: "snmpcmd – options and behaviour common to most of the Net-SNMP c
 <dd> Specifies output logging options. See <code>LOGGING OPTIONS </code> below.</dd>
 <dt><code>-m</code><i> MIBLIST</i></dt>
 <dd> Specifies a colon separated list of MIB modules (not files) to load for this application. This overrides (or augments) the environment variable MIBS, the <i>snmp.conf</i> directive <i>mibs</i>, and the list of MIBs hardcoded into the Net-SNMP library.</dd>
-<dt>
-</dt><dd> If <i>MIBLIST</i> has a leading &#8216;-&#8216; or &#8216;+&#8217; character, then the MIB modules listed are loaded in addition to the default list, coming before or after this list respectively. Otherwise, the specified MIBs are loaded <i>instead</i> of this default list.</dd>
-<dt>
-</dt><dd> The special keyword <i>ALL</i> is used to load all MIB modules in the MIB directory search list. Every file whose name does not begin with &quot;.&quot; will be parsed as if it were a MIB file.</dd>
+<dd> If <i>MIBLIST</i> has a leading &#8216;-&#8216; or &#8216;+&#8217; character, then the MIB modules listed are loaded in addition to the default list, coming before or after this list respectively. Otherwise, the specified MIBs are loaded <i>instead</i> of this default list.</dd>
+<dd> The special keyword <i>ALL</i> is used to load all MIB modules in the MIB directory search list. Every file whose name does not begin with &quot;.&quot; will be parsed as if it were a MIB file.</dd>
 <dt><code>-M</code><i> DIRLIST</i></dt>
 <dd> Specifies a colon separated list of directories to search for MIBs. This overrides (or augments) the environment variable MIBDIRS, the <i>snmp.conf</i> directive <i>mibdirs</i>, and the default directory hardcoded into the Net-SNMP library (/usr/share/snmp/mibs).</dd>
-<dt>
-</dt><dd> If <i>DIRLIST</i> has a leading &#8216;-&#8216; or &#8216;+&#8217; character, then the given directories are added to the default list, being searched before or after the directories on this list respectively. Otherwise, the specified directories are searched <i>instead</i> of this default list. </dd>
+<dd> If <i>DIRLIST</i> has a leading &#8216;-&#8216; or &#8216;+&#8217; character, then the given directories are added to the default list, being searched before or after the directories on this list respectively. Otherwise, the specified directories are searched <i>instead</i> of this default list. </dd>
 <p> Note that the directories appearing later in the list have have precedence over earlier ones. To avoid searching any MIB directories, set the MIBDIRS environment variable to the empty string (&quot;&quot;). </p>
 <p> Note that MIBs specified using the -m option or the <i>mibs</i> configuration directive will be loaded from one of the directories listed by the -M option (or equivalents). The <i>mibfile</i> directive takes a full path to the specified MIB file, so this does not need to be in the MIB directory search list.</p>
 <dt><code>-v </code><i>1</i> | <i>2c</i> | <i>3</i></dt>
@@ -53,11 +48,10 @@ description: "snmpcmd – options and behaviour common to most of the Net-SNMP c
 <dd> Specifies the number of retries to be used in the requests. The default is 5.</dd>
 <dt><code>-t</code><i> timeout</i></dt>
 <dd> Specifies the timeout in seconds between retries. The default is 1. Floating point numbers can be used to specify fractions of seconds.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Display version information for the application and then exit.</dd>
 <dt><code>-Y</code><i>name=value</i></dt>
-<dd>
-</dd><dt><code>&#8212;</code><i>name=value</i></dt>
+<dt><code>&#8212;</code><i>name=value</i></dt>
 <dd> Allows one to specify any token (&quot;name&quot;) supported in the <i>snmp.conf</i> file and sets its value to &quot;value&quot;. Overrides the corresponding token in the <i>snmp.conf</i> file. See <i><a href="/docs/linux/man/5-snmp-conf/">snmp.conf</a>(5)</i> for the full list of tokens. </dd>
 </dl>
 <h2>SNMPv3 Options</h2>
@@ -110,8 +104,7 @@ description: "snmpcmd – options and behaviour common to most of the Net-SNMP c
 <h2>AGENT SPECIFICATION</h2>
 <p> The string <i>AGENT</i> in the <code>SYNOPSIS</code> above specifies the remote SNMP entity with which to communicate. This specification takes the form:</p>
 <dl>
-<dt>
-</dt><dd> [&lt;transport-specifier&gt;:]&lt;transport-address&gt;</dd></dl>
+<dd> [&lt;transport-specifier&gt;:]&lt;transport-address&gt;</dd></dl>
 <p> At its simplest, the <i>AGENT</i> specification may consist of a hostname, or an IPv4 address in the standard &quot;dotted quad&quot; notation. In this case, communication will be attempted using UDP/IPv4 to port 161 of the given host. Otherwise, the &lt;transport-address&gt; part of the specification is parsed according to the following table:</p>
 <dl>
 <dl>
@@ -129,10 +122,10 @@ description: "snmpcmd – options and behaviour common to most of the Net-SNMP c
 <dd> [interface.][VPI.]VCI</dd>
 <dt>udp6 or udpv6 or udpipv6</dt>
 <dd> hostname[:port] <i>or</i> IPv6-address:port <i>or</i><br/>
-&nbsp;<wbr>&#8216;[&#8216;IPv6-address&#8217;]'[:port]</dd>
+&nbsp;&#8216;[&#8216;IPv6-address&#8217;]'[:port]</dd>
 <dt>tcp6 or tcpv6 or tcpipv6</dt>
 <dd> hostname[:port] <i>or</i> IPv6-address:port <i>or</i><br/>
-&nbsp;<wbr>&#8216;[&#8216;IPv6-address&#8217;]'[:port]</dd></dl>
+&nbsp;&#8216;[&#8216;IPv6-address&#8217;]'[:port]</dd></dl>
 </dl>
 <p> Note that &lt;transport-specifier&gt; strings are case-insensitive so that, for example, &quot;tcp&quot; and &quot;TCP&quot; are equivalent. Here are some examples, along with their interpretation:</p>
 <dl>
@@ -147,8 +140,7 @@ description: "snmpcmd – options and behaviour common to most of the Net-SNMP c
 <dt><i>tcpipv6:[::1]:1611</i></dt>
 <dd> connect to port 1611 on the local host <i></i>(<i>::1</i> in IPv6 parlance) using TCP/IPv6 and perform query over that connection.</dd>
 <dt><i>tls:hostname:10161</i></dt>
-<dd>
-</dd><dt><i>dtls:hostname:10161</i></dt>
+<dt><i>dtls:hostname:10161</i></dt>
 <dd> Connects using SNMP over DTLS or TLS as documented by the ISMS working group (RFCs not yet published as of this date). This will require (and automatically ensures) that the TSM security model is in use. You&#8217;ll also need to set up trust paths for the certificates presented by the server (see above for descriptions of this).</dd>
 <dt><i>ssh:hostname:22</i></dt>
 <dd> Connects using SNMP over SSH as documented by the ISMS working group (RFCs not yet published as of this date). This will require that the TSM security model is in use (&#8211;defSecurityModel=tsm).</dd>
@@ -189,8 +181,7 @@ description: "snmpcmd – options and behaviour common to most of the Net-SNMP c
 <h2>OUTPUT OPTIONS</h2>
 <p> The format of the output from SNMP commands can be controlled using various parameters of the <code>-O</code> flag. The effects of these sub-options can be seen by comparison with the following default output (unless otherwise specified):</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ snmpget -c public -v 1 localhost sysUpTime.0
 SNMPv2-MIB::sysUpTime.0 = Timeticks: (14096763) 1 day, 15:09:27.63
@@ -203,8 +194,7 @@ SNMPv2-MIB::sysUpTime.0 = Timeticks: (14096763) 1 day, 15:09:27.63
 <dt><code>-Ob</code></dt>
 <dd> Display table indexes numerically, rather than trying to interpret the instance subidentifiers as string or OID values:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     $ snmpgetnext -c public -v 1 localhost vacmSecurityModel
     SNMP-VIEW-BASED-ACM-MIB::vacmSecurityModel.0.&quot;wes&quot; = xxx
@@ -215,8 +205,7 @@ SNMPv2-MIB::sysUpTime.0 = Timeticks: (14096763) 1 day, 15:09:27.63
 <dt><code>-Oe</code></dt>
 <dd> Removes the symbolic labels from enumeration values:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     $ snmpget -c public -v 1 localhost ipForwarding.0
     IP-MIB::ipForwarding.0 = INTEGER: forwarding(1)
@@ -227,8 +216,7 @@ SNMPv2-MIB::sysUpTime.0 = Timeticks: (14096763) 1 day, 15:09:27.63
 <dt><code>-OE</code></dt>
 <dd> Modifies index strings to escape the quote characters:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     $ snmpgetnext -c public -v 1 localhost vacmSecurityModel
     SNMP-VIEW-BASED-ACM-MIB::vacmSecurityModel.0.&quot;wes&quot; = xxx
@@ -236,16 +224,13 @@ SNMPv2-MIB::sysUpTime.0 = Timeticks: (14096763) 1 day, 15:09:27.63
     SNMP-VIEW-BASED-ACM-MIB::vacmSecurityModel.0.\&quot;wes\&quot; = xxx
 </pre>
 </dd></dl>
-<dt>
-</dt><dd> This allows the output to be reused in shell commands.</dd>
+<dd> This allows the output to be reused in shell commands.</dd>
 <dt><code>-Of</code></dt>
 <dd> Include the full list of MIB objects when displaying an OID:</dd>
 <dl>
-<dt>
-</dt><dd> .iso.org.dod.internet.mgmt.mib-2.system.sysUpTime.0 =</dd>
+<dd> .iso.org.dod.internet.mgmt.mib-2.system.sysUpTime.0 =</dd>
 <dl>
-<dt>
-</dt><dd> Timeticks: (14096763) 1 day, 15:09:27.63</dd></dl>
+<dd> Timeticks: (14096763) 1 day, 15:09:27.63</dd></dl>
 </dl>
 <dt><code>-On</code></dt>
 <dd> Displays the OID numerically:<br/>
@@ -262,8 +247,7 @@ SNMPv2-MIB::sysUpTime.0 = Timeticks: (14096763) 1 day, 15:09:27.63
 <dt><code>-OS</code></dt>
 <dd> Display the name of the MIB, as well as the object name:<br/>
  SNMPv2-MIB::sysUpTime.0 = Timeticks: (14096763) 1 day, 15:09:27.63</dd>
-<dt>
-</dt><dd> This is the default OID output format.</dd>
+<dd> This is the default OID output format.</dd>
 <dt><code>-Ot</code></dt>
 <dd> Display TimeTicks values as raw numbers:<br/>
  SNMPv2-MIB::sysUpTime.0 = 14096763</dd>
@@ -277,8 +261,7 @@ SNMPv2-MIB::sysUpTime.0 = Timeticks: (14096763) 1 day, 15:09:27.63
 <dt><code>-Ov</code></dt>
 <dd> Display the varbind value only, not the OID:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     $ snmpget -c public -v 1 <code>-Ov</code> localhost ipForwarding.0
     INTEGER: forwarding(1)
@@ -290,8 +273,7 @@ SNMPv2-MIB::sysUpTime.0 = Timeticks: (14096763) 1 day, 15:09:27.63
 <dt><code>-OX</code></dt>
 <dd> Display table indexes in a more &quot;program like&quot; output, imitating a traditional array-style index format:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ snmpgetnext - c public - v 1 localhost ipv6RouteTable IPv6 - MIB::ipv6RouteIfIndex .63.254.1.0.255.0.0.0.0.0.0.0.0.0.0.0.64.1 = INTEGER : 2 $ snmpgetnext - c public - v 1 - OX localhost ipv6RouteTable IPv6 - MIB::ipv6RouteIfIndex [3ffe:100:ff00:0:0:0:0:0][64][1] = INTEGER : 2
 </code></pre>
@@ -317,8 +299,7 @@ $ snmpgetnext - c public - v 1 localhost ipv6RouteTable IPv6 - MIB::ipv6RouteIfI
 <dd> will log messages with priority between &#8216;p1&#8217; and &#8216;p2&#8217; (inclusive) to standard error.</dd></dl>
 <p> For <code>-LF</code> and <code>-LS</code> the priority specification comes before the file or facility token. The priorities recognised are:</p>
 <dl>
-<dt>
-</dt><dd> <code>0</code> or <code>!</code> for LOG_EMERG,<br/>
+<dd> <code>0</code> or <code>!</code> for LOG_EMERG,<br/>
  <code>1</code> or <code>a</code> for LOG_ALERT,<br/>
  <code>2</code> or <code>c</code> for LOG_CRIT,<br/>
  <code>3</code> or <code>e</code> for LOG_ERR,<br/>
@@ -336,13 +317,13 @@ $ snmpgetnext - c public - v 1 localhost ipv6RouteTable IPv6 - MIB::ipv6RouteIfI
 <dt><code>-Ih</code></dt>
 <dd> disables the use of DISPLAY-HINT information when assigning values. This would then require providing the raw value:<br/>
  snmpset &#8230; HOST-RESOURCES-MIB::hrSystemDate.0 </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>x&nbsp;<wbr>&quot;07 D2 0C 0A 02 04 06 08&quot;<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x&nbsp;&quot;07 D2 0C 0A 02 04 06 08&quot;<br/>
  instead of a formatted version:<br/>
  snmpset &#8230; HOST-RESOURCES-MIB::hrSystemDate.0 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>2002-12-10,2:4:6.8</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;2002-12-10,2:4:6.8</p>
 <dt><code>-Ir</code></dt>
 <dd> disables checking table indexes and the value to be assigned against the relevant MIB definitions. This will (hopefully) result in the remote agent reporting an invalid request, rather than checking (and rejecting) this before it is sent to the remote agent.<br/>
-&nbsp;<wbr> Local checks are more efficient (and the diagnostics provided also tend to be more precise), but disabling this behaviour is particularly useful when testing the remote agent.</dd>
+&nbsp; Local checks are more efficient (and the diagnostics provided also tend to be more precise), but disabling this behaviour is particularly useful when testing the remote agent.</dd>
 <dt><code>-IR</code></dt>
 <dd> enables &quot;random access&quot; lookup of MIB names. Rather than providing a full OID path to the desired MIB object (or qualifying this object with an explicit MIB module name), the MIB tree will be searched for the matching object name. Thus .iso.org.dod.internet.mib-2.system.sysDescr.0 (or SNMPv2-MIB::sysDescr.0) can be specified simply as sysDescr.0.</dd>
 <dl>
@@ -350,8 +331,7 @@ $ snmpgetnext - c public - v 1 localhost ipv6RouteTable IPv6 - MIB::ipv6RouteIfI
 <dt>Warning:</dt>
 <dd> Since MIB object names are not globally unique, this approach may return a different MIB object depending on which MIB files have been loaded.</dd></dl>
 </dl>
-<dt>
-</dt><dd> The <i>MIB-MODULE::objectName</i> syntax has the advantage of uniquely identifying a particular MIB object, as well as being slightly more efficient (and automatically loading the necessary MIB file if necessary).</dd>
+<dd> The <i>MIB-MODULE::objectName</i> syntax has the advantage of uniquely identifying a particular MIB object, as well as being slightly more efficient (and automatically loading the necessary MIB file if necessary).</dd>
 <dt><code>-Is SUFFIX</code></dt>
 <dd> adds the specified suffix to each textual OID given on the command line. This can be used to retrieve multiple objects from the same row of a table, by specifying a common index value.</dd>
 <dt><code>-IS PREFIX</code></dt>
@@ -375,8 +355,7 @@ $ snmpgetnext - c public - v 1 localhost ipv6RouteTable IPv6 - MIB::ipv6RouteIfI
 <dt>/etc/snmp/snmpd.conf</dt>
 <dd> Agent configuration file. See <i><a href="/docs/linux/man/5-snmpd-conf/">snmpd.conf</a>(5)</i>.</dd>
 <dt>/etc/snmp/snmp.conf</dt>
-<dd>
-</dd><dt>~/.snmp/snmp.conf</dt>
+<dt>~/.snmp/snmp.conf</dt>
 <dd> Application configuration files. See <i><a href="/docs/linux/man/5-snmp-conf/">snmp.conf</a>(5)</i>. </dd>
 </dl>
 <h2>SEE ALSO</h2>

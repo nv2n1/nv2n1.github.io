@@ -28,7 +28,7 @@ description: "argus.conf – argus resource file."
 <p>Argus Monitor Data is uniquely identifiable based on the source identifier that is included in each output record. This is to allow you to work with Argus Data from multiple monitors at the same time. The ID is 32 bits long, and so legitimate values are 0 &#8211; 4294967296 but argus also supports IP addresses as values. The configuration allows for you to use host names, however, do have some understanding how `hostname` will be resolved by the nameserver before commiting to this strategy completely. </p>
 <p> Commandline equivalent -e </p>
 <p> <code>ARGUS_MONITOR_ID</code>=`hostname`<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
 <h2>Argus_Access_Port</h2>
 <p>Argus monitors can provide a real-time remote access port for collecting Argus data. This is a TCP based port service and the default port number is tcp/561, the &quot;experimental monitor&quot; service. This feature is disabled by default, and can be forced off by setting it to zero (0). </p>
 <p> When you do want to enable this service, 561 is a good choice, as all ra* clients are configured to try this port by default. </p>
@@ -55,21 +55,21 @@ description: "argus.conf – argus resource file."
 <p>There can be any number of Argus Monitors running on a single system. While this is a blessing for some, this does cause some confusion in traditonal system administration tasks, such as pid file creation and failure recover methods. If you plan on having a more than one argus daemon running on your system, say, monitoring different interfaces, then set this variable to the number of daemons you expect to support. </p>
 <p> Commandline equivalent -I </p>
 <p> <code>ARGUS_MAX_INSTANCES=</code>1<br/>
-&nbsp;<wbr><br/>
-&nbsp;<wbr></p>
+&nbsp;<br/>
+&nbsp;</p>
 <h2>Argus_Set_Pid</h2>
 <p>When Argus is configured to run as a daemon, with the -d option, Argus can store its pid in a file, to aid in managing the running daemon. Creating a system pid file requires priviledges that may not be appropriate for all cases. To assist in managing pid file creation and support, argus </p>
 <p> When configured to generate a pid file, if Argus cannot create the pid file, it will fail to run. This variable is available to override the default, in case this gets in your way. </p>
 <p> The default value is to generate a pid in /var/run if it exists, and if not in $ARGUSHOME. </p>
 <p> Commandline equivalent -c </p>
-<p>&nbsp;<wbr> <code>ARGUS_SET_PID=</code>yes</p>
+<p>&nbsp; <code>ARGUS_SET_PID=</code>yes</p>
 <h2>Argus_Pid_Filename</h2>
 <p>Argus has a mechanism for generating pid filenames, but in some circumstances, being able to specify the pid filename is required due to permission restriction or just out of convenience. If this file exists, argus will read the pid that the file contains, and test if that process is running. If not, the old pid is replaced, and argus continues to run. </p>
 <p> When this variable is set, argus assumes &quot;-I 1&quot; and &quot;-c&quot;. </p>
 <p> Commandline equivalent -n &lt;pid file&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr> </p>
+&nbsp;&nbsp; </p>
 <p> <code>ARGUS_PID_FILENAME</code>=/var/run/argus.pid<br/>
-&nbsp;<wbr></p>
+&nbsp;</p>
 <h2>Argus_Go_Promiscuous</h2>
 <p>By default, Argus will put its interface in promiscuous mode in order to monitor all the traffic that can be collected. This can put an undo load on systems. </p>
 <p> If the intent is to monitor only the network activity of the specific system, say to measure the performance of an HTTP service or DNS service, you&#8217;ll want to turn promiscuous mode off. </p>
@@ -96,21 +96,21 @@ description: "argus.conf – argus resource file."
 <p>Argus can be configured to report on flows in a manner than provides the best information for calculating application reponse times and network round trip times. </p>
 <p> The default value is to not generate this data. </p>
 <p> Commandline equivalent -R </p>
-<p>&nbsp;<wbr> <code>ARGUS_GENERATE_RESPONSE_TIME_DATA=</code>no</p>
+<p>&nbsp; <code>ARGUS_GENERATE_RESPONSE_TIME_DATA=</code>no</p>
 <h2>Argus_Generate_Jitter_Data</h2>
 <p>Argus can be configured to generate packet jitter information on a per flow basis. The default value is to not generate this data. </p>
 <p> Commandline equivalent -J </p>
-<p>&nbsp;<wbr> <code>ARGUS_GENERATE_JITTER_DATA=</code>no</p>
+<p>&nbsp; <code>ARGUS_GENERATE_JITTER_DATA=</code>no</p>
 <h2>Argus_Generate_Mac_Data</h2>
 <p>Argus can be configured to not provide MAC addresses in it audit data. This is available if MAC address tracking and audit is not a requirement. </p>
 <p> The default value is to not generate this data. </p>
 <p> Commandline equivalent -m </p>
-<p>&nbsp;<wbr> <code>ARGUS_GENERATE_MAC_DATA=</code>no</p>
+<p>&nbsp; <code>ARGUS_GENERATE_MAC_DATA=</code>no</p>
 <h2>Argus_Capture_Data_Len</h2>
 <p>Argus can be configured to capture a number of user data bytes from the packet stream. </p>
 <p> The default value is to not generate this data. </p>
 <p> Commandline equivalent -U </p>
-<p>&nbsp;<wbr> <code>ARGUS_CAPTURE_DATA_LEN=</code>0</p>
+<p>&nbsp; <code>ARGUS_CAPTURE_DATA_LEN=</code>0</p>
 <h2>Argus_Filter_Optimizer</h2>
 <p>Argus uses the packet filter capabilities of libpcap. If there is a need to not use the libpcap filter optimizer, you can turn it off here. The default is to leave it on. </p>
 <p> Commandline equivalent -O </p>

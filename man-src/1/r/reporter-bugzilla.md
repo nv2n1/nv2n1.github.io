@@ -30,28 +30,22 @@ description: "reporter-bugzilla – Reports problem to Bugzilla."
 <p> If not specified, CONFFILE defaults to /etc/libreport/plugins/bugzilla.conf. Configuration file lines should have <i>PARAM = VALUE</i> format. The parameters are: </p>
 <p> <i>Login</i></p>
 <dl>
-<dt>
-</dt><dd> Login to Bugzilla account.</dd></dl>
+<dd> Login to Bugzilla account.</dd></dl>
 <p> <i>Password</i></p>
 <dl>
-<dt>
-</dt><dd> Password to Bugzilla account.</dd></dl>
+<dd> Password to Bugzilla account.</dd></dl>
 <p> <i>BugzillaURL</i></p>
 <dl>
-<dt>
-</dt><dd> Bugzilla HTTP(S) address. (default: m[blue]<code><a rel="nofollow" href="https://bugzilla.redhat.com">https://bugzilla.redhat.com</a></code>m[])</dd></dl>
+<dd> Bugzilla HTTP(S) address. (default: m[blue]<code><a rel="nofollow" href="https://bugzilla.redhat.com">https://bugzilla.redhat.com</a></code>m[])</dd></dl>
 <p> <i>SSLVerify</i></p>
 <dl>
-<dt>
-</dt><dd> Use yes/true/on/1 to verify server&#8217;s SSL certificate. (default: yes)</dd></dl>
+<dd> Use yes/true/on/1 to verify server&#8217;s SSL certificate. (default: yes)</dd></dl>
 <p> <i>Product</i></p>
 <dl>
-<dt>
-</dt><dd> Product bug field value. Useful if you needed different product than specified in /etc/os-release</dd></dl>
+<dd> Product bug field value. Useful if you needed different product than specified in /etc/os-release</dd></dl>
 <p> <i>ProductVersion</i></p>
 <dl>
-<dt>
-</dt><dd> Version bug field value. Useful if you needed different product version than specified in /etc/os-release</dd></dl>
+<dd> Version bug field value. Useful if you needed different product version than specified in /etc/os-release</dd></dl>
 <p> Parameters can be overridden via $Bugzilla_PARAM environment variables.</p>
 <h3>Formatting configuration files</h3>
 <p> Lines starting with # are ignored. </p>
@@ -59,22 +53,18 @@ description: "reporter-bugzilla – Reports problem to Bugzilla."
 <p> Format: </p>
 <p> &quot;%summary</p>
 <dl>
-<dt>
-</dt><dd> summary format&quot;</dd></dl>
+<dd> summary format&quot;</dd></dl>
 <p> &quot;section</p>
 <dl>
-<dt>
-</dt><dd> element1[,element2]&#8230;&quot; The literal text line to be added to Bugzilla comment. Can be empty. (Empty lines are NOT ignored!) </dd>
+<dd> element1[,element2]&#8230;&quot; The literal text line to be added to Bugzilla comment. Can be empty. (Empty lines are NOT ignored!) </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Summary format is a line of text, where % element % is replaced by text element's content, and [[...%element%...]] block is used only if % element % exists.[[...]] blocks can nest.
 </code></pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Sections can be:
 - %summary: bug summary format string.
@@ -83,8 +73,7 @@ Sections can be:
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Elements can be:
 - problem directory element names, which get formatted as
@@ -105,8 +94,7 @@ Elements can be:
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Nonexistent elements are silently ignored.
 If none of elements exists, the section will not be created.
@@ -116,8 +104,7 @@ If none of elements exists, the section will not be created.
 <h3>Integration with ABRT events</h3>
 <p> <i>reporter-bugzilla</i> can be used as an ABRT reporter. Example fragment for /etc/libreport/report_event.conf: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # Report Python crashes
 EVENT=report_Bugzilla analyzer=Python
@@ -127,94 +114,72 @@ EVENT=report_Bugzilla analyzer=Python
 <h2>OPTIONS</h2>
 <p> -d DIR</p>
 <dl>
-<dt>
-</dt><dd> Path to problem directory.</dd></dl>
+<dd> Path to problem directory.</dd></dl>
 <p> -c CONFFILE</p>
 <dl>
-<dt>
-</dt><dd> Path to configuration file.</dd></dl>
+<dd> Path to configuration file.</dd></dl>
 <p> -b</p>
 <dl>
-<dt>
-</dt><dd> When creating bug, attach binary files too.</dd></dl>
+<dd> When creating bug, attach binary files too.</dd></dl>
 <p> -f</p>
 <dl>
-<dt>
-</dt><dd> Force reporting even if this problem is already reported.</dd></dl>
+<dd> Force reporting even if this problem is already reported.</dd></dl>
 <p> -F CONF_FORMAT_FILE</p>
 <dl>
-<dt>
-</dt><dd> Formatting file for initial comment. Default: /etc/libreport/plugins/bugzilla_format.conf</dd></dl>
+<dd> Formatting file for initial comment. Default: /etc/libreport/plugins/bugzilla_format.conf</dd></dl>
 <p> -A CONF_FORMAT_FILE</p>
 <dl>
-<dt>
-</dt><dd> Formatting file for duplicates. Default: /etc/libreport/plugins/bugzilla_format.conf</dd></dl>
+<dd> Formatting file for duplicates. Default: /etc/libreport/plugins/bugzilla_format.conf</dd></dl>
 <p> -t[ID]</p>
 <dl>
-<dt>
-</dt><dd> Upload FILEs to the already created bug on Bugzilla site.</dd></dl>
+<dd> Upload FILEs to the already created bug on Bugzilla site.</dd></dl>
 <p> -w</p>
 <dl>
-<dt>
-</dt><dd> Add bugzilla user to CC list [of bug with this ID]. Applicable only with -t.</dd></dl>
+<dd> Add bugzilla user to CC list [of bug with this ID]. Applicable only with -t.</dd></dl>
 <p> -h, &#8211;duphash DUPHASH</p>
 <dl>
-<dt>
-</dt><dd> Search in Bugzilla by abrt&#8217;s DUPHASH and print BUG_ID.</dd></dl>
+<dd> Search in Bugzilla by abrt&#8217;s DUPHASH and print BUG_ID.</dd></dl>
 <p> -g, &#8211;group GROUP</p>
 <dl>
-<dt>
-</dt><dd> When creating a new ticket restrict access to this group only.</dd></dl>
+<dd> When creating a new ticket restrict access to this group only.</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> Environment variables take precedence over values provided in the configuration file. </p>
 <p> <i>Bugzilla_Login</i></p>
 <dl>
-<dt>
-</dt><dd> Login to Bugzilla account.</dd></dl>
+<dd> Login to Bugzilla account.</dd></dl>
 <p> <i>Bugzilla_Password</i></p>
 <dl>
-<dt>
-</dt><dd> Password to Bugzilla account.</dd></dl>
+<dd> Password to Bugzilla account.</dd></dl>
 <p> <i>Bugzilla_BugzillaURL</i></p>
 <dl>
-<dt>
-</dt><dd> Bugzilla HTTP(S) address. (default: m[blue]<code><a rel="nofollow" href="https://bugzilla.redhat.com">https://bugzilla.redhat.com</a></code>m[])</dd></dl>
+<dd> Bugzilla HTTP(S) address. (default: m[blue]<code><a rel="nofollow" href="https://bugzilla.redhat.com">https://bugzilla.redhat.com</a></code>m[])</dd></dl>
 <p> <i>Bugzilla_SSLVerify</i></p>
 <dl>
-<dt>
-</dt><dd> Use yes/true/on/1 to verify server&#8217;s SSL certificate. (default: yes)</dd></dl>
+<dd> Use yes/true/on/1 to verify server&#8217;s SSL certificate. (default: yes)</dd></dl>
 <p> <i>Bugzilla_Product</i></p>
 <dl>
-<dt>
-</dt><dd> Product bug field value. Useful if you needed different product than specified in /etc/os-release</dd></dl>
+<dd> Product bug field value. Useful if you needed different product than specified in /etc/os-release</dd></dl>
 <p> <i>Bugzilla_ProductVersion</i></p>
 <dl>
-<dt>
-</dt><dd> Version bug field value. Useful if you needed different product version than specified in /etc/os-release</dd></dl>
+<dd> Version bug field value. Useful if you needed different product version than specified in /etc/os-release</dd></dl>
 <p> <i>http_proxy</i></p>
 <dl>
-<dt>
-</dt><dd> the proxy server to use for HTTP</dd></dl>
+<dd> the proxy server to use for HTTP</dd></dl>
 <p> <i>HTTPS_PROXY</i></p>
 <dl>
-<dt>
-</dt><dd> the proxy server to use for HTTPS</dd></dl>
+<dd> the proxy server to use for HTTPS</dd></dl>
 <h2>FILES</h2>
 <p> /usr/share/libreport/conf.d/plugins/bugzilla.conf</p>
 <dl>
-<dt>
-</dt><dd> Readonly default configuration files.</dd></dl>
+<dd> Readonly default configuration files.</dd></dl>
 <p> /etc/libreport/plugins/bugzilla.conf</p>
 <dl>
-<dt>
-</dt><dd> Configuration file.</dd></dl>
+<dd> Configuration file.</dd></dl>
 <p> /etc/libreport/plugins/bugzilla_format.conf</p>
 <dl>
-<dt>
-</dt><dd> Configure formating for reporting.</dd></dl>
+<dd> Configure formating for reporting.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/5-report_event-conf/">report_event.conf</a>(5), <a href="/docs/linux/man/5-bugzilla_format-conf/">bugzilla_format.conf</a>(5)</p>
 <h2>AUTHORS</h2>
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

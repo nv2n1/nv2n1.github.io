@@ -18,8 +18,7 @@ mongoc_client_get_collection (mongoc_client_t *client,
 <p> Get a newly allocated <code>mongoc_collection_t</code> for the collection named <code>collection</code> in the database named <code>db</code> \&amp;. </p>
 <p> <code>NOTE</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> Collections are automatically created on the MongoDB server upon insertion of the first document. There is no need to create a collection manually.</dd></dl>
+<dd> Collections are automatically created on the MongoDB server upon insertion of the first document. There is no need to create a collection manually.</dd></dl>
 <h2>Parameters</h2>
 <dl COMPACT>
 <dt><code>client</code></dt>

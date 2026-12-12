@@ -4,6 +4,7 @@ name: "stdanyswap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdanyswap/"
+description: "std::any::swap - std::any::swap"
 ---
 
 std::any::swap - std::any::swap

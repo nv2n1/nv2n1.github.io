@@ -4,6 +4,7 @@ name: "ncl_conrec_family_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_conrec_family_params/"
+description: "Conrec_family_params - Includes a brief description of all Conrec_family internal parameters."
 ---
 
 Conrec_family_params - Includes a brief description of all Conrec_family internal parameters. 

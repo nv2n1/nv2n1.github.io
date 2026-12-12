@@ -4,6 +4,7 @@ name: "visit"
 section: "3"
 letter: "v"
 url: "/docs/linux/man/3-visit/"
+description: "QuantLib::Visitor - Visitor for a specific class"
 ---
 
 QuantLib::Visitor - Visitor for a specific class 

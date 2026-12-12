@@ -13,8 +13,7 @@ description: "regulator_set_voltage_time – get raise/fall time"
 <h2>Arguments</h2>
 <p><i>regulator</i></p>
 <dl>
-<dd>
-</dd><dd>regulator source</dd></dl>
+<dd>regulator source</dd></dl>
 <p> <i>old_uV</i></p>
 <dl>
 <dd>starting voltage in microvolts</dd></dl>
@@ -29,7 +28,7 @@ description: "regulator_set_voltage_time – get raise/fall time"
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

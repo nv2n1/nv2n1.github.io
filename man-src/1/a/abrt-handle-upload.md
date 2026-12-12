@@ -5,6 +5,7 @@ name: "abrt-handle-upload"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-handle-upload/"
+description: "abrt-handle-upload - Unpacks and moves problem data."
 ---
 
 abrt-handle-upload - Unpacks and moves problem data. 
@@ -26,8 +27,7 @@ abrt-handle-upload - Unpacks and moves problem data.
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>
 
 <h2>SEE ALSO</h2>
 

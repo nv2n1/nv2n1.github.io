@@ -10,14 +10,14 @@ description: "mtx-unzip – Simple Unzipper"
 
 <p>&nbsp;mtx-unzip &#8211; Simple Unzipper </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script unzip [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script unzip [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>Simple Unzipper</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd> list files in archive</dd>
-<dt><code>&#8211;extract</code></dt>
+<dt><code>--extract</code></dt>
 <dd> extract files [&#8211;silent &#8211;steps]</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

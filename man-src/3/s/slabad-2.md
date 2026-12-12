@@ -26,7 +26,7 @@ description: "slabad.f –"
  the values computed by SLAMCH. This subroutine is needed because
  SLAMCH does not compensate for poor arithmetic in the upper half of
  the exponent range, as is found on a Cray.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>SMALL</i> </dd>
@@ -39,7 +39,7 @@ description: "slabad.f –"
  On entry, the overflow threshold as computed by SLAMCH.
  On exit, if LOG10(LARGE) is sufficiently large, the square
  root of LARGE, otherwise unchanged.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

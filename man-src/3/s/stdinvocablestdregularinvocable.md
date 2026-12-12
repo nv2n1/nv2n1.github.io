@@ -4,6 +4,7 @@ name: "stdinvocablestdregularinvocable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdinvocablestdregularinvocable/"
+description: "std::Invocable,std::RegularInvocable - std::Invocable,std::RegularInvocable"
 ---
 
 std::Invocable,std::RegularInvocable - std::Invocable,std::RegularInvocable

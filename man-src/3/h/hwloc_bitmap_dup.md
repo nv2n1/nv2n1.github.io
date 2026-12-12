@@ -5,6 +5,7 @@ name: "hwloc_bitmap_dup"
 section: "3"
 letter: "h"
 url: "/docs/linux/man/3-hwloc_bitmap_dup/"
+description: "hwlocality_bitmap - The bitmap API Macros #define hwloc_bitmap_foreach_begin (id, bitmap) #define hwloc_bitmap_foreach_end () Typedefs typedef struct..."
 ---
 
 hwlocality_bitmap - The bitmap API 
@@ -132,16 +133,14 @@ hwlocality_bitmap - The bitmap API
 
  <b>Note:</b>
 <dl>
-<dt>
-</dt><dd> CPU sets and nodesets are described in <b>Object Sets (hwloc_cpuset_t and hwloc_nodeset_t)</b>.</dd></dl>
+<dd> CPU sets and nodesets are described in <b>Object Sets (hwloc_cpuset_t and hwloc_nodeset_t)</b>.</dd></dl>
  
 
  A bitmap may be of infinite size. 
 
  <b>Note:</b>
 <dl>
-<dt>
-</dt><dd> Several examples of using the bitmap API are available under the doc/examples/ directory in the source tree. Regression tests such as tests/hwloc/hwloc_bitmap*.c also make intensive use of this API.</dd></dl>
+<dd> Several examples of using the bitmap API are available under the doc/examples/ directory in the source tree. Regression tests such as tests/hwloc/hwloc_bitmap*.c also make intensive use of this API.</dd></dl>
  
 
  
@@ -172,8 +171,7 @@ hwlocality_bitmap - The bitmap API
 
  <b>See also:</b>
 <dl>
-<dt>
-</dt><dd> <b>hwloc_bitmap_foreach_begin()</b></dd></dl>
+<dd> <b>hwloc_bitmap_foreach_begin()</b></dd></dl>
  
 
  
@@ -220,8 +218,7 @@ hwlocality_bitmap - The bitmap API
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> A valid bitmap or NULL.</dd></dl>
+<dd> A valid bitmap or NULL.</dd></dl>
  
 
  The bitmap should be freed by a corresponding call to <b>hwloc_bitmap_free()</b>.
@@ -284,8 +281,7 @@ hwlocality_bitmap - The bitmap API
 
  <b>Note:</b>
 <dl>
-<dt>
-</dt><dd> This is different from the non-existing hwloc_bitmap_compare_last() which would only compare the highest index of each bitmap.</dd></dl>
+<dd> This is different from the non-existing hwloc_bitmap_compare_last() which would only compare the highest index of each bitmap.</dd></dl>
  
 
  
@@ -332,8 +328,7 @@ hwlocality_bitmap - The bitmap API
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> -1 if no index is set.</dd></dl>
+<dd> -1 if no index is set.</dd></dl>
  
 
  
@@ -420,8 +415,7 @@ hwlocality_bitmap - The bitmap API
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> -1 if no index is bitmap, or if the index bitmap is infinite.</dd></dl>
+<dd> -1 if no index is bitmap, or if the index bitmap is infinite.</dd></dl>
  
 
  
@@ -448,8 +442,7 @@ hwlocality_bitmap - The bitmap API
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> the number of character that were actually written if not truncating, or that would have been written (not including the ending \0).</dd></dl>
+<dd> the number of character that were actually written if not truncating, or that would have been written (not including the ending \0).</dd></dl>
  
 
  
@@ -472,8 +465,7 @@ hwlocality_bitmap - The bitmap API
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> -1 if no index with higher index is bitmap.</dd></dl>
+<dd> -1 if no index with higher index is bitmap.</dd></dl>
  
 
  
@@ -546,8 +538,7 @@ hwlocality_bitmap - The bitmap API
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> the number of character that were actually written if not truncating, or that would have been written (not including the ending \0).</dd></dl>
+<dd> the number of character that were actually written if not truncating, or that would have been written (not including the ending \0).</dd></dl>
  
 
  
@@ -582,8 +573,7 @@ hwlocality_bitmap - The bitmap API
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> the number of character that were actually written if not truncating, or that would have been written (not including the ending \0).</dd></dl>
+<dd> the number of character that were actually written if not truncating, or that would have been written (not including the ending \0).</dd></dl>
  
 
  
@@ -622,8 +612,7 @@ hwlocality_bitmap - The bitmap API
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> the number of indexes that are in the bitmap.</dd></dl>
+<dd> the number of indexes that are in the bitmap.</dd></dl>
  
 
  
@@ -653,8 +642,5 @@ hwlocality_bitmap - The bitmap API
 
 
 <dt><a HREF="#lbAM">Function Documentation</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbCG">Author</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbCG">Author</a>
+</dt></dl>

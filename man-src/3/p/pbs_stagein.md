@@ -11,8 +11,8 @@ description: "pbs_stagein – request that files for a pbs batch job be staged i
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre>int pbs_stagein(int connect, char&nbsp;<wbr>*job_id, char&nbsp;<wbr>*location,
-char&nbsp;<wbr>*extend)</pre>
+<pre>int pbs_stagein(int connect, char&nbsp;*job_id, char&nbsp;*location,
+char&nbsp;*extend)</pre>
 <h2>Description</h2>
 <p>Issue a batch request to start the stage in of files specified in the stagein attribute of a batch job. </p>
 <p> A <i>stage in</i> batch request is generated and sent to the server over the connection specified by <i> which is the return value of </i><code>pbs_connect</code>(). </p>

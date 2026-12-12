@@ -4,6 +4,7 @@ name: "netif_carrier_off"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netif_carrier_off/"
+description: "netif_carrier_off - clear carrier"
 ---
 
 netif_carrier_off - clear carrier
@@ -15,7 +16,7 @@ netif_carrier_off - clear carrier
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
 
 <h2>Description</h2>
 

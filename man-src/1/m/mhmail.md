@@ -22,8 +22,7 @@ description: "mhmail – send or read mail"
 <p> The <code>-subject</code> <i>subject</i> switch can be used to specify the &#8220;Subject:&#8221; field of the message. </p>
 <p> The <code>-resent</code> switch indicates that the message body is a fully formed message that will be resent, as <code>dist</code> would do. For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 mhmail u2 [at] example.com -resent &lt; `mhpath cur`
 </pre>
@@ -33,8 +32,7 @@ mhmail u2 [at] example.com -resent &lt; `mhpath cur`
 <p> By using <code>-from</code> <i>addr</i>, you can specify the &#8220;From:&#8221; header of the draft. If no <code>-from</code> switch is used when sending, <code>mhmail</code> will supply a &#8220;From:&#8221; header field using the sender&#8217;s local mailbox, see <i>localmbox</i> in <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5). Naturally, <code>post</code> will fill-in the &#8220;Sender:&#8221; header correctly. </p>
 <p> The <code>-headerfield</code> <i>name:value</i> switch adds a header field with the specified name and value to the message. (The <i>value</i> is called the <i>field body</i> in RFC 2822, but that&#8217;s too easily confused with the message body.) There need not be a space after the colon that separates the name and value in the argument to this switch. It is usually best to enclose the argument in quotes to protect it from the shell. The <code>-headerfield</code> switch may be given multiple times to add multiple header fields, for example, </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 mhmail - from sender[at] example.com - headerfield 'MIME-Version:1.0' - headerfield 'Content-Type:text/plain; charset=utf-8' - headerfield 'Content-Transfer-Encoding:8bit' recipient[at] example.com
 </code></pre>

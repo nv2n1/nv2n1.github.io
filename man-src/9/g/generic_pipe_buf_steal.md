@@ -4,6 +4,7 @@ name: "generic_pipe_buf_steal"
 section: "9"
 letter: "g"
 url: "/docs/linux/man/9-generic_pipe_buf_steal/"
+description: "generic_pipe_buf_steal - attempt to take ownership of a pipe_buffer"
 ---
 
 generic_pipe_buf_steal - attempt to take ownership of a pipe_buffer
@@ -15,7 +16,7 @@ generic_pipe_buf_steal - attempt to take ownership of a pipe_buffer
 <h2>Arguments</h2>
 
 <i>pipe</i>
-<dl><dd></dd><dd>the pipe that the buffer belongs to</dd></dl>
+<dl><dd>the pipe that the buffer belongs to</dd></dl>
  
 
  <i>buf</i>

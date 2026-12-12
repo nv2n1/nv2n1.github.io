@@ -13,8 +13,7 @@ description: "rio_disc_peer – Recursively discovers a RIO network through a ma
 <h2>Arguments</h2>
 <p><i>net</i></p>
 <dl>
-<dd>
-</dd><dd>RIO network being discovered</dd></dl>
+<dd>RIO network being discovered</dd></dl>
 <p> <i>port</i></p>
 <dl>
 <dd>Master port to send transactions</dd></dl>

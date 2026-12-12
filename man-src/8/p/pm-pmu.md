@@ -24,10 +24,10 @@ description: "pm-pmu – suspend the computer on machines using a Macintosh-styl
 <dd>System could not be suspended using PMU.</dd></dl>
 <h2>Options</h2>
 <p>This program follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below. </p>
-<p> <code>&#8211;suspend</code></p>
+<p> <code>--suspend</code></p>
 <dl>
 <dd>Suspend the computer.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
 <dd>Show help message.</dd></dl>
 <h2>See Also</h2>

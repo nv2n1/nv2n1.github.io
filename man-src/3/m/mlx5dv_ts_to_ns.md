@@ -24,4 +24,4 @@ description: "mlx5dv_ts_to_ns – Convert device timestamp from HCA core clock u
 <h2>Authors</h2>
 <dl COMPACT>
 <dt>Feras Daoud &lt;ferasda [at] mellanox.com&gt;</dt>
-<dd></dd></dl>
+</dl>

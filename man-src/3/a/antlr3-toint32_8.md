@@ -186,7 +186,7 @@ description: "src/antlr3string.c –"
 <dd><i>factory</i></dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <p> References ANTLR3_CDECL, ANTLR3_MALLOC, ANTLR3_TRUE, ANTLR3_STRING_FACTORY_struct::index, ANTLR3_VECTOR_struct::set, stringFree(), stringInit16(), and ANTLR3_STRING_FACTORY_struct::strings. </p>
 <p> Referenced by antlr3UCS2StringFactoryNew().</p>
 <h3>static <code>pANTLR3_STRING</code> newRaw8 (<code>pANTLR3_STRING_FACTORY</code> factory) [static]<code>Parameters:</code></h3>
@@ -194,7 +194,7 @@ description: "src/antlr3string.c –"
 <dd><i>factory</i></dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <p> References ANTLR3_CDECL, ANTLR3_MALLOC, ANTLR3_TRUE, ANTLR3_STRING_FACTORY_struct::index, ANTLR3_VECTOR_struct::set, stringFree(), stringInit8(), and ANTLR3_STRING_FACTORY_struct::strings. </p>
 <p> Referenced by antlr3StringFactoryNew(), and to8_16().</p>
 <h3>static <code>pANTLR3_STRING</code> newSize16 (<code>pANTLR3_STRING_FACTORY</code> factory, <code>ANTLR3_UINT32</code> size) [static]</h3>
@@ -275,7 +275,7 @@ description: "src/antlr3string.c –"
 <dd><i>string</i></dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <p> References addc16(), addi16(), ANTLR3_ENCODING_UCS2, append16_16(), append16_8(), appendS(), charAt16(), compare16_16(), compare16_8(), compareS(), ANTLR3_STRING_struct::compareS, insert16_16(), insert16_8(), inserti16(), insertS(), set16_16(), set16_8(), setS(), subString16(), to8_16(), ANTLR3_STRING_struct::toInt32, toInt32_16(), ANTLR3_STRING_struct::toUTF8, and toUTF8_16(). </p>
 <p> Referenced by newRaw16().</p>
 <h3>static void stringInit8 (<code>pANTLR3_STRING</code> string) [static]<code>Parameters:</code></h3>
@@ -283,7 +283,7 @@ description: "src/antlr3string.c –"
 <dd><i>string</i></dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <p> References addc8(), addi8(), ANTLR3_ENCODING_LATIN1, append8(), appendS(), charAt8(), compare8(), compareS(), ANTLR3_STRING_struct::compareS, insert8(), inserti8(), insertS(), set8(), setS(), subString8(), to8_8(), ANTLR3_STRING_struct::toInt32, toInt32_8(), ANTLR3_STRING_struct::toUTF8, and toUTF8_8(). </p>
 <p> Referenced by newRaw8().</p>
 <h3>static void stringInitUTF8 (<code>pANTLR3_STRING</code> string) [static]<code>Parameters:</code></h3>

@@ -53,7 +53,7 @@ description: "dlasd6.f –"
  between the updated singular values and the old singular
  values.
  DLASD6 is called from DLASDA.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>ICOMPQ</i> </dd>
@@ -174,7 +174,7 @@ description: "dlasd6.f –"
  = 0: successful exit.
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.
  &gt; 0: if INFO = 1, a singular value did not converge</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

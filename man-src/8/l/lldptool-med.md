@@ -66,7 +66,7 @@ devtype =
 <dd><code>lldptool -t -i eth2 -V LLDP-MED -c devtype</code></dd>
 <dt>Query transmit state of medPolicy on device <i>eth2</i></dt>
 <dd><code>lldptool -t -i eth2 -V medPolicy -c enableTx</code></dd>
-<dd></dd></dl>
+</dl>
 <h2>Source</h2>
 <dl>
 <dt>o</dt>

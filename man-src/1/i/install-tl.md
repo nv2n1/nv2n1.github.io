@@ -36,8 +36,7 @@ description: "install-tl – TeX Live cross-platform installer"
 <dd> The Tcl/Tk user interface (default on Windows). It starts with a small number of configuration options, roughly equivalent to what the former wizard option offers, but a button <tt>&quot;Advanced&quot;</tt> takes you to a screen with roughly the same options as the former <tt>&quot;perltk&quot;</tt> interface.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default GUI requires Tcl/Tk. This is standard on Macs (although it is considered deprecated since Catalina) and is often already installed on GNU/Linux, or can be easily installed through a distro package manager. For Windows, TeX Live provides a Tcl/Tk runtime.</dd></dl>
 <dt><code>-no-gui</code></dt>
 <dd> Use the text mode installer (default except on Windows and Macs).</dd>
@@ -58,7 +57,7 @@ description: "install-tl – TeX Live cross-platform installer"
 <dd> In the former Perl/Tk GUI modes, this option reported any missing, or more likely untranslated, messages to standard error. Not yet implemented for the Tcl interface. Helpful for translators to see what remains to be done.</dd>
 <dt><code>-force-platform</code> <i>platform</i></dt>
 <dd> Instead of auto-detecting the current platform, use <i>platform</i>. Binaries for this platform must be present and they must actually be runnable, or installation will fail. <tt>&quot;-force-arch&quot;</tt> is a synonym.</dd>
-<dt><code>-help</code>, <code>&#8211;help</code>, <code>-?</code></dt>
+<dt><code>-help</code>, <code>--help</code>, <code>-?</code></dt>
 <dd> Display this help and exit. (This help is also on the web at &lt;<a rel="nofollow" href="https://tug.org/texlive/doc/install-tl.html">https://tug.org/texlive/doc/install-tl.html</a>&gt;). Sometimes the <tt>&quot;perldoc&quot;</tt> and/or <tt>&quot;PAGER&quot;</tt> programs on the system have problems, possibly resulting in control characters being literally output. This can&#8217;t always be detected, but you can set the <tt>&quot;NOPERLDOC&quot;</tt> environment variable and <tt>&quot;perldoc&quot;</tt> will not be used.</dd>
 <dt><code>-in-place</code></dt>
 <dd> This is a quick-and-dirty installation option in case you already have an rsync or svn checkout of TeX Live. It will use the checkout as-is and will just do the necessary post-install. Be warned that the file <tt>&quot;tlpkg/texlive.tlpdb&quot;</tt> may be rewritten, that removal has to be done manually, and that the only realistic way to maintain this installation is to redo it from time to time. This option is not available via the installer interfaces. USE AT YOUR OWN RISK.</dd>
@@ -70,8 +69,7 @@ description: "install-tl – TeX Live cross-platform installer"
 <dt><code>-no-cls</code></dt>
 <dd> For the text mode installer only: do not clear the screen when entering a new menu (for debugging purposes).</dd>
 <dt><code>-no-persistent-downloads</code></dt>
-<dd>
-</dd><dt><code>-persistent-downloads</code></dt>
+<dt><code>-persistent-downloads</code></dt>
 <dd> For network installs, activating this option makes the installer try to set up a persistent connection using the <tt>&quot;Net::LWP&quot;</tt> Perl module. This opens only one connection between your computer and the server per session and reuses it, instead of initiating a new download for each package, which typically yields a significant speed-up. </dd>
 <p> This option is turned on by default, and the installation program will fall back to using <tt>&quot;wget&quot;</tt> if this is not possible. To disable usage of LWP and persistent connections, use <tt>&quot;-no-persistent-downloads&quot;</tt>.</p>
 <dt><code>-no-verify-downloads</code></dt>
@@ -90,7 +88,7 @@ description: "install-tl – TeX Live cross-platform installer"
 <dd> Schemes are the highest level of package grouping in TeX Live; the default is to use the <tt>&quot;full&quot;</tt> scheme, which includes everything. This option overrides that default. You can change the scheme again before the actual installation with the usual menu. The <i>scheme</i> argument may optionally have a prefix <tt>&quot;scheme-&quot;</tt>. The list of supported scheme names depends on what your package repository provides; see the interactive menu list.</dd>
 <dt><code>-v</code></dt>
 <dd> Include verbose debugging messages; repeat for maximum debugging: <tt>&quot;-v -v&quot;</tt>. (Further repeats are accepted but ignored.)</dd>
-<dt><code>-version</code>, <code>&#8211;version</code></dt>
+<dt><code>-version</code>, <code>--version</code></dt>
 <dd> Output version information and exit. If <tt>&quot;-v&quot;</tt> is also given, the versions of the TeX Live modules used are also reported.</dd></dl>
 <h2>PROFILES</h2>
 <p> A <i>profile</i> file contains all the values needed to perform an installation. After a normal installation has finished, a profile for that exact installation is written to the file <tt>&quot;tlpkg/texlive.profile&quot;</tt>. In addition, from the text menu one can select <tt>&quot;P&quot;</tt> to save the current setup as a profile at any time. </p>
@@ -161,10 +159,8 @@ description: "install-tl – TeX Live cross-platform installer"
 <p> For ease in scripting and debugging, <tt>&quot;install-tl&quot;</tt> looks for the following environment variables. They are not of interest for normal user installations.</p>
 <dl>
 <dt>&quot;TEXLIVE_DOWNLOADER&quot;</dt>
-<dd>
-</dd><dt>&quot;TL_DOWNLOAD_PROGRAM&quot;</dt>
-<dd>
-</dd><dt>&quot;TL_DOWNLOAD_ARGS&quot;</dt>
+<dt>&quot;TL_DOWNLOAD_PROGRAM&quot;</dt>
+<dt>&quot;TL_DOWNLOAD_ARGS&quot;</dt>
 <dd> These override the normal choice of a download program; see the <tt>&quot;tlmgr&quot;</tt> documentation, e.g., &lt;<a rel="nofollow" href="https://tug.org/texlive/doc/tlmgr.html#ENVIRONMENT-VARIABLES">https://tug.org/texlive/doc/tlmgr.html#ENVIRONMENT-VARIABLES</a>&gt;.</dd>
 <dt>&quot;TEXLIVE_INSTALL_ENV_NOCHECK&quot;</dt>
 <dd> Omit the check for environment variables containing the string <tt>&quot;tex&quot;</tt>. People developing TeX-related software are likely to have many such variables.</dd>
@@ -177,20 +173,13 @@ description: "install-tl – TeX Live cross-platform installer"
 <dt>&quot;TEXLIVE_INSTALL_PAPER&quot;</dt>
 <dd> Set the default paper size for all relevant programs; must be either <tt>&quot;letter&quot;</tt> or <tt>&quot;a4&quot;</tt>. The default is <tt>&quot;a4&quot;</tt>.</dd>
 <dt>&quot;TEXLIVE_INSTALL_PREFIX&quot;</dt>
-<dd>
-</dd><dt>&quot;TEXLIVE_INSTALL_TEXDIR&quot;</dt>
-<dd>
-</dd><dt>&quot;TEXLIVE_INSTALL_TEXMFCONFIG&quot;</dt>
-<dd>
-</dd><dt>&quot;TEXLIVE_INSTALL_TEXMFVAR&quot;</dt>
-<dd>
-</dd><dt>&quot;TEXLIVE_INSTALL_TEXMFHOME&quot;</dt>
-<dd>
-</dd><dt>&quot;TEXLIVE_INSTALL_TEXMFLOCAL&quot;</dt>
-<dd>
-</dd><dt>&quot;TEXLIVE_INSTALL_TEXMFSYSCONFIG&quot;</dt>
-<dd>
-</dd><dt>&quot;TEXLIVE_INSTALL_TEXMFSYSVAR&quot;</dt>
+<dt>&quot;TEXLIVE_INSTALL_TEXDIR&quot;</dt>
+<dt>&quot;TEXLIVE_INSTALL_TEXMFCONFIG&quot;</dt>
+<dt>&quot;TEXLIVE_INSTALL_TEXMFVAR&quot;</dt>
+<dt>&quot;TEXLIVE_INSTALL_TEXMFHOME&quot;</dt>
+<dt>&quot;TEXLIVE_INSTALL_TEXMFLOCAL&quot;</dt>
+<dt>&quot;TEXLIVE_INSTALL_TEXMFSYSCONFIG&quot;</dt>
+<dt>&quot;TEXLIVE_INSTALL_TEXMFSYSVAR&quot;</dt>
 <dd> Specify the respective directories. <tt>&quot;TEXLIVE_INSTALL_PREFIX&quot;</tt> defaults to <tt>&quot;/usr/local/texlive&quot;</tt>, while <tt>&quot;TEXLIVE_INSTALL_TEXDIR&quot;</tt> defaults to the release directory within that prefix, e.g., <tt>&quot;/usr/local/texlive/2016&quot;</tt>. All the defaults can be seen by running the installer interactively and then typing <tt>&quot;D&quot;</tt> for the directory menu.</dd>
 <dt>&quot;NOPERLDOC&quot;</dt>
 <dd> Don&#8217;t try to run the <tt>&quot;--help&quot;</tt> message through <tt>&quot;perldoc&quot;</tt>.</dd></dl>

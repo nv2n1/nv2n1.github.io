@@ -36,108 +36,107 @@ description: "sx, sb, sz – XMODEM, YMODEM, ZMODEM file send"
 <p> If <code>sz</code> is invoked with stdout and stderr to different datasets, Verbose is set to 2, causing frame by frame progress reports to stderr. This may be disabled with the <code>q</code> option. </p>
 <p> The meanings of the available options are: </p>
 <dl>
-<dt><code>-+, &#8211;append</code></dt>
+<dt><code>-+, --append</code></dt>
 <dd> Instruct the receiver to append transmitted data to an existing file (ZMODEM only).</dd>
-<dt><code>-2, &#8211;twostop</code></dt>
+<dt><code>-2, --twostop</code></dt>
 <dd> use two stop bits (if possible). Do not use this unless you know what you are doing.</dd>
-<dt><code>-8, &#8211;try-8k</code></dt>
+<dt><code>-8, --try-8k</code></dt>
 <dd> Try to go up to 8KB blocksize. This is incompatible with standard zmodem, but a common extension in the bbs world. (ZMODEM only).</dd>
-<dt><code>&#8211;start-8k</code></dt>
+<dt><code>--start-8k</code></dt>
 <dd> Start with 8KB blocksize. Like &#8211;try-8k.</dd>
-<dt><code>-a, &#8211;ascii</code></dt>
+<dt><code>-a, --ascii</code></dt>
 <dd> Convert NL characters in the transmitted file to CR/LF. This is done by the sender for XMODEM and YMODEM, by the receiver for ZMODEM.</dd>
-<dt><code>-b, &#8211;binary</code></dt>
+<dt><code>-b, --binary</code></dt>
 <dd> (ZMODEM) Binary override: transfer file without any translation.</dd>
-<dt><code>-B NUMBER, &#8211;bufsize NUMBER</code></dt>
+<dt><code>-B NUMBER, --bufsize NUMBER</code></dt>
 <dd> Use a readbuffer of <code>NUMBER</code> bytes. Default is 16384, which should be enough for most situations. If you have a slow machine or a bad disk interface or suffer from other hardware problems you might want to increase the buffersize. <code>-1</code> or <code>auto</code> use a buffer large enough to buffer the whole file. Be careful with this option &#8211; things normally get worse, not better, if the machine starts to swap. </dd>
 <p> Using this option turns of memory mapping of the input file. This increases memory and CPU usage.</p>
-<dt><code>-c COMMAND, &#8211;command COMMAND</code></dt>
+<dt><code>-c COMMAND, --command COMMAND</code></dt>
 <dd> Send COMMAND to the receiver for execution, return with COMMAND&#8217;s exit status.</dd>
-<dt><code>-C N, &#8211;command-tries N</code></dt>
+<dt><code>-C N, --command-tries N</code></dt>
 <dd> Retry to send command N times (default: 11).</dd>
-<dt><code>-d, &#8211;dot-to-slash</code></dt>
+<dt><code>-d, --dot-to-slash</code></dt>
 <dd> Change all instances of &quot;.&quot; to &quot;/&quot; in the transmitted pathname. Thus, C.omenB0000 (which is unacceptable to MSDOS or CP/M) is transmitted as C/omenB0000. If the resultant filename has more than 8 characters in the stem, a &quot;.&quot; is inserted to allow a total of eleven. </dd>
-<p> This option enables the <code>&#8211;full-path</code> option.</p>
-<dt><code>&#8211;delay-startup N</code></dt>
+<p> This option enables the <code>--full-path</code> option.</p>
+<dt><code>--delay-startup N</code></dt>
 <dd> Wait <code>N</code> seconds before doing anything.</dd>
-<dt><code>-e, &#8211;escape</code></dt>
+<dt><code>-e, --escape</code></dt>
 <dd> Escape all control characters; normally XON, XOFF, DLE, CR-@-CR, and Ctrl-X are escaped.</dd>
-<dt>
-</dt><dd> Force the sender to rename the new file if a file with the same name already exists.</dd>
-<dt><code>-f, &#8211;full-path</code></dt>
+<dd> Force the sender to rename the new file if a file with the same name already exists.</dd>
+<dt><code>-f, --full-path</code></dt>
 <dd> Send Full pathname. Normally directory prefixes are stripped from the transmitted filename. </dd>
-<p> This is also turned on with to <code>&#8211;dot-to-slash</code> option.</p>
-<dt><code>-h, &#8211;help</code></dt>
+<p> This is also turned on with to <code>--dot-to-slash</code> option.</p>
+<dt><code>-h, --help</code></dt>
 <dd> give help.</dd>
-<dt><code>-i COMMAND, &#8211;immediate-command COMMAND</code></dt>
+<dt><code>-i COMMAND, --immediate-command COMMAND</code></dt>
 <dd> Send COMMAND to the receiver for execution, return immediately upon the receiving program&#8217;s successful reception of the command.</dd>
-<dt><code>-k, &#8211;1k</code></dt>
+<dt><code>-k, --1k</code></dt>
 <dd> (XMODEM/YMODEM) Send files using 1024 byte blocks rather than the default 128 byte blocks. 1024 byte packets speed file transfers at high bit rates. (ZMODEM streams the data for the best possible throughput.)</dd>
-<dt><code>-L N, &#8211;packetlen N</code></dt>
+<dt><code>-L N, --packetlen N</code></dt>
 <dd> Use ZMODEM sub-packets of length N. A larger N (32 &lt;= N &lt;= 1024) gives slightly higher throughput, a smaller N speeds error recovery. The default is 128 below 300 baud, 256 above 300 baud, or 1024 above 2400 baud.</dd>
-<dt><code>-m N, &#8211;min-bps N</code></dt>
+<dt><code>-m N, --min-bps N</code></dt>
 <dd> Stop transmission if BPS-Rate (Bytes Per Second) falls below N for a certain time (see &#8211;min-bps-time option).</dd>
-<dt><code>-M N, &#8211;min-bps-time</code></dt>
+<dt><code>-M N, --min-bps-time</code></dt>
 <dd> Used together with &#8211;min-bps. Default is 120 (seconds).</dd>
-<dt><code>-l N, &#8211;framelen N</code></dt>
+<dt><code>-l N, --framelen N</code></dt>
 <dd> Wait for the receiver to acknowledge correct data every <code>N</code> (32 &lt;= N &lt;= 1024) characters. This may be used to avoid network overrun when XOFF flow control is lacking.</dd>
-<dt><code>-n, &#8211;newer</code></dt>
+<dt><code>-n, --newer</code></dt>
 <dd> (ZMODEM) Send each file if destination file does not exist. Overwrite destination file if source file is newer than the destination file.</dd>
-<dt><code>-N, &#8211;newer-or-longer</code></dt>
+<dt><code>-N, --newer-or-longer</code></dt>
 <dd> (ZMODEM) Send each file if destination file does not exist. Overwrite destination file if source file is newer or longer than the destination file.</dd>
-<dt><code>-o, &#8211;16-bit-crc</code></dt>
+<dt><code>-o, --16-bit-crc</code></dt>
 <dd> (ZMODEM) Disable automatic selection of 32 bit CRC.</dd>
-<dt><code>-O, &#8211;disable-timeouts</code></dt>
+<dt><code>-O, --disable-timeouts</code></dt>
 <dd> Disable read timeout handling. This makes lsz hang if the other side doesn&#8217;t send anything, but increases performance (not much) and decreases system load (reduces number of system calls by about 50 percent). </dd>
 <p> Use this option with care.</p>
-<dt><code>-p, &#8211;protect</code></dt>
+<dt><code>-p, --protect</code></dt>
 <dd> (ZMODEM) Protect existing destination files by skipping transfer if the destination file exists.</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Quiet suppresses verbosity.</dd>
-<dt><code>-R, &#8211;restricted</code></dt>
+<dt><code>-R, --restricted</code></dt>
 <dd> Restricted mode: restricts pathnames to the current directory and PUBDIR (usually /usr/spool/uucppublic) and/or subdirectories thereof.</dd>
-<dt><code>-r, &#8211;resume</code></dt>
+<dt><code>-r, --resume</code></dt>
 <dd> (ZMODEM) Resume interrupted file transfer. If the source file is longer than the destination file, the transfer commences at the offset in the source file that equals the length of the destination file.</dd>
-<dt><code>-s HH:MM, &#8211;stop-at HH:MM</code></dt>
+<dt><code>-s HH:MM, --stop-at HH:MM</code></dt>
 <dd> Stop transmission at <code>HH </code> hours, <code>MM</code> minutes. Another variant, using <code>+N </code> instead of <code>HH:MM,</code> stops transmission in <code>N</code> seconds.</dd>
-<dt><code>-S, &#8211;timesync</code></dt>
+<dt><code>-S, --timesync</code></dt>
 <dd> enable timesync protocol support. See timesync.doc for further information. </dd>
 <p> This option is incompatible with standard zmodem. Use it with care.</p>
-<dt><code>&#8211;syslog[=off]</code></dt>
+<dt><code>--syslog[=off]</code></dt>
 <dd> turn syslogging on or off. the default is set at configure time. This option is ignored if no syslog support is compiled in.</dd>
-<dt><code>-t TIM, &#8211;timeout TIM</code></dt>
+<dt><code>-t TIM, --timeout TIM</code></dt>
 <dd> Change timeout to <i>TIM</i> tenths of seconds.</dd>
-<dt><code>-T, &#8211;turbo</code></dt>
+<dt><code>-T, --turbo</code></dt>
 <dd> Do not escape certain characters (^P, ^P|0x80, telenet escape sequence [CR + @]). This improves performance by about 1 percent and shouldn&#8217;t hurt in the normal case (but be careful &#8211; ^P might be useful if connected through a terminal server).</dd>
-<dt><code>&#8211;tcp</code></dt>
+<dt><code>--tcp</code></dt>
 <dd> Try to initiate a TCP/IP connection. lsz will ask the receiving zmodem to open a TCP/IP connection. All handshaking (which address / port to use) will be done by the zmodem programs. </dd>
 <p> You will normally not want to use this option as lrzsz is the only zmodem which understands what to do (private extension). You might want to use this option if the two programs are connected (stdin/out) over a slow or bad (not 8bit clean) network connection. </p>
 <p> Use of this option imposes a security risk, somebody else could connect to the port in between. See <code>SECURITY</code> for details.</p>
-<dt><code>&#8211;tcp-client ADDRESS:PORT</code></dt>
+<dt><code>--tcp-client ADDRESS:PORT</code></dt>
 <dd> Act as a tcp/ip client: Connect to the given port. </dd>
-<p> See <code>&#8211;tcp-server</code> for more information. </p>
-<dt><code>&#8211;tcp-server</code></dt>
+<p> See <code>--tcp-server</code> for more information. </p>
+<dt><code>--tcp-server</code></dt>
 <dd> Act as a server: Open a socket, print out what to do, wait for connection. </dd>
-<p> You will normally not want to use this option as lrzsz is the only zmodem which understands what to do (private extension). You might want to use this if you have to use zmodem (for which reason whatever), and cannot use the <code>&#8211;tcp</code> option of <i>lsz</i> (perhaps because your telnet doesn&#8217;t allow to spawn a local program with stdin/stdout connected to the remote side). </p>
-<p> If you use this option you have to start <i>lsz</i> with the <code>&#8211;tcp-client ADDRESS:PORT</code> option. <i>lrz will print the address and port on startup.</i> </p>
+<p> You will normally not want to use this option as lrzsz is the only zmodem which understands what to do (private extension). You might want to use this if you have to use zmodem (for which reason whatever), and cannot use the <code>--tcp</code> option of <i>lsz</i> (perhaps because your telnet doesn&#8217;t allow to spawn a local program with stdin/stdout connected to the remote side). </p>
+<p> If you use this option you have to start <i>lsz</i> with the <code>--tcp-client ADDRESS:PORT</code> option. <i>lrz will print the address and port on startup.</i> </p>
 <p> Use of this option imposes a security risk, somebody else could connect to the port in between. See <code>SECURITY</code> for details. </p>
 <dt><code>-u</code></dt>
 <dd> Unlink the file after successful transmission.</dd>
-<dt><code>-U, &#8211;unrestrict</code></dt>
+<dt><code>-U, --unrestrict</code></dt>
 <dd> Turn off restricted mode (this is not possible if running under a restricted shell).</dd>
-<dt><code>-w N, &#8211;windowsize N</code></dt>
+<dt><code>-w N, --windowsize N</code></dt>
 <dd> Limit the transmit window size to N bytes (ZMODEM).</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Verbose output to stderr. More v&#8217;s generate more output.</dd>
-<dt><code>-X, &#8211;xmodem</code></dt>
+<dt><code>-X, --xmodem</code></dt>
 <dd> use XMODEM protocol.</dd>
-<dt><code>-y, &#8211;overwrite</code></dt>
+<dt><code>-y, --overwrite</code></dt>
 <dd> Instruct a ZMODEM receiving program to overwrite any existing file with the same name.</dd>
-<dt><code>-Y, &#8211;overwrite-or-skip</code></dt>
+<dt><code>-Y, --overwrite-or-skip</code></dt>
 <dd> Instruct a ZMODEM receiving program to overwrite any existing file with the same name, and to skip any source files that do have a file with the same pathname on the destination system.</dd>
-<dt><code>&#8211;ymodem</code></dt>
+<dt><code>--ymodem</code></dt>
 <dd> use ZMODEM protocol.</dd>
-<dt><code>-Z, &#8211;zmodem</code></dt>
+<dt><code>-Z, --zmodem</code></dt>
 <dd> use ZMODEM protocol.</dd></dl>
 <h2>SECURITY</h2>
 <p> Restricted mode restricts pathnames to the current directory and PUBDIR (usually /var/spool/uucppublic) and/or subdirectories thereof, and disables remote command execution. </p>
@@ -145,7 +144,7 @@ description: "sx, sb, sz – XMODEM, YMODEM, ZMODEM file send"
 <p> Restricted mode can be turned of with the <code>U</code> option if not running under a restricted shell. </p>
 <dl>
 <dt>Use of the</dt>
-<dd> <code>&#8211;tcp-client</code> or <code>&#8211;tcp-server</code> options imposes a security risk, as somebody else could connect to the port before you do it, and grab your data. If there&#8217;s strong demand for a more secure mode i might introduce some sort of password challenge. </dd>
+<dd> <code>--tcp-client</code> or <code>--tcp-server</code> options imposes a security risk, as somebody else could connect to the port before you do it, and grab your data. If there&#8217;s strong demand for a more secure mode i might introduce some sort of password challenge. </dd>
 </dl>
 <h2>ENVIRONMENT</h2>
 <dl>
@@ -165,12 +164,12 @@ description: "sx, sb, sz – XMODEM, YMODEM, ZMODEM file send"
  Send only the .c and .h files that exist on both systems, and are newer on the sending system than the corresponding version on the receiving system, converting Unix to DOS text format.<br/>
  <code>$ sz -\Yan file1.c file2.c file3.c foo.h baz.h</code> (for VMS) </p>
 <p> <code>ZMODEM Command Download</code> (Unix to Professional-YAM) </p>
-<p>&nbsp;<wbr>cpszall:all<br/>
-&nbsp;<wbr>sz -c&nbsp;<wbr>&quot;c:;cd&nbsp;<wbr>/yam/dist&quot;<br/>
-&nbsp;<wbr>sz -ya&nbsp;<wbr>$(YD)/*.me<br/>
-&nbsp;<wbr>sz -yqb y*.exe<br/>
-&nbsp;<wbr>sz -c&nbsp;<wbr>&quot;cd&nbsp;<wbr>/yam&quot;<br/>
-&nbsp;<wbr>sz -i&nbsp;<wbr>&quot;!insms&quot;<br/>
+<p>&nbsp;cpszall:all<br/>
+&nbsp;sz -c&nbsp;&quot;c:;cd&nbsp;/yam/dist&quot;<br/>
+&nbsp;sz -ya&nbsp;$(YD)/*.me<br/>
+&nbsp;sz -yqb y*.exe<br/>
+&nbsp;sz -c&nbsp;&quot;cd&nbsp;/yam&quot;<br/>
+&nbsp;sz -i&nbsp;&quot;!insms&quot;<br/>
  This Makefile fragment uses <code>sz</code> to issue commands to Professional-YAM to change current disk and directory. Next, <code>sz</code> transfers the <i>.me</i> files from the $YD directory, commanding the receiver to overwrite the old files and to convert from Unix end of line conventions to PC-DOS conventions. The third line transfers some <i>.exe</i> files. The fourth and fifth lines command Pro-YAM to change directory and execute a PC-DOS batch file <i>insms .</i> Since the batch file takes considerable time, the <code>-i</code> form is used to allow <code>sz</code> to exit immediately. </p>
 <p> <code>XMODEM File Transfer</code> (Unix to Crosstalk)<br/>
  % <code>sx -a foo.c</code><br/>

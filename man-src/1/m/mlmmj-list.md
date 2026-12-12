@@ -24,6 +24,5 @@ description: "mlmmj-list – list people / subscribers associated with a list"
 <h2>AUTHORS</h2>
 <dd>This manual page was written by the following person:</dd>
 <dl>
-<dt>
-</dt><dd>Mads Martin J&oslash;rgensen &lt;mmj [at] mmj.dk&gt; </dd>
+<dd>Mads Martin J&oslash;rgensen &lt;mmj [at] mmj.dk&gt; </dd>
 </dl>

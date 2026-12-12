@@ -8,43 +8,31 @@ url: "/docs/linux/man/1-fontforge/"
 description: "fontforge – create and modify PostScript, TrueType and SVG fonts"
 ---
 
-<p> <code>fontforge &#8211; create and modify PostScript, TrueType and SVG fonts</code></p>
+<p> <code>fontforge -- create and modify PostScript, TrueType and SVG fonts</code></p>
 <h2>SYNOPSIS</h2>
 <p> <code>fontforge</code> [<code>-c</code> <i>string</i>] [<code>-cmap</code> <i>maptype</i>] [<code>-depth</code> <i>pixeld</i>] [<code>-display</code> <i>str</i>] [<code>-lang=ff</code>] [<code>-lang=py</code>] [<code>-last</code>] [<code>-library-status</code>] [<code>-help</code>] [<code>-keyboard</code> <i>ktype</i>] [<code>-new</code>] [<code>-nosplash</code>] [<code>-recover</code> <i>mode</i>] [<code>-script</code> <i>file</i>] [<code>-sync</code>] [<code>-usage</code>] [<code>-vc</code> <i>vclass</i>] [<code>-version</code>] <i>fontfile &#8230;</i></p>
 <h2>DESCRIPTION</h2>
 <p> The program <i>fontforge</i> allows you to create and modify font files, accepting input in the following formats (with associated file extensions appearing in parentheses):</p>
 <dl>
 <dt>Glyph Bitmap Distribution (.bdf)</dt>
-<dd>
-</dd><dt>Macintosh resource fonts (.dfont, .bin, .hqx)</dt>
-<dd>
-</dd><dt>OpenType (.otf)</dt>
-<dd>
-</dd><dt><i>fontforge</i> spline font database (.sfd)</dt>
-<dd>
-</dd><dt>POSTSCRIPT, which includes:</dt>
-<dd>
-</dd><dl>
+<dt>Macintosh resource fonts (.dfont, .bin, .hqx)</dt>
+<dt>OpenType (.otf)</dt>
+<dt><i>fontforge</i> spline font database (.sfd)</dt>
+<dt>POSTSCRIPT, which includes:</dt>
+<dl>
 <dl>
 <dt>ASCII format (.pfa)</dt>
-<dd>
-</dd><dt>Binary format (.pfb)</dt>
-<dd>
-</dd><dt>CID-keyed fonts, Adobe convention used primarily for Asian characters (.cid, .otf)</dt>
-<dd>
-</dd><dt>POSTSCRIPT Type 0 (.ps)</dt>
-<dd>
-</dd><dt>POSTSCRIPT Type 3 (.ps)</dt>
-<dd></dd></dl>
+<dt>Binary format (.pfb)</dt>
+<dt>CID-keyed fonts, Adobe convention used primarily for Asian characters (.cid, .otf)</dt>
+<dt>POSTSCRIPT Type 0 (.ps)</dt>
+<dt>POSTSCRIPT Type 3 (.ps)</dt>
+</dl>
 </dl>
 <dt>Scaleable vector graphics fonts (.svg)</dt>
-<dd>
-</dd><dt>TeX bitmap (.pk)</dt>
-<dd>
-</dd><dt>TrueType (.ttf, .ttc)</dt>
-<dd>
-</dd><dt>X11 bitmap (.pcf)</dt>
-<dd></dd></dl>
+<dt>TeX bitmap (.pk)</dt>
+<dt>TrueType (.ttf, .ttc)</dt>
+<dt>X11 bitmap (.pcf)</dt>
+</dl>
 <p> If the argument list contains a font file name (or several), <i>fontforge</i> opens a <code>fontview</code> window for each font displaying the characters of the that font. In the absence of options or arguments, the program opens a file-picker window, allowing you to browse your disk to find a font file, or create a new one. </p>
 <p> This manual page is intended only as a rudimentary overview; see the HTML Users Manual for more complete information.</p>
 <h2>OPTIONS</h2>
@@ -140,7 +128,7 @@ description: "fontforge – create and modify PostScript, TrueType and SVG fonts
 <p> The HTML version of the <i>fontforge</i> manual, available online at:</p>
 <dl>
 <dt><a rel="nofollow" href="http://fontforge.sourceforge.net/">http://fontforge.sourceforge.net/</a></dt>
-<dd></dd></dl>
+</dl>
 <h2>NOTE</h2>
 <p> <code>fontforge</code> used to be called <code>pfaedit.</code></p>
 <h2>AUTHOR</h2>
@@ -148,6 +136,5 @@ description: "fontforge – create and modify PostScript, TrueType and SVG fonts
 <h2>BUGS</h2>
 <p> Undoubtedly many, but unknown and ever changing. See</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://fontforge.sourceforge.net/#known-bugs">http://fontforge.sourceforge.net/#known-bugs</a> for a current list. </dd>
+<dd> <a rel="nofollow" href="http://fontforge.sourceforge.net/#known-bugs">http://fontforge.sourceforge.net/#known-bugs</a> for a current list. </dd>
 </dl>

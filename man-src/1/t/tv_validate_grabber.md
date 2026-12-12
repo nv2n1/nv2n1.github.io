@@ -17,8 +17,8 @@ description: "tv_validate_grabber – Validate that an xmltv grabber works corre
 <p> tv_validate_grabber does not assume that the grabber is written in perl. The command does not have to be a single executable, it can also be a complete command-line: </p>
 <p> tv_validate_grabber &#8220;perl -I lib grab/new/tv_grab_new&#8221;</p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;config-file &lt;configfile</code>&gt; Use the specified file as configuration file for the grabber. If the file does not exist, the grabber is run with &#8211;configure to create it. Default is to always run the grabber with &#8211;configure first and store the configuration in a temporary file. </p>
-<p> <code>&#8211;keep-files</code> Do not delete the output-files generated during the validation.</p>
+<p> <code>--config-file &lt;configfile</code>&gt; Use the specified file as configuration file for the grabber. If the file does not exist, the grabber is run with &#8211;configure to create it. Default is to always run the grabber with &#8211;configure first and store the configuration in a temporary file. </p>
+<p> <code>--keep-files</code> Do not delete the output-files generated during the validation.</p>
 <h2>AUTHOR</h2>
 <p> Mattias Holmlund, mattias -at- holmlund -dot- se.</p>
 <h2>COPYRIGHT</h2>

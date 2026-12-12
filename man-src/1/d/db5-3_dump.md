@@ -17,8 +17,7 @@ description: "db5.3_dump – Write database to flat-text format"
 <dt><code>-d</code></dt>
 <dd>Dump the specified database in a format helpful for debugging the Berkeley DB library routines.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>a</dt>
 <dd>Display all information.</dd>
 <dt>h</dt>

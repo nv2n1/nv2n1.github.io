@@ -70,8 +70,7 @@ description: "nss_ldap – LDAP nameservice provider"
 <dt><code>tls_key &lt;key_file&gt;</code></dt>
 <dd>Specifies the path to the file containing the private key for client TLS authentication.</dd>
 <dt>The following configuration options apply to nss_ldap only:</dt>
-<dd>
-</dd><dt><code>bind_policy &lt;hard_open|hard_init|soft&gt;</code></dt>
+<dt><code>bind_policy &lt;hard_open|hard_init|soft&gt;</code></dt>
 <dd>Specifies the policy to use for reconnecting to an unavailable <i>LDAP</i> server. The default is <code>hard_open,</code> which reconnects if opening the connection to the directory server failed. By contrast, <code>hard_init</code> reconnects if initializing the connection failed. Initializing may not actually contact the directory server, and it is possible that a malformed configuration file will trigger reconnection. If <code>soft</code> is specified, then <code>nss_ldap</code> will return immediately on server failure. All &quot;hard&quot; reconnect policies block with exponential backoff before retrying.</dd>
 <dt><code>nss_connect_policy &lt;persist|oneshot&gt;</code></dt>
 <dd>Determines whether nss_ldap persists connections. The default is for the connection to the LDAP server to remain open after the first request.</dd>
@@ -118,6 +117,6 @@ description: "nss_ldap – LDAP nameservice provider"
 <h2>Files</h2>
 <dl>
 <dt>/etc/ldap.conf, /etc/ldap.secret, /etc/nsswitch.conf</dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-nsswitch-conf/">nsswitch.conf</a></code>(5) </p>

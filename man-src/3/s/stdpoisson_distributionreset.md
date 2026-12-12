@@ -4,6 +4,7 @@ name: "stdpoisson_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpoisson_distributionreset/"
+description: "std::poisson_distribution<IntType>::reset - std::poisson_distribution<IntType>::reset"
 ---
 
 std::poisson_distribution&lt;IntType&gt;::reset - std::poisson_distribution&lt;IntType&gt;::reset

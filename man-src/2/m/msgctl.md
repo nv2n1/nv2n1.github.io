@@ -20,16 +20,16 @@ int msgctl(int msqid, int cmd, struct msqid_ds *buf);
 <p> <code>msgctl</code>() performs the control operation specified by <i>cmd</i> on the System V message queue with identifier <i>msqid</i>. </p>
 <p> The <i>msqid_ds</i> data structure is defined in <i>&lt;sys/msg.h&gt;</i> as follows: </p>
 <p> struct msqid_ds {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct ipc_perm msg_perm;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Ownership and permissions&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;msg_stime;&nbsp;<wbr>&nbsp;/*&nbsp;Time of last&nbsp;<a href="/docs/linux/man/2-msgsnd/">msgsnd</a>(2)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;msg_rtime;&nbsp;<wbr>&nbsp;/*&nbsp;Time of last&nbsp;<a href="/docs/linux/man/2-msgrcv/">msgrcv</a>(2)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;msg_ctime;&nbsp;<wbr>&nbsp;/*&nbsp;Time of creation or last<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;modification by msgctl()&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned long&nbsp;<wbr>&nbsp;<wbr>&nbsp;msg_cbytes;&nbsp;/*&nbsp;#&nbsp;of bytes in queue&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;msgqnum_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;msg_qnum;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;#&nbsp;number of messages in queue&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;msglen_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;msg_qbytes;&nbsp;/*&nbsp;Maximum&nbsp;#&nbsp;of bytes in queue&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;msg_lspid;&nbsp;<wbr>&nbsp;/*&nbsp;PID of last&nbsp;<a href="/docs/linux/man/2-msgsnd/">msgsnd</a>(2)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;msg_lrpid;&nbsp;<wbr>&nbsp;/*&nbsp;PID of last&nbsp;<a href="/docs/linux/man/2-msgrcv/">msgrcv</a>(2)&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;struct ipc_perm msg_perm;&nbsp;&nbsp;&nbsp;/*&nbsp;Ownership and permissions&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;time_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;msg_stime;&nbsp;&nbsp;/*&nbsp;Time of last&nbsp;<a href="/docs/linux/man/2-msgsnd/">msgsnd</a>(2)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;time_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;msg_rtime;&nbsp;&nbsp;/*&nbsp;Time of last&nbsp;<a href="/docs/linux/man/2-msgrcv/">msgrcv</a>(2)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;time_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;msg_ctime;&nbsp;&nbsp;/*&nbsp;Time of creation or last<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;modification by msgctl()&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned long&nbsp;&nbsp;&nbsp;msg_cbytes;&nbsp;/*&nbsp;#&nbsp;of bytes in queue&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;msgqnum_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;msg_qnum;&nbsp;&nbsp;&nbsp;/*&nbsp;#&nbsp;number of messages in queue&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;msglen_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;msg_qbytes;&nbsp;/*&nbsp;Maximum&nbsp;#&nbsp;of bytes in queue&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;pid_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;msg_lspid;&nbsp;&nbsp;/*&nbsp;PID of last&nbsp;<a href="/docs/linux/man/2-msgsnd/">msgsnd</a>(2)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;pid_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;msg_lrpid;&nbsp;&nbsp;/*&nbsp;PID of last&nbsp;<a href="/docs/linux/man/2-msgrcv/">msgrcv</a>(2)&nbsp;*/ }; </p>
 <p> The fields of the <i>msgid_ds</i> structure are as follows:</p>
 <dl>
 <dt><i>msg_perm</i></dt>
@@ -52,13 +52,13 @@ int msgctl(int msqid, int cmd, struct msqid_ds *buf);
 <dd> ID of the process that performed the last <code><a href="/docs/linux/man/2-msgrcv/">msgrcv</a></code>(2) system call.</dd></dl>
 <p> The <i>ipc_perm</i> structure is defined as follows (the highlighted fields are settable using <code>IPC_SET</code>): </p>
 <p> struct ipc_perm {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;key_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__key;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Key supplied to&nbsp;<a href="/docs/linux/man/2-msgget/">msgget</a>(2)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uid_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>uid</code>;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Effective UID of owner&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gid_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>gid</code>;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Effective GID of owner&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uid_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cuid;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Effective UID of creator&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gid_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cgid;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Effective GID of creator&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short&nbsp;<code>mode</code>;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Permissions&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short&nbsp;__seq;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Sequence number&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;key_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__key;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Key supplied to&nbsp;<a href="/docs/linux/man/2-msgget/">msgget</a>(2)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uid_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>uid</code>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Effective UID of owner&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;gid_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>gid</code>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Effective GID of owner&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uid_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cuid;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Effective UID of creator&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;gid_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cgid;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Effective GID of creator&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned short&nbsp;<code>mode</code>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Permissions&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned short&nbsp;__seq;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Sequence number&nbsp;*/ }; </p>
 <p> The least significant 9 bits of the <i>mode</i> field of the <i>ipc_perm</i> structure define the access permissions for the message queue. The permission bits are as follows: </p>
 <table>
 <tr VALIGN=top>
@@ -99,37 +99,33 @@ int msgctl(int msqid, int cmd, struct msqid_ds *buf);
 <dd> Copy information from the kernel data structure associated with <i>msqid</i> into the <i>msqid_ds</i> structure pointed to by <i>buf</i>. The caller must have read permission on the message queue.</dd>
 <dt><code>IPC_SET</code></dt>
 <dd> Write the values of some members of the <i>msqid_ds</i> structure pointed to by <i>buf</i> to the kernel data structure associated with this message queue, updating also its <i>msg_ctime</i> member.</dd>
-<dt>
-</dt><dd> The following members of the structure are updated: <i>msg_qbytes</i>, <i>msg_perm.uid</i>, <i>msg_perm.gid</i>, and (the least significant 9 bits of) <i>msg_perm.mode</i>.</dd>
-<dt>
-</dt><dd> The effective UID of the calling process must match the owner (<i>msg_perm.uid</i>) or creator (<i>msg_perm.cuid</i>) of the message queue, or the caller must be privileged. Appropriate privilege (Linux: the <code>CAP_SYS_RESOURCE</code> capability) is required to raise the <i>msg_qbytes</i> value beyond the system parameter <code>MSGMNB</code>.</dd>
+<dd> The following members of the structure are updated: <i>msg_qbytes</i>, <i>msg_perm.uid</i>, <i>msg_perm.gid</i>, and (the least significant 9 bits of) <i>msg_perm.mode</i>.</dd>
+<dd> The effective UID of the calling process must match the owner (<i>msg_perm.uid</i>) or creator (<i>msg_perm.cuid</i>) of the message queue, or the caller must be privileged. Appropriate privilege (Linux: the <code>CAP_SYS_RESOURCE</code> capability) is required to raise the <i>msg_qbytes</i> value beyond the system parameter <code>MSGMNB</code>.</dd>
 <dt><code>IPC_RMID</code></dt>
 <dd> Immediately remove the message queue, awakening all waiting reader and writer processes (with an error return and <i>errno</i> set to <code>EIDRM</code>). The calling process must have appropriate privileges or its effective user ID must be either that of the creator or owner of the message queue. The third argument to <code>msgctl</code>() is ignored in this case.</dd>
 <dt><code>IPC_INFO</code> (Linux-specific)</dt>
 <dd> Return information about system-wide message queue limits and parameters in the structure pointed to by <i>buf</i>. This structure is of type <i>msginfo</i> (thus, a cast is required), defined in <i>&lt;sys/msg.h&gt;</i> if the <code>_GNU_SOURCE</code> feature test macro is defined:</dd>
-<dt>
-</dt><dd> struct msginfo {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int msgpool;&nbsp;/*&nbsp;Size in kibibytes of buffer pool<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;used to hold message data;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unused within kernel&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int msgmap;&nbsp;<wbr>&nbsp;/*&nbsp;Maximum number of entries in message<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;map;&nbsp;unused within kernel&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int msgmax;&nbsp;<wbr>&nbsp;/*&nbsp;Maximum number of bytes that can be<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;written in a single message&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int msgmnb;&nbsp;<wbr>&nbsp;/*&nbsp;Maximum number of bytes that can be<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;written to queue;&nbsp;used to initialize<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;msg_qbytes during queue creation<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(<a href="/docs/linux/man/2-msgget/">msgget</a>(2))&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int msgmni;&nbsp;<wbr>&nbsp;/*&nbsp;Maximum number of message queues&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int msgssz;&nbsp;<wbr>&nbsp;/*&nbsp;Message segment size;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unused within kernel&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int msgtql;&nbsp;<wbr>&nbsp;/*&nbsp;Maximum number of messages on all queues<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;in system;&nbsp;unused within kernel&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short msgseg;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Maximum number of segments;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unused within kernel&nbsp;*/ };</dd>
-<dt>
-</dt><dd> The <i>msgmni</i>, <i>msgmax</i>, and <i>msgmnb</i> settings can be changed via <i>/proc</i> files of the same name; see <code><a href="/docs/linux/man/5-proc/">proc</a></code>(5) for details.</dd>
+<dd> struct msginfo {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int msgpool;&nbsp;/*&nbsp;Size in kibibytes of buffer pool<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;used to hold message data;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unused within kernel&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int msgmap;&nbsp;&nbsp;/*&nbsp;Maximum number of entries in message<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;map;&nbsp;unused within kernel&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int msgmax;&nbsp;&nbsp;/*&nbsp;Maximum number of bytes that can be<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;written in a single message&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int msgmnb;&nbsp;&nbsp;/*&nbsp;Maximum number of bytes that can be<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;written to queue;&nbsp;used to initialize<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;msg_qbytes during queue creation<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<a href="/docs/linux/man/2-msgget/">msgget</a>(2))&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int msgmni;&nbsp;&nbsp;/*&nbsp;Maximum number of message queues&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int msgssz;&nbsp;&nbsp;/*&nbsp;Message segment size;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unused within kernel&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int msgtql;&nbsp;&nbsp;/*&nbsp;Maximum number of messages on all queues<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in system;&nbsp;unused within kernel&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned short msgseg;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Maximum number of segments;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unused within kernel&nbsp;*/ };</dd>
+<dd> The <i>msgmni</i>, <i>msgmax</i>, and <i>msgmnb</i> settings can be changed via <i>/proc</i> files of the same name; see <code><a href="/docs/linux/man/5-proc/">proc</a></code>(5) for details.</dd>
 <dt><code>MSG_INFO</code> (Linux-specific)</dt>
 <dd> Return a <i>msginfo</i> structure containing the same information as for <code>IPC_INFO</code>, except that the following fields are returned with information about system resources consumed by message queues: the <i>msgpool</i> field returns the number of message queues that currently exist on the system; the <i>msgmap</i> field returns the total number of messages in all queues on the system; and the <i>msgtql</i> field returns the total number of bytes in all messages in all queues on the system.</dd>
 <dt><code>MSG_STAT</code> (Linux-specific)</dt>

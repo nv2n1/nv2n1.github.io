@@ -75,18 +75,15 @@ description: "makedefs – Postfix makefile configuration utility"
 <dd> Override the filename suffix (typically, &quot;.so&quot;) for Postfix dynamically-linked libraries and database plugins. </dd>
 <p> This feature was introduced with Postfix 3.0.</p>
 <dt><code>shared=yes</code></dt>
-<dd>
-</dd><dt><code>shared=no</code></dt>
+<dt><code>shared=no</code></dt>
 <dd> Enable (disable) Postfix builds with dynamically-linked libraries typically named $shlib_directory/libpostfix-*.so.*. </dd>
 <p> This feature was introduced with Postfix 3.0.</p>
 <dt><code>dynamicmaps=yes</code></dt>
-<dd>
-</dd><dt><code>dynamicmaps=no</code></dt>
+<dt><code>dynamicmaps=no</code></dt>
 <dd> Enable (disable) Postfix builds with the configuration file $meta_directory/dynamicmaps.cf and dynamically-loadable database plugins typically named postfix-*.so.*. The setting &quot;dynamicmaps=yes&quot; implicitly enables Postfix dynamically-linked libraries. </dd>
 <p> This feature was introduced with Postfix 3.0.</p>
 <dt><code>pie=yes</code></dt>
-<dd>
-</dd><dt><code>pie=no</code></dt>
+<dt><code>pie=no</code></dt>
 <dd> Enable (disable) Postfix builds with position-independent executables, on platforms where this is supported. </dd>
 <p> This feature was introduced with Postfix 3.0.</p>
 <dt><i>installation_parameter</i><code>=</code><i>value</i>&#8230;</dt>

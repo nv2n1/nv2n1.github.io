@@ -23,7 +23,7 @@ xcb_list_installed_colormaps_cookie_t xcb_list_installed_colormaps(xcb_connectio
 } <code>xcb_list_installed_colormaps_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_list_installed_colormaps_reply_t *<code>xcb_list_installed_colormaps_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_list_installed_colormaps_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_list_installed_colormaps_reply_t *<code>xcb_list_installed_colormaps_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_list_installed_colormaps_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>xcb_colormap_t *<code>xcb_list_installed_colormaps_cmaps</code>(const xcb_list_installed_colormaps_request_t *<i>reply</i>);</dd>

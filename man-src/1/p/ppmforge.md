@@ -70,8 +70,7 @@ description: "ppmforge – fractal forgeries of clouds, planets, and starry skie
 <dd> Peitgen, H.-O., and Saupe, D. eds., The Science Of Fractal Images, New York: Springer Verlag, 1988.</dd></dl>
 <h2>AUTHOR</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 John Walker
 Autodesk SA

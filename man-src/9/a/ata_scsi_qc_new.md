@@ -13,8 +13,7 @@ description: "ata_scsi_qc_new – acquire new ata_queued_cmd reference"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>ATA device to which the new command is attached</dd></dl>
+<dd>ATA device to which the new command is attached</dd></dl>
 <p> <i>cmd</i></p>
 <dl>
 <dd>SCSI command that originated this ATA command</dd></dl>

@@ -19,9 +19,9 @@ description: "dpkg-distaddfile – add entries to debian/files"
 <dl>
 <dt><code>-f</code><i>files-list-file</i></dt>
 <dd> Read or write the list of files to be uploaded here, rather than using <code>debian/files</code>.</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Show the usage message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version and exit.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>

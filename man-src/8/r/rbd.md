@@ -15,52 +15,52 @@ description: "rbd – manage rados block device (RBD) images"
 <p><code>rbd</code> is a utility for manipulating rados block device (RBD) images, used by the Linux rbd driver and the rbd storage driver for Qemu/KVM. RBD images are simple block devices that are striped over objects and stored in a RADOS object store. The size of the objects the image is striped over must be a power of two.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-c ceph.conf, &#8211;conf ceph.conf</code></dt>
+<dt><code>-c ceph.conf, --conf ceph.conf</code></dt>
 <dd>Use ceph.conf configuration file instead of the default /etc/ceph/ceph.conf to determine monitor addresses during startup.</dd>
 <dt><code>-m monaddress[:port]</code></dt>
 <dd>Connect to specified monitor (instead of looking through ceph.conf).</dd>
-<dt><code>-p pool, &#8211;pool pool</code></dt>
+<dt><code>-p pool, --pool pool</code></dt>
 <dd>Interact with the given pool. Required by most commands.</dd>
-<dt><code>&#8211;no-progress</code></dt>
+<dt><code>--no-progress</code></dt>
 <dd>Do not output progress information (goes to standard error by default for some commands).</dd></dl>
 <h2>Parameters</h2>
 <dl>
-<dt><code>&#8211;image-format format</code></dt>
+<dt><code>--image-format format</code></dt>
 <dd>Specifies which object layout to use. The default is 1.</dd>
 <dt>&bull;</dt>
 <dd>format 1 &#8211; Use the original format for a new rbd image. This format is understood by all versions of librbd and the kernel rbd module, but does not support newer features like cloning.</dd>
 <dt>&bull;</dt>
 <dd>format 2 &#8211; Use the second rbd format, which is supported by librbd and kernel since version 3.11 (except for striping). This adds support for cloning and is more easily extensible to allow more features in the future.</dd>
-<dt><code>&#8211;size size-in-mb</code></dt>
+<dt><code>--size size-in-mb</code></dt>
 <dd>Specifies the size (in megabytes) of the new rbd image.</dd>
-<dt><code>&#8211;order bits</code></dt>
+<dt><code>--order bits</code></dt>
 <dd>Specifies the object size expressed as a number of bits, such that the object size is <code>1 &lt;&lt; order</code>. The default is 22 (4 MB).</dd>
-<dt><code>&#8211;stripe-unit size-in-bytes</code></dt>
+<dt><code>--stripe-unit size-in-bytes</code></dt>
 <dd>Specifies the stripe unit size in bytes. See striping section (below) for more details.</dd>
-<dt><code>&#8211;stripe-count num</code></dt>
+<dt><code>--stripe-count num</code></dt>
 <dd>Specifies the number of objects to stripe over before looping back to the first object. See striping section (below) for more details.</dd>
-<dt><code>&#8211;snap snap</code></dt>
+<dt><code>--snap snap</code></dt>
 <dd>Specifies the snapshot name for the specific operation.</dd>
-<dt><code>&#8211;id username</code></dt>
+<dt><code>--id username</code></dt>
 <dd>Specifies the username (without the <code>client.</code> prefix) to use with the map command.</dd>
-<dt><code>&#8211;keyfile filename</code></dt>
+<dt><code>--keyfile filename</code></dt>
 <dd>Specifies a file containing the secret to use with the map command. If not specified, <code>client.admin</code> will be used by default.</dd>
-<dt><code>&#8211;keyring filename</code></dt>
+<dt><code>--keyring filename</code></dt>
 <dd>Specifies a keyring file containing a secret for the specified user to use with the map command. If not specified, the default keyring locations will be searched.</dd>
-<dt><code>&#8211;shared tag</code></dt>
+<dt><code>--shared tag</code></dt>
 <dd>Option for <i>lock add</i> that allows multiple clients to lock the same image if they use the same tag. The tag is an arbitrary string. This is useful for situations where an image must be open from more than one client at once, like during live migration of a virtual machine, or for use underneath a clustered filesystem.</dd>
-<dt><code>&#8211;format format</code></dt>
+<dt><code>--format format</code></dt>
 <dd>Specifies output formatting (default: plain, json, xml)</dd>
-<dt><code>&#8211;pretty-format</code></dt>
+<dt><code>--pretty-format</code></dt>
 <dd>Make json or xml formatted output more human-readable.</dd>
-<dt><code>-o map-options, &#8211;options map-options</code></dt>
+<dt><code>-o map-options, --options map-options</code></dt>
 <dd>Specifies which options to use when mapping an image. map-options is a comma-separated string of options (similar to <a href="/docs/linux/man/8-mount/">mount</a>(8) mount options). See map options section below for more details.</dd>
-<dt><code>&#8211;read-only</code></dt>
+<dt><code>--read-only</code></dt>
 <dd>Map the image read-only. Equivalent to -o ro.</dd>
-<dt><code>&#8211;image-features features</code></dt>
+<dt><code>--image-features features</code></dt>
 <dd>Specifies which RBD format 2 features are to be enabled when creating an image. The numbers from the desired features below should be added to compute the parameter value: </dd>
 <p> +1: layering support +2: striping v2 support +4: exclusive locking support +8: object map support</p>
-<dt><code>&#8211;image-shared</code></dt>
+<dt><code>--image-shared</code></dt>
 <dd>Specifies that the image will be used concurrently by multiple clients. This will disable features that are dependent upon exclusive ownership of the image.</dd></dl>
 <h2>Commands</h2>
 <dl>

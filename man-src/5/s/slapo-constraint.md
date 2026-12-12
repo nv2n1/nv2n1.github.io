@@ -25,10 +25,9 @@ description: "slapo-constraint – Attribute Constraint Overlay to slapd"
 <p> The <code>size</code> type can be used to enforce a limit on an attribute length, and the <code>count</code> type limits the number of values of an attribute. </p>
 <p> Extra parameters can occur in any order after those described above.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>&lt;extra&gt; : restrict=&lt;uri&gt;</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>This extra parameter allows to restrict the application of the corresponding constraint only to entries that match the <i>base</i>, <i>scope</i> and <i>filter</i> portions of the LDAP URI. The <i>base</i>, if present, must be within the naming context of the database. The <i>scope</i> is only used when the <i>base</i> is present; it defaults to <code>base</code>. The other parameters of the URI are not allowed.</dd></dl>

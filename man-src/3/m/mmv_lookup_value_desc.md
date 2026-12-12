@@ -11,7 +11,7 @@ description: "mmv_lookup_value_desc – find a value in the Memory Mapped Value 
 <h2>C Synopsis</h2>
 <p><code> #include &lt;pcp/pmapi.h&gt;<br/>
  #include &lt;pcp/mmv_stats.h&gt; </p>
-<p> pmAtomValue *mmv_lookup_value_desc(void *</code><i>addr</i>, const char *<i>metric</i>, const char&nbsp;<wbr>*<i>inst</i>); </p>
+<p> pmAtomValue *mmv_lookup_value_desc(void *</code><i>addr</i>, const char *<i>metric</i>, const char&nbsp;*<i>inst</i>); </p>
 <p> cc &#8230; -lpcp_mmv -lpcp</p>
 <h2>Description</h2>
 <p><code>mmv_lookup_value_desc</code> searches for the value of the instance identified by the external instance name <i>inst</i> of the metric <i>metric</i> in the <code><a href="/docs/linux/man/5-mmv/">MMV</a></code>(5) file. <i>addr</i> is the address returned from <code>mmv_stats_init</code>(). </p>

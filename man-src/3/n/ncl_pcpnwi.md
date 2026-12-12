@@ -4,6 +4,7 @@ name: "ncl_pcpnwi"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_pcpnwi/"
+description: "PCPNWI - A function of type CHARACTER*16."
 ---
 
 PCPNWI - A function of type CHARACTER*16.

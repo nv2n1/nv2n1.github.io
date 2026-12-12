@@ -13,8 +13,7 @@ description: "ata_sg_init – Associate command with scatter-gather table."
 <h2>Arguments</h2>
 <p><i>qc</i></p>
 <dl>
-<dd>
-</dd><dd>Command to be associated</dd></dl>
+<dd>Command to be associated</dd></dl>
 <p> <i>sg</i></p>
 <dl>
 <dd>Scatter-gather table.</dd></dl>

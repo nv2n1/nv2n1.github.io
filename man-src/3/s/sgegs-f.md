@@ -33,7 +33,7 @@ description: "sgegs.f –"
  SGEGV should be used instead. See SGEGV for a description of the
  eigenvalues of the generalized nonsymmetric eigenvalue problem
  (GNEP).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOBVSL</i> </dd>
@@ -132,7 +132,7 @@ description: "sgegs.f –"
  =N+7: error return from SGGBAK (computing VSL)
  =N+8: error return from SGGBAK (computing VSR)
  =N+9: error return from SLASCL (various places)</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -15,7 +15,7 @@ description: "gnutls_protocol_list – API function"
 <h2>ARGUMENTS</h2>
 <dl>
 <dt> void</dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> Get a list of supported protocols, e.g. SSL 3.0, TLS 1.0 etc. </p>
 <p> This function is not thread safe.</p>

@@ -4,6 +4,7 @@ name: "consume_skb"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-consume_skb/"
+description: "consume_skb - free an skbuff"
 ---
 
 consume_skb - free an skbuff
@@ -15,7 +16,7 @@ consume_skb - free an skbuff
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to free</dd></dl>
+<dl><dd>buffer to free</dd></dl>
 
 <h2>Description</h2>
 

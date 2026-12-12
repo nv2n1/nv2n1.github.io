@@ -4,6 +4,7 @@ name: "key4-db"
 section: "5"
 letter: "k"
 url: "/docs/linux/man/5-key4-db/"
+description: "key4.db - NSS certificate database"
 ---
 
 key4.db - NSS certificate database

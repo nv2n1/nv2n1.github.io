@@ -4,6 +4,7 @@ name: "stdnumeric_limitsround_style"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnumeric_limitsround_style/"
+description: "std::numeric_limits<T>::round_style - std::numeric_limits<T>::round_style"
 ---
 
 std::numeric_limits&lt;T&gt;::round_style - std::numeric_limits&lt;T&gt;::round_style
@@ -68,11 +69,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;The decimal 0.1 is stored in a double as 0x1.999999999999ap-4 
-&nbsp;<wbr>&nbsp;The decimal 0.3 is stored in a double as 0x1.3333333333333p-2 
-&nbsp;<wbr>&nbsp;The rounding style is 1
+&nbsp;&nbsp;The decimal 0.1 is stored in a double as 0x1.999999999999ap-4 
+&nbsp;&nbsp;The decimal 0.3 is stored in a double as 0x1.3333333333333p-2 
+&nbsp;&nbsp;The rounding style is 1
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;indicates floating-point rounding modes 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;indicates floating-point rounding modes 
 float_round_style <i>(enum)</i> 

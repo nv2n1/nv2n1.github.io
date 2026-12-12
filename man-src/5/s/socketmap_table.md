@@ -10,10 +10,10 @@ description: "socketmap_table – Postfix socketmap table lookup client"
 <p>socketmap_table &#8211; Postfix socketmap table lookup client</p>
 <h2>Synopsis</h2>
 <pre><code>postmap -q &quot;</code><i>string</i><code>&quot; socketmap:inet:</code><i>host</i><code>:</code><i>port</i><code>:</code><i>name</i>
-<br>
+<br/>
 <code>postmap -q &quot;</code><i>string</i><code>&quot; socketmap:unix:</code><i>pathname</i><code>:</code><i>name</i>
 <code>postmap -q - socketmap:inet:</code><i>host</i><code>:</code><i>port</i><code>:</code><i>name</i><code> &lt;</code><i>inputfile</i>
-<br>
+<br/>
 <code>postmap -q - socketmap:unix:</code><i>pathname</i><code>:</code><i>name</i><code> &lt;</code><i>inputfile</i></pre>
 <h2>Description</h2>
 <p>The Postfix mail system uses optional tables for address rewriting. mail routing or policy lookup. </p>
@@ -34,10 +34,8 @@ description: "socketmap_table – Postfix socketmap table lookup client"
 <dt><code>NOTFOUND &lt;space&gt;</dt>
 <dd>The requested data was not found.</dd>
 <dt>TEMP &lt;space&gt; </code><i>reason</i></dt>
-<dd>
-</dd><dt><code>TIMEOUT &lt;space&gt; </code><i>reason</i></dt>
-<dd>
-</dd><dt><code>PERM &lt;space&gt; </code><i>reason</i></dt>
+<dt><code>TIMEOUT &lt;space&gt; </code><i>reason</i></dt>
+<dt><code>PERM &lt;space&gt; </code><i>reason</i></dt>
 <dd>The request failed. The reason, if non-empty, is descriptive text.</dd></dl>
 <h2>Security</h2>
 <pre>This map cannot be used for security-sensitive information,

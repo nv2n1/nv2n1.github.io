@@ -20,16 +20,14 @@ description: "git-rebase-patch – Rebases a patch"
 <h2>EXAMPLES</h2>
 <p> Executing</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git rebase-patch test.patch
 </pre>
 </dd></dl>
 <p> could give you something like that:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Trying to find a commit the patch applies to...
 Patch applied to dbcf408dd26 as 7dc8b23ae1a

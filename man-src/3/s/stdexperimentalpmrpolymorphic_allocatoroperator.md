@@ -4,6 +4,7 @@ name: "stdexperimentalpmrpolymorphic_allocatoroperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpmrpolymorphic_allocatoroperator/"
+description: "std::experimental::pmr::polymorphic_allocator<T>::operator= - std::experimental::pmr::polymorphic_allocator<T>::operator="
 ---
 
 std::experimental::pmr::polymorphic_allocator&lt;T&gt;::operator= - std::experimental::pmr::polymorphic_allocator&lt;T&gt;::operator=

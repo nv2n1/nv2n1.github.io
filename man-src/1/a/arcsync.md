@@ -15,39 +15,39 @@ description: "arcsync – ARC Synchronize"
 <p> <code>arcsync [options]</code> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c</code>, <code>&#8211;cluster</code>=<i>name</i></dt>
+<dt><code>-c</code>, <code>--cluster</code>=<i>name</i></dt>
 <dd> select one or more computing elements: <i>name</i> can be an alias for a single CE, a group of CEs or a URL</dd>
-<dt><code>-g</code>, <code>&#8211;index</code>=<i>name</i></dt>
+<dt><code>-g</code>, <code>--index</code>=<i>name</i></dt>
 <dd> select one or more registries: <i>name</i> can be an alias for a single registry, a group of registries or a URL</dd>
-<dt><code>-j</code>, <code>&#8211;joblist</code>=<i>filename</i></dt>
+<dt><code>-j</code>, <code>--joblist</code>=<i>filename</i></dt>
 <dd> the file storing information about active jobs (default ~/.arc/jobs.xml)</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd> don&#8217;t ask for verification</dd>
-<dt><code>-T</code>, <code>&#8211;truncate</code></dt>
+<dt><code>-T</code>, <code>--truncate</code></dt>
 <dd> shrinks the joblist before synchronizing</dd>
-<dt><code>-P</code>, <code>&#8211;listplugins</code></dt>
+<dt><code>-P</code>, <code>--listplugins</code></dt>
 <dd> list the available plugins</dd>
-<dt><code>-t</code>, <code>&#8211;timeout</code>=<i>seconds</i></dt>
+<dt><code>-t</code>, <code>--timeout</code>=<i>seconds</i></dt>
 <dd> timeout in seconds (default 20)</dd>
-<dt><code>-z</code>, <code>&#8211;conffile</code>=<i>filename</i></dt>
+<dt><code>-z</code>, <code>--conffile</code>=<i>filename</i></dt>
 <dd> configuration file (default ~/.arc/client.conf)</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code>=<i>debuglevel</i></dt>
+<dt><code>-d</code>, <code>--debug</code>=<i>debuglevel</i></dt>
 <dd> FATAL, ERROR, WARNING, INFO, VERBOSE or DEBUG</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> print version information</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> print help</dd></dl>
 <h2>EXTENDED DESCRIPTION</h2>
 <p> The ARC user interface keeps a local list of active jobs in the users home directory (see <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1)). If this file is lost, or the user wants to recreate the file on a different computer,the <code>arcsync</code> command can be used to recreate the file from the information available the specified cluster or index server. </p>
-<p> Since the information about a job retrieved from a cluster can be slightly out of date if the user very recently submitted or removed a job a warning is issued when this command is run. The <code>&#8211;force</code> option disables this warning. </p>
-<p> The <code>&#8211;cluster</code> options can be used to select or reject clusters that should be considered in the synchronization. This options can be repeated several times. See <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1) for a discussion of the format of arguments to this option. </p>
-<p> If the joblist is not empty when invoking synchronization the old jobs will be merged with the new jobs, unless the <code>&#8211;truncate</code> option is given, in which case the joblist will first be cleaned of old jobs and then the new jobs will be added. </p>
+<p> Since the information about a job retrieved from a cluster can be slightly out of date if the user very recently submitted or removed a job a warning is issued when this command is run. The <code>--force</code> option disables this warning. </p>
+<p> The <code>--cluster</code> options can be used to select or reject clusters that should be considered in the synchronization. This options can be repeated several times. See <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1) for a discussion of the format of arguments to this option. </p>
+<p> If the joblist is not empty when invoking synchronization the old jobs will be merged with the new jobs, unless the <code>--truncate</code> option is given, in which case the joblist will first be cleaned of old jobs and then the new jobs will be added. </p>
 <h2>FILES</h2>
 <dl>
 <dt><code>~/.arc/client.conf</code></dt>
-<dd> Some options can be given default values by specifying them in the ARC client configuration file. By using the <code>&#8211;conffile</code> option a different configuration file can be used than the default. </dd>
+<dd> Some options can be given default values by specifying them in the ARC client configuration file. By using the <code>--conffile</code> option a different configuration file can be used than the default. </dd>
 <dt><code>~/.arc/jobs.xml</code></dt>
-<dd> This is a local list of the user&#8217;s active jobs. When a job is successfully submitted it is added to this list and when it is removed from the remote cluster it is removed from this list. This list is used as the list of all active jobs when the user specifies the <code>&#8211;all</code> option to the various NorduGrid ARC user interface commands. By using the <code>&#8211;joblist</code> option a different file can be used than the default. </dd>
+<dd> This is a local list of the user&#8217;s active jobs. When a job is successfully submitted it is added to this list and when it is removed from the remote cluster it is removed from this list. This list is used as the list of all active jobs when the user specifies the <code>--all</code> option to the various NorduGrid ARC user interface commands. By using the <code>--joblist</code> option a different file can be used than the default. </dd>
 </dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>

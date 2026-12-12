@@ -59,61 +59,61 @@ description: "sa-learn – train SpamAssassin's Bayesian classifier"
 <p> Given a typical selection of your incoming mail classified as spam or ham (non-spam), this tool will feed each mail to SpamAssassin, allowing it to &#8216;learn&#8217; what signs are likely to mean spam, and which are likely to mean ham. </p>
 <p> Simply run this command once for each of your mail folders, and it will &#8221;learn&#8221; from the mail therein. </p>
 <p> Note that csh-style <i>globbing</i> in the mail folder names is supported; in other words, listing a folder name as <tt>&quot;*&quot;</tt> will scan every folder that matches. See <tt>&quot;Mail::SpamAssassin::ArchiveIterator&quot;</tt> for more details. </p>
-<p> SpamAssassin remembers which mail messages it has learnt already, and will not re-learn those messages again, unless you use the <code>&#8211;forget</code> option. Messages learnt as spam will have SpamAssassin markup removed, on the fly. </p>
+<p> SpamAssassin remembers which mail messages it has learnt already, and will not re-learn those messages again, unless you use the <code>--forget</code> option. Messages learnt as spam will have SpamAssassin markup removed, on the fly. </p>
 <p> If you make a mistake and scan a mail as ham when it is spam, or vice versa, simply rerun this command with the correct classification, and the mistake will be corrected. SpamAssassin will automatically &#8216;forget&#8217; the previous indications. </p>
 <p> Users of <tt>&quot;spamd&quot;</tt> who wish to perform training remotely, over a network, should investigate the <tt>&quot;spamc -L&quot;</tt> switch.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;ham</code></dt>
+<dt><code>--ham</code></dt>
 <dd> Learn the input message(s) as ham. If you have previously learnt any of the messages as spam, SpamAssassin will forget them first, then re-learn them as ham. Alternatively, if you have previously learnt them as ham, it&#8217;ll skip them this time around. If the messages have already been filtered through SpamAssassin, the learner will ignore any modifications SpamAssassin may have made.</dd>
-<dt><code>&#8211;spam</code></dt>
+<dt><code>--spam</code></dt>
 <dd> Learn the input message(s) as spam. If you have previously learnt any of the messages as ham, SpamAssassin will forget them first, then re-learn them as spam. Alternatively, if you have previously learnt them as spam, it&#8217;ll skip them this time around. If the messages have already been filtered through SpamAssassin, the learner will ignore any modifications SpamAssassin may have made.</dd>
-<dt><code>&#8211;folders</code>=<i>filename</i>, <code>-f</code> <i>filename</i></dt>
-<dd> sa-learn will read in the list of folders from the specified file, one folder per line in the file. If the folder is prefixed with <tt>&quot;ham:type:&quot;</tt> or <tt>&quot;spam:type:&quot;</tt>, sa-learn will learn that folder appropriately, otherwise the folders will be assumed to be of the type specified by <code>&#8211;ham</code> or <code>&#8211;spam</code>. </dd>
+<dt><code>--folders</code>=<i>filename</i>, <code>-f</code> <i>filename</i></dt>
+<dd> sa-learn will read in the list of folders from the specified file, one folder per line in the file. If the folder is prefixed with <tt>&quot;ham:type:&quot;</tt> or <tt>&quot;spam:type:&quot;</tt>, sa-learn will learn that folder appropriately, otherwise the folders will be assumed to be of the type specified by <code>--ham</code> or <code>--spam</code>. </dd>
 <p> <tt>&quot;type&quot;</tt> above is optional, but is the same as the standard for ArchiveIterator: mbox, mbx, dir, file, or detect (the default if not specified).</p>
-<dt><code>&#8211;mbox</code></dt>
+<dt><code>--mbox</code></dt>
 <dd> sa-learn will read in the file(s) containing the emails to be learned, and will process them in mbox format (one or more emails per file).</dd>
-<dt><code>&#8211;mbx</code></dt>
+<dt><code>--mbx</code></dt>
 <dd> sa-learn will read in the file(s) containing the emails to be learned, and will process them in mbx format (one or more emails per file).</dd>
-<dt><code>&#8211;use-ignores</code></dt>
+<dt><code>--use-ignores</code></dt>
 <dd> Don&#8217;t learn the message if a from address matches configuration file item <tt>&quot;bayes_ignore_from&quot;</tt> or a to address matches <tt>&quot;bayes_ignore_to&quot;</tt>. The option might be used when learning from a large file of messages from which the hammy spam messages or spammy ham messages have not been removed.</dd>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd> Synchronize the journal and databases. Upon successfully syncing the database with the entries in the journal, the journal file is removed.</dd>
-<dt><code>&#8211;force-expire</code></dt>
+<dt><code>--force-expire</code></dt>
 <dd> Forces an expiry attempt, regardless of whether it may be necessary or not. Note: This doesn&#8217;t mean any tokens will actually expire. Please see the EXPIRATION section below. </dd>
 <p> Note: <tt>&quot;--force-expire&quot;</tt> also causes the journal data to be synchronized into the Bayes databases.</p>
-<dt><code>&#8211;forget</code></dt>
+<dt><code>--forget</code></dt>
 <dd> Forget a given message previously learnt.</dd>
-<dt><code>&#8211;dbpath</code></dt>
+<dt><code>--dbpath</code></dt>
 <dd> Allows a commandline override of the <i>bayes_path</i> configuration option.</dd>
-<dt><code>&#8211;dump</code> <i>option</i></dt>
+<dt><code>--dump</code> <i>option</i></dt>
 <dd> Display the contents of the Bayes database. Without an option or with the <i>all</i> option, all magic tokens and data tokens will be displayed. <i>magic</i> will only display magic tokens, and <i>data</i> will only display the data tokens. </dd>
-<p> Can also use the <code>&#8211;regexp</code> <i></i><i>RE</i><i></i> option to specify which tokens to display based on a regular expression.</p>
-<dt><code>&#8211;clear</code></dt>
+<p> Can also use the <code>--regexp</code> <i></i><i>RE</i><i></i> option to specify which tokens to display based on a regular expression.</p>
+<dt><code>--clear</code></dt>
 <dd> Clear an existing Bayes database by removing all traces of the database. </dd>
 <p> WARNING: This is destructive and should be used with care.</p>
-<dt><code>&#8211;backup</code></dt>
+<dt><code>--backup</code></dt>
 <dd> Performs a dump of the Bayes database in machine/human readable format. </dd>
 <p> The dump will include token and seen data. It is suitable for input back into the &#8211;restore command.</p>
-<dt><code>&#8211;restore</code>=<i>filename</i></dt>
+<dt><code>--restore</code>=<i>filename</i></dt>
 <dd> Performs a restore of the Bayes database defined by <i>filename</i>. </dd>
 <p> WARNING: This is a destructive operation, previous Bayes data will be wiped out.</p>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print help message and exit.</dd>
-<dt><code>-u</code> <i>username</i>, <code>&#8211;username</code>=<i>username</i></dt>
+<dt><code>-u</code> <i>username</i>, <code>--username</code>=<i>username</i></dt>
 <dd> If specified this username will override the username taken from the runtime environment. You can use this option to specify users in a virtual user configuration when using SQL as the Bayes backend. </dd>
 <p> NOTE: This option will not change to the given <i>username</i>, it will only attempt to act on behalf of that user. Because of this you will need to have proper permissions to be able to change files owned by <i>username</i>. In the case of SQL this generally is not a problem.</p>
-<dt><code>-C</code> <i>path</i>, <code>&#8211;configpath</code>=<i>path</i>, <code>&#8211;config-file</code>=<i>path</i></dt>
+<dt><code>-C</code> <i>path</i>, <code>--configpath</code>=<i>path</i>, <code>--config-file</code>=<i>path</i></dt>
 <dd> Use the specified path for locating the distributed configuration files. Ignore the default directories (usually <tt>&quot;/usr/share/spamassassin&quot;</tt> or similar).</dd>
-<dt><code>&#8211;siteconfigpath</code>=<i>path</i></dt>
+<dt><code>--siteconfigpath</code>=<i>path</i></dt>
 <dd> Use the specified path for locating site-specific configuration files. Ignore the default directories (usually <tt>&quot;/etc/mail/spamassassin&quot;</tt> or similar).</dd>
-<dt><code>&#8211;cf=&#8217;config line&#8217;</code></dt>
-<dd> Add additional lines of configuration directly from the command-line, parsed after the configuration files are read. Multiple <code>&#8211;cf</code> arguments can be used, and each will be considered a separate line of configuration.</dd>
-<dt><code>-p</code> <i>prefs</i>, <code>&#8211;prefspath</code>=<i>prefs</i>, <code>&#8211;prefs-file</code>=<i>prefs</i></dt>
+<dt><code>--cf=&#8217;config line&#8217;</code></dt>
+<dd> Add additional lines of configuration directly from the command-line, parsed after the configuration files are read. Multiple <code>--cf</code> arguments can be used, and each will be considered a separate line of configuration.</dd>
+<dt><code>-p</code> <i>prefs</i>, <code>--prefspath</code>=<i>prefs</i>, <code>--prefs-file</code>=<i>prefs</i></dt>
 <dd> Read user score preferences from <i>prefs</i> (usually <tt>&quot;$HOME/.spamassassin/user_prefs&quot;</tt>).</dd>
-<dt><code>&#8211;progress</code></dt>
+<dt><code>--progress</code></dt>
 <dd> Prints a progress bar (to STDERR) showing the current progress. In the case where no valid terminal is found this option will behave very much like the &#8211;showdots option.</dd>
-<dt><code>-D</code> [<i>area,&#8230;</i>], <code>&#8211;debug</code> [<i>area,&#8230;</i>]</dt>
+<dt><code>-D</code> [<i>area,&#8230;</i>], <code>--debug</code> [<i>area,&#8230;</i>]</dt>
 <dd> Produce debugging output. If no areas are listed, all debugging information is printed. Diagnostic output can also be enabled for each area individually; <i>area</i> is the area of the code to instrument. For example, to produce diagnostic output on bayes, learn, and dns, use: </dd>
 <pre>
         spamassassin -D bayes,learn,dns
@@ -123,16 +123,16 @@ description: "sa-learn – train SpamAssassin's Bayesian classifier"
         C&lt;<a rel="nofollow" href="http://wiki.apache.org/spamassassin/DebugChannels">http://wiki.apache.org/spamassassin/DebugChannels</a>&gt;
 </pre>
 <p> Higher priority informational messages that are suitable for logging in normal circumstances are available with an area of &#8220;info&#8221;.</p>
-<dt><code>&#8211;no-sync</code></dt>
+<dt><code>--no-sync</code></dt>
 <dd> Skip the slow synchronization step which normally takes place after changing database entries. If you plan to learn from many folders in a batch, or to learn many individual messages one-by-one, it is faster to use this switch and run <tt>&quot;sa-learn --sync&quot;</tt> once all the folders have been scanned. </dd>
 <p> Clarification: The state of <i>&#8211;no-sync</i> overrides the <i>bayes_learn_to_journal</i> configuration option. If not specified, sa-learn will learn to the database directly. If specified, sa-learn will learn to the journal file. </p>
 <p> Note: <i>&#8211;sync</i> and <i>&#8211;no-sync</i> can be specified on the same commandline, which is slightly confusing. In this case, the <i>&#8211;no-sync</i> option is ignored since there is no learn operation.</p>
-<dt><code>-L</code>, <code>&#8211;local</code></dt>
+<dt><code>-L</code>, <code>--local</code></dt>
 <dd> Do not perform any network accesses while learning details about the mail messages. This will speed up the learning process, but may result in a slightly lower accuracy. </dd>
 <p> Note that this is currently ignored, as current versions of SpamAssassin will not perform network access while learning; but future versions may.</p>
-<dt><code>&#8211;import</code></dt>
+<dt><code>--import</code></dt>
 <dd> If you previously used SpamAssassin&#8217;s Bayesian learner without the <tt>&quot;DB_File&quot;</tt> module installed, it will have created files in other formats, such as <tt>&quot;GDBM_File&quot;</tt>, <tt>&quot;NDBM_File&quot;</tt>, or <tt>&quot;SDBM_File&quot;</tt>. This switch allows you to migrate that old data into the <tt>&quot;DB_File&quot;</tt> format. It will overwrite any data currently in the <tt>&quot;DB_File&quot;</tt>. </dd>
-<p> Can also be used with the <code>&#8211;dbpath</code> <i>path</i> option to specify the location of the Bayes files to use.</dl>
+<p> Can also be used with the <code>--dbpath</code> <i>path</i> option to specify the location of the Bayes files to use.</dl>
 <h2>MIGRATION</h2>
 <p> There are now multiple backend storage modules available for storing user&#8217;s bayesian data. As such you might want to migrate from one backend to another. Here is a simple procedure for migrating from one backend to another. </p>
 <p> Note that if you have individual user databases you will have to perform a similar procedure for each one of them.</p>
@@ -160,12 +160,11 @@ description: "sa-learn – train SpamAssassin's Bayesian classifier"
 <dt>Can greatly reduce false positives and false negatives.</dt>
 <dd> It learns from your mail, so it is tailored to your unique e-mail flow.</dd>
 <dt>Once it starts learning, it can continue to learn from SpamAssassin and improve over time.</dt>
-<dd></dd></dl>
+</dl>
 <p> And the cons:</p>
 <dl>
 <dt>A decent number of messages are required before results are useful for ham/spam determination.</dt>
-<dd>
-</dd><dt>It&#8217;s hard to explain why a message is or isn&#8217;t marked as spam.</dt>
+<dt>It&#8217;s hard to explain why a message is or isn&#8217;t marked as spam.</dt>
 <dd> i.e.: a straightforward rule, that matches, say, &#8220;VIAGRA&#8221; is easy to understand. If it generates a false positive or false negative, it is fairly easy to understand why. </dd>
 <p> With Bayesian analysis, it&#8217;s all probabilities &#8211; &#8220;because the past says it is likely as this falls into a probabilistic distribution common to past spam in your systems&#8221;. Tell that to your users! Tell that to the client when he asks &#8220;what can I do to change this&#8221;. (By the way, the answer in this case is &#8220;use whitelisting&#8221;.)</p>
 <dt>It will take disk space and memory.</dt>
@@ -184,7 +183,7 @@ description: "sa-learn – train SpamAssassin's Bayesian classifier"
         ...
 </pre>
 <p> Let SpamAssassin proceed, learning stuff. When it finds ham and spam it will add the &#8220;interesting tokens&#8221; to the database.</p>
-</dd><dt>If you need SpamAssassin to forget about specific messages, use the <code>&#8211;forget</code> option.</dt>
+</dd><dt>If you need SpamAssassin to forget about specific messages, use the <code>--forget</code> option.</dt>
 <dd> This can be applied to either ham or spam that has run through the <code>sa-learn</code> processes. It&#8217;s a bit of a hammer, really, lowering the weighting of the specific tokens in that message (only if that message has been processed before).</dd>
 <dt>Learning from single messages uses a command like this:</dt>
 <dd>
@@ -234,52 +233,39 @@ description: "sa-learn – train SpamAssassin's Bayesian classifier"
 <p> SpamAssassin can sync the journal and expire the DB tokens either manually or opportunistically. A journal sync is due if <i>&#8211;sync</i> is passed to sa-learn (manual), or if the following is true (opportunistic):</p>
 <dl>
 <dt>&#8211; bayes_journal_max_size does not equal 0 (means don&#8217;t sync)</dt>
-<dd>
-</dd><dt>&#8211; the journal file exists</dt>
-<dd></dd></dl>
+<dt>&#8211; the journal file exists</dt>
+</dl>
 <p> and either:</p>
 <dl>
 <dt>&#8211; the journal file has a size greater than bayes_journal_max_size</dt>
-<dd></dd></dl>
+</dl>
 <p> or</p>
 <dl>
 <dt>&#8211; a journal sync has previously occurred, and at least 1 day has passed since that sync</dt>
-<dd></dd></dl>
+</dl>
 <p> Expiry is due if <i>&#8211;force-expire</i> is passed to sa-learn (manual), or if all of the following are true (opportunistic):</p>
 <dl>
 <dt>&#8211; the last expire was attempted at least 12hrs ago</dt>
-<dd>
-</dd><dt>&#8211; bayes_auto_expire does not equal 0</dt>
-<dd>
-</dd><dt>&#8211; the number of tokens in the DB is &gt; 100,000</dt>
-<dd>
-</dd><dt>&#8211; the number of tokens in the DB is &gt; bayes_expiry_max_db_size</dt>
-<dd>
-</dd><dt>&#8211; there is at least a 12 hr difference between the oldest and newest token atimes</dt>
-<dd></dd></dl>
+<dt>&#8211; bayes_auto_expire does not equal 0</dt>
+<dt>&#8211; the number of tokens in the DB is &gt; 100,000</dt>
+<dt>&#8211; the number of tokens in the DB is &gt; bayes_expiry_max_db_size</dt>
+<dt>&#8211; there is at least a 12 hr difference between the oldest and newest token atimes</dt>
+</dl>
 <h3>EXPIRE LOGIC</h3>
 <p> If either the manual or opportunistic method causes an expire run to start, here is the logic that is used:</p>
 <dl>
 <dt>&#8211; figure out how many tokens to keep. take the larger of either bayes_expiry_max_db_size * 75% or 100,000 tokens. therefore, the goal reduction is number of tokens &#8211; number of tokens to keep.</dt>
-<dd>
-</dd><dt>&#8211; if the reduction number is &lt; 1000 tokens, abort (not worth the effort).</dt>
-<dd>
-</dd><dt>&#8211; if an expire has been done before, guesstimate the new atime delta based on the old atime delta. (new_atime_delta = old_atime_delta * old_reduction_count / goal)</dt>
-<dd>
-</dd><dt>&#8211; if no expire has been done before, or the last expire looks &quot;weird&quot;, do an estimation pass. The definition of &quot;weird&quot; is:</dt>
-<dd>
-</dd><dl>
+<dt>&#8211; if the reduction number is &lt; 1000 tokens, abort (not worth the effort).</dt>
+<dt>&#8211; if an expire has been done before, guesstimate the new atime delta based on the old atime delta. (new_atime_delta = old_atime_delta * old_reduction_count / goal)</dt>
+<dt>&#8211; if no expire has been done before, or the last expire looks &quot;weird&quot;, do an estimation pass. The definition of &quot;weird&quot; is:</dt>
+<dl>
 <dl>
 <dt>&#8211; last expire over 30 days ago</dt>
-<dd>
-</dd><dt>&#8211; last atime delta was &lt; 12 hrs</dt>
-<dd>
-</dd><dt>&#8211; last reduction count was &lt; 1000 tokens</dt>
-<dd>
-</dd><dt>&#8211; estimated new atime delta is &lt; 12 hrs</dt>
-<dd>
-</dd><dt>&#8211; the difference between the last reduction count and the goal reduction count is &gt; 50%</dt>
-<dd></dd></dl>
+<dt>&#8211; last atime delta was &lt; 12 hrs</dt>
+<dt>&#8211; last reduction count was &lt; 1000 tokens</dt>
+<dt>&#8211; estimated new atime delta is &lt; 12 hrs</dt>
+<dt>&#8211; the difference between the last reduction count and the goal reduction count is &gt; 50%</dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -289,20 +275,16 @@ description: "sa-learn – train SpamAssassin's Bayesian classifier"
 <p> The larger the delta, the smaller the number of tokens that will be expired. Conversely, the number of tokens goes up as the delta gets smaller. So starting at the largest atime delta, figure out which delta will expire the most tokens without going above the goal expiration count. Use this to choose the atime delta to use, unless one of the following occurs:</p>
 <dl>
 <dt>&#8211; the largest atime (smallest reduction count) would expire too many tokens. this means the learned tokens are mostly old and there needs to be new tokens learned before an expire can occur.</dt>
-<dd>
-</dd><dt>&#8211; all of the atime choices result in 0 tokens being removed. this means the tokens are all newer than 12 hours and there needs to be new tokens learned before an expire can occur.</dt>
-<dd>
-</dd><dt>&#8211; the number of tokens that would be removed is &lt; 1000. the benefit isn&#8217;t worth the effort. more tokens need to be learned.</dt>
-<dd></dd></dl>
+<dt>&#8211; all of the atime choices result in 0 tokens being removed. this means the tokens are all newer than 12 hours and there needs to be new tokens learned before an expire can occur.</dt>
+<dt>&#8211; the number of tokens that would be removed is &lt; 1000. the benefit isn&#8217;t worth the effort. more tokens need to be learned.</dt>
+</dl>
 <p> If the expire run gets past this point, it will continue to the end. A new DB is created since the majority of DB libraries don&#8217;t shrink the DB file when tokens are removed. So we do the &#8220;create new, migrate old to new, remove old, rename new&#8221; shuffle.</p>
 <h3>EXPIRY RELATED CONFIGURATION SETTINGS</h3>
 <dl>
 <dt>&quot;bayes_auto_expire&quot; is used to specify whether or not SpamAssassin ought to opportunistically attempt to expire the Bayes database. The default is 1 (yes).</dt>
-<dd>
-</dd><dt>&quot;bayes_expiry_max_db_size&quot; specifies both the auto-expire token count point, as well as the resulting number of tokens after expiry as described above. The default value is 150,000, which is roughly equivalent to a 6Mb database file if you&#8217;re using DB_File.</dt>
-<dd>
-</dd><dt>&quot;bayes_journal_max_size&quot; specifies how large the Bayes journal will grow before it is opportunistically synced. The default value is 102400.</dt>
-<dd></dd></dl>
+<dt>&quot;bayes_expiry_max_db_size&quot; specifies both the auto-expire token count point, as well as the resulting number of tokens after expiry as described above. The default value is 150,000, which is roughly equivalent to a 6Mb database file if you&#8217;re using DB_File.</dt>
+<dt>&quot;bayes_journal_max_size&quot; specifies how large the Bayes journal will grow before it is opportunistically synced. The default value is 102400.</dt>
+</dl>
 <h2>INSTALLATION</h2>
 <p> The <code>sa-learn</code> command is part of the <code>Mail::SpamAssassin</code> Perl module. Install this as a normal Perl module, using <tt>&quot;perl -MCPAN -e shell&quot;</tt>, or by hand.</p>
 <h2>SEE ALSO</h2>

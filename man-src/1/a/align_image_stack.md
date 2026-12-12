@@ -30,7 +30,7 @@ description: "align_image_stack – Align overlapping images for HDR or focus st
 <dd> Assume input images are full frame fish eye (default: rectilinear)</dd>
 <dt><code>-t</code> <i>num</i></dt>
 <dd> Remove all control points with an error higher than num pixels (default: 3)</dd>
-<dt><code>&#8211;corr=num</code></dt>
+<dt><code>--corr=num</code></dt>
 <dd> Correlation threshold for identifying control points (default: 0.9)</dd>
 <dt><code>-f</code> <i></i><i>HFOV</i><i></i></dt>
 <dd> Approximate horizontal field of view of input images, use if EXIF info not complete</dd>
@@ -62,9 +62,9 @@ description: "align_image_stack – Align overlapping images for HDR or focus st
 <dd> Scale down image by 2^scale (default: 1 [2x down-sampling])</dd>
 <dt><code>-g</code> <i>gsize</i></dt>
 <dd> Break image into a rectangular grid (gsize x gsize) and attempt to find num control points in each section (default: 5 [5&#215;5 grid])</dd>
-<dt><code>&#8211;threads=NUM</code></dt>
+<dt><code>--threads=NUM</code></dt>
 <dd> Use NUM threads</dd>
-<dt><code>&#8211;gpu</code></dt>
+<dt><code>--gpu</code></dt>
 <dd> Use GPU for remapping</dd>
 <dt><code>-h</code></dt>
 <dd> Display help summary.</dd></dl>

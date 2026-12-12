@@ -4,6 +4,7 @@ name: "call_usermodehelper_exec"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-call_usermodehelper_exec/"
+description: "call_usermodehelper_exec - start a usermode application"
 ---
 
 call_usermodehelper_exec - start a usermode application
@@ -15,7 +16,7 @@ call_usermodehelper_exec - start a usermode application
 <h2>Arguments</h2>
 
 <i>sub_info</i>
-<dl><dd></dd><dd>information about the subprocessa</dd></dl>
+<dl><dd>information about the subprocessa</dd></dl>
  
 
  <i>wait</i>

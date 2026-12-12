@@ -5,6 +5,7 @@ name: "gnutls_ocsp_resp_get_produced"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gnutls_ocsp_resp_get_produced/"
+description: "gnutls_ocsp_resp_get_produced - API function #include <gnutls/ocsp.h> time_t gnutls_ocsp_resp_get_produced(gnutls_ocsp_resp_t resp );"
 ---
 
 <p> gnutls_ocsp_resp_get_produced - API function  </p>

@@ -5,6 +5,7 @@ name: "defined"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-defined/"
+description: "libmaxminddb - a library for working with MaxMind DB files"
 ---
 
 libmaxminddb - a library for working with MaxMind DB files 
@@ -12,8 +13,7 @@ libmaxminddb - a library for working with MaxMind DB files
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &amp;nbsp; &lt; maxminddb.h&gt;
 int MMDB_open(
     &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; const char &amp;nbsp; *const filename,
@@ -284,8 +284,7 @@ MMDB_entry_data_list_s;
 
  This is the handle for a MaxMind DB file. We only document some of this structure's fields intended for public use. All other fields are subject to change and are intended only for internal use.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 typedef struct MMDB_s &amp;nbsp;
 {
     &amp;nbsp;
@@ -325,8 +324,7 @@ MMDB_s;
 
  This structure can be retrieved from the MMDB_s structure. It contains the metadata read from the database file. Note that you may find it more convenient to access this metadata by calling MMDB_get_metadata_as_entry_data_list() instead.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 typedef struct MMDB_metadata_s &amp;nbsp;
 {
     &amp;nbsp;
@@ -464,8 +462,7 @@ MMDB_description_s;
 
  This structure is returned as the result of looking up an IP address.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 typedef struct MMDB_lookup_result_s &amp;nbsp;
 {
     &amp;nbsp;
@@ -509,8 +506,7 @@ MMDB_lookup_result_s;
 
  This structure is used to return a single data section entry for an IP. These entries can in turn point to other entries, as is the case for things like maps and arrays. Some members of this structure are not documented as they are only for internal use.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 typedef struct MMDB_entry_data_s &amp;nbsp;
 {
     &amp;nbsp;
@@ -732,8 +728,7 @@ MMDB_entry_data_s;
 
  This structure encapsulates a linked list of MMDB_entry_data_s structures.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 typedef struct MMDB_entry_data_list_s &amp;nbsp;
 {
     &amp;nbsp;
@@ -761,8 +756,7 @@ MMDB_entry_data_list_s;
 
  This structure encapsulates the two records in a search node. This is really only useful if you want to write code that iterates over the entire search tree as opposed to looking up a specific IP address.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 typedef struct MMDB_search_node_s &amp;nbsp;
 {
     &amp;nbsp;
@@ -848,8 +842,7 @@ MMDB_search_node_s;
 <h3>MMDB_strerror()</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 const char &amp;nbsp;
 *MMDB_strerror(int error_code)
 </dd></dl>
@@ -866,8 +859,7 @@ const char &amp;nbsp;
 <h3>MMDB_open()</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 int MMDB_open(
     &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; const char &amp;nbsp; *const filename,
                                                   &amp;nbsp;
@@ -879,8 +871,7 @@ int MMDB_open(
 
  This function opens a handle to a MaxMind DB file. Its return value is a status code as defined above. Always check this call's return value.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 MMDB_s mmdb;
 int status &amp;nbsp;
 =
@@ -917,8 +908,7 @@ if
 <h3>MMDB_close()</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 void MMDB_close(MMDB_s &amp;nbsp; *const mmdb);
 </dd></dl>
  
@@ -928,8 +918,7 @@ void MMDB_close(MMDB_s &amp;nbsp; *const mmdb);
 <h3>MMDB_lookup_string()</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 MMDB_lookup_result_s MMDB_lookup_string(
     &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; MMDB_s &amp; nbsp; *const mmdb,
                                                &amp;nbsp;
@@ -943,8 +932,7 @@ MMDB_lookup_result_s MMDB_lookup_string(
 
  This function looks up an IP address that is passed in as a null-terminated string. Internally it calls getaddrinfo() to resolve the address into a binary form. It then calls MMDB_lookup_sockaddr() to look the address up in the database. If you have already resolved an address you can call MMDB_lookup_sockaddr() directly, rather than resolving the address twice.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 int gai_error, mmdb_error;
 MMDB_lookup_result_s result &amp;nbsp;
 =
@@ -988,8 +976,7 @@ if
 <h3>MMDB_lookup_sockaddr()</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 MMDB_lookup_result_s MMDB_lookup_sockaddr(
     &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; MMDB_s &amp; nbsp; *const mmdb,
                                                &amp;nbsp;
@@ -1003,8 +990,7 @@ MMDB_lookup_result_s MMDB_lookup_sockaddr(
 
  Other than not calling getaddrinfo() itself, this function is identical to the MMDB_lookup_string() function.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 int mmdb_error;
 MMDB_lookup_result_s result &amp;nbsp;
 =
@@ -1035,8 +1021,7 @@ if
 
  There are three functions for looking up data associated with an IP address.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 int MMDB_get_value(
     &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; MMDB_entry_s &amp; nbsp; *const start,
                                                      &amp;nbsp;
@@ -1070,8 +1055,7 @@ int MMDB_aget_value(
 
  The lookup path allows you to navigate a complex data structure. For example, given this data:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 {
     &amp;nbsp;
     &amp;nbsp;
@@ -1116,8 +1100,7 @@ int MMDB_aget_value(
 
  We could look up the English name with this code:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 MMDB_lookup_result_s result &amp;nbsp;
 =
     &amp;nbsp;
@@ -1167,8 +1150,7 @@ if
 <h3>MMDB_get_entry_data_list()</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 int MMDB_get_entry_data_list(
     &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; MMDB_entry_s &amp; nbsp; *start,
                                                      &amp;nbsp;
@@ -1178,8 +1160,7 @@ int MMDB_get_entry_data_list(
 
  This function allows you to get all of the data for a complex data structure at once, rather than looking up each piece using repeated calls to MMDB_get_value().
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 MMDB_lookup_result_s result &amp;nbsp;
 =
     &amp;nbsp;
@@ -1301,8 +1282,7 @@ MMDB_free_entry_data_list(first);
 
  It's up to you to interpret the entry_data_list data structure. The list is linked in a depth-first traversal. Let's use this structure as an example:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 {
     &amp;nbsp;
     &amp;nbsp;
@@ -1376,8 +1356,7 @@ MMDB_free_entry_data_list(first);
 <h3>MMDB_free_entry_data_list()</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 void MMDB_free_entry_data_list(
     &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; MMDB_entry_data_list_s &amp; nbsp; *const entry_data_list);
 </dd></dl>
@@ -1388,8 +1367,7 @@ void MMDB_free_entry_data_list(
 <h3>MMDB_get_metadata_as_entry_data_list()</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 int MMDB_get_metadata_as_entry_data_list(
     &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; MMDB_s &amp; nbsp; *const mmdb,
                                                &amp;nbsp;
@@ -1399,8 +1377,7 @@ int MMDB_get_metadata_as_entry_data_list(
 
  This function allows you to retrieve the database metadata as a linked list of MMDB_entry_data_list_s structures. This can be a more convenient way to deal with the metadata than using the metadata structure directly.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 &amp;nbsp;
 &amp;nbsp;
 &amp;nbsp;
@@ -1459,8 +1436,7 @@ MMDB_free_entry_data_list(first);
 <h3>MMDB_dump_entry_data_list()</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 int MMDB_dump_entry_data_list(
     &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; FILE &amp; nbsp; *const stream,
                                              &amp;nbsp;
@@ -1483,8 +1459,7 @@ int MMDB_dump_entry_data_list(
 <h3>MMDB_read_node()</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 int MMDB_read_node(
     &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; MMDB_s &amp; nbsp; *const mmdb,
                                                &amp;nbsp;
@@ -1503,8 +1478,7 @@ int MMDB_read_node(
 <h3>MMDB_lib_version()</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 const char &amp;nbsp;
 *MMDB_lib_version(void)
 </dd></dl>
@@ -1515,8 +1489,7 @@ const char &amp;nbsp;
 <h2>EXAMPLE</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &amp;nbsp; &lt; errno.h&gt;
 #include &amp;nbsp; &lt; maxminddb.h&gt;
 #include &amp;nbsp; &lt; stdlib.h&gt;
@@ -1952,8 +1925,7 @@ end:
 
  Licensed under the Apache License, Version 2.0 (the &quot;License&quot;); you may not use this file except in compliance with the License. You may obtain a copy of the License at
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 <a rel="nofollow" HREF="http://www.apache.org/licenses/LICENSE-2.0">http://www.apache.org/licenses/LICENSE-2.0</a>
 </pre></dd></dl>
  

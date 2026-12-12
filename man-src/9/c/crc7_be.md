@@ -10,12 +10,11 @@ description: "crc7_be – update the CRC7 for the data buffer"
 <p>crc7_be &#8211; update the CRC7 for the data buffer</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>u8 crc7_be(u8&nbsp;<wbr></code><i>crc</i><code>, const u8&nbsp;<wbr>*&nbsp;<wbr></code><i>buffer</i><code>, size_t&nbsp;<wbr></code><i>len</i><code>);</code></dt></dl>
+<dt> <code>u8 crc7_be(u8&nbsp;</code><i>crc</i><code>, const u8&nbsp;*&nbsp;</code><i>buffer</i><code>, size_t&nbsp;</code><i>len</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>crc</i></p>
 <dl>
-<dd>
-</dd><dd>previous CRC7 value</dd></dl>
+<dd>previous CRC7 value</dd></dl>
 <p> <i>buffer</i></p>
 <dl>
 <dd>data pointer</dd></dl>

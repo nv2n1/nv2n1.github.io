@@ -52,7 +52,7 @@ description: "conntrackd – netfilter connection tracking user-space daemon"
 <dd>Display help information.</dd>
 <dt><code>-C config file</code></dt>
 <dd>Configuration file path.</dd>
-<dt></dt></dl>
+</dl>
 <h2>Diagnostics</h2>
 <dd>The exit code is 0 for correct function. Errors cause an exit code of 1.</dd>
 <h2>Examples</h2>
@@ -70,9 +70,8 @@ description: "conntrackd – netfilter connection tracking user-space daemon"
 <p>This daemon requires a Linux kernel version &gt;= 2.6.18. TCP window tracking support requires &gt;= 2.6.22, otherwise you have to disable it. Helpers are fully supported since &gt;= 2.6.25, however, if you use any previous version, depending on the protocol helper and your setup (e.g. if you setup performs NAT sequence adjustments or not), your help connection may be successfully recovered.</p>
 <dl>
 <dt>There are several unsupported stateful iptables matches such as recent, connbytes and the quota matches which gather internal information to operate. Since that information does not belong to the domain of the connection tracking system, connections affected by those matches may not be fully recovered during the takeover.</dt>
-<dd>
-</dd><dt>The daemon requires a Linux kernel version &gt;= 2.6.26 to support kernel-space event filtering. Otherwise, all the event filtering is done in userspace with the corresponding extra overhead. If you are not using the Filter clause in the configuration file, ignore this notice.</dt>
-<dd></dd></dl>
+<dt>The daemon requires a Linux kernel version &gt;= 2.6.26 to support kernel-space event filtering. Otherwise, all the event filtering is done in userspace with the corresponding extra overhead. If you are not using the Filter clause in the configuration file, ignore this notice.</dt>
+</dl>
 <h2>Incompatibilities</h2>
 <p>During the 0.9.9 development, some important changes in the replication message format were introduced. Therefore, conntrackd &gt;= 0.9.9 will not work appropriately with conntrackd &lt;= 0.9.8. This should not be a problem if you use the same conntrackd version in all the firewall replica nodes.</p>
 <h2>See Also</h2>
@@ -84,5 +83,5 @@ description: "conntrackd – netfilter connection tracking user-space daemon"
 <p>Pablo Neira Ayuso wrote and maintains the conntrackd tool</p>
 <dl>
 <dt>Please send bug reports to &lt;netfilter-devel [at] lists.netfilter.org&gt;. Subscription is required.</dt>
-<dd></dd></dl>
+</dl>
 <p> Man page written by Pablo Neira Ayuso &lt;pablo [at] netfilter.org&gt;.</p>

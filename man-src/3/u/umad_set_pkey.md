@@ -18,4 +18,4 @@ int umad_set_pkey(void *umad, int pkey_index);</code></pre>
 <h2>Author</h2>
 <dl>
 <dt>Hal Rosenstock &lt;halr [at] voltaire.com&gt;</dt>
-<dd></dd></dl>
+</dl>

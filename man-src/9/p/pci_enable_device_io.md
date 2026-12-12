@@ -4,6 +4,7 @@ name: "pci_enable_device_io"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_enable_device_io/"
+description: "pci_enable_device_io - Initialize a device for use with IO space"
 ---
 
 pci_enable_device_io - Initialize a device for use with IO space
@@ -15,7 +16,7 @@ pci_enable_device_io - Initialize a device for use with IO space
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>PCI device to be initialized</dd></dl>
+<dl><dd>PCI device to be initialized</dd></dl>
 
 <h2>Description</h2>
 

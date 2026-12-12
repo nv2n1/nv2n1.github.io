@@ -4,6 +4,7 @@ name: "stdexperimentalmake_ostream_joiner"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalmake_ostream_joiner/"
+description: "std::experimental::make_ostream_joiner - std::experimental::make_ostream_joiner"
 ---
 
 std::experimental::make_ostream_joiner - std::experimental::make_ostream_joiner
@@ -40,4 +41,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;1, 2, 3, 4
+&nbsp;&nbsp;1, 2, 3, 4

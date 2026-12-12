@@ -9,7 +9,7 @@ description: "ocamlopt – The OCaml native-code compiler"
 
 <p>ocamlopt &#8211; The OCaml native-code compiler</p>
 <h2>Synopsis</h2>
-<p><code>ocamlopt</code> [ <i>options</i> ] <i>filename</i>&nbsp;<wbr>&#8230; </p>
+<p><code>ocamlopt</code> [ <i>options</i> ] <i>filename</i>&nbsp;&#8230; </p>
 <p> <code>ocamlopt.opt</code> (same options) </p>
 <h2>Description</h2>
 <p>The OCaml high-performance native-code compiler <code><a href="/docs/linux/man/1-ocamlopt/">ocamlopt</a></code>(1) compiles OCaml source files to native code object files and link these object files to produce standalone executables. </p>
@@ -28,7 +28,7 @@ description: "ocamlopt – The OCaml native-code compiler"
 <dl COMPACT>
 <dt><code>-a</code></dt>
 <dd>Build a library (.cmxa/.a file) with the object files (.cmx/.o files) given on the command line, instead of linking them into an executable file. The name of the library must be set with the <code>-o</code> option. </dd>
-<p> If <code>-cclib</code>&nbsp;<wbr>or<code>&nbsp;<wbr>-ccopt</code> options are passed on the command line, these options are stored in the resulting .cmxa library. Then, linking with this library automatically adds back the <code>-cclib</code>&nbsp;<wbr>and<code>&nbsp;<wbr>-ccopt</code> options as if they had been provided on the command line, unless the <code>-noautolink</code> option is given.</p>
+<p> If <code>-cclib</code>&nbsp;or<code>&nbsp;-ccopt</code> options are passed on the command line, these options are stored in the resulting .cmxa library. Then, linking with this library automatically adds back the <code>-cclib</code>&nbsp;and<code>&nbsp;-ccopt</code> options as if they had been provided on the command line, unless the <code>-noautolink</code> option is given.</p>
 <dt><code>-absname</code></dt>
 <dd>Show absolute filenames in error messages.</dd>
 <dt><code>-annot</code></dt>
@@ -37,32 +37,32 @@ description: "ocamlopt – The OCaml native-code compiler"
 <dd>Dump detailed information about the compilation (types, bindings, tail-calls, etc) in binary format. The information for file <i>src</i>.ml is put into file <i>src</i>.cmt. In case of a type error, dump all the information inferred by the type-checker before the error. The annotation files produced by <code>-bin-annot</code> contain more information and are much more compact than the files produced by <code>-annot</code>.</dd>
 <dt><code>-c</code></dt>
 <dd>Compile only. Suppress the linking phase of the compilation. Source code files are turned into compiled files, but no executable file is produced. This option is useful to compile modules separately.</dd>
-<dt><code>-cc</code><i>&nbsp;<wbr>ccomp</i></dt>
+<dt><code>-cc</code><i>&nbsp;ccomp</i></dt>
 <dd>Use <i>ccomp</i> as the C linker called to build the final executable and as the C compiler for compiling .c source files.</dd>
 <dt><code>-cclib -l</code><i>libname</i></dt>
 <dd>Pass the <code>-l</code><i>libname</i> option to the linker. This causes the given C library to be linked with the program.</dd>
-<dt><code>-ccopt</code><i>&nbsp;<wbr>option</i></dt>
+<dt><code>-ccopt</code><i>&nbsp;option</i></dt>
 <dd>Pass the given option to the C compiler and linker. For instance, <code>-ccopt -L</code><i>dir</i> causes the C linker to search for C libraries in directory <i>dir</i>.</dd>
 <dt><code>-compact</code></dt>
 <dd>Optimize the produced code for space rather than for time. This results in smaller but slightly slower programs. The default is to optimize for speed.</dd>
 <dt><code>-config</code></dt>
 <dd>Print the version number of <code><a href="/docs/linux/man/1-ocamlopt/">ocamlopt</a></code>(1) and a detailed summary of its configuration, then exit.</dd>
-<dt><code>-for-pack</code><i>&nbsp;<wbr>module-path</i></dt>
+<dt><code>-for-pack</code><i>&nbsp;module-path</i></dt>
 <dd>Generate an object file (.cmx and .o files) that can later be included as a sub-module (with the given access path) of a compilation unit constructed with <code>-pack</code>. For instance, <code>ocamlopt -for-pack P -c A.ml</code> will generate a.cmx and a.o files that can later be used with <code>ocamlopt -pack -o P.cmx a.cmx</code>.</dd>
 <dt><code>-g</code></dt>
 <dd>Add debugging information while compiling and linking. This option is required in order to produce stack backtraces when the program terminates on an uncaught exception (see <code><a href="/docs/linux/man/1-ocamlrun/">ocamlrun</a></code>(1)).</dd>
 <dt><code>-i</code></dt>
 <dd>Cause the compiler to print all defined names (with their inferred types or their definitions) when compiling an implementation (.ml file). No compiled files (.cmo and .cmi files) are produced. This can be useful to check the types inferred by the compiler. Also, since the output follows the syntax of interfaces, it can help in writing an explicit interface (.mli file) for a file: just redirect the standard output of the compiler to a .mli file, and edit that file to remove all declarations of unexported names.</dd>
-<dt><code>-I</code><i>&nbsp;<wbr>directory</i></dt>
+<dt><code>-I</code><i>&nbsp;directory</i></dt>
 <dd>Add the given directory to the list of directories searched for compiled interface files (.cmi), compiled object code files (.cmx), and libraries (.cmxa). By default, the current directory is searched first, then the standard library directory. Directories added with -I are searched after the current directory, in the order in which they were given on the command line, but before the standard library directory. See also option <code>-nostdlib</code>. </dd>
-<p> If the given directory starts with <code>+</code>, it is taken relative to the standard library directory. For instance, <code>-I&nbsp;<wbr>+labltk</code> adds the subdirectory <code>labltk</code> of the standard library to the search path.</p>
-<dt><code>-impl</code><i>&nbsp;<wbr>filename</i></dt>
+<p> If the given directory starts with <code>+</code>, it is taken relative to the standard library directory. For instance, <code>-I&nbsp;+labltk</code> adds the subdirectory <code>labltk</code> of the standard library to the search path.</p>
+<dt><code>-impl</code><i>&nbsp;filename</i></dt>
 <dd>Compile the file <i>filename</i> as an implementation file, even if its extension is not .ml.</dd>
-<dt><code>-inline</code><i>&nbsp;<wbr>n</i></dt>
+<dt><code>-inline</code><i>&nbsp;n</i></dt>
 <dd>Set aggressiveness of inlining to <i>n</i>, where <i>n</i> is a positive integer. Specifying <code>-inline 0</code> prevents all functions from being inlined, except those whose body is smaller than the call site. Thus, inlining causes no expansion in code size. The default aggressiveness, <code>-inline 1</code>, allows slightly larger functions to be inlined, resulting in a slight expansion in code size. Higher values for the <code>-inline</code> option cause larger and larger functions to become candidate for inlining, but can result in a serious increase in code size.</dd>
-<dt><code>-intf</code><i>&nbsp;<wbr>filename</i></dt>
+<dt><code>-intf</code><i>&nbsp;filename</i></dt>
 <dd>Compile the file <i>filename</i> as an interface file, even if its extension is not .mli.</dd>
-<dt><code>-intf-suffix</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-intf-suffix</code><i>&nbsp;string</i></dt>
 <dd>Recognize file names ending with <i>string</i> as interface files (instead of the default .mli).</dd>
 <dt><code>-labels</code></dt>
 <dd>Labels are not ignored in types, labels may be used in applications, and labelled parameters can be given in any order. This is the default.</dd>
@@ -73,14 +73,14 @@ description: "ocamlopt – The OCaml native-code compiler"
 <dt><code>-noassert</code></dt>
 <dd>Do not compile assertion checks. Note that the special form <code>assert false</code> is always compiled because it is typed specially. This flag has no effect when linking already-compiled files.</dd>
 <dt><code>-noautolink</code></dt>
-<dd>When linking .cmxa libraries, ignore <code>-cclib</code>&nbsp;<wbr>and<code>&nbsp;<wbr>-ccopt</code> options potentially contained in the libraries (if these options were given when building the libraries). This can be useful if a library contains incorrect specifications of C libraries or C options; in this case, during linking, set <code>-noautolink</code> and pass the correct C libraries and options on the command line.</dd>
+<dd>When linking .cmxa libraries, ignore <code>-cclib</code>&nbsp;and<code>&nbsp;-ccopt</code> options potentially contained in the libraries (if these options were given when building the libraries). This can be useful if a library contains incorrect specifications of C libraries or C options; in this case, during linking, set <code>-noautolink</code> and pass the correct C libraries and options on the command line.</dd>
 <dt><code>-nodynlink</code></dt>
 <dd>Allow the compiler to use some optimizations that are valid only for code that is never dynlinked.</dd>
 <dt><code>-nostdlib</code></dt>
 <dd>Do not automatically add the standard library directory the list of directories searched for compiled interface files (.cmi), compiled object code files (.cmx), and libraries (.cmxa). See also option <code>-I</code>.</dd>
 <dt><code>-nolabels</code></dt>
 <dd>Ignore non-optional labels in types. Labels cannot be used in applications, and parameter order becomes strict.</dd>
-<dt><code>-o</code><i>&nbsp;<wbr>exec-file</i></dt>
+<dt><code>-o</code><i>&nbsp;exec-file</i></dt>
 <dd>Specify the name of the output file produced by the linker. The default output name is a.out, in keeping with the Unix tradition. If the <code>-a</code> option is given, specify the name of the library produced. If the <code>-pack</code> option is given, specify the name of the packed object file produced. If the <code>-output-obj</code> option is given, specify the name of the output file produced. If the <code>-shared</code> option is given, specify the name of plugin file produced.</dd>
 <dt><code>-output-obj</code></dt>
 <dd>Cause the linker to produce a C object file instead of an executable file. This is useful to wrap OCaml code as a C library, callable from any C program. The name of the output object file must be set with the <code>-o</code> option. This option can also be used to produce a compiled shared/dynamic library (.so extension).</dd>
@@ -92,15 +92,15 @@ description: "ocamlopt – The OCaml native-code compiler"
 <dd>Build an object file (.cmx and .o files) and its associated compiled interface (.cmi) that combines the .cmx object files given on the command line, making them appear as sub-modules of the output .cmx file. The name of the output .cmx file must be given with the <code>-o</code> option. For instance, <code>ocamlopt -pack -o P.cmx A.cmx B.cmx C.cmx</code> generates compiled files P.cmx, P.o and P.cmi describing a compilation unit having three sub-modules A, B and C, corresponding to the contents of the object files A.cmx, B.cmx and C.cmx. These contents can be referenced as P.A, P.B and P.C in the remainder of the program. </dd>
 <p> The .cmx object files being combined must have been compiled with the appropriate <code>-for-pack</code> option. In the example above, A.cmx, B.cmx and C.cmx must have been compiled with <code>ocamlopt -for-pack P</code>. </p>
 <p> Multiple levels of packing can be achieved by combining <code>-pack</code> with <code>-for-pack</code>. See <i>The OCaml user&#8217;s manual</i>, chapter &quot;Native-code compilation&quot; for more details.</p>
-<dt><code>-pp</code><i>&nbsp;<wbr>command</i></dt>
+<dt><code>-pp</code><i>&nbsp;command</i></dt>
 <dd>Cause the compiler to call the given <i>command</i> as a preprocessor for each source file. The output of <i>command</i> is redirected to an intermediate file, which is compiled. If there are no compilation errors, the intermediate file is deleted afterwards.</dd>
-<dt><code>-ppx</code><i>&nbsp;<wbr>command</i></dt>
+<dt><code>-ppx</code><i>&nbsp;command</i></dt>
 <dd>After parsing, pipe the abstract syntax tree through the preprocessor <i>command</i>. The format of the input and ouput of the preprocessor are not yet documented.</dd>
 <dt><code>-principal</code></dt>
 <dd>Check information path during type-checking, to make sure that all types are derived in a principal way. All programs accepted in <code>-principal</code> mode are also accepted in default mode with equivalent types, but different binary signatures.</dd>
 <dt><code>-rectypes</code></dt>
 <dd>Allow arbitrary recursive types during type-checking. By default, only recursive types where the recursion goes through an object type are supported. Note that once you have created an interface using this flag, you must use it again for all dependencies.</dd>
-<dt><code>-runtime-variant</code><i>&nbsp;<wbr>suffix</i></dt>
+<dt><code>-runtime-variant</code><i>&nbsp;suffix</i></dt>
 <dd>Add <i>suffix</i> to the name of the runtime library that will be used by the program. If OCaml was configured with option <code>-with-debug-runtime</code>, then the <code>d</code> suffix is supported and gives a debug version of the runtime.</dd>
 <dt><code>-S</code></dt>
 <dd>Keep the assembly code produced during the compilation. The assembly code for the source file <i>x</i>.ml is saved in the file <i>x</i>.s.</dd>
@@ -118,21 +118,21 @@ description: "ocamlopt – The OCaml native-code compiler"
 <dd>Print the version number of the compiler and the location of the standard library directory, then exit.</dd>
 <dt><code>-verbose</code></dt>
 <dd>Print all external commands before they are executed, in particular invocations of the assembler, C compiler, and linker.</dd>
-<dt><code>-version</code>&nbsp;<wbr>or&nbsp;<wbr><code>-vnum</code></dt>
+<dt><code>-version</code>&nbsp;or&nbsp;<code>-vnum</code></dt>
 <dd>Print the version number of the compiler in short form (e.g. &quot;3.11.0&quot;), then exit.</dd>
-<dt><code>-w</code><i>&nbsp;<wbr>warning-list</i></dt>
+<dt><code>-w</code><i>&nbsp;warning-list</i></dt>
 <dd>Enable, disable, or mark as fatal the warnings specified by the argument <i>warning-list</i>. See <code><a href="/docs/linux/man/1-ocamlc/">ocamlc</a></code>(1) for the syntax of <i>warning-list</i>.</dd>
-<dt><code>-warn-error</code><i>&nbsp;<wbr>warning-list</i></dt>
-<dd>Mark as fatal the warnings specified in the argument <i>warning-list</i>. The compiler will stop with an error when one of these warnings is emitted. The <i>warning-list</i> has the same meaning as for the <code>-w</code> option: a <code>+</code> sign (or an uppercase letter) marks the corresponding warnings as fatal, a <code>&#8211;</code> sign (or a lowercase letter) turns them back into non-fatal warnings, and a <code>@</code> sign both enables and marks as fatal the corresponding warnings. </dd>
+<dt><code>-warn-error</code><i>&nbsp;warning-list</i></dt>
+<dd>Mark as fatal the warnings specified in the argument <i>warning-list</i>. The compiler will stop with an error when one of these warnings is emitted. The <i>warning-list</i> has the same meaning as for the <code>-w</code> option: a <code>+</code> sign (or an uppercase letter) marks the corresponding warnings as fatal, a <code>--</code> sign (or a lowercase letter) turns them back into non-fatal warnings, and a <code>@</code> sign both enables and marks as fatal the corresponding warnings. </dd>
 <p> Note: it is not recommended to use the <code>-warn-error</code> option in production code, because it will almost certainly prevent compiling your program with later versions of OCaml when they add new warnings. </p>
 <p> The default setting is <code>-warn-error -a (all warnings are non-fatal).</code></p>
 <dt><code>-warn-help</code></dt>
 <dd>Show the description of all available warning numbers.</dd>
 <dt><code>-where</code></dt>
 <dd>Print the location of the standard library, then exit.</dd>
-<dt><code>&#8211;</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>--</code><i>&nbsp;file</i></dt>
 <dd>Process <i>file</i> as a file name, even if it starts with a dash (-) character.</dd>
-<dt><code>-help</code>&nbsp;<wbr>or<code>&nbsp;<wbr>&#8211;help</code></dt>
+<dt><code>-help</code>&nbsp;or<code>&nbsp;--help</code></dt>
 <dd>Display a short usage summary and exit. </dd>
 </dl>
 <h2>Options For The Ia32 Architecture</h2>

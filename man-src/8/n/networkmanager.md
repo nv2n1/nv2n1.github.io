@@ -17,40 +17,40 @@ description: "NetworkManager – network management daemon"
 <p>NetworkManager-dispatcher service can execute scripts for the user in response to network events. See <code><a href="/docs/linux/man/8-networkmanager-dispatcher/">NetworkManager-dispatcher</a></code>(8) manual.</p>
 <h2>Options</h2>
 <p>The following options are understood: </p>
-<p> <code>&#8211;version</code> | <code>-V</code></p>
+<p> <code>--version</code> | <code>-V</code></p>
 <dl>
 <dd>Print the NetworkManager software version and exit.</dd></dl>
-<p> <code>&#8211;help</code> | <code>-h</code></p>
+<p> <code>--help</code> | <code>-h</code></p>
 <dl>
 <dd>Print NetworkManager&#8217;s available options and exit.</dd></dl>
-<p> <code>&#8211;no-daemon</code> | <code>-n</code></p>
+<p> <code>--no-daemon</code> | <code>-n</code></p>
 <dl>
 <dd>Do not daemonize.</dd></dl>
-<p> <code>&#8211;debug</code> | <code>-d</code></p>
+<p> <code>--debug</code> | <code>-d</code></p>
 <dl>
 <dd>Do not daemonize, and direct log output to the controlling terminal in addition to syslog.</dd></dl>
-<p> <code>&#8211;pid-file</code> | <code>-p</code></p>
+<p> <code>--pid-file</code> | <code>-p</code></p>
 <dl>
 <dd>Specify location of a PID file. The PID file is used for storing PID of the running process and prevents running multiple instances.</dd></dl>
-<p> <code>&#8211;state-file</code></p>
+<p> <code>--state-file</code></p>
 <dl>
 <dd>Specify file for storing state of the NetworkManager persistently. If not specified, the default value of /var/lib/NetworkManager/NetworkManager.state is used.</dd></dl>
-<p> <code>&#8211;config</code></p>
+<p> <code>--config</code></p>
 <dl>
 <dd>Specify configuration file to set up various settings for NetworkManager. If not specified, the default value of /etc/NetworkManager/NetworkManager.conf is used with a fallback to the older &#8216;nm-system-settings.conf&#8217; if located in the same directory. See <code><a href="/docs/linux/man/5-networkmanager-conf/">NetworkManager.conf</a></code>(5) for more information on configuration file.</dd></dl>
-<p> <code>&#8211;configure-and-quit</code> [initrd]</p>
+<p> <code>--configure-and-quit</code> [initrd]</p>
 <dl>
 <dd>Quit after all devices reach a stable state. The optional initrd parameter enables mode, where no processes are left running after NetworkManager stops, which is useful for running from an initial ramdisk on rearly boot.</dd></dl>
-<p> <code>&#8211;plugins</code></p>
+<p> <code>--plugins</code></p>
 <dl>
 <dd>List plugins used to manage system-wide connection settings. This list has preference over plugins specified in the configuration file. See main.plugins setting in <code><a href="/docs/linux/man/5-networkmanager-conf/">NetworkManager.conf</a></code>(5) for supported options.</dd></dl>
-<p> <code>&#8211;log-level</code></p>
+<p> <code>--log-level</code></p>
 <dl>
 <dd>Sets how much information NetworkManager sends to the log destination (usually syslog&#8217;s &quot;daemon&quot; facility). By default, only informational, warning, and error messages are logged. See the section on logging in <code><a href="/docs/linux/man/5-networkmanager-conf/">NetworkManager.conf</a></code>(5) for more information.</dd></dl>
-<p> <code>&#8211;log-domains</code></p>
+<p> <code>--log-domains</code></p>
 <dl>
 <dd>A comma-separated list specifying which operations are logged to the log destination (usually syslog). By default, most domains are logging-enabled. See the section on logging in <code><a href="/docs/linux/man/5-networkmanager-conf/">NetworkManager.conf</a></code>(5) for more information.</dd></dl>
-<p> <code>&#8211;print-config</code></p>
+<p> <code>--print-config</code></p>
 <dl>
 <dd>Print the NetworkManager configuration to stdout and exit.</dd></dl>
 <h2>Udev Properties</h2>

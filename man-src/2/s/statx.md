@@ -21,37 +21,37 @@ int statx(int dirfd, const char *pathname, int flags,
 <h2>DESCRIPTION</h2>
 <p> This function returns information about a file, storing it in the buffer pointed to by <i>statxbuf</i>. The returned buffer is a structure of the following type: </p>
 <p> struct statx {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 stx_mask;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Mask of bits indicating<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;filled fields&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 stx_blksize;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Block size for filesystem I/O&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 stx_attributes;&nbsp;<wbr>&nbsp;/*&nbsp;Extra file attribute indicators&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 stx_nlink;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of hard links&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 stx_uid;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;User ID of owner&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 stx_gid;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Group ID of owner&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u16 stx_mode;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;File type and mode&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 stx_ino;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Inode number&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 stx_size;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Total size in bytes&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 stx_blocks;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of 512B blocks allocated&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 stx_attributes_mask;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Mask to show what&#8217;s supported<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;in stx_attributes&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;The following fields are file timestamps&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct statx_timestamp stx_atime;&nbsp;<wbr>&nbsp;/*&nbsp;Last access&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct statx_timestamp stx_btime;&nbsp;<wbr>&nbsp;/*&nbsp;Creation&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct statx_timestamp stx_ctime;&nbsp;<wbr>&nbsp;/*&nbsp;Last status change&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct statx_timestamp stx_mtime;&nbsp;<wbr>&nbsp;/*&nbsp;Last modification&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;If this file represents a device, then the next two<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fields contain the ID of the device&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 stx_rdev_major;&nbsp;<wbr>&nbsp;/*&nbsp;Major ID&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 stx_rdev_minor;&nbsp;<wbr>&nbsp;/*&nbsp;Minor ID&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;The next two fields contain the ID of the device<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;containing the filesystem where the file resides&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 stx_dev_major;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Major ID&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 stx_dev_minor;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Minor ID&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 stx_mask;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Mask of bits indicating<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;filled fields&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 stx_blksize;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Block size for filesystem I/O&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 stx_attributes;&nbsp;&nbsp;/*&nbsp;Extra file attribute indicators&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 stx_nlink;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of hard links&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 stx_uid;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;User ID of owner&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 stx_gid;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Group ID of owner&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u16 stx_mode;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;File type and mode&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 stx_ino;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Inode number&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 stx_size;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Total size in bytes&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 stx_blocks;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of 512B blocks allocated&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 stx_attributes_mask;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Mask to show what&#8217;s supported<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in stx_attributes&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;The following fields are file timestamps&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct statx_timestamp stx_atime;&nbsp;&nbsp;/*&nbsp;Last access&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct statx_timestamp stx_btime;&nbsp;&nbsp;/*&nbsp;Creation&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct statx_timestamp stx_ctime;&nbsp;&nbsp;/*&nbsp;Last status change&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct statx_timestamp stx_mtime;&nbsp;&nbsp;/*&nbsp;Last modification&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;If this file represents a device, then the next two<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fields contain the ID of the device&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 stx_rdev_major;&nbsp;&nbsp;/*&nbsp;Major ID&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 stx_rdev_minor;&nbsp;&nbsp;/*&nbsp;Minor ID&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;The next two fields contain the ID of the device<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;containing the filesystem where the file resides&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 stx_dev_major;&nbsp;&nbsp;&nbsp;/*&nbsp;Major ID&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 stx_dev_minor;&nbsp;&nbsp;&nbsp;/*&nbsp;Minor ID&nbsp;*/ }; </p>
 <p> The file timestamps are structures of the following type: </p>
 <p> struct statx_timestamp {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__s64 tv_sec;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Seconds since the Epoch&nbsp;(UNIX time)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 tv_nsec;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Nanoseconds since tv_sec&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;__s64 tv_sec;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Seconds since the Epoch&nbsp;(UNIX time)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 tv_nsec;&nbsp;&nbsp;&nbsp;/*&nbsp;Nanoseconds since tv_sec&nbsp;*/ }; </p>
 <p> (Note that reserved space and padding is omitted.)</p>
 <h3>Invoking <code>statx</code>():</h3>
 <p> To access a file&#8217;s status, no permissions are required on the file itself, but in the case of <code>statx</code>() with a pathname, execute (search) permission is required on all of the directories in <i>pathname</i> that lead to the file. </p>
@@ -69,10 +69,8 @@ int statx(int dirfd, const char *pathname, int flags,
 <dl>
 <dt><code>AT_EMPTY_PATH</code></dt>
 <dd> If <i>pathname</i> is an empty string, operate on the file referred to by <i>dirfd</i> (which may have been obtained using the <code><a href="/docs/linux/man/2-open/">open</a></code>(2) <code>O_PATH</code> flag). In this case, <i>dirfd</i> can refer to any type of file, not just a directory.</dd>
-<dt>
-</dt><dd> If <i>dirfd</i> is <code>AT_FDCWD</code>, the call operates on the current working directory.</dd>
-<dt>
-</dt><dd> This flag is Linux-specific; define <code>_GNU_SOURCE</code> to obtain its definition.</dd>
+<dd> If <i>dirfd</i> is <code>AT_FDCWD</code>, the call operates on the current working directory.</dd>
+<dd> This flag is Linux-specific; define <code>_GNU_SOURCE</code> to obtain its definition.</dd>
 <dt><code>AT_NO_AUTOMOUNT</code></dt>
 <dd> Don&#8217;t automount the terminal (&quot;basename&quot;) component of <i>pathname</i> if it is a directory that is an automount point. This allows the caller to gather attributes of an automount point (rather than the location it would mount). This flag can be used in tools that scan directories to prevent mass-automounting of a directory of automount points. The <code>AT_NO_AUTOMOUNT</code> flag has no effect if the mount point has already been mounted over. This flag is Linux-specific; define <code>_GNU_SOURCE</code> to obtain its definition.</dd>
 <dt><code>AT_SYMLINK_NOFOLLOW</code></dt>
@@ -218,14 +216,10 @@ int statx(int dirfd, const char *pathname, int flags,
 <dd> The file has fs-verity enabled. It cannot be written to, and all reads from it will be verified against a cryptographic hash that covers the entire file (e.g., via a Merkle tree).</dd>
 <dt><code>STATX_ATTR_DAX</code> (since Linux 5.8)</dt>
 <dd> The file is in the DAX (cpu direct access) state. DAX state attempts to minimize software cache effects for both I/O and memory mappings of this file. It requires a file system which has been configured to support DAX.</dd>
-<dt>
-</dt><dd> DAX generally assumes all accesses are via CPU load / store instructions which can minimize overhead for small accesses, but may adversely affect CPU utilization for large transfers.</dd>
-<dt>
-</dt><dd> File I/O is done directly to/from user-space buffers and memory mapped I/O may be performed with direct memory mappings that bypass the kernel page cache.</dd>
-<dt>
-</dt><dd> While the DAX property tends to result in data being transferred synchronously, it does not give the same guarantees as the <code>O_SYNC</code> flag (see <code><a href="/docs/linux/man/2-open/">open</a></code>(2)), where data and the necessary metadata are transferred together.</dd>
-<dt>
-</dt><dd> A DAX file may support being mapped with the <code>MAP_SYNC</code> flag, which enables a program to use CPU cache flush instructions to persist CPU store operations without an explicit <code><a href="/docs/linux/man/2-fsync/">fsync</a></code>(2). See <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2) for more information.</dd></dl>
+<dd> DAX generally assumes all accesses are via CPU load / store instructions which can minimize overhead for small accesses, but may adversely affect CPU utilization for large transfers.</dd>
+<dd> File I/O is done directly to/from user-space buffers and memory mapped I/O may be performed with direct memory mappings that bypass the kernel page cache.</dd>
+<dd> While the DAX property tends to result in data being transferred synchronously, it does not give the same guarantees as the <code>O_SYNC</code> flag (see <code><a href="/docs/linux/man/2-open/">open</a></code>(2)), where data and the necessary metadata are transferred together.</dd>
+<dd> A DAX file may support being mapped with the <code>MAP_SYNC</code> flag, which enables a program to use CPU cache flush instructions to persist CPU store operations without an explicit <code><a href="/docs/linux/man/2-fsync/">fsync</a></code>(2). See <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2) for more information.</dd></dl>
 <h2>RETURN VALUE</h2>
 <p> On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately.</p>
 <h2>ERRORS</h2>

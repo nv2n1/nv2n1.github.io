@@ -5,6 +5,7 @@ name: "opagetvf_env"
 section: "1"
 letter: "o"
 url: "/docs/linux/man/1-opagetvf_env/"
+description: "opagetvf_env Provides opagetvf_func and opagetvf2_func shell functions that query the parameters of a vFabric. Also exports values that indicate the PKEY,..."
 ---
 
 opagetvf_env 

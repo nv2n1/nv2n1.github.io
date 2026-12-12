@@ -4,6 +4,7 @@ name: "stdchronoweekday_indexedok"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoweekday_indexedok/"
+description: "std::chrono::weekday_indexed::ok - std::chrono::weekday_indexed::ok"
 ---
 
 std::chrono::weekday_indexed::ok - std::chrono::weekday_indexed::ok

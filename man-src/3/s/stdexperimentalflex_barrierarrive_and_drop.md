@@ -4,6 +4,7 @@ name: "stdexperimentalflex_barrierarrive_and_drop"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalflex_barrierarrive_and_drop/"
+description: "std::experimental::flex_barrier::arrive_and_drop - std::experimental::flex_barrier::arrive_and_drop"
 ---
 
 std::experimental::flex_barrier::arrive_and_drop - std::experimental::flex_barrier::arrive_and_drop
@@ -28,5 +29,5 @@ After a thread calls arrive_and_drop on a flex_barrier, it cannot call any membe
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;arrive at the synchronization point and block 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;arrive at the synchronization point and block 
 arrive_and_wait <i>(public member function)</i> 

@@ -22,28 +22,19 @@ description: "sane-artec_eplus48u – SANE backend for the scanner Artec E+ 48U 
 <dt><code>artecFirmwareFile /usr/share/sane/artec_eplus48u/Artec48.usb</code></dt>
 <dd>The path to the firmware file. This option is required.</dd>
 <dt><code>redGamma 1.0</code></dt>
-<dd>
-</dd><dt><code>greenGamma 1.0</code></dt>
-<dd>
-</dd><dt><code>blueGamma 1.0</code></dt>
-<dd>
-</dd><dt><code>masterGamma 1.9</code></dt>
+<dt><code>greenGamma 1.0</code></dt>
+<dt><code>blueGamma 1.0</code></dt>
+<dt><code>masterGamma 1.9</code></dt>
 <dd>These are the default gamma values. If you set the &quot;Defaults&quot; option with a frontend, then the gamma options are reset to the values specified here.</dd>
 <dt><code>redOffset 0x28</code></dt>
-<dd>
-</dd><dt><code>greenOffset 0x2f</code></dt>
-<dd>
-</dd><dt><code>blueOffset 0x2f</code></dt>
-<dd>
-</dd><dt><code>redExposure 0xa7</code></dt>
-<dd>
-</dd><dt><code>greenExposure 0x116</code></dt>
-<dd>
-</dd><dt><code>blueExposure 0xdc</code></dt>
+<dt><code>greenOffset 0x2f</code></dt>
+<dt><code>blueOffset 0x2f</code></dt>
+<dt><code>redExposure 0xa7</code></dt>
+<dt><code>greenExposure 0x116</code></dt>
+<dt><code>blueExposure 0xdc</code></dt>
 <dd>These are the default values for offset and exposure time. You can change them (e.g. to speed up calibration) if you don&#8217;t want to save the calibration data permanently.</dd>
 <dt><code>vendorString Artec</code></dt>
-<dd>
-</dd><dt><code>modelString E+ 48U</code></dt>
+<dt><code>modelString E+ 48U</code></dt>
 <dd>By default, the scanner is reported as &quot;Artec E+ 48U&quot;. If you don&#8217;t like this, e.g. because you have an Tevion MD 9693, then change the options accordingly.</dd></dl>
 <h2>Files</h2>
 <dl>

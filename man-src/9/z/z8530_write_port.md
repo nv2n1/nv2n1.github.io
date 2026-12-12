@@ -13,8 +13,7 @@ description: "z8530_write_port – Architecture specific interface function"
 <h2>Arguments</h2>
 <p><i>p</i></p>
 <dl>
-<dd>
-</dd><dd>port to write</dd></dl>
+<dd>port to write</dd></dl>
 <p> <i>d</i></p>
 <dl>
 <dd>value to write</dd></dl>

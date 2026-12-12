@@ -15,21 +15,21 @@ description: "vcd2lxt2 – Converts VCD files to LXT2 files"
 <p> Converts VCD files to LXT2 files.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-v,&#8211;vcdname</code> &lt;<i>filename</i>&gt;</dt>
+<dt><code>-v,--vcdname</code> &lt;<i>filename</i>&gt;</dt>
 <dd> Specify VCD input filename.</dd>
-<dt><code>-l,&#8211;lxtname</code> &lt;<i>filename</i>&gt;</dt>
+<dt><code>-l,--lxtname</code> &lt;<i>filename</i>&gt;</dt>
 <dd> Specify LXT2 output filename.</dd>
-<dt><code>-d,&#8211;depth</code> &lt;<i>value</i>&gt;</dt>
+<dt><code>-d,--depth</code> &lt;<i>value</i>&gt;</dt>
 <dd> Specify 0..9 gzip compression depth, default is 4.</dd>
-<dt><code>-m,&#8211;maxgranule</code> &lt;<i>value</i>&gt;</dt>
+<dt><code>-m,--maxgranule</code> &lt;<i>value</i>&gt;</dt>
 <dd> Specify number of granules per section, default is 8. One granule is equal to 32 timsteps.</dd>
-<dt><code>-b,&#8211;break</code> &lt;<i>value</i>&gt;</dt>
+<dt><code>-b,--break</code> &lt;<i>value</i>&gt;</dt>
 <dd> Specify break size (default = 0 = off). When the break size is exceeded, the LXT2 dumper will dump all state information at the next convenient granule plus dictionary boundary.</dd>
-<dt><code>-p,&#8211;partialmode</code> &lt;<i>mode</i>&gt;</dt>
+<dt><code>-p,--partialmode</code> &lt;<i>mode</i>&gt;</dt>
 <dd> Specify partial zip mode 0 = monolithic, 1 = separation. Using a value of 1 expands LXT2 filesize but provides fast access for very large traces. Note that the default mode is neither monolithic nor separation: partial zip is disabled.</dd>
-<dt><code>-c,&#8211;checkpoint</code> &lt;<i>mode</i>&gt;</dt>
+<dt><code>-c,--checkpoint</code> &lt;<i>mode</i>&gt;</dt>
 <dd> Specify checkpoint mode. 0 is on which is default, and 1 is off. This is disabled when the break size is active.</dd>
-<dt><code>-h,&#8211;help</code></dt>
+<dt><code>-h,--help</code></dt>
 <dd> Show help screen.</dd>
 </dl>
 <h2>EXAMPLES</h2>

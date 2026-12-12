@@ -10,12 +10,11 @@ description: "eth_type_trans – determine the packet's protocol ID."
 <p>eth_type_trans &#8211; determine the packet&#8217;s protocol ID.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>__be16 eth_type_trans(struct sk_buff&nbsp;<wbr>*&nbsp;<wbr></code><i>skb</i><code>, struct net_device&nbsp;<wbr>*&nbsp;<wbr></code><i>dev</i><code>);</code></dt></dl>
+<dt> <code>__be16 eth_type_trans(struct sk_buff&nbsp;*&nbsp;</code><i>skb</i><code>, struct net_device&nbsp;*&nbsp;</code><i>dev</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>skb</i></p>
 <dl>
-<dd>
-</dd><dd>received socket data</dd></dl>
+<dd>received socket data</dd></dl>
 <p> <i>dev</i></p>
 <dl>
 <dd>receiving network device</dd></dl>

@@ -17,23 +17,19 @@ description: "condor_preen remove extraneous files from HTCondor directories"
 <h2>Options</h2>
 <p> <code>-mail</code></p>
 <dl>
-<dt>
-</dt><dd> Send mail to the user defined in the PREEN_ADMIN configuration variable, instead of writing to the standard output.</dd>
+<dd> Send mail to the user defined in the PREEN_ADMIN configuration variable, instead of writing to the standard output.</dd>
 </dl>
 <p> <code>-remove</code></p>
 <dl>
-<dt>
-</dt><dd> Remove the offending files and directories rather than reporting on them.</dd>
+<dd> Remove the offending files and directories rather than reporting on them.</dd>
 </dl>
 <p> <code>-verbose</code></p>
 <dl>
-<dt>
-</dt><dd> List all files found in the Condor directories, even those which are not considered extraneous.</dd>
+<dd> List all files found in the Condor directories, even those which are not considered extraneous.</dd>
 </dl>
 <p> <code>-debug</code></p>
 <dl>
-<dt>
-</dt><dd> Print extra debugging information as the command executes.</dd>
+<dd> Print extra debugging information as the command executes.</dd>
 </dl>
 <h2>Exit Status</h2>
 <p> <i>condor_preen</i> will exit with a status value of 0 (zero) upon success, and it will exit with the value 1 (one) upon failure. </p>

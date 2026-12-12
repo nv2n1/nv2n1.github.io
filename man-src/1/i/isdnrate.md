@@ -17,20 +17,13 @@ description: "isdnrate – Print telephone rates and various info from rate-file
 <h3><code>NUMBER</code></h3>
 <p> A telephone number may be</p>
 <dl>
-<dt>
-</dt><dd> <code>1234</code> a local area number</dd>
-<dt>
-</dt><dd> <code>01234</code> a different area in your country</dd>
-<dt>
-</dt><dd> <code>+12345</code> a foreign country</dd>
-<dt>
-</dt><dd> <code>China</code> text for a foreign country</dd>
-<dt>
-</dt><dd> <code>Paris</code> a town</dd>
-<dt>
-</dt><dd> <code>US</code> a code as defined in <i>country.dat</i>.</dd>
-<dt>
-</dt><dd> <code>Internet</code> a Service name (if option <code>-s</code> is also given).</dd></dl>
+<dd> <code>1234</code> a local area number</dd>
+<dd> <code>01234</code> a different area in your country</dd>
+<dd> <code>+12345</code> a foreign country</dd>
+<dd> <code>China</code> text for a foreign country</dd>
+<dd> <code>Paris</code> a town</dd>
+<dd> <code>US</code> a code as defined in <i>country.dat</i>.</dd>
+<dd> <code>Internet</code> a Service name (if option <code>-s</code> is also given).</dd></dl>
 <p> Note that currently only city names in AT, DE and NL are supported plus some international capitals.<br/>
  Note also, spaces in country- or service names may be given as underscores.</p>
 <h3><code>OPTIONS</code></h3>
@@ -39,8 +32,7 @@ description: "isdnrate – Print telephone rates and various info from rate-file
 <p> <code>-c</code><i>rateconf</i> Use <i>rateconf</i> as provider selection file and ignore setting in <i>isdn.conf</i>. </p>
 <p> <code>-d</code><i>day</i> Calc rates for <i>day</i>. <i>day</i> can be one of</p>
 <dl>
-<dt>
-</dt><dd> <i>dd</i> day of current month<br/>
+<dd> <i>dd</i> day of current month<br/>
  <i>dd.mm</i> day month<br/>
  <i>dd.mm.yy</i>[<i>yy</i>] day, month, year<br/>
  <i>W</i> Weekday<br/>
@@ -67,21 +59,18 @@ description: "isdnrate – Print telephone rates and various info from rate-file
 <p> <code>-H</code> Print a header. </p>
 <p> <code>-L</code> Print a semicolon separated list of</p>
 <dl>
-<dt>
-</dt><dd> vbn ; providername ; zone ; day ; time ; currency ; charge ; basicprice ; price ; duration ; charge/min ; takt ; minimum price</dd></dl>
+<dd> vbn ; providername ; zone ; day ; time ; currency ; charge ; basicprice ; price ; duration ; charge/min ; takt ; minimum price</dd></dl>
 <p> <code>-N</code> Show info about following numbers. If no provider is given, the preselected provider is used. </p>
 <p> <code>-O</code><i>socketfile</i> Write socket to given filename on start of daemon. Default is <i>tmp/isdnrate</i>. </p>
 <p> <code>-P</code><i>piddir</i> Write own PID to <i>piddir/isdnrate.pid</i> on start of daemon. </p>
 <p> <code>-S</code><i>sort</i> Sort output by <i>sort</i>, which may be</p>
 <dl>
-<dt>
-</dt><dd> <code>v</code> vbn or <code>n</code> provider name. Default is by charge.</dd></dl>
+<dd> <code>v</code> vbn or <code>n</code> provider name. Default is by charge.</dd></dl>
 <p> <code>-T</code> Print a table of charges for daytimes weekday/weekend. </p>
 <p> <code>-V</code> Print version info and exit. </p>
 <p> <code>-X</code><i>explain</i> Print additional information for charge or from rate-file. <i>explain</i> may be</p>
 <dl>
-<dt>
-</dt><dd> <code>1</code> (zone)<br/>
+<dd> <code>1</code> (zone)<br/>
  <code>2</code> (charge/min, zone, day, time)<br/>
  <code>50</code> International areas<br/>
  <code>51</code> National zones<br/>

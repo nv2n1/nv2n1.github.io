@@ -4,6 +4,7 @@ name: "stdshared_lockoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_lockoperator/"
+description: "std::shared_lock<Mutex>::operator= - std::shared_lock<Mutex>::operator="
 ---
 
 std::shared_lock&lt;Mutex&gt;::operator= - std::shared_lock&lt;Mutex&gt;::operator=

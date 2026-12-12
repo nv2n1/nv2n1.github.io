@@ -4,6 +4,7 @@ name: "datarecursiveencode"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-datarecursiveencode/"
+description: "Data::Recursive::Encode - Encode/Decode Values In A Structure"
 ---
 
 Data::Recursive::Encode - Encode/Decode Values In A Structure 

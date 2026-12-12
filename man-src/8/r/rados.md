@@ -16,15 +16,15 @@ description: "rados – rados object storage utility"
 <p><code>rados</code> is a utility for interacting with a Ceph object storage cluster (RADOS), part of the Ceph distributed storage system.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-p pool, &#8211;pool pool</code></dt>
+<dt><code>-p pool, --pool pool</code></dt>
 <dd>Interact with the given pool. Required by most commands.</dd>
-<dt><code>-s snap, &#8211;snap snap</code></dt>
+<dt><code>-s snap, --snap snap</code></dt>
 <dd>Read from the given pool snapshot. Valid for all pool-specific read operations.</dd>
 <dt><code>-i infile</code></dt>
 <dd>will specify an input file to be passed along as a payload with the command to the monitor cluster. This is only used for specific monitor commands.</dd>
 <dt><code>-o outfile</code></dt>
 <dd>will write any payload returned by the monitor cluster with its reply to outfile. Only specific monitor commands (e.g. osd getmap) return a payload.</dd>
-<dt><code>-c ceph.conf, &#8211;conf=ceph.conf</code></dt>
+<dt><code>-c ceph.conf, --conf=ceph.conf</code></dt>
 <dd>Use ceph.conf configuration file instead of the default /etc/ceph/ceph.conf to determine monitor addresses during startup.</dd>
 <dt><code>-m monaddress[:port]</code></dt>
 <dd>Connect to specified monitor (instead of looking through ceph.conf).</dd></dl>

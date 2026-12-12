@@ -25,13 +25,13 @@ description: "update-smart-drivedb – update smartmontools drive database"
  <i>svni</i> (SVN repository via HTTP),<br/>
  <i>trac</i> (Trac code browser via HTTPS).<br/>
  The default is <i>svn</i>.</dd>
-<dt><code>&#8211;cacert FILE</code></dt>
+<dt><code>--cacert FILE</code></dt>
 <dd>Use CA certificates from FILE to verify the peer.</dd>
-<dt><code>&#8211;capath DIR</code></dt>
+<dt><code>--capath DIR</code></dt>
 <dd>Use CA certificate files from DIR to verify the peer.</dd>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd>Don&#8217;t abort download if certificate verification fails. This option is also required if a HTTP URL is selected with &#8216;-u&#8217; option.</dd>
-<dt><code>&#8211;dryrun</code></dt>
+<dt><code>--dryrun</code></dt>
 <dd>Print download commands only.</dd>
 <dt><code>-v</code></dt>
 <dd>Verbose output. </dd>

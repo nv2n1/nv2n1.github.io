@@ -75,8 +75,7 @@ description: "Lintian::Collect::Source – Lintian interface to source package d
 <dt>java_info</dt>
 <dd>Returns a hashref containing information about JAR files found in source packages, in the form <i>file name</i> -&gt; <i>info</i>, where <i>info</i> is a hash containing the following keys:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>manifest</dt>
 <dd>A hash containing the contents of the JAR file manifest. For instance, to find the classpath of <i></i>$file<i></i>, you could use: </dd>
 <pre> if (exists $info-&gt;java_info-&gt;{$file}{'manifest'}) {
@@ -94,8 +93,7 @@ description: "Lintian::Collect::Source – Lintian interface to source package d
 <dt>binary_relation (PACKAGE, FIELD)</dt>
 <dd>Returns a Lintian::Relation object for the specified FIELD in the binary package PACKAGE in the <i>debian/control</i> file. FIELD should be one of the possible relationship fields of a Debian package or one of the following special values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>all</dt>
 <dd>The concatenation of Pre-Depends, Depends, Recommends, and Suggests.</dd>
 <dt>strong</dt>
@@ -110,8 +108,7 @@ description: "Lintian::Collect::Source – Lintian interface to source package d
 <dt>relation (FIELD)</dt>
 <dd>Returns a Lintian::Relation object for the given build relationship field FIELD. In addition to the normal build relationship fields, the following special field names are supported:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>build-depends-all</dt>
 <dd>The concatenation of Build-Depends, Build-Depends-Arch and Build-Depends-Indep.</dd>
 <dt>build-conflicts-all</dt>

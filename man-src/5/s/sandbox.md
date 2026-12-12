@@ -11,8 +11,7 @@ description: "sandbox.conf – user config file for the SELinux sandbox"
 <h2>Description</h2>
 <p>When running sandbox with the -C argument, it will be confined using control groups and a system administrator can specify how the sandbox is confined. Everything after &quot;#&quot; is ignored, as are empty lines. All arguments should be separated by and equals sign (&quot;=&quot;). These keywords are allowed.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>NAME</code></dt>
 <dd>The name of the sandbox control group. Default is &quot;sandbox&quot;.</dd>
 <dt><code>CPUAFFINITY</code></dt>
@@ -24,7 +23,7 @@ description: "sandbox.conf – user config file for the SELinux sandbox"
 <h2>See Also</h2>
 <dl>
 <dt><a href="/docs/linux/man/8-sandbox/">sandbox</a>(8)</dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p>This manual page was written by <i>Thomas Liu &lt;tliu [at] fedoraproject.org&gt;</i></p>
 </dl></dl>

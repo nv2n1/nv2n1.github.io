@@ -49,17 +49,17 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;helloworld in base 36 is 1767707668033969 in base 10<br/>
-&nbsp;<wbr>&nbsp;helloworld in base 30 is invalid. The first invalid digit is w</p>
+<p>&nbsp;&nbsp;helloworld in base 36 is 1767707668033969 in base 10<br/>
+&nbsp;&nbsp;helloworld in base 30 is invalid. The first invalid digit is w</p>
 <h2>See also</h2>
 <p>strtoimax<br/>
 strtoumax converts a byte string to std::intmax_t or std::uintmax_t<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a wide string to an integer value<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a wide string to an integer value<br/>
 wcstol <i>(function)</i><br/>
 wcstoll<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a wide string to an unsigned integer value<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a wide string to an unsigned integer value<br/>
 wcstoul <i>(function)</i><br/>
 wcstoull </p>

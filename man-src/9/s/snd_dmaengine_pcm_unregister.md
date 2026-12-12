@@ -4,6 +4,7 @@ name: "snd_dmaengine_pcm_unregister"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_dmaengine_pcm_unregister/"
+description: "snd_dmaengine_pcm_unregister - Removes a dmaengine based PCM device"
 ---
 
 snd_dmaengine_pcm_unregister - Removes a dmaengine based PCM device
@@ -15,7 +16,7 @@ snd_dmaengine_pcm_unregister - Removes a dmaengine based PCM device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>Parent device the PCM was register with</dd></dl>
+<dl><dd>Parent device the PCM was register with</dd></dl>
 
 <h2>Description</h2>
 

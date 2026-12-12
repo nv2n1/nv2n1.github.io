@@ -13,7 +13,7 @@ description: "memcached_flush_buffers – libmemcached Documentation"
 <h2>SYNOPSIS</h2>
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
-<dt><code>memcached_return_t memcached_flush_buffers(memcached_st</code><i>&nbsp;<wbr>*ptr</i>)</dt>
+<dt><code>memcached_return_t memcached_flush_buffers(memcached_st</code><i>&nbsp;*ptr</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

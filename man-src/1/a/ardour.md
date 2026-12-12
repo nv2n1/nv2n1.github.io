@@ -11,7 +11,7 @@ description: "ardour – a digital audio workstation"
 <p> ardour &#8211; a digital audio workstation</p>
 <h2>SYNOPSIS</h2>
 <p> ardour <code>-b</code> [<code>-U</code> <i>file</i>] [<i>session</i>]<br/>
- ardour <code>&#8211;help</code></p>
+ ardour <code>--help</code></p>
 <h2>DESCRIPTION</h2>
 <p> Ardour is a multichannel hard disk recorder (HDR) and digital audio workstation (DAW). It is capable of simultaneous recording 24 or more channels of 32 bit audio at 48kHz. Ardour is intended to function as a &quot;professional&quot; HDR system, replacing dedicated hardware solutions such as the Mackie HDR, the Tascam 2424 and more traditional tape systems like the Alesis ADAT series. It is also intended to provide the same or better functionality as software systems such as ProTools, Samplitude, Logic Audio, Nuendo and Cubase VST (we acknowledge these and all other names as trademarks of their respective owners). It supports MIDI Machine Control, and so can be controlled from any MMC controller, such as the Mackie Digital 8 Bus mixer and many other modern digital mixers.</p>
 <h2>OPTIONS</h2>
@@ -20,7 +20,7 @@ description: "ardour – a digital audio workstation"
 <dd> Print all possible keyboard binding names.</dd>
 <dt><code>-U</code></dt>
 <dd> Specify the path to the GTK RC file to use. The provided one is called <code>ardour_ui.rc</code> and lives in the top level Ardour source directory. This file controls all color and font use within Ardour. Ardour will run without it, but its appearance is, uhm, ugly.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Displays the help message.</dd></dl>
 <h2>FILES</h2>
 <dl>

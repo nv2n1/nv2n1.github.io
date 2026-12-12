@@ -45,11 +45,11 @@ description: "basic_radius_auth – Squid RADIUS authentication helper"
 <p> With contributions from many others. </p>
 <p> This manual was written by <i>Henrik Nordstrom &lt;hno [at] squid-cache.org&gt;</i></p>
 <h2>Copyright</h2>
-<p>&nbsp;<wbr>*&nbsp;<wbr>Copyright&nbsp;<wbr>(C)&nbsp;<wbr>1996-2016 The Squid Software Foundation and contributors<br/>
-&nbsp;<wbr>*<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Squid software is distributed under GPLv2+&nbsp;<wbr>license and includes<br/>
-&nbsp;<wbr>*&nbsp;<wbr>contributions from numerous individuals and organizations.<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Please see the COPYING and CONTRIBUTORS files for details. </p>
+<p>&nbsp;*&nbsp;Copyright&nbsp;(C)&nbsp;1996-2016 The Squid Software Foundation and contributors<br/>
+&nbsp;*<br/>
+&nbsp;*&nbsp;Squid software is distributed under GPLv2+&nbsp;license and includes<br/>
+&nbsp;*&nbsp;contributions from numerous individuals and organizations.<br/>
+&nbsp;*&nbsp;Please see the COPYING and CONTRIBUTORS files for details. </p>
 <p> This program and documentation is copyright to the authors named above. </p>
 <p> Distributed under the GNU General Public License (GNU GPL) version 2 or later (GPLv2+).</p>
 <h2>Questions</h2>

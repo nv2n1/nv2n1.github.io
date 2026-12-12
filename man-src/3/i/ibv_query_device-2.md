@@ -65,4 +65,4 @@ uint8_t phys_port_cnt; /* Number of physical ports */
 <h2>Authors</h2>
 <dl COMPACT>
 <dt>Dotan Barak &lt;dotanba [at] gmail.com&gt;</dt>
-<dd></dd></dl>
+</dl>

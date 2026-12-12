@@ -5,6 +5,7 @@ name: "urxvt-readline"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt-readline/"
+description: "readline - improve readline editing (enabled by default)"
 ---
 
 readline - improve readline editing (enabled by default) 
@@ -16,13 +17,10 @@ readline - improve readline editing (enabled by default)
  To avoid too many false positives, this is only done when:
 <dl>
 <dt>- the tty is in ICANON state.
-</dt><dd>
-</dd><dt>- the text cursor is visible.
-</dt><dd>
-</dd><dt>- the primary screen is currently being displayed.
-</dt><dd>
-</dd><dt>- the mouse is on the same (multi-row-) line as the text cursor.
-</dt><dd></dd></dl>
+</dt><dt>- the text cursor is visible.
+</dt><dt>- the primary screen is currently being displayed.
+</dt><dt>- the mouse is on the same (multi-row-) line as the text cursor.
+</dt></dl>
  
 
  The normal selection mechanism isn't disabled, so quick successive clicks might interfere with selection creation in harmless ways.

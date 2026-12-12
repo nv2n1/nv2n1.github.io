@@ -26,7 +26,7 @@ description: "pamcomp – composite (overlay) two Netpbm images together"
 <p> The output has an opacity channel if and only if the underlying image does, and then the opacities are as described under the <code>-mixtransparency</code> option. Before Netpbm 10.56 (September 2011), the output never has an opacity channel. </p>
 <p> To specify where on the underlying image to place the overlay image, use the <code>-align</code>, <code>-valign</code>, <code>-xoff</code>, and <code>-yoff</code> options. Without these options, the default horizontal position is flush left and the default vertical position is flush top. </p>
 <p> The overlay image, in the position you specify, need not fit entirely within the underlying image. <code>pamcomp</code> uses only the parts of the overlay image that appear above the underlying image. It is possible to specify positioning such that <i>none</i> of the overlay image is over the underlying image &#8212; i.e. the overlay is out of frame. If you do that, <code>pamcomp</code> issues a warning. </p>
-<p>&nbsp;<wbr>The overlay and underlying images may be of different formats (e.g. overlaying a PBM text image over a full color PPM image) and have different maxvals. The output image has the more general of the two input formats and a maxval that is the least common multiple the two maxvals (or the maximum maxval allowable by the format, if the LCM is more than that). </p>
+<p>&nbsp;The overlay and underlying images may be of different formats (e.g. overlaying a PBM text image over a full color PPM image) and have different maxvals. The output image has the more general of the two input formats and a maxval that is the least common multiple the two maxvals (or the maximum maxval allowable by the format, if the LCM is more than that). </p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-align=</code><i>alignment</i></dt>
@@ -49,7 +49,7 @@ description: "pamcomp – composite (overlay) two Netpbm images together"
 <p> Before Netpbm 10.10 (October 2002), <code>-xoff</code> was mutually exclusive with <code>-valign</code> and always measured from the top edge. </p>
 <dt><code>-alpha=</code><i>alpha-pgmfile</i></dt>
 <dd> This option names a file that contains the alpha mask. If you don&#8217;t specify this option, there is no alpha mask, which is equivalent to having an alpha mask specify total opaqueness everywhere. </dd>
-<p> You can specify <code>&#8211;</code> as the value of this option and the alpha mask will come from Standard Input. If you do this, don&#8217;t specify Standard Input as the source of any other input image. </p>
+<p> You can specify <code>--</code> as the value of this option and the alpha mask will come from Standard Input. If you do this, don&#8217;t specify Standard Input as the source of any other input image. </p>
 <dt><code>-invert</code></dt>
 <dd> This option inverts the sense of the values in the alpha mask, which effectively switches the roles of the overlay image and the underlying image in places where the two intersect. </dd>
 <dt><code>-opacity=</code><i>opacity</i></dt>
@@ -57,7 +57,7 @@ description: "pamcomp – composite (overlay) two Netpbm images together"
 <p> If you specify an alpha mask (the <code>-alpha</code> option), <code>pamcomp</code> uses the product of the opacity indicated by the alpha mask (as modified by the <code>-invert</code> option, as a fraction, and this opacity value. The <code>-invert</code> option does not apply to this opacity value. </p>
 <p> As a simple opacity value, the value makes sense only if it is between 0 and 1, inclusive. However, <code>pamcomp</code> accepts all values and performs the same arithmetic computation using whatever value you provide. An opacity value less than zero means the underlay image is intensified and then the overlay image is &quot;subtracted&quot; from it. An opacity value greater than unity means the overlay image is intensified and the underlaying image subtracted from it. In either case, <code>pamcomp</code> clips the resulting color component intensities so they are nonnegative and don&#8217;t exceed the output image&#8217;s maxval. </p>
 <p> This may seem like a strange thing to do, but it has uses. You can use it to brighten or darken or saturate or desaturate areas of the underlaying image. See this description (1)<br/>
-&nbsp;<wbr>of the technique. </p>
+&nbsp;of the technique. </p>
 <p> This option was added in Netpbm 10.6 (July 2002). Before Netpbm 10.15 (April 2003), values less than zero or greater than unity were not allowed. </p>
 <dt><code>-mixtransparency</code></dt>
 <dd> This option controls what <code>pamcomp</code> does where both the underlying and overlay image are non-opaque. </dd>
@@ -75,13 +75,13 @@ description: "pamcomp – composite (overlay) two Netpbm images together"
 </dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-ppmmix/">ppmmix</a></code>(1)<br/>
-&nbsp;<wbr>and <code><a href="/docs/linux/man/1-pnmpaste/">pnmpaste</a></code>(1)<br/>
-&nbsp;<wbr>are simpler, less general versions of the same tool. </p>
+&nbsp;and <code><a href="/docs/linux/man/1-pnmpaste/">pnmpaste</a></code>(1)<br/>
+&nbsp;are simpler, less general versions of the same tool. </p>
 <p> <code><a href="/docs/linux/man/1-ppmcolormask/">ppmcolormask</a></code>(1)<br/>
-&nbsp;<wbr>and <code><a href="/docs/linux/man/1-pbmmask/">pbmmask</a></code>(1) , and <code><a href="/docs/linux/man/1-pambackground/">pambackground</a></code>(1)<br/>
-&nbsp;<wbr>can help with generating an alpha mask. </p>
+&nbsp;and <code><a href="/docs/linux/man/1-pbmmask/">pbmmask</a></code>(1) , and <code><a href="/docs/linux/man/1-pambackground/">pambackground</a></code>(1)<br/>
+&nbsp;can help with generating an alpha mask. </p>
 <p> <code><a href="/docs/linux/man/1-pnmcomp/">pnmcomp</a></code>(1)<br/>
-&nbsp;<wbr>is an older program that runs faster, but has less function. </p>
+&nbsp;is an older program that runs faster, but has less function. </p>
 <p> <code>pnm</code>(1) </p>
 <h2>HISTORY</h2>
 <p> <code>pamcomp</code> was new in Netpbm 10.21 (March 2004). Its predecessor, <code>pnmcomp</code>, was one of the first programs added to Netpbm when the project went global in 1993. </p>

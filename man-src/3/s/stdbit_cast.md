@@ -4,6 +4,7 @@ name: "stdbit_cast"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbit_cast/"
+description: "std::bit_cast - std::bit_cast"
 ---
 
 std::bit_cast - std::bit_cast
@@ -73,5 +74,5 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;19880124.000000f64.to_bits() == 0x4172f58bc0000000u64 
-&nbsp;<wbr>&nbsp;f64::from_bits(0x3fe9000000000000u64) == 0.781250f64
+&nbsp;&nbsp;19880124.000000f64.to_bits() == 0x4172f58bc0000000u64 
+&nbsp;&nbsp;f64::from_bits(0x3fe9000000000000u64) == 0.781250f64

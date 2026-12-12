@@ -11,8 +11,7 @@ description: "smbget – wget-like utility for download files over SMB"
 <p> smbget &#8211; wget-like utility for download files over SMB </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt>
-</dt><dd>smbget [-a, &#8211;guest] [-r, &#8211;resume] [-R, &#8211;recursive] [-U, &#8211;user=STRING] [-w, &#8211;workgroup=STRING] [-n, &#8211;nonprompt] [-d, &#8211;debuglevel=INT] [-D, &#8211;dots] [-o, &#8211;outputfile] [-f, &#8211;rcfile] [-q, &#8211;quiet] [-v, &#8211;verbose] [-b, &#8211;blocksize] [-O, &#8211;stdout] [-u, &#8211;update] [-?, &#8211;help] [&#8211;usage] {<a href="smb://host/share/path/to/file}">smb://host/share/path/to/file}</a> [<a href="smb://url2/]">smb://url2/]</a> [&#8230;]</dd></dl>
+<dd>smbget [-a, &#8211;guest] [-r, &#8211;resume] [-R, &#8211;recursive] [-U, &#8211;user=STRING] [-w, &#8211;workgroup=STRING] [-n, &#8211;nonprompt] [-d, &#8211;debuglevel=INT] [-D, &#8211;dots] [-o, &#8211;outputfile] [-f, &#8211;rcfile] [-q, &#8211;quiet] [-v, &#8211;verbose] [-b, &#8211;blocksize] [-O, &#8211;stdout] [-u, &#8211;update] [-?, &#8211;help] [&#8211;usage] {<a href="smb://host/share/path/to/file}">smb://host/share/path/to/file}</a> [<a href="smb://url2/]">smb://url2/]</a> [&#8230;]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This tool is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
 <p> smbget is a simple utility with wget-like semantics, that can download files from SMB servers. You can specify the files you would like to download on the command-line. </p>
@@ -20,103 +19,81 @@ description: "smbget – wget-like utility for download files over SMB"
 <h2>OPTIONS</h2>
 <p> -a, &#8211;guest</p>
 <dl>
-<dt>
-</dt><dd> Work as user guest</dd></dl>
+<dd> Work as user guest</dd></dl>
 <p> -r, &#8211;resume</p>
 <dl>
-<dt>
-</dt><dd> Automatically resume aborted files</dd></dl>
+<dd> Automatically resume aborted files</dd></dl>
 <p> -R, &#8211;recursive</p>
 <dl>
-<dt>
-</dt><dd> Recursively download files</dd></dl>
+<dd> Recursively download files</dd></dl>
 <p> -U, &#8211;user=<i>username[%password]</i></p>
 <dl>
-<dt>
-</dt><dd> Username (and password) to use</dd></dl>
+<dd> Username (and password) to use</dd></dl>
 <p> -w, &#8211;workgroup=STRING</p>
 <dl>
-<dt>
-</dt><dd> Workgroup to use (optional)</dd></dl>
+<dd> Workgroup to use (optional)</dd></dl>
 <p> -n, &#8211;nonprompt</p>
 <dl>
-<dt>
-</dt><dd> Don&#8217;t ask anything (non-interactive)</dd></dl>
+<dd> Don&#8217;t ask anything (non-interactive)</dd></dl>
 <p> -d, &#8211;debuglevel=INT</p>
 <dl>
-<dt>
-</dt><dd> Debuglevel to use</dd></dl>
+<dd> Debuglevel to use</dd></dl>
 <p> -D, &#8211;dots</p>
 <dl>
-<dt>
-</dt><dd> Show dots as progress indication</dd></dl>
+<dd> Show dots as progress indication</dd></dl>
 <p> -o, &#8211;outputfile</p>
 <dl>
-<dt>
-</dt><dd> Write the file that is being downloaded to the specified file. Can not be used together with -R.</dd></dl>
+<dd> Write the file that is being downloaded to the specified file. Can not be used together with -R.</dd></dl>
 <p> -O, &#8211;stdout</p>
 <dl>
-<dt>
-</dt><dd> Write the file that is being downloaded to standard output.</dd></dl>
+<dd> Write the file that is being downloaded to standard output.</dd></dl>
 <p> -f, &#8211;rcfile</p>
 <dl>
-<dt>
-</dt><dd> Use specified rcfile. This will be loaded in the order it was specified &#8211; e.g. if you specify any options before this one, they might get overridden by the contents of the rcfile.</dd></dl>
+<dd> Use specified rcfile. This will be loaded in the order it was specified &#8211; e.g. if you specify any options before this one, they might get overridden by the contents of the rcfile.</dd></dl>
 <p> -q, &#8211;quiet</p>
 <dl>
-<dt>
-</dt><dd> Be quiet</dd></dl>
+<dd> Be quiet</dd></dl>
 <p> -v, &#8211;verbose</p>
 <dl>
-<dt>
-</dt><dd> Be verbose</dd></dl>
+<dd> Be verbose</dd></dl>
 <p> -b, &#8211;blocksize</p>
 <dl>
-<dt>
-</dt><dd> Number of bytes to download in a block. Defaults to 64000.</dd></dl>
+<dd> Number of bytes to download in a block. Defaults to 64000.</dd></dl>
 <p> -?, &#8211;help</p>
 <dl>
-<dt>
-</dt><dd> Show help message</dd></dl>
+<dd> Show help message</dd></dl>
 <p> &#8211;usage</p>
 <dl>
-<dt>
-</dt><dd> Display brief usage message</dd></dl>
+<dd> Display brief usage message</dd></dl>
 <p> -u, &#8211;update</p>
 <dl>
-<dt>
-</dt><dd> Download only when remote file is newer than local file or local file is missing.</dd></dl>
+<dd> Download only when remote file is newer than local file or local file is missing.</dd></dl>
 <p> -e|&#8211;encrypt</p>
 <dl>
-<dt>
-</dt><dd> This command line parameter requires the remote server support the UNIX extensions or that the SMB3 protocol has been selected. Requests that the connection be encrypted. Negotiates SMB encryption using either SMB3 or POSIX extensions via GSSAPI. Uses the given credentials for the encryption negotiation (either kerberos or NTLMv1/v2 if given domain/username/password triple. Fails the connection if encryption cannot be negotiated.</dd></dl>
+<dd> This command line parameter requires the remote server support the UNIX extensions or that the SMB3 protocol has been selected. Requests that the connection be encrypted. Negotiates SMB encryption using either SMB3 or POSIX extensions via GSSAPI. Uses the given credentials for the encryption negotiation (either kerberos or NTLMv1/v2 if given domain/username/password triple. Fails the connection if encryption cannot be negotiated.</dd></dl>
 <h2>SMB URLS</h2>
 <p> SMB URL&#8217;s should be specified in the following format: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 smb: //[[[domain;]user[:password@]]server[/share[/path[/file]]]]
 </code></pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 smb:// means all the workgroups
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <a href="smb://name/">smb://name/</a> means, if <i>name</i> is a workgroup, all the servers in this workgroup, or if <i>name</i> is a server, all the shares on this server.
 </pre>
 </dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # Recursively download 'src' directory
 smbget -R <a href="smb://rhonwyn/jelmer/src">smb://rhonwyn/jelmer/src</a>

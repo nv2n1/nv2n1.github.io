@@ -5,6 +5,7 @@ name: "msd-datetime-mechanism"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-msd-datetime-mechanism/"
+description: "msd-datetime-mechanism - set system time via D-Bus"
 ---
 
 msd-datetime-mechanism - set system time via D-Bus

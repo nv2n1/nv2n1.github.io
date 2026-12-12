@@ -14,30 +14,30 @@ description: "dbcolstats – compute statistics on a fsdb column"
 <h2>DESCRIPTION</h2>
 <p> Compute statistics over a COLUMN of data. Records containing non-numeric data are considered null do not contribute to the stats (with the <tt>&quot;-a&quot;</tt> option they are treated as zeros). </p>
 <p> Confidence intervals are a t-test (+/- (t_{a/2})*s/sqrt(n)) and assume the population takes a normal distribution with a small number of samples (&lt; 100). </p>
-<p> By default, all statistics are computed for as a population <i>sample</i> (with an &#8220;n-1&#8221; term), not as representing the whole population (using &#8220;n&#8221;). Select between them with <code>&#8211;sample</code> or <code>&#8211;nosample</code>. When you measure the entire population, use the latter option. </p>
+<p> By default, all statistics are computed for as a population <i>sample</i> (with an &#8220;n-1&#8221; term), not as representing the whole population (using &#8220;n&#8221;). Select between them with <code>--sample</code> or <code>--nosample</code>. When you measure the entire population, use the latter option. </p>
 <p> The output of this program is probably best looked at after reformatting with dblistize. </p>
 <p> Dbcolstats runs in O(1) memory. Median or quantile requires sorting the data and invokes dbsort. Sorting will run in constant RAM but O(number of records) disk space. If median or quantile is required and the data is already sorted, dbcolstats will run more efficiently with the -S option.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a</code> or <code>&#8211;include-non-numeric</code></dt>
+<dt><code>-a</code> or <code>--include-non-numeric</code></dt>
 <dd> Compute stats over all records (treat non-numeric records as zero rather than just ignoring them).</dd>
-<dt><code>-c </code><code>FRACTION</code> or <code>&#8211;confidence </code><code>FRACTION</code></dt>
+<dt><code>-c </code><code>FRACTION</code> or <code>--confidence </code><code>FRACTION</code></dt>
 <dd> Specify FRACTION for the confidence interval. Defaults to 0.95 for a 95% confidence factor.</dd>
-<dt><code>-f </code><code>FORMAT</code> or <code>&#8211;format </code><code>FORMAT</code></dt>
+<dt><code>-f </code><code>FORMAT</code> or <code>--format </code><code>FORMAT</code></dt>
 <dd> Specify a <i><a href="/docs/linux/man/3-printf/">printf</a></i>(3)-style format for output statistics. Defaults to <tt>&quot;%.5g&quot;</tt>.</dd>
-<dt><code>-m</code> or <code>&#8211;median</code></dt>
+<dt><code>-m</code> or <code>--median</code></dt>
 <dd> Compute median value. (Will sort data if necessary.) (Median is the quantitle for N=2.)</dd>
-<dt><code>-q N</code> or <code>&#8211;quantile N</code></dt>
+<dt><code>-q N</code> or <code>--quantile N</code></dt>
 <dd> Compute quantile (quartile when N is 4), or an arbitrary quantile for other values of N, where the scores that are 1 Nth of the way across the population.</dd>
-<dt><code>&#8211;sample</code></dt>
+<dt><code>--sample</code></dt>
 <dd> Compute <i>sample</i> population statistics (e.g., the sample standard deviation), assuming <i>n-1</i> degrees of freedom.</dd>
-<dt><code>&#8211;nosample</code></dt>
+<dt><code>--nosample</code></dt>
 <dd> Compute <i>whole</i> population statistics (e.g., the population standard devation).</dd>
-<dt><code>-S</code> or <code>&#8211;pre-sorted</code></dt>
+<dt><code>-S</code> or <code>--pre-sorted</code></dt>
 <dd> Assume data is already sorted. With one -S, we check and confirm this precondition. When repeated, we skip the check.</dd>
 <dt>&lt;&#8211;parallelism=N&gt;</dt>
 <dd> Allow sorting to happen in parallel. Defaults on. (Only relevant if using non-pre-sorted data with quantiles.)</dd>
-<dt><code>-F</code> or <code>&#8211;fs</code> or <code>&#8211;fieldseparator</code> S</dt>
+<dt><code>-F</code> or <code>--fs</code> or <code>--fieldseparator</code> S</dt>
 <dd> Specify the field (column) separator as <tt>&quot;S&quot;</tt>. See dbfilealter for valid field separators.</dd>
 <dt><code>-T TmpDir</code></dt>
 <dd> where to put temporary data. Only used if median or quantiles are requested. Also uses environment variable TMPDIR, if -T is not specified. Default is /tmp.</dd>
@@ -47,15 +47,15 @@ description: "dbcolstats – compute statistics on a fsdb column"
 <dl>
 <dt><code>-d</code></dt>
 <dd> Enable debugging output.</dd>
-<dt><code>-i</code> or <code>&#8211;input</code> InputSource</dt>
+<dt><code>-i</code> or <code>--input</code> InputSource</dt>
 <dd> Read from InputSource, typically a file name, or <tt>&quot;-&quot;</tt> for standard input, or (if in Perl) a IO::Handle, Fsdb::IO or Fsdb::BoundedQueue objects.</dd>
-<dt><code>-o</code> or <code>&#8211;output</code> OutputDestination</dt>
+<dt><code>-o</code> or <code>--output</code> OutputDestination</dt>
 <dd> Write to OutputDestination, typically a file name, or <tt>&quot;-&quot;</tt> for standard output, or (if in Perl) a IO::Handle, Fsdb::IO or Fsdb::BoundedQueue objects.</dd>
-<dt><code>&#8211;autorun</code> or <code>&#8211;noautorun</code></dt>
+<dt><code>--autorun</code> or <code>--noautorun</code></dt>
 <dd> By default, programs process automatically, but Fsdb::Filter objects in Perl do not run until you invoke the <i>run()</i> method. The <tt>&quot;--(no)autorun&quot;</tt> option controls that behavior within Perl.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show help.</dd>
-<dt><code>&#8211;man</code></dt>
+<dt><code>--man</code></dt>
 <dd> Show full manual.</dd></dl>
 <h2>SAMPLE USAGE</h2>
 <h3>Input:</h3>

@@ -4,6 +4,7 @@ name: "setinitialvalue"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-setinitialvalue/"
+description: "QuantLib::NonLinearLeastSquare - Non-linear least-square method."
 ---
 
 QuantLib::NonLinearLeastSquare - Non-linear least-square method. 

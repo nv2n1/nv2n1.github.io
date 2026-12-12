@@ -4,6 +4,7 @@ name: "dpkgbuildflags"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgbuildflags/"
+description: "Dpkg::BuildFlags - query build flags"
 ---
 
 Dpkg::BuildFlags - query build flags 

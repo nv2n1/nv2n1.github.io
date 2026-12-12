@@ -15,19 +15,19 @@ description: "xcfinfo – display information about GIMP xcf files"
 <p> <code>xcfinfo</code> is a command-line tool that displays information about the contents of image files in the XCF format used by <code><a href="/docs/linux/man/1-gimp/">gimp</a></code>(1), particularly about the layers in the image.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print an option summery to standard output and exit with a return code of 0.</dd>
-<dt><code>-j</code>, <code>&#8211;bzip</code></dt>
+<dt><code>-j</code>, <code>--bzip</code></dt>
 <dd> Equivalent to <code>-Z bzcat</code>. Default if the filename ends with <code>bz2</code>.</dd>
-<dt><code>-u</code>, <code>&#8211;utf8</code></dt>
+<dt><code>-u</code>, <code>--utf8</code></dt>
 <dd> Use the raw UTF-8 representation from the XCF file to compare and display layer names. Ordinarily, layer names will be converted to the character set of the current locale.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Print progress messages about the conversion to standard error.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print the version numer of <code>xcftools</code> to standard output and exit with a return code of 0.</dd>
-<dt><code>-z</code>, <code>&#8211;gzip</code></dt>
+<dt><code>-z</code>, <code>--gzip</code></dt>
 <dd> Equivalent to <code>-Z zcat</code>. Default if the filename ends with <code>gz</code>.</dd>
-<dt><code>-Z</code> <i>command</i>, <code>&#8211;unpack</code> <i>command</i></dt>
+<dt><code>-Z</code> <i>command</i>, <code>--unpack</code> <i>command</i></dt>
 <dd> Specify a command that the input file is filtered through before being interpreted as an XCF file. The command is invoked as <i>command filename</i> and must produce output to its standard output. Note that it is not possible to specify arguments as part of <i>command</i>. An uncompressor is selected automatically if the filename ends with <code>gz</code> or <code>bz2</code>; to suppress this, use <code>-Z cat</code> (which is implemented without actually starting a <code><a href="/docs/linux/man/1-cat/">cat</a></code>(1) process).</dd></dl>
 <h2>OUTPUT</h2>
 <p> Information about the image is displayed on standard output in a fixed format. The first line contains general information about the XCF file:</p>
@@ -43,7 +43,7 @@ description: "xcfinfo – display information about GIMP xcf files"
 <dt>&#8211;</dt>
 <dd> The internal compression algorithm Following this line there is a line for each layer:</dd>
 <dt>1)</dt>
-<dd> The character <code>+</code> if the layer is visible and <code>&#8211;</code> if it is not</dd>
+<dd> The character <code>+</code> if the layer is visible and <code>--</code> if it is not</dd>
 <dt>2)</dt>
 <dd> The size and offset of the layer</dd>
 <dt>3)</dt>

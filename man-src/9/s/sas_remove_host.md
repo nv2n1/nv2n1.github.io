@@ -13,8 +13,7 @@ description: "sas_remove_host – tear down a Scsi_Host's SAS data structures"
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>Scsi Host that is torn down</dd></dl>
+<dd>Scsi Host that is torn down</dd></dl>
 <h2>Description</h2>
 <p>Removes all SAS PHYs and remote PHYs for a given Scsi_Host. Must be called just before scsi_remove_host for SAS HBAs.</p>
 <h2>Authors</h2>

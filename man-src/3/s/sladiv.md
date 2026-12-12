@@ -20,8 +20,7 @@ description: "sladiv.f –"
 <p> <code>SLADIV</code> performs complex division in real arithmetic, avoiding unnecessary overflow. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 SLADIV performs complex division in real arithmetic
         a +
@@ -31,11 +30,10 @@ SLADIV performs complex division in real arithmetic
                                     The algorithm is due to Michael Baudin and
            Robert L.Smith and can be found in the paper "A Robust Complex Division in Scilab"
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>A</i> </dd>
+<dd> <i>A</i> </dd>
 <pre>
           A is REAL
 </pre>
@@ -61,18 +59,16 @@ SLADIV performs complex division in real arithmetic
           Q is REAL
           The scalars p and q in the above expression.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> January 2013</dd></dl>
+<dd> January 2013</dd></dl>
 <p> Definition at line 92 of file sladiv.f.</p>
 <h3>subroutine sladiv1 (realA, realB, realC, realD, realP, realQ)</h3>
 <p> Definition at line 178 of file sladiv.f.</p>

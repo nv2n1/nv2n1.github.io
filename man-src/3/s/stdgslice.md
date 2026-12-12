@@ -29,7 +29,7 @@ For example, a gslice with starting index 3, strides {19,4,1} and lengths {2,4,3
 3 + 1*19 + 3*4 + 2*1 = 36<br/>
 It is possible to construct std::gslice objects that select some indices more than once: if the above example used the strides {1,1,1}, the indices would have been {3, 4, 5, 4, 5, 6, &#8230;}. Such gslices may only be used as arguments to the const version of std::valarray::operator[], otherwise the behavior is undefined. </p>
 <h2>Member functions</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a generic slice<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a generic slice<br/>
 constructor <i>(public member function)</i> </p>
 <p>start returns the parameters of the slice<br/>
 size <i>(public member function)</i><br/>
@@ -97,28 +97,28 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;Initial 2x4x3 array:<br/>
-&nbsp;<wbr>&nbsp;111 112 113<br/>
-&nbsp;<wbr>&nbsp;121 122 123<br/>
-&nbsp;<wbr>&nbsp;131 132 133<br/>
-&nbsp;<wbr>&nbsp;141 142 143 </p>
-<p>&nbsp;<wbr>&nbsp;211 212 213<br/>
-&nbsp;<wbr>&nbsp;221 222 223<br/>
-&nbsp;<wbr>&nbsp;231 232 233<br/>
-&nbsp;<wbr>&nbsp;241 242 243 </p>
-<p>&nbsp;<wbr>&nbsp;After column operations:<br/>
-&nbsp;<wbr>&nbsp;1 -1 113<br/>
-&nbsp;<wbr>&nbsp;1 -1 123<br/>
-&nbsp;<wbr>&nbsp;1 -1 133<br/>
-&nbsp;<wbr>&nbsp;1 -1 143 </p>
-<p>&nbsp;<wbr>&nbsp;1 212 213<br/>
-&nbsp;<wbr>&nbsp;1 222 223<br/>
-&nbsp;<wbr>&nbsp;1 232 233<br/>
-&nbsp;<wbr>&nbsp;1 242 243</p>
+<p>&nbsp;&nbsp;Initial 2x4x3 array:<br/>
+&nbsp;&nbsp;111 112 113<br/>
+&nbsp;&nbsp;121 122 123<br/>
+&nbsp;&nbsp;131 132 133<br/>
+&nbsp;&nbsp;141 142 143 </p>
+<p>&nbsp;&nbsp;211 212 213<br/>
+&nbsp;&nbsp;221 222 223<br/>
+&nbsp;&nbsp;231 232 233<br/>
+&nbsp;&nbsp;241 242 243 </p>
+<p>&nbsp;&nbsp;After column operations:<br/>
+&nbsp;&nbsp;1 -1 113<br/>
+&nbsp;&nbsp;1 -1 123<br/>
+&nbsp;&nbsp;1 -1 133<br/>
+&nbsp;&nbsp;1 -1 143 </p>
+<p>&nbsp;&nbsp;1 212 213<br/>
+&nbsp;&nbsp;1 222 223<br/>
+&nbsp;&nbsp;1 232 233<br/>
+&nbsp;&nbsp;1 242 243</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;get/set valarray element, slice, or mask<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;get/set valarray element, slice, or mask<br/>
 operator[] <i>(public member function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;BLAS-like slice of a valarray: starting index, length, stride<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BLAS-like slice of a valarray: starting index, length, stride<br/>
 slice <i>(class)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;proxy to a subset of a valarray after applying a gslice<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;proxy to a subset of a valarray after applying a gslice<br/>
 gslice_array <i>(class template)</i> </p>

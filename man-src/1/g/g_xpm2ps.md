@@ -22,56 +22,56 @@ description: "xpm2ps – convert XPM (XPixelMap) file to postscript"
 <p> Merged or rainbowed matrices can be written to an XPixelMap file with the <code> -xpm</code> option.</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> root.xpm</i> <code>Input</code><br/>
-&nbsp;<wbr>X PixMap compatible matrix file&nbsp;<wbr> </p>
+&nbsp;X PixMap compatible matrix file&nbsp; </p>
 <p> <code>-f2</code><i> root2.xpm</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>X PixMap compatible matrix file&nbsp;<wbr> </p>
+&nbsp;X PixMap compatible matrix file&nbsp; </p>
 <p> <code>-di</code><i> ps.m2p</i> <code>Input, Opt., Lib.</code><br/>
-&nbsp;<wbr>Input file for mat2ps&nbsp;<wbr> </p>
+&nbsp;Input file for mat2ps&nbsp; </p>
 <p> <code>-do</code><i> out.m2p</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Input file for mat2ps&nbsp;<wbr> </p>
+&nbsp;Input file for mat2ps&nbsp; </p>
 <p> <code>-o</code><i> plot.eps</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Encapsulated PostScript&nbsp;<wbr>(tm)&nbsp;<wbr>file&nbsp;<wbr> </p>
+&nbsp;Encapsulated PostScript&nbsp;(tm)&nbsp;file&nbsp; </p>
 <p> <code>-xpm</code><i> root.xpm</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>X PixMap compatible matrix file&nbsp;<wbr> </p>
+&nbsp;X PixMap compatible matrix file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-[no]w</code><i>no </i><br/>
-&nbsp;<wbr>View output xvg, xpm, eps and pdb files </p>
+&nbsp;View output xvg, xpm, eps and pdb files </p>
 <p> <code>-[no]frame</code><i>yes </i><br/>
-&nbsp;<wbr>Display frame, ticks, labels, title and legend </p>
+&nbsp;Display frame, ticks, labels, title and legend </p>
 <p> <code>-title</code><i> enum</i><code> top</code><br/>
-&nbsp;<wbr>Show title at:&nbsp;<wbr><code>&nbsp;<wbr>top</code>,&nbsp;<wbr><code>&nbsp;<wbr>once</code>,&nbsp;<wbr><code>&nbsp;<wbr>ylabel</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>none</code> </p>
+&nbsp;Show title at:&nbsp;<code>&nbsp;top</code>,&nbsp;<code>&nbsp;once</code>,&nbsp;<code>&nbsp;ylabel</code>&nbsp;or&nbsp;<code>&nbsp;none</code> </p>
 <p> <code>-[no]yonce</code><i>no </i><br/>
-&nbsp;<wbr>Show y-label only once </p>
+&nbsp;Show y-label only once </p>
 <p> <code>-legend</code><i> enum</i><code> both</code><br/>
-&nbsp;<wbr>Show legend:&nbsp;<wbr><code>&nbsp;<wbr>both</code>,&nbsp;<wbr><code>&nbsp;<wbr>first</code>,&nbsp;<wbr><code>&nbsp;<wbr>second</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>none</code> </p>
+&nbsp;Show legend:&nbsp;<code>&nbsp;both</code>,&nbsp;<code>&nbsp;first</code>,&nbsp;<code>&nbsp;second</code>&nbsp;or&nbsp;<code>&nbsp;none</code> </p>
 <p> <code>-diag</code><i> enum</i><code> first</code><br/>
-&nbsp;<wbr>Diagonal:&nbsp;<wbr><code>&nbsp;<wbr>first</code>,&nbsp;<wbr><code>&nbsp;<wbr>second</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>none</code> </p>
+&nbsp;Diagonal:&nbsp;<code>&nbsp;first</code>,&nbsp;<code>&nbsp;second</code>&nbsp;or&nbsp;<code>&nbsp;none</code> </p>
 <p> <code>-size</code><i> real</i><code> 400 </code><br/>
-&nbsp;<wbr>Horizontal size of the matrix in ps units </p>
+&nbsp;Horizontal size of the matrix in ps units </p>
 <p> <code>-bx</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Element x-size, overrides -size&nbsp;<wbr>(also y-size when -by is not set) </p>
+&nbsp;Element x-size, overrides -size&nbsp;(also y-size when -by is not set) </p>
 <p> <code>-by</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Element y-size </p>
+&nbsp;Element y-size </p>
 <p> <code>-rainbow</code><i> enum</i><code> no</code><br/>
-&nbsp;<wbr>Rainbow colors, convert white to:&nbsp;<wbr><code>&nbsp;<wbr>no</code>,&nbsp;<wbr><code>&nbsp;<wbr>blue</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>red</code> </p>
+&nbsp;Rainbow colors, convert white to:&nbsp;<code>&nbsp;no</code>,&nbsp;<code>&nbsp;blue</code>&nbsp;or&nbsp;<code>&nbsp;red</code> </p>
 <p> <code>-gradient</code><i> vector</i><code> 0 0 0</code><br/>
-&nbsp;<wbr>Re-scale colormap to a smooth gradient from white&nbsp;<wbr>{1,1,1}&nbsp;<wbr>to&nbsp;<wbr>{r,g,b} </p>
+&nbsp;Re-scale colormap to a smooth gradient from white&nbsp;{1,1,1}&nbsp;to&nbsp;{r,g,b} </p>
 <p> <code>-skip</code><i> int</i><code> 1</code><br/>
-&nbsp;<wbr>only write out every nr-th row and column </p>
+&nbsp;only write out every nr-th row and column </p>
 <p> <code>-[no]zeroline</code><i>no </i><br/>
-&nbsp;<wbr>insert line in xpm matrix where axis label is zero </p>
+&nbsp;insert line in xpm matrix where axis label is zero </p>
 <p> <code>-legoffset</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>Skip first N colors from xpm file for the legend </p>
+&nbsp;Skip first N colors from xpm file for the legend </p>
 <p> <code>-combine</code><i> enum</i><code> halves</code><br/>
-&nbsp;<wbr>Combine two matrices:&nbsp;<wbr><code>&nbsp;<wbr>halves</code>,&nbsp;<wbr><code>&nbsp;<wbr>add</code>,&nbsp;<wbr><code>&nbsp;<wbr>sub</code>,&nbsp;<wbr><code>&nbsp;<wbr>mult</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>div</code> </p>
+&nbsp;Combine two matrices:&nbsp;<code>&nbsp;halves</code>,&nbsp;<code>&nbsp;add</code>,&nbsp;<code>&nbsp;sub</code>,&nbsp;<code>&nbsp;mult</code>&nbsp;or&nbsp;<code>&nbsp;div</code> </p>
 <p> <code>-cmin</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Minimum for combination output </p>
+&nbsp;Minimum for combination output </p>
 <p> <code>-cmax</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Maximum for combination output </p>
+&nbsp;Maximum for combination output </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

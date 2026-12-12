@@ -13,8 +13,7 @@ description: "opencc_dict – open chinese convert dictionary tool"
 <p> Open Chinese Convert (OpenCC) Dictionary Tool</p>
 <h3>Usage:</h3>
 <dl>
-<dt>
-</dt><dd>opencc_dict <code>-i</code> input_file <code>-o</code> output_file</dd>
+<dd>opencc_dict <code>-i</code> input_file <code>-o</code> output_file</dd>
 <dt> <code>-i</code></dt>
 <dd>Read data from input_file.</dd>
 <dt> <code>-o</code></dt>

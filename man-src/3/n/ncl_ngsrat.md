@@ -4,6 +4,7 @@ name: "ncl_ngsrat"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ngsrat/"
+description: "NGSRAT - save/restore/set NCAR GKS primitive attribute values in toto."
 ---
 
 NGSRAT - save/restore/set NCAR GKS primitive attribute values in toto.

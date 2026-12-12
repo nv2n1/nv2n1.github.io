@@ -13,8 +13,7 @@ description: "irq_set_affinity – Set the irq affinity of a given irq"
 <h2>Arguments</h2>
 <p><i>irq</i></p>
 <dl>
-<dd>
-</dd><dd>Interrupt to set affinity</dd></dl>
+<dd>Interrupt to set affinity</dd></dl>
 <p> <i>cpumask</i></p>
 <dl>
 <dd>cpumask</dd></dl>

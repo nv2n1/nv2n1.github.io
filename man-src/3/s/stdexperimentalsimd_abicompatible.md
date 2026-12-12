@@ -4,6 +4,7 @@ name: "stdexperimentalsimd_abicompatible"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalsimd_abicompatible/"
+description: "std::experimental::simd_abi::compatible - std::experimental::simd_abi::compatible"
 ---
 
 std::experimental::simd_abi::compatible - std::experimental::simd_abi::compatible

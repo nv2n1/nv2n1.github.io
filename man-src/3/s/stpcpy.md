@@ -13,8 +13,7 @@ description: "stpcpy – copy a string returning a pointer to its end"
 char *stpcpy(char *dest, const char *src);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>stpcpy</code>():</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Since glibc 2.10:</dt>
 <dd>_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L</dd>
 <dt>Before glibc 2.10:</dt>
@@ -48,12 +47,12 @@ char *stpcpy(char *dest, const char *src);</code></pre>
 <p> For example, this program uses <code>stpcpy</code>() to concatenate <code>foo</code> and <code>bar</code> to produce <code>foobar</code>, which it then prints. </p>
 <p> #define _GNU_SOURCE #include &lt;string.h&gt; #include &lt;stdio.h&gt; </p>
 <p> int main(void) { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char buffer[20]; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;*to&nbsp;=&nbsp;buffer; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;char buffer[20]; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*to&nbsp;=&nbsp;buffer; </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;to&nbsp;=&nbsp;stpcpy(to,&nbsp;&quot;foo&quot;); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;to&nbsp;=&nbsp;stpcpy(to,&nbsp;&quot;bar&quot;); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;%s\n&quot;, buffer); }  </p>
+&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;=&nbsp;stpcpy(to,&nbsp;&quot;foo&quot;); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;=&nbsp;stpcpy(to,&nbsp;&quot;bar&quot;); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%s\n&quot;, buffer); }  </p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-bcopy/">bcopy</a></code>(3), <code><a href="/docs/linux/man/3-memccpy/">memccpy</a></code>(3), <code><a href="/docs/linux/man/3-memcpy/">memcpy</a></code>(3), <code><a href="/docs/linux/man/3-memmove/">memmove</a></code>(3), <code><a href="/docs/linux/man/3-stpncpy/">stpncpy</a></code>(3), <code><a href="/docs/linux/man/3-strcpy/">strcpy</a></code>(3), <code><a href="/docs/linux/man/3-string/">string</a></code>(3), <code><a href="/docs/linux/man/3-wcpcpy/">wcpcpy</a></code>(3)  </p>
 <h2>COLOPHON</h2>

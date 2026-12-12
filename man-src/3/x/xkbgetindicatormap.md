@@ -11,12 +11,11 @@ description: "XkbGetIndicatorMap – Gets the map for one or more indicators, us
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Status XkbGetIndicatorMap</code> <code>(Display *</code><i>dpy</i><code>,</code> <code>unsigned int </code><i>which</i><code>,</code> <code>XkbDescPtr </code><i>desc</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; dpy</i></dt>
-<dd>
-</dd><dd>connection to the X server</dd>
+<dd>connection to the X server</dd>
 <dt><i>&#8211; which</i></dt>
 <dd>mask of indicators for which maps should be returned</dd>
 <dt><i>&#8211; desc</i></dt>

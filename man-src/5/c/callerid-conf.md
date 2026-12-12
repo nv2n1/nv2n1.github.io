@@ -40,8 +40,7 @@ description: "/etc/isdn/callerid.conf – config file for isdnlog numbers and sc
 <dt><code>START</code></dt>
 <dd>You can define a subsection here. The whole section is ignored unless you gave the &quot;-S&quot; / start=yes option. Each subsection should have the name [FLAG]. It may hold these values: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>FLAGS=x|y|z </code></dt>
 <dd>Combine these flags (with or without the pipe &quot;|&quot; char; with is preferred) to get the combination you want: </dd>
 <dl>
@@ -87,8 +86,7 @@ description: "/etc/isdn/callerid.conf – config file for isdnlog numbers and sc
 <dt><code>INTERVAL=xx</code></dt>
 <dd>With connect (C) or ring (R) flag you can specify an interval, so isdnlog will start the program after every interval. The interval is in seconds and should be at least 2 seconds. If the flags do not include C or R, this option is ignored. </dd>
 <dt><code>PROGRAM=xxx</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>The program you want to start, with the required arguments. You may use the following special tokens: </dd>
 <dl>
 <dt>\$1</dt>

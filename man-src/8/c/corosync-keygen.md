@@ -29,7 +29,7 @@ description: "corosync-keygen – Generate an authentication key for Corosync."
 <h2>Examples</h2>
 <dl>
 <dt>Generate the key.</dt>
-<dd></dd></dl>
+</dl>
 <p> # corosync-keygen<br/>
  Corosync Cluster Engine Authentication key generator.<br/>
  Gathering 1024 bits for key from /dev/random.<br/>

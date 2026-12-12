@@ -36,7 +36,7 @@ description: "stapdyn – systemtap dyninst runtime"
 <p><code>MODULE</code> is either a module path or a module name. If it is a module name, the module will be looked for in the following directory (where &#8216;VERSION&#8217; is the output of &quot;uname -r&quot;):</p>
 <dl>
 <dd>/lib/modules/VERSION/systemtap</dd></dl>
-<p> $ stap &#8211;dyninst -p4 -m mod1 -e&nbsp;<wbr>&#8216;global var1=&quot;foo&quot;; probe begin{printf(&quot;%s
+<p> $ stap &#8211;dyninst -p4 -m mod1 -e&nbsp;&#8216;global var1=&quot;foo&quot;; probe begin{printf(&quot;%s
 &quot;, var1); exit()}&#8217; </p>
 <p> Running this with an additional module argument: </p>
 <p> $ stapdyn mod1.so var1=&quot;HelloWorld&quot;<br/>

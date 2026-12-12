@@ -15,15 +15,15 @@ description: "GROK-FSCK – Check mirrored repositories for corruption"
 <p> Git repositories can get corrupted whether they are frequently updated or not, which is why it is useful to routinely check them using &quot;git fsck&quot;. Grokmirror ships with a &quot;grok-fsck&quot; utility that will run &quot;git fsck&quot; on all mirrored git repositories. It is supposed to be run nightly from cron, and will do its best to randomly stagger the checks so only a subset of repositories is checked each night. Any errors will be sent to the user set in MAILTO.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show program&#8217;s version number and exit</dd>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd> show this help message and exit</dd>
-<dt><code>-v</code>,<code> &#8211;verbose</code></dt>
+<dt><code>-v</code>,<code> --verbose</code></dt>
 <dd> Be verbose and tell us what you are doing</dd>
-<dt><code>-f</code>,<code> &#8211;force</code></dt>
+<dt><code>-f</code>,<code> --force</code></dt>
 <dd> Force immediate run on all repositories.</dd>
-<dt><code>-c</code><i>&nbsp;<wbr>CONFIG</i>,<code>&nbsp;<wbr>&#8211;config=</code><i>CONFIG</i></dt>
+<dt><code>-c</code><i>&nbsp;CONFIG</i>,<code>&nbsp;--config=</code><i>CONFIG</i></dt>
 <dd> Location of fsck.conf</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Locate fsck.conf and modify it to reflect your needs. The default configuration file is heavily commented. </p>

@@ -4,6 +4,7 @@ name: "sgbsvx"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sgbsvx/"
+description: "sgbsvx(3) Linux manual page"
 ---
 
 sgbsvx.f -
@@ -29,7 +30,7 @@ SGBSVX computes the solution to system of linear equations A * X = B for GB matr
  where A is a band matrix of order N with KL subdiagonals and KU
  superdiagonals, and X and B are N-by-NRHS matrices.
  Error bounds on the solution and a condition estimate are also
- provided.</pre>&nbsp;<wbr></dd></dl>
+ provided.</pre>&nbsp;</dd></dl>
  
 
  <b>Description: </b>
@@ -62,7 +63,7 @@ SGBSVX computes the solution to system of linear equations A * X = B for GB matr
  for it.
  6. If equilibration was used, the matrix X is premultiplied by
  diag(C) (if TRANS = 'N') or diag(R) (if TRANS = 'T' or 'C') so
- that it solves the original system before equilibration.</pre>&nbsp;<wbr></dd></dl>
+ that it solves the original system before equilibration.</pre>&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
@@ -220,7 +221,7 @@ SGBSVX computes the solution to system of linear equations A * X = B for GB matr
  to working precision. Nevertheless, the
  solution and error bounds are computed because
  there are a number of situations where the
- computed solution can be more accurate than the</pre>&nbsp;<wbr></dd></dl>
+ computed solution can be more accurate than the</pre>&nbsp;</dd></dl>
  
 
  <b>Author:</b>

@@ -32,8 +32,8 @@ If the implementation supports IEEE floating-point arithmetic,<br/>
 * If z is (NaN,+0), the result is (NaN,+0)<br/>
 * If z is (NaN,y) (for any non-zero y), the result is (NaN,NaN) and FE_INVALID may be raised<br/>
 * If z is (NaN,NaN), the result is (NaN,NaN)<br/>
-&nbsp;<wbr>&nbsp;1. ↑ per C11_DR471, this only holds for non-zero x. If z is (0,∞), the result should be (0,NaN)<br/>
-&nbsp;<wbr>&nbsp;2. ↑ per C11_DR471, this only holds for non-zero x. If z is (0,NaN), the result should be (0,NaN) </p>
+&nbsp;&nbsp;1. ↑ per C11_DR471, this only holds for non-zero x. If z is (0,∞), the result should be (0,NaN)<br/>
+&nbsp;&nbsp;2. ↑ per C11_DR471, this only holds for non-zero x. If z is (0,NaN), the result should be (0,NaN) </p>
 <h2>Notes</h2>
 <p>Mathematical definition of hyperbolic tangent is tanh z =<br/>
 ez<br/>
@@ -60,21 +60,21 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;tanh(1.000000,0.000000) = (0.761594,0.000000) (tanh<code>(1)</code> = 0.761594)<br/>
-&nbsp;<wbr>&nbsp;tanh(0.000000,1.000000) = (0.000000,1.557408) ( tan<code>(1)</code> = 1.557408)</p>
+<p>&nbsp;&nbsp;tanh(1.000000,0.000000) = (0.761594,0.000000) (tanh<code>(1)</code> = 0.761594)<br/>
+&nbsp;&nbsp;tanh(0.000000,1.000000) = (0.000000,1.557408) ( tan<code>(1)</code> = 1.557408)</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;computes hyperbolic sine of a complex number (sh(z))<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;computes hyperbolic sine of a complex number (sh(z))<br/>
 sinh(std::complex) <i>(function template)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;computes hyperbolic cosine of a complex number (ch(z))<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;computes hyperbolic cosine of a complex number (ch(z))<br/>
 cosh(std::complex) <i>(function template)</i><br/>
 atanh(std::complex) computes area hyperbolic tangent of a complex number<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i><br/>
 <i>(C++11)</i><br/>
 tanh<br/>
 tanhf<br/>
 tanhl hyperbolic tangent<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;applies the function std::tanh to each element of valarray<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applies the function std::tanh to each element of valarray<br/>
 tanh(std::valarray) <i>(function template)</i> </p>

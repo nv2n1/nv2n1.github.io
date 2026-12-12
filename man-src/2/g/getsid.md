@@ -16,9 +16,8 @@ description: "getsid – get session ID"
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>getsid</code>():</p>
 <dl>
-<dt>
-</dt><dd> _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Since glibc 2.12:&nbsp;*/&nbsp;_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L</dd></dl>
+<dd> _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Since glibc 2.12:&nbsp;*/&nbsp;_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> <i>getsid(0)</i> returns the session ID of the calling process. <code>getsid</code>() returns the session ID of the process with process ID <i>pid</i>. If <i>pid</i> is 0, <code>getsid</code>() returns the session ID of the calling process.</p>
 <h2>RETURN VALUE</h2>

@@ -4,6 +4,7 @@ name: "ncl_tdgrid"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdgrid/"
+description: "TDGRID - Draw a perimeter, optionally with ticks or grid lines, around the edges of the reference parallelogram defined by the last call to TDPARA. This..."
 ---
 
 TDGRID - Draw a perimeter, optionally with ticks or grid lines, around the edges of the reference parallelogram defined by the last call to TDPARA. This routine is normally called indirectly (by virtue of a call to TDGRDS), but there is no reason why it should not be called directly.

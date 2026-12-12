@@ -52,16 +52,11 @@ description: "hp-makeuri – Device URI Creation Utility"
 <h2>NOTES</h2>
 <dl>
 <dt>1. Example using &#8216;lsusb&#8217; to obtain USB bus ID and USB device ID (example only, the values you obtain will differ) :</dt>
-<dd>
-</dd><dt> $ lsusb</dt>
-<dd>
-</dd><dt> Bus 003 Device 011: ID 03f0:c202 Hewlett-Packard</dt>
-<dd>
-</dd><dt> $ hp-makeuri 003:011</dt>
-<dd>
-</dd><dt> (Note: You may have to run &#8216;lsusb&#8217; from /sbin or another location. Use &#8216;$ locate lsusb&#8217; to determine this.)</dt>
-<dd>
-</dd></dl>
+<dt> $ lsusb</dt>
+<dt> Bus 003 Device 011: ID 03f0:c202 Hewlett-Packard</dt>
+<dt> $ hp-makeuri 003:011</dt>
+<dt> (Note: You may have to run &#8216;lsusb&#8217; from /sbin or another location. Use &#8216;$ locate lsusb&#8217; to determine this.)</dt>
+</dl>
 <h2>SEE ALSO</h2>
 <p> hp-setup</p>
 <h2>AUTHOR</h2>

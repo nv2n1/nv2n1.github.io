@@ -4,6 +4,7 @@ name: "radius"
 section: "5"
 letter: "r"
 url: "/docs/linux/man/5-radius/"
+description: "radius.conf - Configuration for nnrpd RADIUS authenticator"
 ---
 
 radius.conf - Configuration for nnrpd RADIUS authenticator

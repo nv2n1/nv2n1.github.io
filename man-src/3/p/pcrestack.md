@@ -16,9 +16,9 @@ description: "PCRE – Perl-compatible regular expressions"
 <p> The comments that follow do NOT apply to <code>pcre[16|32]_dfa_exec()</code>; they are relevant only for <code>pcre[16|32]_exec()</code> without the JIT optimization.</p>
 <h3>Reducing <code>pcre[16|32]_exec()</code>&#8216;s stack usage</h3>
 <p>Each time that <code>match()</code> is actually called recursively, it uses memory from the process stack. For certain kinds of pattern and data, very large amounts of stack may be needed, despite the recognition of &quot;tail recursion&quot;. You can often reduce the amount of recursion, and therefore the amount of stack used, by modifying the pattern that is being matched. Consider, for example, this pattern: </p>
-<p>&nbsp;<wbr>&nbsp;([^&lt;]|&lt;(?!inet))+ </p>
+<p>&nbsp;&nbsp;([^&lt;]|&lt;(?!inet))+ </p>
 <p> It matches from wherever it starts until it encounters &quot;&lt;inet&quot; or the end of the data, and is the kind of pattern that might be used when processing an XML file. Each iteration of the outer parentheses matches either one character that is not &quot;&lt;&quot; or a &quot;&lt;&quot; that is not followed by &quot;inet&quot;. However, each time a parenthesis is processed, a recursion occurs, so this formulation uses a stack frame for each matched character. For a long string, a lot of stack is required. Consider now this rewritten pattern, which matches exactly the same strings: </p>
-<p>&nbsp;<wbr>&nbsp;([^&lt;]++|&lt;(?!inet))+ </p>
+<p>&nbsp;&nbsp;([^&lt;]++|&lt;(?!inet))+ </p>
 <p> This uses very much less stack, because runs of characters that do not contain &quot;&lt;&quot; are &quot;swallowed&quot; in one item inside the parentheses. Recursion happens only when a &quot;&lt;&quot; character that is not followed by &quot;inet&quot; is encountered (and we assume this is relatively rare). A possessive quantifier is used to stop any backtracking into the runs of non-&quot;&lt;&quot; characters, but that is not related to stack usage. </p>
 <p> This example shows that one way of avoiding stack problems when matching long subject strings is to write repeated parenthesized subpatterns to match more than one character whenever possible.</p>
 <h3>Compiling PCRE to use heap instead of stack for <code>pcre[16|32]_exec()</code></h3>
@@ -29,19 +29,19 @@ description: "PCRE – Perl-compatible regular expressions"
 <p> In Unix-like environments, the <code>pcretest</code> test program has a command line option (<code>-S</code>) that can be used to increase the size of its stack. As long as the stack is large enough, another option (<code>-M</code>) can be used to find the smallest limits that allow a particular pattern to match a given subject string. This is done by calling <code>pcre[16|32]_exec()</code> repeatedly with different limits.</p>
 <h3>Obtaining an estimate of stack usage</h3>
 <p>The actual amount of stack used per recursion can vary quite a lot, depending on the compiler that was used to build PCRE and the optimization or debugging options that were set for it. The rule of thumb value of 500 bytes mentioned above may be larger or smaller than what is actually needed. A better approximation can be obtained by running this command: </p>
-<p>&nbsp;<wbr>&nbsp;pcretest -m -C </p>
+<p>&nbsp;&nbsp;pcretest -m -C </p>
 <p> The <code>-C</code> option causes <code>pcretest</code> to output information about the options with which PCRE was compiled. When <code>-m</code> is also given (before <code>-C</code>), information about stack use is given in a line like this: </p>
-<p>&nbsp;<wbr>&nbsp;Match recursion uses stack: approximate frame size&nbsp;=&nbsp;640 bytes </p>
+<p>&nbsp;&nbsp;Match recursion uses stack: approximate frame size&nbsp;=&nbsp;640 bytes </p>
 <p> The value is approximate because some recursions need a bit more (up to perhaps 16 more bytes). </p>
 <p> If the above command is given when PCRE is compiled to use the heap instead of the stack for recursion, the value that is output is the size of each block that is obtained from the heap.</p>
 <h3>Changing stack size in Unix-like systems</h3>
 <p>In Unix-like environments, there is not often a problem with the stack unless very long strings are involved, though the default limit on stack size varies from system to system. Values from 8Mb to 64Mb are common. You can find your default limit by running the command: </p>
-<p>&nbsp;<wbr>&nbsp;ulimit -s </p>
+<p>&nbsp;&nbsp;ulimit -s </p>
 <p> Unfortunately, the effect of running out of stack is often SIGSEGV, though sometimes a more explicit error message is given. You can normally increase the limit on stack size by code such as this: </p>
-<p>&nbsp;<wbr>&nbsp;struct rlimit rlim;<br/>
-&nbsp;<wbr>&nbsp;getrlimit(RLIMIT_STACK,&nbsp;&amp;rlim);<br/>
-&nbsp;<wbr>&nbsp;rlim.rlim_cur&nbsp;=&nbsp;100*1024*1024;<br/>
-&nbsp;<wbr>&nbsp;setrlimit(RLIMIT_STACK,&nbsp;&amp;rlim); </p>
+<p>&nbsp;&nbsp;struct rlimit rlim;<br/>
+&nbsp;&nbsp;getrlimit(RLIMIT_STACK,&nbsp;&amp;rlim);<br/>
+&nbsp;&nbsp;rlim.rlim_cur&nbsp;=&nbsp;100*1024*1024;<br/>
+&nbsp;&nbsp;setrlimit(RLIMIT_STACK,&nbsp;&amp;rlim); </p>
 <p> This reads the current limits (soft and hard) using <code>getrlimit()</code>, then attempts to increase the soft limit to 100Mb using <code>setrlimit()</code>. You must do this before calling <code>pcre[16|32]_exec()</code>.</p>
 <h3>Changing stack size in Mac OS X</h3>
 <p>Using <code>setrlimit()</code>, as described above, should also work on Mac OS X. It is also possible to set a stack size when linking a program. There is a discussion about stack sizes in Mac OS X at this web site: <a rel="nofollow" href="http://developer.apple.com/qa/qa2005/qa1419.html.">http://developer.apple.com/qa/qa2005/qa1419.html.</a></p>

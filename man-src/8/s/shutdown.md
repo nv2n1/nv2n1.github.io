@@ -20,25 +20,25 @@ description: "shutdown – Halt, power-off or reboot the machine"
 <p> If the time argument is used, 5 minutes before the system goes down the /run/nologin file is created to ensure that further logins shall not be allowed.</p>
 <h2>Options</h2>
 <p>The following options are understood: </p>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
 <dd>Print a short help text and exit.</dd></dl>
-<p> <code>-H</code>, <code>&#8211;halt</code></p>
+<p> <code>-H</code>, <code>--halt</code></p>
 <dl>
 <dd>Halt the machine.</dd></dl>
-<p> <code>-P</code>, <code>&#8211;poweroff</code></p>
+<p> <code>-P</code>, <code>--poweroff</code></p>
 <dl>
 <dd>Power-off the machine (the default).</dd></dl>
-<p> <code>-r</code>, <code>&#8211;reboot</code></p>
+<p> <code>-r</code>, <code>--reboot</code></p>
 <dl>
 <dd>Reboot the machine.</dd></dl>
 <p> <code>-h</code></p>
 <dl>
-<dd>Equivalent to <code>&#8211;poweroff</code>, unless <code>&#8211;halt</code> is specified.</dd></dl>
+<dd>Equivalent to <code>--poweroff</code>, unless <code>--halt</code> is specified.</dd></dl>
 <p> <code>-k</code></p>
 <dl>
 <dd>Do not halt, power-off, reboot, just write wall message.</dd></dl>
-<p> <code>&#8211;no-wall</code></p>
+<p> <code>--no-wall</code></p>
 <dl>
 <dd>Do not send wall message before halt, power-off, reboot.</dd></dl>
 <p> <code>-c</code></p>

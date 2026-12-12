@@ -13,8 +13,7 @@ description: "sh64_get_wired_dtlb_entry – Allocate a wired (locked-in) entry i
 <h2>Arguments</h2>
 <p><i>void</i></p>
 <dl>
-<dd>
-</dd><dd>no arguments</dd></dl>
+<dd>no arguments</dd></dl>
 <h2>Author</h2>
 <p><code>Paul Mundt</code> &lt;lethal [at] linux-sh.org&gt;</p>
 <dl>

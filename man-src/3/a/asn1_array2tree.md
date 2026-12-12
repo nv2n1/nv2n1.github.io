@@ -22,7 +22,7 @@ description: "asn1_array2tree – API function"
 <dd> return the error description.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Creates the structures needed to manage the ASN.1 definitions.<br/>
-&nbsp;<wbr><i>array</i>&nbsp;<wbr>is a vector created by&nbsp;<wbr><code>asn1_parser2array()</code>.</p>
+&nbsp;<i>array</i>&nbsp;is a vector created by&nbsp;<code>asn1_parser2array()</code>.</p>
 <h2>RETURNS</h2>
 <p> <code>ASN1_SUCCESS</code> if structure was created correctly, <code>ASN1_ELEMENT_NOT_EMPTY</code> if * <i>definitions</i> not NULL, <code>ASN1_IDENTIFIER_NOT_FOUND</code> if in the file there is an identifier that is not defined (see <i>errorDescription</i> for more information), <code>ASN1_ARRAY_ERROR</code> if the array pointed by <i>array</i> is wrong.</p>
 <h2>COPYRIGHT</h2>
@@ -31,9 +31,7 @@ description: "asn1_array2tree – API function"
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>libtasn1</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>libtasn1</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info libtasn1</code></dd></dl>
+<dd> <code>info libtasn1</code></dd></dl>
 <p> should give you access to the complete manual. As an alternative you may obtain the manual from:</p>
 <dl>
-<dt>
-</dt><dd> <code><a rel="nofollow" href="http://www.gnu.org/software/libtasn1/manual/">http://www.gnu.org/software/libtasn1/manual/</a></code></dd></dl>
+<dd> <code><a rel="nofollow" href="http://www.gnu.org/software/libtasn1/manual/">http://www.gnu.org/software/libtasn1/manual/</a></code></dd></dl>

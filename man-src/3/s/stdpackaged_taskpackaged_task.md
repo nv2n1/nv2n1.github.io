@@ -4,6 +4,7 @@ name: "stdpackaged_taskpackaged_task"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpackaged_taskpackaged_task/"
+description: "std::packaged_task<R(Args...)>::~packaged_task - std::packaged_task<R(Args...)>::~packaged_task"
 ---
 
 std::packaged_task&lt;R(Args...)&gt;::~packaged_task - std::packaged_task&lt;R(Args...)&gt;::~packaged_task

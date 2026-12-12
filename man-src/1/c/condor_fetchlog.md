@@ -18,61 +18,47 @@ description: "condor_fetchlog Retrieve a daemon's log file that is located on an
 <p> The <i>subsystem[.extension]</i> argument is utilized to construct the log file&#8217;s name. Without an optional <i>.extension</i> , the value of the configuration variable named <i>subsystem</i> _LOG defines the log file&#8217;s name. When specified, the <i>.extension</i> is appended to this value. </p>
 <p> The <i>subsystem</i> argument is any value $(SUBSYSTEM) that has a defined configuration variable of $(SUBSYSTEM)_LOG , or any of</p>
 <dl>
-<dt>
-</dt><dd> * NEGOTIATOR_MATCH</dd>
-<dt>
-</dt><dd> * HISTORY</dd>
-<dt>
-</dt><dd> * STARTD_HISTORY</dd></dl>
+<dd> * NEGOTIATOR_MATCH</dd>
+<dd> * HISTORY</dd>
+<dd> * STARTD_HISTORY</dd></dl>
 <p> A value for the optional <i>.extension</i> to the <i>subsystem</i> argument is typically one of the three strings:</p>
 <dl>
-<dt>
-</dt><dd> 1. .old</dd>
-<dt>
-</dt><dd> 2. .slot&lt;X&gt;</dd>
-<dt>
-</dt><dd> 3. .slot&lt;X&gt;.old Within these strings, &lt;X&gt; is substituted with the slot number.</dd></dl>
+<dd> 1. .old</dd>
+<dd> 2. .slot&lt;X&gt;</dd>
+<dd> 3. .slot&lt;X&gt;.old Within these strings, &lt;X&gt; is substituted with the slot number.</dd></dl>
 <p> A <i>subsystem</i> argument of STARTD_HISTORY fetches all <i>condor_startd</i> history by concatenating all instances of log files resulting from rotation. </p>
 <h2>Options</h2>
 <p> <code>-help</code></p>
 <dl>
-<dt>
-</dt><dd> Display usage information</dd>
+<dd> Display usage information</dd>
 </dl>
 <p> <code>-version</code></p>
 <dl>
-<dt>
-</dt><dd> Display version information</dd>
+<dd> Display version information</dd>
 </dl>
 <p> <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i></p>
 <dl>
-<dt>
-</dt><dd> Specify a pool by giving the central manager&#8217;s host name and an optional port number</dd>
+<dd> Specify a pool by giving the central manager&#8217;s host name and an optional port number</dd>
 </dl>
 <p> <code>-master</code></p>
 <dl>
-<dt>
-</dt><dd> Send the command to the <i>condor_master</i> daemon (default)</dd>
+<dd> Send the command to the <i>condor_master</i> daemon (default)</dd>
 </dl>
 <p> <code>-startd</code></p>
 <dl>
-<dt>
-</dt><dd> Send the command to the <i>condor_startd</i> daemon</dd>
+<dd> Send the command to the <i>condor_startd</i> daemon</dd>
 </dl>
 <p> <code>-schedd</code></p>
 <dl>
-<dt>
-</dt><dd> Send the command to the <i>condor_schedd</i> daemon</dd>
+<dd> Send the command to the <i>condor_schedd</i> daemon</dd>
 </dl>
 <p> <code>-collector</code></p>
 <dl>
-<dt>
-</dt><dd> Send the command to the <i>condor_collector</i> daemon</dd>
+<dd> Send the command to the <i>condor_collector</i> daemon</dd>
 </dl>
 <p> <code>-kbdd</code></p>
 <dl>
-<dt>
-</dt><dd> Send the command to the <i>condor_kbdd</i> daemon</dd>
+<dd> Send the command to the <i>condor_kbdd</i> daemon</dd>
 </dl>
 <h2>Examples</h2>
 <p> To get the <i>condor_negotiator</i> daemon&#8217;s log from a host named head.example.com from within the current pool: </p>

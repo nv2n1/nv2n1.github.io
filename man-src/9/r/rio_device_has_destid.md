@@ -13,8 +13,7 @@ description: "rio_device_has_destid – Test if a device contains a destination 
 <h2>Arguments</h2>
 <p><i>port</i></p>
 <dl>
-<dd>
-</dd><dd>Master port to issue transaction</dd></dl>
+<dd>Master port to issue transaction</dd></dl>
 <p> <i>src_ops</i></p>
 <dl>
 <dd>RIO device source operations</dd></dl>

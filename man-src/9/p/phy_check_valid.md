@@ -10,12 +10,11 @@ description: "phy_check_valid – check if there is a valid PHY setting which ma
 <p>phy_check_valid &#8211; check if there is a valid PHY setting which matches speed, duplex, and feature mask</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool phy_check_valid(int&nbsp;<wbr></code><i>speed</i><code>, int&nbsp;<wbr></code><i>duplex</i><code>, u32&nbsp;<wbr></code><i>features</i><code>);</code></dt></dl>
+<dt> <code>bool phy_check_valid(int&nbsp;</code><i>speed</i><code>, int&nbsp;</code><i>duplex</i><code>, u32&nbsp;</code><i>features</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>speed</i></p>
 <dl>
-<dd>
-</dd><dd>speed to match</dd></dl>
+<dd>speed to match</dd></dl>
 <p> <i>duplex</i></p>
 <dl>
 <dd>duplex to match</dd></dl>

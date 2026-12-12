@@ -49,8 +49,7 @@ unsigned long getauxval(unsigned long type);
 <dd> Further machine-dependent hints about processor capabilities.</dd>
 <dt><code>AT_ICACHEBSIZE</code></dt>
 <dd> The instruction cache block size.</dd>
-<dt>
-</dt><dd> <code>AT_L1D_CACHEGEOMETRY</code> Geometry of the L1 data cache, encoded with the cache line size in bytes in the bottom 16 bits and the cache associativity in the next 16 bits. The associativity is such that if N is the 16-bit value, the cache is N-way set associative.</dd>
+<dd> <code>AT_L1D_CACHEGEOMETRY</code> Geometry of the L1 data cache, encoded with the cache line size in bytes in the bottom 16 bits and the cache associativity in the next 16 bits. The associativity is such that if N is the 16-bit value, the cache is N-way set associative.</dd>
 <dt><code>AT_L1D_CACHESIZE</code></dt>
 <dd> The L1 data cache size.</dd>
 <dt><code>AT_L1I_CACHEGEOMETRY</code></dt>

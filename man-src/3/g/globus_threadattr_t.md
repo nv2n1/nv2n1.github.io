@@ -5,6 +5,7 @@ name: "globus_threadattr_t"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_threadattr_t/"
+description: "globus_threadattr_t - Thread attributes."
 ---
 
 globus_threadattr_t - 

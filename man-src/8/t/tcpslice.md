@@ -10,7 +10,7 @@ description: "tcpslice – extract pieces of and/or merge together tcpdump files
 <p>tcpslice &#8211; extract pieces of and/or merge together tcpdump files</p>
 <h2>Synopsis</h2>
 <p><code>tcpslice</code> [ <code>-DdlRrt</code> ] [ <code>-w</code> <i>file</i> ] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <i>start-time</i> [ <i>end-time</i> ] ] <i>file &#8230;</i></p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <i>start-time</i> [ <i>end-time</i> ] ] <i>file &#8230;</i></p>
 <h2>Description</h2>
 <p><i>Tcpslice</i> is a program for extracting portions of packet-trace files generated using <i>tcpdump(l)</i>&#8216;s <code>-w</code> flag. It can also be used to merge together several such files, as discussed below. </p>
 <p> The basic operation of <i>tcpslice</i> is to copy to <i>stdout</i> all packets from its input file(s) whose timestamps fall within a given range. The starting and ending times of the range may be specified on the command line. All ranges are inclusive. The starting time defaults to the earliest time of the first packet in any of the input files; we call this the <i>first time.</i> The ending time defaults to ten years after the starting time. Thus, the command <i>tcpslice trace-file</i> simply copies <i>trace-file</i> to <i>stdout</i> (assuming the file does not include more than ten years&#8217; worth of data). </p>

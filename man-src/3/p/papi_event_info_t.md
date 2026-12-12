@@ -72,7 +72,7 @@ description: "PAPI_event_info_t –"
 <pre> an optional developer note 
  supplied with a preset event
  to delineate platform specific </pre>
-<p>&nbsp;<wbr>anomalies or restrictions&nbsp;<wbr></p>
+<p>&nbsp;anomalies or restrictions&nbsp;</p>
 <h3>char PAPI_event_info_t::postfix[256]</h3>
 <p>string containing postfix operations; only defined for preset events of derived type DERIVED_POSTFIX</p>
 <h3>char PAPI_event_info_t::short_descr[64]</h3>

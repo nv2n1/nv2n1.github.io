@@ -21,18 +21,18 @@ description: "report.conf – Configuration file for report."
 <h2>plugin OPTIONS</h2>
 <dl>
 <dd><code>SCP</code> </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>host</code>&nbsp;<wbr>remote scp/ssh server to connect to </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>path</code>&nbsp;<wbr>remote storage directory </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>username</code>&nbsp;<wbr>define a ssh user. </p>
+<p>&nbsp;&nbsp;<code>host</code>&nbsp;remote scp/ssh server to connect to </p>
+<p>&nbsp;&nbsp;<code>path</code>&nbsp;remote storage directory </p>
+<p>&nbsp;&nbsp;<code>username</code>&nbsp;define a ssh user. </p>
 <dd><code>FTP</code> </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>urldir</code>&nbsp;<wbr>ftp server to store report. This also allows </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>passing a username/password in the form of: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&quot;<a href="ftp://username:password@ftp.server.com">ftp://username:password@ftp.server.com</a>&quot; </p>
+<p>&nbsp;&nbsp;<code>urldir</code>&nbsp;ftp server to store report. This also allows </p>
+<p>&nbsp;&nbsp;passing a username/password in the form of: </p>
+<p>&nbsp;&nbsp;&quot;<a href="ftp://username:password@ftp.server.com">ftp://username:password@ftp.server.com</a>&quot; </p>
 <dd><code>LOCALSAVE</code> </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>path</code>&nbsp;<wbr>path on local filesystem where to store report files. </p>
+<p>&nbsp;&nbsp;<code>path</code>&nbsp;path on local filesystem where to store report files. </p>
 <dd><code>BUGZILLA</code> </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>bugzilla_host</code>&nbsp;<wbr>URL of a bugzilla instance </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>username</code>&nbsp;<wbr>login for bugzilla instance </p>
+<p>&nbsp;&nbsp;<code>bugzilla_host</code>&nbsp;URL of a bugzilla instance </p>
+<p>&nbsp;&nbsp;<code>username</code>&nbsp;login for bugzilla instance </p>
 </dl>
 <h2>Files</h2>
 <pre>/etc/report.conf

@@ -4,6 +4,7 @@ name: "pci_clear_mwi"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_clear_mwi/"
+description: "pci_clear_mwi - disables Memory-Write-Invalidate for device dev"
 ---
 
 pci_clear_mwi - disables Memory-Write-Invalidate for device dev
@@ -15,7 +16,7 @@ pci_clear_mwi - disables Memory-Write-Invalidate for device dev
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the PCI device to disable</dd></dl>
+<dl><dd>the PCI device to disable</dd></dl>
 
 <h2>Description</h2>
 

@@ -49,9 +49,9 @@ void qsort_r(void *base, size_t nmemb, size_t size,
 <p>For one example of use, see the example under <code><a href="/docs/linux/man/3-bsearch/">bsearch</a></code>(3). Another example is the following program, which sorts the strings given in its command-line arguments: #include &lt;stdio.h&gt;<br/>
 #include &lt;stdlib.h&gt;<br/>
 #include &lt;string.h&gt; static int cmpstringp(const void *p1, const void *p2) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;The actual arguments to this function are&nbsp;&quot;pointers to<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pointers to char&quot;, but&nbsp;<a href="/docs/linux/man/3-strcmp/">strcmp</a>(3)&nbsp;arguments are&nbsp;&quot;pointers<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;to char&quot;, hence the following cast plus dereference&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;The actual arguments to this function are&nbsp;&quot;pointers to<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pointers to char&quot;, but&nbsp;<a href="/docs/linux/man/3-strcmp/">strcmp</a>(3)&nbsp;arguments are&nbsp;&quot;pointers<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to char&quot;, hence the following cast plus dereference&nbsp;*/ </p>
 <pre><code>return strcmp(*(const char **)p1, *(const char **)p2);
 }
 int main(int argc, char *argv[])

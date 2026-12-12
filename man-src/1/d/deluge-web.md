@@ -17,38 +17,38 @@ description: "deluge-web – a bittorrent client ajax web interface"
 <h2>OPTIONS</h2>
 <h3>General Options</h3>
 <dl>
-<dt><code>-c&nbsp;<wbr></code><i>path</i>,&nbsp;<wbr><code>&#8211;config=</code><i>path</i></dt>
+<dt><code>-c&nbsp;</code><i>path</i>,&nbsp;<code>--config=</code><i>path</i></dt>
 <dd> Set the config directory location. </dd>
 </dl>
 <h3>Web Options</h3>
 <dl>
-<dt><code>-b&nbsp;<wbr></code><i>path</i>,&nbsp;<wbr><code>&#8211;base=</code><i>path</i></dt>
+<dt><code>-b&nbsp;</code><i>path</i>,&nbsp;<code>--base=</code><i>path</i></dt>
 <dd> Set the base path that the web ui is running on (proxying)</dd>
-<dt><code>-f, &#8211;fork</code></dt>
+<dt><code>-f, --fork</code></dt>
 <dd> Fork the web interface process into the background</dd>
-<dt><code>-p&nbsp;<wbr></code><i>port</i>,&nbsp;<wbr><code>&#8211;port=</code><i>port</i></dt>
+<dt><code>-p&nbsp;</code><i>port</i>,&nbsp;<code>--port=</code><i>port</i></dt>
 <dd> Sets the port to be used for the webserver</dd>
-<dt><code>&#8211;profile</code></dt>
+<dt><code>--profile</code></dt>
 <dd> Profile the webserver code</dd>
-<dt><code>&#8211;no-ssl</code></dt>
+<dt><code>--no-ssl</code></dt>
 <dd> Forces the webserver to disable ssl</dd>
-<dt><code>&#8211;ssl</code></dt>
+<dt><code>--ssl</code></dt>
 <dd> Forces the webserver to use ssl </dd>
 </dl>
 <h3>Logging Options</h3>
 <dl>
-<dt><code>-l&nbsp;<wbr></code><i>file</i>,&nbsp;<wbr><code>&#8211;logfile=</code><i>file</i></dt>
+<dt><code>-l&nbsp;</code><i>file</i>,&nbsp;<code>--logfile=</code><i>file</i></dt>
 <dd> Output to designated logfile instead of stdout</dd>
-<dt><code>-L&nbsp;<wbr></code><i>loglevel</i>,&nbsp;<wbr><code>&#8211;loglevel=</code><i>loglevel</i></dt>
+<dt><code>-L&nbsp;</code><i>loglevel</i>,&nbsp;<code>--loglevel=</code><i>loglevel</i></dt>
 <dd> Set the log level (default is error): <code>none, info, warning, error, critical, debug</code></dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Sets the log level to &#8216;none&#8217;, same as `-L none` </dd>
 </dl>
 <h3>Help Options</h3>
 <dl>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Show program&#8217;s version number and exit.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show help message and exit. </dd>
 </dl>
 <h2>SEE ALSO</h2>

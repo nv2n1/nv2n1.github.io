@@ -5,6 +5,7 @@ name: "mech-dump"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mech-dump/"
+description: "mech-dump - Dumps information about a web page"
 ---
 
 mech-dump - Dumps information about a web page 

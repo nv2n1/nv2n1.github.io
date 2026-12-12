@@ -27,8 +27,7 @@ description: "qsig – signal pbs batch job"
 <dt>-s signal</dt>
 <dd> Declares which signal is sent to the job.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <i> argument is either a signal name, e.g. </i><code>SIGKILL</code>, the signal name without the <code>SIG</code> prefix, e.g. <code>KILL</code>, or a unsigned signal number, e.g. <code>9</code>. The signal name <code>SIGNULL</code> is allowed; the server will send the signal 0 to the job which will have no effect on the job, but will cause an obituary to be sent if the job is no longer executing. Not all signal names will be recognized by qsig. If it doesn&#8217;t recognize the signal name, try issuing the signal number instead. </p>
 <p> Two special signal names, &quot;suspend&quot; and &quot;resume&quot;, are used to suspend and resume jobs. Cray systems use the Cray-specific suspend()/resume() calls. </p>
 <p> On non-Cray system, suspend causes a SIGTSTP to be sent to all processes in job&#8217;s top task, wait 5 seconds, and then send a SIGSTOP to all processes in all tasks on all nodes in the job. This differs from TORQUE 2.0.0 which did not have the ability to propogate signals to sister nodes. Resume sends a SIGCONT to all processes in all tasks on all nodes. </p>

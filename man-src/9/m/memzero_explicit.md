@@ -13,8 +13,7 @@ description: "memzero_explicit – Fill a region of memory (e.g. sensitive keyin
 <h2>Arguments</h2>
 <p><i>s</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to the start of the area.</dd></dl>
+<dd>Pointer to the start of the area.</dd></dl>
 <p> <i>count</i></p>
 <dl>
 <dd>The size of the area.</dd></dl>

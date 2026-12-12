@@ -4,6 +4,7 @@ name: "snd_interval_ranges"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_interval_ranges/"
+description: "snd_interval_ranges - refine the interval value from the list of ranges"
 ---
 
 snd_interval_ranges - refine the interval value from the list of ranges
@@ -15,7 +16,7 @@ snd_interval_ranges - refine the interval value from the list of ranges
 <h2>Arguments</h2>
 
 <i>i</i>
-<dl><dd></dd><dd>the interval value to refine</dd></dl>
+<dl><dd>the interval value to refine</dd></dl>
  
 
  <i>count</i>

@@ -4,6 +4,7 @@ name: "stdexperimentalmake_observer"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalmake_observer/"
+description: "std::experimental::make_observer - std::experimental::make_observer"
 ---
 
 std::experimental::make_observer - std::experimental::make_observer

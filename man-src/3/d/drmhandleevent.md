@@ -11,7 +11,7 @@ description: "drmHandleEvent – read and process pending DRM events"
 <h2>Synopsis</h2>
 <pre>#include &lt;xf86drm.h&gt;</pre>
 <dl COMPACT>
-<dt> <code>int drmHandleEvent(int&nbsp;<wbr></code><i>fd</i><code>, drmEventContextPtr&nbsp;<wbr></code><i>evctx</i><code>);</code></dt></dl>
+<dt> <code>int drmHandleEvent(int&nbsp;</code><i>fd</i><code>, drmEventContextPtr&nbsp;</code><i>evctx</i><code>);</code></dt></dl>
 <h2>Description</h2>
 <p><code>drmHandleEvent</code></p>
 <dd>processes outstanding DRM events on the DRM file-descriptor passed as <i>fd</i>. This function should be called after the DRM file-descriptor has polled readable; it will read the events and use the passed-in <i>evctx</i> structure to call function pointers with the parameters noted below: </dd>

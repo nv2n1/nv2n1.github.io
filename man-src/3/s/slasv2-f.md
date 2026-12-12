@@ -27,7 +27,7 @@ description: "slasv2.f –"
  right singular vectors for abs(SSMAX), giving the decomposition
  [ CSL SNL ] [ F G ] [ CSR -SNR ] = [ SSMAX 0 ]
  [-SNL CSL ] [ 0 H ] [ SNR CSR ] [ 0 SSMIN ].</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>F</i> </dd>
@@ -57,7 +57,7 @@ description: "slasv2.f –"
 <pre> CSR is REAL
  The vector (CSR, SNR) is a unit right singular vector for the
  singular value abs(SSMAX).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -83,7 +83,7 @@ description: "slasv2.f –"
  Underflow is harmless if underflow is gradual. Otherwise, results
  may correspond to a matrix modified by perturbations of size near
  the underflow threshold.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 139 of file slasv2.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

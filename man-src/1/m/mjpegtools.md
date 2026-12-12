@@ -44,7 +44,7 @@ NTSC FULL size: (720 * 480 * 30 * 80) / (200 * 1024) = 4050 kB/sec
 </pre>
 <p> The 1024 converts the Bytes to kBytes. Not every card can record the size mentioned. The Buz and Marvel G400 for example can only record a size of 720&#215;576 when using -d 1, the DC10 records a size of 384&#215;288 when using -d 2. </p>
 <p> When you add audio and video datarate this is what your hard disk has to be able to write constantly streaming, else you will have lost frames. </p>
-<p> If you want to play with the <code>&#8211;mjpeg-buffer-size</code>. Remember the value should be at least big enough that one frame fits in it. The size of one frame is: (width * height * quality ) / (200 * 1024) = kB If the buffer is too small the rate calculation doesn&#8217;t match any more and buffer overflows can happen. The maximum value is 512kB. </p>
+<p> If you want to play with the <code>--mjpeg-buffer-size</code>. Remember the value should be at least big enough that one frame fits in it. The size of one frame is: (width * height * quality ) / (200 * 1024) = kB If the buffer is too small the rate calculation doesn&#8217;t match any more and buffer overflows can happen. The maximum value is 512kB. </p>
 <p> How video works and the difference between the video types is explained here: </p>
 <p> There you also find how to create MPEG Still Images for VCD/SVCD. </p>
 <p> A good description of DV (Digital Video) can be found here: </p>
@@ -67,19 +67,19 @@ NTSC FULL size: (720 * 480 * 30 * 80) / (200 * 1024) = 4050 kB/sec
 <p> Should start recording now,</p>
 <dl>
 <dt>-f a</dt>
-<dd></dd></dl>
+</dl>
 <p> use AVI as output format,</p>
 <dl>
 <dt>-i P</dt>
-<dd></dd></dl>
+</dl>
 <p> use as input source the SVHS-In with PAL format,</p>
 <dl>
 <dt>-d 2</dt>
-<dd></dd></dl>
+</dl>
 <p> the size of the pictures are half size (352&#215;288)</p>
 <dl>
 <dt>record.avi</dt>
-<dd></dd></dl>
+</dl>
 <p> name of the created file. </p>
 <p> Recording is finished by pressing Ctrl-C (on German Keyboards: Strg-C). Sometimes using <code>-f A</code> instead of <code>-f a</code> might be necessary </p>
 <p> Other example: </p>
@@ -89,35 +89,35 @@ NTSC FULL size: (720 * 480 * 30 * 80) / (200 * 1024) = 4050 kB/sec
 <p> Should start recording now,</p>
 <dl>
 <dt>-f q</dt>
-<dd></dd></dl>
+</dl>
 <p> use Quicktime as output format,</p>
 <dl>
 <dt>-i n</dt>
-<dd></dd></dl>
+</dl>
 <p> use Composite-In with NTSC format,</p>
 <dl>
 <dt>-d 1</dt>
-<dd></dd></dl>
+</dl>
 <p> record pictures with full size (640&#215;480)</p>
 <dl>
 <dt>-q 80</dt>
-<dd></dd></dl>
+</dl>
 <p> set the quality to 80% of the captured image</p>
 <dl>
 <dt>-s</dt>
-<dd></dd></dl>
+</dl>
 <p> use stereo mode (default mono)</p>
 <dl>
 <dt>-l 80</dt>
-<dd></dd></dl>
+</dl>
 <p> set the recording level to 80% of the max during recording</p>
 <dl>
 <dt>-R l</dt>
-<dd></dd></dl>
+</dl>
 <p> set the recording source to Line-In</p>
 <dl>
 <dt>-U</dt>
-<dd></dd></dl>
+</dl>
 <p> With this lavrec uses the read instead of mmap for recording this is needed if your sound card does not support the mmap for recording. </p>
 <p> Setting the mixer does not work with every sound card. If you record with 2 different settings and both recordings are equally loud you should setup the mixer with a mixer program. After that you should use the <code>-l -1</code> option when you record using lavrec </p>
 <p> The size of the image depends on the card you use. At full size (-d 1) you get these image sizes: BUZ and LML33: 720&#215;576, the DC10 and DC30: 768&#215;576 </p>
@@ -128,27 +128,27 @@ NTSC FULL size: (720 * 480 * 30 * 80) / (200 * 1024) = 4050 kB/sec
 <p> Should start recording,</p>
 <dl>
 <dt>-w</dt>
-<dd></dd></dl>
+</dl>
 <p> Waits for user confirmation to start (press enter)</p>
 <dl>
 <dt>-f a</dt>
-<dd></dd></dl>
+</dl>
 <p> use AVI as output format,</p>
 <dl>
 <dt>-i S</dt>
-<dd></dd></dl>
+</dl>
 <p> use SECAM SVHS-Input (SECAM Composite recording is also possible: -i s)</p>
 <dl>
 <dt>-d 2</dt>
-<dd></dd></dl>
+</dl>
 <p> the size of the pictures are half size</p>
 <dl>
 <dt>-l -1</dt>
-<dd></dd></dl>
+</dl>
 <p> do not touch the mixer settings</p>
 <dl>
 <dt>record%02d.avi</dt>
-<dd></dd></dl>
+</dl>
 <p> Here lavrec creates the first file named record00.avi after the file has reached a size of 1.6GB (after about 20 Minutes recording) it starts a new sequence named record01.avi and so on till the recording is stopped or the disk is full. With the release of the 1.9.0 Version mjpegtools is able to handle AVI files larger than 2GB. So that option is present for compatibility. </p>
 <p> Other example: </p>
 <p> <code>&gt; lavrec -f a -i t -q 80 -d 2 -C europe-west:SE20 test.avi</code> </p>
@@ -157,27 +157,27 @@ NTSC FULL size: (720 * 480 * 30 * 80) / (200 * 1024) = 4050 kB/sec
 <p> Should start recording now,</p>
 <dl>
 <dt>-f a</dt>
-<dd></dd></dl>
+</dl>
 <p> use AVI as output format,</p>
 <dl>
 <dt>-i t</dt>
-<dd></dd></dl>
+</dl>
 <p> use tuner input,</p>
 <dl>
 <dt>-q 80</dt>
-<dd></dd></dl>
+</dl>
 <p> set the quality to 80% of the captured image</p>
 <dl>
 <dt>-d 2</dt>
-<dd></dd></dl>
+</dl>
 <p> the size of the pictures are half size (352&#215;288)</p>
 <dl>
 <dt>-C</dt>
-<dd></dd></dl>
+</dl>
 <p> choose TV channels, and the corresponding -it and -iT (video source: TV tuner) can currently be used on the Marvel G200/G400 and the Matrox Millenium G200/G400 with Rainbow Runner extension (BTTV-Support is under construction). For more information on how to make the TV tuner parts of these cards work, see the Marvel/Linux project on: </p>
 <p> Last example: </p>
-<p> <code>&gt; lavrec -f a -i p -g 352&#215;288 -q 80 -s -l 70 -R l &#8211;software-encoding test03.avi</code> </p>
-<p> The two new options are <code>-g 352&#215;288</code>, which sets the size of the video to be recorded when using <code>&#8211;software-encoding</code>, this enables the software encoding of the recorded images. With this option you can also record from a bttv based card. The processor load is high. This option only works for generic video4linux cards (such as the brooktree-848/878 based cards), it doesn&#8217;t work for zoran-based cards. </p>
+<p> <code>&gt; lavrec -f a -i p -g 352&#215;288 -q 80 -s -l 70 -R l --software-encoding test03.avi</code> </p>
+<p> The two new options are <code>-g 352&#215;288</code>, which sets the size of the video to be recorded when using <code>--software-encoding</code>, this enables the software encoding of the recorded images. With this option you can also record from a bttv based card. The processor load is high. This option only works for generic video4linux cards (such as the brooktree-848/878 based cards), it doesn&#8217;t work for zoran-based cards. </p>
 <h2>Other recording hints</h2>
 <p> All lavtools accept a file description like file*.avi so you do not have to name each file but that is a posibility. </p>
 <p> Note: More options are described in the man-page, but with this you should be able to get started. </p>
@@ -203,7 +203,7 @@ NTSC FULL size: (720 * 480 * 30 * 80) / (200 * 1024) = 4050 kB/sec
 <p> The two fields can simply be swapped somehow so that top gets treat as bottom and bottom treat as top. Juddering and &#8220;slicing&#8221; is the result. This occasionally seems to happen due to hardware glitches in the capture card. That problem looks like that: </p>
 <p> Interlacing problem </p>
 <p> Somewhere in capturing/processing the *order* in time of the two fields in each frame can get mislabeled somehow. This is not good as it means that when playback eventually takes place a field containing an image sampled earlier in time comes after an image sampled later. Weird &#8220;juddering&#8221; effects are the result. </p>
-<p> If you use glav or lavplay be sure that you also use the <code>-F/&#8211;flicker</code> option. This disables some things that improve the picture. </p>
+<p> If you use glav or lavplay be sure that you also use the <code>-F/--flicker</code> option. This disables some things that improve the picture. </p>
 <p> If you want to look at the video you can also use yuvplay: </p>
 <p> <code>&gt; lav2yuv | &#8230; | yuvplay</code> </p>
 <p> If there is a field order problem you should see it with yuvplay. </p>
@@ -224,7 +224,7 @@ NTSC FULL size: (720 * 480 * 30 * 80) / (200 * 1024) = 4050 kB/sec
 <p> If you have a film you should always see 2 pictures that are nearly the same (because the film frame is split into two field for broadcasting) after each other. You can observe this easily if you have comb effects when you pause the film because both fields will be displayed at the same time. The two pictures that belong together should have an even number and the following odd number. So if you take a look on pictures: 4 and 5 are nearly identical, 5 and 6 differ (have movement), 6 and 7 identical, 7 and 8 differ , &#8230;. </p>
 <p> To fix this problem you have to use yuvcorrect&#8217;s <code>-T BOTT_FORWARD or TOP_FORWARD</code>. You can also have the problem that the field order (top/bottom) is still wrong. You may have to use yuvcorrect a second time with <code>-M LINE_SWITCH</code>, or use the mpeg2enc <code>-z (b|t)</code> option. </p>
 <p> To see if you guessed correctly extract the frames again and reorder them using yuvcorrect: </p>
-<p> <code>&gt; lav2yuv -f 40 video.avi | yuvcorrect -T OPTION | y4mtoppm | pnmsplit &#8211; pnm/image%d.pnm </code> </p>
+<p> <code>&gt; lav2yuv -f 40 video.avi | yuvcorrect -T OPTION | y4mtoppm | pnmsplit -- pnm/image%d.pnm </code> </p>
 <p> Where &#8220;OPTION&#8221; is what you think will correct the problem. This is for material converted from film. Material produced directly for TV is addressed below. </p>
 <p> Hey, what about NTSC movies ? </p>
 <p> Movies are broadcast in NTSC using &#8220;3:2&#8221; pulldown which means that half the capture frames contain fields from 1 movie frame and half fields from 2 frames. To undo this effect for efficient MPEG encoding you need to use yuvkineco. </p>
@@ -306,25 +306,25 @@ NTSC FULL size: (720 * 480 * 30 * 80) / (200 * 1024) = 4050 kB/sec
 <p> <code>&gt; lavtrans -o short_version.avi -f a editlist.eli</code> </p>
 <dl>
 <dt>-o</dt>
-<dd></dd></dl>
+</dl>
 <p> specifies the output name</p>
 <dl>
 <dt>-f a</dt>
-<dd></dd></dl>
+</dl>
 <p> specifies the output format (AVI for example)</p>
 <dl>
 <dt>editlist.eli</dt>
-<dd></dd></dl>
+</dl>
 <p> is the list file where the modifications are described. You generate the list file with the &quot;save all&quot; or &#8220;save select&#8221; buttons in glav. </p>
 <h2>Unify videos</h2>
 <p> <code>&gt; lavtrans -o stream.qt -f q record_1.avi record_2.avi &#8230; record_n.avi</code> </p>
 <dl>
 <dt>-o</dt>
-<dd></dd></dl>
+</dl>
 <p> specifies the outputfile name</p>
 <dl>
 <dt>-f q</dt>
-<dd></dd></dl>
+</dl>
 <p> specifies the output format, quicktime in this case </p>
 <p> This is usually not needed. Keep in your mind that there is a 2GB file-size-limit on 32Bit systems with an older glibc. Usually not a problem these days </p>
 <h2>Separate sound</h2>
@@ -339,7 +339,7 @@ NTSC FULL size: (720 * 480 * 30 * 80) / (200 * 1024) = 4050 kB/sec
 <p> If you want to have the image in a single file you can use that version </p>
 <p> <code>&gt; lav2yuv -f 1 stream.avi | y4mtoppm -L &gt;file.pnm</code> </p>
 <p> If you want to split the fields into single files use that: </p>
-<p> <code>&gt; lav2yuv -f 5 ../stream.avi | y4mtoppm | pnmsplit &#8211; image%d.pnm</code> </p>
+<p> <code>&gt; lav2yuv -f 5 ../stream.avi | y4mtoppm | pnmsplit -- image%d.pnm</code> </p>
 <p> Maybe interesting if you need sample images and do not want to play around with grabbing a single image. </p>
 <h2>Creating movie transitions</h2>
 <p> Thanks to Philipp Zabel&#8217;s lavpipe we can now make simple transitions between movies or combine multiple layers of movies. </p>
@@ -370,15 +370,15 @@ NTSC FULL size: (720 * 480 * 30 * 80) / (200 * 1024) = 4050 kB/sec
 <p> transist.flt needs to be informed about the duration of the transition and the opacity of the second stream at the beginning and at the end of the transition: </p>
 <dl>
 <dt>-o num</dt>
-<dd></dd></dl>
+</dl>
 <p> opacity of second input at the beginning [0-255]</p>
 <dl>
 <dt>-O num</dt>
-<dd></dd></dl>
+</dl>
 <p> opacity of second input at the end [0-255]</p>
 <dl>
 <dt>-d num</dt>
-<dd></dd></dl>
+</dl>
 <p> duration of transition in frames </p>
 <p> An opacity of 0 means that the second stream is fully transparent (only stream one visible), at 255 stream two is fully opaque. </p>
 <p> In our case the correct call (transition from stream 1 to stream 2) would be: </p>
@@ -506,19 +506,19 @@ epilogue.mov
 <p> Here the stream.avi will be encoded with: </p>
 <dl>
 <dt>-b 1500</dt>
-<dd></dd></dl>
+</dl>
 <p> a Bitrate of 1500kBit/sec</p>
 <dl>
 <dt>-n s</dt>
-<dd></dd></dl>
+</dl>
 <p> the input Video norm is forced to SECAM</p>
 <dl>
 <dt>-P</dt>
-<dd></dd></dl>
+</dl>
 <p> This ensures that 2 B frames appear between adjacent I/P frames. Several common MPEG-1 decoders can&#8217;t handle streams that do not have 2 B-frames between I/P frames</p>
 <dl>
 <dt>-g 6 -G 20</dt>
-<dd></dd></dl>
+</dl>
 <p> the encoder can dynamically change the group-of-pictures size to reflect scene changes. This is done by setting a maximum GOP (-G flag) size larger than the minimum (-g flag). For VCDs sensible values might be a minimum of 9 and a maximum of 15. For SVCD 9 and 15 would be good values. If you only want to play it back on SW player you can use other min-max values. </p>
 <p> Example: </p>
 <p> <code>&gt; lav2yuv stream*.avi | mpeg2enc -b 1500 -r 16 -4 1 -2 1 -S 630 -B 260 -o video_n1_1500_r16_41_21_S630_B240.m1v</code> </p>
@@ -603,15 +603,15 @@ q &lt;= 6 real sharp pictures, and good quality
 <p> <code>&gt; lav2yuv stream.avi | yuvscaler -O SVCD | mpeg2enc -f 4 -q 7 -I 1 -V 200 -o video.m2v</code> </p>
 <dl>
 <dt>-f 4</dt>
-<dd></dd></dl>
+</dl>
 <p> sets the options for mpeg2enc to SVCD</p>
 <dl>
 <dt>-q 7</dt>
-<dd></dd></dl>
+</dl>
 <p> tell mpeg2enc to generate a variable bitrate stream</p>
 <dl>
 <dt>-I 1</dt>
-<dd></dd></dl>
+</dl>
 <p> tell mpeg2enc to assume that the original signal is field interlaced video where the odd rows of pixels are sampled a half frame interval after the even ones in each frame. The -I 0 (progressive output (no field pictures)) option will also work for PAL </p>
 <p> You can use lower bitrates but the SVCD standard limits <code>total bit-rate (audio and video) to 2788800 Bit/sec</code>. So with 224Kbps audio and overhead 2550 may already be marginally too tight. Since the SVCD format permits any audio rate between 32 and 384 kBit/sec you can save a few bits/sec by using 192k audio (or for non-musical material 160k). </p>
 <p> SVCD supports variable bitrate (VBR), because MPEG-2 is usually VBR, but with the top video bitrate limit of 2500kBit/sec. With the -f 4 flag the encoder also sets dynamic GOP with a low limit of -g 6 and a high limit of -G 18. This saves a few bits/sec and improves the picture quality during scene changes. When encoding with -f 4 mpeg2enc ignores the video bitrate (-b) and search radius (-r) options. If you use -f 5 you have to specify the bitrate and other options to mpeg2enc. </p>
@@ -623,15 +623,15 @@ q &lt;= 6 real sharp pictures, and good quality
 <p> <code>&gt; mplex -f 4 -b 300 -r 2750 sound.mp2 video.m2v -o svcd_out.mpg</code> </p>
 <dl>
 <dt>-f 4</dt>
-<dd></dd></dl>
+</dl>
 <p> tells mplex to mplex a SVCD</p>
 <dl>
 <dt>-r 2750</dt>
-<dd></dd></dl>
+</dl>
 <p> is the calculated Audio + Video Bitrate + 1-2% multiplex information</p>
 <dl>
 <dt>-b 300</dt>
-<dd></dd></dl>
+</dl>
 <p> is the buffer available on the playback device (the same value as used for the video encoding (mpeg2enc&#8217;s -V option). SVCD creating the CD </p>
 <p> Example: </p>
 <p> <code>&gt; vcdimager -t svcd testvideo.mpg</code> </p>
@@ -648,18 +648,18 @@ q &lt;= 6 real sharp pictures, and good quality
 <p> <code>&gt; lav2yuv stream.eli | mpeg2enc -f 8 -o video.m2v</code> </p>
 <dl>
 <dt>-f 8</dt>
-<dd></dd></dl>
+</dl>
 <p> This sets the options correctly for a MPEG-2 video that is compliant with the DVD standard. The maximum bitrate is set to 7500kBps and the video buffer size is set to 230KB. The default quality factor is set to 8. mpeg2enc sets currenty no automatic sequence length as it does for VCD/SVCD. </p>
 <p> The other options to get a low bitrate and high quality stream can also be used to override the default settings mentioned above. You can also use yuvdenoise to increase the picture quality if the input data is noisy (from a VHS tape for example). A typical command will look like this: </p>
 <p> <code>lav2yuv moby.eli | yuvdenoise | mpeg2enc -f 8 -q 7 -4 1 -2 1 -P -I 0 -N -o video_DVD.m2v</code>DVD multiplexing example </p>
 <p> <code>&gt; mplex -f 8 sound.mp2 video.m2v -o my_dvdlikestream.mpg</code> </p>
 <dl>
 <dt>-f 8</dt>
-<dd></dd></dl>
+</dl>
 <p> Here again we specify that we want to have DVD like MPEG stream. mplex cannot do all the fancy things allowed for a DVD, but it is close enough that the HW-DVD players accept it.</p>
 <dl>
 <dt>-o</dt>
-<dd></dd></dl>
+</dl>
 <p> there we specify the output filename. DVD creation example </p>
 <p> This topic will be covered by the documentation of the dvdauthor program. For questions please see In general it will work like this: </p>
 <p> <code>&gt; dvdauthor -o output/ stream1.mpg stream2.mpg &#8230; my_dvdlikestream.mpg; dvdauthor -T -o output/ </code> </p>
@@ -697,7 +697,7 @@ q &lt;= 6 real sharp pictures, and good quality
 <p> Now we are using yuvdenoise to improve the image. The filter mainly reduces color and luminance-noise and flickering due to phase errors but is also effective at removing speckles. </p>
 <p> yuvdenoise denoises interlaced if the input is interlaced. You can of course change the denoiser threshold (-g/t). Creating a black border can lower the bitrate of the encoded stream because pure black areas compress much better than noise (captures from analog sources such as VHS and 8mm usually have several lines at the time and bottom that are very noisy). For this you can use the scaler. </p>
 <p> yuvdenoise uses a different approach to filter the noise. More information about how yuvdenoise works as well as descriptions of its options are found in the manpage. </p>
-<p> If you have a high quality source you should lower the filter to levels like that: -g 0,255,255 -t 2,2,2. You might also use the mpeg2enc <code>-h/&#8211;keep-hf</code> option. That option tells mpeg2enc to keep as much high frequency information as possible. Using -h will greatly increase the bitrate (filesize). If the bitrate is too close to the maximum (set with -b) the encoder will have to decrease the quality to avoid exceeding the maximum bitrate. </p>
+<p> If you have a high quality source you should lower the filter to levels like that: -g 0,255,255 -t 2,2,2. You might also use the mpeg2enc <code>-h/--keep-hf</code> option. That option tells mpeg2enc to keep as much high frequency information as possible. Using -h will greatly increase the bitrate (filesize). If the bitrate is too close to the maximum (set with -b) the encoder will have to decrease the quality to avoid exceeding the maximum bitrate. </p>
 <p> A builtin filter in mpeg2enc is the -N/&#8211;reduce-HF option. This option is not really filter in the usual sense. Rather it changes how exactly the high frequency information is encoded. Often the high frequency is noise. You also have high frequencies on sharp borders or transitions. The -N option can have values between 0.0 and 2.0 where 0.0 does nothing (disables the high frequency quantizer boost) and 2.0 gives the maximum quantization boost. The value to use depends on the desired output quality and filesize. Values of -N less than 0.5 are very subtle while a value of 1.0 will achieve a good balance between bitrate reduction and output quality. Using -N values above 1.5 will noticeably reduce the sharpness of the output picture and are normally used only for poor quality sources (VHS tapes for example). </p>
 <p> Using yuvmedianfilter&#8217;s capability to only filter the chroma (-T) is moderately effective at reducing noise in dark scenes without softening the image during normal (brighter) scenes. Median filtering of the luma (-t) will produce a lower bitrate but can cause loss of detail (softening). Chroma only medianfiltering is less agressive and is a good choice to use in combination with yuvdenoise. </p>
 <p> Combining the filters yuvdenoise, yuvmedianfilter and the mpeg2enc -N option gives a very fine degree of control over the bitrate (filesize). The reduction (or increase) in the bitrate depends on the source material and the exact encoding/filter options used. So we can give no exact numbers how much each option and combination will reduce the filesize, only guidelines. </p>
@@ -726,12 +726,12 @@ q &lt;= 6 real sharp pictures, and good quality
 <p> yuvdenoise + yuvmedianfilter : 6000 kb/s </p>
 <p> yuvdenoise + mpeg2enc &#8211;reduce-hf : 4900 kb/s </p>
 <p> all of the above : 3600 kb/s </p>
-<p> While <code>-N|&#8211;reduce-hf</code> or yuvdenoise alone is only a modest improvement, together they reduce the bitrate substantially. There is not really much visible difference between using yuvdenoise alone and yuvdenoise with mpeg2enc &#8211;reduce-hf. The usefull values are between 0.0 and 1.5. Where you can say that the higher the quality factor you want, the less this option improves. At a quality factor 4 you save using -N 1.0 about 1%. If you want a quality factor of 9 and use the -N 1.0 you might save up to 40%. But you might save less, that depends on the video you encode!!! </p>
+<p> While <code>-N|--reduce-hf</code> or yuvdenoise alone is only a modest improvement, together they reduce the bitrate substantially. There is not really much visible difference between using yuvdenoise alone and yuvdenoise with mpeg2enc &#8211;reduce-hf. The usefull values are between 0.0 and 1.5. Where you can say that the higher the quality factor you want, the less this option improves. At a quality factor 4 you save using -N 1.0 about 1%. If you want a quality factor of 9 and use the -N 1.0 you might save up to 40%. But you might save less, that depends on the video you encode!!! </p>
 <p> If you ask yourself why not alyways use all of the above filters? The answers are that the image softens (loss of detail) and the encoding time increases. Most of the filters each require about the same amount of time as mpeg2enc needs for encoding the video. </p>
 <p> If you have very high quality material and want to keep every detail you should try to use the mpeg2enc &#8211;keep-hf|-h on the other hand. </p>
 <p> <code>Note:</code> The bitrate reduction you have depends on the material and on the noise of the images. </p>
-<p> A other interresting mpeg2enc option is the <code>-E|&#8211;unit-coeff-elim</code> option. This option is disabled by default. If you enable it, a special &quot;unit coefficient elimination&quot; algorithm, is applied to the encoded picture blocks. Basically this proceedure forces blocks of a type that do not carry much information (but use many bits to encode) to be skipped. A negative value examines the base (DC) as well as the AC coefficients. A positive value means that only texture (AC) coefficients are examined and possibly zeroed. The recommended values lies between -20 and +20. You usually can expect that you have a 5% decreased filesize. The amount the bitrate is reduced can vary considerably, the range spans from not really noticable up to 20%. </p>
-<p> If you think a other quantization matrice will help use the <code>-K|&#8211;custom-quant-matrices</code> option. You can try out your own quanitsation matrice or use another builtin than the default. You can choose between kvcd, tmpgenc, hi-res, and your own. Using -K usually makes the file smaller except the hi-res option (that makes files considerably larger). Exact guidelines are hard to give, sometime a other quanitsation matrix saves almost nothing, and the next time up to 20%. More than 20% is very unlikely, 10-15% at a moderate qualityfactor (-q 8-10) are likely. The higher the qualiy the less it saves, at a quality factor of 4-6 the reduction in bitrate may only be 5% </p>
+<p> A other interresting mpeg2enc option is the <code>-E|--unit-coeff-elim</code> option. This option is disabled by default. If you enable it, a special &quot;unit coefficient elimination&quot; algorithm, is applied to the encoded picture blocks. Basically this proceedure forces blocks of a type that do not carry much information (but use many bits to encode) to be skipped. A negative value examines the base (DC) as well as the AC coefficients. A positive value means that only texture (AC) coefficients are examined and possibly zeroed. The recommended values lies between -20 and +20. You usually can expect that you have a 5% decreased filesize. The amount the bitrate is reduced can vary considerably, the range spans from not really noticable up to 20%. </p>
+<p> If you think a other quantization matrice will help use the <code>-K|--custom-quant-matrices</code> option. You can try out your own quanitsation matrice or use another builtin than the default. You can choose between kvcd, tmpgenc, hi-res, and your own. Using -K usually makes the file smaller except the hi-res option (that makes files considerably larger). Exact guidelines are hard to give, sometime a other quanitsation matrix saves almost nothing, and the next time up to 20%. More than 20% is very unlikely, 10-15% at a moderate qualityfactor (-q 8-10) are likely. The higher the qualiy the less it saves, at a quality factor of 4-6 the reduction in bitrate may only be 5% </p>
 <p> One thing to keep in mind is that the unit coefficient elimination and the quantization matrix option are decreasing the bitrate while maintaining the same visual quality. At this point you can chose to use the smaller file to increase the amount of video that will fit on the disc media or you could chose to increase the quality even more by lowering the -q value by 1 and make a larger (but higher quality) file.</p>
 <h2>Scaling and offset correction</h2>
 <p> The basic scaling is described in the <code>Converting video</code> section </p>
@@ -767,15 +767,15 @@ q &lt;= 6 real sharp pictures, and good quality
 <p> <code>&gt; mjpegtranscode -V -o vcd_stream mpeg2src.mpg</code> </p>
 <dl>
 <dt>-V</dt>
-<dd></dd></dl>
+</dl>
 <p> set&#8217;s the options so that a VCD compatible stream is generated</p>
 <dl>
 <dt>-o vcd_stream</dt>
-<dd></dd></dl>
+</dl>
 <p> a vcd_stream.m1v (video) and vcd_stream.mp2 (audio) is created</p>
 <dl>
 <dt>mpeg2src.mpg</dt>
-<dd></dd></dl>
+</dl>
 <p> specifies the source stream </p>
 <p> The script prints also something like this: </p>
 <p> <code>&gt; SYNC 234 mSec</code> </p>
@@ -784,19 +784,19 @@ q &lt;= 6 real sharp pictures, and good quality
 <p> <code>&gt; mplex -f 1 -O 234 vcd_stream.mp2 vcd_stream.m1v -o lowrate.mpg</code> </p>
 <dl>
 <dt>-f 1</dt>
-<dd></dd></dl>
+</dl>
 <p> Mux format is set to VCD</p>
 <dl>
 <dt>-O 234</dt>
-<dd></dd></dl>
+</dl>
 <p> Video timestamp offset in mSec, generated by the mjpegtranscoding script, there negative values are allowed</p>
 <dl>
 <dt>vcd_stream.mp2 &amp; vcd_stream.m1v</dt>
-<dd></dd></dl>
+</dl>
 <p> generated files by the script</p>
 <dl>
 <dt>lowrate.mpg</dt>
-<dd></dd></dl>
+</dl>
 <p> the VCD compatible output stream </p>
 <p> Here we have a SVCD (MPEG-2 video) example: </p>
 <p> <code>&gt; mjpegtranscode -S -o svcd_stream mpeg2src.mpg</code> </p>
@@ -808,22 +808,22 @@ q &lt;= 6 real sharp pictures, and good quality
 <p> The -p tells mpeg2enc to generate header flags for 3:2 pull down of 24fps movie. It may also work if you do not add the -p flag. You do not need the -p flag when transcoding to VCD format because it is not supported in mpeg1.</p>
 <h2>If you want to do every step on your own it will look something like this</h2>
 <p> Extracting Audio: </p>
-<p> <code>&gt; cat test2.mpg | extract_a52 &#8211; -s | ac3dec -o wav -p sound.wav 2&gt;/dev/null</code> </p>
+<p> <code>&gt; cat test2.mpg | extract_a52 -- -s | ac3dec -o wav -p sound.wav 2&gt;/dev/null</code> </p>
 <p> One of the first lines showed contains the label &#8220;SYNC&#8221; you have to use this time later when multiplexing. The 2&gt;/dev/null redirects the output of ac3dec to /dev/null. In the next step you generate the mpeg audio file: </p>
 <p> <code>&gt; cat sound.wav | mp2enc -V -v 2 -o audio.mp2</code> </p>
 <dl>
 <dt>-V</dt>
-<dd></dd></dl>
+</dl>
 <p> forces VCD format, the sampling rate is converted to 44.1kHz from 48kHz</p>
 <dl>
 <dt>-v 2</dt>
-<dd></dd></dl>
+</dl>
 <p> unnecessary but if you use it mp2enc tells you how many seconds of the audio file are already encoded.</p>
 <dl>
 <dt>-o</dt>
-<dd></dd></dl>
+</dl>
 <p> Specifies the output file. </p>
-<p> <code>cat test2.mpg | extract_a52 &#8211; -s | ac3dec -o wav | sox -t wav /dev/stdin -t wav -r 44100 /dev/stdout | toolame -p 2 -b 224 /dev/stdin audio.mp2</code> </p>
+<p> <code>cat test2.mpg | extract_a52 -- -s | ac3dec -o wav | sox -t wav /dev/stdin -t wav -r 44100 /dev/stdout | toolame -p 2 -b 224 /dev/stdin audio.mp2</code> </p>
 <p> One of the first lines again output contains the label &#8220;SYNC&#8221;. You have to use this time (referred to as &quot;SYNC_value&quot; below) when doing the multiplexing. </p>
 <p> For VCD creation use: </p>
 <p> <code>&gt; mpeg2dec -s -o pgmpipe test2.mpg | pgmtoy4m -a 59:54 -r 25:1 -i t | mpeg2enc -s -o video_vcd.m1v</code> </p>
@@ -832,45 +832,45 @@ q &lt;= 6 real sharp pictures, and good quality
 <p> mpeg2dec:</p>
 <dl>
 <dt>-s</dt>
-<dd></dd></dl>
+</dl>
 <p> tells mpeg2dec to use program stream demultiplexer</p>
 <dl>
 <dt>-o pgmpipe</dt>
-<dd></dd></dl>
+</dl>
 <p> the output format of the pictures, suitable for pgmtoy4m </p>
 <p> Mplex with: </p>
 <p> <code>&gt; mplex -f 1 -O SYNC_value audio.mp2 video_vcd.m1v -o vcd_stream.mpg</code> </p>
 <dl>
 <dt>-f 1</dt>
-<dd></dd></dl>
+</dl>
 <p> generates an VCD stream</p>
 <dl>
 <dt>-O SYNC_value</dt>
-<dd></dd></dl>
+</dl>
 <p> the value mentioned above </p>
 <p> For SVCD creation use: </p>
 <p> <code>&gt; mpeg2dec -s -o mpeg2src.mpg | pgmtoy4m -a 59:54 -r 25:1 -i t | mpeg2enc -f 4 -q 9 -V 230 -o video_svcd.mpg</code> </p>
 <dl>
 <dt>-q 9</dt>
-<dd></dd></dl>
+</dl>
 <p> Quality factor for the stream (VBR stream) (default q: 12)</p>
 <dl>
 <dt>-V 230</dt>
-<dd></dd></dl>
+</dl>
 <p> Target video buffer size in KB</p>
 <dl>
 <dt>-o</dt>
-<dd></dd></dl>
+</dl>
 <p> Output file </p>
 <p> Mplex with: </p>
 <p> <code>&gt; mplex -f 4 -b 230 audio.mp2 video_svcd -o svcd_stream.mpg</code> </p>
 <dl>
 <dt>-f 4</dt>
-<dd></dd></dl>
+</dl>
 <p> generate an SVCD stream</p>
 <dl>
 <dt>-b 200</dt>
-<dd></dd></dl>
+</dl>
 <p> Specify the video buffer size by the playback device. </p>
 <p> For other video output formats this might work: </p>
 <p> <code>&gt; mpeg2dec -s -o pgmpipe test2.mpg | pgmtoy4m -a 59:54 -r 25:1 -i t | yuvscaler -O SIZE_320x200 -O NOT_INTERLACED | mpeg2enc -o strange_video.m1v</code> </p>
@@ -895,7 +895,7 @@ Found stream id 0xBE = Padding Stream
 <p> <code>&gt; lavaddwav test.avi audio.wav final.avi</code> </p>
 <p> If the source video has already the size of the target video use -o YUV. Using YUVh makes the video the half size! The rest can be done just like editing and encoding other streams. If you have videos with ac3 sound you only have to adapt the commands above. </p>
 <p> Extracting Audio: </p>
-<p> <code>&gt; cat test2.mpg | extract_a52 &#8211; -s | ac3dec -o wav 2&gt;dev/null &gt;sound.wav</code> </p>
+<p> <code>&gt; cat test2.mpg | extract_a52 -- -s | ac3dec -o wav 2&gt;dev/null &gt;sound.wav</code> </p>
 <p> Extract video and adding the audio in a single step : </p>
 <p> <code>&gt; mpeg2dec -s -o pgmpipe | pgmtoy4m -a 59:54 -r 25:1 -i t | yuvscaler -O VCD | yuv2lav -f a -q 85 -w sound.wav -o test.avi</code> </p>
 <p> <code>NOTE:</code>You need much disk space. 1GB of video has a size of about 2GB at SVCD format and of course disk space is needed for some temp files. Converting the video to mjpeg also takes some time. On my Athlon 500 I never get more than 6-7 Frames a second. You loose quality each time you convert a stream into an other format! Trading Quality/Speed </p>

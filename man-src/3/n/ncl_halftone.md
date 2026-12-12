@@ -4,6 +4,7 @@ name: "ncl_halftone"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_halftone/"
+description: "Halftone - is a utility for drawing half-tone pictures in which the gray scale level is proportional to the value in a two dimensional array."
 ---
 
 Halftone - is a utility for drawing half-tone pictures in which the gray scale level is proportional to the value in a two dimensional array. 

@@ -5,6 +5,7 @@ name: "globus_mutexattr_t"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_mutexattr_t/"
+description: "globus_mutexattr_t - Mutex attribute."
 ---
 
 globus_mutexattr_t - 

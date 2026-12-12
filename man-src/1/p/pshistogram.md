@@ -101,15 +101,15 @@ description: "pshistogram – Calculate and plot histograms"
 <dd> Select perspective view.</dd>
 <dt><code>-t</code>[<i>transp</i>] <i>(more &#8230;)</i></dt>
 <dd> Set PDF transparency level in percent.</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To draw a histogram of the data v3206.t containing seafloor depths, using a 250 meter bin width, center bars, and draw bar outline, use: </p>

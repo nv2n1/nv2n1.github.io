@@ -11,7 +11,7 @@ description: "pbs_runjob – run a pbs batch job"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<p> <code> int pbs_runjob(int connect, char&nbsp;<wbr>*job_id, char&nbsp;<wbr>*location, char&nbsp;<wbr>*extend) int pbs_asyrunjob(int connect, char&nbsp;<wbr>*job_id, char&nbsp;<wbr>*location, char&nbsp;<wbr>*extend) </code></p>
+<p> <code> int pbs_runjob(int connect, char&nbsp;*job_id, char&nbsp;*location, char&nbsp;*extend) int pbs_asyrunjob(int connect, char&nbsp;*job_id, char&nbsp;*location, char&nbsp;*extend) </code></p>
 <h2>Description</h2>
 <p>Issue a batch request to run a batch job. </p>
 <p> For <i>pbs_runjob()</i> a &quot;Run Job&quot; batch request is generated and sent to the server over the connection specified by <i> which is the return value of </i><code>pbs_connect</code>(). The server will reply when the job has started execution unless file in-staging is required. In that case, the server will reply when the staging operations are started. </p>

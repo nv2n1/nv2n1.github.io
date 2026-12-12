@@ -4,6 +4,7 @@ name: "ncl_cpgeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpgeti/"
+description: "CPGETI - Retrieves the integral value of an internal parameter of type INTEGER or REAL."
 ---
 
 CPGETI - Retrieves the integral value of an internal parameter of type INTEGER or REAL. 

@@ -4,6 +4,7 @@ name: "ncl_dpfrst"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dpfrst/"
+description: "DPFRST - Specifies the first point in a sequence of points, in the user coordinate system, defining a curve to be drawn."
 ---
 
 DPFRST - Specifies the first point in a sequence of points, in the user coordinate system, defining a curve to be drawn. 

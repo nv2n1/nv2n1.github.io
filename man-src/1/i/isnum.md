@@ -5,6 +5,7 @@ name: "isnum"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-isnum/"
+description: "isnum - Return code telling whether the input string is numerical"
 ---
 
 isnum - Return code telling whether the input string is numerical

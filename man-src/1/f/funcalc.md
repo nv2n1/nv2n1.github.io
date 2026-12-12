@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-funcalc/"
 description: "funcalc – Funtools calculator (for binary tables)"
 ---
 
-<p> <code>funcalc &#8211; Funtools calculator (for binary tables)</code></p>
+<p> <code>funcalc -- Funtools calculator (for binary tables)</code></p>
 <h2>SYNOPSIS</h2>
 <p> funcalc [-n] [-a argstr] [-e expr] [-f file] [-l link] [-p prog] &lt;iname&gt; [oname [columns]]</p>
 <h2>OPTIONS</h2>

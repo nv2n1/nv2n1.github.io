@@ -4,6 +4,7 @@ name: "stdsignal"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdsignal/"
+description: "std::signal - std::signal"
 ---
 
 std::signal - std::signal
@@ -22,32 +23,32 @@ For some of the signals, the implementation may call std::signal(sig, SIG_IGN) a
 
 <h2>Parameters</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the signal to set the signal handler to. It can be an implementation-defined value or one of the following values: 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the signal to set the signal handler to. It can be an implementation-defined value or one of the following values: 
 
  
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SIGABRT 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SIGFPE defines signal types 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SIGABRT 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SIGFPE defines signal types 
 sig - SIGILL (macro constant) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SIGINT 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SIGSEGV 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SIGTERM 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SIGINT 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SIGSEGV 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SIGTERM 
 
  
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the signal handler. This must be one of the following: 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the signal handler. This must be one of the following: 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* SIG_DFL macro. The signal handler is set to default signal handler. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* SIG_IGN macro. The signal is ignored. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* SIG_DFL macro. The signal handler is set to default signal handler. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* SIG_IGN macro. The signal is ignored. 
 handler - * pointer to a function. The signature of the function must be equivalent to the following: 
 
  
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;extern &quot;C&quot; void fun(int sig);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;extern &quot;C&quot; void fun(int sig);
 
 <h2>Return value</h2>
 
@@ -56,23 +57,23 @@ Signal handler
 The following limitations are imposed on the user-defined function that is installed as a signal handler. 
 If the signal handler is called NOT as a result of std::abort or std::raise (asynchronous signal), the behavior is undefined if 
 * the signal handler calls any function within the standard library, except 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* std::abort 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* std::_Exit <i>(until C++17)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* std::quick_exit 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* std::signal with the first argument being the number of the signal currently handled (async handler can re-register itself, but not other signals). 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* std::abort 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* std::_Exit <i>(until C++17)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* std::quick_exit 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* std::signal with the first argument being the number of the signal currently handled (async handler can re-register itself, but not other signals). 
 * the signal handler refers to any object with static storage duration that is not std::atomic<i>(since C++11)</i> or volatile std::sig_atomic_t. 
 The behavior is undefined if any signal handler performs any of the following: 
 * call to any library function, except the following signal-safe functions (note, in particular, dynamic allocation is not signal-safe): 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* members functions of std::atomic and non-member functions from &lt;atomic&gt; if the atomic type they operate on is lock-free. The functions std::atomic_is_lock_free and std::atomic::is_lock_free are signal-safe for any atomic type. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* std::signal with the first argument being the number of the signal currently handled (signal handler can re-register itself, but not other signals). 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* member functions of std::numeric_limits 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* std::_Exit 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* std::abort 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* std::quick_exit 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* The member functions of std::initializer_list and the std::initializer_list overloads of std::begin and std::end <i>(since C++17)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* std::forward, std::move, std::move_if_noexcept 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* All functions from &lt;type_traits&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* std::memcpy and std::memmove 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* members functions of std::atomic and non-member functions from &lt;atomic&gt; if the atomic type they operate on is lock-free. The functions std::atomic_is_lock_free and std::atomic::is_lock_free are signal-safe for any atomic type. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* std::signal with the first argument being the number of the signal currently handled (signal handler can re-register itself, but not other signals). 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* member functions of std::numeric_limits 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* std::_Exit 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* std::abort 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* std::quick_exit 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* The member functions of std::initializer_list and the std::initializer_list overloads of std::begin and std::end <i>(since C++17)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* std::forward, std::move, std::move_if_noexcept 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* All functions from &lt;type_traits&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* std::memcpy and std::memmove 
 * access to an object with thread storage duration 
 * a dynamic_cast expression 
 * a throw expression 
@@ -120,14 +121,14 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;SignalValue: 0 
-&nbsp;<wbr>&nbsp;Sending signal 2 
-&nbsp;<wbr>&nbsp;SignalValue: 2
+&nbsp;&nbsp;SignalValue: 0 
+&nbsp;&nbsp;Sending signal 2 
+&nbsp;&nbsp;SignalValue: 2
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;runs the signal handler for particular signal 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;runs the signal handler for particular signal 
 raise <i>(function)</i> 
 atomic_signal_fence fence between a thread and a signal handler executed in the same thread 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 

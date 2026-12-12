@@ -16,7 +16,7 @@ description: "foomatic-perl-data – generate Perl data structures from XML"
 <p> <code>-C</code> Parse printer/driver combo XML data (default) </p>
 <p> <code>-P</code> Parse printer entry XML data </p>
 <p> <code>-D</code> Parse driver entry XML data </p>
-<p> <code>-o</code><i>&nbsp;<wbr>option=setting</i> Default option settings for the generated Perl data (combo only) </p>
+<p> <code>-o</code><i>&nbsp;option=setting</i> Default option settings for the generated Perl data (combo only) </p>
 <p> <code>-v</code> Verbose (debug) mode </p>
 <p> <code>filename</code> Read input from a file and not from standard input </p>
 <h2>EXIT STATUS</h2>

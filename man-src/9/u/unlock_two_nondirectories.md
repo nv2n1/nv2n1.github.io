@@ -13,8 +13,7 @@ description: "unlock_two_nondirectories – release locks from lock_two_nondirec
 <h2>Arguments</h2>
 <p><i>inode1</i></p>
 <dl>
-<dd>
-</dd><dd>first inode to unlock</dd></dl>
+<dd>first inode to unlock</dd></dl>
 <p> <i>inode2</i></p>
 <dl>
 <dd>second inode to unlock</dd></dl>

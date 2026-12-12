@@ -4,6 +4,7 @@ name: "stdchronotime_of_daytime_of_day"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronotime_of_daytime_of_day/"
+description: "std::chrono::time_of_day<Duration>::time_of_day - std::chrono::time_of_day<Duration>::time_of_day"
 ---
 
 std::chrono::time_of_day&lt;Duration&gt;::time_of_day - std::chrono::time_of_day&lt;Duration&gt;::time_of_day

@@ -4,6 +4,7 @@ name: "snd_soc_runtime_set_dai_fmt"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_runtime_set_dai_fmt/"
+description: "snd_soc_runtime_set_dai_fmt - Change DAI link format for a ASoC runtime"
 ---
 
 snd_soc_runtime_set_dai_fmt - Change DAI link format for a ASoC runtime
@@ -15,7 +16,7 @@ snd_soc_runtime_set_dai_fmt - Change DAI link format for a ASoC runtime
 <h2>Arguments</h2>
 
 <i>rtd</i>
-<dl><dd></dd><dd>The runtime for which the DAI link format should be changed</dd></dl>
+<dl><dd>The runtime for which the DAI link format should be changed</dd></dl>
  
 
  <i>dai_fmt</i>

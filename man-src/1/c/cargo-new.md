@@ -16,31 +16,31 @@ description: "cargo-new – Create a new cargo package"
 <p> Use the &#8211;vcs option to control the version control system to use.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print this message.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;vcs </code>VCS</dt>
+<dt><code>--vcs </code>VCS</dt>
 <dd> Initialize a new repository for the given version control system (git or hg) or do not initialize any version control at all (none) overriding a global configuration.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;bin</code></dt>
+<dt><code>--bin</code></dt>
 <dd> Use a binary instead of a library template.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;name </code>NAME</dt>
+<dt><code>--name </code>NAME</dt>
 <dd> Set the resulting package name.</dd>
 <dl>
 </dl>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Use verbose output.</dd>
 <dl>
 </dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> No output printed to stdout.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;color </code>WHEN</dt>
+<dt><code>--color </code>WHEN</dt>
 <dd> Coloring: auto, always, never.</dd>
 <dl>
 </dl>
@@ -48,10 +48,9 @@ description: "cargo-new – Create a new cargo package"
 <h2>EXAMPLES</h2>
 <p> Create a binary cargo package in the current directory</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-$&nbsp;<wbr>cargo new --bin ./
+$&nbsp;cargo new --bin ./
 </pre>
 </dd></dl>
 <h2>SEE ALSO</h2>

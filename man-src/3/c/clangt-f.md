@@ -36,7 +36,7 @@ description: "clangt.f –"
  normI denotes the infinity norm of a matrix (maximum row sum) and
  normF denotes the Frobenius norm of a matrix (square root of sum of
  squares). Note that max(abs(A(i,j))) is not a consistent matrix norm.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>NORM</i> </dd>
@@ -56,7 +56,7 @@ description: "clangt.f –"
 <p><i>DU</i> </p>
 <pre> DU is COMPLEX array, dimension (N-1)
  The (n-1) super-diagonal elements of A.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

@@ -14,7 +14,7 @@ description: "PAPIF_shutdown –"
 <p><code>Fortran Prototype:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_shutdown(&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_shutdown(&nbsp;)</code></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_shutdown</code></dd></dl>

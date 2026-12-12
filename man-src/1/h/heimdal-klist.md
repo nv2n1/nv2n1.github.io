@@ -10,18 +10,18 @@ description: "klist – list Kerberos credentials"
 
 <p> <code>klist</code> &#8211; list Kerberos credentials </p>
 <h2>SYNOPSIS</h2>
-<p> -words [-<code>c </code><i>cache | </i> &#8211;<code>-cache= </code><i>cache</i> ] [-<code>s | -t | &#8211;test</code> ] [-<code>T | &#8211;tokens</code> ] [-<code>5 | &#8211;v5</code> ] [-<code>v | &#8211;verbose</code> ] [-<code>l | &#8211;list-caches</code> ] [-<code>f</code> ] [-<code>-version</code> ] [-<code>-help</code> ]</p>
+<p> -words [-<code>c </code><i>cache | </i> &#8211;<code>-cache= </code><i>cache</i> ] [-<code>s | -t | --test</code> ] [-<code>T | --tokens</code> ] [-<code>5 | --v5</code> ] [-<code>v | --verbose</code> ] [-<code>l | --list-caches</code> ] [-<code>f</code> ] [-<code>-version</code> ] [-<code>-help</code> ]</p>
 <h2>DESCRIPTION</h2>
 <p> reads and displays the current tickets in the credential cache (also known as the ticket file). </p>
 <p> Options supported:</p>
 <dl>
 <dt><code>-c </code><i>cache , &#8211;</i><code>-cache= </code><i>cache</i></dt>
 <dd> credential cache to list</dd>
-<dt><code>-s , -t , &#8211;test</code></dt>
+<dt><code>-s , -t , --test</code></dt>
 <dd> Test for there being an active and valid TGT for the local realm of the user in the credential cache.</dd>
-<dt><code>-T , &#8211;tokens</code></dt>
+<dt><code>-T , --tokens</code></dt>
 <dd> display AFS tokens</dd>
-<dt><code>-5 , &#8211;v5</code></dt>
+<dt><code>-5 , --v5</code></dt>
 <dd> display v5 cred cache (this is the default)</dd>
 <dt><code>-f</code></dt>
 <dd> Include ticket flags in short form, each character stands for a specific flag, as follows:</dd>
@@ -49,7 +49,7 @@ description: "klist – list Kerberos credentials"
 <dt><code>H</code></dt>
 <dd> hardware authenticated</dd></dl>
 <p> This information is also output with the &#8211;<code>-verbose</code> option, but in a more verbose way.</p>
-<dt><code>-v , &#8211;verbose</code></dt>
+<dt><code>-v , --verbose</code></dt>
 <dd> Verbose output. Include all possible information:</dd>
 <dl>
 <dt><code>Server</code></dt>
@@ -70,7 +70,7 @@ description: "klist – list Kerberos credentials"
 <dd> the flags set on the ticket</dd>
 <dt><code>Addresses</code></dt>
 <dd> the set of addresses from which this ticket is valid</dd></dl>
-<dt><code>-l , &#8211;list-caches</code></dt>
+<dt><code>-l , --list-caches</code></dt>
 <dd> List the credential caches for the current users, not all cache types supports listing multiple caches. </dd>
 </dl>
 <h2>SEE ALSO</h2>

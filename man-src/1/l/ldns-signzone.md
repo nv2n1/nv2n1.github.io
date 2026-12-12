@@ -44,8 +44,7 @@ description: "ldns-signzone – sign a zonefile with DNSSEC data"
 </dd><dt><code>-n</code></dt>
 <dd> Use NSEC3 instead of NSEC. </dd>
 <dt>If you use NSEC3, you can specify the following extra options:</dt>
-<dd>
-</dd><dt><code>-a</code> <i>algorithm</i></dt>
+<dt><code>-a</code> <i>algorithm</i></dt>
 <dd> Algorithm used to create the hashed NSEC3 owner names </dd>
 <dt><code>-p</code></dt>
 <dd> Opt-out. All NSEC3 records in the zone will have the Opt-out flag set. After signing, you can add insecure delegations to the signed zone. </dd>
@@ -57,12 +56,12 @@ description: "ldns-signzone – sign a zonefile with DNSSEC data"
 <h2>ENGINE OPTIONS</h2>
 <p> You can modify the possible engines, if supported, by setting an OpenSSL configuration file. This is done through the environment variable OPENSSL_CONF. If you use -E with a non-existent engine name, ldns-signzone will print a list of engines supported by your configuration. </p>
 <p> The key options (-k and -K) work as follows; you specify a key id, and a DNSSEC algorithm number (for instance, 5 for RSASHA1). The key id can be any of the following: </p>
-<p>&nbsp;<wbr>&lt;id&gt;<br/>
-&nbsp;<wbr>&lt;slot&gt;:&lt;id&gt;<br/>
-&nbsp;<wbr>id_&lt;id&gt;<br/>
-&nbsp;<wbr>slot_&lt;slot&gt;-id_&lt;id&gt;<br/>
-&nbsp;<wbr>label_&lt;label&gt;<br/>
-&nbsp;<wbr>slot_&lt;slot&gt;-label_&lt;label&gt; </p>
+<p>&nbsp;&lt;id&gt;<br/>
+&nbsp;&lt;slot&gt;:&lt;id&gt;<br/>
+&nbsp;id_&lt;id&gt;<br/>
+&nbsp;slot_&lt;slot&gt;-id_&lt;id&gt;<br/>
+&nbsp;label_&lt;label&gt;<br/>
+&nbsp;slot_&lt;slot&gt;-label_&lt;label&gt; </p>
 <p> Where &#8216;&lt;id&gt;&#8217; is the PKCS #11 key identifier in hexadecimal notation, &#8216;&lt;label&gt;&#8217; is the PKCS #11 human-readable label, and &#8216;&lt;slot&gt;&#8217; is the slot number where the token is present. </p>
 <p> If not already present, a DNSKEY RR is generated from the key data, and added to the zone. </p>
 <h2>EXAMPLES</h2>

@@ -4,6 +4,7 @@ name: "stdweibull_distributionab"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdweibull_distributionab/"
+description: "std::weibull_distribution<RealType>::a,b - std::weibull_distribution<RealType>::a,b"
 ---
 
 std::weibull_distribution&lt;RealType&gt;::a,b - std::weibull_distribution&lt;RealType&gt;::a,b
@@ -31,5 +32,5 @@ Constant.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets or sets the distribution parameter object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets or sets the distribution parameter object 
 param <i>(public member function)</i> 

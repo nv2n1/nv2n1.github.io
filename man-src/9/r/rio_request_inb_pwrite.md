@@ -13,8 +13,7 @@ description: "rio_request_inb_pwrite – request inbound port-write message serv
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device to which register inbound port-write callback routine</dd></dl>
+<dd>RIO device to which register inbound port-write callback routine</dd></dl>
 <p> <i>pwcback</i></p>
 <dl>
 <dd>Callback routine to execute when port-write is received</dd></dl>

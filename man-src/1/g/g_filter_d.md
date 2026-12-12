@@ -18,36 +18,36 @@ description: "g_filter – frequency filters trajectories, useful for making smo
 <p> Option <code> -oh</code> writes a high-pass filtered trajectory. The high-pass filtered coordinates are added to the coordinates from the structure file. When using high-pass filtering use <code> -fit</code> or make sure you use a trajectory which has been fitted on the coordinates in the structure file.</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> traj.xtc</i> <code>Input</code><br/>
-&nbsp;<wbr>Trajectory: xtc trr trj gro g96 pdb cpt&nbsp;<wbr> </p>
+&nbsp;Trajectory: xtc trr trj gro g96 pdb cpt&nbsp; </p>
 <p> <code>-s</code><i> topol.tpr</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Structure+mass(db): tpr tpb tpa gro g96 pdb&nbsp;<wbr> </p>
+&nbsp;Structure+mass(db): tpr tpb tpa gro g96 pdb&nbsp; </p>
 <p> <code>-n</code><i> index.ndx</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Index file&nbsp;<wbr> </p>
+&nbsp;Index file&nbsp; </p>
 <p> <code>-ol</code><i> lowpass.xtc</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Trajectory: xtc trr trj gro g96 pdb&nbsp;<wbr> </p>
+&nbsp;Trajectory: xtc trr trj gro g96 pdb&nbsp; </p>
 <p> <code>-oh</code><i> highpass.xtc</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Trajectory: xtc trr trj gro g96 pdb&nbsp;<wbr> </p>
+&nbsp;Trajectory: xtc trr trj gro g96 pdb&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-b</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>First frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;First frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-e</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Last frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;Last frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-dt</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Only use frame when t MOD dt&nbsp;<wbr>=&nbsp;<wbr>first time&nbsp;<wbr>(ps) </p>
+&nbsp;Only use frame when t MOD dt&nbsp;=&nbsp;first time&nbsp;(ps) </p>
 <p> <code>-[no]w</code><i>no </i><br/>
-&nbsp;<wbr>View output xvg, xpm, eps and pdb files </p>
+&nbsp;View output xvg, xpm, eps and pdb files </p>
 <p> <code>-nf</code><i> int</i><code> 10</code><br/>
-&nbsp;<wbr>Sets the filter length as well as the output interval for low-pass filtering </p>
+&nbsp;Sets the filter length as well as the output interval for low-pass filtering </p>
 <p> <code>-[no]all</code><i>no </i><br/>
-&nbsp;<wbr>Write all low-pass filtered frames </p>
+&nbsp;Write all low-pass filtered frames </p>
 <p> <code>-[no]nojump</code><i>yes </i><br/>
-&nbsp;<wbr>Remove jumps of atoms across the box </p>
+&nbsp;Remove jumps of atoms across the box </p>
 <p> <code>-[no]fit</code><i>no </i><br/>
-&nbsp;<wbr>Fit all frames to a reference structure </p>
+&nbsp;Fit all frames to a reference structure </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

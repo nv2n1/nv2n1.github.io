@@ -23,7 +23,7 @@ description: "snat – Shorewall SNAT/Masquerade definition file"
 <dd>Defines the type of rule to generate. Choices are: <code>MASQUERADE[+]</code>[([<i>lowport</i>&#8211;<i>highport</i>][<code>random</code>])]</dd>
 <dl>
 <dd>Causes matching outgoing packages to have their source IP address set to the primary IP address of the interface specified in the DEST column. if <i>lowport</i>&#8211;<i>highport</i> is given, that port range will be used to assign a source port. If option <code>random</code> is used then port mapping will be randomized. MASQUERADE should only be used when the DEST interface has a dynamic IP address. Otherwise, SNAT should be used and should specify the interface&#8217;s static address.</dd></dl>
-<p> <code>SNAT[+]</code>([<i>address-or-address-range</i>][:<i>lowport</i><code>&#8211;</code><i>highport</i>][<code>:random</code>][:<code>persistent</code>]|<code>detect</code>|</p>
+<p> <code>SNAT[+]</code>([<i>address-or-address-range</i>][:<i>lowport</i><code>--</code><i>highport</i>][<code>:random</code>][:<code>persistent</code>]|<code>detect</code>|</p>
 <dl>
 <dd>If you specify an address here, matching packets will have their source address set to that address. If ADD_SNAT_ALIASES is set to Yes or yes in m[blue]<code>shorewall.conf</code>m[][4](5) then Shorewall will automatically add this address to the INTERFACE named in the first column. You may also specify a range of up to 256 IP addresses if you want the SNAT address to be assigned from that range in a round-robin fashion by connection. The range is specified by <i>first.ip.in.range</i>&#8211;<i>last.ip.in.range</i>. You may follow the port range with<code> :random</code> in which case assignment of ports from the list will be random. <code>random</code> may also be specified by itself in this column in which case random local port assignments are made for the outgoing connections. Example: 206.124.146.177-206.124.146.180 You may follow the port range (or <code>:random</code>) with <code>:persistent</code>. This is only useful when an address range is specified and causes a client to be given the same source/destination IP pair. This feature replaces the SAME modifier which was removed from Shorewall in version 4.4.0. You may also use the special value <code>detect</code> which causes Shorewall to determine the IP addresses configured on the interface named in the DEST column and substitute them in this column. Finally, you may also specify a comma-separated list of ranges and/or addresses in this column. DNS Names names are not allowed. Normally, Netfilter will attempt to retain the source port number. You may cause netfilter to remap the source port by following an address or range (if any) by &quot;:&quot; and a port range with the format <i>lowport</i>&#8211;<i>highport</i>. If this is done, you must specify &quot;tcp&quot;, &quot;udp&quot;, &quot;dccp&quot; or &quot;stcp&quot; in the PROTO column. Examples:</dd>
 <dl>
@@ -56,7 +56,7 @@ description: "snat – Shorewall SNAT/Masquerade definition file"
  eth2::192.0.2.32/27</pre>
 </dd></dl>
 <p> Comments may be attached to Netfilter rules generated from entries in this file through the use of ?COMMENT lines. These lines begin with ?COMMENT; the remainder of the line is treated as a comment which is attached to subsequent rules until another ?COMMENT line is found or until the end of the file is reached. To stop adding comments to rules, use a line containing only ?COMMENT.</dl>
-<p> <code>PROTO</code> (Optional) &#8211; {<code>&#8211;</code>|[!]{<i>protocol-name</i>|<i>protocol-number</i>}[,&#8230;]|+<i>ipset</i>}</p>
+<p> <code>PROTO</code> (Optional) &#8211; {<code>--</code>|[!]{<i>protocol-name</i>|<i>protocol-number</i>}[,&#8230;]|+<i>ipset</i>}</p>
 <dl>
 <dd>If you wish to restrict this entry to a particular protocol then enter the protocol name (from <a href="/docs/linux/man/5-protocols/">protocols</a>(5)) or number here. Beginning with Shorewall 4.5.12, this column can accept a comma-separated list of protocols. Beginning with Shorewall 4.6.0, an <i>ipset</i> name can be specified in this column. This is intended to be used with bitmap:port ipsets.</dd></dl>
 <p> <code>PORT</code> (Optional) &#8211; {-|[!]<i>port-name-or-number</i>[,<i>port-name-or-number</i>]&#8230;|+<i>ipset</i>}</p>
@@ -126,18 +126,18 @@ description: "snat – Shorewall SNAT/Masquerade definition file"
 <dd>#program named upnpd</dd>
 <dl>
 <dd> <code>Important</code> <br/>
- The ability to specify a program name was removed from Netfilter in kernel version 2.6.14.  <code>SWITCH &#8211; [!]</code><i>switch-name</i><code>[={0|1}]</code></dd>
+ The ability to specify a program name was removed from Netfilter in kernel version 2.6.14.  <code>SWITCH -- [!]</code><i>switch-name</i><code>[={0|1}]</code></dd>
 <dl>
 <dd>Added in Shorewall 4.5.1 and allows enabling and disabling the rule without requiring <code>shorewall restart</code>. The rule is enabled if the value stored in /proc/net/nf_condition/<i>switch-name</i> is 1. The rule is disabled if that file contains 0 (the default). If &#8216;!&#8217; is supplied, the test is inverted such that the rule is enabled if the file contains 0. Within the <i>switch-name</i>, &#8216;@0&#8217; and &#8216;@{0}&#8217; are replaced by the name of the chain to which the rule is a added. The <i>switch-name</i> (after &#8216;@&#8230;&#8217; expansion) must begin with a letter and be composed of letters, decimal digits, underscores or hyphens. Switch names must be 30 characters or less in length. Switches are normally <code>off</code>. To turn a switch <code>on</code>:</dd>
 <dl>
 <dd><code>echo 1 &gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/proc/net/nf_condition/</code><i>switch-name</i></dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/proc/net/nf_condition/</code><i>switch-name</i></dd></dl>
 <p> To turn it <code>off</code> again:</p>
 <dl>
 <dd><code>echo 0 &gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/proc/net/nf_condition/</code><i>switch-name</i></dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/proc/net/nf_condition/</code><i>switch-name</i></dd></dl>
 <p> Switch settings are retained over <code>shorewall restart</code>. Beginning with Shorewall 4.5.10, when the <i>switch-name</i> is followed by <code>=0</code> or <code>=1</code>, then the switch is initialized to off or on respectively by the <code>start</code> command. Other commands do not affect the switch setting.</dl>
-<p> <code>ORIGDEST</code> &#8211; [<code>&#8211;</code>|<i>address</i>[,<i>address</i>]&#8230;[<i>exclusion</i>]|<i>exclusion</i>]</p>
+<p> <code>ORIGDEST</code> &#8211; [<code>--</code>|<i>address</i>[,<i>address</i>]&#8230;[<i>exclusion</i>]|<i>exclusion</i>]</p>
 <dl>
 <dd>(Optional) Added in Shorewall 4.5.6. This column may be included and may contain one or more addresses (host or network) separated by commas. Address ranges are not allowed. When this column is supplied, rules are generated that require that the original destination address matches one of the listed addresses. It is useful for specifying that SNAT should occur only for connections that were acted on by a DNAT when they entered the firewall. This column was formerly labelled ORIGINAL DEST.</dd></dl>
 <p> <code>PROBABILITY</code> &#8211; [<i>probability</i>]</p>

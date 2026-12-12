@@ -13,8 +13,7 @@ description: "ablkcipher_request_free – zeroize and free request data structur
 <h2>Arguments</h2>
 <p><i>req</i></p>
 <dl>
-<dd>
-</dd><dd>request data structure cipher handle to be freed</dd></dl>
+<dd>request data structure cipher handle to be freed</dd></dl>
 <h2>Authors</h2>
 <p><code>Stephan Mueller</code> &lt;smueller [at] chronox.de&gt;</p>
 <dl>

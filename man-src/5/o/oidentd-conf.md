@@ -79,8 +79,7 @@ OR
 <p> In the <code>/etc/oidentd.conf</code> file, there is no limitation on the number of strings that may be specified. </p>
 <p> The strings must be quoted strings (e.g. &quot;string&quot;). Strings may contain the following escape characters: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>
 </code></dt>
 <dd>new line</dd>

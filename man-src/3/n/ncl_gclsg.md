@@ -4,6 +4,7 @@ name: "ncl_gclsg"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gclsg/"
+description: "GCLSG (Close segment) - closes a GKS segment."
 ---
 
 GCLSG (Close segment) - closes a GKS segment.

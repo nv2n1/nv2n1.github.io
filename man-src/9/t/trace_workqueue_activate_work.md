@@ -13,8 +13,7 @@ description: "trace_workqueue_activate_work – called when a work gets activate
 <h2>Arguments</h2>
 <p><i>work</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to struct work_struct</dd></dl>
+<dd>pointer to struct work_struct</dd></dl>
 <h2>Description</h2>
 <p>This event occurs when a queued work is put on the active queue, which happens immediately after queueing unless <i>max_active</i> limit is reached.</p>
 <h2>Authors</h2>

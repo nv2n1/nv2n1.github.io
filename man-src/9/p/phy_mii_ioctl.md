@@ -4,6 +4,7 @@ name: "phy_mii_ioctl"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_mii_ioctl/"
+description: "phy_mii_ioctl - generic PHY MII ioctl interface"
 ---
 
 phy_mii_ioctl - generic PHY MII ioctl interface
@@ -15,7 +16,7 @@ phy_mii_ioctl - generic PHY MII ioctl interface
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>the phy_device struct</dd></dl>
+<dl><dd>the phy_device struct</dd></dl>
  
 
  <i>ifr</i>

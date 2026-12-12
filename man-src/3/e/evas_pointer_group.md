@@ -41,7 +41,7 @@ description: "Evas Pointer Functions – Functions that deal with the status of 
  {
  if ((button_mask &amp; (1 &lt;&lt; i)) != 0) printf('Button %i, i + 1);
  }</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>EAPI void evas_pointer_canvas_xy_get (const <code>Evas</code> * e, Evas_Coord * x, Evas_Coord * y)</h3>
 <p>This function returns the current known pointer co-ordinates. </p>
 <p> <code>Parameters:</code></p>
@@ -55,7 +55,7 @@ description: "Evas Pointer Functions – Functions that deal with the status of 
  Evas_Coord mouse_x, mouse_y;
  evas_pointer_output_xy_get(evas, &amp;mouse_x, &amp;mouse_y);
  printf('Mouse is at canvas position %f, %f, mouse_x, mouse_y);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>EAPI Evas_Bool evas_pointer_inside_get (const <code>Evas</code> * e)</h3>
 <p>Returns whether the mouse pointer is logically inside the canvas. </p>
 <p> <code>Parameters:</code></p>
@@ -72,7 +72,7 @@ description: "Evas Pointer Functions – Functions that deal with the status of 
 <pre> extern Evas *evas;
  if (evas_pointer_inside_get(evas)) printf('Mouse is in!);
  else printf('Mouse is out!);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>EAPI void evas_pointer_output_xy_get (const <code>Evas</code> * e, int * x, int * y)</h3>
 <p>This function returns the current known pointer co-ordinates. </p>
 <p> <code>Parameters:</code></p>
@@ -86,6 +86,6 @@ description: "Evas Pointer Functions – Functions that deal with the status of 
  int mouse_x, mouse_y;
  evas_pointer_output_xy_get(evas, &amp;mouse_x, &amp;mouse_y);
  printf('Mouse is at screen position %i, %i, mouse_x, mouse_y);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for Evas from the source code.</p>

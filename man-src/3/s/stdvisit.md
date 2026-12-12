@@ -4,6 +4,7 @@ name: "stdvisit"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdvisit/"
+description: "std::visit - std::visit"
 ---
 
 std::visit - std::visit
@@ -101,13 +102,13 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;10. After doubling, variant holds int with value 20 
-&nbsp;<wbr>&nbsp;15. After doubling, variant holds long with value 30 
-&nbsp;<wbr>&nbsp;1.5. After doubling, variant holds double with value 3 
-&nbsp;<wbr>&nbsp;hello. After doubling, variant holds std::string with value &quot;hellohello&quot; 
-&nbsp;<wbr>&nbsp;10 15 1.500000 &quot;hello&quot;
+&nbsp;&nbsp;10. After doubling, variant holds int with value 20 
+&nbsp;&nbsp;15. After doubling, variant holds long with value 30 
+&nbsp;&nbsp;1.5. After doubling, variant holds double with value 3 
+&nbsp;&nbsp;hello. After doubling, variant holds std::string with value &quot;hellohello&quot; 
+&nbsp;&nbsp;10 15 1.500000 &quot;hello&quot;
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps with another variant 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps with another variant 
 swap <i>(public member function)</i> 

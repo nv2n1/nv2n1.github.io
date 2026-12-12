@@ -4,6 +4,7 @@ name: "snd_pcm_format_unsigned"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_format_unsigned/"
+description: "snd_pcm_format_unsigned - Check the PCM format is unsigned linear"
 ---
 
 snd_pcm_format_unsigned - Check the PCM format is unsigned linear
@@ -15,7 +16,7 @@ snd_pcm_format_unsigned - Check the PCM format is unsigned linear
 <h2>Arguments</h2>
 
 <i>format</i>
-<dl><dd></dd><dd>the format to check</dd></dl>
+<dl><dd>the format to check</dd></dl>
 
 <h2>Return</h2>
 

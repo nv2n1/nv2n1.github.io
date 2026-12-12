@@ -5,6 +5,7 @@ name: "mlx5dv_alloc_dm"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_alloc_dm/"
+description: "mlx5dv_alloc_dm - allocates device memory (DM)"
 ---
 
 mlx5dv_alloc_dm - allocates device memory (DM) 
@@ -12,8 +13,7 @@ mlx5dv_alloc_dm - allocates device memory (DM)
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 struct ibv_dm *mlx5dv_alloc_dm(struct ibv_context *context,
                                struct ibv_alloc_dm_attr *dm_attr,
@@ -35,8 +35,7 @@ struct ibv_dm *mlx5dv_alloc_dm(struct ibv_context *context,
 <h3>mlx5_dm_attr</h3>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 struct mlx5dv_alloc_dm_attr {
     enum mlx5dv_alloc_dm_type type;
     uint64_t comp_mask;
@@ -45,8 +44,7 @@ struct mlx5dv_alloc_dm_attr {
 </dd><dt>type
 </dt><dd> The device memory type user wishes to allocate:
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  MLX5DV_DM_TYPE_MEMIC Device memory of type MEMIC - On-Chip memory that can be allocated and used as memory region for transmitting/receiving packet directly from/to the memory on the chip. 
  MLX5DV_DM_TYPE_STEERING_SW_ICM Device memory of type STEERING SW ICM - This memory is used by the device to store the packet steering tables and rules. Can be used for direct table and steering rules creation when allocated by a privileged user. 
  MLX5DV_DM_TYPE_HEADER_MODIFY_SW_ICM Device memory of type HEADER MODIFY SW ICM - This memory is used by the device to store the packet header modification tables and rules. Can be used for direct table and header modification rules creation when allocated by a privileged user.</dd></dl>

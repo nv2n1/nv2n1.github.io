@@ -26,28 +26,19 @@ description: "perl582delta – what is new for perl v5.8.2"
 <p> The following modules and pragmata have been updated since Perl 5.8.1:</p>
 <dl>
 <dt>Devel::PPPort</dt>
-<dd>
-</dd><dt>Digest::MD5</dt>
-<dd>
-</dd><dt>I18N::LangTags</dt>
-<dd>
-</dd><dt>libnet</dt>
-<dd>
-</dd><dt>MIME::Base64</dt>
-<dd>
-</dd><dt>Pod::Perldoc</dt>
-<dd>
-</dd><dt>strict</dt>
+<dt>Digest::MD5</dt>
+<dt>I18N::LangTags</dt>
+<dt>libnet</dt>
+<dt>MIME::Base64</dt>
+<dt>Pod::Perldoc</dt>
+<dt>strict</dt>
 <dd> Documentation improved</dd>
 <dt>Tie::Hash</dt>
 <dd> Documentation improved</dd>
 <dt>Time::HiRes</dt>
-<dd>
-</dd><dt>Unicode::Collate</dt>
-<dd>
-</dd><dt>Unicode::Normalize</dt>
-<dd>
-</dd><dt>UNIVERSAL</dt>
+<dt>Unicode::Collate</dt>
+<dt>Unicode::Normalize</dt>
+<dt>UNIVERSAL</dt>
 <dd> Documentation improved</dd></dl>
 <h2>Selected Bug Fixes</h2>
 <p> Some syntax errors involving unrecognized filetest operators are now handled correctly by the parser.</p>

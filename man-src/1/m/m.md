@@ -29,10 +29,10 @@ description: "m.proj – Convert coordinates from one projection to another (cs2
 <dt><code>-v</code></dt>
 <dd>
  Verbose mode (print projection parameters and filenames to stderr)</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>
  Verbose module output</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd>
  Quiet module output</dd></dl>
 <h3>Parameters:</h3>
@@ -80,18 +80,18 @@ description: "m.proj – Convert coordinates from one projection to another (cs2
  v.out.ascii bugsites | m.proj -od </p>
 <p> To transform points from a UTM projection into the Gauss-Kr�ger Grid System, importing and exporting to files:<br/>
  m.proj <code>proj_in</code>=&quot;+proj=utm +name=utm +a=6378137.0 +es=0.006694380 rs </p>
-<p>&nbsp;<wbr>+zone=32&nbsp;<wbr>+unfact=1.0&quot;&nbsp;<wbr><code>proj_out</code>=&quot;+proj=tmerc&nbsp;<wbr>+name=tmerc rs </p>
-<p>&nbsp;<wbr>+a=6377397.155&nbsp;<wbr>+es=0.0066743720&nbsp;<wbr>+lat_0=0.0&nbsp;<wbr>+lon_0=9.0&nbsp;<wbr>+k=1.0 rs </p>
-<p>&nbsp;<wbr>+x_0=3500000.0&quot;&nbsp;<wbr><code>input</code>=utm.coord.txt&nbsp;<wbr><code>output</code>=new.gk.coord.txt </p>
+<p>&nbsp;+zone=32&nbsp;+unfact=1.0&quot;&nbsp;<code>proj_out</code>=&quot;+proj=tmerc&nbsp;+name=tmerc rs </p>
+<p>&nbsp;+a=6377397.155&nbsp;+es=0.0066743720&nbsp;+lat_0=0.0&nbsp;+lon_0=9.0&nbsp;+k=1.0 rs </p>
+<p>&nbsp;+x_0=3500000.0&quot;&nbsp;<code>input</code>=utm.coord.txt&nbsp;<code>output</code>=new.gk.coord.txt </p>
 <p> Projection parameters provided in the above case: &quot;+proj&quot; (projection type), &quot;+name&quot; (projection name), &quot;+a&quot; (ellipsoid: equatorial radius), &quot;+es&quot; (ellipsoid: eccentricity squared), &quot;+zone&quot; (zone for the area), &quot;+unfact&quot; (conversion factor from meters to other units, e.g. feet), &quot;+lat_0&quot; (standard parallel), &quot;+lon_0&quot; (central meridian), &quot;+k&quot; (scale factor) and &quot;+x_0&quot; (false easting). Sometimes false northing is needed which is coded as &quot;+y_0&quot;. Internally, the underlying PROJ.4 projection library performs an inverse projection to latitude-longitude and then projects the coordinate list to the target projection. </p>
 <p> Datum conversions are automatically handled by the PROJ.4 library if dq+datum&quot; setings are specified on <code>both</code> the input <code>and</code> output projections on the command line. The &quot;+towgs84&quot; parameter can be used to define either 3 or 7 term datum transform coefficients, satisfying this requirement. </p>
 <p> If a datum is specified there is no need for the &#8216;+ellps=&#8217; or underlying parameters, &#8216;+a=&#8217;, &#8216;+es=&#8217;, etc. </p>
 <h3>Another custom parameter usage example:</h3>
 <p> m.proj <code>proj_in</code>=&quot;+proj=tmerc +datum=ire65 +lat_0=53.5 +lon_0=-8 +x_0=200000 rs </p>
-<p>&nbsp;<wbr>+y_0=250000&nbsp;<wbr>+k=1.000035&quot;&nbsp;<wbr><code>proj_out</code>=&quot;+proj=ll&nbsp;<wbr>+datum=wgs84&quot;&nbsp;<wbr><code>input</code>=wpt.txt<br/>
+<p>&nbsp;+y_0=250000&nbsp;+k=1.000035&quot;&nbsp;<code>proj_out</code>=&quot;+proj=ll&nbsp;+datum=wgs84&quot;&nbsp;<code>input</code>=wpt.txt<br/>
  or without datum transformation:<br/>
  m.proj <code>proj_in</code>=&quot;+proj=tmerc +ellps=modif_airy +lat_0=53.5 +lon_0=-8 +x_0=200000 rs </p>
-<p>&nbsp;<wbr>+y_0=250000&nbsp;<wbr>+k=1.000035&quot;&nbsp;<wbr><code>proj_out</code>=&quot;+proj=ll&nbsp;<wbr>+datum=wgs84&quot;&nbsp;<wbr><code>input</code>=wpt.txt </p>
+<p>&nbsp;+y_0=250000&nbsp;+k=1.000035&quot;&nbsp;<code>proj_out</code>=&quot;+proj=ll&nbsp;+datum=wgs84&quot;&nbsp;<code>input</code>=wpt.txt </p>
 <p> In this example no datum transformation will take place as a datum was not specified for the input projection. The datum specified for the output projection will thus be silently ignored and may be left out; all that is achieved a simple conversion from projected to geodetic co-ordinates, keeping the same datum (and thus also the same ellipsoid). </p>
 <p> For more usage examples, see the documentation for the PROJ.4 <i>cs2cs</i> program.</p>
 <h2>REFERENCES</h2>

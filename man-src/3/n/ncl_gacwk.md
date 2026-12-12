@@ -4,6 +4,7 @@ name: "ncl_gacwk"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gacwk/"
+description: "GACWK (Activate workstation) - activates a GKS workstation."
 ---
 
 GACWK (Activate workstation) - activates a GKS workstation.

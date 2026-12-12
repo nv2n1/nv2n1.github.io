@@ -4,6 +4,7 @@ name: "rdma_accept"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_accept/"
+description: "rdma_accept - Called to accept a connection request."
 ---
 
 rdma_accept - Called to accept a connection request.

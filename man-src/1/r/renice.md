@@ -14,35 +14,28 @@ description: "renice – alter priority of running processes"
 <h2>DESCRIPTION</h2>
 <p> <code>renice</code> alters the scheduling priority of one or more running processes. The first argument is the <i>priority</i> value to be used. The other arguments are interpreted as process IDs (by default), process group IDs, user IDs, or user names. <code>renice</code>&#8216;ing a process group causes all processes in the process group to have their scheduling priority altered. <code>renice</code>&#8216;ing a user causes all processes owned by the user to have their scheduling priority altered.</p>
 <h2>OPTIONS</h2>
-<p> <code>-n</code>, <code>&#8211;priority</code> <i>priority</i></p>
+<p> <code>-n</code>, <code>--priority</code> <i>priority</i></p>
 <dl>
-<dt>
-</dt><dd> Specify the scheduling <i>priority</i> to be used for the process, process group, or user. Use of the option <code>-n</code> or <code>&#8211;priority</code> is optional, but when used it must be the first argument.</dd></dl>
-<p> <code>-g</code>, <code>&#8211;pgrp</code></p>
+<dd> Specify the scheduling <i>priority</i> to be used for the process, process group, or user. Use of the option <code>-n</code> or <code>--priority</code> is optional, but when used it must be the first argument.</dd></dl>
+<p> <code>-g</code>, <code>--pgrp</code></p>
 <dl>
-<dt>
-</dt><dd> Interpret the succeeding arguments as process group IDs.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;pid</code></p>
+<dd> Interpret the succeeding arguments as process group IDs.</dd></dl>
+<p> <code>-p</code>, <code>--pid</code></p>
 <dl>
-<dt>
-</dt><dd> Interpret the succeeding arguments as process IDs (the default).</dd></dl>
-<p> <code>-u</code>, <code>&#8211;user</code></p>
+<dd> Interpret the succeeding arguments as process IDs (the default).</dd></dl>
+<p> <code>-u</code>, <code>--user</code></p>
 <dl>
-<dt>
-</dt><dd> Interpret the succeeding arguments as usernames or UIDs.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<dd> Interpret the succeeding arguments as usernames or UIDs.</dd></dl>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> Display version information and exit.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Display help text and exit.</dd></dl>
+<dd> Display help text and exit.</dd></dl>
 <h2>FILES</h2>
 <p> <i>/etc/passwd</i></p>
 <dl>
-<dt>
-</dt><dd> to map user names to user IDs</dd></dl>
+<dd> to map user names to user IDs</dd></dl>
 <h2>NOTES</h2>
 <p> Users other than the superuser may only alter the priority of processes they own. Furthermore, an unprivileged user can only <i>increase</i> the &quot;nice value&quot; (i.e., choose a lower priority) and such changes are irreversible unless (since Linux 2.6.12) the user has a suitable &quot;nice&quot; resource limit (see <code>ulimit</code>(1p) and <code><a href="/docs/linux/man/2-getrlimit/">getrlimit</a></code>(2)). </p>
 <p> The superuser may alter the priority of any process and set the priority to any value in the range -20 to 19. Useful priorities are: 19 (the affected processes will run only when nothing else in the system wants to), 0 (the &quot;base&quot; scheduling priority), anything negative (to make things go very fast).</p>

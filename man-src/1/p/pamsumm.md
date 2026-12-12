@@ -35,25 +35,25 @@ description: "pamsumm – Summarize the samples in a Netpbm image arithmetically
 </dd><dt><code>-normalize</code></dt>
 <dd>
 <p> This option causes each sample to be normalized to a fraction<br/>
-&nbsp;<wbr>&nbsp;<wbr>(in the range 0..1)&nbsp;<wbr>so the result is independent of the image&#8217;s<br/>
-&nbsp;<wbr>&nbsp;<wbr>maxval.&nbsp;<wbr>&nbsp;<wbr>E.g. if you request the mean of an image which has maxval<br/>
-&nbsp;<wbr>&nbsp;<wbr>200 and all the samples have value 50,&nbsp;<wbr><code>pamsumm</code>&nbsp;<wbr>will give you<br/>
-&nbsp;<wbr>&nbsp;<wbr>50 as an answer.&nbsp;<wbr>&nbsp;<wbr>But&nbsp;<wbr><code>pamsumm -normalize</code>&nbsp;<wbr>will give you .25. </p>
+&nbsp;&nbsp;(in the range 0..1)&nbsp;so the result is independent of the image&#8217;s<br/>
+&nbsp;&nbsp;maxval.&nbsp;&nbsp;E.g. if you request the mean of an image which has maxval<br/>
+&nbsp;&nbsp;200 and all the samples have value 50,&nbsp;<code>pamsumm</code>&nbsp;will give you<br/>
+&nbsp;&nbsp;50 as an answer.&nbsp;&nbsp;But&nbsp;<code>pamsumm -normalize</code>&nbsp;will give you .25. </p>
 <p> If instead you want a result that is independent of maxval but still<br/>
-&nbsp;<wbr>&nbsp;<wbr>in integers, you can use&nbsp;<wbr><code>pamdepth</code>&nbsp;<wbr>to convert the input to some<br/>
-&nbsp;<wbr>&nbsp;<wbr>standard maxval and not use&nbsp;<wbr><code>-normalize</code>.&nbsp;<wbr>&nbsp;<wbr>For example, if you want<br/>
-&nbsp;<wbr>&nbsp;<wbr>the mean brightness of a PPM image, on a scale of 0 to 99, do </p>
+&nbsp;&nbsp;in integers, you can use&nbsp;<code>pamdepth</code>&nbsp;to convert the input to some<br/>
+&nbsp;&nbsp;standard maxval and not use&nbsp;<code>-normalize</code>.&nbsp;&nbsp;For example, if you want<br/>
+&nbsp;&nbsp;the mean brightness of a PPM image, on a scale of 0 to 99, do </p>
 <pre>
 <tt>
     pamdepth 99 myimage.ppm | pamsumm -mean
 </tt>
 </pre>
 <p> This option was new in Netpbm 10.22 (April 2004)<br/>
-&nbsp;<wbr>&nbsp;<wbr></p>
+&nbsp;&nbsp;</p>
 </dd><dt><code>-brief</code></dt>
 <dd>
 <p> This option causes <code>pamsumm</code> to display the answer as a bare<br/>
-&nbsp;<wbr>&nbsp;<wbr>number, rather than in a complete sentence. </p>
+&nbsp;&nbsp;number, rather than in a complete sentence. </p>
 <p> This option was new in Netpbm 10.22 (April 2004) </p>
 </dd></dl>
 <h2>SEE ALSO</h2>

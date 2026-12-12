@@ -4,6 +4,7 @@ name: "fts_myosg_updater"
 section: "8"
 letter: "f"
 url: "/docs/linux/man/8-fts_myosg_updater/"
+description: "fts_myosg_updater"
 ---
 
 fts_myosg_updater

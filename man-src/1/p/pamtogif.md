@@ -50,10 +50,10 @@ description: "pamtogif – convert a Netpbm image to a GIF image"
 <p> When you specify <code>-transparent</code>, <code>pamtogif</code> ignores explicit transparency information (the &#8216;alpha channel&#8217;) in the input image. </p>
 <dt><code>-alpha=</code><i>pgmfile</i></dt>
 <dd> There is no <code>-alpha</code> option. <code>pamtogif</code>&#8216;s predecessor had such an option because it was not capable of taking PAM input that contains a transparency (alpha) plane, so one used this option to supply a transparency plane as a separate PGM file. </dd>
-<p>&nbsp;<wbr>This option names a PGM file that contains an alpha mask for the image. <code>pamtogif</code> creates fully transparent pixels wherever the alpha mask indicates transparency greater than 50%. The color of those pixels is that specified by the <code>-alphacolor</code> option, or black by default. </p>
+<p>&nbsp;This option names a PGM file that contains an alpha mask for the image. <code>pamtogif</code> creates fully transparent pixels wherever the alpha mask indicates transparency greater than 50%. The color of those pixels is that specified by the <code>-alphacolor</code> option, or black by default. </p>
 <p> To do this, <code>pamtogif</code> creates an entry in the GIF colormap in addition to the entries for colors that are actually in the image. It marks that colormap entry as transparent and uses that colormap index in the output image to create a transparent pixel. </p>
-<p>&nbsp;<wbr>The alpha image must be the same dimensions as the input image, but may have any maxval. White means opaque and black means transparent. </p>
-<p>&nbsp;<wbr>You cannot specify both&nbsp;<wbr><code>-transparent</code>&nbsp;<wbr>and&nbsp;<wbr><code>-alpha</code>.&nbsp;<wbr>&nbsp;<wbr> </p>
+<p>&nbsp;The alpha image must be the same dimensions as the input image, but may have any maxval. White means opaque and black means transparent. </p>
+<p>&nbsp;You cannot specify both&nbsp;<code>-transparent</code>&nbsp;and&nbsp;<code>-alpha</code>.&nbsp;&nbsp; </p>
 <dt><code>-alphacolor=</code><i>color</i></dt>
 <dd> This specifies the foreground color for transparent pixels. A viewer may use the foreground color for a transparent pixel if it chooses not to have another color &#8216;show through.&#8217;. The default is black. </dd>
 <p> This applies only to pixels that are transparent in the GIF because they are transparent in the Netpbm input. If a GIF pixel is transparent because of the <code>-transparent</code> option, the foreground color is the color indicated by that option. </p>

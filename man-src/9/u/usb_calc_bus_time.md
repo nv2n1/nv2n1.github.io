@@ -4,6 +4,7 @@ name: "usb_calc_bus_time"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_calc_bus_time/"
+description: "usb_calc_bus_time - approximate periodic transaction time in nanoseconds"
 ---
 
 usb_calc_bus_time - approximate periodic transaction time in nanoseconds
@@ -15,7 +16,7 @@ usb_calc_bus_time - approximate periodic transaction time in nanoseconds
 <h2>Arguments</h2>
 
 <i>speed</i>
-<dl><dd></dd><dd>from dev-&gt;speed; USB_SPEED_{LOW,FULL,HIGH}</dd></dl>
+<dl><dd>from dev-&gt;speed; USB_SPEED_{LOW,FULL,HIGH}</dd></dl>
  
 
  <i>is_input</i>

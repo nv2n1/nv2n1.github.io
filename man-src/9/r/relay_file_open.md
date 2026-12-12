@@ -4,6 +4,7 @@ name: "relay_file_open"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-relay_file_open/"
+description: "relay_file_open - open file op for relay files"
 ---
 
 relay_file_open - open file op for relay files
@@ -15,7 +16,7 @@ relay_file_open - open file op for relay files
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>the inode</dd></dl>
+<dl><dd>the inode</dd></dl>
  
 
  <i>filp</i>

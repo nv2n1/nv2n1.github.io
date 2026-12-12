@@ -4,6 +4,7 @@ name: "stdsignedintegral"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdsignedintegral/"
+description: "std::SignedIntegral - std::SignedIntegral"
 ---
 
 std::SignedIntegral - std::SignedIntegral
@@ -22,8 +23,8 @@ SignedIntegral&lt;T&gt; may be satisfied by a type that is not a signed_integer_
 <h2>See also</h2>
 
 is_integral checks if a type is an integral type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 is_signed checks if a type is a signed arithmetic type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

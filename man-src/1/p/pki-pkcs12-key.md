@@ -17,17 +17,15 @@ pki[CLI options] pkcs12 - key pki[CLI options] pkcs12 - key - find[command optio
 <p> The <code>pki pkcs12-key</code> commands provide command-line interfaces to manage keys in a PKCS #12 file. </p>
 <p> <code>pki</code> [CLI options] <code>pkcs12-key-find</code> [command options]</p>
 <dl>
-<dt>
-</dt><dd> This command is to list keys in a PKCS #12 file.</dd></dl>
+<dd> This command is to list keys in a PKCS #12 file.</dd></dl>
 <p> <code>pki</code> [CLI options] <code>pkcs12-key-del &lt;key ID&gt;</code> [command options]</p>
 <dl>
-<dt>
-</dt><dd> This command is to delete a key from a PKCS #12 file.</dd></dl>
+<dd> This command is to delete a key from a PKCS #12 file.</dd></dl>
 <h2>OPTIONS</h2>
 <p> The CLI options are described in <code><a href="/docs/linux/man/1-pki/">pki</a></code>(1). </p>
 <h2>OPERATIONS</h2>
-<p> To view available profile commands, type <code>pki pkcs12-key</code>. To view each command&#8217;s usage, type <code> pki pkcs12-key-&lt;command&gt; &#8211;help</code>. </p>
-<p> All <code>pkcs12-key</code> commands require a PKCS #12 file and its password. The PKCS #12 file can be specified with the <code>&#8211;pkcs12-file</code> parameter. The password can be specified either directly with the <code>&#8211;pkcs12-password</code> parameter, or in a file with the <code>&#8211;pkcs12-password-file</code> parameter. </p>
+<p> To view available profile commands, type <code>pki pkcs12-key</code>. To view each command&#8217;s usage, type <code> pki pkcs12-key-&lt;command&gt; --help</code>. </p>
+<p> All <code>pkcs12-key</code> commands require a PKCS #12 file and its password. The PKCS #12 file can be specified with the <code>--pkcs12-file</code> parameter. The password can be specified either directly with the <code>--pkcs12-password</code> parameter, or in a file with the <code>--pkcs12-password-file</code> parameter. </p>
 <p> All <code>pkcs12-key</code> commands also require an NSS database and its password. The NSS database location can be specified with the <code>-d</code> parameter (default: ~/.dogtag/nssdb). The NSS database password can be specified with the <code>-c</code> or the <code>-C</code> parameter. </p>
 <h3>Viewing keys in a PKCS #12 file</h3>
 <p> To list the keys in a PKCS #12 file: </p>

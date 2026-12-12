@@ -33,7 +33,7 @@ description: "pamx – display Netpbm image in X Window System window"
 <dd> Force image to use the default visual and colormap. This is useful if you do not want technicolor effects when the colormap focus is inside the image window, but it may reduce the quality of the displayed image. </dd>
 <dt><code>-fullscreen</code></dt>
 <dd> Use the entire screen to display the image. </dd>
-<dt><code>-geometry=</code><i>W</i><code>x</code><i>H</i>[{<code>+</code>,<code>&#8211;</code>}<i>X</i>{<code>+</code>,<code>&#8211;</code>}<i>Y</i></dt>
+<dt><code>-geometry=</code><i>W</i><code>x</code><i>H</i>[{<code>+</code>,<code>--</code>}<i>X</i>{<code>+</code>,<code>--</code>}<i>Y</i></dt>
 <dd> This sets the size and position of the window in which <code>pamx</code> displays the image. </dd>
 <p> By default, the window size exactly matches the image size, except that if you don&#8217;t specify <code>-fullscreen</code>, the maximum is 90% of the screen dimensions. </p>
 <dt><code>-install</code></dt>
@@ -59,8 +59,7 @@ description: "pamx – display Netpbm image in X Window System window"
 <p> <code>pamx</code> is by Bryan Henderson, in March 2006, based on <code>xloadimage</code> by Jim Frost, Centerline Software, jimf [at] centerline.com, 1989-1993. </p>
 <p> Jim&#8217;s code contained the following copyright notice and license: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Copyright 1989, 1993 Jim Frost </p>
 <p> Permission to use, copy, modify, distribute, and sell this software and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appear in all copies and that both that copyright notice and this permission notice appear in supporting documentation. The author makes no representations about the suitability of this software for any purpose. It is provided &quot;as is&quot; without express or implied warranty. </p>
 <p> THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. </p>

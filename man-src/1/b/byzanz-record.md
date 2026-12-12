@@ -16,33 +16,33 @@ description: "byzanz-record – record your desktop session to an animated GIF"
 <h2>OPTIONS</h2>
 <h3>Application Options:</h3>
 <dl>
-<dt><code>-d</code>, <code>&#8211;duration</code>=<i>SECS</i></dt>
+<dt><code>-d</code>, <code>--duration</code>=<i>SECS</i></dt>
 <dd> Duration of animation (default: 10 seconds)</dd>
-<dt><code>&#8211;delay</code>=<i>SECS</i></dt>
+<dt><code>--delay</code>=<i>SECS</i></dt>
 <dd> Delay before start (default: 1 second)</dd>
-<dt><code>-l</code>, <code>&#8211;loop</code></dt>
+<dt><code>-l</code>, <code>--loop</code></dt>
 <dd> Let the animation loop</dd>
-<dt><code>-c</code>, <code>&#8211;cursor</code></dt>
+<dt><code>-c</code>, <code>--cursor</code></dt>
 <dd> Record mouse cursor</dd>
-<dt><code>-x</code>, <code>&#8211;x</code>=<i>PIXEL</i></dt>
+<dt><code>-x</code>, <code>--x</code>=<i>PIXEL</i></dt>
 <dd> X coordinate of rectangle to record</dd>
-<dt><code>-y</code>, <code>&#8211;y</code>=<i>PIXEL</i></dt>
+<dt><code>-y</code>, <code>--y</code>=<i>PIXEL</i></dt>
 <dd> Y coordinate of rectangle to record</dd>
-<dt><code>-w</code>, <code>&#8211;width</code>=<i>PIXEL</i></dt>
+<dt><code>-w</code>, <code>--width</code>=<i>PIXEL</i></dt>
 <dd> Width of recording rectangle</dd>
-<dt><code>-h</code>, <code>&#8211;height</code>=<i>PIXEL</i></dt>
+<dt><code>-h</code>, <code>--height</code>=<i>PIXEL</i></dt>
 <dd> Height of recording rectangle</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Be verbose</dd>
-<dt><code>&#8211;display</code>=<i>DISPLAY</i></dt>
+<dt><code>--display</code>=<i>DISPLAY</i></dt>
 <dd> X display to use</dd></dl>
 <h3>Help Options:</h3>
 <dl>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd> Show help options</dd>
-<dt><code>&#8211;help-gtk</code></dt>
+<dt><code>--help-gtk</code></dt>
 <dd> Show GTK+ Options</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Show all help options</dd></dl>
 <h2>AUTHOR</h2>
 <p> byzanz was written by Benjamin Otte &lt;otte [at] gnome.org&gt;. </p>

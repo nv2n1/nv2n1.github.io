@@ -17,29 +17,29 @@ description: "Marco – The MATE Window Manager"
 <p> This manual page documents the <code>marco</code> command. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d, &#8211;display=DISPLAY</code></dt>
+<dt><code>-d, --display=DISPLAY</code></dt>
 <dd> X display to use.</dd>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd>
  Make X calls synchronous.</dd>
-<dt><code>&#8211;replace</code></dt>
+<dt><code>--replace</code></dt>
 <dd> Replace the currently running window manager with Marco.</dd>
-<dt><code>&#8211;sm-disable</code></dt>
+<dt><code>--sm-disable</code></dt>
 <dd> Disable the connection to the session manager.</dd>
-<dt><code>&#8211;sm-client-id=ID</code></dt>
+<dt><code>--sm-client-id=ID</code></dt>
 <dd> Specify a session management ID.</dd>
-<dt><code>&#8211;sm-save-file=FILENAME</code></dt>
+<dt><code>--sm-save-file=FILENAME</code></dt>
 <dd> Restore from a session management savefile.<br/>
  If no path is specified <code>marco</code> will look in ~/.config/mate-session/saved-session/</dd>
-<dt><code>-c, &#8211;composite</code></dt>
+<dt><code>-c, --composite</code></dt>
 <dd> Turn compositing ON. You may also use this option to start <code>marco</code> with composite &quot;true transparency&quot; effects.</dd>
-<dt><code>&#8211;no-composite</code></dt>
+<dt><code>--no-composite</code></dt>
 <dd> Turn compositing OFF. You may also use this option to start <code>marco</code> without compositing effects.</dd>
-<dt><code>&#8211;no-force-fullscreen</code></dt>
+<dt><code>--no-force-fullscreen</code></dt>
 <dd> Do not create fullscreen windows without decorations.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print current version information and exit.</dd>
-<dt><code>-?, -h, &#8211;help</code></dt>
+<dt><code>-?, -h, --help</code></dt>
 <dd> Print standard command line options.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> Marco configuration can be found via the main MATE menus, under &quot;<i>System</i>-&gt;<i>Preferences</i>-&gt;<i>Windows</i>&quot; and &quot;<i>System</i>-&gt;<i>Preferences</i>-&gt;<i>Keyboard Shortcuts</i>&quot; or by running the commands <code>mate-window-properties</code> and <code>mate-keybinding-properties</code> respectively. Advanced configuration can also be achieved directly, via <code>dconf-editor</code> under &quot;/<i>org</i>/<i>mate</i>/<i>marco</i>/&quot;.</p>

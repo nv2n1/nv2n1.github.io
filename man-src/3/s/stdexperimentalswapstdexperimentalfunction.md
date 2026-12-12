@@ -4,6 +4,7 @@ name: "stdexperimentalswapstdexperimentalfunction"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalswapstdexperimentalfunction/"
+description: "std::experimental::swap(std::experimental::function) - std::experimental::swap(std::experimental::function)"
 ---
 
 std::experimental::swap(std::experimental::function) - std::experimental::swap(std::experimental::function)
@@ -34,5 +35,5 @@ lhs, rhs - polymorphic function wrappers whose states to swap
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps the contents 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps the contents 
 swap <i>(public member function)</i> 

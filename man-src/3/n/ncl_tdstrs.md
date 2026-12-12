@@ -4,6 +4,7 @@ name: "ncl_tdstrs"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdstrs/"
+description: "TDSTRS - Set the values defining a selected rendering style, which affects the appearance of triangles drawn by a call to the routine TDDTRI."
 ---
 
 TDSTRS - Set the values defining a selected rendering style, which affects the appearance of triangles drawn by a call to the routine TDDTRI.

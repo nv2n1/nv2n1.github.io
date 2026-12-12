@@ -5,6 +5,7 @@ name: "urxvt-clipboard-osc"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt-clipboard-osc/"
+description: "clipboard-osc - implement the clipboard operating system command sequence"
 ---
 
 clipboard-osc - implement the clipboard operating system command sequence 

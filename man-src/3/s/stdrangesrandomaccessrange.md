@@ -4,6 +4,7 @@ name: "stdrangesrandomaccessrange"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangesrandomaccessrange/"
+description: "std::ranges::RandomAccessRange - std::ranges::RandomAccessRange"
 ---
 
 std::ranges::RandomAccessRange - std::ranges::RandomAccessRange

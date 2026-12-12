@@ -4,6 +4,7 @@ name: "stdshared_lockoperatorbool"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_lockoperatorbool/"
+description: "std::shared_lock<Mutex>::operatorbool - std::shared_lock<Mutex>::operatorbool"
 ---
 
 std::shared_lock&lt;Mutex&gt;::operatorbool - std::shared_lock&lt;Mutex&gt;::operatorbool
@@ -23,5 +24,5 @@ true if *this has an associated mutex and has acquired shared ownership of it, f
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tests whether the lock owns its associated mutex 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tests whether the lock owns its associated mutex 
 owns_lock <i>(public member function)</i> 

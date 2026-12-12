@@ -28,7 +28,7 @@ description: "rip98d – Send and receive RIP98 routing messages"
 <dd>Display the version.</dd></dl>
 <h2>Files</h2>
 <pre>/proc/net/route
-<br>
+<br/>
 /etc/ax25/rip98d.conf</pre>
 <h2>See Also</h2>
 <p><code>rip98.conf</code>(5), <code><a href="/docs/linux/man/8-arp/">arp</a></code>(8), <code><a href="/docs/linux/man/8-ifconfig/">ifconfig</a></code>(8), <code><a href="/docs/linux/man/8-route/">route</a></code>(8).</p>

@@ -10,7 +10,7 @@ description: "MP4Box – MPEG-4 Systems Toolbox"
 
 <p> MP4Box &#8211; MPEG-4 Systems Toolbox</p>
 <h2>SYNOPSIS</h2>
-<p> <code>MP4Box</code> [options]<i>&nbsp;<wbr>file</i>&nbsp;<wbr>[options] </p>
+<p> <code>MP4Box</code> [options]<i>&nbsp;file</i>&nbsp;[options] </p>
 <h2>DESCRIPTION</h2>
 <p> MP4Box is a multi-purpose command line tool to create and edit MPEG-4 Systems presentations and manipulate ISO-media files (MP4, 3GP, MOV). </p>
 <p> MP4Box supports file conversion from various raw formats and IsoMedia/AVI/MPEG-PS/OGG containers, file hinting for RTP streaming for QuickTime compatible streaming servers, file interleaving, file fragmentation and track extraction. </p>
@@ -53,9 +53,9 @@ description: "MP4Box – MPEG-4 Systems Toolbox"
 <dd> stores file with all media data first, non interleaved. If used when creating a new file, no temporary file is created (faster storage).</dd>
 <dt><code>-frag duration</code></dt>
 <dd> fragments file using ISO-Media movie fragments. Tracks will be fragmented so that no track run exceeds the specified duration (expressed in milliseconds). Disables interleaving.</dd>
-<dt><code>-out&nbsp;<wbr>&lt;filename&gt;</code></dt>
+<dt><code>-out&nbsp;&lt;filename&gt;</code></dt>
 <dd> specifies output file name.</dd>
-<dt><code>-tmp&nbsp;<wbr>&lt;dirname&gt;</code></dt>
+<dt><code>-tmp&nbsp;&lt;dirname&gt;</code></dt>
 <dd> specifies driectory for temporary storage. If not set, temporary storage is OS-dependent.</dd>
 <dt><code>-ffspace size</code></dt>
 <dd> inserts free space before moof in fragmented files.</dd>
@@ -164,20 +164,13 @@ description: "MP4Box – MPEG-4 Systems Toolbox"
 <dd> enables usage of static RTP payload IDs for streams with official payload IDs. By default MP4Box always uses dynamic payload IDs for maximum interoperability, some players having troubles with static ones.</dd></dl>
 <p> <code>MPEG-4 Generic Payload Options (Experts only)</code></p>
 <dl>
-<dt>
-</dt><dd> <code>-ocr</code> forces all media tracks in the file to be served synchronized. This is needed because most streaming servers don&#8217;t support desynchronized tracks in a single file. Be extremelly carefull when designing MPEG-4 interactive presentations for streaming since you will have to take care of the streaming server capabilities&#8230; MP4Box generates warnings when the file timeline can be ambiguously interpreted by the server.</dd>
-<dt>
-</dt><dd> <code>-rap</code> signals Access Units random access flag in RTP packets. This is usually only needed for streaming of MPEG-4 Systems streams.</dd>
-<dt>
-</dt><dd> <code>-ts</code> signals Access Units Time Stamps (CTS and DTS) in RTP packets.</dd>
-<dt>
-</dt><dd> <code>-size</code> signals Access Units size in RTP packets.</dd>
-<dt>
-</dt><dd> <code>-idx</code> signals Access Units indexes (sequence numbers) in RTP packets.</dd>
-<dt>
-</dt><dd> <code>-multi</code> enables Access Units concatenation in RTP packets (-ts, -size and -idx are selected if needed).</dd>
-<dt>
-</dt><dd> <code>-iod</code> prevents system tracks embedding in IOD (ISMA-like IOD) when generating in SDP. MP4Box automatically detects ambiguous (ISMA/non-ISMA) files but nobody&#8217;s perfect. This shouldn&#8217;t be used with -isma option.</dd>
+<dd> <code>-ocr</code> forces all media tracks in the file to be served synchronized. This is needed because most streaming servers don&#8217;t support desynchronized tracks in a single file. Be extremelly carefull when designing MPEG-4 interactive presentations for streaming since you will have to take care of the streaming server capabilities&#8230; MP4Box generates warnings when the file timeline can be ambiguously interpreted by the server.</dd>
+<dd> <code>-rap</code> signals Access Units random access flag in RTP packets. This is usually only needed for streaming of MPEG-4 Systems streams.</dd>
+<dd> <code>-ts</code> signals Access Units Time Stamps (CTS and DTS) in RTP packets.</dd>
+<dd> <code>-size</code> signals Access Units size in RTP packets.</dd>
+<dd> <code>-idx</code> signals Access Units indexes (sequence numbers) in RTP packets.</dd>
+<dd> <code>-multi</code> enables Access Units concatenation in RTP packets (-ts, -size and -idx are selected if needed).</dd>
+<dd> <code>-iod</code> prevents system tracks embedding in IOD (ISMA-like IOD) when generating in SDP. MP4Box automatically detects ambiguous (ISMA/non-ISMA) files but nobody&#8217;s perfect. This shouldn&#8217;t be used with -isma option.</dd>
 <dt><code>-add-sdp string</code></dt>
 <dd> adds string to movie SDP or track SDP (tkID:string, where tkID is the OD of the hint track or its media track). This takes care of SDP line reordering, but not of SDP content validity.</dd>
 <dt><code>-unhint</code></dt>
@@ -437,9 +430,7 @@ description: "MP4Box – MPEG-4 Systems Toolbox"
 <h2>SUPPORTED INPUT FORMATS</h2>
 <dl>
 <dt><code>RAW Formats and extensions</code></dt>
-<dd>
-</dd><dt>
-</dt><dd> NHNT (.media .nhnt .info)<br/>
+<dd> NHNT (.media .nhnt .info)<br/>
  MPEG Audio (.mp3)<br/>
  ADTS-AAC (.aac)<br/>
  MPEG-4 Visual (.cmp .m4v)<br/>
@@ -451,25 +442,19 @@ description: "MP4Box – MPEG-4 Systems Toolbox"
  EVRC Audio (.evc)<br/>
  SMV Audio (.smv)</dd>
 <dt><code>Container Formats and extensions</code></dt>
-<dd>
-</dd><dt>
-</dt><dd> AVI (.avi)<br/>
+<dd> AVI (.avi)<br/>
  MPEG-PS (.mpg .mpeg .vob .vcd .svcd)<br/>
  QCP (.qcp)<br/>
  OGG (.ogg)<br/>
  ISO-Media files (no extension checking)</dd>
 <dt><code>Text Formats and extensions</code></dt>
 <dd>
-</dd><dt>
-</dt><dd>
  SRT Subtitles (.srt)<br/>
  SUB Subtitles (.sub)<br/>
  GPAC Timed Text (.ttxt)<br/>
  QuickTime TeXML Text (.xml) (cf QT documentation)</dd>
 <dt><code>Scene Formats and extensions</code></dt>
-<dd>
-</dd><dt>
-</dt><dd> MPEG-4 XMT-A (.xmt .xmta .xmt.gz .xmta.gz) </dd>
+<dd> MPEG-4 XMT-A (.xmt .xmta .xmt.gz .xmta.gz) </dd>
 <p> MPEG-4 BT (.bt .bt.gz)<br/>
  VRML (.wrl .wrl.gz)<br/>
  X3D-XML (.x3d .x3d.gz)<br/>
@@ -478,33 +463,25 @@ description: "MP4Box – MPEG-4 Systems Toolbox"
 <h2>COMMON USAGE</h2>
 <dl>
 <dt><code>Importing a file</code></dt>
-<dd>
-</dd><dt>
-</dt><dd> Import an AVI: MP4Box -add myfile.avi mymp4.mp4<br/>
+<dd> Import an AVI: MP4Box -add myfile.avi mymp4.mp4<br/>
  Import audio from an AVI: MP4Box -add myfile.avi#audio mymp4.mp4<br/>
  Import video from an AVI: MP4Box -add myfile.avi#video mymp4.mp4<br/>
  Import an MP3 and leave data outside: MP4Box -dref -add myfile.mp3 mymp4.mp4<br/>
  Import a JPEG or PNG: MP4Box -add myfile.jpg mymp4.mp4<br/>
  Create a movie with subtitle: MP4Box -add video.avi -add audio.mp3 -add Subtitle.srt mymp4.mp4 </dd>
 <dt><code>Base File operations</code></dt>
-<dd>
-</dd><dt>
-</dt><dd> Convert file for HTTP/FTP streaming: MP4Box -inter 1000 myfile.mp4<br/>
+<dd> Convert file for HTTP/FTP streaming: MP4Box -inter 1000 myfile.mp4<br/>
  Convert unknown file to ISMA for HTTP/FTP streaming: MP4Box -isma -inter 1000 myfile.mp4<br/>
  Convert unknown file to ISMA and respect ISMA broken sync: MP4Box -ismax myfile.mp4<br/>
  Convert unknown file to 3GP : MP4Box -3gp myfile.mp4 </dd>
 <dt><code>Hinting a File</code></dt>
-<dd>
-</dd><dt>
-</dt><dd> Prepare any mp4 for ISMA streaming: MP4Box -isma -hint myfile.mp4<br/>
+<dd> Prepare any mp4 for ISMA streaming: MP4Box -isma -hint myfile.mp4<br/>
  Prepare any 3GP for streaming: MP4Box -hint myfile.3gp<br/>
  Prepare any 3GP for streaming with RTP aggregation : MP4Box -hint -multi myfile.3gp<br/>
  Prepare a simple audio/video mp4 optimized for server: MP4Box -hint -copy -tight myfile.mp4<br/>
  Prepare a complex mp4 with BIFS for streaming: MP4Box -ocr -iod -hint myfile.mp4 </dd>
 <dt><code>Encoding/Decoding a file</code></dt>
-<dd>
-</dd><dt>
-</dt><dd> Encode a BT file and keep node names for later inspection: MP4Box -mp4 -def pres.bt<br/>
+<dd> Encode a BT file and keep node names for later inspection: MP4Box -mp4 -def pres.bt<br/>
  Encode a XMT-A file: MP4Box -mp4 pres.xmt<br/>
  Translate BT to XMT-A file: MP4Box -xmt pres.bt<br/>
  Translate XMT-A to BT file: MP4Box -bt pres.xmt<br/>
@@ -513,7 +490,7 @@ description: "MP4Box – MPEG-4 Systems Toolbox"
 <h2>BUGS and OTHER HELP</h2>
 <dl>
 <dt>For bug reports, more information on BT or XMT-A formats or GPAC TTXT files or ISMACryp, MPEG-4 Systems usage and more help on MP4Box please visit the GPAC web site <a rel="nofollow" href="http://gpac.sourceforge.net">http://gpac.sourceforge.net</a></dt>
-<dd></dd></dl>
+</dl>
 <h2>AUTHORS</h2>
 <p> Jean Le Feuvre &lt;jeanlf [at] users.sourceforge.net&gt; &#8211; GPAC (c) 2000-2005 &#8211; (c) Telecom ParisTech 2005-2011</p>
 <h2>SEE ALSO</h2>

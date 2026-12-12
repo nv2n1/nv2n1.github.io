@@ -10,22 +10,22 @@ description: "amadmin – administrative interface to control Amanda backups"
 <p>amadmin &#8211; administrative interface to control Amanda backups</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amadmin</code> [&#8211;version] [&#8211;no-default] [&#8211;print-source] [&#8211;exact-match] [<code>-o</code>&nbsp;<wbr><i>configoption</i>&#8230;] <i>config</i> <i>command</i> [<i>command_options</i>&#8230;]</dt></dl>
+<dt> <code>amadmin</code> [&#8211;version] [&#8211;no-default] [&#8211;print-source] [&#8211;exact-match] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i> <i>command</i> [<i>command_options</i>&#8230;]</dt></dl>
 <h2>Description</h2>
 <p><code>Amadmin</code></p>
 <dd>performs various administrative tasks on the <i>config</i> Amanda configuration. </dd>
 <p> See the <code><a href="/docs/linux/man/8-amanda/">amanda</a></code>(8) man page for more details about Amanda.</p>
 <h2>Options</h2>
-<p><code>&#8211;version</code></p>
+<p><code>--version</code></p>
 <dl>
 <dd>Print the version and exit.</dd></dl>
-<p> <code>&#8211;no-default</code></p>
+<p> <code>--no-default</code></p>
 <dl>
 <dd>Do not print default values for <code>config</code> and <code>disklist</code> commands.</dd></dl>
-<p> <code>&#8211;print-source</code></p>
+<p> <code>--print-source</code></p>
 <dl>
 <dd>Print where a value is defined for <code>config</code> and <code>disklist</code> commands.</dd></dl>
-<p> <code>&#8211;exact-match</code></p>
+<p> <code>--exact-match</code></p>
 <dl>
 <dd>The host and disk are parsed as exact values</dd></dl>
 <h2>Commands</h2>
@@ -75,10 +75,10 @@ description: "amadmin – administrative interface to control Amanda backups"
 <p> <code>due</code> [ <i>hostname</i> [ <i>disks</i> ]* ]*</p>
 <dl>
 <dd>Show when the next full dump is due.</dd></dl>
-<p> <code>find</code> [ <code>&#8211;sort</code> <i>hkdlpbfw</i> ] [ <i>hostname</i> [ <i>disks</i> ]* ]*</p>
+<p> <code>find</code> [ <code>--sort</code> <i>hkdlpbfw</i> ] [ <i>hostname</i> [ <i>disks</i> ]* ]*</p>
 <dl>
 <dd>Display all backups currently on tape or in the holding disk. The tape label or holding disk filename, file number, and status are displayed. </dd>
-<p> The <code>&#8211;sort</code> option changes the sort order using the following flags: </p>
+<p> The <code>--sort</code> option changes the sort order using the following flags: </p>
 <pre><i>h</i>: host name
 <i>k</i>: disk name
 <i>d</i>: dump timestamp
@@ -109,7 +109,7 @@ description: "amadmin – administrative interface to control Amanda backups"
 <p> <code>bumpsize</code></p>
 <dl>
 <dd>Display the current bump threshold parameters, calculated for all backup levels.</dd></dl>
-<p> <code>balance</code> [ <code>&#8211;days</code> <i>&lt;num&gt;</i> ]</p>
+<p> <code>balance</code> [ <code>--days</code> <i>&lt;num&gt;</i> ]</p>
 <dl>
 <dd>Display the distribution of full backups throughout the dump schedule.</dd></dl>
 <p> <code>export</code> [ <i>hostname</i> [ <i>disks</i> ]* ]*</p>

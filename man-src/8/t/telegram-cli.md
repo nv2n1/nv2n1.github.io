@@ -13,18 +13,18 @@ description: "telegram-cli – Command-line interface for Telegram messenger"
  Remember to put your international area code before the phone number: </p>
 <pre><code>{areacode}{cellphonenumber}</code></pre>
 <p> e.g. for Italy: +391234567890<br/>
-&nbsp;<wbr>Telegram messenger is a cloud-based instant messaging designed for<br/>
-&nbsp;<wbr>smart phones and similar to Whatsapp but more flexible, and<br/>
-&nbsp;<wbr>powerful. You can send messages, photos, videos and documents to<br/>
-&nbsp;<wbr>people who are in your phone contacts&nbsp;<wbr>(and have Telegram). Telegram<br/>
-&nbsp;<wbr>also supports secret chats whose provide a private&nbsp;<wbr>(encrypted)&nbsp;<wbr>way of<br/>
-&nbsp;<wbr>communication. This package contains a command-line based client for Telegram with the following features:<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Colored terminal messages.<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Message management: history, stats, etc.<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Group chat: create and manage groups.<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Secret chat: secured and encrypted conversations.<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Contact management: add/edit/remove contacts.<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Multimedia support: send/load photos and videos. <code>Supported commands</code></p>
+&nbsp;Telegram messenger is a cloud-based instant messaging designed for<br/>
+&nbsp;smart phones and similar to Whatsapp but more flexible, and<br/>
+&nbsp;powerful. You can send messages, photos, videos and documents to<br/>
+&nbsp;people who are in your phone contacts&nbsp;(and have Telegram). Telegram<br/>
+&nbsp;also supports secret chats whose provide a private&nbsp;(encrypted)&nbsp;way of<br/>
+&nbsp;communication. This package contains a command-line based client for Telegram with the following features:<br/>
+&nbsp;*&nbsp;Colored terminal messages.<br/>
+&nbsp;*&nbsp;Message management: history, stats, etc.<br/>
+&nbsp;*&nbsp;Group chat: create and manage groups.<br/>
+&nbsp;*&nbsp;Secret chat: secured and encrypted conversations.<br/>
+&nbsp;*&nbsp;Contact management: add/edit/remove contacts.<br/>
+&nbsp;*&nbsp;Multimedia support: send/load photos and videos. <code>Supported commands</code></p>
 <dl>
 <dd><code>* Messaging</code> <code>msg </code><i>&lt;peer&gt;</i> Text &#8211; Sends message to this peer<br/>
  <code>fwd </code><i>&lt;user&gt;</i> <i>&lt;msg-seqno&gt;</i> &#8211; Forward message to user. You can see message numbers starting client with -N<br/>
@@ -60,63 +60,63 @@ description: "telegram-cli – Command-line interface for Telegram messenger"
  <code>safe_quit</code> &#8211; Wait for all queries to end then quit</dd></dl>
 <h2>Options</h2>
 <p><i>telegram-cli</i> Usage </p>
-<p> <code>&#8211;phone</code>/-u Specify username (would not be asked during authorization)</p>
+<p> <code>--phone</code>/-u Specify username (would not be asked during authorization)</p>
 <dl>
-<dt><code>&#8211;rsa-key</code>/-k</dt>
+<dt><code>--rsa-key</code>/-k</dt>
 <dd>Specify location of public key (possible multiple entries)</dd>
-<dt><code>&#8211;verbosity</code>/-v</dt>
+<dt><code>--verbosity</code>/-v</dt>
 <dd>Increase verbosity (0-ERROR 1-WARNIN 2-NOTICE 3+-DEBUG-levels)</dd>
-<dt><code>&#8211;enable-msg-id</code>/-N</dt>
+<dt><code>--enable-msg-id</code>/-N</dt>
 <dd>Message num mode</dd>
-<dt><code>&#8211;config</code>/-c</dt>
+<dt><code>--config</code>/-c</dt>
 <dd>Config file name</dd>
-<dt><code>&#8211;profile</code>/-p</dt>
+<dt><code>--profile</code>/-p</dt>
 <dd>Use specified profile</dd>
-<dt><code>&#8211;log-level</code>/-l</dt>
+<dt><code>--log-level</code>/-l</dt>
 <dd>Log level</dd>
-<dt><code>&#8211;sync-from-start</code>/-f</dt>
+<dt><code>--sync-from-start</code>/-f</dt>
 <dd>During authorization fetch all messages since registration</dd>
-<dt><code>&#8211;disable-auto-accept</code>/-E</dt>
+<dt><code>--disable-auto-accept</code>/-E</dt>
 <dd>disable auto accept of encrypted chats</dd>
-<dt><code>&#8211;lua-script</code>/-s</dt>
+<dt><code>--lua-script</code>/-s</dt>
 <dd>Lua script file</dd>
-<dt><code>&#8211;wait-dialog-list</code>/-W</dt>
+<dt><code>--wait-dialog-list</code>/-W</dt>
 <dd>Send dialog_list query and wait for answer before reading input</dd>
-<dt><code>&#8211;disable-colors</code>/-C</dt>
+<dt><code>--disable-colors</code>/-C</dt>
 <dd>Disable color output</dd>
-<dt><code>&#8211;disable-readline</code>/-R</dt>
+<dt><code>--disable-readline</code>/-R</dt>
 <dd>Disable readline</dd>
-<dt><code>&#8211;alert</code>/-A</dt>
+<dt><code>--alert</code>/-A</dt>
 <dd>Enable bell notifications</dd>
-<dt><code>&#8211;daemonize</code>/-d</dt>
+<dt><code>--daemonize</code>/-d</dt>
 <dd>Daemon mode</dd>
-<dt><code>&#8211;logname</code>/-L &lt;log-name&gt;</dt>
+<dt><code>--logname</code>/-L &lt;log-name&gt;</dt>
 <dd>Log file name</dd>
-<dt><code>&#8211;username</code>/-U &lt;user-name&gt;</dt>
+<dt><code>--username</code>/-U &lt;user-name&gt;</dt>
 <dd>Change uid after start</dd>
-<dt><code>&#8211;groupname</code>/-G &lt;group-name&gt;</dt>
+<dt><code>--groupname</code>/-G &lt;group-name&gt;</dt>
 <dd>Change gid after start</dd>
-<dt><code>&#8211;disable-output</code>/-D</dt>
+<dt><code>--disable-output</code>/-D</dt>
 <dd>Disable output</dd>
-<dt><code>&#8211;tcp-port</code>/-P &lt;port&gt;</dt>
+<dt><code>--tcp-port</code>/-P &lt;port&gt;</dt>
 <dd>Port to listen for input commands</dd>
-<dt><code>&#8211;udp-socket</code>/-S &lt;socket-name&gt;</dt>
+<dt><code>--udp-socket</code>/-S &lt;socket-name&gt;</dt>
 <dd>Unix socket to create</dd>
-<dt><code>&#8211;exec</code>/-e &lt;commands&gt;</dt>
+<dt><code>--exec</code>/-e &lt;commands&gt;</dt>
 <dd>Make commands end exit</dd>
-<dt><code>&#8211;disable-names</code>/-I</dt>
+<dt><code>--disable-names</code>/-I</dt>
 <dd>Use user and chat IDs in updates instead of names</dd>
-<dt><code>&#8211;enable-ipv6</code>/-6</dt>
+<dt><code>--enable-ipv6</code>/-6</dt>
 <dd>Use ipv6 (may be unstable)</dd>
-<dt><code>&#8211;help</code>/-h</dt>
+<dt><code>--help</code>/-h</dt>
 <dd>Prints this help</dd>
-<dt><code>&#8211;accept-any-tcp</code></dt>
+<dt><code>--accept-any-tcp</code></dt>
 <dd>Accepts tcp connections from any src (only loopback by default)</dd>
-<dt><code>&#8211;disable-link-preview</code></dt>
+<dt><code>--disable-link-preview</code></dt>
 <dd>Disables server-side previews to links</dd>
-<dt><code>&#8211;bot</code>/-b</dt>
+<dt><code>--bot</code>/-b</dt>
 <dd>Bot mode</dd>
-<dt><code>&#8211;json</code></dt>
+<dt><code>--json</code></dt>
 <dd>Prints answers and values in json format</dd></dl>
 <h2>Files</h2>
 <p><i>/usr/bin/generate</i><br/>

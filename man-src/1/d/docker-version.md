@@ -17,8 +17,7 @@ description: "docker-version – Show the Docker version information"
 <h2>Display Docker version information</h2>
 <p> The default output: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker version
 Client:
@@ -39,8 +38,7 @@ Server:
 </dd></dl>
 <p> Get server version: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ docker version-- format '&#123;&#123;.Server.Version}}' 1.8.0
 </code></pre>
@@ -48,8 +46,7 @@ $ docker version-- format '&#123;&#123;.Server.Version}}' 1.8.0
 <p> Dump raw data: </p>
 <p> To view all available fields, you can use the format &#123;&#123;json .}}. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ docker version-- format '&#123;&#123;json .}}'
 {
@@ -61,8 +58,8 @@ $ docker version-- format '&#123;&#123;json .}}'
 </code></pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> <code>-f</code>, <code>&#8211;format</code>=&quot;&quot; <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Format the output using the given Go template</p>
-<p> <code>-h</code>, <code>&#8211;help</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>help for version</p>
-<p> <code>&#8211;kubeconfig</code>=&quot;&quot; <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Kubernetes config file</p>
+<p> <code>-f</code>, <code>--format</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Format the output using the given Go template</p>
+<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for version</p>
+<p> <code>--kubeconfig</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Kubernetes config file</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker/">docker</a>(1)</code> </p>

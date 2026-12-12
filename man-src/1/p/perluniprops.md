@@ -34,8 +34,7 @@ description: "perluniprops – Index of Unicode Version 12.1.0 character propert
 <dd> underscores separating digits in numbers</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> That means, for example, that you can freely add or remove white space adjacent to (but within) the braces without affecting the meaning.</dd></dl>
 <dt>Compound form (&quot;\p{name=value}&quot; or &quot;\p{name:value}&quot;) tighter rules:</dt>
 <dd> The tighter rules given above for the single form apply to everything to the right of the colon or equals; the looser rules still apply to everything to the left. </dd>
@@ -96,19 +95,13 @@ General_Category:
 <p> <code>Legend summary:</code></p>
 <dl>
 <dt><code>*</code> is a wild-card</dt>
-<dd>
-</dd><dt><code>(\d+)</code> in the info column gives the number of Unicode code points matched by this property.</dt>
-<dd>
-</dd><dt><code>D</code> means this is deprecated.</dt>
-<dd>
-</dd><dt><code>O</code> means this is obsolete.</dt>
-<dd>
-</dd><dt><code>S</code> means this is stabilized.</dt>
-<dd>
-</dd><dt><code>T</code> means tighter (stricter) name matching applies.</dt>
-<dd>
-</dd><dt><code>X</code> means use of this form is discouraged, and may not be stable.</dt>
-<dd></dd></dl>
+<dt><code>(\d+)</code> in the info column gives the number of Unicode code points matched by this property.</dt>
+<dt><code>D</code> means this is deprecated.</dt>
+<dt><code>O</code> means this is obsolete.</dt>
+<dt><code>S</code> means this is stabilized.</dt>
+<dt><code>T</code> means tighter (stricter) name matching applies.</dt>
+<dt><code>X</code> means use of this form is discouraged, and may not be stable.</dt>
+</dl>
 <p>NAME INFO<br/>
    \p<br/>
 {<br/>
@@ -454,25 +447,25 @@ Alphabetic:<br/>
 <p> Unicode has some property-value pairs that currently don&#8217;t match anything. This happens generally either because they are obsolete, or they exist for symmetry with other forms, but no language has yet been encoded that uses them. In this version of Unicode, the following match zero code points: </p>
 <dl>
 <dt>\p{Canonical_Combining_Class=Attached_Below_Left}</dt>
-<dd>  </dd>
+
 <dt>\p{Canonical_Combining_Class=CCC133}</dt>
-<dd>  </dd>
+
 <dt>\p{Grapheme_Cluster_Break=E_Base}</dt>
-<dd>  </dd>
+
 <dt>\p{Grapheme_Cluster_Break=E_Base_GAZ}</dt>
-<dd>  </dd>
+
 <dt>\p{Grapheme_Cluster_Break=E_Modifier}</dt>
-<dd>  </dd>
+
 <dt>\p{Grapheme_Cluster_Break=Glue_After_Zwj}</dt>
-<dd>  </dd>
+
 <dt>\p{Word_Break=E_Base}</dt>
-<dd>  </dd>
+
 <dt>\p{Word_Break=E_Base_GAZ}</dt>
-<dd>  </dd>
+
 <dt>\p{Word_Break=E_Modifier}</dt>
-<dd>  </dd>
+
 <dt>\p{Word_Break=Glue_After_Zwj}</dt>
-<dd>  </dd></dl>
+</dl>
 <h2>Properties accessible through Unicode::UCD</h2>
 <p> The value of any Unicode (not including Perl extensions) character property mentioned above for any single code point is available through ``<code>charprop()</code>&#8216;&#8216; in Unicode::UCD. ``<code>charprops_all()</code>&#8216;&#8216; in Unicode::UCD returns the values of all the Unicode properties for a given code point. </p>
 <p> Besides these, all the Unicode character properties mentioned above (except for those marked as for internal use by Perl) are also accessible by ``<code>prop_invlist()</code>&#8216;&#8216; in Unicode::UCD. </p>
@@ -889,11 +882,11 @@ Alphabetic:<br/>
 <p> Perl will generate an error for a few character properties in Unicode when used in a regular expression. The non-Unihan ones are listed below, with the reasons they are not accepted, perhaps with work-arounds. The short names for the properties are listed enclosed in (parentheses). As described after the list, an installation can change the defaults and choose to accept any of these. The list is machine generated based on the choices made for the installation that generated this document. </p>
 <dl>
 <dt><i>Expands_On_NFC</i> (XO_NFC)</dt>
-<dd>  </dd>
+
 <dt><i>Expands_On_NFD</i> (XO_NFD)</dt>
-<dd>  </dd>
+
 <dt><i>Expands_On_NFKC</i> (XO_NFKC)</dt>
-<dd>  </dd>
+
 <dt><i>Expands_On_NFKD</i> (XO_NFKD)</dt>
 <dd> <p> Deprecated by Unicode. These are characters that expand to more than one character in the specified normalization form, but whether they actually take up more bytes or not depends on the encoding being used. For example, a UTF-8 encoded character may expand to a different number of bytes than a UTF-32 encoded character. </p>
  </dd>
@@ -904,21 +897,21 @@ Alphabetic:<br/>
 <dd> <p> Duplicates ccc=vr (Canonical_Combining_Class=Virama) </p>
  </dd>
 <dt><i>Jamo_Short_Name</i> (JSN)</dt>
-<dd>  </dd>
+
 <dt><i>Other_Alphabetic</i> (OAlpha)</dt>
-<dd>  </dd>
+
 <dt><i>Other_Default_Ignorable_Code_Point</i> (ODI)</dt>
-<dd>  </dd>
+
 <dt><i>Other_Grapheme_Extend</i> (OGr_Ext)</dt>
-<dd>  </dd>
+
 <dt><i>Other_ID_Continue</i> (OIDC)</dt>
-<dd>  </dd>
+
 <dt><i>Other_ID_Start</i> (OIDS)</dt>
-<dd>  </dd>
+
 <dt><i>Other_Lowercase</i> (OLower)</dt>
-<dd>  </dd>
+
 <dt><i>Other_Math</i> (OMath)</dt>
-<dd>  </dd>
+
 <dt><i>Other_Uppercase</i> (OUpper)</dt>
 <dd> <p> Used by Unicode internally for generating other properties and not intended to be used stand-alone </p>
  </dd>
@@ -936,18 +929,18 @@ Alphabetic:<br/>
 <p> Below is a list of the files in the Unicode data base that Perl doesn&#8217;t currently use, along with very brief descriptions of their purposes. Some of the names of the files have been shortened from those that Unicode uses, in order to allow them to be distinguishable from similarly named files on file systems for which only the first 8 characters of a name are significant. </p>
 <dl>
 <dt><i>auxiliary/GraphemeBreakTest.html</i></dt>
-<dd>  </dd>
+
 <dt><i>auxiliary/LineBreakTest.html</i></dt>
-<dd>  </dd>
+
 <dt><i>auxiliary/SentenceBreakTest.html</i></dt>
-<dd>  </dd>
+
 <dt><i>auxiliary/WordBreakTest.html</i></dt>
 <dd> <p> Documentation of validation Tests </p>
  </dd>
 <dt><i>BidiCharacterTest.txt</i></dt>
-<dd>  </dd>
+
 <dt><i>BidiTest.txt</i></dt>
-<dd>  </dd>
+
 <dt><i>NormTest.txt</i></dt>
 <dd> <p> Validation Tests </p>
  </dd>

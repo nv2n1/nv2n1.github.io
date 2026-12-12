@@ -4,6 +4,7 @@ name: "stdexperimentalrangesrelation"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesrelation/"
+description: "std::experimental::ranges::Relation - std::experimental::ranges::Relation"
 ---
 
 std::experimental::ranges::Relation - std::experimental::ranges::Relation

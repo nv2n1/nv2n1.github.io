@@ -4,6 +4,7 @@ name: "dpkgconf"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgconf/"
+description: "Dpkg::Conf - parse dpkg configuration files"
 ---
 
 Dpkg::Conf - parse dpkg configuration files 
@@ -12,14 +13,14 @@ Dpkg::Conf - parse dpkg configuration files
 <h2>Functions</h2><dl COMPACT><dt>my $conf = Dpkg::Conf-&gt;new(%opts)
 </dt><dd>Create a new Dpkg::Conf object. Some options can be set through <tt>%opts:</tt> if allow_short evaluates to true (it defaults to false), then short options are allowed in the configuration file, they should be prepended with a single hyphen.
 </dd><dt>@$conf
-</dt><dd></dd><dt>@options = $conf-&gt;<i>get_options()</i>
+</dt><dt>@options = $conf-&gt;<i>get_options()</i>
 </dt><dd>Returns the list of options that can be parsed like <tt>@ARGV</tt>.
 </dd><dt>$conf-&gt;load($file)
 </dt><dd>Read options from a file. Return the number of options parsed.
 </dd><dt>$conf-&gt;parse($fh)
 </dt><dd>Parse options from a file handle. Return the number of options parsed.
 </dd><dt>$conf-&gt;filter(remove =&gt; $rmfunc)
-</dt><dd></dd><dt>$conf-&gt;filter(keep =&gt; $keepfunc)
+</dt><dt>$conf-&gt;filter(keep =&gt; $keepfunc)
 </dt><dd>Filter the list of options, either removing or keeping all those that return true when &amp;$rmfunc($option) or &amp;keepfunc($option) is called.
 </dd><dt>$string = $conf-&gt;output($fh)
 </dt><dd>Write the options in the given filehandle (if defined) and return a string representation of the content (that would be) written.

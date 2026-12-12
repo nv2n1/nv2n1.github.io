@@ -33,7 +33,7 @@ description: "xerbla_array.f –"
  }
  Providing XERBLA_ARRAY is not necessary for intercepting LAPACK
  errors. XERBLA_ARRAY calls XERBLA.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>SRNAME_ARRAY</i> </dd>
@@ -46,7 +46,7 @@ description: "xerbla_array.f –"
 <pre> INFO is INTEGER
  The position of the invalid parameter in the parameter list
  of the calling routine.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

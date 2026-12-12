@@ -4,6 +4,7 @@ name: "ncl_vect3"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_vect3/"
+description: "VECT3 - Defines the second and all subsequent points in a sequence of points connected by straight-line segments, the projections of which are to be drawn...."
 ---
 
 VECT3 - Defines the second and all subsequent points in a sequence of points connected by straight-line segments, the projections of which are to be drawn. (FRST3 is called for the first point in the sequence and VECT3 is called for the rest.)

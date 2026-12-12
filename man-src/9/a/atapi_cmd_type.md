@@ -13,8 +13,7 @@ description: "atapi_cmd_type – Determine ATAPI command type from SCSI opcode"
 <h2>Arguments</h2>
 <p><i>opcode</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI opcode</dd></dl>
+<dd>SCSI opcode</dd></dl>
 <h2>Description</h2>
 <p>Determine ATAPI command type from <i>opcode</i>. </p>
 <p> LOCKING: None.</p>

@@ -4,6 +4,7 @@ name: "ncl_vectors_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_vectors_params/"
+description: "Vectors_params - This document briefly describes all Vectors internal parameters."
 ---
 
 Vectors_params - This document briefly describes all Vectors internal parameters.
@@ -73,17 +74,17 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dd><dt>CLR - Array of GKS Color Indices - Integer Array
 </dt><dd>This parameter represents an array containing the GKS color index to use for coloring the vector when the scalar quantity is less than or equal to the threshold value with the same index in the TVL threshold value array. Depending on the settings of AST and ACM it may specify a set of fill color indexes, a set of line color indexes, or both. In order to access a particular element of the CLR array, you must first set the value of PAI, the parameter array index parameter, to the value of the array element's index. All elements of the array are set to one initially. Note that the Vectors utility makes no calls to set the GKS color representation (GSCR), nor ever modifies the contents of the CLR array; therefore you are responsible for creating a suitably graduated color palette and assigning the color index values into the CLR array, prior to calling VVECTR. Typically, assuming the desired RGB values have been previously stored in a 2 dimensional 3 x n array called RGB, you loop through the calls that set up the color representation and color index as in the following example for a fourteen color palette: 
  <pre> DO 100 I=1,14,1
-<br>
+<br/>
  CALL GSCR (1,I,RGB(1,I),RGB(2,I),RGB(3,I))
-<br>
+<br/>
  CALL VVSETI('PAI -- Parameter Array Index', I)
-<br>
+<br/>
  CALL VVSETI('CLR -- GKS Color Index', I)
-<br>
+<br/>
 100 CONTINUE</pre></dd><dd>See the descriptions of CTV, NLV, and TVL for details on configuring the vector coloring scheme.
 </dd><dt>CPM - Compatibility Mode - Integer
 </dt><dd>Controls the degree of compatibility between pre-Version 3.2 capabilities of the Vectors utility and later versions. You can independently control three behaviors using the nine settings provided:
-</dd><dl><dd></dd><dl><dt>&bull;
+</dd><dl><dl><dt>&bull;
 </dt><dd>use of VELVCT and VELVEC input parameters
 </dd><dt>&bull;
 </dt><dd>use of variables initialized in the VELDAT block data statement
@@ -110,7 +111,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
  (*) Old means EZVEC, VELVEC, VELVCT entry point; new, VVINIT/VVECTR. Only the first column applies to the VVINIT/VVECTR interface. See the velvct man page for more detailed emulation information.
 </dd><dt>CTV - Color Threshold Value Control - Integer
 </dt><dd>In conjunction with NLV, this parameter controls vector coloring and the setting of threshold values. The vectors may be colored based on on the vector magnitude or on the contents of a scalar array (VVINIT/VVECTR input argument, P). A table of supported options follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Action
 </dd><dt>-2
 </dt><dd>Color vector arrows based on scalar array data values; the user is responsible for setting up threshold level array, TVL
@@ -130,7 +131,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>If DPF is set to a non-zero value, and the optional vector magnitude labels are enabled, the magnitude values are scaled to fit in the range 1 to 999. The labels will contain 1 to 3 digits and no decimal point. Otherwise, the labels will consist of a number up to six characters long, including a decimal point. By default DPF is set to the value 1.
 </dd><dt>LBC - Vector Label Color - Integer
 </dt><dd>This parameter specifies the color to use for the optional vector magnitude labels, as follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Action
 </dd><dt>&lt; -1
 </dt><dd>Draw labels using the current GKS text color index
@@ -146,7 +147,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 
 </dd><dt>MAP - Map Transformation Code - Integer
 </dt><dd>MAP defines the transformation between the data and user coordinate space. Three MAP parameter codes are reserved for pre-defined transformations, as follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Mapping transformation
 </dd><dt>0 (default)
 </dt><dd>Identity transformation between data and user coordinates: array indices of U, V, and P are linearly related to data coordinates.
@@ -158,7 +159,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
  For all the predefined mappings, the linear relationship between the grid array indices and the data coordinate system is established using the four parameters, XC1, XCM, YC1, and YCN. The X parameters define a mapping for the first and last indices of the first dimension of the data arrays, and the Y parameters do the same for the second dimension. If MAP is set to a value of one, be careful to ensure that the SET parameter is given a value of zero, since the Ezmap routines require a specific user coordinate space for each projection type, and internally call the SET routine to define the user to NDC mapping. Otherwise, you may choose whether or not to issue a SET call prior to calling VVINIT, modifying the value of SET as required. See the description of the parameter, TRT, and the vvumxy man page for more information.
 </dd><dt>MNC - Minimum Vector Text Block Color - Integer
 </dt><dd>MNC specifies the color of the minimum vector graphical text output block as follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Action
 </dd><dt>&lt;-2
 </dt><dd>Both the vector arrow and the text are colored using the current text color index.
@@ -170,7 +171,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>The value of MNC is used as the color index for both the text and the vector arrow</dd></dl></dl><dd>See the description of MNT for more information about the minimum vector text block.
 </dd><dt>MNP - Minimum Vector Text Block Positioning Mode - Integer
 </dt><dd>This parameter allows you to justify the minimum vector text block, taken as a single unit, relative to the text block position established by the parameters, MNX and MNY. Nine positioning modes are available, as follows:
-</dd><dl><dd></dd><dl><dt>Mode
+</dd><dl><dl><dt>Mode
 </dt><dd>Justification
 </dd><dt>-4
 </dt><dd>The lower left corner of the text block is positioned at MNX, MNY.
@@ -202,7 +203,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>MNY establishes the Y coordinate of the minimum vector graphics text block as a fraction of the viewport height. Values less than 0.0 or greater than 1.0 are permissible and respectively represent regions below or above the viewport. The actual position of the block relative to MNY depends on the value assigned to MNP. See the descriptions of MNT and MNP for more information about the minimum vector text block. The default value of MNY is -0.01.
 </dd><dt>MSK - Mask To Area Map Flag - Integer
 </dt><dd>Use this parameter to control masking of vectors to an existing area map created by routines in the Areas utility. When MSK is greater than 0, masking is enabled and an the area map must be set up prior to the call to VVECTR. The area map array and, in addition, the name of a user-definable masked drawing routine, must be passed as input parameters to VVECTR. Various values of the MSK parameter have the following effects:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Effect
 </dd><dt>&lt;= 0 (default)
 </dt><dd>No masking of vectors.
@@ -212,7 +213,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>Low precision masking. ARGTAI is called internally to get the area identifiers for the vector base position point. Then the user-definable masked drawing subroutine is called to draw the vector. Vectors with nearby base points may encroach into the intended mask area.</dd></dl></dl><dd>See the man page vvudmv for further explanation of masked drawing of vectors
 </dd><dt>MXC - Maximum Vector Text Block Color - Integer
 </dt><dd>MXC specifies the color of the maximum vector graphical text output block as follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Action
 </dd><dt>&lt;-2
 </dt><dd>Both the vector arrow and the text are colored using the current text color index.
@@ -224,7 +225,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>The value of MXC is used as the color index for both the text and the vector arrow</dd></dl></dl><dd>See the description of MXT for more information about the maximum vector text block.
 </dd><dt>MXP - Maximum Vector Text Block Positioning Mode - Integer
 </dt><dd>This parameter allows you to justify the maximum vector text block, taken as a single unit, relative to the text block position established by the parameters, MXX and MXY. Nine positioning modes are available, as follows:
-</dd><dl><dd></dd><dl><dt>Mode
+</dd><dl><dl><dt>Mode
 </dt><dd>Justification
 </dd><dt>-4
 </dt><dd>The lower left corner of the text block is positioned at MXX, MXY.
@@ -264,7 +265,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dd><dd>The default value of PAI is one.
 </dd><dt>PLR - Polar Input Mode - Integer
 </dt><dd>When PLR is greater than zero, the vector component arrays are considered to contain the field data in polar coordinate form: the U array is treated as containing the vector magnitude and the V array as containing the vector angle. Be careful not to confuse the PLR parameter with the MAP parameter set to polar coordinate mode (2). The MAP parameter relates to the location of the vector, not its value. Here is a table of values for PLR:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Meaning
 </dd><dt>0 (default)
 </dt><dd>U and V arrays contain data in cartesian component form.
@@ -282,7 +283,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>Give SET the value 0 to inhibit the SET call VVINIT performs by default. Arguments 5-8 of a SET call made by the user must be consistent with the ranges of the user coordinates expected by Vectors. This is determined by the mapping from grid to data coordinates as specified by the values of the parameters XC1, XCM, YC1, YCN, and also by the mapping from data to user coordinates established by the MAP parameter. You must initialize Vectors with a call to VVINIT after modifying this parameter. The default value of SET is 1.
 </dd><dt>SPC - Special Color - Integer
 </dt><dd>SPC controls special value processing for the optional scalar data array used to color the vectors, as follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Effect
 </dd><dt>&lt; 0 (default)
 </dt><dd>The P scalar data array is not examined for special values.
@@ -292,7 +293,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>Vectors at P scalar array special value locations are drawn using color index SPC.</dd></dl></dl><dd>You must initialize Vectors with a call to VVINIT after modifying this parameter.
 </dd><dt>SVF - Special Value Flag - Integer
 </dt><dd>The special value flag controls special value processing for the U and V vector component data arrays. Special values may appear in either the U or V array or in both of them. Five different options are available (although the usefulness of some of the choices is debatable):
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Effect
 </dd><dt>0 (default)
 </dt><dd>Neither the U nor the V array is examined for special values
@@ -306,7 +307,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>Vectors with special values in both the U and V arrays are not drawn</dd></dl></dl><dd>The U and V special values are defined by setting parameters USV and VSV. You must initialize Vectors with a call to VVINIT after modifying this parameter.
 </dd><dt>TRT - Transformation Type - Integer
 </dt><dd>As currently implemented, TRT further qualifies the mapping transformation specified by the MAP parameter, as follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Effect
 </dd><dt>-1
 </dt><dd>Direction, magnitude, and location are all transformed. This option is not currently supported by any of the pre-defined coordinate system mappings.
@@ -330,11 +331,11 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
  When CTV is less than 0, you are responsible for assigning values to the elements of TVL yourself. To do this, first set the PAI parameter to the index of the threshold level element you want to define, then call VVSETR to set TVL to the appropriate threshold value for this element. Assuming the desired values have previously been stored in a array named TVALS, you could assign the threshold values for a fourteen level color palette using the following loop: 
 
  <pre> DO 100 I=1,14,1
-<br>
+<br/>
  CALL VVSETI(PAI -- Parameter Array Index, I)
-<br>
+<br/>
  CALL VVSETR(TVL -- Threshold Value, TVALS(I))
-<br>
+<br/>
 100 CONTINUE</pre></dd><dd>When CTV is greater than 0, Vectors assigns values into TVL itself. Each succeeding element value is greater than the preceding value by the value of the expression: 
 
  (maximum_data_value - minimum_data_value) / NLV
@@ -347,7 +348,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>If the parameter VRM is set to a value greater than 0.0, it supercedes the use of VHC to specify the reference magnitude. VRM allows greater flexibility in that it can be used to specify an arbitrary reference magnitude that need not be the maximum magnitude contained in the data set. VHC can still be used to set a high cutoff value -- no vectors with magnitude greater than the cutoff value will be displayed in the plot. 
 
  If VRM has its default value, 0.0, VHC specifies the reference maximum magnitude represented by an arrow of length VRL (as a fraction of the viewport width). The realized length of each individual vector in the plot is based on its magnitude relative to the reference maximum magnitude and, if VFR is non-zero, the reference minimum magnitude (as specified by VLC). Note that the reference maximum magnitude may be greater than the magnitude of any vector in the dataset. The effect of this parameter varies depending on its value, as follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Effect
 </dd><dt>&lt; 0.0
 </dt><dd>The absolute value of VHC unconditionally determines the reference maximum magnitude. Vectors in the dataset with magnitude greater than VHC are not displayed.
@@ -357,7 +358,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>The minimum of VHC and the vector with the greatest magnitude in the data set determines the reference maximum magnitude. Vectors in the dataset with magnitude greater than VHC are not displayed.</dd></dl></dl><dd>Typically, for direct comparison of the output of a series of plots, you would set VHC to a negative number, the absolute value of which is greater than any expected vector magnitude in the series. You can turn on Vectors statistics reporting using the parameter VST in order to see if any vectors in the datasets do exceed the maximum magnitude you have specified. See also the descriptions of the parameters VRM, VRL, DMX, VLC, and VFR.
 </dd><dt>VLC - Vector Low Cutoff Value - Real
 </dt><dd>Use this parameter to prevent vectors smaller than the specified magnitude from appearing in the output plot. VLC also specifies the reference minimum magnitude that is rendered at the size specified by the product of VRL and VFR (as a fraction of the viewport width), when VFR is greater than 0.0. Note that the reference minimum magnitude may be smaller than the magnitude of any vector in the dataset. The effect of this parameter varies depending on its value, as follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Effect
 </dd><dt>&lt; 0.0
 </dt><dd>The absolute value of VLC unconditionally determines the reference minimum magnitude. Vectors in the dataset with magnitude less than VLC do not appear.
@@ -386,7 +387,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>The parameter VPL has an effect only when SET is non-zero, specifying that Vectors should do the call to SET. It specifies a minimum boundary value for the left edge of the viewport in NDC space, and is constrained to a value between 0.0 and 1.0. It must be less than the value of the Viewport Right parameter, VPR. The actual value of the viewport left edge used in the plot may be greater than the value of VPL, depending on the setting of the Viewport Shape parameter, VPS. You must initialize Vectors with a call to VVINIT after modifying this parameter. The default value of VPL is 0.05.
 </dd><dt>VPO - Vector Positioning Mode - Integer
 </dt><dd>VPO specifies the position of the vector arrow in relation to the grid point location of the vector component data. Three settings are available, as follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Effect
 </dd><dt>&lt;0
 </dt><dd>The head of the vector arrow is placed at the grid point location
@@ -397,7 +398,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>The parameter VPR has an effect only when SET is non-zero, specifying that Vectors should do the call to SET. It specifies a maximum boundary value for the right edge of the viewport in NDC space, and is constrained to a value between 0.0 and 1.0. It must be greater than the value of the Viewport Left parameter, VPL. The actual value of the viewport right edge used in the plot may be less than the value of VPR, depending on the setting of the Viewport Shape parameter, VPS. You must initialize Vectors with a call to VVINIT after modifying this parameter. The default value of VPR is 0.95.
 </dd><dt>VPS - Viewport Shape - Real
 </dt><dd>The parameter VPS has an effect only when SET is non-zero, specifying that Vectors should do the call to SET; it specifies the desired viewport shape, as follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Effect
 </dd><dt>&lt;0.0
 </dt><dd>The absolute value of VPS specifies the shape to use for the viewport., as the ratio of the viewport width to its height,
@@ -427,27 +428,27 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>If VST is set to one, VVECTR writes a summary of its operation to the default logical output unit, including the number of vectors plotted, number of vectors rejected, minimum and maximum vector magnitudes, and if coloring the vectors according to data in the scalar array, the maximum and minimum scalar array values encountered. Here is a sample of the output: 
 
  <pre>VVECTR Statistics
-<br>
+<br/>
  Vectors plotted:906
-<br>
+<br/>
  Vectors rejected by mapping routine:0
-<br>
+<br/>
  Vectors under minimum magnitude:121
-<br>
+<br/>
  Vectors over maximum magnitude:0
-<br>
+<br/>
  Other zero length vectors:0
-<br>
+<br/>
  Rejected special values:62
-<br>
+<br/>
  Minimum plotted vector magnitude:9.94109E-02
-<br>
+<br/>
  Maximum plotted vector magnitude:1.96367
-<br>
+<br/>
  Minimum scalar value:-1.00000
-<br>
+<br/>
  Maximum scalar value:1.00000
-<br></pre></dd><dt>VSV - V Array Special Value - Real
+<br/></pre></dd><dt>VSV - V Array Special Value - Real
 </dt><dd>VSV is the V vector component array special value. It is a value outside the range of the normal data used to indicate that there is no valid data for this grid location. When SVF is set to 2 or 3, Vectors will not draw a vector whose V component has the special value. You must initialize Vectors with a call to VVINIT after modifying this parameter. It has a default value of 1.0 E12. 
 
 </dd><dt>WBA - Wind Barb Angle - Real
@@ -489,7 +490,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>If ZFC is greater or equal to zero, it specifies the GKS color index to use to color the Zero Field text block. Otherwise the Zero Field text block is colored using the current GKS text color index. The default value of ZFC is -1.
 </dd><dt>ZFP - Zero Field Text Block Positioning Mode - Integer
 </dt><dd>The ZFP parameter allows you to justify, using any of the 9 standard justification modes, the Zero Field text block unit with respect to the position established by the parameters, ZFX and ZFY The position modes are supported as follows:
-</dd><dl><dd></dd><dl><dt>Mode
+</dd><dl><dl><dt>Mode
 </dt><dd>Justification
 </dd><dt>-4
 </dt><dd>The lower left corner of the text block is positioned at ZFX, ZFY.

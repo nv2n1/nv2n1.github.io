@@ -24,8 +24,7 @@ Request function
 <dt><i>shape</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_POLY_SHAPE_COMPLEX</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_POLY_SHAPE_NONCONVEX</i></dt>
@@ -38,8 +37,7 @@ Request function
 <dt><i>coordinate_mode</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_COORD_MODE_ORIGIN</i></dt>
 <dd>Treats all coordinates as relative to the origin.</dd>
 <dt><i>XCB_COORD_MODE_PREVIOUS</i></dt>
@@ -50,8 +48,7 @@ Request function
 <dt><i>points_len</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_COORD_MODE_ORIGIN</i></dt>
 <dd>Treats all coordinates as relative to the origin.</dd>
 <dt><i>XCB_COORD_MODE_PREVIOUS</i></dt>
@@ -62,8 +59,7 @@ Request function
 <dt><i>points</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_COORD_MODE_ORIGIN</i></dt>
 <dd>Treats all coordinates as relative to the origin.</dd>
 <dt><i>XCB_COORD_MODE_PREVIOUS</i></dt>

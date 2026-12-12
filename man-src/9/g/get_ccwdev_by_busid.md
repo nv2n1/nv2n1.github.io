@@ -13,8 +13,7 @@ description: "get_ccwdev_by_busid – obtain device from a bus id"
 <h2>Arguments</h2>
 <p><i>cdrv</i></p>
 <dl>
-<dd>
-</dd><dd>driver the device is owned by</dd></dl>
+<dd>driver the device is owned by</dd></dl>
 <p> <i>bus_id</i></p>
 <dl>
 <dd>bus id of the device to be searched</dd></dl>

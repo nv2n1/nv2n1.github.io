@@ -4,6 +4,7 @@ name: "stdstrictweakorder"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstrictweakorder/"
+description: "std::StrictWeakOrder - std::StrictWeakOrder"
 ---
 
 std::StrictWeakOrder - std::StrictWeakOrder

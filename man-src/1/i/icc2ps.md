@@ -17,9 +17,9 @@ description: "icc2ps – little cms PostScript converter."
 <dl>
 <dt><code>-b </code></dt>
 <dd> Black point compensation (CRD only).</dd>
-<dt><code>-i&nbsp;<wbr></code><i>profile</i></dt>
+<dt><code>-i&nbsp;</code><i>profile</i></dt>
 <dd> Input profile: Generates Color Space Array (CSA).</dd>
-<dt><code>-o&nbsp;<wbr></code><i>profile</i></dt>
+<dt><code>-o&nbsp;</code><i>profile</i></dt>
 <dd> Output profile: Generates Color Rendering Dictionary(CRD).</dd>
 <dt><code>-t &lt;0,1,2,3&gt;</code></dt>
 <dd> Intent (0=Perceptual, 1=Colorimetric, 2=Saturation, 3=Absolute).</dd>

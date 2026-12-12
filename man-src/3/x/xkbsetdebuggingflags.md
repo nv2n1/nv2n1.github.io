@@ -11,12 +11,11 @@ description: "XkbSetDebuggingFlags – Change the values of any of the debug con
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbSetDebuggingFlags</code> <code>(Display *</code><i>display</i><code>,</code> <code>unsigned int </code><i>mask</i><code>,</code> <code>unsigned int </code><i>flags</i><code>,</code> <code>char *</code><i>msg</i><code>,</code> <code>unsigned int </code><i>ctrls_mask</i><code>,</code> <code>unsigned int </code><i>ctrls</i><code>,</code> <code>unsigned int *</code><i>ret_flags</i><code>,</code> <code>unsigned int *</code><i>ret_ctrls</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; display</i></dt>
-<dd>
-</dd><dd>connection to X server</dd>
+<dd>connection to X server</dd>
 <dt><i>&#8211; mask</i></dt>
 <dd>mask selecting debug output flags to change</dd>
 <dt><i>&#8211; flags</i></dt>

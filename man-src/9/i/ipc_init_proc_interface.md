@@ -4,6 +4,7 @@ name: "ipc_init_proc_interface"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ipc_init_proc_interface/"
+description: "ipc_init_proc_interface - create a proc interface for sysipc types using a seq_file interface."
 ---
 
 ipc_init_proc_interface - create a proc interface for sysipc types using a seq_file interface.
@@ -15,7 +16,7 @@ ipc_init_proc_interface - create a proc interface for sysipc types using a seq_f
 <h2>Arguments</h2>
 
 <i>path</i>
-<dl><dd></dd><dd>Path in procfs</dd></dl>
+<dl><dd>Path in procfs</dd></dl>
  
 
  <i>header</i>

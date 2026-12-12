@@ -11,7 +11,7 @@ description: "pbs_locjob – locate current location of a pbs batch job"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre>char *pbs_locjob(int connect, char&nbsp;<wbr>*job_id, char&nbsp;<wbr>*extend)</pre>
+<pre>char *pbs_locjob(int connect, char&nbsp;*job_id, char&nbsp;*extend)</pre>
 <h2>Description</h2>
 <p>Issue a batch request to locate a batch job. If the server currently manages the batch job, or knows which server does currently manage the job, it will reply with the location of the job. </p>
 <p> A <i>Locate Job</i> batch request is generated and sent to the server over the connection specified by <i> which is the return value of </i><code>pbs_connect</code>(). </p>

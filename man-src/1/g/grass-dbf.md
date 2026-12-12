@@ -4,6 +4,7 @@ name: "grass-dbf"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-grass-dbf/"
+description: "grass-dbf(1) Linux manual page"
 ---
 
 <h2>Defining the DBF driver</h2>
@@ -24,65 +25,65 @@ url: "/docs/linux/man/1-grass-dbf/"
 
  
  
-&nbsp;<wbr>&nbsp;<wbr>ALTER TABLE table ADD&nbsp;<wbr>[COLUMN]&nbsp;<wbr>columndef 
+&nbsp;&nbsp;ALTER TABLE table ADD&nbsp;[COLUMN]&nbsp;columndef 
  
-&nbsp;<wbr>&nbsp;<wbr>ALTER TABLE table DROP COLUMN colname 
+&nbsp;&nbsp;ALTER TABLE table DROP COLUMN colname 
  
-&nbsp;<wbr>&nbsp;<wbr>CREATE TABLE table&nbsp;<wbr>(&nbsp;<wbr>columndefs&nbsp;<wbr>) 
+&nbsp;&nbsp;CREATE TABLE table&nbsp;(&nbsp;columndefs&nbsp;) 
  
-&nbsp;<wbr>&nbsp;<wbr>DROP TABLE table 
+&nbsp;&nbsp;DROP TABLE table 
  
-&nbsp;<wbr>&nbsp;<wbr>SELECT columns FROM table 
+&nbsp;&nbsp;SELECT columns FROM table 
  
-&nbsp;<wbr>&nbsp;<wbr>SELECT columns FROM table WHERE condition 
+&nbsp;&nbsp;SELECT columns FROM table WHERE condition 
  
-&nbsp;<wbr>&nbsp;<wbr>DELETE FROM table 
+&nbsp;&nbsp;DELETE FROM table 
  
-&nbsp;<wbr>&nbsp;<wbr>DELETE FROM table WHERE condition 
+&nbsp;&nbsp;DELETE FROM table WHERE condition 
  
-&nbsp;<wbr>&nbsp;<wbr>INSERT INTO table VALUES&nbsp;<wbr>(value1[,value2,...]) 
+&nbsp;&nbsp;INSERT INTO table VALUES&nbsp;(value1[,value2,...]) 
  
-&nbsp;<wbr>&nbsp;<wbr>INSERT INTO table&nbsp;<wbr>(&nbsp;<wbr>column1[,column2,...]&nbsp;<wbr>)&nbsp;<wbr>VALUES&nbsp;<wbr>(value1[,value2,...]) 
+&nbsp;&nbsp;INSERT INTO table&nbsp;(&nbsp;column1[,column2,...]&nbsp;)&nbsp;VALUES&nbsp;(value1[,value2,...]) 
  
-&nbsp;<wbr>&nbsp;<wbr>UPDATE table SET assignment1[,assignment2,...] 
+&nbsp;&nbsp;UPDATE table SET assignment1[,assignment2,...] 
  
-&nbsp;<wbr>&nbsp;<wbr>UPDATE table SET assignment1[,assignment2,...]&nbsp;<wbr>WHERE condition 
+&nbsp;&nbsp;UPDATE table SET assignment1[,assignment2,...]&nbsp;WHERE condition 
 
 <h2>Operators available in conditions</h2>
 
  
  
-&nbsp;<wbr>&nbsp;<wbr>&quot;=&quot;&nbsp;<wbr>&nbsp;<wbr>: equal 
+&nbsp;&nbsp;&quot;=&quot;&nbsp;&nbsp;: equal 
  
-&nbsp;<wbr>&nbsp;<wbr>&quot;&lt;&quot;&nbsp;<wbr>&nbsp;<wbr>: smaller than 
+&nbsp;&nbsp;&quot;&lt;&quot;&nbsp;&nbsp;: smaller than 
  
-&nbsp;<wbr>&nbsp;<wbr>&quot;&lt;=&quot;&nbsp;<wbr>: smaller/equal than 
+&nbsp;&nbsp;&quot;&lt;=&quot;&nbsp;: smaller/equal than 
  
-&nbsp;<wbr>&nbsp;<wbr>&quot;&gt;&quot;&nbsp;<wbr>&nbsp;<wbr>: larger than 
+&nbsp;&nbsp;&quot;&gt;&quot;&nbsp;&nbsp;: larger than 
  
-&nbsp;<wbr>&nbsp;<wbr>&quot;&gt;=&quot;&nbsp;<wbr>: larger/equal than 
+&nbsp;&nbsp;&quot;&gt;=&quot;&nbsp;: larger/equal than 
  
-&nbsp;<wbr>&nbsp;<wbr>&quot;&lt;&gt;&quot;&nbsp;<wbr>: not equal 
+&nbsp;&nbsp;&quot;&lt;&gt;&quot;&nbsp;: not equal 
  
-&nbsp;<wbr>&nbsp;<wbr>&quot;~&quot;&nbsp;<wbr>&nbsp;<wbr>: Substring matching&nbsp;<wbr>&nbsp;<wbr>(non-standard SQL) 
+&nbsp;&nbsp;&quot;~&quot;&nbsp;&nbsp;: Substring matching&nbsp;&nbsp;(non-standard SQL) 
  
-&nbsp;<wbr>&nbsp;<wbr>&quot;%&quot;&nbsp;<wbr>&nbsp;<wbr>: Substring matching&nbsp;<wbr>&nbsp;<wbr>(limited functionality) 
+&nbsp;&nbsp;&quot;%&quot;&nbsp;&nbsp;: Substring matching&nbsp;&nbsp;(limited functionality) 
  
 
  
-&nbsp;<wbr>Arithmetic expressions using constants and field values are allowed&nbsp;<wbr> in condition clauses and in the RHS of assignments. Usual precedence rules and bracketing (using '(' and ')') are supported. Type conversion is performed if necessary (experimental). 
+&nbsp;Arithmetic expressions using constants and field values are allowed&nbsp; in condition clauses and in the RHS of assignments. Usual precedence rules and bracketing (using '(' and ')') are supported. Type conversion is performed if necessary (experimental). 
 
  
-&nbsp;<wbr>Aggregate functions&nbsp;<wbr>(sum, count, min, max,...)&nbsp;<wbr>are NOT currently supported&nbsp;<wbr> in SELECT clauses. 
+&nbsp;Aggregate functions&nbsp;(sum, count, min, max,...)&nbsp;are NOT currently supported&nbsp; in SELECT clauses. 
 
  
-&nbsp;<wbr>Mathematic functions&nbsp;<wbr>(sin, cos, exp, log,...)&nbsp;<wbr>are NOT currently supported&nbsp;<wbr> in expressions. 
+&nbsp;Mathematic functions&nbsp;(sin, cos, exp, log,...)&nbsp;are NOT currently supported&nbsp; in expressions. 
 
  
-&nbsp;<wbr>Conditions allow boolean expressions using the AND, OR and NOT operators,&nbsp;<wbr> with the usual precedence rules. 
+&nbsp;Conditions allow boolean expressions using the AND, OR and NOT operators,&nbsp; with the usual precedence rules. 
 
  
-&nbsp;<wbr>NULLs can be tested by&nbsp;<wbr>'colname IS NULL'&nbsp;<wbr>in conditions. The negation is&nbsp;<wbr>'colname NOT NULL'.
+&nbsp;NULLs can be tested by&nbsp;'colname IS NULL'&nbsp;in conditions. The negation is&nbsp;'colname NOT NULL'.
 
 <h2>ERROR MESSAGES</h2>
 

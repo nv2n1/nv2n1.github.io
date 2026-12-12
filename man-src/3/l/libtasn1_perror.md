@@ -26,6 +26,5 @@ description: "libtasn1_perror – prints a string to stderr with a description o
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>libtasn1</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>libtasn1</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info libtasn1</code></dd></dl>
+<dd> <code>info libtasn1</code></dd></dl>
 <p> should give you access to the complete manual. </p>

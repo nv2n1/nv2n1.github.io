@@ -21,9 +21,9 @@ description: "Mucous – Python / Curses client for museek"
 <dd> Use a different config file.</dd>
 <dt><code>-l &lt;</code><i>directory</i>&gt;, &#8211;log &lt;<i>directory</i>&gt;</dt>
 <dd> Use a different chat log directory.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Display Version and exit.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display Help and exit. </dd>
 </dl>
 <h2>EXAMPLE</h2>
@@ -43,19 +43,19 @@ description: "Mucous – Python / Curses client for museek"
 <h2>FILES</h2>
 <dl>
 <dt>
-&nbsp;<wbr><i>~/.mucous/config</i></dt>
+&nbsp;<i>~/.mucous/config</i></dt>
 <dd> The default location for the <code>mucous</code> config file.</dd>
 <dt>
-&nbsp;<wbr><i>~/.mucous/logs/</i></dt>
+&nbsp;<i>~/.mucous/logs/</i></dt>
 <dd> The default directory for chat logs.</dd>
 <dt>
-&nbsp;<wbr><i>~/.mucous/logs/room/</i></dt>
+&nbsp;<i>~/.mucous/logs/room/</i></dt>
 <dd> The directory where chat room logs are stored.</dd>
 <dt>
-&nbsp;<wbr><i>~/.mucous/logs/private/</i></dt>
+&nbsp;<i>~/.mucous/logs/private/</i></dt>
 <dd> The directory where private chat logs are stored.</dd>
 <dt>
-&nbsp;<wbr><i>~/.mucous/$USER.image</i></dt>
+&nbsp;<i>~/.mucous/$USER.image</i></dt>
 <dd> The file where a user&#8217;s userinfo image is saved.</dd></dl>
 <h2>AUTHORS</h2>
 <p> daelstorm &lt;daelstorm [at] gmail.com&gt;</p>

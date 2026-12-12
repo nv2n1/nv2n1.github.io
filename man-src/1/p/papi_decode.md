@@ -5,6 +5,7 @@ name: "papi_decode"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-papi_decode/"
+description: "papi_decode - papi_decode utility. file decode.c"
 ---
 
 papi_decode - papi_decode utility. 

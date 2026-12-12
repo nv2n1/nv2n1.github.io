@@ -4,6 +4,7 @@ name: "pci_reset_bus"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_reset_bus/"
+description: "pci_reset_bus - reset a PCI bus"
 ---
 
 pci_reset_bus - reset a PCI bus
@@ -15,7 +16,7 @@ pci_reset_bus - reset a PCI bus
 <h2>Arguments</h2>
 
 <i>bus</i>
-<dl><dd></dd><dd>top level PCI bus to reset</dd></dl>
+<dl><dd>top level PCI bus to reset</dd></dl>
 
 <h2>Description</h2>
 

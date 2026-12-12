@@ -5,6 +5,7 @@ name: "perlopenbsd"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlopenbsd/"
+description: "perlopenbsd - Perl version 5 on OpenBSD systems"
 ---
 
 perlopenbsd - Perl version 5 on OpenBSD systems 

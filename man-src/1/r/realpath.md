@@ -10,31 +10,31 @@ description: "realpath – print the resolved path"
 
 <p> realpath &#8211; print the resolved path </p>
 <h2>SYNOPSIS</h2>
-<p> <code>realpath</code> [<i>,OPTION/</i>]&#8230; <i>,FILE/</i>&#8230;</p>
+<p> <code>realpath</code> [<i>OPTION</i>]&#8230; <i>FILE</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Print the resolved absolute file name; all but the last component must exist</p>
 <dl>
-<dt><code>-e</code>, <code>&#8211;canonicalize-existing</code></dt>
+<dt><code>-e</code>, <code>--canonicalize-existing</code></dt>
 <dd> all components of the path must exist</dd>
-<dt><code>-m</code>, <code>&#8211;canonicalize-missing</code></dt>
+<dt><code>-m</code>, <code>--canonicalize-missing</code></dt>
 <dd> no path components need exist or be a directory</dd>
-<dt><code>-L</code>, <code>&#8211;logical</code></dt>
+<dt><code>-L</code>, <code>--logical</code></dt>
 <dd> resolve &#8216;..&#8217; components before symlinks</dd>
-<dt><code>-P</code>, <code>&#8211;physical</code></dt>
+<dt><code>-P</code>, <code>--physical</code></dt>
 <dd> resolve symlinks as encountered (default)</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> suppress most error messages</dd>
-<dt><code>&#8211;relative-to</code>=<i>,DIR/</i></dt>
+<dt><code>--relative-to</code>=<i>DIR</i></dt>
 <dd> print the resolved path relative to DIR</dd>
-<dt><code>&#8211;relative-base</code>=<i>,DIR/</i></dt>
+<dt><code>--relative-base</code>=<i>DIR</i></dt>
 <dd> print absolute paths unless paths below DIR</dd>
-<dt><code>-s</code>, <code>&#8211;strip</code>, <code>&#8211;no-symlinks</code></dt>
+<dt><code>-s</code>, <code>--strip</code>, <code>--no-symlinks</code></dt>
 <dd> don&#8217;t expand symlinks</dd>
-<dt><code>-z</code>, <code>&#8211;zero</code></dt>
+<dt><code>-z</code>, <code>--zero</code></dt>
 <dd> end each output line with NUL, not newline</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Padraig Brady.</p>

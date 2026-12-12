@@ -11,12 +11,11 @@ description: "XkbChangeEnabledControls – Manipulates the EnabledControls contr
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbChangeEnabledControls</code> <code>(Display *</code><i>dpy</i><code>,</code> <code>unsigned int </code><i>device_spec</i><code>,</code> <code>unsigned int </code><i>mask</i><code>,</code> <code>unsigned int </code><i>values</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; dpy</i></dt>
-<dd>
-</dd><dd>connection to X server</dd>
+<dd>connection to X server</dd>
 <dt><i>&#8211; device_spec</i></dt>
 <dd>&nbsp;keyboard device to modify</dd>
 <dt><i>&#8211; mask</i></dt>

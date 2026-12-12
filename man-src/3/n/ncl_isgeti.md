@@ -4,6 +4,7 @@ name: "ncl_isgeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_isgeti/"
+description: "ISGETI - Gets the current values of internal parameters of type INTEGER."
 ---
 
 ISGETI - Gets the current values of internal parameters of type INTEGER. 

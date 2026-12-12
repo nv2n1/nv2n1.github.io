@@ -4,6 +4,7 @@ name: "strspn"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-strspn/"
+description: "strspn - Calculate the length of the initial substring of s which only contain letters in accept"
 ---
 
 strspn - Calculate the length of the initial substring of <i>s</i> which only contain letters in <i>accept</i>
@@ -15,7 +16,7 @@ strspn - Calculate the length of the initial substring of <i>s</i> which only co
 <h2>Arguments</h2>
 
 <i>s</i>
-<dl><dd></dd><dd>The string to be searched</dd></dl>
+<dl><dd>The string to be searched</dd></dl>
  
 
  <i>accept</i>

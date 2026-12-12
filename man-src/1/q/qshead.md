@@ -5,6 +5,7 @@ name: "qshead"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-qshead/"
+description: "qshead - an utility reading from stdin and printing all lines to stdout until reaching the defined pattern."
 ---
 
 qshead - an utility reading from stdin and printing all lines to stdout until reaching the defined pattern. 

@@ -4,6 +4,7 @@ name: "rdma_resolve_route"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_resolve_route/"
+description: "rdma_resolve_route - Resolve the route information needed to establish a connection."
 ---
 
 rdma_resolve_route - Resolve the route information needed to establish a connection.

@@ -49,8 +49,8 @@ description: "lg.conf – looking glass configuration file"
 <dd>Defines the URL of a style sheet to be used for HTML formatting.</dd>
 <dt><code>PATH</code></dt>
 <dd>Is a colon separated list of directory pathnames in the file system where rancid&#8217;s login scripts, <i><a href="/docs/linux/man/1-clogin/">clogin</a></i>(1) etc.) and programs needed within these, such as <i><a href="/docs/linux/man/1-telnet/">telnet</a></i>(1), are located. Its value is set by configure. Should it be necessary to modify PATH, note that it must include $BASEDIR/bin (see above).</dd>
-<dt>Queries<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&#8230;&#8230;&#8230;&#8230;&#8230;&#8230;&#8230;&#8230;&#8230;&#8230;&#8230;..</dt>
-<dd></dd></dl>
+<dt>Queries<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&#8230;&#8230;&#8230;&#8230;&#8230;&#8230;&#8230;&#8230;&#8230;&#8230;&#8230;..</dt>
+</dl>
 <h2>Environment</h2>
 <dl>
 <dt><code>LG_CONF</code></dt>

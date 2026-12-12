@@ -24,15 +24,11 @@ description: "conky – A system monitor for X originally based on the torsmo co
 <p> Example to compile and run Conky with all optional components (note that some configure options may differ for your system):</p>
 <dl>
 <dt><code>sh autogen.sh</code> <code># Only required if building from the git repo</code></dt>
-<dd>
-</dd><dt><code>./configure</code> <code>&#8211;prefix=/usr &#8211;mandir=/usr/share/man &#8211;infodir=/usr/share/info &#8211;datadir=/usr/share &#8211;sysconfdir=/etc &#8211;localstatedir=/var/lib &#8211;disable-own-window &#8211;enable-audacious[=yes|no|legacy] &#8211;enable-bmpx &#8211;disable-hddtemp &#8211;disable-mpd &#8211;enable-xmms2 &#8211;disable-portmon &#8211;disable-network &#8211;enable-debug &#8211;disable-x11 &#8211;disable-double-buffer &#8211;disable-xdamage &#8211;disable-xft</code></dt>
-<dd>
-</dd><dt><code>make</code></dt>
-<dd>
-</dd><dt><code>make install</code> <code># Optional</code></dt>
-<dd>
-</dd><dt><code>src/conky</code></dt>
-<dd></dd></dl>
+<dt><code>./configure</code> <code>--prefix=/usr --mandir=/usr/share/man --infodir=/usr/share/info --datadir=/usr/share --sysconfdir=/etc --localstatedir=/var/lib --disable-own-window --enable-audacious[=yes|no|legacy] --enable-bmpx --disable-hddtemp --disable-mpd --enable-xmms2 --disable-portmon --disable-network --enable-debug --disable-x11 --disable-double-buffer --disable-xdamage --disable-xft</code></dt>
+<dt><code>make</code></dt>
+<dt><code>make install</code> <code># Optional</code></dt>
+<dt><code>src/conky</code></dt>
+</dl>
 <p> Conky has been tested to be compatible with C99 C, however it has not been tested with anything other than gcc, and is not guaranteed to work with other compilers. </p>
 <h2>YOU SHOULD KNOW</h2>
 <p> Conky is generally very good on resources. That said, the more you try to make Conky do, the more resources it is going to consume. </p>
@@ -40,37 +36,37 @@ description: "conky – A system monitor for X originally based on the torsmo co
 <h2>OPTIONS</h2>
 <p> Command line options override configurations defined in configuration file.</p>
 <dl>
-<dt><code>-v | -V | &#8211;version</code></dt>
+<dt><code>-v | -V | --version</code></dt>
 <dd> Prints version and exits </dd>
-<dt><code>-q | &#8211;quiet</code></dt>
+<dt><code>-q | --quiet</code></dt>
 <dd> Run Conky in &#8216;quiet mode&#8217; (ie. no output) </dd>
-<dt><code>-D | &#8211;debug</code></dt>
+<dt><code>-D | --debug</code></dt>
 <dd> Increase debugging output, ie. -DD for more debugging </dd>
-<dt><code>-a | &#8211;alignment=</code> <code>ALIGNMENT</code></dt>
+<dt><code>-a | --alignment=</code> <code>ALIGNMENT</code></dt>
 <dd> Text alignment on screen, {top,bottom,middle}_{left,right,middle} or none. Can also be abbreviated with first chars of position, ie. tr for top_right. </dd>
-<dt><code>-b | &#8211;double-buffer</code></dt>
+<dt><code>-b | --double-buffer</code></dt>
 <dd> Use double buffering (eliminates &quot;flicker&quot;) </dd>
-<dt><code>-c | &#8211;config=</code> <code>FILE</code></dt>
+<dt><code>-c | --config=</code> <code>FILE</code></dt>
 <dd> Config file to load instead of $HOME/.conkyrc </dd>
-<dt><code>-C | &#8211;print-config</code></dt>
+<dt><code>-C | --print-config</code></dt>
 <dd> Print builtin default config to stdout. See also the section EXAMPLES for more information. </dd>
-<dt><code>-d | &#8211;daemonize</code></dt>
+<dt><code>-d | --daemonize</code></dt>
 <dd> Daemonize Conky, aka fork to background </dd>
-<dt><code>-f | &#8211;font=</code> <code>FONT</code></dt>
+<dt><code>-f | --font=</code> <code>FONT</code></dt>
 <dd> Font to use </dd>
-<dt><code>-h | &#8211;help</code></dt>
+<dt><code>-h | --help</code></dt>
 <dd> Prints command line help and exits </dd>
-<dt><code>-o | &#8211;own-window</code></dt>
+<dt><code>-o | --own-window</code></dt>
 <dd> Create own window to draw </dd>
-<dt><code>-t | &#8211;text=</code> <code>TEXT</code></dt>
+<dt><code>-t | --text=</code> <code>TEXT</code></dt>
 <dd> Text to render, remember single quotes, like -t &#8216; $uptime &#8216; </dd>
-<dt><code>-p | &#8211;pause=</code> <code>SECONDS</code></dt>
+<dt><code>-p | --pause=</code> <code>SECONDS</code></dt>
 <dd> Time to pause before actually starting Conky </dd>
-<dt><code>-u | &#8211;interval=</code> <code>SECONDS</code></dt>
+<dt><code>-u | --interval=</code> <code>SECONDS</code></dt>
 <dd> Update interval </dd>
-<dt><code>-w | &#8211;window-id=</code> <code>WIN_ID</code></dt>
+<dt><code>-w | --window-id=</code> <code>WIN_ID</code></dt>
 <dd> Window id to draw </dd>
-<dt><code>-X | &#8211;display=</code> <code>DISPLAY</code></dt>
+<dt><code>-X | --display=</code> <code>DISPLAY</code></dt>
 <dd> X11 display to use </dd>
 <dt><code>-x</code> <code>X_COORDINATE</code></dt>
 <dd> X position </dd>

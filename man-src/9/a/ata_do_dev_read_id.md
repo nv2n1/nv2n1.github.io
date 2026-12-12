@@ -13,8 +13,7 @@ description: "ata_do_dev_read_id – default ID read method"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device</dd></dl>
+<dd>device</dd></dl>
 <p> <i>tf</i></p>
 <dl>
 <dd>proposed taskfile</dd></dl>

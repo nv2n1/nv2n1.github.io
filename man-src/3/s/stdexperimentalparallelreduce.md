@@ -4,6 +4,7 @@ name: "stdexperimentalparallelreduce"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalparallelreduce/"
+description: "std::experimental::parallel::reduce - std::experimental::parallel::reduce"
 ---
 
 std::experimental::parallel::reduce - std::experimental::parallel::reduce
@@ -85,9 +86,9 @@ O(last - first) applications of binary_op.
  
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* if policy is parallel_vector_execution_policy, std::terminate is called 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* if policy is sequential_execution_policy or parallel_execution_policy, the algorithm exits with an exception_list containing all uncaught exceptions. If there was only one uncaught exception, the algorithm may rethrow it without wrapping in exception_list. It is unspecified how much work the algorithm will perform before returning after the first exception was encountered. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* if policy is some other type, the behavior is implementation-defined 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* if policy is parallel_vector_execution_policy, std::terminate is called 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* if policy is sequential_execution_policy or parallel_execution_policy, the algorithm exits with an exception_list containing all uncaught exceptions. If there was only one uncaught exception, the algorithm may rethrow it without wrapping in exception_list. It is unspecified how much work the algorithm will perform before returning after the first exception was encountered. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* if policy is some other type, the behavior is implementation-defined 
 
  
 
@@ -138,15 +139,15 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;std::accumulate result 5000003.50000 took 12.7365 ms 
-&nbsp;<wbr>&nbsp;parallel::reduce result 5000003.50000 took 5.06423 ms
+&nbsp;&nbsp;std::accumulate result 5000003.50000 took 12.7365 ms 
+&nbsp;&nbsp;parallel::reduce result 5000003.50000 took 5.06423 ms
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sums up a range of elements 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sums up a range of elements 
 accumulate <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;applies a function to a range of elements 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applies a function to a range of elements 
 transform <i>(function template)</i> 
 transform_reduce applies a functor, then reduces out of order 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 (parallelism TS) 

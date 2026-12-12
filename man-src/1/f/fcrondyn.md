@@ -5,6 +5,7 @@ name: "fcrondyn"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fcrondyn/"
+description: "fcrondyn - dialog dyn-amically with a running fcron daemon"
 ---
 
 fcrondyn - dialog dyn-amically with a running fcron daemon 
@@ -52,8 +53,7 @@ fcrondyn - dialog dyn-amically with a running fcron daemon
  <b>Fcrondyn</b>'s command syntax is the following: 
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <b>command</b> <i>arg1</i> <i>arg2</i> [...]</dd></dl>
  
 
@@ -72,12 +72,10 @@ fcrondyn - dialog dyn-amically with a running fcron daemon
  Last, but not least, the following commands are recognized (optional arguments are between []): &quot;VALID FCRONDYN'S COMMANDS&quot;
 <dl>
 <dt><b>help</b>
-</dt><dd>
-</dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd> Print an help message about fcrondyn's commands.
 </dd><dt><b>quit</b>
-</dt><dd>
-</dd><dt><b>q</b>
+</dt><dt><b>q</b>
 </dt><dd> In interactive mode, quit fcrondyn.
 </dd><dt><b>ls [user]</b>
 </dt><dd> List all jobs of user. When <b>ls</b> is run by root, all users are listed unless a user name is given as argument. See below for some explanations about the fields used by <b>ls*</b> commands.

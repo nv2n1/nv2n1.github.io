@@ -15,19 +15,19 @@ description: "dpkg-vendor – queries information about distribution vendors"
 <p> <code>dpkg-vendor</code> is a tool to query information about vendors listed in <code>/etc/dpkg/origins</code>. <code>/etc/dpkg/origins/default</code> contains information about the current vendor.</p>
 <h2>COMMANDS</h2>
 <dl>
-<dt><code>&#8211;is</code> <i>vendor</i></dt>
+<dt><code>--is</code> <i>vendor</i></dt>
 <dd> Exits with <code>0</code> if the current vendor is <i>vendor</i>. Otherwise exits with <code>1</code>.</dd>
-<dt><code>&#8211;derives-from</code> <i>vendor</i></dt>
+<dt><code>--derives-from</code> <i>vendor</i></dt>
 <dd> Exits with <code>0</code> if the current vendor distribution is a derivative of <i>vendor</i>, otherwise exits with <code>1</code>. It uses the <code>Parent</code> field to browse all ancestors of the current vendor.</dd>
-<dt><code>&#8211;query</code> <i>field</i></dt>
+<dt><code>--query</code> <i>field</i></dt>
 <dd> Print on standard output the value of the vendor-specific <i>field</i> for the current vendor.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show the usage message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version and exit.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;vendor</code> <i>vendor</i></dt>
+<dt><code>--vendor</code> <i>vendor</i></dt>
 <dd> Assumes the current vendor is <i>vendor</i> instead of discovering it with the <code>DEB_VENDOR</code> environment variable or <code>/etc/dpkg/origins/default</code>.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>

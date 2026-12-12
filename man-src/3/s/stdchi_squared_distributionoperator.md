@@ -4,6 +4,7 @@ name: "stdchi_squared_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchi_squared_distributionoperator/"
+description: "std::chi_squared_distribution<RealType>::operator() - std::chi_squared_distribution<RealType>::operator()"
 ---
 
 std::chi_squared_distribution&lt;RealType&gt;::operator() - std::chi_squared_distribution&lt;RealType&gt;::operator()

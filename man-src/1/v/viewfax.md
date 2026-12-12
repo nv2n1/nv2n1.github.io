@@ -20,7 +20,7 @@ description: "viewfax – display fax files in an X11 window"
 <dl>
 <dt><code>h or Help</code></dt>
 <dd> displays a page of help information. Type &#8216;q&#8217; to return to the original document.</dd>
-<dt><code>p or Prior or PgUP or &#8211; or BackSpace</code></dt>
+<dt><code>p or Prior or PgUP or -- or BackSpace</code></dt>
 <dd> displays the previous page from the command-line list.</dd>
 <dt><code>n or Next or PgDn or + or space</code></dt>
 <dd> displays the next page from the command-line list.</dd>
@@ -103,7 +103,7 @@ description: "viewfax – display fax files in an X11 window"
 <dt><code>VIEWFAX_EDIT</code></dt>
 <dd> Defines a command that will calls an editor on one or more fax pages. </dd>
 </dl>
-<p> These two variables are optional. If a variable is undefined, the corresponding keyboard command is ignored. If the variable is defined, it should contain the name of a command or executable script that performs the desired function. The command should process a single page if called with a -p&nbsp;<wbr><i>page-number</i> argument. Alternatively, if can be called with just a list of filenames, meaning that all pages should be processed. </p>
+<p> These two variables are optional. If a variable is undefined, the corresponding keyboard command is ignored. If the variable is defined, it should contain the name of a command or executable script that performs the desired function. The command should process a single page if called with a -p&nbsp;<i>page-number</i> argument. Alternatively, if can be called with just a list of filenames, meaning that all pages should be processed. </p>
 <p> Here is an oversimplified example of a print command. Note that it assumes that the format is tiff and will fail when handed a raw fax file. </p>
 <pre><code>
   VIEWFAX_PRINT=printfax

@@ -4,6 +4,7 @@ name: "stdchronomonth_day_lastok"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronomonth_day_lastok/"
+description: "std::chrono::month_day_last::ok - std::chrono::month_day_last::ok"
 ---
 
 std::chrono::month_day_last::ok - std::chrono::month_day_last::ok

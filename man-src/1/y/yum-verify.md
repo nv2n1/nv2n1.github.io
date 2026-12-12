@@ -29,27 +29,23 @@ description: "yum verify plugin"
 <h2>GENERAL OPTIONS</h2>
 <p> These are the options added to yum that are available in the verify commands. They are: </p>
 <dl>
-<dt><code>&#8211;verify-filenames</code></dt>
+<dt><code>--verify-filenames</code></dt>
 <dd> This option is used to limit the filenames that the packages will perform verification.</dd>
-<dt><code>&#8211;verify-configuration-files</code></dt>
+<dt><code>--verify-configuration-files</code></dt>
 <dd> This option is only useful in the generic verify command, and will enable/disable verification of files that are tagged as configuration files.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To do the same as rpm -Va, use:</p>
 <dl>
-<dt>
-</dt><dd> yum verify-rpm</dd></dl>
+<dd> yum verify-rpm</dd></dl>
 <p> To verify the packages starting with the name yum, use:</p>
 <dl>
-<dt>
-</dt><dd> yum verify &#8216;yum*&#8217;</dd></dl>
+<dd> yum verify &#8216;yum*&#8217;</dd></dl>
 <p> To verify the binaries that are in a bin directory, use:</p>
 <dl>
-<dt>
-</dt><dd> yum verify &#8211;verify-filenames=&#8217;*bin/*&#8217;</dd></dl>
+<dd> yum verify &#8211;verify-filenames=&#8217;*bin/*&#8217;</dd></dl>
 <p> To verify all include files, Eg. for multilib problems, use:</p>
 <dl>
-<dt>
-</dt><dd> yum verify-all &#8211;verify-filenames=&#8217;/usr/include/*&#8217; </dd>
+<dd> yum verify-all &#8211;verify-filenames=&#8217;/usr/include/*&#8217; </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <pre>

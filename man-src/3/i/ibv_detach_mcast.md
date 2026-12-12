@@ -5,6 +5,7 @@ name: "ibv_detach_mcast"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_detach_mcast/"
+description: "ibv_attach_mcast, ibv_detach_mcast - attach and detach a queue pair (QPs) to/from a multicast group"
 ---
 
 ibv_attach_mcast, ibv_detach_mcast - attach and detach a queue pair (QPs) to/from a multicast group 
@@ -12,8 +13,7 @@ ibv_attach_mcast, ibv_detach_mcast - attach and detach a queue pair (QPs) to/fro
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 int ibv_attach_mcast(struct ibv_qp *qp, const union ibv_gid *gid, uint16_t lid);
 int ibv_detach_mcast(struct ibv_qp *qp, const union ibv_gid *gid, uint16_t lid);

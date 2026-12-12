@@ -10,7 +10,7 @@ description: "dh_movefiles – move files out of debian/tmp into subpackages"
 
 <p> dh_movefiles &#8211; move files out of debian/tmp into subpackages </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_movefiles</code> [<i>debhelper options</i>] [<code>&#8211;sourcedir=</code><i>dir</i>] [<code>-X</code><i>item</i>] [<i>file</i> &#8230;]</p>
+<p> <code>dh_movefiles</code> [<i>debhelper options</i>] [<code>--sourcedir=</code><i>dir</i>] [<code>-X</code><i>item</i>] [<i>file</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_movefiles</code> is a debhelper program that is responsible for moving files out of <i>debian/tmp</i> or some other directory and into other package build directories. This may be useful if your package has a <i>Makefile</i> that installs everything into <i>debian/tmp</i>, and you need to break that up into subpackages. </p>
 <p> Note: <code>dh_install</code> is a much better program, and you are recommended to use it instead of <code>dh_movefiles</code>.</p>
@@ -20,9 +20,9 @@ description: "dh_movefiles – move files out of debian/tmp into subpackages"
 <dd> Lists the files to be moved into a package, separated by whitespace. The filenames listed should be relative to <i>debian/tmp/</i>. You can also list directory names, and the whole directory will be moved.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;sourcedir=</code><i>dir</i></dt>
-<dd> Instead of moving files out of <i>debian/tmp</i> (the default), this option makes it move files out of some other directory. Since the entire contents of the sourcedir is moved, specifying something like <code>&#8211;sourcedir=/</code> is very unsafe, so to prevent mistakes, the sourcedir must be a relative filename; it cannot begin with a `<code>/</code>&#8216;.</dd>
-<dt><code>-Xitem</code>, <code>&#8211;exclude=item</code></dt>
+<dt><code>--sourcedir=</code><i>dir</i></dt>
+<dd> Instead of moving files out of <i>debian/tmp</i> (the default), this option makes it move files out of some other directory. Since the entire contents of the sourcedir is moved, specifying something like <code>--sourcedir=/</code> is very unsafe, so to prevent mistakes, the sourcedir must be a relative filename; it cannot begin with a `<code>/</code>&#8216;.</dd>
+<dt><code>-Xitem</code>, <code>--exclude=item</code></dt>
 <dd> Exclude files that contain <code>item</code> anywhere in their filename from being installed.</dd>
 <dt><i>file</i> &#8230;</dt>
 <dd> Lists files to move. The filenames listed should be relative to <i>debian/tmp/</i>. You can also list directory names, and the whole directory will be moved. It is an error to list files here unless you use <code>-p</code>, <code>-i</code>, or <code>-a</code> to tell <code>dh_movefiles</code> which subpackage to put them in.</dd></dl>

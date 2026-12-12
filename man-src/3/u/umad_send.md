@@ -17,9 +17,9 @@ int umad_send(int portid, int agentid, void *umad, int length, int timeout_ms, i
 <p> <i>timeout_ms</i> controls the solicited MADs behavior as follows: zero value means not solicited. Positive value makes kernel indicate timeout in milliseconds. If reply is not received within the specified value, the original buffer is returned in the read channel with the status field set (to non zero). Negative <i>timeout_ms</i> makes kernel wait forever for the reply. <i>retries</i> indicates the number of times the MAD will be retried before giving up.</p>
 <h2>Return Value</h2>
 <p><code>umad_send()</code> returns 0 on success; on error, errno is set and a negative value is returned as follows:<br/>
-&nbsp;<wbr>-EINVAL invalid port handle or agentid<br/>
-&nbsp;<wbr>-EIO&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>send operation failed</p>
+&nbsp;-EINVAL invalid port handle or agentid<br/>
+&nbsp;-EIO&nbsp;&nbsp;&nbsp;&nbsp;send operation failed</p>
 <h2>Author</h2>
 <dl>
 <dt>Hal Rosenstock &lt;halr [at] voltaire.com&gt;</dt>
-<dd></dd></dl>
+</dl>

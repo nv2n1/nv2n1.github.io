@@ -10,12 +10,11 @@ description: "test_and_clear_bit – Clear a bit and return its old value"
 <p>test_and_clear_bit &#8211; Clear a bit and return its old value</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool test_and_clear_bit(long&nbsp;<wbr></code><i>nr</i><code>, volatile unsigned long&nbsp;<wbr>*&nbsp;<wbr></code><i>addr</i><code>);</code></dt></dl>
+<dt> <code>bool test_and_clear_bit(long&nbsp;</code><i>nr</i><code>, volatile unsigned long&nbsp;*&nbsp;</code><i>addr</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>nr</i></p>
 <dl>
-<dd>
-</dd><dd>Bit to clear</dd></dl>
+<dd>Bit to clear</dd></dl>
 <p> <i>addr</i></p>
 <dl>
 <dd>Address to count from</dd></dl>

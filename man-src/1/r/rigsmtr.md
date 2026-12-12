@@ -20,29 +20,29 @@ description: "rigsmtr – measure S-Meter vs azimuth using Hamlib"
 <h2>OPTIONS</h2>
 <p> This program follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code>-m, &#8211;model=id</code></dt>
+<dt><code>-m, --model=id</code></dt>
 <dd> Select radio model number. See model list provided by rigctl.</dd>
-<dt><code>-r, &#8211;rig-file=device</code></dt>
+<dt><code>-r, --rig-file=device</code></dt>
 <dd> Use <code>device</code> as the file name of the radio to operate on.</dd>
-<dt><code>-s, &#8211;serial-speed=baud</code></dt>
+<dt><code>-s, --serial-speed=baud</code></dt>
 <dd> Set radio serial speed to <code>baud</code> rate. Uses maximal rig speed as default.</dd>
-<dt><code>-c, &#8211;civaddr=id</code></dt>
+<dt><code>-c, --civaddr=id</code></dt>
 <dd> Use <code>id</code> as the CI-V address to communicate with the rig. Only for Icom rigs. NB: the id is in decimal, unless prefixed by <code>0x</code>, in which case it is hexadecimal.</dd>
-<dt><code>-C, &#8211;set-conf=parm=val[,parm=val]*</code></dt>
+<dt><code>-C, --set-conf=parm=val[,parm=val]*</code></dt>
 <dd> Set radio config parameter. See -L option of rigctl for a list.</dd>
-<dt><code>-M, &#8211;rot-model=id</code></dt>
+<dt><code>-M, --rot-model=id</code></dt>
 <dd> Select radio model number. See model list provided by rotctl.</dd>
-<dt><code>-R, &#8211;rot-file=device</code></dt>
+<dt><code>-R, --rot-file=device</code></dt>
 <dd> Use <code>device</code> as the file name of the rotator to operate on.</dd>
-<dt><code>-S, &#8211;rot-serial-speed=baud</code></dt>
+<dt><code>-S, --rot-serial-speed=baud</code></dt>
 <dd> Set rotator serial speed to <code>baud</code> rate. Uses maximal speed as default.</dd>
-<dt><code>-N, &#8211;rot-set-conf=parm=val[,parm=val]*</code></dt>
+<dt><code>-N, --rot-set-conf=parm=val[,parm=val]*</code></dt>
 <dd> Set rotator config parameter. See -L option of rotctl for a list.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Set verbose mode, cumulative (BUG, ERR, WARN, VERBOSE, TRACE).</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options and exit.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show version of program and exit. </dd>
 </dl>
 <h2>RETURN VALUE</h2>
@@ -51,19 +51,19 @@ description: "rigsmtr – measure S-Meter vs azimuth using Hamlib"
 <p> rigsmtr -m 209 -r /dev/ttyS1 -M 202 &gt; csmtr </p>
 <p> Collect S-Meter readings on a TS850 while an EasycommII rotator makes a full 360&#176;, and record measurements in file csmtr.<br/>
  After completion, csmtr file contains for example the following lines : </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>0 -47 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>30 -40&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>60 -22 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>90 -3&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>120 10&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>150 1&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>180 -11&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>210 -24&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>240 -35&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>270 -42&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>300 -48&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>330 -51&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>360 -49&nbsp;<wbr> </p>
+<p>&nbsp;&nbsp;0 -47 </p>
+<p>&nbsp;&nbsp;30 -40&nbsp; </p>
+<p>&nbsp;&nbsp;60 -22 </p>
+<p>&nbsp;&nbsp;90 -3&nbsp; </p>
+<p>&nbsp;&nbsp;120 10&nbsp; </p>
+<p>&nbsp;&nbsp;150 1&nbsp; </p>
+<p>&nbsp;&nbsp;180 -11&nbsp; </p>
+<p>&nbsp;&nbsp;210 -24&nbsp; </p>
+<p>&nbsp;&nbsp;240 -35&nbsp; </p>
+<p>&nbsp;&nbsp;270 -42&nbsp; </p>
+<p>&nbsp;&nbsp;300 -48&nbsp; </p>
+<p>&nbsp;&nbsp;330 -51&nbsp; </p>
+<p>&nbsp;&nbsp;360 -49&nbsp; </p>
 <dl>
 <dt>Result could then be ploted with gnuplot:</dt>
 <dd>

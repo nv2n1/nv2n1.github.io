@@ -67,15 +67,15 @@ description: "greenspline – Interpolate using Green's functions for splines in
 <dd> Set pixel node registration [gridline].</dd>
 <dt><code>-x</code>[[-]<i>n</i>] <i>(more &#8230;)</i></dt>
 <dd> Limit number of cores used in multi-threaded algorithms (OpenMP required).</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>1-D EXAMPLES</h2>
 <p> To resample the <i>x</i>,<i>y</i> Gaussian random data created by <code>gmtmath</code> and stored in 1D.txt, requesting output every 0.1 step from 0 to 10, and using a minimum cubic spline, try </p>

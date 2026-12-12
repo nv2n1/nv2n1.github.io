@@ -4,6 +4,7 @@ name: "stdbasic_regexconstants"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbasic_regexconstants/"
+description: "std::basic_regexconstants - std::basic_regexconstants"
 ---
 
 std::basic_regexconstants - std::basic_regexconstants
@@ -52,5 +53,5 @@ At most one grammar option must be chosen out of ECMAScript, basic, extended, aw
 <h2>See also</h2>
 
 syntax_option_type general options controlling regex behavior 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(typedef)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(typedef)</i> 
 <i>(C++11)</i> 

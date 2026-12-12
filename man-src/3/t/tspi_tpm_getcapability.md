@@ -40,23 +40,23 @@ description: "Tspi_TPM_GetCapability – get information on the capabilities of 
 <h2>Notes</h2>
 <p>The following Capability Areas and Sub-Capability Areas are supported by 1.1 TSS&#8217;s: </p>
 <p> <code>TSS_TPMCAP_ORD</code> &#8211; query whether an ordinal is supported by the TPM.<br/>
-&nbsp;<wbr>&nbsp;<wbr>subCaps: TPM_ORD_*&nbsp;<wbr>(see tcpa_literals.h) </p>
+&nbsp;&nbsp;subCaps: TPM_ORD_*&nbsp;(see tcpa_literals.h) </p>
 <p> <code>TSS_TPMCAP_FLAG</code> &#8211; query for the volatile and non-volatile flags inside the TPM. (Must be owner authorized). In this case, the 2 UINT32 values will be returned concatenated together in prgbRespData.<br/>
-&nbsp;<wbr>&nbsp;<wbr>subCaps: ignored. </p>
+&nbsp;&nbsp;subCaps: ignored. </p>
 <p> <code>TSS_TPMCAP_ALG</code> &#8211; query whether an algorithm is supported by the TPM.<br/>
-&nbsp;<wbr>&nbsp;<wbr>subCaps: TSS_ALG_RSA<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>TSS_ALG_DES<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>TSS_ALG_3DES<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>TSS_ALG_SHA<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>TSS_ALG_HMAC<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>TSS_ALG_AES </p>
+&nbsp;&nbsp;subCaps: TSS_ALG_RSA<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TSS_ALG_DES<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TSS_ALG_3DES<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TSS_ALG_SHA<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TSS_ALG_HMAC<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TSS_ALG_AES </p>
 <p> <code>TSS_TPMCAP_PROPERTY</code> &#8211; query a property of the TPM.<br/>
-&nbsp;<wbr>&nbsp;<wbr>subCaps: TSS_TPMCAP_PROP_PCR<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>TSS_TPMCAP_PROP_DIR<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>TSS_TPMCAP_PROP_MANUFACTURER<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>TSS_TPMCAP_PROP_SLOTS </p>
+&nbsp;&nbsp;subCaps: TSS_TPMCAP_PROP_PCR<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TSS_TPMCAP_PROP_DIR<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TSS_TPMCAP_PROP_MANUFACTURER<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TSS_TPMCAP_PROP_SLOTS </p>
 <p> <code>TSS_TPMCAP_VERSION</code> &#8211; get the TSS_VERSION structure tha identifies the TPM.<br/>
-&nbsp;<wbr>&nbsp;<wbr>subCaps: ignored. </p>
+&nbsp;&nbsp;subCaps: ignored. </p>
 <h2>Return Codes</h2>
 <p><code>Tspi_TPM_GetCapability</code> returns TSS_SUCCESS on success, otherwise one of the following values is returned:</p>
 <dl COMPACT>

@@ -12,13 +12,10 @@ description: "memcached_set_sasl_callbacks – libmemcached Documentation"
 <h2>SYNOPSIS</h2>
 <p> #include &lt;libmemcached/memcached_pool.h&gt;</p>
 <dl>
-<dt><code>void memcached_set_sasl_callbacks(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const sasl_callback_t<i>&nbsp;<wbr>*callbacks</i>)</dt>
-<dd>
-</dd><dt><code>const sasl_callback_t *memcached_get_sasl_callbacks(memcached_st</code><i>&nbsp;<wbr>*ptr</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_set_sasl_auth_data(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*username</i>, const char<i>&nbsp;<wbr>*password</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_destroy_sasl_auth_data(memcached_st</code><i>&nbsp;<wbr>*ptr</i>)</dt>
+<dt><code>void memcached_set_sasl_callbacks(memcached_st</code><i>&nbsp;*ptr</i>, const sasl_callback_t<i>&nbsp;*callbacks</i>)</dt>
+<dt><code>const sasl_callback_t *memcached_get_sasl_callbacks(memcached_st</code><i>&nbsp;*ptr</i>)</dt>
+<dt><code>memcached_return_t memcached_set_sasl_auth_data(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*username</i>, const char<i>&nbsp;*password</i>)</dt>
+<dt><code>memcached_return_t memcached_destroy_sasl_auth_data(memcached_st</code><i>&nbsp;*ptr</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

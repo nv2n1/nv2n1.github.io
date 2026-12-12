@@ -4,6 +4,7 @@ name: "xidefinecursor"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xidefinecursor/"
+description: "XIDefineCursor, XIUndefineCursor - define device cursors."
 ---
 
 XIDefineCursor, XIUndefineCursor - define device cursors. 

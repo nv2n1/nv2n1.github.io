@@ -25,7 +25,7 @@ All specializations of not_equal_to are Semiregular.
 <p>Member type Definition<br/>
 is_transparent (member only of not_equal_to&lt;void&gt; specialization) /* unspecified */</p>
 <h2>Member functions</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if the arguments are not equal<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if the arguments are not equal<br/>
 operator() <i>(public member function)</i> </p>
 <p>std::experimental::ranges::not_equal_to::operator() </p>
 <p>constexpr bool operator()(const T&amp; x, const T&amp; y) const; <code>(1)</code> (member only of primary not_equal_to&lt;T&gt; template)<br/>
@@ -42,5 +42,5 @@ constexpr bool operator()(T&amp;&amp; t, U&amp;&amp; u) const; </p>
 <p>&nbsp;This section is incomplete<br/>
 &nbsp;Reason: no example </p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;function object implementing x != y<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function object implementing x != y<br/>
 not_equal_to <i>(class template)</i> </p>

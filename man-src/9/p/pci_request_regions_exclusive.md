@@ -13,8 +13,7 @@ description: "pci_request_regions_exclusive – Reserved PCI I/O and memory reso
 <h2>Arguments</h2>
 <p><i>pdev</i></p>
 <dl>
-<dd>
-</dd><dd>PCI device whose resources are to be reserved</dd></dl>
+<dd>PCI device whose resources are to be reserved</dd></dl>
 <p> <i>res_name</i></p>
 <dl>
 <dd>Name to be associated with resource.</dd></dl>

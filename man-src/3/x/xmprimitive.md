@@ -554,8 +554,7 @@ description: "XmPrimitive — The Primitive widget class"
 <dt><code>XmNnavigationType</code></dt>
 <dd>Determines whether the widget is a tab group.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmNONE</code></dt>
 <dd>Indicates that the widget is not a tab group.</dd>
 <dt><code>XmTAB_GROUP</code></dt>
@@ -570,8 +569,7 @@ description: "XmPrimitive — The Primitive widget class"
 <dt><code>XmNpopupHandlerCallback</code></dt>
 <dd>Allows the application to control which popup menu will be automatically posted. The reason can either be <code>XmCR_POST</code> or <code>XmCR_REPOST:</code></dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCR_POST</code></dt>
 <dd>Indicates that this is a regular posting request.</dd>
 <dt><code>XmCR_REPOST</code></dt>
@@ -587,8 +585,7 @@ description: "XmPrimitive — The Primitive widget class"
 <dt><code>XmNtopShadowPixmap</code></dt>
 <dd>Specifies the pixmap to use to draw the top and left sides of the border shadow. A Primitive top shadow pixmap is created in two situations. In either of these situations, a default 50-foreground top shadow pixmap is created.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>If the Primitive top shadow color is the same as the Core background pixel color.</dd>
 <dt> &bull;</dt>
@@ -604,8 +601,7 @@ description: "XmPrimitive — The Primitive widget class"
 <dl COMPACT>
 <dd>where:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>unit</i></dt>
 <dd>is &lt;&quot; &quot;, pixels, inches, centimeters, millimeters, points, font units&gt;</dd>
 <dt><i>pixels</i></dt>
@@ -630,8 +626,7 @@ description: "XmPrimitive — The Primitive widget class"
 <dl COMPACT>
 <dd><code>XmNunitType</code> can have the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmPIXELS</code></dt>
 <dd>All values provided to the widget are treated as normal pixel values.</dd>
 <dt><code>XmMILLIMETERS</code></dt>
@@ -1219,8 +1214,7 @@ description: "XmPrimitive — The Primitive widget class"
 <dt><i>flags</i></dt>
 <dd>Indicates the status of the conversion. Following are the possible values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCONVERTING_NONE</code></dt>
 <dd>This flag is currently unused.</dd>
 <dt><code>XmCONVERTING_PARTIAL</code></dt>
@@ -1242,8 +1236,7 @@ description: "XmPrimitive — The Primitive widget class"
 <dt><i>status</i></dt>
 <dd>An IN/OUT member that specifies the status of the conversion. The initial value is <code>XmCONVERT_DEFAULT</code>. The callback procedure can set this member to one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCONVERT_DEFAULT</code></dt>
 <dd>This value means that the widget class conversion procedure, if any, is called after the callback procedures return. If the widget class conversion procedure produces any data, it overwrites the data provided by the callback procedures in the <i>value</i> member.</dd>
 <dt><code>XmCONVERT_MERGE</code></dt>

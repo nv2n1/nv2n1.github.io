@@ -59,7 +59,7 @@ description: "appliance-creator, creates pre-installed appliance images and meta
 <h2>Examples</h2>
 <p>Appliance Example </p>
 <p> appliance-creator \<br/>
-&nbsp;<wbr>-n ThinCrust &#8211;config /usr/share/doc/appliance-tools-%{version}/aos-rawhide.ks \ &#8211;cache=/var/tmp/act</p>
+&nbsp;-n ThinCrust &#8211;config /usr/share/doc/appliance-tools-%{version}/aos-rawhide.ks \ &#8211;cache=/var/tmp/act</p>
 <h2>Contributors</h2>
 <p>David Huff, Joey Boggs, Bryan kearney, Daniel P. Berrange, and a team of other contributors.</p>
 <h2>Bugs</h2>

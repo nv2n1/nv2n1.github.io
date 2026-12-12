@@ -22,41 +22,41 @@ description: "cargo-install – Install a Rust binary"
 <h2>OPTIONS</h2>
 <h3>Query options</h3>
 <dl>
-<dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd> List all installed packages (and their versions).</dd>
 <dl>
 </dl>
 </dl>
 <h3>Specifying what crate to install</h3>
 <dl>
-<dt><code>&#8211;vers </code>VERS</dt>
+<dt><code>--vers </code>VERS</dt>
 <dd> Specify a version to install from crates.io.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;git </code>URL</dt>
+<dt><code>--git </code>URL</dt>
 <dd> Git URL to install the specified crate from.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;branch </code>BRANCH</dt>
+<dt><code>--branch </code>BRANCH</dt>
 <dd> Branch to use when installing from git.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;tag </code>TAG</dt>
+<dt><code>--tag </code>TAG</dt>
 <dd> Tag to use when installing from git.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;rev </code>SHA</dt>
+<dt><code>--rev </code>SHA</dt>
 <dd> Specific commit to use when installing from git.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;path </code>PATH</dt>
+<dt><code>--path </code>PATH</dt>
 <dd> Filesystem path to local crate to install.</dd>
 <dl>
 </dl>
 </dl>
 <h3>Built and install options</h3>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print this message.</dd>
 <dl>
 </dl>
@@ -64,47 +64,47 @@ description: "cargo-install – Install a Rust binary"
 <dd> Number of parallel jobs, defaults to # of CPUs.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;features </code>FEATURES</dt>
+<dt><code>--features </code>FEATURES</dt>
 <dd> Space-separated list of features to activate.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;all-features</code></dt>
+<dt><code>--all-features</code></dt>
 <dd> Build all available features.</dd>
 <dl>
 </dl>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> Force overwriting existing crates or binaries</dd>
 <dl>
 </dl>
-<dt><code>&#8211;no-default-features</code></dt>
+<dt><code>--no-default-features</code></dt>
 <dd> Do not build the default feature.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Build in debug mode instead of release mode.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;bin </code>NAME</dt>
+<dt><code>--bin </code>NAME</dt>
 <dd> Only install the binary NAME.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;example </code>EXAMPLE</dt>
+<dt><code>--example </code>EXAMPLE</dt>
 <dd> Install the example EXAMPLE instead of binaries.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;root </code>DIR</dt>
+<dt><code>--root </code>DIR</dt>
 <dd> Directory to install packages into.</dd>
 <dl>
 </dl>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Use verbose output.</dd>
 <dl>
 </dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> No output printed to stdout.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;color </code>WHEN</dt>
+<dt><code>--color </code>WHEN</dt>
 <dd> Coloring: auto, always, never.</dd>
 <dl>
 </dl>

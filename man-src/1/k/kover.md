@@ -15,27 +15,27 @@ description: "kover – CD Cover printer"
 <p> Kover is an easy to use WYSIWYG CD cover printer with CDDB support.</p>
 <h3>Generic options:</h3>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show help about options</dd>
-<dt><code>&#8211;help-qt</code></dt>
+<dt><code>--help-qt</code></dt>
 <dd> Show Qt specific options</dd>
-<dt><code>&#8211;help-kde</code></dt>
+<dt><code>--help-kde</code></dt>
 <dd> Show KDE specific options</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Show all options</dd>
-<dt><code>&#8211;author</code></dt>
+<dt><code>--author</code></dt>
 <dd> Show author information</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Show version information</dd>
-<dt><code>&#8211;license</code></dt>
+<dt><code>--license</code></dt>
 <dd> Show license information</dd>
 <dt><code>&#8212;</code></dt>
 <dd> End of options</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;advise</code></dt>
+<dt><code>--advise</code></dt>
 <dd> Help me now!</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Enable debug output.</dd></dl>
 <h3>Arguments:</h3>
 <dl>

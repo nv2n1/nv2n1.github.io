@@ -4,6 +4,7 @@ name: "pcie_set_readrq"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pcie_set_readrq/"
+description: "pcie_set_readrq - set PCI Express maximum memory read request"
 ---
 
 pcie_set_readrq - set PCI Express maximum memory read request
@@ -15,7 +16,7 @@ pcie_set_readrq - set PCI Express maximum memory read request
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>PCI device to query</dd></dl>
+<dl><dd>PCI device to query</dd></dl>
  
 
  <i>rq</i>

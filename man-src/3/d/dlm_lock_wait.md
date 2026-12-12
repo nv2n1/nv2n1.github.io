@@ -107,14 +107,14 @@ LKF_NOQUEUE Don&#8217;t queue the lock. If it cannot be granted return &#8211; E
  This structure contains the returned lock ID, the actual status of the lock operation (all lock ops are asynchronous) and the value block if LKF_VALBLK is set. </p>
 <p> <code>name</code><br/>
  Name of the lock. Can be binary, max 64 bytes. Ignored for lock conversions. (Should be a string to work with debugging tools.) </p>
-<p> <code>namelen<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></code><br/>
+<p> <code>namelen<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></code><br/>
  Length of the above name. Ignored for lock conversions.</p>
-<p> <code>parent<tt>&nbsp;<wbr></tt></code><br/>
+<p> <code>parent<tt>&nbsp;</tt></code><br/>
  ID of parent lock or NULL if this is a top-level lock. This is currently unused.</p>
-<p> <code>ast<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></code><br/>
+<p> <code>ast<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt></code><br/>
  Address of AST routine to be called when the lock operation<br/>
  completes. The final completion status of the lock will be in the lksb. the AST routine must not be NULL. </p>
-<p> <code>astargs<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></code><br/>
+<p> <code>astargs<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></code><br/>
  Argument to pass to the AST routine (most people pass the lksb<br/>
  in here but it can be anything you like.) </p>
 <p> <code>bast</code><br/>

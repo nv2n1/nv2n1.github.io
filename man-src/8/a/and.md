@@ -42,8 +42,7 @@ description: "and – auto nice daemon"
 <dt><code>/etc/and/and.priorities</code></dt>
 <dd>The priority database (in plain text). Contains the (user, group, command, nicelevels) tuples. </dd>
 <dt>Both files have their own manual pages.</dt>
-<dd>
-</dd><dt><code>./debug.and</code></dt>
+<dt><code>./debug.and</code></dt>
 <dd>Contains logging and status information for debugging purposes. Used in test mode only. </dd>
 </dl>
 <h2>See Also</h2>

@@ -4,6 +4,7 @@ name: "snd_jack_set_parent"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_jack_set_parent/"
+description: "snd_jack_set_parent - Set the parent device for a jack"
 ---
 
 snd_jack_set_parent - Set the parent device for a jack
@@ -15,7 +16,7 @@ snd_jack_set_parent - Set the parent device for a jack
 <h2>Arguments</h2>
 
 <i>jack</i>
-<dl><dd></dd><dd>The jack to configure</dd></dl>
+<dl><dd>The jack to configure</dd></dl>
  
 
  <i>parent</i>

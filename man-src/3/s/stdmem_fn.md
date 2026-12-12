@@ -4,6 +4,7 @@ name: "stdmem_fn"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmem_fn/"
+description: "std::mem_fn - std::mem_fn"
 ---
 
 std::mem_fn - std::mem_fn
@@ -73,9 +74,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Hello, world. 
-&nbsp;<wbr>&nbsp;number: 42 
-&nbsp;<wbr>&nbsp;data: 7 
+&nbsp;&nbsp;Hello, world. 
+&nbsp;&nbsp;number: 42 
+&nbsp;&nbsp;data: 7 
 
  
 
@@ -92,8 +93,8 @@ LWG_2048 C++11 unnecessary overloads provided removed
 <h2>See also</h2>
 
 function wraps callable object of any type with specified function call signature 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 bind binds one or more arguments to a function object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

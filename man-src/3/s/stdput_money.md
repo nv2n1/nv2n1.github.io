@@ -4,6 +4,7 @@ name: "stdput_money"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdput_money/"
+description: "std::put_money - std::put_money"
 ---
 
 std::put_money - std::put_money
@@ -62,14 +63,14 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;en_US: $1.23 or USD 1.23 
-&nbsp;<wbr>&nbsp;ru_RU: 1.23 руб or 1.23 RUB 
-&nbsp;<wbr>&nbsp;ja_JP: ￥123 or JPY 123
+&nbsp;&nbsp;en_US: $1.23 or USD 1.23 
+&nbsp;&nbsp;ru_RU: 1.23 руб or 1.23 RUB 
+&nbsp;&nbsp;ja_JP: ￥123 or JPY 123
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;formats a monetary value for output as a character sequence 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;formats a monetary value for output as a character sequence 
 money_put <i>(class template)</i> 
 get_money parses a monetary value 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

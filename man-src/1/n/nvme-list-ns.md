@@ -5,6 +5,7 @@ name: "nvme-list-ns"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-list-ns/"
+description: "nvme-list-ns - Send NVMe Identify List Namespaces, return result and structure"
 ---
 
 nvme-list-ns - Send NVMe Identify List Namespaces, return result and structure 
@@ -33,8 +34,7 @@ nvme-list-ns - Send NVMe Identify List Namespaces, return result and structure
 
  -n &lt;nsid&gt;, --namespace-id=&lt;nsid&gt;
 <dl>
-<dt>
-</dt><dd> Retrieve the identify list structure starting with the given nsid.</dd></dl>
+<dd> Retrieve the identify list structure starting with the given nsid.</dd></dl>
 
 <h2>EXAMPLES</h2>
 

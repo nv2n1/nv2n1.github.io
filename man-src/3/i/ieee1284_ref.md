@@ -14,8 +14,8 @@ description: "ieee1284_ref, ieee1284_unref – modify a port's reference count"
 #include &lt;ieee1284.h&gt;
 </code></pre>
 <dl>
-<dt> <code>int ieee1284_ref(struct parport&nbsp;<wbr>*</code><i>port</i><code>);</code></dt>
-<dt> <code>int ieee1284_unref(struct parport&nbsp;<wbr>*</code><i>port</i><code>);</code></dt></dl>
+<dt> <code>int ieee1284_ref(struct parport&nbsp;*</code><i>port</i><code>);</code></dt>
+<dt> <code>int ieee1284_unref(struct parport&nbsp;*</code><i>port</i><code>);</code></dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>If you want to free the port list from <code>ieee1284_find_ports</code> but open one of the ports later on, you will need to prevent it from being destroyed in <code>ieee1284_free_ports</code>. Each port has a reference count, and you can use <code>ieee1284_ref</code> to increment it and <code>ieee1284_unref</code> to decrement it. </dd>
 <p> If you use <code>ieee1284_ref</code> at any stage, you must later call <code>ieee1284_unref</code> to relinquish the extra reference. If you do not do this, the resources associated with the port will not be cleaned up. </p>
@@ -27,7 +27,6 @@ description: "ieee1284_ref, ieee1284_unref – modify a port's reference count"
 <h2>AUTHOR</h2>
 <p> <code>Tim Waugh</code> &lt;twaugh [at] redhat.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 2001-2003 Tim Waugh </p>

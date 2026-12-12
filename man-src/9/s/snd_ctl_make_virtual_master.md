@@ -13,8 +13,7 @@ description: "snd_ctl_make_virtual_master – Create a virtual master control"
 <h2>Arguments</h2>
 <p><i>name</i></p>
 <dl>
-<dd>
-</dd><dd>name string of the control element to create</dd></dl>
+<dd>name string of the control element to create</dd></dl>
 <p> <i>tlv</i></p>
 <dl>
 <dd>optional TLV int array for dB information</dd></dl>

@@ -4,6 +4,7 @@ name: "stdshared_futureshared_future"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_futureshared_future/"
+description: "std::shared_future<T>::~shared_future - std::shared_future<T>::~shared_future"
 ---
 
 std::shared_future&lt;T&gt;::~shared_future - std::shared_future&lt;T&gt;::~shared_future

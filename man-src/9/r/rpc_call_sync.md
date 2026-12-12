@@ -4,6 +4,7 @@ name: "rpc_call_sync"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_call_sync/"
+description: "rpc_call_sync - Perform a synchronous RPC call"
 ---
 
 rpc_call_sync - Perform a synchronous RPC call
@@ -15,7 +16,7 @@ rpc_call_sync - Perform a synchronous RPC call
 <h2>Arguments</h2>
 
 <i>clnt</i>
-<dl><dd></dd><dd>pointer to RPC client</dd></dl>
+<dl><dd>pointer to RPC client</dd></dl>
  
 
  <i>msg</i>

@@ -54,8 +54,7 @@ description: "bltk – tool kit is used to measure battery life and performance 
 <dt><code>workload</code></dt>
 <dd> the file contains info about workload</dd>
 <dt><code>work_out.log</code></dt>
-<dd>
-</dd><dt><code>err.log</code></dt>
+<dt><code>err.log</code></dt>
 <dd> There are stored any error messages</dd>
 <dt><code>warning.log</code></dt>
 <dd> Contains warnings</dd>
@@ -64,14 +63,12 @@ description: "bltk – tool kit is used to measure battery life and performance 
 <dt><code>fail</code></dt>
 <dd> when test fails</dd>
 <dt><code>score</code></dt>
-<dd>
-</dd><dt><code>Report</code></dt>
-<dd>
-</dd><dt><code>Report.table</code></dt>
-<dd></dd></dl>
+<dt><code>Report</code></dt>
+<dt><code>Report.table</code></dt>
+</dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd> Help; display a help message and then exits.</dd>
 <dt><code>-V,</code> &#8211;version</dt>
 <dd> Version; display version number and then exits.</dd>
@@ -93,15 +90,15 @@ description: "bltk – tool kit is used to measure battery life and performance 
 <dd> Disable display state statistics</dd>
 <dt><code>-H,</code> &#8211;hd-stat-ignore</dt>
 <dd> disable hard drive state statistics</dd>
-<dt><code>-t </code>seconds,<code> &#8211;report-time </code>seconds</dt>
+<dt><code>-t </code>seconds,<code> --report-time </code>seconds</dt>
 <dd> frequency of report line generation in seconds</dd>
-<dt><code>-r </code>results_dir,<code> &#8211;results </code>results_dir</dt>
+<dt><code>-r </code>results_dir,<code> --results </code>results_dir</dt>
 <dd> name of results directory</dd>
 <dt><code>-s,</code> &#8211;stat-ignore</dt>
 <dd> disable all statistics</dd>
 <dt><code>-w,</code> &#8211;work-stat-ignore</dt>
 <dd> disable workload statistics</dd>
-<dt><code>-m </code>{0,1},<code> &#8211;stat-memory </code>{0,1}</dt>
+<dt><code>-m </code>{0,1},<code> --stat-memory </code>{0,1}</dt>
 <dd> dump statistics directly on disk or keep in memory, if statistics are kept in memory, it will be dumpedon disk at low battery capacity, or at the test end</dd>
 <dl>
 <dl>
@@ -118,29 +115,29 @@ description: "bltk – tool kit is used to measure battery life and performance 
 <dd> reader workload</dd>
 <dt><code>-D,</code> &#8211;developer</dt>
 <dd> developer workload</dd>
-<dt><code>-P,</code>&#8216;<code>&#8211;player</code></dt>
+<dt><code>-P,</code>&#8216;<code>--player</code></dt>
 <dd> playback workload</dd>
 <dt><code>-G,</code> &#8211;game</dt>
 <dd> 3D-gaming workload</dd>
 <dt><code>-O,</code> &#8211;office</dt>
 <dd> office productivity workload</dd>
-<dt><code>-U </code>path,<code> &#8211;user </code>path</dt>
+<dt><code>-U </code>path,<code> --user </code>path</dt>
 <dd> user-specified workload (path to executable)</dd>
-<dt><code>-g </code>routine,<code> &#8211;user-init </code>routine</dt>
+<dt><code>-g </code>routine,<code> --user-init </code>routine</dt>
 <dd> setup routines for user-specified workload</dd>
 <dt><code>-Y,</code> &#8211;discharging</dt>
 <dd> battery discharge mode</dd>
 <dt><code>-Z,</code> &#8211;charging</dt>
 <dd> battery charge mode</dd>
-<dt><code>-J </code>pid,<code> &#8211;jobs </code>pid</dt>
+<dt><code>-J </code>pid,<code> --jobs </code>pid</dt>
 <dd> make jobs number</dd>
-<dt><code>-T </code>seconds,<code> &#8211;time </code>seconds</dt>
+<dt><code>-T </code>seconds,<code> --time </code>seconds</dt>
 <dd> workload time</dd>
 <dt><code>-F,</code> &#8211;file</dt>
 <dd> workload file</dd>
 <dt><code>-W,</code> &#8211;prog</dt>
-<dd> workload program <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>name of player (player workload, default &#8216;mplayer&#8217;)<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>name of web-browser (reader workload, default &#8216;firefox&#8217;)</dd>
+<dd> workload program <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>name of player (player workload, default &#8216;mplayer&#8217;)<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>name of web-browser (reader workload, default &#8216;firefox&#8217;)</dd>
 <dt><code>-L,</code> &#8211;title</dt>
 <dd> title of web-browser document</dd>
 <dt><code>-M,</code> &#8211;manufacturer</dt>
@@ -151,23 +148,23 @@ description: "bltk – tool kit is used to measure battery life and performance 
 <dd> demo/debug mode, &#8216;show-num&#8217; iteration</dd>
 <dt><code>-j,</code> &#8211;show-cnt</dt>
 <dd> demo/debug mode, &#8216;show-cnt&#8217; sub iteration</dd>
-<dt><code>-T </code>seconds,<code> &#8211;show-time </code>seconds</dt>
+<dt><code>-T </code>seconds,<code> --show-time </code>seconds</dt>
 <dd> demo/debug mode, debug time</dd>
-<dt><code>-K </code>comment,<code> &#8211;comment </code>comment</dt>
+<dt><code>-K </code>comment,<code> --comment </code>comment</dt>
 <dd> user comment for report</dd>
-<dt><code>-e </code>application,<code> &#8211;init-prog </code>application</dt>
+<dt><code>-e </code>application,<code> --init-prog </code>application</dt>
 <dd> run program before test starting</dd>
-<dt><code>-E </code>application,<code> &#8211;init-prog-su </code>application</dt>
+<dt><code>-E </code>application,<code> --init-prog-su </code>application</dt>
 <dd> run program as root before test starting</dd>
 <dt><code>-y,</code> &#8211;yes</dt>
 <dd> auto &#8216;yes&#8217; answer to all questions</dd>
 <dt><code>-Q,</code> &#8211;debug</dt>
 <dd> debug workload (see cpu-load and disp-load below)</dd>
-<dt><code>-p </code>percent,<code> &#8211;cpu-load </code>percent</dt>
+<dt><code>-p </code>percent,<code> --cpu-load </code>percent</dt>
 <dd> debug workload, the time cpu loaded in percent</dd>
-<dt><code>-d </code>percent,<code> &#8211;disp-load </code>percent</dt>
+<dt><code>-d </code>percent,<code> --disp-load </code>percent</dt>
 <dd> Debug workload, the time display on in percent</dd>
-<dt><code>-o </code>{0,1,2},<code> &#8211;output </code>{0,1,2}</dt>
+<dt><code>-o </code>{0,1,2},<code> --output </code>{0,1,2}</dt>
 <dd> direct workload output:</dd>
 <dl>
 <dl>
@@ -180,7 +177,7 @@ description: "bltk – tool kit is used to measure battery life and performance 
 </dl>
 <dt><code>-z,</code> &#8211;debug-vars</dt>
 <dd> debug option</dd>
-<dt><code>-q </code>file,<code> &#8211;debug-vars-file </code>file</dt>
+<dt><code>-q </code>file,<code> --debug-vars-file </code>file</dt>
 <dd> debug option &#8211; debug variables file</dd>
 <dt><code>-x,</code> &#8211;dpms</dt>
 <dd> debug option &#8211; try to use display power management</dd>
@@ -188,11 +185,11 @@ description: "bltk – tool kit is used to measure battery life and performance 
 <dd> debug option &#8211; try to find out unexpected system activity</dd>
 <dt><code>-l,</code> &#8211;simul-laptop</dt>
 <dd> debug option, laptop simulation</dd>
-<dt><code>-b </code>percent,<code> &#8211;bat-sync </code>percent</dt>
+<dt><code>-b </code>percent,<code> --bat-sync </code>percent</dt>
 <dd> debug option, battery critical capacity, default 5%</dd>
-<dt><code>-f </code>command,<code> &#8211;user-field </code>command</dt>
-<dd> the output of user-specified command being added to statistics Example: <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-f &quot;cat /proc/acpi/thermal_zone/TZ01/temperature | awk &#8216;{print 2}&#8217;&quot;</dd>
-<dt><code>-k </code>num,<code> &#8211;stat-system </code>num</dt>
+<dt><code>-f </code>command,<code> --user-field </code>command</dt>
+<dd> the output of user-specified command being added to statistics Example: <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-f &quot;cat /proc/acpi/thermal_zone/TZ01/temperature | awk &#8216;{print 2}&#8217;&quot;</dd>
+<dt><code>-k </code>num,<code> --stat-system </code>num</dt>
 <dd> debug option, save system files, default 0</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>

@@ -13,8 +13,7 @@ description: "zap_vma_ptes – remove ptes mapping the vma"
 <h2>Arguments</h2>
 <p><i>vma</i></p>
 <dl>
-<dd>
-</dd><dd>vm_area_struct holding ptes to be zapped</dd></dl>
+<dd>vm_area_struct holding ptes to be zapped</dd></dl>
 <p> <i>address</i></p>
 <dl>
 <dd>starting address of pages to zap</dd></dl>

@@ -11,24 +11,24 @@ description: "ftnchek – Fortran 77 program checker"
 <p> ftnchek &#8211; Fortran 77 program checker </p>
 <h2>SYNOPSIS</h2>
 <p> <code>ftnchek</code> [ <code>-arguments</code>[=<i>list</i>] ] [ <code>-array</code>[=<i>list</i>] ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>&#8211;</code>[<code>no</code>]<code>brief</code> ] [ <code>-calltree</code>[=<i>list</i>] ] [ <code>&#8211;</code>[<code>no</code>]<code>check</code> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>-columns</code>[=<i>num</i>] ] [ <code>-common</code>[=<i>list</i>] ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>&#8211;</code>[<code>no</code>]<code>crossref</code>[=<i>list</i>] ] [ <code>&#8211;</code>[<code>no</code>]<code>declare</code> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>&#8211;</code>[<code>no</code>]<code>division</code> ] [ <code>-errors</code>[=<i>num</i>] ] [ <code>&#8211;</code>[<code>no</code>]<code>extern</code> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>&#8211;</code>[<code>no</code>]<code>f77</code>[<code>=</code><i>list</i>] ] [ <code>&#8211;</code>[<code>no</code>]<code>f90</code>[<code>=</code><i>list</i>] ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>&#8211;</code>[<code>no</code>]<code>f95</code>[<code>=</code><i>list</i>] ] [ <code>&#8211;</code>[<code>no</code>]<code>help</code> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>&#8211;</code>[<code>no</code>]<code>identifier-chars</code>[<code>=</code><i>list</i>] ] [ <code>-include=</code><i>str</i> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>-intrinsic</code>[=<i>list</i>] ] [ <code>&#8211;</code>[<code>no</code>]<code>library</code> ] [ <code>&#8211;</code>[<code>no</code>]<code>list</code> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>-makedcls</code>[=<i>list</i>] ] [ <code>-mkhtml</code>[=<i>list</i>] ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>&#8211;</code>[<code>no</code>]<code>novice</code> ] [ <code>-output=</code><i>str</i> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>-pointersize</code>[=<i>num</i>] ] [ <code>&#8211;</code>[<code>no</code>]<code>portability</code>[<code>=</code><i>list</i>] ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>&#8211;</code>[<code>no</code>]<code>pretty</code>[<code>=</code><i>list</i>] ] [ <code>-project</code>[=<i>list</i>] ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>&#8211;</code>[<code>no</code>]<code>pure</code> ] [ <code>&#8211;</code>[<code>no</code>]<code>quiet</code> ] [ <code>&#8211;</code>[<code>no</code>]<code>reference</code> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>&#8211;</code>[<code>no</code>]<code>resources</code> ] [ <code>&#8211;</code>[<code>no</code>]<code>sixchar</code> ] [ <code>&#8211;</code>[<code>no</code>]<code>sort</code> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>-source</code>[=<i>list</i>] ] [ <code>-style</code>[=<i>list</i>] ] [ <code>&#8211;</code>[<code>no</code>]<code>symtab</code> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>&#8211;</code>[<code>no</code>]<code>truncation</code>[<code>=</code><i>list</i>] ] [ <code>-usage</code>[=<i>list</i>] ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>&#8211;</code>[<code>no</code>]<code>vcg</code> ] [ <code>&#8211;</code>[<code>no</code>]<code>version</code> ] [ <code>&#8211;</code>[<code>no</code>]<code>volatile</code> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>-wordsize</code>[=<i>num</i>] ] [ <code>-wrap</code>[=<i>num</i>] ] [ <i>files &#8230;</i> ]</p>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>--</code>[<code>no</code>]<code>brief</code> ] [ <code>-calltree</code>[=<i>list</i>] ] [ <code>--</code>[<code>no</code>]<code>check</code> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-columns</code>[=<i>num</i>] ] [ <code>-common</code>[=<i>list</i>] ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>--</code>[<code>no</code>]<code>crossref</code>[=<i>list</i>] ] [ <code>--</code>[<code>no</code>]<code>declare</code> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>--</code>[<code>no</code>]<code>division</code> ] [ <code>-errors</code>[=<i>num</i>] ] [ <code>--</code>[<code>no</code>]<code>extern</code> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>--</code>[<code>no</code>]<code>f77</code>[<code>=</code><i>list</i>] ] [ <code>--</code>[<code>no</code>]<code>f90</code>[<code>=</code><i>list</i>] ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>--</code>[<code>no</code>]<code>f95</code>[<code>=</code><i>list</i>] ] [ <code>--</code>[<code>no</code>]<code>help</code> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>--</code>[<code>no</code>]<code>identifier-chars</code>[<code>=</code><i>list</i>] ] [ <code>-include=</code><i>str</i> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-intrinsic</code>[=<i>list</i>] ] [ <code>--</code>[<code>no</code>]<code>library</code> ] [ <code>--</code>[<code>no</code>]<code>list</code> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-makedcls</code>[=<i>list</i>] ] [ <code>-mkhtml</code>[=<i>list</i>] ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>--</code>[<code>no</code>]<code>novice</code> ] [ <code>-output=</code><i>str</i> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-pointersize</code>[=<i>num</i>] ] [ <code>--</code>[<code>no</code>]<code>portability</code>[<code>=</code><i>list</i>] ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>--</code>[<code>no</code>]<code>pretty</code>[<code>=</code><i>list</i>] ] [ <code>-project</code>[=<i>list</i>] ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>--</code>[<code>no</code>]<code>pure</code> ] [ <code>--</code>[<code>no</code>]<code>quiet</code> ] [ <code>--</code>[<code>no</code>]<code>reference</code> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>--</code>[<code>no</code>]<code>resources</code> ] [ <code>--</code>[<code>no</code>]<code>sixchar</code> ] [ <code>--</code>[<code>no</code>]<code>sort</code> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-source</code>[=<i>list</i>] ] [ <code>-style</code>[=<i>list</i>] ] [ <code>--</code>[<code>no</code>]<code>symtab</code> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>--</code>[<code>no</code>]<code>truncation</code>[<code>=</code><i>list</i>] ] [ <code>-usage</code>[=<i>list</i>] ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>--</code>[<code>no</code>]<code>vcg</code> ] [ <code>--</code>[<code>no</code>]<code>version</code> ] [ <code>--</code>[<code>no</code>]<code>volatile</code> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-wordsize</code>[=<i>num</i>] ] [ <code>-wrap</code>[=<i>num</i>] ] [ <i>files &#8230;</i> ]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>ftnchek</code> (short for Fortran checker) is designed to detect certain errors in a Fortran program that a compiler usually does not. <code>ftnchek</code> is not primarily intended to detect syntax errors. Its purpose is to assist the user in finding semantic errors. Semantic errors are legal in the Fortran language but are wasteful or may cause incorrect operation. For example, variables which are never used may indicate some omission in the program; uninitialized variables contain garbage which may cause incorrect results to be calculated; and variables which are not declared may not have the intended type. <code>ftnchek</code> is intended to assist users in the debugging of their Fortran program. It is not intended to catch all syntax errors. This is the function of the compiler. Prior to using <code>ftnchek</code>, the user should verify that the program compiles correctly. </p>
 <p> This document first summarizes how to invoke <code>ftnchek</code>. That section should be read before beginning to use <code>ftnchek</code>. Later sections describe <code>ftnchek</code>&#8216;s options in more detail, give an example of its use, and explain how to interpret the output. The final sections mention the limitations and known bugs in <code>ftnchek</code>.</p>
@@ -151,10 +151,8 @@ description: "ftnchek – Fortran 77 program checker"
 <p> The option names in the following list are in alphabetical order. </p>
 <dl>
 <dt><code>-arguments=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Controls warnings about mismatches between actual and dummy subprogram arguments, and also about mismatches between expected and actual subprogram type. (An actual argument is an argument passed to the subprogram by the caller; a dummy argument is an argument received by the subprogram.) By default, all warnings are turned on. </dd>
+<dl>
+<dd> Controls warnings about mismatches between actual and dummy subprogram arguments, and also about mismatches between expected and actual subprogram type. (An actual argument is an argument passed to the subprogram by the caller; a dummy argument is an argument received by the subprogram.) By default, all warnings are turned on. </dd>
 <p> The <i>list</i> consists of keywords separated by commas or colons. Since all these warnings are on by default, include a keyword prefixed by <code>no-</code> to turn off a particular warning. There are three special keywords: <code>all</code> to turn on all the warnings about arguments, <code>none</code> to turn them all off, and <code>help</code> to print the list of all the keywords with a brief explanation of each. If <i>list</i> is omitted, <code>-arguments</code> is equivalent to <code>-arguments=all</code>, and <code>-noarguments</code> is equivalent to <code>-arguments=none</code>. The warning keywords with their meanings are as follows:</p>
 <dl>
 <dt><code>arrayness</code>:</dt>
@@ -169,10 +167,8 @@ description: "ftnchek – Fortran 77 program checker"
 <p> This setting does not apply to checking invocations of intrinsic functions or statement functions, which can only be turned off by the <code>-nocheck</code> option. </p>
 <p> See also: <code>-array</code>, <code>-library</code>, <code>-usage</code>.</dl>
 <dt><code>-array=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Controls the degree of strictness in checking agreement between actual and dummy subprogram arguments that are arrays. The warnings controlled by this setting are for constructions that might legitimately be used by a knowledgeable programmer, but that often indicate programming errors. By default, all warnings are turned on. </dd>
+<dl>
+<dd> Controls the degree of strictness in checking agreement between actual and dummy subprogram arguments that are arrays. The warnings controlled by this setting are for constructions that might legitimately be used by a knowledgeable programmer, but that often indicate programming errors. By default, all warnings are turned on. </dd>
 <p> The <i>list</i> consists of keywords separated by commas or colons. Since all these warnings are on by default, include a keyword prefixed by <code>no-</code> to turn off a particular warning. There are three special keywords: <code>all</code> to turn on all the warnings about array arguments, <code>none</code> to turn them all off, and <code>help</code> to print the list of all the keywords with a brief explanation of each. If <i>list</i> is omitted, <code>-array</code> is equivalent to <code>-array=all</code>, and <code>-noarray</code> is equivalent to <code>-array=none</code>. The warning keywords with their meanings are as follows:</p>
 <dl>
 <dt><code>dimensions</code>:</dt>
@@ -183,16 +179,12 @@ description: "ftnchek – Fortran 77 program checker"
 <p> Note: A warning is always given regardless of this setting if the actual argument is an array while the dummy argument is a scalar variable, or if the actual argument is a scalar variable or expression while the dummy argument is an array. These cases are seldom intentional. (To turn off even these warnings, use <code>-arguments=no-arrayness</code>.) No warning is ever given if the actual argument is an array element while the dummy argument is a scalar variable. Variable-dimensioned arrays and arrays dimensioned with 1 or asterisk match any number of array elements. There is no check of whether multi-dimensional arrays agree in the size of each dimension separately. </p>
 <p> See also: <code>-arguments</code>, <code>-library</code>, <code>-usage</code>.</dl>
 <dt><code>-brief</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Selects a shorter format for some warning messages. At present, the only warnings controlled by this flag are those that are printed at the end of processing each subprogram. These include warnings about variables that are set but not used or used before set, variable names that do not conform to the Fortran 77 standard, etc. (These warnings may be suppressed entirely depending on other flags, such as the <code>-usage</code> or <code>-f77</code> flags.) In the default format each variable is listed on a separate line, along with the line number where the variable is declared, set or used, according to the nature of the warning. The briefer format simply lists all variables to which the warning applies, with up to 4 variables per line. </dd>
+<dl>
+<dd> Selects a shorter format for some warning messages. At present, the only warnings controlled by this flag are those that are printed at the end of processing each subprogram. These include warnings about variables that are set but not used or used before set, variable names that do not conform to the Fortran 77 standard, etc. (These warnings may be suppressed entirely depending on other flags, such as the <code>-usage</code> or <code>-f77</code> flags.) In the default format each variable is listed on a separate line, along with the line number where the variable is declared, set or used, according to the nature of the warning. The briefer format simply lists all variables to which the warning applies, with up to 4 variables per line. </dd>
 <p> See also: <code>-quiet</code>.</dl>
 <dt><code>-calltree=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Causes <code>ftnchek</code> to print out the call structure of the complete program. </dd>
+<dl>
+<dd> Causes <code>ftnchek</code> to print out the call structure of the complete program. </dd>
 <p> The <i>list</i> consists of keywords separated by commas or colons. There are two special keywords: <code>none</code> to turn off all the options, and <code>help</code> to print the list of all the keywords with a brief explanation of each. (The keyword <code>all</code> turns on all the options, but should not normally be used since only one format should be specified.) If <i>list</i> is omitted, <code>-calltree</code> is equivalent to <code>-calltree=tree</code>, and <code>-nocalltree</code> is equivalent to <code>-calltree=none</code>. By default no call graph is printed. </p>
 <p> If the -mkhtml option is invoked <i>and</i> tree is the applied calltree option, a file named CallTree.html, will also be produced depicting the tree in HTML format. This file is useful as a starting point for browsing the HTML files describing each component of the program. </p>
 <p> The keywords which control which format is used are as follows:</p>
@@ -218,10 +210,8 @@ description: "ftnchek – Fortran 77 program checker"
 <p> For compatibility with previous versions of <code>ftnchek</code>, a numeric form of this setting is also accepted: the <i>list</i> is replaced by a number from 0 to 15. This number is formed from 1 for <code>tree</code> format, 2 for <code>reference</code> format, or 3 for <code>vcg</code> format, plus 4 for <code>no-prune</code>, and 8 for <code>no-sort</code>. </p>
 <p> See also: <code>-crossref</code>, <code>-library</code>, <code>-reference</code>, <code>-sort</code>, <code>-symtab</code>, <code>-vcg</code>.</dl>
 <dt><code>-check</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This switch is provided so that errors and warning messages can be turned off when <code>ftnchek</code> is used for purposes other than finding bugs, such as making declarations or printing the call tree. It is positional, so after turning all checks off, selected checks can be turned back on. The effect of <code>-nocheck</code> is to put all switches, numeric settings, and settings controlling lists of warnings to their turn-off values, as if they had all been specified with the -no prefix. Switches and settings that specify options and modes of operation, rather than controlling warnings, are unaffected. These are <code>-columns</code>, <code>-crossref</code>, <code>-include</code>, <code>-intrinsic</code>, <code>-library</code>, <code>-list</code>, <code>-makedcls</code>, <code>-novice</code>, <code>-output</code>, <code>-pointersize</code>, <code>-project</code>, <code>-quiet</code>, <code>-reference</code>, <code>-resources</code>, <code>-sort</code>, <code>-source</code>, <code>-symtab</code>, <code>-vcg</code>, <code>-version</code>, <code>-wordsize</code>, and <code>-wrap</code>. Default = yes. </dd>
+<dl>
+<dd> This switch is provided so that errors and warning messages can be turned off when <code>ftnchek</code> is used for purposes other than finding bugs, such as making declarations or printing the call tree. It is positional, so after turning all checks off, selected checks can be turned back on. The effect of <code>-nocheck</code> is to put all switches, numeric settings, and settings controlling lists of warnings to their turn-off values, as if they had all been specified with the -no prefix. Switches and settings that specify options and modes of operation, rather than controlling warnings, are unaffected. These are <code>-columns</code>, <code>-crossref</code>, <code>-include</code>, <code>-intrinsic</code>, <code>-library</code>, <code>-list</code>, <code>-makedcls</code>, <code>-novice</code>, <code>-output</code>, <code>-pointersize</code>, <code>-project</code>, <code>-quiet</code>, <code>-reference</code>, <code>-resources</code>, <code>-sort</code>, <code>-source</code>, <code>-symtab</code>, <code>-vcg</code>, <code>-version</code>, <code>-wordsize</code>, and <code>-wrap</code>. Default = yes. </dd>
 <p> Parse errors (syntax errors due to unrecognized or malformed statements) are not suppressed by this switch, since the results may be incorrect if <code>ftnchek</code> has not parsed the program correctly. </p>
 <p> There are some miscellaneous errors and warning messages that are not controlled by any other switch, and so can be turned off only by this switch. Note that using <code>-check</code> following <code>-nocheck</code> only has the effect of turning these special warnings back on, and does not restore all the checks it turned off. These warnings are:</p>
 <dl>
@@ -259,17 +249,13 @@ description: "ftnchek – Fortran 77 program checker"
 <dd> Illegal label reference (e.g. GOTO refers to a non-executable statement; I/O statement refers to a non-format statement).</dd></dl>
 <p> See also: <code>-errors</code>.</dl>
 <dt><code>-columns=</code><i>num</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Set maximum statement length to <i>num</i> columns. (Beyond this is ignored.) This setting is provided to allow checking of programs which may violate the Fortran standard limit of 72 columns for the length of a statement. According to the standard, all characters past column 72 are ignored. If this setting is used when the <code>-f77=long-line</code> option is in effect, a warning will be given for any lines in which characters past column 72 are processed. Turn-on = max = 132. Default = 72. </dd>
+<dl>
+<dd> Set maximum statement length to <i>num</i> columns. (Beyond this is ignored.) This setting is provided to allow checking of programs which may violate the Fortran standard limit of 72 columns for the length of a statement. According to the standard, all characters past column 72 are ignored. If this setting is used when the <code>-f77=long-line</code> option is in effect, a warning will be given for any lines in which characters past column 72 are processed. Turn-on = max = 132. Default = 72. </dd>
 <p> This setting does not suppress warnings about the presence of characters beyond column 72. To process code with meaningful program text beyond column 72, use this setting and be sure the <code>-f77</code> <code>long-line</code> option is off. To process code with sequence numbers in columns 73 to 80, leave the the columns setting at the default value and use the <code>-pretty=no-long-line</code> flag. </p>
 <p> See also: <code>-f77</code>, <code>-pretty</code>.</dl>
 <dt><code>-common=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This setting controls the strictness of checking of COMMON blocks. By default, all warnings except <code>volatile</code> are turned on. </dd>
+<dl>
+<dd> This setting controls the strictness of checking of COMMON blocks. By default, all warnings except <code>volatile</code> are turned on. </dd>
 <p> The <i>list</i> consists of keywords separated by commas or colons. Since most of these warnings are on by default, include a keyword prefixed by <code>no-</code> to turn off a particular warning. There are three special keywords: <code>all</code> to turn on all the warnings, <code>none</code> to turn them all off, and <code>help</code> to print the list of all the keywords with a brief explanation of each. If <i>list</i> is omitted, <code>-common</code> is equivalent to <code>-common=dimensions,exact,length,type</code>, and <code>-nocommon</code> is equivalent to <code>-common=none</code>. The warning keywords with their meanings are as follows:</p>
 <dl>
 <dt><code>dimensions</code>:</dt>
@@ -288,10 +274,8 @@ description: "ftnchek – Fortran 77 program checker"
 <p> For compatibility with previous versions of <code>ftnchek</code>, a numeric form of this setting is also accepted: the <i>list</i> is replaced by a number from 0 to 3. A value of 0 turns all the warnings off, 1 or greater turns on <code>type</code>, 2 or greater turns on <code>length</code>, and 3 turns on <code>dimensions</code> and <code>exact</code> also. The numeric form cannot turn on the <code>volatile</code> option. </p>
 <p> See also: <code>-library</code>, <code>-usage</code>.</dl>
 <dt><code>-crossref=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Prints cross-reference tables. Default = none. </dd>
+<dl>
+<dd> Prints cross-reference tables. Default = none. </dd>
 <p> The <i>list</i> consists of keywords separated by commas or colons. The keywords with their meanings are as follows:</p>
 <dl>
 <dt><code>calls</code>:</dt>
@@ -302,36 +286,26 @@ description: "ftnchek – Fortran 77 program checker"
 <dd> table lists each label followed by a list of all references to it. A label reference is denoted by the line number and statement type of the referring statement. The label list is in sequential order. The references are listed in the order they are encountered in the program.</dd></dl>
 <p> See also: <code>-calltree</code>, <code>-reference</code>, <code>-sort</code>, <code>-symtab</code>, <code>-vcg</code>.</dl>
 <dt><code>-declare</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> If this flag is set, all identifiers whose datatype is not declared in each module will be listed. This flag is useful for helping to find misspelled variable names, etc. The same listing will be given if the module contains an IMPLICIT NONE statement. Default = no. </dd>
+<dl>
+<dd> If this flag is set, all identifiers whose datatype is not declared in each module will be listed. This flag is useful for helping to find misspelled variable names, etc. The same listing will be given if the module contains an IMPLICIT NONE statement. Default = no. </dd>
 <p> See also: <code>-sixchar</code>, <code>-usage</code>.</dl>
 <dt><code>-division</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This switch is provided to help users spot potential division by zero problems. If this switch is selected, every division except by a constant will be flagged. (It is assumed that the user is intelligent enough not to divide by a constant which is equal to zero!) Default = no. </dd>
+<dl>
+<dd> This switch is provided to help users spot potential division by zero problems. If this switch is selected, every division except by a constant will be flagged. (It is assumed that the user is intelligent enough not to divide by a constant which is equal to zero!) Default = no. </dd>
 <p> See also: <code>-portability</code>, <code>-truncation</code>.</dl>
 <dt><code>-errors=</code><i>num</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Set the maximum number of error messages in a &#8220;cascade&#8221;. During checking of agreement of subprogram arguments, common block declarations, and so forth, sometimes a single case will generate a long string of warnings. Often this simply indicates some other cause than a genuine item-by-item mismatch, such as for example a varible missing from one list. So in such cases <code>ftnchek</code> stops printing the warnings after the cascade limit is reached, and the trailer &#8220;etc&#8230;&#8221; is printed to indicate that there were more errors not printed. If you think that these warnings are likely to be genuine, use this setting to see more of them. Turn-on = default = 3, max = 999. A value of 0 means no limit. </dd>
+<dl>
+<dd> Set the maximum number of error messages in a &#8220;cascade&#8221;. During checking of agreement of subprogram arguments, common block declarations, and so forth, sometimes a single case will generate a long string of warnings. Often this simply indicates some other cause than a genuine item-by-item mismatch, such as for example a varible missing from one list. So in such cases <code>ftnchek</code> stops printing the warnings after the cascade limit is reached, and the trailer &#8220;etc&#8230;&#8221; is printed to indicate that there were more errors not printed. If you think that these warnings are likely to be genuine, use this setting to see more of them. Turn-on = default = 3, max = 999. A value of 0 means no limit. </dd>
 <p> This setting does not set an overall limit on the number of error messages printed, only the number printed in any one cascade. Most types of warnings and error messages are not subject to the cascade effect and so are not affected by this setting. To turn off warnings generally, use the individual warning control options or the <code>-nocheck</code> option. </p>
 <p> See also: <code>-check</code>.</dl>
 <dt><code>-extern</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Causes <code>ftnchek</code> to report whether any subprograms invoked by the program are never defined. Ordinarily, if <code>ftnchek</code> is being run on a complete program, each subprogram other than the intrinsic functions should be defined somewhere. Turn off this switch if you just want to check a subset of files which form part of a larger complete program. Subprogram arguments will still be checked for correctness. Default = yes. </dd>
+<dl>
+<dd> Causes <code>ftnchek</code> to report whether any subprograms invoked by the program are never defined. Ordinarily, if <code>ftnchek</code> is being run on a complete program, each subprogram other than the intrinsic functions should be defined somewhere. Turn off this switch if you just want to check a subset of files which form part of a larger complete program. Subprogram arguments will still be checked for correctness. Default = yes. </dd>
 <p> The <code>-extern</code> flag is now superseded by the <code>-usage=ext-undefined</code> option. For the sake of convenience, the <code>-extern</code> flag is retained, so that <code>-noextern</code> is equivalent to <code>-usage=no-ext-undefined</code> option. The <code>-extern</code> switch may be retired eventually. </p>
 <p> See also: <code>-library</code>.</dl>
 <dt><code>-f77=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Use this setting to catch language extensions which violate the Fortran 77 Standard. Such extensions may cause your program not to be portable. Examples include the use of underscores in variable names; variable names longer than six characters; statement lines longer than 72 characters; and nonstandard statements such as the DO &#8230; ENDDO structure. <code>ftnchek</code> does not report on the use of lowercase letters. By default, all warnings are turned off. </dd>
+<dl>
+<dd> Use this setting to catch language extensions which violate the Fortran 77 Standard. Such extensions may cause your program not to be portable. Examples include the use of underscores in variable names; variable names longer than six characters; statement lines longer than 72 characters; and nonstandard statements such as the DO &#8230; ENDDO structure. <code>ftnchek</code> does not report on the use of lowercase letters. By default, all warnings are turned off. </dd>
 <p> This setting provides detailed control over the warnings about supported extensions to the Fortran 77 Standard. (Further details about the extensions themselves are given below in the section on Extensions.) The <i>list</i> consists of keywords separated by commas or colons. There are three special keywords: <code>all</code> to turn on all the warnings about nonstandard extensions, <code>none</code> to turn them all off, and <code>help</code> to print the list of all the keywords with a brief explanation of each. If <i>list</i> is omitted, <code>-f77</code> is equivalent to <code>-f77=all</code>, and <code>-nof77</code> is equivalent to <code>-f77=none</code>. The warning keywords with their meanings are as follows:</p>
 <dl>
 <dt><code>accept-type</code>:</dt>
@@ -340,8 +314,7 @@ description: "ftnchek – Fortran 77 program checker"
 <dd> Expressions defining array bounds that contain array elements or function references.</dd>
 <dt><code>assignment-stmt</code>:</dt>
 <dd> Assignment statements involving arrays. In Fortran 90, an array can be assigned to another array of compatible shape, or a scalar can be assigned to an array. Neither of these assignments is permitted in Fortran 77.</dd>
-<dt>
-</dt><dd> A related warning occurs when an array is assigned to a scalar. Since this is illegal also in Fortran 90, it is always warned about regardless of the <code>-f77</code> setting (unless all checking is turned off with the <code>-nocheck</code> flag).</dd>
+<dd> A related warning occurs when an array is assigned to a scalar. Since this is illegal also in Fortran 90, it is always warned about regardless of the <code>-f77</code> setting (unless all checking is turned off with the <code>-nocheck</code> flag).</dd>
 <dt><code>attribute-based-decl</code>:</dt>
 <dd> Type declarations in the new Fortran 90 attribute-based style. This style of declaration is distinguished by the use of a double colon (::) between the list of attributes and the list of declared variables. This option also controls warnings for use of Fortran 90 length or kind specifiers in type declarations. (Although these specifiers can be used in non-attribute-based declarations, they are controlled by this option to avoid proliferation of <code>-f77</code> options.)</dd>
 <dt><code>automatic-array</code>:</dt>
@@ -509,10 +482,8 @@ description: "ftnchek – Fortran 77 program checker"
 <dd> Obsolete. Now has the same meaning as the <code>io-keywords</code> keyword.</dd></dl>
 <p> See also: <code>-f90</code>, <code>-f95</code>, <code>-portability</code>, <code>-pretty</code>, <code>-style</code>, <code>-wordsize</code>.</dl>
 <dt><code>-f90=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This setting provides detailed control over the warnings about supported extensions to the Fortran 77 Standard that were not adopted as part of the Fortran 90 Standard. Note that <code>ftnchek</code> does not support the full Fortran 90 language. However, it does support some common extensions to Fortran 77 that were prevalent before Fortran 90 was defined. Some of these extensions became part of the Fortran 90 Standard, but others did not. The <code>-f90</code> setting warns only about the latter. That is, this flag covers things that are neither legal Fortran 77 nor legal Fortran 90. Therefore, the warnings controlled by this flag are basically a subset of the warnings controlled by <code>-f77</code>. There are a few cases, described below, where the circumstances in which the warning is given are slightly different for the two flags. </dd>
+<dl>
+<dd> This setting provides detailed control over the warnings about supported extensions to the Fortran 77 Standard that were not adopted as part of the Fortran 90 Standard. Note that <code>ftnchek</code> does not support the full Fortran 90 language. However, it does support some common extensions to Fortran 77 that were prevalent before Fortran 90 was defined. Some of these extensions became part of the Fortran 90 Standard, but others did not. The <code>-f90</code> setting warns only about the latter. That is, this flag covers things that are neither legal Fortran 77 nor legal Fortran 90. Therefore, the warnings controlled by this flag are basically a subset of the warnings controlled by <code>-f77</code>. There are a few cases, described below, where the circumstances in which the warning is given are slightly different for the two flags. </dd>
 <p> The <i>list</i> consists of keywords separated by commas or colons. There are three special keywords: <code>all</code> to turn on all the warnings about nonstandard extensions, <code>none</code> to turn them all off, and <code>help</code> to print the list of all the keywords with a brief explanation of each. If <i>list</i> is omitted, <code>-f90</code> is equivalent to <code>-f90=all</code>, and <code>-nof90</code> is equivalent to <code>-f90=none</code>. </p>
 <p> The following keywords have identical meanings for <code>-f90</code> as for <code>-f77</code>. The reader is referred to the explanations under <code>-f77</code>. <center></p>
 <table>
@@ -572,10 +543,8 @@ description: "ftnchek – Fortran 77 program checker"
 <dd> In Fortran 90, binary, octal, and hexadecimal constants of the form B&#8217;ddd&#8217;, O&#8217;ddd&#8217;, and Z&#8217;ddd&#8217;, respectively, are permitted. Here &#8216;ddd&#8217; represents a string of digits. <code>ftnchek</code> recognizes these forms, as well as a variant of the form X&#8217;ddd&#8217; for a hexadecimal constant, and other variants in which the base indicator B, O, Z, or X follows the digit string. These variants were not adopted in Fortran 90, so only they are warned about when this flag is turned on.</dd></dl>
 <p> See also: <code>-f77</code>, <code>-f95</code>, <code>-portability</code>, <code>-pretty</code>, <code>-style</code>, <code>-wordsize</code>.</dl>
 <dt><code>-f95=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This setting provides detailed control over warnings about standard Fortran 77 features that were deleted from the Fortran 95 Standard. Unlike the <code>-f77</code> and <code>-f90</code> settings, these warnings apply to syntax which is legal Fortran 77. However, since these features have been deleted from the Standard, it is possible that programs containing them will be unacceptable to some newer compilers. </dd>
+<dl>
+<dd> This setting provides detailed control over warnings about standard Fortran 77 features that were deleted from the Fortran 95 Standard. Unlike the <code>-f77</code> and <code>-f90</code> settings, these warnings apply to syntax which is legal Fortran 77. However, since these features have been deleted from the Standard, it is possible that programs containing them will be unacceptable to some newer compilers. </dd>
 <p> The <i>list</i> consists of keywords separated by commas or colons. There are three special keywords: <code>all</code> to turn on all the warnings about nonstandard extensions, <code>none</code> to turn them all off, and <code>help</code> to print the list of all the keywords with a brief explanation of each. If <i>list</i> is omitted, <code>-f95</code> is equivalent to <code>-f95=all</code>, and <code>-nof95</code> is equivalent to <code>-f95=none</code>. The warning keywords with their meanings are as follows.</p>
 <dl>
 <dt><code>real-do</code>:</dt>
@@ -589,32 +558,24 @@ description: "ftnchek – Fortran 77 program checker"
 <p> There is one other Fortran 77 syntax feature that was deleted in Fortran 95, namely branching to an ENDIF from outside the IF block. However, <code>ftnchek</code> is unable to analyze program flow, and so it does not provide a warning for this. </p>
 <p> See also: <code>-f77</code>, <code>-f90</code>, <code>-portability</code>, <code>-pretty</code>, <code>-style</code>, <code>-wordsize</code>.</dl>
 <dt><code>-help</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Prints a list of all the command-line options with a short description of each along with its default value. This command is identical in function to the <code>&#8220;?&#8221;</code> argument, and is provided as a convenience for those systems in which the question mark has special meaning to the command interpreter. Default = no. </dd>
+<dl>
+<dd> Prints a list of all the command-line options with a short description of each along with its default value. This command is identical in function to the <code>&#8220;?&#8221;</code> argument, and is provided as a convenience for those systems in which the question mark has special meaning to the command interpreter. Default = no. </dd>
 <p> The help listing also prints the version number and patch level of <code>ftnchek</code> and a copyright notice. </p>
 <p> Note: the &#8220;default&#8221; values printed in square brackets in the help listing are, strictly speaking, not the built-in defaults but the current values after any environment options and any command-line options preceding the <code>-help</code> option have been processed. </p>
 <p> See also: <code>-novice</code>, <code>-version</code>, and <code>help</code> option of all settings that take a list of keywords.</dl>
 <dt><code>-identifier-chars=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Define non-alphanumeric characters that may be used in identifiers. By default, <code>ftnchek</code> only accepts the dollar sign and underscore as non-alphanumeric characters in identifier names. The characters in the <i>list</i> replace whatever set of accepted non-alphanumeric characters was previously in effect. Thus, if dollar sign or underscore are not included in the list, they lose their status as acceptable characters. </dd>
+<dl>
+<dd> Define non-alphanumeric characters that may be used in identifiers. By default, <code>ftnchek</code> only accepts the dollar sign and underscore as non-alphanumeric characters in identifier names. The characters in the <i>list</i> replace whatever set of accepted non-alphanumeric characters was previously in effect. Thus, if dollar sign or underscore are not included in the list, they lose their status as acceptable characters. </dd>
 <p> This option is provided to enable <code>ftnchek</code> to handle source files containing non-standard identifer names that may be needed, for example, to access certain operating system services. See the section on Limitations and Extensions for the treatment of identifiers containing these characters in implicit typing. </p>
 <p> Using <code>-noidentifer-chars</code> turns off acceptance of non-alphanumeric characters entirely. </p>
 <p> See also: <code>-source</code>.</dl>
 <dt><code>-include=</code><i>path</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Specifies a directory to be searched for files specified by INCLUDE statements. Unlike other command-line options, this setting is cumulative; that is, if it is given more than once on the command line, all the directories so specified are placed on a list that will be searched in the same order as they are given. The order in which <code>ftnchek</code> searches for a file to be included is: the current directory; the directory specified by environment variable FTNCHEK_INCLUDE if any; the directories specified by any <code>-include</code> options; the directory specified by environment variable INCLUDE; and finally in a standard system-wide directory (/usr/include for UNIX, SYS$LIBRARY for VMS, and \include for MSDOS). </dd>
+<dl>
+<dd> Specifies a directory to be searched for files specified by INCLUDE statements. Unlike other command-line options, this setting is cumulative; that is, if it is given more than once on the command line, all the directories so specified are placed on a list that will be searched in the same order as they are given. The order in which <code>ftnchek</code> searches for a file to be included is: the current directory; the directory specified by environment variable FTNCHEK_INCLUDE if any; the directories specified by any <code>-include</code> options; the directory specified by environment variable INCLUDE; and finally in a standard system-wide directory (/usr/include for UNIX, SYS$LIBRARY for VMS, and \include for MSDOS). </dd>
 <p> See also: <code>-f77</code>, <code>-source</code>.</dl>
 <dt><code>-intrinsic=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Controls whether <code>ftnchek</code> recognizes certain nonstandard intrinsic functions as intrinsic. The <i>list</i> consists of keywords separated by commas or colons. Some of the keywords control whether to recognize certain groups of functions, and other keywords control the expected syntax for invoking some nonstandard intrinsics. Include a keyword to turn on recognition of the corresponding set of intrinsics or to allow the corresponding syntax. Include a keyword prefixed by <code>no-</code> to turn off that recognition. </dd>
+<dl>
+<dd> Controls whether <code>ftnchek</code> recognizes certain nonstandard intrinsic functions as intrinsic. The <i>list</i> consists of keywords separated by commas or colons. Some of the keywords control whether to recognize certain groups of functions, and other keywords control the expected syntax for invoking some nonstandard intrinsics. Include a keyword to turn on recognition of the corresponding set of intrinsics or to allow the corresponding syntax. Include a keyword prefixed by <code>no-</code> to turn off that recognition. </dd>
 <p> There are three special keywords: <code>all</code> turns on recognition of all the nonstandard intrinsics (listed below) and accepts either syntax for those that have variations. Use <code>none</code> to turn off recognition of all nonstandard intrinsics except those noted below. Use <code>help</code> to print the list of all the keywords with a brief explanation of each. If <i>list</i> is omitted, <code>-intrinsic</code> is equivalent to <code>-intrinsic=all</code>, and <code>-nointrinsic</code> is equivalent to <code>-intrinsic=none</code>. </p>
 <p> The nonstandard intrinsic functions needed to support the nonstandard extended precision data types (double complex and quad precision) are always recognized. The intrinsics for the double complex data type are: <center></p>
 <table>
@@ -821,25 +782,19 @@ description: "ftnchek – Fortran 77 program checker"
 <p> Note: In versions of <code>ftnchek</code> prior to 2.10, the <code>-intrinsic</code> flag took a numeric argument instead of a list of options. For the sake of users who may have written scripts invoking <code>ftnchek</code> in this way, the numeric form is still accepted. The numeric form of the setting consists of three digits. The ones digit selects the set of intrinsic functions to be supported. The digit 0 selects only Fortran 77 standard intrinsics plus those needed to support the nonstandard extended precision data types. The digit 1 is equivalent to <code>extra</code>, 2 is equivalent to <code>extra,unix</code>, and 3 is equivalent to <code>extra,vms</code>. The tens digit of this setting controls the syntax of the RAND intrinsic function, and the hundreds digit controls the syntax of the IARGC function. For these digits, specify 0 to require invocation with no argument, 1 to require one argument, and 2 to allow either form. </p>
 <p> See also: <code>-f77</code>.</dl>
 <dt><code>-library</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This switch is used when a number of subprograms are contained in a file, but not all of them are used by the application. Normally, <code>ftnchek</code> warns you if any subprograms are defined but never used. This switch will suppress these warnings. Default = no. </dd>
+<dl>
+<dd> This switch is used when a number of subprograms are contained in a file, but not all of them are used by the application. Normally, <code>ftnchek</code> warns you if any subprograms are defined but never used. This switch will suppress these warnings. Default = no. </dd>
 <p> This switch also controls which subprogram calls and COMMON block declarations are checked. If a file is read with the <code>-library</code> flag in effect, the subprogram calls and COMMON declarations contained in a routine in that file will be checked only if that routine is in the main program&#8217;s call tree. On the other hand, if the <code>-library</code> switch is turned off, then <code>ftnchek</code> checks the calls of every routine by every other routine, regardless of whether those routines could ever actually be invoked at run time, and likewise all COMMON block declarations are compared for agreement. </p>
 <p> The difference between this switch and the <code>-usage=no-ext-unused</code> option for subprograms is that the latter suppresses only the warning about routines being declared but not used. The <code>-library</code> switch goes further and excludes unused routines processed while it is in effect from all cross-checking of arguments and COMMON block declarations as well. </p>
 <p> (If there is no main program anywhere in the set of files that <code>ftnchek</code> has read, so that there is no call tree, then <code>ftnchek</code> will look for any non-library routines that are not called by any other routine, and use these as substitutes for the main program in constructing the call tree and deciding what to check. If no such top-level non-library routines are found, then all inter-module calls and all COMMON declarations will be checked.) </p>
 <p> See also: <code>-arguments</code>, <code>-calltree</code>, <code>-common</code>, <code>-extern</code>, <code>-usage</code>.</dl>
 <dt><code>-list</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Specifies that a listing of the Fortran program is to be printed out with line numbers. If <code>ftnchek</code> detects an error, the error message follows the program line with a caret ( ^ ) specifying the location of the error. If no source listing was requested, <code>ftnchek</code> will still print out any line containing an error, to aid the user in determining where the error occurred. Default = no. </dd>
+<dl>
+<dd> Specifies that a listing of the Fortran program is to be printed out with line numbers. If <code>ftnchek</code> detects an error, the error message follows the program line with a caret ( ^ ) specifying the location of the error. If no source listing was requested, <code>ftnchek</code> will still print out any line containing an error, to aid the user in determining where the error occurred. Default = no. </dd>
 <p> See also: <code>-output</code>, B-symtab, fB-quiet.</dl>
 <dt><code>-makedcls=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Prepare a neatly-formatted file of declarations of variables, common blocks, and namelist lists, for possible merging into the source code. The declarations are stored in a file of the same name as the source code, but with the extension changed to <i>.dcl</i>. If no declarations are written to the file, it is deleted to reduce clutter from empty files. </dd>
+<dl>
+<dd> Prepare a neatly-formatted file of declarations of variables, common blocks, and namelist lists, for possible merging into the source code. The declarations are stored in a file of the same name as the source code, but with the extension changed to <i>.dcl</i>. If no declarations are written to the file, it is deleted to reduce clutter from empty files. </dd>
 <p> If input comes from standard input, instead of a named file, then declarations are written to standard output. </p>
 <p> Variables are declared in alphabetical order within each declaration class and type, with integer variables first, because of their later possible use in array dimensions. </p>
 <p> PARAMETER statements are an exception to the alphabetical order rule, because the Fortran 77 Standard requires that the expressions defining parameter values refer only to constants and already-defined parameter names. This forces the original source file order of such statements to be preserved in the declaration files. </p>
@@ -873,10 +828,8 @@ description: "ftnchek – Fortran 77 program checker"
 <p> The <code>ftnchek</code> distribution includes a program, <code>dcl2inc</code>, which processes declaration files to produce files containing declarations of all COMMON blocks, in a form suitable for use as INCLUDE files. See the <code>dcl2inc</code>(1L) man page for the details of its use. </p>
 <p> See also: <code>-mkhtml</code>.</dl>
 <dt><code>-mkhtml=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Produce HTML documentation from source. Creates individual HTML files from ftnchek analysis and code comments. All comments immediately preceding and following the function or subroutine definition are captured to the HTML file. No reformatting of source comments is performed other than stripping of FORTRAN comment characters. In addition, the HTML file lists the local variables declared, common block variables used, functions and subroutines called, I/O unit usage, and other information about each subprogram. Usually you will also want to specify <code>-call=tree</code> to create the root HTML file CallTree.html. (Perhaps this file should be named index.html.) </dd>
+<dl>
+<dd> Produce HTML documentation from source. Creates individual HTML files from ftnchek analysis and code comments. All comments immediately preceding and following the function or subroutine definition are captured to the HTML file. No reformatting of source comments is performed other than stripping of FORTRAN comment characters. In addition, the HTML file lists the local variables declared, common block variables used, functions and subroutines called, I/O unit usage, and other information about each subprogram. Usually you will also want to specify <code>-call=tree</code> to create the root HTML file CallTree.html. (Perhaps this file should be named index.html.) </dd>
 <p> Various options for the form of the HTML files are controlled by the <i>list</i>, which consists of keywords separated by commas or colons. There are three special keywords: <code>all</code> to turn on all the options, <code>none</code> to turn them all off, and <code>help</code> to print the list of all the keywords with a brief explanation of each. If <i>list</i> is omitted, <code>-mkhtml</code> is equivalent to <code>-mkhtml=documents</code> (i.e. produce the HTML document files using the default options), and <code>-nomkhtmls</code> is equivalent to <code>-mkhtml=none</code>. </p>
 <p> For the sake of simplicity, the options for <code>-mkhtml</code> are the same as those for <code>-makedcls</code> except for those that are inapplicable. Likewise, a numeric form of this setting can be used, formed as the sum of the numbers in parentheses in the list below. The warning keywords with their meanings are as follows:</p>
 <dl>
@@ -898,10 +851,8 @@ description: "ftnchek – Fortran 77 program checker"
 <dd> Produce variable declarations in free source form. This mode is automatically used if the input source is free form. This mainly affects the form of continuation lines if they are used.</dd></dl>
 <p> See also: <code>-calltree</code>, <code>-makedcls</code>.</dl>
 <dt><code>-novice</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This flag is intended to provide more helpful output for beginners. It has two effects:</dd>
+<dl>
+<dd> This flag is intended to provide more helpful output for beginners. It has two effects:</dd>
 <dl>
 <dt>(a)</dt>
 <dd> provides an extra message to the effect that a function that is used but not defined anywhere might be an array which the user forgot to declare in a DIMENSION statement (since the syntax of an array reference is the same as that of a function reference).</dd>
@@ -911,17 +862,13 @@ description: "ftnchek – Fortran 77 program checker"
 <dt><code>-output=</code><i>filename</i></dt>
 <dd> This setting is provided for convenience on systems which do not allow easy redirection of output from programs. When this setting is given, the output which normally appears on the screen will be sent instead to the named file. Note, however, that operational errors of <code>ftnchek</code> itself (e.g. out of space or cannot open file) will still be sent to the screen. The extension for the filename is optional, and if no extension is given, the extension <i>.lis</i> will be used. </dd>
 <dt><code>-pointersize=</code><i>num</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Specifies the size of a &#8220;Cray pointer&#8221; variable to be <i>num</i> bytes. Default = turn-on = 4 bytes. </dd>
+<dl>
+<dd> Specifies the size of a &#8220;Cray pointer&#8221; variable to be <i>num</i> bytes. Default = turn-on = 4 bytes. </dd>
 <p> The pointer size is used to inform precision mismatch warnings involving pointer variables, for example when a pointer is assigned a value from an allocation routine, or passed as a subprogram parameter. </p>
 <p> See also: <code>-f77</code>, <code>-portability</code>, <code>-truncation</code>, <code>-wordsize</code>.</dl>
 <dt><code>-portability=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <code>ftnchek</code> will give warnings for a variety of non-portable usages. Examples include the use of tabs except in comments or inside strings, the use of Hollerith constants, and the equivalencing of variables of different data types. This option does not produce warnings for supported extensions to the Fortran 77 Standard, which may also cause portability problems. To catch those, use the <code>-f77</code> setting. By default, all warnings are turned off. </dd>
+<dl>
+<dd> <code>ftnchek</code> will give warnings for a variety of non-portable usages. Examples include the use of tabs except in comments or inside strings, the use of Hollerith constants, and the equivalencing of variables of different data types. This option does not produce warnings for supported extensions to the Fortran 77 Standard, which may also cause portability problems. To catch those, use the <code>-f77</code> setting. By default, all warnings are turned off. </dd>
 <p> This setting provides detailed control over the warnings about possible portability problems. The <i>list</i> consists of keywords separated by commas or colons. There are three special keywords: <code>all</code> to turn on all the warnings about nonportable usages, <code>none</code> to turn them all off, and <code>help</code> to print the list of all the keywords with a brief explanation of each. If <i>list</i> is omitted, <code>-portability</code> is equivalent to <code>-portability=all</code>, and <code>-noportability</code> is equivalent to <code>-portability=none</code>. The warning keywords with their meanings are as follows:</p>
 <dl>
 <dt><code>backslash</code>:</dt>
@@ -944,10 +891,8 @@ description: "ftnchek – Fortran 77 program checker"
 <dd> Tabs in source code. Tabs are interpreted differently by different compilers. This warning will be given only once, at the end of the file.</dd></dl>
 <p> See also: <code>-f77</code>, <code>-f90</code>, <code>-f95</code>, <code>-pretty</code>, <code>-style</code>, <code>-wordsize</code>.</dl>
 <dt><code>-pretty=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Controls certain messages related to the appearance of the source code. These warn about things that might make a program less readable or be deceptive to the reader. By default, all warnings are turned on. </dd>
+<dl>
+<dd> Controls certain messages related to the appearance of the source code. These warn about things that might make a program less readable or be deceptive to the reader. By default, all warnings are turned on. </dd>
 <p> This setting provides detailed control over the warnings about appearance. The <i>list</i> consists of keywords separated by commas or colons. Since all warnings are on by default, include a keyword prefixed by <code>no-</code> to turn off a particular warning. There are three special keywords: <code>all</code> to turn on all the warnings about misleading appearances, <code>none</code> to turn them all off, and <code>help</code> to print the list of all the keywords with a brief explanation of each. If <i>list</i> is omitted, <code>-pretty</code> is equivalent to <code>-pretty=all</code>, and <code>-nopretty</code> is equivalent to <code>-pretty=none</code>. The warning keywords with their meanings are as follows:</p>
 <dl>
 <dt><code>alternate-return</code>:</dt>
@@ -969,10 +914,8 @@ description: "ftnchek – Fortran 77 program checker"
 <p> Note that in free source form, extra space and missing space are forbidden by the Fortran 90 Standard, and are not mere style violations. In this case the warnings are replaced by syntax error messages, and can be turned off only by using <code>-nocheck</code>. </p>
 <p> See also: <code>-f77</code>, <code>-portability</code>, <code>-style</code>.</dl>
 <dt><code>-project=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <code>ftnchek</code> will create a project file from each source file that is input while this option is turned on. The project file will be given the same name as the input file, but with the extension <i>.f</i> or <i>.for</i> replaced by <i>.prj</i>. (If input is from standard input, the project file is named <i>ftnchek.prj</i>.) Default = none. </dd>
+<dl>
+<dd> <code>ftnchek</code> will create a project file from each source file that is input while this option is turned on. The project file will be given the same name as the input file, but with the extension <i>.f</i> or <i>.for</i> replaced by <i>.prj</i>. (If input is from standard input, the project file is named <i>ftnchek.prj</i>.) Default = none. </dd>
 <p> The <i>list</i> consists of keywords separated by commas or colons. There are three special keywords: <code>all</code> to turn on all the options, <code>none</code> to turn them all off, and <code>help</code> to print the list of all the keywords with a brief explanation of each. If <i>list</i> is omitted, <code>-project</code> is equivalent to <code>-project=all</code>, and <code>-noproject</code> is equivalent to <code>-project=none</code>. The keywords with their meanings are as follows:</p>
 <dl>
 <dt><code>create</code>:</dt>
@@ -987,30 +930,22 @@ description: "ftnchek – Fortran 77 program checker"
 <p> Project files contain only information needed for checking agreement between files. This means that a project file is of no use if all modules of the complete program are contained in a single file. </p>
 <p> A more detailed discussion is given in the section on Using Project Files.</dl>
 <dt><code>-pure</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Assume functions are &#8220;pure&#8221;, i.e., they will not have side effects by modifying their arguments or variables in a COMMON block. When this flag is in effect, <code>ftnchek</code> will base its determination of set and used status of the actual arguments on the assumption that arguments passed to a function are not altered. It will also issue a warning if a function is found to modify any of its arguments or any COMMON variables. Default = yes. </dd>
+<dl>
+<dd> Assume functions are &#8220;pure&#8221;, i.e., they will not have side effects by modifying their arguments or variables in a COMMON block. When this flag is in effect, <code>ftnchek</code> will base its determination of set and used status of the actual arguments on the assumption that arguments passed to a function are not altered. It will also issue a warning if a function is found to modify any of its arguments or any COMMON variables. Default = yes. </dd>
 <p> When this flag is turned off, actual arguments passed to functions will be handled the same way as actual arguments passed to subroutines. This means that <code>ftnchek</code> will assume that arguments may be modified by the functions. No warnings will be given if a function is found to have side effects. Because stricter checking is possible if functions are assumed to be pure, you should turn this flag off only if your program actually uses functions with side effects.</dl>
 <dt><code>-quiet</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This option reduces the amount of output relating to normal operation, so that error messages are more apparent. This option is provided for the convenience of users who are checking large suites of files. The eliminated output includes the names of project files, and the message reporting that no syntax errors were found. It also eliminates some blank lines that are ordinarily included for clarity. (Some of this output is turned back on by the <code>-list</code> and <code>-symtab</code> options.) Default = no. </dd>
+<dl>
+<dd> This option reduces the amount of output relating to normal operation, so that error messages are more apparent. This option is provided for the convenience of users who are checking large suites of files. The eliminated output includes the names of project files, and the message reporting that no syntax errors were found. It also eliminates some blank lines that are ordinarily included for clarity. (Some of this output is turned back on by the <code>-list</code> and <code>-symtab</code> options.) Default = no. </dd>
 <p> Note: the way to remember the difference between the <code>-quiet</code> and <code>-brief</code> is that <code>-quiet</code> doesn&#8217;t suppress any warning-related information, whereas <code>-brief</code> does. </p>
 <p> See also: <code>-brief</code>.</dl>
 <dt><code>-reference</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Specifies that a who-calls-who table be printed. This table lists each subprogram followed by a list of the routines it calls. This switch is equivalent to <code>-calltree=reference</code>. Default = no. </dd>
+<dl>
+<dd> Specifies that a who-calls-who table be printed. This table lists each subprogram followed by a list of the routines it calls. This switch is equivalent to <code>-calltree=reference</code>. Default = no. </dd>
 <p> The reference list omits routines called by unused library modules. Thus it contains the same information as for the call-tree format, namely the hierarchy of subprogram calls, but printed in a different way. This prints out a breadth-first traversal of the call tree whereas <code>-calltree=tree</code> prints out a depth-first traversal. </p>
 <p> See also: <code>-calltree</code>, <code>-crossref</code>, <code>-library</code>, <code>-sort</code>, <code>-symtab</code>, <code>-vcg</code>.</dl>
 <dt><code>-resources</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Prints the amount of resources used by <code>ftnchek</code> in processing the program. This listing may be useful in analyzing the size and complexity of a program. It can also help in choosing larger sizes for <code>ftnchek</code>&#8216;s internal tables if they are too small to analyze a particular program. Default = no. </dd>
+<dl>
+<dd> Prints the amount of resources used by <code>ftnchek</code> in processing the program. This listing may be useful in analyzing the size and complexity of a program. It can also help in choosing larger sizes for <code>ftnchek</code>&#8216;s internal tables if they are too small to analyze a particular program. Default = no. </dd>
 <p> In this listing, the term &#8220;chunk size&#8221; is the size of the blocks of memory allocated to store the item in question, in units of the size of one item, not necessarily in bytes. When the initially allocated space is filled up, more memory is allocated in chunks of this size. The following is an explanation of the items printed:</p>
 <dl>
 <dt><i>Source lines processed:</i></dt>
@@ -1041,23 +976,17 @@ description: "ftnchek – Fortran 77 program checker"
 <dd> This is the sum over all modules of the number of array dimension and parameter definition text strings saved for use by the <code>-makedcls</code> option. The length of the text strings is not counted. Each dimension of a multidimensional array is counted separately.</dd></dl>
 <p> These numbers are obviously not the same when project files are used in place of the original source code. Even the numbers for global entities may be different, since some redundant information is eliminated in project files.</dl>
 <dt><code>-sixchar</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> One of the goals of the <code>ftnchek</code> program is to help users to write portable Fortran programs. One potential source of nonportability is the use of variable names that are longer than six characters. Some compilers just ignore the extra characters. This behavior could potentially lead to two different variables being considered as the same. For instance, variables named AVERAGECOST and AVERAGEPRICE are the same in the first six characters. If you wish to catch such possible conflicts, use this flag. Default = no. </dd>
+<dl>
+<dd> One of the goals of the <code>ftnchek</code> program is to help users to write portable Fortran programs. One potential source of nonportability is the use of variable names that are longer than six characters. Some compilers just ignore the extra characters. This behavior could potentially lead to two different variables being considered as the same. For instance, variables named AVERAGECOST and AVERAGEPRICE are the same in the first six characters. If you wish to catch such possible conflicts, use this flag. Default = no. </dd>
 <p> Use the <code>-f77=long-names</code> if you want to list <i>all</i> variables longer than six characters, not just those pairs that are the same in the first six. </p>
 <p> See also: <code>-f77</code>, <code>-portability</code>.</dl>
 <dt><code>-sort</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Specifies that a sorted list of all modules used in the program be printed. This list is in &#8220;prerequisite&#8221; order, i.e. each module is printed only after all the modules from which it is called have been printed. This is also called a &#8220;topological sort&#8221; of the call tree. Each module is listed only once. Routines that are not in the call tree of the main program are omitted. If there are any cycles in the call graph (illegal in standard Fortran) they will be detected and diagnosed. Default = no. </dd>
+<dl>
+<dd> Specifies that a sorted list of all modules used in the program be printed. This list is in &#8220;prerequisite&#8221; order, i.e. each module is printed only after all the modules from which it is called have been printed. This is also called a &#8220;topological sort&#8221; of the call tree. Each module is listed only once. Routines that are not in the call tree of the main program are omitted. If there are any cycles in the call graph (illegal in standard Fortran) they will be detected and diagnosed. Default = no. </dd>
 <p> See also: <code>-calltree</code>, <code>-crossref</code>, <code>-reference</code>, <code>-symtab</code>, <code>-vcg</code>.</dl>
 <dt><code>-source=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This setting controls certain options about the form of the Fortran source code. The <i>list</i> consists of keywords separated by commas or colons. There are three special keywords: <code>all</code> to turn on all the options, <code>none</code> to turn them all off, and <code>help</code> to print the list of all the keywords with a brief explanation of each. If <i>list</i> is omitted, <code>-source</code> is equivalent to <code>-source=all</code>, and <code>-nosource</code> is equivalent to <code>-source=none</code>. </dd>
+<dl>
+<dd> This setting controls certain options about the form of the Fortran source code. The <i>list</i> consists of keywords separated by commas or colons. There are three special keywords: <code>all</code> to turn on all the options, <code>none</code> to turn them all off, and <code>help</code> to print the list of all the keywords with a brief explanation of each. If <i>list</i> is omitted, <code>-source</code> is equivalent to <code>-source=all</code>, and <code>-nosource</code> is equivalent to <code>-source=none</code>. </dd>
 <p> For compatibility with previous versions of <code>ftnchek</code>, a numeric form of this setting is also accepted: the <i>list</i> is replaced by a number which is the sum of the numbers in parentheses beside the keywords in the following list. (The <code>fixed</code> and <code>free</code> options do not have numeric values.) The warning keywords with their meanings are as follows:</p>
 <dl>
 <dt><code>fixed</code>:</dt>
@@ -1070,23 +999,18 @@ description: "ftnchek – Fortran 77 program checker"
 <dd> Accept VMS-style INCLUDE statements. These follow the normal syntax, but with the following additional features: (1) the file extension, if not given, defaults to the same as a normal source file extension; and (2) the option /LIST or /NOLIST can be appended to the include-file name, to control listing of its contents.</dd>
 <dt><code>unix-backslash</code> (4):</dt>
 <dd> Handle UNIX-style backslash escapes in character strings. The escape sequence following the backslash will be evaluated according to the ANSI standard for strings in C: up to three digits signify an octal value, an x signifies the start of a hexadecimal constant, any of the letters a b f n r t signify special control codes, and any other character (including newline) signifies the character itself. When this source code option is in effect, a warning will be given if the <code>-f77=backslash</code> setting is specified.</dd>
-<dt>
-</dt><dd> The default behavior is to treat the backslash like any other normal character, but a warning about portability will be generated if the <code>-portability</code> flag is set. Because of the fact that some compilers treat the backslash in a nonstandard way, it is possible for standard-conforming programs to be non-portable if they use the backslash character in strings.</dd>
-<dt>
-</dt><dd> Since <code>ftnchek</code> does not do much with the interpreted string, it is seldom necessary to use this option. It is needed in order to avoid spurious warnings only if (a) the program being checked uses backslash to embed an apostrophe or quote mark in a string instead of using the standard mechanism of doubling the delimiter; (b) the backslash is used to escape the end-of-line in order to continue a string across multiple source lines; or (c) a PARAMETER definition uses an intrinsic string function such as LEN with such a string as argument, and that value is later used to define array dimensions, etc.</dd>
+<dd> The default behavior is to treat the backslash like any other normal character, but a warning about portability will be generated if the <code>-portability</code> flag is set. Because of the fact that some compilers treat the backslash in a nonstandard way, it is possible for standard-conforming programs to be non-portable if they use the backslash character in strings.</dd>
+<dd> Since <code>ftnchek</code> does not do much with the interpreted string, it is seldom necessary to use this option. It is needed in order to avoid spurious warnings only if (a) the program being checked uses backslash to embed an apostrophe or quote mark in a string instead of using the standard mechanism of doubling the delimiter; (b) the backslash is used to escape the end-of-line in order to continue a string across multiple source lines; or (c) a PARAMETER definition uses an intrinsic string function such as LEN with such a string as argument, and that value is later used to define array dimensions, etc.</dd>
 <dt><code>param-implicit-type</code> (8):</dt>
 <dd> Implicit typing of a parameter by the data type of the value assigned. Some non-standard compilers may allow the data type of the value to override the Fortran 77 default type of a parameter that is based on the first letter of the parameter name. This option only applies to PARAMETER statements of the standard form which has parentheses. A parameter that has been explicitly declared in a type statement prior to the PARAMETER statement is not affected by this option. A warning will be given under the <code>-f77=param-implicit-type</code> or <code>-portability=param-implicit-type</code> option.</dd>
-<dt>
-</dt><dd> Note that this implicit typing is treated as equivalent to an explicit type declaration for the parameter. Therefore, if you use <code>-makedcls=undeclared-only</code> to generate declarations only of undeclared variables, these parameters will <i>not</i> be included.</dd>
+<dd> Note that this implicit typing is treated as equivalent to an explicit type declaration for the parameter. Therefore, if you use <code>-makedcls=undeclared-only</code> to generate declarations only of undeclared variables, these parameters will <i>not</i> be included.</dd>
 <dt><code>dec-param-standard-type</code> (16):</dt>
 <dd> Follow the Fortran 77 rule for data typing of DEC Fortran style parameters. These are declared using a nonstandard form of the PARAMETER statement which lacks parentheses. According to DEC Fortran, parameters defined by this form of the statement have their data type given by the data type of the value assigned. Use this option to tell <code>ftnchek</code> not to follow this rule but instead to use the same rule as for standard PARAMETER statements. This option does not apply to PARAMETER statements of the standard form.</dd></dl>
 <p> By default, all these source code options are turned off, except for the <code>vms-include</code> option, which is on by default in the VMS version.. </p>
 <p> See also: <code>-f77</code>, <code>-include</code>, <code>-portability</code>.</dl>
 <dt><code>-style=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Provides extra-picky warnings about obsolescent or old-fashioned programming constructions. This option is helpful for efforts to follow a modern programming style. (Most of the things complained about under this option are forbidden in the <code>F</code> subset language.) By default, all warnings are turned off. </dd>
+<dl>
+<dd> Provides extra-picky warnings about obsolescent or old-fashioned programming constructions. This option is helpful for efforts to follow a modern programming style. (Most of the things complained about under this option are forbidden in the <code>F</code> subset language.) By default, all warnings are turned off. </dd>
 <p> The <i>list</i> consists of keywords separated by commas or colons. There are three special keywords: <code>all</code> to turn on all the options, <code>none</code> to turn them all off, and <code>help</code> to print the list of all the keywords with a brief explanation of each. If <i>list</i> is omitted, <code>-style</code> is equivalent to <code>-style=all</code>, and <code>-nostyle</code> is equivalent to <code>-style=none</code>. The warning keywords with their meanings are as follows:</p>
 <dl>
 <dt><code>block-if</code>:</dt>
@@ -1113,18 +1037,14 @@ description: "ftnchek – Fortran 77 program checker"
 <dd> Complain about the use of a plain END statement to end a subprogram, rather than a structured END statement (END PROGRAM, END SUBROUTINE, END FUNCTION, or END BLOCK DATA).</dd></dl>
 <p> See also: <code>-f77</code>, <code>-f90</code>, <code>-f95</code>, <code>-pretty</code>, <code>-portability</code>.</dl>
 <dt><code>-symtab</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> A symbol table will be printed out for each module, listing all identifiers mentioned in the module. This table gives the name of each variable, its datatype, and the number of dimensions for arrays. An asterisk (*) indicates that the variable has been implicitly typed, rather than being named in an explicit type declaration statement. The table also lists all subprograms invoked by the module, all COMMON blocks declared, etc. Default = no. </dd>
+<dl>
+<dd> A symbol table will be printed out for each module, listing all identifiers mentioned in the module. This table gives the name of each variable, its datatype, and the number of dimensions for arrays. An asterisk (*) indicates that the variable has been implicitly typed, rather than being named in an explicit type declaration statement. The table also lists all subprograms invoked by the module, all COMMON blocks declared, etc. Default = no. </dd>
 <p> Also, for each module, a label table will be printed. The table lists each label defined in the module; the line on which said statement label is defined; and the statement type (executable, format, or specification). The labels are listed in sequential order. </p>
 <p> Also printed is a table describing the I/O units used by the module, together with information about how they are used: what operations are performed, whether the access is sequential or direct, and whether the I/O is formatted or unformatted. </p>
 <p> See also: <code>-calltree</code>, <code>-crossref</code>, <code>-list</code>, <code>-reference</code>, <code>-sort</code>, <code>-vcg</code>.</dl>
 <dt><code>-truncation=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Warn about possible truncation (or roundoff) errors. Most of these are related to integer arithmetic. By default, all warnings are turned on. </dd>
+<dl>
+<dd> Warn about possible truncation (or roundoff) errors. Most of these are related to integer arithmetic. By default, all warnings are turned on. </dd>
 <p> This setting provides detailed control over the warnings about possible truncation errors. The <i>list</i> consists of keywords separated by commas or colons. Since all warnings are on by default, include a keyword prefixed by <code>no-</code> to turn off a particular warning. There are three special keywords: <code>all</code> to turn on all the warnings about truncation, <code>none</code> to turn them all off, and <code>help</code> to print the list of all the keywords with a brief explanation of each. If <i>list</i> is omitted, <code>-truncation</code> is equivalent to <code>-truncation=all</code>, and <code>-notruncation</code> is equivalent to <code>-truncation=none</code>. The warning keywords with their meanings are as follows:</p>
 <dl>
 <dt><code>int-div-exponent</code>:</dt>
@@ -1148,10 +1068,8 @@ description: "ftnchek – Fortran 77 program checker"
 <p> The warnings about promotion and demotion also apply to complex constants, considering the precision to be that of the real or imaginary part. Warnings about promotions and demotions are given only when the conversion is done automatically, e.g. in expressions of mixed precision or in an assignment statement. If intrinsic functions such as INT are used to perform the conversion, no warning is given. </p>
 <p> See also: <code>-portability</code>, <code>-wordsize</code>.</dl>
 <dt><code>-usage=</code><i>list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Warn about unused or possible uninitialized variables, unused common blocks, undefined or unused statement labels, and unused or undefined subprograms. By default, all warnings are turned on. </dd>
+<dl>
+<dd> Warn about unused or possible uninitialized variables, unused common blocks, undefined or unused statement labels, and unused or undefined subprograms. By default, all warnings are turned on. </dd>
 <p> This setting provides detailed control over the warnings about possible usage errors. The <i>list</i> consists of keywords separated by commas or colons. Since all warnings are on by default, include a keyword prefixed by <code>no-</code> to turn off a particular warning. There are three special keywords: <code>all</code> to turn on all the warnings about usage, <code>none</code> to turn them all off, and <code>help</code> to print the list of all the keywords with a brief explanation of each. If <i>list</i> is omitted, <code>-usage</code> is equivalent to <code>-usage=all</code>, and <code>-nousage</code> is equivalent to <code>-usage=none</code>. These warnings cover four main categories of objects: subprogram dummy arguments, common blocks and variables, subprograms and functions, and local variables. Warnings include undefined items, multiply defined items, unused items, etc. The warning keywords with their meanings are as follows:</p>
 <dl>
 <dt><code>arg-alias</code>:</dt>
@@ -1199,32 +1117,24 @@ description: "ftnchek – Fortran 77 program checker"
 <p> Note: In versions of <code>ftnchek</code> prior to 2.10, the <code>-usage</code> flag took a numeric argument instead of a list of options. For the sake of users who may have written scripts invoking <code>ftnchek</code> in this way, the numeric form is still accepted. The numeric setting is composed of three digits. The first digit (hundreds place) controls warnings about subprograms (functions and subroutines), the second digit (tens place) warnings about common blocks and common variables,, and the third digit (ones place) warnings about local variables. Each digit controls warnings according to the convention that a 1 means warn about undefined items and variables that are used before set, a 2 means warn about items that are unused, and a 3 means warn about both types. These numbers are now converted to the appropriate values for the above-listed keywords, except for <code>com-block-volatile</code>, which is not affected by the numeric argument. </p>
 <p> See also: <code>-common</code>, <code>-declare</code>, <code>-extern</code>, <code>-library</code>.</dl>
 <dt><code>-vcg</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Produce the call graph in the form of a VCG graph description. This description is written to a separate file, with the same stem as the file containing the main program, and suffix <i>.vcg</i>. This file is able to be given directly to <code>xvcg</code>(1L) to visualize the call graph. (If input is from the standard input, then the graph description is sent to standard output.) This switch is equivalent to <code>-calltree=vcg</code>. Default = no. </dd>
+<dl>
+<dd> Produce the call graph in the form of a VCG graph description. This description is written to a separate file, with the same stem as the file containing the main program, and suffix <i>.vcg</i>. This file is able to be given directly to <code>xvcg</code>(1L) to visualize the call graph. (If input is from the standard input, then the graph description is sent to standard output.) This switch is equivalent to <code>-calltree=vcg</code>. Default = no. </dd>
 <p> The VCG description as created is more complex than it need be. VCG allows graphs and nested subgraphs: each subroutine is created as a subgraph nested inside its calling routines. This allows you to interactively display subgraphs or summarise them. </p>
 <p> The <code>-vcg</code> option for <code>ftnchek</code> was written by Dr. Philip Rubini of Cranfield University, UK. </p>
 <p> <code>xvcg</code> is a graph visualisation tool which runs under the X windows system. It is freely available from <a href="ftp://ftp.cs.uni-sb.de">ftp.cs.uni-sb.de</a>. It was written by G. Sander of the University of Saarland, Germany. </p>
 <p> See also: <code>-calltree</code>, <code>-crossref</code>, <code>-reference</code>, <code>-sort</code>.</dl>
 <dt><code>-version</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This option causes <code>ftnchek</code> to print a line giving the version number, release date, and patch level of the program. If no files are given, it then exits. If files are given, the effect of this option is to include the patch level (normally omitted) in the version information printed at the start of processing. Default = no. </dd>
+<dl>
+<dd> This option causes <code>ftnchek</code> to print a line giving the version number, release date, and patch level of the program. If no files are given, it then exits. If files are given, the effect of this option is to include the patch level (normally omitted) in the version information printed at the start of processing. Default = no. </dd>
 <p> See also: <code>-help</code>.</dl>
 <dt><code>-volatile</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Assume that COMMON blocks are volatile. Default = no. </dd>
+<dl>
+<dd> Assume that COMMON blocks are volatile. Default = no. </dd>
 <p> This flag is superseded by <code>-common=volatile</code>, and should no longer be used. It may be eliminated in a future release of <code>ftnchek</code>. </p>
 <p> See also: <code>-common</code>, <code>-usage</code>.</dl>
 <dt><code>-wordsize=</code><i>num</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Specifies the default word size to be <i>num</i> bytes. This is the size of logical and single-precision numeric variables that are not given explicit precisions. (Explicit precisions for non-character variables are an extension to the Fortran 77 Standard, and are given by type declarations such as REAL*8 X.) Double-precision and complex variables will be twice this value, and double complex variables four times. Quad-precision constants and intrinsic function results will be four times this value. Note that variables declared as REAL*16 will be regarded as quad precision only if the word size is 4 bytes. Default = turn-on = 4 bytes. </dd>
+<dl>
+<dd> Specifies the default word size to be <i>num</i> bytes. This is the size of logical and single-precision numeric variables that are not given explicit precisions. (Explicit precisions for non-character variables are an extension to the Fortran 77 Standard, and are given by type declarations such as REAL*8 X.) Double-precision and complex variables will be twice this value, and double complex variables four times. Quad-precision constants and intrinsic function results will be four times this value. Note that variables declared as REAL*16 will be regarded as quad precision only if the word size is 4 bytes. Default = turn-on = 4 bytes. </dd>
 <p> The word size value does not matter for checking standard-conforming programs that do not declare explicit precisions for non-character variables or store Hollerith data in variables. This setting also does not affect the default size of character variables, which is always 1 byte. Hollerith constants also are assumed to occupy 1 byte per character. </p>
 <p> The word size is used to determine whether truncation occurs in assignment statements, and to catch precision mismatches in subprogram argument lists and common block lists. The exact warnings that are issued will depend on the status of other flags. Under both the <code>-portability=mixed-size</code> and the <code>-nowordsize</code> flag, any mixing of explicit with default precision objects (character expressions not included) is warned about. This applies to arithmetic expressions containing both types of objects, and to subprogram arguments and COMMON variables. Under control of the <code>-truncation=demotion</code> and <code>promotion</code> options, a warning is given for assignment of an expression to a shorter variable of the same type, or for promotion of a lower precision value to higher precision in an arithmetic expression or an assignment statement. </p>
 <p> Giving a word size of 0, or equivalently, using <code>-nowordsize</code> means that no default value will be assumed. This is equivalent to specifying <code>-portability=mixed-size</code>. Use it to find cases of mixing default and explicit precision, for example to flag places where REAL*8 is treated as equivalent to DOUBLE PRECISION. </p>
@@ -1388,8 +1298,7 @@ and
 <dt><i>Common block NAME: varying length</i></dt>
 <dd> For <code>-common</code> setting level 2, this message means that a COMMON block is declared to have different numbers of words in two different subprograms. A word is the amount of storage occupied by one integer or real variable. For <code>-common</code> setting level 3, it means that the two declarations have different numbers of variables, where an array of any size is considered one variable. This is not necessarily an error, but it may indicate that a variable is missing from one of the lists. Note that according to the Fortran 77 Standard, it is an error for named COMMON blocks (but not blank COMMON) to differ in number of words in declarations in different modules. Given for <code>-common</code> setting 2 or 3. </dd>
 <dt><i>Error: Badly formed logical/relational operator or constant</i></dt>
-<dd>
-</dd><dt><i>Error: Badly formed real constant</i></dt>
+<dt><i>Error: Badly formed real constant</i></dt>
 <dd> The syntax analyzer has found the start of one of the special words that begin and end with a period (e.g. .EQ.), or the start of a numeric constant, but did not succeed in finding a complete item of that kind. </dd>
 <dt><i>Error: cannot be adjustable size in module NAME</i></dt>
 <dd> A character variable cannot be declared with a size that is an asterisk in parentheses unless it is a dummy argument, a parameter, or the name of the function defined in the module. </dd>
@@ -1399,8 +1308,7 @@ and
 <dd> <code>ftnchek</code> will detect statements which are ignored or by-passed because there is no foreseeable route to the statement. For example, an unnumbered statement (a statement without a statement label), occurring immediately after a GOTO statement, cannot possibly be executed. </dd>
 <dt><i>Error: Parse error</i></dt>
 <dd> This means that the parser, which analyzes the Fortran program into expressions, statements, etc., has been unable to find a valid interpretation for some portion of a statement in the program. If your compiler does not report a syntax error at the same place, the most common explanations are: (1) use of an extension to ANSI standard Fortran that is not recognized by <code>ftnchek</code>, or (2) the statement requires more lookahead than <code>ftnchek</code> uses (see section on Bugs).</dd>
-<dt>
-</dt><dd> NOTE: This message means that the affected statement is not interpreted. Therefore, it is possible that <code>ftnchek</code>&#8216;s subsequent processing will be in error, if it depends on any matters affected by this statement (type declarations, etc.). </dd>
+<dd> NOTE: This message means that the affected statement is not interpreted. Therefore, it is possible that <code>ftnchek</code>&#8216;s subsequent processing will be in error, if it depends on any matters affected by this statement (type declarations, etc.). </dd>
 <dt><i>Error: Syntax error</i></dt>
 <dd> This is the same as &#8220;Error: Parse error&#8221; (see above). It is generated if your version of <code>ftnchek</code> was built using the UNIX <code>yacc</code> parser generator rather than GNU <code>bison</code>. </dd>
 <dt><i>Identifiers which are not unique in first six chars</i></dt>
@@ -1437,8 +1345,7 @@ and
 <pre>
      CALL SUBA(2.0)
 </pre>
-<dt>
-</dt><dd> When checking an argument which is a subprogram, <code>ftnchek</code> must be able to determine whether it is a function or a subroutine. The rules used by <code>ftnchek</code> to do this are as follows: If the subprogram, besides being passed as an actual argument, is also invoked directly elsewhere in the same module, then its type is determined by that usage. If not, then if the name of the subprogram does not appear in an explicit type declaration, it is assumed to be a subroutine; if it is explicitly typed it is taken as a function. Therefore, subroutines passed as actual arguments need only be declared by an EXTERNAL statement in the calling module, whereas functions must also be explicitly typed in order to avoid generating this error message. Controlled by <code>-arguments</code> setting. </dd>
+<dd> When checking an argument which is a subprogram, <code>ftnchek</code> must be able to determine whether it is a function or a subroutine. The rules used by <code>ftnchek</code> to do this are as follows: If the subprogram, besides being passed as an actual argument, is also invoked directly elsewhere in the same module, then its type is determined by that usage. If not, then if the name of the subprogram does not appear in an explicit type declaration, it is assumed to be a subroutine; if it is explicitly typed it is taken as a function. Therefore, subroutines passed as actual arguments need only be declared by an EXTERNAL statement in the calling module, whereas functions must also be explicitly typed in order to avoid generating this error message. Controlled by <code>-arguments</code> setting. </dd>
 <dt><i>Subprogram NAME: argument arrayness mismatch at position n</i></dt>
 <dd> Similar to the preceding situation, but the subprogram dummy argument differs from the corresponding actual argument in its number of dimensions or number of elements. Controlled by <code>-array</code> together with <code>-arguments</code> settings. </dd>
 <dt><i>Subprogram NAME: argument mismatch at position n</i></dt>
@@ -1446,13 +1353,12 @@ and
 <dt><i>Subprogram NAME: argument usage mismatch</i></dt>
 <dd> <code>ftnchek</code> detects a possible conflict between the way a subprogram uses an argument and the way in which the argument is supplied to the subprogram. The conflict can be one of two types, as outlined below. </dd>
 <dt>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></dt>
+ &nbsp;&nbsp;&nbsp;</dt>
 <dd> <i>Dummy arg is modified, Actual arg is const or expr</i> A dummy argument is an argument as named in a SUBROUTINE or FUNCTION statement and used within the subprogram. An actual argument is an argument as passed to a subroutine or function by the caller. <code>ftnchek</code> is saying that a dummy argument is modified by the subprogram, implying that its value is changed in the calling module. The corresponding actual argument should not be a constant or expression, but rather a variable or array element which can be legitimately assigned to. Controlled by the <code>-usage=arg-const-modified</code> option. </dd>
 <dt>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></dt>
+ &nbsp;&nbsp;&nbsp;</dt>
 <dd> <i>Dummy arg used before set, Actual arg not set</i> Here a dummy argument may be used in the subprogram before having a value assigned to it by the subprogram. The corresponding actual argument should have a value assigned to it by the caller prior to invoking the subprogram. Controlled by the <code>-usage=var-uninitialized</code> option.</dd>
-<dt>
-</dt><dd> This warning is not affected by the <code>-arguments</code> setting. </dd>
+<dd> This warning is not affected by the <code>-arguments</code> setting. </dd>
 <dt><i>Subprogram NAME invoked inconsistently</i></dt>
 <dd> Here the mismatch is between the datatype of the subprogram itself as used and as defined. For instance, if the user declares </dd>
 <pre>
@@ -1466,8 +1372,7 @@ and
 <pre>
      INTEGER COUNT
 </pre>
-<dt>
-</dt><dd> Given for <code>-arguments</code> setting 2 or 3. </dd>
+<dd> Given for <code>-arguments</code> setting 2 or 3. </dd>
 <dt><i>Subprogram NAME: varying length argument lists:</i></dt>
 <dd> An inconsistency has been found between the number of dummy arguments (parameters) a subprogram has and the number of actual arguments given it in an invocation. <code>ftnchek</code> keeps track of all invocations of subprograms (CALL statements and expressions using functions) and compares them with the definitions of the subprograms elsewhere in the source code. The Fortran compiler normally does not catch this type of error. Given for <code>-arguments</code> setting 1 or 3. </dd>
 <dt><i>Variable not declared. Type has been implicitly defined</i></dt>
@@ -1494,8 +1399,7 @@ and
 <dd> This warning is given under the <code>-f77=long-line</code> setting if the <code>-columns</code> setting has been used to increase the statement field width, and a statement has meaningful program text beyond column 72. Standard Fortran ignores all text in those columns, but some compilers do not. Thus the program may be treated differently by different compilers. </dd>
 <dt><i>Warning: Nonstandard syntax : Statement out of order.</i></dt>
 <dd> <code>ftnchek</code> will detect statements that are out of the sequence specified for ANSI standard Fortran 77. Table 1 illustrates the allowed sequence of statements in the Fortran language. Statements which are out of order are nonetheless interpreted by <code>ftnchek</code>, to prevent &#8220;cascades&#8221; of error messages. The sequence counter is also rolled back to prevent repetition of the error message for a block of similar statements. Controlled by the <code>-f77=statement-order</code> option.</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- | | implicit | parameter | -- -- -- -- -- -- -- -- -- -- - | | other specification format | -- -- -- -- -- -- -- - | -- -- -- -- -- -- -- -- -- -- -and | | statement - function entry | data | -- -- -- -- -- -- -- -- -- -- - | | executable-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --Table 1
 </code></pre>
@@ -1512,18 +1416,14 @@ and
 <p> <code>ftnchek</code> accepts ANSI standard Fortran-77 programs with some minor limitations and numerous common extensions.</p>
 <dl>
 <dt><code>Limitations</code>:</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> The dummy arguments in statement functions are treated like ordinary variables of the program. That is, their scope is the entire subprogram, not just the statement function definition. </dd>
+<dl>
+<dd> The dummy arguments in statement functions are treated like ordinary variables of the program. That is, their scope is the entire subprogram, not just the statement function definition. </dd>
 <p> The checking of FORMAT statements is lax, tolerating missing separators (comma, etc.) between format descriptors in places where the Standard requires them, and allowing <i>.d</i> fields on descriptors that should not have them. It does warn under <code>-f77=format-edit-descr</code> about nonstandard descriptor types (like O), and supported extensions. </p>
 <p> There are some syntactic extensions and Fortran 90 elements that <code>ftnchek</code> accepts but does very little checking. For instance, pointer usage (whether the nonstandard Cray syntax or the Fortran 90 syntax) is not checked other than for set and used status. It is hoped that some day more thorough checking will be implemented, but for now the user should regard the acceptance of these syntactic features simply as a convenience to enable checking of other aspects of code that contains them. See the section Extensions for specifics about what features are accepted but not fully checked. </p>
 <p> If a user-supplied subprogram has the same name as one of the nonstandard intrinsic functions recognized by <code>ftnchek</code>, it must be declared in an EXTERNAL statement in any routine that invokes it. Otherwise it will be subject to the checking normally given to the intrinsic function. Since the nonstandard intrinsics are not standard, this EXTERNAL statement is not required by the Fortran 77 Standard. Using the <code>-intrinsic=none</code> setting, recognition of most nonstandard intrinsics (excepting only those needed to support the double complex data type) can be turned off. See the lists of supported nonstandard intrinsic functions under the discussion of the <code>-intrinsic</code> setting above.</dl>
 <dt><code>Extensions</code>:</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> All of these extensions (except lower-case characters) will generate warnings if the relevant <code>-f77</code> option is set. Some of the extensions listed below are part of the Fortran-90 Standard. These are indicated by the notation (F90). </dd>
+<dl>
+<dd> All of these extensions (except lower-case characters) will generate warnings if the relevant <code>-f77</code> option is set. Some of the extensions listed below are part of the Fortran-90 Standard. These are indicated by the notation (F90). </dd>
 <p> Tabs are permitted, and translated into equivalent blanks which correspond to tab stops every 8 columns. The standard does not recognize tabs. Note that some compilers allow tabs, but treat them differently. The treatment defined for DEC FORTRAN can be achieved using the <code>-source=dec-tab</code> setting. </p>
 <p> Strings may be delimited by either quote marks or apostrophes. A sequence of two delimiter characters is interpreted as a single embedded delimiter character. (F90) </p>
 <p> Strings may contain UNIX-style backslash escape sequences. They will be interpreted as such if the <code>-source=unix-backslash</code> setting is given. Otherwise the backslash character will be treated as a normal printing character. </p>
@@ -1640,8 +1540,7 @@ and
 <dt>1.</dt>
 <dd> Bug: Used-before-set message is suppressed for any variable which is used as the loop index in an implied-do loop, even if it was in fact used before being set in some earlier statement. For example, consider J in the statement</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
       WRITE(5,*) (A(J), J=1,10)
 </pre>
@@ -1650,20 +1549,17 @@ and
 <dt>2.</dt>
 <dd> Bug: Variables used (not as arguments) in statement-function subprograms do not have their usage status updated when the statement function is invoked.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Prognosis: To be fixed in a future version of <code>ftnchek</code>.</dd></dl>
 <dt>3.</dt>
 <dd> Bug: VAX version does not expand wildcards in filenames on the command line if they are followed without space by an option, e.g. ftnchek *.f/calltree would not expand the *.f. This is because VMS-style options without intervening space are not supported by the GNU shell_mung routine that is used to expand wildcards.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Prognosis: unlikely to be fixed.</dd></dl>
 <dt>4.</dt>
 <dd> Bug: checking for nonstandard format edit descriptors is done only in FORMAT statements, not in character strings used as formats.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Prognosis: may be fixed someday.</dd></dl>
 </dl>
 <h2>ACKNOWLEDGEMENTS</h2>

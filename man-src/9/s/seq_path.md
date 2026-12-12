@@ -4,6 +4,7 @@ name: "seq_path"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-seq_path/"
+description: "seq_path - seq_file interface to print a pathname"
 ---
 
 seq_path - seq_file interface to print a pathname
@@ -15,7 +16,7 @@ seq_path - seq_file interface to print a pathname
 <h2>Arguments</h2>
 
 <i>m</i>
-<dl><dd></dd><dd>the seq_file handle</dd></dl>
+<dl><dd>the seq_file handle</dd></dl>
  
 
  <i>path</i>

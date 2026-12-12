@@ -10,35 +10,35 @@ description: "znc – An advanced IRC bouncer"
 
 <p> znc &#8211; An advanced IRC bouncer</p>
 <h2>SYNOPSIS</h2>
-<p> <code>znc &#8211;help</code><br/>
- <code>znc &#8211;version</code><br/>
- <code>znc &#8211;makepass</code><br/>
+<p> <code>znc --help</code><br/>
+ <code>znc --version</code><br/>
+ <code>znc --makepass</code><br/>
  <code>znc</code> [<code>-n</code>] [<code>-d</code> <i>datadir</i>] [<code>-D</code>] [<code>-f</code>]<br/>
- <code>znc</code> [<code>-n</code>] [<code>-d</code> <i>datadir</i>] [<code>-D</code>] [<code>-f</code>] <code>&#8211;makeconf</code><br/>
- <code>znc</code> [<code>-n</code>] [<code>-d</code> <i>datadir</i>] [<code>-D</code>] [<code>-f</code>] <code>&#8211;makepem</code></p>
+ <code>znc</code> [<code>-n</code>] [<code>-d</code> <i>datadir</i>] [<code>-D</code>] [<code>-f</code>] <code>--makeconf</code><br/>
+ <code>znc</code> [<code>-n</code>] [<code>-d</code> <i>datadir</i>] [<code>-D</code>] [<code>-f</code>] <code>--makepem</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>znc</code> is an IRC proxy. It runs as a daemon and connects to IRC server, then allows you to connect from a workstation and work as the user that is logged in to the IRC server. After you disconnect, it maintains the connection to the server. It acts like any normal IRC server, so you can use any IRC client to connect to it.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Output a brief help message.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Show the full version number.</dd>
-<dt><code>-n</code>, <code>&#8211;no-color</code></dt>
+<dt><code>-n</code>, <code>--no-color</code></dt>
 <dd> Don&#8217;t use any color escape sequences.</dd>
-<dt><code>-f</code>, <code>&#8211;foreground</code></dt>
+<dt><code>-f</code>, <code>--foreground</code></dt>
 <dd> Don&#8217;t fork the ZNC process into the background.</dd>
-<dt><code>-D</code>, <code>&#8211;debug</code></dt>
-<dd> Print debug output to the console. Implies <code>&#8211;foreground</code>.</dd>
+<dt><code>-D</code>, <code>--debug</code></dt>
+<dd> Print debug output to the console. Implies <code>--foreground</code>.</dd>
 <dt><code>-d</code><i> DATADIR</i>, &#8211;datadir=<i>DATADIR</i></dt>
 <dd> Specify another datadir. This is where <code>znc</code> saves everything.</dd>
-<dt><code>-c</code>, <code>&#8211;makeconf</code></dt>
+<dt><code>-c</code>, <code>--makeconf</code></dt>
 <dd> Interactively create a new configuration.</dd>
-<dt><code>-s</code>, <code>&#8211;makepass</code></dt>
+<dt><code>-s</code>, <code>--makepass</code></dt>
 <dd> Hash a password for use in <i>znc.conf</i>.</dd>
-<dt><code>-p</code>, <code>&#8211;makepem</code></dt>
+<dt><code>-p</code>, <code>--makepem</code></dt>
 <dd> Generate <i>znc.pem</i>. This is the server certificate <code>znc</code> uses. You need this for SSL.</dd>
-<dt><code>-r</code>, <code>&#8211;allow-root</code></dt>
+<dt><code>-r</code>, <code>--allow-root</code></dt>
 <dd> Don&#8217;t complain if ZNC is run with root privilegies.</dd></dl>
 <h2>SIGNALS</h2>
 <p> This section explains how <code>znc</code> reacts to different signals:</p>

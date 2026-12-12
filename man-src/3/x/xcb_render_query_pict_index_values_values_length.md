@@ -23,7 +23,7 @@ xcb_render_query_pict_index_values_cookie_t xcb_render_query_pict_index_values(x
 } <code>xcb_render_query_pict_index_values_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_render_query_pict_index_values_reply_t *<code>xcb_render_query_pict_index_values_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_render_query_pict_index_values_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_render_query_pict_index_values_reply_t *<code>xcb_render_query_pict_index_values_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_render_query_pict_index_values_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>xcb_render_indexvalue_t *<code>xcb_render_query_pict_index_values_values</code>(const xcb_render_query_pict_index_values_request_t *<i>reply</i>);</dd>

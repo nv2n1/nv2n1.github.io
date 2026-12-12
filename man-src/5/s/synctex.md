@@ -21,25 +21,20 @@ description: "synctex – Synchronize TeXnology help file"
 <dd>(The whole contents in 4 sections)</dd>
 <dl>
 <dt><code>&lt;Preamble&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;Content&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;Postamble&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;Post Scriptum&gt;</code></dt>
-<dd></dd></dl>
+<dt><code>&lt;Content&gt;</code></dt>
+<dt><code>&lt;Postamble&gt;</code></dt>
+<dt><code>&lt;Post Scriptum&gt;</code></dt>
+</dl>
 </dl>
 <p> Each section starts with the first occurrence of a sectioning line, and ends with the next section, if any. In the following definitions, we do not mention the section ending condition.</p>
 <h2>The preamble</h2>
 <dl>
 <dt><code>&lt;Preamble&gt; ::=</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Qq </code>SyncTeX Version:</dt>
 <dd>&lt;Version Number&gt; &lt;EOL&gt;</dd>
 <dt><code>&lt;Input Line&gt;*</code></dt>
-<dd>
-</dd><dt><code>Qq </code>Magnification:</dt>
+<dt><code>Qq </code>Magnification:</dt>
 <dd>&lt;TeX magnification&gt; &lt;EOL&gt;</dd>
 <dt><code>Qq </code>Unit:</dt>
 <dd>&lt;unit in scaled point&gt; &lt;EOL&gt;</dd>
@@ -52,90 +47,65 @@ description: "synctex – Synchronize TeXnology help file"
 <h2>The content</h2>
 <dl>
 <dt><code>&lt;Content&gt; ::=</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>&lt;byte offset record&gt;</code></dt>
-<dd>
-</dd><dt><code>Qq </code>Content:</dt>
+<dt><code>Qq </code>Content:</dt>
 <dd>&lt;EOL&gt;</dd>
 <dt><code>(&lt;Form(k)&gt;|&lt;Input Line&gt;)*</code></dt>
-<dd>
-</dd><dt><code>&lt;sheet(1)&gt;</code></dt>
-<dd>
-</dd><dt><code>(&lt;Form(k)&gt;|&lt;Input Line&gt;)*</code></dt>
-<dd>
-</dd><dt><code>&lt;sheet(2)&gt;</code></dt>
-<dd>
-</dd><dt><code>(&lt;Form(k)&gt;|&lt;Input Line&gt;)*</code></dt>
-<dd>
-</dd><dt><code>&#8230;</code></dt>
-<dd>
-</dd><dt><code>&lt;sheet(N)&gt;</code></dt>
-<dd>
-</dd><dt><code>(&lt;Form(k)&gt;|&lt;Input Line&gt;)*</code></dt>
-<dd></dd></dl>
+<dt><code>&lt;sheet(1)&gt;</code></dt>
+<dt><code>(&lt;Form(k)&gt;|&lt;Input Line&gt;)*</code></dt>
+<dt><code>&lt;sheet(2)&gt;</code></dt>
+<dt><code>(&lt;Form(k)&gt;|&lt;Input Line&gt;)*</code></dt>
+<dt><code>&#8230;</code></dt>
+<dt><code>&lt;sheet(N)&gt;</code></dt>
+<dt><code>(&lt;Form(k)&gt;|&lt;Input Line&gt;)*</code></dt>
+</dl>
 <dt><code>&lt;byte offset record&gt; ::=</code></dt>
 <dd>Qq ! &lt;byte offset&gt; &lt;end of record&gt; </dd>
 </dl>
 <dl>
 <dt><code>&lt;sheet(n)&gt; ::=</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>&lt;byte offset record&gt;</code></dt>
-<dd>
-</dd><dt><code>Qq </code>{</dt>
+<dt><code>Qq </code>{</dt>
 <dd>&lt;the integer n&gt; &lt;end of record&gt;</dd>
 <dt><code>&lt;vbox section&gt;|&lt;hbox section&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;byte offset record&gt;</code></dt>
-<dd>
-</dd><dt><code>Qq </code>}</dt>
+<dt><code>&lt;byte offset record&gt;</code></dt>
+<dt><code>Qq </code>}</dt>
 <dd>&lt;the integer n&gt; &lt;end of record&gt;</dd></dl>
 <dt><code>&lt;Form&gt; ::=</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>&lt;byte offset record&gt;</code></dt>
-<dd>
-</dd><dt><code>Qq </code>&lt;</dt>
+<dt><code>Qq </code>&lt;</dt>
 <dd>&lt;form tag&gt; &lt;end of record&gt;</dd>
 <dt><code>&lt;vbox section&gt;|&lt;hbox section&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;byte offset record&gt;</code></dt>
-<dd>
-</dd><dt><code>Qq </code>&gt;</dt>
+<dt><code>&lt;byte offset record&gt;</code></dt>
+<dt><code>Qq </code>&gt;</dt>
 <dd>&lt;end of record&gt;</dd></dl>
 <dt><code>&lt;form tag&gt; ::= &lt;integer&gt;</code></dt>
-<dd></dd></dl>
+</dl>
 <p> Forms are available with pdfTeX. All the numbers are integers encoded using the decimal representation with &quot;C&quot; locale. The &lt;box content&gt; describes what is inside a box. It is either a vertical or horizontal box, with some records related to glue, kern or math nodes.</p>
 <dl>
 <dt><code>&lt;box content&gt; ::=</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>&lt;vbox section&gt;|&lt;hbox section&gt;</code></dt>
-<dd>
-</dd><dt><code>|&lt;void vbox record&gt;|&lt;void hbox record&gt;</code></dt>
-<dd>
-</dd><dt><code>|&lt;current record&gt;|&lt;glue record&gt;|&lt;kern record&gt;</code></dt>
-<dd>
-</dd><dt><code>|&lt;math record&gt;|&lt;form ref record&gt;|&lt;Form&gt;</code></dt>
-<dd></dd></dl>
+<dt><code>|&lt;void vbox record&gt;|&lt;void hbox record&gt;</code></dt>
+<dt><code>|&lt;current record&gt;|&lt;glue record&gt;|&lt;kern record&gt;</code></dt>
+<dt><code>|&lt;math record&gt;|&lt;form ref record&gt;|&lt;Form&gt;</code></dt>
+</dl>
 <dt><code>&lt;vbox section&gt; ::=</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Qq </code>[</dt>
 <dd>&lt;link&gt; Qq : &lt;point&gt; Qq : &lt;size&gt; &lt;end of record&gt;</dd>
 <dt><code>&lt;box content&gt;*</code></dt>
-<dd>
-</dd><dt><code>Qq </code>]</dt>
+<dt><code>Qq </code>]</dt>
 <dd>&lt;end of record&gt;</dd></dl>
 <dt><code>&lt;hbox section&gt; ::=</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>(</code></dt>
 <dd>&lt;link&gt; Qq : &lt;point&gt; Qq : &lt;size&gt; &lt;end of record&gt;</dd>
 <dt><code>&lt;box content&gt;*</code></dt>
-<dd>
-</dd><dt><code>Qq </code>)</dt>
+<dt><code>Qq </code>)</dt>
 <dd>&lt;end of record&gt;</dd></dl>
 </dl>
 <p> Void boxes:</p>
@@ -147,23 +117,18 @@ description: "synctex – Synchronize TeXnology help file"
 <dt><code>&lt;link&gt; ::= &lt;tag&gt;</code></dt>
 <dd>Qq , &lt;line&gt;( Qq , &lt;column&gt;)?</dd>
 <dt><code>&lt;point&gt; ::= &lt;full point&gt;|&lt;compressed point&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;full point&gt; ::=</code></dt>
+<dt><code>&lt;full point&gt; ::=</code></dt>
 <dd>&lt;integer&gt; Qq , &lt;integer&gt;</dd>
 <dt><code>&lt;compressed point&gt; ::=</code></dt>
 <dd>&lt;integer&gt; Qq ,=</dd>
 <dt><code>&lt;line&gt; ::= &lt;integer&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;column&gt; ::= &lt;integer&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;size&gt; ::= &lt;Width&gt;</code></dt>
+<dt><code>&lt;column&gt; ::= &lt;integer&gt;</code></dt>
+<dt><code>&lt;size&gt; ::= &lt;Width&gt;</code></dt>
 <dd>Qq , &lt;Height&gt; Qq , &lt;Depth&gt;</dd>
 <dt><code>&lt;Width&gt; ::= &lt;integer&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;Height&gt; ::= &lt;integer&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;Depth&gt; ::= &lt;integer&gt;</code></dt>
-<dd></dd></dl>
+<dt><code>&lt;Height&gt; ::= &lt;integer&gt;</code></dt>
+<dt><code>&lt;Depth&gt; ::= &lt;integer&gt;</code></dt>
+</dl>
 <p> The forthcoming records are basic one liners.</p>
 <dl>
 <dt><code>&lt;current record&gt; ::=</code></dt>
@@ -180,11 +145,9 @@ description: "synctex – Synchronize TeXnology help file"
 <p>The postamble closes the file If there is no postamble, it means that the typesetting process did not end correctly.</p>
 <dl>
 <dt><code>&lt;Postamble&gt;::=</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>&lt;byte offset record&gt;</code></dt>
-<dd>
-</dd><dt><code>Qq </code>Count:</dt>
+<dt><code>Qq </code>Count:</dt>
 <dd>&lt;Number of records&gt; &lt;EOL&gt;</dd></dl>
 </dl>
 <h2>The post scriptum</h2>
@@ -194,11 +157,9 @@ description: "synctex – Synchronize TeXnology help file"
 </blockquote>
 <dl>
 <dt><code>&lt;Post Scriptum&gt;::=</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>&lt;byte offset record&gt;</code></dt>
-<dd>
-</dd><dt><code>Qq </code>Post Scriptum:</dt>
+<dt><code>Qq </code>Post Scriptum:</dt>
 <dd>&lt;EOL&gt;</dd>
 <dt><code>Qq </code>Magnification:</dt>
 <dd>&lt;number&gt; &lt;EOL&gt; (Set additional magnification)</dd>

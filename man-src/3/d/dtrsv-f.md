@@ -23,7 +23,7 @@ description: "dtrsv.f –"
  non-unit, upper or lower triangular matrix.
  No test for singularity or near-singularity is included in this
  routine. Such tests must be performed before calling this routine.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -83,7 +83,7 @@ description: "dtrsv.f –"
  Jeremy Du Croz, Nag Central Office.
  Sven Hammarling, Nag Central Office.
  Richard Hanson, Sandia National Labs.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

@@ -13,8 +13,7 @@ description: "usb_get_descriptor – issues a generic GET_DESCRIPTOR request"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the device whose descriptor is being retrieved</dd></dl>
+<dd>the device whose descriptor is being retrieved</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>the descriptor type (USB_DT_*)</dd></dl>

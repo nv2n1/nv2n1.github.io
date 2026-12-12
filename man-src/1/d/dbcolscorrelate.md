@@ -18,15 +18,15 @@ description: "dbcolscorrelate – find the coefficient of correlation over colum
 <p> The output is one line of correlations. </p>
 <p> With exactly two columns, a new column <i>correlation</i> is created. </p>
 <p> With more than two columns, correlations are computed for each pairwise combination of rows, and each output column is given a name which is the concatenation of the two source rows, joined with an underscore. </p>
-<p> By default, we compute the <i>population correlation coefficient</i> (usually designed rho, X) and assume we see all members of the population. With the <code>&#8211;sample</code> option we instead compute the <i>sample correlation coefficient</i>, usually designated <i>r</i>. (Be careful in that the default here to full-population is the <i>opposite</i> of the default in dbcolstats.) </p>
+<p> By default, we compute the <i>population correlation coefficient</i> (usually designed rho, X) and assume we see all members of the population. With the <code>--sample</code> option we instead compute the <i>sample correlation coefficient</i>, usually designated <i>r</i>. (Be careful in that the default here to full-population is the <i>opposite</i> of the default in dbcolstats.) </p>
 <p> This program requires a complete copy of the input data on disk.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;sample</code></dt>
+<dt><code>--sample</code></dt>
 <dd> Select a the Pearson product-moment correlation coefficient (the &#8220;sample correlation coefficient&#8221;, usually designated <i>r</i>).</dd>
-<dt><code>&#8211;nosample</code></dt>
+<dt><code>--nosample</code></dt>
 <dd> Select a the Pearson product-moment correlation coefficient (the &#8220;sample correlation coefficient&#8221;, usually designated <i>r</i>).</dd>
-<dt><code>-f </code><code>FORMAT</code> or <code>&#8211;format </code><code>FORMAT</code></dt>
+<dt><code>-f </code><code>FORMAT</code> or <code>--format </code><code>FORMAT</code></dt>
 <dd> Specify a <i><a href="/docs/linux/man/3-printf/">printf</a></i>(3)-style format for output statistics. Defaults to <tt>&quot;%.5g&quot;</tt>.</dd>
 <dt><code>-T TmpDir</code></dt>
 <dd> where to put tmp files. Also uses environment variable TMPDIR, if -T is not specified. Default is /tmp.</dd></dl>
@@ -34,15 +34,15 @@ description: "dbcolscorrelate – find the coefficient of correlation over colum
 <dl>
 <dt><code>-d</code></dt>
 <dd> Enable debugging output.</dd>
-<dt><code>-i</code> or <code>&#8211;input</code> InputSource</dt>
+<dt><code>-i</code> or <code>--input</code> InputSource</dt>
 <dd> Read from InputSource, typically a file name, or <tt>&quot;-&quot;</tt> for standard input, or (if in Perl) a IO::Handle, Fsdb::IO or Fsdb::BoundedQueue objects.</dd>
-<dt><code>-o</code> or <code>&#8211;output</code> OutputDestination</dt>
+<dt><code>-o</code> or <code>--output</code> OutputDestination</dt>
 <dd> Write to OutputDestination, typically a file name, or <tt>&quot;-&quot;</tt> for standard output, or (if in Perl) a IO::Handle, Fsdb::IO or Fsdb::BoundedQueue objects.</dd>
-<dt><code>&#8211;autorun</code> or <code>&#8211;noautorun</code></dt>
+<dt><code>--autorun</code> or <code>--noautorun</code></dt>
 <dd> By default, programs process automatically, but Fsdb::Filter objects in Perl do not run until you invoke the <i>run()</i> method. The <tt>&quot;--(no)autorun&quot;</tt> option controls that behavior within Perl.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show help.</dd>
-<dt><code>&#8211;man</code></dt>
+<dt><code>--man</code></dt>
 <dd> Show full manual.</dd></dl>
 <h2>SAMPLE USAGE</h2>
 <h3>Input:</h3>

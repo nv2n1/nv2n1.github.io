@@ -5,6 +5,7 @@ name: "download-entities"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-download-entities/"
+description: "download-entities - download and parse XML Entity definitions"
 ---
 
 download-entities - download and parse XML Entity definitions 

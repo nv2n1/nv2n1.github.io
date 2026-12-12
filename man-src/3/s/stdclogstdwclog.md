@@ -33,7 +33,7 @@ struct Foo {
 &quot;;
     }
 };</code></pre>
-<p>&nbsp;<wbr>&nbsp;Foo f; // static object </p>
+<p>&nbsp;&nbsp;Foo f; // static object </p>
 <pre><code>int main()
 {
     std::clog &lt;&lt; &quot;main function
@@ -41,15 +41,15 @@ struct Foo {
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;static constructor<br/>
-&nbsp;<wbr>&nbsp;main function<br/>
-&nbsp;<wbr>&nbsp;static destructor</p>
+<p>&nbsp;&nbsp;static constructor<br/>
+&nbsp;&nbsp;main function<br/>
+&nbsp;&nbsp;static destructor</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;initializes standard stream objects<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initializes standard stream objects<br/>
 Init <i>(public member class of std::ios_base)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes to the standard C error stream stderr, unbuffered<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes to the standard C error stream stderr, unbuffered<br/>
 cerr (global object)<br/>
 wcerr<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes to the standard C output stream stdout<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes to the standard C output stream stdout<br/>
 cout (global object)<br/>
 wcout </p>

@@ -36,8 +36,7 @@ description: "pmafm – Performance Co-Pilot archive folio manager"
 <dd> Subsequent commands are restricted to apply only to those archives that match the designated hostnames.</dd>
 <dt><code>list</code> [<code>verbose</code>]</dt>
 <dd> Display the contents of the folio. By default the control header and the ordinal number, hostname and archive base name for each archive in the folio. The <code>verbose</code> option causes <code>pmafm</code> to dump the label record from each archive using <code>pmdumplog -l</code>.</dd>
-<dt>
-</dt><dd> The first named archive in the folio is assumed to be associated with the default host for any tool that tries to replay multiple archives from the folio.</dd>
+<dd> The first named archive in the folio is assumed to be associated with the default host for any tool that tries to replay multiple archives from the folio.</dd>
 <dt><code>quit</code></dt>
 <dd>
  Exit <code>pmafm</code>.</dd>
@@ -46,7 +45,7 @@ description: "pmafm – Performance Co-Pilot archive folio manager"
  Echo on standard output the <code><a href="/docs/linux/man/1-sh/">sh</a></code>(1) commands required to remove all of the physical files associated with this archive folio.</dd>
 <dt><code>repeat</code> <i>tool</i> [<i>arg</i> &#8230;]</dt>
 <dd> Execute the known PCP <i>tool</i> once per selected archive. For example, the command </dd>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> repeat pmval -t60 kernel.all.load<br/>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; repeat pmval -t60 kernel.all.load<br/>
  would run <code>pmval</code>(1) once per archive, with an appropriate <code>-a</code> argument.</p>
 <dt><code>replay</code></dt>
 <dd>

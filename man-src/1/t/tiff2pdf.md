@@ -76,10 +76,8 @@ description: "tiff2pdf – convert a TIFF image to a PDF document"
 <h2>EXAMPLES</h2>
 <dl>
 <dt>The following example would generate the file output.pdf from input.tiff.</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <pre>
 tiff2pdf -o output.pdf input.tiff
 </pre>
@@ -87,16 +85,14 @@ tiff2pdf -o output.pdf input.tiff
 </dl>
 <p> The following example would generate PDF output from input.tiff and write it to standard output.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 tiff2pdf input.tiff
 </pre>
 </dd></dl>
 <p> The following example would generate the file output.pdf from input.tiff, putting the image pages on a letter sized page, compressing the output with JPEG, with JPEG quality 75, setting the title to &#8220;Document&#8221;, and setting the &#8220;Fit Window&#8221; option.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 tiff2pdf -p letter -j -q 75 -t &quot;Document&quot; -f -o output.pdf input.tiff
 </pre>
@@ -104,8 +100,7 @@ tiff2pdf -p letter -j -q 75 -t &quot;Document&quot; -f -o output.pdf input.tiff
 <h2>BUGS</h2>
 <p> Please report bugs via the web interface at</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://bugzilla.remotesensing.org/enter_bug.cgi?product=libtiff">http://bugzilla.remotesensing.org/enter_bug.cgi?product=libtiff</a></dd></dl>
+<dd> <a rel="nofollow" href="http://bugzilla.remotesensing.org/enter_bug.cgi?product=libtiff">http://bugzilla.remotesensing.org/enter_bug.cgi?product=libtiff</a></dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>libtiff</code>(3), <code><a href="/docs/linux/man/1-tiffcp/">tiffcp</a></code>(1), <code><a href="/docs/linux/man/1-tiff2ps/">tiff2ps</a></code>(1) </p>
 <p> Libtiff library home page: <code><a rel="nofollow" href="http://www.remotesensing.org/libtiff/">http://www.remotesensing.org/libtiff/</a></code> </p>

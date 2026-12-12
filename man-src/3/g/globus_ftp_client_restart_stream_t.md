@@ -5,6 +5,7 @@ name: "globus_ftp_client_restart_stream_t"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_ftp_client_restart_stream_t/"
+description: "globus_ftp_client_restart_stream_t - Stream mode restart marker."
 ---
 
 globus_ftp_client_restart_stream_t - 

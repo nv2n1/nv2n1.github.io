@@ -5,6 +5,7 @@ name: "nvme-detach-ns"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-detach-ns/"
+description: "nvme-detach-ns - Send NVMe detach namespace, return result."
 ---
 
 nvme-detach-ns - Send NVMe detach namespace, return result. 
@@ -30,14 +31,12 @@ nvme detach-ns &lt;device&gt; [--namespace-id=&lt;nsid&gt; | -n &lt;nsid&gt;]
 
  -n &lt;nsid&gt;, --namespace-id=&lt;nsid&gt;
 <dl>
-<dt>
-</dt><dd> The namespace identifier to detach.</dd></dl>
+<dd> The namespace identifier to detach.</dd></dl>
  
 
  -c &lt;ctrl-list,&gt;, -controllers=&lt;ctrl-list,&gt;
 <dl>
-<dt>
-</dt><dd> The comma separated list of controller identifiers to detach the namespace from.</dd></dl>
+<dd> The comma separated list of controller identifiers to detach the namespace from.</dd></dl>
 
 <h2>EXAMPLES</h2>
 

@@ -69,11 +69,10 @@ rrd_free_ptrs(&amp;arr, &amp;arr_size);
 <dt><code>ENOMEM</code></dt>
 <dd> Insufficient memory was available.</dd>
 <dt><code>any error returned by </code><a href="/docs/linux/man/2-stat/">stat</a><code>(2)</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> In contrast to <i><a href="/docs/linux/man/2-mkdir/">mkdir</a></i>(2), the function does <code>not</code> fail if <tt>&quot;pathname&quot;</tt> already exists and is a directory.</dd></dl>
 </dl>
 <h2>AUTHOR</h2>

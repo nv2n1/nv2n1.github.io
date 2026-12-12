@@ -4,6 +4,7 @@ name: "scsi_remove_device"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-scsi_remove_device/"
+description: "scsi_remove_device - unregister a device from the scsi bus"
 ---
 
 scsi_remove_device - unregister a device from the scsi bus
@@ -15,7 +16,7 @@ scsi_remove_device - unregister a device from the scsi bus
 <h2>Arguments</h2>
 
 <i>sdev</i>
-<dl><dd></dd><dd>scsi_device to unregister</dd></dl>
+<dl><dd>scsi_device to unregister</dd></dl>
 
 <h2>Authors</h2>
 

@@ -4,6 +4,7 @@ name: "pci_release_region"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_release_region/"
+description: "pci_release_region - Release a PCI bar"
 ---
 
 pci_release_region - Release a PCI bar
@@ -15,7 +16,7 @@ pci_release_region - Release a PCI bar
 <h2>Arguments</h2>
 
 <i>pdev</i>
-<dl><dd></dd><dd>PCI device whose resources were previously reserved by pci_request_region</dd></dl>
+<dl><dd>PCI device whose resources were previously reserved by pci_request_region</dd></dl>
  
 
  <i>bar</i>

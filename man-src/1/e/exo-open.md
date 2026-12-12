@@ -17,25 +17,21 @@ description: "exo-open – Open URLs and launch preferred applications"
 <p> <code>exo-open</code></p>
 <dd>is a command line frontend to the <code>Xfce Preferred Applications</code> framework. It can either be used to open a list of <i>url</i>s with the default URL handler or launch the preferred application for a certain category.</dd>
 <h2>INVOCATION</h2>
-<p> <code>exo-open</code> either takes a list of URLs and tries to open each of them using the default handler, or, when using the <code>&#8211;launch</code> tries to launch the preferred application for a certain category, optionally passing any number of <i>parameter</i>s to the application.</p>
+<p> <code>exo-open</code> either takes a list of URLs and tries to open each of them using the default handler, or, when using the <code>--launch</code> tries to launch the preferred application for a certain category, optionally passing any number of <i>parameter</i>s to the application.</p>
 <h3>Options</h3>
-<p> <code>-?</code>, <code>&#8211;help</code></p>
+<p> <code>-?</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Print brief help and exit.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<dd> Print brief help and exit.</dd></dl>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print version information and exit.</dd></dl>
-<p> <code>&#8211;working-directory</code> <i>directory</i></p>
+<dd> Print version information and exit.</dd></dl>
+<p> <code>--working-directory</code> <i>directory</i></p>
 <dl>
-<dt>
-</dt><dd> When using the <code>&#8211;launch</code> option and this option is specified as well, the application will be run in the given <i>directory</i>. This is primarily useful when running the preferred <code>TerminalEmulator</code> from another application and you want the command in the terminal window to be run in a specific directory.</dd></dl>
-<p> <code>&#8211;launch</code> <i>category</i> <i>parameters&#8230;</i></p>
+<dd> When using the <code>--launch</code> option and this option is specified as well, the application will be run in the given <i>directory</i>. This is primarily useful when running the preferred <code>TerminalEmulator</code> from another application and you want the command in the terminal window to be run in a specific directory.</dd></dl>
+<p> <code>--launch</code> <i>category</i> <i>parameters&#8230;</i></p>
 <dl>
-<dt>
-</dt><dd> Launch the preferred application for the given <i>category</i> with the optional <i>parameters&#8230;</i>, where <i>category</i> is either <code>WebBrowser</code>, <code>MailReader</code>, <code>TerminalEmulator</code> or <code>FileManager</code>.</dd></dl>
-<p> If you do not specify the <code>&#8211;launch</code> option, <code>exo-open</code> will open all specified URLs with their preferred URL handlers. Else, if you specify the <code>&#8211;launch</code> option, you can select which preferred application you want to run, and pass additional <i>parameters</i> to the application (i.e. for <code>TerminalEmulator</code> you can pass the command line that should be run in the terminal).</p>
+<dd> Launch the preferred application for the given <i>category</i> with the optional <i>parameters&#8230;</i>, where <i>category</i> is either <code>WebBrowser</code>, <code>MailReader</code>, <code>TerminalEmulator</code> or <code>FileManager</code>.</dd></dl>
+<p> If you do not specify the <code>--launch</code> option, <code>exo-open</code> will open all specified URLs with their preferred URL handlers. Else, if you specify the <code>--launch</code> option, you can select which preferred application you want to run, and pass additional <i>parameters</i> to the application (i.e. for <code>TerminalEmulator</code> you can pass the command line that should be run in the terminal).</p>
 <h2>COMPOSING EMAILS</h2>
 <p> <code>exo-open</code> allows users and developers to open the preferred email composer from the command line by simply invoking <code>exo-open mailto:USER [at] HOST.TLD</code>. This will open the composer window with <i>USER [at] HOST.TLD</i> as the recipient. This syntax is supported by all <code>MailReader</code>s. In addition the <code>MailReader</code>s that ship as part of libexo also support extended mailto:-URIs (but be aware that user-defined mailers do not necessarily support this), which allows you to also specify default values for the subject and the body of the mail, add additional recipients (both Cc: and To:) and attach files to emails. For example <i>mailto:foo [at] foo.org?cc=bar [at] bar.org&amp;subject=Foo&amp;attach=/foo/bar.txt</i> tells the composer to start an email to foo [at] foo.org and bar [at] bar.org with Foo in the subject and the file /foo/bar.txt attached to the message.</p>
 <h2>AUTHOR</h2>

@@ -4,6 +4,7 @@ name: "ncl_stinit"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_stinit/"
+description: "STINIT - Performs initialization tasks required before STREAM may be called to create a streamline field flow plot. Information about the input data arrays..."
 ---
 
 STINIT - Performs initialization tasks required before STREAM may be called to create a streamline field flow plot. Information about the input data arrays is copied into internal common block variables and the coordinate system mappings and boundaries are established.
@@ -18,9 +19,9 @@ CALL STINIT (U,LU,V,LV,P,LP,M,N,WRK,LW)
 
  void c_stinit(float *u, int lu, float *v, int lv, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>float&nbsp;<wbr>*p, int lp, int m, int n,&nbsp;<wbr> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float&nbsp;*p, int lp, int m, int n,&nbsp; 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>float&nbsp;<wbr>*wrk, int lw)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float&nbsp;*wrk, int lw)
 
 <h2>Description</h2>
 

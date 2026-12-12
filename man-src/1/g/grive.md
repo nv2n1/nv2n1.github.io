@@ -16,31 +16,31 @@ description: "grive – Google Drive client for GNU/Linux"
 <p> It allows the synchronization of all your files on the cloud with a directory of your choice and the upload of new files to Google Drive. </p>
 <p> The options are as follows:</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;auth</code></dt>
+<dt><code>-a</code>, <code>--auth</code></dt>
 <dd> Requests authorization token from Google</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Enable debug level messages. Implies -V</dd>
-<dt><code>&#8211;dry-run</code></dt>
+<dt><code>--dry-run</code></dt>
 <dd> Only detect which files need to be uploaded/downloaded, without actually performing changes</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> Forces <i>grive</i> to always download a file from Google Drive instead uploading it</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Produces help message</dd>
-<dt><code>&#8211;ignore</code> &lt;perl_regexp&gt;</dt>
+<dt><code>--ignore</code> &lt;perl_regexp&gt;</dt>
 <dd> Ignore files with relative paths matching this Perl Regular Expression. Value is remembered for next runs.</dd>
-<dt><code>-l</code> &lt;filename&gt;, <code>&#8211;log</code> &lt;filename&gt;</dt>
+<dt><code>-l</code> &lt;filename&gt;, <code>--log</code> &lt;filename&gt;</dt>
 <dd> Write log output to <i>&lt;filename&gt;</i></dd>
-<dt><code>&#8211;log-http</code> &lt;filename_prefix&gt;</dt>
+<dt><code>--log-http</code> &lt;filename_prefix&gt;</dt>
 <dd> Log all HTTP responses in files named <i>&lt;filename_prefix&gt;YYYY-MM-DD.HHMMSS.txt</i> for debugging</dd>
-<dt><code>&#8211;new-rev</code></dt>
+<dt><code>--new-rev</code></dt>
 <dd> Create new revisions in server for updated files</dd>
-<dt><code>-p</code> &lt;root_path&gt;, <code>&#8211;path</code> &lt;root_path&gt;</dt>
+<dt><code>-p</code> &lt;root_path&gt;, <code>--path</code> &lt;root_path&gt;</dt>
 <dd> Set root sync directory to <i>&lt;root_path&gt;</i></dd>
-<dt><code>-s</code> &lt;subdir&gt;, <code>&#8211;dir</code> &lt;subdir&gt;</dt>
+<dt><code>-s</code> &lt;subdir&gt;, <code>--dir</code> &lt;subdir&gt;</dt>
 <dd> Sync a single <i>&lt;subdir&gt;</i> subdirectory. Internally converted to an ignore regexp, remembered for next runs.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Displays program version</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd> Verbose mode. Enables more messages than usual. </dd>
 </dl>
 <h2>AUTHORS</h2>

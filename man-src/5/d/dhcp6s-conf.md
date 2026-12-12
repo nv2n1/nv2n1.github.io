@@ -18,62 +18,46 @@ description: "dhcp6s.conf – DHCPv6 server configuration file"
 <p>An include statement specifies another configuration file to be included. The format of an include statement is as follows:</p>
 <dl>
 <dt> <code>include </code><i>&quot;filename&quot;</i></dt>
-<dd>
-</dd><dd>Where <i>&quot;filename&quot;</i> is the name (full path) of the file to be included.</dd></dl>
+<dd>Where <i>&quot;filename&quot;</i> is the name (full path) of the file to be included.</dd></dl>
 <h2>Option statement</h2>
 <p>An option statement specifies configuration parameters provided for every client. The format of the statement is as follows.</p>
 <dl>
 <dt> <code>option </code><i>option-name </i>[<i>option-value</i> ] ;</dt>
-<dd>
-</dd><dd>The following options can be specified in an option statement.</dd>
+<dd>The following options can be specified in an option statement.</dd>
 <dl>
 <dt> <code>domain-name-servers </code><i>dns-address </i>[<i>dns-addresses&#8230;</i> ]</dt>
-<dd>
-</dd><dd>provides DNS server address(es). Each <i>dns-address</i> must be a numeric IPv6 address. Multiple server addresses can also be specified by a sequence of these statements.</dd>
+<dd>provides DNS server address(es). Each <i>dns-address</i> must be a numeric IPv6 address. Multiple server addresses can also be specified by a sequence of these statements.</dd>
 <dt> <code>domain-name </code><i>&quot;dns-name&quot;</i></dt>
-<dd>
-</dd><dd>provides a domain name of a DNS search path. Multiple names in the path can be specified by a sequence of these statements.</dd>
+<dd>provides a domain name of a DNS search path. Multiple names in the path can be specified by a sequence of these statements.</dd>
 <dt> <code>ntp-servers </code><i>ntp-address </i>[<i>ntp-addresses&#8230;</i> ]</dt>
-<dd>
-</dd><dd>provides NTP server address(es). Each <i>ntp-address</i> must be a numeric IPv6 address. Multiple server addresses can also be specified by a sequence of these statements.</dd>
+<dd>provides NTP server address(es). Each <i>ntp-address</i> must be a numeric IPv6 address. Multiple server addresses can also be specified by a sequence of these statements.</dd>
 <dt> <code>sip-server-address </code><i>sip-server-address </i>[<i>sip-server-addresses&#8230;</i> ]</dt>
-<dd>
-</dd><dd>provides SIP server address(es). Each <i>sip-server-address</i> must be a numeric IPv6 address. Multiple server addresses can also be specified by a sequence of these statements.</dd>
+<dd>provides SIP server address(es). Each <i>sip-server-address</i> must be a numeric IPv6 address. Multiple server addresses can also be specified by a sequence of these statements.</dd>
 <dt> <code>sip-server-domain-name </code><i>&quot;sip-server-domain-name&quot;</i></dt>
-<dd>
-</dd><dd>provides a domain name of a SIP server. Multiple names in the path can be specified by a sequence of these statements.</dd>
+<dd>provides a domain name of a SIP server. Multiple names in the path can be specified by a sequence of these statements.</dd>
 <dt> <code>nis-server-address </code><i>nis-server-address </i>[<i>nis-server-addresses&#8230;</i> ]</dt>
-<dd>
-</dd><dd>provides NIS server address(es). Each <i>nis-server-address</i> must be a numeric IPv6 address. Multiple server addresses can also be specified by a sequence of these statements.</dd>
+<dd>provides NIS server address(es). Each <i>nis-server-address</i> must be a numeric IPv6 address. Multiple server addresses can also be specified by a sequence of these statements.</dd>
 <dt> <code>nis-domain-name </code><i>&quot;nis-domain-name&quot;</i></dt>
-<dd>
-</dd><dd>provides a NIS domain name. Multiple names in the path can be specified by a sequence of these statements.</dd>
+<dd>provides a NIS domain name. Multiple names in the path can be specified by a sequence of these statements.</dd>
 <dt> <code>nisp-server-address </code><i>nisp-server-address </i>[<i>nisp-server-addresses&#8230;</i> ]</dt>
-<dd>
-</dd><dd>provides NIS+ server address(es). Each <i>nisp-server-address</i> must be a numeric IPv6 address. Multiple server addresses can also be specified by a sequence of these statements.</dd>
+<dd>provides NIS+ server address(es). Each <i>nisp-server-address</i> must be a numeric IPv6 address. Multiple server addresses can also be specified by a sequence of these statements.</dd>
 <dt> <code>nisp-domain-name </code><i>&quot;nisp-domain-name&quot;</i></dt>
-<dd>
-</dd><dd>provides a NIS+ domain name. Multiple names in the path can be specified by a sequence of these statements.</dd>
+<dd>provides a NIS+ domain name. Multiple names in the path can be specified by a sequence of these statements.</dd>
 <dt> <code>bcmcs-server-address </code><i>bcmcs-server-address </i>[<i>bcmcs-server-addresses&#8230;</i> ]</dt>
-<dd>
-</dd><dd>provides BCMCS server address(es). Each <i>bcmcs-server-address</i> must be a numeric IPv6 address. Multiple server addresses can also be specified by a sequence of these statements.</dd>
+<dd>provides BCMCS server address(es). Each <i>bcmcs-server-address</i> must be a numeric IPv6 address. Multiple server addresses can also be specified by a sequence of these statements.</dd>
 <dt> <code>bcmcs-server-domain-name </code><i>&quot;bcmcs-server-domain-name&quot;</i></dt>
-<dd>
-</dd><dd>provides a domain name of a BCMCS server. Multiple names in the path can be specified by a sequence of these statements.</dd>
+<dd>provides a domain name of a BCMCS server. Multiple names in the path can be specified by a sequence of these statements.</dd>
 <dt> <code>refreshtime </code><i>interval</i></dt>
-<dd>
-</dd><dd>specifies the refresh time of stateless information that does not have particular lease duration in seconds. This option is only applicable to stateless configuration by information-request and reply exchanges.</dd></dl>
+<dd>specifies the refresh time of stateless information that does not have particular lease duration in seconds. This option is only applicable to stateless configuration by information-request and reply exchanges.</dd></dl>
 </dl>
 <h2>Interface statement</h2>
 <p>An interface statement specifies configuration parameters on the interface. The generic format of an interface statement is as follows:</p>
 <dl>
 <dt> <code>interface </code><i>interface</i> { <i>substatements</i> };</dt>
-<dd>
-</dd><dd>The followings are possible <i>substatements</i> in an interface statement.</dd>
+<dd>The followings are possible <i>substatements</i> in an interface statement.</dd>
 <dl>
 <dt> <code>allow </code><i>allow-options</i> ;</dt>
-<dd>
-</dd><dd>This statement specifies DHCPv6 options accepted by the server. Currently only <i>rapid-commit</i> can be specified in an <code>allow</code> statement, which specifies the server to accept a rapid-commit option in solicit messages.</dd>
+<dd>This statement specifies DHCPv6 options accepted by the server. Currently only <i>rapid-commit</i> can be specified in an <code>allow</code> statement, which specifies the server to accept a rapid-commit option in solicit messages.</dd>
 <dt><code>preference </code><i>pref</i></dt>
 <dd>This statement sets the server&#8217;s preference value on the interface to the value <i>pref</i> The specified value will be contained in a preference option of advertise messages. The preference value must be a decimal integer and be between 0 and 255 (inclusive.)</dd>
 <dt><code>address-pool </code><i>pool pltime </i>[<i>vltime</i> ]</dt>

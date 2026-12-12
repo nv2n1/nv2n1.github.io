@@ -14,7 +14,7 @@ description: "mouse – Xorg mouse input driver"
 <code> Driver &#34;mouse&#34;</code>
 <code> Option &#34;Protocol&#34; &#34;</code><i>protoname</i><code>&#34;</code>
 <code> Option &#34;Device&#34; &#34;</code><i>devpath</i><code>&#34;</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>mouse</code> is an Xorg input driver for mice. The driver supports most available mouse types and interfaces, though the level of support for types of mice depends on the OS. </p>
@@ -67,15 +67,12 @@ description: "mouse – Xorg mouse input driver"
 <dt><code>Option &#34;YAxisMapping&#34; &#34;</code><i>N1 N2</i><code>&#34;</code></dt>
 <dd>Specifies which buttons are mapped to motion in the Y direction in wheel emulation mode. Button number <i>N1</i> is mapped to the negative Y axis motion and button number <i>N2</i> is mapped to the positive Y axis motion. Default: no mapping.</dd>
 <dt><code>Option &#34;ZAxisMapping&#34; &#34;X&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;ZAxisMapping&#34; &#34;Y&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;ZAxisMapping&#34; &#34;</code><i>N1 N2</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;ZAxisMapping&#34; &#34;</code><i>N1 N2 N3 N4</i><code>&#34;</code></dt>
+<dt><code>Option &#34;ZAxisMapping&#34; &#34;Y&#34;</code></dt>
+<dt><code>Option &#34;ZAxisMapping&#34; &#34;</code><i>N1 N2</i><code>&#34;</code></dt>
+<dt><code>Option &#34;ZAxisMapping&#34; &#34;</code><i>N1 N2 N3 N4</i><code>&#34;</code></dt>
 <dd>Set the mapping for the Z axis (wheel) motion to buttons or another axis (<code>X</code> or <code>Y</code>). Button number <i>N1</i> is mapped to the negative Z axis motion and button number <i>N2</i> is mapped to the positive Z axis motion. For mice with two wheels, four button numbers can be specified, with the negative and positive motion of the second wheel mapped respectively to buttons number <i>N3</i> and <i>N4</i>. Note that the protocols for mice with one and two wheels can be different and the driver may not be able to autodetect it. Default: &quot;4 5&quot;.</dd>
 <dt><code>Option &#34;ButtonMapping&#34; &#34;</code><i>N1 N2 [&#8230;]</i><code>&#34;</code></dt>
-<dd>Specifies how physical mouse buttons are mapped to logical buttons. Physical button 1 is mapped to logical button <i>N1</i>, physical button 2 to <i>N2</i>, and so forth. This enables the use of physical buttons that are obscured by <i>ZAxisMapping</i>. Default:&nbsp;<wbr>&quot;1 2 3 8 9 10 &#8230;&quot;.</dd>
+<dd>Specifies how physical mouse buttons are mapped to logical buttons. Physical button 1 is mapped to logical button <i>N1</i>, physical button 2 to <i>N2</i>, and so forth. This enables the use of physical buttons that are obscured by <i>ZAxisMapping</i>. Default:&nbsp;&quot;1 2 3 8 9 10 &#8230;&quot;.</dd>
 <dt><code>Option &#34;FlipXY&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
 <dd>Enable/disable swapping the X and Y axes. This transformation is applied after the <code>InvX</code>, <code>InvY</code> and <code>AngleOffset</code> transformations. Default: off.</dd>
 <dt><code>Option &#34;InvX&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>

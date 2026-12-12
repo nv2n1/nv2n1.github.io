@@ -50,7 +50,7 @@ description: "Latex2man is a tool to translate UNIX manual pages written with La
  The following names are defined automatically: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>*</code></dt>
 <dd> <p> <code>-H</code> defines HTML </p>
@@ -66,7 +66,7 @@ description: "Latex2man is a tool to translate UNIX manual pages written with La
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt><code>-a</code><i>char</i></dt>
 <dd> <p> <br/>
 &nbsp;Is used only in conjunction with -T. <br/>
@@ -192,7 +192,7 @@ description: "Latex2man is a tool to translate UNIX manual pages written with La
 <dd> <p> is similar to \begin{description}, but the item labels have at minimum the size of the (optional) word <i>label</i>. The difference is visible only in the DVI and PDF-output, not in the troff, TexInfo or HTML output. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>a </dt>
 <dd> <p> |a \begin{description} </p>
@@ -205,9 +205,9 @@ description: "Latex2man is a tool to translate UNIX manual pages written with La
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dl>
 <dt>a </dt>
 <dd> <p> |a \begin{Description} </p>
@@ -220,9 +220,9 @@ description: "Latex2man is a tool to translate UNIX manual pages written with La
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dl>
 <dt>a </dt>
 <dd> <p> |a \begin{Description}[aa] </p>
@@ -235,7 +235,7 @@ description: "Latex2man is a tool to translate UNIX manual pages written with La
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h3>ACCEPTED LaTeX ENVIRONMENTS</h3>
 <p> The following environments are accepted: </p>

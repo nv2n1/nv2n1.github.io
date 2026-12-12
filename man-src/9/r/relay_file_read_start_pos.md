@@ -4,6 +4,7 @@ name: "relay_file_read_start_pos"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-relay_file_read_start_pos/"
+description: "relay_file_read_start_pos - find the first available byte to read"
 ---
 
 relay_file_read_start_pos - find the first available byte to read
@@ -15,7 +16,7 @@ relay_file_read_start_pos - find the first available byte to read
 <h2>Arguments</h2>
 
 <i>read_pos</i>
-<dl><dd></dd><dd>file read position</dd></dl>
+<dl><dd>file read position</dd></dl>
  
 
  <i>buf</i>

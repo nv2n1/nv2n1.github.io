@@ -40,10 +40,8 @@ description: "fpc.cfg – Free Pascal Compiler (FPC) configuration file, name de
  They work the same way as their $&#8230; directive counterparts in Pascal: </p>
 <dl>
 <dt><i>#IFDEF</i></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>Syntax</i></dt>
 <dd>#IFDEF name </dd>
 <p> Lines following #IFDEF are skipped read if the keyword &quot;name&quot; following it is not defined. </p>
@@ -55,10 +53,8 @@ description: "fpc.cfg – Free Pascal Compiler (FPC) configuration file, name de
 </dd></dl>
 <p> In the above example, /usr/lib/fpc/0.99.12/rtl will be added to the path if you&#8217;re compiling with version 0.99.12 of the compiler.</dl>
 <dt><i>#IFNDEF</i></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>Syntax</i></dt>
 <dd>#IFNDEF name </dd>
 <p> Lines following #IFDEF are skipped read if the keyword &quot;name&quot; following it is defined. </p>
@@ -69,10 +65,8 @@ description: "fpc.cfg – Free Pascal Compiler (FPC) configuration file, name de
  #ENDIF</dd></dl>
 <p> In the above example, /usr/lib/fpc/0.99.13/rtl will be added to the path if you&#8217;re NOT compiling with version 0.99.12 of the compiler.</dl>
 <dt><i>#ELSE</i></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>Syntax</i></dt>
 <dd>#ELSE </dd>
 <p> #ELSE can be specified after a #IFDEF or #IFNDEF directive as an alternative. Lines following #ELSE are skipped read if the preceding #IFDEF #IFNDEF was accepted. </p>
@@ -86,35 +80,27 @@ description: "fpc.cfg – Free Pascal Compiler (FPC) configuration file, name de
 </dd></dl>
 <p> In the above example, /usr/lib/fpc/0.99.12/rtl will be added to the path if you&#8217;re compiling with version 0.99.12 of the compiler, otherwise /usr/lib/fpc/0.99.13/rtl will be added to the path.</dl>
 <dt><i>#ENDIF</i></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>Syntax</i></dt>
 <dd>#ENDIF</dd></dl>
 <p> #ENDIF marks the end of a block that started with #IF(N)DEF, possibly with an #ELSE between it.</dl>
 <dt><i>#DEFINE</i></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>Syntax</i></dt>
 <dd>#DEFINE name</dd></dl>
 <p> #DEFINE defines a new keyword. This has the same effect as a &quot;-dname&quot; command-line option.</dl>
 <dt><i>#UNDEF</i></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>Syntax</i></dt>
 <dd>#UNDEF name </dd>
 <p> #UNDEF un-defines a keyword if it existed. This has the same effect as a &quot;-uname&quot; command-line option.</dl>
 </dl>
 <dt><i>#WRITE</i></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>Syntax</i></dt>
 <dd>#WRITE Message Text </dd>
 <p> #WRITE writes &quot;Message Text&quot; to the screen. This can be useful to display warnings if certain options are set. </p>
@@ -128,29 +114,25 @@ description: "fpc.cfg – Free Pascal Compiler (FPC) configuration file, name de
 <p> Setting debugging ON&#8230; </p>
 <p> and will then switch on debugging information in the compiler.</dl>
 <dt><i>#INCLUDE</i></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>Syntax</i></dt>
 <dd>#INCLUDE filename </dd>
 <p> #INCLUDE instructs the compiler to read the contents of &quot;filename&quot; before continuing to process options in the current file. </p>
 <p> This can be useful if you want to have a particular configuration file for a project (or, under Unix like systems (such as Linux), in your home directory), but still want to have the global options that are set in a global configuration file. </p>
 <dt><i>Example</i></dt>
 <dd>#IFDEF LINUX </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>#INCLUDE&nbsp;<wbr>/etc/fpc.cfg<br/>
+<p>&nbsp;&nbsp;#INCLUDE&nbsp;/etc/fpc.cfg<br/>
  #ELSE </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#IFDEF GO32V2 </p>
-<p>&nbsp;<wbr>#INCLUDE c:\ppinpc.cfg </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#ENDIF<br/>
+<p>&nbsp;&nbsp;#IFDEF GO32V2 </p>
+<p>&nbsp;#INCLUDE c:\ppinpc.cfg </p>
+<p>&nbsp;&nbsp;#ENDIF<br/>
  #ENDIF
 </dl>
 <p> This will include /etc/fpc.cfg if you&#8217;re on a unix like machine (like linux), and will include c:\ppinpc.cfg on a dos machine.</dl>
 <dt><i>#SECTION</i></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>Syntax</i></dt>
 <dd>#SECTION name </dd>
 <p> The #SECTION directive acts as a #IFDEF directive, only it doesn&#8217;t require an #ENDIF directive. the special name COMMON always exists, i.e. lines following #SECTION COMMON are always read.</dl>
@@ -159,16 +141,16 @@ description: "fpc.cfg – Free Pascal Compiler (FPC) configuration file, name de
 <h2>Example</h2>
 <p>A standard block often used in (the Linux version of) fpc.cfg is -vwhin<br/>
  #IFDEF VER0_99_12 </p>
-<p>&nbsp;<wbr>#IFDEF FPC_LINK_STATIC </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>-Fu/usr/lib/fpc/0.99.12/rtl/static </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>-Fu/usr/lib/fpc/0.99.12/units/static </p>
-<p>&nbsp;<wbr>#ENDIF </p>
-<p>&nbsp;<wbr>#IFDEF FPC_LINK_DYNAMIC </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>-Fu/usr/lib/fpc/0.99.12/rtl/shared </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>-Fu/usr/lib/fpc/0.99.12/units/shared </p>
-<p>&nbsp;<wbr>#ENDIF </p>
-<p>&nbsp;<wbr>-Fu/usr/lib/fpc/0.99.12/rtl </p>
-<p>&nbsp;<wbr>-Fu/usr/lib/fpc/0.99.12/units<br/>
+<p>&nbsp;#IFDEF FPC_LINK_STATIC </p>
+<p>&nbsp;&nbsp;-Fu/usr/lib/fpc/0.99.12/rtl/static </p>
+<p>&nbsp;&nbsp;-Fu/usr/lib/fpc/0.99.12/units/static </p>
+<p>&nbsp;#ENDIF </p>
+<p>&nbsp;#IFDEF FPC_LINK_DYNAMIC </p>
+<p>&nbsp;&nbsp;-Fu/usr/lib/fpc/0.99.12/rtl/shared </p>
+<p>&nbsp;&nbsp;-Fu/usr/lib/fpc/0.99.12/units/shared </p>
+<p>&nbsp;#ENDIF </p>
+<p>&nbsp;-Fu/usr/lib/fpc/0.99.12/rtl </p>
+<p>&nbsp;-Fu/usr/lib/fpc/0.99.12/units<br/>
  #ENDIF The block is copied into the fpc.cfg file for each version you use (normally the latest release and the lastest developpers snapshot. </p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-fpc/">fpc</a></code>(1) </p>

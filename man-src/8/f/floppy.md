@@ -10,7 +10,7 @@ description: "floppy – format floppy disks"
 <p>floppy &#8211; format floppy disks</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>floppy</code> [[&#8211;createrc&nbsp;<wbr>&gt;/etc/floppy] | [&#8211;format&nbsp;<wbr><i>/dev/fdo</i>] | [&#8211;format&nbsp;<wbr><i>A:</i>]]</dt>
+<dt> <code>floppy</code> [[&#8211;createrc&nbsp;&gt;/etc/floppy] | [&#8211;format&nbsp;<i>/dev/fdo</i>] | [&#8211;format&nbsp;<i>A:</i>]]</dt>
 <dt> <code>floppygtk</code></dt></dl>
 <h2>Description</h2>
 <dd>The <code>floppy</code> utility does low-level formatting of floppy disks. <code>floppy</code> uses a simple interface for formatting disks in floppy controller drives and in ATAPI IDE floppy drives, such as LS-120 &quot;Superdisk&quot; drives. ATAPI IDE support requires a patch to the Linux kernel. Without a patched kernel <code>floppy</code> can only format disks in floppy controller drives.</dd>
@@ -50,12 +50,12 @@ description: "floppy – format floppy disks"
 <dd>Eject the floppy from the drive (IDE floppy drives with an electronic eject mechanism).</dd></dl>
 <h3>Probing For Available Floppy Drives</h3>
 <dl>
-<dd> </dd>
+
 <pre>floppy --probe</pre>
 <p></dl>
 <p> This command probes the hardware and reports on the available floppy drives. A typical output from FC&#8211;probeF[] would be: </p>
 <dl>
-<dd> </dd>
+
 <pre>floppy 0.18 Copyright 2001-2003, Double Precision, Inc.
 floppy /dev/fd0: 3.5&quot; HD
 idefloppy /dev/hda: LS-120 VER5 00 UHD Floppy
@@ -64,12 +64,12 @@ idefloppy /dev/hda: LS-120 VER5 00 UHD Floppy
 <p></dl>
 <p> Here, <code>floppy</code> detected a high density floppy drive on FC/dev/fd0F[], and an IDE floppy drive on FC/dev/hdaF[]. </p>
 <h3>Creating A Configuration File</h3>
-<p>A configuration file, FC/etc/floppyF[] must be created before <code>floppy</code> can format floppy disks. This configuration file can be created automatically by the FC&#8211;creatercF[] option. Each line in the configuration file contains the following information: FCtype&lt;TAB&gt;label&lt;TAB&gt;deviceF[]. &quot;&lt;TAB&gt;&quot; is a single ASCII TAB character. &quot;<i>device</i>&quot; is the device entry for the floppy drive. <code>floppy</code> requires that all requests for formatting floppies must use only the devices that appear in this configuration file. &quot;<i>label</i>&quot; is an alias for this device. <code>floppy</code> accepts &quot;<i>label:</i>&quot; instead of the actual device entry, for example: &quot;<code>floppy &#8211;format A:</code>&quot;. &quot;<i>type</i>&quot; is either &quot;FCfloppyF[]&quot; or &quot;FCidefloppyF[]&quot;. </p>
+<p>A configuration file, FC/etc/floppyF[] must be created before <code>floppy</code> can format floppy disks. This configuration file can be created automatically by the FC&#8211;creatercF[] option. Each line in the configuration file contains the following information: FCtype&lt;TAB&gt;label&lt;TAB&gt;deviceF[]. &quot;&lt;TAB&gt;&quot; is a single ASCII TAB character. &quot;<i>device</i>&quot; is the device entry for the floppy drive. <code>floppy</code> requires that all requests for formatting floppies must use only the devices that appear in this configuration file. &quot;<i>label</i>&quot; is an alias for this device. <code>floppy</code> accepts &quot;<i>label:</i>&quot; instead of the actual device entry, for example: &quot;<code>floppy --format A:</code>&quot;. &quot;<i>type</i>&quot; is either &quot;FCfloppyF[]&quot; or &quot;FCidefloppyF[]&quot;. </p>
 <p> The FC&#8211;creatercF[] option sets &quot;FCAF[]&quot; as the label for the first floppy drive, and &quot;FCBF[]&quot; for the second floppy drive. If FC&#8211;creatercF[] finds more than two floppy drives, FC&#8211;creatercF[] will use &quot;FCFAF[]&quot;, &quot;FCFBF[]&quot;, &quot;FCFCF[]&quot;, and so on.</p>
 <h3>Determining Available Format Capacities</h3>
 <p>Most floppy drives can format disks of different capacities. The FC&#8211;capacityF[] option shows possible format capacities on the specified floppy device. A typical IDE floppy drive may report the following capacities: </p>
 <dl>
-<dd> </dd>
+
 <pre>$ floppy --capacity B:
 Formattable capacities for /dev/hda:
  80x36x512 (1.40 Mb)
@@ -78,7 +78,7 @@ Formattable capacities for /dev/hda:
 <p></dl>
 <p> A standard floppy drive attached to the floppy controller may report the following capacities: </p>
 <dl>
-<dd> </dd>
+
 <pre>$ floppy --capacity A:
 Formattable capacities for /dev/fd0:
  80x36x512 (/dev/fd0H1440, 1.40 Mb)
@@ -95,7 +95,7 @@ Formattable capacities for /dev/fd0:
 <dd> <code>Note</code>  </dd>
 <p> IDE floppy drives may report format capacities only after a disk is inserted. Without a floppy disk, IDE floppy drives may not report any available format capacities, or they may report the primary format capacity that they are designed to format. For example, most LS-120 drives default to reporting 120mb when there is no disk inserted in the drive: </p>
 <dl>
-<dd> </dd>
+
 <pre>$ floppy --capacity A:
 Formattable capacities for /dev/hda:
  6848x36x512 (120.37 Mb)</pre>
@@ -109,14 +109,14 @@ Formattable capacities for /dev/hda:
 <h3>Formatting</h3>
 <p>The FC&#8211;formatF[] option does a low-level format on the floppy. </p>
 <dl>
-<dd> </dd>
+
 <pre>$ ./floppy --format --size=80x36x512 A:
 Formatting 1.40 Mb... 0%</pre>
 <p></dl>
 <p> FC&#8211;sizeF[] must specify a geometry returned by FC&#8211;capacityF[]. If FC&#8211;sizeF[] is absent, the first geometry is selected. </p>
 <p> For floppy controller drives, the status counter will go from 0% to 100%. With most IDE floppy drives the counter will remain at 0% until the format finishes. Some IDE floppy drives are capable of reporting format progress status, which will would allow FC&#8211;formatF[] to count up from 0% to 100%. </p>
 <dl>
-<dd> </dd>
+
 <pre>$ ./floppy --format --verify A:</pre>
 <p></dl>
 <p> The FC&#8211;verifyF[] option verifies the low-level format. For floppy controller drives, the floppy disk is read from start to finish, after the low-level format concludes. For IDE floppy drives, the format request to the drive sets a flag that that requests low-level format verification. </p>
@@ -125,7 +125,7 @@ Formatting 1.40 Mb... 0%</pre>
 <p> Some IDE floppy drives ignore the verify request, or always verify low-level formats, whether or not it was requested. </p>
 </dl>
 <dl>
-<dd> </dd>
+
 <pre>$ ./floppy --format -V A:</pre>
 <p></dl>
 <p> The FC-VF[] option is like FC&#8211;verifyF[] except that IDE floppy drive formats are verified manually &#8211; like floppy controller drive formats &#8211; by reading the floppy disk from start to finish. </p>

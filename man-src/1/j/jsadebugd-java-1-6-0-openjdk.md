@@ -17,10 +17,10 @@ description: "jsadebugd – Serviceability Agent Debug Daemon"
 <dd>process id of the process to which the debug server should attach. The process must be a Java process. To get a list of Java processes running on a machine, jps may be used. At most one instance of the debug server may be attached to a single process.</dd></dl>
 <dl>
 <dt>executable</dt>
-<dd></dd></dl>
+</dl>
 <dl>
 <dt>Java executable from which the core dump was produced</dt>
-<dd></dd></dl>
+</dl>
 <dl>
 <dt>core</dt>
 <dd>Core file to which the debug server should attach.</dd></dl>
@@ -34,11 +34,10 @@ description: "jsadebugd – Serviceability Agent Debug Daemon"
 <pre><tt>rmiregistry -J-Xbootclasspath/p:$JAVA_HOME/lib/sajdi.jar</tt></pre>
 </dd></dl>
 <p> where <i>$JAVA_HOME</i> is the JDK installation directory. If rmiregistry was not started, jsadebugd will start an rmiregistry in a standard (1099) port internally. Debug server may be stopped by sending SIGINT (pressing Ctrl-C) to it. </p>
-<p> <code>NOTE &#8211; This utility is unsupported and may or may not be available in future versions of the JDK. jsadebugd is not currently available on Windows platforms.</code> </p>
+<p> <code>NOTE -- This utility is unsupported and may or may not be available in future versions of the JDK. jsadebugd is not currently available on Windows platforms.</code> </p>
 <h2>See Also</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>jinfo</dd>
 <dt>*</dt>
@@ -50,4 +49,4 @@ description: "jsadebugd – Serviceability Agent Debug Daemon"
 <dt>*</dt>
 <dd>rmiregistry</dd></dl>
 </dl>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

@@ -13,8 +13,7 @@ description: "iio_triggered_buffer_cleanup – Free resources allocated by iio_t
 <h2>Arguments</h2>
 <p><i>indio_dev</i></p>
 <dl>
-<dd>
-</dd><dd>IIO device structure</dd></dl>
+<dd>IIO device structure</dd></dl>
 <h2>Author</h2>
 <p><code>Daniel Baluta</code> &lt;daniel.baluta [at] intel.com&gt;</p>
 <dl>

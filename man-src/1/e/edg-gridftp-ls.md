@@ -10,24 +10,24 @@ description: "edg-gridftp-ls – List a file or contents of directory."
 
 <p> edg-gridftp-ls &#8211; List a file or contents of directory. </p>
 <h2>SYNOPSIS</h2>
-<p> edg-gridftp-ls [<code>&#8211;proxy</code>=<i>proxy</i>] [<code>&#8211;timeout</code>=<i>timeout</i>] [<code>&#8211;verbose</code>] [<code>&#8211;noauth</code>] <i></i><i>URL</i><i></i> </p>
-<p> edg-gridftp-ls <code>&#8211;usage</code> </p>
-<p> edg-gridftp-ls <code>&#8211;help</code></p>
+<p> edg-gridftp-ls [<code>--proxy</code>=<i>proxy</i>] [<code>--timeout</code>=<i>timeout</i>] [<code>--verbose</code>] [<code>--noauth</code>] <i></i><i>URL</i><i></i> </p>
+<p> edg-gridftp-ls <code>--usage</code> </p>
+<p> edg-gridftp-ls <code>--help</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>edg-gridftp-ls</code> will list (to the standard output) a file or the contents of a directory for the given URL.  It will return a zero status on success. In all other cases, it will return a non-zero value and print an error message to the standard error.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;proxy</code>=<i>proxy</i></dt>
+<dt><code>--proxy</code>=<i>proxy</i></dt>
 <dd> Set the proxy to use for the GridFTP operation. If this is unset, then the underlying GridFTP library will try to find the proxy in the usual locations. This is useful if the proxy is in a non-standard location, or the caller is a daemon which must act on the behalf of a user.</dd>
-<dt><code>&#8211;timeout</code>=<i>timeout</i></dt>
+<dt><code>--timeout</code>=<i>timeout</i></dt>
 <dd> Set the time (in seconds) within which the listing must complete. If no timeout is specified a default 120 second timeout will be used. A negative or zero timeout will report a timeout error before attempting to contact the FTP server.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> If this flag is set, then the listing will include more information about the status of the file in addition to the filename.</dd>
-<dt><code>&#8211;noauth</code></dt>
+<dt><code>--noauth</code></dt>
 <dd> If this flag is set, then the authentication of the data channel will be turned off. It is on by default.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Short description of the usage of this command is given.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> A description of the usage of this command and information on all of the options is given.</dd>
 <dt><i></i><i>URL</i><i></i></dt>
 <dd> URLs of the following formats are accepted: </dd>

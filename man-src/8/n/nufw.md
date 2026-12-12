@@ -30,8 +30,7 @@ description: "nufw – NUFW User filtering gateway server"
 <dt><code>-A </code><i>debug_areas</i></dt>
 <dd>Chooses debug_area. Default debug area is ALL. To select a subset add value from the following list:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>DEBUG_AREA_MAIN (1) main domain</dd>
 <dt>*</dt>

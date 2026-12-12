@@ -28,18 +28,18 @@ description: "jfs_fscklog – extract a JFS fsck service log into a file and/or 
 <dt><code>-V</code></dt>
 <dd>Print version information and exit (regardless of any other chosen options).</dd></dl>
 <h2>Examples</h2>
-<p>&nbsp;<wbr>Extract the most recent JFS fsck log on&nbsp;<wbr>/dev/hda5 into <i>&lt;pwd&gt;fscklog.new</i>:</p>
+<p>&nbsp;Extract the most recent JFS fsck log on&nbsp;/dev/hda5 into <i>&lt;pwd&gt;fscklog.new</i>:</p>
 <dl>
 <dd><code>jfs_fscklog -e /dev/hda5</code></dd>
-<dd></dd></dl>
+</dl>
 <p> Extract the most recent JFS fsck log on /dev/hdb3 into <i>/temp/l9651107.log</i>:</p>
 <dl>
 <dd><code>jfs_fscklog -e /dev/hdb3 -f /temp/l9651107.log</code></dd>
-<dd></dd></dl>
+</dl>
 <p> Display the JFS fsck log that was extracted into <i>/temp/l9651107.log</i>:</p>
 <dl>
 <dd><code>jfs_fscklog -d -f /temp/l9651107.log</code></dd>
-<dd></dd></dl>
+</dl>
 <p> Extract and display the previous JFS fsck log from /dev/hda8:</p>
 <dl>
 <dd><code>jfs_fscklog -e /dev/hda8 -d -p</code></dd>

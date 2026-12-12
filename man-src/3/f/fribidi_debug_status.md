@@ -5,6 +5,7 @@ name: "fribidi_debug_status"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fribidi_debug_status/"
+description: "fribidi_debug_status - get current debug state"
 ---
 
 fribidi_debug_status - get current debug state 

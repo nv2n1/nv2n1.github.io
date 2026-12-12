@@ -4,6 +4,7 @@ name: "enum_sock_type"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-enum_sock_type/"
+description: "enum_sock_type - Socket types"
 ---
 
 enum_sock_type - Socket types

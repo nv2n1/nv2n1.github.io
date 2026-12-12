@@ -25,40 +25,32 @@ description: "vile, xvile, uxvile, lxvile – VI Like Emacs"
 <dt>-c<i>command</i></dt>
 <dd> <i>vile</i> will begin the session on the first file invoking the given command. Legal commands include many ex-style commands, vile-commands, etc., subject to shell quoting. This option is used most often with a line number or search pattern. For example </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 vile -c123 filename
 vile -c/pattern filename
 </pre>
 </dd></dl>
-<dt>
-</dt><dd> They correspond to ex-style commands on the given file: </dd>
+<dd> They correspond to ex-style commands on the given file: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 :123
 :/pattern
 </pre>
 </dd></dl>
-<dt>
-</dt><dd> These are more verbose equivalents: </dd>
+<dd> These are more verbose equivalents: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 vile -c'123 goto-line' filename
 vile -c'search-forward /pattern/' filename
 </pre>
 </dd></dl>
-<dt>
-</dt><dd> You can use more than one command, e.g., </dd>
+<dd> You can use more than one command, e.g., </dd>
 <dl>
-<dt>
-</dt><dd> vile -c&#8217;123&#8242; -c&#8217;10*goto-col&#8217; filename</dd></dl>
-<dt>
-</dt><dd> to put the cursor on column 10 of line 123. The &quot;*&quot; (or &quot;:&quot;) separates the repeat count (used by <i>goto-col</i>) from the line- or range-specification used by line-oriented commands.</dd>
+<dd> vile -c&#8217;123&#8242; -c&#8217;10*goto-col&#8217; filename</dd></dl>
+<dd> to put the cursor on column 10 of line 123. The &quot;*&quot; (or &quot;:&quot;) separates the repeat count (used by <i>goto-col</i>) from the line- or range-specification used by line-oriented commands.</dd>
 <dt>@<i>cmdfile</i></dt>
 <dd> <i>vile</i> will run the specified file as its startup file, and will bypass any normal startup file (i.e. <i>.vilerc</i>) or environment variable (i.e. <i>$VILEINIT</i>). This is added to <i>[vileinit]</i>.</dd>
 <dt>-D</dt>

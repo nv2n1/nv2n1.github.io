@@ -59,25 +59,20 @@ description: "CREATE FUNCTION – define a new function"
 <dt><code>WINDOW</code></dt>
 <dd>WINDOW indicates that the function is a <i>window function</i> rather than a plain function. This is currently only useful for functions written in C. The WINDOW attribute cannot be changed when replacing an existing function definition.</dd>
 <dt><code>IMMUTABLE</code></dt>
-<dd>
-</dd><dt><code>STABLE</code></dt>
-<dd>
-</dd><dt><code>VOLATILE</code></dt>
+<dt><code>STABLE</code></dt>
+<dt><code>VOLATILE</code></dt>
 <dd>These attributes inform the query optimizer about the behavior of the function. At most one choice can be specified. If none of these appear, VOLATILE is the default assumption. </dd>
 <p> IMMUTABLE indicates that the function cannot modify the database and always returns the same result when given the same argument values; that is, it does not do database lookups or otherwise use information not directly present in its argument list. If this option is given, any call of the function with all-constant arguments can be immediately replaced with the function value. </p>
 <p> STABLE indicates that the function cannot modify the database, and that within a single table scan it will consistently return the same result for the same argument values, but that its result could change across SQL statements. This is the appropriate selection for functions whose results depend on database lookups, parameter variables (such as the current time zone), etc. Also note that the <code>current_timestamp</code> family of functions qualify as stable, since their values do not change within a transaction. </p>
 <p> VOLATILE indicates that the function value can change even within a single table scan, so no optimizations can be made. Relatively few database functions are volatile in this sense; some examples are random(), currval(), timeofday(). But note that any function that has side-effects must be classified volatile, even if its result is quite predictable, to prevent calls from being optimized away; an example is setval(). </p>
 <p> For additional details see in the documentation.</p>
 <dt><code>CALLED ON NULL INPUT</code></dt>
-<dd>
-</dd><dt><code>RETURNS NULL ON NULL INPUT</code></dt>
-<dd>
-</dd><dt><code>STRICT</code></dt>
+<dt><code>RETURNS NULL ON NULL INPUT</code></dt>
+<dt><code>STRICT</code></dt>
 <dd>CALLED ON NULL INPUT (the default) indicates that the function will be called normally when some of its arguments are null. It is then the function author&#8217;s responsibility to check for null values if necessary and respond appropriately. </dd>
 <p> RETURNS NULL ON NULL INPUT or STRICT indicates that the function always returns null whenever any of its arguments are null. If this parameter is specified, the function is not executed when there are null arguments; instead a null result is assumed automatically.</p>
 <dt><code>[EXTERNAL] SECURITY INVOKER</code></dt>
-<dd>
-</dd><dt><code>[EXTERNAL] SECURITY DEFINER</code></dt>
+<dt><code>[EXTERNAL] SECURITY DEFINER</code></dt>
 <dd>SECURITY INVOKER indicates that the function is to be executed with the privileges of the user that calls it. That is the default. SECURITY DEFINER specifies that the function is to be executed with the privileges of the user that created it. </dd>
 <p> The key word EXTERNAL is allowed for SQL conformance, but it is optional since, unlike in SQL, this feature applies to all functions not only external ones.</p>
 <dt><i>execution_cost</i></dt>
@@ -85,8 +80,7 @@ description: "CREATE FUNCTION – define a new function"
 <dt><i>result_rows</i></dt>
 <dd>A positive number giving the estimated number of rows that the planner should expect the function to return. This is only allowed when the function is declared to return a set. The default assumption is 1000 rows.</dd>
 <dt><i>configuration_parameter</i></dt>
-<dd>
-</dd><dt><i>value</i></dt>
+<dt><i>value</i></dt>
 <dd>The SET clause causes the specified configuration parameter to be set to the specified value when the function is entered, and then restored to its prior value when the function exits. SET FROM CURRENT saves the session&#8217;s current value of the parameter as the value to be applied when the function is entered. </dd>
 <p> See SET [<code><a href="/docs/linux/man/7-set/">set</a></code>(7)] and in the documentation for more information about allowed parameter names and values.</p>
 <dt><i>definition</i></dt>
@@ -96,8 +90,7 @@ description: "CREATE FUNCTION – define a new function"
 <dt><i>attribute</i></dt>
 <dd>The historical way to specify optional pieces of information about the function. The following attributes can appear here:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>isStrict</code></dt>
 <dd>Equivalent to STRICT or RETURNS NULL ON NULL INPUT.</dd>
 <dt><code>isCachable</code></dt>

@@ -10,14 +10,14 @@ description: "mtx-flac – ConTeXt Flac Helpers"
 
 <p>&nbsp;mtx-flac &#8211; ConTeXt Flac Helpers </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script flac [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script flac [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>ConTeXt Flac Helpers</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;collect</code></dt>
+<dt><code>--collect</code></dt>
 <dd> collect albums in xml file</dd>
-<dt><code>&#8211;pattern</code></dt>
+<dt><code>--pattern</code></dt>
 <dd> use pattern for locating files</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

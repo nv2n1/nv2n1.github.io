@@ -4,6 +4,7 @@ name: "stdchronoyear_month_weekday_lastoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoyear_month_weekday_lastoperator/"
+description: "std::chrono::year_month_weekday_last::operator+=,std::chrono::year_month_weekday_last::operator-= -..."
 ---
 
 std::chrono::year_month_weekday_last::operator+=,std::chrono::year_month_weekday_last::operator-= - std::chrono::year_month_weekday_last::operator+=,std::chrono::year_month_weekday_last::operator-=
@@ -39,6 +40,6 @@ ymwdl += kilomonths{1}; // OK
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;adds or subtracts a year_month_weekday_last and some number of years or months 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;adds or subtracts a year_month_weekday_last and some number of years or months 
 operator+ <i>(function)</i> 
 operator- 

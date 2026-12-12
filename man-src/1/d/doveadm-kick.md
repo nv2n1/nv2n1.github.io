@@ -14,7 +14,7 @@ description: "doveadm-kick – Disconnect users by user name and/or IP address"
  <code>doveadm</code> [<code>-Dv</code>] <code>kick</code> [ -a <i>anvil_socket_path</i>] [<code>-f</code>] <i>ip</i>[<code>/</code><i>mask</i>]<br/>
  <code>doveadm</code> [<code>-Dv</code>] <code>kick</code> [ -a <i>anvil_socket_path</i>] [<code>-f</code>] <i>user</i> <i>ip</i>[<code>/</code><i>mask</i>]</p>
 <h2>DESCRIPTION</h2>
-<p> <code>doveadm</code>&#8216;s&nbsp;<wbr><code>kick</code> command is used to disconnect users by <i>user</i> name and/or the <i>ip</i> address, from which they are connected. </p>
+<p> <code>doveadm</code>&#8216;s&nbsp;<code>kick</code> command is used to disconnect users by <i>user</i> name and/or the <i>ip</i> address, from which they are connected. </p>
 <p> In the first form, all users, whose login name matches the <i>user</i> argument, will be disconnected. </p>
 <p> In the second form, all users, connected from the given IP address or network range, will be disconnected. </p>
 <p> In the last form, only users connected from the given IP address or networks range and a matching login name will be disconnected.</p>
@@ -27,7 +27,7 @@ description: "doveadm-kick – Disconnect users by user name and/or IP address"
 <dd> Enables verbosity, including progress counter.</dd></dl>
 <p> Command specific <i>options</i>:</p>
 <dl>
-<dt><code>-a&nbsp;<wbr></code><i>anvil_socket_path</i></dt>
+<dt><code>-a&nbsp;</code><i>anvil_socket_path</i></dt>
 <dd> This option is used to specify an absolute path to an alternative UNIX domain socket. </dd>
 <p> By default <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will use the socket <i>/var/run/dovecot/anvil</i>. The socket may be located in another directory, when the default <i>base_dir</i> setting was overridden in <i>/etc/dovecot/dovecot.conf</i>.</p>
 <dt><code>-f</code></dt>

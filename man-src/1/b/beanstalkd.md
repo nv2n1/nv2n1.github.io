@@ -20,38 +20,29 @@ description: "beanstalkd – simple, fast work queue"
 <dd> Use a binlog to keep jobs on persistent storage in directory <i>path</i>. Upon startup, <code>beanstalkd</code> will recover any binlog that is present in <i>path</i>, then, during normal operation, append new jobs and changes in state to the binlog.</dd>
 <dt><code>-c</code></dt>
 <dd> Perform online, incremental compaction of binlog files. Negates <code>-n</code>. This is the default behavior.</dd>
-<dt>
-</dt><dd> (Do not use this option, except to negate <code>-n</code>. Both <code>-c</code> and <code>-n</code> will likely be removed in a future <code>beanstalkd</code> release.)</dd>
+<dd> (Do not use this option, except to negate <code>-n</code>. Both <code>-c</code> and <code>-n</code> will likely be removed in a future <code>beanstalkd</code> release.)</dd>
 <dt><code>-f</code> <i>ms</i></dt>
 <dd> Call <a href="/docs/linux/man/2-fsync/">fsync</a>(2) at most once every <i>ms</i> milliseconds. Larger values for <i>ms</i> reduce disk activity and improve speed at the cost of safety. A power failure could result in the loss of up to <i>ms</i> milliseconds of history.</dd>
-<dt>
-</dt><dd> A <i>ms</i> value of 0 will cause <code>beanstalkd</code> to call fsync every time it writes to the binlog.</dd>
-<dt>
-</dt><dd> (This option has no effect without <code>-b</code>.)</dd>
+<dd> A <i>ms</i> value of 0 will cause <code>beanstalkd</code> to call fsync every time it writes to the binlog.</dd>
+<dd> (This option has no effect without <code>-b</code>.)</dd>
 <dt><code>-F</code></dt>
 <dd> Never call <a href="/docs/linux/man/2-fsync/">fsync</a>(2). Equivalent to <code>-f</code> with an infinite <i>ms</i> value.</dd>
-<dt>
-</dt><dd> This is the default behavior.</dd>
-<dt>
-</dt><dd> (This option has no effect without <code>-b</code>.)</dd>
+<dd> This is the default behavior.</dd>
+<dd> (This option has no effect without <code>-b</code>.)</dd>
 <dt><code>-h</code></dt>
 <dd> Show a brief help message and exit.</dd>
 <dt><code>-l</code> <i>addr</i></dt>
 <dd> Listen on address <i>addr</i> (default is 0.0.0.0).</dd>
-<dt>
-</dt><dd> (Option <code>-l</code> has no effect if sd-daemon(5) socket activation is being used. See also <i>ENVIRONMENT</i>.)</dd>
+<dd> (Option <code>-l</code> has no effect if sd-daemon(5) socket activation is being used. See also <i>ENVIRONMENT</i>.)</dd>
 <dt><code>-n</code></dt>
 <dd> Turn off binlog compaction, negating <code>-c</code>.</dd>
-<dt>
-</dt><dd> (Do not use this option. Both <code>-c</code> and <code>-n</code> will likely be removed in a future <code>beanstalkd</code> release.)</dd>
+<dd> (Do not use this option. Both <code>-c</code> and <code>-n</code> will likely be removed in a future <code>beanstalkd</code> release.)</dd>
 <dt><code>-p</code> <i>port</i></dt>
 <dd> Listen on TCP port <i>port</i> (default is 11300).</dd>
-<dt>
-</dt><dd> (Option <code>-p</code> has no effect if sd-daemon(5) socket activation is being used. See also <i>ENVIRONMENT</i>.)</dd>
+<dd> (Option <code>-p</code> has no effect if sd-daemon(5) socket activation is being used. See also <i>ENVIRONMENT</i>.)</dd>
 <dt><code>-s</code> <i>bytes</i></dt>
 <dd> The size in bytes of each binlog file.</dd>
-<dt>
-</dt><dd> (This option has no effect without <code>-b</code>.)</dd>
+<dd> (This option has no effect without <code>-b</code>.)</dd>
 <dt><code>-u</code> <i>user</i></dt>
 <dd> Become the user <i>user</i> and its primary group.</dd>
 <dt><code>-V</code></dt>

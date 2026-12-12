@@ -4,6 +4,7 @@ name: "stdbad_array_new_lengthbad_array_new_length"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbad_array_new_lengthbad_array_new_length/"
+description: "std::bad_array_new_length::bad_array_new_length - std::bad_array_new_length::bad_array_new_length"
 ---
 
 std::bad_array_new_length::bad_array_new_length - std::bad_array_new_length::bad_array_new_length

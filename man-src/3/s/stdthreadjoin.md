@@ -4,6 +4,7 @@ name: "stdthreadjoin"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdthreadjoin/"
+description: "std::thread::join - std::thread::join"
 ---
 
 std::thread::join - std::thread::join
@@ -68,10 +69,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;starting first helper... 
-&nbsp;<wbr>&nbsp;starting second helper... 
-&nbsp;<wbr>&nbsp;waiting for helpers to finish... 
-&nbsp;<wbr>&nbsp;done!
+&nbsp;&nbsp;starting first helper... 
+&nbsp;&nbsp;starting second helper... 
+&nbsp;&nbsp;waiting for helpers to finish... 
+&nbsp;&nbsp;done!
 
 <h2>References</h2>
 
@@ -82,11 +83,11 @@ int main()
  
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* 30.3.1.5 thread members [thread.thread.member]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* 30.3.1.5 thread members [thread.thread.member]
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;permits the thread to execute independently from the thread handle 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;permits the thread to execute independently from the thread handle 
 detach <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the thread is joinable, i.e. potentially running in parallel context 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the thread is joinable, i.e. potentially running in parallel context 
 joinable <i>(public member function)</i> 

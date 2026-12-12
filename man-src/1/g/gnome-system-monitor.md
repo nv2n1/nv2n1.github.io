@@ -10,14 +10,14 @@ description: "gnome-system-monitor — view and control processes"
 
 <p> gnome-system-monitor &#8212; view and control processes</p>
 <h2>SYNOPSIS</h2>
-<p> <code>gnome-system-monitor</code> [<code>-s,</code><code>&#8211;simple</code>]</p>
+<p> <code>gnome-system-monitor</code> [<code>-s,</code><code>--simple</code>]</p>
 <h2>gnome-system-monitor</h2>
 <p> The gnome-system-monitor allows you to view and control the processes running on your system. You can access detailed memory maps, send signals, and terminate the processes. </p>
 <p> In addition, the gnome-system-monitor provides an overall view of the resource usage on your system, including memory and CPU allocation.</p>
 <h2>OPTIONS</h2>
 <p> This program accepts all the standard GNOME and GTK+ options, which follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). In addition to those standard GNOME options, the gnome-system-monitor accepts the following options:</p>
 <dl>
-<dt><code>-s,</code> <code>&#8211;simple</code></dt>
+<dt><code>-s,</code> <code>--simple</code></dt>
 <dd> Show a simple dialog to end processes and log out.</dd></dl>
 <h2>AUTHOR</h2>
 <p> The gnome-system-monitor was written by Kevin Vandersloot . </p>

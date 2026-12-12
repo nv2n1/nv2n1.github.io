@@ -28,7 +28,7 @@ description: "strexc.f –"
  block upper triangular with 1-by-1 and 2-by-2 diagonal blocks; each
  2-by-2 diagonal block has its diagonal elements equal and its
  off-diagonal elements of opposite sign.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>COMPQ</i> </dd>
@@ -78,7 +78,7 @@ description: "strexc.f –"
  is very ill-conditioned); T may have been partially
  reordered, and ILST points to the first row of the
  current position of the block being moved.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

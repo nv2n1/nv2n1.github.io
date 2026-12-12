@@ -36,7 +36,7 @@ description: "stgevc.f –"
  If Q and Z are the orthogonal factors from the generalized Schur
  factorization of a matrix pair (A,B), then Z*X and Q*Y
  are the matrices of right and left eigenvectors of (A,B).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>SIDE</i> </dd>
@@ -138,7 +138,7 @@ description: "stgevc.f –"
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.
  &gt; 0: the 2-by-2 block (INFO:INFO+1) does not have a complex
  eigenvalue.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -191,7 +191,7 @@ description: "stgevc.f –"
  transpose of the one in storage, so the rowwise method then
  actually accesses columns of A and B at each step, and so is the
  preferred method.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 295 of file stgevc.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

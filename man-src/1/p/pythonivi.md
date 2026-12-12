@@ -270,10 +270,8 @@ Attribute TKTDS500_ATTR_VERTICAL_RANGE on channel ch1 was coerced from
 <dt>&bull;</dt>
 <dd> Configures instrument options on which the IVI specific driver depends. For example, a specific driver might enable or disable headers or enable binary mode for waveform transfers.</dd>
 <dt>&bull;</dt>
-<dd>
-</dd><dt><code>Performs the following operations in the given order:</code></dt>
-<dd>
-</dd><dt>1.</dt>
+<dt><code>Performs the following operations in the given order:</code></dt>
+<dt>1.</dt>
 <dd> Disables the class extension capability groups that the IVI specific driver does not implement.</dd>
 <dt>2.</dt>
 <dd> If the class specification with which the IVI specific driver is compliant defines initial values for attributes, this function sets the attributes to the values that the class specification defines.</dd>
@@ -653,8 +651,7 @@ Attribute TKTDS500_ATTR_VERTICAL_RANGE on channel ch1 was coerced from
 <p> Specifies whether a rising or a falling edge triggers the oscilloscope. </p>
 <p> This attribute affects instrument operation only when the Trigger Type attribute is set to Edge Trigger.</p>
 <dt><code>Values:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> &#8216;positive&#8217;</dd>
 <dt>&bull;</dt>
 <dd> &#8216;negative&#8217;</dd>
@@ -1030,7 +1027,7 @@ Attribute TKTDS500_ATTR_VERTICAL_RANGE on channel ch1 was coerced from
 <dt><code>outputs.arbitrary.offset</code></dt>
 <dd> Specifies the offset of the arbitrary waveform the function generator produces. The units are volts.</dd>
 <dt><code>outputs.arbitrary.waveform</code></dt>
-<dd></dd></dl>
+</dl>
 <h3><code>ArbChannelWfm</code> class</h3>
 <dl>
 <dt><code>class ivi.fgen.ArbChannelWfm(*args, **kwargs)</code></dt>
@@ -1277,7 +1274,7 @@ Attribute TKTDS500_ATTR_VERTICAL_RANGE on channel ch1 was coerced from
 <dt><code>outputs.fm.enabled</code></dt>
 <dd> Specifies whether the function generator applies amplitude modulation to the carrier waveform. If set to True, the function generator applies frequency modulation to the output signal. If set to False, the function generator does not apply frequency modulation to the output signal.</dd>
 <dt><code>outputs.fm.source</code></dt>
-<dd></dd></dl>
+</dl>
 <h3><code>SampleClock</code> class</h3>
 <dl>
 <dt><code>class ivi.fgen.SampleClock(*args, **kwargs)</code></dt>

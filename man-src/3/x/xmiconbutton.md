@@ -4,11 +4,12 @@ name: "xmiconbutton"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmiconbutton/"
+description: "The Icon Button widget"
 ---
 
 The Icon Button widget
 <h2>Synopsis</h2>Documents the XmIconButton widget
-<h2>Description</h2><table> <tr VALIGN=top></tr><tr VALIGN=top><td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td></tr> </table> 
+<h2>Description</h2><table> <tr VALIGN=top></tr><tr VALIGN=top><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr> </table> 
 
  The Icon Button widget is a selectable area of the screen that contains both a label and a string. When the user selects this button with the OSF/Motif select button its activateCallback is called. This widget can also be used as a Toggle button, although it will have no indicator. The placement of the icon relative to the text can be modified by using the iconPlacement resource. 
 
@@ -66,13 +67,13 @@ The Icon Button widget
 <h2>Callback Routines</h2>Whenever the user selects the icon button the activate callbacks will be called. When- ever the user double clicks on this widget the first click will call the activateCallback, and if the second occurs within MultiClickTime it will call the doubleClickCallback.. These callbacks have the following parameters: 
 
 <dl COMPACT><dd>void (activate_callback)(Widget w, XtPointer client_data, XtPointer call_data) 
-</dd><dd>w<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>the Icon Button widget
-</dd><dd>client_data<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>the client data specified by the application
-</dd><dd>call_data<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>a pointer to an XmIconButtonCallbackInfo structure
+</dd><dd>w<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>the Icon Button widget
+</dd><dd>client_data<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>the client data specified by the application
+</dd><dd>call_data<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>a pointer to an XmIconButtonCallbackInfo structure
 </dd><dd>void (double_click_callback)(Widget w, XtPointer client_data, XtPointer call_data) 
-</dd><dd>w<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>the Icon Button widget
-</dd><dd>client_data<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>the client data specified by the application
-</dd><dd>call_data<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>a pointer to an XmIconButtonCallbackInfo structure
+</dd><dd>w<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>the Icon Button widget
+</dd><dd>client_data<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>the client data specified by the application
+</dd><dd>call_data<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>a pointer to an XmIconButtonCallbackInfo structure
 </dd></dl>
  
 
@@ -80,17 +81,17 @@ The Icon Button widget
 
  typedef struct _XmIconButtonCallbackInfo { 
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Boolean state; /* The current state of the icon button.*/
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Boolean state; /* The current state of the icon button.*/
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XEvent * event; /* The event that caused this action.*/
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XEvent * event; /* The event that caused this action.*/
  
 
  } XmIconButtonCallbackInfo; 
 
-<dl COMPACT><dd>state<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>the current state of the icon button. When this is used as a push 
+<dl COMPACT><dd>state<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>the current state of the icon button. When this is used as a push 
  button (the default) the state variable will always be True.
-</dd><dd>event<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>the X Event that caused this action, see Translations and Actions 
+</dd><dd>event<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>the X Event that caused this action, see Translations and Actions 
  below for details on the events that can cause these callbacks to be called.</dd></dl><h2>Convenience Routine</h2><h2>
 <dt></h2></dt></dl><h2>XmCreateIconButton - Widget creation convenience routine</h2><pre><dd>Widget XmCreateIconButton( 
  Widget parent,/* Widget id of parent for IconButton */
@@ -108,10 +109,10 @@ The following are the default translation bindings used by the icon button:</pre
 </td></tr><tr VALIGN=top><td>None&lt;Key&gt;Return:</td><td>XmArmAndActivate()
 </td></tr><tr VALIGN=top><td>&lt;Btn1Down&gt;,&lt;Leave&gt;</td><td>XmToggle()
 </td></tr> </table> <pre>The following actions are supported by the icon button:
-</dd><dl COMPACT><dt></dt><dd>XmToggle() Toggles the state of the icon button.
-</dd><dt></dt><dd>XmNotify() Calls all routines on activateCallback list.
-</dd><dt></dt><dd>XmDoubleNotify()Calls all routines on the doubleClickCallback list. 
-</dd><dt></dt><dd>XmArmAndActivated()This action will arm the button, call the actions on the activateCallback 
+</dd><dl COMPACT><dd>XmToggle() Toggles the state of the icon button.
+</dd><dd>XmNotify() Calls all routines on activateCallback list.
+</dd><dd>XmDoubleNotify()Calls all routines on the doubleClickCallback list. 
+</dd><dd>XmArmAndActivated()This action will arm the button, call the actions on the activateCallback 
 list, wait a fraction of a second and then disarm the button.
 </dd></dl>
 To use this button as a toggle button rather than a push button, replace the default 

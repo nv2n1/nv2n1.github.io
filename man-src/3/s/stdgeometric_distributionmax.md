@@ -4,6 +4,7 @@ name: "stdgeometric_distributionmax"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdgeometric_distributionmax/"
+description: "std::geometric_distribution<IntType>::max - std::geometric_distribution<IntType>::max"
 ---
 
 std::geometric_distribution&lt;IntType&gt;::max - std::geometric_distribution&lt;IntType&gt;::max
@@ -27,5 +28,5 @@ Constant.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the minimum potentially generated value 
+&nbsp;&nbsp;&nbsp;&nbsp;returns the minimum potentially generated value 
 min <i>(public member function)</i> 

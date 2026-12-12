@@ -4,6 +4,7 @@ name: "svc_find_xprt"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-svc_find_xprt/"
+description: "svc_find_xprt - find an RPC transport instance"
 ---
 
 svc_find_xprt - find an RPC transport instance
@@ -15,7 +16,7 @@ svc_find_xprt - find an RPC transport instance
 <h2>Arguments</h2>
 
 <i>serv</i>
-<dl><dd></dd><dd>pointer to svc_serv to search</dd></dl>
+<dl><dd>pointer to svc_serv to search</dd></dl>
  
 
  <i>xcl_name</i>

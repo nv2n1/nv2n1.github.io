@@ -4,6 +4,7 @@ name: "pci_intx"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_intx/"
+description: "pci_intx - enables/disables PCI INTx for device dev"
 ---
 
 pci_intx - enables/disables PCI INTx for device dev
@@ -15,7 +16,7 @@ pci_intx - enables/disables PCI INTx for device dev
 <h2>Arguments</h2>
 
 <i>pdev</i>
-<dl><dd></dd><dd>the PCI device to operate on</dd></dl>
+<dl><dd>the PCI device to operate on</dd></dl>
  
 
  <i>enable</i>

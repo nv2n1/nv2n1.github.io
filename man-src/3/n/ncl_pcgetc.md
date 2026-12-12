@@ -4,6 +4,7 @@ name: "ncl_pcgetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_pcgetc/"
+description: "PCGETC - Retrieves the current character value of an internal parameter."
 ---
 
 PCGETC - Retrieves the current character value of an internal parameter.

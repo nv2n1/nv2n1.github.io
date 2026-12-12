@@ -4,6 +4,7 @@ name: "snd_soc_register_codec"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_register_codec/"
+description: "snd_soc_register_codec - Register a codec with the ASoC core"
 ---
 
 snd_soc_register_codec - Register a codec with the ASoC core
@@ -15,7 +16,7 @@ snd_soc_register_codec - Register a codec with the ASoC core
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>The parent device for this codec</dd></dl>
+<dl><dd>The parent device for this codec</dd></dl>
  
 
  <i>codec_drv</i>

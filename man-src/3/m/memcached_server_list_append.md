@@ -13,22 +13,14 @@ description: "memcached_server_list_append – libmemcached Documentation"
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
 <dt><code>memcached_server_instance_st</code></dt>
-<dd>
-</dd><dt><code>memcached_server_list_st</code></dt>
-<dd>
-</dd><dt><code>memcached_server_st</code></dt>
-<dd>
-</dd><dt><code>const </code><i>memcached_server_instance_st</i> memcached_server_list(memcached_st<i>&nbsp;<wbr>*ptr</i>)</dt>
-<dd>
-</dd><dt><code>void memcached_server_list_free(</code><i>memcached_server_list_st</i><i>&nbsp;<wbr>list</i>)</dt>
-<dd>
-</dd><dt><i>memcached_server_list_st</i> memcached_server_list_append(<i>memcached_server_list_st</i><i>&nbsp;<wbr>list</i>, const char<i>&nbsp;<wbr>*hostname</i>, in_port_t<i>&nbsp;<wbr>port</i>, memcached_return_t<i>&nbsp;<wbr>*error</i>)</dt>
-<dd>
-</dd><dt><code>uint32_t memcached_server_list_count(</code><i>memcached_server_list_st</i><i>&nbsp;<wbr>list</i>)</dt>
-<dd>
-</dd><dt><code>const char *memcached_server_error(</code><i>memcached_server_instance_st</i><i>&nbsp;<wbr>instance</i>)</dt>
-<dd>
-</dd><dt><code>void memcached_server_error_reset(</code><i>memcached_server_instance_st</i><i>&nbsp;<wbr>list</i>)</dt>
+<dt><code>memcached_server_list_st</code></dt>
+<dt><code>memcached_server_st</code></dt>
+<dt><code>const </code><i>memcached_server_instance_st</i> memcached_server_list(memcached_st<i>&nbsp;*ptr</i>)</dt>
+<dt><code>void memcached_server_list_free(</code><i>memcached_server_list_st</i><i>&nbsp;list</i>)</dt>
+<dt><i>memcached_server_list_st</i> memcached_server_list_append(<i>memcached_server_list_st</i><i>&nbsp;list</i>, const char<i>&nbsp;*hostname</i>, in_port_t<i>&nbsp;port</i>, memcached_return_t<i>&nbsp;*error</i>)</dt>
+<dt><code>uint32_t memcached_server_list_count(</code><i>memcached_server_list_st</i><i>&nbsp;list</i>)</dt>
+<dt><code>const char *memcached_server_error(</code><i>memcached_server_instance_st</i><i>&nbsp;instance</i>)</dt>
+<dt><code>void memcached_server_error_reset(</code><i>memcached_server_instance_st</i><i>&nbsp;list</i>)</dt>
 <dd>
 <p> Deprecated since version 0.39.</p>
 </dd><dt><code>void memcached_servers_parse()</code></dt>

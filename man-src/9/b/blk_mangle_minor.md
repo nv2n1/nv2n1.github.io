@@ -4,6 +4,7 @@ name: "blk_mangle_minor"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_mangle_minor/"
+description: "blk_mangle_minor - scatter minor numbers apart"
 ---
 
 blk_mangle_minor - scatter minor numbers apart
@@ -15,7 +16,7 @@ blk_mangle_minor - scatter minor numbers apart
 <h2>Arguments</h2>
 
 <i>minor</i>
-<dl><dd></dd><dd>minor number to mangle</dd></dl>
+<dl><dd>minor number to mangle</dd></dl>
 
 <h2>Description</h2>
 

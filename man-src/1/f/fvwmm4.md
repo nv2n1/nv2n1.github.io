@@ -4,6 +4,7 @@ name: "fvwmm4"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fvwmm4/"
+description: "FvwmM4 - the fvwm M4 pre-processor"
 ---
 
 FvwmM4 - the fvwm M4 pre-processor 

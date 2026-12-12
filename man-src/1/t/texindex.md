@@ -10,14 +10,14 @@ description: "texindex – sort Texinfo index files"
 
 <p> texindex &#8211; sort Texinfo index files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>texindex</code> [<i>,OPTION/</i>]&#8230; <i>,FILE/</i>&#8230;</p>
+<p> <code>texindex</code> [<i>OPTION</i>]&#8230; <i>FILE</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Generate a sorted index for each TeX output FILE. Usually FILE&#8230; is specified as `foo.??&#8217; for a document `foo.texi&#8217;.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> display version information and exit</dd>
 <dt><code>&#8212;</code></dt>
 <dd> end option processing</dd></dl>
@@ -30,6 +30,5 @@ description: "texindex – sort Texinfo index files"
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>texindex</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>texindex</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info texindex</code></dd></dl>
+<dd> <code>info texindex</code></dd></dl>
 <p> should give you access to the complete manual. </p>

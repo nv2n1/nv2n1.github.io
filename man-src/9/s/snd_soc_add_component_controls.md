@@ -4,6 +4,7 @@ name: "snd_soc_add_component_controls"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_add_component_controls/"
+description: "snd_soc_add_component_controls - Add an array of controls to a component."
 ---
 
 snd_soc_add_component_controls - Add an array of controls to a component.
@@ -15,7 +16,7 @@ snd_soc_add_component_controls - Add an array of controls to a component.
 <h2>Arguments</h2>
 
 <i>component</i>
-<dl><dd></dd><dd>Component to add controls to</dd></dl>
+<dl><dd>Component to add controls to</dd></dl>
  
 
  <i>controls</i>

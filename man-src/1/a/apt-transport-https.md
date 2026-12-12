@@ -24,8 +24,7 @@ description: "apt-transport-https – APT transport for downloading via the HTTP
 <p> Besides supporting password-based authentication (see <code><a href="/docs/linux/man/5-apt_auth-conf/">apt_auth.conf</a></code>(5)) HTTPS also supports authentication based on client certificates via Acquire::https::SSLCert and Acquire::https::SSLKey. These should be set respectively to the filename of the X.509 client certificate and the associated (unencrypted) private key, both in PEM format. In practice the use of the host-specific variants of both options is highly recommended.</p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Acquire::https
 {
@@ -63,6 +62,5 @@ Acquire::https
 <dt> 1.</dt>
 <dd> APT bug page</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://bugs.debian.org/src:apt">http://bugs.debian.org/src:apt</a></dd></dl>
+<dd> <a rel="nofollow" href="http://bugs.debian.org/src:apt">http://bugs.debian.org/src:apt</a></dd></dl>
 </dl>

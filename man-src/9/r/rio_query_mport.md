@@ -13,8 +13,7 @@ description: "rio_query_mport – Query mport device attributes"
 <h2>Arguments</h2>
 <p><i>port</i></p>
 <dl>
-<dd>
-</dd><dd>mport device to query</dd></dl>
+<dd>mport device to query</dd></dl>
 <p> <i>mport_attr</i></p>
 <dl>
 <dd>mport attributes data structure</dd></dl>

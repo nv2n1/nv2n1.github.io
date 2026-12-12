@@ -10,12 +10,11 @@ description: "rio_mport_get_feature – query for devices' extended features"
 <p>rio_mport_get_feature &#8211; query for devices&#8217; extended features</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>u32 rio_mport_get_feature(struct rio_mport&nbsp;<wbr>*&nbsp;<wbr></code><i>port</i><code>, int&nbsp;<wbr></code><i>local</i><code>, u16&nbsp;<wbr></code><i>destid</i><code>, u8&nbsp;<wbr></code><i>hopcount</i><code>, int&nbsp;<wbr></code><i>ftr</i><code>);</code></dt></dl>
+<dt> <code>u32 rio_mport_get_feature(struct rio_mport&nbsp;*&nbsp;</code><i>port</i><code>, int&nbsp;</code><i>local</i><code>, u16&nbsp;</code><i>destid</i><code>, u8&nbsp;</code><i>hopcount</i><code>, int&nbsp;</code><i>ftr</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>port</i></p>
 <dl>
-<dd>
-</dd><dd>Master port to issue transaction</dd></dl>
+<dd>Master port to issue transaction</dd></dl>
 <p> <i>local</i></p>
 <dl>
 <dd>Indicate a local master port or remote device access</dd></dl>

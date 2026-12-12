@@ -13,8 +13,7 @@ description: "unlock_sock_fast – complement of lock_sock_fast"
 <h2>Arguments</h2>
 <p><i>sk</i></p>
 <dl>
-<dd>
-</dd><dd>socket</dd></dl>
+<dd>socket</dd></dl>
 <p> <i>slow</i></p>
 <dl>
 <dd>slow mode</dd></dl>

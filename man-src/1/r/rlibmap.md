@@ -15,7 +15,7 @@ description: "rlibmap – ROOT utility to create class to library maps"
 <p> Creates a map from classes to shared libraries that contain these classes.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Gives a short list of options avaliable, and exit</dd>
 <dt><code>-f</code></dt>
 <dd> What!?</dd>
@@ -35,8 +35,7 @@ description: "rlibmap – ROOT utility to create class to library maps"
 <h2>ORIGINAL AUTHORS</h2>
 <p> The ROOT team (see web page above):</p>
 <dl>
-<dt>
-</dt><dd> <code>Rene Brun</code> and <code>Fons Rademakers</code></dd></dl>
+<dd> <code>Rene Brun</code> and <code>Fons Rademakers</code></dd></dl>
 <h2>COPYRIGHT</h2>
 <p> This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version. This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details. You should have received a copy of the GNU Lesser General Public License along with this library; if not, write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA</p>
 <h2>AUTHOR</h2>

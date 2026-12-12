@@ -23,36 +23,36 @@ description: "txt2regex – a Regular Expression Wizard, written with bash2 buil
 <p> Please visit the program homepage at <i><a rel="nofollow" href="http://txt2regex.sf.net">http://txt2regex.sf.net</a></i>. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> works with all registered programs </dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> prints the help message and quit </dd>
-<dt><code>&#8211;history &lt;value&gt;</code></dt>
+<dt><code>--history &lt;value&gt;</code></dt>
 <dd> prints to STDOUT a regex from a history data </dd>
-<dt><code>&#8211;make &lt;target&gt;</code></dt>
+<dt><code>--make &lt;target&gt;</code></dt>
 <dd> prints a ready regex for a common pattern </dd>
-<dt><code>&#8211;nocolor</code></dt>
+<dt><code>--nocolor</code></dt>
 <dd> self-explanatory </dd>
-<dt><code>&#8211;prog &lt;p1,p2,&#8230;&gt;</code></dt>
+<dt><code>--prog &lt;p1,p2,&#8230;&gt;</code></dt>
 <dd> choose which programs to use (separated by commas) </dd>
-<dt><code>&#8211;showinfo &lt;program&gt;</code></dt>
+<dt><code>--showinfo &lt;program&gt;</code></dt>
 <dd> prints regex info about the program </dd>
-<dt><code>&#8211;showmeta</code></dt>
+<dt><code>--showmeta</code></dt>
 <dd> prints a complete metachar table for all programs </dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> prints the program version and quit </dd>
-<dt><code>&#8211;whitebg</code></dt>
+<dt><code>--whitebg</code></dt>
 <dd> colors adjusted to white background terminals </dd>
 </dl>
 <p> By default, all options are turned OFF. Just call it with no options to launch the default interactive interface. </p>
 <h2>DETAILS</h2>
-<p> <code>&#8211;all</code> is cool but requires lots of lines (~35) </p>
-<p> <code>&#8211;nocolor</code> is strong, so it kills &#8211;whitebg </p>
-<p> <code>&#8211;showmeta</code> rules, try it </p>
-<p> <code>&#8211;showinfo</code> uses reverse video output, &#8211;nocolor turns it off </p>
-<p> <code>&#8211;history</code> is getting useful, stay tunned </p>
-<p> <code>&#8211;make</code> is a remedy for headaches </p>
-<p> <code>&#8211;prog</code> is nice to use your favorite programs, mix it with &#8211;make and &#8211;history </p>
+<p> <code>--all</code> is cool but requires lots of lines (~35) </p>
+<p> <code>--nocolor</code> is strong, so it kills &#8211;whitebg </p>
+<p> <code>--showmeta</code> rules, try it </p>
+<p> <code>--showinfo</code> uses reverse video output, &#8211;nocolor turns it off </p>
+<p> <code>--history</code> is getting useful, stay tunned </p>
+<p> <code>--make</code> is a remedy for headaches </p>
+<p> <code>--prog</code> is nice to use your favorite programs, mix it with &#8211;make and &#8211;history </p>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>Calling the program on the default interactive interface</dt>
@@ -116,63 +116,63 @@ $ txt2regex-- make hour
 <table>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr><code>Command</code>^<code>Description</code></td>
-<td ALIGN=right ROWSPAN=2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>Command</code>^<code>Description</code></td>
+<td ALIGN=right ROWSPAN=2>&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=right>
 </td>
 </tr>
 <tr VALIGN=top>
 <td><code><br/>
-&nbsp;<wbr><code>.</code>^Quit the program&nbsp;<wbr>(with confirmation)</code></td>
+&nbsp;<code>.</code>^Quit the program&nbsp;(with confirmation)</code></td>
 <td ALIGN=center></td>
 <td>
 </td>
 </tr>
 <tr VALIGN=top>
 <td><code><br/>
-&nbsp;<wbr><code>0</code>^Reset the Regular Expression</code></td>
+&nbsp;<code>0</code>^Reset the Regular Expression</code></td>
 <td ALIGN=center></td>
 <td>
 </td>
 </tr>
 <tr VALIGN=top>
 <td><code><br/>
-&nbsp;<wbr><code>1-9</code>^Answers the questions</code></td>
+&nbsp;<code>1-9</code>^Answers the questions</code></td>
 <td ALIGN=center></td>
 <td>
 </td>
 </tr>
 <tr VALIGN=top>
 <td><code><br/>
-&nbsp;<wbr><code>*</code>^Toggles color ON/OFF</code></td>
+&nbsp;<code>*</code>^Toggles color ON/OFF</code></td>
 <td ALIGN=center></td>
 <td>
 </td>
 </tr>
 <tr VALIGN=top>
 <td><code><br/>
-&nbsp;<wbr><code>/</code>^Add/remove programs on/from the list</code></td>
+&nbsp;<code>/</code>^Add/remove programs on/from the list</code></td>
 <td ALIGN=center></td>
 <td>
 </td>
 </tr>
 <tr VALIGN=top>
 <td><code><br/>
-&nbsp;<wbr><code>|</code>^Insert an alternation&nbsp;<wbr>(where allowed)</code></td>
+&nbsp;<code>|</code>^Insert an alternation&nbsp;(where allowed)</code></td>
 <td ALIGN=center></td>
 <td>
 </td>
 </tr>
 <tr VALIGN=top>
 <td><code><br/>
-&nbsp;<wbr><code>(</code>^Open a new group&nbsp;<wbr>(where allowed)</code></td>
+&nbsp;<code>(</code>^Open a new group&nbsp;(where allowed)</code></td>
 <td ALIGN=center></td>
 <td>
 </td>
 </tr>
 <tr VALIGN=top>
 <td><code><br/>
-&nbsp;<wbr><code>)</code>^Close the opened group&nbsp;<wbr>(if any)</code></td>
+&nbsp;<code>)</code>^Close the opened group&nbsp;(if any)</code></td>
 <td ALIGN=center></td>
 <td>
 </td>

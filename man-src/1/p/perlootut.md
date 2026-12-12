@@ -5,6 +5,7 @@ name: "perlootut"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlootut/"
+description: "perlootut - Object-Oriented Programming in Perl Tutorial"
 ---
 
 perlootut - Object-Oriented Programming in Perl Tutorial 
@@ -451,8 +452,5 @@ sub print_info
 
 
 <dt><a HREF="#lbAP">PERL OO SYSTEMS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAW">CONCLUSION</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAW">CONCLUSION</a>
+</dt></dl>

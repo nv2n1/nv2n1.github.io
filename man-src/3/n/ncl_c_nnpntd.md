@@ -4,6 +4,7 @@ name: "ncl_c_nnpntd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_nnpntd/"
+description: "c_nnpntd - interpolate at a single point"
 ---
 
 c_nnpntd - interpolate at a single point 

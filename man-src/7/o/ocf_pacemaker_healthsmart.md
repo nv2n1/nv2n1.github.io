@@ -4,6 +4,7 @@ name: "ocf_pacemaker_healthsmart"
 section: "7"
 letter: "o"
 url: "/docs/linux/man/7-ocf_pacemaker_healthsmart/"
+description: "ocf_pacemaker_HealthSMART - SMART health status"
 ---
 
 ocf_pacemaker_HealthSMART - SMART health status

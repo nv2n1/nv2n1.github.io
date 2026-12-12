@@ -4,6 +4,7 @@ name: "stdfuture_errorcode"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfuture_errorcode/"
+description: "std::future_error::code - std::future_error::code"
 ---
 
 std::future_error::code - std::future_error::code
@@ -24,5 +25,5 @@ The stored error code.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the explanatory string specific to the error code 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the explanatory string specific to the error code 
 what <i>(public member function)</i> 

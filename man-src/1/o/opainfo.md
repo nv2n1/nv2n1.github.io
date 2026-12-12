@@ -26,14 +26,12 @@ description: "opainfo"
 <p> <code>NOTE:</code> Behavior without -o gives a brief summary of portinfo, counters and cableinfo. </p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> info Outputs detailed portinfo.</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> stats Outputs detailed port counters.</dd></dl>
 </dl>
 <dl>
@@ -45,43 +43,37 @@ description: "opainfo"
 <p> <code>NOTE:</code> -d option is ignored when used with -o type. </p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 0 Minimal crucial information (for example, cable length, vendor) </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 1 Brief summary </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 2 Extended brief summary </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 3 Verbose output </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 4 Verbose and debug output. Lists all settings both statically and dynamically configured in the cable. </p>
 </dd></dl>
 </dl>
 <dl>
 <dt><code>-h and -p options permit a variety of selections:</code></dt>
-<dd>
-</dd><dt>-h 0</dt>
+<dt>-h 0</dt>
 <dd> All ports on all HFIs (default). </dd>
 <dt>-h 0 -p 0</dt>
 <dd> First active port in system. </dd>
@@ -94,8 +86,7 @@ description: "opainfo"
 <dt>-h <i>x</i>#8217#160;-p <i>y</i></dt>
 <dd> HFI <i>x</i>, port <i>y</i> </dd>
 <dt><code>Debug Options</code></dt>
-<dd>
-</dd><dt>-v</dt>
+<dt>-v</dt>
 <dd> Verbose output. Additional invocations (#8217#8211;v -v &#8230;) turn on debugging, openib debugging, and libibumad debugging. </dd>
 </dl>
 <h2>Examples</h2>

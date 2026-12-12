@@ -22,7 +22,7 @@ description: "Table Of Contents"
 <p> All Netpbm programs must call <code>pm_proginit()</code> just after startup, before they process their arguments. <code>pm_proginit()</code>, among other things, processes Netpbm universal arguments and removes them from the argument list. </p>
 <p> A program that isn&#8217;t a Netpbm program, but just uses <code>libnetpbm</code> services, need not invoke <code>pm_proginit</code>. But such a program must invoke <code>pm_init()</code>. </p>
 <p> By &#8216;Netpbm program,&#8217; we mean a program that is part of the Netpbm package or is intended to act like one. <code>pm_proginit()</code> does things that all Netpbm programs do by convention. For example, it scans the argument list for<br/>
-&nbsp;<wbr>common options , handles them, and removes them from the argument list. Ergo, if you want your program to have the same common options as those in the Netpbm package, you might use <code>pm_proginit()</code>, and if you don&#8217;t, you must not. </p>
+&nbsp;common options , handles them, and removes them from the argument list. Ergo, if you want your program to have the same common options as those in the Netpbm package, you might use <code>pm_proginit()</code>, and if you don&#8217;t, you must not. </p>
 <p> <code>pm_proginit()</code> is primarily intended for Netpbm developers, so you should not expect it to have stable function across releases, and you must go to the comments in the source code to see exactly what it does. </p>
 <p> Any program that uses <code>libnetpbm</code> but does not call <code>pm_proginit</code> (i.e. is not a Netpbm program) must call <code>pm_init()</code>. The conventional place to do this is at the very beginning of the program. This sets up some program-global variables for use by the <code>libnetpbm</code> functions. </p>
 <p> The <i>progname</i> argument is the program name for <code>libnetpbm</code> functions to use in messages they issue. Normally, you would use argv[0] for this. </p>
@@ -42,10 +42,10 @@ description: "Table Of Contents"
 <p> <code>Description</code> </p>
 <p> An image stream is just a file stream (represented in the standard C library as type <code>FILE *</code>). </p>
 <p> These routines work on files &gt; 2 GiB if the underlying system does, using the standard large file interface. Before Netpbm 10.15 (April 2003), though, they would fail to open any file that large or process any offset in a file that could not be represented in 32 bits. </p>
-<p> <code>pm_openr()</code> opens the given file for reading, with appropriate error checking. A filename of <code>&#8211;</code> is taken to mean Standard Input. <code>pm_openw()</code> opens the given file for writing, with appropriate error checking. <code>pm_close()</code> closes the file descriptor, with appropriate error checking. </p>
+<p> <code>pm_openr()</code> opens the given file for reading, with appropriate error checking. A filename of <code>--</code> is taken to mean Standard Input. <code>pm_openw()</code> opens the given file for writing, with appropriate error checking. <code>pm_close()</code> closes the file descriptor, with appropriate error checking. </p>
 <p> <code>pm_openr_seekable()</code> appears to open the file just like <code>pm_openr()</code>, but the file thus opened is guaranteed to be seekable (you can use ftell() and fseek() on it). <code>pm_openr_seekable()</code> pulls this off by copying the entire file to a temporary file and giving you the handle of the temporary file, if it has to. If the file you name is a regular file, it&#8217;s already seekable so <code>pm_openr_seekable()</code> just does the same thing as <code>pm_openr()</code>. </p>
 <p> But if it is, say, a pipe, it isn&#8217;t seekable. So <code>pm_openr_seekable()</code> reads the pipe until EOF into a temporary file, then opens that temporary file and returns the handle of the temporary file. The temporary file is seekable. </p>
-<p>&nbsp;<wbr>The file <code>pm_openr_seekable()</code> creates is one that the operating system recognizes as temporary, so when you close the file, by any means, it gets deleted. </p>
+<p>&nbsp;The file <code>pm_openr_seekable()</code> creates is one that the operating system recognizes as temporary, so when you close the file, by any means, it gets deleted. </p>
 <p> You need a seekable file if you intend to make multiple passes through the file. The only alternative is to read the entire image into memory and work from that copy. That may use too much memory. Note that the image takes less space in the file cache than in a buffer in memory. As much as 96 times less space! Each sample is an integer in the buffer, which is usually 96 bits. In the file, a sample may be as small as 1 bit and rarely more than 8 bits. </p>
 <p> <code>pm_tell2()</code> returns a handle for the current position of the image stream (file), whether it be the header or a row of the raster. Use the handle as an argument to <code>pm_seek2()</code> to reposition the file there later. The file must be seekable (which you can ensure by opening it with <code>pm_openr_seekable()</code>) or this may fail. </p>
 <p> The file position handle is of type <code>pm_filepos</code>, which is intended to be opaque, i.e. used only with these two functions. In practice, it is a file offset and is 32 bits or 64 bits depending upon the capability of the underlying system. For maximum backward and forward compatibility, the functions that take or return a <code>pm_filepos</code> have a <i>fileposSize</i> argument for the size of the data structure. In C, simply code <code>sizeof(pm_filepos)</code> for that. </p>
@@ -98,14 +98,14 @@ description: "Table Of Contents"
 <dl>
 <dt>&bull;</dt>
 <dd> To the human eye, a 1 milliwatt per square centimeter difference<br/>
-&nbsp;<wbr>in a bright image is much less apparent than a 1 milliwatt per<br/>
-&nbsp;<wbr>square centimeter difference in a dark image.&nbsp;<wbr>&nbsp;<wbr>So if you have<br/>
-&nbsp;<wbr>a fixed number of bits in which to store the intensity value,<br/>
-&nbsp;<wbr>you&#8217;re wasting resolution at the bright end and skimping on it at<br/>
-&nbsp;<wbr>the dark end.</dd>
+&nbsp;in a bright image is much less apparent than a 1 milliwatt per<br/>
+&nbsp;square centimeter difference in a dark image.&nbsp;&nbsp;So if you have<br/>
+&nbsp;a fixed number of bits in which to store the intensity value,<br/>
+&nbsp;you&#8217;re wasting resolution at the bright end and skimping on it at<br/>
+&nbsp;the dark end.</dd>
 <dt>&bull;</dt>
 <dd> Monitor inputs and camera outputs aren&#8217;t directly proportional to<br/>
-&nbsp;<wbr>the light intensity they project or detect. </dd>
+&nbsp;the light intensity they project or detect. </dd>
 </dl>
 <p> For these reasons, light intensities are often represented in graphics processing by an exponential scale. The transfer function is called a gamma function and the resulting numbers are called gamma-corrected or gamma-adjusted. There are various gamma functions. The Netpbm formats specify that intensities are represented by gamma-adjusted numbers of a particular gamma transfer function. </p>
 <p> These functions let you convert back and forth between these two scales, using the same gamma transfer function that is specified in the Netpbm format specifications. </p>

@@ -13,8 +13,7 @@ description: "blk_queue_end_tag – end tag operations for a request"
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>the request queue for the device</dd></dl>
+<dd>the request queue for the device</dd></dl>
 <p> <i>rq</i></p>
 <dl>
 <dd>the request that has completed</dd></dl>

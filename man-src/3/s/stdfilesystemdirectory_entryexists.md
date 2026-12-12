@@ -4,6 +4,7 @@ name: "stdfilesystemdirectory_entryexists"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemdirectory_entryexists/"
+description: "std::filesystem::directory_entry::exists - std::filesystem::directory_entry::exists"
 ---
 
 std::filesystem::directory_entry::exists - std::filesystem::directory_entry::exists
@@ -35,5 +36,5 @@ The overload that does not take a std::error_code&amp; parameter throws filesyst
 <h2>See also</h2>
 
 exists checks whether path refers to existing file system object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 

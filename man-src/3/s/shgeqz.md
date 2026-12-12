@@ -18,8 +18,7 @@ description: "shgeqz.f –"
 <p> <code>SHGEQZ</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 SHGEQZ computes the eigenvalues of a real matrix pair(H, T),
     where H is an upper Hessenberg matrix and T is upper triangular,
@@ -48,11 +47,10 @@ A *x = lambda * B * x and if alpha is nonzero, mu = beta / alpha is an eigenvalu
                                                                                                                                                                                                                                                                            Eigenvalue Problems ", SIAM J. Numer. Anal., 10(1973),
                                                                                                                                                                                                                                                                            pp.241 --256.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOB</i> </dd>
+<dd> <i>JOB</i> </dd>
 <pre>
           JOB is CHARACTER*1
           = 'E': Compute eigenvalues only;
@@ -196,22 +194,19 @@ to generalized Hessenberg form.On exit, if COMPZ = 'I', the orthogonal matrix of
                      in Schur form, but ALPHAR(i), ALPHAI(i), and
                      BETA(i), i=INFO-N+1,...,N should be correct.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2013</dd></dl>
+<dd> November 2013</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   Iteration counters:
   JITER  -- counts iterations.
@@ -219,7 +214,7 @@ to generalized Hessenberg form.On exit, if COMPZ = 'I', the orthogonal matrix of
             changed.  This is therefore reset only when a 1-by-1 or
             2-by-2 block deflates off the bottom.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 303 of file shgeqz.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -5,6 +5,7 @@ name: "fusioninventory-inventory"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fusioninventory-inventory/"
+description: "fusioninventory-inventory - Standalone inventory"
 ---
 
 fusioninventory-inventory - Standalone inventory 

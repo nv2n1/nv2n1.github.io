@@ -4,6 +4,7 @@ name: "snd_soc_unregister_component"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_unregister_component/"
+description: "snd_soc_unregister_component - Unregister a component from the ASoC core"
 ---
 
 snd_soc_unregister_component - Unregister a component from the ASoC core
@@ -15,7 +16,7 @@ snd_soc_unregister_component - Unregister a component from the ASoC core
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>The device to unregister</dd></dl>
+<dl><dd>The device to unregister</dd></dl>
 
 <h2>Copyright</h2>
 

@@ -10,14 +10,14 @@ description: "libinput-measure – measure properties of devices"
 
 <p> libinput-measure &#8211; measure properties of devices </p>
 <h2>SYNOPSIS</h2>
-<p> <code>libinput measure [&#8211;help] </code><i>&lt;feature&gt; [&lt;args&gt;]</i></p>
+<p> <code>libinput measure [--help] </code><i>&lt;feature&gt; [&lt;args&gt;]</i></p>
 <h2>DESCRIPTION</h2>
 <p> The <code>libinput measure</code> tool measures properties of one (or more) devices. Depending on what is to be measured, this too may not create a libinput context. </p>
 <p> This is a debugging tool only, its output may change at any time. Do not rely on the output. </p>
 <p> This tool usually needs to be run as root to have access to the /dev/input/eventX nodes.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help</dd></dl>
 <h2>FEATURES</h2>
 <p> Features that can be measured include</p>

@@ -5,6 +5,7 @@ name: "encguess"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-encguess/"
+description: "encguess - guess character encodings of files"
 ---
 
 encguess - guess character encodings of files 
@@ -70,8 +71,6 @@ encguess - guess character encodings of files
 
 
 <dt><a HREF="#lbAG">DESCRIPTION</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAH">SEE ALSO</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAI">LICENSE AND COPYRIGHT</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAH">SEE ALSO</a>
+</dt><dt><a HREF="#lbAI">LICENSE AND COPYRIGHT</a>
+</dt></dl>

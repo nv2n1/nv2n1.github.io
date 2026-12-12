@@ -4,6 +4,7 @@ name: "soapsh-pl"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-soapsh-pl/"
+description: "SOAPsh.pl - Interactive shell for SOAP calls"
 ---
 
 SOAPsh.pl - Interactive shell for SOAP calls 

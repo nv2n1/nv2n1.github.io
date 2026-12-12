@@ -4,6 +4,7 @@ name: "ncl_arseti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_arseti/"
+description: "ARSETI - Provides a new integer value for an Areas parameter."
 ---
 
 ARSETI - Provides a new integer value for an Areas parameter. 

@@ -13,8 +13,7 @@ description: "ata_format_sct_write_same – SATL Write Same to ATA SCT Write Sam
 <h2>Arguments</h2>
 <p><i>cmd</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI command being translated</dd></dl>
+<dd>SCSI command being translated</dd></dl>
 <p> <i>lba</i></p>
 <dl>
 <dd>Starting sector</dd></dl>

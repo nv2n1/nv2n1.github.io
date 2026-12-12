@@ -5,6 +5,7 @@ name: "globus_gass_copy_attr_s"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_gass_copy_attr_s/"
+description: "globus_gass_copy_attr_s - Attributes."
 ---
 
 globus_gass_copy_attr_s - 

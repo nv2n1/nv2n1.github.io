@@ -34,8 +34,7 @@ description: "jpegtopnm – convert JPEG/JFIF file to portable pixmap or graymap
 <dt><code>-maxmemory</code><i> N</i></dt>
 <dd> Set limit on the amount of memory <code>jpegtopnm</code> uses in processing large images. Value is in thousands of bytes, or millions of bytes if &quot;M&quot; is suffixed to the number. For example, <code>-maxmemory 4m</code> selects 4000000 bytes. If <code>jpegtopnm</code> needs more space, it uses temporary files.</dd>
 <dt><code>-adobe</code></dt>
-<dd>
-</dd><dt><code>-notadobe</code></dt>
+<dt><code>-notadobe</code></dt>
 <dd> There are two variations on the CMYK (and likewise YCCK) color space that may be used in the JFIF input. In the normal one, a zero value for a color components indicates absence of ink. In the other, a zero value means the maximum ink coverage. The latter is used by Adobe Photoshop when it creates a bare JFIF output file (but not when it creates JFIF output as part of Encapsulated Postscript output). </dd>
 <p> These options tell <code>jpegtopnm</code> which version of the CMYK or YCCK color space the image uses. If you specify neither, <code>jpegtopnm</code> tries to figure it out on its own. In the present version, it doesn&#8217;t try very hard at all: It just assumes the Photoshop version, since Photoshop and its emulators seem to be the main source of CMYK and YCCK images. But with experience of use, future versions might be more sophisticated. </p>
 <p> If the JFIF image does not indicate that it is CMYK or YCCK, these options have no effect. </p>
@@ -43,7 +42,7 @@ description: "jpegtopnm – convert JPEG/JFIF file to portable pixmap or graymap
 <dt><code>-dumpexif</code></dt>
 <dd> Print the interpreted contents of any Exif header in the input file to the Standard Error file. Similar to the program <code>jhead</code> (not part of the Netpbm package).</dd>
 <dt><code>-exif=</code><i>filespec</i></dt>
-<dd> Extract the contents of the EXIF header from the input image and write it to the file <i>filespec</i>. <i>filespec </i> = <code>&#8211;</code> means write it to Standard Output. In this case, <code>jpegtopnm</code> does not output the converted image at all. </dd>
+<dd> Extract the contents of the EXIF header from the input image and write it to the file <i>filespec</i>. <i>filespec </i> = <code>--</code> means write it to Standard Output. In this case, <code>jpegtopnm</code> does not output the converted image at all. </dd>
 <p> <code>jpegtopnm</code> writes the contents of the EXIF header byte-for-byte, starting with the two byte length field (which length includes those two bytes). </p>
 <p> You can use this file as input to <code>ppmtojpeg</code> to insert an identical EXIF header into a new JFIF image. </p>
 <p> If there is no EXIF header, <code>jpegtopnm</code> writes two bytes of binary zero and nothing else. </p>
@@ -58,8 +57,7 @@ description: "jpegtopnm – convert JPEG/JFIF file to portable pixmap or graymap
 <h2>EXAMPLES</h2>
 <p> This example converts the color JFIF file foo.jpg to a PPM file named foo.ppm:</p>
 <dl>
-<dt>
-</dt><dd> <code>jpegtopnm foo.jpg &gt;foo.ppm</code> </dd>
+<dd> <code>jpegtopnm foo.jpg &gt;foo.ppm</code> </dd>
 </dl>
 <h2>HINTS</h2>
 <p> You can use <code>ppmquant</code> to color quantize the result, i.e. to reduce the number of distinct colors in the image. In fact, you may have to if you want to convert the PPM file to certain other formats. <code>ppmdither</code> Does a more sophisticated quantization. </p>
@@ -67,8 +65,7 @@ description: "jpegtopnm – convert JPEG/JFIF file to portable pixmap or graymap
 <p> Use <code>ppmtopgm </code> to convert a color JFIF file to a grayscale PGM file. </p>
 <p> You can easily use these converters together. E.g.:</p>
 <dl>
-<dt>
-</dt><dd> <code>jpegtopnm foo.jpg | ppmtopgm | pnmscale .25 </code><br/>
+<dd> <code>jpegtopnm foo.jpg | ppmtopgm | pnmscale .25 </code><br/>
  <code>&gt;foo.pgm</code></dd></dl>
 <p> <code>-dct fast</code> and/or <code>-nosmooth</code> gain speed at a small sacrifice in quality. </p>
 <p> If you are fortunate enough to have very fast floating point hardware, <code>-dct float</code> may be even faster than <code>-dct fast</code>. But on most machines <code>-dct float</code> is slower than <code>-dct int</code>; in this case it is not worth using, because its theoretical accuracy advantage is too small to be significant in practice. </p>

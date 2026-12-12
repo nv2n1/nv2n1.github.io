@@ -21,8 +21,7 @@ description: "keytool – Key and Certificate Management Tool"
 <h2>Command And Option Notes</h2>
 <p>The various commands and their options are listed and described below . Note: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>All command and option names are preceded by a minus sign (-).</dd>
 <dt>o</dt>
@@ -73,8 +72,7 @@ description: "keytool – Key and Certificate Management Tool"
 <p> There is also a <i>-J</i><i>javaoption</i> option that may appear for any command. If it appears, the specified <i>javaoption</i> string is passed through directly to the Java interpreter. This option should not contain any spaces. It is useful for adjusting the execution environment or memory usage. For a list of possible interpreter options, type <i>java -h</i> or <i>java -X</i> at the command line. </p>
 <p> These options may appear for all commands operating on a keystore: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>-storetype storetype</dt>
 <dd>This qualifier specifies the type of keystore to be instantiated.</dd>
 <dt>-keystore keystore</dt>
@@ -100,12 +98,10 @@ description: "keytool – Key and Certificate Management Tool"
 <h2>Commands</h2>
 <h3>Creating or Adding Data to the Keystore</h3>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>-genkeypair {-alias alias} {-keyalg keyalg} {-keysize keysize} {-sigalg sigalg} [-dname dname] [-keypass keypass] {-validity valDays} {-storetype storetype} {-keystore keystore} [-storepass storepass] {-providerClass provider_class_name {-providerArg provider_arg}} {-v} {-protected} {-Jjavaoption}</dt>
-<dd></dd></dl>
+</dl>
 <p> Generates a key pair (a public key and associated private key). Wraps the public key into an X.509 v3 self-signed certificate, which is stored as a single-element certificate chain. This certificate chain and the private key are stored in a new keystore entry identified by <i>alias</i>. </p>
 <p> <i>keyalg</i> specifies the algorithm to be used to generate the key pair, and <i>keysize</i> specifies the size of each key to be generated. <i>sigalg</i> specifies the algorithm that should be used to sign the self-signed certificate; this algorithm must be compatible with <i>keyalg</i>. </p>
 <p> <i>dname</i> specifies the X.500 Distinguished Name to be associated with <i>alias</i>, and is used as the <i>issuer</i> and <i>subject</i> fields in the self-signed certificate. If no distinguished name is provided at the command line, the user will be prompted for one. </p>
@@ -114,18 +110,17 @@ description: "keytool – Key and Certificate Management Tool"
 <p> This command was named <i>-genkey</i> in previous releases. This old name is still supported in this release and will be supported in future releases, but for clarify the new name, <i>-genkeypair</i>, is preferred going forward.</p>
 <dl>
 <dt>-genseckey {-alias alias} {-keyalg keyalg} {-keysize keysize} [-keypass keypass] {-storetype storetype} {-keystore keystore} [-storepass storepass] {-providerClass provider_class_name {-providerArg provider_arg}} {-v} {-protected} {-Jjavaoption}</dt>
-<dd></dd></dl>
+</dl>
 <p> Generates a secret key and stores it in a new <i>KeyStore.SecretKeyEntry</i> identified by <i>alias</i>. </p>
 <p> <i>keyalg</i> specifies the algorithm to be used to generate the secret key, and <i>keysize</i> specifies the size of the key to be generated. <i>keypass</i> is a password used to protect the secret key. If no password is provided, the user is prompted for it. If you press RETURN at the prompt, the key password is set to the same password as that used for the keystore. <i>keypass</i> must be at least 6 characters long.</p>
 <dl>
 <dt>-importcert {-alias alias} {-file cert_file} [-keypass keypass] {-noprompt} {-trustcacerts} {-storetype storetype} {-keystore keystore} [-storepass storepass] {-providerName provider_name} {-providerClass provider_class_name {-providerArg provider_arg}} {-v} {-protected} {-Jjavaoption}</dt>
-<dd></dd></dl>
+</dl>
 <p> Reads the certificate or certificate chain (where the latter is supplied in a PKCS#7 formatted reply) from the file <i>cert_file</i>, and stores it in the keystore entry identified by <i>alias</i>. If no file is given, the certificate or PKCS#7 reply is read from stdin. </p>
 <p> <code>keytool</code> can import X.509 v1, v2, and v3 certificates, and PKCS#7 formatted certificate chains consisting of certificates of that type. The data to be imported must be provided either in binary encoding format, or in printable encoding format (also known as Base64 encoding) as defined by the Internet RFC 1421 standard. In the latter case, the encoding must be bounded at the beginning by a string that starts with &quot;&#8212;&#8211;BEGIN&quot;, and bounded at the end by a string that starts with &quot;&#8212;&#8211;END&quot;. </p>
 <p> You import a certificate for two reasons:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>to add it to the list of trusted certificates, or</dd>
 <dt>2.</dt>
@@ -133,8 +128,7 @@ description: "keytool – Key and Certificate Management Tool"
 </dl>
 <p> Which type of import is intended is indicated by the value of the <i>-alias</i> option:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd><code>If the alias does not point to a key entry</code>, then <code>keytool</code> assumes you are adding a trusted certificate entry. In this case, the alias should not already exist in the keystore. If the alias does already exist, then <code>keytool</code> outputs an error, since there is already a trusted certificate for that alias, and does not import the certificate.</dd>
 <dt>2.</dt>
@@ -151,8 +145,7 @@ description: "keytool – Key and Certificate Management Tool"
 <dd>When importing a certificate reply, the certificate reply is validated using trusted certificates from the keystore, and optionally using the certificates configured in the &quot;cacerts&quot; keystore file (if the <i>-trustcacerts</i> option was specified). </dd>
 <p> The methods of determining whether the certificate reply is trusted are described in the following: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd><code>If the reply is a single X.509 certificate</code>, <code>keytool</code> attempts to establish a trust chain, starting at the certificate reply and ending at a self-signed certificate (belonging to a root CA). The certificate reply and the hierarchy of certificates used to authenticate the certificate reply form the new certificate chain of <i>alias</i>. If a trust chain cannot be established, the certificate reply is not imported. In this case, <code>keytool</code> does not print out the certificate and prompt the user to verify it, because it is very hard (if not impossible) for a user to determine the authenticity of the certificate reply.</dd>
 <dt>o</dt>
@@ -163,7 +156,7 @@ description: "keytool – Key and Certificate Management Tool"
 <p> This command was named <i>-import</i> in previous releases. This old name is still supported in this release and will be supported in future releases, but for clarify the new name, <i>-importcert</i>, is preferred going forward.</p>
 <dl>
 <dt>-importkeystore -srckeystore srckeystore -destkeystore destkeystore {-srcstoretype srcstoretype} {-deststoretype deststoretype} [-srcstorepass srcstorepass] [-deststorepass deststorepass] {-srcprotected} {-destprotected} {-srcalias srcalias {-destalias destalias} [-srckeypass srckeypass] [-destkeypass destkeypass] } {-noprompt} {-srcProviderName src_provider_name} {-destProviderName dest_provider_name} {-providerClass provider_class_name {-providerArg provider_arg}} {-v} {-protected} {-Jjavaoption}</dt>
-<dd></dd></dl>
+</dl>
 <p> Imports a single entry or all entries from a source keystore to a destination keystore. </p>
 <p> When the <i>srcalias</i> option is provided, the command imports the single entry identified by the alias to the destination keystore. If a destination alias is not provided with <i>destalias</i>, then <i>srcalias</i> is used as the destination alias. If the source entry is protected by a password, <i>srckeypass</i> will be used to recover the entry. If <i>srckeypass</i> is not provided, then <code>keytool</code> will attempt to use <i>srcstorepass</i> to recover the entry. If <i>srcstorepass</i> is either not provided or is incorrect, the user will be prompted for a password. The destination entry will be protected using <i>destkeypass</i>. If <i>destkeypass</i> is not provided, the destination entry will be protected with the source entry password. </p>
 <p> If the <i>srcalias</i> option is not provided, then all entries in the source keystore are imported into the destination keystore. Each destination entry will be stored under the alias from the source entry. If the source entry is protected by a password, <i>srcstorepass</i> will be used to recover the entry. If <i>srcstorepass</i> is either not provided or is incorrect, the user will be prompted for a password. If a source keystore entry type is not supported in the destination keystore, or if an error occurs while storing an entry into the destination keystore, the user will be prompted whether to skip the entry and continue, or to quit. The destination entry will be protected with the source entry password. </p>
@@ -172,12 +165,10 @@ description: "keytool – Key and Certificate Management Tool"
 </dl>
 <h3>Exporting Data</h3>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>-certreq {-alias alias} {-sigalg sigalg} {-file certreq_file} [-keypass keypass] {-storetype storetype} {-keystore keystore} [-storepass storepass] {-providerName provider_name} {-providerClass provider_class_name {-providerArg provider_arg}} {-v} {-protected} {-Jjavaoption}</dt>
-<dd></dd></dl>
+</dl>
 <p> Generates a Certificate Signing Request (CSR), using the PKCS#10 format. </p>
 <p> A CSR is intended to be sent to a certificate authority (CA). The CA will authenticate the certificate requestor (usually off-line) and will return a certificate or certificate chain, used to replace the existing certificate chain (which initially consists of a self-signed certificate) in the keystore. </p>
 <p> The private key and X.500 Distinguished Name associated with <i>alias</i> are used to create the PKCS#10 certificate request. In order to access the private key, the appropriate password must be provided, since private keys are protected in the keystore with a password. If <i>keypass</i> is not provided at the command line, and is different from the password used to protect the integrity of the keystore, the user is prompted for it. </p>
@@ -186,7 +177,7 @@ description: "keytool – Key and Certificate Management Tool"
 <p> Use the <i>importcert</i> command to import the response from the CA.</p>
 <dl>
 <dt>-exportcert {-alias alias} {-file cert_file} {-storetype storetype} {-keystore keystore} [-storepass storepass] {-providerName provider_name} {-providerClass provider_class_name {-providerArg provider_arg}} {-rfc} {-v} {-protected} {-Jjavaoption}</dt>
-<dd></dd></dl>
+</dl>
 <p> Reads (from the keystore) the certificate associated with <i>alias</i>, and stores it in the file <i>cert_file</i>. </p>
 <p> If no file is given, the certificate is output to stdout. </p>
 <p> The certificate is by default output in binary encoding, but will instead be output in the printable encoding format, as defined by the Internet RFC 1421 standard, if the <i>-rfc</i> option is specified. </p>
@@ -195,53 +186,47 @@ description: "keytool – Key and Certificate Management Tool"
 </dl>
 <h3>Displaying Data</h3>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>-list {-alias alias} {-storetype storetype} {-keystore keystore} [-storepass storepass] {-providerName provider_name} {-providerClass provider_class_name {-providerArg provider_arg}} {-v | -rfc} {-protected} {-Jjavaoption}</dt>
-<dd></dd></dl>
+</dl>
 <p> Prints (to stdout) the contents of the keystore entry identified by <i>alias</i>. If no alias is specified, the contents of the entire keystore are printed. </p>
 <p> This command by default prints the MD5 fingerprint of a certificate. If the <i>-v</i> option is specified, the certificate is printed in human-readable format, with additional information such as the owner, issuer, serial number, and any extensions. If the <i>-rfc</i> option is specified, certificate contents are printed using the printable encoding format, as defined by the Internet RFC 1421 standard </p>
 <p> You cannot specify both <i>-v</i> and <i>-rfc</i>.</p>
 <dl>
 <dt>-printcert {-file cert_file} {-v} {-Jjavaoption}</dt>
-<dd></dd></dl>
+</dl>
 <p> Internet RFC 1421 standard. </p>
 <p> Note: This option can be used independently of a keystore.</dl>
 </dl>
 <h3>Managing the Keystore</h3>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>-storepasswd [-new new_storepass] {-storetype storetype} {-keystore keystore} [-storepass storepass] {-providerName provider_name} {-providerClass provider_class_name {-providerArg provider_arg}} {-v} {-Jjavaoption}</dt>
-<dd></dd></dl>
+</dl>
 <p> Changes the password used to protect the integrity of the keystore contents. The new password is <i>new_storepass</i>, which must be at least 6 characters long.</p>
 <dl>
 <dt>-keypasswd {-alias alias} [-keypass old_keypass] [-new new_keypass] {-storetype storetype} {-keystore keystore} [-storepass storepass] {-providerName provider_name} {-providerClass provider_class_name {-providerArg provider_arg}} {-v} {-Jjavaoption}</dt>
-<dd></dd></dl>
+</dl>
 <p> Changes the password under which the private/secret key identified by <i>alias</i> is protected, from <i>old_keypass</i> to <i>new_keypass</i>, which must be at least 6 characters long. </p>
 <p> If the <i>-keypass</i> option is not provided at the command line, and the key password is different from the keystore password, the user is prompted for it. </p>
 <p> If the <i>-new</i> option is not provided at the command line, the user is prompted for it.</p>
 <dl>
 <dt>-delete [-alias alias] {-storetype storetype} {-keystore keystore} [-storepass storepass] {-providerName provider_name} {-providerClass provider_class_name {-providerArg provider_arg}} {-v} {-protected} {-Jjavaoption}</dt>
-<dd></dd></dl>
+</dl>
 <p> Deletes from the keystore the entry identified by <i>alias</i>. The user is prompted for the alias, if no alias is provided at the command line.</p>
 <dl>
 <dt>-changealias {-alias alias} [-destalias destalias] [-keypass keypass] {-storetype storetype} {-keystore keystore} [-storepass storepass] {-providerName provider_name} {-providerClass provider_class_name {-providerArg provider_arg}} {-v} {-protected} {-Jjavaoption}</dt>
-<dd></dd></dl>
+</dl>
 <p> Move an existing keystore entry from the specified <i>alias</i> to a new alias, <i>destalias</i>. If no destination alias is provided, the command will prompt for one. If the original entry is protected with an entry password, the password can be supplied via the &quot;-keypass&quot; option. If no key password is provided, the <i>storepass</i> (if given) will be attempted first. If that attempt fails, the user will be prompted for a password.</dl>
 </dl>
 <h3>Getting Help</h3>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>-help</dt>
-<dd></dd></dl>
+</dl>
 <p> Lists the basic commands and their options.</dl>
 </dl>
 <h2>Examples</h2>
@@ -270,8 +255,7 @@ description: "keytool – Key and Certificate Management Tool"
 <dd>You need to replace your self-signed certificate with a certificate chain, where each certificate in the chain authenticates the public key of the signer of the previous certificate in the chain, up to a &quot;root&quot; CA. </dd>
 <p> Before you import the certificate reply from a CA, you need one or more &quot;trusted certificates&quot; in your keystore or in the <i>cacerts</i> keystore file (which is described in importcert command): </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>If the certificate reply is a certificate chain, you just need the top certificate of the chain (that is, the &quot;root&quot; CA certificate authenticating that CA&#8217;s public key).</dd>
 <dt>o</dt>
@@ -317,17 +301,14 @@ description: "keytool – Key and Certificate Management Tool"
 <dl>
 <dd>A keystore is a storage facility for cryptographic keys and certificates.</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
-<dd>
-</dd><dt>o</dt>
+<dt>o</dt>
 <dd><code>KeyStore Entries</code></dd>
 <dl>
 <dd>Keystores may have different types of entries. The two most applicable entry types for <code>keytool</code> include:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd><code>key entries</code> &#8211; each holds very sensitive cryptographic key information, which is stored in a protected format to prevent unauthorized access. Typically, a key stored in this type of entry is a secret key, or a private key accompanied by the certificate &quot;chain&quot; for the corresponding public key. The <code>keytool</code> can handle both types od entry, while <code>jarsigner</code> tool only handle the latter type of entry, that is private keys and their associated certificate chains.</dd>
 <dt>2.</dt>
@@ -372,17 +353,13 @@ description: "keytool – Key and Certificate Management Tool"
 <dl>
 <dd>A <code>certificate</code> (also known as a <code>public-key certificate</code>) is a digitally signed statement from one entity (the <i>issuer</i>), saying that the public key (and some other information) of another entity (the <i>subject</i>) has some specific value.</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
-<dd>
-</dd><dt>o</dt>
+<dt>o</dt>
 <dd><code>Certificate Terms</code></dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>Public Keys</dt>
 <dd>These are numbers associated with a particular entity, and are intended to be known to everyone who needs to have trusted interactions with that entity. Public keys are used to verify signatures.</dd>
 <dt>Digitally Signed</dt>
@@ -406,8 +383,7 @@ description: "keytool – Key and Certificate Management Tool"
 <dd>The X.509 standard defines what information can go into a certificate, and describes how to write it down (the data format). All the data in a certificate is encoded using two related standards called ASN.1/DER. <i>Abstract Syntax Notation 1</i> describes data. The <i>Definite Encoding Rules</i> describe a single way to store and transfer that data. </dd>
 <p> All X.509 certificates have the following data, in addition to the signature: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Version</dt>
 <dd>This identifies which version of the X.509 standard applies to this certificate, which affects what information can be specified in it. Thus far, three versions are defined. <code>keytool</code> can import and export v1, v2, and v3 certificates. It generates v3 certificates.</dd></dl>
 <p> <i>X.509 Version 1</i> has been available since 1988, is widely deployed, and is the most generic. </p>
@@ -447,8 +423,7 @@ description: "keytool – Key and Certificate Management Tool"
 <dd>A certificates file named <code>&quot;cacerts&quot;</code> resides in the security properties directory, <i>java.home</i>/lib/security, where <i>java.home</i> is the runtime environment&#8217;s directory (the <i>jre</i> directory in the SDK or the top-level directory of the Java 2 Runtime Environment). </dd>
 <p> The &quot;cacerts&quot; file represents a system-wide keystore with CA certificates. System administrators can configure and manage that file using <code>keytool</code>, specifying &quot;jks&quot; as the keystore type. The &quot;cacerts&quot; keystore file ships with several root CA certificates with the following aliases and X.500 owner distinguished names: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd><code>Alias</code>: thawtepersonalfreemailca<br/>
  <code>Owner DN</code>: EmailAddress=personal-freemail [at] thawte.com,<br/>
@@ -680,8 +655,7 @@ description: "keytool – Key and Certificate Management Tool"
 <dl>
 <dd>X.500 Distinguished Names are used to identify entities, such as those which are named by the <i>subject</i> and <i>issuer</i> (signer) fields of X.509 certificates. <code>keytool</code> supports the following subparts:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd><i>commonName</i> &#8211; common name of a person, e.g., &quot;Susan Jones&quot;</dd>
 <dt>o</dt>
@@ -739,8 +713,7 @@ S=California, C=US&quot; -alias mark</code></pre>
 </dl>
 <h2>See Also</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd><i>jar</i> @ <a rel="nofollow" href="http://java.sun.com/javase/6/docs/tooldocs/solaris/jar.html">http://java.sun.com/javase/6/docs/tooldocs/solaris/jar.html</a> tool documentation</dd>
 <dt>o</dt>
@@ -754,8 +727,7 @@ S=California, C=US&quot; -alias mark</code></pre>
 <p> Some commands have simply been renamed, and other commands deemed obsolete are no longer listed in this document. All previous commands (both renamed and obsolete) are still supported in this release and will continue to be supported in future releases. The following summarizes all of the changes made to the keytool command interface: </p>
 <p> Renamed commands: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd><i>-export</i>, renamed to <i>-exportcert</i></dd>
 <dt>o</dt>
@@ -765,8 +737,7 @@ S=California, C=US&quot; -alias mark</code></pre>
 </dl>
 <p> Commands deemed obsolete and no longer documented: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd><i>-keyclone</i> @ <a rel="nofollow" href="http://java.sun.com/j2se/1.5.0/docs/tooldocs/solaris/keytool.html#keycloneCmd">http://java.sun.com/j2se/1.5.0/docs/tooldocs/solaris/keytool.html#keycloneCmd</a></dd>
 <dt>o</dt>
@@ -774,4 +745,4 @@ S=California, C=US&quot; -alias mark</code></pre>
 <dt>o</dt>
 <dd><i>-selfcert</i> @ <a rel="nofollow" href="http://java.sun.com/j2se/1.5.0/docs/tooldocs/solaris/keytool.html#selfcertCmd">http://java.sun.com/j2se/1.5.0/docs/tooldocs/solaris/keytool.html#selfcertCmd</a></dd></dl>
 </dl>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

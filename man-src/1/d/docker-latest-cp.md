@@ -10,8 +10,8 @@ description: "docker-cp – Copy files/folders between a container and the local
 
 <p> docker-cp &#8211; Copy files/folders between a container and the local filesystem. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker cp</code> [<code>&#8211;help</code>] CONTAINER:SRC_PATH DEST_PATH|- </p>
-<p> <code>docker cp</code> [<code>&#8211;help</code>] SRC_PATH|- CONTAINER:DEST_PATH </p>
+<p> <code>docker cp</code> [<code>--help</code>] CONTAINER:SRC_PATH DEST_PATH|- </p>
+<p> <code>docker cp</code> [<code>--help</code>] SRC_PATH|- CONTAINER:DEST_PATH </p>
 <h2>DESCRIPTION</h2>
 <p> The docker cp utility copies the contents of SRC_PATH to the DEST_PATH. You can copy from the container&#8217;s file system to the local machine or the reverse, from the local filesystem to the container. If &#8211; is specified for either the SRC_PATH or DEST_PATH, you can also stream a tar archive from STDIN or to STDOUT. The CONTAINER can be a running or stopped container. The SRC_PATH or DEST_PATH can be a file or directory. </p>
 <p> The docker cp command assumes container paths are relative to the container&#8217;s / (root) directory. This means supplying the initial forward slash is optional; The command sees compassionate_darwin:/tmp/foo/myfile.txt and compassionate_darwin:tmp/foo/myfile.txt as identical. Local machine paths can be an absolute or relative value. The command interprets a local machine&#8217;s relative paths as relative to the current working directory where docker cp is run. </p>
@@ -57,48 +57,43 @@ description: "docker-cp – Copy files/folders between a container and the local
 <p> The command requires SRC_PATH and DEST_PATH to exist according to the above rules. If SRC_PATH is local and is a symbolic link, the symbolic link, not the target, is copied by default. To copy the link target and not the link, specify the -L option. </p>
 <p> A colon (:) is used as a delimiter between CONTAINER and its path. You can also use : when specifying paths to a SRC_PATH or DEST_PATH on a local machine, for example file:name.txt. If you use a : in a local machine path, you must be explicit with a relative or absolute path, for example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 `/path/to/file:name.txt` or `./file:name.txt`
 </pre>
 </dd></dl>
 <p> It is not possible to copy certain system files such as resources under /proc, /sys, /dev, tmpfs, and mounts created by the user in the container. However, you can still copy such files by manually running tar in docker exec. For example (consider SRC_PATH and DEST_PATH are directories): </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker exec foo tar Ccf $(dirname SRC_PATH) - $(basename SRC_PATH) | tar Cxf DEST_PATH -
 </pre>
 </dd></dl>
 <p> or </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ tar Ccf $(dirname SRC_PATH) - $(basename SRC_PATH) | docker exec -i foo tar Cxf DEST_PATH -
 </pre>
 </dd></dl>
 <p> Using &#8211; as the SRC_PATH streams the contents of STDIN as a tar archive. The command extracts the content of the tar to the DEST_PATH in container&#8217;s filesystem. In this case, DEST_PATH must specify a directory. Using &#8211; as the DEST_PATH streams the contents of the resource as a tar archive to STDOUT. </p>
 <h2>OPTIONS</h2>
-<p> <code>-L</code>, <code>&#8211;follow-link</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>Follow symbol link in SRC_PATH </p>
-<p> <code>&#8211;help</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Print usage statement </p>
+<p> <code>-L</code>, <code>--follow-link</code>=<i>true</i>|<i>false</i><br/>
+&nbsp;&nbsp;Follow symbol link in SRC_PATH </p>
+<p> <code>--help</code><br/>
+&nbsp;&nbsp;Print usage statement </p>
 <h2>EXAMPLES</h2>
 <p> Suppose a container has finished producing some output as a file it saves to somewhere in its filesystem. This could be the output of a build job or some other computation. You can copy these outputs from the container to a location on your local host. </p>
 <p> If you want to copy the /tmp/foo directory from a container to the existing /tmp directory on your host. If you run docker cp in your ~ (home) directory on the local host: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker cp compassionate_darwin:tmp/foo /tmp
 </pre>
 </dd></dl>
 <p> Docker creates a /tmp/foo directory on your host. Alternatively, you can omit the leading slash in the command. If you execute this command from your home directory: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker cp compassionate_darwin:tmp/foo tmp
 </pre>
@@ -106,8 +101,7 @@ $ docker cp compassionate_darwin:tmp/foo tmp
 <p> If ~/tmp does not exist, Docker will create it and copy the contents of /tmp/foo from the container into this new directory. If ~/tmp already exists as a directory, then Docker will copy the contents of /tmp/foo from the container into a directory at ~/tmp/foo. </p>
 <p> When copying a single file to an existing LOCALPATH, the docker cp command will either overwrite the contents of LOCALPATH if it is a file or place it into LOCALPATH if it is a directory, overwriting an existing file of the same name if one exists. For example, this command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker cp sharp_ptolemy:/tmp/foo/myfile.txt /test
 </pre>
@@ -116,16 +110,14 @@ $ docker cp sharp_ptolemy:/tmp/foo/myfile.txt /test
 <p> Next, suppose you want to copy a file or folder into a container. For example, this could be a configuration file or some other input to a long running computation that you would like to place into a created container before it starts. This is useful because it does not require the configuration file or other input to exist in the container image. </p>
 <p> If you have a file, config.yml, in the current directory on your local host and wish to copy it to an existing directory at /etc/my-app.d in a container, this command can be used: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker cp config.yml myappcontainer:/etc/my-app.d
 </pre>
 </dd></dl>
 <p> If you have several files in a local directory /config which you need to copy to a directory /etc/my-app.d in a container: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker cp /config/. myappcontainer:/etc/my-app.d
 </pre>
@@ -133,8 +125,7 @@ $ docker cp /config/. myappcontainer:/etc/my-app.d
 <p> The above command will copy the contents of the local /config directory into the directory /etc/my-app.d in the container. </p>
 <p> Finally, if you want to copy a symbolic link into a container, you typically want to copy the linked target and not the link itself. To copy the target, use the -L option, for example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ ln -s /tmp/somefile /tmp/somefile.ln
 $ docker cp -L /tmp/somefile.ln myappcontainer:/tmp/

@@ -42,7 +42,7 @@ description: "ffplay – FFplay media player"
 <dl>
 <dt><code>-L</code></dt>
 <dd> Show license.</dd>
-<dt><code>-h, -?, -help, &#8211;help [</code><i>arg</i><code>]</code></dt>
+<dt><code>-h, -?, -help, --help [</code><i>arg</i><code>]</code></dt>
 <dd> Show help. An optional parameter may be specified to print help about a specific item. If no argument is specified, only basic (non advanced) tool options are shown. </dd>
 <p> Possible values of <i>arg</i> are:</p>
 <dl>
@@ -122,8 +122,7 @@ description: "ffplay – FFplay media player"
 <dd> Indicates that log output should add a <tt>&quot;[level]&quot;</tt> prefix to each message line. This can be used as an alternative to log coloring, e.g. when dumping the log to file.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Flags can also be used alone by adding a &#8216;+&#8217;/&#8217;-&#8216; prefix to set/reset a single flag without affecting other <i>flags</i> or changing <i>loglevel</i>. When setting both <i>flags</i> and <i>loglevel</i>, a &#8216;+&#8217; separator is expected between the last <i>flags</i> value and before <i>loglevel</i>. </p>
 <p> <i>loglevel</i> is a string or a number containing one of the following values:</p>
 </dd><dl>
@@ -144,11 +143,10 @@ description: "ffplay – FFplay media player"
 <dt><code>debug, 48</code></dt>
 <dd> Show everything, including debugging information.</dd>
 <dt><code>trace, 56</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example to enable repeated log output, add the <tt>&quot;level&quot;</tt> prefix, and set <i>loglevel</i> to <tt>&quot;verbose&quot;</tt>: </p>
 <pre>
         ffmpeg -loglevel repeat+level+verbose -i input output
@@ -170,8 +168,7 @@ description: "ffplay – FFplay media player"
 <dd> set the log verbosity level using a numerical value (see <tt>&quot;-loglevel&quot;</tt>).</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example, to output a report to a file named <i>ffreport.log</i> using a log level of <tt>32</tt> (alias for log level <tt>&quot;info&quot;</tt>): </p>
 <pre>
         FFREPORT=file=ffreport.log:level=32 ffmpeg -i input output
@@ -191,117 +188,77 @@ description: "ffplay – FFplay media player"
 <dl>
 <dl>
 <dt><code>x86</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>mmx</code></dt>
-<dd>
-</dd><dt><code>mmxext</code></dt>
-<dd>
-</dd><dt><code>sse</code></dt>
-<dd>
-</dd><dt><code>sse2</code></dt>
-<dd>
-</dd><dt><code>sse2slow</code></dt>
-<dd>
-</dd><dt><code>sse3</code></dt>
-<dd>
-</dd><dt><code>sse3slow</code></dt>
-<dd>
-</dd><dt><code>ssse3</code></dt>
-<dd>
-</dd><dt><code>atom</code></dt>
-<dd>
-</dd><dt><code>sse4.1</code></dt>
-<dd>
-</dd><dt><code>sse4.2</code></dt>
-<dd>
-</dd><dt><code>avx</code></dt>
-<dd>
-</dd><dt><code>avx2</code></dt>
-<dd>
-</dd><dt><code>xop</code></dt>
-<dd>
-</dd><dt><code>fma3</code></dt>
-<dd>
-</dd><dt><code>fma4</code></dt>
-<dd>
-</dd><dt><code>3dnow</code></dt>
-<dd>
-</dd><dt><code>3dnowext</code></dt>
-<dd>
-</dd><dt><code>bmi1</code></dt>
-<dd>
-</dd><dt><code>bmi2</code></dt>
-<dd>
-</dd><dt><code>cmov</code></dt>
-<dd></dd></dl>
+<dt><code>mmxext</code></dt>
+<dt><code>sse</code></dt>
+<dt><code>sse2</code></dt>
+<dt><code>sse2slow</code></dt>
+<dt><code>sse3</code></dt>
+<dt><code>sse3slow</code></dt>
+<dt><code>ssse3</code></dt>
+<dt><code>atom</code></dt>
+<dt><code>sse4.1</code></dt>
+<dt><code>sse4.2</code></dt>
+<dt><code>avx</code></dt>
+<dt><code>avx2</code></dt>
+<dt><code>xop</code></dt>
+<dt><code>fma3</code></dt>
+<dt><code>fma4</code></dt>
+<dt><code>3dnow</code></dt>
+<dt><code>3dnowext</code></dt>
+<dt><code>bmi1</code></dt>
+<dt><code>bmi2</code></dt>
+<dt><code>cmov</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>ARM</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>armv5te</code></dt>
-<dd>
-</dd><dt><code>armv6</code></dt>
-<dd>
-</dd><dt><code>armv6t2</code></dt>
-<dd>
-</dd><dt><code>vfp</code></dt>
-<dd>
-</dd><dt><code>vfpv3</code></dt>
-<dd>
-</dd><dt><code>neon</code></dt>
-<dd>
-</dd><dt><code>setend</code></dt>
-<dd></dd></dl>
+<dt><code>armv6</code></dt>
+<dt><code>armv6t2</code></dt>
+<dt><code>vfp</code></dt>
+<dt><code>vfpv3</code></dt>
+<dt><code>neon</code></dt>
+<dt><code>setend</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>AArch64</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>armv8</code></dt>
-<dd>
-</dd><dt><code>vfp</code></dt>
-<dd>
-</dd><dt><code>neon</code></dt>
-<dd></dd></dl>
+<dt><code>vfp</code></dt>
+<dt><code>neon</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>PowerPC</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>altivec</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>Specific Processors</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>pentium2</code></dt>
-<dd>
-</dd><dt><code>pentium3</code></dt>
-<dd>
-</dd><dt><code>pentium4</code></dt>
-<dd>
-</dd><dt><code>k6</code></dt>
-<dd>
-</dd><dt><code>k62</code></dt>
-<dd>
-</dd><dt><code>athlon</code></dt>
-<dd>
-</dd><dt><code>athlonxp</code></dt>
-<dd>
-</dd><dt><code>k8</code></dt>
-<dd></dd></dl>
+<dt><code>pentium3</code></dt>
+<dt><code>pentium4</code></dt>
+<dt><code>k6</code></dt>
+<dt><code>k62</code></dt>
+<dt><code>athlon</code></dt>
+<dt><code>athlonxp</code></dt>
+<dt><code>k8</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -385,8 +342,7 @@ description: "ffplay – FFplay media player"
 <dd> show audio frequency band using RDFT ((Inverse) Real Discrete Fourier Transform)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is &#8220;video&#8221;, if video is not present or cannot be played &#8220;rdft&#8221; is automatically selected. </p>
 <p> You can interactively cycle through the available show modes by pressing the key <code>w</code>.</dd></dl>
 <dt><code>-vf</code> <i>filtergraph</i></dt>

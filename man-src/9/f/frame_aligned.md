@@ -4,6 +4,7 @@ name: "frame_aligned"
 section: "9"
 letter: "f"
 url: "/docs/linux/man/9-frame_aligned/"
+description: "frame_aligned - Check whether the byte size is aligned to frames"
 ---
 
 frame_aligned - Check whether the byte size is aligned to frames
@@ -15,7 +16,7 @@ frame_aligned - Check whether the byte size is aligned to frames
 <h2>Arguments</h2>
 
 <i>runtime</i>
-<dl><dd></dd><dd>PCM runtime instance</dd></dl>
+<dl><dd>PCM runtime instance</dd></dl>
  
 
  <i>bytes</i>

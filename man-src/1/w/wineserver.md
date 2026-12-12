@@ -16,19 +16,19 @@ description: "wineserver – the Wine server"
 <p> <code>wineserver</code> is normally launched automatically when starting <code><a href="/docs/linux/man/1-wine/">wine</a></code>(1), so you shouldn&#8217;t have to worry about it. In some cases however, it can be useful to start <code>wineserver</code> explicitly with different options, as explained below.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d</code>[<i>n</i>], <code>&#8211;debug</code>[<code>=</code><i>n</i>]</dt>
+<dt><code>-d</code>[<i>n</i>], <code>--debug</code>[<code>=</code><i>n</i>]</dt>
 <dd> Set the debug level to <i>n</i>. 0 means no debugging information, 1 is the normal level, and 2 is for extra verbose debugging. If <i>n</i> is not specified, the default is 1. The debug output will be sent to stderr. <code><a href="/docs/linux/man/1-wine/">wine</a></code>(1) will automatically enable normal level debugging when starting <code>wineserver</code> if the +server option is set in the <code>WINEDEBUG</code> variable.</dd>
-<dt><code>-f</code>, <code>&#8211;foreground</code></dt>
+<dt><code>-f</code>, <code>--foreground</code></dt>
 <dd> Make the server remain in the foreground for easier debugging, for instance when running it under a debugger.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display a help message.</dd>
-<dt><code>-k</code>[<i>n</i>], <code>&#8211;kill</code>[<code>=</code><i>n</i>]</dt>
+<dt><code>-k</code>[<i>n</i>], <code>--kill</code>[<code>=</code><i>n</i>]</dt>
 <dd> Kill the currently running <code>wineserver</code>, optionally by sending signal <i>n</i>. If no signal is specified, sends a <code>SIGINT</code> first and then a <code>SIGKILL</code>. The instance of <code>wineserver</code> that is killed is selected based on the <code>WINEPREFIX</code> environment variable.</dd>
-<dt><code>-p</code>[<i>n</i>], <code>&#8211;persistent</code>[<code>=</code><i>n</i>]</dt>
+<dt><code>-p</code>[<i>n</i>], <code>--persistent</code>[<code>=</code><i>n</i>]</dt>
 <dd> Specify the <code>wineserver</code> persistence delay, i.e. the amount of time that the server will keep running when all client processes have terminated. This avoids the cost of shutting down and starting again when programs are launched in quick succession. The timeout <i>n</i> is in seconds, the default value is 0 seconds. If <i>n</i> is not specified, the server stays around forever.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Display version information and exit.</dd>
-<dt><code>-w</code>, <code>&#8211;wait</code></dt>
+<dt><code>-w</code>, <code>--wait</code></dt>
 <dd> Wait until the currently running <code>wineserver</code> terminates.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>

@@ -64,7 +64,7 @@ description: "firewalld.service – firewalld service configuration files"
 <dl>
 <dd>Defines the name of the kernel netfilter helper as a string.</dd></dl>
 <h3>destination</h3>
-<p>Is an optional empty-element tag and can be used only once. The destination specifies the destination network as a network IP address (optional with /mask), or a plain IP address. The use of hostnames is not recommended, because these will only be resolved at service activation and transmitted to the kernel. For more information in this element, please have a look at <code>&#8211;destination</code> in <code><a href="/docs/linux/man/8-iptables/">iptables</a></code>(8) and <code><a href="/docs/linux/man/8-ip6tables/">ip6tables</a></code>(8). </p>
+<p>Is an optional empty-element tag and can be used only once. The destination specifies the destination network as a network IP address (optional with /mask), or a plain IP address. The use of hostnames is not recommended, because these will only be resolved at service activation and transmitted to the kernel. For more information in this element, please have a look at <code>--destination</code> in <code><a href="/docs/linux/man/8-iptables/">iptables</a></code>(8) and <code><a href="/docs/linux/man/8-ip6tables/">ip6tables</a></code>(8). </p>
 <p> ipv4=&quot;<i>address</i>[/<i>mask</i>]&quot;</p>
 <dl>
 <dd>The IPv4 destination address with optional mask.</dd></dl>

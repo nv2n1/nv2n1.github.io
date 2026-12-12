@@ -15,32 +15,32 @@ description: "hwinfo – probe for hardware"
 <h2>Options</h2>
 <p>Note that running <code>hwinfo</code> without any options is roughly equivalent to &#8216;hwinfo &#8211;all &#8211;log=-&#8216;.</p>
 <dl>
-<dt><code>&#8211;&lt;</code>HARDWARE_ITEM<code>&gt;</code></dt>
+<dt><code>--&lt;</code>HARDWARE_ITEM<code>&gt;</code></dt>
 <dd>This option can be given more than once. Probe for a particular <i>HARDWARE_ITEM</i>. Available hardware items are: </dd>
 <p> all, arch, bios, block, bluetooth, braille, bridge, camera, cdrom, chipcard, cpu, disk, dsl, dvb, fingerprint, floppy, framebuffer, gfxcard, hub, ide, isapnp, isdn, joystick, keyboard, memory, modem, monitor, mouse, netcard, network, partition, pci, pcmcia, pcmcia-ctrl, pppoe, printer, redasd, reallyall, scanner, scsi, smp, sound, storage-ctrl, sys, tape, tv, uml, usb, usb-ctrl, vbe, wlan, xen, zip</p>
-<dt><code>&#8211;short</code></dt>
+<dt><code>--short</code></dt>
 <dd>Show only a summary. Use this option in addition to a hardware probing option.</dd>
-<dt><code>&#8211;listmd</code></dt>
+<dt><code>--listmd</code></dt>
 <dd>Normally hwinfo does not report RAID devices. Add this option to see them.</dd>
-<dt><code>&#8211;only </code><i>DEVNAME</i></dt>
+<dt><code>--only </code><i>DEVNAME</i></dt>
 <dd>This option can be given more than once. If you add this option, only data about devices with <i>DEVNAME</i> will be shown.</dd>
-<dt><code>&#8211;save-config </code><i>SPEC</i></dt>
+<dt><code>--save-config </code><i>SPEC</i></dt>
 <dd>Store config for a particular device below /var/lib/hardware. <i>SPEC</i> can be a device name, an UDI, or &#8216;all&#8217;. This option must be given in addition to a hardware probing option.</dd>
-<dt><code>&#8211;show-config </code><i>UDI</i></dt>
+<dt><code>--show-config </code><i>UDI</i></dt>
 <dd>Show saved config data for a particular device.</dd>
-<dt><code>&#8211;map</code></dt>
+<dt><code>--map</code></dt>
 <dd>If disk names have changed (e.g. after a kernel update) this prints a list of disk name mappings. Note that you must have used &#8211;save-config at some point before for this can work.</dd>
-<dt><code>&#8211;debug </code><i>N</i></dt>
+<dt><code>--debug </code><i>N</i></dt>
 <dd>Set debug level to <i>N</i>. The debug info is shown only in the log file. If you specify a log file, the debug level is implicitly set to a reasonable value.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Increase verbosity. Only together with &#8211;map.</dd>
-<dt><code>&#8211;log </code><i>FILE</i></dt>
+<dt><code>--log </code><i>FILE</i></dt>
 <dd>Write log info to <i>FILE</i>.</dd>
-<dt><code>&#8211;dump-db </code><i>N</i></dt>
+<dt><code>--dump-db </code><i>N</i></dt>
 <dd>Dump hardware data base. <i>N</i> is either 0 for the external data base in /var/lib/hardware, or 1 for the internal data base.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Print libhd version.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Print usage.</dd></dl>
 <h2>Environment</h2>
 <p><code>hwprobe</code> can hold a comma-separated list of probing flags preceded by &#8216;+&#8217; or &#8216;-&#8216; to be turned on or off. To get a complete list of supported flags, run &#8216;hwinfo -all&#8217; (note: not &#8216;&#8211;all&#8217;) and look at the top of the output. </p>

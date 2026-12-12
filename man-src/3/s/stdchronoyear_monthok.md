@@ -4,6 +4,7 @@ name: "stdchronoyear_monthok"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoyear_monthok/"
+description: "std::chrono::year_month::ok - std::chrono::year_month::ok"
 ---
 
 std::chrono::year_month::ok - std::chrono::year_month::ok

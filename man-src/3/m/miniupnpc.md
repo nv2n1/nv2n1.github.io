@@ -5,6 +5,7 @@ name: "miniupnpc"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-miniupnpc/"
+description: "miniupnpc - UPnP client library"
 ---
 
 miniupnpc - UPnP client library
@@ -37,10 +38,8 @@ miniupnpc - UPnP client library
 </dd><dt>int UPNP_GetIGDFromUrl(const char * rootdescurl, struct UPNPUrls * urls, struct IGDdatas * data, char * lanaddr, int lanaddrlen);
 </dt><dd> permit to bypass the upnpDiscover() call if the xml root description URL of the UPnP IGD is known. Fill structures passed as arguments with data used for UPNP methods invokation.
 </dd><dt>void GetUPNPUrls(struct UPNPUrls *, struct IGDdatas *, const char *);
-</dt><dd>
-</dd><dt>void FreeUPNPUrls(struct UPNPUrls *);
-</dt><dd> 
-</dd></dl>
+</dt><dt>void FreeUPNPUrls(struct UPNPUrls *);
+</dt></dl>
 
 <h2>SEE ALSO</h2>
 

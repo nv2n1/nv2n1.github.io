@@ -13,8 +13,7 @@ description: "irq_set_handler_data – set irq handler data for an irq"
 <h2>Arguments</h2>
 <p><i>irq</i></p>
 <dl>
-<dd>
-</dd><dd>Interrupt number</dd></dl>
+<dd>Interrupt number</dd></dl>
 <p> <i>data</i></p>
 <dl>
 <dd>Pointer to interrupt specific data</dd></dl>

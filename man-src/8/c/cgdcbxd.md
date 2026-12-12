@@ -23,9 +23,8 @@ description: "cgdcbxd – control group dcb event net_prio daemon"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/cgrules.conf</code></dt>
-<dd>
-</dd><dt>the default libcgroup configuration file</dt>
-<dd></dd></dl>
+<dt>the default libcgroup configuration file</dt>
+</dl>
 <h2>Sources</h2>
 <dl>
 <dt>o</dt>

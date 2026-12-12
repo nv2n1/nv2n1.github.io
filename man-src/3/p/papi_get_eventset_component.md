@@ -20,11 +20,11 @@ description: "PAPI_get_eventset_component –"
 @param EventSet
  EventSet for which we want to know the component index
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre> int cidx,eventcode;
  cidx = PAPI_get_eventset_component(eventset);
 * </pre>
-<p>&nbsp;<wbr><code>PAPI_get_eventset_component()</code>&nbsp;<wbr>returns the component an event belongs to.&nbsp;<wbr> </p>
+<p>&nbsp;<code>PAPI_get_eventset_component()</code>&nbsp;returns the component an event belongs to.&nbsp; </p>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_get_event_component</code></dd></dl>

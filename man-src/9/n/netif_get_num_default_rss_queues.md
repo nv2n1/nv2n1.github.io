@@ -4,6 +4,7 @@ name: "netif_get_num_default_rss_queues"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netif_get_num_default_rss_queues/"
+description: "netif_get_num_default_rss_queues - default number of RSS queues"
 ---
 
 netif_get_num_default_rss_queues - default number of RSS queues
@@ -15,7 +16,7 @@ netif_get_num_default_rss_queues - default number of RSS queues
 <h2>Arguments</h2>
 
 <i>void</i>
-<dl><dd></dd><dd>no arguments</dd></dl>
+<dl><dd>no arguments</dd></dl>
 
 <h2>Description</h2>
 

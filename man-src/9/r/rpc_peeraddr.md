@@ -4,6 +4,7 @@ name: "rpc_peeraddr"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_peeraddr/"
+description: "rpc_peeraddr - extract remote peer address from clnt's xprt"
 ---
 
 rpc_peeraddr - extract remote peer address from clnt's xprt
@@ -15,7 +16,7 @@ rpc_peeraddr - extract remote peer address from clnt's xprt
 <h2>Arguments</h2>
 
 <i>clnt</i>
-<dl><dd></dd><dd>RPC client structure</dd></dl>
+<dl><dd>RPC client structure</dd></dl>
  
 
  <i>buf</i>

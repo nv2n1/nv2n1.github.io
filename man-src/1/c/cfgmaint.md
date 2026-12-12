@@ -5,6 +5,7 @@ name: "cfgmaint"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cfgmaint/"
+description: "cfgmaint - configuration tool for Visual Builder"
 ---
 
 cfgmaint - configuration tool for Visual Builder 

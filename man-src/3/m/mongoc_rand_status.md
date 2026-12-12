@@ -4,6 +4,7 @@ name: "mongoc_rand_status"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_rand_status/"
+description: "mongoc_rand_status() - The status of the mongoc random number generator."
 ---
 
 mongoc_rand_status() - The status of the mongoc random number generator.

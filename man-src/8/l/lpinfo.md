@@ -9,8 +9,8 @@ description: "lpinfo – show available devices or drivers (deprecated)"
 
 <p>lpinfo &#8211; show available devices or drivers (deprecated)</p>
 <h2>Synopsis</h2>
-<p><code>lpinfo</code> [ <code>-E</code> ] [ <code>-h </code><i>server</i>[<code>:</code><i>port</i>] ] [ <code>-l</code> ] [ <code>&#8211;device-id</code> <i>device-id-string</i> ] [ <code>&#8211;exclude-schemes</code> <i>scheme-list</i> ] [ <code>&#8211;include-schemes</code> <i>scheme-list</i> ] [ <code>&#8211;language</code> <i>locale</i> ] [ <code>&#8211;make-and-model</code> <i>name</i> ] [ <code>&#8211;product</code> <i>name</i> ] <code>-m</code><br/>
- <code>lpinfo</code> [ <code>-E</code> ] [ <code>-h </code><i>server</i>[<code>:</code><i>port</i>] ] [ <code>-l</code> ] [ <code>&#8211;exclude-schemes</code> <i>scheme-list</i> ] [ <code>&#8211;include-schemes</code> <i>scheme-list</i> ] [ <code>&#8211;timeout</code> <i>seconds</i> ] <code>-v</code></p>
+<p><code>lpinfo</code> [ <code>-E</code> ] [ <code>-h </code><i>server</i>[<code>:</code><i>port</i>] ] [ <code>-l</code> ] [ <code>--device-id</code> <i>device-id-string</i> ] [ <code>--exclude-schemes</code> <i>scheme-list</i> ] [ <code>--include-schemes</code> <i>scheme-list</i> ] [ <code>--language</code> <i>locale</i> ] [ <code>--make-and-model</code> <i>name</i> ] [ <code>--product</code> <i>name</i> ] <code>-m</code><br/>
+ <code>lpinfo</code> [ <code>-E</code> ] [ <code>-h </code><i>server</i>[<code>:</code><i>port</i>] ] [ <code>-l</code> ] [ <code>--exclude-schemes</code> <i>scheme-list</i> ] [ <code>--include-schemes</code> <i>scheme-list</i> ] [ <code>--timeout</code> <i>seconds</i> ] <code>-v</code></p>
 <h2>Description</h2>
 <p><code>lpinfo</code> lists the available devices or drivers known to the CUPS server. The first form (<i>-m</i>) lists the available drivers, while the second form (<i>-v</i>) lists the available devices.</p>
 <h2>Options</h2>
@@ -22,19 +22,19 @@ description: "lpinfo – show available devices or drivers (deprecated)"
 <dd>Selects an alternate server.</dd>
 <dt><code>-l</code></dt>
 <dd>Shows a &quot;long&quot; listing of devices or drivers.</dd>
-<dt><code>&#8211;device-id </code><i>device-id-string</i></dt>
+<dt><code>--device-id </code><i>device-id-string</i></dt>
 <dd>Specifies the IEEE-1284 device ID to match when listing drivers with the <i>-m</i> option.</dd>
-<dt><code>&#8211;exclude-schemes </code><i>scheme-list</i></dt>
+<dt><code>--exclude-schemes </code><i>scheme-list</i></dt>
 <dd>Specifies a comma-delimited list of device or PPD schemes that should be excluded from the results. Static PPD files use the &quot;file&quot; scheme.</dd>
-<dt><code>&#8211;include-schemes </code><i>scheme-list</i></dt>
+<dt><code>--include-schemes </code><i>scheme-list</i></dt>
 <dd>Specifies a comma-delimited list of device or PPD schemes that should be included in the results. Static PPD files use the &quot;file&quot; scheme.</dd>
-<dt><code>&#8211;language </code><i>locale</i></dt>
+<dt><code>--language </code><i>locale</i></dt>
 <dd>Specifies the language to match when listing drivers with the <i>-m</i> option.</dd>
-<dt><code>&#8211;make-and-model </code><i>name</i></dt>
+<dt><code>--make-and-model </code><i>name</i></dt>
 <dd>Specifies the make and model to match when listing drivers with the <i>-m</i> option.</dd>
-<dt><code>&#8211;product </code><i>name</i></dt>
+<dt><code>--product </code><i>name</i></dt>
 <dd>Specifies the product to match when listing drivers with the <i>-m</i> option.</dd>
-<dt><code>&#8211;timeout </code><i>seconds</i></dt>
+<dt><code>--timeout </code><i>seconds</i></dt>
 <dd>Specifies the timeout when listing devices with the <i>-v</i> option.</dd></dl>
 <h2>Conforming To</h2>
 <p>The <i>lpinfo</i> command is unique to CUPS.</p>

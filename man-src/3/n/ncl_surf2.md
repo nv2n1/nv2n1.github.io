@@ -4,6 +4,7 @@ name: "ncl_surf2"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_surf2/"
+description: "SURF2 - 2D interpolation for gridded data"
 ---
 
 SURF2 - 2D interpolation for gridded data

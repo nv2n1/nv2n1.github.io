@@ -4,6 +4,7 @@ name: "ncl_gqtxal"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqtxal/"
+description: "GQTXAL (Inquire text alignment) - retrieves the horizontal and vertical text alignments."
 ---
 
 GQTXAL (Inquire text alignment) - retrieves the horizontal and vertical text alignments.
@@ -15,7 +16,7 @@ GQTXAL (Inquire text alignment) - retrieves the horizontal and vertical text ali
 </dt><dd>(Integer, Output) - If the inquired values cannot be returned correctly, a non-zero error indicator is returned in ERRIND, otherwise a zero is returned. Consult &quot;User's Guide for NCAR GKS-0A Graphics&quot; for a description of the meaning of the error indicators.
 </dd><dt>TXALH
 </dt><dd>(Real, Output) - Returns the current horizontal text alignment:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>0
+</dd><dl COMPACT><dl COMPACT><dt>0
 </dt><dd>Normal (default)
 </dd><dt>1
 </dt><dd>Left
@@ -24,7 +25,7 @@ GQTXAL (Inquire text alignment) - retrieves the horizontal and vertical text ali
 </dd><dt>3
 </dt><dd>Right</dd></dl></dl><dt>TXALV
 </dt><dd>(Real, Output) - Returns the current vertical text alignment:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>0
+</dd><dl COMPACT><dl COMPACT><dt>0
 </dt><dd>Normal (default)
 </dd><dt>1
 </dt><dd>Top

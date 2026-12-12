@@ -16,8 +16,7 @@ description: "sane-p5 – SANE backend for the Primax PagePartner"
 <dd><i>port value</i></dd></dl>
 <p> Where <code>value</code> is : </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>auto</dt>
 <dd>autodetect all parallel ports and probe them for scanner</dd>
 <dt>/dev/parport0</dt>

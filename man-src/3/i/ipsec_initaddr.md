@@ -12,13 +12,13 @@ description: "ipsec_initaddr, ipsec_addrtypeof, ipsec_addrlenof, ipsec_addrbytes
 <h2>SYNOPSIS</h2>
 <p> <code>#include &lt;libreswan.h&gt;</code> </p>
 <p> <code>const char *initaddr(const char *src, size_t srclen,</code><br/>
- &nbsp;<wbr> <code>int af, ip_address *dst);</code><br/>
+ &nbsp; <code>int af, ip_address *dst);</code><br/>
  <code>int addrtypeof(const ip_address *src);</code><br/>
  <code>size_t addrlenof(const ip_address *src);</code><br/>
  <code>size_t addrbytesof(const ip_address *src,</code><br/>
- &nbsp;<wbr> <code>unsigned char *dst, size_t dstlen);</code><br/>
+ &nbsp; <code>unsigned char *dst, size_t dstlen);</code><br/>
  <code>size_t addrbytesptr(const ip_address *src,</code><br/>
- &nbsp;<wbr> <code>const unsigned char **dst);</code></p>
+ &nbsp; <code>const unsigned char **dst);</code></p>
 <h2>DESCRIPTION</h2>
 <p> The <code>&lt;libreswan.h&gt;</code> library uses an internal type <i>ip_address</i> to contain one of the (currently two) types of IP address. These functions provide basic tools for creating and examining this type. </p>
 <p> <i>Initaddr</i> initializes a variable <i>*dst</i> of type <i>ip_address</i> from an address (in network byte order, indicated by a pointer <i>src</i> and a length <i>srclen</i>) and an address family <i>af</i> (typically <code>AF_INET</code> or <code>AF_INET6</code>). The length must be consistent with the address family. </p>

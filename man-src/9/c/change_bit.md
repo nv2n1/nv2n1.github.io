@@ -13,8 +13,7 @@ description: "change_bit – Toggle a bit in memory"
 <h2>Arguments</h2>
 <p><i>nr</i></p>
 <dl>
-<dd>
-</dd><dd>Bit to change</dd></dl>
+<dd>Bit to change</dd></dl>
 <p> <i>addr</i></p>
 <dl>
 <dd>Address to start counting from</dd></dl>

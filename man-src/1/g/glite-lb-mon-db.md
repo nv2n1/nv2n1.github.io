@@ -15,20 +15,20 @@ description: "glite-lb-mon-db – program for monitoring the number of jobs in t
 <p> <code>glite-lb-mon-db</code> is a low-level program for monitoring the the number of jobs in the LB system. Using the LB internals, it connects directly to the underlying MySQL database and reads the number of jobs in each state. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-m dbstring, &#8211;mysql=dbstring</code></dt>
+<dt><code>-m dbstring, --mysql=dbstring</code></dt>
 <dd> Use non-default database connection string. </dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> Print debug info (if any). </dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Be verbose. </dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display help and exit. </dd>
 </dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dt><code>glite-lb-mon-db</code></dt>
 <dd> this is the default usage</dd>
-<dt><code>glite-lb-mon-db</code><i>&nbsp;<wbr>-m</i><code>&nbsp;<wbr>lbserver/@localhost:lbproxy</code></dt>
+<dt><code>glite-lb-mon-db</code><i>&nbsp;-m</i><code>&nbsp;lbserver/@localhost:lbproxy</code></dt>
 <dd> use this dbstring to query the LB Proxy database. WARNING: the data in the LB Proxy may be incomplete! </dd>
 </dl>
 <h2>ENVIRONMENT</h2>

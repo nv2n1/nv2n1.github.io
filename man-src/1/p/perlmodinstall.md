@@ -5,6 +5,7 @@ name: "perlmodinstall"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlmodinstall/"
+description: "perlmodinstall - Installing CPAN Modules"
 ---
 
 perlmodinstall - Installing CPAN Modules 
@@ -24,13 +25,10 @@ perlmodinstall - Installing CPAN Modules
  So now you have a file ending in .tar.gz (or, less often, .zip). You know there's a tasty module inside. There are four steps you must now take:
 <dl>
 <dt><b>DECOMPRESS</b> the file
-</dt><dd>
-</dd><dt><b>UNPACK</b> the file into a directory
-</dt><dd>
-</dd><dt><b>BUILD</b> the module (sometimes unnecessary)
-</dt><dd>
-</dd><dt><b>INSTALL</b> the module.
-</dt><dd></dd></dl>
+</dt><dt><b>UNPACK</b> the file into a directory
+</dt><dt><b>BUILD</b> the module (sometimes unnecessary)
+</dt><dt><b>INSTALL</b> the module.
+</dt></dl>
  
 
  Here's how to perform each step for each operating system. This is &lt;not&gt; a substitute for reading the README and INSTALL files that might have come with your module! 
@@ -223,10 +221,7 @@ perlmodinstall - Installing CPAN Modules
 
 
 <dt><a HREF="#lbAE">PORTABILITY</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAF">HEY</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAG">AUTHOR</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAH">COPYRIGHT</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAF">HEY</a>
+</dt><dt><a HREF="#lbAG">AUTHOR</a>
+</dt><dt><a HREF="#lbAH">COPYRIGHT</a>
+</dt></dl>

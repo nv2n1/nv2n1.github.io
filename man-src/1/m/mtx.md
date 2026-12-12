@@ -21,7 +21,7 @@ description: "mtx – control SCSI media changer devices"
 <p> Following these options there may follow one or more robotics control commands. Note that the &#8216;invert&#8217; and &#8216;noattach&#8217; options apply to ALL of robotics control commands. </p>
 <h2>COMMANDS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Report the mtx version number (e.g. mtx 1.2.8) and exit. </dd>
 <dt><code>inquiry</code></dt>
 <dd> Report the product type (Medium Changer, Tape Drive, etc.), Vendor ID, Product ID, Revision, and whether this uses the Attached Changer API (some tape drives use this rather than reporting a Medium Changer on a separate LUN or SCSI address).</dd>

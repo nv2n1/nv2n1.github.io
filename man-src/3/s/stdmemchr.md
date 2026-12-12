@@ -4,6 +4,7 @@ name: "stdmemchr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmemchr/"
+description: "std::memchr - std::memchr"
 ---
 
 std::memchr - std::memchr
@@ -44,14 +45,14 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;search character found
+&nbsp;&nbsp;search character found
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;finds the first occurrence of a character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finds the first occurrence of a character 
 strchr <i>(function)</i> 
 find 
 find_if 
 find_if_not finds the first element satisfying specific criteria 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

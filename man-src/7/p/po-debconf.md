@@ -22,7 +22,7 @@ description: "po-debconf – introduction"
 <dt>&#8211; Run <code>debconf-updatepo</code></dt>
 <dd>This will create the <i>debian/po/templates.pot</i> file that translators will translate into their language.</dd>
 <dt>&#8211; Add a build dependency on &quot;po-debconf&quot; in <i>debian/control</i></dt>
-<dd></dd></dl>
+</dl>
 <h2>Update Templates</h2>
 <p>In order to help translators, PO files in your package should always be up-to-date, otherwise they may waste their time translating unused strings. For that, simply call the following command without arguments: </p>
 <pre> $ debconf-updatepo</pre>

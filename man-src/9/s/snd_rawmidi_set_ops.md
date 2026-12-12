@@ -4,6 +4,7 @@ name: "snd_rawmidi_set_ops"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_rawmidi_set_ops/"
+description: "snd_rawmidi_set_ops - set the rawmidi operators"
 ---
 
 snd_rawmidi_set_ops - set the rawmidi operators
@@ -15,7 +16,7 @@ snd_rawmidi_set_ops - set the rawmidi operators
 <h2>Arguments</h2>
 
 <i>rmidi</i>
-<dl><dd></dd><dd>the rawmidi instance</dd></dl>
+<dl><dd>the rawmidi instance</dd></dl>
  
 
  <i>stream</i>

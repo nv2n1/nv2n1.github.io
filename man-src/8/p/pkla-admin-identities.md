@@ -10,8 +10,8 @@ description: "pkla-admin-identities – List pklocalauthority-configured polkit 
 <p>pkla-admin-identities &#8211; List pklocalauthority-configured polkit administrators</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>pkla-admin-identities</code> [<code>&#8211;help</code>]</dt>
-<dt> <code>pkla-admin-identities</code> [<code>&#8211;config-path</code>&nbsp;<wbr><i>config-path</i>]</dt></dl>
+<dt> <code>pkla-admin-identities</code> [<code>--help</code>]</dt>
+<dt> <code>pkla-admin-identities</code> [<code>--config-path</code>&nbsp;<i>config-path</i>]</dt></dl>
 <h2>Description</h2>
 <p><code>pkla-admin-identities</code></p>
 <dd>interprets configuration files described below to determine which users <code><a href="/docs/linux/man/8-polkit/">polkit</a></code>(8) considers administrators, using a non-JavaScript configuration file format described below. </dd>
@@ -21,10 +21,10 @@ description: "pkla-admin-identities – List pklocalauthority-configured polkit 
 <p> Configuration is read from files with a .conf extension in the /etc/polkit-1/localauthority.conf.d directory. All files are read in lexicographical order (using the C locale), meaning that later files can override earlier ones. The file 50-localauthority.conf contains the settings provided by the OS vendor. Users and 3rd party packages can drop configuration files with a priority higher than 60 to change the defaults. The configuration file format is simple. Each configuration file is a <i>key file</i> (also commonly known as a <i>ini file</i>) with a single group called [Configuration]. Only a single key, AdminIdentities is read. The value of this key is a semi-colon separated list of identities that can be used when administrator authentication is required. Users are specified by prefixing the user name with unix-user:, groups of users are specified by prefixing with unix-group:, and netgroups of users are specified with unix-netgroup:. See the section called &#8220;EXAMPLE&#8221; for an example of a configuration file. </p>
 <p> <code>pkla-admin-identities</code> outputs the resulting configuration of administrator identities, one identity per line, using the same format (including e.g. the unix-user: prefix). If no administrator identities are configured in the above-described configuration files, the output will be empty.</p>
 <h2>Options</h2>
-<p><code>-h</code>, <code>&#8211;help</code></p>
+<p><code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Write a summary of the available options to standard output and exit successfully.</dd></dl>
-<p> <code>-c</code>, <code>&#8211;config-path</code>=<i>config-path</i></p>
+<p> <code>-c</code>, <code>--config-path</code>=<i>config-path</i></p>
 <dl>
 <dd>Search for configuration files in <i>config-path</i> instead of the default /etc/polkit-1/localauthority.conf.d.</dd></dl>
 <h2>Exit Status</h2>

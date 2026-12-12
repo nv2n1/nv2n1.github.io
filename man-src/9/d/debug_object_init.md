@@ -13,8 +13,7 @@ description: "debug_object_init – debug checks when an object is initialized"
 <h2>Arguments</h2>
 <p><i>addr</i></p>
 <dl>
-<dd>
-</dd><dd>address of the object</dd></dl>
+<dd>address of the object</dd></dl>
 <p> <i>descr</i></p>
 <dl>
 <dd>pointer to an object specific debug description structure</dd></dl>

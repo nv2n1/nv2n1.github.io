@@ -4,6 +4,7 @@ name: "lintiancollect"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintiancollect/"
+description: "Lintian::Collect - Lintian interface to package data collection"
 ---
 
 Lintian::Collect - Lintian interface to package data collection 

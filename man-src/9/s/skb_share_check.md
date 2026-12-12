@@ -4,6 +4,7 @@ name: "skb_share_check"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_share_check/"
+description: "skb_share_check - check if buffer is shared and if so clone it"
 ---
 
 skb_share_check - check if buffer is shared and if so clone it
@@ -15,7 +16,7 @@ skb_share_check - check if buffer is shared and if so clone it
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to check</dd></dl>
+<dl><dd>buffer to check</dd></dl>
  
 
  <i>pri</i>

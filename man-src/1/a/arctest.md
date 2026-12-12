@@ -15,41 +15,41 @@ description: "arctest – ARC Test Suite"
 <p> <code>arctest [options]</code> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c</code>, <code>&#8211;cluster</code>=<i>name</i></dt>
+<dt><code>-c</code>, <code>--cluster</code>=<i>name</i></dt>
 <dd> select one or more computing elements: <i>name</i> can be an alias for a single CE, a group of CEs or a URL</dd>
-<dt><code>-g</code>, <code>&#8211;index</code>=<i>name</i></dt>
+<dt><code>-g</code>, <code>--index</code>=<i>name</i></dt>
 <dd> select one or more registries: <i>name</i> can be an alias for a single registry, a group of registries or a URL</dd>
-<dt><code>-R</code>, <code>&#8211;rejectdiscovery</code>=<i>URL</i></dt>
+<dt><code>-R</code>, <code>--rejectdiscovery</code>=<i>URL</i></dt>
 <dd> skip the service with the given URL during service discovery</dd>
-<dt><code>-S</code>, <code>&#8211;submissioninterface</code>=<i>InterfaceName</i></dt>
+<dt><code>-S</code>, <code>--submissioninterface</code>=<i>InterfaceName</i></dt>
 <dd> only use this interface for submitting (e.g. org.nordugrid.gridftpjob, org.ogf.glue.emies.activitycreation, org.ogf.bes)</dd>
-<dt><code>-I</code>, <code>&#8211;infointerface</code>=<i>InterfaceName</i></dt>
+<dt><code>-I</code>, <code>--infointerface</code>=<i>InterfaceName</i></dt>
 <dd> the computing element specified by URL at the command line should be queried using this information interface (possible options: org.nordugrid.ldapng, org.nordugrid.ldapglue2, org.nordugrid.wsrfglue2, org.ogf.glue.emies.resourceinfo)</dd>
-<dt><code>-J</code> <i>jobid</i>, <code>&#8211;jobid</code>=<i>jobid</i></dt>
+<dt><code>-J</code> <i>jobid</i>, <code>--jobid</code>=<i>jobid</i></dt>
 <dd> submits testjob given by the jobid.</dd>
-<dt><code>-r</code> <i>time</i>, <code>&#8211;runtime</code>=<i>time</i></dt>
+<dt><code>-r</code> <i>time</i>, <code>--runtime</code>=<i>time</i></dt>
 <dd> test job runtime specified in case of the 1st test job.</dd>
-<dt><code>-j</code>, <code>&#8211;joblist</code>=<i>filename</i></dt>
+<dt><code>-j</code>, <code>--joblist</code>=<i>filename</i></dt>
 <dd> the file storing information about active jobs (default ~/.arc/jobs.xml)</dd>
-<dt><code>-o</code>, <code>&#8211;jobids-to-file</code>=<i>filename</i></dt>
+<dt><code>-o</code>, <code>--jobids-to-file</code>=<i>filename</i></dt>
 <dd> the IDs of the submitted jobs will be appended to this file</dd>
-<dt><code>-D</code>, <code>&#8211;dryrun</code></dt>
+<dt><code>-D</code>, <code>--dryrun</code></dt>
 <dd> submit jobs as dry run (no submission to batch system)</dd>
-<dt><code> &#8211;direct</code></dt>
+<dt><code> --direct</code></dt>
 <dd> submit directly &#8211; no resource discovery or matchmaking</dd>
-<dt><code>-x</code>, <code>&#8211;dumpdescription</code></dt>
+<dt><code>-x</code>, <code>--dumpdescription</code></dt>
 <dd> do not submit &#8211; dump job description in the language accepted by the target</dd>
-<dt><code>-E</code>, <code>&#8211;certificate</code></dt>
+<dt><code>-E</code>, <code>--certificate</code></dt>
 <dd> prints information about installed user- and CA-certificates</dd>
-<dt><code>-P</code>, <code>&#8211;listplugins</code></dt>
+<dt><code>-P</code>, <code>--listplugins</code></dt>
 <dd> list the available plugins</dd>
-<dt><code>-t</code>, <code>&#8211;timeout</code>=<i>seconds</i></dt>
+<dt><code>-t</code>, <code>--timeout</code>=<i>seconds</i></dt>
 <dd> timeout in seconds (default 20)</dd>
-<dt><code>-z</code>, <code>&#8211;conffile</code>=<i>filename</i></dt>
+<dt><code>-z</code>, <code>--conffile</code>=<i>filename</i></dt>
 <dd> configuration file (default ~/.arc/client.conf)</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code>=<i>debuglevel</i></dt>
+<dt><code>-d</code>, <code>--debug</code>=<i>debuglevel</i></dt>
 <dd> FATAL, ERROR, WARNING, INFO, VERBOSE or DEBUG</dd>
-<dt><code>-b</code>, <code>&#8211;broker</code>=<i>broker</i></dt>
+<dt><code>-b</code>, <code>--broker</code>=<i>broker</i></dt>
 <dd> selected broker: Random (default), FastestQueue or custom</dd>
 <dt><code>-v</code>, <code>-version</code></dt>
 <dd> print version information</dd>

@@ -13,8 +13,7 @@ description: "iscsi_find_flashnode_conn – finds flashnode connection entry"
 <h2>Arguments</h2>
 <p><i>fnode_sess</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to parent flashnode session entry</dd></dl>
+<dd>pointer to parent flashnode session entry</dd></dl>
 <h2>Description</h2>
 <p>Finds the flashnode connection object comparing the data passed using logic defined in passed function pointer</p>
 <h2>Return</h2>

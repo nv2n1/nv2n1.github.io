@@ -21,7 +21,7 @@ description: "zpttrf.f –"
 <pre> ZPTTRF computes the L*D*L**H factorization of a complex Hermitian
  positive definite tridiagonal matrix A. The factorization may also
  be regarded as having the form A = U**H *D*U.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -47,7 +47,7 @@ description: "zpttrf.f –"
  positive definite; if k &lt; N, the factorization could not
  be completed, while if k = N, the factorization was
  completed, but D(N) &lt;= 0.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

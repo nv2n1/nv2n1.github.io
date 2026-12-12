@@ -11,22 +11,19 @@ description: "kjs – KDE ECMAScript compatible interpreter"
 <p> kjs &#8211; KDE ECMAScript compatible interpreter </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>kjs</code> [[&#8211;help] | [-help] | [-h]] [[-e<i>&nbsp;<wbr>statement</i>]] [<i>script</i>]</dt></dl>
+<dt> <code>kjs</code> [[&#8211;help] | [-help] | [-h]] [[-e<i>&nbsp;statement</i>]] [<i>script</i>]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>kjs</code></p>
 <dd>is KDE ECMAScript/JavaScript engine.</dd>
 <h2>APPLICATION OPTIONS</h2>
-<p> <code>&#8211;help</code>,<code>-help</code>,<code>-h</code></p>
+<p> <code>--help</code>,<code>-help</code>,<code>-h</code></p>
 <dl>
-<dt>
-</dt><dd> Show <code>kjscmd</code> usage.</dd></dl>
+<dd> Show <code>kjscmd</code> usage.</dd></dl>
 <p> <code>-e</code><i> statement</i></p>
 <dl>
-<dt>
-</dt><dd> Executes the statement and exits. For example: </dd>
+<dd> Executes the statement and exits. For example: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>kjs</code> -e &quot;print('hello world')&quot;
 </pre>
@@ -34,13 +31,11 @@ description: "kjs – KDE ECMAScript compatible interpreter"
 </dl>
 <p> <i>script</i></p>
 <dl>
-<dt>
-</dt><dd> Executes the statements included in file <i>script</i>.</dd></dl>
+<dd> Executes the statements included in file <i>script</i>.</dd></dl>
 <h2>USAGE</h2>
 <p> <code>kjs</code><i>file</i>, as many other interpreters, when called without parameters uses a line editor to enter statements, showing the prompt </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 JS&gt;
 </pre>
@@ -53,13 +48,11 @@ JS&gt;
 <h2>AUTHOR</h2>
 <p> <code>Harri Porten</code> &lt;porten [at] kde.org&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>
 <h2>NOTES</h2>
 <dl>
 <dt> 1.</dt>
 <dd> bugs.kde.org</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://bugs.kde.org">http://bugs.kde.org</a></dd></dl>
+<dd> <a rel="nofollow" href="http://bugs.kde.org">http://bugs.kde.org</a></dd></dl>
 </dl>

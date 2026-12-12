@@ -137,7 +137,7 @@ struct thread_info {    /* Used as argument to thread_start() */<br/>
     int       thread_num;       /* Application-defined thread # */<br/>
     char     *argv_string;      /* From command-line argument */<br/>
 }; /* Thread start function: display address near top of our stack,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;and return upper-cased copy of argv_string&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;and return upper-cased copy of argv_string&nbsp;*/ </p>
 <pre><code>static void *
 thread_start(void *arg)
 {
@@ -151,169 +151,169 @@ thread_start(void *arg)
         handle_error(&quot;strdup&quot;);
     for (char *p = uargv; *p != '</code>\0';&nbsp;p++)
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*p&nbsp;=&nbsp;toupper(*p);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*p&nbsp;=&nbsp;toupper(*p);
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return uargv;
+&nbsp;<p> &nbsp;&nbsp;&nbsp;return uargv;
 }
  </p>
 int
 main(int argc, char *argv[])
 {
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int s, opt, num_threads;
+&nbsp;<p> &nbsp;&nbsp;&nbsp;int s, opt, num_threads;
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pthread_attr_t attr;
+&nbsp;&nbsp;&nbsp;&nbsp;pthread_attr_t attr;
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size_t stack_size;
+&nbsp;&nbsp;&nbsp;&nbsp;size_t stack_size;
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void&nbsp;*res;
+&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;*res;
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;The&nbsp;&quot;-s&quot;&nbsp;option specifies a stack size for our threads&nbsp;*/
+&nbsp;<p> &nbsp;&nbsp;&nbsp;/*&nbsp;The&nbsp;&quot;-s&quot;&nbsp;option specifies a stack size for our threads&nbsp;*/
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;stack_size&nbsp;=&nbsp;-1;
+&nbsp;<p> &nbsp;&nbsp;&nbsp;stack_size&nbsp;=&nbsp;-1;
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;while&nbsp;((opt&nbsp;=&nbsp;getopt(argc, argv,&nbsp;&quot;s:&quot;))&nbsp;!=&nbsp;-1)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;while&nbsp;((opt&nbsp;=&nbsp;getopt(argc, argv,&nbsp;&quot;s:&quot;))&nbsp;!=&nbsp;-1)&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;switch&nbsp;(opt)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;switch&nbsp;(opt)&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;case&nbsp;'s':
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;'s':
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;stack_size&nbsp;=&nbsp;strtoul(optarg, NULL, 0);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stack_size&nbsp;=&nbsp;strtoul(optarg, NULL, 0);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;default:
+&nbsp;<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;default:
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;[-s stack-size]&nbsp;arg...\n&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;[-s stack-size]&nbsp;arg...\n&quot;,
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;argv[0]);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;argv[0]);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;num_threads&nbsp;=&nbsp;argc - optind;
+&nbsp;<p> &nbsp;&nbsp;&nbsp;num_threads&nbsp;=&nbsp;argc - optind;
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Initialize thread creation attributes&nbsp;*/
+&nbsp;<p> &nbsp;&nbsp;&nbsp;/*&nbsp;Initialize thread creation attributes&nbsp;*/
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;s&nbsp;=&nbsp;pthread_attr_init(&amp;attr);
+&nbsp;<p> &nbsp;&nbsp;&nbsp;s&nbsp;=&nbsp;pthread_attr_init(&amp;attr);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(s&nbsp;!=&nbsp;0)
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(s&nbsp;!=&nbsp;0)
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error_en(s,&nbsp;&quot;pthread_attr_init&quot;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error_en(s,&nbsp;&quot;pthread_attr_init&quot;);
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(stack_size&nbsp;&gt;&nbsp;0)&nbsp;{
+&nbsp;<p> &nbsp;&nbsp;&nbsp;if&nbsp;(stack_size&nbsp;&gt;&nbsp;0)&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;s&nbsp;=&nbsp;pthread_attr_setstacksize(&amp;attr, stack_size);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s&nbsp;=&nbsp;pthread_attr_setstacksize(&amp;attr, stack_size);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(s&nbsp;!=&nbsp;0)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(s&nbsp;!=&nbsp;0)
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error_en(s,&nbsp;&quot;pthread_attr_setstacksize&quot;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error_en(s,&nbsp;&quot;pthread_attr_setstacksize&quot;);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Allocate memory for pthread_create()&nbsp;arguments&nbsp;*/
+&nbsp;<p> &nbsp;&nbsp;&nbsp;/*&nbsp;Allocate memory for pthread_create()&nbsp;arguments&nbsp;*/
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct thread_info&nbsp;*tinfo&nbsp;=&nbsp;calloc(num_threads, sizeof(*tinfo));
+&nbsp;<p> &nbsp;&nbsp;&nbsp;struct thread_info&nbsp;*tinfo&nbsp;=&nbsp;calloc(num_threads, sizeof(*tinfo));
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(tinfo&nbsp;==&nbsp;NULL)
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(tinfo&nbsp;==&nbsp;NULL)
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;calloc&quot;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;calloc&quot;);
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Create one thread for each command-line argument&nbsp;*/
+&nbsp;<p> &nbsp;&nbsp;&nbsp;/*&nbsp;Create one thread for each command-line argument&nbsp;*/
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(int tnum&nbsp;=&nbsp;0;&nbsp;tnum&nbsp;&lt;&nbsp;num_threads;&nbsp;tnum++)&nbsp;{
+&nbsp;<p> &nbsp;&nbsp;&nbsp;for&nbsp;(int tnum&nbsp;=&nbsp;0;&nbsp;tnum&nbsp;&lt;&nbsp;num_threads;&nbsp;tnum++)&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tinfo[tnum].thread_num&nbsp;=&nbsp;tnum&nbsp;+&nbsp;1;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tinfo[tnum].thread_num&nbsp;=&nbsp;tnum&nbsp;+&nbsp;1;
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tinfo[tnum].argv_string&nbsp;=&nbsp;argv[optind&nbsp;+&nbsp;tnum];
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tinfo[tnum].argv_string&nbsp;=&nbsp;argv[optind&nbsp;+&nbsp;tnum];
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;The pthread_create()&nbsp;call stores the thread ID into
+&nbsp;<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;The pthread_create()&nbsp;call stores the thread ID into
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;corresponding element of tinfo[]&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;corresponding element of tinfo[]&nbsp;*/
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;s&nbsp;=&nbsp;pthread_create(&amp;tinfo[tnum].thread_id,&nbsp;&amp;attr,
+&nbsp;<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s&nbsp;=&nbsp;pthread_create(&amp;tinfo[tnum].thread_id,&nbsp;&amp;attr,
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&amp;thread_start,&nbsp;&amp;tinfo[tnum]);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&amp;thread_start,&nbsp;&amp;tinfo[tnum]);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(s&nbsp;!=&nbsp;0)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(s&nbsp;!=&nbsp;0)
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error_en(s,&nbsp;&quot;pthread_create&quot;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error_en(s,&nbsp;&quot;pthread_create&quot;);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Destroy the thread attributes object, since it is no
+&nbsp;<p> &nbsp;&nbsp;&nbsp;/*&nbsp;Destroy the thread attributes object, since it is no
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;longer needed&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;longer needed&nbsp;*/
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;s&nbsp;=&nbsp;pthread_attr_destroy(&amp;attr);
+&nbsp;<p> &nbsp;&nbsp;&nbsp;s&nbsp;=&nbsp;pthread_attr_destroy(&amp;attr);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(s&nbsp;!=&nbsp;0)
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(s&nbsp;!=&nbsp;0)
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error_en(s,&nbsp;&quot;pthread_attr_destroy&quot;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error_en(s,&nbsp;&quot;pthread_attr_destroy&quot;);
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Now join with each thread, and display its returned value&nbsp;*/
+&nbsp;<p> &nbsp;&nbsp;&nbsp;/*&nbsp;Now join with each thread, and display its returned value&nbsp;*/
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(int tnum&nbsp;=&nbsp;0;&nbsp;tnum&nbsp;&lt;&nbsp;num_threads;&nbsp;tnum++)&nbsp;{
+&nbsp;<p> &nbsp;&nbsp;&nbsp;for&nbsp;(int tnum&nbsp;=&nbsp;0;&nbsp;tnum&nbsp;&lt;&nbsp;num_threads;&nbsp;tnum++)&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;s&nbsp;=&nbsp;pthread_join(tinfo[tnum].thread_id,&nbsp;&amp;res);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s&nbsp;=&nbsp;pthread_join(tinfo[tnum].thread_id,&nbsp;&amp;res);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(s&nbsp;!=&nbsp;0)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(s&nbsp;!=&nbsp;0)
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error_en(s,&nbsp;&quot;pthread_join&quot;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error_en(s,&nbsp;&quot;pthread_join&quot;);
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Joined with thread&nbsp;%d;&nbsp;returned value was&nbsp;%s\n&quot;,
+&nbsp;<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Joined with thread&nbsp;%d;&nbsp;returned value was&nbsp;%s\n&quot;,
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tinfo[tnum].thread_num,&nbsp;(char&nbsp;*)&nbsp;res);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tinfo[tnum].thread_num,&nbsp;(char&nbsp;*)&nbsp;res);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;free(res);&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Free memory allocated by thread&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;free(res);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Free memory allocated by thread&nbsp;*/
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;free(tinfo);
+&nbsp;<p> &nbsp;&nbsp;&nbsp;free(tinfo);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS);
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS);
 }
 
  </p>

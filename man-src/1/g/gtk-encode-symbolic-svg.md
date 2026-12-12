@@ -20,5 +20,4 @@ description: "gtk-encode-symbolic-svg – Symbolic icon conversion utility"
 <h2>OPTIONS</h2>
 <p> -o <i>DIRECTORY</i>, &#8211;output <i>DIRECTORY</i></p>
 <dl>
-<dt>
-</dt><dd> Write png files to <i>DIRECTORY</i> instead of the current working directory.</dd></dl>
+<dd> Write png files to <i>DIRECTORY</i> instead of the current working directory.</dd></dl>

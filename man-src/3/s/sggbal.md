@@ -18,8 +18,7 @@ description: "sggbal.f –"
 <p> <code>SGGBAL</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SGGBAL balances a pair of general real matrices (A,B).  This
  involves, first, permuting A and B by similarity transformations to
@@ -31,11 +30,10 @@ description: "sggbal.f –"
  accuracy of the computed eigenvalues and/or eigenvectors in the
  generalized eigenvalue problem A*x = lambda*B*x.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOB</i> </dd>
+<dd> <i>JOB</i> </dd>
 <pre>
           JOB is CHARACTER*1
           Specifies the operations to be performed on A and B:
@@ -124,27 +122,24 @@ description: "sggbal.f –"
           = 0:  successful exit
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   See R.C. WARD, Balancing the generalized eigenvalue problem,
                  SIAM J. Sci. Stat. Comp. 2 (1981), 141-152.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 177 of file sggbal.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

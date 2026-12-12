@@ -11,7 +11,7 @@ description: "ragrep – grep argus(8) user captured data."
 <p> <code>ragrep</code> &#8211; grep <code><a href="/docs/linux/man/8-argus/">argus</a>(8)</code> user captured data.</p>
 <h2>SYNOPSIS</h2>
 <p> <code>ragrep</code> [<code>options</code>] <code>-e</code> <i>pattern</i> [<code>raoptions</code>] [<code>&#8212;</code> <i>filter-expression</i>]<br/>
- <code>ragrep</code> [<code>options</code>] <code>-f file</code> [<code>raoptions</code>] [<code>&#8211;</code> <i>filter-expression</i>]</p>
+ <code>ragrep</code> [<code>options</code>] <code>-f file</code> [<code>raoptions</code>] [<code>--</code> <i>filter-expression</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>Ragrep</code> reads <code>argus</code> data from an <i>argus-data</i> source, greps the records based on the regexp specified on the command line, and outputs a valid <i>argus-stream</i>. </p>
 <p> Ragrep works only on the fields for user captured data. Argus must be started with the configration option <code>ARGUS_CAPTURE_DATA_LEN</code> set to a value greater than 0, to have these data captured. See <code><a href="/docs/linux/man/5-argus-conf/">argus.conf</a>(5)</code> for detail. </p>
@@ -20,7 +20,7 @@ description: "ragrep – grep argus(8) user captured data."
 <p> Ragrep, like all ra based clients, supports a number of <code>ra options</code> including filtering of input argus records through a terminating filter expression. See <code><a href="/docs/linux/man/1-ra/">ra</a>(1)</code> for a complete description of <code>ra options</code>. <code><a href="/docs/linux/man/1-ragrep/">ragrep</a>(1)</code> specific options are: </p>
 <dl>
 <dt><code>-c</code></dt>
-<dd> Suppress normal output; instead print a count of matching lines for each input file. With the <code>-v</code>, <code>&#8211;invert-match</code> option (see below), count non-matching lines. </dd>
+<dd> Suppress normal output; instead print a count of matching lines for each input file. With the <code>-v</code>, <code>--invert-match</code> option (see below), count non-matching lines. </dd>
 <dt><code>-e &lt;regex&gt;</code></dt>
 <dd> Match regular expression in flow user data fields. Prepend the regex with either &quot;s:&quot; or &quot;d:&quot; to limit the match to either the source or destination user data fields. Examples include: </dd>
 <pre>
@@ -49,8 +49,7 @@ description: "ragrep – grep argus(8) user captured data."
 <p> A sample invocation of <code><a href="/docs/linux/man/1-ragrep/">ragrep</a>(1)</code>. This call reads <code><a href="/docs/linux/man/8-argus/">argus</a>(8)</code> data from <code>inputfile</code> and greps all http transactions that generated a &quot;404 Not Found&quot; error. </p>
 <dl>
 <dt><code>ragrep</code> -r inputfile -e &quot;HTTP.*404&quot;</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-ra/">ra</a>(1),</code> <code><a href="/docs/linux/man/5-rarc/">rarc</a>(5),</code> <code><a href="/docs/linux/man/8-argus/">argus</a>(8),</code> </p>
 <h2>COPYRIGHT</h2>

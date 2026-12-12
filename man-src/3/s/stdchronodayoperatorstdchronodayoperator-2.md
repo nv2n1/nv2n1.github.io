@@ -4,6 +4,7 @@ name: "stdchronodayoperatorstdchronodayoperator-2"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronodayoperatorstdchronodayoperator-2/"
+description: "std::chrono::day::operator+=,std::chrono::day::operator-= - std::chrono::day::operator+=,std::chrono::day::operator-="
 ---
 
 std::chrono::day::operator+=,std::chrono::day::operator-= - std::chrono::day::operator+=,std::chrono::day::operator-=
@@ -38,6 +39,6 @@ operator++ increments or decrements the day
 operator++(int) <i>(public member function)</i> 
 operator-- 
 operator--(int) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;adds or subtracts a number of days and a day, or find the difference between two days 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;adds or subtracts a number of days and a day, or find the difference between two days 
 operator+ <i>(function)</i> 
 operator- 

@@ -27,7 +27,7 @@ description: "gnutls_ocsp_req_get_extension – API function"
 <h2>DESCRIPTION</h2>
 <p> This function will return all information about the requested extension in the OCSP request. The information returned is the OID, the critical flag, and the data itself. The extension OID will be stored as a string. Any of <i>oid</i> , <i>critical</i> , and <i>data</i> may be NULL which means that the caller is not interested in getting that information back. </p>
 <p> The caller needs to deallocate memory by calling <code>gnutls_free()</code> on<br/>
-&nbsp;<wbr><i>oid</i>&nbsp;<wbr>-&gt;data and&nbsp;<wbr>&nbsp;<wbr><i>data</i>&nbsp;<wbr>-&gt;data.</p>
+&nbsp;<i>oid</i>&nbsp;-&gt;data and&nbsp;&nbsp;<i>data</i>&nbsp;-&gt;data.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise a negative error code is returned. If you have reached the last extension available <code>GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE</code> will be returned.</p>
 <h2>REPORTING BUGS</h2>

@@ -26,8 +26,7 @@ description: "xrdp-sesadmin – console XRDP sessions administration tool"
 <dt><code>-c=</code><i>command</i></dt>
 <dd>Specifies the <i>command</i> to execute on the server. Valid commands are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>list</code></dt>
 <dd>List currently active sessions.</dd>
 <dt><code>kill:</code><i>sid</i></dt>

@@ -281,46 +281,40 @@ description: "unoconv – convert any document from and to any LibreOffice suppo
 <dd>&bull; Width</dd></dl>
 <p>  <code>BMP EXPORT FILTER OPTIONS</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dd>&bull; Compression</dd></dl>
 <dl COMPACT>
 <dd>&bull; RLEEncoding</dd></dl>
 </dl>
 <p>  <code>JPEG EXPORT FILTER OPTIONS</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dd>&bull; ColorDepth</dd></dl>
 <dl COMPACT>
 <dd>&bull; Quality</dd></dl>
 </dl>
 <p>  <code>PBM/PGM/PPM EXPORT FILTER OPTIONS</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dd>&bull; Encoding</dd></dl>
 </dl>
 <p>  <code>PNG EXPORT FILTER OPTIONS</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dd>&bull; Compression</dd></dl>
 <dl COMPACT>
 <dd>&bull; InterlacedMode</dd></dl>
 </dl>
 <p>  <code>GIF EXPORT FILTER OPTIONS</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dd>&bull; InterlacedMode</dd></dl>
 <dl COMPACT>
 <dd>&bull; Transparency</dd></dl>
 </dl>
 <p>  <code>EPS EXPORT FILTER OPTIONS</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dd>&bull; ColorFormat</dd></dl>
 <dl COMPACT>
 <dd>&bull; Compression</dd></dl>

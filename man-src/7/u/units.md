@@ -4,6 +4,7 @@ name: "units"
 section: "7"
 letter: "u"
 url: "/docs/linux/man/7-units/"
+description: "units - decimal and binary prefixes"
 ---
 
 units - decimal and binary prefixes
@@ -39,7 +40,7 @@ The SI system of units uses prefixes that indicate powers of ten. A kilometer is
 
  The symbol for micro is the Greek letter mu, often written u in an ASCII context where this Greek letter is not available. See also 
 
-<dl><dd></dd></dl>
+<dl></dl>
 
 <h3>Binary prefixes</h3>
 

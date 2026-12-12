@@ -11,12 +11,11 @@ description: "XkbLibraryVersion – Determines the compatibility of a library at
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbLibraryVersion</code> <code>(int *</code><i>lib_major_in_out</i><code>,</code> <code>int *</code><i>lib_minor_in_out</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>lib_major_in_out</i></dt>
-<dd>
-</dd><dd>Specifies and returns the major Xkb library version.</dd>
+<dd>Specifies and returns the major Xkb library version.</dd>
 <dt><i>lib_minor_in_out</i></dt>
 <dd>Specifies and returns the minor Xkb library version.</dd></dl>
 <h2>Description</h2>

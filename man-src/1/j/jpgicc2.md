@@ -23,15 +23,15 @@ description: "jpegicc – little cms ICC profile applier for JPEG."
 <dd> Marks out-of-gamut colors on softproof.</dd>
 <dt><code>-h &lt;0,1,2&gt;</code></dt>
 <dd> Show summary of options and examples.</dd>
-<dt><code>-i&nbsp;<wbr></code><i>profile</i></dt>
+<dt><code>-i&nbsp;</code><i>profile</i></dt>
 <dd> Input profile (defaults to sRGB).</dd>
 <dt><code>-m &lt;0,1,2,3&gt;</code></dt>
 <dd> SoftProof intent.</dd>
 <dt><code>-n</code></dt>
 <dd> Ignore embedded profile.</dd>
-<dt><code>-p&nbsp;<wbr></code><i>profile</i></dt>
+<dt><code>-p&nbsp;</code><i>profile</i></dt>
 <dd> Soft proof profile</dd>
-<dt><code>-o&nbsp;<wbr></code><i>profile</i></dt>
+<dt><code>-o&nbsp;</code><i>profile</i></dt>
 <dd> Output profile (defaults to sRGB).</dd>
 <dt><code>-q &lt;0..100&gt;</code></dt>
 <dd> Output JPEG quality.</dd>

@@ -18,18 +18,16 @@ description: "stftri.f –"
 <p> <code>STFTRI</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  STFTRI computes the inverse of a triangular matrix A stored in RFP
  format.
  This is a Level 3 BLAS version of the algorithm.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>TRANSR</i> </dd>
+<dd> <i>TRANSR</i> </dd>
 <pre>
           TRANSR is CHARACTER*1
           = 'N':  The Normal TRANSR of RFP A is stored;
@@ -79,22 +77,19 @@ k = N / 2. IF TRANSR = 'T' then RFP is
           &gt; 0: if INFO = i, A(i,i) is exactly zero.  The triangular
                matrix is singular and its inverse can not be computed.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   We first consider Rectangular Full Packed (RFP) Format when N is
   even. We give an example where N = 6.
@@ -156,7 +151,7 @@ k = N / 2. IF TRANSR = 'T' then RFP is
      03 13 23 33 11             33 11 21 31 41 51
      04 14 24 34 44             43 44 22 32 42 52
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 202 of file stftri.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

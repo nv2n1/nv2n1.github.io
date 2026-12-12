@@ -5,6 +5,7 @@ name: "xslate"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xslate/"
+description: "xslate - Process Xslate Templates"
 ---
 
 xslate - Process Xslate Templates 

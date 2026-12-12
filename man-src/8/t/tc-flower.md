@@ -133,13 +133,11 @@ MATCH := {
 <dt><code>mpls</code><i> LSE_LIST</i></dt>
 <dd>Match on the MPLS label stack. <i>LSE_LIST</i> is a list of Label Stack Entries, each introduced by the <code>lse</code> keyword. This option can&#8217;t be used together with the standalone <code>mpls_label</code>, <code>mpls_tc</code>, <code>mpls_bos</code> and <code>mpls_ttl</code> options.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>lse</code><i> LSE_OPTIONS</i></dt>
 <dd>Match on an MPLS Label Stack Entry. <i>LSE_OPTIONS</i> is a list of options that describe the properties of the LSE to match.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>depth</code><i> DEPTH</i></dt>
 <dd>The depth of the Label Stack Entry to consider. Depth starts at 1 (the outermost Label Stack Entry). The maximum usable depth may be limited by the kernel. This option is mandatory. <i>DEPTH</i> is an unsigned 8 bit value in decimal format.</dd>
 <dt><code>label</code><i> LABEL</i></dt>
@@ -186,27 +184,19 @@ MATCH := {
 <dt><code>ct_state</code><i> CT_STATE</i></dt>
 <dd><code>ct_zone</code><i> CT_MASKED_ZONE</i> <code>ct_mark</code><i> CT_MASKED_MARK</i> <code>ct_label</code><i> CT_MASKED_LABEL</i> Matches on connection tracking info</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>CT_STATE</i></dt>
 <dd>Match the connection state, and can be combination of [{+|-}flag] flags, where flag can be one of</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>trk &#8211; Tracked connection.</dt>
-<dd>
-</dd><dt>new &#8211; New connection.</dt>
-<dd>
-</dd><dt>est &#8211; Established connection.</dt>
-<dd>
-</dd><dt>rpl &#8211; The packet is in the reply direction, meaning that it is in the opposite direction from the packet that initiated the connection.</dt>
-<dd>
-</dd><dt>inv &#8211; The state is invalid. The packet couldn&#8217;t be associated to a connection.</dt>
-<dd>
-</dd><dt>rel &#8211; The packet is related to an existing connection.</dt>
-<dd>
-</dd><dt>Example: +trk+est</dt>
-<dd></dd></dl>
+<dt>new &#8211; New connection.</dt>
+<dt>est &#8211; Established connection.</dt>
+<dt>rpl &#8211; The packet is in the reply direction, meaning that it is in the opposite direction from the packet that initiated the connection.</dt>
+<dt>inv &#8211; The state is invalid. The packet couldn&#8217;t be associated to a connection.</dt>
+<dt>rel &#8211; The packet is related to an existing connection.</dt>
+<dt>Example: +trk+est</dt>
+</dl>
 </dl>
 <dt><i>CT_MASKED_ZONE</i></dt>
 <dd>Match the connection zone, and can be masked.</dd>

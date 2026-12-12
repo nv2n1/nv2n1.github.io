@@ -4,6 +4,7 @@ name: "stdexperimentallatchcount_down_and_wait"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentallatchcount_down_and_wait/"
+description: "std::experimental::latch::count_down_and_wait - std::experimental::latch::count_down_and_wait"
 ---
 
 std::experimental::latch::count_down_and_wait - std::experimental::latch::count_down_and_wait

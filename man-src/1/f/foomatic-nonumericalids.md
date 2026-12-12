@@ -5,6 +5,7 @@ name: "foomatic-nonumericalids"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-foomatic-nonumericalids/"
+description: "foomatic-nonumericalids – Convert numerical printer IDS to clear-text IDs"
 ---
 
 <p> foomatic-nonumericalids &#8211; Convert numerical printer IDS to clear-text IDs  </p>

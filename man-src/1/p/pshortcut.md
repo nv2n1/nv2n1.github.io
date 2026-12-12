@@ -19,14 +19,10 @@ description: "pshortcut – create a shortcut"
 <dl>
 <dt>-d <i>LEVEL</i></dt>
 <dd> Set debug log level:</dd>
-<dt>
-</dt><dd> 0 &#8211; No logging (default)</dd>
-<dt>
-</dt><dd> 1 &#8211; Errors only</dd>
-<dt>
-</dt><dd> 2 &#8211; Errors and warnings</dd>
-<dt>
-</dt><dd> 3 &#8211; Everything </dd>
+<dd> 0 &#8211; No logging (default)</dd>
+<dd> 1 &#8211; Errors only</dd>
+<dd> 2 &#8211; Errors and warnings</dd>
+<dd> 3 &#8211; Everything </dd>
 <dt>-p <i>DEVNAME</i></dt>
 <dd> Use the device with the given name, instead of the default. </dd>
 <dt>-h</dt>

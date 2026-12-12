@@ -4,6 +4,7 @@ name: "ncl_aredam"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_aredam/"
+description: "AREDAM - Adds edge segments to an area map."
 ---
 
 AREDAM - Adds edge segments to an area map. 

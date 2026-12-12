@@ -11,8 +11,7 @@ description: "npm"
 <p> <code>npm</code> </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm install - test(with no args, in package dir) npm install - test[&lt;@scope&gt; / ]&lt;name&gt; npm install - test[&lt;@scope&gt; / ]&lt;name&gt; @&lt;tag&gt; npm install - test[&lt;@scope&gt; / ]&lt;name&gt; @&lt;version&gt; npm install - test[&lt;@scope&gt; / ]&lt;name&gt; @&lt;version range&gt; npm install - test&lt;tarball file&gt; npm install - test&lt;tarball url&gt; npm install - test&lt;folder&gt; alias : npm it common options : [--save | --save - dev | --save - optional][--save - exact][--dry - run]
 </code></pre>

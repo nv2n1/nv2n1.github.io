@@ -4,6 +4,7 @@ name: "stdthreadjoinable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdthreadjoinable/"
+description: "std::thread::joinable - std::thread::joinable"
 ---
 
 std::thread::joinable - std::thread::joinable
@@ -47,17 +48,17 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;before starting, joinable: false 
-&nbsp;<wbr>&nbsp;after starting, joinable: true 
-&nbsp;<wbr>&nbsp;after joining, joinable: false
+&nbsp;&nbsp;before starting, joinable: false 
+&nbsp;&nbsp;after starting, joinable: true 
+&nbsp;&nbsp;after joining, joinable: false
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the id of the thread 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the id of the thread 
 get_id <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;waits for a thread to finish its execution 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;waits for a thread to finish its execution 
 join <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;permits the thread to execute independently from the thread handle 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;permits the thread to execute independently from the thread handle 
 detach <i>(public member function)</i> 
 
 <h2>References</h2>
@@ -69,4 +70,4 @@ detach <i>(public member function)</i>
  
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* 30.3.1.5 thread members [thread.thread.member]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* 30.3.1.5 thread members [thread.thread.member]

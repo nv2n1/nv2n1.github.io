@@ -10,23 +10,23 @@ description: "autoscan – Generate a preliminary configure.ac"
 
 <p> autoscan &#8211; Generate a preliminary configure.ac </p>
 <h2>SYNOPSIS</h2>
-<p> <code>autoscan</code> [<i>,OPTION/</i>]&#8230; [<i>,SRCDIR/</i>]</p>
+<p> <code>autoscan</code> [<i>OPTION</i>]&#8230; [<i>SRCDIR</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> Examine source files in the directory tree rooted at SRCDIR, or the current directory if none is given. Search the source files for common portability problems, check for incompleteness of &#8216;configure.ac&#8217;, and create a file &#8216;configure.scan&#8217; which is a preliminary &#8216;configure.ac&#8217; for that package.</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> print this help, then exit</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> print version number, then exit</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> verbosely report processing</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> don&#8217;t remove temporary files</dd></dl>
 <h3>Library directories:</h3>
 <dl>
-<dt><code>-B</code>, <code>&#8211;prepend-include</code>=<i>,DIR/</i></dt>
+<dt><code>-B</code>, <code>--prepend-include</code>=<i>DIR</i></dt>
 <dd> prepend directory DIR to search path</dd>
-<dt><code>-I</code>, <code>&#8211;include</code>=<i>,DIR/</i></dt>
+<dt><code>-I</code>, <code>--include</code>=<i>DIR</i></dt>
 <dd> append directory DIR to search path</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by David J. MacKenzie and Akim Demaille.</p>
@@ -41,6 +41,5 @@ description: "autoscan – Generate a preliminary configure.ac"
 <p> <code><a href="/docs/linux/man/1-autoconf/">autoconf</a></code>(1), <code><a href="/docs/linux/man/1-automake/">automake</a></code>(1), <code><a href="/docs/linux/man/1-autoreconf/">autoreconf</a></code>(1), <code><a href="/docs/linux/man/1-autoupdate/">autoupdate</a></code>(1), <code><a href="/docs/linux/man/1-autoheader/">autoheader</a></code>(1), <code><a href="/docs/linux/man/1-autoscan/">autoscan</a></code>(1), <code><a href="/docs/linux/man/1-config-guess/">config.guess</a></code>(1), <code><a href="/docs/linux/man/1-config-sub/">config.sub</a></code>(1), <code><a href="/docs/linux/man/1-ifnames/">ifnames</a></code>(1), <code><a href="/docs/linux/man/1-libtool/">libtool</a></code>(1). </p>
 <p> The full documentation for <code>autoscan</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>autoscan</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info autoscan</code></dd></dl>
+<dd> <code>info autoscan</code></dd></dl>
 <p> should give you access to the complete manual. </p>

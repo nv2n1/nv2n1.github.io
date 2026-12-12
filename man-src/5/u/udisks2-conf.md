@@ -9,7 +9,7 @@ description: "udisks2.conf – The udisks2 configuration file"
 
 <p>udisks2.conf &#8211; The udisks2 configuration file</p>
 <h2>Description</h2>
-<p>The udisks project provides additional functionality via pluggable modules. These plugins can be inserted into the daemon either by D-Bus call <code>org.freedesktop.UDisks2.Manager.EnableModules()</code> or by running the udisks daemon with <code>&#8211;force-load-modules</code> command line option. </p>
+<p>The udisks project provides additional functionality via pluggable modules. These plugins can be inserted into the daemon either by D-Bus call <code>org.freedesktop.UDisks2.Manager.EnableModules()</code> or by running the udisks daemon with <code>--force-load-modules</code> command line option. </p>
 <p> It is also possible to configure the modules loading behavior via the configuration file placed at <i>/etc/udisks2/udisks2.conf</i>.</p>
 <h2>Configuration File</h2>
 <p>The default configuration file <code>udisks2.conf</code> looks like this: </p>

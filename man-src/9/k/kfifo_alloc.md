@@ -14,8 +14,7 @@ description: "kfifo_alloc – dynamically allocates a new fifo buffer"
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to the fifo</dd></dl>
+<dd>pointer to the fifo</dd></dl>
 <p> <i>size</i></p>
 <dl>
 <dd>the number of elements in the fifo, this must be a power of 2</dd></dl>

@@ -27,8 +27,7 @@ description: "Dislocker find – Find BitLocker-encrypted volumes."
 <h2>EXAMPLES</h2>
 <p> No volume is found automatically, the program returns 0 volume found (the last line comes from the echo):</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # dislocker-find.rb ; echo $?
 No BitLocker volume found.
@@ -37,8 +36,7 @@ No BitLocker volume found.
 </dd></dl>
 <p> Two volumes are found, the program returns this number (the last line comes from the echo):</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # dislocker-find.rb ; echo $?
 /dev/sda3

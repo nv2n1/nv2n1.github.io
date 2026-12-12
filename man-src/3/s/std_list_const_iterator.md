@@ -26,8 +26,8 @@ description: "std::_List_const_iterator< _Tp > –"
 <p> reference <code>operator*</code> () const </p>
 <p> <code>_Self</code> &amp; <code>operator++</code> () </p>
 <p> <code>_Self</code> <code>operator++</code> (int) </p>
-<p> <code>_Self</code> &amp; <code>operator&#8211;</code> () </p>
-<p> <code>_Self</code> <code>operator&#8211;</code> (int) </p>
+<p> <code>_Self</code> &amp; <code>operator--</code> () </p>
+<p> <code>_Self</code> <code>operator--</code> (int) </p>
 <p> pointer <code>operator-&gt;</code> () const </p>
 <p> bool <code>operator==</code> (const <code>_Self</code> &amp;__x) const</p>
 <h3>Public Attributes</h3>

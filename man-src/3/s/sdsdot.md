@@ -5,6 +5,7 @@ name: "sdsdot"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdsdot/"
+description: "sdsdot(3) Linux manual page"
 ---
 
 sdsdot.f - 
@@ -34,15 +35,13 @@ sdsdot.f -
 
  <b>SDSDOT</b> <b>Purpose: </b>
 <dl>
-<dt>
-</dt><dd> 
-&nbsp;<wbr></dd></dl>
+<dd> 
+&nbsp;</dd></dl>
  
 
  <b>Author:</b>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee 
+<dd> Univ. of Tennessee 
  Univ. of California Berkeley 
  Univ. of Colorado Denver 
  NAG Ltd.</dd></dl>
@@ -50,8 +49,7 @@ sdsdot.f -
 
  <b>Date:</b>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
  
 
  

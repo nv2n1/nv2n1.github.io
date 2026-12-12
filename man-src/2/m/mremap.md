@@ -26,16 +26,12 @@ void *mremap(void *old_address, size_t old_size,
 <dd> By default, if there is not sufficient space to expand a mapping at its current location, then <code>mremap</code>() fails. If this flag is specified, then the kernel is permitted to relocate the mapping to a new virtual address, if necessary. If the mapping is relocated, then absolute pointers into the old mapping location become invalid (offsets relative to the starting address of the mapping should be employed).</dd>
 <dt><code>MREMAP_FIXED</code> (since Linux 2.3.31)</dt>
 <dd> This flag serves a similar purpose to the <code>MAP_FIXED</code> flag of <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2). If this flag is specified, then <code>mremap</code>() accepts a fifth argument, <i>void&nbsp;*new_address</i>, which specifies a page-aligned address to which the mapping must be moved. Any previous mapping at the address range specified by <i>new_address</i> and <i>new_size</i> is unmapped.</dd>
-<dt>
-</dt><dd> If <code>MREMAP_FIXED</code> is specified, then <code>MREMAP_MAYMOVE</code> must also be specified.</dd>
+<dd> If <code>MREMAP_FIXED</code> is specified, then <code>MREMAP_MAYMOVE</code> must also be specified.</dd>
 <dt><code>MREMAP_DONTUNMAP</code> (since Linux 5.7)</dt>
 <dd> This flag, which must be used in conjunction with <code>MREMAP_MAYMOVE</code>, remaps a mapping to a new address but does not unmap the mapping at <i>old_address</i>.</dd>
-<dt>
-</dt><dd> The <code>MREMAP_DONTUNMAP</code> flag can be used only with private anonymous mappings (see the description of <code>MAP_PRIVATE</code> and <code>MAP_ANONYMOUS</code> in <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2)).</dd>
-<dt>
-</dt><dd> After completion, any access to the range specified by <i>old_address</i> and <i>old_size</i> will result in a page fault. The page fault will be handled by a <code><a href="/docs/linux/man/2-userfaultfd/">userfaultfd</a></code>(2) handler if the address is in a range previously registered with <code><a href="/docs/linux/man/2-userfaultfd/">userfaultfd</a></code>(2). Otherwise, the kernel allocates a zero-filled page to handle the fault.</dd>
-<dt>
-</dt><dd> The <code>MREMAP_DONTUNMAP</code> flag may be used to atomically move a mapping while leaving the source mapped. See NOTES for some possible applications of <code>MREMAP_DONTUNMAP</code>.</dd></dl>
+<dd> The <code>MREMAP_DONTUNMAP</code> flag can be used only with private anonymous mappings (see the description of <code>MAP_PRIVATE</code> and <code>MAP_ANONYMOUS</code> in <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2)).</dd>
+<dd> After completion, any access to the range specified by <i>old_address</i> and <i>old_size</i> will result in a page fault. The page fault will be handled by a <code><a href="/docs/linux/man/2-userfaultfd/">userfaultfd</a></code>(2) handler if the address is in a range previously registered with <code><a href="/docs/linux/man/2-userfaultfd/">userfaultfd</a></code>(2). Otherwise, the kernel allocates a zero-filled page to handle the fault.</dd>
+<dd> The <code>MREMAP_DONTUNMAP</code> flag may be used to atomically move a mapping while leaving the source mapped. See NOTES for some possible applications of <code>MREMAP_DONTUNMAP</code>.</dd></dl>
 <p> If the memory segment specified by <i>old_address</i> and <i>old_size</i> is locked (using <code><a href="/docs/linux/man/2-mlock/">mlock</a></code>(2) or similar), then this lock is maintained when the segment is resized and/or relocated. As a consequence, the amount of memory locked by the process may change.</p>
 <h2>RETURN VALUE</h2>
 <p> On success <code>mremap</code>() returns a pointer to the new virtual memory area. On error, the value <code>MAP_FAILED</code> (that is, <i>(void&nbsp;*)&nbsp;-1</i>) is returned, and <i>errno</i> is set appropriately.</p>

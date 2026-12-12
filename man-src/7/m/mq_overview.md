@@ -94,8 +94,7 @@ description: "mq_overview – overview of POSIX message queues"
 <dd>This file can be used to view and change the ceiling value for the maximum number of messages in a queue. This value acts as a ceiling on the <i>attr-&gt;mq_maxmsg</i> argument given to <code><a href="/docs/linux/man/3-mq_open/">mq_open</a></code>(3). The default value for <i>msg_max</i> is 10. The minimum value is 1 (10 in kernels before 2.6.28). The upper limit is <code>HARD_MSGMAX</code>. The <i>msg_max</i> limit is ignored for privileged processes (<code>CAP_SYS_RESOURCE</code>), but the <code>HARD_MSGMAX</code> ceiling is nevertheless imposed.</dd>
 <dd>The definition of <code>HARD_MSGMAX</code> has changed across kernel versions:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>Up to Linux 2.6.32: <i>131072&nbsp;/&nbsp;sizeof(void&nbsp;*)</i></dd>
 <dt>*</dt>
@@ -108,8 +107,7 @@ description: "mq_overview – overview of POSIX message queues"
 <dt><i>/proc/sys/fs/mqueue/msgsize_max</i></dt>
 <dd>This file can be used to view and change the ceiling on the maximum message size. This value acts as a ceiling on the <i>attr-&gt;mq_msgsize</i> argument given to <code><a href="/docs/linux/man/3-mq_open/">mq_open</a></code>(3). The default value for <i>msgsize_max</i> is 8192 bytes. The minimum value is 128 (8192 in kernels before 2.6.28). The upper limit for <i>msgsize_max</i> has varied across kernel versions:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>Before Linux 2.6.28, the upper limit is <code>INT_MAX</code>.</dd>
 <dt>*</dt>

@@ -4,6 +4,7 @@ name: "stdchar_traitseq_int_type"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchar_traitseq_int_type/"
+description: "std::char_traits<CharT>::eq_int_type - std::char_traits<CharT>::eq_int_type"
 ---
 
 std::char_traits&lt;CharT&gt;::eq_int_type - std::char_traits&lt;CharT&gt;::eq_int_type

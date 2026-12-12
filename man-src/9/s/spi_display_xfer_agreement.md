@@ -13,8 +13,7 @@ description: "spi_display_xfer_agreement – Print the current target transfer a
 <h2>Arguments</h2>
 <p><i>starget</i></p>
 <dl>
-<dd>
-</dd><dd>The target for which to display the agreement</dd></dl>
+<dd>The target for which to display the agreement</dd></dl>
 <h2>Description</h2>
 <p>Each SPI port is required to maintain a transfer agreement for each other port on the bus. This function prints a one-line summary of the current agreement; more detailed information is available in sysfs.</p>
 <h2>Authors</h2>

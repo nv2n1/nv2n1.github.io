@@ -52,12 +52,12 @@ description: "o2cb_ctl – Control program for the O2CB cluster service."
 <h2>Examples</h2>
 <dl>
 <dd>Add node5 to an offline cluster: $ o2cb_ctl -C -n node5 -t node -a number=5<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-a ip_address=192.168.0.5 -a ip_port=7777</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-a cluster=mycluster</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-a ip_address=192.168.0.5 -a ip_port=7777</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-a cluster=mycluster</p>
 <dt>Add node10 to an online cluster:</dt>
 <dd>$ o2cb_ctl -C -i -n node10 -t node -a number=10<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-a ip_address=192.168.1.10 -a ip_port=7777</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-a cluster=mycluster<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-a ip_address=192.168.1.10 -a ip_port=7777</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-a cluster=mycluster<br/>
  Note the -i argument.</p>
 <dt>Query the IP address of node5:</dt>
 <dd>$ o2cb_ctl -I -n node5 -a ip_address</dd>

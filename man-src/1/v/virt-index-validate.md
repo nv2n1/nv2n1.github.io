@@ -18,7 +18,7 @@ description: "virt-index-validate – Validate virt-builder index file"
 <p> Note that virt-index-validate can validate either the signed or unsigned index file (ie. either <i>index</i> or <i>index.asc</i>). It can only validate a local file, not a URL.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;compat-1.24.0</code></dt>
+<dt><code>--compat-1.24.0</code></dt>
 <dd> Check for compatibility with virt-builder 1.24.0. (Using this option implies <i>&#8211;compat-1.24.1</i>, so you don&#8217;t need to use both.) </dd>
 <p> In particular:</p>
 <dl>
@@ -30,7 +30,7 @@ description: "virt-index-validate – Validate virt-builder index file"
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;compat-1.24.1</code></dt>
+<dt><code>--compat-1.24.1</code></dt>
 <dd> Check for compatibility with virt-builder ≥ 1.24.1. </dd>
 <p> In particular:</p>
 <dl>
@@ -42,11 +42,10 @@ description: "virt-index-validate – Validate virt-builder index file"
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version number and exit.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> This program returns 0 if the index file validates, or non-zero if there was an error.</p>

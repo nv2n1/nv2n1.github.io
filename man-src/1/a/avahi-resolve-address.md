@@ -10,9 +10,9 @@ description: "avahi-resolve – Resolve one or more mDNS/DNS host name(s) to IP 
 
 <p> avahi-resolve &#8211; Resolve one or more mDNS/DNS host name(s) to IP address(es) (and vice versa) using the Avahi daemon </p>
 <h2>SYNOPSIS</h2>
-<p> <code>avahi-resolve &#8211;name </code><i>host-name &#8230;</i><code> </p>
+<p> <code>avahi-resolve --name </code><i>host-name &#8230;</i><code> </p>
 <p> avahi-resolve-host-name </code><i>host-name &#8230;</i><code> </p>
-<p> avahi-resolve &#8211;address </code><i>address &#8230;</i><code> </p>
+<p> avahi-resolve --address </code><i>address &#8230;</i><code> </p>
 <p> avahi-resolve-address </code><i>address &#8230;</i></p>
 <h2>DESCRIPTION</h2>
 <p> Resolve one or more mDNS/DNS host name(s) to IP address(es) (and vice versa) using the Avahi daemon.</p>
@@ -21,19 +21,19 @@ description: "avahi-resolve – Resolve one or more mDNS/DNS host name(s) to IP 
 <p> avahi-resolve-host-name is equivalent to avahi-resolve &#8211;name. </p>
 <p> avahi-resolve-address is equivalent to avahi-resolve &#8211;address.</p>
 <dl>
-<dt><code>-n | &#8211;name</code></dt>
+<dt><code>-n | --name</code></dt>
 <dd> Translate one or more fully qualified host names into addresses.</dd>
-<dt><code>-a | &#8211;address</code></dt>
+<dt><code>-a | --address</code></dt>
 <dd> Translate one or more addresses into fully qualified host names.</dd>
-<dt><code>-v | &#8211;verbose</code></dt>
+<dt><code>-v | --verbose</code></dt>
 <dd> Enable verbose mode.</dd>
 <dt><code>-6</code></dt>
 <dd> When resolving a host name, look for IPv6 addresses exclusively.</dd>
 <dt><code>-4</code></dt>
 <dd> When resolving a host name, look for IPv4 addresses exclusively.</dd>
-<dt><code>-h | &#8211;help</code></dt>
+<dt><code>-h | --help</code></dt>
 <dd> Show help.</dd>
-<dt><code>-V | &#8211;version</code></dt>
+<dt><code>-V | --version</code></dt>
 <dd> Show version information.</dd></dl>
 <h2>AUTHORS</h2>
 <p> The Avahi Developers &lt;avahi (at) lists (dot) freedesktop (dot) org&gt;; Avahi is available from <code><a rel="nofollow" href="http://avahi.org/">http://avahi.org/</a></code></p>

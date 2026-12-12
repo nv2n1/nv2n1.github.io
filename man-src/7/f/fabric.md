@@ -4,6 +4,7 @@ name: "fabric"
 section: "7"
 letter: "f"
 url: "/docs/linux/man/7-fabric/"
+description: "fabric - Fabric Interface Library"
 ---
 
 fabric - Fabric Interface Library

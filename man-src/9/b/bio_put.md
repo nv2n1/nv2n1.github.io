@@ -4,6 +4,7 @@ name: "bio_put"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bio_put/"
+description: "bio_put - release a reference to a bio"
 ---
 
 bio_put - release a reference to a bio
@@ -15,7 +16,7 @@ bio_put - release a reference to a bio
 <h2>Arguments</h2>
 
 <i>bio</i>
-<dl><dd></dd><dd>bio to release reference to</dd></dl>
+<dl><dd>bio to release reference to</dd></dl>
 
 <h2>Description</h2>
 

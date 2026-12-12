@@ -4,6 +4,7 @@ name: "mlx5dv_is_supported"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_is_supported/"
+description: "mlx5dv_is_supported - Check whether an RDMA device implemented by the mlx5 provider"
 ---
 
 mlx5dv_is_supported - Check whether an RDMA device implemented by the mlx5 provider 

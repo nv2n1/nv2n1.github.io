@@ -11,29 +11,29 @@ description: "mailx – send and receive Internet mail"
 <p> mailx - send and receive Internet mail </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt><code>mailx</code> [<code>-BDdEFintv~</code>] [<code>-s</code><i>&nbsp;<wbr>subject</i>] [<code>-a</code><i>&nbsp;<wbr>attachment</i> ] [<code>-c</code><i>&nbsp;<wbr>cc-addr</i>] [<code>-b</code><i>&nbsp;<wbr>bcc-addr</i>] [<code>-r</code><i>&nbsp;<wbr>from-addr</i>] [<code>-h</code><i>&nbsp;<wbr>hops</i>] [<code>-A</code><i>&nbsp;<wbr>account</i>] [<code>-S</code><i>&nbsp;<wbr>variable</i>[<code>=</code><i>value</i>]] <i>to-addr</i> . . . </dt>
-<dt><code>mailx</code> [<code>-BDdeEHiInNRv~</code>] [<code>-T</code><i>&nbsp;<wbr>name</i>] [<code>-A</code><i>&nbsp;<wbr>account</i>] [<code>-S</code><i>&nbsp;<wbr>variable</i>[<code>=</code><i>value</i>]] <code>-f</code> [<i>name</i>] </dt>
-<dt><code>mailx</code> [<code>-BDdeEinNRv~</code>] [<code>-A</code><i>&nbsp;<wbr>account</i>] [<code>-S</code><i>&nbsp;<wbr>variable</i>[<code>=</code><i>value</i>]] [<code>-u</code><i>&nbsp;<wbr>user</i>] </dt>
-<dd>  </dd></dl>
+<dt><code>mailx</code> [<code>-BDdEFintv~</code>] [<code>-s</code><i>&nbsp;subject</i>] [<code>-a</code><i>&nbsp;attachment</i> ] [<code>-c</code><i>&nbsp;cc-addr</i>] [<code>-b</code><i>&nbsp;bcc-addr</i>] [<code>-r</code><i>&nbsp;from-addr</i>] [<code>-h</code><i>&nbsp;hops</i>] [<code>-A</code><i>&nbsp;account</i>] [<code>-S</code><i>&nbsp;variable</i>[<code>=</code><i>value</i>]] <i>to-addr</i> . . . </dt>
+<dt><code>mailx</code> [<code>-BDdeEHiInNRv~</code>] [<code>-T</code><i>&nbsp;name</i>] [<code>-A</code><i>&nbsp;account</i>] [<code>-S</code><i>&nbsp;variable</i>[<code>=</code><i>value</i>]] <code>-f</code> [<i>name</i>] </dt>
+<dt><code>mailx</code> [<code>-BDdeEinNRv~</code>] [<code>-A</code><i>&nbsp;account</i>] [<code>-S</code><i>&nbsp;variable</i>[<code>=</code><i>value</i>]] [<code>-u</code><i>&nbsp;user</i>] </dt>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> <i>Mailx</i> is an intelligent mail processing system, which has </p>
 <dd> <p> a command syntax reminiscent of <i><a href="/docs/linux/man/1-ed/">ed</a></i>(1) with lines replaced by messages. It is based on Berkeley Mail 8.1, is intended to provide the functionality of the POSIX <code>mailx</code> command, and offers extensions for MIME, IMAP, POP3, SMTP, and S/MIME. <i>Mailx</i> provides enhanced features for interactive use, such as caching and disconnected operation for IMAP, message threading, scoring, and filtering. It is also usable as a mail batch language, both for sending and receiving mail. </p>
 <p> The following options are accepted: </p>
  </dd>
 <dl>
-<dt><code>-A</code><i>&nbsp;<wbr>name</i></dt>
+<dt><code>-A</code><i>&nbsp;name</i></dt>
 <dd> <p> Executes an <i>account</i> command (see below) for <i>name</i> after the startup files have been read. </p>
  </dd>
-<dt><code>-a</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-a</code><i>&nbsp;file</i></dt>
 <dd> <p> Attach the given file to the message. </p>
  </dd>
 <dt><code>-B</code></dt>
 <dd> <p> Make standard input and standard output line-buffered. </p>
  </dd>
-<dt><code>-b</code><i>&nbsp;<wbr>address</i></dt>
+<dt><code>-b</code><i>&nbsp;address</i></dt>
 <dd> <p> Send blind carbon copies to list. List should be a comma-separated list of names. </p>
  </dd>
-<dt><code>-c</code><i>&nbsp;<wbr>address</i></dt>
+<dt><code>-c</code><i>&nbsp;address</i></dt>
 <dd> <p> Send carbon copies to list of users. </p>
  </dd>
 <dt><code>-D</code></dt>
@@ -72,28 +72,28 @@ description: "mailx – send and receive Internet mail"
 <dt><code>-N</code></dt>
 <dd> <p> Inhibits the initial display of message headers when reading mail or editing a mail folder. </p>
  </dd>
-<dt><code>-q</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-q</code><i>&nbsp;file</i></dt>
 <dd> <p> Start the message with the contents of the specified file. May be given in send mode only. </p>
  </dd>
-<dt><code>-r</code><i>&nbsp;<wbr>address</i></dt>
+<dt><code>-r</code><i>&nbsp;address</i></dt>
 <dd> <p> Sets the <i>From</i> address. Overrides any <i>from</i> variable specified in environment or startup files. Tilde escapes are disabled. The <i>-r address</i> options are passed to the mail transfer agent unless SMTP is used. This option exists for compatibility only; it is recommended to set the <i>from</i> variable directly instead. </p>
  </dd>
 <dt><code>-R</code></dt>
 <dd> <p> Opens any folders read-only. </p>
  </dd>
-<dt><code>-s</code><i>&nbsp;<wbr>subject</i></dt>
+<dt><code>-s</code><i>&nbsp;subject</i></dt>
 <dd> <p> Specify subject on command line (only the first argument after the <i>-s</i> flag is used as a subject; be careful to quote subjects containing spaces). </p>
  </dd>
-<dt><code>-S</code><i>&nbsp;<wbr>variable</i>[<code>=</code><i>value</i>]</dt>
+<dt><code>-S</code><i>&nbsp;variable</i>[<code>=</code><i>value</i>]</dt>
 <dd> <p> Sets the internal option <i>variable</i> and, in case of a string option, assigns <i>value</i> to it. </p>
  </dd>
-<dt><code>-T</code><i>&nbsp;<wbr>name</i></dt>
+<dt><code>-T</code><i>&nbsp;name</i></dt>
 <dd> <p> Writes the `Message-Id:&#8216; and `Article-Id:&#8216; header fields of each message read in the file <i>name</i>. Implies <i>-I</i>. Compressed files are handled as described for the <i>folder</i> command below. </p>
  </dd>
 <dt><code>-t</code></dt>
 <dd> <p> The message to be sent is expected to contain a message header with `To:&#8216;, `Cc:&#8216;, or `Bcc:&#8216; fields giving its recipients. Recipients specified on the command line are ignored. </p>
  </dd>
-<dt><code>-u</code><i>&nbsp;<wbr>user</i></dt>
+<dt><code>-u</code><i>&nbsp;user</i></dt>
 <dd> <p> Reads the mailbox of the given user name. </p>
  </dd>
 <dt><code>-v</code></dt>
@@ -178,7 +178,7 @@ description: "mailx – send and receive Internet mail"
 <dd> <p> All messages that contain <i>string</i> in the subject field (case ignored). See also the <i>searchheaders</i> variable. If <i>string</i> is empty, the string from the previous specification of that type is used again. </p>
  </dd>
 <dt><i>address</i></dt>
-<dd> <p> All messages from <i>address</i>. By default, this is a case-sensitive search for the complete email address. If the <i>allnet</i> variable is set, only the local part of the addresses is evaluated for the comparison. Otherwise if the <i>showname</i> variable is set, a case-sensitive search for the complete real name of a sender is performed. The IMAP-style <code>(from&nbsp;<wbr></code><i>address)</i> expression can be used instead if substring matches are desired. </p>
+<dd> <p> All messages from <i>address</i>. By default, this is a case-sensitive search for the complete email address. If the <i>allnet</i> variable is set, only the local part of the addresses is evaluated for the comparison. Otherwise if the <i>showname</i> variable is set, a case-sensitive search for the complete real name of a sender is performed. The IMAP-style <code>(from&nbsp;</code><i>address)</i> expression can be used instead if substring matches are desired. </p>
  </dd>
 <dt><code>(</code><i>criterion</i><code>)</code></dt>
 <dd> <p> All messages that satisfy the given IMAP-style SEARCH <i>criterion</i>. This addressing mode is available with all types of folders; for folders not located on IMAP servers, or for servers unable to execute the SEARCH command, <i>mailx</i> will perform the search locally. Strings must be enclosed by double quotes `&quot;&#8216; in their entirety if they contain white space or parentheses; within the quotes, only backslash `\&#8216; is recognized as an escape character. All string searches are case-insensitive. When the description indicates that the `envelope&#8217; representation of an address field is used, this means that the search string is checked against both a list constructed as </p>
@@ -191,7 +191,7 @@ description: "mailx – send and receive Internet mail"
 <dd> <p> All messages that satisfy all of the given criteria. </p>
  </dd>
 <dt><code>(or</code><i> criterion1 criterion2</i><code>)</code></dt>
-<dd> <p> All messages that satisfy either <i>criterion1</i> or <i>criterion2</i>, or both. To connect more than two criteria using `or&#8217;, (or) specifications have to be nested using additional parentheses, as with `(or a&nbsp;<wbr>(or b c))&#8216;; `(or a b c)&#8216; means ((a or b) and c). For a simple `or&#8217; operation of independent criteria on the lowest nesting level, it is possible to achieve similar effects by using three separate criteria, as with `(a)&nbsp;<wbr>(b)&nbsp;<wbr>(c)&#8216;. </p>
+<dd> <p> All messages that satisfy either <i>criterion1</i> or <i>criterion2</i>, or both. To connect more than two criteria using `or&#8217;, (or) specifications have to be nested using additional parentheses, as with `(or a&nbsp;(or b c))&#8216;; `(or a b c)&#8216; means ((a or b) and c). For a simple `or&#8217; operation of independent criteria on the lowest nesting level, it is possible to achieve similar effects by using three separate criteria, as with `(a)&nbsp;(b)&nbsp;(c)&#8216;. </p>
  </dd>
 <dt><code>(not</code><i> criterion</i><code>)</code></dt>
 <dd> <p> All messages that do not satisfy <i>criterion</i>. </p>
@@ -377,7 +377,7 @@ description: "mailx – send and receive Internet mail"
 <dt><code>disconnect</code></dt>
 <dd> <p> (disco) If operating in online mode on an IMAP mailbox, switch to disconnected mode while retaining the mailbox status. See the description of the <i>disconnected</i> variable for more information. A list of messages may optionally be given as argument; the respective messages are then read into the cache before the connection is closed. Thus `disco *&#8216; makes the entire current mailbox available for disconnected use. </p>
  </dd>
-<dt><code>dp</code>&nbsp;<wbr>or <code>&nbsp;<wbr>dt</code></dt>
+<dt><code>dp</code>&nbsp;or <code>&nbsp;dt</code></dt>
 <dd> <p> Deletes the current message and prints the next message. If there is no next message, <i>mailx</i> says `<i>at EOF</i>&#8216;. </p>
  </dd>
 <dt><code>draft</code></dt>
@@ -468,7 +468,7 @@ description: "mailx – send and receive Internet mail"
 <dd> <p> Sends command strings directly to the current IMAP server. <i>Mailx</i> operates always in IMAP <i>selected state</i> on the current mailbox; commands that change this will produce undesirable results and should be avoided. Useful IMAP commands are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>create</code></dt>
 <dd> <p> Takes the name of an IMAP mailbox as an argument and creates it. </p>
@@ -631,7 +631,7 @@ description: "mailx – send and receive Internet mail"
 <dd> <p> Create a sorted representation of the current folder, and change the <i>next</i> command and the addressing modes such that they refer to messages in the sorted order. Message numbers are the same as in regular mode. If the <i>header</i> variable is set, a header summary in the new order is also printed. Possible sorting criteria are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>date</code></dt>
 <dd> <p> Sort the messages by their `Date:&#8216; field, that is by the time they were sent. </p>
@@ -866,7 +866,7 @@ description: "mailx – send and receive Internet mail"
 <dt><code>append</code></dt>
 <dd> <p> Causes messages saved in mbox to be appended to the end rather than prepended. This should always be set. </p>
  </dd>
-<dt><code>ask</code>&nbsp;<wbr>or <code>&nbsp;<wbr>asksub</code></dt>
+<dt><code>ask</code>&nbsp;or <code>&nbsp;asksub</code></dt>
 <dd> <p> Causes <i>mailx</i> to prompt for the subject of each message sent. If the user responds with simply a newline, no subject field will be sent. </p>
  </dd>
 <dt><code>askatend</code></dt>
@@ -903,7 +903,7 @@ description: "mailx – send and receive Internet mail"
 <dd> <p> Causes automatic display of a header summary after executing a <i>folder</i> command. </p>
  </dd>
 <dt><code>bsdcompat</code></dt>
-<dd> <p> Sets some cosmetical features to traditional BSD style; has the same affect as setting `askatend&#8217; and all other variables prefixed with `bsd&#8217;, setting prompt to `&amp;&nbsp;<wbr>&#8216;, and changing the default pager to <i>more</i>. </p>
+<dd> <p> Sets some cosmetical features to traditional BSD style; has the same affect as setting `askatend&#8217; and all other variables prefixed with `bsd&#8217;, setting prompt to `&amp;&nbsp;&#8216;, and changing the default pager to <i>more</i>. </p>
  </dd>
 <dt><code>bsdflags</code></dt>
 <dd> <p> Changes the letters printed in the first column of a header summary to traditional BSD style. </p>
@@ -924,7 +924,7 @@ description: "mailx – send and receive Internet mail"
 <dd> <p> Normally, the Bayesian junk mail filter bases its classifications on single word tokens extracted from messages. If this option is set, adjacent words are combined to pairs, which are then used as additional tokens. This usually improves the accuracy of the filter, but also increases the junk mail database five- to tenfold. </p>
  </dd>
 <dt><code>datefield</code></dt>
-<dd> <p> The date in a header summary is normally the date of the mailbox `From&nbsp;<wbr>&#8216; line of the message. If this variable is set, the date as given in the `Date:&#8216; header field is used, converted to local time. </p>
+<dd> <p> The date in a header summary is normally the date of the mailbox `From&nbsp;&#8216; line of the message. If this variable is set, the date as given in the `Date:&#8216; header field is used, converted to local time. </p>
  </dd>
 <dt><code>debug</code></dt>
 <dd> <p> Prints debugging messages and disables the actual delivery of messages. Unlike <i>verbose</i>, this option is intended for <i>mailx</i> development only. </p>
@@ -1087,7 +1087,7 @@ description: "mailx – send and receive Internet mail"
 <p> The string options include the following: </p>
 <dl>
 <dt><code>attrlist</code></dt>
-<dd> <p> A sequence of characters to print in the `attribute&#8217; column of a header summary, each for one type of messages in the following order: new, unread but old, new but read, read and old, saved, preserved, mboxed, flagged, answered, draft, killed, start of a collapsed thread, collapsed, classified as junk. The default is `NUROSPMFATK+-J&#8217;, or `NU&nbsp;<wbr>&nbsp;<wbr>*HMFATK+-J&#8217; if <i>bsdflags</i> or the <i>SYSV3</i> environment variable are set. </p>
+<dd> <p> A sequence of characters to print in the `attribute&#8217; column of a header summary, each for one type of messages in the following order: new, unread but old, new but read, read and old, saved, preserved, mboxed, flagged, answered, draft, killed, start of a collapsed thread, collapsed, classified as junk. The default is `NUROSPMFATK+-J&#8217;, or `NU&nbsp;&nbsp;*HMFATK+-J&#8217; if <i>bsdflags</i> or the <i>SYSV3</i> environment variable are set. </p>
  </dd>
 <dt><code>autobcc</code></dt>
 <dd> <p> Specifies a list of recipients to which a blind carbon copy of each outgoing message will be sent automatically. </p>
@@ -1145,83 +1145,83 @@ description: "mailx – send and receive Internet mail"
 <dd> <p> A format string to use for the header summary, similar to <i>printf</i> formats. A `%&#8216; character introduces a format specifier. It may be followed by a number indicating the field width. If the field is a number, the width may be negative, which indicates that it is to be left-aligned. Valid format specifiers are: </p>
 <table>
 <tr VALIGN=top>
-<td><code>%a&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
+<td><code>%a&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
 <td>Message attributes.
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>%c&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
+<td><code>%c&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
 <td>The score of the message.
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>%d&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
+<td><code>%d&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
 <td>The date when the message was received.
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>%e&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
+<td><code>%e&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
 <td>The indenting level in threaded mode.
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>%f&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
+<td><code>%f&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
 <td>The address of the message sender.
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>%i&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
+<td><code>%i&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
 <td>The message thread structure.
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>%l&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
+<td><code>%l&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
 <td>The number of lines of the message.
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>%m&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
+<td><code>%m&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
 <td>Message number.
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>%o&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
+<td><code>%o&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
 <td>The number of octets (bytes) in the message.
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>%s&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
+<td><code>%s&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
 <td>Message subject (if any).
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>%S&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
+<td><code>%S&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
 <td>Message subject (if any) in double quotes.
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>%t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
+<td><code>%t&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
 <td>The position in threaded/sorted order.
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>%&gt;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
+<td><code>%&gt;&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
 <td>A `&gt;&#8216; for the current message, otherwise ` &#8216;.
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>%&lt;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
+<td><code>%&lt;&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
 <td>A `&lt;&#8216; for the current message, otherwise ` &#8216;.
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>%%&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
+<td><code>%%&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
 <td>A `%&#8216; character.
 </td>
 </tr>
 </table>
  </dd>
-<dd> <p> The default is `%&gt;%a%m&nbsp;<wbr>%18f&nbsp;<wbr>%16d&nbsp;<wbr>%4l/%-5o&nbsp;<wbr>%i%s&#8217;, or `%&gt;%a%m&nbsp;<wbr>%20f&nbsp;<wbr>&nbsp;<wbr>%16d&nbsp;<wbr>%3l/%-5o&nbsp;<wbr>%i%S&#8217; if <i>bsdcompat</i> is set. </p>
+<dd> <p> The default is `%&gt;%a%m&nbsp;%18f&nbsp;%16d&nbsp;%4l/%-5o&nbsp;%i%s&#8217;, or `%&gt;%a%m&nbsp;%20f&nbsp;&nbsp;%16d&nbsp;%3l/%-5o&nbsp;%i%S&#8217; if <i>bsdcompat</i> is set. </p>
  </dd>
 <dt><code>hostname</code></dt>
 <dd> <p> Use this string as hostname when expanding local addresses instead of the value obtained from <i><a href="/docs/linux/man/2-uname/">uname</a></i>(2) and <i><a href="/docs/linux/man/3-getaddrinfo/">getaddrinfo</a></i>(3). </p>
@@ -1292,7 +1292,7 @@ description: "mailx – send and receive Internet mail"
 <dd> <p> POP3 servers may close the connection after a period of inactivity; the standard requires this to be at least 10 minutes, but practical experience may vary. Setting this variable to a numeric <i>value</i> greater than 0 causes a NOOP command to be sent each <i>value</i> seconds if no other operation is performed. </p>
  </dd>
 <dt><code>prompt</code></dt>
-<dd> <p> The string printed when a command is accepted. Defaults to `<code>?&nbsp;<wbr></code>&#8216;, or to `<code>&amp;&nbsp;<wbr></code>&#8216; if the <i>bsdcompat</i> variable is set. </p>
+<dd> <p> The string printed when a command is accepted. Defaults to `<code>?&nbsp;</code>&#8216;, or to `<code>&amp;&nbsp;</code>&#8216; if the <i>bsdcompat</i> variable is set. </p>
  </dd>
 <dt><code>quote</code></dt>
 <dd> <p> If set, <i>mailx</i> starts a replying message with the original message prefixed by the value of the variable <i>indentprefix</i>. Normally, a heading consisting of `Fromheaderfield wrote:&#8216; is printed before the quotation. If the string <i>noheading</i> is assigned to the <i>quote</i> variable, this heading is omitted. If the string <i>headers</i> is assigned, the headers selected by the ignore/retain commands are printed above the message body, thus <i>quote</i> acts like an automatic ~m command then. If the string <i>allheaders</i> is assigned, all headers are printed above the message body, and all MIME parts are included, thus <i>quote</i> acts like an automatic ~M command then. </p>
@@ -1321,7 +1321,7 @@ description: "mailx – send and receive Internet mail"
 <dd> <p> Pathname of the shell to use in the ! command and the ~! escape. A default shell is used if this option is not defined. </p>
  </dd>
 <dt><code>Sign</code></dt>
-<dd>  </dd>
+
 <dd> <p> A string for use with the <i>~A</i> command. </p>
  </dd>
 <dt><code>sign</code></dt>
@@ -1695,4 +1695,4 @@ description: "mailx – send and receive Internet mail"
 <p> <i>Mailx</i> immediately contacts the SMTP server (or <i>/usr/lib/sendmail</i>) even when operating in <i>disconnected</i> mode. It would not make much sense for <i>mailx</i> to defer outgoing mail since SMTP servers usually provide much more elaborated delay handling than <i>mailx</i> could perform as a client. Thus the recommended setup for sending mail in <i>disconnected</i> mode is to configure a local SMTP server such that it sends outgoing mail as soon as an external network connection is available again, i.e. to advise it to do that from a network startup script. </p>
 <p> The junk mail filter follows the concepts developed by Paul Graham in his articles, ``A Plan for Spam&#8217;&#8216;, August 2002, &lt;<a rel="nofollow" href="http://www.paulgraham.com/spam.html">http://www.paulgraham.com/spam.html</a>&gt;, and ``Better Bayesian Filtering&#8217;&#8216;, January 2003, &lt;<a rel="nofollow" href="http://www.paulgraham.com/better.html">http://www.paulgraham.com/better.html</a>&gt;. Chained tokens are due to a paper by Jonathan A. Zdziarski, ``Advanced Language Classification using Chained Tokens&#8217;&#8216;, February 2004, &lt;<a rel="nofollow" href="http://www.nuclearelephant.com/papers/chained.html">http://www.nuclearelephant.com/papers/chained.html</a>&gt;. </p>
 <p> A <i>mail</i> command appeared in Version 1 AT&amp;T Unix. Berkeley Mail was written in 1978 by Kurt Shoens. This man page is derived from from The Mail Reference Manual originally written by Kurt Shoens. <i>Heirloom Mailx</i> enhancements are maintained and documented by Gunnar Ritter. </p>
-<p> Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1, 2003 Edition, Standard for Information Technology --- Operating System Interface (POSIX), The Open Group Base Specifications Issue 6, Copyright &#169; 2001-2003 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at <a rel="nofollow" href="http://www.opengroup.org/unix/online.html">http://www.opengroup.org/unix/online.html</a>&nbsp;<wbr>. Redistribution of this material is permitted so long as this notice remains intact. </p>
+<p> Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1, 2003 Edition, Standard for Information Technology --- Operating System Interface (POSIX), The Open Group Base Specifications Issue 6, Copyright &#169; 2001-2003 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at <a rel="nofollow" href="http://www.opengroup.org/unix/online.html">http://www.opengroup.org/unix/online.html</a>&nbsp;. Redistribution of this material is permitted so long as this notice remains intact. </p>

@@ -24,7 +24,7 @@ description: "ilauplo.f –"
  ILAUPLO returns an INTEGER. If ILAUPLO &lt; 0, then the input is not
  a character indicating an upper- or lower-triangular matrix.
  Otherwise ILAUPLO returns the constant value corresponding to UPLO.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

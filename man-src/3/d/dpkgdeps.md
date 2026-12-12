@@ -4,6 +4,7 @@ name: "dpkgdeps"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgdeps/"
+description: "Dpkg::Deps - parse and manipulate dependencies of Debian packages"
 ---
 
 Dpkg::Deps - parse and manipulate dependencies of Debian packages 
@@ -20,7 +21,7 @@ Dpkg::Deps - parse and manipulate dependencies of Debian packages
 </dt><dd>This function concatenates multiple dependency lines into a single line, joining them with ``, '' if appropriate, and always returning a valid string.
 </dd><dt>my $dep = deps_parse($line, %options)
 </dt><dd>This function parses the dependency line and returns an object, either a Dpkg::Deps::AND or a Dpkg::Deps::Union. Various options can alter the behaviour of that function.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>use_arch (defaults to 1)
+</dd><dl COMPACT><dl COMPACT><dt>use_arch (defaults to 1)
 </dt><dd>Take into account the architecture restriction part of the dependencies. Set to 0 to completely ignore that information.
 </dd><dt>host_arch (defaults to the current architecture)
 </dt><dd>Define the host architecture. By default it uses <i>Dpkg::Arch::get_host_arch()</i> to identify the proper architecture.
@@ -39,7 +40,7 @@ Dpkg::Deps - parse and manipulate dependencies of Debian packages
 </dd><dt>union (defaults to 0)
 </dt><dd>If set to 1, returns a Dpkg::Deps::Union instead of a Dpkg::Deps::AND. Use this when parsing non-dependency fields like Conflicts.
 </dd><dt>build_dep (defaults to 0)
-</dt><dd>If set to 1, allow build-dep only arch qualifiers, that is ":native". This should be set whenever working with build-deps.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt>my $bool = deps_iterate($deps, $callback_func)
+</dt><dd>If set to 1, allow build-dep only arch qualifiers, that is ":native". This should be set whenever working with build-deps.</dd></dl></dl><dl COMPACT></dl><dt>my $bool = deps_iterate($deps, $callback_func)
 </dt><dd>This function visits all elements of the dependency object, calling the callback function for each element. 
 
  The callback function is expected to return true when everything is fine, or false if something went wrong, in which case the iteration will stop. 
@@ -56,7 +57,7 @@ Dpkg::Deps - parse and manipulate dependencies of Debian packages
 </dd><dt>$dep-&gt;<i>get_deps()</i>
 </dt><dd>Returns a list of sub-dependencies. For Dpkg::Deps::Simple it returns itself.
 </dd><dt>$dep-&gt;output([$fh])
-</dt><dd></dd><dt>&quot;$dep&quot;
+</dt><dt>&quot;$dep&quot;
 </dt><dd>Returns a string representing the dependency. If <tt>$fh</tt> is set, it prints the string to the filehandle.
 </dd><dt>$dep-&gt;implies($other_dep)
 </dt><dd>Returns 1 when <tt>$dep</tt> implies <tt>$other_dep</tt>. Returns 0 when <tt>$dep</tt> implies NOT($other_dep). Returns undef when there's no implication. <tt>$dep</tt> and <tt>$other_dep</tt> do not need to be of the same type.
@@ -102,7 +103,7 @@ Dpkg::Deps - parse and manipulate dependencies of Debian packages
 <dl COMPACT><dt>$union-&gt;output([$fh])
 </dt><dd>The output method uses ``, '' to join the list of relationships.
 </dd><dt>$union-&gt;implies($other_dep)
-</dt><dd></dd><dt>$union-&gt;get_evaluation($other_dep)
+</dt><dt>$union-&gt;get_evaluation($other_dep)
 </dt><dd>Those methods are not meaningful for this object and always return undef.
 </dd><dt>$union-&gt;simplify_deps($facts)
 </dt><dd>The simplication is done to generate an union of all the relationships. It uses <tt>$simple_dep</tt>-&gt;merge_union($other_dep) to get its job done.</dd></dl><h3>Dpkg::Deps::KnownFacts</h3>This object represents a list of installed packages and a list of virtual packages provided (by the set of installed packages).

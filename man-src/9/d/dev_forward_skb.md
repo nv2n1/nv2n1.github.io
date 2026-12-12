@@ -4,6 +4,7 @@ name: "dev_forward_skb"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_forward_skb/"
+description: "dev_forward_skb - loopback an skb to another netif"
 ---
 
 dev_forward_skb - loopback an skb to another netif
@@ -15,7 +16,7 @@ dev_forward_skb - loopback an skb to another netif
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>destination network device</dd></dl>
+<dl><dd>destination network device</dd></dl>
  
 
  <i>skb</i>

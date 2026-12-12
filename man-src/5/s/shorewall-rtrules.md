@@ -14,12 +14,12 @@ description: "rtrules – Shorewall Routing Rules file"
 <h2>Description</h2>
 <dd>Entries in this file cause traffic to be routed to one of the providers listed in m[blue]<code>shorewall-providers</code>m[][1](5). </dd>
 <p> The columns in the file are as follows. </p>
-<p> <code>SOURCE</code> (Optional) &#8211; {<code>&#8211;</code>|[&amp;]<i>interface</i>|<i>address</i>|<i>interface</i>:<i>address</i>}</p>
+<p> <code>SOURCE</code> (Optional) &#8211; {<code>--</code>|[&amp;]<i>interface</i>|<i>address</i>|<i>interface</i>:<i>address</i>}</p>
 <dl>
 <dd>An ip <i>address</i> (network or host) that matches the source IP address in a packet. May also be specified as an <i>interface</i> name optionally followed by &quot;:&quot; and an address. If the device <code>lo</code> is specified, the packet must originate from the firewall itself. </dd>
 <p> Beginning with Shorewall 4.5.0, you may specify &amp;<i>interface</i> in this column to indicate that the source is the primary IP address of the named interface. </p>
 <p> Beginning with Shorewall 4.6.8, you may specify a comma-separated list of addresses in this column.</dl>
-<p> <code>DEST</code> (Optional) &#8211; {<code>&#8211;</code>|<i>address</i>}</p>
+<p> <code>DEST</code> (Optional) &#8211; {<code>--</code>|<i>address</i>}</p>
 <dl>
 <dd>An ip address (network or host) that matches the destination IP address in a packet. </dd>
 <p> If you choose to omit either <code>SOURCE</code> or <code>DEST</code>, place &quot;-&quot; in that column. Note that you may not omit both <code>SOURCE</code> and <code>DEST</code>. </p>
@@ -40,7 +40,7 @@ description: "rtrules – Shorewall Routing Rules file"
 <dl>
 <dd>After ISP interface rules but before &#8216;default&#8217; rule.</dd></dl>
 <p> Beginning with Shorewall 5.0.2, the priority may be followed optionally by an exclaimation mark (&quot;!&quot;). This causes the rule to remain in place if the interface is disabled.</dl>
-<p> <code>MARK &#8211; {-|</code><i>mark</i><code>[/</code><i>mask</i><code>]}</code></p>
+<p> <code>MARK -- {-|</code><i>mark</i><code>[/</code><i>mask</i><code>]}</code></p>
 <dl>
 <dd>Optional &#8212; added in Shorewall 4.4.25. For this rule to be applied to a packet, the packet&#8217;s mark value must match the <i>mark</i> when logically anded with the <i>mask</i>. If a <i>mask</i> is not supplied, Shorewall supplies a suitable provider mask.</dd></dl>
 <h2>Examples</h2>

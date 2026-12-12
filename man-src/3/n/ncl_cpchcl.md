@@ -4,6 +4,7 @@ name: "ncl_cpchcl"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpchcl/"
+description: "CPCHCL - Called by the Conpack routines CPCLDM and CPCLDR. The default version does nothing. A user-written version may be supplied to provide control as..."
 ---
 
 CPCHCL - Called by the Conpack routines CPCLDM and CPCLDR. The default version does nothing. A user-written version may be supplied to provide control as contour lines are drawn. 

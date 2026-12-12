@@ -23,7 +23,7 @@ ZPTSV computes the solution to system of linear equations A * X = B for PT matri
  matrix, and X and B are N-by-NRHS matrices.
  A is factored as A = L*D*L**H, and the factored form of A is then
  used to solve the system of equations.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -60,7 +60,7 @@ ZPTSV computes the solution to system of linear equations A * X = B for PT matri
  positive definite, and the solution has not been
  computed. The factorization has not been completed
  unless i = N.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

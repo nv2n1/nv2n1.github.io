@@ -13,8 +13,7 @@ description: "irq_get_next_irq – get next allocated irq number"
 <h2>Arguments</h2>
 <p><i>offset</i></p>
 <dl>
-<dd>
-</dd><dd>where to start the search</dd></dl>
+<dd>where to start the search</dd></dl>
 <h2>Description</h2>
 <p>Returns next irq number after offset or nr_irqs if none is found.</p>
 <h2>Authors</h2>

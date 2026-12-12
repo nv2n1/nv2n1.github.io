@@ -78,7 +78,7 @@ L /tmp/foobar - - - - /dev/null</pre>
 <p> <i>Z</i></p>
 <dl>
 <dd>Recursively set the access mode, group and user, and restore the SELinux security context of a file or directory if it exists, as well as of its subdirectories and the files contained therein (if applicable). Lines of this type accept shell-style globs in place of normal path names.</dd></dl>
-<p> If the exclamation mark is used, this line is only safe of execute during boot, and can break a running system. Lines without the exclamation mark are presumed to be safe to execute at any time, e.g. on package upgrades. <code>systemd-tmpfiles</code> will execute line with an exclamation mark only if option <code>&#8211;boot</code> is given. </p>
+<p> If the exclamation mark is used, this line is only safe of execute during boot, and can break a running system. Lines without the exclamation mark are presumed to be safe to execute at any time, e.g. on package upgrades. <code>systemd-tmpfiles</code> will execute line with an exclamation mark only if option <code>--boot</code> is given. </p>
 <p> For example: </p>
 <dl>
 <dd>
@@ -87,7 +87,7 @@ d /tmp/.X11-unix 1777 root root 10d
 # Unlink the X11 lock files
 r! /tmp/.X[0-9]*-lock</pre>
 </dd></dl>
-<p> The second line in contrast to the first one would break a running system, and will only be executed with <code>&#8211;boot</code>.</p>
+<p> The second line in contrast to the first one would break a running system, and will only be executed with <code>--boot</code>.</p>
 <h3>Path</h3>
 <p>The file system path specification supports simple specifier expansion. The following expansions are understood: </p>
 <p> <code>Table 1. Specifiers available</code> </p>
@@ -138,7 +138,7 @@ r! /tmp/.X[0-9]*-lock</pre>
 <p>The date field, when set, is used to decide what files to delete when cleaning. If a file or directory is older than the current time minus the age field, it is deleted. The field format is a series of integers each followed by one of the following postfixes for the respective time units: </p>
 <p> <i>s</i>, <i>min</i>, <i>h</i>, <i>d</i>, <i>w</i>, <i>ms</i>, <i>m</i>, <i>us</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> If multiple integers and units are specified, the time values are summed up. If an integer is given without a unit, s is assumed. </p>
 <p> When the age is set to zero, the files are cleaned unconditionally. </p>
 <p> The age field only applies to lines starting with <i>d</i>, <i>D</i>, and <i>x</i>. If omitted or set to &quot;-&quot;, no automatic clean-up is done. </p>
@@ -146,14 +146,14 @@ r! /tmp/.X[0-9]*-lock</pre>
 <h3>Argument</h3>
 <p>For <i>L</i> lines determines the destination path of the symlink. For <i>c</i>, <i>b</i> determines the major/minor of the device node, with major and minor formatted as integers, separated by &quot;:&quot;, e.g. &quot;1:3&quot;. For <i>f</i>, <i>F</i>, and <i>w</i> may be used to specify a short string that is written to the file, suffixed by a newline. For <i>C</i>, specifies the source file or directory. Ignored for all other lines.</p>
 <h2>Example</h2>
-<p><code>Example 1.&nbsp;<wbr>/etc/tmpfiles.d/screen.conf example</code> </p>
+<p><code>Example 1.&nbsp;/etc/tmpfiles.d/screen.conf example</code> </p>
 <p> <code>screen</code> needs two directories created at boot with specific modes and ownership. </p>
 <dl>
 <dd>
 <pre>d /run/screens 1777 root root 10d
 d /run/uscreens 0755 root root 10d12h</pre>
 </dd></dl>
-<p> <code>Example 2.&nbsp;<wbr>/etc/tmpfiles.d/abrt.conf example</code> </p>
+<p> <code>Example 2.&nbsp;/etc/tmpfiles.d/abrt.conf example</code> </p>
 <p> <code>abrt</code> needs a directory created at boot with specific mode and ownership and its content should be preserved. </p>
 <dl>
 <dd>

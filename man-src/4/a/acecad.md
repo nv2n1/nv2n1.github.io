@@ -13,7 +13,7 @@ description: "acecad – Acecad Flair input driver"
  <code> Identifier N&#8217;34&#8217;</code><i>idevname</i><code>N&#8217;34&#8217;</code><br/>
  <code> Driver N&#8217;34&#8217;acecadN&#8217;34&#8217;</code><br/>
  <code> Option N&#8217;34&#8217;DeviceN&#8217;34&#8217; N&#8217;34&#8217;</code><i>devpath</i><code>N&#8217;34&#8217;</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&#8230;<br/>
+ &nbsp;&nbsp;&#8230;<br/>
  <code>EndSection</code></p>
 <h2>Description</h2>
 <p><code>acecad </code> is an Xorg input driver for Acecad Flair devices&#8230; </p>

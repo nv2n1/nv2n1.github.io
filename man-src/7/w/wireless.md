@@ -49,9 +49,9 @@ description: "wireless – Wireless Tools and Wireless Extensions"
 <dd><i>/etc/pcmcia/wireless.opts</i></dd>
 <dt><code>Form :</code></dt>
 <dd>*,*,*,*) </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ESSID=&quot;Home&quot; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;MODE=&quot;Ad-Hoc&quot; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;;;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;ESSID=&quot;Home&quot; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;MODE=&quot;Ad-Hoc&quot; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;;;</p>
 <dt><code>See also :</code></dt>
 <dd><i>/etc/pcmcia/wireless</i><br/>
  File <i>PCMCIA.txt</i> part of Wireless Tools package</dd></dl>

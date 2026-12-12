@@ -22,11 +22,11 @@ description: "gdl – GNU Data Language incremental compiler"
 <p> A vast part of GDL library routines is implemented using open-source libraries including GSL, plPlot, and optionally: readline, FFTW, Eigen3, ImageMagick, netCDF, HDF4, HDF5, libproj4, UDUNITS-2, libps and others.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help (or -h)</code></dt>
+<dt><code>--help (or -h)</code></dt>
 <dd> Show summary of options</dd>
-<dt><code>&#8211;version (or -v, -V)</code></dt>
+<dt><code>--version (or -v, -V)</code></dt>
 <dd> Show version of program</dd>
-<dt><code>&#8211;quiet (or -quiet, -q)</code></dt>
+<dt><code>--quiet (or -quiet, -q)</code></dt>
 <dd> Suppress welcome messages</dd>
 <dt><code>-arg value</code></dt>
 <dd> Tells COMMAND_LINE_ARGS() to report the following argument (may be specified more than once)</dd>
@@ -36,7 +36,7 @@ description: "gdl – GNU Data Language incremental compiler"
 <dd> Execute given statement and exit (last occurance taken into account only, executed after startup file, may not be specified together with batch files)</dd>
 <dt><code>-pref=/path/to/PreferenceFile</code></dt>
 <dd> (only partially working now) setting using external text file few variables including default preferences (e.g. X11 Windows Size)</dd>
-<dt><code>&#8211;fakerelease version</code></dt>
+<dt><code>--fakerelease version</code></dt>
 <dd> setting !VERSION.RELASE to that value. !VERSION.RELASE is often tested by procedures to decide whether some function or option should be used. It is sometimes possible to use this option to fool a procedure that request a specific value of !VERSION.RELEASE</dd>
 <dt>The -demo, -em, -novm, -queue, -rt, -ulicense and -vm options</dt>
 <dd> are ignored for compatibility with IDL.</dd>

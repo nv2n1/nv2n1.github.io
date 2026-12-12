@@ -4,6 +4,7 @@ name: "truncate_pagecache"
 section: "9"
 letter: "t"
 url: "/docs/linux/man/9-truncate_pagecache/"
+description: "truncate_pagecache - unmap and remove pagecache that has been truncated"
 ---
 
 truncate_pagecache - unmap and remove pagecache that has been truncated
@@ -15,7 +16,7 @@ truncate_pagecache - unmap and remove pagecache that has been truncated
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>inode</dd></dl>
+<dl><dd>inode</dd></dl>
  
 
  <i>newsize</i>

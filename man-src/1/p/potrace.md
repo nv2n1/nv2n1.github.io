@@ -21,11 +21,11 @@ potrace[options][filename...]
 <p> The following options are supported. Dimensions (arguments of type <i>dim</i>) can have optional units, e.g. 6.5in, 15cm, 100pt. The default unit is inches (or centimeters, if this was configured at compile time, see COMPILE TIME CONFIGURATION below). For pixel-based output formats such as PGM, DXF, GeoJSON, and Gimppath, the default unit is pixels.</p>
 <h3>General options:</h3>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> print help message and exit.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> print version info and exit. This also shows the defaults that were compiled into this version of <code>potrace</code>.</dd>
-<dt><code>-l, &#8211;license</code></dt>
+<dt><code>-l, --license</code></dt>
 <dd> print license info and exit.</dd></dl>
 <h3>Input/output options:</h3>
 <dl>
@@ -40,26 +40,26 @@ potrace[options][filename...]
 <dl>
 <dt><code>-b </code><i>name</i>, &#8211;backend <i>name</i></dt>
 <dd> Select backend by name, where <i>name</i> is one of eps, postscript, ps, pdf, pdfpage, svg, dxf, geojson, pgm, gimppath, xfig. Backend names can be abbreviated by a prefix as long as it is unambiguous. Backend names are case insensitive.</dd>
-<dt><code>-e, &#8211;eps, -b eps, &#8211;backend eps</code></dt>
+<dt><code>-e, --eps, -b eps, --backend eps</code></dt>
 <dd> EPS backend (default). The output is an encapsulated PostScript file. This is a single-page, variable-sized, dimension-based backend.</dd>
-<dt><code>-p, &#8211;postscript, -b ps, &#8211;backend ps</code></dt>
+<dt><code>-p, --postscript, -b ps, --backend ps</code></dt>
 <dd> PostScript backend. The output is a PostScript file. This is a multi-page, fixed-size, dimension-based backend. If the input consists of multiple bitmaps, they are each rendered on a separate page.</dd>
-<dt><code>-b pdf, &#8211;backend pdf</code></dt>
+<dt><code>-b pdf, --backend pdf</code></dt>
 <dd> PDF backend. The output is a file in the Portable Document Format. If the input consists of multiple bitmaps, they are each rendered on a separate page. This is a multi-page, variable-sized, dimension-based backend.</dd>
-<dt><code>-b pdfpage, &#8211;backend pdfpage</code></dt>
+<dt><code>-b pdfpage, --backend pdfpage</code></dt>
 <dd> The PDFPage backend is like the PDF backend, except that it is fixed-size like the PostScript backend.</dd>
-<dt><code>-s, &#8211;svg, -b svg, &#8211;backend svg</code></dt>
+<dt><code>-s, --svg, -b svg, --backend svg</code></dt>
 <dd> SVG backend. The output is a Scalable Vector Graphics (SVG) file. This is a single-page, variable-sized, dimension-based backend. Note that unless the <code>-r</code> option is given, the resolution of the input bitmap is assumed to be 72dpi.</dd>
-<dt><code>-b dxf, &#8211;backend dxf</code></dt>
+<dt><code>-b dxf, --backend dxf</code></dt>
 <dd> DXF backend. The output is a file in the Drawing Interchange Format (DXF). In this backend, all Bezier curves are approximated by piecewise circular arcs; this is suitable for processing in CAD software or for machining applications using CNC tools. This is a single-page, variable-sized, pixel-based backend. The <code>-u</code> option has no effect for this backend.</dd>
-<dt><code>-b geojson, &#8211;backend geojson</code></dt>
+<dt><code>-b geojson, --backend geojson</code></dt>
 <dd> GeoJSON backend. The output is a file in the format used by some applications processing geographical data. In this backend, all Bezier curves are approximated by 8 straight line segments. This is a single-page, variable-sized, pixel-based backend. The <code>-u</code> option has no effect for this backend.</dd>
-<dt><code>-g, &#8211;pgm, -b pgm, &#8211;backend pgm</code></dt>
+<dt><code>-g, --pgm, -b pgm, --backend pgm</code></dt>
 <dd> PGM backend. The output is a portable greymap (PGM) file. It is a convenient backend for antialiasing a bitmap image. This is a multi-page, variable-sized, pixel-based backend. If the input consists of more than one image, the images are concatenated in the output.</dd>
-<dt><code>-b gimppath, &#8211;backend gimppath</code></dt>
-<dd> Gimppath backend. This backend produces output suitable to be imported as a path by the GNU Image Manipulation Program (Gimp) (in the Layers, Channels &amp; Paths dialog, select Paths, then right-click and select Import Path). The output is actually an SVG file. The differences to the SVG backend are: the <code>&#8211;opaque</code> option has no effect, the <code>&#8211;flat</code> option is always on, and the dimensions are pixel-based. This is a single-page, variable-sized, pixel-based backend.</dd>
-<dt><code>-b xfig, &#8211;backend xfig</code></dt>
-<dd> XFig backend. This is a single-page, fixed-size, dimension-based backend. The output is a file in the XFig format. Note that XFig uses X-splines instead of Bezier curves, thus it is not possible to translate the output of <code>potrace</code> into the XFig format with absolute accuracy. This backend does a reasonable approximation using two control points for each Bezier curve segment. The <code>-u</code> option has no effect for this backend, because control points are always rounded to the nearest 1/1200 of an inch in XFig. Curve optimization is disabled. Implies <code>&#8211;opaque</code>.</dd></dl>
+<dt><code>-b gimppath, --backend gimppath</code></dt>
+<dd> Gimppath backend. This backend produces output suitable to be imported as a path by the GNU Image Manipulation Program (Gimp) (in the Layers, Channels &amp; Paths dialog, select Paths, then right-click and select Import Path). The output is actually an SVG file. The differences to the SVG backend are: the <code>--opaque</code> option has no effect, the <code>--flat</code> option is always on, and the dimensions are pixel-based. This is a single-page, variable-sized, pixel-based backend.</dd>
+<dt><code>-b xfig, --backend xfig</code></dt>
+<dd> XFig backend. This is a single-page, fixed-size, dimension-based backend. The output is a file in the XFig format. Note that XFig uses X-splines instead of Bezier curves, thus it is not possible to translate the output of <code>potrace</code> into the XFig format with absolute accuracy. This backend does a reasonable approximation using two control points for each Bezier curve segment. The <code>-u</code> option has no effect for this backend, because control points are always rounded to the nearest 1/1200 of an inch in XFig. Curve optimization is disabled. Implies <code>--opaque</code>.</dd></dl>
 <h3>Algorithm options:</h3>
 <p> For more detailed information on these options, see TECHNICAL DOCUMENTATION below.</p>
 <dl>
@@ -69,7 +69,7 @@ potrace[options][filename...]
 <dd> suppress speckles of up to this many pixels.</dd>
 <dt><code>-a </code><i>n</i>, &#8211;alphamax <i>n</i></dt>
 <dd> set the corner threshold parameter. The default value is 1. The smaller this value, the more sharp corners will be produced. If this parameter is 0, then no smoothing will be performed and the output is a polygon. If this parameter is greater than 4/3, then all corners are suppressed and the output is completely smooth.</dd>
-<dt><code>-n, &#8211;longcurve</code></dt>
+<dt><code>-n, --longcurve</code></dt>
 <dd> turn off curve optimization. Normally <code>potrace</code> tries to join adjacent Bezier curve segments when this is possible. This option disables this behavior, resulting in a larger file size.</dd>
 <dt><code>-O </code><i>n</i>, &#8211;opttolerance <i>n</i></dt>
 <dd> set the curve optimization tolerance. The default value is 0.2. Larger values allow more consecutive Bezier curve segments to be joined together in a single segment, at the expense of accuracy.</dd>
@@ -103,32 +103,32 @@ potrace[options][filename...]
 <dd> set the top margin. See <code>-M</code> for details.</dd>
 <dt><code>-B </code><i>dim</i>, &#8211;bottommargin <i>dim</i></dt>
 <dd> set the bottom margin. See <code>-M</code> for details.</dd>
-<dt><code>&#8211;tight</code></dt>
-<dd> remove whitespace around the image before scaling and margins are applied. If this option is given, calculations of the width, height, and margins are based on the actual vector outline, rather than on the outer dimensions of the input pixmap, which is the default. In particular, the <code>&#8211;tight</code> option can be used to remove any existing margins from the input image. See the file placement.pdf for a more detailed illustration.</dd></dl>
+<dt><code>--tight</code></dt>
+<dd> remove whitespace around the image before scaling and margins are applied. If this option is given, calculations of the width, height, and margins are based on the actual vector outline, rather than on the outer dimensions of the input pixmap, which is the default. In particular, the <code>--tight</code> option can be used to remove any existing margins from the input image. See the file placement.pdf for a more detailed illustration.</dd></dl>
 <h3>Color options:</h3>
 <p> These options are only supported by certain backends. The DXF and GeoJSON backends do not support color.</p>
 <dl>
 <dt><code>-C </code><i>#rrggbb</i>, &#8211;color <i>#rrggbb</i></dt>
 <dd> set the foreground color of the output image. The default is black.</dd>
-<dt><code>&#8211;fillcolor </code><i>#rrggbb</i></dt>
-<dd> set the fill color of the output image, i.e., the color of the &quot;white&quot; parts that are enclosed by &quot;black&quot; parts. The default is to leave these parts transparent. Implies <code>&#8211;opaque</code>. Please note that this option sets the background color; to set the foreground color, use <code>&#8211;color</code> instead.</dd>
-<dt><code>&#8211;opaque</code></dt>
+<dt><code>--fillcolor </code><i>#rrggbb</i></dt>
+<dd> set the fill color of the output image, i.e., the color of the &quot;white&quot; parts that are enclosed by &quot;black&quot; parts. The default is to leave these parts transparent. Implies <code>--opaque</code>. Please note that this option sets the background color; to set the foreground color, use <code>--color</code> instead.</dd>
+<dt><code>--opaque</code></dt>
 <dd> fill in the white parts of the image opaquely, instead of leaving them transparent. This only applies to interior white parts, i.e., those that are enclosed inside a black outline. Opaqueness is always in effect for the XFig backend.</dd></dl>
 <h3>SVG options:</h3>
 <dl>
-<dt><code>&#8211;group</code></dt>
+<dt><code>--group</code></dt>
 <dd> for SVG output, try to group related paths together. Each path is grouped together with all paths that are contained inside it, so that they can be moved around as a unit with an SVG editor. This makes coloring individual components slightly more cumbersome, and thus it is not the default.</dd>
-<dt><code>&#8211;flat</code></dt>
-<dd> for SVG output, put the entire image into a single path. This makes it impossible to color the components individually, and thus it is not the default. But the resulting SVG file can be more easily imported by some applications such as Gimp. In fact, the Gimppath backend is a variation of the SVG backend with the <code>&#8211;flat</code> option and pixel-based scaling. The <code>&#8211;flat</code> option has no effect if <code>&#8211;opaque</code> has been selected.</dd></dl>
+<dt><code>--flat</code></dt>
+<dd> for SVG output, put the entire image into a single path. This makes it impossible to color the components individually, and thus it is not the default. But the resulting SVG file can be more easily imported by some applications such as Gimp. In fact, the Gimppath backend is a variation of the SVG backend with the <code>--flat</code> option and pixel-based scaling. The <code>--flat</code> option has no effect if <code>--opaque</code> has been selected.</dd></dl>
 <h3>PostScript/EPS/PDF options:</h3>
 <dl>
-<dt><code>-c, &#8211;cleartext</code></dt>
+<dt><code>-c, --cleartext</code></dt>
 <dd> do not compress the output. This option disables the use of compression filters in the PostScript and PDF output. In the PostScript backend, if <code>-c</code> and <code>-q</code> are used together, the resulting output can be easily read by other programs or even by humans.</dd>
-<dt><code>-2, &#8211;level2</code></dt>
+<dt><code>-2, --level2</code></dt>
 <dd> use PostScript level 2 compression (default). The resulting file size is ca. 40% smaller than if the <code>-c</code> option is used.</dd>
-<dt><code>-3, &#8211;level3</code></dt>
+<dt><code>-3, --level3</code></dt>
 <dd> use PostScript level 3 compression, if available. This gives slightly smaller files than using <code>-2</code>, but the resulting files may not print on older PostScript level 2 printers. If support for PostScript level 3 compression has been disabled at compile time, a warning message is printed and level 2 compression is used instead.</dd>
-<dt><code>-q, &#8211;longcoding</code></dt>
+<dt><code>-q, --longcoding</code></dt>
 <dd> turn off optimized numerical coding in PostScript output. Normally, <code>potrace</code> uses a very compact numerical format to represent Bezier curves in PostScript, taking advantage of existing redundancy in the curve parameters. This option disables this behavior, resulting in longer, but more readable output (particularly if the <code>-c</code> option is also used).</dd></dl>
 <h3>PGM options:</h3>
 <dl>
@@ -139,13 +139,13 @@ potrace[options][filename...]
 <dt><code>-k </code><i>n</i>, &#8211;blacklevel <i>n</i></dt>
 <dd> set the threshold level for converting input images to bitmaps. The <code>potrace</code> algorithm expects a bitmap, thus all pixels of the input images are converted to black or white before processing begins. Pixels whose brightness is less than <i>n</i> are converted to black, all other pixels to white. Here <i>n</i> is a number between 0 and 1. One case is treated specially: if the input is in an indexed color format with exactly 2 colors, then the blacklevel is ignored and the darker of the two colors is mapped to black. </dd>
 <p> Note: the method used by <code>potrace</code> for converting greymaps to bitmaps is very crude; much better results can be obtained if a separate program, such as <code><a href="/docs/linux/man/1-mkbitmap/">mkbitmap</a></code>(1), is used for this purpose. In particular, <code><a href="/docs/linux/man/1-mkbitmap/">mkbitmap</a></code>(1), which is distributed with <code>potrace</code>, has the ability to scale and interpolate the image before thresholding, which results in much better preservation of detail.</p>
-<dt><code>-i, &#8211;invert</code></dt>
+<dt><code>-i, --invert</code></dt>
 <dd> invert the input bitmap before processing.</dd></dl>
 <h3>Progress bar options:</h3>
 <dl>
-<dt><code>&#8211;progress</code></dt>
+<dt><code>--progress</code></dt>
 <dd> display a progress bar for each bitmap that is processed. This is useful for interactive use. The default behavior is not to show any progress information.</dd>
-<dt><code>&#8211;tty </code><i>mode</i></dt>
+<dt><code>--tty </code><i>mode</i></dt>
 <dd> set the terminal mode for progress bar rendering. Possible values are &quot;vt100&quot;, which requires a vt100-compatible terminal, and &quot;dumb&quot;, which uses only ASCII characters. The default is system dependent.</dd></dl>
 <h2>BACKEND TYPES</h2>
 <p> Backends can be classified in several ways, which affects the available command line options and their behavior:</p>
@@ -159,11 +159,11 @@ potrace[options][filename...]
 <h2>COMPILE TIME CONFIGURATION</h2>
 <p> Certain aspects of the behavior of <code>potrace</code> can be configured at compile time by passing the following options to the ./configure script.</p>
 <dl>
-<dt><code>&#8211;disable-zlib</code></dt>
+<dt><code>--disable-zlib</code></dt>
 <dd> compile <code>potrace</code> without the zlib compression library. This means PostScript level 3 compression will not be available.</dd>
-<dt><code>&#8211;enable-metric</code></dt>
+<dt><code>--enable-metric</code></dt>
 <dd> compile <code>potrace</code> with centimeters as the default unit instead of inches.</dd>
-<dt><code>&#8211;enable-a4</code></dt>
+<dt><code>--enable-a4</code></dt>
 <dd> compile <code>potrace</code> with A4 as the default page size.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> The exit status is 0 on successful completion, 1 if the command line was invalid, and 2 on any other error.</p>

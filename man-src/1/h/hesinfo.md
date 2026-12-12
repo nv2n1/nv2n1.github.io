@@ -52,36 +52,36 @@ hesinfo <i>[-bl]</i> <i>HesiodName</i> <i>HesiodNameType</i>
 <dd> name of an Athena print cluster. </dd>
 <dt><code>&lt;foo&gt;</code></dt>
 <dd> some <code>hesinfo</code> calls (e.g. <code>prclusterlist</code> ) do not require a specific <i>HesiodName</i> argument. However, you must include a dummy string (e.g. &#8216;foo&#8217;) for <code>hesinfo</code><br/>
-&nbsp;<wbr>to work properly. </dd>
+&nbsp;to work properly. </dd>
 </dl>
 <h3>VALID Hesiod_Name_Types</h3>
 <p> The following symbols are valid substitutions for the <i>HesiodNameType</i> argument to <code>hesinfo.</code> </p>
 <dl>
-<dt><code>&nbsp;<wbr>passwd</code></dt>
+<dt><code>&nbsp;passwd</code></dt>
 <dd> returns string suitable for inclusion in <i>/etc/passwd,</i> searching with <code>&lt;username&gt;.</code> </dd>
-<dt><code>&nbsp;<wbr>pobox</code></dt>
+<dt><code>&nbsp;pobox</code></dt>
 <dd> returns information on the pobox assigned to the user specified by <i>HesiodName,</i> searching with <code>&lt;username&gt;.</code> </dd>
-<dt><code>&nbsp;<wbr>uid </code></dt>
+<dt><code>&nbsp;uid </code></dt>
 <dd> returns string suitable for inclusion in <i>/etc/passwd,</i> searching with <code>&lt;uid&gt;.</code> </dd>
-<dt><code>&nbsp;<wbr>gid </code></dt>
+<dt><code>&nbsp;gid </code></dt>
 <dd> returns string suitable for inclusion in <i>/etc/group,</i> searching with <code>&lt;groupid&gt;.</code> </dd>
-<dt><code>&nbsp;<wbr>group</code></dt>
+<dt><code>&nbsp;group</code></dt>
 <dd> returns string suitable for inclusion in <i>/etc/group,</i> searching with <code>&lt;groupname&gt;.</code> </dd>
-<dt><code>&nbsp;<wbr>grplist</code></dt>
+<dt><code>&nbsp;grplist</code></dt>
 <dd> returns subgroups included in superset defined by <code>&lt;groupname&gt;.</code> </dd>
-<dt><code>&nbsp;<wbr>filsys</code></dt>
-<dd> returns file system type, export point, server, mount mode, and import point for the following valid <i>HesiodNames</i> (see above) <code>&#8211; &lt;file system name&gt;, &lt;username&gt;, &lt;rvd server&gt;:&lt;pack&gt;, </code> <code>and &lt;nfs server&gt;:&lt;partition&gt;</code> </dd>
-<dt><code>&nbsp;<wbr>cluster</code></dt>
+<dt><code>&nbsp;filsys</code></dt>
+<dd> returns file system type, export point, server, mount mode, and import point for the following valid <i>HesiodNames</i> (see above) <code>-- &lt;file system name&gt;, &lt;username&gt;, &lt;rvd server&gt;:&lt;pack&gt;, </code> <code>and &lt;nfs server&gt;:&lt;partition&gt;</code> </dd>
+<dt><code>&nbsp;cluster</code></dt>
 <dd> returns information about the local cluster the workstation, specified by <code>&lt;workstation name&gt;.</code> Included is information about the local file and print servers. This information is accesses by <code>clusterinfo </code> at boot time. </dd>
-<dt><code>&nbsp;<wbr>sloc</code></dt>
+<dt><code>&nbsp;sloc</code></dt>
 <dd> returns network name of service host for <code>&lt;service-name&gt;.</code> </dd>
-<dt><code>&nbsp;<wbr>service</code></dt>
+<dt><code>&nbsp;service</code></dt>
 <dd> returns Internet protocol type and protocol service port for <code>&lt;service-type&gt;.</code> </dd>
-<dt><code>&nbsp;<wbr>pcap</code></dt>
+<dt><code>&nbsp;pcap</code></dt>
 <dd> returns a valid entry for /etc/printcap for <code>&lt;printer-name&gt;.</code> </dd>
-<dt><code>&nbsp;<wbr>prcluserlist</code></dt>
+<dt><code>&nbsp;prcluserlist</code></dt>
 <dd> returns a list of print clusters. </dd>
-<dt><code>&nbsp;<wbr>prcluster</code></dt>
+<dt><code>&nbsp;prcluster</code></dt>
 <dd> returns a list of printers in a cluster specified by <code>&lt;printer-cluster-name&gt;.</code> </dd>
 </dl>
 <h2>FILES</h2>

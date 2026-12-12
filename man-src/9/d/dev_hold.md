@@ -4,6 +4,7 @@ name: "dev_hold"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_hold/"
+description: "dev_hold - get reference to device"
 ---
 
 dev_hold - get reference to device
@@ -15,7 +16,7 @@ dev_hold - get reference to device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
 
 <h2>Description</h2>
 

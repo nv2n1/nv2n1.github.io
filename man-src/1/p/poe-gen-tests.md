@@ -5,6 +5,7 @@ name: "poe-gen-tests"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-poe-gen-tests/"
+description: "poe-gen-tests - generate standard POE tests for third-party modules"
 ---
 
 poe-gen-tests - generate standard POE tests for third-party modules 
@@ -330,8 +331,5 @@ print "\n";
 
 
 <dt><a HREF="#lbAO">SEE ALSO</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAS">AUTHOR &amp; COPYRIGHT</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAS">AUTHOR &amp; COPYRIGHT</a>
+</dt></dl>

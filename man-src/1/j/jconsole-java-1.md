@@ -19,8 +19,7 @@ jconsole[options][connection...]
 <dt>options</dt>
 <dd> Options, if used, should follow immediately after the command name.</dd>
 <dt>connection = pid | host:port | jmxUrl</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>o</dt>
 <dd> <i>pid</i> Process ID of a local Java VM. The Java VM must be running with the same user ID as the user ID running jconsole. See <i>JMX Monitoring and Management</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/management/agent.html">http://docs.oracle.com/javase/7/docs/technotes/guides/management/agent.html</a> for details.</dd>
@@ -62,4 +61,4 @@ jconsole[options][connection...]
 <dt>o</dt>
 <dd> <i>Monitoring and Management for Java Platform</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/management/index.html">http://docs.oracle.com/javase/7/docs/technotes/guides/management/index.html</a></dd></dl>
 </dl>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

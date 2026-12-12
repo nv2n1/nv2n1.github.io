@@ -5,6 +5,7 @@ name: "perlpolicy"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlpolicy/"
+description: "perlpolicy - Various and sundry policies and commitments related to the Perl core"
 ---
 
 perlpolicy - Various and sundry policies and commitments related to the Perl core 

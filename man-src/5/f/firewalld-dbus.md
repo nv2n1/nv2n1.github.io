@@ -79,22 +79,22 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Return runtime settings of given <i>helper</i>. For getting permanent settings see org.fedoraproject.FirewallD1.config.helper.Methods.getSettings. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, <i>family</i>, <i>module</i> and array of <i>ports</i>. </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>helper</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>family (s)</i>: see <i>family</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>module (s)</i>: see <i>module</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ports (a(ss))</i>: array of port and protocol pairs. See <i>port</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Possible errors: INVALID_HELPER</dl>
 <p> getHelpers() → as</p>
 <dl>
@@ -104,16 +104,16 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Return runtime settings of given <i>icmptype</i>. For getting permanent settings see org.fedoraproject.FirewallD1.config.icmptype.Methods.getSettings. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, array of <i>destinations</i>. </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>icmptype</i> tag in <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>destinations (as)</i>: array, either empty or containing strings &#8216;ipv4&#8217; or &#8216;ipv6&#8217;, see <i>destination</i> tag in <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Possible errors: INVALID_ICMPTYPE</dl>
 <p> getLogDenied() → s</p>
 <dl>
@@ -123,77 +123,77 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Return runtime settings of given <i>service</i>. For getting permanent settings see org.fedoraproject.FirewallD1.config.service.Methods.getSettings. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, array of <i>ports</i> (port, protocol), array of <i>module names</i>, dictionary of <i>destinations</i>, array of <i>protocols</i> and array of <i>source-ports</i> (port, protocol). </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>service</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ports (a(ss))</i>: array of port and protocol pairs. See <i>port</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>module names (as)</i>: array of kernel netfilter helpers, see <i>module</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>destinations (a{ss})</i>: dictionary of {IP family : IP address} where &#8216;IP family&#8217; key can be either &#8216;ipv4&#8217; or &#8216;ipv6&#8217;. See <i>destination</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>protocols (as)</i>: array of protocols, see <i>protocol</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>source-ports (a(ss))</i>: array of port and protocol pairs. See <i>source-port</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Possible errors: INVALID_SERVICE</dl>
 <p> getZoneSettings(s: <i>zone</i>) → (sssbsasa(ss)asba(ssss)asasasasa(ss))</p>
 <dl>
 <dd>Return runtime settings of given <i>zone</i>. For getting permanent settings see org.fedoraproject.FirewallD1.config.zone.Methods.getSettings. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, <i>UNUSED</i>, <i>target</i>, array of <i>services</i>, array of <i>ports</i> (port, protocol), array of <i>icmp-blocks</i>, <i>masquerade</i>, array of <i>forward-ports</i> (port, protocol, to-port, to-addr), array of <i>interfaces</i>, array of <i>sources</i>, array of <i>rich rules</i>, array of <i>protocols</i> and array of <i>source-ports</i> (port, protocol). </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>zone</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>UNUSED (b)</i>: this boolean value is no longer used for anything.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>target (s)</i>: see <i>target</i> attribute of <i>zone</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>services (as)</i>: array of service names, see <i>service</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ports (a(ss))</i>: array of port and protocol pairs. See <i>port</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>icmp-blocks (as)</i>: array of icmp-blocks. See <i>icmp-block</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>masquerade (b)</i>: see <i>masquerade</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>forward-ports (a(ssss))</i>: array of (port, protocol, to-port, to-addr). See <i>forward-port</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>interfaces (as)</i>: array of interfaces. See <i>interface</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>source addresses (as)</i>: array of source addresses. See <i>source</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>rich rules (as)</i>: array of rich-language rules. See <i>rule</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>protocols (as)</i>: array of protocols, see <i>protocol</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>source-ports (a(ss))</i>: array of port and protocol pairs. See <i>source-port</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Possible errors: INVALID_ZONE</dl>
 <p> listIcmpTypes() → as</p>
 <dl>
@@ -292,22 +292,22 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Return runtime settings of given <i>ipset</i>. For getting permanent settings see org.fedoraproject.FirewallD1.config.ipset.Methods.getSettings. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, <i>type</i>, dictionary of <i>options</i> and array of <i>entries</i>. </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>ipset</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>type (s)</i>: see <i>type</i> attribute of <i>ipset</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>options (a{ss})</i>: dictionary of {option : value} . See <i>options</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>entries (as)</i>: array of entries, see <i>entry</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Possible errors: INVALID_IPSET</dl>
 <p> getIPSets() → as</p>
 <dl>
@@ -358,42 +358,42 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Get all chains added to all tables in format: ipv, table, chain. This concerns only chains previously added with addChain. Return value is a array of (<i>ipv</i>, <i>table</i>, <i>chain</i>). For permanent operation see org.fedoraproject.FirewallD1.config.direct.Methods.getAllChains. </dd>
 <p> <i>ipv (s)</i>: either <i>ipv4</i> (iptables) or <i>ipv6</i> (ip6tables) or <i>eb</i> (ebtables).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>table (s)</i>: one of <i>filter</i>, <i>mangle</i>, <i>nat</i>, <i>raw</i>, <i>security</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>chain (s)</i>: name of a chain.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> getAllPassthroughs() → a(sas)</p>
 <dl>
 <dd>Get all tracked passthrough rules added in all ipv types in format: ipv, rule. This concerns only rules previously added with addPassthrough. Return value is a array of (<i>ipv</i>, array of <i>arguments</i>). For permanent operation see org.fedoraproject.FirewallD1.config.direct.Methods.getAllPassthroughs. </dd>
 <p> <i>ipv (s)</i>: either <i>ipv4</i> (iptables) or <i>ipv6</i> (ip6tables) or <i>eb</i> (ebtables).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>arguments (as)</i>: array of commands, parameters and other iptables/ip6tables/ebtables command line options.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> getAllRules() → a(sssias)</p>
 <dl>
 <dd>Get all rules added to all chains in all tables in format: ipv, table, chain, priority, rule. This concerns only rules previously added with addRule. Return value is a array of (<i>ipv</i>, <i>table</i>, <i>chain</i>, <i>priority</i>, array of <i>arguments</i>). For permanent operation see org.fedoraproject.FirewallD1.config.direct.Methods.getAllRules. </dd>
 <p> <i>ipv (s)</i>: either <i>ipv4</i> (iptables) or <i>ipv6</i> (ip6tables) or <i>eb</i> (ebtables).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>table (s)</i>: one of <i>filter</i>, <i>mangle</i>, <i>nat</i>, <i>raw</i>, <i>security</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>chain (s)</i>: name of a chain.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>priority (i)</i>: used to order rules.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>arguments (as)</i>: array of commands, parameters and other iptables/ip6tables/ebtables command line options.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> getChains(s: ipv, s: table) → as</p>
 <dl>
@@ -404,17 +404,17 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Get tracked passthrough rules added in either <i>ipv4</i> (iptables) or <i>ipv6</i> (ip6tables) or <i>eb</i> (ebtables). This concerns only rules previously added with addPassthrough. Return value is a array of (array of <i>arguments</i>). For permanent operation see org.fedoraproject.FirewallD1.config.direct.Methods.getPassthroughs. </dd>
 <p> <i>arguments (as)</i>: array of commands, parameters and other iptables/ip6tables/ebtables command line options.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> getRules(s: ipv, s: table, s: chain) → a(ias)</p>
 <dl>
 <dd>Get all rules added to <i>chain</i> in <i>table</i> for <i>ipv</i> being either <i>ipv4</i> (iptables) or <i>ipv6</i> (ip6tables) or <i>eb</i> (ebtables). This concerns only rules previously added with addRule. Return value is a array of (<i>priority</i>, array of <i>arguments</i>). For permanent operation see org.fedoraproject.FirewallD1.config.direct.Methods.getRules. </dd>
 <p> <i>priority (i)</i>: used to order rules.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>arguments (as)</i>: array of commands, parameters and other iptables/ip6tables/ebtables command line options.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Possible errors: INVALID_IPV, INVALID_TABLE</dl>
 <p> passthrough(s: ipv, as: args) → s</p>
 <dl>
@@ -897,115 +897,115 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Add <i>ipset</i> with given <i>settings</i> into permanent configuration. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, <i>type</i>, dictionary of <i>options</i> and array of <i>entries</i>. </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>ipset</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>type (s)</i>: see <i>type</i> attribute of <i>ipset</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>options (a{ss})</i>: dictionary of {option : value} . See <i>options</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>entries (as)</i>: array of entries, see <i>entry</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Possible errors: NAME_CONFLICT, INVALID_NAME, INVALID_TYPE</dl>
 <p> addIcmpType(s: icmptype, (sssas): settings) → o</p>
 <dl>
 <dd>Add <i>icmptype</i> with given <i>settings</i> into permanent configuration. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, array of <i>destinations</i>. Returns object path of the new icmp type. </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>icmptype</i> tag in <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>destinations (as)</i>: array, either empty or containing strings &#8216;ipv4&#8217; or &#8216;ipv6&#8217;, see <i>destination</i> tag in <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Possible errors: NAME_CONFLICT, INVALID_NAME, INVALID_TYPE</dl>
 <p> addService(s: service, (sssa(ss)asa{ss}asa(ss)): settings) → o</p>
 <dl>
 <dd>Add <i>service</i> with given <i>settings</i> into permanent configuration. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, array of <i>ports</i> (port, protocol), array of <i>module names</i>, dictionary of <i>destinations</i>, array of <i>protocols</i> and array of <i>source-ports</i> (port, protocol). Returns object path of the new icmp type. </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>service</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ports (a(ss))</i>: array of port and protocol pairs. See <i>port</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>module names (as)</i>: array of kernel netfilter helpers, see <i>module</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>destinations (a{ss})</i>: dictionary of {IP family : IP address} where &#8216;IP family&#8217; key can be either &#8216;ipv4&#8217; or &#8216;ipv6&#8217;. See <i>destination</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>protocols (as)</i>: array of protocols. See <i>protocol</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>source-ports (a(ss))</i>: array of port and protocol pairs. See <i>source-port</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Possible errors: NAME_CONFLICT, INVALID_NAME, INVALID_TYPE</dl>
 <p> addZone(s: zone, (sssbsasa(ss)asba(ssss)asasasasa(ss)): settings) → o</p>
 <dl>
 <dd>Add <i>zone</i> with given <i>settings</i> into permanent configuration. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, <i>UNUSED</i>, <i>target</i>, array of <i>services</i>, array of <i>ports</i> (port, protocol), array of <i>icmp-blocks</i>, <i>masquerade</i>, array of <i>forward-ports</i> (port, protocol, to-port, to-addr), array of <i>interfaces</i>, array of <i>sources</i>, array of <i>rich rules</i>, array of <i>protocols</i> and array of <i>source-ports</i> (port, protocol). </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>zone</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>UNUSED (b)</i>: this boolean value is no longer used for anything.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>target (s)</i>: see <i>target</i> attribute of <i>zone</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>services (as)</i>: array of service names, see <i>service</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ports (a(ss))</i>: array of port and protocol pairs. See <i>port</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>icmp-blocks (as)</i>: array of icmp-blocks. See <i>icmp-block</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>masquerade (b)</i>: see <i>masquerade</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>forward-ports (a(ssss))</i>: array of (port, protocol, to-port, to-addr). See <i>forward-port</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>interfaces (as)</i>: array of interfaces. See <i>interface</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>source addresses (as)</i>: array of source addresses. See <i>source</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>rich rules (as)</i>: array of rich-language rules. See <i>rule</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>protocols (as)</i>: array of protocols. See <i>protocol</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>source-ports (a(ss))</i>: array of port and protocol pairs. See <i>source-port</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Possible errors: NAME_CONFLICT, INVALID_NAME, INVALID_TYPE</dl>
 <p> getHelperByName(s: helper) → o</p>
 <dl>
@@ -1131,42 +1131,42 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Get all chains added to all tables in format: ipv, table, chain. This concerns only chains previously added with addChain. Return value is a array of (<i>ipv</i>, <i>table</i>, <i>chain</i>). For runtime operation see org.fedoraproject.FirewallD1.direct.Methods.getAllChains. </dd>
 <p> <i>ipv (s)</i>: either <i>ipv4</i> (iptables) or <i>ipv6</i> (ip6tables) or <i>eb</i> (ebtables).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>table (s)</i>: one of <i>filter</i>, <i>mangle</i>, <i>nat</i>, <i>raw</i>, <i>security</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>chain (s)</i>: name of a chain.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> getAllPassthroughs() → a(sas)</p>
 <dl>
 <dd>Get all passthrough rules added in all ipv types in format: ipv, rule. This concerns only rules previously added with addPassthrough. Return value is a array of (<i>ipv</i>, array of <i>arguments</i>). For runtime operation see org.fedoraproject.FirewallD1.direct.Methods.getAllPassthroughs. </dd>
 <p> <i>ipv (s)</i>: either <i>ipv4</i> (iptables) or <i>ipv6</i> (ip6tables) or <i>eb</i> (ebtables).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>arguments (as)</i>: array of commands, parameters and other iptables/ip6tables/ebtables command line options.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> getAllRules() → a(sssias)</p>
 <dl>
 <dd>Get all rules added to all chains in all tables in format: ipv, table, chain, priority, rule. This concerns only rules previously added with addRule. Return value is a array of (<i>ipv</i>, <i>table</i>, <i>chain</i>, <i>priority</i>, array of <i>arguments</i>). For runtime operation see org.fedoraproject.FirewallD1.direct.Methods.getAllRules. </dd>
 <p> <i>ipv (s)</i>: either <i>ipv4</i> (iptables) or <i>ipv6</i> (ip6tables) or <i>eb</i> (ebtables).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>table (s)</i>: one of <i>filter</i>, <i>mangle</i>, <i>nat</i>, <i>raw</i>, <i>security</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>chain (s)</i>: name of a chain.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>priority (i)</i>: used to order rules.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>arguments (as)</i>: array of commands, parameters and other iptables/ip6tables/ebtables command line options.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> getChains(s: ipv, s: table) → as</p>
 <dl>
@@ -1177,34 +1177,34 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Get tracked passthrough rules added in either <i>ipv4</i> (iptables) or <i>ipv6</i> (ip6tables) or <i>eb</i> (ebtables). This concerns only rules previously added with addPassthrough. Return value is a array of (array of <i>arguments</i>). For runtime operation see org.fedoraproject.FirewallD1.direct.Methods.getPassthroughs. </dd>
 <p> <i>arguments (as)</i>: array of commands, parameters and other iptables/ip6tables/ebtables command line options.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> getRules(s: ipv, s: table, s: chain) → a(ias)</p>
 <dl>
 <dd>Get all rules added to <i>chain</i> in <i>table</i> for <i>ipv</i> being either <i>ipv4</i> (iptables) or <i>ipv6</i> (ip6tables) or <i>eb</i> (ebtables). This concerns only rules previously added with addRule. Return value is a array of (<i>priority</i>, array of <i>arguments</i>). For runtime operation see org.fedoraproject.FirewallD1.direct.Methods.getRules. </dd>
 <p> <i>priority (i)</i>: used to order rules.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>arguments (as)</i>: array of commands, parameters and other iptables/ip6tables/ebtables command line options.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Possible errors: INVALID_IPV, INVALID_TABLE</dl>
 <p> getSettings() → (a(sss)a(sssias)a(sas))</p>
 <dl>
 <dd>Get settings of permanent direct configuration in format: array of <i>chains</i>, array of <i>rules</i>, array of <i>passthroughs</i>. </dd>
 <p> <i>chains (a(sss))</i>: array of (<i>ipv</i>, <i>table</i>, <i>chain</i>), see &#8216;chain&#8217; in <code><a href="/docs/linux/man/5-firewalld-direct/">firewalld.direct</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> .<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>.PP <i>rules (a(sssias))</i>: array of (<i>ipv</i>, <i>table</i>, <i>chain</i>, <i>priority</i>, array of <i>arguments</i>), see &#8216;rule&#8217; in <code><a href="/docs/linux/man/5-firewalld-direct/">firewalld.direct</a></code>(5).</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.PP <i>rules (a(sssias))</i>: array of (<i>ipv</i>, <i>table</i>, <i>chain</i>, <i>priority</i>, array of <i>arguments</i>), see &#8216;rule&#8217; in <code><a href="/docs/linux/man/5-firewalld-direct/">firewalld.direct</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> .<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>.PP <i>passthroughs (a(sas))</i>: array of (<i>ipv</i>, array of <i>arguments</i>), see passthrough in <code><a href="/docs/linux/man/5-firewalld-direct/">firewalld.direct</a></code>(5).</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.PP <i>passthroughs (a(sas))</i>: array of (<i>ipv</i>, array of <i>arguments</i>), see passthrough in <code><a href="/docs/linux/man/5-firewalld-direct/">firewalld.direct</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> .<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>.sp</dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.sp</dl>
 <p> queryChain(s: ipv, s: table, s: chain) → b</p>
 <dl>
 <dd>Return whether a <i>chain</i> exists in <i>table</i> for <i>ipv</i> being either <i>ipv4</i> (iptables) or <i>ipv6</i> (ip6tables) or <i>eb</i> (ebtables). This concerns only chains previously added with addChain. For runtime operation see org.fedoraproject.FirewallD1.direct.Methods.queryChain. </dd>
@@ -1238,17 +1238,17 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Update permanent direct configuration with given <i>settings</i>. Settings are in format: array of <i>chains</i>, array of <i>rules</i>, array of <i>passthroughs</i>. </dd>
 <p> <i>chains (a(sss))</i>: array of (<i>ipv</i>, <i>table</i>, <i>chain</i>), see &#8216;chain&#8217; in <code><a href="/docs/linux/man/5-firewalld-direct/">firewalld.direct</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> .<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>.PP <i>rules (a(sssias))</i>: array of (<i>ipv</i>, <i>table</i>, <i>chain</i>, <i>priority</i>, array of <i>arguments</i>), see &#8216;rule&#8217; in <code><a href="/docs/linux/man/5-firewalld-direct/">firewalld.direct</a></code>(5).</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.PP <i>rules (a(sssias))</i>: array of (<i>ipv</i>, <i>table</i>, <i>chain</i>, <i>priority</i>, array of <i>arguments</i>), see &#8216;rule&#8217; in <code><a href="/docs/linux/man/5-firewalld-direct/">firewalld.direct</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> .<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>.PP <i>passthroughs (a(sas))</i>: array of (<i>ipv</i>, array of <i>arguments</i>), see passthrough in <code><a href="/docs/linux/man/5-firewalld-direct/">firewalld.direct</a></code>(5).</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.PP <i>passthroughs (a(sas))</i>: array of (<i>ipv</i>, array of <i>arguments</i>), see passthrough in <code><a href="/docs/linux/man/5-firewalld-direct/">firewalld.direct</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> .<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>.sp Possible errors: INVALID_TYPE</dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.sp Possible errors: INVALID_TYPE</dl>
 </dl>
 <p>  <code>Signals</code></p>
 <dl>
@@ -1282,16 +1282,16 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Get settings of permanent lockdown-whitelist configuration in format: <i>commands</i>, <i>selinux contexts</i>, <i>users</i>, <i>uids</i> </dd>
 <p> <i>commands (as)</i>: see <i>command</i> option in <code><a href="/docs/linux/man/5-firewalld-lockdown-whitelist/">firewalld.lockdown-whitelist</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>selinux contexts (as)</i>: see <i>selinux</i> option in <code><a href="/docs/linux/man/5-firewalld-lockdown-whitelist/">firewalld.lockdown-whitelist</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>users (as)</i>: see <i>name</i> attribute of <i>user</i> option in <code><a href="/docs/linux/man/5-firewalld-lockdown-whitelist/">firewalld.lockdown-whitelist</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>uids (ai)</i>: see <i>id</i> attribute of <i>user</i> option in <code><a href="/docs/linux/man/5-firewalld-lockdown-whitelist/">firewalld.lockdown-whitelist</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> getLockdownWhitelistCommands() → as</p>
 <dl>
@@ -1338,16 +1338,16 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Set permanent lockdown-whitelist configuration to <i>settings</i>. Settings are in format: <i>commands</i>, <i>selinux contexts</i>, <i>users</i>, <i>uids</i> </dd>
 <p> <i>commands (as)</i>: see <i>command</i> option in <code><a href="/docs/linux/man/5-firewalld-lockdown-whitelist/">firewalld.lockdown-whitelist</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>selinux contexts (as)</i>: see <i>selinux</i> option in <code><a href="/docs/linux/man/5-firewalld-lockdown-whitelist/">firewalld.lockdown-whitelist</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>users (as)</i>: see <i>name</i> attribute of <i>user</i> option in <code><a href="/docs/linux/man/5-firewalld-lockdown-whitelist/">firewalld.lockdown-whitelist</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>uids (ai)</i>: see <i>id</i> attribute of <i>user</i> option in <code><a href="/docs/linux/man/5-firewalld-lockdown-whitelist/">firewalld.lockdown-whitelist</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Possible errors: INVALID_TYPE</dl>
 </dl>
 <p>  <code>Signals</code></p>
@@ -1384,22 +1384,22 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Return permament settings of the ipset. For getting runtime settings see org.fedoraproject.FirewallD1.ipset.Methods.getIPSetSettings. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, <i>type</i>, dictionary of <i>options</i> and array of <i>entries</i>. </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>ipset</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>type (s)</i>: see <i>type</i> attribute of <i>ipset</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>options (a{ss})</i>: dictionary of {option : value} . See <i>options</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>entries (as)</i>: array of entries, see <i>entry</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> getShort() → s</p>
 <dl>
@@ -1459,22 +1459,22 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Update settings of ipset to <i>settings</i>. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, <i>type</i>, dictionary of <i>options</i> and array of <i>entries</i>. </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>ipset</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>type (s)</i>: see <i>type</i> attribute of <i>ipset</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>options (a{ss})</i>: dictionary of {option : value} . See <i>options</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>entries (as)</i>: array of entries, see <i>entry</i> tag in <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Possible errors: INVALID_TYPE</dl>
 </dl>
 <p>  <code>Signals</code></p>
@@ -1591,49 +1591,49 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Return permanent settings of given <i>zone</i>. For getting runtime settings see org.fedoraproject.FirewallD1.Methods.getZoneSettings. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, <i>UNUSED</i>, <i>target</i>, array of <i>services</i>, array of <i>ports</i> (port, protocol), array of <i>icmp-blocks</i>, <i>masquerade</i>, array of <i>forward-ports</i> (port, protocol, to-port, to-addr), array of <i>interfaces</i>, array of <i>sources</i>, array of <i>rich rules</i>, array of <i>protocols</i> and array of <i>source-ports</i> (port, protocol). </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>zone</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>UNUSED (b)</i>: this boolean value is no longer used for anything.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>target (s)</i>: see <i>target</i> attribute of <i>zone</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>services (as)</i>: array of service names, see <i>service</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ports (a(ss))</i>: array of port and protocol pairs. See <i>port</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>icmp-blocks (as)</i>: array of icmp-blocks. See <i>icmp-block</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>masquerade (b)</i>: see <i>masquerade</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>forward-ports (a(ssss))</i>: array of (port, protocol, to-port, to-addr). See <i>forward-port</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>interfaces (as)</i>: array of interfaces. See <i>interface</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>source addresses (as)</i>: array of source addresses. See <i>source</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>rich rules (as)</i>: array of rich-language rules. See <i>rule</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>protocols (as)</i>: array of protocols. See <i>protocol</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>source-ports (a(ss))</i>: array of port and protocol pairs. See <i>source-port</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> getShort() → s</p>
 <dl>
@@ -1790,49 +1790,49 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Update settings of zone to <i>settings</i>. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, <i>UNUSED</i>, <i>target</i>, array of <i>services</i>, array of <i>ports</i> (port, protocol), array of <i>icmp-blocks</i>, <i>masquerade</i>, array of <i>forward-ports</i> (port, protocol, to-port, to-addr), array of <i>interfaces</i>, array of <i>sources</i>, array of <i>rich rules</i>, array of <i>protocols</i> and array of <i>source-ports</i> (port, protocol). </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>zone</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>UNUSED (b)</i>: this boolean value is no longer used for anything.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>target (s)</i>: see <i>target</i> attribute of <i>zone</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>services (as)</i>: array of service names, see <i>service</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ports (a(ss))</i>: array of port and protocol pairs. See <i>port</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>icmp-blocks (as)</i>: array of icmp-blocks. See <i>icmp-block</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>masquerade (b)</i>: see <i>masquerade</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>forward-ports (a(ssss))</i>: array of (port, protocol, to-port, to-addr). See <i>forward-port</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>interfaces (as)</i>: array of interfaces. See <i>interface</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>source addresses (as)</i>: array of source addresses. See <i>source</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>rich rules (as)</i>: array of rich-language rules. See <i>rule</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>protocols (as)</i>: array of protocols. See <i>protocol</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>source-ports (a(ss))</i>: array of port and protocol pairs. See <i>source-port</i> tag in <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Possible errors: INVALID_TYPE</dl>
 </dl>
 <p>  <code>Signals</code></p>
@@ -1910,28 +1910,28 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Return permanent settings of a <i>service</i>. For getting runtime settings see org.fedoraproject.FirewallD1.Methods.getServiceSettings. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, array of <i>ports</i> (port, protocol), array of <i>module names</i>, dictionary of <i>destinations</i>, array of <i>protocols</i> and array of <i>source-ports</i> (port, protocol). </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>service</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ports (a(ss))</i>: array of port and protocol pairs. See <i>port</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>module names (as)</i>: array of kernel netfilter helpers, see <i>module</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>destinations (a{ss})</i>: dictionary of {IP family : IP address} where &#8216;IP family&#8217; key can be either &#8216;ipv4&#8217; or &#8216;ipv6&#8217;. See <i>destination</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>protocols (as)</i>: array of protocols. See <i>protocol</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>source-ports (a(ss))</i>: array of port and protocol pairs. See <i>source-port</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> getShort() → s</p>
 <dl>
@@ -2022,25 +2022,25 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Update settings of service to <i>settings</i>. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, array of <i>ports</i> (port, protocol), array of <i>module names</i>, dictionary of <i>destinations</i>, array of <i>protocols</i> and array of <i>source-ports</i> (port, protocol). </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>service</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ports (a(ss))</i>: array of port and protocol pairs. See <i>port</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>module names (as)</i>: array of kernel netfilter helpers, see <i>module</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>destinations (a{ss})</i>: dictionary of {IP family : IP address} where &#8216;IP family&#8217; key can be either &#8216;ipv4&#8217; or &#8216;ipv6&#8217;. See <i>destination</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>protocols (as)</i>: array of protocols. See <i>protocol</i> tag in <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Possible errors: INVALID_TYPE</dl>
 </dl>
 <p>  <code>Signals</code></p>
@@ -2099,22 +2099,22 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Return permanent settings of a <i>helper</i>. For getting runtime settings see org.fedoraproject.FirewallD1.Methods.getHelperSettings. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, <i>family</i>, <i>module</i>, array of <i>ports</i> (port, protocol). </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>helper</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>family (s)</i>: see <i>family</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>module (s)</i>: see <i>module</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ports (a(ss))</i>: array of port and protocol pairs. See <i>port</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> getShort() → s</p>
 <dl>
@@ -2170,22 +2170,22 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Update settings of helper to <i>settings</i>. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, <i>family</i>, <i>module</i> and array of <i>ports</i>. </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>helper</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>family (s)</i>: see <i>family</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>module (s)</i>: see <i>module</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>ports (a(ss))</i>: array of port and protocol pairs. See <i>port</i> tag in <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Possible errors: INVALID_HELPER</dl>
 </dl>
 <p>  <code>Signals</code></p>
@@ -2238,16 +2238,16 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Return permanent settings of <i>icmp type</i>. For getting runtime settings see org.fedoraproject.FirewallD1.Methods.getIcmpTypeSettings. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, array of <i>destinations</i>. </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>icmptype</i> tag in <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>destinations (as)</i>: array, either empty or containing strings &#8216;ipv4&#8217; and/or &#8216;ipv6&#8217;, see destination tag in <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> getShort() → s</p>
 <dl>
@@ -2291,16 +2291,16 @@ description: "firewalld.dbus – firewalld D-Bus interface description"
 <dd>Update permanent settings of icmp type to <i>settings</i>. Settings are in format: <i>version</i>, <i>name</i>, <i>description</i>, array of <i>destinations</i>. </dd>
 <p> <i>version (s)</i>: see <i>version</i> attribute of <i>icmptype</i> tag in <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>name (s)</i>: see <i>short</i> tag in <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>description (s)</i>: see <i>description</i> tag in <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>destinations (as)</i>: array, either empty or containing strings &#8216;ipv4&#8217; and/or &#8216;ipv6&#8217;, see destination tag in <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5).</p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 </dl>
 <p>  <code>Signals</code></p>

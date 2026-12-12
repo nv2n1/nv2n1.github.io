@@ -21,14 +21,14 @@ description: "nsdb-nces – list NSDB container entries on an LDAP server"
 <p> The <code><a href="/docs/linux/man/8-nsdb-nces/">nsdb-nces</a></code>(8) command displays each naming context on a target LDAP server and indicates whether that context contains an NCE. At its simplest, you can think of the <code><a href="/docs/linux/man/8-nsdb-nces/">nsdb-nces</a></code>(8) command as a form of NSDB ping. However, it can also convey certain details about the organization of any NCEs on an LDAP server. Discovering NCEs on an NSDB is always the first step FedFS-enabled file servers perform when resolving a FedFS junction.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-d, &#8211;debug</dt>
+<dt><code>-d, --debug</dt>
 <dd>Specifies that debugging messages be produced during operation.</dd>
-<dt>-?, &#8211;help</dt>
+<dt>-?, --help</dt>
 <dd>Prints an <a href="/docs/linux/man/8-nsdb-nces/">nsdb-nces</a></code>(8) version and usage message on <i>stderr</i>, then exits.</dd>
-<dt><code>-l, &#8211;nsdbname=</code><i>NSDB-hostname</i></dt>
-<dd>Specifies the hostname of the NSDB to enumerate. If the <code>&#8211;nsdbname</code> option is not specified, the value of the FEDFS_NSDB_HOST environment variable is consulted. If the variable is not set and the <code>&#8211;nsdbname</code> option is not specified, the <code><a href="/docs/linux/man/8-nsdb-nces/">nsdb-nces</a></code>(8) command fails.</dd>
-<dt><code>-r, &#8211;nsdbport=</code><i>NSDB-port</i></dt>
-<dd>Specifies the IP port of the NSDB to enumerate. If the <code>&#8211;nsdbport</code> option is not specified, the value of the FEDFS_NSDB_PORT environment variable is consulted. The default value if the variable is not set is 389.</dd></dl>
+<dt><code>-l, --nsdbname=</code><i>NSDB-hostname</i></dt>
+<dd>Specifies the hostname of the NSDB to enumerate. If the <code>--nsdbname</code> option is not specified, the value of the FEDFS_NSDB_HOST environment variable is consulted. If the variable is not set and the <code>--nsdbname</code> option is not specified, the <code><a href="/docs/linux/man/8-nsdb-nces/">nsdb-nces</a></code>(8) command fails.</dd>
+<dt><code>-r, --nsdbport=</code><i>NSDB-port</i></dt>
+<dd>Specifies the IP port of the NSDB to enumerate. If the <code>--nsdbport</code> option is not specified, the value of the FEDFS_NSDB_PORT environment variable is consulted. The default value if the variable is not set is 389.</dd></dl>
 <h2>Exit Codes</h2>
 <p>The NSDB returns a value that reflects the success of the requested operation.</p>
 <dl>
@@ -73,9 +73,9 @@ description: "nsdb-nces – list NSDB container entries on an LDAP server"
 <dl>
 <dd>$ nsdb-nces -l ldap.example.net<br/>
  Host: ldap.example.net:389 </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>namingContext&nbsp;<wbr>&#8216;dc=example,dc=net&#8217;&nbsp;<wbr>does not host an NCE. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>namingContext&nbsp;<wbr>&#8216;o=fedfs&#8217;&nbsp;<wbr>hosts an NCE at&nbsp;<wbr>&#8216;o=fedfs&#8217;. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>namingContext&nbsp;<wbr>&#8216;o=netscaperoot&#8217;&nbsp;<wbr>does not host an NCE. </p>
+<p>&nbsp;&nbsp;namingContext&nbsp;&#8216;dc=example,dc=net&#8217;&nbsp;does not host an NCE. </p>
+<p>&nbsp;&nbsp;namingContext&nbsp;&#8216;o=fedfs&#8217;&nbsp;hosts an NCE at&nbsp;&#8216;o=fedfs&#8217;. </p>
+<p>&nbsp;&nbsp;namingContext&nbsp;&#8216;o=netscaperoot&#8217;&nbsp;does not host an NCE. </p>
 </dl>
 <p> This shows there are three LDAP naming contexts on the target LDAP server. One of these is an NSDB Container Entry. Thus the target LDAP server is an NSDB.</p>
 <h2>Security</h2>

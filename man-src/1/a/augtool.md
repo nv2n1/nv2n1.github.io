@@ -16,35 +16,35 @@ description: "augtool – inspect and modify configuration files"
 <p> augtool provides a command line interface to the generated tree. COMMAND can be a single command as described under &#8220;COMMANDS&#8221;. When called with no COMMAND, it reads commands from standard input until an end-of-file is encountered.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c</code>, <code>&#8211;typecheck</code></dt>
+<dt><code>-c</code>, <code>--typecheck</code></dt>
 <dd> Typecheck lenses. This can be very slow, and is therefore not done by default, but is highly recommended during development.</dd>
-<dt><code>-b</code>, <code>&#8211;backup</code></dt>
+<dt><code>-b</code>, <code>--backup</code></dt>
 <dd> When files are changed, preserve the originals in a file with extension &#8216;.augsave&#8217;</dd>
-<dt><code>-n</code>, <code>&#8211;new</code></dt>
+<dt><code>-n</code>, <code>--new</code></dt>
 <dd> Save changes in files with extension &#8216;.augnew&#8217;, do not modify the original files</dd>
-<dt><code>-r</code>, <code>&#8211;root</code>=<i></i><i>ROOT</i><i></i></dt>
+<dt><code>-r</code>, <code>--root</code>=<i></i><i>ROOT</i><i></i></dt>
 <dd> Use directory ROOT as the root of the filesystem. Takes precedence over a root set with the AUGEAS_ROOT environment variable.</dd>
-<dt><code>-I</code>, <code>&#8211;include</code>=<i></i><i>DIR</i><i></i></dt>
+<dt><code>-I</code>, <code>--include</code>=<i></i><i>DIR</i><i></i></dt>
 <dd> Add DIR to the module loadpath. Can be given multiple times. The directories set here are searched before any directories specified in the AUGEAS_LENS_LIB environment variable, and before the default directories <i>/usr/share/augeas/lenses</i> and <i>/usr/share/augeas/lenses/dist</i>.</dd>
-<dt><code>-t</code>, <code>&#8211;transform</code>=<i></i><i>XFM</i><i></i></dt>
+<dt><code>-t</code>, <code>--transform</code>=<i></i><i>XFM</i><i></i></dt>
 <dd> Add a file transform; uses the &#8216;transform&#8217; command syntax, e.g. <tt>&quot;-t 'Fstab incl /etc/fstab.bak'&quot;</tt>.</dd>
-<dt><code>-f</code>, <code>&#8211;file</code>=<i></i><i>FILE</i><i></i></dt>
+<dt><code>-f</code>, <code>--file</code>=<i></i><i>FILE</i><i></i></dt>
 <dd> Read commands from FILE.</dd>
-<dt><code>-i</code>, <code>&#8211;interactive</code></dt>
+<dt><code>-i</code>, <code>--interactive</code></dt>
 <dd> Read commands from the terminal. When combined with <code>-f</code> or redirection of stdin, drop into an interactive session after executing the commands from the file.</dd>
-<dt><code>-e</code>, <code>&#8211;echo</code></dt>
+<dt><code>-e</code>, <code>--echo</code></dt>
 <dd> When reading commands from a file via stdin, echo the commands before printing their output.</dd>
-<dt><code>-s</code>, <code>&#8211;autosave</code></dt>
+<dt><code>-s</code>, <code>--autosave</code></dt>
 <dd> Automatically save all changes at the end of the session.</dd>
-<dt><code>-S</code>, <code>&#8211;nostdinc</code></dt>
+<dt><code>-S</code>, <code>--nostdinc</code></dt>
 <dd> Do not search any of the default directories for modules. When this option is set, only directories specified explicitly with <code>-I</code> or specified in <code>AUGEAS_LENS_LIB</code> will be searched for modules.</dd>
-<dt><code>-L</code>, <code>&#8211;noload</code></dt>
+<dt><code>-L</code>, <code>--noload</code></dt>
 <dd> Do not load any files on startup. This is generally used to fine-tune which files to load by modifying the entries in <tt>&quot;/augeas/load&quot;</tt> and then issuing a <tt>&quot;load&quot;</tt> command.</dd>
-<dt><code>-A</code>, <code>&#8211;noautoload</code></dt>
+<dt><code>-A</code>, <code>--noautoload</code></dt>
 <dd> Do not load any lens modules, and therefore no files, on startup. This creates no entries under <tt>&quot;/augeas/load&quot;</tt> whatsoever; to read any files, they need to be set up manually and loading must be initiated with a <tt>&quot;load&quot;</tt> command. Using this option gives the fastest startup.</dd>
-<dt><code>&#8211;span</code></dt>
+<dt><code>--span</code></dt>
 <dd> Load span positions for nodes in the tree, as they relate to the original file. Enables the use of the <code>span</code> command to retrieve position data.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version information and exit. The version is also in the tree under <tt>&quot;/augeas/version&quot;</tt>.</dd></dl>
 <h2>COMMANDS</h2>
 <p> In interactive mode, commands and paths can be completed by pressing <tt>&quot;TAB&quot;</tt>. </p>

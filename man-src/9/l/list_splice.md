@@ -4,6 +4,7 @@ name: "list_splice"
 section: "9"
 letter: "l"
 url: "/docs/linux/man/9-list_splice/"
+description: "list_splice - join two lists, this is designed for stacks"
 ---
 
 list_splice - join two lists, this is designed for stacks
@@ -15,7 +16,7 @@ list_splice - join two lists, this is designed for stacks
 <h2>Arguments</h2>
 
 <i>list</i>
-<dl><dd></dd><dd>the new list to add.</dd></dl>
+<dl><dd>the new list to add.</dd></dl>
  
 
  <i>head</i>

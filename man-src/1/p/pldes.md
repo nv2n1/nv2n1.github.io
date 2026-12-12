@@ -5,9 +5,10 @@ name: "pldes"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pldes/"
+description: "pl, pldes, plser, plmerge, plparse, pl2link - property list tools"
 ---
 
-pl, pldes, plser, plmerge, plparse, pl2link<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>- property list tools
+pl, pldes, plser, plmerge, plparse, pl2link<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>- property list tools
 
 <h2>SYNOPSIS</h2>
 

@@ -357,7 +357,7 @@ description: "mosquitto.conf – the configuration file for mosquitto"
 <p> When using topic mapping, an empty prefix can be defined using the place marker <i>&quot;&quot;</i>. Using the empty marker for the topic itself is also valid. The table below defines what combination of empty or value is valid. </p>
 <table BORDER>
 <tr VALIGN=top>
-<td><code> &nbsp;<wbr> </code></td>
+<td><code> &nbsp; </code></td>
 <td><code> <i>Topic</i> </code></td>
 <td><code> <i>Local Prefix</i> </code></td>
 <td><code> <i>Remote Prefix</i> </code></td>
@@ -437,7 +437,7 @@ description: "mosquitto.conf – the configuration file for mosquitto"
 <p> This option can be specified multiple times per bridge. </p>
 <p> Care must be taken to ensure that loops are not created with this option. If you are experiencing high CPU load from a broker, it is possible that you have a loop where each broker is forever forwarding each other the same messages. </p>
 <p> See also the <code>cleansession</code> option if you have messages arriving on unexpected topics when using incoming topics. </p>
-<p> <code>Example Bridge Topic Remapping.&nbsp;<wbr></code> The configuration below connects a bridge to the broker at <code>test.mosquitto.org</code>. It subscribes to the remote topic <code>$SYS/broker/clients/total</code> and republishes the messages received to the local topic <code>test/mosquitto/org/clients/total</code> </p>
+<p> <code>Example Bridge Topic Remapping.&nbsp;</code> The configuration below connects a bridge to the broker at <code>test.mosquitto.org</code>. It subscribes to the remote topic <code>$SYS/broker/clients/total</code> and republishes the messages received to the local topic <code>test/mosquitto/org/clients/total</code> </p>
 <dl>
 <dd>
 <pre>connection test-mosquitto-org

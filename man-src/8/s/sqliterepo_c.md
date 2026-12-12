@@ -4,6 +4,7 @@ name: "sqliterepo_c"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-sqliterepo_c/"
+description: "sqliterepo_c - Generate sqlite db files for a repository in rpm-md format"
 ---
 
 sqliterepo_c - Generate sqlite db files for a repository in rpm-md format

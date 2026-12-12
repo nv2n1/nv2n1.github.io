@@ -10,7 +10,7 @@ description: "amflush – flush Amanda backup files from holding disk to tape"
 <p>amflush &#8211; flush Amanda backup files from holding disk to tape</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amflush</code> [-b] [-f] [&#8211;exact-match] [-s] [-D&nbsp;<wbr><i>datestamp</i>] [<code>-o</code>&nbsp;<wbr><i>configoption</i>&#8230;] <i>config</i> [<i>host</i>&nbsp;<wbr>[<i>disk</i>&#8230;]&#8230;]</dt></dl>
+<dt> <code>amflush</code> [-b] [-f] [&#8211;exact-match] [-s] [-D&nbsp;<i>datestamp</i>] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i> [<i>host</i>&nbsp;[<i>disk</i>&#8230;]&#8230;]</dt></dl>
 <h2>Description</h2>
 <p><code>Amflush</code></p>
 <dd>writes Amanda backups from the holding disks to tape, and updates the Amanda info database and <code><a href="/docs/linux/man/5-tapelist/">tapelist</a></code>(5) accordingly. It is similar to amdump, but does not perform any backup operations on Amanda clients. Backups may stay in a holding disk when something is wrong with the tape at the time <code>amdump</code> is run. When this happens, the problem must be corrected and <code>amflush</code> run by hand. </dd>
@@ -28,7 +28,7 @@ description: "amflush – flush Amanda backup files from holding disk to tape"
 <p> <code>-D datestamp</code></p>
 <dl>
 <dd>specify a datestamp expression you want to flush; see <code><a href="/docs/linux/man/7-amanda-match/">amanda-match</a></code>(7) for details on the format of this expression. <code>-D 20001225-7</code> will flush all dumps from 25 december 2000 to 27 december 2000.</dd></dl>
-<p> <code>&#8211;exact-match</code></p>
+<p> <code>--exact-match</code></p>
 <dl>
 <dd>The host and disk are parsed as exact values</dd></dl>
 <p> <i>host</i> [<i>disk</i>]*</p>

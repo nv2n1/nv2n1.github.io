@@ -4,16 +4,17 @@ name: "xseteventqueueowner"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xseteventqueueowner/"
+description: "XSetEventQueueOwner - set event queue owner on a shared Xlib/XCB connection"
 ---
 
 XSetEventQueueOwner - set event queue owner on a shared Xlib/XCB connection
 <h2>Syntax</h2><dl COMPACT><dt> 
-&nbsp;<wbr>#include&nbsp;<wbr>&lt;X11/Xlib-xcb.h&gt;
+&nbsp;#include&nbsp;&lt;X11/Xlib-xcb.h&gt;
 </dt><dd>void XSetEventQueueOwner(Display *<i>dpy</i>, enum XEventQueueOwner <i>owner</i>);</dd></dl><h2>Arguments</h2><dl COMPACT><dt><i>dpy</i>
 </dt><dd>Specifies the connection to the X server.
 </dd><dt><i>owner</i>
 </dt><dd>Specifies the event queue ownership:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>XlibOwnsEventQueue</i> (default)
+</dd><dl COMPACT><dl COMPACT><dt><i>XlibOwnsEventQueue</i> (default)
 </dt><dd>Xlib owns the event queue. Use the Xlib event-handling functions. Do not call the XCB event-handling functions.
 </dd><dt><i>XCBOwnsEventQueue</i>
 </dt><dd>XCB owns the event queue. Use the XCB event-handling functions. Do not call the Xlib event-handling functions.</dd></dl></dl>

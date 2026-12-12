@@ -19,11 +19,11 @@ description: "Museekd – C++ Daemon/Client for Soulseek"
 <dl>
 <dt><code>-c &lt;</code><i>filename</i>&gt;, &#8211;config &lt;<i>filename</i>&gt;</dt>
 <dd> Use a different config file.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Display Version and exit.</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> Show debugging messages.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display Help and exit. </dd>
 </dl>
 <h2>EXAMPLE</h2>
@@ -34,7 +34,7 @@ description: "Museekd – C++ Daemon/Client for Soulseek"
 <h2>FILES</h2>
 <dl>
 <dt>
-&nbsp;<wbr><i>~/.museekd/config.xml</i></dt>
+&nbsp;<i>~/.museekd/config.xml</i></dt>
 <dd> The default location for the <code>museekd</code> config file.</dd></dl>
 <h2>AUTHORS</h2>
 <p> Hyriand &lt;hyriand [at] thegraveyard.org&gt; </p>

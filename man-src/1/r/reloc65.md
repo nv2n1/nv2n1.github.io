@@ -23,9 +23,9 @@ description: "reloc65 – relocator for o65 object files"
 <dd> Extract segment <code>?</code> from the file instead of writing back the whole file. Valid arguments are t and d for the text or data segment respectively. Not valid for bss or zero.</dd>
 <dt><code>-X </code></dt>
 <dd> Extract text and data segment together from the file instead of writing back the whole file. Relocating data segment to the end of the text segment (ignoring the -xd option) before extracting.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version of program. </dd>
 </dl>
 <h2>SEE ALSO</h2>

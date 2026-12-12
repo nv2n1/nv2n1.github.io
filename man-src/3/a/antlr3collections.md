@@ -5,6 +5,7 @@ name: "antlr3collections"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-antlr3collections/"
+description: "include/antlr3collections.h -"
 ---
 
 include/antlr3collections.h - 
@@ -146,21 +147,21 @@ include/antlr3collections.h -
 <h3>typedef struct <b>ANTLR3_HASH_BUCKET_struct</b></h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr><b>ANTLR3_HASH_BUCKET</b>&quot; 
+&nbsp;&nbsp;<b>ANTLR3_HASH_BUCKET</b>&quot; 
 
  Internal structure of a hash table bucket, which tracks all keys that hash to the same bucket.
 
 <h3>typedef struct <b>ANTLR3_HASH_ENTRY_struct</b></h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr><b>ANTLR3_HASH_ENTRY</b>&quot; 
+&nbsp;&nbsp;<b>ANTLR3_HASH_ENTRY</b>&quot; 
 
  Internal structure representing an element in a hash bucket. Stores the original key so that duplicate keys can be rejected if necessary, and contains function can be supported. If the hash key could be unique I would have invented the perfect compression algorithm ;-)
 
 <h3>typedef struct <b>ANTLR3_HASH_ENUM_struct</b></h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr><b>ANTLR3_HASH_ENUM</b>&quot; 
+&nbsp;&nbsp;<b>ANTLR3_HASH_ENUM</b>&quot; 
 
  Internal structure representing an enumeration of a table. This is returned by antlr3Enumeration() Allows the programmer to traverse the table in hash order without knowing what is in the actual table. 
 
@@ -171,14 +172,14 @@ include/antlr3collections.h -
 <h3>typedef struct <b>ANTLR3_HASH_TABLE_struct</b></h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr><b>ANTLR3_HASH_TABLE</b>&quot; 
+&nbsp;&nbsp;<b>ANTLR3_HASH_TABLE</b>&quot; 
 
  Structure that tracks a hash table.
 
 <h3>typedef struct <b>ANTLR3_INT_TRIE_struct</b></h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr><b>ANTLR3_INT_TRIE</b>&quot; 
+&nbsp;&nbsp;<b>ANTLR3_INT_TRIE</b>&quot; 
 
  Structure that defines an ANTLR3_INT_TRIE. For this particular implementation, as you might expect, the key is turned into a 'string' by looking at bit(key, depth) of the integer key. Using 64 bit keys gives us a depth limit of 64 (or bit 0..63) and potentially a huge trie. This is the algorithm for a Patricia Trie. Note also that this trie [can] accept multiple entries for the same key and is therefore a kind of elastic bucket patricia trie. 
 
@@ -189,28 +190,28 @@ include/antlr3collections.h -
 <h3>typedef struct <b>ANTLR3_INT_TRIE_NODE_struct</b></h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr><b>ANTLR3_INT_TRIE_NODE</b>&quot; 
+&nbsp;&nbsp;<b>ANTLR3_INT_TRIE_NODE</b>&quot; 
 
  Structure that defines an element/node in an ANTLR3_INT_TRIE.
 
 <h3>typedef struct <b>ANTLR3_LIST_struct</b></h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr><b>ANTLR3_LIST</b>&quot; 
+&nbsp;&nbsp;<b>ANTLR3_LIST</b>&quot; 
 
  Structure that represents a LIST collection.
 
 <h3>typedef struct <b>ANTLR3_STACK_struct</b></h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr><b>ANTLR3_STACK</b>&quot; 
+&nbsp;&nbsp;<b>ANTLR3_STACK</b>&quot; 
 
  Structure that represents a Stack collection.
 
 <h3>typedef struct <b>ANTLR3_TOPO_struct</b></h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr><b>ANTLR3_TOPO</b>&quot; 
+&nbsp;&nbsp;<b>ANTLR3_TOPO</b>&quot; 
 
  A topological sort system that given a set of dependencies of a node m on node n, can sort them in dependency order. This is a generally useful utility object that does not care what the things are it is sorting. Generally the set to be sorted will be numeric indexes into some other structure such as an ANTLR3_VECTOR. I have provided a sort method that given ANTLR3_VECTOR as an input will sort the vector entries in place, as well as a sort method that just returns an array of the sorted noded indexes, in case you are not sorting ANTLR3_VECTORS but some set of your own device. 
 
@@ -219,24 +220,24 @@ include/antlr3collections.h -
 <h3>typedef struct <b>ANTLR3_TRIE_ENTRY_struct</b></h3>
 
  
-&nbsp;<wbr><b>ANTLR3_TRIE_ENTRY</b>&quot; 
+&nbsp;<b>ANTLR3_TRIE_ENTRY</b>&quot; 
 
  Structure that holds the payload entry in an ANTLR3_INT_TRIE or ANTLR3_STRING_TRIE.
 
 <h3>typedef struct <b>ANTLR3_VECTOR_struct</b></h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr><b>ANTLR3_VECTOR</b>&quot;
+&nbsp;&nbsp;<b>ANTLR3_VECTOR</b>&quot;
 
 <h3>typedef struct <b>ANTLR3_VECTOR_ELEMENT_struct</b></h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr><b>ANTLR3_VECTOR_ELEMENT</b>&quot;
+&nbsp;&nbsp;<b>ANTLR3_VECTOR_ELEMENT</b>&quot;
 
 <h3>typedef struct <b>ANTLR3_VECTOR_FACTORY_struct</b></h3>
 
  
-&nbsp;<wbr><b>ANTLR3_VECTOR_FACTORY</b>&quot; 
+&nbsp;<b>ANTLR3_VECTOR_FACTORY</b>&quot; 
 
  Structure that tracks vectors in a vector and auto deletes the vectors in the vector factory when closed.
 
@@ -257,4 +258,4 @@ include/antlr3collections.h -
 
 
 <dt><a HREF="#lbBE">Author</a>
-</dt><dd></dd></dl>
+</dt></dl>

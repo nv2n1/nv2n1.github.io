@@ -5,6 +5,7 @@ name: "bin_dec_hex"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bin_dec_hex/"
+description: "bin_dec_hex - How to use binary, decimal, and hexadecimal notation."
 ---
 
 bin_dec_hex - How to use binary, decimal, and hexadecimal notation. 

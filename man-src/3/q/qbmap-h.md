@@ -109,7 +109,7 @@ Typedefs</code></pre>
 * NULL);
 *
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Macro Definition Documentation</h2>
 <h3>#define QB_MAP_NOTIFY_DELETED 1</h3>
 <h3>#define QB_MAP_NOTIFY_FREE 16</h3>

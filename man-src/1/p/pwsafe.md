@@ -17,58 +17,58 @@ description: "pwsafe – commandline password database utility compatible with C
 <h2>COMMANDS</h2>
 <p> <code>pwsafe</code> accepts the following commands:</p>
 <dl>
-<dt><code>&#8211;createdb</code></dt>
+<dt><code>--createdb</code></dt>
 <dd> Create a new database.</dd>
-<dt><code>&#8211;exportdb</code></dt>
+<dt><code>--exportdb</code></dt>
 <dd> Export database as text.</dd>
-<dt><code>&#8211;mergedb=DATABASE_FILE</code></dt>
+<dt><code>--mergedb=DATABASE_FILE</code></dt>
 <dd> Merge DATABASE_FILE into database. Common entries are merged interactively.</dd>
-<dt><code>&#8211;passwd</code></dt>
+<dt><code>--passwd</code></dt>
 <dd> Change the database&#8217;s passphrase.</dd>
-<dt><code>&#8211;list[=REGEX]</code></dt>
+<dt><code>--list[=REGEX]</code></dt>
 <dd> List all [matching] entries in database. If -u or -p is given then REGEX must match only one entry, and only the requested field(s) are emitted.</dd>
-<dt><code>-a, &#8211;add[=NAME]</code></dt>
+<dt><code>-a, --add[=NAME]</code></dt>
 <dd> Add an entry to database.</dd>
-<dt><code>-e, &#8211;edit=REGEX</code></dt>
+<dt><code>-e, --edit=REGEX</code></dt>
 <dd> Edit an entry.</dd>
-<dt><code>&#8211;delete=NAME</code></dt>
+<dt><code>--delete=NAME</code></dt>
 <dd> Delete an entry from database.</dd>
 <dt>If no command is given, an interactive mode is entered.</dt>
-<dd></dd></dl>
+</dl>
 <h2>OPTIONS</h2>
 <p> <code>pwsafe</code> accepts the following options:</p>
 <dl>
-<dt><code>-f, &#8211;file=DATABASE_FILE</code></dt>
+<dt><code>-f, --file=DATABASE_FILE</code></dt>
 <dd> Specify the database to manipulate. Default is $HOME/.pwsafe.dat</dd>
-<dt><code>&#8211;dbversion=[1|2]</code></dt>
+<dt><code>--dbversion=[1|2]</code></dt>
 <dd> Specify the database&#8217;s version. Default is 2.</dd>
-<dt><code>-I, &#8211;case</code></dt>
+<dt><code>-I, --case</code></dt>
 <dd> REGEX is case-sensative. Any uppercase character in REGEX implies &#8211;case.</dd>
 <dt><code>-l</code></dt>
 <dd> Show login and notes in list output.</dd>
-<dt><code>-u, &#8211;username</code></dt>
+<dt><code>-u, --username</code></dt>
 <dd> Show username of listed account(s).</dd>
-<dt><code>-p, &#8211;password</code></dt>
+<dt><code>-p, --password</code></dt>
 <dd> Show password of listed accounts(s).</dd>
-<dt><code>-E, &#8211;echo</code></dt>
+<dt><code>-E, --echo</code></dt>
 <dd> Force echo&#8217;ing of entry to stdout. This is selected by default if $DISPLAY is not set.</dd>
-<dt><code>-o, &#8211;output=FILE</code></dt>
+<dt><code>-o, --output=FILE</code></dt>
 <dd> Redirect username and password output to FILE. Implies &#8211;echo.</dd>
-<dt><code>-x, &#8211;xclip</code></dt>
+<dt><code>-x, --xclip</code></dt>
 <dd> Force copying of username and password to X clipboard. This is selected by default if $DISPLAY is set.</dd>
-<dt><code>-d, &#8211;display=XDISPLAY</code></dt>
+<dt><code>-d, --display=XDISPLAY</code></dt>
 <dd> Override $DISPLAY. Implies &#8211;xclip.</dd>
-<dt><code>-s, &#8211;selection={Primary,Secondary,Clipboard,Both}</code></dt>
+<dt><code>-s, --selection={Primary,Secondary,Clipboard,Both}</code></dt>
 <dd> Select the X selection effected. Default is Both primary and clipboard. Implies &#8211;xclip.</dd>
-<dt><code>-G, &#8211;ignore=NAME [at] HOST</code></dt>
+<dt><code>-G, --ignore=NAME [at] HOST</code></dt>
 <dd> Add NAME to windows or hosts that do not receive the selection. If just NAME is given it matches any host, and if just @HOST is given it matches any name.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Print more information.</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Print less information. In fact, print only exactly what was requested.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show version of program. </dd>
 </dl>
 <h2>ENVIRONMENT</h2>
@@ -95,7 +95,7 @@ description: "pwsafe – commandline password database utility compatible with C
 <p> Use a good password for your database. </p>
 <p> Don&#8217;t use pwsafe over telnet or from untrusted terminals. </p>
 <p> To seed RANDFILE decently, do something like </p>
-<p>md5sum&nbsp;<wbr>/var/log/*&nbsp;<wbr>&gt;~/.rnd</p>
+<p>md5sum&nbsp;/var/log/*&nbsp;&gt;~/.rnd</p>
 <h2>EXAMPLES</h2>
 <p> For those who can&#8217;t read the rest of this file:</p>
 <dl>

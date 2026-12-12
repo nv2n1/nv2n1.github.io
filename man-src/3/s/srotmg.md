@@ -17,8 +17,7 @@ description: "srotmg.f –"
 <h3>subroutine srotmg (realSD1, realSD2, realSX1, realSY1, real, dimension(5)SPARAM)</h3>
 <p> <code>SROTMG</code> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     CONSTRUCT THE MODIFIED GIVENS TRANSFORMATION MATRIX H WHICH ZEROS
     THE SECOND COMPONENT OF THE 2-VECTOR  (SQRT(SD1)*SX1,SQRT(SD2)*&gt;    SY2)**T.
@@ -34,11 +33,10 @@ description: "srotmg.f –"
     INEXACT.  THIS IS OK AS THEY ARE ONLY USED FOR TESTING THE SIZE
     OF SD1 AND SD2.  ALL ACTUAL SCALING OF DATA IS DONE USING GAM.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>SD1</i> </dd>
+<dd> <i>SD1</i> </dd>
 <pre>
           SD1 is REAL
 </pre>
@@ -63,18 +61,16 @@ description: "srotmg.f –"
      SPARAM(4)=SH12
      SPARAM(5)=SH22
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 91 of file srotmg.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

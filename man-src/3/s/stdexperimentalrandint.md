@@ -4,6 +4,7 @@ name: "stdexperimentalrandint"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrandint/"
+description: "std::experimental::randint - std::experimental::randint"
 ---
 
 std::experimental::randint - std::experimental::randint
@@ -39,9 +40,9 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;random 3-digit number: 273
+&nbsp;&nbsp;random 3-digit number: 273
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;reseeds the per-thread random engine 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reseeds the per-thread random engine 
 reseed <i>(function)</i> 

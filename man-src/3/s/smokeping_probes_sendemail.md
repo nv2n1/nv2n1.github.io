@@ -4,6 +4,7 @@ name: "smokeping_probes_sendemail"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_sendemail/"
+description: "Smokeping::probes::SendEmail - a Smokeping probe that measure time neeed to send an mail"
 ---
 
 Smokeping::probes::SendEmail - a Smokeping probe that measure time neeed to send an mail 

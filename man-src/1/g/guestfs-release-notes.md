@@ -227,16 +227,13 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt>&quot;hivex_value_string&quot;</dt>
 <dd> This replaces the deprecated <tt>&quot;hivex_value_utf8&quot;</tt> API, but does the same thing.</dd>
 <dt>&quot;part_get_gpt_attributes&quot;</dt>
-<dd>
-</dd><dt>&quot;part_set_gpt_attributes&quot;</dt>
+<dt>&quot;part_set_gpt_attributes&quot;</dt>
 <dd> Read and write GPT partition attribute flags (Cédric Bosdonnat).</dd>
 <dt>&quot;part_resize&quot;</dt>
 <dd> Enlarge or shrink an existing partition (Nikos Skalkotos).</dd>
 <dt>&quot;yara_destroy&quot;</dt>
-<dd>
-</dd><dt>&quot;yara_load&quot;</dt>
-<dd>
-</dd><dt>&quot;yara_scan&quot;</dt>
+<dt>&quot;yara_load&quot;</dt>
+<dt>&quot;yara_scan&quot;</dt>
 <dd> Support for the Yara malware scanning engine (Matteo Cafasso).</dd></dl>
 <p> <i>Other </i><i>API</i><i> changes</i> </p>
 <p> APIs implemented in the daemon can now be written in either C or OCaml. Several APIs were rewritten in OCaml, although we are not planning to rewrite all of them. </p>
@@ -472,8 +469,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt>&quot;guestfs_find_inode&quot;</dt>
 <dd> Find files by inode number (Matteo Cafasso).</dd>
 <dt>&quot;guestfs_inspect_get_windows_software_hive&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_inspect_get_windows_system_hive&quot;</dt>
+<dt>&quot;guestfs_inspect_get_windows_system_hive&quot;</dt>
 <dd> Return the path to the Windows <tt>&quot;HKLM\SYSTEM&quot;</tt> and <tt>&quot;HKLM\SOFTWARE&quot;</tt> hives computed during inspection.</dd>
 <dt>&quot;guestfs_mksquashfs&quot;</dt>
 <dd> Create a squashfs filesystem from a path (Pino Toscano).</dd></dl>
@@ -699,27 +695,22 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt>&quot;btrfs_filesystem_show&quot;</dt>
 <dd> List all devices where a btrfs filesystem is spanned (Pino Toscano).</dd>
 <dt>&quot;download_blocks&quot;</dt>
-<dd>
-</dd><dt>&quot;download_inode&quot;</dt>
-<dd>
-</dd><dt>&quot;filesystem_walk&quot;</dt>
+<dt>&quot;download_inode&quot;</dt>
+<dt>&quot;filesystem_walk&quot;</dt>
 <dd> Download filesystem data blocks from a given partition. Download arbitrary files by inode number. Retrieve all files from a filesystem including deleted files. </dd>
 <p> Note these require optional dependency The Sleuth Kit. (Matteo Cafasso)</p>
 <dt>&quot;get_sockdir&quot;</dt>
 <dd> Read the path where temporary sockets are stored (Pino Toscano).</dd>
 <dt>&quot;mountable_device&quot;</dt>
-<dd>
-</dd><dt>&quot;mountable_subvolume&quot;</dt>
+<dt>&quot;mountable_subvolume&quot;</dt>
 <dd> Split a Mountable into device name and subvolume (Cédric Bosdonnat).</dd>
 <dt>&quot;ntfscat_i&quot;</dt>
 <dd> Download NTFS file by inode number (Matteo Cafasso).</dd>
 <dt>&quot;part_expand_gpt&quot;</dt>
 <dd> Allow in-place expanding of GPT partitions by moving the second (backup) partition table to the end of the disk (Maxim Perevedentsev).</dd>
 <dt>&quot;part_get_disk_guid&quot;</dt>
-<dd>
-</dd><dt>&quot;part_set_disk_guid&quot;</dt>
-<dd>
-</dd><dt>&quot;part_set_disk_guid_random&quot;</dt>
+<dt>&quot;part_set_disk_guid&quot;</dt>
+<dt>&quot;part_set_disk_guid_random&quot;</dt>
 <dd> Get and set the GPT disk GUID, or set it to a fresh random value (Maxim Perevedentsev).</dd>
 <dt>&quot;selinux_relabel&quot;</dt>
 <dd> SELinux-relabel part or all of the guest filesystem.</dd></dl>
@@ -938,8 +929,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dd> another exploit was found in (for example) kernel filesystem code that allowed a malformed filesystem to take over the appliance.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If you use sVirt to confine qemu, that would thwart some attacks.</dd></dl>
 <dt>Virt-customize permissions on <i>.ssh</i>, <i>.ssh/authorized_keys</i></dt>
 <dd> <a rel="nofollow" href="https://bugzilla.redhat.com/1260778.">https://bugzilla.redhat.com/1260778.</a> </dd>
@@ -948,8 +938,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> <i>New APIs</i></p>
 <dl>
 <dt>&quot;guestfs_get_identifier&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_set_identifier&quot;</dt>
+<dt>&quot;guestfs_set_identifier&quot;</dt>
 <dd> Get/set a per-handle identifier. The main effect of this is to change trace output from: </dd>
 <pre>
  libguestfs: trace: foo
@@ -967,8 +956,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dd> For raw, this allows <tt>&quot;off&quot;</tt> as a synonym for <tt>&quot;sparse&quot;</tt> (making it consistent with qcow2). For qcow2, this allows <tt>&quot;sparse&quot;</tt> as a synonym for <tt>&quot;off&quot;</tt>. </dd>
 <p> It also adds <tt>&quot;full&quot;</tt>, which corresponds to fully allocated, but uses <code><a href="/docs/linux/man/3-posix_fallocate/">posix_fallocate</a></code>(3) for efficiency.</p>
 <dt>&quot;guestfs_tar_in&quot;: new &quot;xattrs&quot;, &quot;selinux&quot;, &quot;acl&quot; parameters.</dt>
-<dd>
-</dd><dt>&quot;guestfs_tar_out&quot;: new &quot;xattrs&quot;, &quot;selinux&quot;, &quot;acl&quot; parameters.</dt>
+<dt>&quot;guestfs_tar_out&quot;: new &quot;xattrs&quot;, &quot;selinux&quot;, &quot;acl&quot; parameters.</dt>
 <dd> These extra parameters control whether extended attributes, SELinux contexts and/or POSIX ACLs are restored from / saved to tarballs.</dd>
 <dt>&quot;guestfs_add_drive&quot;</dt>
 <dd> The existing <tt>&quot;username&quot;</tt> and <tt>&quot;secret&quot;</tt> parameters can be used to supply authentication for iSCSI (Pino Toscano).</dd></dl>
@@ -1126,20 +1114,15 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><i>&#8211;ssh-inject</i></dt>
 <dd> inject SSH keys into a guest (Pino Toscano)</dd>
 <dt><i>&#8211;sm-attach</i></dt>
-<dd>
-</dd><dt><i>&#8211;sm-credentials</i></dt>
-<dd>
-</dd><dt><i>&#8211;sm-register</i></dt>
-<dd>
-</dd><dt><i>&#8211;sm-remove</i></dt>
-<dd>
-</dd><dt><i>&#8211;sm-unregister</i></dt>
+<dt><i>&#8211;sm-credentials</i></dt>
+<dt><i>&#8211;sm-register</i></dt>
+<dt><i>&#8211;sm-remove</i></dt>
+<dt><i>&#8211;sm-unregister</i></dt>
 <dd> register and unregister a guest from subscription-manager (Pino Toscano)</dd>
 <dt><i>&#8211;touch</i></dt>
 <dd> touch a file in the guest (Pino Toscano)</dd>
 <dt><i>&#8211;truncate</i></dt>
-<dd>
-</dd><dt><i>&#8211;truncate-recursive</i></dt>
+<dt><i>&#8211;truncate-recursive</i></dt>
 <dd> truncate files (Maros Zatko)</dd></dl>
 <p> Improvements to virt-customize firstboot support. In particular, Windows firstboot should work as well as Linux (Roman Kagan). </p>
 <p> <code><a href="/docs/linux/man/1-virt-df/">virt-df</a></code>(1) can now use PolicyKit, SASL and other authentication methods when getting the list of domains from libvirt. </p>
@@ -1173,8 +1156,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <h3>Security</h3>
 <dl>
 <dt>CVE-2014-8484</dt>
-<dd>
-</dd><dt>CVE-2014-8485</dt>
+<dt>CVE-2014-8485</dt>
 <dd> Libguestfs previously ran the <code><a href="/docs/linux/man/1-strings/">strings</a></code>(1) utility on untrusted files. Strings could parse BFD headers in an unsafe way, leading to possible arbitrary code execution. Libguestfs now runs strings with a flag to ensure it does not try to parse BFD headers. This could have led to exploitation of the libguestfs appliance, but since libguestfs further constrains the appliance through virtualization, SELinux and other techniques, it was unlikely to have caused any privilege escalation on the host.</dd>
 <dt>XPath injection in virt-v2v</dt>
 <dd> One possible XPath injection vulnerability was fixed in virt-v2v. This might have allowed a malicious guest which was being converted by virt-v2v to construct an arbitrary XPath expression which would have been evaluated on the host (by the libxml2 library linked to the virt-v2v binary). It is not clear what the effects of this might be. </dd>
@@ -1190,34 +1172,23 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt>&quot;guestfs_blockdev_setra&quot;</dt>
 <dd> Adjust readahead parameter for devices. See <tt>&quot;blockdev --setra&quot;</tt> command.</dd>
 <dt>&quot;guestfs_btrfs_balance&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_btrfs_balance_cancel&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_btrfs_balance_pause&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_btrfs_balance_resume&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_btrfs_balance_status&quot;</dt>
+<dt>&quot;guestfs_btrfs_balance_cancel&quot;</dt>
+<dt>&quot;guestfs_btrfs_balance_pause&quot;</dt>
+<dt>&quot;guestfs_btrfs_balance_resume&quot;</dt>
+<dt>&quot;guestfs_btrfs_balance_status&quot;</dt>
 <dd> Balance support for Btrfs filesystems (Hu Tao).</dd>
 <dt>&quot;guestfs_btrfs_filesystem_defragment&quot;</dt>
 <dd> Filesystem defragmentation support for Btrfs filesystems (Hu Tao).</dd>
 <dt>&quot;guestfs_btrfs_image&quot;</dt>
 <dd> Create an image of a Btrfs filesystem (Chen Hanxiao)</dd>
 <dt>&quot;guestfs_btrfs_qgroup_assign&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_btrfs_qgroup_create&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_btrfs_qgroup_destroy&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_btrfs_qgroup_limit&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_btrfs_qgroup_remove&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_btrfs_qgroup_show&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_btrfs_quota_enable&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_btrfs_quota_rescan&quot;</dt>
+<dt>&quot;guestfs_btrfs_qgroup_create&quot;</dt>
+<dt>&quot;guestfs_btrfs_qgroup_destroy&quot;</dt>
+<dt>&quot;guestfs_btrfs_qgroup_limit&quot;</dt>
+<dt>&quot;guestfs_btrfs_qgroup_remove&quot;</dt>
+<dt>&quot;guestfs_btrfs_qgroup_show&quot;</dt>
+<dt>&quot;guestfs_btrfs_quota_enable&quot;</dt>
+<dt>&quot;guestfs_btrfs_quota_rescan&quot;</dt>
 <dd> Quote support for Btrfs filesystems (Hu Tao).</dd>
 <dt>&quot;guestfs_btrfs_rescue_chunk_recover&quot;</dt>
 <dd> Scan and recover the chunk tree in Btrfs filesystems (Hu Tao).</dd>
@@ -1226,32 +1197,25 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt>&quot;guestfs_btrfs_replace&quot;</dt>
 <dd> Replace a device in a Btrfs filesystem (Cao Jin).</dd>
 <dt>&quot;guestfs_btrfs_scrub&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_btrfs_scrub_cancel&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_btrfs_scrub_resume&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_btrfs_scrub_status&quot;</dt>
+<dt>&quot;guestfs_btrfs_scrub_cancel&quot;</dt>
+<dt>&quot;guestfs_btrfs_scrub_resume&quot;</dt>
+<dt>&quot;guestfs_btrfs_scrub_status&quot;</dt>
 <dd> Scrub a Btrfs filesystem (Hu Tao).</dd>
 <dt>&quot;guestfs_btrfs_subvolume_get_default&quot;</dt>
 <dd> Get the default subvolume of a Btrfs filesystem (Hu Tao).</dd>
 <dt>&quot;guestfs_btrfs_subvolume_show&quot;</dt>
 <dd> List detailed information about the subvolume of a Btrfs filesystem (Hu Tao).</dd>
 <dt>&quot;guestfs_btrfstune_enable_extended_inode_refs&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_btrfstune_enable_skinny_metadata_extent_refs&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_btrfstune_seeding&quot;</dt>
+<dt>&quot;guestfs_btrfstune_enable_skinny_metadata_extent_refs&quot;</dt>
+<dt>&quot;guestfs_btrfstune_seeding&quot;</dt>
 <dd> Various tuning parameters for Btrfs filesystems (Chen Hanxiao).</dd>
 <dt>&quot;guestfs_c_pointer&quot;</dt>
 <dd> Return the C pointer to the underlying <tt>&quot;guestfs_h *&quot;</tt>. This allows interworking of libguestfs bindings with bindings from other libraries. For further information see <a rel="nofollow" href="https://bugzilla.redhat.com/1075164">https://bugzilla.redhat.com/1075164</a></dd>
 <dt>&quot;guestfs_copy_in&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_copy_out&quot;</dt>
+<dt>&quot;guestfs_copy_out&quot;</dt>
 <dd> Flexible APIs for recursively copying directories of files between the host and guest filesystem. Previously these were available only as guestfish commands, but now any API users can call them (Pino Toscano).</dd>
 <dt>&quot;guestfs_part_get_gpt_guid&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_part_set_gpt_guid&quot;</dt>
+<dt>&quot;guestfs_part_set_gpt_guid&quot;</dt>
 <dd> Get and set the GPT per-partition GUID.</dd>
 <dt>&quot;guestfs_part_get_mbr_part_type&quot;</dt>
 <dd> Get MBR partition type (Chen Hanxiao).</dd>
@@ -1506,20 +1470,16 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> <i>New APIs</i></p>
 <dl>
 <dt>&quot;guestfs_clear_backend_setting&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_get_backend_setting&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_set_backend_setting&quot;</dt>
+<dt>&quot;guestfs_get_backend_setting&quot;</dt>
+<dt>&quot;guestfs_set_backend_setting&quot;</dt>
 <dd> Use these APIs to set individual backend settings.</dd>
 <dt>&quot;guestfs_cpio_out&quot;</dt>
 <dd> Convert a directory within the disk image to cpio format.</dd>
 <dt>&quot;guestfs_journal_get_realtime_usec&quot;</dt>
 <dd> Fetch precise journal times, see <code><a href="/docs/linux/man/3-sd_journal_get_realtime_usec/">sd_journal_get_realtime_usec</a></code>(3).</dd>
 <dt>&quot;guestfs_lstatns&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_lstatnslist&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_statns&quot;</dt>
+<dt>&quot;guestfs_lstatnslist&quot;</dt>
+<dt>&quot;guestfs_statns&quot;</dt>
 <dd> Enhanced versions of <tt>&quot;guestfs_lstat&quot;</tt>, <tt>&quot;guestfs_lstatlist&quot;</tt>, <tt>&quot;guestfs_stat&quot;</tt> which return nanosecond timestamps.</dd></dl>
 <h3>Build changes</h3>
 <p> Libguestfs can now be built with qemu 2.x. </p>
@@ -1726,16 +1686,14 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt>&quot;guestfs_blkdiscardzeroes&quot;</dt>
 <dd> Test if discarded blocks read back as zeroes.</dd>
 <dt>&quot;guestfs_compare_*&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_copy_*&quot;</dt>
+<dt>&quot;guestfs_copy_*&quot;</dt>
 <dd> For each struct returned through the API, libguestfs now generates <tt>&quot;guestfs_compare_*&quot;</tt> and <tt>&quot;guestfs_copy_*&quot;</tt> functions to allow you to compare and copy structs.</dd>
 <dt>&quot;guestfs_copy_attributes&quot;</dt>
 <dd> Copy attributes (like permissions, xattrs, ownership) from one file to another. (Pino Toscano)</dd>
 <dt>&quot;guestfs_disk_create&quot;</dt>
 <dd> A flexible API for creating empty disk images from scratch. This avoids the need to call out to external programs like <code><a href="/docs/linux/man/1-qemu-img/">qemu-img</a></code>(1).</dd>
 <dt>&quot;guestfs_get_backend_settings&quot;</dt>
-<dd>
-</dd><dt>&quot;guestfs_set_backend_settings&quot;</dt>
+<dt>&quot;guestfs_set_backend_settings&quot;</dt>
 <dd> Per-backend settings (can also be set via the environment variable <tt>&quot;LIBGUESTFS_BACKEND_SETTINGS&quot;</tt>). The main use for this is forcing TCG mode in the qemu-based backends, for example: </dd>
 <pre>
  export LIBGUESTFS_BACKEND=direct
@@ -1880,7 +1838,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> The following packages are required to build libguestfs 1.24:</p>
 <dl>
 <dt>Augeas ≥ 1.0.0</dt>
-<dd></dd></dl>
+</dl>
 <p> The following optional packages may be added to enhance functionality but are not required:</p>
 <dl>
 <dt>sd-journal</dt>
@@ -1888,10 +1846,8 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt>url_mkcow</dt>
 <dd> For UML backend.</dd>
 <dt>curl</dt>
-<dd>
-</dd><dt>gpg</dt>
-<dd>
-</dd><dt>xz</dt>
+<dt>gpg</dt>
+<dt>xz</dt>
 <dd> For virt-builder.</dd>
 <dt>golang ≥ 1.1.1</dt>
 <dd> For Go language bindings.</dd></dl>

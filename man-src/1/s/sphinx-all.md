@@ -66,13 +66,13 @@ $ sphinx-quickstart
 </pre>
 <p> This is exactly how the toctree for this documentation looks. The documents to include are given as <i>document name</i>s, which in short means that you leave off the file name extension and use slashes as directory separators. </p>
 <p> [image: more info] [image]<br/>
-&nbsp;<wbr>Read more about&nbsp;<wbr><i>the toctree directive</i>. </p>
+&nbsp;Read more about&nbsp;<i>the toctree directive</i>. </p>
 <p> You can now create the files you listed in the toctree and add content, and their section titles will be inserted (up to the &quot;maxdepth&quot; level) at the place where the toctree directive is placed. Also, Sphinx now knows about the order and hierarchy of your documents. (They may contain <code>toctree</code> directives themselves, which means you can create deeply nested hierarchies if necessary.)</p>
 <h3>Adding content</h3>
 <p> In Sphinx source files, you can use most features of standard reStructuredText. There are also several features added by Sphinx. For example, you can add cross-file references in a portable way (which works for all output types) using the <code>ref</code> role. </p>
 <p> For an example, if you are viewing the HTML version you can look at the source for this document &#8212; use the &quot;Show Source&quot; link in the sidebar. </p>
 <p> [image: more info] [image]<br/>
-&nbsp;<wbr>See&nbsp;<wbr><i>rst-primer</i>&nbsp;<wbr>for a more in-depth introduction to reStructuredText and <i>sphinxmarkup</i> for a full list of markup added by Sphinx.</p>
+&nbsp;See&nbsp;<i>rst-primer</i>&nbsp;for a more in-depth introduction to reStructuredText and <i>sphinxmarkup</i> for a full list of markup added by Sphinx.</p>
 <h3>Running the build</h3>
 <p> Now that you have added some files and content, let&#8217;s make a first build of the docs. A build is started with the <code>sphinx-build</code> program, called like this: </p>
 <pre>
@@ -80,7 +80,7 @@ $ sphinx-build -b html sourcedir builddir
 </pre>
 <p> where <i>sourcedir</i> is the <i>source directory</i>, and <i>builddir</i> is the directory in which you want to place the built documentation. The <i>-b</i> option selects a builder; in this example Sphinx will build HTML files. </p>
 <p> [image: more info] [image]<br/>
-&nbsp;<wbr>See&nbsp;<wbr><i>invocation</i>&nbsp;<wbr>for all options that&nbsp;<wbr><code>sphinx-build</code> supports. </p>
+&nbsp;See&nbsp;<i>invocation</i>&nbsp;for all options that&nbsp;<code>sphinx-build</code> supports. </p>
 <p> However, <code>sphinx-quickstart</code> script creates a <code>Makefile</code> and a <code>make.bat</code> which make life even easier for you: with them you only need to run </p>
 <pre>
 $ make html
@@ -117,13 +117,13 @@ The :py:func:`enumerate` function can be used for ...
 <p> Again, the <code>py:</code> can be left out if the Python domain is the default one. It doesn&#8217;t matter which file contains the actual documentation for <code>enumerate()</code>; Sphinx will find it and create a link to it. </p>
 <p> Each domain will have special rules for how the signatures can look like, and make the formatted output look pretty, or add specific features like links to parameter types, e.g. in the C/C++ domains. </p>
 <p> [image: more info] [image]<br/>
-&nbsp;<wbr>See&nbsp;<wbr><i>domains</i>&nbsp;<wbr>for all the available domains and their directives/roles.</dl>
+&nbsp;See&nbsp;<i>domains</i>&nbsp;for all the available domains and their directives/roles.</dl>
 <h3>Basic configuration</h3>
 <p> Earlier we mentioned that the <code>conf.py</code> file controls how Sphinx processes your documents. In that file, which is executed as a Python source file, you assign configuration values. For advanced users: since it is executed by Sphinx, you can do non-trivial tasks in it, like extending <code>sys.path</code> or importing a module to find out the version your are documenting. </p>
 <p> The config values that you probably want to change are already put into the <code>conf.py</code> by <code>sphinx-quickstart</code> and initially commented out (with standard Python syntax: a <code>#</code> comments the rest of the line). To change the default value, remove the hash sign and modify the value. To customize a config value that is not automatically added by <code>sphinx-quickstart</code>, just add an additional assignment. </p>
 <p> Keep in mind that the file uses Python syntax for strings, numbers, lists and so on. The file is saved in UTF-8 by default, as indicated by the encoding declaration in the first line. If you use non-ASCII characters in any string value, you need to use Python Unicode strings (like <code>project = u&#8217;ExposÃ©&#8217;</code>). </p>
 <p> [image: more info] [image]<br/>
-&nbsp;<wbr>See&nbsp;<wbr><i>build-config</i>&nbsp;<wbr>for documentation of all available config values.</p>
+&nbsp;See&nbsp;<i>build-config</i>&nbsp;for documentation of all available config values.</p>
 <h3>Autodoc</h3>
 <p> When documenting Python code, it is common to put a lot of documentation in the source files, in documentation strings. Sphinx supports the inclusion of docstrings from your modules with an <i>extension</i> (an extension is a Python module that provides additional features for Sphinx projects) called &quot;autodoc&quot;. </p>
 <p> In order to use autodoc, you need to activate it in <code>conf.py</code> by putting the string <code>&#8216;sphinx.ext.autodoc&#8217;</code> into the list assigned to the <code>extensions</code> config value. Then, you have a few additional directives at your disposal. </p>
@@ -140,7 +140,7 @@ The :py:func:`enumerate` function can be used for ...
 <p> <code>WARNING:</code> <code>autodoc</code> <code>imports</code> the modules to be documented. If any modules have side effects on import, these will be executed by <code>autodoc</code> when <code>sphinx-build</code> is run. </p>
 <p> If you document scripts (as opposed to library modules), make sure their main routine is protected by a <code>if __name__ == &#8216;__main__&#8217;</code> condition. </p>
 <p> [image: more info] [image]<br/>
-&nbsp;<wbr>See&nbsp;<wbr><code>sphinx.ext.autodoc</code>&nbsp;<wbr>for the complete description of the features of autodoc.</p>
+&nbsp;See&nbsp;<code>sphinx.ext.autodoc</code>&nbsp;for the complete description of the features of autodoc.</p>
 <h3>Intersphinx</h3>
 <p> Many Sphinx documents including the <i>Python documentation</i> are published on the internet. When you want to make links to such documents from your documentation, you can do it with <code>sphinx.ext.intersphinx</code>. </p>
 <p> In order to use intersphinx, you need to activate it in <code>conf.py</code> by putting the string <code>&#8216;sphinx.ext.intersphinx&#8217;</code> into the <code>extensions</code> list and set up the <code>intersphinx_mapping</code> config value. </p>
@@ -150,7 +150,7 @@ intersphinx_mapping = {'python': ('<a rel="nofollow" href="http://docs.python.or
 </pre>
 <p> And now, you can write a cross-reference like <code>:py:func:`io.open`</code>. Any cross-reference that has no matching target in the current documentation set, will be looked up in the documentation sets configured in <code>intersphinx_mapping</code> (this needs access to the URL in order to download the list of valid targets). Intersphinx also works for some other <i>domains&#8217;</i> roles including <code>:ref:</code>, however it doesn&#8217;t work for <code>:doc:</code> as that is non-domain role. </p>
 <p> [image: more info] [image]<br/>
-&nbsp;<wbr>See&nbsp;<wbr><code>sphinx.ext.intersphinx</code>&nbsp;<wbr>for the complete description of the features of intersphinx.</p>
+&nbsp;See&nbsp;<code>sphinx.ext.intersphinx</code>&nbsp;for the complete description of the features of intersphinx.</p>
 <h3>More topics to be covered</h3>
 <dl>
 <dt>&bull;</dt>
@@ -250,7 +250,7 @@ $ sphinx-build [options] sourcedir builddir [filenames]
 <p> New in version 1.2. </p>
 <dt><code>-P</code></dt>
 <dd> (Useful for debugging only.) Run the Python debugger, <code>pdb</code>, if an unhandled exception occurs while building.</dd>
-<dt><code>-h, &#8211;help, &#8211;version</code></dt>
+<dt><code>-h, --help, --version</code></dt>
 <dd> Display usage summary or Sphinx version. </dd>
 <p> New in version 1.2. </p>
 <p> You can also give one or more filenames on the command line after the source and build directories. Sphinx will then try to build only these output files (and their dependencies).</dl>
@@ -277,20 +277,20 @@ $ sphinx-apidoc [options] -o outputdir packagedir [pathnames]
 <dl>
 <dt><code>-o outputdir</code></dt>
 <dd> Gives the directory in which to place the generated output.</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> Normally, sphinx-apidoc does not overwrite any files. Use this option to force the overwrite of all files that it generates.</dd>
-<dt><code>-n, &#8211;dry-run</code></dt>
+<dt><code>-n, --dry-run</code></dt>
 <dd> With this option given, no files will be written at all.</dd>
 <dt><code>-s suffix</code></dt>
 <dd> This option selects the file name suffix of output files. By default, this is <code>rst</code>.</dd>
 <dt><code>-d maxdepth</code></dt>
 <dd> This sets the maximum depth of the table of contents, if one is generated.</dd>
-<dt><code>-l, &#8211;follow-links</code></dt>
+<dt><code>-l, --follow-links</code></dt>
 <dd> This option makes sphinx-apidoc follow symbolic links when recursing the filesystem to discover packages and modules. You may need it if you want to generate documentation from a source directory managed by <i>collective.recipe.omelette</i>. By default, symbolic links are skipped. </dd>
 <p> New in version 1.2. </p>
-<dt><code>-T, &#8211;no-toc</code></dt>
+<dt><code>-T, --no-toc</code></dt>
 <dd> This prevents the generation of a table-of-contents file <code>modules.rst</code>. This has no effect when <i>&#8211;full</i> is given.</dd>
-<dt><code>-F, &#8211;full</code></dt>
+<dt><code>-F, --full</code></dt>
 <dd> This option makes sphinx-apidoc create a full Sphinx project, using the same mechanism as <code>sphinx-quickstart</code>. Most configuration values are set to default values, but you can influence the most important ones using the following options.</dd>
 <dt><code>-H project</code></dt>
 <dd> Sets the project name to put in generated files (see <code>project</code>).</dd>
@@ -450,7 +450,7 @@ This is a heading
 <dt>&bull;</dt>
 <dd> <code>=</code>, for sections</dd>
 <dt>&bull;</dt>
-<dd> <code>&#8211;</code>, for subsections</dd>
+<dd> <code>--</code>, for subsections</dd>
 <dt>&bull;</dt>
 <dd> <code>^</code>, for subsubsections</dd>
 <dt>&bull;</dt>
@@ -1056,7 +1056,7 @@ See :download:`this example script &lt;../example.py&gt;`.
 <dt><code>:manpage:</code></dt>
 <dd> A reference to a Unix manual page including the section, e.g. <code>:manpage:`<a href="/docs/linux/man/1-ls/">ls</a>(1)`</code>.</dd>
 <dt><code>:menuselection:</code></dt>
-<dd> Menu selections should be marked using the <code>menuselection</code> role. This is used to mark a complete sequence of menu selections, including selecting submenus and choosing a specific operation, or any subsequence of such a sequence. The names of individual selections should be separated by <code>&#8211;&gt;</code>. </dd>
+<dd> Menu selections should be marked using the <code>menuselection</code> role. This is used to mark a complete sequence of menu selections, including selecting submenus and choosing a specific operation, or any subsequence of such a sequence. The names of individual selections should be separated by <code>--&gt;</code>. </dd>
 <p> For example, to mark the selection &quot;Start &gt; Programs&quot;, use this markup: </p>
 <pre>
 :menuselection:`Start --&gt; Programs`
@@ -1328,8 +1328,7 @@ Reference to :func:`pyfunc`.
 <p> For methods you should use <code>py:method</code>. </p>
 <p> The description should include information about the parameters required and how they are used (especially whether mutable objects passed as parameters are modified), side effects, and possible exceptions. This information can optionally be given in a structured form, see <i>info-field-lists</i>. A small example may be provided.</p>
 <dt><code>.. py:class:: name</code></dt>
-<dd>
-</dd><dt><code>.. py:class:: name(parameters)</code></dt>
+<dt><code>.. py:class:: name(parameters)</code></dt>
 <dd> Describes a class. The signature can optionally include parentheses with parameters which will be shown as the constructor arguments. See also <i>signatures</i>. </dd>
 <p> Methods and attributes belonging to the class should be placed in this directive&#8217;s body. If they are placed outside, the supplied name should contain the class name so that cross-references still work. Example: </p>
 <pre>
@@ -1351,8 +1350,7 @@ Reference to :func:`pyfunc`.
 <dd> Like <code>py:method</code>, but indicates that the method is a class method. </dd>
 <p> New in version 0.6. </p>
 <dt><code>.. py:decorator:: name</code></dt>
-<dd>
-</dd><dt><code>.. py:decorator:: name(parameters)</code></dt>
+<dt><code>.. py:decorator:: name(parameters)</code></dt>
 <dd> Describes a decorator function. The signature should represent the usage as a decorator. For example, given the functions </dd>
 <pre>
 def removename(func):
@@ -1374,8 +1372,7 @@ def setnewname(name):
 <p> (as opposed to <code>.. py:decorator:: removename(func)</code>.) </p>
 <p> There is no <code>py:deco</code> role to link to a decorator that is marked up with this directive; rather, use the <code>py:func</code> role.</p>
 <dt><code>.. py:decoratormethod:: name</code></dt>
-<dd>
-</dd><dt><code>.. py:decoratormethod:: name(signature)</code></dt>
+<dt><code>.. py:decoratormethod:: name(signature)</code></dt>
 <dd> Same as <code>py:decorator</code>, but for decorators that are methods. </dd>
 <p> Refer to a decorator method using the <code>py:meth</code> role.</dl>
 <h3>Python Signatures</h3>
@@ -1423,8 +1420,7 @@ def setnewname(name):
 <dt><code>send_message(sender, recipient, message_body[, priority=1])</code></dt>
 <dd> Send a message to a recipient</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>sender</code> (<i>str</i>) &#8212; The person sending the message</dd>
 <dt>&bull;</dt>
 <dd> <code>recipient</code> (<i>str</i>) &#8212; The recipient of the message</dd>
@@ -1437,8 +1433,7 @@ def setnewname(name):
 <dt><code>Return type</code></dt>
 <dd> int</dd>
 <dt><code>Raises</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>ValueError</code> &#8212; if the message_body exceeds 160 characters</dd>
 <dt>&bull;</dt>
 <dd> <code>TypeError</code> &#8212; if the message_body is not a basestring </dd>
@@ -1516,12 +1511,9 @@ def setnewname(name):
 <p> The following directives are available:</p>
 <dl>
 <dt><code>.. cpp:class:: signatures</code></dt>
-<dd>
-</dd><dt><code>.. cpp:function:: signatures</code></dt>
-<dd>
-</dd><dt><code>.. cpp:member:: signatures</code></dt>
-<dd>
-</dd><dt><code>.. cpp:type:: signatures</code></dt>
+<dt><code>.. cpp:function:: signatures</code></dt>
+<dt><code>.. cpp:member:: signatures</code></dt>
+<dt><code>.. cpp:type:: signatures</code></dt>
 <dd> Describe a C++ object. Full signature specification is supported &#8212; give the signature as you would in the declaration. Here some examples: </dd>
 <pre>
 .. cpp:function:: bool namespaced::theclass::method(int arg1, std::string arg2)
@@ -1550,21 +1542,15 @@ def setnewname(name):
 <dt><code>constexpr void foo(std::string&amp; </code><i>bar</i>[2]) noexcept</dt>
 <dd> Describe a constexpr function here.</dd>
 <dt><code>std::string theclass::name</code></dt>
-<dd>
-</dd><dt><code>std::string theclass::name[N][M]</code></dt>
-<dd>
-</dd><dt><code>type theclass::const_iterator</code></dt>
-<dd>
-</dd><dt><code>.. cpp:namespace:: namespace</code></dt>
+<dt><code>std::string theclass::name[N][M]</code></dt>
+<dt><code>type theclass::const_iterator</code></dt>
+<dt><code>.. cpp:namespace:: namespace</code></dt>
 <dd> Select the current C++ namespace for the following objects. </dd>
 <p> These roles link to the given object types:</p>
 <dt><code>:cpp:class:</code></dt>
-<dd>
-</dd><dt><code>:cpp:func:</code></dt>
-<dd>
-</dd><dt><code>:cpp:member:</code></dt>
-<dd>
-</dd><dt><code>:cpp:type:</code></dt>
+<dt><code>:cpp:func:</code></dt>
+<dt><code>:cpp:member:</code></dt>
+<dt><code>:cpp:type:</code></dt>
 <dd> Reference a C++ object. You can give the full signature (and need to, for overloaded functions.) </dd>
 <p> <code>NOTE:</code> Sphinx&#8217; syntax to give references a custom title can interfere with linking to template classes, if nothing follows the closing angle bracket, i.e. if the link looks like this: <code>:cpp:class:`MyClass&lt;T&gt;`</code>. This is interpreted as a link to <code>T</code> with a title of <code>MyClass</code>. In this case, please escape the opening angle bracket with a backslash, like this: <code>:cpp:class:`MyClass\&lt;T&gt;`</code>.</p>
 <dt>Note on References</dt>
@@ -1583,7 +1569,7 @@ def setnewname(name):
 .. option:: -m &lt;module&gt;, --module &lt;module&gt;
    Run a module as a script.
 </pre>
-<p> The directive will create cross-reference targets for the given options, referencable by <code>option</code> (in the example case, you&#8217;d use something like <code>:option:`dest_dir`</code>, <code>:option:`-m`</code>, or <code>:option:`&#8211;module`</code>).</p>
+<p> The directive will create cross-reference targets for the given options, referencable by <code>option</code> (in the example case, you&#8217;d use something like <code>:option:`dest_dir`</code>, <code>:option:`-m`</code>, or <code>:option:`--module`</code>).</p>
 <dt><code>.. envvar:: name</code></dt>
 <dd> Describes an environment variable that the documented code or program uses or defines. Referencable by <code>envvar</code>.</dd>
 <dt><code>.. program:: name</code></dt>
@@ -1602,8 +1588,7 @@ def setnewname(name):
 <p> New in version 0.5. </p>
 <p> There is also a very generic object description directive, which is not tied to any domain:</p>
 <dt><code>.. describe:: text</code></dt>
-<dd>
-</dd><dt><code>.. object:: text</code></dt>
+<dt><code>.. object:: text</code></dt>
 <dd> This directive produces the same formatting as the specific ones provided by domains, but does not create index entries or cross-referencing targets. Example: </dd>
 <pre>
 .. describe:: PAPER
@@ -1628,10 +1613,8 @@ def setnewname(name):
 </pre>
 <p> This is rendered as:</p>
 <dt><code>$.getJSON(href, callback[, errback])</code></dt>
-<dd>
-</dd><dt><code>Arguments</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>Arguments</code></dt>
+<dt>&bull;</dt>
 <dd> <code>href</code> (<i>string</i>) &#8212; An URI to the location of the resource.</dd>
 <dt>&bull;</dt>
 <dd> <code>callback</code> &#8212; Gets called with the object.</dd>
@@ -1650,10 +1633,8 @@ def setnewname(name):
 </pre>
 <p> This is rendered as:</p>
 <dt><code>class MyAnimal(name[, age])</code></dt>
-<dd>
-</dd><dt><code>Arguments</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>Arguments</code></dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> (<i>string</i>) &#8212; The name of the animal</dd>
 <dt>&bull;</dt>
 <dd> <code>age</code> (<i>number</i>) &#8212; an optional age for the animal</dd>
@@ -1663,13 +1644,10 @@ def setnewname(name):
 <dd> Describes the attribute <i>name</i> of <i>object</i>. </dd>
 <p> These roles are provided to refer to the described objects:</p>
 <dt><code>:js:func:</code></dt>
-<dd>
-</dd><dt><code>:js:class:</code></dt>
-<dd>
-</dd><dt><code>:js:data:</code></dt>
-<dd>
-</dd><dt><code>:js:attr:</code></dt>
-<dd></dd></dl>
+<dt><code>:js:class:</code></dt>
+<dt><code>:js:data:</code></dt>
+<dt><code>:js:attr:</code></dt>
+</dl>
 <h3>The reStructuredText domain</h3>
 <p> The reStructuredText domain (name <code>rst</code>) provides the following directives:</p>
 <dl>
@@ -1697,9 +1675,8 @@ def setnewname(name):
 <dd> Foo description. </dd>
 <p> These roles are provided to refer to the described objects:</p>
 <dt><code>:rst:dir:</code></dt>
-<dd>
-</dd><dt><code>:rst:role:</code></dt>
-<dd></dd></dl>
+<dt><code>:rst:role:</code></dt>
+</dl>
 <h3>More domains</h3>
 <p> The <i>sphinx-contrib</i> repository contains more domains available as extensions; currently <i>Ada</i>, <i>CoffeeScript</i>, <i>Erlang</i>, <i>HTTP</i>, <i>Lasso</i>, <i>MATLAB</i>, <i>PHP</i>, and <i>Ruby</i> domains. Also available are domains for <i>Common Lisp</i>, <i>dqn</i>, <i>Go</i>, <i>Jinja</i>, <i>Operation</i>, and <i>Scala</i>.</p>
 <h2>AVAILABLE BUILDERS</h2>
@@ -1709,48 +1686,36 @@ def setnewname(name):
 <dt><code>class sphinx.builders.html.StandaloneHTMLBuilder</code></dt>
 <dd> This is the standard HTML builder. Its output is a directory with HTML files, complete with style sheets and optionally the reST sources. There are quite a few configuration values that customize the output of this builder, see the chapter <i>html-options</i> for details.</dd>
 <dt><code>name = &#8216;html&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = [&#8216;image/svg+xml&#8217;, &#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
-<dd>
-</dd><dt><code>class sphinx.builders.html.DirectoryHTMLBuilder</code></dt>
+<dt><code>supported_image_types = [&#8216;image/svg+xml&#8217;, &#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
+<dt><code>class sphinx.builders.html.DirectoryHTMLBuilder</code></dt>
 <dd> This is a subclass of the standard HTML builder. Its output is a directory with HTML files, where each file is called <code>index.html</code> and placed in a subdirectory named like its page name. For example, the document <code>markup/rest.rst</code> will not result in an output file <code>markup/rest.html</code>, but <code>markup/rest/index.html</code>. When generating links between pages, the <code>index.html</code> is omitted, so that the URL would look like <code>markup/rest/</code>.</dd>
 <dt><code>name = &#8216;dirhtml&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = [&#8216;image/svg+xml&#8217;, &#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
+<dt><code>supported_image_types = [&#8216;image/svg+xml&#8217;, &#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
 <dd>
 <p> New in version 0.6. </p>
 </dd><dt><code>class sphinx.builders.html.SingleFileHTMLBuilder</code></dt>
 <dd> This is an HTML builder that combines the whole project in one output file. (Obviously this only works with smaller projects.) The file is named like the master document. No indices will be generated.</dd>
 <dt><code>name = &#8216;singlehtml&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = [&#8216;image/svg+xml&#8217;, &#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
+<dt><code>supported_image_types = [&#8216;image/svg+xml&#8217;, &#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
 <dd>
 <p> New in version 1.0. </p>
 </dd><dt><code>class sphinx.builders.htmlhelp.HTMLHelpBuilder</code></dt>
 <dd> This builder produces the same output as the standalone HTML builder, but also generates HTML Help support files that allow the Microsoft HTML Help Workshop to compile them into a CHM file.</dd>
 <dt><code>name = &#8216;htmlhelp&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = [&#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
-<dd>
-</dd><dt><code>class sphinx.builders.qthelp.QtHelpBuilder</code></dt>
+<dt><code>supported_image_types = [&#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
+<dt><code>class sphinx.builders.qthelp.QtHelpBuilder</code></dt>
 <dd> This builder produces the same output as the standalone HTML builder, but also generates <i>Qt help</i> collection support files that allow the Qt collection generator to compile them.</dd>
 <dt><code>name = &#8216;qthelp&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = [&#8216;image/svg+xml&#8217;, &#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
-<dd>
-</dd><dt><code>class sphinx.builders.devhelp.DevhelpBuilder</code></dt>
+<dt><code>supported_image_types = [&#8216;image/svg+xml&#8217;, &#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
+<dt><code>class sphinx.builders.devhelp.DevhelpBuilder</code></dt>
 <dd> This builder produces the same output as the standalone HTML builder, but also generates <i>GNOME Devhelp</i> support file that allows the GNOME Devhelp reader to view them.</dd>
 <dt><code>name = &#8216;devhelp&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = [&#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
-<dd>
-</dd><dt><code>class sphinx.builders.epub.EpubBuilder</code></dt>
+<dt><code>supported_image_types = [&#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
+<dt><code>class sphinx.builders.epub.EpubBuilder</code></dt>
 <dd> This builder produces the same output as the standalone HTML builder, but also generates an <i>epub</i> file for ebook readers. See <i>epub-faq</i> for details about it. For definition of the epub format, have a look at <i><a rel="nofollow" href="http://idpf.org/epub">http://idpf.org/epub</a></i> or <i><a href="http://en.wikipedia.org/wiki/EPUB">http://en.wikipedia.org/wiki/EPUB</a></i>. The builder creates <i>EPUB 2</i> files.</dd>
 <dt><code>name = &#8216;epub&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = [&#8216;image/svg+xml&#8217;, &#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
-<dd>
-</dd><dt><code>class sphinx.builders.latex.LaTeXBuilder</code></dt>
+<dt><code>supported_image_types = [&#8216;image/svg+xml&#8217;, &#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
+<dt><code>class sphinx.builders.latex.LaTeXBuilder</code></dt>
 <dd> This builder produces a bunch of LaTeX files in the output directory. You have to specify which documents are to be included in which LaTeX files via the <code>latex_documents</code> configuration value. There are a few configuration values that customize the output of this builder, see the chapter <i>latex-options</i> for details. </dd>
 <p> <code>NOTE:</code> The produced LaTeX file uses several LaTeX packages that may not be present in a &quot;minimal&quot; TeX distribution installation. For TeXLive, the following packages need to be installed:</p>
 <dt>&bull;</dt>
@@ -1760,22 +1725,19 @@ def setnewname(name):
 <dt>&bull;</dt>
 <dd> fonts-recommended</dd>
 <dt><code>name = &#8216;latex&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = [&#8216;application/pdf&#8217;, &#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
+<dt><code>supported_image_types = [&#8216;application/pdf&#8217;, &#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
 <dd>
 <p> Note that a direct PDF builder using ReportLab is available in <i>rst2pdf</i> version 0.12 or greater. You need to add <code>&#8216;rst2pdf.pdfbuilder&#8217;</code> to your <code>extensions</code> to enable it, its name is <code>pdf</code>. Refer to the <i>rst2pdf manual</i> for details.</p>
 </dd><dt><code>class sphinx.builders.text.TextBuilder</code></dt>
 <dd> This builder produces a text file for each reST file &#8212; this is almost the same as the reST source, but with much of the markup stripped for better readability.</dd>
 <dt><code>name = &#8216;text&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = []</code></dt>
+<dt><code>supported_image_types = []</code></dt>
 <dd>
 <p> New in version 0.4. </p>
 </dd><dt><code>class sphinx.builders.manpage.ManualPageBuilder</code></dt>
 <dd> This builder produces manual pages in the groff format. You have to specify which documents are to be included in which manual pages via the <code>man_pages</code> configuration value.</dd>
 <dt><code>name = &#8216;man&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = []</code></dt>
+<dt><code>supported_image_types = []</code></dt>
 <dd>
 <p> <code>NOTE:</code> This builder requires the docutils manual page writer, which is only available as of docutils 0.6. </p>
 <p> New in version 1.0. </p>
@@ -1783,8 +1745,7 @@ def setnewname(name):
 <dd> This builder produces Texinfo files that can be processed into Info files by the <code>makeinfo</code> program. You have to specify which documents are to be included in which Texinfo files via the <code>texinfo_documents</code> configuration value. </dd>
 <p> The Info format is the basis of the on-line help system used by GNU Emacs and the terminal-based program <code>info</code>. See <i>texinfo-faq</i> for more details. The Texinfo format is the official documentation system used by the GNU project. More information on Texinfo can be found at <i><a rel="nofollow" href="http://www.gnu.org/software/texinfo/">http://www.gnu.org/software/texinfo/</a></i>.</p>
 <dt><code>name = &#8216;texinfo&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = [&#8216;image/png&#8217;, &#8216;image/jpeg&#8217;, &#8216;image/gif&#8217;]</code></dt>
+<dt><code>supported_image_types = [&#8216;image/png&#8217;, &#8216;image/jpeg&#8217;, &#8216;image/gif&#8217;]</code></dt>
 <dd>
 <p> New in version 1.1. </p>
 </dd><dt><code>class sphinx.builders.html.SerializingHTMLBuilder</code></dt>
@@ -1821,8 +1782,7 @@ class PHPSerializedBuilder(SerializingHTMLBuilder):
 <dd> This builder produces a directory with JSON files containing mostly HTML fragments and TOC information, for use of a web application (or custom postprocessing tool) that doesn&#8217;t use the standard HTML templates. </dd>
 <p> See <i>serialization-details</i> for details about the output format.</p>
 <dt><code>name = &#8216;json&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = [&#8216;image/svg+xml&#8217;, &#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
+<dt><code>supported_image_types = [&#8216;image/svg+xml&#8217;, &#8216;image/png&#8217;, &#8216;image/gif&#8217;, &#8216;image/jpeg&#8217;]</code></dt>
 <dd>
 <p> The file suffix is <code>.fjson</code>. The global context is called <code>globalcontext.json</code>, the search index <code>searchindex.json</code>. </p>
 <p> New in version 0.5. </p>
@@ -1830,34 +1790,27 @@ class PHPSerializedBuilder(SerializingHTMLBuilder):
 <dd> This builder produces gettext-style message catalogs. Each top-level file or subdirectory grows a single <code>.pot</code> catalog template. </dd>
 <p> See the documentation on <i>intl</i> for further reference.</p>
 <dt><code>name = &#8216;gettext&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = []</code></dt>
+<dt><code>supported_image_types = []</code></dt>
 <dd>
 <p> New in version 1.1. </p>
 </dd><dt><code>class sphinx.builders.changes.ChangesBuilder</code></dt>
 <dd> This builder produces an HTML overview of all <code>versionadded</code>, <code>versionchanged</code> and <code>deprecated</code> directives for the current <code>version</code>. This is useful to generate a ChangeLog file, for example.</dd>
 <dt><code>name = &#8216;changes&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = []</code></dt>
-<dd>
-</dd><dt><code>class sphinx.builders.linkcheck.CheckExternalLinksBuilder</code></dt>
+<dt><code>supported_image_types = []</code></dt>
+<dt><code>class sphinx.builders.linkcheck.CheckExternalLinksBuilder</code></dt>
 <dd> This builder scans all documents for external links, tries to open them with <code>urllib2</code>, and writes an overview which ones are broken and redirected to standard output and to <code>output.txt</code> in the output directory.</dd>
 <dt><code>name = &#8216;linkcheck&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = []</code></dt>
-<dd>
-</dd><dt><code>class sphinx.builders.xml.XMLBuilder</code></dt>
+<dt><code>supported_image_types = []</code></dt>
+<dt><code>class sphinx.builders.xml.XMLBuilder</code></dt>
 <dd> This builder produces Docutils-native XML files. The output can be transformed with standard XML tools such as XSLT processors into arbitrary final forms.</dd>
 <dt><code>name = &#8216;xml&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = []</code></dt>
+<dt><code>supported_image_types = []</code></dt>
 <dd>
 <p> New in version 1.2. </p>
 </dd><dt><code>class sphinx.builders.xml.PseudoXMLBuilder</code></dt>
 <dd> This builder is used for debugging the Sphinx/Docutils &quot;Reader to Transform to Writer&quot; pipeline. It produces compact pretty-printed &quot;pseudo-XML&quot;, files where nesting is indicated by indentation (no end-tags). External attributes for all elements are output, and internal attributes for any leftover &quot;pending&quot; elements are also given.</dd>
 <dt><code>name = &#8216;pseudoxml&#8217;</code></dt>
-<dd>
-</dd><dt><code>supported_image_types = []</code></dt>
+<dt><code>supported_image_types = []</code></dt>
 <dd>
 <p> New in version 1.2. </p>
 <p> Built-in Sphinx extensions that offer more builders are:</p>
@@ -2018,8 +1971,7 @@ rst_epilog = &quot;&quot;&quot;
 <dd> The full project version, used as the replacement for <code>|release|</code> and e.g. in the HTML templates. For example, for the Python documentation, this may be something like <code>2.6.0rc1</code>. </dd>
 <p> If you don&#8217;t need the separation provided between <code>version</code> and <code>release</code>, just set them both to the same value.</p>
 <dt><code>today</code></dt>
-<dd>
-</dd><dt><code>today_fmt</code></dt>
+<dt><code>today_fmt</code></dt>
 <dd> These values determine how to format the current date, used as the replacement for <code>|today|</code>.</dd>
 <dt>&bull;</dt>
 <dd> If you set <code>today</code> to a non-empty value, it is used.</dd>
@@ -3262,10 +3214,8 @@ variable = default value
 <p> <code>NOTE:</code> Just as <code>py:class</code> respects the current <code>py:module</code>, <code>autoclass</code> will also do so. Likewise, <code>automethod</code> will respect the current <code>py:class</code>.</p>
 <dl>
 <dt><code>.. automodule::</code></dt>
-<dd>
-</dd><dt><code>.. autoclass::</code></dt>
-<dd>
-</dd><dt><code>.. autoexception::</code></dt>
+<dt><code>.. autoclass::</code></dt>
+<dt><code>.. autoexception::</code></dt>
 <dd> Document a module, class or exception. All three directives will by default only insert the docstring of the object itself: </dd>
 <pre>
 .. autoclass:: Noodle
@@ -3362,12 +3312,9 @@ variable = default value
 <dd> In an <code>automodule</code> directive with the <code>members</code> option set, only module members whose <code>__module__</code> attribute is equal to the module name as given to <code>automodule</code> will be documented. This is to prevent documentation of imported classes or functions. Set the <code>imported-members</code> option if you want to prevent this behavior and document all available members. Note that attributes from imported modules will not be documented, because attribute documentation is discovered by parsing the source file of the current module. </dd>
 <p> New in version 1.2. </p>
 <dt><code>.. autofunction::</code></dt>
-<dd>
-</dd><dt><code>.. autodata::</code></dt>
-<dd>
-</dd><dt><code>.. automethod::</code></dt>
-<dd>
-</dd><dt><code>.. autoattribute::</code></dt>
+<dt><code>.. autodata::</code></dt>
+<dt><code>.. automethod::</code></dt>
+<dt><code>.. autoattribute::</code></dt>
 <dd> These work exactly like <code>autoclass</code> etc., but do not offer the options used for automatic member documentation. </dd>
 <p> <code>autodata</code> and <code>autoattribute</code> support the <code>annotation</code> option. Without this option, the representation of the object will be shown in the documentation. When the option is given without arguments, only the name of the object will be printed: </p>
 <pre>
@@ -3437,8 +3384,7 @@ class Foo:
 <dd> New in version 0.4. </dd>
 <p> Emitted when autodoc has read and processed a docstring. <i>lines</i> is a list of strings &#8212; the lines of the processed docstring &#8212; that the event handler can modify <code>in place</code> to change what Sphinx puts into the output.</p>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>app</code> &#8212; the Sphinx application object</dd>
 <dt>&bull;</dt>
 <dd> <code>what</code> &#8212; the type of the object which the docstring belongs to (one of <code>&quot;module&quot;</code>, <code>&quot;class&quot;</code>, <code>&quot;exception&quot;</code>, <code>&quot;function&quot;</code>, <code>&quot;method&quot;</code>, <code>&quot;attribute&quot;</code>)</dd>
@@ -3454,8 +3400,7 @@ class Foo:
 <dd> New in version 0.5. </dd>
 <p> Emitted when autodoc has formatted a signature for an object. The event handler can return a new tuple <code>(signature, return_annotation)</code> to change what Sphinx puts into the output.</p>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>app</code> &#8212; the Sphinx application object</dd>
 <dt>&bull;</dt>
 <dd> <code>what</code> &#8212; the type of the object which the docstring belongs to (one of <code>&quot;module&quot;</code>, <code>&quot;class&quot;</code>, <code>&quot;exception&quot;</code>, <code>&quot;function&quot;</code>, <code>&quot;method&quot;</code>, <code>&quot;attribute&quot;</code>)</dd>
@@ -3488,8 +3433,7 @@ app.connect('autodoc-process-docstring', cut_lines(4, what=['module']))
 <dd> New in version 0.5. </dd>
 <p> Emitted when autodoc has to decide whether a member should be included in the documentation. The member is excluded if a handler returns <code>True</code>. It is included if the handler returns <code>False</code>.</p>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>app</code> &#8212; the Sphinx application object</dd>
 <dt>&bull;</dt>
 <dd> <code>what</code> &#8212; the type of the object which the docstring belongs to (one of <code>&quot;module&quot;</code>, <code>&quot;class&quot;</code>, <code>&quot;exception&quot;</code>, <code>&quot;function&quot;</code>, <code>&quot;method&quot;</code>, <code>&quot;attribute&quot;</code>)</dd>
@@ -3994,18 +3938,12 @@ def setup(app):
 <p> Several new configuration values can be used to specify what the builder should check:</p>
 <dl>
 <dt><code>coverage_ignore_modules</code></dt>
-<dd>
-</dd><dt><code>coverage_ignore_functions</code></dt>
-<dd>
-</dd><dt><code>coverage_ignore_classes</code></dt>
-<dd>
-</dd><dt><code>coverage_c_path</code></dt>
-<dd>
-</dd><dt><code>coverage_c_regexes</code></dt>
-<dd>
-</dd><dt><code>coverage_ignore_c_items</code></dt>
-<dd>
-</dd><dt><code>coverage_write_headline</code></dt>
+<dt><code>coverage_ignore_functions</code></dt>
+<dt><code>coverage_ignore_classes</code></dt>
+<dt><code>coverage_c_path</code></dt>
+<dt><code>coverage_c_regexes</code></dt>
+<dt><code>coverage_ignore_c_items</code></dt>
+<dt><code>coverage_write_headline</code></dt>
 <dd> Set to <code>False</code> to not write headlines. </dd>
 <p> New in version 1.1. </p>
 <dt><code>coverage_skip_undoc_in_source</code></dt>
@@ -4364,8 +4302,7 @@ app.add_node(math, html=(visit_math_html, depart_math_html))
 <p> Obviously, translators for which you don&#8217;t specify visitor methods will choke on the node when encountered in a document to translate. </p>
 <p> Changed in version 0.5: Added the support for keyword arguments giving visit functions. </p>
 <dt><code>Sphinx.add_directive(name, func, content, arguments, **options)</code></dt>
-<dd>
-</dd><dt><code>Sphinx.add_directive(name, directiveclass)</code></dt>
+<dt><code>Sphinx.add_directive(name, directiveclass)</code></dt>
 <dd> Register a Docutils directive. <i>name</i> must be the prospective directive name. There are two possible ways to write a directive:</dd>
 <dt>&bull;</dt>
 <dd> In the docutils 0.4 style, <i>obj</i> is the directive function. <i>content</i>, <i>arguments</i> and <i>options</i> are set as attributes on the function and determine whether the directive has content, arguments and options, respectively. <code>This style is deprecated.</code></dd>
@@ -4383,8 +4320,7 @@ add_directive('literalinclude', literalinclude_directive,
 </pre>
 <p> Changed in version 0.6: Docutils 0.5-style directive classes are now supported. </p>
 <dt><code>Sphinx.add_directive_to_domain(domain, name, func, content, arguments, **options)</code></dt>
-<dd>
-</dd><dt><code>Sphinx.add_directive_to_domain(domain, name, directiveclass)</code></dt>
+<dt><code>Sphinx.add_directive_to_domain(domain, name, directiveclass)</code></dt>
 <dd> Like <code>add_directive()</code>, but the directive is added to the domain named <i>domain</i>. </dd>
 <p> New in version 1.0. </p>
 <dt><code>Sphinx.add_role(name, role)</code></dt>
@@ -4527,8 +4463,7 @@ def setup(app):
 <dt><code>missing-reference(app, env, node, contnode)</code></dt>
 <dd> Emitted when a cross-reference to a Python module or object cannot be resolved. If the event handler can resolve the reference, it should return a new docutils node to be inserted in the document tree in place of the node <i>node</i>. Usually this node is a <code>reference</code> node containing <i>contnode</i> as a child.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>env</code> &#8212; The build environment (<code>app.builder.env</code>).</dd>
 <dt>&bull;</dt>
 <dd> <code>node</code> &#8212; The <code>pending_xref</code> node to be resolved. Its attributes <code>reftype</code>, <code>reftarget</code>, <code>modname</code> and <code>classname</code> attributes determine the type and target of the reference.</dd>
@@ -4715,8 +4650,7 @@ def setup(app):
 <dt><code>block_text</code></dt>
 <dd> The string containing the entire directive.</dd>
 <dt><code>state</code></dt>
-<dd>
-</dd><dt><code>state_machine</code></dt>
+<dt><code>state_machine</code></dt>
 <dd> The state and state machine which controls the parsing. Used for <code>nested_parse</code>.</dd></dl>
 <h3>ViewLists</h3>
 <p> Docutils represents document source lines in a class <code>docutils.statemachine.ViewList</code>. This is a list with extended functionality &#8212; for one, slicing creates views of the original list, and also the list contains information about the source line numbers. </p>
@@ -5280,8 +5214,7 @@ def index(docname):
 </table>
 <p></center></p>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>node_id</code> &#8212; the id of the node to get comments for.</dd>
 <dt>&bull;</dt>
 <dd> <code>username</code> &#8212; the username of the user viewing the comments.</dd>
@@ -5302,8 +5235,7 @@ comment = support.add_comment(text, node=node_id,
                               username=username)
 </pre>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>parent_id</code> &#8212; the prefixed id of the comment&#8217;s parent.</dd>
 <dt>&bull;</dt>
 <dd> <code>text</code> &#8212; the text of the comment.</dd>
@@ -5328,8 +5260,7 @@ def process_vote():
     return &quot;success&quot;
 </pre>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>comment_id</code> &#8212; the comment being voted on</dd>
 <dt>&bull;</dt>
 <dd> <code>username</code> &#8212; the unique username of the user voting</dd>
@@ -5365,8 +5296,7 @@ support = WebSupport(srcdir=srcdir,
 <dt><code>BaseSearch.feed(pagename, title, doctree)</code></dt>
 <dd> Called by the builder to add a doctree to the index. Converts the <i>doctree</i> to text and passes it to <code>add_document()</code>. You probably won&#8217;t want to override this unless you need access to the <i>doctree</i>. Override <code>add_document()</code> instead.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>pagename</code> &#8212; the name of the page to be indexed</dd>
 <dt>&bull;</dt>
 <dd> <code>title</code> &#8212; the title of the page to be indexed</dd>
@@ -5376,8 +5306,7 @@ support = WebSupport(srcdir=srcdir,
 <dd> Called by <code>feed()</code> to add a document to the search index. This method should should do everything necessary to add a single document to the search index. </dd>
 <p> <i>pagename</i> is name of the page being indexed. It is the combination of the source files relative path and filename, minus the extension. For example, if the source file is &quot;ext/builders.rst&quot;, the <i>pagename</i> would be &quot;ext/builders&quot;. This will need to be returned with search results when processing a query.</p>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>pagename</code> &#8212; the name of the page being indexed</dd>
 <dt>&bull;</dt>
 <dd> <code>title</code> &#8212; the page&#8217;s title</dd>
@@ -5399,8 +5328,7 @@ support = WebSupport(srcdir=srcdir,
 <dt><code>BaseSearch.extract_context(text, length=240)</code></dt>
 <dd> Extract the context for the search query from the document&#8217;s full <i>text</i>.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>text</code> &#8212; the full text of the document to create the context for</dd>
 <dt>&bull;</dt>
 <dd> <code>length</code> &#8212; the length of the context snippet to return.</dd></dl>
@@ -5422,8 +5350,7 @@ support = WebSupport(srcdir=srcdir,
 <dt><code>StorageBackend.add_node(id, document, source)</code></dt>
 <dd> Add a node to the StorageBackend.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>id</code> &#8212; a unique id for the comment.</dd>
 <dt>&bull;</dt>
 <dd> <code>document</code> &#8212; the name of the document the node belongs to.</dd>
@@ -5434,8 +5361,7 @@ support = WebSupport(srcdir=srcdir,
 <dt><code>StorageBackend.add_comment(text, displayed, username, time, proposal, node_id, parent_id, moderator)</code></dt>
 <dd> Called when a comment is being added.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>text</code> &#8212; the text of the comment</dd>
 <dt>&bull;</dt>
 <dd> <code>displayed</code> &#8212; whether the comment should be displayed</dd>
@@ -5455,8 +5381,7 @@ support = WebSupport(srcdir=srcdir,
 <dd> Delete a comment. </dd>
 <p> Raises <code>UserNotAuthorizedError</code> if moderator is False and <i>username</i> doesn&#8217;t match the username on the comment.</p>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>comment_id</code> &#8212; The id of the comment being deleted.</dd>
 <dt>&bull;</dt>
 <dd> <code>username</code> &#8212; The username of the user requesting the deletion.</dd>
@@ -5465,8 +5390,7 @@ support = WebSupport(srcdir=srcdir,
 <dt><code>StorageBackend.get_data(node_id, username, moderator)</code></dt>
 <dd> Called to retrieve all data for a node. This should return a dict with two keys, <i>source</i> and <i>comments</i> as described by <code>WebSupport</code>&#8216;s <code>get_data()</code> method.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>node_id</code> &#8212; The id of the node to get data for.</dd>
 <dt>&bull;</dt>
 <dd> <code>username</code> &#8212; The name of the user requesting the data.</dd>
@@ -5475,8 +5399,7 @@ support = WebSupport(srcdir=srcdir,
 <dt><code>StorageBackend.process_vote(comment_id, username, value)</code></dt>
 <dd> Process a vote that is being cast. <i>value</i> will be either -1, 0, or 1.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>comment_id</code> &#8212; The id of the comment being voted on.</dd>
 <dt>&bull;</dt>
 <dd> <code>username</code> &#8212; The username of the user casting the vote.</dd>
@@ -5485,8 +5408,7 @@ support = WebSupport(srcdir=srcdir,
 <dt><code>StorageBackend.update_username(old_username, new_username)</code></dt>
 <dd> If a user is allowed to change their username this method should be called so that there is not stagnate data in the storage system.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>old_username</code> &#8212; The username being changed.</dd>
 <dt>&bull;</dt>
 <dd> <code>new_username</code> &#8212; What the username is being changed to.</dd>
@@ -6206,7 +6128,7 @@ hg push
 <dt>&bull;</dt>
 <dd> Command-line interfaces:</dd>
 <dt>&bull;</dt>
-<dd> PR#75: Added <code>&#8211;follow-links</code> option to sphinx-apidoc.</dd>
+<dd> PR#75: Added <code>--follow-links</code> option to sphinx-apidoc.</dd>
 <dt>&bull;</dt>
 <dd> #869: sphinx-build now has the option <i>-T</i> for printing the full traceback after an unhandled exception.</dd>
 <dt>&bull;</dt>
@@ -6370,7 +6292,7 @@ hg push
 <dt>&bull;</dt>
 <dd> #844: Fix crashes when dealing with Unicode output in doctest extension.</dd>
 <dt>&bull;</dt>
-<dd> #831: Provide <code>&#8211;project</code> flag in setup_command as advertised.</dd>
+<dd> #831: Provide <code>--project</code> flag in setup_command as advertised.</dd>
 <dt>&bull;</dt>
 <dd> #875: Fix reading config files under Python 3.</dd>
 <dt>&bull;</dt>

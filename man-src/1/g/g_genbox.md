@@ -23,36 +23,36 @@ description: "genbox – solvates a system"
 <p> Finally, genbox will optionally remove lines from your topology file in which a number of solvent molecules is already added, and adds a line with the total number of solvent molecules in your coordinate file.</p>
 <h2>FILES</h2>
 <p> <code>-cp</code><i> protein.gro</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Structure file: gro g96 pdb tpr tpb tpa&nbsp;<wbr> </p>
+&nbsp;Structure file: gro g96 pdb tpr tpb tpa&nbsp; </p>
 <p> <code>-cs</code><i> spc216.gro</i> <code>Input, Opt., Lib.</code><br/>
-&nbsp;<wbr>Structure file: gro g96 pdb tpr tpb tpa&nbsp;<wbr> </p>
+&nbsp;Structure file: gro g96 pdb tpr tpb tpa&nbsp; </p>
 <p> <code>-ci</code><i> insert.gro</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Structure file: gro g96 pdb tpr tpb tpa&nbsp;<wbr> </p>
+&nbsp;Structure file: gro g96 pdb tpr tpb tpa&nbsp; </p>
 <p> <code>-o</code><i> out.gro</i> <code>Output</code><br/>
-&nbsp;<wbr>Structure file: gro g96 pdb&nbsp;<wbr> </p>
+&nbsp;Structure file: gro g96 pdb&nbsp; </p>
 <p> <code>-p</code><i> topol.top</i> <code>In/Out, Opt.</code><br/>
-&nbsp;<wbr>Topology file&nbsp;<wbr> </p>
+&nbsp;Topology file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-box</code><i> vector</i><code> 0 0 0</code><br/>
-&nbsp;<wbr>box size </p>
+&nbsp;box size </p>
 <p> <code>-nmol</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>no of extra molecules to insert </p>
+&nbsp;no of extra molecules to insert </p>
 <p> <code>-try</code><i> int</i><code> 10</code><br/>
-&nbsp;<wbr>try inserting -nmol*-try times </p>
+&nbsp;try inserting -nmol*-try times </p>
 <p> <code>-seed</code><i> int</i><code> 1997</code><br/>
-&nbsp;<wbr>random generator seed </p>
+&nbsp;random generator seed </p>
 <p> <code>-vdwd</code><i> real</i><code> 0.105 </code><br/>
-&nbsp;<wbr>default vdwaals distance </p>
+&nbsp;default vdwaals distance </p>
 <p> <code>-shell</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>thickness of optional water layer around solute </p>
+&nbsp;thickness of optional water layer around solute </p>
 <p> <code>-maxsol</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>maximum number of solvent molecules to add if they fit in the box. If zero&nbsp;<wbr>(default)&nbsp;<wbr>this is ignored </p>
+&nbsp;maximum number of solvent molecules to add if they fit in the box. If zero&nbsp;(default)&nbsp;this is ignored </p>
 <p> <code>-[no]vel</code><i>no </i><br/>
-&nbsp;<wbr>keep velocities from input solute and solvent </p>
+&nbsp;keep velocities from input solute and solvent </p>
 <h2>KNOWN PROBLEMS</h2>
 <p> &#8211; Molecules must be whole in the initial configurations. </p>
 <h2>SEE ALSO</h2>

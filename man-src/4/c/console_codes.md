@@ -89,19 +89,19 @@ description: "console_codes – Linux console escape and control sequences"
 <tr VALIGN=top>
 <td>ESC % @</td>
 <td></td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Select default (ISO 646 / ISO 8859-1)
+<td>&nbsp;&nbsp;&nbsp;Select default (ISO 646 / ISO 8859-1)
 </td>
 </tr>
 <tr VALIGN=top>
 <td>ESC % G</td>
 <td></td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Select UTF-8
+<td>&nbsp;&nbsp;&nbsp;Select UTF-8
 </td>
 </tr>
 <tr VALIGN=top>
 <td>ESC % 8</td>
 <td></td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Select UTF-8 (obsolete)
+<td>&nbsp;&nbsp;&nbsp;Select UTF-8 (obsolete)
 </td>
 </tr>
 <tr VALIGN=top>
@@ -119,31 +119,31 @@ description: "console_codes – Linux console escape and control sequences"
 <tr VALIGN=top>
 <td>ESC ( B</td>
 <td></td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Select default (ISO 8859-1 mapping)
+<td>&nbsp;&nbsp;&nbsp;Select default (ISO 8859-1 mapping)
 </td>
 </tr>
 <tr VALIGN=top>
 <td>ESC ( 0</td>
 <td></td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Select VT100 graphics mapping
+<td>&nbsp;&nbsp;&nbsp;Select VT100 graphics mapping
 </td>
 </tr>
 <tr VALIGN=top>
 <td>ESC ( U</td>
 <td></td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Select null mapping &#8211; straight to character ROM
+<td>&nbsp;&nbsp;&nbsp;Select null mapping &#8211; straight to character ROM
 </td>
 </tr>
 <tr VALIGN=top>
 <td>ESC ( K</td>
 <td></td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Select user mapping &#8211; the map that is loaded by
+<td>&nbsp;&nbsp;&nbsp;Select user mapping &#8211; the map that is loaded by
 </td>
 </tr>
 <tr VALIGN=top>
 <td></td>
 <td></td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the utility <code><a href="/docs/linux/man/8-mapscrn/">mapscrn</a></code>(8).
+<td>&nbsp;&nbsp;&nbsp;the utility <code><a href="/docs/linux/man/8-mapscrn/">mapscrn</a></code>(8).
 </td>
 </tr>
 <tr VALIGN=top>

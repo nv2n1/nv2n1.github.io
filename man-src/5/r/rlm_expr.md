@@ -13,19 +13,19 @@ description: "rlm_expr – FreeRADIUS Module"
 <dl>
 <dd>
 <pre>DEFAULT
-<br>
+<br/>
  Vendor-Interface = `%{expr: %{NAS-Port} / (256 * 256)}`,
-<br>
+<br/>
  Vendor-Card = `%{expr: (%{NAS-Port} / 256) %% 256}`,
-<br>
+<br/>
  Vendor-Port = `%{expr: %{NAS-Port} %% 256}`
-<br></pre>
+<br/></pre>
 </dd></dl>
 <p> where the attributes Vendor-Interface, Vendor-Card, and Vendor-Port are attributes created by either you or a vendor-supplied dictionary. The methematical operators supported by the expression module are:</p>
 <dl>
 <dt><code>+</code></dt>
 <dd>addition</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd>subtraction</dd>
 <dt><code>/</code></dt>
 <dd>division</dd>
@@ -45,23 +45,23 @@ description: "rlm_expr – FreeRADIUS Module"
 <dd>
 <pre>modules {
  ...
-<br>
+<br/>
  expr {
-<br>
+<br/>
  }
-<br>
+<br/>
  ...
-<br>
+<br/>
 }
-<br>
+<br/>
  ...
-<br>
+<br/>
 instantiate {
  ...
-<br>
+<br/>
  expr
  ...
-<br>
+<br/>
 }
 </dd></dl></pre>
 <h2>Sections</h2>

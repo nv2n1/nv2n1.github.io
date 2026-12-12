@@ -5,6 +5,7 @@ name: "git-cpan-update"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-cpan-update/"
+description: "git-cpan-update - Import the latest version of a module and rebase the current branch"
 ---
 
 git-cpan-update - Import the latest version of a module and rebase the current branch 

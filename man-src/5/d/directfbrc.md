@@ -9,7 +9,7 @@ description: "directfbrc – DirectFB configuration file"
 
 <p>directfbrc &#8211; DirectFB configuration file </p>
 <h2>Description</h2>
-<p>The <code>directfbrc</code> file is a configuration file read by all DirectFB applications on startup. There are two of these: a system-wide one stored in <i>/etc/directfbrc</i> and a per-user <i></i><code>$HOME</code>/.directfbrc which may override system settings. Further customization is available per executable (basename of argv[0]): <i>/etc/directfbrc.$0</i> and a per-user <i></i><code>$HOME</code>/.directfbrc.$0 After config files, the environment variable DFBARGS is parsed. The same parameters that can be used in the <code>directfbrc</code> file can be passed via this variable or on the command-line by prefixing them with <code>&#8211;dfb:</code> separated each with a comma. </p>
+<p>The <code>directfbrc</code> file is a configuration file read by all DirectFB applications on startup. There are two of these: a system-wide one stored in <i>/etc/directfbrc</i> and a per-user <i></i><code>$HOME</code>/.directfbrc which may override system settings. Further customization is available per executable (basename of argv[0]): <i>/etc/directfbrc.$0</i> and a per-user <i></i><code>$HOME</code>/.directfbrc.$0 After config files, the environment variable DFBARGS is parsed. The same parameters that can be used in the <code>directfbrc</code> file can be passed via this variable or on the command-line by prefixing them with <code>--dfb:</code> separated each with a comma. </p>
 <h2>Syntax</h2>
 <p>The <code>directfbrc</code> file contains one parameter per line. Comments are introduced by a hash sign (#), and continue until the end of the line. Blank lines are ignored. </p>
 <p> Most parameters are switches that turn certain features on or off. These switches have a no- variant that disables the feature. This man-page describes the positive variant and will also note which setting is the compiled-in default.</p>
@@ -195,9 +195,9 @@ description: "directfbrc – DirectFB configuration file"
 <h2>Examples</h2>
 <p>Here are some examples that demonstrates how the parameters described above are passed to DirectFB application on the command-line.</p>
 <dl>
-<dt><code>df_neo &#8211;dfb:no-hardware</code></dt>
+<dt><code>df_neo --dfb:no-hardware</code></dt>
 <dd>Starts df_neo without hardware acceleration.</dd>
-<dt><code>df_neo &#8211;dfb:help</code></dt>
+<dt><code>df_neo --dfb:help</code></dt>
 <dd>Lists the DirectFB options that can be passed to df_neo. </dd>
 <h2>Other Info</h2>
 <p>The canonical place to find informations about DirectFB is at <a rel="nofollow" href="http://www.directfb.org/.">http://www.directfb.org/.</a> Here you can find the FAQ, tutorials, mailing list archives, the CVS tree and can download the latest version of the DirectFB library as well as a number of applications.</p>

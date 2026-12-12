@@ -31,8 +31,7 @@ description: "sane-umax_pp – SANE backend for Umax Astra parallel port flatbed
 <dd><i>port value</i></dd></dl>
 <p> Where <code>value</code> is : </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>auto</dt>
 <dd>autodetect all parallel ports and probe them for scanner</dd>
 <dt>safe-auto</dt>

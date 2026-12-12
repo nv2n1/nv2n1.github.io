@@ -5,6 +5,7 @@ name: "fusioninventory-netdiscovery"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fusioninventory-netdiscovery/"
+description: "fusioninventory-netdiscovery - Standalone network discovery"
 ---
 
 fusioninventory-netdiscovery - Standalone network discovery 

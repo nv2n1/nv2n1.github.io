@@ -4,6 +4,7 @@ name: "sgepasswd"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-sgepasswd/"
+description: "sgepasswd - xxQS_NAMExx password file format"
 ---
 
 sgepasswd - xxQS_NAMExx password file format

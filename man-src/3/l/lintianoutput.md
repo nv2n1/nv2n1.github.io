@@ -33,26 +33,21 @@ description: "Lintian::Output – Lintian messaging handling"
 <p> Whether to colorize tags based on their severity. The default is &#8220;never&#8221;, which never uses color. &#8220;always&#8221; will always use color, &#8220;auto&#8221; will use color only if the output is going to a terminal. </p>
 <p> &#8220;html&#8221; will output HTML &lt;span&gt; tags with a color style attribute (instead of ANSI color escape sequences).</p>
 <dt>colors</dt>
-<dd>
-</dd><dt>debug</dt>
+<dt>debug</dt>
 <dd>If set to a positive integer, will enable all debug messages issued with a level lower or equal to its value.</dd>
 <dt>issuedtags</dt>
 <dd>Hash containing the names of tags which have been issued.</dd>
 <dt>perf_debug</dt>
-<dd>
-</dd><dt>perf_log_fd</dt>
-<dd>
-</dd><dt>proc_id2tag_count</dt>
-<dd>
-</dd><dt>stdout</dt>
+<dt>perf_log_fd</dt>
+<dt>proc_id2tag_count</dt>
+<dt>stdout</dt>
 <dd>I/O handle to use for output of messages and tags. Defaults to <tt>&quot;\*STDOUT&quot;</tt>.</dd>
 <dt>stderr</dt>
 <dd>I/O handle to use for warnings. Defaults to <tt>&quot;\*STDERR&quot;</tt>.</dd>
 <dt>showdescription</dt>
 <dd>Whether to show the description of a tag when printing it.</dd>
 <dt>tty_hyperlinks</dt>
-<dd>
-</dd><dt>tag_display_limit</dt>
+<dt>tag_display_limit</dt>
 <dd>Get/Set the number of times a tag is emitted per processable.</dd>
 <dt>verbosity_level</dt>
 <dd>Determine how verbose the output should be. &#8220;0&#8221; is the default value (tags and msg only), &#8220;-1&#8221; is quiet (tags only) and &#8220;1&#8221; is verbose (tags, msg and v_msg).</dd></dl>

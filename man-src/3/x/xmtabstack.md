@@ -38,8 +38,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Class</code></td>
-<td><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Type</code></td>
+<td><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Class</code></td>
+<td><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Type</code></td>
 <td>
 </td>
 </tr>
@@ -60,8 +60,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCFontList</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmFontList</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCFontList</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmFontList</td>
 <td>
 </td>
 </tr>
@@ -77,8 +77,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCHighlightThickness</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Dimension</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCHighlightThickness</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dimension</td>
 <td>
 </td>
 </tr>
@@ -94,8 +94,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCStackedEffect</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCStackedEffect</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean</td>
 <td>
 </td>
 </tr>
@@ -111,8 +111,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTabAutoSelect</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTabAutoSelect</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean</td>
 <td>
 </td>
 </tr>
@@ -128,8 +128,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTabCornerPercent</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTabCornerPercent</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int</td>
 <td>
 </td>
 </tr>
@@ -145,8 +145,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTabLabelSpacing</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Dimension</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTabLabelSpacing</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dimension</td>
 <td>
 </td>
 </tr>
@@ -162,8 +162,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTabMarginHeight</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Dimension</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTabMarginHeight</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dimension</td>
 <td>
 </td>
 </tr>
@@ -179,8 +179,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTabMarginWidth</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Dimension</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTabMarginWidth</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dimension</td>
 <td>
 </td>
 </tr>
@@ -196,8 +196,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTabMode</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTabMode</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int</td>
 <td>
 </td>
 </tr>
@@ -213,8 +213,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTabOffset</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Dimension</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTabOffset</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dimension</td>
 <td>
 </td>
 </tr>
@@ -230,8 +230,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTabOrientation</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTabOrientation</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int</td>
 <td>
 </td>
 </tr>
@@ -247,8 +247,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTabSelectColor</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixel</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTabSelectColor</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixel</td>
 <td>
 </td>
 </tr>
@@ -264,8 +264,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCCallback</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XtCallbackList</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCCallback</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XtCallbackList</td>
 <td>
 </td>
 </tr>
@@ -281,8 +281,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTabSelectPixmap</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTabSelectPixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixmap</td>
 <td>
 </td>
 </tr>
@@ -298,8 +298,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTabSide</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTabSide</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int</td>
 <td>
 </td>
 </tr>
@@ -315,8 +315,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTabStyle</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTabStyle</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int</td>
 <td>
 </td>
 </tr>
@@ -332,8 +332,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCUniformTabSize</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCUniformTabSize</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean</td>
 <td>
 </td>
 </tr>
@@ -349,8 +349,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCUseImageCache</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCUseImageCache</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean</td>
 <td>
 </td>
 </tr>
@@ -381,8 +381,7 @@ description: "XmTabStack – The TabStack widget class"
 <dt><code>XmNtabMode</code></dt>
 <dd>Specifies the mode in which the XmTabStack distributes the tabs. Valid values for this resource include:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmTABS_BASIC</code></dt>
 <dd>Distributes the tabs in either a vertical or horizontal row and clips the tabs if there is not enough room to display all the tabs.</dd>
 <dt><code>XmTABS_STACKED</code></dt>
@@ -395,8 +394,7 @@ description: "XmTabStack – The TabStack widget class"
 <dt><code>XmNtabOrientation</code></dt>
 <dd>Specifies the orientation of the tab, and the rotation factor of the tab label. Valid values for this resource include:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmTAB_ORIENTATION_DYNAMIC</code></dt>
 <dd>Specifies that the orientation of the tabs should be calculated dynamically based on the <code>XmNtabSide</code> resource.</dd>
 <dt><code>XmTABS_LEFT_TO_RIGHT</code></dt>
@@ -417,8 +415,7 @@ description: "XmTabStack – The TabStack widget class"
 <dt><code>XmNtabSide</code></dt>
 <dd>Specifies the location of the tab with respect to the children of the XmTabStack. Valid values for this resource include:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmTABS_ON_TOP</code></dt>
 <dd>Specifies that the tabs should be placed above the children.</dd>
 <dt><code>XmTABS_ON_BOTTOM</code></dt>
@@ -431,8 +428,7 @@ description: "XmTabStack – The TabStack widget class"
 <dt><code>XmNtabStyle</code></dt>
 <dd>Specifies the appearance of the tabs associated with the children of the XmTabStack. Valid values for this resource include:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmTABS_BEVELED</code></dt>
 <dd>Draws the corners of the tabs as an angled line.</dd>
 <dt><code>XmTABS_ROUNDED</code></dt>
@@ -462,8 +458,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Class</code></td>
-<td><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Type</code></td>
+<td><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Class</code></td>
+<td><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Type</code></td>
 <td>
 </td>
 </tr>
@@ -484,8 +480,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCFreeTabPixmap</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCFreeTabPixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean</td>
 <td>
 </td>
 </tr>
@@ -501,8 +497,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCAlignment</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>unsigned char</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCAlignment</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unsigned char</td>
 <td>
 </td>
 </tr>
@@ -518,8 +514,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCBackground</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixel</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCBackground</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixel</td>
 <td>
 </td>
 </tr>
@@ -535,8 +531,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCBackgroundPixmap</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCBackgroundPixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixmap</td>
 <td>
 </td>
 </tr>
@@ -552,8 +548,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCForeground</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixel</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCForeground</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixel</td>
 <td>
 </td>
 </tr>
@@ -569,8 +565,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTabLabelPixmap</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTabLabelPixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixmap</td>
 <td>
 </td>
 </tr>
@@ -586,8 +582,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTabLabelString</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmString</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTabLabelString</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmString</td>
 <td>
 </td>
 </tr>
@@ -603,8 +599,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTabPixmapPlacement</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmPixmapPlacement</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTabPixmapPlacement</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmPixmapPlacement</td>
 <td>
 </td>
 </tr>
@@ -620,8 +616,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTabStringDirection</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>unsigned char</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTabStringDirection</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unsigned char</td>
 <td>
 </td>
 </tr>
@@ -637,8 +633,7 @@ description: "XmTabStack – The TabStack widget class"
 <dt><code>XmNtabAlignment</code></dt>
 <dd>Specifies the alignment of the tab label. Valid values for this resource include:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmALIGNMENT_BEGINNING</code></dt>
 <dd>Aligns the label to the left side of the available space.</dd>
 <dt><code>XmALIGNMENT_CENTER</code></dt>
@@ -659,8 +654,7 @@ description: "XmTabStack – The TabStack widget class"
 <dt><code>XmNtabPixmapPlacement</code></dt>
 <dd>Specifies the location of the pixmap with respect to the text in the tab label. Valid values for this resource include:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmPIXMAP_TOP</code></dt>
 <dd>Specifies that the pixmap should be above the XmString.</dd>
 <dt><code>XmPIXMAP_BOTTOM</code></dt>
@@ -677,8 +671,7 @@ description: "XmTabStack – The TabStack widget class"
 <dt><code>XmNtabStringDirection</code></dt>
 <dd>Specifies the string direction for the XmString portion of the tab label. Valid values for this resouce include:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmSTRING_DIRECTION_L_TO_R</code></dt>
 <dd>Left to right</dd>
 <dt><code>XmSTRING_DIRECTION_R_TO_L</code></dt>
@@ -700,8 +693,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Class</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Type</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Class</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Type</td>
 <td>
 </td>
 </tr>
@@ -722,8 +715,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCAllowOverlap</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCAllowOverlap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean</td>
 <td>
 </td>
 </tr>
@@ -739,8 +732,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCAutoUnmanage</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCAutoUnmanage</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean</td>
 <td>
 </td>
 </tr>
@@ -756,8 +749,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCButtonFontList</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmFontList</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCButtonFontList</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmFontList</td>
 <td>
 </td>
 </tr>
@@ -773,8 +766,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCWidget</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Widget</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCWidget</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Widget</td>
 <td>
 </td>
 </tr>
@@ -790,8 +783,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCWidget</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Widget</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCWidget</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Widget</td>
 <td>
 </td>
 </tr>
@@ -807,8 +800,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCDefaultPosition</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCDefaultPosition</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean</td>
 <td>
 </td>
 </tr>
@@ -824,8 +817,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCDialogStyle</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>unsigned char</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCDialogStyle</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unsigned char</td>
 <td>
 </td>
 </tr>
@@ -841,8 +834,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCDialogTitle</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmString</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCDialogTitle</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmString</td>
 <td>
 </td>
 </tr>
@@ -858,8 +851,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCCallback</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XtCallbackList</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCCallback</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XtCallbackList</td>
 <td>
 </td>
 </tr>
@@ -875,8 +868,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCLabelFontList</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmFontList</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCLabelFontList</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmFontList</td>
 <td>
 </td>
 </tr>
@@ -892,8 +885,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCCallback</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XtCallbackList</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCCallback</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XtCallbackList</td>
 <td>
 </td>
 </tr>
@@ -909,8 +902,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCMarginHeight</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Dimension</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCMarginHeight</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dimension</td>
 <td>
 </td>
 </tr>
@@ -926,8 +919,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCMarginWidth</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Dimension</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCMarginWidth</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dimension</td>
 <td>
 </td>
 </tr>
@@ -943,8 +936,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCNoResize</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCNoResize</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean</td>
 <td>
 </td>
 </tr>
@@ -973,8 +966,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Class</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Type</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Class</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Type</td>
 <td>
 </td>
 </tr>
@@ -995,8 +988,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCBottomShadowColor</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixel</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCBottomShadowColor</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixel</td>
 <td>
 </td>
 </tr>
@@ -1012,8 +1005,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCBottomShadowPixmap</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCBottomShadowPixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixmap</td>
 <td>
 </td>
 </tr>
@@ -1029,8 +1022,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCForeground</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixel</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCForeground</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixel</td>
 <td>
 </td>
 </tr>
@@ -1046,8 +1039,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCCallback</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XtCallbackList</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCCallback</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XtCallbackList</td>
 <td>
 </td>
 </tr>
@@ -1063,8 +1056,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCHighlightColor</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixel</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCHighlightColor</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixel</td>
 <td>
 </td>
 </tr>
@@ -1080,8 +1073,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCHighlightPixmap</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCHighlightPixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixmap</td>
 <td>
 </td>
 </tr>
@@ -1097,8 +1090,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCInitialFocus</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Widget</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCInitialFocus</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Widget</td>
 <td>
 </td>
 </tr>
@@ -1114,8 +1107,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCNavigationType</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmNavigationType</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCNavigationType</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmNavigationType</td>
 <td>
 </td>
 </tr>
@@ -1131,8 +1124,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCShadowThickness</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Dimension</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCShadowThickness</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dimension</td>
 <td>
 </td>
 </tr>
@@ -1148,8 +1141,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCStringDirection</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmStringDirection</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCStringDirection</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmStringDirection</td>
 <td>
 </td>
 </tr>
@@ -1165,8 +1158,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTopShadowColor</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixel</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTopShadowColor</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixel</td>
 <td>
 </td>
 </tr>
@@ -1182,8 +1175,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTopShadowPixmap</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTopShadowPixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixmap</td>
 <td>
 </td>
 </tr>
@@ -1199,8 +1192,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTraversalOn</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTraversalOn</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean</td>
 <td>
 </td>
 </tr>
@@ -1216,8 +1209,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCUnitType</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>unsigned char</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCUnitType</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unsigned char</td>
 <td>
 </td>
 </tr>
@@ -1233,8 +1226,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCUserData</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XtPointer</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCUserData</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XtPointer</td>
 <td>
 </td>
 </tr>
@@ -1263,8 +1256,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Class</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Type</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Class</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Type</td>
 <td>
 </td>
 </tr>
@@ -1285,8 +1278,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCReadOnly</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>WidgetList</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCReadOnly</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WidgetList</td>
 <td>
 </td>
 </tr>
@@ -1302,8 +1295,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCInsertPosition</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XtOrderProc</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCInsertPosition</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XtOrderProc</td>
 <td>
 </td>
 </tr>
@@ -1319,8 +1312,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCReadOnly</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Cardinal</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCReadOnly</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cardinal</td>
 <td>
 </td>
 </tr>
@@ -1349,8 +1342,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Class</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Type</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Class</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Type</td>
 <td>
 </td>
 </tr>
@@ -1371,8 +1364,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCAccelerators</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XtAccelerators</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCAccelerators</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XtAccelerators</td>
 <td>
 </td>
 </tr>
@@ -1388,8 +1381,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCSensitive</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCSensitive</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean</td>
 <td>
 </td>
 </tr>
@@ -1405,8 +1398,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCBackground</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixel</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCBackground</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixel</td>
 <td>
 </td>
 </tr>
@@ -1422,8 +1415,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCPixmap</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCPixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixmap</td>
 <td>
 </td>
 </tr>
@@ -1439,8 +1432,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCBorderColor</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixel</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCBorderColor</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixel</td>
 <td>
 </td>
 </tr>
@@ -1456,8 +1449,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCPixmap</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCPixmap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pixmap</td>
 <td>
 </td>
 </tr>
@@ -1473,8 +1466,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCBorderWidth</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Dimension</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCBorderWidth</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dimension</td>
 <td>
 </td>
 </tr>
@@ -1490,8 +1483,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCColormap</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Colormap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCColormap</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Colormap</td>
 <td>
 </td>
 </tr>
@@ -1507,8 +1500,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCDepth</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCDepth</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int</td>
 <td>
 </td>
 </tr>
@@ -1524,8 +1517,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCCallback</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XtCallbackList</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCCallback</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XtCallbackList</td>
 <td>
 </td>
 </tr>
@@ -1541,8 +1534,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCHeight</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Dimension</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCHeight</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dimension</td>
 <td>
 </td>
 </tr>
@@ -1558,8 +1551,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCInitialResourcesPersistent</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCInitialResourcesPersistent</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean</td>
 <td>
 </td>
 </tr>
@@ -1575,8 +1568,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCMappedWhenManaged</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCMappedWhenManaged</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean</td>
 <td>
 </td>
 </tr>
@@ -1592,8 +1585,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCScreen</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Screen</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCScreen</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Screen</td>
 <td>
 </td>
 </tr>
@@ -1609,8 +1602,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCSensitive</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCSensitive</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean</td>
 <td>
 </td>
 </tr>
@@ -1626,8 +1619,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCTranslations</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XtTranslations</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCTranslations</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XtTranslations</td>
 <td>
 </td>
 </tr>
@@ -1643,8 +1636,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCWidth</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Dimension</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCWidth</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dimension</td>
 <td>
 </td>
 </tr>
@@ -1660,8 +1653,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCPosition</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Position</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCPosition</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Position</td>
 <td>
 </td>
 </tr>
@@ -1677,8 +1670,8 @@ description: "XmTabStack – The TabStack widget class"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XmCPosition</td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Position</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XmCPosition</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Position</td>
 <td>
 </td>
 </tr>
@@ -1702,8 +1695,7 @@ description: "XmTabStack – The TabStack widget class"
 <dt><i>reason</i></dt>
 <dd>Indicates why the callback was invoked. Valid callbacks reasons include:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCR_TAB_SELECTED</code></dt>
 <dd>Indicates that a child has been made the selected widget.</dd></dl>
 </dl>

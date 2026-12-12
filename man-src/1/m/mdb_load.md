@@ -10,7 +10,7 @@ description: "mdb_load – LMDB environment import tool"
 
 <p> mdb_load &#8211; LMDB environment import tool </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mdb_load</code> [<code>-V</code>] [<code>-f</code><i>&nbsp;<wbr>file</i>] [<code>-n</code>] [<code>-s</code><i>&nbsp;<wbr>subdb</i>] [<code>-N</code>] [<code>-T</code>] <code>&nbsp;<wbr>envpath</code></p>
+<p> <code>mdb_load</code> [<code>-V</code>] [<code>-f</code><i>&nbsp;file</i>] [<code>-n</code>] [<code>-s</code><i>&nbsp;subdb</i>] [<code>-N</code>] [<code>-T</code>] <code>&nbsp;envpath</code></p>
 <h2>DESCRIPTION</h2>
 <p> The <code>mdb_load</code> utility reads from the standard input and loads it into the LMDB environment <code>envpath</code>. </p>
 <p> The input to <code>mdb_load</code> must be in the output format specified by the <code><a href="/docs/linux/man/1-mdb_dump/">mdb_dump</a></code>(1) utility or as specified by the <code>-T</code> option below.</p>
@@ -18,11 +18,11 @@ description: "mdb_load – LMDB environment import tool"
 <dl>
 <dt><code>-V</code></dt>
 <dd> Write the library version number to the standard output, and exit.</dd>
-<dt><code>-f</code>&nbsp;<wbr>file</dt>
+<dt><code>-f</code>&nbsp;file</dt>
 <dd> Read from the specified file instead of from the standard input.</dd>
 <dt><code>-n</code></dt>
 <dd> Load an LMDB database which does not use subdirectories.</dd>
-<dt><code>-s</code>&nbsp;<wbr>subdb</dt>
+<dt><code>-s</code>&nbsp;subdb</dt>
 <dd> Load a specific subdatabase. If no database is specified, data is loaded into the main database.</dd>
 <dt><code>-N</code></dt>
 <dd> Don&#8217;t overwrite existing records when loading into an already existing database; just skip them.</dd>

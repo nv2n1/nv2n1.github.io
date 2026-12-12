@@ -54,25 +54,25 @@ description: "sphinx-build – Sphinx documentation generator tool"
 <dd> Generates compact pretty-printed &quot;pseudo-XML&quot; files displaying the internal structure of the intermediate document trees.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-b</code><i>&nbsp;<wbr>&lt;builder&gt;</i></dt>
+<dt><code>-b</code><i>&nbsp;&lt;builder&gt;</i></dt>
 <dd> Builder to use; defaults to html. See the full list of builders above.</dd>
 <dt><code>-a</code></dt>
 <dd> Generate output for all files; without this option only output for new and changed files is generated.</dd>
 <dt><code>-E</code></dt>
 <dd> Ignore cached files, forces to re-read all source files from disk.</dd>
-<dt><code>-d</code><i>&nbsp;<wbr>&lt;path&gt;</i></dt>
+<dt><code>-d</code><i>&nbsp;&lt;path&gt;</i></dt>
 <dd> Path to cached files; defaults to &lt;outdir&gt;/.doctrees.</dd>
-<dt><code>-j</code><i>&nbsp;<wbr>&lt;N&gt;</i></dt>
+<dt><code>-j</code><i>&nbsp;&lt;N&gt;</i></dt>
 <dd> Build in parallel with N processes where possible.</dd>
-<dt><code>-c</code><i>&nbsp;<wbr>&lt;path&gt;</i></dt>
+<dt><code>-c</code><i>&nbsp;&lt;path&gt;</i></dt>
 <dd> Locate the conf.py file in the specified path instead of &lt;sourcedir&gt;.</dd>
 <dt><code>-C</code></dt>
 <dd> Specify that no conf.py file at all is to be used. Configuration can only be set with the -D option.</dd>
-<dt><code>-D</code><i>&nbsp;<wbr>&lt;setting=value&gt;</i></dt>
+<dt><code>-D</code><i>&nbsp;&lt;setting=value&gt;</i></dt>
 <dd> Override a setting from the configuration file.</dd>
-<dt><code>-t</code><i>&nbsp;<wbr>&lt;tag&gt;</i></dt>
+<dt><code>-t</code><i>&nbsp;&lt;tag&gt;</i></dt>
 <dd> Define <i>tag</i> for use in &quot;only&quot; blocks.</dd>
-<dt><code>-A</code><i>&nbsp;<wbr>&lt;name=value&gt;</i></dt>
+<dt><code>-A</code><i>&nbsp;&lt;name=value&gt;</i></dt>
 <dd> Pass a value into the HTML templates (only for HTML builders).</dd>
 <dt><code>-n</code></dt>
 <dd> Run in nit-picky mode, warn about all missing references.</dd>
@@ -84,7 +84,7 @@ description: "sphinx-build – Sphinx documentation generator tool"
 <dd> Quiet operation, just print warnings and errors on stderr.</dd>
 <dt><code>-Q</code></dt>
 <dd> Very quiet operation, don&#8217;t print anything except for errors.</dd>
-<dt><code>-w</code><i>&nbsp;<wbr>&lt;file&gt;</i></dt>
+<dt><code>-w</code><i>&nbsp;&lt;file&gt;</i></dt>
 <dd> Write warnings and errors into the given file, in addition to stderr.</dd>
 <dt><code>-W</code></dt>
 <dd> Turn warnings into errors.</dd>

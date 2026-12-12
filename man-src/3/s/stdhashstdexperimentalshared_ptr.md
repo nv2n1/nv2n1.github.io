@@ -4,6 +4,7 @@ name: "stdhashstdexperimentalshared_ptr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdhashstdexperimentalshared_ptr/"
+description: "std::hash(std::experimental::shared_ptr) - std::hash(std::experimental::shared_ptr)"
 ---
 
 std::hash(std::experimental::shared_ptr) - std::hash(std::experimental::shared_ptr)
@@ -22,5 +23,5 @@ For a given std::experimental::shared_ptr&lt;T&gt; p, this specialization ensure
 <h2>See also</h2>
 
 hash hash function object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

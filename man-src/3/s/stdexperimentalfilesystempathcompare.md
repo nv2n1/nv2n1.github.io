@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystempathcompare"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystempathcompare/"
+description: "std::experimental::filesystem::path::compare - std::experimental::filesystem::path::compare"
 ---
 
 std::experimental::filesystem::path::compare - std::experimental::filesystem::path::compare
@@ -69,8 +70,8 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;&quot;/a/b/&quot; &gt; &quot;/a/b/#&quot; 
-&nbsp;<wbr>&nbsp;&quot;/a/b/&quot; &lt; &quot;a/b/_&quot;
+&nbsp;&nbsp;&quot;/a/b/&quot; &gt; &quot;/a/b/#&quot; 
+&nbsp;&nbsp;&quot;/a/b/&quot; &lt; &quot;a/b/_&quot;
 
 <h2>See also</h2>
 

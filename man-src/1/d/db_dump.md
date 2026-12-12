@@ -26,8 +26,7 @@ description: "db5.3_dump – Write database to flat-text format"
 <dt>r</dt>
 <dd> Do not display the free-list or pages on the free list. This mode is used by the recovery tests.</dd></dl>
 </dl>
-<dt>
-</dt><dd> <code>The output format of the -d option is not standard and may change, without notice, between releases of the Berkeley DB library.</code></dd>
+<dd> <code>The output format of the -d option is not standard and may change, without notice, between releases of the Berkeley DB library.</code></dd>
 <dt><code>-f</code></dt>
 <dd> Write to the specified <code>file</code> instead of to the standard output.</dd>
 <dt><code>-h</code></dt>

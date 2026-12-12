@@ -14,6 +14,6 @@ description: "docker-builder – Manage builds"
 <h2>DESCRIPTION</h2>
 <p> Manage builds </p>
 <h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>&#8211;help</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>help for builder</p>
+<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for builder</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker/">docker</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-builder-build/">docker-builder-build</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-builder-prune/">docker-builder-prune</a>(1)</code> </p>

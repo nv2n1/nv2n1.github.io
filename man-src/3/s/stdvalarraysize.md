@@ -4,6 +4,7 @@ name: "stdvalarraysize"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdvalarraysize/"
+description: "std::valarray<T>::size - std::valarray<T>::size"
 ---
 
 std::valarray&lt;T&gt;::size - std::valarray&lt;T&gt;::size
@@ -34,9 +35,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Average: 5.5
+&nbsp;&nbsp;Average: 5.5
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;changes the size of valarray 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;changes the size of valarray 
 resize <i>(public member function)</i> 

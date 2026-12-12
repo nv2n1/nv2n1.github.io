@@ -9,7 +9,7 @@ description: "Planimeter — compute the area of geodesic polygons"
 
 <p>Planimeter &#8212; compute the area of geodesic polygons </p>
 <h2>Synopsis</h2>
-<p><code>Planimeter</code> [ <code>-r</code> ] [ <code>-s</code> ] [ <code>-l</code> ] [ <code>-e</code> <i>a</i> <i>f</i> ] [ <code>-p</code> <i>prec</i> ] [ <code>-G</code> | <code>-E</code> | <code>-Q</code> | <code>-R</code> ] [ <code>&#8211;comment-delimiter</code> <i>commentdelim</i> ] [ <code>&#8211;version</code> | <code>-h</code> | <code>&#8211;help</code> ] [ <code>&#8211;input-file</code> <i>infile</i> | <code>&#8211;input-string</code> <i>instring</i> ] [ <code>&#8211;line-separator</code> <i>linesep</i> ] [ <code>&#8211;output-file</code> <i>outfile</i> ]</p>
+<p><code>Planimeter</code> [ <code>-r</code> ] [ <code>-s</code> ] [ <code>-l</code> ] [ <code>-e</code> <i>a</i> <i>f</i> ] [ <code>-p</code> <i>prec</i> ] [ <code>-G</code> | <code>-E</code> | <code>-Q</code> | <code>-R</code> ] [ <code>--comment-delimiter</code> <i>commentdelim</i> ] [ <code>--version</code> | <code>-h</code> | <code>--help</code> ] [ <code>--input-file</code> <i>infile</i> | <code>--input-string</code> <i>instring</i> ] [ <code>--line-separator</code> <i>linesep</i> ] [ <code>--output-file</code> <i>outfile</i> ]</p>
 <h2>Description</h2>
 <p>Measure the area of a geodesic polygon. Reads polygon vertices from standard input, one per line. Vertices may be given as latitude and longitude, UTM/UPS, or MGRS coordinates, interpreted in the same way as <i><a href="/docs/linux/man/1-geoconvert/">GeoConvert</a></i>(1). (MGRS coordinates signify the center of the corresponding MGRS square.) The end of input, a blank line, or a line which can&#8217;t be interpreted as a vertex signals the end of one polygon and the start of the next. For each polygon print a summary line with the number of points, the perimeter (in meters), and the area (in meters^2). </p>
 <p> The edges of the polygon are given by the <i>shortest</i> geodesic between consecutive vertices. In certain cases, there may be two or many such shortest geodesics, and in that case, the polygon is not uniquely specified by its vertices. This only happens with very long edges (for the WGS84 ellipsoid, any edge shorter than 19970 km is uniquely specified by its end points). In such cases, insert an additional vertex near the middle of the long edge to define the boundary of the polygon. </p>
@@ -36,21 +36,21 @@ description: "Planimeter — compute the area of geodesic polygons"
 <dd>perform the calculation on the authalic sphere. The area calculation is accurate even if the flattening is large, <i>provided</i> the edges are sufficiently short. The perimeter calculation is not accurate.</dd>
 <dt><code>-R</code></dt>
 <dd>The lines joining the vertices are rhumb lines instead of geodesics.</dd>
-<dt><code>&#8211;comment-delimiter</code></dt>
+<dt><code>--comment-delimiter</code></dt>
 <dd>set the comment delimiter to <i>commentdelim</i> (e.g., &#8220;#&#8221; or &#8220;//&#8221;). If set, the input lines will be scanned for this delimiter and, if found, the delimiter and the rest of the line will be removed prior to processing. For a given polygon, the last such string found will be appended to the output line (separated by a space).</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>print version and exit.</dd>
 <dt><code>-h</code></dt>
 <dd>print usage and exit.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>print full documentation and exit.</dd>
-<dt><code>&#8211;input-file</code></dt>
+<dt><code>--input-file</code></dt>
 <dd>read input from the file <i>infile</i> instead of from standard input; a file name of &#8220;-&#8221; stands for standard input.</dd>
-<dt><code>&#8211;input-string</code></dt>
+<dt><code>--input-string</code></dt>
 <dd>read input from the string <i>instring</i> instead of from standard input. All occurrences of the line separator character (default is a semicolon) in <i>instring</i> are converted to newlines before the reading begins.</dd>
-<dt><code>&#8211;line-separator</code></dt>
+<dt><code>--line-separator</code></dt>
 <dd>set the line separator character to <i>linesep</i>. By default this is a semicolon.</dd>
-<dt><code>&#8211;output-file</code></dt>
+<dt><code>--output-file</code></dt>
 <dd>write output to the file <i>outfile</i> instead of to standard output; a file name of &#8220;-&#8221; stands for standard output.</dd></dl>
 <h2>Examples</h2>
 <p>Example (the area of the 100km MGRS square 18SWK) </p>

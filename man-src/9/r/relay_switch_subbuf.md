@@ -4,6 +4,7 @@ name: "relay_switch_subbuf"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-relay_switch_subbuf/"
+description: "relay_switch_subbuf - switch to a new sub-buffer"
 ---
 
 relay_switch_subbuf - switch to a new sub-buffer
@@ -15,7 +16,7 @@ relay_switch_subbuf - switch to a new sub-buffer
 <h2>Arguments</h2>
 
 <i>buf</i>
-<dl><dd></dd><dd>channel buffer</dd></dl>
+<dl><dd>channel buffer</dd></dl>
  
 
  <i>length</i>

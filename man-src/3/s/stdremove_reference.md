@@ -4,6 +4,7 @@ name: "stdremove_reference"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdremove_reference/"
+description: "std::remove_reference - std::remove_reference"
 ---
 
 std::remove_reference - std::remove_reference
@@ -28,9 +29,9 @@ using remove_reference_t = typename remove_reference&lt;T&gt;::type;
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; struct remove_reference {typedef T type;}; 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; struct remove_reference&lt;T&amp;&gt; {typedef T type;}; 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; struct remove_reference&lt;T&amp;&amp;&gt; {typedef T type;};
+&nbsp;&nbsp;template&lt; class T &gt; struct remove_reference {typedef T type;}; 
+&nbsp;&nbsp;template&lt; class T &gt; struct remove_reference&lt;T&amp;&gt; {typedef T type;}; 
+&nbsp;&nbsp;template&lt; class T &gt; struct remove_reference&lt;T&amp;&amp;&gt; {typedef T type;};
 
 <h2>Example</h2>
 
@@ -55,23 +56,23 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;false 
-&nbsp;<wbr>&nbsp;false 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;false 
+&nbsp;&nbsp;false 
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true
 
 <h2>See also</h2>
 
 is_reference checks if a type is either a lvalue reference or rvalue reference 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 add_lvalue_reference 
 add_rvalue_reference adds a lvalue or rvalue reference to the given type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 remove_cvref combines std::remove_cv and std::remove_reference 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 (C++20) 

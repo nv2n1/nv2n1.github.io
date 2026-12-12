@@ -13,8 +13,7 @@ description: "crypto_rng_get_bytes – get random number"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>cipher handle</dd></dl>
+<dd>cipher handle</dd></dl>
 <p> <i>rdata</i></p>
 <dl>
 <dd>output buffer holding the random numbers</dd></dl>

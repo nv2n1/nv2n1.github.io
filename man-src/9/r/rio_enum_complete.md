@@ -13,8 +13,7 @@ description: "rio_enum_complete – Tests if enumeration of a network is complet
 <h2>Arguments</h2>
 <p><i>port</i></p>
 <dl>
-<dd>
-</dd><dd>Master port to send transaction</dd></dl>
+<dd>Master port to send transaction</dd></dl>
 <h2>Description</h2>
 <p>Tests the PGCCSR discovered bit for non-zero value (enumeration complete flag). Return <code>1</code> if enumeration is complete or <code>0</code> if enumeration is incomplete.</p>
 <h2>Author</h2>

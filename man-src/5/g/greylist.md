@@ -17,40 +17,40 @@ description: "greylist.conf – milter-greylist configuration file"
 <dl>
 <dt><i>addr</i></dt>
 <dd>This clause is used to specify a netblock of source IP addresses. The syntax is an IP address followed by a slash and a CIDR netmask. Here is an example:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>racl whitelist addr 127.0.0.0/8<br/>
-&nbsp;<wbr>&nbsp;<wbr>racl whitelist addr 192.168.3.0/24<br/>
-&nbsp;<wbr>&nbsp;<wbr>racl whitelist addr ::1</dd>
+<dd>&nbsp;&nbsp;racl whitelist addr 127.0.0.0/8<br/>
+&nbsp;&nbsp;racl whitelist addr 192.168.3.0/24<br/>
+&nbsp;&nbsp;racl whitelist addr ::1</dd>
 <dd>If the netmask is ommitted, /32 is assumed for an IPv4 address and /128 is assumed for an IPv6 address.</dd>
 <dd>You should at least whitelist localhost (127.0.0.1/8), and if you have some user clients connecting to the machine, you should whitelist the addresses they connect from if you don&#8217;t want them to get error messages when sending e-mail.</dd>
 <dt><i>domain</i></dt>
 <dd>This clause selects source machines based on their DNS name, performing a suffix search. For instance, this will whitelist any machine in the <i>example.net</i> domain:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>racl whitelist domain example.net</dd>
+<dd>&nbsp;&nbsp;racl whitelist domain example.net</dd>
 <dd>Suffix search matching means, for example, that gle.com will match google.com. If you want domain names to match on subdomain boundaries (e.g. gle.com will match mail.gle.com and gle.com but not google.com) then enable <i>domainexact</i></dd></dl>
 <p> The name resolution is made by Sendmail, which hands it to <code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8)</code>. As a result, it is impossible to use DNS aliases here. On the other hand, this will work even if your DNS resolver is not thread-safe.</p>
 <dl>
 <dt><i>from</i></dt>
 <dd>This is used to select sender e-mail addresses. You should not use that feature, because sender e-mail addresses can be trivially forged. Example:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>racl whitelist from postmaster [at] example.com</dd>
+<dd>&nbsp;&nbsp;racl whitelist from postmaster [at] example.com</dd>
 <dt><i>rcpt</i></dt>
 <dd>This is used to select recipient addresses. Example:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>racl greylist rcpt John.Doe [at] example.net</dd>
+<dd>&nbsp;&nbsp;racl greylist rcpt John.Doe [at] example.net</dd>
 <dt><i>rcptcount</i></dt>
 <dd>Followed by an operator and a recipient count, this is used to select the amount of recipients. Example:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>racl blacklist rcptcount&nbsp;<wbr>&gt;=&nbsp;<wbr>25 msg&nbsp;<wbr>&quot;No more than 25 recipients, please&quot;</dd>
+<dd>&nbsp;&nbsp;racl blacklist rcptcount&nbsp;&gt;=&nbsp;25 msg&nbsp;&quot;No more than 25 recipients, please&quot;</dd>
 <dt><i>helo</i></dt>
 <dd>Followed by a quoted string or a regular expression, this can be used to filter on the HELO string.</dd>
 <dt><i>sm_macro </i></dt>
 <dd>This is used to select a Sendmail macro value. See the section on that topic for more information.</dd>
 <dt><i>time</i></dt>
 <dd>This is used to specify a time set. It should be followed by a quoted string of <code><a href="/docs/linux/man/5-crontab/">crontab</a>(5)</code>-like time specification. Here is an example that whitelists mail addressed to a single recipient during office hours (from 8:00 to 16:59 from monday to friday):</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>racl whitelist time&nbsp;<wbr>&quot;*&nbsp;<wbr>8-16&nbsp;<wbr>*&nbsp;<wbr>*&nbsp;<wbr>1-5&quot;&nbsp;<wbr>rcpt info [at] example.net</dd>
+<dd>&nbsp;&nbsp;racl whitelist time&nbsp;&quot;*&nbsp;8-16&nbsp;*&nbsp;*&nbsp;1-5&quot;&nbsp;rcpt info [at] example.net</dd>
 <dt><i>geoip</i></dt>
 <dd>This is used to specify a country, as reported by GeoIP. The country code must be upper case, and is only available if <code>milter-greylist</code> was built with GeoIP support. The <i>geoipdb </i> statement can be used to specify the location of GeoIP database.</dd>
 <dt><i>p0f</i></dt>
 <dd>This is used to match against the remote system OS fingerprint genre and detail,obtained from p0f. It is only available if <code>milter-greylist</code> was built with p0f support. <i>p0f</i> clauses can be used with a quoted string for case-insensitive substring match, or against regular expressions. The <i>p0fsock</i> statement can be used to speficy the location of the p0f socket.</dd>
 <dt><i>auth</i></dt>
 <dd>This is used to select a user that succeeded SMTP AUTH. In order to select any user that succeeds SMTP AUTH, you can use a regular expression matching, like below;</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>racl whitelist auth&nbsp;<wbr>/.*/</dd>
+<dd>&nbsp;&nbsp;racl whitelist auth&nbsp;/.*/</dd>
 <dd>Using such a clause automatically disable global STARTTLS and SMTP AUTH whitelisting, like if the <i>noauth</i> keyword would have been used.</dd>
 <dt><i>tls</i></dt>
 <dd>This is used to select the distinguished name (DN) of a user that succeeded STARTTLS. Using such a clause automatically disable global STARTTLS and SMTP AUTH whitelisting, like if the <i>noauth</i> keyword would have been used.</dd>
@@ -65,7 +65,7 @@ description: "greylist.conf – milter-greylist configuration file"
 <dt><i>dnsrbl</i></dt>
 <dd>This is used to select a DNSRBL. See the section on that topic for more information.</dd></dl>
 <p> The <i>domain</i>, <i>from</i>, and <i>rcpt</i> clauses may be used with regular expressions. The regular expressions must be enclosed by slashes (/). No escaping is available to provide a slash inside a regular expression, so just do not use it. Regular expressions follow the format described in <code><a href="/docs/linux/man/7-re_format/">re_format</a>(7)</code>. Here is an example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>racl greylist rcpt&nbsp;<wbr>/.*@example\.net/ </p>
+<p>&nbsp;&nbsp;racl greylist rcpt&nbsp;/.*@example\.net/ </p>
 <p> When regular expressions are not used, <i>from</i>, and <i>rcpt</i> perform a case insensitive substring match with leading and trailing brackets, spaces and tabs stripped out. <i>domain</i> performs a case insensitive suffix match. This means, for example, that gle.com will match google.com. If you want domain names to match on subdomain boundaries (e.g. gle.com will match mail.gle.com and gle.com but not google.com) then enable <i>domainexact</i> </p>
 <p> An ACL entry can also hold various optional parameter used on match: <i>delay</i>, <i>autowhite</i>, <i>flushaddr</i>, <i>nolog</i>, <i>code</i>, <i>ecode</i>, <i>report</i>, <i>addheader</i>, and <i>msg</i></p>
 <dl>
@@ -73,22 +73,20 @@ description: "greylist.conf – milter-greylist configuration file"
 <dd>Specify the greylisting delay used before the message can be accepted. This overrides the <i>greylist</i> global setting, and it only makes sense on an <i>racl greylist</i> entry.</dd>
 <dt><i>autowhite</i></dt>
 <dd>Specify the autowhitelisting duration for messages matching this ACL. This overrides the <i>autowhite</i> global setting, and it only makes sense on an <i>racl greylist</i> entry. Example:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>racl greylist rcpt JDoe [at] example.net delay 15m autowhite 3d<br/>
-&nbsp;<wbr>&nbsp;<wbr>racl greylist rcpt root [at] example.net delay 1h autowhite 3d</dd>
+<dd>&nbsp;&nbsp;racl greylist rcpt JDoe [at] example.net delay 15m autowhite 3d<br/>
+&nbsp;&nbsp;racl greylist rcpt root [at] example.net delay 1h autowhite 3d</dd>
 <dt><i>flushaddr</i></dt>
 <dd>If a message matches the rule, any entry in the greylist or autowhite databases matching the sender IP is removed. Used with a DNSRBL blacklist ACL, it is useful for freeing the database from entries set up by a machine which is known to be a spamer. Example:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>racl blacklist dnsrbl&nbsp;<wbr>&quot;known-spamers&quot;&nbsp;<wbr>flushaddr</dd>
+<dd>&nbsp;&nbsp;racl blacklist dnsrbl&nbsp;&quot;known-spamers&quot;&nbsp;flushaddr</dd>
 <dt><i>nolog</i></dt>
 <dd>Do not generate syslog message if this rule matches. Example:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>racl whitelist default nolog</dd>
+<dd>&nbsp;&nbsp;racl whitelist default nolog</dd>
 <dt><i>code</i></dt>
-<dd>
-</dd><dt><i>ecode</i></dt>
-<dd>
-</dd><dt><i>msg</i></dt>
+<dt><i>ecode</i></dt>
+<dt><i>msg</i></dt>
 <dd>These 3 values can be used to choose the SMTP code, extended code and reply message for temporary failures and rejects. Example:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>racl blacklist dnsrbl&nbsp;<wbr>&quot;spamstomp&quot;&nbsp;<wbr>msg&nbsp;<wbr>&quot;IP caught by spamstomp&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>racl greylist default code&nbsp;<wbr>&quot;451&quot;&nbsp;<wbr>ecode&nbsp;<wbr>&quot;4.7.1&quot;</dd>
+<dd>&nbsp;&nbsp;racl blacklist dnsrbl&nbsp;&quot;spamstomp&quot;&nbsp;msg&nbsp;&quot;IP caught by spamstomp&quot;<br/>
+&nbsp;&nbsp;racl greylist default code&nbsp;&quot;451&quot;&nbsp;ecode&nbsp;&quot;4.7.1&quot;</dd>
 <dd>The <i>msg</i> strings accepts format string substitution as documented in the <code>FORMAT STRINGS </code> section. For instance, <i>%A</i> gets substituted by the ACL line number.</dd>
 <dd>None of the last 3 values makes sense for a whitelist entry.</dd>
 <dt><i>report</i></dt>
@@ -125,7 +123,7 @@ racl whitelist default</pre>
 <dd>String or regular expression searched in message body</dd>
 <dt><i>msgsize</i></dt>
 <dd>Operator followed by a message size (k or M suffix allowed for kilobytes or megabytes). Example:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>dacl blacklist msgsize&nbsp;<wbr>&gt;=&nbsp;<wbr>4M msg&nbsp;<wbr>&quot;No more than 4 MB please&quot;</dd>
+<dd>&nbsp;&nbsp;dacl blacklist msgsize&nbsp;&gt;=&nbsp;4M msg&nbsp;&quot;No more than 4 MB please&quot;</dd>
 <dt><i>spamd</i></dt>
 <dd>SpamAssassin score (if build with SpamAssassin support). If used without comparison operator <i>spamd</i> is true if the score is above threshold. The <i>spamdsock</i> keyword can be used to specify the location of the spamd socket.</dd>
 <dd>Example 1: </dd>
@@ -143,11 +141,11 @@ racl whitelist default</pre>
 <h2>Lists</h2>
 <p>It is often useful to group several users or sender IP addresses in a single ACL. This can be done with lists. Lists must be first defined and given a name before they can be used in ACL entries. Here is an example:</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>list&nbsp;<wbr>&quot;my users&quot;&nbsp;<wbr>rcpt&nbsp;<wbr>{&nbsp;<wbr>user1 [at] example.com user2 [at] example.com&nbsp;<wbr>}<br/>
-&nbsp;<wbr>&nbsp;<wbr>list&nbsp;<wbr>&quot;local&quot;&nbsp;<wbr>addr&nbsp;<wbr>{&nbsp;<wbr>192.0.2.0/24 10.0.0.0/8&nbsp;<wbr>} </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>racl whitelist list&nbsp;<wbr>&quot;local&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>racl greylist list&nbsp;<wbr>&quot;my users&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>racl whitelist default </p>
+<dd>&nbsp;&nbsp;list&nbsp;&quot;my users&quot;&nbsp;rcpt&nbsp;{&nbsp;user1 [at] example.com user2 [at] example.com&nbsp;}<br/>
+&nbsp;&nbsp;list&nbsp;&quot;local&quot;&nbsp;addr&nbsp;{&nbsp;192.0.2.0/24 10.0.0.0/8&nbsp;} </dd>
+<p>&nbsp;&nbsp;racl whitelist list&nbsp;&quot;local&quot;<br/>
+&nbsp;&nbsp;racl greylist list&nbsp;&quot;my users&quot;<br/>
+&nbsp;&nbsp;racl whitelist default </p>
 </dl>
 <h2>Backward Compatibility</h2>
 <p>Previous versions of <code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8)</code> used <i>addr</i>, <i>domain</i>, <i>from</i>, and <i>rcpt</i> lines, without the <i>racl</i> keyword. Access-list management is intended to replace them. These lines are still accepted by <code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8)</code>, but they are deprecated. <code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8)</code> handles them as access-list entries with a single clause. They are added at the head of the access-list so the use of these keywords and access-lists may lead to unspecified behaviour. Do not mix them. </p>
@@ -155,21 +153,21 @@ racl whitelist default</pre>
 <p> <code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8)</code> also used to only have a RCPT-stage ACL, which was configured through <i>acl</i> statements. These have been replaced by <i>racl</i> statements (as opposed to <i>dacl</i> statements for DATA-stage ACL). <i>acl</i> statements are still accepted for backward compatibility and are a synonym for <i>racl</i> statements.</p>
 <h2>Mx Sync</h2>
 <p>Synchronization of the greylist among multiple MX is configured using the <i>peer </i> keyword. List each other MX IP addresses using the <i>peer </i> keyword. Here is an example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>peer 192.0.2.18<br/>
-&nbsp;<wbr>&nbsp;<wbr>peer 192.0.2.17<br/>
-&nbsp;<wbr>&nbsp;<wbr>peer 192.0.2.22 timeout 7<br/>
-&nbsp;<wbr>&nbsp;<wbr>peer 192.0.2.38 timeout 5m </p>
+<p>&nbsp;&nbsp;peer 192.0.2.18<br/>
+&nbsp;&nbsp;peer 192.0.2.17<br/>
+&nbsp;&nbsp;peer 192.0.2.22 timeout 7<br/>
+&nbsp;&nbsp;peer 192.0.2.38 timeout 5m </p>
 <p> You can list the local machine in the peer statements, it will be ignored. </p>
 <p> The <i>timeout</i> clause sets a peer communication timeout to have proper retrial in case of slow MX peer. The default value is 3 seconds. The special value of 0 disables the connection retrials. </p>
 <p> By default, milter-greylist will listen on all interfaces using TCP port 5252 or the port number given by service named mxglsync if defined in <i>/etc/services</i> or other directory service. This behaviour can be changed by using the <i>syncaddr</i> keyword. Here are a few examples: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>syncaddr&nbsp;<wbr>*<br/>
-&nbsp;<wbr>&nbsp;<wbr>syncaddr&nbsp;<wbr>*&nbsp;<wbr>port 7689<br/>
-&nbsp;<wbr>&nbsp;<wbr>syncaddr 192.0.2.2 port 9785<br/>
-&nbsp;<wbr>&nbsp;<wbr>syncaddr 2001:db8::1:c3b5:123<br/>
-&nbsp;<wbr>&nbsp;<wbr>syncaddr 2001:db8::1:c3b5:123 port 1234 </p>
+<p>&nbsp;&nbsp;syncaddr&nbsp;*<br/>
+&nbsp;&nbsp;syncaddr&nbsp;*&nbsp;port 7689<br/>
+&nbsp;&nbsp;syncaddr 192.0.2.2 port 9785<br/>
+&nbsp;&nbsp;syncaddr 2001:db8::1:c3b5:123<br/>
+&nbsp;&nbsp;syncaddr 2001:db8::1:c3b5:123 port 1234 </p>
 <p> Using &#8216;*&#8217; as the address means to bind to all local interfaces&#8217; addresses. Note that if you are not using the default port, all MXs must use the same port number. </p>
 <p> For outbound connections the system is selecting one of the possible adresses. If you want to use a specific ip you can use: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>syncsrcaddr 123.456.78.9</p>
+<p>&nbsp;&nbsp;syncsrcaddr 123.456.78.9</p>
 <h2>Text Dump</h2>
 <p><code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8)</code> uses a text dump of its database to resume operation after a crash. The dump is performed at regular time interval, but as it is a heavy operation, you might want to configure a particular time interval, using the <i>dumpfreq</i> option. </p>
 <p> If the <i>dumpfreq</i> value is too small, it will kill performance. If it is too high, you will loose a bigger part of the database on a crash. </p>
@@ -193,32 +191,32 @@ racl whitelist default</pre>
 <h2>Sendmail Macros</h2>
 <p>Any sendmail macro can be used as a clause in the access list. You need to define a (macro, value) pair using the <i>sm_macro</i> keyword before using it. Here is an example that uses the <i>{client_resolve}</i> macro to apply a larger greylisting delay to hosts that have a bogus reverse DNS:</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>sm_macro&nbsp;<wbr>&quot;maybe_forged&quot;&nbsp;<wbr>&quot;{client_resolve}&quot;&nbsp;<wbr>&quot;FORGED&quot; </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>racl greylist sm_macro&nbsp;<wbr>&quot;maybe_forged&quot;&nbsp;<wbr>delay 1h<br/>
-&nbsp;<wbr>&nbsp;<wbr>racl greylist default delay 15m</dl>
+<dd>&nbsp;&nbsp;sm_macro&nbsp;&quot;maybe_forged&quot;&nbsp;&quot;{client_resolve}&quot;&nbsp;&quot;FORGED&quot; </dd>
+<p>&nbsp;&nbsp;racl greylist sm_macro&nbsp;&quot;maybe_forged&quot;&nbsp;delay 1h<br/>
+&nbsp;&nbsp;racl greylist default delay 15m</dl>
 <p> A regular expression can be used as the macro value. It must be surrounded with slashes and not by quotes. The special value <i>unset</i> can also be used to match an unset macro:</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>sm_macro&nbsp;<wbr>&quot;not_foo&quot;&nbsp;<wbr>&quot;{foo}&quot;&nbsp;<wbr>unset</dd></dl>
+<dd>&nbsp;&nbsp;sm_macro&nbsp;&quot;not_foo&quot;&nbsp;&quot;{foo}&quot;&nbsp;unset</dd></dl>
 <p> Note that any Sendmail macro that is not exported using the <i>Milter.macros.envrcpt </i> setting of <i>sendmail.cf</i> will be seen as unset from milter-greylist.</p>
 <h2>Dnsrbl</h2>
 <p>DNS Reverse Black List can be used to toggle an ACL. They must be defined and named before they can be used. Here is an example which uses a bigger greylisting delay for hosts caught in the SORBS dynamic pool DNRSBL (this will include DSL and cable customers pools, which are well known to be massively infected by spamwares):</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>dnsrbl&nbsp;<wbr>&quot;SORBS DUN&quot;&nbsp;<wbr>dnsbl.sorbs.net 127.0.0.10/32 </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>racl greylist dnsrbl&nbsp;<wbr>&quot;SORBS DUN&quot;&nbsp;<wbr>delay 1h<br/>
-&nbsp;<wbr>&nbsp;<wbr>racl greylist default delay 15m</dl>
+<dd>&nbsp;&nbsp;dnsrbl&nbsp;&quot;SORBS DUN&quot;&nbsp;dnsbl.sorbs.net 127.0.0.10/32 </dd>
+<p>&nbsp;&nbsp;racl greylist dnsrbl&nbsp;&quot;SORBS DUN&quot;&nbsp;delay 1h<br/>
+&nbsp;&nbsp;racl greylist default delay 15m</dl>
 <p> The definition of a DNSRBL starts by the <i>dnsrbl</i> keyword, followed by the quoted name of the DNSRBL, the DNS domain on which addresses should be looked up, and the answer we should consider as a positive hit. </p>
 <p> DNSRBL support is only available if enabled through the &#8211;enable-dnsrbl config flag. Please make sure <code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8)</code> is linked against a thread-safe DNS resolver, otherwise it shall crash.</p>
 <h2>URL checks</h2>
 <p><code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8) </code> is able to query external sources of information through various URL, if it was built with &#8211;with-libcurl. Here is an example:</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>urlcheck&nbsp;<wbr>&quot;glusr&quot;&nbsp;<wbr>&quot;<a rel="nofollow" href="http://www.example.net/mgl-config?rcpt=%r">http://www.example.net/mgl-config?rcpt=%r</a>&quot;&nbsp;<wbr>5 </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>racl greylist urlcheck&nbsp;<wbr>&quot;glusr&quot;&nbsp;<wbr>delay 15m&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>racl whitelist default</dl>
+<dd>&nbsp;&nbsp;urlcheck&nbsp;&quot;glusr&quot;&nbsp;&quot;<a rel="nofollow" href="http://www.example.net/mgl-config?rcpt=%r">http://www.example.net/mgl-config?rcpt=%r</a>&quot;&nbsp;5 </dd>
+<p>&nbsp;&nbsp;racl greylist urlcheck&nbsp;&quot;glusr&quot;&nbsp;delay 15m&nbsp;<br/>
+&nbsp;&nbsp;racl whitelist default</dl>
 <p> The trailing 5 at the end of the <i>urlcheck</i> definition is the maximum number of simultaneous connections we want to launch on this URL. For each message, the URL will be querried, with % format tags being subtituted. For instance, <i>%r</i> is substituted by the recipient. See the <code>FORMAT STRINGS</code> section for the complete list of substitutions. </p>
 <p> <code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8) </code> expects an answer containing a list of 
  terminated lines, with <i>key: value </i> pairs. The most basic answer to get a match is:</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>milterGreylistStatus: Ok</dd></dl>
+<dd>&nbsp;&nbsp;milterGreylistStatus: Ok</dd></dl>
 <p> <i>TRUE </i> can be used as an alias for <i>Ok</i> here. </p>
 <p> The answer can be more complex, with keys that will overload the ACL settings:</p>
 <dl>
@@ -243,35 +241,35 @@ racl whitelist default</pre>
 <p> The ACL will match if any of the above key is returned: <i>milterGreylistStatus</i> is not mandatory. </p>
 <p> If you use an URL check in a DATA stage ACL, you can post the message header and body to the URL. This is done by appending the <i>postmsg</i> keyword to the <i>urlcheck </i> statement, like in the example above:</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>urlcheck&nbsp;<wbr>&quot;extfilter&quot;&nbsp;<wbr>&quot;<a rel="nofollow" href="http://www.example.net/f.cgi">http://www.example.net/f.cgi</a>&quot;&nbsp;<wbr>5 postmsg </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>dacl blacklist urlcheck&nbsp;<wbr>&quot;extfilter&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>dacl whitelist default</dl>
+<dd>&nbsp;&nbsp;urlcheck&nbsp;&quot;extfilter&quot;&nbsp;&quot;<a rel="nofollow" href="http://www.example.net/f.cgi">http://www.example.net/f.cgi</a>&quot;&nbsp;5 postmsg </dd>
+<p>&nbsp;&nbsp;dacl blacklist urlcheck&nbsp;&quot;extfilter&quot;<br/>
+&nbsp;&nbsp;dacl whitelist default</dl>
 <p> It is also possible to gather the properties returned by the URL and reuse them in the ACL. This behavior is enabled by the <i>getprop</i> keyword at the end of <i>urlcheck </i> definition. If this option is enabled, the gathered properties can be accessed in the current and following ACL by prefixing them by a dollar ($). If the <i>clear</i> keyword is added, then properties will be cleaned up before handling a new recipient. This avoids properties for several recipients to mix. Finally, the <i>fork</i> keyword instructs <code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8)</code> to fork a separate instance of itself for performing the queries. Use it if you encounter thread-safety problems. <i>fork</i> is not compatible with <i>postmsg</i>. </p>
 <p> Here is an example that will use various DNSRBL depending on a per-recipient setting stored in the <i>dnsrbl</i> attribute of a LDAP directory.</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>dnsrbl&nbsp;<wbr>&quot;RBL2&quot;&nbsp;<wbr>&quot;rbl.example.net&quot;&nbsp;<wbr>&quot;127.0.0.2&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>dnsrbl&nbsp;<wbr>&quot;RBL3&quot;&nbsp;<wbr>&quot;rbl.example.net&quot;&nbsp;<wbr>&quot;127.0.0.3&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>dnsrbl&nbsp;<wbr>&quot;RBL4&quot;&nbsp;<wbr>&quot;rbl.example.net&quot;&nbsp;<wbr>&quot;127.0.0.4&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>urlcheck&nbsp;<wbr>&quot;userconf&quot;&nbsp;<wbr>&quot;<a href="ldap://localhost/dc=example,dc=net?milterGreylistStatus,dnsrbl?one?mail=%r">ldap://localhost/dc=example,dc=net?milterGreylistStatus,dnsrbl?one?mail=%r</a>&quot;&nbsp;<wbr>5 getprop clear </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>racl blacklist urlcheck&nbsp;<wbr>&quot;userconf&quot;&nbsp;<wbr>$dnsrbl&nbsp;<wbr>&quot;RBL2&quot;&nbsp;<wbr>dnsrbl&nbsp;<wbr>&quot;RBL2&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>racl blacklist&nbsp;<wbr>$dnsrbl&nbsp;<wbr>&quot;RBL3&quot;&nbsp;<wbr>dnsrbl&nbsp;<wbr>&quot;RBL3&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>racl blacklist&nbsp;<wbr>$dnsrbl&nbsp;<wbr>&quot;RBL4&quot;&nbsp;<wbr>dnsrbl&nbsp;<wbr>&quot;RBL4&quot;</dl>
+<dd>&nbsp;&nbsp;dnsrbl&nbsp;&quot;RBL2&quot;&nbsp;&quot;rbl.example.net&quot;&nbsp;&quot;127.0.0.2&quot;<br/>
+&nbsp;&nbsp;dnsrbl&nbsp;&quot;RBL3&quot;&nbsp;&quot;rbl.example.net&quot;&nbsp;&quot;127.0.0.3&quot;<br/>
+&nbsp;&nbsp;dnsrbl&nbsp;&quot;RBL4&quot;&nbsp;&quot;rbl.example.net&quot;&nbsp;&quot;127.0.0.4&quot;<br/>
+&nbsp;&nbsp;urlcheck&nbsp;&quot;userconf&quot;&nbsp;&quot;<a href="ldap://localhost/dc=example,dc=net?milterGreylistStatus,dnsrbl?one?mail=%r">ldap://localhost/dc=example,dc=net?milterGreylistStatus,dnsrbl?one?mail=%r</a>&quot;&nbsp;5 getprop clear </dd>
+<p>&nbsp;&nbsp;racl blacklist urlcheck&nbsp;&quot;userconf&quot;&nbsp;$dnsrbl&nbsp;&quot;RBL2&quot;&nbsp;dnsrbl&nbsp;&quot;RBL2&quot;<br/>
+&nbsp;&nbsp;racl blacklist&nbsp;$dnsrbl&nbsp;&quot;RBL3&quot;&nbsp;dnsrbl&nbsp;&quot;RBL3&quot;<br/>
+&nbsp;&nbsp;racl blacklist&nbsp;$dnsrbl&nbsp;&quot;RBL4&quot;&nbsp;dnsrbl&nbsp;&quot;RBL4&quot;</dl>
 <p> Note that when matching gathered properties, format strings and regex can be used.</p>
 <h2>Ldap Checks</h2>
 <p>If milter-greylist was built with &#8211;with-openldap, then you can also use <i>ldapcheck</i> for pulling information from an LDAP directory. This works exactly like <i>urlcheck</i>, except that properties are always collected: the only available option is <i>clear</i>. </p>
 <p> A list of LDAP URL to use can be specified with the <i>ldapconf </i> keyword. The network timeout is optional.</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>ldapconf&nbsp;<wbr>&quot;<a href="ldap://localhost">ldap://localhost</a>&nbsp;<wbr><a href="ldaps://ldap.example.net">ldaps://ldap.example.net</a>&quot;&nbsp;<wbr>timeout 2s</dd></dl>
+<dd>&nbsp;&nbsp;ldapconf&nbsp;&quot;<a href="ldap://localhost">ldap://localhost</a>&nbsp;<a href="ldaps://ldap.example.net">ldaps://ldap.example.net</a>&quot;&nbsp;timeout 2s</dd></dl>
 <p> When <i>ldaps://</i> is used, the system&#8217;s <i>ldap.conf</i> file is used to locate x509 certificates. </p>
 <p> When defining LDAP queries with the <i>ldapcheck</i> statement, note that the scheme and host part of the URL are ignored. Servers listed in <i>ldapconf</i> are used instead.</p>
 <h2>Custom Reports</h2>
 <p>The <i>stat</i> keyword can be used to specify a custom report for milter-greylist activity. It should be supplied with an output (either file or external command) and a format string. Here is an example:</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>stat&nbsp;<wbr>&quot;&gt;&gt;/var/log/milter-greylist.log&quot;&nbsp;<wbr>&quot;%T{%T},%i,%f,%r,%A
+<dd>&nbsp;&nbsp;stat&nbsp;&quot;&gt;&gt;/var/log/milter-greylist.log&quot;&nbsp;&quot;%T{%T},%i,%f,%r,%A
 &quot;</dd></dl>
 <p> If the output starts by <i>&gt;&gt;</i> or <i>&gt;</i> then it is a file. Use <i>&gt;&gt; </i> to append to an existing file, and use <i>&gt; </i> to overwrite it. If the output starts by a <i>|</i> then the output is a shell command, like in the example below:</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>stat&nbsp;<wbr>&quot;|logger -p local7.info&quot;&nbsp;<wbr>&quot;%T{%T},%i,%f,%r,%A
+<dd>&nbsp;&nbsp;stat&nbsp;&quot;|logger -p local7.info&quot;&nbsp;&quot;%T{%T},%i,%f,%r,%A
 &quot;</dd></dl>
 <p> The format string gets substituted as URL checks format string: %r gets substituted by the recipient, %f by the sender, and so on. See the <code>FORMAT STRINGS</code> section for a complete list of available substitutions.</p>
 <h2>Command-Line Flag Equivalents</h2>
@@ -294,28 +292,28 @@ racl whitelist default</pre>
 <dd>Enable test mode. Equivalent to the <code>-T</code> flag. This option is deprecated.</dd>
 <dt><i>greylist</i></dt>
 <dd>The argument sets how much time <code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8)</code> will want the client to wait between the first attempt and the time the message is accepted. The time is given in seconds, except if a unit is given: m for minutes, h for hours, and d for days. The <i>greylist </i> keyword is equivalent to the <code>-w </code> option. Here is an example that sets the delay to 45 minutes:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>greylist 45m</dd>
+<dd>&nbsp;&nbsp;greylist 45m</dd>
 <dt><i>autowhite</i></dt>
 <dd>This sets the auto-whitelisting duration, equivalent to the <code>-a</code> command-line option. As for the <i>greylist</i> keyword, units can be supplied. Here is an example for a 3 day long auto-whitelisting:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>autowhite 3d</dd>
+<dd>&nbsp;&nbsp;autowhite 3d</dd>
 <dt><i>pidfile</i></dt>
 <dd>This causes <code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8)</code> to write its PID into the file given as argument, like the <code>-P</code> command line argument does. The path to the file must be absolute and it must be enclosed in quotes. Here is an example:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>pidfile&nbsp;<wbr>&quot;/var/run/greylist.pid&quot;</dd>
+<dd>&nbsp;&nbsp;pidfile&nbsp;&quot;/var/run/greylist.pid&quot;</dd>
 <dt><i>dumpfile</i></dt>
 <dd>This chooses the location of the greylist dump file, like the <code>-d</code> command line option does. The path must be absolute and enclosed in quotes. It can optionally be followed by an octal permission mode. Example:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>dumpfile&nbsp;<wbr>&quot;/var/lib/milter-greylist/db/greylist.db&quot;&nbsp;<wbr>640</dd>
+<dd>&nbsp;&nbsp;dumpfile&nbsp;&quot;/var/lib/milter-greylist/db/greylist.db&quot;&nbsp;640</dd>
 <dt><i>subnetmatch</i></dt>
 <dd>This is equivalent to the <code>-L </code> command line option. It takes a slash followed by a CIDR mask as argument, and it commands the subnet matching feature. Example, for a class C wide matching:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>subnetmatch&nbsp;<wbr>/24</dd>
+<dd>&nbsp;&nbsp;subnetmatch&nbsp;/24</dd>
 <dt><i>subnetmatch6</i></dt>
 <dd>This is equivalent to the <code>-M</code> command line option. It takes a slash followed by a prefixlen as argument, and it commands the subnet matching feature. Example, for a subnet wide matching:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>subnetmatch6&nbsp;<wbr>/64</dd>
+<dd>&nbsp;&nbsp;subnetmatch6&nbsp;/64</dd>
 <dt><i>socket</i></dt>
 <dd>Like the <code>-p</code> command line option, this keyword is used to specify the socket used to communicate with <code>sendmail(8)</code>. It must be enclosed in quotes and can optionally be followed by an octal permission mode (valid values are 666, 660 or 600, other values cause an error):</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>socket&nbsp;<wbr>&quot;/var/run/milter-greylist/milter-greylist.sock&quot;&nbsp;<wbr>660</dd>
+<dd>&nbsp;&nbsp;socket&nbsp;&quot;/var/run/milter-greylist/milter-greylist.sock&quot;&nbsp;660</dd>
 <dt><i>user</i></dt>
 <dd>This keyword should be followed by a quoted user login and optionally a colon followed by a groupname. Like the <code>-u</code> option, this is used to run <code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8)</code> as a non root user. Here is an example:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>user&nbsp;<wbr>&quot;smmsp&quot;</dd></dl>
+<dd>&nbsp;&nbsp;user&nbsp;&quot;smmsp&quot;</dd></dl>
 <h2>Miscellaneous</h2>
 <p>These options have no command line equivalent:</p>
 <dl>
@@ -333,7 +331,7 @@ racl whitelist default</pre>
 <dd>match on subdomain boundaries instead of the default suffix matching. E.g. if <i>domainexact</i> is not enabled (the default) then gle.com will match google.com in addtion to gle.com. If <i>domainexact</i> is enabled then, domain names will match on subdomain boundaries (e.g. gle.com will match mail.gle.com and gle.com but not google.com)</dd>
 <dt><i>drac db</i></dt>
 <dd>Tell where the DRAC DB file is. This is only available if DRAC support was compiled in. Here is an example:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>drac db&nbsp;<wbr>&quot;/usr/local/etc/drac.db&quot;</dd>
+<dd>&nbsp;&nbsp;drac db&nbsp;&quot;/usr/local/etc/drac.db&quot;</dd>
 <dt><i>nodrac</i></dt>
 <dd>Disable DRAC.</dd>
 <dt><i>logexpired</i></dt>

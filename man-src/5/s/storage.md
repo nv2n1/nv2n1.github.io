@@ -79,7 +79,7 @@ description: "storage.conf – Configuration file for storage manager"
 <dt><code>trash</code></dt>
 <dd>This method silently discards all articles stored in it. Its only real uses are for testing and for silently discarding articles matching a particular storage method entry (for whatever reason). Articles stored in this method take up no disk space and can never be retrieved, so this method has self-expire functionality of a sort. EXPENSIVESTAT is false for this method.</dd></dl>
 <h2>Examples</h2>
-<p>The following sample <i>storage.conf</i> file would store all articles posted to alt.binaries.* in the <tt>&quot;BINARIES&quot;</tt> CNFS metacycbuff, all articles over roughly 50&nbsp;<wbr>KB in any other hierarchy in the <tt>&quot;LARGE&quot;</tt> CNFS metacycbuff, all other articles in alt.* in one timehash class, and all other articles in any newsgroups in a second timehash class, except for the internal.* hierarchy which is stored in traditional spool format. </p>
+<p>The following sample <i>storage.conf</i> file would store all articles posted to alt.binaries.* in the <tt>&quot;BINARIES&quot;</tt> CNFS metacycbuff, all articles over roughly 50&nbsp;KB in any other hierarchy in the <tt>&quot;LARGE&quot;</tt> CNFS metacycbuff, all other articles in alt.* in one timehash class, and all other articles in any newsgroups in a second timehash class, except for the internal.* hierarchy which is stored in traditional spool format. </p>
 <pre> method tradspool {
  class: 1
  newsgroups: internal.*
@@ -103,7 +103,7 @@ description: "storage.conf – Configuration file for storage manager"
  class: 5
  newsgroups: *
  }</pre>
-<p>Notice that the last storage method entry will catch everything. This is a good habit to get into; make sure that you have at least one catch-all entry just in case something you did not expect falls through the cracks. Notice also that the special rule for the internal.* hierarchy is first, so it will catch even articles crossposted to alt.binaries.* or over 50&nbsp;<wbr>KB in size. </p>
+<p>Notice that the last storage method entry will catch everything. This is a good habit to get into; make sure that you have at least one catch-all entry just in case something you did not expect falls through the cracks. Notice also that the special rule for the internal.* hierarchy is first, so it will catch even articles crossposted to alt.binaries.* or over 50&nbsp;KB in size. </p>
 <p> As for poison wildmat expressions, if you have for instance an article crossposted between misc.foo and misc.bar, the pattern: </p>
 <pre> misc.*,!misc.bar</pre>
 <p>will match that article whereas the pattern: </p>

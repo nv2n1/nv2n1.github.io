@@ -824,7 +824,7 @@ zsh-4.2.3/Doc/zsh_us.ps
 <p> <br/>
   <code>zsh/pcre (require zmodload zsh/pcre)</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code># Copy files of a certain period (date indicated in the filenames)
@@ -839,7 +839,7 @@ zsh-4.2.3/Doc/zsh_us.ps
 <p> <br/>
   <code>zsh/clone (require zmodload zsh/clone)</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code># Creates a forked instance of the current shell ($! is set to zero) and
@@ -852,7 +852,7 @@ zsh-4.2.3/Doc/zsh_us.ps
 <p> <br/>
   <code>zsh/datetime (require zmodload zsh/datetime)</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>  $ zmodload zsh/datetime
@@ -882,7 +882,7 @@ zsh-4.2.3/Doc/zsh_us.ps
 <p> <br/>
   <code>zsh/stat (require zmodload zsh/stat)</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code># test if a symbolic link links to a certain file
@@ -954,7 +954,7 @@ zsh-4.2.3/Doc/zsh_us.ps
 <p> <br/>
   <code>zsh/files (require zmodload zsh/files)</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code># search a directory for files containing a certain string then copy those
@@ -968,7 +968,7 @@ zsh-4.2.3/Doc/zsh_us.ps
 <p> <br/>
   <code>zsh/mapfile (require zmodload zsh/mapfile)</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code># grepping for two patterns
@@ -1014,7 +1014,7 @@ zsh-4.2.3/Doc/zsh_us.ps
 <p> <br/>
   <code>zsh/mathfunc (require zmodload zsh/mathfunc)</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>$ zmodload zsh/mathfunc
@@ -1034,7 +1034,7 @@ $ print $(( rand48(seed) ))
 <p> <br/>
   <code>zsh/termcap (require zmodload zsh/termcap)</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code> $ zmodload -ab zsh/termcap echotc
@@ -1049,7 +1049,7 @@ $ print $(( rand48(seed) ))
 <p> <br/>
   <code>zsh/zpty (require zmodload zsh/zpty)</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>  $ zmodload zsh/zpty
@@ -1073,7 +1073,7 @@ $ print $(( rand48(seed) ))
 <p> <br/>
   <code>zsh/net/socket (require zmodload zsh/net/socket)</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code># ``-l'': open a socket listening on filename
@@ -1095,7 +1095,7 @@ $ print $(( rand48(seed) ))
 <p> <br/>
   <code>zsh/zftp (require zmodload zsh/zftp)</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code> $ autoload -U zfinit
@@ -1146,7 +1146,7 @@ $ print $(( rand48(seed) ))
 <p> <br/>
   <code>zsh/zselect (require zmodload zsh/zselect)</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code># It's similar to

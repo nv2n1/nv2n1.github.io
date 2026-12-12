@@ -10,11 +10,11 @@ description: "docker-tag – Tag an image into a repository"
 
 <p> docker-tag &#8211; Tag an image into a repository </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker tag</code> [<code>&#8211;help</code>] NAME[:TAG] NAME[:TAG] </p>
+<p> <code>docker tag</code> [<code>--help</code>] NAME[:TAG] NAME[:TAG] </p>
 <h2>DESCRIPTION</h2>
 <p> Assigns a new alias to an image in a registry. An alias refers to the entire image name including the optional TAG after the &#8216;:&#8217;. </p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code><br/>
+<p> <code>--help</code><br/>
 Print usage statement. </p>
 <p> <code>NAME</code><br/>
 The image name which is made up of slash-separated name components,<br/>
@@ -35,8 +35,7 @@ dash and may contain a maximum of 128 characters. </p>
 <h2>Tagging an image referenced by ID</h2>
 <p> To tag a local image with ID &quot;0e5574283393&quot; into the &quot;fedora&quot; repository with &quot;version1.0&quot;: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 docker tag 0e5574283393 fedora/httpd:version1.0
 </pre>
@@ -44,8 +43,7 @@ docker tag 0e5574283393 fedora/httpd:version1.0
 <h2>Tagging an image referenced by Name</h2>
 <p> To tag a local image with name &quot;httpd&quot; into the &quot;fedora&quot; repository with &quot;version1.0&quot;: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 docker tag httpd fedora/httpd:version1.0
 </pre>
@@ -54,8 +52,7 @@ docker tag httpd fedora/httpd:version1.0
 <h2>Tagging an image referenced by Name and Tag</h2>
 <p> To tag a local image with name &quot;httpd&quot; and tag &quot;test&quot; into the &quot;fedora&quot; repository with &quot;version1.0.test&quot;: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 docker tag httpd:test fedora/httpd:version1.0.test
 </pre>
@@ -63,8 +60,7 @@ docker tag httpd:test fedora/httpd:version1.0.test
 <h2>Tagging an image for a private repository</h2>
 <p> To push an image to a private registry and not the central Docker registry you must tag it with the registry hostname and port (if needed). </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 docker tag 0e5574283393 myregistryhost:5000/fedora/httpd:version1.0
 </pre>

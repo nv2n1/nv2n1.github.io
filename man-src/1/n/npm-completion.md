@@ -11,8 +11,7 @@ description: "npm-completion – Tab Completion for npm"
 <p> <code>npm-completion</code> &#8211; Tab Completion for npm </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 source &lt;(npm completion)
 </pre>
@@ -21,8 +20,7 @@ source &lt;(npm completion)
 <p> Enables tab-completion in all npm commands. </p>
 <p> The synopsis above loads the completions into your current shell. Adding it to your ~/.bashrc or ~/.zshrc will make the completions available everywhere: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm completion &gt;&gt; ~/.bashrc
 npm completion &gt;&gt; ~/.zshrc

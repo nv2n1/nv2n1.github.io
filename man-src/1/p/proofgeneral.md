@@ -15,15 +15,15 @@ description: "proofgeneral – manual page for proofgeneral ()"
 <p> Launches Emacs Proof General, editing the proof script FILE.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;emacs</code></dt>
+<dt><code>--emacs</code></dt>
 <dd> startup Proof General with emacs (GNU Emacs)</dd>
-<dt><code>&#8211;xemacs</code></dt>
+<dt><code>--xemacs</code></dt>
 <dd> startup Proof General with xemacs (XEmacs)</dd>
-<dt><code>&#8211;emacsbin</code> &lt;EMACS&gt;</dt>
+<dt><code>--emacsbin</code> &lt;EMACS&gt;</dt>
 <dd> startup Proof General with emacs binary &lt;EMACS&gt;</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> show this help and exit</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> Unrecognized options are passed to Emacs, along with file names.</p>
 <h2>EXAMPLES</h2>
@@ -42,6 +42,5 @@ description: "proofgeneral – manual page for proofgeneral ()"
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>proofgeneral</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>proofgeneral</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info proofgeneral</code></dd></dl>
+<dd> <code>info proofgeneral</code></dd></dl>
 <p> should give you access to the complete manual. </p>

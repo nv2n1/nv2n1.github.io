@@ -25,7 +25,7 @@ description: "systemd-sysext, systemd-sysext.service – Activates System Extens
 <dd>2. Disk images with a GPT disk label, following the m[blue]<code>Discoverable Partitions Specification</code>m[][1]</dd></dl>
 <dl>
 <dd>3. Disk images lacking a partition table, with a naked Linux file system (e.g. squashfs or ext4)</dd></dl>
-<p> These image formats are the same ones that <code><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></code>(1) supports via it&#8217;s <code>&#8211;directory=</code>/<code>&#8211;image=</code> switches and those that the service manager supports via <code>RootDirectory=</code>/<code>RootImage=</code>. Similar to them they may optionally carry Verity authentication information. </p>
+<p> These image formats are the same ones that <code><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></code>(1) supports via it&#8217;s <code>--directory=</code>/<code>--image=</code> switches and those that the service manager supports via <code>RootDirectory=</code>/<code>RootImage=</code>. Similar to them they may optionally carry Verity authentication information. </p>
 <p> System extensions are automatically looked for in the directories /etc/extensions/, /run/extensions/, /var/lib/extensions/, /usr/lib/extensions/ and /usr/local/lib/extensions/. The first two listed directories are not suitable for carrying large binary images, however are still useful for carrying symlinks to them. The primary place for installing system extensions is /var/lib/extensions/. Any directories found in these search directories are considered directory based extension images, any files with the .raw suffix are considered disk image based extension images. </p>
 <p> During boot OS extension images are activated automatically, if the systemd-sysext.service is enabled. Note that this service runs only after the underlying file systems where system extensions are searched are mounted. This means they are not suitable for shipping resources that are processed by subsystems running in earliest boot. Specifically, OS extension images are not suitable for shipping system services or <code><a href="/docs/linux/man/8-systemd-sysusers/">systemd-sysusers</a></code>(8) definitions. See m[blue]<code>Portable Services</code>m[][2] for a simple mechanism for shipping system services in disk images, in a similar fashion to OS extensions. Note the different isolation on these two mechanisms: while system extension directly extend the underlying OS image with additional files that appear in a way very similar to as if they were shipped in the OS image itself and thus imply no security isolation, portable services imply service level sandboxing in one way or another. The systemd-sysext.service service is guaranteed to finish start-up before basic.target is reached; i.e. at the time regular services initialize (those which do not use <i>DefaultDependencies=no</i>), the files and directories system extensions provide are available in /usr/ and /opt/ and may be accessed. </p>
 <p> Note that there is no concept of enabling/disabling installed system extension images: all installed extension images are automatically activated at boot. </p>
@@ -50,26 +50,26 @@ description: "systemd-sysext, systemd-sysext.service – Activates System Extens
 <p> <code>list</code></p>
 <dl>
 <dd>A brief list of installed extension images is shown.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Print a short help text and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Print a short version string and exit.</dd></dl>
 <h2>Options</h2>
-<p><code>&#8211;root=</code></p>
+<p><code>--root=</code></p>
 <dl>
 <dd>Operate relative to the specified root directory, i.e. establish the &quot;overlayfs&quot; mount not on the top-level host /usr/ and /opt/ hierarchies, but below some specified root directory.</dd></dl>
-<p> <code>&#8211;force</code></p>
+<p> <code>--force</code></p>
 <dl>
 <dd>When merging system extensions into /usr/ and /opt/, ignore version incompatibilities, i.e. force merging regardless of whether the version information included in the extension images matches the host or not.</dd></dl>
-<p> <code>&#8211;no-pager</code></p>
+<p> <code>--no-pager</code></p>
 <dl>
 <dd>Do not pipe output into a pager.</dd></dl>
-<p> <code>&#8211;no-legend</code></p>
+<p> <code>--no-legend</code></p>
 <dl>
 <dd>Do not print the legend, i.e. column headers and the footer with hints.</dd></dl>
-<p> <code>&#8211;json=</code><i>MODE</i></p>
+<p> <code>--json=</code><i>MODE</i></p>
 <dl>
 <dd>Shows output formatted as JSON. Expects one of &quot;short&quot; (for the shortest possible output without any redundant whitespace or line breaks), &quot;pretty&quot; (for a pretty version of the same, with indentation and line breaks) or &quot;off&quot; (to turn off JSON output, the default).</dd></dl>
 <h2>Exit Status</h2>

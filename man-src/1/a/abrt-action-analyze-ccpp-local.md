@@ -5,6 +5,7 @@ name: "abrt-action-analyze-ccpp-local"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-action-analyze-ccpp-local/"
+description: "abrt-action-analyze-ccpp-local - Generates backtrace and search for duplicates"
 ---
 
 abrt-action-analyze-ccpp-local - Generates backtrace and search for duplicates 
@@ -28,8 +29,7 @@ abrt-action-analyze-ccpp-local - Generates backtrace and search for duplicates
  <i>abrt-action-analyze-ccpp-local</i> is used in the analyze step when processing C/C++ crashes 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 EVENT=analyze_LocalGDB analyzer=CCpp
     abrt-action-analyze-ccpp-local
 </pre></dd></dl>
@@ -40,25 +40,21 @@ EVENT=analyze_LocalGDB analyzer=CCpp
 
  --without-di
 <dl>
-<dt>
-</dt><dd> Don't install debuginfo packages</dd></dl>
+<dd> Don't install debuginfo packages</dd></dl>
  
 
  --without-bz
 <dl>
-<dt>
-</dt><dd> Don't search bugzilla for existing duplicates</dd></dl>
+<dd> Don't search bugzilla for existing duplicates</dd></dl>
  
 
  --without-bodhi
 <dl>
-<dt>
-</dt><dd> Don't search bodhi for existing updates</dd></dl>
+<dd> Don't search bodhi for existing updates</dd></dl>
 
 <h2>AUTHORS</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

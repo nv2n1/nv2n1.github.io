@@ -20,7 +20,7 @@ description: "git-review – Submit changes to Gerrit for review"
  &#8211;<code>-version</code></p>
 <h2>DESCRIPTION</h2>
 <p> automates and streamlines some of the tasks involved with submitting local changes to a Gerrit server for review. It is designed to make it easier to comprehend Gerrit, especially for users that have recently switched to Git from another version control system. </p>
-<p> <i>change</i> can be <i>changeNumber</i> as obtained using &#8211;<code>&#8211;list</code> option, or it can be <i>changeNumber,patchsetNumber</i> for fetching exact patchset from the change. In that case local branch name will have a -patch[patchsetNumber] suffix. </p>
+<p> <i>change</i> can be <i>changeNumber</i> as obtained using &#8211;<code>--list</code> option, or it can be <i>changeNumber,patchsetNumber</i> for fetching exact patchset from the change. In that case local branch name will have a -patch[patchsetNumber] suffix. </p>
 <p> The following options are available:</p>
 <dl>
 <dt><code>-d </code><i>change , &#8211;</i><code>-download= </code><i>change</i></dt>
@@ -42,31 +42,31 @@ description: "git-review – Submit changes to Gerrit for review"
 <p> <i>oldPatchSetNumber</i> is mandatory, and if <i>newPatchSetNumber</i> is not specified, the latest patchset will be used. </p>
 <p> This makes it possible to easily compare what has changed from last time you reviewed the proposed change. </p>
 <p> If the master branch is different enough, the rebase can produce merge conflicts. If that happens rebasing will be aborted and diff displayed for not-rebased branches. You can also use <i>&#8211;no-rebase ( -R</i> to always skip rebasing.</p>
-<dt><code>-f , &#8211;finish</code></dt>
+<dt><code>-f , --finish</code></dt>
 <dd> Close down the local branch and switch back to the target branch on successful submission.</dd>
-<dt><code>-n , &#8211;dry-run</code></dt>
+<dt><code>-n , --dry-run</code></dt>
 <dd> Don&#8217;t actually perform any commands that have direct effects. Print them instead.</dd>
 <dt><code>-r </code><i>remote , &#8211;</i><code>-remote= </code><i>remote</i></dt>
 <dd> Git remote to use for Gerrit.</dd>
-<dt><code>-s , &#8211;setup</code></dt>
+<dt><code>-s , --setup</code></dt>
 <dd> Just run the repo setup commands but don&#8217;t submit anything.</dd>
 <dt><code>-t </code><i>topic , &#8211;</i><code>-topic= </code><i>topic</i></dt>
 <dd> Sets the target topic for this change on the gerrit server. If not specified, a bug number from the commit summary will be used. Alternatively, the local branch name will be used if different from remote branch.</dd>
-<dt><code>-u , &#8211;update</code></dt>
+<dt><code>-u , --update</code></dt>
 <dd> Skip cached local copies and force updates from network resources.</dd>
-<dt><code>-l , &#8211;list</code></dt>
+<dt><code>-l , --list</code></dt>
 <dd> List the available reviews on the gerrit server for this project.</dd>
-<dt><code>-y , &#8211;yes</code></dt>
+<dt><code>-y , --yes</code></dt>
 <dd> Indicate that you do, in fact, understand if you are submitting more than one patch.</dd>
-<dt><code>-v &#8211;verbose</code></dt>
+<dt><code>-v --verbose</code></dt>
 <dd> Turns on more verbose output.</dd>
-<dt><code>-D , &#8211;draft</code></dt>
+<dt><code>-D , --draft</code></dt>
 <dd> Submit review as a draft. Requires Gerrit 2.3 or newer.</dd>
-<dt><code>-R , &#8211;no-rebase</code></dt>
+<dt><code>-R , --no-rebase</code></dt>
 <dd> Do not automatically perform a rebase before submitting the change to Gerrit. </dd>
 <p> When submitting a change for review, you will usually want it to be based on the tip of upstream branch in order to avoid possible conflicts. When amending a change and rebasing the new patchset, the Gerrit web interface will show a difference between the two patchsets which contains all commits in between. This may confuse many reviewers that would expect to see a much simpler difference. </p>
 <p> Also can be used for &#8211;<code>-compare</code> to skip automatic rebase of fetched reviews.</p>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the version number and exit.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> This utility can be configured by adding entries to Git configuration. </p>

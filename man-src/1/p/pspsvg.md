@@ -11,49 +11,41 @@ description: "pspsvg – convert PaintShop Pro® gradients (jgd, PspGradient) to
 <p> pspsvg &#8211; convert PaintShop Pro&#174; gradients (jgd, PspGradient) to the SVG format. </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>pspsvg</code> [-g&nbsp;<wbr><i>geometry</i>] [-h] [-o&nbsp;<wbr><i>file</i>] [-p] [-v] [-V] [<i>file</i>]</dt></dl>
+<dt> <code>pspsvg</code> [-g&nbsp;<i>geometry</i>] [-h] [-o&nbsp;<i>file</i>] [-p] [-v] [-V] [<i>file</i>]</dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>The <code>pspsvg</code> utility converts the gradient files used by PaintShop Pro (which usually have the extension jgd or PspGradient) to the Scalar Vector Graphics (SVG) format. </dd>
 <p> The program will read from stdin if a file is not specified as the final argument, and write to stdout if the <code>-o</code> option is not specified. </p>
 <p> The output is formatted for machines to read, rather than humans. A post-processor such as <code><a href="/docs/linux/man/1-tidy/">tidy</a></code>(1) could be used in the latter case.</p>
 <h2>OPTIONS</h2>
-<p> <code>-g</code>, <code>&#8211;geometry</code> <i>width</i>x<i>height</i></p>
+<p> <code>-g</code>, <code>--geometry</code> <i>width</i>x<i>height</i></p>
 <dl>
-<dt>
-</dt><dd> Specify the size of the SVG preview in pixels.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> Specify the size of the SVG preview in pixels.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Brief help.</dd></dl>
-<p> <code>-o</code>, <code>&#8211;output</code> <i>file</i></p>
+<dd> Brief help.</dd></dl>
+<p> <code>-o</code>, <code>--output</code> <i>file</i></p>
 <dl>
-<dt>
-</dt><dd> Write the output to <i>file</i>, rather than stdout.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;preview</code></p>
+<dd> Write the output to <i>file</i>, rather than stdout.</dd></dl>
+<p> <code>-p</code>, <code>--preview</code></p>
 <dl>
-<dt>
-</dt><dd> Include a preview in the SVG output. See also the <code>&#8211;geometry</code> option.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;verbose</code></p>
+<dd> Include a preview in the SVG output. See also the <code>--geometry</code> option.</dd></dl>
+<p> <code>-v</code>, <code>--verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Verbose operation.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<dd> Verbose operation.</dd></dl>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Version information.</dd></dl>
+<dd> Version information.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Create a machine-readable SVG file: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   pspsvg -v -o new.svg old.jgd
 </pre>
 </dd></dl>
 <p> Create a human-readable SVG file: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   pspsvg old.jgd | tidy -xml -indent -o new.svg
 </pre>

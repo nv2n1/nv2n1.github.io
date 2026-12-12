@@ -4,6 +4,7 @@ name: "ffserver-all"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-ffserver-all/"
+description: "ffserver - ffserver video server"
 ---
 
 ffserver - ffserver video server 
@@ -153,7 +154,7 @@ ffserver - ffserver video server
 </dd><dt><b>-h, -?, -help, --help [</b><i>arg</i><b>]</b>
 </dt><dd>Show help. An optional parameter may be specified to print help about a specific item. If no argument is specified, only basic (non advanced) tool options are shown. 
  Possible values of <i>arg</i> are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>long</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>long</b>
 </dt><dd>Print advanced tool options in addition to the basic tool options.
 </dd><dt><b>full</b>
 </dt><dd>Print complete list of options, including shared and private options for encoders, decoders, demuxers, muxers, filters, etc.
@@ -166,7 +167,7 @@ ffserver - ffserver video server
 </dd><dt><b>muxer=</b><i>muxer_name</i>
 </dt><dd>Print detailed information about the muxer named <i>muxer_name</i>. Use the <b>-formats</b> option to get a list of all muxers and demuxers.
 </dd><dt><b>filter=</b><i>filter_name</i>
-</dt><dd>Print detailed information about the filter name <i>filter_name</i>. Use the <b>-filters</b> option to get a list of all filters.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>-version</b>
+</dt><dd>Print detailed information about the filter name <i>filter_name</i>. Use the <b>-filters</b> option to get a list of all filters.</dd></dl></dl><dl COMPACT></dl><dt><b>-version</b>
 </dt><dd>Show version.
 </dd><dt><b>-formats</b>
 </dt><dd>Show available formats (including devices).
@@ -206,7 +207,7 @@ ffserver - ffserver video server
 
  <pre> ffmpeg -sinks pulse,server=192.168.0.4</pre></dd><dt><b>-loglevel [repeat+]</b><i>loglevel</i> <b>| -v [repeat+]</b><i>loglevel</i>
 </dt><dd>Set the logging level used by the library. Adding ``repeat+'' indicates that repeated log output should not be compressed to the first line and the ``Last message repeated n times'' line will be omitted. ``repeat'' can also be used alone. If ``repeat'' is used alone, and with no prior loglevel set, the default loglevel will be used. If multiple loglevel parameters are given, using 'repeat' will not change the loglevel. <i>loglevel</i> is a string or a number containing one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>quiet, -8</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>quiet, -8</b>
 </dt><dd>Show nothing at all; be silent.
 </dd><dt><b>panic, 0</b>
 </dt><dd>Only show fatal errors which could lead the process to crash, such as an assertion failure. This is not currently used for anything.
@@ -223,13 +224,13 @@ ffserver - ffserver video server
 </dd><dt><b>debug, 48</b>
 </dt><dd>Show everything, including debugging information.
 </dd><dt><b>trace, 56</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>By default the program logs to stderr. If coloring is supported by the terminal, colors are used to mark errors and warnings. Log coloring can be disabled setting the environment variable <b>AV_LOG_FORCE_NOCOLOR</b> or <b>NO_COLOR</b>, or can be forced setting the environment variable <b>AV_LOG_FORCE_COLOR</b>. The use of the environment variable <b>NO_COLOR</b> is deprecated and will be dropped in a future FFmpeg version.</dd></dl><dt><b>-report</b>
+</dt></dl></dl><dl COMPACT><dd>By default the program logs to stderr. If coloring is supported by the terminal, colors are used to mark errors and warnings. Log coloring can be disabled setting the environment variable <b>AV_LOG_FORCE_NOCOLOR</b> or <b>NO_COLOR</b>, or can be forced setting the environment variable <b>AV_LOG_FORCE_COLOR</b>. The use of the environment variable <b>NO_COLOR</b> is deprecated and will be dropped in a future FFmpeg version.</dd></dl><dt><b>-report</b>
 </dt><dd>Dump full command line and console output to a file named <tt>&quot;</tt>program<tt>-</tt>YYYYMMDD<tt>-</tt>HHMMSS<tt>.log&quot;</tt> in the current directory. This file can be useful for bug reports. It also implies <tt>&quot;-loglevel verbose&quot;</tt>. 
 
  Setting the environment variable <b>FFREPORT</b> to any value has the same effect. If the value is a ':'-separated key=value sequence, these options will affect the report; option values must be escaped if they contain special characters or the options delimiter ':' (see the ``Quoting and escaping'' section in the ffmpeg-utils manual). 
 
  The following options are recognized:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>file</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>file</b>
 </dt><dd>set the file name to use for the report; <tt>%p</tt> is expanded to the name of the program, <tt>%t</tt> is expanded to a timestamp, <tt>&quot;%%&quot;</tt> is expanded to a plain <tt>&quot;%&quot;</tt>
 </dd><dt><b>level</b>
 </dt><dd>set the log verbosity level using a numerical value (see <tt>&quot;-loglevel&quot;</tt>).</dd></dl></dl><dl COMPACT><dd>For example, to output a report to a file named <i>ffreport.log</i> using a log level of <tt>32</tt> (alias for log level <tt>&quot;info&quot;</tt>): 
@@ -243,53 +244,53 @@ ffserver - ffserver video server
  <pre> ffmpeg -cpuflags -sse+mmx ...
  ffmpeg -cpuflags mmx ...
  ffmpeg -cpuflags 0 ...</pre>Possible flags for this option are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>x86</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>mmx</b>
-</dt><dd></dd><dt><b>mmxext</b>
-</dt><dd></dd><dt><b>sse</b>
-</dt><dd></dd><dt><b>sse2</b>
-</dt><dd></dd><dt><b>sse2slow</b>
-</dt><dd></dd><dt><b>sse3</b>
-</dt><dd></dd><dt><b>sse3slow</b>
-</dt><dd></dd><dt><b>ssse3</b>
-</dt><dd></dd><dt><b>atom</b>
-</dt><dd></dd><dt><b>sse4.1</b>
-</dt><dd></dd><dt><b>sse4.2</b>
-</dt><dd></dd><dt><b>avx</b>
-</dt><dd></dd><dt><b>avx2</b>
-</dt><dd></dd><dt><b>xop</b>
-</dt><dd></dd><dt><b>fma3</b>
-</dt><dd></dd><dt><b>fma4</b>
-</dt><dd></dd><dt><b>3dnow</b>
-</dt><dd></dd><dt><b>3dnowext</b>
-</dt><dd></dd><dt><b>bmi1</b>
-</dt><dd></dd><dt><b>bmi2</b>
-</dt><dd></dd><dt><b>cmov</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>ARM</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>armv5te</b>
-</dt><dd></dd><dt><b>armv6</b>
-</dt><dd></dd><dt><b>armv6t2</b>
-</dt><dd></dd><dt><b>vfp</b>
-</dt><dd></dd><dt><b>vfpv3</b>
-</dt><dd></dd><dt><b>neon</b>
-</dt><dd></dd><dt><b>setend</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>AArch64</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>armv8</b>
-</dt><dd></dd><dt><b>vfp</b>
-</dt><dd></dd><dt><b>neon</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>PowerPC</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>altivec</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>Specific Processors</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>pentium2</b>
-</dt><dd></dd><dt><b>pentium3</b>
-</dt><dd></dd><dt><b>pentium4</b>
-</dt><dd></dd><dt><b>k6</b>
-</dt><dd></dd><dt><b>k62</b>
-</dt><dd></dd><dt><b>athlon</b>
-</dt><dd></dd><dt><b>athlonxp</b>
-</dt><dd></dd><dt><b>k8</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
-</dl><dl COMPACT><dd></dd></dl><dt><b>-opencl_bench</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>x86</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>mmx</b>
+</dt><dt><b>mmxext</b>
+</dt><dt><b>sse</b>
+</dt><dt><b>sse2</b>
+</dt><dt><b>sse2slow</b>
+</dt><dt><b>sse3</b>
+</dt><dt><b>sse3slow</b>
+</dt><dt><b>ssse3</b>
+</dt><dt><b>atom</b>
+</dt><dt><b>sse4.1</b>
+</dt><dt><b>sse4.2</b>
+</dt><dt><b>avx</b>
+</dt><dt><b>avx2</b>
+</dt><dt><b>xop</b>
+</dt><dt><b>fma3</b>
+</dt><dt><b>fma4</b>
+</dt><dt><b>3dnow</b>
+</dt><dt><b>3dnowext</b>
+</dt><dt><b>bmi1</b>
+</dt><dt><b>bmi2</b>
+</dt><dt><b>cmov</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>ARM</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>armv5te</b>
+</dt><dt><b>armv6</b>
+</dt><dt><b>armv6t2</b>
+</dt><dt><b>vfp</b>
+</dt><dt><b>vfpv3</b>
+</dt><dt><b>neon</b>
+</dt><dt><b>setend</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>AArch64</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>armv8</b>
+</dt><dt><b>vfp</b>
+</dt><dt><b>neon</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>PowerPC</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>altivec</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>Specific Processors</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>pentium2</b>
+</dt><dt><b>pentium3</b>
+</dt><dt><b>pentium4</b>
+</dt><dt><b>k6</b>
+</dt><dt><b>k62</b>
+</dt><dt><b>athlon</b>
+</dt><dt><b>athlonxp</b>
+</dt><dt><b>k8</b>
+</dt></dl></dl><dl COMPACT></dl></dl>
+</dl><dl COMPACT></dl><dt><b>-opencl_bench</b>
 </dt><dd>This option is used to benchmark all available OpenCL devices and print the results. This option is only available when FFmpeg has been compiled with <tt>&quot;--enable-opencl&quot;</tt>. 
 
  When FFmpeg is configured with <tt>&quot;--enable-opencl&quot;</tt>, the options for the global OpenCL context are set via <b>-opencl_options</b>. See the ``OpenCL Options'' section in the ffmpeg-utils manual for the complete list of supported options. Amongst others, these options include the ability to select a specific platform and device to run the OpenCL code on. By default, FFmpeg will run on the first device of the first platform. While the options for the global OpenCL context provide flexibility to the user in selecting the OpenCL device of their choice, most users would probably want to select the fastest OpenCL device for their system. 
@@ -349,15 +350,15 @@ ffserver - ffserver video server
 
  Thus 'ACL allow localhost' only allows access from localhost. 'ACL deny 1.0.0.0 1.255.255.255' would deny the whole of network 1 and allow everybody else.
 <h3>Global options</h3><dl COMPACT><dt><b>HTTPPort</b> <i>port_number</i>
-</dt><dd></dd><dt><b>Port</b> <i>port_number</i>
-</dt><dd></dd><dt><b>RTSPPort</b> <i>port_number</i>
+</dt><dt><b>Port</b> <i>port_number</i>
+</dt><dt><b>RTSPPort</b> <i>port_number</i>
 </dt><dd><i>HTTPPort</i> sets the HTTP server listening TCP port number, <i>RTSPPort</i> sets the RTSP server listening TCP port number. 
  <i>Port</i> is the equivalent of <i>HTTPPort</i> and is deprecated. 
  You must select a different port from your standard HTTP web server if it is running on the same computer. 
  If not specified, no corresponding server will be created.
 </dd><dt><b>HTTPBindAddress</b> <i>ip_address</i>
-</dt><dd></dd><dt><b>BindAddress</b> <i>ip_address</i>
-</dt><dd></dd><dt><b>RTSPBindAddress</b> <i>ip_address</i>
+</dt><dt><b>BindAddress</b> <i>ip_address</i>
+</dt><dt><b>RTSPBindAddress</b> <i>ip_address</i>
 </dt><dd>Set address on which the HTTP/RTSP server is bound. Only useful if you have several network interfaces. 
  <i>BindAddress</i> is the equivalent of <i>HTTPBindAddress</i> and is deprecated.
 </dd><dt><b>MaxHTTPConnections</b> <i>n</i>
@@ -376,7 +377,7 @@ ffserver - ffserver video server
 </dd><dt><b>NoDaemon</b>
 </dt><dd>Set no-daemon mode. This option is currently ignored since now <b>ffserver</b> will always work in no-daemon mode, and is deprecated.
 </dd><dt><b>UseDefaults</b>
-</dt><dd></dd><dt><b>NoDefaults</b>
+</dt><dt><b>NoDefaults</b>
 </dt><dd>Control whether default codec options are used for the all streams or not. Each stream may overwrite this setting for its own. Default is <i>UseDefaults</i>. The last occurrence overrides the previous if multiple definitions exist.</dd></dl><h3>Feed section</h3>A Feed section defines a feed provided to <b>ffserver</b>. 
 
  Each live feed contains one video and/or audio sequence coming from an <b>ffmpeg</b> encoder or another <b>ffserver</b>. This sequence may be encoded simultaneously with several codecs at several resolutions. 
@@ -387,7 +388,7 @@ ffserver - ffserver video server
 
  The following options are recognized within a Feed section.
 <dl COMPACT><dt><b>File</b> <i>filename</i>
-</dt><dd></dd><dt><b>ReadOnlyFile</b> <i>filename</i>
+</dt><dt><b>ReadOnlyFile</b> <i>filename</i>
 </dt><dd>Set the path where the feed file is stored on disk. 
  If not specified, the <i>/tmp/FEED.ffm</i> is assumed, where <i></i><i>FEED</i><i></i> is the feed name. 
  If <b>ReadOnlyFile</b> is used the file is marked as read-only and it will not be deleted or updated.
@@ -438,25 +439,25 @@ ffserver - ffserver video server
 </dd><dt><b>ACL</b> <i>spec</i>
 </dt><dd>Set ACL for the stream.
 </dd><dt><b>DynamicACL</b> <i>spec</i>
-</dt><dd></dd><dt><b>RTSPOption</b> <i>option</i>
-</dt><dd></dd><dt><b>MulticastAddress</b> <i>address</i>
-</dt><dd></dd><dt><b>MulticastPort</b> <i>port</i>
-</dt><dd></dd><dt><b>MulticastTTL</b> <i>integer</i>
-</dt><dd></dd><dt><b>NoLoop</b>
-</dt><dd></dd><dt><b>FaviconURL</b> <i>url</i>
+</dt><dt><b>RTSPOption</b> <i>option</i>
+</dt><dt><b>MulticastAddress</b> <i>address</i>
+</dt><dt><b>MulticastPort</b> <i>port</i>
+</dt><dt><b>MulticastTTL</b> <i>integer</i>
+</dt><dt><b>NoLoop</b>
+</dt><dt><b>FaviconURL</b> <i>url</i>
 </dt><dd>Set favicon (favourite icon) for the server status page. It is ignored for regular streams.
 </dd><dt><b>Author</b> <i>value</i>
-</dt><dd></dd><dt><b>Comment</b> <i>value</i>
-</dt><dd></dd><dt><b>Copyright</b> <i>value</i>
-</dt><dd></dd><dt><b>Title</b> <i>value</i>
+</dt><dt><b>Comment</b> <i>value</i>
+</dt><dt><b>Copyright</b> <i>value</i>
+</dt><dt><b>Title</b> <i>value</i>
 </dt><dd>Set metadata corresponding to the option. All these options are deprecated in favor of <b>Metadata</b>.
 </dd><dt><b>Metadata</b> <i>key</i><i>value</i>
 </dt><dd>Set metadata value on the output stream.
 </dd><dt><b>UseDefaults</b>
-</dt><dd></dd><dt><b>NoDefaults</b>
+</dt><dt><b>NoDefaults</b>
 </dt><dd>Control whether default codec options are used for the stream or not. Default is <i>UseDefaults</i> unless disabled globally.
 </dd><dt><b>NoAudio</b>
-</dt><dd></dd><dt><b>NoVideo</b>
+</dt><dt><b>NoVideo</b>
 </dt><dd>Suppress audio/video.
 </dd><dt><b>AudioCodec</b> <i>codec_name</i> <b>(</b><i>encoding,audio</i><b>)</b>
 </dt><dd>Set audio codec.
@@ -499,20 +500,20 @@ ffserver - ffserver video server
 </dd><dt><b>VideoTag</b> <i>tag</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set video tag.
 </dd><dt><b>VideoHighQuality (</b><i>encoding,video</i><b>)</b>
-</dt><dd></dd><dt><b>Video4MotionVector (</b><i>encoding,video</i><b>)</b>
-</dt><dd></dd><dt><b>BitExact (</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>Video4MotionVector (</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>BitExact (</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set bitexact encoding flag.
 </dd><dt><b>IdctSimple (</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set simple IDCT algorithm.
 </dd><dt><b>Qscale</b> <i>n</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Enable constant quality encoding, and set video qscale (quantization scale) value, expressed in <i>n</i> QP units.
 </dd><dt><b>VideoQMin</b> <i>n</i> <b>(</b><i>encoding,video</i><b>)</b>
-</dt><dd></dd><dt><b>VideoQMax</b> <i>n</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>VideoQMax</b> <i>n</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set video qmin/qmax.
 </dd><dt><b>VideoQDiff</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set video <b>qdiff</b> encoding option.
 </dd><dt><b>LumiMask</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
-</dt><dd></dd><dt><b>DarkMask</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>DarkMask</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set <b>lumi_mask</b>/<b>dark_mask</b> encoding options.
 </dd><dt><b>AVOptionVideo [</b><i>codec</i><b>:]</b><i>option</i><i>value</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set generic or private option for video stream. Private option must be prefixed with codec name or codec must be defined before.
@@ -1242,7 +1243,7 @@ ffserver - ffserver video server
 </dd><dt><b>between(x, min, max)</b>
 </dt><dd>Return 1 if <i>x</i> is greater than or equal to <i>min</i> and lesser than or equal to <i>max</i>, 0 otherwise.
 </dd><dt><b>bitand(x, y)</b>
-</dt><dd></dd><dt><b>bitor(x, y)</b>
+</dt><dt><b>bitor(x, y)</b>
 </dt><dd>Compute bitwise and/or operation on <i>x</i> and <i>y</i>. 
  The results of the evaluation of <i>x</i> and <i>y</i> are converted to integers before executing the bitwise operation. 
  Note that both the conversion to integer and the conversion back to floating point can lose precision. Beware of unexpected results for large numbers (usually 2^53 and larger).
@@ -1303,7 +1304,7 @@ ffserver - ffserver video server
 </dd><dt><b>pow(x, y)</b>
 </dt><dd>Compute the power of <i>x</i> elevated <i>y</i>, it is equivalent to &quot;(<i>x</i>)^(<i>y</i>)&quot;.
 </dd><dt><b>print(t)</b>
-</dt><dd></dd><dt><b>print(t, l)</b>
+</dt><dt><b>print(t, l)</b>
 </dt><dd>Print the value of expression <i>t</i> with loglevel <i>l</i>. If <i>l</i> is not specified then a default log level is used. Returns the value of the expression printed. 
  Prints t with loglevel l
 </dd><dt><b>random(x)</b>
@@ -1329,7 +1330,7 @@ ffserver - ffserver video server
 </dd><dt><b>tanh(x)</b>
 </dt><dd>Compute hyperbolic tangent of <i>x</i>.
 </dd><dt><b>taylor(expr, x)</b>
-</dt><dd></dd><dt><b>taylor(expr, x, id)</b>
+</dt><dt><b>taylor(expr, x, id)</b>
 </dt><dd>Evaluate a Taylor series at <i>x</i>, given an expression representing the <tt>&quot;ld(id)&quot;</tt>-th derivative of a function at 0. 
  When the series does not converge the result is undefined. 
  <i>ld(id)</i> is used to represent the derivative order in <i>expr</i>, which means that the given expression will be evaluated multiple times with various input values that the expression can access through <tt>&quot;ld(id)&quot;</tt>. If <i>id</i> is not specified then 0 is assumed. 
@@ -1432,7 +1433,7 @@ ffserver - ffserver video server
 </dd><dt><b>flags</b> <i>flags</i> <b>(</b><i>decoding/encoding,audio,video,subtitles</i><b>)</b>
 </dt><dd>Set generic flags. 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>mv4</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>mv4</b>
 </dt><dd>Use four motion vector by macroblock (mpeg4).
 </dd><dt><b>qpel</b>
 </dt><dd>Use 1/4 pel motion compensation.
@@ -1445,7 +1446,7 @@ ffserver - ffserver video server
 </dd><dt><b>mv0</b>
 </dt><dd>Always try a mb with mv=&lt;0,0&gt;.
 </dd><dt><b>input_preserved</b>
-</dt><dd></dd><dt><b>pass1</b>
+</dt><dt><b>pass1</b>
 </dt><dd>Use internal 2pass ratecontrol in first pass mode.
 </dd><dt><b>pass2</b>
 </dt><dd>Use internal 2pass ratecontrol in second pass mode.
@@ -1456,7 +1457,7 @@ ffserver - ffserver video server
 </dd><dt><b>psnr</b>
 </dt><dd>Set error[?] variables during encoding.
 </dd><dt><b>truncated</b>
-</dt><dd></dd><dt><b>naq</b>
+</dt><dt><b>naq</b>
 </dt><dd>Normalize adaptive quantization.
 </dd><dt><b>ildct</b>
 </dt><dd>Use interlaced DCT.
@@ -1475,11 +1476,11 @@ ffserver - ffserver video server
 </dd><dt><b>ilme</b>
 </dt><dd>Apply interlaced motion estimation.
 </dd><dt><b>cgop</b>
-</dt><dd>Use closed gop.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>me_method</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dd>Use closed gop.</dd></dl></dl><dl COMPACT></dl><dt><b>me_method</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set motion estimation method. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>zero</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>zero</b>
 </dt><dd>zero motion estimation (fastest)
 </dd><dt><b>full</b>
 </dt><dd>full motion estimation (slowest)
@@ -1502,7 +1503,7 @@ ffserver - ffserver video server
 </dd><dt><b>umh</b>
 </dt><dd>umh motion estimation
 </dd><dt><b>iter</b>
-</dt><dd>iter motion estimation</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>extradata_size</b> <i>integer</i>
+</dt><dd>iter motion estimation</dd></dl></dl><dl COMPACT></dl><dt><b>extradata_size</b> <i>integer</i>
 </dt><dd>Set extradata size.
 </dd><dt><b>time_base</b> <i>rational number</i>
 </dt><dd>Set codec time base. 
@@ -1523,7 +1524,7 @@ ffserver - ffserver video server
 </dd><dt><b>frame_number</b> <i>integer</i>
 </dt><dd>Set the frame number.
 </dd><dt><b>delay</b> <i>integer</i>
-</dt><dd></dd><dt><b>qcomp</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>qcomp</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set video quantizer scale compression (VBR). It is used as a constant in the ratecontrol equation. Recommended range for default rc_eq: 0.0-1.0.
 </dd><dt><b>qblur</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set video quantizer scale blur (VBR).
@@ -1548,21 +1549,21 @@ ffserver - ffserver video server
 </dd><dt><b>ps</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set RTP payload size in bytes.
 </dd><dt><b>mv_bits</b> <i>integer</i>
-</dt><dd></dd><dt><b>header_bits</b> <i>integer</i>
-</dt><dd></dd><dt><b>i_tex_bits</b> <i>integer</i>
-</dt><dd></dd><dt><b>p_tex_bits</b> <i>integer</i>
-</dt><dd></dd><dt><b>i_count</b> <i>integer</i>
-</dt><dd></dd><dt><b>p_count</b> <i>integer</i>
-</dt><dd></dd><dt><b>skip_count</b> <i>integer</i>
-</dt><dd></dd><dt><b>misc_bits</b> <i>integer</i>
-</dt><dd></dd><dt><b>frame_bits</b> <i>integer</i>
-</dt><dd></dd><dt><b>codec_tag</b> <i>integer</i>
-</dt><dd></dd><dt><b>bug</b> <i>flags</i> <b>(</b><i>decoding,video</i><b>)</b>
+</dt><dt><b>header_bits</b> <i>integer</i>
+</dt><dt><b>i_tex_bits</b> <i>integer</i>
+</dt><dt><b>p_tex_bits</b> <i>integer</i>
+</dt><dt><b>i_count</b> <i>integer</i>
+</dt><dt><b>p_count</b> <i>integer</i>
+</dt><dt><b>skip_count</b> <i>integer</i>
+</dt><dt><b>misc_bits</b> <i>integer</i>
+</dt><dt><b>frame_bits</b> <i>integer</i>
+</dt><dt><b>codec_tag</b> <i>integer</i>
+</dt><dt><b>bug</b> <i>flags</i> <b>(</b><i>decoding,video</i><b>)</b>
 </dt><dd>Workaround not auto detected encoder bugs. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>autodetect</b>
-</dt><dd></dd><dt><b>old_msmpeg4</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>autodetect</b>
+</dt><dt><b>old_msmpeg4</b>
 </dt><dd>some old lavc generated msmpeg4v3 files (no autodetection)
 </dd><dt><b>xvid_ilace</b>
 </dt><dd>Xvid interlacing bug (autodetected if fourcc==XVIX)
@@ -1571,22 +1572,22 @@ ffserver - ffserver video server
 </dd><dt><b>no_padding</b>
 </dt><dd>padding bug (autodetected)
 </dd><dt><b>amv</b>
-</dt><dd></dd><dt><b>ac_vlc</b>
+</dt><dt><b>ac_vlc</b>
 </dt><dd>illegal vlc bug (autodetected per fourcc)
 </dd><dt><b>qpel_chroma</b>
-</dt><dd></dd><dt><b>std_qpel</b>
+</dt><dt><b>std_qpel</b>
 </dt><dd>old standard qpel (autodetected per fourcc/version)
 </dd><dt><b>qpel_chroma2</b>
-</dt><dd></dd><dt><b>direct_blocksize</b>
+</dt><dt><b>direct_blocksize</b>
 </dt><dd>direct-qpel-blocksize bug (autodetected per fourcc/version)
 </dd><dt><b>edge</b>
 </dt><dd>edge padding bug (autodetected per fourcc/version)
 </dd><dt><b>hpel_chroma</b>
-</dt><dd></dd><dt><b>dc_clip</b>
-</dt><dd></dd><dt><b>ms</b>
+</dt><dt><b>dc_clip</b>
+</dt><dt><b>ms</b>
 </dt><dd>Workaround various bugs in microsoft broken decoders.
 </dd><dt><b>trunc</b>
-</dt><dd>trancated frames</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>lelim</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dd>trancated frames</dd></dl></dl><dl COMPACT></dl><dt><b>lelim</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set single coefficient elimination threshold for luminance (negative values also consider DC coefficient).
 </dd><dt><b>celim</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set single coefficient elimination threshold for chrominance (negative values also consider dc coefficient)
@@ -1594,21 +1595,21 @@ ffserver - ffserver video server
 </dt><dd>Specify how strictly to follow the standards. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>very</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>very</b>
 </dt><dd>strictly conform to an older more strict version of the spec or reference software
 </dd><dt><b>strict</b>
 </dt><dd>strictly conform to all the things in the spec no matter what consequences
 </dd><dt><b>normal</b>
-</dt><dd></dd><dt><b>unofficial</b>
+</dt><dt><b>unofficial</b>
 </dt><dd>allow unofficial extensions
 </dd><dt><b>experimental</b>
-</dt><dd>allow non standardized experimental things, experimental (unfinished/work in progress/not well tested) decoders and encoders. Note: experimental decoders can pose a security risk, do not use this for decoding untrusted input.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>b_qoffset</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dd>allow non standardized experimental things, experimental (unfinished/work in progress/not well tested) decoders and encoders. Note: experimental decoders can pose a security risk, do not use this for decoding untrusted input.</dd></dl></dl><dl COMPACT></dl><dt><b>b_qoffset</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set QP offset between P and B frames.
 </dd><dt><b>err_detect</b> <i>flags</i> <b>(</b><i>decoding,audio,video</i><b>)</b>
 </dt><dd>Set error detection flags. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>crccheck</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>crccheck</b>
 </dt><dd>verify embedded CRCs
 </dd><dt><b>bitstream</b>
 </dt><dd>detect bitstream specification deviations
@@ -1623,9 +1624,9 @@ ffserver - ffserver video server
 </dd><dt><b>compliant</b>
 </dt><dd>consider all spec non compliancies as errors
 </dd><dt><b>aggressive</b>
-</dt><dd>consider things that a sane encoder should not do as an error</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>has_b_frames</b> <i>integer</i>
-</dt><dd></dd><dt><b>block_align</b> <i>integer</i>
-</dt><dd></dd><dt><b>mpeg_quant</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dd>consider things that a sane encoder should not do as an error</dd></dl></dl><dl COMPACT></dl><dt><b>has_b_frames</b> <i>integer</i>
+</dt><dt><b>block_align</b> <i>integer</i>
+</dt><dt><b>mpeg_quant</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Use MPEG quantizers instead of H.263.
 </dd><dt><b>qsquish</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>How to keep quantizer between qmin and qmax (0 = clip, 1 = use differentiable function).
@@ -1634,7 +1635,7 @@ ffserver - ffserver video server
 </dd><dt><b>rc_qmod_freq</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set experimental quantizer modulation.
 </dd><dt><b>rc_override_count</b> <i>integer</i>
-</dt><dd></dd><dt><b>rc_eq</b> <i>string</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>rc_eq</b> <i>string</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set rate control equation. When computing the expression, besides the standard functions defined in the section 'Expression Evaluation', the following functions are available: bits2qp(bits), qp2bits(qp). Also the following constants are available: iTex pTex tex mv fCode iCount mcVar var isI isP isB avgQP qComp avgIITex avgPITex avgPPTex avgBPTex avgTex.
 </dd><dt><b>maxrate</b> <i>integer</i> <b>(</b><i>encoding,audio,video</i><b>)</b>
 </dt><dd>Set max bitrate tolerance (in bits/s). Requires bufsize to be set.
@@ -1654,16 +1655,16 @@ ffserver - ffserver video server
 </dt><dd>Set DCT algorithm. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>auto</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>auto</b>
 </dt><dd>autoselect a good one (default)
 </dd><dt><b>fastint</b>
 </dt><dd>fast integer
 </dd><dt><b>int</b>
 </dt><dd>accurate integer
 </dd><dt><b>mmx</b>
-</dt><dd></dd><dt><b>altivec</b>
-</dt><dd></dd><dt><b>faan</b>
-</dt><dd>floating point AAN DCT</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>lumi_mask</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>altivec</b>
+</dt><dt><b>faan</b>
+</dt><dd>floating point AAN DCT</dd></dl></dl><dl COMPACT></dl><dt><b>lumi_mask</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Compress bright areas stronger than medium ones.
 </dd><dt><b>tcplx_mask</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set temporal complexity masking.
@@ -1677,42 +1678,42 @@ ffserver - ffserver video server
 </dt><dd>Select IDCT implementation. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>auto</b>
-</dt><dd></dd><dt><b>int</b>
-</dt><dd></dd><dt><b>simple</b>
-</dt><dd></dd><dt><b>simplemmx</b>
-</dt><dd></dd><dt><b>simpleauto</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>auto</b>
+</dt><dt><b>int</b>
+</dt><dt><b>simple</b>
+</dt><dt><b>simplemmx</b>
+</dt><dt><b>simpleauto</b>
 </dt><dd>Automatically pick a IDCT compatible with the simple one
 </dd><dt><b>arm</b>
-</dt><dd></dd><dt><b>altivec</b>
-</dt><dd></dd><dt><b>sh4</b>
-</dt><dd></dd><dt><b>simplearm</b>
-</dt><dd></dd><dt><b>simplearmv5te</b>
-</dt><dd></dd><dt><b>simplearmv6</b>
-</dt><dd></dd><dt><b>simpleneon</b>
-</dt><dd></dd><dt><b>simplealpha</b>
-</dt><dd></dd><dt><b>ipp</b>
-</dt><dd></dd><dt><b>xvidmmx</b>
-</dt><dd></dd><dt><b>faani</b>
-</dt><dd>floating point AAN IDCT</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>slice_count</b> <i>integer</i>
-</dt><dd></dd><dt><b>ec</b> <i>flags</i> <b>(</b><i>decoding,video</i><b>)</b>
+</dt><dt><b>altivec</b>
+</dt><dt><b>sh4</b>
+</dt><dt><b>simplearm</b>
+</dt><dt><b>simplearmv5te</b>
+</dt><dt><b>simplearmv6</b>
+</dt><dt><b>simpleneon</b>
+</dt><dt><b>simplealpha</b>
+</dt><dt><b>ipp</b>
+</dt><dt><b>xvidmmx</b>
+</dt><dt><b>faani</b>
+</dt><dd>floating point AAN IDCT</dd></dl></dl><dl COMPACT></dl><dt><b>slice_count</b> <i>integer</i>
+</dt><dt><b>ec</b> <i>flags</i> <b>(</b><i>decoding,video</i><b>)</b>
 </dt><dd>Set error concealment strategy. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>guess_mvs</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>guess_mvs</b>
 </dt><dd>iterative motion vector (MV) search (slow)
 </dd><dt><b>deblock</b>
 </dt><dd>use strong deblock filter for damaged MBs
 </dd><dt><b>favor_inter</b>
-</dt><dd>favor predicting from the previous frame instead of the current</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>bits_per_coded_sample</b> <i>integer</i>
-</dt><dd></dd><dt><b>pred</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dd>favor predicting from the previous frame instead of the current</dd></dl></dl><dl COMPACT></dl><dt><b>bits_per_coded_sample</b> <i>integer</i>
+</dt><dt><b>pred</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set prediction method. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>left</b>
-</dt><dd></dd><dt><b>plane</b>
-</dt><dd></dd><dt><b>median</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>aspect</b> <i>rational number</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>left</b>
+</dt><dt><b>plane</b>
+</dt><dt><b>median</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>aspect</b> <i>rational number</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set sample aspect ratio.
 </dd><dt><b>sar</b> <i>rational number</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set sample aspect ratio. Alias to <i>aspect</i>.
@@ -1720,29 +1721,29 @@ ffserver - ffserver video server
 </dt><dd>Print specific debug info. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>pict</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>pict</b>
 </dt><dd>picture info
 </dd><dt><b>rc</b>
 </dt><dd>rate control
 </dd><dt><b>bitstream</b>
-</dt><dd></dd><dt><b>mb_type</b>
+</dt><dt><b>mb_type</b>
 </dt><dd>macroblock (MB) type
 </dd><dt><b>qp</b>
 </dt><dd>per-block quantization parameter (QP)
 </dd><dt><b>mv</b>
 </dt><dd>motion vector
 </dd><dt><b>dct_coeff</b>
-</dt><dd></dd><dt><b>green_metadata</b>
+</dt><dt><b>green_metadata</b>
 </dt><dd>display complexity metadata for the upcoming frame, GoP or for a given duration.
 </dd><dt><b>skip</b>
-</dt><dd></dd><dt><b>startcode</b>
-</dt><dd></dd><dt><b>pts</b>
-</dt><dd></dd><dt><b>er</b>
+</dt><dt><b>startcode</b>
+</dt><dt><b>pts</b>
+</dt><dt><b>er</b>
 </dt><dd>error recognition
 </dd><dt><b>mmco</b>
 </dt><dd>memory management control operations (H.264)
 </dd><dt><b>bugs</b>
-</dt><dd></dd><dt><b>vis_qp</b>
+</dt><dt><b>vis_qp</b>
 </dt><dd>visualize quantization parameter (QP), lower QP are tinted greener
 </dd><dt><b>vis_mb_type</b>
 </dt><dd>visualize block types
@@ -1751,22 +1752,22 @@ ffserver - ffserver video server
 </dd><dt><b>thread_ops</b>
 </dt><dd>threading operations
 </dd><dt><b>nomc</b>
-</dt><dd>skip motion compensation</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>vismv</b> <i>integer</i> <b>(</b><i>decoding,video</i><b>)</b>
+</dt><dd>skip motion compensation</dd></dl></dl><dl COMPACT></dl><dt><b>vismv</b> <i>integer</i> <b>(</b><i>decoding,video</i><b>)</b>
 </dt><dd>Visualize motion vectors (MVs). 
 
  This option is deprecated, see the codecview filter instead. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>pf</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>pf</b>
 </dt><dd>forward predicted MVs of P-frames
 </dd><dt><b>bf</b>
 </dt><dd>forward predicted MVs of B-frames
 </dd><dt><b>bb</b>
-</dt><dd>backward predicted MVs of B-frames</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>cmp</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dd>backward predicted MVs of B-frames</dd></dl></dl><dl COMPACT></dl><dt><b>cmp</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set full pel me compare function. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>sad</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>sad</b>
 </dt><dd>sum of absolute differences, fast (default)
 </dd><dt><b>sse</b>
 </dt><dd>sum of squared errors
@@ -1793,12 +1794,12 @@ ffserver - ffserver video server
 </dd><dt><b>w97</b>
 </dt><dd>9/7 wavelet, only used in snow
 </dd><dt><b>dctmax</b>
-</dt><dd></dd><dt><b>chroma</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>subcmp</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>chroma</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>subcmp</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set sub pel me compare function. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>sad</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>sad</b>
 </dt><dd>sum of absolute differences, fast (default)
 </dd><dt><b>sse</b>
 </dt><dd>sum of squared errors
@@ -1825,12 +1826,12 @@ ffserver - ffserver video server
 </dd><dt><b>w97</b>
 </dt><dd>9/7 wavelet, only used in snow
 </dd><dt><b>dctmax</b>
-</dt><dd></dd><dt><b>chroma</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>mbcmp</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>chroma</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>mbcmp</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set macroblock compare function. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>sad</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>sad</b>
 </dt><dd>sum of absolute differences, fast (default)
 </dd><dt><b>sse</b>
 </dt><dd>sum of squared errors
@@ -1857,12 +1858,12 @@ ffserver - ffserver video server
 </dd><dt><b>w97</b>
 </dt><dd>9/7 wavelet, only used in snow
 </dd><dt><b>dctmax</b>
-</dt><dd></dd><dt><b>chroma</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>ildctcmp</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>chroma</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>ildctcmp</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set interlaced dct compare function. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>sad</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>sad</b>
 </dt><dd>sum of absolute differences, fast (default)
 </dd><dt><b>sse</b>
 </dt><dd>sum of squared errors
@@ -1889,8 +1890,8 @@ ffserver - ffserver video server
 </dd><dt><b>w97</b>
 </dt><dd>9/7 wavelet, only used in snow
 </dd><dt><b>dctmax</b>
-</dt><dd></dd><dt><b>chroma</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>dia_size</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>chroma</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>dia_size</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set diamond type &amp; size for motion estimation.
 </dd><dt><b>last_pred</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set amount of motion predictors from the previous frame.
@@ -1900,7 +1901,7 @@ ffserver - ffserver video server
 </dt><dd>Set pre motion estimation compare function. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>sad</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>sad</b>
 </dt><dd>sum of absolute differences, fast (default)
 </dd><dt><b>sse</b>
 </dt><dd>sum of squared errors
@@ -1927,23 +1928,23 @@ ffserver - ffserver video server
 </dd><dt><b>w97</b>
 </dt><dd>9/7 wavelet, only used in snow
 </dd><dt><b>dctmax</b>
-</dt><dd></dd><dt><b>chroma</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>pre_dia_size</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>chroma</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>pre_dia_size</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set diamond type &amp; size for motion estimation pre-pass.
 </dd><dt><b>subq</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set sub pel motion estimation quality.
 </dd><dt><b>dtg_active_format</b> <i>integer</i>
-</dt><dd></dd><dt><b>me_range</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>me_range</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set limit motion vectors range (1023 for DivX player).
 </dd><dt><b>ibias</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set intra quant bias.
 </dd><dt><b>pbias</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set inter quant bias.
 </dd><dt><b>color_table_id</b> <i>integer</i>
-</dt><dd></dd><dt><b>global_quality</b> <i>integer</i> <b>(</b><i>encoding,audio,video</i><b>)</b>
-</dt><dd></dd><dt><b>coder</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>global_quality</b> <i>integer</i> <b>(</b><i>encoding,audio,video</i><b>)</b>
+</dt><dt><b>coder</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>vlc</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>vlc</b>
 </dt><dd>variable length coder / huffman coder
 </dd><dt><b>ac</b>
 </dt><dd>arithmetic coder
@@ -1952,21 +1953,21 @@ ffserver - ffserver video server
 </dd><dt><b>rle</b>
 </dt><dd>run-length coder
 </dd><dt><b>deflate</b>
-</dt><dd>deflate-based coder</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>context</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dd>deflate-based coder</dd></dl></dl><dl COMPACT></dl><dt><b>context</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set context model.
 </dd><dt><b>slice_flags</b> <i>integer</i>
-</dt><dd></dd><dt><b>xvmc_acceleration</b> <i>integer</i>
-</dt><dd></dd><dt><b>mbd</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>xvmc_acceleration</b> <i>integer</i>
+</dt><dt><b>mbd</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set macroblock decision algorithm (high quality mode). 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>simple</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>simple</b>
 </dt><dd>use mbcmp (default)
 </dd><dt><b>bits</b>
 </dt><dd>use fewest bits
 </dd><dt><b>rd</b>
-</dt><dd>use best rate distortion</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>stream_codec_tag</b> <i>integer</i>
-</dt><dd></dd><dt><b>sc_threshold</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dd>use best rate distortion</dd></dl></dl><dl COMPACT></dl><dt><b>stream_codec_tag</b> <i>integer</i>
+</dt><dt><b>sc_threshold</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set scene change threshold.
 </dd><dt><b>lmin</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set min lagrange factor (VBR).
@@ -1978,7 +1979,7 @@ ffserver - ffserver video server
 </dt><dd>Set number of bits which should be loaded into the rc buffer before decoding starts.
 </dd><dt><b>flags2</b> <i>flags</i> <b>(</b><i>decoding/encoding,audio,video</i><b>)</b>
 </dt><dd>Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>fast</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>fast</b>
 </dt><dd>Allow non spec compliant speedup tricks.
 </dd><dt><b>sgop</b>
 </dt><dd>Deprecated, use mpegvideo private options instead.
@@ -1995,14 +1996,14 @@ ffserver - ffserver video server
 </dd><dt><b>skiprd</b>
 </dt><dd>Deprecated, use mpegvideo private options instead.
 </dd><dt><b>export_mvs</b>
-</dt><dd>Export motion vectors into frame side-data (see <tt>&quot;AV_FRAME_DATA_MOTION_VECTORS&quot;</tt>) for codecs that support it. See also <i>doc/examples/export_mvs.c</i>.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>error</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
-</dt><dd></dd><dt><b>qns</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dd>Export motion vectors into frame side-data (see <tt>&quot;AV_FRAME_DATA_MOTION_VECTORS&quot;</tt>) for codecs that support it. See also <i>doc/examples/export_mvs.c</i>.</dd></dl></dl><dl COMPACT></dl><dt><b>error</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>qns</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Deprecated, use mpegvideo private options instead.
 </dd><dt><b>threads</b> <i>integer</i> <b>(</b><i>decoding/encoding,video</i><b>)</b>
 </dt><dd>Set the number of threads to be used, in case the selected codec implementation supports multi-threading. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>auto, 0</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>auto, 0</b>
 </dt><dd>automatically select the number of threads to set</dd></dl></dl><dl COMPACT><dd>Default value is <b>auto</b>.</dd></dl><dt><b>me_threshold</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set motion estimation threshold.
 </dd><dt><b>mb_threshold</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
@@ -2017,30 +2018,30 @@ ffserver - ffserver video server
 </dt><dd>Set number of macroblock rows at the bottom which are skipped.
 </dd><dt><b>profile</b> <i>integer</i> <b>(</b><i>encoding,audio,video</i><b>)</b>
 </dt><dd>Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>unknown</b>
-</dt><dd></dd><dt><b>aac_main</b>
-</dt><dd></dd><dt><b>aac_low</b>
-</dt><dd></dd><dt><b>aac_ssr</b>
-</dt><dd></dd><dt><b>aac_ltp</b>
-</dt><dd></dd><dt><b>aac_he</b>
-</dt><dd></dd><dt><b>aac_he_v2</b>
-</dt><dd></dd><dt><b>aac_ld</b>
-</dt><dd></dd><dt><b>aac_eld</b>
-</dt><dd></dd><dt><b>mpeg2_aac_low</b>
-</dt><dd></dd><dt><b>mpeg2_aac_he</b>
-</dt><dd></dd><dt><b>mpeg4_sp</b>
-</dt><dd></dd><dt><b>mpeg4_core</b>
-</dt><dd></dd><dt><b>mpeg4_main</b>
-</dt><dd></dd><dt><b>mpeg4_asp</b>
-</dt><dd></dd><dt><b>dts</b>
-</dt><dd></dd><dt><b>dts_es</b>
-</dt><dd></dd><dt><b>dts_96_24</b>
-</dt><dd></dd><dt><b>dts_hd_hra</b>
-</dt><dd></dd><dt><b>dts_hd_ma</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>level</b> <i>integer</i> <b>(</b><i>encoding,audio,video</i><b>)</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>unknown</b>
+</dt><dt><b>aac_main</b>
+</dt><dt><b>aac_low</b>
+</dt><dt><b>aac_ssr</b>
+</dt><dt><b>aac_ltp</b>
+</dt><dt><b>aac_he</b>
+</dt><dt><b>aac_he_v2</b>
+</dt><dt><b>aac_ld</b>
+</dt><dt><b>aac_eld</b>
+</dt><dt><b>mpeg2_aac_low</b>
+</dt><dt><b>mpeg2_aac_he</b>
+</dt><dt><b>mpeg4_sp</b>
+</dt><dt><b>mpeg4_core</b>
+</dt><dt><b>mpeg4_main</b>
+</dt><dt><b>mpeg4_asp</b>
+</dt><dt><b>dts</b>
+</dt><dt><b>dts_es</b>
+</dt><dt><b>dts_96_24</b>
+</dt><dt><b>dts_hd_hra</b>
+</dt><dt><b>dts_hd_ma</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>level</b> <i>integer</i> <b>(</b><i>encoding,audio,video</i><b>)</b>
 </dt><dd>Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>unknown</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>lowres</b> <i>integer</i> <b>(</b><i>decoding,audio,video</i><b>)</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>unknown</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>lowres</b> <i>integer</i> <b>(</b><i>decoding,audio,video</i><b>)</b>
 </dt><dd>Decode at 1= 1/2, 2=1/4, 3=1/8 resolutions.
 </dd><dt><b>skip_threshold</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set frame skip threshold.
@@ -2052,7 +2053,7 @@ ffserver - ffserver video server
 </dt><dd>Set frame skip compare function. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>sad</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>sad</b>
 </dt><dd>sum of absolute differences, fast (default)
 </dd><dt><b>sse</b>
 </dt><dd>sum of squared errors
@@ -2079,8 +2080,8 @@ ffserver - ffserver video server
 </dd><dt><b>w97</b>
 </dt><dd>9/7 wavelet, only used in snow
 </dd><dt><b>dctmax</b>
-</dt><dd></dd><dt><b>chroma</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>border_mask</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>chroma</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>border_mask</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Increase the quantizer for macroblocks close to borders.
 </dd><dt><b>mblmin</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set min macroblock lagrange factor (VBR).
@@ -2089,14 +2090,14 @@ ffserver - ffserver video server
 </dd><dt><b>mepc</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set motion estimation bitrate penalty compensation (1.0 = 256).
 </dd><dt><b>skip_loop_filter</b> <i>integer</i> <b>(</b><i>decoding,video</i><b>)</b>
-</dt><dd></dd><dt><b>skip_idct</b> <i>integer</i> <b>(</b><i>decoding,video</i><b>)</b>
-</dt><dd></dd><dt><b>skip_frame</b> <i>integer</i> <b>(</b><i>decoding,video</i><b>)</b>
+</dt><dt><b>skip_idct</b> <i>integer</i> <b>(</b><i>decoding,video</i><b>)</b>
+</dt><dt><b>skip_frame</b> <i>integer</i> <b>(</b><i>decoding,video</i><b>)</b>
 </dt><dd>Make decoder discard processing depending on the frame type selected by the option value. 
 
  <b>skip_loop_filter</b> skips frame loop filtering, <b>skip_idct</b> skips frame IDCT/dequantization, <b>skip_frame</b> skips decoding. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
 </dt><dd>Discard no frame.
 </dd><dt><b>default</b>
 </dt><dd>Discard useless frames like 0-sized frames.
@@ -2122,26 +2123,26 @@ ffserver - ffserver video server
 </dd><dt><b>sc_factor</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set value multiplied by qscale for each frame and added to scene_change_score.
 </dd><dt><b>mv0_threshold</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
-</dt><dd></dd><dt><b>b_sensitivity</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>b_sensitivity</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Adjust sensitivity of b_frame_strategy 1.
 </dd><dt><b>compression_level</b> <i>integer</i> <b>(</b><i>encoding,audio,video</i><b>)</b>
-</dt><dd></dd><dt><b>min_prediction_order</b> <i>integer</i> <b>(</b><i>encoding,audio</i><b>)</b>
-</dt><dd></dd><dt><b>max_prediction_order</b> <i>integer</i> <b>(</b><i>encoding,audio</i><b>)</b>
-</dt><dd></dd><dt><b>timecode_frame_start</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>min_prediction_order</b> <i>integer</i> <b>(</b><i>encoding,audio</i><b>)</b>
+</dt><dt><b>max_prediction_order</b> <i>integer</i> <b>(</b><i>encoding,audio</i><b>)</b>
+</dt><dt><b>timecode_frame_start</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Set GOP timecode frame start number, in non drop frame format.
 </dd><dt><b>request_channels</b> <i>integer</i> <b>(</b><i>decoding,audio</i><b>)</b>
 </dt><dd>Set desired number of audio channels.
 </dd><dt><b>bits_per_raw_sample</b> <i>integer</i>
-</dt><dd></dd><dt><b>channel_layout</b> <i>integer</i> <b>(</b><i>decoding/encoding,audio</i><b>)</b>
+</dt><dt><b>channel_layout</b> <i>integer</i> <b>(</b><i>decoding/encoding,audio</i><b>)</b>
 </dt><dd>Possible values:
 </dd><dt><b>request_channel_layout</b> <i>integer</i> <b>(</b><i>decoding,audio</i><b>)</b>
 </dt><dd>Possible values:
 </dd><dt><b>rc_max_vbv_use</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
-</dt><dd></dd><dt><b>rc_min_vbv_use</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
-</dt><dd></dd><dt><b>ticks_per_frame</b> <i>integer</i> <b>(</b><i>decoding/encoding,audio,video</i><b>)</b>
-</dt><dd></dd><dt><b>color_primaries</b> <i>integer</i> <b>(</b><i>decoding/encoding,video</i><b>)</b>
+</dt><dt><b>rc_min_vbv_use</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>ticks_per_frame</b> <i>integer</i> <b>(</b><i>decoding/encoding,audio,video</i><b>)</b>
+</dt><dt><b>color_primaries</b> <i>integer</i> <b>(</b><i>decoding/encoding,video</i><b>)</b>
 </dt><dd>Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>bt709</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>bt709</b>
 </dt><dd>BT.709
 </dd><dt><b>bt470m</b>
 </dt><dd>BT.470 M
@@ -2156,16 +2157,16 @@ ffserver - ffserver video server
 </dd><dt><b>bt2020</b>
 </dt><dd>BT.2020
 </dd><dt><b>smpte428</b>
-</dt><dd></dd><dt><b>smpte428_1</b>
+</dt><dt><b>smpte428_1</b>
 </dt><dd>SMPTE ST 428-1
 </dd><dt><b>smpte431</b>
 </dt><dd>SMPTE 431-2
 </dd><dt><b>smpte432</b>
 </dt><dd>SMPTE 432-1
 </dd><dt><b>jedec-p22</b>
-</dt><dd>JEDEC P22</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>color_trc</b> <i>integer</i> <b>(</b><i>decoding/encoding,video</i><b>)</b>
+</dt><dd>JEDEC P22</dd></dl></dl><dl COMPACT></dl><dt><b>color_trc</b> <i>integer</i> <b>(</b><i>decoding/encoding,video</i><b>)</b>
 </dt><dd>Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>bt709</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>bt709</b>
 </dt><dd>BT.709
 </dd><dt><b>gamma22</b>
 </dt><dd>BT.470 M
@@ -2178,35 +2179,35 @@ ffserver - ffserver video server
 </dd><dt><b>linear</b>
 </dt><dd>Linear
 </dd><dt><b>log</b>
-</dt><dd></dd><dt><b>log100</b>
+</dt><dt><b>log100</b>
 </dt><dd>Log
 </dd><dt><b>log_sqrt</b>
-</dt><dd></dd><dt><b>log316</b>
+</dt><dt><b>log316</b>
 </dt><dd>Log square root
 </dd><dt><b>iec61966_2_4</b>
-</dt><dd></dd><dt><b>iec61966-2-4</b>
+</dt><dt><b>iec61966-2-4</b>
 </dt><dd>IEC 61966-2-4
 </dd><dt><b>bt1361</b>
-</dt><dd></dd><dt><b>bt1361e</b>
+</dt><dt><b>bt1361e</b>
 </dt><dd>BT.1361
 </dd><dt><b>iec61966_2_1</b>
-</dt><dd></dd><dt><b>iec61966-2-1</b>
+</dt><dt><b>iec61966-2-1</b>
 </dt><dd>IEC 61966-2-1
 </dd><dt><b>bt2020_10</b>
-</dt><dd></dd><dt><b>bt2020_10bit</b>
+</dt><dt><b>bt2020_10bit</b>
 </dt><dd>BT.2020 - 10 bit
 </dd><dt><b>bt2020_12</b>
-</dt><dd></dd><dt><b>bt2020_12bit</b>
+</dt><dt><b>bt2020_12bit</b>
 </dt><dd>BT.2020 - 12 bit
 </dd><dt><b>smpte2084</b>
 </dt><dd>SMPTE ST 2084
 </dd><dt><b>smpte428</b>
-</dt><dd></dd><dt><b>smpte428_1</b>
+</dt><dt><b>smpte428_1</b>
 </dt><dd>SMPTE ST 428-1
 </dd><dt><b>arib-std-b67</b>
-</dt><dd>ARIB STD-B67</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>colorspace</b> <i>integer</i> <b>(</b><i>decoding/encoding,video</i><b>)</b>
+</dt><dd>ARIB STD-B67</dd></dl></dl><dl COMPACT></dl><dt><b>colorspace</b> <i>integer</i> <b>(</b><i>decoding/encoding,video</i><b>)</b>
 </dt><dd>Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>rgb</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>rgb</b>
 </dt><dd>RGB
 </dd><dt><b>bt709</b>
 </dt><dd>BT.709
@@ -2221,28 +2222,28 @@ ffserver - ffserver video server
 </dd><dt><b>ycocg</b>
 </dt><dd>YCOCG
 </dd><dt><b>bt2020nc</b>
-</dt><dd></dd><dt><b>bt2020_ncl</b>
+</dt><dt><b>bt2020_ncl</b>
 </dt><dd>BT.2020 NCL
 </dd><dt><b>bt2020c</b>
-</dt><dd></dd><dt><b>bt2020_cl</b>
+</dt><dt><b>bt2020_cl</b>
 </dt><dd>BT.2020 CL
 </dd><dt><b>smpte2085</b>
-</dt><dd>SMPTE 2085</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>color_range</b> <i>integer</i> <b>(</b><i>decoding/encoding,video</i><b>)</b>
+</dt><dd>SMPTE 2085</dd></dl></dl><dl COMPACT></dl><dt><b>color_range</b> <i>integer</i> <b>(</b><i>decoding/encoding,video</i><b>)</b>
 </dt><dd>If used as input parameter, it serves as a hint to the decoder, which color_range the input has. Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>tv</b>
-</dt><dd></dd><dt><b>mpeg</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>tv</b>
+</dt><dt><b>mpeg</b>
 </dt><dd>MPEG (219*2^(n-8))
 </dd><dt><b>pc</b>
-</dt><dd></dd><dt><b>jpeg</b>
-</dt><dd>JPEG (2^n-1)</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>chroma_sample_location</b> <i>integer</i> <b>(</b><i>decoding/encoding,video</i><b>)</b>
+</dt><dt><b>jpeg</b>
+</dt><dd>JPEG (2^n-1)</dd></dl></dl><dl COMPACT></dl><dt><b>chroma_sample_location</b> <i>integer</i> <b>(</b><i>decoding/encoding,video</i><b>)</b>
 </dt><dd>Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>left</b>
-</dt><dd></dd><dt><b>center</b>
-</dt><dd></dd><dt><b>topleft</b>
-</dt><dd></dd><dt><b>top</b>
-</dt><dd></dd><dt><b>bottomleft</b>
-</dt><dd></dd><dt><b>bottom</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>log_level_offset</b> <i>integer</i>
+</dd><dl COMPACT><dl COMPACT><dt><b>left</b>
+</dt><dt><b>center</b>
+</dt><dt><b>topleft</b>
+</dt><dt><b>top</b>
+</dt><dt><b>bottomleft</b>
+</dt><dt><b>bottom</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>log_level_offset</b> <i>integer</i>
 </dt><dd>Set the log level offset.
 </dd><dt><b>slices</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd>Number of slices, used in parallelized encoding.
@@ -2252,7 +2253,7 @@ ffserver - ffserver video server
  Use of <b>frame</b> will increase decoding delay by one frame per thread, so clients which cannot provide future frames should not use it. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>slice</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>slice</b>
 </dt><dd>Decode more than one part of a single frame at once. 
  Multithreading using slices works only when the video was encoded with slices.
 </dd><dt><b>frame</b>
@@ -2260,7 +2261,7 @@ ffserver - ffserver video server
 </dt><dd>Set audio service type. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>ma</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>ma</b>
 </dt><dd>Main Audio Service
 </dd><dt><b>ef</b>
 </dt><dd>Effects
@@ -2277,14 +2278,14 @@ ffserver - ffserver video server
 </dd><dt><b>vo</b>
 </dt><dd>Voice Over
 </dd><dt><b>ka</b>
-</dt><dd>Karaoke</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>request_sample_fmt</b> <i>sample_fmt</i> <b>(</b><i>decoding,audio</i><b>)</b>
+</dt><dd>Karaoke</dd></dl></dl><dl COMPACT></dl><dt><b>request_sample_fmt</b> <i>sample_fmt</i> <b>(</b><i>decoding,audio</i><b>)</b>
 </dt><dd>Set sample format audio decoders should prefer. Default value is <tt>&quot;none&quot;</tt>.
 </dd><dt><b>pkt_timebase</b> <i>rational number</i>
-</dt><dd></dd><dt><b>sub_charenc</b> <i>encoding</i> <b>(</b><i>decoding,subtitles</i><b>)</b>
+</dt><dt><b>sub_charenc</b> <i>encoding</i> <b>(</b><i>decoding,subtitles</i><b>)</b>
 </dt><dd>Set the input subtitles character encoding.
 </dd><dt><b>field_order</b> <i>field_order</i> <b>(</b><i>video</i><b>)</b>
 </dt><dd>Set/override the field order of the video. Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>progressive</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>progressive</b>
 </dt><dd>Progressive video
 </dd><dt><b>tt</b>
 </dt><dd>Interlaced video, top field coded and displayed first
@@ -2293,7 +2294,7 @@ ffserver - ffserver video server
 </dd><dt><b>tb</b>
 </dt><dd>Interlaced video, top coded first, bottom displayed first
 </dd><dt><b>bt</b>
-</dt><dd>Interlaced video, bottom coded first, top displayed first</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>skip_alpha</b> <i>bool</i> <b>(</b><i>decoding,video</i><b>)</b>
+</dt><dd>Interlaced video, bottom coded first, top displayed first</dd></dl></dl><dl COMPACT></dl><dt><b>skip_alpha</b> <i>bool</i> <b>(</b><i>decoding,video</i><b>)</b>
 </dt><dd>Set to 1 to disable processing alpha (transparency). This works like the <b>gray</b> flag in the <b>flags</b> option which skips chroma information instead of alpha. Default is 0.
 </dd><dt><b>codec_whitelist</b> <i>list</i> <b>(</b><i>input</i><b>)</b>
 </dt><dd>``,'' separated list of allowed decoders. By default all are allowed.
@@ -2322,12 +2323,12 @@ ffserver - ffserver video server
  <i>Options</i>
 <dl COMPACT><dt><b>top</b> <i>top_field_first</i>
 </dt><dd>Specify the assumed field type of the input video.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>-1</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>-1</b>
 </dt><dd>the video is assumed to be progressive (default)
 </dd><dt><b>0</b>
 </dt><dd>bottom-field-first is assumed
 </dd><dt><b>1</b>
-</dt><dd>top-field-first is assumed</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h2>Audio Decoders</h2>A description of some of the currently available audio decoders follows.
+</dt><dd>top-field-first is assumed</dd></dl></dl><dl COMPACT></dl></dl><h2>Audio Decoders</h2>A description of some of the currently available audio decoders follows.
 <h3>ac3</h3>AC-3 audio decoder. 
 
  This decoder implements part of ATSC A/52:2010 and ETSI TS 102 366, as well as the undocumented RealAudio 3 (a.k.a. dnet). 
@@ -2335,12 +2336,12 @@ ffserver - ffserver video server
  <i></i><i>AC-3</i><i> Decoder Options</i>
 <dl COMPACT><dt><b>-drc_scale</b> <i>value</i>
 </dt><dd>Dynamic Range Scale Factor. The factor to apply to dynamic range values from the AC-3 stream. This factor is applied exponentially. There are 3 notable scale factor ranges:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>drc_scale == 0</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>drc_scale == 0</b>
 </dt><dd>DRC disabled. Produces full range audio.
 </dd><dt><b>0 &lt; drc_scale &lt;= 1</b>
 </dt><dd>DRC enabled. Applies a fraction of the stream DRC value. Audio reproduction is between full range and full compression.
 </dd><dt><b>drc_scale &gt; 1</b>
-</dt><dd>DRC enabled. Applies drc_scale asymmetrically. Loud sounds are fully compressed. Soft sounds are enhanced.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>flac</h3>FLAC audio decoder. 
+</dt><dd>DRC enabled. Applies drc_scale asymmetrically. Loud sounds are fully compressed. Soft sounds are enhanced.</dd></dl></dl><dl COMPACT></dl></dl><h3>flac</h3>FLAC audio decoder. 
 
  This decoder aims to implement the complete FLAC specification from Xiph. 
 
@@ -2382,12 +2383,12 @@ ffserver - ffserver video server
  An FFmpeg native decoder for Opus exists, so users can decode Opus without this library.
 <h2>Subtitles Decoders</h2><h3>dvbsub</h3><i>Options</i>
 <dl COMPACT><dt><b>compute_clut</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>-1</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>-1</b>
 </dt><dd>Compute clut if no matching CLUT is in the stream.
 </dd><dt><b>0</b>
 </dt><dd>Never compute CLUT
 </dd><dt><b>1</b>
-</dt><dd>Always compute CLUT and override the one provided in the stream.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>dvb_substream</b>
+</dt><dd>Always compute CLUT and override the one provided in the stream.</dd></dl></dl><dl COMPACT></dl><dt><b>dvb_substream</b>
 </dt><dd>Selects the dvb substream, or all substreams if -1 which is default.</dd></dl><h3>dvdsub</h3>This codec decodes the bitmap subtitles used in DVDs; the same subtitles can also be found in VobSub file pairs and in some Matroska files. 
 
  <i>Options</i>
@@ -2438,7 +2439,7 @@ ffserver - ffserver video server
 </dt><dd>Set cutoff frequency. If unspecified will allow the encoder to dynamically adjust the cutoff to improve clarity on low bitrates.
 </dd><dt><b>aac_coder</b>
 </dt><dd>Set AAC encoder coding method. Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>twoloop</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>twoloop</b>
 </dt><dd>Two loop searching (TLS) method. 
  This method first sets quantizers depending on band thresholds and then tries to find an optimal combination by adding or subtracting a specific value from all quantizers and adjusting some individual quantizer a little. Will tune itself based on whether <b>aac_is</b>, <b>aac_ms</b> and <b>aac_pns</b> are enabled. This is the default choice for a coder.
 </dd><dt><b>anmr</b>
@@ -2446,7 +2447,7 @@ ffserver - ffserver video server
  This is an experimental coder which currently produces a lower quality, is more unstable and is slower than the default twoloop coder but has potential. Currently has no support for the <b>aac_is</b> or <b>aac_pns</b> options. Not currently recommended.
 </dd><dt><b>fast</b>
 </dt><dd>Constant quantizer method. 
- This method sets a constant quantizer for all bands. This is the fastest of all the methods and has no rate control or support for <b>aac_is</b> or <b>aac_pns</b>. Not recommended.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>aac_ms</b>
+ This method sets a constant quantizer for all bands. This is the fastest of all the methods and has no rate control or support for <b>aac_is</b> or <b>aac_pns</b>. Not recommended.</dd></dl></dl><dl COMPACT></dl><dt><b>aac_ms</b>
 </dt><dd>Sets mid/side coding mode. The default value of ``auto'' will automatically use M/S with bands which will benefit from such coding. Can be forced for all bands using the value ``enable'', which is mainly useful for debugging or disabled using ``disable''.
 </dd><dt><b>aac_is</b>
 </dt><dd>Sets intensity stereo coding tool usage. By default, it's enabled and will automatically toggle IS for similar pairs of stereo bands if it's beneficial. Can be disabled for debugging by setting the value to ``disable''.
@@ -2460,7 +2461,7 @@ ffserver - ffserver video server
 </dt><dd>Enables the use of a more traditional style of prediction where the spectral coefficients transmitted are replaced by the difference of the current coefficients minus the previous ``predicted'' coefficients. In theory and sometimes in practice this can improve quality for low to mid bitrate audio. This option implies the aac_main profile and is incompatible with aac_ltp.
 </dd><dt><b>profile</b>
 </dt><dd>Sets the encoding profile, possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>aac_low</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>aac_low</b>
 </dt><dd>The default, AAC ``Low-complexity'' profile. Is the most compatible and produces decent quality.
 </dd><dt><b>mpeg2_aac_low</b>
 </dt><dd>Equivalent to <tt>&quot;-profile:a aac_low -aac_pns 0&quot;</tt>. PNS was introduced with the MPEG4 specifications.
@@ -2479,37 +2480,37 @@ ffserver - ffserver video server
 
  These parameters are described in detail in several publicly-available documents.
 <dl COMPACT><dt>*&lt;&lt;<b><a rel="nofollow" HREF="http://www.atsc.org/cms/standards/a_52-2010.pdf">http://www.atsc.org/cms/standards/a_52-2010.pdf</a></b>&gt;&gt;
-</dt><dd></dd><dt>*&lt;&lt;<b><a rel="nofollow" HREF="http://www.atsc.org/cms/standards/a_54a_with_corr_1.pdf">http://www.atsc.org/cms/standards/a_54a_with_corr_1.pdf</a></b>&gt;&gt;
-</dt><dd></dd><dt>*&lt;&lt;<b><a rel="nofollow" HREF="http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/18_Metadata.Guide.pdf">http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/18_Metadata.Guide.pdf</a></b>&gt;&gt;
-</dt><dd></dd><dt>*&lt;&lt;<b><a rel="nofollow" HREF="http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/46_DDEncodingGuidelines.pdf">http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/46_DDEncodingGuidelines.pdf</a></b>&gt;&gt;
-</dt><dd></dd></dl>
+</dt><dt>*&lt;&lt;<b><a rel="nofollow" HREF="http://www.atsc.org/cms/standards/a_54a_with_corr_1.pdf">http://www.atsc.org/cms/standards/a_54a_with_corr_1.pdf</a></b>&gt;&gt;
+</dt><dt>*&lt;&lt;<b><a rel="nofollow" HREF="http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/18_Metadata.Guide.pdf">http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/18_Metadata.Guide.pdf</a></b>&gt;&gt;
+</dt><dt>*&lt;&lt;<b><a rel="nofollow" HREF="http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/46_DDEncodingGuidelines.pdf">http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/46_DDEncodingGuidelines.pdf</a></b>&gt;&gt;
+</dt></dl>
  
 
  Metadata Control Options
 <dl COMPACT><dt><b>-per_frame_metadata</b> <i>boolean</i>
 </dt><dd>Allow Per-Frame Metadata. Specifies if the encoder should check for changing metadata for each frame.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0</b>
 </dt><dd>The metadata values set at initialization will be used for every frame in the stream. (default)
 </dd><dt><b>1</b>
-</dt><dd>Metadata values can be changed before encoding each frame.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>Metadata values can be changed before encoding each frame.</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  Downmix Levels
 <dl COMPACT><dt><b>-center_mixlev</b> <i>level</i>
 </dt><dd>Center Mix Level. The amount of gain the decoder should apply to the center channel when downmixing to stereo. This field will only be written to the bitstream if a center channel is present. The value is specified as a scale factor. There are 3 valid values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0.707</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0.707</b>
 </dt><dd>Apply -3dB gain
 </dd><dt><b>0.595</b>
 </dt><dd>Apply -4.5dB gain (default)
 </dd><dt><b>0.500</b>
-</dt><dd>Apply -6dB gain</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>-surround_mixlev</b> <i>level</i>
+</dt><dd>Apply -6dB gain</dd></dl></dl><dl COMPACT></dl><dt><b>-surround_mixlev</b> <i>level</i>
 </dt><dd>Surround Mix Level. The amount of gain the decoder should apply to the surround channel(s) when downmixing to stereo. This field will only be written to the bitstream if one or more surround channels are present. The value is specified as a scale factor. There are 3 valid values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0.707</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0.707</b>
 </dt><dd>Apply -3dB gain
 </dd><dt><b>0.500</b>
 </dt><dd>Apply -6dB gain (default)
 </dd><dt><b>0.000</b>
-</dt><dd>Silence Surround Channel(s)</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>Silence Surround Channel(s)</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  Audio Production Information 
@@ -2519,45 +2520,45 @@ ffserver - ffserver video server
 </dt><dd>Mixing Level. Specifies peak sound pressure level (SPL) in the production environment when the mix was mastered. Valid values are 80 to 111, or -1 for unknown or not indicated. The default value is -1, but that value cannot be used if the Audio Production Information is written to the bitstream. Therefore, if the <tt>&quot;room_type&quot;</tt> option is not the default value, the <tt>&quot;mixing_level&quot;</tt> option must not be -1.
 </dd><dt><b>-room_type</b> <i>type</i>
 </dt><dd>Room Type. Describes the equalization used during the final mixing session at the studio or on the dubbing stage. A large room is a dubbing stage with the industry standard X-curve equalization; a small room has flat equalization. This field will not be written to the bitstream if both the <tt>&quot;mixing_level&quot;</tt> option and the <tt>&quot;room_type&quot;</tt> option have the default values.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0</b>
-</dt><dd></dd><dt><b>notindicated</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0</b>
+</dt><dt><b>notindicated</b>
 </dt><dd>Not Indicated (default)
 </dd><dt><b>1</b>
-</dt><dd></dd><dt><b>large</b>
+</dt><dt><b>large</b>
 </dt><dd>Large Room
 </dd><dt><b>2</b>
-</dt><dd></dd><dt><b>small</b>
-</dt><dd>Small Room</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dt><b>small</b>
+</dt><dd>Small Room</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  Other Metadata Options
 <dl COMPACT><dt><b>-copyright</b> <i>boolean</i>
 </dt><dd>Copyright Indicator. Specifies whether a copyright exists for this audio.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0</b>
-</dt><dd></dd><dt><b>off</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0</b>
+</dt><dt><b>off</b>
 </dt><dd>No Copyright Exists (default)
 </dd><dt><b>1</b>
-</dt><dd></dd><dt><b>on</b>
-</dt><dd>Copyright Exists</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>-dialnorm</b> <i>value</i>
+</dt><dt><b>on</b>
+</dt><dd>Copyright Exists</dd></dl></dl><dl COMPACT></dl><dt><b>-dialnorm</b> <i>value</i>
 </dt><dd>Dialogue Normalization. Indicates how far the average dialogue level of the program is below digital 100% full scale (0 dBFS). This parameter determines a level shift during audio reproduction that sets the average volume of the dialogue to a preset level. The goal is to match volume level between program sources. A value of -31dB will result in no volume level change, relative to the source volume, during audio reproduction. Valid values are whole numbers in the range -31 to -1, with -31 being the default.
 </dd><dt><b>-dsur_mode</b> <i>mode</i>
 </dt><dd>Dolby Surround Mode. Specifies whether the stereo signal uses Dolby Surround (Pro Logic). This field will only be written to the bitstream if the audio stream is stereo. Using this option does <b>NOT</b> mean the encoder will actually apply Dolby Surround processing.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0</b>
-</dt><dd></dd><dt><b>notindicated</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0</b>
+</dt><dt><b>notindicated</b>
 </dt><dd>Not Indicated (default)
 </dd><dt><b>1</b>
-</dt><dd></dd><dt><b>off</b>
+</dt><dt><b>off</b>
 </dt><dd>Not Dolby Surround Encoded
 </dd><dt><b>2</b>
-</dt><dd></dd><dt><b>on</b>
-</dt><dd>Dolby Surround Encoded</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>-original</b> <i>boolean</i>
+</dt><dt><b>on</b>
+</dt><dd>Dolby Surround Encoded</dd></dl></dl><dl COMPACT></dl><dt><b>-original</b> <i>boolean</i>
 </dt><dd>Original Bit Stream Indicator. Specifies whether this audio is from the original source and not a copy.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0</b>
-</dt><dd></dd><dt><b>off</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0</b>
+</dt><dt><b>off</b>
 </dt><dd>Not Original Source
 </dd><dt><b>1</b>
-</dt><dd></dd><dt><b>on</b>
-</dt><dd>Original Source (default)</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dt><b>on</b>
+</dt><dd>Original Source (default)</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  <i>Extended Bitstream Information</i> 
@@ -2567,17 +2568,17 @@ ffserver - ffserver video server
  Extended Bitstream Information - Part 1
 <dl COMPACT><dt><b>-dmix_mode</b> <i>mode</i>
 </dt><dd>Preferred Stereo Downmix Mode. Allows the user to select either Lt/Rt (Dolby Surround) or Lo/Ro (normal stereo) as the preferred stereo downmix mode.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0</b>
-</dt><dd></dd><dt><b>notindicated</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0</b>
+</dt><dt><b>notindicated</b>
 </dt><dd>Not Indicated (default)
 </dd><dt><b>1</b>
-</dt><dd></dd><dt><b>ltrt</b>
+</dt><dt><b>ltrt</b>
 </dt><dd>Lt/Rt Downmix Preferred
 </dd><dt><b>2</b>
-</dt><dd></dd><dt><b>loro</b>
-</dt><dd>Lo/Ro Downmix Preferred</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>-ltrt_cmixlev</b> <i>level</i>
+</dt><dt><b>loro</b>
+</dt><dd>Lo/Ro Downmix Preferred</dd></dl></dl><dl COMPACT></dl><dt><b>-ltrt_cmixlev</b> <i>level</i>
 </dt><dd>Lt/Rt Center Mix Level. The amount of gain the decoder should apply to the center channel when downmixing to stereo in Lt/Rt mode.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>1.414</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>1.414</b>
 </dt><dd>Apply +3dB gain
 </dd><dt><b>1.189</b>
 </dt><dd>Apply +1.5dB gain
@@ -2592,9 +2593,9 @@ ffserver - ffserver video server
 </dd><dt><b>0.500</b>
 </dt><dd>Apply -6.0dB gain
 </dd><dt><b>0.000</b>
-</dt><dd>Silence Center Channel</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>-ltrt_surmixlev</b> <i>level</i>
+</dt><dd>Silence Center Channel</dd></dl></dl><dl COMPACT></dl><dt><b>-ltrt_surmixlev</b> <i>level</i>
 </dt><dd>Lt/Rt Surround Mix Level. The amount of gain the decoder should apply to the surround channel(s) when downmixing to stereo in Lt/Rt mode.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0.841</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0.841</b>
 </dt><dd>Apply -1.5dB gain
 </dd><dt><b>0.707</b>
 </dt><dd>Apply -3.0dB gain
@@ -2603,9 +2604,9 @@ ffserver - ffserver video server
 </dd><dt><b>0.500</b>
 </dt><dd>Apply -6.0dB gain (default)
 </dd><dt><b>0.000</b>
-</dt><dd>Silence Surround Channel(s)</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>-loro_cmixlev</b> <i>level</i>
+</dt><dd>Silence Surround Channel(s)</dd></dl></dl><dl COMPACT></dl><dt><b>-loro_cmixlev</b> <i>level</i>
 </dt><dd>Lo/Ro Center Mix Level. The amount of gain the decoder should apply to the center channel when downmixing to stereo in Lo/Ro mode.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>1.414</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>1.414</b>
 </dt><dd>Apply +3dB gain
 </dd><dt><b>1.189</b>
 </dt><dd>Apply +1.5dB gain
@@ -2620,9 +2621,9 @@ ffserver - ffserver video server
 </dd><dt><b>0.500</b>
 </dt><dd>Apply -6.0dB gain
 </dd><dt><b>0.000</b>
-</dt><dd>Silence Center Channel</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>-loro_surmixlev</b> <i>level</i>
+</dt><dd>Silence Center Channel</dd></dl></dl><dl COMPACT></dl><dt><b>-loro_surmixlev</b> <i>level</i>
 </dt><dd>Lo/Ro Surround Mix Level. The amount of gain the decoder should apply to the surround channel(s) when downmixing to stereo in Lo/Ro mode.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0.841</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0.841</b>
 </dt><dd>Apply -1.5dB gain
 </dd><dt><b>0.707</b>
 </dt><dd>Apply -3.0dB gain
@@ -2631,38 +2632,38 @@ ffserver - ffserver video server
 </dd><dt><b>0.500</b>
 </dt><dd>Apply -6.0dB gain (default)
 </dd><dt><b>0.000</b>
-</dt><dd>Silence Surround Channel(s)</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>Silence Surround Channel(s)</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  Extended Bitstream Information - Part 2
 <dl COMPACT><dt><b>-dsurex_mode</b> <i>mode</i>
 </dt><dd>Dolby Surround EX Mode. Indicates whether the stream uses Dolby Surround EX (7.1 matrixed to 5.1). Using this option does <b>NOT</b> mean the encoder will actually apply Dolby Surround EX processing.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0</b>
-</dt><dd></dd><dt><b>notindicated</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0</b>
+</dt><dt><b>notindicated</b>
 </dt><dd>Not Indicated (default)
 </dd><dt><b>1</b>
-</dt><dd></dd><dt><b>on</b>
+</dt><dt><b>on</b>
 </dt><dd>Dolby Surround EX Off
 </dd><dt><b>2</b>
-</dt><dd></dd><dt><b>off</b>
-</dt><dd>Dolby Surround EX On</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>-dheadphone_mode</b> <i>mode</i>
+</dt><dt><b>off</b>
+</dt><dd>Dolby Surround EX On</dd></dl></dl><dl COMPACT></dl><dt><b>-dheadphone_mode</b> <i>mode</i>
 </dt><dd>Dolby Headphone Mode. Indicates whether the stream uses Dolby Headphone encoding (multi-channel matrixed to 2.0 for use with headphones). Using this option does <b>NOT</b> mean the encoder will actually apply Dolby Headphone processing.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0</b>
-</dt><dd></dd><dt><b>notindicated</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0</b>
+</dt><dt><b>notindicated</b>
 </dt><dd>Not Indicated (default)
 </dd><dt><b>1</b>
-</dt><dd></dd><dt><b>on</b>
+</dt><dt><b>on</b>
 </dt><dd>Dolby Headphone Off
 </dd><dt><b>2</b>
-</dt><dd></dd><dt><b>off</b>
-</dt><dd>Dolby Headphone On</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>-ad_conv_type</b> <i>type</i>
+</dt><dt><b>off</b>
+</dt><dd>Dolby Headphone On</dd></dl></dl><dl COMPACT></dl><dt><b>-ad_conv_type</b> <i>type</i>
 </dt><dd>A/D Converter Type. Indicates whether the audio has passed through HDCD A/D conversion.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0</b>
-</dt><dd></dd><dt><b>standard</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0</b>
+</dt><dt><b>standard</b>
 </dt><dd>Standard A/D Converter (default)
 </dd><dt><b>1</b>
-</dt><dd></dd><dt><b>hdcd</b>
-</dt><dd>HDCD A/D Converter</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dt><b>hdcd</b>
+</dt><dd>HDCD A/D Converter</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  <i>Other </i><i>AC-3</i><i> Encoding Options</i>
@@ -2677,19 +2678,19 @@ ffserver - ffserver video server
  These options are only valid for the floating-point encoder and do not exist for the fixed-point encoder due to the corresponding features not being implemented in fixed-point.
 <dl COMPACT><dt><b>-channel_coupling</b> <i>boolean</i>
 </dt><dd>Enables/Disables use of channel coupling, which is an optional AC-3 feature that increases quality by combining high frequency information from multiple channels into a single channel. The per-channel high frequency information is sent with less accuracy in both the frequency and time domains. This allows more bits to be used for lower frequencies while preserving enough information to reconstruct the high frequencies. This option is enabled by default for the floating-point encoder and should generally be left as enabled except for testing purposes or to increase encoding speed.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>-1</b>
-</dt><dd></dd><dt><b>auto</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>-1</b>
+</dt><dt><b>auto</b>
 </dt><dd>Selected by Encoder (default)
 </dd><dt><b>0</b>
-</dt><dd></dd><dt><b>off</b>
+</dt><dt><b>off</b>
 </dt><dd>Disable Channel Coupling
 </dd><dt><b>1</b>
-</dt><dd></dd><dt><b>on</b>
-</dt><dd>Enable Channel Coupling</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>-cpl_start_band</b> <i>number</i>
+</dt><dt><b>on</b>
+</dt><dd>Enable Channel Coupling</dd></dl></dl><dl COMPACT></dl><dt><b>-cpl_start_band</b> <i>number</i>
 </dt><dd>Coupling Start Band. Sets the channel coupling start band, from 1 to 15. If a value higher than the bandwidth is used, it will be reduced to 1 less than the coupling end band. If <i>auto</i> is used, the start band will be determined by the encoder based on the bit rate, sample rate, and channel layout. This option has no effect if channel coupling is disabled.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>-1</b>
-</dt><dd></dd><dt><b>auto</b>
-</dt><dd>Selected by Encoder (default)</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>flac</h3>FLAC (Free Lossless Audio Codec) Encoder 
+</dd><dl COMPACT><dl COMPACT><dt><b>-1</b>
+</dt><dt><b>auto</b>
+</dt><dd>Selected by Encoder (default)</dd></dl></dl><dl COMPACT></dl></dl><h3>flac</h3>FLAC (Free Lossless Audio Codec) Encoder 
 
  <i>Options</i> 
 
@@ -2702,36 +2703,36 @@ ffserver - ffserver video server
 </dt><dd>Sets the LPC coefficient precision, valid values are from 1 to 15, 15 is the default.
 </dd><dt><b>lpc_type</b>
 </dt><dd>Sets the first stage LPC algorithm
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
 </dt><dd>LPC is not used
 </dd><dt><b>fixed</b>
 </dt><dd>fixed LPC coefficients
 </dd><dt><b>levinson</b>
-</dt><dd></dd><dt><b>cholesky</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>lpc_passes</b>
+</dt><dt><b>cholesky</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>lpc_passes</b>
 </dt><dd>Number of passes to use for Cholesky factorization during LPC analysis
 </dd><dt><b>min_partition_order</b>
 </dt><dd>The minimum partition order
 </dd><dt><b>max_partition_order</b>
 </dt><dd>The maximum partition order
 </dd><dt><b>prediction_order_method</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>estimation</b>
-</dt><dd></dd><dt><b>2level</b>
-</dt><dd></dd><dt><b>4level</b>
-</dt><dd></dd><dt><b>8level</b>
-</dt><dd></dd><dt><b>search</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>estimation</b>
+</dt><dt><b>2level</b>
+</dt><dt><b>4level</b>
+</dt><dt><b>8level</b>
+</dt><dt><b>search</b>
 </dt><dd>Bruteforce search
 </dd><dt><b>log</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>ch_mode</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>ch_mode</b>
 </dt><dd>Channel mode
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>auto</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>auto</b>
 </dt><dd>The mode is chosen automatically for each frame
 </dd><dt><b>indep</b>
 </dt><dd>Channels are independently coded
 </dd><dt><b>left_side</b>
-</dt><dd></dd><dt><b>right_side</b>
-</dt><dd></dd><dt><b>mid_side</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>exact_rice_parameters</b>
+</dt><dt><b>right_side</b>
+</dt><dt><b>mid_side</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>exact_rice_parameters</b>
 </dt><dd>Chooses if rice parameters are calculated exactly or approximately. if set to 1 then they are chosen exactly, which slows the code down slightly and improves compression slightly.
 </dd><dt><b>multi_dim_quant</b>
 </dt><dd>Multi Dimensional Quantization. If set to 1 then a 2nd stage LPC algorithm is applied after the first stage to finetune the coefficients. This is quite slow and slightly improves compression.</dd></dl><h3>opus</h3>Opus encoder. 
@@ -2773,7 +2774,7 @@ ffserver - ffserver video server
 </dd><dt><b>profile</b>
 </dt><dd>Set audio profile. 
  The following profiles are recognized:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>aac_low</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>aac_low</b>
 </dt><dd>Low Complexity AAC (LC)
 </dd><dt><b>aac_he</b>
 </dt><dd>High Efficiency AAC (HE-AAC)
@@ -2795,7 +2796,7 @@ ffserver - ffserver video server
 </dd><dt><b>signaling</b>
 </dt><dd>Set SBR/PS signaling style. 
  It can assume one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>default</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>default</b>
 </dt><dd>choose signaling implicitly (explicit hierarchical by default, implicit if global header is disabled)
 </dd><dt><b>implicit</b>
 </dt><dd>implicit backwards compatible signaling
@@ -2818,7 +2819,7 @@ ffserver - ffserver video server
  Currently only the <b>aac_low</b> profile supports VBR encoding. 
 
  VBR modes 1-5 correspond to roughly the following average bit rates:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>1</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>1</b>
 </dt><dd>32 kbps/channel
 </dd><dt><b>2</b>
 </dt><dd>40 kbps/channel
@@ -2866,15 +2867,15 @@ ffserver - ffserver video server
  <i>Options</i>
 <dl COMPACT><dt><b>b</b>
 </dt><dd>Set bitrate in bits per second. Only the following bitrates are supported, otherwise libavcodec will round to the nearest valid bitrate.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>4750</b>
-</dt><dd></dd><dt><b>5150</b>
-</dt><dd></dd><dt><b>5900</b>
-</dt><dd></dd><dt><b>6700</b>
-</dt><dd></dd><dt><b>7400</b>
-</dt><dd></dd><dt><b>7950</b>
-</dt><dd></dd><dt><b>10200</b>
-</dt><dd></dd><dt><b>12200</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>dtx</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>4750</b>
+</dt><dt><b>5150</b>
+</dt><dt><b>5900</b>
+</dt><dt><b>6700</b>
+</dt><dt><b>7400</b>
+</dt><dt><b>7950</b>
+</dt><dt><b>10200</b>
+</dt><dt><b>12200</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>dtx</b>
 </dt><dd>Allow discontinuous transmission (generate comfort noise) when set to 1. The default value is 0 (disabled).</dd></dl><h3>libopus</h3>libopus Opus Interactive Audio Codec encoder wrapper. 
 
  Requires the presence of the libopus headers and library during configuration. You need to explicitly configure the build with <tt>&quot;--enable-libopus&quot;</tt>. 
@@ -2886,12 +2887,12 @@ ffserver - ffserver video server
 </dt><dd>Set the bit rate in bits/s. FFmpeg's <b>b</b> option is expressed in bits/s, while <b>opusenc</b>'s <b>bitrate</b> in kilobits/s.
 </dd><dt><b>vbr (</b><i>vbr</i><b>,</b> <i>hard-cbr</i><b>, and</b> <i>cvbr</i><b>)</b>
 </dt><dd>Set VBR mode. The FFmpeg <b>vbr</b> option has the following valid arguments, with the <b>opusenc</b> equivalent options in parentheses:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>off (</b><i>hard-cbr</i><b>)</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>off (</b><i>hard-cbr</i><b>)</b>
 </dt><dd>Use constant bit rate encoding.
 </dd><dt><b>on (</b><i>vbr</i><b>)</b>
 </dt><dd>Use variable bit rate encoding (the default).
 </dd><dt><b>constrained (</b><i>cvbr</i><b>)</b>
-</dt><dd>Use constrained variable bit rate encoding.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>compression_level (</b><i>comp</i><b>)</b>
+</dt><dd>Use constrained variable bit rate encoding.</dd></dl></dl><dl COMPACT></dl><dt><b>compression_level (</b><i>comp</i><b>)</b>
 </dt><dd>Set encoding algorithm complexity. Valid options are integers in the 0-10 range. 0 gives the fastest encodes but lower quality, while 10 gives the highest quality but slowest encoding. The default is 10.
 </dd><dt><b>frame_duration (</b><i>framesize</i><b>)</b>
 </dt><dd>Set maximum frame size, or duration of a frame in milliseconds. The argument must be exactly the following: 2.5, 5, 10, 20, 40, 60. Smaller frame sizes achieve lower latency but less quality at a given bitrate. Sizes greater than 20ms are only interesting at fairly low bitrates. The default is 20ms.
@@ -2899,12 +2900,12 @@ ffserver - ffserver video server
 </dt><dd>Set expected packet loss percentage. The default is 0.
 </dd><dt><b>application (N.A.)</b>
 </dt><dd>Set intended application type. Valid options are listed below:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>voip</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>voip</b>
 </dt><dd>Favor improved speech intelligibility.
 </dd><dt><b>audio</b>
 </dt><dd>Favor faithfulness to the input (the default).
 </dd><dt><b>lowdelay</b>
-</dt><dd>Restrict to only the lowest delay modes.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>cutoff (N.A.)</b>
+</dt><dd>Restrict to only the lowest delay modes.</dd></dl></dl><dl COMPACT></dl><dt><b>cutoff (N.A.)</b>
 </dt><dd>Set cutoff bandwidth in Hz. The argument must be exactly one of the following: 4000, 6000, 8000, 12000, or 20000, corresponding to narrowband, mediumband, wideband, super wideband, and fullband respectively. The default is 0 (cutoff disabled).
 </dd><dt><b>mapping_family (</b><i>mapping_family</i><b>)</b>
 </dt><dd>Set channel mapping family to be used by the encoder. The default value of -1 uses mapping family 0 for mono and stereo inputs, and mapping family 1 otherwise. The default also disables the surround masking and LFE bandwidth optimzations in libopus, and requires that the input contains 8 channels or fewer. 
@@ -2938,7 +2939,7 @@ ffserver - ffserver video server
 </dt><dd>Set quality for experimental VBR support. Maximum value range is from -50 to 50, useful range is from -10 to 10. The higher the value, the better the quality. This option is valid only using the <b>ffmpeg</b> command-line tool. For library interface users, use <b>global_quality</b>.
 </dd><dt><b>mode (</b><i>--mode</i><b>)</b>
 </dt><dd>Set the mode of the resulting audio. Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>auto</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>auto</b>
 </dt><dd>Choose mode automatically based on the input. This is the default.
 </dd><dt><b>stereo</b>
 </dt><dd>Stereo
@@ -2947,7 +2948,7 @@ ffserver - ffserver video server
 </dd><dt><b>dual_channel</b>
 </dt><dd>Dual channel
 </dd><dt><b>mono</b>
-</dt><dd>Mono</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>psymodel (</b><i>--psyc-mode</i><b>)</b>
+</dt><dd>Mono</dd></dl></dl><dl COMPACT></dl><dt><b>psymodel (</b><i>--psyc-mode</i><b>)</b>
 </dt><dd>Set psychoacoustic model to use in encoding. The argument must be an integer between -1 and 4, inclusive. The higher the value, the better the quality. The default value is 3.
 </dd><dt><b>energy_levels (</b><i>--energy</i><b>)</b>
 </dt><dd>Enable energy levels extensions when set to 1. The default value is 0 (disabled).
@@ -2965,16 +2966,16 @@ ffserver - ffserver video server
  <i>Options</i>
 <dl COMPACT><dt><b>b</b>
 </dt><dd>Set bitrate in bits/s. Only the following bitrates are supported, otherwise libavcodec will round to the nearest valid bitrate.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>6600</b>
-</dt><dd></dd><dt><b>8850</b>
-</dt><dd></dd><dt><b>12650</b>
-</dt><dd></dd><dt><b>14250</b>
-</dt><dd></dd><dt><b>15850</b>
-</dt><dd></dd><dt><b>18250</b>
-</dt><dd></dd><dt><b>19850</b>
-</dt><dd></dd><dt><b>23050</b>
-</dt><dd></dd><dt><b>23850</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>dtx</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>6600</b>
+</dt><dt><b>8850</b>
+</dt><dt><b>12650</b>
+</dt><dt><b>14250</b>
+</dt><dt><b>15850</b>
+</dt><dt><b>18250</b>
+</dt><dt><b>19850</b>
+</dt><dt><b>23050</b>
+</dt><dt><b>23850</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>dtx</b>
 </dt><dd>Allow discontinuous transmission (generate comfort noise) when set to 1. The default value is 0 (disabled).</dd></dl><h3>libvorbis</h3>libvorbis encoder wrapper. 
 
  Requires the presence of the libvorbisenc headers and library during configuration. You need to explicitly configure the build with <tt>&quot;--enable-libvorbis&quot;</tt>. 
@@ -3011,7 +3012,7 @@ ffserver - ffserver video server
 </dt><dd>Default is 32768.
 </dd><dt><b>compression_level</b>
 </dt><dd>Set speed vs. compression tradeoff. Acceptable arguments are listed below:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0 (</b><i>-f</i><b>)</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0 (</b><i>-f</i><b>)</b>
 </dt><dd>Fast mode.
 </dd><dt><b>1</b>
 </dt><dd>Normal (default) settings.
@@ -3021,15 +3022,15 @@ ffserver - ffserver video server
 </dt><dd>Very high quality.
 </dd><dt><b>4-8 (</b><i>-hh -x</i><i></i><i>EXTRAPROC</i><i></i><b>)</b>
 </dt><dd>Same as <b>3</b>, but with extra processing enabled. 
- <b>4</b> is the same as <b>-x2</b> and <b>8</b> is the same as <b>-x6</b>.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>mjpeg</h3>Motion JPEG encoder. 
+ <b>4</b> is the same as <b>-x2</b> and <b>8</b> is the same as <b>-x6</b>.</dd></dl></dl><dl COMPACT></dl></dl><h3>mjpeg</h3>Motion JPEG encoder. 
 
  <i>Options</i>
 <dl COMPACT><dt><b>huffman</b>
 </dt><dd>Set the huffman encoding strategy. Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>default</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>default</b>
 </dt><dd>Use the default huffman tables. This is the default strategy.
 </dd><dt><b>optimal</b>
-</dt><dd>Compute and use optimal huffman tables.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>wavpack</h3>WavPack lossless audio encoder. 
+</dt><dd>Compute and use optimal huffman tables.</dd></dl></dl><dl COMPACT></dl></dl><h3>wavpack</h3>WavPack lossless audio encoder. 
 
  This is a libavcodec-native WavPack encoder. There is also an encoder based on libwavpack, but there is virtually no reason to use that encoder. 
 
@@ -3052,34 +3053,34 @@ ffserver - ffserver video server
  Private options
 <dl COMPACT><dt><b>joint_stereo (</b><i>-j</i><b>)</b>
 </dt><dd>Set whether to enable joint stereo. Valid values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>on (</b><i>1</i><b>)</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>on (</b><i>1</i><b>)</b>
 </dt><dd>Force mid/side audio encoding.
 </dd><dt><b>off (</b><i>0</i><b>)</b>
 </dt><dd>Force left/right audio encoding.
 </dd><dt><b>auto</b>
-</dt><dd>Let the encoder decide automatically.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>optimize_mono</b>
+</dt><dd>Let the encoder decide automatically.</dd></dl></dl><dl COMPACT></dl><dt><b>optimize_mono</b>
 </dt><dd>Set whether to enable optimization for mono. This option is only effective for non-mono streams. Available values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>on</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>on</b>
 </dt><dd>enabled
 </dd><dt><b>off</b>
-</dt><dd>disabled</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h2>Video Encoders</h2>A description of some of the currently available video encoders follows.
+</dt><dd>disabled</dd></dl></dl><dl COMPACT></dl></dl><h2>Video Encoders</h2>A description of some of the currently available video encoders follows.
 <h3>Hap</h3>Vidvox Hap video encoder. 
 
  <i>Options</i>
 <dl COMPACT><dt><b>format</b> <i>integer</i>
 </dt><dd>Specifies the Hap format to encode.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>hap</b>
-</dt><dd></dd><dt><b>hap_alpha</b>
-</dt><dd></dd><dt><b>hap_q</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default value is <b>hap</b>.</dd></dl><dt><b>chunks</b> <i>integer</i>
+</dd><dl COMPACT><dl COMPACT><dt><b>hap</b>
+</dt><dt><b>hap_alpha</b>
+</dt><dt><b>hap_q</b>
+</dt></dl></dl><dl COMPACT><dd>Default value is <b>hap</b>.</dd></dl><dt><b>chunks</b> <i>integer</i>
 </dt><dd>Specifies the number of chunks to split frames into, between 1 and 64. This permits multithreaded decoding of large frames, potentially at the cost of data-rate. The encoder may modify this value to divide frames evenly. 
 
  Default value is <i>1</i>.
 </dd><dt><b>compressor</b> <i>integer</i>
 </dt><dd>Specifies the second-stage compressor to use. If set to <b>none</b>, <b>chunks</b> will be limited to 1, as chunked uncompressed frames offer no benefit.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
-</dt><dd></dd><dt><b>snappy</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default value is <b>snappy</b>.</dd></dl></dl><h3>jpeg2000</h3>The native jpeg 2000 encoder is lossy by default, the <tt>&quot;-q:v&quot;</tt> option can be used to set the encoding quality. Lossless encoding can be selected with <tt>&quot;-pred 1&quot;</tt>. 
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
+</dt><dt><b>snappy</b>
+</dt></dl></dl><dl COMPACT><dd>Default value is <b>snappy</b>.</dd></dl></dl><h3>jpeg2000</h3>The native jpeg 2000 encoder is lossy by default, the <tt>&quot;-q:v&quot;</tt> option can be used to set the encoding quality. Lossless encoding can be selected with <tt>&quot;-pred 1&quot;</tt>. 
 
  <i>Options</i>
 <dl COMPACT><dt><b>format</b>
@@ -3112,7 +3113,7 @@ ffserver - ffserver video server
 </dt><dd>Set the number of slices, used in parallelized encoding. Default value is 0. This is only used when <b>slice_mode</b> is set to <b>fixed</b>.
 </dd><dt><b>slice_mode</b>
 </dt><dd>Set slice mode. Can assume one of the following possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>fixed</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>fixed</b>
 </dt><dd>a fixed number of slices
 </dd><dt><b>rowmb</b>
 </dt><dd>one slice per row of macroblocks
@@ -3169,10 +3170,10 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>b (</b><i>target-bitrate</i><b>)</b>
 </dt><dd>Set bitrate in bits/s. Note that FFmpeg's <b>b</b> option is expressed in bits/s, while <b>vpxenc</b>'s <b>target-bitrate</b> is in kilobits/s.
 </dd><dt><b>g (</b><i>kf-max-dist</i><b>)</b>
-</dt><dd></dd><dt><b>keyint_min (</b><i>kf-min-dist</i><b>)</b>
-</dt><dd></dd><dt><b>qmin (</b><i>min-q</i><b>)</b>
-</dt><dd></dd><dt><b>qmax (</b><i>max-q</i><b>)</b>
-</dt><dd></dd><dt><b>bufsize (</b><i>buf-sz</i><b>,</b> <i>buf-optimal-sz</i><b>)</b>
+</dt><dt><b>keyint_min (</b><i>kf-min-dist</i><b>)</b>
+</dt><dt><b>qmin (</b><i>min-q</i><b>)</b>
+</dt><dt><b>qmax (</b><i>max-q</i><b>)</b>
+</dt><dt><b>bufsize (</b><i>buf-sz</i><b>,</b> <i>buf-optimal-sz</i><b>)</b>
 </dt><dd>Set ratecontrol buffer size (in bits). Note <b>vpxenc</b>'s options are specified in milliseconds, the libvpx wrapper converts this value as follows: <tt>&quot;buf-sz = bufsize * 1000 / bitrate&quot;</tt>, <tt>&quot;buf-optimal-sz = bufsize * 1000 / bitrate * 5 / 6&quot;</tt>.
 </dd><dt><b>rc_init_occupancy (</b><i>buf-initial-sz</i><b>)</b>
 </dt><dd>Set number of bits which should be loaded into the rc buffer before decoding starts. Note <b>vpxenc</b>'s option is specified in milliseconds, the libvpx wrapper converts this value as follows: <tt>&quot;rc_init_occupancy * 1000 / bitrate&quot;</tt>.
@@ -3181,27 +3182,27 @@ ffserver - ffserver video server
 </dd><dt><b>overshoot-pct</b>
 </dt><dd>Set datarate overshoot (max) percentage of the target bitrate.
 </dd><dt><b>skip_threshold (</b><i>drop-frame</i><b>)</b>
-</dt><dd></dd><dt><b>qcomp (</b><i>bias-pct</i><b>)</b>
-</dt><dd></dd><dt><b>maxrate (</b><i>maxsection-pct</i><b>)</b>
+</dt><dt><b>qcomp (</b><i>bias-pct</i><b>)</b>
+</dt><dt><b>maxrate (</b><i>maxsection-pct</i><b>)</b>
 </dt><dd>Set GOP max bitrate in bits/s. Note <b>vpxenc</b>'s option is specified as a percentage of the target bitrate, the libvpx wrapper converts this value as follows: <tt>&quot;(maxrate * 100 / bitrate)&quot;</tt>.
 </dd><dt><b>minrate (</b><i>minsection-pct</i><b>)</b>
 </dt><dd>Set GOP min bitrate in bits/s. Note <b>vpxenc</b>'s option is specified as a percentage of the target bitrate, the libvpx wrapper converts this value as follows: <tt>&quot;(minrate * 100 / bitrate)&quot;</tt>.
 </dd><dt><b>minrate, maxrate, b</b> <i>end-usage=cbr</i>
 </dt><dd><tt>&quot;(minrate == maxrate == bitrate)&quot;</tt>.
 </dd><dt><b>crf (</b><i>end-usage=cq</i><b>,</b> <i>cq-level</i><b>)</b>
-</dt><dd></dd><dt><b>tune (</b><i>tune</i><b>)</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>psnr (</b><i>psnr</i><b>)</b>
-</dt><dd></dd><dt><b>ssim (</b><i>ssim</i><b>)</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>quality, deadline (</b><i>deadline</i><b>)</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>best</b>
+</dt><dt><b>tune (</b><i>tune</i><b>)</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>psnr (</b><i>psnr</i><b>)</b>
+</dt><dt><b>ssim (</b><i>ssim</i><b>)</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>quality, deadline (</b><i>deadline</i><b>)</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>best</b>
 </dt><dd>Use best quality deadline. Poorly named and quite slow, this option should be avoided as it may give worse quality output than good.
 </dd><dt><b>good</b>
 </dt><dd>Use good quality deadline. This is a good trade-off between speed and quality when used with the <b>cpu-used</b> option.
 </dd><dt><b>realtime</b>
-</dt><dd>Use realtime quality deadline.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>speed, cpu-used (</b><i>cpu-used</i><b>)</b>
+</dt><dd>Use realtime quality deadline.</dd></dl></dl><dl COMPACT></dl><dt><b>speed, cpu-used (</b><i>cpu-used</i><b>)</b>
 </dt><dd>Set quality/speed ratio modifier. Higher values speed up the encode at the cost of quality.
 </dd><dt><b>nr (</b><i>noise-sensitivity</i><b>)</b>
-</dt><dd></dd><dt><b>static-thresh</b>
+</dt><dt><b>static-thresh</b>
 </dt><dd>Set a change threshold on blocks below which they will be skipped by the encoder.
 </dd><dt><b>slices (</b><i>token-parts</i><b>)</b>
 </dt><dd>Note that FFmpeg's <b>slices</b> option gives the total number of partitions, while <b>vpxenc</b>'s <b>token-parts</b> is given as <tt>&quot;log2(partitions)&quot;</tt>.
@@ -3210,7 +3211,7 @@ ffserver - ffserver video server
 </dd><dt><b>force_key_frames</b>
 </dt><dd><tt>&quot;VPX_EFLAG_FORCE_KF&quot;</tt>
 </dd><dt><b>Alternate reference frame related</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>auto-alt-ref</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>auto-alt-ref</b>
 </dt><dd>Enable use of alternate reference frames (2-pass only).
 </dd><dt><b>arnr-max-frames</b>
 </dt><dd>Set altref noise reduction max frame count.
@@ -3219,10 +3220,10 @@ ffserver - ffserver video server
 </dd><dt><b>arnr-strength</b>
 </dt><dd>Set altref noise reduction filter strength.
 </dd><dt><b>rc-lookahead, lag-in-frames (</b><i>lag-in-frames</i><b>)</b>
-</dt><dd>Set number of frames to look ahead for frametype and ratecontrol.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>error-resilient</b>
+</dt><dd>Set number of frames to look ahead for frametype and ratecontrol.</dd></dl></dl><dl COMPACT></dl><dt><b>error-resilient</b>
 </dt><dd>Enable error resiliency features.
 </dd><dt><b>VP9-specific options</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>lossless</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>lossless</b>
 </dt><dd>Enable lossless mode.
 </dd><dt><b>tile-columns</b>
 </dt><dd>Set number of tile columns to use. Note this is given as <tt>&quot;log2(tile_columns)&quot;</tt>. For example, 8 tile columns would be requested by setting the <b>tile-columns</b> option to 3.
@@ -3234,15 +3235,15 @@ ffserver - ffserver video server
 </dt><dd>Set adaptive quantization mode (0: off (default), 1: variance 2: complexity, 3: cyclic refresh, 4: equator360).
 </dd><dt><b>colorspace</b> <i>color-space</i>
 </dt><dd>Set input color space. The VP9 bitstream supports signaling the following colorspaces:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>rgb </b>sRGB
-</dt><dd></dd><dt><b>bt709 </b>bt709
-</dt><dd></dd><dt><b>unspecified </b>unknown
-</dt><dd></dd><dt><b>bt470bg </b>bt601
-</dt><dd></dd><dt><b>smpte170m </b>smpte170
-</dt><dd></dd><dt><b>smpte240m </b>smpte240
-</dt><dd></dd><dt><b>bt2020_ncl </b>bt2020
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>row-mt</b> <i>boolean</i>
-</dt><dd>Enable row based multi-threading.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dd><dl COMPACT><dl COMPACT><dt><b>rgb </b>sRGB
+</dt><dt><b>bt709 </b>bt709
+</dt><dt><b>unspecified </b>unknown
+</dt><dt><b>bt470bg </b>bt601
+</dt><dt><b>smpte170m </b>smpte170
+</dt><dt><b>smpte240m </b>smpte240
+</dt><dt><b>bt2020_ncl </b>bt2020
+</dt></dl></dl><dl COMPACT></dl><dt><b>row-mt</b> <i>boolean</i>
+</dt><dd>Enable row based multi-threading.</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  For more information about libvpx see: &lt;<b><a rel="nofollow" HREF="http://www.webmproject.org/">http://www.webmproject.org/</a></b>&gt;
@@ -3263,7 +3264,7 @@ ffserver - ffserver video server
 </dt><dd>For lossy encoding, this controls image quality, 0 to 100. For lossless encoding, this controls the effort and time spent at compressing more. The default value is 75. Note that for usage via libavcodec, this option is called <i>global_quality</i> and must be multiplied by <i></i><i>FF_QP2LAMBDA</i><i></i>.
 </dd><dt><b>-preset</b> <i>type</i>
 </dt><dd>Configuration preset. This does some automatic settings based on the general type of the image.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
 </dt><dd>Do not use a preset.
 </dd><dt><b>default</b>
 </dt><dd>Use the encoder default.
@@ -3276,7 +3277,7 @@ ffserver - ffserver video server
 </dd><dt><b>icon</b>
 </dt><dd>Small-sized colorful images
 </dd><dt><b>text</b>
-</dt><dd>Text-like</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>libx264, libx264rgb</h3>x264 H.264/MPEG-4 AVC encoder wrapper. 
+</dt><dd>Text-like</dd></dl></dl><dl COMPACT></dl></dl><h3>libx264, libx264rgb</h3>x264 H.264/MPEG-4 AVC encoder wrapper. 
 
  This encoder requires the presence of the libx264 headers and library during configuration. You need to explicitly configure the build with <tt>&quot;--enable-libx264&quot;</tt>. 
 
@@ -3302,8 +3303,8 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>b (</b><i>bitrate</i><b>)</b>
 </dt><dd>Set bitrate in bits/s. Note that FFmpeg's <b>b</b> option is expressed in bits/s, while <b>x264</b>'s <b>bitrate</b> is in kilobits/s.
 </dd><dt><b>bf (</b><i>bframes</i><b>)</b>
-</dt><dd></dd><dt><b>g (</b><i>keyint</i><b>)</b>
-</dt><dd></dd><dt><b>qmin (</b><i>qpmin</i><b>)</b>
+</dt><dt><b>g (</b><i>keyint</i><b>)</b>
+</dt><dt><b>qmin (</b><i>qpmin</i><b>)</b>
 </dt><dd>Minimum quantizer scale.
 </dd><dt><b>qmax (</b><i>qpmax</i><b>)</b>
 </dt><dd>Maximum quantizer scale.
@@ -3320,12 +3321,12 @@ ffserver - ffserver video server
 </dd><dt><b>trellis (</b><i>trellis</i><b>)</b>
 </dt><dd>Performs Trellis quantization to increase efficiency. Enabled by default.
 </dd><dt><b>nr (</b><i>nr</i><b>)</b>
-</dt><dd></dd><dt><b>me_range (</b><i>merange</i><b>)</b>
+</dt><dt><b>me_range (</b><i>merange</i><b>)</b>
 </dt><dd>Maximum range of the motion search in pixels.
 </dd><dt><b>me_method (</b><i>me</i><b>)</b>
 </dt><dd>Set motion estimation method. Possible values in the decreasing order of speed:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>dia (</b><i>dia</i><b>)</b>
-</dt><dd></dd><dt><b>epzs (</b><i>dia</i><b>)</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>dia (</b><i>dia</i><b>)</b>
+</dt><dt><b>epzs (</b><i>dia</i><b>)</b>
 </dt><dd>Diamond search with radius 1 (fastest). <b>epzs</b> is an alias for <b>dia</b>.
 </dd><dt><b>hex (</b><i>hex</i><b>)</b>
 </dt><dd>Hexagonal search with radius 2.
@@ -3334,7 +3335,7 @@ ffserver - ffserver video server
 </dd><dt><b>esa (</b><i>esa</i><b>)</b>
 </dt><dd>Exhaustive search.
 </dd><dt><b>tesa (</b><i>tesa</i><b>)</b>
-</dt><dd>Hadamard exhaustive search (slowest).</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>forced-idr</b>
+</dt><dd>Hadamard exhaustive search (slowest).</dd></dl></dl><dl COMPACT></dl><dt><b>forced-idr</b>
 </dt><dd>Normally, when forcing a I-frame type, the encoder can select any type of I-frame. This option forces it to choose an IDR-frame.
 </dd><dt><b>subq (</b><i>subme</i><b>)</b>
 </dt><dd>Sub-pixel motion estimation method.
@@ -3344,25 +3345,25 @@ ffserver - ffserver video server
 </dt><dd>Minimum GOP size.
 </dd><dt><b>coder</b>
 </dt><dd>Set entropy encoder. Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>ac</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>ac</b>
 </dt><dd>Enable CABAC.
 </dd><dt><b>vlc</b>
-</dt><dd>Enable CAVLC and disable CABAC. It generates the same effect as <b>x264</b>'s <b>--no-cabac</b> option.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>cmp</b>
+</dt><dd>Enable CAVLC and disable CABAC. It generates the same effect as <b>x264</b>'s <b>--no-cabac</b> option.</dd></dl></dl><dl COMPACT></dl><dt><b>cmp</b>
 </dt><dd>Set full pixel motion estimation comparison algorithm. Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>chroma</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>chroma</b>
 </dt><dd>Enable chroma in motion estimation.
 </dd><dt><b>sad</b>
-</dt><dd>Ignore chroma in motion estimation. It generates the same effect as <b>x264</b>'s <b>--no-chroma-me</b> option.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>threads (</b><i>threads</i><b>)</b>
+</dt><dd>Ignore chroma in motion estimation. It generates the same effect as <b>x264</b>'s <b>--no-chroma-me</b> option.</dd></dl></dl><dl COMPACT></dl><dt><b>threads (</b><i>threads</i><b>)</b>
 </dt><dd>Number of encoding threads.
 </dd><dt><b>thread_type</b>
 </dt><dd>Set multithreading technique. Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>slice</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>slice</b>
 </dt><dd>Slice-based multithreading. It generates the same effect as <b>x264</b>'s <b>--sliced-threads</b> option.
 </dd><dt><b>frame</b>
-</dt><dd>Frame-based multithreading.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>flags</b>
+</dt><dd>Frame-based multithreading.</dd></dl></dl><dl COMPACT></dl><dt><b>flags</b>
 </dt><dd>Set encoding flags. It can be used to disable closed GOP and enable open GOP by setting it to <tt>&quot;-cgop&quot;</tt>. The result is similar to the behavior of <b>x264</b>'s <b>--open-gop</b> option.
 </dd><dt><b>rc_init_occupancy (</b><i>vbv-init</i><b>)</b>
-</dt><dd></dd><dt><b>preset (</b><i>preset</i><b>)</b>
+</dt><dt><b>preset (</b><i>preset</i><b>)</b>
 </dt><dd>Set the encoding preset.
 </dd><dt><b>tune (</b><i>tune</i><b>)</b>
 </dt><dd>Set tuning of the encoding params.
@@ -3378,12 +3379,12 @@ ffserver - ffserver video server
 </dt><dd>Set constant quantization rate control method parameter.
 </dd><dt><b>aq-mode (</b><i>aq-mode</i><b>)</b>
 </dt><dd>Set AQ method. Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none (</b><i>0</i><b>)</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none (</b><i>0</i><b>)</b>
 </dt><dd>Disabled.
 </dd><dt><b>variance (</b><i>1</i><b>)</b>
 </dt><dd>Variance AQ (complexity mask).
 </dd><dt><b>autovariance (</b><i>2</i><b>)</b>
-</dt><dd>Auto-variance AQ (experimental).</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>aq-strength (</b><i>aq-strength</i><b>)</b>
+</dt><dd>Auto-variance AQ (experimental).</dd></dl></dl><dl COMPACT></dl><dt><b>aq-strength (</b><i>aq-strength</i><b>)</b>
 </dt><dd>Set AQ strength, reduce blocking and blurring in flat and textured areas.
 </dd><dt><b>psy</b>
 </dt><dd>Use psychovisual optimizations when set to 1. When set to 0, it has the same effect as <b>x264</b>'s <b>--no-psy</b> option.
@@ -3395,12 +3396,12 @@ ffserver - ffserver video server
 </dt><dd>Enable weighted prediction for B-frames when set to 1. When set to 0, it has the same effect as <b>x264</b>'s <b>--no-weightb</b> option.
 </dd><dt><b>weightp (</b><i>weightp</i><b>)</b>
 </dt><dd>Set weighted prediction method for P-frames. Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none (</b><i>0</i><b>)</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none (</b><i>0</i><b>)</b>
 </dt><dd>Disabled
 </dd><dt><b>simple (</b><i>1</i><b>)</b>
 </dt><dd>Enable only weighted refs
 </dd><dt><b>smart (</b><i>2</i><b>)</b>
-</dt><dd>Enable both weighted refs and duplicates</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>ssim (</b><i>ssim</i><b>)</b>
+</dt><dd>Enable both weighted refs and duplicates</dd></dl></dl><dl COMPACT></dl><dt><b>ssim (</b><i>ssim</i><b>)</b>
 </dt><dd>Enable calculation and printing SSIM stats after the encoding.
 </dd><dt><b>intra-refresh (</b><i>intra-refresh</i><b>)</b>
 </dt><dd>Enable the use of Periodic Intra Refresh instead of IDR frames when set to 1.
@@ -3412,12 +3413,12 @@ ffserver - ffserver video server
 </dt><dd>Set the influence on how often B-frames are used.
 </dd><dt><b>b-pyramid (</b><i>b-pyramid</i><b>)</b>
 </dt><dd>Set method for keeping of some B-frames as references. Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none (</b><i>none</i><b>)</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none (</b><i>none</i><b>)</b>
 </dt><dd>Disabled.
 </dd><dt><b>strict (</b><i>strict</i><b>)</b>
 </dt><dd>Strictly hierarchical pyramid.
 </dd><dt><b>normal (</b><i>normal</i><b>)</b>
-</dt><dd>Non-strict (not Blu-ray compatible).</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>mixed-refs</b>
+</dt><dd>Non-strict (not Blu-ray compatible).</dd></dl></dl><dl COMPACT></dl><dt><b>mixed-refs</b>
 </dt><dd>Enable the use of one reference per partition, as opposed to one reference per macroblock when set to 1. When set to 0, it has the same effect as <b>x264</b>'s <b>--no-mixed-refs</b> option.
 </dd><dt><b>8x8dct</b>
 </dt><dd>Enable adaptive spatial transform (high profile 8x8 transform) when set to 1. When set to 0, it has the same effect as <b>x264</b>'s <b>--no-8x8dct</b> option.
@@ -3433,7 +3434,7 @@ ffserver - ffserver video server
 </dt><dd>Set fluctuations reduction in QP (before curve compression).
 </dd><dt><b>partitions (</b><i>partitions</i><b>)</b>
 </dt><dd>Set partitions to consider as a comma-separated list of. Possible values in the list:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>p8x8</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>p8x8</b>
 </dt><dd>8x8 P-frame partition.
 </dd><dt><b>p4x4</b>
 </dt><dd>4x4 P-frame partition.
@@ -3446,27 +3447,27 @@ ffserver - ffserver video server
 </dd><dt><b>none (</b><i>none</i><b>)</b>
 </dt><dd>Do not consider any partitions.
 </dd><dt><b>all (</b><i>all</i><b>)</b>
-</dt><dd>Consider every partition.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>direct-pred (</b><i>direct</i><b>)</b>
+</dt><dd>Consider every partition.</dd></dl></dl><dl COMPACT></dl><dt><b>direct-pred (</b><i>direct</i><b>)</b>
 </dt><dd>Set direct MV prediction mode. Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none (</b><i>none</i><b>)</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none (</b><i>none</i><b>)</b>
 </dt><dd>Disable MV prediction.
 </dd><dt><b>spatial (</b><i>spatial</i><b>)</b>
 </dt><dd>Enable spatial predicting.
 </dd><dt><b>temporal (</b><i>temporal</i><b>)</b>
 </dt><dd>Enable temporal predicting.
 </dd><dt><b>auto (</b><i>auto</i><b>)</b>
-</dt><dd>Automatically decided.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>slice-max-size (</b><i>slice-max-size</i><b>)</b>
+</dt><dd>Automatically decided.</dd></dl></dl><dl COMPACT></dl><dt><b>slice-max-size (</b><i>slice-max-size</i><b>)</b>
 </dt><dd>Set the limit of the size of each slice in bytes. If not specified but RTP payload size (<b>ps</b>) is specified, that is used.
 </dd><dt><b>stats (</b><i>stats</i><b>)</b>
 </dt><dd>Set the file name for multi-pass stats.
 </dd><dt><b>nal-hrd (</b><i>nal-hrd</i><b>)</b>
 </dt><dd>Set signal HRD information (requires <b>vbv-bufsize</b> to be set). Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none (</b><i>none</i><b>)</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none (</b><i>none</i><b>)</b>
 </dt><dd>Disable HRD information signaling.
 </dd><dt><b>vbr (</b><i>vbr</i><b>)</b>
 </dt><dd>Variable bit rate.
 </dd><dt><b>cbr (</b><i>cbr</i><b>)</b>
-</dt><dd>Constant bit rate (not allowed in MP4 container).</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>x264opts (N.A.)</b>
+</dt><dd>Constant bit rate (not allowed in MP4 container).</dd></dl></dl><dl COMPACT></dl><dt><b>x264opts (N.A.)</b>
 </dt><dd>Set any x264 option, see <b>x264 --fullhelp</b> for a list. 
 
  Argument is a list of <i>key</i>=<i>value</i> couples separated by ``:''. In <i>filter</i> and <i>psy-rd</i> options that use ``:'' as a separator themselves, use ``,'' instead. They accept it as well since long ago but this is kept undocumented for some reason. 
@@ -3512,17 +3513,17 @@ ffserver - ffserver video server
 
  The following options are supported by the libxvid wrapper. Some of the following options are listed but are not documented, and correspond to shared codec options. See <b>the Codec Options chapter</b> for their documentation. The other shared options which are not listed have no effect for the libxvid encoder.
 <dl COMPACT><dt><b>b</b>
-</dt><dd></dd><dt><b>g</b>
-</dt><dd></dd><dt><b>qmin</b>
-</dt><dd></dd><dt><b>qmax</b>
-</dt><dd></dd><dt><b>mpeg_quant</b>
-</dt><dd></dd><dt><b>threads</b>
-</dt><dd></dd><dt><b>bf</b>
-</dt><dd></dd><dt><b>b_qfactor</b>
-</dt><dd></dd><dt><b>b_qoffset</b>
-</dt><dd></dd><dt><b>flags</b>
+</dt><dt><b>g</b>
+</dt><dt><b>qmin</b>
+</dt><dt><b>qmax</b>
+</dt><dt><b>mpeg_quant</b>
+</dt><dt><b>threads</b>
+</dt><dt><b>bf</b>
+</dt><dt><b>b_qfactor</b>
+</dt><dt><b>b_qoffset</b>
+</dt><dt><b>flags</b>
 </dt><dd>Set specific encoding flags. Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>mv4</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>mv4</b>
 </dt><dd>Use four motion vector by macroblock.
 </dd><dt><b>aic</b>
 </dt><dd>Enable high quality AC prediction.
@@ -3535,26 +3536,26 @@ ffserver - ffserver video server
 </dd><dt><b>cgop</b>
 </dt><dd>Enable closed GOP.
 </dd><dt><b>global_header</b>
-</dt><dd>Place global headers in extradata instead of every keyframe.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>trellis</b>
-</dt><dd></dd><dt><b>me_method</b>
+</dt><dd>Place global headers in extradata instead of every keyframe.</dd></dl></dl><dl COMPACT></dl><dt><b>trellis</b>
+</dt><dt><b>me_method</b>
 </dt><dd>Set motion estimation method. Possible values in decreasing order of speed and increasing order of quality:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>zero</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>zero</b>
 </dt><dd>Use no motion estimation (default).
 </dd><dt><b>phods</b>
-</dt><dd></dd><dt><b>x1</b>
-</dt><dd></dd><dt><b>log</b>
+</dt><dt><b>x1</b>
+</dt><dt><b>log</b>
 </dt><dd>Enable advanced diamond zonal search for 16x16 blocks and half-pixel refinement for 16x16 blocks. <b>x1</b> and <b>log</b> are aliases for <b>phods</b>.
 </dd><dt><b>epzs</b>
 </dt><dd>Enable all of the things described above, plus advanced diamond zonal search for 8x8 blocks, half-pixel refinement for 8x8 blocks, and motion estimation on chroma planes.
 </dd><dt><b>full</b>
-</dt><dd>Enable all of the things described above, plus extended 16x16 and 8x8 blocks search.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>mbd</b>
+</dt><dd>Enable all of the things described above, plus extended 16x16 and 8x8 blocks search.</dd></dl></dl><dl COMPACT></dl><dt><b>mbd</b>
 </dt><dd>Set macroblock decision algorithm. Possible values in the increasing order of quality:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>simple</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>simple</b>
 </dt><dd>Use macroblock comparing function algorithm (default).
 </dd><dt><b>bits</b>
 </dt><dd>Enable rate distortion-based half pixel and quarter pixel refinement for 16x16 blocks.
 </dd><dt><b>rd</b>
-</dt><dd>Enable all of the things described above, plus rate distortion-based half pixel and quarter pixel refinement for 8x8 blocks, and rate distortion-based search using square pattern.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>lumi_aq</b>
+</dt><dd>Enable all of the things described above, plus rate distortion-based half pixel and quarter pixel refinement for 8x8 blocks, and rate distortion-based search using square pattern.</dd></dl></dl><dl COMPACT></dl><dt><b>lumi_aq</b>
 </dt><dd>Enable lumi masking adaptive quantization when set to 1. Default is 0 (disabled).
 </dd><dt><b>variance_aq</b>
 </dt><dd>Enable variance adaptive quantization when set to 1. Default is 0 (disabled). 
@@ -3562,28 +3563,28 @@ ffserver - ffserver video server
  When combined with <b>lumi_aq</b>, the resulting quality will not be better than any of the two specified individually. In other words, the resulting quality will be the worse one of the two effects.
 </dd><dt><b>ssim</b>
 </dt><dd>Set structural similarity (SSIM) displaying method. Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>off</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>off</b>
 </dt><dd>Disable displaying of SSIM information.
 </dd><dt><b>avg</b>
 </dt><dd>Output average SSIM at the end of encoding to stdout. The format of showing the average SSIM is: 
  <pre> Average SSIM: %f</pre>For users who are not familiar with C, <tt>%f</tt> means a float number, or a decimal (e.g. 0.939232).
 </dd><dt><b>frame</b>
 </dt><dd>Output both per-frame SSIM data during encoding and average SSIM at the end of encoding to stdout. The format of per-frame information is: 
- <pre> SSIM: avg: %1.3f min: %1.3f max: %1.3f</pre>For users who are not familiar with C, <tt>%1</tt>.3f means a float number rounded to 3 digits after the dot (e.g. 0.932).</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>ssim_acc</b>
+ <pre> SSIM: avg: %1.3f min: %1.3f max: %1.3f</pre>For users who are not familiar with C, <tt>%1</tt>.3f means a float number rounded to 3 digits after the dot (e.g. 0.932).</dd></dl></dl><dl COMPACT></dl><dt><b>ssim_acc</b>
 </dt><dd>Set SSIM accuracy. Valid options are integers within the range of 0-4, while 0 gives the most accurate result and 4 computes the fastest.</dd></dl><h3>mpeg2</h3>MPEG-2 video encoder. 
 
  <i>Options</i>
 <dl COMPACT><dt><b>seq_disp_ext</b> <i>integer</i>
 </dt><dd>Specifies if the encoder should write a sequence_display_extension to the output.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>-1</b>
-</dt><dd></dd><dt><b>auto</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>-1</b>
+</dt><dt><b>auto</b>
 </dt><dd>Decide automatically to write it or not (this is the default) by checking if the data to be written is different from the default or unspecified values.
 </dd><dt><b>0</b>
-</dt><dd></dd><dt><b>never</b>
+</dt><dt><b>never</b>
 </dt><dd>Never write it.
 </dd><dt><b>1</b>
-</dt><dd></dd><dt><b>always</b>
-</dt><dd>Always write it.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>png</h3>PNG image encoder. 
+</dt><dt><b>always</b>
+</dt><dd>Always write it.</dd></dl></dl><dl COMPACT></dl></dl><h3>png</h3>PNG image encoder. 
 
  <i>Private options</i>
 <dl COMPACT><dt><b>dpi</b> <i>integer</i>
@@ -3596,21 +3597,21 @@ ffserver - ffserver video server
  <i>Private Options for prores-ks</i>
 <dl COMPACT><dt><b>profile</b> <i>integer</i>
 </dt><dd>Select the ProRes profile to encode
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>proxy</b>
-</dt><dd></dd><dt><b>lt</b>
-</dt><dd></dd><dt><b>standard</b>
-</dt><dd></dd><dt><b>hq</b>
-</dt><dd></dd><dt><b>4444</b>
-</dt><dd></dd><dt><b>4444xq</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>quant_mat</b> <i>integer</i>
+</dd><dl COMPACT><dl COMPACT><dt><b>proxy</b>
+</dt><dt><b>lt</b>
+</dt><dt><b>standard</b>
+</dt><dt><b>hq</b>
+</dt><dt><b>4444</b>
+</dt><dt><b>4444xq</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>quant_mat</b> <i>integer</i>
 </dt><dd>Select quantization matrix.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>auto</b>
-</dt><dd></dd><dt><b>default</b>
-</dt><dd></dd><dt><b>proxy</b>
-</dt><dd></dd><dt><b>lt</b>
-</dt><dd></dd><dt><b>standard</b>
-</dt><dd></dd><dt><b>hq</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>If set to <i>auto</i>, the matrix matching the profile will be picked. If not set, the matrix providing the highest quality, <i>default</i>, will be picked.</dd></dl><dt><b>bits_per_mb</b> <i>integer</i>
+</dd><dl COMPACT><dl COMPACT><dt><b>auto</b>
+</dt><dt><b>default</b>
+</dt><dt><b>proxy</b>
+</dt><dt><b>lt</b>
+</dt><dt><b>standard</b>
+</dt><dt><b>hq</b>
+</dt></dl></dl><dl COMPACT><dd>If set to <i>auto</i>, the matrix matching the profile will be picked. If not set, the matrix providing the highest quality, <i>default</i>, will be picked.</dd></dl><dt><b>bits_per_mb</b> <i>integer</i>
 </dt><dd>How many bits to allot for coding one macroblock. Different profiles use between 200 and 2400 bits per macroblock, the maximum is 8000.
 </dd><dt><b>mbs_per_slice</b> <i>integer</i>
 </dt><dd>Number of macroblocks in each slice (1-8); the default value (8) should be good in almost all situations.
@@ -3632,14 +3633,14 @@ ffserver - ffserver video server
  The ratecontrol method is selected as follows:
 <dl COMPACT><dt>&bull;
 </dt><dd>When <b>global_quality</b> is specified, a quality-based mode is used. Specifically this means either
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>-
+</dd><dl COMPACT><dl COMPACT><dt>-
 </dt><dd><i></i><i>CQP</i><i></i> - constant quantizer scale, when the <b>qscale</b> codec flag is also set (the <b>-qscale</b> ffmpeg option).
 </dd><dt>-
 </dt><dd><i></i><i>LA_ICQ</i><i></i> - intelligent constant quality with lookahead, when the <b>look_ahead</b> option is also set.
 </dd><dt>-
-</dt><dd><i></i><i>ICQ</i><i></i> --- intelligent constant quality otherwise.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt>&bull;
+</dt><dd><i></i><i>ICQ</i><i></i> --- intelligent constant quality otherwise.</dd></dl></dl><dl COMPACT></dl><dt>&bull;
 </dt><dd>Otherwise, a bitrate-based mode is used. For all of those, you should specify at least the desired average bitrate with the <b>b</b> option.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>-
+</dd><dl COMPACT><dl COMPACT><dt>-
 </dt><dd><i></i><i>LA</i><i></i> - VBR with lookahead, when the <b>look_ahead</b> option is specified.
 </dd><dt>-
 </dt><dd><i></i><i>VCM</i><i></i> - video conferencing mode, when the <b>vcm</b> option is set.
@@ -3648,7 +3649,7 @@ ffserver - ffserver video server
 </dd><dt>-
 </dt><dd><i></i><i>VBR</i><i></i> - variable bitrate, when <b>maxrate</b> is specified, but is higher than the average bitrate.
 </dd><dt>-
-</dt><dd><i></i><i>AVBR</i><i></i> - average VBR mode, when <b>maxrate</b> is not specified. This mode is further configured by the <b>avbr_accuracy</b> and <b>avbr_convergence</b> options.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd><i></i><i>AVBR</i><i></i> - average VBR mode, when <b>maxrate</b> is not specified. This mode is further configured by the <b>avbr_accuracy</b> and <b>avbr_convergence</b> options.</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  Note that depending on your system, a different mode than the one you specified may be selected by the encoder. Set the verbosity level to <i>verbose</i> or higher to see the actual settings used by the QSV runtime. 
@@ -3712,17 +3713,17 @@ ffserver - ffserver video server
 </dt><dd><b>b_qoffset</b> / <b>b_quant_offset</b>
 </dd><dt><b>h264_vaapi</b>
 </dt><dd><b>profile</b> sets the value of <i>profile_idc</i> and the <i>constraint_set*_flag</i>s. <b>level</b> sets the value of <i>level_idc</i>.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>low_power</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>low_power</b>
 </dt><dd>Use low-power encoding mode.
 </dd><dt><b>coder</b>
 </dt><dd>Set entropy encoder (default is <i>cabac</i>). Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>ac</b>
-</dt><dd></dd><dt><b>cabac</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>ac</b>
+</dt><dt><b>cabac</b>
 </dt><dd>Use CABAC.
 </dd><dt><b>vlc</b>
-</dt><dd></dd><dt><b>cavlc</b>
-</dt><dd>Use CAVLC.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
-</dl><dl COMPACT><dd></dd></dl><dt><b>hevc_vaapi</b>
+</dt><dt><b>cavlc</b>
+</dt><dd>Use CAVLC.</dd></dl></dl><dl COMPACT></dl></dl>
+</dl><dl COMPACT></dl><dt><b>hevc_vaapi</b>
 </dt><dd><b>profile</b> and <b>level</b> set the values of <i>general_profile_idc</i> and <i>general_level_idc</i> respectively.
 </dd><dt><b>mjpeg_vaapi</b>
 </dt><dd>Always encodes using the standard quantisation and huffman tables - <b>global_quality</b> scales the standard quantisation table (range 1-100).
@@ -3734,12 +3735,12 @@ ffserver - ffserver video server
 </dt><dd>B-frames are not supported. 
 
  <b>global_quality</b> sets the <i>q_idx</i> used for non-key frames (range 0-127).
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>loop_filter_level</b>
-</dt><dd></dd><dt><b>loop_filter_sharpness</b>
-</dt><dd>Manually set the loop filter parameters.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>vp9_vaapi</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>loop_filter_level</b>
+</dt><dt><b>loop_filter_sharpness</b>
+</dt><dd>Manually set the loop filter parameters.</dd></dl></dl><dl COMPACT></dl><dt><b>vp9_vaapi</b>
 </dt><dd><b>global_quality</b> sets the <i>q_idx</i> used for P-frames (range 0-255).
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>loop_filter_level</b>
-</dt><dd></dd><dt><b>loop_filter_sharpness</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>loop_filter_level</b>
+</dt><dt><b>loop_filter_sharpness</b>
 </dt><dd>Manually set the loop filter parameters.</dd></dl></dl><dl COMPACT><dd>B-frames are supported, but the output stream is always in encode order rather than display order. If B-frames are enabled, it may be necessary to use the <b>vp9_raw_reorder</b> bitstream filter to modify the output stream to display frames in the correct order. 
  Only normal frames are produced - the <b>vp9_superframe</b> bitstream filter may be required to produce a stream usable with all decoders.</dd></dl></dl><h3>vc2</h3>SMPTE VC-2 (previously BBC Dirac Pro). This codec was primarily aimed at professional broadcasting but since it supports yuv420, yuv422 and yuv444 at 8 (limited range or full range), 10 or 12 bits, this makes it suitable for other tasks which require low overhead and low compression (like screen recording). 
 
@@ -3753,18 +3754,18 @@ ffserver - ffserver video server
 </dd><dt><b>wavelet_type</b>
 </dt><dd>Sets the transform type. Currently only <i>5_3</i> (LeGall) and <i>9_7</i> (Deslauriers-Dubuc) are implemented, with 9_7 being the one with better compression and thus is the default.
 </dd><dt><b>slice_width</b>
-</dt><dd></dd><dt><b>slice_height</b>
+</dt><dt><b>slice_height</b>
 </dt><dd>Sets the slice size for each slice. Larger values result in better compression. For compatibility with other more limited decoders use <b>slice_width</b> of 32 and <b>slice_height</b> of 8.
 </dd><dt><b>tolerance</b>
 </dt><dd>Sets the undershoot tolerance of the rate control system in percent. This is to prevent an expensive search from being run.
 </dd><dt><b>qm</b>
 </dt><dd>Sets the quantization matrix preset to use by default or when <b>wavelet_depth</b> is set to 5
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>-
+</dd><dl COMPACT><dl COMPACT><dt>-
 </dt><dd><i>default</i> Uses the default quantization matrix from the specifications, extended with values for the fifth level. This provides a good balance between keeping detail and omitting artifacts.
 </dd><dt>-
 </dt><dd><i>flat</i> Use a completely zeroed out quantization matrix. This increases PSNR but might reduce perception. Use in bogus benchmarks.
 </dd><dt>-
-</dt><dd><i>color</i> Reduces detail but attempts to preserve color at extremely low bitrates.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h2>Subtitles Encoders</h2><h3>dvdsub</h3>This codec encodes the bitmap subtitle format that is used in DVDs. Typically they are stored in VOBSUB file pairs (*.idx + *.sub), and they can also be used in Matroska files. 
+</dt><dd><i>color</i> Reduces detail but attempts to preserve color at extremely low bitrates.</dd></dl></dl><dl COMPACT></dl></dl><h2>Subtitles Encoders</h2><h3>dvdsub</h3>This codec encodes the bitmap subtitle format that is used in DVDs. Typically they are stored in VOBSUB file pairs (*.idx + *.sub), and they can also be used in Matroska files. 
 
  <i>Options</i>
 <dl COMPACT><dt><b>even_rows_fix</b>
@@ -3864,12 +3865,12 @@ ffserver - ffserver video server
  It accepts the following parameter:
 <dl COMPACT><dt><b>freq</b>
 </dt><dd>Set which frame types to remove extradata from.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>k</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>k</b>
 </dt><dd>Remove extradata from non-keyframes only.
 </dd><dt><b>keyframe</b>
 </dt><dd>Remove extradata from keyframes only.
 </dd><dt><b>e, all</b>
-</dt><dd>Remove extradata from all frames.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>text2movsub</h3>Convert text subtitles to MOV subtitles (as used by the <tt>&quot;mov_text&quot;</tt> codec) with metadata headers. 
+</dt><dd>Remove extradata from all frames.</dd></dl></dl><dl COMPACT></dl></dl><h3>text2movsub</h3>Convert text subtitles to MOV subtitles (as used by the <tt>&quot;mov_text&quot;</tt> codec) with metadata headers. 
 
  See also the <b>mov2textsub</b> filter.
 <h3>vp9_superframe</h3>Merge VP9 invisible (alt-ref) frames back into VP9 superframes. This fixes merging of split/segmented VP9 streams where the alt-ref frame was split from its visible counterpart.
@@ -3882,8 +3883,8 @@ ffserver - ffserver video server
  The list of supported options follows:
 <dl COMPACT><dt><b>avioflags</b> <i>flags</i> <b>(</b><i>input/output</i><b>)</b>
 </dt><dd>Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>direct</b>
-</dt><dd>Reduce buffering.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>probesize</b> <i>integer</i> <b>(</b><i>input</i><b>)</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>direct</b>
+</dt><dd>Reduce buffering.</dd></dl></dl><dl COMPACT></dl><dt><b>probesize</b> <i>integer</i> <b>(</b><i>input</i><b>)</b>
 </dt><dd>Set probing size in bytes, i.e. the size of the data to analyze to get stream information. A higher value will enable detecting more information in case it is dispersed into the stream, but will increase latency. Must be an integer not lesser than 32. It is 5000000 by default.
 </dd><dt><b>packetsize</b> <i>integer</i> <b>(</b><i>output</i><b>)</b>
 </dt><dd>Set packet size.
@@ -3891,7 +3892,7 @@ ffserver - ffserver video server
 </dt><dd>Set format flags. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>ignidx</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>ignidx</b>
 </dt><dd>Ignore index.
 </dd><dt><b>fastseek</b>
 </dt><dd>Enable fast, but inaccurate seeks for some formats.
@@ -3916,7 +3917,7 @@ ffserver - ffserver video server
 </dd><dt><b>bitexact</b>
 </dt><dd>Only write platform-, build- and time-independent data. This ensures that file and data checksums are reproducible and match between platforms. Its primary use is for regression testing.
 </dd><dt><b>shortest</b>
-</dt><dd>Stop muxing at the end of the shortest stream. It may be needed to increase max_interleave_delta to avoid flushing the longer streams before EOF.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>seek2any</b> <i>integer</i> <b>(</b><i>input</i><b>)</b>
+</dt><dd>Stop muxing at the end of the shortest stream. It may be needed to increase max_interleave_delta to avoid flushing the longer streams before EOF.</dd></dl></dl><dl COMPACT></dl><dt><b>seek2any</b> <i>integer</i> <b>(</b><i>input</i><b>)</b>
 </dt><dd>Allow seeking to non-keyframes on demuxer level when supported if set to 1. Default is 0.
 </dd><dt><b>analyzeduration</b> <i>integer</i> <b>(</b><i>input</i><b>)</b>
 </dt><dd>Specify how many microseconds are analyzed to probe the input. A higher value will enable detecting more accurate information, but will increase latency. It defaults to 5,000,000 microseconds = 5 seconds.
@@ -3930,8 +3931,8 @@ ffserver - ffserver video server
 </dt><dd>Print specific debug info. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>ts</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>max_delay</b> <i>integer</i> <b>(</b><i>input/output</i><b>)</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>ts</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>max_delay</b> <i>integer</i> <b>(</b><i>input/output</i><b>)</b>
 </dt><dd>Set maximum muxing or demuxing delay in microseconds.
 </dd><dt><b>fpsprobesize</b> <i>integer</i> <b>(</b><i>input</i><b>)</b>
 </dt><dd>Set number of frames used to probe fps.
@@ -3945,7 +3946,7 @@ ffserver - ffserver video server
 </dt><dd>Set error detection flags. <tt>&quot;f_err_detect&quot;</tt> is deprecated and should be used only via the <b>ffmpeg</b> tool. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>crccheck</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>crccheck</b>
 </dt><dd>Verify embedded CRCs.
 </dd><dt><b>bitstream</b>
 </dt><dd>Detect bitstream specification deviations.
@@ -3958,7 +3959,7 @@ ffserver - ffserver video server
 </dd><dt><b>compliant</b>
 </dt><dd>Consider all spec non compliancies as errors.
 </dd><dt><b>aggressive</b>
-</dt><dd>Consider things that a sane encoder should not do as an error.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>max_interleave_delta</b> <i>integer</i> <b>(</b><i>output</i><b>)</b>
+</dt><dd>Consider things that a sane encoder should not do as an error.</dd></dl></dl><dl COMPACT></dl><dt><b>max_interleave_delta</b> <i>integer</i> <b>(</b><i>output</i><b>)</b>
 </dt><dd>Set maximum buffering duration for interleaving. The duration is expressed in microseconds, and defaults to 1000000 (1 second). 
 
  To ensure all the streams are interleaved correctly, libavformat will wait until it has at least one packet for each stream before actually writing any packets to the output file. When some streams are ``sparse'' (i.e. there are large gaps between successive packets), this can result in excessive buffering. 
@@ -3970,7 +3971,7 @@ ffserver - ffserver video server
 </dt><dd>Use wallclock as timestamps if set to 1. Default is 0.
 </dd><dt><b>avoid_negative_ts</b> <i>integer</i> <b>(</b><i>output</i><b>)</b>
 </dt><dd>Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>make_non_negative</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>make_non_negative</b>
 </dt><dd>Shift timestamps to make them non-negative. Also note that this affects only leading negative timestamps, and not non-monotonic negative timestamps.
 </dd><dt><b>make_zero</b>
 </dt><dd>Shift timestamps so that the first timestamp is 0.
@@ -4153,7 +4154,7 @@ ffserver - ffserver video server
 </dd><dt><b>pattern_type</b>
 </dt><dd>Select the pattern type used to interpret the provided filename. 
  <i>pattern_type</i> accepts one of the following values.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
 </dt><dd>Disable pattern matching, therefore the video will only contain the specified image. You should use this option if you do not want to create sequences from multiple images and your filenames may contain special pattern characters.
 </dd><dt><b>sequence</b>
 </dt><dd>Select a sequence pattern type, used to specify a sequence of files indexed by sequential numbers. 
@@ -4313,12 +4314,12 @@ ffserver - ffserver video server
 </dt><dd>Algorithm index to fingerprint with.
 </dd><dt><b>fp_format</b>
 </dt><dd>Format to output the fingerprint as. Accepts the following options:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>raw</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>raw</b>
 </dt><dd>Binary raw fingerprint
 </dd><dt><b>compressed</b>
 </dt><dd>Binary compressed fingerprint
 </dd><dt><b>base64</b>
-</dt><dd>Base64 compressed fingerprint</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>crc</h3>CRC (Cyclic Redundancy Check) testing format. 
+</dt><dd>Base64 compressed fingerprint</dd></dl></dl><dl COMPACT></dl></dl><h3>crc</h3>CRC (Cyclic Redundancy Check) testing format. 
 
  This muxer computes and prints the Adler-32 CRC of all the input audio and video frames. By default audio frames are converted to signed 16-bit raw audio and video frames to raw video before computing the CRC. 
 
@@ -4339,7 +4340,7 @@ ffserver - ffserver video server
  This muxer accepts the following options:
 <dl COMPACT><dt><b>flvflags</b> <i>flags</i>
 </dt><dd>Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>aac_seq_header_detect</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>aac_seq_header_detect</b>
 </dt><dd>Place AAC sequence header based on audio stream data.
 </dd><dt><b>no_sequence_end</b>
 </dt><dd>Disable sequence end tag.
@@ -4348,7 +4349,7 @@ ffserver - ffserver video server
 </dd><dt><b>no_duration_filesize</b>
 </dt><dd>Disable duration and filesize in metadata when they are equal to zero at the end of stream. (Be used to non-seekable living stream).
 </dd><dt><b>add_keyframe_index</b>
-</dt><dd>Used to facilitate seeking; particularly for HTTP pseudo streaming.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>dash</h3>Dynamic Adaptive Streaming over HTTP (DASH) muxer that creates segments and manifest files according to the MPEG-DASH standard ISO/IEC 23009-1:2014. 
+</dt><dd>Used to facilitate seeking; particularly for HTTP pseudo streaming.</dd></dl></dl><dl COMPACT></dl></dl><h3>dash</h3>Dynamic Adaptive Streaming over HTTP (DASH) muxer that creates segments and manifest files according to the MPEG-DASH standard ISO/IEC 23009-1:2014. 
 
  For more information see:
 <dl COMPACT><dt>&bull;
@@ -4500,12 +4501,12 @@ ffserver - ffserver video server
 </dd><dt><b>hls_start_number_source</b>
 </dt><dd>Start the playlist sequence number (<tt>&quot;#EXT-X-MEDIA-SEQUENCE&quot;</tt>) according to the specified source. Unless <tt>&quot;hls_flags single_file&quot;</tt> is set, it also specifies source of starting sequence numbers of segment and subtitle filenames. In any case, if <tt>&quot;hls_flags append_list&quot;</tt> is set and read playlist sequence number is greater than the specified start sequence number, then that value will be used as start value. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>generic (default)</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>generic (default)</b>
 </dt><dd>Set the starting sequence numbers according to <i>start_number</i> option value.
 </dd><dt><b>epoch</b>
 </dt><dd>The start number will be the seconds since epoch (1970-01-01 00:00:00)
 </dd><dt><b>datetime</b>
-</dt><dd>The start number will be based on the current date/time as YYYYmmddHHMMSS. e.g. 20161231235759.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>start_number</b> <i>number</i>
+</dt><dd>The start number will be based on the current date/time as YYYYmmddHHMMSS. e.g. 20161231235759.</dd></dl></dl><dl COMPACT></dl><dt><b>start_number</b> <i>number</i>
 </dt><dd>Start the playlist sequence number (<tt>&quot;#EXT-X-MEDIA-SEQUENCE&quot;</tt>) from the specified <i>number</i> when <i>hls_start_number_source</i> value is <i>generic</i>. (This is the default case.) Unless <tt>&quot;hls_flags single_file&quot;</tt> is set, it also specifies starting sequence numbers of segment and subtitle filenames. Default value is 0.
 </dd><dt><b>hls_allow_cache</b> <i>allowcache</i>
 </dt><dd>Explicitly set whether the client MAY (1) or MUST NOT (0) cache media segments.
@@ -4523,7 +4524,7 @@ ffserver - ffserver video server
 </dt><dd>Use <i>strftime()</i> on <i>filename</i> to expand the segment filename with localtime. The segment number is also available in this mode, but to use it, you need to specify second_level_segment_index hls_flag and %%d will be the specifier. 
 
  <pre> ffmpeg -i in.nut -use_localtime 1 -hls_segment_filename 'file-%Y%m%d-%s.ts' out.m3u8</pre>This example will produce the playlist, <i>out.m3u8</i>, and segment files: <i>file-20160215-1455569023.ts</i>, <i>file-20160215-1455569024.ts</i>, etc. Note: On some systems/environments, the <tt>%s</tt> specifier is not available. See 
-&nbsp;<wbr>&nbsp;<tt>&quot;strftime()&quot;</tt>&nbsp;documentation. 
+&nbsp;&nbsp;<tt>&quot;strftime()&quot;</tt>&nbsp;documentation. 
 
  <pre> ffmpeg -i in.nut -use_localtime 1 -hls_flags second_level_segment_index -hls_segment_filename 'file-%Y%m%d-%%04d.ts' out.m3u8</pre>This example will produce the playlist, <i>out.m3u8</i>, and segment files: <i>file-20160215-0001.ts</i>, <i>file-20160215-0002.ts</i>, etc.
 </dd><dt><b>use_localtime_mkdir</b>
@@ -4571,14 +4572,14 @@ ffserver - ffserver video server
 </dt><dd>Hex-coded 16byte initialization vector for every segment instead of the autogenerated ones.
 </dd><dt><b>hls_segment_type</b> <i>flags</i>
 </dt><dd>Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>mpegts</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>mpegts</b>
 </dt><dd>If this flag is set, the hls segment files will format to mpegts. the mpegts files is used in all hls versions.
 </dd><dt><b>fmp4</b>
-</dt><dd>If this flag is set, the hls segment files will format to fragment mp4 looks like dash. the fmp4 files is used in hls after version 7.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>hls_fmp4_init_filename</b> <i>filename</i>
+</dt><dd>If this flag is set, the hls segment files will format to fragment mp4 looks like dash. the fmp4 files is used in hls after version 7.</dd></dl></dl><dl COMPACT></dl><dt><b>hls_fmp4_init_filename</b> <i>filename</i>
 </dt><dd>set filename to the fragment files header file, default filename is <i>init.mp4</i>.
 </dd><dt><b>hls_flags</b> <i>flags</i>
 </dt><dd>Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>single_file</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>single_file</b>
 </dt><dd>If this flag is set, the muxer will store all segments in a single MPEG-TS file, and will use byte ranges in the playlist. HLS playlists generated with this way will have the version number 4. For example: 
  <pre> ffmpeg -i in.nut -hls_flags single_file out.m3u8</pre>Will produce the playlist, <i>out.m3u8</i>, and a single segment file, <i>out.ts</i>.
 </dd><dt><b>delete_segments</b>
@@ -4608,7 +4609,7 @@ ffserver - ffserver video server
  -hls_flags second_level_segment_index+second_level_segment_size+second_level_segment_duration \
  -use_localtime 1 -use_localtime_mkdir 1 -hls_segment_filename &quot;segment_%Y%m%d%H%M%S_%%04d_%%08s_%%013t.ts&quot; stream.m3u8</pre>This will produce segments like this: <i>segment_20170102194334_0003_00122200_0000003000000.ts</i>, <i>segment_20170102194334_0004_00120072_0000003000000.ts</i> etc.
 </dd><dt><b>temp_file</b>
-</dt><dd>Write segment data to filename.tmp and rename to filename only once the segment is complete. A webserver serving up segments can be configured to reject requests to *.tmp to prevent access to in-progress segments before they have been added to the m3u8 playlist.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>hls_playlist_type event</b>
+</dt><dd>Write segment data to filename.tmp and rename to filename only once the segment is complete. A webserver serving up segments can be configured to reject requests to *.tmp to prevent access to in-progress segments before they have been added to the m3u8 playlist.</dd></dl></dl><dl COMPACT></dl><dt><b>hls_playlist_type event</b>
 </dt><dd>Emit <tt>&quot;#EXT-X-PLAYLIST-TYPE:EVENT&quot;</tt> in the m3u8 header. Forces <b>hls_list_size</b> to 0; the playlist can only be appended to.
 </dd><dt><b>hls_playlist_type vod</b>
 </dt><dd>Emit <tt>&quot;#EXT-X-PLAYLIST-TYPE:VOD&quot;</tt> in the m3u8 header. Forces <b>hls_list_size</b> to 0; the playlist must not change.
@@ -4684,7 +4685,7 @@ ffserver - ffserver video server
 </dd><dt><b>stereo_mode</b>
 </dt><dd>Set stereo 3D video layout of two views in a single video track. 
  The following values are recognized:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>mono</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>mono</b>
 </dt><dd>video is not stereo
 </dd><dt><b>left_right</b>
 </dt><dd>Both views are arranged side by side, Left-eye view is on the left
@@ -4713,7 +4714,7 @@ ffserver - ffserver video server
 </dd><dt><b>block_lr</b>
 </dt><dd>Both eyes laced in one Block, Left-eye view is first
 </dd><dt><b>block_rl</b>
-</dt><dd>Both eyes laced in one Block, Right-eye view is first</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>Both eyes laced in one Block, Right-eye view is first</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  For example a 3D WebM clip can be created using the following command line: 
@@ -4826,7 +4827,7 @@ ffserver - ffserver video server
 </dt><dd>Set the <b>service_id</b>, also known as program in DVB. Default is <tt>0x0001</tt>.
 </dd><dt><b>mpegts_service_type</b> <i>integer</i>
 </dt><dd>Set the program <b>service_type</b>. Default is <tt>&quot;digital_tv&quot;</tt>. Accepts the following options:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>hex_value</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>hex_value</b>
 </dt><dd>Any hexdecimal value between <tt>0x01</tt> to <tt>0xff</tt> as defined in ETSI 300 468.
 </dd><dt><b>digital_tv</b>
 </dt><dd>Digital TV service.
@@ -4841,7 +4842,7 @@ ffserver - ffserver video server
 </dd><dt><b>advanced_codec_digital_sdtv</b>
 </dt><dd>Advanced Codec Digital SDTV service.
 </dd><dt><b>advanced_codec_digital_hdtv</b>
-</dt><dd>Advanced Codec Digital HDTV service.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>mpegts_pmt_start_pid</b> <i>integer</i>
+</dt><dd>Advanced Codec Digital HDTV service.</dd></dl></dl><dl COMPACT></dl><dt><b>mpegts_pmt_start_pid</b> <i>integer</i>
 </dt><dd>Set the first PID for PMT. Default is <tt>0x1000</tt>. Max is <tt>0x1f00</tt>.
 </dd><dt><b>mpegts_start_pid</b> <i>integer</i>
 </dt><dd>Set the first PID for data packets. Default is <tt>0x0100</tt>. Max is <tt>0x0f00</tt>.
@@ -4853,7 +4854,7 @@ ffserver - ffserver video server
 </dt><dd>Set minimum PES packet payload in bytes. Default is <tt>2930</tt>.
 </dd><dt><b>mpegts_flags</b> <i>flags</i>
 </dt><dd>Set mpegts flags. Accepts the following options:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>resend_headers</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>resend_headers</b>
 </dt><dd>Reemit PAT/PMT before writing the next packet.
 </dd><dt><b>latm</b>
 </dt><dd>Use LATM packetization for AAC.
@@ -4862,7 +4863,7 @@ ffserver - ffserver video server
 </dd><dt><b>system_b</b>
 </dt><dd>Conform to System B (DVB) instead of System A (ATSC).
 </dd><dt><b>initial_discontinuity</b>
-</dt><dd>Mark the initial packet of each stream as discontinuity.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>resend_headers</b> <i>integer</i>
+</dt><dd>Mark the initial packet of each stream as discontinuity.</dd></dl></dl><dl COMPACT></dl><dt><b>resend_headers</b> <i>integer</i>
 </dt><dd>Reemit PAT/PMT before writing the next packet. This option is deprecated: use <b>mpegts_flags</b> instead.
 </dd><dt><b>mpegts_copyts</b> <i>boolean</i>
 </dt><dd>Preserve original timestamps, if value is set to <tt>1</tt>. Default value is <tt>&quot;-1&quot;</tt>, which results in shifting timestamps so that they start from 0.
@@ -4914,14 +4915,14 @@ ffserver - ffserver video server
 
  <pre> ffmpeg -benchmark -i INPUT -f null -</pre><h3>nut</h3><dl COMPACT><dt><b>-syncpoints</b> <i>flags</i>
 </dt><dd>Change the syncpoint usage in nut:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>default</i> <b>use the normal low-overhead seeking aids.</b>
-</dt><dd></dd><dt><i>none</i> <b>do not use the syncpoints at all, reducing the overhead but making the stream non-seekable;</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>default</i> <b>use the normal low-overhead seeking aids.</b>
+</dt><dt><i>none</i> <b>do not use the syncpoints at all, reducing the overhead but making the stream non-seekable;</b>
 </dt><dd><pre> Use of this option is not recommended, as the resulting files are very damage
  sensitive and seeking is not possible. Also in general the overhead from
  syncpoints is negligible. Note, -C&lt;write_index&gt; 0 can be used to disable
  all growing data tables, allowing to mux endless streams with limited memory
  and without these disadvantages.</pre></dd><dt><i>timestamped</i> <b>extend the syncpoint with a wallclock field.</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>The <i>none</i> and <i>timestamped</i> flags are experimental.</dd></dl><dt><b>-write_index</b> <i>bool</i>
+</dt></dl></dl><dl COMPACT><dd>The <i>none</i> and <i>timestamped</i> flags are experimental.</dd></dl><dt><b>-write_index</b> <i>bool</i>
 </dt><dd>Write index at the end, the default is to write an index.</dd></dl>
  
 
@@ -4961,10 +4962,10 @@ ffserver - ffserver video server
 </dd><dt><b>segment_list_flags</b> <i>flags</i>
 </dt><dd>Set flags affecting the segment list generation. 
  It currently supports the following flags:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>cache</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>cache</b>
 </dt><dd>Allow caching (only affects M3U8 list files).
 </dd><dt><b>live</b>
-</dt><dd>Allow live-friendly file generation.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>segment_list_size</b> <i>size</i>
+</dt><dd>Allow live-friendly file generation.</dd></dl></dl><dl COMPACT></dl><dt><b>segment_list_size</b> <i>size</i>
 </dt><dd>Update the list file so that it contains at most <i>size</i> segments. If 0 the list file will contain all the segments. Default value is 0.
 </dd><dt><b>segment_list_entry_prefix</b> <i>prefix</i>
 </dt><dd>Prepend <i>prefix</i> to each entry. Useful to generate absolute paths. By default no prefix is applied.
@@ -4972,7 +4973,7 @@ ffserver - ffserver video server
 </dt><dd>Select the listing format. 
 
  The following values are recognized:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>flat</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>flat</b>
 </dt><dd>Generate a flat list for the created segments, one segment per line.
 </dd><dt><b>csv, ext</b>
 </dt><dd>Generate a list for the created segments, one segment per line, each line matching the format (comma-separated values): 
@@ -5700,7 +5701,7 @@ ffserver - ffserver video server
 </dd><dt><b>rtsp_transport</b>
 </dt><dd>Set RTSP transport protocols. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>udp</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>udp</b>
 </dt><dd>Use UDP as lower transport protocol.
 </dd><dt><b>tcp</b>
 </dt><dd>Use TCP (interleaving within the RTSP control channel) as lower transport protocol.
@@ -5711,7 +5712,7 @@ ffserver - ffserver video server
 </dt><dd>Set RTSP flags. 
 
  The following values are accepted:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>filter_src</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>filter_src</b>
 </dt><dd>Accept packets only from negotiated peer address and port.
 </dd><dt><b>listen</b>
 </dt><dd>Act as a server, listening for an incoming connection.
@@ -5720,10 +5721,10 @@ ffserver - ffserver video server
 </dt><dd>Set media types to accept from the server. 
 
  The following flags are accepted:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>video</b>
-</dt><dd></dd><dt><b>audio</b>
-</dt><dd></dd><dt><b>data</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>By default it accepts all media types.</dd></dl><dt><b>min_port</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>video</b>
+</dt><dt><b>audio</b>
+</dt><dt><b>data</b>
+</dt></dl></dl><dl COMPACT><dd>By default it accepts all media types.</dd></dl><dt><b>min_port</b>
 </dt><dd>Set minimum local UDP port. Default value is 5000.
 </dd><dt><b>max_port</b>
 </dt><dd>Set maximum local UDP port. Default value is 65000.
@@ -5805,15 +5806,15 @@ ffserver - ffserver video server
 
  The accepted options are:
 <dl COMPACT><dt><b>srtp_in_suite</b>
-</dt><dd></dd><dt><b>srtp_out_suite</b>
+</dt><dt><b>srtp_out_suite</b>
 </dt><dd>Select input and output encoding suites. 
  Supported values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>AES_CM_128_HMAC_SHA1_80</b>
-</dt><dd></dd><dt><b>SRTP_AES128_CM_HMAC_SHA1_80</b>
-</dt><dd></dd><dt><b>AES_CM_128_HMAC_SHA1_32</b>
-</dt><dd></dd><dt><b>SRTP_AES128_CM_HMAC_SHA1_32</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>srtp_in_params</b>
-</dt><dd></dd><dt><b>srtp_out_params</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>AES_CM_128_HMAC_SHA1_80</b>
+</dt><dt><b>SRTP_AES128_CM_HMAC_SHA1_80</b>
+</dt><dt><b>AES_CM_128_HMAC_SHA1_32</b>
+</dt><dt><b>SRTP_AES128_CM_HMAC_SHA1_32</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>srtp_in_params</b>
+</dt><dt><b>srtp_out_params</b>
 </dt><dd>Set input and output encoding parameters, which are expressed by a base64-encoded representation of a binary block. The first 16 bytes of this binary block are used as master key, the following 14 bytes are used as master salt.</dd></dl><h3>subfile</h3>Virtually extract a segment of a file or another stream. The underlying stream must be seekable. 
 
  Accepted options:
@@ -6034,13 +6035,13 @@ ffserver - ffserver video server
 </dt><dd>Set the video frame size. Default is <tt>&quot;vga&quot;</tt>.
 </dd><dt><b>standard</b>
 </dt><dd>Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>pal</b>
-</dt><dd></dd><dt><b>ntsc</b>
-</dt><dd></dd><dt><b>secam</b>
-</dt><dd></dd><dt><b>paln</b>
-</dt><dd></dd><dt><b>palm</b>
-</dt><dd></dd><dt><b>ntscj</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>decklink</h3>The decklink input device provides capture capabilities for Blackmagic DeckLink devices. 
+</dd><dl COMPACT><dl COMPACT><dt><b>pal</b>
+</dt><dt><b>ntsc</b>
+</dt><dt><b>secam</b>
+</dt><dt><b>paln</b>
+</dt><dt><b>palm</b>
+</dt><dt><b>ntscj</b>
+</dt></dl></dl><dl COMPACT></dl></dl><h3>decklink</h3>The decklink input device provides capture capabilities for Blackmagic DeckLink devices. 
 
  To enable this input device, you need the Blackmagic DeckLink SDK and you need to configure with the appropriate <tt>&quot;--extra-cflags&quot;</tt> and <tt>&quot;--extra-ldflags&quot;</tt>. On Windows, you need to run the IDL files through <b>widl</b>. 
 
@@ -6057,12 +6058,12 @@ ffserver - ffserver video server
 </dt><dd>This is a deprecated option, you can use <b>raw_format</b> instead. If set to <b>1</b>, video is captured in 10 bit v210 instead of uyvy422. Not all Blackmagic devices support this option.
 </dd><dt><b>raw_format</b>
 </dt><dd>Set the pixel format of the captured video. Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>uyvy422</b>
-</dt><dd></dd><dt><b>yuv422p10</b>
-</dt><dd></dd><dt><b>argb</b>
-</dt><dd></dd><dt><b>bgra</b>
-</dt><dd></dd><dt><b>rgb10</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>teletext_lines</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>uyvy422</b>
+</dt><dt><b>yuv422p10</b>
+</dt><dt><b>argb</b>
+</dt><dt><b>bgra</b>
+</dt><dt><b>rgb10</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>teletext_lines</b>
 </dt><dd>If set to nonzero, an additional teletext stream will be captured from the vertical ancillary data. Both SD PAL (576i) and HD (1080i or 1080p) sources are supported. In case of HD sources, OP47 packets are decoded. 
 
  This option is a bitmask of the SD PAL VBI lines captured, specifically lines 6 to 22, and lines 318 to 335. Line 6 is the LSB in the mask. Selected lines which do not contain teletext information will be ignored. You can use the special <b>all</b> constant to select all possible lines, or <b>standard</b> to skip lines 6, 318 and 319, which are not compatible with all receivers. 
@@ -6370,12 +6371,12 @@ ffserver - ffserver video server
  The speed is specified CD-ROM speed units. The speed is set through the libcdio <tt>&quot;cdio_cddap_speed_set&quot;</tt> function. On many CD-ROM drives, specifying a value too large will result in using the fastest speed.
 </dd><dt><b>paranoia_mode</b>
 </dt><dd>Set paranoia recovery mode flags. It accepts one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>disable</b>
-</dt><dd></dd><dt><b>verify</b>
-</dt><dd></dd><dt><b>overlap</b>
-</dt><dd></dd><dt><b>neverskip</b>
-</dt><dd></dd><dt><b>full</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default value is <b>disable</b>. 
+</dd><dl COMPACT><dl COMPACT><dt><b>disable</b>
+</dt><dt><b>verify</b>
+</dt><dt><b>overlap</b>
+</dt><dt><b>neverskip</b>
+</dt><dt><b>full</b>
+</dt></dl></dl><dl COMPACT><dd>Default value is <b>disable</b>. 
  For more information about the available recovery modes, consult the paranoia project documentation.</dd></dl></dl><h3>libdc1394</h3>IIDC1394 input device, based on libdc1394 and libraw1394. 
 
  Requires the configure option <tt>&quot;--enable-libdc1394&quot;</tt>.
@@ -6517,21 +6518,21 @@ ffserver - ffserver video server
 </dd><dt><b>list_formats</b>
 </dt><dd>List available formats (supported pixel formats, codecs, and frame sizes) and exit. 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>all</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>all</b>
 </dt><dd>Show all available (compressed and non-compressed) formats.
 </dd><dt><b>raw</b>
 </dt><dd>Show only raw video (non-compressed) formats.
 </dd><dt><b>compressed</b>
-</dt><dd>Show only compressed formats.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>list_standards</b>
+</dt><dd>Show only compressed formats.</dd></dl></dl><dl COMPACT></dl><dt><b>list_standards</b>
 </dt><dd>List supported standards and exit. 
 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>all</b>
-</dt><dd>Show all supported standards.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>timestamps, ts</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>all</b>
+</dt><dd>Show all supported standards.</dd></dl></dl><dl COMPACT></dl><dt><b>timestamps, ts</b>
 </dt><dd>Set type of timestamps for grabbed frames. 
 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>default</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>default</b>
 </dt><dd>Use timestamps from the kernel.
 </dd><dt><b>abs</b>
 </dt><dd>Use absolute timestamps (wall clock).
@@ -6585,7 +6586,7 @@ ffserver - ffserver video server
  <pre> ffmpeg -f x11grab -follow_mouse centered -show_region 1 -framerate 25 -video_size cif -i :0.0 out.mpg</pre></dd><dt><b>video_size</b>
 </dt><dd>Set the video frame size. Default value is <tt>&quot;vga&quot;</tt>.
 </dd><dt><b>grab_x</b>
-</dt><dd></dd><dt><b>grab_y</b>
+</dt><dt><b>grab_y</b>
 </dt><dd>Set the grabbing region coordinates. They are expressed as offset from the top left corner of the X11 window and correspond to the <i>x_offset</i> and <i>y_offset</i> parameters in the device name. The default value for both options is 0.</dd></dl><h2>Output Devices</h2>Output devices are configured elements in FFmpeg that can write multimedia data to an output device attached to your system. 
 
  When you configure your FFmpeg build, all the supported output devices are enabled by default. You can list all available ones using the configure option ``--list-outdevs''. 
@@ -6690,7 +6691,7 @@ ffserver - ffserver video server
 
  <i>Options</i>
 <dl COMPACT><dt><b>xoffset</b>
-</dt><dd></dd><dt><b>yoffset</b>
+</dt><dt><b>yoffset</b>
 </dt><dd>Set x/y coordinate of top left corner. Default is 0.</dd></dl>
  
 
@@ -6739,7 +6740,7 @@ ffserver - ffserver video server
 </dd><dt><b>device</b>
 </dt><dd>Specify the device to use. Default device is used when not provided. List of output devices can be obtained with command <b>pactl list sinks</b>.
 </dd><dt><b>buffer_size</b>
-</dt><dd></dd><dt><b>buffer_duration</b>
+</dt><dt><b>buffer_duration</b>
 </dt><dd>Control the size and duration of the PulseAudio buffer. A small buffer gives more control, but requires more frequent updates. 
  <b>buffer_size</b> specifies size in bytes while <b>buffer_duration</b> specifies duration in milliseconds. 
  When both options are provided then the highest value is used (duration is recalculated to bytes using stream parameters). If they are set to 0 (which is default), the device will use the default PulseAudio duration value. By default PulseAudio set buffer duration to around 2 seconds.
@@ -6801,7 +6802,7 @@ ffserver - ffserver video server
 </dd><dt><b>window_size</b>
 </dt><dd>Set the created window size, can be a string of the form <i>width</i>x<i>height</i> or a video size abbreviation. If not specified it defaults to the size of the input video. Ignored when <i>window_id</i> is set.
 </dd><dt><b>window_x</b>
-</dt><dd></dd><dt><b>window_y</b>
+</dt><dt><b>window_y</b>
 </dt><dd>Set the X and Y window offsets for the created window. They are both set to 0 by default. The values may be ignored by the window manager. Ignored when <i>window_id</i> is set.
 </dd><dt><b>window_title</b>
 </dt><dd>Set the window title, if not specified default to the filename specified for the output device. Ignored when <i>window_id</i> is set.</dd></dl>
@@ -6834,7 +6835,7 @@ ffserver - ffserver video server
 </dd><dt><b>tsf, internal_sample_fmt</b>
 </dt><dd>Set the internal sample format. Default value is <tt>&quot;none&quot;</tt>. This will automatically be chosen when it is not explicitly set.
 </dd><dt><b>icl, in_channel_layout</b>
-</dt><dd></dd><dt><b>ocl, out_channel_layout</b>
+</dt><dt><b>ocl, out_channel_layout</b>
 </dt><dd>Set the input/output channel layout. 
  See <b>the Channel Layout section in the </b><a HREF="/docs/linux/man/1-ffmpeg-utils/">ffmpeg-utils</a><b>(1) manual</b> for the required syntax.
 </dd><dt><b>clev, center_mix_level</b>
@@ -6850,14 +6851,14 @@ ffserver - ffserver video server
 </dd><dt><b>flags, swr_flags</b>
 </dt><dd>Set flags used by the converter. Default value is 0. 
  It supports the following individual flags:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>res</b>
-</dt><dd>force resampling, this flag forces resampling to be used even when the input and output sample rates match.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>dither_scale</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>res</b>
+</dt><dd>force resampling, this flag forces resampling to be used even when the input and output sample rates match.</dd></dl></dl><dl COMPACT></dl><dt><b>dither_scale</b>
 </dt><dd>Set the dither scale. Default value is 1.
 </dd><dt><b>dither_method</b>
 </dt><dd>Set dither method. Default value is 0. 
 
  Supported values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>rectangular</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>rectangular</b>
 </dt><dd>select rectangular dither
 </dd><dt><b>triangular</b>
 </dt><dd>select triangular dither
@@ -6876,14 +6877,14 @@ ffserver - ffserver video server
 </dd><dt><b>modified_e_weighted</b>
 </dt><dd>select modified-e-weighted noise shaping dither
 </dd><dt><b>improved_e_weighted</b>
-</dt><dd>select improved-e-weighted noise shaping dither</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>resampler</b>
+</dt><dd>select improved-e-weighted noise shaping dither</dd></dl></dl><dl COMPACT></dl><dt><b>resampler</b>
 </dt><dd>Set resampling engine. Default value is swr. 
 
  Supported values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>swr</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>swr</b>
 </dt><dd>select the native SW Resampler; filter options precision and cheby are not applicable in this case.
 </dd><dt><b>soxr</b>
-</dt><dd>select the SoX Resampler (where available); compensation, and filter options filter_size, phase_shift, exact_rational, filter_type &amp; kaiser_beta, are not applicable in this case.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>filter_size</b>
+</dt><dd>select the SoX Resampler (where available); compensation, and filter options filter_size, phase_shift, exact_rational, filter_type &amp; kaiser_beta, are not applicable in this case.</dd></dl></dl><dl COMPACT></dl><dt><b>filter_size</b>
 </dt><dd>For swr only, set resampling filter size, default value is 32.
 </dd><dt><b>phase_shift</b>
 </dt><dd>For swr only, set resampling phase shift, default value is 10, and must be in the interval [0,30].
@@ -6913,7 +6914,7 @@ ffserver - ffserver video server
 </dt><dd>Select matrixed stereo encoding. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
 </dt><dd>select none
 </dd><dt><b>dolby</b>
 </dt><dd>select Dolby
@@ -6922,12 +6923,12 @@ ffserver - ffserver video server
 </dt><dd>For swr only, select resampling filter type. This only affects resampling operations. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>cubic</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>cubic</b>
 </dt><dd>select cubic
 </dd><dt><b>blackman_nuttall</b>
 </dt><dd>select Blackman Nuttall windowed sinc
 </dd><dt><b>kaiser</b>
-</dt><dd>select Kaiser windowed sinc</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>kaiser_beta</b>
+</dt><dd>select Kaiser windowed sinc</dd></dl></dl><dl COMPACT></dl><dt><b>kaiser_beta</b>
 </dt><dd>For swr only, set Kaiser window beta value. Must be a double float value in the interval [2,16], default value is 9.
 </dd><dt><b>output_sample_bits</b>
 </dt><dd>For swr only, set number of used output sample bits for dithering. Must be an integer in the interval [0,64], default value is 0, which means it's not used.</dd></dl><h2>Scaler Options</h2>The video scaler supports the following named options. 
@@ -6936,7 +6937,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>sws_flags</b>
 </dt><dd>Set the scaler flags. This is also used to set the scaling algorithm. Only a single algorithm should be selected. Default value is <b>bicubic</b>. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>fast_bilinear</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>fast_bilinear</b>
 </dt><dd>Select fast bilinear scaling algorithm.
 </dd><dt><b>bilinear</b>
 </dt><dd>Select bilinear scaling algorithm.
@@ -6967,7 +6968,7 @@ ffserver - ffserver video server
 </dd><dt><b>full_chroma_inp</b>
 </dt><dd>Select full chroma input.
 </dd><dt><b>bitexact</b>
-</dt><dd>Enable bitexact output.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>srcw</b>
+</dt><dd>Enable bitexact output.</dd></dl></dl><dl COMPACT></dl><dt><b>srcw</b>
 </dt><dd>Set source width.
 </dd><dt><b>srch</b>
 </dt><dd>Set source height.
@@ -6987,7 +6988,7 @@ ffserver - ffserver video server
 </dt><dd>Set scaling algorithm parameters. The specified values are specific of some scaling algorithms and ignored by others. The specified values are floating point number values.
 </dd><dt><b>sws_dither</b>
 </dt><dd>Set the dithering algorithm. Accepts one of the following values. Default value is <b>auto</b>.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>auto</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>auto</b>
 </dt><dd>automatic choice
 </dd><dt><b>none</b>
 </dt><dd>no dithering
@@ -6998,14 +6999,14 @@ ffserver - ffserver video server
 </dd><dt><b>a_dither</b>
 </dt><dd>arithmetic dither, based using addition
 </dd><dt><b>x_dither</b>
-</dt><dd>arithmetic dither, based using xor (more random/less apparent patterning that a_dither).</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>alphablend</b>
+</dt><dd>arithmetic dither, based using xor (more random/less apparent patterning that a_dither).</dd></dl></dl><dl COMPACT></dl><dt><b>alphablend</b>
 </dt><dd>Set the alpha blending to use when the input has alpha but the output does not. Default value is <b>none</b>.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>uniform_color</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>uniform_color</b>
 </dt><dd>Blend onto a uniform background color
 </dd><dt><b>checkerboard</b>
 </dt><dd>Blend onto a checkerboard
 </dd><dt><b>none</b>
-</dt><dd>No blending</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h2>Filtering Introduction</h2>Filtering in FFmpeg is enabled through the libavfilter library. 
+</dt><dd>No blending</dd></dl></dl><dl COMPACT></dl></dl><h2>Filtering Introduction</h2>Filtering in FFmpeg is enabled through the libavfilter library. 
 
  In libavfilter, a filter can have multiple inputs and multiple outputs. To illustrate the sorts of things that are possible, we consider the following filtergraph. 
 
@@ -7121,7 +7122,7 @@ ffserver - ffserver video server
 </dd><dt><b>pos</b>
 </dt><dd>the position in the file of the input frame, NAN if unknown
 </dd><dt><b>w</b>
-</dt><dd></dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd>width and height of the input frame if video</dd></dl>
  
 
@@ -7136,12 +7137,12 @@ ffserver - ffserver video server
 <h2>Options For Filters With Several Inputs</h2>Some filters with several inputs support a common set of options. These options can only be set by name, not with the short notation.
 <dl COMPACT><dt><b>eof_action</b>
 </dt><dd>The action to take when EOF is encountered on the secondary input; it accepts one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>repeat</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>repeat</b>
 </dt><dd>Repeat the last frame (the default).
 </dd><dt><b>endall</b>
 </dt><dd>End both streams.
 </dd><dt><b>pass</b>
-</dt><dd>Pass the main input through.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>shortest</b>
+</dt><dd>Pass the main input through.</dd></dl></dl><dl COMPACT></dl><dt><b>shortest</b>
 </dt><dd>If set to 1, force the output to terminate when the shortest input terminates. Default value is 0.
 </dd><dt><b>repeatlast</b>
 </dt><dd>If set to 1, force the filter to extend the last frame of secondary streams until the end of the primary stream. A value of 0 disables this behavior. Default value is 1.</dd></dl><h2>Audio Filters</h2>When you configure your FFmpeg build, you can disable any of the existing filters using <tt>&quot;--disable-filters&quot;</tt>. The configure output will show the audio filters included in your build. 
@@ -7270,7 +7271,7 @@ ffserver - ffserver video server
 </dt><dd>Set filter mode. For restoring material use <tt>&quot;reproduction&quot;</tt> mode, otherwise use <tt>&quot;production&quot;</tt> mode. Default is <tt>&quot;reproduction&quot;</tt> mode.
 </dd><dt><b>type</b>
 </dt><dd>Set filter type. Selects medium. Can be one of the following:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>col</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>col</b>
 </dt><dd>select Columbia.
 </dd><dt><b>emi</b>
 </dt><dd>select EMI.
@@ -7287,7 +7288,7 @@ ffserver - ffserver video server
 </dd><dt><b>50kf</b>
 </dt><dd>select 50Xs (FM-KF).
 </dd><dt><b>75kf</b>
-</dt><dd>select 75Xs (FM-KF).</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>aeval</h3>Modify an audio signal according to the specified expressions. 
+</dt><dd>select 75Xs (FM-KF).</dd></dl></dl><dl COMPACT></dl></dl><h3>aeval</h3>Modify an audio signal according to the specified expressions. 
 
  This filter accepts one or more expressions (one for each channel), which are evaluated and used to modify a corresponding audio signal. 
 
@@ -7308,7 +7309,7 @@ ffserver - ffserver video server
 </dd><dt><b>t</b>
 </dt><dd>time of the evaluated sample expressed in seconds
 </dd><dt><b>nb_in_channels</b>
-</dt><dd></dd><dt><b>nb_out_channels</b>
+</dt><dt><b>nb_out_channels</b>
 </dt><dd>input and output number of channels
 </dd><dt><b>val(</b><b>CH</b><b>)</b>
 </dt><dd>the value of input channel with number <i></i><i>CH</i><i></i></dd></dl>
@@ -7337,7 +7338,7 @@ ffserver - ffserver video server
 </dd><dt><b>curve</b>
 </dt><dd>Set curve for fade transition. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>tri</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>tri</b>
 </dt><dd>select triangular, linear slope (default)
 </dd><dt><b>qsin</b>
 </dt><dd>select quarter of sine wave
@@ -7368,7 +7369,7 @@ ffserver - ffserver video server
 </dd><dt><b>dese</b>
 </dt><dd>select double-exponential seat
 </dd><dt><b>desi</b>
-</dt><dd>select double-exponential sigmoid</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>select double-exponential sigmoid</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  <i>Examples</i>
@@ -7382,7 +7383,7 @@ ffserver - ffserver video server
 </dd><dt><b>imag</b>
 </dt><dd>Set frequency domain imaginary expression for each separate channel separated by '|'. If not set, <i>real</i> option is used. 
  Each expression in <i>real</i> and <i>imag</i> can contain the following constants:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>sr</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>sr</b>
 </dt><dd>sample rate
 </dd><dt><b>b</b>
 </dt><dd>current frequency bin number
@@ -7393,24 +7394,24 @@ ffserver - ffserver video server
 </dd><dt><b>chs</b>
 </dt><dd>number of channels
 </dd><dt><b>pts</b>
-</dt><dd>current frame pts</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>win_size</b>
+</dt><dd>current frame pts</dd></dl></dl><dl COMPACT></dl><dt><b>win_size</b>
 </dt><dd>Set window size. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>w16</b>
-</dt><dd></dd><dt><b>w32</b>
-</dt><dd></dd><dt><b>w64</b>
-</dt><dd></dd><dt><b>w128</b>
-</dt><dd></dd><dt><b>w256</b>
-</dt><dd></dd><dt><b>w512</b>
-</dt><dd></dd><dt><b>w1024</b>
-</dt><dd></dd><dt><b>w2048</b>
-</dt><dd></dd><dt><b>w4096</b>
-</dt><dd></dd><dt><b>w8192</b>
-</dt><dd></dd><dt><b>w16384</b>
-</dt><dd></dd><dt><b>w32768</b>
-</dt><dd></dd><dt><b>w65536</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is <tt>&quot;w4096&quot;</tt></dd></dl><dt><b>win_func</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>w16</b>
+</dt><dt><b>w32</b>
+</dt><dt><b>w64</b>
+</dt><dt><b>w128</b>
+</dt><dt><b>w256</b>
+</dt><dt><b>w512</b>
+</dt><dt><b>w1024</b>
+</dt><dt><b>w2048</b>
+</dt><dt><b>w4096</b>
+</dt><dt><b>w8192</b>
+</dt><dt><b>w16384</b>
+</dt><dt><b>w32768</b>
+</dt><dt><b>w65536</b>
+</dt></dl></dl><dl COMPACT><dd>Default is <tt>&quot;w4096&quot;</tt></dd></dl><dt><b>win_func</b>
 </dt><dd>Set window function. Default is <tt>&quot;hann&quot;</tt>.
 </dd><dt><b>overlap</b>
 </dt><dd>Set window overlap. If set to 1, the recommended overlap for selected window function will be picked. Default is <tt>0.75</tt>.</dd></dl>
@@ -7510,14 +7511,14 @@ ffserver - ffserver video server
 </dt><dd>Set frequency in Hz.
 </dd><dt><b>width_type, t</b>
 </dt><dd>Set method to specify band-width of filter.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>h</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>h</b>
 </dt><dd>Hz
 </dd><dt><b>q</b>
 </dt><dd>Q-Factor
 </dd><dt><b>o</b>
 </dt><dd>octave
 </dd><dt><b>s</b>
-</dt><dd>slope</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>width, w</b>
+</dt><dd>slope</dd></dl></dl><dl COMPACT></dl><dt><b>width, w</b>
 </dt><dd>Specify the band-width of a filter in width_type units.
 </dd><dt><b>channels, c</b>
 </dt><dd>Specify which channels to filter, by default all available are filtered.</dd></dl><h3>aloop</h3>Loop audio samples. 
@@ -7563,18 +7564,18 @@ ffserver - ffserver video server
 </dt><dd>The number of inputs. If unspecified, it defaults to 2.
 </dd><dt><b>duration</b>
 </dt><dd>How to determine the end-of-stream.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>longest</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>longest</b>
 </dt><dd>The duration of the longest input. (default)
 </dd><dt><b>shortest</b>
 </dt><dd>The duration of the shortest input.
 </dd><dt><b>first</b>
-</dt><dd>The duration of the first input.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>dropout_transition</b>
+</dt><dd>The duration of the first input.</dd></dl></dl><dl COMPACT></dl><dt><b>dropout_transition</b>
 </dt><dd>The transition time, in seconds, for volume renormalization when an input stream ends. The default value is 2 seconds.</dd></dl><h3>anequalizer</h3>High-order parametric multiband equalizer for each channel. 
 
  It accepts the following parameters:
 <dl COMPACT><dt><b>params</b>
 </dt><dd>This option string is in format: &quot;c<i>chn</i> f=<i>cf</i> w=<i>w</i> g=<i>g</i> t=<i>f</i> | ...&quot; Each equalizer band is separated by '|'.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>chn</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>chn</b>
 </dt><dd>Set channel number to which equalization will be applied. If input doesn't have that channel the entry is ignored.
 </dd><dt><b>f</b>
 </dt><dd>Set central frequency for band. If input doesn't have that frequency the entry is ignored.
@@ -7584,13 +7585,13 @@ ffserver - ffserver video server
 </dt><dd>Set band gain in dB.
 </dd><dt><b>t</b>
 </dt><dd>Set filter type for band, optional, can be:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0</b>
 </dt><dd>Butterworth, this is default.
 </dd><dt><b>1</b>
 </dt><dd>Chebyshev type 1.
 </dd><dt><b>2</b>
-</dt><dd>Chebyshev type 2.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
-</dl><dl COMPACT><dd></dd></dl><dt><b>curves</b>
+</dt><dd>Chebyshev type 2.</dd></dl></dl><dl COMPACT></dl></dl>
+</dl><dl COMPACT></dl><dt><b>curves</b>
 </dt><dd>With this option activated frequency response of anequalizer is displayed in video stream.
 </dd><dt><b>size</b>
 </dt><dd>Set video stream size. Only useful if curves option is activated.
@@ -7655,9 +7656,9 @@ ffserver - ffserver video server
 </dd><dt><b>type</b>
 </dt><dd>Set modulation type. Default is triangular. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>triangular, t</b>
-</dt><dd></dd><dt><b>sinusoidal, s</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>apulsator</h3>Audio pulsator is something between an autopanner and a tremolo. But it can produce funny stereo effects as well. Pulsator changes the volume of the left and right channel based on a LFO (low frequency oscillator) with different waveforms and shifted phases. This filter have the ability to define an offset between left and right channel. An offset of 0 means that both LFO shapes match each other. The left and right channel are altered equally - a conventional tremolo. An offset of 50% means that the shape of the right channel is exactly shifted in phase (or moved backwards about half of the frequency) - pulsator acts as an autopanner. At 1 both curves match again. Every setting in between moves the phase shift gapless between all stages and produces some ``bypassing'' sounds with sine and triangle waveforms. The more you set the offset near 1 (starting from the 0.5) the faster the signal passes from the left to the right speaker. 
+</dd><dl COMPACT><dl COMPACT><dt><b>triangular, t</b>
+</dt><dt><b>sinusoidal, s</b>
+</dt></dl></dl><dl COMPACT></dl></dl><h3>apulsator</h3>Audio pulsator is something between an autopanner and a tremolo. But it can produce funny stereo effects as well. Pulsator changes the volume of the left and right channel based on a LFO (low frequency oscillator) with different waveforms and shifted phases. This filter have the ability to define an offset between left and right channel. An offset of 0 means that both LFO shapes match each other. The left and right channel are altered equally - a conventional tremolo. An offset of 50% means that the shape of the right channel is exactly shifted in phase (or moved backwards about half of the frequency) - pulsator acts as an autopanner. At 1 both curves match again. Every setting in between moves the phase shift gapless between all stages and produces some ``bypassing'' sounds with sine and triangle waveforms. The more you set the offset near 1 (starting from the 0.5) the faster the signal passes from the left to the right speaker. 
 
  The filter accepts the following options:
 <dl COMPACT><dt><b>level_in</b>
@@ -7771,10 +7772,10 @@ ffserver - ffserver video server
 </dd><dt><b>RMS</b><b> difference</b>
 </dt><dd>Root Mean Square difference between two consecutive samples.
 </dd><dt><b>Peak level dB</b>
-</dt><dd></dd><dt><b>RMS</b><b> level dB</b>
+</dt><dt><b>RMS</b><b> level dB</b>
 </dt><dd>Standard peak and RMS level measured in dBFS.
 </dd><dt><b>RMS</b><b> peak dB</b>
-</dt><dd></dd><dt><b>RMS</b><b> trough dB</b>
+</dt><dt><b>RMS</b><b> trough dB</b>
 </dt><dd>Peak and trough values for RMS level measured over a short window.
 </dd><dt><b>Crest factor</b>
 </dt><dd>Standard ratio of peak to RMS level (note: not in dB).
@@ -7835,14 +7836,14 @@ ffserver - ffserver video server
 </dt><dd>Constant skirt gain if set to 1. Defaults to 0.
 </dd><dt><b>width_type, t</b>
 </dt><dd>Set method to specify band-width of filter.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>h</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>h</b>
 </dt><dd>Hz
 </dd><dt><b>q</b>
 </dt><dd>Q-Factor
 </dd><dt><b>o</b>
 </dt><dd>octave
 </dd><dt><b>s</b>
-</dt><dd>slope</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>width, w</b>
+</dt><dd>slope</dd></dl></dl><dl COMPACT></dl><dt><b>width, w</b>
 </dt><dd>Specify the band-width of a filter in width_type units.
 </dd><dt><b>channels, c</b>
 </dt><dd>Specify which channels to filter, by default all available are filtered.</dd></dl><h3>bandreject</h3>Apply a two-pole Butterworth band-reject filter with central frequency <i>frequency</i>, and (3dB-point) band-width <i>width</i>. The filter roll off at 6dB per octave (20dB per decade). 
@@ -7852,14 +7853,14 @@ ffserver - ffserver video server
 </dt><dd>Set the filter's central frequency. Default is <tt>3000</tt>.
 </dd><dt><b>width_type, t</b>
 </dt><dd>Set method to specify band-width of filter.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>h</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>h</b>
 </dt><dd>Hz
 </dd><dt><b>q</b>
 </dt><dd>Q-Factor
 </dd><dt><b>o</b>
 </dt><dd>octave
 </dd><dt><b>s</b>
-</dt><dd>slope</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>width, w</b>
+</dt><dd>slope</dd></dl></dl><dl COMPACT></dl><dt><b>width, w</b>
 </dt><dd>Specify the band-width of a filter in width_type units.
 </dd><dt><b>channels, c</b>
 </dt><dd>Specify which channels to filter, by default all available are filtered.</dd></dl><h3>bass</h3>Boost or cut the bass (lower) frequencies of the audio using a two-pole shelving filter with a response similar to that of a standard hi-fi's tone-controls. This is also known as shelving equalisation (EQ). 
@@ -7871,14 +7872,14 @@ ffserver - ffserver video server
 </dt><dd>Set the filter's central frequency and so can be used to extend or reduce the frequency range to be boosted or cut. The default value is <tt>100</tt> Hz.
 </dd><dt><b>width_type, t</b>
 </dt><dd>Set method to specify band-width of filter.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>h</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>h</b>
 </dt><dd>Hz
 </dd><dt><b>q</b>
 </dt><dd>Q-Factor
 </dd><dt><b>o</b>
 </dt><dd>octave
 </dd><dt><b>s</b>
-</dt><dd>slope</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>width, w</b>
+</dt><dd>slope</dd></dl></dl><dl COMPACT></dl><dt><b>width, w</b>
 </dt><dd>Determine how steep is the filter's shelf transition.
 </dd><dt><b>channels, c</b>
 </dt><dd>Specify which channels to filter, by default all available are filtered.</dd></dl><h3>biquad</h3>Apply a biquad IIR filter with the given coefficients. Where <i>b0</i>, <i>b1</i>, <i>b2</i> and <i>a0</i>, <i>a1</i>, <i>a2</i> are the numerator and denominator coefficients respectively. and <i>channels</i>, <i>c</i> specify which channels to filter, by default all available are filtered.
@@ -7889,12 +7890,12 @@ ffserver - ffserver video server
  It accepts the following parameters:
 <dl COMPACT><dt><b>profile</b>
 </dt><dd>Pre-defined crossfeed level.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>default</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>default</b>
 </dt><dd>Default level (fcut=700, feed=50).
 </dd><dt><b>cmoy</b>
 </dt><dd>Chu Moy circuit (fcut=700, feed=60).
 </dd><dt><b>jmeier</b>
-</dt><dd>Jan Meier circuit (fcut=650, feed=95).</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>fcut</b>
+</dt><dd>Jan Meier circuit (fcut=650, feed=95).</dd></dl></dl><dl COMPACT></dl><dt><b>fcut</b>
 </dt><dd>Cut frequency (in Hz).
 </dd><dt><b>feed</b>
 </dt><dd>Feed level (in Hz).</dd></dl><h3>channelmap</h3>Remap input channels to new locations. 
@@ -7963,7 +7964,7 @@ ffserver - ffserver video server
 
  It accepts the following parameters:
 <dl COMPACT><dt><b>attacks</b>
-</dt><dd></dd><dt><b>decays</b>
+</dt><dt><b>decays</b>
 </dt><dd>A list of times in seconds for each channel over which the instantaneous level of the input signal is averaged to determine its volume. <i>attacks</i> refers to increase of volume and <i>decays</i> refers to decrease of volume. For most situations, the attack time (response to the audio getting louder) should be shorter than the decay time, because the human ear is more sensitive to sudden loud audio than sudden soft audio. A typical value for attack is 0.3 seconds and a typical value for decay is 0.8 seconds. If specified number of attacks &amp; decays is lower than number of channels, the last set attack/decay will be used for all remaining channels.
 </dd><dt><b>points</b>
 </dt><dd>A list of points for the transfer function, specified in dB relative to the maximum possible signal amplitude. Each key points list must be defined using the following syntax: <tt>&quot;x0/y0|x1/y1|x2/y2|....&quot;</tt> or <tt>&quot;x0/y0 x1/y1 x2/y2 ....&quot;</tt> 
@@ -8086,14 +8087,14 @@ ffserver - ffserver video server
 </dt><dd>Set the filter's central frequency in Hz.
 </dd><dt><b>width_type, t</b>
 </dt><dd>Set method to specify band-width of filter.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>h</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>h</b>
 </dt><dd>Hz
 </dd><dt><b>q</b>
 </dt><dd>Q-Factor
 </dd><dt><b>o</b>
 </dt><dd>octave
 </dd><dt><b>s</b>
-</dt><dd>slope</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>width, w</b>
+</dt><dd>slope</dd></dl></dl><dl COMPACT></dl><dt><b>width, w</b>
 </dt><dd>Specify the band-width of a filter in width_type units.
 </dd><dt><b>gain, g</b>
 </dt><dd>Set the required gain or attenuation in dB. Beware of clipping when using a positive gain.
@@ -8117,7 +8118,7 @@ ffserver - ffserver video server
  The filter accepts the following option:
 <dl COMPACT><dt><b>gain</b>
 </dt><dd>Set gain curve equation (in dB). The expression can contain variables:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>f</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>f</b>
 </dt><dd>the evaluated frequency
 </dd><dt><b>sr</b>
 </dt><dd>sample rate
@@ -8134,14 +8135,14 @@ ffserver - ffserver video server
 </dd><dt><b>cubic_interpolate(f)</b>
 </dt><dd>same as gain_interpolate, but smoother</dd></dl></dl><dl COMPACT><dd>This option is also available as command. Default is <tt>gain_interpolate(f)</tt>.</dd></dl><dt><b>gain_entry</b>
 </dt><dd>Set gain entry for gain_interpolate function. The expression can contain functions:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>entry(f, g)</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>entry(f, g)</b>
 </dt><dd>store gain entry at frequency f with value g</dd></dl></dl><dl COMPACT><dd>This option is also available as command.</dd></dl><dt><b>delay</b>
 </dt><dd>Set filter delay in seconds. Higher value means more accurate. Default is <tt>0.01</tt>.
 </dd><dt><b>accuracy</b>
 </dt><dd>Set filter accuracy in Hz. Lower value means more accurate. Default is <tt>5</tt>.
 </dd><dt><b>wfunc</b>
 </dt><dd>Set window function. Acceptable values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>rectangular</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>rectangular</b>
 </dt><dd>rectangular window, useful when gain curve is already smooth
 </dd><dt><b>hann</b>
 </dt><dd>hann window (default)
@@ -8160,7 +8161,7 @@ ffserver - ffserver video server
 </dd><dt><b>bharris</b>
 </dt><dd>blackman-harris window
 </dd><dt><b>tukey</b>
-</dt><dd>tukey window</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>fixed</b>
+</dt><dd>tukey window</dd></dl></dl><dl COMPACT></dl><dt><b>fixed</b>
 </dt><dd>If enabled, use fixed number of audio samples. This improves speed when filtering with large delay. Default is disabled.
 </dd><dt><b>multi</b>
 </dt><dd>Enable multichannels evaluation on gain. Default is disabled.
@@ -8168,14 +8169,14 @@ ffserver - ffserver video server
 </dt><dd>Enable zero phase mode by subtracting timestamp to compensate delay. Default is disabled.
 </dd><dt><b>scale</b>
 </dt><dd>Set scale used by gain. Acceptable values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>linlin</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>linlin</b>
 </dt><dd>linear frequency, linear gain
 </dd><dt><b>linlog</b>
 </dt><dd>linear frequency, logarithmic (in dB) gain (default)
 </dd><dt><b>loglin</b>
 </dt><dd>logarithmic (in octave scale where 20 Hz is 0) frequency, linear gain
 </dd><dt><b>loglog</b>
-</dt><dd>logarithmic frequency, logarithmic gain</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>dumpfile</b>
+</dt><dd>logarithmic frequency, logarithmic gain</dd></dl></dl><dl COMPACT></dl><dt><b>dumpfile</b>
 </dt><dd>Set file for dumping, suitable for gnuplot.
 </dd><dt><b>dumpscale</b>
 </dt><dd>Set scale for dumpfile. Acceptable values are same with scale option. Default is linlog.
@@ -8228,14 +8229,14 @@ ffserver - ffserver video server
 </dt><dd>Set gain applied to side part of signal. By default is <i>1</i>.
 </dd><dt><b>middle_source</b>
 </dt><dd>Set kind of middle source. Can be one of the following:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>left</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>left</b>
 </dt><dd>Pick left channel.
 </dd><dt><b>right</b>
 </dt><dd>Pick right channel.
 </dd><dt><b>mid</b>
 </dt><dd>Pick middle part signal of stereo image.
 </dd><dt><b>side</b>
-</dt><dd>Pick side part signal of stereo image.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>middle_phase</b>
+</dt><dd>Pick side part signal of stereo image.</dd></dl></dl><dl COMPACT></dl><dt><b>middle_phase</b>
 </dt><dd>Change middle phase. By default is disabled.
 </dd><dt><b>left_delay</b>
 </dt><dd>Set left channel delay. By default is <i>2.05</i> milliseconds.
@@ -8272,7 +8273,7 @@ ffserver - ffserver video server
 </dt><dd>Replace audio with a solid tone and adjust the amplitude to signal some specific aspect of the decoding process. The output file can be loaded in an audio editor alongside the original to aid analysis. 
  <tt>&quot;analyze_mode=pe:force_pe=true&quot;</tt> can be used to see all samples above the PE level. 
  Modes are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0, off</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0, off</b>
 </dt><dd>Disabled
 </dd><dt><b>1, lle</b>
 </dt><dd>Gain adjustment level at each sample
@@ -8281,7 +8282,7 @@ ffserver - ffserver video server
 </dd><dt><b>3, cdt</b>
 </dt><dd>Samples where the code detect timer is active
 </dd><dt><b>4, tgm</b>
-</dt><dd>Samples where the target gain does not match between channels</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>headphone</h3>Apply head-related transfer functions (HRTFs) to create virtual loudspeakers around the user for binaural listening via headphones. The HRIRs are provided via additional streams, for each channel one stereo input stream is needed. 
+</dt><dd>Samples where the target gain does not match between channels</dd></dl></dl><dl COMPACT></dl></dl><h3>headphone</h3>Apply head-related transfer functions (HRTFs) to create virtual loudspeakers around the user for binaural listening via headphones. The HRIRs are provided via additional streams, for each channel one stereo input stream is needed. 
 
  The filter accepts the following options:
 <dl COMPACT><dt><b>map</b>
@@ -8307,14 +8308,14 @@ ffserver - ffserver video server
 </dt><dd>Set number of poles. Default is 2.
 </dd><dt><b>width_type, t</b>
 </dt><dd>Set method to specify band-width of filter.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>h</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>h</b>
 </dt><dd>Hz
 </dd><dt><b>q</b>
 </dt><dd>Q-Factor
 </dd><dt><b>o</b>
 </dt><dd>octave
 </dd><dt><b>s</b>
-</dt><dd>slope</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>width, w</b>
+</dt><dd>slope</dd></dl></dl><dl COMPACT></dl><dt><b>width, w</b>
 </dt><dd>Specify the band-width of a filter in width_type units. Applies only to double-pole filter. The default is 0.707q and gives a Butterworth response.
 </dd><dt><b>channels, c</b>
 </dt><dd>Specify which channels to filter, by default all available are filtered.</dd></dl><h3>join</h3>Join multiple input streams into one multi-channel stream. 
@@ -8421,14 +8422,14 @@ ffserver - ffserver video server
 </dt><dd>Set number of poles. Default is 2.
 </dd><dt><b>width_type, t</b>
 </dt><dd>Set method to specify band-width of filter.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>h</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>h</b>
 </dt><dd>Hz
 </dd><dt><b>q</b>
 </dt><dd>Q-Factor
 </dd><dt><b>o</b>
 </dt><dd>octave
 </dd><dt><b>s</b>
-</dt><dd>slope</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>width, w</b>
+</dt><dd>slope</dd></dl></dl><dl COMPACT></dl><dt><b>width, w</b>
 </dt><dd>Specify the band-width of a filter in width_type units. Applies only to double-pole filter. The default is 0.707q and gives a Butterworth response.
 </dd><dt><b>channels, c</b>
 </dt><dd>Specify which channels to filter, by default all available are filtered.</dd></dl>
@@ -8468,8 +8469,8 @@ ffserver - ffserver video server
 
  The channel remapping will be effective if, and only if:
 <dl COMPACT><dt>*&lt;gain coefficients are zeroes or ones,&gt;
-</dt><dd></dd><dt>*&lt;only one input per channel output,&gt;
-</dt><dd></dd></dl>
+</dt><dt>*&lt;only one input per channel output,&gt;
+</dt></dl>
  
 
  If all these conditions are satisfied, the filter will notify the user (``Pure channel mapping detected''), and use an optimized and lossless method to do the remapping. 
@@ -8493,41 +8494,41 @@ ffserver - ffserver video server
 </dt><dd>Set pitch scale factor.
 </dd><dt><b>transients</b>
 </dt><dd>Set transients detector. Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>crisp</i>
-</dt><dd></dd><dt><i>mixed</i>
-</dt><dd></dd><dt><i>smooth</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>detector</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>crisp</i>
+</dt><dt><i>mixed</i>
+</dt><dt><i>smooth</i>
+</dt></dl></dl><dl COMPACT></dl><dt><b>detector</b>
 </dt><dd>Set detector. Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>compound</i>
-</dt><dd></dd><dt><i>percussive</i>
-</dt><dd></dd><dt><i>soft</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>phase</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>compound</i>
+</dt><dt><i>percussive</i>
+</dt><dt><i>soft</i>
+</dt></dl></dl><dl COMPACT></dl><dt><b>phase</b>
 </dt><dd>Set phase. Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>laminar</i>
-</dt><dd></dd><dt><i>independent</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>window</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>laminar</i>
+</dt><dt><i>independent</i>
+</dt></dl></dl><dl COMPACT></dl><dt><b>window</b>
 </dt><dd>Set processing window size. Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>standard</i>
-</dt><dd></dd><dt><i>short</i>
-</dt><dd></dd><dt><i>long</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>smoothing</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>standard</i>
+</dt><dt><i>short</i>
+</dt><dt><i>long</i>
+</dt></dl></dl><dl COMPACT></dl><dt><b>smoothing</b>
 </dt><dd>Set smoothing. Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>off</i>
-</dt><dd></dd><dt><i>on</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>formant</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>off</i>
+</dt><dt><i>on</i>
+</dt></dl></dl><dl COMPACT></dl><dt><b>formant</b>
 </dt><dd>Enable formant preservation when shift pitching. Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>shifted</i>
-</dt><dd></dd><dt><i>preserved</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>pitchq</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>shifted</i>
+</dt><dt><i>preserved</i>
+</dt></dl></dl><dl COMPACT></dl><dt><b>pitchq</b>
 </dt><dd>Set pitch quality. Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>quality</i>
-</dt><dd></dd><dt><i>speed</i>
-</dt><dd></dd><dt><i>consistency</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>channels</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>quality</i>
+</dt><dt><i>speed</i>
+</dt><dt><i>consistency</i>
+</dt></dl></dl><dl COMPACT></dl><dt><b>channels</b>
 </dt><dd>Set channels. Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>apart</i>
-</dt><dd></dd><dt><i>together</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>sidechaincompress</h3>This filter acts like normal compressor but has the ability to compress detected signal using second input signal. It needs two input streams and returns one output stream. First input stream will be processed depending on second stream signal. The filtered signal then can be filtered with other filters in later stages of processing. See <b>pan</b> and <b>amerge</b> filter. 
+</dd><dl COMPACT><dl COMPACT><dt><i>apart</i>
+</dt><dt><i>together</i>
+</dt></dl></dl><dl COMPACT></dl></dl><h3>sidechaincompress</h3>This filter acts like normal compressor but has the ability to compress detected signal using second input signal. It needs two input streams and returns one output stream. First input stream will be processed depending on second stream signal. The filtered signal then can be filtered with other filters in later stages of processing. See <b>pan</b> and <b>amerge</b> filter. 
 
  The filter accepts the following options:
 <dl COMPACT><dt><b>level_in</b>
@@ -8680,7 +8681,7 @@ ffserver - ffserver video server
 </dt><dd>Change the phase of the right channel. Disabled by default.
 </dd><dt><b>mode</b>
 </dt><dd>Set stereo mode. Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>lr&gt;lr</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>lr&gt;lr</b>
 </dt><dd>Left/Right to Left/Right, this is default.
 </dd><dt><b>lr&gt;ms</b>
 </dt><dd>Left/Right to Mid/Side.
@@ -8697,7 +8698,7 @@ ffserver - ffserver video server
 </dd><dt><b>ms&gt;ll</b>
 </dt><dd>Mid/Side to Left/Left.
 </dd><dt><b>ms&gt;rr</b>
-</dt><dd>Mid/Side to Right/Right.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>slev</b>
+</dt><dd>Mid/Side to Right/Right.</dd></dl></dl><dl COMPACT></dl><dt><b>slev</b>
 </dt><dd>Set level of side signal. Default is 1. Allowed range is from 0.015625 to 64.
 </dd><dt><b>sbal</b>
 </dt><dd>Set balance of side signal. Default is 0. Allowed range is from -1 to 1.
@@ -8717,12 +8718,12 @@ ffserver - ffserver video server
 </dt><dd>Set balance mode for balance_in/balance_out option. 
 
  Can be one of the following:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>balance</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>balance</b>
 </dt><dd>Classic balance mode. Attenuate one channel at time. Gain is raised up to 1.
 </dd><dt><b>amplitude</b>
 </dt><dd>Similar as classic mode above but gain is raised up to 2.
 </dd><dt><b>power</b>
-</dt><dd>Equal power distribution, from -6dB to +6dB range.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>Equal power distribution, from -6dB to +6dB range.</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  <i>Examples</i>
@@ -8815,14 +8816,14 @@ ffserver - ffserver video server
 </dt><dd>Set the filter's central frequency and so can be used to extend or reduce the frequency range to be boosted or cut. The default value is <tt>3000</tt> Hz.
 </dd><dt><b>width_type, t</b>
 </dt><dd>Set method to specify band-width of filter.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>h</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>h</b>
 </dt><dd>Hz
 </dd><dt><b>q</b>
 </dt><dd>Q-Factor
 </dd><dt><b>o</b>
 </dt><dd>octave
 </dd><dt><b>s</b>
-</dt><dd>slope</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>width, w</b>
+</dt><dd>slope</dd></dl></dl><dl COMPACT></dl><dt><b>width, w</b>
 </dt><dd>Determine how steep is the filter's shelf transition.
 </dd><dt><b>channels, c</b>
 </dt><dd>Specify which channels to filter, by default all available are filtered.</dd></dl><h3>tremolo</h3>Sinusoidal amplitude modulation. 
@@ -8848,21 +8849,21 @@ ffserver - ffserver video server
 </dd><dt><b>precision</b>
 </dt><dd>This parameter represents the mathematical precision. 
  It determines which input sample formats will be allowed, which affects the precision of the volume scaling.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>fixed</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>fixed</b>
 </dt><dd>8-bit fixed-point; this limits input sample format to U8, S16, and S32.
 </dd><dt><b>float</b>
 </dt><dd>32-bit floating-point; this limits input sample format to FLT. (default)
 </dd><dt><b>double</b>
-</dt><dd>64-bit floating-point; this limits input sample format to DBL.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>replaygain</b>
+</dt><dd>64-bit floating-point; this limits input sample format to DBL.</dd></dl></dl><dl COMPACT></dl><dt><b>replaygain</b>
 </dt><dd>Choose the behaviour on encountering ReplayGain side data in input frames.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>drop</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>drop</b>
 </dt><dd>Remove ReplayGain side data, ignoring its contents (the default).
 </dd><dt><b>ignore</b>
 </dt><dd>Ignore ReplayGain side data, but leave it in the frame.
 </dd><dt><b>track</b>
 </dt><dd>Prefer the track gain, if present.
 </dd><dt><b>album</b>
-</dt><dd>Prefer the album gain, if present.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>replaygain_preamp</b>
+</dt><dd>Prefer the album gain, if present.</dd></dl></dl><dl COMPACT></dl><dt><b>replaygain_preamp</b>
 </dt><dd>Pre-amplification gain in dB to apply to the selected replaygain gain. 
 
  Default value for <i>replaygain_preamp</i> is 0.0.
@@ -8870,7 +8871,7 @@ ffserver - ffserver video server
 </dt><dd>Set when the volume expression is evaluated. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>once</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>once</b>
 </dt><dd>only evaluate expression once during the filter initialization, or when the <b>volume</b> command is sent
 </dd><dt><b>frame</b>
 </dt><dd>evaluate expression for each incoming frame</dd></dl></dl><dl COMPACT><dd>Default value is <b>once</b>.</dd></dl></dl>
@@ -9107,7 +9108,7 @@ ffserver - ffserver video server
 </dd><dt><b>samples_per_frame</b>
 </dt><dd>Set the number of samples per output frame. 
  The expression can contain the following constants:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>n</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>n</b>
 </dt><dd>The (sequential) number of the output audio frame, starting from 0.
 </dd><dt><b>pts</b>
 </dt><dd>The PTS (Presentation TimeStamp) of the output audio frame, expressed in <i></i><i>TB</i><i></i> units.
@@ -9148,7 +9149,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>shaping</b>
 </dt><dd>Set the shaping engine 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>auto</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>auto</b>
 </dt><dd>The default libass shaping engine, which is the best available.
 </dd><dt><b>simple</b>
 </dt><dd>Fast, font-agnostic shaper that can do only substitutions
@@ -9230,76 +9231,76 @@ ffserver - ffserver video server
 
  A description of the accepted options follows.
 <dl COMPACT><dt><b>c0_mode</b>
-</dt><dd></dd><dt><b>c1_mode</b>
-</dt><dd></dd><dt><b>c2_mode</b>
-</dt><dd></dd><dt><b>c3_mode</b>
-</dt><dd></dd><dt><b>all_mode</b>
+</dt><dt><b>c1_mode</b>
+</dt><dt><b>c2_mode</b>
+</dt><dt><b>c3_mode</b>
+</dt><dt><b>all_mode</b>
 </dt><dd>Set blend mode for specific pixel component or all pixel components in case of <i>all_mode</i>. Default value is <tt>&quot;normal&quot;</tt>. 
  Available values for component modes are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>addition</b>
-</dt><dd></dd><dt><b>grainmerge</b>
-</dt><dd></dd><dt><b>and</b>
-</dt><dd></dd><dt><b>average</b>
-</dt><dd></dd><dt><b>burn</b>
-</dt><dd></dd><dt><b>darken</b>
-</dt><dd></dd><dt><b>difference</b>
-</dt><dd></dd><dt><b>grainextract</b>
-</dt><dd></dd><dt><b>divide</b>
-</dt><dd></dd><dt><b>dodge</b>
-</dt><dd></dd><dt><b>freeze</b>
-</dt><dd></dd><dt><b>exclusion</b>
-</dt><dd></dd><dt><b>extremity</b>
-</dt><dd></dd><dt><b>glow</b>
-</dt><dd></dd><dt><b>hardlight</b>
-</dt><dd></dd><dt><b>hardmix</b>
-</dt><dd></dd><dt><b>heat</b>
-</dt><dd></dd><dt><b>lighten</b>
-</dt><dd></dd><dt><b>linearlight</b>
-</dt><dd></dd><dt><b>multiply</b>
-</dt><dd></dd><dt><b>multiply128</b>
-</dt><dd></dd><dt><b>negation</b>
-</dt><dd></dd><dt><b>normal</b>
-</dt><dd></dd><dt><b>or</b>
-</dt><dd></dd><dt><b>overlay</b>
-</dt><dd></dd><dt><b>phoenix</b>
-</dt><dd></dd><dt><b>pinlight</b>
-</dt><dd></dd><dt><b>reflect</b>
-</dt><dd></dd><dt><b>screen</b>
-</dt><dd></dd><dt><b>softlight</b>
-</dt><dd></dd><dt><b>subtract</b>
-</dt><dd></dd><dt><b>vividlight</b>
-</dt><dd></dd><dt><b>xor</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>c0_opacity</b>
-</dt><dd></dd><dt><b>c1_opacity</b>
-</dt><dd></dd><dt><b>c2_opacity</b>
-</dt><dd></dd><dt><b>c3_opacity</b>
-</dt><dd></dd><dt><b>all_opacity</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>addition</b>
+</dt><dt><b>grainmerge</b>
+</dt><dt><b>and</b>
+</dt><dt><b>average</b>
+</dt><dt><b>burn</b>
+</dt><dt><b>darken</b>
+</dt><dt><b>difference</b>
+</dt><dt><b>grainextract</b>
+</dt><dt><b>divide</b>
+</dt><dt><b>dodge</b>
+</dt><dt><b>freeze</b>
+</dt><dt><b>exclusion</b>
+</dt><dt><b>extremity</b>
+</dt><dt><b>glow</b>
+</dt><dt><b>hardlight</b>
+</dt><dt><b>hardmix</b>
+</dt><dt><b>heat</b>
+</dt><dt><b>lighten</b>
+</dt><dt><b>linearlight</b>
+</dt><dt><b>multiply</b>
+</dt><dt><b>multiply128</b>
+</dt><dt><b>negation</b>
+</dt><dt><b>normal</b>
+</dt><dt><b>or</b>
+</dt><dt><b>overlay</b>
+</dt><dt><b>phoenix</b>
+</dt><dt><b>pinlight</b>
+</dt><dt><b>reflect</b>
+</dt><dt><b>screen</b>
+</dt><dt><b>softlight</b>
+</dt><dt><b>subtract</b>
+</dt><dt><b>vividlight</b>
+</dt><dt><b>xor</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>c0_opacity</b>
+</dt><dt><b>c1_opacity</b>
+</dt><dt><b>c2_opacity</b>
+</dt><dt><b>c3_opacity</b>
+</dt><dt><b>all_opacity</b>
 </dt><dd>Set blend opacity for specific pixel component or all pixel components in case of <i>all_opacity</i>. Only used in combination with pixel component blend modes.
 </dd><dt><b>c0_expr</b>
-</dt><dd></dd><dt><b>c1_expr</b>
-</dt><dd></dd><dt><b>c2_expr</b>
-</dt><dd></dd><dt><b>c3_expr</b>
-</dt><dd></dd><dt><b>all_expr</b>
+</dt><dt><b>c1_expr</b>
+</dt><dt><b>c2_expr</b>
+</dt><dt><b>c3_expr</b>
+</dt><dt><b>all_expr</b>
 </dt><dd>Set blend expression for specific pixel component or all pixel components in case of <i>all_expr</i>. Note that related mode options will be ignored if those are set. 
 
  The expressions can use the following variables:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>N</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>N</b>
 </dt><dd>The sequential number of the filtered frame, starting from <tt>0</tt>.
 </dd><dt><b>X</b>
-</dt><dd></dd><dt><b>Y</b>
+</dt><dt><b>Y</b>
 </dt><dd>the coordinates of the current sample
 </dd><dt><b>W</b>
-</dt><dd></dd><dt><b>H</b>
+</dt><dt><b>H</b>
 </dt><dd>the width and height of currently filtered plane
 </dd><dt><b>SW</b>
-</dt><dd></dd><dt><b>SH</b>
+</dt><dt><b>SH</b>
 </dt><dd>Width and height scale depending on the currently filtered plane. It is the ratio between the corresponding luma plane number of pixels and the current plane ones. E.g. for YUV4:2:0 the values are <tt>&quot;1,1&quot;</tt> for the luma plane, and <tt>&quot;0.5,0.5&quot;</tt> for chroma planes.
 </dd><dt><b>T</b>
 </dt><dd>Time of the current frame, expressed in seconds.
 </dd><dt><b>TOP, A</b>
 </dt><dd>Value of pixel component at current location for first video frame (top layer).
 </dd><dt><b>BOTTOM, B</b>
-</dt><dd>Value of pixel component at current location for second video frame (bottom layer).</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>Value of pixel component at current location for second video frame (bottom layer).</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  The <tt>&quot;blend&quot;</tt> filter also supports the <b>framesync</b> options. 
@@ -9325,33 +9326,33 @@ ffserver - ffserver video server
 
  It accepts the following parameters:
 <dl COMPACT><dt><b>luma_radius, lr</b>
-</dt><dd></dd><dt><b>luma_power, lp</b>
-</dt><dd></dd><dt><b>chroma_radius, cr</b>
-</dt><dd></dd><dt><b>chroma_power, cp</b>
-</dt><dd></dd><dt><b>alpha_radius, ar</b>
-</dt><dd></dd><dt><b>alpha_power, ap</b>
-</dt><dd></dd></dl>
+</dt><dt><b>luma_power, lp</b>
+</dt><dt><b>chroma_radius, cr</b>
+</dt><dt><b>chroma_power, cp</b>
+</dt><dt><b>alpha_radius, ar</b>
+</dt><dt><b>alpha_power, ap</b>
+</dt></dl>
  
 
  A description of the accepted options follows.
 <dl COMPACT><dt><b>luma_radius, lr</b>
-</dt><dd></dd><dt><b>chroma_radius, cr</b>
-</dt><dd></dd><dt><b>alpha_radius, ar</b>
+</dt><dt><b>chroma_radius, cr</b>
+</dt><dt><b>alpha_radius, ar</b>
 </dt><dd>Set an expression for the box radius in pixels used for blurring the corresponding input plane. 
  The radius value must be a non-negative number, and must not be greater than the value of the expression <tt>&quot;min(w,h)/2&quot;</tt> for the luma and alpha planes, and of <tt>&quot;min(cw,ch)/2&quot;</tt> for the chroma planes. 
  Default value for <b>luma_radius</b> is ``2''. If not specified, <b>chroma_radius</b> and <b>alpha_radius</b> default to the corresponding value set for <b>luma_radius</b>. 
  The expressions can contain the following constants:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>w</b>
-</dt><dd></dd><dt><b>h</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>w</b>
+</dt><dt><b>h</b>
 </dt><dd>The input width and height in pixels.
 </dd><dt><b>cw</b>
-</dt><dd></dd><dt><b>ch</b>
+</dt><dt><b>ch</b>
 </dt><dd>The input chroma image width and height in pixels.
 </dd><dt><b>hsub</b>
-</dt><dd></dd><dt><b>vsub</b>
-</dt><dd>The horizontal and vertical chroma subsample values. For example, for the pixel format ``yuv422p'', <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>luma_power, lp</b>
-</dt><dd></dd><dt><b>chroma_power, cp</b>
-</dt><dd></dd><dt><b>alpha_power, ap</b>
+</dt><dt><b>vsub</b>
+</dt><dd>The horizontal and vertical chroma subsample values. For example, for the pixel format ``yuv422p'', <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd></dl></dl><dl COMPACT></dl><dt><b>luma_power, lp</b>
+</dt><dt><b>chroma_power, cp</b>
+</dt><dt><b>alpha_power, ap</b>
 </dt><dd>Specify how many times the boxblur filter is applied to the corresponding plane. 
 
  Default value for <b>luma_power</b> is 2. If not specified, <b>chroma_power</b> and <b>alpha_power</b> default to the corresponding value set for <b>luma_power</b>. 
@@ -9372,19 +9373,19 @@ ffserver - ffserver video server
  Motion adaptive deinterlacing based on yadif with the use of w3fdif and cubic interpolation algorithms. It accepts the following parameters:
 <dl COMPACT><dt><b>mode</b>
 </dt><dd>The interlacing mode to adopt. It accepts one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0, send_frame</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0, send_frame</b>
 </dt><dd>Output one frame for each frame.
 </dd><dt><b>1, send_field</b>
 </dt><dd>Output one frame for each field.</dd></dl></dl><dl COMPACT><dd>The default value is <tt>&quot;send_field&quot;</tt>.</dd></dl><dt><b>parity</b>
 </dt><dd>The picture field parity assumed for the input interlaced video. It accepts one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0, tff</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0, tff</b>
 </dt><dd>Assume the top field is first.
 </dd><dt><b>1, bff</b>
 </dt><dd>Assume the bottom field is first.
 </dd><dt><b>-1, auto</b>
 </dt><dd>Enable automatic detection of field parity.</dd></dl></dl><dl COMPACT><dd>The default value is <tt>&quot;auto&quot;</tt>. If the interlacing is unknown or the decoder does not export this information, top field first will be assumed.</dd></dl><dt><b>deint</b>
 </dt><dd>Specify which frames to deinterlace. Accept one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0, all</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0, all</b>
 </dt><dd>Deinterlace all frames.
 </dd><dt><b>1, interlaced</b>
 </dt><dd>Only deinterlace frames marked as interlaced.</dd></dl></dl><dl COMPACT><dd>The default value is <tt>&quot;all&quot;</tt>.</dd></dl></dl><h3>chromakey</h3>YUV colorspace color/chroma keying. 
@@ -9414,21 +9415,21 @@ ffserver - ffserver video server
  The filter accepts the following options:
 <dl COMPACT><dt><b>system</b>
 </dt><dd>Set color system.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>ntsc, 470m</b>
-</dt><dd></dd><dt><b>ebu, 470bg</b>
-</dt><dd></dd><dt><b>smpte</b>
-</dt><dd></dd><dt><b>240m</b>
-</dt><dd></dd><dt><b>apple</b>
-</dt><dd></dd><dt><b>widergb</b>
-</dt><dd></dd><dt><b>cie1931</b>
-</dt><dd></dd><dt><b>rec709, hdtv</b>
-</dt><dd></dd><dt><b>uhdtv, rec2020</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>cie</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>ntsc, 470m</b>
+</dt><dt><b>ebu, 470bg</b>
+</dt><dt><b>smpte</b>
+</dt><dt><b>240m</b>
+</dt><dt><b>apple</b>
+</dt><dt><b>widergb</b>
+</dt><dt><b>cie1931</b>
+</dt><dt><b>rec709, hdtv</b>
+</dt><dt><b>uhdtv, rec2020</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>cie</b>
 </dt><dd>Set CIE system.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>xyy</b>
-</dt><dd></dd><dt><b>ucs</b>
-</dt><dd></dd><dt><b>luv</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>gamuts</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>xyy</b>
+</dt><dt><b>ucs</b>
+</dt><dt><b>luv</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>gamuts</b>
 </dt><dd>Set what gamuts to draw. 
 
  See <tt>&quot;system&quot;</tt> option for available values.
@@ -9451,30 +9452,30 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>mv</b>
 </dt><dd>Set motion vectors to visualize. 
  Available flags for <i>mv</i> are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>pf</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>pf</b>
 </dt><dd>forward predicted MVs of P-frames
 </dd><dt><b>bf</b>
 </dt><dd>forward predicted MVs of B-frames
 </dd><dt><b>bb</b>
-</dt><dd>backward predicted MVs of B-frames</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>qp</b>
+</dt><dd>backward predicted MVs of B-frames</dd></dl></dl><dl COMPACT></dl><dt><b>qp</b>
 </dt><dd>Display quantization parameters using the chroma planes.
 </dd><dt><b>mv_type, mvt</b>
 </dt><dd>Set motion vectors type to visualize. Includes MVs from all frames unless specified by <i>frame_type</i> option. 
 
  Available flags for <i>mv_type</i> are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>fp</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>fp</b>
 </dt><dd>forward predicted MVs
 </dd><dt><b>bp</b>
-</dt><dd>backward predicted MVs</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>frame_type, ft</b>
+</dt><dd>backward predicted MVs</dd></dl></dl><dl COMPACT></dl><dt><b>frame_type, ft</b>
 </dt><dd>Set frame type to visualize motion vectors of. 
 
  Available flags for <i>frame_type</i> are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>if</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>if</b>
 </dt><dd>intra-coded frames (I-frames)
 </dd><dt><b>pf</b>
 </dt><dd>predicted frames (P-frames)
 </dd><dt><b>bf</b>
-</dt><dd>bi-directionally predicted frames (B-frames)</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>bi-directionally predicted frames (B-frames)</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  <i>Examples</i>
@@ -9490,16 +9491,16 @@ ffserver - ffserver video server
 
  The filter accepts the following options:
 <dl COMPACT><dt><b>rs</b>
-</dt><dd></dd><dt><b>gs</b>
-</dt><dd></dd><dt><b>bs</b>
+</dt><dt><b>gs</b>
+</dt><dt><b>bs</b>
 </dt><dd>Adjust red, green and blue shadows (darkest pixels).
 </dd><dt><b>rm</b>
-</dt><dd></dd><dt><b>gm</b>
-</dt><dd></dd><dt><b>bm</b>
+</dt><dt><b>gm</b>
+</dt><dt><b>bm</b>
 </dt><dd>Adjust red, green and blue midtones (medium pixels).
 </dd><dt><b>rh</b>
-</dt><dd></dd><dt><b>gh</b>
-</dt><dd></dd><dt><b>bh</b>
+</dt><dt><b>gh</b>
+</dt><dt><b>bh</b>
 </dt><dd>Adjust red, green and blue highlights (brightest pixels). 
  Allowed ranges for options are <tt>&quot;[-1.0, 1.0]&quot;</tt>. Defaults are <tt>0</tt>.</dd></dl>
  
@@ -9530,25 +9531,25 @@ ffserver - ffserver video server
 
  The filter accepts the following options:
 <dl COMPACT><dt><b>rimin</b>
-</dt><dd></dd><dt><b>gimin</b>
-</dt><dd></dd><dt><b>bimin</b>
-</dt><dd></dd><dt><b>aimin</b>
+</dt><dt><b>gimin</b>
+</dt><dt><b>bimin</b>
+</dt><dt><b>aimin</b>
 </dt><dd>Adjust red, green, blue and alpha input black point. Allowed ranges for options are <tt>&quot;[-1.0, 1.0]&quot;</tt>. Defaults are <tt>0</tt>.
 </dd><dt><b>rimax</b>
-</dt><dd></dd><dt><b>gimax</b>
-</dt><dd></dd><dt><b>bimax</b>
-</dt><dd></dd><dt><b>aimax</b>
+</dt><dt><b>gimax</b>
+</dt><dt><b>bimax</b>
+</dt><dt><b>aimax</b>
 </dt><dd>Adjust red, green, blue and alpha input white point. Allowed ranges for options are <tt>&quot;[-1.0, 1.0]&quot;</tt>. Defaults are <tt>1</tt>. 
  Input levels are used to lighten highlights (bright tones), darken shadows (dark tones), change the balance of bright and dark tones.
 </dd><dt><b>romin</b>
-</dt><dd></dd><dt><b>gomin</b>
-</dt><dd></dd><dt><b>bomin</b>
-</dt><dd></dd><dt><b>aomin</b>
+</dt><dt><b>gomin</b>
+</dt><dt><b>bomin</b>
+</dt><dt><b>aomin</b>
 </dt><dd>Adjust red, green, blue and alpha output black point. Allowed ranges for options are <tt>&quot;[0, 1.0]&quot;</tt>. Defaults are <tt>0</tt>.
 </dd><dt><b>romax</b>
-</dt><dd></dd><dt><b>gomax</b>
-</dt><dd></dd><dt><b>bomax</b>
-</dt><dd></dd><dt><b>aomax</b>
+</dt><dt><b>gomax</b>
+</dt><dt><b>bomax</b>
+</dt><dt><b>aomax</b>
 </dt><dd>Adjust red, green, blue and alpha output white point. Allowed ranges for options are <tt>&quot;[0, 1.0]&quot;</tt>. Defaults are <tt>1</tt>. 
  Output levels allows manual selection of a constrained output level range.</dd></dl>
  
@@ -9568,24 +9569,24 @@ ffserver - ffserver video server
 
  <pre> &lt;red&gt;=&lt;red&gt;*&lt;rr&gt; + &lt;blue&gt;*&lt;rb&gt; + &lt;green&gt;*&lt;rg&gt; + &lt;alpha&gt;*&lt;ra&gt;</pre>The filter accepts the following options:
 <dl COMPACT><dt><b>rr</b>
-</dt><dd></dd><dt><b>rg</b>
-</dt><dd></dd><dt><b>rb</b>
-</dt><dd></dd><dt><b>ra</b>
+</dt><dt><b>rg</b>
+</dt><dt><b>rb</b>
+</dt><dt><b>ra</b>
 </dt><dd>Adjust contribution of input red, green, blue and alpha channels for output red channel. Default is <tt>1</tt> for <i>rr</i>, and <tt>0</tt> for <i>rg</i>, <i>rb</i> and <i>ra</i>.
 </dd><dt><b>gr</b>
-</dt><dd></dd><dt><b>gg</b>
-</dt><dd></dd><dt><b>gb</b>
-</dt><dd></dd><dt><b>ga</b>
+</dt><dt><b>gg</b>
+</dt><dt><b>gb</b>
+</dt><dt><b>ga</b>
 </dt><dd>Adjust contribution of input red, green, blue and alpha channels for output green channel. Default is <tt>1</tt> for <i>gg</i>, and <tt>0</tt> for <i>gr</i>, <i>gb</i> and <i>ga</i>.
 </dd><dt><b>br</b>
-</dt><dd></dd><dt><b>bg</b>
-</dt><dd></dd><dt><b>bb</b>
-</dt><dd></dd><dt><b>ba</b>
+</dt><dt><b>bg</b>
+</dt><dt><b>bb</b>
+</dt><dt><b>ba</b>
 </dt><dd>Adjust contribution of input red, green, blue and alpha channels for output blue channel. Default is <tt>1</tt> for <i>bb</i>, and <tt>0</tt> for <i>br</i>, <i>bg</i> and <i>ba</i>.
 </dd><dt><b>ar</b>
-</dt><dd></dd><dt><b>ag</b>
-</dt><dd></dd><dt><b>ab</b>
-</dt><dd></dd><dt><b>aa</b>
+</dt><dt><b>ag</b>
+</dt><dt><b>ab</b>
+</dt><dt><b>aa</b>
 </dt><dd>Adjust contribution of input red, green, blue and alpha channels for output alpha channel. Default is <tt>1</tt> for <i>aa</i>, and <tt>0</tt> for <i>ar</i>, <i>ag</i> and <i>ab</i>. 
  Allowed ranges for options are <tt>&quot;[-2.0, 2.0]&quot;</tt>.</dd></dl>
  
@@ -9599,10 +9600,10 @@ ffserver - ffserver video server
 
  The filter accepts the following options:
 <dl COMPACT><dt><b>src</b>
-</dt><dd></dd><dt><b>dst</b>
+</dt><dt><b>dst</b>
 </dt><dd>Specify the source and destination color matrix. Both values must be specified. 
  The accepted values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>bt709</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>bt709</b>
 </dt><dd>BT.709
 </dd><dt><b>fcc</b>
 </dt><dd>FCC
@@ -9617,7 +9618,7 @@ ffserver - ffserver video server
 </dd><dt><b>smpte240m</b>
 </dt><dd>SMPTE-240M
 </dd><dt><b>bt2020</b>
-</dt><dd>BT.2020</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>BT.2020</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  For example to convert from BT.601 to SMPTE-240M, use the command: 
@@ -9628,7 +9629,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>all</b>
 </dt><dd>Specify all color properties at once. 
  The accepted values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>bt470m</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>bt470m</b>
 </dt><dd>BT.470M
 </dd><dt><b>bt470bg</b>
 </dt><dd>BT.470BG
@@ -9643,11 +9644,11 @@ ffserver - ffserver video server
 </dd><dt><b>smpte240m</b>
 </dt><dd>SMPTE-240M
 </dd><dt><b>bt2020</b>
-</dt><dd>BT.2020</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>space</b>
+</dt><dd>BT.2020</dd></dl></dl><dl COMPACT></dl><dt><b>space</b>
 </dt><dd>Specify output colorspace. 
 
  The accepted values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>bt709</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>bt709</b>
 </dt><dd>BT.709
 </dd><dt><b>fcc</b>
 </dt><dd>FCC
@@ -9660,11 +9661,11 @@ ffserver - ffserver video server
 </dd><dt><b>ycgco</b>
 </dt><dd>YCgCo
 </dd><dt><b>bt2020ncl</b>
-</dt><dd>BT.2020 with non-constant luminance</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>trc</b>
+</dt><dd>BT.2020 with non-constant luminance</dd></dl></dl><dl COMPACT></dl><dt><b>trc</b>
 </dt><dd>Specify output transfer characteristics. 
 
  The accepted values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>bt709</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>bt709</b>
 </dt><dd>BT.709
 </dd><dt><b>bt470m</b>
 </dt><dd>BT.470M
@@ -9689,11 +9690,11 @@ ffserver - ffserver video server
 </dd><dt><b>bt2020-10</b>
 </dt><dd>BT.2020 for 10-bits content
 </dd><dt><b>bt2020-12</b>
-</dt><dd>BT.2020 for 12-bits content</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>primaries</b>
+</dt><dd>BT.2020 for 12-bits content</dd></dl></dl><dl COMPACT></dl><dt><b>primaries</b>
 </dt><dd>Specify output color primaries. 
 
  The accepted values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>bt709</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>bt709</b>
 </dt><dd>BT.709
 </dd><dt><b>bt470m</b>
 </dt><dd>BT.470M
@@ -9712,22 +9713,22 @@ ffserver - ffserver video server
 </dd><dt><b>bt2020</b>
 </dt><dd>BT.2020
 </dd><dt><b>jedec-p22</b>
-</dt><dd>JEDEC P22 phosphors</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>range</b>
+</dt><dd>JEDEC P22 phosphors</dd></dl></dl><dl COMPACT></dl><dt><b>range</b>
 </dt><dd>Specify output color range. 
 
  The accepted values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>tv</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>tv</b>
 </dt><dd>TV (restricted) range
 </dd><dt><b>mpeg</b>
 </dt><dd>MPEG (restricted) range
 </dd><dt><b>pc</b>
 </dt><dd>PC (full) range
 </dd><dt><b>jpeg</b>
-</dt><dd>JPEG (full) range</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>format</b>
+</dt><dd>JPEG (full) range</dd></dl></dl><dl COMPACT></dl><dt><b>format</b>
 </dt><dd>Specify output color format. 
 
  The accepted values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>yuv420p</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>yuv420p</b>
 </dt><dd>YUV 4:2:0 planar 8-bits
 </dd><dt><b>yuv420p10</b>
 </dt><dd>YUV 4:2:0 planar 10-bits
@@ -9744,25 +9745,25 @@ ffserver - ffserver video server
 </dd><dt><b>yuv444p10</b>
 </dt><dd>YUV 4:4:4 planar 10-bits
 </dd><dt><b>yuv444p12</b>
-</dt><dd>YUV 4:4:4 planar 12-bits</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>fast</b>
+</dt><dd>YUV 4:4:4 planar 12-bits</dd></dl></dl><dl COMPACT></dl><dt><b>fast</b>
 </dt><dd>Do a fast conversion, which skips gamma/primary correction. This will take significantly less CPU, but will be mathematically incorrect. To get output compatible with that produced by the colormatrix filter, use fast=1.
 </dd><dt><b>dither</b>
 </dt><dd>Specify dithering mode. 
 
  The accepted values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
 </dt><dd>No dithering
 </dd><dt><b>fsb</b>
-</dt><dd>Floyd-Steinberg dithering</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>wpadapt</b>
+</dt><dd>Floyd-Steinberg dithering</dd></dl></dl><dl COMPACT></dl><dt><b>wpadapt</b>
 </dt><dd>Whitepoint adaptation mode. 
 
  The accepted values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>bradford</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>bradford</b>
 </dt><dd>Bradford whitepoint adaptation
 </dd><dt><b>vonkries</b>
 </dt><dd>von Kries whitepoint adaptation
 </dd><dt><b>identity</b>
-</dt><dd>identity whitepoint adaptation (i.e. no whitepoint adaptation)</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>iall</b>
+</dt><dd>identity whitepoint adaptation (i.e. no whitepoint adaptation)</dd></dl></dl><dl COMPACT></dl><dt><b>iall</b>
 </dt><dd>Override all input properties at once. Same accepted values as <b>all</b>.
 </dd><dt><b>ispace</b>
 </dt><dd>Override input colorspace. Same accepted values as <b>space</b>.
@@ -9782,19 +9783,19 @@ ffserver - ffserver video server
 
  The filter accepts the following options:
 <dl COMPACT><dt><b>0m</b>
-</dt><dd></dd><dt><b>1m</b>
-</dt><dd></dd><dt><b>2m</b>
-</dt><dd></dd><dt><b>3m</b>
+</dt><dt><b>1m</b>
+</dt><dt><b>2m</b>
+</dt><dt><b>3m</b>
 </dt><dd>Set matrix for each plane. Matrix is sequence of 9 or 25 signed integers.
 </dd><dt><b>0rdiv</b>
-</dt><dd></dd><dt><b>1rdiv</b>
-</dt><dd></dd><dt><b>2rdiv</b>
-</dt><dd></dd><dt><b>3rdiv</b>
+</dt><dt><b>1rdiv</b>
+</dt><dt><b>2rdiv</b>
+</dt><dt><b>3rdiv</b>
 </dt><dd>Set multiplier for calculated value for each plane.
 </dd><dt><b>0bias</b>
-</dt><dd></dd><dt><b>1bias</b>
-</dt><dd></dd><dt><b>2bias</b>
-</dt><dd></dd><dt><b>3bias</b>
+</dt><dt><b>1bias</b>
+</dt><dt><b>2bias</b>
+</dt><dt><b>3bias</b>
 </dt><dd>Set bias for each plane. This value is added to the result of the multiplication. Useful for making the overall image brighter or darker. Default is 0.0.</dd></dl>
  
 
@@ -9876,19 +9877,19 @@ ffserver - ffserver video server
 
  The <i>out_w</i>, <i>out_h</i>, <i>x</i>, <i>y</i> parameters are expressions containing the following constants:
 <dl COMPACT><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd>The computed values for <i>x</i> and <i>y</i>. They are evaluated for each new frame.
 </dd><dt><b>in_w</b>
-</dt><dd></dd><dt><b>in_h</b>
+</dt><dt><b>in_h</b>
 </dt><dd>The input width and height.
 </dd><dt><b>iw</b>
-</dt><dd></dd><dt><b>ih</b>
+</dt><dt><b>ih</b>
 </dt><dd>These are the same as <i>in_w</i> and <i>in_h</i>.
 </dd><dt><b>out_w</b>
-</dt><dd></dd><dt><b>out_h</b>
+</dt><dt><b>out_h</b>
 </dt><dd>The output (cropped) width and height.
 </dd><dt><b>ow</b>
-</dt><dd></dd><dt><b>oh</b>
+</dt><dt><b>oh</b>
 </dt><dd>These are the same as <i>out_w</i> and <i>out_h</i>.
 </dd><dt><b>a</b>
 </dt><dd>same as <i>iw</i> / <i>ih</i>
@@ -9897,7 +9898,7 @@ ffserver - ffserver video server
 </dd><dt><b>dar</b>
 </dt><dd>input display aspect ratio, it is the same as (<i>iw</i> / <i>ih</i>) * <i>sar</i>
 </dd><dt><b>hsub</b>
-</dt><dd></dd><dt><b>vsub</b>
+</dt><dt><b>vsub</b>
 </dt><dd>horizontal and vertical chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><b>n</b>
 </dt><dd>The number of the input frame, starting from 0.
@@ -9945,9 +9946,9 @@ ffserver - ffserver video server
 
  This filter supports the following commands:
 <dl COMPACT><dt><b>w, out_w</b>
-</dt><dd></dd><dt><b>h, out_h</b>
-</dt><dd></dd><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
+</dt><dt><b>h, out_h</b>
+</dt><dt><b>x</b>
+</dt><dt><b>y</b>
 </dt><dd>Set width/height of the output video and the horizontal/vertical position in the input video. The command accepts the same syntax of the corresponding option. 
  If the specified expression is not valid, it is kept at its current value.</dd></dl><h3>cropdetect</h3>Auto-detect the crop size. 
 
@@ -9971,18 +9972,18 @@ ffserver - ffserver video server
  The filter accepts the following options:
 <dl COMPACT><dt><b>preset</b>
 </dt><dd>Select one of the available color presets. This option can be used in addition to the <b>r</b>, <b>g</b>, <b>b</b> parameters; in this case, the later options takes priority on the preset values. Available presets are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
-</dt><dd></dd><dt><b>color_negative</b>
-</dt><dd></dd><dt><b>cross_process</b>
-</dt><dd></dd><dt><b>darker</b>
-</dt><dd></dd><dt><b>increase_contrast</b>
-</dt><dd></dd><dt><b>lighter</b>
-</dt><dd></dd><dt><b>linear_contrast</b>
-</dt><dd></dd><dt><b>medium_contrast</b>
-</dt><dd></dd><dt><b>negative</b>
-</dt><dd></dd><dt><b>strong_contrast</b>
-</dt><dd></dd><dt><b>vintage</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is <tt>&quot;none&quot;</tt>.</dd></dl><dt><b>master, m</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
+</dt><dt><b>color_negative</b>
+</dt><dt><b>cross_process</b>
+</dt><dt><b>darker</b>
+</dt><dt><b>increase_contrast</b>
+</dt><dt><b>lighter</b>
+</dt><dt><b>linear_contrast</b>
+</dt><dt><b>medium_contrast</b>
+</dt><dt><b>negative</b>
+</dt><dt><b>strong_contrast</b>
+</dt><dt><b>vintage</b>
+</dt></dl></dl><dl COMPACT><dd>Default is <tt>&quot;none&quot;</tt>.</dd></dl><dt><b>master, m</b>
 </dt><dd>Set the master key points. These points will define a second pass mapping. It is sometimes called a ``luminance'' or ``value'' mapping. It can be used with <b>r</b>, <b>g</b>, <b>b</b> or <b>all</b> since it acts like a post-processing LUT.
 </dd><dt><b>red, r</b>
 </dt><dd>Set the key points for the red component.
@@ -10006,12 +10007,12 @@ ffserver - ffserver video server
  <pre> curves=blue='0/0 0.5/0.58 1/1'</pre></dd><dt>&bull;
 </dt><dd>Vintage effect: 
  <pre> curves=r='0/0.11 .42/.51 1/0.95':g='0/0 0.50/0.48 1/1':b='0/0.22 .49/.44 1/0.8'</pre>Here we obtain the following coordinates for each components:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>red</i>
+</dd><dl COMPACT><dl COMPACT><dt><i>red</i>
 </dt><dd><tt>&quot;(0;0.11) (0.42;0.51) (1;0.95)&quot;</tt>
 </dd><dt><i>green</i>
 </dt><dd><tt>&quot;(0;0) (0.50;0.48) (1;1)&quot;</tt>
 </dd><dt><i>blue</i>
-</dt><dd><tt>&quot;(0;0.22) (0.49;0.44) (1;0.80)&quot;</tt></dd></dl></dl><dl COMPACT><dd></dd></dl><dt>&bull;
+</dt><dd><tt>&quot;(0;0.22) (0.49;0.44) (1;0.80)&quot;</tt></dd></dl></dl><dl COMPACT></dl><dt>&bull;
 </dt><dd>The previous example can also be achieved with the associated built-in preset: 
 
  <pre> curves=preset=vintage</pre></dd><dt>&bull;
@@ -10037,12 +10038,12 @@ ffserver - ffserver video server
 </dt><dd>Set y offset from where to pick pixels.
 </dd><dt><b>mode</b>
 </dt><dd>Set scope mode, can be one of the following:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>mono</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>mono</b>
 </dt><dd>Draw hexadecimal pixel values with white color on black background.
 </dd><dt><b>color</b>
 </dt><dd>Draw hexadecimal pixel values with input video pixel color on black background.
 </dd><dt><b>color2</b>
-</dt><dd>Draw hexadecimal pixel values on color background picked from input video, the text color is picked in such way so its always visible.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>axis</b>
+</dt><dd>Draw hexadecimal pixel values on color background picked from input video, the text color is picked in such way so its always visible.</dd></dl></dl><dl COMPACT></dl><dt><b>axis</b>
 </dt><dd>Draw rows and columns numbers on left and top of video.
 </dd><dt><b>opacity</b>
 </dt><dd>Set background opacity.</dd></dl><h3>dctdnoiz</h3>Denoise frames using 2D DCT (frequency domain filtering). 
@@ -10081,9 +10082,9 @@ ffserver - ffserver video server
 
  The filter accepts the following options:
 <dl COMPACT><dt><b>1thr</b>
-</dt><dd></dd><dt><b>2thr</b>
-</dt><dd></dd><dt><b>3thr</b>
-</dt><dd></dd><dt><b>4thr</b>
+</dt><dt><b>2thr</b>
+</dt><dt><b>3thr</b>
+</dt><dt><b>4thr</b>
 </dt><dd>Set banding detection threshold for each plane. Default is 0.02. Valid range is 0.00003 to 0.5. If difference between current pixel and reference pixel is less than threshold, it will be considered as banded.
 </dd><dt><b>range, r</b>
 </dt><dd>Banding detection range in pixels. Default is 16. If positive, random number in range 0 to set value will be used. If negative, exact absolute value will be used. The range defines square of four pixels around current pixel.
@@ -10102,7 +10103,7 @@ ffserver - ffserver video server
 </dd><dt><b>scthresh</b>
 </dt><dd>Set scene change threshold. Default is <tt>15</tt>.
 </dd><dt><b>blockx</b>
-</dt><dd></dd><dt><b>blocky</b>
+</dt><dt><b>blocky</b>
 </dt><dd>Set the size of the x and y-axis blocks used during metric calculations. Larger blocks give better noise suppression, but also give worse detection of small movements. Must be a power of two. Default is <tt>32</tt>.
 </dd><dt><b>ppsrc</b>
 </dt><dd>Mark main input as a pre-processed input and activate clean source input stream. This allows the input to be pre-processed with various filters to help the metrics calculation while keeping the frame selection lossless. When set to <tt>1</tt>, the first stream is for the pre-processed input, and the second stream is the clean source from where the kept frames are chosen. Default is <tt>0</tt>.
@@ -10113,9 +10114,9 @@ ffserver - ffserver video server
 
  It accepts the following options:
 <dl COMPACT><dt><b>threshold0</b>
-</dt><dd></dd><dt><b>threshold1</b>
-</dt><dd></dd><dt><b>threshold2</b>
-</dt><dd></dd><dt><b>threshold3</b>
+</dt><dt><b>threshold1</b>
+</dt><dt><b>threshold2</b>
+</dt><dt><b>threshold3</b>
 </dt><dd>Limit the maximum change for each plane, default is 65535. If 0, plane will remain unchanged.</dd></dl><h3>deflicker</h3>Remove temporal frame luminance variations. 
 
  It accepts the following options:
@@ -10124,7 +10125,7 @@ ffserver - ffserver video server
 </dd><dt><b>mode, m</b>
 </dt><dd>Set averaging mode to smooth temporal luminance variations. 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>am</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>am</b>
 </dt><dd>Arithmetic mean
 </dd><dt><b>gm</b>
 </dt><dd>Geometric mean
@@ -10137,7 +10138,7 @@ ffserver - ffserver video server
 </dd><dt><b>pm</b>
 </dt><dd>Power mean
 </dd><dt><b>median</b>
-</dt><dd>Median</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>bypass</b>
+</dt><dd>Median</dd></dl></dl><dl COMPACT></dl><dt><b>bypass</b>
 </dt><dd>Do not actually modify frame. Useful when one only wants metadata.</dd></dl><h3>dejudder</h3>Remove judder produced by partially interlaced telecined content. 
 
  Judder can be introduced, for instance, by <b>pullup</b> filter. If the original source was partially telecined content then the output of <tt>&quot;pullup,dejudder&quot;</tt> will have a variable frame rate. May change the recorded frame rate of the container. Aside from that change, this filter will not affect constant frame rate video. 
@@ -10146,7 +10147,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>cycle</b>
 </dt><dd>Specify the length of the window over which the judder repeats. 
  Accepts any integer greater than 1. Useful values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>4</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>4</b>
 </dt><dd>If the original was telecined from 24 to 30 fps (Film to NTSC).
 </dd><dt><b>5</b>
 </dt><dd>If the original was telecined from 25 to 30 fps (PAL to NTSC).
@@ -10155,10 +10156,10 @@ ffserver - ffserver video server
 
  It accepts the following parameters:
 <dl COMPACT><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd>Specify the top left corner coordinates of the logo. They must be specified.
 </dd><dt><b>w</b>
-</dt><dd></dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd>Specify the width and height of the logo to clear. They must be specified.
 </dd><dt><b>band, t</b>
 </dt><dd>Specify the thickness of the fuzzy edge of the rectangle (added to <i>w</i> and <i>h</i>). The default value is 1. This option is deprecated, setting higher values should no longer be necessary and is not recommended.
@@ -10174,19 +10175,19 @@ ffserver - ffserver video server
 
  The filter accepts the following options:
 <dl COMPACT><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
-</dt><dd></dd><dt><b>w</b>
-</dt><dd></dd><dt><b>h</b>
+</dt><dt><b>y</b>
+</dt><dt><b>w</b>
+</dt><dt><b>h</b>
 </dt><dd>Specify a rectangular area where to limit the search for motion vectors. If desired the search for motion vectors can be limited to a rectangular area of the frame defined by its top left corner, width and height. These parameters have the same meaning as the drawbox filter which can be used to visualise the position of the bounding box. 
  This is useful when simultaneous movement of subjects within the frame might be confused for camera motion by the motion vector search. 
  If any or all of <i>x</i>, <i>y</i>, <i>w</i> and <i>h</i> are set to -1 then the full frame is used. This allows later options to be set without specifying the bounding box for the motion vector search. 
  Default - search the whole frame.
 </dd><dt><b>rx</b>
-</dt><dd></dd><dt><b>ry</b>
+</dt><dt><b>ry</b>
 </dt><dd>Specify the maximum extent of movement in x and y directions in the range 0-64 pixels. Default 16.
 </dd><dt><b>edge</b>
 </dt><dd>Specify how to generate pixels to fill blanks at the edge of the frame. Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>blank, 0</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>blank, 0</b>
 </dt><dd>Fill zeroes at blank locations
 </dd><dt><b>original, 1</b>
 </dt><dd>Original image at blank locations
@@ -10199,7 +10200,7 @@ ffserver - ffserver video server
 </dt><dd>Specify the contrast threshold for blocks. Only blocks with more than the specified contrast (difference between darkest and lightest pixels) will be considered. Range 1-255, default 125.
 </dd><dt><b>search</b>
 </dt><dd>Specify the search strategy. Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>exhaustive, 0</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>exhaustive, 0</b>
 </dt><dd>Set exhaustive search
 </dd><dt><b>less, 1</b>
 </dt><dd>Set less exhaustive search.</dd></dl></dl><dl COMPACT><dd>Default value is <b>exhaustive</b>.</dd></dl><dt><b>filename</b>
@@ -10227,10 +10228,10 @@ ffserver - ffserver video server
 
  This filter accepts the following options:
 <dl COMPACT><dt><b>first_field</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>top, t</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>top, t</b>
 </dt><dd>top field first
 </dd><dt><b>bottom, b</b>
-</dt><dd>bottom field first The default value is <tt>&quot;top&quot;</tt>.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>pattern</b>
+</dt><dd>bottom field first The default value is <tt>&quot;top&quot;</tt>.</dd></dl></dl><dl COMPACT></dl><dt><b>pattern</b>
 </dt><dd>A string of numbers representing the pulldown pattern you wish to apply. The default value is <tt>23</tt>.
 </dd><dt><b>start_frame</b>
 </dt><dd>A number representing position of the first frame with respect to the telecine pattern. This is to be used if the stream is cut. The default value is <tt>0</tt>.</dd></dl><h3>dilation</h3>Apply dilation effect to the video. 
@@ -10239,9 +10240,9 @@ ffserver - ffserver video server
 
  It accepts the following options:
 <dl COMPACT><dt><b>threshold0</b>
-</dt><dd></dd><dt><b>threshold1</b>
-</dt><dd></dd><dt><b>threshold2</b>
-</dt><dd></dd><dt><b>threshold3</b>
+</dt><dt><b>threshold1</b>
+</dt><dt><b>threshold2</b>
+</dt><dt><b>threshold3</b>
 </dt><dd>Limit the maximum change for each plane, default is 65535. If 0, plane will remain unchanged.
 </dd><dt><b>coordinates</b>
 </dt><dd>Flag which specifies the pixel to refer to. Default is 255 i.e. all eight pixels are used. 
@@ -10260,7 +10261,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>edge</b>
 </dt><dd>Set displace behavior for pixels that are out of range. 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>blank</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>blank</b>
 </dt><dd>Missing pixels are replaced by black pixels.
 </dd><dt><b>smear</b>
 </dt><dd>Adjacent pixels will spread out to replace missing pixels.
@@ -10279,10 +10280,10 @@ ffserver - ffserver video server
 
  It accepts the following parameters:
 <dl COMPACT><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd>The expressions which specify the top left corner coordinates of the box. It defaults to 0.
 </dd><dt><b>width, w</b>
-</dt><dd></dd><dt><b>height, h</b>
+</dt><dt><b>height, h</b>
 </dt><dd>The expressions which specify the width and height of the box; if 0 they are interpreted as the input width and height. It defaults to 0.
 </dd><dt><b>color, c</b>
 </dt><dd>Specify the color of the box to write. For the general syntax of this option, check the ``Color'' section in the ffmpeg-utils manual. If the special value <tt>&quot;invert&quot;</tt> is used, the box edge color is the same as the video with inverted luma.
@@ -10295,18 +10296,18 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>dar</b>
 </dt><dd>The input display aspect ratio, it is the same as (<i>w</i> / <i>h</i>) * <i>sar</i>.
 </dd><dt><b>hsub</b>
-</dt><dd></dd><dt><b>vsub</b>
+</dt><dt><b>vsub</b>
 </dt><dd>horizontal and vertical chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><b>in_h, ih</b>
-</dt><dd></dd><dt><b>in_w, iw</b>
+</dt><dt><b>in_w, iw</b>
 </dt><dd>The input width and height.
 </dd><dt><b>sar</b>
 </dt><dd>The input sample aspect ratio.
 </dd><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd>The x and y offset coordinates where the box is drawn.
 </dd><dt><b>w</b>
-</dt><dd></dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd>The width and height of the drawn box.
 </dd><dt><b>t</b>
 </dt><dd>The thickness of the drawn box. 
@@ -10327,10 +10328,10 @@ ffserver - ffserver video server
 
  It accepts the following parameters:
 <dl COMPACT><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd>The expressions which specify the coordinates of some point of grid intersection (meant to configure offset). Both default to 0.
 </dd><dt><b>width, w</b>
-</dt><dd></dd><dt><b>height, h</b>
+</dt><dt><b>height, h</b>
 </dt><dd>The expressions which specify the width and height of the grid cell, if 0 they are interpreted as the input width and height, respectively, minus <tt>&quot;thickness&quot;</tt>, so image gets framed. Default to 0.
 </dd><dt><b>color, c</b>
 </dt><dd>Specify the color of the grid. For the general syntax of this option, check the ``Color'' section in the ffmpeg-utils manual. If the special value <tt>&quot;invert&quot;</tt> is used, the grid color is the same as the video with inverted luma.
@@ -10343,18 +10344,18 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>dar</b>
 </dt><dd>The input display aspect ratio, it is the same as (<i>w</i> / <i>h</i>) * <i>sar</i>.
 </dd><dt><b>hsub</b>
-</dt><dd></dd><dt><b>vsub</b>
+</dt><dt><b>vsub</b>
 </dt><dd>horizontal and vertical chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><b>in_h, ih</b>
-</dt><dd></dd><dt><b>in_w, iw</b>
+</dt><dt><b>in_w, iw</b>
 </dt><dd>The input grid cell width and height.
 </dd><dt><b>sar</b>
 </dt><dd>The input sample aspect ratio.
 </dd><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd>The x and y coordinates of some point of grid intersection (meant to configure offset).
 </dd><dt><b>w</b>
-</dt><dd></dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd>The width and height of the drawn cell.
 </dd><dt><b>t</b>
 </dt><dd>The thickness of the drawn cell. 
@@ -10411,28 +10412,28 @@ ffserver - ffserver video server
 </dd><dt><b>ft_load_flags</b>
 </dt><dd>The flags to be used for loading the fonts. 
  The flags map the corresponding flags supported by libfreetype, and are a combination of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>default</i>
-</dt><dd></dd><dt><i>no_scale</i>
-</dt><dd></dd><dt><i>no_hinting</i>
-</dt><dd></dd><dt><i>render</i>
-</dt><dd></dd><dt><i>no_bitmap</i>
-</dt><dd></dd><dt><i>vertical_layout</i>
-</dt><dd></dd><dt><i>force_autohint</i>
-</dt><dd></dd><dt><i>crop_bitmap</i>
-</dt><dd></dd><dt><i>pedantic</i>
-</dt><dd></dd><dt><i>ignore_global_advance_width</i>
-</dt><dd></dd><dt><i>no_recurse</i>
-</dt><dd></dd><dt><i>ignore_transform</i>
-</dt><dd></dd><dt><i>monochrome</i>
-</dt><dd></dd><dt><i>linear_design</i>
-</dt><dd></dd><dt><i>no_autohint</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default value is ``default''. 
+</dd><dl COMPACT><dl COMPACT><dt><i>default</i>
+</dt><dt><i>no_scale</i>
+</dt><dt><i>no_hinting</i>
+</dt><dt><i>render</i>
+</dt><dt><i>no_bitmap</i>
+</dt><dt><i>vertical_layout</i>
+</dt><dt><i>force_autohint</i>
+</dt><dt><i>crop_bitmap</i>
+</dt><dt><i>pedantic</i>
+</dt><dt><i>ignore_global_advance_width</i>
+</dt><dt><i>no_recurse</i>
+</dt><dt><i>ignore_transform</i>
+</dt><dt><i>monochrome</i>
+</dt><dt><i>linear_design</i>
+</dt><dt><i>no_autohint</i>
+</dt></dl></dl><dl COMPACT><dd>Default value is ``default''. 
  For more information consult the documentation for the FT_LOAD_* libfreetype flags.</dd></dl><dt><b>shadowcolor</b>
 </dt><dd>The color to be used for drawing a shadow behind the drawn text. For the syntax of this option, check the ``Color'' section in the ffmpeg-utils manual. 
 
  The default value of <i>shadowcolor</i> is ``black''.
 </dd><dt><b>shadowx</b>
-</dt><dd></dd><dt><b>shadowy</b>
+</dt><dt><b>shadowy</b>
 </dt><dd>The x and y offsets for the text shadow position with respect to the position of the text. They can be either positive or negative values. The default value for both is ``0''.
 </dd><dt><b>start_number</b>
 </dt><dd>The starting frame number for the n/frame_num variable. The default value is ``0''.
@@ -10455,7 +10456,7 @@ ffserver - ffserver video server
 </dd><dt><b>reload</b>
 </dt><dd>If set to 1, the <i>textfile</i> will be reloaded before each frame. Be sure to update it atomically, or it may be read partially, or even fail.
 </dd><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd>The expressions which specify the offsets where text will be drawn within the video frame. They are relative to the top/left border of the output image. 
 
  The default value of <i>x</i> and <i>y</i> is ``0''. 
@@ -10467,7 +10468,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>dar</b>
 </dt><dd>input display aspect ratio, it is the same as (<i>w</i> / <i>h</i>) * <i>sar</i>
 </dd><dt><b>hsub</b>
-</dt><dd></dd><dt><b>vsub</b>
+</dt><dt><b>vsub</b>
 </dt><dd>horizontal and vertical chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><b>line_h, lh</b>
 </dt><dd>the height of each text line
@@ -10496,7 +10497,7 @@ ffserver - ffserver video server
 </dd><dt><b>text_w, tw</b>
 </dt><dd>the width of the rendered text
 </dd><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd>the x and y offset coordinates where the text is drawn. 
  These parameters allow the <i>x</i> and <i>y</i> expressions to refer each other, so you can for example specify <tt>&quot;y=x/dar&quot;</tt>.</dd></dl>
  
@@ -10586,14 +10587,14 @@ ffserver - ffserver video server
 
  The filter accepts the following options:
 <dl COMPACT><dt><b>low</b>
-</dt><dd></dd><dt><b>high</b>
+</dt><dt><b>high</b>
 </dt><dd>Set low and high threshold values used by the Canny thresholding algorithm. 
  The high threshold selects the ``strong'' edge pixels, which are then connected through 8-connectivity with the ``weak'' edge pixels selected by the low threshold. 
  <i>low</i> and <i>high</i> threshold values must be chosen in the range [0,1], and <i>low</i> should be lesser or equal to <i>high</i>. 
  Default value for <i>low</i> is <tt>&quot;20/255&quot;</tt>, and default value for <i>high</i> is <tt>&quot;50/255&quot;</tt>.
 </dd><dt><b>mode</b>
 </dt><dd>Define the drawing mode.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>wires</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>wires</b>
 </dt><dd>Draw white/gray wires on black background.
 </dd><dt><b>colormix</b>
 </dt><dd>Mix the colors to create a paint/cartoon effect.</dd></dl></dl><dl COMPACT><dd>Default value is <i>wires</i>.</dd></dl></dl>
@@ -10626,7 +10627,7 @@ ffserver - ffserver video server
 </dd><dt><b>eval</b>
 </dt><dd>Set when the expressions for brightness, contrast, saturation and gamma expressions are evaluated. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>init</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>init</b>
 </dt><dd>only evaluate expressions once during the filter initialization or when a command is processed
 </dd><dt><b>frame</b>
 </dt><dd>evaluate expressions for each incoming frame</dd></dl></dl><dl COMPACT><dd>Default value is <b>init</b>.</dd></dl></dl>
@@ -10669,9 +10670,9 @@ ffserver - ffserver video server
 
  It accepts the following options:
 <dl COMPACT><dt><b>threshold0</b>
-</dt><dd></dd><dt><b>threshold1</b>
-</dt><dd></dd><dt><b>threshold2</b>
-</dt><dd></dd><dt><b>threshold3</b>
+</dt><dt><b>threshold1</b>
+</dt><dt><b>threshold2</b>
+</dt><dt><b>threshold3</b>
 </dt><dd>Limit the maximum change for each plane, default is 65535. If 0, plane will remain unchanged.
 </dd><dt><b>coordinates</b>
 </dt><dd>Flag which specifies the pixel to refer to. Default is 255 i.e. all eight pixels are used. 
@@ -10684,14 +10685,14 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>planes</b>
 </dt><dd>Set plane(s) to extract. 
  Available values for planes are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>y</b>
-</dt><dd></dd><dt><b>u</b>
-</dt><dd></dd><dt><b>v</b>
-</dt><dd></dd><dt><b>a</b>
-</dt><dd></dd><dt><b>r</b>
-</dt><dd></dd><dt><b>g</b>
-</dt><dd></dd><dt><b>b</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Choosing planes not available in the input will result in an error. That means you cannot select <tt>&quot;r&quot;</tt>, <tt>&quot;g&quot;</tt>, <tt>&quot;b&quot;</tt> planes with <tt>&quot;y&quot;</tt>, <tt>&quot;u&quot;</tt>, <tt>&quot;v&quot;</tt> planes at same time.</dd></dl></dl>
+</dd><dl COMPACT><dl COMPACT><dt><b>y</b>
+</dt><dt><b>u</b>
+</dt><dt><b>v</b>
+</dt><dt><b>a</b>
+</dt><dt><b>r</b>
+</dt><dt><b>g</b>
+</dt><dt><b>b</b>
+</dt></dl></dl><dl COMPACT><dd>Choosing planes not available in the input will result in an error. That means you cannot select <tt>&quot;r&quot;</tt>, <tt>&quot;g&quot;</tt>, <tt>&quot;b&quot;</tt> planes with <tt>&quot;y&quot;</tt>, <tt>&quot;u&quot;</tt>, <tt>&quot;v&quot;</tt> planes at same time.</dd></dl></dl>
  
 
  <i>Examples</i>
@@ -10759,15 +10760,15 @@ ffserver - ffserver video server
 </dd><dt><b>eval</b>
 </dt><dd>Set when the expressions are evaluated. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>init</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>init</b>
 </dt><dd>Only evaluate expressions once during the filter initialization.
 </dd><dt><b>frame</b>
 </dt><dd>Evaluate expressions for each incoming frame.</dd></dl></dl><dl COMPACT><dd>Default value is <b>init</b>. 
  The filter accepts the following variables:</dd></dl><dt><b>X</b>
-</dt><dd></dd><dt><b>Y</b>
+</dt><dt><b>Y</b>
 </dt><dd>The coordinates of the current sample.
 </dd><dt><b>W</b>
-</dt><dd></dd><dt><b>H</b>
+</dt><dt><b>H</b>
 </dt><dd>The width and height of the image.
 </dd><dt><b>N</b>
 </dt><dd>The number of input frame, starting from 0.</dd></dl>
@@ -10824,7 +10825,7 @@ ffserver - ffserver video server
  The filter accepts the following options:
 <dl COMPACT><dt><b>order</b>
 </dt><dd>Specify the assumed field order of the input stream. Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>auto</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>auto</b>
 </dt><dd>Auto detect parity (use FFmpeg's internal parity value).
 </dd><dt><b>bff</b>
 </dt><dd>Assume bottom field first.
@@ -10836,7 +10837,7 @@ ffserver - ffserver video server
  More details about p/c/n/u/b are available in <b>p/c/n/u/b meaning</b> section. 
 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>pc</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>pc</b>
 </dt><dd>2-way matching (p/c)
 </dd><dt><b>pc_n</b>
 </dt><dd>2-way matching, and trying 3rd match if still combed (p/c + n)
@@ -10855,7 +10856,7 @@ ffserver - ffserver video server
  Default value is <tt>0</tt> (disabled).
 </dd><dt><b>field</b>
 </dt><dd>Set the field to match from. It is recommended to set this to the same value as <b>order</b> unless you experience matching failures with that setting. In certain circumstances changing the field that is used to match from can have a large impact on matching performance. Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>auto</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>auto</b>
 </dt><dd>Automatic (same value as <b>order</b>).
 </dd><dt><b>bottom</b>
 </dt><dd>Match from the bottom field.
@@ -10865,7 +10866,7 @@ ffserver - ffserver video server
 
  Default value is <tt>1</tt>.
 </dd><dt><b>y0</b>
-</dt><dd></dd><dt><b>y1</b>
+</dt><dt><b>y1</b>
 </dt><dd>These define an exclusion band which excludes the lines between <b>y0</b> and <b>y1</b> from being included in the field matching decision. An exclusion band can be used to ignore subtitles, a logo, or other things that may interfere with the matching. <b>y0</b> sets the starting scan line and <b>y1</b> sets the ending line; all lines in between <b>y0</b> and <b>y1</b> (including <b>y0</b> and <b>y1</b>) will be ignored. Setting <b>y0</b> and <b>y1</b> to the same value will disable the feature. <b>y0</b> and <b>y1</b> defaults to <tt>0</tt>.
 </dd><dt><b>scthresh</b>
 </dt><dd>Set the scene change detection threshold as a percentage of maximum change on the luma plane. Good values are in the <tt>&quot;[8.0, 14.0]&quot;</tt> range. Scene change detection is only relevant in case <b>combmatch</b>=<i>sc</i>. The range for <b>scthresh</b> is <tt>&quot;[0.0, 100.0]&quot;</tt>. 
@@ -10873,14 +10874,14 @@ ffserver - ffserver video server
  Default value is <tt>12.0</tt>.
 </dd><dt><b>combmatch</b>
 </dt><dd>When <b>combatch</b> is not <i>none</i>, <tt>&quot;fieldmatch&quot;</tt> will take into account the combed scores of matches when deciding what match to use as the final match. Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
 </dt><dd>No final matching based on combed scores.
 </dd><dt><b>sc</b>
 </dt><dd>Combed scores are only used when a scene change is detected.
 </dd><dt><b>full</b>
 </dt><dd>Use combed scores all the time.</dd></dl></dl><dl COMPACT><dd>Default is <i>sc</i>.</dd></dl><dt><b>combdbg</b>
 </dt><dd>Force <tt>&quot;fieldmatch&quot;</tt> to calculate the combed metrics for certain matches and print them. This setting is known as <b>micout</b> in TFM/VFM vocabulary. Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
 </dt><dd>No forced calculation.
 </dd><dt><b>pcn</b>
 </dt><dd>Force p/c/n calculations.
@@ -10894,7 +10895,7 @@ ffserver - ffserver video server
 
  Default value is <tt>0</tt>.
 </dd><dt><b>blockx</b>
-</dt><dd></dd><dt><b>blocky</b>
+</dt><dt><b>blocky</b>
 </dt><dd>Respectively set the x-axis and y-axis size of the window used during combed frame detection. This has to do with the size of the area in which <b>combpel</b> pixels are required to be detected as combed for a frame to be declared combed. See the <b>combpel</b> parameter description for more info. Possible values are any number that is a power of 2 starting at 4 and going up to 512. 
 
  Default value is <tt>16</tt>.
@@ -10933,9 +10934,9 @@ ffserver - ffserver video server
  T 1 2 2 3 4
  B 1 2 2 3 4</pre>In these examples, we can see what <i>p</i>, <i>c</i> and <i>n</i> mean; basically, they refer to the frame and field of the opposite parity:
 <dl COMPACT><dt>*&lt;<i>p</i> matches the field of the opposite parity in the previous frame&gt;
-</dt><dd></dd><dt>*&lt;<i>c</i> matches the field of the opposite parity in the current frame&gt;
-</dt><dd></dd><dt>*&lt;<i>n</i> matches the field of the opposite parity in the next frame&gt;
-</dt><dd></dd></dl>
+</dt><dt>*&lt;<i>c</i> matches the field of the opposite parity in the current frame&gt;
+</dt><dt>*&lt;<i>n</i> matches the field of the opposite parity in the next frame&gt;
+</dt></dl>
  
 
  u/b 
@@ -11012,7 +11013,7 @@ ffserver - ffserver video server
 </dd><dt><b>mode</b>
 </dt><dd>Set covering mode. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>cover</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>cover</b>
 </dt><dd>cover it by the supplied image
 </dd><dt><b>blur</b>
 </dt><dd>cover it by interpolating the surrounding pixels</dd></dl></dl><dl COMPACT><dd>Default value is <i>blur</i>.</dd></dl></dl>
@@ -11064,7 +11065,7 @@ ffserver - ffserver video server
 </dd><dt><b>round</b>
 </dt><dd>Timestamp (PTS) rounding method. 
  Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>zero</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>zero</b>
 </dt><dd>round towards 0
 </dd><dt><b>inf</b>
 </dt><dd>round away from 0
@@ -11077,7 +11078,7 @@ ffserver - ffserver video server
 </dt><dd>Action performed when reading the last frame. 
 
  Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>round</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>round</b>
 </dt><dd>Use same timestamp rounding method as used for other frames.
 </dd><dt><b>pass</b>
 </dt><dd>Pass through last frame if input duration has not been reached yet.</dd></dl></dl><dl COMPACT><dd>The default is <tt>&quot;round&quot;</tt>.</dd></dl></dl>
@@ -11097,7 +11098,7 @@ ffserver - ffserver video server
  It accepts the following parameters:
 <dl COMPACT><dt><b>format</b>
 </dt><dd>The desired packing format. Supported values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>sbs</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>sbs</b>
 </dt><dd>The views are next to each other (default).
 </dd><dt><b>tab</b>
 </dt><dd>The views are on top of each other.
@@ -11106,7 +11107,7 @@ ffserver - ffserver video server
 </dd><dt><b>columns</b>
 </dt><dd>The views are packed by column.
 </dd><dt><b>frameseq</b>
-</dt><dd>The views are temporally interleaved.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>The views are temporally interleaved.</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  Some examples: 
@@ -11130,8 +11131,8 @@ ffserver - ffserver video server
 </dd><dt><b>flags</b>
 </dt><dd>Specify flags influencing the filter process. 
  Available value for <i>flags</i> is:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>scene_change_detect, scd</b>
-</dt><dd>Enable scene change detection using the value of the option <i>scene</i>. This flag is enabled by default.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>framestep</h3>Select one frame every N-th frame. 
+</dd><dl COMPACT><dl COMPACT><dt><b>scene_change_detect, scd</b>
+</dt><dd>Enable scene change detection using the value of the option <i>scene</i>. This flag is enabled by default.</dd></dl></dl><dl COMPACT></dl></dl><h3>framestep</h3>Select one frame every N-th frame. 
 
  This filter accepts the following option:
 <dl COMPACT><dt><b>step</b>
@@ -11210,13 +11211,13 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>N</b>
 </dt><dd>The sequential number of the filtered frame, starting from <tt>0</tt>.
 </dd><dt><b>X</b>
-</dt><dd></dd><dt><b>Y</b>
+</dt><dt><b>Y</b>
 </dt><dd>The coordinates of the current sample.
 </dd><dt><b>W</b>
-</dt><dd></dd><dt><b>H</b>
+</dt><dt><b>H</b>
 </dt><dd>The width and height of the image.
 </dd><dt><b>SW</b>
-</dt><dd></dd><dt><b>SH</b>
+</dt><dt><b>SH</b>
 </dt><dd>Width and height scale depending on the currently filtered plane. It is the ratio between the corresponding luma plane number of pixels and the current plane ones. E.g. for YUV4:2:0 the values are <tt>&quot;1,1&quot;</tt> for the luma plane, and <tt>&quot;0.5,0.5&quot;</tt> for chroma planes.
 </dd><dt><b>T</b>
 </dt><dd>Time of the current frame, expressed in seconds.
@@ -11229,8 +11230,8 @@ ffserver - ffserver video server
 </dd><dt><b>cr(x, y)</b>
 </dt><dd>Return the value of the pixel at location (<i>x</i>,<i>y</i>) of the red-difference chroma plane. Return 0 if there is no such plane.
 </dd><dt><b>r(x, y)</b>
-</dt><dd></dd><dt><b>g(x, y)</b>
-</dt><dd></dd><dt><b>b(x, y)</b>
+</dt><dt><b>g(x, y)</b>
+</dt><dt><b>b(x, y)</b>
 </dt><dd>Return the value of the pixel at location (<i>x</i>,<i>y</i>) of the red/green/blue component. Return 0 if there is no such component.
 </dd><dt><b>alpha(x, y)</b>
 </dt><dd>Return the value of the pixel at location (<i>x</i>,<i>y</i>) of the alpha plane. Return 0 if there is no such plane.</dd></dl>
@@ -11337,7 +11338,7 @@ ffserver - ffserver video server
 </dt><dd>Set height of color scale. Default value is <tt>12</tt>. Allowed range is [0, 40].
 </dd><dt><b>display_mode</b>
 </dt><dd>Set display mode. It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>stack</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>stack</b>
 </dt><dd>Per color component graphs are placed below each other.
 </dd><dt><b>parade</b>
 </dt><dd>Per color component graphs are placed side by side.
@@ -11388,7 +11389,7 @@ ffserver - ffserver video server
  The following additional parameters are accepted:
 <dl COMPACT><dt><b>mode</b>
 </dt><dd>Set the frame mapping mode. Some combination of:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>read</i>
+</dd><dl COMPACT><dl COMPACT><dt><i>read</i>
 </dt><dd>The mapped frame should be readable.
 </dd><dt><i>write</i>
 </dt><dd>The mapped frame should be writeable.
@@ -11471,9 +11472,9 @@ ffserver - ffserver video server
 
  This filter supports the following commands:
 <dl COMPACT><dt><b>b</b>
-</dt><dd></dd><dt><b>s</b>
-</dt><dd></dd><dt><b>h</b>
-</dt><dd></dd><dt><b>H</b>
+</dt><dt><b>s</b>
+</dt><dt><b>h</b>
+</dt><dt><b>H</b>
 </dt><dd>Modify the hue and/or the saturation and/or brightness of the input video. The command accepts the same syntax of the corresponding option. 
  If the specified expression is not valid, it is kept at its current value.</dd></dl><h3>hysteresis</h3>Grow first stream into second stream by connecting components. This makes it possible to build more robust edge masks. 
 
@@ -11534,26 +11535,26 @@ ffserver - ffserver video server
 
  The filter accepts the following options:
 <dl COMPACT><dt><b>luma_mode, l</b>
-</dt><dd></dd><dt><b>chroma_mode, c</b>
-</dt><dd></dd><dt><b>alpha_mode, a</b>
+</dt><dt><b>chroma_mode, c</b>
+</dt><dt><b>alpha_mode, a</b>
 </dt><dd>Available values for <i>luma_mode</i>, <i>chroma_mode</i> and <i>alpha_mode</i> are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
 </dt><dd>Do nothing.
 </dd><dt><b>deinterleave, d</b>
 </dt><dd>Deinterleave fields, placing one above the other.
 </dd><dt><b>interleave, i</b>
 </dt><dd>Interleave fields. Reverse the effect of deinterleaving.</dd></dl></dl><dl COMPACT><dd>Default value is <tt>&quot;none&quot;</tt>.</dd></dl><dt><b>luma_swap, ls</b>
-</dt><dd></dd><dt><b>chroma_swap, cs</b>
-</dt><dd></dd><dt><b>alpha_swap, as</b>
+</dt><dt><b>chroma_swap, cs</b>
+</dt><dt><b>alpha_swap, as</b>
 </dt><dd>Swap luma/chroma/alpha fields. Exchange even &amp; odd lines. Default value is <tt>0</tt>.</dd></dl><h3>inflate</h3>Apply inflate effect to the video. 
 
  This filter replaces the pixel by the local(3x3) average by taking into account only values higher than the pixel. 
 
  It accepts the following options:
 <dl COMPACT><dt><b>threshold0</b>
-</dt><dd></dd><dt><b>threshold1</b>
-</dt><dd></dd><dt><b>threshold2</b>
-</dt><dd></dd><dt><b>threshold3</b>
+</dt><dt><b>threshold1</b>
+</dt><dt><b>threshold2</b>
+</dt><dt><b>threshold3</b>
 </dt><dd>Limit the maximum change for each plane, default is 65535. If 0, plane will remain unchanged.</dd></dl><h3>interlace</h3>Simple interlacing filter from progressive contents. This interleaves upper (or lower) lines from odd frames with lower (or upper) lines from even frames, halving the frame rate and preserving image height. 
 
  <pre> Original Original New Frame
@@ -11569,12 +11570,12 @@ ffserver - ffserver video server
 </dt><dd>This determines whether the interlaced frame is taken from the even (tff - default) or odd (bff) lines of the progressive frame.
 </dd><dt><b>lowpass</b>
 </dt><dd>Vertical lowpass filter to avoid twitter interlacing and reduce moire patterns.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0, off</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0, off</b>
 </dt><dd>Disable vertical lowpass filter
 </dd><dt><b>1, linear</b>
 </dt><dd>Enable linear filter (default)
 </dd><dt><b>2, complex</b>
-</dt><dd>Enable complex filter. This will slightly less reduce twitter and moire but better retain detail and subjective sharpness impression.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>kerndeint</h3>Deinterlace input video by applying Donald Graft's adaptive kernel deinterling. Work on interlaced parts of a video to produce progressive frames. 
+</dt><dd>Enable complex filter. This will slightly less reduce twitter and moire but better retain detail and subjective sharpness impression.</dd></dl></dl><dl COMPACT></dl></dl><h3>kerndeint</h3>Deinterlace input video by applying Donald Graft's adaptive kernel deinterling. Work on interlaced parts of a video to produce progressive frames. 
 
  The description of the accepted parameters follows.
 <dl COMPACT><dt><b>thresh</b>
@@ -11683,23 +11684,23 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>file</b>
 </dt><dd>Set the 3D LUT file name. 
  Currently supported formats:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>3dl</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>3dl</b>
 </dt><dd>AfterEffects
 </dd><dt><b>cube</b>
 </dt><dd>Iridas
 </dd><dt><b>dat</b>
 </dt><dd>DaVinci
 </dd><dt><b>m3d</b>
-</dt><dd>Pandora</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>interp</b>
+</dt><dd>Pandora</dd></dl></dl><dl COMPACT></dl><dt><b>interp</b>
 </dt><dd>Select interpolation mode. 
 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>nearest</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>nearest</b>
 </dt><dd>Use values from the nearest defined point.
 </dd><dt><b>trilinear</b>
 </dt><dd>Interpolate values using the 8 points defining a cube.
 </dd><dt><b>tetrahedral</b>
-</dt><dd>Interpolate values using a tetrahedron.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>Interpolate values using a tetrahedron.</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  This filter also supports the <b>framesync</b> options.
@@ -11748,7 +11749,7 @@ ffserver - ffserver video server
 
  The expressions can contain the following constants and functions:
 <dl COMPACT><dt><b>w</b>
-</dt><dd></dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd>The input width and height.
 </dd><dt><b>val</b>
 </dt><dd>The input value for the pixel component.
@@ -11811,7 +11812,7 @@ ffserver - ffserver video server
 
  The expressions can contain the following constants:
 <dl COMPACT><dt><b>w</b>
-</dt><dd></dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd>The input width and height.
 </dd><dt><b>x</b>
 </dt><dd>The first input value for the pixel component.
@@ -11856,14 +11857,14 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>mode</b>
 </dt><dd>Set the deinterlacing mode. 
  It accepts one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>fast</b>
-</dt><dd></dd><dt><b>medium</b>
-</dt><dd></dd><dt><b>slow</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>fast</b>
+</dt><dt><b>medium</b>
+</dt><dt><b>slow</b>
 </dt><dd>use iterative motion estimation
 </dd><dt><b>extra_slow</b>
 </dt><dd>like <b>slow</b>, but use multiple reference frames.</dd></dl></dl><dl COMPACT><dd>Default value is <b>fast</b>.</dd></dl><dt><b>parity</b>
 </dt><dd>Set the picture field parity assumed for the input video. It must be one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0, tff</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0, tff</b>
 </dt><dd>assume top field first
 </dd><dt><b>1, bff</b>
 </dt><dd>assume bottom field first</dd></dl></dl><dl COMPACT><dd>Default value is <b>bff</b>.</dd></dl><dt><b>qp</b>
@@ -11897,7 +11898,7 @@ ffserver - ffserver video server
  This filter accepts the following options:
 <dl COMPACT><dt><b>method</b>
 </dt><dd>Specify the motion estimation method. Accepts one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>esa</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>esa</b>
 </dt><dd>Exhaustive search algorithm.
 </dd><dt><b>tss</b>
 </dt><dd>Three step search algorithm.
@@ -11932,25 +11933,25 @@ ffserver - ffserver video server
 </dt><dd>Specify the output frame rate. This can be rational e.g. <tt>&quot;60000/1001&quot;</tt>. Frames are dropped if <i>fps</i> is lower than source fps. Default <tt>60</tt>.
 </dd><dt><b>mi_mode</b>
 </dt><dd>Motion interpolation mode. Following values are accepted:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>dup</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>dup</b>
 </dt><dd>Duplicate previous or next frame for interpolating new ones.
 </dd><dt><b>blend</b>
 </dt><dd>Blend source frames. Interpolated frame is mean of previous and next frames.
 </dd><dt><b>mci</b>
 </dt><dd>Motion compensated interpolation. Following options are effective when this mode is selected:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>mc_mode</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>mc_mode</b>
 </dt><dd>Motion compensation mode. Following values are accepted:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>obmc</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>obmc</b>
 </dt><dd>Overlapped block motion compensation.
 </dd><dt><b>aobmc</b>
 </dt><dd>Adaptive overlapped block motion compensation. Window weighting coefficients are controlled adaptively according to the reliabilities of the neighboring motion vectors to reduce oversmoothing.</dd></dl></dl><dl COMPACT><dd>Default mode is <b>obmc</b>.</dd></dl><dt><b>me_mode</b>
 </dt><dd>Motion estimation mode. Following values are accepted:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>bidir</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>bidir</b>
 </dt><dd>Bidirectional motion estimation. Motion vectors are estimated for each source frame in both forward and backward directions.
 </dd><dt><b>bilat</b>
 </dt><dd>Bilateral motion estimation. Motion vectors are estimated directly for interpolated frame.</dd></dl></dl><dl COMPACT><dd>Default mode is <b>bilat</b>.</dd></dl><dt><b>me</b>
 </dt><dd>The algorithm to be used for motion estimation. Following values are accepted:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>esa</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>esa</b>
 </dt><dd>Exhaustive search algorithm.
 </dd><dt><b>tss</b>
 </dt><dd>Three step search algorithm.
@@ -11972,10 +11973,10 @@ ffserver - ffserver video server
 </dd><dt><b>search_param</b>
 </dt><dd>Motion estimation search parameter. Default <tt>32</tt>.
 </dd><dt><b>vsbmc</b>
-</dt><dd>Enable variable-size block motion compensation. Motion estimation is applied with smaller block sizes at object boundaries in order to make the them less blur. Default is <tt>0</tt> (disabled).</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
-</dl><dl COMPACT><dd></dd></dl><dt><b>scd</b>
+</dt><dd>Enable variable-size block motion compensation. Motion estimation is applied with smaller block sizes at object boundaries in order to make the them less blur. Default is <tt>0</tt> (disabled).</dd></dl></dl><dl COMPACT></dl></dl>
+</dl><dl COMPACT></dl><dt><b>scd</b>
 </dt><dd>Scene change detection method. Scene change leads motion vectors to be in random direction. Scene change detection replace interpolated frames by duplicate ones. May not be needed for other modes. Following values are accepted:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
 </dt><dd>Disable scene change detection.
 </dd><dt><b>fdiff</b>
 </dt><dd>Frame difference. Corresponding pixel values are compared and if it satisfies <i>scd_threshold</i> scene change is detected.</dd></dl></dl><dl COMPACT><dd>Default method is <b>fdiff</b>.</dd></dl><dt><b>scd_threshold</b>
@@ -11988,8 +11989,8 @@ ffserver - ffserver video server
 </dt><dd>Set the maximum number of consecutive frames which can be dropped (if positive), or the minimum interval between dropped frames (if negative). If the value is 0, the frame is dropped disregarding the number of previous sequentially dropped frames. 
  Default value is 0.
 </dd><dt><b>hi</b>
-</dt><dd></dd><dt><b>lo</b>
-</dt><dd></dd><dt><b>frac</b>
+</dt><dt><b>lo</b>
+</dt><dt><b>frac</b>
 </dt><dd>Set the dropping threshold values. 
  Values for <b>hi</b> and <b>lo</b> are for 8x8 pixel blocks and represent actual pixel value differences, so a threshold of 64 corresponds to 1 unit of difference for each pixel, or the same spread out differently over the block. 
  A frame is a candidate for dropping if no 8x8 blocks differ by more than a threshold of <b>hi</b>, and if no more than <b>frac</b> blocks (1 meaning the whole image) differ by more than a threshold of <b>lo</b>. 
@@ -12024,7 +12025,7 @@ ffserver - ffserver video server
 </dd><dt><b>field</b>
 </dt><dd>Set mode of operation. 
  Can be one of the following:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>af</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>af</b>
 </dt><dd>Use frame flags, both fields.
 </dd><dt><b>a</b>
 </dt><dd>Use frame flags, single field.
@@ -12035,41 +12036,41 @@ ffserver - ffserver video server
 </dd><dt><b>tf</b>
 </dt><dd>Use both fields, top first.
 </dd><dt><b>bf</b>
-</dt><dd>Use both fields, bottom first.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>planes</b>
+</dt><dd>Use both fields, bottom first.</dd></dl></dl><dl COMPACT></dl><dt><b>planes</b>
 </dt><dd>Set which planes to process, by default filter process all frames.
 </dd><dt><b>nsize</b>
 </dt><dd>Set size of local neighborhood around each pixel, used by the predictor neural network. 
 
  Can be one of the following:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>s8x6</b>
-</dt><dd></dd><dt><b>s16x6</b>
-</dt><dd></dd><dt><b>s32x6</b>
-</dt><dd></dd><dt><b>s48x6</b>
-</dt><dd></dd><dt><b>s8x4</b>
-</dt><dd></dd><dt><b>s16x4</b>
-</dt><dd></dd><dt><b>s32x4</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>nns</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>s8x6</b>
+</dt><dt><b>s16x6</b>
+</dt><dt><b>s32x6</b>
+</dt><dt><b>s48x6</b>
+</dt><dt><b>s8x4</b>
+</dt><dt><b>s16x4</b>
+</dt><dt><b>s32x4</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>nns</b>
 </dt><dd>Set the number of neurons in predictor neural network. Can be one of the following:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>n16</b>
-</dt><dd></dd><dt><b>n32</b>
-</dt><dd></dd><dt><b>n64</b>
-</dt><dd></dd><dt><b>n128</b>
-</dt><dd></dd><dt><b>n256</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>qual</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>n16</b>
+</dt><dt><b>n32</b>
+</dt><dt><b>n64</b>
+</dt><dt><b>n128</b>
+</dt><dt><b>n256</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>qual</b>
 </dt><dd>Controls the number of different neural network predictions that are blended together to compute the final output value. Can be <tt>&quot;fast&quot;</tt>, default or <tt>&quot;slow&quot;</tt>.
 </dd><dt><b>etype</b>
 </dt><dd>Set which set of weights to use in the predictor. Can be one of the following:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>a</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>a</b>
 </dt><dd>weights trained to minimize absolute error
 </dd><dt><b>s</b>
-</dt><dd>weights trained to minimize squared error</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>pscrn</b>
+</dt><dd>weights trained to minimize squared error</dd></dl></dl><dl COMPACT></dl><dt><b>pscrn</b>
 </dt><dd>Controls whether or not the prescreener neural network is used to decide which pixels should be processed by the predictor neural network and which can be handled by simple cubic interpolation. The prescreener is trained to know whether cubic interpolation will be sufficient for a pixel or whether it should be predicted by the predictor nn. The computational complexity of the prescreener nn is much less than that of the predictor nn. Since most pixels can be handled by cubic interpolation, using the prescreener generally results in much faster processing. The prescreener is pretty accurate, so the difference between using it and not using it is almost always unnoticeable. 
 
  Can be one of the following:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
-</dt><dd></dd><dt><b>original</b>
-</dt><dd></dd><dt><b>new</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is <tt>&quot;new&quot;</tt>.</dd></dl><dt><b>fapprox</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
+</dt><dt><b>original</b>
+</dt><dt><b>new</b>
+</dt></dl></dl><dl COMPACT><dd>Default is <tt>&quot;new&quot;</tt>.</dd></dl><dt><b>fapprox</b>
 </dt><dd>Set various debugging flags.</dd></dl><h3>noformat</h3>Force libavfilter not to use any of the specified pixel formats for the input to the next filter. 
 
  It accepts the following parameters:
@@ -12086,31 +12087,31 @@ ffserver - ffserver video server
 
  The filter accepts the following options:
 <dl COMPACT><dt><b>all_seed</b>
-</dt><dd></dd><dt><b>c0_seed</b>
-</dt><dd></dd><dt><b>c1_seed</b>
-</dt><dd></dd><dt><b>c2_seed</b>
-</dt><dd></dd><dt><b>c3_seed</b>
+</dt><dt><b>c0_seed</b>
+</dt><dt><b>c1_seed</b>
+</dt><dt><b>c2_seed</b>
+</dt><dt><b>c3_seed</b>
 </dt><dd>Set noise seed for specific pixel component or all pixel components in case of <i>all_seed</i>. Default value is <tt>123457</tt>.
 </dd><dt><b>all_strength, alls</b>
-</dt><dd></dd><dt><b>c0_strength, c0s</b>
-</dt><dd></dd><dt><b>c1_strength, c1s</b>
-</dt><dd></dd><dt><b>c2_strength, c2s</b>
-</dt><dd></dd><dt><b>c3_strength, c3s</b>
+</dt><dt><b>c0_strength, c0s</b>
+</dt><dt><b>c1_strength, c1s</b>
+</dt><dt><b>c2_strength, c2s</b>
+</dt><dt><b>c3_strength, c3s</b>
 </dt><dd>Set noise strength for specific pixel component or all pixel components in case <i>all_strength</i>. Default value is <tt>0</tt>. Allowed range is [0, 100].
 </dd><dt><b>all_flags, allf</b>
-</dt><dd></dd><dt><b>c0_flags, c0f</b>
-</dt><dd></dd><dt><b>c1_flags, c1f</b>
-</dt><dd></dd><dt><b>c2_flags, c2f</b>
-</dt><dd></dd><dt><b>c3_flags, c3f</b>
+</dt><dt><b>c0_flags, c0f</b>
+</dt><dt><b>c1_flags, c1f</b>
+</dt><dt><b>c2_flags, c2f</b>
+</dt><dt><b>c3_flags, c3f</b>
 </dt><dd>Set pixel component flags or set flags for all components if <i>all_flags</i>. Available values for component flags are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>a</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>a</b>
 </dt><dd>averaged temporal noise (smoother)
 </dd><dt><b>p</b>
 </dt><dd>mix random noise with a (semi)regular pattern
 </dd><dt><b>t</b>
 </dt><dd>temporal noise (noise pattern changes between frames)
 </dd><dt><b>u</b>
-</dt><dd>uniform noise (gaussian otherwise)</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>uniform noise (gaussian otherwise)</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  <i>Examples</i> 
@@ -12249,14 +12250,14 @@ ffserver - ffserver video server
 
  A description of the accepted options follows.
 <dl COMPACT><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd>Set the expression for the x and y coordinates of the overlaid video on the main video. Default value is ``0'' for both expressions. In case the expression is invalid, it is set to a huge value (meaning that the overlay will not be displayed within the output visible area).
 </dd><dt><b>eof_action</b>
 </dt><dd>See <b>framesync</b>.
 </dd><dt><b>eval</b>
 </dt><dd>Set when the expressions for <b>x</b>, and <b>y</b> are evaluated. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>init</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>init</b>
 </dt><dd>only evaluate expressions once during the filter initialization or when a command is processed
 </dd><dt><b>frame</b>
 </dt><dd>evaluate expressions for each incoming frame</dd></dl></dl><dl COMPACT><dd>Default value is <b>frame</b>.</dd></dl><dt><b>shortest</b>
@@ -12265,7 +12266,7 @@ ffserver - ffserver video server
 </dt><dd>Set the format for the output video. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>yuv420</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>yuv420</b>
 </dt><dd>force YUV420 output
 </dd><dt><b>yuv422</b>
 </dt><dd>force YUV422 output
@@ -12282,16 +12283,16 @@ ffserver - ffserver video server
 
  The <b>x</b>, and <b>y</b> expressions can contain the following parameters.
 <dl COMPACT><dt><b>main_w, W</b>
-</dt><dd></dd><dt><b>main_h, H</b>
+</dt><dt><b>main_h, H</b>
 </dt><dd>The main input width and height.
 </dd><dt><b>overlay_w, w</b>
-</dt><dd></dd><dt><b>overlay_h, h</b>
+</dt><dt><b>overlay_h, h</b>
 </dt><dd>The overlay input width and height.
 </dd><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd>The computed values for <i>x</i> and <i>y</i>. They are evaluated for each new frame.
 </dd><dt><b>hsub</b>
-</dt><dd></dd><dt><b>vsub</b>
+</dt><dt><b>vsub</b>
 </dt><dd>horizontal and vertical chroma subsample values of the output format. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><b>n</b>
 </dt><dd>the number of input frame, starting from 0
@@ -12313,7 +12314,7 @@ ffserver - ffserver video server
 
  This filter supports the following commands:
 <dl COMPACT><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd>Modify the x and y of the overlay input. The command accepts the same syntax of the corresponding option. 
  If the specified expression is not valid, it is kept at its current value.</dd></dl>
  
@@ -12368,12 +12369,12 @@ ffserver - ffserver video server
 
  It accepts the following parameters:
 <dl COMPACT><dt><b>width, w</b>
-</dt><dd></dd><dt><b>height, h</b>
+</dt><dt><b>height, h</b>
 </dt><dd>Specify an expression for the size of the output image with the paddings added. If the value for <i>width</i> or <i>height</i> is 0, the corresponding input size is used for the output. 
  The <i>width</i> expression can reference the value set by the <i>height</i> expression, and vice versa. 
  The default value of <i>width</i> and <i>height</i> is 0.
 </dd><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd>Specify the offsets to place the input image at within the padded area, with respect to the top/left border of the output image. 
  The <i>x</i> expression can reference the value set by the <i>y</i> expression, and vice versa. 
  The default value of <i>x</i> and <i>y</i> is 0. 
@@ -12384,7 +12385,7 @@ ffserver - ffserver video server
 </dd><dt><b>eval</b>
 </dt><dd>Specify when to evaluate <i>width</i>, <i>height</i>, <i>x</i> and <i>y</i> expression. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>init</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>init</b>
 </dt><dd>Only evaluate expressions once during the filter initialization or when a command is processed.
 </dd><dt><b>frame</b>
 </dt><dd>Evaluate expressions for each incoming frame.</dd></dl></dl><dl COMPACT><dd>Default value is <b>init</b>.</dd></dl><dt><b>aspect</b>
@@ -12393,19 +12394,19 @@ ffserver - ffserver video server
 
  The value for the <i>width</i>, <i>height</i>, <i>x</i>, and <i>y</i> options are expressions containing the following constants:
 <dl COMPACT><dt><b>in_w</b>
-</dt><dd></dd><dt><b>in_h</b>
+</dt><dt><b>in_h</b>
 </dt><dd>The input video width and height.
 </dd><dt><b>iw</b>
-</dt><dd></dd><dt><b>ih</b>
+</dt><dt><b>ih</b>
 </dt><dd>These are the same as <i>in_w</i> and <i>in_h</i>.
 </dd><dt><b>out_w</b>
-</dt><dd></dd><dt><b>out_h</b>
+</dt><dt><b>out_h</b>
 </dt><dd>The output width and height (the size of the padded area), as specified by the <i>width</i> and <i>height</i> expressions.
 </dd><dt><b>ow</b>
-</dt><dd></dd><dt><b>oh</b>
+</dt><dt><b>oh</b>
 </dt><dd>These are the same as <i>out_w</i> and <i>out_h</i>.
 </dd><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd>The x and y offsets as specified by the <i>x</i> and <i>y</i> expressions, or NAN if not yet specified.
 </dd><dt><b>a</b>
 </dt><dd>same as <i>iw</i> / <i>ih</i>
@@ -12414,7 +12415,7 @@ ffserver - ffserver video server
 </dd><dt><b>dar</b>
 </dt><dd>input display aspect ratio, it is the same as (<i>iw</i> / <i>ih</i>) * <i>sar</i>
 </dd><dt><b>hsub</b>
-</dt><dd></dd><dt><b>vsub</b>
+</dt><dt><b>vsub</b>
 </dt><dd>The horizontal and vertical chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd></dl>
  
 
@@ -12444,7 +12445,7 @@ ffserver - ffserver video server
 </dd><dt><b>stats_mode</b>
 </dt><dd>Set statistics mode. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>full</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>full</b>
 </dt><dd>Compute full frame histograms.
 </dd><dt><b>diff</b>
 </dt><dd>Compute histograms only for the part that differs from previous frame. This might be relevant to give more importance to the moving part of your input if the background is static.
@@ -12464,7 +12465,7 @@ ffserver - ffserver video server
  It accepts the following options:
 <dl COMPACT><dt><b>dither</b>
 </dt><dd>Select dithering mode. Available algorithms are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>bayer</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>bayer</b>
 </dt><dd>Ordered 8x8 bayer dithering (deterministic)
 </dd><dt><b>heckbert</b>
 </dt><dd>Dithering as defined by Paul Heckbert in 1982 (simple error diffusion). Note: this dithering is sometimes considered ``wrong'' and is included as a reference.
@@ -12479,7 +12480,7 @@ ffserver - ffserver video server
  The option must be an integer value in the range [0,5]. Default is <i>2</i>.
 </dd><dt><b>diff_mode</b>
 </dt><dd>If set, define the zone to process
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>rectangle</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>rectangle</b>
 </dt><dd>Only the changing rectangle will be reprocessed. This is similar to GIF cropping/offsetting compression mechanism. This option can be useful for speed if only a part of the image is changing, and has use cases such as limiting the scope of the error diffusal <b>dither</b> to the rectangle that bounds the moving scene (it leads to more deterministic output if the scene doesn't change much, and as a result less moving noise and better GIF compression).</dd></dl></dl><dl COMPACT><dd>Default is <i>none</i>.</dd></dl><dt><b>new</b>
 </dt><dd>Take new palette for each output frame.</dd></dl>
  
@@ -12491,40 +12492,40 @@ ffserver - ffserver video server
 
  A description of the accepted parameters follows.
 <dl COMPACT><dt><b>x0</b>
-</dt><dd></dd><dt><b>y0</b>
-</dt><dd></dd><dt><b>x1</b>
-</dt><dd></dd><dt><b>y1</b>
-</dt><dd></dd><dt><b>x2</b>
-</dt><dd></dd><dt><b>y2</b>
-</dt><dd></dd><dt><b>x3</b>
-</dt><dd></dd><dt><b>y3</b>
+</dt><dt><b>y0</b>
+</dt><dt><b>x1</b>
+</dt><dt><b>y1</b>
+</dt><dt><b>x2</b>
+</dt><dt><b>y2</b>
+</dt><dt><b>x3</b>
+</dt><dt><b>y3</b>
 </dt><dd>Set coordinates expression for top left, top right, bottom left and bottom right corners. Default values are <tt>&quot;0:0:W:0:0:H:W:H&quot;</tt> with which perspective will remain unchanged. If the <tt>&quot;sense&quot;</tt> option is set to <tt>&quot;source&quot;</tt>, then the specified points will be sent to the corners of the destination. If the <tt>&quot;sense&quot;</tt> option is set to <tt>&quot;destination&quot;</tt>, then the corners of the source will be sent to the specified coordinates. 
  The expressions can use the following variables:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>W</b>
-</dt><dd></dd><dt><b>H</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>W</b>
+</dt><dt><b>H</b>
 </dt><dd>the width and height of video frame.
 </dd><dt><b>in</b>
 </dt><dd>Input frame count.
 </dd><dt><b>on</b>
-</dt><dd>Output frame count.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>interpolation</b>
+</dt><dd>Output frame count.</dd></dl></dl><dl COMPACT></dl><dt><b>interpolation</b>
 </dt><dd>Set interpolation for perspective correction. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>linear</b>
-</dt><dd></dd><dt><b>cubic</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default value is <b>linear</b>.</dd></dl><dt><b>sense</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>linear</b>
+</dt><dt><b>cubic</b>
+</dt></dl></dl><dl COMPACT><dd>Default value is <b>linear</b>.</dd></dl><dt><b>sense</b>
 </dt><dd>Set interpretation of coordinate options. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0, source</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0, source</b>
 </dt><dd>Send point in the source specified by the given coordinates to the corners of the destination.
 </dd><dt><b>1, destination</b>
 </dt><dd>Send the corners of the source to the point in the destination specified by the given coordinates. 
- Default value is <b>source</b>.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>eval</b>
+ Default value is <b>source</b>.</dd></dl></dl><dl COMPACT></dl><dt><b>eval</b>
 </dt><dd>Set when the expressions for coordinates <b>x0,y0,...x3,y3</b> are evaluated. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>init</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>init</b>
 </dt><dd>only evaluate expressions once during the filter initialization or when a command is processed
 </dd><dt><b>frame</b>
 </dt><dd>evaluate expressions for each incoming frame</dd></dl></dl><dl COMPACT><dd>Default value is <b>init</b>.</dd></dl></dl><h3>phase</h3>Delay interlaced video by one field time so that the field order changes. 
@@ -12535,7 +12536,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>mode</b>
 </dt><dd>Set phase mode. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>t</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>t</b>
 </dt><dd>Capture field order top-first, transfer bottom-first. Filter will delay the bottom field.
 </dd><dt><b>b</b>
 </dt><dd>Capture field order bottom-first, transfer top-first. Filter will delay the top field.
@@ -12552,7 +12553,7 @@ ffserver - ffserver video server
 </dd><dt><b>A</b>
 </dt><dd>Capture determined by field flags, transfer unknown or varying. Filter selects among <b>t</b>, <b>b</b> and <b>p</b> using field flags and image analysis. If no field information is available, then this works just like <b>U</b>. This is the default mode.
 </dd><dt><b>U</b>
-</dt><dd>Both capture and transfer unknown or varying. Filter selects among <b>t</b>, <b>b</b> and <b>p</b> using image analysis only.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>pixdesctest</h3>Pixel format descriptor test filter, mainly useful for internal testing. The output video should be equal to the input video. 
+</dt><dd>Both capture and transfer unknown or varying. Filter selects among <b>t</b>, <b>b</b> and <b>p</b> using image analysis only.</dd></dl></dl><dl COMPACT></dl></dl><h3>pixdesctest</h3>Pixel format descriptor test filter, mainly useful for internal testing. The output video should be equal to the input video. 
 
  For example: 
 
@@ -12596,25 +12597,25 @@ ffserver - ffserver video server
  Available subfilters are:
 <dl COMPACT><dt><b>hb/hdeblock[|difference[|flatness]]</b>
 </dt><dd>Horizontal deblocking filter
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>difference</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>difference</b>
 </dt><dd>Difference factor where higher values mean more deblocking (default: <tt>32</tt>).
 </dd><dt><b>flatness</b>
-</dt><dd>Flatness threshold where lower values mean more deblocking (default: <tt>39</tt>).</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>vb/vdeblock[|difference[|flatness]]</b>
+</dt><dd>Flatness threshold where lower values mean more deblocking (default: <tt>39</tt>).</dd></dl></dl><dl COMPACT></dl><dt><b>vb/vdeblock[|difference[|flatness]]</b>
 </dt><dd>Vertical deblocking filter
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>difference</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>difference</b>
 </dt><dd>Difference factor where higher values mean more deblocking (default: <tt>32</tt>).
 </dd><dt><b>flatness</b>
-</dt><dd>Flatness threshold where lower values mean more deblocking (default: <tt>39</tt>).</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>ha/hadeblock[|difference[|flatness]]</b>
+</dt><dd>Flatness threshold where lower values mean more deblocking (default: <tt>39</tt>).</dd></dl></dl><dl COMPACT></dl><dt><b>ha/hadeblock[|difference[|flatness]]</b>
 </dt><dd>Accurate horizontal deblocking filter
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>difference</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>difference</b>
 </dt><dd>Difference factor where higher values mean more deblocking (default: <tt>32</tt>).
 </dd><dt><b>flatness</b>
-</dt><dd>Flatness threshold where lower values mean more deblocking (default: <tt>39</tt>).</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>va/vadeblock[|difference[|flatness]]</b>
+</dt><dd>Flatness threshold where lower values mean more deblocking (default: <tt>39</tt>).</dd></dl></dl><dl COMPACT></dl><dt><b>va/vadeblock[|difference[|flatness]]</b>
 </dt><dd>Accurate vertical deblocking filter
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>difference</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>difference</b>
 </dt><dd>Difference factor where higher values mean more deblocking (default: <tt>32</tt>).
 </dd><dt><b>flatness</b>
-</dt><dd>Flatness threshold where lower values mean more deblocking (default: <tt>39</tt>).</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>Flatness threshold where lower values mean more deblocking (default: <tt>39</tt>).</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  The horizontal and vertical deblocking filters share the difference and flatness values so you cannot set different horizontal and vertical thresholds.
@@ -12625,14 +12626,14 @@ ffserver - ffserver video server
 </dd><dt><b>dr/dering</b>
 </dt><dd>Deringing filter
 </dd><dt><b>tn/tmpnoise[|threshold1[|threshold2[|threshold3]]], temporal noise reducer</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>threshold1</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>threshold1</b>
 </dt><dd>larger -&gt; stronger filtering
 </dd><dt><b>threshold2</b>
 </dt><dd>larger -&gt; stronger filtering
 </dd><dt><b>threshold3</b>
-</dt><dd>larger -&gt; stronger filtering</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>al/autolevels[:f/fullyrange], automatic brightness / contrast correction</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>f/fullyrange</b>
-</dt><dd>Stretch luminance to <tt>&quot;0-255&quot;</tt>.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>lb/linblenddeint</b>
+</dt><dd>larger -&gt; stronger filtering</dd></dl></dl><dl COMPACT></dl><dt><b>al/autolevels[:f/fullyrange], automatic brightness / contrast correction</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>f/fullyrange</b>
+</dt><dd>Stretch luminance to <tt>&quot;0-255&quot;</tt>.</dd></dl></dl><dl COMPACT></dl><dt><b>lb/linblenddeint</b>
 </dt><dd>Linear blend deinterlacing filter that deinterlaces the given block by filtering all lines with a <tt>&quot;(1 2 1)&quot;</tt> filter.
 </dd><dt><b>li/linipoldeint</b>
 </dt><dd>Linear interpolating deinterlacing filter that deinterlaces the given block by linearly interpolating every second line.
@@ -12646,8 +12647,8 @@ ffserver - ffserver video server
 </dt><dd>Vertically applied FIR lowpass deinterlacing filter that deinterlaces the given block by filtering all lines with a <tt>&quot;(-1 2 6 2 -1)&quot;</tt> filter.
 </dd><dt><b>fq/forceQuant[|quantizer]</b>
 </dt><dd>Overrides the quantizer table from the input with the constant quantizer you specify.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>quantizer</b>
-</dt><dd>Quantizer to use</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>de/default</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>quantizer</b>
+</dt><dd>Quantizer to use</dd></dl></dl><dl COMPACT></dl><dt><b>de/default</b>
 </dt><dd>Default pp filter combination (<tt>&quot;hb|a,vb|a,dr|a&quot;</tt>)
 </dd><dt><b>fa/fast</b>
 </dt><dd>Fast pp filter combination (<tt>&quot;h1|a,v1|a,dr|a&quot;</tt>)
@@ -12671,12 +12672,12 @@ ffserver - ffserver video server
 </dt><dd>Force a constant quantization parameter. It accepts an integer in range 0 to 63. If not set, the filter will use the QP from the video stream (if available).
 </dd><dt><b>mode</b>
 </dt><dd>Set thresholding mode. Available modes are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>hard</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>hard</b>
 </dt><dd>Set hard thresholding.
 </dd><dt><b>soft</b>
 </dt><dd>Set soft thresholding (better de-ringing effect, but likely blurrier).
 </dd><dt><b>medium</b>
-</dt><dd>Set medium thresholding (good results, default).</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>premultiply</h3>Apply alpha premultiply effect to input video stream using first plane of second stream as alpha. 
+</dt><dd>Set medium thresholding (good results, default).</dd></dl></dl><dl COMPACT></dl></dl><h3>premultiply</h3>Apply alpha premultiply effect to input video stream using first plane of second stream as alpha. 
 
  Both streams must have same dimensions and same pixel format. 
 
@@ -12711,7 +12712,7 @@ ffserver - ffserver video server
 
  The expressions can contain the following constants and functions:
 <dl COMPACT><dt><b>w</b>
-</dt><dd></dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd>The input width and height.
 </dd><dt><b>val</b>
 </dt><dd>The input value for the pixel component.
@@ -12783,15 +12784,15 @@ ffserver - ffserver video server
 
  The filter accepts the following options:
 <dl COMPACT><dt><b>jl</b>
-</dt><dd></dd><dt><b>jr</b>
-</dt><dd></dd><dt><b>jt</b>
-</dt><dd></dd><dt><b>jb</b>
+</dt><dt><b>jr</b>
+</dt><dt><b>jt</b>
+</dt><dt><b>jb</b>
 </dt><dd>These options set the amount of ``junk'' to ignore at the left, right, top, and bottom of the image, respectively. Left and right are in units of 8 pixels, while top and bottom are in units of 2 lines. The default is 8 pixels on each side.
 </dd><dt><b>sb</b>
 </dt><dd>Set the strict breaks. Setting this option to 1 will reduce the chances of filter generating an occasional mismatched frame, but it may also cause an excessive number of frames to be dropped during high motion sequences. Conversely, setting it to -1 will make filter match fields more easily. This may help processing of video where there is slight blurring between the fields, but may also cause there to be interlaced frames in the output. Default value is <tt>0</tt>.
 </dd><dt><b>mp</b>
 </dt><dd>Set the metric plane to use. It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>l</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>l</b>
 </dt><dd>Use luma plane.
 </dd><dt><b>u</b>
 </dt><dd>Use chroma blue plane.
@@ -12992,16 +12993,16 @@ ffserver - ffserver video server
 </dd><dt><b>t</b>
 </dt><dd>time in seconds of the input frame, it is set to 0 when the filter is configured. It is always NAN before the first frame is filtered.
 </dd><dt><b>hsub</b>
-</dt><dd></dd><dt><b>vsub</b>
+</dt><dt><b>vsub</b>
 </dt><dd>horizontal and vertical chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><b>in_w, iw</b>
-</dt><dd></dd><dt><b>in_h, ih</b>
+</dt><dt><b>in_h, ih</b>
 </dt><dd>the input video width and height
 </dd><dt><b>out_w, ow</b>
-</dt><dd></dd><dt><b>out_h, oh</b>
+</dt><dt><b>out_h, oh</b>
 </dt><dd>the output width and height, that is the size of the padded area as specified by the <i>width</i> and <i>height</i> expressions
 </dd><dt><b>rotw(a)</b>
-</dt><dd></dd><dt><b>roth(a)</b>
+</dt><dt><b>roth(a)</b>
 </dt><dd>the minimal width/height required for completely containing the input video rotated by <i>a</i> radians. 
  These are only available when computing the <b>out_w</b> and <b>out_h</b> expressions.</dd></dl>
  
@@ -13059,7 +13060,7 @@ ffserver - ffserver video server
 
  See <b>the ffmpeg-scaler manual</b> for the complete list of scaler options.
 <dl COMPACT><dt><b>width, w</b>
-</dt><dd></dd><dt><b>height, h</b>
+</dt><dt><b>height, h</b>
 </dt><dd>Set the output video dimension expression. Default value is the input dimension. 
  If the <i>width</i> or <i>w</i> value is 0, the input width is used for the output. If the <i>height</i> or <i>h</i> value is 0, the input height is used for the output. 
  If one and only one of the values is -n with n &gt;= 1, the scale filter will use a value that maintains the aspect ratio of the input image, calculated from the other specified dimension. After that it will, however, make sure that the calculated dimension is divisible by n and adjust the value if necessary. 
@@ -13067,12 +13068,12 @@ ffserver - ffserver video server
  See below for the list of accepted constants for use in the dimension expression.
 </dd><dt><b>eval</b>
 </dt><dd>Specify when to evaluate <i>width</i> and <i>height</i> expression. It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>init</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>init</b>
 </dt><dd>Only evaluate expressions once during the filter initialization or when a command is processed.
 </dd><dt><b>frame</b>
 </dt><dd>Evaluate expressions for each incoming frame.</dd></dl></dl><dl COMPACT><dd>Default value is <b>init</b>.</dd></dl><dt><b>interl</b>
 </dt><dd>Set the interlacing mode. It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>1</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>1</b>
 </dt><dd>Force interlaced aware scaling.
 </dd><dt><b>0</b>
 </dt><dd>Do not apply interlaced scaling.
@@ -13084,7 +13085,7 @@ ffserver - ffserver video server
 </dd><dt><b>size, s</b>
 </dt><dd>Set the video size. For the syntax of this option, check the <b>``Video size'' section in the ffmpeg-utils manual</b>.
 </dd><dt><b>in_color_matrix</b>
-</dt><dd></dd><dt><b>out_color_matrix</b>
+</dt><dt><b>out_color_matrix</b>
 </dt><dd>Set in/output YCbCr color space type. 
 
  This allows the autodetected value to be overridden as well as allows forcing a specific value used for the output and encoder. 
@@ -13092,7 +13093,7 @@ ffserver - ffserver video server
  If not specified, the color space type depends on the pixel format. 
 
  Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>auto</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>auto</b>
 </dt><dd>Choose automatically.
 </dd><dt><b>bt709</b>
 </dt><dd>Format conforming to International Telecommunication Union (ITU) Recommendation BT.709.
@@ -13100,25 +13101,25 @@ ffserver - ffserver video server
 </dt><dd>Set color space conforming to the United States Federal Communications Commission (FCC) Code of Federal Regulations (CFR) Title 47 (2003) 73.682 (a).
 </dd><dt><b>bt601</b>
 </dt><dd>Set color space conforming to:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>ITU Radiocommunication Sector (ITU-R) Recommendation BT.601
 </dd><dt>&bull;
 </dt><dd>ITU-R Rec. BT.470-6 (1998) Systems B, B1, and G
 </dd><dt>&bull;
-</dt><dd>Society of Motion Picture and Television Engineers (SMPTE) ST 170:2004</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>smpte240m</b>
-</dt><dd>Set color space conforming to SMPTE ST 240:1999.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>in_range</b>
-</dt><dd></dd><dt><b>out_range</b>
+</dt><dd>Society of Motion Picture and Television Engineers (SMPTE) ST 170:2004</dd></dl></dl><dl COMPACT></dl><dt><b>smpte240m</b>
+</dt><dd>Set color space conforming to SMPTE ST 240:1999.</dd></dl></dl><dl COMPACT></dl><dt><b>in_range</b>
+</dt><dt><b>out_range</b>
 </dt><dd>Set in/output YCbCr sample range. 
 
  This allows the autodetected value to be overridden as well as allows forcing a specific value used for the output and encoder. If not specified, the range depends on the pixel format. Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>auto</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>auto</b>
 </dt><dd>Choose automatically.
 </dd><dt><b>jpeg/full/pc</b>
 </dt><dd>Set full range (0-255 in case of 8-bit luma).
 </dd><dt><b>mpeg/tv</b>
-</dt><dd>Set ``MPEG'' range (16-235 in case of 8-bit luma).</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>force_original_aspect_ratio</b>
+</dt><dd>Set ``MPEG'' range (16-235 in case of 8-bit luma).</dd></dl></dl><dl COMPACT></dl><dt><b>force_original_aspect_ratio</b>
 </dt><dd>Enable decreasing or increasing output video width or height if necessary to keep the original aspect ratio. Possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>disable</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>disable</b>
 </dt><dd>Scale the video as specified and disable this feature.
 </dd><dt><b>decrease</b>
 </dt><dd>The output video dimensions will automatically be decreased if needed.
@@ -13129,16 +13130,16 @@ ffserver - ffserver video server
 
  The values of the <b>w</b> and <b>h</b> options are expressions containing the following constants:
 <dl COMPACT><dt><i>in_w</i>
-</dt><dd></dd><dt><i>in_h</i>
+</dt><dt><i>in_h</i>
 </dt><dd>The input width and height
 </dd><dt><i>iw</i>
-</dt><dd></dd><dt><i>ih</i>
+</dt><dt><i>ih</i>
 </dt><dd>These are the same as <i>in_w</i> and <i>in_h</i>.
 </dd><dt><i>out_w</i>
-</dt><dd></dd><dt><i>out_h</i>
+</dt><dt><i>out_h</i>
 </dt><dd>The output (scaled) width and height
 </dd><dt><i>ow</i>
-</dt><dd></dd><dt><i>oh</i>
+</dt><dt><i>oh</i>
 </dt><dd>These are the same as <i>out_w</i> and <i>out_h</i>
 </dd><dt><i>a</i>
 </dt><dd>The same as <i>iw</i> / <i>ih</i>
@@ -13147,10 +13148,10 @@ ffserver - ffserver video server
 </dd><dt><i>dar</i>
 </dt><dd>The input display aspect ratio. Calculated from <tt>&quot;(iw / ih) * sar&quot;</tt>.
 </dd><dt><i>hsub</i>
-</dt><dd></dd><dt><i>vsub</i>
+</dt><dt><i>vsub</i>
 </dt><dd>horizontal and vertical input chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><i>ohsub</i>
-</dt><dd></dd><dt><i>ovsub</i>
+</dt><dt><i>ovsub</i>
 </dt><dd>horizontal and vertical output chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd></dl>
  
 
@@ -13188,7 +13189,7 @@ ffserver - ffserver video server
 
  This filter supports the following commands:
 <dl COMPACT><dt><b>width, w</b>
-</dt><dd></dd><dt><b>height, h</b>
+</dt><dt><b>height, h</b>
 </dt><dd>Set the output video dimension expression. The command accepts the same syntax of the corresponding option. 
  If the specified expression is not valid, it is kept at its current value.</dd></dl><h3>scale_npp</h3>Use the NVIDIA Performance Primitives (libnpp) to perform scaling and/or pixel format conversion on CUDA video frames. Setting the output width and height works in the same way as for the <i>scale</i> filter. 
 
@@ -13197,11 +13198,11 @@ ffserver - ffserver video server
 </dt><dd>The pixel format of the output CUDA frames. If set to the string ``same'' (the default), the input format will be kept. Note that automatic format negotiation and conversion is not yet supported for hardware frames
 </dd><dt><b>interp_algo</b>
 </dt><dd>The interpolation algorithm used for resizing. One of the following:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>nn</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>nn</b>
 </dt><dd>Nearest neighbour.
 </dd><dt><b>linear</b>
-</dt><dd></dd><dt><b>cubic</b>
-</dt><dd></dd><dt><b>cubic2p_bspline</b>
+</dt><dt><b>cubic</b>
+</dt><dt><b>cubic2p_bspline</b>
 </dt><dd>2-parameter cubic (B=1, C=0)
 </dd><dt><b>cubic2p_catmullrom</b>
 </dt><dd>2-parameter cubic (B=0, C=1/2)
@@ -13210,11 +13211,11 @@ ffserver - ffserver video server
 </dd><dt><b>super</b>
 </dt><dd>Supersampling
 </dd><dt><b>lanczos</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>scale2ref</h3>Scale (resize) the input video, based on a reference video. 
+</dt></dl></dl><dl COMPACT></dl></dl><h3>scale2ref</h3>Scale (resize) the input video, based on a reference video. 
 
  See the scale filter for available options, scale2ref supports the same but uses the reference video instead of the main input as basis. scale2ref also supports the following additional constants for the <b>w</b> and <b>h</b> options:
 <dl COMPACT><dt><i>main_w</i>
-</dt><dd></dd><dt><i>main_h</i>
+</dt><dt><i>main_h</i>
 </dt><dd>The main input video's width and height
 </dd><dt><i>main_a</i>
 </dt><dd>The same as <i>main_w</i> / <i>main_h</i>
@@ -13223,7 +13224,7 @@ ffserver - ffserver video server
 </dd><dt><i>main_dar, mdar</i>
 </dt><dd>The main input video's display aspect ratio. Calculated from <tt>&quot;(main_w / main_h) * main_sar&quot;</tt>.
 </dd><dt><i>main_hsub</i>
-</dt><dd></dd><dt><i>main_vsub</i>
+</dt><dt><i>main_vsub</i>
 </dt><dd>The main input video's horizontal and vertical chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd></dl>
  
 
@@ -13238,7 +13239,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>correction_method</b>
 </dt><dd>Select color correction method. 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>absolute</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>absolute</b>
 </dt><dd>Specified adjustments are applied ``as-is'' (added/subtracted to original pixel component value).
 </dd><dt><b>relative</b>
 </dt><dd>Specified adjustments are relative to the original component value.</dd></dl></dl><dl COMPACT><dd>Default is <tt>&quot;absolute&quot;</tt>.</dd></dl><dt><b>reds</b>
@@ -13323,14 +13324,14 @@ ffserver - ffserver video server
  The filter accepts the following options:
 <dl COMPACT><dt><b>mode</b>
 </dt><dd>Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>auto</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>auto</b>
 </dt><dd>Keep the same field property.
 </dd><dt><b>bff</b>
 </dt><dd>Mark the frame as bottom-field-first.
 </dd><dt><b>tff</b>
 </dt><dd>Mark the frame as top-field-first.
 </dd><dt><b>prog</b>
-</dt><dd>Mark the frame as progressive.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h3>showinfo</h3>Show a line containing various information for each input video frame. The input video is not modified. 
+</dt><dd>Mark the frame as progressive.</dd></dl></dl><dl COMPACT></dl></dl><h3>showinfo</h3>Show a line containing various information for each input video frame. The input video is not modified. 
 
  The shown line contains a sequence of key/value pairs of the form <i>key</i>:<i>value</i>. 
 
@@ -13457,15 +13458,15 @@ ffserver - ffserver video server
 
  The filter accepts the following options:
 <dl COMPACT><dt><b>stat</b>
-</dt><dd></dd><dt><b>out</b>
+</dt><dt><b>out</b>
 </dt><dd><b>stat</b> specify an additional form of image analysis. <b>out</b> output video with the specified type of pixel highlighted. 
  Both options accept the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>tout</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>tout</b>
 </dt><dd>Identify <i>temporal outliers</i> pixels. A <i>temporal outlier</i> is a pixel unlike the neighboring pixels of the same field. Examples of temporal outliers include the results of video dropouts, head clogs, or tape tracking issues.
 </dd><dt><b>vrep</b>
 </dt><dd>Identify <i>vertical line repetition</i>. Vertical line repetition includes similar rows of pixels within a frame. In born-digital video vertical line repetition is common, but this pattern is uncommon in video digitized from an analog source. When it occurs in video that results from the digitization of an analog source it can indicate concealment from a dropout compensator.
 </dd><dt><b>brng</b>
-</dt><dd>Identify pixels that fall outside of legal broadcast range.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>color, c</b>
+</dt><dd>Identify pixels that fall outside of legal broadcast range.</dd></dl></dl><dl COMPACT></dl><dt><b>color, c</b>
 </dt><dd>Set the highlight color for the <b>out</b> option. The default color is yellow.</dd></dl>
  
 
@@ -13489,12 +13490,12 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>detectmode</b>
 </dt><dd>Enable or disable the matching process. 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>off</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>off</b>
 </dt><dd>Disable the calculation of a matching (default).
 </dd><dt><b>full</b>
 </dt><dd>Calculate the matching for the whole video and output whether the whole video matches or only parts.
 </dd><dt><b>fast</b>
-</dt><dd>Calculate only until a matching is found or the video ends. Should be faster in some cases.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>nb_inputs</b>
+</dt><dd>Calculate only until a matching is found or the video ends. Should be faster in some cases.</dd></dl></dl><dl COMPACT></dl><dt><b>nb_inputs</b>
 </dt><dd>Set the number of inputs. The option value must be a non negative integer. Default value is 1.
 </dd><dt><b>filename</b>
 </dt><dd>Set the path to which the output is written. If there is more than one input, the path must be a prototype, i.e. must contain <tt>%d</tt> or <tt>%0nd</tt> (where n is a positive integer), that will be replaced with the input number. If no filename is specified, no output will be written. This is the default.
@@ -13502,10 +13503,10 @@ ffserver - ffserver video server
 </dt><dd>Choose the output format. 
 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>binary</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>binary</b>
 </dt><dd>Use the specified binary representation (default).
 </dd><dt><b>xml</b>
-</dt><dd>Use the specified xml representation.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>th_d</b>
+</dt><dd>Use the specified xml representation.</dd></dl></dl><dl COMPACT></dl><dt><b>th_d</b>
 </dt><dd>Set threshold to detect one word as similar. The option value must be an integer greater than zero. The default value is 9000.
 </dd><dt><b>th_dc</b>
 </dt><dd>Set threshold to detect all words as similar. The option value must be an integer greater than zero. The default value is 60000.
@@ -13581,7 +13582,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>in</b>
 </dt><dd>Set stereoscopic image format of input. 
  Available values for input image formats are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>sbsl</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>sbsl</b>
 </dt><dd>side by side parallel (left eye left, right eye right)
 </dd><dt><b>sbsr</b>
 </dt><dd>side by side crosseye (right eye left, left eye right)
@@ -13609,9 +13610,9 @@ ffserver - ffserver video server
 </dt><dd>interleaved columns, left eye first
 </dd><dt><b>icr</b>
 </dt><dd>interleaved columns, right eye first 
- Default value is <b>sbsl</b>.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>out</b>
+ Default value is <b>sbsl</b>.</dd></dl></dl><dl COMPACT></dl><dt><b>out</b>
 </dt><dd>Set stereoscopic image format of output.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>sbsl</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>sbsl</b>
 </dt><dd>side by side parallel (left eye left, right eye right)
 </dd><dt><b>sbsr</b>
 </dt><dd>side by side crosseye (right eye left, left eye right)
@@ -13722,10 +13723,10 @@ ffserver - ffserver video server
 </dt><dd>Force a constant quantization parameter. If not set, the filter will use the QP from the video stream (if available).
 </dd><dt><b>mode</b>
 </dt><dd>Set thresholding mode. Available modes are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>hard</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>hard</b>
 </dt><dd>Set hard thresholding (default).
 </dd><dt><b>soft</b>
-</dt><dd>Set soft thresholding (better de-ringing effect, but likely blurrier).</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>use_bframe_qp</b>
+</dt><dd>Set soft thresholding (better de-ringing effect, but likely blurrier).</dd></dl></dl><dl COMPACT></dl><dt><b>use_bframe_qp</b>
 </dt><dd>Enable the use of the QP from the B-Frames if set to <tt>1</tt>. Using this option may cause flicker since the B-Frames have often larger QP. Default is <tt>0</tt> (not enabled).</dd></dl><h3>subtitles</h3>Draw subtitles on top of input video using the libass library. 
 
  To enable compilation of this filter you need to configure FFmpeg with <tt>&quot;--enable-libass&quot;</tt>. This filter also requires a build with libavcodec and libavformat to convert the passed subtitles file to ASS (Advanced Substation Alpha) subtitles format. 
@@ -13782,7 +13783,7 @@ ffserver - ffserver video server
 
  The all options are expressions containing the following constants:
 <dl COMPACT><dt><b>w</b>
-</dt><dd></dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd>The input width and height.
 </dd><dt><b>a</b>
 </dt><dd>same as <i>w</i> / <i>h</i>
@@ -13800,10 +13801,10 @@ ffserver - ffserver video server
 
  This filter accepts the following options:
 <dl COMPACT><dt><b>first_field</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>top, t</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>top, t</b>
 </dt><dd>top field first
 </dd><dt><b>bottom, b</b>
-</dt><dd>bottom field first The default value is <tt>&quot;top&quot;</tt>.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>pattern</b>
+</dt><dd>bottom field first The default value is <tt>&quot;top&quot;</tt>.</dd></dl></dl><dl COMPACT></dl><dt><b>pattern</b>
 </dt><dd>A string of numbers representing the pulldown pattern you wish to apply. The default value is <tt>23</tt>.</dd></dl>
  
 
@@ -13886,7 +13887,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>mode</b>
 </dt><dd>Specify the mode of the interlacing. This option can also be specified as a value alone. See below for a list of values for this option. 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>merge, 0</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>merge, 0</b>
 </dt><dd>Move odd frames into the upper field, even into the lower field, generating a double height frame at half frame rate. 
  <pre> ------&gt; time
  Input:
@@ -14007,7 +14008,7 @@ ffserver - ffserver video server
 </dt><dd>Specify flags influencing the filter process. 
 
  Available value for <i>flags</i> is:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>low_pass_filter, vlfp</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>low_pass_filter, vlfp</b>
 </dt><dd>Enable linear vertical low-pass filtering in the filter. Vertical low-pass filtering is required when creating an interlaced destination from a progressive source which contains high-frequency vertical detail. Filtering will reduce interlace 'twitter' and Moire patterning.
 </dd><dt><b>complex_filter, cvlfp</b>
 </dt><dd>Enable complex vertical low-pass filtering. This will slightly less reduce interlace 'twitter' and Moire patterning but better retain detail and subjective sharpness impression.</dd></dl></dl><dl COMPACT><dd>Vertical low-pass filtering can only be enabled for <b>mode</b> <i>interleave_top</i> and <i>interleave_bottom</i>.</dd></dl></dl><h3>tonemap</h3>Tone map colors from different dynamic ranges. 
@@ -14022,7 +14023,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>tonemap</b>
 </dt><dd>Set the tone map algorithm to use. 
  Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>none</i>
+</dd><dl COMPACT><dl COMPACT><dt><i>none</i>
 </dt><dd>Do not apply any tone map, only desaturate overbright pixels.
 </dd><dt><i>clip</i>
 </dt><dd>Hard-clip any out-of-range values. Use it for perfect color accuracy for in-range values, while distorting out-of-range values.
@@ -14039,7 +14040,7 @@ ffserver - ffserver video server
 </dt><dd>Tune the tone mapping algorithm. 
 
  This affects the following algorithms:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>none</i>
+</dd><dl COMPACT><dl COMPACT><dt><i>none</i>
 </dt><dd>Ignored.
 </dd><dt><i>linear</i>
 </dt><dd>Specifies the scale factor to use while stretching. Default to 1.0.
@@ -14052,7 +14053,7 @@ ffserver - ffserver video server
 </dd><dt><i>hable</i>
 </dt><dd>Ignored.
 </dd><dt><i>mobius</i>
-</dt><dd>Specify the transition point from linear to mobius transform. Every value below this point is guaranteed to be mapped 1:1. The higher the value, the more accurate the result will be, at the cost of losing bright details. Default to 0.3, which due to the steep initial slope still preserves in-range colors fairly accurately.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>desat</b>
+</dt><dd>Specify the transition point from linear to mobius transform. Every value below this point is guaranteed to be mapped 1:1. The higher the value, the more accurate the result will be, at the cost of losing bright details. Default to 0.3, which due to the steep initial slope still preserves in-range colors fairly accurately.</dd></dl></dl><dl COMPACT></dl><dt><b>desat</b>
 </dt><dd>Apply desaturation for highlights that exceed this level of brightness. The higher the parameter, the more color information will be preserved. This setting helps prevent unnaturally blown-out colors for super-highlights, by (smoothly) turning into white instead. This makes images feel more natural, at the cost of reducing information about out-of-range colors. 
 
  The default of 2.0 is somewhat conservative and will mostly just apply to skies or directly sunlit surfaces. A setting of 0.0 disables this option. 
@@ -14065,7 +14066,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>dir</b>
 </dt><dd>Specify the transposition direction. 
  Can assume the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0, 4, cclock_flip</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0, 4, cclock_flip</b>
 </dt><dd>Rotate by 90 degrees counterclockwise and vertically flip (default), that is: 
  <pre> L.R L.l
  . . -&gt; . .
@@ -14084,7 +14085,7 @@ ffserver - ffserver video server
  l.r l.L</pre></dd></dl></dl><dl COMPACT><dd>For values between 4-7, the transposition is only done if the input video geometry is portrait and not landscape. These values are deprecated, the <tt>&quot;passthrough&quot;</tt> option should be used instead. 
  Numerical values are deprecated, and should be dropped in favor of symbolic constants.</dd></dl><dt><b>passthrough</b>
 </dt><dd>Do not apply the transposition if the input geometry matches the one specified by the specified value. It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
 </dt><dd>Always apply transposition.
 </dd><dt><b>portrait</b>
 </dt><dd>Preserve portrait geometry (when <i>height</i> &gt;= <i>width</i>).
@@ -14185,7 +14186,7 @@ ffserver - ffserver video server
 </dd><dt><b>method</b>
 </dt><dd>The filtering method the filter will use. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>hard</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>hard</b>
 </dt><dd>All values under the threshold will be zeroed.
 </dd><dt><b>soft</b>
 </dt><dd>All values under the threshold will be zeroed. All values above will be reduced by the threshold.
@@ -14201,7 +14202,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>mode, m</b>
 </dt><dd>Set vectorscope mode. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>gray</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>gray</b>
 </dt><dd>Gray values are displayed on graph, higher brightness means more pixels have same component color value on location in graph. This is the default mode.
 </dd><dt><b>color</b>
 </dt><dd>Gray values are displayed on graph. Surrounding pixels values which are not present in video frame are drawn in gradient of 2 color components which are set by option <tt>&quot;x&quot;</tt> and <tt>&quot;y&quot;</tt>. The 3rd color component is static.
@@ -14212,35 +14213,35 @@ ffserver - ffserver video server
 </dd><dt><b>color4</b>
 </dt><dd>Actual colors present in video frame are displayed on graph. If two different colors map to same position on graph then color with higher value of component not present in graph is picked.
 </dd><dt><b>color5</b>
-</dt><dd>Gray values are displayed on graph. Similar to <tt>&quot;color&quot;</tt> but with 3rd color component picked from radial gradient.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>x</b>
+</dt><dd>Gray values are displayed on graph. Similar to <tt>&quot;color&quot;</tt> but with 3rd color component picked from radial gradient.</dd></dl></dl><dl COMPACT></dl><dt><b>x</b>
 </dt><dd>Set which color component will be represented on X-axis. Default is <tt>1</tt>.
 </dd><dt><b>y</b>
 </dt><dd>Set which color component will be represented on Y-axis. Default is <tt>2</tt>.
 </dd><dt><b>intensity, i</b>
 </dt><dd>Set intensity, used by modes: gray, color, color3 and color5 for increasing brightness of color component which represents frequency of (X, Y) location in graph.
 </dd><dt><b>envelope, e</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>none</b>
 </dt><dd>No envelope, this is default.
 </dd><dt><b>instant</b>
 </dt><dd>Instant envelope, even darkest single pixel will be clearly highlighted.
 </dd><dt><b>peak</b>
 </dt><dd>Hold maximum and minimum values presented in graph over time. This way you can still spot out of range values without constantly looking at vectorscope.
 </dd><dt><b>peak+instant</b>
-</dt><dd>Peak and instant envelope combined together.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>graticule, g</b>
+</dt><dd>Peak and instant envelope combined together.</dd></dl></dl><dl COMPACT></dl><dt><b>graticule, g</b>
 </dt><dd>Set what kind of graticule to draw.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
-</dt><dd></dd><dt><b>green</b>
-</dt><dd></dd><dt><b>color</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>opacity, o</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
+</dt><dt><b>green</b>
+</dt><dt><b>color</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>opacity, o</b>
 </dt><dd>Set graticule opacity.
 </dd><dt><b>flags, f</b>
 </dt><dd>Set graticule flags.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>white</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>white</b>
 </dt><dd>Draw graticule for white point.
 </dd><dt><b>black</b>
 </dt><dd>Draw graticule for black point.
 </dd><dt><b>name</b>
-</dt><dd>Draw color points short names.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>bgopacity, b</b>
+</dt><dd>Draw color points short names.</dd></dl></dl><dl COMPACT></dl><dt><b>bgopacity, b</b>
 </dt><dd>Set background opacity.
 </dd><dt><b>lthreshold, l</b>
 </dt><dd>Set low threshold for color component not represented on X or Y axis. Values lower than this value will be ignored. Default is 0. Note this value is multiplied with actual max possible value one pixel component can have. So for 8-bit input and low threshold value of 0.1 actual threshold is 0.1 * 255 = 25.
@@ -14248,10 +14249,10 @@ ffserver - ffserver video server
 </dt><dd>Set high threshold for color component not represented on X or Y axis. Values higher than this value will be ignored. Default is 1. Note this value is multiplied with actual max possible value one pixel component can have. So for 8-bit input and high threshold value of 0.9 actual threshold is 0.9 * 255 = 230.
 </dd><dt><b>colorspace, c</b>
 </dt><dd>Set what kind of colorspace to use when drawing graticule.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>auto</b>
-</dt><dd></dd><dt><b>601</b>
-</dt><dd></dd><dt><b>709</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is auto.</dd></dl></dl><h3>vidstabdetect</h3>Analyze video stabilization/deshaking. Perform pass 1 of 2, see <b>vidstabtransform</b> for pass 2. 
+</dd><dl COMPACT><dl COMPACT><dt><b>auto</b>
+</dt><dt><b>601</b>
+</dt><dt><b>709</b>
+</dt></dl></dl><dl COMPACT><dd>Default is auto.</dd></dl></dl><h3>vidstabdetect</h3>Analyze video stabilization/deshaking. Perform pass 1 of 2, see <b>vidstabtransform</b> for pass 2. 
 
  This filter generates a file with relative translation and rotation transform information about subsequent frames, which is then used by the <b>vidstabtransform</b> filter. 
 
@@ -14300,10 +14301,10 @@ ffserver - ffserver video server
 </dd><dt><b>optalgo</b>
 </dt><dd>Set the camera path optimization algorithm. 
  Accepted values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>gauss</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>gauss</b>
 </dt><dd>gaussian kernel low-pass filter on camera motion (default)
 </dd><dt><b>avg</b>
-</dt><dd>averaging on transformations</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>maxshift</b>
+</dt><dd>averaging on transformations</dd></dl></dl><dl COMPACT></dl><dt><b>maxshift</b>
 </dt><dd>Set maximal number of pixels to translate frames. Default value is -1, meaning no limit.
 </dd><dt><b>maxangle</b>
 </dt><dd>Set maximal angle in radians (degree*PI/180) to rotate frames. Default value is -1, meaning no limit.
@@ -14311,10 +14312,10 @@ ffserver - ffserver video server
 </dt><dd>Specify how to deal with borders that may be visible due to movement compensation. 
 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>keep</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>keep</b>
 </dt><dd>keep image information from previous frame (default)
 </dd><dt><b>black</b>
-</dt><dd>fill the border black</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>invert</b>
+</dt><dd>fill the border black</dd></dl></dl><dl COMPACT></dl><dt><b>invert</b>
 </dt><dd>Invert transforms if set to 1. Default value is 0.
 </dd><dt><b>relative</b>
 </dt><dd>Consider transforms as relative to previous frame if set to 1, absolute if set to 0. Default value is 0.
@@ -14324,7 +14325,7 @@ ffserver - ffserver video server
 </dt><dd>Set optimal zooming to avoid borders. 
 
  Accepted values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0</b>
 </dt><dd>disabled
 </dd><dt><b>1</b>
 </dt><dd>optimal static zoom value is determined (only very strong movements will lead to visible borders) (default)
@@ -14335,14 +14336,14 @@ ffserver - ffserver video server
 </dt><dd>Specify type of interpolation. 
 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>no</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>no</b>
 </dt><dd>no interpolation
 </dd><dt><b>linear</b>
 </dt><dd>linear only horizontal
 </dd><dt><b>bilinear</b>
 </dt><dd>linear in both directions (default)
 </dd><dt><b>bicubic</b>
-</dt><dd>cubic in both directions (slow)</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>tripod</b>
+</dt><dd>cubic in both directions (slow)</dd></dl></dl><dl COMPACT></dl><dt><b>tripod</b>
 </dt><dd>Enable virtual tripod mode if set to 1, which is equivalent to <tt>&quot;relative=0:smoothing=0&quot;</tt>. Default value is 0. 
 
  Use also <tt>&quot;tripod&quot;</tt> option of <b>vidstabdetect</b>.
@@ -14370,19 +14371,19 @@ ffserver - ffserver video server
  The value is clipped in the <tt>&quot;[0,PI/2]&quot;</tt> range. 
  Default value: <tt>&quot;PI/5&quot;</tt>
 </dd><dt><b>x0</b>
-</dt><dd></dd><dt><b>y0</b>
+</dt><dt><b>y0</b>
 </dt><dd>Set center coordinates expressions. Respectively <tt>&quot;w/2&quot;</tt> and <tt>&quot;h/2&quot;</tt> by default.
 </dd><dt><b>mode</b>
 </dt><dd>Set forward/backward mode. 
  Available modes are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>forward</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>forward</b>
 </dt><dd>The larger the distance from the central point, the darker the image becomes.
 </dd><dt><b>backward</b>
 </dt><dd>The larger the distance from the central point, the brighter the image becomes. This can be used to reverse a vignette effect, though there is no automatic detection to extract the lens <b>angle</b> and other settings (yet). It can also be used to create a burning effect.</dd></dl></dl><dl COMPACT><dd>Default value is <b>forward</b>.</dd></dl><dt><b>eval</b>
 </dt><dd>Set evaluation mode for the expressions (<b>angle</b>, <b>x0</b>, <b>y0</b>). 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>init</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>init</b>
 </dt><dd>Evaluate expressions only once during the filter initialization.
 </dd><dt><b>frame</b>
 </dt><dd>Evaluate expressions for each incoming frame. This is way slower than the <b>init</b> mode since it requires all the scalers to be re-computed, but it allows advanced dynamic expressions.</dd></dl></dl><dl COMPACT><dd>Default value is <b>init</b>.</dd></dl><dt><b>dither</b>
@@ -14397,7 +14398,7 @@ ffserver - ffserver video server
 
  The <b>alpha</b>, <b>x0</b> and <b>y0</b> expressions can contain the following parameters.
 <dl COMPACT><dt><b>w</b>
-</dt><dd></dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd>input width and height
 </dd><dt><b>n</b>
 </dt><dd>the number of input frame, starting from 0
@@ -14439,12 +14440,12 @@ ffserver - ffserver video server
  There are two sets of filter coefficients, so called ``simple'': and ``complex''. Which set of filter coefficients is used can be set by passing an optional parameter:
 <dl COMPACT><dt><b>filter</b>
 </dt><dd>Set the interlacing filter coefficients. Accepts one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>simple</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>simple</b>
 </dt><dd>Simple filter coefficient set.
 </dd><dt><b>complex</b>
 </dt><dd>More-complex filter coefficient set.</dd></dl></dl><dl COMPACT><dd>Default value is <b>complex</b>.</dd></dl><dt><b>deint</b>
 </dt><dd>Specify which frames to deinterlace. Accept one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>all</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>all</b>
 </dt><dd>Deinterlace all frames,
 </dd><dt><b>interlaced</b>
 </dt><dd>Only deinterlace frames marked as interlaced.</dd></dl></dl><dl COMPACT><dd>Default value is <b>all</b>.</dd></dl></dl><h3>waveform</h3>Video waveform monitor. 
@@ -14460,7 +14461,7 @@ ffserver - ffserver video server
 </dt><dd>Set mirroring mode. <tt>0</tt> means unmirrored, <tt>1</tt> means mirrored. In mirrored mode, higher values will be represented on the left side for <tt>&quot;row&quot;</tt> mode and at the top for <tt>&quot;column&quot;</tt> mode. Default is <tt>1</tt> (mirrored).
 </dd><dt><b>display, d</b>
 </dt><dd>Set display mode. It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>overlay</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>overlay</b>
 </dt><dd>Presents information identical to that in the <tt>&quot;parade&quot;</tt>, except that the graphs representing color components are superimposed directly over one another. 
  This display mode makes it easier to spot relative differences or similarities in overlapping areas of the color components that are supposed to be identical, such as neutral whites, grays, or blacks.
 </dd><dt><b>stack</b>
@@ -14470,15 +14471,15 @@ ffserver - ffserver video server
  Using this display mode makes it easy to spot color casts in the highlights and shadows of an image, by comparing the contours of the top and the bottom graphs of each waveform. Since whites, grays, and blacks are characterized by exactly equal amounts of red, green, and blue, neutral areas of the picture should display three waveforms of roughly equal width/height. If not, the correction is easy to perform by making level adjustments the three waveforms.</dd></dl></dl><dl COMPACT><dd>Default is <tt>&quot;stack&quot;</tt>.</dd></dl><dt><b>components, c</b>
 </dt><dd>Set which color components to display. Default is 1, which means only luminance or red color component if input is in RGB colorspace. If is set for example to 7 it will display all 3 (if) available color components.
 </dd><dt><b>envelope, e</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>none</b>
 </dt><dd>No envelope, this is default.
 </dd><dt><b>instant</b>
 </dt><dd>Instant envelope, minimum and maximum values presented in graph will be easily visible even with small <tt>&quot;step&quot;</tt> value.
 </dd><dt><b>peak</b>
 </dt><dd>Hold minimum and maximum values presented in graph across time. This way you can still spot out of range values without constantly looking at waveforms.
 </dd><dt><b>peak+instant</b>
-</dt><dd>Peak and instant envelope combined together.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>filter, f</b>
-</dt><dd></dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>lowpass</b>
+</dt><dd>Peak and instant envelope combined together.</dd></dl></dl><dl COMPACT></dl><dt><b>filter, f</b>
+</dt><dl COMPACT><dl COMPACT><dt><b>lowpass</b>
 </dt><dd>No filtering, this is default.
 </dd><dt><b>flat</b>
 </dt><dd>Luma and chroma combined together.
@@ -14489,24 +14490,24 @@ ffserver - ffserver video server
 </dd><dt><b>color</b>
 </dt><dd>Displays actual color value on waveform.
 </dd><dt><b>acolor</b>
-</dt><dd>Similar as above, but with luma showing frequency of chroma values.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>graticule, g</b>
+</dt><dd>Similar as above, but with luma showing frequency of chroma values.</dd></dl></dl><dl COMPACT></dl><dt><b>graticule, g</b>
 </dt><dd>Set which graticule to display.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
 </dt><dd>Do not display graticule.
 </dd><dt><b>green</b>
-</dt><dd>Display green graticule showing legal broadcast ranges.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>opacity, o</b>
+</dt><dd>Display green graticule showing legal broadcast ranges.</dd></dl></dl><dl COMPACT></dl><dt><b>opacity, o</b>
 </dt><dd>Set graticule opacity.
 </dd><dt><b>flags, fl</b>
 </dt><dd>Set graticule flags.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>numbers</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>numbers</b>
 </dt><dd>Draw numbers above lines. By default enabled.
 </dd><dt><b>dots</b>
-</dt><dd>Draw dots instead of lines.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>scale, s</b>
+</dt><dd>Draw dots instead of lines.</dd></dl></dl><dl COMPACT></dl><dt><b>scale, s</b>
 </dt><dd>Set scale used for displaying graticule.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>digital</b>
-</dt><dd></dd><dt><b>millivolts</b>
-</dt><dd></dd><dt><b>ire</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is digital.</dd></dl><dt><b>bgopacity, b</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>digital</b>
+</dt><dt><b>millivolts</b>
+</dt><dt><b>ire</b>
+</dt></dl></dl><dl COMPACT><dd>Default is digital.</dd></dl><dt><b>bgopacity, b</b>
 </dt><dd>Set background opacity.</dd></dl><h3>weave, doubleweave</h3>The <tt>&quot;weave&quot;</tt> takes a field-based video input and join each two sequential fields into single frame, producing a new double height clip with half the frame rate and half the frame count. 
 
  The <tt>&quot;doubleweave&quot;</tt> works same as <tt>&quot;weave&quot;</tt> but without halving frame rate and frame count. 
@@ -14514,10 +14515,10 @@ ffserver - ffserver video server
  It accepts the following option:
 <dl COMPACT><dt><b>first_field</b>
 </dt><dd>Set first field. Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>top, t</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>top, t</b>
 </dt><dd>Set the frame as top-field-first.
 </dd><dt><b>bottom, b</b>
-</dt><dd>Set the frame as bottom-field-first.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>Set the frame as bottom-field-first.</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  <i>Examples</i>
@@ -14532,7 +14533,7 @@ ffserver - ffserver video server
  It accepts the following parameters:
 <dl COMPACT><dt><b>mode</b>
 </dt><dd>The interlacing mode to adopt. It accepts one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0, send_frame</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0, send_frame</b>
 </dt><dd>Output one frame for each frame.
 </dd><dt><b>1, send_field</b>
 </dt><dd>Output one frame for each field.
@@ -14541,14 +14542,14 @@ ffserver - ffserver video server
 </dd><dt><b>3, send_field_nospatial</b>
 </dt><dd>Like <tt>&quot;send_field&quot;</tt>, but it skips the spatial interlacing check.</dd></dl></dl><dl COMPACT><dd>The default value is <tt>&quot;send_frame&quot;</tt>.</dd></dl><dt><b>parity</b>
 </dt><dd>The picture field parity assumed for the input interlaced video. It accepts one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0, tff</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0, tff</b>
 </dt><dd>Assume the top field is first.
 </dd><dt><b>1, bff</b>
 </dt><dd>Assume the bottom field is first.
 </dd><dt><b>-1, auto</b>
 </dt><dd>Enable automatic detection of field parity.</dd></dl></dl><dl COMPACT><dd>The default value is <tt>&quot;auto&quot;</tt>. If the interlacing is unknown or the decoder does not export this information, top field first will be assumed.</dd></dl><dt><b>deint</b>
 </dt><dd>Specify which frames to deinterlace. Accept one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>0, all</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>0, all</b>
 </dt><dd>Deinterlace all frames.
 </dd><dt><b>1, interlaced</b>
 </dt><dd>Only deinterlace frames marked as interlaced.</dd></dl></dl><dl COMPACT><dd>The default value is <tt>&quot;all&quot;</tt>.</dd></dl></dl><h3>zoompan</h3>Apply Zoom &amp; Pan effect. 
@@ -14557,7 +14558,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>zoom, z</b>
 </dt><dd>Set the zoom expression. Default is 1.
 </dd><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd>Set the x and y expression. Default is 0.
 </dd><dt><b>d</b>
 </dt><dd>Set the duration expression in number of frames. This sets for how many number of frames effect will last for single input image.
@@ -14581,10 +14582,10 @@ ffserver - ffserver video server
 </dd><dt><b>on</b>
 </dt><dd>Output frame count.
 </dd><dt><b>x</b>
-</dt><dd></dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd>Last calculated 'x' and 'y' position from 'x' and 'y' expression for current input frame.
 </dd><dt><b>px</b>
-</dt><dd></dd><dt><b>py</b>
+</dt><dt><b>py</b>
 </dt><dd>'x' and 'y' of last output frame of previous input frame or 0 when there was not yet such frame (first input frame).
 </dd><dt><b>zoom</b>
 </dt><dd>Last calculated zoom from 'z' expression for current input frame.
@@ -14619,7 +14620,7 @@ ffserver - ffserver video server
 
  The filter accepts the following options.
 <dl COMPACT><dt><b>width, w</b>
-</dt><dd></dd><dt><b>height, h</b>
+</dt><dt><b>height, h</b>
 </dt><dd>Set the output video dimension expression. Default value is the input dimension. 
  If the <i>width</i> or <i>w</i> value is 0, the input width is used for the output. If the <i>height</i> or <i>h</i> value is 0, the input height is used for the output. 
  If one and only one of the values is -n with n &gt;= 1, the zscale filter will use a value that maintains the aspect ratio of the input image, calculated from the other specified dimension. After that it will, however, make sure that the calculated dimension is divisible by n and adjust the value if necessary. 
@@ -14630,139 +14631,139 @@ ffserver - ffserver video server
 </dd><dt><b>dither, d</b>
 </dt><dd>Set the dither type. 
  Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>none</i>
-</dt><dd></dd><dt><i>ordered</i>
-</dt><dd></dd><dt><i>random</i>
-</dt><dd></dd><dt><i>error_diffusion</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is none.</dd></dl><dt><b>filter, f</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>none</i>
+</dt><dt><i>ordered</i>
+</dt><dt><i>random</i>
+</dt><dt><i>error_diffusion</i>
+</dt></dl></dl><dl COMPACT><dd>Default is none.</dd></dl><dt><b>filter, f</b>
 </dt><dd>Set the resize filter type. 
 
  Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>point</i>
-</dt><dd></dd><dt><i>bilinear</i>
-</dt><dd></dd><dt><i>bicubic</i>
-</dt><dd></dd><dt><i>spline16</i>
-</dt><dd></dd><dt><i>spline36</i>
-</dt><dd></dd><dt><i>lanczos</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is bilinear.</dd></dl><dt><b>range, r</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>point</i>
+</dt><dt><i>bilinear</i>
+</dt><dt><i>bicubic</i>
+</dt><dt><i>spline16</i>
+</dt><dt><i>spline36</i>
+</dt><dt><i>lanczos</i>
+</dt></dl></dl><dl COMPACT><dd>Default is bilinear.</dd></dl><dt><b>range, r</b>
 </dt><dd>Set the color range. 
 
  Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>input</i>
-</dt><dd></dd><dt><i>limited</i>
-</dt><dd></dd><dt><i>full</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is same as input.</dd></dl><dt><b>primaries, p</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>input</i>
+</dt><dt><i>limited</i>
+</dt><dt><i>full</i>
+</dt></dl></dl><dl COMPACT><dd>Default is same as input.</dd></dl><dt><b>primaries, p</b>
 </dt><dd>Set the color primaries. 
 
  Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>input</i>
-</dt><dd></dd><dt><i>709</i>
-</dt><dd></dd><dt><i>unspecified</i>
-</dt><dd></dd><dt><i>170m</i>
-</dt><dd></dd><dt><i>240m</i>
-</dt><dd></dd><dt><i>2020</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is same as input.</dd></dl><dt><b>transfer, t</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>input</i>
+</dt><dt><i>709</i>
+</dt><dt><i>unspecified</i>
+</dt><dt><i>170m</i>
+</dt><dt><i>240m</i>
+</dt><dt><i>2020</i>
+</dt></dl></dl><dl COMPACT><dd>Default is same as input.</dd></dl><dt><b>transfer, t</b>
 </dt><dd>Set the transfer characteristics. 
 
  Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>input</i>
-</dt><dd></dd><dt><i>709</i>
-</dt><dd></dd><dt><i>unspecified</i>
-</dt><dd></dd><dt><i>601</i>
-</dt><dd></dd><dt><i>linear</i>
-</dt><dd></dd><dt><i>2020_10</i>
-</dt><dd></dd><dt><i>2020_12</i>
-</dt><dd></dd><dt><i>smpte2084</i>
-</dt><dd></dd><dt><i>iec61966-2-1</i>
-</dt><dd></dd><dt><i>arib-std-b67</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is same as input.</dd></dl><dt><b>matrix, m</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>input</i>
+</dt><dt><i>709</i>
+</dt><dt><i>unspecified</i>
+</dt><dt><i>601</i>
+</dt><dt><i>linear</i>
+</dt><dt><i>2020_10</i>
+</dt><dt><i>2020_12</i>
+</dt><dt><i>smpte2084</i>
+</dt><dt><i>iec61966-2-1</i>
+</dt><dt><i>arib-std-b67</i>
+</dt></dl></dl><dl COMPACT><dd>Default is same as input.</dd></dl><dt><b>matrix, m</b>
 </dt><dd>Set the colorspace matrix. 
 
  Possible value are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>input</i>
-</dt><dd></dd><dt><i>709</i>
-</dt><dd></dd><dt><i>unspecified</i>
-</dt><dd></dd><dt><i>470bg</i>
-</dt><dd></dd><dt><i>170m</i>
-</dt><dd></dd><dt><i>2020_ncl</i>
-</dt><dd></dd><dt><i>2020_cl</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is same as input.</dd></dl><dt><b>rangein, rin</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>input</i>
+</dt><dt><i>709</i>
+</dt><dt><i>unspecified</i>
+</dt><dt><i>470bg</i>
+</dt><dt><i>170m</i>
+</dt><dt><i>2020_ncl</i>
+</dt><dt><i>2020_cl</i>
+</dt></dl></dl><dl COMPACT><dd>Default is same as input.</dd></dl><dt><b>rangein, rin</b>
 </dt><dd>Set the input color range. 
 
  Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>input</i>
-</dt><dd></dd><dt><i>limited</i>
-</dt><dd></dd><dt><i>full</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is same as input.</dd></dl><dt><b>primariesin, pin</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>input</i>
+</dt><dt><i>limited</i>
+</dt><dt><i>full</i>
+</dt></dl></dl><dl COMPACT><dd>Default is same as input.</dd></dl><dt><b>primariesin, pin</b>
 </dt><dd>Set the input color primaries. 
 
  Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>input</i>
-</dt><dd></dd><dt><i>709</i>
-</dt><dd></dd><dt><i>unspecified</i>
-</dt><dd></dd><dt><i>170m</i>
-</dt><dd></dd><dt><i>240m</i>
-</dt><dd></dd><dt><i>2020</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is same as input.</dd></dl><dt><b>transferin, tin</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>input</i>
+</dt><dt><i>709</i>
+</dt><dt><i>unspecified</i>
+</dt><dt><i>170m</i>
+</dt><dt><i>240m</i>
+</dt><dt><i>2020</i>
+</dt></dl></dl><dl COMPACT><dd>Default is same as input.</dd></dl><dt><b>transferin, tin</b>
 </dt><dd>Set the input transfer characteristics. 
 
  Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>input</i>
-</dt><dd></dd><dt><i>709</i>
-</dt><dd></dd><dt><i>unspecified</i>
-</dt><dd></dd><dt><i>601</i>
-</dt><dd></dd><dt><i>linear</i>
-</dt><dd></dd><dt><i>2020_10</i>
-</dt><dd></dd><dt><i>2020_12</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is same as input.</dd></dl><dt><b>matrixin, min</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>input</i>
+</dt><dt><i>709</i>
+</dt><dt><i>unspecified</i>
+</dt><dt><i>601</i>
+</dt><dt><i>linear</i>
+</dt><dt><i>2020_10</i>
+</dt><dt><i>2020_12</i>
+</dt></dl></dl><dl COMPACT><dd>Default is same as input.</dd></dl><dt><b>matrixin, min</b>
 </dt><dd>Set the input colorspace matrix. 
 
  Possible value are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>input</i>
-</dt><dd></dd><dt><i>709</i>
-</dt><dd></dd><dt><i>unspecified</i>
-</dt><dd></dd><dt><i>470bg</i>
-</dt><dd></dd><dt><i>170m</i>
-</dt><dd></dd><dt><i>2020_ncl</i>
-</dt><dd></dd><dt><i>2020_cl</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>chromal, c</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>input</i>
+</dt><dt><i>709</i>
+</dt><dt><i>unspecified</i>
+</dt><dt><i>470bg</i>
+</dt><dt><i>170m</i>
+</dt><dt><i>2020_ncl</i>
+</dt><dt><i>2020_cl</i>
+</dt></dl></dl><dl COMPACT></dl><dt><b>chromal, c</b>
 </dt><dd>Set the output chroma location. 
 
  Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>input</i>
-</dt><dd></dd><dt><i>left</i>
-</dt><dd></dd><dt><i>center</i>
-</dt><dd></dd><dt><i>topleft</i>
-</dt><dd></dd><dt><i>top</i>
-</dt><dd></dd><dt><i>bottomleft</i>
-</dt><dd></dd><dt><i>bottom</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>chromalin, cin</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>input</i>
+</dt><dt><i>left</i>
+</dt><dt><i>center</i>
+</dt><dt><i>topleft</i>
+</dt><dt><i>top</i>
+</dt><dt><i>bottomleft</i>
+</dt><dt><i>bottom</i>
+</dt></dl></dl><dl COMPACT></dl><dt><b>chromalin, cin</b>
 </dt><dd>Set the input chroma location. 
 
  Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><i>input</i>
-</dt><dd></dd><dt><i>left</i>
-</dt><dd></dd><dt><i>center</i>
-</dt><dd></dd><dt><i>topleft</i>
-</dt><dd></dd><dt><i>top</i>
-</dt><dd></dd><dt><i>bottomleft</i>
-</dt><dd></dd><dt><i>bottom</i>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>npl</b>
+</dd><dl COMPACT><dl COMPACT><dt><i>input</i>
+</dt><dt><i>left</i>
+</dt><dt><i>center</i>
+</dt><dt><i>topleft</i>
+</dt><dt><i>top</i>
+</dt><dt><i>bottomleft</i>
+</dt><dt><i>bottom</i>
+</dt></dl></dl><dl COMPACT></dl><dt><b>npl</b>
 </dt><dd>Set the nominal peak luminance.</dd></dl>
  
 
  The values of the <b>w</b> and <b>h</b> options are expressions containing the following constants:
 <dl COMPACT><dt><i>in_w</i>
-</dt><dd></dd><dt><i>in_h</i>
+</dt><dt><i>in_h</i>
 </dt><dd>The input width and height
 </dd><dt><i>iw</i>
-</dt><dd></dd><dt><i>ih</i>
+</dt><dt><i>ih</i>
 </dt><dd>These are the same as <i>in_w</i> and <i>in_h</i>.
 </dd><dt><i>out_w</i>
-</dt><dd></dd><dt><i>out_h</i>
+</dt><dt><i>out_h</i>
 </dt><dd>The output (scaled) width and height
 </dd><dt><i>ow</i>
-</dt><dd></dd><dt><i>oh</i>
+</dt><dt><i>oh</i>
 </dt><dd>These are the same as <i>out_w</i> and <i>out_h</i>
 </dd><dt><i>a</i>
 </dt><dd>The same as <i>iw</i> / <i>ih</i>
@@ -14771,10 +14772,10 @@ ffserver - ffserver video server
 </dd><dt><i>dar</i>
 </dt><dd>The input display aspect ratio. Calculated from <tt>&quot;(iw / ih) * sar&quot;</tt>.
 </dd><dt><i>hsub</i>
-</dt><dd></dd><dt><i>vsub</i>
+</dt><dt><i>vsub</i>
 </dt><dd>horizontal and vertical input chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><i>ohsub</i>
-</dt><dd></dd><dt><i>ovsub</i>
+</dt><dt><i>ovsub</i>
 </dt><dd>horizontal and vertical output chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd></dl><h2>Video Sources</h2>Below is a description of the currently available video sources.
 <h3>buffer</h3>Buffer video frames, and make them available to the filter chain. 
 
@@ -14884,7 +14885,7 @@ ffserver - ffserver video server
 </dd><dt><b>inner</b>
 </dt><dd>Set the inner coloring mode, that is the algorithm used to draw the Mandelbrot fractal internal region. 
  It shall assume one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>black</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>black</b>
 </dt><dd>Set black mode.
 </dd><dt><b>convergence</b>
 </dt><dd>Show time until convergence.
@@ -14897,7 +14898,7 @@ ffserver - ffserver video server
 </dt><dd>Set the maximum of iterations performed by the rendering algorithm. Default value is 7189.
 </dd><dt><b>outer</b>
 </dt><dd>Set outer coloring mode. It shall assume one of following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>iteration_count</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>iteration_count</b>
 </dt><dd>Set iteration cound mode.
 </dd><dt><b>normalized_iteration_count</b>
 </dt><dd>set normalized iteration count mode.</dd></dl></dl><dl COMPACT><dd>Default value is <i>normalized_iteration_count</i>.</dd></dl><dt><b>rate, r</b>
@@ -14921,18 +14922,18 @@ ffserver - ffserver video server
  If not specified, or the expressed duration is negative, the video is supposed to be generated forever.
 </dd><dt><b>test, t</b>
 </dt><dd>Set the number or the name of the test to perform. Supported tests are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>dc_luma</b>
-</dt><dd></dd><dt><b>dc_chroma</b>
-</dt><dd></dd><dt><b>freq_luma</b>
-</dt><dd></dd><dt><b>freq_chroma</b>
-</dt><dd></dd><dt><b>amp_luma</b>
-</dt><dd></dd><dt><b>amp_chroma</b>
-</dt><dd></dd><dt><b>cbp</b>
-</dt><dd></dd><dt><b>mv</b>
-</dt><dd></dd><dt><b>ring1</b>
-</dt><dd></dd><dt><b>ring2</b>
-</dt><dd></dd><dt><b>all</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default value is ``all'', which will cycle through the list of all tests.</dd></dl></dl>
+</dd><dl COMPACT><dl COMPACT><dt><b>dc_luma</b>
+</dt><dt><b>dc_chroma</b>
+</dt><dt><b>freq_luma</b>
+</dt><dt><b>freq_chroma</b>
+</dt><dt><b>amp_luma</b>
+</dt><dt><b>amp_chroma</b>
+</dt><dt><b>cbp</b>
+</dt><dt><b>mv</b>
+</dt><dt><b>ring1</b>
+</dt><dt><b>ring2</b>
+</dt><dt><b>all</b>
+</dt></dl></dl><dl COMPACT><dd>Default value is ``all'', which will cycle through the list of all tests.</dd></dl></dl>
  
 
  Some examples: 
@@ -15082,7 +15083,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>dmode</b>
 </dt><dd>Specify how histogram is calculated. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>single</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>single</b>
 </dt><dd>Use single histogram for all channels.
 </dd><dt><b>separate</b>
 </dt><dd>Use separate histogram for each channel.</dd></dl></dl><dl COMPACT><dd>Default is <tt>&quot;single&quot;</tt>.</dd></dl><dt><b>rate, r</b>
@@ -15093,7 +15094,7 @@ ffserver - ffserver video server
 </dt><dd>Set display scale. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>log</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>log</b>
 </dt><dd>logarithmic
 </dd><dt><b>sqrt</b>
 </dt><dd>square root
@@ -15106,7 +15107,7 @@ ffserver - ffserver video server
 </dt><dd>Set amplitude scale. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>log</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>log</b>
 </dt><dd>logarithmic
 </dd><dt><b>lin</b>
 </dt><dd>linear</dd></dl></dl><dl COMPACT><dd>Default is <tt>&quot;log&quot;</tt>.</dd></dl><dt><b>acount</b>
@@ -15117,7 +15118,7 @@ ffserver - ffserver video server
 </dt><dd>Set sonogram sliding. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>replace</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>replace</b>
 </dt><dd>replace old rows with new ones.
 </dd><dt><b>scroll</b>
 </dt><dd>scroll from top to bottom.</dd></dl></dl><dl COMPACT><dd>Default is <tt>&quot;replace&quot;</tt>.</dd></dl></dl><h3>aphasemeter</h3>Convert input audio to a video output, displaying the audio phase. 
@@ -15128,8 +15129,8 @@ ffserver - ffserver video server
 </dd><dt><b>size, s</b>
 </dt><dd>Set the video size for the output. For the syntax of this option, check the <b>``Video size'' section in the ffmpeg-utils manual</b>. Default value is <tt>&quot;800x400&quot;</tt>.
 </dd><dt><b>rc</b>
-</dt><dd></dd><dt><b>gc</b>
-</dt><dd></dd><dt><b>bc</b>
+</dt><dt><b>gc</b>
+</dt><dt><b>bc</b>
 </dt><dd>Specify the red, green, blue contrast. Default values are <tt>2</tt>, <tt>7</tt> and <tt>1</tt>. Allowed range is <tt>&quot;[0, 255]&quot;</tt>.
 </dd><dt><b>mpc</b>
 </dt><dd>Set color which will be used for drawing median phase. If color is <tt>&quot;none&quot;</tt> which is default, no median phase value will be drawn.
@@ -15146,7 +15147,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>mode, m</b>
 </dt><dd>Set the vectorscope mode. 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>lissajous</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>lissajous</b>
 </dt><dd>Lissajous rotated by 45 degrees.
 </dd><dt><b>lissajous_xy</b>
 </dt><dd>Same as above but not rotated.
@@ -15156,14 +15157,14 @@ ffserver - ffserver video server
 </dd><dt><b>rate, r</b>
 </dt><dd>Set the output frame rate. Default value is <tt>25</tt>.
 </dd><dt><b>rc</b>
-</dt><dd></dd><dt><b>gc</b>
-</dt><dd></dd><dt><b>bc</b>
-</dt><dd></dd><dt><b>ac</b>
+</dt><dt><b>gc</b>
+</dt><dt><b>bc</b>
+</dt><dt><b>ac</b>
 </dt><dd>Specify the red, green, blue and alpha contrast. Default values are <tt>40</tt>, <tt>160</tt>, <tt>80</tt> and <tt>255</tt>. Allowed range is <tt>&quot;[0, 255]&quot;</tt>.
 </dd><dt><b>rf</b>
-</dt><dd></dd><dt><b>gf</b>
-</dt><dd></dd><dt><b>bf</b>
-</dt><dd></dd><dt><b>af</b>
+</dt><dt><b>gf</b>
+</dt><dt><b>bf</b>
+</dt><dt><b>af</b>
 </dt><dd>Specify the red, green, blue and alpha fade. Default values are <tt>15</tt>, <tt>10</tt>, <tt>5</tt> and <tt>5</tt>. Allowed range is <tt>&quot;[0, 255]&quot;</tt>.
 </dd><dt><b>zoom</b>
 </dt><dd>Set the zoom factor. Default value is <tt>1</tt>. Allowed range is <tt>&quot;[0, 10]&quot;</tt>. Values lower than <i>1</i> will auto adjust zoom factor to maximal possible value.
@@ -15171,21 +15172,21 @@ ffserver - ffserver video server
 </dt><dd>Set the vectorscope drawing mode. 
 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>dot</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>dot</b>
 </dt><dd>Draw dot for each sample.
 </dd><dt><b>line</b>
 </dt><dd>Draw line between previous and current sample.</dd></dl></dl><dl COMPACT><dd>Default value is <b>dot</b>.</dd></dl><dt><b>scale</b>
 </dt><dd>Specify amplitude scale of audio samples. 
 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>lin</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>lin</b>
 </dt><dd>Linear.
 </dd><dt><b>sqrt</b>
 </dt><dd>Square root.
 </dd><dt><b>cbrt</b>
 </dt><dd>Cubic root.
 </dd><dt><b>log</b>
-</dt><dd>Logarithmic.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>Logarithmic.</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  <i>Examples</i>
@@ -15198,10 +15199,10 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>action</b>
 </dt><dd>Start or stop a timer. 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>start</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>start</b>
 </dt><dd>Get the current time, set it as frame metadata (using the key <tt>&quot;lavfi.bench.start_time&quot;</tt>), and forward the frame to the next filter.
 </dd><dt><b>stop</b>
-</dt><dd>Get the current time and fetch the <tt>&quot;lavfi.bench.start_time&quot;</tt> metadata from the input frame metadata to get the time difference. Time difference, average, maximum and minimum time (respectively <tt>&quot;t&quot;</tt>, <tt>&quot;avg&quot;</tt>, <tt>&quot;max&quot;</tt> and <tt>&quot;min&quot;</tt>) are then printed. The timestamps are expressed in seconds.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>Get the current time and fetch the <tt>&quot;lavfi.bench.start_time&quot;</tt> metadata from the input frame metadata to get the time difference. Time difference, average, maximum and minimum time (respectively <tt>&quot;t&quot;</tt>, <tt>&quot;avg&quot;</tt>, <tt>&quot;max&quot;</tt> and <tt>&quot;min&quot;</tt>) are then printed. The timestamps are expressed in seconds.</dd></dl></dl><dl COMPACT></dl></dl>
  
 
  <i>Examples</i>
@@ -15272,14 +15273,14 @@ ffserver - ffserver video server
 </dd><dt><b>mode</b>
 </dt><dd>Set graph mode. 
  Available values for mode is:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>bar</b>
-</dt><dd></dd><dt><b>dot</b>
-</dt><dd></dd><dt><b>line</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is <tt>&quot;line&quot;</tt>.</dd></dl><dt><b>slide</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>bar</b>
+</dt><dt><b>dot</b>
+</dt><dt><b>line</b>
+</dt></dl></dl><dl COMPACT><dd>Default is <tt>&quot;line&quot;</tt>.</dd></dl><dt><b>slide</b>
 </dt><dd>Set slide mode. 
 
  Available values for slide is:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>frame</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>frame</b>
 </dt><dd>Draw new frame when right border is reached.
 </dd><dt><b>replace</b>
 </dt><dd>Replace old columns with new ones.
@@ -15292,7 +15293,7 @@ ffserver - ffserver video server
 </dt><dd>Set size of graph video. For the syntax of this option, check the <b>``Video size'' section in the ffmpeg-utils manual</b>. The default value is <tt>&quot;900x256&quot;</tt>. 
 
  The foreground color expressions can use the following variables:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>MIN</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>MIN</b>
 </dt><dd>Minimal value of metadata value.
 </dd><dt><b>MAX</b>
 </dt><dd>Maximal value of metadata value.
@@ -15323,21 +15324,21 @@ ffserver - ffserver video server
 </dd><dt><b>framelog</b>
 </dt><dd>Force the frame logging level. 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>info</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>info</b>
 </dt><dd>information logging level
 </dd><dt><b>verbose</b>
 </dt><dd>verbose logging level</dd></dl></dl><dl COMPACT><dd>By default, the logging level is set to <i>info</i>. If the <b>video</b> or the <b>metadata</b> options are set, it switches to <i>verbose</i>.</dd></dl><dt><b>peak</b>
 </dt><dd>Set peak mode(s). 
 
  Available modes can be cumulated (the option is a <tt>&quot;flag&quot;</tt> type). Possible values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
 </dt><dd>Disable any peak mode (default).
 </dd><dt><b>sample</b>
 </dt><dd>Enable sample-peak mode. 
  Simple peak mode looking for the higher sample value. It logs a message for sample-peak (identified by <tt>&quot;SPK&quot;</tt>).
 </dd><dt><b>true</b>
 </dt><dd>Enable true-peak mode. 
- If enabled, the peak lookup is done on an over-sampled version of the input stream for better peak accuracy. It logs a message for true-peak. (identified by <tt>&quot;TPK&quot;</tt>) and true-peak per frame (identified by <tt>&quot;FTPK&quot;</tt>). This mode requires a build with <tt>&quot;libswresample&quot;</tt>.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>dualmono</b>
+ If enabled, the peak lookup is done on an over-sampled version of the input stream for better peak accuracy. It logs a message for true-peak. (identified by <tt>&quot;TPK&quot;</tt>) and true-peak per frame (identified by <tt>&quot;FTPK&quot;</tt>). This mode requires a build with <tt>&quot;libswresample&quot;</tt>.</dd></dl></dl><dl COMPACT></dl><dt><b>dualmono</b>
 </dt><dd>Treat mono input files as ``dual mono''. If a mono file is intended for playback on a stereo system, its EBU R128 measurement will be perceptually incorrect. If set to <tt>&quot;true&quot;</tt>, this option will compensate for this effect. Multi-channel input files are not affected by this option.
 </dd><dt><b>panlaw</b>
 </dt><dd>Set a specific pan law to be used for the measurement of dual mono files. This parameter is optional, and has a default value of -3.01dB.</dd></dl>
@@ -15378,7 +15379,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>mode</b>
 </dt><dd>Set mode of operation of the filter. 
  Can be one of the following:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>select</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>select</b>
 </dt><dd>If both <tt>&quot;value&quot;</tt> and <tt>&quot;key&quot;</tt> is set, select frames which have such metadata. If only <tt>&quot;key&quot;</tt> is set, select every frame that has such key in metadata.
 </dd><dt><b>add</b>
 </dt><dd>Add new metadata <tt>&quot;key&quot;</tt> and <tt>&quot;value&quot;</tt>. If key is already available do nothing.
@@ -15387,7 +15388,7 @@ ffserver - ffserver video server
 </dd><dt><b>delete</b>
 </dt><dd>If <tt>&quot;value&quot;</tt> is set, delete only keys that have such value. Otherwise, delete key. If <tt>&quot;key&quot;</tt> is not set, delete all metadata values in the frame.
 </dd><dt><b>print</b>
-</dt><dd>Print key and its value if metadata was found. If <tt>&quot;key&quot;</tt> is not set print all metadata values available in frame.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>key</b>
+</dt><dd>Print key and its value if metadata was found. If <tt>&quot;key&quot;</tt> is not set print all metadata values available in frame.</dd></dl></dl><dl COMPACT></dl><dt><b>key</b>
 </dt><dd>Set key used with all modes. Must be set for all modes except <tt>&quot;print&quot;</tt> and <tt>&quot;delete&quot;</tt>.
 </dd><dt><b>value</b>
 </dt><dd>Set metadata value which will be used. This option is mandatory for <tt>&quot;modify&quot;</tt> and <tt>&quot;add&quot;</tt> mode.
@@ -15395,7 +15396,7 @@ ffserver - ffserver video server
 </dt><dd>Which function to use when comparing metadata value and <tt>&quot;value&quot;</tt>. 
 
  Can be one of following:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>same_str</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>same_str</b>
 </dt><dd>Values are interpreted as strings, returns true if metadata value is same as <tt>&quot;value&quot;</tt>.
 </dd><dt><b>starts_with</b>
 </dt><dd>Values are interpreted as strings, returns true if metadata value starts with the <tt>&quot;value&quot;</tt> option string.
@@ -15406,12 +15407,12 @@ ffserver - ffserver video server
 </dd><dt><b>greater</b>
 </dt><dd>Values are interpreted as floats, returns true if metadata value is greater than <tt>&quot;value&quot;</tt>.
 </dd><dt><b>expr</b>
-</dt><dd>Values are interpreted as floats, returns true if expression from option <tt>&quot;expr&quot;</tt> evaluates to true.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>expr</b>
+</dt><dd>Values are interpreted as floats, returns true if expression from option <tt>&quot;expr&quot;</tt> evaluates to true.</dd></dl></dl><dl COMPACT></dl><dt><b>expr</b>
 </dt><dd>Set expression which is used when <tt>&quot;function&quot;</tt> is set to <tt>&quot;expr&quot;</tt>. The expression is evaluated through the eval API and can contain the following constants:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>VALUE1</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>VALUE1</b>
 </dt><dd>Float representation of <tt>&quot;value&quot;</tt> from metadata key.
 </dd><dt><b>VALUE2</b>
-</dt><dd>Float representation of <tt>&quot;value&quot;</tt> as supplied by user in <tt>&quot;value&quot;</tt> option.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>file</b>
+</dt><dd>Float representation of <tt>&quot;value&quot;</tt> as supplied by user in <tt>&quot;value&quot;</tt> option.</dd></dl></dl><dl COMPACT></dl><dt><b>file</b>
 </dt><dd>If specified in <tt>&quot;print&quot;</tt> mode, output is written to the named file. Instead of plain filename any writable url can be specified. Filename ``-'' is a shorthand for standard output. If <tt>&quot;file&quot;</tt> option is not set, output is written to the log with AV_LOG_INFO loglevel.</dd></dl>
  
 
@@ -15430,7 +15431,7 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>mode</b>
 </dt><dd>Select the permissions mode. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>none</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>none</b>
 </dt><dd>Do nothing. This is the default.
 </dd><dt><b>ro</b>
 </dt><dd>Set all the output frames read-only.
@@ -15439,7 +15440,7 @@ ffserver - ffserver video server
 </dd><dt><b>toggle</b>
 </dt><dd>Make the frame read-only if writable, and writable if read-only.
 </dd><dt><b>random</b>
-</dt><dd>Set each output frame read-only or writable randomly.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>seed</b>
+</dt><dd>Set each output frame read-only or writable randomly.</dd></dl></dl><dl COMPACT></dl><dt><b>seed</b>
 </dt><dd>Set the seed for the <i>random</i> mode, must be an integer included between <tt>0</tt> and <tt>&quot;UINT32_MAX&quot;</tt>. If not specified, or if explicitly set to <tt>&quot;-1&quot;</tt>, the filter will try to use a good random seed on a best effort basis.</dd></dl>
  
 
@@ -15487,21 +15488,21 @@ ffserver - ffserver video server
 </dt><dd>The time of the first video frame in the video. It's NAN if undefined.
 </dd><dt><b>pict_type</b> <i>(video only)</i>
 </dt><dd>The type of the filtered frame. It can assume one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>I</b>
-</dt><dd></dd><dt><b>P</b>
-</dt><dd></dd><dt><b>B</b>
-</dt><dd></dd><dt><b>S</b>
-</dt><dd></dd><dt><b>SI</b>
-</dt><dd></dd><dt><b>SP</b>
-</dt><dd></dd><dt><b>BI</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>interlace_type</b> <i>(video only)</i>
+</dd><dl COMPACT><dl COMPACT><dt><b>I</b>
+</dt><dt><b>P</b>
+</dt><dt><b>B</b>
+</dt><dt><b>S</b>
+</dt><dt><b>SI</b>
+</dt><dt><b>SP</b>
+</dt><dt><b>BI</b>
+</dt></dl></dl><dl COMPACT></dl><dt><b>interlace_type</b> <i>(video only)</i>
 </dt><dd>The frame interlace type. It can assume one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>PROGRESSIVE</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>PROGRESSIVE</b>
 </dt><dd>The frame is progressive (not interlaced).
 </dd><dt><b>TOPFIRST</b>
 </dt><dd>The frame is top-field-first.
 </dd><dt><b>BOTTOMFIRST</b>
-</dt><dd>The frame is bottom-field-first.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>consumed_sample_n</b> <i>(audio only)</i>
+</dt><dd>The frame is bottom-field-first.</dd></dl></dl><dl COMPACT></dl><dt><b>consumed_sample_n</b> <i>(audio only)</i>
 </dt><dd>the number of selected samples before the current frame
 </dd><dt><b>samples_n</b> <i>(audio only)</i>
 </dt><dd>the number of samples in the current frame
@@ -15722,7 +15723,7 @@ ffserver - ffserver video server
 </dt><dd>Set the fullhd resolution. This option is deprecated, use <i>size</i>, <i>s</i> instead. Default value is <tt>1</tt>.
 </dd><dt><b>sono_v, volume</b>
 </dt><dd>Specify the sonogram volume expression. It can contain variables:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>bar_v</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>bar_v</b>
 </dt><dd>the <i>bar_v</i> evaluated expression
 </dd><dt><b>frequency, freq, f</b>
 </dt><dd>the frequency where it is evaluated
@@ -15735,7 +15736,7 @@ ffserver - ffserver video server
 </dd><dt><b>c_weighting(f)</b>
 </dt><dd>C-weighting of equal loudness.</dd></dl></dl><dl COMPACT><dd>Default value is <tt>16</tt>.</dd></dl><dt><b>bar_v, volume2</b>
 </dt><dd>Specify the bargraph volume expression. It can contain variables:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>sono_v</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>sono_v</b>
 </dt><dd>the <i>sono_v</i> evaluated expression
 </dd><dt><b>frequency, freq, f</b>
 </dt><dd>the frequency where it is evaluated
@@ -15764,7 +15765,7 @@ ffserver - ffserver video server
 </dt><dd>This option is deprecated and ignored.
 </dd><dt><b>tlength</b>
 </dt><dd>Specify the transform length in time domain. Use this option to control accuracy trade-off between time domain and frequency domain at every frequency sample. It can contain variables:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>frequency, freq, f</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>frequency, freq, f</b>
 </dt><dd>the frequency where it is evaluated
 </dd><dt><b>timeclamp, tc</b>
 </dt><dd>the value of <i>timeclamp</i> option.</dd></dl></dl><dl COMPACT><dd>Default value is <tt>&quot;384*tc/(384+tc*f)&quot;</tt>.</dd></dl><dt><b>count</b>
@@ -15777,7 +15778,7 @@ ffserver - ffserver video server
 </dt><dd>Specify fontconfig pattern. This has lower priority than <i>fontfile</i>. The : in the pattern may be replaced by | to avoid unnecessary escaping.
 </dd><dt><b>fontcolor</b>
 </dt><dd>Specify font color expression. This is arithmetic expression that should return integer value 0xRRGGBB. It can contain variables:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>frequency, freq, f</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>frequency, freq, f</b>
 </dt><dd>the frequency where it is evaluated
 </dd><dt><b>timeclamp, tc</b>
 </dt><dd>the value of <i>timeclamp</i> option</dd></dl></dl><dl COMPACT><dd>and functions:
@@ -15790,7 +15791,7 @@ ffserver - ffserver video server
 </dt><dd>Enable/disable drawing text to the axis. If it is set to <tt>0</tt>, drawing to the axis is disabled, ignoring <i>fontfile</i> and <i>axisfile</i> option. Default value is <tt>1</tt>.
 </dd><dt><b>csp</b>
 </dt><dd>Set colorspace. The accepted values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>unspecified</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>unspecified</b>
 </dt><dd>Unspecified (default)
 </dd><dt><b>bt709</b>
 </dt><dd>BT.709
@@ -15803,7 +15804,7 @@ ffserver - ffserver video server
 </dd><dt><b>smpte240m</b>
 </dt><dd>SMPTE-240M
 </dd><dt><b>bt2020ncl</b>
-</dt><dd>BT.2020 with non-constant luminance</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>cscheme</b>
+</dt><dd>BT.2020 with non-constant luminance</dd></dl></dl><dl COMPACT></dl><dt><b>cscheme</b>
 </dt><dd>Set spectrogram color scheme. This is list of floating point values with format <tt>&quot;left_r|left_g|left_b|right_r|right_g|right_b&quot;</tt>. The default is <tt>&quot;1|0.5|0|0|0.5|1&quot;</tt>.</dd></dl>
  
 
@@ -15842,14 +15843,14 @@ ffserver - ffserver video server
 </dd><dt><b>mode</b>
 </dt><dd>Set display mode. This set how each frequency bin will be represented. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>line</b>
-</dt><dd></dd><dt><b>bar</b>
-</dt><dd></dd><dt><b>dot</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is <tt>&quot;bar&quot;</tt>.</dd></dl><dt><b>ascale</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>line</b>
+</dt><dt><b>bar</b>
+</dt><dt><b>dot</b>
+</dt></dl></dl><dl COMPACT><dd>Default is <tt>&quot;bar&quot;</tt>.</dd></dl><dt><b>ascale</b>
 </dt><dd>Set amplitude scale. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>lin</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>lin</b>
 </dt><dd>Linear scale.
 </dd><dt><b>sqrt</b>
 </dt><dd>Square root scale.
@@ -15860,7 +15861,7 @@ ffserver - ffserver video server
 </dt><dd>Set frequency scale. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>lin</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>lin</b>
 </dt><dd>Linear scale.
 </dd><dt><b>log</b>
 </dt><dd>Logarithmic scale.
@@ -15869,43 +15870,43 @@ ffserver - ffserver video server
 </dt><dd>Set window size. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>w16</b>
-</dt><dd></dd><dt><b>w32</b>
-</dt><dd></dd><dt><b>w64</b>
-</dt><dd></dd><dt><b>w128</b>
-</dt><dd></dd><dt><b>w256</b>
-</dt><dd></dd><dt><b>w512</b>
-</dt><dd></dd><dt><b>w1024</b>
-</dt><dd></dd><dt><b>w2048</b>
-</dt><dd></dd><dt><b>w4096</b>
-</dt><dd></dd><dt><b>w8192</b>
-</dt><dd></dd><dt><b>w16384</b>
-</dt><dd></dd><dt><b>w32768</b>
-</dt><dd></dd><dt><b>w65536</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is <tt>&quot;w2048&quot;</tt></dd></dl><dt><b>win_func</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>w16</b>
+</dt><dt><b>w32</b>
+</dt><dt><b>w64</b>
+</dt><dt><b>w128</b>
+</dt><dt><b>w256</b>
+</dt><dt><b>w512</b>
+</dt><dt><b>w1024</b>
+</dt><dt><b>w2048</b>
+</dt><dt><b>w4096</b>
+</dt><dt><b>w8192</b>
+</dt><dt><b>w16384</b>
+</dt><dt><b>w32768</b>
+</dt><dt><b>w65536</b>
+</dt></dl></dl><dl COMPACT><dd>Default is <tt>&quot;w2048&quot;</tt></dd></dl><dt><b>win_func</b>
 </dt><dd>Set windowing function. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>rect</b>
-</dt><dd></dd><dt><b>bartlett</b>
-</dt><dd></dd><dt><b>hanning</b>
-</dt><dd></dd><dt><b>hamming</b>
-</dt><dd></dd><dt><b>blackman</b>
-</dt><dd></dd><dt><b>welch</b>
-</dt><dd></dd><dt><b>flattop</b>
-</dt><dd></dd><dt><b>bharris</b>
-</dt><dd></dd><dt><b>bnuttall</b>
-</dt><dd></dd><dt><b>bhann</b>
-</dt><dd></dd><dt><b>sine</b>
-</dt><dd></dd><dt><b>nuttall</b>
-</dt><dd></dd><dt><b>lanczos</b>
-</dt><dd></dd><dt><b>gauss</b>
-</dt><dd></dd><dt><b>tukey</b>
-</dt><dd></dd><dt><b>dolph</b>
-</dt><dd></dd><dt><b>cauchy</b>
-</dt><dd></dd><dt><b>parzen</b>
-</dt><dd></dd><dt><b>poisson</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is <tt>&quot;hanning&quot;</tt>.</dd></dl><dt><b>overlap</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>rect</b>
+</dt><dt><b>bartlett</b>
+</dt><dt><b>hanning</b>
+</dt><dt><b>hamming</b>
+</dt><dt><b>blackman</b>
+</dt><dt><b>welch</b>
+</dt><dt><b>flattop</b>
+</dt><dt><b>bharris</b>
+</dt><dt><b>bnuttall</b>
+</dt><dt><b>bhann</b>
+</dt><dt><b>sine</b>
+</dt><dt><b>nuttall</b>
+</dt><dt><b>lanczos</b>
+</dt><dt><b>gauss</b>
+</dt><dt><b>tukey</b>
+</dt><dt><b>dolph</b>
+</dt><dt><b>cauchy</b>
+</dt><dt><b>parzen</b>
+</dt><dt><b>poisson</b>
+</dt></dl></dl><dl COMPACT><dd>Default is <tt>&quot;hanning&quot;</tt>.</dd></dl><dt><b>overlap</b>
 </dt><dd>Set window overlap. In range <tt>&quot;[0, 1]&quot;</tt>. Default is <tt>1</tt>, which means optimal overlap for selected window function will be picked.
 </dd><dt><b>averaging</b>
 </dt><dd>Set time averaging. Setting this to 0 will display current maximal peaks. Default is <tt>1</tt>, which means time averaging is disabled.
@@ -15915,9 +15916,9 @@ ffserver - ffserver video server
 </dt><dd>Set channel display mode. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>combined</b>
-</dt><dd></dd><dt><b>separate</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default is <tt>&quot;combined&quot;</tt>.</dd></dl><dt><b>minamp</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>combined</b>
+</dt><dt><b>separate</b>
+</dt></dl></dl><dl COMPACT><dd>Default is <tt>&quot;combined&quot;</tt>.</dd></dl><dt><b>minamp</b>
 </dt><dd>Set minimum amplitude used in <tt>&quot;log&quot;</tt> amplitude scaler.</dd></dl><h3>showspectrum</h3>Convert input audio to a video output, representing the audio frequency spectrum. 
 
  The filter accepts the following options:
@@ -15926,7 +15927,7 @@ ffserver - ffserver video server
 </dd><dt><b>slide</b>
 </dt><dd>Specify how the spectrum should slide along the window. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>replace</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>replace</b>
 </dt><dd>the samples start again on the left when they reach the right
 </dd><dt><b>scroll</b>
 </dt><dd>the samples scroll from right to left
@@ -15937,14 +15938,14 @@ ffserver - ffserver video server
 </dt><dd>Specify display mode. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>combined</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>combined</b>
 </dt><dd>all channels are displayed in the same row
 </dd><dt><b>separate</b>
 </dt><dd>all channels are displayed in separate rows</dd></dl></dl><dl COMPACT><dd>Default value is <b>combined</b>.</dd></dl><dt><b>color</b>
 </dt><dd>Specify display color mode. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>channel</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>channel</b>
 </dt><dd>each channel is displayed in a separate color
 </dd><dt><b>intensity</b>
 </dt><dd>each channel is displayed using the same color scheme
@@ -15965,7 +15966,7 @@ ffserver - ffserver video server
 </dt><dd>Specify scale used for calculating intensity color values. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>lin</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>lin</b>
 </dt><dd>linear
 </dd><dt><b>sqrt</b>
 </dt><dd>square root, default
@@ -15982,27 +15983,27 @@ ffserver - ffserver video server
 </dt><dd>Set window function. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>rect</b>
-</dt><dd></dd><dt><b>bartlett</b>
-</dt><dd></dd><dt><b>hann</b>
-</dt><dd></dd><dt><b>hanning</b>
-</dt><dd></dd><dt><b>hamming</b>
-</dt><dd></dd><dt><b>blackman</b>
-</dt><dd></dd><dt><b>welch</b>
-</dt><dd></dd><dt><b>flattop</b>
-</dt><dd></dd><dt><b>bharris</b>
-</dt><dd></dd><dt><b>bnuttall</b>
-</dt><dd></dd><dt><b>bhann</b>
-</dt><dd></dd><dt><b>sine</b>
-</dt><dd></dd><dt><b>nuttall</b>
-</dt><dd></dd><dt><b>lanczos</b>
-</dt><dd></dd><dt><b>gauss</b>
-</dt><dd></dd><dt><b>tukey</b>
-</dt><dd></dd><dt><b>dolph</b>
-</dt><dd></dd><dt><b>cauchy</b>
-</dt><dd></dd><dt><b>parzen</b>
-</dt><dd></dd><dt><b>poisson</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default value is <tt>&quot;hann&quot;</tt>.</dd></dl><dt><b>orientation</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>rect</b>
+</dt><dt><b>bartlett</b>
+</dt><dt><b>hann</b>
+</dt><dt><b>hanning</b>
+</dt><dt><b>hamming</b>
+</dt><dt><b>blackman</b>
+</dt><dt><b>welch</b>
+</dt><dt><b>flattop</b>
+</dt><dt><b>bharris</b>
+</dt><dt><b>bnuttall</b>
+</dt><dt><b>bhann</b>
+</dt><dt><b>sine</b>
+</dt><dt><b>nuttall</b>
+</dt><dt><b>lanczos</b>
+</dt><dt><b>gauss</b>
+</dt><dt><b>tukey</b>
+</dt><dt><b>dolph</b>
+</dt><dt><b>cauchy</b>
+</dt><dt><b>parzen</b>
+</dt><dt><b>poisson</b>
+</dt></dl></dl><dl COMPACT><dd>Default value is <tt>&quot;hann&quot;</tt>.</dd></dl><dt><b>orientation</b>
 </dt><dd>Set orientation of time vs frequency axis. Can be <tt>&quot;vertical&quot;</tt> or <tt>&quot;horizontal&quot;</tt>. Default is <tt>&quot;vertical&quot;</tt>.
 </dd><dt><b>overlap</b>
 </dt><dd>Set ratio of overlap window. Default value is <tt>0</tt>. When value is <tt>1</tt> overlap is set to recommended size for specific window function currently used.
@@ -16030,14 +16031,14 @@ ffserver - ffserver video server
 </dd><dt><b>mode</b>
 </dt><dd>Specify display mode. 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>combined</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>combined</b>
 </dt><dd>all channels are displayed in the same row
 </dd><dt><b>separate</b>
 </dt><dd>all channels are displayed in separate rows</dd></dl></dl><dl COMPACT><dd>Default value is <b>combined</b>.</dd></dl><dt><b>color</b>
 </dt><dd>Specify display color mode. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>channel</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>channel</b>
 </dt><dd>each channel is displayed in a separate color
 </dd><dt><b>intensity</b>
 </dt><dd>each channel is displayed using the same color scheme
@@ -16058,7 +16059,7 @@ ffserver - ffserver video server
 </dt><dd>Specify scale used for calculating intensity color values. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>lin</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>lin</b>
 </dt><dd>linear
 </dd><dt><b>sqrt</b>
 </dt><dd>square root, default
@@ -16075,27 +16076,27 @@ ffserver - ffserver video server
 </dt><dd>Set window function. 
 
  It accepts the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>rect</b>
-</dt><dd></dd><dt><b>bartlett</b>
-</dt><dd></dd><dt><b>hann</b>
-</dt><dd></dd><dt><b>hanning</b>
-</dt><dd></dd><dt><b>hamming</b>
-</dt><dd></dd><dt><b>blackman</b>
-</dt><dd></dd><dt><b>welch</b>
-</dt><dd></dd><dt><b>flattop</b>
-</dt><dd></dd><dt><b>bharris</b>
-</dt><dd></dd><dt><b>bnuttall</b>
-</dt><dd></dd><dt><b>bhann</b>
-</dt><dd></dd><dt><b>sine</b>
-</dt><dd></dd><dt><b>nuttall</b>
-</dt><dd></dd><dt><b>lanczos</b>
-</dt><dd></dd><dt><b>gauss</b>
-</dt><dd></dd><dt><b>tukey</b>
-</dt><dd></dd><dt><b>dolph</b>
-</dt><dd></dd><dt><b>cauchy</b>
-</dt><dd></dd><dt><b>parzen</b>
-</dt><dd></dd><dt><b>poisson</b>
-</dt><dd></dd></dl></dl><dl COMPACT><dd>Default value is <tt>&quot;hann&quot;</tt>.</dd></dl><dt><b>orientation</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>rect</b>
+</dt><dt><b>bartlett</b>
+</dt><dt><b>hann</b>
+</dt><dt><b>hanning</b>
+</dt><dt><b>hamming</b>
+</dt><dt><b>blackman</b>
+</dt><dt><b>welch</b>
+</dt><dt><b>flattop</b>
+</dt><dt><b>bharris</b>
+</dt><dt><b>bnuttall</b>
+</dt><dt><b>bhann</b>
+</dt><dt><b>sine</b>
+</dt><dt><b>nuttall</b>
+</dt><dt><b>lanczos</b>
+</dt><dt><b>gauss</b>
+</dt><dt><b>tukey</b>
+</dt><dt><b>dolph</b>
+</dt><dt><b>cauchy</b>
+</dt><dt><b>parzen</b>
+</dt><dt><b>poisson</b>
+</dt></dl></dl><dl COMPACT><dd>Default value is <tt>&quot;hann&quot;</tt>.</dd></dl><dt><b>orientation</b>
 </dt><dd>Set orientation of time vs frequency axis. Can be <tt>&quot;vertical&quot;</tt> or <tt>&quot;horizontal&quot;</tt>. Default is <tt>&quot;vertical&quot;</tt>.
 </dd><dt><b>gain</b>
 </dt><dd>Set scale gain for calculating intensity color values. Default value is <tt>1</tt>.
@@ -16124,12 +16125,12 @@ ffserver - ffserver video server
 </dd><dt><b>c</b>
 </dt><dd>Set volume color expression. 
  The expression can use the following variables:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>VOLUME</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>VOLUME</b>
 </dt><dd>Current max volume of channel in dB.
 </dd><dt><b>PEAK</b>
 </dt><dd>Current peak.
 </dd><dt><b>CHANNEL</b>
-</dt><dd>Current channel number, starting from 0.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>t</b>
+</dt><dd>Current channel number, starting from 0.</dd></dl></dl><dl COMPACT></dl><dt><b>t</b>
 </dt><dd>If set, displays channel names. Default is enabled.
 </dd><dt><b>v</b>
 </dt><dd>If set, displays volume values. Default is enabled.
@@ -16144,7 +16145,7 @@ ffserver - ffserver video server
 </dd><dt><b>mode</b>
 </dt><dd>Set display mode. 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>point</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>point</b>
 </dt><dd>Draw a point for each sample.
 </dd><dt><b>line</b>
 </dt><dd>Draw a vertical line for each sample.
@@ -16163,7 +16164,7 @@ ffserver - ffserver video server
 </dt><dd>Set amplitude scale. 
 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>lin</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>lin</b>
 </dt><dd>Linear.
 </dd><dt><b>log</b>
 </dt><dd>Logarithmic.
@@ -16190,7 +16191,7 @@ ffserver - ffserver video server
 </dd><dt><b>scale</b>
 </dt><dd>Set amplitude scale. 
  Available values are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>lin</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>lin</b>
 </dt><dd>Linear.
 </dd><dt><b>log</b>
 </dt><dd>Logarithmic.
@@ -16209,10 +16210,10 @@ ffserver - ffserver video server
 <dl COMPACT><dt><b>mode</b>
 </dt><dd>Set mode of operation of the filter. 
  Can be one of the following:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt><b>select</b>
+</dd><dl COMPACT><dl COMPACT><dt><b>select</b>
 </dt><dd>Select every frame with side data of <tt>&quot;type&quot;</tt>.
 </dd><dt><b>delete</b>
-</dt><dd>Delete side data of <tt>&quot;type&quot;</tt>. If <tt>&quot;type&quot;</tt> is not set, delete all side data in the frame.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>type</b>
+</dt><dd>Delete side data of <tt>&quot;type&quot;</tt>. If <tt>&quot;type&quot;</tt> is not set, delete all side data in the frame.</dd></dl></dl><dl COMPACT></dl><dt><b>type</b>
 </dt><dd>Set side data type used with all modes. Must be set for <tt>&quot;select&quot;</tt> mode. For the list of frame side data types, refer to the <tt>&quot;AVFrameSideDataType&quot;</tt> enum in <i>libavutil/frame.h</i>. For example, to choose <tt>&quot;AV_FRAME_DATA_PANSCAN&quot;</tt> side data, you must specify <tt>&quot;PANSCAN&quot;</tt>.</dd></dl><h3>spectrumsynth</h3>Sythesize audio from 2 input video spectrums, first input stream represents magnitude across time and second represents phase across time. The filter will transform from frequency domain as displayed in videos back to time domain as presented in audio output. 
 
  This filter is primarily created for reversing processed <b>showspectrum</b> filter outputs, but can synthesize sound from other spectrograms too. But in such case results are going to be poor if the phase data is not available, because in such cases phase data need to be recreated, usually its just recreated from random noise. For best results use gray only output (<tt>&quot;channel&quot;</tt> color mode in <b>showspectrum</b> filter) and <tt>&quot;log&quot;</tt> scale for magnitude video and <tt>&quot;lin&quot;</tt> scale for phase video. To produce phase, for 2nd video, use <tt>&quot;data&quot;</tt> option. Inputs videos should generally use <tt>&quot;fullframe&quot;</tt> slide mode as that saves resources needed for decoding video. 
@@ -16340,12 +16341,12 @@ ffserver - ffserver video server
  Both movie and amovie support the following commands:
 <dl COMPACT><dt><b>seek</b>
 </dt><dd>Perform seek using ``av_seek_frame''. The syntax is: seek <i>stream_index</i>|<i>timestamp</i>|<i>flags</i>
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd><i>stream_index</i>: If stream_index is -1, a default stream is selected, and <i>timestamp</i> is automatically converted from AV_TIME_BASE units to the stream specific time_base.
 </dd><dt>&bull;
 </dt><dd><i>timestamp</i>: Timestamp in AVStream.time_base units or, if no stream is specified, in AV_TIME_BASE units.
 </dd><dt>&bull;
-</dt><dd><i>flags</i>: Flags which select direction and seeking mode.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt><b>get_duration</b>
+</dt><dd><i>flags</i>: Flags which select direction and seeking mode.</dd></dl></dl><dl COMPACT></dl><dt><b>get_duration</b>
 </dt><dd>Get movie duration in AV_TIME_BASE units.</dd></dl><h2>See Also</h2><i><a HREF="/docs/linux/man/1-ffserver/">ffserver</a></i>(1), the <i>doc/ffserver.conf</i> example, <i><a HREF="/docs/linux/man/1-ffmpeg/">ffmpeg</a></i>(1), <i><a HREF="/docs/linux/man/1-ffplay/">ffplay</a></i>(1), <i><a HREF="/docs/linux/man/1-ffprobe/">ffprobe</a></i>(1), <i><a HREF="/docs/linux/man/1-ffmpeg-utils/">ffmpeg-utils</a></i>(1), <i><a HREF="/docs/linux/man/1-ffmpeg-scaler/">ffmpeg-scaler</a></i>(1), <i><a HREF="/docs/linux/man/1-ffmpeg-resampler/">ffmpeg-resampler</a></i>(1), <i><a HREF="/docs/linux/man/1-ffmpeg-codecs/">ffmpeg-codecs</a></i>(1), <i><a HREF="/docs/linux/man/1-ffmpeg-bitstream-filters/">ffmpeg-bitstream-filters</a></i>(1), <i><a HREF="/docs/linux/man/1-ffmpeg-formats/">ffmpeg-formats</a></i>(1), <i><a HREF="/docs/linux/man/1-ffmpeg-devices/">ffmpeg-devices</a></i>(1), <i><a HREF="/docs/linux/man/1-ffmpeg-protocols/">ffmpeg-protocols</a></i>(1), <i><a HREF="/docs/linux/man/1-ffmpeg-filters/">ffmpeg-filters</a></i>(1)
 <h2>Authors</h2>The FFmpeg developers. 
 

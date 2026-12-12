@@ -4,6 +4,7 @@ name: "stdtype_infooperatorstdtype_infooperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtype_infooperatorstdtype_infooperator/"
+description: "std::type_info::operator==,std::type_info::operator!= - std::type_info::operator==,std::type_info::operator!="
 ---
 
 std::type_info::operator==,std::type_info::operator!= - std::type_info::operator==,std::type_info::operator!=
@@ -32,9 +33,9 @@ const std::string &amp;profession() const
 {
     return _profession;
 } 
-&nbsp;<wbr>&nbsp;class person 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;public: std::string _profession;
+&nbsp;&nbsp;class person 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;public: std::string _profession;
 }
 ;
 void somefunc(const person &amp;p)
@@ -53,12 +54,12 @@ int main()
     somefunc(paul);
 }
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;private: std::string _name;
+&nbsp;&nbsp;&nbsp;&nbsp;private: std::string _name;
 
 }; 
-&nbsp;<wbr>&nbsp;class employee : public person 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;public: employee(std::string &amp;&amp;n, std::string &amp;&amp;p)
+&nbsp;&nbsp;class employee : public person 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public: employee(std::string &amp;&amp;n, std::string &amp;&amp;p)
     : person(std::move(n)), _profession(std::move(p))
 {
 }
@@ -66,7 +67,7 @@ const std::string &amp;profession() const
 {
     return _profession;
 } 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;private: <pre><code>std::string _profession;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private: <pre><code>std::string _profession;
 }
 ;
 void somefunc(const person &amp;p)
@@ -86,10 +87,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Paul is an employee who works in Economics
+&nbsp;&nbsp;Paul is an employee who works in Economics
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the referred type precedes referred type of another type_index 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the referred type precedes referred type of another type_index 
 before object in the implementation defined order, i.e. orders the referred types 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i> 

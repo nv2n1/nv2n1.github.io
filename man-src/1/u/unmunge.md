@@ -16,25 +16,25 @@ description: "unmunge – MUNGE credential decoder"
 <p> By default, the credential is read from stdin and the metadata and payload are written to stdout. When the metadata and payload are written to the same stream, they are separated by a blank line. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display a summary of the command-line options.</dd>
-<dt><code>-L, &#8211;license</code></dt>
+<dt><code>-L, --license</code></dt>
 <dd> Display license information.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Display version information.</dd>
-<dt><code>-i, &#8211;input </code><i>file</i></dt>
+<dt><code>-i, --input </code><i>file</i></dt>
 <dd> Input the credential from the specified file.</dd>
-<dt><code>-n, &#8211;no-output</code></dt>
+<dt><code>-n, --no-output</code></dt>
 <dd> Discard all output.</dd>
-<dt><code>-m, &#8211;metadata </code><i>file</i></dt>
+<dt><code>-m, --metadata </code><i>file</i></dt>
 <dd> Output metadata to the specified file.</dd>
-<dt><code>-o, &#8211;output </code><i>file</i></dt>
+<dt><code>-o, --output </code><i>file</i></dt>
 <dd> Output the payload to the specified file.</dd>
-<dt><code>-k, &#8211;keys </code><i>string</i></dt>
+<dt><code>-k, --keys </code><i>string</i></dt>
 <dd> Specify a subset of metadata keys to output. The keys are case-insensitive and delimited by whitespace, commas, semicolons, or periods &#8212; as long as the string is treated as a single argument by the shell (e.g., enclosed by quotes). If a subset is not specified, all available keys are selected by default.</dd>
-<dt><code>-K, &#8211;list-keys</code></dt>
+<dt><code>-K, --list-keys</code></dt>
 <dd> Display a list of metadata keys.</dd>
-<dt><code>-S, &#8211;socket </code><i>path</i></dt>
+<dt><code>-S, --socket </code><i>path</i></dt>
 <dd> Specify the local domain socket for connecting with <code>munged</code>. </dd>
 </dl>
 <h2>METADATA KEYS</h2>

@@ -22,27 +22,27 @@ inline constexpr bool is_class_v = is_class&lt;T&gt;::value; </p>
 <p>Inherited from std::integral_constant</p>
 <h2>Member constants</h2>
 <p>value true if T is a non-union class type , false otherwise<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code></p>
 <h2>Member functions</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts the object to bool, returns value<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts the object to bool, returns value<br/>
 operator bool <i>(public member function)</i> </p>
 <p>operator() returns value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i><br/>
 <i>(C++14)</i></p>
 <h2>Member types</h2>
 <p>Type Definition<br/>
 value_type bool<br/>
 type std::integral_constant&lt;bool, value&gt;</p>
 <h2>Possible implementation</h2>
-<p>&nbsp;<wbr>&nbsp;namespace detail {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template &lt;class T&gt; char test(int T::*);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct two { char c[2]; };<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template &lt;class T&gt; two test(&#8230;);<br/>
-&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;template &lt;class T&gt;<br/>
-&nbsp;<wbr>&nbsp;struct is_class : std::integral_constant&lt;bool, sizeof(detail::test&lt;T&gt;<code>(0)</code>)==1<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&amp;&amp; !std::is_union&lt;T&gt;::value&gt; {};</p>
+<p>&nbsp;&nbsp;namespace detail {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template &lt;class T&gt; char test(int T::*);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct two { char c[2]; };<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template &lt;class T&gt; two test(&#8230;);<br/>
+&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;template &lt;class T&gt;<br/>
+&nbsp;&nbsp;struct is_class : std::integral_constant&lt;bool, sizeof(detail::test&lt;T&gt;<code>(0)</code>)==1<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&amp;&amp; !std::is_union&lt;T&gt;::value&gt; {};</p>
 <h2>Example</h2>
 <p>// Run this code </p>
 <pre><code>#include &lt;iostream&gt;
@@ -67,11 +67,11 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;true<br/>
-&nbsp;<wbr>&nbsp;true<br/>
-&nbsp;<wbr>&nbsp;false<br/>
-&nbsp;<wbr>&nbsp;false</p>
+<p>&nbsp;&nbsp;true<br/>
+&nbsp;&nbsp;true<br/>
+&nbsp;&nbsp;false<br/>
+&nbsp;&nbsp;false</p>
 <h2>See also</h2>
 <p>is_union checks if a type is an union type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i> </p>

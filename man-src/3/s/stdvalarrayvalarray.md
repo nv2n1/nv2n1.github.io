@@ -4,6 +4,7 @@ name: "stdvalarrayvalarray"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdvalarrayvalarray/"
+description: "std::valarray<T>::~valarray - std::valarray<T>::~valarray"
 ---
 
 std::valarray&lt;T&gt;::~valarray - std::valarray&lt;T&gt;::~valarray

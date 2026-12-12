@@ -59,17 +59,17 @@ description: "perlrecharclass – Perl Regular Expression Character Classes"
 <dd> <p> <code>&quot;\w&quot;</code> matches the 63 characters [a-zA-Z0-9_]. </p>
  </dd>
 <dt>otherwise ...</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>For code points above 255 ...</dt>
 <dd> <p> <code>&quot;\w&quot;</code> matches the same as <code>&quot;\p{Word}&quot;</code> matches in this range. That is, it matches Thai letters, Greek letters, etc. This includes connector punctuation (like the underscore) which connect two words together, or diacritics, such as a <code>&quot;COMBINING TILDE&quot;</code> and the modifier letters, which are generally used to add auxiliary markings to letters. </p>
  </dd>
 <dt>For code points below 256 ...</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>if locale rules are in effect ...</dt>
 <dd> <p> <code>&quot;\w&quot;</code> matches the platform&#8217;s native underscore character plus whatever the locale considers to be alphanumeric. </p>
@@ -82,11 +82,11 @@ description: "perlrecharclass – Perl Regular Expression Character Classes"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <p> Which rules apply are determined as described in ``Which character set modifier is in effect?&#8216;&#8216; in perlre. </p>
 <p> There are a number of security issues with the full Unicode list of word characters. See &lt;<a rel="nofollow" href="http://unicode.org/reports/tr36">http://unicode.org/reports/tr36</a>&gt;. </p>
@@ -99,17 +99,17 @@ description: "perlrecharclass – Perl Regular Expression Character Classes"
 <dd> <p> In all Perl versions, <code>&quot;\s&quot;</code> matches the 5 characters [\t\n\f\r ]; that is, the horizontal tab, the newline, the form feed, the carriage return, and the space. Starting in Perl v5.18, it also matches the vertical tab, <code>&quot;\cK&quot;</code>. See note <code>&quot;[1]&quot;</code> below for a discussion of this. </p>
  </dd>
 <dt>otherwise ...</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>For code points above 255 ...</dt>
 <dd> <p> <code>&quot;\s&quot;</code> matches exactly the code points above 255 shown with an ``s&#8217;&#8216; column in the table below. </p>
  </dd>
 <dt>For code points below 256 ...</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>if locale rules are in effect ...</dt>
 <dd> <p> <code>&quot;\s&quot;</code> matches whatever the locale considers to be whitespace. </p>
@@ -122,11 +122,11 @@ description: "perlrecharclass – Perl Regular Expression Character Classes"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <p> Which rules apply are determined as described in ``Which character set modifier is in effect?&#8216;&#8216; in perlre. </p>
 <p> Any character not matched by <code>&quot;\s&quot;</code> is matched by <code>&quot;\S&quot;</code>. </p>
@@ -418,23 +418,23 @@ description: "perlrecharclass – Perl Regular Expression Character Classes"
 <dd> <p> Each of the POSIX classes matches exactly the same as their ASCII-range counterparts. </p>
  </dd>
 <dt>otherwise ...</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>For code points above 255 ...</dt>
 <dd> <p> The POSIX class matches the same as its Full-range counterpart. </p>
  </dd>
 <dt>For code points below 256 ...</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>if locale rules are in effect ...</dt>
 <dd> <p> The POSIX class matches according to the locale, except: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&quot;word&quot;</dt>
 <dd> <p> also includes the platform&#8217;s native underscore character, no matter what the locale is. </p>
@@ -447,7 +447,7 @@ description: "perlrecharclass – Perl Regular Expression Character Classes"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>if, instead, Unicode rules are in effect ...</dt>
 <dd> <p> The POSIX class matches the same as the Full-range counterpart. </p>
  </dd>
@@ -456,11 +456,11 @@ description: "perlrecharclass – Perl Regular Expression Character Classes"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <p> Which rules apply are determined as described in ``Which character set modifier is in effect?&#8216;&#8216; in perlre. </p>
 <p> Negation of POSIX character classes </p>

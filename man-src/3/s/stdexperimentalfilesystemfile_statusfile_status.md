@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemfile_statusfile_status"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemfile_statusfile_status/"
+description: "std::experimental::filesystem::file_status::file_status - std::experimental::filesystem::file_status::file_status"
 ---
 
 std::experimental::filesystem::file_status::file_status - std::experimental::filesystem::file_status::file_status

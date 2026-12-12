@@ -18,8 +18,7 @@ description: "zeitgeist-datahub – passive loggers for Zeitgeist"
 <p> The program follows the usual GNU command line syntax, with options starting with two dashes (`&#8211;&#8216;). A summary of options is included below.</p>
 <dl>
 <dt><code>Currently there are no options available.</code></dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <code>zeitgeist-daemon</code> </p>
 <h2>BUGS</h2>

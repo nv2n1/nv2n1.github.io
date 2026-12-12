@@ -13,8 +13,7 @@ description: "sata_set_spd_needed – is SATA spd configuration needed"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>Link in question</dd></dl>
+<dd>Link in question</dd></dl>
 <h2>Description</h2>
 <p>Test whether the spd limit in SControl matches <i>link</i>-&gt;sata_spd_limit. This function is used to determine whether hardreset is necessary to apply SATA spd configuration. </p>
 <p> LOCKING: Inherited from caller.</p>

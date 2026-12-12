@@ -52,14 +52,14 @@ description: "kernel-install – Add and remove kernel and initramfs images to a
 <p>The partition where the kernels and m[blue]<code>Boot Loader Specification</code>m[][1] snippets are located is called <i>$BOOT</i>. <code>kernel-install</code> determines the location of this partition by checking /efi/, /boot/, and /boot/efi/ in turn. The first location where $BOOT/loader/entries/ or $BOOT/$MACHINE_ID/ exists is used.</p>
 <h2>Options</h2>
 <p>The following options are understood: </p>
-<p> <code>-v</code>, <code>&#8211;verbose</code></p>
+<p> <code>-v</code>, <code>--verbose</code></p>
 <dl>
 <dd>Output additional information about operations being performed.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Print a short help text and exit.</dd></dl>
 <h2>Environment Variables</h2>
-<p>If <code>&#8211;verbose</code> is used, <i>$KERNEL_INSTALL_VERBOSE=1</i> will be set for the plugins. They may output additional logs in this case.</p>
+<p>If <code>--verbose</code> is used, <i>$KERNEL_INSTALL_VERBOSE=1</i> will be set for the plugins. They may output additional logs in this case.</p>
 <h2>Exit Status</h2>
 <p>If every executable returns 0 or 77, 0 is returned, and a non-zero failure code otherwise.</p>
 <h2>Files</h2>

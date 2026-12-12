@@ -27,8 +27,7 @@ description: "globus_gass_transfer_request_proto_s –"
 <p> A protocol module may create a extension to this structure to contain protocol-specific information, as long as the first fields of the structure match this type. </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_gass_transfer_proto_request_ready()</code></dd></dl>
+<dd> <code>globus_gass_transfer_proto_request_ready()</code></dd></dl>
 <h2>Field Documentation</h2>
 <h3><code>globus_gass_transfer_proto_func_t</code> globus_gass_transfer_request_proto_s::authorize</h3>
 <p> Authorize a request.</p>
@@ -43,15 +42,13 @@ description: "globus_gass_transfer_request_proto_s –"
 <p> Receive bytes. </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> globus_gass_transfer_proto_recv_t</dd></dl>
+<dd> globus_gass_transfer_proto_recv_t</dd></dl>
 <h3><code>globus_gass_transfer_proto_func_t</code> globus_gass_transfer_request_proto_s::refer</h3>
 <p> Refer a request.</p>
 <h3><code>globus_gass_transfer_proto_send_t</code> globus_gass_transfer_request_proto_s::send_buffer</h3>
 <p> Send bytes. </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_gass_transfer_proto_send_t</code></dd></dl>
+<dd> <code>globus_gass_transfer_proto_send_t</code></dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for globus_gass_transfer from the source code. </p>

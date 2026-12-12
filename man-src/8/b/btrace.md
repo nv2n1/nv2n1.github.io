@@ -33,7 +33,7 @@ description: "btrace – perform live tracing for block devices"
 </dl>
 <h2>Example</h2>
 <p>Simply running<br/>
-&nbsp;<wbr>%&nbsp;<wbr>btrace&nbsp;<wbr>/dev/sda will show a trace of the device <i>/dev/sda</i>. </p>
+&nbsp;%&nbsp;btrace&nbsp;/dev/sda will show a trace of the device <i>/dev/sda</i>. </p>
 <h2>Authors</h2>
 <p><i>blkparse</i> was written by Jens Axboe, Alan D. Brunelle and Nathan Scott. This man page was created from the <i>blktrace</i> documentation by Bas Zoetekouw.</p>
 <h2>Reporting Bugs</h2>

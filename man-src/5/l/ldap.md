@@ -46,9 +46,9 @@ description: "ldap.conf, .ldaprc – LDAP configuration file/environment variabl
 <dl>
 <dt><code>URI &lt;ldap[si]://[name[:port]] &#8230;&gt;</code></dt>
 <dd>Specifies the URI(s) of an LDAP server(s) to which the <i>LDAP </i> library should connect. The URI scheme may be any of <code>ldap</code>, <code>ldaps </code> or <code>ldapi</code>, which refer to LDAP over TCP, LDAP over SSL (TLS) and LDAP over IPC (UNIX domain sockets), respectively. Each server&#8217;s name can be specified as a domain-style name or an IP address literal. Optionally, the server&#8217;s name can followed by a &#8216;:&#8217; and the port number the LDAP server is listening on. If no port number is provided, the default port for the scheme is used (389 for <a href="ldap://,">ldap://,</a> 636 for <a href="ldaps://">ldaps://</a>). For LDAP over IPC, <code>name </code> is the name of the socket, and no <code>port</code> is required, nor allowed; note that directory separators must be URL-encoded, like any other characters that are special to URLs; so the socket </dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/usr/local/var/ldapi</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/usr/local/var/ldapi</p>
 <p> must be specified as </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><a href="ldapi://%2Fusr%2Flocal%2Fvar%2Fldapi">ldapi://%2Fusr%2Flocal%2Fvar%2Fldapi</a></p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a href="ldapi://%2Fusr%2Flocal%2Fvar%2Fldapi">ldapi://%2Fusr%2Flocal%2Fvar%2Fldapi</a></p>
 <p> A space separated list of URIs may be provided.</p>
 <dt><code>BASE &lt;base&gt;</code></dt>
 <dd>Specifies the default base DN to use when performing ldap operations. The base must be specified as a Distinguished Name in LDAP format.</dd>
@@ -57,8 +57,7 @@ description: "ldap.conf, .ldaprc – LDAP configuration file/environment variabl
 <dt><code>DEREF &lt;when&gt;</code></dt>
 <dd>Specifies how alias dereferencing is done when performing a search. The <code>&lt;when&gt;</code> can be specified as one of the following keywords:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>never</code></dt>
 <dd>Aliases are never dereferenced. This is the default.</dd>
 <dt><code>searching</code></dt>
@@ -68,10 +67,8 @@ description: "ldap.conf, .ldaprc – LDAP configuration file/environment variabl
 <dt><code>always</code></dt>
 <dd>Aliases are dereferenced both in searching and in locating the base object of the search.</dd></dl>
 </dl>
-<dt>
-</dt><dt><code>HOST &lt;name[:port] &#8230;&gt;</code></dt>
-<dd>
-</dd><dd>Specifies the name(s) of an LDAP server(s) to which the <i>LDAP </i> library should connect. Each server&#8217;s name can be specified as a domain-style name or an IP address and optionally followed by a &#8216;:&#8217; and the port number the ldap server is listening on. A space separated list of hosts may be provided. <code>HOST</code> is deprecated in favor of <code>URI</code>.</dd>
+<dt><code>HOST &lt;name[:port] &#8230;&gt;</code></dt>
+<dd>Specifies the name(s) of an LDAP server(s) to which the <i>LDAP </i> library should connect. Each server&#8217;s name can be specified as a domain-style name or an IP address and optionally followed by a &#8216;:&#8217; and the port number the ldap server is listening on. A space separated list of hosts may be provided. <code>HOST</code> is deprecated in favor of <code>URI</code>.</dd>
 <dt><code>NETWORK_TIMEOUT &lt;integer&gt;</code></dt>
 <dd>Specifies the timeout (in seconds) after which the <a href="/docs/linux/man/2-poll/">poll</a>(2)/<a href="/docs/linux/man/2-select/">select</a>(2) following a <a href="/docs/linux/man/2-connect/">connect</a>(2) returns in case of no activity.</dd>
 <dt><code>PORT &lt;port&gt;</code></dt>
@@ -98,8 +95,7 @@ description: "ldap.conf, .ldaprc – LDAP configuration file/environment variabl
 <dt><code>SASL_SECPROPS &lt;properties&gt;</code></dt>
 <dd>Specifies Cyrus SASL security properties. The <code>&lt;properties&gt;</code> can be specified as a comma-separated list of the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>none</code></dt>
 <dd>(without any other properties) causes the properties defaults (&quot;noanonymous,noplain&quot;) to be cleared.</dd>
 <dt><code>noplain</code></dt>
@@ -156,10 +152,8 @@ description: "ldap.conf, .ldaprc – LDAP configuration file/environment variabl
 <dt><code>TLS_CIPHER_SUITE &lt;cipher-suite-spec&gt;</code></dt>
 <dd>Specifies acceptable cipher suite and preference order. &lt;cipher-suite-spec&gt; should be a cipher specification for the TLS library in use (OpenSSL, GnuTLS, or Mozilla NSS). Example:</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>OpenSSL:</i></dt>
 <dd>TLS_CIPHER_SUITE HIGH:MEDIUM:+SSLv2</dd>
 <dt><i>GnuTLS:</i></dt>
@@ -167,7 +161,7 @@ description: "ldap.conf, .ldaprc – LDAP configuration file/environment variabl
 </dl>
 <p> To check what ciphers a given spec selects in OpenSSL, use: </p>
 <pre> openssl ciphers -v &lt;cipher-suite-spec&gt;</pre>
-<p>With GnuTLS the available specs can be found in the manual page of <code>gnutls-cli</code>(1) (see the description of the option <code>&#8211;priority</code>). </p>
+<p>With GnuTLS the available specs can be found in the manual page of <code>gnutls-cli</code>(1) (see the description of the option <code>--priority</code>). </p>
 <p> In older versions of GnuTLS, where gnutls-cli does not support the option &#8211;priority, you can obtain the &#8212; more limited &#8212; list of ciphers by calling: </p>
 <pre> gnutls-cli -l</pre>
 <p>When using Mozilla NSS, the OpenSSL cipher suite specifications are used and translated into the format used internally by Mozilla NSS. There isn&#8217;t an easy way to list the cipher suites from the command line. The authoritative list is in the source code for Mozilla NSS in the file sslinfo.c in the structure </p>
@@ -182,8 +176,7 @@ description: "ldap.conf, .ldaprc – LDAP configuration file/environment variabl
 <dt><code>TLS_REQCERT &lt;level&gt;</code></dt>
 <dd>Specifies what checks to perform on server certificates in a TLS session, if any. The <code>&lt;level&gt;</code> can be specified as one of the following keywords:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>never</code></dt>
 <dd>The client will not request or check any server certificate.</dd>
 <dt><code>allow</code></dt>
@@ -196,8 +189,7 @@ description: "ldap.conf, .ldaprc – LDAP configuration file/environment variabl
 <dt><code>TLS_CRLCHECK &lt;level&gt;</code></dt>
 <dd>Specifies if the Certificate Revocation List (CRL) of the CA should be used to verify if the server certificates have not been revoked. This requires <code>TLS_CACERTDIR</code> parameter to be set. This parameter is ignored with GnuTLS and Mozilla NSS. <code>&lt;level&gt;</code> can be specified as one of the following keywords:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>none</code></dt>
 <dd>No CRL checks are performed</dd>
 <dt><code>peer</code></dt>

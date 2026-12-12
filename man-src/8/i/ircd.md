@@ -20,10 +20,8 @@ description: "ircd – The IRCD-Hybrid Internet Relay Chat server"
 <dt><code>-configfile filename</code></dt>
 <dd>Specifies the ircd.conf file to be used for this <i>ircd</i>. The option is used to override the default ircd.conf given at compile time. By default, this is &quot;etc/ircd.conf&quot; within the prefix you installed the <i>ircd</i> in.</dd>
 <dt><code>-dlinefile filename</code></dt>
-<dd>
-</dd><dt><code>-klinefile filename</code></dt>
-<dd>
-</dd><dt><code>-xlinefile filename</code></dt>
+<dt><code>-klinefile filename</code></dt>
+<dt><code>-xlinefile filename</code></dt>
 <dd>Specifies the files to be used for D-lines (host bans), K-lines (hostmask bans), and X-lines (gecos bans), which by default are within the etc/ directory of your installation prefix as dline.conf, kline.conf, and xline.conf.</dd>
 <dt><code>-logfile filename</code></dt>
 <dd>Specifies an alternative logfile to be used than that specified in defaults.h</dd>

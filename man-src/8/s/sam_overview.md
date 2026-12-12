@@ -14,8 +14,7 @@ description: "sam_overview – Overview of the Simple Availability Manager"
 <p> The Simple Availability Manager is meant to be used in conjunction with the cpg service. Used together, it is possible to restart a cpg process that fails healthchecking during operation. </p>
 <p> The main features of SAM include: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>A configurable recovery policy.</dd>
 <dt>&bull;</dt>
@@ -40,8 +39,7 @@ description: "sam_overview – Overview of the Simple Availability Manager"
 <h2>Quorum integration</h2>
 <p>SAM has special policies (<i>SAM_RECOVERY_POLICY_QUIT</i> and <i>SAM_RECOVERY_POLICY_RESTART</i>) for integration with quorum service. This policies changes SAM behaviour in two aspects.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Call of <code><a href="/docs/linux/man/3-sam_start/">sam_start</a>(3)</code> blocks until corosync becomes quorate</dd>
 <dt>&bull;</dt>
@@ -52,8 +50,7 @@ description: "sam_overview – Overview of the Simple Availability Manager"
 <h2>Confdb integration</h2>
 <p>SAM has policy flag used for confdb system integration (<i>SAM_RECOVERY_POLICY_CONFDB</i>). If process is registered with this flag, new confdb object PROCESS_NAME:PID is created with following keys:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><i>recovery</i> &#8211; will be quit or restart depending on policy</dd>
 <dt>&bull;</dt>

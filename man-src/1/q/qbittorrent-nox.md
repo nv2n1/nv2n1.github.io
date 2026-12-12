@@ -18,9 +18,9 @@ description: "qBittorrent-nox – a command line Bittorrent client written in C+
 <p> qBittorrent-nox is fast, stable, light and it supports unicode. It also comes with UPnP port forwarding / NAT-PMP, encryption (Vuze compatible), FAST extension (mainline) and PeX support (utorrent compatible). </p>
 <p> qBittorrent-nox is meant to be controlled via its feature-rich Web UI which is accessible as a default on <a rel="nofollow" href="http://localhost:8080.">http://localhost:8080.</a> The Web UI access is secured and the default account user name is &quot;admin&quot; with &quot;adminadmin&quot; as a password. </p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code> Prints the command line options. </p>
-<p> <code>&#8211;version</code> Prints qbittorrent program version number. </p>
-<p> <code>&#8211;webui-port=x</code> Changes Web UI port to x (default: 8080). </p>
+<p> <code>--help</code> Prints the command line options. </p>
+<p> <code>--version</code> Prints qbittorrent program version number. </p>
+<p> <code>--webui-port=x</code> Changes Web UI port to x (default: 8080). </p>
 <h2>BUGS</h2>
 <p> If you find a bug, please report it at <a rel="nofollow" href="http://bugs.qbittorrent.org">http://bugs.qbittorrent.org</a> </p>
 <h2>AUTHOR</h2>

@@ -17,7 +17,7 @@ description: "cargo-check – Check the current project"
 <p> Compilation can be configured via the use of profiles which are configured in the manifest. The default profile for this command is dev, but passing the &#8211;release flag will use the release profile instead.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print this message.</dd>
 <dl>
 </dl>
@@ -29,59 +29,59 @@ description: "cargo-check – Check the current project"
 <dd> Number of parallel jobs, defaults to # of CPUs.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;lib</code></dt>
+<dt><code>--lib</code></dt>
 <dd> Check only this package&#8217;s library.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;bin </code>NAME</dt>
+<dt><code>--bin </code>NAME</dt>
 <dd> Check only the specified binary.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;example </code>NAME</dt>
+<dt><code>--example </code>NAME</dt>
 <dd> Check only the specified example.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;test </code>NAME</dt>
+<dt><code>--test </code>NAME</dt>
 <dd> Check only the specified test target.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;bench </code>NAME</dt>
+<dt><code>--bench </code>NAME</dt>
 <dd> Check only the specified benchmark target.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;release</code></dt>
+<dt><code>--release</code></dt>
 <dd> Check artifacts in release mode.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;all-features</code></dt>
+<dt><code>--all-features</code></dt>
 <dd> Check with all available features.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;features </code>FEATURES</dt>
+<dt><code>--features </code>FEATURES</dt>
 <dd> Space-separated list of features to also check.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;no-default-features</code></dt>
+<dt><code>--no-default-features</code></dt>
 <dd> Do not check the default feature.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;target </code>TRIPLE</dt>
+<dt><code>--target </code>TRIPLE</dt>
 <dd> Check for the target triple.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;manifest-path </code>PATH</dt>
+<dt><code>--manifest-path </code>PATH</dt>
 <dd> Path to the manifest to compile.</dd>
 <dl>
 </dl>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Use verbose output.</dd>
 <dl>
 </dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> No output printed to stdout.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;color </code>WHEN</dt>
+<dt><code>--color </code>WHEN</dt>
 <dd> Coloring: auto, always, never.</dd>
 <dl>
 </dl>
@@ -89,18 +89,16 @@ description: "cargo-check – Check the current project"
 <h2>EXAMPLES</h2>
 <p> Check a local package and all of its dependencies</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-$&nbsp;<wbr>cargo check
+$&nbsp;cargo check
 </pre>
 </dd></dl>
 <p> Check a package with optimizations</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-$&nbsp;<wbr>cargo check --release
+$&nbsp;cargo check --release
 </pre>
 </dd></dl>
 <h2>SEE ALSO</h2>

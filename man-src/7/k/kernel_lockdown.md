@@ -4,6 +4,7 @@ name: "kernel_lockdown"
 section: "7"
 letter: "k"
 url: "/docs/linux/man/7-kernel_lockdown/"
+description: "kernel_lockdown - kernel image access prevention feature"
 ---
 
 kernel_lockdown - kernel image access prevention feature

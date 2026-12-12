@@ -26,8 +26,7 @@ description: "XmbDrawText, XwcDrawText, Xutf8DrawText – draw text using multip
 <dt><i>nitems</i></dt>
 <dd>Specifies the number of text items in the array.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the x and y coordinates.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XmbDrawText</code>, <code>XwcDrawText</code> and <code>Xutf8DrawText</code> functions allow complex spacing and font set shifts between text strings. Each text item is processed in turn, with the origin of a text element advanced in the primary draw direction by the escapement of the previous text item. A text item delta specifies an additional escapement of the text item drawing origin in the primary draw direction. A font_set member other than <code>None</code> in an item causes the font set to be used for this and subsequent text items in the text_items list. Leading text items with a font_set member set to <code>None</code> will not be drawn. </p>
@@ -35,14 +34,14 @@ description: "XmbDrawText, XwcDrawText, Xutf8DrawText – draw text using multip
 <p> The function <code>Xutf8DrawText</code> is an extension introduced by The XFree86 Project, Inc., in their 4.0.2 release. Its presence is indicated by the macro <code>X_HAVE_UTF8_STRING</code>.</p>
 <h2>Structures</h2>
 <p>The <code>XmbTextItem</code> structure contains: typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;*chars;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;pointer to string&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int nchars;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;number of bytes&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int delta;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;pixel delta between strings&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;XFontSet font_set;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;fonts, None means don&#8217;t change&nbsp;*/ } XmbTextItem; The <code>XwcTextItem</code> structure contains: typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;wchar_t&nbsp;*chars;&nbsp;/*&nbsp;pointer to wide char string&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int nchars;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;number of wide characters&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int delta;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;pixel delta between strings&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;XFontSet font_set;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;fonts, None means don&#8217;t change&nbsp;*/ } XwcTextItem;</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*chars;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;pointer to string&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int nchars;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;number of bytes&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int delta;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;pixel delta between strings&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XFontSet font_set;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;fonts, None means don&#8217;t change&nbsp;*/ } XmbTextItem; The <code>XwcTextItem</code> structure contains: typedef struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wchar_t&nbsp;*chars;&nbsp;/*&nbsp;pointer to wide char string&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int nchars;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;number of wide characters&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int delta;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;pixel delta between strings&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XFontSet font_set;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;fonts, None means don&#8217;t change&nbsp;*/ } XwcTextItem;</p>
 <h2>See Also</h2>
 <p><a href="/docs/linux/man/3-xdrawimagestring/">XDrawImageString</a>(3), <a href="/docs/linux/man/3-xdrawstring/">XDrawString</a>(3), <a href="/docs/linux/man/3-xdrawtext/">XDrawText</a>(3), <a href="/docs/linux/man/3-xmbdrawimagestring/">XmbDrawImageString</a>(3), <a href="/docs/linux/man/3-xmbdrawstring/">XmbDrawString</a>(3)<br/>
  <i>Xlib &#8211; C Language X Interface</i></p>

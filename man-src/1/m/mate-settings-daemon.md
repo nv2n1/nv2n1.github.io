@@ -10,21 +10,21 @@ description: "mate-settings-daemon – Handles the MATE session settings"
 
 <p> mate-settings-daemon &#8211; Handles the MATE session settings</p>
 <h2>SYNOPSIS</h2>
-<p> <code>mate-settings-daemon</code> [<code>&#8211;debug</code>] [<code>&#8211;replace</code>] [<code>&#8211;display</code>=<i>DISPLAY</i>]</p>
+<p> <code>mate-settings-daemon</code> [<code>--debug</code>] [<code>--replace</code>] [<code>--display</code>=<i>DISPLAY</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>mate-settings-daemon</i> is responsible for setting the various preference parameters of a MATE session and the applications that run under it.</p>
 <h2>OPTIONS</h2>
 <p> Help options</p>
 <dl>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd> Show this help message</dd></dl>
 <p> Application options</p>
 <dl>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Enable debugging code</dd>
-<dt><code>&#8211;replace</code></dt>
+<dt><code>--replace</code></dt>
 <dd> Replaces the current running daemon</dd>
-<dt><code>&#8211;display</code>=<i>DISPLAY</i></dt>
+<dt><code>--display</code>=<i>DISPLAY</i></dt>
 <dd> X display to use</dd></dl>
 <h2>AUTHOR</h2>
 <p> <code>mate-settings-daemon</code> was written by Jonathan Blandford &lt;jrb [at] redhat.com&gt; and William Jon McCann &lt;mccann [at] jhu.edu&gt;. </p>

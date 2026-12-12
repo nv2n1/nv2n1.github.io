@@ -4,6 +4,7 @@ name: "sdl_warpmouse"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_warpmouse/"
+description: "SDL_WarpMouse - Set the position of the mouse cursor."
 ---
 
 SDL_WarpMouse - Set the position of the mouse cursor.

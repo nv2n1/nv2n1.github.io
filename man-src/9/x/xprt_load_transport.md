@@ -4,6 +4,7 @@ name: "xprt_load_transport"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xprt_load_transport/"
+description: "xprt_load_transport - load a transport implementation"
 ---
 
 xprt_load_transport - load a transport implementation
@@ -15,7 +16,7 @@ xprt_load_transport - load a transport implementation
 <h2>Arguments</h2>
 
 <i>transport_name</i>
-<dl><dd></dd><dd>transport to load</dd></dl>
+<dl><dd>transport to load</dd></dl>
 
 <h2>Return</h2>
 

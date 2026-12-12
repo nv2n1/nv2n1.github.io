@@ -15,23 +15,23 @@ description: "munin-run – A program to run Munin plugins from the command line
 <p> munin-run is a script to run Munin plugins from the command-line. It&#8217;s useful when debugging plugins, as they are run in the same conditions as they are under munin-node.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;config &lt;configfile&gt;</code></dt>
+<dt><code>--config &lt;configfile&gt;</code></dt>
 <dd> Use &lt;file&gt; as configuration file. [/etc/munin/munin-node.conf]</dd>
-<dt><code>&#8211;servicedir &lt;dir&gt;</code></dt>
+<dt><code>--servicedir &lt;dir&gt;</code></dt>
 <dd> Use &lt;dir&gt; as plugin dir. [/etc/munin/plugins/]</dd>
-<dt><code>&#8211;sconfdir &lt;dir&gt;</code></dt>
+<dt><code>--sconfdir &lt;dir&gt;</code></dt>
 <dd> Use &lt;dir&gt; as plugin configuration dir. [/etc/munin/plugin-conf.d/]</dd>
-<dt><code>&#8211;sconffile &lt;file&gt;</code></dt>
+<dt><code>--sconffile &lt;file&gt;</code></dt>
 <dd> Use &lt;file&gt; as plugin configuration. Overrides sconfdir. [undefined]</dd>
-<dt><code>&#8211;paranoia </code></dt>
+<dt><code>--paranoia </code></dt>
 <dd> Only run plugins owned by root and check permissions. [disabled]</dd>
-<dt><code>&#8211;help </code></dt>
+<dt><code>--help </code></dt>
 <dd> View this help message.</dd>
-<dt><code>&#8211;debug </code></dt>
+<dt><code>--debug </code></dt>
 <dd> Print debug messages. Debug messages are sent to STDOUT and are prefixed with &#8220;#&#8221; (this makes it easier for other parts of munin to use munin-run and still have &#8211;debug on). Only errors go to STDERR.</dd>
-<dt><code>&#8211;pidebug </code></dt>
+<dt><code>--pidebug </code></dt>
 <dd> Plugin debug. Sets the environment variable MUNIN_DEBUG to 1 so that plugins may enable debugging. [disabled]</dd>
-<dt><code>&#8211;version </code></dt>
+<dt><code>--version </code></dt>
 <dd> Show version information.</dd></dl>
 <h2>FILES</h2>
 <pre>

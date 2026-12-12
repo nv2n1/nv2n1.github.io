@@ -4,6 +4,7 @@ name: "stdweak_ptrexpired"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdweak_ptrexpired/"
+description: "std::weak_ptr<T>::expired - std::weak_ptr<T>::expired"
 ---
 
 std::weak_ptr&lt;T&gt;::expired - std::weak_ptr&lt;T&gt;::expired
@@ -52,12 +53,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;gw is valid 
-&nbsp;<wbr>&nbsp;gw is expired
+&nbsp;&nbsp;gw is valid 
+&nbsp;&nbsp;gw is expired
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a shared_ptr that manages the referenced object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a shared_ptr that manages the referenced object 
 lock <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the number of shared_ptr objects that manage the object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the number of shared_ptr objects that manage the object 
 use_count <i>(public member function)</i> 

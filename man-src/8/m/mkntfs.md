@@ -10,35 +10,35 @@ description: "mkntfs – create an NTFS file system"
 <p>mkntfs &#8211; create an NTFS file system</p>
 <h2>Synopsis</h2>
 <p><code>mkntfs</code> [<i>options</i>] <i>device </i>[<i>number-of-sectors</i>] </p>
-<p> <code>mkntfs</code> [ <code>-C</code> ] [ <code>-c</code> <i>cluster-size</i> ] [ <code>-F</code> ] [ <code>-f</code> ] [ <code>-H</code> <i>heads</i> ] [ <code>-h</code> ] [ <code>-I</code> ] [ <code>-L</code> <i>volume-label</i> ] [ <code>-l</code> ] [ <code>-n</code> ] [ <code>-p</code> <i>part-start-sect</i> ] [ <code>-Q</code> ] [ <code>-q</code> ] [ <code>-S</code> <i>sectors-per-track</i> ] [ <code>-s</code> <i>sector-size</i> ] [ <code>-T</code> ] [ <code>-U</code> ] [ <code>-V</code> ] [ <code>-v</code> ] [ <code>-z</code> <i>mft-zone-multiplier</i> ] [ <code>&#8211;debug</code> ] <i>device</i> [ <i>number-of-sectors</i> ]</p>
+<p> <code>mkntfs</code> [ <code>-C</code> ] [ <code>-c</code> <i>cluster-size</i> ] [ <code>-F</code> ] [ <code>-f</code> ] [ <code>-H</code> <i>heads</i> ] [ <code>-h</code> ] [ <code>-I</code> ] [ <code>-L</code> <i>volume-label</i> ] [ <code>-l</code> ] [ <code>-n</code> ] [ <code>-p</code> <i>part-start-sect</i> ] [ <code>-Q</code> ] [ <code>-q</code> ] [ <code>-S</code> <i>sectors-per-track</i> ] [ <code>-s</code> <i>sector-size</i> ] [ <code>-T</code> ] [ <code>-U</code> ] [ <code>-V</code> ] [ <code>-v</code> ] [ <code>-z</code> <i>mft-zone-multiplier</i> ] [ <code>--debug</code> ] <i>device</i> [ <i>number-of-sectors</i> ]</p>
 <h2>Description</h2>
 <p><code>mkntfs</code> is used to create an NTFS file system on a device (usually a disk partition) or file. <i>device</i> is the special file corresponding to the device (e.g <i>/dev/hdXX</i>). <i>number-of-sectors</i> is the number of sectors on the device. If omitted, <code>mkntfs</code> automagically figures the file system size.</p>
 <h2>Options</h2>
-<p>Below is a summary of all the options that <code>mkntfs</code> accepts. Nearly all options have two equivalent names. The short name is preceded by <code>&#8211;</code> and the long name is preceded by <code>&#8212;</code>. Any single letter options, that don&#8217;t take an argument, can be combined into a single command, e.g. <code>-fv</code> is equivalent to <code>-f -v</code>. Long named options can be abbreviated to any unique prefix of their name.</p>
+<p>Below is a summary of all the options that <code>mkntfs</code> accepts. Nearly all options have two equivalent names. The short name is preceded by <code>--</code> and the long name is preceded by <code>&#8212;</code>. Any single letter options, that don&#8217;t take an argument, can be combined into a single command, e.g. <code>-fv</code> is equivalent to <code>-f -v</code>. Long named options can be abbreviated to any unique prefix of their name.</p>
 <h3>Basic options</h3>
 <dl>
-<dt><code>-f</code>, <code>&#8211;fast</code>, <code>-Q</code>, <code>&#8211;quick</code></dt>
+<dt><code>-f</code>, <code>--fast</code>, <code>-Q</code>, <code>--quick</code></dt>
 <dd>Perform quick (fast) format. This will skip both zeroing of the volume and bad sector checking.</dd>
-<dt><code>-L</code>, <code>&#8211;label</code> STRING</dt>
+<dt><code>-L</code>, <code>--label</code> STRING</dt>
 <dd>Set the volume label for the filesystem.</dd>
-<dt><code>-C</code>, <code>&#8211;enable-compression</code></dt>
+<dt><code>-C</code>, <code>--enable-compression</code></dt>
 <dd>Enable compression on the volume.</dd>
-<dt><code>-n</code>, <code>&#8211;no-action</code></dt>
+<dt><code>-n</code>, <code>--no-action</code></dt>
 <dd>Causes <code>mkntfs</code> to not actually create a filesystem, but display what it would do if it were to create a filesystem. All steps of the format are carried out except the actual writing to the device.</dd></dl>
 <h3>Advanced options</h3>
 <dl>
-<dt><code>-c</code>, <code>&#8211;cluster-size</code> BYTES</dt>
+<dt><code>-c</code>, <code>--cluster-size</code> BYTES</dt>
 <dd>Specify the size of clusters in bytes. Valid cluster size values are powers of two, with at least 256, and at most 2097152 bytes (2MB) per cluster. If omitted, <code>mkntfs</code> uses 4096 bytes as the default cluster size. </dd>
 <p> Note that the default cluster size is set to be at least equal to the sector size as a cluster cannot be smaller than a sector. Also, note that values greater than 4096 have the side effect that compression is disabled on the volume (due to limitations in the NTFS compression algorithm currently in use by Windows).</p>
-<dt><code>-s</code>, <code>&#8211;sector-size</code> BYTES</dt>
+<dt><code>-s</code>, <code>--sector-size</code> BYTES</dt>
 <dd>Specify the size of sectors in bytes. Valid sector size values are 256, 512, 1024, 2048 and 4096 bytes per sector. If omitted, <code>mkntfs</code> attempts to determine the <i>sector-size</i> automatically and if that fails a default of 512 bytes per sector is used.</dd>
-<dt><code>-p</code>, <code>&#8211;partition-start</code> SECTOR</dt>
+<dt><code>-p</code>, <code>--partition-start</code> SECTOR</dt>
 <dd>Specify the partition start sector. The maximum is 4294967295 (2^32-1). If omitted, <code>mkntfs</code> attempts to determine <i>part-start-sect</i> automatically and if that fails or the value is oversized, a default of 0 is used. The partition is usable despite a wrong value, however note that a correct <i>part-start-sect</i> is required for Windows to be able to boot from the created volume.</dd>
-<dt><code>-H</code>, <code>&#8211;heads</code> NUM</dt>
+<dt><code>-H</code>, <code>--heads</code> NUM</dt>
 <dd>Specify the number of heads. The maximum is 65535 (0xffff). If omitted, <code>mkntfs</code> attempts to determine the number of <i>heads</i> automatically and if that fails a default of 0 is used. Note that <i>heads</i> is required for Windows to be able to boot from the created volume.</dd>
-<dt><code>-S</code>, <code>&#8211;sectors-per-track</code> NUM</dt>
+<dt><code>-S</code>, <code>--sectors-per-track</code> NUM</dt>
 <dd>Specify the number of sectors per track. The maximum is 65535 (0xffff). If omitted, <code>mkntfs</code> attempts to determine the number of <i>sectors-per-track</i> automatically and if that fails a default of 0 is used. Note that <i>sectors-per-track</i> is required for Windows to be able to boot from the created volume.</dd>
-<dt><code>-z</code>, <code>&#8211;mft-zone-multiplier</code> NUM</dt>
+<dt><code>-z</code>, <code>--mft-zone-multiplier</code> NUM</dt>
 <dd>Set the MFT zone multiplier, which determines the size of the MFT zone to use on the volume. The MFT zone is the area at the beginning of the volume reserved for the master file table (MFT), which stores the on disk inodes (MFT records). It is noteworthy that small files are stored entirely within the inode; thus, if you expect to use the volume for storing large numbers of very small files, it is useful to set the zone multiplier to a higher value. Note, that the MFT zone is resized on the fly as required during operation of the NTFS driver but choosing a good value will reduce fragmentation. Valid values are 1, 2, 3 and 4. The values have the following meaning: </dd>
 <table BORDER>
 <tr>
@@ -76,29 +76,29 @@ description: "mkntfs – create an NTFS file system"
 </tr>
 </table>
 </table>
-<dt><code>-T</code>, <code>&#8211;zero-time</code></dt>
+<dt><code>-T</code>, <code>--zero-time</code></dt>
 <dd>Fake the time to be 00:00:00 UTC, Jan 1, 1970 instead of the current system time. This is only really useful for debugging purposes.</dd>
-<dt><code>-U</code>, <code>&#8211;with-uuid</code></dt>
+<dt><code>-U</code>, <code>--with-uuid</code></dt>
 <dd>Generate a random volume UUID.</dd>
-<dt><code>-I</code>, <code>&#8211;no-indexing</code></dt>
+<dt><code>-I</code>, <code>--no-indexing</code></dt>
 <dd>Disable content indexing on the volume. (This is only meaningful on Windows 2000 and later. Windows NT 4.0 and earlier ignore this as they do not implement content indexing at all.)</dd>
-<dt><code>-F</code>, <code>&#8211;force</code></dt>
+<dt><code>-F</code>, <code>--force</code></dt>
 <dd>Force <code>mkntfs</code> to run, even if the specified <i>device</i> is not a block special device, or appears to be mounted.</dd></dl>
 <h3>Output options</h3>
 <dl>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd>Quiet execution; only errors are written to stderr, no output to stdout occurs at all. Useful if <code>mkntfs</code> is run in a script.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Verbose execution.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd>Really verbose execution; includes the verbose output from the <code>-v</code> option as well as additional output useful for debugging <code>mkntfs.</code></dd></dl>
 <h3>Help options</h3>
 <dl>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Print the version number of <code>mkntfs</code> and exit.</dd>
-<dt><code>-l</code>, <code>&#8211;license</code></dt>
+<dt><code>-l</code>, <code>--license</code></dt>
 <dd>Print the licensing information of <code>mkntfs</code> and exit.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Show a list of options with a brief description of each one.</dd></dl>
 <h2>Known Issues</h2>
 <p>When applying chkdsk to a file system, it sometimes throws a warning &quot;Correcting errors in the uppercase file.&quot; The uppercase file is created while formatting and it defines the mapping of lower case characters to upper case ones, as needed to sort file names in directories. The warning means that the uppercase file defined on the file system is not the same as the one used by the Windows OS on which chkdsk is running, and this may happen because newer versions of Windows take into account new characters defined by the Unicode consortium. </p>

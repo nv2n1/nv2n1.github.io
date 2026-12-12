@@ -18,8 +18,7 @@ description: "sstedc.f –"
 <p> <code>SSTEBZ</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SSTEDC computes all eigenvalues and, optionally, eigenvectors of a
  symmetric tridiagonal matrix using the divide and conquer method.
@@ -33,11 +32,10 @@ description: "sstedc.f –"
  It could conceivably fail on hexadecimal or decimal machines
  without guard digits, but we know of none.  See SLAED3 for details.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>COMPZ</i> </dd>
+<dd> <i>COMPZ</i> </dd>
 <pre>
           COMPZ is CHARACTER*1
           = 'N':  Compute eigenvalues only.
@@ -128,23 +126,20 @@ Z is REAL array, dimension(LDZ, N) On entry, if COMPZ = 'V', then Z contains the
                 working on the submatrix lying in rows and columns
                 INFO/(N+1) through mod(INFO,N+1).
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Jeff Rutter, Computer Science Division, University of California at Berkeley, USA </dd>
-<p>&nbsp;<wbr>Modified by Francoise Tisseur, University of Tennessee&nbsp;<wbr></dl>
+<dd> Jeff Rutter, Computer Science Division, University of California at Berkeley, USA </dd>
+<p>&nbsp;Modified by Francoise Tisseur, University of Tennessee&nbsp;</dl>
 <p> Definition at line 188 of file sstedc.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

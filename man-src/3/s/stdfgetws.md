@@ -4,6 +4,7 @@ name: "stdfgetws"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfgetws/"
+description: "std::fgetws - std::fgetws"
 ---
 
 std::fgetws - std::fgetws
@@ -29,8 +30,8 @@ str on success, NULL on an error
 wscanf reads formatted wide character input from stdin, a file stream or a buffer 
 fwscanf <i>(function)</i> 
 swscanf 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets a wide character from a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets a wide character from a file stream 
 fgetwc <i>(function)</i> 
 getwc 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes a wide string to a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes a wide string to a file stream 
 fputws <i>(function)</i> 

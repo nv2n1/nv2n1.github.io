@@ -19,21 +19,19 @@ description: "auto.master – Master Map for automounter"
 <p> <code>/mount-point/key</code> </p>
 <p> where <i>mount-point</i> is one of the entries listed in the master map. The <i>key</i> is a single directory component and is matched against entries in the map given in the entry (See <code><a href="/docs/linux/man/5-autofs/">autofs</a></code>(5)). </p>
 <p> Additionally, a map may be included from its source as if it were itself present in the master map by including a line of the form: </p>
-<p> <code>+</code>[<code>maptype</code>[,<code>format</code>]:]<code>map&nbsp;<wbr></code>[<code>options</code>] </p>
+<p> <code>+</code>[<code>maptype</code>[,<code>format</code>]:]<code>map&nbsp;</code>[<code>options</code>] </p>
 <p> and <code><a href="/docs/linux/man/8-automount/">automount</a></code>(8) will process the map according to the specification described below for map entries. Indirect map entries must be unique in the master map so second and subsequent entries for an indirect mount point are ignored by <code><a href="/docs/linux/man/8-automount/">automount</a></code>(8).</p>
 <h2>Format</h2>
 <p>Master map entries have three fields separated by an arbitrary number of spaces or tabs. Lines beginning with # are comments. The first field is the mount point described above and the second field is the name of the map to be consulted for the mount point followed by the third field which contains options to be applied to all entries in the map. </p>
 <p> The format of a master map entry is:</p>
 <dl>
-<dt><code>mount-point&nbsp;<wbr></code>[<code>map-type</code>[,<code>format</code>]:]<code>map&nbsp;<wbr></code>[<code>options</code>]</dt>
-<dd>
-</dd><dt><code>mount-point</code></dt>
+<dt><code>mount-point&nbsp;</code>[<code>map-type</code>[,<code>format</code>]:]<code>map&nbsp;</code>[<code>options</code>]</dt>
+<dt><code>mount-point</code></dt>
 <dd>Base location for the <code>autofs</code> filesystem to be mounted. For indirect maps this directory will be created (as with <code>mkdir -p</code>) and is removed when the <code>autofs</code> filesystem is umounted.</dd>
 <dt><code>map-type</code></dt>
 <dd>Type of map used for this mount point. The following are valid map types:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>file</code></dt>
 <dd>The map is a regular text file.</dd>
 <dt><code>program</code></dt>
@@ -59,8 +57,7 @@ description: "auto.master – Master Map for automounter"
 <dd>Any remaining command line arguments without leading dashes (-) are taken as options (<i>-o</i>) to <code>mount</code>. Arguments with leading dashes are considered options for the maps and are passed to automount (8). </dd>
 <p> The <code>sun</code> format supports the following options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>-Dvariable=value</i></dt>
 <dd>Replace <i>variable</i> with <i>value</i> in map substitutions.</dd>
 <dt><i>-strict</i></dt>
@@ -99,8 +96,7 @@ description: "auto.master – Master Map for automounter"
 <dt><code>NOTE:</code></dt>
 <dd>If a schema is given in the configuration then all the schema configuration values must be set, any partial schema specification will be ignored.</dd>
 <dt>For <code>amd</code> format maps a different schema is used:</dt>
-<dd>
-</dd><dt><i>amdMap</i></dt>
+<dt><i>amdMap</i></dt>
 <dd>The <code>amdmap</code> schema contains attributes <code>amdmapName</code>, <code>amdmapKey</code> and <code>amdmapValue</code> where <code>amdmapName</code> contains the name of the containing map, <code>amdmapKey</code> contains the map key and <code>amdmapValue</code> contains the map entry.</dd></dl>
 <h2>Ldap Authentication, Encrypted And Certified Connections</h2>
 <p>LDAP authenticated binds, TLS encrypted connections and certification may be used by setting appropriate values in the autofs authentication configuration file and configuring the LDAP client with appropriate settings. The default location of this file is <code>/etc/autofs_ldap_auth.conf</code>. </p>

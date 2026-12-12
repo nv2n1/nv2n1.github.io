@@ -19,15 +19,15 @@ gdalmove.py[-s_srs&lt;srs_defn&gt;] - t_srs&lt;srs_defn&gt;[-et&lt;max_pixel_err
 <p> Currently the transformed geotransform is computed based on the transformation of the top left, top right, and bottom left corners. A reduced overall error could be produced using a least squares fit of at least all four corner points. </p>
 <dl>
 <dt><code>-s_srs</code> <i>srs_defn</i>:</dt>
-<dd></dd></dl>
+</dl>
 <p> Override the coordinate system of the file with the indicated coordinate system definition. Optional. If not provided the source coordinate system is read from the source file. </p>
 <dl>
 <dt><code>-t_srs</code> <i>srs_defn</i>:</dt>
-<dd></dd></dl>
+</dl>
 <p> Defines the target coordinate system. This coordinate system will be written to the file after an update. </p>
 <dl>
 <dt><code>-et</code> <i>max_pixel_err</i>:</dt>
-<dd></dd></dl>
+</dl>
 <p> The error threshold (in pixels) beyond which the file will not be updated. If not provided no update will be applied to the file, but errors will be reported. </p>
 <dl>
 <dt><i>target_file</i></dt>

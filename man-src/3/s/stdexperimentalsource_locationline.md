@@ -4,6 +4,7 @@ name: "stdexperimentalsource_locationline"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalsource_locationline/"
+description: "std::experimental::source_location::line - std::experimental::source_location::line"
 ---
 
 std::experimental::source_location::line - std::experimental::source_location::line

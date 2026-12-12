@@ -4,6 +4,7 @@ name: "xgetdevicecontrol"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xgetdevicecontrol/"
+description: "XGetDeviceControl, XChangeDeviceControl - query and change input device controls"
 ---
 
 XGetDeviceControl, XChangeDeviceControl - query and change input device controls 

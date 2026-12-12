@@ -27,7 +27,7 @@ SD_JOURNAL_FOREACH_BACKWARDS(sd_journal *j);</code></pre>
 <h2>Return Value</h2>
 <p>The four calls return the number of entries advanced/set back on success or a negative errno-style error code. When the end or beginning of the journal is reached, a number smaller than requested is returned. More specifically, if <code>sd_journal_next()</code> or <code>sd_journal_previous()</code> reach the end/beginning of the journal they will return 0, instead of 1 when they are successful. This should be considered an EOF marker.</p>
 <h2>Notes</h2>
-<p>The <code>sd_journal_next()</code>, <code>sd_journal_previous()</code>, <code>sd_journal_next_skip()</code> and <code>sd_journal_previous_skip()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
+<p>The <code>sd_journal_next()</code>, <code>sd_journal_previous()</code>, <code>sd_journal_next_skip()</code> and <code>sd_journal_previous_skip()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
 <h2>Examples</h2>
 <p>Iterating through the journal: </p>
 <pre><code>#include &lt;stdio.h&gt;

@@ -13,8 +13,7 @@ description: "rio_get_drvdata – Get RIO driver specific data"
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device</dd></dl>
+<dd>RIO device</dd></dl>
 <h2>Description</h2>
 <p>Get RIO driver specific data. Returns a pointer to the driver specific data.</p>
 <h2>Author</h2>

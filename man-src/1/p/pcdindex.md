@@ -11,4 +11,4 @@ description: "pcdindex – renamed to pcdovtoppm"
 <p> <code>pcdindex</code> &#8211; renamed to <code>pcdovtoppm</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>pcdindex</code> has been renamed to <code><a href="/docs/linux/man/1-pcdovtoppm/">pcdovtoppm</a></code>(1) </p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

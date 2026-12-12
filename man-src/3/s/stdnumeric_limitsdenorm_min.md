@@ -32,9 +32,9 @@ unsigned long 0<br/>
 long long 0<br/>
 unsigned long long 0<br/>
 float 2-149<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if std::numeric_limits&lt;float&gt;::is_iec559 == true<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if std::numeric_limits&lt;float&gt;::is_iec559 == true<br/>
 double 2-1074<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if std::numeric_limits&lt;double&gt;::is_iec559 == true<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if std::numeric_limits&lt;double&gt;::is_iec559 == true<br/>
 long double /* implementation-defined */ </p>
 <h2>Example</h2>
 <p>Demonstates the underlying bit structure of the denorm_min() and prints the values<br/>
@@ -65,17 +65,17 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;float<tt> </tt>min()<tt> </tt><tt> </tt>denorm_min()</p>
-<p>&nbsp;<wbr>&nbsp;<tt> </tt>1.17549e-38<tt> </tt>1.4013e-45</p>
-<p>&nbsp;<wbr>&nbsp;double<tt> </tt>min()<tt> </tt><tt> </tt>denorm_min()</p>
-<p>&nbsp;<wbr>&nbsp;<tt> </tt>2.22507e-308<tt> </tt>4.94066e-324</p>
+<p>&nbsp;&nbsp;float<tt> </tt>min()<tt> </tt><tt> </tt>denorm_min()</p>
+<p>&nbsp;&nbsp;<tt> </tt>1.17549e-38<tt> </tt>1.4013e-45</p>
+<p>&nbsp;&nbsp;double<tt> </tt>min()<tt> </tt><tt> </tt>denorm_min()</p>
+<p>&nbsp;&nbsp;<tt> </tt>2.22507e-308<tt> </tt>4.94066e-324</p>
 <h2>See also</h2>
 <p>min returns the smallest finite value of the given type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member function)</i><br/>
 <code>[static]</code><br/>
 has_denorm identifies the denormalization style used by the floating-point type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code><br/>
 lowest returns the lowest finite value of the given type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member function)</i><br/>
 <code>[static]</code> <i>(C++11)</i> </p>

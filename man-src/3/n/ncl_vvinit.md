@@ -4,6 +4,7 @@ name: "ncl_vvinit"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_vvinit/"
+description: "VVINIT - Performs initialization tasks required before VVECTR may be called to plot a vector field, including copying array size information into internal..."
 ---
 
 VVINIT - Performs initialization tasks required before VVECTR may be called to plot a vector field, including copying array size information into internal common block variables, establishing coordinate system mappings and boundaries, determining the maximum and minimum vector magnitudes and scalar array values, and, if required, setting up the color threshold value array.
@@ -18,9 +19,9 @@ CALL VVINIT (U,LU,V,LV,P,LP,M,N,WRK,LW)
 
  void c_vvinit(float *u, int lu, float *v, int lv, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>float&nbsp;<wbr>*p, int lp, int m, int n, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float&nbsp;*p, int lp, int m, int n, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>float&nbsp;<wbr>*wrk, int lw)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float&nbsp;*wrk, int lw)
 
 <h2>Description</h2>
 

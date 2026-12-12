@@ -15,9 +15,9 @@ description: "mautil – Mono.Addins Setup Utility"
 <p> The <code>mautil</code> tool works with Mono.Addins repositories and packages.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;registry</code>, <code>-reg</code></dt>
+<dt><code>--registry</code>, <code>-reg</code></dt>
 <dd> Specify add-in registry path</dd>
-<dt><code>&#8211;path</code>, <code>-p</code></dt>
+<dt><code>--path</code>, <code>-p</code></dt>
 <dd> Specify startup path</dd>
 <dt><code>-v</code></dt>
 <dd> Verbose output</dd></dl>

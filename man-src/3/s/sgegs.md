@@ -18,8 +18,7 @@ description: "sgegs.f –"
 <p> <code> SGEEVX computes the eigenvalues and, optionally, the left and/or right eigenvectors for GE matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  This routine is deprecated and has been replaced by routine SGGES.
  SGEGS computes the eigenvalues, real Schur form, and, optionally,
@@ -37,11 +36,10 @@ description: "sgegs.f –"
  eigenvalues of the generalized nonsymmetric eigenvalue problem
  (GNEP).
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOBVSL</i> </dd>
+<dd> <i>JOBVSL</i> </dd>
 <pre>
           JOBVSL is CHARACTER*1
           = 'N':  do not compute the left Schur vectors;
@@ -171,18 +169,16 @@ description: "sgegs.f –"
                 =N+8: error return from SGGBAK (computing VSR)
                 =N+9: error return from SLASCL (various places)
 </code></pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 226 of file sgegs.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

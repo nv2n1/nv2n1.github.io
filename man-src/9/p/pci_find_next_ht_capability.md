@@ -13,8 +13,7 @@ description: "pci_find_next_ht_capability – query a device's Hypertransport ca
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>PCI device to query</dd></dl>
+<dd>PCI device to query</dd></dl>
 <p> <i>pos</i></p>
 <dl>
 <dd>Position from which to continue searching</dd></dl>

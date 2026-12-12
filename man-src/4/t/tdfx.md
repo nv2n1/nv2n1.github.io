@@ -12,7 +12,7 @@ description: "tdfx – 3Dfx video driver"
 <pre><code>Section &#34;Device&#34;</code>
 <code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
 <code> Driver &#34;tdfx&#34;</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>tdfx </code> is an Xorg driver for 3Dfx video cards.</p>

@@ -15,41 +15,41 @@ description: "luatools – ConTeXt TDS Management Tool (aka luatools)"
 <p> <code>ConTeXt TDS Management Tool (aka luatools)</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;generate</code></dt>
+<dt><code>--generate</code></dt>
 <dd> generate file database</dd>
-<dt><code>&#8211;variables</code></dt>
+<dt><code>--variables</code></dt>
 <dd> show configuration variables</dd>
-<dt><code>&#8211;configurations</code></dt>
+<dt><code>--configurations</code></dt>
 <dd> show configuration order</dd>
-<dt><code>&#8211;expand-braces</code></dt>
+<dt><code>--expand-braces</code></dt>
 <dd> expand complex variable</dd>
-<dt><code>&#8211;expand-path</code></dt>
+<dt><code>--expand-path</code></dt>
 <dd> expand variable (resolve paths)</dd>
-<dt><code>&#8211;expand-var</code></dt>
+<dt><code>--expand-var</code></dt>
 <dd> expand variable (resolve references)</dd>
-<dt><code>&#8211;show-path</code></dt>
+<dt><code>--show-path</code></dt>
 <dd> show path expansion of &#8230;</dd>
-<dt><code>&#8211;var-value</code></dt>
+<dt><code>--var-value</code></dt>
 <dd> report value of variable</dd>
-<dt><code>&#8211;find-file</code></dt>
+<dt><code>--find-file</code></dt>
 <dd> report file location</dd>
-<dt><code>&#8211;find-path</code></dt>
+<dt><code>--find-path</code></dt>
 <dd> report path of file</dd>
-<dt><code>&#8211;make</code></dt>
+<dt><code>--make</code></dt>
 <dd> [or &#8211;ini] make luatex format</dd>
-<dt><code>&#8211;run</code></dt>
+<dt><code>--run</code></dt>
 <dd> [or &#8211;fmt] run luatex format</dd>
-<dt><code>&#8211;compile</code></dt>
+<dt><code>--compile</code></dt>
 <dd> assemble and compile lua inifile</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> give a bit more info</dd>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> show all found files</dd>
-<dt><code>&#8211;format=str</code></dt>
+<dt><code>--format=str</code></dt>
 <dd> filter cf format specification (default &#8216;tex&#8217;, use &#8216;any&#8217; for any match)</dd>
-<dt><code>&#8211;pattern=str</code></dt>
+<dt><code>--pattern=str</code></dt>
 <dd> filter variables</dd>
-<dt><code>&#8211;trackers=list</code></dt>
+<dt><code>--trackers=list</code></dt>
 <dd> enable given trackers</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

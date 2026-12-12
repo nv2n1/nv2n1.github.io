@@ -11,7 +11,7 @@ description: "ruby – Interpreted object-oriented scripting language"
 <h2>Name</h2>
 <p><code>ruby</code> &#8211; Interpreted object-oriented scripting language </p>
 <h2>Synopsis</h2>
-<p><code>ruby</code> [-<code>-copyright</code> ] [-<code>-version</code> ] [-<code>SUacdlnpswvy</code> ] [-<code>0 </code>[<i>octal</i> ] ] [-<code>C </code><i>directory</i> ] [-<code>E </code><i>external </i>[: <i>internal</i> ] ] [-<code>F </code>[<i>pattern</i> ] ] [-<code>I </code><i>directory</i> ] [-<code>K </code>[<i>c</i> ] ] [-<code>T </code>[<i>level</i> ] ] [-<code>W </code>[<i>level</i> ] ] [-<code>e </code><i>command</i> ] [-<code>i </code>[<i>extension</i> ] ] [-<code>r </code><i>library</i> ] [-<code>x </code>[<i>directory</i> ] ] [-<code>&#8211; Bro enable | disable Brc &#8211; </code><i>FEATURE</i> ] [-<code>-dump = </code><i>target</i> ] [-<code>-verbose</code> ] [- ] [<i>program_file</i> ] [<i>argument &#8230;</i> ]</p>
+<p><code>ruby</code> [-<code>-copyright</code> ] [-<code>-version</code> ] [-<code>SUacdlnpswvy</code> ] [-<code>0 </code>[<i>octal</i> ] ] [-<code>C </code><i>directory</i> ] [-<code>E </code><i>external </i>[: <i>internal</i> ] ] [-<code>F </code>[<i>pattern</i> ] ] [-<code>I </code><i>directory</i> ] [-<code>K </code>[<i>c</i> ] ] [-<code>T </code>[<i>level</i> ] ] [-<code>W </code>[<i>level</i> ] ] [-<code>e </code><i>command</i> ] [-<code>i </code>[<i>extension</i> ] ] [-<code>r </code><i>library</i> ] [-<code>x </code>[<i>directory</i> ] ] [-<code>-- Bro enable | disable Brc -- </code><i>FEATURE</i> ] [-<code>-dump = </code><i>target</i> ] [-<code>-verbose</code> ] [- ] [<i>program_file</i> ] [<i>argument &#8230;</i> ]</p>
 <h2>Description</h2>
 <p>Ruby is an interpreted scripting language for quick and easy object-oriented programming. It has many features to process text files and to do system management tasks (like in Perl). It is simple, straight-forward, and extensible. </p>
 <p> If you want a language for easy object-oriented programming, or you don&#8217;t like the Perl ugliness, or you do like the concept of LISP, but don&#8217;t like too many parentheses, Ruby might be your language of choice.</p>
@@ -59,24 +59,21 @@ description: "ruby – Interpreted object-oriented scripting language"
 <h2>Options</h2>
 <p>The Ruby interpreter accepts the following command-line options (switches). They are quite similar to those of <a href="/docs/linux/man/1-perl/">perl</a>(1).</p>
 <dl COMPACT>
-<dt><code>&#8211;copyright</code></dt>
+<dt><code>--copyright</code></dt>
 <dd>Prints the copyright notice, and quits immediately without running any script. </dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Prints the version of the Ruby interpreter, and quits immediately without running any script. </dd>
 <dt><code>-0 </code>[<i>octal</i> ]</dt>
 <dd>(The digit &#8220;zero .&#8221; Specifies the input record separator ( <code>$/</code> as an octal number. If no digit is given, the null character is taken as the separator. Other switches may follow the digits. &#8211;<code>00</code> turns Ruby into paragraph mode. &#8211;<code>0777</code> makes Ruby read whole file at once as a single string since there is no legal character with that value. </dd>
 <dt><code>-C </code><i>directory</i></dt>
-<dd>
-</dd><dt><code>-X </code><i>directory</i></dt>
+<dt><code>-X </code><i>directory</i></dt>
 <dd>Causes Ruby to switch to the directory. </dd>
 <dt><code>-E </code><i>external </i>[: <i>internal</i> ]</dt>
-<dd>
-</dd><dt><code>&#8211;encoding </code><i>external </i>[: <i>internal</i> ]</dt>
+<dt><code>--encoding </code><i>external </i>[: <i>internal</i> ]</dt>
 <dd>Specifies the default value(s) for external encodings and internal encoding. Values should be separated with colon (:). </dd>
 <p> You can omit the one for internal encodings, then the value ( <code>Encoding.default_internal ) will be nil.</code> </p>
-<dt><code>&#8211;external-encoding = </code><i>encoding</i></dt>
-<dd>
-</dd><dt><code>&#8211;internal-encoding = </code><i>encoding</i></dt>
+<dt><code>--external-encoding = </code><i>encoding</i></dt>
+<dt><code>--internal-encoding = </code><i>encoding</i></dt>
 <dd>Specify the default external or internal character encoding </dd>
 <dt><code>-F </code><i>pattern</i></dt>
 <dd>Specifies input field separator ( <code>$;</code> </dd>
@@ -121,14 +118,12 @@ description: "ruby – Interpreted object-oriented scripting language"
 <dt><code>-c</code></dt>
 <dd>Causes Ruby to check the syntax of the script and exit without executing. If there are no syntax errors, Ruby will print &#8220;Syntax OK&#8221; to the standard output. </dd>
 <dt><code>-d</code></dt>
-<dd>
-</dd><dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd>Turns on debug mode. <code>$DEBUG</code> will be set to true. </dd>
 <dt><code>-e </code><i>command</i></dt>
 <dd>Specifies script from command-line while telling Ruby not to search the rest of the arguments for a script file name. </dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Prints a summary of the options. </dd>
 <dt><code>-i </code><i>extension</i></dt>
 <dd>Specifies in-place-edit mode. The extension, if specified, is added to old file name to make a backup copy. For example: </dd>
@@ -160,7 +155,7 @@ MATZ</pre>
 <dt><code>-r </code><i>library</i></dt>
 <dd>Causes Ruby to load the library using require. It is useful when using &#8211;<code>n</code> or &#8211;<code>p</code> </dd>
 <dt><code>-s</code></dt>
-<dd>Enables some switch parsing for switches after script name but before any file name arguments (or before a &#8211;<code>&#8211; )</code> Any switches found there are removed from <code>ARGV</code> and set the corresponding variable in the script. For example: </dd>
+<dd>Enables some switch parsing for switches after script name but before any file name arguments (or before a &#8211;<code>-- )</code> Any switches found there are removed from <code>ARGV</code> and set the corresponding variable in the script. For example: </dd>
 <blockquote>
 <pre>#! /usr/local/bin/ruby -s
 # prints &quot;true&quot; if invoked with `-xyz' switch.
@@ -174,29 +169,24 @@ print &quot;true
 <dt><code>-x </code>[<i>directory</i> ]</dt>
 <dd>Tells Ruby that the script is embedded in a message. Leading garbage will be discarded until the first line that starts with &#8220;#!&#8221; and contains the string, &#8220;ruby&#8221; Any meaningful switches on that line will be applied. The end of the script must be specified with either <code>EOF</code> <code>^D ( control-D</code> <code>^Z ( control-Z</code> or the reserved word <code>__END__</code> If the directory name is specified, Ruby will switch to that directory before executing script. </dd>
 <dt><code>-y</code></dt>
-<dd>
-</dd><dt><code>&#8211;yydebug</code></dt>
+<dt><code>--yydebug</code></dt>
 <dd>DO NOT USE. </dd>
 <p> Turns on compiler debug mode. Ruby will print a bunch of internal state messages during compilation. Only specify this switch you are going to debug the Ruby interpreter. </p>
-<dt><code>&#8211;disable- </code><i>FEATURE</i></dt>
-<dd>
-</dd><dt><code>&#8211;enable- </code><i>FEATURE</i></dt>
+<dt><code>--disable- </code><i>FEATURE</i></dt>
+<dt><code>--enable- </code><i>FEATURE</i></dt>
 <dd>Disables (or enables) the specified <i>FEATURE</i></dd>
 <dl COMPACT>
-<dt><code>&#8211;disable-gems</code></dt>
-<dd>
-</dd><dt><code>&#8211;enable-gems</code></dt>
+<dt><code>--disable-gems</code></dt>
+<dt><code>--enable-gems</code></dt>
 <dd>Disables (or enables) RubyGems libraries. By default, Ruby will load the latest version of each installed gem. The <code>Gem</code> constant is true if RubyGems is enabled, false if otherwise. </dd>
-<dt><code>&#8211;disable-rubyopt</code></dt>
-<dd>
-</dd><dt><code>&#8211;enable-rubyopt</code></dt>
+<dt><code>--disable-rubyopt</code></dt>
+<dt><code>--enable-rubyopt</code></dt>
 <dd>Ignores (or considers) the <code>RUBYOPT</code> environment variable. By default, Ruby considers the variable. </dd>
-<dt><code>&#8211;disable-all</code></dt>
-<dd>
-</dd><dt><code>&#8211;enable-all</code></dt>
+<dt><code>--disable-all</code></dt>
+<dt><code>--enable-all</code></dt>
 <dd>Disables (or enables) all features. </dd>
 </dl>
-<dt><code>&#8211;dump = </code><i>target</i></dt>
+<dt><code>--dump = </code><i>target</i></dt>
 <dd>Dump some information. </dd>
 <p> Prints the specified target. <i>target</i> can be one of;</p>
 <dl COMPACT>
@@ -212,14 +202,13 @@ print &quot;true
 <dd>compiler debug mode, same as &#8211;<code>-yydebug</code> </dd>
 <p> Only specify this switch if you are going to debug the Ruby interpreter.</p>
 <dt><code>parsetree</code></dt>
-<dd>
-</dd><dt><code>parsetree_with_comment</code></dt>
+<dt><code>parsetree_with_comment</code></dt>
 <dd>AST nodes tree </dd>
 <p> Only specify this switch if you are going to debug the Ruby interpreter.</p>
 <dt><code>insns</code></dt>
 <dd>disassembled instructions </dd>
 <p> Only specify this switch if you are going to debug the Ruby interpreter.</dl>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Enables verbose mode without printing version message at the beginning. It sets the <code>$VERBOSE</code> variable to true. If this switch is given, and no script arguments (script file or &#8211;<code>e</code> options) are present, Ruby quits immediately.</dd></dl>
 <h2>Environment</h2>
 <dl COMPACT>
@@ -231,7 +220,7 @@ print &quot;true
 <dd>Additional Ruby options. </dd>
 <p> e.g. </p>
 <blockquote><p><tt>RUBYOPT=&quot;-w -Ke&quot;</tt></p></blockquote>
-<p> Note that RUBYOPT can contain only &#8211;<code>d , -E , -I , -K , -r , -T , -U , -v , -w , -W, &#8211;debug</code> &#8211;<code>-disable- </code><i>FEATURE</i> and &#8211;<code>-enable- </code><i>FEATURE</i> </p>
+<p> Note that RUBYOPT can contain only &#8211;<code>d , -E , -I , -K , -r , -T , -U , -v , -w , -W, --debug</code> &#8211;<code>-disable- </code><i>FEATURE</i> and &#8211;<code>-enable- </code><i>FEATURE</i> </p>
 <dt><code>RUBYPATH</code></dt>
 <dd>A colon-separated list of directories that Ruby searches for Ruby programs when the &#8211;<code>S</code> flag is specified. This variable precedes the <code>PATH</code> environment variable. </dd>
 <dt><code>RUBYSHELL</code></dt>

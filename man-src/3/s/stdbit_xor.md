@@ -4,6 +4,7 @@ name: "stdbit_xor"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbit_xor/"
+description: "std::bit_xor<void> - std::bit_xor<void>"
 ---
 
 std::bit_xor&lt;void&gt; - std::bit_xor&lt;void&gt;
@@ -23,7 +24,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;applies operator^ to lhs and rhs 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applies operator^ to lhs and rhs 
 operator() <i>(public member function)</i> 
 
  

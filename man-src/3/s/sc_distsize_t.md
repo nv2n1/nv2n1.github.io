@@ -4,6 +4,7 @@ name: "sc_distsize_t"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_distsize_t/"
+description: "sc::distsize_t -"
 ---
 
 sc::distsize_t -

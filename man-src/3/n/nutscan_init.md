@@ -19,8 +19,7 @@ void nutscan_init();
 <p> The <code>nutscan_init()</code> function must be called at least once before using any other function of the nutscan library. </p>
 <p> It updates the following global variables which can be used by nutscan library user to know which scan methods are available at run-time. This depends on the libraries installed on the system: </p>
 <dl COMPACT>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 nutscan_avail_avahi = 1 : AVAHI scan is available
 nutscan_avail_ipmi = 1 : IPMI scan is available

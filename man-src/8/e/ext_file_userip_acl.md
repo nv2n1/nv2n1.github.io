@@ -29,7 +29,7 @@ description: "ext_file_userip_acl – Restrict users to certain IP addresses, us
 <p> If the helper program finds a matching username/ip in the configuration file, it returns <code>OK</code> , otherwise it returns <code>ERR .</code> </p>
 <p> The configuration file format is as follows:</p>
 <dl>
-<dd>ip_addr[/netmask]<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>username|@group|ALL|NONE</dd></dl>
+<dd>ip_addr[/netmask]<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>username|@group|ALL|NONE</dd></dl>
 <p> Where<br/>
  <code>ip_addr </code> is a dotted quad format IP address, the <code>netmask</code> must be in dotted quad format too. </p>
 <p> When the second parameter is prefixed with an <code>@</code> , the program will lookup the <code>/etc/group</code> file entry for the specified username. </p>
@@ -38,11 +38,11 @@ description: "ext_file_userip_acl – Restrict users to certain IP addresses, us
 <p>This program was written by <i>Rodrigo Campos &lt;rodrigo [at] geekbunker.org&gt;</i> </p>
 <p> This manual was written by <i>Rodrigo Campos &lt;rodrigo [at] geekbunker.org&gt;</i> <i>Amos Jeffries &lt;amosjeffries [at] squid-cache.org&gt;</i></p>
 <h2>Copyright</h2>
-<p>&nbsp;<wbr>*&nbsp;<wbr>Copyright&nbsp;<wbr>(C)&nbsp;<wbr>1996-2016 The Squid Software Foundation and contributors<br/>
-&nbsp;<wbr>*<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Squid software is distributed under GPLv2+&nbsp;<wbr>license and includes<br/>
-&nbsp;<wbr>*&nbsp;<wbr>contributions from numerous individuals and organizations.<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Please see the COPYING and CONTRIBUTORS files for details. </p>
+<p>&nbsp;*&nbsp;Copyright&nbsp;(C)&nbsp;1996-2016 The Squid Software Foundation and contributors<br/>
+&nbsp;*<br/>
+&nbsp;*&nbsp;Squid software is distributed under GPLv2+&nbsp;license and includes<br/>
+&nbsp;*&nbsp;contributions from numerous individuals and organizations.<br/>
+&nbsp;*&nbsp;Please see the COPYING and CONTRIBUTORS files for details. </p>
 <p> This program and documentation is copyright to the authors named above. </p>
 <p> Distributed under the GNU General Public License (GNU GPL) version 2 or later (GPLv2+).</p>
 <h2>Questions</h2>

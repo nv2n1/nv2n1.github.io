@@ -4,6 +4,7 @@ name: "stderror_categoryname"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stderror_categoryname/"
+description: "std::error_category::name - std::error_category::name"
 ---
 
 std::error_category::name - std::error_category::name

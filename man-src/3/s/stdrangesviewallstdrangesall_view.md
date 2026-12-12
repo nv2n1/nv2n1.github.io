@@ -4,6 +4,7 @@ name: "stdrangesviewallstdrangesall_view"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangesviewallstdrangesall_view/"
+description: "std::ranges::view::all,std::ranges::all_view - std::ranges::view::all,std::ranges::all_view"
 ---
 
 std::ranges::view::all,std::ranges::all_view - std::ranges::view::all,std::ranges::all_view
@@ -49,4 +50,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;0 1
+&nbsp;&nbsp;0 1

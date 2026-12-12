@@ -131,8 +131,7 @@ description: "tinc.conf – tinc daemon configuration"
 <dt><i>PrivateKey </i><code>= </code><i>key Bq </i>obsolete</dt>
 <dd>The private RSA key of this tinc daemon. It will allow this tinc daemon to authenticate itself to other daemons.</dd>
 <dt><i>PrivateKeyFile </i><code>= </code><i>filename Po </i>/etc/tinc/ <i>NETNAME </i><code>/rsa_key.priv Pc </code>The file in which the private RSA key of this tinc daemon resides.</dt>
-<dd>
-</dd><dt><i>ProcessPriority </i><code>= low | normal | high</code></dt>
+<dt><i>ProcessPriority </i><code>= low | normal | high</code></dt>
 <dd>When this option is used the priority of the tincd process will be adjusted. Increasing the priority may help to reduce latency and packet loss on the VPN.</dd>
 <dt><i>Proxy </i><code>= socks4 | socks5 | http | exec </code><i>&#8230; Bq </i>experimental</dt>
 <dd>Use a proxy when making outgoing connections. The following proxy types are currently supported:</dd>
@@ -174,8 +173,7 @@ description: "tinc.conf – tinc daemon configuration"
 <dt><i>MACLength </i><code>= </code><i>length (4) </i></dt>
 <dd>The length of the message authentication code used to authenticate UDP packets. Can be anything from Qq 0 up to the length of the digest produced by the digest algorithm.</dd>
 <dt><i>PMTU </i><code>= </code><i>mtu Po </i>1514 Pc This option controls the initial path MTU to this node.</dt>
-<dd>
-</dd><dt><i>PMTUDiscovery </i><code>= yes | no Po </code>yes Pc When this option is enabled, tinc will try to discover the path MTU to this node.</dt>
+<dt><i>PMTUDiscovery </i><code>= yes | no Po </code>yes Pc When this option is enabled, tinc will try to discover the path MTU to this node.</dt>
 <dd>After the path MTU has been discovered, it will be enforced on the VPN.</dd>
 <dt><i>Port </i><code>= </code><i>port (655) </i></dt>
 <dd>The port number on which this tinc daemon is listening for incoming connections, which is used if no port number is specified in an <i>Address</i> statement.</dd>

@@ -20,7 +20,7 @@ description: "gnutls_transport_set_push_function – API function"
 <dd> a callback function similar to <code>write()</code></dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This is the function where you set a push function for gnutls to use in order to send data. If you are going to use berkeley style sockets, you do not need to use this function since the default <a href="/docs/linux/man/2-send/">send</a>(2) will probably be ok. Otherwise you should specify this function for gnutls to be able to send data. The callback should return a positive number indicating the bytes sent, and -1 on error. </p>
-<p>&nbsp;<wbr><i>push_func</i>&nbsp;<wbr>is of the form, ssize_t (*gnutls_push_func)(gnutls_transport_ptr_t, const void*, size_t);</p>
+<p>&nbsp;<i>push_func</i>&nbsp;is of the form, ssize_t (*gnutls_push_func)(gnutls_transport_ptr_t, const void*, size_t);</p>
 <h2>REPORTING BUGS</h2>
 <p> Report bugs to &lt;bugs [at] gnutls.org&gt;.<br/>
  Home page: <a rel="nofollow" href="http://www.gnutls.org">http://www.gnutls.org</a> </p>

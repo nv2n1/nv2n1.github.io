@@ -4,6 +4,7 @@ name: "sks"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-sks/"
+description: "SKS - Synchronizing Key Server"
 ---
 
 SKS - Synchronizing Key Server
@@ -176,7 +177,7 @@ You won't need most of the options below for normal operation. These options can
 </dd><dt>-server_contact
 </dt><dd>Set OpenPGP KeyID of the server contact
 </dd><dt>--help, -help
-</dt><dd></dd><dt>-stdin
+</dt><dt>-stdin
 </dt><dd>Read keyids from stdin (sksclient only) 
  Displays list of options.</dd></dl>
 

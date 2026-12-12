@@ -4,6 +4,7 @@ name: "rdma_get_devices"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_get_devices/"
+description: "rdma_get_devices - Get a list of RDMA devices currently available."
 ---
 
 rdma_get_devices - Get a list of RDMA devices currently available.

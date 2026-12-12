@@ -9,12 +9,12 @@ description: "cupsfilter – convert a file to another format using cups filters
 
 <p>cupsfilter &#8211; convert a file to another format using cups filters (deprecated)</p>
 <h2>Synopsis</h2>
-<p><code>cupsfilter</code> [ <code>&#8211;list-filters</code> ] [ <code>-D</code> ] [ <code>-U</code> <i>user</i> ] [ <code>-c</code> <i>config-file</i> ] [ <code>-d</code> <i>printer</i> ] [ <code>-e</code> ] [ <code>-i</code> <i>mime/type</i> ] [ <code>-j</code> <i>job-id[,N]</i> ] [ <code>-m</code> <i>mime/type</i> ] [ <code>-n</code> <i>copies</i> ] [ <code>-o</code> <i>name=value</i> ] [ <code>-p</code> <i>filename.ppd</i> ] [ <code>-t</code> <i>title</i> ] [ <code>-u</code> ] <i>filename</i></p>
+<p><code>cupsfilter</code> [ <code>--list-filters</code> ] [ <code>-D</code> ] [ <code>-U</code> <i>user</i> ] [ <code>-c</code> <i>config-file</i> ] [ <code>-d</code> <i>printer</i> ] [ <code>-e</code> ] [ <code>-i</code> <i>mime/type</i> ] [ <code>-j</code> <i>job-id[,N]</i> ] [ <code>-m</code> <i>mime/type</i> ] [ <code>-n</code> <i>copies</i> ] [ <code>-o</code> <i>name=value</i> ] [ <code>-p</code> <i>filename.ppd</i> ] [ <code>-t</code> <i>title</i> ] [ <code>-u</code> ] <i>filename</i></p>
 <h2>Description</h2>
 <p><code>cupsfilter</code> is a front-end to the CUPS filter subsystem which allows you to convert a file to a specific format, just as if you had printed the file through CUPS. By default, <code>cupsfilter</code> generates a PDF file. The converted file is sent to the standard output.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;list-filters</code></dt>
+<dt><code>--list-filters</code></dt>
 <dd>Do not actually run the filters, just print the filters used to stdout.</dd>
 <dt><code>-D</code></dt>
 <dd>Delete the input file after conversion.</dd>

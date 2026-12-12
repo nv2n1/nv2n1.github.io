@@ -1484,13 +1484,12 @@ Example:
 <dl>
 <dt><code>+</code></dt>
 <dd> Permit this protocol in addition to protocols already permitted (this is the default if no modifier is used).</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Deny this protocol, removing it from the list of protocols already permitted.</dd>
 <dt><code>=</code></dt>
 <dd> Permit only this protocol (ignoring the list already permitted), though subject to later modification by subsequent entries in the comma separated list.</dd></dl>
 </dl>
-<dt>
-</dt><dd> For example:</dd>
+<dd> For example:</dd>
 <dl>
 <dl>
 <dt><i>&#8211;proto</i> -ftps</dt>
@@ -1500,8 +1499,7 @@ Example:
 <dt><i>&#8211;proto</i> =http,https</dt>
 <dd> also only enables http and https</dd></dl>
 </dl>
-<dt>
-</dt><dd> Unknown protocols produce a warning. This allows scripts to safely rely on being able to disable potentially dangerous protocols, without relying upon support for that protocol being built into curl to avoid an error. </dd>
+<dd> Unknown protocols produce a warning. This allows scripts to safely rely on being able to disable potentially dangerous protocols, without relying upon support for that protocol being built into curl to avoid an error. </dd>
 <p> This option can be used multiple times, in which case the effect is the same as concatenating the protocols into one instance of the option. </p>
 <p> Example: </p>
 <pre>
@@ -1810,8 +1808,7 @@ Example:
 <dt><code>100-199,500-599</code></dt>
 <dd> specifies two separate 100-byte ranges(*) (HTTP)</dd></dl>
 </dl>
-<dt>
-</dt><dd> (*) = NOTE that this will cause the server to reply with a multipart response, which will be returned as-is by curl! Parsing or otherwise transforming this response is the responsibility of the caller. </dd>
+<dd> (*) = NOTE that this will cause the server to reply with a multipart response, which will be returned as-is by curl! Parsing or otherwise transforming this response is the responsibility of the caller. </dd>
 <p> Only digit characters (0-9) are valid in the &#8216;start&#8217; and &#8216;stop&#8217; fields of the &#8216;start-stop&#8217; range syntax. If a non-digit character is given in the range, the server&#8217;s response will be unspecified, depending on the server&#8217;s configuration. </p>
 <p> You should also be aware that many HTTP/1.1 servers do not have this feature enabled, so that when you attempt to get a range, you will instead get the whole document. </p>
 <p> FTP and SFTP range downloads only support the simple &#8216;start-stop&#8217; syntax (optionally with one of the numbers omitted). FTP use depends on the extended FTP command SIZE. </p>
@@ -2432,7 +2429,7 @@ curl - T file https : // example.com
 <p> The third line (starts with &quot;Features:&quot;) shows specific features libcurl reports to offer. Available features include: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>alt-svc</dt>
 <dd> <p> Support for the Alt-Svc: header is provided. </p>
@@ -2531,7 +2528,7 @@ curl - T file https : // example.com
 <p> The variables available are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>content_type</code></dt>
 <dd> <p> The Content-Type of the requested document, if there was any. </p>

@@ -30,7 +30,7 @@ description: "glob – globbing pathnames"
 <p>The nice and simple rule given above: &quot;expand a wildcard pattern into the list of matching pathnames&quot; was the original UNIX definition. It allowed one to have patterns that expand into an empty list, as in </p>
 <pre> xv -wait 0 *.gif *.jpg</pre>
 <p>where perhaps no *.gif files are present (and this is not an error). However, POSIX requires that a wildcard pattern is left unchanged when it is syntactically incorrect, or the list of matching pathnames is empty. With <i>bash</i> one can force the classical behavior using this command: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;shopt -s nullglob </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;shopt -s nullglob </p>
 <p> (Similar problems occur elsewhere. For example, where old scripts have </p>
 <pre> rm `find . -name &quot;*~&quot;`</pre>
 <p>new scripts require </p>

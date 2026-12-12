@@ -8,15 +8,14 @@ description: "ntp-wait – waits until ntpd is in synchronized state"
 ---
 
 <p>ntp-wait &#8211; waits until ntpd is in synchronized state</p>
-<h2>&nbsp;<wbr></h2>
+<h2>&nbsp;</h2>
 <h2>Synopsis</h2>
 <p><code>ntp-wait [ -fv ] [ -n </code><i>tries</i><code> ] [ -s </code><i>seconds</i><code> ]</code> </p>
 <h2>Description</h2>
 <p>The <code>ntp-wait</code> program blocks until ntpd is in synchronized state. This can be useful at boot time, to delay the boot sequence until after &quot;ntpd -g&quot; has set the time. </p>
 <h2>Command Line Options</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-f</code></dt>
 <dd>Return a non-zero exit code if the state is unknown.</dd>
 <dt><code>-n </code><i>tries</i></dt>

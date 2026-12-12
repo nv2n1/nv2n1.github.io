@@ -18,8 +18,7 @@ description: "dtrexc.f –"
 <p> <code>DTREXC</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DTREXC reorders the real Schur factorization of a real matrix
  A = Q*T*Q**T, so that the diagonal block of T with row index IFST is
@@ -32,11 +31,10 @@ description: "dtrexc.f –"
  2-by-2 diagonal block has its diagonal elements equal and its
  off-diagonal elements of opposite sign.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>COMPQ</i> </dd>
+<dd> <i>COMPQ</i> </dd>
 <pre>
           COMPQ is CHARACTER*1
           = 'V':  update the matrix Q of Schur vectors;
@@ -105,18 +103,16 @@ ILST
                 reordered, and ILST points to the first row of the
                 current position of the block being moved.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 146 of file dtrexc.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

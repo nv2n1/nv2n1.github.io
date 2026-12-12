@@ -28,7 +28,7 @@ description: "zsyrfsx.f –"
  before calling this routine, as described by arguments EQUED and S
  below. In this case, the solution and error bounds returned are
  for the original unequilibrated system.</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre> Some optional parameters are bundled in the PARAMS array. These
  settings determine how refinement is performed, but often the
  defaults are acceptable. If the defaults are acceptable, users
@@ -264,7 +264,7 @@ description: "zsyrfsx.f –"
  ERR_BNDS_NORM(:,1) and ERR_BNDS_COMP(:,1). To get information
  about all of the right-hand sides check ERR_BNDS_NORM or
  ERR_BNDS_COMP.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

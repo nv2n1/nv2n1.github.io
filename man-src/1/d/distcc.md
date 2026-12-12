@@ -22,7 +22,7 @@ description: "distcc – distributed C/C++/ObjC compiler with distcc-pump extens
 <p> distcc can run across either TCP sockets (on port 3632 by default), or through a tunnel command such as <a href="/docs/linux/man/1-ssh/">ssh</a>(1). For TCP connections the volunteers must run the <a href="/docs/linux/man/1-distccd/">distccd</a>(1) daemon either directly or from inetd. For SSH connections distccd must be installed but should <code>not</code> be listening for connections. </p>
 <p> TCP connections should only be used on secure networks because there is no user authentication or protection of source or object code. SSH connections are typically 25% slower because of processor overhead for encryption, although this can vary greatly depending on CPUs, network and the program being built. </p>
 <p> distcc is intended to be used with GNU Make&#8217;s <code>-j </code> option, which runs several compiler processes concurrently. distcc spreads the jobs across both local and remote CPUs. Because distcc is able to distribute most of the work across the network, a higher concurrency level can be used than for local builds. As a rule of thumb, the <code>-j </code> value should be set to about twice the total number of available server CPUs but subject to client limitations. This setting allows for maximal interleaving of tasks being blocked waiting for disk or network IO. Note that distcc can also work with other build control tools, such as SCons, where similar concurrency settings must be adjusted. </p>
-<p> The <code>-j</code> setting, especially for large values of <code>-j,</code> must take into account the CPU load on the client. Additional measures may be needed to curtail the client load. For example, concurrent linking should be severely curtailed using auxiliary locks. The effect of other build activity, such as Java compilation when building mixed code, should be considered. The <code>&#8211;localslots_cpp</code> parameter is by default set to 16. This limits the number of concurrent processes that do preprocessing in plain distcc (non-pump) mode. Therefore, larger <code>-j </code> values than 16 may be used without overloading a single-CPU client due to preprocessing. Such large values may speed up parts of the build that do not involve C compilations, but they may not be useful to distcc efficiency in plain mode. </p>
+<p> The <code>-j</code> setting, especially for large values of <code>-j,</code> must take into account the CPU load on the client. Additional measures may be needed to curtail the client load. For example, concurrent linking should be severely curtailed using auxiliary locks. The effect of other build activity, such as Java compilation when building mixed code, should be considered. The <code>--localslots_cpp</code> parameter is by default set to 16. This limits the number of concurrent processes that do preprocessing in plain distcc (non-pump) mode. Therefore, larger <code>-j </code> values than 16 may be used without overloading a single-CPU client due to preprocessing. Such large values may speed up parts of the build that do not involve C compilations, but they may not be useful to distcc efficiency in plain mode. </p>
 <p> In contrast, using pump mode and say 40 servers, a setting of <code>-j80</code> or larger may be appropriate even for single-CPU clients. </p>
 <p> It is strongly recommended that you install the same compiler version on all machines participating in a build. Incompatible compilers may cause mysterious compile or link failures.</p>
 <h2>QUICKSTART</h2>
@@ -30,36 +30,30 @@ description: "distcc – distributed C/C++/ObjC compiler with distcc-pump extens
 <dt>1</dt>
 <dd> For each machine, download distcc, unpack, and install.</dd>
 <dt>2</dt>
-<dd> On each of the servers, run <code>distccd &#8211;daemon</code> with <code>&#8211;allow</code> options to restrict access.</dd>
+<dd> On each of the servers, run <code>distccd --daemon</code> with <code>--allow</code> options to restrict access.</dd>
 <dt>3</dt>
 <dd> Put the names of the servers in your environment:</dd>
 <dl>
-<dt>
-</dt><dd> $ export DISTCC_HOSTS=&#8217;localhost red green blue&#8217;</dd></dl>
+<dd> $ export DISTCC_HOSTS=&#8217;localhost red green blue&#8217;</dd></dl>
 <dt>4</dt>
 <dd> Build!</dd>
 <dl>
-<dt>
-</dt><dd> $ make -j8 CC=distcc</dd></dl>
+<dd> $ make -j8 CC=distcc</dd></dl>
 </dl>
 <h2>QUICKSTART FOR DISTCC-PUMP MODE</h2>
 <p> Proceed as above, but in Step 3, specify that the remote hosts are to carry the burden of preprocessing and that the files sent over the network should be compressed: </p>
 <dl>
-<dt>
-</dt><dd> $ export DISTCC_HOSTS=&#8217;&#8211;randomize localhost red,cpp,lzo green,cpp,lzo blue,cpp,lzo&#8217;</dd></dl>
-<p> The <code>&#8211;randomize</code> option enforces a uniform usage of compile servers. While you will get some benefit from distcc&#8217;s pump mode with only a few servers, you get increasing benefit with more server CPUs (up to the hundreds!). Wrap your build inside the pump command, here assuming 10 servers: </p>
+<dd> $ export DISTCC_HOSTS=&#8217;&#8211;randomize localhost red,cpp,lzo green,cpp,lzo blue,cpp,lzo&#8217;</dd></dl>
+<p> The <code>--randomize</code> option enforces a uniform usage of compile servers. While you will get some benefit from distcc&#8217;s pump mode with only a few servers, you get increasing benefit with more server CPUs (up to the hundreds!). Wrap your build inside the pump command, here assuming 10 servers: </p>
 <dl>
-<dt>
-</dt><dd> $ pump make -j20 CC=distcc</dd></dl>
+<dd> $ pump make -j20 CC=distcc</dd></dl>
 <h2>QUICKSTART FOR DISTCC-GSSAPI MODE</h2>
 <p> Proceed as per the <code>QUICKSTART</code> but in Step 3, specify that the remote hosts are to mutually authenticate with the client: </p>
 <dl>
-<dt>
-</dt><dd> $ export DISTCC_HOSTS=&#8217;&#8211;randomize localhost red,auth green,auth blue,auth&#8217;</dd></dl>
+<dd> $ export DISTCC_HOSTS=&#8217;&#8211;randomize localhost red,auth green,auth blue,auth&#8217;</dd></dl>
 <p> If distccd runs under a specific principal name then execute the following command prior to step 4: </p>
 <dl>
-<dt>
-</dt><dd> export DISTCC_PRINICIPAL=&lt;name&gt;</dd></dl>
+<dd> export DISTCC_PRINICIPAL=&lt;name&gt;</dd></dl>
 <h2>HOW PLAIN (NON-PUMP) DISTCC WORKS</h2>
 <p> distcc only ever runs the compiler and assembler remotely. With plain distcc, the preprocessor must always run locally because it needs to access various header files on the local machine which may not be present, or may not be the same, on the volunteer. The linker similarly needs to examine libraries and object files, and so must run locally. </p>
 <p> The compiler and assembler take only a single input file (the preprocessed source) and produce a single output (the object file). distcc ships these two files across the network and can therefore run the compiler/assembler remotely. </p>
@@ -84,42 +78,36 @@ description: "distcc – distributed C/C++/ObjC compiler with distcc-pump extens
 <h2>OPTION SUMMARY</h2>
 <p> Most options passed to distcc are interpreted as compiler options. The following options are understood by distcc itself. If any of these options are specified, distcc will not invoke the compiler. </p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Displays summary instructions.</dd></dl>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Displays the distcc client version.</dd></dl>
 <dl>
-<dt><code>&#8211;show-hosts</code></dt>
+<dt><code>--show-hosts</code></dt>
 <dd> Displays the host list that distcc would use. See the Host Specifications section.</dd></dl>
 <dl>
-<dt><code>&#8211;scan-includes</code></dt>
+<dt><code>--scan-includes</code></dt>
 <dd> Displays the list of files that distcc would send to the remote machine, as computed by the include server. This is a conservative (over-)approximation of the files that would be read by the C compiler. This option only works in pump mode. See the &quot;How Distcc-pump Mode Works&quot; section for details on how this is computed.</dd>
 <dl>
-<dt>
-</dt><dd>
-<p> The list output by <code>distcc &#8211;scan-includes</code> will contain one entry per line. Each line contains a category followed by a path. The category is one of FILE, SYMLINK, DIRECTORY, or SYSTEMDIR:</p>
+<dd>
+<p> The list output by <code>distcc --scan-includes</code> will contain one entry per line. Each line contains a category followed by a path. The category is one of FILE, SYMLINK, DIRECTORY, or SYSTEMDIR:</p>
 </dd><dl>
-<dt>
-</dt><dd> <code>FILE</code> indicates a source file or header file that would be sent to the distcc server host.</dd>
-<dt>
-</dt><dd> <code>SYMLINK</code> indicates a symbolic link that would be sent to the distcc server host.</dd>
-<dt>
-</dt><dd> <code>DIRECTORY</code> indicates a directory that may be needed in order to compile the source file. For example, a directory &quot;foo&quot; may be needed because of an include of the form #include &quot;foo/../bar.h&quot;. Such directories would be created on the distcc server host.</dd>
-<dt>
-</dt><dd> <code>SYSTEMDIR</code> indicates a system include directory, i.e. a directory which is on the compiler&#8217;s default include path, such as &quot;/usr/include&quot;; such directories are assumed to be present on the distcc server host, and so would not be sent to the distcc server host.</dd></dl>
+<dd> <code>FILE</code> indicates a source file or header file that would be sent to the distcc server host.</dd>
+<dd> <code>SYMLINK</code> indicates a symbolic link that would be sent to the distcc server host.</dd>
+<dd> <code>DIRECTORY</code> indicates a directory that may be needed in order to compile the source file. For example, a directory &quot;foo&quot; may be needed because of an include of the form #include &quot;foo/../bar.h&quot;. Such directories would be created on the distcc server host.</dd>
+<dd> <code>SYSTEMDIR</code> indicates a system include directory, i.e. a directory which is on the compiler&#8217;s default include path, such as &quot;/usr/include&quot;; such directories are assumed to be present on the distcc server host, and so would not be sent to the distcc server host.</dd></dl>
 </dl>
 <dt><code>-j</code></dt>
 <dd> Displays distcc&#8217;s concurrency level, as calculated from the host list; it is the maximum number of outstanding jobs issued by this client to all servers. By default this will be four times the number of hosts in the host list, unless the /LIMIT option was used in the host list. See the Host Specifications section.</dd></dl>
 <dl>
-<dt><code>&#8211;show-principal</code></dt>
-<dd> Displays the name of the distccd security principal extracted from the environment. <code>This option is only available if distcc was compiled with</code> <code>the &#8211;with-auth configure option.</code> </dd>
+<dt><code>--show-principal</code></dt>
+<dd> Displays the name of the distccd security principal extracted from the environment. <code>This option is only available if distcc was compiled with</code> <code>the --with-auth configure option.</code> </dd>
 </dl>
 <h2>INSTALLING DISTCC</h2>
 <p> There are three different ways to call distcc, to suit different circumstances:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> distcc can be installed under the name of the real compiler, to intercept calls to it and run them remotely. This &quot;masqueraded&quot; compiler has the widest compatibility with existing source trees, and is convenient when you want to use distcc for all compilation. The fact that distcc is being used is transparent to the makefiles. </p>
 <p> distcc can be prepended to compiler command lines, such as &quot;distcc cc -c hello.c&quot; or CC=&quot;distcc gcc&quot;. This is convenient when you want to use distcc for only some compilations or to try it out, but can cause trouble with some makefiles or versions of libtool that assume $CC does not contain a space. </p>
 <p> Finally, distcc can be used directly as a compiler. &quot;cc&quot; is always used as the name of the real compiler in this &quot;implicit&quot; mode. This can be convenient for interactive use when &quot;explicit&quot; mode does not work but is not really recommended for new use.</dd></dl>
@@ -128,8 +116,7 @@ description: "distcc – distributed C/C++/ObjC compiler with distcc-pump extens
 <p> The basic idea is to create a &quot;masquerade directory&quot; which contains links from the name of the real compiler to the distcc binary. This directory is inserted early on the PATH, so that calls to the compiler are intercepted and distcc is run instead. distcc then removes itself from the PATH to find the real compiler. </p>
 <p> For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # mkdir /usr/lib/distcc/bin
 # cd /usr/lib/distcc/bin
@@ -144,8 +131,7 @@ description: "distcc – distributed C/C++/ObjC compiler with distcc-pump extens
 <p> It is possible to get a &quot;recursion error&quot; in masquerade mode, which means that distcc is somehow finding itself again, not the real compiler. This can indicate that you have two masquerade directories on the PATH, possibly because of having two distcc installations in different locations. It can also indicate that you&#8217;re trying to mix &quot;masqueraded&quot; and &quot;explicit&quot; operation. </p>
 <p> Recursion errors can be avoided by using shell scripts instead of links. For example, in /usr/lib/distcc/bin create a file cc which contains: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 #!/bin/sh 
 distcc /usr/bin/gcc &quot;$@&quot;
@@ -156,25 +142,22 @@ distcc /usr/bin/gcc &quot;$@&quot;
 <p> ccache is a program that speeds software builds by caching the results of compilations. ccache is normally called before distcc, so that results are retrieved from a normal cache. Some experimentation may be required for idiosyncratic makefiles to make everything work together. </p>
 <p> The most reliable method is to set</p>
 <dl>
-<dt>
-</dt><dd> <code>CCACHE_PREFIX=distcc</code></dd></dl>
+<dd> <code>CCACHE_PREFIX=distcc</code></dd></dl>
 <p> This tells ccache to run distcc as a wrapper around the real compiler. ccache still uses the real compiler to detect compiler upgrades. </p>
 <p> ccache can then be run using either a masquerade directory <i>or </i> by setting</p>
 <dl>
-<dt>
-</dt><dd> <code>CC=ccache gcc</code></dd></dl>
+<dd> <code>CC=ccache gcc</code></dd></dl>
 <p> As of version 2.2, ccache does not cache compilation from preprocessed source and so will never get a cache hit if it is run from distccd or distcc. It must be run only on the client side and before distcc to be any use. </p>
 <p> distcc&#8217;s pump mode is not compatible with ccache.</p>
 <h2>HOST SPECIFICATIONS</h2>
 <p> A &quot;host list&quot; tells distcc which machines to use for compilation. In order, distcc looks in the <code>$DISTCC_HOSTS</code> environment variable, the user&#8217;s <code>$DISTCC_DIR/hosts</code> file, and the system-wide host file. If no host list can be found, distcc emits a warning and compiles locally. </p>
 <p> The host list is a simple whitespace separated list of host specifications. The simplest and most common form is a host names, such as </p>
 <dl>
-<dt>
-</dt><dd> <code>localhost red green blue</code></dd></dl>
+<dd> <code>localhost red green blue</code></dd></dl>
 <p> distcc prefers hosts towards the start of the list, so machines should be listed in descending order of speed. In particular, when only a single compilation can be run (such as from a configure script), the first machine listed is used (but see <i>&#8211;randomize</i> below). </p>
 <p> Placing <i>localhost</i> at the right point in the list is important to getting good performance. Because overhead for running jobs locally is low, localhost should normally be first. However, it is important that the client have enough cycles free to run the local jobs and the distcc client. If the client is slower than the volunteers, or if there are many volunteers, then the client should be put later in the list or not at all. As a general rule, if the aggregate CPU speed of the client is less than one fifth of the total, then the client should be left out of the list. </p>
 <p> If you have a large shared build cluster and a single shared hosts file, the above rules would cause the first few machines in the hosts file to be tried first even though they are likely to be busier than machines later in the list. To avoid this, place the keyword <i>&#8211;randomize</i> into the host list. This will cause the host list to be randomized, which should improve performance slightly for large build clusters. </p>
-<p> There are two special host names <code>&#8211;localslots</code> and <code>&#8211;localslots_cpp</code> which are useful for adjusting load on the local machine. The <code>&#8211;localslots</code> host specifies how many jobs that cannot be run remotely that can be run concurrently on the local machine, while <code>&#8211;localslots_cpp</code> controls how many preprocessors will run in parallel on the local machine. Tuning these values can improve performance. Linking on large projects can take large amounts of memory. Running parallel linkers, which cannot be executed remotely, may force the machine to swap, which reduces performance over just running the jobs in sequence without swapping. Getting the number of parallel preprocessors just right allows you to use larger parallel factors with make, since the local machine now has some machanism for measuring local resource usage. </p>
+<p> There are two special host names <code>--localslots</code> and <code>--localslots_cpp</code> which are useful for adjusting load on the local machine. The <code>--localslots</code> host specifies how many jobs that cannot be run remotely that can be run concurrently on the local machine, while <code>--localslots_cpp</code> controls how many preprocessors will run in parallel on the local machine. Tuning these values can improve performance. Linking on large projects can take large amounts of memory. Running parallel linkers, which cannot be executed remotely, may force the machine to swap, which reduces performance over just running the jobs in sequence without swapping. Getting the number of parallel preprocessors just right allows you to use larger parallel factors with make, since the local machine now has some machanism for measuring local resource usage. </p>
 <p> Finally there is the host entry </p>
 <p> Performance depends on the details of the source and makefiles used for the project, and the machine and network speeds. Experimenting with different settings for the host list and <code>-j</code> factor may improve performance. </p>
 <p> The syntax is </p>
@@ -211,14 +194,13 @@ DISTCC_HOSTS = HOSTSPEC... HOSTSPEC = LOCAL_HOST | SSH_HOST | TCP_HOST | OLDSTYL
 <dd> Enables distcc-pump mode for this host. Note: the build command must be wrapped in the pump script in order to start the include server.</dd>
 <dt><code>,auth</code></dt>
 <dd> Enables GSSAPI-based mutual authentication for this host.</dd>
-<dt><code>&#8211;randomize</code></dt>
+<dt><code>--randomize</code></dt>
 <dd> Randomize the order of the host list before execution.</dd>
 <dt><code>+zeroconf</code></dt>
 <dd> <code>This option is only available if distcc was compiled with Avahi support enabled at configure time.</code> When this special entry is present in the hosts list, distcc will use Avahi Zeroconf DNS Service Discovery (DNS-SD) to locate any available distccd servers on the local network. This avoids the need to explicitly list the host names or IP addresses of the distcc server machines. The distccd servers must have been started with the &quot;&#8211;zeroconf&quot; option to distccd. An important caveat is that in the current implementation, pump mode (&quot;,cpp&quot;) and compression (&quot;,lzo&quot;) will never be used for hosts located via zeroconf.</dd></dl>
 <p> Here is an example demonstrating some possibilities: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>localhost/2 @bigman/16:/opt/bin/distccd oldmachine:4200/1</code>
 <code># cartman is down</code>
@@ -235,15 +217,14 @@ DISTCC_HOSTS = HOSTSPEC... HOSTSPEC = LOCAL_HOST | SSH_HOST | TCP_HOST | OLDSTYL
 <h2>SEARCH PATHS</h2>
 <p> If the compiler name is an absolute path, it is passed verbatim to the server and the compiler is run from that directory. For example: </p>
 <dl>
-<dt>
-</dt><dd> <code>distcc /usr/local/bin/gcc-3.1415 -c hello.c</code></dd></dl>
+<dd> <code>distcc /usr/local/bin/gcc-3.1415 -c hello.c</code></dd></dl>
 <p> If the compiler name is not absolute, or not fully qualified, distccd&#8217;s PATH is searched. When distcc is run from a masquerade directory, only the base name of the compiler is used. The client&#8217;s PATH is used only to run the preprocessor and has no effect on the server&#8217;s path.</p>
 <h2>TIMEOUTS</h2>
 <p> Both the distcc client and server impose timeouts on transfer of data across the network. This is intended to detect hosts which are down or unreachable, and to prevent compiles hanging indefinitely if a server is disconnected while in use. If a client-side timeout expires, the job will be re-run locally. </p>
 <p> The timeouts are not configurable at present.</p>
 <h2>DIAGNOSTICS</h2>
 <p> Error messages or warnings from local or remote compilers are passed through to diagnostic output on the client. </p>
-<p> distcc can supply extensive debugging information when the verbose option is used. This is controlled by the <code>DISTCC_VERBOSE</code> environment variable on the client, and the <code>&#8211;verbose</code> option on the server. For troubleshooting, examine both the client and server error messages.</p>
+<p> distcc can supply extensive debugging information when the verbose option is used. This is controlled by the <code>DISTCC_VERBOSE</code> environment variable on the client, and the <code>--verbose</code> option on the server. For troubleshooting, examine both the client and server error messages.</p>
 <h2>EXIT CODES</h2>
 <p> The exit code of distcc is normally that of the compiler: zero for successful compilation and non-zero otherwise. </p>
 <p> distcc distinguishes between &quot;genuine&quot; errors such as a syntax error in the source, and &quot;accidental&quot; errors such as a networking problem connecting to a volunteer. In the case of accidental errors, distcc will retry the compilation locally unless the DISTCC_FALLBACK option has been disabled. </p>
@@ -290,7 +271,7 @@ DISTCC_HOSTS = HOSTSPEC... HOSTSPEC = LOCAL_HOST | SSH_HOST | TCP_HOST | OLDSTYL
 <dd> GSS-API &#8211; Catchall error code for GSS-API related errors. </dd>
 </dl>
 <h2>FILES</h2>
-<p> If $DISTCC_HOSTS is not set, distcc reads a host list from either <code>$DISTCC_DIR/hosts</code> or a system-wide configuration file set at compile time. The file locations are shown in the output from <code>distcc &#8211;help</code> </p>
+<p> If $DISTCC_HOSTS is not set, distcc reads a host list from either <code>$DISTCC_DIR/hosts</code> or a system-wide configuration file set at compile time. The file locations are shown in the output from <code>distcc --help</code> </p>
 <p> distcc creates a number of temporary and lock files underneath the temporary directory.</p>
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> distcc&#8217;s behaviour is controlled by a number of environment variables. For most cases nothing need be set if the host list is stored in a file.</p>
@@ -326,12 +307,12 @@ DISTCC_HOSTS = HOSTSPEC... HOSTSPEC = LOCAL_HOST | SSH_HOST | TCP_HOST | OLDSTYL
 <dt><code>DCC_EMAILLOG_WHOM_TO_BLAME</code></dt>
 <dd> The email address for discrepancy email; the default is &quot;distcc-pump-errors&quot;.</dd>
 <dt><code>DISTCC_PRINCIPAL</code></dt>
-<dd> If set, specifies the name of the principal that distccd runs under, and is used to authenticate the server to the client. <code>This environment variable is only used if distcc was compiled with</code> <code>the &#8211;with-auth configure option and the ,auth per host option is specified.</code></dd></dl>
+<dd> If set, specifies the name of the principal that distccd runs under, and is used to authenticate the server to the client. <code>This environment variable is only used if distcc was compiled with</code> <code>the --with-auth configure option and the ,auth per host option is specified.</code></dd></dl>
 <h2>CROSS COMPILING</h2>
 <p> Cross compilation means building programs to run on a machine with a different processor, architecture, or operating system to where they were compiled. distcc supports cross compilation, including teams of mixed-architecture machines, although some changes to the compilation commands may be required. </p>
 <p> The compilation command passed to distcc must be one that will execute properly on every volunteer machine to produce an object file of the appropriate type. If the machines have different processors, then simply using <code>distcc cc</code> will probably not work, because that will normally invoke the volunteer&#8217;s native compiler. </p>
 <p> Machines with the same CPU but different operating systems may not necessarily generate compatible .o files. </p>
-<p> Several different gcc configurations can be installed side-by-side on any machine. If you build gcc from source, you should use the <code>&#8211;program-suffix configuration</code> options to cause it to be installed with a name that encodes the gcc version and the target platform. </p>
+<p> Several different gcc configurations can be installed side-by-side on any machine. If you build gcc from source, you should use the <code>--program-suffix configuration</code> options to cause it to be installed with a name that encodes the gcc version and the target platform. </p>
 <p> The recommended convention for the gcc name is <i>TARGET-gcc-VERSION</i> such as <code>i686-linux-gcc-3.2</code> . GCC 3.3 will install itself under this name, in addition to <i>TARGET-gcc</i> and, if it&#8217;s native, <i>gcc-VERSION </i> and <i>gcc</i> . </p>
 <p> The compiler must be installed under the same name on the client and on every volunteer machine.</p>
 <h2>BUGS</h2>

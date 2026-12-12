@@ -4,6 +4,7 @@ name: "ncl_ezmap_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ezmap_params/"
+description: "Ezmap_params - This document briefly describes all internal parameters of EZMAP."
 ---
 
 Ezmap_params - This document briefly describes all internal parameters of EZMAP. 

@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-squatter/"
 description: "squatter – create SQUAT indexes for mailboxes"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>squatter &#8211; create SQUAT indexes for mailboxes</p>
 <h2>Synopsis</h2>
@@ -36,4 +36,4 @@ description: "squatter – create SQUAT indexes for mailboxes"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf /etc/cyrus.conf</code></dt>
-<dd></dd></dl>
+</dl>

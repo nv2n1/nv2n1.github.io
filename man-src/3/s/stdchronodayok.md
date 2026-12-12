@@ -4,6 +4,7 @@ name: "stdchronodayok"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronodayok/"
+description: "std::chrono::day::ok - std::chrono::day::ok"
 ---
 
 std::chrono::day::ok - std::chrono::day::ok

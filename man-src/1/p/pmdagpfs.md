@@ -13,11 +13,11 @@ description: "pmdagpfs – gpfs filesystem statistics performance metrics domain
 <p> <code>pmdagpfs</code> is a Performance Metrics Domain Agent (PMDA) which exports metric values from the <i>/usr/lpp/mmfs/bin/mmpmon</i> program to provide information on mounted gpfs filesystems.</p>
 <h2>INSTALLATION</h2>
 <p> Install the gpfs PMDA by using the Install script as root: </p>
-<p>#&nbsp;<wbr>cd&nbsp;<wbr>$PCP_PMDAS_DIR/gpfs </p>
-<p>#&nbsp;<wbr>./Install </p>
+<p>#&nbsp;cd&nbsp;$PCP_PMDAS_DIR/gpfs </p>
+<p>#&nbsp;./Install </p>
 <p> To uninstall, do the following as root: </p>
-<p>#&nbsp;<wbr>cd&nbsp;<wbr>$PCP_PMDAS_DIR/gpfs </p>
-<p>#&nbsp;<wbr>./Remove </p>
+<p>#&nbsp;cd&nbsp;$PCP_PMDAS_DIR/gpfs </p>
+<p>#&nbsp;./Remove </p>
 <p> <code>pmdagpfs</code> is launched by <i><a href="/docs/linux/man/1-pmcd/">pmcd</a></i>(1) and should never be executed directly. The Install and Remove scripts notify <i><a href="/docs/linux/man/1-pmcd/">pmcd</a></i>(1) when the agent is installed or removed.</p>
 <h2>FILES</h2>
 <dl>

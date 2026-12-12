@@ -22,16 +22,13 @@ description: "portreserve – reserve ports to prevent portmap mapping them"
 <h2>FILES</h2>
 <p> /etc/portreserve/*</p>
 <dl>
-<dt>
-</dt><dd> Service configuration files</dd></dl>
+<dd> Service configuration files</dd></dl>
 <p> /var/run/portreserve/socket</p>
 <dl>
-<dt>
-</dt><dd> communication socket for <code>portrelease</code></dd></dl>
+<dd> communication socket for <code>portrelease</code></dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-portrelease/">portrelease</a></code>(1)</p>
 <h2>AUTHOR</h2>
 <p> <code>Tim Waugh</code> &lt;twaugh [at] redhat.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>

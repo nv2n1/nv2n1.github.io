@@ -4,6 +4,7 @@ name: "snd_pcm_hw_constraint_integer"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_hw_constraint_integer/"
+description: "snd_pcm_hw_constraint_integer - apply an integer constraint to an interval"
 ---
 
 snd_pcm_hw_constraint_integer - apply an integer constraint to an interval
@@ -15,7 +16,7 @@ snd_pcm_hw_constraint_integer - apply an integer constraint to an interval
 <h2>Arguments</h2>
 
 <i>runtime</i>
-<dl><dd></dd><dd>PCM runtime instance</dd></dl>
+<dl><dd>PCM runtime instance</dd></dl>
  
 
  <i>var</i>

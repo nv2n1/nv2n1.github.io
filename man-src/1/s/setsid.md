@@ -12,28 +12,23 @@ description: "setsid – run a program in a new session"
 <h2>SYNOPSIS</h2>
 <p> <code>setsid</code> [options] <i>program</i> [<i>arguments</i>]</p>
 <h2>DESCRIPTION</h2>
-<p> <code>setsid</code> runs a program in a new session. The command calls <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) if already a process group leader. Otherwise, it executes a program in the current process. This default behavior is possible to override by the <code>&#8211;fork</code> option.</p>
+<p> <code>setsid</code> runs a program in a new session. The command calls <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) if already a process group leader. Otherwise, it executes a program in the current process. This default behavior is possible to override by the <code>--fork</code> option.</p>
 <h2>OPTIONS</h2>
-<p> <code>-c</code>, <code>&#8211;ctty</code></p>
+<p> <code>-c</code>, <code>--ctty</code></p>
 <dl>
-<dt>
-</dt><dd> Set the controlling terminal to the current one.</dd></dl>
-<p> <code>-f</code>, <code>&#8211;fork</code></p>
+<dd> Set the controlling terminal to the current one.</dd></dl>
+<p> <code>-f</code>, <code>--fork</code></p>
 <dl>
-<dt>
-</dt><dd> Always create a new process.</dd></dl>
-<p> <code>-w</code>, <code>&#8211;wait</code></p>
+<dd> Always create a new process.</dd></dl>
+<p> <code>-w</code>, <code>--wait</code></p>
 <dl>
-<dt>
-</dt><dd> Wait for the execution of the program to end, and return the exit status of this program as the exit status of <code>setsid</code>.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<dd> Wait for the execution of the program to end, and return the exit status of this program as the exit status of <code>setsid</code>.</dd></dl>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> Display version information and exit.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Display help text and exit.</dd></dl>
+<dd> Display help text and exit.</dd></dl>
 <h2>AUTHORS</h2>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/2-setsid/">setsid</a></code>(2)</p>

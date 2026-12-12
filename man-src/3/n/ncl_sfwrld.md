@@ -4,6 +4,7 @@ name: "ncl_sfwrld"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_sfwrld/"
+description: "SFWRLD - The subroutines SFWRLD and SFNORM are used to fill that portion of the plotter frame inside the area defined by a given polygonal boundary."
 ---
 
 SFWRLD - The subroutines SFWRLD and SFNORM are used to fill that portion of the plotter frame inside the area defined by a given polygonal boundary.
@@ -73,7 +74,7 @@ Both SFWRLD and SFNORM fill the area defined by the points (XRA(I),YRA(I)), for 
 
 <h2>Examples</h2>
 
-Use the ncargex command to see the following relevant examples: cmptit, agex12,<tt>&nbsp;<wbr></tt>
+Use the ncargex command to see the following relevant examples: cmptit, agex12,<tt>&nbsp;</tt>
  cpex01, cpex02, cpex03, sfex01, vvex01, tsoftf, fsfwrld.
 
 <h2>Access</h2>

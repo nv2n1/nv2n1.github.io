@@ -77,39 +77,39 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;log1p<code>(0)</code> = 0<br/>
-&nbsp;<wbr>&nbsp;Interest earned in 2 days on on $100, compounded daily at 1%<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;on a 30/360 calendar = 0.00555563<br/>
-&nbsp;<wbr>&nbsp;log(1+1e-16) = 0 log1p(1e-16) = 1e-16<br/>
-&nbsp;<wbr>&nbsp;log1p(-0) = -0<br/>
-&nbsp;<wbr>&nbsp;log1p(+Inf) = inf<br/>
-&nbsp;<wbr>&nbsp;log1p(-1) = -inf<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errno == ERANGE: Result too large<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FE_DIVBYZERO raised</p>
+<p>&nbsp;&nbsp;log1p<code>(0)</code> = 0<br/>
+&nbsp;&nbsp;Interest earned in 2 days on on $100, compounded daily at 1%<br/>
+&nbsp;&nbsp;&nbsp;on a 30/360 calendar = 0.00555563<br/>
+&nbsp;&nbsp;log(1+1e-16) = 0 log1p(1e-16) = 1e-16<br/>
+&nbsp;&nbsp;log1p(-0) = -0<br/>
+&nbsp;&nbsp;log1p(+Inf) = inf<br/>
+&nbsp;&nbsp;log1p(-1) = -inf<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errno == ERANGE: Result too large<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FE_DIVBYZERO raised</p>
 <h2>See also</h2>
 <p>log<br/>
 logf<br/>
 logl computes natural (base e) logarithm (ln(x))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 log10<br/>
 log10f<br/>
 log10l computes common (base 10) logarithm (log10(x))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 log2<br/>
 log2f<br/>
 log2l base 2 logarithm of the given number (log2(x))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 expm1<br/>
 expm1f<br/>
 expm1l returns e raised to the given power, minus one (ex-1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

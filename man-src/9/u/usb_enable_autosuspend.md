@@ -4,6 +4,7 @@ name: "usb_enable_autosuspend"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_enable_autosuspend/"
+description: "usb_enable_autosuspend - allow a USB device to be autosuspended"
 ---
 
 usb_enable_autosuspend - allow a USB device to be autosuspended
@@ -15,7 +16,7 @@ usb_enable_autosuspend - allow a USB device to be autosuspended
 <h2>Arguments</h2>
 
 <i>udev</i>
-<dl><dd></dd><dd>the USB device which may be autosuspended</dd></dl>
+<dl><dd>the USB device which may be autosuspended</dd></dl>
 
 <h2>Description</h2>
 

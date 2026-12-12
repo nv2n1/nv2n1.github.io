@@ -7,7 +7,7 @@ url: "/docs/linux/man/8-semanage-dontaudit/"
 description: "semanage-dontaudit – SELinux Policy Management dontaudit tool"
 ---
 
-<p><code>semanage-dontaudit &#8211; SELinux Policy Management dontaudit tool</code></p>
+<p><code>semanage-dontaudit -- SELinux Policy Management dontaudit tool</code></p>
 <h2>Synopsis</h2>
 <p><code>semanage dontaudit [-h] [-S STORE] [-N] {on,off}</code> </p>
 <h2>Description</h2>

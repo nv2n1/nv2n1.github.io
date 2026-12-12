@@ -4,6 +4,7 @@ name: "sdl_keysym"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_keysym/"
+description: "SDL_keysym - Keysym structure"
 ---
 
 SDL_keysym - Keysym structure
@@ -37,7 +38,7 @@ while(SDL_PollEvent(&amp;event)){
  }
 }
 .
-.</tt></pre>&nbsp;<wbr><b>mod</b>&nbsp;<wbr>stores the current state of the keyboard modifiers as explained in&nbsp;<wbr><i></i><b>SDL_GetModState</b>. The&nbsp;<wbr><b>unicode</b>&nbsp;<wbr>is only used when UNICODE translation is enabled with&nbsp;<wbr><i></i><b>SDL_EnableUNICODE</b>. If&nbsp;<wbr><b>unicode</b>&nbsp;<wbr>is non-zero then this a the UNICODE character corresponding to the keypress. If the high 9 bits of the character are 0, then this maps to the equivalent ASCII character:&nbsp;<wbr> 
+.</tt></pre>&nbsp;<b>mod</b>&nbsp;stores the current state of the keyboard modifiers as explained in&nbsp;<i></i><b>SDL_GetModState</b>. The&nbsp;<b>unicode</b>&nbsp;is only used when UNICODE translation is enabled with&nbsp;<i></i><b>SDL_EnableUNICODE</b>. If&nbsp;<b>unicode</b>&nbsp;is non-zero then this a the UNICODE character corresponding to the keypress. If the high 9 bits of the character are 0, then this maps to the equivalent ASCII character:&nbsp; 
 
  <pre><tt>char ch;
 if ( (keysym.unicode &amp; 0xFF80) == 0 ) {
@@ -46,5 +47,5 @@ if ( (keysym.unicode &amp; 0xFF80) == 0 ) {
 else {
  printf(&quot;An International Character.
 &quot;);
-}</tt></pre>&nbsp;<wbr>UNICODE translation does have a slight overhead so don't enable it unless its needed.
+}</tt></pre>&nbsp;UNICODE translation does have a slight overhead so don't enable it unless its needed.
 <h2>See Also</h2><i></i><b>SDLKey</b>

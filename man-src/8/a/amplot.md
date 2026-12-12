@@ -10,7 +10,7 @@ description: "amplot – visualize the behavior of Amanda"
 <p>amplot &#8211; visualize the behavior of Amanda</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amplot</code> [-b] [-c] [-e] [-g] [-l] [-p] [-t&nbsp;<wbr><i>T</i>] <i>amdump_files</i></dt>
+<dt> <code>amplot</code> [-b] [-c] [-e] [-g] [-l] [-p] [-t&nbsp;<i>T</i>] <i>amdump_files</i></dt>
 <dd>
 <h2>Description</h2>
 <p><code>Amplot</code></p>

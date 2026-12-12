@@ -4,6 +4,7 @@ name: "titorc"
 section: "5"
 letter: "t"
 url: "/docs/linux/man/5-titorc/"
+description: "titorc - A user specific settings file for `tito`."
 ---
 
 titorc - A user specific settings file for `tito`.

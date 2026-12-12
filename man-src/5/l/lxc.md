@@ -77,99 +77,58 @@ description: "lxc.conf – linux container configuration file"
 <p>This configuration sets up a container to use a veth pair device with one side plugged to a bridge br0 (which has been configured before on the system by the administrator). The virtual network device visible in the container is renamed to eth0.</p>
 <dl>
 <dt><code>lxc.utsname = myhostname</code></dt>
-<dd>
-</dd><dt><code>lxc.network.type = veth</code></dt>
-<dd>
-</dd><dt><code>lxc.network.flags = up</code></dt>
-<dd>
-</dd><dt><code>lxc.network.link = br0</code></dt>
-<dd>
-</dd><dt><code>lxc.network.name = eth0</code></dt>
-<dd>
-</dd><dt><code>lxc.network.hwaddr = 4a:49:43:49:79:bf</code></dt>
-<dd>
-</dd><dt><code>lxc.network.ipv4 = 1.2.3.5/24</code></dt>
-<dd>
-</dd><dt><code>lxc.network.ipv6 = 2003:db8:1:0:214:1234:fe0b:3597</code></dt>
-<dd></dd></dl>
+<dt><code>lxc.network.type = veth</code></dt>
+<dt><code>lxc.network.flags = up</code></dt>
+<dt><code>lxc.network.link = br0</code></dt>
+<dt><code>lxc.network.name = eth0</code></dt>
+<dt><code>lxc.network.hwaddr = 4a:49:43:49:79:bf</code></dt>
+<dt><code>lxc.network.ipv4 = 1.2.3.5/24</code></dt>
+<dt><code>lxc.network.ipv6 = 2003:db8:1:0:214:1234:fe0b:3597</code></dt>
+</dl>
 <h3>Control Group</h3>
 <p>This configuration will setup several control groups for the application, cpuset.cpus restricts usage of the defined cpu, cpus.share prioritize the control group, devices.allow makes usable the specified devices.</p>
 <dl>
 <dt><code>lxc.cgroup.cpuset.cpus = 0,1</code></dt>
-<dd>
-</dd><dt><code>lxc.cgroup.cpu.shares = 1234</code></dt>
-<dd>
-</dd><dt><code>lxc.cgroup.devices.deny = a</code></dt>
-<dd>
-</dd><dt><code>lxc.cgroup.devices.allow = c 1:3 rw</code></dt>
-<dd>
-</dd><dt><code>lxc.cgroup.devices.allow = b 8:0 rw</code></dt>
-<dd></dd></dl>
+<dt><code>lxc.cgroup.cpu.shares = 1234</code></dt>
+<dt><code>lxc.cgroup.devices.deny = a</code></dt>
+<dt><code>lxc.cgroup.devices.allow = c 1:3 rw</code></dt>
+<dt><code>lxc.cgroup.devices.allow = b 8:0 rw</code></dt>
+</dl>
 <h3>Complex Configuration</h3>
 <p>This example show a complex configuration making a complex network stack, using the control groups, setting a new hostname, mounting some locations and a changing the root file system.</p>
 <dl>
 <dt><code>lxc.utsname = complex</code></dt>
-<dd>
-</dd><dt><code>lxc.network.type = veth</code></dt>
-<dd>
-</dd><dt><code>lxc.network.flags = up</code></dt>
-<dd>
-</dd><dt><code>lxc.network.link = br0</code></dt>
-<dd>
-</dd><dt><code>lxc.network.hwaddr = 4a:49:43:49:79:bf</code></dt>
-<dd>
-</dd><dt><code>lxc.network.ipv4 = 1.2.3.5/24</code></dt>
-<dd>
-</dd><dt><code>lxc.network.ipv6 = 2003:db8:1:0:214:1234:fe0b:3597</code></dt>
-<dd>
-</dd><dt><code>lxc.network.ipv6 = 2003:db8:1:0:214:5432:feab:3588</code></dt>
-<dd>
-</dd><dt><code>lxc.network.type = macvlan</code></dt>
-<dd>
-</dd><dt><code>lxc.network.flags = up</code></dt>
-<dd>
-</dd><dt><code>lxc.network.link = eth0</code></dt>
-<dd>
-</dd><dt><code>lxc.network.hwaddr = 4a:49:43:49:79:bd</code></dt>
-<dd>
-</dd><dt><code>lxc.network.ipv4 = 1.2.3.4/24</code></dt>
-<dd>
-</dd><dt><code>lxc.network.ipv4 = 192.168.10.125/24</code></dt>
-<dd>
-</dd><dt><code>lxc.network.ipv6 = 2003:db8:1:0:214:1234:fe0b:3596</code></dt>
-<dd>
-</dd><dt><code>lxc.network.type = phys</code></dt>
-<dd>
-</dd><dt><code>lxc.network.flags = up</code></dt>
-<dd>
-</dd><dt><code>lxc.network.link = dummy0</code></dt>
-<dd>
-</dd><dt><code>lxc.network.hwaddr = 4a:49:43:49:79:ff</code></dt>
-<dd>
-</dd><dt><code>lxc.network.ipv4 = 1.2.3.6/24</code></dt>
-<dd>
-</dd><dt><code>lxc.network.ipv6 = 2003:db8:1:0:214:1234:fe0b:3297</code></dt>
-<dd>
-</dd><dt><code>lxc.cgroup.cpuset.cpus = 0,1</code></dt>
-<dd>
-</dd><dt><code>lxc.cgroup.cpu.shares = 1234</code></dt>
-<dd>
-</dd><dt><code>lxc.cgroup.devices.deny = a</code></dt>
-<dd>
-</dd><dt><code>lxc.cgroup.devices.allow = c 1:3 rw</code></dt>
-<dd>
-</dd><dt><code>lxc.cgroup.devices.allow = b 8:0 rw</code></dt>
-<dd>
-</dd><dt><code>lxc.mount = /etc/fstab.complex</code></dt>
-<dd>
-</dd><dt><code>lxc.mount.entry = /lib /root/myrootfs/lib none ro,bind 0 0</code></dt>
-<dd>
-</dd><dt><code>lxc.rootfs = /mnt/rootfs.complex</code></dt>
-<dd>
-</dd><dt><code>lxc.cap.drop = sys_module mknod setuid net_raw</code></dt>
-<dd>
-</dd><dt><code>lxc.cap.drop = mac_override</code></dt>
-<dd></dd></dl>
+<dt><code>lxc.network.type = veth</code></dt>
+<dt><code>lxc.network.flags = up</code></dt>
+<dt><code>lxc.network.link = br0</code></dt>
+<dt><code>lxc.network.hwaddr = 4a:49:43:49:79:bf</code></dt>
+<dt><code>lxc.network.ipv4 = 1.2.3.5/24</code></dt>
+<dt><code>lxc.network.ipv6 = 2003:db8:1:0:214:1234:fe0b:3597</code></dt>
+<dt><code>lxc.network.ipv6 = 2003:db8:1:0:214:5432:feab:3588</code></dt>
+<dt><code>lxc.network.type = macvlan</code></dt>
+<dt><code>lxc.network.flags = up</code></dt>
+<dt><code>lxc.network.link = eth0</code></dt>
+<dt><code>lxc.network.hwaddr = 4a:49:43:49:79:bd</code></dt>
+<dt><code>lxc.network.ipv4 = 1.2.3.4/24</code></dt>
+<dt><code>lxc.network.ipv4 = 192.168.10.125/24</code></dt>
+<dt><code>lxc.network.ipv6 = 2003:db8:1:0:214:1234:fe0b:3596</code></dt>
+<dt><code>lxc.network.type = phys</code></dt>
+<dt><code>lxc.network.flags = up</code></dt>
+<dt><code>lxc.network.link = dummy0</code></dt>
+<dt><code>lxc.network.hwaddr = 4a:49:43:49:79:ff</code></dt>
+<dt><code>lxc.network.ipv4 = 1.2.3.6/24</code></dt>
+<dt><code>lxc.network.ipv6 = 2003:db8:1:0:214:1234:fe0b:3297</code></dt>
+<dt><code>lxc.cgroup.cpuset.cpus = 0,1</code></dt>
+<dt><code>lxc.cgroup.cpu.shares = 1234</code></dt>
+<dt><code>lxc.cgroup.devices.deny = a</code></dt>
+<dt><code>lxc.cgroup.devices.allow = c 1:3 rw</code></dt>
+<dt><code>lxc.cgroup.devices.allow = b 8:0 rw</code></dt>
+<dt><code>lxc.mount = /etc/fstab.complex</code></dt>
+<dt><code>lxc.mount.entry = /lib /root/myrootfs/lib none ro,bind 0 0</code></dt>
+<dt><code>lxc.rootfs = /mnt/rootfs.complex</code></dt>
+<dt><code>lxc.cap.drop = sys_module mknod setuid net_raw</code></dt>
+<dt><code>lxc.cap.drop = mac_override</code></dt>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-chroot/">chroot</a></code>(1), <code><a href="/docs/linux/man/8-pivot_root/">pivot_root</a></code>(8), <i><a href="/docs/linux/man/5-fstab/">fstab</a></i>(5)</p>
 <h2>See Also</h2>

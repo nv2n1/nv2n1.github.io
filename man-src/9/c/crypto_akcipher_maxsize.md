@@ -13,8 +13,7 @@ description: "crypto_akcipher_maxsize – Get len for output buffer"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>AKCIPHER tfm handle allocated with <code>crypto_alloc_akcipher</code></dd></dl>
+<dd>AKCIPHER tfm handle allocated with <code>crypto_alloc_akcipher</code></dd></dl>
 <h2>Description</h2>
 <p>Function returns the dest buffer size required for a given key</p>
 <h2>Return</h2>

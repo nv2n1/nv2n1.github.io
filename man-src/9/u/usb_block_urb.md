@@ -4,6 +4,7 @@ name: "usb_block_urb"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_block_urb/"
+description: "usb_block_urb - reliably prevent further use of an URB"
 ---
 
 usb_block_urb - reliably prevent further use of an URB
@@ -15,7 +16,7 @@ usb_block_urb - reliably prevent further use of an URB
 <h2>Arguments</h2>
 
 <i>urb</i>
-<dl><dd></dd><dd>pointer to URB to be blocked, may be NULL</dd></dl>
+<dl><dd>pointer to URB to be blocked, may be NULL</dd></dl>
 
 <h2>Description</h2>
 

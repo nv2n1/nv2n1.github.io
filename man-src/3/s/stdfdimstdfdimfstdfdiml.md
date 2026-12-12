@@ -60,21 +60,21 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;fdim(4, 1) = 3 fdim(1, 4) = 0<br/>
-&nbsp;<wbr>&nbsp;fdim(4,-1) = 5 fdim(1,-4) = 5<br/>
-&nbsp;<wbr>&nbsp;fdim(1e308, -1e308) = inf<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errno == ERANGE: Numerical result out of range<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FE_OVERFLOW raised</p>
+<p>&nbsp;&nbsp;fdim(4, 1) = 3 fdim(1, 4) = 0<br/>
+&nbsp;&nbsp;fdim(4,-1) = 5 fdim(1,-4) = 5<br/>
+&nbsp;&nbsp;fdim(1e308, -1e308) = inf<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errno == ERANGE: Numerical result out of range<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FE_OVERFLOW raised</p>
 <h2>See also</h2>
 <p>abs(int)<br/>
 labs<br/>
 llabs computes absolute value of an integral value (|x|)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 fmax<br/>
 fmaxf<br/>
 fmaxl larger of two floating point values<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

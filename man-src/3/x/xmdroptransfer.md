@@ -204,8 +204,7 @@ description: "XmDropTransfer — The DropTransfer widget class"
 <dt><code>XmNtransferStatus</code></dt>
 <dd>Specifies the current status of the drop transfer. The client updates this value when the transfer ends and communicates the value to the initiator. The possible values are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmTRANSFER_SUCCESS</code></dt>
 <dd>The transfer succeeded.</dd>
 <dt><code>XmTRANSFER_FAILURE</code></dt>

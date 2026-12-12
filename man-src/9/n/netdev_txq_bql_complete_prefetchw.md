@@ -4,6 +4,7 @@ name: "netdev_txq_bql_complete_prefetchw"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_txq_bql_complete_prefetchw/"
+description: "netdev_txq_bql_complete_prefetchw - prefetch bql data for write"
 ---
 
 netdev_txq_bql_complete_prefetchw - prefetch bql data for write
@@ -15,7 +16,7 @@ netdev_txq_bql_complete_prefetchw - prefetch bql data for write
 <h2>Arguments</h2>
 
 <i>dev_queue</i>
-<dl><dd></dd><dd>pointer to transmit queue</dd></dl>
+<dl><dd>pointer to transmit queue</dd></dl>
 
 <h2>Description</h2>
 

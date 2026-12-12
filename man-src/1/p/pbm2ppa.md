@@ -42,7 +42,7 @@ description: "pbm2ppa – convert portable bitmap (PBM) to HP's Printing Perform
 <dd> Sets the x-offset <code>xoffset</code> from the left of the page. Units are 1/600 inches </dd>
 <dt><code>-y </code><i>yoffset</i></dt>
 <dd> Sets the y-offset <code>yoffset</code> from the top of the page. Units are 1/600 inches </dd>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <h2>NOTES</h2>
 <p> The configuration file is read in first. Command line arguments then modify the resulting definitions. </p>
 <p> The -x and -y options accumulate. The -v option resets all definitions back to an inbuilt default for that printer and should be used before subsequent -b -l -r, -t, -x, and -y arguments.</p>
@@ -55,7 +55,7 @@ description: "pbm2ppa – convert portable bitmap (PBM) to HP's Printing Perform
 </dl>
 <h2>AUTHOR</h2>
 <p> This code is licensed under the GNU Public License version 2. See LICENSE for details. </p>
-<p> (c) 1998<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Tim Norman</p>
+<p> (c) 1998<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Tim Norman</p>
 <h2>HISTORY</h2>
 <p> This program was written by Tim Norman. It originally supported black and white output on the 820 series. This program is almost obsolete; its successor pnm2ppa will support color printing.</p>
 <h2>BUGS</h2>

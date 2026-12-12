@@ -73,16 +73,15 @@ description: "perl5111delta – what is new for perl v5.11.1"
 <h2>Changes to Existing Documentation</h2>
 <dl>
 <dt>Documentation for $1 in perlvar.pod clarified</dt>
-<dd></dd></dl>
+</dl>
 <h2>Performance Enhancements</h2>
 <dl>
 <dt>&quot;if (%foo)&quot; has been optimized to be faster than &quot;if (keys %foo)&quot;</dt>
-<dd></dd></dl>
+</dl>
 <h2>Platform Specific Notes</h2>
 <dl>
 <dt>Darwin (Mac OS X)</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&bull;</dt>
 <dd> Skip testing the be_BY.CP1131 locale on Darwin 10 (Mac OS X 10.6), as it&#8217;s still buggy.</dd>
@@ -92,8 +91,7 @@ description: "perl5111delta – what is new for perl v5.11.1"
 <dl>
 </dl>
 <dt>DragonFly BSD</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&bull;</dt>
 <dd> Fix thread library selection [perl #69686]</dd></dl>
@@ -101,8 +99,7 @@ description: "perl5111delta – what is new for perl v5.11.1"
 <dl>
 </dl>
 <dt>Win32</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&bull;</dt>
 <dd> Initial support for mingw64 is now available</dd>
@@ -156,7 +153,7 @@ description: "perl5111delta – what is new for perl v5.11.1"
 <h2>Errata for 5.11.0</h2>
 <dl>
 <dt>The Perl 5.11.0 release notes incorrectly described &#8216;delete local&#8217;</dt>
-<dd></dd></dl>
+</dl>
 <h2>Acknowledgements</h2>
 <p> Perl 5.11.1 represents approximately 3 weeks development since Perl 5.11.0 contains 22,000 lines of changes across 396 files from 26 authors and committers: </p>
 <p> Abigail, Alex Vandiver, brian d foy, Chris Williams, Craig A. Berry, David Fifield, David Golden, demerphq, Eric Brine, Geoffrey T. Dairiki, George Greer, H.Merijn Brand, Jan Dubois, Jerry D. Hedden, Jesse Vincent, Josh ben Jore, Max Maischein, Nicholas Clark, Rafael Garcia-Suarez, Simon Schubert, Sisyphus, Smylers, Steve Hay, Steve Peters, Vincent Pit and Yves Orton. </p>

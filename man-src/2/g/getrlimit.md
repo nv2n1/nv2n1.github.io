@@ -21,8 +21,8 @@ description: "getrlimit, setrlimit, prlimit – get/set resource limits"
 <h2>DESCRIPTION</h2>
 <p> The <code>getrlimit</code>() and <code>setrlimit</code>() system calls get and set resource limits. Each resource has an associated soft and hard limit, as defined by the <i>rlimit</i> structure: </p>
 <p> struct rlimit {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rlim_t rlim_cur;&nbsp;<wbr>&nbsp;/*&nbsp;Soft limit&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rlim_t rlim_max;&nbsp;<wbr>&nbsp;/*&nbsp;Hard limit&nbsp;(ceiling for rlim_cur)&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;rlim_t rlim_cur;&nbsp;&nbsp;/*&nbsp;Soft limit&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;rlim_t rlim_max;&nbsp;&nbsp;/*&nbsp;Hard limit&nbsp;(ceiling for rlim_cur)&nbsp;*/ }; </p>
 <p> The soft limit is the value that the kernel enforces for the corresponding resource. The hard limit acts as a ceiling for the soft limit: an unprivileged process may set only its soft limit to a value in the range from 0 up to the hard limit, and (irreversibly) lower its hard limit. A privileged process (under Linux: one with the <code>CAP_SYS_RESOURCE</code> capability in the initial user namespace) may make arbitrary changes to either limit value. </p>
 <p> The value <code>RLIM_INFINITY</code> denotes no limit on a resource (both in the structure returned by <code>getrlimit</code>() and in the structure passed to <code>setrlimit</code>()). </p>
 <p> The <i>resource</i> argument must be one of:</p>
@@ -41,64 +41,50 @@ description: "getrlimit, setrlimit, prlimit – get/set resource limits"
 <dd> This is a limit on the combined number of <code><a href="/docs/linux/man/2-flock/">flock</a></code>(2) locks and <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2) leases that this process may establish.</dd>
 <dt><code>RLIMIT_MEMLOCK</code></dt>
 <dd> This is the maximum number of bytes of memory that may be locked into RAM. This limit is in effect rounded down to the nearest multiple of the system page size. This limit affects <code><a href="/docs/linux/man/2-mlock/">mlock</a></code>(2), <code><a href="/docs/linux/man/2-mlockall/">mlockall</a></code>(2), and the <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2) <code>MAP_LOCKED</code> operation. Since Linux 2.6.9, it also affects the <code><a href="/docs/linux/man/2-shmctl/">shmctl</a></code>(2) <code>SHM_LOCK</code> operation, where it sets a maximum on the total bytes in shared memory segments (see <code><a href="/docs/linux/man/2-shmget/">shmget</a></code>(2)) that may be locked by the real user ID of the calling process. The <code><a href="/docs/linux/man/2-shmctl/">shmctl</a></code>(2) <code>SHM_LOCK</code> locks are accounted for separately from the per-process memory locks established by <code><a href="/docs/linux/man/2-mlock/">mlock</a></code>(2), <code><a href="/docs/linux/man/2-mlockall/">mlockall</a></code>(2), and <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2) <code>MAP_LOCKED</code>; a process can lock bytes up to this limit in each of these two categories.</dd>
-<dt>
-</dt><dd> In Linux kernels before 2.6.9, this limit controlled the amount of memory that could be locked by a privileged process. Since Linux 2.6.9, no limits are placed on the amount of memory that a privileged process may lock, and this limit instead governs the amount of memory that an unprivileged process may lock.</dd>
+<dd> In Linux kernels before 2.6.9, this limit controlled the amount of memory that could be locked by a privileged process. Since Linux 2.6.9, no limits are placed on the amount of memory that a privileged process may lock, and this limit instead governs the amount of memory that an unprivileged process may lock.</dd>
 <dt><code>RLIMIT_MSGQUEUE</code> (since Linux 2.6.8)</dt>
 <dd> This is a limit on the number of bytes that can be allocated for POSIX message queues for the real user ID of the calling process. This limit is enforced for <code><a href="/docs/linux/man/3-mq_open/">mq_open</a></code>(3). Each message queue that the user creates counts (until it is removed) against this limit according to the formula:</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Since Linux 3.5:</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bytes&nbsp;=&nbsp;attr.mq_maxmsg&nbsp;*&nbsp;sizeof(struct msg_msg)&nbsp;+<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;min(attr.mq_maxmsg, MQ_PRIO_MAX)&nbsp;*<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sizeof(struct posix_msg_tree_node)+<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;For overhead&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;attr.mq_maxmsg&nbsp;*&nbsp;attr.mq_msgsize;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;For message data&nbsp;*/</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Linux 3.4 and earlier:</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bytes&nbsp;=&nbsp;attr.mq_maxmsg&nbsp;*&nbsp;sizeof(struct msg_msg&nbsp;*)&nbsp;+<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;For overhead&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;attr.mq_maxmsg&nbsp;*&nbsp;attr.mq_msgsize;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;For message data&nbsp;*/</dd>
-<dt>
-</dt><dd> where <i>attr</i> is the <i>mq_attr</i> structure specified as the fourth argument to <code><a href="/docs/linux/man/3-mq_open/">mq_open</a></code>(3), and the <i>msg_msg</i> and <i>posix_msg_tree_node</i> structures are kernel-internal structures.</dd>
-<dt>
-</dt><dd> The &quot;overhead&quot; addend in the formula accounts for overhead bytes required by the implementation and ensures that the user cannot create an unlimited number of zero-length messages (such messages nevertheless each consume some system memory for bookkeeping overhead).</dd>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;Since Linux 3.5:</dd>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bytes&nbsp;=&nbsp;attr.mq_maxmsg&nbsp;*&nbsp;sizeof(struct msg_msg)&nbsp;+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;min(attr.mq_maxmsg, MQ_PRIO_MAX)&nbsp;*<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sizeof(struct posix_msg_tree_node)+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;For overhead&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;attr.mq_maxmsg&nbsp;*&nbsp;attr.mq_msgsize;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;For message data&nbsp;*/</dd>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;Linux 3.4 and earlier:</dd>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bytes&nbsp;=&nbsp;attr.mq_maxmsg&nbsp;*&nbsp;sizeof(struct msg_msg&nbsp;*)&nbsp;+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;For overhead&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;attr.mq_maxmsg&nbsp;*&nbsp;attr.mq_msgsize;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;For message data&nbsp;*/</dd>
+<dd> where <i>attr</i> is the <i>mq_attr</i> structure specified as the fourth argument to <code><a href="/docs/linux/man/3-mq_open/">mq_open</a></code>(3), and the <i>msg_msg</i> and <i>posix_msg_tree_node</i> structures are kernel-internal structures.</dd>
+<dd> The &quot;overhead&quot; addend in the formula accounts for overhead bytes required by the implementation and ensures that the user cannot create an unlimited number of zero-length messages (such messages nevertheless each consume some system memory for bookkeeping overhead).</dd>
 <dt><code>RLIMIT_NICE</code> (since Linux 2.6.12, but see BUGS below)</dt>
 <dd> This specifies a ceiling to which the process&#8217;s nice value can be raised using <code><a href="/docs/linux/man/2-setpriority/">setpriority</a></code>(2) or <code><a href="/docs/linux/man/2-nice/">nice</a></code>(2). The actual ceiling for the nice value is calculated as <i>20 &#8211; rlim_cur</i>. The useful range for this limit is thus from 1 (corresponding to a nice value of 19) to 40 (corresponding to a nice value of -20). This unusual choice of range was necessary because negative numbers cannot be specified as resource limit values, since they typically have special meanings. For example, <code>RLIM_INFINITY</code> typically is the same as -1. For more detail on the nice value, see <code><a href="/docs/linux/man/7-sched/">sched</a></code>(7).</dd>
 <dt><code>RLIMIT_NOFILE</code></dt>
 <dd> This specifies a value one greater than the maximum file descriptor number that can be opened by this process. Attempts (<code><a href="/docs/linux/man/2-open/">open</a></code>(2), <code><a href="/docs/linux/man/2-pipe/">pipe</a></code>(2), <code><a href="/docs/linux/man/2-dup/">dup</a></code>(2), etc.) to exceed this limit yield the error <code>EMFILE</code>. (Historically, this limit was named <code>RLIMIT_OFILE</code> on BSD.)</dd>
-<dt>
-</dt><dd> Since Linux 4.5, this limit also defines the maximum number of file descriptors that an unprivileged process (one without the <code>CAP_SYS_RESOURCE</code> capability) may have &quot;in flight&quot; to other processes, by being passed across UNIX domain sockets. This limit applies to the <code><a href="/docs/linux/man/2-sendmsg/">sendmsg</a></code>(2) system call. For further details, see <code><a href="/docs/linux/man/7-unix/">unix</a></code>(7).</dd>
+<dd> Since Linux 4.5, this limit also defines the maximum number of file descriptors that an unprivileged process (one without the <code>CAP_SYS_RESOURCE</code> capability) may have &quot;in flight&quot; to other processes, by being passed across UNIX domain sockets. This limit applies to the <code><a href="/docs/linux/man/2-sendmsg/">sendmsg</a></code>(2) system call. For further details, see <code><a href="/docs/linux/man/7-unix/">unix</a></code>(7).</dd>
 <dt><code>RLIMIT_NPROC</code></dt>
 <dd> This is a limit on the number of extant process (or, more precisely on Linux, threads) for the real user ID of the calling process. So long as the current number of processes belonging to this process&#8217;s real user ID is greater than or equal to this limit, <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) fails with the error <code>EAGAIN</code>.</dd>
-<dt>
-</dt><dd> The <code>RLIMIT_NPROC</code> limit is not enforced for processes that have either the <code>CAP_SYS_ADMIN</code> or the <code>CAP_SYS_RESOURCE</code> capability.</dd>
+<dd> The <code>RLIMIT_NPROC</code> limit is not enforced for processes that have either the <code>CAP_SYS_ADMIN</code> or the <code>CAP_SYS_RESOURCE</code> capability.</dd>
 <dt><code>RLIMIT_RSS</code></dt>
 <dd> This is a limit (in bytes) on the process&#8217;s resident set (the number of virtual pages resident in RAM). This limit has effect only in Linux 2.4.x, x &lt; 30, and there affects only calls to <code><a href="/docs/linux/man/2-madvise/">madvise</a></code>(2) specifying <code>MADV_WILLNEED</code>.</dd>
 <dt><code>RLIMIT_RTPRIO</code> (since Linux 2.6.12, but see BUGS)</dt>
 <dd> This specifies a ceiling on the real-time priority that may be set for this process using <code><a href="/docs/linux/man/2-sched_setscheduler/">sched_setscheduler</a></code>(2) and <code><a href="/docs/linux/man/2-sched_setparam/">sched_setparam</a></code>(2).</dd>
-<dt>
-</dt><dd> For further details on real-time scheduling policies, see <code><a href="/docs/linux/man/7-sched/">sched</a></code>(7)</dd>
+<dd> For further details on real-time scheduling policies, see <code><a href="/docs/linux/man/7-sched/">sched</a></code>(7)</dd>
 <dt><code>RLIMIT_RTTIME</code> (since Linux 2.6.25)</dt>
 <dd> This is a limit (in microseconds) on the amount of CPU time that a process scheduled under a real-time scheduling policy may consume without making a blocking system call. For the purpose of this limit, each time a process makes a blocking system call, the count of its consumed CPU time is reset to zero. The CPU time count is not reset if the process continues trying to use the CPU but is preempted, its time slice expires, or it calls <code><a href="/docs/linux/man/2-sched_yield/">sched_yield</a></code>(2).</dd>
-<dt>
-</dt><dd> Upon reaching the soft limit, the process is sent a <code>SIGXCPU</code> signal. If the process catches or ignores this signal and continues consuming CPU time, then <code>SIGXCPU</code> will be generated once each second until the hard limit is reached, at which point the process is sent a <code>SIGKILL</code> signal.</dd>
-<dt>
-</dt><dd> The intended use of this limit is to stop a runaway real-time process from locking up the system.</dd>
-<dt>
-</dt><dd> For further details on real-time scheduling policies, see <code><a href="/docs/linux/man/7-sched/">sched</a></code>(7)</dd>
+<dd> Upon reaching the soft limit, the process is sent a <code>SIGXCPU</code> signal. If the process catches or ignores this signal and continues consuming CPU time, then <code>SIGXCPU</code> will be generated once each second until the hard limit is reached, at which point the process is sent a <code>SIGKILL</code> signal.</dd>
+<dd> The intended use of this limit is to stop a runaway real-time process from locking up the system.</dd>
+<dd> For further details on real-time scheduling policies, see <code><a href="/docs/linux/man/7-sched/">sched</a></code>(7)</dd>
 <dt><code>RLIMIT_SIGPENDING</code> (since Linux 2.6.8)</dt>
 <dd> This is a limit on the number of signals that may be queued for the real user ID of the calling process. Both standard and real-time signals are counted for the purpose of checking this limit. However, the limit is enforced only for <code><a href="/docs/linux/man/3-sigqueue/">sigqueue</a></code>(3); it is always possible to use <code><a href="/docs/linux/man/2-kill/">kill</a></code>(2) to queue one instance of any of the signals that are not already queued to the process.</dd>
 <dt><code>RLIMIT_STACK</code></dt>
 <dd> This is the maximum size of the process stack, in bytes. Upon reaching this limit, a <code>SIGSEGV</code> signal is generated. To handle this signal, a process must employ an alternate signal stack (<code><a href="/docs/linux/man/2-sigaltstack/">sigaltstack</a></code>(2)).</dd>
-<dt>
-</dt><dd> Since Linux 2.6.23, this limit also determines the amount of space used for the process&#8217;s command-line arguments and environment variables; for details, see <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2).</dd></dl>
+<dd> Since Linux 2.6.23, this limit also determines the amount of space used for the process&#8217;s command-line arguments and environment variables; for details, see <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2).</dd></dl>
 <h3>prlimit()</h3>
 <p> The Linux-specific <code>prlimit</code>() system call combines and extends the functionality of <code>setrlimit</code>() and <code>getrlimit</code>(). It can be used to both set and get the resource limits of an arbitrary process. </p>
 <p> The <i>resource</i> argument has the same meaning as for <code>setrlimit</code>() and <code>getrlimit</code>(). </p>
@@ -168,38 +154,38 @@ description: "getrlimit, setrlimit, prlimit – get/set resource limits"
 <p> The program below demonstrates the use of <code>prlimit</code>(). </p>
 <p> #define _GNU_SOURCE #define _FILE_OFFSET_BITS 64 #include &lt;stdint.h&gt; #include &lt;stdio.h&gt; #include &lt;time.h&gt; #include &lt;stdlib.h&gt; #include &lt;unistd.h&gt; #include &lt;sys/resource.h&gt; </p>
 <p> #define errExit(msg) do { perror(msg); exit(EXIT_FAILURE); \<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;while&nbsp;(0) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;while&nbsp;(0) </p>
 <p> int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct rlimit old, new;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct rlimit&nbsp;*newp;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid_t pid; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(!(argc&nbsp;==&nbsp;2 || argc&nbsp;==&nbsp;4))&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;&lt;pid&gt;&nbsp;[&lt;new-soft-limit&gt;&nbsp;&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;&lt;new-hard-limit&gt;]
+&nbsp;&nbsp;&nbsp;&nbsp;struct rlimit old, new;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct rlimit&nbsp;*newp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;pid_t pid; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(!(argc&nbsp;==&nbsp;2 || argc&nbsp;==&nbsp;4))&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;&lt;pid&gt;&nbsp;[&lt;new-soft-limit&gt;&nbsp;&quot;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;&lt;new-hard-limit&gt;]
 &quot;, argv[0]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid&nbsp;=&nbsp;atoi(argv[1]);&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;PID of target process&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;newp&nbsp;=&nbsp;NULL;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(argc&nbsp;==&nbsp;4)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;new.rlim_cur&nbsp;=&nbsp;atoi(argv[2]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;new.rlim_max&nbsp;=&nbsp;atoi(argv[3]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;newp&nbsp;=&nbsp;&amp;new;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Set CPU time limit of target process;&nbsp;retrieve and display<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;previous limit&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(prlimit(pid, RLIMIT_CPU, newp,&nbsp;&amp;old)&nbsp;==&nbsp;-1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;prlimit-1&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Previous limits: soft=%jd;&nbsp;hard=%jd
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;pid&nbsp;=&nbsp;atoi(argv[1]);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;PID of target process&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;newp&nbsp;=&nbsp;NULL;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;==&nbsp;4)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new.rlim_cur&nbsp;=&nbsp;atoi(argv[2]);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new.rlim_max&nbsp;=&nbsp;atoi(argv[3]);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;newp&nbsp;=&nbsp;&amp;new;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Set CPU time limit of target process;&nbsp;retrieve and display<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;previous limit&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(prlimit(pid, RLIMIT_CPU, newp,&nbsp;&amp;old)&nbsp;==&nbsp;-1)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;prlimit-1&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Previous limits: soft=%jd;&nbsp;hard=%jd
 &quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(intmax_t)&nbsp;old.rlim_cur,&nbsp;(intmax_t)&nbsp;old.rlim_max); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Retrieve and display new CPU time limit&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(prlimit(pid, RLIMIT_CPU, NULL,&nbsp;&amp;old)&nbsp;==&nbsp;-1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;prlimit-2&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;New limits: soft=%jd;&nbsp;hard=%jd
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(intmax_t)&nbsp;old.rlim_cur,&nbsp;(intmax_t)&nbsp;old.rlim_max); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Retrieve and display new CPU time limit&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(prlimit(pid, RLIMIT_CPU, NULL,&nbsp;&amp;old)&nbsp;==&nbsp;-1)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;prlimit-2&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;New limits: soft=%jd;&nbsp;hard=%jd
 &quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(intmax_t)&nbsp;old.rlim_cur,&nbsp;(intmax_t)&nbsp;old.rlim_max); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(intmax_t)&nbsp;old.rlim_cur,&nbsp;(intmax_t)&nbsp;old.rlim_max); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-prlimit/">prlimit</a></code>(1), <code><a href="/docs/linux/man/2-dup/">dup</a></code>(2), <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2), <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2), <code><a href="/docs/linux/man/2-getrusage/">getrusage</a></code>(2), <code><a href="/docs/linux/man/2-mlock/">mlock</a></code>(2), <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2), <code><a href="/docs/linux/man/2-open/">open</a></code>(2), <code><a href="/docs/linux/man/2-quotactl/">quotactl</a></code>(2), <code><a href="/docs/linux/man/2-sbrk/">sbrk</a></code>(2), <code><a href="/docs/linux/man/2-shmctl/">shmctl</a></code>(2), <code><a href="/docs/linux/man/3-malloc/">malloc</a></code>(3), <code><a href="/docs/linux/man/3-sigqueue/">sigqueue</a></code>(3), <code><a href="/docs/linux/man/3-ulimit/">ulimit</a></code>(3), <code><a href="/docs/linux/man/5-core/">core</a></code>(5), <code><a href="/docs/linux/man/7-capabilities/">capabilities</a></code>(7), <code><a href="/docs/linux/man/7-cgroups/">cgroups</a></code>(7), <code><a href="/docs/linux/man/7-credentials/">credentials</a></code>(7), <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7)</p>
 <h2>COLOPHON</h2>

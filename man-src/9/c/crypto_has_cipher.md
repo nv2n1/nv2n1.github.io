@@ -13,8 +13,7 @@ description: "crypto_has_cipher – Search for the availability of a single bloc
 <h2>Arguments</h2>
 <p><i>alg_name</i></p>
 <dl>
-<dd>
-</dd><dd>is the cra_name / name or cra_driver_name / driver name of the single block cipher</dd></dl>
+<dd>is the cra_name / name or cra_driver_name / driver name of the single block cipher</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>specifies the type of the cipher</dd></dl>

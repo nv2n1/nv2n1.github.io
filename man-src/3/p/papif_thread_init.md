@@ -14,7 +14,7 @@ description: "PAPIF_thread_init –"
 <p><code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_thread_init(&nbsp;<wbr>C_INT FUNCTION&nbsp;<wbr>&nbsp;<wbr>handle,&nbsp;<wbr>&nbsp;<wbr>C_INT&nbsp;<wbr>&nbsp;<wbr>check&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_thread_init(&nbsp;C_INT FUNCTION&nbsp;&nbsp;handle,&nbsp;&nbsp;C_INT&nbsp;&nbsp;check&nbsp;)</code></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_thread_init</code></dd></dl>

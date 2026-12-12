@@ -4,6 +4,7 @@ name: "pdlcourse"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pdlcourse/"
+description: "PDL::Course - A journey through PDL's documentation, from beginner to advanced."
 ---
 
 PDL::Course - A journey through PDL's documentation, from beginner to advanced. 

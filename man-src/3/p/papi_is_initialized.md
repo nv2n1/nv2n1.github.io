@@ -23,7 +23,7 @@ description: "PAPI_is_initialized –"
  upon initialization, PAPI checks the argument against the internal value of PAPI_VER_CURRENT when the library was compiled. 
 This guards against portability problems when updating the PAPI shared libraries on your system.
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre> int retval;
  retval = PAPI_library_init(PAPI_VER_CURRENT);
  if (retval != PAPI_VER_CURRENT &amp;&amp; retval &gt; 0) {
@@ -36,7 +36,7 @@ This guards against portability problems when updating the PAPI shared libraries
  if (retval != PAPI_LOW_LEVEL_INITED)
  handle_error(retval);
 * </pre>
-<p>&nbsp;<wbr><code>PAPI_is_initialized()</code>&nbsp;<wbr>returns the status of the PAPI library. The PAPI library can be in one of four states, as described under RETURN VALUES.&nbsp;<wbr>&nbsp;<wbr> </p>
+<p>&nbsp;<code>PAPI_is_initialized()</code>&nbsp;returns the status of the PAPI library. The PAPI library can be in one of four states, as described under RETURN VALUES.&nbsp;&nbsp; </p>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd>PAPI </dd>

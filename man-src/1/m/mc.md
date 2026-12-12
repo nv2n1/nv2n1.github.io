@@ -125,17 +125,15 @@ description: "mc – Visual shell for Unix-like systems."
 <h2> Redefine hotkey bindings</h2>
 <p> Hotkey bindings may be read from external file (keymap-file). Initially, Mignight Commander creates key bindings using keymap defined in the source code. Then, two files <code>/usr/share/mc/mc.keymap</code> and <code>/etc/mc/mc.keymap</code> are loaded always, sequentially reassigned key bindings defined earlier. User-defined keymap-file is searched on the following algorithm (to the first one found):</p>
 <dl>
-<dt>
-</dt><dd>
- 1) command line option <code>-K &lt;keymap&gt;</code> or <code>&#8211;keymap=&lt;keymap&gt;</code><br/>
+<dd>
+ 1) command line option <code>-K &lt;keymap&gt;</code> or <code>--keymap=&lt;keymap&gt;</code><br/>
  2) Environment variable <code>MC_KEYMAP</code><br/>
  3) Parameter <code>keymap</code> in section <code>[Midnight-Commander]</code> of config file.<br/>
  4) File <code>~/.config/mc/mc.keymap</code>
 </dd></dl>
 <p> Command line option, environment variable and parameter in config file may contain the absolute path to the keymap-file (with the extension .keymap or without it). Search of keymap-file will occur in (to the first one found):</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  1) <code>~/.config/mc</code><br/>
  2) <code>/etc/mc/</code><br/>
  3) <code>/usr/share/mc/</code> </dd>
@@ -189,7 +187,7 @@ description: "mc – Visual shell for Unix-like systems."
 <dd> toggle the current display listing to show the next display listing mode. With this it is possible to quickly switch to brief listing, long listing, user defined listing mode, and back to the default.</dd>
 <dt><code>C-\ (control-backslash)</code></dt>
 <dd> show the directory hotlist and change to the selected directory.</dd>
-<dt><code>+ &nbsp;<wbr>(plus)</code></dt>
+<dt><code>+ &nbsp;(plus)</code></dt>
 <dd> this is used to select (tag) a group of files. The Midnight Commander will prompt for a selection options. When <i>Files only</i> checkbox is on, only files will be selected. If <i>Files only</i> is off, as files as directories will be selected. When <i>Shell Patterns</i> checkbox is on, the regular expression is much like the filename globbing in the shell (* standing for zero or more characters and ? standing for one character). If <i>Shell Patterns</i> is off, then the tagging of files is done with normal regular expressions (see ed (1)). When <i>Case sensitive</i> checkbox is on, the selection will be case sensitive characters. If <i>Case sensitive</i> is off, the case will be ignored.</dd>
 <dt><code>\ (backslash)</code></dt>
 <dd> use the &quot;\&quot; key to unselect a group of files. This is the opposite of the Plus key.</dd>
@@ -328,7 +326,7 @@ description: "mc – Visual shell for Unix-like systems."
 <dt><code>bsize</code></dt>
 <dd> is an alternative form of the <code>size</code> format. It displays the size of the files and for directories it just shows SUB-DIR or UP&#8211;DIR.</dd>
 <dt><code>type</code></dt>
-<dd> displays a one character wide type field. This character is similar to what is displayed by ls with the -F flag &#8211; <code>*</code> for executable files, <code>/</code> for directories, <code>@</code> for links, <code>=</code> for sockets, <code>&#8211;</code> for character devices, <code>+</code> for block devices, <code>|</code> for pipes, <code>~</code> for symbolic links to directories and <code>!</code> for stale symlinks (links that point nowhere).</dd>
+<dd> displays a one character wide type field. This character is similar to what is displayed by ls with the -F flag &#8211; <code>*</code> for executable files, <code>/</code> for directories, <code>@</code> for links, <code>=</code> for sockets, <code>--</code> for character devices, <code>+</code> for block devices, <code>|</code> for pipes, <code>~</code> for symbolic links to directories and <code>!</code> for stale symlinks (links that point nowhere).</dd>
 <dt><code>mark</code></dt>
 <dd> an asterisk if the file is tagged, a space if it&#8217;s not.</dd>
 <dt><code>mtime</code></dt>
@@ -649,7 +647,7 @@ L       List the contents of a compressed tar-archive
 <p> The layout dialog gives you a possibility to change the general layout of screen. The options in this dialog are divided into several groups: &quot;Panel split&quot;, &quot;Console output&quot; and &quot;Other options&quot;. </p>
 <p> <code>Panel split</code> </p>
 <p> The rest of the screen area is used for the two directory panels. You can specify whether the area is split to the panels in <i>Vertical</i><br/>
-&nbsp;<wbr>or <i>Horizontal</i> direction. Panel layout can be changed using Alt-, (Alt-comma) shortcut. </p>
+&nbsp;or <i>Horizontal</i> direction. Panel layout can be changed using Alt-, (Alt-comma) shortcut. </p>
 <p> <i>Equal split.</i> By default, panels have equal sizes. Using this option you can specify an unequal split. </p>
 <p> <code>Console output</code> </p>
 <p> On the Linux or FreeBSD console you can specify how many lines are shown in the output window. This option is available if Midnight Commander runs on native console only. </p>
@@ -682,7 +680,7 @@ L       List the contents of a compressed tar-archive
 <p> You can specify how the Quick search mode should work: case insensitively, case sensitively or be matched to the panel sort order: case sensitive or not.</p>
 <h2> Confirmation</h2>
 <p> In this dialog you configure the confirmation options for file deletion, overwriting files, execution by pressing enter, quitting the program, directory hotlist entries deletion and history cleanup.<br/>
-&nbsp;<wbr>and.</p>
+&nbsp;and.</p>
 <h2> Display bits</h2>
 <p> This is used to configure the range of visible characters on the screen. This setting may be 7-bits if your terminal/curses supports only seven output bits, ISO-8859-1 displays all the characters in the ISO-8859-1 map and full 8 bits is for those terminals that can display full 8 bit characters.</p>
 <h2> Learn keys</h2>
@@ -719,7 +717,7 @@ L       List the contents of a compressed tar-archive
 <p> The <i>cd</i> command is interpreted by the Midnight Commander, it is not passed to the command shell for execution. Thus it may not handle all of the nice macro expansion and substitution that your shell does, although it does some of them: </p>
 <p> <i>Tilde substitution.</i> The (~) will be substituted with your home directory, if you append a username after the tilde, then it will be substituted with the login directory of the specified user. </p>
 <p> For example, ~guest is the home directory for the user guest, while ~/guest is the directory guest in your home directory. </p>
-<p> <i>Previous directory.</i> You can jump to the directory you were previously by using the special directory name &#8216;-&#8216; like this: <code>cd &#8211;</code> </p>
+<p> <i>Previous directory.</i> You can jump to the directory you were previously by using the special directory name &#8216;-&#8216; like this: <code>cd --</code> </p>
 <p> <i>CDPATH directories.</i> If the directory specified to the <code>cd</code> command is not in the current directory, then The Midnight Commander uses the value in the environment variable <code>CDPATH</code> to search for the directory in any of the named directories. </p>
 <p> For example you could set your <code>CDPATH</code> variable to ~/src:/usr/src, allowing you to change your directory to any of the directories inside the ~/src and /usr/src directories, from any place in the file system by using its relative name (for example cd linux could take you to /usr/src/linux).</p>
 <h2> Macro Substitution</h2>
@@ -760,8 +758,7 @@ L       List the contents of a compressed tar-archive
 <dd> This is a special macro that is used to change the current directory to the directory specified in front of it. This is used primarily as an interface to the Virtual File System.</dd>
 <dt><i>%view</i></dt>
 <dd> This macro is used to invoke the internal viewer. This macro can be used alone, or with arguments. If you pass any arguments to this macro, they should be enclosed in brackets.</dd>
-<dt>
-</dt><dd> The arguments are: <i>ascii</i> to force the viewer into ascii mode; <i>hex</i> to force the viewer into hex mode; <i>nroff</i> to tell the viewer that it should interpret the bold and underline sequences of nroff; <i>unformatted</i> to tell the viewer to not interpret nroff commands for making the text bold or underlined.</dd>
+<dd> The arguments are: <i>ascii</i> to force the viewer into ascii mode; <i>hex</i> to force the viewer into hex mode; <i>nroff</i> to tell the viewer that it should interpret the bold and underline sequences of nroff; <i>unformatted</i> to tell the viewer to not interpret nroff commands for making the text bold or underlined.</dd>
 <dt><i>%%</i></dt>
 <dd> The % character</dd>
 <dt><i>%{some text}</i></dt>

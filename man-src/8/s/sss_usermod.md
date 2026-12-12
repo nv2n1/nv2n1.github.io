@@ -15,40 +15,40 @@ description: "sss_usermod – modify a user account"
 <p><code>sss_usermod</code></p>
 <dd>modifies the account specified by <i>LOGIN</i> to reflect the changes that are specified on the command line.</dd>
 <h2>Options</h2>
-<p><code>-c</code>,<code>&#8211;gecos</code> <i>COMMENT</i></p>
+<p><code>-c</code>,<code>--gecos</code> <i>COMMENT</i></p>
 <dl>
 <dd>Any text string describing the user. Often used as the field for the user&#8217;s full name.</dd></dl>
-<p> <code>-h</code>,<code>&#8211;home</code> <i>HOME_DIR</i></p>
+<p> <code>-h</code>,<code>--home</code> <i>HOME_DIR</i></p>
 <dl>
 <dd>The home directory of the user account.</dd></dl>
-<p> <code>-s</code>,<code>&#8211;shell</code> <i>SHELL</i></p>
+<p> <code>-s</code>,<code>--shell</code> <i>SHELL</i></p>
 <dl>
 <dd>The user&#8217;s login shell.</dd></dl>
-<p> <code>-a</code>,<code>&#8211;append-group</code> <i>GROUPS</i></p>
+<p> <code>-a</code>,<code>--append-group</code> <i>GROUPS</i></p>
 <dl>
 <dd>Append this user to groups specified by the <i>GROUPS</i> parameter. The <i>GROUPS</i> parameter is a comma separated list of group names.</dd></dl>
-<p> <code>-r</code>,<code>&#8211;remove-group</code> <i>GROUPS</i></p>
+<p> <code>-r</code>,<code>--remove-group</code> <i>GROUPS</i></p>
 <dl>
 <dd>Remove this user from groups specified by the <i>GROUPS</i> parameter.</dd></dl>
-<p> <code>-l</code>,<code>&#8211;lock</code></p>
+<p> <code>-l</code>,<code>--lock</code></p>
 <dl>
 <dd>Lock the user account. The user won&#8217;t be able to log in.</dd></dl>
-<p> <code>-u</code>,<code>&#8211;unlock</code></p>
+<p> <code>-u</code>,<code>--unlock</code></p>
 <dl>
 <dd>Unlock the user account.</dd></dl>
-<p> <code>-Z</code>,<code>&#8211;selinux-user</code> <i>SELINUX_USER</i></p>
+<p> <code>-Z</code>,<code>--selinux-user</code> <i>SELINUX_USER</i></p>
 <dl>
 <dd>The SELinux user for the user&#8217;s login.</dd></dl>
-<p> <code>&#8211;addattr</code> <i>ATTR_NAME_VAL</i></p>
+<p> <code>--addattr</code> <i>ATTR_NAME_VAL</i></p>
 <dl>
 <dd>Add an attribute/value pair. The format is attrname=value.</dd></dl>
-<p> <code>&#8211;setattr</code> <i>ATTR_NAME_VAL</i></p>
+<p> <code>--setattr</code> <i>ATTR_NAME_VAL</i></p>
 <dl>
 <dd>Set an attribute to a name/value pair. The format is attrname=value. For multi-valued attributes, the command replaces the values already present</dd></dl>
-<p> <code>&#8211;delattr</code> <i>ATTR_NAME_VAL</i></p>
+<p> <code>--delattr</code> <i>ATTR_NAME_VAL</i></p>
 <dl>
 <dd>Delete an attribute/value pair. The format is attrname=value.</dd></dl>
-<p> <code>-?</code>,<code>&#8211;help</code></p>
+<p> <code>-?</code>,<code>--help</code></p>
 <dl>
 <dd>Display help message and exit.</dd></dl>
 <h2>The Local Domain</h2>
@@ -57,4 +57,4 @@ description: "sss_usermod – modify a user account"
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-sssd/">sssd</a></code>(8), <code><a href="/docs/linux/man/5-sssd-conf/">sssd.conf</a></code>(5), <code><a href="/docs/linux/man/5-sssd-ldap/">sssd-ldap</a></code>(5), <code><a href="/docs/linux/man/5-sssd-krb5/">sssd-krb5</a></code>(5), <code><a href="/docs/linux/man/5-sssd-simple/">sssd-simple</a></code>(5), <code><a href="/docs/linux/man/5-sssd-ipa/">sssd-ipa</a></code>(5), <code><a href="/docs/linux/man/5-sssd-ad/">sssd-ad</a></code>(5), <code><a href="/docs/linux/man/5-sssd-sudo/">sssd-sudo</a></code>(5),<code><a href="/docs/linux/man/8-sss_cache/">sss_cache</a></code>(8), <code><a href="/docs/linux/man/8-sss_debuglevel/">sss_debuglevel</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupadd/">sss_groupadd</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupdel/">sss_groupdel</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupshow/">sss_groupshow</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupmod/">sss_groupmod</a></code>(8), <code><a href="/docs/linux/man/8-sss_useradd/">sss_useradd</a></code>(8), <code><a href="/docs/linux/man/8-sss_userdel/">sss_userdel</a></code>(8), <code><a href="/docs/linux/man/8-sss_usermod/">sss_usermod</a></code>(8), <code><a href="/docs/linux/man/8-sss_obfuscate/">sss_obfuscate</a></code>(8), <code><a href="/docs/linux/man/8-sss_seed/">sss_seed</a></code>(8), <code><a href="/docs/linux/man/8-sssd_krb5_locator_plugin/">sssd_krb5_locator_plugin</a></code>(8), <code>sss_ssh_authorizedkeys</code>(8), <code>sss_ssh_knownhostsproxy</code>(8),<code><a href="/docs/linux/man/5-sssd-ifp/">sssd-ifp</a></code>(5),<code><a href="/docs/linux/man/8-pam_sss/">pam_sss</a></code>(8). <code><a href="/docs/linux/man/5-sss_rpcidmapd/">sss_rpcidmapd</a></code>(5)</p>
 <h2>Authors</h2>
-<p><code>The SSSD upstream &#8211; <a rel="nofollow" href="http://fedorahosted.org/sssd">http://fedorahosted.org/sssd</a></code></p>
+<p><code>The SSSD upstream -- <a rel="nofollow" href="http://fedorahosted.org/sssd">http://fedorahosted.org/sssd</a></code></p>

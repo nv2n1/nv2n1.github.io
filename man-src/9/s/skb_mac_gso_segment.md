@@ -4,6 +4,7 @@ name: "skb_mac_gso_segment"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_mac_gso_segment/"
+description: "skb_mac_gso_segment - mac layer segmentation handler."
 ---
 
 skb_mac_gso_segment - mac layer segmentation handler.
@@ -15,7 +16,7 @@ skb_mac_gso_segment - mac layer segmentation handler.
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to segment</dd></dl>
+<dl><dd>buffer to segment</dd></dl>
  
 
  <i>features</i>

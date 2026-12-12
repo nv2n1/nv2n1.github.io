@@ -10,7 +10,7 @@ description: "pmParseMetricSpec, pmFreeMetricSpec – uniform metric specificati
 <p><code>pmParseMetricSpec</code>, <code>pmFreeMetricSpec</code> &#8211; uniform metric specification parser</p>
 <h2>C Synopsis</h2>
 <p><code> #include &lt;pcp/pmapi.h&gt; </p>
-<p> int pmParseMetricSpec(const char *</code><i>string</i>, int <i>isarch</i>, char&nbsp;<wbr>*<i>source</i>, pmMetricSpec&nbsp;<wbr>**<i>rsltp</i>, char&nbsp;<wbr>**<i>errmsg</i>); </p>
+<p> int pmParseMetricSpec(const char *</code><i>string</i>, int <i>isarch</i>, char&nbsp;*<i>source</i>, pmMetricSpec&nbsp;**<i>rsltp</i>, char&nbsp;**<i>errmsg</i>); </p>
 <p> void pmFreeMetricSpec(pmMetricSpec *<i>rslt</i>); </p>
 <p> cc &#8230; -lpcp</p>
 <h2>Description</h2>

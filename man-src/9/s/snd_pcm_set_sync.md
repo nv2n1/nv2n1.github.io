@@ -4,6 +4,7 @@ name: "snd_pcm_set_sync"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_set_sync/"
+description: "snd_pcm_set_sync - set the PCM sync id"
 ---
 
 snd_pcm_set_sync - set the PCM sync id
@@ -15,7 +16,7 @@ snd_pcm_set_sync - set the PCM sync id
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>the pcm substream</dd></dl>
+<dl><dd>the pcm substream</dd></dl>
 
 <h2>Description</h2>
 

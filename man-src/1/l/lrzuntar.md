@@ -5,6 +5,7 @@ name: "lrzuntar"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lrzuntar/"
+description: "lrzuntar - Extract whole tarball from .tar.lrz files"
 ---
 
 lrzuntar - Extract whole tarball from .tar.lrz files 

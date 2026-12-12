@@ -24,21 +24,21 @@ description: "osinfo-db-export – Export to a osinfo database archive"
 <p> If no <code>ARCHIVE-FILE</code> path is given, an automatically generated filename will be used, taking the format <code>osinfo-db-$VERSION.tar.xz</code>.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;user</code></dt>
+<dt><code>--user</code></dt>
 <dd> Override the default behaviour to force archiving files from the <code>user</code> database location.</dd>
-<dt><code>&#8211;local</code></dt>
+<dt><code>--local</code></dt>
 <dd> Override the default behaviour to force archiving files from the <code>local</code> database location.</dd>
-<dt><code>&#8211;system</code></dt>
+<dt><code>--system</code></dt>
 <dd> Override the default behaviour to force archiving files from the <code>system</code> database location.</dd>
-<dt><code>&#8211;dir=PATH</code></dt>
+<dt><code>--dir=PATH</code></dt>
 <dd> Override the default behaviour to force archiving files from the custom directory <code>PATH</code>.</dd>
-<dt><code>&#8211;root=PATH</code></dt>
+<dt><code>--root=PATH</code></dt>
 <dd> Prefix the database location with the root directory given by <tt>&quot;PATH&quot;</tt>. This is useful when wishing to archive files that are in a chroot environment or equivalent.</dd>
-<dt><code>&#8211;version=VERSION</code></dt>
+<dt><code>--version=VERSION</code></dt>
 <dd> Set the version string for the files in the archive to <code>VERSION</code>. If this argument is not given, the version will be set to the current date in the format <code>YYYYMMDD</code>.</dd>
-<dt><code>&#8211;license=LICENSE-FILE</code></dt>
+<dt><code>--license=LICENSE-FILE</code></dt>
 <dd> Add <tt>&quot;LICENSE-FILE&quot;</tt> to the generated archive as an entry named &#8220;LICENSE&#8221;.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Display verbose progress information when archiving files</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> The exit status will be 0 if all files were packed successfully, or 1 if at least one file could not be packed into the archive.</p>

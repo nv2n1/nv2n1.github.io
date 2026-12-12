@@ -4,6 +4,7 @@ name: "strcmp"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-strcmp/"
+description: "strcmp - Compare two strings"
 ---
 
 strcmp - Compare two strings
@@ -15,7 +16,7 @@ strcmp - Compare two strings
 <h2>Arguments</h2>
 
 <i>cs</i>
-<dl><dd></dd><dd>One string</dd></dl>
+<dl><dd>One string</dd></dl>
  
 
  <i>ct</i>

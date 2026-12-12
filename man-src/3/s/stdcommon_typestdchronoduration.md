@@ -4,6 +4,7 @@ name: "stdcommon_typestdchronoduration"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcommon_typestdchronoduration/"
+description: "std::common_type(std::chrono::duration) - std::common_type(std::chrono::duration)"
 ---
 
 std::common_type(std::chrono::duration) - std::common_type(std::chrono::duration)
@@ -28,9 +29,9 @@ The period of the resulting duration is the greatest common divisor of Period1 a
 // Run this code #include &lt;iostream&gt;
 
 #include &lt;chrono&gt; 
-&nbsp;<wbr>&nbsp;// std::chrono already finds the greatest common divisor, 
-&nbsp;<wbr>&nbsp;// likely using std::common_type&lt;&gt;. We make the type 
-&nbsp;<wbr>&nbsp;// deduction externally. <pre><code>template &lt;typename T, typename S&gt;
+&nbsp;&nbsp;// std::chrono already finds the greatest common divisor, 
+&nbsp;&nbsp;// likely using std::common_type&lt;&gt;. We make the type 
+&nbsp;&nbsp;// deduction externally. <pre><code>template &lt;typename T, typename S&gt;
 auto durationDiff(const T &amp;t, const S &amp;s) -&gt; typename std::common_type&lt;T, S&gt;::type
 {
     typedef typename std::common_type&lt;T, S&gt;::type Common;
@@ -49,10 +50,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;30ms - 1100us = 28900
+&nbsp;&nbsp;30ms - 1100us = 28900
 
 <h2>See also</h2>
 
 common_type determines the common type of a group of types 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

@@ -12,38 +12,27 @@ description: "grub-file — Check if FILE is of specified type."
 <h2>SYNOPSIS</h2>
 <p> <code>grub-file</code> (&#8211;is-i386-xen-pae-domu | &#8211;is-x86_64-xen-domu |</p>
 <dl>
-<dt>
-</dt><dd> &#8211;is-x86-xen-dom0 | &#8211;is-x86-multiboot |</dd></dl>
+<dd> &#8211;is-x86-xen-dom0 | &#8211;is-x86-multiboot |</dd></dl>
 <dl>
-<dt>
-</dt><dd> &#8211;is-x86-multiboot2 | &#8211;is-arm-linux | &#8211;is-arm64-linux |</dd></dl>
+<dd> &#8211;is-x86-multiboot2 | &#8211;is-arm-linux | &#8211;is-arm64-linux |</dd></dl>
 <dl>
-<dt>
-</dt><dd> &#8211;is-ia64-linux | &#8211;is-mips-linux | &#8211;is-mipsel-linux |</dd></dl>
+<dd> &#8211;is-ia64-linux | &#8211;is-mips-linux | &#8211;is-mipsel-linux |</dd></dl>
 <dl>
-<dt>
-</dt><dd> &#8211;is-sparc64-linux | &#8211;is-powerpc-linux | &#8211;is-x86-linux |</dd></dl>
+<dd> &#8211;is-sparc64-linux | &#8211;is-powerpc-linux | &#8211;is-x86-linux |</dd></dl>
 <dl>
-<dt>
-</dt><dd> &#8211;is-x86-linux32 | &#8211;is-x86-kfreebsd | &#8211;is-i386-kfreebsd |</dd></dl>
+<dd> &#8211;is-x86-linux32 | &#8211;is-x86-kfreebsd | &#8211;is-i386-kfreebsd |</dd></dl>
 <dl>
-<dt>
-</dt><dd> &#8211;is-x86_64-kfreebsd | &#8211;is-x86-knetbsd |</dd></dl>
+<dd> &#8211;is-x86_64-kfreebsd | &#8211;is-x86-knetbsd |</dd></dl>
 <dl>
-<dt>
-</dt><dd> &#8211;is-i386-knetbsd | &#8211;is-x86_64-knetbsd | &#8211;is-i386-efi |</dd></dl>
+<dd> &#8211;is-i386-knetbsd | &#8211;is-x86_64-knetbsd | &#8211;is-i386-efi |</dd></dl>
 <dl>
-<dt>
-</dt><dd> &#8211;is-x86_64-efi | &#8211;is-ia64-efi | &#8211;is-arm64-efi |</dd></dl>
+<dd> &#8211;is-x86_64-efi | &#8211;is-ia64-efi | &#8211;is-arm64-efi |</dd></dl>
 <dl>
-<dt>
-</dt><dd> &#8211;is-arm-efi | &#8211;is-hibernated-hiberfil | &#8211;is-x86_64-xnu |</dd></dl>
+<dd> &#8211;is-arm-efi | &#8211;is-hibernated-hiberfil | &#8211;is-x86_64-xnu |</dd></dl>
 <dl>
-<dt>
-</dt><dd> &#8211;is-i386-xnu | &#8211;is-xnu-hibr | &#8211;is-x86-bios-bootsector)</dd></dl>
+<dd> &#8211;is-i386-xnu | &#8211;is-xnu-hibr | &#8211;is-x86-bios-bootsector)</dd></dl>
 <dl>
-<dt>
-</dt><dd> <i>FILE</i> </dd>
+<dd> <i>FILE</i> </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>grub-file</code> is used to check if <i>FILE</i> is of a specified type. </p>

@@ -8,7 +8,7 @@ description: "mongoc_database_drop() – bool mongoc_database_drop (mongoc_datab
 ---
 
 <p>mongoc_database_drop() &#8211; bool mongoc_database_drop (mongoc_database_t *database,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>bson_error_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*error);</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bson_error_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*error);</p>
 <h2>Synopsis</h2>
 <pre>bool
 mongoc_database_drop (mongoc_database_t *database,

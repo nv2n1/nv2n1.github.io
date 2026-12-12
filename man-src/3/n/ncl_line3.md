@@ -4,6 +4,7 @@ name: "ncl_line3"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_line3/"
+description: "LINE3 - Draws the straight-line segment joining the projections of two points in 3-space."
 ---
 
 LINE3 - Draws the straight-line segment joining the projections of two points in 3-space. 

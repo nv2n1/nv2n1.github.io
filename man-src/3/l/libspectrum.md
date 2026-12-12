@@ -5,6 +5,7 @@ name: "libspectrum"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libspectrum/"
+description: "libspectrum - Sinclair ZX Spectrum support library"
 ---
 
 libspectrum - Sinclair ZX Spectrum support library 

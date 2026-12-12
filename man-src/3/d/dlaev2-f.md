@@ -26,7 +26,7 @@ description: "dlaev2.f –"
  eigenvector for RT1, giving the decomposition
  [ CS1 SN1 ] [ A B ] [ CS1 -SN1 ] = [ RT1 0 ]
  [-SN1 CS1 ] [ B C ] [ SN1 CS1 ] [ 0 RT2 ].</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>A</i> </dd>
@@ -50,7 +50,7 @@ description: "dlaev2.f –"
 <p><i>SN1</i> </p>
 <pre> SN1 is DOUBLE PRECISION
  The vector (CS1, SN1) is a unit right eigenvector for RT1.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -72,7 +72,7 @@ description: "dlaev2.f –"
  Overflow is possible only if RT1 is within a factor of 5 of overflow.
  Underflow is harmless if the input data is 0 or exceeds
  underflow_threshold / macheps.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 121 of file dlaev2.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

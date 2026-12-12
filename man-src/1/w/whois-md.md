@@ -9,28 +9,28 @@ description: "whois – client for the whois directory service"
 
 <p>whois &#8211; client for the whois directory service</p>
 <h2>Synopsis</h2>
-<p><code>whois</code> [~{~<code>-h</code> | <code>&#8211;host</code>~}~<i>HOST</i>~] [~{~<code>-p</code> | <code>&#8211;port</code>~}~<i>PORT</i>~] [~<code>-abBcdGHKlLmMrRx</code>~] [~<code>-g</code>~<i>SOURCE:FIRST-LAST</i>~] [~<code>-i</code>~<i>ATTR</i>[<i>,ATTR</i>]&#8230;~] [~<code>-s</code>~<i>SOURCE</i>[<i>,SOURCE</i>]&#8230;~] [~<code>-T</code>~<i>TYPE</i>[<i>,TYPE</i>]&#8230;~] [~<code>&#8211;verbose</code>~] <i>OBJECT</i> </p>
+<p><code>whois</code> [~{~<code>-h</code> | <code>--host</code>~}~<i>HOST</i>~] [~{~<code>-p</code> | <code>--port</code>~}~<i>PORT</i>~] [~<code>-abBcdGHKlLmMrRx</code>~] [~<code>-g</code>~<i>SOURCE:FIRST-LAST</i>~] [~<code>-i</code>~<i>ATTR</i>[<i>,ATTR</i>]&#8230;~] [~<code>-s</code>~<i>SOURCE</i>[<i>,SOURCE</i>]&#8230;~] [~<code>-T</code>~<i>TYPE</i>[<i>,TYPE</i>]&#8230;~] [~<code>--verbose</code>~] <i>OBJECT</i> </p>
 <p> <code>whois</code> <code>-q</code> <i>KEYWORD</i> </p>
 <p> <code>whois</code> <code>-t</code> <i>TYPE</i> </p>
 <p> <code>whois</code> <code>-v</code> <i>TYPE</i> </p>
-<p> <code>whois</code> <code>&#8211;help</code> </p>
-<p> <code>whois</code> <code>&#8211;version</code> </p>
+<p> <code>whois</code> <code>--help</code> </p>
+<p> <code>whois</code> <code>--version</code> </p>
 <h2>Description</h2>
 <p><code>whois</code> searches for an object in a <i>RFC 3912</i> database. </p>
 <p> This version of the whois client tries to guess the right server to ask for the specified object. If no guess can be made it will connect to <i>whois.networksolutions.com</i> for NIC handles or <i>whois.arin.net</i> for IPv4 addresses and network names. </p>
 <h2>Options</h2>
 <dl COMPACT>
-<dt><code>-h HOST, &#8211;host HOST</code></dt>
+<dt><code>-h HOST, --host HOST</code></dt>
 <dd>Connect to HOST.</dd>
 <dt><code>-H</code></dt>
 <dd>Do not display the legal disclaimers some registries like to show you.</dd>
-<dt><code>-p, &#8211;port PORT</code></dt>
+<dt><code>-p, --port PORT</code></dt>
 <dd>Connect to PORT.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Be verbose.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Display online help.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Display client version information.</dd></dl>
 <p> Other options are flags understood by <i>whois.ripe.net</i> and some other RIPE-like servers:</p>
 <dl COMPACT>

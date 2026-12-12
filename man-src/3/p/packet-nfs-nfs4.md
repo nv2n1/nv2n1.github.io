@@ -3630,8 +3630,8 @@ description: "packet.nfs.nfs4 – NFSv4 decoding module"
 <h3>deviceid4(unpack)</h3>
 <h3>fattr4(unpack)</h3>
 <p>struct fattr4 {<br/>
-&nbsp;<wbr>bitmap4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>mask;<br/>
-&nbsp;<wbr>attrlist4 values; };</p>
+&nbsp;bitmap4&nbsp;&nbsp;&nbsp;mask;<br/>
+&nbsp;attrlist4 values; };</p>
 <h3>fattr4_acl(unpack)</h3>
 <h3>fattr4_change(unpack)</h3>
 <h3>fattr4_filehandle(unpack)</h3>
@@ -3644,8 +3644,8 @@ description: "packet.nfs.nfs4 – NFSv4 decoding module"
 <h3>nfl_util4(unpack)</h3>
 <h3>nfs_fh4(unpack)</h3>
 <h3>notifylist4(unpack)</h3>
-<p>&nbsp;<wbr>Objects of type notify_&lt;&gt;4 and<br/>
-&nbsp;<wbr>notify_device_&lt;&gt;4 are encoded in this.</p>
+<p>&nbsp;Objects of type notify_&lt;&gt;4 and<br/>
+&nbsp;notify_device_&lt;&gt;4 are encoded in this.</p>
 <h3>pathname4(unpack)</h3>
 <h3>sec_oid4(unpack)</h3>
 <h3>sessionid4(unpack)</h3>

@@ -4,6 +4,7 @@ name: "stdctypetable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdctypetable/"
+description: "std::ctype<char>::table - std::ctype<char>::table"
 ---
 
 std::ctype&lt;char&gt;::table - std::ctype&lt;char&gt;::table

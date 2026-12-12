@@ -24,7 +24,7 @@ description: "zlaqr1.f –"
  scaling to avoid overflows and most underflows.
  This is useful for starting double implicit shift bulges
  in the QR algorithm.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -46,7 +46,7 @@ description: "zlaqr1.f –"
 <pre> V is COMPLEX*16 array of dimension N
  A scalar multiple of the first column of the
  matrix K in (*).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

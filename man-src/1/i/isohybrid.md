@@ -21,29 +21,29 @@ description: "isohybrid — Post-process an ISO 9660 image generated with mkisof
 <dt><code>-s</code> <i>&lt;X&gt;</i></dt>
 <dd>
  Number of default geometry sectors</dd>
-<dt><code>-e</code> <i>&lt;X&gt;</i>, <code>&#8211;entry</code> <i>&lt;X&gt;</i></dt>
+<dt><code>-e</code> <i>&lt;X&gt;</i>, <code>--entry</code> <i>&lt;X&gt;</i></dt>
 <dd> Specify parititon entry number (1-4)</dd>
-<dt><code>-o</code> <i>&lt;X&gt;</i>, <code>&#8211;offset</code> <i>&lt;X&gt;</i></dt>
+<dt><code>-o</code> <i>&lt;X&gt;</i>, <code>--offset</code> <i>&lt;X&gt;</i></dt>
 <dd>
  Specify partition offset (default 0)</dd>
-<dt><code>-t</code> <i>&lt;X&gt;</i>, <code>&#8211;type</code> <i>&lt;X&gt;</i></dt>
+<dt><code>-t</code> <i>&lt;X&gt;</i>, <code>--type</code> <i>&lt;X&gt;</i></dt>
 <dd>
  Specify MBR ID (default random)</dd>
-<dt><code>-u</code>, <code>&#8211;uefi</dt>
+<dt><code>-u</code>, <code>--uefi</dt>
 <dd> Build EFI bootable image</dd>
-<dt>-m</code>, <code>&#8211;mac</dt>
+<dt>-m</code>, <code>--mac</dt>
 <dd> Add Apple File Protocol partition table support</dd>
-<dt>&#8211;forcehd0</code></dt>
+<dt>--forcehd0</code></dt>
 <dd> Assume we are laoded as disk ID 0</dd>
-<dt><code>&#8211;ctrlhd0</code></dt>
+<dt><code>--ctrlhd0</code></dt>
 <dd> Assume disk ID 0 if the Ctrl key is pressed</dd>
-<dt><code>&#8211;partok</code></dt>
+<dt><code>--partok</code></dt>
 <dd> Allow booting from within a partition</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Display help</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Display verbose output</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Display version information </dd>
 </dl>
 <h2>SEE ALSO</h2>

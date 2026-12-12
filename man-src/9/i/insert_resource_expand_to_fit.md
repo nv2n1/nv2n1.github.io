@@ -4,6 +4,7 @@ name: "insert_resource_expand_to_fit"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-insert_resource_expand_to_fit/"
+description: "insert_resource_expand_to_fit - Insert a resource into the resource tree"
 ---
 
 insert_resource_expand_to_fit - Insert a resource into the resource tree
@@ -15,7 +16,7 @@ insert_resource_expand_to_fit - Insert a resource into the resource tree
 <h2>Arguments</h2>
 
 <i>root</i>
-<dl><dd></dd><dd>root resource descriptor</dd></dl>
+<dl><dd>root resource descriptor</dd></dl>
  
 
  <i>new</i>

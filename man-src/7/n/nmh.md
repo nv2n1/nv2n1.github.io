@@ -30,16 +30,12 @@ description: "nmh – new MH message system"
 <dt>all</dt>
 <dd>Indicates all messages, i.e., <i>first</i>&#8211;<i>last</i>.</dd>
 <dt><i>&lt;num&gt;</i>:+<i>N</i></dt>
-<dd>
-</dd><dt><i>&lt;num&gt;</i>:-N</dt>
+<dt><i>&lt;num&gt;</i>:-N</dt>
 <dd>Up to <i>N</i> messages beginning with (or ending with) message <i>num</i>. <i>Num</i> may be any of the pre-defined symbols <code>first</code>, <code>prev</code>, <code>cur</code>, <code>next</code> or <code>last</code>.</dd>
 <dt>first:<i>N</i></dt>
-<dd>
-</dd><dt>prev:<i>N</i></dt>
-<dd>
-</dd><dt>next:<i>N</i></dt>
-<dd>
-</dd><dt>last:<i>N</i></dt>
+<dt>prev:<i>N</i></dt>
+<dt>next:<i>N</i></dt>
+<dt>last:<i>N</i></dt>
 <dd>The first, previous, next or last messages, if they exist.</dd></dl>
 <p> Commands that take a folder name (<code>inc</code>, <code>refile</code>, <code>scan,</code> &#8230;) accept the folder name in two formats: &#8220;+folder&#8221; or &#8220;@folder&#8221;. In both cases, &#8220;folder&#8221; can be a &#8220;/&#8221;-separated path, e.g. &#8220;foo/bar&#8221;. &#8220;+folder&#8221; specifies a directory path to a folder. If &#8220;folder&#8221; starts with &#8220;/&#8221; then it&#8217;s an absolute path from the root directory. If it is &#8220;.&#8221; or &#8220;..&#8221;, or starts with &#8220;./&#8221; or &#8220;../&#8221;, then it&#8217;s relative to the current working directory. Otherwise it&#8217;s relative to <a href="/docs/linux/man/5-mh-profile/">mh-profile</a>(5)&#8217;s &#8220;<i>Path</i>&#8221;, i.e. as given by `<code>mhpath +</code>`. &#8220;@folder&#8221; is a shorthand for &#8220;+curfolder/folder&#8221;; it&#8217;s a relative path from the current folder. &#8220;curfolder&#8221; is given by `<code>mhpath</code>`. For example, assuming a <code>Path</code> profile component of Mail,</p>
 <dl>

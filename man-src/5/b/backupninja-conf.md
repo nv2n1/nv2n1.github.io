@@ -38,19 +38,19 @@ description: "BACKUPNINJA.CONF – Configuration file(s) for backupninja (1)."
 <dt><code>when</code></dt>
 <dd>When to process each configuration file. The value used here will be applied for each configuration file. It is possibile to override this &quot;when&quot; in each each configuration file, see also section &quot;Scheduling&quot; in <a href="/docs/linux/man/5-backup-d/">backup.d</a>(5). </dd>
 <p> For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>when&nbsp;<wbr>=&nbsp;<wbr>sundays at 02:00<br/>
-&nbsp;<wbr>&nbsp;<wbr>when&nbsp;<wbr>=&nbsp;<wbr>30th at 22<br/>
-&nbsp;<wbr>&nbsp;<wbr>when&nbsp;<wbr>=&nbsp;<wbr>30 at 22:00<br/>
-&nbsp;<wbr>&nbsp;<wbr>when&nbsp;<wbr>=&nbsp;<wbr>everyday at 01&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&lt;&#8211; the default<br/>
-&nbsp;<wbr>&nbsp;<wbr>when&nbsp;<wbr>=&nbsp;<wbr>Tuesday at 05:00 </p>
+<p>&nbsp;&nbsp;when&nbsp;=&nbsp;sundays at 02:00<br/>
+&nbsp;&nbsp;when&nbsp;=&nbsp;30th at 22<br/>
+&nbsp;&nbsp;when&nbsp;=&nbsp;30 at 22:00<br/>
+&nbsp;&nbsp;when&nbsp;=&nbsp;everyday at 01&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;&#8211; the default<br/>
+&nbsp;&nbsp;when&nbsp;=&nbsp;Tuesday at 05:00 </p>
 <p> These values for &#8216;when&#8217; are equivalent: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>when&nbsp;<wbr>=&nbsp;<wbr>tuesday at 05:30<br/>
-&nbsp;<wbr>&nbsp;<wbr>when&nbsp;<wbr>=&nbsp;<wbr>TUESDAYS at 05 </p>
+<p>&nbsp;&nbsp;when&nbsp;=&nbsp;tuesday at 05:30<br/>
+&nbsp;&nbsp;when&nbsp;=&nbsp;TUESDAYS at 05 </p>
 <p> These values for &#8216;when&#8217; are invalid:<br/>
-&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>when&nbsp;<wbr>=&nbsp;<wbr>tuesday at 2am<br/>
-&nbsp;<wbr>&nbsp;<wbr>when&nbsp;<wbr>=&nbsp;<wbr>tuesday at 2<br/>
-&nbsp;<wbr>&nbsp;<wbr>when&nbsp;<wbr>=&nbsp;<wbr>tues at 02 </p>
+&nbsp;&nbsp;<br/>
+&nbsp;&nbsp;when&nbsp;=&nbsp;tuesday at 2am<br/>
+&nbsp;&nbsp;when&nbsp;=&nbsp;tuesday at 2<br/>
+&nbsp;&nbsp;when&nbsp;=&nbsp;tues at 02 </p>
 <dt><code>vservers</code></dt>
 <dd>If you are using Linux-Vservers (<a rel="nofollow" href="http://linux-vserver.org">http://linux-vserver.org</a>), there are some special capabilities that different handlers have to make vserver backups easier. See the example configuration files for each handler to configure the vserver specific variables. </dd>
 </dl>

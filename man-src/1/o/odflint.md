@@ -17,8 +17,7 @@ description: "odflint – Check ODF file for problems"
 <p> &#8220;Path&#8221; is assumed to be an OpenDocument file of text, spreadsheet or presentation type.</p>
 <h2>Example</h2>
 <dl>
-<dt>
-</dt><dd>  </dd>
+
 <pre>
 odflint odf-file
 </pre>
@@ -29,5 +28,4 @@ odflint odf-file
 <h2>Author</h2>
 <p> <code>S&oslash;ren Roug</code></p>
 <dl>
-<dt>
-</dt><dd> Original author</dd></dl>
+<dd> Original author</dd></dl>

@@ -4,6 +4,7 @@ name: "ncl_tddtri"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tddtri/"
+description: "TDDTRI - Draw the triangles defined by a triangle list."
 ---
 
 TDDTRI - Draw the triangles defined by a triangle list.

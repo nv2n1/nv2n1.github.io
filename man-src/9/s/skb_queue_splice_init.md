@@ -4,6 +4,7 @@ name: "skb_queue_splice_init"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_queue_splice_init/"
+description: "skb_queue_splice_init - join two skb lists and reinitialise the emptied list"
 ---
 
 skb_queue_splice_init - join two skb lists and reinitialise the emptied list
@@ -15,7 +16,7 @@ skb_queue_splice_init - join two skb lists and reinitialise the emptied list
 <h2>Arguments</h2>
 
 <i>list</i>
-<dl><dd></dd><dd>the new list to add</dd></dl>
+<dl><dd>the new list to add</dd></dl>
  
 
  <i>head</i>

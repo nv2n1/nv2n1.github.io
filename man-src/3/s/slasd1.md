@@ -18,8 +18,7 @@ description: "slasd1.f –"
 <p> <code>SLASD1</code> computes the SVD of an upper bidiagonal matrix B of the specified size. Used by sbdsdc. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 SLASD1 computes the SVD of an upper bidiagonal N - by - M matrix B,
     where N = NL + NR + 1 and M = N + SQRE.SLASD1 is called from SLASD0.A related subroutine SLASD7 handles the case in which the singular
@@ -48,11 +47,10 @@ where Z **T = (Z1 * *T a Z2 * *T b) = u * *T VT * *T, and u is a vector of dimen
     for the current problem are multiplied with the singular vectors
     from the overall problem.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>NL</i> </dd>
+<dd> <i>NL</i> </dd>
 <pre>
           NL is INTEGER
          The row dimension of the upper block.  NL &gt;= 1.
@@ -140,22 +138,19 @@ where Z **T = (Z1 * *T a Z2 * *T b) = u * *T VT * *T, and u is a vector of dimen
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value.
           &gt; 0:  if INFO = 1, a singular value did not converge
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Ming Gu and Huan Ren, Computer Science Division, University of California at Berkeley, USA</dd></dl>
+<dd> Ming Gu and Huan Ren, Computer Science Division, University of California at Berkeley, USA</dd></dl>
 <p> Definition at line 204 of file slasd1.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -17,28 +17,22 @@ description: "maildirmake – create maildirs and maildir folders"
 <h2>OPTIONS</h2>
 <p> -S</p>
 <dl>
-<dt>
-</dt><dd> create a &quot;sharable&quot; maildir. A sharable maildir has slightly different permissions which allows creation of publicly-shared folders.</dd></dl>
+<dd> create a &quot;sharable&quot; maildir. A sharable maildir has slightly different permissions which allows creation of publicly-shared folders.</dd></dl>
 <p> -q <i>quota</i></p>
 <dl>
-<dt>
-</dt><dd> install a quota on the maildir. See m[blue]<code><a href="/docs/linux/man/7-maildirquota/">maildirquota</a></code>(7)m[][1], below.</dd></dl>
+<dd> install a quota on the maildir. See m[blue]<code><a href="/docs/linux/man/7-maildirquota/">maildirquota</a></code>(7)m[][1], below.</dd></dl>
 <p> -f <i>folder</i></p>
 <dl>
-<dt>
-</dt><dd> do not create a maildir, but create a folder in an existing maildir.</dd></dl>
+<dd> do not create a maildir, but create a folder in an existing maildir.</dd></dl>
 <p> -F <i>folder</i></p>
 <dl>
-<dt>
-</dt><dd> Like the -f option, except that the folder&#8217;s name is given using the system locale&#8217;s character set. Non-Latin characters in the folder&#8217;s name must be given to the -f option using IMAP&#8217;s modified-UTF7 encoding. The -F option takes the folder name specified using the console&#8217;s character set..</dd></dl>
+<dd> Like the -f option, except that the folder&#8217;s name is given using the system locale&#8217;s character set. Non-Latin characters in the folder&#8217;s name must be given to the -f option using IMAP&#8217;s modified-UTF7 encoding. The -F option takes the folder name specified using the console&#8217;s character set..</dd></dl>
 <p> -s <i>mode</i></p>
 <dl>
-<dt>
-</dt><dd> create a publicly accessible folder in an existing sharable maildir. First, use the <code>-S</code> option to create a sharable maildir. Then, run <code>maildirmake</code> again with the <code>-s</code> option to create publicly accessible folders. <i>mode</i> is a comma-separated list of the following keywords: read &#8211; readonly folder, only you can write messages to this folder; write &#8211; anyone can read and write messages to this folder; group &#8211; only allow members of your own system group to access messages in this folder (instead of everyone).</dd></dl>
+<dd> create a publicly accessible folder in an existing sharable maildir. First, use the <code>-S</code> option to create a sharable maildir. Then, run <code>maildirmake</code> again with the <code>-s</code> option to create publicly accessible folders. <i>mode</i> is a comma-separated list of the following keywords: read &#8211; readonly folder, only you can write messages to this folder; write &#8211; anyone can read and write messages to this folder; group &#8211; only allow members of your own system group to access messages in this folder (instead of everyone).</dd></dl>
 <p> &#8211;add <i>name</i>=<i>pathname</i>, &#8211;del <i>name</i></p>
 <dl>
-<dt>
-</dt><dd> create or delete the directories and links needed to access shared folders. See below for more information.</dd></dl>
+<dd> create or delete the directories and links needed to access shared folders. See below for more information.</dd></dl>
 <h3>FOLDERS</h3>
 <p> This <code>maildirmake</code> command supports enhanced maildirs that contain folders. </p>
 <p> By itself, <code>maildirmake</code> makes a new subdirectory <i>maildir</i>, and creates all the necessary structures. The <code>-f</code> option creates a new &quot;folder&quot; within an existing <i>maildir</i>. <i>maildir</i> must already exist, and the <code>maildirmake</code> command will create a new folder in the maildir. </p>
@@ -47,44 +41,39 @@ description: "maildirmake – create maildirs and maildir folders"
 <h3>SHARED FOLDERS</h3>
 <p> This is another extension to the Maildir format that allows folders to be shared between multiple clients. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
   <code>Note</code>  </dd>
 <p> The Courier IMAP server implements two types of shared folders: filesystem permission-based shared folders, as well as virtual shared folders based on IMAP access control lists. Use the <code>maildirmake</code> command to implement shared folders based on filesystem permissions. The m[blue]<code>maildiracl</code>(1)m[][2] command manages access control lists, which are used by virtual shared folders. </p>
 <p> See the Courier IMAP server documentation for more information. </p>
 </dl>
 <p> First, you need to create a collection of sharable folders, as a separate maildir: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>maildirmake -S /usr/local/share/maildirs/notices</code>
 </pre>
 </dd></dl>
 <p> Then, create individuals folders that will be accessed in shared mode: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>maildirmake -s write -f Weekly /usr/local/share/maildirs/notices</code>
 </pre>
 </dd></dl>
 <p> In this example, the &quot;Weekly&quot; folder is created, with read/write access to everyone. Multiple folders can be created in the same maildir, with different access permissions. Everyone can create a sharable maildir. The access privileges for individual folders are set by the <code>-s</code> option, and are implemented using traditional filesystem permissions. </p>
-<p> Use the <code>&#8211;add</code> and <code>&#8211;del</code> options to add a sharable maildir to an existing maildir. Client software that implements this extension will now know where to find sharable folders: </p>
+<p> Use the <code>--add</code> and <code>--del</code> options to add a sharable maildir to an existing maildir. Client software that implements this extension will now know where to find sharable folders: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>maildirmake --add notices=/usr/local/share/maildirs/notices $HOME/Maildir</code>
 </pre>
 </dd></dl>
 <p> $HOME/Maildir is your main maildir. The argument to <code>-add</code> is <i>nick</i>=<i>path</i>. <i>nick</i> is a nickname for this collection of sharable folders, and <i>path</i> is the location of the sharable maildir. All folders in the sharable maildir that you have access to &#8212; such as &quot;Weekly&quot;, in this case, will now be accessible. Multiple sharable maildirs can be added, by giving each one a unique <i>nick</i>. </p>
-<p> The <code>&#8211;del</code> option &quot;disconnects&quot; the sharable maildir from the main maildir.</p>
+<p> The <code>--del</code> option &quot;disconnects&quot; the sharable maildir from the main maildir.</p>
 <h3>GLOBAL SHARED FOLDERS</h3>
 <p> Normally <code>-add</code> command must be run for every maildir which needs to access the sharable maildir. Alternatively the file /etc/maildirshared can be created, to specify a default set of sharable maildirs. Each line in this file takes the following format: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>nick</i>&lt;tab&gt;<i>path</i>
 </pre>
@@ -98,43 +87,35 @@ description: "maildirmake – create maildirs and maildir folders"
 <h2>AUTHOR</h2>
 <p> <code>Sam Varshavchik</code></p>
 <dl>
-<dt>
-</dt><dd> Author</dd></dl>
+<dd> Author</dd></dl>
 <h2>NOTES</h2>
 <dl>
 <dt> 1.</dt>
 <dd> <code><a href="/docs/linux/man/7-maildirquota/">maildirquota</a></code>(7)</dd>
 <dl>
-<dt>
-</dt><dd> [set $man.base.url.for.relative.links]/maildirquota.html</dd></dl>
+<dd> [set $man.base.url.for.relative.links]/maildirquota.html</dd></dl>
 <dt> 2.</dt>
 <dd> <code>maildiracl</code>(1)</dd>
 <dl>
-<dt>
-</dt><dd> [set $man.base.url.for.relative.links]/maildiracl.html</dd></dl>
+<dd> [set $man.base.url.for.relative.links]/maildiracl.html</dd></dl>
 <dt> 3.</dt>
 <dd> <code><a href="/docs/linux/man/5-maildir/">maildir</a></code>(5)</dd>
 <dl>
-<dt>
-</dt><dd> [set $man.base.url.for.relative.links]/maildir.html</dd></dl>
+<dd> [set $man.base.url.for.relative.links]/maildir.html</dd></dl>
 <dt> 4.</dt>
 <dd> <code>maildirkw</code>(1)</dd>
 <dl>
-<dt>
-</dt><dd> [set $man.base.url.for.relative.links]/maildirkw.html</dd></dl>
+<dd> [set $man.base.url.for.relative.links]/maildirkw.html</dd></dl>
 <dt> 5.</dt>
 <dd> <code><a href="/docs/linux/man/1-maildrop/">maildrop</a></code>(1)</dd>
 <dl>
-<dt>
-</dt><dd> [set $man.base.url.for.relative.links]/maildrop.html</dd></dl>
+<dd> [set $man.base.url.for.relative.links]/maildrop.html</dd></dl>
 <dt> 6.</dt>
 <dd> <code><a href="/docs/linux/man/8-deliverquota/">deliverquota</a></code>(8)</dd>
 <dl>
-<dt>
-</dt><dd> [set $man.base.url.for.relative.links]/deliverquota.html</dd></dl>
+<dd> [set $man.base.url.for.relative.links]/deliverquota.html</dd></dl>
 <dt> 7.</dt>
 <dd> <code><a href="/docs/linux/man/7-maildropfilter/">maildropfilter</a></code>(7)</dd>
 <dl>
-<dt>
-</dt><dd> [set $man.base.url.for.relative.links]/maildropfilter.html</dd></dl>
+<dd> [set $man.base.url.for.relative.links]/maildropfilter.html</dd></dl>
 </dl>

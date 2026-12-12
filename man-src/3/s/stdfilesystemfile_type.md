@@ -4,6 +4,7 @@ name: "stdfilesystemfile_type"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemfile_type/"
+description: "std::filesystem::file_type - std::filesystem::file_type"
 ---
 
 std::filesystem::file_type - std::filesystem::file_type

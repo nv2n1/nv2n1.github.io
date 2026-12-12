@@ -15,9 +15,9 @@ description: "poswap – Builds a new translation file with the target of the in
 <p> Note: Ensure that the two po files correspond 100% to the same pot file before using<br/>
 this. </p>
 <p> To translate Kurdish (ku) through French:: </p>
-<p>&nbsp;<wbr>po2swap -i fr/&nbsp;<wbr>-t ku -o fr-ku </p>
+<p>&nbsp;po2swap -i fr/&nbsp;-t ku -o fr-ku </p>
 <p> To convert the fr-ku files back to en-ku:: </p>
-<p>&nbsp;<wbr>po2swap &#8211;reverse -i fr/&nbsp;<wbr>-t fr-ku -o en-ku </p>
+<p>&nbsp;po2swap &#8211;reverse -i fr/&nbsp;-t fr-ku -o en-ku </p>
 <p> See: <a rel="nofollow" href="http://docs.translatehouse.org/projects/translate-toolkit/en/latest/commands/poswap.html">http://docs.translatehouse.org/projects/translate-toolkit/en/latest/commands/poswap.html</a> for examples and usage instructions.</p>
 <h2>OPTIONS</h2>
 <dl>

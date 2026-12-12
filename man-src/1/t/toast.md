@@ -36,9 +36,9 @@ description: "toast — GSM 06.10 lossy sound compression"
  The resulting encoding and decoding process will not produce exactly the same results as GSM 06.10 would, but remains close enough to be compatible.<br/>
  The default is standard-conforming operation.</dd>
 <dt><code>-v</code></dt>
-<dd> (version)&nbsp;<wbr> outputs the version of toast (or untoast or tcat) to stdout and exits.</dd>
+<dd> (version)&nbsp; outputs the version of toast (or untoast or tcat) to stdout and exits.</dd>
 <dt><code>-h</code></dt>
-<dd> (help)&nbsp;<wbr> prints a short overview of the options.</dd></dl>
+<dd> (help)&nbsp; prints a short overview of the options.</dd></dl>
 <p> Toast, untoast and tcat try to guess the appropriate audio data format from the file suffix. Command line options can also specify a format to be used for all files.<br/>
  The following formats are supported:</p>
 <dl>

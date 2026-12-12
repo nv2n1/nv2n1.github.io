@@ -27,9 +27,9 @@ description: "ocamlyacc – The OCaml parser generator"
 <dd> Print version string and exit.</dd>
 <dt><code>-vnum</code></dt>
 <dd> Print short version number and exit.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Read the grammar specification from standard input. The default output file names are stdin.ml and stdin.mli.</dd>
-<dt><code>&#8212;</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>&#8212;</code><i>&nbsp;file</i></dt>
 <dd> Process <i>file</i> as the grammar specification, even if its name starts with a dash (-) character. This option must be the last on the command line. </dd>
 </dl>
 <h2>SEE ALSO</h2>

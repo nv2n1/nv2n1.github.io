@@ -26,10 +26,10 @@ void endservent(void);
 <p> The <code>endservent</code>() function closes the connection to the database. </p>
 <p> The <i>servent</i> structure is defined in <i>&lt;netdb.h&gt;</i> as follows: </p>
 <p> struct servent {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;*s_name;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;official service name&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;**s_aliases;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;alias list&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;s_port;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;port number&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;*s_proto;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;protocol to use&nbsp;*/ } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;*s_name;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;official service name&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;**s_aliases;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;alias list&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;s_port;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;port number&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;*s_proto;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;protocol to use&nbsp;*/ } </p>
 <p> The members of the <i>servent</i> structure are:</p>
 <dl>
 <dt><i>s_name</i></dt>

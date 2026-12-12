@@ -20,16 +20,16 @@ description: "beagle-config – command-line interface to Beagle configuration"
 <p> The format used is the result of serialized objects. Manually modifying the configuration files is not recommended, you should use this utility instead. You can also the graphical interfaces beagle-settings (Gtk) or beagle-settings-qt (Qt4). </p>
 <p> Each <i>section</i> configures a different area of the Beagle system. Each section has a number of preset <i>section-options</i> (commands) which you can perform on it via this command-line application. </p>
 <p> The available sections, and available options for each section, are discovered at runtime. This manual does not attempt to document the sections in detail. This manual demonstrates how you can retrieve a list of available sections and their options. </p>
-<p> <i>beagle-config</i> can be used &quot;offline&quot;, it does not require a Beagle daemon to be running for most operations. If a Beagle daemon is running, it will immediately be notified of any configuration changes, and your new settings will come into effect almost immediately. Alternatively, you can force a re-load with the <code>&#8211;beagled-reload-config</code> argument.</p>
+<p> <i>beagle-config</i> can be used &quot;offline&quot;, it does not require a Beagle daemon to be running for most operations. If a Beagle daemon is running, it will immediately be notified of any configuration changes, and your new settings will come into effect almost immediately. Alternatively, you can force a re-load with the <code>--beagled-reload-config</code> argument.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help </code></dt>
+<dt><code>--help </code></dt>
 <dd> Print a brief copyright and usage message.</dd>
-<dt><code>&#8211;beagled-reload-config</code></dt>
+<dt><code>--beagled-reload-config</code></dt>
 <dd> Asks the beagle daemon to reload the configuration files.</dd>
-<dt><code>&#8211;list-sections</code></dt>
+<dt><code>--list-sections</code></dt>
 <dd> Lists all of the available sections for use as the <i>sections</i> parameter.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version information.</dd></dl>
 <h2>SECTION OPTIONS</h2>
 <p> Each section has its own unique set of options available. To see a list of supported options for a particular section, run <code>beagle-config section-name</code> with no additional parameters. Note that some of the options are strictly for internal usage by beagle and should not be modified by the user.</p>
@@ -47,16 +47,14 @@ description: "beagle-config – command-line interface to Beagle configuration"
 <p> Non-C# programs who want to get/set configuration values can use these options. If an error occurs, the return value can be checked to determine the kind of the error. The return value is</p>
 <dl>
 <dt>1: Bad section name</dt>
-<dd>
-</dd><dt>2: Invalid XML</dt>
-<dd>
-</dd><dt>3: XML does not correspond to the section name</dt>
-<dd></dd></dl>
+<dt>2: Invalid XML</dt>
+<dt>3: XML does not correspond to the section name</dt>
+</dl>
 <h3>Options</h3>
 <dl>
-<dt><code>&#8211;read-xml SECTION</code></dt>
+<dt><code>--read-xml SECTION</code></dt>
 <dd> Reads the xml of a section from stdin. Suitable for setting options by other programs.</dd>
-<dt><code>&#8211;write-xml SECTION</code></dt>
+<dt><code>--write-xml SECTION</code></dt>
 <dd> Print the section in xml format. Suitable for parsing by other programs.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Originally written by Daniel Drake &lt;dsd [at] gentoo.org&gt;. Modified by D Bera &lt;dbera.web [at] gmail.com&gt;</p>

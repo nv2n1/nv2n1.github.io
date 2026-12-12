@@ -4,6 +4,7 @@ name: "withfixedlegfirstdate"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-withfixedlegfirstdate/"
+description: "QuantLib::MakeVanillaSwap - helper class"
 ---
 
 QuantLib::MakeVanillaSwap - helper class 

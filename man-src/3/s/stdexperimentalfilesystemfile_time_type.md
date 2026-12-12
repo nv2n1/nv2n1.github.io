@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemfile_time_type"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemfile_time_type/"
+description: "std::experimental::filesystem::file_time_type - std::experimental::filesystem::file_time_type"
 ---
 
 std::experimental::filesystem::file_time_type - std::experimental::filesystem::file_time_type
@@ -40,12 +41,12 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;File write time is Tue Mar 31 19:47:04 2015 
+&nbsp;&nbsp;File write time is Tue Mar 31 19:47:04 2015 
 
  
-&nbsp;<wbr>&nbsp;File write time is Tue Mar 31 20:47:04 2015
+&nbsp;&nbsp;File write time is Tue Mar 31 20:47:04 2015
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets or sets the time of the last data modification 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets or sets the time of the last data modification 
 last_write_time <i>(function)</i> 

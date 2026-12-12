@@ -84,20 +84,13 @@ description: "hp-setup – Printer/Fax Setup Utility"
 <h2>NOTES</h2>
 <dl>
 <dt>1. If no serial number, USB ID, IP, or device node is specified, the USB and parallel busses will be probed for devices.</dt>
-<dd>
-</dd><dt>2. Using &#8216;lsusb&#8217; to obtain USB IDs: (example)</dt>
-<dd>
-</dd><dt> $ lsusb</dt>
-<dd>
-</dd><dt> Bus 003 Device 011: ID 03f0:c202 Hewlett-Packard</dt>
-<dd>
-</dd><dt> $ hp-setup &#8211;auto 003:011</dt>
-<dd>
-</dd><dt> (Note: You may have to run &#8216;lsusb&#8217; from /sbin or another location. Use &#8216;$ locate lsusb&#8217; to determine this.)</dt>
-<dd>
-</dd><dt>3. Parameters -a, -f, -p, or -t are not valid in GUI (-u) mode.</dt>
-<dd>
-</dd></dl>
+<dt>2. Using &#8216;lsusb&#8217; to obtain USB IDs: (example)</dt>
+<dt> $ lsusb</dt>
+<dt> Bus 003 Device 011: ID 03f0:c202 Hewlett-Packard</dt>
+<dt> $ hp-setup &#8211;auto 003:011</dt>
+<dt> (Note: You may have to run &#8216;lsusb&#8217; from /sbin or another location. Use &#8216;$ locate lsusb&#8217; to determine this.)</dt>
+<dt>3. Parameters -a, -f, -p, or -t are not valid in GUI (-u) mode.</dt>
+</dl>
 <h2>SEE ALSO</h2>
 <p> hp-makeuri hp-probe</p>
 <h2>AUTHOR</h2>

@@ -10,61 +10,61 @@ description: "shorewall – Administration tool for Shoreline Firewall (Shorewal
 <p>shorewall &#8211; Administration tool for Shoreline Firewall (Shorewall)</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>add&nbsp;<wbr>{</code> <i>interface</i>[:<i>host-list</i>]&#8230; <i>zone</i><code>&nbsp;<wbr>|</code><i>&nbsp;<wbr>zone host-list</i><code>&nbsp;<wbr>}</code></dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>allow</code> <i>address</i></dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>blacklist</code> <i>address</i>&nbsp;<wbr>[<i>option</i>&nbsp;<wbr>&#8230;]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>call</code> <i>function</i>&nbsp;<wbr>[<i>parameter</i>&nbsp;<wbr>&#8230;]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] [<code>check | ck&nbsp;<wbr></code>] [<code>-e</code>] [<code>-d</code>] [<code>-p</code>] [<code>-r</code>] [<code>-T</code>] [<code>-i</code>] [<i>directory</i>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>clear</code>&nbsp;<wbr>[<code>-f</code>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>close</code>&nbsp;<wbr>{&nbsp;<wbr><i>open-number</i>&nbsp;<wbr>|&nbsp;<wbr><i>source</i><i>dest</i>&nbsp;<wbr>[<i>protocol</i>&nbsp;<wbr>[&nbsp;<wbr><i>port</i>&nbsp;<wbr>]]}<i>&nbsp;<wbr></i></dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] [<code>compile | co&nbsp;<wbr></code>] [<code>-e</code>] [<code>-c</code>] [<code>-d</code>] [<code>-p</code>] [<code>-T</code>] [<code>-i</code>] [<i>directory</i>] [<i>pathname</i>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>delete&nbsp;<wbr>{</code> <i>interface</i>[:<i>host-list</i>]&#8230; <i>zone</i><code>&nbsp;<wbr>|</code><i>&nbsp;<wbr>zone host-list</i><code>&nbsp;<wbr>}</code></dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>disable</code> {&nbsp;<wbr><i>interface</i>&nbsp;<wbr>|&nbsp;<wbr><i>provider</i>&nbsp;<wbr>}</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>drop</code> <i>address</i></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>add&nbsp;{</code> <i>interface</i>[:<i>host-list</i>]&#8230; <i>zone</i><code>&nbsp;|</code><i>&nbsp;zone host-list</i><code>&nbsp;}</code></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>allow</code> <i>address</i></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>blacklist</code> <i>address</i>&nbsp;[<i>option</i>&nbsp;&#8230;]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>call</code> <i>function</i>&nbsp;[<i>parameter</i>&nbsp;&#8230;]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] [<code>check | ck&nbsp;</code>] [<code>-e</code>] [<code>-d</code>] [<code>-p</code>] [<code>-r</code>] [<code>-T</code>] [<code>-i</code>] [<i>directory</i>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>clear</code>&nbsp;[<code>-f</code>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>close</code>&nbsp;{&nbsp;<i>open-number</i>&nbsp;|&nbsp;<i>source</i><i>dest</i>&nbsp;[<i>protocol</i>&nbsp;[&nbsp;<i>port</i>&nbsp;]]}<i>&nbsp;</i></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] [<code>compile | co&nbsp;</code>] [<code>-e</code>] [<code>-c</code>] [<code>-d</code>] [<code>-p</code>] [<code>-T</code>] [<code>-i</code>] [<i>directory</i>] [<i>pathname</i>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>delete&nbsp;{</code> <i>interface</i>[:<i>host-list</i>]&#8230; <i>zone</i><code>&nbsp;|</code><i>&nbsp;zone host-list</i><code>&nbsp;}</code></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>disable</code> {&nbsp;<i>interface</i>&nbsp;|&nbsp;<i>provider</i>&nbsp;}</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>drop</code> <i>address</i></dt>
 <dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>dump</code> [<code>-x</code>] [<code>-l</code>] [<code>-m</code>] [<code>-c</code>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>enable</code> {&nbsp;<wbr><i>interface</i>&nbsp;<wbr>|&nbsp;<wbr><i>provider</i>&nbsp;<wbr>}</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>export</code> [<i>directory1</i>] [<i>user</i>@]<i>system</i>[<code>:</code><i>directory2</i>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>forget</code> [<i>filename</i>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>enable</code> {&nbsp;<i>interface</i>&nbsp;|&nbsp;<i>provider</i>&nbsp;}</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>export</code> [<i>directory1</i>] [<i>user</i>@]<i>system</i>[<code>:</code><i>directory2</i>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>forget</code> [<i>filename</i>]</dt>
 <dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>help</code></dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>hits</code>&nbsp;<wbr>[<code>-t</code>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>ipcalc</code> {<i>address</i>&nbsp;<wbr><i>mask</i> | <i>address</i>/<i>vlsm</i>}</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>iprange</code> <i>address1</i><code>&#8211;</code><i>address2</i></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>hits</code>&nbsp;[<code>-t</code>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>ipcalc</code> {<i>address</i>&nbsp;<i>mask</i> | <i>address</i>/<i>vlsm</i>}</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>iprange</code> <i>address1</i><code>--</code><i>address2</i></dt>
 <dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>iptrace</code> <i>iptables match expression</i></dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>logdrop</code> <i>address</i></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>logdrop</code> <i>address</i></dt>
 <dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>logwatch</code> [<code>-m</code>] [<i>refresh-interval</i>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>logreject</code> <i>address</i></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>logreject</code> <i>address</i></dt>
 <dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>noiptrace</code> <i>iptables match expression</i></dt>
-<dt> <code>shorewall</code> [-<i>options</i>] <code>open</code><i>&nbsp;<wbr>source</i><i>&nbsp;<wbr>dest</i>&nbsp;<wbr>[&nbsp;<wbr><i>protocol</i>&nbsp;<wbr>[&nbsp;<wbr><i>port</i>&nbsp;<wbr>]&nbsp;<wbr>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>reenable</code> {&nbsp;<wbr><i>interface</i>&nbsp;<wbr>|&nbsp;<wbr><i>provider</i>&nbsp;<wbr>}</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>refresh</code>&nbsp;<wbr>[<code>-n</code>]&nbsp;<wbr>[<code>-d</code>]&nbsp;<wbr>[<code>-T</code>]&nbsp;<wbr>[<code>-i</code>]&nbsp;<wbr>[-<code>D</code>&nbsp;<wbr><i>directory</i>&nbsp;<wbr>]&nbsp;<wbr>[<i>chain</i>&#8230;]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>reject</code> <i>address</i></dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>remote-start</code> [<code>-s</code>] [<code>-c</code>] [<code>-r</code>&nbsp;<wbr><i>root-user-name</i>] [<code>-T</code>] [<code>-i</code>] [[<code>-D</code>]<i>directory</i>] [<i>system</i>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>remote-reload</code> [<code>-s</code>] [<code>-c</code>] [<code>-r</code>&nbsp;<wbr><i>root-user-name</i>] [<code>-T</code>] [<code>-i</code>] [[<code>-D</code>]<i>directory</i>] [<i>system</i>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>remote-restart</code> [<code>-s</code>] [<code>-c</code>] [<code>-r</code>&nbsp;<wbr><i>root-user-name</i>] [<code>-T</code>] [<code>-i</code>] [[<code>-D</code>]<i>directory</i>] [<i>system</i>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>reset</code>&nbsp;<wbr>[<i>chain</i>&nbsp;<wbr>&#8230;]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>restart</code> [<code>-n</code>] [<code>-p</code>&nbsp;<wbr>[<code>-d</code>]] [<code>-f</code>] [<code>-c</code>] [<code>-T</code>] [<code>-i</code>] [<code>-C</code>] [<i>directory</i>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>restore</code>&nbsp;<wbr>[<code>-n</code>]&nbsp;<wbr>[<code>-p</code>]&nbsp;<wbr>[<code>-C</code>] [<i>filename</i>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>run</code> <i>command</i> [<i>parameter &#8230;</i>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>safe-restart</code> [<code>-d</code>] [<code>-p</code>] [<code>-t</code>&nbsp;<wbr><i>timeout</i>] [<i>directory</i>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>safe-start</code> [<code>-d</code>] [<code>-p</code>] [<code>-t</code>&nbsp;<wbr><i>timeout</i>] [<i>directory</i>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>save</code>&nbsp;<wbr>[<code>-C</code>] [<i>filename</i>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>savesets</code></dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} [<code>-x</code>] <code>{bl|blacklists}</code></dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} [<code>-b</code>] [<code>-x</code>] [<code>-l</code>] [<code>-t</code>&nbsp;<wbr>{<code>filter</code>|<code>mangle</code>|<code>nat</code>|<code>raw|rawpost</code>}] [<i>chain</i>&#8230;]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} [<code>-f</code>] <code>capabilities</code></dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} {<code>actions|classifiers|connections|config|events|filters|ip|ipa|macros|zones|policies|marks</code>}</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} <code>event</code>&nbsp;<wbr><i>event</i></dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} [<code>-c</code>] <code>routing</code></dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} <code>macro</code>&nbsp;<wbr><i>macro</i></dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} [<code>-x</code>] {<code>mangle|nat|raw|rawpost</code>}</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} <code>tc</code></dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} [<code>-m</code>] <code>log</code></dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>start</code> [<code>-n</code>] [<code>-f</code>] [<code>-p</code>] [<code>-c</code>] [<code>-T</code>&nbsp;<wbr>[<code>-i</code>]] [<code>-C</code>] [<i>directory</i>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>stop</code>&nbsp;<wbr>[<code>-f</code>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>status</code>&nbsp;<wbr>[<code>-i</code>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>try</code> <i>directory</i> [<i>timeout</i>]</dt>
+<dt> <code>shorewall</code> [-<i>options</i>] <code>open</code><i>&nbsp;source</i><i>&nbsp;dest</i>&nbsp;[&nbsp;<i>protocol</i>&nbsp;[&nbsp;<i>port</i>&nbsp;]&nbsp;]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>reenable</code> {&nbsp;<i>interface</i>&nbsp;|&nbsp;<i>provider</i>&nbsp;}</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>refresh</code>&nbsp;[<code>-n</code>]&nbsp;[<code>-d</code>]&nbsp;[<code>-T</code>]&nbsp;[<code>-i</code>]&nbsp;[-<code>D</code>&nbsp;<i>directory</i>&nbsp;]&nbsp;[<i>chain</i>&#8230;]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>reject</code> <i>address</i></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>remote-start</code> [<code>-s</code>] [<code>-c</code>] [<code>-r</code>&nbsp;<i>root-user-name</i>] [<code>-T</code>] [<code>-i</code>] [[<code>-D</code>]<i>directory</i>] [<i>system</i>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>remote-reload</code> [<code>-s</code>] [<code>-c</code>] [<code>-r</code>&nbsp;<i>root-user-name</i>] [<code>-T</code>] [<code>-i</code>] [[<code>-D</code>]<i>directory</i>] [<i>system</i>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>remote-restart</code> [<code>-s</code>] [<code>-c</code>] [<code>-r</code>&nbsp;<i>root-user-name</i>] [<code>-T</code>] [<code>-i</code>] [[<code>-D</code>]<i>directory</i>] [<i>system</i>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>reset</code>&nbsp;[<i>chain</i>&nbsp;&#8230;]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>restart</code> [<code>-n</code>] [<code>-p</code>&nbsp;[<code>-d</code>]] [<code>-f</code>] [<code>-c</code>] [<code>-T</code>] [<code>-i</code>] [<code>-C</code>] [<i>directory</i>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>restore</code>&nbsp;[<code>-n</code>]&nbsp;[<code>-p</code>]&nbsp;[<code>-C</code>] [<i>filename</i>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>run</code> <i>command</i> [<i>parameter &#8230;</i>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>safe-restart</code> [<code>-d</code>] [<code>-p</code>] [<code>-t</code>&nbsp;<i>timeout</i>] [<i>directory</i>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>safe-start</code> [<code>-d</code>] [<code>-p</code>] [<code>-t</code>&nbsp;<i>timeout</i>] [<i>directory</i>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>save</code>&nbsp;[<code>-C</code>] [<i>filename</i>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>savesets</code></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} [<code>-x</code>] <code>{bl|blacklists}</code></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} [<code>-b</code>] [<code>-x</code>] [<code>-l</code>] [<code>-t</code>&nbsp;{<code>filter</code>|<code>mangle</code>|<code>nat</code>|<code>raw|rawpost</code>}] [<i>chain</i>&#8230;]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} [<code>-f</code>] <code>capabilities</code></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} {<code>actions|classifiers|connections|config|events|filters|ip|ipa|macros|zones|policies|marks</code>}</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} <code>event</code>&nbsp;<i>event</i></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} [<code>-c</code>] <code>routing</code></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} <code>macro</code>&nbsp;<i>macro</i></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} [<code>-x</code>] {<code>mangle|nat|raw|rawpost</code>}</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} <code>tc</code></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} [<code>-m</code>] <code>log</code></dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>start</code> [<code>-n</code>] [<code>-f</code>] [<code>-p</code>] [<code>-c</code>] [<code>-T</code>&nbsp;[<code>-i</code>]] [<code>-C</code>] [<i>directory</i>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>stop</code>&nbsp;[<code>-f</code>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>status</code>&nbsp;[<code>-i</code>]</dt>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>try</code> <i>directory</i> [<i>timeout</i>]</dt>
 <dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>update</code> [<code>-b</code>] [<code>-d</code>] [<code>-r</code>] [<code>-T</code>] [<code>-a</code>] [<code>-i</code>] [<code>-A</code>] [<i>directory</i>]</dt>
-<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>version</code>&nbsp;<wbr>[<code>-a</code>]</dt></dl>
+<dt> <code>shorewall</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>version</code>&nbsp;[<code>-a</code>]</dt></dl>
 <h2>Description</h2>
 <dd>The shorewall utility is used to control the Shoreline Firewall (Shorewall).</dd>
 <h2>Options</h2>
@@ -118,7 +118,7 @@ description: "shorewall – Administration tool for Shoreline Firewall (Shorewal
 <p> When the second form of the command is used, the parameters must match those given in the earlier <code>open</code> command.</dl>
 <p> <code>compile </code>[-<code>e</code>] [-<code>c</code>] [-<code>d</code>] [-<code>p</code>] [-<code>T</code>] [-<code>i</code>] [<i> directory </i>] [<i> pathname</i> ]</p>
 <dl>
-<dd>Compiles the current configuration into the executable file <i>pathname</i>. If a <i>directory</i> is supplied, Shorewall will look in that directory first for configuration files. If the <i>pathname</i> is omitted, the file firewall in the VARDIR (normally /var/lib/shorewall/) is assumed. A <i>pathname</i> of &#8216;-&#8216; causes the compiler to send the generated script to it&#8217;s standard output file. Note that &#8216;-v-1&#8217; is usually specified in this case (e.g., <code>shorewall -v-1 compile &#8212; &#8211;</code>) to suppress the &#8216;Compiling&#8230;&#8217; message normally generated by /sbin/shorewall. </dd>
+<dd>Compiles the current configuration into the executable file <i>pathname</i>. If a <i>directory</i> is supplied, Shorewall will look in that directory first for configuration files. If the <i>pathname</i> is omitted, the file firewall in the VARDIR (normally /var/lib/shorewall/) is assumed. A <i>pathname</i> of &#8216;-&#8216; causes the compiler to send the generated script to it&#8217;s standard output file. Note that &#8216;-v-1&#8217; is usually specified in this case (e.g., <code>shorewall -v-1 compile &#8212; --</code>) to suppress the &#8216;Compiling&#8230;&#8217; message normally generated by /sbin/shorewall. </dd>
 <p> When <code>-e</code> is specified, the compilation is being performed on a system other than where the compiled script will run. This option disables certain configuration options that require the script to be compiled where it is to be run. The use of <code>-e</code> requires the presence of a configuration file named capabilities which may be produced using the command <code>shorewall-lite show -f capabilities &gt; capabilities</code> on a system with Shorewall Lite installed </p>
 <p> The <code>-c</code> option was added in Shorewall 4.5.17 and causes conditional compilation of a script. The script specified by <i>pathname</i> (or implied if <code>pathname</code> is omitted) is compiled if it doesn&#8217;t exist or if there is any file in the <i>directory</i> or in a directory on the CONFIG_PATH that has a modification time later than the file to be compiled. When no compilation is needed, a message is issued and an exit status of zero is returned. </p>
 <p> The <code>-d</code> option causes the compiler to be run under control of the Perl debugger. </p>
@@ -328,7 +328,7 @@ description: "shorewall – Administration tool for Shoreline Firewall (Shorewal
 <p> If there are files in the CONFIG_PATH that were modified after the current firewall script was generated, the following warning message is issued:</p>
 <dl>
 <dd>WARNING: /var/lib/shorewall/firewall is not up to<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>date</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;date</dd></dl>
 </dl>
 <p> <code>safe-reload </code>[-<code>d</code>] [-<code>p</code>] [-<code>t </code><i>timeout</i> ] [ <i>directory</i> ]</p>
 <dl>

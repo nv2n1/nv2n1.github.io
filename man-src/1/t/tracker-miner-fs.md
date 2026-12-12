@@ -16,17 +16,17 @@ description: "tracker-miner-fs – Used to crawl the file system to mine data."
 <p> <code>tracker-miner-fs</code> mines information about applications and files only. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Returns the version of this binary.</dd>
-<dt><code>-v, &#8211;verbosity={0|1|2|3}</code></dt>
+<dt><code>-v, --verbosity={0|1|2|3}</code></dt>
 <dd> Sets the logging level, 0=errors, 1=minimal, 2=detailed, 3=debug.</dd>
-<dt><code>-s, &#8211;initial-sleep=SECONDS</code></dt>
-<dd> Sets the initial sleep time before crawling the file system is started. If the <code>&#8211;no-daemon</code> option is used, this option is ignored.</dd>
-<dt><code>-n, &#8211;no-daemon</code></dt>
-<dd> Tells the miner to exit once all indexing has finished and the database is up to date. This is not the default mode of operation for the miner, usually it stays around acting like a daemon to monitor file updates which may occur over time. This option renders the <code>&#8211;initial-sleep</code> option moot.</dd>
-<dt><code>-e, &#8211;eligible=FILE</code></dt>
+<dt><code>-s, --initial-sleep=SECONDS</code></dt>
+<dd> Sets the initial sleep time before crawling the file system is started. If the <code>--no-daemon</code> option is used, this option is ignored.</dd>
+<dt><code>-n, --no-daemon</code></dt>
+<dd> Tells the miner to exit once all indexing has finished and the database is up to date. This is not the default mode of operation for the miner, usually it stays around acting like a daemon to monitor file updates which may occur over time. This option renders the <code>--initial-sleep</code> option moot.</dd>
+<dt><code>-e, --eligible=FILE</code></dt>
 <dd> Checks if <code>FILE </code> is eligible for being mined based on the current configuration rules. In addition to this, it will check if <code>FILE</code> would be monitored for changes. This works with non-existing <code>FILE</code> arguments as well as existing <code>FILE</code> arguments. </dd>
 </dl>
 <h2>ENVIRONMENT</h2>

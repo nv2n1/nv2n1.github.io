@@ -47,7 +47,5 @@ description: "pkcsconf – configuration utility for the pkcsslotd daemon"
 <h2>SEE ALSO</h2>
 <dl>
 <dt><code><a href="/docs/linux/man/7-opencryptoki/">opencryptoki</a></code>(7),</dt>
-<dd>
-</dd><dt><code><a href="/docs/linux/man/8-pkcsslotd/">pkcsslotd</a></code>(8).</dt>
-<dd>
-</dd></dl>
+<dt><code><a href="/docs/linux/man/8-pkcsslotd/">pkcsslotd</a></code>(8).</dt>
+</dl>

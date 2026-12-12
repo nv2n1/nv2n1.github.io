@@ -34,7 +34,7 @@ description: "dorbdb.f –"
  represented implicitly by Householder vectors.
  B11, B12, B21, and B22 are Q-by-Q bidiagonal matrices represented
  implicitly by angles THETA, PHI.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>TRANS</i> </dd>
@@ -152,7 +152,7 @@ description: "dorbdb.f –"
 <pre> INFO is INTEGER
  = 0: successful exit.
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -174,7 +174,7 @@ description: "dorbdb.f –"
  P1, P2, Q1, and Q2 are represented as products of elementary
  reflectors. See DORCSD for details on generating P1, P2, Q1, and Q2
  using DORGQR and DORGLQ.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>References: </code></p>
 <dl COMPACT>
 <dd>[1] Brian D. Sutton. Computing the complete CS decomposition. Numer. Algorithms, 50(1):33-65, 2009.</dd></dl>

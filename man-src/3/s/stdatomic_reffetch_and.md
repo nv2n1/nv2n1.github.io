@@ -4,6 +4,7 @@ name: "stdatomic_reffetch_and"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomic_reffetch_and/"
+description: "std::atomic_ref<T>::fetch_and - std::atomic_ref<T>::fetch_and"
 ---
 
 std::atomic_ref&lt;T&gt;::fetch_and - std::atomic_ref&lt;T&gt;::fetch_and

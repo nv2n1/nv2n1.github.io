@@ -4,6 +4,7 @@ name: "stdexperimentalwhere_expression"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalwhere_expression/"
+description: "std::experimental::where_expression - std::experimental::where_expression"
 ---
 
 std::experimental::where_expression - std::experimental::where_expression
@@ -25,7 +26,7 @@ Valid combinations of (M, V) are: (simd_mask&lt;T, Abi&gt;, simd&lt;T, Abi&gt;),
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;assigns to selected positions 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assigns to selected positions 
 operator= <i>(public member function)</i> 
 
  
@@ -39,10 +40,10 @@ operator|=_
 operator^=_ 
 operator&lt;&lt;=_ 
 operator&gt;&gt;= 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;increment and decrement operators 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;increment and decrement operators 
 operator++_ <i>(public member function)</i> 
 operator-- 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;loads from address to selected positions 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;loads from address to selected positions 
 copy_from <i>(public member function)</i>
 
 <h2>Example</h2>

@@ -10,7 +10,7 @@ description: "wbemcli – independent command line CIM Client"
 
 <p> wbemcli &#8211; independent command line CIM Client </p>
 <h2>SYNOPSIS</h2>
-<p> <code>wbemcli</code> <code>gc|gcd|dc|ec|ecn|gi|ci|mi|di|ei|ein|ai|ain|ri|rin|gp|sp|cm|cmx</code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-cte]</code> [<code>-dx</code>] [<code>-dr</code>] [<code>-noverify</code>] [<code>-cacert</code>&nbsp;<wbr>file] [<code>-clientcert</code>&nbsp;<wbr>file] [<code>-clientkey</code>&nbsp;<wbr>file] [<code>-ac</code><i>&nbsp;<wbr>assocClass</i>] [<code>-arc</code><i>&nbsp;<wbr>resultClass</i>] [<code>-ar</code><i>&nbsp;<wbr>role</i>] [<code>-arr</code><i>&nbsp;<wbr>resultRole</i>] <i>objectPath</i> [<i>prop=value[,&#8230;]]</i> [<i>prop[,&#8230;]]</i></p>
+<p> <code>wbemcli</code> <code>gc|gcd|dc|ec|ecn|gi|ci|mi|di|ei|ein|ai|ain|ri|rin|gp|sp|cm|cmx</code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-cte]</code> [<code>-dx</code>] [<code>-dr</code>] [<code>-noverify</code>] [<code>-cacert</code>&nbsp;file] [<code>-clientcert</code>&nbsp;file] [<code>-clientkey</code>&nbsp;file] [<code>-ac</code><i>&nbsp;assocClass</i>] [<code>-arc</code><i>&nbsp;resultClass</i>] [<code>-ar</code><i>&nbsp;role</i>] [<code>-arr</code><i>&nbsp;resultRole</i>] <i>objectPath</i> [<i>prop=value[,&#8230;]]</i> [<i>prop[,&#8230;]]</i></p>
 <h2>Alternate formats:</h2>
 <p> <code>wbemgc </code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-dx</code>] [<code>-dr</code>] <i>objectPath</i> [<i>prop[,&#8230;]]</i> </p>
 <p> <code>wbemgcd </code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-dx</code>] [<code>-dr</code>] <i>objectPath</i> </p>
@@ -23,10 +23,10 @@ description: "wbemcli – independent command line CIM Client"
 <p> <code>wbemdi </code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-dx</code>] [<code>-dr</code>] <i>objectPath</i> </p>
 <p> <code>wbemei </code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-cte]</code> [<code>-dx</code>] [<code>-dr</code>] <i>objectPath</i> [<i>prop[,&#8230;]]</i> </p>
 <p> <code>wbemein </code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-dx</code>] [<code>-dr</code>] <i>objectPath</i> </p>
-<p> <code>wbemai </code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-cte]</code> [<code>-dx</code>] [<code>-dr</code>] [<code>-ac</code><i>&nbsp;<wbr>assocClass</i>] [<code>-arc</code><i>&nbsp;<wbr>resultClass</i>] [<code>-ar</code><i>&nbsp;<wbr>role</i>] [<code>-arr</code><i>&nbsp;<wbr>resultRole</i>] <i>objectPath</i> [<i>prop[,&#8230;]]</i> </p>
-<p> <code>wbemain </code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-dx</code>] [<code>-dr</code>] [<code>-ac</code><i>&nbsp;<wbr>assocClass</i>] [<code>-arc</code><i>&nbsp;<wbr>resultClass</i>] [<code>-ar</code><i>&nbsp;<wbr>role</i>] [<code>-arr</code><i>&nbsp;<wbr>resultRole</i>] <i>objectPath</i> </p>
-<p> <code>wbemri </code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-cte]</code> [<code>-dx</code>] [<code>-dr</code>] [<code>-arc</code><i>&nbsp;<wbr>resultClass</i>] [<code>-ar</code><i>&nbsp;<wbr>role</i>] <i>objectPath</i> [<i>prop[,&#8230;]]</i> </p>
-<p> <code>wbemrin </code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-dx</code>] [<code>-dr</code>] [<code>-arc</code><i>&nbsp;<wbr>resultClass</i>] [<code>-ar</code><i>&nbsp;<wbr>role</i>] <i>objectPath</i> </p>
+<p> <code>wbemai </code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-cte]</code> [<code>-dx</code>] [<code>-dr</code>] [<code>-ac</code><i>&nbsp;assocClass</i>] [<code>-arc</code><i>&nbsp;resultClass</i>] [<code>-ar</code><i>&nbsp;role</i>] [<code>-arr</code><i>&nbsp;resultRole</i>] <i>objectPath</i> [<i>prop[,&#8230;]]</i> </p>
+<p> <code>wbemain </code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-dx</code>] [<code>-dr</code>] [<code>-ac</code><i>&nbsp;assocClass</i>] [<code>-arc</code><i>&nbsp;resultClass</i>] [<code>-ar</code><i>&nbsp;role</i>] [<code>-arr</code><i>&nbsp;resultRole</i>] <i>objectPath</i> </p>
+<p> <code>wbemri </code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-cte]</code> [<code>-dx</code>] [<code>-dr</code>] [<code>-arc</code><i>&nbsp;resultClass</i>] [<code>-ar</code><i>&nbsp;role</i>] <i>objectPath</i> [<i>prop[,&#8230;]]</i> </p>
+<p> <code>wbemrin </code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-dx</code>] [<code>-dr</code>] [<code>-arc</code><i>&nbsp;resultClass</i>] [<code>-ar</code><i>&nbsp;role</i>] <i>objectPath</i> </p>
 <p> <code>wbemgp </code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-dx</code>] [<code>-dr</code>] <i>objectPath</i> <i>prop</i> </p>
 <p> <code>wbemsp </code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-dx</code>] [<code>-dr</code>] <i>objectPath</i> <i>prop=value</i> </p>
 <p> <code>wbemcm </code> [<code>-nl</code>] [<code>-h</code>] [<code>-t</code>] [<code>-dx</code>] [<code>-dr</code>] <i>objectPath</i> <i>method[.param=value[,&#8230;]]</i> </p>
@@ -137,30 +137,21 @@ description: "wbemcli – independent command line CIM Client"
 <h2>Example</h2>
 <p> To get all instances of rpm_packages, i.e. all installed rpm packages on the local system, the following command can be used:</p>
 <dl>
-<dt>
-</dt><dd> <code>wbemcli ei &#8216;<a rel="nofollow" href="http://localhost:5988/root/cimv2:rpm_package'">http://localhost:5988/root/cimv2:rpm_package&#8217;</a></code></dd></dl>
+<dd> <code>wbemcli ei &#8216;<a rel="nofollow" href="http://localhost:5988/root/cimv2:rpm_package'">http://localhost:5988/root/cimv2:rpm_package&#8217;</a></code></dd></dl>
 <p> The get instance operation can be specified to get more information about a certain package:</p>
 <dl>
-<dt>
-</dt><dd> <code>wbemcli gi &#8216;<a rel="nofollow" href="http://localhost:5988/root/cimv2:rpm_package.name=glibc'">http://localhost:5988/root/cimv2:rpm_package.name=glibc&#8217;</a></code> The create instance (ci) operation can be called using the following format example. Property values can also be specified/add to the sytax.</dd>
-<dt>
-</dt><dd> <code>wbemcli ci &#8216;<a rel="nofollow" href="http://localhost:5988/root/cimv2:TST_InstanceProperties.CreationClassName=TST_InstanceProperties,Id=Instance">http://localhost:5988/root/cimv2:TST_InstanceProperties.CreationClassName=TST_InstanceProperties,Id=Instance</a> #2&#8242; &#8216;CreationClassName=TST_InstanceProperties,Id=Instance #2,Property_string2=This is instance#2,Property_uint8=250&#8217;</code></dd>
-<dt>
-</dt><dd> More command line examples can be found from the wbemcli/samples directory.</dd>
+<dd> <code>wbemcli gi &#8216;<a rel="nofollow" href="http://localhost:5988/root/cimv2:rpm_package.name=glibc'">http://localhost:5988/root/cimv2:rpm_package.name=glibc&#8217;</a></code> The create instance (ci) operation can be called using the following format example. Property values can also be specified/add to the sytax.</dd>
+<dd> <code>wbemcli ci &#8216;<a rel="nofollow" href="http://localhost:5988/root/cimv2:TST_InstanceProperties.CreationClassName=TST_InstanceProperties,Id=Instance">http://localhost:5988/root/cimv2:TST_InstanceProperties.CreationClassName=TST_InstanceProperties,Id=Instance</a> #2&#8242; &#8216;CreationClassName=TST_InstanceProperties,Id=Instance #2,Property_string2=This is instance#2,Property_uint8=250&#8217;</code></dd>
+<dd> More command line examples can be found from the wbemcli/samples directory.</dd>
 </dl>
 <h2>Host indirection support</h2>
 <p> The scheme and host specification in the object path can be replaced by an arbitrary token that will be used to locate the proper scheme and host specification in ./wbemcli.ind or any file specified via the WBEMCLI_IND environment variable. The format of this file is as follows:</p>
 <dl>
-<dt><code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;token&gt;: &lt;scheme&gt;://[user:pwd@]&lt;host&gt;:&lt;port&gt;</code></dt>
-<dd>
-</dd><dt>Assuming the following entry in ./wbemcli.ind:</dt>
-<dd>
-</dd><dt><code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>myCimom: <a rel="nofollow" href="http://localhost:5988">http://localhost:5988</a></code></dt>
-<dd>
-</dd><dt>The example in the previous section can then be specified as:</dt>
-<dd>
-</dd><dt>
-</dt><dd> <code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>wbemcli gi &#8216;myCimom/root/cimv2:rpm_package.name=&quot;glibc&quot;&#8217;</code></dd></dl>
+<dt><code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;token&gt;: &lt;scheme&gt;://[user:pwd@]&lt;host&gt;:&lt;port&gt;</code></dt>
+<dt>Assuming the following entry in ./wbemcli.ind:</dt>
+<dt><code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>myCimom: <a rel="nofollow" href="http://localhost:5988">http://localhost:5988</a></code></dt>
+<dt>The example in the previous section can then be specified as:</dt>
+<dd> <code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>wbemcli gi &#8216;myCimom/root/cimv2:rpm_package.name=&quot;glibc&quot;&#8217;</code></dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>WBEMCLI_CURL_SSLVERSION</code></dt>
@@ -174,18 +165,15 @@ description: "wbemcli – independent command line CIM Client"
 <h2>BUGS</h2>
 <p> The SBLIM project maintains a mailing list to which you should direct all questions regarding sfcb, sfcc, wbemcli, or any of the SBLIM providers. To subscribe to this mailing list visit</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://lists.sourceforge.net/lists/listinfo/sblim-issues">http://lists.sourceforge.net/lists/listinfo/sblim-issues</a></dd></dl>
+<dd> <a rel="nofollow" href="http://lists.sourceforge.net/lists/listinfo/sblim-issues">http://lists.sourceforge.net/lists/listinfo/sblim-issues</a></dd></dl>
 <p> The SBLIM Project Bug tracking page can be found at</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://sourceforge.net/tracker/?group_id=128809">http://sourceforge.net/tracker/?group_id=128809</a>&amp;atid=712784</dd></dl>
+<dd> <a rel="nofollow" href="http://sourceforge.net/tracker/?group_id=128809">http://sourceforge.net/tracker/?group_id=128809</a>&amp;atid=712784</dd></dl>
 <h2>COPYRIGHT</h2>
 <p> (C) Copyright IBM Corp. 2002, 2004, 2005, 2009</p>
 <h2>AVAILABILITY</h2>
 <p> wbemcli is a part of the SBLIM project. The most recent version is available on the web at</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://sblim.sourceforge.net/">http://sblim.sourceforge.net/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://sblim.sourceforge.net/">http://sblim.sourceforge.net/</a></dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>cimserver</code>(1) </p>

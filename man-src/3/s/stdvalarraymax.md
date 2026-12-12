@@ -4,6 +4,7 @@ name: "stdvalarraymax"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdvalarraymax/"
+description: "std::valarray<T>::max - std::valarray<T>::max"
 ---
 
 std::valarray&lt;T&gt;::max - std::valarray&lt;T&gt;::max
@@ -36,9 +37,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Maximum value : 8
+&nbsp;&nbsp;Maximum value : 8
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the smallest element 
+&nbsp;&nbsp;&nbsp;&nbsp;returns the smallest element 
 min <i>(public member function)</i> 

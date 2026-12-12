@@ -18,65 +18,65 @@ description: "efibootmgr – manipulate the UEFI Boot Manager"
 <h2>Options</h2>
 <p>The following is a list of options accepted by efibootmgr:</p>
 <dl>
-<dt><code>-a | &#8211;active</code></dt>
+<dt><code>-a | --active</code></dt>
 <dd>Sets bootnum active</dd>
-<dt><code>-A | &#8211;inactive</code></dt>
+<dt><code>-A | --inactive</code></dt>
 <dd>Sets bootnum inactive</dd>
-<dt><code>-b | &#8211;bootnum </code><i>XXXX</i></dt>
+<dt><code>-b | --bootnum </code><i>XXXX</i></dt>
 <dd>Modify Boot<i>XXXX</i> (hex)</dd>
-<dt><code>-B | &#8211;delete-bootnum</code></dt>
+<dt><code>-B | --delete-bootnum</code></dt>
 <dd>Delete bootnum</dd>
-<dt><code>-c | &#8211;create</code></dt>
+<dt><code>-c | --create</code></dt>
 <dd>Create new variable bootnum and add to bootorder</dd>
-<dt><code>-d | &#8211;disk </code><i>DISK</i></dt>
+<dt><code>-d | --disk </code><i>DISK</i></dt>
 <dd>The disk containing the loader (defaults to <i>/dev/sda</i>)</dd>
-<dt><code>-D | &#8211;remove-dups</code></dt>
+<dt><code>-D | --remove-dups</code></dt>
 <dd>Remove duplicated entries from BootOrder</dd>
-<dt><code>-e | &#8211;edd30 </code><i>1|3|-1</i></dt>
+<dt><code>-e | --edd30 </code><i>1|3|-1</i></dt>
 <dd>Force EDD 1.0 or 3.0 creation variables, or guess.</dd>
-<dt><code>-E | &#8211;edd-device </code><i>NUM</i></dt>
+<dt><code>-E | --edd-device </code><i>NUM</i></dt>
 <dd>EDD 1.0 device number (defaults to 0x80)</dd>
-<dt><code>-g | &#8211;gpt</code></dt>
+<dt><code>-g | --gpt</code></dt>
 <dd>Force disk with invalid PMBR to be treated as GPT</dd>
-<dt><code>-i | &#8211;iface </code><i>NAME</i></dt>
+<dt><code>-i | --iface </code><i>NAME</i></dt>
 <dd>create a netboot entry for the named interface</dd>
-<dt><code>-l | &#8211;loader </code><i>NAME</i></dt>
+<dt><code>-l | --loader </code><i>NAME</i></dt>
 <dd>Specify a loader (defaults to <i>\elilo.efi</i>)</dd>
-<dt><code>-L | &#8211;label </code><i>LABEL</i></dt>
+<dt><code>-L | --label </code><i>LABEL</i></dt>
 <dd>Boot manager display label (defaults to &quot;Linux&quot;)</dd>
-<dt><code>-m | &#8211;mirror-below-4G </code><i>t|f</i></dt>
+<dt><code>-m | --mirror-below-4G </code><i>t|f</i></dt>
 <dd>Set t if you want to mirror memory below 4GB</dd>
-<dt><code>-M | &#8211;mirror-above-4G </code><i>X</i></dt>
+<dt><code>-M | --mirror-above-4G </code><i>X</i></dt>
 <dd>X percentage memory to mirror above 4GB. Floating-point value with up to 2 decimal places is accepted.</dd>
-<dt><code>-n | &#8211;bootnext </code><i>XXXX</i></dt>
+<dt><code>-n | --bootnext </code><i>XXXX</i></dt>
 <dd>Set BootNext to XXXX (hex)</dd>
-<dt><code>-N | &#8211;delete-bootnext</code></dt>
+<dt><code>-N | --delete-bootnext</code></dt>
 <dd>Delete BootNext</dd>
-<dt><code>-o | &#8211;bootorder </code><i>XXXX</i><code>,</code><i>YYYY</i><code>,</code><i>ZZZZ</i></dt>
+<dt><code>-o | --bootorder </code><i>XXXX</i><code>,</code><i>YYYY</i><code>,</code><i>ZZZZ</i></dt>
 <dd>Explicitly set BootOrder (hex). Any value from 0 to FFFF is accepted so long as it corresponds to an existing Boot#### variable, and zero padding is not required.</dd>
-<dt><code>-O | &#8211;delete-bootorder</code></dt>
+<dt><code>-O | --delete-bootorder</code></dt>
 <dd>Delete BootOrder</dd>
-<dt><code>-p | &#8211;part </code><i>PART</i></dt>
+<dt><code>-p | --part </code><i>PART</i></dt>
 <dd>Partition number containing the bootloader (defaults to 1)</dd>
-<dt><code>-q | &#8211;quiet</code></dt>
+<dt><code>-q | --quiet</code></dt>
 <dd>Quiet mode &#8211; supresses output.</dd>
-<dt><code>-r | &#8211;driver</code></dt>
+<dt><code>-r | --driver</code></dt>
 <dd>Operate on Driver#### variables instead of Boot#### variables.</dd>
-<dt><code>-t | &#8211;timeout </code><i>seconds</i></dt>
+<dt><code>-t | --timeout </code><i>seconds</i></dt>
 <dd>Boot Manager timeout, in <i>seconds</i>.</dd>
-<dt><code>-T | &#8211;delete-timeout</code></dt>
+<dt><code>-T | --delete-timeout</code></dt>
 <dd>Delete Timeout variable.</dd>
-<dt><code>-u | &#8211;unicode | &#8211;UCS-2 </code></dt>
+<dt><code>-u | --unicode | --UCS-2 </code></dt>
 <dd>Handle extra command line arguments as UCS-2 (default is ASCII)</dd>
-<dt><code>-v | &#8211;verbose</code></dt>
+<dt><code>-v | --verbose</code></dt>
 <dd>Verbose mode &#8211; prints additional information</dd>
-<dt><code>-V | &#8211;version</code></dt>
+<dt><code>-V | --version</code></dt>
 <dd>Just print version string and exit.</dd>
-<dt><code>-w | &#8211;write-signature</code></dt>
+<dt><code>-w | --write-signature</code></dt>
 <dd>write unique signature to the MBR if needed</dd>
-<dt><code>-y | &#8211;sysprep</code></dt>
+<dt><code>-y | --sysprep</code></dt>
 <dd>Operate on SysPrep#### variables instead of Boot#### variables.</dd>
-<dt><code>-@ | &#8211;append-binary-args </code></dt>
+<dt><code>-@ | --append-binary-args </code></dt>
 <dd>append extra variable args from file (use &#8211; to read from stdin). Data in file is appended as command line arguments to the boot loader command, with no modification to the data, so you can pass any binary or text data necessary.</dd></dl>
 <h2>Examples</h2>
 <h3>Displaying the current settings (must be root):</h3>
@@ -92,8 +92,7 @@ Boot0003* PXE Boot: MAC(00D0B7C15D91)
 Boot0004* Linux</pre>
 <p>Each of the above are boot variables, which are defined as follows:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>BootCurrent &#8211; the boot entry used to start the currently running system</dd>
 <dt>&bull;</dt>

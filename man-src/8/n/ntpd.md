@@ -8,7 +8,7 @@ description: "ntpd – Network Time Protocol (NTP) daemon"
 ---
 
 <p>ntpd &#8211; Network Time Protocol (NTP) daemon</p>
-<h2>&nbsp;<wbr></h2>
+<h2>&nbsp;</h2>
 <h2>Synopsis</h2>
 <p><code>ntpd [ -46aAbdDgLmnNqx ] [ -c </code><i>conffile</i><code> ] [ -f </code><i>driftfile</i><code> ] [ -i </code><i>jaildir</i><code> ] [ -I </code><i>iface</i><code> ] [ -k </code><i>keyfile</i><code> ] [ -l </code><i>logfile</i><code> ] [ -p </code><i>pidfile</i><code> ] [ -P </code><i>priority</i><code> ] [ -r </code><i>broadcastdelay</i><code> ] [ -s </code><i>statsdir</i><code> ] [ -t </code><i>key</i><code> ] [ -u </code><i>user</i><code>[:</code><i>group</i><code>] ] [ -U </code><i>interface_update_interval</i><code> ] [ -v </code><i>variable</i><code> ] [ -V </code><i>variable</i><code> ]</code> </p>
 <h2>Description</h2>
@@ -41,8 +41,7 @@ description: "ntpd – Network Time Protocol (NTP) daemon"
 <p> Unless the <code>-n</code>, <code>-d</code> or <code>-D</code> option is used, <code>ntpd</code> changes the current working directory to the root directory, so any options or commands specifying paths need to use an absolute path or a path relative to the root.</p>
 <h2>Command Line Options</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-4</code></dt>
 <dd>Force DNS resolution of host names to the IPv4 namespace.</dd>
 <dt><code>-6</code></dt>
@@ -94,7 +93,7 @@ description: "ntpd – Network Time Protocol (NTP) daemon"
 <dt><code>-t </code><i>key</i></dt>
 <dd>Add a key number to the trusted key list. This option can occur more than once. This is the same operation as the <code>trustedkey </code><i>key</i> command.</dd>
 <dt><code>-u </code><i>user[:group]</i></dt>
-<dd>Specify a user, and optionally a group, to switch to. This option is only available if the OS supports running the server without full root privileges. Currently, this option is supported under NetBSD (configure with <code>&#8211;enable-clockctl</code>) and Linux (configure with &#8212;<code>enable-linuxcaps</code>).</dd>
+<dd>Specify a user, and optionally a group, to switch to. This option is only available if the OS supports running the server without full root privileges. Currently, this option is supported under NetBSD (configure with <code>--enable-clockctl</code>) and Linux (configure with &#8212;<code>enable-linuxcaps</code>).</dd>
 <dt><code>-U </code><i>interface update interval</i></dt>
 <dd>Number of seconds to wait between interface list scans to pick up new and delete network interface. Set to 0 to disable dynamic interface list updating. The default is to scan every 5 minutes.</dd>
 <dt><code>-x</code></dt>

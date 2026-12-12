@@ -20,8 +20,7 @@ description: "WildMidi_SetOption – Set a library option for a specific midi"
 <dd>The identifier obtained from opening a midi file with <code><a href="/docs/linux/man/3-wildmidi_open/">WildMidi_Open</a></code>(3) or <code><a href="/docs/linux/man/3-wildmidi_openbuffer/">WildMidi_OpenBuffer</a></code>(3)</dd></dl>
 <p> <i>options</i> The option or options you wish to change. </p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>WM_MO_LOG_VOLUME</dt>
 <dd>By default the library uses linear volume levels typically used in computer MIDI players. These can differ somewhat to volume levels found on some midi hardware which may use a volume curve based on decibels. This option sets the volume levels to what you&#8217;d expect on such devices.</dd></dl>
 <dl COMPACT>

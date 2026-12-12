@@ -4,6 +4,7 @@ name: "stdnegative_binomial_distribution"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnegative_binomial_distribution/"
+description: "std::negative_binomial_distribution - std::negative_binomial_distribution"
 ---
 
 std::negative_binomial_distribution - std::negative_binomial_distribution
@@ -36,34 +37,34 @@ param_type the type of the parameter set, see RandomNumberDistribution.
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs new distribution 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs new distribution 
 constructor <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;resets the internal state of the distribution 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resets the internal state of the distribution 
 reset <i>(public member function)</i>
 
 <h2>Generation</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;generates the next random number in the distribution 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;generates the next random number in the distribution 
 operator() <i>(public member function)</i>
 
 <h2>Characteristics</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the distribution parameters 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the distribution parameters 
 p <i>(public member function)</i> 
 k 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets or sets the distribution parameter object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets or sets the distribution parameter object 
 param <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the minimum potentially generated value 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the minimum potentially generated value 
 min <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the maximum potentially generated value 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the maximum potentially generated value 
 max <i>(public member function)</i>
 
 <h2>Non-member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares two distribution objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares two distribution objects 
 operator== <i>(function)</i> 
 operator!= 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;performs stream input and output on pseudo-random number distribution 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;performs stream input and output on pseudo-random number distribution 
 operator&lt;&lt; <i>(function template)</i> 
 operator&gt;&gt;
 
@@ -94,18 +95,18 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;0 *********************** 
-&nbsp;<wbr>&nbsp;1 ***************************** 
-&nbsp;<wbr>&nbsp;2 ********************** 
-&nbsp;<wbr>&nbsp;3 ************* 
-&nbsp;<wbr>&nbsp;4 ****** 
-&nbsp;<wbr>&nbsp;5 *** 
-&nbsp;<wbr>&nbsp;6 * 
-&nbsp;<wbr>&nbsp;7 
-&nbsp;<wbr>&nbsp;8 
-&nbsp;<wbr>&nbsp;9 
-&nbsp;<wbr>&nbsp;10 
-&nbsp;<wbr>&nbsp;11
+&nbsp;&nbsp;0 *********************** 
+&nbsp;&nbsp;1 ***************************** 
+&nbsp;&nbsp;2 ********************** 
+&nbsp;&nbsp;3 ************* 
+&nbsp;&nbsp;4 ****** 
+&nbsp;&nbsp;5 *** 
+&nbsp;&nbsp;6 * 
+&nbsp;&nbsp;7 
+&nbsp;&nbsp;8 
+&nbsp;&nbsp;9 
+&nbsp;&nbsp;10 
+&nbsp;&nbsp;11
 
 <h2>External links</h2>
 

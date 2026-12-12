@@ -264,7 +264,7 @@ description: "perl570delta – what's new for perl v5.7.0"
 <dd> <p> Several Unicode fixes (but still not perfect). </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> BOMs (byte order marks) in the beginning of Perl files (scripts, modules) should now be transparently skipped. UTF-16 (UCS-2) encoded Perl files should now be read correctly. </p>
@@ -295,7 +295,7 @@ description: "perl570delta – what's new for perl v5.7.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> UNIVERSAL::isa no longer caches methods incorrectly. (This broke the Tk extension with 5.6.0.) </p>
  </dd></dl>
@@ -369,7 +369,7 @@ description: "perl570delta – what's new for perl v5.7.0"
 <dd> <p> Windows </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <i>accept()</i> no longer leaks memory. </p>
@@ -412,7 +412,7 @@ description: "perl570delta – what's new for perl v5.7.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>New or Changed Diagnostics</h2>
 <p> All regular expression compilation error messages are now hopefully easier to understand both because the error message now comes before the failed regex and because the point of failure is now clearly marked. </p>

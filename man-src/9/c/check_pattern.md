@@ -13,8 +13,7 @@ description: "check_pattern – [GENERIC] check if a pattern is in the buffer"
 <h2>Arguments</h2>
 <p><i>buf</i></p>
 <dl>
-<dd>
-</dd><dd>the buffer to search</dd></dl>
+<dd>the buffer to search</dd></dl>
 <p> <i>len</i></p>
 <dl>
 <dd>the length of buffer to search</dd></dl>

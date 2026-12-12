@@ -4,6 +4,7 @@ name: "ncl_pwrzs"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_pwrzs/"
+description: "PWRZS - A character-plotting routine for plotting characters in three-space when using SRFACE."
 ---
 
 PWRZS - A character-plotting routine for plotting characters in three-space when using SRFACE.
@@ -29,7 +30,7 @@ CALL PWRZS (X,Y,Z,ID,N,ISIZE,LINE,ITOP,ICNT)
 </dt><dd>The number of characters in ID.
 </dd><dt>ISIZE
 </dt><dd>Size of the character:
-</dd><dl><dd></dd><dl><dt>&bull;
+</dd><dl><dl><dt>&bull;
 </dt><dd>If between 0 and 3, ISIZE is 1., 1.5, 2., or 3. times a standard width equal to 1/128th of the screen width.
 </dd><dt>&bull;
 </dt><dd>If greater than 3, ISIZE is the character width in plotter address units.</dd></dl></dl><dt>LINE
@@ -42,7 +43,7 @@ CALL PWRZS (X,Y,Z,ID,N,ISIZE,LINE,ITOP,ICNT)
 </dt><dd>The direction from the center of the first character to the top of the first character (the potential values for ITOP are the same as those for LINE as given above). Note that LINE cannot equal ITOP even in absolute value.
 </dd><dt>ICNT
 </dt><dd>Centering option.
-</dd><dl><dd></dd><dl><dt>-1 (X,Y,Z)
+</dd><dl><dl><dt>-1 (X,Y,Z)
 </dt><dd>is the center of the left edge of the first character.
 </dd><dt>0 (X,Y,Z)
 </dt><dd>is the center of the entire string.

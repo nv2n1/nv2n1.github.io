@@ -5,6 +5,7 @@ name: "perlcheat"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlcheat/"
+description: "perlcheat - Perl 5 Cheat Sheet"
 ---
 
 perlcheat - Perl 5 Cheat Sheet 

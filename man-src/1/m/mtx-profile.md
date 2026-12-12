@@ -10,14 +10,14 @@ description: "mtx-profile – ConTeXt MkIV LuaTeX Profiler"
 
 <p>&nbsp;mtx-profile &#8211; ConTeXt MkIV LuaTeX Profiler </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script profile [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script profile [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>ConTeXt MkIV LuaTeX Profiler</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;analyze</code></dt>
+<dt><code>--analyze</code></dt>
 <dd> analyze lua calls</dd>
-<dt><code>&#8211;trace</code></dt>
+<dt><code>--trace</code></dt>
 <dd> analyze tex calls</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

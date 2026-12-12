@@ -37,8 +37,7 @@ description: "XCreateFontCursor, XCreatePixmapCursor, XCreateGlyphCursor – cre
 <dt><i>source_font</i></dt>
 <dd>Specifies the font for the source glyph.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the x and y coordinates, which indicate the hotspot relative to the source&#8217;s origin.</dd></dl>
 <h2>Description</h2>
 <p>X provides a set of standard cursor shapes in a special font named cursor. Applications are encouraged to use this interface for their cursors because the font can be customized for the individual display type. The shape argument specifies which glyph of the standard fonts to use. </p>

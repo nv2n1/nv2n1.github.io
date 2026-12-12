@@ -5,6 +5,7 @@ name: "mimepostcard"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mimepostcard/"
+description: "mimepostcard - send/output a multipart/alternative message"
 ---
 
 mimepostcard - send/output a multipart/alternative message 

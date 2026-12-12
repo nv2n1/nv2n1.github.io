@@ -4,6 +4,7 @@ name: "perform"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-perform/"
+description: "QuantLib::NonLinearLeastSquare - Non-linear least-square method."
 ---
 
 QuantLib::NonLinearLeastSquare - Non-linear least-square method. 

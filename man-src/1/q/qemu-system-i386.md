@@ -116,12 +116,9 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dt><code>-smp [cpus=]</code><i>n</i><code>[,cores=</code><i>cores</i><code>][,threads=</code><i>threads</i><code>][,dies=dies][,sockets=</code><i>sockets</i><code>][,maxcpus=</code><i>maxcpus</i><code>]</code></dt>
 <dd> Simulate an SMP system with <i>n</i> CPUs. On the PC target, up to 255 CPUs are supported. On Sparc32 target, Linux limits the number of usable CPUs to 4. For the PC target, the number of <i>cores</i> per die, the number of <i>threads</i> per cores, the number of <i>dies</i> per packages and the total number of <i>sockets</i> can be specified. Missing values will be computed. If any on the three values is given, the total number of CPUs <i>n</i> can be omitted. <i>maxcpus</i> specifies the maximum number of hotpluggable CPUs.</dd>
 <dt><code>-numa node[,mem=</code><i>size</i><code>][,cpus=</code><i>firstcpu</i><code>[-</code><i>lastcpu</i><code>]][,nodeid=</code><i>node</i><code>]</code></dt>
-<dd>
-</dd><dt><code>-numa node[,memdev=</code><i>id</i><code>][,cpus=</code><i>firstcpu</i><code>[-</code><i>lastcpu</i><code>]][,nodeid=</code><i>node</i><code>]</code></dt>
-<dd>
-</dd><dt><code>-numa dist,src=</code><i>source</i><code>,dst=</code><i>destination</i><code>,val=</code><i>distance</i></dt>
-<dd>
-</dd><dt><code>-numa cpu,node-id=</code><i>node</i><code>[,socket-id=</code><i>x</i><code>][,core-id=</code><i>y</i><code>][,thread-id=</code><i>z</i><code>]</code></dt>
+<dt><code>-numa node[,memdev=</code><i>id</i><code>][,cpus=</code><i>firstcpu</i><code>[-</code><i>lastcpu</i><code>]][,nodeid=</code><i>node</i><code>]</code></dt>
+<dt><code>-numa dist,src=</code><i>source</i><code>,dst=</code><i>destination</i><code>,val=</code><i>distance</i></dt>
+<dt><code>-numa cpu,node-id=</code><i>node</i><code>[,socket-id=</code><i>x</i><code>][,core-id=</code><i>y</i><code>][,thread-id=</code><i>z</i><code>]</code></dt>
 <dd> Define a NUMA node and assign RAM and VCPUs to it. Set the NUMA distance from a source node to a destination node. </dd>
 <p> Legacy VCPU assignment uses <code>cpus</code> option where <i>firstcpu</i> and <i>lastcpu</i> are CPU indexes. Each <code>cpus</code> option represent a contiguous range of CPU indexes (or a single VCPU if <i>lastcpu</i> is omitted). A non-contiguous set of VCPUs can be represented by providing multiple <code>cpus</code> options. If <code>cpus</code> is omitted on all nodes, VCPUs are automatically split between them. </p>
 <p> For example, the following option assigns VCPUs 0, 1, 2 and 5 to a NUMA node: </p>
@@ -152,8 +149,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dd> This option defines a free-form string that can be used to describe <i>fd</i>.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> You can open an image using pre-opened file descriptors from an fd set: </p>
 <pre>
         qemu-system-x86_64 \
@@ -165,8 +161,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dt><code>-set</code> <i>group</i><code>.</code><i>id</i><code>.</code><i>arg</i><code>=</code><i>value</i></dt>
 <dd> Set parameter <i>arg</i> for item <i>id</i> of type <i>group</i></dd>
 <dt><code>-global</code> <i>driver</i><code>.</code><i>prop</i><code>=</code><i>value</i></dt>
-<dd>
-</dd><dt><code>-global driver=</code><i>driver</i><code>,property=</code><i>property</i><code>,value=</code><i>value</i></dt>
+<dt><code>-global driver=</code><i>driver</i><code>,property=</code><i>property</i><code>,value=</code><i>value</i></dt>
 <dd> Set default value of <i>driver</i>&#8216;s property <i>prop</i> to <i>value</i>, e.g.: </dd>
 <pre>
         qemu-system-x86_64 -global ide-hd.physical_block_size=4096 disk-image.img
@@ -390,16 +385,12 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <p> <i>Block device options</i></p>
 <dl>
 <dt><code>-fda</code> <i>file</i></dt>
-<dd>
-</dd><dt><code>-fdb</code> <i>file</i></dt>
+<dt><code>-fdb</code> <i>file</i></dt>
 <dd> Use <i>file</i> as floppy disk 0/1 image.</dd>
 <dt><code>-hda</code> <i>file</i></dt>
-<dd>
-</dd><dt><code>-hdb</code> <i>file</i></dt>
-<dd>
-</dd><dt><code>-hdc</code> <i>file</i></dt>
-<dd>
-</dd><dt><code>-hdd</code> <i>file</i></dt>
+<dt><code>-hdb</code> <i>file</i></dt>
+<dt><code>-hdc</code> <i>file</i></dt>
+<dt><code>-hdd</code> <i>file</i></dt>
 <dd> Use <i>file</i> as hard disk 0, 1, 2 or 3 image.</dd>
 <dt><code>-cdrom</code> <i>file</i></dt>
 <dd> Use <i>file</i> as CD-ROM image (you cannot use <code>-hdc</code> and <code>-cdrom</code> at the same time). You can use the host CD-ROM by using <i>/dev/cdrom</i> as filename.</dd>
@@ -410,8 +401,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dl>
 <dl>
 <dt><code>Valid options for any block driver node:</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&quot;driver&quot;</dt>
 <dd> Specifies the block driver to use for the given node.</dd>
@@ -449,8 +439,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dd> Specifies whether the image file is protected with Linux OFD / POSIX locks. The default is to use the Linux Open File Descriptor API if available, otherwise no lock is applied. (auto/on/off, default: auto)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Example: </p>
 <pre>
         -blockdev driver=file,node-name=disk,filename=disk.img
@@ -464,8 +453,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dd> Reference to or definition of the data source block driver node (e.g. a <tt>&quot;file&quot;</tt> driver node)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Example 1: </p>
 <pre>
         -blockdev driver=file,node-name=disk_file,filename=disk.img
@@ -504,8 +492,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dd> Which overlap checks to perform for writes to the image (none/constant/cached/all; default: cached). For details or finer granularity control refer to the QAPI documentation of <tt>&quot;blockdev-add&quot;</tt>.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Example 1: </p>
 <pre>
         -blockdev driver=file,node-name=my_file,filename=/tmp/disk.qcow2
@@ -573,8 +560,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dd> Join a throttling quota group with given name <i>g</i>. All drives that are members of the same group are accounted for together. Use this option to prevent guests from circumventing throttling limits by using many small disks instead of a single larger disk.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> By default, the <code>cache.writeback=on</code> mode is used. It will report data writes as completed as soon as the data is present in the host page cache. This is safe as long as your guest OS makes sure to correctly flush disk caches where needed. If your guest OS does not handle volatile disk write caches correctly and your host crashes or loses power, then the guest may experience data corruption. </p>
 <p> For such guests, you should consider using <code>cache.writeback=off</code>. This means that the host page cache will be used to read and write data, but write notification will be sent to the guest only after QEMU has made sure to flush each write to the disk. Be aware that this has a major impact on performance. </p>
 <p> When using the <code>-snapshot</code> option, unsafe caching is always used. </p>
@@ -628,12 +614,9 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dt><code>-snapshot</code></dt>
 <dd> Write to temporary files instead of disk image files. In this case, the raw disk image you use is not written back. You can however force the write back by pressing <code>C-a s</code>.</dd>
 <dt><code>-fsdev local,id=</code><i>id</i><code>,path=</code><i>path</i><code>,security_model=</code><i>security_model</i> <code>[,writeout=</code><i>writeout</i><code>][,readonly][,fmode=</code><i>fmode</i><code>][,dmode=</code><i>dmode</i><code>] [,throttling.</code><i>option</i><code>=</code><i>value</i><code>[,throttling.</code><i>option</i><code>=</code><i>value</i><code>[,&#8230;]]]</code></dt>
-<dd>
-</dd><dt><code>-fsdev proxy,id=</code><i>id</i><code>,socket=</code><i>socket</i><code>[,writeout=</code><i>writeout</i><code>][,readonly]</code></dt>
-<dd>
-</dd><dt><code>-fsdev proxy,id=</code><i>id</i><code>,sock_fd=</code><i>sock_fd</i><code>[,writeout=</code><i>writeout</i><code>][,readonly]</code></dt>
-<dd>
-</dd><dt><code>-fsdev synth,id=</code><i>id</i><code>[,readonly]</code></dt>
+<dt><code>-fsdev proxy,id=</code><i>id</i><code>,socket=</code><i>socket</i><code>[,writeout=</code><i>writeout</i><code>][,readonly]</code></dt>
+<dt><code>-fsdev proxy,id=</code><i>id</i><code>,sock_fd=</code><i>sock_fd</i><code>[,writeout=</code><i>writeout</i><code>][,readonly]</code></dt>
+<dt><code>-fsdev synth,id=</code><i>id</i><code>[,readonly]</code></dt>
 <dd> Define a new file system device. Valid options are:</dd>
 <dl>
 <dl>
@@ -673,8 +656,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dd> Let every <i>is</i> bytes of a request count as a new request for iops throttling purposes.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -fsdev option is used along with -device driver &#8220;virtio-9p-&#8230;&#8221;.</dd></dl>
 <dt><code>-device virtio-9p-</code><i>type</i><code>,fsdev=</code><i>id</i><code>,mount_tag=</code><i>mount_tag</i></dt>
 <dd> Options for virtio-9p-&#8230; driver are:</dd>
@@ -690,12 +672,9 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dl>
 </dl>
 <dt><code>-virtfs local,path=</code><i>path</i><code>,mount_tag=</code><i>mount_tag</i> <code>,security_model=</code><i>security_model</i><code>[,writeout=</code><i>writeout</i><code>][,readonly] [,fmode=</code><i>fmode</i><code>][,dmode=</code><i>dmode</i><code>][,multidevs=</code><i>multidevs</i><code>]</code></dt>
-<dd>
-</dd><dt><code>-virtfs proxy,socket=</code><i>socket</i><code>,mount_tag=</code><i>mount_tag</i> <code>[,writeout=</code><i>writeout</i><code>][,readonly]</code></dt>
-<dd>
-</dd><dt><code>-virtfs proxy,sock_fd=</code><i>sock_fd</i><code>,mount_tag=</code><i>mount_tag</i> <code>[,writeout=</code><i>writeout</i><code>][,readonly]</code></dt>
-<dd>
-</dd><dt><code>-virtfs synth,mount_tag=</code><i>mount_tag</i></dt>
+<dt><code>-virtfs proxy,socket=</code><i>socket</i><code>,mount_tag=</code><i>mount_tag</i> <code>[,writeout=</code><i>writeout</i><code>][,readonly]</code></dt>
+<dt><code>-virtfs proxy,sock_fd=</code><i>sock_fd</i><code>,mount_tag=</code><i>mount_tag</i> <code>[,writeout=</code><i>writeout</i><code>][,readonly]</code></dt>
+<dt><code>-virtfs synth,mount_tag=</code><i>mount_tag</i></dt>
 <dd> Define a new filesystem device and expose it to the guest using a virtio-9p-device. The general form of a Virtual File system pass-through options are:</dd>
 <dl>
 <dl>
@@ -796,10 +775,8 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dt><code>addr=&lt;addr&gt;</code></dt>
 <dd> Set the IP address spice is listening on. Default is any address.</dd>
 <dt><code>ipv4</code></dt>
-<dd>
-</dd><dt><code>ipv6</code></dt>
-<dd>
-</dd><dt><code>unix</code></dt>
+<dt><code>ipv6</code></dt>
+<dt><code>unix</code></dt>
 <dd> Force using the specified IP version.</dd>
 <dt><code>password=&lt;secret&gt;</code></dt>
 <dd> Set the password you need to authenticate.</dd>
@@ -816,26 +793,20 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dt><code>x509-dir=&lt;dir&gt;</code></dt>
 <dd> Set the x509 file directory. Expects same filenames as -vnc <tt>$display</tt>,x509=$dir</dd>
 <dt><code>x509-key-file=&lt;file&gt;</code></dt>
-<dd>
-</dd><dt><code>x509-key-password=&lt;file&gt;</code></dt>
-<dd>
-</dd><dt><code>x509-cert-file=&lt;file&gt;</code></dt>
-<dd>
-</dd><dt><code>x509-cacert-file=&lt;file&gt;</code></dt>
-<dd>
-</dd><dt><code>x509-dh-key-file=&lt;file&gt;</code></dt>
+<dt><code>x509-key-password=&lt;file&gt;</code></dt>
+<dt><code>x509-cert-file=&lt;file&gt;</code></dt>
+<dt><code>x509-cacert-file=&lt;file&gt;</code></dt>
+<dt><code>x509-dh-key-file=&lt;file&gt;</code></dt>
 <dd> The x509 file names can also be configured individually.</dd>
 <dt><code>tls-ciphers=&lt;list&gt;</code></dt>
 <dd> Specify which ciphers to use.</dd>
 <dt><code>tls-channel=[main|display|cursor|inputs|record|playback]</code></dt>
-<dd>
-</dd><dt><code>plaintext-channel=[main|display|cursor|inputs|record|playback]</code></dt>
+<dt><code>plaintext-channel=[main|display|cursor|inputs|record|playback]</code></dt>
 <dd> Force specific channel to be used with or without TLS encryption. The options can be specified multiple times to configure multiple channels. The special name &#8220;default&#8221; can be used to set the default mode. For channels which are not explicitly forced into one mode the spice client is allowed to pick tls/plaintext as he pleases.</dd>
 <dt><code>image-compression=[auto_glz|auto_lz|quic|glz|lz|off]</code></dt>
 <dd> Configure image compression (lossless). Default is auto_glz.</dd>
 <dt><code>jpeg-wan-compression=[auto|never|always]</code></dt>
-<dd>
-</dd><dt><code>zlib-glz-wan-compression=[auto|never|always]</code></dt>
+<dt><code>zlib-glz-wan-compression=[auto|never|always]</code></dt>
 <dd> Configure wan image compression (lossy for slow links). Default is auto.</dd>
 <dt><code>streaming-video=[off|all|filter]</code></dt>
 <dd> Configure video stream detection. Default is off.</dd>
@@ -897,8 +868,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dd> VNC is initialized but not started. The monitor <tt>&quot;change&quot;</tt> command can be used to later start the VNC server.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Following the <i>display</i> value there may be one or more <i>option</i> flags separated by commas. Valid options are</p>
 </dd><dl>
 <dt><code>reverse</code></dt>
@@ -1044,9 +1014,8 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
         telnet localhost 5555
 </pre>
 <p> Then when you use on the host <tt>&quot;telnet localhost 5555&quot;</tt>, you connect to the guest telnet server.</p>
-<dt><code>guestfwd=[tcp]:</code><i>server</i><code>:</code><i>port</i><code>&#8211;</code><i>dev</i></dt>
-<dd>
-</dd><dt><code>guestfwd=[tcp]:</code><i>server</i><code>:</code><i>port</i><code>&#8211;</code><i>cmd:command</i></dt>
+<dt><code>guestfwd=[tcp]:</code><i>server</i><code>:</code><i>port</i><code>--</code><i>dev</i></dt>
+<dt><code>guestfwd=[tcp]:</code><i>server</i><code>:</code><i>port</i><code>--</code><i>cmd:command</i></dt>
 <dd> Forward guest TCP connections to the IP address <i>server</i> on port <i>port</i> to the character device <i>dev</i> or to a program executed by <i>cmd:command</i> which gets spawned for each connection. This option can be given multiple times. </dd>
 <p> You can either use a chardev directly and have that one used throughout QEMU&#8216;s lifetime, like in the following example: </p>
 <pre>
@@ -1120,8 +1089,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dd> Use <code>fd=h</code> to specify an already opened UDP multicast socket.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Example: </p>
 <pre>
         # launch one QEMU instance
@@ -1171,8 +1139,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dt><code>ipv6</code></dt>
 <dd> force v6, otherwise defaults to v4.</dd>
 <dt><code>rxcookie=</code><i>rxcookie</i></dt>
-<dd>
-</dd><dt><code>txcookie=</code><i>txcookie</i></dt>
+<dt><code>txcookie=</code><i>txcookie</i></dt>
 <dd> Cookies are a weak form of security in the l2tpv3 specification. Their function is mostly to prevent misconfiguration. By default they are 32 bit.</dd>
 <dt><code>cookie64</code></dt>
 <dd> Set cookie size to 64 bit instead of the default 32</dd>
@@ -1184,8 +1151,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dd> Add an extra offset between header and data</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example, to attach a VM running on host 4.3.2.1 via L2TPv3 to the bridge br-lan on the remote Linux host 1.2.3.4: </p>
 <pre>
         # Setup tunnel on linux host using raw ip as encapsulation
@@ -1325,8 +1291,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dd> <code>tty</code> is only available on Linux, Sun, FreeBSD, NetBSD, OpenBSD and DragonFlyBSD hosts. It is an alias for <code>serial</code>. </dd>
 <p> <code>path</code> specifies the path to the tty. <code>path</code> is required.</p>
 <dt><code>-chardev parallel,id=</code><i>id</i><code>,path=</code><i>path</i></dt>
-<dd>
-</dd><dt><code>-chardev parport,id=</code><i>id</i><code>,path=</code><i>path</i></dt>
+<dt><code>-chardev parport,id=</code><i>id</i><code>,path=</code><i>path</i></dt>
 <dd> <code>parallel</code> is only available on Linux, FreeBSD and DragonFlyBSD hosts. </dd>
 <p> Connect to a local parallel port. </p>
 <p> <code>path</code> specifies the path to the parallel port device. <code>path</code> is required.</p>
@@ -1502,11 +1467,10 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dl>
 <dl>
 <dt>&quot;-serial mon:telnet::4444,server,nowait&quot;</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> When the monitor is multiplexed to stdio in this way, Ctrl+C will not terminate QEMU any more but will be passed to the guest instead.</dd></dl>
 <dt><code>braille</code></dt>
 <dd> Braille device. This will use BrlAPI to display the braille output on a real or fake device.</dd>
@@ -1533,15 +1497,14 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dd> Store the QEMU process PID in <i>file</i>. It is useful if you launch QEMU from a script.</dd>
 <dt><code>-singlestep</code></dt>
 <dd> Run the emulation in single step mode.</dd>
-<dt><code>&#8211;preconfig</code></dt>
+<dt><code>--preconfig</code></dt>
 <dd> Pause QEMU for interactive configuration before the machine is created, which allows querying and configuring properties that will affect machine initialization. Use QMP command &#8216;x-exit-preconfig&#8217; to exit the preconfig state and move to the next state (i.e. run guest if -S isn&#8217;t used or pause the second time if -S is used). This option is experimental.</dd>
 <dt><code>-S</code></dt>
 <dd> Do not start CPU at startup (you must type &#8216;c&#8217; in the monitor).</dd>
 <dt><code>-realtime mlock=on|off</code></dt>
 <dd> Run qemu with realtime features. mlocking qemu and guest memory can be enabled via <code>mlock=on</code> (enabled by default).</dd>
 <dt><code>-overcommit mem-lock=on|off</code></dt>
-<dd>
-</dd><dt><code>-overcommit cpu-pm=on|off</code></dt>
+<dt><code>-overcommit cpu-pm=on|off</code></dt>
 <dd> Run qemu with hints about host resource overcommit. The default is to assume that host overcommits all resources. </dd>
 <p> Locking qemu and guest memory can be enabled via <code>mem-lock=on</code> (disabled by default). This works when host memory is not overcommitted and reduces the worst-case latency for guest. This is equivalent to <code>realtime</code>. </p>
 <p> Guest ability to manage power state of host cpus (increasing latency for other processes on the same host cpu, but decreasing latency for guest) can be enabled via <code>cpu-pm=on</code> (disabled by default). This works best when host CPU is not overcommitted. When used, host estimates of CPU cycle and power utilization will be incorrect, not taking into account guest idle time.</p>
@@ -1618,9 +1581,8 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dl>
 <dl>
 <dt>&quot;-watchdog i6300esb -watchdog-action pause&quot;</dt>
-<dd>
-</dd><dt>&quot;-watchdog ib700&quot;</dt>
-<dd></dd></dl>
+<dt>&quot;-watchdog ib700&quot;</dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -1629,9 +1591,8 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dl>
 <dl>
 <dt>&quot;-echr 0x14&quot;</dt>
-<dd>
-</dd><dt>&quot;-echr 20&quot;</dt>
-<dd></dd></dl>
+<dt>&quot;-echr 20&quot;</dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -1640,8 +1601,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dt><code>-tb-size</code> <i>n</i></dt>
 <dd> Set TB size.</dd>
 <dt><code>-incoming tcp:[</code><i>host</i><code>]:</code><i>port</i><code>[,to=</code><i>maxport</i><code>][,ipv4][,ipv6]</code></dt>
-<dd>
-</dd><dt><code>-incoming rdma:</code><i>host</i><code>:</code><i>port</i><code>[,ipv4][,ipv6]</code></dt>
+<dt><code>-incoming rdma:</code><i>host</i><code>:</code><i>port</i><code>[,ipv4][,ipv6]</code></dt>
 <dd> Prepare for incoming migration, listen on a given tcp port.</dd>
 <dt><code>-incoming unix:</code><i>socketpath</i></dt>
 <dd> Prepare for incoming migration, listen on a given unix socket.</dd>
@@ -1764,8 +1724,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dd> interleave memory allocations across the given host node list</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <code>align</code> option specifies the base address alignment when QEMU <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2) <code>mem-path</code>, and accepts common suffixes, eg <code>2M</code>. Some backend store specified by <code>mem-path</code> requires an alignment different than the default one used by QEMU, eg the device DAX /dev/dax0.0 requires 2M alignment rather than 4K. In such cases, users can specify the required alignment via this option. </p>
 <p> The <code>pmem</code> option specifies whether the backing file specified by <code>mem-path</code> is in host persistent memory that can be accessed using the SNIA NVM programming model (e.g. Intel NVDIMM). If <code>pmem</code> is set to &#8216;on&#8217;, QEMU will take necessary operations to guarantee the persistence of its own writes to <code>mem-path</code> (e.g. in vNVDIMM label emulation and live migration). Also, we will map the backend-file with MAP_SYNC flag, which ensures the file metadata is in sync for <code>mem-path</code> in case of host crash or a power failure. MAP_SYNC requires support from both the host kernel (since Linux kernel 4.15) and the filesystem of <code>mem-path</code> mounted with DAX option.</dd></dl>
 <dt><code>-object memory-backend-ram,id=</code><i>id</i><code>,merge=</code><i>on|off</i><code>,dump=</code><i>on|off</i><code>,share=</code><i>on|off</i><code>,prealloc=</code><i>on|off</i><code>,size=</code><i>size</i><code>,host-nodes=</code><i>host-nodes</i><code>,policy=</code><i>default|preferred|bind|interleave</i></dt>
@@ -1871,8 +1830,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dd> Creates a vhost-user cryptodev backend, backed by a chardev <i>chardevid</i>. The <i>id</i> parameter is a unique ID that will be used to reference this cryptodev backend from the <code>virtio-crypto</code> device. The chardev should be a unix domain socket backed one. The vhost-user uses a specifically defined protocol to pass vhost ioctl replacement messages to an application on the other end of the socket. The <i>queues</i> parameter is optional, which specify the queue number of cryptodev backend for multiqueue vhost-user, the default of <i>queues</i> is 1. </dd>
 <p>#qemu &#8211; system &#8211; x86_64[&#8230;] &#8211; chardev socket, id = chardev0, path = / path / to / socket &#8211; object cryptodev &#8211; vhost &#8211; user, id = cryptodev0, chardev = chardev0 &#8211; device virtio &#8211; crypto &#8211; pci, id = crypto0, cryptodev = cryptodev0[&#8230;]</p>
 <dt><code>-object secret,id=</code><i>id</i><code>,data=</code><i>string</i><code>,format=</code><i>raw|base64</i><code>[,keyid=</code><i>secretid</i><code>,iv=</code><i>string</i><code>]</code></dt>
-<dd>
-</dd><dt><code>-object secret,id=</code><i>id</i><code>,file=</code><i>filename</i><code>,format=</code><i>raw|base64</i><code>[,keyid=</code><i>secretid</i><code>,iv=</code><i>string</i><code>]</code></dt>
+<dt><code>-object secret,id=</code><i>id</i><code>,file=</code><i>filename</i><code>,format=</code><i>raw|base64</i><code>[,keyid=</code><i>secretid</i><code>,iv=</code><i>string</i><code>]</code></dt>
 <dd> Defines a secret to store a password, encryption key, or some other sensitive data. The sensitive data can either be passed directly via the <i>data</i> parameter, or indirectly via the <i>file</i> parameter. Using the <i>data</i> parameter is insecure unless the sensitive data is encrypted. </dd>
 <p> The sensitive data can be provided in raw format (the default), or base64. When encoded as JSON, the raw format only supports valid UTF-8 characters, so base64 is recommended for sending binary data. QEMU will convert from which ever format is provided to the format it needs internally. eg, an RBD password can be provided in raw format, even though it will be base64 encoded when passed onto the RBD sever. </p>
 <p> For added protection, it is possible to encrypt the data associated with a secret using the AES-256-CBC cipher. Use of encryption is indicated by providing the <i>keyid</i> and <i>iv</i> parameters. The <i>keyid</i> parameter provides the ID of a previously defined secret that contains the AES-256 decryption key. This key should be 32-bytes long and be base64 encoded. The <i>iv</i> parameter provides the random initialization vector used for encryption of this particular secret and should be a base64 encrypted string of the 16-byte IV. </p>
@@ -2180,8 +2138,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dd> Path on the remote server, including any query string.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The following options are also supported:</p>
 </dd><dl>
 <dt><code>url</code></dt>
@@ -2196,8 +2153,7 @@ description: "qemu-doc – QEMU version 4.2.0 User Documentation"
 <dd> Set the timeout in seconds of the CURL connection. This timeout is the time that CURL waits for a response from the remote server to get the size of the image to be downloaded. If not set, the default timeout of 5 seconds is used.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that when passing options to qemu explicitly, <code>driver</code> is the value of &lt;protocol&gt;. </p>
 <p> Example: boot from a remote Fedora 20 live ISO image </p>
 <pre>

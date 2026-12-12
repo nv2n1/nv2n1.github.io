@@ -4,6 +4,7 @@ name: "sk_wmem_alloc_get"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sk_wmem_alloc_get/"
+description: "sk_wmem_alloc_get - returns write allocations"
 ---
 
 sk_wmem_alloc_get - returns write allocations
@@ -15,7 +16,7 @@ sk_wmem_alloc_get - returns write allocations
 <h2>Arguments</h2>
 
 <i>sk</i>
-<dl><dd></dd><dd>socket</dd></dl>
+<dl><dd>socket</dd></dl>
 
 <h2>Description</h2>
 

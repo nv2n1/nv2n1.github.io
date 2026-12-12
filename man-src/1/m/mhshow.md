@@ -22,8 +22,7 @@ description: "mhshow – display MIME messages"
 <p> A content specification consists of a content type and a subtype. The initial list of &#8220;standard&#8221; content types and subtypes can be found in RFC 2046. </p>
 <p> A list of commonly used contents is briefly reproduced here: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Type Subtypes-- -- -- -- -- --text plain, enriched multipart mixed, alternative, digest, parallel message rfc822, partial, external - body application octet - stream, postscript image jpeg, gif, png audio basic video mpeg
 </code></pre>
@@ -39,16 +38,13 @@ Type Subtypes-- -- -- -- -- --text plain, enriched multipart mixed, alternative,
 <p> Next, the contents are extracted from the message and are stored in a temporary file. Usually, the name of the temporary file is the word &#8220;mhshow&#8221; followed by a string of characters. Occasionally, the method used to display a content (described next), requires that the file end in a specific suffix. For example, the <code>soffice</code> command (part of the StarOffice package) can be used to display Microsoft Word content, but it uses the suffix to determine how to display the file. If no suffix is present, the file is not correctly loaded. Similarily, older versions of the <code>gs</code> command append a &#8220;.ps&#8221; suffix to the filename if one was missing. As a result, these cannot be used to read the default temporary file. </p>
 <p> To get around this, your profile can contain lines of the form: </p>
 <dl>
-<dt>
-</dt><dd> mhshow-suffix-&lt;type&gt;/&lt;subtype&gt;: &lt;suffix&gt;</dd></dl>
+<dd> mhshow-suffix-&lt;type&gt;/&lt;subtype&gt;: &lt;suffix&gt;</dd></dl>
 <p> or </p>
 <dl>
-<dt>
-</dt><dd> mhshow-suffix-&lt;type&gt;: &lt;suffix&gt;</dd></dl>
+<dd> mhshow-suffix-&lt;type&gt;: &lt;suffix&gt;</dd></dl>
 <p> to specify a suffix which can be automatically added to the temporary file created for a specific content type. For example, the following lines might appear in your profile: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 mhshow-suffix-text: .txt
 mhshow-suffix-application/msword: .doc
@@ -58,18 +54,15 @@ mhshow-suffix-application/PostScript: .ps
 <p> to automatically append a suffix to the temporary files. </p>
 <p> The method used to display the different contents in the messages bodies will be determined by a &#8220;display string&#8221;. To find the display string, <code>mhshow</code> will first search your profile for an entry of the form: </p>
 <dl>
-<dt>
-</dt><dd> mhshow-show-&lt;type&gt;/&lt;subtype&gt;</dd></dl>
+<dd> mhshow-show-&lt;type&gt;/&lt;subtype&gt;</dd></dl>
 <p> to determine the display string. If this isn&#8217;t found, <code>mhshow</code> will search for an entry of the form: </p>
 <dl>
-<dt>
-</dt><dd> mhshow-show-&lt;type&gt;</dd></dl>
+<dd> mhshow-show-&lt;type&gt;</dd></dl>
 <p> to determine the display string. </p>
 <p> If a display string is found, any escapes (given below) will be expanded. The result will be executed under &#8220;/bin/sh&#8221;, with the standard input set to the content. </p>
 <p> The display string may contain the following escapes: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 %a           Insert parameters from Content-Type field
 %{parameter} Insert the parameter value from the Content-Type field
@@ -84,8 +77,7 @@ mhshow-suffix-application/PostScript: .ps
 <p> <code>Mhshow</code> will execute at most one display string at any given time, and wait for the current display string to finish execution before executing the next display string. </p>
 <p> The {parameter} escape is typically used in a command line argument that should only be present if it has a non-null value. Its value will be wrapped with single quotes if the escape is not so wrapped. Shell parameter expansion can construct the argument only when it is non-null, e.g., </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 mhshow - show - text / html : charset = % {charset};
 w3m ${charset : +-I $charset} - T text / html % F
@@ -95,8 +87,7 @@ w3m ${charset : +-I $charset} - T text / html % F
 <p> Note that if the content being displayed is multipart, but not one of the subtypes listed above, then the f- and F-escapes expand to multiple filenames, one for each subordinate content. Further, stdin is not redirected from the terminal to the content. </p>
 <p> If a display string is not found, <code>mhshow</code> behaves as if these profile entries were supplied and supported: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 mhshow-show-text/plain: %lmoreproc %F
 mhshow-show-message/rfc822: %lshow -file %F
@@ -108,8 +99,7 @@ mhshow-show-message/rfc822: %lshow -file %F
 <p> If none of these apply, then <code>mhshow</code> will check to see if the message has an application/octet-stream content with parameter &#8220;type=tar&#8221;. If so, <code>mhshow</code> will use an appropriate command. If not, <code>mhshow</code> will complain. </p>
 <p> Example entries might be: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 mhshow-show-audio/basic: raw2audio 2&gt;/dev/null | play
 mhshow-show-image: xv %f
@@ -122,22 +112,18 @@ mhshow-show-application/PostScript: lpr -Pps
 <p> If <code>mhshow</code> was built with <i>iconv</i>(3), then all text/plain parts of the message(s) will be displayed using the character set of the current locale. See the <code><a href="/docs/linux/man/1-mhparam/">mhparam</a></code>(1) man page for how determine whether your <code>nmh</code> installation includes <i>iconv</i>(3) support. To convert text parts other than text/plain, or if <code>mhshow</code> was not built with <i>iconv</i>, an external program can be used, as described next. </p>
 <p> Because a content of type text might be in a non-ASCII character set, when <code>mhshow</code> encounters a &#8220;charset&#8221; parameter for this content, it checks if your terminal can display this character set natively. <code>mhshow</code> checks this by examining the current character set defined by the <i><a href="/docs/linux/man/1-locale/">locale</a></i>(1) environment variables. If the value of the locale character set is equal to the value of the charset parameter, then <code>mhshow</code> assumes it can display this content without any additional setup. If the locale is not set properly, <code>mhshow</code> will assume a value of &#8220;US-ASCII&#8221;. If the character set cannot be displayed natively, then <code>mhshow</code> will look for an entry of the form: </p>
 <dl>
-<dt>
-</dt><dd> mhshow-charset-&lt;charset&gt;</dd></dl>
+<dd> mhshow-charset-&lt;charset&gt;</dd></dl>
 <p> which should contain a command creating an environment to render the character set. This command string should containing a single &#8220;%s&#8221;, which will be filled-in with the command to display the content. </p>
 <p> Example entries might be: </p>
 <dl>
-<dt>
-</dt><dd> mhshow-charset-iso-8859-1: xterm -fn &#8216;-*-*-medium-r-normal-*-*-120-*-*-c-*-iso8859-*&#8217; -e %s</dd></dl>
+<dd> mhshow-charset-iso-8859-1: xterm -fn &#8216;-*-*-medium-r-normal-*-*-120-*-*-c-*-iso8859-*&#8217; -e %s</dd></dl>
 <p> or </p>
 <dl>
-<dt>
-</dt><dd> mhshow-charset-iso-8859-1: &#8216;%s&#8217;</dd></dl>
+<dd> mhshow-charset-iso-8859-1: &#8216;%s&#8217;</dd></dl>
 <p> The first example tells <code>mhshow</code> to start <code>xterm</code> and load the appropriate character set for that message content. The second example tells <code>mhshow</code> that your pager (or other program handling that content type) can handle that character set, and that no special processing is needed beforehand. </p>
 <p> Note that many pagers strip off the high-order bit or have problems displaying text with the high-order bit set. However, the pager <code>less</code> has support for single-octet character sets. For example, messages encoded in the ISO-8859-1 character set can be view using <code>less</code>, with these environment variable settings: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 LESSCHARSET latin1
 LESS        -f
@@ -163,13 +149,11 @@ LESS        -f
 <dd> url</dd></dl>
 <p> For the &#8220;anon-ftp&#8221; and &#8220;ftp&#8221; access types, <code>mhshow</code> will look for the &#8220;nmh-access-ftp&#8221; profile entry, e.g., </p>
 <dl>
-<dt>
-</dt><dd> nmh-access-ftp: my<a href="ftp://ftp.sh">ftp.sh</a></dd></dl>
+<dd> nmh-access-ftp: my<a href="ftp://ftp.sh">ftp.sh</a></dd></dl>
 <p> to determine the pathname of a program to perform the FTP retrieval. </p>
 <p> This program is invoked with these arguments: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 domain name of FTP-site
 username
@@ -188,18 +172,15 @@ local filename
 <p> There are two directories where contents may be cached: the profile entry &#8220;nmh-cache&#8221; names a directory containing world-readable contents, and, the profile entry &#8220;nmh-private-cache&#8221; names a directory containing private contents. The former should be an absolute (rooted) directory name. </p>
 <p> For example, </p>
 <dl>
-<dt>
-</dt><dd> nmh-cache: /tmp</dd></dl>
+<dd> nmh-cache: /tmp</dd></dl>
 <p> might be used if you didn&#8217;t care that the cache got wiped after each reboot of the system. The latter is interpreted relative to the user&#8217;s nmh directory, if not rooted, e.g., </p>
 <dl>
-<dt>
-</dt><dd> nmh-private-cache: .cache</dd></dl>
+<dd> nmh-private-cache: .cache</dd></dl>
 <p> (which is the default value).</p>
 <h3>User Environment</h3>
 <p> Because the display environment in which <code>mhshow</code> operates may vary for different machines, <code>mhshow</code> will look for the environment variable <code>$MHSHOW</code>. If present, this specifies the name of an additional user profile which should be read. Hence, when a user logs in on a particular display device, this environment variable should be set to refer to a file containing definitions useful for the given display device. Normally, only entries that deal with the methods to display different content type and subtypes </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 mhshow-show-&lt;type&gt;/&lt;subtype&gt;
 mhshow-show-&lt;type&gt;
@@ -207,15 +188,13 @@ mhshow-show-&lt;type&gt;
 </dd></dl>
 <p> need be present in this additional profile. Finally, <code>mhshow</code> will attempt to consult </p>
 <dl>
-<dt>
-</dt><dd> /etc/nmh/mhn.defaults</dd></dl>
+<dd> /etc/nmh/mhn.defaults</dd></dl>
 <p> which is created automatically during <code>nmh</code> installation. </p>
 <p> See &quot;Profile Lookup&quot; in <i><a href="/docs/linux/man/5-mh-profile/">mh-profile</a></i>(5) for the profile search order, and for how duplicate entries are treated.</p>
 <h3>Content-Type Marker</h3>
 <p> If <code>mhshow</code> decides to not display a particular part due to the switches of <code>-textonly</code> or <code>-inlineonly</code> it will display a marker containing information about the part. This marker is processed via <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5) and can be changed by the use of the <code>-markform</code> switch to specify a file containing the <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5) instructions to use when displaying the content marker. In addition to the normal set of <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5) instructions, the following <i>component</i> escapes are supported: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>Escape         Returns   Description</i>
 part            string    MIME part number

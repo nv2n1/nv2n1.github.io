@@ -4,6 +4,7 @@ name: "dev_set_mtu"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_set_mtu/"
+description: "dev_set_mtu - Change maximum transfer unit"
 ---
 
 dev_set_mtu - Change maximum transfer unit
@@ -15,7 +16,7 @@ dev_set_mtu - Change maximum transfer unit
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
  
 
  <i>new_mtu</i>

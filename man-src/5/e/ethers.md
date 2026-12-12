@@ -4,6 +4,7 @@ name: "ethers"
 section: "5"
 letter: "e"
 url: "/docs/linux/man/5-ethers/"
+description: "ethers(5) Linux manual page"
 ---
 
 <h2>NAME ethers &#8211; Ethernet address to IP number database</h2>

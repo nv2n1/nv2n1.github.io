@@ -13,8 +13,7 @@ description: "get_ccwdev_by_dev_id – obtain device from a ccw device id"
 <h2>Arguments</h2>
 <p><i>dev_id</i></p>
 <dl>
-<dd>
-</dd><dd>id of the device to be searched</dd></dl>
+<dd>id of the device to be searched</dd></dl>
 <h2>Description</h2>
 <p>This function searches all devices attached to the ccw bus for a device matching <i>dev_id</i>.</p>
 <h2>Return</h2>

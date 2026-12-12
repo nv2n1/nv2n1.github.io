@@ -21,10 +21,10 @@ description: "systemd-suspend.service, systemd-hibernate.service, systemd-hybrid
 <p> Internally, this service will echo a string like &quot;mem&quot; into /sys/power/state, to trigger the actual system suspend. What exactly is written where can be configured in the &quot;[Sleep]&quot; section of /etc/systemd/sleep.conf. See <code><a href="/docs/linux/man/5-systemd-sleep-conf/">systemd-sleep.conf</a></code>(5).</p>
 <h2>Options</h2>
 <p><code>systemd-sleep</code> understands the following commands: </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Print a short help text and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Print a short version string and exit.</dd></dl>
 <p> <code>suspend</code>, <code>hibernate</code>, <code>hybrid-sleep</code></p>

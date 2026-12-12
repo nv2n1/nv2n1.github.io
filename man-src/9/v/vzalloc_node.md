@@ -13,8 +13,7 @@ description: "vzalloc_node – allocate memory on a specific node with zero fill
 <h2>Arguments</h2>
 <p><i>size</i></p>
 <dl>
-<dd>
-</dd><dd>allocation size</dd></dl>
+<dd>allocation size</dd></dl>
 <p> <i>node</i></p>
 <dl>
 <dd>numa node</dd></dl>

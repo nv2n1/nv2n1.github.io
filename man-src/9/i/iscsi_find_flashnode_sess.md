@@ -13,8 +13,7 @@ description: "iscsi_find_flashnode_sess – finds flashnode session entry"
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to host data</dd></dl>
+<dd>pointer to host data</dd></dl>
 <p> <i>data</i></p>
 <dl>
 <dd>pointer to data containing value to use for comparison</dd></dl>

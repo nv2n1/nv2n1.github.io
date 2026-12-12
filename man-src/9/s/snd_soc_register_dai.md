@@ -4,6 +4,7 @@ name: "snd_soc_register_dai"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_register_dai/"
+description: "snd_soc_register_dai - Register a DAI dynamically & create its widgets"
 ---
 
 snd_soc_register_dai - Register a DAI dynamically &amp; create its widgets
@@ -15,7 +16,7 @@ snd_soc_register_dai - Register a DAI dynamically &amp; create its widgets
 <h2>Arguments</h2>
 
 <i>component</i>
-<dl><dd></dd><dd>The component the DAIs are registered for</dd></dl>
+<dl><dd>The component the DAIs are registered for</dd></dl>
  
 
  <i>dai_drv</i>

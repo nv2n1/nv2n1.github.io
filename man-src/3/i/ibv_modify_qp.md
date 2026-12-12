@@ -49,46 +49,26 @@ int ibv_modify_qp(struct ibv_qp *qp, struct ibv_qp_attr *attr,
 <p> The argument <i>attr_mask</i> specifies the QP attributes to be modified. The argument is either 0 or the bitwise OR of one or more of the following flags: </p>
 <dl>
 <dt><code>IBV_QP_STATE </code> Modify qp_state</dt>
-<dd>
-</dd><dt><code>IBV_QP_CUR_STATE </code> Set cur_qp_state</dt>
-<dd>
-</dd><dt><code>IBV_QP_EN_SQD_ASYNC_NOTIFY </code> Set en_sqd_async_notify</dt>
-<dd>
-</dd><dt><code>IBV_QP_ACCESS_FLAGS </code> Set qp_access_flags</dt>
-<dd>
-</dd><dt><code>IBV_QP_PKEY_INDEX </code> Set pkey_index</dt>
-<dd>
-</dd><dt><code>IBV_QP_PORT </code> Set port_num</dt>
-<dd>
-</dd><dt><code>IBV_QP_QKEY </code> Set qkey</dt>
-<dd>
-</dd><dt><code>IBV_QP_AV </code> Set ah_attr</dt>
-<dd>
-</dd><dt><code>IBV_QP_PATH_MTU </code> Set path_mtu</dt>
-<dd>
-</dd><dt><code>IBV_QP_TIMEOUT </code> Set timeout</dt>
-<dd>
-</dd><dt><code>IBV_QP_RETRY_CNT </code> Set retry_cnt</dt>
-<dd>
-</dd><dt><code>IBV_QP_RNR_RETRY </code> Set rnr_retry</dt>
-<dd>
-</dd><dt><code>IBV_QP_RQ_PSN </code> Set rq_psn</dt>
-<dd>
-</dd><dt><code>IBV_QP_MAX_QP_RD_ATOMIC </code> Set max_rd_atomic</dt>
-<dd>
-</dd><dt><code>IBV_QP_ALT_PATH </code> Set the alternative path via: alt_ah_attr, alt_pkey_index, alt_port_num, alt_timeout</dt>
-<dd>
-</dd><dt><code>IBV_QP_MIN_RNR_TIMER </code> Set min_rnr_timer</dt>
-<dd>
-</dd><dt><code>IBV_QP_SQ_PSN </code> Set sq_psn</dt>
-<dd>
-</dd><dt><code>IBV_QP_MAX_DEST_RD_ATOMIC </code> Set max_dest_rd_atomic</dt>
-<dd>
-</dd><dt><code>IBV_QP_PATH_MIG_STATE </code> Set path_mig_state</dt>
-<dd>
-</dd><dt><code>IBV_QP_CAP </code> Set cap</dt>
-<dd>
-</dd><dt><code>IBV_QP_DEST_QPN </code> Set dest_qp_num</dt>
+<dt><code>IBV_QP_CUR_STATE </code> Set cur_qp_state</dt>
+<dt><code>IBV_QP_EN_SQD_ASYNC_NOTIFY </code> Set en_sqd_async_notify</dt>
+<dt><code>IBV_QP_ACCESS_FLAGS </code> Set qp_access_flags</dt>
+<dt><code>IBV_QP_PKEY_INDEX </code> Set pkey_index</dt>
+<dt><code>IBV_QP_PORT </code> Set port_num</dt>
+<dt><code>IBV_QP_QKEY </code> Set qkey</dt>
+<dt><code>IBV_QP_AV </code> Set ah_attr</dt>
+<dt><code>IBV_QP_PATH_MTU </code> Set path_mtu</dt>
+<dt><code>IBV_QP_TIMEOUT </code> Set timeout</dt>
+<dt><code>IBV_QP_RETRY_CNT </code> Set retry_cnt</dt>
+<dt><code>IBV_QP_RNR_RETRY </code> Set rnr_retry</dt>
+<dt><code>IBV_QP_RQ_PSN </code> Set rq_psn</dt>
+<dt><code>IBV_QP_MAX_QP_RD_ATOMIC </code> Set max_rd_atomic</dt>
+<dt><code>IBV_QP_ALT_PATH </code> Set the alternative path via: alt_ah_attr, alt_pkey_index, alt_port_num, alt_timeout</dt>
+<dt><code>IBV_QP_MIN_RNR_TIMER </code> Set min_rnr_timer</dt>
+<dt><code>IBV_QP_SQ_PSN </code> Set sq_psn</dt>
+<dt><code>IBV_QP_MAX_DEST_RD_ATOMIC </code> Set max_dest_rd_atomic</dt>
+<dt><code>IBV_QP_PATH_MIG_STATE </code> Set path_mig_state</dt>
+<dt><code>IBV_QP_CAP </code> Set cap</dt>
+<dt><code>IBV_QP_DEST_QPN </code> Set dest_qp_num</dt>
 <dd> <code>IBV_QP_RATE_LIMIT </code> Set rate_limit</dd></dl>
 <h2>RETURN VALUE</h2>
 <p> <code>ibv_modify_qp()</code> returns 0 on success, or the value of errno on failure (which indicates the failure reason).</p>
@@ -109,5 +89,4 @@ For QP Transport Service Type IBV_QPT_RAW_PACKET : Next state Required attribute
 <h2>AUTHORS</h2>
 <dl>
 <dt>Dotan Barak &lt;dotanba [at] gmail.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

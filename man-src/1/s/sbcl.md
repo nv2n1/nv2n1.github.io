@@ -15,11 +15,11 @@ description: "SBCL — Steel Bank Common Lisp"
 <p> For more information about license issues, see the COPYING file in the distribution. For more information about history, see the CREDITS file in the distribution. </p>
 <h2>RUNNING SBCL</h2>
 <p> To run SBCL, type &quot;sbcl&quot;. After startup messages a prompt (&quot;*&quot;) appears. Enter a Lisp expression, and SBCL will read and execute it, print any values returned, give you another prompt, and wait for your next input. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>$&nbsp;<wbr>sbcl<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8230;[startup messages elided]&#8230;<br/>
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>(+&nbsp;<wbr>1 2 3) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>6<br/>
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>(exit) </p>
+<p>&nbsp;&nbsp;$&nbsp;sbcl<br/>
+&nbsp;&nbsp;&#8230;[startup messages elided]&#8230;<br/>
+&nbsp;&nbsp;*&nbsp;(+&nbsp;1 2 3) </p>
+<p>&nbsp;&nbsp;6<br/>
+&nbsp;&nbsp;*&nbsp;(exit) </p>
 <p> Most people like to run SBCL as a subprocess under Emacs. The Emacs &quot;Slime&quot; mode provides many convenient features, like command line editing, tab completion, and various kinds of coupling between Common Lisp source files and the interactive SBCL subprocess. </p>
 <p> For information on creating &quot;standalone executables&quot; using SBCL, see SB-EXT:SAVE-LISP-AND-DIE in the User Manual. </p>
 <h2>COMMAND LINE SYNTAX</h2>
@@ -27,60 +27,59 @@ description: "SBCL — Steel Bank Common Lisp"
 <p> In order to understand the SBCL command line syntax, it is helpful to understand that the system is composed of two parts: a runtime environment, and the Common Lisp system it supports. Some command line arguments are processed during the initialization of the runtime, and some during the initialization of the Lisp system &#8212; any remaining command line arguments are passed on to user code. </p>
 <p> The overall command line syntax is:</p>
 <dl>
-<dt>
-</dt><dd> <code>sbcl [runtime options] &#8211;end-runtime-options [toplevel options] &#8211;end-toplevel-options [user options]</code></dd></dl>
+<dd> <code>sbcl [runtime options] --end-runtime-options [toplevel options] --end-toplevel-options [user options]</code></dd></dl>
 <p> Both &#8211;end-runtime-options and &#8211;end-toplevel-options are optional, and may be omitted. They are intended for use in situations where any command line options are under user control (<i>e.g.</i> in batch files): by using them you can prevent options intended for your program being accidentally processed by SBCL. </p>
 <p> Supported runtime options are</p>
 <dl>
-<dt><code>&#8211;core &lt;corefilename&gt;</code></dt>
+<dt><code>--core &lt;corefilename&gt;</code></dt>
 <dd> Use the specified Lisp core file instead of the default. (See the FILES section for the standard core, or the system documentation for SB-EXT:SAVE-LISP-AND-DIE for information about how to create a custom core.) Note that if the Lisp core file is a user-created core file, it may run a nonstandard toplevel which does not recognize the standard toplevel options.</dd>
-<dt><code>&#8211;dynamic-space-size &lt;megabytes&gt;</code></dt>
+<dt><code>--dynamic-space-size &lt;megabytes&gt;</code></dt>
 <dd> Size of the dynamic space reserved on startup in megabytes. Default value is platform dependent.</dd>
-<dt><code>&#8211;control-stack-size &lt;megabytes&gt;</code></dt>
+<dt><code>--control-stack-size &lt;megabytes&gt;</code></dt>
 <dd> Size of control stack reserved for each thread in megabytes. Default value is 2.</dd>
-<dt><code>&#8211;noinform</code></dt>
+<dt><code>--noinform</code></dt>
 <dd> Suppress the printing of any banner or other informational message at startup. (This makes it easier to write Lisp programs which work cleanly in Unix pipelines. See also the &quot;&#8211;noprint&quot; and &quot;&#8211;disable-debugger&quot; options.)</dd>
-<dt><code>&#8211;disable-ldb</code></dt>
+<dt><code>--disable-ldb</code></dt>
 <dd> Disable the low-level debugger. Only effective if SBCL is compiled with LDB.</dd>
-<dt><code>&#8211;lose-on-corruption</code></dt>
+<dt><code>--lose-on-corruption</code></dt>
 <dd> There are some dangerous low level errors (for instance, control stack exhausted, memory fault) that (or whose handlers) can corrupt the image. By default SBCL prints a warning, then tries to continue and handle the error in Lisp, but this will not always work and SBCL may malfunction or even hang. With this option, upon encountering such an error SBCL will invoke ldb (if present and enabled) or else exit.</dd>
-<dt><code>&#8211;script &lt;filename&gt;</code></dt>
+<dt><code>--script &lt;filename&gt;</code></dt>
 <dd> As a runtime option equivalent to &#8211;noinform &#8211;disable-ldb &#8211;lose-on-corruption &#8211;end-runtime-options &#8211;script &lt;filename&gt;. See the description of &#8211;script as a toplevel option below.</dd>
-<dt><code>&#8211;merge-core-pages</code></dt>
+<dt><code>--merge-core-pages</code></dt>
 <dd> When platform support is present, provide hints to the operating system that identical pages may be shared between processes until they are written to. This can be useful to reduce the memory usage on systems with multiple SBCL processes started from similar but differently-named core files, or from compressed cores. Without platform support, do nothing.</dd>
-<dt><code>&#8211;no-merge-core-pages</code></dt>
+<dt><code>--no-merge-core-pages</code></dt>
 <dd> Ensures that no sharing hint is provided to the operating system.</dd>
-<dt><code>&#8211;default-merge-core-pages</code></dt>
+<dt><code>--default-merge-core-pages</code></dt>
 <dd> Reverts the sharing hint policy to the default: only compressed cores trigger hinting. Uncompressed cores are mapped directly from the core file, which is usually enough to ensure sharing.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print some basic information about SBCL, then exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print SBCL&#8217;s version information, then exit.</dd></dl>
 <p> In the future, runtime options may be added to control behavior such as lazy allocation of memory. </p>
 <p> Runtime options, including any &#8211;end-runtime-options option, are stripped out of the command line before the Lisp toplevel logic gets a chance to see it. </p>
 <p> The toplevel options supported by the standard SBCL core are</p>
 <dl>
-<dt><code>&#8211;sysinit &lt;filename&gt;</code></dt>
+<dt><code>--sysinit &lt;filename&gt;</code></dt>
 <dd> Load filename instead of the default system-wide initialization file. (See the FILES section.)</dd>
-<dt><code>&#8211;no-sysinit</code></dt>
+<dt><code>--no-sysinit</code></dt>
 <dd> Do not load a system-wide initialization file. If this option is given, the &#8211;sysinit option is ignored.</dd>
-<dt><code>&#8211;userinit &lt;filename&gt;</code></dt>
+<dt><code>--userinit &lt;filename&gt;</code></dt>
 <dd> Load filename instead of the default user initialization file. (See the FILES section.)</dd>
-<dt><code>&#8211;no-userinit</code></dt>
+<dt><code>--no-userinit</code></dt>
 <dd> Do not load a user initialization file. If this option is given, the &#8211;userinit option is ignored.</dd>
-<dt><code>&#8211;eval &lt;command&gt;</code></dt>
+<dt><code>--eval &lt;command&gt;</code></dt>
 <dd> After executing any initialization file, but before starting the read-eval-print loop on standard input, read and evaluate the command given. More than one &#8211;eval option can be used, and all will be read and executed, in the order they appear on the command line.</dd>
-<dt><code>&#8211;load &lt;filename&gt;</code></dt>
+<dt><code>--load &lt;filename&gt;</code></dt>
 <dd> This is equivalent to &#8211;eval &#8216;(load &quot;&lt;filename&gt;&quot;)&#8217;. The special syntax is intended to reduce quoting headaches when invoking SBCL from shell scripts.</dd>
-<dt><code>&#8211;noprint</code></dt>
+<dt><code>--noprint</code></dt>
 <dd> When ordinarily the toplevel &quot;read-eval-print loop&quot; would be executed, execute a &quot;read-eval loop&quot; instead, <i>i.e.</i> don&#8217;t print a prompt and don&#8217;t echo results. Combined with the &#8211;noinform runtime option, this makes it easier to write Lisp &quot;scripts&quot; which work cleanly in Unix pipelines.</dd>
-<dt><code>&#8211;disable-debugger</code></dt>
+<dt><code>--disable-debugger</code></dt>
 <dd> By default when SBCL encounters an error, it enters the builtin debugger, allowing interactive diagnosis and possible intercession. This option disables the debugger, causing errors to print a backtrace and exit with status 1 instead &#8212; which is a mode of operation better suited for batch processing. See the User Manual on SB-EXT:DISABLE-DEBUGGER for details.</dd>
-<dt><code>&#8211;quit</code></dt>
+<dt><code>--quit</code></dt>
 <dd> At the end of toplevel option processing, exit SBCL with a successful code of zero. Note that the effect of this option is delayed until after toplevel options following this one.</dd>
-<dt><code>&#8211;non-interactive</code></dt>
+<dt><code>--non-interactive</code></dt>
 <dd> This option disables the read-eval-print loop for both exceptional and non-exceptional reasons. It is short for &#8211;disable-debugger and &#8211;quit in combination and is useful for batch uses where the special option processing implied by &#8211;script is not desired.</dd>
-<dt><code>&#8211;script &lt;filename&gt;</code></dt>
+<dt><code>--script &lt;filename&gt;</code></dt>
 <dd> Implies &#8211;no-sysinit &#8211;no-userinit &#8211;disable-debugger &#8211;end-toplevel-options. </dd>
 <p> Causes the system to load the specified file and exit immediately afterwards, instead of entering the read-eval-print loop. If the file begins with a shebang line, it is ignored.</dl>
 <p> Regardless of the order in which toplevel options appear on the command line, the order of actions is: </p>
@@ -102,8 +101,8 @@ description: "SBCL — Steel Bank Common Lisp"
 <p> SBCL compiles by default: even functions entered in the read-eval-print loop are compiled to native code, unless the evaluator has been explicitly turned on. (Even today, some 40 years after the MacLisp compiler, people will tell you that Lisp is an interpreted language. Ignore them.) </p>
 <p> SBCL aims for but has not completely achieved compliance with the ANSI standard for Common Lisp. More information about this is available in the BUGS section below. </p>
 <p> SBCL also includes various non-ANSI extensions, described more fully in the User Manual. Some of these are in the base system and others are &quot;contrib&quot; modules loaded on request using REQUIRE. For example, to load the SB-BSD-SOCKETS module that provides TCP/IP connectivity,<br/>
-*&nbsp;<wbr>(require&nbsp;<wbr>&#8216;asdf)<br/>
-*&nbsp;<wbr>(require&nbsp;<wbr>&#8216;sb-bsd-sockets) </p>
+*&nbsp;(require&nbsp;&#8216;asdf)<br/>
+*&nbsp;(require&nbsp;&#8216;sb-bsd-sockets) </p>
 <p> For more information, see the User Manual. </p>
 <h2>THE COMPILER</h2>
 <p> SBCL inherits from CMU CL the &quot;Python&quot; native code compiler. (Though we often avoid that name in order to avoid confusion with the scripting language also called Python.) This compiler is very clever about understanding the type system of Common Lisp and using it to optimize code, and about producing notes to let the user know when the compiler doesn&#8217;t have enough type information to produce efficient code. It also tries (almost always successfully) to follow the unusual but very useful principle that &quot;declarations are assertions&quot;, <i>i.e.</i> type declarations should be checked at runtime unless the user explicitly tells the system that speed is more important than safety. </p>
@@ -116,9 +115,9 @@ description: "SBCL — Steel Bank Common Lisp"
 <p> This section attempts to list the most serious and long-standing bugs. For more detailed and current information on bugs, see the BUGS file in the distribution. </p>
 <p> It is possible to get in deep trouble by exhausting heap memory. The SBCL system overcommits memory at startup, so, on typical Unix-alikes like Linux and FreeBSD, this means that if the SBCL system turns out to use more virtual memory than the system has available for it, other processes tend to be killed randomly (!). </p>
 <p> The compiler&#8217;s handling of function return values unnecessarily violates the &quot;declarations are assertions&quot; principle that it otherwise adheres to. Using PROCLAIM or DECLAIM to specify the return type of a function causes the compiler to believe you without checking. Thus compiling a file containing<br/>
-&nbsp;<wbr>&nbsp;<wbr>(DECLAIM&nbsp;<wbr>(FTYPE&nbsp;<wbr>(FUNCTION&nbsp;<wbr>(T)&nbsp;<wbr>NULL)&nbsp;<wbr>SOMETIMES))<br/>
-&nbsp;<wbr>&nbsp;<wbr>(DEFUN SOMETIMES&nbsp;<wbr>(X)&nbsp;<wbr>(ODDP X))<br/>
-&nbsp;<wbr>&nbsp;<wbr>(DEFUN FOO&nbsp;<wbr>(X)&nbsp;<wbr>(IF&nbsp;<wbr>(SOMETIMES X)&nbsp;<wbr>&#8216;THIS-TIME&nbsp;<wbr>&#8216;NOT-THIS-TIME))<br/>
+&nbsp;&nbsp;(DECLAIM&nbsp;(FTYPE&nbsp;(FUNCTION&nbsp;(T)&nbsp;NULL)&nbsp;SOMETIMES))<br/>
+&nbsp;&nbsp;(DEFUN SOMETIMES&nbsp;(X)&nbsp;(ODDP X))<br/>
+&nbsp;&nbsp;(DEFUN FOO&nbsp;(X)&nbsp;(IF&nbsp;(SOMETIMES X)&nbsp;&#8216;THIS-TIME&nbsp;&#8216;NOT-THIS-TIME))<br/>
  then running (FOO 1) gives NOT-THIS-TIME, because the compiler relied on the truth of the DECLAIM without checking it. </p>
 <p> Some things are implemented very inefficiently.</p>
 <dl>
@@ -157,14 +156,11 @@ description: "SBCL — Steel Bank Common Lisp"
 <h2>SEE ALSO</h2>
 <p> Full SBCL documentation is maintained as a Texinfo manual. If is has been installed, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info sbcl</code></dd></dl>
+<dd> <code>info sbcl</code></dd></dl>
 <p> should give you access to the complete manual. Depending on your installation it may also be available in HTML and PDF formats in <i>e.g.</i></p>
 <dl>
-<dt>
-</dt><dd> <code>/usr/local/share/doc/sbcl/</code></dd></dl>
+<dd> <code>/usr/local/share/doc/sbcl/</code></dd></dl>
 <p> See the SBCL homepage</p>
 <dl>
-<dt>
-</dt><dd> &lt;<a rel="nofollow" href="http://www.sbcl.org/">http://www.sbcl.org/</a>&gt;</dd></dl>
+<dd> &lt;<a rel="nofollow" href="http://www.sbcl.org/">http://www.sbcl.org/</a>&gt;</dd></dl>
 <p> for more information, including directions on how to subscribe to the sbcl-devel and sbcl-help mailing-lists. </p>

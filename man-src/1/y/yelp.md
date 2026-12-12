@@ -5,6 +5,7 @@ name: "yelp"
 section: "1"
 letter: "y"
 url: "/docs/linux/man/1-yelp/"
+description: "yelp --- browse system documentation"
 ---
 
 yelp --- browse system documentation

@@ -24,8 +24,7 @@ int attr_listf(int fd, char *buffer,
 <p> <i>Path</i> points to a path name for a filesystem object, and <i>fd</i> refers to the file descriptor associated with a file. The <i>buffer</i> will be filled with a structure describing at least a portion of the attributes associated with the given filesystem object. <i>Buffer</i> will be overwritten with an <tt>attrlist_t</tt> structure containing a list of the attributes associated with that filesystem object, up to a maximum of <i>buffersize</i> bytes. The <i>buffer</i> must be sufficiently large to hold the appropriate data structures plus at least one maximally sized attribute name, but cannot be more than ATTR_MAX_VALUELEN (currently 64KB) bytes in length. </p>
 <p> [c p a] The contents of an <tt>attrlist_t</tt> structure include the following members: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p>__int32_t al_count;     /* number of entries in attrlist */<br/>
 __int32_t al_more;      /* T/F: more attrs (do syscall again) */<br/>
 __int32_t al_offset[1]; /* byte offsets of attrs [var-sized] */
@@ -33,8 +32,7 @@ __int32_t al_offset[1]; /* byte offsets of attrs [var-sized] */
 <p> The <i>al_count</i> field shows the number of attributes represented in this buffer, which is also the number of elements in the <i>al_offset</i> array. The <i>al_more</i> field will be non-zero if another <code>attr_list</code> call would result in more attributes. The <i>al_offset</i> array contains the byte offset within the <i>buffer</i> of the structure describing each of the attributes, an <tt>attrlist_ent_t</tt> structure. The <tt>ATTR_ENTRY(buffer, index)</tt> macro will help with decoding the list. It takes a pointer to the <i>buffer</i> and an <i>index</i> into the <i>al_offset</i> array and returns a pointer to the corresponding <tt>attrlist_ent_t</tt> structure. </p>
 <p> The contents of an <tt>attrlist_ent_t</tt> structure include the following members: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 u_int32_t a_valuelen; /* number bytes in value of attr */
 char a_name[];        /* attr name (NULL terminated) */

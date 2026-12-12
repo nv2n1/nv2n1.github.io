@@ -18,16 +18,13 @@ description: "XtConfigureWidget, XtMoveWidget, XtResizeWidget – move and resiz
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>width</i></dt>
-<dd>
-</dd><dt><i>height</i></dt>
-<dd>
-</dd><dt><i>border_width</i></dt>
+<dt><i>height</i></dt>
+<dt><i>border_width</i></dt>
 <dd>Specify the new widget size.</dd>
 <dt><i>w</i></dt>
 <dd>Specifies the widget.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the new widget x and y coordinates.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XtConfigureWidget</code> function returns immediately if the specified geometry fields are the same as the old values. Otherwise, <code>XtConfigureWidget</code> writes the new x, y, width, height, and border_width values into the widget and, if the widget is realized, makes an Xlib <code>XConfigureWindow</code> call on the widget&#8217;s window. </p>

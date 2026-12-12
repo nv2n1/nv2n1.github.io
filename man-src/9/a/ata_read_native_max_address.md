@@ -13,8 +13,7 @@ description: "ata_read_native_max_address – Read native max address"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>target device</dd></dl>
+<dd>target device</dd></dl>
 <p> <i>max_sectors</i></p>
 <dl>
 <dd>out parameter for the result native max address</dd></dl>

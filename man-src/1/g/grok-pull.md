@@ -16,27 +16,27 @@ description: "GROK-PULL – Clone or update local git repositories"
 <p> At the end of its run, grok-pull will generate its own manifest file, which can then be used for further mirroring.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show program&#8217;s version number and exit</dd>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd> show this help message and exit</dd>
-<dt><code>-v</code>,<code> &#8211;verbose</code></dt>
+<dt><code>-v</code>,<code> --verbose</code></dt>
 <dd> Be verbose and tell us what you are doing</dd>
-<dt><code>-n</code>,<code> &#8211;no-mtime-check</code></dt>
+<dt><code>-n</code>,<code> --no-mtime-check</code></dt>
 <dd> Run without checking manifest mtime.</dd>
-<dt><code>-f</code>,<code> &#8211;force</code></dt>
+<dt><code>-f</code>,<code> --force</code></dt>
 <dd> Force full git update regardless of last-modified times. Also useful when repos.conf has changed.</dd>
-<dt><code>-p</code>,<code> &#8211;purge</code></dt>
+<dt><code>-p</code>,<code> --purge</code></dt>
 <dd> Remove any git trees that are no longer in manifest.</dd>
-<dt><code>-y</code>,<code> &#8211;pretty</code></dt>
+<dt><code>-y</code>,<code> --pretty</code></dt>
 <dd> Pretty-print the generated manifest (sort repos and add indentation). This is much slower, so should be used with caution on large collections.</dd>
-<dt><code>-r</code>,<code> &#8211;no-reuse-existing-repos</code></dt>
+<dt><code>-r</code>,<code> --no-reuse-existing-repos</code></dt>
 <dd> If any existing repositories are found on disk, do NOT set new remote origin and reuse, just skip them entirely</dd>
-<dt><code>-m</code>,<code> &#8211;verify-mirror</code></dt>
+<dt><code>-m</code>,<code> --verify-mirror</code></dt>
 <dd> Do not perform any updates, just verify that mirror matches upstream manifest.</dd>
-<dt><code>-s</code><i>&nbsp;<wbr>SUBPATH</i>,<code>&nbsp;<wbr>&#8211;verify-subpath=</code><i>SUBPATH</i></dt>
+<dt><code>-s</code><i>&nbsp;SUBPATH</i>,<code>&nbsp;--verify-subpath=</code><i>SUBPATH</i></dt>
 <dd> Only verify a subpath (accepts shell globbing)</dd>
-<dt><code>-c</code><i>&nbsp;<wbr>CONFIG</i>,<code>&nbsp;<wbr>&#8211;config=</code><i>CONFIG</i></dt>
+<dt><code>-c</code><i>&nbsp;CONFIG</i>,<code>&nbsp;--config=</code><i>CONFIG</i></dt>
 <dd> Location of repos.conf</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Locate repos.conf and modify it to reflect your needs. The default configuration file is heavily commented. </p>

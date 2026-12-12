@@ -29,43 +29,43 @@ description: "pm-action – Suspend or Hibernate your computer"
 <h2>Options</h2>
 <p>On some hardware putting the video card in the suspend state and recovering from it needs some special quirk handling. With the &#8211;quirk-* options of the <code>pm-suspend</code> and <code>pm-suspend-hybrid</code> commands you can select which quirks should be used. </p>
 <p> If <code>pm-suspend</code>, <code>pm-hibernate</code>, or <code>pm-suspend-hybrid</code> are invoked without any commandline parameters, they will try to grab the correct quirks from the internal quirk database. </p>
-<p> <code>&#8211;quirk-dpms-on</code></p>
+<p> <code>--quirk-dpms-on</code></p>
 <dl>
 <dd>This option forces the video hardware to turn on the screen during resume. Most video adapters turn on the screen themselves, but if you get a blank screen on resume that can be turned back on by moving the mouse or typing then this option may be useful.</dd></dl>
-<p> <code>&#8211;quirk-dpms-suspend</code></p>
+<p> <code>--quirk-dpms-suspend</code></p>
 <dl>
 <dd>This option forces the video hardware to turn off the screen when suspending. Most video adapters seem to do this correctly, but some do not, which wastes lots of power. If your screen is still on after successfully suspending you may need to use this option.</dd></dl>
-<p> <code>&#8211;quirk-none</code></p>
+<p> <code>--quirk-none</code></p>
 <dl>
 <dd>This option disables quirks.</dd></dl>
-<p> <code>&#8211;quirk-radeon-off</code></p>
+<p> <code>--quirk-radeon-off</code></p>
 <dl>
 <dd>This option forces Radeon hardware to turn off the display during suspend and turn it back on during resume. You only need to do this on some old ThinkPads of the &#8217;30 series (T30, X31, R32,&#8230; ) with Radeon video hardware.</dd></dl>
-<p> <code>&#8211;quirk-reset-brigthness</code></p>
+<p> <code>--quirk-reset-brigthness</code></p>
 <dl>
 <dd>This option resets display brightness during resume (i.e. sets the brightness to 0 and returns it to the previous value).</dd></dl>
-<p> <code>&#8211;quirk-s3-bios</code></p>
+<p> <code>--quirk-s3-bios</code></p>
 <dl>
 <dd>This option calls the video BIOS during S3 resume. Unfortunately, it is not always allowed to call the video BIOS at this point, so sometimes adding this option can actually break resume on some systems.</dd></dl>
-<p> <code>&#8211;quirk-s3-mode</code></p>
+<p> <code>--quirk-s3-mode</code></p>
 <dl>
 <dd>This option initializes the video card into a VGA text mode, and then uses the BIOS to set the video mode. On some systems S3 BIOS only initializes the video BIOS to text mode, and so both S3 BIOS and S3 MODE are needed.</dd></dl>
-<p> <code>&#8211;quirk-vbe-post</code></p>
+<p> <code>--quirk-vbe-post</code></p>
 <dl>
 <dd>This option will attempt to reinitialize the video card when resuming from suspend, using the same code the system BIOS uses at boot in order to initialize the video hardware. Not all video cards need this, and using this option on systems where it is not needed can cause a system to lock up when resuming.</dd></dl>
-<p> <code>&#8211;quirk-vbemode-restore</code></p>
+<p> <code>--quirk-vbemode-restore</code></p>
 <dl>
 <dd>This option will save and restore the current VESA mode which may be necessary to avoid X screen corruption. Using this feature on Intel graphics hardware is probably a bad idea.</dd></dl>
-<p> <code>&#8211;quirk-vbestate-restore</code></p>
+<p> <code>--quirk-vbestate-restore</code></p>
 <dl>
 <dd>This option saves and restores some low level hardware state which may be invalid after suspend.</dd></dl>
-<p> <code>&#8211;quirk-vga-mode-3</code></p>
+<p> <code>--quirk-vga-mode-3</code></p>
 <dl>
 <dd>This option will try to force the video card into a standard text mode on resume.</dd></dl>
-<p> <code>&#8211;quirk-save-pci</code></p>
+<p> <code>--quirk-save-pci</code></p>
 <dl>
 <dd>Save the PCI config space for the VGA card.</dd></dl>
-<p> <code>&#8211;store-quirks-as-lkw</code></p>
+<p> <code>--store-quirks-as-lkw</code></p>
 <dl>
 <dd>Save the quirks the video adaptor required by <code>pm-suspend</code> or <code>pm-suspend-hybrid</code> as an .quirkdb file that is specific to this system. The file will be saved in /etc/pm/last_known_working.quirkdb. This parameter will only save the actual quirks that were used to successfully suspend/resume a system, and will be specific to the exact configuration of that system, including the video hardware, video driver, and whether or not kernel modesetting was used.</dd></dl>
 <h2>Files</h2>

@@ -10,8 +10,8 @@ description: "makedbm – create or dump a ypserv database file"
 <p>makedbm &#8211; create or dump a ypserv database file</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>/usr/lib/yp/makedbm</code> [-a | -r] [-b] [-c] [-s] [-l] [-i&nbsp;<wbr><i>YP_INPUT_NAME</i>] [-o&nbsp;<wbr><i>YP_OUTPUT_NAME</i>] [-m&nbsp;<wbr><i>YP_MASTER_NAME</i>] <i>inputfile</i> <i>dbname</i></dt>
-<dt> <code>/usr/lib/yp/makedbm</code> -u&nbsp;<wbr><i>dbname</i></dt>
+<dt> <code>/usr/lib/yp/makedbm</code> [-a | -r] [-b] [-c] [-s] [-l] [-i&nbsp;<i>YP_INPUT_NAME</i>] [-o&nbsp;<i>YP_OUTPUT_NAME</i>] [-m&nbsp;<i>YP_MASTER_NAME</i>] <i>inputfile</i> <i>dbname</i></dt>
+<dt> <code>/usr/lib/yp/makedbm</code> -u&nbsp;<i>dbname</i></dt>
 <dt> <code>/usr/lib/yp/makedbm</code> -c</dt>
 <dt> <code>/usr/lib/yp/makedbm</code> &#8211;version</dt></dl>
 <h2>Description</h2>
@@ -48,7 +48,7 @@ description: "makedbm – create or dump a ypserv database file"
 <p> <code>-u</code><i> dbname</i></p>
 <dl>
 <dd>Dump a ypserv database file. Prints out the file in text format, one entry per line, with a single space separating keys from values.</dd></dl>
-<p> <code>&#8211;no-limit-check</code></p>
+<p> <code>--no-limit-check</code></p>
 <dl>
 <dd>Don&#8217;t check for NIS key and data limit.</dd></dl>
 <h2>See Also</h2>

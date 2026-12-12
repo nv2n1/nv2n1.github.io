@@ -4,6 +4,7 @@ name: "stdtimed_mutextimed_mutex"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtimed_mutextimed_mutex/"
+description: "std::timed_mutex::~timed_mutex - std::timed_mutex::~timed_mutex"
 ---
 
 std::timed_mutex::~timed_mutex - std::timed_mutex::~timed_mutex

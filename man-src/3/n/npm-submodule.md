@@ -20,5 +20,4 @@ description: "npm-submodule — Add a package as a git submodule"
 <dd>npm help json</dd>
 <dt>&bull;</dt>
 <dd>git help submodule</dd>
-<dd>
-</dd></dl>
+</dl>

@@ -13,8 +13,7 @@ description: "iscsi_destroy_conn – destroy iscsi class connection"
 <h2>Arguments</h2>
 <p><i>conn</i></p>
 <dl>
-<dd>
-</dd><dd>iscsi cls session</dd></dl>
+<dd>iscsi cls session</dd></dl>
 <h2>Description</h2>
 <p>This can be called from a LLD or iscsi_transport.</p>
 <h2>Authors</h2>

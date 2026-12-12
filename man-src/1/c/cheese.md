@@ -18,26 +18,21 @@ description: "cheese – tool to take pictures and videos from your webcam"
 <h2>INVOCATION</h2>
 <p> <code>cheese</code> takes a list of options as arguments.</p>
 <h3>Options</h3>
-<p> <code>&#8211;wide</code>, <code>-w</code></p>
+<p> <code>--wide</code>, <code>-w</code></p>
 <dl>
-<dt>
-</dt><dd> Start in wide mode, with the thumbnails to the right of the video preview.</dd></dl>
-<p> <code>&#8211;device=DEVICE</code>, <code>-d DEVICE</code></p>
+<dd> Start in wide mode, with the thumbnails to the right of the video preview.</dd></dl>
+<p> <code>--device=DEVICE</code>, <code>-d DEVICE</code></p>
 <dl>
-<dt>
-</dt><dd> Use the supplied DEVICE as the video capture device.</dd></dl>
-<p> <code>&#8211;fullscreen</code>, <code>-f</code></p>
+<dd> Use the supplied DEVICE as the video capture device.</dd></dl>
+<p> <code>--fullscreen</code>, <code>-f</code></p>
 <dl>
-<dt>
-</dt><dd> Start in fullscreen mode.</dd></dl>
-<p> <code>&#8211;help</code>, <code>-h</code></p>
+<dd> Start in fullscreen mode.</dd></dl>
+<p> <code>--help</code>, <code>-h</code></p>
 <dl>
-<dt>
-</dt><dd> Print brief help and exit.</dd></dl>
-<p> <code>&#8211;version</code>, <code>-v</code></p>
+<dd> Print brief help and exit.</dd></dl>
+<p> <code>--version</code>, <code>-v</code></p>
 <dl>
-<dt>
-</dt><dd> Print the version and exit.</dd></dl>
+<dd> Print the version and exit.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> Cheese help manual</p>
 <h2>AUTHOR</h2>

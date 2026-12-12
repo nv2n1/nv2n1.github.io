@@ -4,6 +4,7 @@ name: "fvwmcommand"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fvwmcommand/"
+description: "FvwmCommand - fvwm command external interface"
 ---
 
 FvwmCommand - fvwm command external interface
@@ -25,8 +26,8 @@ AddToFunc StartFunction &quot;I&quot; Module FvwmCommandS</pre>Then, in script f
 </dt><dd>Informs FvwmCommand to read multiple commands from the standard input instead of the one command specified in the command line arguments. This disables <i>-m</i> or <i>-i</i>. 
  <pre>(echo &quot;Exec xload&quot;; echo &quot;Beep&quot;) | FvwmCommand -c</pre></dd><dt><i>-F &lt;level&gt;</i>
 </dt><dd>Specifies the level of fvwm window flags FvwmCommand outputs. 
-</dd><dl><dd></dd><dl><dt>0
-</dt><dd>No window flags will be printed.</dd></dl></dl><dl><dd></dd><dl><dt>2
+</dd><dl><dl><dt>0
+</dt><dd>No window flags will be printed.</dd></dl></dl><dl><dl><dt>2
 </dt><dd>Full window flags will be printed if information level, -i option, is 2 or 3. 
 </dd></dl></dl><dt><i>-f &lt;name&gt;</i>
 </dt><dd>Specifies an alternative FIFO set to communicate with a server. The default FIFO set is /var/tmp/FvwmCommand-${DISPLAY}C, in which FvwmCommand..C is used to send commands and FvwmCommand..M is to receive messages. If that path is unusable ${FVWM_USERDIR}/FvwmCommand-${DISPLAY} will be used instead. FvwmCommandS must have been invoked with the same &lt;name&gt; as its first argument prior to FvwmCommand invocation. Alternatively, option -S can be used. Refer option -S. This option -f is useful when a dedicated connection is necessary to run a background job while another connection is kept for interactive use. 
@@ -34,7 +35,7 @@ AddToFunc StartFunction &quot;I&quot; Module FvwmCommandS</pre>Then, in script f
 </dd><dt><i>-i &lt;level&gt;</i>
 </dt><dd>Specifies the level of information that FvwmCommand outputs. 
 
-</dd><dl><dd></dd><dl><dt>0
+</dd><dl><dl><dt>0
 </dt><dd>Error messages only. 
  <pre>FvwmCommand -i0 FvwmBanner</pre>will show a banner without any output. On the other hand, 
  <pre>FvwmCommand -i 0 foobar</pre>will return, 
@@ -146,7 +147,7 @@ print &quot;windowid $1 iconify\n&quot; if /^(0x\S+) add/;
 </dd></dl><h2>Wrapper</h2>FvwmCommand.sh has bourne shell function definitions to keep the syntax similar to fvwm configuration file. This file is to be sourced: 
 
  <pre>. FvwmCommand.sh
-<br>
+<br/>
 DesktopSize 5x5</pre>FvwmCommand.pm is for perl in order to keep the syntax similar to fvwm configuration file. Commas can be used to separate fvwm commands' arguments. 
 
  <pre>use FvwmCommand;
@@ -167,62 +168,62 @@ if( $ARGV[0] eq 'home' ) {
 
  
 
-<h2>Examples</h2>&nbsp;<wbr>&nbsp;<wbr>test1.pl&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- takes 1 argument&nbsp;<wbr>&nbsp;<wbr>'t'&nbsp;<wbr>to invoke FvwmTalk 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>'td'&nbsp;<wbr>&nbsp;<wbr>to kill FvwmTalk 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>''&nbsp;<wbr>&nbsp;<wbr>to move windows 
-&nbsp;<wbr>&nbsp;<wbr>test2.sh&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- takes 1 argument&nbsp;<wbr>&nbsp;<wbr>'b'&nbsp;<wbr>&nbsp;<wbr>to invoke FvwmButtons 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>'kb'&nbsp;<wbr>to kill FvwmButtons 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>'r'&nbsp;<wbr>&nbsp;<wbr>to change&nbsp;<wbr>#&nbsp;<wbr>of button rows 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>'c'&nbsp;<wbr>&nbsp;<wbr>to change&nbsp;<wbr>#&nbsp;<wbr>of button columns 
-&nbsp;<wbr>&nbsp;<wbr>ex-auto.pl&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- auto raise small windows. It will keep them visible. 
-&nbsp;<wbr>&nbsp;<wbr>ex-cascade.pl - cascade windows, then move them back. 
-&nbsp;<wbr>&nbsp;<wbr>ex-grpmv.pl&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- choose a group of windows to move together. 
+<h2>Examples</h2>&nbsp;&nbsp;test1.pl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- takes 1 argument&nbsp;&nbsp;'t'&nbsp;to invoke FvwmTalk 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'td'&nbsp;&nbsp;to kill FvwmTalk 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;''&nbsp;&nbsp;to move windows 
+&nbsp;&nbsp;test2.sh&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- takes 1 argument&nbsp;&nbsp;'b'&nbsp;&nbsp;to invoke FvwmButtons 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'kb'&nbsp;to kill FvwmButtons 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'r'&nbsp;&nbsp;to change&nbsp;#&nbsp;of button rows 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'c'&nbsp;&nbsp;to change&nbsp;#&nbsp;of button columns 
+&nbsp;&nbsp;ex-auto.pl&nbsp;&nbsp;&nbsp;&nbsp;- auto raise small windows. It will keep them visible. 
+&nbsp;&nbsp;ex-cascade.pl - cascade windows, then move them back. 
+&nbsp;&nbsp;ex-grpmv.pl&nbsp;&nbsp;&nbsp;- choose a group of windows to move together. 
 
  
-&nbsp;<wbr>&nbsp;<wbr>Above examples are not meant to be practical but to show how it can 
-&nbsp;<wbr>&nbsp;<wbr>be done. 
+&nbsp;&nbsp;Above examples are not meant to be practical but to show how it can 
+&nbsp;&nbsp;be done. 
 
  
 
  
 
  
-&nbsp;<wbr>&nbsp;<wbr>focus-link.pl 
-&nbsp;<wbr>&nbsp;<wbr>This is a user programmable window focus script. 
-&nbsp;<wbr>&nbsp;<wbr>Default behavior is: 
+&nbsp;&nbsp;focus-link.pl 
+&nbsp;&nbsp;This is a user programmable window focus script. 
+&nbsp;&nbsp;Default behavior is: 
 1. When a window is opened up, focus the window and move the pointer 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>to it. The parent window regains focus when a window is closed. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Parenthood is determined when a window is opened. It is the last 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>focused window with the same X class. 
-2.&nbsp;<wbr>#1 would not occur to AcroRead opening window. 
-3.&nbsp;<wbr>#1 would not occur when SkipMapping is set and the window is the 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>only window of its class. 
-4. For Netscape find dialog window, addition to&nbsp;<wbr>#1, resize the window 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>to 300x150 pixels and move it to East edge of the screen. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Download/upload windows will not be focused nor be in focus link 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list. 
+&nbsp;&nbsp;&nbsp;to it. The parent window regains focus when a window is closed. 
+&nbsp;&nbsp;&nbsp;Parenthood is determined when a window is opened. It is the last 
+&nbsp;&nbsp;&nbsp;focused window with the same X class. 
+2.&nbsp;#1 would not occur to AcroRead opening window. 
+3.&nbsp;#1 would not occur when SkipMapping is set and the window is the 
+&nbsp;&nbsp;&nbsp;only window of its class. 
+4. For Netscape find dialog window, addition to&nbsp;#1, resize the window 
+&nbsp;&nbsp;&nbsp;to 300x150 pixels and move it to East edge of the screen. 
+&nbsp;&nbsp;&nbsp;Download/upload windows will not be focused nor be in focus link 
+&nbsp;&nbsp;&nbsp;list. 
 5. Move appletviewer to NorthWest corner. 
 6. Xterm won't focus back to its parent after closed. 
 7. When a window is de-iconified, focus it and move the pointer. 
 
  
-&nbsp;<wbr>&nbsp;<wbr>focus-Netscape.pl 
-Focuses pop-up windows, such as&nbsp;<wbr>'open URL'&nbsp;<wbr>or&nbsp;<wbr>'find'&nbsp;<wbr>whenever 
+&nbsp;&nbsp;focus-Netscape.pl 
+Focuses pop-up windows, such as&nbsp;'open URL'&nbsp;or&nbsp;'find'&nbsp;whenever 
 opened up. This let the user to type in immediately without 
-moving mouse. This script also moves&nbsp;<wbr>'download'&nbsp;<wbr>window to the 
+moving mouse. This script also moves&nbsp;'download'&nbsp;window to the 
 right edge to keep it visible. If this is invoked from 
 .fvwm2rc, use as: 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>AddToFunc&nbsp;<wbr>&quot;StartFunction&quot;&nbsp;<wbr>&quot;I&quot;&nbsp;<wbr>Module&nbsp;<wbr>&nbsp;<wbr>FvwmCommandS 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+&nbsp;<wbr>&quot;I&quot;&nbsp;<wbr>Exec&nbsp;<wbr>$HOME/scripts/focus-Netscape.pl 
+&nbsp;&nbsp;&nbsp;&nbsp;AddToFunc&nbsp;&quot;StartFunction&quot;&nbsp;&quot;I&quot;&nbsp;Module&nbsp;&nbsp;FvwmCommandS 
+&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;&quot;I&quot;&nbsp;Exec&nbsp;$HOME/scripts/focus-Netscape.pl 
 
  
-&nbsp;<wbr>&nbsp;<wbr>push-away.pl&nbsp;<wbr>&lt;direction&gt;&nbsp;<wbr>&lt;window name&gt; 
+&nbsp;&nbsp;push-away.pl&nbsp;&lt;direction&gt;&nbsp;&lt;window name&gt; 
 Pushes windows away to avoid overlapping. use as: 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>push-away.pl up&nbsp;<wbr>'Fvwm Pager' 
+&nbsp;&nbsp;&nbsp;&nbsp;push-away.pl up&nbsp;'Fvwm Pager' 
 
  
 

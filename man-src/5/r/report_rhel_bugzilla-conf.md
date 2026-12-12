@@ -4,6 +4,7 @@ name: "report_rhel_bugzilla-conf"
 section: "5"
 letter: "r"
 url: "/docs/linux/man/5-report_rhel_bugzilla-conf/"
+description: "report_rhel_bugzilla.conf - configuration file for libreport."
 ---
 
 report_rhel_bugzilla.conf - configuration file for libreport.

@@ -43,11 +43,9 @@ locale_t duplocale(locale_t locobj);
 <dd> To create a copy of a locale object in which one of more categories are to be modified (using <code><a href="/docs/linux/man/3-newlocale/">newlocale</a></code>(3)).</dd>
 <dt>*</dt>
 <dd> To obtain a handle for the current locale which can used in other functions that employ a locale handle, such as <code><a href="/docs/linux/man/3-toupper_l/">toupper_l</a></code>(3). This is done by applying <code>duplocale</code>() to the value returned by the following call:</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;loc&nbsp;=&nbsp;uselocale((locale_t)&nbsp;0);</dd>
-<dt>
-</dt><dd> This technique is necessary, because the above <code><a href="/docs/linux/man/3-uselocale/">uselocale</a></code>(3) call may return the value <code>LC_GLOBAL_LOCALE</code>, which results in undefined behavior if passed to functions such as <code><a href="/docs/linux/man/3-toupper_l/">toupper_l</a></code>(3). Calling <code>duplocale</code>() can be used to ensure that the <code>LC_GLOBAL_LOCALE</code> value is converted into a usable locale object. See EXAMPLES, below.</dd></dl>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;loc&nbsp;=&nbsp;uselocale((locale_t)&nbsp;0);</dd>
+<dd> This technique is necessary, because the above <code><a href="/docs/linux/man/3-uselocale/">uselocale</a></code>(3) call may return the value <code>LC_GLOBAL_LOCALE</code>, which results in undefined behavior if passed to functions such as <code><a href="/docs/linux/man/3-toupper_l/">toupper_l</a></code>(3). Calling <code>duplocale</code>() can be used to ensure that the <code>LC_GLOBAL_LOCALE</code> value is converted into a usable locale object. See EXAMPLES, below.</dd></dl>
 <p> Each locale object created by <code>duplocale</code>() should be deallocated using <code><a href="/docs/linux/man/3-freelocale/">freelocale</a></code>(3).</p>
 <h2>EXAMPLES</h2>
 <p> The program below uses <code><a href="/docs/linux/man/3-uselocale/">uselocale</a></code>(3) and <code>duplocale</code>() to obtain a handle for the current locale which is then passed to <code><a href="/docs/linux/man/3-toupper_l/">toupper_l</a></code>(3). The program takes one command-line argument, a string of characters that is converted to uppercase and displayed on standard output. An example of its use is the following: </p>
@@ -55,29 +53,29 @@ locale_t duplocale(locale_t locobj);
 <h3>Program source</h3>
 <p> #define _XOPEN_SOURCE 700 #include &lt;ctype.h&gt; #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;locale.h&gt; </p>
 <p> #define errExit(msg) do { perror(msg); exit(EXIT_FAILURE); \<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;while&nbsp;(0) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;while&nbsp;(0) </p>
 <p> int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;locale_t loc, nloc; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(argc&nbsp;!=&nbsp;2)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s string
+&nbsp;&nbsp;&nbsp;&nbsp;locale_t loc, nloc; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;!=&nbsp;2)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s string
 &quot;, argv[0]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;This sequence is necessary, because uselocale()&nbsp;might return<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the value LC_GLOBAL_LOCALE, which can&#8217;t be passed as an<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;argument to toupper_l()&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;loc&nbsp;=&nbsp;uselocale((locale_t)&nbsp;0);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(loc&nbsp;==&nbsp;(locale_t)&nbsp;0)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;uselocale&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nloc&nbsp;=&nbsp;duplocale(loc);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(nloc&nbsp;==&nbsp;(locale_t)&nbsp;0)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;duplocale&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(char&nbsp;*p&nbsp;=&nbsp;argv[1];&nbsp;*p;&nbsp;p++)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;putchar(toupper_l(*p, nloc)); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;This sequence is necessary, because uselocale()&nbsp;might return<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the value LC_GLOBAL_LOCALE, which can&#8217;t be passed as an<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;argument to toupper_l()&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;loc&nbsp;=&nbsp;uselocale((locale_t)&nbsp;0);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(loc&nbsp;==&nbsp;(locale_t)&nbsp;0)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;uselocale&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;nloc&nbsp;=&nbsp;duplocale(loc);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(nloc&nbsp;==&nbsp;(locale_t)&nbsp;0)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;duplocale&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(char&nbsp;*p&nbsp;=&nbsp;argv[1];&nbsp;*p;&nbsp;p++)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;putchar(toupper_l(*p, nloc)); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;
 &quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;freelocale(nloc); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;freelocale(nloc); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-freelocale/">freelocale</a></code>(3), <code><a href="/docs/linux/man/3-newlocale/">newlocale</a></code>(3), <code><a href="/docs/linux/man/3-setlocale/">setlocale</a></code>(3), <code><a href="/docs/linux/man/3-uselocale/">uselocale</a></code>(3), <code><a href="/docs/linux/man/5-locale/">locale</a></code>(5), <code><a href="/docs/linux/man/7-locale/">locale</a></code>(7)</p>
 <h2>COLOPHON</h2>

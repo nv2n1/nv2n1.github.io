@@ -10,7 +10,7 @@ description: "sadf – Display data collected by sar in multiple formats."
 
 <p> sadf &#8211; Display data collected by sar in multiple formats.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>sadf [ -C ] [ -c | -d | -g | -j | -l | -p | -r | -x ] [ -H ] [ -h ] [ -T | -t | -U ] [ -V ] [ -O</code> <i>opts </i><code>[,&#8230;] ] [ -P { </code><i>cpu_list </i><code>| ALL } ] [ -s [</code> <i>hh</i><code>:</code><i>mm</i><code>[:</code><i>ss</i><code>] ] ] [ -e [</code><i>hh</i><code>:</code><i>mm</i><code>[:</code><i>ss</i><code>] ] ]</code> <code>[ &#8211;dev=</code><i>dev_list </i><code>] [ &#8211;fs=</code><i>fs_list </i><code>] [ &#8211;iface=</code><i>iface_list</i><code>] [ &#8212;</code> <i>sar_options </i><code>] [ </code><i>interval </i><code>[ </code><i>count </i><code>] ] [ </code><i>datafile </i><code>| </code><i>-[0-9]+ </i><code>]</code> </p>
+<p> <code>sadf [ -C ] [ -c | -d | -g | -j | -l | -p | -r | -x ] [ -H ] [ -h ] [ -T | -t | -U ] [ -V ] [ -O</code> <i>opts </i><code>[,&#8230;] ] [ -P { </code><i>cpu_list </i><code>| ALL } ] [ -s [</code> <i>hh</i><code>:</code><i>mm</i><code>[:</code><i>ss</i><code>] ] ] [ -e [</code><i>hh</i><code>:</code><i>mm</i><code>[:</code><i>ss</i><code>] ] ]</code> <code>[ --dev=</code><i>dev_list </i><code>] [ --fs=</code><i>fs_list </i><code>] [ --iface=</code><i>iface_list</i><code>] [ &#8212;</code> <i>sar_options </i><code>] [ </code><i>interval </i><code>[ </code><i>count </i><code>] ] [ </code><i>datafile </i><code>| </code><i>-[0-9]+ </i><code>]</code> </p>
 <h2>DESCRIPTION</h2>
 <p> The <code>sadf</code> command is used for displaying the contents of data files created by the <code><a href="/docs/linux/man/1-sar/">sar</a></code>(1) command. But unlike <code>sar</code>, <code>sadf</code> can write its data in many different formats (CSV, XML, etc.) The default format is one that can easily be handled by pattern processing commands like <code>awk </code>(see option <code>-p</code>). The <code>sadf</code> command can also be used to draw graphs for the various activities collected by <code>sar</code> and display them as SVG (Scalable Vector Graphics) graphics in your web browser (see option <code>-g</code>). </p>
 <p> The <code>sadf</code> command extracts and writes to standard output records saved in the <i>datafile</i> file. This file must have been created by a version of <code>sar </code>which is compatible with that of <code>sadf</code>. If <i>datafile</i> is omitted, <code>sadf</code> uses the standard system activity daily data file. It is also possible to enter <code>-1</code>, <code>-2 </code>etc. as an argument to <code>sadf</code> to display data of that days ago. For example, <code>-1</code> will point at the standard system activity file of yesterday. </p>
@@ -27,11 +27,11 @@ description: "sadf – Display data collected by sar in multiple formats."
 <p> Conversion can be controlled using option <code>-O </code>(see below).</p>
 <dt><code>-d</code></dt>
 <dd> Print the contents of the data file in a format that can easily be ingested by a relational database system. The output consists of fields separated by a semicolon. Each record contains the hostname of the host where the file was created, the interval value (or -1 if not applicable), the timestamp in a form easily acceptable by most databases, and additional semicolon separated data fields as specified by <i>sar_options </i>command line options. Note that timestamp output can be controlled by options <code>-T</code>, <code>-t </code>and <code>-U</code>.</dd>
-<dt><code>&#8211;dev=</code><i>dev_list</i></dt>
+<dt><code>--dev=</code><i>dev_list</i></dt>
 <dd> Specify the block devices for which statistics are to be displayed by <code>sadf</code>. <i>dev_list</i> is a list of comma-separated device names. Useful with option <code>-d </code>from <code>sar</code>.</dd>
 <dt><code>-e [ </code><i>hh</i><code>:</code><i>mm</i><code>[:</code><i>ss</i><code>] ]</code></dt>
 <dd> Set the ending time of the report. The default ending time is 18:00:00. Hours must be given in 24-hour format.</dd>
-<dt><code>&#8211;fs=</code><i>fs_list</i></dt>
+<dt><code>--fs=</code><i>fs_list</i></dt>
 <dd> Specify the filesystems for which statistics are to be displayed by <code>sadf</code>. <i>fs_list</i> is a list of comma-separated filesystem names or mountpoints. Useful with option <code>-F </code>from <code>sar</code>.</dd>
 <dt><code>-g</code></dt>
 <dd> Print the contents of the data file in SVG (Scalable Vector Graphics) format. This option enables you to display some fancy graphs in your web browser. Use the following syntax: </dd>
@@ -41,7 +41,7 @@ description: "sadf – Display data collected by sar in multiple formats."
 <dd> Display only the header of the report (when applicable). If no format has been specified, then the header data (metadata) of the data file are displayed.</dd>
 <dt><code>-h</code></dt>
 <dd> When used in conjunction with option <code>-d</code>, all activities will be displayed horizontally on a single line.</dd>
-<dt><code>&#8211;iface=</code><i>iface_list</i></dt>
+<dt><code>--iface=</code><i>iface_list</i></dt>
 <dd> Specify the network interfaces for which statistics are to be displayed by <code>sadf</code>. <i>iface_list</i> is a list of comma-separated interface names. Useful with options <code>-n DEV </code>and <code>-n EDEV </code>from <code>sar</code>.</dd>
 <dt><code>-j</code></dt>
 <dd> Print the contents of the data file in JSON (JavaScript Object Notation) format. Timestamps can be controlled by options <code>-T </code>and <code>-t</code>.</dd>
@@ -72,22 +72,19 @@ description: "sadf – Display data collected by sar in multiple formats."
 <dt>skipempty</dt>
 <dd> Do not display views where all graphs have only zero values.</dd></dl>
 </dl>
-<dt>
-</dt><dd> The following option may be used when converting an old system activity binary datafile to current up-to-date format:</dd>
+<dd> The following option may be used when converting an old system activity binary datafile to current up-to-date format:</dd>
 <dl>
 <dl>
 <dt>hz=<i>value</i></dt>
 <dd> Specify the number of ticks per second for the machine where the old datafile has been created.</dd></dl>
 </dl>
-<dt>
-</dt><dd> The following option may be used when data are exported to a PCP archive:</dd>
+<dd> The following option may be used when data are exported to a PCP archive:</dd>
 <dl>
 <dl>
 <dt>pcparchive=<i>name</i></dt>
 <dd> Specify the name of the PCP archive to create.</dd></dl>
 </dl>
-<dt>
-</dt><dd> The following option is used to control raw output displayed by <code>sadf -r</code>:</dd>
+<dd> The following option is used to control raw output displayed by <code>sadf -r</code>:</dd>
 <dl>
 <dl>
 <dt>debug</dt>
@@ -160,8 +157,7 @@ description: "sadf – Display data collected by sar in multiple formats."
 <p> <i>/var/log/sysstat/saDD</i><br/>
  <i>/var/log/sysstat/saYYYYMMDD</i></p>
 <dl>
-<dt>
-</dt><dd> The standard system activity daily data files and their default location. <i>YYYY </i>stands for the current year, <i>MM </i>for the current month and <i>DD</i> for the current day.</dd></dl>
+<dd> The standard system activity daily data files and their default location. <i>YYYY </i>stands for the current year, <i>MM </i>for the current month and <i>DD</i> for the current day.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Sebastien Godard (sysstat &lt;at&gt; orange.fr) </p>
 <h2>SEE ALSO</h2>

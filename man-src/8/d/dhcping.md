@@ -43,13 +43,13 @@ description: "dhcping – send a DHCP request to DHCP server to see if it's up a
  }</pre>
 <p>Then try it: </p>
 <p> $ dhcping -c <i>your monitoring host IP address</i> \<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-s&nbsp;<wbr><i>your DHCP server IP address</i>&nbsp;<wbr>\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-h&nbsp;<wbr><i>your monitor host mac address</i> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;-s&nbsp;<i>your DHCP server IP address</i>&nbsp;\<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;-h&nbsp;<i>your monitor host mac address</i> </p>
 <p> It will either respond with &#8220;no answer&#8221; or &#8220;Got answer from: <i>your DHCP server IP address</i>&#8221; </p>
 <p> The DHCP server logfile will give:<br/>
-&nbsp;<wbr>DHCPREQUEST for 192.168.1.1 from 00:20:18:56:29:8f via ed0<br/>
-&nbsp;<wbr>DHCPACK on 192.168.1.1 to 00:20:18:56:29:8f via ed0<br/>
-&nbsp;<wbr>DHCPRELEASE of 192.168.1.1 from 00:20:18:56:29:8f via ed0&nbsp;<wbr>(found) </p>
+&nbsp;DHCPREQUEST for 192.168.1.1 from 00:20:18:56:29:8f via ed0<br/>
+&nbsp;DHCPACK on 192.168.1.1 to 00:20:18:56:29:8f via ed0<br/>
+&nbsp;DHCPRELEASE of 192.168.1.1 from 00:20:18:56:29:8f via ed0&nbsp;(found) </p>
 <p> Running in DHCPINFORM mode with <code>-i</code>: </p>
 <p> If you see &#8220;DHCPINFORM from 192.168.1.1 via xl0: not authoritative for subnet 192.168.1.0&#8221;, you should add the authoritative statement to the subnet, See dhcpd.<i>conf</i>(5) for details. </p>
 <p> When running in very verbose mode, <code>dhcping</code> tries to dump all data of the send and received DHCP packets. It will first dump the packet in hex-format, then decodes the header and finally the options.</p>

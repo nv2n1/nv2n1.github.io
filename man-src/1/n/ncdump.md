@@ -12,11 +12,9 @@ description: "ncdump – Convert netCDF file to text form (CDL)"
 <h2>SYNOPSIS</h2>
 <p> <code></p>
 <dl>
-<dt>
-</dt><dd>ncdump [-chistxw] [-v </code><i>var1,&#8230;</i>] [-b <i>lang</i>] [-f <i>lang</i>] [-l <i>len</i>] [-n <i>name</i>] [-p <i>f_digits[,d_digits]</i>] [-g <i>grp1,&#8230;</i>] <i>file</i><br/>
+<dd>ncdump [-chistxw] [-v </code><i>var1,&#8230;</i>] [-b <i>lang</i>] [-f <i>lang</i>] [-l <i>len</i>] [-n <i>name</i>] [-p <i>f_digits[,d_digits]</i>] [-g <i>grp1,&#8230;</i>] <i>file</i><br/>
  <code></dd>
-<dt>
-</dt><dd>ncdump -k </code><i>file</i></dd></dl>
+<dd>ncdump -k </code><i>file</i></dd></dl>
 <h2>DESCRIPTION</h2>
 <p> The <code>ncdump</code> utility generates a text representation of a specified netCDF file on standard output, optionally excluding some or all of the variable data in the output. The text representation is in a form called CDL (network Common Data form Language) that can be viewed, edited, or serve as input to <code>ncgen</code>, a companion program that can generate a binary netCDF file from a CDL file. Hence <code>ncgen</code> and <code>ncdump</code> can be used as inverses to transform the data representation between binary and text representations. See <code>ncgen</code> documentation for a description of CDL and netCDF representations. </p>
 <p> <code>ncdump</code> may also be used to determine what kind of netCDF file is used (which variant of the netCDF file format) with the -k option. </p>
@@ -26,8 +24,7 @@ description: "ncdump – Convert netCDF file to text form (CDL)"
 <p> <code>ncdump</code> defines a default display format used for each type of netCDF data, but this can be changed if a `C_format&#8217; attribute is defined for a netCDF variable. In this case, <code>ncdump</code> will use the `C_format&#8217; attribute to format each value. For example, if floating-point data for the netCDF variable `Z&#8217; is known to be accurate to only three significant digits, it would be appropriate to use the variable attribute </p>
 <dl>
 <dl>
-<dt>
-</dt><dd>Z:C_format = &quot;%.3g&quot;</dd></dl>
+<dd>Z:C_format = &quot;%.3g&quot;</dd></dl>
 </dl>
 <h2>OPTIONS</h2>
 <dl>
@@ -65,26 +62,22 @@ description: "ncdump – Convert netCDF file to text form (CDL)"
 <p> Look at the structure of the data in the netCDF file `<code>foo.nc</code>&#8216;:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>ncdump -c foo.nc</dd></dl>
+<dd>ncdump -c foo.nc</dd></dl>
 </dl>
 <p> Produce an annotated CDL version of the structure and data in the netCDF file `<code>foo.nc</code>&#8216;, using C-style indexing for the annotations:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>ncdump -b c foo.nc &gt; foo.cdl</dd></dl>
+<dd>ncdump -b c foo.nc &gt; foo.cdl</dd></dl>
 </dl>
 <p> Output data for only the variables `uwind&#8217; and `vwind&#8217; from the netCDF file `<code>foo.nc</code>&#8216;, and show the floating-point data with only three significant digits of precision:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>ncdump -v uwind,vwind -p 3 foo.nc</dd></dl>
+<dd>ncdump -v uwind,vwind -p 3 foo.nc</dd></dl>
 </dl>
 <p> Produce a fully-annotated (one data value per line) listing of the data for the variable `omega&#8217;, using Fortran conventions for indices, and changing the netCDF dataset name in the resulting CDL file to `omega&#8217;:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>ncdump -v omega -f fortran -n omega foo.nc &gt; Z.cdl</dd></dl>
+<dd>ncdump -v omega -f fortran -n omega foo.nc &gt; Z.cdl</dd></dl>
 </dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-ncgen/">ncgen</a></code>(1), <code><a href="/docs/linux/man/3-netcdf/">netcdf</a></code>(3)</p>

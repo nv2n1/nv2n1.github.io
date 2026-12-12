@@ -20,7 +20,7 @@ description: "slasq6.f –"
 <dd>
 <pre> SLASQ6 computes one dqd (shift equal to zero) transform in
  ping-pong form, with protection against underflow and overflow.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>I0</i> </dd>
@@ -54,7 +54,7 @@ description: "slasq6.f –"
 <p><i>DNM2</i> </p>
 <pre> DNM2 is REAL
  d(N0-2).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

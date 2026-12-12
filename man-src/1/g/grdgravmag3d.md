@@ -43,8 +43,7 @@ description: "grdgravmag3d – Compute the gravity effect of a grid by the metho
 <dt><code>-L</code><i>z_obs</i></dt>
 <dd> Sets level of observation [Default = 0]. That is the height (z) at which anomalies are computed.</dd>
 <dt><code>-Q</code>[<code>n</code><i>n_pad</i>]|[<i>pad_dist</i>]|[&lt;w/e/s/n&gt;]</dt>
-<dd>
-</dd><dt><code>Extend the domain of computation with respect to output -R</code> region.</dt>
+<dt><code>Extend the domain of computation with respect to output -R</code> region.</dt>
 <dd> <code>-Qn</code><i>n_pad</i> artificially extends the width of the outer rim of cells to have a fake width of <i>n_pad</i> * dx[/dy]. </dd>
 <p> <code>-Q</code><i>pad_dist</i> extend the region by west-pad, east+pad, etc. </p>
 <p> <code>-Q</code><i>region</i> Same syntax as <code>-R</code>.</p>
@@ -62,15 +61,15 @@ description: "grdgravmag3d – Compute the gravity effect of a grid by the metho
 <dd> Choose the number of processors used in multi-threading (Only available with multi-threading builds). <i>+a</i> Use all available processors. </dd>
 <p> <i>n</i> Use n processors (not more than max available off course). </p>
 <p> <i>-n</i> Use (all &#8211; n) processors.</p>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>GRID DISTANCE UNITS</h2>
 <p> If the grid does not have meter as the horizontal unit, append <code>+u</code><i>unit</i> to the input file name to convert from the specified unit to meter. If your grid is geographic, convert distances to meters by supplying <code>-fg</code> instead.</p>

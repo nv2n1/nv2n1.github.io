@@ -5,6 +5,7 @@ name: "mvl2vcd"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mvl2vcd/"
+description: "mvl2vcd - Coverts MVLSIM AET files to VCD"
 ---
 
 mvl2vcd - Coverts MVLSIM AET files to VCD

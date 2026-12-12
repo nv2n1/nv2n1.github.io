@@ -55,7 +55,7 @@ description: "vfork – create a child process and block parent"
 <h3>Linux notes</h3>
 <p> Fork handlers established using <code>pthread_atfork</code>(3) are not called when a multithreaded program employing the NPTL threading library calls <code>vfork</code>(). Fork handlers are called in this case in a program using the LinuxThreads threading library. (See <code><a href="/docs/linux/man/7-pthreads/">pthreads</a></code>(7) for a description of Linux threading libraries.) </p>
 <p> A call to <code>vfork</code>() is equivalent to calling <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) with <i>flags</i> specified as: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;CLONE_VM | CLONE_VFORK | SIGCHLD</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CLONE_VM | CLONE_VFORK | SIGCHLD</p>
 <h3>History</h3>
 <p> The <code>vfork</code>() system call appeared in 3.0BSD. In 4.4BSD it was made synonymous to <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) but NetBSD introduced it again; see In Linux, it has been equivalent to <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) until 2.2.0-pre6 or so. Since 2.2.0-pre9 (on i386, somewhat later on other architectures) it is an independent system call. Support was added in glibc 2.0.112.</p>
 <h2>BUGS</h2>

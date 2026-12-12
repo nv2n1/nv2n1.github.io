@@ -5,6 +5,7 @@ name: "perlunifaq"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlunifaq/"
+description: "perlunifaq - Perl Unicode FAQ"
 ---
 
 perlunifaq - Perl Unicode FAQ 
@@ -229,10 +230,6 @@ print{$barfh} $_ while&lt;$foofh&gt;;
 
 
 <dt><a HREF="#lbAU">INTERNALS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBB">AUTHOR</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBC">SEE ALSO</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbBB">AUTHOR</a>
+</dt><dt><a HREF="#lbBC">SEE ALSO</a>
+</dt></dl>

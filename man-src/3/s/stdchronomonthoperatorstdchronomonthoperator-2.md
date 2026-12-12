@@ -4,6 +4,7 @@ name: "stdchronomonthoperatorstdchronomonthoperator-2"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronomonthoperatorstdchronomonthoperator-2/"
+description: "std::chrono::month::operator+=,std::chrono::month::operator-= - std::chrono::month::operator+=,std::chrono::month::operator-="
 ---
 
 std::chrono::month::operator+=,std::chrono::month::operator-= - std::chrono::month::operator+=,std::chrono::month::operator-=
@@ -38,6 +39,6 @@ operator++ increments or decrements the month
 operator++(int) <i>(public member function)</i> 
 operator-- 
 operator--(int) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;performs arithmetic on months 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;performs arithmetic on months 
 operator+ <i>(function)</i> 
 operator- 

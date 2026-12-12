@@ -14,55 +14,55 @@ description: "namazu – a search program of Namazu"
 <h2>DESCRIPTION</h2>
 <p> namazu 2.0.19, a search program of Namazu.</p>
 <dl>
-<dt><code>-n</code>, <code>&#8211;max</code>=<i>NUM</i></dt>
+<dt><code>-n</code>, <code>--max</code>=<i>NUM</i></dt>
 <dd> set the number of documents shown to NUM.</dd>
-<dt><code>-w</code>, <code>&#8211;whence</code>=<i>NUM</i></dt>
+<dt><code>-w</code>, <code>--whence</code>=<i>NUM</i></dt>
 <dd> set the first number of documents shown to NUM.</dd>
-<dt><code>-l</code>, <code>&#8211;list</code></dt>
+<dt><code>-l</code>, <code>--list</code></dt>
 <dd> print the results by listing the format.</dd>
-<dt><code>-s</code>, <code>&#8211;short</code></dt>
+<dt><code>-s</code>, <code>--short</code></dt>
 <dd> print the results in a short format.</dd>
-<dt><code>&#8211;result</code>=<i>EXT</i></dt>
+<dt><code>--result</code>=<i>EXT</i></dt>
 <dd> set NMZ.result.EXT for printing the results.</dd>
-<dt><code>&#8211;late</code></dt>
+<dt><code>--late</code></dt>
 <dd> sort the documents in late order.</dd>
-<dt><code>&#8211;early</code></dt>
+<dt><code>--early</code></dt>
 <dd> sort the documents in early order.</dd>
-<dt><code>&#8211;sort</code>=<i>METHOD</i></dt>
+<dt><code>--sort</code>=<i>METHOD</i></dt>
 <dd> set a sort METHOD (score, date, field:name)</dd>
-<dt><code>&#8211;ascending</code></dt>
+<dt><code>--ascending</code></dt>
 <dd> sort in ascending order (default: descending)</dd>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
+<dt><code>-a</code>, <code>--all</code></dt>
 <dd> print all results.</dd>
-<dt><code>-c</code>, <code>&#8211;count</code></dt>
+<dt><code>-c</code>, <code>--count</code></dt>
 <dd> print only the number of hits.</dd>
-<dt><code>-h</code>, <code>&#8211;html</code></dt>
+<dt><code>-h</code>, <code>--html</code></dt>
 <dd> print in HTML format.</dd>
-<dt><code>-r</code>, <code>&#8211;no-references</code></dt>
+<dt><code>-r</code>, <code>--no-references</code></dt>
 <dd> do not display the reference hit counts.</dd>
-<dt><code>-H</code>, <code>&#8211;page</code></dt>
+<dt><code>-H</code>, <code>--page</code></dt>
 <dd> print the links of further results. (This is nearly meaningless)</dd>
-<dt><code>-F</code>, <code>&#8211;form</code></dt>
+<dt><code>-F</code>, <code>--form</code></dt>
 <dd> force to print the &lt;form&gt; &#8230; &lt;/form&gt; region.</dd>
-<dt><code>-R</code>, <code>&#8211;no-replace</code></dt>
+<dt><code>-R</code>, <code>--no-replace</code></dt>
 <dd> do not replace the URI string.</dd>
-<dt><code>-U</code>, <code>&#8211;no-decode-uri</code></dt>
+<dt><code>-U</code>, <code>--no-decode-uri</code></dt>
 <dd> do not decode the URI when printing in a plain format.</dd>
-<dt><code>-o</code>, <code>&#8211;output</code>=<i>FILE</i></dt>
+<dt><code>-o</code>, <code>--output</code>=<i>FILE</i></dt>
 <dd> set the output file name to FILE.</dd>
-<dt><code>-f</code>, <code>&#8211;config</code>=<i>FILE</i></dt>
+<dt><code>-f</code>, <code>--config</code>=<i>FILE</i></dt>
 <dd> set the config file name to FILE.</dd>
-<dt><code>-C</code>, <code>&#8211;show-config</code></dt>
+<dt><code>-C</code>, <code>--show-config</code></dt>
 <dd> print the current configuration.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> do not display extra messages except search results.</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> be in debug mode.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> show the namazu version and exit.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> show this help and exit.</dd>
-<dt><code>&#8211;norc</code></dt>
+<dt><code>--norc</code></dt>
 <dd> do not read the personal initialization files.</dd>
 <dt><code>&#8212;</code></dt>
 <dd> Terminate option list.</dd></dl>

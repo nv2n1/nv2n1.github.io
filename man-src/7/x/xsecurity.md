@@ -10,7 +10,7 @@ description: "Xsecurity – X display access control"
 <p>Xsecurity &#8211; X display access control</p>
 <h2>Overview</h2>
 <p>X provides mechanism for implementing many access control systems. The sample implementation includes five mechanisms: </p>
-<pre><br>
+<pre><br/>
  Host Access Simple host-based access control.
  MIT-MAGIC-COOKIE-1 Shared plain-text &quot;cookies&quot;.
  XDM-AUTHORIZATION-1 Secure DES based private-keys.
@@ -50,7 +50,7 @@ description: "Xsecurity – X display access control"
 <dd>This system needs a string representation of the principal which identifies the associated X server. This information is used to encrypt the client&#8217;s authority information when it is sent to the X server. When <i>xdm</i> starts the X server, it uses the root principal for the machine on which it is running (unix.<i>hostname</i>@<i>domain</i>, e.g., &quot;unix.expire.lcs.mit.edu [at] our.domain.edu&quot;). Putting the correct principal name in the <i>.Xauthority</i> file causes Xlib to generate the appropriate authorization information using the secure RPC library.</dd></dl>
 <h2>Server Interpreted Access Types</h2>
 <p>The sample implementation includes several Server Interpreted mechanisms: </p>
-<pre><br>
+<pre><br/>
  IPv6 IPv6 literal addresses
  hostname Network host name
  localuser Local connection user id

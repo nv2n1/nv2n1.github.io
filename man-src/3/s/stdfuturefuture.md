@@ -4,6 +4,7 @@ name: "stdfuturefuture"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfuturefuture/"
+description: "std::future<T>::~future - std::future<T>::~future"
 ---
 
 std::future&lt;T&gt;::~future - std::future&lt;T&gt;::~future

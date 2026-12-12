@@ -57,8 +57,8 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;File write time is Tue Mar 31 19:47:04 2015 </p>
-<p>&nbsp;<wbr>&nbsp;File write time is Tue Mar 31 20:47:04 2015</p>
+<p>&nbsp;&nbsp;File write time is Tue Mar 31 19:47:04 2015 </p>
+<p>&nbsp;&nbsp;File write time is Tue Mar 31 20:47:04 2015</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;represents file time values<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;represents file time values<br/>
 file_time_type <i>(typedef)</i> </p>

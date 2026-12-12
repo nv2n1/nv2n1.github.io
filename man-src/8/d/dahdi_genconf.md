@@ -4,6 +4,7 @@ name: "dahdi_genconf"
 section: "8"
 letter: "d"
 url: "/docs/linux/man/8-dahdi_genconf/"
+description: "dahdi_genconf - Generate configuration for dahdi channels."
 ---
 
 dahdi_genconf - Generate configuration for dahdi channels.

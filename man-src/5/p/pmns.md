@@ -59,7 +59,7 @@ description: "pmns – the performance metrics name space"
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>0&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>reserved
 </td>
 </tr>
@@ -69,7 +69,7 @@ description: "pmns – the performance metrics name space"
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>1-31&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>1-31&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>PMDAs from the PCP base product
 </td>
 </tr>
@@ -79,7 +79,7 @@ description: "pmns – the performance metrics name space"
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>32-39&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>32-39&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Oracle
 </td>
 </tr>
@@ -89,7 +89,7 @@ description: "pmns – the performance metrics name space"
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>40-47&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>40-47&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Sybase
 </td>
 </tr>
@@ -99,7 +99,7 @@ description: "pmns – the performance metrics name space"
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>48-55&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>48-55&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Informix
 </td>
 </tr>
@@ -109,7 +109,7 @@ description: "pmns – the performance metrics name space"
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>56-58&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>56-58&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>SNMP Gateway PMDA
 </td>
 </tr>
@@ -119,7 +119,7 @@ description: "pmns – the performance metrics name space"
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>59-63&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>59-63&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Linux PMDAs
 </td>
 </tr>
@@ -129,7 +129,7 @@ description: "pmns – the performance metrics name space"
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>64-69&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>64-69&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>ISV PMDAs
 </td>
 </tr>
@@ -139,7 +139,7 @@ description: "pmns – the performance metrics name space"
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>70-128&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>70-128&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>more PMDAs from the PCP base product
 </td>
 </tr>
@@ -149,7 +149,7 @@ description: "pmns – the performance metrics name space"
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>129-510&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>129-510&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>End-user PMDAs and demo PMDAs
 </td>
 </tr>
@@ -159,7 +159,7 @@ description: "pmns – the performance metrics name space"
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>511&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>511&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>RESERVED
 </td>
 </tr>

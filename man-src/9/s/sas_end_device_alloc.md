@@ -13,8 +13,7 @@ description: "sas_end_device_alloc – allocate an rphy for an end device"
 <h2>Arguments</h2>
 <p><i>parent</i></p>
 <dl>
-<dd>
-</dd><dd>which port</dd></dl>
+<dd>which port</dd></dl>
 <h2>Description</h2>
 <p>Allocates an SAS remote PHY structure, connected to <i>parent</i>.</p>
 <h2>Return</h2>

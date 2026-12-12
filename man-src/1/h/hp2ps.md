@@ -35,8 +35,7 @@ description: "hp2ps – convert a heap profile to a POSTSCRIPT graph"
 <h2>INPUT FORMAT</h2>
 <p> The format of a heap profile is best described by example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 JOB &quot;a.out -p&quot;
 DATE &quot;Fri Apr 17 11:43:45 1992&quot;

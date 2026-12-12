@@ -33,7 +33,7 @@ description: "gnutls_x509_crt_get_authority_key_gn_serial – API function"
 <h2>DESCRIPTION</h2>
 <p> This function will return the X.509 authority key identifier when stored as a general name (authorityCertIssuer) and serial number. </p>
 <p> Because more than one general names might be stored<br/>
-&nbsp;<wbr><i>seq</i>&nbsp;<wbr>can be used as a counter to request them all until&nbsp;<wbr> <code>GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE</code> is returned.</p>
+&nbsp;<i>seq</i>&nbsp;can be used as a counter to request them all until&nbsp; <code>GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE</code> is returned.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, <code>GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE</code> if the extension is not present, otherwise a negative error value.</p>
 <h2>SINCE</h2>

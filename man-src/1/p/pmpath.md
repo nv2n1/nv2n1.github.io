@@ -5,6 +5,7 @@ name: "pmpath"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pmpath/"
+description: "pmpath - show full path to a perl module"
 ---
 
 pmpath - show full path to a perl module 

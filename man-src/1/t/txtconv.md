@@ -10,7 +10,7 @@ description: "txtconv – A tool to apply TECkit mappings to convert the encodin
 
 <p> txtconv &#8211; A tool to apply TECkit mappings to convert the encoding of a plain text file </p>
 <h2>SYNOPSIS</h2>
-<p> <code>txtconv</code> <i>,-i inFile -o outFile /</i>[<i>,-t tecFile/</i>] [<i>,-r/</i>] [<i>,-if inForm/</i>] [<i>,-of outForm/</i>] [<i>,-nobom/</i>] [<i>,-nf/</i>[<i>,cd/</i>]] [<i>,-u n/</i>]</p>
+<p> <code>txtconv</code> <i>-i inFile -o outFile </i>[<i>-t tecFile</i>] [<i>-r</i>] [<i>-if inForm</i>] [<i>-of outForm</i>] [<i>-nobom</i>] [<i>-nf</i>[<i>cd</i>]] [<i>-u n</i>]</p>
 <h2>OPTIONS</h2>
 <p> <code>Required arguments:</code></p>
 <dl>
@@ -34,11 +34,9 @@ description: "txtconv – A tool to apply TECkit mappings to convert the encodin
 <dd> apply NFC or NFD normalization to Unicode output</dd>
 <dt><code>-u</code> &lt;n&gt;</dt>
 <dd> handling of unmappable input:</dd>
-<dt>
-</dt><dd> &bull; 0 = use replacement character .IP &bull; 1 = use replacement but generate warning .IP &bull; 2 = stop conversion</dd></dl>
+<dd> &bull; 0 = use replacement character .IP &bull; 1 = use replacement but generate warning .IP &bull; 2 = stop conversion</dd></dl>
 <p> <code>Encoding forms:</code></p>
 <dl>
-<dt>
-</dt><dd> bytes utf8 utf16be utf16le utf16 utf32be utf32le utf32</dd></dl>
+<dd> bytes utf8 utf16be utf16le utf16 utf32be utf32le utf32</dd></dl>
 <h2>Further Information</h2>
 <p> For further information see the document TECkit_Tools.pdf. On a Debian system, this can be found in /usr/share/doc/teckit. </p>

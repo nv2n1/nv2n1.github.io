@@ -8,12 +8,12 @@ url: "/docs/linux/man/8-reconstruct/"
 description: "reconstruct – reconstruct mailboxes"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>reconstruct &#8211; reconstruct mailboxes</p>
 <h2>Synopsis</h2>
 <p><code>reconstruct</code> [ <code>-C</code> <i>config-file</i> ] [ <code>-p</code> <i>partition</i> ] [ <code>-x</code> ] [ <code>-r</code> ] [ <code>-f</code> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[ <code>-k </code> ] [ <code>-s</code> ] [ <code>-g</code> ] [ <code>-G</code> ] [ <code>-R</code> ] [ <code>-o</code> ] [ <code>-O</code> ] <i>mailbox</i>&#8230; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ <code>-k </code> ] [ <code>-s</code> ] [ <code>-g</code> ] [ <code>-G</code> ] [ <code>-R</code> ] [ <code>-o</code> ] [ <code>-O</code> ] <i>mailbox</i>&#8230; </p>
 <p> <code>reconstruct</code> [ <code>-C</code> <i>config-file</i> ] <code>-m</code></p>
 <h2>Description</h2>
 <p><i>Reconstruct</i> rebuilds one or more IMAP mailboxes. When invoked with the <code>-m</code> switch, it rebuilds the master mailboxes file. It can be used to recover from almost any sort of data corruption. </p>
@@ -57,4 +57,4 @@ description: "reconstruct – reconstruct mailboxes"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>

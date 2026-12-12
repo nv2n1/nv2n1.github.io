@@ -4,6 +4,7 @@ name: "dpkgbuildoptions"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgbuildoptions/"
+description: "Dpkg::BuildOptions - parse and update build options"
 ---
 
 Dpkg::BuildOptions - parse and update build options 

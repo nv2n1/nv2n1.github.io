@@ -4,6 +4,7 @@ name: "ncl_fitgrid_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_fitgrid_params/"
+description: "fitgrid_params - This document briefly describes all the internal parameters of Fitgrid."
 ---
 
 fitgrid_params - This document briefly describes all the internal parameters of Fitgrid. 

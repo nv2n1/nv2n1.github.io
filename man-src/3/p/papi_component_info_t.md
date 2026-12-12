@@ -106,7 +106,7 @@ description: "PAPI_component_info_t –"
 <p>Performance interrupts happen precisely</p>
 <h3>char PAPI_component_info_t::short_name[64]</h3>
 <pre> Short name of component,</pre>
-<p>&nbsp;<wbr>to be prepended to event names&nbsp;<wbr></p>
+<p>&nbsp;to be prepended to event names&nbsp;</p>
 <h3>char PAPI_component_info_t::support_version[64]</h3>
 <p>Version of the support library</p>
 <h3>char PAPI_component_info_t::version[64]</h3>

@@ -14,14 +14,12 @@ description: "vpBoxFilter, vpLinearFilter, vpBicubicFilter, vpGaussianFilter –
 <p> vpResult</p>
 <dl>
 <dt> <code>vpBoxFilter(</code><i>num_taps, num_phases, weights, weights_bytes</i><code>)</code></dt>
-<dd>
-</dd><dd>int <i>num_taps, num_phases</i>;</dd>
+<dd>int <i>num_taps, num_phases</i>;</dd>
 <dd>float *<i>weights</i>;</dd>
 <dd>int <i>weights_bytes</i>;  vpResult</dd>
 <dl>
 <dt> <code>vpLinearFilter(</code><i>num_taps, num_phases, weights, weights_bytes</i><code>)</code></dt>
-<dd>
-</dd><dd>int <i>num_taps, num_phases</i>;</dd>
+<dd>int <i>num_taps, num_phases</i>;</dd>
 <dd>float *<i>weights</i>;</dd>
 <dd>int <i>weights_bytes</i>;  vpResult</dd>
 <dl>

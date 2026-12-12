@@ -59,7 +59,7 @@ description: "XMLTV::Configure::Writer – Configuration file writer for XMLTV g
  [ 'Anva.ndarnamn hos DataDirect', 'sv' ] ],
  default =&gt; &quot;&quot;,
  } );</pre>
-<p>To add a constant use &#8216;constant&#8217; key: <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>If constant value is empty then revert to &#8216;ask&#8217; procedure.</p>
+<p>To add a constant use &#8216;constant&#8217; key: <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>If constant value is empty then revert to &#8216;ask&#8217; procedure.</p>
 <pre> $writer-&gt;write_string( {
  id =&gt; 'version', 
  title =&gt; [ [ 'Version number', 'en' ] ],

@@ -66,15 +66,12 @@ virt - sparsify[--options] indisk outdisk virt - sparsify[--options]-- in - plac
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help.</dd>
-<dt><code>&#8211;check-tmpdir ignore</code></dt>
-<dd>
-</dd><dt><code>&#8211;check-tmpdir continue</code></dt>
-<dd>
-</dd><dt><code>&#8211;check-tmpdir warn</code></dt>
-<dd>
-</dd><dt><code>&#8211;check-tmpdir fail</code></dt>
+<dt><code>--check-tmpdir ignore</code></dt>
+<dt><code>--check-tmpdir continue</code></dt>
+<dt><code>--check-tmpdir warn</code></dt>
+<dt><code>--check-tmpdir fail</code></dt>
 <dd> Check if &#8220;TMPDIR&#8221; or <i>&#8211;tmp</i> directory has enough space to complete the operation. This is just an estimate. </dd>
 <p> If the check indicates a problem, then you can either:</p>
 <dl>
@@ -89,45 +86,39 @@ virt - sparsify[--options] indisk outdisk virt - sparsify[--options]-- in - plac
 <dd> <code>fail</code> and exit.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
-<p> You cannot use this option and <i>&#8211;in-place</i> together.</dd></dl>
-<dt><code>&#8211;colors</code></dt>
 <dd>
-</dd><dt><code>&#8211;colours</code></dt>
+<p> You cannot use this option and <i>&#8211;in-place</i> together.</dd></dl>
+<dt><code>--colors</code></dt>
+<dt><code>--colours</code></dt>
 <dd> Use ANSI colour sequences to colourize messages. This is the default when the output is a tty. If the output of the program is redirected to a file, ANSI colour sequences are disabled unless you use this option.</dd>
-<dt><code>&#8211;compress</code></dt>
+<dt><code>--compress</code></dt>
 <dd> Compress the output file. This <i>only</i> works if the output format is <tt>&quot;qcow2&quot;</tt>. </dd>
 <p> You cannot use this option and <i>&#8211;in-place</i> together.</p>
-<dt><code>&#8211;convert</code> raw</dt>
-<dd>
-</dd><dt><code>&#8211;convert</code> qcow2</dt>
-<dd>
-</dd><dt><code>&#8211;convert</code> [other formats]</dt>
+<dt><code>--convert</code> raw</dt>
+<dt><code>--convert</code> qcow2</dt>
+<dt><code>--convert</code> [other formats]</dt>
 <dd> Use <tt>&quot;output-format&quot;</tt> as the format for the destination image. If this is not specified, then the input format is used. </dd>
 <p> Supported and known-working output formats are: <tt>&quot;raw&quot;</tt>, <tt>&quot;qcow2&quot;</tt>, <tt>&quot;vdi&quot;</tt>. </p>
 <p> You can also use any format supported by the <i><a href="/docs/linux/man/1-qemu-img/">qemu-img</a></i>(1) program, eg. <tt>&quot;vmdk&quot;</tt>, but support for other formats is reliant on qemu. </p>
 <p> Specifying the <i>&#8211;convert</i> option is usually a good idea, because then virt-sparsify doesn&#8217;t need to try to guess the input format. </p>
 <p> For fine-tuning the output format, see: <i>&#8211;compress</i>, <i>-o</i>. </p>
 <p> You cannot use this option and <i>&#8211;in-place</i> together.</p>
-<dt><code>&#8211;debug-gc</code></dt>
+<dt><code>--debug-gc</code></dt>
 <dd> Debug garbage collection and memory allocation. This is only useful when debugging memory problems in virt-sparsify or the OCaml libguestfs bindings.</dd>
-<dt><code>&#8211;format</code> raw</dt>
-<dd>
-</dd><dt><code>&#8211;format</code> qcow2</dt>
+<dt><code>--format</code> raw</dt>
+<dt><code>--format</code> qcow2</dt>
 <dd> Specify the format of the input disk image. If this flag is not given then it is auto-detected from the image itself. </dd>
 <p> If working with untrusted raw-format guest disk images, you should ensure the format is always specified.</p>
-<dt><code>&#8211;ignore</code> filesystem</dt>
-<dd>
-</dd><dt><code>&#8211;ignore</code> volgroup</dt>
+<dt><code>--ignore</code> filesystem</dt>
+<dt><code>--ignore</code> volgroup</dt>
 <dd> Ignore the named filesystem. </dd>
 <p> When not using <i>&#8211;in-place</i>: Free space on the filesystem will not be zeroed, but existing blocks of zeroes will still be sparsified. </p>
 <p> When using <i>&#8211;in-place</i>, the filesystem is ignored completely. </p>
 <p> In the second form, this ignores the named volume group. Use the volume group name without the <i>/dev/</i> prefix, eg. <i>&#8211;ignore vg_foo</i> </p>
 <p> You can give this option multiple times.</p>
-<dt><code>&#8211;in-place</code></dt>
+<dt><code>--in-place</code></dt>
 <dd> Do in-place sparsification instead of copying sparsification. See &#8220;IN-PLACE SPARSIFICATION&#8221; below.</dd>
-<dt><code>&#8211;machine-readable</code></dt>
+<dt><code>--machine-readable</code></dt>
 <dd> This option is used to make the output more machine friendly when being parsed by other programs. See &#8220;MACHINE READABLE OUTPUT&#8221; below.</dd>
 <dt><code>-o</code> option[,option,&#8230;]</dt>
 <dd> Pass <i>-o</i> option(s) to the <i><a href="/docs/linux/man/1-qemu-img/">qemu-img</a></i>(1) command to fine-tune the output format. Options available depend on the output format (see <i>&#8211;convert</i>) and the installed version of the qemu-img program. </dd>
@@ -138,17 +129,15 @@ virt - sparsify[--options] indisk outdisk virt - sparsify[--options]-- in - plac
 </pre>
 <p> You cannot use this option and <i>&#8211;in-place</i> together.</p>
 <dt><code>-q</code></dt>
-<dd>
-</dd><dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> This disables progress bars and other unnecessary output.</dd>
-<dt><code>&#8211;tmp</code> block_device</dt>
-<dd>
-</dd><dt><code>&#8211;tmp</code> dir</dt>
+<dt><code>--tmp</code> block_device</dt>
+<dt><code>--tmp</code> dir</dt>
 <dd> In copying mode only, use the named device or directory as the location of the temporary overlay (see also &#8220;TMPDIR&#8221; below). </dd>
 <p> If the parameter given is a block device, then the block device is written to directly. <code>Note this erases the existing contents of the block device</code>. </p>
 <p> If the parameter is a directory, then this is the same as setting the &#8220;TMPDIR&#8221; environment variable. </p>
 <p> You cannot use this option and <i>&#8211;in-place</i> together.</p>
-<dt><code>&#8211;tmp</code> prebuilt:file</dt>
+<dt><code>--tmp</code> prebuilt:file</dt>
 <dd> In copying mode only, the specialized option <i>&#8211;tmp prebuilt:file</i> (where <tt>&quot;prebuilt:&quot;</tt> is a literal string) causes virt-sparsify to use the qcow2 <tt>&quot;file&quot;</tt> as temporary space.</dd>
 <dl>
 <dl>
@@ -160,22 +149,18 @@ virt - sparsify[--options] indisk outdisk virt - sparsify[--options]-- in - plac
 <dd> Virt-sparsify does not delete the file.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This option is used by oVirt which requires a specially formatted temporary file.</dd></dl>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enable verbose messages for debugging.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version number and exit.</dd>
 <dt><code>-x</code></dt>
 <dd> Enable tracing of libguestfs API calls.</dd>
-<dt><code>&#8211;zero</code> partition</dt>
-<dd>
-</dd><dt><code>&#8211;zero</code> logvol</dt>
+<dt><code>--zero</code> partition</dt>
+<dt><code>--zero</code> logvol</dt>
 <dd> Zero the contents of the named partition or logical volume in the guest. All data on the device is lost, but sparsification is excellent! You can give this option multiple times.</dd></dl>
 <h2>IN-PLACE SPARSIFICATION</h2>
 <p> Since virt-sparsify ≥ 1.26, the tool is able to do in-place sparsification (instead of copying from an input disk to an output disk). This is more efficient. It is not able to recover quite as much space as copying sparsification. </p>

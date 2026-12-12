@@ -13,8 +13,7 @@ description: "dev_alloc_name – allocate a name for a device"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device</dd></dl>
+<dd>device</dd></dl>
 <p> <i>name</i></p>
 <dl>
 <dd>name format string</dd></dl>

@@ -57,49 +57,41 @@ virt - make - fs[--options] input.tar output.img virt - make - fs[--options] inp
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display brief help.</dd>
-<dt><code>&#8211;floppy</code></dt>
+<dt><code>--floppy</code></dt>
 <dd> Create a virtual floppy disk. </dd>
 <p> Currently this preselects the size (1440K), partition type (MBR) and filesystem type (VFAT). In future it may also choose the geometry.</p>
-<dt><code>&#8211;size=&lt;N&gt;</code></dt>
-<dd>
-</dd><dt><code>&#8211;size=+&lt;N&gt;</code></dt>
-<dd>
-</dd><dt><code>-s &lt;N&gt;</code></dt>
-<dd>
-</dd><dt><code>-s +&lt;N&gt;</code></dt>
+<dt><code>--size=&lt;N&gt;</code></dt>
+<dt><code>--size=+&lt;N&gt;</code></dt>
+<dt><code>-s &lt;N&gt;</code></dt>
+<dt><code>-s +&lt;N&gt;</code></dt>
 <dd> Use the <i>&#8211;size</i> (or <i>-s</i>) option to choose the size of the output image. </dd>
 <p> If this option is <i>not</i> given, then the output image will be just large enough to contain all the files, with not much wasted space. </p>
 <p> To choose a fixed size output disk, specify an absolute number followed by b/K/M/G/T/P/E to mean bytes, Kilobytes, Megabytes, Gigabytes, Terabytes, Petabytes or Exabytes. This must be large enough to contain all the input files, else you will get an error. </p>
 <p> To leave extra space, specify <tt>&quot;+&quot;</tt> (plus sign) and a number followed by b/K/M/G/T/P/E to mean bytes, Kilobytes, Megabytes, Gigabytes, Terabytes, Petabytes or Exabytes. For example: <i>&#8211;size=+200M</i> means enough space for the input files, and (approximately) an extra 200 MB free space. </p>
 <p> Note that virt-make-fs estimates free space, and therefore will not produce filesystems containing precisely the free space requested. (It is much more expensive and time-consuming to produce a filesystem which has precisely the desired free space).</p>
-<dt><code>&#8211;format=&lt;fmt&gt;</code></dt>
-<dd>
-</dd><dt><code>-F &lt;fmt&gt;</code></dt>
+<dt><code>--format=&lt;fmt&gt;</code></dt>
+<dt><code>-F &lt;fmt&gt;</code></dt>
 <dd> Choose the output disk image format. </dd>
 <p> The default is <tt>&quot;raw&quot;</tt> (raw sparse disk image).</p>
-<dt><code>&#8211;type=&lt;fs&gt;</code></dt>
-<dd>
-</dd><dt><code>-t &lt;fs&gt;</code></dt>
+<dt><code>--type=&lt;fs&gt;</code></dt>
+<dt><code>-t &lt;fs&gt;</code></dt>
 <dd> Choose the output filesystem type. </dd>
 <p> The default is <tt>&quot;ext2&quot;</tt>. </p>
 <p> Any filesystem which is supported read-write by libguestfs can be used here.</p>
-<dt><code>&#8211;label=&lt;</code><code>LABEL</code><code>&gt;</code></dt>
+<dt><code>--label=&lt;</code><code>LABEL</code><code>&gt;</code></dt>
 <dd> Set the filesystem label.</dd>
-<dt><code>&#8211;partition</code></dt>
-<dd>
-</dd><dt><code>&#8211;partition=&lt;parttype&gt;</code></dt>
+<dt><code>--partition</code></dt>
+<dt><code>--partition=&lt;parttype&gt;</code></dt>
 <dd> If specified, this flag adds an MBR partition table to the output disk image. </dd>
 <p> You can change the partition table type, eg. <i>&#8211;partition=gpt</i> for large disks. </p>
 <p> For MBR, virt-make-fs sets the partition type byte automatically.</p>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enable debugging information.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version number and exit.</dd>
 <dt><code>-x</code></dt>
 <dd> Enable libguestfs trace.</dd></dl>

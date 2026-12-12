@@ -4,6 +4,7 @@ name: "ncl_nggetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nggetc/"
+description: "NGGETC - Used to retrieve the current value of a specified internal parameter."
 ---
 
 NGGETC - Used to retrieve the current value of a specified internal parameter. 

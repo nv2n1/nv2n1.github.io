@@ -4,6 +4,7 @@ name: "stdmessagesmessages"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmessagesmessages/"
+description: "std::messages<CharT>::~messages - std::messages<CharT>::~messages"
 ---
 
 std::messages&lt;CharT&gt;::~messages - std::messages&lt;CharT&gt;::~messages

@@ -10,16 +10,16 @@ description: "mtx-timing – ConTeXt Timing Tools"
 
 <p>&nbsp;mtx-timing &#8211; ConTeXt Timing Tools </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script timing [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script timing [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>ConTeXt Timing Tools</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;xhtml</code></dt>
+<dt><code>--xhtml</code></dt>
 <dd> make xhtml file</dd>
-<dt><code>&#8211;launch</code></dt>
+<dt><code>--launch</code></dt>
 <dd> launch after conversion</dd>
-<dt><code>&#8211;remove</code></dt>
+<dt><code>--remove</code></dt>
 <dd> remove after launching</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

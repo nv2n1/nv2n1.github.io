@@ -4,6 +4,7 @@ name: "ncl_softfill"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_softfill/"
+description: "Softfill - Fills a polygonal subset of the plotter frame."
 ---
 
 Softfill - Fills a polygonal subset of the plotter frame.

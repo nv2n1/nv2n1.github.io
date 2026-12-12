@@ -4,6 +4,7 @@ name: "stdcalloc"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcalloc/"
+description: "std::calloc - std::calloc"
 ---
 
 std::calloc - std::calloc
@@ -19,8 +20,8 @@ The following functions are required to be thread-safe:
 * The library versions of operator_new and operator_delete 
 * User replacement versions of global operator_new and operator_delete 
 * std::calloc, std::malloc, std::realloc <i>(since C++11)</i> 
-&nbsp;<wbr>&nbsp;, std::aligned_alloc 
-&nbsp;<wbr>&nbsp;<i>(since C++17)</i>, std::free 
+&nbsp;&nbsp;, std::aligned_alloc 
+&nbsp;&nbsp;<i>(since C++17)</i>, std::free 
 Calls to these functions that allocate or deallocate a particular unit of storage occur in a single total order, and each such deallocation call happens-before the next allocation (if any) in this order. 
 
 <h2>Parameters</h2>
@@ -68,10 +69,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;p2[0] == 0 
-&nbsp;<wbr>&nbsp;p2[1] == 0 
-&nbsp;<wbr>&nbsp;p2[2] == 0 
-&nbsp;<wbr>&nbsp;p2[3] == 0
+&nbsp;&nbsp;p2[0] == 0 
+&nbsp;&nbsp;p2[1] == 0 
+&nbsp;&nbsp;p2[2] == 0 
+&nbsp;&nbsp;p2[3] == 0
 
 <h2>See also</h2>
 

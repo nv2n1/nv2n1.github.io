@@ -25,11 +25,11 @@ description: "pmdamysql – MySQL database PMDA"
 <dt>&bull;</dt>
 <dd> database username</dd></dl>
 <p> Once this is setup, you can access the names and values for the mysql performance metrics by doing the following as root: </p>
-<p>#&nbsp;<wbr>cd&nbsp;<wbr>$PCP_PMDAS_DIR/mysql </p>
-<p>#&nbsp;<wbr>./Install </p>
+<p>#&nbsp;cd&nbsp;$PCP_PMDAS_DIR/mysql </p>
+<p>#&nbsp;./Install </p>
 <p> To uninstall, do the following as root: </p>
-<p>#&nbsp;<wbr>cd&nbsp;<wbr>$PCP_PMDAS_DIR/mysql </p>
-<p>#&nbsp;<wbr>./Remove </p>
+<p>#&nbsp;cd&nbsp;$PCP_PMDAS_DIR/mysql </p>
+<p>#&nbsp;./Remove </p>
 <p> <code>pmdamysql</code> is launched by <i><a href="/docs/linux/man/1-pmcd/">pmcd</a></i>(1) and should never be executed directly. The Install and Remove scripts notify <i><a href="/docs/linux/man/1-pmcd/">pmcd</a></i>(1) when the agent is installed or removed.</p>
 <h2>Binary Status values in text</h2>
 <p> Some of the status values are in the form of YES/NO or ON/OFF. </p>

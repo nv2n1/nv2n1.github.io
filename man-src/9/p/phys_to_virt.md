@@ -13,8 +13,7 @@ description: "phys_to_virt – map physical address to virtual"
 <h2>Arguments</h2>
 <p><i>address</i></p>
 <dl>
-<dd>
-</dd><dd>address to remap</dd></dl>
+<dd>address to remap</dd></dl>
 <h2>Description</h2>
 <p>The returned virtual address is a current CPU mapping for the memory address given. It is only valid to use this function on addresses that have a kernel mapping </p>
 <p> This function does not handle bus mappings for DMA transfers. In almost all conceivable cases a device driver should not be using this function</p>

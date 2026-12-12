@@ -5,6 +5,7 @@ name: "certmaster-request"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-certmaster-request/"
+description: "certmaster-request -- requests SSL certs from a certmaster Fedora Unified Network Controller."
 ---
 
 certmaster-request -- requests SSL certs from a certmaster Fedora Unified Network Controller. 

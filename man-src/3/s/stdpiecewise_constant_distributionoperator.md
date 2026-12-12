@@ -4,6 +4,7 @@ name: "stdpiecewise_constant_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpiecewise_constant_distributionoperator/"
+description: "std::piecewise_constant_distribution<RealType>::operator() - std::piecewise_constant_distribution<RealType>::operator()"
 ---
 
 std::piecewise_constant_distribution&lt;RealType&gt;::operator() - std::piecewise_constant_distribution&lt;RealType&gt;::operator()

@@ -26,8 +26,8 @@ description: "RDMA-NDD – RDMA device Node Description update daemon"
 <p> [Service] Environment=&quot;RDMA_NDD_ND_FORMAT=%%h&quot; </p>
 <p> NOTE: Systemd requires an extra &#8216;%&#8217;.</p>
 <h2>Options</h2>
-<p><code>-f, &#8211;foreground</code> Run in the foreground instead of as a daemon </p>
-<p> <code>-d, &#8211;debugging</code> Log additional debugging information to syslog</p>
+<p><code>-f, --foreground</code> Run in the foreground instead of as a daemon </p>
+<p> <code>-d, --debugging</code> Log additional debugging information to syslog</p>
 <h2>Author</h2>
 <dl>
 <dt><code>Ira Weiny</code></dt>

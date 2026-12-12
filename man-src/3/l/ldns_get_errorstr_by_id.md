@@ -13,7 +13,7 @@ description: "ldns_get_errorstr_by_id"
 <p> #include &lt;stdint.h&gt;<br/>
  #include &lt;stdbool.h&gt; </p>
 <p> #include &lt;ldns/ldns.h&gt; </p>
-<p>&nbsp;<wbr>ldns_get_errorstr_by_id(); </p>
+<p>&nbsp;ldns_get_errorstr_by_id(); </p>
 <h2>DESCRIPTION</h2>
 <dl>
 <dt> <i>ldns_get_errorstr_by_id</i>()</dt></dl>

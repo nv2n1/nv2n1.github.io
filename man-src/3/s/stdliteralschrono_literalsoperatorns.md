@@ -4,6 +4,7 @@ name: "stdliteralschrono_literalsoperatorns"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdliteralschrono_literalsoperatorns/"
+description: "std::literals::chrono_literals::operator\"\"ns - std::literals::chrono_literals::operator\"\"ns"
 ---
 
 std::literals::chrono_literals::operator&quot;&quot;ns - std::literals::chrono_literals::operator&quot;&quot;ns
@@ -28,14 +29,14 @@ The std::chrono::duration literal.
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;constexpr std::chrono::nanoseconds operator &quot;&quot;ns(unsigned long long ns) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return chrono::nanoseconds(ns); 
-&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;constexpr std::chrono::duration&lt;long double, std::nano&gt; operator &quot;&quot;ns(long double ns) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::chrono::duration&lt;long double, std::nano&gt;(ns); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;constexpr std::chrono::nanoseconds operator &quot;&quot;ns(unsigned long long ns) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return chrono::nanoseconds(ns); 
+&nbsp;&nbsp;} 
+&nbsp;&nbsp;constexpr std::chrono::duration&lt;long double, std::nano&gt; operator &quot;&quot;ns(long double ns) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::chrono::duration&lt;long double, std::nano&gt;(ns); 
+&nbsp;&nbsp;}
 
 <h2>Notes</h2>
 
@@ -58,10 +59,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;250ns = 250 nanoseconds 
-&nbsp;<wbr>&nbsp;1us = 1000 nanoseconds
+&nbsp;&nbsp;250ns = 250 nanoseconds 
+&nbsp;&nbsp;1us = 1000 nanoseconds
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs new duration 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs new duration 
 constructor <i>(public member function of std::chrono::duration&lt;Rep,Period&gt;)</i> 

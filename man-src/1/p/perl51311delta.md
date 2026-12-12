@@ -5,6 +5,7 @@ name: "perl51311delta"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perl51311delta/"
+description: "perl51311delta - what is new for perl v5.13.11"
 ---
 
 perl51311delta - what is new for perl v5.13.11 
@@ -139,8 +140,7 @@ perl51311delta - what is new for perl v5.13.11
 </dd><dl>
 <dl>
 <dt><i>charinfo()</i>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt>&bull;
 </dt><dd> It is now updated to Unicode Version 6 with Corrigendum #8, except, as with Perl 5.14, the code point at U+1F514 has no name.
@@ -267,26 +267,12 @@ print $d[0];
 
 
 <dt><a HREF="#lbAK">Performance Enhancements</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAL">Modules and Pragmata</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAN">Documentation</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAP">Diagnostics</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAR">Testing</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAS">Selected Bug Fixes</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAT">Acknowledgements</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAU">Reporting Bugs</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAV">SEE ALSO</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAL">Modules and Pragmata</a>
+</dt><dt><a HREF="#lbAN">Documentation</a>
+</dt><dt><a HREF="#lbAP">Diagnostics</a>
+</dt><dt><a HREF="#lbAR">Testing</a>
+</dt><dt><a HREF="#lbAS">Selected Bug Fixes</a>
+</dt><dt><a HREF="#lbAT">Acknowledgements</a>
+</dt><dt><a HREF="#lbAU">Reporting Bugs</a>
+</dt><dt><a HREF="#lbAV">SEE ALSO</a>
+</dt></dl>

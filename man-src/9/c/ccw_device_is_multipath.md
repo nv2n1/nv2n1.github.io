@@ -13,8 +13,7 @@ description: "ccw_device_is_multipath – determine if device is operating in mu
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>ccw device</dd></dl>
+<dd>ccw device</dd></dl>
 <h2>Description</h2>
 <p>Return non-zero if device is operating in multipath mode, zero otherwise.</p>
 <h2>Author</h2>

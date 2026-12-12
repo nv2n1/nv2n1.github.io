@@ -4,6 +4,7 @@ name: "stdbasic_ofstream"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbasic_ofstream/"
+description: "std::basic_ofstream<CharT,Traits>::swap - std::basic_ofstream<CharT,Traits>::swap"
 ---
 
 std::basic_ofstream&lt;CharT,Traits&gt;::swap - std::basic_ofstream&lt;CharT,Traits&gt;::swap
@@ -34,5 +35,5 @@ other - stream to exchange the state with
 (public member function)
 (C++11)</code></pre> 
 swap swaps two basic_filebuf objects 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function of std::basic_filebuf&lt;CharT,Traits&gt;)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function of std::basic_filebuf&lt;CharT,Traits&gt;)</i> 
 <i>(C++11)</i> 

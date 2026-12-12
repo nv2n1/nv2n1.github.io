@@ -53,8 +53,7 @@ description: "lav2mpeg – easy conversion of lav files to mpeg"
 <h2>FILES</h2>
 <p> <i>~/.lav2mpegrc</i></p>
 <dl>
-<dt>
-</dt><dd> user configuration file. It is bash sourceable, and can modify any of the environment variables mentioned in the ENVIRONMENT section, or set the LAV2MPEG_OPTIONS variable to add default options.</dd></dl>
+<dd> user configuration file. It is bash sourceable, and can modify any of the environment variables mentioned in the ENVIRONMENT section, or set the LAV2MPEG_OPTIONS variable to add default options.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt>NICEVAL</dt>

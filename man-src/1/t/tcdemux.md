@@ -43,13 +43,13 @@ description: "tcdemux – demultiplex a program stream"
 <p> extracts all packets for the video stream, AC3 audio track (1) and the first subtitle stream (0). </p>
 <dt><code>-M </code><i>mode</i></dt>
 <dd> Select synchronization strategy <i>mode.</i> This is how transcode selects the beginning of a video and audio stream to assure both streams are sychronized for further processing: </dd>
-<p> 0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>no synchronization. Packets are printed directly to <i>stdout</i>.</p>
-<p> 1<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>synchronization based on PTS information found in the packet header. Audio packets are delayed until a suitable starting point is found. Default for PAL videos.</p>
-<p> 2<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>NTSC adapted synchronization mode. Detailed information for each GOP contained in the video stream are piped to a <i>stdout</i> to be processed by<br/>
+<p> 0<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>no synchronization. Packets are printed directly to <i>stdout</i>.</p>
+<p> 1<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>synchronization based on PTS information found in the packet header. Audio packets are delayed until a suitable starting point is found. Default for PAL videos.</p>
+<p> 2<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>NTSC adapted synchronization mode. Detailed information for each GOP contained in the video stream are piped to a <i>stdout</i> to be processed by<br/>
  the certain import modules. This enables adjusting the frame rate or inverse telecine, if necessary. </p>
 <p> 3 more advanced synchronization mode 1 with msec granular adjustment. Details delegated to transcode. </p>
 <p> 4 more advanced synchronization mode 2 with msec granular adjustment for NTSC materail. Details delegated to transcode. </p>
-<p> 5-7<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>undocumented debugging modes for internal use.</p>
+<p> 5-7<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>undocumented debugging modes for internal use.</p>
 <dt><code>-P </code><i>file</i></dt>
 <dd> Write GOP meta information to <i>file</i> instead of tdout. </dd>
 <dt><code>-W</dt>

@@ -10,55 +10,45 @@ description: "strings – print the strings of printable characters in files."
 
 <p> strings &#8211; print the strings of printable characters in files. </p>
 <h2>SYNOPSIS</h2>
-<p> strings [<code>-afovV</code>] [<code>&#8211;</code><i>min-len</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-n</code>&nbsp;<wbr><i>min-len</i>]&nbsp;<wbr>[<code>&#8211;bytes=</code><i>min-len</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-t</code>&nbsp;<wbr><i>radix</i>]&nbsp;<wbr>[<code>&#8211;radix=</code><i>radix</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-e</code>&nbsp;<wbr><i>encoding</i>]&nbsp;<wbr>[<code>&#8211;encoding=</code><i>encoding</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;</code>]&nbsp;<wbr>[<code>&#8211;all</code>]&nbsp;<wbr>[<code>&#8211;print-file-name</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-T</code>&nbsp;<wbr><i>bfdname</i>]&nbsp;<wbr>[<code>&#8211;target=</code><i>bfdname</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;help</code>]&nbsp;<wbr>[<code>&#8211;version</code>]&nbsp;<wbr><i>file</i>&#8230;</p>
+<p> strings [<code>-afovV</code>] [<code>--</code><i>min-len</i>]<br/>
+&nbsp;&nbsp;[<code>-n</code>&nbsp;<i>min-len</i>]&nbsp;[<code>--bytes=</code><i>min-len</i>]<br/>
+&nbsp;&nbsp;[<code>-t</code>&nbsp;<i>radix</i>]&nbsp;[<code>--radix=</code><i>radix</i>]<br/>
+&nbsp;&nbsp;[<code>-e</code>&nbsp;<i>encoding</i>]&nbsp;[<code>--encoding=</code><i>encoding</i>]<br/>
+&nbsp;&nbsp;[<code>--</code>]&nbsp;[<code>--all</code>]&nbsp;[<code>--print-file-name</code>]<br/>
+&nbsp;&nbsp;[<code>-T</code>&nbsp;<i>bfdname</i>]&nbsp;[<code>--target=</code><i>bfdname</i>]<br/>
+&nbsp;&nbsp;[<code>--help</code>]&nbsp;[<code>--version</code>]&nbsp;<i>file</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> For each <i>file</i> given, GNU <code>strings</code> prints the printable character sequences that are at least 4 characters long (or the number given with the options below) and are followed by an unprintable character. By default, it only prints the strings from the initialized and loaded sections of object files; for other types of files, it prints the strings from the whole file. </p>
 <p> <code>strings</code> is mainly useful for determining the contents of non-text files.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-a</code></dt>
-<dd>
-</dd><dt><code>&#8211;all</code></dt>
-<dd>
-</dd><dt><code>&#8211;</code></dt>
+<dt><code>--all</code></dt>
+<dt><code>--</code></dt>
 <dd> Do not scan only the initialized and loaded sections of object files; scan the whole files.</dd>
 <dt><code>-f</code></dt>
-<dd>
-</dd><dt><code>&#8211;print-file-name</code></dt>
+<dt><code>--print-file-name</code></dt>
 <dd> Print the name of the file before each string.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print a summary of the program usage on the standard output and exit.</dd>
-<dt><code>&#8211;</code><i>min-len</i></dt>
-<dd>
-</dd><dt><code>-n</code> <i>min-len</i></dt>
-<dd>
-</dd><dt><code>&#8211;bytes=</code><i>min-len</i></dt>
+<dt><code>--</code><i>min-len</i></dt>
+<dt><code>-n</code> <i>min-len</i></dt>
+<dt><code>--bytes=</code><i>min-len</i></dt>
 <dd> Print sequences of characters that are at least <i>min-len</i> characters long, instead of the default 4.</dd>
 <dt><code>-o</code></dt>
 <dd> Like <code>-t o</code>. Some other versions of <code>strings</code> have <code>-o</code> act like <code>-t d</code> instead. Since we can not be compatible with both ways, we simply chose one.</dd>
 <dt><code>-t</code> <i>radix</i></dt>
-<dd>
-</dd><dt><code>&#8211;radix=</code><i>radix</i></dt>
+<dt><code>--radix=</code><i>radix</i></dt>
 <dd> Print the offset within the file before each string. The single character argument specifies the radix of the offset&#8212;<code>o</code> for octal, <code>x</code> for hexadecimal, or <code>d</code> for decimal.</dd>
 <dt><code>-e</code> <i>encoding</i></dt>
-<dd>
-</dd><dt><code>&#8211;encoding=</code><i>encoding</i></dt>
+<dt><code>--encoding=</code><i>encoding</i></dt>
 <dd> Select the character encoding of the strings that are to be found. Possible values for <i>encoding</i> are: <code>s</code> = single-7-bit-byte characters (ASCII, ISO 8859, etc., default), <code>S</code> = single-8-bit-byte characters, <code>b</code> = 16-bit bigendian, <code>l</code> = 16-bit littleendian, <code>B</code> = 32-bit bigendian, <code>L</code> = 32-bit littleendian. Useful for finding wide character strings. (<code>l</code> and <code>b</code> apply to, for example, Unicode UTF-16/UCS-2 encodings).</dd>
 <dt><code>-T</code> <i>bfdname</i></dt>
-<dd>
-</dd><dt><code>&#8211;target=</code><i>bfdname</i></dt>
+<dt><code>--target=</code><i>bfdname</i></dt>
 <dd> Specify an object code format other than your system&#8217;s default format.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>-V</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the program version number on the standard output and exit.</dd>
 <dt><code>@</code><i>file</i></dt>
 <dd> Read command-line options from <i>file</i>. The options read are inserted in place of the original @<i>file</i> option. If <i>file</i> does not exist, or cannot be read, then the option will be treated literally, and not removed. </dd>

@@ -18,7 +18,6 @@ description: "git-unpack-file – Creates a temporary file with a blob's content
 <h2>OPTIONS</h2>
 <p> &lt;blob&gt;</p>
 <dl>
-<dt>
-</dt><dd> Must be a blob id</dd></dl>
+<dd> Must be a blob id</dd></dl>
 <h2>GIT</h2>
 <p> Part of the <code><a href="/docs/linux/man/1-git/">git</a></code>(1) suite </p>

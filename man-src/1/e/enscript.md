@@ -25,7 +25,7 @@ description: "enscript – convert text files to PostScript, HTML, RTF, ANSI, an
 <dd> <p> Specify which pages are printed. The page specification <i>pages</i> can be given in the following formats: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>begin</i>-<i>end</i></dt>
 <dd> <p> print pages from <i>begin</i> to <i>end</i> </p>
@@ -113,7 +113,7 @@ description: "enscript – convert text files to PostScript, HTML, RTF, ANSI, an
 <dd> <p> Indent every line <i>num</i> characters. The indentation can also be specified in other units by appending an unit specifier after the number. The possible unit specifiers and the corresponding units are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>c</code></dt>
 <dd> <p> centimeters </p>
@@ -220,7 +220,7 @@ description: "enscript – convert text files to PostScript, HTML, RTF, ANSI, an
 <dd> <p> Generate output for the language <i>lang</i>. The possible values for <i>lang</i> are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>PostScript</code></dt>
 <dd> <p> generate PostScript (default) </p>
@@ -242,7 +242,7 @@ description: "enscript – convert text files to PostScript, HTML, RTF, ANSI, an
 <dd> <p> Use the input encoding <i>name</i>. Currently <code>enscript</code> supports the following encodings: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>88591, latin1</code></dt>
 <dd> <p> ISO-8859-1 (ISO Latin1) (<code>enscript</code>&#8216;s default encoding). </p>
@@ -344,7 +344,7 @@ description: "enscript – convert text files to PostScript, HTML, RTF, ANSI, an
 <dd> <p> Mark wrapped lines in the output with the style <i>style</i>. The possible values for the <i>style</i> are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>none</code></dt>
 <dd> <p> do not mark them (default) </p>
@@ -363,7 +363,7 @@ description: "enscript – convert text files to PostScript, HTML, RTF, ANSI, an
 <dd> <p> Specify how the non-printable characters are printed. The possible values for the <i>format</i> are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>caret</code></dt>
 <dd> <p> caret notation: `^@&#8216;, `^A&#8217;, `^B&#8217;, ... </p>
@@ -391,7 +391,7 @@ description: "enscript – convert text files to PostScript, HTML, RTF, ANSI, an
 <dd> <p> Set the page label format to <i>format</i>. The page label format specifies how the labels for the `%%Page:&#8216; PostScript comments are formatted. The possible values are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>short</code></dt>
 <dd> <p> Print the current pagenumber: `%%Page: (1) 1&#8217; (default) </p>
@@ -440,7 +440,7 @@ description: "enscript – convert text files to PostScript, HTML, RTF, ANSI, an
 <dd> <p> Set the underlay text&#8217;s style to <i>style</i>. The possible values for <i>style</i> are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>outline</code></dt>
 <dd> <p> print outline underlay texts (default) </p>
@@ -482,7 +482,7 @@ description: "enscript – convert text files to PostScript, HTML, RTF, ANSI, an
 <dd> <p> Select the default target to which the generated output is sent. The possible values for the <i>method</i> are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>printer</code></dt>
 <dd> <p> send output to printer (default) </p>
@@ -501,7 +501,7 @@ description: "enscript – convert text files to PostScript, HTML, RTF, ANSI, an
 <dd> <p> Specify what to do when a formfeed character is encountered from the input. The possible values for <i>type</i> are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>column</code></dt>
 <dd> <p> move to the beginning of the next column (default) </p>
@@ -692,7 +692,7 @@ description: "enscript – convert text files to PostScript, HTML, RTF, ANSI, an
 <dd> <p> Define a new string constant <i>name</i> according to the format string <i>format</i>. Format string start from the first non-space character and it ends to the end of the line. Format string can contain general `%&#8216; escapes and input file related `$&#8216; escapes. Currently following escapes are supported: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>%%</code></dt>
 <dd> <p> character `%&#8216; </p>
@@ -834,7 +834,7 @@ description: "enscript – convert text files to PostScript, HTML, RTF, ANSI, an
 <p> Following options can be given for the <code>epsf</code> escape: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>c</code></dt>
 <dd> <p> print image centered </p>
@@ -956,7 +956,7 @@ description: "enscript – convert text files to PostScript, HTML, RTF, ANSI, an
 <p> The environment variable <code>ENSCRIPT</code> can be used to pass default options for <code>enscript</code>. For example, to select the default body font to be Times-Roman 7pt, set the following value to the <code>ENSCRIPT</code> environment variable: </p>
 <dl>
 <dt><code>-fTimes-Roman7</code></dt>
-<dd>  </dd></dl>
+</dl>
 <p> The value of the <code>ENSCRIPT</code> variable is processed before the command line options, so command line options can be used to overwrite these defaults. </p>
 <p> Variable <code>ENSCRIPT_LIBRARY</code> specifies the <code>enscript</code>&#8216;s library directory. It can be used to overwrite the build-in default `/usr/share/enscript&#8217;. </p>
 <h2>RETURN VALUE</h2>

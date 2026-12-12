@@ -4,6 +4,7 @@ name: "ncl_c_csstrid"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_csstrid/"
+description: "c_csstrid - calculates a Delaunay triangulation for data on a sphere"
 ---
 
 c_csstrid - calculates a Delaunay triangulation for data on a sphere

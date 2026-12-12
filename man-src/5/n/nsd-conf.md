@@ -21,8 +21,7 @@ description: "nsd.conf – NSD configuration file"
 <dd># This is a comment.</dd></dl>
 <dl>
 <dt>server:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>server-count: 1 # use this number of cpu cores</dd></dl>
 <dl>
 <dd>database: &quot;&quot; # or use &quot;&quot;</dd></dl>
@@ -37,14 +36,12 @@ description: "nsd.conf – NSD configuration file"
 <dl>
 <dd>xfrdfile: &quot;/var/lib/nsd/ixfr.state&quot;</dd></dl>
 <dt>zone:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>name: example.com</dd></dl>
 <dl>
 <dd>zonefile: /etc/nsd/example.com.zone</dd></dl>
 <dt>zone:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd># this server is master, 192.0.2.1 is the secondary.</dd></dl>
 <dl>
 <dd>name: masterzone.com</dd></dl>
@@ -55,8 +52,7 @@ description: "nsd.conf – NSD configuration file"
 <dl>
 <dd>provide-xfr: 192.0.2.1 NOKEY</dd></dl>
 <dt>zone:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd># this server is secondary, 192.0.2.2 is master.</dd></dl>
 <dl>
 <dd>name: secondzone.com</dd></dl>

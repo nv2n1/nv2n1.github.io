@@ -151,50 +151,50 @@ vol[option] vol - f[image]-- profile = [profile][plugin]
 <p> There are exemplar memory images for tests at <a rel="nofollow" href="https://github.com/volatilityfoundation/volatility/wiki/Memory-Samples.">https://github.com/volatilityfoundation/volatility/wiki/Memory-Samples.</a></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> List all available options and their default values. Default values may be set in the configuration file (/etc/volatilityrc).</dd>
-<dt><code>&#8211;conf-file</code>=/root/.volatilityrc</dt>
+<dt><code>--conf-file</code>=/root/.volatilityrc</dt>
 <dd> User based configuration file.</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Debug Volatility.</dd>
-<dt><code>&#8211;plugins</code>=PLUGINS</dt>
+<dt><code>--plugins</code>=PLUGINS</dt>
 <dd> Additional <i>plugin</i> directories to use (colon separated).</dd>
-<dt><code>&#8211;info</code></dt>
+<dt><code>--info</code></dt>
 <dd> Print information about all registered objects.</dd>
-<dt><code>&#8211;cache-directory</code>=/root/.cache/volatility</dt>
+<dt><code>--cache-directory</code>=/root/.cache/volatility</dt>
 <dd> Directory where cache files are stored.</dd>
-<dt><code>&#8211;cache</code></dt>
+<dt><code>--cache</code></dt>
 <dd> Use caching.</dd>
-<dt><code>&#8211;tz</code>=TZ</dt>
+<dt><code>--tz</code>=TZ</dt>
 <dd> Set the timezone for displaying timestamps using pytz (if installed) or tzset</dd>
-<dt><code>-f</code> FILENAME, <code>&#8211;filename</code>=FILENAME</dt>
+<dt><code>-f</code> FILENAME, <code>--filename</code>=FILENAME</dt>
 <dd> Filename to use when opening an <i>image</i>.</dd>
-<dt><code>&#8211;profile</code>=WinXPSP2x86</dt>
-<dd> Name of the profile to load (use <code>&#8211;info</code> to see a list of supported profiles).</dd>
-<dt><code>-l</code> LOCATION, <code>&#8211;location</code>=LOCATION</dt>
+<dt><code>--profile</code>=WinXPSP2x86</dt>
+<dd> Name of the profile to load (use <code>--info</code> to see a list of supported profiles).</dd>
+<dt><code>-l</code> LOCATION, <code>--location</code>=LOCATION</dt>
 <dd> A URN location from which to load an address space.</dd>
-<dt><code>-w</code>, <code>&#8211;write</code></dt>
+<dt><code>-w</code>, <code>--write</code></dt>
 <dd> Enable write support.</dd>
-<dt><code>&#8211;dtb</code>=DTB</dt>
+<dt><code>--dtb</code>=DTB</dt>
 <dd> DTB Address.</dd>
-<dt><code>&#8211;shift</code>=SHIFT</dt>
+<dt><code>--shift</code>=SHIFT</dt>
 <dd> Mac KASLR shift address.</dd>
-<dt><code>&#8211;output</code>=text</dt>
+<dt><code>--output</code>=text</dt>
 <dd> Output in this format.</dd>
-<dt><code>&#8211;output-file</code>=OUTPUT_FILE</dt>
+<dt><code>--output-file</code>=OUTPUT_FILE</dt>
 <dd> Write output in this file.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Verbose information.</dd>
-<dt><code>-g</code> KDBG, <code>&#8211;kdbg</code>=KDBG</dt>
+<dt><code>-g</code> KDBG, <code>--kdbg</code>=KDBG</dt>
 <dd> Specify a specific KDBG virtual address. For 64-bit Windows 8 and above this is the address of KdCopyDataBlock.</dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd> Force utilization of suspect profile.</dd>
-<dt><code>-k</code> KPCR, <code>&#8211;kpcr</code>=KPCR</dt>
+<dt><code>-k</code> KPCR, <code>--kpcr</code>=KPCR</dt>
 <dd> Specify a specific KPCR address.</dd>
-<dt><code>&#8211;cookie</code>=COOKIE</dt>
+<dt><code>--cookie</code>=COOKIE</dt>
 <dd> Specify the address of nt!ObHeaderCookie (valid for Windows 10 only).</dd></dl>
 <h2>PLUGINS AND PROFILES</h2>
-<p> The supported <i>plugin</i> commands and profiles can be viewed if using the command &#8216;$ volatility <code>&#8211;info</code>&#8216;. Note that Linux and MAC OSX allowed plugins will have the &#8216;linux_&#8217; and &#8216;mac_&#8217; prefixes. Plugins without these prefixes were designed for MS Windows. </p>
+<p> The supported <i>plugin</i> commands and profiles can be viewed if using the command &#8216;$ volatility <code>--info</code>&#8216;. Note that Linux and MAC OSX allowed plugins will have the &#8216;linux_&#8217; and &#8216;mac_&#8217; prefixes. Plugins without these prefixes were designed for MS Windows. </p>
 <p> Profiles are maps used by Volatility to understand the operational systems. The allowed MS Windows profiles are provided by the Volatility. </p>
 <p> You must create your own profiles for Linux and MAC OSX. For this, you can use the tools from the directory /usr/share/python-volatility/tools. On Fedora with python-volatility package installed you can use script vol_genprofile to generate profile for the currently running kernel. </p>
 <p> For MS Windows images, to determine the OS type, you can use: </p>
@@ -208,7 +208,7 @@ vol[option] vol - f[image]-- profile = [profile][plugin]
 <dl>
 <dl>
 <dt>&bull;</dt>
-<dd> VOLATILITY_PROFILE &#8211; Specifies a profile to be used as default, making unnecessary a &#8216;<code>&#8211;profile</code>&#8216; <i>option</i>.</dd>
+<dd> VOLATILITY_PROFILE &#8211; Specifies a profile to be used as default, making unnecessary a &#8216;<code>--profile</code>&#8216; <i>option</i>.</dd>
 <dt>&bull;</dt>
 <dd> VOLATILITY_LOCATION &#8211; Specifies the path of an <i>image</i>. So, the Volatility command will not need a file name via &#8216;<code>-f</code>&#8216; <i>option</i>.</dd>
 <dt>&bull;</dt>
@@ -223,7 +223,7 @@ vol[option] vol - f[image]-- profile = [profile][plugin]
     $ export VOLATILITY_KDBG=0x82944c28
 </pre>
 <h2>CONFIGURATION FILES</h2>
-<p> Configuration files are typically &#8216;volatilityrc&#8217; in the current directory or &#8216;~/.volatilityrc&#8217; in user&#8217;s home directory, or at user specified path, using the <code>&#8211;conf-file</code> <i>option</i>. An example of the file contents is shown below: </p>
+<p> Configuration files are typically &#8216;volatilityrc&#8217; in the current directory or &#8216;~/.volatilityrc&#8217; in user&#8217;s home directory, or at user specified path, using the <code>--conf-file</code> <i>option</i>. An example of the file contents is shown below: </p>
 <pre>
     [DEFAULT]
     PROFILE=Win7SP0x86

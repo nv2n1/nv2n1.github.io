@@ -44,15 +44,15 @@ description: "img2grd – Extract subset of img file in Mercator or Geographic f
 <dd> Select verbosity level [c]. Particularly recommended here, as it is helpful to see how the coordinates are adjusted.</dd>
 <dt><code>-W</code><i>maxlon</i></dt>
 <dd> Indicate <i>maxlon</i> as the maximum longitude extent of the input img file. Versions since 1995 have had <i>maxlon</i> = 360.0, while some earlier files had <i>maxlon</i> = 390.0. [Default is 360.0].</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>GEOGRAPHIC EXAMPLES</h2>
 <p> The <code>-M</code> option should be excluded if you need the output grid to be in geographic coordinates. To extract data in the region <code>-R</code>-40/40/-70/-30 from <i>world_grav.img.7.2</i> and reproject to yield geographic coordinates, you can try </p>

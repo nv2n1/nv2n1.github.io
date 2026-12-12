@@ -4,6 +4,7 @@ name: "wl_buffer"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-wl_buffer/"
+description: "wl_buffer(3) Linux manual page"
 ---
 
 wl_buffer -

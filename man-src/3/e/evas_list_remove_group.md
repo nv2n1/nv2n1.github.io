@@ -30,7 +30,7 @@ description: "Linked List Remove Functions – Functions that remove data from l
 <p> Example: </p>
 <pre> extern Evas_List *list;
  list = evas_list_free(list);</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::accounting, and _Evas_List::next. </p>
 <p> Referenced by evas_event_feed_hold(), evas_event_feed_mouse_down(), evas_event_feed_mouse_in(), evas_event_feed_mouse_move(), evas_event_feed_mouse_out(), evas_event_feed_mouse_up(), evas_event_feed_mouse_wheel(), evas_free(), and evas_object_smart_move_children_relative().</p>
 <h3>EAPI <code>Evas_List</code>* evas_list_remove (<code>Evas_List</code> * list, const void * data)</h3>
@@ -68,7 +68,7 @@ description: "Linked List Remove Functions – Functions that remove data from l
  break;
  }
  }</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::accounting, _Evas_List::next, and _Evas_List::prev. </p>
 <p> Referenced by evas_list_remove(), and evas_object_data_del().</p>
 <h2>Author</h2>

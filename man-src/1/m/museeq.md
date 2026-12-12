@@ -17,11 +17,11 @@ description: "Museeq – QT GUI for the Museek Daemon"
 <h2>OPTIONS</h2>
 <p> Museeq accepts the following options:</p>
 <dl>
-<dt><code>&#8211;no-tray</code></dt>
+<dt><code>--no-tray</code></dt>
 <dd> Start without Tray Icon.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Display Version and exit.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display Help and exit. </dd>
 </dl>
 <h2>EXAMPLE</h2>
@@ -32,7 +32,7 @@ description: "Museeq – QT GUI for the Museek Daemon"
 <h2>FILES</h2>
 <dl>
 <dt>
-&nbsp;<wbr><i>~/.qt/thegraveyard.orgrc</i></dt>
+&nbsp;<i>~/.qt/thegraveyard.orgrc</i></dt>
 <dd> The <code>museeq</code> config file.</dd></dl>
 <h2>AUTHORS</h2>
 <p> Hyriand &lt;hyriand [at] thegraveyard.org&gt; </p>

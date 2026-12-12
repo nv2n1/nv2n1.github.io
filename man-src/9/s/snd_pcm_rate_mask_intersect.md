@@ -4,6 +4,7 @@ name: "snd_pcm_rate_mask_intersect"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_rate_mask_intersect/"
+description: "snd_pcm_rate_mask_intersect - computes the intersection between two rate masks"
 ---
 
 snd_pcm_rate_mask_intersect - computes the intersection between two rate masks
@@ -15,7 +16,7 @@ snd_pcm_rate_mask_intersect - computes the intersection between two rate masks
 <h2>Arguments</h2>
 
 <i>rates_a</i>
-<dl><dd></dd><dd>The first rate mask</dd></dl>
+<dl><dd>The first rate mask</dd></dl>
  
 
  <i>rates_b</i>

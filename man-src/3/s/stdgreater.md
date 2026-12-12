@@ -4,6 +4,7 @@ name: "stdgreater"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdgreater/"
+description: "std::greater<void> - std::greater<void>"
 ---
 
 std::greater&lt;void&gt; - std::greater&lt;void&gt;
@@ -23,7 +24,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tests if the lhs compares greater than rhs 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tests if the lhs compares greater than rhs 
 operator() <i>(public member function)</i> 
 
  

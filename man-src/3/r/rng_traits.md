@@ -4,6 +4,7 @@ name: "rng_traits"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rng_traits/"
+description: "QuantLib::SingleVariate - default Monte Carlo traits for single-variate models"
 ---
 
 QuantLib::SingleVariate - default Monte Carlo traits for single-variate models 

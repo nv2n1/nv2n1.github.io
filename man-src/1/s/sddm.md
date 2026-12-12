@@ -19,9 +19,9 @@ description: "sddm – the simple desktop display manager"
 <p> Distributions without pam and systemd will need to put the <code>sddm</code> user into the <code>video</code> group, otherwise errors regarding GL and drm devices might be experienced.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;test-mode</code></dt>
+<dt><code>--test-mode</code></dt>
 <dd> Start daemon in test mode.</dd>
-<dt><code>&#8211;help</code>,<code> -h</code></dt>
+<dt><code>--help</code>,<code> -h</code></dt>
 <dd> Show help message and exit.</dd></dl>
 <h2>FILES</h2>
 <dl>

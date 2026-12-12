@@ -15,7 +15,7 @@ description: "xdvi – DVI Previewer for the X Window System"
 <p> <code>Xdvi</code> is a program for previewing <i>dvi</i> files, as produced e.g. by the <code><a href="/docs/linux/man/1-tex/">tex</a></code>(1) program, under the X window system. </p>
 <p> <code>Xdvi</code> can show the file shrunken by various integer factors, and it has a ``magnifying glass&#8217;&#8216; for viewing parts of the page enlarged (see the section MAGNIFIER below). This version of <code>xdvi</code> is also referred to as <code>xdvik</code> since it uses the kpathsea library to locate and generate font files. In addition to that, it supports the following features: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>-</dt>
 <dd> <p> hyperlinks in DVI files (section HYPERLINKS), </p>
@@ -113,7 +113,7 @@ description: "xdvi – DVI Previewer for the X Window System"
 <p> A new instance of the editor is started each time this command is used; therefore it is preferable to use an editor that can be invoked in `client&#8217; mode to load new files into the same instance. Example settings are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>emacsclient --no-wait</code></dt>
 <dd> <p> (older Emacsen) </p>
@@ -343,7 +343,7 @@ description: "xdvi – DVI Previewer for the X Window System"
 <p> Here is a more detailed description of how the filename in the <i>-sourceposition</i> argument is matched with the filename in the source specials: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>1.</dt>
 <dd> <p> If neither of the filenames contains a path name component, the filenames are compared ignoring the `<i>.tex</i>&#8216; extensions in both filenames. </p>
@@ -585,14 +585,14 @@ description: "xdvi – DVI Previewer for the X Window System"
 <dd> <p> [<code>set-ps()</code>] This key toggles the rendering of PostScript&lt;tm&gt; specials between 3 states: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>- specials</code></dt>
-<dd>  </dd>
+
 <dt><code>- specials</code></dt>
-<dd>  </dd>
+
 <dt><code>- only</code></dt>
-<dd>  </dd></dl>
+</dl>
 <p> The states can also be selected directly by using `<code>1v</code>&#8216;, `<code>2v</code>&#8216; and `<code>0v</code>&#8216; respectively. See also the <code>-postscript</code> option. </dl>
  </p>
 <dt><code>Ctrl-x</code></dt>
@@ -626,21 +626,21 @@ Ctrl&lt;Btn1Down&gt;:mouse-modes(&quot;source-special()&quot;)\n\
 <p> The X Toolkit routines that implement translations do not support event types of <code>Btn6Down</code> or <code>Btn7Down</code>. Because of this, <code>xdvi</code> implements its own parser for translations given in <code>mouseTranslations</code>. This parser is more limited than the parser built in to the X Toolkit. The string given in <code>mouseTranslations</code> should not begin with ``<code>#replace</code>&#8216;&#8216;, ``<code>#augment</code>&#8216;&#8216;, or ``<code>#override</code>&#8216;&#8216;. Modifiers of the form <code>@</code><i>keysym</i> are not supported, and the event type must be of the form <code>BtnDown</code> or <code>Btn</code><i>n</i><code>Down</code>, where <i>n</i> is a positive integer without leading zeroes. Also, some limitations apply to the action field. </p>
 <dl>
 <dt><code>do-href()</code></dt>
-<dd>  </dd>
+
 <dt><code>do-href-newwindow()</code></dt>
 <dd> <p> Usually, if a binding specifies more then one action, all actions are executed in a sequence. The hyperlink bindings <code>do-href()</code> and <code>do-href-newwindow()</code> are special in that they are used as an <i>alternative</i> to other actions that might follow them <i>if</i> the mouse is currently located on a hyperlink. In this case, none of the other actions will be executed; otherwise, only the other actions are executed. <br/>
  The action <code>do-href()</code> jumps to the link target in the current xdvi window (eventually switching to another page), and <code>do-href-newwindow()</code> opens a new instance of xdvi for the link target. In both cases, the location of the target is indicated by a small arrow drawn in the same color as a visited link in the left corner of the window. </p>
  </dd>
 <dt><code>magnifier(n x m)</code></dt>
-<dd>  </dd>
+
 <dt><code>magnifier(*n)</code></dt>
 <dd> <p> This action will pop up a ``magnifying glass&#8217;&#8216; which shows the unshrunk image of the region around the mouse pointer. The magnifier disappears when the mouse button is released. Moving the mouse cursor while holding the button down will move the magnifier. <br/>
  Different mouse buttons produce different sized windows, as indicated by the argument of the <i>magnifier()</i> action. Its argument is either a string of the form <i>width</i>x <i>height</i>, as in the <code>-mgs</code><i>n</i> command-line option, or one of the strings <code>*1</code> through <code>*5</code>, referring to the value specified by the corresponding <code>-mgs</code><i>n</i> option. </p>
  </dd>
 <dt><code>drag(+)</code></dt>
-<dd>  </dd>
+
 <dt><code>drag(|)</code></dt>
-<dd>  </dd>
+
 <dt><code>drag(-)</code></dt>
 <dd> <p> Drags the page with the mouse. This action should have one parameter, the character ``<code>|</code>&#8216;&#8216;, ``<code>-</code>&#8216;&#8216;, or ``<code>+</code>&#8216;&#8216;, indicating vertical dragging only, horizontal dragging only, or dragging in all directions. </p>
  </dd>
@@ -755,7 +755,7 @@ Ctrl&lt;Key&gt;s: save()\n\
 <p> To match a newline character, use <i>\n</i> in the search string; to match the string <i>\n</i>, use <i>\\n</i>. </p>
 <p> If the checkbox <i>Regular Expression</i> is activated, the string is treated as a regular expression in extended POSIX syntax, with the following properties: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>-</dt>
 <dd> <p> <i>a?</i> matches <i>a</i> zero or one times. </p>
@@ -814,7 +814,7 @@ http://www.opengroup.org/onlinepubs/007904975/basedefs/xbd_chap09.html
 </dl>
 <p> The dialog also provides checkboxes to: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>-</dt>
 <dd> <p> search backwards; </p>
@@ -838,19 +838,19 @@ http://www.opengroup.org/onlinepubs/007904975/basedefs/xbd_chap09.html
 <p> There are several resources for customizing the behaviour and the default entries of the print dialog: </p>
 <dl>
 <dt><code>dvipsPrinterString</code></dt>
-<dd>  </dd>
+
 <dt><code>dvipsOptionsString</code></dt>
 <dd> <p> These can be used to provide default entries for the <code>Printer</code> and the <code>Dvips options</code> text fields, respectively. If no paper size is specified in the DVI file (via e.g. \usepackage[dvips]{geometry} - this is the preferred method), the input field is initialized with the current value of the command line option/X resource <code>paper</code>. E.g. the option <i>-paper a4r</i> is translated into the dvips options <i>-t a4 -t landscape</i>. Note that no check is performed whether dvips actually understands these options (it will ignore them if it can&#8217;t); currently not all options used by xdvi are also covered by dvips. </p>
  </dd>
 <dt><code>dvipsHangTime</code></dt>
-<dd>  </dd>
+
 <dt><code>dvipsFailHangTime</code></dt>
 <dd> <p> These specify the time (in milliseconds) that the printing progress window will stay open after the <code>dvips</code> process has terminated. The value of <code>dvipsHangTime</code> is used if the process terminates successfully; <code>dvipsFailHangTime</code> is used if it terminates with an error. The default values are 1.5 and 5 seconds, respectively. If both values are negative, the window will stay open until it is closed by the user. </p>
  </dd></dl>
 <h2>SAVE DIALOG</h2>
 <p> This dialog allows you to save all or selected/marked pages in the current DVI file. You can save in one of the following formats: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>-</dt>
 <dd> <p> PostScript (uses <code>dvips</code> to convert the DVI file to a PostScript file, just like when printing to a PostScript file). </p>
@@ -885,7 +885,7 @@ http://www.opengroup.org/onlinepubs/007904975/basedefs/xbd_chap09.html
  In Ruler Mode, the following special keybindings extend or replace the default bindings: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>o</code></dt>
 <dd> <p> [<code>ruler-snap-origin()</code>] Snap the ruler back to the origin coordinate (0,0). </p>
@@ -904,16 +904,16 @@ http://www.opengroup.org/onlinepubs/007904975/basedefs/xbd_chap09.html
 <p> A spacer definition is a string <code>SPACER(</code><i>n</i><code>)</code>, where <i>n</i> is the number of pixels inserted as separator to the following button. </p>
 <p> An icon definition is a colon-separated list containing the following elements: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>- the</code></dt>
-<dd>  </dd>
+
 <dt><code>- a</code></dt>
-<dd>  </dd>
+
 <dt><code>- a</code></dt>
-<dd>  </dd>
+
 <dt><code>- a</code></dt>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <p> To illustrate this, the default value of <code>toolbarTranslations</code> looks as follows: </p>
 <dl>
@@ -1044,7 +1044,7 @@ http://xdvi.sourceforge.net/inverse-search.html
 <dd> <p> A list of files to be searched for mailcap entries, as defined by RFC 1343. See this RFC or the <code><a href="/docs/linux/man/4-mailcap/">mailcap</a></code>(4) manual page for a detailed description of the mailcap file format. Currently, only the following mailcap features are supported: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>test=</code><i>command</i></dt>
 <dd> <p> The entry is only used if <i>command</i> can be executed via the <code>system()</code> call and if the system() call returns with value 0 (success). The <i>command</i> string may contain the format string <i>%s</i>, which will be replaced by the file name. </p>
@@ -1072,14 +1072,14 @@ http://xdvi.sourceforge.net/inverse-search.html
  An example setting is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>netscape -raise -remote &#8216;openURL(%s,new-window)&#8216;:xterm -e lynx %s:xterm -e wget %s:lynx %s:wget %s </code></dt>
-<dd>  </dd>
+
 <dt>See</dt>
-<dd>  </dd>
+
 <dt><code><a rel="nofollow" href="http://www.catb.org/~esr/BROWSER/">http://www.catb.org/~esr/BROWSER/</a></code></dt>
-<dd>  </dd></dl>
+</dl>
 <p> for more details on the <code>BROWSER</code> environment variable. </dl>
  </p>
 <dt><code>GS_LIB </code></dt>

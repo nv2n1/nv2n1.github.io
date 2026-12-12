@@ -13,11 +13,11 @@ description: "readnsstate – interpret the contents of cn=replica's nsState val
 <p> Decode and display the content of the nsState attribute from a directory servers cn=replicate object. </p>
 <h2>EXAMPLES</h2>
 <pre>
-<dl><dt></dt><dd>sudo /usr/bin/readnsstate /etc/dirsrv/slapd-localhost/dse.ldif
+<dl><dd>sudo /usr/bin/readnsstate /etc/dirsrv/slapd-localhost/dse.ldif
 </dd></dl>
 </pre>
 <pre>
-<dl><dt></dt><dd>For replica cn=replica,cn=dc3Dexample2Cdc3Dcom,cn=mapping tree,cn=config
+<dl><dd>For replica cn=replica,cn=dc3Dexample2Cdc3Dcom,cn=mapping tree,cn=config
   fmtstr=[H6x3QH6x]
   size=40
   len of nsstate is 40

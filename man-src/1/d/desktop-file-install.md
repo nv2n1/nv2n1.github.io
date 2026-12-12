@@ -10,7 +10,7 @@ description: "desktop-file-install, desktop-file-edit – Installation and editi
 
 <p> desktop-file-install, desktop-file-edit &#8211; Installation and edition of desktop files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>desktop-file-install [&#8211;dir=DIR] [-m MODE|&#8211;mode=MODE]</code> <code>[&#8211;vendor=VENDOR] [&#8211;delete-original]</code> <code>[&#8211;rebuild-mime-info-cache]</code> <code>[EDITOPTION]&#8230; FILE&#8230;</code> </p>
+<p> <code>desktop-file-install [--dir=DIR] [-m MODE|--mode=MODE]</code> <code>[--vendor=VENDOR] [--delete-original]</code> <code>[--rebuild-mime-info-cache]</code> <code>[EDITOPTION]&#8230; FILE&#8230;</code> </p>
 <p> <code>desktop-file-edit [EDITOPTION]&#8230; FILE</code></p>
 <h2>DESCRIPTION</h2>
 <p> The <i>desktop-file-install</i> program is a tool to install, and optionally edit, desktop files. The <i>desktop-file-edit</i> program is a tool to edit a desktop file. They are mostly useful for developers and packagers. </p>
@@ -71,16 +71,13 @@ description: "desktop-file-install, desktop-file-edit – Installation and editi
 <p> Some environment variables change the behavior of <i>desktop-file-install</i>: </p>
 <p> <code>DESKTOP_FILE_VENDOR</code></p>
 <dl>
-<dt>
-</dt><dd> This variable can be used as an alternative to the <i>&#8211;vendor</i> option. If the <i>&#8211;vendor</i> option is used, this environment variable will be ignored.</dd></dl>
+<dd> This variable can be used as an alternative to the <i>&#8211;vendor</i> option. If the <i>&#8211;vendor</i> option is used, this environment variable will be ignored.</dd></dl>
 <p> <code>DESKTOP_FILE_INSTALL_DIR</code></p>
 <dl>
-<dt>
-</dt><dd> This variable can be used as an alternative to the <i>&#8211;dir</i> option. If the <i>&#8211;dir</i> option is used, this environment variable will be ignored.</dd></dl>
+<dd> This variable can be used as an alternative to the <i>&#8211;dir</i> option. If the <i>&#8211;dir</i> option is used, this environment variable will be ignored.</dd></dl>
 <p> <code>RPM_BUILD_ROOT</code></p>
 <dl>
-<dt>
-</dt><dd> This variable is set when building RPM packages. If the <i>&#8211;dir</i> option and the <code>DESKTOP_FILE_INSTALL_DIR</code> environment variable are not used, it will automatically be prepended to the default install directory to install the desktop files appropriately when building packages.</dd></dl>
+<dd> This variable is set when building RPM packages. If the <i>&#8211;dir</i> option and the <code>DESKTOP_FILE_INSTALL_DIR</code> environment variable are not used, it will automatically be prepended to the default install directory to install the desktop files appropriately when building packages.</dd></dl>
 <h2>BUGS</h2>
 <p> If you find bugs in the <i>desktop-file-install</i> program, please report these on <a rel="nofollow" href="https://bugs.freedesktop.org.">https://bugs.freedesktop.org.</a></p>
 <h2>SEE ALSO</h2>

@@ -93,8 +93,7 @@ description: "wn – command line interface to WordNet lexical database"
 <p> The results of a search are written to the standard output. For each search, the output consists a one line description of the search, followed by the search results. </p>
 <p> All searches other than <code>-over</code> list all senses matching the search results in the following general format. Items enclosed in italicized square brackets (<i>[~&#8230;~]</i>) may not be present. </p>
 <dl>
-<dt>
-</dt><dd> One line listing the number of senses matching the search request. </dd>
+<dd> One line listing the number of senses matching the search request. </dd>
 <p> Each sense matching the search requested displayed as follows: </p>
 <pre><code>
 Sense n

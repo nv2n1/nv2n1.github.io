@@ -13,8 +13,7 @@ description: "modecpy – Prepare response for MODE SENSE"
 <h2>Arguments</h2>
 <p><i>dest</i></p>
 <dl>
-<dd>
-</dd><dd>output buffer</dd></dl>
+<dd>output buffer</dd></dl>
 <p> <i>src</i></p>
 <dl>
 <dd>data being copied</dd></dl>

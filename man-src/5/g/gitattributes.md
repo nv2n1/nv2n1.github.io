@@ -24,7 +24,7 @@ description: "gitattributes – Defining attributes per path"
 <dd>The path has the attribute with special value &quot;true&quot;; this is specified by listing only the name of the attribute in the attribute list.</dd></dl>
 <p> Unset</p>
 <dl>
-<dd>The path has the attribute with special value &quot;false&quot;; this is specified by listing the name of the attribute prefixed with a dash <code>&#8211;</code> in the attribute list.</dd></dl>
+<dd>The path has the attribute with special value &quot;false&quot;; this is specified by listing the name of the attribute prefixed with a dash <code>--</code> in the attribute list.</dd></dl>
 <p> Set to a value</p>
 <dl>
 <dd>The path has the attribute with specified string value; this is specified by listing the name of the attribute followed by an equal sign <code>=</code> and its value in the attribute list.</dd></dl>
@@ -75,7 +75,7 @@ description: "gitattributes – Defining attributes per path"
 <dl>
 <dd>For backwards compatibility, the <code>crlf</code> attribute is interpreted as follows: </dd>
 <dl>
-<dd></dd>
+
 <pre>crlf text
 -crlf -text
 crlf=input eol=lf</pre>
@@ -86,7 +86,7 @@ crlf=input eol=lf</pre>
 <dd>While Git normally leaves file contents alone, it can be configured to normalize line endings to LF in the repository and, optionally, to convert them to CRLF when files are checked out. </dd>
 <p> If you simply want to have CRLF line endings in your working directory regardless of the repository you are working with, you can set the config variable &quot;core.autocrlf&quot; without using any attributes. </p>
 <dl>
-<dd></dd>
+
 <pre>[core]
  autocrlf = true</pre>
 </dl>
@@ -151,7 +151,7 @@ $ git commit -m &quot;Introduce end-of-line normalization&quot;</pre>
 <p> Use the <code>working-tree-encoding</code> attribute only if you cannot store a file in UTF-8 encoding and if you want Git to be able to process the content as text. </p>
 <p> As an example, use the following attributes if your <i>*.ps1</i> files are UTF-16 encoded with byte order mark (BOM) and you want Git to perform automatic line ending conversion based on your platform. </p>
 <dl>
-<dd></dd>
+
 <pre>*.ps1 text working-tree-encoding=UTF-16</pre>
 </dl>
 <p> Use the following attributes if your <i>*.ps1</i> files are UTF-16 little endian encoded without BOM and you want Git to use Windows line endings in the working directory (use <code>UTF-16LE-BOM</code> instead of <code>UTF-16LE</code> if you want UTF-16 little endian with BOM). Please note, it is highly recommended to explicitly define the line endings with <code>eol</code> if the <code>working-tree-encoding</code> attribute is used to avoid ambiguity. </p>
@@ -176,7 +176,7 @@ $ git commit -m &quot;Introduce end-of-line normalization&quot;</pre>
 <p>  <code>filter</code></p>
 <dl>
 <dd>A <code>filter</code> attribute can be set to a string value that names a filter driver specified in the configuration. </dd>
-<p> A filter driver consists of a <code>clean</code> command and a <code>smudge</code> command, either of which can be left unspecified. Upon checkout, when the <code>smudge</code> command is specified, the command is fed the blob object from its standard input, and its standard output is used to update the worktree file. Similarly, the <code>clean</code> command is used to convert the contents of worktree file upon checkin. By default these commands process only a single blob and terminate. If a long running <code>process</code> filter is used in place of <code>clean</code> and/or <code>smudge</code> filters, then Git can process all blobs with a single filter command invocation for the entire life of a single Git command, for example <code>git add &#8211;all</code>. If a long running <code>process</code> filter is configured then it always takes precedence over a configured single blob filter. See section below for the description of the protocol used to communicate with a <code>process</code> filter. </p>
+<p> A filter driver consists of a <code>clean</code> command and a <code>smudge</code> command, either of which can be left unspecified. Upon checkout, when the <code>smudge</code> command is specified, the command is fed the blob object from its standard input, and its standard output is used to update the worktree file. Similarly, the <code>clean</code> command is used to convert the contents of worktree file upon checkin. By default these commands process only a single blob and terminate. If a long running <code>process</code> filter is used in place of <code>clean</code> and/or <code>smudge</code> filters, then Git can process all blobs with a single filter command invocation for the entire life of a single Git command, for example <code>git add --all</code>. If a long running <code>process</code> filter is configured then it always takes precedence over a configured single blob filter. See section below for the description of the protocol used to communicate with a <code>process</code> filter. </p>
 <p> One use of the content filtering is to massage the content into a shape that is more convenient for the platform, filesystem, and the user to use. For this mode of operation, the key phrase here is &quot;more convenient&quot; and not &quot;turning something unusable into usable&quot;. In other words, the intent is that if someone unsets the filter driver definition, or does not have the appropriate filter program, the project should still be usable. </p>
 <p> Another use of the content filtering is to store the content that cannot be directly used in the repository (e.g. a UUID that refers to the true content stored outside Git, or an encrypted content) and turn it into a usable form upon checkout (e.g. download the external content, or decrypt the encrypted content). </p>
 <p> These two filters behave differently, and by default, a filter is taken as the former, massaging the contents into more convenient shape. A missing filter driver definition in the config, or a filter driver that exits with a non-zero status, is not an error but makes the filter a no-op passthru. </p>
@@ -184,7 +184,7 @@ $ git commit -m &quot;Introduce end-of-line normalization&quot;</pre>
 <p> Note: Whenever the clean filter is changed, the repo should be renormalized: $ git add &#8211;renormalize . </p>
 <p> For example, in .gitattributes, you would assign the <code>filter</code> attribute for paths. </p>
 <dl>
-<dd></dd>
+
 <pre>*.c filter=indent</pre>
 </dl>
 <p> Then you would define a &quot;filter.indent.clean&quot; and &quot;filter.indent.smudge&quot; configuration in your .git/config to specify a pair of commands to modify the contents of C programs when the source files are checked in (&quot;clean&quot; is run) and checked out (no change is made because the command is &quot;cat&quot;). </p>
@@ -218,7 +218,7 @@ $ git commit -m &quot;Introduce end-of-line normalization&quot;</pre>
 <p> When Git encounters the first file that needs to be cleaned or smudged, it starts the filter and performs the handshake. In the handshake, the welcome message sent by Git is &quot;git-filter-client&quot;, only version 2 is supported, and the supported capabilities are &quot;clean&quot;, &quot;smudge&quot;, and &quot;delay&quot;. </p>
 <p> Afterwards Git sends a list of &quot;key=value&quot; pairs terminated with a flush packet. The list will contain at least the filter command (based on the supported capabilities) and the pathname of the file to filter relative to the repository root. Right after the flush packet Git sends the content split in zero or more pkt-line packets and a flush packet to terminate content. Please note, that the filter must not send any response before it received the content and the final flush packet. Also note that the &quot;value&quot; of a &quot;key=value&quot; pair can contain the &quot;=&quot; character whereas the key would never contain that character. </p>
 <dl>
-<dd></dd>
+
 <pre>packet: git&gt; command=smudge
 packet: git&gt; pathname=path/testfile.dat
 packet: git&gt; 0000
@@ -270,7 +270,7 @@ packet: git&lt; 0000</pre>
 <dl>
 <dd>If the filter supports the &quot;delay&quot; capability, then Git can send the flag &quot;can-delay&quot; after the filter command and pathname. This flag denotes that the filter can delay filtering the current blob (e.g. to compensate network latencies) by responding with no content but with the status &quot;delayed&quot; and a flush packet. </dd>
 <dl>
-<dd></dd>
+
 <pre>packet: git&gt; command=smudge
 packet: git&gt; pathname=path/testfile.dat
 packet: git&gt; can-delay=1
@@ -341,7 +341,7 @@ packet: git&lt; 0000 # empty list, keep &quot;status=success&quot; unchanged!</p
 <dd>The definition of a diff driver is done in <code>gitconfig</code>, not <code>gitattributes</code> file, so strictly speaking this manual page is a wrong place to talk about it. However&#8230; </dd>
 <p> To define an external diff driver <code>jcdiff</code>, add a section to your <code>$GIT_DIR/config</code> file (or <code>$HOME/.gitconfig</code> file) like this: </p>
 <dl>
-<dd></dd>
+
 <pre>[diff &quot;jcdiff&quot;]
  command = j-c-diff</pre>
 </dl>
@@ -350,7 +350,7 @@ packet: git&lt; 0000 # empty list, keep &quot;status=success&quot; unchanged!</p
 <dl>
 <dd>Each group of changes (called a &quot;hunk&quot;) in the textual diff output is prefixed with a line of the form: </dd>
 <dl>
-<dd></dd>
+
 <pre>@@ -k,l +n,m @@ TEXT</pre>
 </dl>
 <p> This is called a <i>hunk header</i>. The &quot;TEXT&quot; portion is by default a line that begins with an alphabet, an underscore or a dollar sign; this matches what GNU <i>diff -p</i> output uses. This default selection however is not suited for some contents, and you can use a customized pattern to make a selection. </p>
@@ -418,9 +418,9 @@ packet: git&lt; 0000 # empty list, keep &quot;status=success&quot; unchanged!</p
 </dl>
 <p>  <code>Customizing word diff</code></p>
 <dl>
-<dd>You can customize the rules that <code>git diff &#8211;word-diff</code> uses to split words in a line, by specifying an appropriate regular expression in the &quot;diff.*.wordRegex&quot; configuration variable. For example, in TeX a backslash followed by a sequence of letters forms a command, but several such commands can be run together without intervening whitespace. To separate them, use a regular expression in your <code>$GIT_DIR/config</code> file (or <code>$HOME/.gitconfig</code> file) like this: </dd>
+<dd>You can customize the rules that <code>git diff --word-diff</code> uses to split words in a line, by specifying an appropriate regular expression in the &quot;diff.*.wordRegex&quot; configuration variable. For example, in TeX a backslash followed by a sequence of letters forms a command, but several such commands can be run together without intervening whitespace. To separate them, use a regular expression in your <code>$GIT_DIR/config</code> file (or <code>$HOME/.gitconfig</code> file) like this: </dd>
 <dl>
-<dd></dd>
+
 <pre>[diff &quot;tex&quot;]
  wordRegex = &quot;\\[a-zA-Z]+|[{}]|\\.|[^\{}[:space:]]+&quot;</pre>
 </dl>
@@ -431,7 +431,7 @@ packet: git&lt; 0000 # empty list, keep &quot;status=success&quot; unchanged!</p
 <p> The <code>textconv</code> config option is used to define a program for performing such a conversion. The program should take a single argument, the name of a file to convert, and produce the resulting text on stdout. </p>
 <p> For example, to show the diff of the exif information of a file instead of the binary information (assuming you have the exif tool installed), add the following section to your <code>$GIT_DIR/config</code> file (or <code>$HOME/.gitconfig</code> file): </p>
 <dl>
-<dd></dd>
+
 <pre>[diff &quot;jpg&quot;]
  textconv = exif</pre>
 </dl>
@@ -464,7 +464,7 @@ packet: git&lt; 0000 # empty list, keep &quot;status=success&quot; unchanged!</p
 <dd>Git usually guesses correctly whether a blob contains text or binary data by examining the beginning of the contents. However, sometimes you may want to override its decision, either because a blob contains binary data later in the file, or because the content, while technically composed of text characters, is opaque to a human reader. For example, many postscript files contain only ASCII characters, but produce noisy and meaningless diffs. </dd>
 <p> The simplest way to mark a file as binary is to unset the diff attribute in the <code>.gitattributes</code> file: </p>
 <dl>
-<dd></dd>
+
 <pre>*.ps -diff</pre>
 </dl>
 <p> This will cause Git to generate <code>Binary files differ</code> (or a binary patch, if binary patches are enabled) instead of a regular diff. </p>
@@ -511,7 +511,7 @@ packet: git&lt; 0000 # empty list, keep &quot;status=success&quot; unchanged!</p
 <dd>The definition of a merge driver is done in the <code>.git/config</code> file, not in the <code>gitattributes</code> file, so strictly speaking this manual page is a wrong place to talk about it. However&#8230; </dd>
 <p> To define a custom merge driver <code>filfre</code>, add a section to your <code>$GIT_DIR/config</code> file (or <code>$HOME/.gitconfig</code> file) like this: </p>
 <dl>
-<dd></dd>
+
 <pre>[merge &quot;filfre&quot;]
  name = feel-free merge driver
  driver = filfre %O %A %B %L %P
@@ -527,7 +527,7 @@ packet: git&lt; 0000 # empty list, keep &quot;status=success&quot; unchanged!</p
 <dd>This attribute controls the length of conflict markers left in the work tree file during a conflicted merge. Only setting to the value to a positive integer has any meaningful effect. </dd>
 <p> For example, this line in <code>.gitattributes</code> can be used to tell the merge machinery to leave much longer (instead of the usual 7-character-long) conflict markers when merging the file <code>Documentation/git-merge.txt</code> results in a conflict. </p>
 <dl>
-<dd></dd>
+
 <pre>Documentation/git-merge.txt conflict-marker-size=32</pre>
 </dl>
 </dl>
@@ -555,7 +555,7 @@ packet: git&lt; 0000 # empty list, keep &quot;status=success&quot; unchanged!</p
 <dd>Files and directories with the attribute <code>export-ignore</code> won&#8217;t be added to archive files.</dd></dl>
 <p>  <code>export-subst</code></p>
 <dl>
-<dd>If the attribute <code>export-subst</code> is set for a file then Git will expand several placeholders when adding this file to an archive. The expansion depends on the availability of a commit ID, i.e., if <code><a href="/docs/linux/man/1-git-archive/">git-archive</a></code>(1) has been given a tree instead of a commit or a tag then no replacement will be done. The placeholders are the same as those for the option <code>&#8211;pretty=format:</code> of <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1), except that they need to be wrapped like this: <code>$Format:PLACEHOLDERS$</code> in the file. E.g. the string <code>$Format:%H$</code> will be replaced by the commit hash. However, only one <code>%(describe)</code> placeholder is expanded per archive to avoid denial-of-service attacks.</dd></dl>
+<dd>If the attribute <code>export-subst</code> is set for a file then Git will expand several placeholders when adding this file to an archive. The expansion depends on the availability of a commit ID, i.e., if <code><a href="/docs/linux/man/1-git-archive/">git-archive</a></code>(1) has been given a tree instead of a commit or a tag then no replacement will be done. The placeholders are the same as those for the option <code>--pretty=format:</code> of <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1), except that they need to be wrapped like this: <code>$Format:PLACEHOLDERS$</code> in the file. E.g. the string <code>$Format:%H$</code> will be replaced by the commit hash. However, only one <code>%(describe)</code> placeholder is expanded per archive to avoid denial-of-service attacks.</dd></dl>
 <p> </p>
 <h3>Packing objects</h3>
 <p> <code>delta</code></p>

@@ -4,6 +4,7 @@ name: "snd_pcm_set_runtime_buffer"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_set_runtime_buffer/"
+description: "snd_pcm_set_runtime_buffer - Set the PCM runtime buffer"
 ---
 
 snd_pcm_set_runtime_buffer - Set the PCM runtime buffer
@@ -15,7 +16,7 @@ snd_pcm_set_runtime_buffer - Set the PCM runtime buffer
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>PCM substream to set</dd></dl>
+<dl><dd>PCM substream to set</dd></dl>
  
 
  <i>bufp</i>

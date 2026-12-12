@@ -58,18 +58,16 @@ description: "proj – forward cartographic projection filter invproj – invers
 <h2>EXAMPLE</h2>
 <p> The following script</p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr><tt>proj&nbsp;<wbr>+proj=utm&nbsp;<wbr>+lon_0=112w&nbsp;<wbr>+ellps=clrk66 -r&nbsp;<wbr>&lt;&lt;EOF<br/>
-&nbsp;<wbr>45d15'33.1&quot;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>111.5W</dd>
-<p>&nbsp;<wbr>45d15.551666667N<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-111d30</p>
-<p>&nbsp;<wbr>+45.25919444444<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>111d30'000w</p>
-<p>&nbsp;<wbr>EOF</tt></dl>
+<dd>
+&nbsp;<tt>proj&nbsp;+proj=utm&nbsp;+lon_0=112w&nbsp;+ellps=clrk66 -r&nbsp;&lt;&lt;EOF<br/>
+&nbsp;45d15'33.1&quot;<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>111.5W</dd>
+<p>&nbsp;45d15.551666667N<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-111d30</p>
+<p>&nbsp;+45.25919444444<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>111d30'000w</p>
+<p>&nbsp;EOF</tt></dl>
 <p> will perform UTM forward projection with a standard UTM central meridian nearest longitude 112&#176;W. The geographic values of this example are equivalent and meant as examples of various forms of DMS input. The x-y output data will appear as three lines of:</p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr><tt>460769.27<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>5011648.45
+<dd>
+&nbsp;<tt>460769.27<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>5011648.45
 </dd></dl>
 <p> </tt></p>
 <h2>OTHER PROGRAMS</h2>

@@ -13,8 +13,7 @@ description: "nand_isreserved_bbt – [NAND Interface] Check if a block is reser
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>offs</i></p>
 <dl>
 <dd>offset in the device</dd></dl>

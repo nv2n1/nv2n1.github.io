@@ -19,13 +19,13 @@ description: "docbook2man – Convert DocBook to man pages"
 <p> The available options are essentially the union of the options from <code><a href="/docs/linux/man/1-db2x_xsltproc/">db2x_xsltproc</a></code>(1) and <code><a href="/docs/linux/man/1-db2x_manxml/">db2x_manxml</a></code>(1). </p>
 <p> Some commonly-used options are listed below:</p>
 <dl>
-<dt><code>&#8211;encoding=</code><i>encoding</i></dt>
+<dt><code>--encoding=</code><i>encoding</i></dt>
 <dd> Sets the character encoding of the output.</dd>
-<dt><code>&#8211;string-param </code><i>parameter</i><code>=</code><i>value</i></dt>
+<dt><code>--string-param </code><i>parameter</i><code>=</code><i>value</i></dt>
 <dd> Sets a stylesheet parameter (options that affect how the output looks). See &#8220;Stylesheet parameters&#8221; below for the parameters that can be set.</dd>
-<dt><code>&#8211;sgml</code></dt>
+<dt><code>--sgml</code></dt>
 <dd> Accept an SGML source document as input instead of XML.</dd>
-<dt><code>&#8211;solinks</code></dt>
+<dt><code>--solinks</code></dt>
 <dd> Make stub pages for alternate names for an output man page.</dd></dl>
 <h3>STYLESHEET PARAMETERS</h3>
 <dl>

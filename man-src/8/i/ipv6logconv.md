@@ -17,29 +17,28 @@ description: "ipv6logconv – HTTP server log file converter for statistics"
 <h2>Options</h2>
 <p>General options:</p>
 <dl>
-<dt><code>[-d|&#8211;debug </code><i>DEBUGVALUE</i><code>]</code></dt>
+<dt><code>[-d|--debug </code><i>DEBUGVALUE</i><code>]</code></dt>
 <dd>debug value (bitwise like) can also be set by IPV6CALC_DEBUG environment value</dd>
-<dt><code>[-v|&#8211;version [-v [-v]]]</code></dt>
+<dt><code>[-v|--version [-v [-v]]]</code></dt>
 <dd>version information (2 optional detail levels)</dd>
-<dt><code>[-v|&#8211;version -h]</code></dt>
+<dt><code>[-v|--version -h]</code></dt>
 <dd>explanation of feature tokens</dd>
-<dt><code>[-V|&#8211;verbose]</code></dt>
+<dt><code>[-V|--verbose]</code></dt>
 <dd>be more verbose</dd>
-<dt><code>[-h|&#8211;help|-?]</code></dt>
+<dt><code>[-h|--help|-?]</code></dt>
 <dd>this online help</dd></dl>
 <p> Performance options:</p>
 <dl>
-<dt><code>[-n|&#8211;nocache]</code></dt>
+<dt><code>[-n|--nocache]</code></dt>
 <dd>disable caching</dd>
-<dt><code>[-c|&#8211;cachelimit </code><i>VALUE</i><code>]</code></dt>
+<dt><code>[-c|--cachelimit </code><i>VALUE</i><code>]</code></dt>
 <dd>set cache limit; default: <code>20</code>, maximum: <code>200</code>.</dd></dl>
 <p> Output options:</p>
 <dl>
-<dt><code>[&#8211;out </code><i>OUTPUTTYPE</i><code>]</code></dt>
+<dt><code>[--out </code><i>OUTPUTTYPE</i><code>]</code></dt>
 <dd>Specify output type:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>addrtype</code></dt>
 <dd>Address type</dd>
 <dt><code>ouitype</code></dt>

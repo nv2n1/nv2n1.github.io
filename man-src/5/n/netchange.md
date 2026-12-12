@@ -16,10 +16,8 @@ description: "netchange – format of netchange files read by irsim."
 <dt><code>a</code>dd<i> type gate source drain length width [area]</i></dt>
 <dd>Add a new transistor of <i>type</i> to the network. Currently, <i>type</i> may be:</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>n</code></dt>
 <dd>n-channel enhancement transistor.</dd>
 <dt><code>p</code></dt>
@@ -32,22 +30,18 @@ description: "netchange – format of netchange files read by irsim."
 <dd>Delete an existing transistor from the net. All the parameters have the same meaning as for the <code>a</code>dd command.</dd>
 <dt><code>m</code>ove <i>type gate source drain length width [area] g s d</i></dt>
 <dd>Move an existing transistor to a new location the net. <i>type, gate, source, drain, length, width, and area</i> have the same meaning as for the <code>a</code>dd command. <i>g, s,</i> and <i>d</i> are the names of nodes to which the gate, source and drain should be connected. If a particular terminal(s) is not to be re-connected, the name can be specified using an &quot;*&quot;. Any or all of <i>g, s,</i> and <i>d</i> may be &quot;*&quot;. For example, to move the gate of an n-channel transistor from node <i>old</i> to <i>new</i> the following command would be used:</dd>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code>m n old src_node drn_node 4 2.2 new * *</code></dt>
-<dd>
-</dd><dd>Note that the <i>drain</i> and <i>source</i> terminals, and the <i>g</i> and <i>s</i> terminals are interchangeable; the simulator will know if these are swapped. So the last example could also have been written:</dd>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code>m n old drn_node src_node 4 2.2 new * *</code></dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code>m n old src_node drn_node 4 2.2 new * *</code></dt>
+<dd>Note that the <i>drain</i> and <i>source</i> terminals, and the <i>g</i> and <i>s</i> terminals are interchangeable; the simulator will know if these are swapped. So the last example could also have been written:</dd>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code>m n old drn_node src_node 4 2.2 new * *</code></dt>
 <dt><code>c</code>apacitance <i>node value</i></dt>
-<dd>
-</dd><dd>Change the capacitance of a node by <i>value</i> picofarads. <i>Value</i> may be negative, thereby decreasing the node&#8217;s capacitance. <i>Node</i> is the node name.</dd>
+<dd>Change the capacitance of a node by <i>value</i> picofarads. <i>Value</i> may be negative, thereby decreasing the node&#8217;s capacitance. <i>Node</i> is the node name.</dd>
 <dt><code>N </code><i>node metal-area poly-area diff-area diff-perimeter</i></dt>
 <dd>Change the capacitance of <i>node</i> using the area and perimeter information of the metal, polysilicon, and diffusion layers. All the parameters should be in lambda (or lambda `for areas) units, they will internally&#8217; be converted to the appropriate capacitance as defined in the configuration file. The values can be negative to decrease the capacitance.</dd>
 <dt><code>M </code><i>node M2A M2P MA MP PA PP DA DP PDA PDP</i></dt>
 <dd>Change the capacitance of <i>node,</i> using the following geometrical information:</dd></dl>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>M2A</i></dt>
 <dd>area of 2nd-level metal</dd>
 <dt><i>M2P</i></dt>

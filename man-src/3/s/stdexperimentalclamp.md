@@ -4,6 +4,7 @@ name: "stdexperimentalclamp"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalclamp/"
+description: "std::experimental::clamp - std::experimental::clamp"
 ---
 
 std::experimental::clamp - std::experimental::clamp

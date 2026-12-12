@@ -24,12 +24,12 @@ description: "ipactl – IPA Server Control Interface"
 <dd>Stop then start all of the services that make up IPA</dd>
 <dt>status</dt>
 <dd>Provides status of all the services that make up IPA</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd>Display debugging information</dd>
-<dt><code>&#8211;skip-version-check</code></dt>
+<dt><code>--skip-version-check</code></dt>
 <dd>Skip version check</dd>
-<dt><code>&#8211;ignore-service-failures</code></dt>
+<dt><code>--ignore-service-failures</code></dt>
 <dd>If any service start fails, do not rollback the services, continue with the operation</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd>Force IPA to start. Combine options &#8211;skip-version-check and &#8211;ignore-service-failures </dd>
 </dl>

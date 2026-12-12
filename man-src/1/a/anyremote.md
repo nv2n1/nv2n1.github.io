@@ -5,6 +5,7 @@ name: "anyremote"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-anyremote/"
+description: "anyremote - control PC with Bluetooth cell phone"
 ---
 
 anyremote - control PC with Bluetooth cell phone 
@@ -17,7 +18,7 @@ anyremote - control PC with Bluetooth cell phone
  anyremote [-f file] [-s connect string] [-log] [-a] 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-fe port]&nbsp;<wbr>[-http]&nbsp;<wbr>[-u username]&nbsp;<wbr>[-name SDP service name]&nbsp;<wbr>[-password] 
+&nbsp;&nbsp;&nbsp;&nbsp;[-fe port]&nbsp;[-http]&nbsp;[-u username]&nbsp;[-name SDP service name]&nbsp;[-password] 
 
  anyremote -h|-v 
 
@@ -59,28 +60,28 @@ anyremote - control PC with Bluetooth cell phone
 
  where connect string can be one of: 
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>bluetooth:_channel_ (Server mode - bluetooth connection)
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>bluetooth:_channel_ (Server mode - bluetooth connection)
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>socket:_port_<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> (Server mode - TCP/IP connection)
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>socket:_port_<tt>&nbsp;&nbsp;&nbsp;</tt> (Server mode - TCP/IP connection)
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>local:/dev/ircommX (Server mode - IR connection)
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>local:/dev/ircommX (Server mode - IR connection)
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/dev/rfcomm#<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> (AT mode - bluetooth connection)
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/dev/rfcomm#<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt> (AT mode - bluetooth connection)
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/dev/ttyACM#<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> (AT mode - cable connection)
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/dev/ttyACM#<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt> (AT mode - cable connection)
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/dev/ircomm#<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> (AT mode - IR connection)
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/dev/ircomm#<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt> (AT mode - IR connection)
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ilirc:_AF_LOCAL socket file_ (use with inputlircd)
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ilirc:_AF_LOCAL socket file_ (use with inputlircd)
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>stdin
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>stdin
 
 <h3>-log</h3>
 
@@ -128,7 +129,7 @@ anyremote - control PC with Bluetooth cell phone
 
  if started from root, allows to set effective user ID to specified user 
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>
  
 
 <h2>AUTHORS</h2>

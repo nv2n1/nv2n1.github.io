@@ -4,6 +4,7 @@ name: "stdrangesforwardrange"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangesforwardrange/"
+description: "std::ranges::ForwardRange - std::ranges::ForwardRange"
 ---
 
 std::ranges::ForwardRange - std::ranges::ForwardRange

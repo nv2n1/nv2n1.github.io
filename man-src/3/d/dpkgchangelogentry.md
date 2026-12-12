@@ -4,6 +4,7 @@ name: "dpkgchangelogentry"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgchangelogentry/"
+description: "Dpkg::Changelog::Entry - represents a changelog entry"
 ---
 
 Dpkg::Changelog::Entry - represents a changelog entry 
@@ -12,7 +13,7 @@ Dpkg::Changelog::Entry - represents a changelog entry
 <h2>Functions</h2><dl COMPACT><dt>my $entry = Dpkg::Changelog::Entry-&gt;<i>new()</i>
 </dt><dd>Creates a new object. It doesn't represent a real changelog entry until one has been successfully parsed or built from scratch.
 </dd><dt>my $str = $entry-&gt;<i>output()</i>
-</dt><dd></dd><dt>&quot;$entry&quot;
+</dt><dt>&quot;$entry&quot;
 </dt><dd>Get a string representation of the changelog entry.
 </dd><dt>$entry-&gt;output($fh)
 </dt><dd>Print the string representation of the changelog entry to a filehandle.

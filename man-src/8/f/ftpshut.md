@@ -25,8 +25,7 @@ description: "ftpshut – shut down all proftpd servers at a given time"
 <dt><code>warning-message</code></dt>
 <dd>Optionally provide a message which will be sent to new connections (if denied) and existing connections (when disconnected). The message can contain the following magic cookies, which will be replaced as follows before being sent to new or existing connections:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>%s</code></dt>
 <dd>time proftpd is being shut down</dd>
 <dt><code>%r</code></dt>

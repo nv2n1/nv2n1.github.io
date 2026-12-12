@@ -13,8 +13,7 @@ description: "iscsi_scan_finished – helper to report when running scans are do
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>scsi host</dd></dl>
+<dd>scsi host</dd></dl>
 <p> <i>time</i></p>
 <dl>
 <dd>scan run time</dd></dl>

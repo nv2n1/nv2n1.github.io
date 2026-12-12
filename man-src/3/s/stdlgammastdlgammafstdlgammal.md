@@ -77,18 +77,18 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;lgamma<code>(10)</code> = 12.8018, log(9!) = 12.8018<br/>
-&nbsp;<wbr>&nbsp;lgamma(0.5) = 0.572365 , log(sqrt(pi)) = 0.572365<br/>
-&nbsp;<wbr>&nbsp;lgamma<code>(1)</code> = 0<br/>
-&nbsp;<wbr>&nbsp;lgamma(+Inf) = inf<br/>
-&nbsp;<wbr>&nbsp;lgamma<code>(0)</code> = inf<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errno == ERANGE: Numerical result out of range<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FE_DIVBYZERO raised</p>
+<p>&nbsp;&nbsp;lgamma<code>(10)</code> = 12.8018, log(9!) = 12.8018<br/>
+&nbsp;&nbsp;lgamma(0.5) = 0.572365 , log(sqrt(pi)) = 0.572365<br/>
+&nbsp;&nbsp;lgamma<code>(1)</code> = 0<br/>
+&nbsp;&nbsp;lgamma(+Inf) = inf<br/>
+&nbsp;&nbsp;lgamma<code>(0)</code> = inf<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errno == ERANGE: Numerical result out of range<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FE_DIVBYZERO raised</p>
 <h2>See also</h2>
 <p>tgamma<br/>
 tgammaf<br/>
 tgammal gamma function<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

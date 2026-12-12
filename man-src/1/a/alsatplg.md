@@ -18,27 +18,27 @@ description: "alsatplg – ALSA Topology Compiler"
 <h2>OPTIONS</h2>
 <p> Available options:</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> this help</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> show the utility version and versions of used libraries</dd>
-<dt><code>-c</code>, <code>&#8211;compile</code> <i>FILE</i></dt>
+<dt><code>-c</code>, <code>--compile</code> <i>FILE</i></dt>
 <dd> source configuration file for the compilation</dd>
-<dt><code>-d</code>, <code>&#8211;decode</code> <i>FILE</i></dt>
+<dt><code>-d</code>, <code>--decode</code> <i>FILE</i></dt>
 <dd> source binary topology file for the decode</dd>
-<dt><code>-n</code>, <code>&#8211;normalize</code> <i>FILE</i></dt>
+<dt><code>-n</code>, <code>--normalize</code> <i>FILE</i></dt>
 <dd> parse and save the configuration file in the normalized format</dd>
-<dt><code>-u</code>, <code>&#8211;dump</code> <i>FILE</i></dt>
+<dt><code>-u</code>, <code>--dump</code> <i>FILE</i></dt>
 <dd> parse and save the configuration file in the specified format</dd>
-<dt><code>-o</code>, <code>&#8211;output</code> <i>FILE</i></dt>
+<dt><code>-o</code>, <code>--output</code> <i>FILE</i></dt>
 <dd> output file</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code> <i>LEVEL</i></dt>
+<dt><code>-v</code>, <code>--verbose</code> <i>LEVEL</i></dt>
 <dd> set verbose level</dd>
-<dt><code>-s</code>, <code>&#8211;sort</code></dt>
+<dt><code>-s</code>, <code>--sort</code></dt>
 <dd> sort the configuration identifiers (set for normalization)</dd>
-<dt><code>-x</code>, <code>&#8211;nocheck</code></dt>
+<dt><code>-x</code>, <code>--nocheck</code></dt>
 <dd> save the configuration without additional integrity check</dd>
-<dt><code>-z</code>, <code>&#8211;dapm-nosort</code></dt>
+<dt><code>-z</code>, <code>--dapm-nosort</code></dt>
 <dd> do not sort DAPM graph items (like in version 1.2.1-)</dd></dl>
 <h2>FILES</h2>
 <p> The master topology files for each supported sound card are in <code>/usr/share/alsa/topology</code>. </p>

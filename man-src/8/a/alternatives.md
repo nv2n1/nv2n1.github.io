@@ -9,13 +9,13 @@ description: "alternatives – maintain symbolic links determining default comma
 
 <p>alternatives &#8211; maintain symbolic links determining default commands</p>
 <h2>Synopsis</h2>
-<p><code>alternatives</code> [<i>options</i>] <code>&#8211;install</code> <i>link name path priority</i> [<code>&#8211;slave</code> <i>link name</i> <i>path</i>]&#8230; [<code>&#8211;initscript</code> <i>service</i>] [<code>&#8211;family</code> <i>name</i>] </p>
-<p> <code>alternatives</code> [<i>options</i>] <code>&#8211;remove</code> <i>name path</i> </p>
-<p> <code>alternatives</code> [<i>options</i>] <code>&#8211;set</code> <i>name path</i> </p>
-<p> <code>alternatives</code> [<i>options</i>] <code>&#8211;auto</code> <i>name</i> </p>
-<p> <code>alternatives</code> [<i>options</i>] <code>&#8211;display</code> <i>name</i> </p>
-<p> <code>alternatives</code> [<i>options</i>] <code>&#8211;config</code> <i>name</i> </p>
-<p> <code>alternatives</code> [<i>options</i>] <code>&#8211;list</code> <i>name</i></p>
+<p><code>alternatives</code> [<i>options</i>] <code>--install</code> <i>link name path priority</i> [<code>--slave</code> <i>link name</i> <i>path</i>]&#8230; [<code>--initscript</code> <i>service</i>] [<code>--family</code> <i>name</i>] </p>
+<p> <code>alternatives</code> [<i>options</i>] <code>--remove</code> <i>name path</i> </p>
+<p> <code>alternatives</code> [<i>options</i>] <code>--set</code> <i>name path</i> </p>
+<p> <code>alternatives</code> [<i>options</i>] <code>--auto</code> <i>name</i> </p>
+<p> <code>alternatives</code> [<i>options</i>] <code>--display</code> <i>name</i> </p>
+<p> <code>alternatives</code> [<i>options</i>] <code>--config</code> <i>name</i> </p>
+<p> <code>alternatives</code> [<i>options</i>] <code>--list</code> <i>name</i></p>
 <h2>Description</h2>
 <p><code>alternatives</code> creates, removes, maintains and displays information about the symbolic links comprising the alternatives system. The alternatives system is a reimplementation of the Debian alternatives system. It was rewritten primarily to remove the dependence on perl; it is intended to be a drop in replacement for Debian&#8217;s <code>update-dependencies</code> script. This man page is a slightly modified version of the man page from the Debian project. </p>
 <p> It is possible for several programs fulfilling the same or similar functions to be installed on a single system at the same time. For example, many systems have several text editors installed at once. This gives choice to the users of a system, allowing each to use a different editor, if desired, but makes it difficult for a program to make a good choice of editor to invoke if the user has not specified a particular preference. </p>
@@ -54,47 +54,47 @@ description: "alternatives – maintain symbolic links determining default comma
 <p>Exactly one action must be specified if <code>alternatives</code> is to perform any meaningful task. Any number of the common options may be specified together with any action.</p>
 <h3>Common Options</h3>
 <dl>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Generate more comments about what <code>alternatives</code> is doing.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd>Don&#8217;t generate any comments unless errors occur. This option is not yet implemented.</dd>
-<dt><code>&#8211;test</code></dt>
+<dt><code>--test</code></dt>
 <dd>Don&#8217;t actually do anything, just say what would be done. This option is not yet implemented.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Give some usage information (and say which version of <code>alternatives</code> this is).</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Tell which version of <code>alternatives</code> this is (and give some usage information).</dd>
-<dt><code>&#8211;altdir</code> <i>directory</i></dt>
+<dt><code>--altdir</code> <i>directory</i></dt>
 <dd>Specifies the alternatives directory, when this is to be different from the default.</dd>
-<dt><code>&#8211;admindir</code> <i>directory</i></dt>
+<dt><code>--admindir</code> <i>directory</i></dt>
 <dd>Specifies the administrative directory, when this is to be different from the default.</dd></dl>
 <h3>Actions</h3>
 <dl>
-<dt><code>&#8211;install</code> <i>link name path priority</i> [<code>&#8211;slave</code> <i>slink sname spath</i>] [<code>&#8211;initscript</code> <i>service</i>]&#8230;</dt>
-<dd>Add a group of alternatives to the system. <i>name</i> is the generic name for the master link, <i>link</i> is the name of its symlink, <i>path</i> is the alternative being introduced for the master link, and <i>priority</i> is the priority of the alternatives group. Higher priorities take precendence if no alternative is manually selected. <i>sname</i>, <i>slink</i> and <i>spath</i> are the generic name, symlink name and alternative for a slave link, and <i>service</i> is the name of any associated initscript for the alternative. <code>NOTE:</code> <code>&#8211;initscript and &#8211;family</code> are a Red Hat Linux specific options. Zero or more <code>&#8211;slave</code> options, each followed by three arguments, may be specified.</dd>
+<dt><code>--install</code> <i>link name path priority</i> [<code>--slave</code> <i>slink sname spath</i>] [<code>--initscript</code> <i>service</i>]&#8230;</dt>
+<dd>Add a group of alternatives to the system. <i>name</i> is the generic name for the master link, <i>link</i> is the name of its symlink, <i>path</i> is the alternative being introduced for the master link, and <i>priority</i> is the priority of the alternatives group. Higher priorities take precendence if no alternative is manually selected. <i>sname</i>, <i>slink</i> and <i>spath</i> are the generic name, symlink name and alternative for a slave link, and <i>service</i> is the name of any associated initscript for the alternative. <code>NOTE:</code> <code>--initscript and --family</code> are a Red Hat Linux specific options. Zero or more <code>--slave</code> options, each followed by three arguments, may be specified.</dd>
 <dd>If the master symlink specified exists already in the alternatives system&#8217;s records, the information supplied will be added as a new set of alternatives for the group. Otherwise, a new group, set to automatic mode, will be added with this information. If the group is in automatic mode, and the newly added alternatives&#8217; priority is higher than any other installed alternatives for this group, the symlinks will be updated to point to the newly added alternatives. </dd>
-<p> If <code>&#8211;initscript</code> is used, the alternatives system will manage the initscript associated with the alternative via <code>chkconfig,</code> registering and unregistering the init script depending on which alternative is active. </p>
-<p> <code>NOTE:</code> <code>&#8211;initscript</code> is a Red Hat Linux specific option. </p>
-<p> <code>&#8211;family</code> can be used to group similar alternatives. If the group is in manual mode and the alternative currently used is removed, alternatives will try to change links to different one with same family and highest priority. </p>
-<p> <code>NOTE:</code> <code>&#8211;family</code> is a Red Hat Linux specific option.</p>
-<dt><code>&#8211;remove</code> <i>name path</i></dt>
+<p> If <code>--initscript</code> is used, the alternatives system will manage the initscript associated with the alternative via <code>chkconfig,</code> registering and unregistering the init script depending on which alternative is active. </p>
+<p> <code>NOTE:</code> <code>--initscript</code> is a Red Hat Linux specific option. </p>
+<p> <code>--family</code> can be used to group similar alternatives. If the group is in manual mode and the alternative currently used is removed, alternatives will try to change links to different one with same family and highest priority. </p>
+<p> <code>NOTE:</code> <code>--family</code> is a Red Hat Linux specific option.</p>
+<dt><code>--remove</code> <i>name path</i></dt>
 <dd>Remove an alternative and all of its associated slave links. <i>name</i> is a name in the alternatives directory, and <i>path</i> is an absolute filename to which <i>name</i> could be linked. If <i>name</i> is indeed linked to <i>path</i>, <i>name</i> will be updated to point to another appropriate alternative, or removed if there is no such alternative left. Associated slave links will be updated or removed, correspondingly. If the link is not currently pointing to <i>path</i>, no links are changed; only the information about the alternative is removed.</dd>
-<dt><code>&#8211;set</code> <i>name path</i></dt>
+<dt><code>--set</code> <i>name path</i></dt>
 <dd>The symbolic link and slaves for link group <i>name</i> set to those configured for <i>path</i>, and the link group is set to manual mode. This option is not in the original Debian implementation.</dd>
-<dt><code>&#8211;config</code> <i>name</i></dt>
+<dt><code>--config</code> <i>name</i></dt>
 <dd>Present the user with a configuration menu for choosing the master link and slaves for link group <i>name</i>. Once chosen, the link group is set to manual mode.</dd>
-<dt><code>&#8211;auto</code> <i>name</i></dt>
+<dt><code>--auto</code> <i>name</i></dt>
 <dd>Switch the master symlink <i>name</i> to automatic mode. In the process, this symlink and its slaves are updated to point to the highest priority installed alternatives.</dd>
-<dt><code>&#8211;display</code> <i>name</i></dt>
+<dt><code>--display</code> <i>name</i></dt>
 <dd>Display information about the link group of which <i>name</i> is the master link. Information displayed includes the group&#8217;s mode (auto or manual), which alternative the symlink currently points to, what other alternatives are available (and their corresponding slave alternatives), and the highest priority alternative currently installed.</dd>
-<dt><code>&#8211;list </code></dt>
+<dt><code>--list </code></dt>
 <dd>Display information about all link groups.</dd></dl>
 <h2>Files</h2>
 <dl>
 <dt><i>/etc/alternatives/</i></dt>
-<dd>The default alternatives directory. Can be overridden by the <code>&#8211;altdir</code> option.</dd>
+<dd>The default alternatives directory. Can be overridden by the <code>--altdir</code> option.</dd>
 <dt><i>/var/lib/alternatives/</i></dt>
-<dd>The default administration directory. Can be overridden by the <code>&#8211;admindir</code> option.</dd></dl>
+<dd>The default administration directory. Can be overridden by the <code>--admindir</code> option.</dd></dl>
 <h2>Exit Status</h2>
 <dl>
 <dt>0</dt>

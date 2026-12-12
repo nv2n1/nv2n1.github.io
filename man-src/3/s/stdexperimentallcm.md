@@ -4,6 +4,7 @@ name: "stdexperimentallcm"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentallcm/"
+description: "std::experimental::lcm - std::experimental::lcm"
 ---
 
 std::experimental::lcm - std::experimental::lcm
@@ -32,5 +33,5 @@ Throws no exceptions.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constexpr function template returning the greatest common divisor of two integers 
+&nbsp;&nbsp;&nbsp;&nbsp;constexpr function template returning the greatest common divisor of two integers 
 gcd <i>(function template)</i> 

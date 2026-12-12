@@ -15,11 +15,11 @@ description: "avahi-set-host-name – Change mDNS host name"
 <p> Set the mDNS host name of a currently running Avahi daemon. The effect of this operation is not persistent across daemon restarts. This operation is usually privileged.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-v | &#8211;verbose</code></dt>
+<dt><code>-v | --verbose</code></dt>
 <dd> Enable verbose mode.</dd>
-<dt><code>-h | &#8211;help</code></dt>
+<dt><code>-h | --help</code></dt>
 <dd> Show help.</dd>
-<dt><code>-V | &#8211;version</code></dt>
+<dt><code>-V | --version</code></dt>
 <dd> Show version information.</dd></dl>
 <h2>AUTHORS</h2>
 <p> The Avahi Developers &lt;avahi (at) lists (dot) freedesktop (dot) org&gt;; Avahi is available from <code><a rel="nofollow" href="http://avahi.org/">http://avahi.org/</a></code></p>

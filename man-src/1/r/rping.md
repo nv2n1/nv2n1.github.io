@@ -5,6 +5,7 @@ name: "rping"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rping/"
+description: "rping - RDMA CM connection and RDMA ping-pong test."
 ---
 
 rping - RDMA CM connection and RDMA ping-pong test.

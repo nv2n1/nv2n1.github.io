@@ -24,13 +24,13 @@ description: "epoll_ctl – control interface for an epoll file descriptor"
 <dd> Remove (deregister) the target file descriptor <i>fd</i> from the interest list. The <i>event</i> argument is ignored and can be NULL (but see BUGS below).</dd></dl>
 <p> The <i>event</i> argument describes the object linked to the file descriptor <i>fd</i>. The <i>struct epoll_event</i> is defined as: </p>
 <p> typedef union epoll_data {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*ptr;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fd;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint64_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64; } epoll_data_t; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*ptr;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fd;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u32;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint64_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u64; } epoll_data_t; </p>
 <p> struct epoll_event {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;events;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Epoll events&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;epoll_data_t data;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;User data variable&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;events;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Epoll events&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;epoll_data_t data;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;User data variable&nbsp;*/ }; </p>
 <p> The <i>data</i> member of the <i>epoll_event</i> structure specifies data that the kernel should save and then return (via <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2)) when this file descriptor becomes ready. </p>
 <p> The <i>events</i> member of the <i>epoll_event</i> structure is a bit mask composed by ORing together zero or more of the following available event types:</p>
 <dl>
@@ -44,36 +44,26 @@ description: "epoll_ctl – control interface for an epoll file descriptor"
 <dd> There is an exceptional condition on the file descriptor. See the discussion of <code>POLLPRI</code> in <code><a href="/docs/linux/man/2-poll/">poll</a></code>(2).</dd>
 <dt><code>EPOLLERR</code></dt>
 <dd> Error condition happened on the associated file descriptor. This event is also reported for the write end of a pipe when the read end has been closed.</dd>
-<dt>
-</dt><dd> <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2) will always report for this event; it is not necessary to set it in <i>events</i> when calling <code>epoll_ctl</code>().</dd>
+<dd> <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2) will always report for this event; it is not necessary to set it in <i>events</i> when calling <code>epoll_ctl</code>().</dd>
 <dt><code>EPOLLHUP</code></dt>
 <dd> Hang up happened on the associated file descriptor.</dd>
-<dt>
-</dt><dd> <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2) will always wait for this event; it is not necessary to set it in <i>events</i> when calling <code>epoll_ctl</code>().</dd>
-<dt>
-</dt><dd> Note that when reading from a channel such as a pipe or a stream socket, this event merely indicates that the peer closed its end of the channel. Subsequent reads from the channel will return 0 (end of file) only after all outstanding data in the channel has been consumed.</dd>
+<dd> <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2) will always wait for this event; it is not necessary to set it in <i>events</i> when calling <code>epoll_ctl</code>().</dd>
+<dd> Note that when reading from a channel such as a pipe or a stream socket, this event merely indicates that the peer closed its end of the channel. Subsequent reads from the channel will return 0 (end of file) only after all outstanding data in the channel has been consumed.</dd>
 <dt><code>EPOLLET</code></dt>
 <dd> Requests edge-triggered notification for the associated file descriptor. The default behavior for <code>epoll</code> is level-triggered. See <code><a href="/docs/linux/man/7-epoll/">epoll</a></code>(7) for more detailed information about edge-triggered and level-triggered notification.</dd>
-<dt>
-</dt><dd> This flag is an input flag for the <i>event.events</i> field when calling <code>epoll_ctl</code>(); it is never returned by <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2).</dd>
+<dd> This flag is an input flag for the <i>event.events</i> field when calling <code>epoll_ctl</code>(); it is never returned by <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2).</dd>
 <dt><code>EPOLLONESHOT</code> (since Linux 2.6.2)</dt>
 <dd> Requests one-shot notification for the associated file descriptor. This means that after an event notified for the file descriptor by <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2), the file descriptor is disabled in the interest list and no other events will be reported by the <code>epoll</code> interface. The user must call <code>epoll_ctl</code>() with <code>EPOLL_CTL_MOD</code> to rearm the file descriptor with a new event mask.</dd>
-<dt>
-</dt><dd> This flag is an input flag for the <i>event.events</i> field when calling <code>epoll_ctl</code>(); it is never returned by <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2).</dd>
+<dd> This flag is an input flag for the <i>event.events</i> field when calling <code>epoll_ctl</code>(); it is never returned by <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2).</dd>
 <dt><code>EPOLLWAKEUP</code> (since Linux 3.5)</dt>
 <dd> If <code>EPOLLONESHOT</code> and <code>EPOLLET</code> are clear and the process has the <code>CAP_BLOCK_SUSPEND</code> capability, ensure that the system does not enter &quot;suspend&quot; or &quot;hibernate&quot; while this event is pending or being processed. The event is considered as being &quot;processed&quot; from the time when it is returned by a call to <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2) until the next call to <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2) on the same <code><a href="/docs/linux/man/7-epoll/">epoll</a></code>(7) file descriptor, the closure of that file descriptor, the removal of the event file descriptor with <code>EPOLL_CTL_DEL</code>, or the clearing of <code>EPOLLWAKEUP</code> for the event file descriptor with <code>EPOLL_CTL_MOD</code>. See also BUGS.</dd>
-<dt>
-</dt><dd> This flag is an input flag for the <i>event.events</i> field when calling <code>epoll_ctl</code>(); it is never returned by <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2).</dd>
+<dd> This flag is an input flag for the <i>event.events</i> field when calling <code>epoll_ctl</code>(); it is never returned by <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2).</dd>
 <dt><code>EPOLLEXCLUSIVE</code> (since Linux 4.5)</dt>
 <dd> Sets an exclusive wakeup mode for the epoll file descriptor that is being attached to the target file descriptor, <i>fd</i>. When a wakeup event occurs and multiple epoll file descriptors are attached to the same target file using <code>EPOLLEXCLUSIVE</code>, one or more of the epoll file descriptors will receive an event with <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2). The default in this scenario (when <code>EPOLLEXCLUSIVE</code> is not set) is for all epoll file descriptors to receive an event. <code>EPOLLEXCLUSIVE</code> is thus useful for avoiding thundering herd problems in certain scenarios.</dd>
-<dt>
-</dt><dd> If the same file descriptor is in multiple epoll instances, some with the <code>EPOLLEXCLUSIVE</code> flag, and others without, then events will be provided to all epoll instances that did not specify <code>EPOLLEXCLUSIVE</code>, and at least one of the epoll instances that did specify <code>EPOLLEXCLUSIVE</code>.</dd>
-<dt>
-</dt><dd> The following values may be specified in conjunction with <code>EPOLLEXCLUSIVE</code>: <code>EPOLLIN</code>, <code>EPOLLOUT</code>, <code>EPOLLWAKEUP</code>, and <code>EPOLLET</code>. <code>EPOLLHUP</code> and <code>EPOLLERR</code> can also be specified, but this is not required: as usual, these events are always reported if they occur, regardless of whether they are specified in <i>events</i>. Attempts to specify other values in <i>events</i> yield the error <code>EINVAL</code>.</dd>
-<dt>
-</dt><dd> <code>EPOLLEXCLUSIVE</code> may be used only in an <code>EPOLL_CTL_ADD</code> operation; attempts to employ it with <code>EPOLL_CTL_MOD</code> yield an error. If <code>EPOLLEXCLUSIVE</code> has been set using <code>epoll_ctl</code>(), then a subsequent <code>EPOLL_CTL_MOD</code> on the same <i>epfd</i>,&nbsp;<i>fd</i> pair yields an error. A call to <code>epoll_ctl</code>() that specifies <code>EPOLLEXCLUSIVE</code> in <i>events</i> and specifies the target file descriptor <i>fd</i> as an epoll instance will likewise fail. The error in all of these cases is <code>EINVAL</code>.</dd>
-<dt>
-</dt><dd> The <code>EPOLLEXCLUSIVE</code> flag is an input flag for the <i>event.events</i> field when calling <code>epoll_ctl</code>(); it is never returned by <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2).</dd></dl>
+<dd> If the same file descriptor is in multiple epoll instances, some with the <code>EPOLLEXCLUSIVE</code> flag, and others without, then events will be provided to all epoll instances that did not specify <code>EPOLLEXCLUSIVE</code>, and at least one of the epoll instances that did specify <code>EPOLLEXCLUSIVE</code>.</dd>
+<dd> The following values may be specified in conjunction with <code>EPOLLEXCLUSIVE</code>: <code>EPOLLIN</code>, <code>EPOLLOUT</code>, <code>EPOLLWAKEUP</code>, and <code>EPOLLET</code>. <code>EPOLLHUP</code> and <code>EPOLLERR</code> can also be specified, but this is not required: as usual, these events are always reported if they occur, regardless of whether they are specified in <i>events</i>. Attempts to specify other values in <i>events</i> yield the error <code>EINVAL</code>.</dd>
+<dd> <code>EPOLLEXCLUSIVE</code> may be used only in an <code>EPOLL_CTL_ADD</code> operation; attempts to employ it with <code>EPOLL_CTL_MOD</code> yield an error. If <code>EPOLLEXCLUSIVE</code> has been set using <code>epoll_ctl</code>(), then a subsequent <code>EPOLL_CTL_MOD</code> on the same <i>epfd</i>,&nbsp;<i>fd</i> pair yields an error. A call to <code>epoll_ctl</code>() that specifies <code>EPOLLEXCLUSIVE</code> in <i>events</i> and specifies the target file descriptor <i>fd</i> as an epoll instance will likewise fail. The error in all of these cases is <code>EINVAL</code>.</dd>
+<dd> The <code>EPOLLEXCLUSIVE</code> flag is an input flag for the <i>event.events</i> field when calling <code>epoll_ctl</code>(); it is never returned by <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2).</dd></dl>
 <h2>RETURN VALUE</h2>
 <p> When successful, <code>epoll_ctl</code>() returns zero. When an error occurs, <code>epoll_ctl</code>() returns -1 and <i>errno</i> is set appropriately.</p>
 <h2>ERRORS</h2>

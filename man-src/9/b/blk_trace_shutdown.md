@@ -4,6 +4,7 @@ name: "blk_trace_shutdown"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_trace_shutdown/"
+description: "blk_trace_shutdown - stop and cleanup trace structures"
 ---
 
 blk_trace_shutdown - stop and cleanup trace structures
@@ -15,7 +16,7 @@ blk_trace_shutdown - stop and cleanup trace structures
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>the request queue associated with the device</dd></dl>
+<dl><dd>the request queue associated with the device</dd></dl>
 
 <h2>Copyright</h2>
 

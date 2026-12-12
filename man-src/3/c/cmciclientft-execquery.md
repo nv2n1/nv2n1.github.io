@@ -12,15 +12,15 @@ description: "CMCIClientFT.execQuery() – Query the enumeration of instances of
 <pre><code>#include &lt;cmci.h&gt;</code>
 <code>CMPIEnumeration</code><i>*</i>
 <code>CMCIClientFT.execQuery</code><i>(CMCIClient*</i><code>cl,</code>
-<br>
+<br/>
 <code>CMPIObjectPath*</code><i>op,</i>
-<br>
+<br/>
 <code>const</code><i>char*</i><code>query,</code>
-<br>
+<br/>
 <code>const</code><i>char*</i><code>lang,</code>
-<br>
+<br/>
 <code>CMPIStatus*</code><i>rc);</i>
-<br></pre>
+<br/></pre>
 <h2>Description</h2>
 <p>Query the enumeration of instances of the class (and subclasses) defined by reference <i>op</i> using the <i>query</i> expression. </p>
 <p> Arguments are the client object pointer <i>cl</i>, an ObjectPath object pointer <i>op</i> with the reference that contains namespace and classname components, the query expression string pointer in <i>query</i>, the query language identifier string pointer in <i>lang</i>, and <i>rc</i> which returns the operation status (suppressed when NULL). </p>

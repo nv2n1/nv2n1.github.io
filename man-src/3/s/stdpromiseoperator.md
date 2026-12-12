@@ -4,6 +4,7 @@ name: "stdpromiseoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpromiseoperator/"
+description: "std::promise<R>::operator= - std::promise<R>::operator="
 ---
 
 std::promise&lt;R&gt;::operator= - std::promise&lt;R&gt;::operator=

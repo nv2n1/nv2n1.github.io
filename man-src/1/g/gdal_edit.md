@@ -20,14 +20,14 @@ gdal_edit[--help - general][-ro][-a_srs srs_def][-a_ullr ulx uly lrx lry]
 <p> The gdal_edit.py script can be used to allows to edit in place various information of an existing GDAL dataset (projection, geotransform, nodata, metadata). </p>
 <p> It works only with raster formats that support update access to existing datasets.</p>
 <dl>
-<dt><code>&#8211;help-general</code>:</dt>
+<dt><code>--help-general</code>:</dt>
 <dd> Gives a brief usage message for the generic GDAL commandline options and exit.</dd></dl>
 <dl>
 <dt><code>-ro</code>:</dt>
 <dd> (GDAL &gt;= 1.11) Open the dataset in read-only. Might be usefull for drivers refusing to use the dataset in update-mode. In which case, updated information will go into PAM .aux.xml files.</dd></dl>
 <dl>
 <dt><code>-a_srs</code> <i>srs_def</i>:</dt>
-<dd></dd></dl>
+</dl>
 <p> Defines the target coordinate system. This coordinate system will be written to the dataset. </p>
 <dl>
 <dt><code>-a_ullr</code> <i>ulx uly lrx lry</i>:</dt>

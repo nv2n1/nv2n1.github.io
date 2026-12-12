@@ -20,7 +20,7 @@ description: "dh_doxygen – helps with packaging doxygen-generated documentatio
 <dl>
 <dt><i>directory</i></dt>
 <dd> By default, <code>dh_doxygen</code> scans your package looking for directories looking like they contain doxygen-generated documentation. However, if you explicitly provide one or more directories, only they will be processed.</dd>
-<dt><code>-X</code><i>item</i>, <code>&#8211;exclude=</code><i>item</i></dt>
+<dt><code>-X</code><i>item</i>, <code>--exclude=</code><i>item</i></dt>
 <dd> Exclude files that contain <i>item</i> anywhere in their filename from being symlinked, removed or checked for existence.</dd></dl>
 <h2>BUGS</h2>
 <p> Probably.</p>

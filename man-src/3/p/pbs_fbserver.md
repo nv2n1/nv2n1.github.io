@@ -4,6 +4,7 @@ name: "pbs_fbserver"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-pbs_fbserver/"
+description: "pbs_fbserver - get the pbs fall-back server name"
 ---
 
 pbs_fbserver - get the pbs fall-back server name

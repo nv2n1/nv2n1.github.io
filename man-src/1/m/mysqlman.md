@@ -5,6 +5,7 @@ name: "mysqlman"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mysqlman/"
+description: "mysqlman - default man page for mysql"
 ---
 
 mysqlman - default man page for mysql 

@@ -19,8 +19,7 @@ description: "dc_snoop – Distributed session cache traffic analysis"
 <dt><code>-listen</code> address</dt>
 <dd> Configures the address on which <code>dc_snoop</code> should listen for incoming connections. The syntax is that defined by the <i>libnal</i> API.</dd>
 <dt><code>-server</code> address</dt>
-<dd>
-</dd><dt><code>-connect</code> address</dt>
+<dt><code>-connect</code> address</dt>
 <dd> These flags are identical, and specify the address <code>dc_snoop</code> should transparently proxy all incoming connections to. For each connection accepted by <code>dc_snoop</code> (on the address specified by <code>-listen</code>) a corresponding connection is opened to the address specified by these flags. When either connection is closed, <code>dc_snoop</code> will correspondingly close the other connection.</dd>
 <dt><code>-h</code>, <code>-help</code>, <code>-?</code></dt>
 <dd> Any of these flags will cause <code>dc_snoop</code> to display a brief usage summary to the console and exit cleanly. Any other flags are ignored.</dd></dl>

@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystempathroot_path"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystempathroot_path/"
+description: "std::experimental::filesystem::path::root_path - std::experimental::filesystem::path::root_path"
 ---
 
 std::experimental::filesystem::path::root_path - std::experimental::filesystem::path::root_path
@@ -39,11 +40,11 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Current root path is: &quot;C:\&quot;
+&nbsp;&nbsp;Current root path is: &quot;C:\&quot;
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the root-name of the path, if present 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the root-name of the path, if present 
 root_name <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the root directory of the path, if present 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the root directory of the path, if present 
 root_directory <i>(public member function)</i> 

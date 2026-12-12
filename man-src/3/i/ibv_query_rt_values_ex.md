@@ -35,7 +35,5 @@ enum ibv_values_mask {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Matan Barak &lt;matanb [at] mellanox.com&gt;</dt>
-<dd>
-</dd><dt>Yishai Hadas &lt;yishaih [at] mellanox.com&gt;</dt>
-<dd>
-</dd></dl>
+<dt>Yishai Hadas &lt;yishaih [at] mellanox.com&gt;</dt>
+</dl>

@@ -12,8 +12,7 @@ description: "dbus-cleanup-sockets – clean up leftover sockets in a directory"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt> <code>dbus-cleanup-sockets</code> [<i>DIRECTORY</i>]</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <dd>The <code>dbus-cleanup-sockets</code> command cleans up unused D-Bus connection sockets. See m[blue]<code><a rel="nofollow" href="http://www.freedesktop.org/software/dbus/">http://www.freedesktop.org/software/dbus/</a></code>m[] for more information about the big picture. </dd>
 <p> If given no arguments, <code>dbus-cleanup-sockets</code> cleans up sockets in the standard default socket directory for the per-user-login-session message bus; this is usually /tmp. Optionally, you can pass a different directory on the command line. </p>

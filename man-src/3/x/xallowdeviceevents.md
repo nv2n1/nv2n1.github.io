@@ -4,6 +4,7 @@ name: "xallowdeviceevents"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xallowdeviceevents/"
+description: "XAllowDeviceEvents - release queued events"
 ---
 
 XAllowDeviceEvents - release queued events 

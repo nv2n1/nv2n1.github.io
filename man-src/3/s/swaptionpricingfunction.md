@@ -4,6 +4,7 @@ name: "swaptionpricingfunction"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-swaptionpricingfunction/"
+description: "QuantLib::G2 - Two-additive-factor gaussian model class."
 ---
 
 QuantLib::G2 - Two-additive-factor gaussian model class. 

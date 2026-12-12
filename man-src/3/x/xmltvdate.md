@@ -4,6 +4,7 @@ name: "xmltvdate"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmltvdate/"
+description: "XMLTV::Date - Date parsing routines for the xmltv package"
 ---
 
 XMLTV::Date - Date parsing routines for the xmltv package 

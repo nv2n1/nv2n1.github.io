@@ -31,7 +31,7 @@ void *vdso = (uintptr_t)getauxval(AT_SYSINFO_EHDR);</code></pre>
 <h2>Notes</h2>
 <h3>Source</h3>
 <p>When you compile the kernel, it will automatically compile and link the vDSO code for you. You will frequently find it under the architecture-specific directory: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;find arch/$ARCH/&nbsp;-name&nbsp;&#8216;*vdso*.so*&#8217;&nbsp;-o -name&nbsp;&#8216;*gate*.so*&#8217;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;find arch/$ARCH/&nbsp;-name&nbsp;&#8216;*vdso*.so*&#8217;&nbsp;-o -name&nbsp;&#8216;*gate*.so*&#8217;</p>
 <h3>vDSO names</h3>
 <p>The name of the vDSO varies across architectures. It will often show up in things like glibc&#8217;s <code><a href="/docs/linux/man/1-ldd/">ldd</a></code>(1) output. The exact name should not matter to any code, so do not hardcode it. </p>
 <table>
@@ -272,7 +272,7 @@ void *vdso = (uintptr_t)getauxval(AT_SYSINFO_EHDR);</code></pre>
 <h3>parisc (hppa) functions</h3>
 <p>The parisc port has a code page with utility functions called a gateway page. Rather than use the normal ELF auxiliary vector approach, it passes the address of the page to the process via the SR2 register. The permissions on the page are such that merely executing those addresses automatically executes with kernel privileges and not in user space. This is done to match the way HP-UX works. </p>
 <p> Since it&#8217;s just a raw page of code, there is no ELF information for doing symbol lookups or versioning. Simply call into the appropriate offset via the branch instruction, for example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ble&nbsp;&lt;offset&gt;(%sr2,&nbsp;%r0) </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;ble&nbsp;&lt;offset&gt;(%sr2,&nbsp;%r0) </p>
 <table>
 <tr VALIGN=top>
 <td>offset</td>

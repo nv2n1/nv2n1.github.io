@@ -4,6 +4,7 @@ name: "ncl_gsmksc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gsmksc/"
+description: "GSMKSC (Set marker size scale factor) - sets the polymarker size scale factor -- the relative size of the marker."
 ---
 
 GSMKSC (Set marker size scale factor) - sets the polymarker size scale factor -- the relative size of the marker.

@@ -57,17 +57,16 @@ void traverseCDKOnce(
 <h2>AVAILABLE FUNCTIONS</h2>
 <p> <code>int traverseCDKScreen (CDKSCREEN *</code><i>screen</i>);</p>
 <dl>
-<dt>
-</dt><dd> This function contains the main screen traversal engine. It does the following:</dd>
+<dd> This function contains the main screen traversal engine. It does the following:</dd>
 <dl>
 <dt>
-&nbsp;<wbr>1.</dt>
+&nbsp;1.</dt>
 <dd> Calls the refreshData method on each of the widgets to tell them to update their appearance to match the data which are referenced by their respective data pointers.</dd>
 <dt>
-&nbsp;<wbr>2.</dt>
+&nbsp;2.</dt>
 <dd> Calls the focusObject method on the first widget.</dd>
 <dt>
-&nbsp;<wbr>3.</dt>
+&nbsp;3.</dt>
 <dd> Repeats the following until one of the exit functions listed above has been called:</dd>
 <dl>
 <dl>
@@ -102,41 +101,27 @@ void traverseCDKOnce(
 <dt><code>CDKOBJS *setCDKFocusPrevious (CDKSCREEN *</code><i>screen</i>);</dt>
 <dd> Set focus on the previous object in the given screen.</dd>
 <dt><code>exitOKCDKScreen</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Causes the traversal engine to exit after calling the saveData method for each of the widgets.</dd></dl>
+<dl>
+<dd> Causes the traversal engine to exit after calling the saveData method for each of the widgets.</dd></dl>
 <dt><code>exitOKCDKScreenOf</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Calls <code>exitOKCDKScreen()</code> on the screen associated with widget <i>obj</i>. This function was designed to be used as a callback routine for a button widget used as an OK button on a data-entry screen.</dd></dl>
+<dl>
+<dd> Calls <code>exitOKCDKScreen()</code> on the screen associated with widget <i>obj</i>. This function was designed to be used as a callback routine for a button widget used as an OK button on a data-entry screen.</dd></dl>
 <dt><code>exitCancelCDKScreen </code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Causes the traversal engine to exit without saving user modified data.</dd></dl>
+<dl>
+<dd> Causes the traversal engine to exit without saving user modified data.</dd></dl>
 <dt><code>exitCancelCDKScreenOf</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Calls <code>exitCancelCDKScreen()</code> on the screen associated with widget <i>obj</i>. This function was designed to be used as a callback routine for a button widget used as a Cancel button on a data-entry screen.</dd></dl>
+<dl>
+<dd> Calls <code>exitCancelCDKScreen()</code> on the screen associated with widget <i>obj</i>. This function was designed to be used as a callback routine for a button widget used as a Cancel button on a data-entry screen.</dd></dl>
 <dt><code>resetCDKScreen</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Causes the traversal engine to call the refreshData method for each widget. This will cause any unsaved changes to be discarded and the widget states will be restored to their initial values.</dd></dl>
 <dt><code>resetCDKScreenOf</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Calls <code>resetCDKScreen()</code> on the screen associated with widget <i>obj</i>. This function was designed to be used as a callback routine for a button widget used as a Reset button on a data-entry screen.</dd></dl>
+<dl>
+<dd> Calls <code>resetCDKScreen()</code> on the screen associated with widget <i>obj</i>. This function was designed to be used as a callback routine for a button widget used as a Reset button on a data-entry screen.</dd></dl>
 <dt><code>traverseCDKOnce</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This is a utility function, one of the pieces from which you can construct a customized version of <code>traverseCDKScreen</code>.</dd></dl>
+<dl>
+<dd> This is a utility function, one of the pieces from which you can construct a customized version of <code>traverseCDKScreen</code>.</dd></dl>
 </dl>
 <h2>BUGS</h2>
 <p> Not all widgets have had the extra methods added so that they work with the screen traversal engine.</p>

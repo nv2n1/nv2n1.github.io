@@ -4,6 +4,7 @@ name: "xiwarppointer"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xiwarppointer/"
+description: "XIWarpPointer - move a device's pointer."
 ---
 
 XIWarpPointer - move a device's pointer. 

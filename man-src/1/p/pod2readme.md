@@ -5,6 +5,7 @@ name: "pod2readme"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pod2readme/"
+description: "pod2readme - script to convert POD to README file"
 ---
 
 pod2readme - script to convert POD to README file 

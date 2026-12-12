@@ -15,15 +15,15 @@ description: "centerim5 – a text-mode IM client for Linux, *BSD, Solaris and o
 <p> This manual page documents briefly the <code>centerim5</code> command. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a</code>, <code>&#8211;ascii</code></dt>
+<dt><code>-a</code>, <code>--ascii</code></dt>
 <dd> use ASCII characters to draw lines and boxes</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display command line usage</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> show the program version info</dd>
-<dt><code>-b</code>, <code>&#8211;basedir</code> &lt;directory&gt;</dt>
+<dt><code>-b</code>, <code>--basedir</code> &lt;directory&gt;</dt>
 <dd> specify another base directory; useful for having several IM identities under the same UNIX account</dd>
-<dt><code>-o</code>, <code>&#8211;offline</code></dt>
+<dt><code>-o</code>, <code>--offline</code></dt>
 <dd> start with all accounts set offline </dd>
 </dl>
 <h2>BUG REPORT</h2>

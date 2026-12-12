@@ -14,8 +14,7 @@ description: "hunspell – spell checker, stemmer and morphological analyzer"
 <h2>DESCRIPTION</h2>
 <p> <i>Hunspell</i> is fashioned after the <i>Ispell</i> program. The most common usage is &quot;hunspell&quot; or &quot;hunspell filename&quot;. Without filename parameter, hunspell checks the standard input. Typing &quot;cat&quot; and &quot;exsample&quot; in two input lines, we got an asterisk (it means &quot;cat&quot; is a correct word) and a line with corrections: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ hunspell -d en_US
 Hunspell 1.2.3
@@ -56,14 +55,10 @@ Hunspell 1.2.3
 <dd> Check only first field in lines (delimiter = tabulator).</dd>
 <dt><code>-a</code></dt>
 <dd> The <code>-a</code> option is intended to be used from other programs through a pipe. In this mode, <i>hunspell</i> prints a one-line version identification message, and then begins reading lines of input. For each input line, a single line is written to the standard output for each word checked for spelling on the line. If the word was found in the main dictionary, or your personal dictionary, then the line contains only a &#8216;*&#8217;. If the word was found through affix removal, then the line contains a &#8216;+&#8217;, a space, and the root word. If the word was found through compound formation (concatenation of two words, then the line contains only a &#8216;-&#8216;.</dd>
-<dt>
-</dt><dd> If the word is not in the dictionary, but there are near misses, then the line contains an &#8216;&amp;&#8217;, a space, the misspelled word, a space, the number of near misses, the number of characters between the beginning of the line and the beginning of the misspelled word, a colon, another space, and a list of the near misses separated by commas and spaces.</dd>
-<dt>
-</dt><dd> Also, each near miss or guess is capitalized the same as the input word unless such capitalization is illegal; in the latter case each near miss is capitalized correctly according to the dictionary.</dd>
-<dt>
-</dt><dd> Finally, if the word does not appear in the dictionary, and there are no near misses, then the line contains a &#8216;#&#8217;, a space, the misspelled word, a space, and the character offset from the beginning of the line. Each sentence of text input is terminated with an additional blank line, indicating that <i>hunspell</i> has completed processing the input line.</dd>
-<dt>
-</dt><dd> These output lines can be summarized as follows:</dd>
+<dd> If the word is not in the dictionary, but there are near misses, then the line contains an &#8216;&amp;&#8217;, a space, the misspelled word, a space, the number of near misses, the number of characters between the beginning of the line and the beginning of the misspelled word, a colon, another space, and a list of the near misses separated by commas and spaces.</dd>
+<dd> Also, each near miss or guess is capitalized the same as the input word unless such capitalization is illegal; in the latter case each near miss is capitalized correctly according to the dictionary.</dd>
+<dd> Finally, if the word does not appear in the dictionary, and there are no near misses, then the line contains a &#8216;#&#8217;, a space, the misspelled word, a space, and the character offset from the beginning of the line. Each sentence of text input is terminated with an additional blank line, indicating that <i>hunspell</i> has completed processing the input line.</dd>
+<dd> These output lines can be summarized as follows:</dd>
 <dl>
 <dl>
 <dt>OK:</dt>
@@ -77,25 +72,19 @@ Hunspell 1.2.3
 <dt>None:</dt>
 <dd> # &lt;original&gt; &lt;offset&gt;</dd></dl>
 </dl>
-<dt>
-</dt><dd> For example, a dummy dictionary containing the words &quot;fray&quot;, &quot;Frey&quot;, &quot;fry&quot;, and &quot;refried&quot; might produce the following response to the command &quot;echo &#8216;frqy refries | hunspell -a&quot;:</dd>
+<dd> For example, a dummy dictionary containing the words &quot;fray&quot;, &quot;Frey&quot;, &quot;fry&quot;, and &quot;refried&quot; might produce the following response to the command &quot;echo &#8216;frqy refries | hunspell -a&quot;:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 (#) Hunspell 0.4.1 (beta), 2005-05-26
 &amp; frqy 3 0: fray, Frey, fry
 &amp; refries 1 5: refried
 </pre>
 </dd></dl>
-<dt>
-</dt><dd> This mode is also suitable for interactive use when you want to figure out the spelling of a single word (but this is the default behavior of hunspell without -a, too).</dd>
-<dt>
-</dt><dd> When in the <code>-a</code> mode, <i>hunspell</i> will also accept lines of single words prefixed with any of &#8216;*&#8217;, &#8216;&amp;&#8217;, &#8216;@&#8217;, &#8216;+&#8217;, &#8216;-&#8216;, &#8216;~&#8217;, &#8216;#&#8217;, &#8216;!&#8217;, &#8216;%&#8217;, &#8216;`&#8217;, or &#8216;^&#8217;. A line starting with &#8216;*&#8217; tells <i>hunspell</i> to insert the word into the user&#8217;s dictionary (similar to the I command). A line starting with &#8216;&amp;&#8217; tells <i>hunspell</i> to insert an all-lowercase version of the word into the user&#8217;s dictionary (similar to the U command). A line starting with &#8216;@&#8217; causes <i>hunspell</i> to accept this word in the future (similar to the A command). A line starting with &#8216;+&#8217;, followed immediately by <code>tex</code> or <code>nroff</code> will cause <i>hunspell</i> to parse future input according the syntax of that formatter. A line consisting solely of a &#8216;+&#8217; will place <i>hunspell</i> in TeX/LaTeX mode (similar to the <code>-t</code> option) and &#8216;-&#8216; returns <i>hunspell</i> to nroff/troff mode (but these commands are obsolete). However, the string character type is <i>not</i> changed; the &#8216;~&#8217; command must be used to do this. A line starting with &#8216;~&#8217; causes <i>hunspell</i> to set internal parameters (in particular, the default string character type) based on the filename given in the rest of the line. (A file suffix is sufficient, but the period must be included. Instead of a file name or suffix, a unique name, as listed in the language affix file, may be specified.) However, the formatter parsing is <i>not</i> changed; the &#8216;+&#8217; command must be used to change the formatter. A line prefixed with &#8216;#&#8217; will cause the personal dictionary to be saved. A line prefixed with &#8216;!&#8217; will turn on <i>terse</i> mode (see below), and a line prefixed with &#8216;%&#8217; will return <i>hunspell</i> to normal (non-terse) mode. A line prefixed with &#8216;`&#8217; will turn on verbose-correction mode (see below); this mode can only be disabled by turning on terse mode with &#8216;%&#8217;.</dd>
-<dt>
-</dt><dd> Any input following the prefix characters &#8216;+&#8217;, &#8216;-&#8216;, &#8216;#&#8217;, &#8216;!&#8217;, &#8216;%&#8217;, or &#8216;`&#8217; is ignored, as is any input following the filename on a &#8216;~&#8217; line. To allow spell-checking of lines beginning with these characters, a line starting with &#8216;^&#8217; has that character removed before it is passed to the spell-checking code. It is recommended that programmatic interfaces prefix every data line with an uparrow to protect themselves against future changes in <i>hunspell</i>.</dd>
-<dt>
-</dt><dd> To summarize these:</dd>
+<dd> This mode is also suitable for interactive use when you want to figure out the spelling of a single word (but this is the default behavior of hunspell without -a, too).</dd>
+<dd> When in the <code>-a</code> mode, <i>hunspell</i> will also accept lines of single words prefixed with any of &#8216;*&#8217;, &#8216;&amp;&#8217;, &#8216;@&#8217;, &#8216;+&#8217;, &#8216;-&#8216;, &#8216;~&#8217;, &#8216;#&#8217;, &#8216;!&#8217;, &#8216;%&#8217;, &#8216;`&#8217;, or &#8216;^&#8217;. A line starting with &#8216;*&#8217; tells <i>hunspell</i> to insert the word into the user&#8217;s dictionary (similar to the I command). A line starting with &#8216;&amp;&#8217; tells <i>hunspell</i> to insert an all-lowercase version of the word into the user&#8217;s dictionary (similar to the U command). A line starting with &#8216;@&#8217; causes <i>hunspell</i> to accept this word in the future (similar to the A command). A line starting with &#8216;+&#8217;, followed immediately by <code>tex</code> or <code>nroff</code> will cause <i>hunspell</i> to parse future input according the syntax of that formatter. A line consisting solely of a &#8216;+&#8217; will place <i>hunspell</i> in TeX/LaTeX mode (similar to the <code>-t</code> option) and &#8216;-&#8216; returns <i>hunspell</i> to nroff/troff mode (but these commands are obsolete). However, the string character type is <i>not</i> changed; the &#8216;~&#8217; command must be used to do this. A line starting with &#8216;~&#8217; causes <i>hunspell</i> to set internal parameters (in particular, the default string character type) based on the filename given in the rest of the line. (A file suffix is sufficient, but the period must be included. Instead of a file name or suffix, a unique name, as listed in the language affix file, may be specified.) However, the formatter parsing is <i>not</i> changed; the &#8216;+&#8217; command must be used to change the formatter. A line prefixed with &#8216;#&#8217; will cause the personal dictionary to be saved. A line prefixed with &#8216;!&#8217; will turn on <i>terse</i> mode (see below), and a line prefixed with &#8216;%&#8217; will return <i>hunspell</i> to normal (non-terse) mode. A line prefixed with &#8216;`&#8217; will turn on verbose-correction mode (see below); this mode can only be disabled by turning on terse mode with &#8216;%&#8217;.</dd>
+<dd> Any input following the prefix characters &#8216;+&#8217;, &#8216;-&#8216;, &#8216;#&#8217;, &#8216;!&#8217;, &#8216;%&#8217;, or &#8216;`&#8217; is ignored, as is any input following the filename on a &#8216;~&#8217; line. To allow spell-checking of lines beginning with these characters, a line starting with &#8216;^&#8217; has that character removed before it is passed to the spell-checking code. It is recommended that programmatic interfaces prefix every data line with an uparrow to protect themselves against future changes in <i>hunspell</i>.</dd>
+<dd> To summarize these:</dd>
 <dl>
 <dl>
 <dt>*</dt>
@@ -119,11 +108,9 @@ Hunspell 1.2.3
 <dt>^</dt>
 <dd> Spell-check rest of line</dd></dl>
 </dl>
-<dt>
-</dt><dd> In <i>terse</i> mode, <i>hunspell</i> will not print lines beginning with &#8216;*&#8217;, &#8216;+&#8217;, or &#8216;-&#8216;, all of which indicate correct words. This significantly improves running speed when the driving program is going to ignore correct words anyway.</dd>
-<dt>
-</dt><dd> In <i>verbose-correction</i> mode, <i>hunspell</i> includes the original word immediately after the indicator character in output lines beginning with &#8216;*&#8217;, &#8216;+&#8217;, and &#8216;-&#8216;, which simplifies interaction for some programs. </dd>
-<dt><code>&#8211;check-url</code></dt>
+<dd> In <i>terse</i> mode, <i>hunspell</i> will not print lines beginning with &#8216;*&#8217;, &#8216;+&#8217;, or &#8216;-&#8216;, all of which indicate correct words. This significantly improves running speed when the driving program is going to ignore correct words anyway.</dd>
+<dd> In <i>verbose-correction</i> mode, <i>hunspell</i> includes the original word immediately after the indicator character in output lines beginning with &#8216;*&#8217;, &#8216;+&#8217;, and &#8216;-&#8216;, which simplifies interaction for some programs. </dd>
+<dt><code>--check-url</code></dt>
 <dd> Check URLs, e-mail addresses and directory paths. </dd>
 <dt><code>-D</code></dt>
 <dd> Show detected path of the loaded dictionary, and list of the search path and the available dictionaries. </dd>
@@ -136,7 +123,7 @@ Hunspell 1.2.3
 <dd> Print only correct words or lines. </dd>
 <dt><code>-H</code></dt>
 <dd> The input file is in SGML/HTML format. </dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Short help. </dd>
 <dt><code>-i enc</code></dt>
 <dd> Set input encoding. </dd>
@@ -159,7 +146,7 @@ Hunspell 1.2.3
 <dd> Stem the words of the input text (see also <a href="/docs/linux/man/4-hunspell/">hunspell</a>(4) about stemming). It depends from the dictionary data. </dd>
 <dt><code>-t</code></dt>
 <dd> The input file is in TeX or LaTeX format. </dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Print version number. </dd>
 <dt><code>-vv</code></dt>
 <dd> Print ispell(1) compatible version number. </dd>
@@ -169,15 +156,11 @@ Hunspell 1.2.3
 <h2>EXAMPLES</h2>
 <dl>
 <dt><code>hunspell -d en_US english.html</code></dt>
-<dd>
-</dd><dt><code>hunspell -d en_US,en_US_med medical.txt</code></dt>
-<dd>
-</dd><dt><code>hunspell -d ~/openoffice.org2.4/share/dict/ooo/de_DE</code></dt>
-<dd>
-</dd><dt><code>hunspell *.html</code></dt>
-<dd>
-</dd><dt><code>hunspell -l text.html</code></dt>
-<dd></dd></dl>
+<dt><code>hunspell -d en_US,en_US_med medical.txt</code></dt>
+<dt><code>hunspell -d ~/openoffice.org2.4/share/dict/ooo/de_DE</code></dt>
+<dt><code>hunspell *.html</code></dt>
+<dt><code>hunspell -l text.html</code></dt>
+</dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>DICTIONARY</code></dt>

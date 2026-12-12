@@ -38,17 +38,17 @@ description: "axfer-transfer – transferrer of audio data frame for sound devic
 &nbsp;&#8211;&nbsp;/dev/urandom </p>
 <h3>Common options</h3>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print help messages and finish run time. </dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Quiet mode. Suppress messages (not sound :)) </dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Verbose mode. Runtime dumps supplemental information according to the number of this option given in command line. </dd>
-<dt><code>-d, &#8211;duration=#</code></dt>
+<dt><code>-d, --duration=#</code></dt>
 <dd> Interrupt after # seconds. A value of zero means infinity. The default is zero, so if this option is omitted then the transmission process will run until it is killed. Either <i>-d</i> or <i>-s</i> option is available exclusively. </dd>
-<dt><code>-s, &#8211;samples=#</code></dt>
+<dt><code>-s, --samples=#</code></dt>
 <dd> Interrupt after transmission of # number of data frames. A value of zero means infinity. The default is zero, so if this options is omitted then the transmission process will run until it is killed. Either <i>-d</i> or <i>-s</i> option is available exclusively. </dd>
-<dt><code>-f, &#8211;format=FORMAT</code></dt>
+<dt><code>-f, --format=FORMAT</code></dt>
 <dd> Indicate format of audio sample. This is required for capture transmission, or playback transmission with files including raw audio data. </dd>
 <p> Available sample format is listed below:<br/>
 &nbsp;&#8211;&nbsp;[S8|U8|S16|U16|S32|U32][_LE|_BE]<br/>
@@ -79,119 +79,119 @@ description: "axfer-transfer – transferrer of audio data frame for sound devic
 &nbsp;&#8211; G723_24_1B<br/>
 &nbsp;&#8211; G723_40<br/>
 &nbsp;&#8211; G723_40_1B </p>
-<dt><code>-c, &#8211;channels=#</code></dt>
+<dt><code>-c, --channels=#</code></dt>
 <dd> Indicate the number of audio data samples per frame. This is required for capture transmission, or playback transmission with files including raw audio data. The value should be between <i>1 to</i> <i>256</i> . If omitted, <i>1</i> is used as a default. </dd>
-<dt><code>-r, &#8211;rate=#</code></dt>
+<dt><code>-r, --rate=#</code></dt>
 <dd> Indicate the number of audio data frame per second. This is required for capture transmission, or playback transmission with files including raw audio data. If the value is less than <i>1000</i> , it&#8217;s interpreted by <i>kHz</i> unit. The value should be between <i>2000</i> and <i>192000</i> . If omitted, <i>8000</i> is used as a default. </dd>
-<dt><code>-t, &#8211;file-type=TYPE</code></dt>
+<dt><code>-t, --file-type=TYPE</code></dt>
 <dd> Indicate the type of file. This is required for capture transmission. Available types are listed below:<br/>
 &nbsp;&#8211; wav: Microsoft/IBM RIFF/Wave format<br/>
 &nbsp;&#8211; au, sparc: Sparc AU format<br/>
 &nbsp;&#8211; voc: Creative Tech. voice format<br/>
 &nbsp;&#8211; raw: raw data </dd>
 <p> When nothing is indicated, for capture transmission, the type is decided according to suffix of <i>filepath</i> , and <i>raw</i> type is used for fallback. </p>
-<dt><code>-I, &#8211;separate-channels</code></dt>
+<dt><code>-I, --separate-channels</code></dt>
 <dd> Indicate this option when several files are going to be handled. For capture transmission, if one filepath is given as <i>filepath</i> , a list of <i>filepaths</i> is generated in a formula &#8216;&lt;filepath&gt;-&lt;sequential number&gt;[.suffix]&#8217;. The suffix is omitted when raw format of container is used. </dd>
-<dt><code>&#8211;dump-hw-params</code></dt>
+<dt><code>--dump-hw-params</code></dt>
 <dd> Dump hardware parameters and finish run time if backend supports it. </dd>
-<dt><code>&#8211;xfer-backend=BACKEND</code></dt>
+<dt><code>--xfer-backend=BACKEND</code></dt>
 <dd> Select backend of transmission from a list below. The default is libasound. </dd>
 <p>&nbsp;&#8211; libasound<br/>
 &nbsp;&#8211; libffado&nbsp;(optional if compiled) </p>
 </dl>
 <h3>Backend options for libasound</h3>
 <dl>
-<dt><code>-D, &#8211;device=NODE</code></dt>
+<dt><code>-D, --device=NODE</code></dt>
 <dd>
 <p> This option is used to select PCM node in libasound configuration space. Available nodes are listed by <i>pcm</i> operation of <i>list</i> subcommand. </p>
-</dd><dt><code>-N, &#8211;nonblock</code></dt>
+</dd><dt><code>-N, --nonblock</code></dt>
 <dd>
 <p> With this option, PCM substream is opened in non-blocking mode. When audio data frame is not available in buffer of the PCM substream, I/O operation immediately returns without blocking process. This option implicitly uses <i>&#8211;waiter-type</i> option as well to prevent heavy consumption of CPU time. </p>
-</dd><dt><code>-M, &#8211;mmap</code></dt>
+</dd><dt><code>-M, --mmap</code></dt>
 <dd>
 <p> With this option, audio data frame is processed directly in buffer of PCM substream if selected node supports this operation. Without the option, temporary buffers are used to copy audio data frame for buffer of PCM substream. This option implicitly uses <i>&#8211;waiter-type</i> option as well to prevent heavy consumption of CPU time. </p>
-</dd><dt><code>-F, &#8211;period-size=#</code></dt>
+</dd><dt><code>-F, --period-size=#</code></dt>
 <dd>
 <p> This option configures given value to <i>period_size</i> hardware parameter of PCM substream. The parameter indicates the number of audio data frame per period in buffer of the PCM substream. Actual number is decided as a result of interaction between each implementation of PCM plugin chained from the selected PCM node, and in-kernel driver or PCM I/O plugins. </p>
 <p> Ideally, the same amount of audio data frame as the value should be handled in one I/O operation. Actually, it is not, depending on implementation of the PCM plugins, in-kernel driver, PCM I/O plugins and scheduling model. For &#8216;hw&#8217; PCM plugin in &#8216;irq&#8217; scheduling model, the value is used to decide intervals of hardware interrupt, thus the same amount of audio data frame as the value is expected to be available for one I/O operation. </p>
-</dd><dt><code>&#8211;period-time=#</code></dt>
+</dd><dt><code>--period-time=#</code></dt>
 <dd>
 <p> This option configures given value to <i>period_time</i> hardware parameter of PCM substream. This option is similar to <i>&#8211;period-size</i> option, however its unit is micro-second. </p>
-</dd><dt><code>-B, &#8211;buffer-size=#</code></dt>
+</dd><dt><code>-B, --buffer-size=#</code></dt>
 <dd>
 <p> This option configures given value to <i>buffer_size</i> hardware parameter of PCM substream. The parameter indicates the number of audio data frame in buffer of PCM substream. Actual number is decided as a result of interaction between each implementation of PCM plugin chained from the selected PCM node, and in-kernel driver or PCM I/O plugins. </p>
 <p> Ideally, this is multiples of the number of audio data frame per period, thus the size of period. Actually, it is not, depending on implementation of the PCM plugins, in-kernel driver and PCM I/O plugins. </p>
-</dd><dt><code>&#8211;buffer-time=#</code></dt>
+</dd><dt><code>--buffer-time=#</code></dt>
 <dd>
 <p> This option configures given value to <i>buffer_time</i> hardware parameter of PCM substream. This option is similar to <i>&#8211;buffer-size</i> option, however its unit is micro-second. </p>
-</dd><dt><code>&#8211;waiter-type=TYPE</code></dt>
+</dd><dt><code>--waiter-type=TYPE</code></dt>
 <dd>
 <p> This option indicates the type of waiter for event notification. At present, four types are available; <i>default</i> , <i>select</i> , <i>poll</i> and <i>epoll</i> . With <i>default</i> type, &#8216;snd_pcm_wait()&#8217; is used. With <i>select</i> type, &#8216;<a href="/docs/linux/man/2-select/">select</a>(2)&#8217; system call is used. With <i>poll</i> type, &#8216;<a href="/docs/linux/man/2-poll/">poll</a>(2)&#8217; system call is used. With <i>epoll</i> type, Linux-specific &#8216;<a href="/docs/linux/man/7-epoll/">epoll</a>(7)&#8217; system call is used. </p>
 <p> This option should correspond to one of <i>&#8211;nonblock</i> or <i>&#8211;mmap</i> options, or <i>timer</i> value of <i>&#8211;sched-model</i> option. Neither this option nor <i>&#8211;test-nowait</i> is available at the same time. </p>
-</dd><dt><code>&#8211;sched-model=MODEL</code></dt>
+</dd><dt><code>--sched-model=MODEL</code></dt>
 <dd>
 <p> This option selects scheduling model for process of this program. One of <i>irq</i> or <i>timer</i> is available. In detail, please read &#8216;SCHEDULING MODEL&#8217; section. </p>
 <p> When nothing specified, <i>irq</i> model is used. </p>
-</dd><dt><code>-A, &#8211;avail-min=#</code></dt>
+</dd><dt><code>-A, --avail-min=#</code></dt>
 <dd>
 <p> This option configures given value to <i>avail-min</i> software parameter of PCM substream. In blocking mode, the value is used as threshold of the number of available audio data frames in buffer of PCM substream to wake up process blocked by I/O operation. In non-blocking mode, any I/O operation returns -EAGAIN until the available number of audio data frame reaches the threshold. </p>
 <p> This option has an effect in cases neither <i>&#8211;mmap</i> nor <i>timer</i> value of <i>&#8211;sched-model</i> option is used. </p>
-</dd><dt><code>-R, &#8211;start-delay=#</code></dt>
+</dd><dt><code>-R, --start-delay=#</code></dt>
 <dd>
 <p> This option configures given value to <i>start_threshold</i> software parameter of PCM substream. The value is used as threshold to start PCM substream automatically. At present, this option has an effect in cases neither <i>&#8211;mmap</i> nor <i>timer</i> value of <i>&#8211;sched-model</i> option is used. </p>
 <p> For playback transmission, when the number of accumulated audio data frame in buffer of PCM substream to which this program writes out reaches the threshold, the PCM substream starts automatically without an explicit call of <i>snd_pcm_start()</i> to the PCM substream. </p>
 <p> For capture transmission, this option is useless. The number of accumulated audio data frame is not increased without an explicit call of <i>snd_pcm_start()</i> to the PCM substream. </p>
 <p> This option has an effect in cases neither <i>&#8211;mmap</i> nor <i>timer</i> value of <i>&#8211;sched-model</i> option is used. </p>
-</dd><dt><code>-T, &#8211;stop-delay=#</code></dt>
+</dd><dt><code>-T, --stop-delay=#</code></dt>
 <dd>
 <p> This option configures given value to <i>stop_threshold</i> software parameter of PCM substream. The value is used as threshold to stop PCM substream automatically. At present, this option has an effect in cases neither <i>&#8211;mmap</i> nor <i>timer</i> value of <i>&#8211;sched-model</i> option is used. </p>
 <p> For capture transmission, when the number of accumulated audio data frame in buffer of PCM substream to which a driver or alsa-lib PCM plugins write reaches the threshold, the PCM substream stops automatically without an explicit call of <i>snd_pcm_stop()</i> to the PCM substream. This is a case that this program leaves the audio data frames without reading for a while. </p>
 <p> For playback transmission, when the number available audio data frame in buffer of PCM substream from which a driver or alsa-lib PCM plugins read reaches the threshold, the PCM substream stops automatically without an explicit call of <i>snd_pcm_stop()</i> to the PCM substream. This is a case that this program leaves the audio data frames without writing for a while. </p>
 <p> This option has an effect in cases neither <i>&#8211;mmap</i> nor <i>timer</i> value of <i>&#8211;sched-model</i> option is used. </p>
-</dd><dt><code>&#8211;disable-resample</code></dt>
+</dd><dt><code>--disable-resample</code></dt>
 <dd>
 <p> This option has an effect for &#8216;plug&#8217; plugin in alsa-lib to suppress conversion of sampling rate for audio data frame. </p>
-</dd><dt><code>&#8211;disable-channels</code></dt>
+</dd><dt><code>--disable-channels</code></dt>
 <dd>
 <p> This option has an effect for &#8216;plug&#8217; plugin in alsa-lib to suppress conversion of channels for audio data frame. </p>
-</dd><dt><code>&#8211;disable-format</code></dt>
+</dd><dt><code>--disable-format</code></dt>
 <dd>
 <p> This option has an effect for &#8216;plug&#8217; plugin in alsa-lib to suppress conversion of sample format for audio data frame. </p>
-</dd><dt><code>&#8211;disable-softvol</code></dt>
+</dd><dt><code>--disable-softvol</code></dt>
 <dd>
 <p> This option has an effect for &#8216;softvol&#8217; plugin in alsa-lib to suppress conversion of samples for audio data frame via additional control element. </p>
-</dd><dt><code>&#8211;fatal-errors</code></dt>
+</dd><dt><code>--fatal-errors</code></dt>
 <dd>
 <p> This option suppresses recovery operation from XRUN state of running PCM substream, then process of this program is going to finish as usual. </p>
-</dd><dt><code>&#8211;test-nowait</code></dt>
+</dd><dt><code>--test-nowait</code></dt>
 <dd>
 <p> This option disables any waiter for I/O event notification. I/O operations are iterated till any of audio data frame is available. The option brings heavy load in consumption of CPU time. </p>
 </dd></dl>
 <h3>Backend options for libffado</h3>
 <p> This backend is automatically available when configure script detects <i>ffado_streaming_init()</i> symbol in libffado shared object. </p>
 <dl>
-<dt><code>-p, &#8211;port=#</code></dt>
+<dt><code>-p, --port=#</code></dt>
 <dd>
 <p> This option uses given value to decide which 1394 OHCI controller is used to communicate. When Linux system has two 1394 OHCI controllers, <i>0</i> or <i>1</i> are available. Neither this option nor <i>-g</i> is available at the same time. If nothing specified, libffado performs to communicate to units on IEEE 1394 bus managed by all of 1394 OHCI controller available in Linux system. </p>
-</dd><dt><code>-n, &#8211;node=#</code></dt>
+</dd><dt><code>-n, --node=#</code></dt>
 <dd>
 <p> This option uses given value to decide which unit is used to communicate. This option requires <i>-p</i> option to indicate which 1394 OHCI controller is used to communicate to the specified unit. </p>
-</dd><dt><code>-g, &#8211;guid=HEXADECIMAL</code></dt>
+</dd><dt><code>-g, --guid=HEXADECIMAL</code></dt>
 <dd>
 <p> This option uses given value to decide a target unit to communicate. The value should be prefixed with &#8216;0x&#8217; and consists of hexadecimal literal letters (0-9, a-f, A-F). Neither this option nor <i>-p</i> is available at the same time. If nothing specified, libffado performs to communicate to units on IEEE 1394 bus managed by all of 1394 OHCI controller available in Linux system. </p>
-</dd><dt><code>&#8211;frames-per-period=#</code></dt>
+</dd><dt><code>--frames-per-period=#</code></dt>
 <dd>
 <p> This option uses given value to decide the number of audio data frame in one read/write operation. The operation is blocked till the number of available audio data frame exceeds the given value. As a default, 512 audio data frames is used. </p>
-</dd><dt><code>&#8211;periods-per-buffer=#</code></dt>
+</dd><dt><code>--periods-per-buffer=#</code></dt>
 <dd>
 <p> This option uses given value to decide the size of intermediate buffer between this program and libffado. As a default, 2 periods per buffer is used. </p>
-</dd><dt><code>&#8211;slave</code></dt>
+</dd><dt><code>--slave</code></dt>
 <dd>
 <p> This option allows this program to run slave mode. In this mode, libffado adds unit directory into configuration ROM of 1394 OHCI controller where Linux system runs. The unit directory can be found by the other node on the same bus. Linux system running on the node can transfer isochronous packet with audio data frame to the unit. This program can receive the packet and demultiplex the audio data frame. </p>
-</dd><dt><code>&#8211;snoop</code></dt>
+</dd><dt><code>--snoop</code></dt>
 <dd>
 <p> This option allows this program to run snoop mode. In this mode, libffado listens isochronous channels to which device transfers isochronous packet. When isochronous communication starts by any unit on the same bus, the packets can be handled by this program. </p>
-</dd><dt><code>&#8211;sched-priority=#</code></dt>
+</dd><dt><code>--sched-priority=#</code></dt>
 <dd>
 <p> This option executes <i>pthread_setschedparam()</i> in a call of <i>ffado_streaming_init()</i> to configure scheduling policy and given value as its priority for threads related to isochronous communication. The given value should be within <i>RLIMIT_RTPRIO</i> parameter of process. Please read <i><a href="/docs/linux/man/2-getrlimit/">getrlimit</a>(2)</i> for details. </p>
 </dd></dl>

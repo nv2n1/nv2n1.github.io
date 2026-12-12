@@ -4,6 +4,7 @@ name: "bitmap_ord_to_pos"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bitmap_ord_to_pos/"
+description: "bitmap_ord_to_pos - find position of n-th set bit in bitmap"
 ---
 
 bitmap_ord_to_pos - find position of n-th set bit in bitmap
@@ -15,7 +16,7 @@ bitmap_ord_to_pos - find position of n-th set bit in bitmap
 <h2>Arguments</h2>
 
 <i>buf</i>
-<dl><dd></dd><dd>pointer to bitmap</dd></dl>
+<dl><dd>pointer to bitmap</dd></dl>
  
 
  <i>ord</i>

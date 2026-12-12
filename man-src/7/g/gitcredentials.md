@@ -87,7 +87,7 @@ credential-foo</pre>
 <p> The following options are available in either location: </p>
 <p> helper</p>
 <dl>
-<dd>The name of an external credential helper, and any associated options. If the helper name is not an absolute path, then the string <code>git credential-</code> is prepended. The resulting string is executed by the shell (so, for example, setting this to <code>foo &#8211;option=bar</code> will execute <code>git credential-foo &#8211;option=bar</code> via the shell. See the manual of specific helpers for examples of their use. </dd>
+<dd>The name of an external credential helper, and any associated options. If the helper name is not an absolute path, then the string <code>git credential-</code> is prepended. The resulting string is executed by the shell (so, for example, setting this to <code>foo --option=bar</code> will execute <code>git credential-foo --option=bar</code> via the shell. See the manual of specific helpers for examples of their use. </dd>
 <p> If there are multiple instances of the <code>credential.helper</code> configuration variable, each helper will be tried in turn, and may provide a username, password, or nothing. Once Git has acquired both a username and a password, no more helpers will be tried. </p>
 <p> If <code>credential.helper</code> is configured to the empty string, this resets the helper list to empty (so you may override a helper set by a lower-priority config file by configuring the empty-string helper, followed by whatever set of helpers you would like).</dl>
 <p> username</p>

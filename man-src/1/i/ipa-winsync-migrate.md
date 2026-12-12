@@ -19,10 +19,10 @@ description: "ipa-winsync-migrate – Seamless migration of AD users created by 
 <p> After the migration, any PassSync agreements need to be removed from Active Directory Domain Controllers, otherwise they might attempt to update passwords for accounts that no longer exist on the IPA server. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;realm</code></dt>
+<dt><code>--realm</code></dt>
 <dd> The Active Directory realm the winsynced users belong to.</dd>
-<dt><code>&#8211;server</code></dt>
+<dt><code>--server</code></dt>
 <dd> The hostname of Active Directory Domain Controller the winsync replication agreement is established with.</dd>
-<dt><code>&#8211;unattended</code></dt>
+<dt><code>--unattended</code></dt>
 <dd> Never prompts for user input. </dd>
 </dl>

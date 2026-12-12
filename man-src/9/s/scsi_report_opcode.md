@@ -13,8 +13,7 @@ description: "scsi_report_opcode – Find out if a given command opcode is suppo
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>scsi device to query</dd></dl>
+<dd>scsi device to query</dd></dl>
 <p> <i>buffer</i></p>
 <dl>
 <dd>scratch buffer (must be at least 20 bytes long)</dd></dl>

@@ -4,6 +4,7 @@ name: "ureport-conf"
 section: "5"
 letter: "u"
 url: "/docs/linux/man/5-ureport-conf/"
+description: "ureport.conf - configuration file for libreport."
 ---
 
 ureport.conf - configuration file for libreport.

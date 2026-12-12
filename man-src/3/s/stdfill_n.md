@@ -45,14 +45,14 @@ Iterator one past the last element assigned if count &gt; 0, first otherwise. <i
 <p>* If execution of a function invoked as part of the algorithm throws an exception and ExecutionPolicy is one of the standard_policies, std::terminate is called. For any other ExecutionPolicy, the behavior is implementation-defined.<br/>
 * If the algorithm fails to allocate memory, std::bad_alloc is thrown.</p>
 <h2>Possible implementation</h2>
-<p>&nbsp;<wbr>&nbsp;template&lt;class OutputIt, class Size, class T&gt;<br/>
-&nbsp;<wbr>&nbsp;OutputIt fill_n(OutputIt first, Size count, const T&amp; value)<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for (Size i = 0; i &lt; count; i++) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*first++ = value;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return first;<br/>
-&nbsp;<wbr>&nbsp;}</p>
+<p>&nbsp;&nbsp;template&lt;class OutputIt, class Size, class T&gt;<br/>
+&nbsp;&nbsp;OutputIt fill_n(OutputIt first, Size count, const T&amp; value)<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (Size i = 0; i &lt; count; i++) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*first++ = value;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return first;<br/>
+&nbsp;&nbsp;}</p>
 <h2>Example</h2>
 <p>The following code uses fill_n() to assign -1 to the first half of a vector of integers:<br/>
  // Run this code </p>
@@ -70,7 +70,7 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;-1 -1 -1 -1 -1 5 6 7 8 9</p>
+<p>&nbsp;&nbsp;-1 -1 -1 -1 -1 5 6 7 8 9</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copy-assigns the given value to every element in a range<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copy-assigns the given value to every element in a range<br/>
 fill <i>(function template)</i> </p>

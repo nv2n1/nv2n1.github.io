@@ -9,12 +9,12 @@ description: "c++filt – Demangle C++ and Java symbols."
 
 <p>c++filt &#8211; Demangle C++ and Java symbols.</p>
 <h2>Synopsis</h2>
-<p>c++filt [<code>-_</code>|<code>&#8211;strip-underscores</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-j</code>|<code>&#8211;java</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-n</code>|<code>&#8211;no-strip-underscores</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-p</code>|<code>&#8211;no-params</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-s</code>&nbsp;<wbr><i>format</i>|<code>&#8211;format=</code><i>format</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;help</code>]&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;version</code>]&nbsp;<wbr>&nbsp;<wbr>[<i>symbol</i>&#8230;]</p>
+<p>c++filt [<code>-_</code>|<code>--strip-underscores</code>]<br/>
+&nbsp;&nbsp;[<code>-j</code>|<code>--java</code>]<br/>
+&nbsp;&nbsp;[<code>-n</code>|<code>--no-strip-underscores</code>]<br/>
+&nbsp;&nbsp;[<code>-p</code>|<code>--no-params</code>]<br/>
+&nbsp;&nbsp;[<code>-s</code>&nbsp;<i>format</i>|<code>--format=</code><i>format</i>]<br/>
+&nbsp;&nbsp;[<code>--help</code>]&nbsp;&nbsp;[<code>--version</code>]&nbsp;&nbsp;[<i>symbol</i>&#8230;]</p>
 <h2>Description</h2>
 <p>The C++ and Java languages provides function overloading, which means that you can write many functions with the same name (providing each takes parameters of different types). All C++ and Java function names are encoded into a low-level assembly label (this process is known as <i>mangling</i>). The <code>c++filt</code> [1] program does the inverse mapping: it decodes (<i>demangles</i>) low-level names into user-level names so that the linker can keep these overloaded functions from clashing. </p>
 <p> Every alphanumeric word (consisting of letters, digits, underscores, dollars, or periods) seen in the input is a potential label. If the label decodes into a C++ name, the C++ name replaces the low-level name in the output. </p>
@@ -24,28 +24,22 @@ description: "c++filt – Demangle C++ and Java symbols."
 <h2>Options</h2>
 <dl>
 <dt><code>-_</code></dt>
-<dd>
-</dd><dt><code>&#8211;strip-underscores</code></dt>
+<dt><code>--strip-underscores</code></dt>
 <dd>On some systems, both the C and C++ compilers put an underscore in front of every name. For example, the C name <tt>&quot;foo&quot;</tt> gets the low-level name <tt>&quot;_foo&quot;</tt>. This option removes the initial underscore. Whether <code>c++filt</code> removes the underscore by default is target dependent.</dd>
 <dt><code>-j</code></dt>
-<dd>
-</dd><dt><code>&#8211;java</code></dt>
+<dt><code>--java</code></dt>
 <dd>Prints demangled names using Java syntax. The default is to use C++ syntax.</dd>
 <dt><code>-n</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-strip-underscores</code></dt>
+<dt><code>--no-strip-underscores</code></dt>
 <dd>Do not remove the initial underscore.</dd>
 <dt><code>-p</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-params</code></dt>
+<dt><code>--no-params</code></dt>
 <dd>When demangling the name of a function, do not display the types of the function&#8217;s parameters.</dd>
 <dt><code>-s</code> <i>format</i></dt>
-<dd>
-</dd><dt><code>&#8211;format=</code><i>format</i></dt>
+<dt><code>--format=</code><i>format</i></dt>
 <dd><code>c++filt</code> can decode various methods of mangling, used by different compilers. The argument to this option selects which method it uses:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>auto</dt>
 <dd>Automatic selection based on executable (the default method)</dd>
 <dt>gnu</dt>
@@ -66,10 +60,10 @@ description: "c++filt – Demangle C++ and Java symbols."
 <dd>the one used by the GNU Ada compiler (GNAT).</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
-<dt><code>&#8211;help</code></dt>
+</dl>
+<dt><code>--help</code></dt>
 <dd>Print a summary of the options to <code>c++filt</code> and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Print the version number of <code>c++filt</code> and exit.</dd></dl>
 <h2>Footnotes</h2>
 <dl>

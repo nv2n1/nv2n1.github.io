@@ -11,12 +11,11 @@ description: "XkbAddGeomDoodad – Add one doodad to a section of a keyboard geo
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>XkbDoodadPtr XkbAddGeomDoodad</code> <code>(XkbGeometryPtr </code><i>geom</i><code>,</code> <code>XkbSectionPtr </code><i>section</i><code>,</code> <code>Atom </code><i>name</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; geom</i></dt>
-<dd>
-</dd><dd>geometry to which the doodad is added</dd>
+<dd>geometry to which the doodad is added</dd>
 <dt><i>&#8211; section</i></dt>
 <dd>section, if any, to which the doodad is added</dd>
 <dt><i>&#8211; name</i></dt>

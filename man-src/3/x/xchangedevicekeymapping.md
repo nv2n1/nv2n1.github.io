@@ -4,6 +4,7 @@ name: "xchangedevicekeymapping"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xchangedevicekeymapping/"
+description: "XGetDeviceKeyMapping, XChangeDeviceKeyMapping - query or change device key mappings"
 ---
 
 XGetDeviceKeyMapping, XChangeDeviceKeyMapping - query or change device key mappings 

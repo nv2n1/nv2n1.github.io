@@ -4,6 +4,7 @@ name: "stdatomic_refoperatort"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomic_refoperatort/"
+description: "std::atomic_ref<T>::operatorT - std::atomic_ref<T>::operatorT"
 ---
 
 std::atomic_ref&lt;T&gt;::operatorT - std::atomic_ref&lt;T&gt;::operatorT
@@ -23,5 +24,5 @@ The current value of the referenced object.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;atomically obtains the value of the referenced object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;atomically obtains the value of the referenced object 
 load <i>(public member function)</i> 

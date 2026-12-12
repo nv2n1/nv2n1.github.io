@@ -4,6 +4,7 @@ name: "opaxmlfilter"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-opaxmlfilter/"
+description: "opaxmlfilter Processes an XML file and removes all specified XML tags. The remaining tags are output and indentation can also be reformatted. opaxmlfilter..."
 ---
 
 opaxmlfilter 
@@ -33,6 +34,6 @@ opaxmlfilter [-t|-k] [-l] [-i <i>indent</i>] [-s <i>element</i>] [-P <i>param_fi
 </dd><dt>-P <i>param_file</i>
 </dt><dd>Uses input command line options (parameters) from param_file. 
 </dd><dt>
-&nbsp;<wbr><i>input_file</i>&nbsp;<wbr>
+&nbsp;<i>input_file</i>&nbsp;
 </dt><dd>XML file to read. Default is stdin. 
 </dd></dl>

@@ -4,6 +4,7 @@ name: "ncl_shgrid"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_shgrid/"
+description: "SHGRID - interpolate random data in 3-space using a modified Shepard's algorithm"
 ---
 
 SHGRID - interpolate random data in 3-space using a modified Shepard's algorithm
@@ -12,7 +13,7 @@ SHGRID - interpolate random data in 3-space using a modified Shepard's algorithm
 
 CALL SHGRID (N, X, Y, Z, F, NXO, NYO, NZO, XO, YO, ZO, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>FF, IWK, RWK, IER)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FF, IWK, RWK, IER)
 
 <h2>Description</h2>
 

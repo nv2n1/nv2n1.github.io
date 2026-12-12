@@ -18,7 +18,7 @@ description: "ipsec.conf – IPsec configuration and connections"
 <p> <i>type</i> <i>name</i> </p>
 <p> where <i>type</i> indicates what type of section follows, and <i>name</i> is an arbitrary name which distinguishes the section from others of the same type. All subsequent non-empty lines which begin with white space are part of the section. Sections of the same type that share the same name are merged. </p>
 <p> Lines within the section are generally of the form </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>parameter</i><code>=</code><i>value</i> </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>parameter</i><code>=</code><i>value</i> </p>
 <p> (note the mandatory preceding white space). There can be white space on either side of the <code>=</code>. Parameter names are specific to a section type. </p>
 <p> An empty <i>value</i> stands for the system default value (if any) of the parameter, i.e. it is roughly equivalent to omitting the parameter line entirely. This may be useful to clear a setting inherited from a <code>%default</code> section or via <code>also</code> parameter (see below). A <i>value</i> may contain single spaces (additional white space is reduced to one space). To preserve white space as written enclose the entire <i>value</i> in double quotes (<code>&quot;</code>); in such values double quotes themselves may be escaped by prefixing them with <code>\</code> characters. A double-quoted string may span multiple lines by ending them with <code>\</code> characters (following lines don&#8217;t have to begin with white space, as that will be preserved). Additionally, the following control characters may be encoded in double-quoted strings: 
 , 
@@ -163,7 +163,7 @@ description: "ipsec.conf – IPsec configuration and connections"
 <dt><code>leftsourceip</code> = %config4 | %config6 | &lt;ip address&gt;</dt>
 <dd>Comma separated list of internal source IPs to use in a tunnel, also known as virtual IP. If the value is one of the synonyms <code>%config</code>, <code>%cfg</code>, <code>%modeconfig</code>, or <code>%modecfg</code>, an address (from the tunnel address family) is requested from the peer. With <code>%config4</code> and <code>%config6</code> an address of the given address family will be requested explicitly. If an IP address is configured, it will be requested from the responder, which is free to respond with a different address.</dd>
 <dt><code>rightsourceip</code> = %config | &lt;network&gt;/&lt;netmask&gt; | &lt;from&gt;-&lt;to&gt; | %poolname</dt>
-<dd>Comma separated list of internal source IPs to use in a tunnel for the remote peer. If the value is <code>%config</code> on the responder side, the initiator must propose an address which is then echoed back. Also supported are address pools expressed as <i>network</i><code>/</code><i>netmask</i> and <i>from</i><code>&#8211;</code><i>to</i> or the use of an external IP address pool using %<i>poolname</i>, where <i>poolname</i> is the name of the IP address pool used for the lookup.</dd>
+<dd>Comma separated list of internal source IPs to use in a tunnel for the remote peer. If the value is <code>%config</code> on the responder side, the initiator must propose an address which is then echoed back. Also supported are address pools expressed as <i>network</i><code>/</code><i>netmask</i> and <i>from</i><code>--</code><i>to</i> or the use of an external IP address pool using %<i>poolname</i>, where <i>poolname</i> is the name of the IP address pool used for the lookup.</dd>
 <dt><code>leftsubnet</code> = &lt;ip subnet&gt;[[&lt;proto/port&gt;]][,&#8230;]</dt>
 <dd>private subnet behind the left participant, expressed as <i>network</i><code>/</code><i>netmask</i>; if omitted, essentially assumed to be <i>left</i><code>/32</code>, signifying that the left end of the connection goes to the left participant only. Configured subnets of the peers may differ, the protocol narrows it to the greatest common subnet. In IKEv1, this may lead to problems with other implementations, make sure to configure identical subnets in such configurations. IKEv2 supports multiple subnets separated by commas. IKEv1 only interprets the first subnet of such a definition, unless the Cisco Unity extension plugin is enabled. This is due to a limitation of the IKEv1 protocol, which only allows a single pair of subnets per CHILD_SA. So to tunnel several subnets a conn entry has to be defined and brought up for each pair of subnets. </dd>
 <p> The optional part after each subnet enclosed in square brackets specifies a protocol/port to restrict the selector for that subnet. </p>
@@ -244,10 +244,8 @@ description: "ipsec.conf – IPsec configuration and connections"
 <dd>synonym for <code>crluri.</code></dd>
 <dt><code>crluri2</code> = &lt;uri&gt;</dt>
 <dd>defines an alternative CRL distribution point (ldap, http, or file URI)</dd>
-<dt>
-</dt><dt><code>ocspuri</code> = &lt;uri&gt;</dt>
-<dd>
-</dd><dd>defines an OCSP URI.</dd>
+<dt><code>ocspuri</code> = &lt;uri&gt;</dt>
+<dd>defines an OCSP URI.</dd>
 <dt><code>ocspuri1</code></dt>
 <dd>synonym for <code>ocspuri.</code></dd>
 <dt><code>ocspuri2</code> = &lt;uri&gt;</dt>
@@ -274,8 +272,7 @@ description: "ipsec.conf – IPsec configuration and connections"
 <dt>&bull;</dt>
 <dd>If the string value contains an @ the type depends on the position of that character:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>If the string begins with @# the type is set to KEY_ID and the string following that prefix is assumed to be the hex-encoded binary value of the identity.</dd>
 <dt>&bull;</dt>
@@ -288,8 +285,7 @@ description: "ipsec.conf – IPsec configuration and connections"
 <dt>&bull;</dt>
 <dd>If the value does not contain any @ or = characters it is parsed as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>If the value is an empty string, or equals %any[6], 0.0.0.0, ::, or * the type is set to ID_ANY, which matches any other identity.</dd>
 <dt>&bull;</dt>
@@ -374,16 +370,16 @@ description: "ipsec.conf – IPsec configuration and connections"
 <p> Randomization can be disabled by setting <code>rekeyfuzz</code> to <code>0%</code>.</p>
 <h3>Formula</h3>
 <p>The following formula is used to calculate the rekey time of IPsec SAs: </p>
-<p>&nbsp;<wbr>rekeytime&nbsp;<wbr>=&nbsp;<wbr>lifetime &#8211;&nbsp;<wbr>(margintime&nbsp;<wbr>+&nbsp;<wbr>random(0, margintime&nbsp;<wbr>*&nbsp;<wbr>rekeyfuzz)) </p>
+<p>&nbsp;rekeytime&nbsp;=&nbsp;lifetime &#8211;&nbsp;(margintime&nbsp;+&nbsp;random(0, margintime&nbsp;*&nbsp;rekeyfuzz)) </p>
 <p> It applies equally to IKE SAs and byte and packet limits for IPsec SAs.</p>
 <h3>Example</h3>
 <p>Let&#8217;s consider the default configuration: </p>
 <p> lifetime = 1h<br/>
- <tt>&nbsp;<wbr></tt>margintime = 9m<br/>
- <tt>&nbsp;<wbr></tt>rekeyfuzz = 100%</p>
+ <tt>&nbsp;</tt>margintime = 9m<br/>
+ <tt>&nbsp;</tt>rekeyfuzz = 100%</p>
 <p> From the formula above follows that the rekey time lies between: </p>
 <p> rekeytime_min = 1h &#8211; (9m + 9m) = 42m<br/>
- <tt>&nbsp;<wbr></tt>rekeytime_max = 1h &#8211; (9m + 0m) = 51m</p>
+ <tt>&nbsp;</tt>rekeytime_max = 1h &#8211; (9m + 0m) = 51m</p>
 <p> Thus, the daemon will attempt to rekey the IPsec SA at a random time between 42 and 51 minutes after establishing the SA. Or, in other words, between 9 and 18 minutes before the SA expires.</p>
 <h3>Notes</h3>
 <dl>

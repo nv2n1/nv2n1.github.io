@@ -34,12 +34,12 @@ description: "xkibitz – allow multiple people to interact in an xterm"
 <p> To terminate <code>xkibitz</code> it suffices to terminate the shell itself. For example, if any user types ^D (and the shell accepts this to be EOF), the shell terminates followed by <code>xkibitz</code>. </p>
 <p> Normally, all characters are passed uninterpreted. However, in the escape dialogue the user talks directly to the <code>xkibitz</code> interpreter. Any <code><a href="/docs/linux/man/1-expect/">Expect</a></code>(1) or <code>Tcl</code>(3) commands may also be given. Also, job control may be used while in the interpreter, to, for example, suspend or restart <code>xkibitz</code>. </p>
 <p> Various processes can produce various effects. For example, you can emulate a multi-way <a href="/docs/linux/man/1-write/">write</a>(1) session with the command: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>xkibitz sleep 1000000</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>xkibitz sleep 1000000</p>
 <h2>ARGUMENTS</h2>
 <p> <code>xkibitz</code> understands a few special arguments which should appear before the <i>program</i> name (if given). Each argument should be separated by whitespace. If the arguments themselves takes arguments, these should also be separated by whitespace. </p>
 <p> <code>-escape</code> sets the escape character. The default escape character is ^]. </p>
 <p> <code>-display</code> adds a display much like the &quot;+&quot; command. Multiple -display flags can be given. For example, to start up xkibitz with three additional displays: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>xkibitz -display mercury -display fox -display dragon:1.0</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>xkibitz -display mercury -display fox -display dragon:1.0</p>
 <h2>CAVEATS</h2>
 <p> Due to limitations in both X and UNIX, resize propagation is weak. </p>
 <p> When the master user resizes the xterm, all the other xterms are logically resized. Unfortunately, xkibitz cannot force the physical xterm size to correspond with the logical xterm sizes. </p>

@@ -17,29 +17,29 @@ description: "sg_raw – send arbitrary SCSI command to a device"
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
-<dt><code>-b</code>, <code>&#8211;binary</code></dt>
+<dt><code>-b</code>, <code>--binary</code></dt>
 <dd>Dump data in binary form, even when writing to stdout.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Display usage information and exit.</dd>
-<dt><code>-i</code>, <code>&#8211;infile</code>=<i>IFILE</i></dt>
-<dd>Read data from <i>IFILE</i> instead of stdin. This option is ignored if <code>&#8211;send</code> is not specified.</dd>
-<dt><code>-k</code>, <code>&#8211;skip</code>=<i>LEN</i></dt>
-<dd>Skip the first <i>LEN</i> bytes of the input file or stream. This option is ignored if <code>&#8211;send</code> is not specified.</dd>
-<dt><code>-n</code>, <code>&#8211;nosense</code></dt>
+<dt><code>-i</code>, <code>--infile</code>=<i>IFILE</i></dt>
+<dd>Read data from <i>IFILE</i> instead of stdin. This option is ignored if <code>--send</code> is not specified.</dd>
+<dt><code>-k</code>, <code>--skip</code>=<i>LEN</i></dt>
+<dd>Skip the first <i>LEN</i> bytes of the input file or stream. This option is ignored if <code>--send</code> is not specified.</dd>
+<dt><code>-n</code>, <code>--nosense</code></dt>
 <dd>Don&#8217;t display SCSI Sense information.</dd>
-<dt><code>-o</code>, <code>&#8211;outfile</code>=<i>OFILE</i></dt>
-<dd>Write data received from the <i>DEVICE</i> to <i>OFILE</i>. The data is written in binary. By default, data is dumped in hex format to stdout. If <i>OFILE</i> is &#8216;-&#8216; then data is dumped in binary to stdout. This option is ignored if <code>&#8211;request</code> is not specified.</dd>
-<dt><code>-r</code>, <code>&#8211;request</code>=<i>RLEN</i></dt>
+<dt><code>-o</code>, <code>--outfile</code>=<i>OFILE</i></dt>
+<dd>Write data received from the <i>DEVICE</i> to <i>OFILE</i>. The data is written in binary. By default, data is dumped in hex format to stdout. If <i>OFILE</i> is &#8216;-&#8216; then data is dumped in binary to stdout. This option is ignored if <code>--request</code> is not specified.</dd>
+<dt><code>-r</code>, <code>--request</code>=<i>RLEN</i></dt>
 <dd>Expect to receive up to <i>RLEN</i> bytes of data from the <i>DEVICE</i>. <i>RLEN</i> may be suffixed with &#8216;k&#8217; to use kilobytes (1024 bytes) instead of bytes.</dd>
-<dt><code>-R</code>, <code>&#8211;readonly</code></dt>
+<dt><code>-R</code>, <code>--readonly</code></dt>
 <dd>Open <i>DEVICE</i> read-only. The default (without this option) is to open it read-write.</dd>
-<dt><code>-s</code>, <code>&#8211;send</code>=<i>SLEN</i></dt>
+<dt><code>-s</code>, <code>--send</code>=<i>SLEN</i></dt>
 <dd>Read <i>SLEN</i> bytes of data, either from stdin or from a file, and send them to the <i>DEVICE</i>.</dd>
-<dt><code>-t</code>, <code>&#8211;timeout</code>=<i>SEC</i></dt>
+<dt><code>-t</code>, <code>--timeout</code>=<i>SEC</i></dt>
 <dd>Wait up to <i>SEC</i> seconds for command completion (default: 20). Note that if a command times out the operating system may start by aborting the command and if that is unsuccessful it may attempt to reset the device.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Increase level of verbosity. Can be used multiple times.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Display version and license information and exit.</dd></dl>
 <h2>Notes</h2>
 <p>The sg_inq utility can be used to send an INQUIRY command to a device to determine its peripheral device type (e.g. &#8216;1&#8217; for a streaming device (tape drive)) which determines which SCSI command sets a device should support (e.g. SPC and SSC). The sg_vpd utility probes the Vital Product Pages of a devices which may contain useful information. </p>

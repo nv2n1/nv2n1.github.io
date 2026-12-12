@@ -94,51 +94,51 @@ description: "httping – measure the latency and throughput of a webserver"
 <dd> Enable colors</dd>
 <dt><code>-z</code></dt>
 <dd> When connecting using SSL, display the fingerprint of the X509 certificate(s) of the peer.</dd>
-<dt><code>&#8211;abbreviate</code></dt>
+<dt><code>--abbreviate</code></dt>
 <dd> Abbreviate values bigger than thousand, million, billion, etc.</dd>
-<dt><code>&#8211;adaptive-interval or &#8211;ai</code></dt>
+<dt><code>--adaptive-interval or --ai</code></dt>
 <dd> (Try to) ping on the same interval. E.g. if interval is set to 1.0 seconds and ping a ping t[n] occurs at 500s with duration 250ms, then the next ping (t[n+1]) will happen at 501 seconds and not at 501.25 seconds. Of course when the ping duration is &gt; bigger than the interval, a ping will be &quot;skipped&quot; (not literally: the sequence number will continue) and t[n+1] will then be e.g. 502s instead of the expected 501s. This is useful for example in the ncurses output mode where an fft is calculated over the ping times.</dd>
-<dt><code>&#8211;aggregates x[,y[,z[,etc.]]]</code></dt>
+<dt><code>--aggregates x[,y[,z[,etc.]]]</code></dt>
 <dd> Show aggregates every x[/y[/z[/etc]]] seconds.</dd>
-<dt><code>&#8211;divert-connect x</code></dt>
+<dt><code>--divert-connect x</code></dt>
 <dd> Ignore the hostname in the URL and connect to &#8216;x&#8217; instead. The given URL will be requested at &#8216;x&#8217;.</dd>
-<dt><code>&#8211;draw-phase</code></dt>
+<dt><code>--draw-phase</code></dt>
 <dd> Not only draw the magnitude of the fourier transform, draw the phase as well.</dd>
-<dt><code>&#8211;graph-limit x</code></dt>
+<dt><code>--graph-limit x</code></dt>
 <dd> If values measured are bigger than x, then they&#8217;re limitted to x.</dd>
-<dt><code>&#8211;header x</code></dt>
+<dt><code>--header x</code></dt>
 <dd> Add an additional request-header &#8216;x&#8217;.</dd>
-<dt><code>&#8211;keep-cookies</code></dt>
+<dt><code>--keep-cookies</code></dt>
 <dd> When the server sends a cookie, it will be returned in the next request.</dd>
-<dt><code>&#8211;max-mtu x</code></dt>
+<dt><code>--max-mtu x</code></dt>
 <dd> Maximum MTU to use. Cannot be larger than network interface MTU.</dd>
-<dt><code>&#8211;no-host-header</code></dt>
+<dt><code>--no-host-header</code></dt>
 <dd> Do not put a &quot;Host:&quot;-header in the request header.</dd>
-<dt><code>&#8211;no-tcp-nodelay</code></dt>
+<dt><code>--no-tcp-nodelay</code></dt>
 <dd> Do not disable &quot;tcp delay&quot; (Naggle).</dd>
-<dt><code>&#8211;priority x</code></dt>
+<dt><code>--priority x</code></dt>
 <dd> Set priority of packets.</dd>
-<dt><code>&#8211;tos x</code></dt>
+<dt><code>--tos x</code></dt>
 <dd> Set type of service.</dd>
-<dt><code>&#8211;proxy-user x</code></dt>
+<dt><code>--proxy-user x</code></dt>
 <dd> Use username &#8216;x&#8217; to authenticate against proxy (http/socks5) server (optional).</dd>
-<dt><code>&#8211;proxy-password x</code></dt>
+<dt><code>--proxy-password x</code></dt>
 <dd> Use password &#8216;x&#8217; to authenticate against proxy (http/socks5) server (optional).</dd>
-<dt><code>&#8211;proxy-password-file x</code></dt>
+<dt><code>--proxy-password-file x</code></dt>
 <dd> Read password from file &#8216;x&#8217; to authenticate against proxy (http/socks5) server (optional).</dd>
-<dt><code>&#8211;recv-buffer x</code></dt>
+<dt><code>--recv-buffer x</code></dt>
 <dd> Set the size of the receive buffer (in bytes).</dd>
-<dt><code>&#8211;slow-log x</code></dt>
+<dt><code>--slow-log x</code></dt>
 <dd> When the duration is x or more, show ping line in the slow log window (the middle window).</dd>
-<dt><code>&#8211;threshold-red x</code></dt>
+<dt><code>--threshold-red x</code></dt>
 <dd> If the measured threshold is higher than x (and -Y is given), then the shown value is colored red. If you also use &#8211;threshold-yellow, then this value must be bigger.</dd>
-<dt><code>&#8211;threshold-yellow x</code></dt>
+<dt><code>--threshold-yellow x</code></dt>
 <dd> If the measured threshold is higher than x (and -Y is given), then the shown value is colored yellow.</dd>
-<dt><code>&#8211;threshold-show x</code></dt>
+<dt><code>--threshold-show x</code></dt>
 <dd> If the measured threshold is higher than x, then the result is shown (default is show always). The value x is in ms.</dd>
-<dt><code>&#8211;timestamp or &#8211;ts</code></dt>
+<dt><code>--timestamp or --ts</code></dt>
 <dd> Put a timestamp before the result-lines. Use -v to also show a date.</dd>
-<dt><code>&#8211;tx-buffer x</code></dt>
+<dt><code>--tx-buffer x</code></dt>
 <dd> Set the size of the transmit buffer (in bytes).</dd>
 <dt><code>-V</code></dt>
 <dd> Show the version and exit. </dd>

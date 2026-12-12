@@ -16,17 +16,17 @@ description: "mode2, xmode2 – shows the pulse/space length of infrared signals
 <p> mode2 will simply print pulse&amp;space lengths to stdout. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code> <code>&#8211;help</code></dt>
+<dt><code>-h</code> <code>--help</code></dt>
 <dd> display usage summary</dd>
-<dt><code>-v</code> <code>&#8211;version</code></dt>
+<dt><code>-v</code> <code>--version</code></dt>
 <dd> display version</dd>
-<dt><code>-d</code> <code>&#8211;device</code>=<i>device</i></dt>
+<dt><code>-d</code> <code>--device</code>=<i>device</i></dt>
 <dd> read from given device</dd>
-<dt><code>-H</code> <code>&#8211;driver</code>=<i>driver</i></dt>
+<dt><code>-H</code> <code>--driver</code>=<i>driver</i></dt>
 <dd> use given driver</dd>
-<dt><code>-m</code> <code>&#8211;mode</code></dt>
+<dt><code>-m</code> <code>--mode</code></dt>
 <dd> enable alternative display mode</dd>
-<dt><code>-r</code> <code>&#8211;raw</code></dt>
+<dt><code>-r</code> <code>--raw</code></dt>
 <dd> access device directly</dd></dl>
 <h2>DRIVER LOADING</h2>
 <p> Drivers are loaded dynamically. The search path used for this is determined by (falling priority):</p>

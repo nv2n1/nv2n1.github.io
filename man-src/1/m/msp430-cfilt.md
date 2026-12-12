@@ -9,13 +9,13 @@ description: "c++filt – Demangle C++ and Java symbols."
 
 <p>c++filt &#8211; Demangle C++ and Java symbols.</p>
 <h2>Synopsis</h2>
-<p>c++filt [<code>-_</code>|<code>&#8211;strip-underscores</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-n</code>|<code>&#8211;no-strip-underscores</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-p</code>|<code>&#8211;no-params</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-t</code>|<code>&#8211;types</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-i</code>|<code>&#8211;no-verbose</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-s</code>&nbsp;<wbr><i>format</i>|<code>&#8211;format=</code><i>format</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;help</code>]&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;version</code>]&nbsp;<wbr>&nbsp;<wbr>[<i>symbol</i>&#8230;]</p>
+<p>c++filt [<code>-_</code>|<code>--strip-underscores</code>]<br/>
+&nbsp;&nbsp;[<code>-n</code>|<code>--no-strip-underscores</code>]<br/>
+&nbsp;&nbsp;[<code>-p</code>|<code>--no-params</code>]<br/>
+&nbsp;&nbsp;[<code>-t</code>|<code>--types</code>]<br/>
+&nbsp;&nbsp;[<code>-i</code>|<code>--no-verbose</code>]<br/>
+&nbsp;&nbsp;[<code>-s</code>&nbsp;<i>format</i>|<code>--format=</code><i>format</i>]<br/>
+&nbsp;&nbsp;[<code>--help</code>]&nbsp;&nbsp;[<code>--version</code>]&nbsp;&nbsp;[<i>symbol</i>&#8230;]</p>
 <h2>Description</h2>
 <p>The C++ and Java languages provide function overloading, which means that you can write many functions with the same name, providing that each function takes parameters of different types. In order to be able to distinguish these similarly named functions C++ and Java encode them into a low-level assembler name which uniquely identifies each different version. This process is known as <i>mangling</i>. The <code>c++filt</code> [1] program does the inverse mapping: it decodes (<i>demangles</i>) low-level names into user-level names so that they can be read. </p>
 <p> Every alphanumeric word (consisting of letters, digits, underscores, dollars, or periods) seen in the input is a potential mangled name. If the name decodes into a C++ name, the C++ name replaces the low-level name in the output, otherwise the original word is output. In this way you can pass an entire assembler source file, containing mangled names, through <code>c++filt</code> and see the same source file containing demangled names. </p>
@@ -32,36 +32,28 @@ description: "c++filt – Demangle C++ and Java symbols."
 <h2>Options</h2>
 <dl COMPACT>
 <dt><code>-_</code></dt>
-<dd>
-</dd><dt><code>&#8211;strip-underscores</code></dt>
+<dt><code>--strip-underscores</code></dt>
 <dd>On some systems, both the C and C++ compilers put an underscore in front of every name. For example, the C name <tt>&quot;foo&quot;</tt> gets the low-level name <tt>&quot;_foo&quot;</tt>. This option removes the initial underscore. Whether <code>c++filt</code> removes the underscore by default is target dependent.</dd>
 <dt><code>-j</code></dt>
-<dd>
-</dd><dt><code>&#8211;java</code></dt>
+<dt><code>--java</code></dt>
 <dd>Prints demangled names using Java syntax. The default is to use C++ syntax.</dd>
 <dt><code>-n</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-strip-underscores</code></dt>
+<dt><code>--no-strip-underscores</code></dt>
 <dd>Do not remove the initial underscore.</dd>
 <dt><code>-p</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-params</code></dt>
+<dt><code>--no-params</code></dt>
 <dd>When demangling the name of a function, do not display the types of the function&#8217;s parameters.</dd>
 <dt><code>-t</code></dt>
-<dd>
-</dd><dt><code>&#8211;types</code></dt>
+<dt><code>--types</code></dt>
 <dd>Attempt to demangle types as well as function names. This is disabled by default since mangled types are normally only used internally in the compiler, and they can be confused with non-mangled names. For example, a function called &#8220;a&#8221; treated as a mangled type name would be demangled to &#8220;signed char&#8221;.</dd>
 <dt><code>-i</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-verbose</code></dt>
+<dt><code>--no-verbose</code></dt>
 <dd>Do not include implementation details (if any) in the demangled output.</dd>
 <dt><code>-s</code> <i>format</i></dt>
-<dd>
-</dd><dt><code>&#8211;format=</code><i>format</i></dt>
+<dt><code>--format=</code><i>format</i></dt>
 <dd><code>c++filt</code> can decode various methods of mangling, used by different compilers. The argument to this option selects which method it uses:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>auto</dt>
 <dd>Automatic selection based on executable (the default method)</dd>
 <dt>gnu</dt>
@@ -82,10 +74,10 @@ description: "c++filt – Demangle C++ and Java symbols."
 <dd>the one used by the GNU Ada compiler (GNAT).</dd></dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
-<dt><code>&#8211;help</code></dt>
+</dl>
+<dt><code>--help</code></dt>
 <dd>Print a summary of the options to <code>c++filt</code> and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Print the version number of <code>c++filt</code> and exit.</dd>
 <dt><code>@</code><i>file</i></dt>
 <dd>Read command-line options from <i>file</i>. The options read are inserted in place of the original @<i>file</i> option. If <i>file</i> does not exist, or cannot be read, then the option will be treated literally, and not removed. </dd>

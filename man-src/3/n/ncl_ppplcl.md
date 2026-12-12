@@ -4,6 +4,7 @@ name: "ncl_ppplcl"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ppplcl/"
+description: "PPPLCL - clips a polyline against a clipping rectangle. It is intended that, eventually, there should be a better routine that will clip a polyline against..."
 ---
 
 PPPLCL - clips a polyline against a clipping rectangle. It is intended that, eventually, there should be a better routine that will clip a polyline against an arbitrary polygon, but that routine has not yet been written.

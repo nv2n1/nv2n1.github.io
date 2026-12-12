@@ -46,7 +46,7 @@ description: "systemd.journal-fields – Special journal fields"
 <p> <i>UNIT=</i>, <i>USER_UNIT=</i></p>
 <dl>
 <dd>The name of a unit. Used by the system and user managers when logging about specific units. </dd>
-<p> When <code>&#8211;unit=</code><i>name</i> or <code>&#8211;user-unit=</code><i>name</i> are used with <code><a href="/docs/linux/man/1-journalctl/">journalctl</a></code>(1), a match pattern that includes &quot;UNIT=<i>name</i>.service&quot; or &quot;USER_UNIT=<i>name</i>.service&quot; will be generated.</dl>
+<p> When <code>--unit=</code><i>name</i> or <code>--user-unit=</code><i>name</i> are used with <code><a href="/docs/linux/man/1-journalctl/">journalctl</a></code>(1), a match pattern that includes &quot;UNIT=<i>name</i>.service&quot; or &quot;USER_UNIT=<i>name</i>.service&quot; will be generated.</dl>
 <h2>Trusted Journal Fields</h2>
 <p>Fields prefixed with an underscore are trusted fields, i.e. fields that are implicitly added by the journal and cannot be altered by client code. </p>
 <p> <i>_PID=</i>, <i>_UID=</i>, <i>_GID=</i></p>

@@ -5,6 +5,7 @@ name: "report-newt"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-report-newt/"
+description: "report-newt - Reports ABRT problem to various bug tracking tools."
 ---
 
 report-newt - Reports ABRT problem to various bug tracking tools. 
@@ -27,19 +28,16 @@ report-newt - Reports ABRT problem to various bug tracking tools.
 
  -d, --delete
 <dl>
-<dt>
-</dt><dd> Remove PROBLEM_DIR after reporting</dd></dl>
+<dd> Remove PROBLEM_DIR after reporting</dd></dl>
  
 
  -V, --version
 <dl>
-<dt>
-</dt><dd> Display version and exit</dd></dl>
+<dd> Display version and exit</dd></dl>
 
 <h2>AUTHORS</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

@@ -13,8 +13,7 @@ description: "trace_workqueue_execute_end – called immediately after the workq
 <h2>Arguments</h2>
 <p><i>work</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to struct work_struct</dd></dl>
+<dd>pointer to struct work_struct</dd></dl>
 <h2>Description</h2>
 <p>Allows to track workqueue execution.</p>
 <h2>Authors</h2>

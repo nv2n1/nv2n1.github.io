@@ -27,13 +27,13 @@ description: "QwtCompassMagnetNeedle –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>QPalette::Light </dd>
-<p>&nbsp;<wbr>Used for pointing south</p>
+<p>&nbsp;Used for pointing south</p>
 <dt>&bull;</dt>
 <dd>QPalette::Dark </dd>
-<p>&nbsp;<wbr>Used for pointing north</p>
+<p>&nbsp;Used for pointing north</p>
 <dt>&bull;</dt>
 <dd>QPalette::Base </dd>
-<p>&nbsp;<wbr>Knob&nbsp;<wbr>(ThinStyle only)</dl>
+<p>&nbsp;Knob&nbsp;(ThinStyle only)</dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>QwtDial</code>, <code>QwtCompass</code></dd></dl>

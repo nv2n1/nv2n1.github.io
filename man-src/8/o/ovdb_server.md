@@ -4,6 +4,7 @@ name: "ovdb_server"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-ovdb_server/"
+description: "ovdb_server - overview 'helper' server"
 ---
 
 ovdb_server - overview 'helper' server

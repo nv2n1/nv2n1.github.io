@@ -23,7 +23,7 @@ description: "ssymm.f –"
  C := alpha*B*A + beta*C,
  where alpha and beta are scalars, A is a symmetric matrix and B and
  C are m by n matrices.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>SIDE</i> </dd>
@@ -106,7 +106,7 @@ description: "ssymm.f –"
  On entry, LDC specifies the first dimension of C as declared
  in the calling (sub) program. LDC must be at least
  max( 1, m ).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -125,7 +125,7 @@ description: "ssymm.f –"
  Iain Duff, AERE Harwell.
  Jeremy Du Croz, Numerical Algorithms Group Ltd.
  Sven Hammarling, Numerical Algorithms Group Ltd.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 190 of file ssymm.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

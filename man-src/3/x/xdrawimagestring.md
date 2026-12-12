@@ -25,8 +25,7 @@ description: "XDrawImageString, XDrawImageString16 – draw image text"
 <dt><i>string</i></dt>
 <dd>Specifies the character string.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the x and y coordinates, which are relative to the origin of the specified drawable and define the origin of the first character.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XDrawImageString16</code> function is similar to <code>XDrawImageString</code> except that it uses 2-byte or 16-bit characters. Both functions also use both the foreground and background pixels of the GC in the destination. </p>

@@ -17,7 +17,7 @@ description: "canonicalize_file_name – return the canonicalized absolute pathn
 <p> The <code>canonicalize_file_name</code>() function returns a null-terminated string containing the canonicalized absolute pathname corresponding to <i>path</i>. In the returned string, symbolic links are resolved, as are <i>.</i> and <i>..</i> pathname components. Consecutive slash (<i>/</i>) characters are replaced by a single slash. </p>
 <p> The returned string is dynamically allocated by <code>canonicalize_file_name</code>() and the caller should deallocate it with <code><a href="/docs/linux/man/3-free/">free</a></code>(3) when it is no longer required. </p>
 <p> The call <i>canonicalize_file_name(path)</i> is equivalent to the call: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;realpath(path, NULL);</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;realpath(path, NULL);</p>
 <h2>RETURN VALUE</h2>
 <p> On success, <code>canonicalize_file_name</code>() returns a null-terminated string. On error (e.g., a pathname component is unreadable or does not exist), <code>canonicalize_file_name</code>() returns NULL and sets <i>errno</i> to indicate the error.</p>
 <h2>ERRORS</h2>

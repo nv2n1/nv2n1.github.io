@@ -31,8 +31,7 @@ description: "Burp – BackUp and Restore Program"
 <dt><code>-a S</code></dt>
 <dd>Similar to &#8216;-a s&#8217;, but it prints the main status monitor summary screen to stdout. The intention is that a script can run this and email an administrator the output on a cron job. This doesn&#8217;t require ncurses support. There are additional options that can be given with &#8216;-a S&#8217;, listed below. These enable logs and contents of backups to be listed whilst logged in on the server machine.</dd>
 <dt>ADDITIONAL SERVER OPTIONS TO USE WITH &#8216;-a S&#8217;</dt>
-<dd>
-</dd><dt><code>-C</code> <code>[client]</code></dt>
+<dt><code>-C</code> <code>[client]</code></dt>
 <dd>Limit the output to a single client.</dd>
 <dt><code>-b</code> <code>[number]</code></dt>
 <dd>Show listable files in a particular backup (requires -C).</dd>
@@ -173,12 +172,9 @@ description: "Burp – BackUp and Restore Program"
 <dt><code>working_dir_recovery_method=[resume|use|delete]</code></dt>
 <dd>This option tells the server what to do when it finds the working directory of an interrupted backup (perhaps somebody pulled the plug on the server, or something). This can be overridden by the client configurations files in clientconfdir on the server. Options are&#8230;</dd>
 <dt><code>delete:</code> Just delete the old working directory.</dt>
-<dd>
-</dd><dt><code>use:</code> Convert the working directory into a complete backup.</dt>
-<dd>
-</dd><dt><code>resume:</code> Simply continue the previous backup from the point at which it left off, at file granularity. NOTE: If the client has changed its include/exclude configuration since the backup was interrupted, the recovery method will automatically switch to &#8216;use&#8217;.</dt>
-<dd>
-</dd><dt><code>resume_partial=[0|1]</code></dt>
+<dt><code>use:</code> Convert the working directory into a complete backup.</dt>
+<dt><code>resume:</code> Simply continue the previous backup from the point at which it left off, at file granularity. NOTE: If the client has changed its include/exclude configuration since the backup was interrupted, the recovery method will automatically switch to &#8216;use&#8217;.</dt>
+<dt><code>resume_partial=[0|1]</code></dt>
 <dd>Turn this on to enable &#8216;resume partial&#8217; code. Requires &#8216;working_dir_recovery_method=resume&#8217;. When resuming an interrupted transfer of a single file, it attempts to use previously transferred blocks of that file in order to be more efficient. However, situations have been reported where the file on the server side just gets bigger forever, so this feature now defaults to being turned off.</dd>
 <dt><code>client_can_delete=[0|1]</code></dt>
 <dd>Turn this off to prevent clients from deleting backups with the &#8216;-a D&#8217; option. The default is that clients can delete backups. Restore clients can override this setting.</dd>
@@ -351,8 +347,7 @@ description: "Burp – BackUp and Restore Program"
 <h2>Includes / Excludes</h2>
 <dl>
 <dt>The following options specify exactly what is backed up. The client can specify these options, or if you have at least one &#8216;include=&#8217; or &#8216;include_glob=&#8217; in the client configuration files on the server, the server will override them all.</dt>
-<dd>
-</dd><dt><code>include=[path]</code></dt>
+<dt><code>include=[path]</code></dt>
 <dd>Path to include in the backup. You can have multiple include lines. Use forward slashes &#8216;/&#8217;, not backslashes &#8216;\&#8217; as path delimiters.</dd>
 <dt><code>exclude=[path]</code></dt>
 <dd>Path to exclude from the backup. You can have multiple exclude lines. Use forward slashes &#8216;/&#8217;, not backslashes &#8216;\&#8217; as path delimiters.</dd>
@@ -400,46 +395,35 @@ description: "Burp – BackUp and Restore Program"
 <h2>Server Clientconfdir File</h2>
 <dl>
 <dt>For the server to know about clients that can contact it, you need to place a file named after the client in clientconfdir. Files beginning with &#8216;.&#8217; or ending with &#8216;~&#8217; are ignored. Directories are also ignored.</dt>
-<dd>
-</dd><dt>The file name must match the name in the &#8216;cname&#8217; field on the client.</dt>
-<dd>
-</dd><dt><code>ssl_peer_cn=[string]</code> must match the common name in the SSL certificate that the client gives when it connects. If ssl_peer_cn is not set, the client name will be used instead (the clientconfdir file name).</dt>
-<dd>
-</dd><dt>The file needs to contain a line like <code>password=[password]</code> that matches the same field on the client, or <code>passwd=[encrypted password]</code> &#8211; where the plain text password on the client will be tested against an encrypted password of the kind you might find in /etc/passwd.</dt>
-<dd>
-</dd><dt>Additionally, the following options can be overridden here for each client:</dt>
+<dt>The file name must match the name in the &#8216;cname&#8217; field on the client.</dt>
+<dt><code>ssl_peer_cn=[string]</code> must match the common name in the SSL certificate that the client gives when it connects. If ssl_peer_cn is not set, the client name will be used instead (the clientconfdir file name).</dt>
+<dt>The file needs to contain a line like <code>password=[password]</code> that matches the same field on the client, or <code>passwd=[encrypted password]</code> &#8211; where the plain text password on the client will be tested against an encrypted password of the kind you might find in /etc/passwd.</dt>
+<dt>Additionally, the following options can be overridden here for each client:</dt>
 <dd><code>directory</code> <code>directory_tree</code> <code>timestamp_format</code> <code>password_check</code> <code>keep</code> <code>working_dir_recovery_method</code> <code>resume_partial</code> <code>librsync</code> <code>manual_delete</code> <code>version_warn</code> <code>syslog</code> <code>client_can_delete</code> <code>client_can_force_backup</code> <code>client_can_list</code> <code>client_can_restore</code> <code>client_can_verify</code> <code>restore_client</code> <code>compression</code> <code>hard_quota</code> <code>soft_quota</code> <code>timer_script</code> <code>timer_arg</code> <code>notify_success_script</code> <code>notify_success_arg</code> <code>notify_success_warnings_only</code> <code>notify_failure_script</code> <code>notify_failure_arg</code> <code>dedup_group</code> <code>server_script_pre</code> <code>server_script_pre_arg</code> <code>server_script_pre_notify</code> <code>server_script_post</code> <code>server_script_post_arg</code> <code>server_script_post_notify</code> <code>server_script</code> <code>server_script_arg</code> <code>server_script_notify</code> <code>server_script_post_run_on_fail</code></dd>
 <dt>Additionally, the includes and excludes can be overridden here, as described in the section above.</dt>
-<dd>
-</dd><dt>As with the other configuration files, extra configuration can be included with the &#8216;. path/to/config/file&#8217; syntax.</dt>
-<dd></dd></dl>
+<dt>As with the other configuration files, extra configuration can be included with the &#8216;. path/to/config/file&#8217; syntax.</dt>
+</dl>
 <h2>Some notes on SSL certificates</h2>
 <dl>
 <dt>The burp example configs come with example SSL certificates and keys. You can use these and burp will work. But if you are worried about network security, you should generate your own certificates and keys and point your config files to them. To create the example files, I used a handy interface to openssl, called &#8216;tinyca&#8217; (<a rel="nofollow" href="http://tinyca.sm-zone.net/">http://tinyca.sm-zone.net/</a>). If you are using Debian, you can run &#8216;apt-get install tinyca&#8217; to get it. There is also the option of using burp_ca, which you can find in the source distribution, courtesy of Patrick Koppen.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Examining backups</h2>
 <dl>
 <dt>As well as using the client list options described above, you can go directly to the storage directory on the server. The backups for a client are in the directory named after the client. Inside each backup directory is a file called manifest.gz.</dt>
-<dd>
-</dd><dt>This contains a list of all the files in the backup, and where they originally came from on the client.</dt>
-<dd>
-</dd><dt>There is also a &#8216;log.gz&#8217; file in the backup directory, which contains the output generated by the server during the backup.</dt>
-<dd>
-</dd><dt>The &#8216;data&#8217; directory contains complete backup files.</dt>
-<dd>
-</dd><dt>The &#8216;deltas.reverse&#8217; directory contains reverse deltas that can be applied to the data from the next backup in the sequence (indicated by the contents of the &#8216;forward&#8217; file).</dt>
-<dd>
-</dd><dt>Anything with a .gz suffix is compressed in gzip format. You can use standard tools, such as zcat, zless or cp, to view them or copy them elsewhere. Files from Windows backups will probably contain VSS headers and/or footers. For help stripping these, see the vss_strip man page.</dt>
-<dd></dd></dl>
+<dt>This contains a list of all the files in the backup, and where they originally came from on the client.</dt>
+<dt>There is also a &#8216;log.gz&#8217; file in the backup directory, which contains the output generated by the server during the backup.</dt>
+<dt>The &#8216;data&#8217; directory contains complete backup files.</dt>
+<dt>The &#8216;deltas.reverse&#8217; directory contains reverse deltas that can be applied to the data from the next backup in the sequence (indicated by the contents of the &#8216;forward&#8217; file).</dt>
+<dt>Anything with a .gz suffix is compressed in gzip format. You can use standard tools, such as zcat, zless or cp, to view them or copy them elsewhere. Files from Windows backups will probably contain VSS headers and/or footers. For help stripping these, see the vss_strip man page.</dt>
+</dl>
 <h2>Server initiated backups</h2>
 <dl>
 <dt>You can queue a backup on the server, to be performed when the client next makes contact. To do this, you put a file called &#8216;backup&#8217; into the top level of the client storage directory. The contents of the file are ignored.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Server initiated restores</h2>
 <dl>
 <dt>You can queue a restore on the server, to be performed when the client next makes contact. To do this, you put a file called &#8216;restore&#8217; into the top level of the client storage directory. The client can deny server initiated restores by setting &quot;server_can_restore=0&quot; in its burp.conf. Valid fields to include in the restore file are:</dt>
-<dd>
-</dd><dt><code>orig_client=[client]</code></dt>
+<dt><code>orig_client=[client]</code></dt>
 <dd>The original client to restore from. Equivalent to &#8216;-C&#8217; when initiating a restore from a client. Do not include this line when restoring to the original client. See also the &#8216;restore_client&#8217; server option.</dd>
 <dt><code>backup=[number|a]</code></dt>
 <dd>The number of the backup to restore from. Equivalent to &#8216;-b&#8217; when initiating a restore from the client.</dd>
@@ -454,7 +438,7 @@ description: "Burp – BackUp and Restore Program"
 <dt><code>include=[path]</code></dt>
 <dd>Restore directories and files that match the path. If it is a directory, the contents of the directory will be restored. You can have multiple &#8216;include&#8217; lines. There is no equivalent when initiating a restore from the client.</dd>
 <dt>As a minimum, the &#8216;restore&#8217; file needs to contain a &#8216;backup&#8217; option.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Signals</h2>
 <p>Sending signal 1 (HUP) to the main server process will cause it to reload. For the vast majority of configuration changes, a reload is unnecessary as the server will pick up changes &quot;on-the-fly&quot;. Sending signal 12 (USR2) to the main server process will cause it to wait until there are no longer any child processes, and then exit. The intention is to help with upgrades without interrupting current backups. if you are running upstart, a new burp server process will start up when the old one exits.</p>
 <h2>Bugs</h2>

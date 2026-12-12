@@ -26,8 +26,7 @@ description: "fluxstyle – A comprehensive look at styles/themes for"
 <p> There are many places to store your styles, the most common is in your <i>~/.fluxbox/styles</i> directory. The initial installation will place the default styles in <i>/usr/share/fluxbox/styles</i> providing a basic usable configuration. </p>
 <p> When creating your own style, create a directory (normally the name of your style) in <i>~/.fluxbox/styles/</i> (If the <i>styles</i> directory doesn&#8217;t exist, create that also). While there isn&#8217;t an official structure, it is common to create a directory named after your style and place your pixmaps directory (if required) in there along with a file called theme.cfg (may also be named style.cfg). This file is where you will construct your style using the components covered later in this manual page. An example of steps taken when beginning a style project of your own may look like: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ cd
 $ mkdir -p ~/.fluxbox/styles/YourStyle/pixmaps
@@ -37,8 +36,7 @@ $ nano theme.cfg
 </dd></dl>
 <p> Output of a packaged style should look like the following: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ cd
 $ tar -tjvf YourStyle.tar.bz2
@@ -53,24 +51,21 @@ $ tar -tjvf YourStyle.tar.bz2
 <p> As discussed above, <a href="/docs/linux/man/1-fluxbox/">fluxbox</a>(1) allows you to configure its four main components: the toolbar, menus, slit and window decorations. Remember that you can customize the slit with its own directives, otherwise the slit will take the appearance of the toolbar. </p>
 <p> Here are some quick examples to illustrate basic syntax: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 toolbar.clock.color: green
 </pre>
 </dd></dl>
 <p> This sets the color resource of the toolbar clock to <i>green</i>. Another example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 menu*color:     rgb:3/4/5
 </pre>
 </dd></dl>
 <p> This sets the color resource of the menu and all of its <i>children</i> to `rgb:3/4/5&#8242;. (For a description of color names, see X(1).) So this one also applies to <i>menu.title.color</i> and <i>menu.frame.color</i>. And with </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 *font:  -b&amp;h-lucida-medium-r-normal-*-*-140-*
 </pre>
@@ -78,16 +73,14 @@ menu*color:     rgb:3/4/5
 <p> you set the font resource for all keys to this font name all at once (For information about the fonts installed on your system, you can use a program like <a href="/docs/linux/man/1-xfontsel/">xfontsel</a>(1), gtkfontsel, or <a href="/docs/linux/man/1-xlsfonts/">xlsfonts</a>(1).) </p>
 <p> In the last example you will notice the wildcard (*) before font. In a Fluxbox style you can set a value with a wildcard. The example means that every font in the style will be what is specified. You can do this with any component/value. For example if you wanted all of the text to be one color you would do: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 *textColor:  rgb:3/4/5
 </pre>
 </dd></dl>
 <p> This means that you can setup a very simple style with very few properties. See the EXAMPLES below for an example of this in practice. <a href="/docs/linux/man/1-fluxbox/">fluxbox</a>(1) also allows you to override wildcards in your style. Lets take our example above and add an override for the toolbar.clock.textColor component: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 *textColor: rgb:3/4/5
 toolbar.clock.textColor: rgb:255/0/0
@@ -96,8 +89,7 @@ toolbar.clock.textColor: rgb:255/0/0
 <p> With that all of the text will be <i>rgb:3/4/5</i> except the toolbar clock text which will be <i>rgb:255/0/0</i>. </p>
 <p> Now what makes <a href="/docs/linux/man/1-fluxbox/">fluxbox</a>(1) so spectacular is its ability to render textures on the fly. A texture is a fillpattern that you see on some styles. Texture descriptions are specified directly to the key that they should apply to, e.g.: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 toolbar.clock:  Raised Gradient Diagonal Bevel1
 toolbar.clock.color:    rgb:8/6/4
@@ -112,8 +104,7 @@ toolbar.clock.colorTo:  rgb:4/3/2
 <p> <code>Bevel1 | Bevel2</code>. tells <a href="/docs/linux/man/1-fluxbox/">fluxbox</a>(1) which type of bevel to use. Bevel1 is the default bevel. The shading is placed on the edge of the image. Bevel2 is an alternative. The shading is placed one pixel in from the edge of the image. Instead of a texture description, also the option <code>ParentRelative</code> is available, which makes the component appear as a part of its parent, e.g. totally transparent. </p>
 <p> Or for even more possibilities Pixmap. If pixmap texture is specified (it might not be necessary on every occasion) the pixmap file is specified in a separate pixmap resource. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 toolbar.clock: pixmap
 toolbar.clock.pixmap: clock_background.xpm
@@ -124,24 +115,21 @@ toolbar.clock.pixmap: clock_background.xpm
 <h2>A WORD ABOUT FONTS</h2>
 <p> We should comment about fonts before we move on to the complete component list. <a href="/docs/linux/man/1-fluxbox/">fluxbox</a>(1) supports different options for text. These options currently include bold, halo and shadow. To set these do this: fontname-size:options for any of the font components in the style file. For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 menu.title.font: sans-8:bold,shadow
 </pre>
 </dd></dl>
 <p> The latest versions of <a href="/docs/linux/man/1-fluxbox/">fluxbox</a>(1) (&gt; 0.9.8) also support different values for these text options. The possibilities are as follows: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 -- -- -- --Shadow color = &lt;colorname&gt; offsetx = &lt;integer&gt; offsety = &lt;integer&gt; Halo color = &lt;colorname&gt; -- -- -- --
 </code></pre>
 </dd></dl>
 <p> For the case of completeness, here are some real world examples: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 *.font: Verdana-10:bold,shadow:offsetx=2;offsety=4;color=green
 *.font: Verdana-10:halo:color=blue
@@ -155,8 +143,7 @@ menu.title.font: sans-8:bold,shadow
 <h2>WINDOW OPTIONS</h2>
 <p> Many, many things you can do with window design in <a href="/docs/linux/man/1-fluxbox/">fluxbox</a>(1), below are your options. Have fun. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -window.bevelWidth : &lt;integer&gt;<br/>
                                                                                      window.borderColor : &lt;color&gt;<br/>
                                                                                                               window.borderWidth : &lt;integer&gt;<br/>
@@ -238,8 +225,7 @@ menu.title.font: sans-8:bold,shadow
 <h2>MENU OPTIONS</h2>
 <p> Everything you need to make your menu look pretty. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -menu.bevelWidth : &lt;integer&gt;<br/>
                                                                                    menu.borderColor : &lt;color&gt;<br/>
                                                                                                           menu.borderWidth : &lt;integer&gt;<br/>
@@ -275,8 +261,7 @@ menu.title.font: sans-8:bold,shadow
 <h2>BACKGROUND</h2>
 <p> Every style must specify the background option. If you don&#8217;t want your style to change the user&#8217;s background, then use `background: none&#8217;. The options `centered&#8217;, `aspect&#8217;, `tiled&#8217;, and `fullscreen&#8217; require the `background.pixmap&#8217; resource to contain a valid file name. The `random&#8217; option requires `background.pixmap&#8217; to contain a valid directory name. For these options, <a href="/docs/linux/man/1-fluxbox/">fluxbox</a>(1) will call <a href="/docs/linux/man/1-fbsetbg/">fbsetbg</a>(1) to set the background. The options `gradient&#8217;, `solid&#8217;, and `mod&#8217; all require `background.color&#8217; to be set. `gradient&#8217; and `mod&#8217; both require `background.colorTo&#8217;. `mod&#8217; requires `background.modX&#8217; and `background.modY&#8217; to be set as well. These options will be passed to <a href="/docs/linux/man/1-fbsetroot/">fbsetroot</a>(1) to set the background. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 background: centered|aspect|tiled|fullscreen|random|solid|gradient &lt;texture&gt;|mod|none
 background.pixmap: &lt;file or directory&gt;
@@ -289,8 +274,7 @@ background.modY: &lt;integer&gt;
 <h2>SLIT</h2>
 <p> Here are all of the options for the slit. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -slit : &lt;texture type&gt;<br/>
                                                                         slit.bevelWidth : &lt;integer&gt;<br/>
                                                                                               slit.borderColor : &lt;color&gt;<br/>
@@ -302,8 +286,7 @@ background.modY: &lt;integer&gt;
 <h2>TOOLBAR OPTIONS</h2>
 <p> Below you will find all of the configuration possibilities for the toolbar. The list is pretty extensive and offers you many options to make your toolbar look just the way you want it. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -toolbar : &lt;texture type&gt;<br/>
                                                                            toolbar.bevelWidth : &lt;integer(0 &#8211; 255)&gt;<br/>
                                                                                                     toolbar.borderColor : &lt;color&gt;<br/>
@@ -360,8 +343,7 @@ background.modY: &lt;integer&gt;
 <h2>EXAMPLES</h2>
 <p> This list may seem intimidating, but remember, when you create your own style you can easily set a majority of these keys with a single component. For an example of this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -*color : slategrey
                                                                           *colorTo : darkslategrey
@@ -377,8 +359,7 @@ background.modY: &lt;integer&gt;
 <h2>COLOR FORMATS</h2>
 <p> These are the color formats for styles: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 #000000 (Hexadecimal)
 rgb:&lt;0-255&gt;/&lt;0-255&gt;/&lt;0-255&gt;

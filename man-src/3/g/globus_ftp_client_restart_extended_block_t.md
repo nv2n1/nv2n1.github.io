@@ -5,6 +5,7 @@ name: "globus_ftp_client_restart_extended_block_t"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_ftp_client_restart_extended_block_t/"
+description: "globus_ftp_client_restart_extended_block_t - Extended block mode restart marker."
 ---
 
 globus_ftp_client_restart_extended_block_t - 

@@ -4,6 +4,7 @@ name: "stdbernoulli_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbernoulli_distributionreset/"
+description: "std::bernoulli_distribution::reset - std::bernoulli_distribution::reset"
 ---
 
 std::bernoulli_distribution::reset - std::bernoulli_distribution::reset

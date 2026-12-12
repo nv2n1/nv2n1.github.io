@@ -18,81 +18,62 @@ megadf[--free | --total | --used][--mb | --gb | -h]
 <h2>OPTIONS</h2>
 <p> &#8211;total</p>
 <dl>
-<dt>
-</dt><dd> Show only total available space (free + used).</dd></dl>
+<dd> Show only total available space (free + used).</dd></dl>
 <p> &#8211;free</p>
 <dl>
-<dt>
-</dt><dd> Show only free space.</dd></dl>
+<dd> Show only free space.</dd></dl>
 <p> &#8211;used</p>
 <dl>
-<dt>
-</dt><dd> Show only used space.</dd></dl>
+<dd> Show only used space.</dd></dl>
 <p> &#8211;human, -h</p>
 <dl>
-<dt>
-</dt><dd> Display file sizes in a human readable format.</dd></dl>
+<dd> Display file sizes in a human readable format.</dd></dl>
 <p> &#8211;mb</p>
 <dl>
-<dt>
-</dt><dd> Show in MiB units.</dd></dl>
+<dd> Show in MiB units.</dd></dl>
 <p> &#8211;gb</p>
 <dl>
-<dt>
-</dt><dd> Show in GiB units.</dd></dl>
+<dd> Show in GiB units.</dd></dl>
 <p> -u &lt;email&gt;, &#8211;username &lt;email&gt;</p>
 <dl>
-<dt>
-</dt><dd> Account username (email)</dd></dl>
+<dd> Account username (email)</dd></dl>
 <p> -p &lt;password&gt;, &#8211;password &lt;password&gt;</p>
 <dl>
-<dt>
-</dt><dd> Account password</dd></dl>
+<dd> Account password</dd></dl>
 <p> &#8211;config &lt;path&gt;</p>
 <dl>
-<dt>
-</dt><dd> Load configuration from a file</dd></dl>
+<dd> Load configuration from a file</dd></dl>
 <p> &#8211;ignore-config-file</p>
 <dl>
-<dt>
-</dt><dd> Disable loading .megarc</dd></dl>
+<dd> Disable loading .megarc</dd></dl>
 <p> &#8211;no-ask-password</p>
 <dl>
-<dt>
-</dt><dd> Never ask interactively for a password</dd></dl>
+<dd> Never ask interactively for a password</dd></dl>
 <p> &#8211;reload</p>
 <dl>
-<dt>
-</dt><dd> Reload filesystem cache</dd></dl>
+<dd> Reload filesystem cache</dd></dl>
 <p> &#8211;debug [&lt;options&gt;]</p>
 <dl>
-<dt>
-</dt><dd> Enable debugging of various aspects of the megatools operation. You may enable multiple debugging options separated by commas. (eg. &#8211;debug api,fs) </dd>
+<dd> Enable debugging of various aspects of the megatools operation. You may enable multiple debugging options separated by commas. (eg. &#8211;debug api,fs) </dd>
 <p> Available options are: </p>
 <dl>
-<dt>
-</dt><dd> &bull; </dd>
+<dd> &bull; </dd>
 <p> api: Dump Mega.co.nz API calls</dl>
 <dl>
-<dt>
-</dt><dd> &bull; </dd>
+<dd> &bull; </dd>
 <p> fs: Dump Mega.co.nz filesystem (may require &#8211;reload to actually print something)</dl>
 <dl>
-<dt>
-</dt><dd> &bull; </dd>
+<dd> &bull; </dd>
 <p> cache: Dump cache contents</dl>
 </dl>
 <p> &#8211;version</p>
 <dl>
-<dt>
-</dt><dd> Show version information</dd></dl>
+<dd> Show version information</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd> &bull; Show overall human readable space usage information: </dd>
+<dd> &bull; Show overall human readable space usage information: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ megadf -h
 Total: 50.0 GiB
@@ -102,11 +83,9 @@ Free:  43.6 GiB
 </dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> &bull; Check free space from a script: </dd>
+<dd> &bull; Check free space from a script: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ test `megadf --free --gb` -lt 1 &amp;&amp; \
   echo &quot;You have less than 1 GiB of available free space&quot;

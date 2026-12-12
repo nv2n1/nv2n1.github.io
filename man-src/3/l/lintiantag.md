@@ -17,8 +17,7 @@ description: "Lintian::Tag — Common facilities for Lintian tags found and to b
 <h2>Instance Methods</h2>
 <dl COMPACT>
 <dt>arguments =item info =item name =item override =item processable</dt>
-<dd>
-</dd><dt>hint</dt>
+<dt>hint</dt>
 <dd>Calculate the string representation commonly referred to as &#8216;hint&#8217;.</dd></dl>
 <h2>Author</h2>
 <p>Originally written by Felix Lechner &lt;felix.lechner [at] lease-up.com&gt; for Lintian.</p>

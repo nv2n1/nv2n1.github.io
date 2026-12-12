@@ -10,14 +10,12 @@ description: "XkbSetNamedIndicator – Names an indicator if it is not already n
 <p>XkbSetNamedIndicator &#8211; Names an indicator if it is not already named; toggles the state of the indicator; sets the indicator to a specified state and sets the indicator map for the indicator </p>
 <h2>Synopsis</h2>
 <dl COMPACT>
-<dt>
-</dt><dt> <code>Bool XkbSetNamedDeviceIndicator</code> <code>(Display *</code><i>dpy</i><code>,</code> <code>unsigned int </code><i>device_spec</i><code>,</code> <code>unsigned int </code><i>led_class</i><code>,</code> <code>unsigned int </code><i>led_id</i><code>,</code> <code>Atom </code><i>name</i><code>,</code> <code>Bool </code><i>change_state</i><code>,</code> <code>Bool </code><i>state</i><code>,</code> <code>Bool </code><i>create_new</i><code>,</code> <code>XkbIndicatorMapPtr </code><i>map</i><code>);</code> <code>Bool XkbSetNamedIndicator</code> <code>(Display *</code><i>dpy</i><code>,</code> <code>Atom </code><i>name</i><code>,</code> <code>Bool </code><i>change_state</i><code>,</code> <code>Bool </code><i>state</i><code>,</code> <code>Bool </code><i>create_new</i><code>,</code> <code>XkbIndicatorMapPtr </code><i>map</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+<dt> <code>Bool XkbSetNamedDeviceIndicator</code> <code>(Display *</code><i>dpy</i><code>,</code> <code>unsigned int </code><i>device_spec</i><code>,</code> <code>unsigned int </code><i>led_class</i><code>,</code> <code>unsigned int </code><i>led_id</i><code>,</code> <code>Atom </code><i>name</i><code>,</code> <code>Bool </code><i>change_state</i><code>,</code> <code>Bool </code><i>state</i><code>,</code> <code>Bool </code><i>create_new</i><code>,</code> <code>XkbIndicatorMapPtr </code><i>map</i><code>);</code> <code>Bool XkbSetNamedIndicator</code> <code>(Display *</code><i>dpy</i><code>,</code> <code>Atom </code><i>name</i><code>,</code> <code>Bool </code><i>change_state</i><code>,</code> <code>Bool </code><i>state</i><code>,</code> <code>Bool </code><i>create_new</i><code>,</code> <code>XkbIndicatorMapPtr </code><i>map</i><code>);</code><br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; dpy</i></dt>
-<dd>
-</dd><dd>connection to the X server</dd>
+<dd>connection to the X server</dd>
 <dt><i>&#8211; device_spec</i></dt>
 <dd>device ID, or XkbUseCoreKbd</dd>
 <dt><i>&#8211; led_class</i></dt>

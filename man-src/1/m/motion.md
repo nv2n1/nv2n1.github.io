@@ -33,7 +33,7 @@ description: "motion – Detect motion using a video4linux device"
 <dd> Full path and filename for process id file (pid file). E.g /var/run/motion.pid. Default is not defined. Pid file is only created when Motion is started in daemon mode.</dd>
 <dt><code>-l</code></dt>
 <dd> Full path and filename of log file. ( use -l syslog to log to stderr and syslog )</dd>
-<dt></dt></dl>
+</dl>
 <h2>CONFIG FILE OPTIONS</h2>
 <dd> These are the options that can be used in the config file. <i>They are overridden by the commandline!</i> All number values are integer numbers (no decimals allowed). Boolean options can be on or off (values &quot;1&quot;, &quot;yes&quot; and &quot;on&quot; all means true and any other value means false).</dd>
 <dl>

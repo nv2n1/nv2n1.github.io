@@ -4,6 +4,7 @@ name: "flock_lock_inode_wait"
 section: "9"
 letter: "f"
 url: "/docs/linux/man/9-flock_lock_inode_wait/"
+description: "flock_lock_inode_wait - Apply a FLOCK-style lock to a file"
 ---
 
 flock_lock_inode_wait - Apply a FLOCK-style lock to a file
@@ -15,7 +16,7 @@ flock_lock_inode_wait - Apply a FLOCK-style lock to a file
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>inode of the file to apply to</dd></dl>
+<dl><dd>inode of the file to apply to</dd></dl>
  
 
  <i>fl</i>

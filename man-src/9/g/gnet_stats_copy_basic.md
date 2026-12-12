@@ -13,8 +13,7 @@ description: "gnet_stats_copy_basic – copy basic statistics into statistic TLV
 <h2>Arguments</h2>
 <p><i>running</i></p>
 <dl>
-<dd>
-</dd><dd>seqcount_t pointer</dd></dl>
+<dd>seqcount_t pointer</dd></dl>
 <p> <i>d</i></p>
 <dl>
 <dd>dumping handle</dd></dl>

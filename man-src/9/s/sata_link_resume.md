@@ -13,8 +13,7 @@ description: "sata_link_resume – resume SATA link"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>ATA link to resume SATA</dd></dl>
+<dd>ATA link to resume SATA</dd></dl>
 <p> <i>params</i></p>
 <dl>
 <dd>timing parameters { interval, duration, timeout } in msec</dd></dl>

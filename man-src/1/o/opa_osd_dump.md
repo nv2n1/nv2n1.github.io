@@ -5,6 +5,7 @@ name: "opa_osd_dump"
 section: "1"
 letter: "o"
 url: "/docs/linux/man/1-opa_osd_dump/"
+description: "opa_osd_dump Prints the current contents of the distributed SA shared memory database."
 ---
 
 opa_osd_dump 

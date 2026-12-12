@@ -38,7 +38,7 @@ description: "zgges.f –"
  A pair of matrices (S,T) is in generalized complex Schur form if S
  and T are upper triangular and, in addition, the diagonal elements
  of T are non-negative real numbers.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOBVSL</i> </dd>
@@ -153,7 +153,7 @@ description: "zgges.f –"
  longer satisfy SELCTG=.TRUE. This could also
  be caused due to scaling.
  =N+3: reordering falied in ZTGSEN.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

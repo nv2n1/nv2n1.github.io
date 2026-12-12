@@ -12,9 +12,8 @@ description: "IBDM Topology File"
 <p> The topology file describes the IB connectivity and systems included in the network. It serves two purposes:</p>
 <dl>
 <dt>1. Support for arbitrary system names to be later used in every report that IBDM generates.</dt>
-<dd>
-</dd><dt>2. Connectivity verification: The specified network topology is verified against the discovered one. Mismatch errors resulting from missing cables and/or wrong connections are reported by IBADM.</dt>
-<dd></dd></dl>
+<dt>2. Connectivity verification: The specified network topology is verified against the discovered one. Mismatch errors resulting from missing cables and/or wrong connections are reported by IBADM.</dt>
+</dl>
 <p> The topology file is composed &quot;system&quot; sections. Each such section describes the connectivity of one system to other systems in the network. The first line of each section is a declaration of the system composed of a system-type, its system-name section, and optional configuration details. The lines to follow until the next empty line describe the connections between this system ports to the other systems. The following is a formal definition of a system section syntax. </p>
 <p> An example is listed afterwards. </p>
 <p> SYSTEM-TYPE SYSTEM-NAME [CFG: &lt;b1&gt;=&lt;modifier&gt;, [&lt;b2&gt;=&lt;modifier&gt;]&#8230;] </p>
@@ -56,9 +55,9 @@ description: "IBDM Topology File"
 <h2>EXAMPLE</h2>
 <p> The following is a topology file for a simple cluster with one 24 port switch and two HCAs. The firts HCA named H-1 and connect to the fabric with its two ports. The second HCA named H-2. The switch is of type MTS2400 and is named S-1 </p>
 <p> MTS2400 S-1<br/>
-P1 -&gt;&nbsp;<wbr>MT23108&nbsp;<wbr>H-1 P1<br/>
-P2 -&gt;&nbsp;<wbr>MT23108&nbsp;<wbr>H-1 P2<br/>
-P24 -&gt;&nbsp;<wbr>MT23108&nbsp;<wbr>H-2 P1</p>
+P1 -&gt;&nbsp;MT23108&nbsp;H-1 P1<br/>
+P2 -&gt;&nbsp;MT23108&nbsp;H-1 P2<br/>
+P24 -&gt;&nbsp;MT23108&nbsp;H-2 P1</p>
 <h2>OPTIONAL CFG SECTION</h2>
 <p> This section in the system declaration line describes the special customization of each board of the system. </p>
 <p> That is the CFG string is a set of comma-separated sub-fields. Each sub-field describes some special configuration of a corresponding system board. The actual semantics of the specific board modifiers is defined by the IBNL of the specific system.</p>

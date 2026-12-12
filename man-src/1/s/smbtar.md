@@ -11,68 +11,53 @@ description: "smbtar – shell script for backing up SMB/CIFS shares directly to
 <p> smbtar &#8211; shell script for backing up SMB/CIFS shares directly to UNIX tape drives </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt>
-</dt><dd>smbtar [-r] [-i] [-a] [-v] {-s server} [-p password] [-x services] [-X] [-N filename] [-b blocksize] [-d directory] [-l loglevel] [-u user] [-t tape] {filenames}</dd></dl>
+<dd>smbtar [-r] [-i] [-a] [-v] {-s server} [-p password] [-x services] [-X] [-N filename] [-b blocksize] [-d directory] [-l loglevel] [-u user] [-t tape] {filenames}</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This tool is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
 <p> smbtar is a very small shell script on top of <code><a href="/docs/linux/man/1-smbclient/">smbclient</a></code>(1) which dumps SMB shares directly to tape.</p>
 <h2>OPTIONS</h2>
 <p> -s server</p>
 <dl>
-<dt>
-</dt><dd> The SMB/CIFS server that the share resides upon.</dd></dl>
+<dd> The SMB/CIFS server that the share resides upon.</dd></dl>
 <p> -x service</p>
 <dl>
-<dt>
-</dt><dd> The share name on the server to connect to. The default is &quot;backup&quot;.</dd></dl>
+<dd> The share name on the server to connect to. The default is &quot;backup&quot;.</dd></dl>
 <p> -X</p>
 <dl>
-<dt>
-</dt><dd> Exclude mode. Exclude filenames&#8230; from tar create or restore.</dd></dl>
+<dd> Exclude mode. Exclude filenames&#8230; from tar create or restore.</dd></dl>
 <p> -d directory</p>
 <dl>
-<dt>
-</dt><dd> Change to initial <i>directory </i> before restoring / backing up files.</dd></dl>
+<dd> Change to initial <i>directory </i> before restoring / backing up files.</dd></dl>
 <p> -v</p>
 <dl>
-<dt>
-</dt><dd> Verbose mode.</dd></dl>
+<dd> Verbose mode.</dd></dl>
 <p> -p password</p>
 <dl>
-<dt>
-</dt><dd> The password to use to access a share. Default: none</dd></dl>
+<dd> The password to use to access a share. Default: none</dd></dl>
 <p> -u user</p>
 <dl>
-<dt>
-</dt><dd> The user id to connect as. Default: UNIX login name.</dd></dl>
+<dd> The user id to connect as. Default: UNIX login name.</dd></dl>
 <p> -a</p>
 <dl>
-<dt>
-</dt><dd> Reset DOS archive bit mode to indicate file has been archived.</dd></dl>
+<dd> Reset DOS archive bit mode to indicate file has been archived.</dd></dl>
 <p> -t tape</p>
 <dl>
-<dt>
-</dt><dd> Tape device. May be regular file or tape device. Default: <i>$TAPE</i> environmental variable; if not set, a file called tar.out.</dd></dl>
+<dd> Tape device. May be regular file or tape device. Default: <i>$TAPE</i> environmental variable; if not set, a file called tar.out.</dd></dl>
 <p> -b blocksize</p>
 <dl>
-<dt>
-</dt><dd> Blocking factor. Defaults to 20. See <a href="/docs/linux/man/1-tar/">tar</a>(1) for a fuller explanation.</dd></dl>
+<dd> Blocking factor. Defaults to 20. See <a href="/docs/linux/man/1-tar/">tar</a>(1) for a fuller explanation.</dd></dl>
 <p> -N filename</p>
 <dl>
-<dt>
-</dt><dd> Backup only files newer than filename. Could be used (for example) on a log file to implement incremental backups.</dd></dl>
+<dd> Backup only files newer than filename. Could be used (for example) on a log file to implement incremental backups.</dd></dl>
 <p> -i</p>
 <dl>
-<dt>
-</dt><dd> Incremental mode; tar files are only backed up if they have the archive bit set. The archive bit is reset after each file is read.</dd></dl>
+<dd> Incremental mode; tar files are only backed up if they have the archive bit set. The archive bit is reset after each file is read.</dd></dl>
 <p> -r</p>
 <dl>
-<dt>
-</dt><dd> Restore. Files are restored to the share from the tar file.</dd></dl>
+<dd> Restore. Files are restored to the share from the tar file.</dd></dl>
 <p> -l log level</p>
 <dl>
-<dt>
-</dt><dd> Log (debug) level. Corresponds to the <i>-d</i> flag of <code><a href="/docs/linux/man/1-smbclient/">smbclient</a></code>(1).</dd></dl>
+<dd> Log (debug) level. Corresponds to the <i>-d</i> flag of <code><a href="/docs/linux/man/1-smbclient/">smbclient</a></code>(1).</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> The <i>$TAPE</i> variable specifies the default tape device to write to. May be overridden with the -t option.</p>
 <h2>BUGS</h2>

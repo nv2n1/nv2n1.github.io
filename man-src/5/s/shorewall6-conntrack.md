@@ -89,7 +89,7 @@ description: "conntrack – shorewall6 conntrack file"
 <p> Added in Shorewall 4.6.0. Allows you to specify any iptables <i>target</i> with target options (e.g., &quot;IP6TABLES(AUDIT &#8211;type drop)&quot;). If the target is not one recognized by Shorewall, the following error message will be issued:</p>
 <dl>
 <dd>ERROR: Unknown target<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(<i>target</i>)</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<i>target</i>)</dd></dl>
 <p> This error message may be eliminated by adding <i>target</i> as a builtin action in m[blue]<code><a href="/docs/linux/man/5-shorewall6-actions/">shorewall6-actions</a>(5)</code>m[][1].</dl>
 <dl>
 <dd>&bull; <code>LOG</code> </dd>
@@ -140,7 +140,7 @@ description: "conntrack – shorewall6 conntrack file"
 <dl>
 <dd>May only be specified if the SOURCE <i>zone</i> is $FW. Specifies the effective user id and or group id of the process sending the traffic. </dd>
 <p> This column was formerly labelled USER/GROUP.</dl>
-<p> <code>SWITCH &#8211; [!]</code><i>switch-name</i><code>[={0|1}]</code></p>
+<p> <code>SWITCH -- [!]</code><i>switch-name</i><code>[={0|1}]</code></p>
 <dl>
 <dd>Added in Shorewall6 4.5.10 and allows enabling and disabling the rule without requiring <code>shorewall6 restart</code>. </dd>
 <p> Enables the rule if the value stored in /proc/net/nf_condition/<i>switch-name</i> is 1. Disables the rule if that file contains 0 (the default). If &#8216;!&#8217; is supplied, the test is inverted such that the rule is enabled if the file contains 0. </p>
@@ -148,11 +148,11 @@ description: "conntrack – shorewall6 conntrack file"
 <p> Switches are normally <code>off</code>. To turn a switch <code>on</code>:</p>
 <dl>
 <dd><code>echo 1 &gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/proc/net/nf_condition/</code><i>switch-name</i></dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/proc/net/nf_condition/</code><i>switch-name</i></dd></dl>
 <p> To turn it <code>off</code> again:</p>
 <dl>
 <dd><code>echo 0 &gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/proc/net/nf_condition/</code><i>switch-name</i></dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/proc/net/nf_condition/</code><i>switch-name</i></dd></dl>
 <p> Switch settings are retained over <code>shorewall6 restart</code>. </p>
 <p> When the <i>switch-name</i> is followed by <code>=0</code> or <code>=1</code>, then the switch is initialized to off or on respectively by the <code>start</code> command. Other commands do not affect the switch setting.</dl>
 <h2>Examples</h2>

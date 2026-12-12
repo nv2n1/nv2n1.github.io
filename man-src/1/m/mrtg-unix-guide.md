@@ -138,7 +138,7 @@ description: "mrtg-unix-guide – The MRTG 2.17.4 Linux/Unix Installation Guide"
 <pre><code>
 cfgmaker-- global 'WorkDir: /home/httpd/mrtg' --global 'Options[_]: bits,growright' --output / home / mrtg / cfg / mrtg.cfg community[at] router.abc.xyz
 </code></pre>
-<p> This example above will create an mrtg config file in <i>/home/mrtg/cfg</i> assuming this is a directory visible on your webserver. You can read all about cfgmaker in cfgmaker. One area you might want to look at is the possibility of using <code>&#8211;ifref=ip</code> to prevent interface renumbering troubles from catching you. </p>
+<p> This example above will create an mrtg config file in <i>/home/mrtg/cfg</i> assuming this is a directory visible on your webserver. You can read all about cfgmaker in cfgmaker. One area you might want to look at is the possibility of using <code>--ifref=ip</code> to prevent interface renumbering troubles from catching you. </p>
 <p> If you want to start rolling your own mrtg configuration files, make sure you read mrtg-reference to learn all about the possible configuration options.</p>
 <h2>RUNNING MRTG</h2>
 <p> Once you have created a configuration file, try the following: </p>

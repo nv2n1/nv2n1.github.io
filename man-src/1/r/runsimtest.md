@@ -10,7 +10,7 @@ description: "RunSimTest – Run a test over the IB management simulator"
 <p><code>RunSimTest</code> &#8211; Run a test over the IB management simulator</p>
 <h2>Synopsys</h2>
 <p>RunSimTest [-h] [-o osm-path][-f flow-file][-c checker-file]<br/>
--t topology&nbsp;<wbr>[-n osm-node-name][-p osm-port-num][-s seed][-V verbosity-list] </p>
+-t topology&nbsp;[-n osm-node-name][-p osm-port-num][-s seed][-V verbosity-list] </p>
 <p> This command starts the simulator and runs the the given test flow on top of it. Then it runs the checker flow. The default test flow starts OpenSM and wait for Subnet-Up event. User given flow can make use of the provided facilities for starting OpenSM and tracking it events.</p>
 <h2>Arguments</h2>
 <dl>

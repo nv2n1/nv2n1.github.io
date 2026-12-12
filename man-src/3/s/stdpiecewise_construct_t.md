@@ -4,6 +4,7 @@ name: "stdpiecewise_construct_t"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpiecewise_construct_t/"
+description: "std::piecewise_construct_t - std::piecewise_construct_t"
 ---
 
 std::piecewise_construct_t - std::piecewise_construct_t
@@ -46,15 +47,15 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Constructed a Foo from a tuple 
-&nbsp;<wbr>&nbsp;Constructed a Foo from a tuple 
-&nbsp;<wbr>&nbsp;Constructed a Foo from an int and a float 
-&nbsp;<wbr>&nbsp;Constructed a Foo from an int and a float
+&nbsp;&nbsp;Constructed a Foo from a tuple 
+&nbsp;&nbsp;Constructed a Foo from a tuple 
+&nbsp;&nbsp;Constructed a Foo from an int and a float 
+&nbsp;&nbsp;Constructed a Foo from an int and a float
 
 <h2>See also</h2>
 
 piecewise_construct an object of type piecewise_construct_t used to disambiguate functions for piecewise construction 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(constant) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(constant) 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs new pair 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs new pair 
 constructor <i>(public member function of std::pair&lt;T1,T2&gt;)</i> 

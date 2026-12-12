@@ -25,10 +25,10 @@ description: "sane-ricoh2 – SANE backend for Ricoh flatbed scanners"
 <h2>Options</h2>
 <p>The options the backend supports can either be selected through command line options to programs like <code><a href="/docs/linux/man/1-scanimage/">scanimage</a></code>(1) or through GUI elements in programs like <code>xscanimage</code>(1) or <code><a href="/docs/linux/man/1-xsane/">xsane</a></code>(1). </p>
 <p> The following options are supported by ricoh2: </p>
-<p> <code>&#8211;mode color|gray</code> </p>
+<p> <code>--mode color|gray</code> </p>
 <dl>
 <dd>Color or grayscale mode.</dd></dl>
-<p> <code>&#8211;resolution 300|600</code> </p>
+<p> <code>--resolution 300|600</code> </p>
 <dl>
 <dd>DPI resolution. </dd>
 </dl>

@@ -13,75 +13,74 @@ description: "ADMesh – a program for processing triangulated solid meshes"
 <p> <code>admesh</code> [<i>OPTION</i>]&#8230; <i>file</i></p>
 <h2>DESCRIPTION</h2>
 <p> ADMesh is a program for processing triangulated solid meshes. Currently, ADMesh only reads the STL file format that is used for rapid prototyping applications, although it can write STL, VRML, OFF, and DXF files. </p>
-<p> By default, ADMesh performs all of the mesh checking and repairing options on the input file. This means that is checks exact, nearby, remove-unconnected, fill-holes, normal-directions, and normal-values. The file type (ASCII or binary) is automatically detected. The input file is not modified unless it is specified by the <code>&#8211;write</code> option. If the following command line was input: </p>
+<p> By default, ADMesh performs all of the mesh checking and repairing options on the input file. This means that is checks exact, nearby, remove-unconnected, fill-holes, normal-directions, and normal-values. The file type (ASCII or binary) is automatically detected. The input file is not modified unless it is specified by the <code>--write</code> option. If the following command line was input: </p>
 <p> <code>admesh sphere.stl</code> </p>
 <p> The file sphere.stl would be opened and read, it would be checked and fixed if necessary, and the results of processing would be printed out. The results would not be saved. </p>
 <p> The default value for tolerance is the length of the shortest edge of the mesh. The default number of iterations is 2, and the default increment is 0.01% of the diameter of a sphere that encloses the entire mesh. </p>
-<p> If any of the options <code>&#8211;exact</code>, <code>&#8211;nearby</code>, <code>&#8211;remove-unconnected</code>, <code>&#8211;fill-holes</code>, <code>&#8211;normal-directions</code>, <code>&#8211;reverse-all</code>, <code>&#8211;normal-values</code>, or <code>&#8211;no-check</code> are given, then no other checks besides that one will be done unless they are specified or unless they are required by ADMesh before the specified check can be done. For example the following command line: </p>
-<p> <code>admesh &#8211;remove-unconnected sphere.stl</code> </p>
+<p> If any of the options <code>--exact</code>, <code>--nearby</code>, <code>--remove-unconnected</code>, <code>--fill-holes</code>, <code>--normal-directions</code>, <code>--reverse-all</code>, <code>--normal-values</code>, or <code>--no-check</code> are given, then no other checks besides that one will be done unless they are specified or unless they are required by ADMesh before the specified check can be done. For example the following command line: </p>
+<p> <code>admesh --remove-unconnected sphere.stl</code> </p>
 <p> would first do an exact check because it is required, and then the unconnected facets would be removed. The results would be printed and no other checks would be done.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;x-rotate</code>=<i>angle</i></dt>
+<dt><code>--x-rotate</code>=<i>angle</i></dt>
 <dd> Rotate CCW about x-axis by angle degrees</dd>
-<dt><code>&#8211;y-rotate</code>=<i>angle</i></dt>
+<dt><code>--y-rotate</code>=<i>angle</i></dt>
 <dd> Rotate CCW about y-axis by angle degrees</dd>
-<dt><code>&#8211;z-rotate</code>=<i>angle</i></dt>
+<dt><code>--z-rotate</code>=<i>angle</i></dt>
 <dd> Rotate CCW about z-axis by angle degrees</dd>
-<dt><code>&#8211;xy-mirror</code></dt>
+<dt><code>--xy-mirror</code></dt>
 <dd> Mirror about the xy plane</dd>
-<dt><code>&#8211;yz-mirror</code></dt>
+<dt><code>--yz-mirror</code></dt>
 <dd> Mirror about the yz plane</dd>
-<dt><code>&#8211;xz-mirror</code></dt>
+<dt><code>--xz-mirror</code></dt>
 <dd> Mirror about the xz plane</dd>
-<dt><code>&#8211;scale</code>=<i>factor</i></dt>
+<dt><code>--scale</code>=<i>factor</i></dt>
 <dd> Scale the file by factor (multiply by factor)</dd>
-<dt><code>&#8211;translate</code>=<i>x</i>,y,z</dt>
+<dt><code>--translate</code>=<i>x</i>,y,z</dt>
 <dd> Translate the file to x, y, and z</dd>
-<dt><code>&#8211;merge</code>=<i>name</i></dt>
+<dt><code>--merge</code>=<i>name</i></dt>
 <dd> Merge file called name with input file</dd>
-<dt><code>-e</code>, <code>&#8211;exact</code></dt>
+<dt><code>-e</code>, <code>--exact</code></dt>
 <dd> Only check for perfectly matched edges</dd>
-<dt><code>-n</code>, <code>&#8211;nearby</code></dt>
+<dt><code>-n</code>, <code>--nearby</code></dt>
 <dd> Find and connect nearby facets. Correct bad facets</dd>
-<dt><code>-t</code>, <code>&#8211;tolerance</code>=<i>tol</i></dt>
+<dt><code>-t</code>, <code>--tolerance</code>=<i>tol</i></dt>
 <dd> Initial tolerance to use for nearby check = tol</dd>
-<dt><code>-i</code>, <code>&#8211;iterations</code>=<i>i</i></dt>
+<dt><code>-i</code>, <code>--iterations</code>=<i>i</i></dt>
 <dd> Number of iterations for nearby check = i</dd>
-<dt><code>-m</code>, <code>&#8211;increment</code>=<i>inc</i></dt>
+<dt><code>-m</code>, <code>--increment</code>=<i>inc</i></dt>
 <dd> Amount to increment tolerance after iteration=inc</dd>
-<dt> <code>-u</code>, <code>&#8211;remove-unconnected</code> Remove facets that have 0 neighbors</dt>
-<dt><code>-f</code>, <code>&#8211;fill-holes</code></dt>
-<dd>
-</dd><dd>Add facets to fill holes</dd>
-<dt><code>-d</code>, <code>&#8211;normal-directions</code></dt>
+<dt> <code>-u</code>, <code>--remove-unconnected</code> Remove facets that have 0 neighbors</dt>
+<dt><code>-f</code>, <code>--fill-holes</code></dt>
+<dd>Add facets to fill holes</dd>
+<dt><code>-d</code>, <code>--normal-directions</code></dt>
 <dd> Check and fix direction of normals(ie cw, ccw)</dd>
-<dt><code>&#8211;reverse-all</code></dt>
+<dt><code>--reverse-all</code></dt>
 <dd> Reverse the directions of all facets and normals</dd>
-<dt><code>-v</code>, <code>&#8211;normal-values</code></dt>
+<dt><code>-v</code>, <code>--normal-values</code></dt>
 <dd> Check and fix normal values</dd>
-<dt><code>-c</code>, <code>&#8211;no-check</code></dt>
+<dt><code>-c</code>, <code>--no-check</code></dt>
 <dd> Don&#8217;t do any check on input file</dd>
-<dt><code>-b</code>, <code>&#8211;write-binary-stl</code>=<i>name</i></dt>
+<dt><code>-b</code>, <code>--write-binary-stl</code>=<i>name</i></dt>
 <dd> Output a binary STL file called name</dd>
-<dt><code>-a</code>, <code>&#8211;write-ascii-stl</code>=<i>name</i></dt>
+<dt><code>-a</code>, <code>--write-ascii-stl</code>=<i>name</i></dt>
 <dd> Output an ascii STL file called name</dd>
-<dt><code>&#8211;write-off</code>=<i>name</i></dt>
+<dt><code>--write-off</code>=<i>name</i></dt>
 <dd> Output a Geomview OFF format file called name</dd>
-<dt><code>&#8211;write-dxf</code>=<i>name</i></dt>
+<dt><code>--write-dxf</code>=<i>name</i></dt>
 <dd> Output a DXF format file called name</dd>
-<dt><code>&#8211;write-vrml</code>=<i>name</i></dt>
+<dt><code>--write-vrml</code>=<i>name</i></dt>
 <dd> Output a VRML format file called name</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Output version information and exit</dd></dl>
-<p> The functions are executed in the same order as the options shown here. So check here to find what happens if, for example, <code>&#8211;translate</code> and <code>&#8211;merge</code> options are specified together. The order of the options specified on the command line is not important.</p>
+<p> The functions are executed in the same order as the options shown here. So check here to find what happens if, for example, <code>--translate</code> and <code>--merge</code> options are specified together. The order of the options specified on the command line is not important.</p>
 <h2>EXAMPLES</h2>
 <p> To perform all checks except for nearby, the following command line would be used: </p>
-<p> <code>admesh &#8211;exact &#8211;remove-unconnected &#8211;fill-holes &#8211;normal-directions &#8211;normal-values sphere.stl</code> </p>
-<p> Actually, since the <code>exact</code> check is required by ADMesh before <code>remove-unconnected</code>, and <code>remove-unconnected</code> is required before <code>&#8211;fill-holes</code>, the above command line could be shortened as follows with the same results: </p>
-<p> <code>admesh &#8211;fill-holes &#8211;normal-directions &#8211;normal-values sphere.stl</code> </p>
+<p> <code>admesh --exact --remove-unconnected --fill-holes --normal-directions --normal-values sphere.stl</code> </p>
+<p> Actually, since the <code>exact</code> check is required by ADMesh before <code>remove-unconnected</code>, and <code>remove-unconnected</code> is required before <code>--fill-holes</code>, the above command line could be shortened as follows with the same results: </p>
+<p> <code>admesh --fill-holes --normal-directions --normal-values sphere.stl</code> </p>
 <p> And again the same results could be achieved using the short options: </p>
 <p> <code>admesh -fudev sphere.stl</code> </p>
 <p> or </p>

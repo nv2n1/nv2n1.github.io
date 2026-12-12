@@ -48,4 +48,4 @@ man page written by Noel Butler &lt;noelb [at] ausics.net&gt;</pre>
 <h2>Files</h2>
 <p>/usr/sbin/minidlnad</p>
 <h2>See Also</h2>
-<p>&nbsp;<wbr><a href="/docs/linux/man/5-minidlna-conf/">minidlna.conf</a>(5) </p>
+<p>&nbsp;<a href="/docs/linux/man/5-minidlna-conf/">minidlna.conf</a>(5) </p>

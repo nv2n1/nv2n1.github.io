@@ -10,7 +10,7 @@ description: "shtool rotate – GNU shtool log file rotation"
 
 <p> shtool rotate &#8211; GNU shtool log file rotation </p>
 <h2>SYNOPSIS</h2>
-<p> <code>shtool rotate</code> [<code>-v</code>|<code>&#8211;verbose</code>] [<code>-t</code>|<code>&#8211;trace</code>] [<code>-f</code>|<code>&#8211;force</code>] [<code>-n</code>|<code>&#8211;num-files</code> <i>count</i>] [<code>-s</code>|<code>&#8211;size</code> <i>size</i>] [<code>-c</code>|<code>&#8211;copy</code>] [<code>-r</code>|<code>&#8211;remove</code>] [<code>-a</code>|<code>&#8211;archive-dir</code> <i>dir</i>] [<code>-z</code>|<code>&#8211;compress</code> [<i>tool</i>:]<i>level</i>] [<code>-b</code>|<code>&#8211;background</code>] [<code>-d</code>|<code>&#8211;delay</code>] [<code>-p</code>|<code>&#8211;pad</code> <i>len</i>] [<code>-m</code>|<code>&#8211;mode</code> <i>mode</i>] [<code>-o</code>|<code>&#8211;owner</code> <i>owner</i>] [<code>-g</code>|<code>&#8211;group</code> <i>group</i>] [<code>-M</code>|<code>&#8211;migrate</code> <i>cmd</i>] [<code>-P</code>|<code>&#8211;prolog</code> <i>cmd</i>] [<code>-E</code>|<code>&#8211;epilog</code> <i>cmd</i>] <i>file</i> [<i>file</i> &#8230;]</p>
+<p> <code>shtool rotate</code> [<code>-v</code>|<code>--verbose</code>] [<code>-t</code>|<code>--trace</code>] [<code>-f</code>|<code>--force</code>] [<code>-n</code>|<code>--num-files</code> <i>count</i>] [<code>-s</code>|<code>--size</code> <i>size</i>] [<code>-c</code>|<code>--copy</code>] [<code>-r</code>|<code>--remove</code>] [<code>-a</code>|<code>--archive-dir</code> <i>dir</i>] [<code>-z</code>|<code>--compress</code> [<i>tool</i>:]<i>level</i>] [<code>-b</code>|<code>--background</code>] [<code>-d</code>|<code>--delay</code>] [<code>-p</code>|<code>--pad</code> <i>len</i>] [<code>-m</code>|<code>--mode</code> <i>mode</i>] [<code>-o</code>|<code>--owner</code> <i>owner</i>] [<code>-g</code>|<code>--group</code> <i>group</i>] [<code>-M</code>|<code>--migrate</code> <i>cmd</i>] [<code>-P</code>|<code>--prolog</code> <i>cmd</i>] [<code>-E</code>|<code>--epilog</code> <i>cmd</i>] <i>file</i> [<i>file</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> This command rotates a logfile <i>file</i> by subsequently creating up to <i>count</i> (optionally compressed) archive files of it. Archive files are named &quot;<i>file</i>.<i>number</i>[<i>compress-suffix]</i>&quot; where <i>number</i> is the version number, 0 being the newest and &quot;<i>count</i>-1&quot; the oldest. </p>
 <p> A rotation step consists of the following steps </p>
@@ -18,42 +18,42 @@ description: "shtool rotate – GNU shtool log file rotation"
 <h2>OPTIONS</h2>
 <p> The following command line options are available.</p>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Display some processing information.</dd>
-<dt><code>-t</code>, <code>&#8211;trace</code></dt>
+<dt><code>-t</code>, <code>--trace</code></dt>
 <dd> Enable the output of the essential shell commands which are executed.</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd> Force silent creation of archive directory if it does not exists. Also skip missing intermediate logfiles in the rotation step. Default is to exit with error in both cases. FIXME</dd>
-<dt><code>-n</code>, <code>&#8211;num-files</code> <i>count</i></dt>
+<dt><code>-n</code>, <code>--num-files</code> <i>count</i></dt>
 <dd> Create <i>count</i> archive files. Default is 10.</dd>
-<dt><code>-s</code>, <code>&#8211;size</code> <i>size</i></dt>
+<dt><code>-s</code>, <code>--size</code> <i>size</i></dt>
 <dd> Only rotate if logfile exceeds <i>size</i>. The argument <i>size</i> can be specified also with the trailing units <tt>&quot;K&quot;</tt> (kilo), <tt>&quot;M&quot;</tt> (mega) or <tt>&quot;G&quot;</tt> (giga). The &#8220;prolog&#8221; and &#8220;epilog&#8221; are only executed if rotation actually takes place.</dd>
-<dt><code>-c</code>, <code>&#8211;copy</code></dt>
+<dt><code>-c</code>, <code>--copy</code></dt>
 <dd> Copy <i>file</i> to archive then truncate original. The default is to move <i>file</i> to archive. </dd>
 <p> Unless an application reopens its logfile it will continue to write to the same file. In the default move case the application will write to the archive which it had previously opened as <i>file</i>. In the copy case the application will write to the original <i>file</i>. The drawback of the copy approach is that logfile entries are lost when they are written to <i>file</i> between the execution of the copy and the truncation operation. The drawback of the move approach is that the application needs to detect the move or must be triggered to reopen its log (i.e. through epilog).</p>
-<dt><code>-r</code>, <code>&#8211;remove</code></dt>
+<dt><code>-r</code>, <code>--remove</code></dt>
 <dd> Removes <i>file</i> after rotation instead of providing a new empty file.</dd>
-<dt><code>-a</code>, <code>&#8211;archive-dir</code> <i>dir</i></dt>
+<dt><code>-a</code>, <code>--archive-dir</code> <i>dir</i></dt>
 <dd> Specify the archive directory. Default is to create archives in the same directory as <i>file</i> is located.</dd>
-<dt><code>-z</code>, <code>&#8211;compress</code> [<i>tool</i>:]<i>level</i></dt>
+<dt><code>-z</code>, <code>--compress</code> [<i>tool</i>:]<i>level</i></dt>
 <dd> Enables compression of archive files with compression level <i>level</i> By default, the tools <i><a href="/docs/linux/man/1-bzip2/">bzip2</a></i>(1), <i><a href="/docs/linux/man/1-gzip/">gzip</a></i>(1) and <i><a href="/docs/linux/man/1-compress/">compress</a></i>(1) are searched for in <tt>$PATH</tt>, but one also can override this by prefixing the compression level with one of the three particular tool names.</dd>
-<dt><code>-b</code>, <code>&#8211;background</code></dt>
+<dt><code>-b</code>, <code>--background</code></dt>
 <dd> Enable background compression.</dd>
-<dt><code>-d</code>, <code>&#8211;delay</code></dt>
+<dt><code>-d</code>, <code>--delay</code></dt>
 <dd> Delays the compression of archive file number 0. This is useful if &#8220;<code>-c</code>&#8221; is not used, because an application might continue to write to archive file 0 through an already open file handle.</dd>
-<dt><code>-p</code>, <code>&#8211;pad</code> <i>len</i></dt>
+<dt><code>-p</code>, <code>--pad</code> <i>len</i></dt>
 <dd> Enables padding with leading zeros in the <i>number</i> part of the filename &quot;<i>file</i>.<i>number</i><i>compress-suffix</i>&quot;. The default padding <i>len</i> is 1. This is interesting if more than 10 archive files are used, because it leads to still sorted directory listings.</dd>
-<dt><code>-m</code>, <code>&#8211;mode</code> <i>mode</i></dt>
+<dt><code>-m</code>, <code>--mode</code> <i>mode</i></dt>
 <dd> The file mode applied to the created files, see <i><a href="/docs/linux/man/1-chmod/">chmod</a></i>(1). Setting mode to <tt>&quot;-&quot;</tt> skips this step and leaves the operating system default which is usually based on <i><a href="/docs/linux/man/1-umask/">umask</a></i>(1). Some file modes require superuser privileges to be set. Default is 0755.</dd>
-<dt><code>-o</code>, <code>&#8211;owner</code> <i>owner</i></dt>
+<dt><code>-o</code>, <code>--owner</code> <i>owner</i></dt>
 <dd> The file owner name or id applied to the created files, see <i><a href="/docs/linux/man/1-chown/">chown</a></i>(1). This option requires superuser privileges to execute. Default is to skip this step and leave the operating system default which is usually based on the executing uid or the parent setuid directory.</dd>
-<dt><code>-g</code>, <code>&#8211;group</code> <i>group</i></dt>
+<dt><code>-g</code>, <code>--group</code> <i>group</i></dt>
 <dd> The file group name or id applied to the created files, see <i><a href="/docs/linux/man/1-chgrp/">chgrp</a></i>(1). This option requires superuser privileges to execute to the fullest extend, otherwise the choice of <i>group</i> is limited on most operating systems. Default is to skip this step and leave the operating system default which is usually based on the executing gid or the parent setgid directory.</dd>
-<dt><code>-M</code>, <code>&#8211;migrate</code> <i>cmd</i></dt>
+<dt><code>-M</code>, <code>--migrate</code> <i>cmd</i></dt>
 <dd> Execute a &#8220;migration&#8221; command just before the archive file number <i>count</i>-1 is removed from the filesystem. The specified <i>cmd</i> receives the archive filename as command line argument.</dd>
-<dt><code>-P</code>, <code>&#8211;prolog</code> <i>cmd</i></dt>
+<dt><code>-P</code>, <code>--prolog</code> <i>cmd</i></dt>
 <dd> Execute a &#8220;prolog&#8221; command before the rotation step. Useful in conjunction with <code>-s</code>.</dd>
-<dt><code>-E</code>, <code>&#8211;epilog</code> <i>cmd</i></dt>
+<dt><code>-E</code>, <code>--epilog</code> <i>cmd</i></dt>
 <dd> Execute a &#8220;epilog&#8221; command after the rotation step. Useful in conjunction with <code>-s</code>.</dd></dl>
 <h2>EXAMPLE</h2>
 <pre>

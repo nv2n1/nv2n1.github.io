@@ -33,26 +33,22 @@ description: "pcp-vmstat, pmstat – high-level system performance overview"
 <dt><code>memory</code></dt>
 <dd> The <code>swpd</code> column indicates average swap space used during the interval, in Kbytes. The <code>free</code> column indicates average free memory during the interval, in Kbytes. The <code>buff</code> column indicates average buffer memory in use during the interval, in Kbytes. The <code>cache</code> column indicates average cached memory in use during the interval, in Kbytes.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the values become large, they are reported as Mbytes (<code>m</code> suffix) or Gbytes (<code>g</code> suffix).</dd></dl>
 <dt><code>swap</code></dt>
 <dd> The metrics in this area of the kernel instrumentation are of varying value. We try to report the average number of <code>pages</code> that are paged in (<code>pi</code>) and out (<code>po</code>) per second during the interval. If the corresponding page swapping metrics are unavailable, we report the average rate per second of swap <code>operations</code> in (<code>si</code>) and out (<code>so</code>) during the interval. It is normal for the &#8220;in&#8221; values to be non-zero, but the system is suffering memory stress if the &#8220;out&#8221; values are non-zero over an extended period.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the values become large, they are reported as thousands of operations per second (<code>K</code> suffix) or millions of operations per second (<code>M</code> suffix).</dd></dl>
 <dt><code>io</code></dt>
 <dd> The <code>bi</code> and <code>bo</code> columns indicate the average rate per second of block input and block output operations (respectfully) during the interval. Unless all file systems have a 1 Kbyte block size, these rates do not directly indicate Kbytes transferred.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the values become large, they are reported as thousands of operations per second (<code>K</code> suffix) or millions of operations per second (<code>M</code> suffix).</dd></dl>
 <dt><code>system</code></dt>
 <dd> Interrupt rate (<code>in</code>) and context switch rate (<code>cs</code>). Rates are expressed as average operations per second during the interval. Note that the interrupt rate is normally at least <i>HZ</i> (the clock interrupt rate, usually 100) interrupts per second.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the values become large, they are reported as thousands of operations per second (<code>K</code> suffix) or millions of operations per second (<code>M</code> suffix).</dd></dl>
 <dt><code>cpu</code></dt>
 <dd> Percentage of CPU time spent executing user and &quot;nice user&quot; code (<code>us</code>), system and interrupt processing code (<code>sy</code>), idle loop (<code>id</code>).</dd></dl>

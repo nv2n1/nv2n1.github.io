@@ -64,7 +64,7 @@ $XDG_RUNTIME_DIR/systemd/generator.late/*</pre>
 <p>Sometimes it is useful to convert arbitrary strings into unit names. To facilitate this, a method of string escaping is used, in order to map strings containing arbitrary byte values (except <code>NUL</code>) into valid unit names and their restricted character set. A common special case are unit names that reflect paths to objects in the file system hierarchy. Example: a device unit dev-sda.device refers to a device with the device node /dev/sda in the file system. </p>
 <p> The escaping algorithm operates as follows: given a string, any &quot;/&quot; character is replaced by &quot;-&quot;, and all other characters which are not ASCII alphanumerics, &quot;:&quot;, &quot;_&quot; or &quot;.&quot; are replaced by C-style &quot;-&quot; escapes. In addition, &quot;.&quot; is replaced with such a C-style escape when it would appear as the first character in the escaped string. </p>
 <p> When the input qualifies as absolute file system path, this algorithm is extended slightly: the path to the root directory &quot;/&quot; is encoded as single dash &quot;-&quot;. In addition, any leading, trailing or duplicate &quot;/&quot; characters are removed from the string before transformation. Example: /foo//bar/baz/ becomes &quot;foo-bar-baz&quot;. </p>
-<p> This escaping is fully reversible, as long as it is known whether the escaped string was a path (the unescaping results are different for paths and non-path strings). The <code><a href="/docs/linux/man/1-systemd-escape/">systemd-escape</a></code>(1) command may be used to apply and reverse escaping on arbitrary strings. Use <code>systemd-escape &#8211;path</code> to escape path strings, and <code>systemd-escape</code> without <code>&#8211;path</code> otherwise.</p>
+<p> This escaping is fully reversible, as long as it is known whether the escaped string was a path (the unescaping results are different for paths and non-path strings). The <code><a href="/docs/linux/man/1-systemd-escape/">systemd-escape</a></code>(1) command may be used to apply and reverse escaping on arbitrary strings. Use <code>systemd-escape --path</code> to escape path strings, and <code>systemd-escape</code> without <code>--path</code> otherwise.</p>
 <h2>Automatic Dependencies</h2>
 <h3>Implicit Dependencies</h3>
 <p>A number of unit dependencies are implicitly established, depending on unit type and unit configuration. These implicit dependencies can make unit configuration file cleaner. For the implicit dependencies in each unit type, please refer to section &quot;Implicit Dependencies&quot; in respective man pages. </p>
@@ -75,7 +75,7 @@ $XDG_RUNTIME_DIR/systemd/generator.late/*</pre>
 <h2>Unit File Load Path</h2>
 <p>Unit files are loaded from a set of paths determined during compilation, described in the two tables below. Unit files found in directories listed earlier override files with the same name in directories lower in the list. </p>
 <p> When the variable <i>$SYSTEMD_UNIT_PATH</i> is set, the contents of this variable overrides the unit load path. If <i>$SYSTEMD_UNIT_PATH</i> ends with an empty component (&quot;:&quot;), the usual unit load path will be appended to the contents of the variable. </p>
-<p> <code>Table 1.&nbsp; Load path when running in system mode (&#8211;system).</code> </p>
+<p> <code>Table 1.&nbsp; Load path when running in system mode (--system).</code> </p>
 <table BORDER>
 <tr VALIGN=top>
 <td><code> Path </code></td>
@@ -131,7 +131,7 @@ $XDG_RUNTIME_DIR/systemd/generator.late/*</pre>
 </td>
 </tr>
 </table>
-<p> <code>Table 2.&nbsp; Load path when running in user mode (&#8211;user).</code> </p>
+<p> <code>Table 2.&nbsp; Load path when running in user mode (--user).</code> </p>
 <table BORDER>
 <tr VALIGN=top>
 <td><code> Path </code></td>
@@ -311,7 +311,7 @@ $XDG_RUNTIME_DIR/systemd/generator.late/*</pre>
 <p> Mount points marked with <code>noauto</code> are not mounted automatically through local-fs.target, but are still honored for the purposes of this option, i.e. they will be pulled in by this unit.</dl>
 <p> <i>OnFailureJobMode=</i></p>
 <dl>
-<dd>Takes a value of &quot;fail&quot;, &quot;replace&quot;, &quot;replace-irreversibly&quot;, &quot;isolate&quot;, &quot;flush&quot;, &quot;ignore-dependencies&quot; or &quot;ignore-requirements&quot;. Defaults to &quot;replace&quot;. Specifies how the units listed in <i>OnFailure=</i> will be enqueued. See <code><a href="/docs/linux/man/1-systemctl/">systemctl</a></code>(1)&#8217;s <code>&#8211;job-mode=</code> option for details on the possible values. If this is set to &quot;isolate&quot;, only a single unit may be listed in <i>OnFailure=</i>.</dd></dl>
+<dd>Takes a value of &quot;fail&quot;, &quot;replace&quot;, &quot;replace-irreversibly&quot;, &quot;isolate&quot;, &quot;flush&quot;, &quot;ignore-dependencies&quot; or &quot;ignore-requirements&quot;. Defaults to &quot;replace&quot;. Specifies how the units listed in <i>OnFailure=</i> will be enqueued. See <code><a href="/docs/linux/man/1-systemctl/">systemctl</a></code>(1)&#8217;s <code>--job-mode=</code> option for details on the possible values. If this is set to &quot;isolate&quot;, only a single unit may be listed in <i>OnFailure=</i>.</dd></dl>
 <p> <i>IgnoreOnIsolate=</i></p>
 <dl>
 <dd>Takes a boolean argument. If <code>true</code>, this unit will not be stopped when isolating another unit. Defaults to <code>false</code> for service, target, socket, timer, and path units, and <code>true</code> for slice, scope, device, swap, mount, and automount units.</dd></dl>

@@ -4,6 +4,7 @@ name: "stdexperimentalrangesoutputiterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesoutputiterator/"
+description: "std::experimental::ranges::OutputIterator - std::experimental::ranges::OutputIterator"
 ---
 
 std::experimental::ranges::OutputIterator - std::experimental::ranges::OutputIterator

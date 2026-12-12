@@ -77,19 +77,17 @@ description: "bro – passive network traffic analyzer"
 <dd>activate watchdog timer</dd>
 <dt><code>-X</code>, &#8211;broxygen &lt;cfgfile&gt;</dt>
 <dd>generate documentation based on config file</dd>
-<dt><code>&#8211;pseudo-realtime[=</code>&lt;speedup&gt;]</dt>
+<dt><code>--pseudo-realtime[=</code>&lt;speedup&gt;]</dt>
 <dd>enable pseudo-realtime for performance evaluation (default 1)</dd>
-<dt><code>&#8211;load-seeds</code> &lt;file&gt;</dt>
+<dt><code>--load-seeds</code> &lt;file&gt;</dt>
 <dd>load seeds from given file</dd>
-<dt><code>&#8211;save-seeds</code> &lt;file&gt;</dt>
+<dt><code>--save-seeds</code> &lt;file&gt;</dt>
 <dd>save seeds to given file</dd>
 <dt>The following option is available only when Bro is built with the &#8211;enable-debug configure option:</dt>
-<dd>
-</dd><dt><code>-B</code>, &#8211;debug &lt;dbgstreams&gt;</dt>
+<dt><code>-B</code>, &#8211;debug &lt;dbgstreams&gt;</dt>
 <dd>Enable debugging output for selected streams (&#8216;-B help&#8217; for help)</dd>
 <dt>The following options are available only when Bro is built with gperftools support (use the &#8211;enable-perftools and &#8211;enable-perftools-debug configure options):</dt>
-<dd>
-</dd><dt><code>-m</code>, &#8211;mem-leaks</dt>
+<dt><code>-m</code>, &#8211;mem-leaks</dt>
 <dd>show leaks</dd>
 <dt><code>-M</code>, &#8211;mem-profile</dt>
 <dd>record heap</dd></dl>

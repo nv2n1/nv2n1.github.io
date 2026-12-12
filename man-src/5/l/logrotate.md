@@ -9,24 +9,24 @@ description: "logrotate – rotates, compresses, and mails system logs"
 
 <p>logrotate &#8211; rotates, compresses, and mails system logs</p>
 <h2>Synopsis</h2>
-<p><code>logrotate</code> [<code>-dv</code>] [<code>-f</code>|<code>&#8211;force</code>] [<code>-s</code>|<code>&#8211;state </code><i>file</i>] <i>config_file</i> ..</p>
+<p><code>logrotate</code> [<code>-dv</code>] [<code>-f</code>|<code>--force</code>] [<code>-s</code>|<code>--state </code><i>file</i>] <i>config_file</i> ..</p>
 <h2>Description</h2>
-<p><code>logrotate</code> is designed to ease administration of systems that generate large numbers of log files. It allows automatic rotation, compression, removal, and mailing of log files. Each log file may be handled daily, weekly, monthly, or when it grows too large. Normally, <code>logrotate</code> is run as a daily cron job. It will not modify a log multiple times in one day unless the criterion for that log is based on the log&#8217;s size and <code>logrotate</code> is being run multiple times each day, or unless the <code>-f</code> or <code>&#8211;force</code> option is used. Any number of config files may be given on the command line. Later config files may override the options given in earlier files, so the order in which the <code>logrotate</code> config files are listed is important. Normally, a single config file which includes any other config files which are needed should be used. See below for more information on how to use the <code>include</code> directive to accomplish this. If a directory is given on the command line, every file in that directory is used as a config file. If no command line arguments are given, <code>logrotate</code> will print version and copyright information, along with a short usage summary. If any errors occur while rotating logs, <code>logrotate</code> will exit with non-zero status. </p>
+<p><code>logrotate</code> is designed to ease administration of systems that generate large numbers of log files. It allows automatic rotation, compression, removal, and mailing of log files. Each log file may be handled daily, weekly, monthly, or when it grows too large. Normally, <code>logrotate</code> is run as a daily cron job. It will not modify a log multiple times in one day unless the criterion for that log is based on the log&#8217;s size and <code>logrotate</code> is being run multiple times each day, or unless the <code>-f</code> or <code>--force</code> option is used. Any number of config files may be given on the command line. Later config files may override the options given in earlier files, so the order in which the <code>logrotate</code> config files are listed is important. Normally, a single config file which includes any other config files which are needed should be used. See below for more information on how to use the <code>include</code> directive to accomplish this. If a directory is given on the command line, every file in that directory is used as a config file. If no command line arguments are given, <code>logrotate</code> will print version and copyright information, along with a short usage summary. If any errors occur while rotating logs, <code>logrotate</code> will exit with non-zero status. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd>Prints help message. </dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd>Turns on debug mode and implies <code>-v</code>. In debug mode, no changes will be made to the logs or to the <code>logrotate</code> state file. </dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd>Tells <code>logrotate</code> to force the rotation, even if it doesn&#8217;t think this is necessary. Sometimes this is useful after adding new entries to a <code>logrotate</code> config file, or if old log files have been removed by hand, as the new files will be created, and logging will continue correctly. </dd>
-<dt><code>-m</code>, <code>&#8211;mail &lt;command&gt;</code></dt>
+<dt><code>-m</code>, <code>--mail &lt;command&gt;</code></dt>
 <dd>Tells <code>logrotate</code> which command to use when mailing logs. This command should accept two arguments: 1) the subject of the message, and 2) the recipient. The command must then read a message on standard input and mail it to the recipient. The default mail command is <code>/bin/mail -s</code>. </dd>
-<dt><code>-s</code>, <code>&#8211;state &lt;statefile&gt;</code></dt>
+<dt><code>-s</code>, <code>--state &lt;statefile&gt;</code></dt>
 <dd>Tells <code>logrotate</code> to use an alternate state file. This is useful if logrotate is being run as a different user for various sets of log files. The default state file is <i>/var/lib/logrotate.status</i>. </dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd>Prints a short usage message. </dd>
-<dt>+<code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt>+<code>-v</code>, <code>--verbose</code></dt>
 <dd>Turns on verbose mode. </dd>
 </dl>
 <h2>Configuration File</h2>

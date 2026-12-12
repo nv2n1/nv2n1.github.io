@@ -12,45 +12,45 @@ description: "lsns – list namespaces"
 <p><code>lsns</code> [options] <i>namespace</i></p>
 <h2>Description</h2>
 <p><code>lsns</code> lists information about all the currently accessible namespaces or about the given <i>namespace</i>. The <i>namespace</i> identifier is an inode number. </p>
-<p> The default output is subject to change. So whenever possible, you should avoid using default outputs in your scripts. Always explicitly define expected columns by using the <code>&#8211;output</code> option together with a columns list in environments where a stable output is required. </p>
-<p> The <code>NSFS</code> column, printed when <code>net</code> is specified for the <code>&#8211;type</code> option, is special; it uses multi-line cells. Use the option <code>&#8211;nowrap</code> to switch to &quot;,&quot;-separated single-line representation. </p>
-<p> Note that <code>lsns</code> reads information directly from the <i>/proc</i> filesystem and for non-root users it may return incomplete information. The current <i>/proc</i> filesystem may be unshared and affected by a PID namespace (see <code>unshare &#8211;mount-proc</code> for more details). <code>lsns</code> is not able to see persistent namespaces without processes where the namespace instance is held by a bind mount to /proc/<i>pid</i>/ns/<i>type</i>.</p>
+<p> The default output is subject to change. So whenever possible, you should avoid using default outputs in your scripts. Always explicitly define expected columns by using the <code>--output</code> option together with a columns list in environments where a stable output is required. </p>
+<p> The <code>NSFS</code> column, printed when <code>net</code> is specified for the <code>--type</code> option, is special; it uses multi-line cells. Use the option <code>--nowrap</code> to switch to &quot;,&quot;-separated single-line representation. </p>
+<p> Note that <code>lsns</code> reads information directly from the <i>/proc</i> filesystem and for non-root users it may return incomplete information. The current <i>/proc</i> filesystem may be unshared and affected by a PID namespace (see <code>unshare --mount-proc</code> for more details). <code>lsns</code> is not able to see persistent namespaces without processes where the namespace instance is held by a bind mount to /proc/<i>pid</i>/ns/<i>type</i>.</p>
 <h2>Options</h2>
-<p><code>-J</code>, <code>&#8211;json</code></p>
+<p><code>-J</code>, <code>--json</code></p>
 <dl>
 <dd>Use JSON output format.</dd></dl>
-<p> <code>-l</code>, <code>&#8211;list</code></p>
+<p> <code>-l</code>, <code>--list</code></p>
 <dl>
 <dd>Use list output format.</dd></dl>
-<p> <code>-n</code>, <code>&#8211;noheadings</code></p>
+<p> <code>-n</code>, <code>--noheadings</code></p>
 <dl>
 <dd>Do not print a header line.</dd></dl>
-<p> <code>-o</code>, <code>&#8211;output</code> <i>list</i></p>
+<p> <code>-o</code>, <code>--output</code> <i>list</i></p>
 <dl>
-<dd>Specify which output columns to print. Use <code>&#8211;help</code> to get a list of all supported columns. </dd>
+<dd>Specify which output columns to print. Use <code>--help</code> to get a list of all supported columns. </dd>
 <p> The default list of columns may be extended if <i>list</i> is specified in the format <code>+</code><i>list</i> (e.g., <code>lsns -o +PATH</code>).</dl>
-<p> <code>&#8211;output-all</code></p>
+<p> <code>--output-all</code></p>
 <dl>
 <dd>Output all available columns.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;task</code> <i>PID</i></p>
+<p> <code>-p</code>, <code>--task</code> <i>PID</i></p>
 <dl>
 <dd>Display only the namespaces held by the process with this <i>PID</i>.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;raw</code></p>
+<p> <code>-r</code>, <code>--raw</code></p>
 <dl>
 <dd>Use the raw output format.</dd></dl>
-<p> <code>-t</code>, <code>&#8211;type</code> <i>type</i></p>
+<p> <code>-t</code>, <code>--type</code> <i>type</i></p>
 <dl>
 <dd>Display the specified <i>type</i> of namespaces only. The supported types are <code>mnt</code>, <code>net</code>, <code>ipc</code>, <code>user</code>, <code>pid</code>, <code>uts</code>, <code>cgroup</code> and <code>time</code>. This option may be given more than once.</dd></dl>
-<p> <code>-u</code>, <code>&#8211;notruncate</code></p>
+<p> <code>-u</code>, <code>--notruncate</code></p>
 <dl>
 <dd>Do not truncate text in columns.</dd></dl>
-<p> <code>-W</code>, <code>&#8211;nowrap</code></p>
+<p> <code>-W</code>, <code>--nowrap</code></p>
 <dl>
 <dd>Do not use multi-line text in columns.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
 <dd>Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help text and exit.</dd></dl>
 <h2>Authors</h2>

@@ -867,7 +867,7 @@ description: "XmFileSelectionBox — The FileSelectionBox widget class"
 <td>XmNnoMatchString</td>
 <td>XmCNoMatchString</td>
 <td>XmString</td>
-<td> &quot;&nbsp;<wbr>[&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>]&nbsp;<wbr>&quot; </td>
+<td> &quot;&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;]&nbsp;&quot; </td>
 <td>CSG
 </td>
 </tr>
@@ -994,8 +994,7 @@ description: "XmFileSelectionBox — The FileSelectionBox widget class"
 <dt><code>XmNfileFilterStyle</code></dt>
 <dd>Specifies whether or not the &quot;hidden&quot; files (those whose names begin with . (period) in POSIX systems) will be listed in the file and directory scrolling lists (where the default directory search procedure is used). The possible values are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmFILTER_NONE</code></dt>
 <dd>Does not filter hidden files.</dd>
 <dt><code>XmFILTER_HIDDEN_FILES</code></dt>
@@ -1019,8 +1018,7 @@ description: "XmFileSelectionBox — The FileSelectionBox widget class"
 <dt><code>XmNfileTypeMask</code></dt>
 <dd>Specifies the type of files listed in the file list. The possible values are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmFILE_REGULAR</code></dt>
 <dd>Restricts the file list to contain only regular files.</dd>
 <dt><code>XmFILE_DIRECTORY</code></dt>
@@ -1040,8 +1038,7 @@ description: "XmFileSelectionBox — The FileSelectionBox widget class"
 <dt><code>XmNpathMode</code></dt>
 <dd>Specifies whether or not an additional text field will be used to display and edit the filter. The possible values are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmPATH_MODE_FULL</code></dt>
 <dd>Specifies that no additional text field will be used to display the filter. There will just be a single text field to display <code>XmNdirMask</code>.</dd>
 <dt><code>XmPATH_MODE_RELATIVE</code></dt>
@@ -3339,17 +3336,17 @@ description: "XmFileSelectionBox — The FileSelectionBox widget class"
 <dl COMPACT>
 <dt><code>&lt;Key&gt;</code><code>&lt;osfCancel&gt;</code>:</dt>
 <dd>Calls the activate callbacks for the cancel button if it is sensitive. If no cancel button exists and the parent of the FileSelectionBox is a manager, it passes the event to the parent.</dd>
-<dt><code>&lt;Key&gt;</code><code>&lt;osfActivate&gt;</code>&nbsp;<wbr>in Selection Text:</dt>
+<dt><code>&lt;Key&gt;</code><code>&lt;osfActivate&gt;</code>&nbsp;in Selection Text:</dt>
 <dd>Calls the selection text widget&#8217;s <code>XmNactivateCallback</code> callbacks. If <code>XmNmustMatch</code> is True and the selection text does not match an item in the file list, it calls the <code>XmNnoMatchCallback</code> callbacks with reason <code>XmCR_NO_MATCH</code>. Otherwise, it calls the <code>XmNokCallback</code> callbacks with reason <code>XmCR_OK</code>.</dd>
-<dt><code>&lt;Key&gt;</code><code>&lt;osfActivate&gt;</code>&nbsp;<wbr>in Directory Mask Text:</dt>
+<dt><code>&lt;Key&gt;</code><code>&lt;osfActivate&gt;</code>&nbsp;in Directory Mask Text:</dt>
 <dd>Calls the directory mask text widget&#8217;s <code>XmNactivateCallback</code> callbacks, initiates a directory and file search, and calls the <code>XmNapplyCallback</code> callbacks with reason <code>XmCR_APPLY</code>.</dd>
-<dt><code>&lt;Btn1Down&gt;</code><code>(2+)</code>&nbsp;<wbr>or&nbsp;<wbr><code>&lt;Key&gt;</code><code>&lt;osfActivate&gt;</code>&nbsp;<wbr>in Directory List:</dt>
+<dt><code>&lt;Btn1Down&gt;</code><code>(2+)</code>&nbsp;or&nbsp;<code>&lt;Key&gt;</code><code>&lt;osfActivate&gt;</code>&nbsp;in Directory List:</dt>
 <dd>Calls the directory list widget&#8217;s <code>XmNdefaultActionCallback</code> callbacks, initiates a directory and file search, and calls the <code>XmNapplyCallback</code> callbacks with reason <code>XmCR_APPLY</code>.</dd>
-<dt><code>&lt;Btn1Down&gt;</code><code>(2+)</code>&nbsp;<wbr>or&nbsp;<wbr><code>&lt;Key&gt;</code><code>&lt;osfActivate&gt;</code>&nbsp;<wbr>in File List:</dt>
+<dt><code>&lt;Btn1Down&gt;</code><code>(2+)</code>&nbsp;or&nbsp;<code>&lt;Key&gt;</code><code>&lt;osfActivate&gt;</code>&nbsp;in File List:</dt>
 <dd>Calls the file list widget&#8217;s <code>XmNdefaultActionCallback</code> callbacks and calls the <code>XmNokCallback</code> callbacks with reason <code>XmCR_OK</code>.</dd>
-<dt><code>&lt;Key&gt;</code><code>&lt;osfSelect&gt;</code>&nbsp;<wbr>in Directory List:</dt>
+<dt><code>&lt;Key&gt;</code><code>&lt;osfSelect&gt;</code>&nbsp;in Directory List:</dt>
 <dd>Generates a new directory mask, using the selected list item as the directory and the pattern extracted from the current directory mask text as the search pattern. If the search pattern is empty, it uses a pattern that matches all files in the directory. Replaces the directory mask text with the new directory mask.</dd>
-<dt><code>&lt;Key&gt;</code><code>&lt;osfSelect&gt;</code>&nbsp;<wbr>in File List:</dt>
+<dt><code>&lt;Key&gt;</code><code>&lt;osfSelect&gt;</code>&nbsp;in File List:</dt>
 <dd>Replaces the selection text with the selected list item.</dd>
 <dt><code>&lt;Btn2Down&gt;</code> in File List:</dt>
 <dd>Drags the content of one or more selected list items using the drag and drop facility. If <code>&lt;Btn2Down</code> is pressed on an unselected item, drags only that item, excluding any other selected items.</dd>

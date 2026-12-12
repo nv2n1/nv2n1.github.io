@@ -60,7 +60,7 @@ description: "asymmetric – Kernel key type for holding asymmetric keys"
 <h2>Restricted Keyrings</h2>
 <p>An additional keyutils function, <i>keyctl_restrict_keyring</i>(), can be used to gate a keyring so that a new key can only be added to the affected keyring if (a) it&#8217;s an asymmetric key, (b) it&#8217;s validly signed by a key in some appropriate keyring and (c) it&#8217;s not blacklisted. </p>
 <p>&nbsp;keyctl_restrict_keyring(keyring,&nbsp;&quot;asymmetric&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;key_or_keyring:&lt;signing-key&gt;[:chain]&quot;); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;key_or_keyring:&lt;signing-key&gt;[:chain]&quot;); </p>
 <p> Where <i>&lt;signing-key&gt;</i> is the ID of a key or a ring of keys that act as the authority to permit a new key to be added to the keyring. The <i>chain</i> flag indicates that keys that have been added to the keyring may also be used to verify new keys. Authorising keys must themselves be asymmetric-type keys that can be used to do a signature verification on the key being added. </p>
 <p> Note that there are various system keyrings visible to the root user that may permit additional keys to be added. These are typically gated by keys that already exist, preventing unauthorised keys from being used for such things as module verification.</p>
 <h2>Blacklisting</h2>

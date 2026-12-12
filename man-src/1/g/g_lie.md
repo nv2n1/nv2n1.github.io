@@ -16,34 +16,34 @@ description: "g_lie – free energy estimate from linear combinations"
 <p> g_lie computes a free energy estimate based on an energy analysis from. One needs an energy file with the following components: Coul (A-B) LJ-SR (A-B) etc.</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> ener.edr</i> <code>Input</code><br/>
-&nbsp;<wbr>Energy file: edr ene&nbsp;<wbr> </p>
+&nbsp;Energy file: edr ene&nbsp; </p>
 <p> <code>-o</code><i> lie.xvg</i> <code>Output</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-b</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>First frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;First frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-e</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Last frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;Last frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-dt</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Only use frame when t MOD dt&nbsp;<wbr>=&nbsp;<wbr>first time&nbsp;<wbr>(ps) </p>
+&nbsp;Only use frame when t MOD dt&nbsp;=&nbsp;first time&nbsp;(ps) </p>
 <p> <code>-[no]w</code><i>no </i><br/>
-&nbsp;<wbr>View output xvg, xpm, eps and pdb files </p>
+&nbsp;View output xvg, xpm, eps and pdb files </p>
 <p> <code>-[no]xvgr</code><i>yes </i><br/>
-&nbsp;<wbr>Add specific codes&nbsp;<wbr>(legends etc.)&nbsp;<wbr>in the output xvg files for the xmgrace program </p>
+&nbsp;Add specific codes&nbsp;(legends etc.)&nbsp;in the output xvg files for the xmgrace program </p>
 <p> <code>-Elj</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Lennard-Jones interaction between ligand and solvent </p>
+&nbsp;Lennard-Jones interaction between ligand and solvent </p>
 <p> <code>-Eqq</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Coulomb interaction between ligand and solvent </p>
+&nbsp;Coulomb interaction between ligand and solvent </p>
 <p> <code>-Clj</code><i> real</i><code> 0.181 </code><br/>
-&nbsp;<wbr>Factor in the LIE equation for Lennard-Jones component of energy </p>
+&nbsp;Factor in the LIE equation for Lennard-Jones component of energy </p>
 <p> <code>-Cqq</code><i> real</i><code> 0.5 </code><br/>
-&nbsp;<wbr>Factor in the LIE equation for Coulomb component of energy </p>
+&nbsp;Factor in the LIE equation for Coulomb component of energy </p>
 <p> <code>-ligand</code><i> string</i><code> none</code><br/>
-&nbsp;<wbr>Name of the ligand in the energy file </p>
+&nbsp;Name of the ligand in the energy file </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

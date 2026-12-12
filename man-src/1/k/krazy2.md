@@ -17,72 +17,72 @@ description: "krazy2 – Sanity checks KDE source code."
 <p> A list of FILES to process is either specified on the command line or read from standard input if the first file name is &#8220;-&#8221;, in which case 1 file per line is expected. Blank lines and lines starting with a &#8216;#&#8217; are ignored when reading the file list from standard input.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version information and exit.</dd>
-<dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd> Print a list of all available checker programs and exit.</dd>
-<dt><code>&#8211;list-types</code></dt>
+<dt><code>--list-types</code></dt>
 <dd> Print a list of all the supported file types and exit.</dd>
-<dt><code>&#8211;list-sets</code></dt>
+<dt><code>--list-sets</code></dt>
 <dd> Print a list of all the checker sets and exit.</dd>
-<dt><code>&#8211;priority</code> &lt;low|normal|high|important|all&gt;</dt>
+<dt><code>--priority</code> &lt;low|normal|high|important|all&gt;</dt>
 <dd> Tell each checker program to report issues with the specified priority only. This option is useful to help put issues into &#8220;fix-first&#8221; order. </dd>
 <p> Supported priorites are:<br/>
-&nbsp;<wbr>&nbsp;<wbr>low -&gt;&nbsp;<wbr>print low priority issues only<br/>
-&nbsp;<wbr>&nbsp;<wbr>normal -&gt;&nbsp;<wbr>print normal priority issues only<br/>
-&nbsp;<wbr>&nbsp;<wbr>high -&gt;&nbsp;<wbr>print high priority issues only<br/>
-&nbsp;<wbr>&nbsp;<wbr>important -&gt;&nbsp;<wbr>print issues with normal or high priority<br/>
-&nbsp;<wbr>&nbsp;<wbr>all -&gt;&nbsp;<wbr>print all issues&nbsp;<wbr>(default)</p>
-<dt><code>&#8211;strict</code> &lt;normal|super|all&gt;</dt>
+&nbsp;&nbsp;low -&gt;&nbsp;print low priority issues only<br/>
+&nbsp;&nbsp;normal -&gt;&nbsp;print normal priority issues only<br/>
+&nbsp;&nbsp;high -&gt;&nbsp;print high priority issues only<br/>
+&nbsp;&nbsp;important -&gt;&nbsp;print issues with normal or high priority<br/>
+&nbsp;&nbsp;all -&gt;&nbsp;print all issues&nbsp;(default)</p>
+<dt><code>--strict</code> &lt;normal|super|all&gt;</dt>
 <dd> Tell each checker program to report issues match the strictness level only. Use this option to help filter out issues of less importance. </dd>
 <p> Support strictness levels are:<br/>
-&nbsp;<wbr>&nbsp;<wbr>normal -&gt;&nbsp;<wbr>print non-super strict issues only<br/>
-&nbsp;<wbr>&nbsp;<wbr>super -&gt;&nbsp;<wbr>print super strict issues only<br/>
-&nbsp;<wbr>&nbsp;<wbr>all -&gt;&nbsp;<wbr>print all issues&nbsp;<wbr>(default)</p>
-<dt><code>&#8211;explain</code></dt>
-<dd> For each checker program, if any issues are found, print an explanation of the problem along with solving instructions. May be used in conjunction with the <code>&#8211;list</code> option to provide a more detailed description of the checker programs.</dd>
-<dt><code>&#8211;ignorerc</code></dt>
+&nbsp;&nbsp;normal -&gt;&nbsp;print non-super strict issues only<br/>
+&nbsp;&nbsp;super -&gt;&nbsp;print super strict issues only<br/>
+&nbsp;&nbsp;all -&gt;&nbsp;print all issues&nbsp;(default)</p>
+<dt><code>--explain</code></dt>
+<dd> For each checker program, if any issues are found, print an explanation of the problem along with solving instructions. May be used in conjunction with the <code>--list</code> option to provide a more detailed description of the checker programs.</dd>
+<dt><code>--ignorerc</code></dt>
 <dd> Ignore .krazy files.</dd>
-<dt><code>&#8211;config</code> &lt;krazyrc&gt;</dt>
+<dt><code>--config</code> &lt;krazyrc&gt;</dt>
 <dd> Read settings from the specified krazyrc configuration file only. All other configuration files will be ignored, including those found in the user&#8217;s home directory or in the current working directory.</dd>
-<dt><code>&#8211;dry-run</code></dt>
+<dt><code>--dry-run</code></dt>
 <dd> With this option the checker programs aren&#8217;t run; instead, the command line for each check that would be run is printed.</dd>
-<dt><code>&#8211;check</code> &lt;prog[,prog1,prog2,&#8230;,progN]&gt;</dt>
-<dd> Run the specified checker program(s) only. You may not combine this option with <code>&#8211;check-sets</code>. </dd>
-<p> Use the <code>&#8211;list</code> option to show the list of available checkers.</p>
-<dt><code>&#8211;check-sets</code> &lt;set[,set1,set2,&#8230;,setN]&gt;</dt>
-<dd> Run the checker programs belonging to the specified set(s) only. You may not combine this option with <code>&#8211;check</code>. </dd>
-<p> Use the <code>&#8211;list-sets</code> option to see the list of available check sets and programs.</p>
-<dt><code>&#8211;exclude</code> &lt;prog[,prog1,prog2,&#8230;,progN]&gt;</dt>
+<dt><code>--check</code> &lt;prog[,prog1,prog2,&#8230;,progN]&gt;</dt>
+<dd> Run the specified checker program(s) only. You may not combine this option with <code>--check-sets</code>. </dd>
+<p> Use the <code>--list</code> option to show the list of available checkers.</p>
+<dt><code>--check-sets</code> &lt;set[,set1,set2,&#8230;,setN]&gt;</dt>
+<dd> Run the checker programs belonging to the specified set(s) only. You may not combine this option with <code>--check</code>. </dd>
+<p> Use the <code>--list-sets</code> option to see the list of available check sets and programs.</p>
+<dt><code>--exclude</code> &lt;prog[,prog1,prog2,&#8230;,progN]&gt;</dt>
 <dd> Do <code>NOT</code> run the specified checker program(s). </dd>
-<p> Use the <code>&#8211;list</code> option to show the list of available checkers.</p>
-<dt><code>&#8211;extra</code> &lt;prog[,prog1,prog2,&#8230;,progN]&gt;</dt>
+<p> Use the <code>--list</code> option to show the list of available checkers.</p>
+<dt><code>--extra</code> &lt;prog[,prog1,prog2,&#8230;,progN]&gt;</dt>
 <dd> Add the specified &#8220;extra&#8221; program(s) to the list of checkers to run. </dd>
-<p> Use the <code>&#8211;list</code> option to show the list of available &#8220;extra&#8221; checkers; they will be marked with the tag [EXTRA] by the checker description line.</p>
-<dt><code>&#8211;types</code> &lt;type[,type1,type2,&#8230;,typeN]&gt;</dt>
+<p> Use the <code>--list</code> option to show the list of available &#8220;extra&#8221; checkers; they will be marked with the tag [EXTRA] by the checker description line.</p>
+<dt><code>--types</code> &lt;type[,type1,type2,&#8230;,typeN]&gt;</dt>
 <dd> Check the specified file type(s) only.</dd>
-<dt><code>&#8211;exclude-types</code> &lt;type[,type1,type2,&#8230;,typeN]&gt;</dt>
+<dt><code>--exclude-types</code> &lt;type[,type1,type2,&#8230;,typeN]&gt;</dt>
 <dd> Do NOT check the specified file type(s).</dd>
-<dt><code>&#8211;export</code> &lt;text|textlist|textedit|xml&gt;</dt>
+<dt><code>--export</code> &lt;text|textlist|textedit|xml&gt;</dt>
 <dd> Output in one of the following formats:<br/>
-&nbsp;<wbr>&nbsp;<wbr>text&nbsp;<wbr>(default)<br/>
-&nbsp;<wbr>&nbsp;<wbr>textlist -&gt;&nbsp;<wbr>plain old text, 1 offending file-per-line<br/>
-&nbsp;<wbr>&nbsp;<wbr>textedit -&gt;&nbsp;<wbr>text formatted for IDEs, 1 issue-per-line<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>the format is:&nbsp;<wbr>&nbsp;<wbr>file:line-number:issue<br/>
-&nbsp;<wbr>&nbsp;<wbr>xml -&gt;&nbsp;<wbr>XML&nbsp;<wbr>formatted</dd>
-<dt><code>&#8211;title</code></dt>
+&nbsp;&nbsp;text&nbsp;(default)<br/>
+&nbsp;&nbsp;textlist -&gt;&nbsp;plain old text, 1 offending file-per-line<br/>
+&nbsp;&nbsp;textedit -&gt;&nbsp;text formatted for IDEs, 1 issue-per-line<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the format is:&nbsp;&nbsp;file:line-number:issue<br/>
+&nbsp;&nbsp;xml -&gt;&nbsp;XML&nbsp;formatted</dd>
+<dt><code>--title</code></dt>
 <dd> Give the output report a project title.</dd>
-<dt><code>&#8211;cms</code></dt>
+<dt><code>--cms</code></dt>
 <dd> An acronym for &#8220;component/module/subdir&#8221;. Used to write the breadcrumbs line in the xml export. Must be a slash-delimited triple containing the component, module, and subdir which is being scanned.</dd>
-<dt><code>&#8211;rev</code></dt>
+<dt><code>--rev</code></dt>
 <dd> Subversion revision number to be printed on the output report, if provided.</dd>
-<dt><code>&#8211;brief</code></dt>
+<dt><code>--brief</code></dt>
 <dd> Only print the output for checkers that have at least 1 issue.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Suppress all output messages.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Print the offending content for each file processed</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
@@ -108,7 +108,7 @@ endswithnewline: Check that file ends with a newline </p>
 <p> For designer file types ==<br/>
 endswithnewline: Check that file ends with a newline<br/>
 i18ncheckarg: Check validity of i18n calls<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>spelling: Check for spelling errors</p>
+&nbsp;&nbsp;&nbsp;&nbsp;spelling: Check for spelling errors</p>
 </dd><dt>Run all checker programs on a file:</dt>
 <dd>
  % krazy2 fred.cc<br/>
@@ -179,11 +179,9 @@ i18ncheckarg: Check validity of i18n calls<br/>
 <p> Write your own plugin:</p>
 <dl>
 <dt> Copy TEMPLATE.pl to your new file.</dt>
-<dd>
-</dd><dt> Make the new file executable chmod +x file.</dt>
-<dd>
-</dd><dt> Move the new file into the installed plugins directory, or create your own krazy-plugins directory and add it to the $KRAZY_PLUGIN_PATH environment (see <code>ENVIRONMENT</code><code>).</dt>
-<dd></dd></dl>
+<dt> Make the new file executable chmod +x file.</dt>
+<dt> Move the new file into the installed plugins directory, or create your own krazy-plugins directory and add it to the $KRAZY_PLUGIN_PATH environment (see <code>ENVIRONMENT</code><code>).</dt>
+</dl>
 <p> You may write the plugin in the language of your choice, but it must follow these rules:</p>
 <dl>
 <dt>1. must accept the following optional command line args:</dt>
@@ -192,21 +190,14 @@ i18ncheckarg: Check validity of i18n calls<br/>
 --help : print one - line help message and exit-- version : print one - line version information and exit-- priority : report issues of the specified priority only-- strict : report issues with the specified strictness level only-- explain : print an explanation with solving instructions-- installed file is to be installed-- quiet : suppress all output messages-- verbose : print the offending content
 </code></pre>
 <dt>2. must require one command line argument which is the file to test.</dt>
-<dd>
-</dd><dt>3. must exit with status 0, and print okay if the file passes the test.</dt>
-<dd>
-</dd><dt>4. must exit with non-zero status if issues are encountered.</dt>
-<dd>
-</dd><dt>5. if issues are encountered, the final line printed should be ISSUES=N, where N is the total number of issues found. Krazy2 assumes this is the last line of output, even if the plugin prints more information after the ISSUES=N line.</dt>
-<dd>
-</dd><dt>6. must print a string to standard output showing line number(s) that fail the test.</dt>
-<dd>
-</dd><dt>7. the plugin should be a quick test of a source code file.</dt>
-<dd>
-</dd><dt>8. the &#8211;explain option must print an explanation of why the offending code is a problem, along with instructions on how to fix the code.</dt>
-<dd>
-</dd><dt>9. <i>finally, and importantly, the plugin must eliminate false positives as much as possible.</i></dt>
-<dd></dd></dl>
+<dt>3. must exit with status 0, and print okay if the file passes the test.</dt>
+<dt>4. must exit with non-zero status if issues are encountered.</dt>
+<dt>5. if issues are encountered, the final line printed should be ISSUES=N, where N is the total number of issues found. Krazy2 assumes this is the last line of output, even if the plugin prints more information after the ISSUES=N line.</dt>
+<dt>6. must print a string to standard output showing line number(s) that fail the test.</dt>
+<dt>7. the plugin should be a quick test of a source code file.</dt>
+<dt>8. the &#8211;explain option must print an explanation of why the offending code is a problem, along with instructions on how to fix the code.</dt>
+<dt>9. <i>finally, and importantly, the plugin must eliminate false positives as much as possible.</i></dt>
+</dl>
 <h2>ENVIRONMENT</h2>
 <p> <code>KRAZY_PLUGIN_PATH</code> &#8211; this is a colon-separated list of paths which is searched when locating plugins. By default, plugins are searched for in the path <i></i>$TOP<i>/lib/krazy2/krazy-plugins:krazy-plugins</i>. </p>
 <p> <code>KRAZY_EXTRA_PATH</code> &#8211; this is a colon-separated list of paths which is searched when locating &#8220;extra&#8221; plugins. By default, the &#8220;extras&#8221; are searched for in the path <i></i>$TOP<i>/lib/krazy2/krazy-extras:krazy-extras</i>. </p>
@@ -215,15 +206,14 @@ i18ncheckarg: Check validity of i18n calls<br/>
 <p> <code>KRAZY_STYLE_CPPSTYLE</code> &#8211; tells the &#8220;style&#8221; checker to follow the guidelines of the specified C++-style. <i>Note</i>: Krazy uses a heuristic to decide what type of C++-style to check against. That heuristic isn&#8217;t very smart; so use this setting to enforce the C++-style. </p>
 <p> C++-style must be one of the following: </p>
 <dl>
-<dt>
-</dt><dd> &#8220;kde&#8221; (default), see <a rel="nofollow" href="http://techbase.kde.org/Policies/Kdelibs_Coding_Style">http://techbase.kde.org/Policies/Kdelibs_Coding_Style</a> </dd>
+<dd> &#8220;kde&#8221; (default), see <a rel="nofollow" href="http://techbase.kde.org/Policies/Kdelibs_Coding_Style">http://techbase.kde.org/Policies/Kdelibs_Coding_Style</a> </dd>
 <p> &#8220;pim&#8221; kdepim style, see <a rel="nofollow" href="http://pim.kde.org/development/coding-korganizer.php">http://pim.kde.org/development/coding-korganizer.php</a></dl>
 <p> <code>KRAZY_STYLE_OFFSET</code> &#8211; tells the &#8220;style&#8221; checker to check for a basic indentation level, usually a small integer like 2 or 4. This value overrides the offset provided as part of the C++-style (see <code>KRAZY_STYLE_CPPSTYLE</code>). </p>
 <p> <code>KRAZY_STYLE_LINEMAX</code> &#8211; tells the &#8220;style&#8221; checker to check for lines longer than this number of characters. The default is 100 characters.</p>
 <h2>EXIT STATUS</h2>
 <p> In normal operation, krazy2 exits with a status equal to the total number of issues encountered during processing. </p>
 <p> If a command line option was incorrectly provided, krazy2 exits with status=1. </p>
-<p> If krazy2 was envoked with the <code>&#8211;help</code>, <code>&#8211;version</code>, <code>&#8211;list</code>, <code>&#8211;list-types</code>, or <code>&#8211;list-sets</code> options it will exit with status=0.</p>
+<p> If krazy2 was envoked with the <code>--help</code>, <code>--version</code>, <code>--list</code>, <code>--list-types</code>, or <code>--list-sets</code> options it will exit with status=0.</p>
 <h2>COPYRIGHT</h2>
 <p> Copyright (c) 2005-2010 by Allen Winter &lt;winter [at] kde.org&gt; </p>
 <p> This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. </p>

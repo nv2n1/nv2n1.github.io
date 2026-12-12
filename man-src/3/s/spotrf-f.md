@@ -25,7 +25,7 @@ description: "spotrf.f –"
  A = L * L**T, if UPLO = 'L',
  where U is an upper triangular matrix and L is lower triangular.
  This is the block version of the algorithm, calling Level 3 BLAS.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -56,7 +56,7 @@ description: "spotrf.f –"
  &gt; 0: if INFO = i, the leading minor of order i is not
  positive definite, and the factorization could not be
  completed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

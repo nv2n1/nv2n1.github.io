@@ -4,6 +4,7 @@ name: "stdadd_cvstdadd_conststdadd_volatile"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdadd_cvstdadd_conststdadd_volatile/"
+description: "std::add_cv,std::add_const,std::add_volatile - std::add_cv,std::add_const,std::add_volatile"
 ---
 
 std::add_cv,std::add_const,std::add_volatile - std::add_cv,std::add_const,std::add_volatile
@@ -41,14 +42,14 @@ using add_volatile_t = typename add_volatile&lt;T&gt;::type;
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; 
-&nbsp;<wbr>&nbsp;struct add_cv { typedef const volatile T type; }; 
+&nbsp;&nbsp;template&lt; class T &gt; 
+&nbsp;&nbsp;struct add_cv { typedef const volatile T type; }; 
 
  
-&nbsp;<wbr>&nbsp;template&lt; class T&gt; struct add_const { typedef const T type; }; 
+&nbsp;&nbsp;template&lt; class T&gt; struct add_const { typedef const T type; }; 
 
  
-&nbsp;<wbr>&nbsp;template&lt; class T&gt; struct add_volatile { typedef volatile T type; };
+&nbsp;&nbsp;template&lt; class T&gt; struct add_volatile { typedef volatile T type; };
 
 <h2>Example</h2>
 
@@ -84,26 +85,26 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Non-cv 
-&nbsp;<wbr>&nbsp;Const 
-&nbsp;<wbr>&nbsp;Volatile 
-&nbsp;<wbr>&nbsp;Const-volatile
+&nbsp;&nbsp;Non-cv 
+&nbsp;&nbsp;Const 
+&nbsp;&nbsp;Volatile 
+&nbsp;&nbsp;Const-volatile
 
 <h2>See also</h2>
 
 is_const checks if a type is const-qualified 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 is_volatile checks if a type is volatile-qualified 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 remove_cv 
 remove_const 
 remove_volatile removes const or/and volatile specifiers from the given type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 as_const obtains a reference to const to its argument 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++17)</i> 

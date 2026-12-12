@@ -11,12 +11,11 @@ description: "XkbAddGeomColor – Add one color name to an existing keyboard geo
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>XkbColorPtr XkbAddGeomColor</code> <code>(XkbGeometryPtr </code><i>geom</i><code>,</code> <code>char *</code><i>spec</i><code>,</code> <code>unsigned int </code><i>pixel</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; geom</i></dt>
-<dd>
-</dd><dd>geometry to be updated</dd>
+<dd>geometry to be updated</dd>
 <dt><i>&#8211; spec</i></dt>
 <dd>color to be added</dd>
 <dt><i>&#8211; pixel</i></dt>

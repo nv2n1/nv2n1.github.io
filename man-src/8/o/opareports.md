@@ -21,26 +21,22 @@ description: "opareports"
 <dd>List of local HFI ports used to access fabric for counter clear. Default is first active port. The first HFI in the system is 1. The first port on an HFI is 1. </dd>
 <dd>Uses the format hfi:port, for example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0:0 First active port in system. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0:y Port <i>y</i> within system. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>x:0 First active port on HFI <i>x</i>. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>x:y HFI <i>x</i>, port <i>y</i>. </dd>
 </dl>
 </dl>
@@ -48,7 +44,7 @@ description: "opareports"
 <dd>Name of a topology input file to use. The filename may have %P as a marker which is replaced with the hfi:port being operated on, such as 0:0 or 1:2. The default filename is specified by <code>FF_TOPOLOGY_FILE</code> as /etc/sysconfig/opa/topology.%P.xml. If -T NONE is specified, no topology input file is used.</dd>
 <dt>opareport <i>arguments</i></dt>
 <dd>Any of the other opareport arguments. The -h and -X options are not available. Note that the meaning of -p is different for opareports than opareport. When run against multiple fabrics, the -x and -o snapshot options are not available.</dd>
-<dd></dd></dl>
+</dl>
 <p> <code>NOTE:</code> When run against multiple fabrics, the -F option is applied to all fabrics. See <i>opareport</i> for more information.</p>
 <h2>Example</h2>
 <p>opareports opareports -p &#8216;1:1 2:1&#8217;</p>

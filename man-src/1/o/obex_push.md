@@ -21,10 +21,8 @@ description: "obex_push – Push and Receive Files over the Bluetooth OBEX Push 
 <p> If <i>&lt;bdaddr&gt;</i> and <i>&lt;filename&gt;</i> are given, the file will be send to the device specified with <i>&lt;bdaddr&gt;</i>.</p>
 <dl>
 <dt><i>&lt;channel&gt;</i> &#8211; The bluetooth channel to use. Lookup the OBEX Push channel with sdptool browse &lt;bdaddr&gt;.</dt>
-<dd>
-</dd><dt><i>&lt;bdaddr&gt;</i> &#8211; The bluetooth address &lt;bdaddr&gt; of the device to send to.</dt>
-<dd>
-</dd><dt><i>&lt;filename&gt;</i> &#8211; The file to send.</dt>
-<dd></dd></dl>
+<dt><i>&lt;bdaddr&gt;</i> &#8211; The bluetooth address &lt;bdaddr&gt; of the device to send to.</dt>
+<dt><i>&lt;filename&gt;</i> &#8211; The file to send.</dt>
+</dl>
 <h2>AUTHOR</h2>
 <p> Harald Hoyer <i>&lt;harald [at] redhat.com&gt;</i> </p>

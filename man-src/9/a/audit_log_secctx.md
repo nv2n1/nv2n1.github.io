@@ -4,6 +4,7 @@ name: "audit_log_secctx"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-audit_log_secctx/"
+description: "audit_log_secctx - Converts and logs SELinux context"
 ---
 
 audit_log_secctx - Converts and logs SELinux context
@@ -15,7 +16,7 @@ audit_log_secctx - Converts and logs SELinux context
 <h2>Arguments</h2>
 
 <i>ab</i>
-<dl><dd></dd><dd>audit_buffer</dd></dl>
+<dl><dd>audit_buffer</dd></dl>
  
 
  <i>secid</i>

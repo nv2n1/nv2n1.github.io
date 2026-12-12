@@ -4,6 +4,7 @@ name: "deactivate_locked_super"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-deactivate_locked_super/"
+description: "deactivate_locked_super - drop an active reference to superblock"
 ---
 
 deactivate_locked_super - drop an active reference to superblock
@@ -15,7 +16,7 @@ deactivate_locked_super - drop an active reference to superblock
 <h2>Arguments</h2>
 
 <i>s</i>
-<dl><dd></dd><dd>superblock to deactivate</dd></dl>
+<dl><dd>superblock to deactivate</dd></dl>
 
 <h2>Description</h2>
 

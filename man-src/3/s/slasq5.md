@@ -18,17 +18,15 @@ description: "slasq5.f –"
 <p> <code>SLASQ5</code> computes one dqds transform in ping-pong form. Used by sbdsqr and sstegr. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SLASQ5 computes one dqds transform in ping-pong form, one
  version for IEEE machines another for non IEEE machines.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>I0</i> </dd>
+<dd> <i>I0</i> </dd>
 <pre>
           I0 is INTEGER
         First index.
@@ -89,18 +87,16 @@ description: "slasq5.f –"
           IEEE is LOGICAL
         Flag for IEEE or non IEEE arithmetic.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 132 of file slasq5.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

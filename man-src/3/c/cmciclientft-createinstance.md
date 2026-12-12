@@ -12,13 +12,13 @@ description: "CMCIClientFT.createInstance() – Create class instance"
 <pre><code>#include &lt;cmci.h&gt;</code>
 <code>CMPIObjectPath</code><i>*</i>
 <code>CMCIClientFT.createInstance</code><i>(CMCIClient*</i><code>cl,</code>
-<br>
+<br/>
 <code>CMPIObjectPath*</code><i>op,</i>
-<br>
+<br/>
 <code>CMPIInstance*</code><i>inst,</i>
-<br>
+<br/>
 <code>CMPIStatus*</code><i>rc);</i>
-<br></pre>
+<br/></pre>
 <h2>Description</h2>
 <p>Create class instance using <i>op</i> as reference. </p>
 <p> Arguments are the client object pointer <i>cl</i>, ObjectPath object pointer <i>op</i> that contains namespace and classname components, <i>inst</i> is a complete instance object pointer, and <i>rc</i> the CMPI operation status (suppressed when NULL). </p>

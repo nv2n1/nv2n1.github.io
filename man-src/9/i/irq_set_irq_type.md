@@ -13,8 +13,7 @@ description: "irq_set_irq_type – set the irq trigger type for an irq"
 <h2>Arguments</h2>
 <p><i>irq</i></p>
 <dl>
-<dd>
-</dd><dd>irq number</dd></dl>
+<dd>irq number</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>IRQ_TYPE_{LEVEL,EDGE}_* value &#8211; see include/linux/irq.h</dd></dl>

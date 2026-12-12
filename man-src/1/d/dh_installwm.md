@@ -10,7 +10,7 @@ description: "dh_installwm – register a window manager"
 
 <p> dh_installwm &#8211; register a window manager </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_installwm</code> [<i>debhelper options</i>] [<code>-n</code>] [<code>&#8211;priority=</code><i>n</i>] [<i>wm</i> &#8230;]</p>
+<p> <code>dh_installwm</code> [<i>debhelper options</i>] [<code>-n</code>] [<code>--priority=</code><i>n</i>] [<i>wm</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_installwm</code> is a debhelper program that is responsible for generating the <i>postinst</i> and <i>prerm</i> commands that register a window manager with <i>update-alternatives</i>(8). The window manager&#8217;s man page is also registered as a slave symlink (in v6 mode and up). It must be installed in <i>usr/share/man/man1/</i> in the package build directory prior to calling <code>dh_installwm</code>. In compat 9 and earlier, the manpage was optional.</p>
 <h2>FILES</h2>
@@ -19,9 +19,9 @@ description: "dh_installwm – register a window manager"
 <dd> List window manager programs to register.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;priority=</code><i>n</i></dt>
+<dt><code>--priority=</code><i>n</i></dt>
 <dd> Set the priority of the window manager. Default is 20, which is too low for most window managers; see the Debian Policy document for instructions on calculating the correct value.</dd>
-<dt><code>-n</code>, <code>&#8211;no-scripts</code></dt>
+<dt><code>-n</code>, <code>--no-scripts</code></dt>
 <dd> Do not modify <i>postinst</i>/<i>prerm</i> scripts. Turns this command into a no-op.</dd>
 <dt><i>wm</i> &#8230;</dt>
 <dd> Window manager programs to register.</dd></dl>

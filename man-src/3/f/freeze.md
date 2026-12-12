@@ -5,6 +5,7 @@ name: "freeze"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-freeze/"
+description: "QuantLib::LazyObject - Framework for calculation on demand and result caching."
 ---
 
 QuantLib::LazyObject - Framework for calculation on demand and result caching. 
@@ -84,8 +85,7 @@ QuantLib::LazyObject - Framework for calculation on demand and result caching.
 
  <b>Note:</b>
 <dl>
-<dt>
-</dt><dd> Explicit invocation of this method is <b>not</b> necessary if the object registered itself as observer with the structures on which such results depend. It is strongly advised to follow this policy when possible.</dd></dl>
+<dd> Explicit invocation of this method is <b>not</b> necessary if the object registered itself as observer with the structures on which such results depend. It is strongly advised to follow this policy when possible.</dd></dl>
  
 
  
@@ -110,14 +110,12 @@ QuantLib::LazyObject - Framework for calculation on demand and result caching.
 
  <b>Warning</b>
 <dl>
-<dt>
-</dt><dd> Objects cache the results of the previous calculation. Such results will be returned upon later invocations of <i></i><b>calculate</b>. When the results depend on arguments which could change between invocations, the lazy object must register itself as observer of such objects for the calculations to be performed again when they change.</dd></dl>
+<dd> Objects cache the results of the previous calculation. Such results will be returned upon later invocations of <i></i><b>calculate</b>. When the results depend on arguments which could change between invocations, the lazy object must register itself as observer of such objects for the calculations to be performed again when they change.</dd></dl>
  
 
  <b>Warning</b>
 <dl>
-<dt>
-</dt><dd> Should this method be redefined in derived classes, <b>LazyObject::calculate()</b> should be called in the overriding method.</dd></dl>
+<dd> Should this method be redefined in derived classes, <b>LazyObject::calculate()</b> should be called in the overriding method.</dd></dl>
  
 
  

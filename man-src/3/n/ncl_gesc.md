@@ -4,6 +4,7 @@ name: "ncl_gesc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gesc/"
+description: "GESC (Escape) - provides a standard way of implementing nonstandard GKS features. NCAR GKS has only two user-accessible escape functions defined: one for..."
 ---
 
 GESC (Escape) - provides a standard way of implementing nonstandard GKS features. NCAR GKS has only two user-accessible escape functions defined: one for changing the name of a metafile and another for pausing in an X window.

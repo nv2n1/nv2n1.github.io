@@ -4,6 +4,7 @@ name: "dev_get_phys_port_id"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_get_phys_port_id/"
+description: "dev_get_phys_port_id - Get device physical port ID"
 ---
 
 dev_get_phys_port_id - Get device physical port ID
@@ -15,7 +16,7 @@ dev_get_phys_port_id - Get device physical port ID
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
  
 
  <i>ppid</i>

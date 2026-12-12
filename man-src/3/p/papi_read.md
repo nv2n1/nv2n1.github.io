@@ -14,7 +14,7 @@ description: "PAPI_read –"
 <p><code>C Interface:</code></p>
 <dl COMPACT>
 <dd>#include &lt;<code>papi.h</code>&gt; </dd>
-<p>&nbsp;<wbr>int&nbsp;<wbr><code>PAPI_read(int&nbsp;<wbr>&nbsp;<wbr>EventSet, long_long&nbsp;<wbr>*&nbsp;<wbr>values&nbsp;<wbr>)</code>;</dl>
+<p>&nbsp;int&nbsp;<code>PAPI_read(int&nbsp;&nbsp;EventSet, long_long&nbsp;*&nbsp;values&nbsp;)</code>;</dl>
 <p> <code>PAPI_read()</code> copies the counters of the indicated event set into the provided array. </p>
 <p> The counters continue counting after the read. </p>
 <p> Note the differences between <code>PAPI_read()</code> and <code>PAPI_accum()</code>, specifically that <code>PAPI_accum()</code> resets the values array to zero. </p>

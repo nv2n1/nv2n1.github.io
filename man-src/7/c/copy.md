@@ -122,7 +122,7 @@ COPY { <i>tablename</i> [ ( <i>column</i> [, ...] ) ] | ( <i>query</i> ) }
 <dd> <p> 32-bit integer bit mask to denote important aspects of the file format. Bits are numbered from 0 (LSB) to 31 (MSB). Note that this field is stored in network byte order (most significant byte first), as are all the integer fields used in the file format. Bits 16-31 are reserved to denote critical file format issues; a reader should abort if it finds an unexpected bit set in this range. Bits 0-15 are reserved to signal backwards-compatible format issues; a reader should simply ignore any unexpected bits set in this range. Currently only one flag bit is defined, and the rest must be zero: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>Bit 16</code></dt>
 <dd> <p> if 1, OIDs are included in the data; if 0, not </p>

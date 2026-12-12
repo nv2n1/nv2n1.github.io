@@ -4,6 +4,7 @@ name: "ncl_gflas1"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gflas1/"
+description: "GFLAS1 - Initiates storage of plotting instructions into a disk file. Instructions subsequent to GFLAS1, but prior to a GFLAS2 call, will be stored on disk..."
 ---
 
 GFLAS1 - Initiates storage of plotting instructions into a disk file. Instructions subsequent to GFLAS1, but prior to a GFLAS2 call, will be stored on disk rather than inserted into the output metafile. 

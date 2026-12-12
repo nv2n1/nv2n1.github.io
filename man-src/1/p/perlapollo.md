@@ -5,6 +5,7 @@ name: "perlapollo"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlapollo/"
+description: "README.apollo - Perl version 5 on Apollo DomainOS"
 ---
 
 README.apollo - Perl version 5 on Apollo DomainOS 

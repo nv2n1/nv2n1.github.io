@@ -12,23 +12,21 @@ description: "grotty – groff driver for typewriter-like devices"
 <h2>SYNOPSIS</h2>
 <p> [ <code>-bBcdfhioruUv</code> ] [ <code>-F </code><i>dir</i> ] [<i>file</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
-<p> <code>grotty</code> translates the output of GNU <code>troff</code> into a form suitable for typewriter-like devices. Normally <code>grotty</code> should be invoked by using the <code>groff</code> command with a <code>-Tascii</code>, <code>-Tlatin1</code> or <code>-Tutf8</code> option on ASCII based systems, and with <code>-Tcp1047</code> and <code>-Tutf8</code> on EBCDIC based hosts. If no files are given, <code>grotty</code> reads the standard input. A filename of <code>&#8211;</code> also causes <code>grotty</code> to read the standard input. Output is written to the standard output. </p>
+<p> <code>grotty</code> translates the output of GNU <code>troff</code> into a form suitable for typewriter-like devices. Normally <code>grotty</code> should be invoked by using the <code>groff</code> command with a <code>-Tascii</code>, <code>-Tlatin1</code> or <code>-Tutf8</code> option on ASCII based systems, and with <code>-Tcp1047</code> and <code>-Tutf8</code> on EBCDIC based hosts. If no files are given, <code>grotty</code> reads the standard input. A filename of <code>--</code> also causes <code>grotty</code> to read the standard input. Output is written to the standard output. </p>
 <p> By default, <code>grotty</code> emits SGR escape sequences (from ISO 6429, also called ANSI color escapes) to change text attributes (bold, italic, colors). This makes it possible to have eight different background and foreground colors; additionally, bold and italic attributes can be used at the same time (by using the BI font). </p>
 <p> The following colors are defined in <code>tty.tmac</code>: black, white, red, green, blue, yellow, magenta, cyan. Unknown colors are mapped to the default color (which is dependent on the settings of the terminal; in most cases, this is black for the foreground and white for the background). </p>
 <p> Use the <code>-c</code> switch to revert to the old behaviour, printing a bold character <i>c</i> with the sequence &#8220;<i>c</i> BACKSPACE <i>c</i>&#8221; and an italic character <i>c</i> by the sequence &#8220;<code>_</code> BACKSPACE <i>c</i>&#8220;. At the same time, color output is disabled. The same effect can be achieved by setting either the <i>GROFF_NO_SGR</i> environment variable or using the &#8216;sgr&#8217; X command (see below). </p>
 <p> (Debian-specific: The old behaviour is the default when using the <code>man</code> and <code>mdoc</code> macro packages, because most pagers either fail to cope with SGR escape sequences or need special options to do so. SGR output can be re-enabled permanently by editing <i>/etc/groff/man.local</i> and <i>/etc/groff/mdoc.local</i>, or temporarily by setting the <i>GROFF_SGR</i> environment variable to something non-empty.) </p>
 <p> For SGR support, it is necessary to use the <code>-R</code> option of <code><a href="/docs/linux/man/1-less/">less</a></code>(1) to disable the interpretation of <code>grotty</code>&#8216;s old output format. Consequently, all programs which use <code>less</code> as the pager program have to pass this option to it. For <code><a href="/docs/linux/man/1-man/">man</a></code>(1) in particular, either add <code>-R</code> to the <i>PAGER</i> environment variable, e.g.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>PAGER=/usr/bin/less -R</code><br/>
  <code>export PAGER</code></dd></dl>
 <p> or use the <code>-P</code> option of <code>man</code> to set the pager executable and its options, or modify the configuration file of <code>man</code> in a similar fashion. Note that with some <code><a href="/docs/linux/man/1-man/">man</a></code>(1) versions, you have to use the <i>MANPAGER</i> environment variable instead. </p>
 <p> <code>grotty</code>&#8216;s old output format can be displayed on a terminal by piping through <code><a href="/docs/linux/man/1-ul/">ul</a></code>(1). Pagers such as <code><a href="/docs/linux/man/1-more/">more</a></code>(1) or <code><a href="/docs/linux/man/1-less/">less</a></code>(1) are also able to display these sequences. Use either <code>-B</code> or <code>-U</code> when piping into <code><a href="/docs/linux/man/1-less/">less</a></code>(1); use <code>-b</code> when piping into <code><a href="/docs/linux/man/1-more/">more</a></code>(1). There is no need to filter the output through <code><a href="/docs/linux/man/1-col/">col</a></code>(1) since <code>grotty</code> never outputs reverse line feeds. </p>
 <p> The font description file may contain a command</p>
 <dl>
-<dt>
-</dt><dd> <code>internalname&nbsp;</code><i>n</i></dd></dl>
+<dd> <code>internalname&nbsp;</code><i>n</i></dd></dl>
 <p> where <i>n</i> is a decimal integer. If the 01 bit in <i>n</i> is set, then the font is treated as an italic font; if the 02 bit is set, then it is treated as a bold font. The code field in the font description field gives the code which is used to output the character. This code can also be used in the <code>\N</code> escape sequence in <code>troff</code>. </p>
 <p> If the <i>DESC</i> file contains the keyword <code>unicode</code>, <code>grotty</code> emits Unicode characters in UTF-8 encoding. Otherwise, it emits characters in a single-byte encoding depending on the data in the font description files. See the <code><a href="/docs/linux/man/5-groff_font/">groff_font</a></code>(5) man page for more details.</p>
 <h2>OPTIONS</h2>
@@ -41,7 +39,7 @@ description: "grotty – groff driver for typewriter-like devices"
 <dt><code>-c</code></dt>
 <dd> Use <code>grotty</code>&#8216;s old output format (see above). This also disables color output. (Debian-specific: This option is enabled by default when using the <code>man</code> and <code>mdoc</code> macro packages. It can be disabled by default permanently by editing <i>/etc/groff/man.local</i> and <i>/etc/groff/mdoc.local</i>, or temporarily by setting the <i>GROFF_SGR</i> environment variable to something non-empty.)</dd>
 <dt><code>-d</code></dt>
-<dd> Ignore all <code>\D</code> commands. Without this <code>grotty</code> renders <code>\D&#8217;l&#8230;&#8217;</code> commands that have at least one zero argument (and so are either horizontal or vertical) using <code>&#8211;</code>, <code>|</code>, and <code>+</code> characters. In a similar way, <code>grotty</code> handles <code>\D&#8217;p&#8230;&#8217;</code> commands which consist entirely of horizontal and vertical lines.</dd>
+<dd> Ignore all <code>\D</code> commands. Without this <code>grotty</code> renders <code>\D&#8217;l&#8230;&#8217;</code> commands that have at least one zero argument (and so are either horizontal or vertical) using <code>--</code>, <code>|</code>, and <code>+</code> characters. In a similar way, <code>grotty</code> handles <code>\D&#8217;p&#8230;&#8217;</code> commands which consist entirely of horizontal and vertical lines.</dd>
 <dt><code>-f</code></dt>
 <dd> Use form feeds in the output. A form feed is output at the end of each page that has no output on its last line.</dd>
 <dt><code>-F</code><i>dir</i></dt>

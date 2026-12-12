@@ -388,8 +388,7 @@ set | add | del key[[type] value]
 <p> <code>[lang=</code><i>language-code</i> ]<i>text</i> </p>
 <p> <code>x-default</code> is used by default if the value doesn&#8217;t start with a language qualifier.</p>
 <dt>An additional command is available to register XMP namespaces:</dt>
-<dd>
-</dd><dt>
+<dt>
 <pre>
 </dt><dd><code>reg</code> <i>prefix</i> <i>namespace</i>
 </pre>

@@ -15,11 +15,11 @@ description: "git-branches-rename – Batch renames branches with a matching pre
 <p> Batch renames branches with a matching prefix to another prefix.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>,<code>&nbsp;<wbr>&#8211;help</code></dt>
+<dt><code>-h</code>,<code>&nbsp;--help</code></dt>
 <dd> show usage information.</dd>
-<dt><code>-v</code>,<code>&nbsp;<wbr>&#8211;verbose</code></dt>
+<dt><code>-v</code>,<code>&nbsp;--verbose</code></dt>
 <dd> print more details about what is being done.</dd>
-<dt><code>-n</code>,<code>&nbsp;<wbr>&#8211;dry-run</code></dt>
+<dt><code>-n</code>,<code>&nbsp;--dry-run</code></dt>
 <dd> do not actually rename the branches.</dd>
 <dt><i>BRANCH_PREFIX</i></dt>
 <dd> a prefix that matches the start of branch names.</dd>

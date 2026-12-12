@@ -4,6 +4,7 @@ name: "stdstrstreamstrstream"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstrstreamstrstream/"
+description: "std::strstream::~strstream - std::strstream::~strstream"
 ---
 
 std::strstream::~strstream - std::strstream::~strstream
@@ -50,6 +51,6 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;1.23 
-&nbsp;<wbr>&nbsp;1.23 
-&nbsp;<wbr>&nbsp;1.23
+&nbsp;&nbsp;1.23 
+&nbsp;&nbsp;1.23 
+&nbsp;&nbsp;1.23

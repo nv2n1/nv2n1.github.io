@@ -22,8 +22,7 @@ description: "XmMessageBoxGetChild — A MessageBox function that is used to acc
 <dt><i>child</i></dt>
 <dd>Specifies a component within the MessageBox. The following are legal values for this parameter:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmDIALOG_CANCEL_BUTTON</code></dd>
 <dt> &bull;</dt>

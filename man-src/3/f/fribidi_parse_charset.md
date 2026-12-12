@@ -5,6 +5,7 @@ name: "fribidi_parse_charset"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fribidi_parse_charset/"
+description: "fribidi_parse_charset - parse character set name"
 ---
 
 fribidi_parse_charset - parse character set name 

@@ -10,7 +10,7 @@ description: "psmask – Use data tables to clip or mask map areas with no cover
 
 <p> psmask &#8211; Use data tables to clip or mask map areas with no coverage</p>
 <h2>SYNOPSIS</h2>
-<p> <code>psmask</code> [ <i>table</i> ] <i>increment</i> <i>parameters</i> <i>region</i> [ [<code>p</code>|<code>s</code>]<i>parameters</i> ] [ <i>dumpfile</i> ] [ [<code>l</code>|<code>r</code>] ] [ <i>fill</i> ] [ <code>z</code>|<code>Z</code><i>parameters</i> ] [ ] [ [<code>+</code>|<code>&#8211;</code>]<i>nodegrid</i> ] [ ] [ ] [ ] [ <i>cut</i> ] [ <i>search_radius</i>[<i>unit</i>] ] [ ] [ [<i>just</i>/<i>dx</i>/<i>dy</i>/][<code>c</code>|<i>label</i>] ] [ [<i>level</i>] ] [ <i>x_offset</i> ] [ <i>y_offset</i> ] [ <code>-bi</code><i>&lt;binary&gt;</i> ] [ <code>-c</code><i>copies</i> ] [ <code>-di</code><i>&lt;nodata&gt;</i> ] [ <code>-h</code><i>&lt;headers&gt;</i> ] [ <code>-i</code><i>&lt;flags&gt;</i> ] [ <code>-p</code><i>&lt;flags&gt;</i> ] [ <code>-r</code> ] [ <code>-t</code><i>&lt;transp&gt;</i> ] [ <code>-:</code>[<code>i</code>|<code>o</code>] ] </p>
+<p> <code>psmask</code> [ <i>table</i> ] <i>increment</i> <i>parameters</i> <i>region</i> [ [<code>p</code>|<code>s</code>]<i>parameters</i> ] [ <i>dumpfile</i> ] [ [<code>l</code>|<code>r</code>] ] [ <i>fill</i> ] [ <code>z</code>|<code>Z</code><i>parameters</i> ] [ ] [ [<code>+</code>|<code>--</code>]<i>nodegrid</i> ] [ ] [ ] [ ] [ <i>cut</i> ] [ <i>search_radius</i>[<i>unit</i>] ] [ ] [ [<i>just</i>/<i>dx</i>/<i>dy</i>/][<code>c</code>|<i>label</i>] ] [ [<i>level</i>] ] [ <i>x_offset</i> ] [ <i>y_offset</i> ] [ <code>-bi</code><i>&lt;binary&gt;</i> ] [ <code>-c</code><i>copies</i> ] [ <code>-di</code><i>&lt;nodata&gt;</i> ] [ <code>-h</code><i>&lt;headers&gt;</i> ] [ <code>-i</code><i>&lt;flags&gt;</i> ] [ <code>-p</code><i>&lt;flags&gt;</i> ] [ <code>-r</code> ] [ <code>-t</code><i>&lt;transp&gt;</i> ] [ <code>-:</code>[<code>i</code>|<code>o</code>] ] </p>
 <p> <code>psmask</code> <code>-C</code> [ <code>-K</code> ] [ <code>-O</code> ] </p>
 <p> <code>Note:</code> No space is allowed between the option flag and the associated arguments.</p>
 <h2>DESCRIPTION</h2>
@@ -42,7 +42,7 @@ description: "psmask – Use data tables to clip or mask map areas with no cover
 <dd> Set z-axis scaling; same syntax as <code>-Jx</code>.</dd>
 <dt><code>-K</code> <i>(more &#8230;)</i></dt>
 <dd> Do not finalize the PostScript plot.</dd>
-<dt><code>-L</code>[<code>+</code>|<code>&#8211;</code>]<i>nodegrid</i></dt>
+<dt><code>-L</code>[<code>+</code>|<code>--</code>]<i>nodegrid</i></dt>
 <dd> Save the internal grid with ones (data constraint) and zeros (no data) to the named <i>nodegrid</i> [no grid saved]. Use <code>L+</code> to convert the no data flags to NaNs before writing the grid, while <code>L-</code> will instead convert the data flags to NaNs.</dd>
 <dt><code>-N</code></dt>
 <dd> Invert the sense of the test, i.e., clip regions where there is data coverage.</dd>
@@ -81,18 +81,18 @@ description: "psmask – Use data tables to clip or mask map areas with no cover
 <dd> Set PDF transparency level in percent.</dd>
 <dt><code>-:</code>[<code>i</code>|<code>o</code>] <i>(more &#8230;)</i></dt>
 <dd> Swap 1st and 2nd column on input and/or output.</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>UNITS</h2>
-<p> For map distance unit, append <i>unit</i> <code>d</code> for arc degree, <code>m</code> for arc minute, and <code>s</code> for arc second, or <code>e</code> for meter [Default], <code>f</code> for foot, <code>k</code> for km, <code>M</code> for statute mile, <code>n</code> for nautical mile, and <code>u</code> for US survey foot. By default we compute such distances using a spherical approximation with great circles. Prepend <code>&#8211;</code> to a distance (or the unit is no distance is given) to perform &quot;Flat Earth&quot; calculations (quicker but less accurate) or prepend <code>+</code> to perform exact geodesic calculations (slower but more accurate).</p>
+<p> For map distance unit, append <i>unit</i> <code>d</code> for arc degree, <code>m</code> for arc minute, and <code>s</code> for arc second, or <code>e</code> for meter [Default], <code>f</code> for foot, <code>k</code> for km, <code>M</code> for statute mile, <code>n</code> for nautical mile, and <code>u</code> for US survey foot. By default we compute such distances using a spherical approximation with great circles. Prepend <code>--</code> to a distance (or the unit is no distance is given) to perform &quot;Flat Earth&quot; calculations (quicker but less accurate) or prepend <code>+</code> to perform exact geodesic calculations (slower but more accurate).</p>
 <h2>EXAMPLES</h2>
 <p> To make an overlay PostScript file that will mask out the regions of a contour map where there is no control data using clip polygons, use: </p>
 <pre>

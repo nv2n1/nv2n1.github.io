@@ -5,6 +5,7 @@ name: "podtoc"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-podtoc/"
+description: "podtoc - show outline of pods"
 ---
 
 podtoc - show outline of pods 

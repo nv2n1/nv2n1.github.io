@@ -10,12 +10,12 @@ description: "paris-traceroute – print the IP-level routes between two Interne
 <p>paris-traceroute &#8211; print the IP-level routes between two Internet hosts.</p>
 <h2>Synopsis</h2>
 <p><code>paris-traceroute</code> [ <code>-fhilnqvV</code> ] [ <code>-b</code> <i>initial_id</i> ] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>-d</code> <i>dest_port</i> ] [ <code>-a</code> <i>algorithm</i> ] [ <code>-f</code> <i>first_ttl</i> ] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>-L</code> <i>packetlen</i> ] [ <code>-m</code> <i>max_ttl</i> ] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>-M</code> <i>max_missing_hops</i> ] [ <code>-p</code> <i>protocol</i> ] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>-q</code> <i>nqueries</i> ] [ <code>-s</code> <i>source_port</i> ] [ <code>-t</code> <i>tos</i> ] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>-T</code> <i>delaymsecs</i> ] [ <code>-w</code> <i>waittime</i> ] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> <i>host</i></p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-d</code> <i>dest_port</i> ] [ <code>-a</code> <i>algorithm</i> ] [ <code>-f</code> <i>first_ttl</i> ] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-L</code> <i>packetlen</i> ] [ <code>-m</code> <i>max_ttl</i> ] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-M</code> <i>max_missing_hops</i> ] [ <code>-p</code> <i>protocol</i> ] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-q</code> <i>nqueries</i> ] [ <code>-s</code> <i>source_port</i> ] [ <code>-t</code> <i>tos</i> ] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-T</code> <i>delaymsecs</i> ] [ <code>-w</code> <i>waittime</i> ] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i>host</i></p>
 <h2>Description</h2>
 <p>Paris traceroute is a new version of the well-known network diagnosis tool. It addresses problems caused by load balancers with the initial <i><a href="/docs/linux/man/8-traceroute/">traceroute</a></i>(8) implementation. By controlling the flow identifier of the probes, it is able to follow accurate paths in networks with load balancers. It is also able to find all the load balanced paths to the destination. Finally, it enriches its output with information extracted from the received packets, allowing a more precise analysis of the discovered paths. Options are:</p>
 <dl>

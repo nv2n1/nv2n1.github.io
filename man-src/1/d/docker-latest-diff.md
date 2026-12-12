@@ -10,17 +10,16 @@ description: "docker-diff – Inspect changes on a container's filesystem"
 
 <p> docker-diff &#8211; Inspect changes on a container&#8217;s filesystem </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker diff</code> [<code>&#8211;help</code>] CONTAINER </p>
+<p> <code>docker diff</code> [<code>--help</code>] CONTAINER </p>
 <h2>DESCRIPTION</h2>
-<p> Inspect changes on a container&#8217;s filesystem. You can use the full or shortened container ID or the container name set using <code>docker run &#8211;name</code> option. </p>
+<p> Inspect changes on a container&#8217;s filesystem. You can use the full or shortened container ID or the container name set using <code>docker run --name</code> option. </p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Print usage statement </p>
+<p> <code>--help</code><br/>
+&nbsp;&nbsp;Print usage statement </p>
 <h2>EXAMPLES</h2>
 <p> Inspect the changes to on a nginx container: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # docker diff 1fdfd1f54c1b
 C /dev

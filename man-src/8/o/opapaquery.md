@@ -41,8 +41,7 @@ description: "opapaquery"
 <dd>Select bits for clrPortCounters. 0 is least significant (rightmost).</dd>
 <dd>clrPortCounters bit descriptions listed in the order &quot;mask &#8211; bit &#8211; location&quot;:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>0x80000000 &#8211; 31 &#8211; Transmit Data </dd>
 <dt>&bull;</dt>
@@ -102,8 +101,7 @@ description: "opapaquery"
 <dd>Select bits for clrVfPortCounters. 0 is least significant (rightmost).</dd>
 <dd>clrVfPortCounters bit descriptions listed in the order &quot;mask &#8211; bit &#8211; location&quot;:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>0x80000000 &#8211; 31 &#8211; VLXmitData </dd>
 <dt>&bull;</dt>
@@ -138,57 +136,48 @@ description: "opapaquery"
 </dl>
 <dt>-f/&#8211;focus <i>focus</i></dt>
 <dd>Focus select value for getting <i>focus</i> ports. </dd>
-<dd>&nbsp;<wbr><i>focus</i>&nbsp;<wbr>select values:</dd>
+<dd>&nbsp;<i>focus</i>&nbsp;select values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>utilhigh Sorted by utilization &#8211; highest first. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>pktrate Sorted by packet rate &#8211; highest first. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>utillow Sorted by utilization &#8211; lowest first. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>integrity Sorted by integrity errors &#8211; highest first. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>congestion Sorted by congestion errors &#8211; highest first. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>smacongestion Sorted by SMA congestion errors &#8211; highest first. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>bubbles Sorted by bubble errors &#8211; highest first.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>security Sorted by security errors &#8211; highest first. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>routing Sorted by routing errors &#8211; highest first. </dd>
 </dl>
 </dl>
@@ -207,8 +196,7 @@ description: "opapaquery"
 <dt>-V/&#8211;vfName <i>vfName</i></dt>
 <dd>VF name for vfInfo query. </dd>
 <dt><code>-h and -p options permit a variety of selections:</code></dt>
-<dd>
-</dd><dt>-h 0</dt>
+<dt>-h 0</dt>
 <dd>First active port in system (default). </dd>
 <dt>-h 0 -p 0</dt>
 <dd>First active port in system. </dd>

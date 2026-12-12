@@ -13,8 +13,7 @@ description: "jbd2_journal_check_available_features – Check feature set in jou
 <h2>Arguments</h2>
 <p><i>journal</i></p>
 <dl>
-<dd>
-</dd><dd>Journal to check.</dd></dl>
+<dd>Journal to check.</dd></dl>
 <p> <i>compat</i></p>
 <dl>
 <dd>bitmask of compatible features</dd></dl>

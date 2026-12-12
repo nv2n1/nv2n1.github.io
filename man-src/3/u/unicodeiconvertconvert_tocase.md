@@ -24,7 +24,7 @@ std::string unicode::iconvert::convert_tocase(const std::string &amp;text, const
 <h2>Notes</h2>
 <dl>
 <dt> 1.</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> <code>iconv</code>(3)</dd>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> <code>iconv</code>(3)</dd>
 <dl>
 <dd><a rel="nofollow" href="http://manpages.courier-mta.org/htmlman3/iconv.3.html">http://manpages.courier-mta.org/htmlman3/iconv.3.html</a></dd></dl>
 </dl>

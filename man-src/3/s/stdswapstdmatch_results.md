@@ -4,6 +4,7 @@ name: "stdswapstdmatch_results"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswapstdmatch_results/"
+description: "std::swap(std::match_results) - std::swap(std::match_results)"
 ---
 
 std::swap(std::match_results) - std::swap(std::match_results)
@@ -38,5 +39,5 @@ Alloc must meet the requirements of Allocator.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps the contents 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps the contents 
 swap <i>(public member function)</i> 

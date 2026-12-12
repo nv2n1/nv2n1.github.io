@@ -10,7 +10,7 @@ description: "winbindd – Name Service Switch daemon for resolving names from N
 <p>winbindd &#8211; Name Service Switch daemon for resolving names from NT servers</p>
 <h2>Synopsis</h2>
 <dl>
-<dd>winbindd [-D|&#8211;daemon] [-F|&#8211;foreground] [-S|&#8211;stdout] [-i|&#8211;interactive] [-d&nbsp;<wbr>&lt;debug level&gt;] [-s&nbsp;<wbr>&lt;smb config file&gt;] [-n|&#8211;no-caching] [&#8211;no-process-group]</dd></dl>
+<dd>winbindd [-D|&#8211;daemon] [-F|&#8211;foreground] [-S|&#8211;stdout] [-i|&#8211;interactive] [-d&nbsp;&lt;debug level&gt;] [-s&nbsp;&lt;smb config file&gt;] [-n|&#8211;no-caching] [&#8211;no-process-group]</dd></dl>
 <h2>Description</h2>
 <p>This program is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
 <p> winbindd is a daemon that provides a number of services to the Name Service Switch capability found in most modern C libraries, to arbitrary applications via PAM and ntlm_auth and to Samba itself. </p>

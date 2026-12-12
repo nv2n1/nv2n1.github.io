@@ -13,14 +13,12 @@ description: "mpmetis – Partitions a mesh into a specified number of parts."
 <p> <code>mpmetis</code> [<i>options</i>] <i>meshfile nparts</i></p>
 <h2>DESCRIPTION</h2>
 <dl>
-<dt>
-</dt><dd> Required parameters</dd>
+<dd> Required parameters</dd>
 <dt>meshfile</dt>
 <dd> Stores the mesh to be partitioned.</dd>
 <dt>nparts</dt>
 <dd> The number of partitions to split the mesh.</dd>
-<dt>
-</dt><dd> Optional parameters</dd>
+<dd> Optional parameters</dd>
 <dt> <code>-gtype</code>=<i>string</i></dt>
 <dd>Specifies the graph to be used for computing the partitioning The possible values are:</dd>
 <dt>dual</dt>

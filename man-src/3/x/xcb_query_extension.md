@@ -26,7 +26,7 @@ Request function
 } <code>xcb_query_extension_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_query_extension_reply_t *<code>xcb_query_extension_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_query_extension_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);
+<dd>xcb_query_extension_reply_t *<code>xcb_query_extension_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_query_extension_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);
 </dd></dl>
 <h2>Request Arguments</h2>
 <dl>

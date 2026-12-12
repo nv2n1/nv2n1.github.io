@@ -5,6 +5,7 @@ name: "soldumper"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-soldumper/"
+description: "soldumper - Gnash Local Shared Object (LSO) File Dumper"
 ---
 
 soldumper - Gnash Local Shared Object (LSO) File Dumper

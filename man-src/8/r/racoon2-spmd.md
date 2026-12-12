@@ -14,20 +14,19 @@ description: "spmd – Manages IPsec Security Policy for racoon2"
 <p><code>spmd</code> manages IPsec Security Policy for racoon2 key management daemons(ikev2, kinkd). And behaves as a local DNS proxy server if you set on in racoon2 configuration file.</p>
 <dl>
 <dt>The following options are available:</dt>
-<dd>
-</dd><dt><code>-V | &#8211;version</code></dt>
+<dt><code>-V | --version</code></dt>
 <dd>Show spmd version.</dd>
-<dt><code>-f | &#8211;config-file [FILE]</code></dt>
+<dt><code>-f | --config-file [FILE]</code></dt>
 <dd>Specify racoon2 configuration file name <code>FILE</code>.</dd>
-<dt><code>-d | &#8211;debug</code></dt>
+<dt><code>-d | --debug</code></dt>
 <dd>Increase debug level.</dd>
-<dt><code>-D | &#8211;DEBUG [1-3]</code></dt>
+<dt><code>-D | --DEBUG [1-3]</code></dt>
 <dd>Specify debug level directly (recommend &#8216;5&#8217;).</dd>
-<dt><code>-F | &#8211;foreground</code></dt>
+<dt><code>-F | --foreground</code></dt>
 <dd>Run foreground.</dd>
-<dt><code>-k | &#8211;kill</code></dt>
+<dt><code>-k | --kill</code></dt>
 <dd>Kill running spmd.</dd>
-<dt><code>-h | &#8211;help</code></dt>
+<dt><code>-h | --help</code></dt>
 <dd>Show help message.</dd></dl>
 <h2>Files</h2>
 <p><i>racoon2.conf</i> <i>/var/run/spmd.pid</i></p>

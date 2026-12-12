@@ -4,6 +4,7 @@ name: "stdmultiplies"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmultiplies/"
+description: "std::multiplies<void> - std::multiplies<void>"
 ---
 
 std::multiplies&lt;void&gt; - std::multiplies&lt;void&gt;
@@ -23,7 +24,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the product of two arguments 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the product of two arguments 
 operator() <i>(public member function)</i> 
 
  

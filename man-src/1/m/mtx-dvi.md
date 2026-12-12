@@ -10,12 +10,12 @@ description: "mtx-dvi – ConTeXt DVI Helpers"
 
 <p>&nbsp;mtx-dvi &#8211; ConTeXt DVI Helpers </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script dvi [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script dvi [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>ConTeXt DVI Helpers</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd> list dvi commands</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

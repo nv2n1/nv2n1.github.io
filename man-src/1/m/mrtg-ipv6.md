@@ -13,7 +13,7 @@ description: "mrtg-ipv6 – IPv6 support in MRTG"
 <p> MRTG and cfgmaker support SNMP over IPv6. IPv6 targets can be specified by hostname or IPv6 address, and if the required libraries are present (see below), queries will use IPv6.</p>
 <h2>USAGE</h2>
 <h3>Enabling IPv6</h3>
-<p> IPv6 is currently disabled by default and must be explicitly enabled. In MRTG this is done by turning on the <code>EnableIPv6</code> global option in the configuration file. In cfgmaker, it is enabled with the <code>&#8211;enable-ipv6</code> command-line option. </p>
+<p> IPv6 is currently disabled by default and must be explicitly enabled. In MRTG this is done by turning on the <code>EnableIPv6</code> global option in the configuration file. In cfgmaker, it is enabled with the <code>--enable-ipv6</code> command-line option. </p>
 <p> If IPv6 is disabled, MRTG and cfgmaker should behave in exactly the same way as previous versions. So the addition of IPv6 support should have no effect on existing MRTG setups unless IPv6 is enabled. </p>
 <p> IPv6 support requires the Socket6 and INET6 libraries (see below). If MRTG can&#8217;t find them, IPv6 is disabled.</p>
 <h3>Specifying IPv6 targets</h3>

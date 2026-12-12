@@ -13,8 +13,7 @@ description: "pci_free_irq_vectors – free previously allocated IRQs for a devi
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>PCI device to operate on</dd></dl>
+<dd>PCI device to operate on</dd></dl>
 <h2>Description</h2>
 <p>Undoes the allocations and enabling in <code>pci_alloc_irq_vectors</code>.</p>
 <h2>Copyright</h2>

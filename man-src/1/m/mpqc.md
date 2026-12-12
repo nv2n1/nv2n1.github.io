@@ -235,7 +235,7 @@ molecule: (angstrom)
     H    0.745   0.000   0.754
     H    0.745   0.000  -0.754
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Comments begin with a % and continue to the end of the line. Basis set names containing special characters, such as a space or parentheses, must be quoted inside a pair of double quotes. The accepted keywords are: </p>
 <dl>
 <dt>molecule</dt>
@@ -298,17 +298,12 @@ molecule: (angstrom)
 <dt>grid</dt>
 <dd> Specifies the grid to be used for numerical integrations. The following values can be given:</dd>
 <dt>xcoarse</dt>
-<dd>
-</dd><dt>coarse</dt>
-<dd>
-</dd><dt>medium</dt>
-<dd>
-</dd><dt>fine</dt>
-<dd>
-</dd><dt>xfine</dt>
-<dd>
-</dd><dt>ultrafine</dt>
-<dd></dd></dl>
+<dt>coarse</dt>
+<dt>medium</dt>
+<dt>fine</dt>
+<dt>xfine</dt>
+<dt>ultrafine</dt>
+</dl>
 <dl>
 <dt>xc</dt>
 <dd> Specifies the exchange-correlation functional. There is no default. See the table in the StdDenFunctional class documentation for the possible values.</dd></dl>
@@ -465,27 +460,27 @@ molecule: (angstrom)
                                                                                                                                                                                                                                                            : (molecule = $<br/>
                                                                                                                                                                                                                                                               : molecule basis = $<br/>
                                                                                                                                                                                                                                                               : basis))</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> We start with a descriptive comment. Comments begin with a %. Everything from the % to the end of the line is ignored. </p>
 <pre>
 % This input does a Hartree-Fock calculation on water.
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Now lets set up a Molecule object. The name of the object comes first, it is molecule. Then, in angle brackets, comes the type of the molecule, which is the class Molecule. The keyword and class name are followed by a : and then several pieces of input grouped between a pair of matching parentheses. These parentheses contain the information that will be given to Molecule KeyVal constructor. </p>
 <pre>
 molecule&lt;Molecule&gt;: (
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> The point group of the molecule is needed. This is done by assigning symmetry to a case insensitive Schoenflies symbol that is used to initialize a PointGroup object. An Abelian point group should be used. </p>
 <pre>
   symmetry = C2V
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> The default unit for the Cartesian coordinates is Bohr. You can specify other units by assigned unit to a string that will be used to initialize a Units object. </p>
 <pre>
   unit = angstrom
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Finally, the atoms and coordinates are given. This can be given in the shorthand table syntax shown below. The headings of the table are the keywords between the first pair of brackets. These are followed by an = and another pair of brackets that contain the data. The first datum is assigned to the first element of the array that corresponds to the first heading, atom. The second datum is assigned to the first element of the array associated with the second heading, geometry, and so on. Here the second datum is actually a vector: the x, y and z coordinates of the first atom. </p>
 <p>  { atoms                       geometry                   } = {<br/>
     O     [     0.00000000     0.00000000     0.37000000 ]<br/>
@@ -493,7 +488,7 @@ molecule&lt;Molecule&gt;: (
     H     [    -0.78000000     0.00000000    -0.18000000 ]<br/>
   }<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Next, a basis set object is given. </p>
 <pre>
 basis&lt;GaussianBasisSet&gt;: (
@@ -501,34 +496,34 @@ basis&lt;GaussianBasisSet&gt;: (
   molecule = $:molecule
 )
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Now we will give the main body of input. All the subsequent keywords will be grouped in the mpqc section of the input (that is, each keyword will be prefixed with mpqc:). </p>
 <pre>
 mpqc: (
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Next we give the mole keyword which provides a specialization of the MolecularEnergy class. In this case we will do a closed-shell Hartree-Fock calculation. That is done with an object of type CLHF. The keywords that CLHF accepts are given with the documentation for the CLHF class, usually in the description of the const RefKeyVal&amp; constructor for the class. Also with the CLHF documentation is a list of parent classes. Each of the parent classes may also have input. This input is included with the rest of the input for the child class. </p>
 <pre>
   mole&lt;CLHF&gt;: (
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> The next line specifies the molecule to be used. There are two things to note, first that this is actually a reference to complete molecule specification elsewhere in the input file. The $ indicates that this is a reference and the keyword following the $ is the actual location of the molecule. The : in front of the keyword means that the keyword is not relative to the current location in the input, but rather relative to the root of the tree of keywords. Thus, this line grabs the molecule that was specified above. The molecule object could have been placed here, but frequently it is necessary that several objects refer to the exact same object and this can only be done using references. </p>
 <p> The second point is that if you look at the documentation for CLHF, you will see that it doesn&#8217;t read molecule keyword. However, if you follow its parent classes up to MolecularEnergy, you&#8217;ll find that molecule is indeed read. </p>
 <pre>
     molecule = $:molecule
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Just as we gave molecule, specify the basis set with the basis keyword as follows: </p>
 <pre>
     basis = $:basis
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Now we close off the parentheses we opened above and we are finished. </p>
 <pre>
   )
 )
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h3>Sample Object-Oriented Input Files</h3>
 <p> The easiest way to get started with mpqc is to start with one of sample inputs that most nearly matches your problem. The src/bin/mpqc/samples contains all of the sample inputs below: </p>
 <dl>
@@ -594,7 +589,7 @@ mpqc: (<br/>
     memory = 16000000<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h3>MP2 Energy</h3>
 <p> The following input will compute the MP2 energy of water. </p>
 <p>% emacs should use -*- KeyVal -*- mode<br/>
@@ -629,7 +624,7 @@ mpqc: (<br/>
     )<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h3>MP2-R12 energy</h3>
 <p> The following will compute the MP2-R12 energy of water in standard approximation A&#8217; (MP2-R12/A&#8217;). </p>
 <p>% emacs should use -*- KeyVal -*- mode<br/>
@@ -674,7 +669,7 @@ mpqc: (<br/>
     )<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h3>Hartree-Fock Optimization</h3>
 <p> The following input will optimize the geometry of water using the quasi-Newton method. </p>
 <p>% emacs should use -*- KeyVal -*- mode<br/>
@@ -720,7 +715,7 @@ mpqc: (<br/>
     )<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h3>Optimization with a Computed Guess Hessian</h3>
 <p> The following input will optimize the geometry of water using the quasi-Newton method. The guess Hessian will be computed at a lower level of theory. </p>
 <p>% emacs should use -*- KeyVal -*- mode<br/>
@@ -780,7 +775,7 @@ mpqc: (<br/>
     )<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h3>Optimization Using Newton&#8217;s Method</h3>
 <p> The following input will optimize the geometry of water using the Newton&#8217;s method. The Hessian will be computed at each step in the optimization. However, Hessian recomputation is usually not worth the cost; try using the computed Hessian as a guess Hessian for a quasi-Newton method before resorting to a Newton optimization. </p>
 <p>% Emacs should use -*- KeyVal -*- mode<br/>
@@ -845,7 +840,7 @@ mpqc: (<br/>
     )<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h3>Hartree-Fock Frequencies</h3>
 <p> The following input will compute Hartree-Fock frequencies by finite displacements. A thermodynamic analysis will also be performed. If optimization input is also provided, then the optimization will be run first, then the frequencies. </p>
 <p>% emacs should use -*- KeyVal -*- mode<br/>
@@ -877,7 +872,7 @@ mpqc: (<br/>
     molecule = $:molecule<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h3>Giving Coordinates and a Guess Hessian</h3>
 <p> The following example shows several features that are really independent. The variable coordinates are explicitly given, rather than generated automatically. This is especially useful when a guess Hessian is to be provided, as it is here. This Hessian, as given by the user, is not complete and the QNewtonOpt object will fill in the missing values using a guess the Hessian provided by the MolecularEnergy object. Also, fixed coordinates are given in this sample input. </p>
 <p>% emacs should use -*- KeyVal -*- mode<br/>
@@ -979,7 +974,7 @@ mpqc: (<br/>
      ]<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h3>Optimization with a Hydrogen Bond</h3>
 <p> The automatic internal coordinate generator will fail if it cannot find enough redundant internal coordinates. In this case, the internal coordinate generator must be explicitly created in the input and given extra connectivity information, as is shown below. </p>
 <p>% emacs should use -*- KeyVal -*- mode<br/>
@@ -1030,7 +1025,7 @@ mpqc: (<br/>
     )<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h3>Fixed Coordinate Optimization</h3>
 <p> This example shows how to selectively fix internal coordinates in an optimization. Any number of linearly independent coordinates can be given. These coordinates must remain linearly independent throughout the optimization, a condition that might not hold since the coordinates can be nonlinear. </p>
 <p> By default, the initial fixed coordinates&#8217; values are taken from the cartesian geometry given by the Molecule object; however, the molecule will be displaced to the internal coordinate values given with the fixed internal coordinates if have_fixed_values keyword is set to true, as shown in this example. In this case, the initial cartesian geometry should be reasonably close to the desired initial geometry and all of the variable coordinates will be frozen to their original values during the initial displacement. </p>
@@ -1087,7 +1082,7 @@ mpqc: (<br/>
     )<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h3>Transition State Optimization</h3>
 <p> This example shows a transition state optimization of the N-inversion in $mathrm{CH}_3mathrm{NH}_2$ using mode following. The initial geometry was obtained by doing a few fixed coordinate optimizations along the inversion coordinate. </p>
 <p>% emacs should use -*- KeyVal -*- mode<br/>
@@ -1140,7 +1135,7 @@ mpqc: (<br/>
     )<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h3>Transition State Optimization with a Computed Guess Hessian</h3>
 <p> This example shows a transition state optimization of the N-inversion in $mathrm{CH}_3mathrm{NH}_2$ using mode following. The initial geometry was obtained by doing a few fixed coordinate optimizations along the inversion coordinate. An approximate guess Hessian will be computed, which makes the optimiziation converge much faster in this case. </p>
 <p>% emacs should use -*- KeyVal -*- mode<br/>
@@ -1207,7 +1202,7 @@ mpqc: (<br/>
     )<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h3>Hartree-Fock energy with intermediate checkpointing</h3>
 <p> The following two sections demonstrate how MPQC can be used to save the mole object periodically. This input will compute the Hartree-Fock energy of water while saving the mole object every 3 iterations. </p>
 <p>% emacs should use -*- KeyVal -*- mode<br/>
@@ -1238,7 +1233,7 @@ mpqc: (<br/>
     memory = 16000000<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> The mole object will be saved to files named &#8216;h2o-rhf-STO3G.wfn.&lt;iter#&gt;.tmp&#8217; where &lt;iter#&gt; is the SCF iteration number (3, 6, etc.). Only the most recent file is kept, files from previous iterations are removed automatically. Keyword filename here is used to set the default file name prefix.</p>
 <h3>MP2-R12 energy with intermediate checkpointing</h3>
 <p> The following input will compute the MP2-R12 energy of water in standard approximation A&#8217; (MP2-R12/A&#8217;) while saving the mole object at intermediate checkpoints. </p>
@@ -1285,7 +1280,7 @@ mpqc: (<br/>
     )<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> The mole object will be saved to a file named h2o-mp2r12ap-vdz-avdz.wfn. Keyword filename here is used to set the default file name prefix. Objects of the MBPT2_R12 type are checkpointed after the HF procedure, after the first integrals (SBS) transformation, and after the optional second (ABS) transformation.</p>
 <h3>HF gradient computed from a previously computed HF wave funtion</h3>
 <p> The following will illustrate how to reuse previously computed MolecularEnergy objects in subsequent computations. The first input computes Hartree-Fock energy for water and saves the mole object to file h2o-rhf-sto3g.wfn. </p>
@@ -1316,7 +1311,7 @@ mpqc: (<br/>
     memory = 16000000<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> The second input reuses the mole object from the previous run to compute the gradient of the Hartree-Fock energy. </p>
 <pre>
 % emacs should use -*- KeyVal -*- mode
@@ -1328,7 +1323,7 @@ mpqc: (
   do_gradient = yes
 )
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h3>MP2 Energy computed using precomputed Hartree-Fock wave function</h3>
 <p> The following input will compute the MP2 energy of water using a saved Hartree-Fock wave function obtained using the first input from <code>HF gradient computed from a previously computed HF wave funtion</code>. </p>
 <p>% emacs should use -*- KeyVal -*- mode<br/>
@@ -1364,7 +1359,7 @@ mpqc: (<br/>
     )<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Note that now object reference is of type SavableStateProxy, rather than CLHF. SavableStateProxy is a special object type that can be converted at runtime into the desired type (in this case, CLHF, as indicated by object).</p>
 <h3>CLHF energy using a CCA integrals component</h3>
 <p> The following input will compute the CLHF energy of water using a CCA integrals component via the IntegralCCA adaptor class. </p>
@@ -1408,8 +1403,8 @@ mpqc: (<br/>
     )<br/>
   )<br/>
 )</p>
-<p>&nbsp;<wbr> </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp; </p>
+<p>&nbsp;</p>
 <h2>Validating MPQC</h2>
 <p> After you compile MPQC, you should run the validation suite. You should also run the validation suite if you upgrade your operating system software, since this could change shared libraries that are linking with MPQC and could affect the results. Note that the reference validation suite has not been verified relative to an independent code, except for a few spot checks. If you find that MPQC doesn&#8217;t produce the same answer as another quantum chemistry program that you trust, then please promptly notify us and send all the details. </p>
 <p> The top-level Makefile has several targets that can be used to check an MPQC build. MPQC must be built before one of these targets is used:</p>
@@ -1542,7 +1537,7 @@ mpqc: (<br/>
     scratch = [ '/scratch1/' '/scratch2/' ]
   )
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h3>PsiWavefunction specializations</h3>
 <p> Class PsiWavefunction is derived from class Wavefunction, hence its KeyVal constructor uses all keywords that Wavefunction&#8217;s KeyVal constructor uses (basis, molecule, etc.). In addition, PsiWavefunction&#8217;s KeyVal constructor looks for the following keywords in the input file:</p>
 <dl>
@@ -1596,7 +1591,7 @@ mpqc: (<br/>
 <pre>
   )
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>
   %
   % RHF CCSD/cc-pVDZ on water
@@ -1635,7 +1630,7 @@ mpqc: (<br/>
     )
   )
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h3>More examples</h3>
 <p> This section contains some examples of complete inputs that specify an MPQC/Psi computations. </p>
 <p> Here&#8217;s an optimization + subsequent frequency analysis on water molecule at the RHF CCSD 6-311G** level: </p>
@@ -1696,7 +1691,7 @@ mpqc: (
   )
 )
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h2>CCA Components</h2>
 <p> Common Component Architecture (CCA) component wrappers, conforming to interfaces developed for the CCA Chemistry Component Toolkit, have been created to encapsulate some MPQC functionality. The following components are provided by MPQC: </p>
 <dl>
@@ -1800,10 +1795,10 @@ mpqc: (
 <dd> <code>package</code> Integral package, either intv3 or cints. Defaults to intv3.</dd>
 <dt>o</dt>
 <dd> <code>integral_buffer</code> Integral buffer type, either opaque or array. The opaque option uses pointers and is therefore higher performance. The array option may be used by components implemented in languages which are not pointer-aware.</dd></dl>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>MPQC License</h2>
 <p> MPQC is open-source software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>MPQC Warranty</h2>
 <p> MPQC is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. </p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

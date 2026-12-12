@@ -4,6 +4,7 @@ name: "ql-group"
 section: "3"
 letter: "q"
 url: "/docs/linux/man/3-ql-group/"
+description: "group - The QuantLib Group"
 ---
 
 group - The QuantLib Group

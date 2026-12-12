@@ -30,8 +30,7 @@ description: "XmbDrawString, XwcDrawString, Xutf8DrawString – draw text using 
 <dt><i>string</i></dt>
 <dd>Specifies the character string.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the x and y coordinates.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XmbDrawString</code>, <code>XwcDrawString</code> and <code>Xutf8DrawString</code> functions draw the specified text with the foreground pixel. When the <code>XFontSet</code> has missing charsets, each unavailable character is drawn with the default string returned by <code>XCreateFontSet</code>. The behavior for an invalid codepoint is undefined. </p>

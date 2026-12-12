@@ -30,6 +30,5 @@ description: "gnutls_certificate_get_openpgp_keyring – export keyring from a #
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>gnutls</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>gnutls</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info gnutls</code></dd></dl>
+<dd> <code>info gnutls</code></dd></dl>
 <p> should give you access to the complete manual. </p>

@@ -17,18 +17,18 @@ file_status symlink_status(const path &amp;p);
 (2)(filesystem TS)
     file_status symlink_status(const path &amp;p, error_code &amp;ec) noexcept;</code></pre>
 <p>1) Determines the type and attributes of the filesystem object identified by p as if by POSIX stat (symlinks are followed to their targets).<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If p is a regular file, returns file_status(file_type::regular).<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If p is a directory, returns file_status(file_type::directory)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If p is a block special file, returns file_status(file_type::block)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If p is a character special file, returns file_status(file_type::character)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If p is a fifo or pipe file, returns file_status(file_type::fifo)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If p is a socket, returns file_status(file_type::socket)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If p does not exist, returns file_status(file_type::not_found)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If p exists but file attributes cannot be determined, e.g. due to lack of permissions, returns file_status(file_type::unknown)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If errors prevent even knowing whether p exists, the non-throwing overload sets ec and returns file_status(file_type::none), and the throwing overload throws filesystem_error<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* Otherwise, returns file_status(file_type::unknown)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If p is a regular file, returns file_status(file_type::regular).<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If p is a directory, returns file_status(file_type::directory)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If p is a block special file, returns file_status(file_type::block)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If p is a character special file, returns file_status(file_type::character)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If p is a fifo or pipe file, returns file_status(file_type::fifo)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If p is a socket, returns file_status(file_type::socket)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If p does not exist, returns file_status(file_type::not_found)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If p exists but file attributes cannot be determined, e.g. due to lack of permissions, returns file_status(file_type::unknown)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If errors prevent even knowing whether p exists, the non-throwing overload sets ec and returns file_status(file_type::none), and the throwing overload throws filesystem_error<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Otherwise, returns file_status(file_type::unknown)<br/>
 2) Same as <code>(1)</code> except that the behavior is as if the POSIX lstat is used (symlinks are not followed):<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If p is a symlink, returns file_status(file_type::symlink) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If p is a symlink, returns file_status(file_type::symlink) </p>
 <h2>Parameters</h2>
 <p>p &#8211; path to examine<br/>
 ec &#8211; out-parameter for error reporting in the non-throwing overload</p>
@@ -106,37 +106,37 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;&quot;sandbox/file&quot; is a regular file<br/>
-&nbsp;<wbr>&nbsp;&quot;sandbox/dir&quot; is a directory<br/>
-&nbsp;<wbr>&nbsp;&quot;sandbox/pipe&quot; is a named IPC pipe<br/>
-&nbsp;<wbr>&nbsp;&quot;sandbox/sock&quot; is a named IPC socket<br/>
-&nbsp;<wbr>&nbsp;&quot;sandbox/symlink&quot; is a symlink<br/>
-&nbsp;<wbr>&nbsp;&quot;dev/null&quot; is a character device<br/>
-&nbsp;<wbr>&nbsp;&quot;dev/sda&quot; is a block device<br/>
-&nbsp;<wbr>&nbsp;&quot;sandbox/no&quot; does not exist</p>
+<p>&nbsp;&nbsp;&quot;sandbox/file&quot; is a regular file<br/>
+&nbsp;&nbsp;&quot;sandbox/dir&quot; is a directory<br/>
+&nbsp;&nbsp;&quot;sandbox/pipe&quot; is a named IPC pipe<br/>
+&nbsp;&nbsp;&quot;sandbox/sock&quot; is a named IPC socket<br/>
+&nbsp;&nbsp;&quot;sandbox/symlink&quot; is a symlink<br/>
+&nbsp;&nbsp;&quot;dev/null&quot; is a character device<br/>
+&nbsp;&nbsp;&quot;dev/sda&quot; is a block device<br/>
+&nbsp;&nbsp;&quot;sandbox/no&quot; does not exist</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;represents file type and permissions<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;represents file type and permissions<br/>
 file_status <i>(class)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether file status is known<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether file status is known<br/>
 status_known <i>(function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the given path refers to block device<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the given path refers to block device<br/>
 is_block_file <i>(function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the given path refers to a character device<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the given path refers to a character device<br/>
 is_character_file <i>(function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the given path refers to a directory<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the given path refers to a directory<br/>
 is_directory <i>(function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the given path refers to a named pipe<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the given path refers to a named pipe<br/>
 is_fifo <i>(function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the argument refers to an other file<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the argument refers to an other file<br/>
 is_other <i>(function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the argument refers to a regular file<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the argument refers to a regular file<br/>
 is_regular_file <i>(function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the argument refers to a named IPC socket<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the argument refers to a named IPC socket<br/>
 is_socket <i>(function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the argument refers to a symbolic link<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the argument refers to a symbolic link<br/>
 is_symlink <i>(function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether path refers to existing file system object<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether path refers to existing file system object<br/>
 exists <i>(function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cached status of the file designated by this directory entry<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cached status of the file designated by this directory entry<br/>
 status cached symlink_status of the file designated by this directory entry<br/>
 symlink_status <i>(public member function of std::experimental::filesystem::directory_entry)</i> </p>

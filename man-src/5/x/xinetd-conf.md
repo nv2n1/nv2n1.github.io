@@ -14,7 +14,7 @@ description: "xinetd.conf – Extended Internet Services Daemon configuration fi
 <dd>
 <pre><code>service &lt;service_name&gt;
 {
-</dd><dl><dt></dt><dd>&lt;attribute&gt; &lt;assign_op&gt; &lt;value&gt; &lt;value&gt; ...
+</dd><dl><dd>&lt;attribute&gt; &lt;assign_op&gt; &lt;value&gt; &lt;value&gt; ...
 </code><i>...</i>
 </dd></dl>
 }</pre>
@@ -26,8 +26,7 @@ description: "xinetd.conf – Extended Internet Services Daemon configuration fi
 <dt><code>type</code></dt>
 <dd>Any combination of the following values may be used:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>RPC</code></dt>
 <dd>if this is an RPC service</dd>
 <dt><code>INTERNAL</code></dt>
@@ -40,8 +39,7 @@ description: "xinetd.conf – Extended Internet Services Daemon configuration fi
 <dt><code>flags</code></dt>
 <dd>Any combination of the following flags may be used:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>INTERCEPT</code></dt>
 <dd>Intercept packets or accepted connections in order to verify that they are coming from acceptable locations (internal or multi-threaded services cannot be intercepted).</dd>
 <dt><code>NORETRY</code></dt>
@@ -72,8 +70,7 @@ description: "xinetd.conf – Extended Internet Services Daemon configuration fi
 <dt><code>socket_type</code></dt>
 <dd>Possible values for this attribute include:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>stream</i></dt>
 <dd>stream-based service</dd>
 <dt><i>dgram</i></dt>
@@ -104,8 +101,7 @@ description: "xinetd.conf – Extended Internet Services Daemon configuration fi
 <dt><code>only_from</code></dt>
 <dd>determines the remote hosts to which the particular service is available. Its value is a list of IP addresses which can be specified in any combination of the following ways:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>a)</code></dt>
 <dd>a numeric address in the form of %d.%d.%d.%d. If the rightmost components are 0, they are treated as wildcards (for example, 128.138.12.0 matches all hosts on the 128.138.12 subnet). 0.0.0.0 matches all Internet addresses. IPv6 hosts may be specified in the form of abcd:ef01::2345:6789. The rightmost rule for IPv4 addresses does not apply to IPv6 addresses.</dd>
 <dt><code>b)</code></dt>
@@ -125,8 +121,7 @@ description: "xinetd.conf – Extended Internet Services Daemon configuration fi
 <dt><code>log_type</code></dt>
 <dd>determines where the service log output is sent. There are two formats:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>SYSLOG </code><i>syslog_facility [syslog_level]</i></dt>
 <dd>The log output is sent to syslog at the specified facility. Possible facility names include: <i>daemon,</i> <i>auth,</i> <i>authpriv,</i> <i>user,</i> <i>mail,</i> <i>lpr,</i> <i>news,</i> <i>uucp,</i> <i>ftp</i> <i>local0-7.</i> Possible level names include: <i>emerg,</i> <i>alert,</i> <i>crit,</i> <i>err,</i> <i>warning,</i> <i>notice,</i> <i>info,</i> <i>debug.</i> If a level is not present, the messages will be recorded at the <i>info</i> level.</dd>
 <dt><code>FILE </code><i>file [soft_limit [hard_limit]]</i></dt>
@@ -135,8 +130,7 @@ description: "xinetd.conf – Extended Internet Services Daemon configuration fi
 <dt><code>log_on_success</code></dt>
 <dd>determines what information is logged when a server is started and when that server exits (the service id is always included in the log entry). Any combination of the following values may be specified:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>PID</code></dt>
 <dd>logs the server process id (if the service is implemented by <code>xinetd</code> without forking another process the logged process id will be 0)</dd>
 <dt><code>HOST</code></dt>
@@ -153,8 +147,7 @@ description: "xinetd.conf – Extended Internet Services Daemon configuration fi
 <dt><code>log_on_failure</code></dt>
 <dd>determines what information is logged when a server cannot be started (either because of a lack of resources or because of access control restrictions). The service id is always included in the log entry along with the reason for failure. Any combination of the following values may be specified:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>HOST</code></dt>
 <dd>logs the remote host address.</dd>
 <dt><code>USERID</code></dt>
@@ -218,17 +211,14 @@ description: "xinetd.conf – Extended Internet Services Daemon configuration fi
 <dd>Sets the time span that access to all services on all IP addresses are denied to someone that sets off the SENSOR. The unit of time is in minutes. Valid options are: FOREVER, NEVER, and a numeric value. FOREVER causes the IP address not to be purged until xinetd is restarted. NEVER has the effect of just logging the offending IP address. A typical time value would be 60 minutes. This should stop most DOS attacks while allowing IP addresses that come from a pool to be recycled for legitimate purposes. This option must be used in conjunction with the SENSOR flag.</dd></dl>
 <p> You don&#8217;t need to specify all of the above attributes for each service. The necessary attributes for a service are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>socket_type</code></dt>
-<dd>
-</dd><dt><code>user</code></dt>
+<dt><code>user</code></dt>
 <dd>(non-<i>internal</i> services only)</dd>
 <dt><code>server</code></dt>
 <dd>(non-<i>internal</i> services only)</dd>
 <dt><code>wait</code></dt>
-<dd>
-</dd><dt><code>protocol</code></dt>
+<dt><code>protocol</code></dt>
 <dd>(<i>RPC</i> and <i>unlisted</i> services only)</dd>
 <dt><code>rpc_version</code></dt>
 <dd>(<i>RPC</i> services only)</dd>
@@ -239,19 +229,13 @@ description: "xinetd.conf – Extended Internet Services Daemon configuration fi
 </dl>
 <p> The following attributes support all assignment operators:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>only_from</code></dt>
-<dd>
-</dd><dt><code>no_access</code></dt>
-<dd>
-</dd><dt><code>log_on_success</code></dt>
-<dd>
-</dd><dt><code>log_on_failure</code></dt>
-<dd>
-</dd><dt><code>passenv</code></dt>
-<dd>
-</dd><dt><code>env</code></dt>
+<dt><code>no_access</code></dt>
+<dt><code>log_on_success</code></dt>
+<dt><code>log_on_failure</code></dt>
+<dt><code>passenv</code></dt>
+<dt><code>env</code></dt>
 <dd>(does not support the <code>&#8216;-=&#8217;</code> operator)</dd></dl>
 </dl>
 <p> These attributes can also appear more than once in a service entry. The remaining attributes support only the <code>&#8216;=&#8217;</code> operator and can appear at most once in a service entry. The configuration file may also contain a single defaults entry that has the form </p>
@@ -262,17 +246,13 @@ description: "xinetd.conf – Extended Internet Services Daemon configuration fi
 }</code></pre>
 <p> This entry provides default attribute values for service entries that don&#8217;t specify those attributes. Possible default attributes:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>log_type</code></dt>
 <dd>(cumulative effect)</dd>
 <dt><code>bind </code></dt>
-<dd>
-</dd><dt><code>per_source </code></dt>
-<dd>
-</dd><dt><code>umask </code></dt>
-<dd>
-</dd><dt><code>log_on_success</code></dt>
+<dt><code>per_source </code></dt>
+<dt><code>umask </code></dt>
+<dt><code>log_on_success</code></dt>
 <dd>(cumulative effect)</dd>
 <dt><code>log_on_failure</code></dt>
 <dd>(cumulative effect)</dd>
@@ -283,26 +263,18 @@ description: "xinetd.conf – Extended Internet Services Daemon configuration fi
 <dt><code>passenv</code></dt>
 <dd>(cumulative effect)</dd>
 <dt><code>instances</code></dt>
-<dd>
-</dd><dt><code>disabled</code></dt>
+<dt><code>disabled</code></dt>
 <dd>(cumulative effect)</dd>
 <dt><code>enabled</code></dt>
 <dd>(cumulative effect)</dd>
 <dt><code>banner </code></dt>
-<dd>
-</dd><dt><code>banner_success </code></dt>
-<dd>
-</dd><dt><code>banner_fail</code></dt>
-<dd>
-</dd><dt><code>per_source </code></dt>
-<dd>
-</dd><dt><code>groups </code></dt>
-<dd>
-</dd><dt><code>cps </code></dt>
-<dd>
-</dd><dt><code>max_load </code></dt>
-<dd>
-</dd><dt></dt></dl>
+<dt><code>banner_success </code></dt>
+<dt><code>banner_fail</code></dt>
+<dt><code>per_source </code></dt>
+<dt><code>groups </code></dt>
+<dt><code>cps </code></dt>
+<dt><code>max_load </code></dt>
+</dl>
 </dl>
 <dd>Attributes with a cumulative effect can be specified multiple times with the values specified each time accumulating (i.e. &#8216;=&#8217; does the same thing as &#8216;+=&#8217;). With the exception of <i>disabled</i> they all have the same meaning as if they were specified in a service entry. <i>disabled</i> determines services that are disabled even if they have entries in the configuration file. This allows for quick reconfiguration by specifying disabled services with the <i>disabled</i> attribute instead of commenting them out. The value of this attribute is a list of space separated service ids. <i>enabled </i> has the same properties as disabled. The difference being that <i>enabled </i> is a list of which services are to be enabled. If <i>enabled </i> is specified, only the services specified are available. If <i>enabled </i> is not specified, all services are assumed to be enabled, except those listed in <i>disabled.</i> </dd>
 <h2>Internal Services</h2>
@@ -356,10 +328,8 @@ description: "xinetd.conf – Extended Internet Services Daemon configuration fi
 <dt>5.</dt>
 <dd>Interception works by forking a process which acts as a filter between the remote host(s) and the local server. This obviously has a performance impact so it is up to you to make the compromise between security and performance for each service. The following tables show the overhead of interception. The first table shows the time overhead-per-datagram for a UDP-based service using various datagram sizes. For TCP-based services we measured the bandwidth reduction because of interception while sending a certain amount of data from client to server (the time overhead should the same as for UDP-based services but it is &quot;paid&quot; only by the first packet of a continuous data transmission). The amount of data is given in the table as <i>system_calls</i>x<i>data_sent_per_call</i>, i.e. each <i><a href="/docs/linux/man/2-send/">send</a>(2)</i> system call transferred so many bytes of data. The bandwidth reduction is given in terms of bytes per second and as a percentage of the bandwidth when interception is not performed. All measurements were done on a SparcStation IPC running SunOS 4.1.</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>Datagram size (bytes)</dt>
 <dd>Latency (msec)</dd>
 <dt>&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;</dt>

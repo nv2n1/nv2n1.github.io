@@ -27,10 +27,8 @@ description: "libexslt – extension library for XSLT"
 <h3>COMMON</h3>
 <dl>
 <dt>Namespace: <a rel="nofollow" href="http://exslt.org/common">http://exslt.org/common</a></dt>
-<dd>
-</dd><dt>See <a rel="nofollow" href="http://www.exslt.org/exsl/index.html">http://www.exslt.org/exsl/index.html</a> for a description.</dt>
-<dd>
-</dd><dt><code>node-set()</code></dt>
+<dt>See <a rel="nofollow" href="http://www.exslt.org/exsl/index.html">http://www.exslt.org/exsl/index.html</a> for a description.</dt>
+<dt><code>node-set()</code></dt>
 <dd> convert the given RTF into a node-set.</dd>
 <dt><code>object-type()</code></dt>
 <dd> returns the type of the given argument.</dd>
@@ -40,10 +38,8 @@ description: "libexslt – extension library for XSLT"
 <h3>MATH</h3>
 <dl>
 <dt>Namespace: <a rel="nofollow" href="http://exslt.org/math">http://exslt.org/math</a></dt>
-<dd>
-</dd><dt>See <a rel="nofollow" href="http://www.exslt.org/math/index.html">http://www.exslt.org/math/index.html</a> for a description.</dt>
-<dd>
-</dd><dt><code>min()</code></dt>
+<dt>See <a rel="nofollow" href="http://www.exslt.org/math/index.html">http://www.exslt.org/math/index.html</a> for a description.</dt>
+<dt><code>min()</code></dt>
 <dd> returns the minimum value of the given node-set</dd>
 <dt><code>max()</code></dt>
 <dd> returns the maximum value of the given node-set</dd>
@@ -83,10 +79,8 @@ description: "libexslt – extension library for XSLT"
 <h3>SETS</h3>
 <dl>
 <dt>Namespace: <a rel="nofollow" href="http://exslt.org/sets">http://exslt.org/sets</a></dt>
-<dd>
-</dd><dt>See <a rel="nofollow" href="http://www.exslt.org/set/index.html">http://www.exslt.org/set/index.html</a> for a description.</dt>
-<dd>
-</dd><dt><code>difference()</code></dt>
+<dt>See <a rel="nofollow" href="http://www.exslt.org/set/index.html">http://www.exslt.org/set/index.html</a> for a description.</dt>
+<dt><code>difference()</code></dt>
 <dd> returns the difference between the two given node-sets.</dd>
 <dt><code>intersection()</code></dt>
 <dd> returns a node-set of the nodes within both given node-sets.</dd>
@@ -102,10 +96,8 @@ description: "libexslt – extension library for XSLT"
 <h3>DATES and TIMES</h3>
 <dl>
 <dt>Namespace: <a rel="nofollow" href="http://exslt.org/dates-and-times">http://exslt.org/dates-and-times</a></dt>
-<dd>
-</dd><dt>See <a rel="nofollow" href="http://www.exslt.org/date/date.html">http://www.exslt.org/date/date.html</a> for a description.</dt>
-<dd>
-</dd><dt><code>date-time()</code></dt>
+<dt>See <a rel="nofollow" href="http://www.exslt.org/date/date.html">http://www.exslt.org/date/date.html</a> for a description.</dt>
+<dt><code>date-time()</code></dt>
 <dd> returns the current date and time as a date/time string.</dd>
 <dt><code>date()</code></dt>
 <dd> returns the date specified in the given date/time string.</dd>
@@ -157,10 +149,8 @@ description: "libexslt – extension library for XSLT"
 <h3>STRINGS</h3>
 <dl>
 <dt>Namespace: <a rel="nofollow" href="http://exslt.org/strings">http://exslt.org/strings</a></dt>
-<dd>
-</dd><dt>See <a rel="nofollow" href="http://www.exslt.org/str/index.html">http://www.exslt.org/str/index.html</a> for a description.</dt>
-<dd>
-</dd><dt><code>tokenize()</code></dt>
+<dt>See <a rel="nofollow" href="http://www.exslt.org/str/index.html">http://www.exslt.org/str/index.html</a> for a description.</dt>
+<dt><code>tokenize()</code></dt>
 <dd> returns a node set of token elements, each containing one token from the string.</dd>
 <dt><code>padding()</code></dt>
 <dd> returns a string padded to a certain length.</dd>
@@ -172,10 +162,8 @@ description: "libexslt – extension library for XSLT"
 <h3>FUNCTIONS</h3>
 <dl>
 <dt>Namespace: <a rel="nofollow" href="http://exslt.org/functions">http://exslt.org/functions</a></dt>
-<dd>
-</dd><dt>See <a rel="nofollow" href="http://www.exslt.org/func/index.html">http://www.exslt.org/func/index.html</a> for a description.</dt>
-<dd>
-</dd><dt><code>function</code></dt>
+<dt>See <a rel="nofollow" href="http://www.exslt.org/func/index.html">http://www.exslt.org/func/index.html</a> for a description.</dt>
+<dt><code>function</code></dt>
 <dd> declares an extension function.</dd>
 <dt><code>result</code></dt>
 <dd> returns the result of an extension function declared in function().</dd></dl>

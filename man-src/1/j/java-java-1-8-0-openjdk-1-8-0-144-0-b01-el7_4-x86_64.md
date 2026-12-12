@@ -1293,16 +1293,14 @@ description: "java – Launches a Java application."
 <p>The following examples show how to use experimental tuning flags to either optimize throughput or to provide lower response time. </p>
 <p> <code>Example 1 </code>Tuning for Higher Throughput</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre><code>java -d64 -server -XX:+AggressiveOpts -XX:+UseLargePages -Xmn10g -Xms26g -Xmx26g</code></pre>
 </dd></dl>
 </dl>
 <p> <code>Example 2 </code>Tuning for Lower Response Time</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre><code>java -d64 -XX:+UseG1GC -Xms26g Xmx26g -XX:MaxGCPauseMillis=500 -XX:+PrintGCTimeStamp</code></pre>
 </dd></dl>
@@ -1320,7 +1318,7 @@ description: "java – Launches a Java application."
 <dl>
 <dd>The 2.6 kernel supports large pages. Some vendors have backported the code to their 2.4-based releases. To check if your system can support large page memory, try the following: </dd>
 <dl>
-<dd></dd>
+
 <pre><code># cat /proc/meminfo | grep Huge</code>
 <code>HugePages_Total: 0</code>
 <code>HugePages_Free: 0</code>

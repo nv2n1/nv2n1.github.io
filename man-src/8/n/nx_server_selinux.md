@@ -5,6 +5,7 @@ name: "nx_server_selinux"
 section: "8"
 letter: "n"
 url: "/docs/linux/man/8-nx_server_selinux/"
+description: "nx_server_r – nx_server user role – Security Enhanced Linux Policy"
 ---
 
 <p> nx_server_r &#8211; <code>nx_server user role</code> &#8211; Security Enhanced Linux Policy </p>
@@ -40,60 +41,60 @@ url: "/docs/linux/man/8-nx_server_selinux/"
 <p> The SELinux process type nx_server_t can manage files labeled with the following file types. The paths listed are the default paths for these file types. Note the processes UID still need to have DAC permissions. </p>
 <p> <br/>
  <code>nx_server_home_ssh_t</code> </p>
-<p> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/opt/NX/home/nx/.ssh(/.*)?<br/>
+<p> <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/opt/NX/home/nx/.ssh(/.*)?<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/usr/NX/home/nx/.ssh(/.*)?<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/usr/NX/home/nx/.ssh(/.*)?<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/var/lib/nxserver/home/.ssh(/.*)?<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/var/lib/nxserver/home/.ssh(/.*)?<br/>
  <br/>
  </p>
 <p> <br/>
  <code>nx_server_tmp_t</code> </p>
 <p> <br/>
  <code>nx_server_var_lib_t</code> </p>
-<p> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/opt/NX/home(/.*)?<br/>
+<p> <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/opt/NX/home(/.*)?<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/usr/NX/home(/.*)?<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/usr/NX/home(/.*)?<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/var/lib/nxserver(/.*)?<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/var/lib/nxserver(/.*)?<br/>
  <br/>
  </p>
 <p> <br/>
  <code>nx_server_var_run_t</code> </p>
-<p> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/opt/NX/var(/.*)?<br/>
+<p> <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/opt/NX/var(/.*)?<br/>
  <br/>
  </p>
 <p> <br/>
  <code>ssh_home_t</code> </p>
-<p> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/var/lib/[^/]+/.ssh(/.*)?<br/>
+<p> <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/var/lib/[^/]+/.ssh(/.*)?<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/root/.ssh(/.*)?<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/root/.ssh(/.*)?<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/var/lib/one/.ssh(/.*)?<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/var/lib/one/.ssh(/.*)?<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/var/lib/pgsql/.ssh(/.*)?<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/var/lib/pgsql/.ssh(/.*)?<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/var/lib/openshift/[^/]+/.ssh(/.*)?<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/var/lib/openshift/[^/]+/.ssh(/.*)?<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/var/lib/amanda/.ssh(/.*)?<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/var/lib/amanda/.ssh(/.*)?<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/var/lib/stickshift/[^/]+/.ssh(/.*)?<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/var/lib/stickshift/[^/]+/.ssh(/.*)?<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/var/lib/gitolite/.ssh(/.*)?<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/var/lib/gitolite/.ssh(/.*)?<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/var/lib/nocpulse/.ssh(/.*)?<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/var/lib/nocpulse/.ssh(/.*)?<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/var/lib/gitolite3/.ssh(/.*)?<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/var/lib/gitolite3/.ssh(/.*)?<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/var/lib/openshift/gear/[^/]+/.ssh(/.*)?<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/var/lib/openshift/gear/[^/]+/.ssh(/.*)?<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/root/.shosts<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/root/.shosts<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/home/[^/]+/.ssh(/.*)?<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/home/[^/]+/.ssh(/.*)?<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/home/[^/]+/.ansible/cp/.*<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/home/[^/]+/.ansible/cp/.*<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/home/[^/]+/.shosts<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/home/[^/]+/.shosts<br/>
  <br/>
  </p>
 <h2>COMMANDS</h2>

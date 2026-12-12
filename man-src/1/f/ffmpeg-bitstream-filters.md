@@ -40,10 +40,8 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dl>
 </dl>
 <dt><code>color_primaries</code></dt>
-<dd>
-</dd><dt><code>transfer_characteristics</code></dt>
-<dd>
-</dd><dt><code>matrix_coefficients</code></dt>
+<dt><code>transfer_characteristics</code></dt>
+<dt><code>matrix_coefficients</code></dt>
 <dd> Set the color description fields in the stream (see AV1 section 6.4.2).</dd>
 <dt><code>color_range</code></dt>
 <dd> Set the color range in the stream (see AV1 section 6.4.2; note that this cannot be set for streams using BT.709 primaries, sRGB transfer characteristic and identity (RGB) matrix coefficients).</dd>
@@ -85,12 +83,10 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dl>
 <dl>
 <dt><code>k</code></dt>
-<dd>
-</dd><dt><code>keyframe</code></dt>
+<dt><code>keyframe</code></dt>
 <dd> add extradata to all key packets</dd>
 <dt><code>e</code></dt>
-<dd>
-</dd><dt><code>all</code></dt>
+<dt><code>all</code></dt>
 <dd> add extradata to all packets</dd></dl>
 </dl>
 <dl>
@@ -134,9 +130,8 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dl>
 <dl>
 <dt><code>color</code></dt>
-<dd>
-</dd><dt><code>alpha</code></dt>
-<dd></dd></dl>
+<dt><code>alpha</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -157,9 +152,8 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dl>
 <dl>
 <dt><code>insert</code></dt>
-<dd>
-</dd><dt><code>remove</code></dt>
-<dd></dd></dl>
+<dt><code>remove</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -168,14 +162,11 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dt><code>overscan_appropriate_flag</code></dt>
 <dd> Set whether the stream is suitable for display using overscan or not (see H.264 section E.2.1).</dd>
 <dt><code>video_format</code></dt>
-<dd>
-</dd><dt><code>video_full_range_flag</code></dt>
+<dt><code>video_full_range_flag</code></dt>
 <dd> Set the video format in the stream (see H.264 section E.2.1 and table E-2).</dd>
 <dt><code>colour_primaries</code></dt>
-<dd>
-</dd><dt><code>transfer_characteristics</code></dt>
-<dd>
-</dd><dt><code>matrix_coefficients</code></dt>
+<dt><code>transfer_characteristics</code></dt>
+<dt><code>matrix_coefficients</code></dt>
 <dd> Set the colour description in the stream (see H.264 section E.2.1 and tables E-3, E-4 and E-5).</dd>
 <dt><code>chroma_sample_loc_type</code></dt>
 <dd> Set the chroma sample location in the stream (see H.264 section E.2.1 and figure E-1).</dd>
@@ -184,12 +175,9 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dt><code>fixed_frame_rate_flag</code></dt>
 <dd> Set whether the stream has fixed framerate &#8211; typically this indicates that the framerate is exactly half the tick rate, but the exact meaning is dependent on interlacing and the picture structure (see H.264 section E.2.1 and table E-6).</dd>
 <dt><code>crop_left</code></dt>
-<dd>
-</dd><dt><code>crop_right</code></dt>
-<dd>
-</dd><dt><code>crop_top</code></dt>
-<dd>
-</dd><dt><code>crop_bottom</code></dt>
+<dt><code>crop_right</code></dt>
+<dt><code>crop_top</code></dt>
+<dt><code>crop_bottom</code></dt>
 <dd> Set the frame cropping offsets in the SPS. These values will replace the current ones if the stream is already cropped. </dd>
 <p> These fields are set in pixels. Note that some sizes may not be representable if the chroma is subsampled or the stream is interlaced (see H.264 section 7.4.2.1.1).</p>
 <dt><code>sei_user_data</code></dt>
@@ -219,23 +207,19 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dl>
 <dl>
 <dt><code>insert</code></dt>
-<dd>
-</dd><dt><code>remove</code></dt>
-<dd></dd></dl>
+<dt><code>remove</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>sample_aspect_ratio</code></dt>
 <dd> Set the sample aspect ratio in the stream in the VUI parameters.</dd>
 <dt><code>video_format</code></dt>
-<dd>
-</dd><dt><code>video_full_range_flag</code></dt>
+<dt><code>video_full_range_flag</code></dt>
 <dd> Set the video format in the stream (see H.265 section E.3.1 and table E.2).</dd>
 <dt><code>colour_primaries</code></dt>
-<dd>
-</dd><dt><code>transfer_characteristics</code></dt>
-<dd>
-</dd><dt><code>matrix_coefficients</code></dt>
+<dt><code>transfer_characteristics</code></dt>
+<dt><code>matrix_coefficients</code></dt>
 <dd> Set the colour description in the stream (see H.265 section E.3.1 and tables E.3, E.4 and E.5).</dd>
 <dt><code>chroma_sample_loc_type</code></dt>
 <dd> Set the chroma sample location in the stream (see H.265 section E.3.1 and figure E.1).</dd>
@@ -244,12 +228,9 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dt><code>num_ticks_poc_diff_one</code></dt>
 <dd> Set poc_proportional_to_timing_flag in VPS and VUI and use this value to set num_ticks_poc_diff_one_minus1 (see H.265 sections 7.4.3.1 and E.3.1). Ignored if <code>tick_rate</code> is not also set.</dd>
 <dt><code>crop_left</code></dt>
-<dd>
-</dd><dt><code>crop_right</code></dt>
-<dd>
-</dd><dt><code>crop_top</code></dt>
-<dd>
-</dd><dt><code>crop_bottom</code></dt>
+<dt><code>crop_right</code></dt>
+<dt><code>crop_top</code></dt>
+<dt><code>crop_bottom</code></dt>
 <dd> Set the conformance window cropping offsets in the SPS. These values will replace the current ones if the stream is already cropped. </dd>
 <p> These fields are set in pixels. Note that some sizes may not be representable if the chroma is subsampled (H.265 section 7.4.3.2.1).</p>
 <dt><code>level</code></dt>
@@ -299,25 +280,20 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dl>
 <dl>
 <dt><code>4/3</code></dt>
-<dd>
-</dd><dt><code>16/9</code></dt>
-<dd>
-</dd><dt><code>221/100</code></dt>
-<dd></dd></dl>
+<dt><code>16/9</code></dt>
+<dt><code>221/100</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Any other value will result in square pixels being signalled instead (see H.262 section 6.3.3 and table 6-3).</dd></dl>
 <dt><code>frame_rate</code></dt>
 <dd> Set the frame rate in the stream. This is constructed from a table of known values combined with a small multiplier and divisor &#8211; if the supplied value is not exactly representable, the nearest representable value will be used instead (see H.262 section 6.3.3 and table 6-4).</dd>
 <dt><code>video_format</code></dt>
 <dd> Set the video format in the stream (see H.262 section 6.3.6 and table 6-6).</dd>
 <dt><code>colour_primaries</code></dt>
-<dd>
-</dd><dt><code>transfer_characteristics</code></dt>
-<dd>
-</dd><dt><code>matrix_coefficients</code></dt>
+<dt><code>transfer_characteristics</code></dt>
+<dt><code>matrix_coefficients</code></dt>
 <dd> Set the colour description in the stream (see H.262 section 6.3.6 and tables 6-7, 6-8 and 6-9).</dd></dl>
 <h3>mpeg4_unpack_bframes</h3>
 <p> Unpack DivX-style packed B-frames. </p>
@@ -363,16 +339,13 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dt><code>auto</code></dt>
 <dd> Keep the same color primaries property (default).</dd>
 <dt><code>unknown</code></dt>
-<dd>
-</dd><dt><code>bt709</code></dt>
-<dd>
-</dd><dt><code>bt470bg</code></dt>
+<dt><code>bt709</code></dt>
+<dt><code>bt470bg</code></dt>
 <dd> BT601 625</dd>
 <dt><code>smpte170m</code></dt>
 <dd> BT601 525</dd>
 <dt><code>bt2020</code></dt>
-<dd>
-</dd><dt><code>smpte431</code></dt>
+<dt><code>smpte431</code></dt>
 <dd> DCI P3</dd>
 <dt><code>smpte432</code></dt>
 <dd> P3 D65</dd></dl>
@@ -386,8 +359,7 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dt><code>auto</code></dt>
 <dd> Keep the same transfer characteristics property (default).</dd>
 <dt><code>unknown</code></dt>
-<dd>
-</dd><dt><code>bt709</code></dt>
+<dt><code>bt709</code></dt>
 <dd> BT 601, BT 709, BT 2020</dd>
 <dt><code>smpte2084</code></dt>
 <dd> SMPTE ST 2084</dd>
@@ -403,13 +375,11 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dt><code>auto</code></dt>
 <dd> Keep the same colorspace property (default).</dd>
 <dt><code>unknown</code></dt>
-<dd>
-</dd><dt><code>bt709</code></dt>
-<dd>
-</dd><dt><code>smpte170m</code></dt>
+<dt><code>bt709</code></dt>
+<dt><code>smpte170m</code></dt>
 <dd> BT 601</dd>
 <dt><code>bt2020nc</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -445,10 +415,8 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <p> It accepts the following parameters:</p>
 <dl>
 <dt><code>ts</code></dt>
-<dd>
-</dd><dt><code>pts</code></dt>
-<dd>
-</dd><dt><code>dts</code></dt>
+<dt><code>pts</code></dt>
+<dt><code>dts</code></dt>
 <dd> Set expressions for PTS, DTS or both.</dd></dl>
 <p> The expressions are evaluated through the eval API and can contain the following constants:</p>
 <dl>
@@ -494,19 +462,13 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dl>
 <dl>
 <dt><code>unknown</code></dt>
-<dd>
-</dd><dt><code>bt601</code></dt>
-<dd>
-</dd><dt><code>bt709</code></dt>
-<dd>
-</dd><dt><code>smpte170</code></dt>
-<dd>
-</dd><dt><code>smpte240</code></dt>
-<dd>
-</dd><dt><code>bt2020</code></dt>
-<dd>
-</dd><dt><code>rgb</code></dt>
-<dd></dd></dl>
+<dt><code>bt601</code></dt>
+<dt><code>bt709</code></dt>
+<dt><code>smpte170</code></dt>
+<dt><code>smpte240</code></dt>
+<dt><code>bt2020</code></dt>
+<dt><code>rgb</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -515,9 +477,8 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dl>
 <dl>
 <dt><code>tv</code></dt>
-<dd>
-</dd><dt><code>pc</code></dt>
-<dd></dd></dl>
+<dt><code>pc</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>

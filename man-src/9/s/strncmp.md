@@ -4,6 +4,7 @@ name: "strncmp"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-strncmp/"
+description: "strncmp - Compare two length-limited strings"
 ---
 
 strncmp - Compare two length-limited strings
@@ -15,7 +16,7 @@ strncmp - Compare two length-limited strings
 <h2>Arguments</h2>
 
 <i>cs</i>
-<dl><dd></dd><dd>One string</dd></dl>
+<dl><dd>One string</dd></dl>
  
 
  <i>ct</i>

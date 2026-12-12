@@ -4,6 +4,7 @@ name: "receivefixed"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-receivefixed/"
+description: "QuantLib::MakeVanillaSwap - helper class"
 ---
 
 QuantLib::MakeVanillaSwap - helper class 

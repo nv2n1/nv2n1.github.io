@@ -10,7 +10,7 @@ description: "dh_installppp – install ppp ip-up and ip-down files"
 
 <p> dh_installppp &#8211; install ppp ip-up and ip-down files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_installppp</code> [<i>debhelper options</i>] [<code>&#8211;name=</code><i>name</i>]</p>
+<p> <code>dh_installppp</code> [<i>debhelper options</i>] [<code>--name=</code><i>name</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_installppp</code> is a debhelper program that is responsible for installing ppp ip-up and ip-down scripts into package build directories.</p>
 <h2>FILES</h2>
@@ -21,7 +21,7 @@ description: "dh_installppp – install ppp ip-up and ip-down files"
 <dd> Installed into etc/ppp/ip-down.d/<i>package</i> in the package build directory.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;name=</code><i>name</i></dt>
+<dt><code>--name=</code><i>name</i></dt>
 <dd> Look for files named <i>debian/package.name.ppp.ip-*</i> and install them as <i>etc/ppp/ip-*/name</i>, instead of using the usual files and installing them as the package name.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/7-debhelper/">debhelper</a></i>(7) </p>

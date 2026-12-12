@@ -4,6 +4,7 @@ name: "stdratio_multiply"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdratio_multiply/"
+description: "std::ratio_multiply - std::ratio_multiply"
 ---
 
 std::ratio_multiply - std::ratio_multiply
@@ -37,4 +38,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;2/3 * 1/6 = 1/9
+&nbsp;&nbsp;2/3 * 1/6 = 1/9

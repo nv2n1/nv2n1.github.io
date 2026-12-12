@@ -13,8 +13,7 @@ description: "aead_request_set_tfm – update cipher handle reference in request
 <h2>Arguments</h2>
 <p><i>req</i></p>
 <dl>
-<dd>
-</dd><dd>request handle to be modified</dd></dl>
+<dd>request handle to be modified</dd></dl>
 <p> <i>tfm</i></p>
 <dl>
 <dd>cipher handle that shall be added to the request handle</dd></dl>

@@ -16,12 +16,9 @@ description: "sensors-conf-convert – convert sensors.conf from lm-sensors 2 fo
 <p> Implemented conversions:</p>
 <dl>
 <dt>&#8211; The &quot;algorithm name&quot; part of bus statements is removed.</dt>
-<dd>
-</dd><dt>&#8211; Bus statements for the ISA bus are removed.</dt>
-<dd>
-</dd><dt>&#8211; Chip names containing dashes are removed.</dt>
-<dd>
-</dd><dt>&#8211; Label, ignore, set and compute statements referencing features</dt>
+<dt>&#8211; Bus statements for the ISA bus are removed.</dt>
+<dt>&#8211; Chip names containing dashes are removed.</dt>
+<dt>&#8211; Label, ignore, set and compute statements referencing features</dt>
 <dd> which are not part of the new interface are removed.</dd>
 <dt>&#8211; Label, ignore, set and compute statements referencing features</dt>
 <dd> which have been renamed are updated. This includes both general feature name changes and chip-specific feature name changes.</dd></dl>

@@ -16,17 +16,14 @@ description: "tracker3-reset – Reset the index and configuration"
 <p> The &quot;index&quot; is a link between your content (either locally or remotely) and how it can be found quickly using a number of different queries. Under the hood, this is done using a database. </p>
 <p> Removing all data and starting again from the beginning with an empty data set (which is a common use of this command) is done by using the hard reset option. This behaves as if Tracker was just installed.</p>
 <h2>OPTIONS</h2>
-<p> <code>-s, &#8211;filesystem</code></p>
+<p> <code>-s, --filesystem</code></p>
 <dl>
-<dt>
-</dt><dd> Removes data stored by <a href="/docs/linux/man/1-tracker-miner-fs/">tracker-miner-fs</a>(1). The miner will automatically recreate its cache from the filesystem when it restarts.</dd></dl>
-<p> <code>-r, &#8211;rss</code></p>
+<dd> Removes data stored by <a href="/docs/linux/man/1-tracker-miner-fs/">tracker-miner-fs</a>(1). The miner will automatically recreate its cache from the filesystem when it restarts.</dd></dl>
+<p> <code>-r, --rss</code></p>
 <dl>
-<dt>
-</dt><dd> Removes data stored by tracker-miner-rss(1).</dd></dl>
-<p> <code>-f, &#8211;file </code><i>FILE</i></p>
+<dd> Removes data stored by tracker-miner-rss(1).</dd></dl>
+<p> <code>-f, --file </code><i>FILE</i></p>
 <dl>
-<dt>
-</dt><dd> Resets all indexed information about <i>FILE</i>, works recursively for directories. Nothing will be done if <i>FILE</i> is not currently indexed. After deletion, a request to reindex this data will be immediately issued.</dd></dl>
+<dd> Resets all indexed information about <i>FILE</i>, works recursively for directories. Nothing will be done if <i>FILE</i> is not currently indexed. After deletion, a request to reindex this data will be immediately issued.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-tracker3-daemon/">tracker3-daemon</a></code>(1). <code><a href="/docs/linux/man/1-tracker-miner-fs-3/">tracker-miner-fs-3</a></code>(1), <code>tracker-miner-rss-3</code>(1). </p>

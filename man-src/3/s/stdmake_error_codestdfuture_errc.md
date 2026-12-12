@@ -4,6 +4,7 @@ name: "stdmake_error_codestdfuture_errc"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmake_error_codestdfuture_errc/"
+description: "std::make_error_code(std::future_errc) - std::make_error_code(std::future_errc)"
 ---
 
 std::make_error_code(std::future_errc) - std::make_error_code(std::future_errc)
@@ -32,8 +33,8 @@ A value of type std::error_code that holds the error code number from e associat
 <h2>See also</h2>
 
 error_code holds a platform-dependent error code 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 <i>(C++11)</i> 
 future_errc identifies the future error codes 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(enum)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(enum)</i> 
 <i>(C++11)</i> 

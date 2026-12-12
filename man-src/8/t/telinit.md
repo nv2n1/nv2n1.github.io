@@ -16,10 +16,10 @@ description: "telinit – Change SysV runlevel"
 <dd>may be used to change the SysV system runlevel. Since the concept of SysV runlevels is obsolete the runlevel requests will be transparently translated into systemd unit activation requests.</dd>
 <h2>Options</h2>
 <p>The following options are understood: </p>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
 <dd>Print a short help text and exit.</dd></dl>
-<p> <code>&#8211;no-wall</code></p>
+<p> <code>--no-wall</code></p>
 <dl>
 <dd>Do not send wall message before reboot/halt/power-off.</dd></dl>
 <p> The following commands are understood: </p>

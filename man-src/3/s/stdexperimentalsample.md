@@ -4,6 +4,7 @@ name: "stdexperimentalsample"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalsample/"
+description: "std::experimental::sample - std::experimental::sample"
 ---
 
 std::experimental::sample - std::experimental::sample
@@ -74,12 +75,12 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;five random letters out of abcdefgh : cdefg
+&nbsp;&nbsp;five random letters out of abcdefgh : cdefg
 
 <h2>See also</h2>
 
 random_shuffle 
 shuffle randomly re-orders elements in a range 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(until C++17)</i> 
 <i>(C++11)</i> 

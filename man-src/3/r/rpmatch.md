@@ -12,10 +12,10 @@ description: "rpmatch – determine if the answer to a question is affirmative o
 <pre><code>#include &lt;stdlib.h&gt;
 int rpmatch(const char *response);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>rpmatch</code>():<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Since glibc 2.19:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Glibc 2.19 and earlier:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_SVID_SOURCE</p>
+&nbsp;&nbsp;&nbsp;&nbsp;Since glibc 2.19:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Glibc 2.19 and earlier:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_SVID_SOURCE</p>
 <h2>Description</h2>
 <p><code>rpmatch</code>() handles a user response to yes or no questions, with support for internationalization. </p>
 <p> <i>response</i> should be a null-terminated string containing a user-supplied response, perhaps obtained with <code><a href="/docs/linux/man/3-fgets/">fgets</a></code>(3) or <code><a href="/docs/linux/man/3-getline/">getline</a></code>(3). </p>

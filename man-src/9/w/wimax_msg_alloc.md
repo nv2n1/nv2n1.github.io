@@ -13,8 +13,7 @@ description: "wimax_msg_alloc – Create a new skb for sending a message to user
 <h2>Arguments</h2>
 <p><i>wimax_dev</i></p>
 <dl>
-<dd>
-</dd><dd>WiMAX device descriptor</dd></dl>
+<dd>WiMAX device descriptor</dd></dl>
 <p> <i>pipe_name</i></p>
 <dl>
 <dd>&quot;named pipe&quot; the message will be sent to</dd></dl>

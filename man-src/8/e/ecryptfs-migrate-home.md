@@ -12,7 +12,7 @@ description: "ecryptfs-migrate-home – migrate a user's home directory to an en
 <p><code>ecryptfs-migrate-home</code> [-u|&#8211;user USER] </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-u, &#8211;user USER</code></dt>
+<dt><code>-u, --user USER</code></dt>
 <dd>Migrate USER&#8217;s home directory to an encrypted home directory </dd>
 </dl>
 <h2>Description</h2>

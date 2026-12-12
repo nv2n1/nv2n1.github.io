@@ -20,18 +20,18 @@ int semctl(int semid, int semnum, int cmd, ...);
 <p> <code>semctl</code>() performs the control operation specified by <i>cmd</i> on the System V semaphore set identified by <i>semid</i>, or on the <i>semnum</i>-th semaphore of that set. (The semaphores in a set are numbered starting at 0.) </p>
 <p> This function has three or four arguments, depending on <i>cmd</i>. When there are four, the fourth has the type <i>union semun</i>. The <i>calling program</i> must define this union as follows: </p>
 <p> union semun {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;val;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Value for SETVAL&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct semid_ds&nbsp;*buf;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Buffer for IPC_STAT, IPC_SET&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short&nbsp;<wbr>&nbsp;*array;&nbsp;<wbr>&nbsp;/*&nbsp;Array for GETALL, SETALL&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct seminfo&nbsp;<wbr>&nbsp;*__buf;&nbsp;<wbr>&nbsp;/*&nbsp;Buffer for IPC_INFO<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(Linux-specific)&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;val;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Value for SETVAL&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct semid_ds&nbsp;*buf;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Buffer for IPC_STAT, IPC_SET&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned short&nbsp;&nbsp;*array;&nbsp;&nbsp;/*&nbsp;Array for GETALL, SETALL&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct seminfo&nbsp;&nbsp;*__buf;&nbsp;&nbsp;/*&nbsp;Buffer for IPC_INFO<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Linux-specific)&nbsp;*/ }; </p>
 <p> The <i>semid_ds</i> data structure is defined in <i>&lt;sys/sem.h&gt;</i> as follows: </p>
 <p> struct semid_ds {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct ipc_perm sem_perm;&nbsp;<wbr>&nbsp;/*&nbsp;Ownership and permissions&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sem_otime;&nbsp;/*&nbsp;Last semop time&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sem_ctime;&nbsp;/*&nbsp;Creation time/time of last<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;modification via semctl()&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned long&nbsp;<wbr>&nbsp;<wbr>&nbsp;sem_nsems;&nbsp;/*&nbsp;No. of semaphores in set&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;struct ipc_perm sem_perm;&nbsp;&nbsp;/*&nbsp;Ownership and permissions&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;time_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sem_otime;&nbsp;/*&nbsp;Last semop time&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;time_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sem_ctime;&nbsp;/*&nbsp;Creation time/time of last<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;modification via semctl()&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned long&nbsp;&nbsp;&nbsp;sem_nsems;&nbsp;/*&nbsp;No. of semaphores in set&nbsp;*/ }; </p>
 <p> The fields of the <i>semid_ds</i> structure are as follows:</p>
 <dl>
 <dt><i>sem_perm</i></dt>
@@ -44,13 +44,13 @@ int semctl(int semid, int semnum, int cmd, ...);
 <dd> Number of semaphores in the set. Each semaphore of the set is referenced by a nonnegative integer ranging from <code>0</code> to <i>sem_nsems-1</i>.</dd></dl>
 <p> The <i>ipc_perm</i> structure is defined as follows (the highlighted fields are settable using <code>IPC_SET</code>): </p>
 <p> struct ipc_perm {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;key_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__key;&nbsp;/*&nbsp;Key supplied to&nbsp;<a href="/docs/linux/man/2-semget/">semget</a>(2)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uid_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>uid</code>;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Effective UID of owner&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gid_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>gid</code>;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Effective GID of owner&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uid_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cuid;&nbsp;<wbr>&nbsp;/*&nbsp;Effective UID of creator&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gid_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cgid;&nbsp;<wbr>&nbsp;/*&nbsp;Effective GID of creator&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short&nbsp;<code>mode</code>;&nbsp;<wbr>&nbsp;/*&nbsp;Permissions&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short&nbsp;__seq;&nbsp;/*&nbsp;Sequence number&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;key_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__key;&nbsp;/*&nbsp;Key supplied to&nbsp;<a href="/docs/linux/man/2-semget/">semget</a>(2)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uid_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>uid</code>;&nbsp;&nbsp;&nbsp;/*&nbsp;Effective UID of owner&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;gid_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>gid</code>;&nbsp;&nbsp;&nbsp;/*&nbsp;Effective GID of owner&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uid_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cuid;&nbsp;&nbsp;/*&nbsp;Effective UID of creator&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;gid_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cgid;&nbsp;&nbsp;/*&nbsp;Effective GID of creator&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned short&nbsp;<code>mode</code>;&nbsp;&nbsp;/*&nbsp;Permissions&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned short&nbsp;__seq;&nbsp;/*&nbsp;Sequence number&nbsp;*/ }; </p>
 <p> The least significant 9 bits of the <i>mode</i> field of the <i>ipc_perm</i> structure define the access permissions for the shared memory segment. The permission bits are as follows: </p>
 <table>
 <tr VALIGN=top>
@@ -91,35 +91,31 @@ int semctl(int semid, int semnum, int cmd, ...);
 <dd> Copy information from the kernel data structure associated with <i>semid</i> into the <i>semid_ds</i> structure pointed to by <i>arg.buf</i>. The argument <i>semnum</i> is ignored. The calling process must have read permission on the semaphore set.</dd>
 <dt><code>IPC_SET</code></dt>
 <dd> Write the values of some members of the <i>semid_ds</i> structure pointed to by <i>arg.buf</i> to the kernel data structure associated with this semaphore set, updating also its <i>sem_ctime</i> member.</dd>
-<dt>
-</dt><dd> The following members of the structure are updated: <i>sem_perm.uid</i>, <i>sem_perm.gid</i>, and (the least significant 9 bits of) <i>sem_perm.mode</i>.</dd>
-<dt>
-</dt><dd> The effective UID of the calling process must match the owner (<i>sem_perm.uid</i>) or creator (<i>sem_perm.cuid</i>) of the semaphore set, or the caller must be privileged. The argument <i>semnum</i> is ignored.</dd>
+<dd> The following members of the structure are updated: <i>sem_perm.uid</i>, <i>sem_perm.gid</i>, and (the least significant 9 bits of) <i>sem_perm.mode</i>.</dd>
+<dd> The effective UID of the calling process must match the owner (<i>sem_perm.uid</i>) or creator (<i>sem_perm.cuid</i>) of the semaphore set, or the caller must be privileged. The argument <i>semnum</i> is ignored.</dd>
 <dt><code>IPC_RMID</code></dt>
 <dd> Immediately remove the semaphore set, awakening all processes blocked in <code><a href="/docs/linux/man/2-semop/">semop</a></code>(2) calls on the set (with an error return and <i>errno</i> set to <code>EIDRM</code>). The effective user ID of the calling process must match the creator or owner of the semaphore set, or the caller must be privileged. The argument <i>semnum</i> is ignored.</dd>
 <dt><code>IPC_INFO</code> (Linux-specific)</dt>
 <dd> Return information about system-wide semaphore limits and parameters in the structure pointed to by <i>arg.__buf</i>. This structure is of type <i>seminfo</i>, defined in <i>&lt;sys/sem.h&gt;</i> if the <code>_GNU_SOURCE</code> feature test macro is defined:</dd>
-<dt>
-</dt><dd> struct seminfo {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int semmap;&nbsp;<wbr>&nbsp;/*&nbsp;Number of entries in semaphore<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;map;&nbsp;unused within kernel&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int semmni;&nbsp;<wbr>&nbsp;/*&nbsp;Maximum number of semaphore sets&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int semmns;&nbsp;<wbr>&nbsp;/*&nbsp;Maximum number of semaphores in all<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;semaphore sets&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int semmnu;&nbsp;<wbr>&nbsp;/*&nbsp;System-wide maximum number of undo<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;structures;&nbsp;unused within kernel&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int semmsl;&nbsp;<wbr>&nbsp;/*&nbsp;Maximum number of semaphores in a<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;set&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int semopm;&nbsp;<wbr>&nbsp;/*&nbsp;Maximum number of operations for<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<a href="/docs/linux/man/2-semop/">semop</a>(2)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int semume;&nbsp;<wbr>&nbsp;/*&nbsp;Maximum number of undo entries per<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;process;&nbsp;unused within kernel&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int semusz;&nbsp;<wbr>&nbsp;/*&nbsp;Size of struct sem_undo&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int semvmx;&nbsp;<wbr>&nbsp;/*&nbsp;Maximum semaphore value&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int semaem;&nbsp;<wbr>&nbsp;/*&nbsp;Max. value that can be recorded for<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;semaphore adjustment&nbsp;(SEM_UNDO)&nbsp;*/ };</dd>
-<dt>
-</dt><dd> The <i>semmsl</i>, <i>semmns</i>, <i>semopm</i>, and <i>semmni</i> settings can be changed via <i>/proc/sys/kernel/sem</i>; see <code><a href="/docs/linux/man/5-proc/">proc</a></code>(5) for details.</dd>
+<dd> struct seminfo {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int semmap;&nbsp;&nbsp;/*&nbsp;Number of entries in semaphore<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;map;&nbsp;unused within kernel&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int semmni;&nbsp;&nbsp;/*&nbsp;Maximum number of semaphore sets&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int semmns;&nbsp;&nbsp;/*&nbsp;Maximum number of semaphores in all<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;semaphore sets&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int semmnu;&nbsp;&nbsp;/*&nbsp;System-wide maximum number of undo<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;structures;&nbsp;unused within kernel&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int semmsl;&nbsp;&nbsp;/*&nbsp;Maximum number of semaphores in a<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int semopm;&nbsp;&nbsp;/*&nbsp;Maximum number of operations for<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="/docs/linux/man/2-semop/">semop</a>(2)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int semume;&nbsp;&nbsp;/*&nbsp;Maximum number of undo entries per<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;process;&nbsp;unused within kernel&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int semusz;&nbsp;&nbsp;/*&nbsp;Size of struct sem_undo&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int semvmx;&nbsp;&nbsp;/*&nbsp;Maximum semaphore value&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int semaem;&nbsp;&nbsp;/*&nbsp;Max. value that can be recorded for<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;semaphore adjustment&nbsp;(SEM_UNDO)&nbsp;*/ };</dd>
+<dd> The <i>semmsl</i>, <i>semmns</i>, <i>semopm</i>, and <i>semmni</i> settings can be changed via <i>/proc/sys/kernel/sem</i>; see <code><a href="/docs/linux/man/5-proc/">proc</a></code>(5) for details.</dd>
 <dt><code>SEM_INFO</code> (Linux-specific)</dt>
 <dd> Return a <i>seminfo</i> structure containing the same information as for <code>IPC_INFO</code>, except that the following fields are returned with information about system resources consumed by semaphores: the <i>semusz</i> field returns the number of semaphore sets that currently exist on the system; and the <i>semaem</i> field returns the total number of semaphores in all semaphore sets on the system.</dd>
 <dt><code>SEM_STAT</code> (Linux-specific)</dt>

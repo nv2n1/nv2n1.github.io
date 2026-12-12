@@ -20,21 +20,17 @@ description: "yum-langpacks – Plugin for yum"
 <dl>
 <dt><code>langavailable</code></dt>
 <dd>This command allows user to find if language support is available for the given input languages.</dd>
-<dd>
-</dd><dt><code>langinfo</code></dt>
+<dt><code>langinfo</code></dt>
 <dd>This command allows user to check which packages will get installed when the given input language support is installed.</dd>
-<dd>
-</dd><dt><code>langinstall</code></dt>
+<dt><code>langinstall</code></dt>
 <dd>This command allows user to install language packs for the given input languages.</dd>
-<dd>
-</dd><dt><code>langlist</code></dt>
+<dt><code>langlist</code></dt>
 <dd>This command prints list of the installed languages.</dd>
-<dd>
-</dd><dt><code>langremove</code></dt>
+<dt><code>langremove</code></dt>
 <dd>This command allows user to remove the installed language packs for a given input languages. </dd>
 <h2>Examples</h2>
-<p><code>To check what packages get installed for language codes es_ES, hi_IN and language names Japanese and Portuguese&nbsp;<wbr>(Brazil).</code><br/>
-yum langinfo es_ES&nbsp;<wbr>&quot;Japanese&quot;&nbsp;<wbr>hi_IN&nbsp;<wbr>&quot;Portuguese&nbsp;<wbr>(Brazil)&quot; </p>
+<p><code>To check what packages get installed for language codes es_ES, hi_IN and language names Japanese and Portuguese&nbsp;(Brazil).</code><br/>
+yum langinfo es_ES&nbsp;&quot;Japanese&quot;&nbsp;hi_IN&nbsp;&quot;Portuguese&nbsp;(Brazil)&quot; </p>
 <h2>Notes</h2>
 <p>These commands accept language codes or language names or mix of them as a input. </p>
 <h2>See Also</h2>

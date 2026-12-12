@@ -9,7 +9,7 @@ description: "setfont – load EGA/VGA console screen font"
 
 <p>setfont &#8211; load EGA/VGA console screen font</p>
 <h2>Synopsis</h2>
-<p><code>setfont</code> [<code>-O</code> <i>font+umap.orig</i>] [<code>-o</code> <i>font.orig</i>] [<code>-om</code> <i>cmap.orig</i>] [<code>-ou</code> <i>umap.orig</i>] [<code>&#8211;</code><i>N</i>] [<i>font.new &#8230;</i>] [<code>-m</code> <i>cmap</i>] [<code>-u</code> <i>umap</i>] [<code>-C</code> <i>console</i>] [<code>-h</code><i>H</i>] [<code>-v</code>] [<code>-V</code>]</p>
+<p><code>setfont</code> [<code>-O</code> <i>font+umap.orig</i>] [<code>-o</code> <i>font.orig</i>] [<code>-om</code> <i>cmap.orig</i>] [<code>-ou</code> <i>umap.orig</i>] [<code>--</code><i>N</i>] [<i>font.new &#8230;</i>] [<code>-m</code> <i>cmap</i>] [<code>-u</code> <i>umap</i>] [<code>-C</code> <i>console</i>] [<code>-h</code><i>H</i>] [<code>-v</code>] [<code>-V</code>]</p>
 <h2>Description</h2>
 <p>The <code>setfont</code> command reads a font from the file <i>font.new</i> and loads it into the EGA/VGA character generator, and optionally outputs the previous font. It can also load various mapping tables and output the previous versions. If no args are given (or only the option &#8211;<i>N</i> for some number <i>N</i>), then a default (8x<i>N</i>) font is loaded (see below). One may give several small fonts, all containing a Unicode table, and <code>setfont</code> will combine them and load the union. Typical use:</p>
 <dl>

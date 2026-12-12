@@ -4,6 +4,7 @@ name: "d_hash_and_lookup"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-d_hash_and_lookup/"
+description: "d_hash_and_lookup - hash the qstr then search for a dentry"
 ---
 
 d_hash_and_lookup - hash the qstr then search for a dentry
@@ -15,7 +16,7 @@ d_hash_and_lookup - hash the qstr then search for a dentry
 <h2>Arguments</h2>
 
 <i>dir</i>
-<dl><dd></dd><dd>Directory to search in</dd></dl>
+<dl><dd>Directory to search in</dd></dl>
  
 
  <i>name</i>

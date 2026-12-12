@@ -13,21 +13,21 @@ description: "tv_grab_combiner – Grab listings by combining data from several 
 <p> tv_grab_combiner &#8211;help </p>
 <p> tv_grab_combiner &#8211;configure [&#8211;config-file FILE] </p>
 <p> tv_grab_combiner [&#8211;config-file FILE]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;days N]&nbsp;<wbr>[&#8211;offset N]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;output&nbsp;<wbr>FILE]&nbsp;<wbr>[&#8211;quiet]</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;days N]&nbsp;[&#8211;offset N]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV and listings in XMLTV format by combining data from several other grabbers. </p>
-<p> First you must run <code>tv_grab_combiner &#8211;configure</code> to choose which grabbers you want to grab data with and how these grabbers should be configured. </p>
+<p> First you must run <code>tv_grab_combiner --configure</code> to choose which grabbers you want to grab data with and how these grabbers should be configured. </p>
 <p> Then you can run <code>tv_grab_combiner</code> with the &#8211;days and &#8211;offset options to grab data. Omitting these options will use the default values for these parameters for each grabber. Since these defaults differs between grabbers, you might end up with data for different periods of time for different channels.</p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;configure</code> Prompt for which grabbers to use, how these grabbers shall be configured and write the configuration file. </p>
-<p> <code>&#8211;config-file </code><code>FILE</code> Set the name of the configuration file, the default is <code>~/.xmltv/tv_grab_combiner.conf</code>. This is the file written by <code>&#8211;configure</code> and read when grabbing. </p>
-<p> <code>&#8211;output </code><code>FILE</code> When grabbing, write output to FILE rather than standard output. </p>
-<p> <code>&#8211;days N</code> When grabbing, grab N days rather than 5. </p>
-<p> <code>&#8211;offset N</code> Start grabbing at today + N days. N may be negative. </p>
-<p> <code>&#8211;quiet</code> Suppress the progress-bar normally shown on standard error. </p>
-<p> <code>&#8211;version</code> Show the version of the grabber. </p>
-<p> <code>&#8211;help</code> Print a help message and exit.</p>
+<p> <code>--configure</code> Prompt for which grabbers to use, how these grabbers shall be configured and write the configuration file. </p>
+<p> <code>--config-file </code><code>FILE</code> Set the name of the configuration file, the default is <code>~/.xmltv/tv_grab_combiner.conf</code>. This is the file written by <code>--configure</code> and read when grabbing. </p>
+<p> <code>--output </code><code>FILE</code> When grabbing, write output to FILE rather than standard output. </p>
+<p> <code>--days N</code> When grabbing, grab N days rather than 5. </p>
+<p> <code>--offset N</code> Start grabbing at today + N days. N may be negative. </p>
+<p> <code>--quiet</code> Suppress the progress-bar normally shown on standard error. </p>
+<p> <code>--version</code> Show the version of the grabber. </p>
+<p> <code>--help</code> Print a help message and exit.</p>
 <h2>ERROR HANDLING</h2>
 <p> If any of the called grabbers exit with an error, tv_grab_combiner will exit with a status code of 1 to indicate that the data is incomplete. If any grabber produces output that is not well-formed xml, the output from that grabber will be ignored and tv_grab_combiner will exit with a status code of 1.</p>
 <h2>ENVIRONMENT VARIABLES</h2>

@@ -21,29 +21,25 @@ description: "opacapture"
 <dd> Captures level of detail:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 1 (Local) Obtains local information from host. Default if no options are entered. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 2 (Fabric) In addition to <i>Local</i>, also obtains basic fabric information by queries to the SM and fabric error analysis using <code>opareport</code>. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 3 (Fabric+FDB) In addition to <i>Fabric</i>, also obtains the Forwarding Database (FDB), which includes the switch forwarding tables from the SM and the server multicast membership. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 4 (Analysis) In addition to <i>Fabric+FDB</i>, also obtains opaallanalysis results. If opaallanalysis has not yet been run, it is run as part of the capture. </p>
 </dd></dl>
 </dl>
@@ -52,7 +48,7 @@ description: "opacapture"
 <p> For detail levels 2 #8217#8211; 4, the additional information is only available on a node with Intel(R) Omni-Path Fabric Suite FastFabric Toolset installed. The information is gathered for every fabric specified in the /etc/sysconfig/opa/ports file. </p>
 <dl>
 <dt>
-&nbsp;<wbr><i>output_tgz_file</i>&nbsp;<wbr></dt>
+&nbsp;<i>output_tgz_file</i>&nbsp;</dt>
 <dd> The name of a file to be created by opacapture. The file name specified is overwritten if it already exists. Intel recommends using the .tgz suffix in the file name supplied. If the filename given does not have a .tgz suffix, the .tgz suffix is added. </dd>
 </dl>
 <h2>Examples</h2>

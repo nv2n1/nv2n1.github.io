@@ -36,21 +36,21 @@ The const overloads that return element sequences create a new std::valarray obj
 <h2>Notes</h2>
 <p>* For proper values of i and j, the following properties are true: </p>
 <pre><code>1) (a[i] = q, a[i]) == q</code></pre>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;For a non-const a.<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For a non-const a.<br/>
 2) &amp;a[i+j] == &amp;a[i] + j<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;This means that valarray elements are adjacent in memory.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This means that valarray elements are adjacent in memory.<br/>
 3) &amp;a[i] != &amp;b[j]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;This holds for every objects a and b that are not aliases of one another.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;This means that there are no aliases in the elements and this property can be used to perform some kinds of optimization.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This holds for every objects a and b that are not aliases of one another.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This means that there are no aliases in the elements and this property can be used to perform some kinds of optimization.<br/>
 * References become invalid on resize or when the array is destructed.<br/>
 For overloads (3,5,7,9), The function can be implemented with the return type different from std::valarray. In this case, the replacement type has the following properties:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* All const member functions of std::valarray are provided.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* std::valarray, std::slice_array, std::gslice_array, std::mask_array and std::indirect_array can be constructed from the replacement type.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* All functions accepting an argument of type const std::valarray&amp;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;except begin() and end()<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(since C++11)</i> should also accept the replacement type.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* All functions accepting two arguments of type const std::valarray&amp; should accept every combination of const std::valarray&amp; and the replacement type.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* The return type does not add more than two levels of template nesting over the most deeply-nested argument type. </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* All const member functions of std::valarray are provided.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* std::valarray, std::slice_array, std::gslice_array, std::mask_array and std::indirect_array can be constructed from the replacement type.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* All functions accepting an argument of type const std::valarray&amp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;except begin() and end()<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(since C++11)</i> should also accept the replacement type.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* All functions accepting two arguments of type const std::valarray&amp; should accept every combination of const std::valarray&amp; and the replacement type.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* The return type does not add more than two levels of template nesting over the most deeply-nested argument type. </p>
 <h2>Notes</h2>
 <p>Slice/mask/indirect index accesses do not chain: v[v==n][std::slice(0,5,2)] = x; is an error because std::mask_array (the type of v[v==n]) does not have operator[].</p>
 <h2>Example</h2>
@@ -76,5 +76,5 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;Initial valarray: 0 1 2 3 4 5 6 7 8 9<br/>
-&nbsp;<wbr>&nbsp;After v[v&gt;5]=-1: 0 1 2 3 4 5 -1 -1 -1 -1</p>
+<p>&nbsp;&nbsp;Initial valarray: 0 1 2 3 4 5 6 7 8 9<br/>
+&nbsp;&nbsp;After v[v&gt;5]=-1: 0 1 2 3 4 5 -1 -1 -1 -1</p>

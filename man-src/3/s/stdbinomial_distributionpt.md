@@ -4,6 +4,7 @@ name: "stdbinomial_distributionpt"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbinomial_distributionpt/"
+description: "std::binomial_distribution<IntType>::p,t - std::binomial_distribution<IntType>::p,t"
 ---
 
 std::binomial_distribution&lt;IntType&gt;::p,t - std::binomial_distribution&lt;IntType&gt;::p,t
@@ -29,5 +30,5 @@ Returns the parameters the distribution was constructed with.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets or sets the distribution parameter object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets or sets the distribution parameter object 
 param <i>(public member function)</i> 

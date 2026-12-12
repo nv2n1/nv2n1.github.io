@@ -5,6 +5,7 @@ name: "fltk-config"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fltk-config/"
+description: "fltk-config - script to get information about the installed version of fltk."
 ---
 
 fltk-config - script to get information about the installed version of fltk. 
@@ -23,13 +24,11 @@ fltk-config - script to get information about the installed version of fltk.
 </dt><dd> 
  Displays the current FLTK API version number, e.g. &quot;1.1&quot;.
 </dd><dt>--cc
-</dt><dd>
-</dd><dt>--cxx
+</dt><dt>--cxx
 </dt><dd> 
  Displays the C/C++ compiler that was used to compile FLTK.
 </dd><dt>--cflags
-</dt><dd>
-</dd><dt>--cxxflags
+</dt><dt>--cxxflags
 </dt><dd> 
  Displays the C/C++ compiler options to use when compiling source files that use FLTK.
 </dd><dt>--compile <i>program.cxx</i>

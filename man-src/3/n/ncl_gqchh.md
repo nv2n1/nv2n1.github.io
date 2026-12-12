@@ -4,6 +4,7 @@ name: "ncl_gqchh"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqchh/"
+description: "GQCHH (Inquire character height) - retrieves the current character height."
 ---
 
 GQCHH (Inquire character height) - retrieves the current character height.

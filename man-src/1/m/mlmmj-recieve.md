@@ -27,8 +27,6 @@ description: "mlmmj-recieve – recieve mails for an mlmmj managed mailinglist"
 <h2>AUTHORS</h2>
 <p> This manual page was written by the following persons:</p>
 <dl>
-<dt>
-</dt><dd>S�ren Boll Overgaard &lt;boll [at] debian.org&gt; (based on html2man output)</dd>
-<dt>
-</dt><dd>Mads Martin J�rgensen &lt;mmj [at] mmj.dk&gt; </dd>
+<dd>S�ren Boll Overgaard &lt;boll [at] debian.org&gt; (based on html2man output)</dd>
+<dd>Mads Martin J�rgensen &lt;mmj [at] mmj.dk&gt; </dd>
 </dl>

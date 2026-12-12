@@ -37,10 +37,8 @@ description: "rsyslog.conf – rsyslogd(8) configuration file"
 <dd>Input plugin for plain TCP syslog. Replaces the deprecated -t option. Can be used like this:</dd>
 <dd>$ModLoad imtcp</dd>
 <dd>$InputTCPServerRun 514</dd>
-<dt>
-</dt><dt><i>imrelp</i></dt>
-<dd>
-</dd><dd>Input plugin for the RELP protocol. RELP can be used instead of UDP or plain TCP syslog to provide reliable delivery of syslog messages. Please note that plain TCP syslog does NOT provide truly reliable delivery, with it messages may be lost when there is a connection problem or the server shuts down. RELP prevents message loss in those cases. It can be used like this:</dd>
+<dt><i>imrelp</i></dt>
+<dd>Input plugin for the RELP protocol. RELP can be used instead of UDP or plain TCP syslog to provide reliable delivery of syslog messages. Please note that plain TCP syslog does NOT provide truly reliable delivery, with it messages may be lost when there is a connection problem or the server shuts down. RELP prevents message loss in those cases. It can be used like this:</dd>
 <dd>$ModLoad imrelp</dd>
 <dd>$InputRELPServerRun 2514</dd>
 <dt><i>imgssapi</i></dt>
@@ -128,9 +126,9 @@ description: "rsyslog.conf – rsyslogd(8) configuration file"
 <p> The program-to-execute can be any valid executable. It receives the template string as a single parameter (argv[1]).</p>
 <h2>Filter Conditions</h2>
 <p>Rsyslog offers three different types &quot;filter conditions&quot;: </p>
-<p>*&nbsp;<wbr>&quot;traditional&quot;&nbsp;<wbr>severity and facility based selectors </p>
-<p>*&nbsp;<wbr>property-based filters </p>
-<p>*&nbsp;<wbr>expression-based filters</p>
+<p>*&nbsp;&quot;traditional&quot;&nbsp;severity and facility based selectors </p>
+<p>*&nbsp;property-based filters </p>
+<p>*&nbsp;expression-based filters</p>
 <h3>Selectors</h3>
 <p><code>Selectors are the traditional way of filtering syslog messages. </code> They have been kept in rsyslog with their original syntax, because it is well-known, highly effective and also needed for compatibility with stock syslogd configuration files. If you just need to filter based on priority and facility, you should do this with selector lines. They are not second-class citizens in rsyslog and offer the best performance for this job.</p>
 <h3>Property-Based Filters</h3>
@@ -164,21 +162,20 @@ description: "rsyslog.conf – rsyslogd(8) configuration file"
  is a new line. The set in rsyslog is a bit restricted currently. </p>
 <p> All text in the template is used literally, except for things within percent signs. These are properties and allow you access to the contents of the syslog message. Properties are accessed via the property replacer and it can for example pick a substring or do date-specific formatting. More on this is the PROPERTY REPLACER section of this manpage. </p>
 <p> To escape: </p>
-<p>%&nbsp;<wbr>=&nbsp;<wbr>\% </p>
-<p>\&nbsp;<wbr>=&nbsp;<wbr>\&nbsp;<wbr>&#8211;&gt;&nbsp;<wbr>&#8216;\&#8217;&nbsp;<wbr>is used to escape&nbsp;<wbr>(as in C) </p>
+<p>%&nbsp;=&nbsp;\% </p>
+<p>\&nbsp;=&nbsp;\&nbsp;&#8211;&gt;&nbsp;&#8216;\&#8217;&nbsp;is used to escape&nbsp;(as in C) </p>
 <p> $template TraditionalFormat,&quot;%timegenerated% %HOSTNAME% %syslogtag%%msg%
 &quot; </p>
 <p> Properties can be accessed by the property replacer (see there for details). </p>
 <p> <code>Please note that templates can also by used to generate selector lines with dynamic file names.</code> For example, if you would like to split syslog messages from different hosts to different files (one per host), you can define the following template: </p>
 <dl>
 <dd><code>$template DynFile,/var/log/system-%HOSTNAME%.log</code></dd></dl>
-<p>&nbsp;<wbr> This template can then be used when defining an output selector line. It will result in something like &quot;/var/log/system-localhost.log&quot;</p>
+<p>&nbsp; This template can then be used when defining an output selector line. It will result in something like &quot;/var/log/system-localhost.log&quot;</p>
 <h3>Template options</h3>
 <p>The &lt;options&gt; part is optional. It carries options influencing the template as whole. See details below. Be sure NOT to mistake template options with property options &#8211; the later ones are processed by the property replacer and apply to a SINGLE property, only (and not the whole template). </p>
 <p> Template options are case-insensitive. Currently defined are: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>sql</dt>
 <dd>format the string suitable for a SQL statement in MySQL format. This will replace single quotes (&quot;&#8217;&quot;) and the backslash character by their backslash-escaped counterpart (&quot;&#8217;&quot; and &quot;\&quot;) inside each field. Please note that in MySQL configuration, the NO_BACKSLASH_ESCAPES mode must be turned off for this format to work (this is the default). </dd>
 <dt>stdsql</dt>

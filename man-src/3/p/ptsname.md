@@ -15,12 +15,12 @@ int ptsname_r(int fd, char *buf, size_t buflen);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>ptsname</code>(): </p>
 <dl>
 <dd>Since glibc 2.24:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_XOPEN_SOURCE&nbsp;&gt;=&nbsp;500 ||<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(_XOPEN_SOURCE&nbsp;&amp;&amp;&nbsp;_XOPEN_SOURCE_EXTENDED)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;_XOPEN_SOURCE&nbsp;&gt;=&nbsp;500 ||<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(_XOPEN_SOURCE&nbsp;&amp;&amp;&nbsp;_XOPEN_SOURCE_EXTENDED)<br/>
  Glibc 2.23 and earlier:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_XOPEN_SOURCE</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;_XOPEN_SOURCE</dd></dl>
 <p> <code>ptsname_r</code>():<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_GNU_SOURCE</p>
+&nbsp;&nbsp;&nbsp;&nbsp;_GNU_SOURCE</p>
 <h2>Description</h2>
 <p>The <code>ptsname</code>() function returns the name of the slave pseudoterminal device corresponding to the master referred to by the file descriptor <i>fd</i>. </p>
 <p> The <code>ptsname_r</code>() function is the reentrant equivalent of <code>ptsname</code>(). It returns the name of the slave pseudoterminal device as a null-terminated string in the buffer pointed to by <i>buf</i>. The <i>buflen</i> argument specifies the number of bytes available in <i>buf</i>.</p>

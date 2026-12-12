@@ -5,6 +5,7 @@ name: "perllexwarn"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perllexwarn/"
+description: "perllexwarn - Perl Lexical Warnings"
 ---
 
 perllexwarn - Perl Lexical Warnings 

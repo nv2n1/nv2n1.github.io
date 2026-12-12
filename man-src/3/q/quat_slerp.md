@@ -4,6 +4,7 @@ name: "quat_slerp"
 section: "3"
 letter: "q"
 url: "/docs/linux/man/3-quat_slerp/"
+description: "quat_slerp - Version of quat_interpolate() allowing control over the rotation. Allegro game programming library."
 ---
 
 quat_slerp - Version of quat_interpolate() allowing control over the rotation. Allegro game programming library.

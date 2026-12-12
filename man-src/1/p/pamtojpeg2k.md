@@ -34,7 +34,7 @@ description: "pamtojpeg2k – convert PAM/PNM image to a JPEG-2000 code stream"
 <dd> This option causes <code>pamtojpeg2k</code> to issue informational messages about the conversion process. </dd>
 <dt><code>-debuglevel</code>=<i>number</i></dt>
 <dd> This option controls debug messages from the Jasper library. <code>pamtojpeg2k</code> passes <i>number</i> as the debug level to the Jasper JPC encoder. </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr></dl>
+<p>&nbsp;&nbsp;</dl>
 <h2>EXAMPLES</h2>
 <p> This example compresses losslessly. </p>
 <pre>

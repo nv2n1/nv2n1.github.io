@@ -170,7 +170,7 @@ description: "perl587delta – what is new for perl v5.8.7"
 <dd> <p> Several <code>&quot;pack&quot;</code>/<code>&quot;unpack&quot;</code> bug fixes: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Checksums with <code>&quot;b&quot;</code> or <code>&quot;B&quot;</code> formats were broken. </p>
@@ -192,7 +192,7 @@ description: "perl587delta – what is new for perl v5.8.7"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> Using closures with ithreads could cause perl to crash. This was due to failure to correctly lock internal OP structures, and has been fixed. </p>
  </dd>

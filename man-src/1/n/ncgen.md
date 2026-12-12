@@ -11,8 +11,7 @@ description: "ncgen – From a CDL file generate a netCDF-3 file, a netCDF-4 fil
 <p> ncgen &#8211; From a CDL file generate a netCDF-3 file, a netCDF-4 file or a C program</p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt>
-</dt><dd>ncgen [-b] [-c] [-f] [-k <i>format_name</i>] [-<i>format_code</i>] [-l <i>output language</i>] [-n] [-o <i>netcdf_filename</i>] [-x] [<i>input_file</i>]</dd></dl>
+<dd>ncgen [-b] [-c] [-f] [-k <i>format_name</i>] [-<i>format_code</i>] [-l <i>output language</i>] [-n] [-o <i>netcdf_filename</i>] [-x] [<i>input_file</i>]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>ncgen</code> generates either a netCDF-3 (i.e. classic) binary .nc file, a netCDF-4 (i.e. enhanced) binary .nc file or a file in some source language that when executed will construct the corresponding binary .nc file. The input to <code>ncgen</code> is a description of a netCDF file in a small language known as CDL (network Common Data form Language), described below. Input is read from standard input if no input_file is specified. If no options are specified in invoking <code>ncgen</code>, it merely checks the syntax of the input CDL file, producing error messages for any violations of CDL syntax. Other options can be used, for example, to create the corresponding netCDF file, or to generate a C program that uses the netCDF C interface to create the netCDF file. </p>
 <p> Note that this version of ncgen was originally called ncgen4. The older ncgen program has been renamed to ncgen3. </p>
@@ -28,20 +27,16 @@ description: "ncgen – From a CDL file generate a netCDF-3 file, a netCDF-4 fil
 <dt><code>-o</code> netcdf_file</dt>
 <dd> Name of the file to pass to calls to &quot;nc_create()&quot;. If this option is specified it implies (in the absence of any explicit -l flag) the &quot;<code>-b</code>&quot; option. This option is necessary because netCDF files cannot be written directly to standard output, since standard output is not seekable.</dd>
 <dt><code>-k </code><i>format_name</i></dt>
-<dd>
-</dd><dt><code>&#8211;</code><i>format_code</i></dt>
+<dt><code>--</code><i>format_code</i></dt>
 <dd> The -k flag specifies the format of the file to be created and, by inference, the data model accepted by ncgen (i.e. netcdf-3 (classic) versus netcdf-4). As a shortcut, a numeric <i>format_code</i> may be specified instead. The possible <i>format_name</i> values for the -k option are:</dd>
 <dl>
 <dl>
 <dl>
 <dt>&#8216;classic&#8217; or &#8216;nc3&#8217; =&gt; netCDF classic format</dt>
-<dd>
-</dd><dt>&#8217;64-bit offset&#8217; or &#8216;nc6&#8217; =&gt; netCDF 64-bit format</dt>
-<dd>
-</dd><dt>&#8216;netCDF-4&#8217; 0r &#8216;nc4&#8217; =&gt; netCDF-4 format (enhanced data model)</dt>
-<dd>
-</dd><dt>&#8216;netCDF-4 classic model&#8217; or &#8216;nc7&#8217; =&gt; netCDF-4 classic model format</dt>
-<dd></dd></dl>
+<dt>&#8217;64-bit offset&#8217; or &#8216;nc6&#8217; =&gt; netCDF 64-bit format</dt>
+<dt>&#8216;netCDF-4&#8217; 0r &#8216;nc4&#8217; =&gt; netCDF-4 format (enhanced data model)</dt>
+<dt>&#8216;netCDF-4 classic model&#8217; or &#8216;nc7&#8217; =&gt; netCDF-4 classic model format</dt>
+</dl>
 </dl>
 </dl>
 <p> Accepted <i>format_number</i> arguments, just shortcuts for format_names, are:</p>
@@ -49,13 +44,10 @@ description: "ncgen – From a CDL file generate a netCDF-3 file, a netCDF-4 fil
 <dl>
 <dl>
 <dt>3 =&gt; netcdf classic format</dt>
-<dd>
-</dd><dt>6 =&gt; netCDF 64-bit format</dt>
-<dd>
-</dd><dt>4 =&gt; netCDF-4 format (enhanced data model)</dt>
-<dd>
-</dd><dt>7 =&gt; netCDF-4 classic model format</dt>
-<dd></dd></dl>
+<dt>6 =&gt; netCDF 64-bit format</dt>
+<dt>4 =&gt; netCDF-4 format (enhanced data model)</dt>
+<dt>7 =&gt; netCDF-4 classic model format</dt>
+</dl>
 </dl>
 </dl>
 <p> The numeric code &quot;7&quot; is used because &quot;7=3+4&quot;, a mnemonic for the format that uses the netCDF-3 data model for compatibility with the netCDF-4 storage format for performance. Credit is due to NCO for use of these numeric codes instead of the old and confusing format numbers.</dl>
@@ -69,8 +61,7 @@ description: "ncgen – From a CDL file generate a netCDF-3 file, a netCDF-4 fil
 <dl>
 <dl>
 <dt>c|C&#8217; =&gt; C language output.</dt>
-<dd>
-</dd><dt>f77|fortran77&#8242; =&gt; FORTRAN 77 language output</dt>
+<dt>f77|fortran77&#8242; =&gt; FORTRAN 77 language output</dt>
 <dd> ; note that currently only the classic model is supported.</dd>
 <dt>j|java&#8217; =&gt; (experimental) Java language output</dt>
 <dd> ; targets the existing Unidata Java interface, which means that only the classic model is supported.</dd></dl>
@@ -81,12 +72,10 @@ description: "ncgen – From a CDL file generate a netCDF-3 file, a netCDF-4 fil
 <p> The choice of output format is determined by three flags.</p>
 <dl>
 <dt><code>-k flag.</code></dt>
-<dd>
-</dd><dt><code>_Format attribute (see below).</code></dt>
-<dd>
-</dd><dt><code>Occurrence of netcdf-4 constructs in the input CDL.</code></dt>
+<dt><code>_Format attribute (see below).</code></dt>
+<dt><code>Occurrence of netcdf-4 constructs in the input CDL.</code></dt>
 <dd> The term &quot;netCDF-4 constructs&quot; means constructs from the enhanced data model, not just special performance-related attributes such as<br/>
-&nbsp;<wbr>_ChunkSizes,&nbsp;<wbr>_DeflateLevel,&nbsp;<wbr>_Endianness, etc.</dd></dl>
+&nbsp;_ChunkSizes,&nbsp;_DeflateLevel,&nbsp;_Endianness, etc.</dd></dl>
 <p> The rules are as follows, in order of application.</p>
 <dl>
 <dt><code>1.</code></dt>
@@ -105,27 +94,23 @@ description: "ncgen – From a CDL file generate a netCDF-3 file, a netCDF-4 fil
 <p> Check the syntax of the CDL file `<code>foo.cdl</code>&#8216;:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>ncgen foo.cdl</dd></dl>
+<dd>ncgen foo.cdl</dd></dl>
 </dl>
 <p> From the CDL file `<code>foo.cdl</code>&#8216;, generate an equivalent binary netCDF file named `<code>x.nc</code>&#8216;:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>ncgen -o x.nc foo.cdl</dd></dl>
+<dd>ncgen -o x.nc foo.cdl</dd></dl>
 </dl>
 <p> From the CDL file `<code>foo.cdl</code>&#8216;, generate a C program containing the netCDF function invocations necessary to create an equivalent binary netCDF file named `<code>x.nc</code>&#8216;:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>ncgen -lc foo.cdl &gt;x.c</dd></dl>
+<dd>ncgen -lc foo.cdl &gt;x.c</dd></dl>
 </dl>
 <h2>USAGE</h2>
 <h3>CDL Syntax Overview</h3>
 <p> Below is an example of CDL syntax, describing a netCDF file with several named dimensions (lat, lon, and time), variables (Z, t, p, rh, lat, lon, time), variable attributes (units, long_name, valid_range, _FillValue), and some data. CDL keywords are in boldface. (This example is intended to illustrate the syntax; a real CDL file would have a more complete set of attributes so that the data would be more completely self-describing.)</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 netcdf foo
 { // an example netCDF specification in CDL
@@ -203,10 +188,8 @@ x : a = ...
 <p> The names for CDL dimensions, variables, attributes, types, and groups may contain any non-control utf-8 character except the forward slash character (`/&#8217;). However, certain characters must escaped if they are used in a name, where the escape character is the backward slash `\&#8217;. In particular, if the leading character off the name is a digit (0-9), then it must be preceded by the escape character. In addition, the characters ` !&quot;#$%&amp;()*,:;&lt;=&gt;?[]^`'{}|~\&#8217; must be escaped if they occur anywhere in a name. Note also that attribute names that begin with an underscore (`_&#8217;) are reserved for the use of Unidata and should not be used in user defined attributes. </p>
 <p> Note also that the words `variable&#8217;, `dimension&#8217;, `data&#8217;, `group&#8217;, and `types&#8217; are legal CDL names, but be careful that there is a space between them and any following colon character when used as a variable name. This is mostly an issue with attribute declarations. For example, consider this.</p>
 <dl>
-<dt>
-</dt><dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 netcdf&#8230;<br/>
 {<br/>
     &#8230; variables : int dimensions;<br/>
@@ -221,8 +204,7 @@ dimensions:<br/>
 <dd>The optional <code>data:</code> section of a CDL specification is where netCDF variables may be initialized. The syntax of an initialization is simple: a variable name, an equals sign, and a comma-delimited list of constants (possibly separated by spaces, tabs and newlines) terminated with a semicolon. For multi-dimensional arrays, the last dimension varies fastest. Thus row-order rather than column order is used for matrices. If fewer values are supplied than are needed to fill a variable, it is extended with a type-dependent `fill value&#8217;, which can be overridden by supplying a value for a distinguished variable attribute named `_FillValue&#8217;. The types of constants need not match the type declared for a variable; coercions are done to convert integers to floating point, for example. The constant `_&#8217; can be used to designate the fill value for a variable. If the type of the variable is explicitly `string&#8217;, then the special constant `NIL` can be used to represent a nil string, which is not the same as a zero length string.</dd>
 <h3>Primitive Data Types</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 char characters<br/>
         byte 8 &#8211;<br/>
     bit data short 16 &#8211; bit signed integers int 32 &#8211; bit signed integers long(synonymous with int) int64 64 &#8211; bit signed integers float IEEE single precision floating point(32 bits) real(synonymous with float) double IEEE double precision floating point(64 bits) ubyte unsigned 8 &#8211; bit data ushort 16 &#8211; bit unsigned integers uint 32 &#8211; bit unsigned integers uint64 64 &#8211; bit unsigned integers string arbitrary length strings
@@ -240,10 +222,9 @@ char characters<br/>
 <h3>CDL Constants</h3>
 <p> Constants assigned to attributes or variables may be of any of the basic netCDF types. The syntax for constants is similar to C syntax, except that type suffixes must be appended to shorts and floats to distinguish them from longs and doubles. </p>
 <p> A <i>byte</i> constant is represented by<br/>
-&nbsp;<wbr>an integer constant with a&nbsp;<wbr>`b&#8217;&nbsp;<wbr>(or `B&#8217;) appended. In the old netCDF-2 API, byte constants could also be represented using single characters or standard C character escape sequences such as `a&#8217; or `. This is still supported for backward compatibility, but deprecated to make the distinction clear between the numeric byte type and the textual char type. Example byte constants include:</p>
+&nbsp;an integer constant with a&nbsp;`b&#8217;&nbsp;(or `B&#8217;) appended. In the old netCDF-2 API, byte constants could also be represented using single characters or standard C character escape sequences such as `a&#8217; or `. This is still supported for backward compatibility, but deprecated to make the distinction clear between the numeric byte type and the textual char type. Example byte constants include:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  0b             // a zero byte
  -1b            // -1 as an 8-bit byte
@@ -252,8 +233,7 @@ char characters<br/>
 </dd></dl>
 <p> <i>short</i> integer constants are intended for representing 16-bit signed quantities. The form of a <i>short</i> constant is an integer constant with an `s&#8217; or `S&#8217; appended. If a <i>short</i> constant begins with `0&#8242;, it is interpreted as octal, except that if it begins with `0x&#8217;, it is interpreted as a hexadecimal constant. For example:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 -2s     // a short -2
 0123s   // octal
@@ -262,8 +242,7 @@ char characters<br/>
 </dd></dl>
 <p> <i>int</i> integer constants are intended for representing 32-bit signed quantities. The form of an <i>int</i> constant is an ordinary integer constant, although it is acceptable to append an optional `l&#8217; or `L&#8217; (again, deprecated). If an <i>int</i> constant begins with `0&#8242;, it is interpreted as octal, except that if it begins with `0x&#8217;, it is interpreted as a hexadecimal constant (but see opaque constants below). Examples of valid <i>int</i> constants include:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 -2
 1234567890L
@@ -273,8 +252,7 @@ char characters<br/>
 </dd></dl>
 <p> <i>int64</i> integer constants are intended for representing 64-bit signed quantities. The form of an <i>int64</i> constant is an integer constant with an `ll&#8217; or `LL&#8217; appended. If an <i>int64</i> constant begins with `0&#8242;, it is interpreted as octal, except that if it begins with `0x&#8217;, it is interpreted as a hexadecimal constant. For example:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 -2ll    // an unsigned -2
 0123LL  // octal
@@ -283,8 +261,7 @@ char characters<br/>
 </dd></dl>
 <p> Floating point constants of type <i>float</i> are appropriate for representing floating point data with about seven significant digits of precision. The form of a <i>float</i> constant is the same as a C floating point constant with an `f&#8217; or `F&#8217; appended. For example the following are all acceptable <i>float</i> constants:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 -2.0f
 3.14159265358979f       // will be truncated to less precision
@@ -293,8 +270,7 @@ char characters<br/>
 </dd></dl>
 <p> Floating point constants of type <i>double</i> are appropriate for representing floating point data with about sixteen significant digits of precision. The form of a <i>double</i> constant is the same as a C floating point constant. An optional `d&#8217; or `D&#8217; may be appended. For example the following are all acceptable <i>double</i> constants:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 -2.0
 3.141592653589793
@@ -307,8 +283,7 @@ char characters<br/>
 <p> The interpretation of char constants is that those that are in the printable ASCII range (&#8216; &#8216;..&#8217;~&#8217;) are assumed to be encoded as the 1-byte subset ofUTF-8, which is equivalent to US-ASCII. In all cases, the usual C string escape conventions are honored for values from 0 thru 127. Values greater than 127 are allowed, but their encoding is undefined. For netCDF extended, the use of the char type is deprecated in favor of the string type. </p>
 <p> Some character constant examples are as follows.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  'a'            // ASCII `a'
  &quot;a&quot;            // equivalent to 'a'
@@ -339,12 +314,9 @@ cmpd_t var[2] = {t11, t12, &#8230; t1N}, {t21, t22, &#8230; t2n};<br/>
 <p> The type being referenced (t1) is the one within group g2, which in turn is nested in group g1. The similarity of this notation to Unix file paths is deliberate, and one can consider groups as a form of directory structure. </p>
 <p> When name is not prefixed, then scope rules are applied to locate the specified declaration. Currently, there are three rules: one for dimensions, one for types and enumeration constants, and one for all others.</p>
 <dl>
-<dt>
-</dt><dd>When an unprefixed name of a dimension is used (as in a variable declaration), ncgen first looks in the immediately enclosing group for the dimension. If it is not found there, then it looks in the group enclosing this group. This continues up the group hierarchy until the dimension is found, or there are no more groups to search.</dd>
-<dt>
-</dt><dd>2. When an unprefixed name of a type or an enumeration constant is used, ncgen searches the group tree using a pre-order depth-first search. This essentially means that it will find the matching declaration that precedes the reference textually in the cdl file and that is &quot;highest&quot; in the group hierarchy.</dd>
-<dt>
-</dt><dd>3. For all other names, only the immediately enclosing group is searched.</dd></dl>
+<dd>When an unprefixed name of a dimension is used (as in a variable declaration), ncgen first looks in the immediately enclosing group for the dimension. If it is not found there, then it looks in the group enclosing this group. This continues up the group hierarchy until the dimension is found, or there are no more groups to search.</dd>
+<dd>2. When an unprefixed name of a type or an enumeration constant is used, ncgen searches the group tree using a pre-order depth-first search. This essentially means that it will find the matching declaration that precedes the reference textually in the cdl file and that is &quot;highest&quot; in the group hierarchy.</dd>
+<dd>3. For all other names, only the immediately enclosing group is searched.</dd></dl>
 <p> One final note. Forward references are not allowed. This means that specifying, for example, /g1/g2/t1 will fail if this reference occurs before g1 and/or g2 are defined.</p>
 <h3>Specifying Enumeration Constants</h3>
 <p> References to Enumeration constants (in data lists) can be ambiguous since the same enumeration constant name can be defined in more than one enumeration. If a cdl file specified an ambiguous constant, then ncgen will signal an error. Such constants can be disambiguated in two ways.</p>
@@ -394,8 +366,7 @@ cmpd_t var[2] = {t11, t12, &#8230; t1N}, {t21, t22, &#8230; t2n};<br/>
 <h3>Specifying Character Datalists</h3>
 <p> Specifying datalists for variables of type char also has some complications. consider, for example</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 dimensions : u = UNLIMITED;<br/>
 d1 = 1;<br/>
 d2 = 2;<br/>
@@ -443,10 +414,10 @@ datalist: var={{&quot;1&quot;, &quot;two&quot;}}, {{&quot;three&quot;},{&quot;fo
 <pre><code>datalist: var={{&quot;1&quot;,&quot;t&quot;,&quot;w&quot;,&quot;o&quot;}}, {{&quot;t&quot;,&quot;h&quot;,&quot;r&quot;,&quot;e&quot;,&quot;e&quot;},{&quot;f&quot;,&quot;o&quot;,&quot;u&quot;,&quot;r&quot;,&quot;x&quot;,&quot;y&quot;}};
 </code></pre>
 <p> The effective size of u3 will be the max of the two instance lengths (six in this case) and the shorter ones will be padded to produce this. </p>
-<pre><code>datalist: var={{&quot;1&quot;,&quot;t&quot;,&quot;w&quot;,&quot;o&quot;,&quot;&nbsp;<wbr>&quot;,&quot;&nbsp;<wbr>&quot;}}, {{&quot;t&quot;,&quot;h&quot;,&quot;r&quot;,&quot;e&quot;,&quot;e&quot;,&quot;&nbsp;<wbr>&quot;},{&quot;f&quot;,&quot;o&quot;,&quot;u&quot;,&quot;r&quot;,&quot;x&quot;,&quot;y&quot;}};
+<pre><code>datalist: var={{&quot;1&quot;,&quot;t&quot;,&quot;w&quot;,&quot;o&quot;,&quot;&nbsp;&quot;,&quot;&nbsp;&quot;}}, {{&quot;t&quot;,&quot;h&quot;,&quot;r&quot;,&quot;e&quot;,&quot;e&quot;,&quot;&nbsp;&quot;},{&quot;f&quot;,&quot;o&quot;,&quot;u&quot;,&quot;r&quot;,&quot;x&quot;,&quot;y&quot;}};
 </code></pre>
 <p> Note however that the first instance of u2 is less than the max length of u2, so we need to add a filler for another instance of u2, producing this. </p>
-<pre><code>datalist: var={{&quot;1&quot;,&quot;t&quot;,&quot;w&quot;,&quot;o&quot;,&quot;&nbsp;<wbr>&quot;,&quot;&nbsp;<wbr>&quot;},{&quot;&nbsp;<wbr>&quot;,&quot;&nbsp;<wbr>&quot;,&quot;&nbsp;<wbr>&quot;,&quot;&nbsp;<wbr>&quot;,&quot;&nbsp;<wbr>&quot;,&quot;&nbsp;<wbr>&quot;}}, {{&quot;t&quot;,&quot;h&quot;,&quot;r&quot;,&quot;e&quot;,&quot;e&quot;,&quot;&nbsp;<wbr>&quot;},{&quot;f&quot;,&quot;o&quot;,&quot;u&quot;,&quot;r&quot;,&quot;x&quot;,&quot;y&quot;}};
+<pre><code>datalist: var={{&quot;1&quot;,&quot;t&quot;,&quot;w&quot;,&quot;o&quot;,&quot;&nbsp;&quot;,&quot;&nbsp;&quot;},{&quot;&nbsp;&quot;,&quot;&nbsp;&quot;,&quot;&nbsp;&quot;,&quot;&nbsp;&quot;,&quot;&nbsp;&quot;,&quot;&nbsp;&quot;}}, {{&quot;t&quot;,&quot;h&quot;,&quot;r&quot;,&quot;e&quot;,&quot;e&quot;,&quot;&nbsp;&quot;},{&quot;f&quot;,&quot;o&quot;,&quot;u&quot;,&quot;r&quot;,&quot;x&quot;,&quot;y&quot;}};
 </code></pre>
 <h2>BUGS</h2>
 <p> The programs generated by <code>ncgen</code> when using the <code>-c</code> flag use initialization statements to store data in variables, and will fail to produce compilable programs if you try to use them for large datasets, since the resulting statements may exceed the line length or number of continuation statements permitted by the compiler. </p>

@@ -4,6 +4,7 @@ name: "xchangekeyboarddevice"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xchangekeyboarddevice/"
+description: "XChangeKeyboardDevice - change which device is used as the X keyboard"
 ---
 
 XChangeKeyboardDevice - change which device is used as the X keyboard 

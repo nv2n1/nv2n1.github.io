@@ -13,8 +13,7 @@ description: "usb_add_function – add a function to a configuration"
 <h2>Arguments</h2>
 <p><i>config</i></p>
 <dl>
-<dd>
-</dd><dd>the configuration</dd></dl>
+<dd>the configuration</dd></dl>
 <p> <i>function</i></p>
 <dl>
 <dd>the function being added</dd></dl>

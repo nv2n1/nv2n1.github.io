@@ -4,6 +4,7 @@ name: "ncl_gqfaci"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqfaci/"
+description: "GQFACI (Inquire fill area color index) - retrieves the current fill area color index."
 ---
 
 GQFACI (Inquire fill area color index) - retrieves the current fill area color index.

@@ -16,11 +16,9 @@ description: "globus-hostname – Print the system host name"
 <p> The full set of options to <code>globus-hostname</code> are </p>
 <p> <code>-help, -h</code></p>
 <dl>
-<dt>
-</dt><dd> Show usage information and exit.</dd></dl>
+<dd> Show usage information and exit.</dd></dl>
 <p> <code>-version, -versions</code></p>
 <dl>
-<dt>
-</dt><dd> Show version information and exit.</dd></dl>
+<dd> Show version information and exit.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Copyright &#169; 1999-2016 University of Chicago </p>

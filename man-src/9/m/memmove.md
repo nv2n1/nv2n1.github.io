@@ -13,8 +13,7 @@ description: "memmove – Copy one area of memory to another"
 <h2>Arguments</h2>
 <p><i>dest</i></p>
 <dl>
-<dd>
-</dd><dd>Where to copy to</dd></dl>
+<dd>Where to copy to</dd></dl>
 <p> <i>src</i></p>
 <dl>
 <dd>Where to copy from</dd></dl>

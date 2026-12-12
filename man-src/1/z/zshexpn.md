@@ -318,7 +318,7 @@ scalar=&quot;only word&quot;
 <dd> <p> <code>${</code><i>name</i><code>:^^</code><i>arrayname</i><code>}</code> Zips two arrays, such that the output array is twice as long as the shortest (longest for `<code>:^^</code>&#8216;) of <code>name</code> and <code>arrayname</code>, with the elements alternatingly being picked from them. For `<code>:^</code>&#8216;, if one of the input arrays is longer, the output will stop when the end of the shorter array is reached. Thus, </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>
  a=(1 2 3 4); b=(a b); print ${a:^b} 
@@ -510,7 +510,7 @@ print ${(S)foo//${~sub}/$rep}
 <dd> <p> Use a string describing the type of the parameter where the value of the parameter would usually appear. This string consists of keywords separated by hyphens (`<code>-</code>&#8216;). The first keyword in the string describes the main type, it can be one of `<code>scalar</code>&#8216;, `<code>array</code>&#8216;, `<code>integer</code>&#8216;, `<code>float</code>&#8216; or `<code>association</code>&#8216;. The other keywords describe the type in more detail: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>local</code> for local parameters </p>
  </dd>
@@ -602,7 +602,7 @@ print ${(ps.$sep.)val}
 <dd> <p> Strings inserted into the expansion by any of the flags below are to be treated as patterns. This applies to the string arguments of flags that follow <code>~</code> within the same set of parentheses. Compare with <code>~</code> outside parentheses, which forces the entire substituted string to be treated as a pattern. Hence, for example, </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>
  [[ &quot;?&quot; = ${(~j.|.)array} ]] 
@@ -660,7 +660,7 @@ print -l &quot;${(s.:.)line}&quot;
 <dd> <p> <code>S</code> With <code>#</code> or <code>##</code>, search for the match that starts closest to the start of the string (a `substring match&#8217;). Of all matches at a particular position, <code>#</code> selects the shortest and <code>##</code> the longest: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>
  % str=&quot;aXbXc&quot;
@@ -928,7 +928,7 @@ _ab
 <dd> <p> Matches any of the enclosed characters. Ranges of characters can be specified by separating two characters by a `<code>-</code>&#8216;. A `<code>-</code>&#8216; or `<code>]</code>&#8216; may be matched by including it as the first character in the list. There are also several named classes of characters, in the form `<code>[:</code><i>name</i><code>:]</code>&#8216; with the following meanings. The first set use the macros provided by the operating system to test for the given character combinations, including any modifications due to local language settings, see <i>ctype</i>(3): </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>[:alnum:]</code> The character is alphanumeric </p>
  </dd>

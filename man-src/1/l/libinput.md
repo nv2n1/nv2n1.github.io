@@ -10,7 +10,7 @@ description: "libinput – tool to interface with libinput"
 
 <p> libinput &#8211; tool to interface with libinput </p>
 <h2>SYNOPSIS</h2>
-<p> <code>libinput [&#8211;help|&#8211;version] </code><i>&lt;command&gt;</i> <i>[&lt;args&gt;]</i></p>
+<p> <code>libinput [--help|--version] </code><i>&lt;command&gt;</i> <i>[&lt;args&gt;]</i></p>
 <h2>DESCRIPTION</h2>
 <p> libinput is a library to handle input devices and provides device detection and input device event processing for most Wayland compositors and the X.Org xf86-input-libinput driver. </p>
 <p> The <code>libinput</code> tools are a set of tools to debug, interface with and analyze data for libinput. These tools create libinput contexts separate from that of the compositor/X server and cannot change settings in a running session. See section <code>COMMANDS</code> for a list of available commands. </p>
@@ -18,9 +18,9 @@ description: "libinput – tool to interface with libinput"
 <p> The man page for the X.Org xf86-input-libinput driver is <code><a href="/docs/linux/man/4-libinput/">libinput</a>(4).</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the version and exit</dd></dl>
 <h2>COMMANDS</h2>
 <dl>

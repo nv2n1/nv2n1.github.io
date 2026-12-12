@@ -4,6 +4,7 @@ name: "xilistproperties"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xilistproperties/"
+description: "XIListProperties - List a device's properties."
 ---
 
 XIListProperties - List a device's properties. 

@@ -10,34 +10,34 @@ description: "chcon – change file security context"
 
 <p> chcon &#8211; change file security context </p>
 <h2>SYNOPSIS</h2>
-<p> <code>chcon</code> [<i>,OPTION/</i>]&#8230; <i>,CONTEXT FILE/</i>&#8230;<br/>
- <code>chcon</code> [<i>,OPTION/</i>]&#8230; [<i>,-u USER/</i>] [<i>,-r ROLE/</i>] [<i>,-l RANGE/</i>] [<i>,-t TYPE/</i>] <i>,FILE/</i>&#8230;<br/>
- <code>chcon</code> [<i>,OPTION/</i>]&#8230; <i>,&#8211;reference=RFILE FILE/</i>&#8230;</p>
+<p> <code>chcon</code> [<i>OPTION</i>]&#8230; <i>CONTEXT FILE</i>&#8230;<br/>
+ <code>chcon</code> [<i>OPTION</i>]&#8230; [<i>-u USER</i>] [<i>-r ROLE</i>] [<i>-l RANGE</i>] [<i>-t TYPE</i>] <i>FILE</i>&#8230;<br/>
+ <code>chcon</code> [<i>OPTION</i>]&#8230; <i>&#8211;reference=RFILE FILE</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
-<p> Change the SELinux security context of each FILE to CONTEXT. With <code>&#8211;reference</code>, change the security context of each FILE to that of RFILE. </p>
+<p> Change the SELinux security context of each FILE to CONTEXT. With <code>--reference</code>, change the security context of each FILE to that of RFILE. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>&#8211;dereference</code></dt>
+<dt><code>--dereference</code></dt>
 <dd> affect the referent of each symbolic link (this is the default), rather than the symbolic link itself</dd>
-<dt><code>-h</code>, <code>&#8211;no-dereference</code></dt>
+<dt><code>-h</code>, <code>--no-dereference</code></dt>
 <dd> affect symbolic links instead of any referenced file</dd>
-<dt><code>-u</code>, <code>&#8211;user</code>=<i>,USER/</i></dt>
+<dt><code>-u</code>, <code>--user</code>=<i>USER</i></dt>
 <dd> set user USER in the target security context</dd>
-<dt><code>-r</code>, <code>&#8211;role</code>=<i>,ROLE/</i></dt>
+<dt><code>-r</code>, <code>--role</code>=<i>ROLE</i></dt>
 <dd> set role ROLE in the target security context</dd>
-<dt><code>-t</code>, <code>&#8211;type</code>=<i>,TYPE/</i></dt>
+<dt><code>-t</code>, <code>--type</code>=<i>TYPE</i></dt>
 <dd> set type TYPE in the target security context</dd>
-<dt><code>-l</code>, <code>&#8211;range</code>=<i>,RANGE/</i></dt>
+<dt><code>-l</code>, <code>--range</code>=<i>RANGE</i></dt>
 <dd> set range RANGE in the target security context</dd>
-<dt><code>&#8211;no-preserve-root</code></dt>
+<dt><code>--no-preserve-root</code></dt>
 <dd> do not treat &#8216;/&#8217; specially (the default)</dd>
-<dt><code>&#8211;preserve-root</code></dt>
+<dt><code>--preserve-root</code></dt>
 <dd> fail to operate recursively on &#8216;/&#8217;</dd>
-<dt><code>&#8211;reference</code>=<i>,RFILE/</i></dt>
+<dt><code>--reference</code>=<i>RFILE</i></dt>
 <dd> use RFILE&#8217;s security context rather than specifying a CONTEXT value</dd>
-<dt><code>-R</code>, <code>&#8211;recursive</code></dt>
+<dt><code>-R</code>, <code>--recursive</code></dt>
 <dd> operate on files and directories recursively</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> output a diagnostic for every file processed</dd></dl>
 <p> The following options modify how a hierarchy is traversed when the <code>-R</code> option is also specified. If more than one is specified, only the final one takes effect.</p>
 <dl>
@@ -47,9 +47,9 @@ description: "chcon – change file security context"
 <dd> traverse every symbolic link to a directory encountered</dd>
 <dt><code>-P</code></dt>
 <dd> do not traverse any symbolic links (default)</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Russell Coker and Jim Meyering.</p>

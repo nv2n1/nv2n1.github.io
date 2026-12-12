@@ -15,12 +15,9 @@ description: "tiffcrop – select, copy, crop, convert, extract, and/or process 
 <p> <i>Tiffcrop</i> processes one or more files created according to the Tag Image File Format, Revision 6.0, specification into one or more TIFF file(s). <i>Tiffcrop</i> is most often used to extract portions of an image for processing with bar code recognizer or OCR software when that software cannot restrict the region of interest to a specific portion of the image or to improve efficiency when the regions of interest must be rotated. It can also be used to subdivide all or part of a processed image into smaller sections and export individual images or sections of images as separate files or separate images within one or more files derived from the original input image or images. </p>
 <p> The available functions can be grouped broadly into three classes:</p>
 <dl>
-<dt>
-</dt><dd> Those that select individual images or sections of images from the input files. The options -N for sequences or lists of individual images in the input files, -Z for zones, -z for regions, -X and -Y for fixed sized selections, -m for margins, -U for units, and -E for edge reference provide a variety of ways to specify portions of the input image.</dd>
-<dt>
-</dt><dd> Those that allow the individual images or selections to be exported to one or more output files in different groupings and control the organization of the data in the output images. The options -P for page size grouping, -S for subdivision into columns and rows and -e for export mode options that produce one or more files from each input image. The options -r, -s, -t, -w control strip and tile format and sizes while -B -L -c -f modify the endian addressing scheme, the compression options, and the bit fill sequence of images as they are written.</dd>
-<dt>
-</dt><dd> Those that perform some action on each image that is selected from the input file. The options include -R for rotate, -I for inversion of the photometric interpretation and/or data values, and -F to flip (mirror) the image horizontally or vertically.</dd></dl>
+<dd> Those that select individual images or sections of images from the input files. The options -N for sequences or lists of individual images in the input files, -Z for zones, -z for regions, -X and -Y for fixed sized selections, -m for margins, -U for units, and -E for edge reference provide a variety of ways to specify portions of the input image.</dd>
+<dd> Those that allow the individual images or selections to be exported to one or more output files in different groupings and control the organization of the data in the output images. The options -P for page size grouping, -S for subdivision into columns and rows and -e for export mode options that produce one or more files from each input image. The options -r, -s, -t, -w control strip and tile format and sizes while -B -L -c -f modify the endian addressing scheme, the compression options, and the bit fill sequence of images as they are written.</dd>
+<dd> Those that perform some action on each image that is selected from the input file. The options include -R for rotate, -I for inversion of the photometric interpretation and/or data values, and -F to flip (mirror) the image horizontally or vertically.</dd></dl>
 <p> Functions are applied to the input image(s) in the following order: cropping, fixed area extraction, zone and region extraction, inversion, mirroring, rotation. </p>
 <p> Functions are applied to the output image(s) in the following order: export mode options for grouping zones, regions, or images into one or more files, <i>or</i> row and column divisions with output margins, <i>or</i> page size divisions with page orientation options. </p>
 <p> Finally, strip, tile, byte order, output resolution, and compression options are applied to all output images. </p>
@@ -39,16 +36,11 @@ description: "tiffcrop – select, copy, crop, convert, extract, and/or process 
 <dd> Specify the top, bottom, left, or right edge as the reference from which to calcuate the width and length of crop regions or sequence of postions for zones. When used with the -e option for exporting zones or regions, the reference edge determines how composite images are arranged. Using -E left or right causes successive zones or regions to be merged horizontally whereas using -E top or bottom causes successive zones or regions to be arranged vertically. This option has no effect on export layout when multiple zones or regions are not being exported to composite images. Edges may be abbreviated to the first letter.</dd>
 <dt><code>-e combined|divided|image|multiple|separate</code></dt>
 <dd> Specify the export mode for images and selections from input images. The final filename on the command line is considered to be the destination file or filename stem for automatically generated sequences of files. Modes may be abbreviated to the first letter.</dd>
-<dt>
-</dt><dd> combined All images and selections are written to a single file with multiple selections from one image combined into a single image (default)</dd>
-<dt>
-</dt><dd> divided All images and selections are written to a single file with each selection from one image written to a new image</dd>
-<dt>
-</dt><dd> image Each input image is written to a new file (numeric filename sequence) with multiple selections from the image combined into one image</dd>
-<dt>
-</dt><dd> multiple Each input image is written to a new file (numeric filename sequence) with each selection from the image written to a new image</dd>
-<dt>
-</dt><dd> separate Individual selections from each image are written to separate files</dd>
+<dd> combined All images and selections are written to a single file with multiple selections from one image combined into a single image (default)</dd>
+<dd> divided All images and selections are written to a single file with each selection from one image written to a new image</dd>
+<dd> image Each input image is written to a new file (numeric filename sequence) with multiple selections from the image combined into one image</dd>
+<dd> multiple Each input image is written to a new file (numeric filename sequence) with each selection from the image written to a new image</dd>
+<dd> separate Individual selections from each image are written to separate files</dd>
 <dt><code>-U in|cm|px</code></dt>
 <dd> Specify the type of units to apply to dimensions for margins and crop regions for input and output images. Inches or centimeters are converted to pixels using the resolution unit specified in the TIFF file (which defaults to inches if not specified in the IFD).</dd>
 <dt><code>-m #,#,#,#</code></dt>
@@ -88,12 +80,9 @@ description: "tiffcrop – select, copy, crop, convert, extract, and/or process 
 <dd> Suppress the use of &#8220;strip chopping&#8221; when reading images that have a single strip/tile of uncompressed data.</dd>
 <dt><code>-c</code></dt>
 <dd> Specify the compression to use for data written to the output file: <code>none </code> for no compression, <code>packbits</code> for PackBits compression, <code>lzw</code> for Lempel-Ziv &amp; Welch compression, <code>jpeg </code> for baseline JPEG compression. <code>zip</code> for Deflate compression, <code>g3</code> for CCITT Group 3 (T.4) compression, and <code>g4</code> for CCITT Group 4 (T.6) compression. By default <i>tiffcrop</i> will compress data according to the value of the <i>Compression</i> tag found in the source file.</dd>
-<dt>
-</dt><dd> The CCITT Group 3 and Group 4 compression algorithms can only be used with bilevel data.</dd>
-<dt>
-</dt><dd> Group 3 compression can be specified together with several T.4-specific options: <code>1d</code> for 1-dimensional encoding, <code>2d</code> for 2-dimensional encoding, and <code>fill</code> to force each encoded scanline to be zero-filled so that the terminating EOL code lies on a byte boundary. Group 3-specific options are specified by appending a &#8220;:&#8221;-separated list to the &#8220;g3&#8221; option; e.g. <code>-c g3:2d:fill</code> to get 2D-encoded data with byte-aligned EOL codes.</dd>
-<dt>
-</dt><dd> LZW compression can be specified together with a <i>predictor</i> value. A predictor value of 2 causes each scanline of the output image to undergo horizontal differencing before it is encoded; a value of 1 forces each scanline to be encoded without differencing. LZW-specific options are specified by appending a &#8220;:&#8221;-separated list to the &#8220;lzw&#8221; option; e.g. <code>-c lzw:2</code> for LZW compression with horizontal differencing.</dd>
+<dd> The CCITT Group 3 and Group 4 compression algorithms can only be used with bilevel data.</dd>
+<dd> Group 3 compression can be specified together with several T.4-specific options: <code>1d</code> for 1-dimensional encoding, <code>2d</code> for 2-dimensional encoding, and <code>fill</code> to force each encoded scanline to be zero-filled so that the terminating EOL code lies on a byte boundary. Group 3-specific options are specified by appending a &#8220;:&#8221;-separated list to the &#8220;g3&#8221; option; e.g. <code>-c g3:2d:fill</code> to get 2D-encoded data with byte-aligned EOL codes.</dd>
+<dd> LZW compression can be specified together with a <i>predictor</i> value. A predictor value of 2 causes each scanline of the output image to undergo horizontal differencing before it is encoded; a value of 1 forces each scanline to be encoded without differencing. LZW-specific options are specified by appending a &#8220;:&#8221;-separated list to the &#8220;lzw&#8221; option; e.g. <code>-c lzw:2</code> for LZW compression with horizontal differencing.</dd>
 <dt><code>-f</code></dt>
 <dd> Specify the bit fill order to use in writing output data. By default, <i>tiffcrop</i> will create a new file with the same fill order as the original. Specifying <code>-f lsb2msb</code> will force data to be written with the FillOrder tag set to LSB2MSB, while <code>-f msb2lsb</code> will force data to be written with the FillOrder tag set to MSB2LSB.</dd>
 <dt><code>-i</code></dt>
@@ -116,35 +105,26 @@ description: "tiffcrop – select, copy, crop, convert, extract, and/or process 
 <dd> Specify the width of a tile (in pixels). <i>tiffcrop</i> attempts to set the tile dimensions so that no more than 8 kilobytes of data appear in a tile. <i>tiffcrop</i> attempts to set the tile dimensions so that no more than 8 kilobytes of data appear in a tile.</dd>
 <dt>Debug and dump facility</dt>
 <dd> <code>-D opt1:value1,opt2:value2,opt3:value3:opt4:value4</code> Display program progress and/or dump raw data to non-TIFF files. Options include the following and must be joined as a comma separated list. The use of this option is generally limited to program debugging and development of future options. An equal sign may be substituted for the colon in option:value pairs.</dd>
-<dt>
-</dt><dd> debug:N Display limited program progress indicators where larger N increase the level of detail.</dd>
-<dt>
-</dt><dd> format:txt|raw Format any logged data as ASCII text or raw binary values. ASCII text dumps include strings of ones and zeroes representing the binary values in the image data plus identifying headers.</dd>
-<dt>
-</dt><dd> level:N Specify the level of detail presented in the dump files. This can vary from dumps of the entire input or output image data to dumps of data processed by specific functions. Current range of levels is 1 to 3.</dd>
-<dt>
-</dt><dd> input:full-path-to-directory/input-dumpname</dd>
-<dt>
-</dt><dd> output:full-path-to-directory/output-dumpname</dd>
-<dt>
-</dt><dd> When dump files are being written, each image will be written to a separate file with the name built by adding a numeric sequence value to the dumpname and an extension of .txt for ASCII dumps or .bin for binary dumps. </dd>
+<dd> debug:N Display limited program progress indicators where larger N increase the level of detail.</dd>
+<dd> format:txt|raw Format any logged data as ASCII text or raw binary values. ASCII text dumps include strings of ones and zeroes representing the binary values in the image data plus identifying headers.</dd>
+<dd> level:N Specify the level of detail presented in the dump files. This can vary from dumps of the entire input or output image data to dumps of data processed by specific functions. Current range of levels is 1 to 3.</dd>
+<dd> input:full-path-to-directory/input-dumpname</dd>
+<dd> output:full-path-to-directory/output-dumpname</dd>
+<dd> When dump files are being written, each image will be written to a separate file with the name built by adding a numeric sequence value to the dumpname and an extension of .txt for ASCII dumps or .bin for binary dumps. </dd>
 <p> The four debug/dump options are independent, though it makes little sense to specify a dump file without specifying a detail level.</p>
-<dt>
-</dt><dd> Note: Tiffcrop may be compiled with -DDEVELMODE to enable additional very<br/>
-&nbsp;<wbr>low level debug reporting.</dd></dl>
+<dd> Note: Tiffcrop may be compiled with -DDEVELMODE to enable additional very<br/>
+&nbsp;low level debug reporting.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> The following concatenates two files and writes the result using LZW encoding:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 tiffcrop -c lzw a.tif b.tif result.tif
 </pre>
 </dd></dl>
 <p> To convert a G3 1d-encoded TIFF to a single strip of G4-encoded data the following might be used:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 tiffcrop -c g4 -r 10000 g3.tif g4.tif
 </pre>
@@ -152,25 +132,21 @@ tiffcrop -c g4 -r 10000 g3.tif g4.tif
 <p> (1000 is just a number that is larger than the number of rows in the source file.) </p>
 <p> To extract a selected set of images from a multi-image TIFF file use the -N option described above. Thus, to copy the 1st and 3rd images of image file &quot;album.tif&quot; to &quot;result.tif&quot;:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 tiffcrop -N 1,3 album.tif result.tif
 </pre>
 </dd></dl>
 <p> Invert a bilevel image scan of a microfilmed document and crop off margins of 0.25 inches on the left and right, 0.5 inch on the top, and 0.75 inch on the bottom. From the remaining portion of the image, select the second and third quarters, ie, one half of the area left from the center to each margin.</p>
 <dl>
-<dt>
-</dt><dd> tiffcrop -U in -m 0.5,0.25,0.75,0.25 -E left -Z 2:4,3:4 -I both MicrofilmNegative.tif MicrofilmPostiveCenter.tif</dd></dl>
+<dd> tiffcrop -U in -m 0.5,0.25,0.75,0.25 -E left -Z 2:4,3:4 -I both MicrofilmNegative.tif MicrofilmPostiveCenter.tif</dd></dl>
 <p> Extract only the final image of a large Architectural E sized multipage TIFF file and rotate it 90 degrees clockwise while reformatting the output to fit on tabloid sized sheets with one quarter of an inch on each side:</p>
 <dl>
-<dt>
-</dt><dd> tiffcrop -N last -R 90 -O auto -P tabloid -U in -J 0.25 -K 0.25 -H 300 -V 300 Big-PlatMap.tif BigPlatMap-Tabloid.tif</dd></dl>
+<dd> tiffcrop -N last -R 90 -O auto -P tabloid -U in -J 0.25 -K 0.25 -H 300 -V 300 Big-PlatMap.tif BigPlatMap-Tabloid.tif</dd></dl>
 <p> The output images will have a specified resolution of 300 dpi in both directions. The orientation of each page will be determined by whichever choice requires the fewest pages. To specify a specific orientation, use the portrait or landscape option. The paper size option does not resample the image. It breaks each original image into a series of smaller images that will fit on the target paper size at the specified resolution. </p>
 <p> Extract two regions 2048 pixels wide by 2048 pixels high from each page of a multi-page input file and write each region to a separate output file.</p>
 <dl>
-<dt>
-</dt><dd> tiffcrop -U px -z 1,1,2048,2048:1,2049,2048,4097 -e separate CheckScans.tiff Check</dd></dl>
+<dd> tiffcrop -U px -z 1,1,2048,2048:1,2049,2048,4097 -e separate CheckScans.tiff Check</dd></dl>
 <p> The output file names will use the stem Check with a numeric suffix which is incremented for each region of each image, eg Check-001.tiff, Check-002.tiff &#8230; Check-NNN.tiff. To produce a unique file for each page of the input image with one new image for each region of the input image on that page, change the export option to -e multiple. </p>
 <h2>NOTES</h2>
 <p> In general, bilevel, grayscale, palette and RGB(A) data with bit depths from 1 to 32 bits should work in both interleaved and separate plane formats. Unlike tiffcp, tiffcrop can read and write tiled images with bits per sample that are not a multiple of 8 in both interleaved and separate planar format. Floating point data types are supported at bit depts of 16, 24, 32 and 64 bits per sample. </p>

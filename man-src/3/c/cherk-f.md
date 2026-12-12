@@ -24,7 +24,7 @@ description: "cherk.f –"
  where alpha and beta are real scalars, C is an n by n hermitian
  matrix and A is an n by k matrix in the first case and a k by n
  matrix in the second case.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -93,7 +93,7 @@ description: "cherk.f –"
  On entry, LDC specifies the first dimension of C as declared
  in the calling (sub) program. LDC must be at least
  max( 1, n ).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -114,7 +114,7 @@ description: "cherk.f –"
  Sven Hammarling, Numerical Algorithms Group Ltd.
  -- Modified 8-Nov-93 to set C(J,J) to REAL( C(J,J) ) when BETA = 1.
  Ed Anderson, Cray Research Inc.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 174 of file cherk.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

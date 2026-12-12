@@ -14,8 +14,7 @@ description: "kfifo_dma_in_finish – finish a DMA IN operation"
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>address of the fifo to be used</dd></dl>
+<dd>address of the fifo to be used</dd></dl>
 <p> <i>len</i></p>
 <dl>
 <dd>number of bytes to received</dd></dl>

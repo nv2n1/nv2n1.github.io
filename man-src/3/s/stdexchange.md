@@ -4,6 +4,7 @@ name: "stdexchange"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexchange/"
+description: "std::exchange - std::exchange"
 ---
 
 std::exchange - std::exchange
@@ -37,13 +38,13 @@ The old value of obj
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;class T, class U = T&gt; 
-&nbsp;<wbr>&nbsp;T exchange(T&amp; obj, U&amp;&amp; new_value) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;T old_value = std::move(obj); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obj = std::forward&lt;U&gt;(new_value); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return old_value; 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt;class T, class U = T&gt; 
+&nbsp;&nbsp;T exchange(T&amp; obj, U&amp;&amp; new_value) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;T old_value = std::move(obj); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obj = std::forward&lt;U&gt;(new_value); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return old_value; 
+&nbsp;&nbsp;}
 
 <h2>Notes</h2>
 
@@ -74,10 +75,10 @@ This function can be used when implementing move_assignment_operators and move_c
 #include &lt;vector&gt;
 
 #include &lt;iterator&gt; 
-&nbsp;<wbr>&nbsp;class stream 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;public: using flags_type = int; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;public: flags_type flags() const
+&nbsp;&nbsp;class stream 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;public: using flags_type = int; 
+&nbsp;&nbsp;&nbsp;&nbsp;public: flags_type flags() const
 {
     return flags_;
 }
@@ -86,7 +87,7 @@ flags_type flags(flags_type newf)
 {
     return std::exchange(flags_, newf);
 } 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;private: <pre><code>flags_type flags_ = 0;
+&nbsp;&nbsp;&nbsp;&nbsp;private: <pre><code>flags_type flags_ = 0;
 }
 ;
 void f()
@@ -117,22 +118,22 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;0 
-&nbsp;<wbr>&nbsp;0 
-&nbsp;<wbr>&nbsp;12 
+&nbsp;&nbsp;0 
+&nbsp;&nbsp;0 
+&nbsp;&nbsp;12 
 
  
-&nbsp;<wbr>&nbsp;1, 2, 3, 4, 
+&nbsp;&nbsp;1, 2, 3, 4, 
 
  
-&nbsp;<wbr>&nbsp;f()
+&nbsp;&nbsp;f()
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps the values of two objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps the values of two objects 
 swap <i>(function template)</i> 
 atomic_exchange 
 atomic_exchange_explicit atomically replaces the value of the atomic object with non-atomic argument and returns the old value of the atomic 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

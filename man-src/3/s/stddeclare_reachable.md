@@ -4,6 +4,7 @@ name: "stddeclare_reachable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddeclare_reachable/"
+description: "std::declare_reachable - std::declare_reachable"
 ---
 
 std::declare_reachable - std::declare_reachable
@@ -34,5 +35,5 @@ May throw std::bad_alloc if the system cannot allocate memory required to track 
 <h2>See also</h2>
 
 undeclare_reachable declares that an object can be recycled 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

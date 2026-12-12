@@ -32,17 +32,16 @@ description: "QuantLib::TsiveriotisFernandesLattice – Binomial lattice approxi
 <p> Roll back an asset until the given time, but do not perform the final adjustment. </p>
 <p> <code>Warning</code></p>
 <dl>
-<dt>
-</dt><dd> In version 0.3.7 and earlier, this method was called rollAlmostBack method and performed pre-adjustment. This is no longer true; when migrating your code, you&#8217;ll have to replace calls such as:</dd></dl>
+<dd> In version 0.3.7 and earlier, this method was called rollAlmostBack method and performed pre-adjustment. This is no longer true; when migrating your code, you&#8217;ll have to replace calls such as:</dd></dl>
 <pre><code>
 method-&gt;rollAlmostBack(asset, t);
 </code></pre>
-<p>&nbsp;<wbr>with the two statements:&nbsp;<wbr> </p>
+<p>&nbsp;with the two statements:&nbsp; </p>
 <pre><code>
 method-&gt;partialRollback(asset, t);
 asset-&gt;preAdjustValues();
 </code></pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Reimplemented from <code>TreeLattice&lt; BlackScholesLattice&lt; T &gt; &gt;</code>. </p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for QuantLib from the source code. </p>

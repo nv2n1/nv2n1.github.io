@@ -4,6 +4,7 @@ name: "follow_pfn"
 section: "9"
 letter: "f"
 url: "/docs/linux/man/9-follow_pfn/"
+description: "follow_pfn - look up PFN at a user virtual address"
 ---
 
 follow_pfn - look up PFN at a user virtual address
@@ -15,7 +16,7 @@ follow_pfn - look up PFN at a user virtual address
 <h2>Arguments</h2>
 
 <i>vma</i>
-<dl><dd></dd><dd>memory mapping</dd></dl>
+<dl><dd>memory mapping</dd></dl>
  
 
  <i>address</i>

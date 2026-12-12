@@ -4,6 +4,7 @@ name: "ncl_dsgrid3s"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dsgrid3s/"
+description: "DSGRID3S - single precision Fortran entry for 3D gridding"
 ---
 
 DSGRID3S - single precision Fortran entry for 3D gridding

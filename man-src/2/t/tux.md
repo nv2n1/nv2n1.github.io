@@ -55,7 +55,7 @@ enum tux_actions {<br/>
 <p> TUX_ACTION_REGISTER_MIMETYPE Sets the extension req-&gt;objectname to map to mimetype req-&gt;object_addr. The tux daemon normally registers the mime types in /etc/tux.mime.types, but modules could conceivably create their own mimetype mappings. </p>
 <p> TUX_ACTION_QUERY_VERSION Return the major version, minor version, and patchlevel of the kernel TUX subsystem, encoded in the return value as<br/>
  (TUX_MAJOR_VERSION &lt;&lt; 24) | (TUX_MINOR_VERSION &lt;&lt; 16) |<br/>
-&nbsp;<wbr>TUX_PATCHLEVEL_VERSION<br/>
+&nbsp;TUX_PATCHLEVEL_VERSION<br/>
  If the system call sets errno to EINVAL, assume major version 2, minor version 1. </p>
 <p> The rest of the <i>action</i> values are used to respond to TUX events. The general architecture is that TUX&#8217;s event loop is invoked to catch HTTP events, and then responses are generated in response to those events. </p>
 <p> TUX_ACTION_EVENTLOOP invokes the TUX event loop&#8212;the TUX subsystem will either immediately return with a new request <i>req</i>, or will wait for new requests to arrive. </p>

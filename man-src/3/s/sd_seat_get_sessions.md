@@ -26,6 +26,6 @@ int sd_seat_can_graphical(const char *seat);</code></pre>
 <h2>Return Value</h2>
 <p>On success, <code>sd_seat_get_active()</code> returns 0 or a positive integer. On success, <code>sd_seat_get_sessions()</code> returns the number of entries in the session identifier array. If the test succeeds, <code>sd_seat_can_multi_session</code>, <code>sd_seat_can_tty</code> and <code>sd_seat_can_graphical</code> return a positive integer, if it fails 0. On failure, these calls return a negative errno-style error code.</p>
 <h2>Notes</h2>
-<p>The <code>sd_seat_get_active()</code>, <code>sd_seat_get_sessions()</code>, <code>sd_seat_can_multi_session()</code>, <code>sd_seat_can_tty()</code> and <code>sd_seat_can_grapical()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
+<p>The <code>sd_seat_get_active()</code>, <code>sd_seat_get_sessions()</code>, <code>sd_seat_can_multi_session()</code>, <code>sd_seat_can_tty()</code> and <code>sd_seat_can_grapical()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1), <code><a href="/docs/linux/man/3-sd-login/">sd-login</a></code>(3), <code><a href="/docs/linux/man/3-sd_session_get_seat/">sd_session_get_seat</a></code>(3) </p>

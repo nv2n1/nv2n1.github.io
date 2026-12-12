@@ -159,7 +159,7 @@ description: "zarafa-spooler.cfg – The Zarafa spooler configuration file"
 <p>The following options are reloadable by sending the zarafa-spooler process a HUP signal: </p>
 <p> log_level, max_threads, archive_on_send</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Files</h2>
 <p>/etc/zarafa/spooler.cfg</p>
 <dl>

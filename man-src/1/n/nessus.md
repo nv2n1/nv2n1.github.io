@@ -10,70 +10,60 @@ description: "nessus – The client part of the Nessus Security Scanner"
 
 <p> nessus &#8211; The client part of the Nessus Security Scanner</p>
 <h2>SYNOPSIS</h2>
-<p> <code>nessus [-v] [-h] [-n] [-T</code> <i>&lt;type&gt;</i><code>]&nbsp;<wbr>[-q&nbsp;<wbr>[-pPS]&nbsp;<wbr></code><i>host port user password targets results</i><code>]</code> <code>nessus -i in.[nsr|nbe] -o out.[html|xml|nsr|nbe]</code> </p>
+<p> <code>nessus [-v] [-h] [-n] [-T</code> <i>&lt;type&gt;</i><code>]&nbsp;[-q&nbsp;[-pPS]&nbsp;</code><i>host port user password targets results</i><code>]</code> <code>nessus -i in.[nsr|nbe] -o out.[html|xml|nsr|nbe]</code> </p>
 <h2>DESCRIPTION</h2>
 <p> The <code>Nessus Security Scanner</code> is a security auditing tool made up of two parts: a server, and a client. The server, <code>nessusd</code> is in charge of the attacks, whereas the client <code>nessus</code> provides an interface to the user. </p>
 <p> <code>nessus </code> is an X11 client based on the Gimp ToolKit (GTK). </p>
 <p> This man page explains how to use the client. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c </code><i>&lt;config-file&gt;</i><code>, &#8211;config-file=</code><i>&lt;config-file&gt;</i></dt>
+<dt><code>-c </code><i>&lt;config-file&gt;</i><code>, --config-file=</code><i>&lt;config-file&gt;</i></dt>
 <dd> use another configuration file. </dd>
-<dt><code>-n, &#8211;no-pixmaps</code></dt>
+<dt><code>-n, --no-pixmaps</code></dt>
 <dd> no pixmaps. This is handy if you are running nessus on a remote computer. </dd>
-<dt><code>-q, &#8211;batch-mode</code></dt>
+<dt><code>-q, --batch-mode</code></dt>
 <dd> quiet mode or batch mode. Setting this option makes the nessus client expect all of the following settings.</dd>
 <dl>
-<dt>
-</dt><dd> -p</dd>
+<dd> -p</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>obtain list of plugins installed on the server.</dd></dl>
+<dd>
+&nbsp;obtain list of plugins installed on the server.</dd></dl>
 <p> -P</p>
 <dl>
-<dt>
-</dt><dd> obtain list of server and plugin preferences.</dd></dl>
+<dd> obtain list of server and plugin preferences.</dd></dl>
 <p> -S</p>
 <dl>
-<dt>
-</dt><dd> issue SQL output for -p and -P (experimental).</dd></dl>
-<p> *&nbsp;<wbr><i>host</i></p>
+<dd> issue SQL output for -p and -P (experimental).</dd></dl>
+<p> *&nbsp;<i>host</i></p>
 <dl>
-<dt>
-</dt><dd> is the <code>nessusd </code> host to whom you will connect.</dd></dl>
-<p> *&nbsp;<wbr><i>port</i></p>
+<dd> is the <code>nessusd </code> host to whom you will connect.</dd></dl>
+<p> *&nbsp;<i>port</i></p>
 <dl>
-<dt>
-</dt><dd> is the port to which you will connect on the remote <code>nessusd</code> host.</dd></dl>
-<p> *&nbsp;<wbr><i>user</i></p>
+<dd> is the port to which you will connect on the remote <code>nessusd</code> host.</dd></dl>
+<p> *&nbsp;<i>user</i></p>
 <dl>
-<dt>
-</dt><dd> is the user name to use to connect to <code>nessusd</code>.</dd></dl>
-<p> *&nbsp;<wbr><i>password</i></p>
+<dd> is the user name to use to connect to <code>nessusd</code>.</dd></dl>
+<p> *&nbsp;<i>password</i></p>
 <dl>
-<dt>
-</dt><dd> is the password associated with this user name.</dd></dl>
-<p> *&nbsp;<wbr><i>targets</i></p>
+<dd> is the password associated with this user name.</dd></dl>
+<p> *&nbsp;<i>targets</i></p>
 <dl>
-<dt>
-</dt><dd> is the name of a file containing the target machines.</dd></dl>
-<p> *&nbsp;<wbr><i>results</i></p>
+<dd> is the name of a file containing the target machines.</dd></dl>
+<p> *&nbsp;<i>results</i></p>
 <dl>
-<dt>
-</dt><dd> is the name of the file where the results will be stored at the end of the test.</dd></dl>
+<dd> is the name of the file where the results will be stored at the end of the test.</dd></dl>
 <dl>
-<dt><code>-r </code><i>&lt;report-file&gt;</i><code>, &#8211;open-report=</code><i>&lt;report-file&gt;</i></dt>
+<dt><code>-r </code><i>&lt;report-file&gt;</i><code>, --open-report=</code><i>&lt;report-file&gt;</i></dt>
 <dd> Using the GUI, <code>nessus</code> visualizes a report file from a previous session. Repeating this option, more files are displayed. </dd>
-<dt><code>-T </code><i>&lt;type&gt;</i><code>, &#8211;output-type=</code><i>&lt;type&gt;</i></dt>
+<dt><code>-T </code><i>&lt;type&gt;</i><code>, --output-type=</code><i>&lt;type&gt;</i></dt>
 <dd> Save the data as &lt;type&gt;, where &lt;type&gt; can be &#8220;nbe&#8221;, &#8220;html&#8221;, &#8220;html_graph&#8221;, &#8220;text&#8221;, &#8220;xml&#8221;, &#8220;old-xml&#8221;, &#8220;tex&#8221; or &#8220;nsr&#8221; </dd>
-<dt><code>-V, &#8211;verbose</code></dt>
+<dt><code>-V, --verbose</code></dt>
 <dd> make the batch mode display status messages to the screen. </dd>
-<dt><code>-x, &#8211;dont-check-ssl-cert</code></dt>
+<dt><code>-x, --dont-check-ssl-cert</code></dt>
 <dd> do not check SSL certificates. </dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> shows version number and quits </dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> lists the available options </dd>
 </dl>
 </dl>
@@ -113,8 +103,7 @@ description: "nessus – The client part of the Nessus Security Scanner"
 <h2>MORE INFORMATION ABOUT THE NESSUS PROJECT</h2>
 <p> The canonical places where you will find more information about the Nessus project are: </p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.nessus.org/">http://www.nessus.org/</a> (Official site)<br/>
+<dd> <a rel="nofollow" href="http://www.nessus.org/">http://www.nessus.org/</a> (Official site)<br/>
  <a rel="nofollow" href="http://cvs.nessus.org/">http://cvs.nessus.org/</a> (Developers site)</dd></dl>
 <h2>AUTHORS</h2>
 <p> The Nessus Project was started and is being maintained by Renaud Deraison &lt;deraison [at] cvs.nessus.org&gt;. The <code>nessusd</code> server is mainly Copyright (C) 1998-2001 Renaud Deraison, as well as the attack modules. </p>

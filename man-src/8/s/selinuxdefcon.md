@@ -15,7 +15,7 @@ description: "selinuxdefcon – report default SELinux context for user"
 <h2>Example</h2>
 <p># selinuxdefcon jsmith system_u:system_r:sshd_t:s0<br/>
  unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023</p>
-<h2>AUTHOR<tt>&nbsp;<wbr>&nbsp;<wbr></tt></h2>
+<h2>AUTHOR<tt>&nbsp;&nbsp;</tt></h2>
 <p>This manual page was written by Dan Walsh &lt;dwalsh [at] redhat.com&gt;.</p>
 <h2>See Also</h2>
 <p>secon(8), <a href="/docs/linux/man/8-selinuxconlist/">selinuxconlist</a>(8) </p>

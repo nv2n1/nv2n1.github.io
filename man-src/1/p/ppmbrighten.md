@@ -5,6 +5,7 @@ name: "ppmbrighten"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmbrighten/"
+description: "ppmbrighten - change an images Saturation and Value from an HSV map"
 ---
 
 ppmbrighten - change an images Saturation and Value from an HSV map 

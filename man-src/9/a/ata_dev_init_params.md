@@ -13,8 +13,7 @@ description: "ata_dev_init_params – Issue INIT DEV PARAMS command"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Device to which command will be sent</dd></dl>
+<dd>Device to which command will be sent</dd></dl>
 <p> <i>heads</i></p>
 <dl>
 <dd>Number of heads (taskfile parameter)</dd></dl>

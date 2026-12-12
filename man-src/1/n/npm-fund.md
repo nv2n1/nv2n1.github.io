@@ -11,14 +11,13 @@ description: "npm-fund – Retrieve funding information"
 <p> <code>npm-fund</code> &#8211; Retrieve funding information </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     npm fund [&lt;pkg&gt;]
 </pre>
 </dd></dl>
 <h3>Description</h3>
-<p> This command retrieves information on how to fund the dependencies of a given project. If no package name is provided, it will list all dependencies that are looking for funding in a tree-structure in which are listed the type of funding and the url to visit. If a package name is provided then it tries to open its funding url using the <code>&#8211;browser</code> config param; if there are multiple funding sources for the package, the user will be instructed to pass the <code>&#8211;which</code> command to disambiguate. </p>
+<p> This command retrieves information on how to fund the dependencies of a given project. If no package name is provided, it will list all dependencies that are looking for funding in a tree-structure in which are listed the type of funding and the url to visit. If a package name is provided then it tries to open its funding url using the <code>--browser</code> config param; if there are multiple funding sources for the package, the user will be instructed to pass the <code>--which</code> command to disambiguate. </p>
 <p> The list will avoid duplicated entries and will stack all packages that share the same type/url as a single entry. Given this nature the list is not going to have the same shape of the output from <code>npm ls</code>.</p>
 <h3>Configuration</h3>
 <h3>browser</h3>

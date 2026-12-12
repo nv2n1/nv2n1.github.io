@@ -13,8 +13,7 @@ description: "sata_scr_valid – test whether SCRs are accessible"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>ATA link to test SCR accessibility for</dd></dl>
+<dd>ATA link to test SCR accessibility for</dd></dl>
 <h2>Description</h2>
 <p>Test whether SCRs are accessible for <i>link</i>. </p>
 <p> LOCKING: None.</p>

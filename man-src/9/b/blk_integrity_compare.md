@@ -4,6 +4,7 @@ name: "blk_integrity_compare"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_integrity_compare/"
+description: "blk_integrity_compare - Compare integrity profile of two disks"
 ---
 
 blk_integrity_compare - Compare integrity profile of two disks
@@ -15,7 +16,7 @@ blk_integrity_compare - Compare integrity profile of two disks
 <h2>Arguments</h2>
 
 <i>gd1</i>
-<dl><dd></dd><dd>Disk to compare</dd></dl>
+<dl><dd>Disk to compare</dd></dl>
  
 
  <i>gd2</i>

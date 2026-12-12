@@ -15,17 +15,17 @@ description: "teamdctl — team daemon control tool"
 <p>teamdctl is a tool that allows a user to interact with a running teamd instance. It defaults to using Unix Domain Sockets, but will fall back to using the D-Bus API, to ensure reliable operation in all environments.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Print help text to console and exit.</dd>
-<dt><code>-v, &#8211;verbosity</code></dt>
+<dt><code>-v, --verbosity</code></dt>
 <dd>Increase output verbosity.</dd>
-<dt><code>-o, &#8211;oneline</code></dt>
+<dt><code>-o, --oneline</code></dt>
 <dd>Force output to one line if possible.</dd>
-<dt><code>-D, &#8211;force-dbus</code></dt>
+<dt><code>-D, --force-dbus</code></dt>
 <dd>Force to use D-Bus interface.</dd>
-<dt><code>-Z </code><i>address</i><code>, &#8211;force-zmq </code><i>address</i></dt>
+<dt><code>-Z </code><i>address</i><code>, --force-zmq </code><i>address</i></dt>
 <dd>Force to use ZMQ interface. Possible address formats are &quot;<a href="tcp://ip:port">tcp://ip:port</a>&quot;, &quot;<a href="ipc://path">ipc://path</a>&quot; and others. Detailed description of ZMQ library is in page <a rel="nofollow" href="http://zguide.zeromq.org/page:all.">http://zguide.zeromq.org/page:all.</a></dd>
-<dt><code>-U, &#8211;force-usock</code></dt>
+<dt><code>-U, --force-usock</code></dt>
 <dd>Force to use UNIX domain socket interface. This is the default behavior.</dd></dl>
 <h2>Command</h2>
 <dl>

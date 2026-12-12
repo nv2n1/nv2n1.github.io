@@ -139,7 +139,7 @@ size_t strftime(char *s, size_t max, const char *format,
 <dl>
 <dt><code>_</code></dt>
 <dd>(underscore) Pad a numeric result string with spaces.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd>(dash) Do not pad a numeric result string.</dd>
 <dt><code>0</code></dt>
 <dd>Pad a numeric result string with zeros even if the conversion specifier character uses space-padding by default.</dd>

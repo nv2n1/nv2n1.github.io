@@ -12,33 +12,32 @@ description: "exo-preferred-applications – Select preferred applications for X
 <h2>DESCRIPTION</h2>
 <h3>Usage:</h3>
 <dl>
-<dt>
-</dt><dd> exo-helper-1 [OPTION?]</dd></dl>
+<dd> exo-helper-1 [OPTION?]</dd></dl>
 <h3>Help Options:</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show help options</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Show all help options</dd>
-<dt><code>&#8211;help-gtk</code></dt>
+<dt><code>--help-gtk</code></dt>
 <dd> Show GTK+ Options</dd></dl>
 <h3>Application Options:</h3>
 <dl>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print version information and exit</dd>
-<dt><code>-c</code>, <code>&#8211;configure</code></dt>
+<dt><code>-c</code>, <code>--configure</code></dt>
 <dd> Open the Preferred Applications</dd></dl>
 <p> configuration dialog</p>
 <dl>
-<dt><code>-s</code>, <code>&#8211;socket-id</code>=<i>,SOCKET/</i> ID</dt>
+<dt><code>-s</code>, <code>--socket-id</code>=<i>SOCKET</i> ID</dt>
 <dd> Settings manager socket</dd>
-<dt><code>-l</code>, <code>&#8211;launch</code>=<i>,TYPE/</i> [PARAMETER]</dt>
+<dt><code>-l</code>, <code>--launch</code>=<i>TYPE</i> [PARAMETER]</dt>
 <dd> Launch the default helper of TYPE with the optional PARAMETER, where TYPE is one of the following values.</dd>
-<dt><code>-q</code>, <code>&#8211;query</code>=<i>,TYPE/</i> [PARAMETER]</dt>
+<dt><code>-q</code>, <code>--query</code>=<i>TYPE</i> [PARAMETER]</dt>
 <dd> Query the default helper of TYPE, where TYPE is one of the following values.</dd>
-<dt><code>&#8211;display</code>=<i>,DISPLAY/</i></dt>
+<dt><code>--display</code>=<i>DISPLAY</i></dt>
 <dd> X display to use</dd></dl>
-<p> The following TYPEs are supported for the <code>&#8211;launch</code> and <code>&#8211;query</code> commands:</p>
+<p> The following TYPEs are supported for the <code>--launch</code> and <code>--query</code> commands:</p>
 <dl>
 <dt>WebBrowser</dt>
 <dd> &#8211; The preferred Web Browser.</dd>
@@ -46,6 +45,5 @@ description: "exo-preferred-applications – Select preferred applications for X
 <dd> &#8211; The preferred Mail Reader.</dd>
 <dt>FileManager</dt>
 <dd> &#8211; The preferred File Manager.</dd>
-<dt>
-</dt><dd> TerminalEmulator &#8211; The preferred Terminal Emulator. </dd>
+<dd> TerminalEmulator &#8211; The preferred Terminal Emulator. </dd>
 </dl>

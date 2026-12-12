@@ -4,6 +4,7 @@ name: "smokeping_matchers_medratio"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_matchers_medratio/"
+description: "Smokeping::matchers::Medratio - detect changes in the latency median"
 ---
 
 Smokeping::matchers::Medratio - detect changes in the latency median 

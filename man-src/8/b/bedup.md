@@ -32,9 +32,8 @@ description: "bedup – program for deduplication program with additional knowle
 <dt><code>-V</code></dt>
 <dd>Print version and exit.</dd>
 <dt>By default, bedup will read /etc/burp/burp.conf and deduplicate client storage directories using special knowledge of the structure.</dt>
-<dd>
-</dd><dt>With &#8216;-n&#8217;, this knowledge is turned off and you have to specify the directories to deduplicate on the command line. Running with &#8216;-n&#8217; is therefore dangerous if you are deduplicating burp storage directories.</dt>
-<dd></dd></dl>
+<dt>With &#8216;-n&#8217;, this knowledge is turned off and you have to specify the directories to deduplicate on the command line. Running with &#8216;-n&#8217; is therefore dangerous if you are deduplicating burp storage directories.</dt>
+</dl>
 <h2>Bugs</h2>
 <p>If you find bugs, please report them to the email list. See the website &lt;<a rel="nofollow" href="http://burp.grke.net/">http://burp.grke.net/</a>&gt; for details. </p>
 <h2>Author</h2>

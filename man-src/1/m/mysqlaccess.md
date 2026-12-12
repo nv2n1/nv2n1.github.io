@@ -17,99 +17,77 @@ description: "mysqlaccess – client for checking access privileges"
 <dd>is a diagnostic tool written by Yves Carlier. It checks the access privileges for a host name, user name, and database combination. Note that <code>mysqlaccess</code> checks access using only the user, db, and host tables. It does not check table, column, or routine privileges specified in the tables_priv, columns_priv, or procs_priv tables. </dd>
 <p> Invoke <code>mysqlaccess</code> like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 shell &gt; mysqlaccess[host_name[user_name[db_name]]][options]
 </code></pre>
 </dd></dl>
 <p> <code>mysqlaccess</code> supports the following options. </p>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;help</code>, <code>-?</code> </dd>
+<dd> &bull; <code>--help</code>, <code>-?</code> </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;brief</code>, <code>-b</code> </dd>
+<dd> &bull; <code>--brief</code>, <code>-b</code> </dd>
 <p> Generate reports in single-line tabular format.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;commit</code> </dd>
+<dd> &bull; <code>--commit</code> </dd>
 <p> Copy the new access privileges from the temporary tables to the original grant tables. The grant tables must be flushed for the new privileges to take effect. (For example, execute a <code>mysqladmin reload</code> command.)</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;copy</code> </dd>
+<dd> &bull; <code>--copy</code> </dd>
 <p> Reload the temporary grant tables from original ones.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;db=</code><i>db_name</i>, <code>-d </code><i>db_name</i> </dd>
+<dd> &bull; <code>--db=</code><i>db_name</i>, <code>-d </code><i>db_name</i> </dd>
 <p> Specify the database name.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;debug=</code><i>N</i> </dd>
+<dd> &bull; <code>--debug=</code><i>N</i> </dd>
 <p> Specify the debug level. <i>N</i> can be an integer from 0 to 3.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;host=</code><i>host_name</i>, <code>-h </code><i>host_name</i> </dd>
+<dd> &bull; <code>--host=</code><i>host_name</i>, <code>-h </code><i>host_name</i> </dd>
 <p> The host name to use in the access privileges.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;howto</code> </dd>
+<dd> &bull; <code>--howto</code> </dd>
 <p> Display some examples that show how to use <code>mysqlaccess</code>.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;old_server</code> </dd>
+<dd> &bull; <code>--old_server</code> </dd>
 <p> Connect to a very old MySQL server (before MySQL 3.21) that does not know how to handle full WHERE clauses.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;password[=</code><i>password</i><code>]</code>, <code>-p[</code><i>password</i><code>]</code> </dd>
-<p> The password to use when connecting to the server. If you omit the <i>password</i> value following the <code>&#8211;password</code> or <code>-p</code> option on the command line, <code>mysqlaccess</code> prompts for one. </p>
+<dd> &bull; <code>--password[=</code><i>password</i><code>]</code>, <code>-p[</code><i>password</i><code>]</code> </dd>
+<p> The password to use when connecting to the server. If you omit the <i>password</i> value following the <code>--password</code> or <code>-p</code> option on the command line, <code>mysqlaccess</code> prompts for one. </p>
 <p> Specifying a password on the command line should be considered insecure. See Section 5.3.2.2, &#8220;End-User Guidelines for Password Security&#8221;.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;plan</code> </dd>
+<dd> &bull; <code>--plan</code> </dd>
 <p> Display suggestions and ideas for future releases.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;preview</code> </dd>
+<dd> &bull; <code>--preview</code> </dd>
 <p> Show the privilege differences after making changes to the temporary grant tables.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;relnotes</code> </dd>
+<dd> &bull; <code>--relnotes</code> </dd>
 <p> Display the release notes.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;rhost=</code><i>host_name</i>, <code>-H </code><i>host_name</i> </dd>
+<dd> &bull; <code>--rhost=</code><i>host_name</i>, <code>-H </code><i>host_name</i> </dd>
 <p> Connect to the MariaDB server on the given host.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;rollback</code> </dd>
+<dd> &bull; <code>--rollback</code> </dd>
 <p> Undo the most recent changes to the temporary grant tables.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;spassword[=</code><i>password</i><code>]</code>, <code>-P[</code><i>password</i><code>]</code> </dd>
-<p> The password to use when connecting to the server as the superuser. If you omit the <i>password</i> value following the <code>&#8211;spassword</code> or <code>-p</code> option on the command line, <code>mysqlaccess</code> prompts for one. </p>
+<dd> &bull; <code>--spassword[=</code><i>password</i><code>]</code>, <code>-P[</code><i>password</i><code>]</code> </dd>
+<p> The password to use when connecting to the server as the superuser. If you omit the <i>password</i> value following the <code>--spassword</code> or <code>-p</code> option on the command line, <code>mysqlaccess</code> prompts for one. </p>
 <p> Specifying a password on the command line should be considered insecure. See Section 5.3.2.2, &#8220;End-User Guidelines for Password Security&#8221;.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;superuser=</code><i>user_name</i>, <code>-U </code><i>user_name</i> </dd>
+<dd> &bull; <code>--superuser=</code><i>user_name</i>, <code>-U </code><i>user_name</i> </dd>
 <p> Specify the user name for connecting as the superuser.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;table</code>, <code>-t</code> </dd>
+<dd> &bull; <code>--table</code>, <code>-t</code> </dd>
 <p> Generate reports in table format.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;user=</code><i>user_name</i>, <code>-u </code><i>user_name</i> </dd>
+<dd> &bull; <code>--user=</code><i>user_name</i>, <code>-u </code><i>user_name</i> </dd>
 <p> The user name to use in the access privileges.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;version</code>, <code>-v</code> </dd>
+<dd> &bull; <code>--version</code>, <code>-v</code> </dd>
 <p> Display version information and exit.</dl>
 <p> If your MariaDB distribution is installed in some non-standard location, you must change the location where <code>mysqlaccess</code> expects to find the <code>mysql</code> client. Edit the mysqlaccess script at approximately line 18. Search for a line that looks like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $MYSQL     = '/usr/local/bin/mysql';    # path to mysql executable
 </pre>

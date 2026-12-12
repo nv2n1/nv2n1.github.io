@@ -19,7 +19,7 @@ description: "sched_conf – xxQS_NAMExx default scheduler configuration file"
 <p> Currently <code>default</code> is the only allowed setting.</p>
 <h3><code>load_formula</code></h3>
 <p>A simple algebraic expression used to derive a single weighted load value from all or part of the load parameters reported by for each host and from all or part of the consumable resources (see being maintained for each host. The load formula expression syntax is that of a sum of weighted load values, that is: </p>
-<pre><dl><dt></dt><dd>{<i>w1</i>|<i>load_val1</i>[*<i>w1</i>]}[{<code>+</code>|<code>-</code>}{<i>w2</i>|<i>load_val2</i>[<code>*</code><i>w2</i>]}[{<code>+</code>|<code>-</code>}...]]
+<pre><dl><dd>{<i>w1</i>|<i>load_val1</i>[*<i>w1</i>]}[{<code>+</code>|<code>-</code>}{<i>w2</i>|<i>load_val2</i>[<code>*</code><i>w2</i>]}[{<code>+</code>|<code>-</code>}...]]
 </dd></dl></pre>
 <p><code>Note</code>, no blanks are allowed in the load formula.<br/>
  The load values and consumable resources (load_val1, &#8230;) are specified by the name defined in the complex (see<br/>
@@ -47,7 +47,7 @@ description: "sched_conf – xxQS_NAMExx default scheduler configuration file"
  If the value is set to 0, the usage is not decayed.</p>
 <h3><code>usage_weight_list</code></h3>
 <p>xxQS_NAMExx accounts for the consumption of the resources CPU-time, memory and IO to determine the usage which is imposed on a system by a job. A single usage value is computed from these three input parameters by multiplying the individual values by weights and adding them up. The weights are defined in the <code>usage_weight_list</code>. The format of the list is </p>
-<pre><dl><dt></dt><dd><code>cpu=</code><i>wcpu</i><code>,mem=</code><i>wmem</i><code>,io=</code><i>wio</i>
+<pre><dl><dd><code>cpu=</code><i>wcpu</i><code>,mem=</code><i>wmem</i><code>,io=</code><i>wio</i>
 </dd></dl></pre>
 <p>where <i>wcpu</i>, <i>wmem</i> and <i>wio</i> are the configurable weights. The weights are real numbers. The sum of all three weights should be 1. The default is <code>cpu=1,mem=0,io=0</code>.</p>
 <h3><code>compensation_factor</code></h3>
@@ -113,7 +113,7 @@ description: "sched_conf – xxQS_NAMExx default scheduler configuration file"
 <h3><code>halflife_decay_list</code></h3>
 <p>The halflife_decay_list allows configuring different decay rates for the finished_jobs usage types, which is used in the pending job ticket calculation to account for jobs which have just ended. This allows the user the pending jobs algorithm to count finished jobs against a user or project for a configurable decayed time period. This feature is turned off by default, and the halftime is used instead.<br/>
  The halflife_decay_list also allows one to configure different decay rates for each usage type being tracked (cpu, io, and mem). The list is specified in the following format: </p>
-<pre><dl><dt></dt><dd><i>usage_type</i><code>=</code><i>time</i>[<code>:</code><i>usage_type</i><code>=</code><i>time</i>[<code>:</code><i>usage_type</i><code>=</code><i>time</i>]]
+<pre><dl><dd><i>usage_type</i><code>=</code><i>time</i>[<code>:</code><i>usage_type</i><code>=</code><i>time</i>[<code>:</code><i>usage_type</i><code>=</code><i>time</i>]]
 </dd></dl></pre>
 <p><i>usage_type</i> can be one of <code>cpu</code>, <code>io</code>, or <code>mem</code>. <i>time</i> can be -1, 0 or a timespan specified in minutes. If <i>time</i> is -1, only the usage of currently running jobs is used. 0 means that the usage is not decayed.</p>
 <h3><code>policy_hierarchy</code></h3>

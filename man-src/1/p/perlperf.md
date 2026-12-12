@@ -5,6 +5,7 @@ name: "perlperf"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlperf/"
+description: "perlperf - Perl Performance and Optimization Techniques"
 ---
 
 perlperf - Perl Performance and Optimization Techniques 
@@ -1021,26 +1022,11 @@ use strict 'refs';
 
 
 <dt><a HREF="#lbAH">GENERAL GUIDELINES</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAI">BENCHMARKS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAL">PROFILING TOOLS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAR">SORTING</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAS">LOGGING</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAU">POSTSCRIPT</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAV">SEE ALSO</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBA">AUTHOR</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAI">BENCHMARKS</a>
+</dt><dt><a HREF="#lbAL">PROFILING TOOLS</a>
+</dt><dt><a HREF="#lbAR">SORTING</a>
+</dt><dt><a HREF="#lbAS">LOGGING</a>
+</dt><dt><a HREF="#lbAU">POSTSCRIPT</a>
+</dt><dt><a HREF="#lbAV">SEE ALSO</a>
+</dt><dt><a HREF="#lbBA">AUTHOR</a>
+</dt></dl>

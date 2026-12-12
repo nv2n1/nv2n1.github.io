@@ -13,8 +13,7 @@ description: "skb_prepare_seq_read – Prepare a sequential read of skb data"
 <h2>Arguments</h2>
 <p><i>skb</i></p>
 <dl>
-<dd>
-</dd><dd>the buffer to read</dd></dl>
+<dd>the buffer to read</dd></dl>
 <p> <i>from</i></p>
 <dl>
 <dd>lower offset of data to be read</dd></dl>

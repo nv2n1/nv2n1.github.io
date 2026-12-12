@@ -4,6 +4,7 @@ name: "grass-pg"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-grass-pg/"
+description: "The driver name is 'pg'."
 ---
 
 The driver name is 'pg'.
@@ -34,13 +35,13 @@ The driver name is 'pg'.
  Import vector module require an unique ID column which can be generated as follows in a PostgreSQL table: 
  echo &quot; 
  
-&nbsp;<wbr>ALTER TABLE mytable ADD ID integer; 
+&nbsp;ALTER TABLE mytable ADD ID integer; 
  
-&nbsp;<wbr>CREATE SEQUENCE mytable_seq; 
+&nbsp;CREATE SEQUENCE mytable_seq; 
  
-&nbsp;<wbr>UPDATE mytabe SET ID&nbsp;<wbr>=&nbsp;<wbr>nextval('mytable_seq'); 
+&nbsp;UPDATE mytabe SET ID&nbsp;=&nbsp;nextval('mytable_seq'); 
  
-&nbsp;<wbr>DROP SEQUENCE mytable_seq; 
+&nbsp;DROP SEQUENCE mytable_seq; 
  dq | db.execute 
 
 <h2>Attribute Converters</h2>
@@ -60,30 +61,30 @@ The driver name is 'pg'.
  CREATE TABLE test 
  ( 
  
-&nbsp;<wbr>id serial NOT NULL, 
+&nbsp;id serial NOT NULL, 
  
-&nbsp;<wbr>mytime timestamp DEFAULT now(), 
+&nbsp;mytime timestamp DEFAULT now(), 
  
-&nbsp;<wbr>text varchar, 
+&nbsp;text varchar, 
  
-&nbsp;<wbr>wkb_geometry geometry, 
+&nbsp;wkb_geometry geometry, 
  
-&nbsp;<wbr>CONSTRAINT test_pkey PRIMARY KEY&nbsp;<wbr>(id) 
+&nbsp;CONSTRAINT test_pkey PRIMARY KEY&nbsp;(id) 
  ) WITHOUT OIDS; 
  
  # insert value 
  INSERT INTO test (text, wkb_geometry) 
  
-&nbsp;<wbr>VALUES&nbsp;<wbr>('Name',geometryFromText('POLYGON((600000 200000,650000 
+&nbsp;VALUES&nbsp;('Name',geometryFromText('POLYGON((600000 200000,650000 
  
-&nbsp;<wbr>200000,650000 250000,600000 250000,600000 200000))',-1)); 
+&nbsp;200000,650000 250000,600000 250000,600000 200000))',-1)); 
  
  # register the table with geometry 
  select AddGeometryColumn ('postgis', 'test', 'geometry', -1, 'GEOMETRY', 2); 
  GRASS can import this PostGIS polygon map as follows: 
  v.in.ogr dsn=&quot;PG:host=localhost dbname=postgis user=neteler&quot; layer=test rs 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>output=test type=boundary,centroid 
+&nbsp;&nbsp;&nbsp;output=test type=boundary,centroid 
  v.db.select test 
  v.info -t test 
 
@@ -91,13 +92,10 @@ The driver name is 'pg'.
 
 <dl>
 <dl>
-<dt>
-</dt><dd> PostGIS with shp2pgsql: 
+<dd> PostGIS with shp2pgsql: 
  shp2pgsql -D lakespy2 lakespy2 test &gt; lakespy2.sql 
-</dd><dt>
-</dt><dd> e00pg: E00 to PostGIS filter, see also <i>v.in.e00</i>. 
-</dd><dt>
-</dt><dd> GDAL/OGR ogrinfo and ogr2ogr: GIS vector format converter and library, e.g. ArcInfo or SHAPE to PostGIS. 
+</dd><dd> e00pg: E00 to PostGIS filter, see also <i>v.in.e00</i>. 
+</dd><dd> GDAL/OGR ogrinfo and ogr2ogr: GIS vector format converter and library, e.g. ArcInfo or SHAPE to PostGIS. 
  ogr2ogr -f &quot;PostgreSQL&quot; shapefile ?? 
 </dd></dl>
 </dl>

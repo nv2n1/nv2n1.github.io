@@ -31,9 +31,8 @@ description: "ibnl – a generic IB netlist format"
 <p> Connections are defined inside the SYSTEM/TOPSYSTEM section only and thus might be of two types:</p>
 <dl>
 <dt>1. Between any node or sub-system to other node or sub-system</dt>
-<dd>
-</dd><dt>2. From any node or sub-system to a connector of the system.</dt>
-<dd></dd></dl>
+<dt>2. From any node or sub-system to a connector of the system.</dt>
+</dl>
 <p> NOTE-1: The top system can define ports that might be redundant and not connected to any lower level board connector. In these cases the ports are simply omitted from the resulting system. This feature enables defining the front panel ports of a 12X/4X such that if a 12X leaf is selected only the 12X front panel ports are used. </p>
 <p> NOTE-2: Port width and speed provided at the lowest level have precedence over definitions provided at upper levels of the hierarchy.</p>
 <h2>3. Guidelines for writing a System IBNL File</h2>
@@ -49,35 +48,30 @@ description: "ibnl – a generic IB netlist format"
 <dd> When different flavors of the boards exists like when you have a 4x and 12x option for a board name the optional boards with a modifier postfix. An example for such system that supports a LEAF board of 12x and 4x types would be to define two SYSTEMS:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> SYSTEM LEAF,LEAF:4x,LEAF:4X </dd>
+<dd> SYSTEM LEAF,LEAF:4x,LEAF:4X </dd>
 <p> &#8230; </p>
 <p> SYSTEM LEAF:12x,LEAF:12X </p>
 <p> &#8230; </p>
 <p> NOTE-3: The instantiations of the LEAF boards in another board or the top system need not specify the postfix and are being decided upon only when the topology file is being parsed. The &#8220;SYSTEM LEAF&#8221; with no postfix will be used by default. To continue the example here is how the LEAFs are instantiated in the top system: </p>
 <dl>
-<dt>
-</dt><dd> TOPSYSTEM MyIbSystem </dd>
+<dd> TOPSYSTEM MyIbSystem </dd>
 <p> LEAF leaf1 </p>
 <p> &#8230; </p>
 <p> LEAF leaf2 </p>
 <p> &#8230;</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The actual 4x or 12x version of the LEAF board can then be specified in the topology file CFG section to select the right combination of optional boards in the system. An example will be: </p>
 </dd><dl>
-<dt>
-</dt><dd> MyIbSystem N001 CFG: leaf2=12x </dd>
+<dd> MyIbSystem N001 CFG: leaf2=12x </dd>
 <p> In this case leaf1 will be 4x as no special modifier is defined for it (and LEAF is by default a 4x leaf). Leaf2 will be 12x as defined in the CFG section.</dl>
 <dl>
 <dt>e)</dt>
 <dd> Special considerations should be made to design the top system section when several optional board types exist. Top system section might include multiple definitions for front panel plugs like P1-4x and P1-12x (yes these are just names that should follow the writing on the front or back panels). As the different flavors of the boards are not required to define the same names for their ports including a 12x port might leave some of the top level connections dangling (not connected) and thus the front panel ports of the other flavor will be removed from the final system definition. As an example let us consider a simple board LEAF with 3 4x port flavor and one 12x port flavors. We recommend connecting it in the top level using the following scheme:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> SYSTEM LEAF:4x </dd>
+<dd> SYSTEM LEAF:4x </dd>
 <p> NODE U1 </p>
 <p> 1 -4x-&gt; 4XP1 </p>
 <p> 2 -4x-&gt; 4XP2 </p>

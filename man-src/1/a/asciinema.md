@@ -24,8 +24,7 @@ description: "asciinema – terminal session recorder"
 <h2>COMMANDS</h2>
 <p> <code>rec [&lt;filename&gt;]</code></p>
 <dl>
-<dt>
-</dt><dd> Record terminal session. </dd>
+<dd> Record terminal session. </dd>
 <p> This is the single most important command in asciinema, since it is how you utilize this tool&#8217;s main job. </p>
 <p> By running <code>asciinema rec</code> <i>[filename]</i> you start a new recording session. The command (process) that is recorded can be specified with <i>-c</i> option (see below), and defaults to <code>$SHELL</code> which is what you want in most cases. </p>
 <p> Recording finishes when you exit the shell (hit <code>Ctrl+D</code> or type <i>exit</i>). If the recorded process is not a shell than recording finishes when the process exits. </p>
@@ -33,8 +32,7 @@ description: "asciinema – terminal session recorder"
 <p> <code>ASCIINEMA_REC=1</code> is added to recorded process environment variables. This can be used by your shell&#8217;s config file (<i>.bashrc</i>, <i>.zshrc</i>) to alter the prompt or play a sound when shell is being recorded.</p>
 <dl>
 <dt>Available options:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>-c, &#8211;command</dt>
 <dd> specify command to record, defaults to $SHELL</dd>
@@ -51,15 +49,13 @@ description: "asciinema – terminal session recorder"
 </dl>
 <p> <code>play &lt;filename&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Replay recorded asciicast in a terminal. </dd>
+<dd> Replay recorded asciicast in a terminal. </dd>
 <p> This command replays given asciicast (as recorded by <i>rec</i> command) directly in your terminal. </p>
 <p> When &quot;-&quot; is passed as a filename the asciicast is read from stdin. </p>
 <p> NOTE: it is recommended to run it in a terminal of dimensions not smaller than the one used for recording as there&#8217;s no &quot;transcoding&quot; of control sequences for new terminal size.</p>
 <dl>
 <dt>Available options:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>-w, &#8211;max-wait</dt>
 <dd> reduce replayed terminal inactivity to max <i>sec</i> seconds</dd></dl>
@@ -68,14 +64,12 @@ description: "asciinema – terminal session recorder"
 </dl>
 <p> <code>upload &lt;filename&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Upload recorded asciicast to asciinema.org site. </dd>
+<dd> Upload recorded asciicast to asciinema.org site. </dd>
 <p> This command uploads given asciicast (as recorded by <i>rec</i> command) to asciinema.org for further playback in a web browser. </p>
 <p> <code>asciinema rec</code> <i>demo.json</i> + <code>asciinema play</code> <i>demo.json</i> + <code>asciinema upload</code> <i>demo.json</i> is a nice combo for when you want to review an asciicast before publishing it on asciinema.org.</dl>
 <p> <code>auth</code></p>
 <dl>
-<dt>
-</dt><dd> Assign local API token to asciinema.org account. </dd>
+<dd> Assign local API token to asciinema.org account. </dd>
 <p> On every machine you install asciinema recorder, you get a new, unique API token. This command connects this local token with your asciinema.org account, and links all asciicasts recorded on this machine with the account. </p>
 <p> This command displays the URL you should open in your web browser. If you never logged in to asciinema.org then your account will be created when opening the URL. </p>
 <p> NOTE: it is <code>necessary</code> to do this if you want to edit or delete your recordings on asciinema.org. </p>

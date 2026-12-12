@@ -13,8 +13,7 @@ description: "nand_lock – [REPLACEABLE] locks all blocks present in the device
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>mtd info</dd></dl>
+<dd>mtd info</dd></dl>
 <p> <i>ofs</i></p>
 <dl>
 <dd>offset to start unlock from</dd></dl>

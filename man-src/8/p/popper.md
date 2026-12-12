@@ -15,7 +15,7 @@ description: "popper – POP3 server"
 <dl>
 <dt><code>-a </code><i>plaintext </i><code>| </code><i>otp </i><code>| </code><i>sasl</i></dt>
 <dd>Tells which authentication mode is acceptable, <i>sasl</i> enables SASL (RFC2222), and <i>otp</i> enables OTP (RFC1938) authentication. Both disable plaintext passwords.</dd>
-<dt><code>&#8211;address-log= file </code></dt>
+<dt><code>--address-log= file </code></dt>
 <dd>Logs the addresses (along with a timestamp) of all clients to the specified file. This can be used to implement POP-before-SMTP authentication.</dd>
 <dt><code>-d</code></dt>
 <dd>Enables more verbose log messages.</dd>

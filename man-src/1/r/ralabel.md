@@ -18,8 +18,7 @@ description: "ralabel – inserts fixed form or free form metadata labels into a
 <p> <code><a href="/docs/linux/man/1-ralabel/">ralabel</a>(1)</code> specific options are:</p>
 <dl>
 <dt><code>-f</code><i> label.strategy.specification.file</i></dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>INVOCATION</h2>
 <p> This invocation reads <code><a href="/docs/linux/man/8-argus/">argus</a>(8)</code> data from <code>argusfile</code> and labels records that match any options in the <code>ralabel.conf</code> file. </p>
 <pre>

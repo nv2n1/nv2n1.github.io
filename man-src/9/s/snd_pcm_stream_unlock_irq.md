@@ -13,8 +13,7 @@ description: "snd_pcm_stream_unlock_irq – Unlock the PCM stream"
 <h2>Arguments</h2>
 <p><i>substream</i></p>
 <dl>
-<dd>
-</dd><dd>PCM substream</dd></dl>
+<dd>PCM substream</dd></dl>
 <h2>Description</h2>
 <p>This is a counter-part of <code>snd_pcm_stream_lock_irq</code>.</p>
 <h2>Copyright</h2>

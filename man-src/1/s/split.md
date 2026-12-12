@@ -10,49 +10,49 @@ description: "split – split a file into pieces"
 
 <p> split - split a file into pieces </p>
 <h2>SYNOPSIS</h2>
-<p> <code>split</code> [<i>,OPTION/</i>]... [<i>,FILE /</i>[<i>,PREFIX/</i>]]  </p>
+<p> <code>split</code> [<i>OPTION</i>]... [<i>FILE </i>[<i>PREFIX</i>]]  </p>
 <h2>DESCRIPTION</h2>
 <p> Output pieces of FILE to PREFIXaa, PREFIXab, ...; default size is 1000 lines, and default PREFIX is &#8216;x&#8217;. </p>
 <p> With no FILE, or when FILE is -, read standard input. </p>
 <p> Mandatory arguments to long options are mandatory for short options too. </p>
 <dl>
-<dt><code>-a</code>, <code>--suffix-length</code>=<i>,N/</i></dt>
+<dt><code>-a</code>, <code>--suffix-length</code>=<i>N</i></dt>
 <dd> <p> generate suffixes of length N (default 2) </p>
  </dd>
-<dt><code>--additional-suffix</code>=<i>,SUFFIX/</i></dt>
+<dt><code>--additional-suffix</code>=<i>SUFFIX</i></dt>
 <dd> <p> append an additional SUFFIX to file names </p>
  </dd>
-<dt><code>-b</code>, <code>--bytes</code>=<i>,SIZE/</i></dt>
+<dt><code>-b</code>, <code>--bytes</code>=<i>SIZE</i></dt>
 <dd> <p> put SIZE bytes per output file </p>
  </dd>
-<dt><code>-C</code>, <code>--line-bytes</code>=<i>,SIZE/</i></dt>
+<dt><code>-C</code>, <code>--line-bytes</code>=<i>SIZE</i></dt>
 <dd> <p> put at most SIZE bytes of records per output file </p>
  </dd>
 <dt><code>-d</code></dt>
 <dd> <p> use numeric suffixes starting at 0, not alphabetic </p>
  </dd>
-<dt><code>--numeric-suffixes</code>[=<i>,FROM/</i>]</dt>
+<dt><code>--numeric-suffixes</code>[=<i>FROM</i>]</dt>
 <dd> <p> same as <code>-d</code>, but allow setting the start value </p>
  </dd>
 <dt><code>-x</code></dt>
 <dd> <p> use hex suffixes starting at 0, not alphabetic </p>
  </dd>
-<dt><code>--hex-suffixes</code>[=<i>,FROM/</i>]</dt>
+<dt><code>--hex-suffixes</code>[=<i>FROM</i>]</dt>
 <dd> <p> same as <code>-x</code>, but allow setting the start value </p>
  </dd>
 <dt><code>-e</code>, <code>--elide-empty-files</code></dt>
 <dd> <p> do not generate empty output files with &#8216;-n&#8217; </p>
  </dd>
-<dt><code>--filter</code>=<i>,COMMAND/</i></dt>
+<dt><code>--filter</code>=<i>COMMAND</i></dt>
 <dd> <p> write to shell COMMAND; file name is $FILE </p>
  </dd>
-<dt><code>-l</code>, <code>--lines</code>=<i>,NUMBER/</i></dt>
+<dt><code>-l</code>, <code>--lines</code>=<i>NUMBER</i></dt>
 <dd> <p> put NUMBER lines/records per output file </p>
  </dd>
-<dt><code>-n</code>, <code>--number</code>=<i>,CHUNKS/</i></dt>
+<dt><code>-n</code>, <code>--number</code>=<i>CHUNKS</i></dt>
 <dd> <p> generate CHUNKS output files; see explanation below </p>
  </dd>
-<dt><code>-t</code>, <code>--separator</code>=<i>,SEP/</i></dt>
+<dt><code>-t</code>, <code>--separator</code>=<i>SEP</i></dt>
 <dd> <p> use SEP instead of newline as the record separator; &#8216;\0&#8217; (zero) specifies the NUL character </p>
  </dd>
 <dt><code>-u</code>, <code>--unbuffered</code></dt>

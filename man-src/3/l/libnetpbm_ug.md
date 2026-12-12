@@ -120,6 +120,6 @@ free(comments);
 <p> We are trying to stamp out the older plain formats, so it would be a wise choice not to write a program that sets <i>forceplain</i> true under any circumstance. A user who needs a plain format can use the <code>pnmtoplainpnm</code> program to convert the output of your program to plain format. </p>
 <h3>Reference</h3>
 <p> The <code>Libnetpbm</code>Netpbm<code>Image</code> Processing Manual (1)<br/>
-&nbsp;<wbr>describes the the&nbsp;<wbr><code>libnetpbm</code>&nbsp;<wbr>functions for processing image data. </p>
+&nbsp;describes the the&nbsp;<code>libnetpbm</code>&nbsp;functions for processing image data. </p>
 <p> The <code>Libnetpbm</code>Utility<code>Manual</code>(1) </p>
 <p> describes the functions that are not specifically related to the Netpbm image formats. </p>

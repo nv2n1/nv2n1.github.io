@@ -12,7 +12,7 @@ description: "iwpriv – configure optionals (private) parameters of a wireless 
 <p><code>iwpriv [</code><i>interface</i><code>]</code><br/>
  <code>iwpriv </code><i>interface private-command </i><code>[</code><i>private-parameters</i><code>]</code><br/>
  <code>iwpriv </code><i>interface private-command </i><code>[</code><i>I</i><code>] [</code><i>private-parameters</i><code>]</code><br/>
- <code>iwpriv </code><i>interface</i><code> &#8211;all</code></p>
+ <code>iwpriv </code><i>interface</i><code> --all</code></p>
 <h2>Description</h2>
 <p><code>Iwpriv</code> is the companion tool to <i><a href="/docs/linux/man/8-iwconfig/">iwconfig</a></i>(8). <code>Iwpriv</code> deals with parameters and setting specific to each driver (as opposed to <i>iwconfig</i> which deals with generic ones). </p>
 <p> Without any argument, <code>iwpriv</code> list the available private commands available on each interface, and the parameters that they require. Using this information, the user may apply those interface specific commands on the specified interface. </p>
@@ -25,7 +25,7 @@ description: "iwpriv – configure optionals (private) parameters of a wireless 
  However you should refer to the device driver documentation for information on how to properly use the command and the effect.</dd>
 <dt><i>private-command </i>[<i>I</i>] [<i>private-parameters</i>]</dt>
 <dd>Idem, except that <i>I</i> (an integer) is passed to the command as a <i>Token Index</i>. Only some command will use the Token Index (most will ignore it), and the driver documentation should tell you when it&#8217;s needed.</dd>
-<dt><code>-a</code>/<code>&#8211;all</code></dt>
+<dt><code>-a</code>/<code>--all</code></dt>
 <dd>Execute and display all the private commands that don&#8217;t take any arguments (i.e. read only).</dd></dl>
 <h2>Display</h2>
 <p>For each device which support private commands, <i>iwpriv</i> will display the list of private commands available. </p>

@@ -38,7 +38,5 @@ struct ibv_qp_rate_limit_attr {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Alex Rosenbaum &lt;alexr [at] mellanox.com&gt;</dt>
-<dd>
-</dd><dt>Bodong Wang &lt;bodong [at] mellanox.com&gt;</dt>
-<dd>
-</dd></dl>
+<dt>Bodong Wang &lt;bodong [at] mellanox.com&gt;</dt>
+</dl>

@@ -4,6 +4,7 @@ name: "skb_copy_datagram_from_iter"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_copy_datagram_from_iter/"
+description: "skb_copy_datagram_from_iter - Copy a datagram from an iov_iter."
 ---
 
 skb_copy_datagram_from_iter - Copy a datagram from an iov_iter.
@@ -15,7 +16,7 @@ skb_copy_datagram_from_iter - Copy a datagram from an iov_iter.
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to copy</dd></dl>
+<dl><dd>buffer to copy</dd></dl>
  
 
  <i>offset</i>

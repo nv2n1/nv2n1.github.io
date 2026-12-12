@@ -15,8 +15,7 @@ description: "XCopyArea, XCopyPlane – copy areas"
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>dest_x</i></dt>
-<dd>
-</dd><dt><i>dest_y</i></dt>
+<dt><i>dest_y</i></dt>
 <dd>Specify the x and y coordinates, which are relative to the origin of the destination rectangle and specify its upper-left corner.</dd>
 <dt><i>display</i></dt>
 <dd>Specifies the connection to the X server.</dd>
@@ -25,16 +24,13 @@ description: "XCopyArea, XCopyPlane – copy areas"
 <dt><i>plane</i></dt>
 <dd>Specifies the bit plane. You must set exactly one bit to 1.</dd>
 <dt><i>src</i></dt>
-<dd>
-</dd><dt><i>dest</i></dt>
+<dt><i>dest</i></dt>
 <dd>Specify the source and destination rectangles to be combined.</dd>
 <dt><i>src_x</i></dt>
-<dd>
-</dd><dt><i>src_y</i></dt>
+<dt><i>src_y</i></dt>
 <dd>Specify the x and y coordinates, which are relative to the origin of the source rectangle and specify its upper-left corner.</dd>
 <dt><i>width</i></dt>
-<dd>
-</dd><dt><i>height</i></dt>
+<dt><i>height</i></dt>
 <dd>Specify the width and height, which are the dimensions of both the source and destination rectangles.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XCopyArea</code> function combines the specified rectangle of src with the specified rectangle of dest. The drawables must have the same root and depth, or a <code>BadMatch</code> error results. </p>

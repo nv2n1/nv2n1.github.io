@@ -4,6 +4,7 @@ name: "stdnormal_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnormal_distributionreset/"
+description: "std::normal_distribution<RealType>::reset - std::normal_distribution<RealType>::reset"
 ---
 
 std::normal_distribution&lt;RealType&gt;::reset - std::normal_distribution&lt;RealType&gt;::reset

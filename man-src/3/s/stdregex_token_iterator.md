@@ -4,6 +4,7 @@ name: "stdregex_token_iterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregex_token_iterator/"
+description: "std::regex_token_iterator<BidirIt,CharT,Traits>::regex_token_iterator - std::regex_token_iterator<BidirIt,CharT,Traits>::regex_token_iterator"
 ---
 
 std::regex_token_iterator&lt;BidirIt,CharT,Traits&gt;::regex_token_iterator - std::regex_token_iterator&lt;BidirIt,CharT,Traits&gt;::regex_token_iterator

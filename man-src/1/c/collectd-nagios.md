@@ -40,8 +40,7 @@ description: "collectd-nagios – Nagios plugin for querying collectd"
 <dl>
 </dl>
 <dt><code>-c</code> <i>range</i></dt>
-<dd>
-</dd><dt><code>-w</code> <i>range</i></dt>
+<dt><code>-w</code> <i>range</i></dt>
 <dd> Set the critical (<code>-c</code>) and warning (<code>-w</code>) ranges. These options mostly follow the normal syntax of Nagios plugins. The general format is &quot;<i>min</i><code>:</code><i>max</i>&quot;. If a value is smaller than <i>min</i> or bigger than <i>max</i>, a <i>warning</i> or <i>critical</i> status is returned, otherwise the status is <i>success</i>. </dd>
 <p> The tilde sign (<code>~</code>) can be used to explicitly specify infinity. If <code>~</code> is used as a <i>min</i> value, negative infinity is used. In case of <i>max</i>, it is interpreted as positive infinity. </p>
 <p> If the first character of the <i>range</i> is the at sign (<code>@</code>), the meaning of the range will be inverted. I. e. all values <i>within</i> the range will yield a <i>warning</i> or <i>critical</i> status, while all values <i>outside</i> the range will result in a <i>success</i> status. </p>

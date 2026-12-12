@@ -9,34 +9,34 @@ description: "kdc – Kerberos 5 server"
 
 <p><code>kdc</code> &#8211; Kerberos 5 server</p>
 <h2>Synopsis</h2>
-<p>-words [-<code>c </code><i>file | </i> &#8211;<code>-config-file= </code><i>file</i> ] [-<code>p | &#8211;no-require-preauth</code> ] [-<code>-max-request= </code><i>size</i> ] [-<code>H | &#8211;enable-http</code> ] [-<code>-no-524</code> ] [-<code>-kerberos4</code> ] [-<code>-kerberos4-cross-realm</code> ] [-<code>r </code><i>string | </i> &#8211;<code>-v4-realm= </code><i>string</i> ] [-<code>P </code><i>portspec | </i> &#8211;<code>-ports= </code><i>portspec</i> ] [-<code>-detach</code> ] [-<code>-disable-des</code> ] [-<code>-addresses= </code><i>list of addresses</i> ]</p>
+<p>-words [-<code>c </code><i>file | </i> &#8211;<code>-config-file= </code><i>file</i> ] [-<code>p | --no-require-preauth</code> ] [-<code>-max-request= </code><i>size</i> ] [-<code>H | --enable-http</code> ] [-<code>-no-524</code> ] [-<code>-kerberos4</code> ] [-<code>-kerberos4-cross-realm</code> ] [-<code>r </code><i>string | </i> &#8211;<code>-v4-realm= </code><i>string</i> ] [-<code>P </code><i>portspec | </i> &#8211;<code>-ports= </code><i>portspec</i> ] [-<code>-detach</code> ] [-<code>-disable-des</code> ] [-<code>-addresses= </code><i>list of addresses</i> ]</p>
 <h2>Description</h2>
 <p>serves requests for tickets. When it starts, it first checks the flags passed, any options that are not specified with a command line flag are taken from a config file, or from a default compiled-in value. </p>
 <p> Options supported:</p>
 <dl>
 <dt><code>-c </code><i>file , &#8211;</i><code>-config-file= </code><i>file</i></dt>
 <dd>Specifies the location of the config file, the default is /var/heimdal/kdc.conf This is the only value that can&#8217;t be specified in the config file.</dd>
-<dt><code>-p , &#8211;no-require-preauth</code></dt>
+<dt><code>-p , --no-require-preauth</code></dt>
 <dd>Turn off the requirement for pre-autentication in the initial AS-REQ for all principals. The use of pre-authentication makes it more difficult to do offline password attacks. You might want to turn it off if you have clients that don&#8217;t support pre-authentication. Since the version 4 protocol doesn&#8217;t support any pre-authentication, serving version 4 clients is just about the same as not requiring pre-athentication. The default is to require pre-authentication. Adding the require-preauth per principal is a more flexible way of handling this.</dd>
-<dt><code>&#8211;max-request= </code><i>size</i></dt>
+<dt><code>--max-request= </code><i>size</i></dt>
 <dd>Gives an upper limit on the size of the requests that the kdc is willing to handle.</dd>
-<dt><code>-H , &#8211;enable-http</code></dt>
+<dt><code>-H , --enable-http</code></dt>
 <dd>Makes the kdc listen on port 80 and handle requests encapsulated in HTTP.</dd>
-<dt><code>&#8211;no-524</code></dt>
+<dt><code>--no-524</code></dt>
 <dd>don&#8217;t respond to 524 requests</dd>
-<dt><code>&#8211;kerberos4</code></dt>
+<dt><code>--kerberos4</code></dt>
 <dd>respond to Kerberos 4 requests</dd>
-<dt><code>&#8211;kerberos4-cross-realm</code></dt>
+<dt><code>--kerberos4-cross-realm</code></dt>
 <dd>respond to Kerberos 4 requests from foreign realms. This is a known security hole and should not be enabled unless you understand the consequences and are willing to live with them.</dd>
 <dt><code>-r </code><i>string , &#8211;</i><code>-v4-realm= </code><i>string</i></dt>
 <dd>What realm this server should act as when dealing with version 4 requests. The database can contain any number of realms, but since the version 4 protocol doesn&#8217;t contain a realm for the server, it must be explicitly specified. The default is whatever is returned by Fn krb_get_lrealm . This option is only available if the KDC has been compiled with version 4 support.</dd>
 <dt><code>-P </code><i>portspec , &#8211;</i><code>-ports= </code><i>portspec</i></dt>
 <dd>Specifies the set of ports the KDC should listen on. It is given as a white-space separated list of services or port numbers.</dd>
-<dt><code>&#8211;addresses= </code><i>list of addresses</i></dt>
+<dt><code>--addresses= </code><i>list of addresses</i></dt>
 <dd>The list of addresses to listen for requests on. By default, the kdc will listen on all the locally configured addresses. If only a subset is desired, or the automatic detection fails, this option might be used.</dd>
-<dt><code>&#8211;detach</code></dt>
+<dt><code>--detach</code></dt>
 <dd>detach from pty and run as a daemon.</dd>
-<dt><code>&#8211;disable-des</code></dt>
+<dt><code>--disable-des</code></dt>
 <dd>disable all des encryption types, makes the kdc not use them.</dd></dl>
 <p> All activities are logged to one or more destinations, see krb5.conf5, and krb5_openlog3. The entity used for logging is <code>kdc</code></p>
 <h2>Configuration File</h2>

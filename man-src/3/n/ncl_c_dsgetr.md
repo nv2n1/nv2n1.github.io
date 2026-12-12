@@ -4,6 +4,7 @@ name: "ncl_c_dsgetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_dsgetr/"
+description: "c_dsgetr - Retrieves the value of an internal parameter of type float."
 ---
 
 c_dsgetr - Retrieves the value of an internal parameter of type float. 

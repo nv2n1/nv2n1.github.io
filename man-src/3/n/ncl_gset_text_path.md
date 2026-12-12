@@ -16,8 +16,7 @@ description: "gset_text_path (Set text path) – sets the text paths or directio
 <dt>text_path</dt>
 <dd>(Input) Gives the direction in which a character string is to be drawn. Options are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GPATH_RIGHT</dt>
 <dd>Draw successive characters in the string such that character n+l appears to the right of character n. This is text path &quot;right&quot; and is the default.</dd>
 <dt>GPATH_LEFT</dt>

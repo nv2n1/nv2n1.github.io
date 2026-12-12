@@ -29,8 +29,7 @@ description: "ddjvu – Command line DjVu decoder."
 <dt>*</dt>
 <dd> Format <code>pdf</code> produces a Portable Document Format (PDF) file. Each page in the resulting file is represented by an image at the specified resolution, using the best available lossless compression model. Enabling lossy JPEG compression (see option <code>-quality</code> below) often produces much smaller files. An alternate way to produce PDF file consists in first using <code><a href="/docs/linux/man/1-djvups/">djvups</a></code>(1) and convert the resulting PostScript file to PDF. Which method gives better results depends on the contents of the DJVU file and on the capabilities of the PS to PDF converter.</dd></dl>
 </dl>
-<dt>
-</dt><dd> When option <code>-format</code> is not specified, the extension of argument <i>outputfile</i> has no influence on the default output format. Instead the program behavior is modified to ensure backward compatibility with previous versions of <code>ddjvu</code>. We recommend to always specify the output format using this option.</dd>
+<dd> When option <code>-format</code> is not specified, the extension of argument <i>outputfile</i> has no influence on the default output format. Instead the program behavior is modified to ensure backward compatibility with previous versions of <code>ddjvu</code>. We recommend to always specify the output format using this option.</dd>
 <dt><code>-page=</code><i>pagespec</i></dt>
 <dd> Specify which pages should be decoded. When this option is not specified, all pages of the documents are decoded and concatenated into the output file. The page specification <i>pagespec </i> contains one or more comma-separated page ranges. A page range is either a page number, or two page numbers separated by a dash. For instance, specification <code>1-10</code> outputs pages 1 to 10, and specification <code>1,3,99999-4</code> outputs pages 1 and 3, followed by all the document pages in reverse order up to page 4.</dd>
 <dt><code>-mode=</code><i>mod</i></dt>
@@ -50,7 +49,7 @@ description: "ddjvu – Command line DjVu decoder."
 <h2>RESOLUTION OPTIONS</h2>
 <p> The following options control the resolution of the output image. The default resolution is the native resolution of the DjVu file, equivalent to selecting <code>-1</code>.</p>
 <dl>
-<dt><code>&#8211;</code><i>n</i></dt>
+<dt><code>--</code><i>n</i></dt>
 <dd> Specify an integer sub-sampling factor. The dimensions of the full output image will be <i>n</i> times smaller than the DjVu image size. The legal values for argument <i>n</i> range from 1 to 12. Option <code>-1</code>, for instance, produces an output image whose resolution is equal to the resolution of the input DjVu image file.</dd>
 <dt><code>-subsample=</code><i>n</i></dt>
 <dd> This is equivalent to option <i>-n</i>.</dd>
@@ -77,13 +76,11 @@ description: "ddjvu – Command line DjVu decoder."
 <h2>EXAMPLES</h2>
 <p> Command</p>
 <dl>
-<dt>
-</dt><dd> <code>ddjvu -format=tiff </code><i>myfile.djvu</i><i>myfile.tif</i></dd></dl>
+<dd> <code>ddjvu -format=tiff </code><i>myfile.djvu</i><i>myfile.tif</i></dd></dl>
 <p> decodes all pages and produces a multipage TIFF file. </p>
 <p> Command</p>
 <dl>
-<dt>
-</dt><dd> <code>ddjvu -format=ppm -page=1 -size=100&#215;100 </code><i>myfile.djvu</i><code> &#8211;</code></dd></dl>
+<dd> <code>ddjvu -format=ppm -page=1 -size=100&#215;100 </code><i>myfile.djvu</i><code> --</code></dd></dl>
 <p> produces a thumbnail for the first page of a document and outputs it as a PPM file on the standard output. </p>
 <h2>CREDITS</h2>
 <p> The new version of this program was written by L&eacute;on Bottou &lt;leonb [at] users.sourceforge.net&gt;. </p>

@@ -4,6 +4,7 @@ name: "abrt"
 section: "5"
 letter: "a"
 url: "/docs/linux/man/5-abrt/"
+description: "abrt.conf - Configuration file for abrt."
 ---
 
 abrt.conf - Configuration file for abrt.

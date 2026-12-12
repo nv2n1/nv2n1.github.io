@@ -36,15 +36,14 @@ description: "beesu – A wrapper for \"su\" that provides a graphical interface
 <dd> run SHELL </dd>
 </dl>
 <h2>EXAMPLES</h2>
-<p> <code>beesu &#8211; nautilus</code> </p>
+<p> <code>beesu -- nautilus</code> </p>
 <p> To start <code>nautilus</code> as root. </p>
 <p> <code>beesu -l -P whoami test</code> </p>
 <p> That will start <code>whoami</code> impersonating the user <code>test</code> (note that the root&#8217;s password is asked, and not test&#8217;s). Due to the <code>-P</code> switch, all parameters are directly passed to <code><a href="/docs/linux/man/1-su/">su</a></code>(1). Therefore, the command to execute must be single or double quoted <code>together</code> <code>with</code> <code>its</code> <code>arguments</code> (but in this case there isn&#8217;t anything to quote). </p>
 <h2>FILES</h2>
 <p> <i>/etc/beesu.conf</i></p>
 <dl>
-<dt>
-</dt><dd> This is the configuration file for beesu. This file allows you to restrict the usage of beesu to run only with a specified list of commands. This may prevent you to run commands that, because of your mistakes, can damage your system.</dd></dl>
+<dd> This is the configuration file for beesu. This file allows you to restrict the usage of beesu to run only with a specified list of commands. This may prevent you to run commands that, because of your mistakes, can damage your system.</dd></dl>
 <h2>BUGS</h2>
 <p> The command name could be any command. Be careful to not type something that could wipe away your system.</p>
 <h2>AUTHOR</h2>

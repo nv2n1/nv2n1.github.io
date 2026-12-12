@@ -4,6 +4,7 @@ name: "stdanyoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdanyoperator/"
+description: "std::any::operator= - std::any::operator="
 ---
 
 std::any::operator= - std::any::operator=
@@ -47,5 +48,5 @@ rhs - object whose contained value to assign
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs an any object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs an any object 
 constructor <i>(public member function)</i> 

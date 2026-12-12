@@ -21,7 +21,7 @@ description: "zlaein.f –"
 <pre> ZLAEIN uses inverse iteration to find a right or left eigenvector
  corresponding to the eigenvalue W of a complex upper Hessenberg
  matrix H.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>RIGHTV</i> </dd>
@@ -72,7 +72,7 @@ description: "zlaein.f –"
  = 0: successful exit
  = 1: inverse iteration did not converge; V is set to the
  last iterate.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

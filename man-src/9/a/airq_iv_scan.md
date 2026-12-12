@@ -13,8 +13,7 @@ description: "airq_iv_scan – scan interrupt vector for non-zero bits"
 <h2>Arguments</h2>
 <p><i>iv</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to interrupt vector structure</dd></dl>
+<dd>pointer to interrupt vector structure</dd></dl>
 <p> <i>start</i></p>
 <dl>
 <dd>bit number to start the search</dd></dl>

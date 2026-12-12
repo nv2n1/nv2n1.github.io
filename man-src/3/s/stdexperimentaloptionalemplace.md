@@ -4,6 +4,7 @@ name: "stdexperimentaloptionalemplace"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentaloptionalemplace/"
+description: "std::experimental::optional<T>::emplace - std::experimental::optional<T>::emplace"
 ---
 
 std::experimental::optional&lt;T&gt;::emplace - std::experimental::optional&lt;T&gt;::emplace

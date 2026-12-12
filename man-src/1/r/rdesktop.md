@@ -104,13 +104,13 @@ description: "rdesktop – Remote Desktop Protocol client"
 <dd> Use RDP version 5 (default).</dd></dl>
 <h2>CredSSP Smartcard options</h2>
 <dl>
-<dt><code>&#8211;sc-csp-name &lt;name&gt;</code></dt>
+<dt><code>--sc-csp-name &lt;name&gt;</code></dt>
 <dd> Specify the CSP (Crypto Service Provider) to use on the windows side for the smartcard authentication. CSP is the driver for your smartcard and it seems like this is required to be specified for CredSSP authentication. For swedish NetID the following CSP name is used; &quot;Net iD &#8211; CSP&quot;.</dd>
-<dt><code>&#8211;sc-container-name &lt;name&gt;</code></dt>
+<dt><code>--sc-container-name &lt;name&gt;</code></dt>
 <dd> Specify the container name, usally this is the username for default container and it seems like this is required to be specified for CredSSP authentication.</dd>
-<dt><code>&#8211;sc-reader-name &lt;name&gt;</code></dt>
+<dt><code>--sc-reader-name &lt;name&gt;</code></dt>
 <dd> Specify the reader name to be used to prevent the pin code being sent to wrong card if there are several readers.</dd>
-<dt><code>&#8211;sc-card-name &lt;name&gt;</code></dt>
+<dt><code>--sc-card-name &lt;name&gt;</code></dt>
 <dd> Specify the card name for example; &quot;Telia EID IP5a&quot;.</dd></dl>
 <h2>EXIT VALUES</h2>
 <dl>

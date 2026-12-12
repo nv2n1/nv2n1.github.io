@@ -4,6 +4,7 @@ name: "push_back"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-push_back/"
+description: "QuantLib::StepConditionSet - Parallel evolver for multiple arrays."
 ---
 
 QuantLib::StepConditionSet - Parallel evolver for multiple arrays. 

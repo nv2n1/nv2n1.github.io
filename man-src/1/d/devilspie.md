@@ -16,15 +16,15 @@ description: "devilspie – perform actions on windows as they are created"
 <p> The configuration files are a set of s-expressions. </p>
 <p> Command-lines options:</p>
 <dl>
-<dt><code>-a</code> <code>&#8211;apply-to-existing</code></dt>
+<dt><code>-a</code> <code>--apply-to-existing</code></dt>
 <dd> Apply to all existing windows instead of just new windows.</dd>
-<dt><code>-d</code> <code>&#8211;debug</code></dt>
+<dt><code>-d</code> <code>--debug</code></dt>
 <dd> Output debug information</dd>
-<dt><code>-l</code> <code>&#8211;list-symbols</code></dt>
+<dt><code>-l</code> <code>--list-symbols</code></dt>
 <dd> List available symbols supported in input files.</dd>
-<dt><code>-s</code> <i>symname</i> <code>&#8211;symbol-doc</code>=<i>symname</i></dt>
+<dt><code>-s</code> <i>symname</i> <code>--symbol-doc</code>=<i>symname</i></dt>
 <dd>
-&nbsp;<wbr>Get detailed help on symbol&nbsp;<wbr><i>symname</i>&nbsp;<wbr>(&#8216;all&#8217;&nbsp;<wbr>for all symbols). </dd>
+&nbsp;Get detailed help on symbol&nbsp;<i>symname</i>&nbsp;(&#8216;all&#8217;&nbsp;for all symbols). </dd>
 </dl>
 <h2>ALLOWED SYMBOLS</h2>
 <p> In the input files, the following symbols are known by <i>devilspie</i>:</p>

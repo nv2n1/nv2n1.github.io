@@ -7,9 +7,9 @@ url: "/docs/linux/man/8-semanage-node/"
 description: "semanage-node – SELinux Policy Management node mapping tool"
 ---
 
-<p><code>semanage-node &#8211; SELinux Policy Management node mapping tool</code></p>
+<p><code>semanage-node -- SELinux Policy Management node mapping tool</code></p>
 <h2>Synopsis</h2>
-<p><code>semanage node [-h] [-n] [-N] [-S STORE] [ &#8211;add -M NETMASK -p PROTOCOL -t TYPE -r RANGE node | &#8211;delete -M NETMASK -p PROTOCOL node | &#8211;deleteall | &#8211;extract | &#8211;list [-C] | &#8211;modify -M NETMASK -p PROTOCOL -t TYPE -r RANGE node ]</code> </p>
+<p><code>semanage node [-h] [-n] [-N] [-S STORE] [ --add -M NETMASK -p PROTOCOL -t TYPE -r RANGE node | --delete -M NETMASK -p PROTOCOL node | --deleteall | --extract | --list [-C] | --modify -M NETMASK -p PROTOCOL -t TYPE -r RANGE node ]</code> </p>
 <h2>Description</h2>
 <p>semanage is used to configure certain elements of SELinux policy without requiring modification to or recompilation from policy sources. semanage controls the ipaddress to node type definitions. </p>
 <h2>Options</h2>

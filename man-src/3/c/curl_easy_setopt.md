@@ -158,10 +158,8 @@ return socket(addr-&gt;family, addr-&gt;socktype, addr-&gt;protocol);
 <dt>CURLOPT_SSL_CTX_DATA</dt>
 <dd> Data pointer to pass to the ssl context callback set by the option <i>CURLOPT_SSL_CTX_FUNCTION</i>, this is the pointer you&#8217;ll get as third parameter, otherwise <code>NULL</code>. (Added in 7.11.0)</dd>
 <dt>CURLOPT_CONV_TO_NETWORK_FUNCTION</dt>
-<dd>
-</dd><dt>CURLOPT_CONV_FROM_NETWORK_FUNCTION</dt>
-<dd>
-</dd><dt>CURLOPT_CONV_FROM_UTF8_FUNCTION</dt>
+<dt>CURLOPT_CONV_FROM_NETWORK_FUNCTION</dt>
+<dt>CURLOPT_CONV_FROM_UTF8_FUNCTION</dt>
 <dd> Pass a pointer to a function that matches the following prototype: <code>CURLcode function(char *ptr, size_t length);</code> </dd>
 <p> These three options apply to non-ASCII platforms only. They are available only if <code>CURL_DOES_CONVERSIONS</code> was defined when libcurl was built. When this is the case, <i><a href="/docs/linux/man/3-curl_version_info/">curl_version_info</a>(3)</i> will return the CURL_VERSION_CONV feature bit set. </p>
 <p> The data to be converted is in a buffer pointed to by the ptr parameter. The amount of data to convert is indicated by the length parameter. The converted data overlays the input data in the buffer pointed to by the ptr parameter. CURLE_OK should be returned upon successful conversion. A CURLcode return value defined by curl.h, such as CURLE_CONV_FAILED, should be returned if an error was encountered. </p>
@@ -169,10 +167,10 @@ return socket(addr-&gt;family, addr-&gt;socktype, addr-&gt;protocol);
 <p> <code>CURLOPT_CONV_FROM_UTF8_FUNCTION</code> is called to convert from UTF8 into the host encoding. It is required only for SSL processing. </p>
 <p> If you set a callback pointer to NULL, or don&#8217;t set it at all, the built-in libcurl iconv functions will be used. If HAVE_ICONV was not defined when libcurl was built, and no callback has been established, conversion will return the CURLE_CONV_REQD error code. </p>
 <p> If HAVE_ICONV is defined, CURL_ICONV_CODESET_OF_HOST must also be defined. For example: </p>
-<p>&nbsp;<wbr>#define CURL_ICONV_CODESET_OF_HOST&nbsp;<wbr>&quot;IBM-1047&quot; </p>
+<p>&nbsp;#define CURL_ICONV_CODESET_OF_HOST&nbsp;&quot;IBM-1047&quot; </p>
 <p> The iconv code in libcurl will default the network and UTF8 codeset names as follows: </p>
-<p>&nbsp;<wbr>#define CURL_ICONV_CODESET_OF_NETWORK&nbsp;<wbr>&quot;ISO8859-1&quot; </p>
-<p>&nbsp;<wbr>#define CURL_ICONV_CODESET_FOR_UTF8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;UTF-8&quot; </p>
+<p>&nbsp;#define CURL_ICONV_CODESET_OF_NETWORK&nbsp;&quot;ISO8859-1&quot; </p>
+<p>&nbsp;#define CURL_ICONV_CODESET_FOR_UTF8&nbsp;&nbsp;&nbsp;&quot;UTF-8&quot; </p>
 <p> You will need to override these definitions if they are different on your system.</p>
 <dt>CURLOPT_INTERLEAVEFUNCTION</dt>
 <dd> Pass a pointer to a function that matches the following prototype: <code>size_t function( void *ptr, size_t size, size_t nmemb, void *userdata)</code>. This function gets called by libcurl as soon as it has received interleaved RTP data. This function gets called for each $ block and therefore contains exactly one upper-layer protocol unit (e.g. one RTP packet). Curl writes the interleaved header as well as the included data for each call. The first byte is always an ASCII dollar sign. The dollar sign is followed by a one byte channel identifier and then a 2 byte integer length in network byte order. See <i>RFC2326 Section 10.12</i> for more information on how RTP interleaving behaves. If unset or set to NULL, curl will use the default write function. </dd>
@@ -373,7 +371,7 @@ return socket(addr-&gt;family, addr-&gt;socktype, addr-&gt;protocol);
 <dd> <p> Pass a long as parameter, which is set to a bitmask, to tell libcurl which authentication method(s) you want it to use. The available bits are listed below. If more than one bit is set, libcurl will first query the site to see which authentication methods it supports and then pick the best one you allow it to use. For some methods, this will induce an extra network round-trip. Set the actual name and password with the <i>CURLOPT_USERPWD</i> option or with the <i>CURLOPT_USERNAME</i> and the <i>CURLOPT_PASSWORD</i> options. (Added in 7.10.6) </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>CURLAUTH_BASIC</dt>
 <dd> <p> HTTP Basic authentication. This is the default choice, and the only method that is in wide-spread use and supported virtually everywhere. This sends the user name and password over the network in plain text, easily captured by others. </p>
@@ -410,7 +408,7 @@ return socket(addr-&gt;family, addr-&gt;socktype, addr-&gt;protocol);
 <dd> <p> Pass a long as parameter, which is set to a bitmask, to tell libcurl which authentication method(s) you want it to use for TLS authentication. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>CURLOPT_TLSAUTH_SRP</dt>
 <dd> <p> TLS-SRP authentication. Secure Remote Password authentication for TLS is defined in RFC5054 and provides mutual authentication if both sides have a shared secret. To use TLS-SRP, you must also set the <i>CURLOPT_TLSAUTH_USERNAME</i> and <i>CURLOPT_TLSAUTH_PASSWORD</i> options. </p>
@@ -539,7 +537,7 @@ return socket(addr-&gt;family, addr-&gt;socktype, addr-&gt;protocol);
 <dd> <p> Pass a long, set to one of the values described below. They force libcurl to use the specific HTTP versions. This is not sensible to do unless you have a good reason. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>CURL_HTTP_VERSION_NONE</dt>
 <dd> <p> We don&#8217;t care about what version the library uses. libcurl will use whatever it thinks fit. </p>
@@ -650,7 +648,7 @@ return socket(addr-&gt;family, addr-&gt;socktype, addr-&gt;protocol);
 <dd> <p> Pass a long using one of the values from below, to alter how libcurl issues &quot;AUTH TLS&quot; or &quot;AUTH SSL&quot; when FTP over SSL is activated (see <i>CURLOPT_USE_SSL</i>). (Added in 7.12.2) </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>CURLFTPAUTH_DEFAULT</dt>
 <dd> <p> Allow libcurl to decide. </p>
@@ -666,7 +664,7 @@ return socket(addr-&gt;family, addr-&gt;socktype, addr-&gt;protocol);
 <dd> <p> If enabled, this option makes libcurl use CCC (Clear Command Channel). It shuts down the SSL/TLS layer after authenticating. The rest of the control channel communication will be unencrypted. This allows NAT routers to follow the FTP transaction. Pass a long using one of the values below. (Added in 7.16.1) </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>CURLFTPSSL_CCC_NONE</dt>
 <dd> <p> Don&#8217;t attempt to use CCC. </p>
@@ -685,7 +683,7 @@ return socket(addr-&gt;family, addr-&gt;socktype, addr-&gt;protocol);
 <dd> <p> Pass a long that should have one of the following values. This option controls what method libcurl should use to reach a file on a FTP(S) server. The argument should be one of the following alternatives: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>CURLFTPMETHOD_MULTICWD</dt>
 <dd> <p> libcurl does a single CWD operation for each path part in the given URL. For deep hierarchies this means many commands. This is how RFC1738 says it should be done. This is the default but the slowest behavior. </p>
@@ -705,7 +703,7 @@ return socket(addr-&gt;family, addr-&gt;socktype, addr-&gt;protocol);
 <dd> <p> Tell libcurl what kind of RTSP request to make. Pass one of the following RTSP enum values. Unless noted otherwise, commands require the Session ID to be initialized. (Added in 7.20.0) </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>CURL_RTSPREQ_OPTIONS</dt>
 <dd> <p> Used to retrieve the available methods of the server. The application is responsible for parsing and obeying the response. <code>(The session ID is not needed for this method.)</code> (Added in 7.20.0) </p>
@@ -786,7 +784,7 @@ return socket(addr-&gt;family, addr-&gt;socktype, addr-&gt;protocol);
 <dt>CURLOPT_CUSTOMREQUEST</dt>
 <dd> <p> Pass a pointer to a zero terminated string as parameter. It can be used to specify the request instead of GET or HEAD when performing HTTP based requests, instead of LIST and NLST when performing FTP directory listings and instead of LIST and RETR when issuing POP3 based commands. This is particularly useful, for example, for performing a HTTP DELETE request or a POP3 DELE command. </p>
 <p> Please don&#8217;t perform this at will, on HTTP based requests, by making sure your server supports the command you are sending first. <br/>
-&nbsp;<wbr> When you change the request method by setting <code>CURLOPT_CUSTOMREQUEST</code> to something, you don&#8217;t actually change how libcurl behaves or acts in regards to the particular request method, it will only change the actual string sent in the request. </p>
+&nbsp; When you change the request method by setting <code>CURLOPT_CUSTOMREQUEST</code> to something, you don&#8217;t actually change how libcurl behaves or acts in regards to the particular request method, it will only change the actual string sent in the request. </p>
 <p> For example: </p>
 <p> With the HTTP protocol when you tell libcurl to do a HEAD request, but then specify a GET though a custom request libcurl will still act as if it sent a HEAD. To switch to a proper HEAD use <i>CURLOPT_NOBODY</i>, to switch to a proper POST use <i>CURLOPT_POST</i> or <i>CURLOPT_POSTFIELDS</i> and to switch to a proper GET use CURLOPT_HTTPGET. </p>
 <p> With the POP3 protocol when you tell libcurl to use a custom request it will behave like a LIST or RETR command was sent where it expects data to be returned by the server. As such <i>CURLOPT_NOBODY</i> should be used when specifying commands such as DELE and NOOP for example. </p>
@@ -880,7 +878,7 @@ return socket(addr-&gt;family, addr-&gt;socktype, addr-&gt;protocol);
 <dd> <p> Allows an application to select what kind of IP addresses to use when resolving host names. This is only interesting when using host names that resolve addresses using more than one version of IP. The allowed values are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>CURL_IPRESOLVE_WHATEVER</dt>
 <dd> <p> Default, resolves addresses to all IP versions that your system allows. </p>
@@ -902,7 +900,7 @@ return socket(addr-&gt;family, addr-&gt;socktype, addr-&gt;protocol);
 <p> (This option was known as CURLOPT_FTP_SSL up to 7.16.4, and the constants were known as CURLFTPSSL_*) </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>CURLUSESSL_NONE</dt>
 <dd> <p> Don&#8217;t attempt to use SSL. </p>
@@ -969,7 +967,7 @@ return socket(addr-&gt;family, addr-&gt;socktype, addr-&gt;protocol);
 <p> The available options are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>CURL_SSLVERSION_DEFAULT</dt>
 <dd> <p> The default action. This will attempt to figure out the remote SSL protocol version, i.e. either SSLv3 or TLSv1 (but not SSLv2, which became disabled by default with 7.18.1). </p>
@@ -1082,7 +1080,7 @@ return socket(addr-&gt;family, addr-&gt;socktype, addr-&gt;protocol);
 <p> The curl_sshkeycallback function gets passed the CURL handle, the key from the known_hosts file, the key from the remote site, info from libcurl on the matching status and a custom pointer (set with <i>CURLOPT_SSH_KEYDATA</i>). It MUST return one of the following return codes to tell libcurl how to act: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>CURLKHSTAT_FINE_ADD_TO_FILE</dt>
 <dd> <p> The host+key is accepted and libcurl will append it to the known_hosts file before continuing with the connection. This will also add the host+key combo to the known_host pool kept in memory if it wasn&#8217;t already present there. The adding of data to the file is done by completely replacing the file with a new copy, so the permissions of the file must allow this. </p>
@@ -1098,7 +1096,7 @@ return socket(addr-&gt;family, addr-&gt;socktype, addr-&gt;protocol);
  </dd></dl>
 </dl>
 <p> <br/>
-&nbsp;<wbr>(Added in 7.19.6) </p>
+&nbsp;(Added in 7.19.6) </p>
 <dt>CURLOPT_SSH_KEYDATA</dt>
 <dd> <p> Pass a void * as parameter. This pointer will be passed along verbatim to the callback set with <i>CURLOPT_SSH_KEYFUNCTION</i>. (Added in 7.19.6) </p>
  </dd></dl>

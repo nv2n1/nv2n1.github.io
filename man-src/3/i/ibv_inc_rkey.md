@@ -5,6 +5,7 @@ name: "ibv_inc_rkey"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_inc_rkey/"
+description: "ibv_inc_rkey - creates a new rkey from the given one"
 ---
 
 ibv_inc_rkey - creates a new rkey from the given one 
@@ -12,8 +13,7 @@ ibv_inc_rkey - creates a new rkey from the given one
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 uint32_t ibv_inc_rkey(uint32_t rkey);
 </code></pre></dd></dl>

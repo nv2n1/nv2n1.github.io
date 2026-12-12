@@ -10,16 +10,16 @@ description: "gcov – coverage testing tool"
 
 <p> gcov &#8211; coverage testing tool</p>
 <h2>SYNOPSIS</h2>
-<p> gcov [<code>-v</code>|<code>&#8211;version</code>] [<code>-h</code>|<code>&#8211;help</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-a</code>|<code>&#8211;all-blocks</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-b</code>|<code>&#8211;branch-probabilities</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-c</code>|<code>&#8211;branch-counts</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-n</code>|<code>&#8211;no-output</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-l</code>|<code>&#8211;long-file-names</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-p</code>|<code>&#8211;preserve-paths</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-f</code>|<code>&#8211;function-summaries</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-o</code>|<code>&#8211;object-directory</code>&nbsp;<wbr><i>directory|file</i>]&nbsp;<wbr><i>sourcefile</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-u</code>|<code>&#8211;unconditional-branches</code>]</p>
+<p> gcov [<code>-v</code>|<code>--version</code>] [<code>-h</code>|<code>--help</code>]<br/>
+&nbsp;&nbsp;[<code>-a</code>|<code>--all-blocks</code>]<br/>
+&nbsp;&nbsp;[<code>-b</code>|<code>--branch-probabilities</code>]<br/>
+&nbsp;&nbsp;[<code>-c</code>|<code>--branch-counts</code>]<br/>
+&nbsp;&nbsp;[<code>-n</code>|<code>--no-output</code>]<br/>
+&nbsp;&nbsp;[<code>-l</code>|<code>--long-file-names</code>]<br/>
+&nbsp;&nbsp;[<code>-p</code>|<code>--preserve-paths</code>]<br/>
+&nbsp;&nbsp;[<code>-f</code>|<code>--function-summaries</code>]<br/>
+&nbsp;&nbsp;[<code>-o</code>|<code>--object-directory</code>&nbsp;<i>directory|file</i>]&nbsp;<i>sourcefile</i><br/>
+&nbsp;&nbsp;[<code>-u</code>|<code>--unconditional-branches</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>gcov</code> is a test coverage program. Use it in concert with GCC to analyze your programs to help create more efficient, faster running code and to discover untested parts of your program. You can use <code>gcov</code> as a profiling tool to help discover where your optimization efforts will best affect your code. You can also use <code>gcov</code> along with the other profiling tool, <code>gprof</code>, to assess which parts of your code use the greatest amount of computing time. </p>
 <p> Profiling tools help you analyze your code&#8217;s performance. Using a profiler such as <code>gcov</code> or <code>gprof</code>, you can find out some basic performance statistics, such as:</p>
@@ -38,57 +38,45 @@ description: "gcov – coverage testing tool"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help about using <code>gcov</code> (on the standard output), and exit without doing any further processing.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display the <code>gcov</code> version number (on the standard output), and exit without doing any further processing.</dd>
 <dt><code>-a</code></dt>
-<dd>
-</dd><dt><code>&#8211;all-blocks</code></dt>
+<dt><code>--all-blocks</code></dt>
 <dd> Write individual execution counts for every basic block. Normally gcov outputs execution counts only for the main blocks of a line. With this option you can determine if blocks within a single line are not being executed.</dd>
 <dt><code>-b</code></dt>
-<dd>
-</dd><dt><code>&#8211;branch-probabilities</code></dt>
+<dt><code>--branch-probabilities</code></dt>
 <dd> Write branch frequencies to the output file, and write branch summary info to the standard output. This option allows you to see how often each branch in your program was taken. Unconditional branches will not be shown, unless the <code>-u</code> option is given.</dd>
 <dt><code>-c</code></dt>
-<dd>
-</dd><dt><code>&#8211;branch-counts</code></dt>
+<dt><code>--branch-counts</code></dt>
 <dd> Write branch frequencies as the number of branches taken, rather than the percentage of branches taken.</dd>
 <dt><code>-n</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-output</code></dt>
+<dt><code>--no-output</code></dt>
 <dd> Do not create the <code>gcov</code> output file.</dd>
 <dt><code>-l</code></dt>
-<dd>
-</dd><dt><code>&#8211;long-file-names</code></dt>
+<dt><code>--long-file-names</code></dt>
 <dd> Create long file names for included source files. For example, if the header file <i>x.h</i> contains code, and was included in the file <i>a.c</i>, then running <code>gcov</code> on the file <i>a.c</i> will produce an output file called <i>a.c##x.h.gcov</i> instead of <i>x.h.gcov</i>. This can be useful if <i>x.h</i> is included in multiple source files. If you use the <code>-p</code> option, both the including and included file names will be complete path names.</dd>
 <dt><code>-p</code></dt>
-<dd>
-</dd><dt><code>&#8211;preserve-paths</code></dt>
+<dt><code>--preserve-paths</code></dt>
 <dd> Preserve complete path information in the names of generated <i>.gcov</i> files. Without this option, just the filename component is used. With this option, all directories are used, with <code>/</code> characters translated to <code>#</code> characters, <i>.</i> directory components removed and <i>..</i> components renamed to <code>^</code>. This is useful if sourcefiles are in several different directories. It also affects the <code>-l</code> option.</dd>
 <dt><code>-f</code></dt>
-<dd>
-</dd><dt><code>&#8211;function-summaries</code></dt>
+<dt><code>--function-summaries</code></dt>
 <dd> Output summaries for each function in addition to the file level summary.</dd>
 <dt><code>-o</code> <i>directory|file</i></dt>
-<dd>
-</dd><dt><code>&#8211;object-directory</code> <i>directory</i></dt>
-<dd>
-</dd><dt><code>&#8211;object-file</code> <i>file</i></dt>
+<dt><code>--object-directory</code> <i>directory</i></dt>
+<dt><code>--object-file</code> <i>file</i></dt>
 <dd> Specify either the directory containing the gcov data files, or the object path name. The <i>.gcno</i>, and <i>.gcda</i> data files are searched for using this option. If a directory is specified, the data files are in that directory and named after the source file name, without its extension. If a file is specified here, the data files are named after that file, without its extension. If this option is not supplied, it defaults to the current directory.</dd>
 <dt><code>-u</code></dt>
-<dd>
-</dd><dt><code>&#8211;unconditional-branches</code></dt>
+<dt><code>--unconditional-branches</code></dt>
 <dd> When branch probabilities are given, include those of unconditional branches. Unconditional branches are normally not interesting.</dd></dl>
 <p> <code>gcov</code> should be run with the current directory the same as that when you invoked the compiler. Otherwise it will not be able to locate the source files. <code>gcov</code> produces files called <i>mangledname.gcov</i> in the current directory. These contain the coverage information of the source file they correspond to. One <i>.gcov</i> file is produced for each source file containing code, which was compiled to produce the data files. The <i>mangledname</i> part of the output file name is usually simply the source file name, but can be something more complicated if the <code>-l</code> or <code>-p</code> options are given. Refer to those options for details. </p>
 <p> The <i>.gcov</i> files contain the <code>:</code> separated fields along with program source code. The format is </p>
 <pre>
         &lt;execution_count&gt;:&lt;line_number&gt;:&lt;source line text&gt;
 </pre>
-<p> Additional block information may succeed each line, when requested by command line option. The <i>execution_count</i> is <code>&#8211;</code> for lines containing no code and <code>#####</code> for lines which were never executed. Some lines of information at the start have <i>line_number</i> of zero. </p>
+<p> Additional block information may succeed each line, when requested by command line option. The <i>execution_count</i> is <code>--</code> for lines containing no code and <code>#####</code> for lines which were never executed. Some lines of information at the start have <i>line_number</i> of zero. </p>
 <p> The preamble lines are of the form </p>
 <pre>
         -:0:&lt;tag&gt;:&lt;value&gt;

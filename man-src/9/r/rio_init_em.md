@@ -13,8 +13,7 @@ description: "rio_init_em – Initializes RIO Error Management (for switches)"
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device</dd></dl>
+<dd>RIO device</dd></dl>
 <h2>Description</h2>
 <p>For each enumerated switch, call device-specific error management initialization routine (if supplied by the switch driver).</p>
 <h2>Author</h2>

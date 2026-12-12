@@ -4,6 +4,7 @@ name: "clk_unprepare"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-clk_unprepare/"
+description: "clk_unprepare - undo preparation of a clock source"
 ---
 
 clk_unprepare - undo preparation of a clock source
@@ -15,7 +16,7 @@ clk_unprepare - undo preparation of a clock source
 <h2>Arguments</h2>
 
 <i>clk</i>
-<dl><dd></dd><dd>clock source</dd></dl>
+<dl><dd>clock source</dd></dl>
 
 <h2>Description</h2>
 

@@ -16,8 +16,7 @@ description: "getdns_cancel_callback — cancel an outstanding asyn getdns reque
 <p> getdns_return_t<br/>
  <code>getdns_cancel_callback</code> (getdns_context_t context,</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  getdns_transaction_t *transaction_id)</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> To cancel an outstanding callback, use getdns_cancel_callback. This causes the API to call the callback with a callback_type of GETDNS_CALLBACK_CANCEL if the callback for this transaction_id has not already been called. The callback code for cancellation should clean up any memory related to the identified call, such as to deallocate the memory for the userarg. getdns_cancel_callback() may return immediately, even before the callback finishes its work and returns. </p>
@@ -26,7 +25,7 @@ description: "getdns_cancel_callback — cancel an outstanding asyn getdns reque
 <dd>see getdns_context (3) </dd>
 <dt> <i>transaction_id</i></dt>
 <dd>populated by the API and used to identify the callback (for example to getdns_cancel_callback), can be NULL, set to 0 if the function fails </dd>
-<dt></dt></dl>
+</dl>
 <h2>RETURN VALUES</h2>
 <dd>Upon successful completion the functions return <code>GETDNS_RETURN_GOOD</code> , otherwise the following error values are returned: </dd>
 <p> <code>GETDNS_RETURN_INVALID_PARAMETER</code> if context == NULL </p>

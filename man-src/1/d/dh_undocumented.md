@@ -5,6 +5,7 @@ name: "dh_undocumented"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dh_undocumented/"
+description: "dh_undocumented - undocumented.7 symlink program (deprecated no-op)"
 ---
 
 dh_undocumented - undocumented.7 symlink program (deprecated no-op) 

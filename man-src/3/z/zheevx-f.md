@@ -4,6 +4,7 @@ name: "zheevx-f"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zheevx-f/"
+description: "zheevx-f(3) Linux manual page"
 ---
 
 zheevx.f -
@@ -27,7 +28,7 @@ subroutine <b>zheevx</b> (JOBZ, RANGE, UPLO, N, A, LDA, VL, VU, IL, IU, ABSTOL, 
 <dl><dd><pre> ZHEEVX computes selected eigenvalues and, optionally, eigenvectors
  of a complex Hermitian matrix A. Eigenvalues and eigenvectors can
  be selected by specifying either a range of values or a range of
- indices for the desired eigenvalues.</pre>&nbsp;<wbr></dd></dl>
+ indices for the desired eigenvalues.</pre>&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
@@ -129,7 +130,7 @@ subroutine <b>zheevx</b> (JOBZ, RANGE, UPLO, N, A, LDA, VL, VU, IL, IU, ABSTOL, 
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value
  &gt; 0: if INFO = i, then i eigenvectors failed to converge.
- Their indices are stored in array IFAIL.</pre>&nbsp;<wbr></dd></dl>
+ Their indices are stored in array IFAIL.</pre>&nbsp;</dd></dl>
  
 
  <b>Author:</b>

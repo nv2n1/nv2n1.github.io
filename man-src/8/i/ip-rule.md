@@ -80,13 +80,10 @@ NUMBER ]
 <dl>
 <dd><code>unicast</code> &#8211; the rule prescribes to return the route found in the routing table referenced by the rule. <code>blackhole</code> &#8211; the rule prescribes to silently drop the packet. <code>unreachable</code> &#8211; the rule prescribes to generate a &#8216;Network is unreachable&#8217; error. <code>prohibit</code> &#8211; the rule prescribes to generate &#8216;Communication is administratively prohibited&#8217; error. <code>nat</code> &#8211; the rule prescribes to translate the source address of the IP packet into some other value.</dd></dl>
 <dl>
-<dt><code>ip rule add &#8211; insert a new rule</code></dt>
-<dd>
-</dd><dt><code>ip rule delete &#8211; delete a rule</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dt><code>ip rule add -- insert a new rule</code></dt>
+<dt><code>ip rule delete -- delete a rule</code></dt>
+<dl>
+<dl>
 <dt><code>type</code><i> TYPE </i><code>(default)</code></dt>
 <dd>the type of this rule. The list of valid types was given in the previous subsection.</dd>
 <dt><code>from</code><i> PREFIX</i></dt>
@@ -98,8 +95,7 @@ NUMBER ]
 <dt><code>oif</code><i> NAME</i></dt>
 <dd>select the outgoing device to match. The outgoing interface is only available for packets originating from local sockets that are bound to a device.</dd>
 <dt><code>tos</code><i> TOS</i></dt>
-<dd>
-</dd><dt><code>dsfield</code><i> TOS</i></dt>
+<dt><code>dsfield</code><i> TOS</i></dt>
 <dd>select the TOS value to match.</dd>
 <dt><code>fwmark</code><i> MARK</i></dt>
 <dd>select the <code>fwmark</code> value to match.</dd>
@@ -126,27 +122,22 @@ NUMBER ]
 <dt><code>nat</code><i> ADDRESS</i></dt>
 <dd>The base of the IP address block to translate (for source addresses). The <i>ADDRESS</i> may be either the start of the block of NAT addresses (selected by NAT routes) or a local host address (or even zero). In the last case the router does not translate the packets, but masquerades them to this address. Using map-to instead of nat means the same thing. <code>Warning:</code> Changes to the RPDB made with these commands do not become active immediately. It is assumed that after a script finishes a batch of updates, it flushes the routing cache with <code>ip route flush cache</code>.</dd></dl>
 </dl>
-<dt><code>ip rule flush &#8211; also dumps all the deleted rules.</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dt><code>ip rule flush -- also dumps all the deleted rules.</code></dt>
+<dl>
+<dl>
 <dt><code>protocol</code><i> PROTO</i></dt>
 <dd>Select the originating protocol.</dd></dl>
 </dl>
-<dt><code>ip rule show &#8211; list rules</code></dt>
+<dt><code>ip rule show -- list rules</code></dt>
 <dd>This command has no arguments. The options list or lst are synonyms with show.</dd>
 <dt><code>ip rule save</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>protocol</code><i> PROTO</i></dt>
 <dd>Select the originating protocol.</dd></dl>
 </dl>
 <dt>save rules table information to stdout</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>This command behaves like <code>ip rule show</code> except that the output is raw data suitable for passing to <code>ip rule restore</code>.</dd></dl>
 <dt><code>ip rule restore</code></dt>
 <dd>restore rules table information from stdin</dd>

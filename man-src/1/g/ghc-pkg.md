@@ -17,9 +17,9 @@ description: "ghc-pkg – GHC Haskell Cabal package manager"
 <p> Where a package name is required, the package can be named in full including the version number (e.g. <code>network-1.0</code>), or without the version number. Naming a package without the version number matches all versions of the package; the specified action will be applied to all the matching packages. A package specifier that matches all version of the package can also be written <code>pkg-*</code>, to make it clearer that multiple packages are being matched.</p>
 <h2>ACTIONS</h2>
 <dl>
-<dt><code>register</code> <i>filename</i>|<code>&#8211;</code></dt>
+<dt><code>register</code> <i>filename</i>|<code>--</code></dt>
 <dd> Register the package using the specified installed package description.</dd>
-<dt><code>update</code> <i>filename</i>|<code>&#8211;</code></dt>
+<dt><code>update</code> <i>filename</i>|<code>--</code></dt>
 <dd> Register the package, overwriting any other package with the same name.</dd>
 <dt><code>unregister</code> <i>pkg-id</i></dt>
 <dd> Unregister the specified package.</dd>
@@ -28,51 +28,51 @@ description: "ghc-pkg – GHC Haskell Cabal package manager"
 <dt><code>hide</code> <i>pkg-id</i></dt>
 <dd> Hide the specified package</dd>
 <dt><code>list</code> [<i>pkg</i>]&#8230;</dt>
-<dd> List registered packages in the global database, and also the user database if <code>&#8211;user</code> is given. If a package name is given all the registered versions will be listed in ascending order. Accepts the <code>&#8211;simple-output</code> flag.</dd>
+<dd> List registered packages in the global database, and also the user database if <code>--user</code> is given. If a package name is given all the registered versions will be listed in ascending order. Accepts the <code>--simple-output</code> flag.</dd>
 <dt><code>dot</code></dt>
 <dd> Generate a graph of the package dependencies in a form suitable for input for the graphviz tools. For example, to generate a PDF of the dependency graph:<br/>
  <code> dot tred dot -Tpdf &gt;pkgs.pdf</code></dd>
 <dt><code>find-module</code> <i>module</i></dt>
-<dd> List registered packages exposing module <i>module</i> in the global database, and also the user database if <code>&#8211;user</code> is given. All the registered versions will be listed in ascending order. Accepts the <code>&#8211;simple-output</code> flag.</dd>
+<dd> List registered packages exposing module <i>module</i> in the global database, and also the user database if <code>--user</code> is given. All the registered versions will be listed in ascending order. Accepts the <code>--simple-output</code> flag.</dd>
 <dt><code>latest</code> <i>pkg-id</i></dt>
 <dd> Prints the highest registered version of a package.</dd>
 <dt><code>check</code></dt>
-<dd> Check the consistency of package dependencies and list broken packages. Accepts the <code>&#8211;simple-output</code> flag.</dd>
+<dd> Check the consistency of package dependencies and list broken packages. Accepts the <code>--simple-output</code> flag.</dd>
 <dt><code>describe</code> <i>pkg</i></dt>
 <dd> Give the registered description for the specified package. The description is returned in precisely the syntax required by ghc-pkg register.</dd>
 <dt><code>field</code> <i>pkg field</i></dt>
 <dd> Extract the specified field of the package description for the specified package. Accepts comma-separated multiple fields.</dd>
 <dt><code>dump</code></dt>
-<dd> Dump the registered description for every package. This is like <code>ghc-pkg describe&nbsp;<wbr>&#8216;*&#8217;</code>, expect that it is intended to be used by tools that parse the results, rather than humans.</dd>
+<dd> Dump the registered description for every package. This is like <code>ghc-pkg describe&nbsp;&#8216;*&#8217;</code>, expect that it is intended to be used by tools that parse the results, rather than humans.</dd>
 <dt><code>recache</code></dt>
-<dd> Regenerate the package database cache. This command should only be necessary if you added a package to the database by dropping a file into the database directory manyally. By default, the global DB is recached; to recache a different DB use <code>&#8211;user</code> or <code>&#8211;package-conf</code> as appropriate.</dd></dl>
+<dd> Regenerate the package database cache. This command should only be necessary if you added a package to the database by dropping a file into the database directory manyally. By default, the global DB is recached; to recache a different DB use <code>--user</code> or <code>--package-conf</code> as appropriate.</dd></dl>
 <h2>OPTIONS</h2>
-<p> When asked to modify a database (<code>register</code>,&nbsp;<wbr><code>unregister</code>,&nbsp;<wbr><code>update</code>,&nbsp;<wbr><code>hide</code>,&nbsp;<wbr><code>expose</code>, and also&nbsp;<wbr><code>check</code>), <code>ghc-pkg</code> modifies the global database by default. Specifying <code>&#8211;user</code> causes it to act on the user database, or <code>&#8211;package-conf</code> can be used to act on another database entirely. When multiple of these options are given, the rightmost one is used as the database to act upon. </p>
-<p> Commands that query the package database (<code>list</code>,&nbsp;<wbr><code>latest</code>,&nbsp;<wbr><code>describe</code>,&nbsp;<wbr><code>field</code>) operate on the list of databases specified by the flags <code>&#8211;user</code>,&nbsp;<wbr><code>&#8211;global</code>, and <code>&#8211;package-conf</code>. If none of these flags are given, the default is <code>&#8211;global &#8211;user</code>.</p>
+<p> When asked to modify a database (<code>register</code>,&nbsp;<code>unregister</code>,&nbsp;<code>update</code>,&nbsp;<code>hide</code>,&nbsp;<code>expose</code>, and also&nbsp;<code>check</code>), <code>ghc-pkg</code> modifies the global database by default. Specifying <code>--user</code> causes it to act on the user database, or <code>--package-conf</code> can be used to act on another database entirely. When multiple of these options are given, the rightmost one is used as the database to act upon. </p>
+<p> Commands that query the package database (<code>list</code>,&nbsp;<code>latest</code>,&nbsp;<code>describe</code>,&nbsp;<code>field</code>) operate on the list of databases specified by the flags <code>--user</code>,&nbsp;<code>--global</code>, and <code>--package-conf</code>. If none of these flags are given, the default is <code>--global --user</code>.</p>
 <dl>
-<dt><code>&#8211;user</code></dt>
+<dt><code>--user</code></dt>
 <dd> Use the current user&#8217;s package database.</dd>
-<dt><code>&#8211;global</code></dt>
+<dt><code>--global</code></dt>
 <dd> Use the global package database.</dd>
-<dt><code>-f</code> <i>FILE</i>, <code>&#8211;package-conf=</code><i>FILE</i></dt>
+<dt><code>-f</code> <i>FILE</i>, <code>--package-conf=</code><i>FILE</i></dt>
 <dd> Use the specified package config file.</dd>
-<dt><code>&#8211;global-conf=</code><i>FILE</i></dt>
+<dt><code>--global-conf=</code><i>FILE</i></dt>
 <dd> Location of the global package config.</dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd> Ignore missing dependencies, directories, and libraries.</dd>
-<dt><code>&#8211;force-files</code></dt>
+<dt><code>--force-files</code></dt>
 <dd> Ignore missing directories and libraries only.</dd>
-<dt><code>-g</code>,&nbsp;<wbr><code>&#8211;auto-ghc-libs</code></dt>
+<dt><code>-g</code>,&nbsp;<code>--auto-ghc-libs</code></dt>
 <dd> Automatically build libs for GHCi (with register).</dd>
-<dt><code>-?</code>,&nbsp;<wbr><code>&#8211;help</code></dt>
+<dt><code>-?</code>,&nbsp;<code>--help</code></dt>
 <dd> Display a help message and exit.</dd>
-<dt><code>-V</code>,&nbsp;<wbr><code>&#8211;version</code></dt>
+<dt><code>-V</code>,&nbsp;<code>--version</code></dt>
 <dd> Output version information and exit.</dd>
-<dt><code>&#8211;simple-output</code></dt>
+<dt><code>--simple-output</code></dt>
 <dd> Print output in easy-to-parse format for some commands.</dd>
-<dt><code>&#8211;names-only</code></dt>
-<dd> Only print package names, not versions; can only be used with <code>list &#8211;simple-output</code>.</dd>
-<dt><code>&#8211;ignore-case</code></dt>
+<dt><code>--names-only</code></dt>
+<dd> Only print package names, not versions; can only be used with <code>list --simple-output</code>.</dd>
+<dt><code>--ignore-case</code></dt>
 <dd> Ignore case for substring matching.</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>

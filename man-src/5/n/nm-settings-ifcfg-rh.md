@@ -159,7 +159,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> eap </td>
 <td> IEEE_8021X_EAP_METHODS<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> EAP method for 802.1X authentication.<code> 
 <p> Example: </code>IEEE_8021X_EAP_METHODS=PEAP<code> </p>
 <p> Allowed values: </code>&quot;LEAP&quot;, &quot;PWD&quot;, &quot;TLS&quot;, &quot;PEAP&quot;, &quot;TTLS&quot;, &quot;FAST&quot;
@@ -168,7 +168,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> identity </td>
 <td> IEEE_8021X_IDENTITY<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Identity for EAP authentication methods.<code> </p>
 <p> Example: </code>IEEE_8021X_IDENTITY=itsme
 </td>
@@ -176,14 +176,14 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> anonymous-identity </td>
 <td> IEEE_8021X_ANON_IDENTITY<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Anonymous identity for EAP authentication methods.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> pac-file </td>
 <td> IEEE_8021X_PAC_FILE<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> File with PAC (Protected Access Credential) for EAP-FAST.<code> </p>
 <p> Example: </code>IEEE_8021X_PAC_FILE=/home/joe/my-fast.pac
 </td>
@@ -191,7 +191,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> ca-cert </td>
 <td> IEEE_8021X_CA_CERT<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> CA certificate for EAP.<code> </p>
 <p> Example: </code>IEEE_8021X_CA_CERT=/home/joe/cacert.crt
 </td>
@@ -199,14 +199,14 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> ca-path </td>
 <td> (none) </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> The property is not handled by ifcfg-rh plugin.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> subject-match </td>
 <td> IEEE_8021X_SUBJECT_MATCH<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Substring to match subject of server certificate against.<code> </p>
 <p> Example: </code>IEEE_8021X_SUBJECT_MATCH=&quot;Red Hat&quot;
 </td>
@@ -214,7 +214,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> altsubject-matches </td>
 <td> IEEE_8021X_ALTSUBJECT_MATCHES<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> List of strings to be matched against the altSubjectName.<code> </p>
 <p> Example: </code>IEEE_8021X_ALTSUBJECT_MATCHES=&quot;s1.domain.cc&quot;
 </td>
@@ -222,14 +222,14 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> domain-suffix-match </td>
 <td> IEEE_8021X_DOMAIN_SUFFIX_MATCH<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Suffix to match domain of server certificate against.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> client-cert </td>
 <td> IEEE_8021X_CLIENT_CERT<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Client certificate for EAP.<code> </p>
 <p> Example: </code>IEEE_8021X_CLIENT_CERT=/home/joe/mycert.crt
 </td>
@@ -237,7 +237,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> phase1-peapver </td>
 <td> IEEE_8021X_PEAP_VERSION<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Use to force a specific PEAP version.<code> </p>
 <p> Allowed values: </code>0, 1
 </td>
@@ -253,7 +253,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> phase1-fast-provisioning </td>
 <td> IEEE_8021X_FAST_PROVISIONING<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Enable in-line provisioning of EAP-FAST credentials.<code> </p>
 <p> Example: </code>IEEE_8021X_FAST_PROVISIONING=&quot;allow-auth allow-unauth&quot;<code> </p>
 <p> Allowed values: </code>space-separated list of these values [allow-auth, allow-unauth]
@@ -262,7 +262,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> phase1-auth-flags </td>
 <td> IEEE_8021X_PHASE1_AUTH_FLAGS<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Authentication flags for the supplicant<code> </p>
 <p> Example: </code>IEEE_8021X_PHASE1_AUTH_FLAGS=&quot;tls-1-0-disable tls-1-1-disable&quot;<code> </p>
 <p> Allowed values: </code>space-separated list of authentication flags names
@@ -271,7 +271,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> phase2-auth </td>
 <td> IEEE_8021X_INNER_AUTH_METHODS<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Inner non-EAP authentication methods. IEEE_8021X_INNER_AUTH_METHODS can contain values both for &#8216;phase2-auth&#8217; and &#8216;phase2-autheap&#8217; properties.<code> </p>
 <p> Example: </code>IEEE_8021X_INNER_AUTH_METHODS=PAP<code> </p>
 <p> Allowed values: </code>&quot;PAP&quot;, &quot;CHAP&quot;, &quot;MSCHAP&quot;, &quot;MSCHAPV2&quot;, &quot;GTC&quot;, &quot;OTP&quot;, &quot;MD5&quot; and &quot;TLS&quot;
@@ -280,7 +280,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> phase2-autheap </td>
 <td> IEEE_8021X_INNER_AUTH_METHODS<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Inner EAP-based authentication methods. Note that IEEE_8021X_INNER_AUTH_METHODS is also used for &#8216;phase2-auth&#8217; values.<code> </p>
 <p> Example: </code>IEEE_8021X_INNER_AUTH_METHODS=&quot;MSCHAPV2 EAP-TLS&quot;<code> </p>
 <p> Allowed values: </code>&quot;EAP-MD5&quot;, &quot;EAP-MSCHAPV2&quot;, &quot;EAP-GTC&quot;, &quot;EAP-OTP&quot; and &quot;EAP-TLS&quot;
@@ -289,7 +289,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> phase2-subject-match </td>
 <td> IEEE_8021X_PHASE2_SUBJECT_MATCH<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Substring to match subject of server certificate against.<code> </p>
 <p> Example: </code>IEEE_8021X_PHASE2_SUBJECT_MATCH=&quot;Red Hat&quot;
 </td>
@@ -297,21 +297,21 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> phase2-altsubject-matches </td>
 <td> IEEE_8021X_PHASE2_ALTSUBJECT_MATCHES<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
-<td> &nbsp;<wbr>
+<td> &nbsp; </td>
+<td> &nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td> phase2-domain-suffix-match </td>
 <td> IEEE_8021X_PHASE2_DOMAIN_SUFFIX_MATCH<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Suffix to match domain of server certificate for phase 2 against.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> phase2-client-cert </td>
 <td> IEEE_8021X_INNER_CLIENT_CERT<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Client certificate for inner EAP method.<code> </p>
 <p> Example: </code>IEEE_8021X_INNER_CLIENT_CERT=/home/joe/mycert.crt
 </td>
@@ -319,35 +319,35 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> password </td>
 <td> IEEE_8021X_PASSWORD<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> UTF-8 encoded password used for EAP. It can also go to &quot;key-&quot; lookaside file, or it can be owned by a secret agent.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> password-flags </td>
 <td> IEEE_8021X_PASSWORD_FLAGS<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Password flags for IEEE_8021X_PASSWORD password. (see the section called &#8220;Secret flags&#8221; for _FLAGS values)
 </td>
 </tr>
 <tr VALIGN=top>
 <td> password-raw </td>
 <td> (none) </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> The property is not handled by ifcfg-rh plugin.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> password-raw-flags </td>
 <td> (none) </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> The property is not handled by ifcfg-rh plugin.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> private-key </td>
 <td> IEEE_8021X_PRIVATE_KEY<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Private key for EAP-TLS.<code> </p>
 <p> Example: </code>IEEE_8021X_PRIVATE_KEY=/home/joe/mykey.p12
 </td>
@@ -355,56 +355,56 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> private-key-password </td>
 <td> IEEE_8021X_PRIVATE_KEY_PASSWORD<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Password for IEEE_8021X_PRIVATE_KEY. It can also go to &quot;key-&quot; lookaside file, or it can be owned by a secret agent.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> private-key-password-flags </td>
 <td> IEEE_8021X_PRIVATE_KEY_PASSWORD_FLAGS<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Password flags for IEEE_8021X_PRIVATE_KEY_PASSWORD password. (see the section called &#8220;Secret flags&#8221; for _FLAGS values)
 </td>
 </tr>
 <tr VALIGN=top>
 <td> phase2-private-key </td>
 <td> IEEE_8021X_INNER_PRIVATE_KEY<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Private key for inner authentication method for EAP-TLS.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> phase2-private-key-password </td>
 <td> IEEE_8021X_INNER_PRIVATE_KEY_PASSWORD<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Password for IEEE_8021X_INNER_PRIVATE_KEY. It can also go to &quot;key-&quot; lookaside file, or it can be owned by a secret agent.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> phase2-private-key-password-flags </td>
 <td> IEEE_8021X_INNER_PRIVATE_KEY_PASSWORD_FLAGS<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Password flags for IEEE_8021X_INNER_PRIVATE_KEY_PASSWORD password. (see the section called &#8220;Secret flags&#8221; for _FLAGS values)
 </td>
 </tr>
 <tr VALIGN=top>
 <td> pin </td>
 <td> (none) </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> The property is not handled by ifcfg-rh plugin.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> pin-flags </td>
 <td> (none) </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> The property is not handled by ifcfg-rh plugin.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> system-ca-certs </td>
 <td> (none) </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> The property is not handled by ifcfg-rh plugin.
 </td>
 </tr>
@@ -428,7 +428,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> options </td>
 <td> BONDING_OPTS </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Bonding options.<code> </p>
 <p> Example: </code>BONDING_OPTS=&quot;miimon=100 mode=broadcast&quot;
 </td>
@@ -479,7 +479,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> mac-address </td>
 <td> MACADDR<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> MAC address of the bridge. Note that this requires a recent kernel support, originally introduced in 3.15 upstream kernel) MACADDR for bridges is an NM extension.
 </td>
 </tr>
@@ -551,35 +551,35 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> id </td>
 <td> NAME<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> User friendly name for the connection profile.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> uuid </td>
 <td> UUID<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> UUID for the connection profile. When missing, NetworkManager creates the UUID itself (by hashing the filename).
 </td>
 </tr>
 <tr VALIGN=top>
 <td> stable-id </td>
 <td> STABLE_ID<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Token to generate stable IDs.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> interface-name </td>
 <td> DEVICE </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Interface name of the device this profile is bound to. The variable can be left out when the profile should apply for more devices. Note that DEVICE can be required for some connection types.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> type </td>
 <td> TYPE (DEVICETYPE, DEVICE) </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Base type of the connection. DEVICETYPE is used for teaming connections.<code> </p>
 <p> Example: </code>TYPE=Ethernet; TYPE=Bond; TYPE=Bridge; DEVICETYPE=TeamPort<code> </p>
 <p> Allowed values: </code>Ethernet, Wireless, InfiniBand, Bridge, Bond, Vlan, Team, TeamPort
@@ -588,7 +588,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> permissions </td>
 <td> USERS<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> USERS restrict the access for this conenction to certain users only.<code> </p>
 <p> Example: </code>USERS=&quot;joe bob&quot;
 </td>
@@ -612,7 +612,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> autoconnect-retries </td>
 <td> AUTOCONNECT_RETRIES<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> The number of times a connection should be autoactivated before giving up and switching to the next one.<code> </p>
 <p> Example: </code>AUTOCONNECT_RETRIES=1<code> </p>
 <p> Allowed values: </code>-1 (use global default), 0 (forever) or a positive value
@@ -621,7 +621,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> zone </td>
 <td> ZONE<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Trust level of this connection. The string is usually used for a firewall.<code> </p>
 <p> Example: </code>ZONE=Work
 </td>
@@ -629,14 +629,14 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> master </td>
 <td> MASTER, MASTER_UUID, TEAM_MASTER, TEAM_MASTER_UUID, BRIDGE, BRIDGE_UUID </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Reference to master connection. The variable used depends on the connection type and the value. In general, if the *_UUID variant is present, the variant without *_UUID is ignored. NetworkManager attempts to write both for compatibility with legacy tooling.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> slave-type </td>
 <td> MASTER, MASTER_UUID, TEAM_MASTER, TEAM_MASTER_UUID, DEVICETYPE, BRIDGE, BRIDGE_UUID </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Slave type doesn&#8217;t map directly to a variable, but it is recognized using different variables. MASTER and MASTER_UUID for bonding, TEAM_MASTER, TEAM_MASTER_UUID and DEVICETYPE for teaming, BRIDGE and BRIDGE_UUID for bridging.
 </td>
 </tr>
@@ -650,7 +650,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> secondaries </td>
 <td> SECONDARY_UUIDS<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> UUID of VPN connections that should be activated together with this connection.
 </td>
 </tr>
@@ -665,7 +665,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> metered </td>
 <td> CONNECTION_METERED<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Whether the device is metered<code> </p>
 <p> Example: </code>CONNECTION_METERED=yes<code> </p>
 <p> Allowed values: </code>yes,no,unknown
@@ -701,7 +701,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> app-fcoe-priority </td>
 <td> DCB_APP_FCOE_PRIORITY </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Priority of FCoE frames.<code> </p>
 <p> Allowed values: </code>0 &#8211; 7
 </td>
@@ -724,7 +724,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> app-iscsi-priority </td>
 <td> DCB_APP_ISCSI_PRIORITY </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Priority of iSCSI frames.<code> </p>
 <p> Allowed values: </code>0 &#8211; 7
 </td>
@@ -739,7 +739,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> app-fip-priority </td>
 <td> DCB_APP_FIP_PRIORITY </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Priority of FIP frames.<code> </p>
 <p> Allowed values: </code>0 &#8211; 7
 </td>
@@ -754,7 +754,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> priority-flow-control </td>
 <td> DCB_PFC_UP </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Priority flow control values. String of 8 &quot;0&quot; and &quot;1&quot;, where &quot;0&quot;. means &quot;do not transmit priority pause&quot;, &quot;1&quot; means &quot;transmit pause&quot;.<code> </p>
 <p> Example: </code>DCB_PFC_UP=01101110
 </td>
@@ -769,7 +769,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> priority-group-id </td>
 <td> DCB_PG_ID </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Priority groups values. String of eight priorities (0 &#8211; 7) or &quot;f&quot; (unrestricted).<code> </p>
 <p> Example: </code>DCB_PG_ID=1205f173
 </td>
@@ -777,7 +777,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> priority-group-bandwidth </td>
 <td> DCB_PG_PCT </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Priority groups values. Eight bandwidths (in percent), separated with commas.<code> </p>
 <p> Example: </code>DCB_PG_PCT=10,5,10,15,10,10,10,30
 </td>
@@ -785,7 +785,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> priority-bandwidth </td>
 <td> DCB_PG_UPPCT </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Priority values. Eight bandwidths (in percent), separated with commas. The sum of the numbers must be 100.<code> </p>
 <p> Example: </code>DCB_PG_UPPCT=7,13,10,10,15,15,10,20
 </td>
@@ -793,7 +793,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> priority-strict-bandwidth </td>
 <td> DCB_PG_STRICT </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Priority values. String of eight &quot;0&quot; or &quot;1&quot;, where &quot;0&quot; means &quot;may not utilize all bandwidth&quot;, &quot;1&quot; means &quot;may utilize all bandwidth&quot;.<code> </p>
 <p> Example: </code>DCB_PG_STRICT=01101110
 </td>
@@ -801,7 +801,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> priority-traffic-class </td>
 <td> DCB_PG_UP2TC </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Priority values. String of eight trafic class values (0 &#8211; 7).<code> </p>
 <p> Example: </code>DCB_PG_UP2TC=01623701
 </td>
@@ -830,7 +830,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> mac-address </td>
 <td> HWADDR </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> IBoIP 20-byte hardware address of the device (in traditional hex-digits-and-colons notation). Note that for initscripts this is the current MAC address of the device as found during ifup. For NetworkManager this is the permanent MAC address. Or in case no permanent MAC address exists, the MAC address initially configured on the device.<code> </p>
 <p> Example: </code>HWADDR=01:02:03:04:05:06:07:08:09:0A:01:02:03:04:05:06:07:08:09:11
 </td>
@@ -838,7 +838,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> mtu </td>
 <td> MTU </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> MTU of the interface.
 </td>
 </tr>
@@ -886,7 +886,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> dns </td>
 <td> DNS1, DNS2, &#8230; </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> List of DNS servers. Even if NetworkManager supports many DNS servers, initscripts and resolver only care about the first three, usually.<code> </p>
 <p> Example: </code>DNS1=1.2.3.4 DNS2=10.0.0.254 DNS3=8.8.8.8
 </td>
@@ -894,14 +894,14 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> dns-search </td>
 <td> DOMAIN </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> List of DNS search domains.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> addresses </td>
 <td> IPADDR, PREFIX, IPADDR1, PREFIX1, &#8230; </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> List of static IP addresses.<code> </p>
 <p> Example: </code>IPADDR=10.5.5.23 PREFIX=24 IPADDR1=1.1.1.2 PREFIX1=16
 </td>
@@ -909,7 +909,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> gateway </td>
 <td> GATEWAY </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Gateway IP address.<code> </p>
 <p> Example: </code>GATEWAY=10.5.5.1
 </td>
@@ -917,7 +917,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> routes </td>
 <td> ADDRESS1, NETMASK1, GATEWAY1, METRIC1, OPTIONS1, &#8230; </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> List of static routes. They are not stored in ifcfg-* file, but in route-* file instead.
 </td>
 </tr>
@@ -945,7 +945,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> dhcp-hostname </td>
 <td> DHCP_HOSTNAME </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Hostname to send to the DHCP server. When both DHCP_HOSTNAME and DHCP_FQDN are specified only the latter is used.
 </td>
 </tr>
@@ -981,7 +981,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> dhcp-client-id </td>
 <td> DHCP_CLIENT_ID<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> A string sent to the DHCP server to identify the local machine.<code> </p>
 <p> Example: </code>DHCP_CLIENT_ID=ax-srv-1
 </td>
@@ -997,7 +997,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> dhcp-timeout </td>
 <td> IPV4_DHCP_TIMEOUT<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> A timeout after which the DHCP transaction fails in case of no response.<code> </p>
 <p> Example: </code>IPV4_DHCP_TIMEOUT=10
 </td>
@@ -1005,7 +1005,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> dhcp-fqdn </td>
 <td> DHCP_FQDN </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> FQDN to send to the DHCP server. When both DHCP_HOSTNAME and DHCP_FQDN are specified only the latter is used.<code> </p>
 <p> Example: </code>DHCP_FQDN=foo.bar.com
 </td>
@@ -1030,21 +1030,21 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> dns </td>
 <td> DNS1, DNS2, &#8230; </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> List of DNS servers. NetworkManager uses the variables both for IPv4 and IPv6.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> dns-search </td>
 <td> DOMAIN </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> List of DNS search domains.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> addresses </td>
 <td> IPV6ADDR, IPV6ADDR_SECONDARIES </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> List of static IP addresses.<code> </p>
 <p> Example: </code>IPV6ADDR=ab12:9876::1 IPV6ADDR_SECONDARIES=&quot;ab12:9876::2 ab12:9876::3&quot;
 </td>
@@ -1052,7 +1052,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> gateway </td>
 <td> IPV6_DEFAULTGW </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Gateway IP address.<code> </p>
 <p> Example: </code>IPV6_DEFAULTGW=abbe::1
 </td>
@@ -1060,7 +1060,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> routes </td>
 <td> (none) </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> List of static routes. They are not stored in ifcfg-* file, but in route6-* file instead in the form of command line for &#8216;ip route add&#8217;.
 </td>
 </tr>
@@ -1081,7 +1081,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> dhcp-hostname </td>
 <td> DHCP_HOSTNAME </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Hostname to send the DHCP server.
 </td>
 </tr>
@@ -1135,7 +1135,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> token </td>
 <td> IPV6_TOKEN </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> The IPv6 tokenized interface identifier token<code> </p>
 <p> Example: </code>IPV6_TOKEN=::53
 </td>
@@ -1178,7 +1178,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> pac-url </td>
 <td> PAC_URL<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> URL for PAC file.<code> </p>
 <p> Example: </code>PAC_URL=<a rel="nofollow" href="http://wpad.mycompany.com/wpad.dat">http://wpad.mycompany.com/wpad.dat</a>
 </td>
@@ -1186,7 +1186,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> pac-script </td>
 <td> PAC_SCRIPT<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Path of the PAC script.<code> </p>
 <p> Example: </code>PAC_SCRIPT=/home/joe/proxy.pac
 </td>
@@ -1204,7 +1204,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> config </td>
 <td> TEAM_PORT_CONFIG </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Team port configuration in JSON. See man teamd.conf for details.
 </td>
 </tr>
@@ -1221,7 +1221,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> config </td>
 <td> TEAM_CONFIG </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Team configuration in JSON. See man teamd.conf for details.
 </td>
 </tr>
@@ -1248,56 +1248,56 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> port </td>
 <td> (none) </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> The property is not saved by the plugin.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> speed </td>
 <td> ETHTOOL_OPTS </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Fixed speed for the ethernet link. It is added as &quot;speed&quot; parameter in the ETHTOOL_OPTS variable.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> duplex </td>
 <td> ETHTOOL_OPTS </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Fixed duplex mode for the ethernet link. It is added as &quot;duplex&quot; parameter in the ETHOOL_OPTS variable.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> auto-negotiate </td>
 <td> ETHTOOL_OPTS </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Whether link speed and duplex autonegotiation is enabled. It is not saved only if disabled and no values are provided for the &quot;speed&quot; and &quot;duplex&quot; parameters (skips link configuration).
 </td>
 </tr>
 <tr VALIGN=top>
 <td> mac-address </td>
 <td> HWADDR </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Hardware address of the device in traditional hex-digits-and-colons notation (e.g. 00:22:68:14:5A:05). Note that for initscripts this is the current MAC address of the device as found during ifup. For NetworkManager this is the permanent MAC address. Or in case no permanent MAC address exists, the MAC address initially configured on the device.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> cloned-mac-address </td>
 <td> MACADDR </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Cloned (spoofed) MAC address in traditional hex-digits-and-colons notation (e.g. 00:22:68:14:5A:99).
 </td>
 </tr>
 <tr VALIGN=top>
 <td> generate-mac-address-mask </td>
 <td> GENERATE_MAC_ADDRESS_MASK<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> the MAC address mask for generating randomized and stable cloned-mac-address.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> mac-address-blacklist </td>
 <td> HWADDR_BLACKLIST<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> It denies usage of the connection for any device whose address is listed.<code> </p>
 <p> Example: </code>HWADDR_BLACKLIST=&quot;00:22:68:11:69:08 00:11:22:11:44:55&quot;
 </td>
@@ -1305,14 +1305,14 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> mtu </td>
 <td> MTU </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> MTU of the interface.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> s390-subchannels </td>
 <td> SUBCHANNELS </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Subchannels for IBM S390 hosts.<code> </p>
 <p> Example: </code>SUBCHANNELS=0.0.b00a,0.0.b00b,0.0.b00c
 </td>
@@ -1320,7 +1320,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> s390-nettype </td>
 <td> NETTYPE </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Network type of the S390 host.<code> </p>
 <p> Example: </code>NETTYPE=qeth<code> </p>
 <p> Allowed values: </code>&quot;qeth&quot;, &quot;lcs&quot; or &quot;ctc&quot;
@@ -1329,7 +1329,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> s390-options </td>
 <td> OPTIONS and PORTNAME, CTCPROTO, </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> S390 device options. All options go to OPTIONS, except for &quot;portname&quot; and &quot;ctcprot&quot; that have their own variables.
 </td>
 </tr>
@@ -1346,7 +1346,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> key-mgmt </td>
 <td> KEY_MGMT<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Key management menthod.<code> </p>
 <p> Allowed values: </code>IEEE8021X, WPA-PSK, WPA-EAP
 </td>
@@ -1362,7 +1362,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> auth-alg </td>
 <td> SECURITYMODE<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Authentication algorithm for WEP.<code> </p>
 <p> Allowed values: </code>restricted, open, leap
 </td>
@@ -1378,7 +1378,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> pairwise </td>
 <td> CIPHER_PAIRWISE<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Restrict pairwise encryption algorithms, specified as a space separated list.<code> </p>
 <p> Allowed values: </code>CCMP, TKIP
 </td>
@@ -1386,7 +1386,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> group </td>
 <td> CIPHER_GROUP<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Restrict group/broadcast encryption algorithms, specified as a space separated list.<code> </p>
 <p> Allowed values: </code>CCMP, TKIP, WEP40, WEP104
 </td>
@@ -1394,56 +1394,56 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> leap-username </td>
 <td> IEEE_8021X_IDENTITY<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Login name for LEAP.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> wep-key0 </td>
 <td> KEY1, KEY_PASSPHRASE1<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> The first WEP key (used in most networks). See also DEFAULTKEY for key index.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> wep-key1 </td>
 <td> KEY2, KEY_PASSPHRASE2<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> WEP key with index 1. See also DEFAULTKEY for key index.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> wep-key2 </td>
 <td> KEY3, KEY_PASSPHRASE3<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> WEP key with index 2. See also DEFAULTKEY for key index.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> wep-key3 </td>
 <td> KEY4, KEY_PASSPHRASE4<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> WEP key with index 3. See also DEFAULTKEY for key index.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> wep-key-flags </td>
 <td> WEP_KEY_FLAGS<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Password flags for KEY&lt;i&gt;, KEY_PASSPHRASE&lt;i&gt; password. (see the section called &#8220;Secret flags&#8221; for _FLAGS values)
 </td>
 </tr>
 <tr VALIGN=top>
 <td> psk </td>
 <td> WPA_PSK </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Pre-Shared-Key for WPA networks.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> psk-flags </td>
 <td> WPA_PSK_FLAGS<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Password flags for WPA_PSK_FLAGS. (see the section called &#8220;Secret flags&#8221; for _FLAGS values)<code> </p>
 <p> Example: </code>WPA_PSK_FLAGS=user
 </td>
@@ -1451,21 +1451,21 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> leap-password </td>
 <td> IEEE_8021X_PASSWORD<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Password for LEAP. It can also go to &quot;key-&quot; lookaside file, or it can be owned by a secret agent.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> leap-password-flags </td>
 <td> IEEE_8021X_PASSWORD_FLAGS<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Password flags for IEEE_8021X_PASSWORD_FLAGS. (see the section called &#8220;Secret flags&#8221; for _FLAGS values)
 </td>
 </tr>
 <tr VALIGN=top>
 <td> wep-key-type </td>
 <td> KEY&lt;i&gt; or KEY_PASSPHRASE&lt;i&gt;<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> KEY is used for &quot;key&quot; type (10 or 26 hexadecimal characters, or 5 or 13 character string prefixed with &quot;s:&quot;). KEY_PASSPHRASE is used for WEP passphrases.<code> </p>
 <p> Example: </code>KEY1=s:ahoj, KEY1=0a1c45bc02, KEY_PASSPHRASE1=mysupersecretkey
 </td>
@@ -1483,7 +1483,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> ssid </td>
 <td> ESSID </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> SSID of Wi-Fi network.<code> </p>
 <p> Example: </code>ESSID=&quot;Quick Net&quot;
 </td>
@@ -1491,7 +1491,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> mode </td>
 <td> MODE </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Wi-Fi network mode.<code> </p>
 <p> Allowed values: </code>Ad-Hoc, Managed (Auto) [case insensitive]
 </td>
@@ -1499,7 +1499,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> band </td>
 <td> BAND<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> BAND alone is honored, but CHANNEL overrides BAND since it implies a band.<code> </p>
 <p> Example: </code>BAND=bg<code> </p>
 <p> Allowed values: </code>a, bg
@@ -1508,7 +1508,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> channel </td>
 <td> CHANNEL </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Channel used for the Wi-Fi communication. Channels greater than 14 mean &quot;a&quot; band, otherwise the band is &quot;bg&quot;.<code> </p>
 <p> Example: </code>CHANNEL=6
 </td>
@@ -1516,7 +1516,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> bssid </td>
 <td> BSSID<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Restricts association only to a single AP.<code> </p>
 <p> Example: </code>BSSID=00:1E:BD:64:83:21
 </td>
@@ -1524,70 +1524,70 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> rate </td>
 <td> (none) </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> This property is not handled by ifcfg-rh plugin.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> tx-power </td>
 <td> (none) </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> This property is not handled by ifcfg-rh plugin.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> mac-address </td>
 <td> HWADDR </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Hardware address of the device in traditional hex-digits-and-colons notation (e.g. 00:22:68:14:5A:05). Note that for initscripts this is the current MAC address of the device as found during ifup. For NetworkManager this is the permanent MAC address. Or in case no permanent MAC address exists, the MAC address initially configured on the device.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> cloned-mac-address </td>
 <td> MACADDR </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Cloned (spoofed) MAC address in traditional hex-digits-and-colons notation (e.g. 00:22:68:14:5A:99).
 </td>
 </tr>
 <tr VALIGN=top>
 <td> generate-mac-address-mask </td>
 <td> GENERATE_MAC_ADDRESS_MASK<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> the MAC address mask for generating randomized and stable cloned-mac-address.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> mac-address-blacklist </td>
 <td> HWADDR_BLACKLIST<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> It denies usage of the connection for any device whose address is listed.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> seen-bssids </td>
 <td> (none) </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> This property is not handled by ifcfg-rh plugin.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> mtu </td>
 <td> MTU </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> MTU of the wireless interface.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> hidden </td>
 <td> SSID_HIDDEN<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Whether the network hides the SSID.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> powersave </td>
 <td> POWERSAVE<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Enables or disables Wi-Fi power saving.<code> </p>
 <p> Example: </code>POWERSAVE=enable<code> </p>
 <p> Allowed values: </code>default, ignore, enable, disable
@@ -1596,7 +1596,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> mac-address-randomization </td>
 <td> MAC_ADDRESS_RANDOMIZATION<i>(+)</i> </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> Enables or disables Wi-Fi MAC address randomization.<code> </p>
 <p> Example: </code>MAC_ADDRESS_RANDOMIZATION=always<code> </p>
 <p> Allowed values: </code>default, never, always
@@ -1605,7 +1605,7 @@ DEVICETYPE=TeamPort</pre>
 <tr VALIGN=top>
 <td> security </td>
 <td> (none) </td>
-<td> &nbsp;<wbr> </td>
+<td> &nbsp; </td>
 <td> This property is deprecated and not handled by ifcfg-rh-plugin.
 </td>
 </tr>

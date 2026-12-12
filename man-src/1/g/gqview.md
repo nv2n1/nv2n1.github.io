@@ -16,28 +16,28 @@ description: "GQview – GTK based multiformat image viewer"
 <h2>OPTIONS</h2>
 <p> <code></p>
 <dl>
-<dt>+t,&#8211;with-tools</dt>
+<dt>+t,--with-tools</dt>
 <dd> </code> Force the toolbox to be shown.<br/>
  <code></dd>
-<dt>-t,&#8211;without-tools</dt>
+<dt>-t,--without-tools</dt>
 <dd> </code> Force the toolbox to be hidden.<br/>
  <code></dd>
-<dt>-f,&#8211;fullscreen</dt>
+<dt>-f,--fullscreen</dt>
 <dd> </code> Start in full screen mode.<br/>
  <code></dd>
-<dt>-s,&#8211;slideshow</dt>
+<dt>-s,--slideshow</dt>
 <dd> </code> Start in slideshow mode.<br/>
  <code></dd>
-<dt>-l,&#8211;list</dt>
+<dt>-l,--list</dt>
 <dd> </code> Open collection window for command line files.<br/>
  <code></dd>
-<dt>&#8211;debug</dt>
+<dt>--debug</dt>
 <dd> </code> Turn on debugging output.<br/>
  <code></dd>
-<dt>-v,&#8211;version</dt>
+<dt>-v,--version</dt>
 <dd> </code> Print version.<br/>
  <code></dd>
-<dt>-h,&#8211;help</dt>
+<dt>-h,--help</dt>
 <dd> </code> Print command line options. </dd>
 </dl>
 <h2>USAGE</h2>
@@ -175,7 +175,7 @@ description: "GQview – GTK based multiformat image viewer"
 <dt>+,=</dt>
 <dd> </code> zoom in<br/>
  <code></dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> </code> zoom out<br/>
  <code></dd>
 <dt>Z,KeyPad-/</dt>

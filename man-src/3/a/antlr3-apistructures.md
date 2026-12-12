@@ -14,44 +14,44 @@ description: "API Typedefs and Structs –"
 <p> struct <code>ANTLR3_INPUT_STREAM_struct</code><br/>
  <i>Master context structure for an ANTLR3 C runtime based input stream. </i></p>
 <h3>Modules</h3>
-<p> <code>ANTLR3_BASE_RECOGNIZER &#8211; Base Recognizer Class Definition</code> </p>
+<p> <code>ANTLR3_BASE_RECOGNIZER -- Base Recognizer Class Definition</code> </p>
 <p> <i>This is the definition of the base recognizer interface, instantiations of which are referred to via </i><code>pANTLR3_BASE_RECOGNIZER</code>.<br/>
  <code>ANTLR3_RECOGNIZER_SHARED_STATE Recognizer Shared State Class Definition</code> </p>
-<p> <code>ANTLR3_BITSET &#8211; Bitset Class Definition</code> </p>
-<p> <code>ANTLR3_TOKEN_FACTORY &#8211; Token Factory Class Definition</code> </p>
-<p> <code>ANTLR3_COMMON_TOKEN &#8211; Common Token Class Definition</code> </p>
-<p> <code>ANTLR3_EXCEPTION &#8211; Exception Class Definition</code> </p>
-<p> <code>ANTLR3_HASH_BUCKET &#8211; Hash Table Bucket Class Definition</code> </p>
-<p> <code>ANTLR3_HASH_ENTRY &#8211; Hash Table Entry Class Definition</code> </p>
-<p> <code>ANTLR3_HASH_ENUM &#8211; Hash Table Enumerator Class Definition</code> </p>
-<p> <code>ANTLR3_HASH_TABLE &#8211; Hash Table Class Definition</code> </p>
-<p> <code>ANTLR3_LIST &#8211; List Class Definition</code> </p>
-<p> <code>ANTLR3_VECTOR_FACTORY &#8211; Vector Factory Class Definition</code> </p>
-<p> <code>ANTLR3_VECTOR &#8211; Vector Class Definition</code> </p>
-<p> <code>ANTLR3_STACK &#8211; Stack Class Definition</code> </p>
-<p> <code>ANTLR3_INPUT_STREAM &#8211; Input Stream Class Definition</code> </p>
-<p> <code>ANTLR3_LEX_STATE &#8211; Lexer State Class Definition</code> </p>
-<p> <code>ANTLR3_STRING_FACTORY &#8211; String Factory Class Definition</code> </p>
-<p> <code>ANTLR3_STRING &#8211; String Class Definition</code> </p>
-<p> <code>ANTLR3_TOKEN_SOURCE &#8211; Token Source Class Definition</code> </p>
-<p> <code>ANTLR3_TOKEN_STREAM &#8211; Token Stream Class Definition</code> </p>
-<p> <code>ANTLR3_COMMON_TOKEN_STREAM &#8211; Common Token Stream Class Definition</code> </p>
-<p> <code>ANTLR3_CYCLIC_DFA &#8211; Cyclic DFA Class Definition</code> </p>
-<p> <code>ANTLR3_LEXER &#8211; Lexer Class Definition</code> </p>
-<p> <code>ANTLR3_PARSER &#8211; Parser Class Definition</code> </p>
-<p> <code>ANTLR3_BASE_TREE &#8211; Base Tree Class Definition</code> </p>
-<p> <code>ANTLR3_COMMON_TREE &#8211; Common Tree Class Definition</code> </p>
-<p> <code>ANTLR3_ARBORETUM &#8211; Tree Factory Class Definition</code> </p>
-<p> <code>ANTLR3_PARSE_TREE &#8211; Parse Tree Class Definition</code> </p>
-<p> <code>ANTLR3_TREE_NODE_STREAM &#8211; Tree Node Class Definition</code> </p>
-<p> <code>ANTLR3_COMMON_TREE_NODE_STREAM &#8211; Common Tree Node Class Definition</code> </p>
-<p> <code>ANTLR3_TREE_WALK_STATE &#8211; Tree Walk State Class Definition</code> </p>
-<p> <code>ANTLR3_BASE_TREE_ADAPTOR &#8211; Base Tree Class Definition</code> </p>
-<p> <code>ANTLR3_COMMON_TREE_ADAPTOR &#8211; Common Tree Adaptor Class Definition</code> </p>
-<p> <code>ANTLR3_TREE_PARSER &#8211; Tree Parser Class Definition</code> </p>
-<p> <code>ANTLR3_INT_TRIE &#8211; Trie Class Definition</code> </p>
-<p> <code>ANTLR3_REWRITE_RULE_ELEMENT_STREAM &#8211; Token Rewrite Stream Class Definition</code> </p>
-<p> <code>ANTLR3_DEBUG_EVENT_LISTENER &#8211; Debugger Class Definition</code> </p>
+<p> <code>ANTLR3_BITSET -- Bitset Class Definition</code> </p>
+<p> <code>ANTLR3_TOKEN_FACTORY -- Token Factory Class Definition</code> </p>
+<p> <code>ANTLR3_COMMON_TOKEN -- Common Token Class Definition</code> </p>
+<p> <code>ANTLR3_EXCEPTION -- Exception Class Definition</code> </p>
+<p> <code>ANTLR3_HASH_BUCKET -- Hash Table Bucket Class Definition</code> </p>
+<p> <code>ANTLR3_HASH_ENTRY -- Hash Table Entry Class Definition</code> </p>
+<p> <code>ANTLR3_HASH_ENUM -- Hash Table Enumerator Class Definition</code> </p>
+<p> <code>ANTLR3_HASH_TABLE -- Hash Table Class Definition</code> </p>
+<p> <code>ANTLR3_LIST -- List Class Definition</code> </p>
+<p> <code>ANTLR3_VECTOR_FACTORY -- Vector Factory Class Definition</code> </p>
+<p> <code>ANTLR3_VECTOR -- Vector Class Definition</code> </p>
+<p> <code>ANTLR3_STACK -- Stack Class Definition</code> </p>
+<p> <code>ANTLR3_INPUT_STREAM -- Input Stream Class Definition</code> </p>
+<p> <code>ANTLR3_LEX_STATE -- Lexer State Class Definition</code> </p>
+<p> <code>ANTLR3_STRING_FACTORY -- String Factory Class Definition</code> </p>
+<p> <code>ANTLR3_STRING -- String Class Definition</code> </p>
+<p> <code>ANTLR3_TOKEN_SOURCE -- Token Source Class Definition</code> </p>
+<p> <code>ANTLR3_TOKEN_STREAM -- Token Stream Class Definition</code> </p>
+<p> <code>ANTLR3_COMMON_TOKEN_STREAM -- Common Token Stream Class Definition</code> </p>
+<p> <code>ANTLR3_CYCLIC_DFA -- Cyclic DFA Class Definition</code> </p>
+<p> <code>ANTLR3_LEXER -- Lexer Class Definition</code> </p>
+<p> <code>ANTLR3_PARSER -- Parser Class Definition</code> </p>
+<p> <code>ANTLR3_BASE_TREE -- Base Tree Class Definition</code> </p>
+<p> <code>ANTLR3_COMMON_TREE -- Common Tree Class Definition</code> </p>
+<p> <code>ANTLR3_ARBORETUM -- Tree Factory Class Definition</code> </p>
+<p> <code>ANTLR3_PARSE_TREE -- Parse Tree Class Definition</code> </p>
+<p> <code>ANTLR3_TREE_NODE_STREAM -- Tree Node Class Definition</code> </p>
+<p> <code>ANTLR3_COMMON_TREE_NODE_STREAM -- Common Tree Node Class Definition</code> </p>
+<p> <code>ANTLR3_TREE_WALK_STATE -- Tree Walk State Class Definition</code> </p>
+<p> <code>ANTLR3_BASE_TREE_ADAPTOR -- Base Tree Class Definition</code> </p>
+<p> <code>ANTLR3_COMMON_TREE_ADAPTOR -- Common Tree Adaptor Class Definition</code> </p>
+<p> <code>ANTLR3_TREE_PARSER -- Tree Parser Class Definition</code> </p>
+<p> <code>ANTLR3_INT_TRIE -- Trie Class Definition</code> </p>
+<p> <code>ANTLR3_REWRITE_RULE_ELEMENT_STREAM -- Token Rewrite Stream Class Definition</code> </p>
+<p> <code>ANTLR3_DEBUG_EVENT_LISTENER -- Debugger Class Definition</code> </p>
 <h3>Typedefs</h3>
 <p> typedef struct <code>ANTLR3_INPUT_STREAM_struct</code> <code>ANTLR3_INPUT_STREAM</code><br/>
  <i>Master context structure for an ANTLR3 C runtime based input stream. </i></p>
@@ -72,7 +72,7 @@ description: "API Typedefs and Structs –"
 <p> Some typedef structures contain either pointers to &#8216;inherited&#8217; objects (usual) or embedded structures/typedefs (unusual). In some cases, the pointers passed around by the paresr or tree parser are actually the pointers to these embedded structures (such as <code>pANTLR3_BASE_TREE</code>), and these embedded &#8216;objects&#8217; contain pointers to their encapsulating objects. This is the equivalent of passing interface objects around in object oriented languages.</p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_INPUT_STREAM_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_INPUT_STREAM</code>&quot; </p>
+<p>&nbsp;&nbsp;<code>ANTLR3_INPUT_STREAM</code>&quot; </p>
 <p> Master context structure for an ANTLR3 C runtime based input stream.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for ANTLR3C from the source code. </p>

@@ -4,6 +4,7 @@ name: "stdchronoyearok"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoyearok/"
+description: "std::chrono::year::ok - std::chrono::year::ok"
 ---
 
 std::chrono::year::ok - std::chrono::year::ok

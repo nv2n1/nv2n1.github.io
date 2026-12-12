@@ -4,6 +4,7 @@ name: "zzip_errno"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_errno/"
+description: "zzip_errno - ..."
 ---
 
 zzip_errno - ...

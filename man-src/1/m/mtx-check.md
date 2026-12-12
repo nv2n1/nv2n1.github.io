@@ -10,12 +10,12 @@ description: "mtx-check – Basic ConTeXt Syntax Checking"
 
 <p>&nbsp;mtx-check &#8211; Basic ConTeXt Syntax Checking </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script check [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script check [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>Basic ConTeXt Syntax Checking</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;check</code></dt>
+<dt><code>--check</code></dt>
 <dd> check tex file for errors</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

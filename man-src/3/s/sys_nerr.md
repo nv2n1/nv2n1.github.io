@@ -15,10 +15,10 @@ void perror(const char *s);
 <p> <code>const char * const </code><i>sys_errlist</i><code>[];</code><br/>
  <code>int </code><i>sys_nerr</i><code>;</code><br/>
  <code>int </code><i>errno</i><code>; </code>/* Not really declared this way; see <a href="/docs/linux/man/3-errno/">errno</a>(3) */ Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <i>sys_errlist</i>, <i>sys_nerr</i>:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;From glibc 2.19 to 2.31:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Glibc 2.19 and earlier:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_BSD_SOURCE</p>
+&nbsp;&nbsp;&nbsp;&nbsp;From glibc 2.19 to 2.31:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Glibc 2.19 and earlier:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_BSD_SOURCE</p>
 <h2>Description</h2>
 <p>The <code>perror</code>() function produces a message on standard error describing the last error encountered during a call to a system or library function. </p>
 <p> First (if <i>s</i> is not NULL and <i>*s</i> is not a null byte (&#8216;\0&#8217;)), the argument string <i>s</i> is printed, followed by a colon and a blank. Then an error message corresponding to the current value of <i>errno</i> and a new-line. </p>

@@ -11,9 +11,9 @@ description: "bno_plot – generate interactive 3D plot of IO blocks and sizes"
 <p> bno_plot &#8211; generate interactive 3D plot of IO blocks and sizes </p>
 <h2>SYNOPSIS</h2>
 <p> <code>bno_plot</code> [ -h | &#8211;help ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr>-v | &#8211;verbose&nbsp;<wbr>] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr>-K | &#8211;keys-below&nbsp;<wbr>] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr>&lt;file&#8230;&gt;&nbsp;<wbr>] </p>
+<p>&nbsp;&nbsp;&nbsp;[&nbsp;-v | &#8211;verbose&nbsp;] </p>
+<p>&nbsp;&nbsp;&nbsp;[&nbsp;-K | &#8211;keys-below&nbsp;] </p>
+<p>&nbsp;&nbsp;&nbsp;[&nbsp;&lt;file&#8230;&gt;&nbsp;] </p>
 <h2>DESCRIPTION</h2>
 <p> bno_plot is a visualization tool for the block layer IO tracing tool called <a href="/docs/linux/man/8-blktrace/">blktrace</a>(8). As noted in its documentation, blktrace is a block layer IO tracing mechanism which provides detailed information about request queue operations up to user space. </p>
 <p> bno_plot utilizes gnuplot to generate a 3D plot of the block number output from btt. If no <i>&lt;files&gt;</i> are specified, it will utilize all files generated after btt was run with <i>-B blknos</i> (meaning: all files of the form <i>blknos*[rw].dat</i>). </p>

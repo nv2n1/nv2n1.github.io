@@ -10,7 +10,7 @@ description: "amcheck – run Amanda self-checks"
 <p>amcheck &#8211; run Amanda self-checks</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amcheck</code> [-am] [-w] [-sclt] [-M&nbsp;<wbr><i>address</i>] [&#8211;client-verbose] [&#8211;exact-match] [<code>-o</code>&nbsp;<wbr><i>configoption</i>&#8230;] <i>config</i> [<i>host</i>&nbsp;<wbr>[<i>disk</i>&#8230;]&#8230;]</dt></dl>
+<dt> <code>amcheck</code> [-am] [-w] [-sclt] [-M&nbsp;<i>address</i>] [&#8211;client-verbose] [&#8211;exact-match] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i> [<i>host</i>&nbsp;[<i>disk</i>&#8230;]&#8230;]</dt></dl>
 <h2>Description</h2>
 <p><code>Amcheck</code></p>
 <dd>runs a number of self-checks on both the Amanda tape server host and the Amanda client hosts. </dd>
@@ -43,10 +43,10 @@ description: "amcheck – run Amanda self-checks"
 <p> <code>-M</code> <i>address</i></p>
 <dl>
 <dd>Mail the report to <i>address</i> instead of the <code>mailto</code> value from <i>amanda.conf</i>. Implies <code>-m</code>.</dd></dl>
-<p> <code>&#8211;client-verbose</code></p>
+<p> <code>--client-verbose</code></p>
 <dl>
 <dd>Print all client messages.</dd></dl>
-<p> <code>&#8211;exact-match</code></p>
+<p> <code>--exact-match</code></p>
 <dl>
 <dd>The host and disk are parsed as exact values</dd></dl>
 <p> <i>host</i> [<i>disk</i>]*</p>

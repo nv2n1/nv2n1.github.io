@@ -11,12 +11,12 @@ description: "bitmap_parse_user – convert an ASCII hex string in a user buffer
 <p>bitmap_parse_user &#8211; convert an ASCII hex string in a user buffer into a bitmap </p>
 
 <dl>
-<dt><code>int bitmap_parse_user(const char&nbsp;<wbr>__user&nbsp;<wbr>*&nbsp;<wbr></code><i>ubuf</i><code>, unsigned int&nbsp;<wbr></code><i>ulen</i><code>, unsigned long&nbsp;<wbr>*&nbsp;<wbr></code><i>maskp</i><code>, int&nbsp;<wbr></code><i>nmaskbits</i><code>);</code></dt>
+<dt><code>int bitmap_parse_user(const char&nbsp;__user&nbsp;*&nbsp;</code><i>ubuf</i><code>, unsigned int&nbsp;</code><i>ulen</i><code>, unsigned long&nbsp;*&nbsp;</code><i>maskp</i><code>, int&nbsp;</code><i>nmaskbits</i><code>);</code></dt>
 </dl>
 <h2>ARGUMENTS</h2>
 <p> <i>ubuf</i> </p>
 <dl>
-<dd>  </dd>
+
 <dd> <p> pointer to user buffer containing string. </p>
  </dd></dl>
 <p> <i>ulen</i> </p>

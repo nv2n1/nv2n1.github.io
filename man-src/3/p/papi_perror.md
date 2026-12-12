@@ -14,7 +14,7 @@ description: "PAPI_perror –"
 <p><code>C Interface:</code></p>
 <dl COMPACT>
 <dd>#include &lt;<code>papi.h</code>&gt; </dd>
-<p>&nbsp;<wbr>void&nbsp;<wbr><code>PAPI_perror(&nbsp;<wbr>char&nbsp;<wbr>*s&nbsp;<wbr>)</code>;</dl>
+<p>&nbsp;void&nbsp;<code>PAPI_perror(&nbsp;char&nbsp;*s&nbsp;)</code>;</dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>s</i> &#8212; Optional message to print before the string describing the last error message.</dd></dl>

@@ -4,6 +4,7 @@ name: "strchrnul"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-strchrnul/"
+description: "strchrnul - Find and return a character in a string, or end of string"
 ---
 
 strchrnul - Find and return a character in a string, or end of string
@@ -15,7 +16,7 @@ strchrnul - Find and return a character in a string, or end of string
 <h2>Arguments</h2>
 
 <i>s</i>
-<dl><dd></dd><dd>The string to be searched</dd></dl>
+<dl><dd>The string to be searched</dd></dl>
  
 
  <i>c</i>

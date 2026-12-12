@@ -4,6 +4,7 @@ name: "lookup_resource"
 section: "9"
 letter: "l"
 url: "/docs/linux/man/9-lookup_resource/"
+description: "lookup_resource - find an existing resource by a resource start address"
 ---
 
 lookup_resource - find an existing resource by a resource start address
@@ -15,7 +16,7 @@ lookup_resource - find an existing resource by a resource start address
 <h2>Arguments</h2>
 
 <i>root</i>
-<dl><dd></dd><dd>root resource descriptor</dd></dl>
+<dl><dd>root resource descriptor</dd></dl>
  
 
  <i>start</i>

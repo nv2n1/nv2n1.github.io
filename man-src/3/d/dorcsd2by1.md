@@ -135,14 +135,14 @@ otherwise : U1 is not computed.
           LWORK is INTEGER
            The dimension of the array WORK.
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>
       If LWORK = -1, then a workspace query is assumed; the routine
       only calculates the optimal size of the WORK array, returns
       this value as the first entry of the work array, and no error
       message related to LWORK is issued by XERBLA.
 </pre>
-<p>&nbsp;<wbr><br/>
+<p>&nbsp;<br/>
  <i>IWORK</i> </p>
 <pre>
           IWORK is INTEGER array, dimension (M-MIN(P,M-P,Q,M-Q))
@@ -155,22 +155,19 @@ otherwise : U1 is not computed.
            &gt; 0:  DBBCSD did not converge. See the description of WORK
                 above for details.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> July 2012</dd></dl>
+<dd> July 2012</dd></dl>
 <p> <code>References: </code></p>
 <dl>
-<dt>
-</dt><dd> [1] Brian D. Sutton. Computing the complete CS decomposition. Numer. Algorithms, 50(1):33-65, 2009.</dd></dl>
+<dd> [1] Brian D. Sutton. Computing the complete CS decomposition. Numer. Algorithms, 50(1):33-65, 2009.</dd></dl>
 <p> Definition at line 236 of file dorcsd2by1.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

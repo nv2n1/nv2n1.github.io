@@ -5,6 +5,7 @@ name: "urxvt256c-extensions"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt256c-extensions/"
+description: "urxvt-extensions - briefly list urxvt perl extensions"
 ---
 
 urxvt-extensions - briefly list urxvt perl extensions 

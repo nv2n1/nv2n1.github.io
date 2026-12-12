@@ -4,6 +4,7 @@ name: "ncl_natgrid_errors"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_natgrid_errors/"
+description: "natgrid_errors - This document briefly describes all the errors reported from Natgrid."
 ---
 
 natgrid_errors - This document briefly describes all the errors reported from Natgrid. 

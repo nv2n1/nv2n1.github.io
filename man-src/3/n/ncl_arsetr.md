@@ -4,6 +4,7 @@ name: "ncl_arsetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_arsetr/"
+description: "ARSETR - Provides a new real value for an Areas parameter."
 ---
 
 ARSETR - Provides a new real value for an Areas parameter. 

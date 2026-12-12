@@ -14,24 +14,20 @@ description: "gfcli – manual page for gfcli (glusterfs-coreutils) 0.2.0"
 <h2>DESCRIPTION</h2>
 <p> Start a Gluster shell to execute commands on a remote Gluster volume.</p>
 <dl>
-<dt><code>-o</code>, <code>&#8211;xlator-option</code>=<i>OPTION</i></dt>
+<dt><code>-o</code>, <code>--xlator-option</code>=<i>OPTION</i></dt>
 <dd> specify a translator option for the connection. Multiple options are supported and take the form xlator.key=value.</dd>
-<dt><code>-p</code>, <code>&#8211;port</code>=<i>PORT</i></dt>
+<dt><code>-p</code>, <code>--port</code>=<i>PORT</i></dt>
 <dd> specify a port on which to connect</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd> gfcli <a href="glfs://localhost/groot">glfs://localhost/groot</a></dd>
-<dt>
-</dt><dd> Start a shell with a connection to localhost opened.</dd>
-<dt>
-</dt><dd> gfcli -o *replicate*.data-self-heal=on <a href="glfs://localhost/groot">glfs://localhost/groot</a></dd>
-<dt>
-</dt><dd> Start a shell with a connection localhost open, with the translator option data-self-head set to on.</dd></dl>
+<dd> gfcli <a href="glfs://localhost/groot">glfs://localhost/groot</a></dd>
+<dd> Start a shell with a connection to localhost opened.</dd>
+<dd> gfcli -o *replicate*.data-self-heal=on <a href="glfs://localhost/groot">glfs://localhost/groot</a></dd>
+<dd> Start a shell with a connection localhost open, with the translator option data-self-head set to on.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Craig Cabrey.</p>
 <h2>COPYRIGHT</h2>

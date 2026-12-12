@@ -4,6 +4,7 @@ name: "ncl_cprect"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cprect/"
+description: "CPRECT - Initializes the contouring of a rectangular array of data."
 ---
 
 CPRECT - Initializes the contouring of a rectangular array of data. 

@@ -5,6 +5,7 @@ name: "tidy"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tidy/"
+description: "tidy - check, correct, and pretty-print HTML(5) files"
 ---
 
 <b>tidy</b> - check, correct, and pretty-print 
@@ -36,7 +37,7 @@ HTML(5) files
 <h3>File manipulation</h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr>
+&nbsp;&nbsp;
 <dl>
 <dt><b>-output &lt;%s&gt;</b>, <b>-o &lt;%s&gt;</b> (<i>output-file: &lt;%s&gt;</i>)
 </dt><dd> write output to the specified &lt;file&gt;
@@ -50,7 +51,7 @@ HTML(5) files
 <h3>Processing directives</h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr>
+&nbsp;&nbsp;
 <dl>
 <dt><b>-indent</b>, <b>-i</b> (<i>indent: auto</i>)
 </dt><dd> indent element content
@@ -84,7 +85,7 @@ HTML(5) files
 <h3>Character encodings</h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr>
+&nbsp;&nbsp;
 <dl>
 <dt><b>-raw</b>
 </dt><dd> output values above 127 without conversion to entities
@@ -118,7 +119,7 @@ HTML(5) files
 <h3>Miscellaneous</h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr>
+&nbsp;&nbsp;
 <dl>
 <dt><b>-version</b>, <b>-v</b>
 </dt><dd> show the version of Tidy
@@ -136,7 +137,7 @@ HTML(5) files
 <h3>XML</h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr>
+&nbsp;&nbsp;
 <dl>
 <dt><b>-xml-help</b>
 </dt><dd> list the command line options in XML format
@@ -170,15 +171,15 @@ HTML(5) files
  Here is a sample config file, with at least one example of each of the five Types: 
 
  
-&nbsp;<wbr><i>//&nbsp;<wbr>sample Tidy configuration options 
-&nbsp;<wbr>output-xhtml: yes 
-&nbsp;<wbr>add-xml-decl: no 
-&nbsp;<wbr>doctype: strict 
-&nbsp;<wbr>char-encoding: ascii 
-&nbsp;<wbr>indent: auto 
-&nbsp;<wbr>wrap: 76 
-&nbsp;<wbr>repeated-attributes: keep-last 
-&nbsp;<wbr>error-file: errs.txt </i> 
+&nbsp;<i>//&nbsp;sample Tidy configuration options 
+&nbsp;output-xhtml: yes 
+&nbsp;add-xml-decl: no 
+&nbsp;doctype: strict 
+&nbsp;char-encoding: ascii 
+&nbsp;indent: auto 
+&nbsp;wrap: 76 
+&nbsp;repeated-attributes: keep-last 
+&nbsp;error-file: errs.txt </i> 
 
  Below is a summary and brief description of each of the options. They are listed alphabetically within each category.
 
@@ -435,7 +436,7 @@ HTML(5) files
 <h3>Diagnostics options</h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr>
+&nbsp;&nbsp;
 <dl>
 <dt><b>--accessibility-check</b> <i>enum</i> (<b>0 (Tidy Classic)</b> if unset)
 </dt><dd> 
@@ -456,7 +457,7 @@ HTML(5) files
 <h3>Pretty Print options</h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr>
+&nbsp;&nbsp;
 <dl>
 <dt><b>--break-before-br</b> <i>Boolean</i> (<b>no</b> if unset)
 </dt><dd> 
@@ -538,7 +539,7 @@ HTML(5) files
 <h3>Character Encoding options</h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr>
+&nbsp;&nbsp;
 <dl>
 <dt><b>--ascii-chars</b> <i>Boolean</i> (<b>no</b> if unset)
 </dt><dd> 
@@ -586,7 +587,7 @@ HTML(5) files
 <h3>Miscellaneous options</h3>
 
  
-&nbsp;<wbr>&nbsp;<wbr>
+&nbsp;&nbsp;
 <dl>
 <dt><b>--error-file</b> <i>String</i>
 </dt><dd> 
@@ -647,15 +648,13 @@ HTML(5) files
 
  For more information about HTML Tidy:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <a rel="nofollow" HREF="http://www.html-tidy.org/">http://www.html-tidy.org/</a></dd></dl>
  
 
  For more information on HTML:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <b>HTML: Edition for Web Authors</b> (the latest HTML specification) 
  <a rel="nofollow" HREF="http://dev.w3.org/html5/spec-author-view">http://dev.w3.org/html5/spec-author-view</a> 
  <b>HTML: The Markup Language</b> (an HTML language reference) 
@@ -664,8 +663,7 @@ HTML(5) files
 
  For bug reports and comments:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <a rel="nofollow" HREF="https://github.com/htacg/tidy-html5/issues/">https://github.com/htacg/tidy-html5/issues/</a></dd></dl>
  
 
@@ -673,8 +671,7 @@ HTML(5) files
 
  Validate your HTML documents using the <b>W3C Nu Markup Validator</b>:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <a rel="nofollow" HREF="http://validator.w3.org/nu/">http://validator.w3.org/nu/</a></dd></dl>
 
 <h2>AUTHOR</h2>

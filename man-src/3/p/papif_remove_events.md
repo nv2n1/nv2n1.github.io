@@ -14,7 +14,7 @@ description: "PAPIF_remove_events –"
 <p><code>Fortran Prototype:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_remove_events</code>(&nbsp;<wbr>C_INT EventSet, C_INT(*)&nbsp;<wbr>EventCode, C_INT number, C_INT check&nbsp;<wbr>)</dl>
+<p>&nbsp;<code>PAPIF_remove_events</code>(&nbsp;C_INT EventSet, C_INT(*)&nbsp;EventCode, C_INT number, C_INT check&nbsp;)</dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_remove_events</code></dd></dl>

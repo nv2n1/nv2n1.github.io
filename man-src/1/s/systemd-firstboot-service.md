@@ -29,43 +29,43 @@ description: "systemd-firstboot, systemd-firstboot.service – Initialize basic 
 <p> Note that this tool operates directly on the file system and does not involve any running system services, unlike <code><a href="/docs/linux/man/1-localectl/">localectl</a></code>(1), <code><a href="/docs/linux/man/1-timedatectl/">timedatectl</a></code>(1) or <code><a href="/docs/linux/man/1-hostnamectl/">hostnamectl</a></code>(1). This allows <code>systemd-firstboot</code> to operate on mounted but not booted disk images and in early boot. It is not recommended to use <code>systemd-firstboot</code> on the running system while it is up.</p>
 <h2>Options</h2>
 <p>The following options are understood: </p>
-<p> <code>&#8211;root=</code><i>root</i></p>
+<p> <code>--root=</code><i>root</i></p>
 <dl COMPACT>
 <dd>Takes a directory path as an argument. All paths will be prefixed with the given alternate <i>root</i> path, including config search paths. This is useful to operate on a system image mounted to the specified directory instead of the host system itself.</dd></dl>
-<p> <code>&#8211;locale=</code><i>LOCALE</i>, <code>&#8211;locale-messages=</code><i>LOCALE</i></p>
+<p> <code>--locale=</code><i>LOCALE</i>, <code>--locale-messages=</code><i>LOCALE</i></p>
 <dl COMPACT>
 <dd>Sets the system locale, more specifically the <i>LANG=</i> and <i>LC_MESSAGES</i> settings. The argument should be a valid locale identifier, such as &quot;de_DE.UTF-8&quot;. This controls the <code><a href="/docs/linux/man/5-locale-conf/">locale.conf</a></code>(5) configuration file.</dd></dl>
-<p> <code>&#8211;timezone=</code><i>TIMEZONE</i></p>
+<p> <code>--timezone=</code><i>TIMEZONE</i></p>
 <dl COMPACT>
 <dd>Sets the system time zone. The argument should be a valid time zone identifier, such as &quot;Europe/Berlin&quot;. This controls the <code><a href="/docs/linux/man/5-localtime/">localtime</a></code>(5) symlink.</dd></dl>
-<p> <code>&#8211;hostname=</code><i>HOSTNAME</i></p>
+<p> <code>--hostname=</code><i>HOSTNAME</i></p>
 <dl COMPACT>
 <dd>Sets the system hostname. The argument should be a host name, compatible with DNS. This controls the <code><a href="/docs/linux/man/5-hostname/">hostname</a></code>(5) configuration file.</dd></dl>
-<p> <code>&#8211;machine-id=</code><i>ID</i></p>
+<p> <code>--machine-id=</code><i>ID</i></p>
 <dl COMPACT>
 <dd>Sets the system&#8217;s machine ID. This controls the <code><a href="/docs/linux/man/5-machine-id/">machine-id</a></code>(5) file.</dd></dl>
-<p> <code>&#8211;root-password=</code><i>PASSWORD</i>, <code>&#8211;root-password-file=</code><i>PATH</i></p>
+<p> <code>--root-password=</code><i>PASSWORD</i>, <code>--root-password-file=</code><i>PATH</i></p>
 <dl COMPACT>
-<dd>Sets the password of the system&#8217;s root user. This creates a <code><a href="/docs/linux/man/5-shadow/">shadow</a></code>(5) file. This setting exists in two forms: <code>&#8211;root-password=</code> accepts the password to set directly on the command line, <code>&#8211;root-password-file=</code> reads it from a file. Note that it is not recommended specifying passwords on the command line as other users might be able to see them simply by invoking <code><a href="/docs/linux/man/1-ps/">ps</a></code>(1).</dd></dl>
-<p> <code>&#8211;prompt-locale</code>, <code>&#8211;prompt-timezone</code>, <code>&#8211;prompt-hostname</code>, <code>&#8211;prompt-root-password</code></p>
+<dd>Sets the password of the system&#8217;s root user. This creates a <code><a href="/docs/linux/man/5-shadow/">shadow</a></code>(5) file. This setting exists in two forms: <code>--root-password=</code> accepts the password to set directly on the command line, <code>--root-password-file=</code> reads it from a file. Note that it is not recommended specifying passwords on the command line as other users might be able to see them simply by invoking <code><a href="/docs/linux/man/1-ps/">ps</a></code>(1).</dd></dl>
+<p> <code>--prompt-locale</code>, <code>--prompt-timezone</code>, <code>--prompt-hostname</code>, <code>--prompt-root-password</code></p>
 <dl COMPACT>
 <dd>Prompt the user interactively for a specific basic setting. Note that any explicit configuration settings specified on the command line take precedence, and the user is not prompted for it.</dd></dl>
-<p> <code>&#8211;prompt</code></p>
+<p> <code>--prompt</code></p>
 <dl COMPACT>
-<dd>Query the user for locale, timezone, hostname and root password. This is equivalent to specifying <code>&#8211;prompt-locale</code>, <code>&#8211;prompt-timezone</code>, <code>&#8211;prompt-hostname</code>, <code>&#8211;prompt-root-password</code> in combination.</dd></dl>
-<p> <code>&#8211;copy-locale</code>, <code>&#8211;copy-timezone</code>, <code>&#8211;copy-root-password</code></p>
+<dd>Query the user for locale, timezone, hostname and root password. This is equivalent to specifying <code>--prompt-locale</code>, <code>--prompt-timezone</code>, <code>--prompt-hostname</code>, <code>--prompt-root-password</code> in combination.</dd></dl>
+<p> <code>--copy-locale</code>, <code>--copy-timezone</code>, <code>--copy-root-password</code></p>
 <dl COMPACT>
-<dd>Copy a specific basic setting from the host. This only works in combination with <code>&#8211;root=</code> (see above).</dd></dl>
-<p> <code>&#8211;copy</code></p>
+<dd>Copy a specific basic setting from the host. This only works in combination with <code>--root=</code> (see above).</dd></dl>
+<p> <code>--copy</code></p>
 <dl COMPACT>
-<dd>Copy locale, time zone and root password from the host. This is equivalent to specifying <code>&#8211;copy-locale</code>, <code>&#8211;copy-timezone</code>, <code>&#8211;copy-root-password</code> in combination.</dd></dl>
-<p> <code>&#8211;setup-machine-id</code></p>
+<dd>Copy locale, time zone and root password from the host. This is equivalent to specifying <code>--copy-locale</code>, <code>--copy-timezone</code>, <code>--copy-root-password</code> in combination.</dd></dl>
+<p> <code>--setup-machine-id</code></p>
 <dl COMPACT>
-<dd>Initialize the system&#8217;s machine ID to a random ID. This only works in combination with <code>&#8211;root=</code>.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd>Initialize the system&#8217;s machine ID to a random ID. This only works in combination with <code>--root=</code>.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl COMPACT>
 <dd>Print a short help text and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl COMPACT>
 <dd>Print a short version string and exit.</dd></dl>
 <h2>Exit Status</h2>

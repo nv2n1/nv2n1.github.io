@@ -25,7 +25,7 @@ description: "slasd7.f –"
  vector. For each such occurrence the order of the related
  secular equation problem is reduced by one.
  SLASD7 is called from SLASD6.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>ICOMPQ</i> </dd>
@@ -147,7 +147,7 @@ description: "slasd7.f –"
 <pre> INFO is INTEGER
  = 0: successful exit.
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

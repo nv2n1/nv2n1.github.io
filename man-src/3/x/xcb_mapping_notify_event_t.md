@@ -27,8 +27,7 @@ description: "xcb_mapping_notify_event_t – keyboard mapping changed"
 <dt><i>sequence</i></dt>
 <dd>The sequence number of the last request processed by the X11 server.</dd>
 <dt><i>request</i></dt>
-<dd>
-</dd><dt><i>first_keycode</i></dt>
+<dt><i>first_keycode</i></dt>
 <dd>The first number in the range of the altered mapping.</dd>
 <dt><i>count</i></dt>
 <dd>The number of keycodes altered.</dd></dl>

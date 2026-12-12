@@ -13,8 +13,7 @@ description: "usb_string_id – allocate an unused string ID"
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>the device whose string descriptor IDs are being allocated</dd></dl>
+<dd>the device whose string descriptor IDs are being allocated</dd></dl>
 <h2>Context</h2>
 <p>single threaded during gadget setup</p>
 <h2>Description</h2>

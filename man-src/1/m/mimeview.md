@@ -10,57 +10,55 @@ description: "mimeview – display files, using mailcap mechanism."
 
 <p> mimeview &#8211; display files, using mailcap mechanism. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mimeview</code> [<i>,OPTION/</i>&#8230;] <i>,FILE /</i>[<i>,FILE /</i>&#8230;]</p>
+<p> <code>mimeview</code> [<i>OPTION</i>&#8230;] <i>FILE </i>[<i>FILE </i>&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> GNU mimeview <code>&#8212;</code> display files, using mailcap mechanism.</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;no-ask</code>[=<i>,TYPE-LIST/</i>]</dt>
+<dt><code>-a</code>, <code>--no-ask</code>[=<i>TYPE-LIST</i>]</dt>
 <dd> do not ask for confirmation before displaying files, or, if TYPE-LIST is given, do not ask for confirmation before displaying such files whose MIME type matches one of the patterns from TYPE-LIST</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code>[=<i>,FLAGS/</i>]</dt>
+<dt><code>-d</code>, <code>--debug</code>[=<i>FLAGS</i>]</dt>
 <dd> enable debugging output</dd>
-<dt><code>-f</code>, <code>&#8211;mimetypes</code>=<i>,FILE/</i></dt>
+<dt><code>-f</code>, <code>--mimetypes</code>=<i>FILE</i></dt>
 <dd> use this mime.types file</dd>
-<dt><code>-h</code>, <code>&#8211;no-interactive</code>, <code>&#8211;print</code></dt>
+<dt><code>-h</code>, <code>--no-interactive</code>, <code>--print</code></dt>
 <dd> disable interactive mode</dd>
-<dt><code>-i</code>, <code>&#8211;[no-]identify</code></dt>
+<dt><code>-i</code>, <code>--[no-]identify</code></dt>
 <dd> identify MIME type of each file</dd>
-<dt><code>&#8211;metamail</code>[=<i>,FILE/</i>]</dt>
+<dt><code>--metamail</code>[=<i>FILE</i>]</dt>
 <dd> use metamail to display files</dd>
-<dt><code>-n</code>, <code>&#8211;[no-]dry-run</code></dt>
+<dt><code>-n</code>, <code>--[no-]dry-run</code></dt>
 <dd> do nothing, just print what would have been done</dd>
-<dt><code>-t</code>, <code>&#8211;[no-]lint</code></dt>
+<dt><code>-t</code>, <code>--[no-]lint</code></dt>
 <dd> test mime.types syntax and exit</dd>
-<dt>
-</dt><dd> Global debugging settings</dd>
-<dt><code>&#8211;debug-level</code>=<i>,LEVEL/</i></dt>
+<dd> Global debugging settings</dd>
+<dt><code>--debug-level</code>=<i>LEVEL</i></dt>
 <dd> set Mailutils debugging level</dd>
-<dt> <code>&#8211;[no-]debug-line-info</code> show source info with debugging messages</dt>
+<dt> <code>--[no-]debug-line-info</code> show source info with debugging messages</dt>
 <dd>Configuration handling</dd>
-<dt><code>&#8211;config-file</code>=<i>,FILE/</i></dt>
-<dd> load this configuration file; implies <code>&#8211;no-config</code></dd>
-<dt><code>&#8211;config-lint</code></dt>
+<dt><code>--config-file</code>=<i>FILE</i></dt>
+<dd> load this configuration file; implies <code>--no-config</code></dd>
+<dt><code>--config-lint</code></dt>
 <dd> check configuration file syntax and exit</dd>
-<dt><code>&#8211;config-verbose</code></dt>
+<dt><code>--config-verbose</code></dt>
 <dd> verbosely log parsing of the configuration files</dd>
-<dt><code>&#8211;no-config</code></dt>
+<dt><code>--no-config</code></dt>
 <dd> do not load site and user configuration files</dd>
-<dt><code>&#8211;no-site-config</code></dt>
+<dt><code>--no-site-config</code></dt>
 <dd> do not load site-wide configuration file</dd>
-<dt><code>&#8211;no-user-config</code></dt>
+<dt><code>--no-user-config</code></dt>
 <dd> do not load user configuration file</dd>
-<dt><code>&#8211;set</code>=<i>,PARAM=VALUE/</i></dt>
+<dt><code>--set</code>=<i>PARAM=VALUE</i></dt>
 <dd> set configuration parameter</dd>
-<dt>
-</dt><dd> Informational options</dd>
-<dt><code>&#8211;config-help</code></dt>
+<dd> Informational options</dd>
+<dt><code>--config-help</code></dt>
 <dd> show configuration file summary</dd>
-<dt><code>&#8211;show-config-options</code></dt>
+<dt><code>--show-config-options</code></dt>
 <dd> show compilation options</dd>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd> give this help list</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> give a short usage message</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> print program version</dd></dl>
 <p> Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options. </p>
 <p> Debug flags are: g &#8211; Mime.types parser traces l &#8211; Mime.types lexical analyzer traces 0-9 &#8211; Set debugging level</p>
@@ -74,8 +72,7 @@ description: "mimeview – display files, using mailcap mechanism."
 <h2>SEE ALSO</h2>
 <p> The complete GNU mailutils documentation is maintained as a Texinfo manual. If the <code>mailutils-doc</code> package is installed, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info mailutils</code></dd></dl>
+<dd> <code>info mailutils</code></dd></dl>
 <p> should give you access to the complete manual.<br/>
  You can also find this manual online in the GNU mailutils webpage:<br/>
  <a rel="nofollow" href="https://www.gnu.org/software/mailutils/manual/index.html.">https://www.gnu.org/software/mailutils/manual/index.html.</a><br/>

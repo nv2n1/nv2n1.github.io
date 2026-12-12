@@ -58,7 +58,7 @@ description: "radvd.conf – configuration file of the router advertisement daem
 <p> Must be no less than 4 seconds and no greater than 1800 seconds. </p>
 <p> Minimum when using Mobile IPv6 extensions: 0.07. </p>
 <p> For values less than 0.2 seconds, 0.02 seconds is added to account for scheduling granularities as specified in RFC3775. </p>
-<p> Default: 600 seconds<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></p>
+<p> Default: 600 seconds<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt></p>
 <dt><code>MinRtrAdvInterval </code>seconds</dt>
 <dd>The minimum time allowed between sending unsolicited multicast router advertisements from the interface, in seconds. </dd>
 <p> Must be no less than 3 seconds and no greater than 0.75 * MaxRtrAdvInterval. </p>
@@ -256,7 +256,7 @@ description: "radvd.conf – configuration file of the router advertisement daem
 <p> Thomson, S., Narten, T., T. Jinmei, &quot;IPv6 Stateless Address Autoconfiguration&quot;, RFC 4862, September 2007. </p>
 <p> Deering, S., and R. Hinden, &quot;IP Version 6 Addressing Architecture&quot;, RFC 4291, February 2006. </p>
 <p> Conta, A., Deering, S., and M. Gupta &quot;Internet Control Message Protocol (ICMPv6) for the Internet Protocol Version 6 (IPv6)&quot;, RFC 4443, March 2006. </p>
-<p> Crawford, M., &quot;Transmission of IPv6 Packets over Ethernet Networks&quot;, RFC 2464, December 1998.<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></p>
+<p> Crawford, M., &quot;Transmission of IPv6 Packets over Ethernet Networks&quot;, RFC 2464, December 1998.<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></p>
 <p> Carpenter B., K. Moore, &quot;Connection of IPv6 Domains via IPv4 Clouds&quot;, RFC 3056, February 2001. (6to4 specification) </p>
 <p> Draves, R., D. Thaler, &quot;Default Router Preferences and More-Specific Routes&quot;, RFC 4191, November 2005. </p>
 <p> Johnson, D., Perkins, C., and J. Arkko, &quot;Mobility Support in IPv6&quot;, RFC 3775, June 2004. </p>

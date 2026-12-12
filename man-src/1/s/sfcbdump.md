@@ -14,16 +14,10 @@ description: "sfcbdump – sfcBroker repository dumper"
 <h2>OPTIONS</h2>
 <p> Allowed options:</p>
 <dl>
-<dt><code>-s</code>, <code>&#8211;stringbuffer-details</code></dt>
-<dd>
-</dd><dt><code>-a</code>, <code>&#8211;arraybuffer-details</code></dt>
-<dd>
-</dd><dt><code>-p</code>, <code>&#8211;property-details</code></dt>
-<dd>
-</dd><dt><code>-q</code>, <code>&#8211;qualifier-details</code></dt>
-<dd>
-</dd><dt><code>-m</code>, <code>&#8211;method-details</code></dt>
-<dd>
-</dd><dt><code>-h</code>, <code>&#8211;help</code></dt>
-<dd>
-</dd></dl>
+<dt><code>-s</code>, <code>--stringbuffer-details</code></dt>
+<dt><code>-a</code>, <code>--arraybuffer-details</code></dt>
+<dt><code>-p</code>, <code>--property-details</code></dt>
+<dt><code>-q</code>, <code>--qualifier-details</code></dt>
+<dt><code>-m</code>, <code>--method-details</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
+</dl>

@@ -5,6 +5,7 @@ name: "gprocessor"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gprocessor/"
+description: "gprocessor - Gnash SWF Processor"
 ---
 
 gprocessor - Gnash SWF Processor

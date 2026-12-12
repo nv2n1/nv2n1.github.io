@@ -17,39 +17,38 @@ description: "mbsync – synchronize IMAP4 and Maildir mailboxes"
  Synchronization is based on unique message identifiers (UIDs), so no identification conflicts can occur (as opposed to some other mail synchronizers). OTOH, <code>mbsync</code> is susceptible to UID validity changes (that <i>should</i> never happen, but see &quot;Compatibility&quot; in the README). Synchronization state is kept in one local text file per mailbox pair; multiple replicas of a mailbox can be maintained.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c</code>, <code>&#8211;config</code> <i>file</i></dt>
+<dt><code>-c</code>, <code>--config</code> <i>file</i></dt>
 <dd> Read configuration from <i>file</i>. By default, the configuration is read from ~/.mbsyncrc.</dd>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
+<dt><code>-a</code>, <code>--all</code></dt>
 <dd> Select all configured channels. Any channel/group specifications on the command line are ignored.</dd>
-<dt><code>-l</code>, <code>&#8211;list</code></dt>
+<dt><code>-l</code>, <code>--list</code></dt>
 <dd> Don&#8217;t synchronize anything, but list all mailboxes in the selected channels and exit.</dd>
-<dt><code>-C</code>[<code>m</code>][<code>s</code>], <code>&#8211;create</code>[<code>-master</code>|<code>-slave</code>]</dt>
+<dt><code>-C</code>[<code>m</code>][<code>s</code>], <code>--create</code>[<code>-master</code>|<code>-slave</code>]</dt>
 <dd> Override any <code>Create</code> options from the config file. See below.</dd>
-<dt><code>-R</code>[<code>m</code>][<code>s</code>], <code>&#8211;remove</code>[<code>-master</code>|<code>-slave</code>]</dt>
+<dt><code>-R</code>[<code>m</code>][<code>s</code>], <code>--remove</code>[<code>-master</code>|<code>-slave</code>]</dt>
 <dd> Override any <code>Remove</code> options from the config file. See below.</dd>
-<dt><code>-X</code>[<code>m</code>][<code>s</code>], <code>&#8211;expunge</code>[<code>-master</code>|<code>-slave</code>]</dt>
+<dt><code>-X</code>[<code>m</code>][<code>s</code>], <code>--expunge</code>[<code>-master</code>|<code>-slave</code>]</dt>
 <dd> Override any <code>Expunge</code> options from the config file. See below.</dd>
 <dt>{<code>-n</code>|<code>-N</code>|<code>-d</code>|<code>-f</code>|<code>-0</code>|<code>-F</code>},<br/>
-&nbsp;<wbr>{<code>&#8211;new</code>|<code>&#8211;renew</code>|<code>&#8211;delete</code>|<code>&#8211;flags</code>|<code>&#8211;noop</code>|<code>&#8211;full</code>}</dt>
-<dd>
-</dd><dt>{<code>-L</code>|<code>-H</code>}[<code>n</code>][<code>N</code>][<code>d</code>][<code>f</code>],<br/>
-&nbsp;<wbr>{<code>&#8211;pull</code>|<code>&#8211;push</code>}[<code>-new</code>|<code>-renew</code>|<code>-delete</code>|<code>-flags</code>]</dt>
+&nbsp;{<code>--new</code>|<code>--renew</code>|<code>--delete</code>|<code>--flags</code>|<code>--noop</code>|<code>--full</code>}</dt>
+<dt>{<code>-L</code>|<code>-H</code>}[<code>n</code>][<code>N</code>][<code>d</code>][<code>f</code>],<br/>
+&nbsp;{<code>--pull</code>|<code>--push</code>}[<code>-new</code>|<code>-renew</code>|<code>-delete</code>|<code>-flags</code>]</dt>
 <dd> Override any <code>Sync</code> options from the config file. See below.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display a summary of command line options.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Display version information.</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd> Enable <i>verbose</i> mode, which displays what is currently happening.</dd>
 <dt><code>-D</code>[<code>C</code>][<code>m</code>][<code>M</code>][<code>n</code>|<code>N</code>][<code>s</code>]],<br/>
-&nbsp;<wbr><code>&#8211;debug</code>[<code>-crash</code>|<code>-maildir</code>|<code>-main</code>|<code>-net</code>|<code>-net-all</code>|<code>-sync</code>]</dt>
+&nbsp;<code>--debug</code>[<code>-crash</code>|<code>-maildir</code>|<code>-main</code>|<code>-net</code>|<code>-net-all</code>|<code>-sync</code>]</dt>
 <dd> Enable debugging categories: <code>C</code>, <code>crash</code> &#8211; use built-in crash handler<br/>
  <code>m</code>, <code>maildir</code> &#8211; print maildir debug info<br/>
  <code>M</code>, <code>main</code> &#8211; print main debug info<br/>
  <code>n</code>, <code>net</code> &#8211; print network traffic (protocol only)<br/>
  <code>N</code>, <code>net-all</code> &#8211; print network traffic (including payloads)<br/>
  <code>s</code>, <code>sync</code> &#8211; print synchronization debug info All categories except <code>crash</code> implictly enable <i>verbose</i> mode. Without category specification, all categories except net-all are enabled.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Suppress progress counters (this is implicit if stdout is no TTY, or any debugging categories are enabled) and notices. If specified twice, suppress warning messages as well.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> The configuration file is mandatory; <code>mbsync</code> will not run without it. Lines starting with a hash mark (<code>#</code>) are comments and are ignored entirely. Configuration items are keywords followed by one or more arguments; arguments containing spaces must be enclosed in double quotes (<code>&quot;</code>), and literal double quotes and backslashes (<code>\</code>) must be backslash-escaped. All keywords (including those used as arguments) are case-insensitive. Bash-like home directory expansion using the tilde (<code>~</code>) is supported in all options which represent local paths. There are a few global options, the rest applies to particular sections. Sections are started by a section keyword and are terminated by an empty line or end of file. Every section defines an object with an identifier unique within that object class. </p>
@@ -150,7 +149,7 @@ description: "mbsync – synchronize IMAP4 and Maildir mailboxes"
 <dd> Instead of synchronizing only one mailbox pair, synchronize all mailboxes that match the <i>pattern</i>(s). The mailbox names are the same on both Master and Slave. Patterns are IMAP4 patterns, i.e., <code>*</code> matches anything and <code>%</code> matches anything up to the next hierarchy delimiter. Prepending <code>!</code> to a pattern makes it an exclusion. Multiple patterns can be specified (either by supplying multiple arguments or by using <code>Pattern</code> multiple times); later matches take precedence.<br/>
  Note that <code>INBOX</code> is not matched by wildcards, unless it lives under <code>Path</code>.<br/>
  The mailbox list selected by <code>Patterns</code> can be overridden by a mailbox list in a channel reference (a <code>Group</code> specification or the command line).<br/>
- Example: &quot;<code>Patterns</code>&nbsp;<wbr><i>%&nbsp;<wbr>!Trash</i>&quot;</dd>
+ Example: &quot;<code>Patterns</code>&nbsp;<i>%&nbsp;!Trash</i>&quot;</dd>
 <dt><code>MaxSize</code> <i>size</i>[<code>k</code>|<code>m</code>][<code>b</code>]</dt>
 <dd> Analogous to the homonymous option in the Stores section, but applies equally to Master and Slave. Note that this actually modifies the Stores, so take care not to provide conflicting settings if you use the Stores in multiple Channels.</dd>
 <dt><code>MaxMessages</code> <i>count</i></dt>
@@ -165,12 +164,11 @@ description: "mbsync – synchronize IMAP4 and Maildir mailboxes"
  <i>ReNew</i> &#8211; previously refused messages are re-evaluated for propagation. Useful after flagging affected messages in the source Store or enlarging MaxSize in the destination Store.<br/>
  <i>Delete</i> &#8211; propagate message deletions. This applies only to messages that are actually gone, i.e., were expunged. The affected messages in the remote Store are marked as deleted only, i.e., they won&#8217;t be really deleted until that Store is expunged.<br/>
  <i>Flags</i> &#8211; propagate flag changes. Note that Deleted/Trashed is a flag as well; this is particularly interesting if you use <code>mutt</code> with the maildir_trash option.<br/>
- <i>All</i> (<code>&#8211;full</code> on the command line) &#8211; all of the above. This is the global default.<br/>
- <i>None</i> (<code>&#8211;noop</code> on the command line) &#8211; don&#8217;t propagate anything. Useful if you want to expunge only.</dd>
-<dt>
-</dt><dd> <i>Pull</i> and <i>Push</i> are direction flags, while <i>New</i>, <i>ReNew</i>, <i>Delete</i> and <i>Flags</i> are type flags. The two flag classes make up a two-dimensional matrix (a table). Its cells are the individual actions to perform. There are two styles of asserting the cells:<br/>
- In the first style, the flags select entire rows/colums in the matrix. Only the cells which are selected both horizontally and vertically are asserted. Specifying no flags from a class is like specifying all flags from this class. For example, &quot;<code>Sync</code>&nbsp;<wbr><i>Pull</i>&nbsp;<wbr><i>New</i>&nbsp;<wbr><i>Flags</i>&quot; will propagate new messages and flag changes from the Master to the Slave, &quot;<code>Sync</code>&nbsp;<wbr><i>New</i>&nbsp;<wbr><i>Delete</i>&quot; will propagate message arrivals and deletions both ways, and &quot;<code>Sync</code>&nbsp;<wbr><i>Push</i>&quot; will propagate all changes from the Slave to the Master.<br/>
- In the second style, direction flags are concatenated with type flags; every compound flag immediately asserts a cell in the matrix. In addition to at least one compound flag, the individual flags can be used as well, but as opposed to the first style, they immediately assert all cells in their respective row/column. For example, &quot;<code>Sync</code>&nbsp;<wbr><i>PullNew</i>&nbsp;<wbr><i>PullDelete</i>&nbsp;<wbr><i>Push</i>&quot; will propagate message arrivals and deletions from the Master to the Slave and any changes from the Slave to the Master. Note that it is not allowed to assert a cell in two ways, e.g. &quot;<code>Sync</code>&nbsp;<wbr><i>PullNew</i>&nbsp;<wbr><i>Pull</i>&quot; and &quot;<code>Sync</code>&nbsp;<wbr><i>PullNew</i>&nbsp;<wbr><i>Delete</i>&nbsp;<wbr><i>Push</i>&quot; induce error messages.</dd>
+ <i>All</i> (<code>--full</code> on the command line) &#8211; all of the above. This is the global default.<br/>
+ <i>None</i> (<code>--noop</code> on the command line) &#8211; don&#8217;t propagate anything. Useful if you want to expunge only.</dd>
+<dd> <i>Pull</i> and <i>Push</i> are direction flags, while <i>New</i>, <i>ReNew</i>, <i>Delete</i> and <i>Flags</i> are type flags. The two flag classes make up a two-dimensional matrix (a table). Its cells are the individual actions to perform. There are two styles of asserting the cells:<br/>
+ In the first style, the flags select entire rows/colums in the matrix. Only the cells which are selected both horizontally and vertically are asserted. Specifying no flags from a class is like specifying all flags from this class. For example, &quot;<code>Sync</code>&nbsp;<i>Pull</i>&nbsp;<i>New</i>&nbsp;<i>Flags</i>&quot; will propagate new messages and flag changes from the Master to the Slave, &quot;<code>Sync</code>&nbsp;<i>New</i>&nbsp;<i>Delete</i>&quot; will propagate message arrivals and deletions both ways, and &quot;<code>Sync</code>&nbsp;<i>Push</i>&quot; will propagate all changes from the Slave to the Master.<br/>
+ In the second style, direction flags are concatenated with type flags; every compound flag immediately asserts a cell in the matrix. In addition to at least one compound flag, the individual flags can be used as well, but as opposed to the first style, they immediately assert all cells in their respective row/column. For example, &quot;<code>Sync</code>&nbsp;<i>PullNew</i>&nbsp;<i>PullDelete</i>&nbsp;<i>Push</i>&quot; will propagate message arrivals and deletions from the Master to the Slave and any changes from the Slave to the Master. Note that it is not allowed to assert a cell in two ways, e.g. &quot;<code>Sync</code>&nbsp;<i>PullNew</i>&nbsp;<i>Pull</i>&quot; and &quot;<code>Sync</code>&nbsp;<i>PullNew</i>&nbsp;<i>Delete</i>&nbsp;<i>Push</i>&quot; induce error messages.</dd>
 <dt><code>Create</code> {<i>None</i>|<i>Master</i>|<i>Slave</i>|<i>Both</i>}</dt>
 <dd> Automatically create missing mailboxes [on the Master/Slave]. Otherwise print an error message and skip that mailbox pair if a mailbox and the corresponding sync state does not exist. (Global default: <i>None</i>)</dd>
 <dt><code>Remove</code> {<i>None</i>|<i>Master</i>|<i>Slave</i>|<i>Both</i>}</dt>

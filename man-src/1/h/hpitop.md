@@ -22,35 +22,35 @@ hpitop[-D nn][-N host[:port]][-C&lt;cfgfile&gt;][-rscwiafd][-n nn][-X][-h] hpito
 <p> (No Option) Display system topology via default domain: rpt &amp; rdr headers</p>
 <h3>Help Options:</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show help options</dd></dl>
 <h3>Application Options:</h3>
 <dl>
-<dt><code>-r</code>, <code>&#8211;rpts</code></dt>
+<dt><code>-r</code>, <code>--rpts</code></dt>
 <dd> Display only rpts</dd>
-<dt><code>-s</code>, <code>&#8211;sensors</code></dt>
+<dt><code>-s</code>, <code>--sensors</code></dt>
 <dd> Display only sensors</dd>
-<dt><code>-c</code>, <code>&#8211;controls</code></dt>
+<dt><code>-c</code>, <code>--controls</code></dt>
 <dd> Display only controls</dd>
-<dt><code>-w</code>, <code>&#8211;watchdogs</code></dt>
+<dt><code>-w</code>, <code>--watchdogs</code></dt>
 <dd> Display only watchdogs</dd>
-<dt><code>-i</code>, <code>&#8211;inventories</code></dt>
+<dt><code>-i</code>, <code>--inventories</code></dt>
 <dd> Display only inventories</dd>
-<dt><code>-a</code>, <code>&#8211;annunciators</code></dt>
+<dt><code>-a</code>, <code>--annunciators</code></dt>
 <dd> Display only annunciators</dd>
-<dt><code>-f</code>, <code>&#8211;fumis</code></dt>
+<dt><code>-f</code>, <code>--fumis</code></dt>
 <dd> Display only fumis</dd>
-<dt><code>-d</code>, <code>&#8211;dimis</code></dt>
+<dt><code>-d</code>, <code>--dimis</code></dt>
 <dd> Display only dimis</dd>
-<dt><code>-n</code> <i>nn</i>, <code>&#8211;resource</code>=<i>nn</i></dt>
+<dt><code>-n</code> <i>nn</i>, <code>--resource</code>=<i>nn</i></dt>
 <dd> Display only resource <i>nn</i> and its topology</dd>
-<dt><code>-D</code> <i>nn</i>, <code>&#8211;domain</code>=<i>nn</i></dt>
+<dt><code>-D</code> <i>nn</i>, <code>--domain</code>=<i>nn</i></dt>
 <dd> Select domain id <i>nn</i></dd>
-<dt><code>-X</code>, <code>&#8211;debug</code></dt>
+<dt><code>-X</code>, <code>--debug</code></dt>
 <dd> Display debug messages</dd>
-<dt><code>-N</code> <i>&quot;host[:port]&quot;</i>, <code>&#8211;host</code>=<i>&quot;host[:port]&quot;</i></dt>
+<dt><code>-N</code> <i>&quot;host[:port]&quot;</i>, <code>--host</code>=<i>&quot;host[:port]&quot;</i></dt>
 <dd> Open session to the domain served by the daemon at the specified URL (host:port). This option overrides the OPENHPI_DAEMON_HOST and OPENHPI_DAEMON_PORT environment variables. If host contains &#8216;:&#8217; (for example IPv6 address) then enclose it in square brackets. For example: <i>&#8220;[::1]&#8221;</i> or <i>&#8220;[::1]:4743&#8221;</i>.</dd>
-<dt><code>-C</code> <i>&quot;file&quot;</i>, <code>&#8211;cfgfile</code>=<i>&quot;file&quot;</i></dt>
+<dt><code>-C</code> <i>&quot;file&quot;</i>, <code>--cfgfile</code>=<i>&quot;file&quot;</i></dt>
 <dd> Use passed file as client configuration file. This option overrides the OPENHPICLIENT_CONf environment variable.</dd></dl>
 <h2>SEE ALSO</h2>
 <pre>

@@ -53,7 +53,7 @@ description: "runlevel – Print previous and current SysV runlevel"
 <p> Unless overridden in the environment, this will check the utmp database for recent runlevel changes.</p>
 <h2>Options</h2>
 <p>The following option is understood: </p>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 </dd><dl>
 <dd>Print a short help text and exit.</dd></dl>
 <h2>Exit Status</h2>

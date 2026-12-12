@@ -10,7 +10,7 @@ description: "atalkd – AppleTalk RTMP, NBP, ZIP, and AEP manager"
 <p>atalkd &#8211; AppleTalk RTMP, NBP, ZIP, and AEP manager</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>atalkd</code> [-f&nbsp;<wbr><i>configfile</i>] [-1] [-2]</dt></dl>
+<dt> <code>atalkd</code> [-f&nbsp;<i>configfile</i>] [-1] [-2]</dt></dl>
 <h2>Description</h2>
 <p><code>atalkd</code></p>
 <dd>is responsible for all user level AppleTalk network management. This includes routing, name registration and lookup, zone lookup, and the AppleTalk Echo Protocol (similar to <code><a href="/docs/linux/man/8-ping/">ping</a></code>(8)). <code>atalkd</code> is typically started at boot time, out of /etc/rc. It first reads from its configuration file, /etc/atalk//atalkd.conf. If there is no configuration file, <code>atalkd</code> will attempt to configure all available interfaces and will create a configuration file. The file consists of a series of interfaces, one per line. Lines with `#&#8217; in the first column are ignored, as are blank lines. The syntax is </dd>

@@ -98,6 +98,6 @@ description: "gocr – command line text recognition tool"
 <dd> output verbose information, out30.png is created to see details of recognition process</dd>
 <dt><code>gocr -v 7 -c _YV text1.pbm</code></dt>
 <dd> verbose output for unknown chars and chars Y and V</dd>
-<dt><code>djpeg -pnm -gray text.jpg | gocr &#8211;</code></dt>
+<dt><code>djpeg -pnm -gray text.jpg | gocr --</code></dt>
 <dd> convert a jpeg file to pnm format and input via pipe </dd>
 </dl>

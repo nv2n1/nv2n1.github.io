@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-bson_strndup/"
 description: "bson_strndup() – Allocates a new string and copies up to n_bytes from str into it. A trailing is always set."
 ---
 
-<p> bson_strndup() - Allocates a new string and copies up to n_bytes from str into it. A trailing &nbsp;<wbr> is always set.  </p>
+<p> bson_strndup() - Allocates a new string and copies up to n_bytes from str into it. A trailing &nbsp; is always set.  </p>
 <h2>SYNOPSIS</h2>
 <pre><code>char *
 bson_strndup (const char *str,

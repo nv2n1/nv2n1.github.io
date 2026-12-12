@@ -33,16 +33,14 @@ description: "Globus XIO GRIDFTP Client Driver –"
 <p> GridFTP driver specific attrs and cntls. </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> globus_xio_attr_cntl () </dd>
+<dd> globus_xio_attr_cntl () </dd>
 <p> globus_xio_handle_cntl () </p>
 <p> globus_xio_data_descriptor_cntl ()</dl>
 <h2>Types</h2>
 <p> The errors reported by the GRIDFTP driver include GLOBUS_XIO_ERROR_EOF, GLOBUS_XIO_ERROR_CANCELED, <code>GLOBUS_XIO_GRIDFTP_ERROR_OUTSTANDING_READ</code>, <code>GLOBUS_XIO_GRIDFTP_ERROR_SEEK</code>, <code>GLOBUS_XIO_GRIDFTP_ERROR_OUTSTANDING_WRITE</code>, <code>GLOBUS_XIO_GRIDFTP_ERROR_PENDING_READ</code>, <code>GLOBUS_XIO_GRIDFTP_ERROR_PENDING_WRITE</code>, <code>GLOBUS_XIO_GRIDFTP_ERROR_OUTSTANDING_PARTIAL_XFER</code> </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> globus_xio_driver_error_match() </dd>
+<dd> globus_xio_driver_error_match() </dd>
 <p> globus_error_errno_match()</dl>
 <h2>Typedef Documentation</h2>
 <h3>typedef enum <code>globus_l_xio_gridftp_mode_e</code> <code>globus_l_xio_gridftp_mode_t</code></h3>

@@ -13,8 +13,7 @@ description: "sync_inode – write an inode and its pages to disk."
 <h2>Arguments</h2>
 <p><i>inode</i></p>
 <dl>
-<dd>
-</dd><dd>the inode to sync</dd></dl>
+<dd>the inode to sync</dd></dl>
 <p> <i>wbc</i></p>
 <dl>
 <dd>controls the writeback mode</dd></dl>

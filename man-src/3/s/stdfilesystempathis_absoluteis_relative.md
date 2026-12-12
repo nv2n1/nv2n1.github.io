@@ -23,5 +23,5 @@ Checks whether the path is absolute or relative. An absolute path is a path that
 <p>The path &quot;/&quot; is absolute on a POSIX OS, but is relative on Windows. </p>
 <h2>See also</h2>
 <p>absolute composes an absolute path<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i> </p>

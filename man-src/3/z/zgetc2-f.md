@@ -23,7 +23,7 @@ description: "zgetc2.f –"
  where P and Q are permutation matrices, L is lower triangular with
  unit diagonal elements and U is upper triangular.
  This is a level 1 BLAS version of the algorithm.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -53,7 +53,7 @@ description: "zgetc2.f –"
  &gt; 0: if INFO = k, U(k, k) is likely to produce overflow if
  one tries to solve for x in Ax = b. So U is perturbed
  to avoid the overflow.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

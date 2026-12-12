@@ -4,6 +4,7 @@ name: "ncl_gspmci"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gspmci/"
+description: "GSPMCI - (Set polymarker color index) - sets the polymarker color index."
 ---
 
 GSPMCI - (Set polymarker color index) - sets the polymarker color index.

@@ -11,114 +11,89 @@ description: "ps2eps – convert PostScript to EPS (Encapsulated PostScript) fil
 <p> ps2eps &#8211; convert PostScript to EPS (Encapsulated PostScript) files </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>ps2eps</code> [<code>-f</code>] [<code>-q</code>] [<code>-N</code>] [<code>-O</code>] [<code>-n</code>] [<code>-P</code>] [<code>-c</code>] [<code>-C</code>] [<code>-m</code>] [<code>-B</code>] [<code>-E</code>] [<code>-s&nbsp;</code><i>pagedim</i>] [<code>-t&nbsp;</code><i>offset</i>] [<code>-r&nbsp;</code><i>resolution</i>] [<code>-R&nbsp;</code><i>+|-|^</i>] [<code>-l</code>] [<code>-g</code>] [<code>-H</code>] [<code>-d</code>] [<code>-h|&#8211;help</code>] [<code>-a</code>] [<code>-W</code>] [<code>-L</code>] [<code>-V|&#8211;version</code>] [<code>&#8212;</code>] [<i>psfile1</i>] [<i>psfile2</i>] [<i>&#8230;</i>]</dt></dl>
+<dt> <code>ps2eps</code> [<code>-f</code>] [<code>-q</code>] [<code>-N</code>] [<code>-O</code>] [<code>-n</code>] [<code>-P</code>] [<code>-c</code>] [<code>-C</code>] [<code>-m</code>] [<code>-B</code>] [<code>-E</code>] [<code>-s&nbsp;</code><i>pagedim</i>] [<code>-t&nbsp;</code><i>offset</i>] [<code>-r&nbsp;</code><i>resolution</i>] [<code>-R&nbsp;</code><i>+|-|^</i>] [<code>-l</code>] [<code>-g</code>] [<code>-H</code>] [<code>-d</code>] [<code>-h|--help</code>] [<code>-a</code>] [<code>-W</code>] [<code>-L</code>] [<code>-V|--version</code>] [<code>&#8212;</code>] [<i>psfile1</i>] [<i>psfile2</i>] [<i>&#8230;</i>]</dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>This manual page documents <code>ps2eps</code> version 1.68. </dd>
 <p> <code>ps2eps</code> is a tool (written in Perl) to produce Encapsulated PostScript Files (EPS/EPSF) from usual one-paged Postscript documents. It calculates correct Bounding Boxes for those EPS files and filters some special postscript command sequences that can produce erroneous results on printers. EPS files are often needed for including (scalable) graphics of high quality into TeX/LaTeX (or even Word) documents. </p>
 <p> Without any argument, ps2eps reads from standard input and writes to standard output. If filenames are given as arguments they are processed one by one and output files are written to filenames with extension .eps. If input filenames have the extension .ps or .prn, this extension is replaced with .eps. In all other cases .eps is appended to the input filename. Please note that PostScript files for input should contain only one single page (you can possibly use the <code>psselect</code> from the psutils package to extract a single page from a document that contains multiple pages). </p>
-<p> If BoundingBox in output seems to be wrong, please try options <code>&#8211;size</code> or <code>&#8211;ignoreBB</code>. See also section TROUBLESHOOTING. </p>
+<p> If BoundingBox in output seems to be wrong, please try options <code>--size</code> or <code>--ignoreBB</code>. See also section TROUBLESHOOTING. </p>
 <h2>OPTIONS</h2>
 <p> <code>ps2eps</code> follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below. </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show summary of options.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<dd> Show summary of options.</dd></dl>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Show version of program.</dd></dl>
-<p> <code>-f</code>, <code>&#8211;force</code></p>
+<dd> Show version of program.</dd></dl>
+<p> <code>-f</code>, <code>--force</code></p>
 <dl>
-<dt>
-</dt><dd> Force overwriting existing files. <code>ps2eps</code> will not overwrite files by default to avoid deleting original EPS files accidently.</dd></dl>
-<p> <code>-q</code>, <code>&#8211;quiet</code></p>
+<dd> Force overwriting existing files. <code>ps2eps</code> will not overwrite files by default to avoid deleting original EPS files accidently.</dd></dl>
+<p> <code>-q</code>, <code>--quiet</code></p>
 <dl>
-<dt>
-</dt><dd> quiet operation (no output while processing files, except errors).</dd></dl>
-<p> <code>-N</code>, <code>&#8211;noinsert</code></p>
+<dd> quiet operation (no output while processing files, except errors).</dd></dl>
+<p> <code>-N</code>, <code>--noinsert</code></p>
 <dl>
-<dt>
-</dt><dd> do not insert any postscript code. Normally a few postscript instructions are added around the original postscript code by <code>ps2eps</code> which can be turned off by this option.</dd></dl>
-<p> <code>-O</code>, <code>&#8211;preserveorientation</code></p>
+<dd> do not insert any postscript code. Normally a few postscript instructions are added around the original postscript code by <code>ps2eps</code> which can be turned off by this option.</dd></dl>
+<p> <code>-O</code>, <code>--preserveorientation</code></p>
 <dl>
-<dt>
-</dt><dd> do not filter %%Orientation: header comment.</dd></dl>
-<p> <code>-n</code>, <code>&#8211;nofix</code></p>
+<dd> do not filter %%Orientation: header comment.</dd></dl>
+<p> <code>-n</code>, <code>--nofix</code></p>
 <dl>
-<dt>
-</dt><dd> do not try to fix postscript code by filtering some instructions.</dd></dl>
-<p> <code>-P</code>, <code>&#8211;removepreview</code></p>
+<dd> do not try to fix postscript code by filtering some instructions.</dd></dl>
+<p> <code>-P</code>, <code>--removepreview</code></p>
 <dl>
-<dt>
-</dt><dd> remove preview image (smaller file, but no preview anymore).</dd></dl>
-<p> <code>-F</code>, <code>&#8211;fixps</code></p>
+<dd> remove preview image (smaller file, but no preview anymore).</dd></dl>
+<p> <code>-F</code>, <code>--fixps</code></p>
 <dl>
-<dt>
-</dt><dd> fix postscript code unconditionally. Otherwise, filtering is usually triggered by detection of certain drivers only.</dd></dl>
-<p> <code>-c</code>, <code>&#8211;comments</code></p>
+<dd> fix postscript code unconditionally. Otherwise, filtering is usually triggered by detection of certain drivers only.</dd></dl>
+<p> <code>-c</code>, <code>--comments</code></p>
 <dl>
-<dt>
-</dt><dd> preserve document structure comments.</dd></dl>
-<p> <code>-C</code>, <code>&#8211;clip</code></p>
+<dd> preserve document structure comments.</dd></dl>
+<p> <code>-C</code>, <code>--clip</code></p>
 <dl>
-<dt>
-</dt><dd> insert postscript code for clipping. Unless <code>&#8211;nohires</code> is specified, the HiResBoundingBox (enlarged by 0.1 points) is used for clipping.</dd></dl>
-<p> <code>-m</code>, <code>&#8211;mono</code></p>
+<dd> insert postscript code for clipping. Unless <code>--nohires</code> is specified, the HiResBoundingBox (enlarged by 0.1 points) is used for clipping.</dd></dl>
+<p> <code>-m</code>, <code>--mono</code></p>
 <dl>
-<dt>
-</dt><dd> use black/white bitmap as base for calculation (default: off).</dd></dl>
-<p> <code>-s</code>, <code>&#8211;size</code>=<i>pagedim</i></p>
+<dd> use black/white bitmap as base for calculation (default: off).</dd></dl>
+<p> <code>-s</code>, <code>--size</code>=<i>pagedim</i></p>
 <dl>
-<dt>
-</dt><dd> where <i>pagedim</i> is a pre-defined standard page size (e.g., a4,a0,b0,letter,&#8230;) or explicitly specified in a format <i>pagedim</i>:=<i>X</i>x<i>Y</i>[cm|in], where <i>X</i> and <i>Y</i> are numbers (floating points are accepted) followed by units centimeter (cm) or inch (in), (default: cm). Use <code>&#8211;size=list</code> to list pre-defined pagesizes. See also environment variable <i>PS2EPS_SIZE</i>.</dd></dl>
-<p> <code>-t</code>, <code>&#8211;translate=x,y</code></p>
+<dd> where <i>pagedim</i> is a pre-defined standard page size (e.g., a4,a0,b0,letter,&#8230;) or explicitly specified in a format <i>pagedim</i>:=<i>X</i>x<i>Y</i>[cm|in], where <i>X</i> and <i>Y</i> are numbers (floating points are accepted) followed by units centimeter (cm) or inch (in), (default: cm). Use <code>--size=list</code> to list pre-defined pagesizes. See also environment variable <i>PS2EPS_SIZE</i>.</dd></dl>
+<p> <code>-t</code>, <code>--translate=x,y</code></p>
 <dl>
-<dt>
-</dt><dd> specify an x,y offset (may be negative) in postscript points (1/72 dpi) for drawing. This option may be required if your drawing has negative coordinates which usually lets ghostscript cut the negative part of your picture, because it starts to render at positive coordinates. The resulting output will also be shifted.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;resolution=dpi</code></p>
+<dd> specify an x,y offset (may be negative) in postscript points (1/72 dpi) for drawing. This option may be required if your drawing has negative coordinates which usually lets ghostscript cut the negative part of your picture, because it starts to render at positive coordinates. The resulting output will also be shifted.</dd></dl>
+<p> <code>-r</code>, <code>--resolution=dpi</code></p>
 <dl>
-<dt>
-</dt><dd> specify a resolution in dpi (dots per inch) for drawing under ghostscript. Default resolution is 144 dpi which is the double of the typical 72 dpi. This option may help if there is a hardware dependent resolution encoded in the postscript, e.g., 600dpi. Example: <code>ps2eps -l -r 600 test.ps</code></dd></dl>
-<p> <code>-R</code>, <code>&#8211;rotate=direction</code></p>
+<dd> specify a resolution in dpi (dots per inch) for drawing under ghostscript. Default resolution is 144 dpi which is the double of the typical 72 dpi. This option may help if there is a hardware dependent resolution encoded in the postscript, e.g., 600dpi. Example: <code>ps2eps -l -r 600 test.ps</code></dd></dl>
+<p> <code>-R</code>, <code>--rotate=direction</code></p>
 <dl>
-<dt>
-</dt><dd> This option rotates the resulting EPS output. The parameter <i>direction</i> determines the direction of rotation: + means +90 degrees (clockwise),- means -90 degrees (counter-clockwise), and ^ means 180 degrees (up-side down).</dd></dl>
-<p> <code>-l</code>, <code>&#8211;loose</code></p>
+<dd> This option rotates the resulting EPS output. The parameter <i>direction</i> determines the direction of rotation: + means +90 degrees (clockwise),- means -90 degrees (counter-clockwise), and ^ means 180 degrees (up-side down).</dd></dl>
+<p> <code>-l</code>, <code>--loose</code></p>
 <dl>
-<dt>
-</dt><dd> expand the original tight bounding box by one point in each direction.</dd></dl>
-<p> <code>-B</code>, <code>&#8211;ignoreBB</code></p>
+<dd> expand the original tight bounding box by one point in each direction.</dd></dl>
+<p> <code>-B</code>, <code>--ignoreBB</code></p>
 <dl>
-<dt>
-</dt><dd> do not use existing bounding box as page size for rendering.</dd></dl>
-<p> <code>-E</code>, <code>&#8211;ignoreEOF</code></p>
+<dd> do not use existing bounding box as page size for rendering.</dd></dl>
+<p> <code>-E</code>, <code>--ignoreEOF</code></p>
 <dl>
-<dt>
-</dt><dd> do not use %%EOF as hint for end of file. Otherwise, <code>ps2eps</code> assumes that postscript code ends after the last %%EOF comment, because some drivers add trailing binary &#8220;garbage&#8221; code which gets deleted by <code>ps2eps</code> by default.</dd></dl>
-<p> <code>-g</code>, <code>&#8211;gsbbox</code></p>
+<dd> do not use %%EOF as hint for end of file. Otherwise, <code>ps2eps</code> assumes that postscript code ends after the last %%EOF comment, because some drivers add trailing binary &#8220;garbage&#8221; code which gets deleted by <code>ps2eps</code> by default.</dd></dl>
+<p> <code>-g</code>, <code>--gsbbox</code></p>
 <dl>
-<dt>
-</dt><dd> use internal bbox device of ghostscript instead of the external C program <code>bbox</code>. The internal bbox device of ghostscript generates different values (sometimes even incorrect), so using the provided <code>bbox</code> should be more robust. See also environment variable <i>PS2EPS_GSBBOX</i>.</dd></dl>
-<p> <code>-H</code>, <code>&#8211;nohires</code></p>
+<dd> use internal bbox device of ghostscript instead of the external C program <code>bbox</code>. The internal bbox device of ghostscript generates different values (sometimes even incorrect), so using the provided <code>bbox</code> should be more robust. See also environment variable <i>PS2EPS_GSBBOX</i>.</dd></dl>
+<p> <code>-H</code>, <code>--nohires</code></p>
 <dl>
-<dt>
-</dt><dd> do not generate a %%HiResBoundingBox comment for output.</dd></dl>
-<p> <code>-a</code>, <code>&#8211;accuracy</code></p>
+<dd> do not generate a %%HiResBoundingBox comment for output.</dd></dl>
+<p> <code>-a</code>, <code>--accuracy</code></p>
 <dl>
-<dt>
-</dt><dd> increase the accuracy by turning subsample antialiasing on (may be slower)</dd></dl>
-<p> <code>-L</code>, <code>&#8211;license</code></p>
+<dd> increase the accuracy by turning subsample antialiasing on (may be slower)</dd></dl>
+<p> <code>-L</code>, <code>--license</code></p>
 <dl>
-<dt>
-</dt><dd> show licensing information.</dd></dl>
-<p> <code>-d</code>, <code>&#8211;debuggs</code></p>
+<dd> show licensing information.</dd></dl>
+<p> <code>-d</code>, <code>--debuggs</code></p>
 <dl>
-<dt>
-</dt><dd> show ghostscript call. This may be helpful for solving problems that occur during a ghostscript call.</dd></dl>
-<p> <code>-W</code>, <code>&#8211;warnings</code></p>
+<dd> show ghostscript call. This may be helpful for solving problems that occur during a ghostscript call.</dd></dl>
+<p> <code>-W</code>, <code>--warnings</code></p>
 <dl>
-<dt>
-</dt><dd> show warnings about sanity of generated EPS file. Certain postscript commands should not be contained in an EPS file. With this option set <code>ps2eps</code> will issue a warning if it detects at least one of them.</dd></dl>
+<dd> show warnings about sanity of generated EPS file. Certain postscript commands should not be contained in an EPS file. With this option set <code>ps2eps</code> will issue a warning if it detects at least one of them.</dd></dl>
 <h2>TROUBLESHOOTING</h2>
 <p> Based on the given postscript source code (in most cases generated by some postscript printer driver) there are many potential obstacles or problems that may occur when trying to create proper EPS files. Please read this section carefully to be aware of common pitfalls.</p>
 <h3>Incomplete/Clipped Images</h3>
@@ -143,7 +118,7 @@ description: "ps2eps – convert PostScript to EPS (Encapsulated PostScript) fil
 <p> Another option in case of memory problems and too long run times is to use the much more memory efficient internal ghostscript bbox by using the <code>-g</code> option.</p>
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> Please note that a command line option always takes precedence over the related environment variable. </p>
-<p> The environment variable <i>PS2EPS_SIZE</i> can be used to specify a default page size and take any argument that <code>&#8211;size</code> accepts. Examples: <code>export PS2EPS_SIZE=a0</code> (bash-like syntax) or <code>setenv PS2EPS_SIZE letter</code> (csh syntax). </p>
+<p> The environment variable <i>PS2EPS_SIZE</i> can be used to specify a default page size and take any argument that <code>--size</code> accepts. Examples: <code>export PS2EPS_SIZE=a0</code> (bash-like syntax) or <code>setenv PS2EPS_SIZE letter</code> (csh syntax). </p>
 <p> If the environment variable <i>PS2EPS_GSBBOX</i> is set the internal bbox device of ghostscript will be used instead of the external command <code>bbox</code>. Examples: <code>export PS2EPS_GSBBOX=true</code> (bash-like syntax) or <code>setenv PS2EPS_GSBBOX 1</code> (csh syntax).</p>
 <h2>EXAMPLES</h2>
 <p> The usual call is simply: <code>ps2eps -l </code><i>file</i> </p>
@@ -164,7 +139,6 @@ description: "ps2eps – convert PostScript to EPS (Encapsulated PostScript) fil
 <h2>AUTHOR</h2>
 <p> <code>Roland Bless</code></p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 2009 Roland Bless </p>

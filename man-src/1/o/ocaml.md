@@ -22,13 +22,11 @@ description: "ocaml – The OCaml interactive toplevel"
 <dl>
 <dt><code>-absname</code></dt>
 <dd> Show absolute filenames in error messages.</dd>
-<dt><code>-I</code><i>&nbsp;<wbr>directory</i></dt>
+<dt><code>-I</code><i>&nbsp;directory</i></dt>
 <dd> Add the given directory to the list of directories searched for source and compiled files. By default, the current directory is searched first, then the standard library directory. Directories added with <code>-I</code> are searched after the current directory, in the order in which they were given on the command line, but before the standard library directory.</dd>
-<dt>
-</dt><dd> If the given directory starts with <code>+</code>, it is taken relative to the standard library directory. For instance, <code>-I&nbsp;<wbr>+labltk</code> adds the subdirectory <code>labltk</code> of the standard library to the search path.</dd>
-<dt>
-</dt><dd> Directories can also be added to the search path once the toplevel is running with the <code>#directory</code> directive.</dd>
-<dt><code>-init</code><i>&nbsp;<wbr>file</i></dt>
+<dd> If the given directory starts with <code>+</code>, it is taken relative to the standard library directory. For instance, <code>-I&nbsp;+labltk</code> adds the subdirectory <code>labltk</code> of the standard library to the search path.</dd>
+<dd> Directories can also be added to the search path once the toplevel is running with the <code>#directory</code> directive.</dd>
+<dt><code>-init</code><i>&nbsp;file</i></dt>
 <dd> Load the given file instead of the default initialization file. The default file is <code>.ocamlinit</code> in the current directory if it exists, otherwise <code>.ocamlinit</code> in the user&#8217;s home directory.</dd>
 <dt><code>-labels</code></dt>
 <dd> Labels are not ignored in types, labels may be used in applications, and labelled parameters can be given in any order. This is the default.</dd>
@@ -44,7 +42,7 @@ description: "ocaml – The OCaml interactive toplevel"
 <dd> Do not display the secondary prompt when waiting for continuation lines in multi-line inputs. This should be used e.g. when running <code><a href="/docs/linux/man/1-ocaml/">ocaml</a></code>(1) in an <code><a href="/docs/linux/man/1-emacs/">emacs</a></code>(1) window.</dd>
 <dt><code>-nostdlib</code></dt>
 <dd> Do not include the standard library directory in the list of directories searched for source and compiled files.</dd>
-<dt><code>-ppx</code><i>&nbsp;<wbr>command</i></dt>
+<dt><code>-ppx</code><i>&nbsp;command</i></dt>
 <dd> After parsing, pipe the abstract syntax tree through the preprocessor <i>command</i>. The format of the input and ouput of the preprocessor are not yet documented.</dd>
 <dt><code>-principal</code></dt>
 <dd> Check information path during type-checking, to make sure that all types are derived in a principal way. When using labelled arguments and/or polymorphic methods, this flag is required to ensure future versions of the compiler will be able to infer types correctly, even if internal algorithms change. All programs accepted in <code>-principal</code> mode are also accepted in the default mode with equivalent types, but different binary signatures, and this may slow down type checking; yet it is a good idea to use it once before publishing source code.</dd>
@@ -62,15 +60,15 @@ description: "ocaml – The OCaml interactive toplevel"
 <dd> Print version string and exit.</dd>
 <dt><code>-vnum</code></dt>
 <dd> Print short version number and exit.</dd>
-<dt><code>-w</code><i>&nbsp;<wbr>warning-list</i></dt>
+<dt><code>-w</code><i>&nbsp;warning-list</i></dt>
 <dd> Enable or disable warnings according to the argument <i>warning-list</i>. See <code><a href="/docs/linux/man/1-ocamlc/">ocamlc</a></code>(1) for the syntax of the <i>warning-list</i> argument.</dd>
-<dt><code>-warn-error</code><i>&nbsp;<wbr>warning-list</i></dt>
+<dt><code>-warn-error</code><i>&nbsp;warning-list</i></dt>
 <dd> Mark as fatal the warnings described by the argument <i>warning-list</i>. Note that a warning is not triggered (and does not trigger an error) if it is disabled by the <code>-w</code> option. See <code><a href="/docs/linux/man/1-ocamlc/">ocamlc</a></code>(1) for the syntax of the <i>warning-list</i> argument.</dd>
 <dt><code>-warn-help</code></dt>
 <dd> Show the description of all available warning numbers.</dd>
-<dt><code>&#8211;</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>--</code><i>&nbsp;file</i></dt>
 <dd> Use <i>file</i> as a script file name, even when it starts with a hyphen (-).</dd>
-<dt><code>-help</code>&nbsp;<wbr>or<code>&nbsp;<wbr>&#8211;help</code></dt>
+<dt><code>-help</code>&nbsp;or<code>&nbsp;--help</code></dt>
 <dd> Display a short usage summary and exit. </dd>
 </dl>
 <h2>ENVIRONMENT VARIABLES</h2>
@@ -81,5 +79,5 @@ description: "ocaml – The OCaml interactive toplevel"
 <dd> When printing error messages, the toplevel system attempts to underline visually the location of the error. It consults the TERM variable to determines the type of output terminal and look up its capabilities in the terminal database. </dd>
 </dl>
 <h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ocamlc/">ocamlc</a></code>(1),<code>&nbsp;<wbr><a href="/docs/linux/man/1-ocamlopt/">ocamlopt</a></code>(1),<code>&nbsp;<wbr><a href="/docs/linux/man/1-ocamlrun/">ocamlrun</a></code>(1).<br/>
+<p> <code><a href="/docs/linux/man/1-ocamlc/">ocamlc</a></code>(1),<code>&nbsp;<a href="/docs/linux/man/1-ocamlopt/">ocamlopt</a></code>(1),<code>&nbsp;<a href="/docs/linux/man/1-ocamlrun/">ocamlrun</a></code>(1).<br/>
  <i>The OCaml user&#8217;s manual</i>, chapter &quot;The toplevel system&quot;. </p>

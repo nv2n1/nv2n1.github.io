@@ -39,8 +39,7 @@ description: "collectdctl – Control interface for collectd"
 <dd> If this option is present, only the data specified by the specified identifier (see below) will be flushed. Note that this option is not supported by all plugins (e. g., the <tt>&quot;network&quot;</tt> plugin does not support this).</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <code>plugin</code> and <code>identifier</code> options may be specified more than once. In that case, all combinations of specified plugins and identifiers will be flushed only.</dd></dl>
 <dt><code>listval</code></dt>
 <dd> Returns a list of all values (by their identifier) available to the <tt>&quot;unixsock&quot;</tt> plugin. Each value is printed on its own line. I. e., this command returns a list of valid identifiers that may be used with the other commands.</dd>
@@ -50,9 +49,9 @@ description: "collectdctl – Control interface for collectd"
 <p> An identifier has the following format: </p>
 <p> [<i>hostname</i>/]<i>plugin</i>[-<i>plugin_instance</i>]/<i>type</i>[-<i>type_instance</i>] </p>
 <p> Examples:<br/>
-&nbsp;<wbr>somehost/cpu-0/cpu-idle<br/>
-&nbsp;<wbr>uptime/uptime<br/>
-&nbsp;<wbr>otherhost/memory/memory-used </p>
+&nbsp;somehost/cpu-0/cpu-idle<br/>
+&nbsp;uptime/uptime<br/>
+&nbsp;otherhost/memory/memory-used </p>
 <p> Hostname defaults to the local (non-fully qualified) hostname if omitted. No error is returned if the specified identifier does not exist (this is a limitation in the <tt>&quot;libcollectdclient&quot;</tt> library).</p>
 <h2>VALUE-LIST</h2>
 <p> A value list describes one data-set as handled by collectd. It is a colon (<tt>&quot;:&quot;</tt>) separated list of the time and the values. Each value is either given as an integer if the data-type is a counter, or as a double if the data-type is a gauge value. A literal <tt>&quot;U&quot;</tt> is interpreted as an undefined gauge value. The number of values and the data-types have to match the type specified in the identifier (see <i><a href="/docs/linux/man/5-types-db/">types.db</a></i>(5) for details). The time is specified as epoch (i. e., standard UNIX time) or as a literal <tt>&quot;N&quot;</tt> which will be interpreted as now.</p>

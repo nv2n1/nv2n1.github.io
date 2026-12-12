@@ -4,6 +4,7 @@ name: "stdfilesystemdirectory_entrydirectory_entry"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemdirectory_entrydirectory_entry/"
+description: "std::filesystem::directory_entry::directory_entry - std::filesystem::directory_entry::directory_entry"
 ---
 
 std::filesystem::directory_entry::directory_entry - std::filesystem::directory_entry::directory_entry

@@ -5,6 +5,7 @@ name: "fusioninventory-esx"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fusioninventory-esx/"
+description: "fusioninventory-esx - vCenter/ESX/ESXi remote inventory from command line"
 ---
 
 fusioninventory-esx - vCenter/ESX/ESXi remote inventory from command line 
@@ -30,7 +31,7 @@ fusioninventory-esx - vCenter/ESX/ESXi remote inventory from command line
 </code></pre> 
 
  You can import the .ocs file in your inventory server with the fusioninventory-injector tool. 
-&nbsp;<wbr><tt>%fusioninventory</tt>-injector -v --file&nbsp;<wbr>/tmp/*.ocs -u&nbsp;<wbr><a rel="nofollow" HREF="https://myserver/ocsinventory">https://myserver/ocsinventory</a>
+&nbsp;<tt>%fusioninventory</tt>-injector -v --file&nbsp;/tmp/*.ocs -u&nbsp;<a rel="nofollow" HREF="https://myserver/ocsinventory">https://myserver/ocsinventory</a>
 
 <h2>DESCRIPTION</h2>
 
@@ -39,15 +40,11 @@ fusioninventory-esx - vCenter/ESX/ESXi remote inventory from command line
  Supported systems:
 <dl>
 <dt><i></i><i>ESX</i><i> and ESXi 3.5</i>
-</dt><dd>
-</dd><dt><i></i><i>ESX</i><i> and ESXi 4.1</i>
-</dt><dd>
-</dd><dt><i>ESXi 5.0</i>
-</dt><dd>
-</dd><dt><i>vCenter 4.1</i>
-</dt><dd>
-</dd><dt><i>vCenter 5.0</i>
-</dt><dd></dd></dl>
+</dt><dt><i></i><i>ESX</i><i> and ESXi 4.1</i>
+</dt><dt><i>ESXi 5.0</i>
+</dt><dt><i>vCenter 4.1</i>
+</dt><dt><i>vCenter 5.0</i>
+</dt></dl>
  
 
  Active Directory users, please note the AD authentication doesn't work. You must create a account on the VMware server.

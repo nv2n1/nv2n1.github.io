@@ -5,6 +5,7 @@ name: "pk2bm"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pk2bm/"
+description: "pk2bm - create a bitmap from a TeX pkfont"
 ---
 
 pk2bm - create a bitmap from a TeX pkfont 

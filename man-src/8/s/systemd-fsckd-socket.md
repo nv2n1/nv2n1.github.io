@@ -34,10 +34,10 @@ description: "systemd-fsckd.service, systemd-fsckd.socket, systemd-fsckd – Fil
 <dd>a translated string ready to be displayed by the plymouth theme indicating that Control+C can be used to cancel current checks. It can be overridden (matching only &quot;fsckd-cancel-msg&quot; prefix) by themes supporting i18n.</dd></dl>
 <h2>Options</h2>
 <p>The following options are understood: </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Print a short help text and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Print a short version string and exit.</dd></dl>
 <h2>Exit Status</h2>

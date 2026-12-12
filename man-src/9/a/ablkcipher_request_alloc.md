@@ -13,8 +13,7 @@ description: "ablkcipher_request_alloc – allocate request data structure"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>cipher handle to be registered with the request</dd></dl>
+<dd>cipher handle to be registered with the request</dd></dl>
 <p> <i>gfp</i></p>
 <dl>
 <dd>memory allocation flag that is handed to kmalloc by the API call.</dd></dl>

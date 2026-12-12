@@ -45,8 +45,7 @@ description: "perl5243delta – what is new for perl v5.24.3"
 <h3>Platform-Specific Notes</h3>
 <dl>
 <dt>VMS</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&bull;</dt>
 <dd> <tt>&quot;configure.com&quot;</tt> now recognizes the VSI-branded C compiler.</dd></dl>
@@ -54,8 +53,7 @@ description: "perl5243delta – what is new for perl v5.24.3"
 <dl>
 </dl>
 <dt>Windows</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&bull;</dt>
 <dd> Building XS modules with GCC 6 in a 64-bit build of Perl failed due to incorrect mapping of <tt>&quot;strtoll&quot;</tt> and <tt>&quot;strtoull&quot;</tt>. This has now been fixed. [perl #131726] &lt;<a rel="nofollow" href="https://rt.perl.org/Public/Bug/Display.html?id=131726">https://rt.perl.org/Public/Bug/Display.html?id=131726</a>&gt; [cpan #121683] &lt;<a rel="nofollow" href="https://rt.cpan.org/Public/Bug/Display.html?id=121683">https://rt.cpan.org/Public/Bug/Display.html?id=121683</a>&gt; [cpan #122353] &lt;<a rel="nofollow" href="https://rt.cpan.org/Public/Bug/Display.html?id=122353">https://rt.cpan.org/Public/Bug/Display.html?id=122353</a>&gt;</dd></dl>

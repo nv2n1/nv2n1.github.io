@@ -4,6 +4,7 @@ name: "stdexperimentalrangesbidirectionaliterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesbidirectionaliterator/"
+description: "std::experimental::ranges::BidirectionalIterator - std::experimental::ranges::BidirectionalIterator"
 ---
 
 std::experimental::ranges::BidirectionalIterator - std::experimental::ranges::BidirectionalIterator
@@ -26,8 +27,8 @@ Let a and b be decrementable objects of type I. BidirectionalIterator&lt;I&gt; i
 * Post-decrement yields the previous value of the operand: if bool(a == b), then bool(a-- == b). 
 * Post-decrement and pre-decrement perform the same modification on its operand: If bool(a == b), then after evaluating both a-- and --b, bool(a == b) still holds. 
 * Increment and decrement are inverses of each other: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If a is incrementable and bool(a == b), then bool(--(++a) == b). 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If bool(a == b), then bool(++(--a) == b). 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If a is incrementable and bool(a == b), then bool(--(++a) == b). 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If bool(a == b), then bool(++(--a) == b). 
 Equality preservation 
 An expression is equality preserving if it results in equal outputs given equal inputs. 
 * The inputs to an expression consist of its operands. 

@@ -4,6 +4,7 @@ name: "ipc_parse_version"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ipc_parse_version/"
+description: "ipc_parse_version - ipc call version"
 ---
 
 ipc_parse_version - ipc call version
@@ -15,7 +16,7 @@ ipc_parse_version - ipc call version
 <h2>Arguments</h2>
 
 <i>cmd</i>
-<dl><dd></dd><dd>pointer to command</dd></dl>
+<dl><dd>pointer to command</dd></dl>
 
 <h2>Description</h2>
 

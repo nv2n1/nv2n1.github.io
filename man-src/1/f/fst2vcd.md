@@ -15,13 +15,13 @@ description: "fst2vcd – Converts FST files to VCD"
 <p> Converts FST files to VCD files. If an output filename is not specified, the VCD is emitted to stdout. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-f,&#8211;fstname</code> &lt;<i>filename</i>&gt;</dt>
+<dt><code>-f,--fstname</code> &lt;<i>filename</i>&gt;</dt>
 <dd> Specify FST input filename.</dd>
-<dt><code>-o,&#8211;output</code> &lt;<i>filename</i>&gt;</dt>
+<dt><code>-o,--output</code> &lt;<i>filename</i>&gt;</dt>
 <dd> Specify optional VCD output filename.</dd>
-<dt><code>-e,&#8211;extensionsFr</dt>
+<dt><code>-e,--extensionsFr</dt>
 <dd> Emit FST extensions to VCD. Enabling this may create VCD files unreadable by other tools. This is generally intended to be used as a debugging tool when developing FST writer interfaces to simulators.</dd>
-<dt>-h,&#8211;help</code></dt>
+<dt>-h,--help</code></dt>
 <dd> Display help then exit. </dd>
 </dl>
 <h2>EXAMPLES</h2>

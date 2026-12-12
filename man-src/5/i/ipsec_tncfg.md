@@ -44,15 +44,15 @@ description: "ipsec_tncfg – lists IPSEC virtual interfaces attached to real in
 <h2>Examples</h2>
 <p><code>ipsec2 -&gt; eth3 mtu=16260(1443) -&gt; 1500</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> shows that virtual device <code>ipsec2</code> with an MTU of 16260 is connected to physical device <code>eth3</code> with an MTU of 1500 and that the effective MTU as a result of PMTU discovery has been automatically set to 1443. </p>
 <p> <code>ipsec0 -&gt; wvlan0 mtu=1400(16260) -&gt; 1500</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> shows that virtual device <code>ipsec0</code> with an MTU of 1400 is connected to physical device <code>wvlan0</code> with an MTU of 1500 and no PMTU packets have gotten far enough to bump down the effective MTU from its default of 16260. </p>
 <p> <code>ipsec3 -&gt; NULL mtu=0(0) -&gt; 0</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> shows that virtual device <code>ipsec3</code> is not connected to any physical device.</p>
 <h2>Files</h2>
 <p>/proc/net/ipsec_tncfg, /usr/local/bin/ipsec</p>

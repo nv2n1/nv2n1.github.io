@@ -31,7 +31,7 @@ or similar routines.
 @exception PAPI_ENOMEM 
  Insufficient memory to complete the operation. 
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>* int EventSet = PAPI_NULL;
 * if ( PAPI_create_eventset( &amp;EventSet ) != PAPI_OK )
 * handle_error( 1 );
@@ -42,9 +42,9 @@ or similar routines.
 <p><code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_add_event</code> </dd>
-<p>&nbsp;<wbr><code>PAPI_assign_eventset_component</code>&nbsp;<wbr> </p>
-<p>&nbsp;<wbr><code>PAPI_destroy_eventset</code>&nbsp;<wbr> </p>
-<p>&nbsp;<wbr><code>PAPI_cleanup_eventset</code>&nbsp;<wbr></dl>
+<p>&nbsp;<code>PAPI_assign_eventset_component</code>&nbsp; </p>
+<p>&nbsp;<code>PAPI_destroy_eventset</code>&nbsp; </p>
+<p>&nbsp;<code>PAPI_cleanup_eventset</code>&nbsp;</dl>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for PAPI from the source code.</p>
 </p>

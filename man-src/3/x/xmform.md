@@ -662,8 +662,7 @@ description: "XmForm — The Form widget class"
 </dd><dt><code>XmNbottomAttachment</code></dt>
 <dd>Specifies attachment of the bottom side of the child. It can have the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmATTACH_NONE</code></dt>
 <dd>Do not attach the bottom side of the child.</dd>
 <dt><code>XmATTACH_FORM</code></dt>
@@ -689,8 +688,7 @@ description: "XmForm — The Form widget class"
 <dt><code>XmNleftAttachment</code></dt>
 <dd>Specifies attachment of the near (left) side of the child. (Note that whether this resource actually applies to the left or right side of the child and its attachment depends on the value of the <code>XmNlayoutDirection</code> resource.) It can have the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmATTACH_NONE</code></dt>
 <dd>Do not attach the left side of the child. If <code>XmNrightAttachment</code> is also <code>XmATTACH_NONE</code>, this value is ignored and the child is given a default left attachment.</dd>
 <dt><code>XmATTACH_FORM</code></dt>
@@ -720,8 +718,7 @@ description: "XmForm — The Form widget class"
 <dt><code>XmNrightAttachment</code></dt>
 <dd>Specifies attachment of the far (right) side of the child. (Note that whether this resource actually applies to the left or right side of the child and its attachment depends on the value of the <code>XmNlayoutDirection</code> resource.) It can have the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmATTACH_NONE</code></dt>
 <dd>Do not attach the right side of the child.</dd>
 <dt><code>XmATTACH_FORM</code></dt>
@@ -748,8 +745,7 @@ description: "XmForm — The Form widget class"
 <dt><code>XmNtopAttachment</code></dt>
 <dd>Specifies attachment of the top side of the child. It can have following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmATTACH_NONE</code></dt>
 <dd>Do not attach the top side of the child. If the <code>XmNbottomAttachment</code> resource is also <code>XmATTACH_NONE</code>, this value is ignored and the child is given a default top attachment.</dd>
 <dt><code>XmATTACH_FORM</code></dt>

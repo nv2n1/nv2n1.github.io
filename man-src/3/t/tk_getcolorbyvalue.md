@@ -41,12 +41,9 @@ GC
 <dt><i>colorname</i></dt>
 <dd>Any of the valid textual names for a color defined in the server&#8217;s color database file, such as <code>red</code> or <code>PeachPuff</code>.</dd>
 <dt><code>#</code><i>RGB</i></dt>
-<dd>
-</dd><dt><code>#</code><i>RRGGBB</i></dt>
-<dd>
-</dd><dt><code>#</code><i>RRRGGGBBB</i></dt>
-<dd>
-</dd><dt><code>#</code><i>RRRRGGGGBBBB</i></dt>
+<dt><code>#</code><i>RRGGBB</i></dt>
+<dt><code>#</code><i>RRRGGGBBB</i></dt>
+<dt><code>#</code><i>RRRRGGGGBBBB</i></dt>
 <dd>A numeric specification of the red, green, and blue intensities to use to display the color. Each <i>R</i>, <i>G</i>, or <i>B</i> represents a single hexadecimal digit. The four forms permit colors to be specified with 4-bit, 8-bit, 12-bit or 16-bit values. When fewer than 16 bits are provided for each color, they represent the most significant bits of the color, while the lower unfilled bits will be repeatedly replicated from the available higher bits. For example, #3a7 is the same as #3333aaaa7777.</dd></dl>
 <p> <code>Tk_AllocColorFromObj</code> returns a pointer to an XColor structure; the structure indicates the exact intensities of the allocated color (which may differ slightly from those requested, depending on the limitations of the screen) and a pixel value that may be used to draw with the color in <i>tkwin</i>. If an error occurs in <code>Tk_AllocColorFromObj</code> (such as an unknown color name) then NULL is returned and an error message is stored in <i>interp</i>&#8216;s result if <i>interp</i> is not NULL. If the colormap for <i>tkwin</i> is full, <code>Tk_AllocColorFromObj</code> will use the closest existing color in the colormap. <code>Tk_AllocColorFromObj</code> caches information about the return value in <i>objPtr</i>, which speeds up future calls to procedures such as <code>Tk_AllocColorFromObj</code> and <code>Tk_GetColorFromObj</code>. </p>
 <p> <code>Tk_GetColor</code> is identical to <code>Tk_AllocColorFromObj</code> except that the description of the color is specified with a string instead of an object. This prevents <code>Tk_GetColor</code> from caching the return value, so <code>Tk_GetColor</code> is less efficient than <code>Tk_AllocColorFromObj</code>. </p>

@@ -13,8 +13,8 @@ description: "arm4_daemon – ARM 4 collection agent"
 <p> <code>arm4_daemon</code> <i>&#8211;help|-h</i><br/>
  <code>arm4_daemon</code> <i>&#8211;version|-V</i><br/>
  <code>arm4_daemon</code> [<i>&#8211;verbose|-v</i>] [<i>&#8211;debug|-d</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<i>&#8211;config|-C config_file</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<i>&#8211;stats|-s</i>]&nbsp;<wbr>[<i>&#8211;off|-o</i>]</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<i>&#8211;config|-C config_file</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<i>&#8211;stats|-s</i>]&nbsp;[<i>&#8211;off|-o</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>arm4_daemon</code> program collects <i>ARM 4</i> measurement data from the <i>ARM 4</i> libraries and saves the measurements in a local database. While there will normally be many instances of the instrumented applications, there will typically be only one instance of the <code>arm4_daemon</code> running at a time.</p>
 <h2>CONFIGURATION</h2>
@@ -23,19 +23,19 @@ description: "arm4_daemon – ARM 4 collection agent"
 <p> The <code>arm4_daemon</code> program uses the Berkeley database to store transaction information. Rather than a single file, this database uses separate files fore each database table. For simplicity, all database files are stored in a single directory. Therefore specifying a database or database archive location is really specifying the directory in which the files are stored. The default location for the database files is <i>/var/lib/arm4/data</i>. For backup files, a time stamped directory is created under <i>/var/lib/arm4/data/backup</i>. Each of these directories can be changed using the <i>arm4.conf</i> configuration file.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display the command line options</dd>
-<dt><code>-V</code>, <code>&#8211;Version</code></dt>
+<dt><code>-V</code>, <code>--Version</code></dt>
 <dd> display the program version and exit</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> output diagnostic information as the program is run. This may not be suitable when running in the background as a true daemon but can be useful for debugging.</dd>
-<dt><code>-C</code>, <code>&#8211;Config</code> <i>config_file</i></dt>
+<dt><code>-C</code>, <code>--Config</code> <i>config_file</i></dt>
 <dd> specifies a configuration file for this instance instead of using the default configuration file. The default configuration file <i>/etc/arm4.conf</i> is used if none is specified.</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> run the daemon as a foreground process. This is primarily used for debugging.</dd>
-<dt><code>-s</code>, <code>&#8211;stats</code></dt>
+<dt><code>-s</code>, <code>--stats</code></dt>
 <dd> periodically display statistics on the message queues and database processes.</dd>
-<dt><code>-o</code>, <code>&#8211;off</code></dt>
+<dt><code>-o</code>, <code>--off</code></dt>
 <dd> Start the agent as a &quot;null&quot; collector. Although the collector is active, no data is actually collected. This can be controlled using the <code>arm4_control</code> utility.</dd></dl>
 <h2>REPORTING BUGS</h2>
 <p> Report bugs at &lt;<a rel="nofollow" href="http://www.arm4.org">http://www.arm4.org</a>&gt;</p>

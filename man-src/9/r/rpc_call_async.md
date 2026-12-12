@@ -4,6 +4,7 @@ name: "rpc_call_async"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_call_async/"
+description: "rpc_call_async - Perform an asynchronous RPC call"
 ---
 
 rpc_call_async - Perform an asynchronous RPC call
@@ -15,7 +16,7 @@ rpc_call_async - Perform an asynchronous RPC call
 <h2>Arguments</h2>
 
 <i>clnt</i>
-<dl><dd></dd><dd>pointer to RPC client</dd></dl>
+<dl><dd>pointer to RPC client</dd></dl>
  
 
  <i>msg</i>

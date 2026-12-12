@@ -50,22 +50,22 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;j_1(1.2345) = 0.352106<br/>
-&nbsp;<wbr>&nbsp;(sin x)/x^2 &#8211; (cos x)/x = 0.352106</p>
+<p>&nbsp;&nbsp;j_1(1.2345) = 0.352106<br/>
+&nbsp;&nbsp;(sin x)/x^2 &#8211; (cos x)/x = 0.352106</p>
 <h2>External links</h2>
 <p>Weisstein,_Eric_W._&quot;Spherical_Bessel_Function_of_the_First_Kind.&quot; From MathWorld&#8211;A Wolfram Web Resource.</p>
 <h2>See also</h2>
 <p>cyl_bessel_j<br/>
 cyl_bessel_jf<br/>
 cyl_bessel_jl cylindrical Bessel functions (of the first kind)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 sph_neumann<br/>
 sph_neumannf<br/>
 sph_neumannl spherical Neumann functions<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i> </p>

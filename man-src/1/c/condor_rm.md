@@ -19,63 +19,51 @@ description: "condor_rm remove jobs from the HTCondor queue"
 <h2>Options</h2>
 <p> <code>-help</code></p>
 <dl>
-<dt>
-</dt><dd> Display usage information</dd>
+<dd> Display usage information</dd>
 </dl>
 <p> <code>-version</code></p>
 <dl>
-<dt>
-</dt><dd> Display version information</dd>
+<dd> Display version information</dd>
 </dl>
 <p> <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i></p>
 <dl>
-<dt>
-</dt><dd> Specify a pool by giving the central manager&#8217;s host name and an optional port number</dd>
+<dd> Specify a pool by giving the central manager&#8217;s host name and an optional port number</dd>
 </dl>
 <p> <code>-name </code> <i>scheddname</i></p>
 <dl>
-<dt>
-</dt><dd> Send the command to a machine identified by <i>scheddname</i></dd>
+<dd> Send the command to a machine identified by <i>scheddname</i></dd>
 </dl>
 <p> <code>-addr </code> <i>&lt;a.b.c.d:port&gt;</i></p>
 <dl>
-<dt>
-</dt><dd> Send the command to a machine located at <i>&lt;a.b.c.d:port&gt;</i></dd>
+<dd> Send the command to a machine located at <i>&lt;a.b.c.d:port&gt;</i></dd>
 </dl>
 <p> <code>-debug</code></p>
 <dl>
-<dt>
-</dt><dd> Causes debugging information to be sent to stderr , based on the value of the configuration variable TOOL_DEBUG</dd>
+<dd> Causes debugging information to be sent to stderr , based on the value of the configuration variable TOOL_DEBUG</dd>
 </dl>
 <p> <code>-forcex</code></p>
 <dl>
-<dt>
-</dt><dd> Force the immediate local removal of jobs in the &#8216;X&#8217; state (only affects jobs already being removed)</dd>
+<dd> Force the immediate local removal of jobs in the &#8216;X&#8217; state (only affects jobs already being removed)</dd>
 </dl>
 <p> <i>cluster</i></p>
 <dl>
-<dt>
-</dt><dd> Remove all jobs in the specified cluster</dd>
+<dd> Remove all jobs in the specified cluster</dd>
 </dl>
 <p> <i>cluster.process</i></p>
 <dl>
-<dt>
-</dt><dd> Remove the specific job in the cluster</dd>
+<dd> Remove the specific job in the cluster</dd>
 </dl>
 <p> <i>user</i></p>
 <dl>
-<dt>
-</dt><dd> Remove jobs belonging to specified user</dd>
+<dd> Remove jobs belonging to specified user</dd>
 </dl>
 <p> <code>-constraint </code> <i>expression</i></p>
 <dl>
-<dt>
-</dt><dd> Remove all jobs which match the job ClassAd expression constraint</dd>
+<dd> Remove all jobs which match the job ClassAd expression constraint</dd>
 </dl>
 <p> <code>-all</code></p>
 <dl>
-<dt>
-</dt><dd> Remove all the jobs in the queue</dd>
+<dd> Remove all the jobs in the queue</dd>
 </dl>
 <h2>General Remarks</h2>
 <p> Use the <i>-forcex</i> argument with caution, as it will remove jobs from the local queue immediately, but can orphan parts of the job that are running remotely and have not yet been stopped or removed. </p>

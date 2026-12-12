@@ -4,6 +4,7 @@ name: "xpp_blink"
 section: "8"
 letter: "x"
 url: "/docs/linux/man/8-xpp_blink/"
+description: "xpp_blink - Blink the leds of a specified XPD"
 ---
 
 xpp_blink - Blink the leds of a specified XPD

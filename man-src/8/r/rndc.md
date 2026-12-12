@@ -10,7 +10,7 @@ description: "rndc – name server control utility"
 <p>rndc &#8211; name server control utility</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>rndc</code> [<code>-b&nbsp;<wbr></code><i>source-address</i>] [<code>-c&nbsp;<wbr></code><i>config-file</i>] [<code>-k&nbsp;<wbr></code><i>key-file</i>] [<code>-s&nbsp;<wbr></code><i>server</i>] [<code>-p&nbsp;<wbr></code><i>port</i>] [<code>-V</code>] [<code>-y&nbsp;<wbr></code><i>key_id</i>] {command}</dt></dl>
+<dt> <code>rndc</code> [<code>-b&nbsp;</code><i>source-address</i>] [<code>-c&nbsp;</code><i>config-file</i>] [<code>-k&nbsp;</code><i>key-file</i>] [<code>-s&nbsp;</code><i>server</i>] [<code>-p&nbsp;</code><i>port</i>] [<code>-V</code>] [<code>-y&nbsp;</code><i>key_id</i>] {command}</dt></dl>
 <h2>Description</h2>
 <p><code>rndc</code></p>
 <dd>controls the operation of a name server. It supersedes the <code>ndc</code> utility that was provided in old BIND releases. If <code>rndc</code> is invoked with no command line options or arguments, it prints a short summary of the supported commands and the available options and their arguments. </dd>
@@ -144,7 +144,7 @@ description: "rndc – name server control utility"
 <p> <code>rndc signing -clear</code> can remove a single key (specified in the same format that <code>rndc signing -list</code> uses to display it), or all keys. In either case, only completed keys are removed; any record indicating that a key has not yet finished signing the zone will be retained. </p>
 <p> <code>rndc signing -nsec3param</code> sets the NSEC3 parameters for a zone. This is the only supported mechanism for using NSEC3 with <code>inline-signing</code> zones. Parameters are specified in the same format as an NSEC3PARAM resource record: hash algorithm, flags, iterations, and salt, in that order. </p>
 <p> Currently, the only defined value for hash algorithm is 1, representing SHA-1. The <code>flags</code> may be set to 0 or 1, depending on whether you wish to set the opt-out bit in the NSEC3 chain. <code>iterations</code> defines the number of additional times to apply the algorithm when generating an NSEC3 hash. The <code>salt</code> is a string of data expressed in hexidecimal, or a hyphen (`-&#8216;) if no salt is to be used. </p>
-<p> So, for example, to create an NSEC3 chain using the SHA-1 hash algorithm, no opt-out flag, 10 iterations, and a salt value of &quot;FFFF&quot;, use: <code>rndc signing -nsec3param 1 0 10 FFFF </code><i>zone</i>. To set the opt-out flag, 15 iterations, and no salt, use: <code>rndc signing -nsec3param 1 1 15 &#8211; </code><i>zone</i>. </p>
+<p> So, for example, to create an NSEC3 chain using the SHA-1 hash algorithm, no opt-out flag, 10 iterations, and a salt value of &quot;FFFF&quot;, use: <code>rndc signing -nsec3param 1 0 10 FFFF </code><i>zone</i>. To set the opt-out flag, 15 iterations, and no salt, use: <code>rndc signing -nsec3param 1 1 15 -- </code><i>zone</i>. </p>
 <p> <code>rndc signing -nsec3param none</code> removes an existing NSEC3 chain and replaces it with NSEC.</dl>
 <h2>Limitations</h2>
 <p>There is currently no way to provide the shared secret for a <code>key_id</code> without using the configuration file. </p>

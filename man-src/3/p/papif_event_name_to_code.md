@@ -14,7 +14,7 @@ description: "PAPIF_event_name_to_code –"
 <p><code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_event_name_to_code(&nbsp;<wbr>C_STRING EventName, C_INT EventCode, C_INT check&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_event_name_to_code(&nbsp;C_STRING EventName, C_INT EventCode, C_INT check&nbsp;)</code></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_event_name_to_code</code></dd></dl>

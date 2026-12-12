@@ -22,15 +22,12 @@ stg uncommit[--]&lt;patch - name - 1&gt;[&lt;patch - name - 2&gt;...] stg uncomm
 <h2>OPTIONS</h2>
 <p> -n NUMBER, &#8211;number NUMBER</p>
 <dl>
-<dt>
-</dt><dd> Uncommit the specified number of commits.</dd></dl>
+<dd> Uncommit the specified number of commits.</dd></dl>
 <p> -t TO, &#8211;to TO</p>
 <dl>
-<dt>
-</dt><dd> Uncommit to the specified commit.</dd></dl>
+<dd> Uncommit to the specified commit.</dd></dl>
 <p> -x, &#8211;exclusive</p>
 <dl>
-<dt>
-</dt><dd> Exclude the commit specified by the &#8211;to option.</dd></dl>
+<dd> Exclude the commit specified by the &#8211;to option.</dd></dl>
 <h2>STGIT</h2>
 <p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>

@@ -4,6 +4,7 @@ name: "bdev_write_page"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bdev_write_page/"
+description: "bdev_write_page - Start writing a page to a block device"
 ---
 
 bdev_write_page - Start writing a page to a block device
@@ -15,7 +16,7 @@ bdev_write_page - Start writing a page to a block device
 <h2>Arguments</h2>
 
 <i>bdev</i>
-<dl><dd></dd><dd>The device to write the page to</dd></dl>
+<dl><dd>The device to write the page to</dd></dl>
  
 
  <i>sector</i>

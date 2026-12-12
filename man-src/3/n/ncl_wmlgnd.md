@@ -4,6 +4,7 @@ name: "ncl_wmlgnd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_wmlgnd/"
+description: "WMLGND - plots weather map legends."
 ---
 
 WMLGND - plots weather map legends.
@@ -26,7 +27,7 @@ CALL WMLGND (X,Y,NTYPE,IROWS,ICOLS)
 </dt><dd>(Real, Input) - A Y coordinate (specified in world coordinates) of a point that specifies a position for the legend to be plotted.
 </dd><dt>NTYPE
 </dt><dd>(Integer, Input) - A character variable that indicates the desired kind of legend.
-</dd><dl><dd></dd><dl><dt>Legal values for NTYPE are:
+</dd><dl><dl><dt>Legal values for NTYPE are:
 </dt><dd>1 - Plot the legend for the weather types. There are six weather types: showers; T-storms; rain; flurries; snow; ice. The coordinate (X,Y) for this type specifies the lower left corner of the legend. 
  2 - Plot the legend for front types. There are three front types labeled: cold; warm; stationary. The (X,Y) coordinate for this legend specifies the lower right corner of the legend. 
  3 - Plot the explanatory legend. The (X,Y) coordinate for this legend specifies the bottom center of the legend.</dd></dl></dl><dt>IROWS

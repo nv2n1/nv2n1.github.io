@@ -14,8 +14,8 @@ description: "glutEstablishOverlay – Creates an overlay."
 <p>In openglut.h Ft void Fn glutEstablishOverlay void</p>
 <h2>Description</h2>
 <p>Creates an overlay associated with the Bf Li<br/>
-&nbsp;<wbr>current window Ef<br/>
-&nbsp;<wbr>. </p>
+&nbsp;current window Ef<br/>
+&nbsp;. </p>
 <h2>Caveats</h2>
 <p>Unimplemented. </p>
 <p> Old GLUT would terminate the program when an overlay was not possible. freeglut ignores the request; OpenGLUT ignores the request as well. </p>

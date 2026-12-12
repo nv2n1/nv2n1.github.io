@@ -14,7 +14,7 @@ description: "docker-context-export – Export a context to a tar or kubeconfig 
 <h2>DESCRIPTION</h2>
 <p> Export a context to a tar or kubeconfig file </p>
 <h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>&#8211;help</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>help for export</p>
-<p> <code>&#8211;kubeconfig</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Export as a kubeconfig file</p>
+<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for export</p>
+<p> <code>--kubeconfig</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Export as a kubeconfig file</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker-context/">docker-context</a>(1)</code> </p>

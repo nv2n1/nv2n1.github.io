@@ -4,6 +4,7 @@ name: "ncl_c_ftgetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftgetr/"
+description: "c_ftgetr - retrieve a float valued parameter"
 ---
 
 c_ftgetr - retrieve a float valued parameter

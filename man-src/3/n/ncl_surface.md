@@ -4,6 +4,7 @@ name: "ncl_surface"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_surface/"
+description: "Surface - A utility for drawing perspective picture of a function of two variables with hidden lines removed."
 ---
 
 Surface - A utility for drawing perspective picture of a function of two variables with hidden lines removed.

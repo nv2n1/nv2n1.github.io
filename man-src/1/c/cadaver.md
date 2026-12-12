@@ -101,21 +101,17 @@ description: "cadaver – A command-line WebDAV client for Unix."
 <p> The file <i>~/.netrc</i> may be used to automatically login to a server requiring authentication. The following tokens (separated by spaces, tabs or newlines) may be used: </p>
 <p> <code>machine</code> <i>host</i></p>
 <dl>
-<dt>
-</dt><dd> Identify a remote machine <i>host</i> which is compared with the hostname given on the command line or as an argument to the <code>open</code> command. Any subsequent tokens up to the end of file or the next <code>machine</code> or <code>default</code> token are associated with this entry.</dd></dl>
+<dd> Identify a remote machine <i>host</i> which is compared with the hostname given on the command line or as an argument to the <code>open</code> command. Any subsequent tokens up to the end of file or the next <code>machine</code> or <code>default</code> token are associated with this entry.</dd></dl>
 <p> <code>default</code></p>
 <dl>
-<dt>
-</dt><dd> This is equivalent to the <code>machine</code> token but matches any hostname. Only one <code>default</code> token may be used and it must be after all <code>machine</code> tokens.</dd></dl>
+<dd> This is equivalent to the <code>machine</code> token but matches any hostname. Only one <code>default</code> token may be used and it must be after all <code>machine</code> tokens.</dd></dl>
 <p> <code>login</code> <i>username</i></p>
 <dl>
-<dt>
-</dt><dd> Specifies the username to use when logging in to the remote machine.</dd></dl>
+<dd> Specifies the username to use when logging in to the remote machine.</dd></dl>
 <p> <code>password</code> <i>string</i><br/>
  <code>passwd</code> <i>string</i></p>
 <dl>
-<dt>
-</dt><dd> Specifies the password to use when logging in to the remote machine.</dd></dl>
+<dd> Specifies the password to use when logging in to the remote machine.</dd></dl>
 <p> Any other tokens (as described in <a href="/docs/linux/man/1-ftp/">ftp</a>(1)) are ignored.</p>
 <h2>EXAMPLES</h2>
 <dl>

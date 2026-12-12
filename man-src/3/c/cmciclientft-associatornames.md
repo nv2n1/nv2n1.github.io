@@ -12,19 +12,19 @@ description: "CMCICLientFT.associatorNames() – Enumerate ObjectPaths associate
 <pre><code>#include &lt;cmci.h&gt;</code>
 <code>CMPIEnumeration</code><i>*</i>
 <code>CMCIClientFT.associatorNames</code><i>(CMCIClient*</i><code>cl,</code>
-<br>
+<br/>
 <code>CMPIObjectPath*</code><i>op,</i>
-<br>
+<br/>
 <code>const</code><i>char</i><code>*assocClass,</code>
-<br>
+<br/>
 <code>const</code><i>char</i><code>*resultClass,</code>
-<br>
+<br/>
 <code>const</code><i>char</i><code>*role,</code>
-<br>
+<br/>
 <code>const</code><i>char</i><code>*resultRole,</code>
-<br>
+<br/>
 <code>CMPIStatus*</code><i>rc);</i>
-<br></pre>
+<br/></pre>
 <h2>Description</h2>
 <p>Enumerate ObjectPath references associated with the Instance defined by <i>op</i> reference. </p>
 <p> Arguments are the client object pointer <i>cl</i>, an ObjectPath object pointer <i>op</i> with the reference that contains namespace and classname components, <i>assocClass</i>, where if it&#8217;s not NULL is an association class name that is used to filter the returned set of ObjectPath objects by eliminating objects that aren&#8217;t associated to the source object by an instance of this class or one of its subclasses, <i>resultClass</i>, where if it&#8217;s not NULL is a valid class name that is used to filter the returned set of Objects by eliminating objects that aren&#8217;t an Instance of this Class or one of its subclasses, <i>role</i>, where if it&#8217;s not NULL is a valid property name that is used to filter the returned set of ObjectPath objects by eliminating objects that aren&#8217;t associated to the source object by an association where the source object plays the specified role, i.e. the name of the property in the association class that refers to the source object has to match the value of this parameter, <i>resultRole</i>, where if it&#8217;s not NULL is a valid property name that is used to filter the returned set of ObjectPath objects by eliminating objects that aren&#8217;t associated to the source object by an association where the returned object plays the specified role, i.e. the name of the property in the association class that refers to the returned object has to match the value of this parameter, <i>rc</i> which returns the operation status (suppressed when NULL). </p>

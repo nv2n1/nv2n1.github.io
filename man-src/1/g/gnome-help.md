@@ -5,6 +5,7 @@ name: "gnome-help"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gnome-help/"
+description: "yelp --- browse system documentation"
 ---
 
 yelp --- browse system documentation

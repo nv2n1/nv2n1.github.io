@@ -16,7 +16,7 @@ description: "yum-versionlock.conf(5)"
 <p><code><a href="/docs/linux/man/5-yum-versionlock-conf/">yum-versionlock.conf</a>(5)</code> utilizes configuration options in the form of</p>
 <dl>
 <dt>OPTION=VALUE</dt>
-<dd></dd></dl>
+</dl>
 <h2>Option</h2>
 <dl>
 <dt>follow_obsoletes</dt>
@@ -30,7 +30,7 @@ description: "yum-versionlock.conf(5)"
 <dd>Chitlesh Goorah &lt;chitlesh [at] fedoraproject.org&gt;<br/>
  James Antill &lt;james [at] fedoraproject.org&gt;</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-yum-versionlock/">yum-versionlock</a>(1)</code> </p>

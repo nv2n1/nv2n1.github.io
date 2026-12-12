@@ -17,23 +17,19 @@ description: "flatpak-document-info – Show information about exported files"
 <p> FILE can either be a file in the fuse filesystem at /run/user/$UID/doc/, or a file anywhere else.</p>
 <h2>OPTIONS</h2>
 <p> The following options are understood: </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show help options and exit.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;verbose</code></p>
+<dd> Show help options and exit.</dd></dl>
+<p> <code>-v</code>, <code>--verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Print debug information during command processing.</dd></dl>
-<p> <code>&#8211;ostree-verbose</code></p>
+<dd> Print debug information during command processing.</dd></dl>
+<p> <code>--ostree-verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Print OSTree debug information during command processing.</dd></dl>
+<dd> Print OSTree debug information during command processing.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> <code>$ flatpak document-info ~/Sources/gtk/gail-3.0.pc</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 id: dd32c34a
 path: /run/user/1000/doc/dd32c34a/gail-3.0.pc

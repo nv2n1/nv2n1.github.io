@@ -24,7 +24,7 @@ description: "stpcon.f –"
  norm(inv(A)), then the reciprocal of the condition number is
  computed as
  RCOND = 1 / ( norm(A) * norm(inv(A)) ).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>NORM</i> </dd>
@@ -65,7 +65,7 @@ description: "stpcon.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

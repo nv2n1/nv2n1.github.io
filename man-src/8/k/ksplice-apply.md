@@ -15,13 +15,13 @@ description: "ksplice-apply – Apply an on-disk Ksplice update to the running k
 <p> The update is required to have been generated for the running kernel&#8217;s version.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd>Applies the update with debugging output enabled. Recommended only for debugging.</dd>
-<dt><code>&#8211;debugfile=</code><i>filename</i></dt>
+<dt><code>--debugfile=</code><i>filename</i></dt>
 <dd>Sets the location where debugging output should be saved. Implies &#8211;debug.</dd>
-<dt><code>&#8211;partial</code></dt>
+<dt><code>--partial</code></dt>
 <dd>Applies the update only to those modules which are loaded. Any modules patched by the update that are not loaded are ignored (without this option, Ksplice aborts if any modules patched by the update are not loaded).</dd>
-<dt><code>&#8211;raw-errors</code></dt>
+<dt><code>--raw-errors</code></dt>
 <dd>Print only raw error information designed to be machine-readable on standard error (standard output is still intended to be human-readable). If <code>ksplice-apply</code> fails due to an error from the Ksplice kernel modules, the first line on standard error will be a Ksplice <code>abort code</code> (see the Ksplice source code for documentation on these codes). Further lines will vary depending on the abort code. If <code>ksplice-apply</code> fails for any other reason, it will output the line <tt>&quot;OTHER
 &quot;</tt>, followed by a human-readable failure message, to standard error.</dd></dl>
 <h2>See Also</h2>

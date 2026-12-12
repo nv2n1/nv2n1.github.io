@@ -4,6 +4,7 @@ name: "stdreference_wrappergetstdreference_wrapperoperatort"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdreference_wrappergetstdreference_wrapperoperatort/"
+description: "std::reference_wrapper<T>::get,std::reference_wrapper<T>::operatorT& - std::reference_wrapper<T>::get,std::reference_wrapper<T>::operatorT&"
 ---
 
 std::reference_wrapper&lt;T&gt;::get,std::reference_wrapper&lt;T&gt;::operatorT&amp; - std::reference_wrapper&lt;T&gt;::get,std::reference_wrapper&lt;T&gt;::operatorT&amp;
@@ -24,5 +25,5 @@ The stored reference.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;calls the stored function 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;calls the stored function 
 operator() <i>(public member function)</i> 

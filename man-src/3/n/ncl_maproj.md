@@ -4,6 +4,7 @@ name: "ncl_maproj"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_maproj/"
+description: "MAPROJ - Sets the map projection to be used."
 ---
 
 MAPROJ - Sets the map projection to be used. 
@@ -16,12 +17,12 @@ MAPROJ - Sets the map projection to be used.
 <h2>Description</h2><dl COMPACT><dt>JPRJ
 </dt><dd>(an input expression, of type CHARACTER) defines the desired projection type. All the possible values are two characters in length; these are the possibilities: 
 </dd><dl COMPACT><dd>The conic projection:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>'LC' -
+</dd><dl COMPACT><dl COMPACT><dt>'LC' -
 </dt><dd>Lambert conformal conic with two standard parallels.</dd></dl></dl>
  
 
  The azimuthal projections:
-<dl COMPACT><dd></dd><dl COMPACT><dt>'ST' -
+<dl COMPACT><dl COMPACT><dt>'ST' -
 </dt><dd>Stereographic.
 </dd><dt>'OR' -
 </dt><dd>Orthographic. The EZMAP parameter 'SA' will be zeroed. See the note below.
@@ -36,7 +37,7 @@ MAPROJ - Sets the map projection to be used.
  
 
  The cylindrical projections:
-<dl COMPACT><dd></dd><dl COMPACT><dt>'CE' -
+<dl COMPACT><dl COMPACT><dt>'CE' -
 </dt><dd>Cylindrical equidistant.
 </dd><dt>'ME' -
 </dt><dd>Mercator.
@@ -46,7 +47,7 @@ MAPROJ - Sets the map projection to be used.
 
  Note: The orthographic and satellite-view projections have the same internal identifier. The EZMAP parameter 'SA' determines which will be used. If a call to MAPROJ selecting one or the other is followed by a call to MAPSTR resetting 'SA', it may have the effect of causing the other to be used.</dl><dt>PLAT,PLON,ROTA
 </dt><dd>(input expressions, of type REAL) are angular quantities, in degrees. How they are used depends on the value of JPRJ, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If JPRJ is not equal to 'LC': PLAT and PLON define the latitude and longitude of the pole of the projection, the point on the globe which is to project to the origin of the u/v plane. PLAT must be between -90. and +90., inclusive, positive in the northern hemisphere, negative in the southern. PLON must be between -180. and +180., inclusive, positive to the east, and negative to the west, of Greenwich. ROTA is the angle between the v axis and north at the origin. It is taken to be positive if the angular movement from north to the v axis is counter-clockwise, negative otherwise. If the origin is at the north pole, &quot;north&quot; is considered to be in the direction of PLON+180. If the origin is at the south pole, &quot;north&quot; is considered to be in the direction of PLON. For the cylindrical projections, the axis of the projection is parallel to the v axis.
 </dd><dt>&bull;
 </dt><dd>If JPRJ is equal to 'LC': PLON defines the central meridian of the projection, and PLAT and ROTA define the two standard parallels. If PLAT and ROTA are equal, a simpler conic projection, with one standard parallel, is used.</dd></dl></dl>

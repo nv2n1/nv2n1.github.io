@@ -59,8 +59,7 @@ description: "man2html – format a manual page in html"
 <dd> Output an error page containing the given error message.</dd></dl>
 <p> The general form of a hyperlink generated for a man page reference is</p>
 <dl>
-<dt>
-</dt><dd> &lt;method:cgipath&gt;&lt;man2htmlpath&gt;&lt;separator&gt;&lt;manpage&gt;</dd></dl>
+<dd> &lt;method:cgipath&gt;&lt;man2htmlpath&gt;&lt;separator&gt;&lt;manpage&gt;</dd></dl>
 <p> with a default as shown above. The parts of this hyperlink are set using the various options.</p>
 <dl>
 <dt><code>-h</code></dt>
@@ -82,13 +81,11 @@ description: "man2html – format a manual page in html"
 <p> On a machine without running <code>httpd</code>, one can use <code>lynx</code> to browse the man pages, using the lynxcgi method. When some http daemon is running, lynx, or any other browser, can be used to browse the man pages, using the http method. The option -l (for `lynxcgi&#8217;) selects the former behaviour. With it, the default cgipath is <i>/usr/lib</i>. </p>
 <p> In general, a cgi script can be called by</p>
 <dl>
-<dt>
-</dt><dd> &lt;path_to_script&gt;/&lt;more_path&gt;?&lt;query&gt;</dd></dl>
+<dd> &lt;path_to_script&gt;/&lt;more_path&gt;?&lt;query&gt;</dd></dl>
 <p> and the environment variables PATH_INFO and QUERY_STRING will be set to &lt;more_path&gt; and &lt;query&gt;, respectively. Since lynxcgi does not handle the PATH_INFO part, we generate hyperlinks with `?&#8217; as a separator by default. The option -p (for `path&#8217;) selects &#8216;/&#8217; as a separator, while the option -q (for `query&#8217;) selects &#8216;?&#8217; as a separator. </p>
 <p> The option -H <i>host</i> will specify the host to use (instead of <i>localhost</i>). A cgi script could use</p>
 <dl>
-<dt>
-</dt><dd> man2html -H $SERVER_NAME</dd></dl>
+<dd> man2html -H $SERVER_NAME</dd></dl>
 <p> if the variable SERVER_NAME is set. This would allow your machine to act as a server and export man pages. </p>
 <h2>BUGS</h2>
 <p> There are many heuristics. The output will not always be perfect. The lynxcgi method will not work if lynx was compiled without selecting support for it. There may be problems with security. </p>

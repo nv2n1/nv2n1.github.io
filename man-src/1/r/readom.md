@@ -75,11 +75,11 @@ description: "readom – read or write data Compact Discs"
 <h2>EXAMPLES</h2>
 <p> For all examples below, it will be assumed that the drive is connected to the primary SCSI bus of the machine. The SCSI target id is set to 2. </p>
 <p> To read the complete media from a CD-ROM writing the data to the file <i>cdimage.raw</i>: </p>
-<p>&nbsp;<wbr>readom dev=2,0 f=cdimage.raw </p>
+<p>&nbsp;readom dev=2,0 f=cdimage.raw </p>
 <p> To read sectors from range 150 &#8230; 10000 from a CD-ROM writing the data to the file <i>cdimage.raw</i>: </p>
-<p>&nbsp;<wbr>readom dev=2,0 sectors=150-10000 f=cdimage.raw </p>
+<p>&nbsp;readom dev=2,0 sectors=150-10000 f=cdimage.raw </p>
 <p> To write the data from the file <i>cdimage.raw</i> (e.g. a filesystem image from <code>genisoimage</code>) to a DVD-RAM, call: </p>
-<p>&nbsp;<wbr>readom dev=2,0 -w f=cdimage.raw </p>
+<p>&nbsp;readom dev=2,0 -w f=cdimage.raw </p>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>RSH</code></dt>
@@ -95,8 +95,7 @@ description: "readom – read or write data Compact Discs"
 <h2>DIAGNOSTICS</h2>
 <p> A typical error message for a SCSI command looks like: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 readom: I/O error. test unit ready: scsi sendcmd: no error
 CDB:  00 20 00 00 00 00

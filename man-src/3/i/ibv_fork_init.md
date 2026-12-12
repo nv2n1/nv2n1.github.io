@@ -5,6 +5,7 @@ name: "ibv_fork_init"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_fork_init/"
+description: "ibv_fork_init - initialize libibverbs to support fork()"
 ---
 
 ibv_fork_init - initialize libibverbs to support fork() 
@@ -12,8 +13,7 @@ ibv_fork_init - initialize libibverbs to support fork()
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 int ibv_fork_init(void);
 </code></pre></dd></dl>

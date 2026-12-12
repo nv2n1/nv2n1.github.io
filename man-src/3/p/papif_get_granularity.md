@@ -14,7 +14,7 @@ description: "PAPIF_get_granularity –"
 <p><code>Fortran Prototype:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_get_granularity(&nbsp;<wbr>C_INT eventset, C_INT granularity, C_INT mode, C_INT check&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_get_granularity(&nbsp;C_INT eventset, C_INT granularity, C_INT mode, C_INT check&nbsp;)</code></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_get_opt</code></dd></dl>

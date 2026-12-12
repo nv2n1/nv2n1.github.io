@@ -15,7 +15,7 @@ description: "aio_read – asynchronous read"
 <p> Link with <i>-lrt</i>.</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>aio_read</code>() function queues the I/O request described by the buffer pointed to by <i>aiocbp</i>. This function is the asynchronous analog of <code><a href="/docs/linux/man/2-read/">read</a></code>(2). The arguments of the call </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;read(fd, buf, count) </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;read(fd, buf, count) </p>
 <p> correspond (in order) to the fields <i>aio_fildes</i>, <i>aio_buf</i>, and <i>aio_nbytes</i> of the structure pointed to by <i>aiocbp</i>. (See <code><a href="/docs/linux/man/7-aio/">aio</a></code>(7) for a description of the <i>aiocb</i> structure.) </p>
 <p> The data is read starting at the absolute position <i>aiocbp-&gt;aio_offset</i>, regardless of the file offset. After the call, the value of the file offset is unspecified. </p>
 <p> The &quot;asynchronous&quot; means that this call returns as soon as the request has been enqueued; the read may or may not have completed when the call returns. One tests for completion using <code><a href="/docs/linux/man/3-aio_error/">aio_error</a></code>(3). The return status of a completed I/O operation can be obtained by <code><a href="/docs/linux/man/3-aio_return/">aio_return</a></code>(3). Asynchronous notification of I/O completion can be obtained by setting <i>aiocbp-&gt;aio_sigevent</i> appropriately; see <code><a href="/docs/linux/man/7-sigevent/">sigevent</a></code>(7) for details. </p>

@@ -4,6 +4,7 @@ name: "eth_zero_addr"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-eth_zero_addr/"
+description: "eth_zero_addr - Assign zero address"
 ---
 
 eth_zero_addr - Assign zero address
@@ -15,7 +16,7 @@ eth_zero_addr - Assign zero address
 <h2>Arguments</h2>
 
 <i>addr</i>
-<dl><dd></dd><dd>Pointer to a six-byte array containing the Ethernet address</dd></dl>
+<dl><dd>Pointer to a six-byte array containing the Ethernet address</dd></dl>
 
 <h2>Description</h2>
 

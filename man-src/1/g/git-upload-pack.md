@@ -19,29 +19,23 @@ git - upload - pack[--[no - ] strict][--timeout = &lt;n&gt;][--stateless - rpc][
 <h2>OPTIONS</h2>
 <p> &#8211;[no-]strict</p>
 <dl>
-<dt>
-</dt><dd> Do not try &lt;directory&gt;/.git/ if &lt;directory&gt; is no Git directory.</dd></dl>
+<dd> Do not try &lt;directory&gt;/.git/ if &lt;directory&gt; is no Git directory.</dd></dl>
 <p> &#8211;timeout=&lt;n&gt;</p>
 <dl>
-<dt>
-</dt><dd> Interrupt transfer after &lt;n&gt; seconds of inactivity.</dd></dl>
+<dd> Interrupt transfer after &lt;n&gt; seconds of inactivity.</dd></dl>
 <p> &#8211;stateless-rpc</p>
 <dl>
-<dt>
-</dt><dd> Perform only a single read-write cycle with stdin and stdout. This fits with the HTTP POST request processing model where a program may read the request, write a response, and must exit.</dd></dl>
+<dd> Perform only a single read-write cycle with stdin and stdout. This fits with the HTTP POST request processing model where a program may read the request, write a response, and must exit.</dd></dl>
 <p> &#8211;http-backend-info-refs</p>
 <dl>
-<dt>
-</dt><dd> Used by <code><a href="/docs/linux/man/1-git-http-backend/">git-http-backend</a></code>(1) to serve up <code>$GIT_URL/info/refs?service=git-upload-pack</code> requests. See &quot;Smart Clients&quot; in m[blue]<code>the HTTP transfer protocols</code>m[][1] documentation and &quot;HTTP Transport&quot; in m[blue]<code>the Git Wire Protocol, Version 2</code>m[][2] documentation. Also understood by <code><a href="/docs/linux/man/1-git-receive-pack/">git-receive-pack</a></code>(1).</dd></dl>
+<dd> Used by <code><a href="/docs/linux/man/1-git-http-backend/">git-http-backend</a></code>(1) to serve up <code>$GIT_URL/info/refs?service=git-upload-pack</code> requests. See &quot;Smart Clients&quot; in m[blue]<code>the HTTP transfer protocols</code>m[][1] documentation and &quot;HTTP Transport&quot; in m[blue]<code>the Git Wire Protocol, Version 2</code>m[][2] documentation. Also understood by <code><a href="/docs/linux/man/1-git-receive-pack/">git-receive-pack</a></code>(1).</dd></dl>
 <p> &lt;directory&gt;</p>
 <dl>
-<dt>
-</dt><dd> The repository to sync from.</dd></dl>
+<dd> The repository to sync from.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> <code>GIT_PROTOCOL</code></p>
 <dl>
-<dt>
-</dt><dd> Internal variable used for handshaking the wire protocol. Server admins may need to configure some transports to allow this variable to be passed. See the discussion in <code><a href="/docs/linux/man/1-git/">git</a></code>(1).</dd></dl>
+<dd> Internal variable used for handshaking the wire protocol. Server admins may need to configure some transports to allow this variable to be passed. See the discussion in <code><a href="/docs/linux/man/1-git/">git</a></code>(1).</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/7-gitnamespaces/">gitnamespaces</a></code>(7)</p>
 <h2>GIT</h2>
@@ -51,11 +45,9 @@ git - upload - pack[--[no - ] strict][--timeout = &lt;n&gt;][--stateless - rpc][
 <dt> 1.</dt>
 <dd> the HTTP transfer protocols</dd>
 <dl>
-<dt>
-</dt><dd> file:///usr/share/doc/git/html/technical/http-protocol.html</dd></dl>
+<dd> file:///usr/share/doc/git/html/technical/http-protocol.html</dd></dl>
 <dt> 2.</dt>
 <dd> the Git Wire Protocol, Version 2</dd>
 <dl>
-<dt>
-</dt><dd> file:///usr/share/doc/git/html/technical/protocol-v2.html</dd></dl>
+<dd> file:///usr/share/doc/git/html/technical/protocol-v2.html</dd></dl>
 </dl>

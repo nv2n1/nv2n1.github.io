@@ -295,7 +295,7 @@ description: "perldebguts – Guts of Perl debugging"
 <p> The fields of interest which may appear in this line are </p>
 <dl>
 <dt>&quot;anchored&quot; <i></i><i>STRING</i><i></i> &quot;at&quot; <i></i><i>POS</i><i></i></dt>
-<dd>  </dd>
+
 <dt>&quot;floating&quot; <i></i><i>STRING</i><i></i> &quot;at&quot; <i></i><i>POS1..POS2</i><i></i></dt>
 <dd> <p> See above. </p>
  </dd>

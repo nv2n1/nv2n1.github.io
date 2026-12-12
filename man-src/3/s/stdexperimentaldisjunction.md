@@ -4,6 +4,7 @@ name: "stdexperimentaldisjunction"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentaldisjunction/"
+description: "std::experimental::disjunction - std::experimental::disjunction"
 ---
 
 std::experimental::disjunction - std::experimental::disjunction
@@ -38,11 +39,11 @@ constexpr bool disjunction_v = disjunction&lt;B...&gt;::value;
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;class...&gt; struct disjunction : std::false_type { }; 
-&nbsp;<wbr>&nbsp;template&lt;class B1&gt; struct disjunction&lt;B1&gt; : B1 { }; 
-&nbsp;<wbr>&nbsp;template&lt;class B1, class... Bn&gt; 
-&nbsp;<wbr>&nbsp;struct disjunction&lt;B1, Bn...&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: std::conditional_t&lt;bool(B1::value), B1, disjunction&lt;Bn...&gt;&gt; { };
+&nbsp;&nbsp;template&lt;class...&gt; struct disjunction : std::false_type { }; 
+&nbsp;&nbsp;template&lt;class B1&gt; struct disjunction&lt;B1&gt; : B1 { }; 
+&nbsp;&nbsp;template&lt;class B1, class... Bn&gt; 
+&nbsp;&nbsp;struct disjunction&lt;B1, Bn...&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: std::conditional_t&lt;bool(B1::value), B1, disjunction&lt;Bn...&gt;&gt; { };
 
 <h2>Notes</h2>
 
@@ -56,5 +57,5 @@ A specialization of disjunction does not necessarily inherit from of either std:
 <h2>See also</h2>
 
 disjunction variadic logical OR metafunction 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++17)</i> 

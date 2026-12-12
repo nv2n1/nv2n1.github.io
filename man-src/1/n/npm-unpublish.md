@@ -12,16 +12,14 @@ description: "npm-unpublish – Remove a package from the registry"
 <h3>Synopsis</h3>
 <h3>Unpublishing a single version of a package</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm unpublish [&lt;@scope&gt;/]&lt;pkg&gt;@&lt;version&gt;
 </pre>
 </dd></dl>
 <h3>Unpublishing an entire package</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm unpublish [&lt;@scope&gt;/]&lt;pkg&gt; --force
 </pre>

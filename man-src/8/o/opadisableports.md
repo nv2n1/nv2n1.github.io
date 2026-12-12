@@ -21,36 +21,32 @@ description: "opadisableports"
 <dd>File with list of local HFI ports used to access fabric(s) for operation. Default is /etc/sysconfig/opa/ports. </dd>
 <dt>-p <i>ports</i></dt>
 <dd>List of local HFI ports used to access fabric(s) for operation. Default is first active port. The first HFI in the system is 1. The first port on an HFI is 1. </dd>
-<dd></dd></dl>
+</dl>
 <p> <code>NOTE:</code> In this release, in multi-rail fabrics, this script does not work as expected when supplied with multiple egress ports. The script processes the entire input file against the first egress port specified, leaving no data to be applied against other egress ports. As a workaround, call the script once for each egress port. </p>
 <dl>
 <dd>Uses the format hfi:port :</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0:0 First active port in system. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0:y Port <i>y</i> within system. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>x:0 First active port on HFI <i>x</i>. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>x:y HFI <i>x</i>, port <i>y</i>. </dd>
 </dl>
 </dl>
 <dt>
-&nbsp;<wbr><i>reason</i>&nbsp;<wbr></dt>
+&nbsp;<i>reason</i>&nbsp;</dt>
 <dd>Optional text describing why ports are being disabled. If used, text is saved in the reason field of the output file. </dd>
 <dt>disable.csv</dt>
 <dd>Input file listing the links to disable. The list is of the form: NodeGUID;PortNum;NodeType;NodeDesc;NodeGUID;PortNum; NodeType;NodeDesc;Reason </dd>

@@ -74,4 +74,4 @@ SendToModule FvwmAnimate pop</pre>
 <dt><i>Kaj Groner</i> &lt;kajg [at] mindspring.com&gt;</dt>
 <dd>Twisty iconification, configuration file parsing, man page. </dd>
 <dt><i>Frank Scheelen</i> &lt;scheelen [at] worldonline.nl&gt;</dt>
-<dd></dd></dl>
+</dl>

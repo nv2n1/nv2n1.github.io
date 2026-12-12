@@ -20,7 +20,7 @@ description: "gnutls_x509_trust_list_deinit – API function"
 <dd> if non-zero it will deinitialize all the certificates and CRLs contained in the structure.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This function will deinitialize a trust list. Note that the<br/>
-&nbsp;<wbr><i>all</i>&nbsp;<wbr>flag should be typically non-zero unless you have specified your certificates using <code>gnutls_x509_trust_list_add_cas()</code> and you want to prevent them from being deinitialized by this function.</p>
+&nbsp;<i>all</i>&nbsp;flag should be typically non-zero unless you have specified your certificates using <code>gnutls_x509_trust_list_add_cas()</code> and you want to prevent them from being deinitialized by this function.</p>
 <h2>SINCE</h2>
 <p> 3.0.0</p>
 <h2>REPORTING BUGS</h2>

@@ -4,6 +4,7 @@ name: "ncl_stgeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_stgeti/"
+description: "STGETI - Gets the current value of an internal parameter of type INTEGER."
 ---
 
 STGETI - Gets the current value of an internal parameter of type INTEGER.

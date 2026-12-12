@@ -57,8 +57,7 @@ description: "locale – describes a locale definition file"
 <dt><i>postal_fmt</i></dt>
 <dd>followed by a string containing field descriptors that define the format used for postal addresses in the locale. The following field descriptors are recognized:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%n</dt>
 <dd>Person&#8217;s name, possibly constructed with the <code>LC_NAME</code> <i>name_fmt</i> keyword (since glibc 2.24).</dd>
 <dt>%a</dt>
@@ -262,8 +261,7 @@ description: "locale – describes a locale definition file"
 <dt><i>measurement</i></dt>
 <dd>followed by number identifying the standard used for measurement. The following values are recognized:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>1</code></dt>
 <dd>Metric.</dd>
 <dt><code>2</code></dt>
@@ -296,8 +294,7 @@ description: "locale – describes a locale definition file"
 <dt><i>p_cs_precedes</i></dt>
 <dd>followed by an integer that indicates the placement of <i>currency_symbol</i> for a nonnegative formatted monetary quantity:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0</code></dt>
 <dd>the symbol succeeds the value.</dd>
 <dt><code>1</code></dt>
@@ -306,8 +303,7 @@ description: "locale – describes a locale definition file"
 <dt><i>p_sep_by_space</i></dt>
 <dd>followed by an integer that indicates the separation of <i>currency_symbol</i>, the sign string, and the value for a nonnegative formatted monetary quantity. The following values are recognized:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0</code></dt>
 <dd>No space separates the currency symbol and the value.</dd>
 <dt><code>1</code></dt>
@@ -322,8 +318,7 @@ description: "locale – describes a locale definition file"
 <dt><i>p_sign_posn</i></dt>
 <dd>followed by an integer that indicates where the <i>positive_sign</i> should be placed for a nonnegative monetary quantity:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0</code></dt>
 <dd>Parentheses enclose the quantity and the <i>currency_symbol</i> or <i>int_curr_symbol</i>.</dd>
 <dt><code>1</code></dt>
@@ -357,8 +352,7 @@ description: "locale – describes a locale definition file"
 <dt><i>name_fmt</i></dt>
 <dd>followed by a string containing field descriptors that define the format used for names in the locale. The following field descriptors are recognized:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%f</dt>
 <dd>Family name(s).</dd>
 <dt>%F</dt>
@@ -425,8 +419,7 @@ description: "locale – describes a locale definition file"
 <dt><i>tel_int_fmt</i></dt>
 <dd>followed by a string that contains field descriptors that identify the format used to dial international numbers. The following field descriptors are recognized:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%a</dt>
 <dd>Area code without nationwide prefix (the prefix is often &quot;00&quot;).</dd>
 <dt>%A</dt>
@@ -478,7 +471,7 @@ description: "locale – describes a locale definition file"
 <p> The fields are to be defined as follows:</p>
 <dl>
 <dt><i>direction</i></dt>
-<dd>Either <code>+</code> or <code>&#8211;</code>. <code>+</code> means the years closer to <i>start_date</i> have lower numbers than years closer to <i>end_date</i>. <code>&#8211;</code> means the opposite.</dd>
+<dd>Either <code>+</code> or <code>--</code>. <code>+</code> means the years closer to <i>start_date</i> have lower numbers than years closer to <i>end_date</i>. <code>--</code> means the opposite.</dd>
 <dt><i>offset</i></dt>
 <dd>The number of the year closest to <i>start_date</i> in the era, corresponding to the <i>%Ey</i> descriptor (see <code><a href="/docs/linux/man/3-strptime/">strptime</a></code>(3)).</dd>
 <dt><i>start_date</i></dt>
@@ -507,8 +500,7 @@ description: "locale – describes a locale definition file"
 <dt><i>cal_direction</i></dt>
 <dd>followed by a number value that indicates the direction for the display of calendar dates, as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>1</code></dt>
 <dd>Left-right from top.</dd>
 <dt><code>2</code></dt>

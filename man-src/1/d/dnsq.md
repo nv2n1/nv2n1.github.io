@@ -5,22 +5,22 @@ name: "dnsq"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dnsq/"
+description: "dnsq [ OPTIONS ] <record-type> <domain-name> <name-server>"
 ---
 
 <dl>
 <dt><code>dnsq</code> [<code>OPTIONS</code>] &lt;record-type&gt; &lt;domain-name&gt; &lt;name-server&gt;</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> <code>dnsq</code> lets you query a DNS server for specific type of records about a given domain name. <code>dnsq</code> supports the following options: </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h &#8211;help</code></dt>
+<dt><code>-h --help</code></dt>
 <dd>
-&nbsp;<wbr>print this help</dd>
-<dt><code>-v &#8211;version</code></dt>
+&nbsp;print this help</dd>
+<dt><code>-v --version</code></dt>
 <dd>
-&nbsp;<wbr>print version information </dd>
+&nbsp;print version information </dd>
 </dl>
 <h2>RECORD TYPES</h2>
 <p> A record-type could be any of the following types </p>

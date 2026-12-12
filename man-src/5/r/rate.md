@@ -24,7 +24,7 @@ description: "/etc/isdn/rate.conf – rate and provider configuration"
 <dt><i>list</i></dt>
 <dd>:= <i>range</i>[<code>;</code><i>list</i>]</dd>
 <dt><i>range</i></dt>
-<dd>:= (<code>*</code>|<i>prov</i>|<i>prov</i><code>&#8211;</code>|<code>&#8211;</code><i>prov</i>|<i>prov</i><code>&#8211;</code>prov)[<code>!</code>|<code>~</code>]</dd>
+<dd>:= (<code>*</code>|<i>prov</i>|<i>prov</i><code>--</code>|<code>--</code><i>prov</i>|<i>prov</i><code>--</code>prov)[<code>!</code>|<code>~</code>]</dd>
 <dt><i>prov</i></dt>
 <dd>:= <i>pnum</i>[<code>,</code><i>var</i>]  Skipping applies to all providers that are matched by a given <i>range.</i> If <i>var</i> is missing, all providers with <i>pnum</i> are skipped. <code>*</code> matches all providers. Booked providers are not skipped unless <code>!</code> is given at end of the <i>range</i> or in front of the entire list where it applies to whole line. The <code>~</code> can be given alternatively to <code>!.</code> Providers that match such a <i>range</i> are not skipped under any circumstances. Space can occur anywhere in the line after <code>Q:.</code> Example:<br/>
  Q:*; 13,1~; 33-33,1~; 200-299!; 321-323! This skips all not booked providers except 13_1, 33_0, and 33_1. Additionally all providers with a <i>pnum</i> between 200 and 299 or 321 and 323 are skipped. </dd>

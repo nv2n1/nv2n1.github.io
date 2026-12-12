@@ -30,7 +30,7 @@ description: "opaverifyhosts Verifies basic node configuration and performance b
 <dt>-T <i>timelimit</i></dt>
 <dd>Time limit in seconds for host to complete tests. Default is 300 seconds (5 minutes). </dd>
 <dt>
-&nbsp;<wbr><i>test</i>&nbsp;<wbr></dt>
+&nbsp;<i>test</i>&nbsp;</dt>
 <dd>One or more specific tests to run. See /usr/lib/opa-ff/samples/hostverify.sh for a list of available tests. </dd>
 </dl>
 <h2>Examples</h2>

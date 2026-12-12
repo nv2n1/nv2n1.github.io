@@ -4,6 +4,7 @@ name: "ncl_kfmy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_kfmy/"
+description: "KFMY - Converts from fractional coordinates to metacode coordinates."
 ---
 
 KFMY - Converts from fractional coordinates to metacode coordinates.

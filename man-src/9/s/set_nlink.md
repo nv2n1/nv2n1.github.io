@@ -4,6 +4,7 @@ name: "set_nlink"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-set_nlink/"
+description: "set_nlink - directly set an inode's link count"
 ---
 
 set_nlink - directly set an inode's link count
@@ -15,7 +16,7 @@ set_nlink - directly set an inode's link count
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>inode</dd></dl>
+<dl><dd>inode</dd></dl>
  
 
  <i>nlink</i>

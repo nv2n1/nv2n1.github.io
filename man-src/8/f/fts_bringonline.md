@@ -4,6 +4,7 @@ name: "fts_bringonline"
 section: "8"
 letter: "f"
 url: "/docs/linux/man/8-fts_bringonline/"
+description: "fts_bringonline"
 ---
 
 fts_bringonline

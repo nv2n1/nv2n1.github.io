@@ -29,6 +29,5 @@ description: "trace-cmd-check-events – parse the event formats on local system
 <dt> 1.</dt>
 <dd> vnagarnaik [at] google.com</dd>
 <dl>
-<dt>
-</dt><dd> mailto:vnagarnaik [at] google.com</dd></dl>
+<dd> mailto:vnagarnaik [at] google.com</dd></dl>
 </dl>

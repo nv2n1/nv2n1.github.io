@@ -18,31 +18,31 @@ description: "inotifywatch – gather filesystem access statistics using inotify
 <p> Some diagnostic information will be output on standard error. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Output some helpful usage information. </dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Output some extra information on standard error during execution.</dd>
 <dt><code>@&lt;file&gt;</code></dt>
 <dd> When watching a directory tree recursively, exclude the specified file from being watched. The file must be specified with a relative or absolute path according to whether a relative or absolute path is given for watched directories. If a specific path is explicitly both included and excluded, it will always be watched. </dd>
 <p> <code>Note:</code> If you need to watch a directory or file whose name starts with @, give the absolute path.</p>
-<dt><code>&#8211;fromfile &lt;file&gt;</code></dt>
+<dt><code>--fromfile &lt;file&gt;</code></dt>
 <dd> Read filenames to watch or exclude from a file, one filename per line. If filenames begin with @ they are excluded as described above. If &lt;file&gt; is `-&#8216;, filenames are read from standard input. Use this option if you need to watch too many files to pass in as command line arguments.</dd>
-<dt><code>-z, &#8211;zero</code></dt>
+<dt><code>-z, --zero</code></dt>
 <dd> Output table rows and columns even if all elements are zero. By default, rows and columns are only output if they contain non-zero elements. Using this option when watching for every event on a lot of files can result in a <i>lot</i> of output! </dd>
-<dt><code>&#8211;exclude &lt;pattern&gt;</code></dt>
+<dt><code>--exclude &lt;pattern&gt;</code></dt>
 <dd> Do not process any events whose filename matches the specified POSIX extended regular expression, case sensitive. </dd>
-<dt><code>&#8211;excludei &lt;pattern&gt;</code></dt>
+<dt><code>--excludei &lt;pattern&gt;</code></dt>
 <dd> Do not process any events whose filename matches the specified POSIX extended regular expression, case insensitive. </dd>
-<dt><code>-r, &#8211;recursive</code></dt>
+<dt><code>-r, --recursive</code></dt>
 <dd> Watch all subdirectories of any directories passed as arguments. Watches will be set up recursively to an unlimited depth. Symbolic links are not traversed. If new directories are created within watched directories they will automatically be watched. </dd>
 <p> <code>Warning:</code> If you use this option while watching the root directory of a large tree, it may take quite a while until all inotify watches are established, and events will not be received in this time. Also, since one inotify watch will be established per subdirectory, it is possible that the maximum amount of inotify watches per user will be reached. The default maximum is 8192; it can be increased by writing to <code>/proc/sys/fs/inotify/max_user_watches</code>. </p>
-<dt><code>-t &lt;seconds&gt;, &#8211;timeout &lt;seconds&gt;</code></dt>
+<dt><code>-t &lt;seconds&gt;, --timeout &lt;seconds&gt;</code></dt>
 <dd> Listen only for the specified amount of seconds. If not specified, inotifywatch will gather statistics until receiving an interrupt signal by (for example) pressing CONTROL-C at the console. </dd>
-<dt><code>-e &lt;event&gt;, &#8211;event &lt;event&gt;</code></dt>
+<dt><code>-e &lt;event&gt;, --event &lt;event&gt;</code></dt>
 <dd> Listen for specific event(s) only. The events which can be listened for are listed in the <code>EVENTS</code> section. This option can be specified more than once. If omitted, all events are listened for. </dd>
-<dt><code>-a &lt;event&gt;, &#8211;ascending &lt;event&gt;</code></dt>
+<dt><code>-a &lt;event&gt;, --ascending &lt;event&gt;</code></dt>
 <dd> Sort output ascending by event counts for the specified event. Sortable events include `total&#8217; and all the events listed in the <code>EVENTS</code> section except `move&#8217; and `close&#8217; (you must use `moved_to&#8217;, `moved_from&#8217;, `close_write&#8217; or `close_nowrite&#8217; instead). The default is to sort descending by `total&#8217;. </dd>
-<dt><code>-d &lt;event&gt;, &#8211;descending &lt;event&gt;</code></dt>
+<dt><code>-d &lt;event&gt;, --descending &lt;event&gt;</code></dt>
 <dd> Sort output descending by event counts for the specified event. Sortable events include `total&#8217; and all the events listed in the <code>EVENTS</code> section except `move&#8217; and `close&#8217; (you must use `moved_to&#8217;, `moved_from&#8217;, `close_write&#8217; or `close_nowrite&#8217; instead). The default is to sort descending by `total&#8217;. </dd>
 </dl>
 <h2>EXIT STATUS</h2>

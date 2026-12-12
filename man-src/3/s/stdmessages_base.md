@@ -4,6 +4,7 @@ name: "stdmessages_base"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmessages_base/"
+description: "std::messages_base - std::messages_base"
 ---
 
 std::messages_base - std::messages_base
@@ -25,5 +26,5 @@ catalog was erroneously specified as int in C++11, this was corrected in LWG_iss
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;implements retrieval of strings from message catalogs 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;implements retrieval of strings from message catalogs 
 messages <i>(class template)</i> 

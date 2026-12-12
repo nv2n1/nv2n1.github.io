@@ -17,42 +17,42 @@ description: "jinfo – Configuration Info"
 </code></pre>
 <h2>PARAMETERS</h2>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>option </dt>
 <dd> <p> Options are mutually exclusive. Option, if used, should follow immediately after the command name. </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>pid </dt>
 <dd> <p> process id for which the configuration info is to be printed. The process must be a Java process. To get a list of Java processes running on a machine, <a href="/docs/linux/man/1-jps/">jps</a>(1) may be used. </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>executable </dt>
 <dd> <p> Java executable from which the core dump was produced. </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>core </dt>
 <dd> <p> core file for which the configuration info is to be printed. </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>remote-hostname-or-IP </dt>
 <dd> <p> remote debug server&#8217;s (see jsadebugd(1)) hostname or IP address. </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>server-id </dt>
 <dd> <p> optional unique id, if multiple debug servers are running on the same remote host. </p>
@@ -65,7 +65,7 @@ description: "jinfo – Configuration Info"
 <p> <code>For example, </code><code>set PATH=&lt;jdk&gt;\jre\bin\client;%PATH%</code> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&lt;no option&gt; </dt>
 <dd> <p> prints both command line flags as well as System properties name, value pairs. <br/>
@@ -100,7 +100,7 @@ description: "jinfo – Configuration Info"
 </dl>
 <h2>SEE ALSO</h2>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> <a href="/docs/linux/man/1-jps/">jps</a>(1) </p>
@@ -110,4 +110,4 @@ description: "jinfo – Configuration Info"
  </dd></dl>
 </dl>
 <p> <br/>
-&nbsp;<wbr> </p>
+&nbsp; </p>

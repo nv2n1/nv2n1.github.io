@@ -13,8 +13,7 @@ description: "futex_wait_queue_me – queue_me and wait for wakeup, timeout, or 
 <h2>Arguments</h2>
 <p><i>hb</i></p>
 <dl>
-<dd>
-</dd><dd>the futex hash bucket, must be locked by the caller</dd></dl>
+<dd>the futex hash bucket, must be locked by the caller</dd></dl>
 <p> <i>q</i></p>
 <dl>
 <dd>the futex_q to queue up on</dd></dl>

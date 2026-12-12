@@ -4,6 +4,7 @@ name: "snd_ctl_rename_id"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ctl_rename_id/"
+description: "snd_ctl_rename_id - replace the id of a control on the card"
 ---
 
 snd_ctl_rename_id - replace the id of a control on the card
@@ -15,7 +16,7 @@ snd_ctl_rename_id - replace the id of a control on the card
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>the card instance</dd></dl>
+<dl><dd>the card instance</dd></dl>
  
 
  <i>src_id</i>

@@ -5,6 +5,7 @@ name: "twinwave"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-twinwave/"
+description: "twinwave - Wraps multiple GTKWave sessions in one window or two synchronized windows"
 ---
 
 twinwave - Wraps multiple GTKWave sessions in one window or two synchronized windows

@@ -4,6 +4,7 @@ name: "resources"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-resources/"
+description: "resources - Additional resources The main QuantLib resource is the QuantLib web site ( http://quantlib.org ). Additional resources available from the above..."
 ---
 
 resources - Additional resources The main QuantLib resource is the QuantLib web site (

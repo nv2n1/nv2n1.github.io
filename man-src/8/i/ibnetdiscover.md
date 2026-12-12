@@ -13,27 +13,27 @@ description: "IBNETDISCOVER – discover InfiniBand topology"
 <h2>Description</h2>
 <p>ibnetdiscover performs IB subnet discovery and outputs a human readable topology file. GUIDs, node types, and port numbers are displayed as well as port LIDs and NodeDescriptions. All nodes (and links) are displayed (full topology). Optionally, this utility can be used to list the current connected nodes by nodetype. The output is printed to standard output unless a topology file is specified.</p>
 <h2>Options</h2>
-<p><code>-l, &#8211;list</code> List of connected nodes </p>
-<p> <code>-g, &#8211;grouping</code> Show grouping. Grouping correlates IB nodes by different vendor specific schemes. It may also show the switch external ports correspondence. </p>
-<p> <code>-H, &#8211;Hca_list</code> List of connected CAs </p>
-<p> <code>-S, &#8211;Switch_list</code> List of connected switches </p>
-<p> <code>-R, &#8211;Router_list</code> List of connected routers </p>
-<p> <code>-s, &#8211;show</code> Show progress information during discovery. </p>
-<p> <code>-f, &#8211;full</code> Show full information (ports&#8217; speed and width, vlcap) </p>
-<p> <code>-p, &#8211;ports</code> Obtain a ports report which is a list of connected ports with relevant information (like LID, portnum, GUID, width, speed, and NodeDescription). </p>
-<p> <code>-m, &#8211;max_hops</code> Report max hops discovered.</p>
+<p><code>-l, --list</code> List of connected nodes </p>
+<p> <code>-g, --grouping</code> Show grouping. Grouping correlates IB nodes by different vendor specific schemes. It may also show the switch external ports correspondence. </p>
+<p> <code>-H, --Hca_list</code> List of connected CAs </p>
+<p> <code>-S, --Switch_list</code> List of connected switches </p>
+<p> <code>-R, --Router_list</code> List of connected routers </p>
+<p> <code>-s, --show</code> Show progress information during discovery. </p>
+<p> <code>-f, --full</code> Show full information (ports&#8217; speed and width, vlcap) </p>
+<p> <code>-p, --ports</code> Obtain a ports report which is a list of connected ports with relevant information (like LID, portnum, GUID, width, speed, and NodeDescription). </p>
+<p> <code>-m, --max_hops</code> Report max hops discovered.</p>
 <dl>
-<dt><code>&#8211;outstanding_smps, -o &lt;val&gt;</code></dt>
+<dt><code>--outstanding_smps, -o &lt;val&gt;</code></dt>
 <dd>Specify the number of outstanding SMP&#8217;s which should be issued during the scan </dd>
 <p> Default: 2</dl>
 <h3>Cache File flags</h3>
-<p><code>&#8211;cache &lt;filename&gt;</code> Cache the ibnetdiscover network data in the specified filename. This cache may be used by other tools for later analysis. </p>
-<p> <code>&#8211;load-cache &lt;filename&gt;</code> Load and use the cached ibnetdiscover data stored in the specified filename. May be useful for outputting and learning about other fabrics or a previous state of a fabric. </p>
-<p> <code>&#8211;diff &lt;filename&gt;</code> Load cached ibnetdiscover data and do a diff comparison to the current network or another cache. A special diff output for ibnetdiscover output will be displayed showing differences between the old and current fabric. By default, the following are compared for differences: switches, channel adapters, routers, and port connections. </p>
-<p> <code>&#8211;diffcheck &lt;key(s)&gt;</code> Specify what diff checks should be done in the <code>&#8211;diff</code> option above. Comma separate multiple diff check key(s). The available diff checks are: <code>sw = switches</code>, <code>ca = channel adapters</code>, <code>router</code> = routers, <code>port</code> = port connections, <code>lid</code> = lids, <code>nodedesc</code> = node descriptions. Note that <code>port</code>, <code>lid</code>, and <code>nodedesc</code> are checked only for the node types that are specified (e.g. <code>sw</code>, <code>ca</code>, <code>router</code>). If <code>port</code> is specified alongside <code>lid</code> or <code>nodedesc</code>, remote port lids and node descriptions will also be compared.</p>
+<p><code>--cache &lt;filename&gt;</code> Cache the ibnetdiscover network data in the specified filename. This cache may be used by other tools for later analysis. </p>
+<p> <code>--load-cache &lt;filename&gt;</code> Load and use the cached ibnetdiscover data stored in the specified filename. May be useful for outputting and learning about other fabrics or a previous state of a fabric. </p>
+<p> <code>--diff &lt;filename&gt;</code> Load cached ibnetdiscover data and do a diff comparison to the current network or another cache. A special diff output for ibnetdiscover output will be displayed showing differences between the old and current fabric. By default, the following are compared for differences: switches, channel adapters, routers, and port connections. </p>
+<p> <code>--diffcheck &lt;key(s)&gt;</code> Specify what diff checks should be done in the <code>--diff</code> option above. Comma separate multiple diff check key(s). The available diff checks are: <code>sw = switches</code>, <code>ca = channel adapters</code>, <code>router</code> = routers, <code>port</code> = port connections, <code>lid</code> = lids, <code>nodedesc</code> = node descriptions. Note that <code>port</code>, <code>lid</code>, and <code>nodedesc</code> are checked only for the node types that are specified (e.g. <code>sw</code>, <code>ca</code>, <code>router</code>). If <code>port</code> is specified alongside <code>lid</code> or <code>nodedesc</code>, remote port lids and node descriptions will also be compared.</p>
 <h3>Port Selection flags</h3>
-<p><code>-C, &#8211;Ca &lt;ca_name&gt;</code> use the specified ca_name. </p>
-<p> <code>-P, &#8211;Port &lt;ca_port&gt;</code> use the specified ca_port.</p>
+<p><code>-C, --Ca &lt;ca_name&gt;</code> use the specified ca_name. </p>
+<p> <code>-P, --Port &lt;ca_port&gt;</code> use the specified ca_port.</p>
 <h3>Local port Selection</h3>
 <p>Multiple port/Multiple CA support: when no IB device or port is specified (see the &quot;local umad parameters&quot; below), the libibumad library selects the port to use by the following criteria:</p>
 <dl>
@@ -49,14 +49,14 @@ ibaddr -P 2 # use the second (active/up) port from the first available IB device
 ibaddr -C mthca0 -P 2 # use the specified port only.</pre>
 </dl>
 <h3>Configuration flags</h3>
-<p><code>&#8211;config, -z &lt;config_file&gt;</code> Specify alternate config file. Default: /etc/infiniband-diags/ibdiag.conf</p>
+<p><code>--config, -z &lt;config_file&gt;</code> Specify alternate config file. Default: /etc/infiniband-diags/ibdiag.conf</p>
 <dl>
-<dt><code>&#8211;outstanding_smps, -o &lt;val&gt;</code></dt>
+<dt><code>--outstanding_smps, -o &lt;val&gt;</code></dt>
 <dd>Specify the number of outstanding SMP&#8217;s which should be issued during the scan </dd>
 <p> Default: 2 </p>
-<p> <code>&#8211;node-name-map &lt;node-name-map&gt;</code> Specify a node name map. This file maps GUIDs to more user friendly names. See FILES section. </p>
-<p> <code>-t, &#8211;timeout &lt;timeout_ms&gt;</code> override the default timeout for the solicited mads.</p>
-<dt><code>-y, &#8211;m_key &lt;key&gt;</code></dt>
+<p> <code>--node-name-map &lt;node-name-map&gt;</code> Specify a node name map. This file maps GUIDs to more user friendly names. See FILES section. </p>
+<p> <code>-t, --timeout &lt;timeout_ms&gt;</code> override the default timeout for the solicited mads.</p>
+<dt><code>-y, --m_key &lt;key&gt;</code></dt>
 <dd>use the specified M_key for requests. If non-numeric value (like &#8216;x&#8217;) is specified then a value will be prompted for.</dd></dl>
 <h3>Debugging flags</h3>
 <dl>
@@ -64,10 +64,10 @@ ibaddr -C mthca0 -P 2 # use the specified port only.</pre>
 <dd>raise the IB debugging level. May be used several times (-ddd or -d -d -d).</dd>
 <dt><code>-e</code></dt>
 <dd>show send and receive errors (timeouts and others) </dd>
-<p> <code>-h, &#8211;help</code> show the usage message</p>
-<dt><code>-v, &#8211;verbose</code></dt>
+<p> <code>-h, --help</code> show the usage message</p>
+<dt><code>-v, --verbose</code></dt>
 <dd>increase the application verbosity level. May be used several times (-vv or -v -v -v) </dd>
-<p> <code>-V, &#8211;version</code> show the version info.</dl>
+<p> <code>-V, --version</code> show the version info.</dl>
 <h2>Files</h2>
 <h3>Config File</h3>
 <p>/etc/infiniband-diags/ibdiag.conf </p>

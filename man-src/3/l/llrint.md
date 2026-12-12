@@ -23,8 +23,7 @@ long long llrintl(long double x);
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> All functions shown above:</p>
 <dl>
-<dt>
-</dt><dd> _ISOC99_SOURCE || _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L</dd></dl>
+<dd> _ISOC99_SOURCE || _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> These functions round their argument to the nearest integer value, using the current rounding direction (see <code><a href="/docs/linux/man/3-fesetround/">fesetround</a></code>(3)). </p>
 <p> Note that unlike the <code><a href="/docs/linux/man/3-rint/">rint</a></code>(3) family of functions, the return type of these functions differs from that of their arguments.</p>

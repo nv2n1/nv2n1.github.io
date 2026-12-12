@@ -13,8 +13,7 @@ description: "find_min_pfn_with_active_regions – Find the minimum PFN register
 <h2>Arguments</h2>
 <p><i>void</i></p>
 <dl>
-<dd>
-</dd><dd>no arguments</dd></dl>
+<dd>no arguments</dd></dl>
 <h2>Description</h2>
 <p>It returns the minimum PFN based on information provided via <code>memblock_set_node</code>.</p>
 <h2>Copyright</h2>

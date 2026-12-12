@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-sync_server/"
 description: "sync_server – server side of the synchronization (replication) engine"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>sync_server &#8211; server side of the synchronization (replication) engine</p>
 <h2>Synopsis</h2>
@@ -24,7 +24,7 @@ description: "sync_server – server side of the synchronization (replication) e
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-sync_client/">sync_client</a>(8)</code></p>
 <h2>Authors</h2>

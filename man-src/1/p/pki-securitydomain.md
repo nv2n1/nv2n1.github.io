@@ -19,16 +19,14 @@ pki[CLI options] securitydomain
 <p> The <code>pki-securitydomain</code> commands provide command-line interfaces to manage the security domain. </p>
 <p> <code>pki</code> [CLI options] <code>securitydomain</code></p>
 <dl>
-<dt>
-</dt><dd> This command is to list available security domain commands.</dd></dl>
+<dd> This command is to list available security domain commands.</dd></dl>
 <p> <code>pki</code> [CLI options] <code>securitydomain-show</code> [command options]</p>
 <dl>
-<dt>
-</dt><dd> This command is to show the contents of the security domain.</dd></dl>
+<dd> This command is to show the contents of the security domain.</dd></dl>
 <h2>OPTIONS</h2>
 <p> The CLI options are described in <code><a href="/docs/linux/man/1-pki/">pki</a></code>(1). </p>
 <h2>OPERATIONS</h2>
-<p> To view available security domain commands, type <code>pki securitydomain</code>. To view each command&#8217;s usage, type <code> pki securitydomain-&lt;command&gt; &#8211;help</code>. </p>
+<p> To view available security domain commands, type <code>pki securitydomain</code>. To view each command&#8217;s usage, type <code> pki securitydomain-&lt;command&gt; --help</code>. </p>
 <p> To show the contents of the security domain: </p>
 <p> <code>pki &lt;security domain admin authentication&gt; securitydomain-show</code> </p>
 <h2>AUTHORS</h2>

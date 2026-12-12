@@ -5,6 +5,7 @@ name: "stdpods"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-stdpods/"
+description: "stdpods - print out the paths to the modules that came with Perl"
 ---
 
 stdpods - print out the paths to the modules that came with Perl 

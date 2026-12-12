@@ -24,19 +24,17 @@ description: "slocal – asynchronously filter and deliver new mail"
 <p> The <code>-verbose</code> switch causes <code>slocal</code> to give information on stdout about its progress. The <code>-debug</code> switch produces more verbose debugging output on stderr. These flags are useful when creating and debugging your &#8220;<i>.maildelivery</i>&#8221; file, as they allow you to see the decisions and actions that <code>slocal</code> is taking, as well as check for syntax errors in your &#8220;<i>.maildelivery</i>&#8221; file.</p>
 <h3>Message Transfer Agents</h3>
 <p> Most modern MTAs including <code>sendmail</code>, <code>postfix</code> and <code>exim</code> support a .forward file for directing incoming mail. You should include the line </p>
-<p> <center> &#8220;|&nbsp;<wbr>/usr/libexec/nmh/slocal -user username&#8221;<br/>
+<p> <center> &#8220;|&nbsp;/usr/libexec/nmh/slocal -user username&#8221;<br/>
  </center> </p>
 <p> in your .forward file in your home directory. This will cause your MTA to invoke <code>slocal</code> on your behalf when a message arrives.</p>
 <h3>The Maildelivery File</h3>
 <p> The &#8220;<i>.maildelivery</i>&#8221; file controls how <code>slocal</code> filters and delivers incoming mail. Each line of this file consists of five fields, separated by whitespace or comma. Since double-quotes are honored, these characters may be included in a single argument by enclosing the entire argument in double-quotes. A double-quote can be included by preceding it with a backslash. Lines beginning with `#&#8217; and blank lines are ignored. </p>
 <p> The format of each line in the &#8220;<i>.maildelivery</i>&#8221; file is: </p>
 <dl>
-<dt>
-</dt><dd> <code>header<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>pattern<tt>&nbsp;<wbr></tt>action<tt>&nbsp;<wbr>&nbsp;<wbr></tt>result<tt>&nbsp;<wbr>&nbsp;<wbr></tt>string</code></dd></dl>
+<dd> <code>header<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>pattern<tt>&nbsp;</tt>action<tt>&nbsp;&nbsp;</tt>result<tt>&nbsp;&nbsp;</tt>string</code></dd></dl>
 <p> <code>header</code>:</p>
 <dl>
-<dt>
-</dt><dd> The name of a header field (such as To, Cc, or From) that is to<br/>
+<dd> The name of a header field (such as To, Cc, or From) that is to<br/>
  be searched for a pattern. This is any field in the headers of the message that might be present. </dd>
 <p> The following special fields are also defined:</p>
 <dl>
@@ -51,12 +49,10 @@ description: "slocal – asynchronously filter and deliver new mail"
 </dl>
 <p> <code>pattern</code>:</p>
 <dl>
-<dt>
-</dt><dd> The sequence of characters to match in the specified header field. Matching is case-insensitive, but does not use regular expressions.</dd></dl>
+<dd> The sequence of characters to match in the specified header field. Matching is case-insensitive, but does not use regular expressions.</dd></dl>
 <p> <code>action</code>:</p>
 <dl>
-<dt>
-</dt><dd> The action to take to deliver the message. When a message is delivered, a &#8220;Delivery-Date: date&#8221; header is added which indicates the date and time that message was delivered.</dd>
+<dd> The action to take to deliver the message. When a message is delivered, a &#8220;Delivery-Date: date&#8221; header is added which indicates the date and time that message was delivered.</dd>
 <dl>
 <dt><i>destroy</i></dt>
 <dd> This action always succeeds.</dd>
@@ -86,8 +82,7 @@ description: "slocal – asynchronously filter and deliver new mail"
 </dl>
 <p> <code>result</code>:</p>
 <dl>
-<dt>
-</dt><dd> Indicates how the action should be performed:</dd>
+<dd> Indicates how the action should be performed:</dd>
 <dl>
 <dt><i>A</i></dt>
 <dd> Perform the action. If the action succeeds, then the message is considered delivered.</dd>

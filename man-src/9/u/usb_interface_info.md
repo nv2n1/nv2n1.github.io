@@ -14,8 +14,7 @@ description: "USB_INTERFACE_INFO – macro used to describe a class of usb inter
 <h2>Arguments</h2>
 <p><i>cl</i></p>
 <dl>
-<dd>
-</dd><dd>bInterfaceClass value</dd></dl>
+<dd>bInterfaceClass value</dd></dl>
 <p> <i>sc</i></p>
 <dl>
 <dd>bInterfaceSubClass value</dd></dl>

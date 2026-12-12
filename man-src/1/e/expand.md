@@ -10,21 +10,21 @@ description: "expand – convert tabs to spaces"
 
 <p> expand &#8211; convert tabs to spaces </p>
 <h2>SYNOPSIS</h2>
-<p> <code>expand</code> [<i>,OPTION/</i>]&#8230; [<i>,FILE/</i>]&#8230;</p>
+<p> <code>expand</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Convert tabs in each FILE to spaces, writing to standard output. </p>
 <p> With no FILE, or when FILE is -, read standard input. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-i</code>, <code>&#8211;initial</code></dt>
+<dt><code>-i</code>, <code>--initial</code></dt>
 <dd> do not convert tabs after non blanks</dd>
-<dt><code>-t</code>, <code>&#8211;tabs</code>=<i>,N/</i></dt>
+<dt><code>-t</code>, <code>--tabs</code>=<i>N</i></dt>
 <dd> have tabs N characters apart, not 8</dd>
-<dt><code>-t</code>, <code>&#8211;tabs</code>=<i>,LIST/</i></dt>
+<dt><code>-t</code>, <code>--tabs</code>=<i>LIST</i></dt>
 <dd> use comma separated list of tab positions The last specified position can be prefixed with &#8216;/&#8217; to specify a tab size to use after the last explicitly specified tab stop. Also a prefix of &#8216;+&#8217; can be used to align remaining tab stops relative to the last specified tab stop instead of the first column</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by David MacKenzie.</p>

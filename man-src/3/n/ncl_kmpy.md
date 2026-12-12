@@ -4,6 +4,7 @@ name: "ncl_kmpy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_kmpy/"
+description: "KMPY - Converts from metacode coordinates to plotter address unit coordinates."
 ---
 
 KMPY - Converts from metacode coordinates to plotter address unit coordinates.

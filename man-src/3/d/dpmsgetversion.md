@@ -17,13 +17,12 @@ description: "DPMSGetVersion – returns the version of the DPMS extension imple
 </dd><dd>int *<i>major_version</i>,
 </dd><dd>int *<i>minor_version</i>
 );
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dd></dl></pre>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dd></dl></pre>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>display</i></dt>
-<dd>
-</dd><dd>Specifies the connection to the X server</dd>
+<dd>Specifies the connection to the X server</dd>
 <dt><i>major_version</i></dt>
 <dd>Specifies the return location for the extension major version</dd>
 <dt><i>minor_version</i></dt>

@@ -13,8 +13,7 @@ description: "fc_block_scsi_eh – Block SCSI eh thread for blocked fc_rport"
 <h2>Arguments</h2>
 <p><i>cmnd</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI command that scsi_eh is trying to recover</dd></dl>
+<dd>SCSI command that scsi_eh is trying to recover</dd></dl>
 <h2>Description</h2>
 <p>This routine can be called from a FC LLD scsi_eh callback. It blocks the scsi_eh thread until the fc_rport leaves the FC_PORTSTATE_BLOCKED, or the fast_io_fail_tmo fires. This is necessary to avoid the scsi_eh failing recovery actions for blocked rports which would lead to offlined SCSI devices.</p>
 <h2>Return</h2>

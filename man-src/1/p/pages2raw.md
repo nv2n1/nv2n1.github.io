@@ -12,4 +12,4 @@ description: "pages2raw – debug the conversion library"
 <h2>SYNOPSIS</h2>
 <p> <code>pages2raw</code> [<i>OPTION</i>] <i>&lt;Pages Document&gt; | &lt;Pages Directory&gt;</i></p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;callgraph</code> Display the call graph nesting level <code>&#8211;help</code> Shows this help message <code>&#8211;version</code> Output pages2raw version </p>
+<p> <code>--callgraph</code> Display the call graph nesting level <code>--help</code> Shows this help message <code>--version</code> Output pages2raw version </p>

@@ -4,6 +4,7 @@ name: "ncl_gclwk"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gclwk/"
+description: "GCLWK (Close workstation) - closes a workstation."
 ---
 
 GCLWK (Close workstation) - closes a workstation.

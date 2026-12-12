@@ -4,6 +4,7 @@ name: "skb_gso_network_seglen"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_gso_network_seglen/"
+description: "skb_gso_network_seglen - Return length of individual segments of a gso packet"
 ---
 
 skb_gso_network_seglen - Return length of individual segments of a gso packet
@@ -15,7 +16,7 @@ skb_gso_network_seglen - Return length of individual segments of a gso packet
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>GSO skb</dd></dl>
+<dl><dd>GSO skb</dd></dl>
 
 <h2>Description</h2>
 

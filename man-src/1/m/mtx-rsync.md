@@ -10,16 +10,16 @@ description: "mtx-rsync – Rsync Helpers"
 
 <p>&nbsp;mtx-rsync &#8211; Rsync Helpers </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script rsync [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script rsync [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>Rsync Helpers</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;job</code></dt>
+<dt><code>--job</code></dt>
 <dd> use given file as specification</dd>
-<dt><code>&#8211;dryrun</code></dt>
+<dt><code>--dryrun</code></dt>
 <dd> show what would happen</dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd> force run</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

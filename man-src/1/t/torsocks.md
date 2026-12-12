@@ -19,26 +19,26 @@ description: "torsocks — Shell wrapper to simplify the use of the"
 <p> For further information on configuration, see <code><a href="/docs/linux/man/5-torsocks-conf/">torsocks.conf</a>(5).</code> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of possible options and commands.</dd>
-<dt><code>&#8211;shell</code></dt>
+<dt><code>--shell</code></dt>
 <dd> Create a new shell with LD_PRELOAD including <code><a href="/docs/linux/man/8-torsocks/">torsocks</a>(8)</code>.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version.</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> Set username for the SOCKS5 authentication. Use for circuit isolation in Tor. Note that you MUST have a password set either by the command line, environment variable or configuration file (<a href="/docs/linux/man/5-torsocks-conf/">torsocks.conf</a>(5).</dd>
-<dt><code>-p, &#8211;pass</code></dt>
+<dt><code>-p, --pass</code></dt>
 <dd> Set password for the SOCKS5 authentication. Use for circuit isolation in Tor. Note that you MUST have a username set either by the command line, environment variable or configuration file (<a href="/docs/linux/man/5-torsocks-conf/">torsocks.conf</a>(5)).</dd>
-<dt><code>-i, &#8211;isolate</code></dt>
+<dt><code>-i, --isolate</code></dt>
 <dd> Automatic tor isolation. Set the username and password for the SOCKS5 authentication method to a PID/current time based value automatically. Username and Password MUST NOT be set.</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> Activate the debug mode. Output will be written on stderr.</dd>
 <dt><code>on | off</code></dt>
 <dd> This option adds or removes <code><a href="/docs/linux/man/8-torsocks/">torsocks</a>(8)</code> from the LD_PRELOAD environment variable for the current shell. If you want to use this option, you HAVE to source torsocks from your shell. </dd>
 <pre>
 Add the torsocks library to LD_PRELOAD
 $ . torsocks on
-<br>
+<br/>
 Remove the torsocks library from LD_PRELOAD
 $ . torsocks off
 </pre>

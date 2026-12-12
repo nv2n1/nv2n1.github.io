@@ -17,11 +17,11 @@ description: "wodim – write data to optical disk media"
 <p> <code>wodim</code> is used to record data or audio Compact Discs on an Orange Book CD-Recorder or to write DVD media on a DVD-Recorder. </p>
 <p> The <i>device</i> is the device file or label offered by the operating system to access the recorder with SCSI GENERIC (sg) interface. Note that some operating systems may provide separate device nodes for block-oriented and sg access. For example, on older <i>Linux</i> systems, the sg access was available through <i>/dev/sg&#8230;</i> files while the block oriented access was done through associated (but not identical) <i>/dev/hd&#8230;</i> and <i>/dev/sr&#8230;</i> (or <i>/dev/scd&#8230;</i> ) files. </p>
 <p> In any case, the user running <code>wodim</code> needs read and write access to the particular device file on a Linux system. It is recommended to be root or install the application as suid-root, because certain versions of Linux (kernel) limit the set of SCSI commands allowed for non-root users. Even if usage without root identity is possible in many cases, some device drivers still may fail, show unexplainable problems and generally the problems become harder to debug. The risk for buffer-underruns is also increased. See the <i>PROCESS SCHEDULING PRIORITY</i> section below for more details. </p>
-<p> There is an alternative way of specifying the device, using the traditional SCSI descriptions in form of <i>devicetype:bus/target/lun</i> specification. However, the success of this method is not guaranteed since it requires an adaptation scheme for your architecture, and the numbers may vary depending on the hardware-internal numbering or on the order of hot-plug device detection. If your operating system does not provide a sufficient framework for keeping this numbers persistent, don&#8217;t rely on them. See <code>-scanbus</code> and <code>&#8211;devices</code> options below for details. </p>
+<p> There is an alternative way of specifying the device, using the traditional SCSI descriptions in form of <i>devicetype:bus/target/lun</i> specification. However, the success of this method is not guaranteed since it requires an adaptation scheme for your architecture, and the numbers may vary depending on the hardware-internal numbering or on the order of hot-plug device detection. If your operating system does not provide a sufficient framework for keeping this numbers persistent, don&#8217;t rely on them. See <code>-scanbus</code> and <code>--devices</code> options below for details. </p>
 <p> There are emulated SCSI compatible device systems, using the SCSI protocols transported over various hardware/media types. The most known examples is ATAPI (&quot;IDE burners&quot;) or USB storage (&quot;external USB case&quot;). If the pseudo-SCSI b/t/l device address specification is used instead of the native one, you need to prepend the &quot;devicetype:&quot; description to the emulated &quot;bus/target/lun&quot; device address. </p>
 <p> If a file /etc/wodim.conf exists, the parameter to the <code>dev=</code> option may also be a drive name label in that file (see FILES section). </p>
 <p> As a special exception, the device specification can be <i>-1</i> or just omitted, which invokes automatic guessing of an appropriate device for the selected operation. However, this guessing is not available everywhere and is not reliable; it is only available for the user&#8217;s convenience in simple environments. </p>
-<p> In <i>Track At Once </i> mode, each <i>track</i> corresponds to a single file that contains the prepared data for that track. If the argument is `<code>&#8211;</code>&#8216;, standard input is used for that track. Only one track may be taken from <i>stdin</i>. In the other write modes, the direct file to track relation may not be implemented. In <code>-clone</code> mode, a single file contains all data for the whole disk. To allow DVD writing on platforms that do not implement large file support, <code>wodim</code> concatenates all file arguments to a single track when writing to DVD media. </p>
+<p> In <i>Track At Once </i> mode, each <i>track</i> corresponds to a single file that contains the prepared data for that track. If the argument is `<code>--</code>&#8216;, standard input is used for that track. Only one track may be taken from <i>stdin</i>. In the other write modes, the direct file to track relation may not be implemented. In <code>-clone</code> mode, a single file contains all data for the whole disk. To allow DVD writing on platforms that do not implement large file support, <code>wodim</code> concatenates all file arguments to a single track when writing to DVD media. </p>
 <h2>PROCESS SCHEDULING PRIORITY</h2>
 <p> Wodim tries to get higher process priority using different methods. This is important because the burn process is usually a realtime task, no long delays should occur while transmitting fresh data to the recorder. This is especially important on systems with insufficient RAM where swapping can create delays of many seconds. </p>
 <p> A possible workaround on underpowered systems is the use of the burnfree or similar feature, allowing the recorder to resume. </p>
@@ -57,8 +57,7 @@ description: "wodim – write data to optical disk media"
 <dt><code>-clone</code></dt>
 <dd> Tells <code>wodim</code> to handle images created by <i>readom -clone</i>. The <code>-clone</code> may only be used in conjunction with with the <code>-raw96r</code> or with the <code>-raw16</code> option. Using <code>-clone</code> together with <code>-raw96r</code> is preferred as it allows to write all subchannel data. The option <code>-raw16</code> should only be used with drives that do not support to write in <code>-raw96r</code> mode.</dd>
 <dt><code>-dao</code></dt>
-<dd>
-</dd><dt><code>-sao</code></dt>
+<dt><code>-sao</code></dt>
 <dd> Set <code>SAO (Session At Once)</code> mode which is usually called <code>Disk At Once </code>mode. This currently only works with MMC drives that support <code>Session At Once</code> mode. Note that wodim needs to know the size of each track in advance for this mode (see the <code>genisoimage -print-size</code> option and the <i>EXAMPLES</i> section for more information).</dd>
 <dt><code>-tao</code></dt>
 <dd> Set <code>TAO (Track At Once) writing mode.</code> This is the default write mode in previous <code>wodim</code> versions. With most drives, this write mode is required for multi session recording.</dd>
@@ -142,8 +141,7 @@ description: "wodim – write data to optical disk media"
 <dt><code>driver=</code><i>name</i></dt>
 <dd> Allows the user to manually select a driver for the device. The reason for the existence of the <code>driver=</code><i>name</i> option is to allow users to use <code>wodim</code> with drives that are similar to supported drives but not known directly by <code>wodim</code>. All drives made after 1997 should be MMC standard compliant and thus supported by one of the MMC drivers. It is most unlikely that <code>wodim</code> is unable to find the right driver automatically. Use this option with extreme care. If a wrong driver is used for a device, the possibility of creating corrupted disks is high. The minimum problem related to a wrong driver is that the <code>speed=</code> or <code>-dummy</code> will not work. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The following driver names are supported:</p>
 </dd><dl>
 <dt><code>help</code></dt>
@@ -243,7 +241,7 @@ description: "wodim – write data to optical disk media"
 <dd> Do an inquiry for the drive, print the inquiry info and exit.</dd>
 <dt><code>-scanbus</code></dt>
 <dd> Scan all SCSI devices on all SCSI busses and print the inquiry strings. This option may be used to find SCSI address of the CD/DVD-Recorder on a system. If some device types are invisible, try using <code>dev=ATA:</code> or similar option to give a hint about the device type you are looking for. The numbers printed out as labels are computed by: <code>bus * 100 + target.</code> On platforms and device systems without persistent SCSI number management the results are not reliable. Use the .B &#8211;devices option instead.</dd>
-<dt><code>&#8211;devices</code></dt>
+<dt><code>--devices</code></dt>
 <dd> Look for useable devices using the system specific functions, eg. probing with usual device nodes in /dev/*, and display the detections using symbolic device names in OS specific syntax.</dd>
 <dt><code>-reset</code></dt>
 <dd> Try to reset the SCSI bus where the CD recorder is located. This works not on all operating systems.</dd>
@@ -346,60 +344,60 @@ description: "wodim – write data to optical disk media"
 <h2>EXAMPLES</h2>
 <p> For all examples below, it will be assumed that the CD/DVD-Recorder is connected to the primary SCSI bus of the machine. The SCSI target id is set to 2. </p>
 <p> To record a pure CD-ROM at double speed, using data from the file <i>cdimage.raw</i>: </p>
-<p>&nbsp;<wbr>wodim -v speed=2 dev=2,0 cdimage.raw </p>
+<p>&nbsp;wodim -v speed=2 dev=2,0 cdimage.raw </p>
 <p> To create an image for a ISO 9660 filesystem with Rock Ridge extensions: </p>
-<p>&nbsp;<wbr>genisoimage -R -o cdimage.raw&nbsp;<wbr>/home/joerg/master/tree </p>
+<p>&nbsp;genisoimage -R -o cdimage.raw&nbsp;/home/joerg/master/tree </p>
 <p> To check the resulting file before writing to CD on Solaris: </p>
-<p>&nbsp;<wbr>mount -r -F fbk -o type=hsfs&nbsp;<wbr>/dev/fbk0:cdimage.raw&nbsp;<wbr>/mnt </p>
+<p>&nbsp;mount -r -F fbk -o type=hsfs&nbsp;/dev/fbk0:cdimage.raw&nbsp;/mnt </p>
 <p> On Linux: </p>
-<p>&nbsp;<wbr>mount cdimage.raw -r -t iso9660 -o loop&nbsp;<wbr>/mnt </p>
+<p>&nbsp;mount cdimage.raw -r -t iso9660 -o loop&nbsp;/mnt </p>
 <p> Go on with: </p>
-<p>&nbsp;<wbr>ls -lR&nbsp;<wbr>/mnt </p>
-<p>&nbsp;<wbr>umount&nbsp;<wbr>/mnt </p>
+<p>&nbsp;ls -lR&nbsp;/mnt </p>
+<p>&nbsp;umount&nbsp;/mnt </p>
 <p> If the overall speed of the system is sufficient and the structure of the filesystem is not too complex, wodim will run without creating an image of the ISO 9660 filesystem. Simply run the pipeline: </p>
-<p>&nbsp;<wbr>genisoimage -R&nbsp;<wbr>/master/tree | wodim -v fs=6m speed=2 dev=2,0 &#8211; </p>
+<p>&nbsp;genisoimage -R&nbsp;/master/tree | wodim -v fs=6m speed=2 dev=2,0 &#8211; </p>
 <p> The recommended minimum FIFO size for running this pipeline is 4 MBytes. As the default FIFO size is 4 MB, the <code>fs=</code> option needs only be present if you want to use a different FIFO size. If your system is loaded, you should run genisoimage in the real time class too. To raise the priority of <code>genisoimage</code> replace the command </p>
-<p>&nbsp;<wbr>genisoimage -R&nbsp;<wbr>/master/tree<br/>
+<p>&nbsp;genisoimage -R&nbsp;/master/tree<br/>
  by </p>
-<p>&nbsp;<wbr>priocntl -e -c RT -p 59 genisoimage -R&nbsp;<wbr>/master/tree </p>
+<p>&nbsp;priocntl -e -c RT -p 59 genisoimage -R&nbsp;/master/tree </p>
 <p> on Solaris and by </p>
-<p>&nbsp;<wbr>nice &#8211;18 genisoimage -R&nbsp;<wbr>/master/tree </p>
+<p>&nbsp;nice &#8211;18 genisoimage -R&nbsp;/master/tree </p>
 <p> on systems that don&#8217;t have <code>UNIX International</code> compliant real-time scheduling. </p>
 <p> wodim runs at priority 59 on Solaris, you should run genisoimage at no more than priority 58. On other systems, you should run genisoimage at no less than nice &#8211;18. </p>
 <p> Creating a CD-ROM without file system image on disk has been tested on a Sparcstation-2 with a Yamaha CDR-400. It did work up to quad speed when the machine was not loaded. A faster machine may be able to handle quad speed also in the loaded case. </p>
 <p> To record a pure CD-DA (audio) at single speed, with each track contained in a file named <i>track01.cdaudio</i>, <i>track02.cdaudio</i>, etc: </p>
-<p>&nbsp;<wbr>wodim -v speed=1 dev=/dev/cdrw -audio track*.cdaudio </p>
+<p>&nbsp;wodim -v speed=1 dev=/dev/cdrw -audio track*.cdaudio </p>
 <p> To check if it will be ok to use double speed for the example above. Use the dummy write option: </p>
-<p>&nbsp;<wbr>wodim -v -dummy speed=2 dev=/dev/cdrw -audio track*.cdaudio </p>
+<p>&nbsp;wodim -v -dummy speed=2 dev=/dev/cdrw -audio track*.cdaudio </p>
 <p> To record a mixed-mode CD with an ISO 9660 filesystem from <i>cdimage.raw</i> on the first track, the other tracks being audio tracks from the files <i>track01.cdaudio</i>, <i>track02.cdaudio</i>, etc: </p>
-<p>&nbsp;<wbr>wodim -v dev=2,0 cdimage.raw -audio track*.cdaudio </p>
+<p>&nbsp;wodim -v dev=2,0 cdimage.raw -audio track*.cdaudio </p>
 <p> To handle drives that need to know the size of a track before starting to write, first run </p>
-<p>&nbsp;<wbr>genisoimage -R -q -print-size&nbsp;<wbr>/master/tree </p>
+<p>&nbsp;genisoimage -R -q -print-size&nbsp;/master/tree </p>
 <p> and then run </p>
-<p>&nbsp;<wbr>genisoimage -R&nbsp;<wbr>/master/tree | wodim speed=2 dev=2,0 tsize=XXXs &#8211; </p>
+<p>&nbsp;genisoimage -R&nbsp;/master/tree | wodim speed=2 dev=2,0 tsize=XXXs &#8211; </p>
 <p> where <i>XXX</i> is replaced by the output of the previous run of genisoimage. </p>
 <p> To copy an audio CD in the most accurate way, first run </p>
-<p>&nbsp;<wbr>icedax dev=/dev/cdrom -vall cddb=0 -B -Owav </p>
+<p>&nbsp;icedax dev=/dev/cdrom -vall cddb=0 -B -Owav </p>
 <p> and then run </p>
-<p>&nbsp;<wbr>wodim dev=/dev/cdrw -v -dao -useinfo -text&nbsp;<wbr>&nbsp;<wbr>*.wav </p>
+<p>&nbsp;wodim dev=/dev/cdrw -v -dao -useinfo -text&nbsp;&nbsp;*.wav </p>
 <p> This will try to copy track indices and to read CD-Text information from disk. If there is no CD-Text information, <code>icedax</code> will try to get the information from freedb.org instead. </p>
 <p> To copy an audio CD from a pipe (without intermediate files), first run </p>
-<p>&nbsp;<wbr>icedax dev=1,0 -vall cddb=0 -info-only </p>
+<p>&nbsp;icedax dev=1,0 -vall cddb=0 -info-only </p>
 <p> and then run </p>
-<p>&nbsp;<wbr>icedax dev=1,0 -no-infofile -B -Oraw &#8211; |&nbsp;<wbr>\ </p>
-<p>&nbsp;<wbr>wodim dev=2,0 -v -dao -audio -useinfo -text&nbsp;<wbr>*.inf </p>
+<p>&nbsp;icedax dev=1,0 -no-infofile -B -Oraw &#8211; |&nbsp;\ </p>
+<p>&nbsp;wodim dev=2,0 -v -dao -audio -useinfo -text&nbsp;*.inf </p>
 <p> This will get all information (including track size info) from the <code>*.inf</code> files and then read the audio data from stdin. </p>
 <p> If you like to write from <code>stdin</code>, make sure that wodim is called with a large enough FIFO size (e.g. <code>fs=128m</code>), reduce the write speed to a value below the read speed of the source drive (e.g. <code>speed=12</code>), and get a CD/DVD drive with BURN-Free feature if it is not available yet. </p>
 <p> To set drive options without writing a CD (e.g. to switch a drive to single session mode), run </p>
-<p>&nbsp;<wbr>wodim dev=1,0 -setdropts driveropts=singlesession </p>
+<p>&nbsp;wodim dev=1,0 -setdropts driveropts=singlesession </p>
 <p> If you like to do this when no CD is in the drive, call </p>
-<p>&nbsp;<wbr>wodim dev=1,0 -force -setdropts driveropts=singlesession </p>
+<p>&nbsp;wodim dev=1,0 -force -setdropts driveropts=singlesession </p>
 <p> To copy a CD in clone mode, first read the master CD using: </p>
-<p>&nbsp;<wbr>readom dev=b,t,l -clone f=somefile </p>
+<p>&nbsp;readom dev=b,t,l -clone f=somefile </p>
 <p> or (in case the CD contains many sectors that are unreadable by intention) by calling: </p>
-<p>&nbsp;<wbr>readom dev=1,0 -clone -nocorr f=somefile </p>
+<p>&nbsp;readom dev=1,0 -clone -nocorr f=somefile </p>
 <p> will create the files <i>somefile</i> and <i>somefile.toc</i>. Then write the CD using: </p>
-<p>&nbsp;<wbr>wodim dev=1,0 -raw96r -clone -v somefile </p>
+<p>&nbsp;wodim dev=1,0 -raw96r -clone -v somefile </p>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>CDR_DEVICE</code></dt>
@@ -436,8 +434,8 @@ description: "wodim – write data to optical disk media"
 <dd> on the system. Such an identifier may not contain the characters &#8216;,&#8217;, &#8216;/&#8217;, &#8216;@&#8217; or &#8216;:&#8217;. </dd>
 <p> Each line that follows a label contains a whitespace separated list of items. Currently, four items are recognized: the drive&#8217;s target specification, the default speed that should be used for this drive, the default FIFO size that should be used for this drive and drive specific options. The values for <i>speed</i> and <i>fifosize</i> may be set to -1 to tell wodim to use the global defaults. <i>target</i> can be -1 to use the auto-guessing of the drive (see above). </p>
 <p> The value for driveropts may be omitted or set to &quot;&quot; if no driveropts are used. A typical line may look this way: </p>
-<p> plex760= 0,5,0<tt>&nbsp;<wbr></tt>12<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>50m<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>varirec=1</p>
-<p> pioneer= /dev/hdd<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-1<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-1</p>
+<p> plex760= 0,5,0<tt>&nbsp;</tt>12<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>50m<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>varirec=1</p>
+<p> pioneer= /dev/hdd<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-1<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-1</p>
 <p> This tells <code>wodim</code> that a drive named <i>plex760</i> is at scsibus 0, target 5, lun 0 and should be used with speed 12 and a FIFO size of 50 MB. It also uses some device specific parameter. A second drive may is accessible via the device file /dev/hdd and uses the default speed and the default FIFO size.</dl>
 </dl>
 </dl>
@@ -467,8 +465,7 @@ description: "wodim – write data to optical disk media"
 <p> Starting to write CD at speed %d in %s mode for %s session. In most shells you can do that by pressing Ctrl-C. </p>
 <p> A typical error message for a SCSI command looks like: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 wodim: I/O error. test unit ready: scsi sendcmd: no error
 CDB:  00 20 00 00 00 00
@@ -490,8 +487,7 @@ cmd finished after 0.002s timeout 40s
 <p> The eight line reports the timeout set up for this command and the time that the command really needed to complete. </p>
 <p> The following message is not an error: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Track 01: Total bytes read/written: 2048/2048 (1 sectors).
 wodim: I/O error. flush cache: scsi sendcmd: no error
@@ -516,22 +512,22 @@ cmd finished after 0.002s timeout 40s
 <dd>
  For writing cdrecord and libscg which represent the most parts of wodim&#8217;s code.</dd></dl>
 <dl>
-<dt>Bill Swartz<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(Bill_Swartz [at] twolf.com)</dt>
+<dt>Bill Swartz<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>(Bill_Swartz [at] twolf.com)</dt>
 <dd>
  For helping me with the TEAC driver support</dd>
-<dt>Aaron Newsome<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(aaron.d.newsome [at] wdc.com)</dt>
+<dt>Aaron Newsome<tt>&nbsp;&nbsp;&nbsp;</tt>(aaron.d.newsome [at] wdc.com)</dt>
 <dd>
  For letting me develop Sony support on his drive</dd>
-<dt>Eric Youngdale<tt>&nbsp;<wbr>&nbsp;<wbr></tt>(eric [at] andante.jic.com)</dt>
+<dt>Eric Youngdale<tt>&nbsp;&nbsp;</tt>(eric [at] andante.jic.com)</dt>
 <dd>
  For supplying mkisofs</dd>
-<dt>Gadi Oxman<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(gadio [at] netvision.net.il)</dt>
+<dt>Gadi Oxman<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(gadio [at] netvision.net.il)</dt>
 <dd>
  For tips on the ATAPI standard</dd>
-<dt>Finn Arne Gangstad<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(finnag [at] guardian.no)</dt>
+<dt>Finn Arne Gangstad<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(finnag [at] guardian.no)</dt>
 <dd>
  For the first FIFO implementation.</dd>
-<dt>Dave Platt<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(dplatt [at] feghoot.ml.org)</dt>
+<dt>Dave Platt<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(dplatt [at] feghoot.ml.org)</dt>
 <dd>
  For creating the experimental packet writing support,<br/>
  the first implementation of CD-RW blanking support, the first .wav file decoder and many nice discussions on cdrecord.</dd>

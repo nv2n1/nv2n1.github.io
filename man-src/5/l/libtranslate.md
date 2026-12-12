@@ -27,18 +27,15 @@ description: "services.xml – libtranslate generic service definitions"
 <p> Some RFC 3066 tag to name mappings are built into libtranslate and do not need to be added (see the Built-In RFC 3066 Tag to Name Mappings appendix in the libtranslate Reference Manual). </p>
 </dl>
 <dt>Attributes</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>tag</i> (required)</dt>
 <dd>The RFC 3066 language tag. </dd>
 <dt><i>name</i> (required)</dt>
 <dd>The language human-readable name. </dd>
 </dl>
 </dl>
-<dd>
-</dd><dt>Parents</dt>
+<dt>Parents</dt>
 <dd>This element contains custom-language: services. </dd>
 </dl>
 <h3>service</h3>
@@ -46,10 +43,8 @@ description: "services.xml – libtranslate generic service definitions"
 <dt>Description</dt>
 <dd>The service element defines a translation service. </dd>
 <dt>Attributes</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>name</i> (required)</dt>
 <dd>The service symbolic name, encoded in ASCII. </dd>
 <dt><i>nick</i> (implied, default: <i>name</i>)</dt>
@@ -58,8 +53,7 @@ description: "services.xml – libtranslate generic service definitions"
 <dd>The maximum length of an input chunk, in characters (0 means unlimited). </dd>
 </dl>
 </dl>
-<dd>
-</dd><dt>Parents</dt>
+<dt>Parents</dt>
 <dd>This element contains service: services. </dd>
 <dt>Children</dt>
 <dd>This element may occur zero or more times in service: group. </dd>
@@ -79,10 +73,8 @@ description: "services.xml – libtranslate generic service definitions"
 <dt>Description</dt>
 <dd>The language element adds a language to the list of languages supported by a group. </dd>
 <dt>Attributes</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>tag</i> (required)</dt>
 <dd>The RFC 3066 language tag. </dd>
 <dt><i>service-tag</i> (implied, default: <i>tag</i>)</dt>
@@ -91,8 +83,7 @@ description: "services.xml – libtranslate generic service definitions"
 <dd>A comma-separated list of RFC 3066 language tags this language can be translated into. The special list element * means &quot;every language of this group but this one&quot;. </dd>
 </dl>
 </dl>
-<dd>
-</dd><dt>Parents</dt>
+<dt>Parents</dt>
 <dd>This element contains language: group. </dd>
 </dl>
 <h3>http-header</h3>
@@ -102,18 +93,15 @@ description: "services.xml – libtranslate generic service definitions"
 <p> If the http-header element occurs inside a group element, the header is added for text and web page translations. </p>
 <p> If it occurs inside a text-translation or web-page-translation element, the header is only added for a text or web page translation, respectively. </p>
 <dt>Attributes</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>name</i> (required)</dt>
 <dd>The HTTP header name. </dd>
 <dt><i>value</i> (required)</dt>
 <dd>The HTTP header value. </dd>
 </dl>
 </dl>
-<dd>
-</dd><dt>Parents</dt>
+<dt>Parents</dt>
 <dd>These elements contain http-header: group, text-translation, web-page-translation. </dd>
 </dl>
 <h3>text-translation</h3>
@@ -121,18 +109,15 @@ description: "services.xml – libtranslate generic service definitions"
 <dt>Description</dt>
 <dd>The presence of the text-translation element specifies that the group can translate text. </dd>
 <dt>Attributes</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>url</i> (required)</dt>
 <dd>The URL to use for translating text. Variable substitution is performed on the URL (see Variable Substitution). </dd>
 <dt><i>post</i> (optional, default: none)</dt>
 <dd>If this attribute is present, a HTTP POST request is issued (using the attribute value as post data). Otherwise, a HTTP GET request is issued. Variable substitution is performed on the post data (see Variable Substitution). </dd>
 </dl>
 </dl>
-<dd>
-</dd><dt>Parents</dt>
+<dt>Parents</dt>
 <dd>This element contains text-translation: group. </dd>
 <dt>Children</dt>
 <dd>These element may occur zero or more times in text-translation: http-header, pre-marker, error-marker. </dd>
@@ -144,16 +129,13 @@ description: "services.xml – libtranslate generic service definitions"
 <dd>The pre-marker element is used to extract the translated text from the response to a text translation request. </dd>
 <p> For each pre-marker element, the parser locates <i>text</i> in the server response. If <i>text</i> is found, the parser moves to the character following <i>text</i>. If it is not found, the translation fails. The translated text starts at the character following the last pre-marker match. If no pre-marker element is specified, the translated text starts at the first character of the server response. </p>
 <dt>Attributes</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>text</i> (required)</dt>
 <dd>The text to match. </dd>
 </dl>
 </dl>
-<dd>
-</dd><dt>Parents</dt>
+<dt>Parents</dt>
 <dd>This element contains pre-marker: text-translation. </dd>
 </dl>
 <h3>post-marker</h3>
@@ -162,16 +144,13 @@ description: "services.xml – libtranslate generic service definitions"
 <dd>The post-marker element is used to extract the translated text from the response to a text translation request. </dd>
 <p> If <i>text</i> can be located in the server response, the translated text ends at the character preceding <i>text</i>. Otherwise, the translation fails. If no post-marker element is specified, the translated text ends at the last character of the server response. </p>
 <dt>Attributes</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>text</i> (required)</dt>
 <dd>The text to match. </dd>
 </dl>
 </dl>
-<dd>
-</dd><dt>Parents</dt>
+<dt>Parents</dt>
 <dd>This element contains post-marker: text-translation. </dd>
 </dl>
 <h3>error-marker</h3>
@@ -180,16 +159,13 @@ description: "services.xml – libtranslate generic service definitions"
 <dd>The error-marker element is used to check if a text translation error has occurred. </dd>
 <p> If one or more error-marker elements are specified and the <i>text</i> of any of them can be located anywhere in the server response, the translation fails. </p>
 <dt>Attributes</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>text</i> (required)</dt>
 <dd>The text to match. </dd>
 </dl>
 </dl>
-<dd>
-</dd><dt>Parents</dt>
+<dt>Parents</dt>
 <dd>This element contains error-marker: text-translation. </dd>
 </dl>
 <h3>web-page-translation</h3>
@@ -198,18 +174,15 @@ description: "services.xml – libtranslate generic service definitions"
 <dd>The presence of the web-page-translation element specifies that the group can translate a web page. </dd>
 <p> If no http-header element is specified and if <i>post</i> is not specified, the generic module does not need to connect to the server. In this case, <i>url</i> is returned as the URL of the translated web page. Otherwise, the generic module connects to the server, issues a HTTP GET or POST request, saves the response to a local file, and returns a file:// URL pointing to that file. </p>
 <dt>Attributes</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>url</i> (required)</dt>
 <dd>The URL to use for translating a web page. Variable substitution is performed on the URL (see Variable Substitution). </dd>
 <dt><i>post</i> (optional, default: none)</dt>
 <dd>If this attribute is present, a HTTP POST request is issued (using the attribute value as post data). Otherwise, a HTTP GET request is issued (or no request at all, see above). Variable substitution is performed on the post data (see Variable Substitution). </dd>
 </dl>
 </dl>
-<dd>
-</dd><dt>Parents</dt>
+<dt>Parents</dt>
 <dd>This element contains web-page-translation: group. </dd>
 <dt>Children</dt>
 <dd>This element may occur zero or more times in web-page-translation: http-header. </dd>
@@ -241,15 +214,15 @@ description: "services.xml – libtranslate generic service definitions"
 <h2>Files</h2>
 <dl>
 <dt><i>/usr/share/libtranslate/services.xml</i></dt>
-<dd></dd></dl>
+</dl>
 <p> The system-wide service definitions. </p>
 <dl>
 <dt><i>~/.libtranslate/services.xml</i></dt>
-<dd></dd></dl>
+</dl>
 <p> The user service definitions. </p>
 <dl>
 <dt><i>/usr/share/libtranslate/services.dtd</i></dt>
-<dd></dd></dl>
+</dl>
 <p> The <i>services.xml</i> Document Type Definition.</p>
 <h2>See Also</h2>
 <p>The libtranslate Reference Manual </p>

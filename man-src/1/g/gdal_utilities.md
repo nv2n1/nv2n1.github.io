@@ -72,7 +72,7 @@ description: "gdal_utilities – GDAL Utilities The following utility programs a
 <p> Access an existing file to read it is generally quite simple. Just indicate the name of the file or dataset on the commandline. However, creating a file is more complicated. It may be necessary to indicate the the format to create, various creation options affecting how it will be created and perhaps a coordinate system to be assigned. Many of these options are handled similarly by different GDAL utilities, and are introduced here. </p>
 <dl>
 <dt><code>-of</code> <i>format</i></dt>
-<dd> Select the format to create the new file as. The formats are assigned short names such as GTiff (for GeoTIFF) or HFA (for Erdas Imagine). The list of all format codes can be listed with the <code>&#8211;formats</code> switch. Only formats list as &#8216;(rw)&#8217; (read-write) can be written.</dd></dl>
+<dd> Select the format to create the new file as. The formats are assigned short names such as GTiff (for GeoTIFF) or HFA (for Erdas Imagine). The list of all format codes can be listed with the <code>--formats</code> switch. Only formats list as &#8216;(rw)&#8217; (read-write) can be written.</dd></dl>
 <p> Many utilities default to creating GeoTIFF files if a format is not specified. File extensions are not used to guess output format, nor are extensions generally added by GDAL if not indicated in the filename by the user. </p>
 <dl>
 <dt><code>-co</code> <i>NAME=VALUE</i></dt>
@@ -106,24 +106,24 @@ description: "gdal_utilities – GDAL Utilities The following utility programs a
 <h2>General Command Line Switches</h2>
 <p> All GDAL command line utility programs support the following &#8216;general&#8217; options. </p>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Report the version of GDAL and exit.</dd></dl>
 <dl>
-<dt><code>&#8211;formats</code></dt>
+<dt><code>--formats</code></dt>
 <dd> List all raster formats supported by this GDAL build (read-only and read-write) and exit. The format support is indicated as follows: &#8216;ro&#8217; is read-only driver; &#8216;rw&#8217; is read or write (ie. supports CreateCopy); &#8216;rw+&#8217; is read, write and update (ie. supports Create). A &#8216;v&#8217; is appended for formats supporting virtual IO (/vsimem, /vsigzip, /vsizip, etc). A &#8216;s&#8217; is appended for formats supporting subdatasets. Note: The valid formats for the output of gdalwarp are formats that support the Create() method (marked as rw+), not just the CreateCopy() method.</dd></dl>
 <dl>
-<dt><code>&#8211;format</code> <i>format</i></dt>
-<dd> List detailed information about a single format driver. The <i>format</i> should be the short name reported in the <code>&#8211;formats</code> list, such as GTiff.</dd></dl>
+<dt><code>--format</code> <i>format</i></dt>
+<dd> List detailed information about a single format driver. The <i>format</i> should be the short name reported in the <code>--formats</code> list, such as GTiff.</dd></dl>
 <dl>
-<dt><code>&#8211;optfile</code> <i>file</i></dt>
+<dt><code>--optfile</code> <i>file</i></dt>
 <dd> Read the named file and substitute the contents into the commandline options list. Lines beginning with # will be ignored. Multi-word arguments may be kept together with double quotes.</dd></dl>
 <dl>
-<dt><code>&#8211;config</code> <i>key value</i></dt>
+<dt><code>--config</code> <i>key value</i></dt>
 <dd> Sets the named configuration keyword to the given value, as opposed to setting them as environment variables. Some common configuration keywords are GDAL_CACHEMAX (memory used internally for caching in megabytes) and GDAL_DATA (path of the GDAL &#8216;data&#8217; directory). Individual drivers may be influenced by other configuration options.</dd></dl>
 <dl>
-<dt><code>&#8211;debug</code> <i>value</i></dt>
+<dt><code>--debug</code> <i>value</i></dt>
 <dd> Control what debugging messages are emitted. A value of <i>ON</i> will enable all debug messages. A value of <i>OFF</i> will disable all debug messages. Another value will select only debug messages containing that string in the debug prefix code.</dd></dl>
 <dl>
-<dt><code>&#8211;help-general</code></dt>
+<dt><code>--help-general</code></dt>
 <dd> Gives a brief usage message for the generic GDAL commandline options and exit.</dd></dl>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

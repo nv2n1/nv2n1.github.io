@@ -44,13 +44,13 @@ description: "adplugdb – AdPlug database maintenance utility"
 <dd> Specify keys instead of filenames. If this option is given, all command arguments that normally are filenames are expected to be record keys instead. Each record in the database has a unique identifying key, generated from the corresponding file&#8217;s contents. To manipulate a record entry, you either must have the exact same file and specify its name, or you specify the record&#8217;s key, using this option. Keys are specified the same way they are displayed using the <code>list</code> command, as CRC16:CRC32 value in hexadecimal format.</dd></dl>
 <h3>Generic options:</h3>
 <dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Be more quiet.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Be more verbose.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of commandline commands, arguments and options.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show version and author information of the program.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Simon Peter &lt;dn.tlp [at] gmx.net&gt; </p>

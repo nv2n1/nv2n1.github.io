@@ -13,8 +13,7 @@ description: "ata_scsi_change_queue_depth – SCSI callback for queue depth conf
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI device to configure queue depth for</dd></dl>
+<dd>SCSI device to configure queue depth for</dd></dl>
 <p> <i>queue_depth</i></p>
 <dl>
 <dd>new queue depth</dd></dl>

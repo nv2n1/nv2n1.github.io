@@ -16,17 +16,17 @@ description: "catman – create or update the pre-formatted manual pages"
 <p> <code>catman</code> makes use of the <code>index</code> database cache associated with each hierarchy to determine which files need to be formatted.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd>Print debugging information.</dd>
-<dt><code>-M&nbsp;</code><i>path</i>,&nbsp;<code>&#8211;manpath=</code><i>path</i></dt>
+<dt><code>-M&nbsp;</code><i>path</i>,&nbsp;<code>--manpath=</code><i>path</i></dt>
 <dd>Specify an alternate colon-delimited manual page hierarchy search path. By default, this is all paths indicated as system hierarchies in the man-db configuration file.</dd>
-<dt><code>-C&nbsp;</code><i>file</i>,&nbsp;<code>&#8211;config-file=</code><i>file</i></dt>
+<dt><code>-C&nbsp;</code><i>file</i>,&nbsp;<code>--config-file=</code><i>file</i></dt>
 <dd>Use this user configuration file rather than the default of <i>~/.manpath</i>.</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd>Print a help message and exit.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd>Print a short usage message and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Display version information.</dd></dl>
 <h2>Environment</h2>
 <dl>

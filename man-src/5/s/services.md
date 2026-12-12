@@ -16,10 +16,9 @@ description: "services – Internet network services list"
 <p> The location of the <code>services</code> file is defined by <code>_PATH_SERVICES</code> in <i>&lt;netdb.h&gt;</i>. This is usually set to <i>/etc/services</i>. </p>
 <p> Each line describes one service, and is of the form:</p>
 <dl>
-<dd><i>service-name&nbsp;<wbr>&nbsp;<wbr>&nbsp;port</i><code>/</code><i>protocol&nbsp;<wbr>&nbsp;<wbr>&nbsp;</i>[<i>aliases &#8230;</i>]</dd>
+<dd><i>service-name&nbsp;&nbsp;&nbsp;port</i><code>/</code><i>protocol&nbsp;&nbsp;&nbsp;</i>[<i>aliases &#8230;</i>]</dd>
 <dt>where:</dt>
-<dd>
-</dd><dt><i>service-name</i></dt>
+<dt><i>service-name</i></dt>
 <dd>is the friendly name the service is known by and looked up under. It is case sensitive. Often, the client program is named after the <i>service-name</i>.</dd>
 <dt><i>port</i></dt>
 <dd>is the port number (in decimal) to use for this service.</dd>

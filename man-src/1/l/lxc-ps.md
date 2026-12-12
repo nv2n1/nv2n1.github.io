@@ -10,7 +10,7 @@ description: "lxc-ps – list the processes belonging to a specific container."
 
 <p> lxc-ps &#8211; list the processes belonging to a specific container.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>lxc-ps [&#8211;name name] [&#8211;lxc] [ps option] </code>.SH &quot;DESCRIPTION&quot; </p>
+<p> <code>lxc-ps [--name name] [--lxc] [ps option] </code>.SH &quot;DESCRIPTION&quot; </p>
 <p> <code>lxc-ps</code> is a wrapper tp ps command to report the name of lxc container associated to reported processes. </p>
 <p> The cgroup fs must be mounted before container creation, to be able to have <code>lxc-ps</code> to find the container associated to processes. </p>
 <p> The additionnal specified ps options must not remove the default ps header and the pid information, to be able to have the <code>lxc-ps</code> to find the container associated to processes.</p>
@@ -24,7 +24,7 @@ description: "lxc-ps – list the processes belonging to a specific container."
 <dd> The option passed to <code>lxc-ps</code> are the same as the <code>ps</code> command.</dd></dl>
 <h2>EXAMPLE</h2>
 <dl>
-<dt><code>lxc-ps &#8211;name foo &#8211;forest</code></dt>
+<dt><code>lxc-ps --name foo --forest</code></dt>
 <dd> list all the processes belonging to container &#8216;foo&#8217; and show dependencies.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-ps/">ps</a></code>(1),</p>

@@ -18,8 +18,7 @@ description: "ginq_text_align (Inquire text alignment) – retrieves the horizon
 <dt>text_align.hor</dt>
 <dd>(Output) &#8211; Returns the current horizontal text alignment:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GHOR_NORM</dt>
 <dd>Normal (default)</dd>
 <dt>GHOR_LEFT</dt>
@@ -32,8 +31,7 @@ description: "ginq_text_align (Inquire text alignment) – retrieves the horizon
 <dt>text_align.vert</dt>
 <dd>(Output) &#8211; Returns the current vertical text alignment:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GVERT_NORM</dt>
 <dd>Normal (default)</dd>
 <dt>GVERT_TOP</dt>

@@ -4,6 +4,7 @@ name: "stdexperimentalatomic_shared_ptrcompare_exchange_strong"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalatomic_shared_ptrcompare_exchange_strong/"
+description: "std::experimental::atomic_shared_ptr<T>::compare_exchange_strong,std::experimental::atomic_shared_ptr<T>::compare_exchange_weak -..."
 ---
 
 std::experimental::atomic_shared_ptr&lt;T&gt;::compare_exchange_strong,std::experimental::atomic_shared_ptr&lt;T&gt;::compare_exchange_weak - std::experimental::atomic_shared_ptr&lt;T&gt;::compare_exchange_strong,std::experimental::atomic_shared_ptr&lt;T&gt;::compare_exchange_weak

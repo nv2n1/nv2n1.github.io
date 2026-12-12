@@ -4,6 +4,7 @@ name: "snd_ctl_replace"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ctl_replace/"
+description: "snd_ctl_replace - replace the control instance of the card"
 ---
 
 snd_ctl_replace - replace the control instance of the card
@@ -15,7 +16,7 @@ snd_ctl_replace - replace the control instance of the card
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>the card instance</dd></dl>
+<dl><dd>the card instance</dd></dl>
  
 
  <i>kcontrol</i>

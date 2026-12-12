@@ -17,8 +17,7 @@ char *mkdtemp(char *template);
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>mkdtemp</code>(): </p>
 <dl>
-<dt>
-</dt><dd> /* Since glibc 2.19: */ _DEFAULT_SOURCE<br/>
+<dd> /* Since glibc 2.19: */ _DEFAULT_SOURCE<br/>
  || /* Glibc 2.19 and earlier: */ _BSD_SOURCE<br/>
  || /* Since glibc 2.10: */ _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L</dd></dl>
 <h2>DESCRIPTION</h2>

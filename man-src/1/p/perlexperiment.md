@@ -57,8 +57,7 @@ description: "perlexperiment – A listing of experimental features in Perl"
 <dt>There is an &quot;installhtml&quot; target in the Makefile.</dt>
 <dd> The ticket for this feature is [perl #116487] &lt;<a rel="nofollow" href="https://rt.perl.org/rt3/Ticket/Display.html?id=116487">https://rt.perl.org/rt3/Ticket/Display.html?id=116487</a>&gt;.</dd>
 <dt>Unicode in Perl on EBCDIC</dt>
-<dd>
-</dd><dt>Script runs</dt>
+<dt>Script runs</dt>
 <dd> Introduced in Perl 5.28.0 </dd>
 <p> Using this feature triggers warnings in the category <tt>&quot;experimental::script_run&quot;</tt>. </p>
 <p> See also: &#8220;Script Runs&#8221; in perlre</p>

@@ -23,7 +23,7 @@ description: "strsv.f –"
  non-unit, upper or lower triangular matrix.
  No test for singularity or near-singularity is included in this
  routine. Such tests must be performed before calling this routine.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -77,7 +77,7 @@ description: "strsv.f –"
 <pre> INCX is INTEGER
  On entry, INCX specifies the increment for the elements of
  X. INCX must not be zero.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -96,7 +96,7 @@ description: "strsv.f –"
  Jeremy Du Croz, Nag Central Office.
  Sven Hammarling, Nag Central Office.
  Richard Hanson, Sandia National Labs.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 150 of file strsv.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

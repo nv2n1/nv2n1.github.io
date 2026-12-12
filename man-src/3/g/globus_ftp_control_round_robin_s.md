@@ -5,6 +5,7 @@ name: "globus_ftp_control_round_robin_s"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_ftp_control_round_robin_s/"
+description: "globus_ftp_control_round_robin_s - Control striping round robin attribute structure."
 ---
 
 globus_ftp_control_round_robin_s - 

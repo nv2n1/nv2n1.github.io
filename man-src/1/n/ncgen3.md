@@ -11,8 +11,7 @@ description: "ncgen3 – From a CDL file generate a netCDF classic or 64 bit cla
 <p> ncgen3 &#8211; From a CDL file generate a netCDF classic or 64 bit classicfile, a C program, or a Fortran program</p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt>
-</dt><dd>ncgen3 [-b] [-c] [-f] [-k <i>kind_of_file</i>] [-x] [-n] [-o <i>netcdf_filename</i>] <i>input_file</i></dd></dl>
+<dd>ncgen3 [-b] [-c] [-f] [-k <i>kind_of_file</i>] [-x] [-n] [-o <i>netcdf_filename</i>] <i>input_file</i></dd></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>ncgen3</code> generates either a netCDF file, or C or Fortran source code to create a netCDF file. The input to <code>ncgen3</code> is a description of a netCDF file in a small language known as CDL (network Common Data form Language), described below. If no options are specified in invoking <code>ncgen3</code>, it merely checks the syntax of the input CDL file, producing error messages for any violations of CDL syntax. Other options can be used to create the corresponding netCDF file, to generate a C program that uses the netCDF C interface to create the netCDF file, or to generate a Fortran program that uses the netCDF Fortran interface to create the same netCDF file. </p>
 <p> <code>ncgen3</code> may be used with the companion program <code>ncdump</code> to perform some simple operations on netCDF files. For example, to rename a dimension in a netCDF file, use <code>ncdump</code> to get a CDL version of the netCDF file, edit the CDL file to change the name of the dimensions, and use <code>ncgen3</code> to generate the corresponding netCDF file from the edited CDL file.</p>
@@ -34,27 +33,23 @@ description: "ncgen3 – From a CDL file generate a netCDF classic or 64 bit cla
 <p> Check the syntax of the CDL file `<code>foo.cdl</code>&#8216;:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>ncgen3 foo.cdl</dd></dl>
+<dd>ncgen3 foo.cdl</dd></dl>
 </dl>
 <p> From the CDL file `<code>foo.cdl</code>&#8216;, generate an equivalent binary netCDF file named `<code>x.nc</code>&#8216;:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>ncgen3 -o x.nc foo.cdl</dd></dl>
+<dd>ncgen3 -o x.nc foo.cdl</dd></dl>
 </dl>
 <p> From the CDL file `<code>foo.cdl</code>&#8216;, generate a C program containing the netCDF function invocations necessary to create an equivalent binary netCDF file named `<code>x.nc</code>&#8216;:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>ncgen3 -c -o x.nc foo.cdl</dd></dl>
+<dd>ncgen3 -c -o x.nc foo.cdl</dd></dl>
 </dl>
 <h2>USAGE</h2>
 <h3>CDL Syntax Summary</h3>
 <p> Below is an example of CDL syntax, describing a netCDF file with several named dimensions (lat, lon, and time), variables (Z, t, p, rh, lat, lon, time), variable attributes (units, long_name, valid_range, _FillValue), and some data. CDL keywords are in boldface. (This example is intended to illustrate the syntax; a real CDL file would have a more complete set of attributes so that the data would be more completely self-describing.) </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 netcdf foo
 { // an example netCDF specification in CDL
@@ -100,8 +95,7 @@ data:
 <p> The optional <i>data</i> section of a CDL specification is where netCDF variables may be initialized. The syntax of an initialization is simple: a variable name, an equals sign, and a comma-delimited list of constants (possibly separated by spaces, tabs and newlines) terminated with a semicolon. For multi-dimensional arrays, the last dimension varies fastest. Thus row-order rather than column order is used for matrices. If fewer values are supplied than are needed to fill a variable, it is extended with a type-dependent `fill value&#8217;, which can be overridden by supplying a value for a distinguished variable attribute named `_FillValue&#8217;. The types of constants need not match the type declared for a variable; coercions are done to convert integers to floating point, for example. The constant `_&#8217; can be used to designate the fill value for a variable.</p>
 <h3>Primitive Data Types</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 char characters
         byte 8 -
@@ -118,8 +112,7 @@ char characters
 <p> Constants assigned to attributes or variables may be of any of the basic netCDF types. The syntax for constants is similar to C syntax, except that type suffixes must be appended to shorts and floats to distinguish them from longs and doubles. </p>
 <p> A <i>byte</i> constant is represented by a single character or multiple character escape sequence enclosed in single quotes. For example,</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  'a'            // ASCII `a'
  '\0' // a zero byte

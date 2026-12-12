@@ -11,7 +11,7 @@ description: "pbs_deljob – delete a pbs batch job"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre>int pbs_deljob(int connect, char&nbsp;<wbr>*job_id, char&nbsp;<wbr>*extend)</pre>
+<pre>int pbs_deljob(int connect, char&nbsp;*job_id, char&nbsp;*extend)</pre>
 <h2>Description</h2>
 <p>Issue a batch request to delete a batch job. If the batch job is running, the execution server will send the <code>SIGTERM</code> signal followed by <code>SIGKILL .</code> </p>
 <p> A <i>Delete Job</i> batch request is generated and sent to the server over the connection specified by <i> which is the return value of </i><code>pbs_connect</code>(). </p>

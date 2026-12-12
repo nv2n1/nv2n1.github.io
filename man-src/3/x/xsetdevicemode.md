@@ -4,6 +4,7 @@ name: "xsetdevicemode"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xsetdevicemode/"
+description: "XSetDeviceMode - change the mode of a device"
 ---
 
 XSetDeviceMode - change the mode of a device 

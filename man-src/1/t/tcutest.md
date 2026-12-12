@@ -12,45 +12,35 @@ description: "tcutest – test cases of the utility API"
 <h2>DESCRIPTION</h2>
 <p> The command `<code>tcutest</code>&#8216; is a utility for facility test and performance test. This command is used in the following format. `<i>rnum</i>&#8216; specifies the number of iterations. `<i>anum</i>&#8216; specifies the initial number of elements of array. `<i>bnum</i>&#8216; specifies the number of buckets. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  <code>tcutest xstr </code><i>rnum</i></dd>
 <dl>
-<dt>
-</dt><dd> Perform test of extensible string.</dd></dl>
+<dd> Perform test of extensible string.</dd></dl>
 <p> <code>tcutest list </code>[<code>-rd</code>]<i>rnum</i>[<i>anum</i>]</p>
 <dl>
-<dt>
-</dt><dd> Perform test of array list.</dd></dl>
+<dd> Perform test of array list.</dd></dl>
 <p> <code>tcutest map </code>[<code>-rd</code>][<code>-tr</code>][<code>-rnd</code>][<code>-dk</code>|<code>-dc</code>|<code>-dai</code>|<code>-dad</code>|<code>-dpr</code>]<i>rnum</i>[<i>bnum</i>]</p>
 <dl>
-<dt>
-</dt><dd> Perform test of hash map.</dd></dl>
+<dd> Perform test of hash map.</dd></dl>
 <p> <code>tcutest tree </code>[<code>-rd</code>][<code>-tr</code>][<code>-rnd</code>][<code>-dk</code>|<code>-dc</code>|<code>-dai</code>|<code>-dad</code>|<code>-dpr</code>]<i>rnum</i></p>
 <dl>
-<dt>
-</dt><dd> Perform test of ordered tree.</dd></dl>
+<dd> Perform test of ordered tree.</dd></dl>
 <p> <code>tcutest mdb </code>[<code>-rd</code>][<code>-tr</code>][<code>-rnd</code>][<code>-dk</code>|<code>-dc</code>|<code>-dai</code>|<code>-dad</code>|<code>-dpr</code>]<i>rnum</i>[<i>bnum</i>]</p>
 <dl>
-<dt>
-</dt><dd> Perform test of on-memory hash database.</dd></dl>
+<dd> Perform test of on-memory hash database.</dd></dl>
 <p> <code>tcutest ndb </code>[<code>-rd</code>][<code>-tr</code>][<code>-rnd</code>][<code>-dk</code>|<code>-dc</code>|<code>-dai</code>|<code>-dad</code>|<code>-dpr</code>]<i>rnum</i></p>
 <dl>
-<dt>
-</dt><dd> Perform test of on-memory tree database.</dd></dl>
+<dd> Perform test of on-memory tree database.</dd></dl>
 <p> <code>tcutest misc </code><i>rnum</i></p>
 <dl>
-<dt>
-</dt><dd> Perform test of miscellaneous routines.</dd></dl>
+<dd> Perform test of miscellaneous routines.</dd></dl>
 <p> <code>tcutest wicked </code><i>rnum</i></p>
 <dl>
-<dt>
-</dt><dd> Perform updating operations of list and map selected at random.</dd></dl>
+<dd> Perform updating operations of list and map selected at random.</dd></dl>
 </dl>
 <p> Options feature the following. </p>
 <dl>
-<dt>
-</dt><dd> <code>-rd</code> : perform the reading test also.<br/>
+<dd> <code>-rd</code> : perform the reading test also.<br/>
  <code>-tr</code> : perform the iterator test also.<br/>
  <code>-rnd</code> : select keys at random.<br/>
  <code>-dk</code> : use the function `tcxxxputkeep&#8217; instead of `tcxxxput&#8217;.<br/>

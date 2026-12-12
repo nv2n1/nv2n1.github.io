@@ -4,6 +4,7 @@ name: "dev_get_flags"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_get_flags/"
+description: "dev_get_flags - get flags reported to userspace"
 ---
 
 dev_get_flags - get flags reported to userspace
@@ -15,7 +16,7 @@ dev_get_flags - get flags reported to userspace
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
 
 <h2>Description</h2>
 

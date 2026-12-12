@@ -4,6 +4,7 @@ name: "eth_change_mtu"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-eth_change_mtu/"
+description: "eth_change_mtu - set new MTU size"
 ---
 
 eth_change_mtu - set new MTU size
@@ -15,7 +16,7 @@ eth_change_mtu - set new MTU size
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
  
 
  <i>new_mtu</i>

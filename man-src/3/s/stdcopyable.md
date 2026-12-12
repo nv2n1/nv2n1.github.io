@@ -4,6 +4,7 @@ name: "stdcopyable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcopyable/"
+description: "std::Copyable - std::Copyable"
 ---
 
 std::Copyable - std::Copyable
@@ -25,5 +26,5 @@ It is intended that Copyable&lt;T&gt; also requires std::Assignable&lt;T&amp;, c
 <h2>See also</h2>
 
 Movable specifies that an object of a type can be moved and swapped 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(concept) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(concept) 
 (C++20) 

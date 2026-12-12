@@ -4,6 +4,7 @@ name: "stdchronoleapdate"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoleapdate/"
+description: "std::chrono::leap::date - std::chrono::leap::date"
 ---
 
 std::chrono::leap::date - std::chrono::leap::date

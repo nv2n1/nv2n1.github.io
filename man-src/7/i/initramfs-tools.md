@@ -333,7 +333,7 @@ exit 0</pre>
 <pre>activate-await update-initramfs</pre>
 </dd></dl>
 <h2>Kernel Hooks</h2>
-<p>initramfs-tools includes hook scripts that are called by kernel packages on installation and removal, so that an initramfs is automatically created, updated or deleted as necessary. The hook scripts do nothing if the environment variable <code>INITRD</code> is set to <code>No</code>. This will be the case for kernel packages built with <code>make deb-pkg</code> and with <code>CONFIG_BLK_DEV_INITRD</code> not set in the kernel config, or built with <code>make-kpkg</code> and not using the <code>&#8211;initrd</code> option.</p>
+<p>initramfs-tools includes hook scripts that are called by kernel packages on installation and removal, so that an initramfs is automatically created, updated or deleted as necessary. The hook scripts do nothing if the environment variable <code>INITRD</code> is set to <code>No</code>. This will be the case for kernel packages built with <code>make deb-pkg</code> and with <code>CONFIG_BLK_DEV_INITRD</code> not set in the kernel config, or built with <code>make-kpkg</code> and not using the <code>--initrd</code> option.</p>
 <h2>Debug</h2>
 <p>It is easy to check the generated initramfs for its content. One may need to double-check if it contains the relevant binaries, libs or modules:</p>
 <dl>

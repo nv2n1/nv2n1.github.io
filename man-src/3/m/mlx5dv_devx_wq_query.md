@@ -5,6 +5,7 @@ name: "mlx5dv_devx_wq_query"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_devx_wq_query/"
+description: "mlx5dv_devx_qp_modify - Modifies a verbs QP via DEVX mlx5dv_devx_qp_query - Queries a verbs QP via DEVX mlx5dv_devx_cq_modify - Modifies a verbs CQ via DEVX..."
 ---
 
 mlx5dv_devx_qp_modify - Modifies a verbs QP via DEVX 
@@ -30,8 +31,7 @@ mlx5dv_devx_qp_modify - Modifies a verbs QP via DEVX
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 int mlx5dv_devx_qp_modify(struct ibv_qp *qp, const void *in, size_t inlen,
                           void *out, size_t outlen);

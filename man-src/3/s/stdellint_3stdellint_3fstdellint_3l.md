@@ -52,8 +52,8 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;Π(0,0,π/2) = 1.5708<br/>
-&nbsp;<wbr>&nbsp;π/2 = 1.5708 </p>
+<p>&nbsp;&nbsp;Π(0,0,π/2) = 1.5708<br/>
+&nbsp;&nbsp;π/2 = 1.5708 </p>
 <p>&nbsp;This section is incomplete<br/>
 &nbsp;Reason: this and other elliptic integrals deserve better examples.. perhaps calculate elliptic arc length?</p>
 <h2>External links</h2>
@@ -62,7 +62,7 @@ int main()
 <p>comp_ellint_3<br/>
 comp_ellint_3f<br/>
 comp_ellint_3l (complete) elliptic integral of the third kind<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i> </p>

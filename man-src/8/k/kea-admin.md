@@ -10,7 +10,7 @@ description: "kea-admin – Shell script for managing Kea databases"
 <p>kea-admin &#8211; Shell script for managing Kea databases</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>kea-admin</code> [command] [backend] [<code>-u&nbsp;<wbr></code><i>database username</i>] [<code>-p&nbsp;<wbr></code><i>database password</i>] [<code>-n&nbsp;<wbr></code><i>database name</i>] [<code>-d&nbsp;<wbr></code><i>scripts directory</i>] [<code>-4 | -6</code>] [<code>-o&nbsp;<wbr></code><i>output file</i>]</dt></dl>
+<dt> <code>kea-admin</code> [command] [backend] [<code>-u&nbsp;</code><i>database username</i>] [<code>-p&nbsp;</code><i>database password</i>] [<code>-n&nbsp;</code><i>database name</i>] [<code>-d&nbsp;</code><i>scripts directory</i>] [<code>-4 | -6</code>] [<code>-o&nbsp;</code><i>output file</i>]</dt></dl>
 <h2>Description</h2>
 <dd>kea-admin is a shell script which offers database maintenance. In particular, it features database initialization, database version checking and database schema upgrade.</dd>
 <h2>Options</h2>
@@ -33,19 +33,19 @@ description: "kea-admin – Shell script for managing Kea databases"
 <p> <i>backend</i></p>
 <dl>
 <dd>Specifies backend type. Currently allowed backends are: memfile, mysql and pgsql.</dd></dl>
-<p> <code>-u|&#8211;user </code><i>username</i></p>
+<p> <code>-u|--user </code><i>username</i></p>
 <dl>
 <dd>Specify the username when connecting to a database. If not specified, the default value of keatest is used.</dd></dl>
-<p> <code>-p|&#8211;password </code><i>password</i></p>
+<p> <code>-p|--password </code><i>password</i></p>
 <dl>
 <dd>Specifies the password when connecting to a database. If not specified, the default value of keatest is used.</dd></dl>
-<p> <code>-n|&#8211;name </code><i>database-name</i></p>
+<p> <code>-n|--name </code><i>database-name</i></p>
 <dl>
 <dd>Specifies the database name to connect to. If not specified, the default value of keatest is used.</dd></dl>
-<p> <code>-d|&#8211;directory </code><i>script-directory</i></p>
+<p> <code>-d|--directory </code><i>script-directory</i></p>
 <dl>
 <dd>Used for override scripts directory. That script is used during upgrades, database initialization and possibly other operations. If not specified, the default value of (prefix)/share/kea/scripts/ is used.</dd></dl>
-<p> <code>-o|&#8211;output </code><i>output_file</i></p>
+<p> <code>-o|--output </code><i>output_file</i></p>
 <dl>
 <dd>Required for lease-dump, Specifies the file to which the lease data will be dumped.</dd></dl>
 <p> <code>-4</code></p>

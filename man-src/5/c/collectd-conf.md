@@ -45,8 +45,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
  &lt;/LoadPlugin&gt;</pre>
 <p>The following options are valid inside <code>LoadPlugin</code> blocks:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Globals</code> <code>true|false</code></dt>
 <dd>If enabled, collectd will export all global symbols of the plugin (and of all libraries loaded as dependencies of the plugin) and, thus, makes those symbols available for resolving unresolved symbols in subsequently loaded plugins if that is supported by your system. </dd>
 <p> This is useful (or possibly even required), e.g., when loading a plugin that embeds some scripting language into the daemon (e.g. the <i>Perl</i> and <i>Python plugins</i>). Scripting languages usually provide means to load extensions written in C. Those extensions require symbols provided by the interpreter, which is loaded as a dependency of the respective collectd plugin. See the documentation of those plugins (e.g., <i><a href="/docs/linux/man/5-collectd-perl/">collectd-perl</a></i>(5) or <i><a href="/docs/linux/man/5-collectd-python/">collectd-python</a></i>(5)) for details. </p>
@@ -59,7 +58,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Specifies the value of the timeout argument of the flush callback.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>AutoLoadPlugin</code> <code>false</code>|<code>true</code></dt>
 <dd>When set to <code>false</code> (the default), each plugin needs to be loaded explicitly, using the <code>LoadPlugin</code> statement documented above. If a <code>&lt;Plugin &#8230;&gt;</code> block is encountered and no configuration handling callback for this plugin has been registered, a warning is logged and the block is ignored. </dd>
 <p> When set to <code>true</code>, explicit <code>LoadPlugin</code> statements are not required. Each <code>&lt;Plugin &#8230;&gt;</code> block acts as if it was immediately preceded by a <code>LoadPlugin</code> statement. <code>LoadPlugin</code> statements are still required for plugins that don&#8217;t provide any configuration, e.g. the <i>Load plugin</i>.</p>
@@ -67,8 +66,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>When set to <code>true</code>, various statistics about the <i>collectd</i> daemon will be collected, with &#8220;collectd&#8221; as the <i>plugin name</i>. Defaults to <code>false</code>. </dd>
 <p> The following metrics are reported:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&quot;collectd-write_queue/queue_length&quot;</dt>
 <dd>The number of metrics currently in the write queue. You can limit the queue length with the <code>WriteQueueLimitLow</code> and <code>WriteQueueLimitHigh</code> options.</dd>
 <dt>&quot;collectd-write_queue/derive-dropped&quot;</dt>
@@ -77,7 +75,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>The number of elements in the metric cache (the cache you can interact with using <i><a href="/docs/linux/man/5-collectd-unixsock/">collectd-unixsock</a></i>(5)).</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>Include</code> <i>Path</i> [<i>pattern</i>]</dt>
 <dd>If <i>Path</i> points to a file, includes that file. If <i>Path</i> points to a directory, recursively includes all files within that directory and its subdirectories. If the <tt>&quot;wordexp&quot;</tt> function is available on your system, shell-like wildcards are expanded before files are included. This means you can use statements like the following: </dd>
 <pre> Include &quot;/etc/collectd.d/*.conf&quot;</pre>
@@ -86,8 +84,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
  Filter &quot;*.conf&quot;
  &lt;/Include&gt;</pre>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Filter</code> <i>pattern</i></dt>
 <dd>If the <tt>&quot;fnmatch&quot;</tt> function is available on your system, a shell-like wildcard <i>pattern</i> may be specified to filter which files to include. This may be used in combination with recursively including a directory to easily be able to arbitrarily mix configuration files and other documents (e.g. README files). The given example is similar to the first example above but includes all files matching <tt>&quot;*.conf&quot;</tt> in any subdirectory of <tt>&quot;/etc/collectd.d&quot;</tt>.</dd></dl>
 </dl>
@@ -115,8 +112,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>WriteThreads</code> <i>Num</i></dt>
 <dd>Number of threads to start for dispatching value lists to write plugins. The default value is <code>5</code>, but you may want to increase this if you have more than five plugins that may take relatively long to write to.</dd>
 <dt><code>WriteQueueLimitHigh</code> <i>HighNum</i></dt>
-<dd>
-</dd><dt><code>WriteQueueLimitLow</code> <i>LowNum</i></dt>
+<dt><code>WriteQueueLimitLow</code> <i>LowNum</i></dt>
 <dd>Metrics are read by the <i>read threads</i> and then put into a queue to be handled by the <i>write threads</i>. If one of the <i>write plugins</i> is slow (e.g. network timeouts, I/O saturation of the disk) this queue will grow. In order to avoid running into memory issues in such a case, you can limit the size of this queue. </dd>
 <p> By default, there is no limit and memory may grow indefinitely. This is most likely not an issue for clients, i.e. instances that only handle the local metrics. For servers it is recommended to set this to a non-zero value, though. </p>
 <p> You can set the limits using <code>WriteQueueLimitHigh</code> and <code>WriteQueueLimitLow</code>. Each of them takes a numerical argument which is the number of metrics in the queue. If there are <i>HighNum</i> metrics in the queue, any new metrics <i>will</i> be dropped. If there are less than <i>LowNum</i> metrics in the queue, all new metrics <i>will</i> be enqueued. If the number of metrics currently in the queue is between <i>LowNum</i> and <i>HighNum</i>, the metric is dropped with a probability that is proportional to the number of metrics in the queue (i.e. it increases linearly until it reaches 100%.) </p>
@@ -128,8 +124,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>FQDNLookup</code> <code>true|false</code></dt>
 <dd>If <code>Hostname</code> is determined automatically this setting controls whether or not the daemon should try to figure out the &#8220;fully qualified domain name&#8221;, FQDN. This is done using a lookup of the name returned by <tt>&quot;gethostname&quot;</tt>. This option is enabled by default.</dd>
 <dt><code>PreCacheChain</code> <i>ChainName</i></dt>
-<dd>
-</dd><dt><code>PostCacheChain</code> <i>ChainName</i></dt>
+<dt><code>PostCacheChain</code> <i>ChainName</i></dt>
 <dd>Configure the name of the &#8220;pre-cache chain&#8221; and the &#8220;post-cache chain&#8221;. Please see &#8220;FILTER CONFIGURATION&#8221; below on information on chains and how these setting change the daemon&#8217;s behavior.</dd></dl>
 <h2>Plugin Options</h2>
 <p>Some plugins may register own options. These options must be enclosed in a <tt>&quot;Plugin&quot;</tt>-Section. Which options exist depends on the plugin used. Some plugins require external configuration, too. The <tt>&quot;apache plugin&quot;</tt>, for example, required <tt>&quot;mod_status&quot;</tt> to be configured in the webserver you&#8217;re going to collect data from. These plugins are listed below as well, even if they don&#8217;t require any configuration within collectd&#8217;s configuration file. </p>
@@ -164,26 +159,19 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p> As you can see in the example above, each aggregation has its own <code>Aggregation</code> block. You can have multiple aggregation blocks and aggregation blocks may match the same values, i.e. one value list can update multiple aggregations. The following options are valid inside <code>Aggregation</code> blocks:</p>
 <dl>
 <dt><code>Host</code> <i>Host</i></dt>
-<dd>
-</dd><dt><code>Plugin</code> <i>Plugin</i></dt>
-<dd>
-</dd><dt><code>PluginInstance</code> <i>PluginInstance</i></dt>
-<dd>
-</dd><dt><code>Type</code> <i>Type</i></dt>
-<dd>
-</dd><dt><code>TypeInstance</code> <i>TypeInstance</i></dt>
+<dt><code>Plugin</code> <i>Plugin</i></dt>
+<dt><code>PluginInstance</code> <i>PluginInstance</i></dt>
+<dt><code>Type</code> <i>Type</i></dt>
+<dt><code>TypeInstance</code> <i>TypeInstance</i></dt>
 <dd>Selects the value lists to be added to this aggregation. <code>Type</code> must be a valid data set name, see <i><a href="/docs/linux/man/5-types-db/">types.db</a></i>(5) for details. </dd>
 <p> If the string starts with and ends with a slash (<tt>&quot;/&quot;</tt>), the string is interpreted as a <i>regular expression</i>. The regex flavor used are POSIX extended regular expressions as described in <i><a href="/docs/linux/man/7-regex/">regex</a></i>(7). Example usage: </p>
 <pre> Host &quot;/^db[0-9]\.example\.com$/&quot;</pre>
 <dt><code>GroupBy</code> <code>Host</code>|<code>Plugin</code>|<code>PluginInstance</code>|<code>TypeInstance</code></dt>
 <dd>Group valued by the specified field. The <code>GroupBy</code> option may be repeated to group by multiple fields.</dd>
 <dt><code>SetHost</code> <i>Host</i></dt>
-<dd>
-</dd><dt><code>SetPlugin</code> <i>Plugin</i></dt>
-<dd>
-</dd><dt><code>SetPluginInstance</code> <i>PluginInstance</i></dt>
-<dd>
-</dd><dt><code>SetTypeInstance</code> <i>TypeInstance</i></dt>
+<dt><code>SetPlugin</code> <i>Plugin</i></dt>
+<dt><code>SetPluginInstance</code> <i>PluginInstance</i></dt>
+<dt><code>SetTypeInstance</code> <i>TypeInstance</i></dt>
 <dd>Sets the appropriate part of the identifier to the provided string. </dd>
 <p> The <i>PluginInstance</i> should include the placeholder <tt>&quot;%{aggregation}&quot;</tt> which will be replaced with the aggregation function, e.g. &#8220;average&#8221;. Not including the placeholder will result in duplication warnings and/or messed up values if more than one aggregation function are enabled. </p>
 <p> The following example calculates the average usage of all &#8220;even&#8221; CPUs: </p>
@@ -201,8 +189,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
  &lt;/Plugin&gt;</pre>
 <p>This will create the files:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>foo.example.com/cpu-even-average/cpu-idle</dd>
 <dt>&bull;</dt>
@@ -213,19 +200,14 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>&#8230;</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>CalculateNum</code> <code>true</code>|<code>false</code></dt>
-<dd>
-</dd><dt><code>CalculateSum</code> <code>true</code>|<code>false</code></dt>
-<dd>
-</dd><dt><code>CalculateAverage</code> <code>true</code>|<code>false</code></dt>
-<dd>
-</dd><dt><code>CalculateMinimum</code> <code>true</code>|<code>false</code></dt>
-<dd>
-</dd><dt><code>CalculateMaximum</code> <code>true</code>|<code>false</code></dt>
-<dd>
-</dd><dt><code>CalculateStddev</code> <code>true</code>|<code>false</code></dt>
-<dd>Boolean options for enabling calculation of the number of value lists, their sum, average, minimum, maximum and&nbsp;<wbr>/ or standard deviation. All options are disabled by default.</dd></dl>
+<dt><code>CalculateSum</code> <code>true</code>|<code>false</code></dt>
+<dt><code>CalculateAverage</code> <code>true</code>|<code>false</code></dt>
+<dt><code>CalculateMinimum</code> <code>true</code>|<code>false</code></dt>
+<dt><code>CalculateMaximum</code> <code>true</code>|<code>false</code></dt>
+<dt><code>CalculateStddev</code> <code>true</code>|<code>false</code></dt>
+<dd>Boolean options for enabling calculation of the number of value lists, their sum, average, minimum, maximum and&nbsp;/ or standard deviation. All options are disabled by default.</dd></dl>
 <h3>Plugin amqp</h3>
 <p>The <i></i><i>AMQP</i><i> plugin</i> can be used to communicate with other instances of <i>collectd</i> or third party applications using an AMQP message broker. Values are sent to or received from the broker, which handles routing, queueing and possibly filtering out messages. </p>
 <p> <code>Synopsis:</code> </p>
@@ -275,8 +257,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>VHost</code> <i>VHost</i></dt>
 <dd>Name of the <i>virtual host</i> on the AMQP broker to use. Defaults to &#8220;/&#8221;.</dd>
 <dt><code>User</code> <i>User</i></dt>
-<dd>
-</dd><dt><code>Password</code> <i>Password</i></dt>
+<dt><code>Password</code> <i>Password</i></dt>
 <dd>Credentials used to authenticate to the AMQP broker. By default &#8220;guest&#8221;/&#8220;guest&#8221; is used.</dd>
 <dt><code>Exchange</code> <i>Exchange</i></dt>
 <dd>In <i>Publish</i> blocks, this option specifies the <i>exchange</i> to send values to. By default, &#8220;amq.fanout&#8221; will be used. </dd>
@@ -327,7 +308,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
  &lt;/Location&gt;
  &lt;/IfModule&gt;</pre>
 <p>Since its <tt>&quot;mod_status&quot;</tt> module is very similar to Apache&#8217;s, <code>lighttpd</code> is also supported. It introduces a new field, called <tt>&quot;BusyServers&quot;</tt>, to count the number of currently connected clients. This field is also supported. </p>
-<p> The configuration of the <i>Apache</i> plugin consists of one or more <tt>&quot;&lt;Instance&nbsp;<wbr>/&gt;&quot;</tt> blocks. Each block requires one string argument as the instance name. For example: </p>
+<p> The configuration of the <i>Apache</i> plugin consists of one or more <tt>&quot;&lt;Instance&nbsp;/&gt;&quot;</tt> blocks. Each block requires one string argument as the instance name. For example: </p>
 <pre> &lt;Plugin &quot;apache&quot;&gt;
  &lt;Instance &quot;www1&quot;&gt;
  URL &quot;<a rel="nofollow" href="http://www1.example.com/mod_status?auto">http://www1.example.com/mod_status?auto</a>&quot;
@@ -394,11 +375,9 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p>This plugin reads absolute air pressure using digital barometer sensor on a I2C bus. Supported sensors are:</p>
 <dl>
 <dt><i></i><i>MPL115A2</i><i></i> from Freescale, see &lt;<a rel="nofollow" href="http://www.freescale.com/webapp/sps/site/prod_summary.jsp?code=MPL115A">http://www.freescale.com/webapp/sps/site/prod_summary.jsp?code=MPL115A</a>&gt;.</dt>
-<dd>
-</dd><dt><i></i><i>MPL3115</i><i></i> from Freescale see &lt;<a rel="nofollow" href="http://www.freescale.com/webapp/sps/site/prod_summary.jsp?code=MPL3115A2">http://www.freescale.com/webapp/sps/site/prod_summary.jsp?code=MPL3115A2</a>&gt;.</dt>
-<dd>
-</dd><dt><i></i><i>BMP085</i><i></i> from Bosch Sensortec</dt>
-<dd></dd></dl>
+<dt><i></i><i>MPL3115</i><i></i> from Freescale see &lt;<a rel="nofollow" href="http://www.freescale.com/webapp/sps/site/prod_summary.jsp?code=MPL3115A2">http://www.freescale.com/webapp/sps/site/prod_summary.jsp?code=MPL3115A2</a>&gt;.</dt>
+<dt><i></i><i>BMP085</i><i></i> from Bosch Sensortec</dt>
+</dl>
 <p> The sensor type &#8211; one of the above &#8211; is detected automatically by the plugin and indicated in the plugin_instance (you will see subdirectory &#8220;barometer-mpl115&#8221; or &#8220;barometer-mpl3115&#8221;, or &#8220;barometer-bmp085&#8221;). The order of detection is BMP085 &#8211;&gt; MPL3115 &#8211;&gt; MPL115A2, the first one found will be used (only one sensor can be used by the plugin). </p>
 <p> The plugin provides absolute barometric pressure, air pressure reduced to sea level (several possible approximations) and as an auxiliary value also internal sensor temperature. It uses (expects/provides) typical metric units &#8211; pressure in [hPa], temperature in [C], altitude in [m]. </p>
 <p> It was developed and tested under Linux only. The only platform dependency is the standard Linux i2c-dev interface (the particular bus driver has to support the SM Bus command subset). </p>
@@ -437,17 +416,14 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p> Normalization method &#8211; what approximation/model is used to compute the mean sea level pressure from the air absolute pressure. </p>
 <p> Supported values of the <tt>&quot;method&quot;</tt> (integer between from 0 to 2) are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0</code> &#8211; no conversion, absolute pressure is simply copied over. For this method you do not need to configure &quot;Altitude&quot; or &quot;TemperatureSensor&quot;.</dt>
-<dd>
-</dd><dt><code>1</code> &#8211; international formula for conversion , See &lt;<a rel="nofollow" href="http://en.wikipedia.org/wiki/Atmospheric_pressure#Altitude_atmospheric_pressure_variation">http://en.wikipedia.org/wiki/Atmospheric_pressure#Altitude_atmospheric_pressure_variation</a>&gt;. For this method you have to configure &quot;Altitude&quot; but do not need &quot;TemperatureSensor&quot; (uses fixed global temperature average instead).</dt>
-<dd>
-</dd><dt><code>2</code> &#8211; formula as recommended by the Deutsche Wetterdienst (German Meteorological Service). See &lt;<a rel="nofollow" href="http://de.wikipedia.org/wiki/Barometrische_H%C3%B6henformel#Theorie">http://de.wikipedia.org/wiki/Barometrische_H%C3%B6henformel#Theorie</a>&gt; For this method you have to configure both &quot;Altitude&quot; and &quot;TemperatureSensor&quot;.</dt>
-<dd></dd></dl>
+<dt><code>1</code> &#8211; international formula for conversion , See &lt;<a rel="nofollow" href="http://en.wikipedia.org/wiki/Atmospheric_pressure#Altitude_atmospheric_pressure_variation">http://en.wikipedia.org/wiki/Atmospheric_pressure#Altitude_atmospheric_pressure_variation</a>&gt;. For this method you have to configure &quot;Altitude&quot; but do not need &quot;TemperatureSensor&quot; (uses fixed global temperature average instead).</dt>
+<dt><code>2</code> &#8211; formula as recommended by the Deutsche Wetterdienst (German Meteorological Service). See &lt;<a rel="nofollow" href="http://de.wikipedia.org/wiki/Barometrische_H%C3%B6henformel#Theorie">http://de.wikipedia.org/wiki/Barometrische_H%C3%B6henformel#Theorie</a>&gt; For this method you have to configure both &quot;Altitude&quot; and &quot;TemperatureSensor&quot;.</dt>
+</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>Altitude</code> <i>altitude</i></dt>
 <dd>The altitude (in meters) of the location where you meassure the pressure.</dd>
 <dt><code>TemperatureSensor</code> <i>reference</i></dt>
@@ -516,10 +492,9 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>The <code>Timeout</code> option sets the overall timeout for HTTP requests to <code>URL</code>, in milliseconds. By default, the configured <code>Interval</code> is used to set the timeout.</dd>
 <dt><code>View</code> <i>Name</i></dt>
 <dd>Collect statistics about a specific <i>&#8220;view&#8221;</i>. BIND can behave different, mostly depending on the source IP-address of the request. These different configurations are called &#8220;views&#8221;. If you don&#8217;t use this feature, you most likely are only interested in the <tt>&quot;_default&quot;</tt> view. </dd>
-<p> Within a &lt;<code>View</code>&nbsp;<wbr><i>name</i>&gt; block, you can specify which information you want to collect about a view. If no <code>View</code> block is configured, no detailed view statistics will be collected.</p>
+<p> Within a &lt;<code>View</code>&nbsp;<i>name</i>&gt; block, you can specify which information you want to collect about a view. If no <code>View</code> block is configured, no detailed view statistics will be collected.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>QTypes</code> <code>true</code>|<code>false</code></dt>
 <dd>If enabled, the number of <i>outgoing</i> queries by query type (e. g. <tt>&quot;A&quot;</tt>, <tt>&quot;MX&quot;</tt>) is collected. </dd>
 <p> Default: Enabled.</p>
@@ -535,7 +510,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p> By default no detailed zone information is collected.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>Plugin ceph</h3>
 <p>The ceph plugin collects values from JSON data to be parsed by <code>libyajl</code> (&lt;<a rel="nofollow" href="https://lloyd.github.io/yajl/">https://lloyd.github.io/yajl/</a>&gt;) retrieved from ceph daemon admin sockets. </p>
@@ -748,7 +723,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
  &lt;/Sock&gt;
  &lt;/Plugin&gt;</pre>
 <p>In the <code>Plugin</code> block, there may be one or more <code>URL</code> blocks, each defining a URL to be fetched via HTTP (using libcurl) or <code>Sock</code> blocks defining a unix socket to read JSON from directly. Each of these blocks may have one or more <code>Key</code> blocks. </p>
-<p> The <code>Key</code> string argument must be in a path format. Each component is used to match the key from a JSON map or the index of an JSON array. If a path component of a <code>Key</code> is a <i>*</i>&nbsp;<wbr>wildcard, the values for all map keys or array indices will be collectd. </p>
+<p> The <code>Key</code> string argument must be in a path format. Each component is used to match the key from a JSON map or the index of an JSON array. If a path component of a <code>Key</code> is a <i>*</i>&nbsp;wildcard, the values for all map keys or array indices will be collectd. </p>
 <p> The following options are valid within <code>URL</code> blocks:</p>
 <dl>
 <dt><code>Host</code> <i>Name</i></dt>
@@ -758,22 +733,14 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>Interval</code> <i>Interval</i></dt>
 <dd>Sets the interval (in seconds) in which the values will be collected from this URL. By default the global <code>Interval</code> setting will be used.</dd>
 <dt><code>User</code> <i>Name</i></dt>
-<dd>
-</dd><dt><code>Password</code> <i>Password</i></dt>
-<dd>
-</dd><dt><code>Digest</code> <code>true</code>|<code>false</code></dt>
-<dd>
-</dd><dt><code>VerifyPeer</code> <code>true</code>|<code>false</code></dt>
-<dd>
-</dd><dt><code>VerifyHost</code> <code>true</code>|<code>false</code></dt>
-<dd>
-</dd><dt><code>CACert</code> <i>file</i></dt>
-<dd>
-</dd><dt><code>Header</code> <i>Header</i></dt>
-<dd>
-</dd><dt><code>Post</code> <i>Body</i></dt>
-<dd>
-</dd><dt><code>Timeout</code> <i>Milliseconds</i></dt>
+<dt><code>Password</code> <i>Password</i></dt>
+<dt><code>Digest</code> <code>true</code>|<code>false</code></dt>
+<dt><code>VerifyPeer</code> <code>true</code>|<code>false</code></dt>
+<dt><code>VerifyHost</code> <code>true</code>|<code>false</code></dt>
+<dt><code>CACert</code> <i>file</i></dt>
+<dt><code>Header</code> <i>Header</i></dt>
+<dt><code>Post</code> <i>Body</i></dt>
+<dt><code>Timeout</code> <i>Milliseconds</i></dt>
 <dd>These options behave exactly equivalent to the appropriate options of the <i>cURL</i> plugin. Please see there for a detailed description.</dd>
 <dt><code>&lt;Statistics&gt;</code></dt>
 <dd>One <code>Statistics</code> block can be used to specify cURL statistics to be collected for each request to the remote URL. See the section &#8220;cURL Statistics&#8221; above for details.</dd></dl>
@@ -818,22 +785,14 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <pre> Namespace &quot;s&quot; &quot;<a rel="nofollow" href="http://schemas.xmlsoap.org/soap/envelope/">http://schemas.xmlsoap.org/soap/envelope/</a>&quot;
  Namespace &quot;m&quot; &quot;<a rel="nofollow" href="http://www.w3.org/1998/Math/MathML">http://www.w3.org/1998/Math/MathML</a>&quot;</pre>
 <dt><code>User</code> <i>User</i></dt>
-<dd>
-</dd><dt><code>Password</code> <i>Password</i></dt>
-<dd>
-</dd><dt><code>Digest</code> <code>true</code>|<code>false</code></dt>
-<dd>
-</dd><dt><code>VerifyPeer</code> <code>true</code>|<code>false</code></dt>
-<dd>
-</dd><dt><code>VerifyHost</code> <code>true</code>|<code>false</code></dt>
-<dd>
-</dd><dt><code>CACert</code> <i></i><i>CA</i><i> Cert File</i></dt>
-<dd>
-</dd><dt><code>Header</code> <i>Header</i></dt>
-<dd>
-</dd><dt><code>Post</code> <i>Body</i></dt>
-<dd>
-</dd><dt><code>Timeout</code> <i>Milliseconds</i></dt>
+<dt><code>Password</code> <i>Password</i></dt>
+<dt><code>Digest</code> <code>true</code>|<code>false</code></dt>
+<dt><code>VerifyPeer</code> <code>true</code>|<code>false</code></dt>
+<dt><code>VerifyHost</code> <code>true</code>|<code>false</code></dt>
+<dt><code>CACert</code> <i></i><i>CA</i><i> Cert File</i></dt>
+<dt><code>Header</code> <i>Header</i></dt>
+<dt><code>Post</code> <i>Body</i></dt>
+<dt><code>Timeout</code> <i>Milliseconds</i></dt>
 <dd>These options behave exactly equivalent to the appropriate options of the <i>cURL plugin</i>. Please see there for a detailed description.</dd>
 <dt><code>&lt;Statistics&gt;</code></dt>
 <dd>One <code>Statistics</code> block can be used to specify cURL statistics to be collected for each request to the remote URL. See the section &#8220;cURL Statistics&#8221; above for details.</dd>
@@ -841,8 +800,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Within each <code>URL</code> block, there must be one or more <code>XPath</code> blocks. Each <code>XPath</code> block specifies how to get one type of information. The string argument must be a valid XPath expression which returns a list of &#8220;base elements&#8221;. One value is dispatched for each &#8220;base element&#8221;. </dd>
 <p> Within the <code>XPath</code> block the following options are accepted:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Type</code> <i>Type</i></dt>
 <dd>Specifies the <i>Type</i> used for submitting patches. This determines the number of values that are required / expected and whether the strings are parsed as signed or unsigned integer or as double values. See <i><a href="/docs/linux/man/5-types-db/">types.db</a></i>(5) for details. This option is required.</dd>
 <dt><code>InstancePrefix</code> <i>InstancePrefix</i></dt>
@@ -854,7 +812,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Specifies one or more XPath expression to use for reading the values. The number of XPath expressions must match the number of data sources in the <i>type</i> specified with <code>Type</code> (see above). Each XPath expression must return exactly one element. The element&#8217;s value is then parsed as a number and used as value for the appropriate value in the value list dispatched to the daemon.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>Plugin dbi</h3>
 <p>This plugin uses the <code>dbi</code> library (&lt;<a rel="nofollow" href="http://libdbi.sourceforge.net/">http://libdbi.sourceforge.net/</a>&gt;) to connect to various databases, execute <i></i><i>SQL</i><i></i> statements and read back the results. <i>dbi</i> is an acronym for &#8220;database interface&#8221; in case you were wondering about the name. You can configure how each column is to be interpreted and the plugin will generate one or more data sets from each row returned according to these rules. </p>
@@ -911,8 +869,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p>(That works with MySQL but may not be valid SQL according to the spec. If you use a more strict database server, you may have to select from a dummy table or something.) </p>
 <p> Please note that some databases, for example <code>Oracle</code>, will fail if you include a semicolon at the end of the statement.</p>
 <dt><code>MinVersion</code> <i>Version</i></dt>
-<dd>
-</dd><dt><code>MaxVersion</code> <i>Value</i></dt>
+<dt><code>MaxVersion</code> <i>Value</i></dt>
 <dd>Only use this query for the specified database version. You can use these options to provide multiple queries with the same name but with a slightly different syntax. The plugin will use only those queries, where the specified minimum and maximum versions fit the version of the database in use. </dd>
 <p> The database version is determined by <tt>&quot;dbi_conn_get_engine_version&quot;</tt>, see the libdbi documentation &lt;<a rel="nofollow" href="http://libdbi.sourceforge.net/docs/programmers-guide/reference-conn.html#DBI-CONN-GET-ENGINE-VERSION">http://libdbi.sourceforge.net/docs/programmers-guide/reference-conn.html#DBI-CONN-GET-ENGINE-VERSION</a>&gt; for details. Basically, each part of the version is assumed to be in the range from <code>00</code> to <code>99</code> and all dots are removed. So version &#8220;4.1.2&#8221; becomes &#8220;40102&#8221;, version &#8220;5.0.42&#8221; becomes &#8220;50042&#8221;. </p>
 <p> <code>Warning:</code> The plugin will use <code>all</code> matching queries, so if you specify multiple queries with the same name and <code>overlapping</code> ranges, weird stuff will happen. Don&#8217;t to it! A valid example would be something along these lines: </p>
@@ -956,7 +913,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p> DBDs can register two types of options: String options and numeric options. The plugin will use the <tt>&quot;dbi_conn_set_option&quot;</tt> function when the configuration provides a string and the <tt>&quot;dbi_conn_require_option_numeric&quot;</tt> function when the configuration provides a number. So these two lines will actually result in different calls being used: </p>
 <pre> DriverOption &quot;Port&quot; 1234 # numeric
  DriverOption &quot;Port&quot; &quot;1234&quot; # string</pre>
-<p>Unfortunately, drivers are not too keen to report errors when an unknown option is passed to them, so invalid settings here may go unnoticed. This is not the plugin&#8217;s fault, it will report errors if it gets them from the library&nbsp;<wbr>/ the driver. If a driver complains about an option, the plugin will dump a complete list of all options understood by that driver to the log. There is no way to programmatically find out if an option expects a string or a numeric argument, so you will have to refer to the appropriate DBD&#8216;s documentation to find this out. Sorry.</p>
+<p>Unfortunately, drivers are not too keen to report errors when an unknown option is passed to them, so invalid settings here may go unnoticed. This is not the plugin&#8217;s fault, it will report errors if it gets them from the library&nbsp;/ the driver. If a driver complains about an option, the plugin will dump a complete list of all options understood by that driver to the log. There is no way to programmatically find out if an option expects a string or a numeric argument, so you will have to refer to the appropriate DBD&#8216;s documentation to find this out. Sorry.</p>
 <dt><code>SelectDB</code> <i>Database</i></dt>
 <dd>In some cases, the database name you connect with is not the database name you want to use for querying data. If this option is set, the plugin will &#8220;select&#8221; (switch to) that database after the connection is established.</dd>
 <dt><code>Query</code> <i>QueryName</i></dt>
@@ -994,7 +951,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>IgnoreSelected</code> <code>true</code>|<code>false</code></dt>
 <dd>Sets whether selected disks, i. e. the ones matches by any of the <code>Disk</code> statements, are ignored or if all other disks are ignored. The behavior (hopefully) is intuitive: If no <code>Disk</code> option is configured, all disks are collected. If at least one <code>Disk</code> option is given and no <code>IgnoreSelected</code> or set to <code>false</code>, <code>only</code> matching disks will be collected. If <code>IgnoreSelected</code> is set to <code>true</code>, all disks are collected <code>except</code> the ones matched.</dd>
 <dt><code>UseBSDName</code> <code>true</code>|<code>false</code></dt>
-<dd>Whether to use the device&#8217;s &#8220;BSD Name&#8221;, on Mac&nbsp;<wbr>OS&nbsp;<wbr>X, instead of the default major/minor numbers. Requires collectd to be built with Apple&#8217;s IOKitLib support.</dd>
+<dd>Whether to use the device&#8217;s &#8220;BSD Name&#8221;, on Mac&nbsp;OS&nbsp;X, instead of the default major/minor numbers. Requires collectd to be built with Apple&#8217;s IOKitLib support.</dd>
 <dt><code>UdevNameAttr</code> <i>Attribute</i></dt>
 <dd>Attempt to override disk instance name with the value of a specified udev attribute when built with <code>libudev</code>. If the attribute is not defined for the given device, the default name is used. Example: </dd>
 <pre> UdevNameAttr &quot;DM_NAME&quot;</pre>
@@ -1002,7 +959,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <h3>Plugin dns</h3>
 <dl>
 <dt><code>Interface</code> <i>Interface</i></dt>
-<dd>The dns plugin uses <code>libpcap</code> to capture dns traffic and analyzes it. This option sets the interface that should be used. If this option is not set, or set to &#8220;any&#8221;, the plugin will try to get packets from <code>all</code> interfaces. This may not work on certain platforms, such as Mac&nbsp;<wbr>OS&nbsp;<wbr>X.</dd>
+<dd>The dns plugin uses <code>libpcap</code> to capture dns traffic and analyzes it. This option sets the interface that should be used. If this option is not set, or set to &#8220;any&#8221;, the plugin will try to get packets from <code>all</code> interfaces. This may not work on certain platforms, such as Mac&nbsp;OS&nbsp;X.</dd>
 <dt><code>IgnoreSource</code> <i>IP-address</i></dt>
 <dd>Ignore packets that originate from this address.</dd>
 <dt><code>SelectNumericQueryTypes</code> <code>true</code>|<code>false</code></dt>
@@ -1065,8 +1022,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p>Please make sure to read <i><a href="/docs/linux/man/5-collectd-exec/">collectd-exec</a></i>(5) before using this plugin. It contains valuable information on when the executable is executed and the output that is expected from it.</p>
 <dl>
 <dt><code>Exec</code> <i>User</i>[:[<i>Group</i>]] <i>Executable</i> [<i>&lt;arg&gt;</i> [<i>&lt;arg&gt;</i> &#8230;]]</dt>
-<dd>
-</dd><dt><code>NotificationExec</code> <i>User</i>[:[<i>Group</i>]] <i>Executable</i> [<i>&lt;arg&gt;</i> [<i>&lt;arg&gt;</i> &#8230;]]</dt>
+<dt><code>NotificationExec</code> <i>User</i>[:[<i>Group</i>]] <i>Executable</i> [<i>&lt;arg&gt;</i> [<i>&lt;arg&gt;</i> &#8230;]]</dt>
 <dd>Execute the executable <i>Executable</i> as user <i>User</i>. If the user name is followed by a colon and a group name, the effective group is set to that group. The real group and saved-set group will be set to the default group of that user. If no group is given the effective group ID will be the same as the real group ID. </dd>
 <p> Please note that in order to change the user and/or group the daemon needs superuser privileges. If the daemon is run as an unprivileged user you must specify the same user/group here. If the daemon is run with superuser privileges, you must supply a non-root user here. </p>
 <p> The executable may be followed by optional arguments that are passed to the program. Please note that due to the configuration parsing numbers and boolean values may be changed. If you want to be absolutely sure that something is passed as-is please enclose it in quotes. </p>
@@ -1144,12 +1100,11 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dl>
 <dt><code>MCReceiveFrom</code> <i>MCGroup</i> [<i>Port</i>]</dt>
 <dd>Sets sets the multicast group and UDP port to which to subscribe. </dd>
-<p> Default: <code>239.2.11.71</code>&nbsp;<wbr>/&nbsp;<wbr><code>8649</code></p>
+<p> Default: <code>239.2.11.71</code>&nbsp;/&nbsp;<code>8649</code></p>
 <dt>&lt;<code>Metric</code> <i>Name</i>&gt;</dt>
 <dd>These blocks add a new metric conversion to the internal table. <i>Name</i>, the string argument to the <code>Metric</code> block, is the metric name as used by Ganglia.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Type</code> <i>Type</i></dt>
 <dd>Type to map this metric to. Required.</dd>
 <dt><code>TypeInstance</code> <i>Instance</i></dt>
@@ -1158,7 +1113,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Data source to map this metric to. If the configured type has exactly one data source, this is optional. Otherwise the option is required.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>Plugin gps</h3>
 <p>The <tt>&quot;gps plugin&quot;</tt> connects to gpsd on the host machine. The host, port, timeout and pause are configurable. </p>
@@ -1202,37 +1157,31 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p> The argument <i>Host</i> may be a hostname, an IPv4 address, or an IPv6 address. </p>
 <p> Optionally, <code>Server</code> may be specified as a configuration block which supports the following options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>EnableSSL</code> <code>false</code>|<code>true</code></dt>
 <dd>Whether to require SSL for outgoing connections. Default: false.</dd>
 <dt><code>SSLCACertificateFile</code> <i>Filename</i></dt>
-<dd>
-</dd><dt><code>SSLCertificateFile</code> <i>Filename</i></dt>
-<dd>
-</dd><dt><code>SSLCertificateKeyFile</code> <i>Filename</i></dt>
+<dt><code>SSLCertificateFile</code> <i>Filename</i></dt>
+<dt><code>SSLCertificateKeyFile</code> <i>Filename</i></dt>
 <dd>Filenames specifying SSL certificate and key material to be used with SSL connections.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>Listen</code> <i>Host</i> <i>Port</i></dt>
 <dd>The <code>Listen</code> statement sets the network address to bind to. When multiple statements are specified, the daemon will bind to all of them. If none are specified, it defaults to <code>0.0.0.0:50051</code>. </dd>
 <p> The argument <i>Host</i> may be a hostname, an IPv4 address, or an IPv6 address. </p>
 <p> Optionally, <code>Listen</code> may be specified as a configuration block which supports the following options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>EnableSSL</code> <i>true</i>|<i>false</i></dt>
 <dd>Whether to enable SSL for incoming connections. Default: false.</dd>
 <dt><code>SSLCACertificateFile</code> <i>Filename</i></dt>
-<dd>
-</dd><dt><code>SSLCertificateFile</code> <i>Filename</i></dt>
-<dd>
-</dd><dt><code>SSLCertificateKeyFile</code> <i>Filename</i></dt>
+<dt><code>SSLCertificateFile</code> <i>Filename</i></dt>
+<dt><code>SSLCertificateKeyFile</code> <i>Filename</i></dt>
 <dd>Filenames specifying SSL certificate and key material to be used with SSL connections.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>Plugin hddtemp</h3>
 <p>To get values from <code>hddtemp</code> collectd connects to <code>localhost</code> (127.0.0.1), port <code>7634/tcp</code>. The <code>Host</code> and <code>Port</code> options can be used to change these default values, see below. <tt>&quot;hddtemp&quot;</tt> has to be running to work correctly. If <tt>&quot;hddtemp&quot;</tt> is not running timeouts may appear which may interfere with other statistics.. </p>
@@ -1267,9 +1216,9 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>The interval within which to retrieve statistics on monitored events in seconds. For milliseconds divide the time by 1000 for example if the desired interval is 50ms, set interval to 0.05. Due to limited capacity of counters it is not recommended to set interval higher than 1 sec.</dd>
 <dt><code>Cores</code> <i>cores groups</i></dt>
 <dd>All events are reported on a per core basis. Monitoring of the events can be configured for group of cores (aggregated statistics). This field defines groups of cores on which to monitor supported events. The field is represented as list of strings with core group values. Each string represents a list of cores in a group. Allowed formats are:<br/>
-&nbsp;<wbr>0,1,2,3<br/>
-&nbsp;<wbr>0-10,20-18<br/>
-&nbsp;<wbr>1,3,5-8,10,0&#215;10-12 </dd>
+&nbsp;0,1,2,3<br/>
+&nbsp;0-10,20-18<br/>
+&nbsp;1,3,5-8,10,0&#215;10-12 </dd>
 <p> If an empty string is provided as value for this field default cores configuration is applied &#8211; a separate group is created for each core.</dl>
 <p> <code>Note:</code> By default global interval is used to retrieve statistics on monitored events. To configure a plugin specific interval use <code>Interval</code> option of the intel_rdt &lt;LoadPlugin&gt; block. For milliseconds divide the time by 1000 for example if the desired interval is 50ms, set interval to 0.05. Due to limited capacity of counters it is not recommended to set interval higher than 1 sec.</p>
 <h3>Plugin interface</h3>
@@ -1306,8 +1255,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <h3>Plugin iptables</h3>
 <dl>
 <dt><code>Chain</code> <i>Table</i> <i>Chain</i> [<i>Comment|Number</i> [<i>Name</i>]]</dt>
-<dd>
-</dd><dt><code>Chain6</code> <i>Table</i> <i>Chain</i> [<i>Comment|Number</i> [<i>Name</i>]]</dt>
+<dt><code>Chain6</code> <i>Table</i> <i>Chain</i> [<i>Comment|Number</i> [<i>Name</i>]]</dt>
 <dd>Select the iptables/ip6tables filter rules to count packets and bytes from. </dd>
 <p> If only <i>Table</i> and <i>Chain</i> are given, this plugin will collect the counters of all rules which have a comment-match. The comment is then used as type-instance. </p>
 <p> If <i>Comment</i> or <i>Number</i> is given, only the rule with the matching comment or the <i>n</i>th rule will be collected. Again, the comment (or the number) will be used as the type-instance. </p>
@@ -1472,8 +1420,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Controls the behavior of the <code>Temperature</code> setting above. If set to <code>false</code> (the default) only temperatures matching a <code>Temperature</code> option are reported or, if no <code>Temperature</code> option is specified, all temperatures are reported. If set to <code>true</code>, matching temperatures are <i>ignored</i> and all other temperatures are reported. </dd>
 <p> Known temperature names are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>die</dt>
 <dd>Die of the CPU</dd>
 <dt>devmem</dt>
@@ -1490,7 +1437,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Voltage ddq</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>ShowPower</code> <code>true</code>|<code>false</code></dt>
 <dd>If enabled (the default) various temperatures of the MIC system are reported.</dd>
 <dt><code>Power</code> <i>Name</i></dt>
@@ -1499,8 +1446,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Controls the behavior of the <code>Power</code> setting above. If set to <code>false</code> (the default) only power readings matching a <code>Power</code> option are reported or, if no <code>Power</code> option is specified, all power readings are reported. If set to <code>true</code>, matching power readings are <i>ignored</i> and all other power readings are reported. </dd>
 <p> Known power names are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>total0</dt>
 <dd>Total power utilization averaged over Time Window 0 (uWatts).</dd>
 <dt>total1</dt>
@@ -1523,7 +1469,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Memory subsystem rail (uVolts).</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>Plugin memory</h3>
 <p>The <i>memory plugin</i> provides the following configuration options:</p>
@@ -1579,10 +1525,9 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dl>
 <dt>&lt;<code>Data</code> <i>Name</i>&gt; blocks</dt>
 <dd>Data blocks define a mapping between register numbers and the &#8220;types&#8221; used by <i>collectd</i>. </dd>
-<p> Within &lt;Data&nbsp;<wbr>/&gt; blocks, the following options are allowed:</p>
+<p> Within &lt;Data&nbsp;/&gt; blocks, the following options are allowed:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>RegisterBase</code> <i>Number</i></dt>
 <dd>Configures the base register to read from the device. If the option <code>RegisterType</code> has been set to <code>Uint32</code> or <code>Float</code>, this and the next register will be read (the register number is increased by one).</dd>
 <dt><code>RegisterType</code> <code>Int16</code>|<code>Int32</code>|<code>Uint16</code>|<code>Uint32</code>|<code>Float</code></dt>
@@ -1595,13 +1540,12 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Sets the type instance to use when dispatching the value to <i>collectd</i>. If unset, an empty string (no type instance) is used.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>&lt;<code>Host</code> <i>Name</i>&gt; blocks</dt>
 <dd>Host blocks are used to specify to which hosts to connect and what data to read from their &#8220;slaves&#8221;. The string argument <i>Name</i> is used as hostname when dispatching the values to <i>collectd</i>. </dd>
-<p> Within &lt;Host&nbsp;<wbr>/&gt; blocks, the following options are allowed:</p>
+<p> Within &lt;Host&nbsp;/&gt; blocks, the following options are allowed:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Address</code> <i>Hostname</i></dt>
 <dd>For Modbus/TCP, specifies the node name (the actual network address) used to connect to the host. This may be an IP address or a hostname. Please note that the used <i>libmodbus</i> library only supports IPv4 at the moment.</dd>
 <dt><code>Port</code> <i>Service</i></dt>
@@ -1614,21 +1558,20 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Sets the interval (in seconds) in which the values will be collected from this host. By default the global <code>Interval</code> setting will be used.</dd>
 <dt>&lt;<code>Slave</code> <i></i><i>ID</i><i></i>&gt;</dt>
 <dd>Over each connection, multiple Modbus devices may be reached. The slave ID is used to specify which device should be addressed. For each device you want to query, one <code>Slave</code> block must be given. </dd>
-<p> Within &lt;Slave&nbsp;<wbr>/&gt; blocks, the following options are allowed:</p>
+<p> Within &lt;Slave&nbsp;/&gt; blocks, the following options are allowed:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Instance</code> <i>Instance</i></dt>
 <dd>Specify the plugin instance to use when dispatching the values to <i>collectd</i>. By default &quot;slave_<i></i><i>ID</i><i></i>&quot; is used.</dd>
 <dt><code>Collect</code> <i>DataName</i></dt>
 <dd>Specifies which data to retrieve from the device. <i>DataName</i> must be the same string as the <i>Name</i> argument passed to a <code>Data</code> block. You can specify this option multiple times to collect more than one value from a slave. At least one <code>Collect</code> option is mandatory.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>Plugin mqtt</h3>
 <p>The <i></i><i>MQTT</i><i> plugin</i> can send metrics to MQTT (<code>Publish</code> blocks) and receive values from MQTT (<code>Subscribe</code> blocks). </p>
@@ -1659,8 +1602,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>QoS</code> [<code>0</code>&#8211;<code>2</code>]</dt>
 <dd>Sets the <i>Quality of Service</i>, with the values <tt>0</tt>, <tt>1</tt> and <tt>2</tt> meaning:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0</code></dt>
 <dd>At most once</dd>
 <dt><code>1</code></dt>
@@ -1746,8 +1688,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>InnodbStats</code> <i>true|false</i></dt>
 <dd>If enabled, metrics about the InnoDB storage engine are collected. Disabled by default.</dd>
 <dt><code>MasterStats</code> <i>true|false</i></dt>
-<dd>
-</dd><dt><code>SlaveStats</code> <i>true|false</i></dt>
+<dt><code>SlaveStats</code> <i>true|false</i></dt>
 <dd>Enable the collection of master / slave statistics in a replication setup. In order to be able to get access to these statistics, the user needs special privileges. See the <code>User</code> documentation above. Defaults to <code>false</code>.</dd>
 <dt><code>SlaveNotifications</code> <i>true|false</i></dt>
 <dd>If enabled, the plugin sends a notification if the replication slave I/O and / or SQL threads are not running. Defaults to <code>false</code>.</dd>
@@ -1856,8 +1797,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p> Type: integer </p>
 <p> Default: 80 for protocol &#8220;http&#8221;, 443 for protocol &#8220;https&#8221;</p>
 <dt><code>User</code> <i>User</i></dt>
-<dd>
-</dd><dt><code>Password</code> <i>Password</i></dt>
+<dt><code>Password</code> <i>Password</i></dt>
 <dd>The username and password to use to login to the NetApp. </dd>
 <p> Mandatory </p>
 <p> Type: string</p>
@@ -1958,20 +1898,16 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>Interval</code> <i>Seconds</i></dt>
 <dd>Collect volume performance data every <i>Seconds</i> seconds.</dd>
 <dt><code>GetIO</code> <i>Volume</i></dt>
-<dd>
-</dd><dt><code>GetOps</code> <i>Volume</i></dt>
-<dd>
-</dd><dt><code>GetLatency</code> <i>Volume</i></dt>
+<dt><code>GetOps</code> <i>Volume</i></dt>
+<dt><code>GetLatency</code> <i>Volume</i></dt>
 <dd>Select the given volume for IO, operations or latency statistics collection. The argument is the name of the volume without the <tt>&quot;/vol/&quot;</tt> prefix. </dd>
 <p> Since the standard ignorelist functionality is used here, you can use a string starting and ending with a slash to specify regular expression matching: To match the volumes &#8220;vol0&#8221;, &#8220;vol2&#8221; and &#8220;vol7&#8221;, you can use this regular expression: </p>
 <pre> GetIO &quot;/^vol[027]$/&quot;</pre>
 <p>If no regular expression is specified, an exact match is required. Both, regular and exact matching are case sensitive. </p>
 <p> If no volume was specified at all for either of the three options, that data will be collected for all available volumes.</p>
 <dt><code>IgnoreSelectedIO</code> <code>true</code>|<code>false</code></dt>
-<dd>
-</dd><dt><code>IgnoreSelectedOps</code> <code>true</code>|<code>false</code></dt>
-<dd>
-</dd><dt><code>IgnoreSelectedLatency</code> <code>true</code>|<code>false</code></dt>
+<dt><code>IgnoreSelectedOps</code> <code>true</code>|<code>false</code></dt>
+<dt><code>IgnoreSelectedLatency</code> <code>true</code>|<code>false</code></dt>
 <dd>When set to <code>true</code>, the volumes selected for IO, operations or latency statistics collection will be ignored and the data will be collected for all other volumes. </dd>
 <p> When set to <code>false</code>, data will only be collected for the specified volumes and all other volumes will be ignored. </p>
 <p> If no volumes have been specified with the above <code>Get*</code> options, all volumes will be collected regardless of the <code>IgnoreSelected*</code> option. </p>
@@ -2012,18 +1948,15 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p>The <tt>&quot;netlink&quot;</tt> plugin uses a netlink socket to query the Linux kernel about statistics of various interface and routing aspects.</p>
 <dl>
 <dt><code>Interface</code> <i>Interface</i></dt>
-<dd>
-</dd><dt><code>VerboseInterface</code> <i>Interface</i></dt>
+<dt><code>VerboseInterface</code> <i>Interface</i></dt>
 <dd>Instruct the plugin to collect interface statistics. This is basically the same as the statistics provided by the <tt>&quot;interface&quot;</tt> plugin (see above) but potentially much more detailed. </dd>
 <p> When configuring with <code>Interface</code> only the basic statistics will be collected, namely octets, packets, and errors. These statistics are collected by the <tt>&quot;interface&quot;</tt> plugin, too, so using both at the same time is no benefit. </p>
 <p> When configured with <code>VerboseInterface</code> all counters <code>except</code> the basic ones, so that no data needs to be collected twice if you use the <tt>&quot;interface&quot;</tt> plugin. This includes dropped packets, received multicast packets, collisions and a whole zoo of differentiated RX and TX errors. You can try the following command to get an idea of what awaits you: </p>
 <pre> ip -s -s link list</pre>
 <p>If <i>Interface</i> is <code>All</code>, all interfaces will be selected.</p>
 <dt><code>QDisc</code> <i>Interface</i> [<i>QDisc</i>]</dt>
-<dd>
-</dd><dt><code>Class</code> <i>Interface</i> [<i>Class</i>]</dt>
-<dd>
-</dd><dt><code>Filter</code> <i>Interface</i> [<i>Filter</i>]</dt>
+<dt><code>Class</code> <i>Interface</i> [<i>Class</i>]</dt>
+<dt><code>Filter</code> <i>Interface</i> [<i>Filter</i>]</dt>
 <dd>Collect the octets and packets that pass a certain qdisc, class or filter. </dd>
 <p> QDiscs and classes are identified by their type and handle (or classid). Filters don&#8217;t necessarily have a handle, therefore the parent&#8217;s handle is used. The notation used in collectd differs from that used in <i>tc</i>(1) in that it doesn&#8217;t skip the major or minor number if it&#8217;s zero and doesn&#8217;t print special ids by their name. So, for example, a qdisc may be identified by <tt>&quot;pfifo_fast-1:0&quot;</tt> even though the minor number of <code>all</code> qdiscs is zero and thus not displayed by <i>tc</i>(1). </p>
 <p> If <code>QDisc</code>, <code>Class</code>, or <code>Filter</code> is given without the second argument, i. .e. without an identifier, all qdiscs, classes, or filters that are associated with that interface will be collected. </p>
@@ -2061,8 +1994,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p> The argument <i>Host</i> may be a hostname, an IPv4 address or an IPv6 address. The optional second argument specifies a port number or a service name. If not given, the default, <code>25826</code>, is used. </p>
 <p> The following options are recognized within <code>Server</code> blocks:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>SecurityLevel</code> <code>Encrypt</code>|<code>Sign</code>|<code>None</code></dt>
 <dd>Set the security you require for network communication. When the security level has been set to <code>Encrypt</code>, data sent over the network will be encrypted using <i></i><i>AES-256</i><i></i>. The integrity of encrypted packets is ensured using <i></i><i>SHA-1</i><i></i>. When set to <code>Sign</code>, transmitted data is signed using the <i></i><i>HMAC-SHA-256</i><i></i> message authentication code. When set to <code>None</code>, data is sent without any security. </dd>
 <p> This feature is only available if the <i>network</i> plugin was linked with <i>libgcrypt</i>.</p>
@@ -2078,14 +2010,13 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Sets the interval at which to re-resolve the DNS for the <i>Host</i>. This is useful to force a regular DNS lookup to support a high availability setup. If not specified, re-resolves are never attempted.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>&lt;Listen</code> <i>Host</i> [<i>Port</i>]<code>&gt;</code></dt>
 <dd>The <code>Listen</code> statement sets the interfaces to bind to. When multiple statements are found the daemon will bind to multiple interfaces. </dd>
 <p> The argument <i>Host</i> may be a hostname, an IPv4 address or an IPv6 address. If the argument is a multicast address the daemon will join that multicast group. The optional second argument specifies a port number or a service name. If not given, the default, <code>25826</code>, is used. </p>
 <p> The following options are recognized within <tt>&quot;&lt;Listen&gt;&quot;</tt> blocks:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>SecurityLevel</code> <code>Encrypt</code>|<code>Sign</code>|<code>None</code></dt>
 <dd>Set the security you require for network communication. When the security level has been set to <code>Encrypt</code>, only encrypted data will be accepted. The integrity of encrypted packets is ensured using <i></i><i>SHA-1</i><i></i>. When set to <code>Sign</code>, only signed and encrypted data is accepted. When set to <code>None</code>, all data will be accepted. If an <code>AuthFile</code> option was given (see below), encrypted data is decrypted if possible. </dd>
 <p> This feature is only available if the <i>network</i> plugin was linked with <i>libgcrypt</i>.</p>
@@ -2099,11 +2030,11 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Set the incoming interface for IP packets explicitly. This applies at least to IPv6 packets and if possible to IPv4. If this option is not applicable, undefined or a non-existent interface name is specified, the default behavior is, to let the kernel choose the appropriate interface. Thus incoming traffic gets only accepted, if it arrives on the given interface.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>TimeToLive</code> <i>1-255</i></dt>
 <dd>Set the time-to-live of sent packets. This applies to all, unicast and multicast, and IPv4 and IPv6 packets. The default is to not change this value. That means that multicast packets will be sent with a TTL of <tt>1</tt> (one) on most operating systems.</dd>
 <dt><code>MaxPacketSize</code> <i>1024-65535</i></dt>
-<dd>Set the maximum size for datagrams received over the network. Packets larger than this will be truncated. Defaults to 1452 bytes, which is the maximum payload size that can be transmitted in one Ethernet frame using IPv6&nbsp;<wbr>/ UDP. </dd>
+<dd>Set the maximum size for datagrams received over the network. Packets larger than this will be truncated. Defaults to 1452 bytes, which is the maximum payload size that can be transmitted in one Ethernet frame using IPv6&nbsp;/ UDP. </dd>
 <p> On the server side, this limit should be set to the largest value used on <i>any</i> client. Likewise, the value on the client must not be larger than the value on the server, or data will be lost. </p>
 <p> <code>Compatibility:</code> Versions prior to <i>version 4.8</i> used a fixed sized buffer of 1024 bytes. Versions <i>4.8</i>, <i>4.9</i> and <i>4.10</i> used a default value of 1024 bytes to avoid problems when sending data to an older server.</p>
 <dt><code>Forward</code> <i>true|false</i></dt>
@@ -2133,10 +2064,8 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p> The Desktop Notification Specification can be found at &lt;<a rel="nofollow" href="http://www.galago-project.org/specs/notification/">http://www.galago-project.org/specs/notification/</a>&gt;.</p>
 <dl>
 <dt><code>OkayTimeout</code> <i>timeout</i></dt>
-<dd>
-</dd><dt><code>WarningTimeout</code> <i>timeout</i></dt>
-<dd>
-</dd><dt><code>FailureTimeout</code> <i>timeout</i></dt>
+<dt><code>WarningTimeout</code> <i>timeout</i></dt>
+<dt><code>FailureTimeout</code> <i>timeout</i></dt>
 <dd>Set the <i>timeout</i>, in milliseconds, after which to expire the notification for <tt>&quot;OKAY&quot;</tt>, <tt>&quot;WARNING&quot;</tt> and <tt>&quot;FAILURE&quot;</tt> severities respectively. If zero has been specified, the displayed notification will not be closed at all &#8211; the user has to do so herself. These options default to 5000. If a negative number has been specified, the default is used as well.</dd></dl>
 <h3>Plugin notify_email</h3>
 <p>The <i>notify_email</i> plugin uses the <i></i><i>ESMTP</i><i></i> library to send notifications to a configured email address. </p>
@@ -2261,7 +2190,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>An integer which sets the LDAP protocol version number to use when connecting to the <i>OpenLDAP</i> server. Defaults to <code>3</code> for using <i>LDAPv3</i>.</dd></dl>
 <h3>Plugin openvpn</h3>
 <p>The OpenVPN plugin reads a status file maintained by OpenVPN and gathers traffic statistics about connected clients. </p>
-<p> To set up OpenVPN to write to the status file periodically, use the <code>&#8211;status</code> option of OpenVPN. Since OpenVPN can write two different formats, you need to set the required format, too. This is done by setting <code>&#8211;status-version</code> to <code>2</code>. </p>
+<p> To set up OpenVPN to write to the status file periodically, use the <code>--status</code> option of OpenVPN. Since OpenVPN can write two different formats, you need to set the required format, too. This is done by setting <code>--status-version</code> to <code>2</code>. </p>
 <p> So, in a nutshell you need: </p>
 <pre> openvpn $OTHER_OPTIONS \
  --status &quot;/var/run/openvpn-status&quot; 10 \
@@ -2344,8 +2273,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt>&lt;<code>View</code> <i>Name</i>&gt; block</dt>
 <dd>The packets sent by the Pinba extension include the hostname of the server, the server name (the name of the virtual host) and the script that was executed. Using <code>View</code> blocks it is possible to separate the data into multiple groups to get more meaningful statistics. Each packet is added to all matching groups, so that a packet may be accounted for more than once.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Host</code> <i>Host</i></dt>
 <dd>Matches the hostname of the system the webserver / script is running on. This will contain the result of the <i><a href="/docs/linux/man/2-gethostname/">gethostname</a></i>(2) system call. If not configured, all hostnames will be accepted.</dd>
 <dt><code>Server</code> <i>Server</i></dt>
@@ -2354,7 +2282,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Matches the name of the <i>script name</i>, i.e. the contents of the <tt>$_SERVER[&quot;SCRIPT_NAME&quot;]</tt> variable when within PHP. If not configured, all script names will be accepted.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>Plugin ping</h3>
 <p>The <i>Ping</i> plugin starts a new thread which sends ICMP &#8220;ping&#8221; packets to the configured hosts periodically and measures the network latency. Whenever the <tt>&quot;read&quot;</tt> function of the plugin is called, it submits the average latency, the standard deviation and the drop rate for each host. </p>
@@ -2444,8 +2372,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>Param</code> <i>hostname</i>|<i>database</i>|<i>instance</i>|<i>username</i>|<i>interval</i></dt>
 <dd>Specify the parameters which should be passed to the SQL query. The parameters are referred to in the SQL query as $1, $2, etc. in the same order as they appear in the configuration file. The value of the parameter is determined depending on the value of the <code>Param</code> option as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>hostname</i></dt>
 <dd>The configured hostname of the database connection. If a UNIX domain socket is used, the parameter expands to &#8220;localhost&#8221;.</dd>
 <dt><i>database</i></dt>
@@ -2462,8 +2389,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>PluginInstanceFrom</code> <i>column</i></dt>
 <dd>Specify how to create the &#8220;PluginInstance&#8221; for reporting this query results. Only one column is supported. You may concatenate fields and string values in the query statement to get the required results.</dd>
 <dt><code>MinVersion</code> <i>version</i></dt>
-<dd>
-</dd><dt><code>MaxVersion</code> <i>version</i></dt>
+<dt><code>MaxVersion</code> <i>version</i></dt>
 <dd>Specify the minimum or maximum version of PostgreSQL that this query should be used with. Some statistics might only be available with certain versions of PostgreSQL. This allows you to specify multiple queries with the same name but which apply to different versions, thus allowing you to use the same configuration in a heterogeneous environment. </dd>
 <p> The <i>version</i> has to be specified as the concatenation of the major, minor and patch-level versions, each represented as two-decimal-digit numbers. For example, version 8.2.3 will become 80203.</dl>
 <p> The <code>Result</code> block defines how to handle the values returned from the query. It defines which column holds which value and how to dispatch that value to the daemon.</p>
@@ -2472,8 +2398,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>The <i>type</i> name to be used when dispatching the values. The type describes how to handle the data and where to store it. See <i><a href="/docs/linux/man/5-types-db/">types.db</a></i>(5) for more details on types and their configuration. The number and type of values (as selected by the <code>ValuesFrom</code> option) has to match the type of the given name. </dd>
 <p> This option is mandatory.</p>
 <dt><code>InstancePrefix</code> <i>prefix</i></dt>
-<dd>
-</dd><dt><code>InstancesFrom</code> <i>column0</i> [<i>column1</i> &#8230;]</dt>
+<dt><code>InstancesFrom</code> <i>column0</i> [<i>column1</i> &#8230;]</dt>
 <dd>Specify how to create the &#8220;TypeInstance&#8221; for each data set (i. e. line). <code>InstancePrefix</code> defines a static prefix that will be prepended to all type instances. <code>InstancesFrom</code> defines the column names whose values will be used to create the type instance. Multiple values will be joined together using the hyphen (<tt>&quot;-&quot;</tt>) as separation character. </dd>
 <p> The plugin itself does not check whether or not all built instances are different. It is your responsibility to assure that each is unique. </p>
 <p> Both options are optional. If none is specified, the type instance will be empty.</p>
@@ -2500,21 +2425,17 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p> In addition, the following detailed queries are available by default. Please note that each of those queries collects information <code>by table</code>, thus, potentially producing <code>a lot</code> of data. For details see the description of the non-by_table queries above.</p>
 <dl>
 <dt><code>queries_by_table</code></dt>
-<dd>
-</dd><dt><code>query_plans_by_table</code></dt>
-<dd>
-</dd><dt><code>table_states_by_table</code></dt>
-<dd>
-</dd><dt><code>disk_io_by_table</code></dt>
-<dd></dd></dl>
+<dt><code>query_plans_by_table</code></dt>
+<dt><code>table_states_by_table</code></dt>
+<dt><code>disk_io_by_table</code></dt>
+</dl>
 <p> The <code>Writer</code> block defines a PostgreSQL writer backend. It accepts a single mandatory argument specifying the name of the writer. This will then be used in the <code>Database</code> specification in order to activate the writer instance. The names of all writers have to be unique. The following options may be specified:</p>
 <dl>
 <dt><code>Statement</code> <i>sql statement</i></dt>
 <dd>This mandatory option specifies the SQL statement that will be executed for each submitted value. A single SQL statement is allowed only. Anything after the first semicolon will be ignored. </dd>
 <p> Nine parameters will be passed to the statement and should be specified as tokens $1, $2, through $9 in the statement string. The following values are made available through those parameters:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>$1</code></dt>
 <dd>The timestamp of the queried value as an RFC 3339-formatted local time.</dd>
 <dt><code>$2</code></dt>
@@ -2560,8 +2481,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>SSLMode</code> <i>disable</i>|<i>allow</i>|<i>prefer</i>|<i>require</i></dt>
 <dd>Specify whether to use an SSL connection when contacting the server. The following modes are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>disable</i></dt>
 <dd>Do not use SSL at all.</dd>
 <dt><i>allow</i></dt>
@@ -2572,7 +2492,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Use SSL only.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>Instance</code> <i>name</i></dt>
 <dd>Specify the plugin instance name that should be used instead of the database name (which is the default, if this option has not been specified). This allows one to query multiple databases of the same name on the same host (e.g. when running multiple database server versions in parallel).</dd>
 <dt><code>KRBSrvName</code> <i>kerberos_service_name</i></dt>
@@ -2585,15 +2505,14 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Assigns the specified <i>writer</i> backend to the database connection. This causes all collected data to be send to the database using the settings defined in the writer configuration (see the section &#8220;FILTER CONFIGURATION&#8221; below for details on how to selectively send data to certain plugins). </dd>
 <p> Each writer will register a flush callback which may be used when having long transactions enabled (see the <code>CommitInterval</code> option above). When issuing the <code>FLUSH</code> command (see <i><a href="/docs/linux/man/5-collectd-unixsock/">collectd-unixsock</a></i>(5) for details) the current transaction will be committed right away. Two different kinds of flush callbacks are available with the <tt>&quot;postgresql&quot;</tt> plugin:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>postgresql</code></dt>
 <dd>Flush all writer backends.</dd>
 <dt><code>postgresql-</code><i>database</i></dt>
 <dd>Flush all writers of the specified <i>database</i> only.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>Plugin powerdns</h3>
 <p>The <tt>&quot;powerdns&quot;</tt> plugin queries statistics from an authoritative PowerDNS nameserver and/or a PowerDNS recursor. Since both offer a wide variety of values, many of which are probably meaningless to most users, but may be useful for some. So you may chose which values to collect, but if you don&#8217;t, some reasonable defaults will be collected. </p>
@@ -2612,65 +2531,43 @@ description: "collectd.conf – Configuration for the system statistics collecti
  &lt;/Plugin&gt;</pre>
 <dl>
 <dt><code>Server</code> and <code>Recursor</code> block</dt>
-<dd>The <code>Server</code> block defines one authoritative server to query, the <code>Recursor</code> does the same for an recursing server. The possible options in both blocks are the same, though. The argument defines a name for the server&nbsp;<wbr>/ recursor and is required.</dd>
+<dd>The <code>Server</code> block defines one authoritative server to query, the <code>Recursor</code> does the same for an recursing server. The possible options in both blocks are the same, though. The argument defines a name for the server&nbsp;/ recursor and is required.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Collect</code> <i>Field</i></dt>
 <dd>Using the <code>Collect</code> statement you can select which values to collect. Here, you specify the name of the values as used by the PowerDNS servers, e. g. <tt>&quot;dlg-only-drops&quot;</tt>, <tt>&quot;answers10-100&quot;</tt>. </dd>
 <p> The method of getting the values differs for <code>Server</code> and <code>Recursor</code> blocks: When querying the server a <tt>&quot;SHOW *&quot;</tt> command is issued in any case, because that&#8217;s the only way of getting multiple values out of the server at once. collectd then picks out the values you have selected. When querying the recursor, a command is generated to query exactly these values. So if you specify invalid fields when querying the recursor, a syntax error may be returned by the daemon and collectd may not collect any values at all. </p>
 <p> If no <code>Collect</code> statement is given, the following <code>Server</code> values will be collected:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>latency</dt>
-<dd>
-</dd><dt>packetcache-hit</dt>
-<dd>
-</dd><dt>packetcache-miss</dt>
-<dd>
-</dd><dt>packetcache-size</dt>
-<dd>
-</dd><dt>query-cache-hit</dt>
-<dd>
-</dd><dt>query-cache-miss</dt>
-<dd>
-</dd><dt>recursing-answers</dt>
-<dd>
-</dd><dt>recursing-questions</dt>
-<dd>
-</dd><dt>tcp-answers</dt>
-<dd>
-</dd><dt>tcp-queries</dt>
-<dd>
-</dd><dt>udp-answers</dt>
-<dd>
-</dd><dt>udp-queries</dt>
-<dd></dd></dl>
+<dt>packetcache-hit</dt>
+<dt>packetcache-miss</dt>
+<dt>packetcache-size</dt>
+<dt>query-cache-hit</dt>
+<dt>query-cache-miss</dt>
+<dt>recursing-answers</dt>
+<dt>recursing-questions</dt>
+<dt>tcp-answers</dt>
+<dt>tcp-queries</dt>
+<dt>udp-answers</dt>
+<dt>udp-queries</dt>
+</dl>
 </dl>
 <dl>
 <dd>The following <code>Recursor</code> values will be collected by default:</dd>
 <dl>
 <dt>noerror-answers</dt>
-<dd>
-</dd><dt>nxdomain-answers</dt>
-<dd>
-</dd><dt>servfail-answers</dt>
-<dd>
-</dd><dt>sys-msec</dt>
-<dd>
-</dd><dt>user-msec</dt>
-<dd>
-</dd><dt>qa-latency</dt>
-<dd>
-</dd><dt>cache-entries</dt>
-<dd>
-</dd><dt>cache-hits</dt>
-<dd>
-</dd><dt>cache-misses</dt>
-<dd>
-</dd><dt>questions</dt>
-<dd></dd></dl>
+<dt>nxdomain-answers</dt>
+<dt>servfail-answers</dt>
+<dt>sys-msec</dt>
+<dt>user-msec</dt>
+<dt>qa-latency</dt>
+<dt>cache-entries</dt>
+<dt>cache-hits</dt>
+<dt>cache-misses</dt>
+<dt>questions</dt>
+</dl>
 </dl>
 <dl>
 <dd>Please note that up to that point collectd doesn&#8217;t know what values are available on the server and values that are added do not need a change of the mechanism so far. However, the values must be mapped to collectd&#8217;s naming scheme, which is done using a lookup table that lists all known values. If values are added in the future and collectd does not know about them, you will get an error much like this: </dd>
@@ -2680,7 +2577,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Configures the path to the UNIX domain socket to be used when connecting to the daemon. By default <tt>&quot;${localstatedir}/run/pdns.controlsocket&quot;</tt> will be used for an authoritative server and <tt>&quot;${localstatedir}/run/pdns_recursor.controlsocket&quot;</tt> will be used for the recursor.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>LocalSocket</code> <i>Path</i></dt>
 <dd>Querying the recursor is done using UDP. When using UDP over UNIX domain sockets, the client socket needs a name in the file system, too. You can set this local name to <i>Path</i> using the <code>LocalSocket</code> option. The default is <tt>&quot;</tt>prefix<tt>/var/run/collectd-powerdns&quot;</tt>.</dd></dl>
 <h3>Plugin processes</h3>
@@ -2782,7 +2679,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <h3>Plugin rrdcached</h3>
 <p>The <tt>&quot;rrdcached&quot;</tt> plugin uses the RRDtool accelerator daemon, <i><a href="/docs/linux/man/1-rrdcached/">rrdcached</a></i>(1), to store values to RRD files in an efficient manner. The combination of the <tt>&quot;rrdcached&quot;</tt> <code>plugin</code> and the <tt>&quot;rrdcached&quot;</tt> <code>daemon</code> is very similar to the way the <tt>&quot;rrdtool&quot;</tt> plugin works (see below). The added abstraction layer provides a number of benefits, though: Because the cache is not within <tt>&quot;collectd&quot;</tt> anymore, it does not need to be flushed when <tt>&quot;collectd&quot;</tt> is to be restarted. This results in much shorter (if any) gaps in graphs, especially under heavy load. Also, the <tt>&quot;rrdtool&quot;</tt> command line utility is aware of the daemon so that it can flush values to disk automatically when needed. This allows one to integrate automated flushing of values into graphing solutions much more easily. </p>
 <p> There are disadvantages, though: The daemon may reside on a different host, so it may not be possible for <tt>&quot;collectd&quot;</tt> to create the appropriate RRD files anymore. And even if <tt>&quot;rrdcached&quot;</tt> runs on the same host, it may run in a different base directory, so relative paths may do weird stuff if you&#8217;re not careful. </p>
-<p> So the <code>recommended configuration</code> is to let <tt>&quot;collectd&quot;</tt> and <tt>&quot;rrdcached&quot;</tt> run on the same host, communicating via a UNIX domain socket. The <code>DataDir</code> setting should be set to an absolute path, so that a changed base directory does not result in RRD files being created&nbsp;<wbr>/ expected in the wrong place.</p>
+<p> So the <code>recommended configuration</code> is to let <tt>&quot;collectd&quot;</tt> and <tt>&quot;rrdcached&quot;</tt> run on the same host, communicating via a UNIX domain socket. The <code>DataDir</code> setting should be set to an absolute path, so that a changed base directory does not result in RRD files being created&nbsp;/ expected in the wrong place.</p>
 <dl>
 <dt><code>DaemonAddress</code> <i>Address</i></dt>
 <dd>Address of the daemon as understood by the <tt>&quot;rrdc_connect&quot;</tt> function of the RRD library. See <i><a href="/docs/linux/man/1-rrdcached/">rrdcached</a></i>(1) for details. Example: </dd>
@@ -2802,7 +2699,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>RRARows</code> <i>NumRows</i></dt>
 <dd>The <tt>&quot;rrdtool plugin&quot;</tt> calculates the number of PDPs per CDP based on the <code>StepSize</code>, this setting and a timespan. This plugin creates RRD-files with three times five RRAs, i. e. five RRAs with the CFs <code>MIN</code>, <code>AVERAGE</code>, and <code>MAX</code>. The five RRAs are optimized for graphs covering one hour, one day, one week, one month, and one year. </dd>
 <p> So for each timespan, it calculates how many PDPs need to be consolidated into one CDP by calculating:<br/>
-&nbsp;<wbr>&nbsp;<wbr>number of PDPs&nbsp;<wbr>=&nbsp;<wbr>timespan&nbsp;<wbr>/&nbsp;<wbr>(stepsize&nbsp;<wbr>*&nbsp;<wbr>rrarows) </p>
+&nbsp;&nbsp;number of PDPs&nbsp;=&nbsp;timespan&nbsp;/&nbsp;(stepsize&nbsp;*&nbsp;rrarows) </p>
 <p> Bottom line is, set this no smaller than the width of you graphs in pixels. The default is 1200.</p>
 <dt><code>RRATimespan</code> <i>Seconds</i></dt>
 <dd>Adds an RRA-timespan, given in seconds. Use this option multiple times to have more then one RRA. If this option is never used, the built-in default of (3600, 86400, 604800, 2678400, 31622400) is used. </dd>
@@ -2826,7 +2723,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>RRARows</code> <i>NumRows</i></dt>
 <dd>The <tt>&quot;rrdtool plugin&quot;</tt> calculates the number of PDPs per CDP based on the <code>StepSize</code>, this setting and a timespan. This plugin creates RRD-files with three times five RRAs, i.e. five RRAs with the CFs <code>MIN</code>, <code>AVERAGE</code>, and <code>MAX</code>. The five RRAs are optimized for graphs covering one hour, one day, one week, one month, and one year. </dd>
 <p> So for each timespan, it calculates how many PDPs need to be consolidated into one CDP by calculating:<br/>
-&nbsp;<wbr>&nbsp;<wbr>number of PDPs&nbsp;<wbr>=&nbsp;<wbr>timespan&nbsp;<wbr>/&nbsp;<wbr>(stepsize&nbsp;<wbr>*&nbsp;<wbr>rrarows) </p>
+&nbsp;&nbsp;number of PDPs&nbsp;=&nbsp;timespan&nbsp;/&nbsp;(stepsize&nbsp;*&nbsp;rrarows) </p>
 <p> Bottom line is, set this no smaller than the width of you graphs in pixels. The default is 1200.</p>
 <dt><code>RRATimespan</code> <i>Seconds</i></dt>
 <dd>Adds an RRA-timespan, given in seconds. Use this option multiple times to have more then one RRA. If this option is never used, the built-in default of (3600, 86400, 604800, 2678400, 31622400) is used. </dd>
@@ -2878,9 +2775,9 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>Driver</code> <i>DriverName</i></dt>
 <dd>The sigrok driver to use for this device.</dd>
 <dt><code>Conn</code> <i>ConnectionSpec</i></dt>
-<dd>If the device cannot be auto-discovered, or more than one might be discovered by the driver, <i>ConnectionSpec</i> specifies the connection string to the device. It can be of the form of a device path (e.g.&nbsp;<wbr><tt>&quot;/dev/ttyUSB2&quot;</tt>), or, in case of a non-serial USB-connected device, the USB <i>VendorID</i><code>.</code><i>ProductID</i> separated by a period (e.g.&nbsp;<wbr><tt>0403.6001</tt>). A USB device can also be specified as <i>Bus</i><code>.</code><i>Address</i> (e.g.&nbsp;<wbr><tt>1.41</tt>).</dd>
+<dd>If the device cannot be auto-discovered, or more than one might be discovered by the driver, <i>ConnectionSpec</i> specifies the connection string to the device. It can be of the form of a device path (e.g.&nbsp;<tt>&quot;/dev/ttyUSB2&quot;</tt>), or, in case of a non-serial USB-connected device, the USB <i>VendorID</i><code>.</code><i>ProductID</i> separated by a period (e.g.&nbsp;<tt>0403.6001</tt>). A USB device can also be specified as <i>Bus</i><code>.</code><i>Address</i> (e.g.&nbsp;<tt>1.41</tt>).</dd>
 <dt><code>SerialComm</code> <i>SerialSpec</i></dt>
-<dd>For serial devices with non-standard port settings, this option can be used to specify them in a form understood by <i>sigrok</i>, e.g.&nbsp;<wbr><tt>&quot;9600/8n1&quot;</tt>. This should not be necessary; drivers know how to communicate with devices they support.</dd>
+<dd>For serial devices with non-standard port settings, this option can be used to specify them in a form understood by <i>sigrok</i>, e.g.&nbsp;<tt>&quot;9600/8n1&quot;</tt>. This should not be necessary; drivers know how to communicate with devices they support.</dd>
 <dt><code>MinimumInterval</code> <i>Seconds</i></dt>
 <dd>Specifies the minimum time between measurement dispatches to <i>collectd</i>, in seconds. Since some <i>sigrok</i> supported devices can acquire measurements many times per second, it may be necessary to throttle these. For example, the <i></i><i>RRD</i><i> plugin</i> cannot process writes more than once per second. </dd>
 <p> The default <code>MinimumInterval</code> is <code>0</code>, meaning measurements received from the device are always dispatched to <i>collectd</i>. When throttled, unused measurements are discarded.</dl>
@@ -2910,12 +2807,9 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>Port</code> <i>Port</i></dt>
 <dd>UDP port to listen to. This can be either a service name or a port number. Defaults to <tt>8125</tt>.</dd>
 <dt><code>DeleteCounters</code> <code>false</code>|<code>true</code></dt>
-<dd>
-</dd><dt><code>DeleteTimers</code> <code>false</code>|<code>true</code></dt>
-<dd>
-</dd><dt><code>DeleteGauges</code> <code>false</code>|<code>true</code></dt>
-<dd>
-</dd><dt><code>DeleteSets</code> <code>false</code>|<code>true</code></dt>
+<dt><code>DeleteTimers</code> <code>false</code>|<code>true</code></dt>
+<dt><code>DeleteGauges</code> <code>false</code>|<code>true</code></dt>
+<dt><code>DeleteSets</code> <code>false</code>|<code>true</code></dt>
 <dd>These options control what happens if metrics are not updated in an interval. If set to <code>False</code>, the default, metrics are dispatched unchanged, i.e. the rate of counters and size of sets will be zero, timers report <tt>&quot;NaN&quot;</tt> and gauges are unchanged. If set to <code>True</code>, the such metrics are not dispatched and removed from the internal cache.</dd>
 <dt><code>CounterSum</code> <code>false</code>|<code>true</code></dt>
 <dd>When enabled, creates a <tt>&quot;count&quot;</tt> metric which reports the change since the last read. This option primarily exists for compatibility with the <i>statsd</i> implementation by Etsy.</dd>
@@ -2923,12 +2817,9 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Calculate and dispatch the configured percentile, i.e. compute the latency, so that <i>Percent</i> of all reported timers are smaller than or equal to the computed latency. This is useful for cutting off the long tail latency, as it&#8217;s often done in <i>Service Level Agreements</i> (SLAs). </dd>
 <p> Different percentiles can be calculated by setting this option several times. If none are specified, no percentiles are calculated / dispatched.</p>
 <dt><code>TimerLower</code> <code>false</code>|<code>true</code></dt>
-<dd>
-</dd><dt><code>TimerUpper</code> <code>false</code>|<code>true</code></dt>
-<dd>
-</dd><dt><code>TimerSum</code> <code>false</code>|<code>true</code></dt>
-<dd>
-</dd><dt><code>TimerCount</code> <code>false</code>|<code>true</code></dt>
+<dt><code>TimerUpper</code> <code>false</code>|<code>true</code></dt>
+<dt><code>TimerSum</code> <code>false</code>|<code>true</code></dt>
+<dt><code>TimerCount</code> <code>false</code>|<code>true</code></dt>
 <dd>Calculate and dispatch various values out of <i>Timer</i> metrics received during an interval. If set to <code>False</code>, the default, these values aren&#8217;t calculated / dispatched.</dd></dl>
 <h3>Plugin swap</h3>
 <p>The <i>Swap plugin</i> collects information about used and available swap space. On <i>Linux</i> and <i>Solaris</i>, the following options are available:</p>
@@ -3034,8 +2925,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>DSType</code> <i>Type</i></dt>
 <dd>Sets how the values are cumulated. <i>Type</i> is one of:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>GaugeAverage</code></dt>
 <dd>Calculate the average.</dd>
 <dt><code>GaugeMin</code></dt>
@@ -3047,22 +2937,16 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>GaugePersist</code></dt>
 <dd>Use the last number found. The number is not reset at the end of an interval. It is continously reported until another number is matched. This is intended for cases in which only state changes are reported, for example a thermometer that only reports the temperature when it changes.</dd>
 <dt><code>CounterSet</code></dt>
-<dd>
-</dd><dt><code>DeriveSet</code></dt>
-<dd>
-</dd><dt><code>AbsoluteSet</code></dt>
+<dt><code>DeriveSet</code></dt>
+<dt><code>AbsoluteSet</code></dt>
 <dd>The matched number is a counter. Simply <i>sets</i> the internal counter to this value. Variants exist for <tt>&quot;COUNTER&quot;</tt>, <tt>&quot;DERIVE&quot;</tt>, and <tt>&quot;ABSOLUTE&quot;</tt> data sources.</dd>
 <dt><code>GaugeAdd</code></dt>
-<dd>
-</dd><dt><code>CounterAdd</code></dt>
-<dd>
-</dd><dt><code>DeriveAdd</code></dt>
+<dt><code>CounterAdd</code></dt>
+<dt><code>DeriveAdd</code></dt>
 <dd>Add the matched value to the internal counter. In case of <code>DeriveAdd</code>, the matched number may be negative, which will effectively subtract from the internal counter.</dd>
 <dt><code>GaugeInc</code></dt>
-<dd>
-</dd><dt><code>CounterInc</code></dt>
-<dd>
-</dd><dt><code>DeriveInc</code></dt>
+<dt><code>CounterInc</code></dt>
+<dt><code>DeriveInc</code></dt>
 <dd>Increase the internal counter by one. These <code>DSType</code> are the only ones that do not use the matched subexpression, but simply count the number of matched lines. Thus, you may use a regular expression without submatch in this case.</dd>
 <dt><code>Distribution</code></dt>
 <dd>Type to do calculations based on the distribution of values, primarily calculating percentiles. This is primarily geared towards latency, but can be used for other metrics as well. The range of values tracked with this setting must be in the range (0X2^34) and can be fractional. Please note that neither zero nor 2^34 are inclusive bounds, i.e. zero <i>cannot</i> be handled by a distribution. </dd>
@@ -3073,8 +2957,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
  Bucket 0 100
  &lt;/DSType&gt;</pre>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Percentile</code> <i>Percent</i></dt>
 <dd>Calculate and dispatch the configured percentile, i.e. compute the value, so that <i>Percent</i> of all matched values are smaller than or equal to the computed latency. </dd>
 <p> Metrics are reported with the <i>type</i> <code>Type</code> (the value of the above option) and the <i>type instance</i> <tt>&quot;[&lt;Instance&gt;-]&lt;Percent&gt;&quot;</tt>. </p>
@@ -3093,7 +2976,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p> This option may be repeated to calculate more than one rate.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 </dl>
 <dl>
@@ -3122,8 +3005,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt>&lt;<code>Metric</code> <i>Name</i>&gt;</dt>
 <dd>The <code>Metric</code> block configures a new metric to be extracted from the statistics file and how it is mapped on <i>collectd&#8217;s</i> data model. The string <i>Name</i> is only used inside the <code>Instance</code> blocks to refer to this block, so you can use one <code>Metric</code> block for multiple CSV files.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Type</code> <i>Type</i></dt>
 <dd>Configures which <i>Type</i> to use when dispatching this metric. Types are defined in the <i><a href="/docs/linux/man/5-types-db/">types.db</a></i>(5) file, see the appropriate manual page for more information on specifying types. Only types with a single <i>data source</i> are supported by the <i>tail_csv plugin</i>. The information whether the value is an absolute value (i.e. a <tt>&quot;GAUGE&quot;</tt>) or a rate (i.e. a <tt>&quot;DERIVE&quot;</tt>) is taken from the <i>Type&#8217;s</i> definition.</dd>
 <dt><code>Instance</code> <i>TypeInstance</i></dt>
@@ -3132,12 +3014,11 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Configure to read the value from the field with the zero-based index <i>Index</i>. If the value is parsed as signed integer, unsigned integer or double depends on the <code>Type</code> setting, see above.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>&lt;<code>File</code> <i>Path</i>&gt;</dt>
 <dd>Each <code>File</code> block represents one CSV file to read. There must be at least one <i>File</i> block but there can be multiple if you have multiple CSV files.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Instance</code> <i>PluginInstance</i></dt>
 <dd>Sets the <i>plugin instance</i> used when dispatching the values.</dd>
 <dt><code>Collect</code> <i>Metric</i></dt>
@@ -3148,7 +3029,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Rather than using the local time when dispatching a value, read the timestamp from the field with the zero-based index <i>Index</i>. The value is interpreted as seconds since epoch. The value is parsed as a double and may be factional.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>Plugin teamspeak2</h3>
 <p>The <tt>&quot;teamspeak2 plugin&quot;</tt> connects to the query port of a teamspeak2 server and polls interesting global and virtual server data. The plugin can query only one physical server but unlimited virtual servers. You can use the following options to configure it:</p>
@@ -3224,19 +3105,15 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>RunningAveragePowerLimit</code> <i>Bitmask(Integer)</i></dt>
 <dd>Bit mask of the list of elements to be thermally monitored. This option should only be used if the automated detection fails or if you want to disable some collections. The different bits of this bit mask accepted by this plugin are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>0 (&#8216;1&#8217;): Package</dt>
-<dd>
-</dd><dt>1 (&#8216;2&#8217;): DRAM</dt>
-<dd>
-</dd><dt>2 (&#8216;4&#8217;): Cores</dt>
-<dd>
-</dd><dt>3 (&#8216;8&#8217;): Embedded graphic device</dt>
-<dd></dd></dl>
+<dt>1 (&#8216;2&#8217;): DRAM</dt>
+<dt>2 (&#8216;4&#8217;): Cores</dt>
+<dt>3 (&#8216;8&#8217;): Embedded graphic device</dt>
+</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>LogicalCoreNames</code> <i>true</i>|<i>false</i></dt>
 <dd>Boolean enabling the use of logical core numbering for per core statistics. When enabled, <tt>&quot;cpu&lt;n&gt;&quot;</tt> is used as plugin instance, where <i>n</i> is a sequential number assigned by the kernel. Otherwise, <tt>&quot;core&lt;n&gt;&quot;</tt> is used where <i>n</i> is the n-th core of the socket, causing name conflicts when there is more than one socket.</dd></dl>
 <h3>Plugin unixsock</h3>
@@ -3293,7 +3170,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
  CollectWorkers false
  &lt;/Instance&gt;
  &lt;/Plugin&gt;</pre>
-<p>The configuration consists of one or more &lt;<code>Instance</code>&nbsp;<wbr><i>Name</i>&gt; blocks. <i>Name</i> is the parameter passed to &#8220;varnishd -n&#8221;. If left empty, it will collectd statistics from the default &#8220;varnishd&#8221; instance (this should work fine in most cases). </p>
+<p>The configuration consists of one or more &lt;<code>Instance</code>&nbsp;<i>Name</i>&gt; blocks. <i>Name</i> is the parameter passed to &#8220;varnishd -n&#8221;. If left empty, it will collectd statistics from the default &#8220;varnishd&#8221; instance (this should work fine in most cases). </p>
 <p> Inside each &lt;<code>Instance</code>&gt; blocks, the following options are recognized:</p>
 <dl>
 <dt><code>CollectBackend</code> <code>true</code>|<code>false</code></dt>
@@ -3350,12 +3227,9 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Refresh the list of domains and devices every <i>seconds</i>. The default is 60 seconds. Setting this to be the same or smaller than the <i>Interval</i> will cause the list of domains and devices to be refreshed on every iteration. </dd>
 <p> Refreshing the devices in particular is quite a costly operation, so if your virtualization setup is static you might consider increasing this. If this option is set to 0, refreshing is disabled completely.</p>
 <dt><code>Domain</code> <i>name</i></dt>
-<dd>
-</dd><dt><code>BlockDevice</code> <i>name:dev</i></dt>
-<dd>
-</dd><dt><code>InterfaceDevice</code> <i>name:dev</i></dt>
-<dd>
-</dd><dt><code>IgnoreSelected</code> <code>true</code>|<code>false</code></dt>
+<dt><code>BlockDevice</code> <i>name:dev</i></dt>
+<dt><code>InterfaceDevice</code> <i>name:dev</i></dt>
+<dt><code>IgnoreSelected</code> <code>true</code>|<code>false</code></dt>
 <dd>Select which domains and devices are collected. </dd>
 <p> If <i>IgnoreSelected</i> is not given or <code>false</code> then only the listed domains and disk/network devices are collected. </p>
 <p> If <i>IgnoreSelected</i> is <code>true</code> then the test is reversed and the listed domains and disk/network devices are ignored, while the rest are collected. </p>
@@ -3416,7 +3290,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
  Prefix &quot;collectd&quot;
  &lt;/Node&gt;
  &lt;/Plugin&gt;</pre>
-<p>The configuration consists of one or more &lt;<code>Node</code>&nbsp;<wbr><i>Name</i>&gt; blocks. Inside the <code>Node</code> blocks, the following options are recognized:</p>
+<p>The configuration consists of one or more &lt;<code>Node</code>&nbsp;<i>Name</i>&gt; blocks. Inside the <code>Node</code> blocks, the following options are recognized:</p>
 <dl>
 <dt><code>Host</code> <i>Address</i></dt>
 <dd>Hostname or address to connect to. Defaults to <tt>&quot;localhost&quot;</tt>.</dd>
@@ -3464,7 +3338,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
  HostTags &quot;status=production&quot;
  &lt;/Node&gt;
  &lt;/Plugin&gt;</pre>
-<p>The configuration consists of one or more &lt;<code>Node</code>&nbsp;<wbr><i>Name</i>&gt; blocks. Inside the <code>Node</code> blocks, the following options are recognized:</p>
+<p>The configuration consists of one or more &lt;<code>Node</code>&nbsp;<i>Name</i>&gt; blocks. Inside the <code>Node</code> blocks, the following options are recognized:</p>
 <dl>
 <dt><code>Host</code> <i>Address</i></dt>
 <dd>Hostname or address to connect to. Defaults to <tt>&quot;localhost&quot;</tt>.</dd>
@@ -3498,10 +3372,8 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt><code>StoreRates</code> <code>false</code>|<code>true</code></dt>
 <dd>If set to <code>true</code> (the default), convert counter values to rates. If set to <code>false</code> counter values are stored as is, i.e. as an increasing integer number.</dd>
 <dt><code>Database</code> <i>Database</i></dt>
-<dd>
-</dd><dt><code>User</code> <i>User</i></dt>
-<dd>
-</dd><dt><code>Password</code> <i>Password</i></dt>
+<dt><code>User</code> <i>User</i></dt>
+<dt><code>Password</code> <i>Password</i></dt>
 <dd>Sets the information used when authenticating to a <i>MongoDB</i> database. The fields are optional (in which case no authentication is attempted), but if you want to use authentication all three fields must be set.</dd></dl>
 <h3>Plugin write_prometheus</h3>
 <p>The <i>write_prometheus plugin</i> implements a tiny webserver that can be scraped using <i>Prometheus</i>. </p>
@@ -3525,7 +3397,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
  Format JSON
  &lt;/Node&gt;
  &lt;/Plugin&gt;</pre>
-<p>The plugin can send values to multiple HTTP servers by specifying one &lt;<code>Node</code>&nbsp;<wbr><i>Name</i>&gt; block for each server. Within each <code>Node</code> block, the following options are available:</p>
+<p>The plugin can send values to multiple HTTP servers by specifying one &lt;<code>Node</code>&nbsp;<i>Name</i>&gt; block for each server. Within each <code>Node</code> block, the following options are available:</p>
 <dl>
 <dt><code>URL</code> <i></i><i>URL</i><i></i></dt>
 <dd>URL to which the values are submitted to. Mandatory.</dd>
@@ -3583,8 +3455,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt>&lt;<code>Topic</code> <i>Name</i>&gt;</dt>
 <dd>The plugin&#8217;s configuration consists of one or more <code>Topic</code> blocks. Each block is given a unique <i>Name</i> and specifies one kafka producer. Inside the <code>Topic</code> block, the following per-topic options are understood:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Property</code> <i>String</i> <i>String</i></dt>
 <dd>Configure the named property for the current topic. Properties are forwarded to the kafka producer library <code>librdkafka</code>.</dd>
 <dt><code>Key</code> <i>String</i></dt>
@@ -3614,7 +3485,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p> This will be reflected in the <tt>&quot;ds_type&quot;</tt> tag: If <code>StoreRates</code> is enabled, converted values will have &#8220;rate&#8221; appended to the data source type, e.g. <tt>&quot;ds_type:derive:rate&quot;</tt>.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>Property</code> <i>String</i> <i>String</i></dt>
 <dd>Configure the kafka producer through properties, you almost always will want to set <code>metadata.broker.list</code> to your Kafka broker list.</dd></dl>
 <h3>Plugin write_redis</h3>
@@ -3671,8 +3542,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt>&lt;<code>Node</code> <i>Name</i>&gt;</dt>
 <dd>The plugin&#8217;s configuration consists of one or more <code>Node</code> blocks. Each block is given a unique <i>Name</i> and specifies one connection to an instance of <i>Riemann</i>. Indise the <code>Node</code> block, the following per-connection options are understood:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Host</code> <i>Address</i></dt>
 <dd>Hostname or address to connect to. Defaults to <tt>&quot;localhost&quot;</tt>.</dd>
 <dt><code>Port</code> <i>Service</i></dt>
@@ -3709,7 +3579,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Add the given string as a prefix to the event service name. If <code>EventServicePrefix</code> not set or set to an empty string (&quot;&quot;), no prefix will be used.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>Tag</code> <i>String</i></dt>
 <dd>Add the given string as an additional tag to the metric being sent to <i>Riemann</i>.</dd>
 <dt><code>Attribute</code> <i>String</i> <i>String</i></dt>
@@ -3738,8 +3608,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dt>&lt;<code>Node</code> <i>Name</i>&gt;</dt>
 <dd>The plugin&#8217;s configuration consists of one or more <code>Node</code> blocks. Each block is given a unique <i>Name</i> and specifies one connection to an instance of <i>Sensu</i>. Inside the <code>Node</code> block, the following per-connection options are understood:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Host</code> <i>Address</i></dt>
 <dd>Hostname or address to connect to. Defaults to <tt>&quot;localhost&quot;</tt>.</dd>
 <dt><code>Port</code> <i>Service</i></dt>
@@ -3763,7 +3632,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Add the given string as a prefix to the event service name. If <code>EventServicePrefix</code> not set or set to an empty string (&quot;&quot;), no prefix will be used.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>Tag</code> <i>String</i></dt>
 <dd>Add the given string as an additional tag to the metric being sent to <i>Sensu</i>.</dd>
 <dt><code>Attribute</code> <i>String</i> <i>String</i></dt>
@@ -3823,12 +3692,10 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p> The other statements specify the threshold to configure. They <code>must</code> be included in a <tt>&quot;Type&quot;</tt> block. Currently the following statements are recognized:</p>
 <dl>
 <dt><code>FailureMax</code> <i>Value</i></dt>
-<dd>
-</dd><dt><code>WarningMax</code> <i>Value</i></dt>
+<dt><code>WarningMax</code> <i>Value</i></dt>
 <dd>Sets the upper bound of acceptable values. If unset defaults to positive infinity. If a value is greater than <code>FailureMax</code> a <code>FAILURE</code> notification will be created. If the value is greater than <code>WarningMax</code> but less than (or equal to) <code>FailureMax</code> a <code>WARNING</code> notification will be created.</dd>
 <dt><code>FailureMin</code> <i>Value</i></dt>
-<dd>
-</dd><dt><code>WarningMin</code> <i>Value</i></dt>
+<dt><code>WarningMin</code> <i>Value</i></dt>
 <dd>Sets the lower bound of acceptable values. If unset defaults to negative infinity. If a value is less than <code>FailureMin</code> a <code>FAILURE</code> notification will be created. If the value is less than <code>WarningMin</code> but greater than (or equal to) <code>FailureMin</code> a <code>WARNING</code> notification will be created.</dd>
 <dt><code>DataSource</code> <i>DSName</i></dt>
 <dd>Some data sets have more than one &#8220;data source&#8221;. Interesting examples are the <tt>&quot;if_octets&quot;</tt> data set, which has received (<tt>&quot;rx&quot;</tt>) and sent (<tt>&quot;tx&quot;</tt>) bytes and the <tt>&quot;disk_ops&quot;</tt> data set, which holds <tt>&quot;read&quot;</tt> and <tt>&quot;write&quot;</tt> operations. The system load data set, <tt>&quot;load&quot;</tt>, even has three data sources: <tt>&quot;shortterm&quot;</tt>, <tt>&quot;midterm&quot;</tt>, and <tt>&quot;longterm&quot;</tt>. </dd>
@@ -3839,7 +3706,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Sets how often notifications are generated. If set to <code>true</code> one notification will be generated for each value that is out of the acceptable range. If set to <code>false</code> (the default) then a notification is only generated if a value is out of range but the previous value was okay. </dd>
 <p> This applies to missing values, too: If set to <code>true</code> a notification about a missing value is generated once every <code>Interval</code> seconds. If set to <code>false</code> only one such notification is generated until the value appears again.</p>
 <dt><code>Percentage</code> <code>true</code>|<code>false</code></dt>
-<dd>If set to <code>true</code>, the minimum and maximum values given are interpreted as percentage value, relative to the other data sources. This is helpful for example for the &#8220;df&#8221; type, where you may want to issue a warning when less than 5&nbsp;<wbr>% of the total space is available. Defaults to <code>false</code>.</dd>
+<dd>If set to <code>true</code>, the minimum and maximum values given are interpreted as percentage value, relative to the other data sources. This is helpful for example for the &#8220;df&#8221; type, where you may want to issue a warning when less than 5&nbsp;% of the total space is available. Defaults to <code>false</code>.</dd>
 <dt><code>Hits</code> <i>Number</i></dt>
 <dd>Delay creating the notification until the threshold has been passed <i>Number</i> times. When a notification has been generated, or when a subsequent value is inside the threshold, the counter is reset. If, for example, a value is collected once every 10 seconds and <code>Hits</code> is set to 3, a notification will be dispatched at most once every 30 seconds. </dd>
 <p> This is useful when short bursts are not a problem. If, for example, 100% CPU usage for up to a minute is normal (and data is collected every 10 seconds), you could set <code>Hits</code> to <code>6</code> to account for this.</p>
@@ -3926,8 +3793,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <h3>List of configuration options</h3>
 <dl>
 <dt><code>PreCacheChain</code> <i>ChainName</i></dt>
-<dd>
-</dd><dt><code>PostCacheChain</code> <i>ChainName</i></dt>
+<dt><code>PostCacheChain</code> <i>ChainName</i></dt>
 <dd>Configure the name of the &#8220;pre-cache chain&#8221; and the &#8220;post-cache chain&#8221;. The argument is the name of a <i>chain</i> that should be executed before and/or after the values have been added to the cache. </dd>
 <p> To understand the implications, it&#8217;s important you know what is going on inside <i>collectd</i>. The following diagram shows how values are passed from the read-plugins to the write-plugins: </p>
 <pre> +---------------+
@@ -3996,8 +3862,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Sends the value to &#8220;write&#8221; plugins. </dd>
 <p> Available options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Plugin</code> <i>Name</i></dt>
 <dd>Name of the write plugin to which the data should be sent. This option may be given multiple times to send the data to more than one write plugin. If the plugin supports multiple instances, the plugin&#8217;s instance(s) must also be specified.</dd></dl>
 </dl>
@@ -4025,8 +3890,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Starts processing the rules of another chain, see &#8220;Flow control&#8221; above. If the end of that chain is reached, or a stop condition is encountered, processing will continue right after the <code>jump</code> target, i. e. with the next target or the next rule. This is similar to the <code>-j</code> command line option of iptables, see <i><a href="/docs/linux/man/8-iptables/">iptables</a></i>(8). </dd>
 <p> Available options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Chain</code> <i>Name</i></dt>
 <dd>Jumps to the chain <i>Name</i>. This argument is required and may appear only once.</dd></dl>
 </dl>
@@ -4043,19 +3907,13 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Matches a value using regular expressions. </dd>
 <p> Available options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Host</code> <i>Regex</i></dt>
-<dd>
-</dd><dt><code>Plugin</code> <i>Regex</i></dt>
-<dd>
-</dd><dt><code>PluginInstance</code> <i>Regex</i></dt>
-<dd>
-</dd><dt><code>Type</code> <i>Regex</i></dt>
-<dd>
-</dd><dt><code>TypeInstance</code> <i>Regex</i></dt>
-<dd>
-</dd><dt><code>MetaData</code> <i>String</i> <i>Regex</i></dt>
+<dt><code>Plugin</code> <i>Regex</i></dt>
+<dt><code>PluginInstance</code> <i>Regex</i></dt>
+<dt><code>Type</code> <i>Regex</i></dt>
+<dt><code>TypeInstance</code> <i>Regex</i></dt>
+<dt><code>MetaData</code> <i>String</i> <i>Regex</i></dt>
 <dd>Match values where the given regular expressions match the various fields of the identifier of a value. If multiple regular expressions are given, <code>all</code> regexen must match for a value to match.</dd>
 <dt><code>Invert</code> <code>false</code>|<code>true</code></dt>
 <dd>When set to <code>true</code>, the result of the match is inverted, i.e. all value lists where all regular expressions apply are not matched, all other value lists are matched. Defaults to <code>false</code>.</dd></dl>
@@ -4073,8 +3931,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p> This match lets one match all values <code>outside</code> a specified time range (relative to the server&#8217;s time), so you can use the <code>stop</code> target (see below) to ignore the value, for example. </p>
 <p> Available options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Future</code> <i>Seconds</i></dt>
 <dd>Matches all values that are <i>ahead</i> of the server&#8217;s time by <i>Seconds</i> or more seconds. Set to zero for no limit. Either <code>Future</code> or <code>Past</code> must be non-zero.</dd>
 <dt><code>Past</code> <i>Seconds</i></dt>
@@ -4088,11 +3945,10 @@ description: "collectd.conf – Configuration for the system statistics collecti
  &lt;/Match&gt;</pre>
 <p>This example matches all values that are five minutes or more ahead of the server or one hour (or more) lagging behind.</dl>
 <dt><code>value</code></dt>
-<dd>Matches the actual value of data sources against given minimum&nbsp;<wbr>/ maximum values. If a data-set consists of more than one data-source, all data-sources must match the specified ranges for a positive match. </dd>
+<dd>Matches the actual value of data sources against given minimum&nbsp;/ maximum values. If a data-set consists of more than one data-source, all data-sources must match the specified ranges for a positive match. </dd>
 <p> Available options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Min</code> <i>Value</i></dt>
 <dd>Sets the smallest value which still results in a match. If unset, behaves like negative infinity.</dd>
 <dt><code>Max</code> <i>Value</i></dt>
@@ -4139,8 +3995,7 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <p>Please note that when you set <i>Total</i> to two (i. e. you have only two groups), then the least significant bit of the hash value will be the XOR of all least significant bits in the host name. One consequence is that when you have two hosts, &#8220;server0.example.com&#8221; and &#8220;server1.example.com&#8221;, where the host name differs in one digit only and the digits differ by one, those hosts will never end up in the same group. </p>
 <p> Available options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Match</code> <i>Match</i> <i>Total</i></dt>
 <dd>Divide the data into <i>Total</i> groups and match all hosts in group <i>Match</i> as described above. The groups are numbered from zero, i. e. <i>Match</i> must be smaller than <i>Total</i>. <i>Total</i> must be at least one, although only values greater than one really do make any sense. </dd>
 <p> You can repeat this option to match multiple groups, for example: </p>
@@ -4173,22 +4028,16 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Creates and dispatches a notification. </dd>
 <p> Available options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Message</code> <i>String</i></dt>
 <dd>This required option sets the message of the notification. The following placeholders will be replaced by an appropriate value:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>%{host}</code></dt>
-<dd>
-</dd><dt><code>%{plugin}</code></dt>
-<dd>
-</dd><dt><code>%{plugin_instance}</code></dt>
-<dd>
-</dd><dt><code>%{type}</code></dt>
-<dd>
-</dd><dt><code>%{type_instance}</code></dt>
+<dt><code>%{plugin}</code></dt>
+<dt><code>%{plugin_instance}</code></dt>
+<dt><code>%{type}</code></dt>
+<dt><code>%{type_instance}</code></dt>
 <dd>These placeholders are replaced by the identifier field of the same name.</dd>
 <dt><code>%{ds:</code><i>name</i><code>}</code></dt>
 <dd>These placeholders are replaced by a (hopefully) human readable representation of the current rate of this data source. If you changed the instance name (using the <code>set</code> or <code>replace</code> targets, see below), it may not be possible to convert counter values to rates.</dd></dl>
@@ -4209,19 +4058,13 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Replaces parts of the identifier using regular expressions. </dd>
 <p> Available options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Host</code> <i>Regex</i> <i>Replacement</i></dt>
-<dd>
-</dd><dt><code>Plugin</code> <i>Regex</i> <i>Replacement</i></dt>
-<dd>
-</dd><dt><code>PluginInstance</code> <i>Regex</i> <i>Replacement</i></dt>
-<dd>
-</dd><dt><code>TypeInstance</code> <i>Regex</i> <i>Replacement</i></dt>
-<dd>
-</dd><dt><code>MetaData</code> <i>String</i> <i>Regex</i> <i>Replacement</i></dt>
-<dd>
-</dd><dt><code>DeleteMetaData</code> <i>String</i> <i>Regex</i></dt>
+<dt><code>Plugin</code> <i>Regex</i> <i>Replacement</i></dt>
+<dt><code>PluginInstance</code> <i>Regex</i> <i>Replacement</i></dt>
+<dt><code>TypeInstance</code> <i>Regex</i> <i>Replacement</i></dt>
+<dt><code>MetaData</code> <i>String</i> <i>Regex</i> <i>Replacement</i></dt>
+<dt><code>DeleteMetaData</code> <i>String</i> <i>Regex</i></dt>
 <dd>Match the appropriate field with the given regular expression <i>Regex</i>. If the regular expression matches, that part that matches is replaced with <i>Replacement</i>. If multiple places of the input buffer match a given regular expression, only the first occurrence will be replaced. </dd>
 <p> You can specify each option multiple times to use multiple regular expressions one after another.</dl>
 </dl>
@@ -4238,31 +4081,21 @@ description: "collectd.conf – Configuration for the system statistics collecti
 <dd>Sets part of the identifier of a value to a given string. </dd>
 <p> Available options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Host</code> <i>String</i></dt>
-<dd>
-</dd><dt><code>Plugin</code> <i>String</i></dt>
-<dd>
-</dd><dt><code>PluginInstance</code> <i>String</i></dt>
-<dd>
-</dd><dt><code>TypeInstance</code> <i>String</i></dt>
-<dd>
-</dd><dt><code>MetaData</code> <i>String</i> <i>String</i></dt>
+<dt><code>Plugin</code> <i>String</i></dt>
+<dt><code>PluginInstance</code> <i>String</i></dt>
+<dt><code>TypeInstance</code> <i>String</i></dt>
+<dt><code>MetaData</code> <i>String</i> <i>String</i></dt>
 <dd>Set the appropriate field to the given string. The strings for plugin instance, type instance, and meta data may be empty, the strings for host and plugin may not be empty. It&#8217;s currently not possible to set the type of a value this way. </dd>
 <p> The following placeholders will be replaced by an appropriate value:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>%{host}</code></dt>
-<dd>
-</dd><dt><code>%{plugin}</code></dt>
-<dd>
-</dd><dt><code>%{plugin_instance}</code></dt>
-<dd>
-</dd><dt><code>%{type}</code></dt>
-<dd>
-</dd><dt><code>%{type_instance}</code></dt>
+<dt><code>%{plugin}</code></dt>
+<dt><code>%{plugin_instance}</code></dt>
+<dt><code>%{type}</code></dt>
+<dt><code>%{type_instance}</code></dt>
 <dd>These placeholders are replaced by the identifier field of the same name.</dd>
 <dt><code>%{meta:</code><i>name</i><code>}</code></dt>
 <dd>These placeholders are replaced by the meta data value with the given name.</dd></dl>

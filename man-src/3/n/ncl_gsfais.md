@@ -4,6 +4,7 @@ name: "ncl_gsfais"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gsfais/"
+description: "GSFAIS (Set fill area interior style) - sets the fill style of polygons drawn with GFA."
 ---
 
 GSFAIS (Set fill area interior style) - sets the fill style of polygons drawn with GFA.
@@ -13,7 +14,7 @@ GSFAIS (Set fill area interior style) - sets the fill style of polygons drawn wi
  void gset_fill_int_style(Gfill_int_style fill_int_style);
 <h2>Description</h2><dl COMPACT><dt>INTS
 </dt><dd>(Integer, Input) - Gives the style of fill to be used in subsequent calls to the GFA output primitive. Options are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>0
+</dd><dl COMPACT><dl COMPACT><dt>0
 </dt><dd>Hollow fill (the default)
 </dd><dt>1
 </dt><dd>Solid fill

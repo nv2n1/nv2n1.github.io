@@ -38,9 +38,9 @@ int id;<br/>
 int width, height;<br/>
 int data_size;<br/>
 int num_planes;<br/>
-int&nbsp;<wbr>*pitches;<br/>
-int&nbsp;<wbr>*offsets;<br/>
-char&nbsp;<wbr>*data;<br/>
+int&nbsp;*pitches;<br/>
+int&nbsp;*offsets;<br/>
+char&nbsp;*data;<br/>
 XPointer obdata; } XvImage; </p>
 <dl COMPACT>
 <dt><i>id</i></dt>

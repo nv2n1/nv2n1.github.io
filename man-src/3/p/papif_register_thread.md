@@ -14,7 +14,7 @@ description: "PAPIF_register_thread –"
 <p><code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_register_thread(&nbsp;<wbr>C_INT check&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_register_thread(&nbsp;C_INT check&nbsp;)</code></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_register_thread</code></dd></dl>

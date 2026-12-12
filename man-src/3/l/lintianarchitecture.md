@@ -4,6 +4,7 @@ name: "lintianarchitecture"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintianarchitecture/"
+description: "Lintian::Architecture -- Lintian API for handling architectures and wildcards"
 ---
 
 Lintian::Architecture -- Lintian API for handling architectures and wildcards 

@@ -20,7 +20,7 @@ description: "gnutls_ocsp_req_import – API function"
 <dd> DER encoded OCSP request.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This function will convert the given DER encoded OCSP request to the native <code>gnutls_ocsp_req_t</code> format. The output will be stored in<br/>
-&nbsp;<wbr><i>req</i>&nbsp;<wbr>.</p>
+&nbsp;<i>req</i>&nbsp;.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise a negative error value.</p>
 <h2>REPORTING BUGS</h2>

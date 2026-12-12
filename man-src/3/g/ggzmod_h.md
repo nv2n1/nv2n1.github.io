@@ -109,8 +109,7 @@ description: "ggzmod.h – Common functions for interfacing a game server and GG
 <p> A function of this type will be called to handle a ggzmod event. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>mod</i> The ggzmod state object.<br/>
+<dd> <i>mod</i> The ggzmod state object.<br/>
  <i>e</i> The event that has occured.<br/>
  <i>data</i> Pointer to additional data for the event. The additional data will be of the following form:</dd>
 <dl>
@@ -133,8 +132,7 @@ description: "ggzmod.h – Common functions for interfacing a game server and GG
 <p> Each of these is a possible GGZmod event. For each event, the table may register a handler with GGZmod to handle that event. </p>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>GGZModHandler</code> </dd>
+<dd> <code>GGZModHandler</code> </dd>
 <p> <code>ggzmod_set_handler</code></dl>
 <p> <code>Enumeration values: </code></p>
 <dl>
@@ -142,8 +140,7 @@ description: "ggzmod.h – Common functions for interfacing a game server and GG
 <dd> Module status changed This event occurs when the game&#8217;s status changes. The old state (a GGZModState*) is passed as the event&#8217;s data.</dd></dl>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>GGZModState</code></dd></dl>
+<dd> <code>GGZModState</code></dd></dl>
 <dl>
 <dt><i>GGZMOD_EVENT_SERVER </i></dt>
 <dd> A new server connection has been made This event occurs when a new connection to the game server has been made. The fd is passed as the event&#8217;s data.</dd>
@@ -167,15 +164,13 @@ description: "ggzmod.h – Common functions for interfacing a game server and GG
 <dd> A player&#8217;s stats have been updated.</dd></dl>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>ggzmod_player_get_record</code> </dd>
+<dd> <code>ggzmod_player_get_record</code> </dd>
 <p> <code>ggzmod_player_get_rating</code> </p>
 <p> <code>ggzmod_player_get_ranking</code> </p>
 <p> <code>ggzmod_player_get_highscore</code></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>data</i> The name of the player whose stats have changed.</dd></dl>
+<dd> <i>data</i> The name of the player whose stats have changed.</dd></dl>
 <dl>
 <dt><i>GGZMOD_EVENT_ERROR </i></dt>
 <dd> An error has occurred This event occurs when a GGZMod error has occurred. An error message (a char*) will be passed as the event&#8217;s data. GGZMod may attempt to recover from the error, but it is not guaranteed that the GGZ connection will continue to work after an error has happened.</dd></dl>
@@ -216,12 +211,10 @@ description: "ggzmod.h – Common functions for interfacing a game server and GG
 <dd> When called by ggz, it will launch a table and connect to it.</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The ggzmod object.</dd></dl>
+<dd> <i>ggzmod</i> The ggzmod object.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> 0 on success, -1 on failure.</dd></dl>
+<dd> 0 on success, -1 on failure.</dd></dl>
 <h3>int ggzmod_disconnect (<code>GGZMod</code> * ggzmod)</h3>
 <p> Disconnect from ggz. </p>
 <dl>
@@ -231,12 +224,10 @@ description: "ggzmod.h – Common functions for interfacing a game server and GG
 <dd> When called by the GGZ server, this function will kill and clean up after the table.</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The ggzmod object.</dd></dl>
+<dd> <i>ggzmod</i> The ggzmod object.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> 0 on success, -1 on failure.</dd></dl>
+<dd> 0 on success, -1 on failure.</dd></dl>
 <h3>int ggzmod_dispatch (<code>GGZMod</code> * ggzmod)</h3>
 <p> Check for and handle input. </p>
 <p> This function handles input from the communications sockets:</p>
@@ -251,265 +242,219 @@ description: "ggzmod.h – Common functions for interfacing a game server and GG
 <dd> It will call an event handler as necessary.</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The ggzmod object.</dd></dl>
+<dd> <i>ggzmod</i> The ggzmod object.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> -1 on error, the number of events handled (0-1) on success.</dd></dl>
+<dd> -1 on error, the number of events handled (0-1) on success.</dd></dl>
 <h3>void ggzmod_free (<code>GGZMod</code> * ggzmod)</h3>
 <p> Destroy a finished ggzmod object. </p>
 <p> After the connection is through, the object may be freed. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The GGZMod object.</dd></dl>
+<dd> <i>ggzmod</i> The GGZMod object.</dd></dl>
 <h3>int ggzmod_get_fd (<code>GGZMod</code> * ggzmod)</h3>
 <p> Get the file descriptor for the GGZMod socket. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The GGZMod object.</dd></dl>
+<dd> <i>ggzmod</i> The GGZMod object.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> GGZMod&#8217;s main ggz &lt;-&gt; table socket FD.</dd></dl>
+<dd> GGZMod&#8217;s main ggz &lt;-&gt; table socket FD.</dd></dl>
 <h3>void* ggzmod_get_gamedata (<code>GGZMod</code> * ggzmod)</h3>
 <p> Return gamedata pointer. </p>
 <p> Each GGZMod object can be given a &#8216;gamedata&#8217; pointer that is returned by this function. This is useful for when a single process serves multiple GGZmod&#8217;s. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The GGZMod object.</dd></dl>
+<dd> <i>ggzmod</i> The GGZMod object.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> A pointer to the gamedata block (or NULL if none).</dd></dl>
+<dd> A pointer to the gamedata block (or NULL if none).</dd></dl>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>ggzmod_set_gamedata</code></dd></dl>
+<dd> <code>ggzmod_set_gamedata</code></dd></dl>
 <h3>int ggzmod_get_num_seats (<code>GGZMod</code> * ggzmod)</h3>
 <p> Get the total number of seats at the table. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The number of seats, or -1 on error.</dd></dl>
+<dd> The number of seats, or -1 on error.</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> If no connection is present, -1 will be returned. </dd>
+<dd> If no connection is present, -1 will be returned. </dd>
 <p> While in GGZMOD_STATE_CREATED, we don&#8217;t know the number of seats.</dl>
 <h3>int ggzmod_get_num_spectator_seats (<code>GGZMod</code> * ggzmod)</h3>
 <p> Get the maximum number of spectators. This function returns the maximum number of spectator seats available. A game can use this to iterate over the spectator seats to look for spectators occupying them. Since spectators may come and go at any point and there is no limit on the number of spectators, you should consider this value to be dynamic and call this function again each time you&#8217;re looking for spectators. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The number of available spectator seats, or -1 on error.</dd></dl>
+<dd> The number of available spectator seats, or -1 on error.</dd></dl>
 <h3>const char* ggzmod_get_player (<code>GGZMod</code> * ggzmod, int * is_spectator, int * seat_num)</h3>
 <p> Get data about this player. </p>
 <p> Call this function to find out where at the table this player is sitting. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The GGZMod object.<br/>
+<dd> <i>ggzmod</i> The GGZMod object.<br/>
  <i>is_spectator</i> Will be set to TRUE iff player is spectating.<br/>
  <i>seat_num</i> Will be set to the number of our (spectator) seat.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The name of the player (or NULL on error).</dd></dl>
+<dd> The name of the player (or NULL on error).</dd></dl>
 <h3><code>GGZSeat</code> ggzmod_get_seat (<code>GGZMod</code> * ggzmod, int seat)</h3>
 <p> Get all data for the specified seat. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The GGZMod object.<br/>
+<dd> <i>ggzmod</i> The GGZMod object.<br/>
  <i>seat</i> The seat number (0..(number of seats &#8211; 1)).</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> A valid <code>GGZSeat</code> structure, if seat is a valid seat.</dd></dl>
+<dd> A valid <code>GGZSeat</code> structure, if seat is a valid seat.</dd></dl>
 <h3>int ggzmod_get_server_fd (<code>GGZMod</code> * ggzmod)</h3>
 <p> Get the fd of the game server connection. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The GGZMod object.</dd></dl>
+<dd> <i>ggzmod</i> The GGZMod object.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The server connection fd</dd></dl>
+<dd> The server connection fd</dd></dl>
 <h3><code>GGZSpectatorSeat</code> ggzmod_get_spectator_seat (<code>GGZMod</code> * ggzmod, int seat)</h3>
 <p> Get a spectator&#8217;s data. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The GGZMod object.<br/>
+<dd> <i>ggzmod</i> The GGZMod object.<br/>
  <i>seat</i> The number, between 0 and (number of spectators &#8211; 1).</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> A valid GGZSpectator structure, if given a valid seat.</dd></dl>
+<dd> A valid GGZSpectator structure, if given a valid seat.</dd></dl>
 <h3><code>GGZModState</code> ggzmod_get_state (<code>GGZMod</code> * ggzmod)</h3>
 <p> Get the current state of the table. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The GGZMod object.</dd></dl>
+<dd> <i>ggzmod</i> The GGZMod object.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The state of the table.</dd></dl>
+<dd> The state of the table.</dd></dl>
 <h3><code>GGZModType</code> ggzmod_get_type (<code>GGZMod</code> * ggzmod)</h3>
 <p> Get the type of the ggzmod object. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The GGZMod object.</dd></dl>
+<dd> <i>ggzmod</i> The GGZMod object.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The type of the GGZMod object (GGZ or GAME).</dd></dl>
+<dd> The type of the GGZMod object (GGZ or GAME).</dd></dl>
 <h3><code>GGZMod</code>* ggzmod_new (<code>GGZModType</code> type)</h3>
 <p> Create a new ggzmod object. </p>
 <p> Before connecting through ggzmod, a new ggzmod object is needed. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>type</i> The type of ggzmod. Should be GGZMOD_GAME for game servers.</dd></dl>
+<dd> <i>type</i> The type of ggzmod. Should be GGZMOD_GAME for game servers.</dd></dl>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>GGZModType</code></dd></dl>
+<dd> <code>GGZModType</code></dd></dl>
 <h3>int ggzmod_player_get_highscore (<code>GGZMod</code> * ggzmod, <code>GGZSeat</code> * seat, int * highscore)</h3>
 <p> Get the player&#8217;s highscore. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> TRUE if there is a highscore; FALSE if not or on error.</dd></dl>
+<dd> TRUE if there is a highscore; FALSE if not or on error.</dd></dl>
 <h3>int ggzmod_player_get_ranking (<code>GGZMod</code> * ggzmod, <code>GGZSeat</code> * seat, int * ranking)</h3>
 <p> Get the player&#8217;s ranking. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> TRUE if there is a ranking; FALSE if not or on error.</dd></dl>
+<dd> TRUE if there is a ranking; FALSE if not or on error.</dd></dl>
 <h3>int ggzmod_player_get_rating (<code>GGZMod</code> * ggzmod, <code>GGZSeat</code> * seat, int * rating)</h3>
 <p> Get the player&#8217;s rating. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> TRUE if there is a rating; FALSE if not or on error.</dd></dl>
+<dd> TRUE if there is a rating; FALSE if not or on error.</dd></dl>
 <h3>int ggzmod_player_get_record (<code>GGZMod</code> * ggzmod, <code>GGZSeat</code> * seat, int * wins, int * losses, int * ties, int * forfeits)</h3>
 <p> Get the player&#8217;s win-loss record. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> TRUE if there is a record; FALSE if not or on error.</dd></dl>
+<dd> TRUE if there is a record; FALSE if not or on error.</dd></dl>
 <h3>void ggzmod_request_boot (<code>GGZMod</code> * ggzmod, const char * name)</h3>
 <p> Boot a player. Only the game host may do this. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The ggzmod object.<br/>
+<dd> <i>ggzmod</i> The ggzmod object.<br/>
  <i>name</i> The name of the player to boot.</dd></dl>
 <h3>void ggzmod_request_bot (<code>GGZMod</code> * ggzmod, int seat_num)</h3>
 <p> Change the requested seat from an opean seat to a bot. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The ggzmod object.<br/>
+<dd> <i>ggzmod</i> The ggzmod object.<br/>
  <i>seat_num</i> The number of the seat to toggle.</dd></dl>
 <h3>void ggzmod_request_chat (<code>GGZMod</code> * ggzmod, const char * chat_msg)</h3>
 <p> Chat! This initiates a table chat. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The ggzmod object.<br/>
+<dd> <i>ggzmod</i> The ggzmod object.<br/>
  <i>chat_msg</i> The chat message.</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The chat message should be in UTF-8.</dd></dl>
+<dd> The chat message should be in UTF-8.</dd></dl>
 <h3>void ggzmod_request_open (<code>GGZMod</code> * ggzmod, int seat_num)</h3>
 <p> Change the requested seat from a bot to an open seat. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The ggzmod object.<br/>
+<dd> <i>ggzmod</i> The ggzmod object.<br/>
  <i>seat_num</i> The number of the seat to toggle.</dd></dl>
 <h3>void ggzmod_request_sit (<code>GGZMod</code> * ggzmod, int seat_num)</h3>
 <p> Sit down (move from a spectator seat into a player seat). </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The ggzmod object.<br/>
+<dd> <i>ggzmod</i> The ggzmod object.<br/>
  <i>seat_num</i> The seat to sit in.</dd></dl>
 <h3>void ggzmod_request_stand (<code>GGZMod</code> * ggzmod)</h3>
 <p> Stand up (move from your seat into a spectator seat). </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The ggzmod object.</dd></dl>
+<dd> <i>ggzmod</i> The ggzmod object.</dd></dl>
 <h3>void ggzmod_set_gamedata (<code>GGZMod</code> * ggzmod, void * data)</h3>
 <p> Set gamedata pointer. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The GGZMod object.<br/>
+<dd> <i>ggzmod</i> The GGZMod object.<br/>
  <i>data</i> The gamedata block (or NULL for none).</dd></dl>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>ggzmod_get_gamedata</code></dd></dl>
+<dd> <code>ggzmod_get_gamedata</code></dd></dl>
 <h3>void ggzmod_set_handler (<code>GGZMod</code> * ggzmod, <code>GGZModEvent</code> e, <code>GGZModHandler</code> func)</h3>
 <p> Set a handler for the given event. </p>
 <p> As described above, GGZmod uses an event-driven structure. Each time an event is called, the event handler (there can be only one) for that event will be called. This function registers such an event handler. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The GGZmod object.<br/>
+<dd> <i>ggzmod</i> The GGZmod object.<br/>
  <i>e</i> The GGZmod event.<br/>
  <i>func</i> The handler function being registered.</dd></dl>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>ggzmod_get_gamedata</code></dd></dl>
+<dd> <code>ggzmod_get_gamedata</code></dd></dl>
 <h3>int ggzmod_set_state (<code>GGZMod</code> * ggzmod, <code>GGZModState</code> state)</h3>
 <p> Change the table&#8217;s state. </p>
 <p> This function should be called to change the state of a table. A game can use this function to change state between WAITING and PLAYING, or to set it to DONE. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ggzmod</i> The ggzmod object.<br/>
+<dd> <i>ggzmod</i> The ggzmod object.<br/>
  <i>state</i> The new state.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> 0 on success, -1 on failure/error.</dd></dl>
+<dd> 0 on success, -1 on failure/error.</dd></dl>
 <h3>int ggzmod_spectator_get_highscore (<code>GGZMod</code> * ggzmod, <code>GGZSpectatorSeat</code> * seat, int * highscore)</h3>
 <p> Get the spectator&#8217;s highscore. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> TRUE if there is a highscore; FALSE if not or on error.</dd></dl>
+<dd> TRUE if there is a highscore; FALSE if not or on error.</dd></dl>
 <h3>int ggzmod_spectator_get_ranking (<code>GGZMod</code> * ggzmod, <code>GGZSpectatorSeat</code> * seat, int * ranking)</h3>
 <p> Get the spectator&#8217;s ranking. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> TRUE if there is a ranking; FALSE if not or on error.</dd></dl>
+<dd> TRUE if there is a ranking; FALSE if not or on error.</dd></dl>
 <h3>int ggzmod_spectator_get_rating (<code>GGZMod</code> * ggzmod, <code>GGZSpectatorSeat</code> * seat, int * rating)</h3>
 <p> Get the spectator&#8217;s rating. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> TRUE if there is a rating; FALSE if not or on error.</dd></dl>
+<dd> TRUE if there is a rating; FALSE if not or on error.</dd></dl>
 <h3>int ggzmod_spectator_get_record (<code>GGZMod</code> * ggzmod, <code>GGZSpectatorSeat</code> * seat, int * wins, int * losses, int * ties, int * forfeits)</h3>
 <p> Get the spectator&#8217;s win-loss record. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> TRUE if there is a record; FALSE if not or on error.</dd></dl>
+<dd> TRUE if there is a record; FALSE if not or on error.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for GGZMod from the source code. </p>

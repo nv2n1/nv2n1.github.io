@@ -42,8 +42,7 @@ description: "fastjar – archive tool for Java archives"
 <dt><code>-0</code></dt>
 <dd> Store only; use no ZIP compression.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version information.</dd>
 <dt><code>-f</code> <i>archive</i></dt>
 <dd> Specify archive file name.</dd>

@@ -4,6 +4,7 @@ name: "xigrabenter"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xigrabenter/"
+description: "XIGrabEnter, XIUngrabEnter, XIGrabFocusIn, XIUngrabFocusIn - grab/ungrab enter or focus in events."
 ---
 
 XIGrabEnter, XIUngrabEnter, XIGrabFocusIn, XIUngrabFocusIn - grab/ungrab enter or focus in events. 

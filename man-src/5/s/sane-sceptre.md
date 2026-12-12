@@ -25,30 +25,28 @@ Sceptre VividScan S1200 SCSI</pre>
 <dd>scanimage &#8211;help -d sceptre</dd></dl>
 <dl>
 <dt><code>Scan Mode</code></dt>
-<dd>
-</dd><dt><code>&#8211;mode Lineart|Halftone|Gray|Color</code></dt>
+<dt><code>--mode Lineart|Halftone|Gray|Color</code></dt>
 <dd>Selects the basic mode of operation of the scanner. The <i>Lineart</i> and <i>Halftone</i> mode are black and white only (1 bit). <i>Gray</i> will produce 256 levels of gray (8 bits). <i>Color</i> will produce a 24 bits color image. The scanner supports 30 bits internally but it only exports 24. </dd>
-<dt><code>&#8211;resolution 50..1200</code></dt>
+<dt><code>--resolution 50..1200</code></dt>
 <dd>Selects the resolution for a scan. The scanner can do several resolutions between 50 and 1200. </dd>
-<dt><code>&#8211;halftone-pattern 1|2|3|4</code></dt>
+<dt><code>--halftone-pattern 1|2|3|4</code></dt>
 <dd>Selects the pattern mode that is used in <i>Halftone</i> mode. </dd>
-<dt><code>&#8211;gamma-correction Default|User Defined|High Density Printing|Low density printing|High contrast printing</code></dt>
+<dt><code>--gamma-correction Default|User Defined|High Density Printing|Low density printing|High contrast printing</code></dt>
 <dd>controls the scanner internal gamma correction. </dd>
-<dt><code>&#8211;custom-gamma</code></dt>
+<dt><code>--custom-gamma</code></dt>
 <dd>Allows the user to specify a gamma table (see the next 3 parameters). <i>Color</i> mode only. </dd>
-<dt><code>&#8211;red-gamma-table</code></dt>
+<dt><code>--red-gamma-table</code></dt>
 <dd>Can be used to download a user defined gamma table for the red channel. The table must be 256 bytes long. <i>Color</i> mode only. </dd>
-<dt><code>&#8211;green-gamma-table</code></dt>
+<dt><code>--green-gamma-table</code></dt>
 <dd>Can be used to download a user defined gamma table for the green channel. The table must be 256 bytes long. <i>Color</i> mode only. </dd>
-<dt><code>&#8211;blue-gamma-table</code></dt>
+<dt><code>--blue-gamma-table</code></dt>
 <dd>Can be used to download a user defined gamma table for the blue channel. The table must be 256 bytes long. <i>Color</i> mode only. </dd>
-<dt><code>&#8211;threshold 0..255</code></dt>
+<dt><code>--threshold 0..255</code></dt>
 <dd>Sets the threshold for black and white pixels in <i>Lineart</i> mode. Possible values are from 0 (darker) to 255 (lighter). </dd>
-<dt><code>&#8211;preview</code></dt>
+<dt><code>--preview</code></dt>
 <dd>Requests a preview scan. The resolution used for that scan is 30 dpi and the scan area is the maximum allowed. The scan mode is user selected. The default is &quot;no&quot;. </dd>
 <dt><code>The geometry options</code></dt>
-<dd>
-</dd><dt><code>-l -t -x -y</code></dt>
+<dt><code>-l -t -x -y</code></dt>
 <dd>control the scan area: <code>-l</code> sets the top left x coordinate, <code>-t</code> the top left y coordinate, <code>-x</code> selects the width and <code>-y</code> the height of the scan area. All parameters are specified in millimeters by default. </dd>
 </dl>
 <h2>Configuration File</h2>

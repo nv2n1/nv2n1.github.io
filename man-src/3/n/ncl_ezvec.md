@@ -4,6 +4,7 @@ name: "ncl_ezvec"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ezvec/"
+description: "EZVEC - A front-end to VELVCT with a simpler interface. Like VELVCT, it plots a a vector field in a single call."
 ---
 
 EZVEC - A front-end to VELVCT with a simpler interface. Like VELVCT, it plots a a vector field in a single call. 

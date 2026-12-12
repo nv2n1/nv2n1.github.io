@@ -78,7 +78,7 @@ description: "QwtKnob –"
 <dt>&bull;</dt>
 <dd>width &lt;= 0 The knob is extended to the minimum of width/height of the contentsRect() and aligned in the other direction according to <code>alignment()</code>.</dd></dl>
 <p> Setting a fixed <code>knobWidth()</code> is helpful to align several knobs with different scale labels. </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Member Enumeration Documentation</h2>
 <h3>enum <code>QwtKnob::KnobStyle</code></h3>
 <p>Style of the knob surface. Depending on the KnobStyle the surface of the knob is filled from the brushes of the widget palette(). </p>

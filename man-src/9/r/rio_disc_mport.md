@@ -13,8 +13,7 @@ description: "rio_disc_mport – Start discovery through a master port"
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>Master port to send transactions</dd></dl>
+<dd>Master port to send transactions</dd></dl>
 <p> <i>flags</i></p>
 <dl>
 <dd>discovery control flags</dd></dl>

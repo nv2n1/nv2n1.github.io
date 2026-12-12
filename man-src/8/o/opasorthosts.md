@@ -18,10 +18,10 @@ description: "opasorthosts"
 <dt>&#8211;help</dt>
 <dd>Produces full help text. </dd>
 <dt>
-&nbsp;<wbr><i>hostlist</i>&nbsp;<wbr></dt>
+&nbsp;<i>hostlist</i>&nbsp;</dt>
 <dd>List of host names. </dd>
 <dt>
-&nbsp;<wbr><i>output_file</i>&nbsp;<wbr></dt>
+&nbsp;<i>output_file</i>&nbsp;</dt>
 <dd>Sorted list output. </dd>
 </dl>
 <h2>Examples</h2>

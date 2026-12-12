@@ -63,9 +63,9 @@ description: "sg_dd – copy data to and from files and devices, especially SCSI
 <dd>when 1, times transfer and does throughput calculation, outputting the results (to stderr) at completion. When 0 (default) doesn&#8217;t perform timing.</dd>
 <dt><code>verbose</code>=<i>VERB</i></dt>
 <dd>as <i>VERB</i> increases so does the amount of debug output sent to stderr. Default value is zero which yields the minimum amount of debug output. A value of 1 reports extra information that is not repetitive. A value 2 reports cdbs and responses for SCSI commands that are not repetitive (i.e. other that READ and WRITE). Error processing is not considered repetitive. Values of 3 and 4 yield output for all SCSI commands (and Unix read() and write() calls) so there can be a lot of output. This only occurs for scsi generic (sg) devices and block devices when the &#8216;blk_sgio=1&#8217; option is set.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>outputs usage message and exits.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>outputs version number information and exits.</dd>
 <dt><code>-V</code></dt>
 <dd>outputs version number information and exits.</dd></dl>
@@ -89,7 +89,7 @@ description: "sg_dd – copy data to and from files and devices, especially SCSI
 <dd>causes the O_APPEND flag to be added to the open of <i>OFILE</i>. For regular files this will lead to data appended to the end of any existing data. Cannot be used together with the <i>seek=SEEK</i> option as they conflict. The default action of this utility is to overwrite any existing data from the beginning of the file or, if <i>SEEK</i> is given, starting at block <i>SEEK</i>. Note that attempting to &#8216;append&#8217; to a device file (e.g. a disk) will usually be ignored or may cause an error to be reported.</dd>
 <dt>coe</dt>
 <dd>continue on error. Only active for sg devices and block devices that have the &#8216;sgio&#8217; flag set. &#8216;iflag=coe oflag=coe&#8217; and &#8216;coe=1&#8217; are equivalent. Use this flag twice (e.g. &#8216;iflag=coe,coe&#8217;) to have the same action as the &#8216;coe=2&#8217;. A medium, hardware or blank check error while reading will re-read blocks prior to the bad block, then try to recover the bad block, supplying zeros if that fails, and finally reread the blocks after the bad block. A medium, hardware or blank check error while writing is noted and ignored. The recovery of the bad block when reading uses the SCSI READ LONG command if &#8216;coe&#8217; given twice or more (also with the command line option &#8216;coe=2&#8217;). Further, the READ LONG will set its CORRCT bit if &#8216;coe&#8217; given thrice. SCSI disks may automatically try and remap faulty sectors (see the AWRE and ARRE in the read write error recovery mode page (the sdparm utility can access and possibly change these attributes)). Errors occurring on other files types will stop sg_dd. Error messages are sent to stderr. This flag is similar<br/>
-&nbsp;<wbr>o&nbsp;<wbr>&#8216;conv=noerror,sync&#8217;&nbsp;<wbr>in the <code><a href="/docs/linux/man/1-dd/">dd</a>(1)</code> utility. See note about READ LONG below.</dd>
+&nbsp;o&nbsp;&#8216;conv=noerror,sync&#8217;&nbsp;in the <code><a href="/docs/linux/man/1-dd/">dd</a>(1)</code> utility. See note about READ LONG below.</dd>
 <dt>dio</dt>
 <dd>request the sg device node associated with this flag does direct IO. If direct IO is not available, falls back to indirect IO and notes this at completion. If direct IO is selected and /proc/scsi/sg/allow_dio has the value of 0 then a warning is issued (and indirect IO is performed).</dd>
 <dt>direct</dt>

@@ -4,6 +4,7 @@ name: "stdshared_mutexunlock_shared"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_mutexunlock_shared/"
+description: "std::shared_mutex::unlock_shared - std::shared_mutex::unlock_shared"
 ---
 
 std::shared_mutex::unlock_shared - std::shared_mutex::unlock_shared
@@ -39,7 +40,7 @@ unlock_shared() is usually not called directly: std::shared_lock is used to mana
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;locks the mutex for shared ownership, blocks if the mutex is not available 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;locks the mutex for shared ownership, blocks if the mutex is not available 
 lock_shared <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unlocks the mutex 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unlocks the mutex 
 unlock <i>(public member function)</i> 

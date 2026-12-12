@@ -45,14 +45,12 @@ description: "wpa_supplicant – Wi-Fi Protected Access client and IEEE 802.1X s
 <dt>&bull;</dt>
 <dd>WPA with EAP (e.g., with RADIUS authentication server) (&quot;WPA-Enterprise&quot;) Following authentication methods are supported with an integrate IEEE 802.1X Supplicant:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>EAP-TLS</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>EAP-PEAP/MSCHAPv2 (both PEAPv0 and PEAPv1)</dd>
 <dt>&bull;</dt>
@@ -107,8 +105,7 @@ description: "wpa_supplicant – Wi-Fi Protected Access client and IEEE 802.1X s
 <dt>&bull;</dt>
 <dd>RSN/WPA2 (IEEE 802.11i)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>pre-authentication</dd>
 <dt>&bull;</dt>

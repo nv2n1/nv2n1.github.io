@@ -16,19 +16,19 @@ description: "gamemoded – daemon that optimises system performance on demand"
 <p> <code>GameMode</code> was designed primarily as a stop-gap solution to problems with the Intel and AMD CPU powersave or ondemand governors, but is intended to be expanded beyond just CPU governor states, as there are a wealth of automation tasks one might want to apply.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-r[PID], &#8211;request=[PID]</code></dt>
+<dt><code>-r[PID], --request=[PID]</code></dt>
 <dd>Toggle gamemode for process. When no PID given, requests gamemode and pauses</dd>
-<dt><code>-s[PID], &#8211;status=[PID]</code></dt>
+<dt><code>-s[PID], --status=[PID]</code></dt>
 <dd>Query the status of gamemode for process When no PID given, queries the status globally</dd>
-<dt><code>-d, &#8211;daemonize</code></dt>
+<dt><code>-d, --daemonize</code></dt>
 <dd>Run the daemon as a separate process (daemonize it)</dd>
-<dt><code>-l, &#8211;log-to-syslog</code></dt>
+<dt><code>-l, --log-to-syslog</code></dt>
 <dd>Log to syslog</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Print help text</dd>
-<dt><code>-t, &#8211;test</code></dt>
+<dt><code>-t, --test</code></dt>
 <dd>Run diagnostic tests on the current installation</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd>Print the version </dd>
 </dl>
 <h2>Usage</h2>

@@ -22,19 +22,19 @@ description: "bundle-config – Set bundler configuration options"
 <dd>Global config (<code>~/.bundle/config</code>)</dd>
 <dt>4.</dt>
 <dd>Bundler default config</dd>
-<dd></dd></dl>
+</dl>
 <p> Executing <code>bundle config list</code> with will print a list of all bundler configuration for the current bundle, and where that configuration was set. </p>
 <p> Executing <code>bundle config get &lt;name&gt;</code> will print the value of that configuration setting, and where it was set. </p>
 <p> Executing <code>bundle config set &lt;name&gt; &lt;value&gt;</code> will set that configuration to the value specified for all bundles executed as the current user. The configuration will be stored in <code>~/.bundle/config</code>. If <i>name</i> already is set, <i>name</i> will be overridden and user will be warned. </p>
-<p> Executing <code>bundle config set &#8211;global &lt;name&gt; &lt;value&gt;</code> works the same as above. </p>
-<p> Executing <code>bundle config set &#8211;local &lt;name&gt; &lt;value&gt;</code> will set that configuration to the local application. The configuration will be stored in <code>app/.bundle/config</code>. </p>
+<p> Executing <code>bundle config set --global &lt;name&gt; &lt;value&gt;</code> works the same as above. </p>
+<p> Executing <code>bundle config set --local &lt;name&gt; &lt;value&gt;</code> will set that configuration to the local application. The configuration will be stored in <code>app/.bundle/config</code>. </p>
 <p> Executing <code>bundle config unset &lt;name&gt;</code> will delete the configuration in both local and global sources. </p>
-<p> Executing <code>bundle config unset &#8211;global &lt;name&gt;</code> will delete the configuration only from the user configuration. </p>
-<p> Executing <code>bundle config unset &#8211;local &lt;name&gt; &lt;value&gt;</code> will delete the configuration only from the local application. </p>
+<p> Executing <code>bundle config unset --global &lt;name&gt;</code> will delete the configuration only from the user configuration. </p>
+<p> Executing <code>bundle config unset --local &lt;name&gt; &lt;value&gt;</code> will delete the configuration only from the local application. </p>
 <p> Executing bundle with the <code>BUNDLE_IGNORE_CONFIG</code> environment variable set will cause it to ignore all configuration. </p>
 <p> Executing <code>bundle config set disable_multisource true</code> upgrades the warning about the Gemfile containing multiple primary sources to an error. Executing <code>bundle config unset disable_multisource</code> downgrades this error to a warning.</p>
 <h2>Remembering Options</h2>
-<p>Flags passed to <code>bundle install</code> or the Bundler runtime, such as <code>&#8211;path foo</code> or <code>&#8211;without production</code>, are remembered between commands and saved to your local application&#8217;s configuration (normally, <code>./.bundle/config</code>). </p>
+<p>Flags passed to <code>bundle install</code> or the Bundler runtime, such as <code>--path foo</code> or <code>--without production</code>, are remembered between commands and saved to your local application&#8217;s configuration (normally, <code>./.bundle/config</code>). </p>
 <p> However, this will be changed in bundler 3, so it&#8217;s better not to rely on this behavior. If these options must be remembered, it&#8217;s better to set them using <code>bundle config</code> (e.g., <code>bundle config set path foo</code>). </p>
 <p> The options that can be configured are:</p>
 <dl>
@@ -43,7 +43,7 @@ description: "bundle-config – Set bundler configuration options"
 <dt><code>deployment</code></dt>
 <dd>In deployment mode, Bundler will &#8216;roll-out&#8217; the bundle for <code>production</code> use. Please check carefully if you want to have this option enabled in <code>development</code> or <code>test</code> environments.</dd>
 <dt><code>path</code></dt>
-<dd>The location to install the specified gems to. This defaults to Rubygems&#8217; setting. Bundler shares this location with Rubygems, <code>gem install &#8230;</code> will have gem installed there, too. Therefore, gems installed without a <code>&#8211;path &#8230;</code> setting will show up by calling <code>gem list</code>. Accordingly, gems installed to other locations will not get listed.</dd>
+<dd>The location to install the specified gems to. This defaults to Rubygems&#8217; setting. Bundler shares this location with Rubygems, <code>gem install &#8230;</code> will have gem installed there, too. Therefore, gems installed without a <code>--path &#8230;</code> setting will show up by calling <code>gem list</code>. Accordingly, gems installed to other locations will not get listed.</dd>
 <dt><code>without</code></dt>
 <dd>A space-separated list of groups referencing gems to skip during installation.</dd>
 <dt><code>with</code></dt>
@@ -54,16 +54,16 @@ description: "bundle-config – Set bundler configuration options"
 <dl>
 <dd>
 <pre>gem install mysql -- --with-mysql-config=/usr/local/mysql/bin/mysql_config</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> Since the specific location of that executable can change from machine to machine, you can specify these flags on a per-machine basis.</p>
 <dl>
 <dd>
 <pre>bundle config set build.mysql --with-mysql-config=/usr/local/mysql/bin/mysql_config</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> After running this command, every time bundler needs to install the <code>mysql</code> gem, it will pass along the flags you specified.</p>
 <h2>Configuration Keys</h2>
 <p>Configuration keys in bundler have two forms: the canonical form and the environment variable form. </p>
-<p> For instance, passing the <code>&#8211;without</code> flag to bundle <a href="/docs/linux/man/1-install/">install</a>(1) <i>bundle-install.1.html</i> prevents Bundler from installing certain groups specified in the Gemfile(5). Bundler persists this value in <code>app/.bundle/config</code> so that calls to <code>Bundler.setup</code> do not try to find gems from the <code>Gemfile</code> that you didn&#8217;t install. Additionally, subsequent calls to bundle <a href="/docs/linux/man/1-install/">install</a>(1) <i>bundle-install.1.html</i> remember this setting and skip those groups. </p>
+<p> For instance, passing the <code>--without</code> flag to bundle <a href="/docs/linux/man/1-install/">install</a>(1) <i>bundle-install.1.html</i> prevents Bundler from installing certain groups specified in the Gemfile(5). Bundler persists this value in <code>app/.bundle/config</code> so that calls to <code>Bundler.setup</code> do not try to find gems from the <code>Gemfile</code> that you didn&#8217;t install. Additionally, subsequent calls to bundle <a href="/docs/linux/man/1-install/">install</a>(1) <i>bundle-install.1.html</i> remember this setting and skip those groups. </p>
 <p> The canonical form of this configuration is <code>&quot;without&quot;</code>. To convert the canonical form to the environment variable form, capitalize it, and prepend <code>BUNDLE_</code>. The environment variable form of <code>&quot;without&quot;</code> is <code>BUNDLE_WITHOUT</code>. </p>
 <p> Any periods in the configuration keys must be replaced with two underscores when setting it via environment variables. The configuration key <code>local.rack</code> becomes the environment variable <code>BUNDLE_LOCAL__RACK</code>.</p>
 <h2>List Of Available Keys</h2>
@@ -92,7 +92,7 @@ description: "bundle-config – Set bundler configuration options"
 <dt>&bull;</dt>
 <dd><code>console</code> (<code>BUNDLE_CONSOLE</code>): The console that <code>bundle console</code> starts. Defaults to <code>irb</code>.</dd>
 <dt>&bull;</dt>
-<dd><code>default_install_uses_path</code> (<code>BUNDLE_DEFAULT_INSTALL_USES_PATH</code>): Whether a <code>bundle install</code> without an explicit <code>&#8211;path</code> argument defaults to installing gems in <code>.bundle</code>.</dd>
+<dd><code>default_install_uses_path</code> (<code>BUNDLE_DEFAULT_INSTALL_USES_PATH</code>): Whether a <code>bundle install</code> without an explicit <code>--path</code> argument defaults to installing gems in <code>.bundle</code>.</dd>
 <dt>&bull;</dt>
 <dd><code>deployment</code> (<code>BUNDLE_DEPLOYMENT</code>): Disallow changes to the <code>Gemfile</code>. When the <code>Gemfile</code> is changed and the lockfile has not been updated, running Bundler commands will be blocked.</dd>
 <dt>&bull;</dt>
@@ -112,9 +112,9 @@ description: "bundle-config – Set bundler configuration options"
 <dt>&bull;</dt>
 <dd><code>force_ruby_platform</code> (<code>BUNDLE_FORCE_RUBY_PLATFORM</code>): Ignore the current machine&#8217;s platform and install only <code>ruby</code> platform gems. As a result, gems with native extensions will be compiled from source.</dd>
 <dt>&bull;</dt>
-<dd><code>frozen</code> (<code>BUNDLE_FROZEN</code>): Disallow changes to the <code>Gemfile</code>. When the <code>Gemfile</code> is changed and the lockfile has not been updated, running Bundler commands will be blocked. Defaults to <code>true</code> when <code>&#8211;deployment</code> is used.</dd>
+<dd><code>frozen</code> (<code>BUNDLE_FROZEN</code>): Disallow changes to the <code>Gemfile</code>. When the <code>Gemfile</code> is changed and the lockfile has not been updated, running Bundler commands will be blocked. Defaults to <code>true</code> when <code>--deployment</code> is used.</dd>
 <dt>&bull;</dt>
-<dd><code>gem.push_key</code> (<code>BUNDLE_GEM__PUSH_KEY</code>): Sets the <code>&#8211;key</code> parameter for <code>gem push</code> when using the <code>rake release</code> command with a private gemstash server.</dd>
+<dd><code>gem.push_key</code> (<code>BUNDLE_GEM__PUSH_KEY</code>): Sets the <code>--key</code> parameter for <code>gem push</code> when using the <code>rake release</code> command with a private gemstash server.</dd>
 <dt>&bull;</dt>
 <dd><code>gemfile</code> (<code>BUNDLE_GEMFILE</code>): The name of the file that bundler should use as the <code>Gemfile</code>. This location of this file also sets the root of the project, which is used to resolve relative paths in the <code>Gemfile</code>, among other things. By default, bundler will search up from the current working directory until it finds a <code>Gemfile</code>.</dd>
 <dt>&bull;</dt>
@@ -136,13 +136,13 @@ description: "bundle-config – Set bundler configuration options"
 <dt>&bull;</dt>
 <dd><code>path.system</code> (<code>BUNDLE_PATH__SYSTEM</code>): Whether Bundler will install gems into the default system path (<code>Gem.dir</code>).</dd>
 <dt>&bull;</dt>
-<dd><code>path_relative_to_cwd</code> (<code>BUNDLE_PATH_RELATIVE_TO_CWD</code>) Makes <code>&#8211;path</code> relative to the CWD instead of the <code>Gemfile</code>.</dd>
+<dd><code>path_relative_to_cwd</code> (<code>BUNDLE_PATH_RELATIVE_TO_CWD</code>) Makes <code>--path</code> relative to the CWD instead of the <code>Gemfile</code>.</dd>
 <dt>&bull;</dt>
 <dd><code>plugins</code> (<code>BUNDLE_PLUGINS</code>): Enable Bundler&#8217;s experimental plugin system.</dd>
 <dt>&bull;</dt>
-<dd><code>prefer_patch</code> (BUNDLE_PREFER_PATCH): Prefer updating only to next patch version during updates. Makes <code>bundle update</code> calls equivalent to <code>bundler update &#8211;patch</code>.</dd>
+<dd><code>prefer_patch</code> (BUNDLE_PREFER_PATCH): Prefer updating only to next patch version during updates. Makes <code>bundle update</code> calls equivalent to <code>bundler update --patch</code>.</dd>
 <dt>&bull;</dt>
-<dd><code>print_only_version_number</code> (<code>BUNDLE_PRINT_ONLY_VERSION_NUMBER</code>) Print only version number from <code>bundler &#8211;version</code>.</dd>
+<dd><code>print_only_version_number</code> (<code>BUNDLE_PRINT_ONLY_VERSION_NUMBER</code>) Print only version number from <code>bundler --version</code>.</dd>
 <dt>&bull;</dt>
 <dd><code>redirect</code> (<code>BUNDLE_REDIRECT</code>): The number of redirects allowed for network requests. Defaults to <code>5</code>.</dd>
 <dt>&bull;</dt>
@@ -172,16 +172,16 @@ description: "bundle-config – Set bundler configuration options"
 <dt>&bull;</dt>
 <dd><code>timeout</code> (<code>BUNDLE_TIMEOUT</code>): The seconds allowed before timing out for network requests. Defaults to <code>10</code>.</dd>
 <dt>&bull;</dt>
-<dd><code>unlock_source_unlocks_spec</code> (<code>BUNDLE_UNLOCK_SOURCE_UNLOCKS_SPEC</code>): Whether running <code>bundle update &#8211;source NAME</code> unlocks a gem with the given name. Defaults to <code>true</code>.</dd>
+<dd><code>unlock_source_unlocks_spec</code> (<code>BUNDLE_UNLOCK_SOURCE_UNLOCKS_SPEC</code>): Whether running <code>bundle update --source NAME</code> unlocks a gem with the given name. Defaults to <code>true</code>.</dd>
 <dt>&bull;</dt>
-<dd><code>update_requires_all_flag</code> (<code>BUNDLE_UPDATE_REQUIRES_ALL_FLAG</code>) Require passing <code>&#8211;all</code> to <code>bundle update</code> when everything should be updated, and disallow passing no options to <code>bundle update</code>.</dd>
+<dd><code>update_requires_all_flag</code> (<code>BUNDLE_UPDATE_REQUIRES_ALL_FLAG</code>) Require passing <code>--all</code> to <code>bundle update</code> when everything should be updated, and disallow passing no options to <code>bundle update</code>.</dd>
 <dt>&bull;</dt>
 <dd><code>user_agent</code> (<code>BUNDLE_USER_AGENT</code>): The custom user agent fragment Bundler includes in API requests.</dd>
 <dt>&bull;</dt>
 <dd><code>with</code> (<code>BUNDLE_WITH</code>): A <code>:</code>-separated list of groups whose gems bundler should install.</dd>
 <dt>&bull;</dt>
 <dd><code>without</code> (<code>BUNDLE_WITHOUT</code>): A <code>:</code>-separated list of groups whose gems bundler should not install.</dd>
-<dd></dd></dl>
+</dl>
 <p> In general, you should set these settings per-application by using the applicable flag to the bundle <a href="/docs/linux/man/1-install/">install</a>(1) <i>bundle-install.1.html</i> or bundle package(1) <i>bundle-package.1.html</i> command. </p>
 <p> You can set them globally either via environment variables or <code>bundle config</code>, whichever is preferable for your setup. If you use both, environment variables will take preference over global settings.</p>
 <h2>Local Git Repos</h2>
@@ -189,12 +189,12 @@ description: "bundle-config – Set bundler configuration options"
 <dl>
 <dd>
 <pre>bundle config set local.GEM_NAME /path/to/local/git/repository</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> For example, in order to use a local Rack repository, a developer could call:</p>
 <dl>
 <dd>
 <pre>bundle config set local.rack ~/Work/git/rack</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> Now instead of checking out the remote git repository, the local override will be used. Similar to a path source, every time the local git repository change, changes will be automatically picked up by Bundler. This means a commit in the local git repo will update the revision in the <code>Gemfile.lock</code> to the local git repo revision. This requires the same attention as git submodules. Before pushing to the remote, you need to ensure the local override was pushed, otherwise you may point to a commit that only exists in your local machine. You&#8217;ll also need to CGI escape your usernames and passwords as well. </p>
 <p> Bundler does many checks to ensure a developer won&#8217;t work with invalid references. Particularly, we force a developer to specify a branch in the <code>Gemfile</code> in order to use this feature. If the branch specified in the <code>Gemfile</code> and the current branch in the local git repository do not match, Bundler will abort. This ensures that a developer is always working against the correct branches, and prevents accidental locking to a different branch. </p>
 <p> Finally, Bundler also ensures that the current revision in the <code>Gemfile.lock</code> exists in the local git repository. By doing this, Bundler forces you to fetch the latest changes in the remotes.</p>
@@ -203,54 +203,54 @@ description: "bundle-config – Set bundler configuration options"
 <dl>
 <dd>
 <pre>bundle config set mirror.SOURCE_URL MIRROR_URL</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> For example, to use a mirror of rubygems.org hosted at rubygems-mirror.org:</p>
 <dl>
 <dd>
 <pre>bundle config set mirror.<a rel="nofollow" href="http://rubygems.org">http://rubygems.org</a> <a rel="nofollow" href="http://rubygems-mirror.org">http://rubygems-mirror.org</a></pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> Each mirror also provides a fallback timeout setting. If the mirror does not respond within the fallback timeout, Bundler will try to use the original server instead of the mirror.</p>
 <dl>
 <dd>
 <pre>bundle config set mirror.SOURCE_URL.fallback_timeout TIMEOUT</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> For example, to fall back to rubygems.org after 3 seconds:</p>
 <dl>
 <dd>
 <pre>bundle config set mirror.<a rel="nofollow" href="https://rubygems.org.fallback_timeout">https://rubygems.org.fallback_timeout</a> 3</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> The default fallback timeout is 0.1 seconds, but the setting can currently only accept whole seconds (for example, 1, 15, or 30).</p>
 <h2>Credentials For Gem Sources</h2>
 <p>Bundler allows you to configure credentials for any gem source, which allows you to avoid putting secrets into your Gemfile.</p>
 <dl>
 <dd>
 <pre>bundle config set SOURCE_HOSTNAME USERNAME:PASSWORD</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> For example, to save the credentials of user <code>claudette</code> for the gem source at <code>gems.longerous.com</code>, you would run:</p>
 <dl>
 <dd>
 <pre>bundle config set gems.longerous.com claudette:s00pers3krit</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> Or you can set the credentials as an environment variable like this:</p>
 <dl>
 <dd>
 <pre>export BUNDLE_GEMS__LONGEROUS__COM=&quot;claudette:s00pers3krit&quot;</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> For gems with a git source with HTTP(S) URL you can specify credentials like so:</p>
 <dl>
 <dd>
 <pre>bundle config set <a rel="nofollow" href="https://github.com/bundler/bundler.git">https://github.com/bundler/bundler.git</a> username:password</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> Or you can set the credentials as an environment variable like so:</p>
 <dl>
 <dd>
 <pre>export BUNDLE_GITHUB__COM=username:password</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> This is especially useful for private repositories on hosts such as Github, where you can use personal OAuth tokens:</p>
 <dl>
 <dd>
 <pre>export BUNDLE_GITHUB__COM=abcd0123generatedtoken:x-oauth-basic</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <h2>Configure Bundler Directories</h2>
 <p>Bundler&#8217;s home, config, cache and plugin directories are able to be configured through environment variables. The default location for Bundler&#8217;s home directory is <code>~/.bundle</code>, which all directories inherit from by default. The following outlines the available environment variables and their default values</p>
 <dl>
@@ -259,4 +259,4 @@ description: "bundle-config – Set bundler configuration options"
 BUNDLE_USER_CACHE : $BUNDLE_USER_HOME/cache
 BUNDLE_USER_CONFIG : $BUNDLE_USER_HOME/config
 BUNDLE_USER_PLUGIN : $BUNDLE_USER_HOME/plugin</pre>
-</dd><dd></dd></dl>
+</dd></dl>

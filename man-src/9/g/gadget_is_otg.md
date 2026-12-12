@@ -13,8 +13,7 @@ description: "gadget_is_otg – return true iff the hardware is OTG-ready"
 <h2>Arguments</h2>
 <p><i>g</i></p>
 <dl>
-<dd>
-</dd><dd>controller that might have a Mini-AB connector</dd></dl>
+<dd>controller that might have a Mini-AB connector</dd></dl>
 <h2>Description</h2>
 <p>This is a runtime test, since kernels with a USB-OTG stack sometimes run on boards which only have a Mini-B (or Mini-A) connector.</p>
 <h2>Author</h2>

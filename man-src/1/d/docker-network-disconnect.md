@@ -14,14 +14,13 @@ description: "docker-network-disconnect – Disconnect a container from a networ
 <h2>DESCRIPTION</h2>
 <p> Disconnects a container from a network. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network disconnect multi-host-network container1
 </pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> <code>-f</code>, <code>&#8211;force</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Force the container to disconnect from a network</p>
-<p> <code>-h</code>, <code>&#8211;help</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>help for disconnect</p>
+<p> <code>-f</code>, <code>--force</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Force the container to disconnect from a network</p>
+<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for disconnect</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker-network/">docker-network</a>(1)</code> </p>

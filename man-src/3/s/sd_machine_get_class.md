@@ -19,6 +19,6 @@ int sd_machine_get_ifindices(const char *machine, int **ifindices);</code></pre>
 <h2>Return Value</h2>
 <p>On success, these calls return 0 or a positive integer. On failure, these calls return a negative errno-style error code.</p>
 <h2>Notes</h2>
-<p>The <code>sd_machine_get_class()</code> and <code>sd_machine_get_ifindices()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
+<p>The <code>sd_machine_get_class()</code> and <code>sd_machine_get_ifindices()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1), <code><a href="/docs/linux/man/3-sd-login/">sd-login</a></code>(3), <code><a href="/docs/linux/man/8-systemd-machined-service/">systemd-machined.service</a></code>(8), <code><a href="/docs/linux/man/3-sd_pid_get_machine_name/">sd_pid_get_machine_name</a></code>(3) </p>

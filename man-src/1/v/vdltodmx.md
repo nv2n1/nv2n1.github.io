@@ -17,8 +17,7 @@ description: "vdltodmx – dmx configuration file parser and printer"
 <h2>EXAMPLE</h2>
 <p> Given the following VDL-format file:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 0 2
 #
@@ -32,8 +31,7 @@ description: "vdltodmx – dmx configuration file parser and printer"
 </dd></dl>
 <p> the following DMX-format file will be produced:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 #
 #

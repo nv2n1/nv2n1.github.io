@@ -4,6 +4,7 @@ name: "ncl_lbfill"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_lbfill/"
+description: "LBFILL - A routine that is called by LBLBAR (when the argument IFTP is non-zero) to fill portions of the bar. The default version of this routine does color..."
 ---
 
 LBFILL - A routine that is called by LBLBAR (when the argument IFTP is non-zero) to fill portions of the bar. The default version of this routine does color fill by calling GSFACI and GFA. A user-written version may be supplied to do a different kind of fill. 

@@ -16,30 +16,30 @@ description: "icegridnode – The IceGrid node server."
  &quot;<a rel="nofollow" href="http://doc.zeroc.com/display/Ice/icegridnode">http://doc.zeroc.com/display/Ice/icegridnode</a>&quot;. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>
  Displays help message. </dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Displays the Ice version. </dd>
-<dt><code>&#8211;daemon</code></dt>
+<dt><code>--daemon</code></dt>
 <dd>
  Run as a daemon. </dd>
-<dt><code>&#8211;pidfile</code> <code>FILE</code></dt>
+<dt><code>--pidfile</code> <code>FILE</code></dt>
 <dd>
  Write process ID into FILE. </dd>
-<dt><code>&#8211;noclose</code></dt>
+<dt><code>--noclose</code></dt>
 <dd>
  Do not close open file descriptors. </dd>
-<dt><code>&#8211;nochdir</code></dt>
+<dt><code>--nochdir</code></dt>
 <dd>
  Do not change the current working directory. </dd>
-<dt><code>&#8211;nowarn</code></dt>
+<dt><code>--nowarn</code></dt>
 <dd>
  Do not print security warnings. </dd>
-<dt><code>&#8211;readonly</code></dt>
+<dt><code>--readonly</code></dt>
 <dd>
  Start the collocated master registry in read-only mode. </dd>
-<dt><code>&#8211;deploy</code> <code>DESCRIPTOR</code> <code>[TARGET1</code> <code>[TARGET2</code> <code>&#8230;]]</code></dt>
+<dt><code>--deploy</code> <code>DESCRIPTOR</code> <code>[TARGET1</code> <code>[TARGET2</code> <code>&#8230;]]</code></dt>
 <dd>
  Add or update descriptor in file DESCRIPTOR, with optional targets. </dd>
 </dl>

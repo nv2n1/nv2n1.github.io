@@ -25,8 +25,8 @@ description: "xbuild – Mono's tool to build MSBuild project files"
 <dt><code>//toolsversion:version , /tv:version</code></dt>
 <dd> Specify the toolset version to use. </dd>
 <p> Eg. /tv:4.0<br/>
-&nbsp;<wbr>This would cause 4.0 version of the Microsoft.Common.targets&nbsp;<wbr>(among others)&nbsp;<wbr>to be used. This overrides<br/>
-&nbsp;<wbr>the value specified in a project file. </p>
+&nbsp;This would cause 4.0 version of the Microsoft.Common.targets&nbsp;(among others)&nbsp;to be used. This overrides<br/>
+&nbsp;the value specified in a project file. </p>
 <p> Valid values: 2.0, 3.0, 3.5 and 4.0</p>
 <dt><code>//verbosity:&lt;level&gt;</code></dt>
 <dd> Logger verbosity level : quiet, minimal, normal, detailed, diagnostic</dd>
@@ -49,7 +49,7 @@ description: "xbuild – Mono's tool to build MSBuild project files"
 <dt><i>Encoding=&lt;encoding&gt;</i></dt>
 <dd> Encoding to use for the log file, eg. UTF-8, ASCII.</dd>
 <dt>Eg: xbuild foo.csproj /flp:Verbosity=normal &quot;/flp1:LogFile=build.log;Append;Encoding=ASCII&quot;</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt><code>//nologo</code></dt>
 <dd> Don&#8217;t show the initial xbuild banner</dd>
@@ -65,21 +65,21 @@ description: "xbuild – Mono's tool to build MSBuild project files"
 <dd> References are resolved by trying a list of assembly search paths ($(AssemblySearchPaths)). If xbuild is unable to resolve a reference, then it logs details of why the various search paths failed. If this variable is set, then it logs the same even for references that were resolved successfully. These logs show up if the verbosity is set to detailed or higher.</dd>
 <dt><i>MSBuildExtensionsPath</i></dt>
 <dd> MSBuild extensions are usually installed in $(MSBuildExtensionsPath), which xbuild resolves to $prefix/lib/mono/xbuild . When used in Import, like: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&lt;Import Project=&quot;$(MSBuildExtensionsPath)\TestTargets.targets&quot;/&gt; </p>
+<p>&nbsp;&nbsp;&lt;Import Project=&quot;$(MSBuildExtensionsPath)\TestTargets.targets&quot;/&gt; </p>
 <p> xbuild tries various values for the msbuild property $(MSBuildExtensionsPath), in order: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>1. Paths specified in the environment variable&nbsp;<wbr>$MSBuildExtensionsPath.<br/>
-&nbsp;<wbr>&nbsp;<wbr>2.&nbsp;<wbr>/Library/Frameworks/Mono.framework/External/xbuild on Mac OSX.<br/>
-&nbsp;<wbr>&nbsp;<wbr>3.&nbsp;<wbr>$XDG_CONFIG_HOME/xbuild/tasks&nbsp;<wbr>(or Environment.SpecialFolder.ApplicationData)<br/>
-&nbsp;<wbr>&nbsp;<wbr>4.&nbsp;<wbr>$prefix/lib/mono/xbuild&nbsp;<wbr>(default location) </p>
+<p>&nbsp;&nbsp;1. Paths specified in the environment variable&nbsp;$MSBuildExtensionsPath.<br/>
+&nbsp;&nbsp;2.&nbsp;/Library/Frameworks/Mono.framework/External/xbuild on Mac OSX.<br/>
+&nbsp;&nbsp;3.&nbsp;$XDG_CONFIG_HOME/xbuild/tasks&nbsp;(or Environment.SpecialFolder.ApplicationData)<br/>
+&nbsp;&nbsp;4.&nbsp;$prefix/lib/mono/xbuild&nbsp;(default location) </p>
 <p> Anywhere else in the project files, $(MSBuildExtensionsPath) will always resolve to the default location. This is a xbuild-only feature. This is also applicable for the properties $(MSBuildExtensionsPath32) and $(MSBuildExtensionsPath64), and the environment variables have the corresponding names &#8211; MSBuildExtensionsPath32/64 .</p>
 <dt><i>XBUILD_FRAMEWORK_FOLDERS_PATH</i></dt>
 <dd> With ToolsVersion 4.0, projects can target arbitrary frameworks referenced by TargetFrameworkMoniker, which is of the format: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>Identifier,Version=&lt;version&gt;[,Profile=&lt;profile&gt;] </p>
+<p>&nbsp;&nbsp;Identifier,Version=&lt;version&gt;[,Profile=&lt;profile&gt;] </p>
 <p> Eg. &quot;.NETFramework,Version=v4.0&quot; </p>
 <p> The 3 parts of the moniker are given by the msbuild properties: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>$(TargetFrameworkIdentifier),&nbsp;<wbr>$(TargetFrameworkVersion)&nbsp;<wbr>and&nbsp;<wbr>$(TargetFrameworkProfile) </p>
+<p>&nbsp;&nbsp;$(TargetFrameworkIdentifier),&nbsp;$(TargetFrameworkVersion)&nbsp;and&nbsp;$(TargetFrameworkProfile) </p>
 <p> This moniker maps to a framework description file on disk: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&lt;framework_root&gt;/Identifier/Version/[Profile]/RedistList/FrameworkList.xml </p>
+<p>&nbsp;&nbsp;&lt;framework_root&gt;/Identifier/Version/[Profile]/RedistList/FrameworkList.xml </p>
 <p> This file is used to determine the path where to find the framework assemblies for this particular framework. </p>
 <p> Framework root here is configurable and is resolved in the following order: </p>
 <pre>
@@ -90,8 +90,8 @@ description: "xbuild – Mono's tool to build MSBuild project files"
 </pre>
 <p> XBuild tries the paths given above, in order, till it finds a FrameworkList.xml for the moniker. Running with /v:detailed or higher verbosity will show the various paths that it tries. </p>
 <p> The FrameworkList.xml itself just has a root element like: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&lt;FileList&nbsp;<wbr>&nbsp;<wbr>Name=&quot;.NET Framework 3.5&quot;&nbsp;<wbr>TargetFrameworkDirectory=&quot;..\..\..\..\3.5&quot;&nbsp;<wbr>IncludeFramework=&quot;v3.0&quot;&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;/FileList&gt; </p>
+<p>&nbsp;&nbsp;&lt;FileList&nbsp;&nbsp;Name=&quot;.NET Framework 3.5&quot;&nbsp;TargetFrameworkDirectory=&quot;..\..\..\..\3.5&quot;&nbsp;IncludeFramework=&quot;v3.0&quot;&gt;<br/>
+&nbsp;&nbsp;&lt;/FileList&gt; </p>
 <p> Here the TargetFrameworkDirectory attribute specifies the directory where the assemblies for this particular framework can be found. If this is not set, then the parent of the folder containing the xml file is taken as the framework directory. </p>
 <p> IncludeFramework attribute specifies the version of a framework (under the *same* $(TargetFrameworkIdentifier)) which should be included in the final list of Target framework directories. </p>
 <dt><i>XBUILD_COLORS</i></dt>

@@ -4,6 +4,7 @@ name: "ncl_gflas3"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gflas3/"
+description: "GFLAS3 - Inserts the instructions saved on disk with a previous GFLAS1 identifier IB into the output stream. GFLAS3 can be called only after a previous..."
 ---
 
 GFLAS3 - Inserts the instructions saved on disk with a previous GFLAS1 identifier IB into the output stream. GFLAS3 can be called only after a previous GFLAS1 and GFLAS2 sequence or after a call to GFLAS4. GFLAS3 uses FORTRAN logical unit IC as specified in the GOPWK call for WISS. 

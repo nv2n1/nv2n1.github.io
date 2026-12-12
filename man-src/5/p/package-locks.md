@@ -11,8 +11,7 @@ description: "package-locks – An explanation of npm lockfiles"
 <h3>Description</h3>
 <p>Conceptually, the &quot;input&quot; to npm help <code>install</code> is a npm help package.json, while its &quot;output&quot; is a fully-formed <code>node_modules</code> tree: a representation of the dependencies you declared. In an ideal world, npm would work like a pure function: the same <code>package.json</code> should produce the exact same <code>node_modules</code> tree, any time. In some cases, this is indeed true. But in many others, npm is unable to do this. There are multiple reasons for this:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>different versions of npm (or other package managers) may have been used to install a package, each using slightly different installation algorithms.</dd>
 <dt>&bull;</dt>
@@ -71,8 +70,7 @@ description: "package-locks – An explanation of npm lockfiles"
 }</code></pre>
 <p> This file describes an <i>exact</i>, and more importantly <i>reproducible</i> <code>node_modules</code> tree. Once it&#8217;s present, any future installation will base its work off this file, instead of recalculating dependency versions off npm help package.json. The presence of a package lock changes the installation behavior such that:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>The module tree described by the package lock is reproduced. This means reproducing the structure described in the file, using the specific files referenced in &quot;resolved&quot; if available, falling back to normal package resolution using &quot;version&quot; if one isn&#8217;t.</dd>
 <dt>2.</dt>
@@ -84,13 +82,12 @@ description: "package-locks – An explanation of npm lockfiles"
  }</pre>
 </dd></dl>
 <h3>Using locked packages</h3>
-<p>Using a locked package is no different than using any package without a package lock: any commands that update <code>node_modules</code> and/or <code>package.json</code>&#8216;s dependencies will automatically sync the existing lockfile. This includes <code>npm install</code>, <code>npm rm</code>, <code>npm update</code>, etc. To prevent this update from happening, you can use the <code>&#8211;no-save</code> option to prevent saving altogether, or <code>&#8211;no-shrinkwrap</code> to allow <code>package.json</code> to be updated while leaving <code>package-lock.json</code> or <code>npm-shrinkwrap.json</code> intact. It is highly recommended you commit the generated package lock to source control: this will allow anyone else on your team, your deployments, your CI/continuous integration, and anyone else who runs <code>npm install</code> in your package source to get the exact same dependency tree that you were developing on. Additionally, the diffs from these changes are human-readable and will inform you of any changes npm has made to your <code>node_modules</code>, so you can notice if any transitive dependencies were updated, hoisted, etc.</p>
+<p>Using a locked package is no different than using any package without a package lock: any commands that update <code>node_modules</code> and/or <code>package.json</code>&#8216;s dependencies will automatically sync the existing lockfile. This includes <code>npm install</code>, <code>npm rm</code>, <code>npm update</code>, etc. To prevent this update from happening, you can use the <code>--no-save</code> option to prevent saving altogether, or <code>--no-shrinkwrap</code> to allow <code>package.json</code> to be updated while leaving <code>package-lock.json</code> or <code>npm-shrinkwrap.json</code> intact. It is highly recommended you commit the generated package lock to source control: this will allow anyone else on your team, your deployments, your CI/continuous integration, and anyone else who runs <code>npm install</code> in your package source to get the exact same dependency tree that you were developing on. Additionally, the diffs from these changes are human-readable and will inform you of any changes npm has made to your <code>node_modules</code>, so you can notice if any transitive dependencies were updated, hoisted, etc.</p>
 <h3>Resolving lockfile conflicts</h3>
-<p>Occasionally, two separate npm install will create package locks that cause merge conflicts in source control systems. As of <code>npm [at] 5.7.0</code>, these conflicts can be resolved by manually fixing any <code>package.json</code> conflicts, and then running <code>npm install [&#8211;package-lock-only]</code> again. npm will automatically resolve any conflicts for you and write a merged package lock that includes all the dependencies from both branches in a reasonable tree. If <code>&#8211;package-lock-only</code> is provided, it will do this without also modifying your local <code>node_modules/</code>. To make this process seamless on git, consider installing <code>npm-merge-driver</code> <i><a rel="nofollow" href="https://npm.im/npm-merge-driver">https://npm.im/npm-merge-driver</a></i>, which will teach git how to do this itself without any user interaction. In short: <code>$ npx npm-merge-driver install -g</code> will let you do this, and even works with pre-<code>npm [at] 5.7.0</code> versions of npm 5, albeit a bit more noisily. Note that if <code>package.json</code> itself conflicts, you will have to resolve that by hand and run <code>npm install</code> manually, even with the merge driver.</p>
+<p>Occasionally, two separate npm install will create package locks that cause merge conflicts in source control systems. As of <code>npm [at] 5.7.0</code>, these conflicts can be resolved by manually fixing any <code>package.json</code> conflicts, and then running <code>npm install [--package-lock-only]</code> again. npm will automatically resolve any conflicts for you and write a merged package lock that includes all the dependencies from both branches in a reasonable tree. If <code>--package-lock-only</code> is provided, it will do this without also modifying your local <code>node_modules/</code>. To make this process seamless on git, consider installing <code>npm-merge-driver</code> <i><a rel="nofollow" href="https://npm.im/npm-merge-driver">https://npm.im/npm-merge-driver</a></i>, which will teach git how to do this itself without any user interaction. In short: <code>$ npx npm-merge-driver install -g</code> will let you do this, and even works with pre-<code>npm [at] 5.7.0</code> versions of npm 5, albeit a bit more noisily. Note that if <code>package.json</code> itself conflicts, you will have to resolve that by hand and run <code>npm install</code> manually, even with the merge driver.</p>
 <h3>See Also</h3>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><a rel="nofollow" href="https://medium.com/@sdboyer/so-you-want-to-write-a-package-manager-4ae9c17d9527">https://medium.com/@sdboyer/so-you-want-to-write-a-package-manager-4ae9c17d9527</a></dd>
 <dt>&bull;</dt>

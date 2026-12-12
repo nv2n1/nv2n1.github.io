@@ -4,6 +4,7 @@ name: "stdfilesystemcopy_options"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemcopy_options/"
+description: "std::filesystem::copy_options - std::filesystem::copy_options"
 ---
 
 std::filesystem::copy_options - std::filesystem::copy_options
@@ -77,8 +78,8 @@ int main()
 <h2>See also</h2>
 
 copy copies files or directories 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 
 copy_file copies file contents 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 

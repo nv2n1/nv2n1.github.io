@@ -4,6 +4,7 @@ name: "blk_unprep_request"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_unprep_request/"
+description: "blk_unprep_request - unprepare a request"
 ---
 
 blk_unprep_request - unprepare a request
@@ -15,7 +16,7 @@ blk_unprep_request - unprepare a request
 <h2>Arguments</h2>
 
 <i>req</i>
-<dl><dd></dd><dd>the request</dd></dl>
+<dl><dd>the request</dd></dl>
 
 <h2>Description</h2>
 

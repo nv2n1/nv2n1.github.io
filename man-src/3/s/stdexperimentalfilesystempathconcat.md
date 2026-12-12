@@ -78,8 +78,8 @@ CharT must be one of the encoded character types (char, wchar_t, char16_t and ch
 &#8217;;<br/>
 }</p>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;&quot;&quot; + &quot;var&quot; == &quot;var&quot;<br/>
-&nbsp;<wbr>&nbsp;&quot;&quot; + &quot;var&quot; + &quot;lib&quot; == &quot;varlib&quot;</p>
+<p>&nbsp;&nbsp;&quot;&quot; + &quot;var&quot; == &quot;var&quot;<br/>
+&nbsp;&nbsp;&quot;&quot; + &quot;var&quot; + &quot;lib&quot; == &quot;varlib&quot;</p>
 <h2>See also</h2>
 <pre><code>appends elements to the path
 append     (public member function)

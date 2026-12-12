@@ -4,6 +4,7 @@ name: "add_page_wait_queue"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-add_page_wait_queue/"
+description: "add_page_wait_queue - Add an arbitrary waiter to a page's wait queue"
 ---
 
 add_page_wait_queue - Add an arbitrary waiter to a page's wait queue
@@ -15,7 +16,7 @@ add_page_wait_queue - Add an arbitrary waiter to a page's wait queue
 <h2>Arguments</h2>
 
 <i>page</i>
-<dl><dd></dd><dd>Page defining the wait queue of interest</dd></dl>
+<dl><dd>Page defining the wait queue of interest</dd></dl>
  
 
  <i>waiter</i>

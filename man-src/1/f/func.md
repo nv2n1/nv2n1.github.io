@@ -5,6 +5,7 @@ name: "func"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-func/"
+description: "Func -- Fedora Unified Network Controller."
 ---
 
 Func -- Fedora Unified Network Controller.

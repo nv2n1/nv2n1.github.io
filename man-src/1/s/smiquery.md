@@ -15,11 +15,11 @@ description: "smiquery – query single information from SMI MIB modules"
 <p> The <code>smiquery</code> program is used to query information on a single item from an MIB module, e.g. module meta information or a single type definition.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show the smiquery version and exit.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show a help text and exit. The help text lists all available <code>command</code>s.</dd>
-<dt><code>-p </code><i>module</i><code>, &#8211;preload </code><i>module</i></dt>
+<dt><code>-p </code><i>module</i><code>, --preload </code><i>module</i></dt>
 <dd> Preload the module <i>module</i> before reading the main module. This may be helpful if an incomplete main module misses to import some definitions.</dd>
 <dt><i>command name</i></dt>
 <dd> This specifies the kind of information to retrieve (module, imports, revisions, node, parent, compliance, index, members, children, type, or macro) and the item to retrieve.</dd></dl>

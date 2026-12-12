@@ -11,12 +11,11 @@ description: "XkbTranslateKeyCode – Translate a keycode to a key symbol and mo
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbTranslateKeyCode</code> <code>(XkbDescPtr </code><i>xkb</i><code>,</code> <code>KeyCode </code><i>key</i><code>,</code> <code>unsigned int </code><i>mods</i><code>,</code> <code>unsigned int *</code><i>mods_rtrn</i><code>,</code> <code>KeySym *</code><i>keysym_rtrn</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; xkb</i></dt>
-<dd>
-</dd><dd>keyboard description to use for translation</dd>
+<dd>keyboard description to use for translation</dd>
 <dt><i>&#8211; key</i></dt>
 <dd>keycode to translate</dd>
 <dt><i>&#8211; mods</i></dt>

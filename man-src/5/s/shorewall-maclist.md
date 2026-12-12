@@ -22,7 +22,7 @@ description: "maclist – Shorewall MAC Verification file"
 <dd>Network <i>interface</i> to a host.</dd></dl>
 <p> <code>MAC</code> &#8211; <i>address</i></p>
 <dl>
-<dd>MAC <i>address</i> of the host &#8212; you do not need to use the Shorewall format for MAC addresses here. If <code>IP ADDRESSES</code> is supplied then <code>MAC</code> can be supplied as a dash (<code>&#8211;</code>)</dd></dl>
+<dd>MAC <i>address</i> of the host &#8212; you do not need to use the Shorewall format for MAC addresses here. If <code>IP ADDRESSES</code> is supplied then <code>MAC</code> can be supplied as a dash (<code>--</code>)</dd></dl>
 <p> <code>IP ADDRESSES</code> (addresses) &#8211; [<i>address</i>[<code>,</code><i>address</i>]&#8230;]</p>
 <dl>
 <dd>Optional &#8211; if specified, both the MAC and IP address must match. This column can contain a comma-separated list of host and/or subnet addresses. If your kernel and iptables have iprange match support then IP address ranges are also allowed. Similarly, if your kernel and iptables include ipset support than set names (prefixed by &quot;+&quot;) are also allowed.</dd></dl>

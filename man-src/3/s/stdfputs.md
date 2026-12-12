@@ -4,6 +4,7 @@ name: "stdfputs"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfputs/"
+description: "std::fputs - std::fputs"
 ---
 
 std::fputs - std::fputs
@@ -43,7 +44,7 @@ int main(void)
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Hello World
+&nbsp;&nbsp;Hello World
 
 <h2>See also</h2>
 
@@ -51,11 +52,11 @@ printf
 fprintf 
 sprintf 
 snprintf prints formatted output to stdout, a file stream or a buffer 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes a character string to stdout 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes a character string to stdout 
 puts <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes a wide string to a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes a wide string to a file stream 
 fputws <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets a character string from a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets a character string from a file stream 
 fgets <i>(function)</i> 

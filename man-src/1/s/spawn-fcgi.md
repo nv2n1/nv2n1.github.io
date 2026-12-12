@@ -31,8 +31,7 @@ description: "spawn-fcgi – Spawns FastCGI processes"
 <dl>
 <dt><code>-f &lt;path&gt;</code></dt>
 <dd> Filename of the FastCGI application to spawn. This option is deprecated and it is recommend to always specify the application (absolute path) and its parameters after &quot;&#8211;&quot;; the fcgiapp parameter is directly used for the exec() call, while for starting the binary given with -f /bin/sh is needed (which may not be available in a chroot).</dd>
-<dt>
-</dt><dd> This option is ignored if fcgiapp is given.</dd>
+<dd> This option is ignored if fcgiapp is given.</dd>
 <dt><code>-d &lt;path&gt;</code></dt>
 <dd> Change the current directory before spawning the application.</dd>
 <dt><code>-a &lt;address&gt;</code></dt>

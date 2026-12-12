@@ -21,28 +21,17 @@ description: "Artha – An cross-platform thesaurus based on WordNet"
 <h2>REGULAR EXPRESSIONS BASED SEARCH</h2>
 <p> Regular expressions can be used to search for a term when you vaguely know it and want to locate it in the thesaurus. Artha&#8217;s regular expression pattern closely follows Wildmat syntax by Rich Salz owing to its simplicity.</p>
 <dl>
-<dt>
-</dt><dd> * (wildcard) matches any number of (including 0) unknown characters</dd>
-<dt>
-</dt><dd> ? (joker) matches one unknown character</dd>
-<dt>
-</dt><dd> [&#8230;] (range) matches one unknown character within the range specified</dd>
-<dt>
-</dt><dd> {m, n} (limits) upper &amp; lower limits of the number of characters in a range</dd>
-<dt>
-</dt><dd> [^&#8230;] (not in the range) matches one unknown character NOT within the range specified</dd>
-<dt>
-</dt><dd> EXAMPLES:</dd>
-<dt>
-</dt><dd> Expr. `cro*p` means the term you want to corner starts with `cro` and ends with `p` while the number of characters in between are unknown. It fetches crop, crop up, croup, crock up and crow step.</dd>
-<dt>
-</dt><dd> Expr. `*chester` means the searched word ends with a `chester` while the beginning and its number characters are unknown. It fetches chester, manchester, rochester, winchester and toy manchester.</dd>
-<dt>
-</dt><dd> Expr. `can????r` means the term sought starts with `can` and ends with `r` while you are sure that there are 5 unknown characters in between. It fetches canister and cannular.</dd>
-<dt>
-</dt><dd> Expr. `andre*[x|y|z]` means the word searched for starts with andre and ends with either an x or y or z, and there could be any number of terms in betweem these. It fetches andre malraux, andrei tarkovsky, andres martinez, etc.</dd>
-<dt>
-</dt><dd> Expr. `a[c|d|e]{2,}` means the word looked for starts with a and then there are minimum 2 or more occurances of c, d or e. It fetches acc, accede, ace, add, ade and aec.</dd>
+<dd> * (wildcard) matches any number of (including 0) unknown characters</dd>
+<dd> ? (joker) matches one unknown character</dd>
+<dd> [&#8230;] (range) matches one unknown character within the range specified</dd>
+<dd> {m, n} (limits) upper &amp; lower limits of the number of characters in a range</dd>
+<dd> [^&#8230;] (not in the range) matches one unknown character NOT within the range specified</dd>
+<dd> EXAMPLES:</dd>
+<dd> Expr. `cro*p` means the term you want to corner starts with `cro` and ends with `p` while the number of characters in between are unknown. It fetches crop, crop up, croup, crock up and crow step.</dd>
+<dd> Expr. `*chester` means the searched word ends with a `chester` while the beginning and its number characters are unknown. It fetches chester, manchester, rochester, winchester and toy manchester.</dd>
+<dd> Expr. `can????r` means the term sought starts with `can` and ends with `r` while you are sure that there are 5 unknown characters in between. It fetches canister and cannular.</dd>
+<dd> Expr. `andre*[x|y|z]` means the word searched for starts with andre and ends with either an x or y or z, and there could be any number of terms in betweem these. It fetches andre malraux, andrei tarkovsky, andres martinez, etc.</dd>
+<dd> Expr. `a[c|d|e]{2,}` means the word looked for starts with a and then there are minimum 2 or more occurances of c, d or e. It fetches acc, accede, ace, add, ade and aec.</dd>
 </dl>
 <h2>NOTIFICATIONS</h2>
 <p> Should the user prefer passive desktop notifications (balloon tips), rather than the application popping up with the definitions, it can be done by enabling Notifications. This is done via the Notify tool button or by right-clicking on Artha&#8217;s system tray icon, and tick off the &#8216;Notifications&#8217; check box in the menu. When notifications are enabled, and the user selects text in a window and presses the hotkey combo, Artha takes the prime definition of that term from WordNet and shows that definition as a system tray notification. </p>

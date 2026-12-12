@@ -13,8 +13,7 @@ description: "irq_set_msi_desc_off – set MSI descriptor data for an irq at off
 <h2>Arguments</h2>
 <p><i>irq_base</i></p>
 <dl>
-<dd>
-</dd><dd>Interrupt number base</dd></dl>
+<dd>Interrupt number base</dd></dl>
 <p> <i>irq_offset</i></p>
 <dl>
 <dd>Interrupt number offset</dd></dl>

@@ -46,16 +46,16 @@ e-x), is returned. </p>
 * laguerre(0, x) = 1</p>
 <p>* laguerre(1, x) = -x + 1</p>
 <p>* laguerre(2, x) =<br/>
-&nbsp;<wbr>&nbsp;1<br/>
-&nbsp;<wbr>&nbsp;2<br/>
-&nbsp;<wbr>&nbsp;[x2<br/>
-&nbsp;<wbr>&nbsp;-4x+2]<br/>
+&nbsp;&nbsp;1<br/>
+&nbsp;&nbsp;2<br/>
+&nbsp;&nbsp;[x2<br/>
+&nbsp;&nbsp;-4x+2]<br/>
 * laguerre(3, x) =<br/>
-&nbsp;<wbr>&nbsp;1<br/>
-&nbsp;<wbr>&nbsp;6<br/>
-&nbsp;<wbr>&nbsp;[-x3<br/>
-&nbsp;<wbr>&nbsp;-9&#215;2<br/>
-&nbsp;<wbr>&nbsp;-18x+6] </p>
+&nbsp;&nbsp;1<br/>
+&nbsp;&nbsp;6<br/>
+&nbsp;&nbsp;[-x3<br/>
+&nbsp;&nbsp;-9&#215;2<br/>
+&nbsp;&nbsp;-18x+6] </p>
 <h2>Example</h2>
 <p>// Run this code </p>
 <pre><code>#define __STDCPP_WANT_MATH_SPEC_FUNCS__ 1
@@ -79,13 +79,13 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;0.5=0.5<br/>
-&nbsp;<wbr>&nbsp;0.125=0.125</p>
+<p>&nbsp;&nbsp;0.5=0.5<br/>
+&nbsp;&nbsp;0.125=0.125</p>
 <h2>See also</h2>
 <p>assoc_laguerre<br/>
 assoc_laguerref<br/>
 assoc_laguerrel associated Laguerre polynomials<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i> </p>

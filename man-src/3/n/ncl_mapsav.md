@@ -4,6 +4,7 @@ name: "ncl_mapsav"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapsav/"
+description: "MAPSAV - Saves the current state of EZMAP for later restoration by MAPRST."
 ---
 
 <pre><code>MAPSAV - Saves the current state of EZMAP for later restoration

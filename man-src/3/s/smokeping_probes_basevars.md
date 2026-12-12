@@ -4,6 +4,7 @@ name: "smokeping_probes_basevars"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_basevars/"
+description: "Smokeping::probes::basevars - Another Base Class for implementing SmokePing Probes"
 ---
 
 Smokeping::probes::basevars - Another Base Class for implementing SmokePing Probes 

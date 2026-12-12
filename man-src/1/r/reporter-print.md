@@ -5,6 +5,7 @@ name: "reporter-print"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-reporter-print/"
+description: "reporter-print - Prints problem information to standard output or FILE."
 ---
 
 reporter-print - Prints problem information to standard output or FILE. 
@@ -28,8 +29,7 @@ reporter-print - Prints problem information to standard output or FILE.
  <i>reporter-print</i> can be used as a reporter, to allow users to report problems by writing them to a file. Example: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 EVENT=report  reporter-print -o &quot;${Log_File:-/tmp/abrt.log}&quot;
 </pre></dd></dl>
 
@@ -39,32 +39,27 @@ EVENT=report  reporter-print -o &quot;${Log_File:-/tmp/abrt.log}&quot;
 
  -d DIR
 <dl>
-<dt>
-</dt><dd> Path to problem directory.</dd></dl>
+<dd> Path to problem directory.</dd></dl>
  
 
  -v
 <dl>
-<dt>
-</dt><dd> Be more verbose. Can be given multiple times.</dd></dl>
+<dd> Be more verbose. Can be given multiple times.</dd></dl>
  
 
  -o FILE
 <dl>
-<dt>
-</dt><dd> Output file</dd></dl>
+<dd> Output file</dd></dl>
  
 
  -a yes/no
 <dl>
-<dt>
-</dt><dd> If -o FILE is specified, controls whether FILE is appended to, or overwritten. (default: no)</dd></dl>
+<dd> If -o FILE is specified, controls whether FILE is appended to, or overwritten. (default: no)</dd></dl>
  
 
  -r
 <dl>
-<dt>
-</dt><dd> Add a record to <i>reported_to</i> in DIR which specifies that this problem was reported. Some tools use this to differentiate between problems which were and weren't yet reported.</dd></dl>
+<dd> Add a record to <i>reported_to</i> in DIR which specifies that this problem was reported. Some tools use this to differentiate between problems which were and weren't yet reported.</dd></dl>
 
 <h3>Output format</h3>
 
@@ -73,8 +68,7 @@ EVENT=report  reporter-print -o &quot;${Log_File:-/tmp/abrt.log}&quot;
  The output is designed to be machine-parsable. The elements which have only one line are printed in the form 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 NAME:&lt;whitespace&gt;VALUE
 </pre></dd></dl>
  
@@ -82,8 +76,7 @@ NAME:&lt;whitespace&gt;VALUE
  Elements which have more than one line are printed in the form 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 NAME:
 :LINE1
 :LINE2
@@ -104,5 +97,4 @@ NAME:
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

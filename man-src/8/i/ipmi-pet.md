@@ -11,44 +11,44 @@ description: "IPMI – IPMI Platform Event Trap Interpreter"
 <h2>Synopsis</h2>
 <p><code>ipmi-pet</code> [<i>OPTION</i>&#8230;] [SPECIFIC TRAP] [VARIABLE BINDING HEX BYTES &#8230;]</p>
 <h2>Description</h2>
-<p><code>Ipmi-pet</code> interprets hex bytes from a platform event trap (PET) and outputs a string representing its contents. Hex values may be input on the command line, a file via the <code>&#8211;file</code> option, or via stdin if neither of the previous are specified. <code>Ipmi-pet</code> is commonly used in conjunction with an SNMP trap daemon to intrepret the results from an IPMI PET trap captured by the daemon. While <code>ipmi-pet</code> could be called directly from such a daemon, typically a script is called to parse the SNMP daemon&#8217;s output and convert it into a form that can be input into <code>ipmi-pet.</code> On some systems, you may wish to also send a PET acknowledge to a remote system to inform it the trap was received and parsed. One can be sent using the <code>&#8211;pet-acknowledge</code> option. While an IPMI session is not required to interpret a PET, data from the sensor data repository (SDR) is required to properly interpret sensor names and other information in the PET. IPMI session configuration below, such as driver, hostname, username, etc. should be configured to load the SDR of the host where the trap originated. If this is difficult to perform, it may be wise to cache and load a specific SDR cache using the <code>&#8211;sdr-cache-file</code> option. If the SDR is difficult to obtain, the <code>&#8211;ignore-sdr-cache</code> option can be specified so that an SDR will not be loaded, and an IPMI session will not be required. The PET will be interpreted as best as possible given no SDR. The <code>&#8211;ignore-sdr-cache</code> option may affect other options such as <code>&#8211;interpret-oem-data</code> too. Some options, such as <code>&#8211;manufacturer-id</code> and <code>&#8211;product-id</code> may alleviate some of these issues. If the SNMP daemon does not output a SNMPv1 <i>specific trap</i> on its own, it is typically output as the last element of the OID in SNMPv2. If for some reason a <i>specific trap</i> cannot be determined, the value of <i>NA</i> may be input for the <i>specific trap</i> to indicate it is not available. <code>Ipmi-pet</code> will output as much as possible based on the variable bindings information. Some of the specific trap information may be obtained via SDR information. </p>
+<p><code>Ipmi-pet</code> interprets hex bytes from a platform event trap (PET) and outputs a string representing its contents. Hex values may be input on the command line, a file via the <code>--file</code> option, or via stdin if neither of the previous are specified. <code>Ipmi-pet</code> is commonly used in conjunction with an SNMP trap daemon to intrepret the results from an IPMI PET trap captured by the daemon. While <code>ipmi-pet</code> could be called directly from such a daemon, typically a script is called to parse the SNMP daemon&#8217;s output and convert it into a form that can be input into <code>ipmi-pet.</code> On some systems, you may wish to also send a PET acknowledge to a remote system to inform it the trap was received and parsed. One can be sent using the <code>--pet-acknowledge</code> option. While an IPMI session is not required to interpret a PET, data from the sensor data repository (SDR) is required to properly interpret sensor names and other information in the PET. IPMI session configuration below, such as driver, hostname, username, etc. should be configured to load the SDR of the host where the trap originated. If this is difficult to perform, it may be wise to cache and load a specific SDR cache using the <code>--sdr-cache-file</code> option. If the SDR is difficult to obtain, the <code>--ignore-sdr-cache</code> option can be specified so that an SDR will not be loaded, and an IPMI session will not be required. The PET will be interpreted as best as possible given no SDR. The <code>--ignore-sdr-cache</code> option may affect other options such as <code>--interpret-oem-data</code> too. Some options, such as <code>--manufacturer-id</code> and <code>--product-id</code> may alleviate some of these issues. If the SNMP daemon does not output a SNMPv1 <i>specific trap</i> on its own, it is typically output as the last element of the OID in SNMPv2. If for some reason a <i>specific trap</i> cannot be determined, the value of <i>NA</i> may be input for the <i>specific trap</i> to indicate it is not available. <code>Ipmi-pet</code> will output as much as possible based on the variable bindings information. Some of the specific trap information may be obtained via SDR information. </p>
 <p> Listed below are general IPMI options, tool specific options, trouble shooting information, workaround information, examples, and known issues. For a general introduction to FreeIPMI please see <code><a href="/docs/linux/man/7-freeipmi/">freeipmi</a>(7).</code></p>
 <h2>General Options</h2>
 <p>The following options are general options for configuring IPMI communication and executing general tool commands.</p>
 <dl>
-<dt><code>-D</code> <i>IPMIDRIVER</i>, <code>&#8211;driver-type</code>=<i>IPMIDRIVER</i></dt>
+<dt><code>-D</code> <i>IPMIDRIVER</i>, <code>--driver-type</code>=<i>IPMIDRIVER</i></dt>
 <dd>Specify the driver type to use instead of doing an auto selection. The currently available outofband drivers are LAN and LAN_2_0, which perform IPMI 1.5 and IPMI 2.0 respectively. The currently available inband drivers are KCS, SSIF, OPENIPMI, and SUNBMC.</dd>
-<dt><code>&#8211;disable-auto-probe</code></dt>
+<dt><code>--disable-auto-probe</code></dt>
 <dd>Do not probe in-band IPMI devices for default settings.</dd>
-<dt><code>&#8211;driver-address</code>=<i>DRIVER-ADDRESS</i></dt>
+<dt><code>--driver-address</code>=<i>DRIVER-ADDRESS</i></dt>
 <dd>Specify the in-band driver address to be used instead of the probed value. <i>DRIVER-ADDRESS</i> should be prefixed with &quot;0x&quot; for a hex value and &#8216;0&#8217; for an octal value.</dd>
-<dt><code>&#8211;driver-device</code>=<i>DEVICE</i></dt>
+<dt><code>--driver-device</code>=<i>DEVICE</i></dt>
 <dd>Specify the in-band driver device path to be used instead of the probed path.</dd>
-<dt><code>&#8211;register-spacing</code>=<i>REGISTER-SPACING</i></dt>
+<dt><code>--register-spacing</code>=<i>REGISTER-SPACING</i></dt>
 <dd>Specify the in-band driver register spacing instead of the probed value. Argument is in bytes (i.e. 32bit register spacing = 4)</dd>
-<dt><code>&#8211;target-channel-number</code>=<i>CHANNEL-NUMBERFR</dt>
+<dt><code>--target-channel-number</code>=<i>CHANNEL-NUMBERFR</dt>
 <dd>Specify the in-band driver target channel number to send IPMI requests to.</dd>
-<dt></i><code>&#8211;target-slave-address</code>=<i>SLAVE-ADDRESSFR</dt>
+<dt></i><code>--target-slave-address</code>=<i>SLAVE-ADDRESSFR</dt>
 <dd>Specify the in-band driver target slave number to send IPMI requests to.</dd>
-<dt></i><code>-h</code> <i>IPMIHOSTFR, </i><code>&#8211;hostname</code>=<i>IPMIHOST[:PORT]</i></dt>
+<dt></i><code>-h</code> <i>IPMIHOSTFR, </i><code>--hostname</code>=<i>IPMIHOST[:PORT]</i></dt>
 <dd>Specify the remote host to communicate with. An optional port can be specified, which may be useful in port forwarding or similar situations.</dd>
-<dt><code>-u</code> <i>USERNAME</i>, <code>&#8211;username</code>=<i>USERNAME</i></dt>
+<dt><code>-u</code> <i>USERNAME</i>, <code>--username</code>=<i>USERNAME</i></dt>
 <dd>Specify the username to use when authenticating with the remote host. If not specified, a null (i.e. anonymous) username is assumed. The user must have atleast OPERATOR privileges in order for this tool to operate fully.</dd>
-<dt><code>-p</code> <i>PASSWORD</i>, <code>&#8211;password</code>=<i>PASSWORD</i></dt>
+<dt><code>-p</code> <i>PASSWORD</i>, <code>--password</code>=<i>PASSWORD</i></dt>
 <dd>Specify the password to use when authenticationg with the remote host. If not specified, a null password is assumed. Maximum password length is 16 for IPMI 1.5 and 20 for IPMI 2.0.</dd>
-<dt><code>-P</code>, <code>&#8211;password-prompt</code></dt>
+<dt><code>-P</code>, <code>--password-prompt</code></dt>
 <dd>Prompt for password to avoid possibility of listing it in process lists.</dd>
-<dt><code>-k</code> <i>K_G</i>, <code>&#8211;k-g</code>=<i>K_G</i></dt>
+<dt><code>-k</code> <i>K_G</i>, <code>--k-g</code>=<i>K_G</i></dt>
 <dd>Specify the K_g BMC key to use when authenticating with the remote host for IPMI 2.0. If not specified, a null key is assumed. To input the key in hexadecimal form, prefix the string with &#8216;0x&#8217;. E.g., the key &#8216;abc&#8217; can be entered with the either the string &#8216;abc&#8217; or the string &#8216;0x616263&#8217;</dd>
-<dt><code>-K</code>, <code>&#8211;k-g-prompt</code></dt>
+<dt><code>-K</code>, <code>--k-g-prompt</code></dt>
 <dd>Prompt for k-g to avoid possibility of listing it in process lists.</dd>
-<dt><code>&#8211;session-timeout</code>=<i>MILLISECONDS</i></dt>
+<dt><code>--session-timeout</code>=<i>MILLISECONDS</i></dt>
 <dd>Specify the session timeout in milliseconds. Defaults to 20000 milliseconds (20 seconds) if not specified.</dd>
-<dt><code>&#8211;retransmission-timeout</code>=<i>MILLISECONDS</i></dt>
+<dt><code>--retransmission-timeout</code>=<i>MILLISECONDS</i></dt>
 <dd>Specify the packet retransmission timeout in milliseconds. Defaults to 1000 milliseconds (1 second) if not specified. The retransmission timeout cannot be larger than the session timeout.</dd>
-<dt><code>-a</code> <i>AUTHENTICATION-TYPE</i>, <code>&#8211;authentication-type</code>=<i>AUTHENTICATION-TYPE</i></dt>
+<dt><code>-a</code> <i>AUTHENTICATION-TYPE</i>, <code>--authentication-type</code>=<i>AUTHENTICATION-TYPE</i></dt>
 <dd>Specify the IPMI 1.5 authentication type to use. The currently available authentication types are NONE, STRAIGHT_PASSWORD_KEY, MD2, and MD5. Defaults to MD5 if not specified.</dd>
-<dt><code>-I</code> <i>CIPHER-SUITE-ID</i>, <code>&#8211;cipher-suite-id</code>=<i>CIPHER-SUITE-ID</i></dt>
+<dt><code>-I</code> <i>CIPHER-SUITE-ID</i>, <code>--cipher-suite-id</code>=<i>CIPHER-SUITE-ID</i></dt>
 <dd>Specify the IPMI 2.0 cipher suite ID to use. The Cipher Suite ID identifies a set of authentication, integrity, and confidentiality algorithms to use for IPMI 2.0 communication. The authentication algorithm identifies the algorithm to use for session setup, the integrity algorithm identifies the algorithm to use for session packet signatures, and the confidentiality algorithm identifies the algorithm to use for payload encryption. Defaults to cipher suite ID 3 if not specified. The following cipher suite ids are currently supported: </dd>
 <p> 0 &#8211; Authentication Algorithm = None; Integrity Algorithm = None; Confidentiality Algorithm = None </p>
 <p> 1 &#8211; Authentication Algorithm = HMAC-SHA1; Integrity Algorithm = None; Confidentiality Algorithm = None </p>
@@ -62,19 +62,19 @@ description: "IPMI – IPMI Platform Event Trap Interpreter"
 <p> 15 &#8211; Authentication Algorithm = HMAC-SHA256; Integrity Algorithm = None; Confidentiality Algorithm = None </p>
 <p> 16 &#8211; Authentication Algorithm = HMAC-SHA256; Integrity Algorithm = HMAC_SHA256_128; Confidentiality Algorithm = None </p>
 <p> 17 &#8211; Authentication Algorithm = HMAC-SHA256; Integrity Algorithm = HMAC_SHA256_128; Confidentiality Algorithm = AES-CBC-128</p>
-<dt><code>-l</code> <i>PRIVILEGE-LEVEL</i>, <code>&#8211;privilege-level</code>=<i>PRIVILEGE-LEVEL</i></dt>
+<dt><code>-l</code> <i>PRIVILEGE-LEVEL</i>, <code>--privilege-level</code>=<i>PRIVILEGE-LEVEL</i></dt>
 <dd>Specify the privilege level to be used. The currently available privilege levels are USER, OPERATOR, and ADMIN. Defaults to OPERATOR if not specified.</dd>
-<dt><code>&#8211;config-file</code>=<i>FILE</i></dt>
+<dt><code>--config-file</code>=<i>FILE</i></dt>
 <dd>Specify an alternate configuration file.</dd>
-<dt><code>-W</code> <i>WORKAROUNDS</i>, <code>&#8211;workaround-flags</code>=<i>WORKAROUNDS</i></dt>
+<dt><code>-W</code> <i>WORKAROUNDS</i>, <code>--workaround-flags</code>=<i>WORKAROUNDS</i></dt>
 <dd>Specify workarounds to vendor compliance issues. Multiple workarounds can be specified separated by commas. A special command line flag of &quot;none&quot;, will indicate no workarounds (may be useful for overriding configured defaults). See WORKAROUNDS below for a list of available workarounds.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd>Turn on debugging.</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd>Output a help list and exit.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd>Output a usage message and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Output the program version and exit.</dd></dl>
 <h2>Ipmi-Pet Options</h2>
 <p>The following options are specific to <code>Ipmi-pet.</code></p>
@@ -85,46 +85,46 @@ description: "IPMI – IPMI Platform Event Trap Interpreter"
 <dd>Output very verbose output. This option will output additional information available in the trap, such as GUID, manufacturer ID, and system ID.</dd>
 <dt><code>-vvv</code></dt>
 <dd>Output very very verbose output. This option will output additional information than verbose output. Most notably it will output additional hex codes to given information on ambiguous events. For example, it will output Generator ID hex codes for sensors without names.</dd>
-<dt><code>&#8211;pet-acknowledge</code></dt>
+<dt><code>--pet-acknowledge</code></dt>
 <dd>Send PET acknowledge using inputted trap data instead of outputting data. In some circumstances, this may be useful to inform a remote system that a trap was received and parsed. If specified, a hostname must be specified via <i>-h</i> or <i>&#8211;hostname</i> to inform <code>ipmi-pet</code> where to send the acknowledge to. When this option is specified, the SDR cache is not loaded and is not required.</dd>
-<dt><code>&#8211;file</code>=<i>CMD-FILE</i></dt>
+<dt><code>--file</code>=<i>CMD-FILE</i></dt>
 <dd>Specify a file to read PET specific trap and variable bindings hex from instead of command line.</dd>
-<dt><code>&#8211;output-event-severity</code></dt>
-<dd>Output event severity in output. This will add an additional output of an event severity. The outputs may be Monitor, Information, OK, Non-critical condition, Critical condition, or Non-recoverable condition. This differs from the output of <code>&#8211;output-event-state</code>, as event severity is not interpreted, it is a value reported in the SNMP trap. However, not all events may report a severity, or some manufacturers may not support the report of a severity. Event severity will automatically be output under verbose output.</dd>
-<dt><code>&#8211;output-event-state</code></dt>
-<dd>Output event state in output. This will add an additional output reporting if an event should be viewed as NOMINAL, WARNING, or CRITICAL. This differs from the output of <code>&#8211;output-event-severity</code>, as this output is an interpreted value that will be interpreted identically to the <code>&#8211;output-event-state</code> output in <code><a href="/docs/linux/man/8-ipmi-sel/">ipmi-sel</a>(8).</code> As long as an event interpretation is supported, all events will have outputted state. The event state is an interpreted value based on the configuration file /etc/freeipmi//freeipmi_interpret_sel.conf and the event direction. See <code><a href="/docs/linux/man/5-freeipmi_interpret_sel-conf/">freeipmi_interpret_sel.conf</a>(5)</code> for more information.</dd>
-<dt><code>&#8211;event-state-config-file</code>=<i>FILE</i></dt>
-<dd>Specify an alternate event state configuration file. Option ignored if <code>&#8211;output-event-state</code> not specified.</dd>
-<dt><code>&#8211;manufacturer-id</code>=<i>NUMBERFR</dt>
-<dd>Specify a specific manufacturer id to assume. Useful if you wish to specify </i><code>&#8211;interpret-oem-data</code>, but the manufacturer id cannot be determined by IPMI access or is not available in the SNMP trap. The manufacturer id of a motherboard can be determined with <code><a href="/docs/linux/man/8-bmc-info/">bmc-info</a>(8).</code> If this option is specified, so must <code>&#8211;product-id</code>.</dd>
-<dt><code>&#8211;product-id</code>=<i>NUMBERFR</dt>
-<dd>Specify a specific product id to assume. Useful if you wish to specify </i><code>&#8211;interpret-oem-data</code>, but the product id cannot be determined by IPMI access or is not available in the SNMP trap. The product id of a motherboard can be determined with <code><a href="/docs/linux/man/8-bmc-info/">bmc-info</a>(8).</code> If this option is specified, so must <code>&#8211;manufacturer-id</code>.</dd>
-<dt><code>&#8211;interpret-oem-data</code></dt>
+<dt><code>--output-event-severity</code></dt>
+<dd>Output event severity in output. This will add an additional output of an event severity. The outputs may be Monitor, Information, OK, Non-critical condition, Critical condition, or Non-recoverable condition. This differs from the output of <code>--output-event-state</code>, as event severity is not interpreted, it is a value reported in the SNMP trap. However, not all events may report a severity, or some manufacturers may not support the report of a severity. Event severity will automatically be output under verbose output.</dd>
+<dt><code>--output-event-state</code></dt>
+<dd>Output event state in output. This will add an additional output reporting if an event should be viewed as NOMINAL, WARNING, or CRITICAL. This differs from the output of <code>--output-event-severity</code>, as this output is an interpreted value that will be interpreted identically to the <code>--output-event-state</code> output in <code><a href="/docs/linux/man/8-ipmi-sel/">ipmi-sel</a>(8).</code> As long as an event interpretation is supported, all events will have outputted state. The event state is an interpreted value based on the configuration file /etc/freeipmi//freeipmi_interpret_sel.conf and the event direction. See <code><a href="/docs/linux/man/5-freeipmi_interpret_sel-conf/">freeipmi_interpret_sel.conf</a>(5)</code> for more information.</dd>
+<dt><code>--event-state-config-file</code>=<i>FILE</i></dt>
+<dd>Specify an alternate event state configuration file. Option ignored if <code>--output-event-state</code> not specified.</dd>
+<dt><code>--manufacturer-id</code>=<i>NUMBERFR</dt>
+<dd>Specify a specific manufacturer id to assume. Useful if you wish to specify </i><code>--interpret-oem-data</code>, but the manufacturer id cannot be determined by IPMI access or is not available in the SNMP trap. The manufacturer id of a motherboard can be determined with <code><a href="/docs/linux/man/8-bmc-info/">bmc-info</a>(8).</code> If this option is specified, so must <code>--product-id</code>.</dd>
+<dt><code>--product-id</code>=<i>NUMBERFR</dt>
+<dd>Specify a specific product id to assume. Useful if you wish to specify </i><code>--interpret-oem-data</code>, but the product id cannot be determined by IPMI access or is not available in the SNMP trap. The product id of a motherboard can be determined with <code><a href="/docs/linux/man/8-bmc-info/">bmc-info</a>(8).</code> If this option is specified, so must <code>--manufacturer-id</code>.</dd>
+<dt><code>--interpret-oem-data</code></dt>
 <dd>Attempt to interpret OEM data, such as event data, sensor readings, or general extra info, etc. If an OEM interpretation is not available, the default output will be generated. Correctness of OEM interpretations cannot be guaranteed due to potential changes OEM vendors may make in products, firmware, etc. See OEM INTERPRETATION below for confirmed supported motherboard interpretations.</dd>
-<dt><code>&#8211;entity-sensor-names</code></dt>
+<dt><code>--entity-sensor-names</code></dt>
 <dd>Output sensor names prefixed with their entity id and instance number when appropriate. This may be necessary on some motherboards to help identify what sensors are referencing. For example, a motherboard may have multiple sensors named &#8216;TEMP&#8217;. The entity id and instance number may help clarify which sensor refers to &quot;Processor 1&quot; vs. &quot;Processor 2&quot;.</dd>
-<dt><code>&#8211;no-sensor-type-output</code></dt>
-<dd>Do not show sensor type output for each entry. On many systems, the sensor type is redundant to the name of the sensor. This can especially be true if <code>&#8211;entity-sensor-names</code> is specified. If the sensor name is sufficient, or if the sensor type is of no interest to the user, this option can be specified to condense output.</dd>
-<dt><code>&#8211;comma-separated-output</dt>
+<dt><code>--no-sensor-type-output</code></dt>
+<dd>Do not show sensor type output for each entry. On many systems, the sensor type is redundant to the name of the sensor. This can especially be true if <code>--entity-sensor-names</code> is specified. If the sensor name is sufficient, or if the sensor type is of no interest to the user, this option can be specified to condense output.</dd>
+<dt><code>--comma-separated-output</dt>
 <dd>Output fields in comma separated format.</dd>
-<dt>&#8211;no-header-output</dt>
+<dt>--no-header-output</dt>
 <dd>Do not output column headers. May be useful in scripting.</dd>
-<dt>&#8211;non-abbreviated-units</code></dt>
+<dt>--non-abbreviated-units</code></dt>
 <dd>Output non-abbreviated units (e.g. &#8216;Amps&#8217; instead of &#8216;A&#8217;). May aid in disambiguation of units (e.g. &#8216;C&#8217; for Celsius or Coulombs).</dd></dl>
 <h2>Sdr Cache Options</h2>
 <p>This tool requires access to the sensor data repository (SDR) cache for general operation. By default, SDR data will be downloaded and cached on the local machine. The following options apply to the SDR cache.</p>
 <dl>
-<dt><code>-f</code>, <code>&#8211;flush-cache</code></dt>
+<dt><code>-f</code>, <code>--flush-cache</code></dt>
 <dd>Flush a cached version of the sensor data repository (SDR) cache. The SDR is typically cached for faster subsequent access. However, it may need to be flushed and re-generated if the SDR has been updated on a system.</dd>
-<dt><code>-Q</code>, <code>&#8211;quiet-cache</code></dt>
+<dt><code>-Q</code>, <code>--quiet-cache</code></dt>
 <dd>Do not output information about cache creation/deletion. May be useful in scripting.</dd>
-<dt><code>&#8211;sdr-cache-recreate</code></dt>
+<dt><code>--sdr-cache-recreate</code></dt>
 <dd>If the SDR cache is out of date or invalid, automatically recreate the sensor data repository (SDR) cache. This option may be useful for scripting purposes.</dd>
-<dt><code>&#8211;sdr-cache-file</code>=<i>FILE</i></dt>
+<dt><code>--sdr-cache-file</code>=<i>FILE</i></dt>
 <dd>Specify a specific sensor data repository (SDR) cache file to be stored or read from. If this option is used when multiple hosts are specified, the same SDR cache file will be used for all hosts.</dd>
-<dt><code>&#8211;sdr-cache-directory</code>=<i>DIRECTORY</i></dt>
+<dt><code>--sdr-cache-directory</code>=<i>DIRECTORY</i></dt>
 <dd>Specify an alternate directory for sensor data repository (SDR) caches to be stored or read from. Defaults to the home directory if not specified.</dd>
-<dt><code>&#8211;ignore-sdr-cache</code></dt>
+<dt><code>--ignore-sdr-cache</code></dt>
 <dd>Ignore SDR cache related processing. May lead to incomplete or less useful information being output, however it will allow functionality for systems without SDRs or when the correct SDR cannot be loaded.</dd></dl>
 <h2>General Troubleshooting</h2>
 <p>Most often, IPMI problems are due to configuration problems. </p>
@@ -170,9 +170,9 @@ description: "IPMI – IPMI Platform Event Trap Interpreter"
 <p> <i>integritycheckvalue</i> &#8211; This workaround flag will work around an invalid integrity check value during an IPMI 2.0 session establishment when using Cipher Suite ID 0. The integrity check value should be 0 length, however the remote motherboard responds with a non-empty field. Those hitting this issue may see &quot;k_g invalid&quot; errors. Issue observed on Supermicro X8DTG, Supermicro X8DTU, and Intel S5500WBV/Penguin Relion 700, and Intel S2600JF/Appro 512X. </p>
 <p> <i>assumemaxsdrrecordcount</i> &#8211; This workaround will inform SDR reading to stop reading after a known maximum numer of SDR records have been read. This will work around systems that have mis-implemented SDR reading functions that. Those hitting this issue may see &quot;SDR record count invalid&quot; errors. Issue observed on unspecified Inspur motherboard. </p>
 <p> <i>malformedack</i> &#8211; This workaround flag will ignore malformed PET acknowledge responses and assume any PET acknowledge response from the remote machine is valid. It works around remote systems that respond with PET acknowledge requests with invalid/malformed IPMI payloads. Those hitting this issue may see &quot;session timeout&quot; errors when executing a PET acknowledge. Issue observed on Dell Poweredge R610. </p>
-<p> No IPMI 1.5 Support &#8211; Some motherboards that support IPMI 2.0 have been found to not support IPMI 1.5. Those hitting this issue may see &quot;ipmi 2.0 unavailable&quot; or &quot;connection timeout&quot; errors. This issue can be worked around by using IPMI 2.0 instead of IPMI 1.5 by specifying <code>&#8211;driver-type</code>=<i>LAN_2_0</i>. Issue observed on HP Proliant DL 145.</p>
+<p> No IPMI 1.5 Support &#8211; Some motherboards that support IPMI 2.0 have been found to not support IPMI 1.5. Those hitting this issue may see &quot;ipmi 2.0 unavailable&quot; or &quot;connection timeout&quot; errors. This issue can be worked around by using IPMI 2.0 instead of IPMI 1.5 by specifying <code>--driver-type</code>=<i>LAN_2_0</i>. Issue observed on HP Proliant DL 145.</p>
 <h2>Oem Interpretation</h2>
-<p>The following motherboards are confirmed to have atleast some support by the <code>&#8211;interpret-oem-data</code> option. While highly probable the OEM data interpretations would work across other motherboards by the same manufacturer, there are no guarantees. Some of the motherboards below may be rebranded by vendors/distributors. </p>
+<p>The following motherboards are confirmed to have atleast some support by the <code>--interpret-oem-data</code> option. While highly probable the OEM data interpretations would work across other motherboards by the same manufacturer, there are no guarantees. Some of the motherboards below may be rebranded by vendors/distributors. </p>
 <p> Currently None</p>
 <h2>Examples</h2>
 <p>Interpret a PET using the local SDR cache. </p>
@@ -180,9 +180,9 @@ description: "IPMI – IPMI Platform Event Trap Interpreter"
 <p> Interpret a PET using a remote SDR cache. </p>
 <p> <code># ipmi-pet -h ahost -u myusername -p mypassword 356224 0x44 0x45 0x4c 0x4c 0x50 0x00 0x10 0x59 0x80 0x43 0xb2 0xc0 0x4f 0x33 0x33 0x58 0x00 0x02 0x19 0xe8 0x7e 0x26 0xff 0xff 0x20 0x20 0x04 0x20 0x73 0x18 0x00 0x80 0x01 0xff 0x00 0x00 0x00 0x00 0x00 0x19 0x00 0x00 0x02 0xa2 0x01 0x00 0xc1</code> </p>
 <p> Interpret a PET using a previously stored SDR cache. </p>
-<p> <code># ipmi-pet 356224 0x44 0x45 0x4c 0x4c 0x50 0x00 0x10 0x59 0x80 0x43 0xb2 0xc0 0x4f 0x33 0x33 0x58 0x00 0x02 0x19 0xe8 0x7e 0x26 0xff 0xff 0x20 0x20 0x04 0x20 0x73 0x18 0x00 0x80 0x01 0xff 0x00 0x00 0x00 0x00 0x00 0x19 0x00 0x00 0x02 0xa2 0x01 0x00 0xc1 &#8211;sdr-cache-file=/tmp/mysdrcache</code> </p>
+<p> <code># ipmi-pet 356224 0x44 0x45 0x4c 0x4c 0x50 0x00 0x10 0x59 0x80 0x43 0xb2 0xc0 0x4f 0x33 0x33 0x58 0x00 0x02 0x19 0xe8 0x7e 0x26 0xff 0xff 0x20 0x20 0x04 0x20 0x73 0x18 0x00 0x80 0x01 0xff 0x00 0x00 0x00 0x00 0x00 0x19 0x00 0x00 0x02 0xa2 0x01 0x00 0xc1 --sdr-cache-file=/tmp/mysdrcache</code> </p>
 <p> Instead of outputting trap interpretation, send a PET acknowledge using the trap data. </p>
-<p> <code># ipmi-pet -h ahost &#8211;pet-acknowledge 356224 0x44 0x45 0x4c 0x4c 0x50 0x00 0x10 0x59 0x80 0x43 0xb2 0xc0 0x4f 0x33 0x33 0x58 0x00 0x02 0x19 0xe8 0x7e 0x26 0xff 0xff 0x20 0x20 0x04 0x20 0x73 0x18 0x00 0x80 0x01 0xff 0x00 0x00 0x00 0x00 0x00 0x19 0x00 0x00 0x02 0xa2 0x01 0x00 0xc1</code></p>
+<p> <code># ipmi-pet -h ahost --pet-acknowledge 356224 0x44 0x45 0x4c 0x4c 0x50 0x00 0x10 0x59 0x80 0x43 0xb2 0xc0 0x4f 0x33 0x33 0x58 0x00 0x02 0x19 0xe8 0x7e 0x26 0xff 0xff 0x20 0x20 0x04 0x20 0x73 0x18 0x00 0x80 0x01 0xff 0x00 0x00 0x00 0x00 0x00 0x19 0x00 0x00 0x02 0xa2 0x01 0x00 0xc1</code></p>
 <h2>Diagnostics</h2>
 <p>Upon successful execution, exit status is 0. On error, exit status is 1.</p>
 <h2>Known Issues</h2>

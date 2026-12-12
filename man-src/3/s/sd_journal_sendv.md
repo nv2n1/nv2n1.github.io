@@ -13,11 +13,11 @@ description: "sd_journal_print, sd_journal_printv, sd_journal_send, sd_journal_s
 #include &lt;systemd/sd-journal.h&gt;
 </pre>
 <dl COMPACT>
-<dt> <code>int sd_journal_print(int&nbsp;<wbr></code><i>priority</i><code>, const char&nbsp;<wbr>*</code><i>format</i><code>, &#8230;);</code></dt>
-<dt> <code>int sd_journal_printv(int&nbsp;<wbr></code><i>priority</i><code>, const char&nbsp;<wbr>*</code><i>format</i><code>, va_list&nbsp;<wbr></code><i>ap</i><code>);</code></dt>
-<dt> <code>int sd_journal_send(const char&nbsp;<wbr>*</code><i>format</i><code>, &#8230;);</code></dt>
-<dt> <code>int sd_journal_sendv(const struct iovec&nbsp;<wbr>*</code><i>iov</i><code>, int&nbsp;<wbr></code><i>n</i><code>);</code></dt>
-<dt> <code>int sd_journal_perror(const char&nbsp;<wbr>*</code><i>message</i><code>);</code></dt></dl>
+<dt> <code>int sd_journal_print(int&nbsp;</code><i>priority</i><code>, const char&nbsp;*</code><i>format</i><code>, &#8230;);</code></dt>
+<dt> <code>int sd_journal_printv(int&nbsp;</code><i>priority</i><code>, const char&nbsp;*</code><i>format</i><code>, va_list&nbsp;</code><i>ap</i><code>);</code></dt>
+<dt> <code>int sd_journal_send(const char&nbsp;*</code><i>format</i><code>, &#8230;);</code></dt>
+<dt> <code>int sd_journal_sendv(const struct iovec&nbsp;*</code><i>iov</i><code>, int&nbsp;</code><i>n</i><code>);</code></dt>
+<dt> <code>int sd_journal_perror(const char&nbsp;*</code><i>message</i><code>);</code></dt></dl>
 <h2>Description</h2>
 <p> <code>sd_journal_print()</code></p>
 <dd>may be used to submit simple, plain text log entries to the system journal. The first argument is a priority value. This is followed by a format string and its parameters, similar to <code><a href="/docs/linux/man/3-printf/">printf</a></code>(3) or <code><a href="/docs/linux/man/3-syslog/">syslog</a></code>(3). The priority value is one of <code>LOG_EMERG</code>, <code>LOG_ALERT</code>, <code>LOG_CRIT</code>, <code>LOG_ERR</code>, <code>LOG_WARNING</code>, <code>LOG_NOTICE</code>, <code>LOG_INFO</code>, <code>LOG_DEBUG</code>, as defined in syslog.h, see <code><a href="/docs/linux/man/3-syslog/">syslog</a></code>(3) for details. It is recommended to use this call to submit log messages in the application locale or system locale and in UTF-8 format, but no such restrictions are enforced. </dd>
@@ -27,8 +27,7 @@ description: "sd_journal_print, sd_journal_printv, sd_journal_send, sd_journal_s
 <p> <code>sd_journal_perror()</code> is a similar to <code><a href="/docs/linux/man/3-perror/">perror</a></code>(3) and writes a message to the journal that consists of the passed string, suffixed with &quot;: &quot; and a human readable representation of the current error code stored in <code><a href="/docs/linux/man/3-errno/">errno</a></code>(3). If the message string is passed as <code>NULL</code> or empty string, only the error string representation will be written, prefixed with nothing. An additional journal field ERRNO= is included in the entry containing the numeric error code formatted as decimal string. The log priority used is <code>LOG_ERR</code> (3). </p>
 <p> Note that <code>sd_journal_send()</code> is a wrapper around <code>sd_journal_sendv()</code> to make it easier to use when only text strings shall be submitted. Also, the following two calls are mostly equivalent: </p>
 <dl COMPACT>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 sd_journal_print(LOG_INFO, &quot;Hello World, this is PID %lu!&quot;, (unsigned long) getpid());
 sd_journal_send(&quot;MESSAGE=Hello World, this is PID %lu!&quot;, (unsigned long) getpid(),
@@ -45,6 +44,6 @@ sd_journal_send(&quot;MESSAGE=Hello World, this is PID %lu!&quot;, (unsigned lon
 <p> <code>sd_journal_sendv()</code> is &quot;async signal safe&quot; in the meaning of <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7). </p>
 <p> <code>sd_journal_print</code>, <code>sd_journal_printv</code>, <code>sd_journal_send</code>, and <code>sd_journal_perror</code> are not async signal safe.</p>
 <h2>Notes</h2>
-<p> The <code>sd_journal_print()</code>, <code>sd_journal_printv()</code>, <code>sd_journal_send()</code> and <code>sd_journal_sendv()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
+<p> The <code>sd_journal_print()</code>, <code>sd_journal_printv()</code>, <code>sd_journal_send()</code> and <code>sd_journal_sendv()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
 <h2>See Also</h2>
 <p> <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1), <code><a href="/docs/linux/man/3-sd-journal/">sd-journal</a></code>(3), <code><a href="/docs/linux/man/3-sd_journal_stream_fd/">sd_journal_stream_fd</a></code>(3), <code><a href="/docs/linux/man/3-syslog/">syslog</a></code>(3), <code><a href="/docs/linux/man/3-perror/">perror</a></code>(3), <code><a href="/docs/linux/man/3-errno/">errno</a></code>(3), <code><a href="/docs/linux/man/7-systemd-journal-fields/">systemd.journal-fields</a></code>(7), <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7), <code><a href="/docs/linux/man/7-socket/">socket</a></code>(7)</p>

@@ -4,6 +4,7 @@ name: "xgrabdevice"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xgrabdevice/"
+description: "XGrabDevice, XUngrabDevice - grab/release the specified extension device"
 ---
 
 XGrabDevice, XUngrabDevice - grab/release the specified extension device 

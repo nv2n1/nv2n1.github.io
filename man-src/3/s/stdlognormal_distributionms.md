@@ -20,5 +20,5 @@ Returns the parameters the distribution was constructed with.<br/>
 <p>1) The log-mean m distribution parameter.<br/>
 2) The log-deviation s distribution parameter. </p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets or sets the distribution parameter object<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets or sets the distribution parameter object<br/>
 param <i>(public member function)</i> </p>

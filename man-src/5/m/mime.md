@@ -4,6 +4,7 @@ name: "mime"
 section: "5"
 letter: "m"
 url: "/docs/linux/man/5-mime/"
+description: "mime.types - mime type description file for cups"
 ---
 
 mime.types - mime type description file for cups

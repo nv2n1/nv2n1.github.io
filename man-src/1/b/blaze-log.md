@@ -16,25 +16,25 @@ description: "blaze-log – display the BlazeBlogger repository log"
 <p> <code>blaze-log</code> displays the content of the BlazeBlogger repository log.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-b</code>, <code>&#8211;blogdir</code> <i>directory</i></dt>
+<dt><code>-b</code>, <code>--blogdir</code> <i>directory</i></dt>
 <dd> Specify the <i>directory</i> where the BlazeBlogger repository is placed. The default option is the current working directory.</dd>
-<dt><code>-n</code>, <code>&#8211;number</code> <i>number</i></dt>
+<dt><code>-n</code>, <code>--number</code> <i>number</i></dt>
 <dd> List selected number of log records only.</dd>
-<dt><code>-s</code>, <code>&#8211;short</code></dt>
+<dt><code>-s</code>, <code>--short</code></dt>
 <dd> Display each log record on a single line.</dd>
-<dt><code>-r</code>, <code>&#8211;reverse</code></dt>
+<dt><code>-r</code>, <code>--reverse</code></dt>
 <dd> Display log records in reverse order.</dd>
-<dt><code>-c</code>, <code>&#8211;color</code>, <code>&#8211;colour</code></dt>
+<dt><code>-c</code>, <code>--color</code>, <code>--colour</code></dt>
 <dd> Enable coloured output, no matter what is set in the configuration.</dd>
-<dt><code>-C</code>, <code>&#8211;no-color</code>, <code>&#8211;no-colour</code></dt>
+<dt><code>-C</code>, <code>--no-color</code>, <code>--no-colour</code></dt>
 <dd> Disable coloured output, no matter what is set in the configuration.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Avoid displaying messages that are not necessary.</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd> Display all messages. This is the default option.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display usage information and exit.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Display version information and exit.</dd></dl>
 <h2>FILES</h2>
 <dl>

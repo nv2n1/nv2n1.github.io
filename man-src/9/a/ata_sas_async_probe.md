@@ -13,8 +13,7 @@ description: "ata_sas_async_probe – simply schedule probing and return"
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>Port to probe</dd></dl>
+<dd>Port to probe</dd></dl>
 <h2>Description</h2>
 <p>For batch scheduling of probe for sas attached ata devices, assumes the port has already been through <code>ata_sas_port_init</code></p>
 <h2>Author</h2>

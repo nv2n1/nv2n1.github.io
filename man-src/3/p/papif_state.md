@@ -14,7 +14,7 @@ description: "PAPIF_state –"
 <p><code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_state(C_INT EventSet, C_INT status, C_INT check&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_state(C_INT EventSet, C_INT status, C_INT check&nbsp;)</code></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_state</code></dd></dl>

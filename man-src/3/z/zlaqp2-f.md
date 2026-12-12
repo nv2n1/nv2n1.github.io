@@ -21,7 +21,7 @@ description: "zlaqp2.f –"
 <pre> ZLAQP2 computes a QR factorization with column pivoting of
  the block A(OFFSET+1:M,1:N).
  The block A(1:OFFSET,1:N) is accordingly pivoted, but not factorized.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>M</i> </dd>
@@ -64,7 +64,7 @@ description: "zlaqp2.f –"
  The vector with the exact column norms.</pre>
 <p><i>WORK</i> </p>
 <pre> WORK is COMPLEX*16 array, dimension (N)</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -77,7 +77,7 @@ description: "zlaqp2.f –"
 <p> <code>Contributors: </code></p>
 <dl>
 <dd>G. Quintana-Orti, Depto. de Informatica, Universidad Jaime I, Spain X. Sun, Computer Science Dept., Duke University, USA </dd>
-<p>&nbsp;<wbr>Partial column norm updating strategy modified on April 2011 Z. Drmac and Z. Bujanovic, Dept. of Mathematics, University of Zagreb, Croatia.&nbsp;<wbr></dl>
+<p>&nbsp;Partial column norm updating strategy modified on April 2011 Z. Drmac and Z. Bujanovic, Dept. of Mathematics, University of Zagreb, Croatia.&nbsp;</dl>
 <p> <code>References: </code></p>
 <dl>
 <dd>LAPACK Working Note 176</dd></dl>

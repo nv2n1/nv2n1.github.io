@@ -4,6 +4,7 @@ name: "usb_hc_died"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_hc_died/"
+description: "usb_hc_died - report abnormal shutdown of a host controller (bus glue)"
 ---
 
 usb_hc_died - report abnormal shutdown of a host controller (bus glue)
@@ -15,7 +16,7 @@ usb_hc_died - report abnormal shutdown of a host controller (bus glue)
 <h2>Arguments</h2>
 
 <i>hcd</i>
-<dl><dd></dd><dd>pointer to the HCD representing the controller</dd></dl>
+<dl><dd>pointer to the HCD representing the controller</dd></dl>
 
 <h2>Description</h2>
 

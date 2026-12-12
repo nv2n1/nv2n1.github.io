@@ -54,5 +54,4 @@ IBV_QPF_GRH_REQUIRED - When this flag is set, the applications must create all A
 <h2>AUTHORS</h2>
 <dl>
 <dt>Dotan Barak &lt;dotanba [at] gmail.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

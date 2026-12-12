@@ -24,7 +24,7 @@ description: "exportfs – maintain table of exported NFS file systems"
 <p> In the legacy mode, exports which identify a specific host, rather than a subnet or netgroup, are entered directly into the kernel&#8217;s export table, as well as being written to <i>/var/lib/nfs/etab</i>. Further, exports listed in <i>/var/lib/nfs/rmtab</i> which match a non host-specific export request will cause an appropriate export entry for the host given in <i>rmtab</i> to be added to the kernel&#8217;s export table.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-d kind or &#8211;debug kind</code></dt>
+<dt><code>-d kind or --debug kind</code></dt>
 <dd>Turn on debugging. Valid kinds are: all, auth, call, general and parse. Debugging can also be turned on by setting <code>debug=</code> in the <code>[exportfs]</code> section of <i>/etc/nfs.conf</i>. </dd>
 <dt><code>-a</code></dt>
 <dd>Export or unexport all directories.</dd>

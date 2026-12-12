@@ -4,6 +4,7 @@ name: "stdis_nothrow_constructible"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdis_nothrow_constructible/"
+description: "std::is_nothrow_constructible< _Tp, _Args > -"
 ---
 
 std::is_nothrow_constructible&lt; _Tp, _Args &gt; -

@@ -43,8 +43,7 @@ description: "mup – music publisher"
 <dt>512</dt>
 <dd> low level print phase tracing</dd></dl>
 </dl>
-<dt>
-</dt><dd> <i>N</i> can be specified in decimal, octal (by using a leading zero), or hex (by using a leading 0x). This information is intended for debugging of <code>Mup</code> itself and thus is not likely to be of use to the average user.</dd>
+<dd> <i>N</i> can be specified in decimal, octal (by using a leading zero), or hex (by using a leading 0x). This information is intended for debugging of <code>Mup</code> itself and thus is not likely to be of use to the average user.</dd>
 <dt><code>-D</code> <i>MACRO[=macro_def]</i></dt>
 <dd> Define the macro <i>MACRO</i>. The macro name must consist of upper case letters, digits, and underscores, beginning with an upper case letter. The <i>macro_def</i> is optional, and gives the text of the macro. If it contains any white space or other special characters, it must be quoted (if quoting is supported by your operating system or shell).</dd>
 <dt><code>-e</code> <i>errfile</i></dt>

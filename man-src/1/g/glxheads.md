@@ -17,8 +17,7 @@ description: "glxheads – exercise multiple GLX connections"
 <h2>EXAMPLE</h2>
 <p> To open a local connection on display 0 and two remote connections to the hosts <i>mars</i> (display 0) and <i>venus</i> (display 1), run glxheads with the following command-line: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ glxheads :0 mars:0 venus:1
 </pre>

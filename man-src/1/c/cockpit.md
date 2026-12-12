@@ -25,16 +25,13 @@ description: "cockpit – Cockpit"
 <dt> 1.</dt>
 <dd> upstream bug tracker</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="https://github.com/cockpit-project/cockpit/issues/new">https://github.com/cockpit-project/cockpit/issues/new</a></dd></dl>
+<dd> <a rel="nofollow" href="https://github.com/cockpit-project/cockpit/issues/new">https://github.com/cockpit-project/cockpit/issues/new</a></dd></dl>
 <dt> 2.</dt>
 <dd> contributors</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="https://github.com/cockpit-project/cockpit/">https://github.com/cockpit-project/cockpit/</a></dd></dl>
+<dd> <a rel="nofollow" href="https://github.com/cockpit-project/cockpit/">https://github.com/cockpit-project/cockpit/</a></dd></dl>
 <dt> 3.</dt>
 <dd> Cockpit Guide</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://cockpit-project.org/guide/latest/">http://cockpit-project.org/guide/latest/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://cockpit-project.org/guide/latest/">http://cockpit-project.org/guide/latest/</a></dd></dl>
 </dl>

@@ -25,14 +25,14 @@ location / nginx_status
 }
 </code></pre>
 <p> Instrumentation availability can be verified using these commands (compile-time then run-time checks): </p>
-<p>#&nbsp;<wbr>nginx -V 2&gt;&amp;1 | grep -o with-http_stub_status_module<br/>
-#&nbsp;<wbr>curl&nbsp;<wbr><a rel="nofollow" href="http://localhost/nginx_status">http://localhost/nginx_status</a> </p>
+<p>#&nbsp;nginx -V 2&gt;&amp;1 | grep -o with-http_stub_status_module<br/>
+#&nbsp;curl&nbsp;<a rel="nofollow" href="http://localhost/nginx_status">http://localhost/nginx_status</a> </p>
 <p> Install the nginx PMDA by using the Install script as root: </p>
-<p>#&nbsp;<wbr>cd&nbsp;<wbr>$PCP_PMDAS_DIR/nginx </p>
-<p>#&nbsp;<wbr>./Install </p>
+<p>#&nbsp;cd&nbsp;$PCP_PMDAS_DIR/nginx </p>
+<p>#&nbsp;./Install </p>
 <p> To uninstall, do the following as root: </p>
-<p>#&nbsp;<wbr>cd&nbsp;<wbr>$PCP_PMDAS_DIR/nginx </p>
-<p>#&nbsp;<wbr>./Remove </p>
+<p>#&nbsp;cd&nbsp;$PCP_PMDAS_DIR/nginx </p>
+<p>#&nbsp;./Remove </p>
 <p> <code>pmdanginx</code> is launched by <i><a href="/docs/linux/man/1-pmcd/">pmcd</a></i>(1) and should never be executed directly. The Install and Remove scripts notify <i><a href="/docs/linux/man/1-pmcd/">pmcd</a></i>(1) when the agent is installed or removed.</p>
 <h2>FILES</h2>
 <dl>

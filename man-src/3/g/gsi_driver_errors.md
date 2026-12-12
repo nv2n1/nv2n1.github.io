@@ -16,8 +16,7 @@ description: "Error Types –"
 <p> The GSI driver uses mostly GSSAPI calls, so it generally just wraps the underlying GSSAPI errors or uses generic xio errors. </p>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> globus_xio_driver_error_match() </dd>
+<dd> globus_xio_driver_error_match() </dd>
 <p> globus_error_gssapi_match() </p>
 <p> globus_error_match_openssl_error()</dl>
 <h2>Enumeration Type Documentation</h2>

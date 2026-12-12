@@ -4,6 +4,7 @@ name: "netif_stop_subqueue"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netif_stop_subqueue/"
+description: "netif_stop_subqueue - stop sending packets on subqueue"
 ---
 
 netif_stop_subqueue - stop sending packets on subqueue
@@ -15,7 +16,7 @@ netif_stop_subqueue - stop sending packets on subqueue
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
  
 
  <i>queue_index</i>

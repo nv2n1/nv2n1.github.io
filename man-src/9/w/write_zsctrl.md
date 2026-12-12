@@ -13,8 +13,7 @@ description: "write_zsctrl – Write to a Z8530 control register"
 <h2>Arguments</h2>
 <p><i>c</i></p>
 <dl>
-<dd>
-</dd><dd>The Z8530 channel</dd></dl>
+<dd>The Z8530 channel</dd></dl>
 <p> <i>val</i></p>
 <dl>
 <dd>Value to write</dd></dl>

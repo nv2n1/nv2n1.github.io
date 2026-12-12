@@ -23,8 +23,7 @@ long keyctl_describe_alloc(key_serial_t key, char **_buffer);
 <p> <code>keyctl_describe_alloc</code>() is similar to <code>keyctl_describe</code>() except that it allocates a buffer big enough to hold the description and places the description in it. If successful, A pointer to the buffer is placed in <i>*_buffer</i>. The caller must free the buffer. </p>
 <p> The description will be a string of format:</p>
 <dl>
-<dt>
-</dt><dd> <code>&#8220;%s;%d;%d;%08x;%s&#8221;</code></dd></dl>
+<dd> <code>&#8220;%s;%d;%d;%08x;%s&#8221;</code></dd></dl>
 <p> where the arguments are: key type name, key UID, key GID, key permissions mask and key description. </p>
 <p> <code>NOTE!</code> The key description will not contain any semicolons, so that should be separated out by working backwards from the end of the string. This permits extra information to be inserted before it by later versions of the kernel simply by inserting more semicolon-terminated substrings.</p>
 <h2>RETURN VALUE</h2>

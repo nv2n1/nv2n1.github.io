@@ -21,7 +21,7 @@ description: "zla_wwaddw.f –"
 <pre> ZLA_WWADDW adds a vector W into a doubled-single vector (X, Y).
  This works for all extant IBM's hex and binary floating point
  arithmetics, but not for decimal.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -36,7 +36,7 @@ description: "zla_wwaddw.f –"
 <p><i>W</i> </p>
 <pre> W is COMPLEX*16 array, dimension (N)
  The vector to be added.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

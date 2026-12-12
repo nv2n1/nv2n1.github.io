@@ -17,8 +17,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Threshold_Sensor</code></dt>
 <dd>The following states correspond to threshold sensors. This normally applies to sensors that measure non-discrete values, such as temperatures, voltages, RPM, etc.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Threshold_Sensor_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Threshold_Sensor_At_Or_Below_Lower_Non_Critical_Threshold</code></dt>
@@ -37,8 +36,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Temperature_State</code></dt>
 <dd>The following states correspond to Temperature sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Temperature_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Temperature_State_Deasserted</code></dt>
@@ -49,8 +47,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Temperature_Limit</code></dt>
 <dd>The following states correspond to Temperature sensors that report on limits.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Temperature_Limit_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Temperature_Limit_Not_Exceeded</code></dt>
@@ -61,8 +58,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Temperature_Transition_Severity</code></dt>
 <dd>The following states correspond to Temperature sensors that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Temperature_Transition_Severity_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Temperature_Transition_Severity_Transition_To_OK</code></dt>
@@ -87,8 +83,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Voltage_State</code></dt>
 <dd>The following states correspond to Voltage sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Voltage_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Voltage_State_Deasserted</code></dt>
@@ -99,8 +94,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Voltage_Limit</code></dt>
 <dd>The following states correspond to Voltage sensors that report on limits.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Voltage_Limit_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Voltage_Limit_Not_Exceeded</code></dt>
@@ -111,8 +105,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Voltage_Performance</code></dt>
 <dd>The following states correspond to Voltage sensors that report on performance.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Voltage_Performance_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Voltage_Performance_Met</code></dt>
@@ -123,8 +116,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Voltage_Transition_Severity</code></dt>
 <dd>The following states correspond to Voltage sensors that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Voltage_Transition_Severity_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Voltage_Transition_Severity_Transition_To_OK</code></dt>
@@ -149,8 +141,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Current_Transition_Severity</code></dt>
 <dd>The following states correspond to Current sensors that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Current_Transition_Severity_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Current_Transition_Severity_Transition_To_OK</code></dt>
@@ -175,8 +166,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Fan_State</code></dt>
 <dd>The following states correspond to Fan sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Fan_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Fan_State_Deasserted</code></dt>
@@ -187,8 +177,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Fan_Transition_Severity</code></dt>
 <dd>The following states correspond to Fan sensors that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Fan_Transition_Severity_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Fan_Transition_Severity_Transition_To_OK</code></dt>
@@ -213,8 +202,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Fan_Device_Present</code></dt>
 <dd>The following states correspond to Fan sensors that report on device installation.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Fan_Device_Present_Device_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Fan_Device_Present_Device_Removed_Device_Absent</code></dt>
@@ -225,8 +213,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Power_Supply_Transition_Severity</code></dt>
 <dd>The following states correspond to Power Supply sensors that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Supply_Transition_Severity_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Power_Supply_Transition_Severity_Transition_To_OK</code></dt>
@@ -251,8 +238,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Fan_Transition_Availability</code></dt>
 <dd>The following states correspond to Fan sensors that report on device availability.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Fan_Transition_Availability_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Fan_Transition_Availability_To_Running</code></dt>
@@ -277,8 +263,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Fan_Redundancy</code></dt>
 <dd>The following states correspond to Fan sensors that report on redundancy.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Fan_Redundancy_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Fan_Redundancy_Fully_Redundant</code></dt>
@@ -301,8 +286,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Physical_Security</code></dt>
 <dd>The following states correspond to Physical Security sensors w/ Physical Security specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Physical_Security_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Physical_Security_General_Chassis_Intrusion</code></dt>
@@ -323,8 +307,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Platform_Security_Violation_Attempt</code></dt>
 <dd>The following states correspond to Platform Violation Attempt sensors w/ Platform Security Violation Attempt specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Platform_Security_Violation_Attempt_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Platform_Security_Violation_Attempt_Secure_Mode_Violation_Attempt</code></dt>
@@ -343,8 +326,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Processor</code></dt>
 <dd>The following states correspond to Processor sensors w/ Processor specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Processor_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Processor_IERR</code></dt>
@@ -377,8 +359,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Processor_State</code></dt>
 <dd>The following states correspond to Processor sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Processor_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Processor_State_Deasserted</code></dt>
@@ -389,8 +370,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Power_Supply</code></dt>
 <dd>The following states correspond to Power Supply sensors w/ Power Supply specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Supply_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Power_Supply_Presence_Detected</code></dt>
@@ -411,8 +391,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Power_Supply_State</code></dt>
 <dd>The following states correspond to Power_Supply sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Supply_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Power_Supply_State_Deasserted</code></dt>
@@ -423,8 +402,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Power_Supply_Redundancy</code></dt>
 <dd>The following states correspond to Power Supply sensors that report on redundancy.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Supply_Redundancy_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Power_Supply_Redundancy_Fully_Redundant</code></dt>
@@ -447,8 +425,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Power_Unit</code></dt>
 <dd>The following states correspond to Power Unit sensors w/ Power Unit specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Unit_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Power_Unit_Power_Off_Power_Down</code></dt>
@@ -471,8 +448,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Power_Unit_Device_Present</code></dt>
 <dd>The following states correspond to Power Unit sensors that report on device installation.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Unit_Device_Present_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Power_Unit_Device_Present_Device_Removed_Device_Absent</code></dt>
@@ -483,8 +459,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Power_Unit_Redundancy</code></dt>
 <dd>The following states correspond to Power Unit sensors that report on redundancy.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Unit_Redundancy_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Power_Unit_Redundancy_Fully_Redundant</code></dt>
@@ -507,8 +482,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Cooling_Device_Redundancy</code></dt>
 <dd>The following states correspond to Cooling Device sensors that report on redundancy.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Cooling_Device_Redundancy_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Cooling_Device_Redundancy_Fully_Redundant</code></dt>
@@ -531,8 +505,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Memory</code></dt>
 <dd>The following states correspond to Memory sensors w/ Memory specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Memory_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Memory_Correctable_Memory_Error</code></dt>
@@ -561,8 +534,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Memory_State</code></dt>
 <dd>The following states correspond to Memory sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Memory_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Memory_State_Deasserted</code></dt>
@@ -573,8 +545,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Memory_Transition_Severity</code></dt>
 <dd>The following states correspond to Memory sensors that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Memory_Transition_Severity_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Memory_Transition_Severity_Transition_To_OK</code></dt>
@@ -599,8 +570,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Memory_Redundancy</code></dt>
 <dd>The following states correspond to Cooling Device sensors that report on redundancy.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Memory_Redundancy_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Memory_Redundancy_Fully_Redundant</code></dt>
@@ -623,8 +593,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Drive_Slot</code></dt>
 <dd>The following states correspond to Drive Slot sensors w/ Drive Slot specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Drive_Slot_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Drive_Slot_Drive_Presence</code></dt>
@@ -649,8 +618,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Drive_Slot_State</code></dt>
 <dd>The following states correspond to Drive Slot sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Drive_Slot_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Drive_Slot_State_Deasserted</code></dt>
@@ -661,8 +629,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Drive_Slot_Predictive_Failure</code></dt>
 <dd>The following states correspond to Drive_Slot sensors that report a predictive failure assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Drive_Slot_Predictive_Failure_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Drive_Slot_Predictive_Failure_Deasserted</code></dt>
@@ -673,8 +640,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Drive_Slot_Device_Present</code></dt>
 <dd>The following states correspond to Drive Slot sensors that report on device installation.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Drive_Slot_Device_Present_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Drive_Slot_Device_Present_Device_Removed_Device_Absent</code></dt>
@@ -685,8 +651,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_POST_Memory_Resize_State</code></dt>
 <dd>The following states correspond to POST Memory Resize sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_POST_Memory_Resize_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_POST_Memory_Resize_State_Deasserted</code></dt>
@@ -697,8 +662,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_System_Firmware_Progress</code></dt>
 <dd>The following states correspond to System Firmware Progress sensors w/ System Firmware Progress specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_System_Firmware_Progress_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_System_Firmware_Progress_System_Firmware_Error</code></dt>
@@ -711,8 +675,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_System_Firmware_Progress_Transition_Severity</code></dt>
 <dd>The following states correspond to System Firmware Progress sensors that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_System_Firmware_Progress_Transition_Severity_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_System_Firmware_Progress_Transition_Severity_Transition_To_OK</code></dt>
@@ -737,8 +700,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Event_Logging_Disabled</code></dt>
 <dd>The following states correspond to Event Logging Disabled sensors w/</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Event_Logging_Disabled_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Event_Logging_Disabled_Correctable_Memory_Error_Logging_Disabled</code></dt>
@@ -759,8 +721,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_System_Event</code></dt>
 <dd>The following states correspond to System Event sensors w/ System Event specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_System_Event_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_System_Event_System_Reconfigured</code></dt>
@@ -779,8 +740,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_System_Event_Transition_State</code></dt>
 <dd>The following states correspond to System Event sensors that report a transition state.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_System_Event_Transition_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_System_Event_Transition_State_Active</code></dt>
@@ -793,8 +753,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_System_Event_State</code></dt>
 <dd>The following states correspond to System Event sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_System_Event_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_System_Event_State_Deasserted</code></dt>
@@ -805,8 +764,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Critical_Interrupt</code></dt>
 <dd>The following states correspond to Critical Interrupt sensors w/ Critical Interrupt specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Critical_Interrupt_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Critical_Interrupt_Front_Panel_NMI_Diagnostic_Interrupt</code></dt>
@@ -835,8 +793,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Button_Switch</code></dt>
 <dd>The following states correspond to Button/Switch sensors w/ Button/Switch specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Button_Switch_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Button_Switch_Power_Button_Pressed</code></dt>
@@ -853,8 +810,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Button_Switch_State</code></dt>
 <dd>The following states correspond to Button/Switch sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Button_Switch_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Button_Switch_State_Deasserted</code></dt>
@@ -865,8 +821,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Button_Switch_Transition_Severity</code></dt>
 <dd>The following states correspond to Button/Switch sensors that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Button_Switch_Transition_Severity_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Button_Switch_Transition_Severity_Transition_To_OK</code></dt>
@@ -891,8 +846,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Module_Board_State</code></dt>
 <dd>The following states correspond to Module/Board sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Module_Board_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Module_Board_State_Deasserted</code></dt>
@@ -903,8 +857,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Module_Board_Device_Present</code></dt>
 <dd>The following states correspond to Module/Board sensors that report on device installation.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Module_Board_Device_Present_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Module_Board_Device_Present_Device_Removed_Device_Absent</code></dt>
@@ -915,8 +868,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Chassis_Transition_Severity</code></dt>
 <dd>The following states correspond to Chassis sensors that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Chassis_Transition_Severity_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Chassis_Transition_Severity_Transition_To_OK</code></dt>
@@ -941,8 +893,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Chip_Set_Transition_Severity</code></dt>
 <dd>The following states correspond to Chip Set sensors that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Chip_Set_Transition_Severity_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Chip_Set_Transition_Severity_Transition_To_OK</code></dt>
@@ -967,8 +918,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Cable_Interconnect</code></dt>
 <dd>The following states correspond to Cable/Interconnect sensors w/ Cable/Interconnect specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Cable_Interconnect_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Cable_Interconnect_Is_Connected</code></dt>
@@ -979,8 +929,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Cable_Interconnect_Transition_Severity</code></dt>
 <dd>The following states correspond to Cable/Interconnect sensors that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Cable_Interconnect_Transition_Severity_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Cable_Interconnect_Transition_Severity_Transition_To_OK</code></dt>
@@ -1005,8 +954,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Boot_Error</code></dt>
 <dd>The following states correspond to Boot Error sensors w/ Boot Error specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Boot_Error_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Boot_Error_No_Bootable_Media</code></dt>
@@ -1023,8 +971,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Boot_Error_State</code></dt>
 <dd>The following states correspond to Boot Error sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Boot_Error_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Boot_Error_State_Deasserted</code></dt>
@@ -1035,8 +982,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Boot_Error_Transition_Severity</code></dt>
 <dd>The following states correspond to Boot Error sensors that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Boot_Error_Transition_Severity_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Boot_Error_Transition_Severity_Transition_To_OK</code></dt>
@@ -1065,8 +1011,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_OS_Critical_Stop_State</code></dt>
 <dd>The following states correspond to OS Critical Stop sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_OS_Critical_Stop_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_OS_Critical_Stop_State_Deasserted</code></dt>
@@ -1077,8 +1022,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Slot_Connector</code></dt>
 <dd>The following states correspond to Slot Connector sensors w/ Slot Connector specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Slot_Connector_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Slot_Connector_Fault_Status_Asserted</code></dt>
@@ -1105,8 +1049,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Slot_Connector_Transition_Severity</code></dt>
 <dd>The following states correspond to Slot Connector sensors that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Slot_Connector_Transition_Severity_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Slot_Connector_Transition_Severity_Transition_To_OK</code></dt>
@@ -1129,10 +1072,8 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dd>Defaults to Nominal.</dd></dl>
 </dl>
 <dt><code>IPMI_System_ACPI_Power_State</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>IPMI_System_ACPI_Power_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_System_ACPI_Power_State_S0_G0</code></dt>
@@ -1169,8 +1110,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Watchdog2</code></dt>
 <dd>The following states correspond to Watchdog 2 sensors w/ Watchdog 2 specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Watchdog2_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Watchdog2_Timer_Expired</code></dt>
@@ -1195,8 +1135,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Platform_Alert_State</code></dt>
 <dd>The following states correspond to Platform Alert sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Platform_Alert_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Platform_Alert_State_Deasserted</code></dt>
@@ -1207,8 +1146,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Entity_Presence</code></dt>
 <dd>The following states correspond to Entity Presence sensors w/ Entity Presence specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Entity_Presence_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Entity_Presence_Entity_Present</code></dt>
@@ -1221,8 +1159,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Entity_Presence_Device_Present</code></dt>
 <dd>The following states correspond to Entity Presence sensors that report on device installation.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Entity_Presence_Device_Present_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Entity_Presence_Device_Present_Device_Removed_Device_Absent</code></dt>
@@ -1233,8 +1170,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Management_Subsystem_Health</code></dt>
 <dd>The following states correspond to Management Subsystem Health sensors w/ Management Subsystem Health specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Management_Subsystem_Health_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Management_Subsystem_Health_Sensor_Access_Degraded_Or_Unavailable</code></dt>
@@ -1253,8 +1189,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Battery</code></dt>
 <dd>The following states correspond to Battery sensors w/ Battery specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Battery_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Battery_Battery_Low</code></dt>
@@ -1267,8 +1202,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_Session_Audit</code></dt>
 <dd>The following states correspond to Session Audit sensors w/ Session_Audit specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Version_Change_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Version_Change_Hardware_Change_Detected_With_Associated_Entity</code></dt>
@@ -1291,8 +1225,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_FRU_State</code></dt>
 <dd>The following states correspond to FRU State sensors w/ FRU State specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_FRU_State_No_Event</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_FRU_State_FRU_Not_Installed</code></dt>
@@ -1315,8 +1248,7 @@ description: "freeipmi_interpret_sensor.conf – specify sensor interpretation r
 <dt><code>IPMI_OEM</code></dt>
 <dd>The following configuration options can be used to configure OEM specific interpretations. Users should be aware that both <code>IPMI_OEM_Bitmask</code> and <code>IPMI_OEM_Value</code> can be configured for an identical <i>Manufacturer-ID</i>, <i>Product-ID</i>, <i>Event-Reading-Type-Code</i>, and <i>Sensor-Type</i> combination. All interpretations rules for a specific combination are iterated through and the worst resulting sensor state is returned (i.e. Warning &lt; Nominal, Critical &lt; Warning). If no match is found, no sensor state is returned for the OEM sensor reading. For each of the configuration options below, <i>&lt;Manufacturer-ID&gt;</i> is the numeric IANA manufacturer ID for the manufacturer in question. The <i>&lt;Product-ID&gt;</i> is one or more numeric IDs representing the manufacturer&#8217;s product. The <i>&lt;Product-ID&gt;</i> can be listed as a single numeric number (e.g. 1234), a range of IDs separated by a dash (e.g. 12-20), or a list of specific product IDs separted by a plus (e.g. 12+19+22). Both the <i>Manufacturer-ID</i> and <i>Product-ID</i> can be found using <code><a href="/docs/linux/man/8-bmc-info/">bmc-info</a>(8).</code> Multiple <i>&lt;Manufacturer-ID&gt;</i> and <i>&lt;Product-ID&gt;</i> pairs can be input separated by commas. The <i>Event-Reading-Type-Code</i> and <i>Sensor-Type</i> need not be OEM types. They may be non-OEM types and used to provide interpretation rules for sensors that may be behaving outside the standard of the IPMI specification.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_OEM_Bitmask</code> <i>&lt;Manufacturer-ID&gt;</i>:<i>&lt;Product-ID&gt;</i>,&#8230; <i>Event-Reading-Type-Code</i> <i>Sensor-Type</i> <i>Sensor-Event-Bitmask</i> <i>State</i></dt>
 <dd><code>IPMI_OEM_Bitmask</code> can be used to configure a state interpretation for a specific <i>Manufacturer-ID</i>, <i>Product-ID</i>, <i>Event-Reading-Type-Code</i>, and <i>Sensor-Type</i> combination and a specific bitmask of the <i>Sensor-Event</i>. The state will be accepted as the sensor interpretation if the inputted bitmask ANDed with the actual sensor event bitmask reading is true. As a special case, the state will be accepted if the inputted bitmask and the actual sensor event bitmask are both 0. In other words, if no events happened, an OEM interpretation can be configured for this case by inputing a bitmask of 0x0000.</dd>
 <dt><code>IPMI_OEM_Value</code> <i>&lt;Manufacturer-ID&gt;</i>:<i>&lt;Product-ID&gt;</i>,&#8230; <i>Event-Reading-Type-Code</i> <i>Sensor-Type</i> <i>Sensor-Event-Bitmask-Value</i> <i>State</i></dt>

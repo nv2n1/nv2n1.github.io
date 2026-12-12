@@ -15,20 +15,20 @@ description: "unicode_u_ucs4_native, unicode_u_ucs2_native, unicode_convert_init
             extern const char unicode_u_ucs2_native[];
 </code></pre>
 <dl>
-<dt><code>unicode_convert_handle_t unicode_convert_init(const char&nbsp;<wbr>*</code><i>src_chset</i><code>, const char&nbsp;<wbr>*</code><i>dst_chset</i><code>, void&nbsp;<wbr>*</code><i>cb_arg</i><code>);</code></dt>
-<dt><code>int unicode_convert(unicode_convert_handle_t&nbsp;<wbr></code><i>handle</i><code>, const char&nbsp;<wbr>*</code><i>text</i><code>, size_t&nbsp;<wbr></code><i>cnt</i><code>);</code></dt>
-<dt><code>int unicode_convert_deinit(unicode_convert_handle_t&nbsp;<wbr></code><i>handle</i><code>, int&nbsp;<wbr>*</code><i>errptr</i><code>);</code></dt>
-<dt><code>unicode_convert_handle_t unicode_convert_tocbuf_init(const char&nbsp;<wbr>*</code><i>src_chset</i><code>, const char&nbsp;<wbr>*</code><i>dst_chset</i><code>, char&nbsp;<wbr>**</code><i>cbufptr_ret</i><code>, size_t&nbsp;<wbr>*</code><i>cbufsize_ret</i><code>, int&nbsp;<wbr></code><i>nullterminate</i><code>);</code></dt>
-<dt><code>unicode_convert_handle_t unicode_convert_tocbuf_toutf8_init(const char&nbsp;<wbr>*</code><i>src_chset</i><code>, char&nbsp;<wbr>**</code><i>cbufptr_ret</i><code>, size_t&nbsp;<wbr>*</code><i>cbufsize_ret</i><code>, int&nbsp;<wbr></code><i>nullterminate</i><code>);</code></dt>
-<dt><code>unicode_convert_handle_t unicode_convert_tocbuf_fromutf8_init(const char&nbsp;<wbr>*</code><i>dst_chset</i><code>, char&nbsp;<wbr>**</code><i>cbufptr_ret</i><code>, size_t&nbsp;<wbr>*</code><i>cbufsize_ret</i><code>, int&nbsp;<wbr></code><i>nullterminate</i><code>);</code></dt>
-<dt><code>unicode_convert_handle_t unicode_convert_tou_init(const char&nbsp;<wbr>*</code><i>src_chset</i><code>, unicode_char&nbsp;<wbr>**</code><i>ucptr_ret</i><code>, size_t&nbsp;<wbr>*</code><i>ucsize_ret</i><code>, int&nbsp;<wbr></code><i>nullterminate</i><code>);</code></dt>
-<dt><code>unicode_convert_handle_t unicode_convert_fromu_init(const char&nbsp;<wbr>*</code><i>dst_chset</i><code>, char&nbsp;<wbr>**</code><i>cbufptr_ret</i><code>, size_t&nbsp;<wbr>*</code><i>cbufsize_ret</i><code>, int&nbsp;<wbr></code><i>nullterminate</i><code>);</code></dt>
-<dt><code>int unicode_convert_uc(unicode_convert_handle_t&nbsp;<wbr></code><i>handle</i><code>, const unicode_char&nbsp;<wbr>*</code><i>text</i><code>, size_t&nbsp;<wbr></code><i>cnt</i><code>);</code></dt>
-<dt><code>char *unicode_convert_toutf8(const char&nbsp;<wbr>*</code><i>text</i><code>, const char&nbsp;<wbr>*</code><i>charset</i><code>, int&nbsp;<wbr>*</code><i>error</i><code>);</code></dt>
-<dt><code>char *unicode_convert_fromutf8(const char&nbsp;<wbr>*</code><i>text</i><code>, const char&nbsp;<wbr>*</code><i>charset</i><code>, int&nbsp;<wbr>*</code><i>error</i><code>);</code></dt>
-<dt><code>char *unicode_convert_tobuf(const char&nbsp;<wbr>*</code><i>text</i><code>, const char&nbsp;<wbr>*</code><i>charset</i><code>, const char&nbsp;<wbr>*</code><i>dstcharset</i><code>, int&nbsp;<wbr>*</code><i>error</i><code>);</code></dt>
-<dt><code>int unicode_convert_toubuf(const char&nbsp;<wbr>*</code><i>text</i><code>, size_t&nbsp;<wbr></code><i>text_l</i><code>, const char&nbsp;<wbr>*</code><i>charset</i><code>, unicode_char&nbsp;<wbr>**</code><i>uc</i><code>, size_t&nbsp;<wbr>*</code><i>ucsize</i><code>, int&nbsp;<wbr>*</code><i>error</i><code>);</code></dt>
-<dt><code>int unicode_convert_fromu_tobuf(const unicode_char&nbsp;<wbr>*</code><i>utext</i><code>, size_t&nbsp;<wbr></code><i>utext_l</i><code>, const char&nbsp;<wbr>*</code><i>charset</i><code>, char&nbsp;<wbr>**</code><i>c</i><code>, size_t&nbsp;<wbr>*</code><i>csize</i><code>, int&nbsp;<wbr>*</code><i>error</i><code>);</code></dt>
+<dt><code>unicode_convert_handle_t unicode_convert_init(const char&nbsp;*</code><i>src_chset</i><code>, const char&nbsp;*</code><i>dst_chset</i><code>, void&nbsp;*</code><i>cb_arg</i><code>);</code></dt>
+<dt><code>int unicode_convert(unicode_convert_handle_t&nbsp;</code><i>handle</i><code>, const char&nbsp;*</code><i>text</i><code>, size_t&nbsp;</code><i>cnt</i><code>);</code></dt>
+<dt><code>int unicode_convert_deinit(unicode_convert_handle_t&nbsp;</code><i>handle</i><code>, int&nbsp;*</code><i>errptr</i><code>);</code></dt>
+<dt><code>unicode_convert_handle_t unicode_convert_tocbuf_init(const char&nbsp;*</code><i>src_chset</i><code>, const char&nbsp;*</code><i>dst_chset</i><code>, char&nbsp;**</code><i>cbufptr_ret</i><code>, size_t&nbsp;*</code><i>cbufsize_ret</i><code>, int&nbsp;</code><i>nullterminate</i><code>);</code></dt>
+<dt><code>unicode_convert_handle_t unicode_convert_tocbuf_toutf8_init(const char&nbsp;*</code><i>src_chset</i><code>, char&nbsp;**</code><i>cbufptr_ret</i><code>, size_t&nbsp;*</code><i>cbufsize_ret</i><code>, int&nbsp;</code><i>nullterminate</i><code>);</code></dt>
+<dt><code>unicode_convert_handle_t unicode_convert_tocbuf_fromutf8_init(const char&nbsp;*</code><i>dst_chset</i><code>, char&nbsp;**</code><i>cbufptr_ret</i><code>, size_t&nbsp;*</code><i>cbufsize_ret</i><code>, int&nbsp;</code><i>nullterminate</i><code>);</code></dt>
+<dt><code>unicode_convert_handle_t unicode_convert_tou_init(const char&nbsp;*</code><i>src_chset</i><code>, unicode_char&nbsp;**</code><i>ucptr_ret</i><code>, size_t&nbsp;*</code><i>ucsize_ret</i><code>, int&nbsp;</code><i>nullterminate</i><code>);</code></dt>
+<dt><code>unicode_convert_handle_t unicode_convert_fromu_init(const char&nbsp;*</code><i>dst_chset</i><code>, char&nbsp;**</code><i>cbufptr_ret</i><code>, size_t&nbsp;*</code><i>cbufsize_ret</i><code>, int&nbsp;</code><i>nullterminate</i><code>);</code></dt>
+<dt><code>int unicode_convert_uc(unicode_convert_handle_t&nbsp;</code><i>handle</i><code>, const unicode_char&nbsp;*</code><i>text</i><code>, size_t&nbsp;</code><i>cnt</i><code>);</code></dt>
+<dt><code>char *unicode_convert_toutf8(const char&nbsp;*</code><i>text</i><code>, const char&nbsp;*</code><i>charset</i><code>, int&nbsp;*</code><i>error</i><code>);</code></dt>
+<dt><code>char *unicode_convert_fromutf8(const char&nbsp;*</code><i>text</i><code>, const char&nbsp;*</code><i>charset</i><code>, int&nbsp;*</code><i>error</i><code>);</code></dt>
+<dt><code>char *unicode_convert_tobuf(const char&nbsp;*</code><i>text</i><code>, const char&nbsp;*</code><i>charset</i><code>, const char&nbsp;*</code><i>dstcharset</i><code>, int&nbsp;*</code><i>error</i><code>);</code></dt>
+<dt><code>int unicode_convert_toubuf(const char&nbsp;*</code><i>text</i><code>, size_t&nbsp;</code><i>text_l</i><code>, const char&nbsp;*</code><i>charset</i><code>, unicode_char&nbsp;**</code><i>uc</i><code>, size_t&nbsp;*</code><i>ucsize</i><code>, int&nbsp;*</code><i>error</i><code>);</code></dt>
+<dt><code>int unicode_convert_fromu_tobuf(const unicode_char&nbsp;*</code><i>utext</i><code>, size_t&nbsp;</code><i>utext_l</i><code>, const char&nbsp;*</code><i>charset</i><code>, char&nbsp;**</code><i>c</i><code>, size_t&nbsp;*</code><i>csize</i><code>, int&nbsp;*</code><i>error</i><code>);</code></dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <i>unicode_u_ucs4_native</i>[] contains the string "UCS-4BE" </p>
@@ -71,7 +71,7 @@ description: "unicode_u_ucs4_native, unicode_u_ucs2_native, unicode_convert_init
 <h2>NOTES</h2>
 <dl>
 <dt> 1.</dt>
-<dd> <p> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code> <code><a href="/docs/linux/man/3-iconv/">iconv</a></code>(3)<br/>
+<dd> <p> <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code> <code><a href="/docs/linux/man/3-iconv/">iconv</a></code>(3)<br/>
  </p>
  </dd>
 <dl>

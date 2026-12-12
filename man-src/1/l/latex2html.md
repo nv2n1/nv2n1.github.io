@@ -67,15 +67,15 @@ description: "latex2html – translate LaTeX files to HTML (HyperText Markup Lan
  </dd>
 <dl>
 <dd> <p> <br/>
-&nbsp;0&nbsp;<wbr>&nbsp;document <br/>
-&nbsp;1&nbsp;<wbr>&nbsp;part <br/>
-&nbsp;2&nbsp;<wbr>&nbsp;chapter <br/>
-&nbsp;3&nbsp;<wbr>&nbsp;section <br/>
-&nbsp;4&nbsp;<wbr>&nbsp;subsection <br/>
-&nbsp;5&nbsp;<wbr>&nbsp;subsubsection <br/>
-&nbsp;6&nbsp;<wbr>&nbsp;paragraph <br/>
-&nbsp;7&nbsp;<wbr>&nbsp;subparagraph <br/>
-&nbsp;8&nbsp;<wbr>&nbsp;subsubparagraph </p>
+&nbsp;0&nbsp;&nbsp;document <br/>
+&nbsp;1&nbsp;&nbsp;part <br/>
+&nbsp;2&nbsp;&nbsp;chapter <br/>
+&nbsp;3&nbsp;&nbsp;section <br/>
+&nbsp;4&nbsp;&nbsp;subsection <br/>
+&nbsp;5&nbsp;&nbsp;subsubsection <br/>
+&nbsp;6&nbsp;&nbsp;paragraph <br/>
+&nbsp;7&nbsp;&nbsp;subparagraph <br/>
+&nbsp;8&nbsp;&nbsp;subsubparagraph </p>
  </dd></dl>
 </dl>
 <p> These levels apply even when the document contains no sectioning for the shallower levels; e.g. no \part or \chapter commands is most common, especially when using <code>LaTeX&#8217;s </code> article document-class.  </p>
@@ -325,7 +325,7 @@ description: "latex2html – translate LaTeX files to HTML (HyperText Markup Lan
 <dd> <p> Read from latex2html.config by install-test, its value is checked to locate the dvips program or script. There could be several reasons to change the value here: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> add a switch -P&lt;printer&gt; to load a specific configuration-file; e.g. to use a specific set of PostScript fonts, for improved image-generation. </p>
 <p> to prepend a path to a different version of dvips than normally available as the system default (e.g. the printing requirements are different). </p>
@@ -348,7 +348,7 @@ description: "latex2html – translate LaTeX files to HTML (HyperText Markup Lan
 <dd> <p> Read from latex2html.config by install-test, its value is checked to locate the latex program or script. If <code>LaTeX </code> is having trouble finding style-files and/or packages, then the default command can be prepended with other commands to set environment variables intended to resolve these difficulties; e.g. <i>$LATEX = &#8216;setenv TEXINPUTS &lt;path to search&gt; ; latex&#8217; .</i> There are several variables to help control exactly which files are read by <code>LaTeX2HTML </code> and by <code>LaTeX </code> when processing images: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>$TEXINPUTS</code></dt>
 <dd> <p> This is normally set from the environment variable of the same name. If difficulties occur so that styles and packages are not being found, then extra paths can be specified here, to resolve these difficulties. </p>

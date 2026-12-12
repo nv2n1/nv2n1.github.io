@@ -5,6 +5,7 @@ name: "papi_version"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-papi_version/"
+description: "papi_version - papi_version utility. file version.c"
 ---
 
 papi_version - papi_version utility. 

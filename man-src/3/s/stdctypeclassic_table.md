@@ -4,6 +4,7 @@ name: "stdctypeclassic_table"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdctypeclassic_table/"
+description: "std::ctype<char>::classic_table - std::ctype<char>::classic_table"
 ---
 
 std::ctype&lt;char&gt;::classic_table - std::ctype&lt;char&gt;::classic_table

@@ -21,21 +21,21 @@ typedef struct xauth {
  unsigned short data_length;
  char *data;
 } Xauth;
-<dl COMPACT><dt></dt><dd>char *XauFileName (void);
-</dd><dt></dt><dd>Xauth *XauReadAuth (FILE *<i>auth_file</i>);
-</dd><dt></dt><dd>int XauWriteAuth (FILE *<i>auth_file</i>, Xauth *<i>auth</i>);
-</dd><dt></dt><dd>Xauth *XauGetAuthByAddr (unsigned short <i>family</i>, unsigned short
+<dl COMPACT><dd>char *XauFileName (void);
+</dd><dd>Xauth *XauReadAuth (FILE *<i>auth_file</i>);
+</dd><dd>int XauWriteAuth (FILE *<i>auth_file</i>, Xauth *<i>auth</i>);
+</dd><dd>Xauth *XauGetAuthByAddr (unsigned short <i>family</i>, unsigned short
 <i>address_length</i>, const char *<i>address</i>, unsigned short
 <i>number_length</i>, const char *<i>number</i>, unsigned short
 <i>name_length</i>, const char *<i>name</i>);
-</dd><dt></dt><dd>Xauth *XauGetBestAuthByAddr (unsigned short <i>family</i>, unsigned short
+</dd><dd>Xauth *XauGetBestAuthByAddr (unsigned short <i>family</i>, unsigned short
 <i>address_length</i>, const char *<i>address</i>, unsigned short
 <i>number_length</i>, const char *<i>number</i>, int <i>types_length</i>,
 char **<i>types</i>, const int *<i>type_lengths</i>);
-</dd><dt></dt><dd>int XauLockAuth (const char *<i>file_name</i>, int <i>retries</i>, int
+</dd><dd>int XauLockAuth (const char *<i>file_name</i>, int <i>retries</i>, int
 <i>timeout</i>, long <i>dead</i>);
-</dd><dt></dt><dd>int XauUnlockAuth (const char *<i>file_name</i>);
-</dd><dt></dt><dd>int XauDisposeAuth (Xauth *<i>auth</i>);</pre>
+</dd><dd>int XauUnlockAuth (const char *<i>file_name</i>);
+</dd><dd>int XauDisposeAuth (Xauth *<i>auth</i>);</pre>
 </dd></dl>
 <h2>Description</h2>
 <p><code>XauFileName</code> generates the default authorization file name by first checking the XAUTHORITY environment variable if set, else it returns $HOME/.Xauthority. This name is statically allocated and should not be freed. </p>

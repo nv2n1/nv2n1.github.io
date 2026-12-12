@@ -4,6 +4,7 @@ name: "ncl_kupx"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_kupx/"
+description: "KUPX - Converts from user coordinates to plotter address unit coordinates."
 ---
 
 KUPX - Converts from user coordinates to plotter address unit coordinates.

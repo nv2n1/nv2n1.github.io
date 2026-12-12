@@ -12,9 +12,9 @@ description: "CMCIClientFT.deleteInstance() – Delete class instance"
 <pre><code>#include &lt;cmci.h&gt;</code>
 <code>CMPIStatus</code>
 <code>CMCIClientFT.deleteInstance</code><i>(CMCIClient*</i><code>cl,</code>
-<br>
+<br/>
 <code>CMPIObjectPath*</code><i>op);</i>
-<br></pre>
+<br/></pre>
 <h2>Description</h2>
 <p>Delete a class instance using <i>op</i> as the instance reference. </p>
 <p> Arguments are the client object pointer <i>cl</i> and an ObjectPath object pointer <i>op</i> that contains namespace and classname components. </p>

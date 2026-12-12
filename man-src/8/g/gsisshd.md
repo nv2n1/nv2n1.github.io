@@ -182,8 +182,7 @@ AAAA1234.....=
 <dt><code>~/.shosts </code></dt>
 <dd>This file is used in exactly the same way as .rhosts but allows host-based authentication without permitting login with rlogin/rsh. </dd>
 <dt><code>~/.k5login </code></dt>
-<dd>
-</dd><dt><code>~/.k5users </code></dt>
+<dt><code>~/.k5users </code></dt>
 <dd>These files enforce GSSAPI/Kerberos authentication access control. Further details are described in <a href="/docs/linux/man/1-ksu/">ksu</a>(1). The location of the k5login file depends on the configuration option <code>k5login_directory</code> in the krb5.conf5. </dd>
 <dt><code>~/.ssh/ </code></dt>
 <dd>This directory is the default location for all user-specific configuration and authentication information. There is no general requirement to keep the entire contents of this directory secret, but the recommended permissions are read/write/execute for the user, and not accessible by others. </dd>
@@ -197,8 +196,7 @@ AAAA1234.....=
 <dt><code>~/.ssh/rc </code></dt>
 <dd>Contains initialization routines to be run before the user&#8217;s home directory becomes accessible. This file should be writable only by the user, and need not be readable by anyone else. </dd>
 <dt><code>/etc/hosts.allow </code></dt>
-<dd>
-</dd><dt><code>/etc/hosts.deny </code></dt>
+<dt><code>/etc/hosts.deny </code></dt>
 <dd>Access controls that should be enforced by tcp-wrappers are defined here. Further details are described in hosts_access5. </dd>
 <dt><code>/etc/hosts.equiv </code></dt>
 <dd>This file is for host-based authentication (see <a href="/docs/linux/man/1-ssh/">ssh</a>(1)). It should only be writable by root. </dd>
@@ -211,24 +209,16 @@ AAAA1234.....=
 <dt><code>/etc/gsissh/shosts.equiv </code></dt>
 <dd>This file is used in exactly the same way as hosts.equiv but allows host-based authentication without permitting login with rlogin/rsh. </dd>
 <dt><code>/etc/gsissh/ssh_host_key </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_dsa_key </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_ecdsa_key </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_ed25519_key </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_rsa_key </code></dt>
+<dt><code>/etc/gsissh/ssh_host_dsa_key </code></dt>
+<dt><code>/etc/gsissh/ssh_host_ecdsa_key </code></dt>
+<dt><code>/etc/gsissh/ssh_host_ed25519_key </code></dt>
+<dt><code>/etc/gsissh/ssh_host_rsa_key </code></dt>
 <dd>These files contain the private parts of the host keys. These files should only be owned by root, readable only by root, and not accessible to others. Note that <code>sshd</code> does not start if these files are group/world-accessible. </dd>
 <dt><code>/etc/gsissh/ssh_host_key.pub </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_dsa_key.pub </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_ecdsa_key.pub </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_ed25519_key.pub </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_rsa_key.pub </code></dt>
+<dt><code>/etc/gsissh/ssh_host_dsa_key.pub </code></dt>
+<dt><code>/etc/gsissh/ssh_host_ecdsa_key.pub </code></dt>
+<dt><code>/etc/gsissh/ssh_host_ed25519_key.pub </code></dt>
+<dt><code>/etc/gsissh/ssh_host_rsa_key.pub </code></dt>
 <dd>These files contain the public parts of the host keys. These files should be world-readable but writable only by root. Their contents should match the respective private parts. These files are not really used for anything; they are provided for the convenience of the user so their contents can be copied to known hosts files. These files are created using ssh-keygen1. </dd>
 <dt><code>/etc/gsissh/ssh_known_hosts </code></dt>
 <dd>Systemwide list of known host keys. This file should be prepared by the system administrator to contain the public host keys of all machines in the organization. The format of this file is described above. This file should be writable only by root/the owner and should be world-readable. </dd>

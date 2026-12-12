@@ -5,6 +5,7 @@ name: "git-cpan-format-patch"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-cpan-format-patch/"
+description: "git-cpan-format-patch - Format patches using \"cpan/master\" as the origin reference"
 ---
 
 git-cpan-format-patch - Format patches using <tt>&quot;cpan/master&quot;</tt> as the origin reference 

@@ -4,6 +4,7 @@ name: "packet-nfs-nfs3_const"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-packet-nfs-nfs3_const/"
+description: "packet.nfs.nfs3_const - NFSv3 constants module"
 ---
 
 packet.nfs.nfs3_const - NFSv3 constants module

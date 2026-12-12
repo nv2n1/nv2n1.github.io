@@ -18,8 +18,7 @@ description: "dbbcsd.f –"
 <p> <code>DBBCSD</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  DBBCSD computes the CS decomposition of an orthogonal matrix in
  bidiagonal-block form,
@@ -43,11 +42,10 @@ description: "dbbcsd.f –"
  The input matrices are pre- or post-multiplied by the appropriate
  singular vector matrices.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOBU1</i> </dd>
+<dd> <i>JOBU1</i> </dd>
 <pre>
           JOBU1 is CHARACTER
           = 'Y':      U1 is updated;
@@ -223,33 +221,29 @@ V2T is DOUBLE PRECISION array, dimenison(LDV2T, M - Q) On entry, a LDV2T - by - 
                 of nonzero entries in PHI, and B11D, B11E, etc.,
                 contain the partially reduced matrix.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   TOLMUL  DOUBLE PRECISION, default = MAX(10,MIN(100,EPS**(-1/8)))
           TOLMUL controls the convergence criterion of the QR loop.
           Angles THETA(i), PHI(i) are rounded to 0 or PI/2 when they
           are within TOLMUL*EPS of either bound.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>References: </code></p>
 <dl>
-<dt>
-</dt><dd> [1] Brian D. Sutton. Computing the complete CS decomposition. Numer. Algorithms, 50(1):33-65, 2009.</dd></dl>
+<dd> [1] Brian D. Sutton. Computing the complete CS decomposition. Numer. Algorithms, 50(1):33-65, 2009.</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2013</dd></dl>
+<dd> November 2013</dd></dl>
 <p> Definition at line 330 of file dbbcsd.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

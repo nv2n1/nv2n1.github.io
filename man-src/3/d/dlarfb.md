@@ -18,17 +18,15 @@ description: "dlarfb.f –"
 <p> <code>DLARFB</code> applies a block reflector or its transpose to a general rectangular matrix. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DLARFB applies a real block reflector H or its transpose H**T to a
  real m by n matrix C, from either the left or the right.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>SIDE</i> </dd>
+<dd> <i>SIDE</i> </dd>
 <pre>
           SIDE is CHARACTER*1
           = 'L': apply H or H**T from the Left
@@ -124,22 +122,19 @@ LDWORK is INTEGER
 if SIDE
 = 'R', LDWORK &gt;= max(1, M).
 </code></pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> June 2013</dd></dl>
+<dd> June 2013</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   The shape of the matrix V and the storage of the vectors which define
   the H(i) is best illustrated by the following example with n = 5 and
@@ -159,7 +154,7 @@ if SIDE
                    (     1 v3 )
                    (        1 )
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 195 of file dlarfb.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

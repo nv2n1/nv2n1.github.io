@@ -31,7 +31,7 @@ description: "mkaf – create a Performance Co-Pilot archive folio"
 <dt>6.</dt>
 <dd> This is then followed by one or more lines beginning with the tag <code>Archive:</code> followed by the hostname and base name of the archive.</dd></dl>
 <p> For example<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> $ mkaf mydir/gonzo<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; $ mkaf mydir/gonzo<br/>
  might produce the following folio control file. </p>
 <pre>
 PCPFolio

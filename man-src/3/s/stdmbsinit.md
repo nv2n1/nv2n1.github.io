@@ -4,6 +4,7 @@ name: "stdmbsinit"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmbsinit/"
+description: "std::mbsinit - std::mbsinit"
 ---
 
 std::mbsinit - std::mbsinit
@@ -54,10 +55,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;After processing the first 1 byte of 水 the conversion state is not initial 
-&nbsp;<wbr>&nbsp;After processing the remaining 2 bytes of 水, the conversion state is initial conversion state
+&nbsp;&nbsp;After processing the first 1 byte of 水 the conversion state is not initial 
+&nbsp;&nbsp;After processing the remaining 2 bytes of 水, the conversion state is initial conversion state
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;conversion state information necessary to iterate multibyte character strings 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;conversion state information necessary to iterate multibyte character strings 
 mbstate_t <i>(class)</i> 

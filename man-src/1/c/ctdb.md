@@ -17,63 +17,49 @@ description: "ctdb – CTDB management utility"
 <p> The following terms are used when referring to nodes in a cluster: </p>
 <p> PNN</p>
 <dl>
-<dt>
-</dt><dd> Physical Node Number. The physical node number is an integer that describes the node in the cluster. The first node has physical node number 0. in a cluster.</dd></dl>
+<dd> Physical Node Number. The physical node number is an integer that describes the node in the cluster. The first node has physical node number 0. in a cluster.</dd></dl>
 <p> PNN-LIST</p>
 <dl>
-<dt>
-</dt><dd> This is either a single PNN, a comma-separate list of PNNs or &quot;all&quot;.</dd></dl>
+<dd> This is either a single PNN, a comma-separate list of PNNs or &quot;all&quot;.</dd></dl>
 <p> Commands that reference a database use the following terms: </p>
 <p> DB</p>
 <dl>
-<dt>
-</dt><dd> This is either a database name, such as locking.tdb or a database ID such as &quot;0x42fe72c5&quot;.</dd></dl>
+<dd> This is either a database name, such as locking.tdb or a database ID such as &quot;0x42fe72c5&quot;.</dd></dl>
 <p> DB-LIST</p>
 <dl>
-<dt>
-</dt><dd> A space separated list of at least one <i>DB</i>.</dd></dl>
+<dd> A space separated list of at least one <i>DB</i>.</dd></dl>
 <h2>OPTIONS</h2>
 <p> -n <i>PNN-LIST</i></p>
 <dl>
-<dt>
-</dt><dd> The nodes specified by PNN-LIST should be queried for the requested information. Default is to query the daemon running on the local host.</dd></dl>
+<dd> The nodes specified by PNN-LIST should be queried for the requested information. Default is to query the daemon running on the local host.</dd></dl>
 <p> -Y</p>
 <dl>
-<dt>
-</dt><dd> Produce output in machine readable form for easier parsing by scripts. This uses a field delimiter of &#8216;:&#8217;. Not all commands support this option.</dd></dl>
+<dd> Produce output in machine readable form for easier parsing by scripts. This uses a field delimiter of &#8216;:&#8217;. Not all commands support this option.</dd></dl>
 <p> -x <i>SEPARATOR</i></p>
 <dl>
-<dt>
-</dt><dd> Use SEPARATOR to delimit fields in machine readable output. This implies -Y.</dd></dl>
+<dd> Use SEPARATOR to delimit fields in machine readable output. This implies -Y.</dd></dl>
 <p> -X</p>
 <dl>
-<dt>
-</dt><dd> Produce output in machine readable form for easier parsing by scripts. This uses a field delimiter of &#8216;|&#8217;. Not all commands support this option. </dd>
+<dd> Produce output in machine readable form for easier parsing by scripts. This uses a field delimiter of &#8216;|&#8217;. Not all commands support this option. </dd>
 <p> This is equivalent to &quot;-x|&quot; and avoids some shell quoting issues.</dl>
 <p> -t <i>TIMEOUT</i></p>
 <dl>
-<dt>
-</dt><dd> Indicates that ctdb should wait up to TIMEOUT seconds for a response to most commands sent to the CTDB daemon. The default is 10 seconds.</dd></dl>
+<dd> Indicates that ctdb should wait up to TIMEOUT seconds for a response to most commands sent to the CTDB daemon. The default is 10 seconds.</dd></dl>
 <p> -T <i>TIMELIMIT</i></p>
 <dl>
-<dt>
-</dt><dd> Indicates that TIMELIMIT is the maximum run time (in seconds) for the ctdb command. When TIMELIMIT is exceeded the ctdb command will terminate with an error. The default is 120 seconds.</dd></dl>
+<dd> Indicates that TIMELIMIT is the maximum run time (in seconds) for the ctdb command. When TIMELIMIT is exceeded the ctdb command will terminate with an error. The default is 120 seconds.</dd></dl>
 <p> -? &#8211;help</p>
 <dl>
-<dt>
-</dt><dd> Print some help text to the screen.</dd></dl>
+<dd> Print some help text to the screen.</dd></dl>
 <p> &#8211;usage</p>
 <dl>
-<dt>
-</dt><dd> Print useage information to the screen.</dd></dl>
+<dd> Print useage information to the screen.</dd></dl>
 <p> -d &#8211;debug=<i>DEBUGLEVEL</i></p>
 <dl>
-<dt>
-</dt><dd> Change the debug level for the command. Default is NOTICE (2).</dd></dl>
+<dd> Change the debug level for the command. Default is NOTICE (2).</dd></dl>
 <p> &#8211;socket=<i>FILENAME</i></p>
 <dl>
-<dt>
-</dt><dd> Specify that FILENAME is the name of the Unix domain socket to use when connecting to the local CTDB daemon. The default is /var/run/ctdb/ctdbd.socket.</dd></dl>
+<dd> Specify that FILENAME is the name of the Unix domain socket to use when connecting to the local CTDB daemon. The default is /var/run/ctdb/ctdbd.socket.</dd></dl>
 <h2>ADMINISTRATIVE COMMANDS</h2>
 <p> These are commands used to monitor and administer a CTDB cluster.</p>
 <h3>pnn</h3>
@@ -85,25 +71,21 @@ description: "ctdb – CTDB management utility"
 <p> Note: If the the queried node is INACTIVE then the status might not be current. </p>
 <p>  <code>Node status</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This includes the number of physical nodes and the status of each node. See <code><a href="/docs/linux/man/7-ctdb/">ctdb</a></code>(7) for information about node states.</dd></dl>
 <p>  <code>Generation</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The generation id is a number that indicates the current generation of a cluster instance. Each time a cluster goes through a reconfiguration or a recovery its generation id will be changed. </p>
 <p> This number does not have any particular meaning other than to keep track of when a cluster has gone through a recovery. It is a random number that represents the current instance of a ctdb cluster and its databases. The CTDB daemon uses this number internally to be able to tell when commands to operate on the cluster and the databases was issued in a different generation of the cluster, to ensure that commands that operate on the databases will not survive across a cluster database recovery. After a recovery, all old outstanding commands will automatically become invalid. </p>
 <p> Sometimes this number will be shown as &quot;INVALID&quot;. This only means that the ctdbd daemon has started but it has not yet merged with the cluster through a recovery. All nodes start with generation &quot;INVALID&quot; and are not assigned a real generation id until they have successfully been merged with a cluster through a recovery.</dd></dl>
 <p>  <code>Virtual Node Number (VNN) map</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Consists of the number of virtual nodes and mapping from virtual node numbers to physical node numbers. Virtual nodes host CTDB databases. Only nodes that are participating in the VNN map can become lmaster or dmaster for database records.</dd></dl>
 <p>  <code>Recovery mode</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This is the current recovery mode of the cluster. There are two possible modes: </p>
 <p> NORMAL &#8211; The cluster is fully operational. </p>
 <p> RECOVERY &#8211; The cluster databases have all been frozen, pausing all services while the cluster awaits a recovery process to complete. A recovery process should finish within seconds. If a cluster is stuck in the RECOVERY state this would indicate a cluster malfunction which needs to be investigated. </p>
@@ -111,15 +93,13 @@ description: "ctdb – CTDB management utility"
 <p> When the CTDB daemon starts up, it will start in RECOVERY mode. Once the node has been merged into a cluster and all databases have been recovered, the node mode will change into NORMAL mode and the databases will be &quot;thawed&quot;, allowing samba to access the databases again.</dd></dl>
 <p>  <code>Recovery master</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This is the cluster node that is currently designated as the recovery master. This node is responsible of monitoring the consistency of the cluster and to perform the actual recovery process when reqired. </p>
 <p> Only one node at a time can be the designated recovery master. Which node is designated the recovery master is decided by an election process in the recovery daemons running on each node.</dd></dl>
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
 # ctdb status
 Number of nodes:4
@@ -141,17 +121,14 @@ Recovery master:0
 <h3>nodestatus [<i>PNN-LIST</i>]</h3>
 <p> This command is similar to the <code>status</code> command. It displays the &quot;node status&quot; subset of output. The main differences are: </p>
 <dl>
-<dt>
-</dt><dd> &bull; The exit code is the bitwise-OR of the flags for each specified node, while <code>ctdb status</code> exits with 0 if it was able to retrieve status for all nodes.</dd></dl>
+<dd> &bull; The exit code is the bitwise-OR of the flags for each specified node, while <code>ctdb status</code> exits with 0 if it was able to retrieve status for all nodes.</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>ctdb status</code> provides status information for all nodes. <code>ctdb nodestatus</code> defaults to providing status for only the current node. If PNN-LIST is provided then status is given for the indicated node(s).</dd></dl>
+<dd> &bull; <code>ctdb status</code> provides status information for all nodes. <code>ctdb nodestatus</code> defaults to providing status for only the current node. If PNN-LIST is provided then status is given for the indicated node(s).</dd></dl>
 <p> A common invocation in scripts is <code>ctdb nodestatus all</code> to check whether all nodes in a cluster are healthy. </p>
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
 # ctdb nodestatus
 pnn:0 10.0.0.30        OK (THIS NODE)
@@ -170,8 +147,7 @@ pnn:1 10.0.0.31        OK
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
 # ctdb uptime
 Current time of node          :                Thu Oct 29 10:38:54 2009
@@ -186,8 +162,7 @@ Duration of last recovery/failover: 2.248552 seconds
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
 # ctdb listnodes
 192.168.2.200
@@ -202,8 +177,7 @@ Duration of last recovery/failover: 2.248552 seconds
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
 # ctdb natgwlist
 0 192.168.2.200
@@ -220,8 +194,7 @@ pnn:3 192.168.2.203       OK
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
 # ctdb ping
 response from 0 time=0.000054 sec  (3 clients)
@@ -233,8 +206,7 @@ response from 0 time=0.000054 sec  (3 clients)
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
 # ctdb ifaces
 Interfaces on node 0
@@ -256,8 +228,7 @@ name:eth2 link:up references:1
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre><code>
 #ctdb ip - v
 Public IPs on node 0 172.31.91.82 node[1] active[] available[eth2, eth3] configured[eth2, eth3] 172.31.91.83 node[0] active[eth3] available[eth2, eth3] configured[eth2, eth3] 172.31.91.84 node[1] active[] available[eth2, eth3] configured[eth2, eth3] 172.31.91.85 node[0] active[eth2] available[eth2, eth3] configured[eth2, eth3] 172.31.92.82 node[1] active[] available[eth5] configured[eth4, eth5] 172.31.92.83 node[0] active[eth5] available[eth5] configured[eth4, eth5] 172.31.92.84 node[1] active[] available[eth5] configured[eth4, eth5] 172.31.92.85 node[0] active[eth5] available[eth5] configured[eth4, eth5]
@@ -274,8 +245,7 @@ Public IPs on node 0 172.31.91.82 node[1] active[] available[eth2, eth3] configu
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre><code>
 #ctdb ipinfo 172.31.92.85
 Public IP[172.31.92.85] info on node 0 IP : 172.31.92.85 CurrentNode : 0 NumInterfaces : 2 Interface[1] : Name : eth4 Link : down References : 0 Interface[2] : Name : eth5 Link : up References : 2(active)
@@ -287,8 +257,7 @@ Public IP[172.31.92.85] info on node 0 IP : 172.31.92.85 CurrentNode : 0 NumInte
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
 # ctdb scriptstatus
 7 scripts were executed last monitoring cycle
@@ -315,8 +284,7 @@ OUTPUT:ERROR: Samba tcp port 445 is not responding
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
 # ctdb listvars
 MaxRedirectCount        = 3
@@ -370,8 +338,7 @@ RecoverPDBBySeqNum      = 0
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
 # ctdb getvar MaxRedirectCount
 MaxRedirectCount    = 3
@@ -389,8 +356,7 @@ MaxRedirectCount    = 3
 <p> LVS will by default only loadbalance across those nodes that are both LVS capable and also HEALTHY. Except if all nodes are UNHEALTHY in which case LVS will loadbalance across all UNHEALTHY nodes as well. LVS will never use nodes that are DISCONNECTED, STOPPED, BANNED or DISABLED. </p>
 <p> Example output: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 2:10.0.0.13
 3:10.0.0.14
@@ -400,8 +366,7 @@ MaxRedirectCount    = 3
 <p> This command shows the capabilities of the current node. See the CAPABILITIES section in <code><a href="/docs/linux/man/7-ctdb/">ctdb</a></code>(7) for more details. </p>
 <p> Example output: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 RECMASTER: YES
 LMASTER: YES
@@ -413,8 +378,7 @@ LVS: NO
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
 # ctdb statistics
 CTDB version 1
@@ -463,8 +427,7 @@ max_lockwait_latency               0.000000 sec
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
 # ctdb dbstatistics locking.tdb
 DB Statistics: locking.tdb
@@ -487,8 +450,7 @@ DB Statistics: locking.tdb
 <p> Show the name of the recovery lock file, if any. </p>
 <p> Example output: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         Reclock file:/clusterfs/.ctdb/recovery.lock
 </pre>
@@ -541,39 +503,28 @@ DB Statistics: locking.tdb
 <p> This command is used when adding new nodes, or removing existing nodes from an existing cluster. </p>
 <p> Procedure to add nodes: </p>
 <dl>
-<dt>
-</dt><dd> 1. To expand an existing cluster, first ensure with <code>ctdb status</code> that all nodes are up and running and that they are all healthy. Do not try to expand a cluster unless it is completely healthy!</dd></dl>
+<dd> 1. To expand an existing cluster, first ensure with <code>ctdb status</code> that all nodes are up and running and that they are all healthy. Do not try to expand a cluster unless it is completely healthy!</dd></dl>
 <dl>
-<dt>
-</dt><dd> 2. On all nodes, edit /etc/ctdb/nodes and <i>add the new nodes at the end of this file</i>.</dd></dl>
+<dd> 2. On all nodes, edit /etc/ctdb/nodes and <i>add the new nodes at the end of this file</i>.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 3. Verify that all the nodes have identical /etc/ctdb/nodes files after adding the new nodes.</dd></dl>
+<dd> 3. Verify that all the nodes have identical /etc/ctdb/nodes files after adding the new nodes.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 4. Run <code>ctdb reloadnodes</code> to force all nodes to reload the nodes file.</dd></dl>
+<dd> 4. Run <code>ctdb reloadnodes</code> to force all nodes to reload the nodes file.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 5. Use <code>ctdb status</code> on all nodes and verify that they now show the additional nodes.</dd></dl>
+<dd> 5. Use <code>ctdb status</code> on all nodes and verify that they now show the additional nodes.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 6. Install and configure the new node and bring it online.</dd></dl>
+<dd> 6. Install and configure the new node and bring it online.</dd></dl>
 <p> Procedure to remove nodes: </p>
 <dl>
-<dt>
-</dt><dd> 1. To remove nodes from an existing cluster, first ensure with <code>ctdb status</code> that all nodes, except the node to be deleted, are up and running and that they are all healthy. Do not try to remove nodes from a cluster unless the cluster is completely healthy!</dd></dl>
+<dd> 1. To remove nodes from an existing cluster, first ensure with <code>ctdb status</code> that all nodes, except the node to be deleted, are up and running and that they are all healthy. Do not try to remove nodes from a cluster unless the cluster is completely healthy!</dd></dl>
 <dl>
-<dt>
-</dt><dd> 2. Shutdown and power off the node to be removed.</dd></dl>
+<dd> 2. Shutdown and power off the node to be removed.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 3. On all other nodes, edit the /etc/ctdb/nodes file and <i>comment out</i> the nodes to be removed. <i>Do not delete the lines for the deleted nodes</i>, just comment them out by adding a &#8216;#&#8217; at the beginning of the lines.</dd></dl>
+<dd> 3. On all other nodes, edit the /etc/ctdb/nodes file and <i>comment out</i> the nodes to be removed. <i>Do not delete the lines for the deleted nodes</i>, just comment them out by adding a &#8216;#&#8217; at the beginning of the lines.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 4. Run <code>ctdb reloadnodes</code> to force all nodes to reload the nodes file.</dd></dl>
+<dd> 4. Run <code>ctdb reloadnodes</code> to force all nodes to reload the nodes file.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 5. Use <code>ctdb status</code> on all nodes and verify that the deleted nodes are no longer listed.</dd></dl>
+<dd> 5. Use <code>ctdb status</code> on all nodes and verify that the deleted nodes are no longer listed.</dd></dl>
 <h3>reloadips [<i>PNN-LIST</i>]</h3>
 <p> This command reloads the public addresses configuration file on the specified nodes. When it completes addresses will be reconfigured and reassigned across the cluster as necessary.</p>
 <h3>getdbmap</h3>
@@ -584,8 +535,7 @@ DB Statistics: locking.tdb
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
 # ctdb getdbmap
 Number of databases:10
@@ -625,8 +575,7 @@ dbid:0xb775fff6 name:secrets.tdb path:/var/lib/ctdb/persistent/secrets.tdb.0 PER
 <h3>killtcp</h3>
 <p> Read a list of TCP connections, one per line, from standard input and terminate each connection. A connection is specified as: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         <i>SRC-IPADDR</i>:<i>SRC-PORT</i> <i>DST-IPADDR</i>:<i>DST-PORT</i>
 </pre>
@@ -648,8 +597,7 @@ dbid:0xb775fff6 name:secrets.tdb path:/var/lib/ctdb/persistent/secrets.tdb.0 PER
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
 # ctdb runstate
 RUNNING
@@ -669,24 +617,19 @@ RUNNING
 <h3>OPTIONS</h3>
 <p> &#8211;print-emptyrecords</p>
 <dl>
-<dt>
-</dt><dd> This enables printing of empty records when dumping databases with the catdb, cattbd and dumpdbbackup commands. Records with empty data segment are considered deleted by ctdb and cleaned by the vacuuming mechanism, so this switch can come in handy for debugging the vacuuming behaviour.</dd></dl>
+<dd> This enables printing of empty records when dumping databases with the catdb, cattbd and dumpdbbackup commands. Records with empty data segment are considered deleted by ctdb and cleaned by the vacuuming mechanism, so this switch can come in handy for debugging the vacuuming behaviour.</dd></dl>
 <p> &#8211;print-datasize</p>
 <dl>
-<dt>
-</dt><dd> This lets database dumps (catdb, cattdb, dumpdbbackup) print the size of the record data instead of dumping the data contents.</dd></dl>
+<dd> This lets database dumps (catdb, cattdb, dumpdbbackup) print the size of the record data instead of dumping the data contents.</dd></dl>
 <p> &#8211;print-lmaster</p>
 <dl>
-<dt>
-</dt><dd> This lets catdb print the lmaster for each record.</dd></dl>
+<dd> This lets catdb print the lmaster for each record.</dd></dl>
 <p> &#8211;print-hash</p>
 <dl>
-<dt>
-</dt><dd> This lets database dumps (catdb, cattdb, dumpdbbackup) print the hash for each record.</dd></dl>
+<dd> This lets database dumps (catdb, cattdb, dumpdbbackup) print the hash for each record.</dd></dl>
 <p> &#8211;print-recordflags</p>
 <dl>
-<dt>
-</dt><dd> This lets catdb and dumpdbbackup print the record flags for each record. Note that cattdb always prints the flags.</dd></dl>
+<dd> This lets catdb and dumpdbbackup print the record flags for each record. Note that cattdb always prints the flags.</dd></dl>
 <h3>process-exists <i>PID</i></h3>
 <p> This command checks if a specific process exists on the CTDB host. This is mainly used by Samba to check if remote instances of samba are still running or not.</p>
 <h3>getdbstatus <i>DB</i></h3>
@@ -694,8 +637,7 @@ RUNNING
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
 # ctdb getdbstatus test.tdb.0
 dbid: 0x122224da
@@ -757,8 +699,7 @@ HEALTH: NO-HEALTHY-NODES - ERROR - Backup of corrupted TDB in '/var/lib/ctdb/per
 <p>  <code>Example</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
 # ctdb check_srvids 1 2 3 14765
 Server id 0:1 does not exist

@@ -4,6 +4,7 @@ name: "stdstudent_t_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstudent_t_distributionreset/"
+description: "std::student_t_distribution<RealType>::reset - std::student_t_distribution<RealType>::reset"
 ---
 
 std::student_t_distribution&lt;RealType&gt;::reset - std::student_t_distribution&lt;RealType&gt;::reset

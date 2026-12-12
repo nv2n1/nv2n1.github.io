@@ -9,48 +9,47 @@ description: "dotlock.mailutils – lock mail spool files."
 
 <p>dotlock.mailutils &#8211; lock mail spool files. </p>
 <h2>Synopsis</h2>
-<p><code>dotlock.mailutils</code> [<i>,OPTION/</i>&#8230;] <i>,FILE/</i></p>
+<p><code>dotlock.mailutils</code> [<i>OPTION</i>&#8230;] <i>FILE</i></p>
 <h2>Description</h2>
 <p>GNU dotlock <code>&#8212;</code> lock mail spool files.</p>
 <dl>
-<dt><code>-d</code>, <code>&#8211;[no-]debug</code></dt>
+<dt><code>-d</code>, <code>--[no-]debug</code></dt>
 <dd>print details of failure reasons to stderr</dd>
-<dt><code>-f</code>, <code>&#8211;force</code>[=<i>,MINUTES/</i>]</dt>
+<dt><code>-f</code>, <code>--force</code>[=<i>MINUTES</i>]</dt>
 <dd>forcibly break an existing lock older than a certain time</dd>
-<dt><code>-r</code>, <code>&#8211;retry</code>[=<i>,RETRIES/</i>]</dt>
+<dt><code>-r</code>, <code>--retry</code>[=<i>RETRIES</i>]</dt>
 <dd>retry the lock a few times</dd>
-<dt><code>-u</code>, <code>&#8211;[no-]unlock</code></dt>
+<dt><code>-u</code>, <code>--[no-]unlock</code></dt>
 <dd>unlock</dd>
 <dd>Global debugging settings</dd>
-<dt><code>&#8211;debug-level</code>=<i>,LEVEL/</i></dt>
+<dt><code>--debug-level</code>=<i>LEVEL</i></dt>
 <dd>set Mailutils debugging level</dd>
-<dt> <code>&#8211;[no-]debug-line-info</code> show source info with debugging messages</dt>
-<dd>
-</dd><dd>Configuration handling</dd>
-<dt><code>&#8211;config-file</code>=<i>,FILE/</i></dt>
-<dd>load this configuration file; implies <code>&#8211;no-config</code></dd>
-<dt><code>&#8211;config-lint</code></dt>
+<dt> <code>--[no-]debug-line-info</code> show source info with debugging messages</dt>
+<dd>Configuration handling</dd>
+<dt><code>--config-file</code>=<i>FILE</i></dt>
+<dd>load this configuration file; implies <code>--no-config</code></dd>
+<dt><code>--config-lint</code></dt>
 <dd>check configuration file syntax and exit</dd>
-<dt><code>&#8211;config-verbose</code></dt>
+<dt><code>--config-verbose</code></dt>
 <dd>verbosely log parsing of the configuration files</dd>
-<dt><code>&#8211;no-config</code></dt>
+<dt><code>--no-config</code></dt>
 <dd>do not load site and user configuration files</dd>
-<dt><code>&#8211;no-site-config</code></dt>
+<dt><code>--no-site-config</code></dt>
 <dd>do not load site-wide configuration file</dd>
-<dt><code>&#8211;no-user-config</code></dt>
+<dt><code>--no-user-config</code></dt>
 <dd>do not load user configuration file</dd>
-<dt><code>&#8211;set</code>=<i>,PARAM=VALUE/</i></dt>
+<dt><code>--set</code>=<i>PARAM=VALUE</i></dt>
 <dd>set configuration parameter</dd>
 <dd>Informational options</dd>
-<dt><code>&#8211;config-help</code></dt>
+<dt><code>--config-help</code></dt>
 <dd>show configuration file summary</dd>
-<dt><code>&#8211;show-config-options</code></dt>
+<dt><code>--show-config-options</code></dt>
 <dd>show compilation options</dd>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd>give this help list</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd>give a short usage message</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print program version</dd></dl>
 <p> Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options. </p>
 <p> Returns 0 on success, 3 if locking the file fails because it&#8217;s already locked, and 1 if some other kind of error occurred.</p>

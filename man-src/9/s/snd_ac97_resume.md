@@ -4,6 +4,7 @@ name: "snd_ac97_resume"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ac97_resume/"
+description: "snd_ac97_resume - General resume function for AC97 codec"
 ---
 
 snd_ac97_resume - General resume function for AC97 codec
@@ -15,7 +16,7 @@ snd_ac97_resume - General resume function for AC97 codec
 <h2>Arguments</h2>
 
 <i>ac97</i>
-<dl><dd></dd><dd>the ac97 instance</dd></dl>
+<dl><dd>the ac97 instance</dd></dl>
 
 <h2>Description</h2>
 

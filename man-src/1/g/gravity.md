@@ -9,7 +9,7 @@ description: "Gravity — compute the earth's gravity field"
 
 <p>Gravity &#8212; compute the earth&#8217;s gravity field </p>
 <h2>Synopsis</h2>
-<p><code>Gravity</code> [ <code>-n</code> <i>name</i> ] [ <code>-d</code> <i>dir</i> ] [ <code>-G</code> | <code>-D</code> | <code>-A</code> | <code>-H</code> ] [ <code>-c</code> <i>lat</i> <i>h</i> ] [ <code>-p</code> <i>prec</i> ] [ <code>-v</code> ] [ <code>&#8211;comment-delimiter</code> <i>commentdelim</i> ] [ <code>&#8211;version</code> | <code>-h</code> | <code>&#8211;help</code> ] [ <code>&#8211;input-file</code> <i>infile</i> | <code>&#8211;input-string</code> <i>instring</i> ] [ <code>&#8211;line-separator</code> <i>linesep</i> ] [ <code>&#8211;output-file</code> <i>outfile</i> ]</p>
+<p><code>Gravity</code> [ <code>-n</code> <i>name</i> ] [ <code>-d</code> <i>dir</i> ] [ <code>-G</code> | <code>-D</code> | <code>-A</code> | <code>-H</code> ] [ <code>-c</code> <i>lat</i> <i>h</i> ] [ <code>-p</code> <i>prec</i> ] [ <code>-v</code> ] [ <code>--comment-delimiter</code> <i>commentdelim</i> ] [ <code>--version</code> | <code>-h</code> | <code>--help</code> ] [ <code>--input-file</code> <i>infile</i> | <code>--input-string</code> <i>instring</i> ] [ <code>--line-separator</code> <i>linesep</i> ] [ <code>--output-file</code> <i>outfile</i> ]</p>
 <h2>Description</h2>
 <p><code>Gravity</code> reads in positions on standard input and prints out the gravitational field on standard output. </p>
 <p> The input line is of the form <i>lat</i> <i>lon</i> <i>h</i>. <i>lat</i> and <i>lon</i> are the latitude and longitude expressed as decimal degrees or degrees, minutes, and seconds; see <i><a href="/docs/linux/man/1-geoconvert/">GeoConvert</a></i>(1) for details. <i>h</i> is the height above the ellipsoid in meters; this quantity is optional and defaults to 0. Alternatively, the gravity field can be computed at various points on a circle of latitude (constant <i>lat</i> and <i>h</i>) via the <code>-c</code> option; in this case only the longitude should be given on the input lines. The quantities printed out are governed by the <code>-G</code> (default), <code>-D</code>, <code>-A</code>, or <code>-H</code> options. </p>
@@ -34,21 +34,21 @@ description: "Gravity — compute the earth's gravity field"
 <dd>set the output precision to <i>prec</i>. By default <i>prec</i> is 5 for acceleration due to gravity, 3 for the gravity disturbance and anomaly, and 4 for the geoid height.</dd>
 <dt><code>-v</code></dt>
 <dd>print information about the gravity model on standard error before processing the input.</dd>
-<dt><code>&#8211;comment-delimiter</code></dt>
+<dt><code>--comment-delimiter</code></dt>
 <dd>set the comment delimiter to <i>commentdelim</i> (e.g., &#8220;#&#8221; or &#8220;//&#8221;). If set, the input lines will be scanned for this delimiter and, if found, the delimiter and the rest of the line will be removed prior to processing and subsequently appended to the output line (separated by a space).</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>print version and exit.</dd>
 <dt><code>-h</code></dt>
 <dd>print usage, the default gravity path and name, and exit.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>print full documentation and exit.</dd>
-<dt><code>&#8211;input-file</code></dt>
+<dt><code>--input-file</code></dt>
 <dd>read input from the file <i>infile</i> instead of from standard input; a file name of &#8220;-&#8221; stands for standard input.</dd>
-<dt><code>&#8211;input-string</code></dt>
+<dt><code>--input-string</code></dt>
 <dd>read input from the string <i>instring</i> instead of from standard input. All occurrences of the line separator character (default is a semicolon) in <i>instring</i> are converted to newlines before the reading begins.</dd>
-<dt><code>&#8211;line-separator</code></dt>
+<dt><code>--line-separator</code></dt>
 <dd>set the line separator character to <i>linesep</i>. By default this is a semicolon.</dd>
-<dt><code>&#8211;output-file</code></dt>
+<dt><code>--output-file</code></dt>
 <dd>write output to the file <i>outfile</i> instead of to standard output; a file name of &#8220;-&#8221; stands for standard output.</dd></dl>
 <h2>Models</h2>
 <p><code>Gravity</code> computes the gravity field using one of the following models </p>

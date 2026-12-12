@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-cyrus-master/"
 description: "cyrus-master – cyrus-master Cyrus process"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>cyrus-master &#8211; cyrus-master Cyrus process</p>
 <h2>Synopsis</h2>
@@ -45,6 +45,6 @@ description: "cyrus-master – cyrus-master Cyrus process"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/cyrus.conf, /etc/imapd.conf, /var/run/cyrus-master.pid</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-cyrus-conf/">cyrus.conf</a>(5)</code>, <code><a href="/docs/linux/man/5-imapd-conf/">imapd.conf</a>(5)</code>, <code>imapd(8)</code>, <code>pop3d(8)</code>, <code><a href="/docs/linux/man/8-lmtpd/">lmtpd</a>(8)</code>, <code><a href="/docs/linux/man/8-timsieved/">timsieved</a>(8)</code>, <code><a href="/docs/linux/man/8-idled/">idled</a>(8)</code> </p>

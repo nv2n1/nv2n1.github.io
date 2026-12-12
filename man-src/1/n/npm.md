@@ -11,8 +11,7 @@ description: "npm – javascript package manager"
 <p> <code>npm</code> &#8211; javascript package manager </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm &lt;command&gt; [args]
 </pre>
@@ -44,7 +43,7 @@ npm &lt;command&gt; [args]
 <dd> local mode: npm installs packages into the current project directory, which defaults to the current working directory. Packages are installed to <code>./node_modules</code>, and bins are installed to <code>./node_modules/.bin</code>. </dd>
 </dl>
 </dl>
-<p> Local mode is the default. Use <code>-g</code> or <code>&#8211;global</code> on any command to operate in global mode instead.</p>
+<p> Local mode is the default. Use <code>-g</code> or <code>--global</code> on any command to operate in global mode instead.</p>
 <h3>Developer Usage</h3>
 <p> If you&#8217;re using npm to develop and publish your code, check out the following help topics:</p>
 <dl>
@@ -66,7 +65,7 @@ npm &lt;command&gt; [args]
 <dl>
 <dl>
 <dt>&bull;</dt>
-<dd> Command line switches: Set a config with <code>&#8211;key val</code>. All keys take a value, even if they are booleans (the config parser doesn&#8217;t know what the options are at the time of parsing). If no value is provided, then the option is set to boolean <code>true</code>.</dd>
+<dd> Command line switches: Set a config with <code>--key val</code>. All keys take a value, even if they are booleans (the config parser doesn&#8217;t know what the options are at the time of parsing). If no value is provided, then the option is set to boolean <code>true</code>.</dd>
 <dt>&bull;</dt>
 <dd> Environment Variables: Set any config by prefixing the name in an environment variable with <code>npm_config_</code>. For example, <code>export npm_config_key=val</code>.</dd>
 <dt>&bull;</dt>

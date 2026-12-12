@@ -16,24 +16,24 @@ This exception is thrown by std::chrono::time_zone::to_sys and functions that ca
 &nbsp;std-chrono-nonexistent local time-inheritance.svg<br/>
 Inheritance diagram </p>
 <h2>Member functions</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs the exception object<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs the exception object<br/>
 constructor <i>(public member function)</i> </p>
 <p>&nbsp;std::chrono::nonexistent_local_time::nonexistent_local_time </p>
 <p>template&lt; class Duration &gt;<br/>
 nonexistent_local_time(const std::chrono::local_time&lt;Duration&gt;&amp; tp,<br/>
 const std::chrono::local_info&amp; i); </p>
 <p>Constructs the exception object. The explanatory string returned by what() is equivalent to that produced by os.str() after the following code: </p>
-<p>&nbsp;<wbr>&nbsp;std::ostringstream os;<br/>
-&nbsp;<wbr>&nbsp;os &lt;&lt; tp &lt;&lt; &quot; is in a gap between
+<p>&nbsp;&nbsp;std::ostringstream os;<br/>
+&nbsp;&nbsp;os &lt;&lt; tp &lt;&lt; &quot; is in a gap between
 &quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&lt;&lt; std::chrono::local_seconds(i.first.end.time_since_epoch()) + i.first.offset<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&lt;&lt; &#8216; &#8216; &lt;&lt; i.first.abbrev &lt;&lt; &quot; and
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;&lt; std::chrono::local_seconds(i.first.end.time_since_epoch()) + i.first.offset<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;&lt; &#8216; &#8216; &lt;&lt; i.first.abbrev &lt;&lt; &quot; and
 &quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&lt;&lt; std::chrono::local_seconds(i.second.begin.time_since_epoch()) + i.second.offset<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&lt;&lt; &#8216; &#8216; &lt;&lt; i.second.abbrev<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&lt;&lt; &quot; which are both equivalent to
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;&lt; std::chrono::local_seconds(i.second.begin.time_since_epoch()) + i.second.offset<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;&lt; &#8216; &#8216; &lt;&lt; i.second.abbrev<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;&lt; &quot; which are both equivalent to
 &quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&lt;&lt; i.first.end &lt;&lt; &quot; UTC&quot;; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;&lt; i.first.end &lt;&lt; &quot; UTC&quot;; </p>
 <p>Because copying a standard library class derived from std::exception is not permitted to throw exceptions, this message is typically stored internally as a separately-allocated reference-counted string.<br/>
 The behavior is undefined if i.result != std::chrono::local_info::nonexistent.</p>
 <h2>Parameters</h2>
@@ -44,8 +44,8 @@ i &#8211; a std::chrono::local_info describing the result of the conversion atte
 <p>Inherited from std::exception</p>
 <h2>Member functions</h2>
 <p>destructor destroys the exception object<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual public member function of std::exception)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual public member function of std::exception)</i><br/>
 <code>[virtual]</code> </p>
 <p>what returns an explanatory string<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual public member function of std::exception)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual public member function of std::exception)</i><br/>
 <code>[virtual]</code></p>

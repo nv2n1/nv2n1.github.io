@@ -36,94 +36,94 @@ description: "g_hbond – computes and analyzes hydrogen bonds"
 <p> Note: options <code> -ac</code>, <code> -life</code>, <code> -hbn</code> and <code> -hbm</code> require an amount of memory proportional to the total numbers of donors times the total number of acceptors in the selected group(s).</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> traj.xtc</i> <code>Input</code><br/>
-&nbsp;<wbr>Trajectory: xtc trr trj gro g96 pdb cpt&nbsp;<wbr> </p>
+&nbsp;Trajectory: xtc trr trj gro g96 pdb cpt&nbsp; </p>
 <p> <code>-s</code><i> topol.tpr</i> <code>Input</code><br/>
-&nbsp;<wbr>Run input file: tpr tpb tpa&nbsp;<wbr> </p>
+&nbsp;Run input file: tpr tpb tpa&nbsp; </p>
 <p> <code>-n</code><i> index.ndx</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Index file&nbsp;<wbr> </p>
+&nbsp;Index file&nbsp; </p>
 <p> <code>-num</code><i> hbnum.xvg</i> <code>Output</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-g</code><i> hbond.log</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Log file&nbsp;<wbr> </p>
+&nbsp;Log file&nbsp; </p>
 <p> <code>-ac</code><i> hbac.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-dist</code><i> hbdist.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-ang</code><i> hbang.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-hx</code><i> hbhelix.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-hbn</code><i> hbond.ndx</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Index file&nbsp;<wbr> </p>
+&nbsp;Index file&nbsp; </p>
 <p> <code>-hbm</code><i> hbmap.xpm</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>X PixMap compatible matrix file&nbsp;<wbr> </p>
+&nbsp;X PixMap compatible matrix file&nbsp; </p>
 <p> <code>-don</code><i> donor.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-dan</code><i> danum.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-life</code><i> hblife.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-nhbdist</code><i> nhbdist.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-b</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>First frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;First frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-e</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Last frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;Last frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-dt</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Only use frame when t MOD dt&nbsp;<wbr>=&nbsp;<wbr>first time&nbsp;<wbr>(ps) </p>
+&nbsp;Only use frame when t MOD dt&nbsp;=&nbsp;first time&nbsp;(ps) </p>
 <p> <code>-[no]xvgr</code><i>yes </i><br/>
-&nbsp;<wbr>Add specific codes&nbsp;<wbr>(legends etc.)&nbsp;<wbr>in the output xvg files for the xmgrace program </p>
+&nbsp;Add specific codes&nbsp;(legends etc.)&nbsp;in the output xvg files for the xmgrace program </p>
 <p> <code>-[no]ins</code><i>no </i><br/>
-&nbsp;<wbr>Analyze solvent insertion </p>
+&nbsp;Analyze solvent insertion </p>
 <p> <code>-a</code><i> real</i><code> 30 </code><br/>
-&nbsp;<wbr>Cutoff angle&nbsp;<wbr>(degrees, Acceptor &#8211; Donor &#8211; Hydrogen) </p>
+&nbsp;Cutoff angle&nbsp;(degrees, Acceptor &#8211; Donor &#8211; Hydrogen) </p>
 <p> <code>-r</code><i> real</i><code> 0.35 </code><br/>
-&nbsp;<wbr>Cutoff radius&nbsp;<wbr>(nm, X &#8211; Acceptor, see next option) </p>
+&nbsp;Cutoff radius&nbsp;(nm, X &#8211; Acceptor, see next option) </p>
 <p> <code>-[no]da</code><i>yes </i><br/>
-&nbsp;<wbr>Use distance Donor-Acceptor&nbsp;<wbr>(if TRUE)&nbsp;<wbr>or Hydrogen-Acceptor&nbsp;<wbr>(FALSE) </p>
+&nbsp;Use distance Donor-Acceptor&nbsp;(if TRUE)&nbsp;or Hydrogen-Acceptor&nbsp;(FALSE) </p>
 <p> <code>-r2</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Second cutoff radius. Mainly useful with -contact and -ac </p>
+&nbsp;Second cutoff radius. Mainly useful with -contact and -ac </p>
 <p> <code>-abin</code><i> real</i><code> 1 </code><br/>
-&nbsp;<wbr>Binwidth angle distribution&nbsp;<wbr>(degrees) </p>
+&nbsp;Binwidth angle distribution&nbsp;(degrees) </p>
 <p> <code>-rbin</code><i> real</i><code> 0.005 </code><br/>
-&nbsp;<wbr>Binwidth distance distribution&nbsp;<wbr>(nm) </p>
+&nbsp;Binwidth distance distribution&nbsp;(nm) </p>
 <p> <code>-[no]nitacc</code><i>yes </i><br/>
-&nbsp;<wbr>Regard nitrogen atoms as acceptors </p>
+&nbsp;Regard nitrogen atoms as acceptors </p>
 <p> <code>-[no]contact</code><i>no </i><br/>
-&nbsp;<wbr>Do not look for hydrogen bonds, but merely for contacts within the cut-off distance </p>
+&nbsp;Do not look for hydrogen bonds, but merely for contacts within the cut-off distance </p>
 <p> <code>-shell</code><i> real</i><code> -1 </code><br/>
-&nbsp;<wbr>when&nbsp;<wbr>&nbsp;<wbr>0, only calculate hydrogen bonds within&nbsp;<wbr>&nbsp;<wbr>nm shell around one particle </p>
+&nbsp;when&nbsp;&nbsp;0, only calculate hydrogen bonds within&nbsp;&nbsp;nm shell around one particle </p>
 <p> <code>-fitstart</code><i> real</i><code> 1 </code><br/>
-&nbsp;<wbr>Time&nbsp;<wbr>(ps)&nbsp;<wbr>from which to start fitting the correlation functions in order to obtain the forward and backward rate constants for HB breaking and formation </p>
+&nbsp;Time&nbsp;(ps)&nbsp;from which to start fitting the correlation functions in order to obtain the forward and backward rate constants for HB breaking and formation </p>
 <p> <code>-temp</code><i> real</i><code> 298.15</code><br/>
-&nbsp;<wbr>Temperature&nbsp;<wbr>(K)&nbsp;<wbr>for computing the Gibbs energy corresponding to HB breaking and reforming </p>
+&nbsp;Temperature&nbsp;(K)&nbsp;for computing the Gibbs energy corresponding to HB breaking and reforming </p>
 <p> <code>-smooth</code><i> real</i><code> -1 </code><br/>
-&nbsp;<wbr>If&nbsp;<wbr>=&nbsp;<wbr>0, the tail of the ACF will be smoothed by fitting it to an exponential function: y&nbsp;<wbr>=&nbsp;<wbr>A exp(-x/tau) </p>
+&nbsp;If&nbsp;=&nbsp;0, the tail of the ACF will be smoothed by fitting it to an exponential function: y&nbsp;=&nbsp;A exp(-x/tau) </p>
 <p> <code>-dump</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>Dump the first N hydrogen bond ACFs in a single xvg file for debugging </p>
+&nbsp;Dump the first N hydrogen bond ACFs in a single xvg file for debugging </p>
 <p> <code>-max_hb</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Theoretical maximum number of hydrogen bonds used for normalizing HB autocorrelation function. Can be useful in case the program estimates it wrongly </p>
+&nbsp;Theoretical maximum number of hydrogen bonds used for normalizing HB autocorrelation function. Can be useful in case the program estimates it wrongly </p>
 <p> <code>-[no]merge</code><i>yes </i><br/>
-&nbsp;<wbr>H-bonds between the same donor and acceptor, but with different hydrogen are treated as a single H-bond. Mainly important for the ACF. </p>
+&nbsp;H-bonds between the same donor and acceptor, but with different hydrogen are treated as a single H-bond. Mainly important for the ACF. </p>
 <p> <code>-acflen</code><i> int</i><code> -1</code><br/>
-&nbsp;<wbr>Length of the ACF, default is half the number of frames </p>
+&nbsp;Length of the ACF, default is half the number of frames </p>
 <p> <code>-[no]normalize</code><i>yes </i><br/>
-&nbsp;<wbr>Normalize ACF </p>
+&nbsp;Normalize ACF </p>
 <p> <code>-P</code><i> enum</i><code> 0</code><br/>
-&nbsp;<wbr>Order of Legendre polynomial for ACF&nbsp;<wbr>(0 indicates none):&nbsp;<wbr><code>&nbsp;<wbr>0</code>,&nbsp;<wbr><code>&nbsp;<wbr>1</code>,&nbsp;<wbr><code>&nbsp;<wbr>2</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>3</code> </p>
+&nbsp;Order of Legendre polynomial for ACF&nbsp;(0 indicates none):&nbsp;<code>&nbsp;0</code>,&nbsp;<code>&nbsp;1</code>,&nbsp;<code>&nbsp;2</code>&nbsp;or&nbsp;<code>&nbsp;3</code> </p>
 <p> <code>-fitfn</code><i> enum</i><code> none</code><br/>
-&nbsp;<wbr>Fit function:&nbsp;<wbr><code>&nbsp;<wbr>none</code>,&nbsp;<wbr><code>&nbsp;<wbr>exp</code>,&nbsp;<wbr><code>&nbsp;<wbr>aexp</code>,&nbsp;<wbr><code>&nbsp;<wbr>exp_exp</code>,&nbsp;<wbr><code>&nbsp;<wbr>vac</code>,&nbsp;<wbr><code>&nbsp;<wbr>exp5</code>,&nbsp;<wbr><code>&nbsp;<wbr>exp7</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>exp9</code> </p>
+&nbsp;Fit function:&nbsp;<code>&nbsp;none</code>,&nbsp;<code>&nbsp;exp</code>,&nbsp;<code>&nbsp;aexp</code>,&nbsp;<code>&nbsp;exp_exp</code>,&nbsp;<code>&nbsp;vac</code>,&nbsp;<code>&nbsp;exp5</code>,&nbsp;<code>&nbsp;exp7</code>&nbsp;or&nbsp;<code>&nbsp;exp9</code> </p>
 <p> <code>-ncskip</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>Skip N points in the output file of correlation functions </p>
+&nbsp;Skip N points in the output file of correlation functions </p>
 <p> <code>-beginfit</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Time where to begin the exponential fit of the correlation function </p>
+&nbsp;Time where to begin the exponential fit of the correlation function </p>
 <p> <code>-endfit</code><i> real</i><code> -1 </code><br/>
-&nbsp;<wbr>Time where to end the exponential fit of the correlation function, -1 is till the end </p>
+&nbsp;Time where to end the exponential fit of the correlation function, -1 is till the end </p>
 <h2>KNOWN PROBLEMS</h2>
 <p> &#8211; The option <code> -sel</code> that used to work on selected hbonds is out of order, and therefore not available for the time being. </p>
 <h2>SEE ALSO</h2>

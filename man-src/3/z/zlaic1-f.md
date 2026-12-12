@@ -38,7 +38,7 @@ description: "zlaic1.f –"
  diag(sest*sest, 0) + [alpha gamma] * [ conjg(alpha) ]
  [ conjg(gamma) ]
  where alpha = x**H * w.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOB</i> </dd>
@@ -69,7 +69,7 @@ description: "zlaic1.f –"
 <p><i>C</i> </p>
 <pre> C is COMPLEX*16
  Cosine needed in forming xhat.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

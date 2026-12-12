@@ -4,6 +4,7 @@ name: "snd_pcm_hw_rule_add"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_hw_rule_add/"
+description: "snd_pcm_hw_rule_add - add the hw-constraint rule"
 ---
 
 snd_pcm_hw_rule_add - add the hw-constraint rule
@@ -15,7 +16,7 @@ snd_pcm_hw_rule_add - add the hw-constraint rule
 <h2>Arguments</h2>
 
 <i>runtime</i>
-<dl><dd></dd><dd>the pcm runtime instance</dd></dl>
+<dl><dd>the pcm runtime instance</dd></dl>
  
 
  <i>cond</i>

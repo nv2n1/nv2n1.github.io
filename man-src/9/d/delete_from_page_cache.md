@@ -4,6 +4,7 @@ name: "delete_from_page_cache"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-delete_from_page_cache/"
+description: "delete_from_page_cache - delete page from page cache"
 ---
 
 delete_from_page_cache - delete page from page cache
@@ -15,7 +16,7 @@ delete_from_page_cache - delete page from page cache
 <h2>Arguments</h2>
 
 <i>page</i>
-<dl><dd></dd><dd>the page which the kernel is trying to remove from page cache</dd></dl>
+<dl><dd>the page which the kernel is trying to remove from page cache</dd></dl>
 
 <h2>Description</h2>
 

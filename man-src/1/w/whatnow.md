@@ -91,7 +91,7 @@ description: "whatnow – prompting front-end for sending messages"
 <p> <i><a href="/docs/linux/man/1-send/">send</a></i>(1), <i><a href="/docs/linux/man/1-whom/">whom</a></i>(1)</p>
 <h2>DEFAULTS</h2>
 <pre>
-`<code>-prompt</code>' defaults to ``What Now?&nbsp;<wbr>''
+`<code>-prompt</code>' defaults to ``What Now?&nbsp;''
 </pre>
 <h2>BUGS</h2>
 <p> If the initial edit fails, <code>whatnow</code> deletes your draft (by renaming it with a site-dependent prefix (usually a comma); failure of a later edit preserves the draft. </p>

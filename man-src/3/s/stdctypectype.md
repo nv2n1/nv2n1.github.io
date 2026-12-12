@@ -4,6 +4,7 @@ name: "stdctypectype"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdctypectype/"
+description: "std::ctype<char>::~ctype - std::ctype<char>::~ctype"
 ---
 
 std::ctype&lt;char&gt;::~ctype - std::ctype&lt;char&gt;::~ctype

@@ -4,6 +4,7 @@ name: "ncl_spps_converters"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_spps_converters/"
+description: "spps_converters - A set of functions, each of which transforms a coordinate from one of the NCAR Graphics coordinate systems to another. The complete list..."
 ---
 
 spps_converters - A set of functions, each of which transforms a coordinate from one of the NCAR Graphics coordinate systems to another. The complete list of functions is as follows: CFUX, CFUY, CMFX, CMFY, CMUX, CMUY, CPFX, CPFY, CPUX, CPUY, CUFX, CUFY, KFMX, KFMY, KFPX, KFPY, KMPX, KMPY, KPMX, KPMY, KUMX, KUMY, KUPX, and KUPY.

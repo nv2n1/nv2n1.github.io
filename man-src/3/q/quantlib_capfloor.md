@@ -43,8 +43,7 @@ description: "QuantLib::CapFloor – Base class for cap-like instruments."
 <p>Base class for cap-like instruments. </p>
 <p> <code>Tests</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>the correctness of the returned value is tested by checking that the price of a cap (resp. floor) decreases (resp. increases) with the strike rate.</dd>
 <dt>*</dt>

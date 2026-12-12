@@ -13,8 +13,7 @@ description: "irq_chip_set_affinity_parent – Set affinity on the parent interr
 <h2>Arguments</h2>
 <p><i>data</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to interrupt specific data</dd></dl>
+<dd>Pointer to interrupt specific data</dd></dl>
 <p> <i>dest</i></p>
 <dl>
 <dd>The affinity mask to set</dd></dl>

@@ -4,6 +4,7 @@ name: "testlintianconfigfile"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-testlintianconfigfile/"
+description: "Test::Lintian::ConfigFile -- generic helper routines for colon-delimited configuration files"
 ---
 
 Test::Lintian::ConfigFile -- generic helper routines for colon-delimited configuration files 

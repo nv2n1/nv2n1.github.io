@@ -16,26 +16,25 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <p> It reports two classes of problems, errors and warnings. Errors must be fixed before the cluster will work properly. However, it is left up to the administrator to decide if the warnings should also be fixed.</p>
 <h2>Options</h2>
 <dl>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd>This text</dd>
-<dt>-$, <code>&#8211;version</code></dt>
+<dt>-$, <code>--version</code></dt>
 <dd>Version information</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd>Increase debug output</dd></dl>
 <h3>Data sources:</h3>
 <dl>
-<dt><code>-L</code>, <code>&#8211;live-check</code></dt>
+<dt><code>-L</code>, <code>--live-check</code></dt>
 <dd>Check the configuration used by the running cluster</dd>
-<dt><code>-x</code>, <code>&#8211;xml-file</code>=<i>value</i></dt>
+<dt><code>-x</code>, <code>--xml-file</code>=<i>value</i></dt>
 <dd>Check the configuration in the named file</dd>
-<dt><code>-X</code>, <code>&#8211;xml-text</code>=<i>value</i></dt>
+<dt><code>-X</code>, <code>--xml-text</code>=<i>value</i></dt>
 <dd>Check the configuration in the supplied string</dd>
-<dt> <code>-p</code>, <code>&#8211;xml-pipe</code> Check the configuration piped in via stdin</dt></dl>
+<dt> <code>-p</code>, <code>--xml-pipe</code> Check the configuration piped in via stdin</dt></dl>
 <h3>Additional Options:</h3>
 <dl>
-<dt><code>-S</code>, <code>&#8211;save-xml</code>=<i>value</i></dt>
-<dd>
-</dd><dd>Save the verified XML to the named file. Most useful with <code>-L</code></dd></dl>
+<dt><code>-S</code>, <code>--save-xml</code>=<i>value</i></dt>
+<dd>Save the verified XML to the named file. Most useful with <code>-L</code></dd></dl>
 <h2>Examples</h2>
 <p>Check the consistency of the configuration in the running cluster:</p>
 <dl>

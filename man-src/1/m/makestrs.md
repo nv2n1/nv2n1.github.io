@@ -23,65 +23,45 @@ description: "makestrs – makes string table C source and header(s)"
 <h2>SYNTAX</h2>
 <p> The syntax for string-list file is (items in square brackets are optional):</p>
 <dl>
-<dt>
-</dt><dd> #prefix &lt;text&gt;</dd></dl>
+<dd> #prefix &lt;text&gt;</dd></dl>
 <dl>
-<dt>
-</dt><dd> #feature &lt;text&gt;</dd></dl>
+<dd> #feature &lt;text&gt;</dd></dl>
 <dl>
-<dt>
-</dt><dd> #externref &lt;text&gt;</dd></dl>
+<dd> #externref &lt;text&gt;</dd></dl>
 <dl>
-<dt>
-</dt><dd> #externdef [&lt;text&gt;]</dd></dl>
+<dd> #externdef [&lt;text&gt;]</dd></dl>
 <dl>
-<dt>
-</dt><dd> [#ctempl &lt;text&gt;]</dd></dl>
+<dd> [#ctempl &lt;text&gt;]</dd></dl>
 <dl>
-<dt>
-</dt><dd> #file &lt;filename&gt;</dd></dl>
+<dd> #file &lt;filename&gt;</dd></dl>
 <dl>
-<dt>
-</dt><dd> #table &lt;tablename&gt;</dd></dl>
+<dd> #table &lt;tablename&gt;</dd></dl>
 <dl>
-<dt>
-</dt><dd> [#htempl]</dd></dl>
+<dd> [#htempl]</dd></dl>
 <dl>
-<dt>
-</dt><dd> &lt;text&gt;</dd></dl>
+<dd> &lt;text&gt;</dd></dl>
 <dl>
-<dt>
-</dt><dd> &#8230;</dd></dl>
+<dd> &#8230;</dd></dl>
 <dl>
-<dt>
-</dt><dd> &lt;text&gt;</dd></dl>
+<dd> &lt;text&gt;</dd></dl>
 <dl>
-<dt>
-</dt><dd> [#table &lt;tablename&gt;</dd></dl>
+<dd> [#table &lt;tablename&gt;</dd></dl>
 <dl>
-<dt>
-</dt><dd> &lt;text&gt;</dd></dl>
+<dd> &lt;text&gt;</dd></dl>
 <dl>
-<dt>
-</dt><dd> &#8230;</dd></dl>
+<dd> &#8230;</dd></dl>
 <dl>
-<dt>
-</dt><dd> &lt;text&gt;</dd></dl>
+<dd> &lt;text&gt;</dd></dl>
 <dl>
-<dt>
-</dt><dd> &#8230;</dd></dl>
+<dd> &#8230;</dd></dl>
 <dl>
-<dt>
-</dt><dd> #table &lt;tablename&gt;</dd></dl>
+<dd> #table &lt;tablename&gt;</dd></dl>
 <dl>
-<dt>
-</dt><dd> &#8230;]</dd></dl>
+<dd> &#8230;]</dd></dl>
 <dl>
-<dt>
-</dt><dd> [#file &lt;filename&gt;</dd></dl>
+<dd> [#file &lt;filename&gt;</dd></dl>
 <dl>
-<dt>
-</dt><dd> &#8230;]</dd></dl>
+<dd> &#8230;]</dd></dl>
 <p> In words you may have one or more #file directives. Each #file may have one or more #table directives. </p>
 <p> The #prefix directive determines the string that makestr will prefix to each definition. </p>
 <p> The #feature directive determines the string that makestr will use for the feature-test macro, e.g. X[TM]STRINGDEFINES. </p>

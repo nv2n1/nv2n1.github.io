@@ -21,11 +21,11 @@ cgi_to_db[-duU][-e EmptyValue][cgi - files...]
 <p> This program requires temporary storage equal to the size of the data (so that it can handle the case of different entries having different headers).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-u</code> or <code>&#8211;unescape</code></dt>
+<dt><code>-u</code> or <code>--unescape</code></dt>
 <dd> do unescape data, converting CGI escape codes like <tt>%xx</tt> to regular characters (default)</dd>
-<dt><code>-U</code> or <code>&#8211;nounescape</code></dt>
+<dt><code>-U</code> or <code>--nounescape</code></dt>
 <dd> do <i>not</i> unescape data, but leave it CGI-encoded</dd>
-<dt><code>-e E</code> or <code>&#8211;empty E</code></dt>
+<dt><code>-e E</code> or <code>--empty E</code></dt>
 <dd> give value E as the value for empty (null) records</dd>
 <dt><code>-T TmpDir</code></dt>
 <dd> where to put tmp files. Also uses environment variable TMPDIR, if -T is not specified. Default is /tmp.</dd></dl>
@@ -33,15 +33,15 @@ cgi_to_db[-duU][-e EmptyValue][cgi - files...]
 <dl>
 <dt><code>-d</code></dt>
 <dd> Enable debugging output.</dd>
-<dt><code>-i</code> or <code>&#8211;input</code> InputSource</dt>
+<dt><code>-i</code> or <code>--input</code> InputSource</dt>
 <dd> Read from InputSource, typically a file name, or <tt>&quot;-&quot;</tt> for standard input, or (if in Perl) a IO::Handle, Fsdb::IO or Fsdb::BoundedQueue objects.</dd>
-<dt><code>-o</code> or <code>&#8211;output</code> OutputDestination</dt>
+<dt><code>-o</code> or <code>--output</code> OutputDestination</dt>
 <dd> Write to OutputDestination, typically a file name, or <tt>&quot;-&quot;</tt> for standard output, or (if in Perl) a IO::Handle, Fsdb::IO or Fsdb::BoundedQueue objects.</dd>
-<dt><code>&#8211;autorun</code> or <code>&#8211;noautorun</code></dt>
+<dt><code>--autorun</code> or <code>--noautorun</code></dt>
 <dd> By default, programs process automatically, but Fsdb::Filter objects in Perl do not run until you invoke the <i>run()</i> method. The <tt>&quot;--(no)autorun&quot;</tt> option controls that behavior within Perl.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show help.</dd>
-<dt><code>&#8211;man</code></dt>
+<dt><code>--man</code></dt>
 <dd> Show full manual.</dd></dl>
 <h2>SAMPLE USAGE</h2>
 <h3>Input:</h3>

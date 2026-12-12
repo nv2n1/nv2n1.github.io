@@ -12,11 +12,11 @@ description: "gij – GNU interpreter for Java bytecode"
 <h2>SYNOPSIS</h2>
 <p> gij [<code>OPTION</code>] &#8230; <i></i><i>JARFILE</i><i></i> [<i></i><i>ARGS</i><i></i>&#8230;] </p>
 <p> gij [<code>-jar</code>] [<code>OPTION</code>] &#8230; <i></i><i>CLASS</i><i></i> [<i></i><i>ARGS</i><i></i>&#8230;]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-cp</code>&nbsp;<wbr><i>path</i>]&nbsp;<wbr>[<code>-classpath</code>&nbsp;<wbr><i>path</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-D</code><i>name</i>[=<i>value</i>]&#8230;]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-ms=</code><i>number</i>]&nbsp;<wbr>[<code>-mx=</code><i>number</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-X</code><i>argument</i>]&nbsp;<wbr>[<code>-verbose</code>]&nbsp;<wbr>[<code>-verbose:class</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;showversion</code>]&nbsp;<wbr>[<code>&#8211;version</code>]&nbsp;<wbr>[<code>&#8211;help</code>][<code>-?</code>]</p>
+&nbsp;&nbsp;[<code>-cp</code>&nbsp;<i>path</i>]&nbsp;[<code>-classpath</code>&nbsp;<i>path</i>]<br/>
+&nbsp;&nbsp;[<code>-D</code><i>name</i>[=<i>value</i>]&#8230;]<br/>
+&nbsp;&nbsp;[<code>-ms=</code><i>number</i>]&nbsp;[<code>-mx=</code><i>number</i>]<br/>
+&nbsp;&nbsp;[<code>-X</code><i>argument</i>]&nbsp;[<code>-verbose</code>]&nbsp;[<code>-verbose:class</code>]<br/>
+&nbsp;&nbsp;[<code>--showversion</code>]&nbsp;[<code>--version</code>]&nbsp;[<code>--help</code>][<code>-?</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> <tt>&quot;gij&quot;</tt> is a Java bytecode interpreter included with <tt>&quot;libgcj&quot;</tt>. <tt>&quot;gij&quot;</tt> is not available on every platform; porting it requires a small amount of assembly programming which has not been done for all the targets supported by <code>gcj</code>. </p>
 <p> The primary argument to <tt>&quot;gij&quot;</tt> is the name of a class or, with <tt>&quot;-jar&quot;</tt>, a jar file. Options before this argument are interpreted by <tt>&quot;gij&quot;</tt>; remaining options are passed to the interpreted program. </p>
@@ -27,8 +27,7 @@ description: "gij – GNU interpreter for Java bytecode"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-cp</code> <i>path</i></dt>
-<dd>
-</dd><dt><code>-classpath</code> <i>path</i></dt>
+<dt><code>-classpath</code> <i>path</i></dt>
 <dd> Set the initial class path. The class path is used for finding class and resource files. If specified, this option overrides the <tt>&quot;CLASSPATH&quot;</tt> environment variable. Note that this option is ignored if <tt>&quot;-jar&quot;</tt> is used.</dd>
 <dt><code>-D</code><i>name</i><code>[=</code><i>value</i><code>]</code></dt>
 <dd> This defines a system property named <i>name</i> with value <i>value</i>. If <i>value</i> is not specified then it defaults to the empty string. These system properties are initialized at the program&#8217;s startup and can be retrieved at runtime using the <tt>&quot;java.lang.System.getProperty&quot;</tt> method.</dd>
@@ -39,8 +38,7 @@ description: "gij – GNU interpreter for Java bytecode"
 <dt><code>-noverify</code></dt>
 <dd> Do not verify compliance of bytecode with the VM specification. In addition, this option disables type verification which is otherwise performed on BC-ABI compiled code.</dd>
 <dt><code>-X</code></dt>
-<dd>
-</dd><dt><code>-X</code><i>argument</i></dt>
+<dt><code>-X</code><i>argument</i></dt>
 <dd> Supplying <tt>&quot;-X&quot;</tt> by itself will cause <tt>&quot;gij&quot;</tt> to list all the supported <tt>&quot;-X&quot;</tt> options. Currently these options are supported:</dd>
 <dl>
 <dl>
@@ -52,24 +50,21 @@ description: "gij – GNU interpreter for Java bytecode"
 <dd> Set the thread stack size.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Unrecognized <tt>&quot;-X&quot;</tt> options are ignored, for compatibility with other runtimes.</dd></dl>
 <dt><code>-jar</code></dt>
 <dd> This indicates that the name passed to <tt>&quot;gij&quot;</tt> should be interpreted as the name of a jar file, not a class.</dd>
-<dt><code>&#8211;help</code></dt>
-<dd>
-</dd><dt><code>-?</code></dt>
+<dt><code>--help</code></dt>
+<dt><code>-?</code></dt>
 <dd> Print help, then exit.</dd>
-<dt><code>&#8211;showversion</code></dt>
+<dt><code>--showversion</code></dt>
 <dd> Print version number and continue.</dd>
-<dt><code>&#8211;fullversion</code></dt>
+<dt><code>--fullversion</code></dt>
 <dd> Print detailed version information, then exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version number, then exit.</dd>
 <dt><code>-verbose</code></dt>
-<dd>
-</dd><dt><code>-verbose:class</code></dt>
+<dt><code>-verbose:class</code></dt>
 <dd> Each time a class is initialized, print a short message on standard error.</dd></dl>
 <p> <tt>&quot;gij&quot;</tt> also recognizes and ignores the following options, for compatibility with existing application launch scripts: <tt>&quot;-client&quot;</tt>, <tt>&quot;-server&quot;</tt>, <tt>&quot;-hotspot&quot;</tt>, <tt>&quot;-jrockit&quot;</tt>, <tt>&quot;-agentlib&quot;</tt>, <tt>&quot;-agentpath&quot;</tt>, <tt>&quot;-debug&quot;</tt>, <tt>&quot;-d32&quot;</tt>, <tt>&quot;-d64&quot;</tt>, <tt>&quot;-javaagent&quot;</tt>, <tt>&quot;-noclassgc&quot;</tt>, <tt>&quot;-verify&quot;</tt>, and <tt>&quot;-verifyremote&quot;</tt>.</p>
 <h2>SEE ALSO</h2>

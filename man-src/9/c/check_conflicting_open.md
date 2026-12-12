@@ -4,6 +4,7 @@ name: "check_conflicting_open"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-check_conflicting_open/"
+description: "check_conflicting_open - see if the given dentry points to a file that has an existing open that would conflict with the desired lease."
 ---
 
 check_conflicting_open - see if the given dentry points to a file that has an existing open that would conflict with the desired lease.
@@ -15,7 +16,7 @@ check_conflicting_open - see if the given dentry points to a file that has an ex
 <h2>Arguments</h2>
 
 <i>dentry</i>
-<dl><dd></dd><dd>dentry to check</dd></dl>
+<dl><dd>dentry to check</dd></dl>
  
 
  <i>arg</i>

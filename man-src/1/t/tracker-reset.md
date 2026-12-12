@@ -17,13 +17,13 @@ description: "tracker-reset – Reset the index and configuration"
 <p> Removing all data and starting again from the beginning with an empty data set (which is a common use of this command) is done by using the hard reset option. This behaves as if Tracker was just installed. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-r, &#8211;hard</code></dt>
-<dd> This kills all processes in the same way that <code>tracker daemon &#8211;kill</code> does but it also removes all databases. Restarting <code>tracker-store</code> re-creates the databases.</dd>
-<dt><code>-e, &#8211;soft</code></dt>
-<dd> A soft reset works exactly the same way that <code>&#8211;hard</code> does, with the exception that the backup and journal are not removed. These are restored when <code>tracker-store</code> is restarted. This command is useful if you have a corrupt database but want to reply the journal to restore it to the last known good place.</dd>
-<dt><code>-c, &#8211;config</code></dt>
+<dt><code>-r, --hard</code></dt>
+<dd> This kills all processes in the same way that <code>tracker daemon --kill</code> does but it also removes all databases. Restarting <code>tracker-store</code> re-creates the databases.</dd>
+<dt><code>-e, --soft</code></dt>
+<dd> A soft reset works exactly the same way that <code>--hard</code> does, with the exception that the backup and journal are not removed. These are restored when <code>tracker-store</code> is restarted. This command is useful if you have a corrupt database but want to reply the journal to restore it to the last known good place.</dd>
+<dt><code>-c, --config</code></dt>
 <dd> Resets all configuration to its defaults.</dd>
-<dt><code>-f, &#8211;file </code><i>FILE</i></dt>
+<dt><code>-f, --file </code><i>FILE</i></dt>
 <dd> Resets all indexed information about <i>FILE</i>, works recursively for directories. Nothing will be done if <i>FILE</i> is not currently indexed. After deletion, a request to reindex this data will be immediately issued. </dd>
 </dl>
 <h2>SEE ALSO</h2>

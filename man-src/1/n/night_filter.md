@@ -10,15 +10,15 @@ description: "night_filter – select filter or print current one"
 
 <p> night_filter &#8211; select filter or print current one</p>
 <h2>SYNOPSIS</h2>
-<p>&nbsp;<wbr>night_filter&nbsp;<wbr>[-f filter]&nbsp;<wbr>[-list]</p>
+<p>&nbsp;night_filter&nbsp;[-f filter]&nbsp;[-list]</p>
 <h2>DESCRIPTION</h2>
 <p> The options are as follows: </p>
 <p> options: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> info print current filter</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> info print current filter</p>
 <dl>
 <dt><code>-f</code></dt>
 <dd>
-&nbsp;<wbr>set filter, one from -list</dd>
+&nbsp;set filter, one from -list</dd>
 <dt><code>-list</code></dt>
 <dd> list of defined filters</dd>
 <dt><code>-init</code></dt>

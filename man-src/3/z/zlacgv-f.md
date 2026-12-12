@@ -19,7 +19,7 @@ description: "zlacgv.f –"
 <dl>
 <dd>
 <pre> ZLACGV conjugates a complex vector of length N.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -33,7 +33,7 @@ description: "zlacgv.f –"
 <p><i>INCX</i> </p>
 <pre> INCX is INTEGER
  The spacing between successive elements of X.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

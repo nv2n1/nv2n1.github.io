@@ -25,46 +25,44 @@ description: "varnishd – HTTP accelerator daemon"
 <dd> Print VCL code compiled to C language and exit. Specify the VCL file to compile with the -f option.</dd>
 <dt><code>-d</code></dt>
 <dd> Enables debugging mode: The parent process runs in the foreground with a CLI connection on stdin/stdout, and the child process must be started explicitly with a CLI command. Terminating the parent process will also terminate the child.</dd>
-<dt><code>-f</code><i>&nbsp;<wbr>config</i></dt>
+<dt><code>-f</code><i>&nbsp;config</i></dt>
 <dd> Use the specified VCL configuration file instead of the builtin default. See <a href="/docs/linux/man/7-vcl/">vcl</a>(7) for details on VCL syntax. When no configuration is supplied varnishd will not start the cache process.</dd>
 <dt><code>-F</code></dt>
 <dd> Run in the foreground.</dd>
-<dt><code>-g</code><i>&nbsp;<wbr>group</i></dt>
+<dt><code>-g</code><i>&nbsp;group</i></dt>
 <dd> Specifies the name of an unprivileged group to which the child process should switch before it starts accepting connections. This is a shortcut for specifying the group run-time parameter.</dd>
 <dt><code>-h type[,options]</code></dt>
 <dd> Specifies the hash algorithm. See Hash Algorithms for a list of supported algorithms.</dd>
-<dt><code>-i</code><i>&nbsp;<wbr>identity</i></dt>
+<dt><code>-i</code><i>&nbsp;identity</i></dt>
 <dd> Specify the identity of the Varnish server. This can be accessed using server.identity from VCL</dd>
 <dt><code>-l shl[,free[,fill]]</code></dt>
 <dd> Specifies size of shmlog file. shl is the store for the shared memory log records [80M], free is the store for other allocations [1M] and fill determines how the log is [+]. Scaling suffixes like &#8216;k&#8217;, &#8216;M&#8217; can be used up to (E)xabytes. Default is 80 Megabytes.</dd>
 <dt><code>-M address:port</code></dt>
 <dd> Connect to this port and offer the command line interface. Think of it as a reverse shell. When running with -M and there is no backend defined the child process (the cache) will not start initially.</dd>
-<dt><code>-n</code><i>&nbsp;<wbr>name</i></dt>
+<dt><code>-n</code><i>&nbsp;name</i></dt>
 <dd> Specify the name for this instance. Amonst other things, this name is used to construct the name of the directory in which varnishd keeps temporary files and persistent state. If the specified name begins with a forward slash, it is interpreted as the absolute path to the directory which should be used for this purpose.</dd>
-<dt><code>-P</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-P</code><i>&nbsp;file</i></dt>
 <dd> Write the process&#8217;s PID to the specified file.</dd>
 <dt><code>-p param=value</code></dt>
 <dd> Set the parameter specified by param to the specified value. See Run-Time Parameters for a list of parameters. This option can be used multiple times to specify multiple parameters.</dd>
 <dt><code>-r param[,param&#8230;]</code></dt>
 <dd> Make the listed parameters read only. This gives the system administrator a way to limit what the Varnish CLI can do. Consider making parameters such as <i>user</i>, <i>group</i>, <i>cc_command</i>, <i>vcc_allow_inline_c</i> read only as these can potentially be used to escalate privileges from the CLI. Protecting <i>listen_address</i> may also be a good idea.</dd>
 <dt><code>-s [name=]type[,options]</code></dt>
-<dd>
-</dd><dt><code>Use the specified storage backend. The storage backends can be one of the following:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>Use the specified storage backend. The storage backends can be one of the following:</code></dt>
+<dt>&bull;</dt>
 <dd> malloc[,size]</dd>
 <dt>&bull;</dt>
 <dd> file[,path[,size[,granularity]]]</dd>
 <dt>&bull;</dt>
 <dd> persistent,path,size </dd>
 <p> See Storage Types in the Users Guide for more information on the various storage backends. This option can be used multiple times to specify multiple storage files. Names are referenced in logs, vcl, statistics, etc.</p>
-<dt><code>-S</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-S</code><i>&nbsp;file</i></dt>
 <dd> Path to a file containing a secret used for authorizing access to the management port.</dd>
 <dt><code>-T address[:port]</code></dt>
 <dd> Offer a management interface on the specified address and port. See Management Interface for a list of management commands.</dd>
-<dt><code>-t</code><i>&nbsp;<wbr>ttl</i></dt>
+<dt><code>-t</code><i>&nbsp;ttl</i></dt>
 <dd> Specifies a hard minimum time to live for cached documents. This is a shortcut for specifying the default_ttl run-time parameter.</dd>
-<dt><code>-u</code><i>&nbsp;<wbr>user</i></dt>
+<dt><code>-u</code><i>&nbsp;user</i></dt>
 <dd> Specifies the name of an unprivileged user to which the child process should switch before it starts accepting connections. This is a shortcut for specifying the user runtime parameter. </dd>
 <p> If specifying both a user and a group, the user should be specified first.</p>
 <dt><code>-V</code></dt>
@@ -73,8 +71,7 @@ description: "varnishd – HTTP accelerator daemon"
 <p> The following hash algorithms are available:</p>
 <dl>
 <dt><code>critbit</code></dt>
-<dd>
-</dd><dt><code>A self-scaling tree structure. The default hash algorithm in</code></dt>
+<dt><code>A self-scaling tree structure. The default hash algorithm in</code></dt>
 <dd> Varnish Cache 2.1 and onwards. In comparison to a more traditional B tree the critbit tree is almost completely lockless. Do not change this unless you are certain what you&#8217;re doing.</dd>
 <dt><code>simple_list</code></dt>
 <dd> A simple doubly-linked list. Not recommended for production use.</dd>

@@ -4,6 +4,7 @@ name: "stdputchar"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdputchar/"
+description: "std::putchar - std::putchar"
 ---
 
 std::putchar - std::putchar
@@ -42,13 +43,13 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;abcdefghijklmnopqrstuvwxy 
-&nbsp;<wbr>&nbsp;0x1070 
-&nbsp;<wbr>&nbsp;p 
-&nbsp;<wbr>&nbsp;0x70
+&nbsp;&nbsp;abcdefghijklmnopqrstuvwxy 
+&nbsp;&nbsp;0x1070 
+&nbsp;&nbsp;p 
+&nbsp;&nbsp;0x70
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes a character to a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes a character to a file stream 
 fputc <i>(function)</i> 
 putc 

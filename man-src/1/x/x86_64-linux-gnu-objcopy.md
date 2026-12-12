@@ -5,6 +5,7 @@ name: "x86_64-linux-gnu-objcopy"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-x86_64-linux-gnu-objcopy/"
+description: "objcopy - copy and translate object files"
 ---
 
 objcopy - copy and translate object files 
@@ -12,95 +13,95 @@ objcopy - copy and translate object files
 <h2>SYNOPSIS</h2>
 
  objcopy [<b>-F</b> <i>bfdname</i>|<b>--target=</b><i>bfdname</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-I</b>&nbsp;<i>bfdname</i>|<b>--input-target=</b><i>bfdname</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-O</b>&nbsp;<i>bfdname</i>|<b>--output-target=</b><i>bfdname</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-B</b>&nbsp;<i>bfdarch</i>|<b>--binary-architecture=</b><i>bfdarch</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-S</b>|<b>--strip-all</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-g</b>|<b>--strip-debug</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--strip-unneeded</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-K</b>&nbsp;<i>symbolname</i>|<b>--keep-symbol=</b><i>symbolname</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--keep-file-symbols</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--keep-section-symbols</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-N</b>&nbsp;<i>symbolname</i>|<b>--strip-symbol=</b><i>symbolname</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--strip-unneeded-symbol=</b><i>symbolname</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-G</b>&nbsp;<i>symbolname</i>|<b>--keep-global-symbol=</b><i>symbolname</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--localize-hidden</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-L</b>&nbsp;<i>symbolname</i>|<b>--localize-symbol=</b><i>symbolname</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--globalize-symbol=</b><i>symbolname</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--globalize-symbols=</b><i>filename</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-W</b>&nbsp;<i>symbolname</i>|<b>--weaken-symbol=</b><i>symbolname</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-w</b>|<b>--wildcard</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-x</b>|<b>--discard-all</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-X</b>|<b>--discard-locals</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-b</b>&nbsp;<i>byte</i>|<b>--byte=</b><i>byte</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-i</b>&nbsp;[<i>breadth</i>]|<b>--interleave</b>[=<i>breadth</i>]] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--interleave-width=</b><i>width</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-j</b>&nbsp;<i>sectionpattern</i>|<b>--only-section=</b><i>sectionpattern</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-R</b>&nbsp;<i>sectionpattern</i>|<b>--remove-section=</b><i>sectionpattern</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--keep-section=</b><i>sectionpattern</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--remove-relocations=</b><i>sectionpattern</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-p</b>|<b>--preserve-dates</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-D</b>|<b>--enable-deterministic-archives</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-U</b>|<b>--disable-deterministic-archives</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--debugging</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--gap-fill=</b><i>val</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--pad-to=</b><i>address</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--set-start=</b><i>val</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--adjust-start=</b><i>incr</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--change-addresses=</b><i>incr</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--change-section-address</b>&nbsp;<i>sectionpattern</i>{=,+,-}<i>val</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--change-section-lma</b>&nbsp;<i>sectionpattern</i>{=,+,-}<i>val</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--change-section-vma</b>&nbsp;<i>sectionpattern</i>{=,+,-}<i>val</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--change-warnings</b>]&nbsp;[<b>--no-change-warnings</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--set-section-flags</b>&nbsp;<i>sectionpattern</i>=<i>flags</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--set-section-alignment</b>&nbsp;<i>sectionpattern</i>=<i>align</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--add-section</b>&nbsp;<i>sectionname</i>=<i>filename</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--dump-section</b>&nbsp;<i>sectionname</i>=<i>filename</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--update-section</b>&nbsp;<i>sectionname</i>=<i>filename</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--rename-section</b>&nbsp;<i>oldname</i>=<i>newname</i>[,<i>flags</i>]] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--long-section-names</b>&nbsp;{enable,disable,keep}] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--change-leading-char</b>]&nbsp;[<b>--remove-leading-char</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--reverse-bytes=</b><i>num</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--srec-len=</b><i>ival</i>]&nbsp;[<b>--srec-forceS3</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--redefine-sym</b>&nbsp;<i>old</i>=<i>new</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--redefine-syms=</b><i>filename</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--weaken</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--keep-symbols=</b><i>filename</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--strip-symbols=</b><i>filename</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--strip-unneeded-symbols=</b><i>filename</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--keep-global-symbols=</b><i>filename</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--localize-symbols=</b><i>filename</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--weaken-symbols=</b><i>filename</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--add-symbol</b>&nbsp;<i>name</i>=[<i>section</i>:]<i>value</i>[,<i>flags</i>]] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--alt-machine-code=</b><i>index</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--prefix-symbols=</b><i>string</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--prefix-sections=</b><i>string</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--prefix-alloc-sections=</b><i>string</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--add-gnu-debuglink=</b><i>path-to-file</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--only-keep-debug</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--strip-dwo</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--extract-dwo</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--extract-symbol</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--writable-text</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--readonly-text</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--pure</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--impure</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--file-alignment=</b><i>num</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--heap=</b><i>size</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--image-base=</b><i>address</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--section-alignment=</b><i>num</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--stack=</b><i>size</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--subsystem=</b><i>which</i>:<i>major</i>.<i>minor</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--compress-debug-sections</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--decompress-debug-sections</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--elf-stt-common=</b><i>val</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--merge-notes</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--no-merge-notes</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--verilog-data-width=</b><i>val</i>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-v</b>|<b>--verbose</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>-V</b>|<b>--version</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<b>--help</b>]&nbsp;[<b>--info</b>] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>infile</i>&nbsp;[<i>outfile</i>]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-I</b>&nbsp;<i>bfdname</i>|<b>--input-target=</b><i>bfdname</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-O</b>&nbsp;<i>bfdname</i>|<b>--output-target=</b><i>bfdname</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-B</b>&nbsp;<i>bfdarch</i>|<b>--binary-architecture=</b><i>bfdarch</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-S</b>|<b>--strip-all</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-g</b>|<b>--strip-debug</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--strip-unneeded</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-K</b>&nbsp;<i>symbolname</i>|<b>--keep-symbol=</b><i>symbolname</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--keep-file-symbols</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--keep-section-symbols</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-N</b>&nbsp;<i>symbolname</i>|<b>--strip-symbol=</b><i>symbolname</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--strip-unneeded-symbol=</b><i>symbolname</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-G</b>&nbsp;<i>symbolname</i>|<b>--keep-global-symbol=</b><i>symbolname</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--localize-hidden</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-L</b>&nbsp;<i>symbolname</i>|<b>--localize-symbol=</b><i>symbolname</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--globalize-symbol=</b><i>symbolname</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--globalize-symbols=</b><i>filename</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-W</b>&nbsp;<i>symbolname</i>|<b>--weaken-symbol=</b><i>symbolname</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-w</b>|<b>--wildcard</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-x</b>|<b>--discard-all</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-X</b>|<b>--discard-locals</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-b</b>&nbsp;<i>byte</i>|<b>--byte=</b><i>byte</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-i</b>&nbsp;[<i>breadth</i>]|<b>--interleave</b>[=<i>breadth</i>]] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--interleave-width=</b><i>width</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-j</b>&nbsp;<i>sectionpattern</i>|<b>--only-section=</b><i>sectionpattern</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-R</b>&nbsp;<i>sectionpattern</i>|<b>--remove-section=</b><i>sectionpattern</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--keep-section=</b><i>sectionpattern</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--remove-relocations=</b><i>sectionpattern</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-p</b>|<b>--preserve-dates</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-D</b>|<b>--enable-deterministic-archives</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-U</b>|<b>--disable-deterministic-archives</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--debugging</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--gap-fill=</b><i>val</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--pad-to=</b><i>address</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--set-start=</b><i>val</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--adjust-start=</b><i>incr</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--change-addresses=</b><i>incr</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--change-section-address</b>&nbsp;<i>sectionpattern</i>{=,+,-}<i>val</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--change-section-lma</b>&nbsp;<i>sectionpattern</i>{=,+,-}<i>val</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--change-section-vma</b>&nbsp;<i>sectionpattern</i>{=,+,-}<i>val</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--change-warnings</b>]&nbsp;[<b>--no-change-warnings</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--set-section-flags</b>&nbsp;<i>sectionpattern</i>=<i>flags</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--set-section-alignment</b>&nbsp;<i>sectionpattern</i>=<i>align</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--add-section</b>&nbsp;<i>sectionname</i>=<i>filename</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--dump-section</b>&nbsp;<i>sectionname</i>=<i>filename</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--update-section</b>&nbsp;<i>sectionname</i>=<i>filename</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--rename-section</b>&nbsp;<i>oldname</i>=<i>newname</i>[,<i>flags</i>]] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--long-section-names</b>&nbsp;{enable,disable,keep}] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--change-leading-char</b>]&nbsp;[<b>--remove-leading-char</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--reverse-bytes=</b><i>num</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--srec-len=</b><i>ival</i>]&nbsp;[<b>--srec-forceS3</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--redefine-sym</b>&nbsp;<i>old</i>=<i>new</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--redefine-syms=</b><i>filename</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--weaken</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--keep-symbols=</b><i>filename</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--strip-symbols=</b><i>filename</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--strip-unneeded-symbols=</b><i>filename</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--keep-global-symbols=</b><i>filename</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--localize-symbols=</b><i>filename</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--weaken-symbols=</b><i>filename</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--add-symbol</b>&nbsp;<i>name</i>=[<i>section</i>:]<i>value</i>[,<i>flags</i>]] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--alt-machine-code=</b><i>index</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--prefix-symbols=</b><i>string</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--prefix-sections=</b><i>string</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--prefix-alloc-sections=</b><i>string</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--add-gnu-debuglink=</b><i>path-to-file</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--only-keep-debug</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--strip-dwo</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--extract-dwo</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--extract-symbol</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--writable-text</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--readonly-text</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--pure</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--impure</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--file-alignment=</b><i>num</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--heap=</b><i>size</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--image-base=</b><i>address</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--section-alignment=</b><i>num</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--stack=</b><i>size</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--subsystem=</b><i>which</i>:<i>major</i>.<i>minor</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--compress-debug-sections</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--decompress-debug-sections</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--elf-stt-common=</b><i>val</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--merge-notes</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--no-merge-notes</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--verilog-data-width=</b><i>val</i>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-v</b>|<b>--verbose</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>-V</b>|<b>--version</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<b>--help</b>]&nbsp;[<b>--info</b>] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>infile</i>&nbsp;[<i>outfile</i>]
 
 <h2>DESCRIPTION</h2>
 
@@ -120,28 +121,22 @@ objcopy - copy and translate object files
 
 <dl>
 <dt><i>infile</i>
-</dt><dd>
-</dd><dt><i>outfile</i>
+</dt><dt><i>outfile</i>
 </dt><dd> The input and output files, respectively. If you do not specify <i>outfile</i>, <b>objcopy</b> creates a temporary file and destructively renames the result with the name of <i>infile</i>.
 </dd><dt><b>-I</b> <i>bfdname</i>
-</dt><dd>
-</dd><dt><b>--input-target=</b><i>bfdname</i>
+</dt><dt><b>--input-target=</b><i>bfdname</i>
 </dt><dd> Consider the source file's object format to be <i>bfdname</i>, rather than attempting to deduce it.
 </dd><dt><b>-O</b> <i>bfdname</i>
-</dt><dd>
-</dd><dt><b>--output-target=</b><i>bfdname</i>
+</dt><dt><b>--output-target=</b><i>bfdname</i>
 </dt><dd> Write the output file using the object format <i>bfdname</i>.
 </dd><dt><b>-F</b> <i>bfdname</i>
-</dt><dd>
-</dd><dt><b>--target=</b><i>bfdname</i>
+</dt><dt><b>--target=</b><i>bfdname</i>
 </dt><dd> Use <i>bfdname</i> as the object format for both the input and the output file; i.e., simply transfer data from source to destination with no translation.
 </dd><dt><b>-B</b> <i>bfdarch</i>
-</dt><dd>
-</dd><dt><b>--binary-architecture=</b><i>bfdarch</i>
+</dt><dt><b>--binary-architecture=</b><i>bfdarch</i>
 </dt><dd> Useful when transforming a architecture-less input file into an object file. In this case the output architecture can be set to <i>bfdarch</i>. This option will be ignored if the input file has a known <i>bfdarch</i>. You can access this binary data inside a program by referencing the special symbols that are created by the conversion process. These symbols are called _binary_<i>objfile</i>_start, _binary_<i>objfile</i>_end and _binary_<i>objfile</i>_size. e.g. you can transform a picture file into an object file and then access it in your code using these symbols.
 </dd><dt><b>-j</b> <i>sectionpattern</i>
-</dt><dd>
-</dd><dt><b>--only-section=</b><i>sectionpattern</i>
+</dt><dt><b>--only-section=</b><i>sectionpattern</i>
 </dt><dd> Copy only the indicated sections from the input file to the output file. This option may be given more than once. Note that using this option inappropriately may make the output file unusable. Wildcard characters are accepted in <i>sectionpattern</i>. 
  If the first character of <i>sectionpattern</i> is the exclamation point (!) then matching sections will not be copied, even if earlier use of <b>--only-section</b> on the same command line would otherwise copy it. For example: 
  <pre>
@@ -149,8 +144,7 @@ objcopy - copy and translate object files
 </pre> 
  will copy all sectinos matching '.text.*' but not the section '.text.foo'.
 </dd><dt><b>-R</b> <i>sectionpattern</i>
-</dt><dd>
-</dd><dt><b>--remove-section=</b><i>sectionpattern</i>
+</dt><dt><b>--remove-section=</b><i>sectionpattern</i>
 </dt><dd> Remove any section matching <i>sectionpattern</i> from the output file. This option may be given more than once. Note that using this option inappropriately may make the output file unusable. Wildcard characters are accepted in <i>sectionpattern</i>. Using both the <b>-j</b> and <b>-R</b> options together results in undefined behaviour. 
  If the first character of <i>sectionpattern</i> is the exclamation point (!) then matching sections will not be removed even if an earlier use of <b>--remove-section</b> on the same command line would otherwise remove it. For example: 
  <pre>
@@ -171,64 +165,52 @@ objcopy - copy and translate object files
 </pre> 
  will remove all relocations for sections matching the pattern '.text.*', but will not remove relocations for the section '.text.foo'.
 </dd><dt><b>-S</b>
-</dt><dd>
-</dd><dt><b>--strip-all</b>
+</dt><dt><b>--strip-all</b>
 </dt><dd> Do not copy relocation and symbol information from the source file. Also deletes debug sections.
 </dd><dt><b>-g</b>
-</dt><dd>
-</dd><dt><b>--strip-debug</b>
+</dt><dt><b>--strip-debug</b>
 </dt><dd> Do not copy debugging symbols or sections from the source file.
 </dd><dt><b>--strip-unneeded</b>
 </dt><dd> Remove all symbols that are not needed for relocation processing in addition to debugging symbols and sections stripped by <b>--strip-debug</b>.
 </dd><dt><b>-K</b> <i>symbolname</i>
-</dt><dd>
-</dd><dt><b>--keep-symbol=</b><i>symbolname</i>
+</dt><dt><b>--keep-symbol=</b><i>symbolname</i>
 </dt><dd> When stripping symbols, keep symbol <i>symbolname</i> even if it would normally be stripped. This option may be given more than once.
 </dd><dt><b>-N</b> <i>symbolname</i>
-</dt><dd>
-</dd><dt><b>--strip-symbol=</b><i>symbolname</i>
+</dt><dt><b>--strip-symbol=</b><i>symbolname</i>
 </dt><dd> Do not copy symbol <i>symbolname</i> from the source file. This option may be given more than once.
 </dd><dt><b>--strip-unneeded-symbol=</b><i>symbolname</i>
 </dt><dd> Do not copy symbol <i>symbolname</i> from the source file unless it is needed by a relocation. This option may be given more than once.
 </dd><dt><b>-G</b> <i>symbolname</i>
-</dt><dd>
-</dd><dt><b>--keep-global-symbol=</b><i>symbolname</i>
+</dt><dt><b>--keep-global-symbol=</b><i>symbolname</i>
 </dt><dd> Keep only symbol <i>symbolname</i> global. Make all other symbols local to the file, so that they are not visible externally. This option may be given more than once. Note: this option cannot be used in conjunction with the <b>--globalize-symbol</b> or <b>--globalize-symbols</b> options.
 </dd><dt><b>--localize-hidden</b>
 </dt><dd> In an ELF object, mark all symbols that have hidden or internal visibility as local. This option applies on top of symbol-specific localization options such as <b>-L</b>.
 </dd><dt><b>-L</b> <i>symbolname</i>
-</dt><dd>
-</dd><dt><b>--localize-symbol=</b><i>symbolname</i>
+</dt><dt><b>--localize-symbol=</b><i>symbolname</i>
 </dt><dd> Convert a global or weak symbol called <i>symbolname</i> into a local symbol, so that it is not visible externally. This option may be given more than once. Note - unique symbols are not converted.
 </dd><dt><b>-W</b> <i>symbolname</i>
-</dt><dd>
-</dd><dt><b>--weaken-symbol=</b><i>symbolname</i>
+</dt><dt><b>--weaken-symbol=</b><i>symbolname</i>
 </dt><dd> Make symbol <i>symbolname</i> weak. This option may be given more than once.
 </dd><dt><b>--globalize-symbol=</b><i>symbolname</i>
 </dt><dd> Give symbol <i>symbolname</i> global scoping so that it is visible outside of the file in which it is defined. This option may be given more than once. Note: this option cannot be used in conjunction with the <b>-G</b> or <b>--keep-global-symbol</b> options.
 </dd><dt><b>-w</b>
-</dt><dd>
-</dd><dt><b>--wildcard</b>
+</dt><dt><b>--wildcard</b>
 </dt><dd> Permit regular expressions in <i>symbolname</i>s used in other command line options. The question mark (?), asterisk (*), backslash (\) and square brackets ([]) operators can be used anywhere in the symbol name. If the first character of the symbol name is the exclamation point (!) then the sense of the switch is reversed for that symbol. For example: 
  <pre>
           -w -W !foo -W fo*
 </pre> 
  would cause objcopy to weaken all symbols that start with ``fo'' except for the symbol ``foo''.
 </dd><dt><b>-x</b>
-</dt><dd>
-</dd><dt><b>--discard-all</b>
+</dt><dt><b>--discard-all</b>
 </dt><dd> Do not copy non-global symbols from the source file.
 </dd><dt><b>-X</b>
-</dt><dd>
-</dd><dt><b>--discard-locals</b>
+</dt><dt><b>--discard-locals</b>
 </dt><dd> Do not copy compiler-generated local symbols. (These usually start with <b>L</b> or <b>.</b>.)
 </dd><dt><b>-b</b> <i>byte</i>
-</dt><dd>
-</dd><dt><b>--byte=</b><i>byte</i>
+</dt><dt><b>--byte=</b><i>byte</i>
 </dt><dd> If interleaving has been enabled via the <b>--interleave</b> option then start the range of bytes to keep at the <i>byte</i>th byte. <i>byte</i> can be in the range from 0 to <i>breadth</i>-1, where <i>breadth</i> is the value given by the <b>--interleave</b> option.
 </dd><dt><b>-i [</b><i>breadth</i><b>]</b>
-</dt><dd>
-</dd><dt><b>--interleave[=</b><i>breadth</i><b>]</b>
+</dt><dt><b>--interleave[=</b><i>breadth</i><b>]</b>
 </dt><dd> Only copy a range out of every <i>breadth</i> bytes. (Header data is not affected). Select which byte in the range begins the copy with the <b>--byte</b> option. Select the width of the range with the <b>--interleave-width</b> option. 
  This option is useful for creating files to program ROM. It is typically used with an <tt>&quot;srec&quot;</tt> output target. Note that <b>objcopy</b> will complain if you do not specify the <b>--byte</b> option as well. 
  The default interleave breadth is 4, so with <b>--byte</b> set to 0, <b>objcopy</b> would copy the first byte out of every four bytes from the input to the output.
@@ -237,17 +219,14 @@ objcopy - copy and translate object files
  The default value for this option is 1. The value of <i>width</i> plus the <i>byte</i> value set by the <b>--byte</b> option must not exceed the interleave breadth set by the <b>--interleave</b> option. 
  This option can be used to create images for two 16-bit flashes interleaved in a 32-bit bus by passing <b>-b 0 -i 4 --interleave-width=2</b> and <b>-b 2 -i 4 --interleave-width=2</b> to two <b>objcopy</b> commands. If the input was '12345678' then the outputs would be '1256' and '3478' respectively.
 </dd><dt><b>-p</b>
-</dt><dd>
-</dd><dt><b>--preserve-dates</b>
+</dt><dt><b>--preserve-dates</b>
 </dt><dd> Set the access and modification dates of the output file to be the same as those of the input file.
 </dd><dt><b>-D</b>
-</dt><dd>
-</dd><dt><b>--enable-deterministic-archives</b>
+</dt><dt><b>--enable-deterministic-archives</b>
 </dt><dd> Operate in <i>deterministic</i> mode. When copying archive members and writing the archive index, use zero for UIDs, GIDs, timestamps, and use consistent file modes for all files. 
  If <i>binutils</i> was configured with <b>--enable-deterministic-archives</b>, then this mode is on by default. It can be disabled with the <b>-U</b> option, below.
 </dd><dt><b>-U</b>
-</dt><dd>
-</dd><dt><b>--disable-deterministic-archives</b>
+</dt><dt><b>--disable-deterministic-archives</b>
 </dt><dd> Do <i>not</i> operate in <i>deterministic</i> mode. This is the inverse of the <b>-D</b> option, above: when copying archive members and writing the archive index, use their actual UID, GID, timestamp, and file mode values. 
  This is the default unless <i>binutils</i> was configured with <b>--enable-deterministic-archives</b>.
 </dd><dt><b>--debugging</b>
@@ -259,28 +238,23 @@ objcopy - copy and translate object files
 </dd><dt><b>--set-start</b> <i>val</i>
 </dt><dd> Set the start address (also known as the entry address) of the new file to <i>val</i>. Not all object file formats support setting the start address.
 </dd><dt><b>--change-start</b> <i>incr</i>
-</dt><dd>
-</dd><dt><b>--adjust-start</b> <i>incr</i>
+</dt><dt><b>--adjust-start</b> <i>incr</i>
 </dt><dd> Change the start address (also known as the entry address) by adding <i>incr</i>. Not all object file formats support setting the start address.
 </dd><dt><b>--change-addresses</b> <i>incr</i>
-</dt><dd>
-</dd><dt><b>--adjust-vma</b> <i>incr</i>
+</dt><dt><b>--adjust-vma</b> <i>incr</i>
 </dt><dd> Change the VMA and LMA addresses of all sections, as well as the start address, by adding <i>incr</i>. Some object file formats do not permit section addresses to be changed arbitrarily. Note that this does not relocate the sections; if the program expects sections to be loaded at a certain address, and this option is used to change the sections such that they are loaded at a different address, the program may fail.
 </dd><dt><b>--change-section-address</b> <i>sectionpattern</i><b>{=,+,-}</b><i>val</i>
-</dt><dd>
-</dd><dt><b>--adjust-section-vma</b> <i>sectionpattern</i><b>{=,+,-}</b><i>val</i>
+</dt><dt><b>--adjust-section-vma</b> <i>sectionpattern</i><b>{=,+,-}</b><i>val</i>
 </dt><dd> Set or change both the VMA address and the LMA address of any section matching <i>sectionpattern</i>. If <b>=</b> is used, the section address is set to <i>val</i>. Otherwise, <i>val</i> is added to or subtracted from the section address. See the comments under <b>--change-addresses</b>, above. If <i>sectionpattern</i> does not match any sections in the input file, a warning will be issued, unless <b>--no-change-warnings</b> is used.
 </dd><dt><b>--change-section-lma</b> <i>sectionpattern</i><b>{=,+,-}</b><i>val</i>
 </dt><dd> Set or change the LMA address of any sections matching <i>sectionpattern</i>. The LMA address is the address where the section will be loaded into memory at program load time. Normally this is the same as the VMA address, which is the address of the section at program run time, but on some systems, especially those where a program is held in ROM, the two can be different. If <b>=</b> is used, the section address is set to <i>val</i>. Otherwise, <i>val</i> is added to or subtracted from the section address. See the comments under <b>--change-addresses</b>, above. If <i>sectionpattern</i> does not match any sections in the input file, a warning will be issued, unless <b>--no-change-warnings</b> is used.
 </dd><dt><b>--change-section-vma</b> <i>sectionpattern</i><b>{=,+,-}</b><i>val</i>
 </dt><dd> Set or change the VMA address of any section matching <i>sectionpattern</i>. The VMA address is the address where the section will be located once the program has started executing. Normally this is the same as the LMA address, which is the address where the section will be loaded into memory, but on some systems, especially those where a program is held in ROM, the two can be different. If <b>=</b> is used, the section address is set to <i>val</i>. Otherwise, <i>val</i> is added to or subtracted from the section address. See the comments under <b>--change-addresses</b>, above. If <i>sectionpattern</i> does not match any sections in the input file, a warning will be issued, unless <b>--no-change-warnings</b> is used.
 </dd><dt><b>--change-warnings</b>
-</dt><dd>
-</dd><dt><b>--adjust-warnings</b>
+</dt><dt><b>--adjust-warnings</b>
 </dt><dd> If <b>--change-section-address</b> or <b>--change-section-lma</b> or <b>--change-section-vma</b> is used, and the section pattern does not match any sections, issue a warning. This is the default.
 </dd><dt><b>--no-change-warnings</b>
-</dt><dd>
-</dd><dt><b>--no-adjust-warnings</b>
+</dt><dt><b>--no-adjust-warnings</b>
 </dt><dd> Do not issue a warning if <b>--change-section-address</b> or <b>--adjust-section-lma</b> or <b>--adjust-section-vma</b> is used, even if the section pattern does not match any sections.
 </dd><dt><b>--set-section-flags</b> <i>sectionpattern</i><b>=</b><i>flags</i>
 </dt><dd> Set the flags for any sections matching <i>sectionpattern</i>. The <i>flags</i> argument is a comma separated string of flag names. The recognized names are <b>alloc</b>, <b>contents</b>, <b>load</b>, <b>noload</b>, <b>readonly</b>, <b>code</b>, <b>data</b>, <b>rom</b>, <b>exclude</b>, <b>share</b>, and <b>debug</b>. You can set the <b>contents</b> flag for a section which does not have contents, but it is not meaningful to clear the <b>contents</b> flag of a section which does have contents---just remove the section instead. Not all flags are meaningful for all object file formats. In particular the <b>share</b> flag is only meaningful for COFF format files and not for ELF format files.
@@ -366,16 +340,14 @@ objcopy - copy and translate object files
 </dd><dl>
 <dl>
 <dt>&quot;* The same directory as the executable.&quot;
-</dt><dd>
-</dd><dt>&quot;* A sub-directory of the directory containing the executable&quot;
+</dt><dt>&quot;* A sub-directory of the directory containing the executable&quot;
 </dt><dd> called .debug
 </dd><dt>&quot;* A global debug directory such as /usr/lib/debug.&quot;
-</dt><dd></dd></dl>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  As long as the debug info file has been installed into one of these locations before the debugger is run everything should work correctly.</dd></dl>
 
 <dt><b>--keep-section-symbils</b>
@@ -401,23 +373,18 @@ objcopy - copy and translate object files
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Note---the choice of <tt>&quot;.dbg&quot;</tt> as an extension for the debug info file is arbitrary. Also the <tt>&quot;--only-keep-debug&quot;</tt> step is optional. You could instead do this:
 </dd><dl>
 <dt>1.&lt;Link the executable as normal.&gt;
-</dt><dd>
-</dd><dt>1.&lt;Copy &quot;foo&quot; to &quot;foo.full&quot;&gt;
-</dt><dd>
-</dd><dt>1.&lt;Run &quot;objcopy --strip-debug foo&quot;&gt;
-</dt><dd>
-</dd><dt>1.&lt;Run &quot;objcopy --add-gnu-debuglink=foo.full foo&quot;&gt;
-</dt><dd></dd></dl>
+</dt><dt>1.&lt;Copy &quot;foo&quot; to &quot;foo.full&quot;&gt;
+</dt><dt>1.&lt;Run &quot;objcopy --strip-debug foo&quot;&gt;
+</dt><dt>1.&lt;Run &quot;objcopy --add-gnu-debuglink=foo.full foo&quot;&gt;
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  i.e., the file pointed to by the <b>--add-gnu-debuglink</b> can be the full executable. It does not have to be a file created by the <b>--only-keep-debug</b> switch. 
  Note---this switch is only intended for use on fully linked files. It does not make sense to use it on object files where the debugging information may be incomplete. Besides the gnu_debuglink feature currently only supports the presence of one filename containing debugging information, not multiple filenames on a one-per-object-file basis.</dd></dl>
 
@@ -428,69 +395,55 @@ objcopy - copy and translate object files
 </dd><dt><b>--file-alignment</b> <i>num</i>
 </dt><dd> Specify the file alignment. Sections in the file will always begin at file offsets which are multiples of this number. This defaults to 512. [This option is specific to PE targets.]
 </dd><dt><b>--heap</b> <i>reserve</i>
-</dt><dd>
-</dd><dt><b>--heap</b> <i>reserve</i><b>,</b><i>commit</i>
+</dt><dt><b>--heap</b> <i>reserve</i><b>,</b><i>commit</i>
 </dt><dd> Specify the number of bytes of memory to reserve (and optionally commit) to be used as heap for this program. [This option is specific to PE targets.]
 </dd><dt><b>--image-base</b> <i>value</i>
 </dt><dd> Use <i>value</i> as the base address of your program or dll. This is the lowest memory location that will be used when your program or dll is loaded. To reduce the need to relocate and improve performance of your dlls, each should have a unique base address and not overlap any other dlls. The default is 0x400000 for executables, and 0x10000000 for dlls. [This option is specific to PE targets.]
 </dd><dt><b>--section-alignment</b> <i>num</i>
 </dt><dd> Sets the section alignment field in the PE header. Sections in memory will always begin at addresses which are a multiple of this number. Defaults to 0x1000. [This option is specific to PE targets.]
 </dd><dt><b>--stack</b> <i>reserve</i>
-</dt><dd>
-</dd><dt><b>--stack</b> <i>reserve</i><b>,</b><i>commit</i>
+</dt><dt><b>--stack</b> <i>reserve</i><b>,</b><i>commit</i>
 </dt><dd> Specify the number of bytes of memory to reserve (and optionally commit) to be used as stack for this program. [This option is specific to PE targets.]
 </dd><dt><b>--subsystem</b> <i>which</i>
-</dt><dd>
-</dd><dt><b>--subsystem</b> <i>which</i><b>:</b><i>major</i>
-</dt><dd>
-</dd><dt><b>--subsystem</b> <i>which</i><b>:</b><i>major</i><b>.</b><i>minor</i>
+</dt><dt><b>--subsystem</b> <i>which</i><b>:</b><i>major</i>
+</dt><dt><b>--subsystem</b> <i>which</i><b>:</b><i>major</i><b>.</b><i>minor</i>
 </dt><dd> Specifies the subsystem under which your program will execute. The legal values for <i>which</i> are <tt>&quot;native&quot;</tt>, <tt>&quot;windows&quot;</tt>, <tt>&quot;console&quot;</tt>, <tt>&quot;posix&quot;</tt>, <tt>&quot;efi-app&quot;</tt>, <tt>&quot;efi-bsd&quot;</tt>, <tt>&quot;efi-rtd&quot;</tt>, <tt>&quot;sal-rtd&quot;</tt>, and <tt>&quot;xbox&quot;</tt>. You may optionally set the subsystem version also. Numeric values are also accepted for <i>which</i>. [This option is specific to PE targets.]
 </dd><dt><b>--extract-symbol</b>
 </dt><dd> Keep the file's section flags and symbols but remove all section data. Specifically, the option:
 </dd><dl>
 <dl>
 <dt>*&lt;removes the contents of all sections;&gt;
-</dt><dd>
-</dd><dt>*&lt;sets the size of every section to zero; and&gt;
-</dt><dd>
-</dd><dt>*&lt;sets the file's start address to zero.&gt;
-</dt><dd></dd></dl>
+</dt><dt>*&lt;sets the size of every section to zero; and&gt;
+</dt><dt>*&lt;sets the file's start address to zero.&gt;
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  This option is used to build a <i>.sym</i> file for a VxWorks kernel. It can also be a useful way of reducing the size of a <b>--just-symbols</b> linker input file.</dd></dl>
 
 <dt><b>--compress-debug-sections</b>
 </dt><dd> Compress DWARF debug sections using zlib with SHF_COMPRESSED from the ELF ABI. Note - if compression would actually make a section <i>larger</i>, then it is not compressed.
 </dd><dt><b>--compress-debug-sections=none</b>
-</dt><dd>
-</dd><dt><b>--compress-debug-sections=zlib</b>
-</dt><dd>
-</dd><dt><b>--compress-debug-sections=zlib-gnu</b>
-</dt><dd>
-</dd><dt><b>--compress-debug-sections=zlib-gabi</b>
+</dt><dt><b>--compress-debug-sections=zlib</b>
+</dt><dt><b>--compress-debug-sections=zlib-gnu</b>
+</dt><dt><b>--compress-debug-sections=zlib-gabi</b>
 </dt><dd> For ELF files, these options control how DWARF debug sections are compressed. <b>--compress-debug-sections=none</b> is equivalent to <b>--decompress-debug-sections</b>. <b>--compress-debug-sections=zlib</b> and <b>--compress-debug-sections=zlib-gabi</b> are equivalent to <b>--compress-debug-sections</b>. <b>--compress-debug-sections=zlib-gnu</b> compresses DWARF debug sections using zlib. The debug sections are renamed to begin with <b>.zdebug</b> instead of <b>.debug</b>. Note - if compression would actually make a section <i>larger</i>, then it is not compressed nor renamed.
 </dd><dt><b>--decompress-debug-sections</b>
 </dt><dd> Decompress DWARF debug sections using zlib. The original section names of the compressed sections are restored.
 </dd><dt><b>--elf-stt-common=yes</b>
-</dt><dd>
-</dd><dt><b>--elf-stt-common=no</b>
+</dt><dt><b>--elf-stt-common=no</b>
 </dt><dd> For ELF files, these options control whether common symbols should be converted to the <tt>&quot;STT_COMMON&quot;</tt> or <tt>&quot;STT_OBJECT&quot;</tt> type. <b>--elf-stt-common=yes</b> converts common symbol type to <tt>&quot;STT_COMMON&quot;</tt>. <b>--elf-stt-common=no</b> converts common symbol type to <tt>&quot;STT_OBJECT&quot;</tt>.
 </dd><dt><b>--merge-notes</b>
-</dt><dd>
-</dd><dt><b>--no-merge-notes</b>
+</dt><dt><b>--no-merge-notes</b>
 </dt><dd> For ELF files, attempt (or do not attempt) to reduce the size of any SHT_NOTE type sections by removing duplicate notes.
 </dd><dt><b>-V</b>
-</dt><dd>
-</dd><dt><b>--version</b>
+</dt><dt><b>--version</b>
 </dt><dd> Show the version number of <b>objcopy</b>.
 </dd><dt><b>--verilog-data-width=</b><i>bytes</i>
 </dt><dd> For Verilog output, this options controls the number of bytes converted for each output data element. The input target controls the endianness of the conversion.
 </dd><dt><b>-v</b>
-</dt><dd>
-</dd><dt><b>--verbose</b>
+</dt><dt><b>--verbose</b>
 </dt><dd> Verbose output: list all object files modified. In the case of archives, <b>objcopy -V</b> lists all members of the archive.
 </dd><dt><b>--help</b>
 </dt><dd> Show a summary of the options to <b>objcopy</b>.

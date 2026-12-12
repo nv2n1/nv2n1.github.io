@@ -4,6 +4,7 @@ name: "deductionguidesforstdforward_list"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-deductionguidesforstdforward_list/"
+description: "deductionguidesforstd::forward_list - deductionguidesforstd::forward_list"
 ---
 
 deductionguidesforstd::forward_list - deductionguidesforstd::forward_list
@@ -20,19 +21,19 @@ Note: the extent to which the library determines that a type does not satisfy Le
 <h2>Example</h2>// Run this code 
 
  
-&nbsp;<wbr>&nbsp;#include &lt;forward_list&gt; 
-&nbsp;<wbr>&nbsp;#include &lt;vector&gt; 
-&nbsp;<wbr>&nbsp;int main() { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::vector&lt;int&gt; v = {1, 2, 3, 4}; 
+&nbsp;&nbsp;#include &lt;forward_list&gt; 
+&nbsp;&nbsp;#include &lt;vector&gt; 
+&nbsp;&nbsp;int main() { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::vector&lt;int&gt; v = {1, 2, 3, 4}; 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// uses explicit deduction guide to deduce std::forward_list&lt;int&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::forward_list x(v.begin(), v.end()); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// uses explicit deduction guide to deduce std::forward_list&lt;int&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::forward_list x(v.begin(), v.end()); 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// deduces std::forward_list&lt;std::vector&lt;int&gt;::iterator&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// first phase of overload resolution for list-initialization selects the candidate 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// synthesized from the initializer-list constructor; second phase is not performed and 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// deduction guide has no effect 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::forward_list y{v.begin(), v.end()}; 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// deduces std::forward_list&lt;std::vector&lt;int&gt;::iterator&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// first phase of overload resolution for list-initialization selects the candidate 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// synthesized from the initializer-list constructor; second phase is not performed and 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// deduction guide has no effect 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::forward_list y{v.begin(), v.end()}; 
+&nbsp;&nbsp;}

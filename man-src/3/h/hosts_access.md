@@ -5,6 +5,7 @@ name: "hosts_access"
 section: "3"
 letter: "h"
 url: "/docs/linux/man/3-hosts_access/"
+description: "hosts_access, hosts_ctl, request_init, request_set - access control library"
 ---
 
 hosts_access, hosts_ctl, request_init, request_set - access control library

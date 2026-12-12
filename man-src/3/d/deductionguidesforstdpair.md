@@ -4,6 +4,7 @@ name: "deductionguidesforstdpair"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-deductionguidesforstdpair/"
+description: "deductionguidesforstd::pair - deductionguidesforstd::pair"
 ---
 
 deductionguidesforstd::pair - deductionguidesforstd::pair
@@ -18,11 +19,11 @@ In particular, non-copyable arguments and array to pointer conversion
 <h2>Example</h2>// Run this code 
 
  
-&nbsp;<wbr>&nbsp;#include &lt;utility&gt; 
+&nbsp;&nbsp;#include &lt;utility&gt; 
 
  
-&nbsp;<wbr>&nbsp;int main() 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int a[2], b[3]; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::pair p{a, b}; // explicit deduction guide is used in this case 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;int main() 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int a[2], b[3]; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::pair p{a, b}; // explicit deduction guide is used in this case 
+&nbsp;&nbsp;}

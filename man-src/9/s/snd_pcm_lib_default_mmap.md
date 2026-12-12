@@ -4,6 +4,7 @@ name: "snd_pcm_lib_default_mmap"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_lib_default_mmap/"
+description: "snd_pcm_lib_default_mmap - Default PCM data mmap function"
 ---
 
 snd_pcm_lib_default_mmap - Default PCM data mmap function
@@ -15,7 +16,7 @@ snd_pcm_lib_default_mmap - Default PCM data mmap function
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>PCM substream</dd></dl>
+<dl><dd>PCM substream</dd></dl>
  
 
  <i>area</i>

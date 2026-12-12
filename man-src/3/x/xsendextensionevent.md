@@ -4,6 +4,7 @@ name: "xsendextensionevent"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xsendextensionevent/"
+description: "XSendExtensionEvent - send input extension events to a client"
 ---
 
 XSendExtensionEvent - send input extension events to a client 

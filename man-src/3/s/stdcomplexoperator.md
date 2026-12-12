@@ -4,6 +4,7 @@ name: "stdcomplexoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcomplexoperator/"
+description: "std::complex<T>::operator= - std::complex<T>::operator="
 ---
 
 std::complex&lt;T&gt;::operator= - std::complex&lt;T&gt;::operator=
@@ -66,7 +67,7 @@ cx - complex value to assign
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a complex number 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a complex number 
 constructor <i>(public member function)</i> 
 operator&quot;&quot;if 
 operator&quot;&quot;i A std::complex literal representing pure imaginary number 

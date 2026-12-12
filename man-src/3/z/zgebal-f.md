@@ -26,7 +26,7 @@ description: "zgebal.f –"
  close in norm as possible. Both steps are optional.
  Balancing may reduce the 1-norm of the matrix, and improve the
  accuracy of the computed eigenvalues and/or eigenvectors.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOB</i> </dd>
@@ -69,7 +69,7 @@ description: "zgebal.f –"
 <pre> INFO is INTEGER
  = 0: successful exit.
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -101,7 +101,7 @@ description: "zgebal.f –"
  This subroutine is based on the EISPACK routine CBAL.
  Modified by Tzu-Yi Chen, Computer Science Division, University of
  California at Berkeley, USA</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 161 of file zgebal.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

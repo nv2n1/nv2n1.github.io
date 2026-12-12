@@ -10,7 +10,7 @@ description: "gcm-picker – GNOME Color Manager Color Picker Tool"
 
 <p> gcm-picker &#8211; GNOME Color Manager Color Picker Tool </p>
 <h2>SYNOPSIS</h2>
-<p> <code>gcm-picker</code> [ <code>&#8211;verbose</code> ] </p>
+<p> <code>gcm-picker</code> [ <code>--verbose</code> ] </p>
 <h2>DESCRIPTION</h2>
 <p> This manual page documents briefly the <code>gcm-picker</code> command. </p>
 <p> <code>gcm-picker</code> allows you to pick spot colors.</p>

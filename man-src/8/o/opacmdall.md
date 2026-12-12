@@ -31,8 +31,7 @@ description: "opacmdall (Linux and Switch) Executes a command on all hosts or In
 <dt>-u <i>user</i></dt>
 <dd>The user to perform the command as:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>For hosts, the default is current user code.</dd>
 <dt>&bull;</dt>

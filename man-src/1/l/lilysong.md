@@ -16,19 +16,18 @@ description: "lilysong – manual page for lilysong 2.12.2"
  <code>lilysong</code> <i>&#8211;list-languages</i></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show program&#8217;s version number and exit</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> show this help message and exit</dd>
-<dt><code>&#8211;list-voices</code></dt>
+<dt><code>--list-voices</code></dt>
 <dd> list available Festival voices</dd>
-<dt><code>&#8211;list-languages</code></dt>
+<dt><code>--list-languages</code></dt>
 <dd> list available Festival languages</dd>
-<dt><code>-p</code> PROGRAM, <code>&#8211;play-program</code>=<i>PROGRAM</i></dt>
+<dt><code>-p</code> PROGRAM, <code>--play-program</code>=<i>PROGRAM</i></dt>
 <dd> use PROGRAM to play song immediately</dd></dl>
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>lilysong</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>lilysong</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info lilysong</code></dd></dl>
+<dd> <code>info lilysong</code></dd></dl>
 <p> should give you access to the complete manual. </p>

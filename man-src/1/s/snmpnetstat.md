@@ -21,7 +21,7 @@ description: "snmpnetstat – display networking status and configuration inform
 <h2>OPTIONS</h2>
 <p> The options have the following meaning: </p>
 <p> <code>COMMON OPTIONS</code><br/>
-&nbsp;<wbr>Please see <i><a href="/docs/linux/man/1-snmpcmd/">snmpcmd</a>(1)</i> for a list of possible values for common options as well as their descriptions. </p>
+&nbsp;Please see <i><a href="/docs/linux/man/1-snmpcmd/">snmpcmd</a>(1)</i> for a list of possible values for common options as well as their descriptions. </p>
 <p> <code>-Ca</code> With the default display, show the state of all sockets; normally sockets used by server processes are not shown. </p>
 <p> <code>-Ci</code> Show the state of all of the network interfaces. The interface display provides a table of cumulative statistics regarding packets transferred, errors, and collisions. The network addresses of the interface and the maximum transmission unit (&#8220;mtu&#8221;) are also displayed. </p>
 <p> <code>-Co</code> Show an abbreviated interface status, giving octets in place of packets. This is useful when enquiring virtual interfaces (such as Frame-Relay circuits) on a router. </p>

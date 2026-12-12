@@ -12,8 +12,7 @@ description: "llvm-ranlib – manual page for llvm-ranlib 9"
 <h2>DESCRIPTION</h2>
 <p> OVERVIEW: LLVM Ranlib (llvm-ranlib)</p>
 <dl>
-<dt>
-</dt><dd> This program generates an index to speed access to archives</dd></dl>
+<dd> This program generates an index to speed access to archives</dd></dl>
 <p> USAGE: llvm-ranlib &lt;archive-file&gt;</p>
 <h3>OPTIONS:</h3>
 <dl>

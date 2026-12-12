@@ -24,8 +24,7 @@ description: "flist, flists – list the number of messages in given sequence(s)
 <p> If <code>-fast</code> is given, only the names of the folders searched will be displayed, and <code>flist</code> will suppress all other output. If this option is used in conjunction with <code>-noshowzero</code>, then <code>flist</code> will only print the names of those folders searched that contain messages in in at least one of the specified sequences..SS &quot;Multiple Folders&quot; If the option <code>-all</code> is given (and no folders are specified with <i>+folder</i>), then <code>flist</code> will search all the folders in the top level of the users nmh directory. These folders are all preceded by the read-only folders, which occur as &#8220;<i>atr-cur-</i>&#8221; entries in the user&#8217;s <code>nmh</code> context. </p>
 <p> An example of the output of <code>flist</code> <code>-all</code> is: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 / work / Mail has 5 in sequence unseen(private);
 out of 46 inbox + has 10 in sequence unseen;
@@ -40,8 +39,7 @@ out of 3
 <p> If <code>flist</code> is invoked by a name ending with &#8220;s&#8221; (e.g. <code>flists</code>), then the switch <code>-all</code> is assumed by default. </p>
 <p> The sorting order for the listing is alphabetical (with <code>-alpha</code>), or in a priority order defined by the &#8220;<i>Flist-Order</i>&#8221; profile entry (with <code>-noalpha</code>). Each item in the &#8220;<i>Flist-Order</i>&#8221; is a folder name or a folder name pattern that uses * to match zero or more characters. Longer matching patterns have precedence over shorter matching patterns. For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Flist-Order: personal petproject mh* * admin *junk
 </pre>
@@ -68,14 +66,10 @@ Flist-Order: personal petproject mh* * admin *junk
 <dt>-sequence</dt>
 <dd> The Unseen-Sequence profile entry.</dd>
 <dt>-showzero</dt>
-<dd>
-</dd><dt>-noall</dt>
-<dd>
-</dd><dt>-norecurse</dt>
-<dd>
-</dd><dt>-noalpha</dt>
-<dd>
-</dd><dt>-nofast</dt>
-<dd></dd></dl>
+<dt>-noall</dt>
+<dt>-norecurse</dt>
+<dt>-noalpha</dt>
+<dt>-nofast</dt>
+</dl>
 <h2>CONTEXT</h2>
 <p> If <i>+folder</i> is given, it will become the current folder. If multiple folders are given, the last one specified will become the current folder. </p>

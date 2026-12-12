@@ -19,34 +19,26 @@ description: "PDL::Indexing – Introduction to indexing and slicing piddles."
 <p> You can access the dimensions of a piddle as a Perl list and otherwise determine the size of a piddle with several methods. The important ones are:</p>
 <dl>
 <dt>nelem &#8211; the total number of elements in a PDL</dt>
-<dd>
-</dd><dt>ndims &#8211; returns the number of dimensions in a PDL</dt>
-<dd>
-</dd><dt>dims &#8211; returns the dimension list of a PDL as a Perl list</dt>
-<dd>
-</dd><dt>dim &#8211; returns the size of a particular dimension of a PDL</dt>
-<dd></dd></dl>
+<dt>ndims &#8211; returns the number of dimensions in a PDL</dt>
+<dt>dims &#8211; returns the dimension list of a PDL as a Perl list</dt>
+<dt>dim &#8211; returns the size of a particular dimension of a PDL</dt>
+</dl>
 <h3>Indexing and Dataflow</h3>
 <p>PDL maintains a notion of &#8220;dataflow&#8221; between a piddle and indexed subfields of that piddle. When you produce an indexed subfield or single element of a parent piddle, the child and parent remain attached until you manually disconnect them. This lets you represent the same data different ways within your code &#8212; for example, you can consider an RGB image simultaneously as a collection of (R,G,B) values in a 3 x 1000 x 1000 image, and as three separate 1000 x 1000 color planes stored in different variables. Modifying any of the variables changes the underlying memory, and the changes are reflected in all representations of the data. </p>
 <p> There are two important methods that let you control dataflow connections between a child and parent PDL:</p>
 <dl>
 <dt>copy &#8211; forces an explicit copy of a PDL</dt>
-<dd>
-</dd><dt>sever &#8211; breaks the dataflow connection between a PDL and its parents (if any)</dt>
-<dd></dd></dl>
+<dt>sever &#8211; breaks the dataflow connection between a PDL and its parents (if any)</dt>
+</dl>
 <h3>Threading and Dimension Order</h3>
 <p>Most PDL operations act on the first few dimensions of their piddle arguments. For example, <tt>&quot;sumover&quot;</tt> sums all elements along the first dimension in the list (dimension 0). If you feed in a three-dimensional piddle, then the first dimension is considered the &#8220;active&#8221; dimension and the later dimensions are &#8220;thread&#8221; dimensions because they are simply looped over. There are several ways to transpose or re-order the dimension list of a PDL. Those techniques are very fast since they don&#8217;t touch the underlying data, only change the way that PDL accesses the data. The main dimension ordering functions are:</p>
 <dl>
 <dt>mv &#8211; moves a particular dimension somewhere else in the dimension list</dt>
-<dd>
-</dd><dt>xchg &#8211; exchanges two dimensions in the dimension list, leaving the rest alone</dt>
-<dd>
-</dd><dt>reorder &#8211; allows wholesale mixing of the dimensions</dt>
-<dd>
-</dd><dt>clump &#8211; clumps together two or more small dimensions into one larger one</dt>
-<dd>
-</dd><dt>squeeze &#8211; eliminates any dimensions of size 1</dt>
-<dd></dd></dl>
+<dt>xchg &#8211; exchanges two dimensions in the dimension list, leaving the rest alone</dt>
+<dt>reorder &#8211; allows wholesale mixing of the dimensions</dt>
+<dt>clump &#8211; clumps together two or more small dimensions into one larger one</dt>
+<dt>squeeze &#8211; eliminates any dimensions of size 1</dt>
+</dl>
 <h3>Physical and Dummy Dimensions</h3>
 <dl>
 <dt>&bull;</dt>

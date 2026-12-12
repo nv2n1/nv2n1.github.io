@@ -12,7 +12,7 @@ description: "yum-changelog"
 <h2>SYNOPSIS</h2>
 <p> The <code>yum-changelog</code> package</p>
 <h2>DESCRIPTION</h2>
-<p> <code><a href="/docs/linux/man/1-yum-changelog/">yum-changelog</a>(1)</code> is a Yum plugin for viewing package changelogs before/after updating. yum will invoke <code><a href="/docs/linux/man/1-yum-changelog/">yum-changelog</a>(1)</code> plugin if the <code>&#8211;changelog</code> option or the <code>changelog</code> command is used with yum.</p>
+<p> <code><a href="/docs/linux/man/1-yum-changelog/">yum-changelog</a>(1)</code> is a Yum plugin for viewing package changelogs before/after updating. yum will invoke <code><a href="/docs/linux/man/1-yum-changelog/">yum-changelog</a>(1)</code> plugin if the <code>--changelog</code> option or the <code>changelog</code> command is used with yum.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt>&#8211;changelog</dt>
@@ -24,8 +24,7 @@ description: "yum-changelog"
 <h2>FILES</h2>
 <p> <i>/etc/yum/pluginconf.d/changelog.conf</i></p>
 <dl>
-<dt>
-</dt><dd> The system wide configuration file. See <code><a href="/docs/linux/man/5-yum-changelog-conf/">yum-changelog.conf</a>(5)</code> for more information.</dd></dl>
+<dd> The system wide configuration file. See <code><a href="/docs/linux/man/5-yum-changelog-conf/">yum-changelog.conf</a>(5)</code> for more information.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> # yum <code>changelog</code> 2008-Jan yum\*<br/>
  Listing changelogs since: 2008-01-18 </p>
@@ -33,7 +32,7 @@ description: "yum-changelog"
  * Wed Jan 30 17:00:00 2008 Tim Lauridsen &lt;timlau [at] fedoraproject.org&gt;<br/>
  &#8211; mark as 1.1.11 </p>
 <p> changelog stats. 33 pkgs, 12 source pkgs, 1 changelog </p>
-<p> # yum update ktechlab <code>&#8211;changelog</code><br/>
+<p> # yum update ktechlab <code>--changelog</code><br/>
  Loading &quot;changelog&quot; plugin<br/>
  Setting up Update Process<br/>
  Setting up repositories<br/>
@@ -55,8 +54,7 @@ description: "yum-changelog"
 </pre>
 <h2>AUTHORS</h2>
 <dl>
-<dt>
-</dt><dd> Chitlesh Goorah &lt;chitlesh [at] fedoraproject.org&gt;<br/>
+<dd> Chitlesh Goorah &lt;chitlesh [at] fedoraproject.org&gt;<br/>
  Panu Matilainen &lt;pmatilai [at] laiskiainen.org&gt;<br/>
  James Antill &lt;james [at] and.org&gt;</dd></dl>
 <h2>SEE ALSO</h2>

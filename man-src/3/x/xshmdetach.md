@@ -4,6 +4,7 @@ name: "xshmdetach"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xshmdetach/"
+description: "XShmQueryExtension, XShmQueryVersion, XShmPixmapFormat, XShmAttach, XShmDetach XShmCreateImage, XShmPutImage, XShmGetImage, XShmCreatePixmap,..."
 ---
 
 XShmQueryExtension, XShmQueryVersion, XShmPixmapFormat, XShmAttach, XShmDetach XShmCreateImage, XShmPutImage, XShmGetImage, XShmCreatePixmap, XShmGetEventBase - X Shared Memory extension functions 

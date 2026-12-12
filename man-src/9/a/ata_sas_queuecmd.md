@@ -13,8 +13,7 @@ description: "ata_sas_queuecmd – Issue SCSI cdb to libata-managed device"
 <h2>Arguments</h2>
 <p><i>cmd</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI command to be sent</dd></dl>
+<dd>SCSI command to be sent</dd></dl>
 <p> <i>ap</i></p>
 <dl>
 <dd>ATA port to which the command is being sent</dd></dl>

@@ -16,9 +16,9 @@ description: "gcin-setup – configuration tools of gcin"
 <h2>CONFFILES</h2>
 <p> Those conffiles below will be created automatically by gcin-setup, except gcin-bell-volume and gcin-sound-play-overlap. </p>
 <p> If you want to write conffiles by yourself, please make sure you have the config directory: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>mkdir -p&nbsp;<wbr>$HOME/.gcin/config </p>
+<p>&nbsp;&nbsp;mkdir -p&nbsp;$HOME/.gcin/config </p>
 <p> After that, you may try: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>echo zo&nbsp;<wbr>&gt;&nbsp;<wbr>$HOME/.gcin/config/phonetic-keyboard </p>
+<p>&nbsp;&nbsp;echo zo&nbsp;&gt;&nbsp;$HOME/.gcin/config/phonetic-keyboard </p>
 <p> Thus you make a <code>phonetic-keyboard</code> file with its content <code>zo</code>, which means you select the standard style with 1234 selection method. </p>
 <p> All available conffiles are listed, and default options are showed <code>bold</code>.</p>
 <dl>
@@ -73,24 +73,24 @@ description: "gcin-setup – configuration tools of gcin"
 <dd> Available input methods to be cyclic selected by Control-Shift.</dd></dl>
 <p> OPTIONS MEANINGS<br/>
  <code>2147483647 All input methods are enabled.</code> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>Ctrl-Alt-1 Chanjei input method, version 3 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>4&nbsp;<wbr>&nbsp;<wbr>Ctrl-Alt-2 Chanjei input method, version 5 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>8&nbsp;<wbr>&nbsp;<wbr>Ctrl-Alt-3 Bopomofo input method </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>16&nbsp;<wbr>&nbsp;<wbr>Ctrl-Alt-4 Symbols virtual keyboard </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>32&nbsp;<wbr>&nbsp;<wbr>Ctrl-Alt-5 Pinyin input method </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>64&nbsp;<wbr>&nbsp;<wbr>Ctrl-Alt-6 Tsin intelligent Bopomofo input method </p>
-<p>&nbsp;<wbr>128&nbsp;<wbr>&nbsp;<wbr>Ctrl-Alt-7 Dayi input method </p>
-<p>&nbsp;<wbr>256&nbsp;<wbr>&nbsp;<wbr>Ctrl-Alt-8 Array input method, 30 keys version </p>
-<p>&nbsp;<wbr>512&nbsp;<wbr>&nbsp;<wbr>Ctrl-Alt-9 Boshiamy input method, aka Liu&#8217;s input method </p>
-<p>1024&nbsp;<wbr>&nbsp;<wbr>Ctrl-Alt-0 Direct input for UTF-32&nbsp;<wbr>(U+)&nbsp;<wbr>or Big-5 characters </p>
-<p>2048&nbsp;<wbr>&nbsp;<wbr>Ctrl-Alt&#8211; Simple Chanjei input method </p>
-<p>4096&nbsp;<wbr>&nbsp;<wbr>Ctrl-Alt-=&nbsp;<wbr>Japanese anthy input method </p>
-<p>8192&nbsp;<wbr>&nbsp;<wbr>Ctrl-Alt-`&nbsp;<wbr>Greek letters input method </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>16384&nbsp;<wbr>&nbsp;<wbr>Ctrl-Alt-[&nbsp;<wbr>Latin letters input method </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>32768&nbsp;<wbr>&nbsp;<wbr>Ctrl-Alt-]&nbsp;<wbr>Jyutping input method </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>65536&nbsp;<wbr>&nbsp;<wbr>Ctrl-Alt-\&nbsp;<wbr>NewCJ3 input method </p>
+<p>&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;Ctrl-Alt-1 Chanjei input method, version 3 </p>
+<p>&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;Ctrl-Alt-2 Chanjei input method, version 5 </p>
+<p>&nbsp;&nbsp;&nbsp;8&nbsp;&nbsp;Ctrl-Alt-3 Bopomofo input method </p>
+<p>&nbsp;&nbsp;16&nbsp;&nbsp;Ctrl-Alt-4 Symbols virtual keyboard </p>
+<p>&nbsp;&nbsp;32&nbsp;&nbsp;Ctrl-Alt-5 Pinyin input method </p>
+<p>&nbsp;&nbsp;64&nbsp;&nbsp;Ctrl-Alt-6 Tsin intelligent Bopomofo input method </p>
+<p>&nbsp;128&nbsp;&nbsp;Ctrl-Alt-7 Dayi input method </p>
+<p>&nbsp;256&nbsp;&nbsp;Ctrl-Alt-8 Array input method, 30 keys version </p>
+<p>&nbsp;512&nbsp;&nbsp;Ctrl-Alt-9 Boshiamy input method, aka Liu&#8217;s input method </p>
+<p>1024&nbsp;&nbsp;Ctrl-Alt-0 Direct input for UTF-32&nbsp;(U+)&nbsp;or Big-5 characters </p>
+<p>2048&nbsp;&nbsp;Ctrl-Alt&#8211; Simple Chanjei input method </p>
+<p>4096&nbsp;&nbsp;Ctrl-Alt-=&nbsp;Japanese anthy input method </p>
+<p>8192&nbsp;&nbsp;Ctrl-Alt-`&nbsp;Greek letters input method </p>
+<p>&nbsp;&nbsp;16384&nbsp;&nbsp;Ctrl-Alt-[&nbsp;Latin letters input method </p>
+<p>&nbsp;&nbsp;32768&nbsp;&nbsp;Ctrl-Alt-]&nbsp;Jyutping input method </p>
+<p>&nbsp;&nbsp;65536&nbsp;&nbsp;Ctrl-Alt-\&nbsp;NewCJ3 input method </p>
 <p> 2147483647 minus numbers of input methods, then you get the configuration number. For example, to disable Greek and Latin letters, calculate 2147483647 &#8211; 8192 &#8211; 16384 = 2147459071. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>echo 2147459071&nbsp;<wbr>&gt;&nbsp;<wbr>$HOME/.gcin/config/gcin-flags-im-enabled </p>
+<p>&nbsp;&nbsp;echo 2147459071&nbsp;&gt;&nbsp;$HOME/.gcin/config/gcin-flags-im-enabled </p>
 <p> Then you get it.</p>
 <dl>
 <dt><code>$HOME/.gcin/config/gcin-font-name</code> <i>string</i></dt>

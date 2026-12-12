@@ -5,6 +5,7 @@ name: "tarantool"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tarantool/"
+description: "tarantool- a Lua application server and a NoSQL database"
 ---
 
 tarantool- a Lua application server and a NoSQL database 

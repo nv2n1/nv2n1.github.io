@@ -4,6 +4,7 @@ name: "stderror_codecategory"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stderror_codecategory/"
+description: "std::error_code::category - std::error_code::category"
 ---
 
 std::error_code::category - std::error_code::category
@@ -24,5 +25,5 @@ The error category of the error value.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains the value of the error_code 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains the value of the error_code 
 value <i>(public member function)</i> 

@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-rmnews/"
 description: "rmnews – expunge and remove news articles"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>rmnews &#8211; expunge and remove news articles</p>
 <h2>Synopsis</h2>
@@ -20,4 +20,4 @@ description: "rmnews – expunge and remove news articles"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>

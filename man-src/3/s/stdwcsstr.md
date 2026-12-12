@@ -4,6 +4,7 @@ name: "stdwcsstr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdwcsstr/"
+description: "std::wcsstr - std::wcsstr"
 ---
 
 std::wcsstr - std::wcsstr
@@ -31,11 +32,11 @@ Pointer to the first character of the found substring in dest, or NULL if no suc
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;find characters in the string 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;find characters in the string 
 find <i>(public member function of std::basic_string&lt;CharT,Traits,Allocator&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;finds the first occurrence of a substring of characters 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finds the first occurrence of a substring of characters 
 strstr <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;finds the first occurrence of a wide character in a wide string 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finds the first occurrence of a wide character in a wide string 
 wcschr <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;finds the last occurrence of a wide character in a wide string 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finds the last occurrence of a wide character in a wide string 
 wcsrchr <i>(function)</i> 

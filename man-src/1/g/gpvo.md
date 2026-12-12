@@ -33,7 +33,7 @@ description: "gpvo – GNU PIC object file viewer"
 <dd> Display symbol table.</dd>
 <dt><code>-v</code>, &#8211;version</dt>
 <dd> Show the version information and exit.</dd>
-<dt><code>-x FILE</code>,<code> &#8211;export FILE</code></dt>
+<dt><code>-x FILE</code>,<code> --export FILE</code></dt>
 <dd> Export the external symbols.</dd>
 <dt><code>-y</code>, &#8211;extended</dt>
 <dd> Enable 18xx extended mode.</dd></dl>

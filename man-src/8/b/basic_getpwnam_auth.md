@@ -16,15 +16,11 @@ description: "basic_getpwnam_auth – Local Users auth helper for Squid"
 <p> This has the following advantages over the NCSA module:</p>
 <dl>
 <dt>&#8211; Allows authentication of all known local users</dt>
-<dd>
-</dd><dt>&#8211; Allows authentication through nsswitch.conf</dt>
-<dd>
-</dd><dt>&#8211; Can handle NIS(+) requests</dt>
-<dd>
-</dd><dt>&#8211; Can handle LDAP requests</dt>
-<dd>
-</dd><dt>&#8211; Can handle PAM requests</dt>
-<dd></dd></dl>
+<dt>&#8211; Allows authentication through nsswitch.conf</dt>
+<dt>&#8211; Can handle NIS(+) requests</dt>
+<dt>&#8211; Can handle LDAP requests</dt>
+<dt>&#8211; Can handle PAM requests</dt>
+</dl>
 <h2>Configuration</h2>
 <dl>
 <dd><code>auth_param basic program /path/to/basic_getpwnam_auth</code><br/>
@@ -39,11 +35,11 @@ description: "basic_getpwnam_auth – Local Users auth helper for Squid"
 <p> Based on original code by <i>Jon Thackray &lt;jrmt [at] uk.gdscorp.com&gt;.</i> </p>
 <p> This manual was written by <i>Amos Jeffries &lt;amosjeffries [at] squid-cache.org&gt;</i></p>
 <h2>Copyright</h2>
-<p>&nbsp;<wbr>*&nbsp;<wbr>Copyright&nbsp;<wbr>(C)&nbsp;<wbr>1996-2016 The Squid Software Foundation and contributors<br/>
-&nbsp;<wbr>*<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Squid software is distributed under GPLv2+&nbsp;<wbr>license and includes<br/>
-&nbsp;<wbr>*&nbsp;<wbr>contributions from numerous individuals and organizations.<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Please see the COPYING and CONTRIBUTORS files for details. </p>
+<p>&nbsp;*&nbsp;Copyright&nbsp;(C)&nbsp;1996-2016 The Squid Software Foundation and contributors<br/>
+&nbsp;*<br/>
+&nbsp;*&nbsp;Squid software is distributed under GPLv2+&nbsp;license and includes<br/>
+&nbsp;*&nbsp;contributions from numerous individuals and organizations.<br/>
+&nbsp;*&nbsp;Please see the COPYING and CONTRIBUTORS files for details. </p>
 <p> This program and documentation is copyright to the authors named above. </p>
 <p> Distributed under the GNU General Public License (GNU GPL) version 2 or later (GPLv2+).</p>
 <h2>Questions</h2>

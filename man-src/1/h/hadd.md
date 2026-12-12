@@ -19,7 +19,7 @@ description: "hadd – Merge ROOT histogram files into one file"
 <p> A <code>Users Guide</code> is available from here. </p>
 <p> The classes of ROOT are all documented by the automatic documentation system, and is available online.</p>
 <h2>ORIGINAL AUTHORS</h2>
-<p>&nbsp;<wbr>Sven A. Schmidt <i>sven.schmidt [at] cern.ch</i>, Dirk Geppert, and Rene Brun <i>Rene.Brun [at] cern.ch</i></p>
+<p>&nbsp;Sven A. Schmidt <i>sven.schmidt [at] cern.ch</i>, Dirk Geppert, and Rene Brun <i>Rene.Brun [at] cern.ch</i></p>
 <h2>COPYRIGHT</h2>
 <p> This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version. </p>
 <p> This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details. </p>

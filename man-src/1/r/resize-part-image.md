@@ -13,7 +13,7 @@ description: "resize-part-image – resize a partition image"
 <p> <code>resize-part-image [ options ] IMAGE SIZE [OUTPUT]</code> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-v | &#8211;verbose</code></dt>
+<dt><code>-v | --verbose</code></dt>
 <dd> show output of resize and fsck commands</dd>
 <dt><code>IMAGE</code></dt>
 <dd> Target file for resizing</dd>
@@ -27,8 +27,7 @@ description: "resize-part-image – resize a partition image"
 <h2>SEE ALSO</h2>
 <dl>
 <dt><code><a href="/docs/linux/man/8-resize2fs/">resize2fs</a></code>(8)</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>AUTHOR</h2>
 <p> This manpage was written by Dustin Kirkland &lt;kirkland [at] canonical.com&gt; for Ubuntu systems (but may be used by others). Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 3 published by the Free Software Foundation. </p>
 <p> On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL. </p>

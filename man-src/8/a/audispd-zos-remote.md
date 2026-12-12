@@ -94,13 +94,13 @@ setr raclist(@LINUX) refresh</pre>
 <h2>Errors</h2>
 <p>Errors and warnings are reported to syslog (under DAEMON facility). In situations where the event was submitted but the z/OS server returned an error condition, the logged message brings a name followed by a human-readable description. Below are some common errors conditions:</p>
 <dl>
-<dt><code>NOTREQ &#8211; No logging required</code></dt>
+<dt><code>NOTREQ -- No logging required</code></dt>
 <dd>Resource (audit record type) is not set to be logged in the RACF server &#8211; The @LINUX Class profile governing this audit record type is set to ignore. See <code>IBM z/OS RACF Server configuration</code></dd>
-<dt><code>UNDETERMINED &#8211; Undetermined result</code></dt>
+<dt><code>UNDETERMINED -- Undetermined result</code></dt>
 <dd>No profile found for specified resource. There is no @LINUX Class configured or no @LINUX Class profile associated with this audit record type. See <code>IBM z/OS RACF Server configuration</code></dd>
-<dt><code>UNAUTHORIZED &#8211; The user does not have authority the R_auditx service</code></dt>
+<dt><code>UNAUTHORIZED -- The user does not have authority the R_auditx service</code></dt>
 <dd>The user ID associated with the ITDS doesn&#8217;t have READ access to the IRR.AUDITX FACILITY Class profile. See <code>IBM z/OS RACF Server configuration</code></dd>
-<dt><code>UNSUF_AUTH &#8211; The user has unsuficient authority for the requested function</code></dt>
+<dt><code>UNSUF_AUTH -- The user has unsuficient authority for the requested function</code></dt>
 <dd>The RACF user ID used to perform Remote Audit requests (as configured in <code><a href="/docs/linux/man/5-zos-remote-conf/">zos-remote.conf</a></code>(5)) don&#8217;t have access to the IRR.LDAP.REMOTE.AUDIT FACILITY Class profile. See <code>IBM z/OS RACF Server configuration</code> </dd>
 <h2>Bugs</h2>
 <p>The plugin currently does remote auditing in a best-effort basis, and will dischard events in case the z/OS server cannot be contacted (network failures) or in any other case that event submission fails. </p>

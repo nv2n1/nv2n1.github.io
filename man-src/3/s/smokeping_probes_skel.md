@@ -4,6 +4,7 @@ name: "smokeping_probes_skel"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_skel/"
+description: "Smokeping::probes::skel - a skeleton for Smokeping Probes"
 ---
 
 Smokeping::probes::skel - a skeleton for Smokeping Probes 

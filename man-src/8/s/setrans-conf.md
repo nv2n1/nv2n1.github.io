@@ -4,6 +4,7 @@ name: "setrans-conf"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-setrans-conf/"
+description: "setrans.conf - translation configuration file for MCS/MLS SELinux systems"
 ---
 
 setrans.conf - translation configuration file for MCS/MLS SELinux systems 
@@ -46,7 +47,7 @@ The <i>/etc/selinux/{SELINUXTYPE}/setrans.conf</i> configuration file specifies 
 </dd><dt>s0:c1=Accounting
 </dt><dd>defines a translation of sensitivity s0 with category c1 to Accounting.
 </dd><dt>s2:c1,c2,c3=Confidential3Categories
-</dt><dd></dd><dt>s2:c1.c3=Confidential3Categories
+</dt><dt>s2:c1.c3=Confidential3Categories
 </dt><dd>both define a translation of sensitivity s2 with categories c1, c2 and c3 to Confidential3Categories.
 </dd><dt>s5=TopSecret
 </dt><dd>defines a translation of sensitivity s5 with no categories to TopSecret.</dd></dl>
@@ -60,9 +61,9 @@ The <i>/etc/selinux/{SELINUXTYPE}/setrans.conf</i> configuration file specifies 
 </dd><dt>s1!c5,c9
 </dt><dd>if category bits 5 and 9 are set and the sensitivity level is s1, the constraint will fail and the original context will be returned. 
 <h2>Author</h2>
-&nbsp;<wbr>Written by Joe Nall&nbsp;<wbr>&lt;joe [at] nall.com&gt;. 
-&nbsp;<wbr>Updated by Ted X. Toth&nbsp;<wbr>&lt;txtoth [at] gmail.com&gt;. 
-&nbsp;<wbr>
+&nbsp;Written by Joe Nall&nbsp;&lt;joe [at] nall.com&gt;. 
+&nbsp;Updated by Ted X. Toth&nbsp;&lt;txtoth [at] gmail.com&gt;. 
+&nbsp;
 <h2>See Also</h2>
 <a HREF="/docs/linux/man/8-selinux/">selinux</a>(8), <a HREF="/docs/linux/man/8-mcs/">mcs</a>(8), mls(8), <a HREF="/docs/linux/man/1-chcon/">chcon</a>(1) 
 <h2>Files</h2>

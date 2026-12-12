@@ -5,6 +5,7 @@ name: "razor-check"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-razor-check/"
+description: "\"razor-check\" - Razor Filtering Agent"
 ---
 
 &quot;razor-check&quot; - Razor Filtering Agent 

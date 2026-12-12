@@ -21,25 +21,20 @@ dblink(text connname, text sql[, bool fail_on_error]) returns setof record
 <h2>ARGUMENTS</h2>
 <p> <i>connname</i></p>
 <dl>
-<dt>
-</dt><dd> Name of the connection to use; omit this parameter to use the unnamed connection.</dd></dl>
+<dd> Name of the connection to use; omit this parameter to use the unnamed connection.</dd></dl>
 <p> <i>connstr</i></p>
 <dl>
-<dt>
-</dt><dd> A connection info string, as previously described for <code>dblink_connect</code>.</dd></dl>
+<dd> A connection info string, as previously described for <code>dblink_connect</code>.</dd></dl>
 <p> <i>sql</i></p>
 <dl>
-<dt>
-</dt><dd> The SQL query that you wish to execute in the remote database, for example select * from foo.</dd></dl>
+<dd> The SQL query that you wish to execute in the remote database, for example select * from foo.</dd></dl>
 <p> <i>fail_on_error</i></p>
 <dl>
-<dt>
-</dt><dd> If true (the default when omitted) then an error thrown on the remote side of the connection causes an error to also be thrown locally. If false, the remote error is locally reported as a NOTICE, and the function returns no rows.</dd></dl>
+<dd> If true (the default when omitted) then an error thrown on the remote side of the connection causes an error to also be thrown locally. If false, the remote error is locally reported as a NOTICE, and the function returns no rows.</dd></dl>
 <h2>RETURN VALUE</h2>
 <p> The function returns the row(s) produced by the query. Since <code>dblink</code> can be used with any query, it is declared to return record, rather than specifying any particular set of columns. This means that you must specify the expected set of columns in the calling query &#8212; otherwise PostgreSQL would not know what to expect. Here is an example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 SELECT *
     FROM dblink('dbname=mydb', 'select proname, prosrc from pg_proc')
@@ -51,8 +46,7 @@ SELECT *
 <h2>NOTES</h2>
 <p> A convenient way to use <code>dblink</code> with predetermined queries is to create a view. This allows the column type information to be buried in the view, instead of having to spell it out in every query. For example, </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 CREATE VIEW myremote_pg_proc AS<br/>
     SELECT *<br/>
         FROM dblink(&#8216;dbname=postgres&#8217;, &#8216;select proname, prosrc from pg_proc&#8217;)<br/>
@@ -61,8 +55,7 @@ SELECT *FROM myremote_pg_proc WHERE proname LIKE &#8216;bytea%&#8217;;
 </dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 SELECT *FROM dblink('dbname=postgres', 'select proname, prosrc from pg_proc')
     AS t1(proname name, prosrc text) WHERE proname LIKE 'bytea%';

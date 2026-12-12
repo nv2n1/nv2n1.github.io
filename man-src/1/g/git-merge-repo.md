@@ -13,20 +13,18 @@ description: "git-merge-repo – Merge two repo histories"
 <p> <code>git-merge-repo</code> &lt;repo&gt; &lt;branch&gt; &lt;directory&gt; [&#8211;squash]</p>
 <h2>DESCRIPTION</h2>
 <p> Merges a repository&#8217;s history with the current repository, inside a specified directory. </p>
-<p> Optional <code>&#8211;squash</code> flag skips the full history and generates only one commit for the merge.</p>
+<p> Optional <code>--squash</code> flag skips the full history and generates only one commit for the merge.</p>
 <h2>EXAMPLES</h2>
 <p> Merges a local repo&#8217;s <code>frontend</code> branch into the current repo&#8217;s <code>web</code> folder:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git merge-repo ../app/.git frontend web
 </pre>
 </dd></dl>
 <p> Merges a remote repo&#8217;s <code>master</code> branch into the current repo&#8217;s folder:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git merge-repo git [at] github.com:tj/git-extras.git master .
 </pre>

@@ -14,10 +14,8 @@ description: "newscache.conf"
 <p>The file <i>/etc/newscache.conf</i> defines all the <code>NewsCache &#8216;s</code> configuration options. It is also used for <code><a href="/docs/linux/man/8-updatenews/">updatenews</a>(8)</code> ,which is responsible for submitting articles from the outgoing spool directory and prefetching newsgroups and <code><a href="/docs/linux/man/8-newscacheclean/">newscacheclean</a>(8),</code> which cleans up the Cache. </p>
 <dl>
 <dt>NewsCache is a free cache server for USENET News. NewsCache acts to news reading clients like a news server, except that it stores only those articles that have been requested by at least one client. NewsCache targets problems of the current News System like network bandwidth consumption or the IO load caused by news clients. NewsCache acts to the upstream news server like a news reader programm.</dt>
-<dd>
-</dd><dt>It supports principles the following modes (for a detailed description read ServerSpec Configuration Options below):</dt>
-<dd>
-</dd><dt><i>cached</i></dt>
+<dt>It supports principles the following modes (for a detailed description read ServerSpec Configuration Options below):</dt>
+<dt><i>cached</i></dt>
 <dd>NewsCache store every retrieved article in his internal cache. If this article is retrieved by another news reader client, then NewsCache can get the article from his cache instead of retrieving this article again from the upstream newsserver.</dd>
 <dt><i>not-cached</i></dt>
 <dd>NewsCache act as a &quot;proxy&quot; and does&#8217;nt store retrieved article in his local cache. This is usefull for combined multiple local newsserver configuration.</dd>
@@ -134,11 +132,10 @@ hugo:at.test:at.test:at.test:post
 <dt>NoServer { Read <i>GroupSpec</i> PostTo <i>GroupSpec</i> }</dt>
 <dd>to specify what newsgroup has to be retrieved by no news server and to which newsgroups no articles should be posted to. Or:</dd>
 <dt>Server news.host Service</dt>
-<dd>
-</dd><dd><i>news.host</i> is the name of the news server and <i>Service</i> indicates the port, where the news server is listening for connections.</dd>
+<dd><i>news.host</i> is the name of the news server and <i>Service</i> indicates the port, where the news server is listening for connections.</dd>
 <dt>Read <i>NewsgroupList</i></dt>
 <dd>The comma separated list specifiy the wildmat newsgroup specifications. Each element of the list will be fetched with the list active element. Example: Read at.*,de.* will send to the upstream newsserver the following two commands: list active at.* and list active de.*. For details see section 2.1.2 LIST ACTIVE [WILDMAT] of RFC2980. These parameter can help you saving bandwidth. <i>AccessSpec Configuration Options</i><br/>
-&nbsp;<wbr>. No default value.</dd>
+&nbsp;. No default value.</dd>
 <dt>PostTo <i>NGSpecification</i></dt>
 <dd>NewsCache post an article to the best matching upstream newsserver. If the article cannot be submitted immediately, it is kept for later transmission. See the example: Multiple Upstream NewsServer.</dd>
 <dt>GroupTimeout <i>seconds</i></dt>
@@ -150,12 +147,9 @@ hugo:at.test:at.test:at.test:post
  <i>[not-]offline</i>
  <i>semioffline</i></pre>
 <dl>
-<dd>
-</dd><dl>
-<dt>
-</dt><dt>[not-]setpostflag</dt>
-<dd>
-</dd><dd>set postflag to n in the active database, if posting to the news server is not allowed. not-setpostflag, setpostflag indicates whether the postflag of newsgroups on servers without posting permission should be set to `n&#8217;.</dd>
+<dl>
+<dt>[not-]setpostflag</dt>
+<dd>set postflag to n in the active database, if posting to the news server is not allowed. not-setpostflag, setpostflag indicates whether the postflag of newsgroups on servers without posting permission should be set to `n&#8217;.</dd>
 <dt>[not-]cached</dt>
 <dd>not-cached, cached indicate, whether groups from this server should be cached or not. </dd>
 <dt>[not-]offline</dt>

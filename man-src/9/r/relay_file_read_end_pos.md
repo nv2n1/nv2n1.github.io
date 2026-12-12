@@ -4,6 +4,7 @@ name: "relay_file_read_end_pos"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-relay_file_read_end_pos/"
+description: "relay_file_read_end_pos - return the new read position"
 ---
 
 relay_file_read_end_pos - return the new read position
@@ -15,7 +16,7 @@ relay_file_read_end_pos - return the new read position
 <h2>Arguments</h2>
 
 <i>buf</i>
-<dl><dd></dd><dd>relay channel buffer</dd></dl>
+<dl><dd>relay channel buffer</dd></dl>
  
 
  <i>read_pos</i>

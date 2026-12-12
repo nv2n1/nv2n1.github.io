@@ -4,6 +4,7 @@ name: "stdmake_error_conditionstdfuture_errc"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmake_error_conditionstdfuture_errc/"
+description: "std::make_error_condition(std::future_errc) - std::make_error_condition(std::future_errc)"
 ---
 
 std::make_error_condition(std::future_errc) - std::make_error_condition(std::future_errc)
@@ -31,8 +32,8 @@ A value of type std::error_condition that holds the error code number from e ass
 <h2>See also</h2>
 
 error_condition holds a portable error code 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 <i>(C++11)</i> 
 future_errc identifies the future error codes 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(enum)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(enum)</i> 
 <i>(C++11)</i> 

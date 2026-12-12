@@ -10,17 +10,17 @@ description: "nfstest.test_util – Test utilities module"
 <p>nfstest.test_util &#8211; Test utilities module</p>
 <h2>Description</h2>
 <p>Provides a set of tools for testing either the NFS client or the NFS server, most of the functionality is focused mainly on testing the client. These tools include the following: </p>
-<p>&nbsp;<wbr>&#8211; Process command line arguments<br/>
-&nbsp;<wbr>&#8211; Provide functionality for PASS/FAIL<br/>
-&nbsp;<wbr>&#8211; Provide test grouping functionality<br/>
-&nbsp;<wbr>&#8211; Provide multiple client support<br/>
-&nbsp;<wbr>&#8211; Logging mechanism<br/>
-&nbsp;<wbr>&#8211; Debug info control<br/>
-&nbsp;<wbr>&#8211; Mount/Unmount control<br/>
-&nbsp;<wbr>&#8211; Create files/directories<br/>
-&nbsp;<wbr>&#8211; Provide mechanism to start a packet trace<br/>
-&nbsp;<wbr>&#8211; Provide mechanism to simulate a network partition<br/>
-&nbsp;<wbr>&#8211; Support for pNFS testing </p>
+<p>&nbsp;&#8211; Process command line arguments<br/>
+&nbsp;&#8211; Provide functionality for PASS/FAIL<br/>
+&nbsp;&#8211; Provide test grouping functionality<br/>
+&nbsp;&#8211; Provide multiple client support<br/>
+&nbsp;&#8211; Logging mechanism<br/>
+&nbsp;&#8211; Debug info control<br/>
+&nbsp;&#8211; Mount/Unmount control<br/>
+&nbsp;&#8211; Create files/directories<br/>
+&nbsp;&#8211; Provide mechanism to start a packet trace<br/>
+&nbsp;&#8211; Provide mechanism to simulate a network partition<br/>
+&nbsp;&#8211; Support for pNFS testing </p>
 <p> In order to use some of the functionality available, the user id in all the client hosts must have access to run commands as root using the &#8216;sudo&#8217; command without the need for a password, this includes the host where the test is being executed. This is used to run commands like &#8216;mount&#8217; and &#8216;umount&#8217;. Furthermore, the user id must be able to ssh to remote hosts without the need for a password if test requires the use of multiple clients. </p>
 <p> Network partition is simulated by the use of &#8216;iptables&#8217;, please be advised that after every test run the iptables is flushed and reset so any rules previously setup will be lost. Currently, there is no mechanism to restore the iptables rules to their original state.</p>
 <h2>Classes</h2>
@@ -79,7 +79,7 @@ wrap:
 Reformat the description so it fits in lines no
 more than the width given. The description is not
 formatted for a value of zero [default: 72]
-</dd></dl></dl><dl><dt></dt><dd>Example:
+</dd></dl></dl><dl><dd>Example:
  x = TestUtil(testnames=['basic', 'lock'])
  # The following methods should exist:
  x.basic_test()
@@ -115,7 +115,7 @@ of written data given by the size option.
 </dt><dd>List of offsets where each hole is located [default: None]
 </dd><dt><code>hole_size:</code>
 </dt><dd>Size of each hole [default: --wsize option]
-</dd></dl></dl><dl><dt></dt><dd>Returns the file name created, the file name is also stored
+</dd></dl></dl><dl><dd>Returns the file name created, the file name is also stored
 in the object attribute filename -- attribute absfile is also
 available as the absolute path of the file just created.
 File created is removed at cleanup.
@@ -160,7 +160,7 @@ by open_files() for reading.
 Run all test specified by the --runtest option.
 <dl><dl><dt><code>testnames:</code>
 </dt><dd>List of testnames to run [default: all tests given by --testnames]
-</dd></dl></dl><dl><dt></dt><dd>All other arguments given are passed to the test methods.
+</dd></dl></dl><dl><dd>All other arguments given are passed to the test methods.
 </dd></dl>
 <code>scan_options(self)</code>
 Process command line options.
@@ -202,7 +202,7 @@ mark this test as a member of the sub-group given by msg
 expr is false [default: None]
 </dd><dt><code>terminate:</code>
 </dt><dd>Terminate execution if true and expr is false [default: False]
-</dd></dl></dl><dl><dt></dt><dd>If tverbose=normal or level 1:
+</dd></dl></dl><dl><dd>If tverbose=normal or level 1:
  Sub-group message is displayed as a PASS/FAIL message including
  the number of tests that passed and failed within the sub-group
 If tverbose=verbose or level 2:

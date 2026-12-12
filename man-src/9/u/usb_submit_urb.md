@@ -13,8 +13,7 @@ description: "usb_submit_urb – issue an asynchronous transfer request for an e
 <h2>Arguments</h2>
 <p><i>urb</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to the urb describing the request</dd></dl>
+<dd>pointer to the urb describing the request</dd></dl>
 <p> <i>mem_flags</i></p>
 <dl>
 <dd>the type of memory to allocate, see <code>kmalloc</code> for a list of valid options for this.</dd></dl>

@@ -52,8 +52,7 @@ description: "bsetbg – utility to manipulate the appearance of the X11 desktop
 <dt><code> DEFAULT=</code><i>&quot;string&quot;</i></dt>
 <dd> Action to take place by default if none of the above have been specified. </dd>
 <dt>The following variables are optional:</dt>
-<dd>
-</dd><dt><code> NO_EXEC=</code><i>&quot;boolean&quot;</i></dt>
+<dt><code> NO_EXEC=</code><i>&quot;boolean&quot;</i></dt>
 <dd> If this variable is set, bsetbg will never modify the root window. </dd>
 <dt><code> POST_COMMAND=</code><i>&quot;string&quot;</i></dt>
 <dd> This variable specifies a command that <code>bsetbg</code> will run after every successful modification of the root window. </dd>
@@ -62,17 +61,16 @@ description: "bsetbg – utility to manipulate the appearance of the X11 desktop
 <dt><code> LOGFILE=</code><i>&quot;string&quot;</i></dt>
 <dd> This variable can specify the logfile to be used when $LOG_LAST_CMD is defined. The default is ~/.bsetbg_last_cmd . </dd>
 <dt>As mentioned above, <code>bsetbg</code> will function perfectly for the majority of users without having a configuration file. Power users who want more control over <code>bsetbg</code>&#8216;s behavior should run <code>bsetbg -g</code> and use the output to create a <i>~/.bsetbgrc</i> which may then be tweaked by hand.</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>EXAMPLES</h2>
 <p> In this example, bsetbg will set the image in centered mode: </p>
-<p>&nbsp;<wbr>bsetbg -center foo.png </p>
+<p>&nbsp;bsetbg -center foo.png </p>
 <p> An example of the <code>-exec</code> argument: </p>
-<p>&nbsp;<wbr>bsetbg -exec xv -root -quit -rmode 5 -rbg rgb:2/2/2&nbsp;<wbr>\ <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-center foo.png</p>
+<p>&nbsp;bsetbg -exec xv -root -quit -rmode 5 -rbg rgb:2/2/2&nbsp;\ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-center foo.png</p>
 <p> An example in which bsetbg creates a configuration file using xv and qiv: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>bsetbg -g xv qiv &gt; ~/.bsetbgrc</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>bsetbg -g xv qiv &gt; ~/.bsetbgrc</p>
 <p> An example of the use of the <code>-app</code> argument: </p>
-<p>&nbsp;<wbr>bsetbg&nbsp;<wbr>&nbsp;<wbr>-app qiv&nbsp;<wbr>&quot;-o rgb:d6/c5/a2 -x&quot;&nbsp;<wbr>-c foo.png </p>
+<p>&nbsp;bsetbg&nbsp;&nbsp;-app qiv&nbsp;&quot;-o rgb:d6/c5/a2 -x&quot;&nbsp;-c foo.png </p>
 <h2>AUTHOR</h2>
 <p> The author of <code>bsetbg</code> may be reached at <i>tmk [at] lordzork.com</i>. </p>
 <h2>SEE ALSO</h2>

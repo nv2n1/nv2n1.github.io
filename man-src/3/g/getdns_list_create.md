@@ -18,16 +18,14 @@ description: "getdns_list, getdns_list_create, getdns_list_create_with_extended_
 <p> getdns_list *<br/>
  <code>getdns_list_create_with_extended_memory_functions</code></p>
 <dl>
-<dt>
-</dt><dd> (void *userarg,<br/>
+<dd> (void *userarg,<br/>
  void *(*malloc)(void *userarg, size_t sz),<br/>
  void *(*realloc)(void *userarg, void *buf, size_t sz),<br/>
  void (*free)(void *userarg, void *buf)</dd></dl>
 <p> getdns_list *<br/>
  <code>getdns_list_create_with_memory_functions</code></p>
 <dl>
-<dt>
-</dt><dd> (void *userarg,<br/>
+<dd> (void *userarg,<br/>
  void *(*malloc)(size_t sz),<br/>
  void *(*realloc)(void *buf, size_t sz),<br/>
  void (*free)(void *buf)</dd></dl>
@@ -36,8 +34,7 @@ description: "getdns_list, getdns_list_create, getdns_list_create_with_extended_
 <h2>DESCRIPTION</h2>
 <p> The getdns_list type is used to manage heterogeneous indexed lists name/value pairs in which the data types of the values include</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  getdns_bindata<br/>
  getdns_dict<br/>
  getdns_list<br/>

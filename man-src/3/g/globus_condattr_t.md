@@ -5,6 +5,7 @@ name: "globus_condattr_t"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_condattr_t/"
+description: "globus_condattr_t - Condition variable attribute."
 ---
 
 globus_condattr_t - 

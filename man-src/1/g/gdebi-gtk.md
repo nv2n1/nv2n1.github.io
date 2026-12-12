@@ -15,17 +15,17 @@ description: "gdebi-gtk – Simple tool to install deb files"
 <p> gdebi lets you install local deb packages resolving and installing its dependencies. apt does the same, but only for remote (http, ftp) located packages.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show this help message and exit.</dd>
-<dt><code>&#8211;n</code>, <code>&#8211;non-interactive</code></dt>
+<dt><code>--n</code>, <code>--non-interactive</code></dt>
 <dd> Run non-interactive (dangerous!).</dd>
-<dt><code>&#8211;auto-close</code></dt>
+<dt><code>--auto-close</code></dt>
 <dd> Auto close when the install is finished.</dd>
-<dt><code>&#8211;datadir=</code><i>DATADIR</i></dt>
+<dt><code>--datadir=</code><i>DATADIR</i></dt>
 <dd> Use alternative datadir.</dd>
-<dt><code>-r</code>, <code>&#8211;remove</code></dt>
+<dt><code>-r</code>, <code>--remove</code></dt>
 <dd> Remove selected package.</dd>
-<dt></dt></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <dd> Homepage: &lt;<a rel="nofollow" href="https://launchpad.net/gdebi/">https://launchpad.net/gdebi/</a>&gt;</dd>
 <h2>AUTHOR</h2>

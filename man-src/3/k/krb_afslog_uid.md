@@ -62,8 +62,7 @@ if (k_hasafs()) {
 <h2>SEE ALSO</h2>
 <p> krb5_appdefault3, krb5.conf5</p>
 <dl>
-<dt>
-</dt><dd> Transarc Corporation <i>AFS-3 Programmer&#8217;s Reference</i> <i>File Server/Cache Manager Interface</i> 1991</dd></dl>
+<dd> Transarc Corporation <i>AFS-3 Programmer&#8217;s Reference</i> <i>File Server/Cache Manager Interface</i> 1991</dd></dl>
 <h2>FILES</h2>
 <p> libkafs will search for ThisCell and TheseCells in the following locations: /usr/vice/etc /etc/openafs /var/db/openafs/etc /usr/arla/etc /etc/arla and /etc/afs</p>
 <h2>BUGS</h2>

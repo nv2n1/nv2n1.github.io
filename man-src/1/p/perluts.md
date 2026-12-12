@@ -5,6 +5,7 @@ name: "perluts"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perluts/"
+description: "perluts - Perl under UTS"
 ---
 
 perluts - Perl under UTS 
@@ -28,8 +29,8 @@ perluts - Perl under UTS
 </pre> 
 
  At any rate, the first field should be ``uts''. If this is not the case; supposing it is, say telcoUTS, create a script, uts/uname (i.e. uname, in the subdirectory ``uts'' of the main Perl source dir): 
-#&nbsp;<wbr>uname 
-/usr/bin/uname&nbsp;<wbr>``$@''&nbsp;<wbr>| sed -e&nbsp;<wbr>'s/^telcoUTS/uts/' 
+#&nbsp;uname 
+/usr/bin/uname&nbsp;``$@''&nbsp;| sed -e&nbsp;'s/^telcoUTS/uts/' 
 
  and when you execute Configure, do it as below, except for adding PATH=uts:$PATH as a prefix. I.e. do: 
 

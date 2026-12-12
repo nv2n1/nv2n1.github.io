@@ -13,8 +13,7 @@ description: "rio_request_mport_dma – request RapidIO capable DMA channel asso
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>RIO mport to perform DMA data transfers</dd></dl>
+<dd>RIO mport to perform DMA data transfers</dd></dl>
 <h2>Description</h2>
 <p>Returns pointer to allocated DMA channel or NULL if failed.</p>
 <h2>Author</h2>

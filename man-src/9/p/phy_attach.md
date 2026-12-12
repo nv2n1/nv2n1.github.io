@@ -13,8 +13,7 @@ description: "phy_attach – attach a network device to a particular PHY device"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>network device to attach</dd></dl>
+<dd>network device to attach</dd></dl>
 <p> <i>bus_id</i></p>
 <dl>
 <dd>Bus ID of PHY device to attach</dd></dl>

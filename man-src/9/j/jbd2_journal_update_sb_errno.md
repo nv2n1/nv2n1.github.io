@@ -13,8 +13,7 @@ description: "jbd2_journal_update_sb_errno – Update error in the journal."
 <h2>Arguments</h2>
 <p><i>journal</i></p>
 <dl>
-<dd>
-</dd><dd>The journal to update.</dd></dl>
+<dd>The journal to update.</dd></dl>
 <h2>Description</h2>
 <p>Update a journal&#8217;s errno. Write updated superblock to disk waiting for IO to complete.</p>
 <h2>Authors</h2>

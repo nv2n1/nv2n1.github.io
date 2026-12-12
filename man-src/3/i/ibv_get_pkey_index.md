@@ -5,6 +5,7 @@ name: "ibv_get_pkey_index"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_get_pkey_index/"
+description: "ibv_get_pkey_index - obtain the index in the P_Key table of a P_Key"
 ---
 
 ibv_get_pkey_index - obtain the index in the P_Key table of a P_Key 
@@ -12,8 +13,7 @@ ibv_get_pkey_index - obtain the index in the P_Key table of a P_Key
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 int ibv_get_pkey_index(struct ibv_context *context,
                        uint8_t port_num,

@@ -16,7 +16,7 @@ description: "tv_remove_some_overlapping – Remove some overlapping programmes 
 <p> For example, if &#8216;Schools TV&#8216; runs from 10:00 to 12:00, and there are two programmes &#8216;History&#8217; from 10:00 to 11:00 and &#8216;Geography&#8217; from 11:00 to 12:00 on the same channel, then &#8216;Schools TV&#8216; could be removed. A programme is removed only if there are two or more other programmes which partition its timeslot, which implies that it and these other programmes must have stop times specified. </p>
 <p> To avoid throwing away any real programmes, no programme will be discarded if it has content data other than title and URL. </p>
 <p> Filtering this tool won&#8217;t remove all overlapping programmes but it will deal with the &#8216;big magazine programme containing smaller programmes&#8217; data commonly seen from listings sources. </p>
-<p> <code>&#8211;output </code><code>FILE</code> write to FILE rather than standard output</p>
+<p> <code>--output </code><code>FILE</code> write to FILE rather than standard output</p>
 <h2>SEE ALSO</h2>
 <p> <i>xmltv</i>(5).</p>
 <h2>AUTHOR</h2>

@@ -4,6 +4,7 @@ name: "stdregex_traitslookup_collatename"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregex_traitslookup_collatename/"
+description: "std::regex_traits<CharT>::lookup_collatename - std::regex_traits<CharT>::lookup_collatename"
 ---
 
 std::regex_traits&lt;CharT&gt;::lookup_collatename - std::regex_traits&lt;CharT&gt;::lookup_collatename
@@ -54,5 +55,5 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;regex_traits&lt;&gt;::lookup_collatename(&quot;tilde&quot;) returns &quot;~&quot; 
-&nbsp;<wbr>&nbsp;true
+&nbsp;&nbsp;regex_traits&lt;&gt;::lookup_collatename(&quot;tilde&quot;) returns &quot;~&quot; 
+&nbsp;&nbsp;true

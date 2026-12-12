@@ -5,6 +5,7 @@ name: "luafindfont"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-luafindfont/"
+description: "luafindfont - retrieve font informations of all installed system and TeX fonts."
 ---
 
 luafindfont - retrieve font informations of all installed system and TeX fonts. 

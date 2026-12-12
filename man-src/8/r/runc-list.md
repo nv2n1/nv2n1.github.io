@@ -11,12 +11,12 @@ description: "runc-list – lists containers"
 <h2>Synopsis</h2>
 <p><code>runc list</code> [<i>option</i> &#8230;] </p>
 <h2>Description</h2>
-<p>The <code>list</code> commands lists containers. Note that a global <code>&#8211;root</code> option can be specified to change the default root. For the description of <code>&#8211;root</code>, see <code><a href="/docs/linux/man/8-runc/">runc</a></code>(8). </p>
+<p>The <code>list</code> commands lists containers. Note that a global <code>--root</code> option can be specified to change the default root. For the description of <code>--root</code>, see <code><a href="/docs/linux/man/8-runc/">runc</a></code>(8). </p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;format</code>|<code>-f</code> <code>table</code>|<code>json</code></dt>
+<dt><code>--format</code>|<code>-f</code> <code>table</code>|<code>json</code></dt>
 <dd>Specify the format. Default is <code>table</code>. The <code>json</code> format provides more details. </dd>
-<dt><code>&#8211;quiet</code>|<code>-q</code></dt>
+<dt><code>--quiet</code>|<code>-q</code></dt>
 <dd>Only display container IDs. </dd>
 </dl>
 <h2>Examples</h2>

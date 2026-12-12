@@ -19,48 +19,48 @@ description: "g_rmsdist – calculates atom pair distances averaged with power 2
 <p> Residue and atom names must exactly match those in the structure file, including case. Specifying non-sequential atoms is undefined.</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> traj.xtc</i> <code>Input</code><br/>
-&nbsp;<wbr>Trajectory: xtc trr trj gro g96 pdb cpt&nbsp;<wbr> </p>
+&nbsp;Trajectory: xtc trr trj gro g96 pdb cpt&nbsp; </p>
 <p> <code>-s</code><i> topol.tpr</i> <code>Input</code><br/>
-&nbsp;<wbr>Structure+mass(db): tpr tpb tpa gro g96 pdb&nbsp;<wbr> </p>
+&nbsp;Structure+mass(db): tpr tpb tpa gro g96 pdb&nbsp; </p>
 <p> <code>-n</code><i> index.ndx</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Index file&nbsp;<wbr> </p>
+&nbsp;Index file&nbsp; </p>
 <p> <code>-equiv</code><i> equiv.dat</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Generic data file&nbsp;<wbr> </p>
+&nbsp;Generic data file&nbsp; </p>
 <p> <code>-o</code><i> distrmsd.xvg</i> <code>Output</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-rms</code><i> rmsdist.xpm</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>X PixMap compatible matrix file&nbsp;<wbr> </p>
+&nbsp;X PixMap compatible matrix file&nbsp; </p>
 <p> <code>-scl</code><i> rmsscale.xpm</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>X PixMap compatible matrix file&nbsp;<wbr> </p>
+&nbsp;X PixMap compatible matrix file&nbsp; </p>
 <p> <code>-mean</code><i> rmsmean.xpm</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>X PixMap compatible matrix file&nbsp;<wbr> </p>
+&nbsp;X PixMap compatible matrix file&nbsp; </p>
 <p> <code>-nmr3</code><i> nmr3.xpm</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>X PixMap compatible matrix file&nbsp;<wbr> </p>
+&nbsp;X PixMap compatible matrix file&nbsp; </p>
 <p> <code>-nmr6</code><i> nmr6.xpm</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>X PixMap compatible matrix file&nbsp;<wbr> </p>
+&nbsp;X PixMap compatible matrix file&nbsp; </p>
 <p> <code>-noe</code><i> noe.dat</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Generic data file&nbsp;<wbr> </p>
+&nbsp;Generic data file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-b</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>First frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;First frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-e</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Last frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;Last frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-dt</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Only use frame when t MOD dt&nbsp;<wbr>=&nbsp;<wbr>first time&nbsp;<wbr>(ps) </p>
+&nbsp;Only use frame when t MOD dt&nbsp;=&nbsp;first time&nbsp;(ps) </p>
 <p> <code>-[no]w</code><i>no </i><br/>
-&nbsp;<wbr>View output xvg, xpm, eps and pdb files </p>
+&nbsp;View output xvg, xpm, eps and pdb files </p>
 <p> <code>-[no]xvgr</code><i>yes </i><br/>
-&nbsp;<wbr>Add specific codes&nbsp;<wbr>(legends etc.)&nbsp;<wbr>in the output xvg files for the xmgrace program </p>
+&nbsp;Add specific codes&nbsp;(legends etc.)&nbsp;in the output xvg files for the xmgrace program </p>
 <p> <code>-nlevels</code><i> int</i><code> 40</code><br/>
-&nbsp;<wbr>Discretize rms in&nbsp;<wbr>&nbsp;<wbr>levels </p>
+&nbsp;Discretize rms in&nbsp;&nbsp;levels </p>
 <p> <code>-max</code><i> real</i><code> -1 </code><br/>
-&nbsp;<wbr>Maximum level in matrices </p>
+&nbsp;Maximum level in matrices </p>
 <p> <code>-[no]sumh</code><i>yes </i><br/>
-&nbsp;<wbr>average distance over equivalent hydrogens </p>
+&nbsp;average distance over equivalent hydrogens </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

@@ -303,40 +303,34 @@ boot=LABEL=&lt;label&gt;</pre>
 <dd>USB port number chain</dd></dl>
 <p> All multi-function PCI devices will carry the [f&lt;function&gt;] number in the device name, including the function 0 device. When using PCI geography, The PCI domain is only prepended when it is not 0. For USB devices the full chain of port numbers of hubs is composed. If the name gets longer than the maximum number of 15 characters, the name is not exported. The usual USB configuration == 1 and interface == 0 values are suppressed. PCI ethernet card with firmware index &quot;1&quot;</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; eno1</dd></dl>
 </dl>
 <p> PCI ethernet card in hotplug slot with firmware index number</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; ens1</dd></dl>
 </dl>
 <p> PCI ethernet multi-function card with 2 ports</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; enp2s0f0</dd></dl>
 <dl>
 <dd>&bull; enp2s0f1</dd></dl>
 </dl>
 <p> PCI wlan card</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; wlp3s0</dd></dl>
 </dl>
 <p> USB built-in 3G modem</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; wwp0s29u1u4i6</dd></dl>
 </dl>
 <p> USB Android phone</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; enp0s29u1u2</dd></dl>
 </dl>
 <pre><code>
@@ -510,7 +504,7 @@ netroot=iscsi:192.168.50.1::::iqn.2009-06.dracut:target1</pre>
 <dd> <code>Warning</code> <br/>
  Passwords specified on the kernel command line are visible for all users via the file <i>/proc/cmdline</i> and via dmesg or can be sniffed on the network, when using DHCP with DHCP root-path. You may want to use rd.iscsi.firmware.  <code>root=</code><i>???</i> <code>rd.iscsi.initiator=</code><i>&lt;initiator&gt;</i> <code>rd.iscsi.target.name=</code><i>&lt;target name&gt;</i> <code>rd.iscsi.target.ip=</code><i>&lt;target ip&gt;</i> <code>rd.iscsi.target.port=</code><i>&lt;target port&gt;</i> <code>rd.iscsi.target.group=</code><i>&lt;target group&gt;</i> <code>rd.iscsi.username=</code><i>&lt;username&gt;</i> <code>rd.iscsi.password=</code><i>&lt;password&gt;</i> <code>rd.iscsi.in.username=</code><i>&lt;in username&gt;</i> <code>rd.iscsi.in.password=</code><i>&lt;in password&gt;</i></dd>
 <dl>
-<dd>manually specify all iscsistart parameter (see <code>iscsistart &#8211;help</code>)</dd>
+<dd>manually specify all iscsistart parameter (see <code>iscsistart --help</code>)</dd>
 <dl>
 <dd> <code>Warning</code> <br/>
  Passwords specified on the kernel command line are visible for all users via the file <i>/proc/cmdline</i> and via dmesg or can be sniffed on the network, when using DHCP with DHCP root-path. You may want to use rd.iscsi.firmware.  <code>root=</code><i>???</i> <code>netroot=</code>iscsi <code>rd.iscsi.firmware=1</code></dd>

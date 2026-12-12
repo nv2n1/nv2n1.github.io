@@ -25,8 +25,7 @@ rrsync[-ro | -rw][-munge][-no - del][-no - lock] DIR
 <p> Both of these setups use a feature of ssh that allows a command to be forced to run instead of an interactive shell. However, if the user&#8217;s home shell is bash, please see BASH SECURITY ISSUE for a potential issue. </p>
 <p> To use the rrsync script, edit the user&#8217;s <code>~/.ssh/authorized_keys</code> file and add a prefix like one of the following (followed by a space) in front of each ssh-key line that should be restricted:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 command=&quot;rrsync DIR&quot;
 command=&quot;rrsync -ro DIR&quot;
@@ -36,13 +35,12 @@ command=&quot;rrsync -munge -no-del DIR&quot;
 <p> Then, ensure that the rrsync script has your desired option restrictions. You may want to copy the script to a local bin dir with a unique name if you want to have multiple configurations. One or more rrsync options can be specified prior to the <i>DIR</i> if you want to further restrict the transfer. </p>
 <p> To use an rsync daemon setup, edit the user&#8217;s <code>~/.ssh/authorized_keys</code> file and add a prefix like one of the following (followed by a space) in front of each ssh-key line that should be restricted:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 command = "rsync --server --daemon ." command = "rsync --server --daemon --config=/PATH/TO/rsyncd.conf ."
 </code></pre>
 </dd></dl>
-<p> Then, ensure that the rsyncd.conf file is created with one or more module names with the appropriate path and option restrictions. If rsync&#8217;s <code>&#8211;config</code> option is omitted, it defaults to <code>~/rsyncd.conf</code>. See the <code><a href="/docs/linux/man/5-rsyncd-conf/">rsyncd.conf</a></code>(5) manpage for details of how to configure an rsync daemon. </p>
+<p> Then, ensure that the rsyncd.conf file is created with one or more module names with the appropriate path and option restrictions. If rsync&#8217;s <code>--config</code> option is omitted, it defaults to <code>~/rsyncd.conf</code>. See the <code><a href="/docs/linux/man/5-rsyncd-conf/">rsyncd.conf</a></code>(5) manpage for details of how to configure an rsync daemon. </p>
 <p> When using rrsync, there can be just one restricted dir per authorized key. A daemon setup, on the other hand, allows multiple module names inside the config file, each one with its own path setting. </p>
 <p> The remainder of this manpage is dedicated to using the rrsync script. </p>
 <h2>OPTIONS</h2>
@@ -52,17 +50,17 @@ command = "rsync --server --daemon ." command = "rsync --server --daemon --confi
 <dt><code>-wo</code></dt>
 <dd> Allow only writing to the DIR.</dd>
 <dt><code>-munge</code></dt>
-<dd> Enable rsync&#8217;s <code>&#8211;munge-links</code> on the server side.</dd>
+<dd> Enable rsync&#8217;s <code>--munge-links</code> on the server side.</dd>
 <dt><code>-no-del</code></dt>
-<dd> Disable rsync&#8217;s <code>&#8211;delete*</code> and <code>&#8211;remove*</code> options.</dd>
+<dd> Disable rsync&#8217;s <code>--delete*</code> and <code>--remove*</code> options.</dd>
 <dt><code>-no-lock</code></dt>
 <dd> Avoid the single-run (per-user) lock check. Useful with <code>-munge</code>.</dd>
 <dt><code>-help</code>, <code>-h</code></dt>
 <dd> Output this help message and exit.</dd></dl>
 <h2>SECURITY RESTRICTIONS</h2>
 <p> The rrsync script validates the path arguments it is sent to try to restrict them to staying within the specified DIR. </p>
-<p> The rrsync script rejects rsync&#8217;s <code>&#8211;copy-links</code> option (by default) so that a copy cannot dereference a symlink within the DIR to get to a file outside the DIR. </p>
-<p> The rrsync script rejects rsync&#8217;s <code>&#8211;protect-args</code> (<code>-s</code>) option because it would allow options to be sent to the server-side that the script cannot check. If you want to support <code>&#8211;protect-args</code>, use a daemon-over-ssh setup. </p>
+<p> The rrsync script rejects rsync&#8217;s <code>--copy-links</code> option (by default) so that a copy cannot dereference a symlink within the DIR to get to a file outside the DIR. </p>
+<p> The rrsync script rejects rsync&#8217;s <code>--protect-args</code> (<code>-s</code>) option because it would allow options to be sent to the server-side that the script cannot check. If you want to support <code>--protect-args</code>, use a daemon-over-ssh setup. </p>
 <p> The rrsync script accepts just a subset of rsync&#8217;s options that the real rsync uses when running the server command. A few extra convenience options are also included to help it to interact with BackupPC and accept some convenient user overrides. </p>
 <p> The script (or a copy of it) can be manually edited if you want it to customize the option handling. </p>
 <h2>BASH SECURITY ISSUE</h2>
@@ -73,8 +71,7 @@ command = "rsync --server --daemon ." command = "rsync --server --daemon --confi
 <h2>EXAMPLES</h2>
 <p> The <code>~/.ssh/authorized_keys</code> file might have lines in it like this:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 command=&quot;rrsync client/logs&quot; ssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAIEAzG...
 command=&quot;rrsync -ro results&quot; ssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAIEAmk...

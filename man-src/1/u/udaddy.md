@@ -5,6 +5,7 @@ name: "udaddy"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-udaddy/"
+description: "udaddy - RDMA CM datagram setup and simple ping-pong test."
 ---
 
 udaddy - RDMA CM datagram setup and simple ping-pong test.

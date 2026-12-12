@@ -13,8 +13,7 @@ description: "snd_pcm_new_stream – create a new PCM stream"
 <h2>Arguments</h2>
 <p><i>pcm</i></p>
 <dl>
-<dd>
-</dd><dd>the pcm instance</dd></dl>
+<dd>the pcm instance</dd></dl>
 <p> <i>stream</i></p>
 <dl>
 <dd>the stream direction, SNDRV_PCM_STREAM_XXX</dd></dl>

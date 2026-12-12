@@ -4,6 +4,7 @@ name: "alloc_vm_area"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-alloc_vm_area/"
+description: "alloc_vm_area - allocate a range of kernel address space"
 ---
 
 alloc_vm_area - allocate a range of kernel address space
@@ -15,7 +16,7 @@ alloc_vm_area - allocate a range of kernel address space
 <h2>Arguments</h2>
 
 <i>size</i>
-<dl><dd></dd><dd>size of the area</dd></dl>
+<dl><dd>size of the area</dd></dl>
  
 
  <i>ptes</i>

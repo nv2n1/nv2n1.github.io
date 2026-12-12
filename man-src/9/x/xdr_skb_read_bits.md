@@ -4,6 +4,7 @@ name: "xdr_skb_read_bits"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xdr_skb_read_bits/"
+description: "xdr_skb_read_bits - copy some data bits from skb to internal buffer"
 ---
 
 xdr_skb_read_bits - copy some data bits from skb to internal buffer
@@ -15,7 +16,7 @@ xdr_skb_read_bits - copy some data bits from skb to internal buffer
 <h2>Arguments</h2>
 
 <i>desc</i>
-<dl><dd></dd><dd>sk_buff copy helper</dd></dl>
+<dl><dd>sk_buff copy helper</dd></dl>
  
 
  <i>to</i>

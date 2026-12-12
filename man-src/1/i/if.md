@@ -5,6 +5,7 @@ name: "if"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-if/"
+description: "if - conditionally execute a command Synopsis if CONDITION; COMMANDS_TRUE...; [else; COMMANDS_FALSE...;] end Description if will execute the command..."
 ---
 
 if - conditionally execute a command
@@ -34,4 +35,4 @@ end
 </pre> 
 
  
-&nbsp;<wbr>will print foo.txt exists if the file foo.txt exists and is a regular file, otherwise it will print foo.txt does not exist.&nbsp;<wbr>
+&nbsp;will print foo.txt exists if the file foo.txt exists and is a regular file, otherwise it will print foo.txt does not exist.&nbsp;

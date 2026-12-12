@@ -5,6 +5,7 @@ name: "libnetcfg"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-libnetcfg/"
+description: "libnetcfg - configure libnet"
 ---
 
 libnetcfg - configure libnet 

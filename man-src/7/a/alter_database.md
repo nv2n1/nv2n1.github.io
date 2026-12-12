@@ -39,8 +39,7 @@ ALTER DATABASE <i>name</i> RESET ALL</pre>
 <dt><i>new_tablespace</i></dt>
 <dd>The new default tablespace of the database.</dd>
 <dt><i>configuration_parameter</i></dt>
-<dd>
-</dd><dt><i>value</i></dt>
+<dt><i>value</i></dt>
 <dd>Set this database&#8217;s session default for the specified configuration parameter to the given value. If <i>value</i> is DEFAULT or, equivalently, RESET is used, the database-specific setting is removed, so the system-wide default setting will be inherited in new sessions. Use RESET ALL to clear all database-specific settings. SET FROM CURRENT saves the session&#8217;s current value of the parameter as the database-specific value. </dd>
 <p> See SET [<code><a href="/docs/linux/man/7-set/">set</a></code>(7)] and in the documentation for more information about allowed parameter names and values.</dl>
 <h2>Notes</h2>

@@ -56,9 +56,9 @@ description: "hdf – Hierarchical Data Format library"
 <p> Fortran programs should use &quot;dffunc.inc&quot; for all interfaces, &quot;mffunc.inc&quot; for the SD interfaces, and &quot;hdf.inc&quot; for non-SD interfaces. </p>
 <p> To compile a program that makes HDF calls on most Unix platforms. </p>
 <p>(FORTRAN):<br/>
-{HDFLIBDIR}/bin/h4fc myprog.f&nbsp;<wbr> </p>
+{HDFLIBDIR}/bin/h4fc myprog.f&nbsp; </p>
 <p>(C):<br/>
-{HDFLIBDIR}/bin/h4cc myprog.c&nbsp;<wbr> </p>
+{HDFLIBDIR}/bin/h4cc myprog.c&nbsp; </p>
 <h2>DOCUMENTATION</h2>
 <p> The HDF web site is located at <a rel="nofollow" href="http://www.hdfgroup.org/.">http://www.hdfgroup.org/.</a> </p>
 <p> For the vast majority of users, the &quot;HDF User&#8217;s Guide&quot; and &quot;HDF Reference Manual&quot; should be sufficient. </p>

@@ -13,8 +13,7 @@ description: "sas_phy_add – add a SAS PHY to the device hierarchy"
 <h2>Arguments</h2>
 <p><i>phy</i></p>
 <dl>
-<dd>
-</dd><dd>The PHY to be added</dd></dl>
+<dd>The PHY to be added</dd></dl>
 <h2>Description</h2>
 <p>Publishes a SAS PHY to the rest of the system.</p>
 <h2>Authors</h2>

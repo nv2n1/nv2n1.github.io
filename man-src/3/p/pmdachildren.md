@@ -12,7 +12,7 @@ description: "pmdaChildren – translate a PMID to a set of dynamic performance 
 <p><code> #include &lt;pcp/pmapi.h&gt;<br/>
  #include &lt;pcp/impl.h&gt;<br/>
  #include &lt;pcp/pmda.h&gt; </p>
-<p> int pmdaChildren(char *</code><i>name</i>, int <i>traverse</i>, char&nbsp;<wbr>***<i>offspring</i>, int&nbsp;<wbr>**<i>status</i>, pmdaExt&nbsp;<wbr>*<i>pmda</i>); </p>
+<p> int pmdaChildren(char *</code><i>name</i>, int <i>traverse</i>, char&nbsp;***<i>offspring</i>, int&nbsp;**<i>status</i>, pmdaExt&nbsp;*<i>pmda</i>); </p>
 <p> cc &#8230; -lpcp_pmda -lpcp</p>
 <h2>Description</h2>
 <p>As part of the Performance Metrics Domain Agent (PMDA) API (see <code><a href="/docs/linux/man/3-pmda/">PMDA</a></code>(3)), <code>pmdaChildren</code> is the generic callback for returning dynamic metric names (and their status) that are descendants of <i>name</i>. </p>

@@ -25,5 +25,4 @@ description: "split2po – Creates a po file from two DocBook XML files"
 <h2>AUTHOR</h2>
 <p> <code>Ben Burton</code> &lt;bab [at] debian.org&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>

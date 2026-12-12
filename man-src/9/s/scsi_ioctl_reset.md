@@ -13,8 +13,7 @@ description: "scsi_ioctl_reset –"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>scsi_device to operate on</dd></dl>
+<dd>scsi_device to operate on</dd></dl>
 <p> <i>arg</i></p>
 <dl>
 <dd>reset type (see sg.h)</dd></dl>

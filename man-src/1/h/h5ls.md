@@ -16,33 +16,33 @@ description: "h5ls – Prints information about a file or dataset."
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h</code></dt>
-<dd> or <code>-? </code> or <code>&#8211;help</code> Print a usage message and exit.</dd>
+<dd> or <code>-? </code> or <code>--help</code> Print a usage message and exit.</dd>
 <dt><code>-a </code></dt>
-<dd> or <code>&#8211;address</code> Print addresses for raw data.</dd>
+<dd> or <code>--address</code> Print addresses for raw data.</dd>
 <dt><code>-d </code></dt>
-<dd> or <code>&#8211;data</code> Print the values of datasets.</dd>
+<dd> or <code>--data</code> Print the values of datasets.</dd>
 <dt><code>-e </code></dt>
-<dd> or <code>&#8211;errors</code> Show all HDF5 error reporting.</dd>
+<dd> or <code>--errors</code> Show all HDF5 error reporting.</dd>
 <dt><code>-f </code></dt>
-<dd> or <code>&#8211;full</code> Print full path names instead of base names.</dd>
+<dd> or <code>--full</code> Print full path names instead of base names.</dd>
 <dt><code>-g </code></dt>
-<dd> or <code>&#8211;group</code> Show information about a group, not its contents.</dd>
+<dd> or <code>--group</code> Show information about a group, not its contents.</dd>
 <dt><code>-l </code></dt>
-<dd> or <code>&#8211;label</code> Label members of compound datasets.</dd>
+<dd> or <code>--label</code> Label members of compound datasets.</dd>
 <dt><code>-r </code></dt>
-<dd> or <code>&#8211;recursive</code> List all groups recursively, avoiding cycles.</dd>
+<dd> or <code>--recursive</code> List all groups recursively, avoiding cycles.</dd>
 <dt><code>-s </code></dt>
-<dd> or <code>&#8211;string</code> Print 1-bytes integer datasets as ASCII.</dd>
+<dd> or <code>--string</code> Print 1-bytes integer datasets as ASCII.</dd>
 <dt><code>-S </code></dt>
-<dd> or <code>&#8211;simple</code> Use a machine-readable output format.</dd>
+<dd> or <code>--simple</code> Use a machine-readable output format.</dd>
 <dt><code>-wN </code></dt>
-<dd> or <code>&#8211;width=N</code> Set the number of columns of output.</dd>
+<dd> or <code>--width=N</code> Set the number of columns of output.</dd>
 <dt><code>-v </code></dt>
-<dd> or <code>&#8211;verbose</code> Generate more verbose output.</dd>
+<dd> or <code>--verbose</code> Generate more verbose output.</dd>
 <dt><code>-V </code></dt>
-<dd> or <code>&#8211;version</code> Print version number and exit.</dd>
+<dd> or <code>--version</code> Print version number and exit.</dd>
 <dt><code>-x </code></dt>
-<dd> or <code>&#8211;hexdump</code> Show raw data in hexadecimal format.</dd>
+<dd> or <code>--hexdump</code> Show raw data in hexadecimal format.</dd>
 <dt><code>file</code></dt>
 <dd> The file name may include a printf(3C) integer format such as %%05d to open a file family.</dd>
 <dt><code>objects</code></dt>

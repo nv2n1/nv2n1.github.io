@@ -4,6 +4,7 @@ name: "bprintf"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bprintf/"
+description: "bprintf - Parse a format string and place args' binary value in a buffer"
 ---
 
 bprintf - Parse a format string and place args' binary value in a buffer
@@ -15,7 +16,7 @@ bprintf - Parse a format string and place args' binary value in a buffer
 <h2>Arguments</h2>
 
 <i>bin_buf</i>
-<dl><dd></dd><dd>The buffer to place args' binary value</dd></dl>
+<dl><dd>The buffer to place args' binary value</dd></dl>
  
 
  <i>size</i>

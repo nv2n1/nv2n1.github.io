@@ -15,19 +15,18 @@ description: "rename – rename files"
 <p> <code>rename</code> will rename the specified files by replacing the first occurrence of <i>expression</i> in their name by <i>replacement</i>.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Give visual feedback which files where renamed, if any.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Display version information and exit.</dd>
-<dt><code>-s</code>, <code>&#8211;symlink</code></dt>
+<dt><code>-s</code>, <code>--symlink</code></dt>
 <dd> Peform rename on symlink target</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display help text and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Given the files <i>foo1</i>, &#8230;, <i>foo9</i>, <i>foo10</i>, &#8230;, <i>foo278</i>, the commands</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 rename foo foo0 foo?
 rename foo foo0 foo??
@@ -35,8 +34,7 @@ rename foo foo0 foo??
 </dd></dl>
 <p> will turn them into <i>foo001</i>, &#8230;, <i>foo009</i>, <i>foo010</i>, &#8230;, <i>foo278</i>. And</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 rename .htm .html *.htm
 </pre>

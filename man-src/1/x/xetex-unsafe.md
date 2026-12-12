@@ -22,7 +22,7 @@ description: "xetex-unsafe, xelatex-unsafe – run xe(la)latex unsafely"
 <p> There have been further complications related to reading from the filesystem, but as of TL22, these have been solved. The transparency issue cannot be solved without a different Ghostscript implementation, and the Ghostscript developers say they have no timeline for this. </p>
 <p> To repeat the above: when using PSTricks and transparency, we strongly recommend playing it safe and using Lua(La)TeX instead of Xe(La)TeX.</p>
 <h2>OPTIONS</h2>
-<p> All command-line arguments except <code>&#8211;help</code> and <code>&#8211;version</code> are passed to Xe(La)TeX.</p>
+<p> All command-line arguments except <code>--help</code> and <code>--version</code> are passed to Xe(La)TeX.</p>
 <h2>BUGS</h2>
 <p> For more about XeTeX: <a rel="nofollow" href="https://tug.org/xetex">https://tug.org/xetex</a> </p>
 <p> For more about PSTricks: <a rel="nofollow" href="https://tug.org/PSTricks">https://tug.org/PSTricks</a> </p>

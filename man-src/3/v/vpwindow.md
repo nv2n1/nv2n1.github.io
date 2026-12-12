@@ -14,8 +14,7 @@ description: "vpWindow – multiply the projection matrix by a perspective or or
 <p> vpResult</p>
 <dl>
 <dt> <code>vpWindow(</code><i>vpc, type, left, right, bottom, top, near, far</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>type;</i></dd>
 <dd>double <i>left, right;</i></dd>
 <dd>double <i>bottom, top;</i></dd>
@@ -43,10 +42,10 @@ description: "vpWindow – multiply the projection matrix by a perspective or or
 <p> Currently, only orthographic projections are supported. Perspective projections will be added in a future release. </p>
 <p> The matrix for parallel projections is:</p>
 <dl>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr></tt>A<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>D</dd>
-<p> <tt>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>B<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>E</p>
-<p> <tt>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>C<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>F</p>
-<p> <tt>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1</p>
+<dd><tt>&nbsp;&nbsp;</tt>A<tt>&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>D</dd>
+<p> <tt>&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>B<tt>&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>E</p>
+<p> <tt>&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>C<tt>&nbsp;&nbsp;&nbsp;</tt>F</p>
+<p> <tt>&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>1</p>
 <p> A = 2 / <i>(right &#8211; left)</i><br/>
  B = 2 / <i>(top &#8211; bottom)</i><br/>
  C = 2 / <i>(far &#8211; near)</i><br/>

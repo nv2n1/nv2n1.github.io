@@ -4,6 +4,7 @@ name: "ncl_ezsrfc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ezsrfc/"
+description: "EZSRFC - Draws a perspective picture of a function of two variables with hidden lines removed. The function is approximated by a two-dimensional array of..."
 ---
 
 EZSRFC - Draws a perspective picture of a function of two variables with hidden lines removed. The function is approximated by a two-dimensional array of heights. Use EZSRFC only if the entire array is to be drawn, the data points are equally spaced in the X-Y plane, there are no stereo pairs, and scaling is chosen internally. 

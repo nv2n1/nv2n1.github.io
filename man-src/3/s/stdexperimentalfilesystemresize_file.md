@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemresize_file"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemresize_file/"
+description: "std::experimental::filesystem::resize_file - std::experimental::filesystem::resize_file"
 ---
 
 std::experimental::filesystem::resize_file - std::experimental::filesystem::resize_file
@@ -59,12 +60,12 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;File size: 1 Free space: 3724541952 
-&nbsp;<wbr>&nbsp;File size: 1073741824 Free space: 3724476416
+&nbsp;&nbsp;File size: 1 Free space: 3724541952 
+&nbsp;&nbsp;File size: 1073741824 Free space: 3724476416
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the size of a file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the size of a file 
 file_size <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;determines available free space on the file system 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;determines available free space on the file system 
 space <i>(function)</i> 

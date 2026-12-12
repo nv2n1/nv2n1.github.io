@@ -16,15 +16,15 @@ description: "convertquota – convert quota from old file format to new one"
 <p> New file format allows using quotas for 32-bit uids / gids, setting quotas for root, accounting used space in bytes (and so allowing use of quotas in ReiserFS) and it is also architecture independent. This format introduces Radix Tree (a simple form of tree structure) to quota file.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd>convert user quota file. This is the default.</dd>
-<dt><code>-g, &#8211;group</code></dt>
+<dt><code>-g, --group</code></dt>
 <dd>convert group quota file.</dd>
-<dt><code>-f, &#8211;convert-format </code><i>oldformat,newformat</i></dt>
+<dt><code>-f, --convert-format </code><i>oldformat,newformat</i></dt>
 <dd>convert quota file from <i>oldformat</i> to <i>newformat</i>.</dd>
-<dt><code>-e, &#8211;convert-endian</code></dt>
+<dt><code>-e, --convert-endian</code></dt>
 <dd>convert vfsv0 file format from big endian to little endian (old kernels had a bug and did not store quota files in little endian format).</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd>print version information.</dd></dl>
 <h2>Files</h2>
 <dl>

@@ -4,6 +4,7 @@ name: "blk_queue_prep_rq"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_queue_prep_rq/"
+description: "blk_queue_prep_rq - set a prepare_request function for queue"
 ---
 
 blk_queue_prep_rq - set a prepare_request function for queue
@@ -15,7 +16,7 @@ blk_queue_prep_rq - set a prepare_request function for queue
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>queue</dd></dl>
+<dl><dd>queue</dd></dl>
  
 
  <i>pfn</i>

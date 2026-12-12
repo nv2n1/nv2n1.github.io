@@ -15,7 +15,7 @@ description: "passmass – change password on multiple machines"
 <p> <code>Passmass</code> changes a password on multiple machines. If you have accounts on several machines that do not share password databases, Passmass can help you keep them all in sync. This, in turn, will make it easier to change them more frequently. </p>
 <p> When Passmass runs, it asks you for the old and new passwords. (If you are changing root passwords and have equivalencing, the old password is not used and may be omitted.) </p>
 <p> Passmass understands the &quot;usual&quot; conventions. Additional arguments may be used for tuning. They affect all hosts which follow until another argument overrides it. For example, if you are known as &quot;libes&quot; on host1 and host2, but &quot;don&quot; on host3, you would say: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>passmass host1 host2 -user don host3</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>passmass host1 host2 -user don host3</p>
 <p> Arguments are:</p>
 <dl>
 <dl>

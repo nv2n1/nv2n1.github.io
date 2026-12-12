@@ -24,8 +24,7 @@ description: "spufs – SPU filesystem"
 <dt><i>/capabilities</i></dt>
 <dd>Contains a comma-delimited string representing the capabilities of this SPU context. Possible capabilities are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>sched</code></dt>
 <dd>This context may be scheduled.</dd>
 <dt><code>step</code></dt>
@@ -554,7 +553,7 @@ for this SPU context.</code></pre>
 <h2>Examples</h2>
 <dl>
 <dt><i>/etc/fstab</i> entry</dt>
-<dd>none <tt>&nbsp;</tt>/spu <tt>&nbsp;<wbr>&nbsp;</tt>spufs <tt>&nbsp;</tt>gid=spu <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>0
+<dd>none <tt>&nbsp;</tt>/spu <tt>&nbsp;&nbsp;</tt>spufs <tt>&nbsp;</tt>gid=spu <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0
 </dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/2-close/">close</a></code>(2), <code><a href="/docs/linux/man/2-spu_create/">spu_create</a></code>(2), <code><a href="/docs/linux/man/2-spu_run/">spu_run</a></code>(2), <code><a href="/docs/linux/man/7-capabilities/">capabilities</a></code>(7) </p>

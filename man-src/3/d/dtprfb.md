@@ -18,18 +18,16 @@ description: "dtprfb.f –"
 <p> <code>DTPRFB</code> applies a real or complex &#8216;triangular-pentagonal&#8217; blocked reflector to a real or complex matrix, which is composed of two blocks. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DTPRFB applies a real &quot;triangular-pentagonal&quot; block reflector H or its 
  transpose H**T to a real matrix C, which is composed of two 
  blocks A and B, either from the left or right.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>SIDE</i> </dd>
+<dd> <i>SIDE</i> </dd>
 <pre>
           SIDE is CHARACTER*1
           = 'L': apply H or H**T from the Left
@@ -151,22 +149,19 @@ If SIDE = &#8216;R&#8217;, LDC &gt;= max(1, M).</p>
                                                LDWORK &gt;= K;<br/>
 if SIDE<br/>
 = &#8216;R&#8217;, LDWORK &gt;= M.</p>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 The matrix C is a composite matrix formed from blocks A and B.The block B is of size M - by - N;
 if SIDE
@@ -177,7 +172,7 @@ if L
                                                                                                                                                                                                                                                                                                                                                                                                                                                                             - V2 is upper trapezoidal(last L columns of K - by - K upper triangular) If STOREV = 'C' and SIDE = 'L',
                                          V is M - by - K with V2 L - by - K.If STOREV = 'C' and SIDE = 'R', V is N - by - K with V2 L - by - K.If STOREV = 'R' and SIDE = 'L', V is K - by - M with V2 K - by - L.If STOREV = 'R' and SIDE = 'R', V is K - by - N with V2 K - by - L.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 251 of file dtprfb.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

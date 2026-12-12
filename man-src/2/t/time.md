@@ -21,8 +21,7 @@ description: "time – get time in seconds"
 <dl>
 <dt><code>EFAULT</code></dt>
 <dd> <i>tloc</i> points outside your accessible address space (but see BUGS).</dd>
-<dt>
-</dt><dd> On systems where the C library <code>time</code>() wrapper function invokes an implementation provided by the <code><a href="/docs/linux/man/7-vdso/">vdso</a></code>(7) (so that there is no trap into the kernel), an invalid address may instead trigger a <code>SIGSEGV</code> signal.</dd></dl>
+<dd> On systems where the C library <code>time</code>() wrapper function invokes an implementation provided by the <code><a href="/docs/linux/man/7-vdso/">vdso</a></code>(7) (so that there is no trap into the kernel), an invalid address may instead trigger a <code>SIGSEGV</code> signal.</dd></dl>
 <h2>CONFORMING TO</h2>
 <p> SVr4, 4.3BSD, C89, C99, POSIX.1-2001. POSIX does not specify any error conditions.</p>
 <h2>NOTES</h2>

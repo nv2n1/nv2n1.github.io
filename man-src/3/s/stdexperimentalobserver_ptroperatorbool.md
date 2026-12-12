@@ -4,6 +4,7 @@ name: "stdexperimentalobserver_ptroperatorbool"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalobserver_ptroperatorbool/"
+description: "std::experimental::observer_ptr<W>::operatorbool - std::experimental::observer_ptr<W>::operatorbool"
 ---
 
 std::experimental::observer_ptr&lt;W&gt;::operatorbool - std::experimental::observer_ptr&lt;W&gt;::operatorbool
@@ -28,5 +29,5 @@ true if *this has an associated watched object, false otherwise.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns a pointer to the watched object 
+&nbsp;&nbsp;&nbsp;&nbsp;returns a pointer to the watched object 
 get <i>(public member function)</i> 

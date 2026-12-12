@@ -11,7 +11,7 @@ description: "amrecover – Amanda index database browser"
 <p>amrecover &#8211; Amanda index database browser </p>
 
 <dl>
-<dt><code>amrecover</code> [-s&nbsp;<wbr><i>index-server</i>] [-t&nbsp;<wbr><i>tape-server</i>] [-d&nbsp;<wbr><i>tape-device</i>] [-h&nbsp;<wbr><i>hostname</i>] [<code>-o</code>&nbsp;<wbr><i>configoption</i>...] [-C&nbsp;<wbr><i>config</i>] </dt>
+<dt><code>amrecover</code> [-s&nbsp;<i>index-server</i>] [-t&nbsp;<i>tape-server</i>] [-d&nbsp;<i>tape-device</i>] [-h&nbsp;<i>hostname</i>] [<code>-o</code>&nbsp;<i>configoption</i>...] [-C&nbsp;<i>config</i>] </dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>Amrecover</code> </p>

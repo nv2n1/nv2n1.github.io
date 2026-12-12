@@ -52,15 +52,15 @@ description: "gsymcheck – gEDA/gaf Symbol Checker"
 <h2>EXAMPLES</h2>
 <p> Here are some examples on how to run <i>gsymcheck</i>: </p>
 <p> To get usage information just run: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> gsymcheck</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> gsymcheck</p>
 <p> To actually check a symbol with just error counts, run: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>gsymcheck symbolfilename.sym</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>gsymcheck symbolfilename.sym</p>
 <p> To get the actuall error messages, run: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>gsymcheck -v symbolfilename.sym</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>gsymcheck -v symbolfilename.sym</p>
 <p> To see all the error messages and warnings, run: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>gsymcheck -vv symbolfilename.sym</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>gsymcheck -vv symbolfilename.sym</p>
 <p> To see all the error messages, warnings, and parse info, run: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>gsymcheck -vvv symbolfilename.sym</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>gsymcheck -vvv symbolfilename.sym</p>
 <h2>ENVIRONMENT</h2>
 <p> <i>gsymcheck</i> respects the following environment variable: </p>
 <dl>

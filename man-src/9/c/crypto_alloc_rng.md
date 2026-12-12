@@ -13,8 +13,7 @@ description: "crypto_alloc_rng – – allocate RNG handle"
 <h2>Arguments</h2>
 <p><i>alg_name</i></p>
 <dl>
-<dd>
-</dd><dd>is the cra_name / name or cra_driver_name / driver name of the message digest cipher</dd></dl>
+<dd>is the cra_name / name or cra_driver_name / driver name of the message digest cipher</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>specifies the type of the cipher</dd></dl>

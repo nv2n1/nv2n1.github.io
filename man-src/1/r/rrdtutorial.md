@@ -5,6 +5,7 @@ name: "rrdtutorial"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rrdtutorial/"
+description: "rrdtutorial - Alex van den Bogaerdt's RRDtool tutorial"
 ---
 
 rrdtutorial - Alex van den Bogaerdt's RRDtool tutorial 
@@ -428,7 +429,7 @@ snmpget - v[version] - c[password] device OID
 </pre> 
 
  If it returns with a list of interfaces, you're almost there. Here's an example: 
-[user [at] host&nbsp;<wbr>/home/alex]$&nbsp;<wbr>snmpwalk -v2c -c public cisco 2.2.1.2 
+[user [at] host&nbsp;/home/alex]$&nbsp;snmpwalk -v2c -c public cisco 2.2.1.2 
 
  <pre>
    interfaces.ifTable.ifEntry.ifDescr.1 = &quot;BRI0: B-Channel 1&quot;
@@ -792,10 +793,7 @@ rrdtool graph seconds1.png-- start 920804700 --end 920806200 --height 200 --uppe
 
 
 <dt><a HREF="#lbAY">WRAPUP</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAZ">MAILINGLIST</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBA">SEE ALSO</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBB">AUTHOR</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAZ">MAILINGLIST</a>
+</dt><dt><a HREF="#lbBA">SEE ALSO</a>
+</dt><dt><a HREF="#lbBB">AUTHOR</a>
+</dt></dl>

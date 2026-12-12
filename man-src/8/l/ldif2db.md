@@ -44,9 +44,8 @@ description: "ldif2db – Directory Server script for importing a LDIF file"
 <h2>Example</h2>
 <dl>
 <dt>ldif2db -Z instance1 -n userRoot -i /LDAP/ldif/data.ldif</dt>
-<dd>
-</dd><dt>ldif2db -s &quot;dc=example,dc=com&quot; -i /LDAP/ldif/data.ldif</dt>
-<dd></dd></dl>
+<dt>ldif2db -s &quot;dc=example,dc=com&quot; -i /LDAP/ldif/data.ldif</dt>
+</dl>
 <h2>Diagnostics</h2>
 <p>Exit status is zero if no errors occur. Errors result in a non-zero exit status and a diagnostic message being written to standard error.</p>
 <h2>Author</h2>

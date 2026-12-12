@@ -5,6 +5,7 @@ name: "globus_ftp_client_data"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_ftp_client_data/"
+description: "Reading and Writing Data - Typedefs typedef void(* globus_ftp_client_data_callback_t )(void *user_arg, globus_ftp_client_handle_t *handle, globus_object_t..."
 ---
 
 Reading and Writing Data - 
@@ -47,8 +48,7 @@ Reading and Writing Data -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>user_arg</i> The user_arg parameter passed to the read or write function. 
+<dd> <i>user_arg</i> The user_arg parameter passed to the read or write function. 
  <i>handle</i> The handle on which the data block operation was done. 
  <i>error</i> A Globus error object indicating any problem which occurred processing this data block, or or GLOBUS_SUCCESS if the operation completed successfully. 
  <i>buffer</i> The data buffer passed to the original read or write call. 
@@ -71,8 +71,7 @@ Reading and Writing Data -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> A pointer to a FTP Client handle which contains state information about the get operation. 
+<dd> <i>handle</i> A pointer to a FTP Client handle which contains state information about the get operation. 
  <i>buffer</i> A user-supplied buffer into which data from the FTP server will be stored. 
  <i>buffer_length</i> The maximum amount of data that can be stored into the buffer. 
  <i>callback</i> The function to be called once the data has been read. 
@@ -81,8 +80,7 @@ Reading and Writing Data -
 
  <b>See Also:</b>
 <dl>
-<dt>
-</dt><dd> <b>globus_ftp_client_operationattr_set_read_all()</b></dd></dl>
+<dd> <b>globus_ftp_client_operationattr_set_read_all()</b></dd></dl>
  
 
  
@@ -95,8 +93,7 @@ Reading and Writing Data -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> A pointer to a FTP Client handle which contains state information about the put operation. 
+<dd> <i>handle</i> A pointer to a FTP Client handle which contains state information about the put operation. 
  <i>buffer</i> A user-supplied buffer containing the data to write to the server. 
  <i>buffer_length</i> The size of the buffer to be written. 
  <i>offset</i> The offset of the buffer to be written. In extended-block mode, the data does not need to be sent in order. In stream mode (the default), data must be sent in sequential order. The behavior is undefined if multiple writes overlap. 
@@ -116,8 +113,5 @@ Reading and Writing Data -
 
 
 <dt><a HREF="#lbAH">Function Documentation</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAK">Author</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAK">Author</a>
+</dt></dl>

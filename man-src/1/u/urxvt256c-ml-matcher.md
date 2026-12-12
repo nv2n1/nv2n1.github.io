@@ -5,6 +5,7 @@ name: "urxvt256c-ml-matcher"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt256c-ml-matcher/"
+description: "matcher - match strings in terminal output and change their rendition"
 ---
 
 matcher - match strings in terminal output and change their rendition 

@@ -4,6 +4,7 @@ name: "pci_reenable_device"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_reenable_device/"
+description: "pci_reenable_device - Resume abandoned device"
 ---
 
 pci_reenable_device - Resume abandoned device
@@ -15,7 +16,7 @@ pci_reenable_device - Resume abandoned device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>PCI device to be resumed</dd></dl>
+<dl><dd>PCI device to be resumed</dd></dl>
 
 <h2>Description</h2>
 

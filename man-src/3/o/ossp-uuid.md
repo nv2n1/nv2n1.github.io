@@ -142,20 +142,14 @@ hex_digit                   = &quot;0&quot;|&quot;1&quot;|&quot;2&quot;|&quot;3&
 <dt>uuid_rc_t <code>uuid_load</code>(uuid_t *<i>uuid</i>, const char *<i>name</i>);</dt>
 <dd>Loads a pre-defined UUID value into the UUID object <i>uuid</i>. The following <i>name</i> arguments are currently known:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>name</i> <i></i><i>UUID</i><i></i></dt>
-<dd>
-</dd><dt>nil 00000000-0000-0000-0000-000000000000</dt>
-<dd>
-</dd><dt>ns:DNS 6ba7b810-9dad-11d1-80b4-00c04fd430c8</dt>
-<dd>
-</dd><dt>ns:URL 6ba7b811-9dad-11d1-80b4-00c04fd430c8</dt>
-<dd>
-</dd><dt>ns:OID 6ba7b812-9dad-11d1-80b4-00c04fd430c8</dt>
-<dd>
-</dd><dt>ns:X500 6ba7b814-9dad-11d1-80b4-00c04fd430c8</dt>
-<dd></dd></dl>
+<dt>nil 00000000-0000-0000-0000-000000000000</dt>
+<dt>ns:DNS 6ba7b810-9dad-11d1-80b4-00c04fd430c8</dt>
+<dt>ns:URL 6ba7b811-9dad-11d1-80b4-00c04fd430c8</dt>
+<dt>ns:OID 6ba7b812-9dad-11d1-80b4-00c04fd430c8</dt>
+<dt>ns:X500 6ba7b814-9dad-11d1-80b4-00c04fd430c8</dt>
+</dl>
 </dl>
 <dl>
 <dd>The &quot;<tt> ns:<br/>

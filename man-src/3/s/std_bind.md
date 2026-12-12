@@ -4,6 +4,7 @@ name: "std_bind"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std_bind/"
+description: "std::_Bind< _Ind, _Tp > -"
 ---
 
 std::_Bind&lt; _Ind, _Tp &gt; -

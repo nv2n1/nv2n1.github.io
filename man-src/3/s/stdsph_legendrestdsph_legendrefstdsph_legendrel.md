@@ -62,15 +62,15 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;Y_3^0(1.2345) = -0.302387<br/>
-&nbsp;<wbr>&nbsp;exact solution = -0.302387</p>
+<p>&nbsp;&nbsp;Y_3^0(1.2345) = -0.302387<br/>
+&nbsp;&nbsp;exact solution = -0.302387</p>
 <h2>External links</h2>
 <p>Weisstein,_Eric_W._&quot;Spherical_Harmonic.&quot; From MathWorld&#8211;A Wolfram Web Resource.</p>
 <h2>See also</h2>
 <p>assoc_legendre<br/>
 assoc_legendref<br/>
 assoc_legendrel associated Legendre polynomials<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i> </p>

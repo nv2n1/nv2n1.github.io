@@ -55,8 +55,7 @@ description: "pure-authd – External authentication agent for Pure-FTPd."
 <dt><code>user_quota_files:</code>xxx <i>(optional)</i></dt>
 <dd>The maximal number of files for this account.</dd>
 <dt><code>ratio_upload:</code>xxx <i>(optional)</i></dt>
-<dd>
-</dd><dt><code>radio_download:</code>xxx <i>(optional)</i></dt>
+<dt><code>radio_download:</code>xxx <i>(optional)</i></dt>
 <dd>The user must match a ratio_upload:ratio_download ratio.</dd></dl>
 <p> <i>Only one authentication program is forked at a time. It must return quickly.</i></p>
 <h2>Options</h2>

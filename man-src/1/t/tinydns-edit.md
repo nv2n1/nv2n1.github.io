@@ -34,12 +34,12 @@ description: "tinydns-edit"
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h &#8211;help</code></dt>
+<dt><code>-h --help</code></dt>
 <dd>
-&nbsp;<wbr>print this help.</dd>
-<dt><code>-v &#8211;version</code></dt>
+&nbsp;print this help.</dd>
+<dt><code>-v --version</code></dt>
 <dd>
-&nbsp;<wbr>print version information. </dd>
+&nbsp;print version information. </dd>
 </dl>
 <h2>BUGS</h2>
 <p> Report bugs to &lt;pj.pandit [at] yahoo.co.in&gt; </p>

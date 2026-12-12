@@ -15,9 +15,9 @@ char *nl_langinfo_l(nl_item item, locale_t locale);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>nl_langinfo_l</code>():</p>
 <dl>
 <dd>Since glibc 2.24:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L<br/>
  Glibc 2.23 and earlier:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L</dd></dl>
 <h2>Description</h2>
 <p>The <code>nl_langinfo</code>() and <code>nl_langinfo_l</code>() functions provide access to locale information in a more flexible way than <code><a href="/docs/linux/man/3-localeconv/">localeconv</a></code>(3). <code>nl_langinfo</code>() returns a string which is the value corresponding to <i>item</i> in the program&#8217;s current global locale. <code>nl_langinfo_l</code>() returns a string which is the value corresponding to <i>item</i> for the locale identified by the locale object <i>locale</i>, which was previously created by <code>newlocale</code>(1). Individual and additional elements of the locale categories can be queried. <code><a href="/docs/linux/man/3-setlocale/">setlocale</a></code>(3) needs to be executed with proper arguments before. </p>
 <p> Examples for the locale elements that can be specified in <i>item</i> using the constants defined in <i>&lt;langinfo.h&gt;</i> are:</p>
@@ -39,16 +39,14 @@ char *nl_langinfo_l(nl_item item, locale_t locale);</code></pre>
 <dt><code>ERA</code>&nbsp;(LC_TIME)</dt>
 <dd>Return era description, which contains information about how years are counted and displayed for each era in a locale. Each era description segment shall have the format:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><i>direction</i>:<i>offset</i>:<i>start_date</i>:<i>end_date</i>:<i>era_name</i>:<i>era_format</i></dd></dl>
 </dl>
 <dd>according to the definitions below:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>direction</i></dt>
-<dd>Either a &quot;<code>+</code>&quot; or a &quot;<code>&#8211;</code>&quot; character. The &quot;<code>+</code>&quot; means that years increase from the <i>start_date</i> towards the <i>end_date</i>, &quot;<code>&#8211;</code>&quot; means the opposite.</dd>
+<dd>Either a &quot;<code>+</code>&quot; or a &quot;<code>--</code>&quot; character. The &quot;<code>+</code>&quot; means that years increase from the <i>start_date</i> towards the <i>end_date</i>, &quot;<code>--</code>&quot; means the opposite.</dd>
 <dt><i>offset</i></dt>
 <dd>The epoch year of the <i>start_date</i>.</dd>
 <dt><i>start_date</i></dt>

@@ -15,15 +15,15 @@ description: "DUMP_FTS – dump InfiniBand forwarding tables"
 <p> The dump file format is compatible with loading into OpenSM using the -R file -U /path/to/dump-file syntax.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-a, &#8211;all</code></dt>
+<dt><code>-a, --all</code></dt>
 <dd>show all lids in range, even invalid entries</dd>
-<dt><code>-n, &#8211;no_dests</code></dt>
+<dt><code>-n, --no_dests</code></dt>
 <dd>do not try to resolve destinations</dd>
-<dt><code>-M, &#8211;Multicast</code></dt>
+<dt><code>-M, --Multicast</code></dt>
 <dd>show multicast forwarding tables In this case, the range parameters are specifying the mlid range.</dd></dl>
 <h3>Port Selection flags</h3>
-<p><code>-C, &#8211;Ca &lt;ca_name&gt;</code> use the specified ca_name. </p>
-<p> <code>-P, &#8211;Port &lt;ca_port&gt;</code> use the specified ca_port.</p>
+<p><code>-C, --Ca &lt;ca_name&gt;</code> use the specified ca_name. </p>
+<p> <code>-P, --Port &lt;ca_port&gt;</code> use the specified ca_port.</p>
 <h3>Local port Selection</h3>
 <p>Multiple port/Multiple CA support: when no IB device or port is specified (see the &quot;local umad parameters&quot; below), the libibumad library selects the port to use by the following criteria:</p>
 <dl>
@@ -44,17 +44,17 @@ ibaddr -C mthca0 -P 2 # use the specified port only.</pre>
 <dd>raise the IB debugging level. May be used several times (-ddd or -d -d -d).</dd>
 <dt><code>-e</code></dt>
 <dd>show send and receive errors (timeouts and others) </dd>
-<p> <code>-h, &#8211;help</code> show the usage message</p>
-<dt><code>-v, &#8211;verbose</code></dt>
+<p> <code>-h, --help</code> show the usage message</p>
+<dt><code>-v, --verbose</code></dt>
 <dd>increase the application verbosity level. May be used several times (-vv or -v -v -v) </dd>
-<p> <code>-V, &#8211;version</code> show the version info.</dl>
+<p> <code>-V, --version</code> show the version info.</dl>
 <h3>Configuration flags</h3>
-<p><code>-t, &#8211;timeout &lt;timeout_ms&gt;</code> override the default timeout for the solicited mads.</p>
+<p><code>-t, --timeout &lt;timeout_ms&gt;</code> override the default timeout for the solicited mads.</p>
 <dl>
-<dt><code>-y, &#8211;m_key &lt;key&gt;</code></dt>
+<dt><code>-y, --m_key &lt;key&gt;</code></dt>
 <dd>use the specified M_key for requests. If non-numeric value (like &#8216;x&#8217;) is specified then a value will be prompted for. </dd>
-<p> <code>&#8211;node-name-map &lt;node-name-map&gt;</code> Specify a node name map. This file maps GUIDs to more user friendly names. See FILES section. </p>
-<p> <code>&#8211;config, -z &lt;config_file&gt;</code> Specify alternate config file. Default: /etc/infiniband-diags/ibdiag.conf</dl>
+<p> <code>--node-name-map &lt;node-name-map&gt;</code> Specify a node name map. This file maps GUIDs to more user friendly names. See FILES section. </p>
+<p> <code>--config, -z &lt;config_file&gt;</code> Specify alternate config file. Default: /etc/infiniband-diags/ibdiag.conf</dl>
 <h2>Files</h2>
 <h3>Config File</h3>
 <p>/etc/infiniband-diags/ibdiag.conf </p>

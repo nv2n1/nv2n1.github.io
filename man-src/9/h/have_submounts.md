@@ -4,6 +4,7 @@ name: "have_submounts"
 section: "9"
 letter: "h"
 url: "/docs/linux/man/9-have_submounts/"
+description: "have_submounts - check for mounts over a dentry"
 ---
 
 have_submounts - check for mounts over a dentry
@@ -15,7 +16,7 @@ have_submounts - check for mounts over a dentry
 <h2>Arguments</h2>
 
 <i>parent</i>
-<dl><dd></dd><dd>dentry to check.</dd></dl>
+<dl><dd>dentry to check.</dd></dl>
 
 <h2>Description</h2>
 

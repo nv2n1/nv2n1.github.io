@@ -28,7 +28,7 @@ description: "rnano – a restricted nano"
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show the available command-line options and exit.</dd></dl>
 <p> For all existing options, see the <code><a href="/docs/linux/man/1-nano/">nano</a></code>(1) man page. </p>
 <h2>BUGS</h2>

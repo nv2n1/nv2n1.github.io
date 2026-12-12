@@ -10,22 +10,21 @@ description: "biosdevname – give BIOS-given name of a device"
 
 <p> biosdevname &#8211; give BIOS-given name of a device </p>
 <h2>SYNOPSIS</h2>
-<p> <code>biosdevname</code> [options]&nbsp;<wbr>[args]&#8230;</p>
+<p> <code>biosdevname</code> [options]&nbsp;[args]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> biosdevname takes a kernel device name as an argument, and returns the BIOS-given name it &quot;should&quot; be.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-i, &#8211;interface</code></dt>
+<dt><code>-i, --interface</code></dt>
 <dd> Treat [args] as ethernet devs</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> Enable debugging</dd>
-<dt><code>-p, &#8211;policy </code><i>[physical|all_ethN]</i></dt>
-<dd>
-</dd><dt><code>-P, &#8211;prefix </code><i>[string]</i></dt>
+<dt><code>-p, --policy </code><i>[physical|all_ethN]</i></dt>
+<dt><code>-P, --prefix </code><i>[string]</i></dt>
 <dd> string use for embedded NICs in the physical policy (default=em)</dd>
-<dt><code>-x, &#8211;nopirq</code></dt>
+<dt><code>-x, --nopirq</code></dt>
 <dd> Do not use $PIR table for mapping PCI device to slot. Some BIOS have incorrect values.</dd>
-<dt><code>-s, &#8211;smbios </code><i>[x.y]</i></dt>
+<dt><code>-s, --smbios </code><i>[x.y]</i></dt>
 <dd> Require minimum SMBIOS version x.y</dd></dl>
 <h2>POLICIES</h2>
 <p> The <code>physical</code> policy is the current default. However, when invoking biosdevname in udev rules, one should always specify the policy you want, as the default has changed over time.<br/>

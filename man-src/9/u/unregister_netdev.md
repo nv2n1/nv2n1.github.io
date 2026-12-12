@@ -4,6 +4,7 @@ name: "unregister_netdev"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-unregister_netdev/"
+description: "unregister_netdev - remove device from the kernel"
 ---
 
 unregister_netdev - remove device from the kernel
@@ -15,7 +16,7 @@ unregister_netdev - remove device from the kernel
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
 
 <h2>Description</h2>
 

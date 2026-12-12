@@ -22,19 +22,19 @@ virt - admin[OPTION]...&lt;command&gt;[ARG]...
 <p> The <code>virt-admin</code> program can be used either to run one <i></i><i>COMMAND</i><i></i> by giving the command and its arguments on the shell command line, or a <i></i><i>COMMAND_STRING</i><i></i> which is a single shell argument consisting of multiple <i></i><i>COMMAND</i><i></i> actions and their arguments joined with whitespace, and separated by semicolons between commands. Within <i></i><i>COMMAND_STRING</i><i></i>, virt-admin understands the same single, double, and backslash escapes as the shell, although you must add another layer of shell escaping in creating the single shell argument. If no command is given in the command line, <code>virt-admin</code> will then start a minimal interpreter waiting for your commands, and the <code>quit</code> command will then exit the program. </p>
 <p> The <code>virt-admin</code> program understands the following <i></i><i>OPTIONS</i><i></i>.</p>
 <dl>
-<dt><code>-c</code>, <code>&#8211;connect</code> <i></i><i>URI</i><i></i></dt>
+<dt><code>-c</code>, <code>--connect</code> <i></i><i>URI</i><i></i></dt>
 <dd> Connect to the specified <i></i><i>URI</i><i></i>, as if by the <code>connect</code> command, instead of the default connection.</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code> <i></i><i>LEVEL</i><i></i></dt>
+<dt><code>-d</code>, <code>--debug</code> <i></i><i>LEVEL</i><i></i></dt>
 <dd> Enable debug messages at integer <i></i><i>LEVEL</i><i></i> and above. <i></i><i>LEVEL</i><i></i> can range from 0 to 4 (default). See the documentation of <code>VIRT_ADMIN_DEBUG</code> environment variable below for the description of each <i></i><i>LEVEL</i><i></i>.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Ignore all other arguments, and behave as if the <code>help</code> command were given instead.</dd>
-<dt><code>-l</code>, <code>&#8211;log</code> <i></i><i>FILE</i><i></i></dt>
+<dt><code>-l</code>, <code>--log</code> <i></i><i>FILE</i><i></i></dt>
 <dd> Output logging details to <i></i><i>FILE</i><i></i>.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Avoid extra informational messages.</dd>
-<dt><code>-v</code>, <code>&#8211;version[=short]</code></dt>
+<dt><code>-v</code>, <code>--version[=short]</code></dt>
 <dd> Ignore all other arguments, and prints the version of the libvirt library virt-admin is coming from</dd>
-<dt><code>-V</code>, <code>&#8211;version=long</code></dt>
+<dt><code>-V</code>, <code>--version=long</code></dt>
 <dd> Ignore all other arguments, and prints the version of the libvirt library virt-admin is coming from.</dd></dl>
 <h2>NOTES</h2>
 <p> Running <code>virt-admin</code> requires root privileges due to the communications channels used to talk to the daemon. Consider changing the <i>unix_sock_group</i> ownership setting to grant access to specific set of users or modifying <i>unix_sock_rw_perms</i> permissions. Daemon configuration file provides more information about setting permissions.</p>
@@ -74,25 +74,19 @@ virt - admin[OPTION]...&lt;command&gt;[ARG]...
 <dl>
 <dl>
 <dt><i>minWorkers</i> as the bottom limit to the number of active workers,</dt>
-<dd>
-</dd><dt><i>maxWorkers</i> as the top limit to the number of active workers,</dt>
-<dd>
-</dd><dt><i>nWorkers</i> as the current number of workers in the threadpool,</dt>
-<dd>
-</dd><dt><i>freeWorkers</i> as the current number of workers available for a task,</dt>
-<dd>
-</dd><dt><i>prioWorkers</i> as the current number of priority workers in the threadpool, and</dt>
-<dd>
-</dd><dt><i>jobQueueDepth</i> as the current depth of threadpool&#8217;s job queue.</dt>
-<dd></dd></dl>
+<dt><i>maxWorkers</i> as the top limit to the number of active workers,</dt>
+<dt><i>nWorkers</i> as the current number of workers in the threadpool,</dt>
+<dt><i>freeWorkers</i> as the current number of workers available for a task,</dt>
+<dt><i>prioWorkers</i> as the current number of priority workers in the threadpool, and</dt>
+<dt><i>jobQueueDepth</i> as the current depth of threadpool&#8217;s job queue.</dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>Background</code> </p>
 <p> Each daemon server utilizes a threadpool to accomplish tasks requested by clients connected to it. Every time a client request arrives to the server, it checks whether there is a worker available to accomplish the given task or it should create a new worker for the job (rather than being destroyed, the worker becomes free once the task is finished). Creating new workers, however, is only possible when the current number of workers is still below the configured upper limit. </p>
 <p> In addition to these &#8216;standard&#8217; workers, a threadpool also contains a special set of workers called <i>priority</i> workers. Their purpose is to perform tasks that, unlike tasks carried out by normal workers, are within libvirt&#8217;s full control and libvirt guarantees that such a task cannot hang, thus will always finish. An example of such a task this would be destroying a domain:<br/>
-&nbsp;<wbr>$&nbsp;<wbr>virsh destroy&nbsp;<wbr>&lt;domain&gt;.</dd></dl>
+&nbsp;$&nbsp;virsh destroy&nbsp;&lt;domain&gt;.</dd></dl>
 <dt><code>srv-threadpool-set</code> <i>server</i> [<i>&#8211;min-workers</i> <code>count</code>] [<i>&#8211;max-workers</i> <code>count</code>] [<i>&#8211;priority-workers</i> <code>count</code>]</dt>
 <dd> Change threadpool attributes on a server. Only a fraction of all attributes as described in <i>srv-threadpool-info</i> is supported for the setter.</dd>
 <dl>
@@ -111,11 +105,11 @@ virt - admin[OPTION]...&lt;command&gt;[ARG]...
 <dt><code>srv-clients-info</code> <i>server</i></dt>
 <dd> Get information about the current setting of limits regarding connections of new clients. This information comprises of the limits to the maximum number of clients connected to <i>server</i>, maximum number of clients waiting for authentication, in order to be connected to the server, as well as the current runtime values, more specifically, the current number of clients connected to <i>server</i> and the current number of clients waiting for authentication. </dd>
 <p> <code>Example</code><br/>
-&nbsp;<wbr>#&nbsp;<wbr>virt-admin srv-clients-info libvirtd<br/>
-&nbsp;<wbr>nclients_max&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: 120<br/>
-&nbsp;<wbr>nclients&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: 3<br/>
-&nbsp;<wbr>nclients_unauth_max : 20<br/>
-&nbsp;<wbr>nclients_unauth&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: 0</p>
+&nbsp;#&nbsp;virt-admin srv-clients-info libvirtd<br/>
+&nbsp;nclients_max&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 120<br/>
+&nbsp;nclients&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 3<br/>
+&nbsp;nclients_unauth_max : 20<br/>
+&nbsp;nclients_unauth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 0</p>
 <dt><code>srv-clients-set</code> <i>server</i> [<i>&#8211;max-clients</i> <code>count</code>] [<i>&#8211;max-unauth-clients</i> <code>count</code>]</dt>
 <dd> Set new client-related limits on <i>server</i>.</dd>
 <dl>
@@ -204,8 +198,7 @@ virt - admin[OPTION]...&lt;command&gt;[ARG]...
 <p> Messages at level ERROR or above</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For further information about debugging options consult &lt;<a rel="nofollow" href="http://libvirt.org/logging.html">http://libvirt.org/logging.html</a>&gt;</dd></dl>
 </dl>
 <h2>BUGS</h2>

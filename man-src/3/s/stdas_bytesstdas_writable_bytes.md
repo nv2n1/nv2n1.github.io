@@ -4,6 +4,7 @@ name: "stdas_bytesstdas_writable_bytes"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdas_bytesstdas_writable_bytes/"
+description: "std::as_bytes,std::as_writable_bytes - std::as_bytes,std::as_writable_bytes"
 ---
 
 std::as_bytes,std::as_writable_bytes - std::as_bytes,std::as_writable_bytes

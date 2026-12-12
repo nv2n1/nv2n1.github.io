@@ -5,6 +5,7 @@ name: "fstrcoll"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fstrcoll/"
+description: "fstrcoll - fuzzy comparison of two strings using the current locale"
 ---
 
 fstrcoll - fuzzy comparison of two strings using the current locale

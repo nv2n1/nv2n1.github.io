@@ -4,6 +4,7 @@ name: "lintianprocessablepackage"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintianprocessablepackage/"
+description: "Lintian::Processable::Package -- An object that Lintian can process"
 ---
 
 Lintian::Processable::Package -- An object that Lintian can process 

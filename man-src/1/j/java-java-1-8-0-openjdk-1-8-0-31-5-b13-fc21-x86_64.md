@@ -1246,8 +1246,7 @@ description: "java – Launches a Java application."
 <p> <code>Example 1</code><br/>
  Tuning for Higher Throughput</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre><code>java -d64 -server -XX:+AggressiveOpts -XX:+UseLargePages -Xmn10g -Xms26g -Xmx26g</code></pre>
 </dd></dl>
@@ -1255,8 +1254,7 @@ description: "java – Launches a Java application."
 <p> <code>Example 2</code><br/>
  Tuning for Lower Response Time</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre><code>java -d64 -XX:+UseG1GC -Xms26g Xmx26g -XX:MaxGCPauseMillis=500 -XX:+PrintGCTimeStamp</code></pre>
 </dd></dl>

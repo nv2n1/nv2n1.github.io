@@ -4,6 +4,7 @@ name: "get_phy_c45_ids"
 section: "9"
 letter: "g"
 url: "/docs/linux/man/9-get_phy_c45_ids/"
+description: "get_phy_c45_ids - reads the specified addr for its 802.3-c45 IDs."
 ---
 
 get_phy_c45_ids - reads the specified addr for its 802.3-c45 IDs.
@@ -15,7 +16,7 @@ get_phy_c45_ids - reads the specified addr for its 802.3-c45 IDs.
 <h2>Arguments</h2>
 
 <i>bus</i>
-<dl><dd></dd><dd>the target MII bus</dd></dl>
+<dl><dd>the target MII bus</dd></dl>
  
 
  <i>addr</i>

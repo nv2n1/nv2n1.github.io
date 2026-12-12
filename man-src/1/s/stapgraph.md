@@ -11,7 +11,7 @@ description: "stapgraph – systemtap grapher"
 <p> stapgraph &#8211; systemtap grapher </p>
 <h2>SYNOPSIS</h2>
 <p> <code>stapgraph</code> [ <i>OPTIONS</i> ] <i>FILENAME</i> [ <i>ARGUMENTS</i> ]<br/>
- <code>stapgraph</code> [ <i>OPTIONS</i> ] <code>&#8211;</code> [ <i>ARGUMENTS</i> ]<br/>
+ <code>stapgraph</code> [ <i>OPTIONS</i> ] <code>--</code> [ <i>ARGUMENTS</i> ]<br/>
  <code>stapgraph</code> [ <i>OPTIONS</i> ] <code>-e</code><i> SCRIPT</i> [ <i>ARGUMENTS</i> ] </p>
 <h2>DESCRIPTION</h2>
 <p> The <i>stapgraph</i> program is a simple frontend to <i>stap</i> that produces graphs from the output of <i>stap</i> scripts. </p>
@@ -27,7 +27,7 @@ description: "stapgraph – systemtap grapher"
 <p> A different syntax allows the script to specify many details of the graph&#8217;s appearance.</p>
 <dl>
 <dt><code>%DataSet:</code> DATA-SET-NAME <code> SCALE </code> COLOR <code> GRAPHSTYLE </code></dt>
-<dd></dd></dl>
+</dl>
 <p> The data set name identifies a data set that will be emitted by the script. &quot;SCALE&quot; is the overall vertical scale of the graph for this data set. &quot;COLOR&quot; is a red-green-blue hex color. &quot;GRAPHSTYLE&quot; is one of bar &#8211; a traditional bar graph dot &#8211; plotted points discreet &#8211; An event style timeline that records that an event happened at a certain time.</p>
 <dl>
 <dt><code>%Title:</code> TITLE</dt>

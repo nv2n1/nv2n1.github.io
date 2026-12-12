@@ -5,6 +5,7 @@ name: "beakerlib-synchronisation"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-beakerlib-synchronisation/"
+description: "BeakerLib - synchronisation - Process synchronisation routines"
 ---
 
 BeakerLib - synchronisation - Process synchronisation routines 

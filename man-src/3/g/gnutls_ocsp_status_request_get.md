@@ -5,6 +5,7 @@ name: "gnutls_ocsp_status_request_get"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gnutls_ocsp_status_request_get/"
+description: "gnutls_ocsp_status_request_get - API function #include <gnutls/gnutls.h> int gnutls_ocsp_status_request_get(gnutls_session_t session , gnutls_datum_t *..."
 ---
 
 <p> gnutls_ocsp_status_request_get - API function  </p>

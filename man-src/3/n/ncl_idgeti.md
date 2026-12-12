@@ -4,6 +4,7 @@ name: "ncl_idgeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_idgeti/"
+description: "IDGETI - Retrieves the integer value of a Bivar parameter."
 ---
 
 IDGETI - Retrieves the integer value of a Bivar parameter. 

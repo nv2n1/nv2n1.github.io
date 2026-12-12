@@ -4,6 +4,7 @@ name: "stdwctrans"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdwctrans/"
+description: "std::wctrans - std::wctrans"
 ---
 
 std::wctrans - std::wctrans
@@ -16,13 +17,13 @@ Constructs a value of type std::wctrans_t that describes a LC_CTYPE category of 
 
 <h2>Parameters</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;C string holding the name of the desired mapping. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;The following values of str are supported in all C locales: 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C string holding the name of the desired mapping. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The following values of str are supported in all C locales: 
 
  
 str - Value of str Effect 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;toupper&quot; identifies the mapping used by towupper 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;tolower&quot; identifies the mapping used by towlower
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;toupper&quot; identifies the mapping used by towupper 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;tolower&quot; identifies the mapping used by towlower
 
 <h2>Return value</h2>
 
@@ -30,5 +31,5 @@ std::wctrans_t object suitable for use with std::towctrans to map wide character
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;performs character mapping according to the specified LC_CTYPE mapping category 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;performs character mapping according to the specified LC_CTYPE mapping category 
 towctrans <i>(function)</i> 

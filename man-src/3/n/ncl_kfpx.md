@@ -4,6 +4,7 @@ name: "ncl_kfpx"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_kfpx/"
+description: "KFPX - Converts from fractional coordinates to plotter address unit coordinates."
 ---
 
 KFPX - Converts from fractional coordinates to plotter address unit coordinates.

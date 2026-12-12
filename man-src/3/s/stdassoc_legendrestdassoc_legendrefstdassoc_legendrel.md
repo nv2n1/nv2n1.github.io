@@ -48,8 +48,8 @@ The first few associated Legendre polynomials are: * assoc_legendre(0, 0, x) = 1
 <p>* assoc_legendre(1, 1, x) = (1-x2</p>
 <p>)1/2</p>
 <p>* assoc_legendre(2, 0, x) =<br/>
-&nbsp;<wbr>&nbsp;1<br/>
-&nbsp;<wbr>&nbsp;2 (3&#215;2</p>
+&nbsp;&nbsp;1<br/>
+&nbsp;&nbsp;2 (3&#215;2</p>
 <p>-1)</p>
 <p>* assoc_legendre(2, 1, x) = 3x(1-x2</p>
 <p>)1/2</p>
@@ -83,14 +83,14 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;-0.125=-0.125<br/>
-&nbsp;<wbr>&nbsp;1.29904=1.29904<br/>
-&nbsp;<wbr>&nbsp;2.25=2.25</p>
+<p>&nbsp;&nbsp;-0.125=-0.125<br/>
+&nbsp;&nbsp;1.29904=1.29904<br/>
+&nbsp;&nbsp;2.25=2.25</p>
 <h2>See also</h2>
 <p>legendre<br/>
 legendref<br/>
 legendrel Legendre polynomials<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i> </p>

@@ -4,6 +4,7 @@ name: "memparse"
 section: "9"
 letter: "m"
 url: "/docs/linux/man/9-memparse/"
+description: "memparse - parse a string with mem suffixes into a number"
 ---
 
 memparse - parse a string with mem suffixes into a number
@@ -15,7 +16,7 @@ memparse - parse a string with mem suffixes into a number
 <h2>Arguments</h2>
 
 <i>ptr</i>
-<dl><dd></dd><dd>Where parse begins</dd></dl>
+<dl><dd>Where parse begins</dd></dl>
  
 
  <i>retptr</i>

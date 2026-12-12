@@ -28,12 +28,10 @@ ALTER SEQUENCE <i>name</i> SET SCHEMA <i>new_schema</i></pre>
 <dt><i>increment</i></dt>
 <dd>The clause INCREMENT BY <i>increment</i> is optional. A positive value will make an ascending sequence, a negative one a descending sequence. If unspecified, the old increment value will be maintained.</dd>
 <dt><i>minvalue</i></dt>
-<dd>
-</dd><dt><code>NO MINVALUE</code></dt>
+<dt><code>NO MINVALUE</code></dt>
 <dd>The optional clause MINVALUE <i>minvalue</i> determines the minimum value a sequence can generate. If NO MINVALUE is specified, the defaults of 1 and -263-1 for ascending and descending sequences, respectively, will be used. If neither option is specified, the current minimum value will be maintained.</dd>
 <dt><i>maxvalue</i></dt>
-<dd>
-</dd><dt><code>NO MAXVALUE</code></dt>
+<dt><code>NO MAXVALUE</code></dt>
 <dd>The optional clause MAXVALUE <i>maxvalue</i> determines the maximum value for the sequence. If NO MAXVALUE is specified, the defaults are 263-1 and -1 for ascending and descending sequences, respectively, will be used. If neither option is specified, the current maximum value will be maintained.</dd>
 <dt><i>start</i></dt>
 <dd>The optional clause START WITH <i>start</i> changes the recorded start value of the sequence. This has no effect on the <code>current</code> sequence value; it simply sets the value that future <code>ALTER SEQUENCE RESTART</code> commands will use.</dd>
@@ -46,8 +44,7 @@ ALTER SEQUENCE <i>name</i> SET SCHEMA <i>new_schema</i></pre>
 <dt><code>NO CYCLE</code></dt>
 <dd>If the optional NO CYCLE key word is specified, any calls to <code>nextval</code> after the sequence has reached its maximum value will return an error. If neither CYCLE or NO CYCLE are specified, the old cycle behavior will be maintained.</dd>
 <dt><code>OWNED BY </code><i>table</i><code>.</code><i>column</i></dt>
-<dd>
-</dd><dt><code>OWNED BY NONE</code></dt>
+<dt><code>OWNED BY NONE</code></dt>
 <dd>The OWNED BY option causes the sequence to be associated with a specific table column, such that if that column (or its whole table) is dropped, the sequence will be automatically dropped as well. If specified, this association replaces any previously specified association for the sequence. The specified table must have the same owner and be in the same schema as the sequence. Specifying OWNED BY NONE removes any existing association, making the sequence &#8220;free-standing&#8221;.</dd>
 <dt><i>new_owner</i></dt>
 <dd>The user name of the new owner of the sequence.</dd>

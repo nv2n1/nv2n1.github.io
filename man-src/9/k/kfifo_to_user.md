@@ -14,8 +14,7 @@ description: "kfifo_to_user – copies data from the fifo into user space"
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>address of the fifo to be used</dd></dl>
+<dd>address of the fifo to be used</dd></dl>
 <p> <i>to</i></p>
 <dl>
 <dd>where the data must be copied</dd></dl>

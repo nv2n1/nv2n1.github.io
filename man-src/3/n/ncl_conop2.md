@@ -4,6 +4,7 @@ name: "ncl_conop2"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_conop2/"
+description: "CONOP2 - sets option switches and specifys various INTEGER parameters to be used by the Conran_family utility."
 ---
 
 CONOP2 - sets option switches and specifys various INTEGER parameters to be used by the Conran_family utility. 

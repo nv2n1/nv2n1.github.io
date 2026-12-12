@@ -27,7 +27,7 @@ description: "netconfig – network configuration data base"
 <dt><code>tpi_raw</code></dt>
 <dd>A raw connection.</dd></dl>
 <dt><i>flags</i></dt>
-<dd>This field is either blank (specified by &#8220;<code>&#8211;</code> &#8221; or contains a &#8220;<code>v</code> &#8221; meaning visible to the getnetconfig(3) function.</dd>
+<dd>This field is either blank (specified by &#8220;<code>--</code> &#8221; or contains a &#8220;<code>v</code> &#8221; meaning visible to the getnetconfig(3) function.</dd>
 <dt><i>family</i></dt>
 <dd>The protocol family of the transport. This is currently one of:</dd>
 <dl>
@@ -70,6 +70,6 @@ local tpi_cots_ord - loopback - - -</pre>
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/netconfig </code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p>getnetconfig(3), getnetpath(3) </p>

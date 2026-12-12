@@ -18,8 +18,7 @@ description: "dtgsna.f –"
 <p> <code>DTGSNA</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DTGSNA estimates reciprocal condition numbers for specified
  eigenvalues and/or eigenvectors of a matrix pair (A, B) in
@@ -30,11 +29,10 @@ description: "dtgsna.f –"
  i.e. A is block upper triangular with 1-by-1 and 2-by-2 diagonal
  blocks. B is upper triangular.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOB</i> </dd>
+<dd> <i>JOB</i> </dd>
 <pre><code>
           JOB is CHARACTER*1
           Specifies whether condition numbers are required for
@@ -181,22 +179,19 @@ description: "dtgsna.f –"
           =0: Successful exit
           &lt;0: If INFO = -i, the i-th argument had an illegal value
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p>The reciprocal of the condition number of a generalized eigenvalue<br/>
     w = (a, b)is defined as S(w) = (| u * *TAv | **2 + | u * *TBv | **2) * *(1 / 2) / (norm(u) * norm(v)) where u and v are the left and right eigenvectors of(A, B)<br/>
 corresponding to w;<br/>
@@ -265,15 +260,13 @@ is wanted(see DLATDF), then the parameter DIFDRI(see below) should be<br/>
   VR(i) is given by<br/>
              EPS * norm(A, B) / DIF(i).<br/>
   See ref. [2-3] for more details and further references.</p>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Bo Kagstrom and Peter Poromaa, Department of Computing Science, Umea University, S-901 87 Umea, Sweden.</dd></dl>
+<dd> Bo Kagstrom and Peter Poromaa, Department of Computing Science, Umea University, S-901 87 Umea, Sweden.</dd></dl>
 <p> <code>References: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 [1] B.Kagstrom; A Direct Method for Reordering Eigenvalues in the
       Generalized Real Schur Form of a Regular Matrix Pair (A, B), in
@@ -293,7 +286,7 @@ is wanted(see DLATDF), then the parameter DIFDRI(see below) should be<br/>
       Note 75.  To appear in ACM Trans. on Math. Software, Vol 22,
       No 1, 1996.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 380 of file dtgsna.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

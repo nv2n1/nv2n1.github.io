@@ -4,6 +4,7 @@ name: "netif_tx_lock"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netif_tx_lock/"
+description: "netif_tx_lock - grab network device transmit lock"
 ---
 
 netif_tx_lock - grab network device transmit lock
@@ -15,7 +16,7 @@ netif_tx_lock - grab network device transmit lock
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
 
 <h2>Description</h2>
 

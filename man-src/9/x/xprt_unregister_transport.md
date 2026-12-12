@@ -4,6 +4,7 @@ name: "xprt_unregister_transport"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xprt_unregister_transport/"
+description: "xprt_unregister_transport - unregister a transport implementation"
 ---
 
 xprt_unregister_transport - unregister a transport implementation
@@ -15,7 +16,7 @@ xprt_unregister_transport - unregister a transport implementation
 <h2>Arguments</h2>
 
 <i>transport</i>
-<dl><dd></dd><dd>transport to unregister</dd></dl>
+<dl><dd>transport to unregister</dd></dl>
 
 <h2>Return</h2>
 

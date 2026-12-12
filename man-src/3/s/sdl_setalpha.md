@@ -40,7 +40,7 @@ description: "SDL_SetAlpha – Adjust the alpha properties of a surface"
 <dd>The RGB data is copied from the source. If <code>SDL_SRCCOLORKEY</code> is set, only the pixels not matching the colorkey value are copied.</dd></dl>
 <dl COMPACT>
 <dd><code>Note: </dd>
-<p>&nbsp;<wbr>Note that RGBA-&gt;RGBA blits&nbsp;<wbr>(with SDL_SRCALPHA set)&nbsp;<wbr>keep the alpha of the destination surface. This means that you cannot compose two arbitrary RGBA surfaces this way and get the result you would expect from&nbsp;<wbr>&quot;overlaying&quot;&nbsp;<wbr>them;&nbsp;<wbr>the destination alpha will work as a mask. </p>
+<p>&nbsp;Note that RGBA-&gt;RGBA blits&nbsp;(with SDL_SRCALPHA set)&nbsp;keep the alpha of the destination surface. This means that you cannot compose two arbitrary RGBA surfaces this way and get the result you would expect from&nbsp;&quot;overlaying&quot;&nbsp;them;&nbsp;the destination alpha will work as a mask. </p>
 <p> Also note that per-pixel and per-surface alpha cannot be combined; the per-pixel alpha is always used if available</dl>
 <p> </code></p>
 <h2>Return Value</h2>

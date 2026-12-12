@@ -10,7 +10,7 @@ description: "rename – renames multiple files"
 
 <p> rename &#8211; renames multiple files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>rename</code> [&nbsp;<wbr><code>-v</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-n</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-f</code>&nbsp;<wbr>] <i>perlexpr</i> [&nbsp;<wbr><i>files</i>&nbsp;<wbr>]</p>
+<p> <code>rename</code> [&nbsp;<code>-v</code>&nbsp;] [&nbsp;<code>-n</code>&nbsp;] [&nbsp;<code>-f</code>&nbsp;] <i>perlexpr</i> [&nbsp;<i>files</i>&nbsp;]</p>
 <h2>DESCRIPTION</h2>
 <p> <tt>&quot;rename&quot;</tt> renames the filenames supplied according to the rule specified as the first argument. The <i>perlexpr</i> argument is a Perl expression which is expected to modify the <tt>$_</tt> string in Perl for at least some of the filenames specified. If a given filename is not modified by the expression, it will not be renamed. If no filenames are given on the command line, filenames will be read via standard input. </p>
 <p> For example, to rename all files matching <tt>&quot;*.bak&quot;</tt> to strip the extension, you might say </p>
@@ -23,11 +23,11 @@ description: "rename – renames multiple files"
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Verbose: print names of files successfully renamed.</dd>
-<dt><code>-n</code>, <code>&#8211;no-act</code></dt>
+<dt><code>-n</code>, <code>--no-act</code></dt>
 <dd> No Action: show what files would have been renamed.</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd> Force: overwrite existing files.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> No environment variables are used.</p>

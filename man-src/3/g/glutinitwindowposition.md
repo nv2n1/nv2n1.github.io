@@ -14,11 +14,11 @@ description: "glutInitWindowPosition – Requests future windows to open at a gi
 <p>In openglut.h Ft void Fn glutInitWindowPosition int x int y</p>
 <h2>Parameters</h2>
 <p>Bf Em<br/>
-&nbsp;<wbr>x Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>X coordinate. </p>
+&nbsp;x Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;X coordinate. </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>y Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Y coordinate.</p>
+&nbsp;y Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Y coordinate.</p>
 <h2>Description</h2>
 <p>This function allows you to request an initial position for future windows. </p>
 <h2>See Also</h2>

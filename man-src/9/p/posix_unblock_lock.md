@@ -4,6 +4,7 @@ name: "posix_unblock_lock"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-posix_unblock_lock/"
+description: "posix_unblock_lock - stop waiting for a file lock"
 ---
 
 posix_unblock_lock - stop waiting for a file lock
@@ -15,7 +16,7 @@ posix_unblock_lock - stop waiting for a file lock
 <h2>Arguments</h2>
 
 <i>waiter</i>
-<dl><dd></dd><dd>the lock which was waiting</dd></dl>
+<dl><dd>the lock which was waiting</dd></dl>
 
 <h2>Description</h2>
 

@@ -26,11 +26,10 @@ description: "texfind – graphical tool to search for text in TeX input files"
 <p> <code>View</code> : Select specific lines, and adjust word or character wrapping. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt> <code>&#8211;font</code> : specify the font used for the menu. Default is</dt>
+<dt> <code>--font</code> : specify the font used for the menu. Default is</dt>
 <dd>courier.</dd>
-<dt>
-</dt><dd>Other options probably exist. I appreciate input by the program authors, experienced users, or Perl geeks.</dd>
-<dt></dt></dl>
+<dd>Other options probably exist. I appreciate input by the program authors, experienced users, or Perl geeks.</dd>
+</dl>
 <h2>SEE ALSO</h2>
 <dl>
 <dt>&bull;</dt>

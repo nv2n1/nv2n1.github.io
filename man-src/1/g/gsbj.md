@@ -14,7 +14,7 @@ description: "gslp – Format and print text using ghostscript gsbj – Format a
  gsdj500 &#8211; Format and print text for DeskJet 500 BubbleJet using ghostscript<br/>
  gslj &#8211; Format and print text for LaserJet printer using ghostscript </p>
 <h2>SYNOPSIS</h2>
-<p> <code>gslp -12BclqRr -b&lt;header&gt; -f&lt;font&gt; -F&lt;hfont&gt; -L&lt;lines&gt; -p&lt;outfile&gt; -T&lt;n&gt; &#8211;add-to-space&nbsp;&lt;units&gt; &#8211;add-to-width&nbsp;&lt;units&gt; &#8211;columns&nbsp;&lt;n&gt; &#8211;detect &#8211;first-page&nbsp;&lt;n&gt; &#8211;kern&nbsp;&lt;file.afm&gt; &#8211;last-page&nbsp;&lt;n&gt; &#8211;(heading|footing)-(left|center|right)&nbsp;&lt;string&gt; &#8211;margin-(top|bottom|left|right)&nbsp;&lt;inches&gt; &#8211;no-eject-(file|formfeed) &#8211;spacing&nbsp;&lt;n&gt; [gs options] [files]<br/>
+<p> <code>gslp -12BclqRr -b&lt;header&gt; -f&lt;font&gt; -F&lt;hfont&gt; -L&lt;lines&gt; -p&lt;outfile&gt; -T&lt;n&gt; --add-to-space&nbsp;&lt;units&gt; --add-to-width&nbsp;&lt;units&gt; --columns&nbsp;&lt;n&gt; --detect --first-page&nbsp;&lt;n&gt; --kern&nbsp;&lt;file.afm&gt; --last-page&nbsp;&lt;n&gt; --(heading|footing)-(left|center|right)&nbsp;&lt;string&gt; --margin-(top|bottom|left|right)&nbsp;&lt;inches&gt; --no-eject-(file|formfeed) --spacing&nbsp;&lt;n&gt; [gs options] [files]<br/>
  gsbj</code> [options] [files]<br/>
  <code>gsdj</code> [options] [files]<br/>
  <code>gsdj500</code> [options] [files]<br/>
@@ -35,12 +35,11 @@ description: "gslp – Format and print text using ghostscript gsbj – Format a
 <dt>Standard switches implemented:</dt>
 <dd> -12BclqRr -b&lt;header&gt; -f&lt;font&gt; -F&lt;hfont&gt; -L&lt;lines&gt; -p&lt;outfile&gt;</dd>
 <dt>Sun switches implemented:</dt>
-<dd> -T&lt;n&gt;<tt>&nbsp;<wbr>&nbsp;</tt>set tab width</dd>
+<dd> -T&lt;n&gt;<tt>&nbsp;&nbsp;</tt>set tab width</dd>
 <dt>Switches ignored:</dt>
 <dd> -GghKkmow -# -C -d -J -n -P -S -s -t -v</dd>
 <dt>Switches added:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&#8211;add-to-space &lt;units&gt;</dt>
 <dd> add the given number of 1/72&quot; units to the width of each space (may be negative)</dd>

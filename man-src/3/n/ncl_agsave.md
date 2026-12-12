@@ -4,6 +4,7 @@ name: "ncl_agsave"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_agsave/"
+description: "AGSAVE - Saves the current state of Autograph for later restoration by AGRSTR."
 ---
 
 AGSAVE - Saves the current state of Autograph for later restoration by AGRSTR. 

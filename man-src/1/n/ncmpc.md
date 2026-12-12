@@ -19,30 +19,30 @@ description: "ncmpc – curses Music Player Daemon (MPD) client."
 <p> Read more about MPD on <a rel="nofollow" href="http://www.musicpd.org">http://www.musicpd.org</a> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd> Display help.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Display version information.</dd>
-<dt><code>-c, &#8211;colors</code></dt>
+<dt><code>-c, --colors</code></dt>
 <dd> Enable colors.</dd>
-<dt><code>-C, &#8211;no-colors</code></dt>
+<dt><code>-C, --no-colors</code></dt>
 <dd> Disable colors.</dd>
-<dt><code>-e, &#8211;exit</code></dt>
+<dt><code>-e, --exit</code></dt>
 <dd> Exit on connection errors. The default is to reconnect.</dd>
-<dt><code>-h, &#8211;host=HOSTNAME</code></dt>
+<dt><code>-h, --host=HOSTNAME</code></dt>
 <dd> Specify MPD host.</dd>
-<dt><code>-p, &#8211;port=PORT</code></dt>
+<dt><code>-p, --port=PORT</code></dt>
 <dd> Connect to server on PORT.</dd>
-<dt><code>-P, &#8211;password=PASSWORD</code></dt>
+<dt><code>-P, --password=PASSWORD</code></dt>
 <dd> Use password when connecting.</dd>
-<dt><code>-f, &#8211;config=FILE</code></dt>
+<dt><code>-f, --config=FILE</code></dt>
 <dd> Read configuration from file.</dd>
-<dt><code>-k, &#8211;key-file=FILE</code></dt>
+<dt><code>-k, --key-file=FILE</code></dt>
 <dd> Read key bindings from FILE.</dd>
-<dt><code>-P, &#8211;no-splash=FILE</code></dt>
+<dt><code>-P, --no-splash=FILE</code></dt>
 <dd> Disable the splash screen.</dd>
 <dt>Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options.</dt>
-<dd></dd></dl>
+</dl>
 <h2>CONFIGURATION</h2>
 <p> When ncmpc start it tries to read user setting from the ~/.ncmpc/config. If no user configuration is found ncmpc tries to load global settings from $SYSCONFDIR/ncmpc/config (the actual path is displayed on the help screen). An example configuration file (config.sample) should be provided with ncmpc. </p>
 <h3>Connection</h3>
@@ -151,9 +151,9 @@ description: "ncmpc – curses Music Player Daemon (MPD) client."
 <p> Format of song display for status and the list window. The metadata delimeters are: %name%, %artist%, %track%, %time%, %file%, %shortfile%. </p>
 <p> The [] operators is used to group output such that if no metadata delimeters are found or matched between &#8216;[&#8216; and &#8216;]&#8217;, then none of the characters between &#8216;[&#8216; and &#8216;]&#8217; are outputed. &#8216;&amp;&#8217; and &#8216;|&#8217; are logical operators for and and or. &#8216;#&#8217; is used to escape characters. </p>
 <p> Some useful examples for format are: </p>
-<p>&quot;%file%&quot;&nbsp;<wbr> </p>
+<p>&quot;%file%&quot;&nbsp; </p>
 <p> and </p>
-<p>&quot;[[%artist%&nbsp;<wbr>&#8211;&nbsp;<wbr>]%title%]|[%file]&quot;&nbsp;<wbr></p>
+<p>&quot;[[%artist%&nbsp;&#8211;&nbsp;]%title%]|[%file]&quot;&nbsp;</p>
 <h2>BUGS</h2>
 <p> Report bugs on <a rel="nofollow" href="http://www.musicpd.org/mantis/">http://www.musicpd.org/mantis/</a></p>
 <h2>NOTE</h2>

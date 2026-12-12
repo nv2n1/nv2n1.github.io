@@ -30,8 +30,7 @@ description: "apt-transport-mirror – APT transport for more automated mirror s
 <h3>Basic example</h3>
 <p> A basic mirrorlist example supported by all apt versions with a mirror method (&gt;= 0.7.24) in which the client will pick any of the three mirrors: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <a rel="nofollow" href="http://ftp.de.debian.org/debian/">http://ftp.de.debian.org/debian/</a>
 <a rel="nofollow" href="http://ftp.us.debian.org/debian/">http://ftp.us.debian.org/debian/</a>
@@ -40,16 +39,14 @@ description: "apt-transport-mirror – APT transport for more automated mirror s
 </dd></dl>
 <p> Assuming a file with this content is stored as /etc/apt/mirrorlist.txt on your machine it can be used like this in <code><a href="/docs/linux/man/5-sources-list/">sources.list</a></code>(5) (since apt 1.6): </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 deb mirror+file:/etc/apt/mirrorlist.txt bullseye main
 </pre>
 </dd></dl>
 <p> All versions of the mirror method support a mirrorlist accessible via HTTP, so assuming it is available at <a rel="nofollow" href="http://apt.example.org/mirror.lst">http://apt.example.org/mirror.lst</a> the sources.list entry from above could instead be written as: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 deb <a href="mirror://apt.example.org/mirror.lst">mirror://apt.example.org/mirror.lst</a> bullseye main
 </pre>
@@ -58,8 +55,7 @@ deb <a href="mirror://apt.example.org/mirror.lst">mirror://apt.example.org/mirro
 <h3>Example with metadata-enhanced mirror selection</h3>
 <p> As explained in the format definition apt versions before 1.6 do not support this and will fail parsing the mirrorlist. The example mirrorlist is intentionally complicated to show some aspects of the selection. The following setup is assumed: The first mirror is a local mirror accessible via the file method, but potentially incomplete. The second mirror has a great connection, but is a partial mirror insofar as it only contains files related to the architectures amd64 and all. The remaining mirrors are average mirrors which should be contacted only if the earlier ones didn&#8217;t work. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 file:/srv/local/debian/mirror/  priority:1 type:index
 <a rel="nofollow" href="http://partial.example.org/mirror/">http://partial.example.org/mirror/</a>      priority:2 arch:amd64 arch:all type:deb
@@ -80,6 +76,5 @@ file:/srv/local/debian/mirror/  priority:1 type:index
 <dt> 1.</dt>
 <dd> APT bug page</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://bugs.debian.org/src:apt">http://bugs.debian.org/src:apt</a></dd></dl>
+<dd> <a rel="nofollow" href="http://bugs.debian.org/src:apt">http://bugs.debian.org/src:apt</a></dd></dl>
 </dl>

@@ -18,31 +18,31 @@ description: "festival – a text-to-speech system."
 <dl>
 <dt><code>-q </code></dt>
 <dd> Load no default setup files</dd>
-<dt><code>&#8211;libdir </code><i>&lt;string&gt;</i></dt>
+<dt><code>--libdir </code><i>&lt;string&gt;</i></dt>
 <dd> Set library directory pathname</dd>
 <dt><code>-b </code></dt>
 <dd> Run in batch mode (no interaction)</dd>
-<dt><code>&#8211;batch </code></dt>
+<dt><code>--batch </code></dt>
 <dd> Run in batch mode (no interaction)</dd>
-<dt><code>&#8211;tts </code></dt>
+<dt><code>--tts </code></dt>
 <dd> Synthesize text in files as speech no files means read from stdin (implies no interaction by default)</dd>
 <dt><code>-i </code></dt>
 <dd> Run in interactive mode (default)</dd>
-<dt><code>&#8211;interactive </code></dt>
+<dt><code>--interactive </code></dt>
 <dd> Run in interactive mode (default)</dd>
-<dt><code>&#8211;pipe </code></dt>
+<dt><code>--pipe </code></dt>
 <dd> Run in pipe mode, reading commands from stdin, but no prompt or return values are printed (default if stdin not a tty)</dd>
-<dt><code>&#8211;language </code><i>&lt;string&gt;</i></dt>
+<dt><code>--language </code><i>&lt;string&gt;</i></dt>
 <dd> Run in named language, default is english, spanish and welsh are available</dd>
-<dt><code>&#8211;server </code></dt>
+<dt><code>--server </code></dt>
 <dd> Run in server mode waiting for clients of server_port (1314)</dd>
-<dt><code>&#8211;script </code></dt>
+<dt><code>--script </code></dt>
 <dd> &lt;ifile&gt; Used in #! scripts, runs in batch mode on file and passes all other args to Scheme</dd>
-<dt><code>&#8211;heap </code><i>&lt;int&gt;</i><code> {1000000}</code></dt>
+<dt><code>--heap </code><i>&lt;int&gt;</i><code> {1000000}</code></dt>
 <dd> Set size of Lisp heap, should not normally need to be changed from its default</dd>
 <dt><code>-v </code></dt>
 <dd> Display version number and exit</dd>
-<dt><code>&#8211;version </code></dt>
+<dt><code>--version </code></dt>
 <dd> Display version number and exit</dd></dl>
 <h2>BUGS</h2>
 <p> More than you can imagine. </p>

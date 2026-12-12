@@ -4,6 +4,7 @@ name: "stddiscrete_distributionprobabilities"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddiscrete_distributionprobabilities/"
+description: "std::discrete_distribution<IntType>::probabilities - std::discrete_distribution<IntType>::probabilities"
 ---
 
 std::discrete_distribution&lt;IntType&gt;::probabilities - std::discrete_distribution&lt;IntType&gt;::probabilities
@@ -38,4 +39,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;0.4 0.1 0.1 0.4
+&nbsp;&nbsp;0.4 0.1 0.1 0.4

@@ -17,11 +17,11 @@ description: "hwloc – General information about hwloc (\"hardware locality\").
 <dd>A set of processors included in an hwloc object, expressed as a bitmask indexed by the physical numbers of the CPUs (as announced by the OS). The hwloc definition of &quot;CPU set&quot; does not carry any the same connotations as Linux&#8217;s &quot;CPU set&quot; (e.g., process affinity, etc.).</dd>
 <dt><code>Linux CPU set:</code></dt>
 <dd>See <a rel="nofollow" href="http://www.mjmwired.net/kernel/Documentation/cpusets.txt">http://www.mjmwired.net/kernel/Documentation/cpusets.txt</a> for a discussion of Linux CPU sets. A super-short-ignoring-many-details description (taken from that page) is:</dd>
-<dd>&nbsp;<wbr>&quot;Cpusets provide a mechanism for assigning a set of CPUs and Memory Nodes to a set of tasks.&quot;</dd>
+<dd>&nbsp;&quot;Cpusets provide a mechanism for assigning a set of CPUs and Memory Nodes to a set of tasks.&quot;</dd>
 <dt><code>Linux Cgroup:</code></dt>
 <dd>See <a rel="nofollow" href="http://www.mjmwired.net/kernel/Documentation/cgroups.txt">http://www.mjmwired.net/kernel/Documentation/cgroups.txt</a> for a discussion of Linux control groups. A super-short-ignoring-many-details description (taken from that page) is:</dd>
 <dt>
-&nbsp;<wbr>&quot;Control Groups provide a mechanism for aggregating/partitioning sets</dt>
+&nbsp;&quot;Control Groups provide a mechanism for aggregating/partitioning sets</dt>
 <dd>of tasks, and all their future children, into hierarchical groups with specialized behaviour.&quot;</dd></dl>
 <p> To be clear, hwloc supports all of the above concepts. It is simply worth noting that they are 3 different things.</p>
 <h3>Location Specification</h3>
@@ -59,25 +59,25 @@ description: "hwloc – General information about hwloc (\"hardware locality\").
 <p> I/O devices are not listed here since they are not identified using tuples as explained in <code>Location Specification</code>. </p>
 <p> Finally, note that an object can be denoted by its numeric &quot;depth&quot; in the topology graph.</p>
 <h3>Hwloc Indexes</h3>
-<p>Indexes are integer values that uniquely specify a given object of a specific type. Indexes can be expressed either as <i>logical</i> values or <i>physical</i> values. Most hwloc utilities accept logical indexes by default. Passing <code>&#8211;physical</code> switches to physical/OS indexes. Both logical and physical indexes are described on this man page. </p>
+<p>Indexes are integer values that uniquely specify a given object of a specific type. Indexes can be expressed either as <i>logical</i> values or <i>physical</i> values. Most hwloc utilities accept logical indexes by default. Passing <code>--physical</code> switches to physical/OS indexes. Both logical and physical indexes are described on this man page. </p>
 <p> <i>Logical</i> indexes are relative to the object order in the output from the lstopo command. They always start with 0 and increment by 1 for each successive object. </p>
 <p> <i>Physical</i> indexes are how the operating system refers to objects. Note that while physical indexes are non-negative integer values, the hardware and/or operating system may choose arbitrary values &#8212; they may not start with 0, and successive objects may not have consecutive values. </p>
 <p> For example, if the first few lines of lstopo -p output are the following: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Machine&nbsp;<wbr>(47GB)<br/>
-&nbsp;<wbr>NUMANode P#0&nbsp;<wbr>(24GB)&nbsp;<wbr>+&nbsp;<wbr>Package P#0&nbsp;<wbr>+&nbsp;<wbr>L3&nbsp;<wbr>(12MB)<br/>
-L2&nbsp;<wbr>(256KB)&nbsp;<wbr>+&nbsp;<wbr>L1&nbsp;<wbr>(32KB)&nbsp;<wbr>+&nbsp;<wbr>Core P#0&nbsp;<wbr>+&nbsp;<wbr>PU P#0<br/>
-L2&nbsp;<wbr>(256KB)&nbsp;<wbr>+&nbsp;<wbr>L1&nbsp;<wbr>(32KB)&nbsp;<wbr>+&nbsp;<wbr>Core P#1&nbsp;<wbr>+&nbsp;<wbr>PU P#0<br/>
-L2&nbsp;<wbr>(256KB)&nbsp;<wbr>+&nbsp;<wbr>L1&nbsp;<wbr>(32KB)&nbsp;<wbr>+&nbsp;<wbr>Core P#2&nbsp;<wbr>+&nbsp;<wbr>PU P#0<br/>
-L2&nbsp;<wbr>(256KB)&nbsp;<wbr>+&nbsp;<wbr>L1&nbsp;<wbr>(32KB)&nbsp;<wbr>+&nbsp;<wbr>Core P#8&nbsp;<wbr>+&nbsp;<wbr>PU P#0<br/>
-L2&nbsp;<wbr>(256KB)&nbsp;<wbr>+&nbsp;<wbr>L1&nbsp;<wbr>(32KB)&nbsp;<wbr>+&nbsp;<wbr>Core P#9&nbsp;<wbr>+&nbsp;<wbr>PU P#0<br/>
-L2&nbsp;<wbr>(256KB)&nbsp;<wbr>+&nbsp;<wbr>L1&nbsp;<wbr>(32KB)&nbsp;<wbr>+&nbsp;<wbr>Core P#10&nbsp;<wbr>+&nbsp;<wbr>PU P#0<br/>
-&nbsp;<wbr>NUMANode P#1&nbsp;<wbr>(24GB)&nbsp;<wbr>+&nbsp;<wbr>Package P#1&nbsp;<wbr>+&nbsp;<wbr>L3&nbsp;<wbr>(12MB)<br/>
-L2&nbsp;<wbr>(256KB)&nbsp;<wbr>+&nbsp;<wbr>L1&nbsp;<wbr>(32KB)&nbsp;<wbr>+&nbsp;<wbr>Core P#0&nbsp;<wbr>+&nbsp;<wbr>PU P#0<br/>
-L2&nbsp;<wbr>(256KB)&nbsp;<wbr>+&nbsp;<wbr>L1&nbsp;<wbr>(32KB)&nbsp;<wbr>+&nbsp;<wbr>Core P#1&nbsp;<wbr>+&nbsp;<wbr>PU P#0<br/>
-L2&nbsp;<wbr>(256KB)&nbsp;<wbr>+&nbsp;<wbr>L1&nbsp;<wbr>(32KB)&nbsp;<wbr>+&nbsp;<wbr>Core P#2&nbsp;<wbr>+&nbsp;<wbr>PU P#0<br/>
-L2&nbsp;<wbr>(256KB)&nbsp;<wbr>+&nbsp;<wbr>L1&nbsp;<wbr>(32KB)&nbsp;<wbr>+&nbsp;<wbr>Core P#8&nbsp;<wbr>+&nbsp;<wbr>PU P#0<br/>
-L2&nbsp;<wbr>(256KB)&nbsp;<wbr>+&nbsp;<wbr>L1&nbsp;<wbr>(32KB)&nbsp;<wbr>+&nbsp;<wbr>Core P#9&nbsp;<wbr>+&nbsp;<wbr>PU P#0<br/>
-L2&nbsp;<wbr>(256KB)&nbsp;<wbr>+&nbsp;<wbr>L1&nbsp;<wbr>(32KB)&nbsp;<wbr>+&nbsp;<wbr>Core P#10&nbsp;<wbr>+&nbsp;<wbr>PU P#0 </p>
+<p>&nbsp;&nbsp;Machine&nbsp;(47GB)<br/>
+&nbsp;NUMANode P#0&nbsp;(24GB)&nbsp;+&nbsp;Package P#0&nbsp;+&nbsp;L3&nbsp;(12MB)<br/>
+L2&nbsp;(256KB)&nbsp;+&nbsp;L1&nbsp;(32KB)&nbsp;+&nbsp;Core P#0&nbsp;+&nbsp;PU P#0<br/>
+L2&nbsp;(256KB)&nbsp;+&nbsp;L1&nbsp;(32KB)&nbsp;+&nbsp;Core P#1&nbsp;+&nbsp;PU P#0<br/>
+L2&nbsp;(256KB)&nbsp;+&nbsp;L1&nbsp;(32KB)&nbsp;+&nbsp;Core P#2&nbsp;+&nbsp;PU P#0<br/>
+L2&nbsp;(256KB)&nbsp;+&nbsp;L1&nbsp;(32KB)&nbsp;+&nbsp;Core P#8&nbsp;+&nbsp;PU P#0<br/>
+L2&nbsp;(256KB)&nbsp;+&nbsp;L1&nbsp;(32KB)&nbsp;+&nbsp;Core P#9&nbsp;+&nbsp;PU P#0<br/>
+L2&nbsp;(256KB)&nbsp;+&nbsp;L1&nbsp;(32KB)&nbsp;+&nbsp;Core P#10&nbsp;+&nbsp;PU P#0<br/>
+&nbsp;NUMANode P#1&nbsp;(24GB)&nbsp;+&nbsp;Package P#1&nbsp;+&nbsp;L3&nbsp;(12MB)<br/>
+L2&nbsp;(256KB)&nbsp;+&nbsp;L1&nbsp;(32KB)&nbsp;+&nbsp;Core P#0&nbsp;+&nbsp;PU P#0<br/>
+L2&nbsp;(256KB)&nbsp;+&nbsp;L1&nbsp;(32KB)&nbsp;+&nbsp;Core P#1&nbsp;+&nbsp;PU P#0<br/>
+L2&nbsp;(256KB)&nbsp;+&nbsp;L1&nbsp;(32KB)&nbsp;+&nbsp;Core P#2&nbsp;+&nbsp;PU P#0<br/>
+L2&nbsp;(256KB)&nbsp;+&nbsp;L1&nbsp;(32KB)&nbsp;+&nbsp;Core P#8&nbsp;+&nbsp;PU P#0<br/>
+L2&nbsp;(256KB)&nbsp;+&nbsp;L1&nbsp;(32KB)&nbsp;+&nbsp;Core P#9&nbsp;+&nbsp;PU P#0<br/>
+L2&nbsp;(256KB)&nbsp;+&nbsp;L1&nbsp;(32KB)&nbsp;+&nbsp;Core P#10&nbsp;+&nbsp;PU P#0 </p>
 <p> In this example, the first core on the second package is logically number 6 (i.e., logically the 7th core, starting from 0). Its physical index is 0, but note that another core <i>also</i> has a physical index of 0. Hence, physical indexes may only be relevant within the scope of their parent (or set of ancestors). In this example, to uniquely identify logical core 6 with physical indexes, you must specify (at a minimum) both a package and a core: package 1, core 0. </p>
 <p> Index values, regardless of whether they are logical or physical, can be expressed in several different forms (where X, Y, and N are positive integers):</p>
 <dl>
@@ -95,6 +95,6 @@ L2&nbsp;<wbr>(256KB)&nbsp;<wbr>+&nbsp;<wbr>L1&nbsp;<wbr>(32KB)&nbsp;<wbr>+&nbsp;
 <dd>A special index value indicating all valid odd index values.</dd>
 <dt><code>even</code></dt>
 <dd>A special index value indicating all valid even index values.</dd></dl>
-<p> <i>REMEMBER</i>: hwloc&#8217;s command line tools accept <i>logical</i> indexes for location values by default. Use <code>&#8211;physical</code> and <code>&#8211;logical</code> to switch from one mode to another.</p>
+<p> <i>REMEMBER</i>: hwloc&#8217;s command line tools accept <i>logical</i> indexes for location values by default. Use <code>--physical</code> and <code>--logical</code> to switch from one mode to another.</p>
 <h2>See Also</h2>
 <p>Hwloc&#8217;s command line tool documentation: lstopo(1), <a href="/docs/linux/man/1-hwloc-bind/">hwloc-bind</a>(1), <a href="/docs/linux/man/1-hwloc-calc/">hwloc-calc</a>(1), <a href="/docs/linux/man/1-hwloc-distrib/">hwloc-distrib</a>(1), <a href="/docs/linux/man/1-hwloc-ps/">hwloc-ps</a>(1). Hwloc has many C API functions, each of which have their own man page. Some top-level man pages are also provided, grouping similar functions together. A few good places to start might include: <a href="/docs/linux/man/3-hwlocality_objects/">hwlocality_objects</a>(3), hwlocality_types(3), <a href="/docs/linux/man/3-hwlocality_creation/">hwlocality_creation</a>(3), hwlocality_cpuset(3), hwlocality_information(3), and hwlocality_binding(3). For a listing of all available hwloc man pages, look at all &quot;hwloc*&quot; files in the man1 and man3 directories. </p>

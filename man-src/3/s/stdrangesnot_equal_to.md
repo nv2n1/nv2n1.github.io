@@ -4,6 +4,7 @@ name: "stdrangesnot_equal_to"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangesnot_equal_to/"
+description: "std::ranges::not_equal_to - std::ranges::not_equal_to"
 ---
 
 std::ranges::not_equal_to - std::ranges::not_equal_to
@@ -21,7 +22,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if the arguments are not equal 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if the arguments are not equal 
 operator() <i>(public member function)</i> 
 
  
@@ -52,5 +53,5 @@ Unlike std::not_equal_to, std::ranges::not_equal_to requires both == and != to b
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;function object implementing x != y 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function object implementing x != y 
 not_equal_to <i>(class template)</i> 

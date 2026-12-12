@@ -4,6 +4,7 @@ name: "stdpmrpolymorphic_allocatorresource"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpmrpolymorphic_allocatorresource/"
+description: "std::pmr::polymorphic_allocator<T>::resource - std::pmr::polymorphic_allocator<T>::resource"
 ---
 
 std::pmr::polymorphic_allocator&lt;T&gt;::resource - std::pmr::polymorphic_allocator&lt;T&gt;::resource

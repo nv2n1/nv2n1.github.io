@@ -22,7 +22,7 @@ description: "cgttrs.f –"
  A * X = B, A**T * X = B, or A**H * X = B,
  with a tridiagonal matrix A using the LU factorization computed
  by CGTTRF.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>TRANS</i> </dd>
@@ -69,7 +69,7 @@ description: "cgttrs.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -k, the k-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

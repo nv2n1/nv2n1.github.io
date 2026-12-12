@@ -4,6 +4,7 @@ name: "bitmap_remap"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bitmap_remap/"
+description: "bitmap_remap - Apply map defined by a pair of bitmaps to another bitmap"
 ---
 
 bitmap_remap - Apply map defined by a pair of bitmaps to another bitmap
@@ -15,7 +16,7 @@ bitmap_remap - Apply map defined by a pair of bitmaps to another bitmap
 <h2>Arguments</h2>
 
 <i>dst</i>
-<dl><dd></dd><dd>remapped result</dd></dl>
+<dl><dd>remapped result</dd></dl>
  
 
  <i>src</i>

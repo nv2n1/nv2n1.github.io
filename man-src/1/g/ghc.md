@@ -43,9 +43,9 @@ description: "GHC – the Glasgow Haskell Compiler"
 <p> -hcsuf <i>suffix</i> -hidir <i>dir</i> -hisuf <i>suffix</i> -o <i>filename</i> -odir <i>dir</i> -ohi <i>filename</i> -osuf <i>suffix</i> -stubdir <i>dir</i> -dumpdir <i>dir</i> -outputdir <i>dir</i> </p>
 <h3>Keeping intermediate files</h3>
 <p> -keep-hc-file or<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-keep-hc-files&nbsp;<wbr>&nbsp;<wbr>-keep-llvm-file or<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-keep-llvm-files&nbsp;<wbr>&nbsp;<wbr>-keep-s-file or<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-keep-s-files&nbsp;<wbr>&nbsp;<wbr>-keep-tmp-files&nbsp;<wbr>&nbsp;<wbr> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-keep-hc-files&nbsp;&nbsp;-keep-llvm-file or<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-keep-llvm-files&nbsp;&nbsp;-keep-s-file or<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-keep-s-files&nbsp;&nbsp;-keep-tmp-files&nbsp;&nbsp; </p>
 <h3>Temporary files</h3>
 <p> -tmpdir </p>
 <h3>Finding imports</h3>
@@ -104,15 +104,15 @@ description: "GHC – the Glasgow Haskell Compiler"
 <dd> set verbosity level [dynamic] </dd>
 <dt><code>-V</code></dt>
 <dd> display GHC version [mode] </dd>
-<dt><code>&#8211;supported-extensions</code> or <code>&#8211;supported-languages</code></dt>
+<dt><code>--supported-extensions</code> or <code>--supported-languages</code></dt>
 <dd> display the supported languages and language extensions [mode] </dd>
-<dt><code>&#8211;info</code></dt>
+<dt><code>--info</code></dt>
 <dd> display information about the compiler [mode] </dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> display GHC version [mode] </dd>
-<dt><code>&#8211;numeric-version</code></dt>
+<dt><code>--numeric-version</code></dt>
 <dd> display GHC version (numeric only) [mode] </dd>
-<dt><code>&#8211;print-libdir</code></dt>
+<dt><code>--print-libdir</code></dt>
 <dd> display GHC library directory [mode] </dd>
 <dt><code>-ferror-spans</code></dt>
 <dd> output full span in error messages [static] </dd>
@@ -136,9 +136,9 @@ description: "GHC – the Glasgow Haskell Compiler"
 </dl>
 <h2>ALTERNATIVE MODES OF OPERATION</h2>
 <dl>
-<dt><code>&#8211;interactive</code></dt>
+<dt><code>--interactive</code></dt>
 <dd> Interactive mode &#8211; normally used by just running ghci; see for details. [mode] </dd>
-<dt><code>&#8211;make</code></dt>
+<dt><code>--make</code></dt>
 <dd> Build a multi-module Haskell program, automatically figuring out dependencies. Likely to be much easier, and faster, than using make; see for details.. [mode] </dd>
 <dt><code>-e expr</code></dt>
 <dd> Evaluate <i>expr</i>; see for details. [mode] </dd>
@@ -172,13 +172,13 @@ description: "GHC – the Glasgow Haskell Compiler"
 <dl>
 <dt><code>-keep-hc-file</code> or</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>-keep-hc-files</code>&nbsp;<wbr> retain intermediate .hc files [dynamic] </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>-keep-hc-files</code>&nbsp; retain intermediate .hc files [dynamic] </dd>
 <dt><code>-keep-llvm-file</code> or</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>-keep-llvm-files</code>&nbsp;<wbr> retain intermediate LLVM .ll files [dynamic] </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>-keep-llvm-files</code>&nbsp; retain intermediate LLVM .ll files [dynamic] </dd>
 <dt><code>-keep-s-file</code> or</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>-keep-s-files</code>&nbsp;<wbr> retain intermediate .s files [dynamic] </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>-keep-s-files</code>&nbsp; retain intermediate .s files [dynamic] </dd>
 <dt><code>-keep-tmp-files</code></dt>
 <dd> retain all intermediate temporary files [dynamic] </dd>
 </dl>
@@ -202,7 +202,7 @@ description: "GHC – the Glasgow Haskell Compiler"
 <dd> Show the differences vs. the old interface [dynamic] </dd>
 <dt><code>-ddump-minimal-imports</code></dt>
 <dd> Dump a minimal set of imports [dynamic] </dd>
-<dt><code>&#8211;show-iface</code> <i>file</i></dt>
+<dt><code>--show-iface</code> <i>file</i></dt>
 <dd> See . [] </dd>
 </dl>
 <h2>RECOMPILATION CHECKING</h2>
@@ -651,7 +651,7 @@ description: "GHC – the Glasgow Haskell Compiler"
 <dd> Add <i>dir</i> to the list of directories searched for libraries [dynamic] </dd>
 <dt><code>-main-is</code></dt>
 <dd> Set main module and function [dynamic] </dd>
-<dt><code>&#8211;mk-dll</code></dt>
+<dt><code>--mk-dll</code></dt>
 <dd> DLL-creation mode (Windows only) [dynamic] </dd>
 <dt><code>-no-hs-main</code></dt>
 <dd> Don&#8217;t assume this program contains main [dynamic] </dd>

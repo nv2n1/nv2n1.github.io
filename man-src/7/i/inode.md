@@ -122,8 +122,7 @@ if ((sb.st_mode &amp; S_IFMT) == S_IFREG) {
 }</code></pre>
 <p> Because tests of the above form are common, additional macros are defined by POSIX to allow the test of the file type in <i>st_mode</i> to be written more concisely:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>S_ISREG</code>(m)</dt>
 <dd>is it a regular file?</dd>
 <dt><code>S_ISDIR</code>(m)</dt>

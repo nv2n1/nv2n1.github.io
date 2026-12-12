@@ -5,6 +5,7 @@ name: "streamzip"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-streamzip/"
+description: "streamzip - create a zip file from stdin"
 ---
 
 streamzip - create a zip file from stdin 
@@ -115,8 +116,6 @@ $ echo Lorem ipsum dolor sit | perl./ bin / streamzip - member - name latin &gt;
 
 
 <dt><a HREF="#lbAH">SUPPORT</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAI">AUTHOR</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAJ">COPYRIGHT</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAI">AUTHOR</a>
+</dt><dt><a HREF="#lbAJ">COPYRIGHT</a>
+</dt></dl>

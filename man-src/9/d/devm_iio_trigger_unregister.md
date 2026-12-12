@@ -13,8 +13,7 @@ description: "devm_iio_trigger_unregister – Resource-managed iio_trigger_unreg
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device this iio_trigger belongs to</dd></dl>
+<dd>device this iio_trigger belongs to</dd></dl>
 <p> <i>trig_info</i></p>
 <dl>
 <dd>the trigger associated with the device</dd></dl>

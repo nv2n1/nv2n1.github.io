@@ -14,31 +14,25 @@ description: "utmpdump – dump UTMP and WTMP files in raw format"
 <h2>DESCRIPTION</h2>
 <p> <code>utmpdump</code> is a simple program to dump UTMP and WTMP files in raw format, so they can be examined. <code>utmpdump</code> reads from stdin unless a <i>filename</i> is passed.</p>
 <h2>OPTIONS</h2>
-<p> <code>-f</code>, <code>&#8211;follow</code></p>
+<p> <code>-f</code>, <code>--follow</code></p>
 <dl>
-<dt>
-</dt><dd> Output appended data as the file grows.</dd></dl>
-<p> <code>-o</code>, <code>&#8211;output</code> <i>file</i></p>
+<dd> Output appended data as the file grows.</dd></dl>
+<p> <code>-o</code>, <code>--output</code> <i>file</i></p>
 <dl>
-<dt>
-</dt><dd> Write command output to <i>file</i> instead of standard output.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;reverse</code></p>
+<dd> Write command output to <i>file</i> instead of standard output.</dd></dl>
+<p> <code>-r</code>, <code>--reverse</code></p>
 <dl>
-<dt>
-</dt><dd> Undump, write back edited login information into the utmp or wtmp files.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<dd> Undump, write back edited login information into the utmp or wtmp files.</dd></dl>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> Display version information and exit.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Display help text and exit.</dd></dl>
+<dd> Display help text and exit.</dd></dl>
 <h2>NOTES</h2>
 <p> <code>utmpdump</code> can be useful in cases of corrupted utmp or wtmp entries. It can dump out utmp/wtmp to an ASCII file, which can then be edited to remove bogus entries, and reintegrated using:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>utmpdump -r &lt; ascii_file &gt; wtmp</code>
 </dd></dl>
 <p> But be warned, <code>utmpdump</code> was written for debugging purposes only.</p>

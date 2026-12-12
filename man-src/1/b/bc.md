@@ -33,7 +33,7 @@ description: "bc – An arbitrary precision calculator language"
 <h3>NUMBERS</h3>
 <p> The most basic element in <code>bc</code> is the number. Numbers are arbitrary precision numbers. This precision is both in the integer part and the fractional part. All numbers are represented internally in decimal and all computation is done in decimal. (This version truncates results from divide and multiply operations.) There are two attributes of numbers, the length and the scale. The length is the total number of decimal digits used by <code>bc</code> to represent a number and the scale is the total number of decimal digits after the decimal point. For example: </p>
 <pre>
-<dl><dt></dt><dd> .000001 has a length of 6 and scale of 6.
+<dl><dd> .000001 has a length of 6 and scale of 6.
  1935.000 has a length of 7 and a scale of 3.
 </dd></dl>
 </pre>
@@ -49,12 +49,10 @@ description: "bc – An arbitrary precision calculator language"
 <p> Full expressions are similar to many other high level languages. Since there is only one kind of number, there are no rules for mixing types. Instead, there are rules on the scale of expressions. Every expression has a scale. This is derived from the scale of original numbers, the operation performed and in many cases, the value of the variable <code>scale</code>. Legal values of the variable <code>scale</code> are 0 to the maximum number representable by a C integer. </p>
 <p> In the following descriptions of legal expressions, &quot;expr&quot; refers to a complete expression and &quot;var&quot; refers to a simple or an array variable. A simple variable is just a</p>
 <dl>
-<dt>
-</dt><dd> <i>name</i></dd></dl>
+<dd> <i>name</i></dd></dl>
 <p> and an array variable is specified as</p>
 <dl>
-<dt>
-</dt><dd> <i>name</i>[<i>expr</i>]</dd></dl>
+<dd> <i>name</i>[<i>expr</i>]</dd></dl>
 <p> Unless specifically mentioned the scale of the result is the maximum scale of the expressions involved.</p>
 <dl>
 <dt>&#8211; expr</dt>
@@ -122,8 +120,7 @@ description: "bc – An arbitrary precision calculator language"
 </code></pre>
 <p> This precedence was chosen so that POSIX compliant <code>bc</code> programs will run correctly. This will cause the use of the relational and logical operators to have some unusual behavior when used with assignment expressions. Consider the expression:</p>
 <dl>
-<dt>
-</dt><dd> a = 3 &lt; 5</dd></dl>
+<dd> a = 3 &lt; 5</dd></dl>
 <p> Most C programmers would assume this would assign the result of &quot;3 &lt; 5&quot; (the value 1) to the variable &quot;a&quot;. What this does in <code>bc</code> is assign the value 3 to the variable &quot;a&quot; and then compare 3 to 5. It is best to use parenthesis when using relational and logical operators with the assignment operators. </p>
 <p> There are a few more special expressions that are provided in <code>bc</code>. These have to do with user defined functions and standard functions. They all appear as &quot;,<i>name/</i><code>(,</code><i>parameters/</i><code>)</code>&quot;. See the section on functions for user defined functions. The standard functions are:</p>
 <dl>
@@ -179,7 +176,7 @@ while (expression2) {<br/>
 <h3>FUNCTIONS</h3>
 <p> Functions provide a method of defining a computation that can be executed later. Functions in <code>bc</code> always compute a value and return it to the caller. Function definitions are &quot;dynamic&quot; in the sense that a function is undefined until a definition is encountered in the input. That definition is then used until another definition function for the same name is encountered. The new definition then replaces the older definition. A function is defined as follows: </p>
 <pre>
-<dl><dt></dt><dd><code>define </code><i>name </i><code>( </code><i>parameters </i><code>) { </code><i>newline
+<dl><dd><code>define </code><i>name </i><code>( </code><i>parameters </i><code>) { </code><i>newline
     auto_list   statement_list </i><code>}</code>
 </dd></dl>
 </pre>
@@ -229,8 +226,7 @@ py(1)&#8212;&gt;1 &lt; &#8212; -0 px(1)&#8212;&gt;1 &lt; &#8212; &#8211;<br/>
 <h3>EXAMPLES</h3>
 <p> In /bin/sh, the following will assign the value of &quot;pi&quot; to the shell variable <code>pi</code>.</p>
 <dl>
-<dt>
-</dt><dd> <tt> pi=$(echo &quot;scale=10; 4*a(1)&quot; | bc -l) </tt></dd></dl>
+<dd> <tt> pi=$(echo &quot;scale=10; 4*a(1)&quot; | bc -l) </tt></dd></dl>
 <p> The following is the definition of the exponential function used in the math library. This function is written in POSIX <code>bc</code>. </p>
 <p>scale = 20<br/>
     /* Uses the fact that e^x = (e^(x/2))^2<br/>
@@ -334,13 +330,13 @@ define f(x)
 <dt>errors and execution</dt>
 <dd> This implementation varies from other implementations in terms of what code will be executed when syntax and other errors are found in the program. If a syntax error is found in a function definition, error recovery tries to find the beginning of a statement and continue to parse the function. Once a syntax error is found in the function, the function will not be callable and becomes undefined. Syntax errors in the interactive execution code will invalidate the current execution block. The execution block is terminated by an end of line that appears after a complete sequence of statements. For example, </dd>
 <pre>
-<dl><dt></dt><dd>a = 1
+<dl><dd>a = 1
 b = 2
 </dd></dl>
 </pre>
 <p> has two execution blocks and </p>
 <pre>
-<dl><dt></dt><dd>{ a = 1
+<dl><dd>{ a = 1
   b = 2 }
 </dd></dl>
 </pre>

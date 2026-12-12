@@ -31,7 +31,7 @@ description: "gitfaq – Frequently asked questions about using Git"
 <pre>export VISUAL=nano</pre>
 </dd></dl>
 <p> If you want to configure an editor specifically for Git, you can either set the <code>core.editor</code> configuration value or the <code>GIT_EDITOR</code> environment variable. You can see <code><a href="/docs/linux/man/1-git-var/">git-var</a></code>(1) for details on the order in which these options are consulted. </p>
-<p> Note that in all cases, the editor value will be passed to the shell, so any arguments containing spaces should be appropriately quoted. Additionally, if your editor normally detaches from the terminal when invoked, you should specify it with an argument that makes it not do that, or else Git will not see any changes. An example of a configuration addressing both of these issues on Windows would be the configuration <code>&quot;C:\Program Files\Vim\gvim.exe&quot; &#8211;nofork</code>, which quotes the filename with spaces and specifies the <code>&#8211;nofork</code> option to avoid backgrounding the process.</dl>
+<p> Note that in all cases, the editor value will be passed to the shell, so any arguments containing spaces should be appropriately quoted. Additionally, if your editor normally detaches from the terminal when invoked, you should specify it with an argument that makes it not do that, or else Git will not see any changes. An example of a configuration addressing both of these issues on Windows would be the configuration <code>&quot;C:\Program Files\Vim\gvim.exe&quot; --nofork</code>, which quotes the filename with spaces and specifies the <code>--nofork</code> option to avoid backgrounding the process.</dl>
 <h2>Credentials</h2>
 <p>How do I specify my credentials when pushing over HTTP?</p>
 <dl>
@@ -84,7 +84,7 @@ Host example_committer
 <h2>Common Issues</h2>
 <p>I&#8217;ve made a mistake in the last commit. How do I change it?</p>
 <dl>
-<dd>You can make the appropriate change to your working tree, run <code>git add &lt;file&gt;</code> or <code>git rm &lt;file&gt;</code>, as appropriate, to stage it, and then <code>git commit &#8211;amend</code>. Your change will be included in the commit, and you&#8217;ll be prompted to edit the commit message again; if you wish to use the original message verbatim, you can use the <code>&#8211;no-edit</code> option to <code>git commit</code> in addition, or just save and quit when your editor opens.</dd></dl>
+<dd>You can make the appropriate change to your working tree, run <code>git add &lt;file&gt;</code> or <code>git rm &lt;file&gt;</code>, as appropriate, to stage it, and then <code>git commit --amend</code>. Your change will be included in the commit, and you&#8217;ll be prompted to edit the commit message again; if you wish to use the original message verbatim, you can use the <code>--no-edit</code> option to <code>git commit</code> in addition, or just save and quit when your editor opens.</dd></dl>
 <p> I&#8217;ve made a change with a bug and it&#8217;s been included in the main branch. How should I undo it?</p>
 <dl>
 <dd>The usual way to deal with this is to use <code>git revert</code>. This preserves the history that the original change was made and was a valuable contribution, but also introduces a new commit that undoes those changes because the original had a problem. The commit message of the revert indicates the commit which was reverted and is usually edited to include an explanation as to why the revert was made.</dd></dl>
@@ -95,7 +95,7 @@ Host example_committer
 <p> If your goal is to modify a configuration file, it can often be helpful to have a file checked into the repository which is a template or set of defaults which can then be copied alongside and modified as appropriate. This second, modified file is usually ignored to prevent accidentally committing it.</dl>
 <p> I asked Git to ignore various files, yet they are still tracked</p>
 <dl>
-<dd>A <code>gitignore</code> file ensures that certain file(s) which are not tracked by Git remain untracked. However, sometimes particular file(s) may have been tracked before adding them into the <code>.gitignore</code>, hence they still remain tracked. To untrack and ignore files/patterns, use <code>git rm &#8211;cached &lt;file/pattern&gt;</code> and add a pattern to <code>.gitignore</code> that matches the &lt;file&gt;. See <code><a href="/docs/linux/man/5-gitignore/">gitignore</a></code>(5) for details.</dd></dl>
+<dd>A <code>gitignore</code> file ensures that certain file(s) which are not tracked by Git remain untracked. However, sometimes particular file(s) may have been tracked before adding them into the <code>.gitignore</code>, hence they still remain tracked. To untrack and ignore files/patterns, use <code>git rm --cached &lt;file/pattern&gt;</code> and add a pattern to <code>.gitignore</code> that matches the &lt;file&gt;. See <code><a href="/docs/linux/man/5-gitignore/">gitignore</a></code>(5) for details.</dd></dl>
 <p> How do I know if I want to do a fetch or a pull?</p>
 <dl>
 <dd>A fetch stores a copy of the latest changes from the remote repository, without modifying the working tree or current branch. You can then at your leisure inspect, merge, rebase on top of, or ignore the upstream changes. A pull consists of a fetch followed immediately by either a merge or rebase. See <code><a href="/docs/linux/man/1-git-pull/">git-pull</a></code>(1).</dd></dl>
@@ -115,7 +115,7 @@ Host example_committer
 <p>How do I use hooks to prevent users from making certain changes?</p>
 <dl>
 <dd>The only safe place to make these changes is on the remote repository (i.e., the Git server), usually in the <code>pre-receive</code> hook or in a continuous integration (CI) system. These are the locations in which policy can be enforced effectively. </dd>
-<p> It&#8217;s common to try to use <code>pre-commit</code> hooks (or, for commit messages, <code>commit-msg</code> hooks) to check these things, which is great if you&#8217;re working as a solo developer and want the tooling to help you. However, using hooks on a developer machine is not effective as a policy control because a user can bypass these hooks with <code>&#8211;no-verify</code> without being noticed (among various other ways). Git assumes that the user is in control of their local repositories and doesn&#8217;t try to prevent this or tattle on the user. </p>
+<p> It&#8217;s common to try to use <code>pre-commit</code> hooks (or, for commit messages, <code>commit-msg</code> hooks) to check these things, which is great if you&#8217;re working as a solo developer and want the tooling to help you. However, using hooks on a developer machine is not effective as a policy control because a user can bypass these hooks with <code>--no-verify</code> without being noticed (among various other ways). Git assumes that the user is in control of their local repositories and doesn&#8217;t try to prevent this or tattle on the user. </p>
 <p> In addition, some advanced users find <code>pre-commit</code> hooks to be an impediment to workflows that use temporary commits to stage work in progress or that create fixup commits, so it&#8217;s better to push these kinds of checks to the server anyway.</dl>
 <h2>Cross-Platform Issues</h2>
 <p>I&#8217;m on Windows and my text files are detected as binary.</p>
@@ -126,7 +126,7 @@ Host example_committer
 <dd>
 <pre>*.c working-tree-encoding=UTF-16LE-BOM</pre>
 </dd></dl>
-<p> You will need to run <code>git add &#8211;renormalize</code> to have this take effect. Note that if you are making these changes on a project that is used across platforms, you&#8217;ll probably want to make it in a per-user configuration file or in the one in <code>$GIT_DIR/info/attributes</code>, since making it in a <code>.gitattributes</code> file in the repository will apply to all users of the repository. </p>
+<p> You will need to run <code>git add --renormalize</code> to have this take effect. Note that if you are making these changes on a project that is used across platforms, you&#8217;ll probably want to make it in a per-user configuration file or in the one in <code>$GIT_DIR/info/attributes</code>, since making it in a <code>.gitattributes</code> file in the repository will apply to all users of the repository. </p>
 <p> See the following entry for information about normalizing line endings as well, and see <code><a href="/docs/linux/man/5-gitattributes/">gitattributes</a></code>(5) for more information about attribute files.</dl>
 <p> I&#8217;m on Windows and git diff shows my files as having a <code>^M</code> at the end.</p>
 <dl>

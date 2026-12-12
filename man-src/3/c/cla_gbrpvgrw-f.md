@@ -24,7 +24,7 @@ description: "cla_gbrpvgrw.f –"
  (equilibrated) matrix A could be poor. This also means that the
  solution X, estimated condition numbers, and error bounds could be
  unreliable.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>N</i> </dd>
@@ -59,7 +59,7 @@ description: "cla_gbrpvgrw.f –"
 <p><i>LDAFB</i> </p>
 <pre> LDAFB is INTEGER
  The leading dimension of the array AFB. LDAFB &gt;= 2*KL+KU+1.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

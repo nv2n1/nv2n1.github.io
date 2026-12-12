@@ -8,16 +8,16 @@ url: "/docs/linux/man/1-ibdmchk/"
 description: "IBDM – Network Checker and Attributes Analyzer"
 ---
 
-<p> <code>IBDM &#8211; Network Checker and Attributes Analyzer</code></p>
+<p> <code>IBDM -- Network Checker and Attributes Analyzer</code></p>
 <h2>SYNOPSYS</h2>
 <p> ibdmchk has two operation modes: design and verification. </p>
 <p> DESIGN: </p>
 <p> ibdmchk [-v][-h][-u][-r &lt;roots file&gt;] -t &lt;topology file&gt; -n &lt;SM Node&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>-p&nbsp;<wbr>&lt;SM&nbsp;<wbr>Port&gt;&nbsp;<wbr>[-e]&nbsp;<wbr>[-l&nbsp;<wbr>&lt;lmc&gt;] </p>
+&nbsp;&nbsp;-p&nbsp;&lt;SM&nbsp;Port&gt;&nbsp;[-e]&nbsp;[-l&nbsp;&lt;lmc&gt;] </p>
 <p> VERIFICATION: </p>
 <p> ibdmchk [-v][-h][-r &lt;roots file&gt;] [-s &lt;subnet file&gt;] [-f &lt;fdb file&gt;]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[-m&nbsp;<wbr>&lt;mcfdbs file&gt;&nbsp;<wbr>[-l&nbsp;<wbr>&lt;lmc&gt;]&nbsp;<wbr>[-u]&nbsp;<wbr>[-M]&nbsp;<wbr>[-a]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[-c&nbsp;<wbr>&lt;path sl file&gt;]&nbsp;<wbr>[-d&nbsp;<wbr>&lt;sl2vl tables file&gt;]</p>
+&nbsp;&nbsp;[-m&nbsp;&lt;mcfdbs file&gt;&nbsp;[-l&nbsp;&lt;lmc&gt;]&nbsp;[-u]&nbsp;[-M]&nbsp;[-a]<br/>
+&nbsp;&nbsp;[-c&nbsp;&lt;path sl file&gt;]&nbsp;[-d&nbsp;&lt;sl2vl tables file&gt;]</p>
 <h2>DESIGN MODE DESCRIPTION</h2>
 <p> The Design mode is intended to be used before the cluster is built. It provides basic checks of the specified network as described by a topology file. After simulating the SM LID assignment and routing algorithms it provides reports of the (H)CA to (H)CA paths depth histogram and credit deadlock potential in the resulting routing scheme.</p>
 <h2>ARGUMENTS:</h2>
@@ -39,7 +39,7 @@ description: "IBDM – Network Checker and Attributes Analyzer"
 <dt>-e|&#8211;enh</dt>
 <dd> Use enhanced routing algorithm when LMC &gt; 0 and report the resulting paths correlation (using same system/node) histogram</dd>
 <dt>-r|&#8211;roots &lt;roots file&gt; A file with all the roots node names (one on each line).</dt>
-<dd></dd></dl>
+</dl>
 <h2>VERIFICATION MODE DESCRIPTION</h2>
 <p> After the cluster is built and OpenSM is run (using flag -D 0x43) it reports the subnet and FDB tables into the files osm-subnet.lst, osm.fdbs and osm.fdbs in /var/log/ (or subnet.lst, osm.fdbs and osm.mcfdbs into /var/cache/ibutils in older OpenSM versions). ibdiagnet is also producing the same files in its output directory. Based on these files the utility checks all CA to CA connectivity. Further analysis for credit deadlock potential is performed and reported. In case of an LMC &gt; 0 it reports histograms for how many systems and nodes are common between the different paths for the same port pairs.</p>
 <h2>ARGUMENTS</h2>

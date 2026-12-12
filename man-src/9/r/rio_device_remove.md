@@ -13,8 +13,7 @@ description: "rio_device_remove – Remove a RIO device from the system"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the RIO device structure to match against</dd></dl>
+<dd>the RIO device structure to match against</dd></dl>
 <h2>Description</h2>
 <p>Remove a RIO device from the system. If it has an associated driver, then run the driver <code>remove</code> method. Then update the reference count.</p>
 <h2>Author</h2>

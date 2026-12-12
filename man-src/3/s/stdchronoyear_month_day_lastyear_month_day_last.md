@@ -4,6 +4,7 @@ name: "stdchronoyear_month_day_lastyear_month_day_last"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoyear_month_day_lastyear_month_day_last/"
+description: "std::chrono::year_month_day_last::year_month_day_last - std::chrono::year_month_day_last::year_month_day_last"
 ---
 
 std::chrono::year_month_day_last::year_month_day_last - std::chrono::year_month_day_last::year_month_day_last
@@ -21,5 +22,5 @@ A year_month_day_last can also be created by combining a std::chrono::year_month
 <h2>See also</h2>
 
 operator/ conventional syntax for Gregorian calendar date creation 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 (C++20) 

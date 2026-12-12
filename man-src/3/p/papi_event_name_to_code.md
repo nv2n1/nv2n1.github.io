@@ -29,7 +29,7 @@ into an integer PAPI event code.
 @retval PAPI_ENOEVNT 
  The hardware event is not available on the underlying hardware. 
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>* int EventCode, EventSet = PAPI_NULL;
 * // Convert to integer
 * if ( PAPI_event_name_to_code( &quot;PAPI_TOT_INS&quot;, &amp;EventCode ) != PAPI_OK )

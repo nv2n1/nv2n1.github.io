@@ -13,8 +13,7 @@ description: "srp_rport_del – remove a SRP remote port"
 <h2>Arguments</h2>
 <p><i>rport</i></p>
 <dl>
-<dd>
-</dd><dd>SRP remote port to remove</dd></dl>
+<dd>SRP remote port to remove</dd></dl>
 <h2>Description</h2>
 <p>Removes the specified SRP remote port.</p>
 <h2>Authors</h2>

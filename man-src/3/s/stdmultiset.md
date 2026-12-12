@@ -4,6 +4,7 @@ name: "stdmultiset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmultiset/"
+description: "std::multiset<Key,Compare,Allocator>::~multiset - std::multiset<Key,Compare,Allocator>::~multiset"
 ---
 
 std::multiset&lt;Key,Compare,Allocator&gt;::~multiset - std::multiset&lt;Key,Compare,Allocator&gt;::~multiset

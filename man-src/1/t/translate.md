@@ -11,10 +11,10 @@ description: "translate – translate a text or web page"
 <p> translate &#8211; translate a text or web page</p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>translate</code> {<code>-?</code> | <code>-v</code> | <code>&#8211;list-services</code>}</dt>
-<dt> <code>translate</code> [-s&nbsp;<wbr><i>services</i>] [-f&nbsp;<wbr><i>lang</i>] [-t&nbsp;<wbr><i>lang</i>] {-l}</dt>
-<dt> <code>translate</code> [-s&nbsp;<wbr><i>services</i>] [-f&nbsp;<wbr><i>lang</i>] [-t&nbsp;<wbr><i>lang</i>] {<i>http_url</i> | <i>https_url</i>}</dt>
-<dt> <code>translate</code> [-s&nbsp;<wbr><i>services</i>] [-f&nbsp;<wbr><i>lang</i>] [-t&nbsp;<wbr><i>lang</i>] [&#8211;max-threads=<i>n</i>] [&#8211;max-retries=<i>n</i>] [<i>file</i>] </dt>
+<dt> <code>translate</code> {<code>-?</code> | <code>-v</code> | <code>--list-services</code>}</dt>
+<dt> <code>translate</code> [-s&nbsp;<i>services</i>] [-f&nbsp;<i>lang</i>] [-t&nbsp;<i>lang</i>] {-l}</dt>
+<dt> <code>translate</code> [-s&nbsp;<i>services</i>] [-f&nbsp;<i>lang</i>] [-t&nbsp;<i>lang</i>] {<i>http_url</i> | <i>https_url</i>}</dt>
+<dt> <code>translate</code> [-s&nbsp;<i>services</i>] [-f&nbsp;<i>lang</i>] [-t&nbsp;<i>lang</i>] [&#8211;max-threads=<i>n</i>] [&#8211;max-retries=<i>n</i>] [<i>file</i>] </dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>translate</code> translates a text or web page. </p>
@@ -24,25 +24,25 @@ description: "translate – translate a text or web page"
 <p> If the fourth synopsis form is used, <code>translate</code> translates the text contained in <i>file</i>, and prints the translation to standard output (if <i>file</i> is omitted or given as a single dash, standard input is used instead). </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Prints a quick help to standard output. </dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Prints version information to standard output. </dd>
-<dt><code>&#8211;list-services</code></dt>
+<dt><code>--list-services</code></dt>
 <dd> Lists the available translation services. </dd>
-<dt><code>-s</code> <i>services</i>, <code>&#8211;services</code>=<i>services</i></dt>
+<dt><code>-s</code> <i>services</i>, <code>--services</code>=<i>services</i></dt>
 <dd> Specifies the translation services to use. The <i>services</i> argument must be a comma-separated list of service names (default value: all the available services). </dd>
 <p> The list of services determines the available language pairs. The order of the list is important, as libtranslate iterates over the list until the requested translation can be performed. </p>
-<dt><code>-l</code>, <code>&#8211;list-pairs</code></dt>
+<dt><code>-l</code>, <code>--list-pairs</code></dt>
 <dd> Lists the available language pairs. </dd>
 <p> The <code>-f</code> and <code>-t</code> options can be used to specify a source and/or destination language filter. If neither <code>-f</code> nor <code>-t</code> is specified, all the pairs are listed. </p>
-<dt><code>-f</code> <i>lang</i>, <code>&#8211;from</code>=<i>lang</i></dt>
+<dt><code>-f</code> <i>lang</i>, <code>--from</code>=<i>lang</i></dt>
 <dd> Specifies the source language of a translation. The <i>lang</i> argument must be a RFC 3066 language tag such as en or zh-TW (default value: see Language Selection). </dd>
-<dt><code>-t</code> <i>lang</i>, <code>&#8211;to</code>=<i>lang</i></dt>
+<dt><code>-t</code> <i>lang</i>, <code>--to</code>=<i>lang</i></dt>
 <dd> Specifies the destination language of a translation. The <i>lang</i> argument must be a RFC 3066 language tag such as en or zh-TW (default value: see Language Selection). </dd>
-<dt><code>&#8211;max-threads</code>=<i>n</i></dt>
+<dt><code>--max-threads</code>=<i>n</i></dt>
 <dd> Specifies the maximum number of concurrent threads to use for translating text (default value: 8). </dd>
-<dt><code>&#8211;max-retries</code>=<i>n</i></dt>
+<dt><code>--max-retries</code>=<i>n</i></dt>
 <dd> Specifies the maximum number of retries per text chunk (default value: 3). </dd>
 </dl>
 <h2>LANGUAGE SELECTION</h2>

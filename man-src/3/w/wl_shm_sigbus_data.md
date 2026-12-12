@@ -4,6 +4,7 @@ name: "wl_shm_sigbus_data"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-wl_shm_sigbus_data/"
+description: "wl_shm_sigbus_data -"
 ---
 
 wl_shm_sigbus_data -

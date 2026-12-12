@@ -4,6 +4,7 @@ name: "snd_soc_dapm_new_widgets"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_dapm_new_widgets/"
+description: "snd_soc_dapm_new_widgets - add new dapm widgets"
 ---
 
 snd_soc_dapm_new_widgets - add new dapm widgets
@@ -15,7 +16,7 @@ snd_soc_dapm_new_widgets - add new dapm widgets
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>card to be checked for new dapm widgets</dd></dl>
+<dl><dd>card to be checked for new dapm widgets</dd></dl>
 
 <h2>Description</h2>
 

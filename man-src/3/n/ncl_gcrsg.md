@@ -4,6 +4,7 @@ name: "ncl_gcrsg"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gcrsg/"
+description: "GCRSG (Create segment) - creates a GKS segment."
 ---
 
 GCRSG (Create segment) - creates a GKS segment.

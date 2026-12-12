@@ -5,6 +5,7 @@ name: "plex"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-plex/"
+description: "plex - The Pascal Lex lexical analyzer generator."
 ---
 
 plex - The Pascal Lex lexical analyzer generator. 
@@ -41,9 +42,8 @@ plex - The Pascal Lex lexical analyzer generator.
  The generated output file contains a lexical analyzer routine, yylex, implemented as: 
 
 <dl>
-<dt>
-</dt><dd> 
-&nbsp;<wbr>&nbsp;<wbr>function yylex : Integer;</dd></dl>
+<dd> 
+&nbsp;&nbsp;function yylex : Integer;</dd></dl>
  
 
  This routine has to be called by your main program to execute the lexical analyzer. The return value of the yylex routine usually denotes the number of a token recognized by the lexical analyzer (see the return routine in the LexLib unit). At end-of-file the yylex routine normally returns 0. 

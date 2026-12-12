@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystempathstem"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystempathstem/"
+description: "std::experimental::filesystem::path::stem - std::experimental::filesystem::path::stem"
 ---
 
 std::experimental::filesystem::path::stem - std::experimental::filesystem::path::stem
@@ -43,15 +44,15 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;&quot;bar&quot; 
-&nbsp;<wbr>&nbsp;&quot;&quot; 
-&nbsp;<wbr>&nbsp;&quot;.tar&quot; 
-&nbsp;<wbr>&nbsp;&quot;.baz&quot; 
-&nbsp;<wbr>&nbsp;&quot;.bar&quot;
+&nbsp;&nbsp;&quot;bar&quot; 
+&nbsp;&nbsp;&quot;&quot; 
+&nbsp;&nbsp;&quot;.tar&quot; 
+&nbsp;&nbsp;&quot;.baz&quot; 
+&nbsp;&nbsp;&quot;.bar&quot;
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the filename path component 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the filename path component 
 filename <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the file extension path component 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the file extension path component 
 extension <i>(public member function)</i> 

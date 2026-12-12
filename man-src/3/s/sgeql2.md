@@ -18,17 +18,15 @@ description: "sgeql2.f –"
 <p> <code>SGEQL2</code> computes the QL factorization of a general rectangular matrix using an unblocked algorithm. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SGEQL2 computes a QL factorization of a real m by n matrix A:
  A = Q * L.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>M</i> </dd>
+<dd> <i>M</i> </dd>
 <pre>
           M is INTEGER
           The number of rows of the matrix A.  M &gt;= 0.
@@ -69,22 +67,19 @@ the remaining elements, with the array TAU, represent the orthogonal matrix Q as
           = 0: successful exit
           &lt; 0: if INFO = -i, the i-th argument had an illegal value
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   The matrix Q is represented as a product of elementary reflectors
      Q = H(k) . . . H(2) H(1), where k = min(m,n).
@@ -94,7 +89,7 @@ the remaining elements, with the array TAU, represent the orthogonal matrix Q as
   v(m-k+i+1:m) = 0 and v(m-k+i) = 1; v(1:m-k+i-1) is stored on exit in
   A(1:m-k+i-1,n-k+i), and tau in TAU(i).
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 124 of file sgeql2.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -46,8 +46,7 @@ edac_for_each_mc_info(edac_handle *edac, edac_mc *mc,
 <p> The <code>edac_strerror</code> function will return a descriptive string representation of the last error for the <i>libedac</i> handle <i>edac</i>. </p>
 <p> The <code>edac_error_totals</code>() function will return the total counts of memory and pci errors in the <i>totals</i> structure passed to the function. The <i>totals</i> structure is of type <i>edac_totals</i> which has the form: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 struct edac_totals {<br/>
     unsigned int ce_total;         /* Total corrected errors   */<br/>
     unsigned int ue_total;         /* Total uncorrected errors */<br/>
@@ -58,8 +57,7 @@ struct edac_totals {<br/>
 <p> Systems may have one or more memory controllers (MCs) with EDAC information. The number of MCs detected by EDAC drivers may be queried with the <code>edac_mc_count</code>() function, while the <code>edac_next_mc</code> function will return a handle to the next memory controller in the <i>libedac</i> handle&#8217;s internal list. This memory controller is represented by the opaque <code>edac_mc</code> type. </p>
 <p> <code>edac_next_mc</code> will return <code>NULL</code> when there are no further memory controllers to return. Thus the following example code is another method to count all EDAC MCs (assuming the EDAC library handle <i>edac</i> has already been initialized): </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 int i = 0;<br/>
 edac_mc *mc;<br/>
 while ((mc = edac_next_mc(edac)))<br/>
@@ -68,8 +66,7 @@ return (i);
 </dd></dl>
 <p> To query information about an <code>edac_mc</code>, use the <code>edac_mc_get_info</code> function. This function fills in the given <code>info</code> structure, which is of type <code>edac_mc_info</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 struct edac_mc_info {<br/>
     char id[];                    /* Id of memory controller */<br/>
     char mc_name[];               /* Name of MC              */<br/>
@@ -83,10 +80,9 @@ struct edac_mc_info {<br/>
 <p> The function <code>edac_next_mc_info</code>() can be used to loop through all EDAC memory controllers and obtain MC information in a single call. It is a combined <code>edac_next_mc</code>() and <code>edac_mc_get_info</code>(). </p>
 <p> The function <code>edac_handle_reset</code>() will reset the internal memory controller iterator in the <i>libedac</i> handle. A subsequent call to <code>edac_next_mc</code>() would thus return the first EDAC MC. </p>
 <p> A convenience macro, <code>edac_for_each_mc_info</code>(), is provided which defines a for loop that iterates through all memory controller<br/>
-&nbsp;<wbr>objects for a given EDAC handle, returning the MC information in the <i>info</i> structure on each iteration. For example (assuming initialized <i>libedac</i> handle <i>edac</i>): </p>
+&nbsp;objects for a given EDAC handle, returning the MC information in the <i>info</i> structure on each iteration. For example (assuming initialized <i>libedac</i> handle <i>edac</i>): </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 edac_mc *mc;<br/>
 struct edac_mc_info info;<br/>
 int count = 0;<br/>
@@ -101,8 +97,7 @@ edac_for_each_mc_info(edac, mc, info)<br/>
 <p> Each EDAC memory controller may have one or more <i>csrow</i>s associated with it. Similar to the MC iterator functions described above, the <code>edac_next_csrow</code>() function allows <i>libedac</i> users to loop through all csrows within a given MC. Once the last csrow is reached, the function will return <code>NULL</code>. </p>
 <p> The <code>edac_csrow_get_info</code>() function returns information about <code>edac_csrow in the edac_csrow_info</code> structure, which has the contents: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 struct edac_csrow_info {<br/>
     char id[];             /* CSROW Identity (e.g. csrow0)  */<br/>
     unsigned int size_mb;  /* CSROW size in MB              */<br/>
@@ -123,8 +118,7 @@ struct edac_channel {<br/>
 <h2>EXAMPLES</h2>
 <p> Initialize <i>libedac</i> handle: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 edac_handle *edac;<br/>
 if (!(edac = edac_handle_create())) {<br/>
     fprintf(stderr, &#8220;edac_handle_create: Out of memory!
@@ -143,8 +137,7 @@ edac_handle_destroy(edac);
 </dd></dl>
 <p> Report all DIMM labels for MC:csrow:channel combinations </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 edac_mc *mc;
 edac_csrow *csrow;

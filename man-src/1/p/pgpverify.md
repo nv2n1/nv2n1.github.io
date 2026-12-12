@@ -10,7 +10,7 @@ description: "pgpverify – Cryptographically verify Usenet control messages"
 
 <p> pgpverify &#8211; Cryptographically verify Usenet control messages </p>
 <h2>SYNOPSIS</h2>
-<p> <code>pgpverify</code> [<code>&#8211;findid</code>=<i>string</i>] [<code>&#8211;test</code>] &lt; <i>message</i></p>
+<p> <code>pgpverify</code> [<code>--findid</code>=<i>string</i>] [<code>--test</code>] &lt; <i>message</i></p>
 <h2>DESCRIPTION</h2>
 <p> The <code>pgpverify</code> program reads (on standard input) a Usenet control message that has been cryptographically signed using the <code>signcontrol</code> program (or some other program that produces a compatible format). <code>pgpverify</code> then uses a PGP implementation to determine who signed the control message. If the control message has a valid signature, <code>pgpverify</code> prints (to stdout) the user ID of the key that signed the message. Otherwise, it exits with a non-zero exit status. </p>
 <p> If <code>pgpverify</code> is installed as part of INN, it uses INN&#8216;s configuration to determine what signature verification program to use, how to log errors, what temporary directory to use, and what keyring to use. Otherwise, all of those parameters can be set by editing the beginning of this script. </p>
@@ -18,10 +18,10 @@ description: "pgpverify – Cryptographically verify Usenet control messages"
 <p> INN, when using GnuPG, configures <code>pgpverify</code> to use <code>gpgv</code>, which by default expects keys to be in a keyring named <i>trustedkeys.gpg</i>, since it doesn&#8217;t implement trust checking directly. <code>pgpverify</code> uses that file if present but falls back to <i>pubring.gpg</i> if it&#8217;s not found. This bypasses the trust model for checking keys, but is compatible with the way that <code>pgpverify</code> used to behave. Of course, if a keyring is found in <i>pathetc</i>/pgp or configured at the top of the script, that overrides all of this behavior.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;findid</code>=<i>string</i></dt>
-<dd> The <code>&#8211;findid</code> flag causes <code>pgpverify</code> to explicitly search for <i>string</i> in the output from PGP&#8216;s analysis of the message. This option is useful when several UIDs are defined on a single PGP key, and the caller to <code>pgpverify</code> needs checking whether a given one is defined on this key. In case the signature is valid but does not contain <i>string</i>, <code>pgpverify</code> exits with exit status 4.</dd>
-<dt><code>&#8211;test</code></dt>
-<dd> The <code>&#8211;test</code> flag causes <code>pgpverify</code> to print out the input that it is passing to PGP (which is a reconstructed version of the input that supposedly created the control message) as well as the output from PGP&#8216;s analysis of the message.</dd></dl>
+<dt><code>--findid</code>=<i>string</i></dt>
+<dd> The <code>--findid</code> flag causes <code>pgpverify</code> to explicitly search for <i>string</i> in the output from PGP&#8216;s analysis of the message. This option is useful when several UIDs are defined on a single PGP key, and the caller to <code>pgpverify</code> needs checking whether a given one is defined on this key. In case the signature is valid but does not contain <i>string</i>, <code>pgpverify</code> exits with exit status 4.</dd>
+<dt><code>--test</code></dt>
+<dd> The <code>--test</code> flag causes <code>pgpverify</code> to print out the input that it is passing to PGP (which is a reconstructed version of the input that supposedly created the control message) as well as the output from PGP&#8216;s analysis of the message.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> <code>pgpverify</code> may exit with the following statuses:</p>
 <dl>
@@ -34,7 +34,7 @@ description: "pgpverify – Cryptographically verify Usenet control messages"
 <dt>3</dt>
 <dd> The control message had a bad PGP signature.</dd>
 <dt>4</dt>
-<dd> The control message had a good PGP signature but the argument given to the <code>&#8211;findid</code> flag had non been found in the output from PGP&#8216;s analysis of the message.</dd>
+<dd> The control message had a good PGP signature but the argument given to the <code>--findid</code> flag had non been found in the output from PGP&#8216;s analysis of the message.</dd>
 <dt>255</dt>
 <dd> A problem occurred not directly related to PGP analysis of signature.</dd></dl>
 <h2>ENVIRONMENT</h2>

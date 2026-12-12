@@ -14,8 +14,7 @@ description: "vpSetMaterial – set material properties"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpSetMaterial(</code><i>vpc, material, property, surface_side, r, g, b</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>material;</i></dd>
 <dd>int <i>property;</i></dd>
 <dd>int <i>surface_side;</i></dd>
@@ -43,14 +42,14 @@ description: "vpSetMaterial – set material properties"
 <p> Voxels are shaded using the following equation:</p>
 <dl>
 <dd>I = A + L * (D * n_dot_l + S * pow(n_dot_h, E)) </dd>
-<p> I<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>intensity for one color channel</p>
-<p> A<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ambient intensity coefficient</p>
-<p> D<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>diffuse reflection coefficient</p>
-<p> S<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>specular reflection coefficient</p>
-<p> E<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>shinyness</p>
-<p> L<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>light intensity</p>
-<p> n_dot_l<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>dot product of normal and light vectors</p>
-<p> n_dot_h<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>dot product of normal and highlight vectors
+<p> I<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>intensity for one color channel</p>
+<p> A<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ambient intensity coefficient</p>
+<p> D<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>diffuse reflection coefficient</p>
+<p> S<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>specular reflection coefficient</p>
+<p> E<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>shinyness</p>
+<p> L<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>light intensity</p>
+<p> n_dot_l<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>dot product of normal and light vectors</p>
+<p> n_dot_h<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>dot product of normal and highlight vectors
 </dl>
 <p> This equation is evaluated separately for each color channel. If multiple light sources are enabled an additional term identical to the second term above is added for each light source (with different values for L, n_dot_l and n_dot_h corresponding to the particular light source).</p>
 <h2>State Variables</h2>

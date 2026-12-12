@@ -16,15 +16,13 @@ description: "snmp-bridge-mib – provide Linux bridge information via SNMP"
 <dd>The following arguments are required: </dd>
 <p> <code>bridge</code></p>
 <dl>
-<dt>
-</dt><dd> The name of the Linux bridge for which you want to provide information via SNMP, e.g. br0.</dd></dl>
+<dd> The name of the Linux bridge for which you want to provide information via SNMP, e.g. br0.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> The snmp-bridge-mib is an extension to net-snmp. It collects information about a bridge in a Linux system and exports them for query from other (remote) systems for management purposes.</p>
 <h2>CONFIGURATION:</h2>
 <p> The preferred method of snmp-bridge-mib to attach to net-snmp is agentx. For this to work, you will have to add the following line to /etc/snmp/snmpd.conf, </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     master agentx
 </pre>
@@ -32,8 +30,7 @@ description: "snmp-bridge-mib – provide Linux bridge information via SNMP"
 <p> restart snmpd and start snmp-bridge-mib. snmp-bridge-mib will then connect to the running snmpd daemon. </p>
 <p> Another way of attaching snmp-bridge-mib to is to run it as an embedded perl module. You have to add </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     perl do &quot;path to location of snmp-bridge-mib&quot;
 </pre>
@@ -42,16 +39,14 @@ description: "snmp-bridge-mib – provide Linux bridge information via SNMP"
 <h2>EXAMPLE:</h2>
 <p> Follow the instructions in this manpage and type </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     perl /usr/bin/snmp-bridge-mib br0
 </pre>
 </dd></dl>
 <p> You&#8217;ll get the following output: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
      registering at .1.3.6.1.2.1.17
      running as a subagent.
@@ -61,8 +56,7 @@ description: "snmp-bridge-mib – provide Linux bridge information via SNMP"
 </dd></dl>
 <p> Now it&#8217;s time for a first test: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     $ export MIBS=+BRIDGE-MIB
     $ snmpwalk localhost .1.3.6.1.2.1.17
@@ -70,8 +64,7 @@ description: "snmp-bridge-mib – provide Linux bridge information via SNMP"
 </dd></dl>
 <p> The output produced should look like </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     BRIDGE-MIB::dot1dStpBridgeHelloTime = INTEGER: 199 centi-seconds
     BRIDGE-MIB::dot1dStpBridgeForwardDelay = INTEGER: 1499 centi-seconds
@@ -117,18 +110,15 @@ description: "snmp-bridge-mib – provide Linux bridge information via SNMP"
 </dd></dl>
 <h2>BUGS</h2>
 <dl>
-<dt>
-</dt><dd> 1. snmp-bridge-mib currently only supports one bridge which has to be specified on the commandline.</dd></dl>
+<dd> 1. snmp-bridge-mib currently only supports one bridge which has to be specified on the commandline.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 2. Not all elements of RFC 4188 because they are either not available in sysfs or difficult to extract from the existing data.</dd></dl>
+<dd> 2. Not all elements of RFC 4188 because they are either not available in sysfs or difficult to extract from the existing data.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/5-snmpd-conf/">snmpd.conf</a></code>(5), <code>Net::SNMP</code>(3)</p>
 <h2>AUTHOR</h2>
 <p> <code>Jens Osterkamp</code> &lt;jens [at] linux.vnet.ibm.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> Developer</dd></dl>
+<dd> Developer</dd></dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 2009, 2010 IBM Corp., All Rights Reserved </p>
 <p> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: </p>

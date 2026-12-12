@@ -14,8 +14,7 @@ description: "corosync-cmapctl: – A tool for accessing the object database."
 <dt> <code>-b</code> show binary values</dt></dl>
 <h3>Set key:</h3>
 <dl>
-<dd>
-</dd><dd>corosync-cmapctl <code>-s</code> key_name type value</dd>
+<dd>corosync-cmapctl <code>-s</code> key_name type value</dd>
 <dd>where type is one of ([i|u][8|16|32|64] | flt | dbl | str | bin) for bin, value is file name (or &#8211; for stdin)</dd></dl>
 <h3>Load settings from a file:</h3>
 <dl>

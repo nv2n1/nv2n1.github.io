@@ -23,7 +23,7 @@ description: "sla_lin_berr.f –"
  max(i) ( abs(R(i)) / ( abs(op(A_s))*abs(Y) + abs(B_s) )(i) )
  where abs(Z) is the componentwise absolute value of the matrix
  or vector Z.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -50,7 +50,7 @@ description: "sla_lin_berr.f –"
 <p><i>BERR</i> </p>
 <pre> BERR is REAL array, dimension (NRHS)
  The componentwise relative backward error from the formula above.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

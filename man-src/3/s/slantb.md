@@ -18,8 +18,7 @@ description: "slantb.f –"
 <p> <code>SLANTB</code> returns the value of the 1-norm, or the Frobenius norm, or the infinity norm, or the element of largest absolute value of a triangular band matrix. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SLANTB  returns the value of the one norm,  or the Frobenius norm, or
  the  infinity norm,  or the element of  largest absolute value  of an
@@ -28,8 +27,7 @@ description: "slantb.f –"
 </dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> SLANTB </dd>
+<dd> SLANTB </dd>
 <pre>
     SLANTB = ( max(abs(A(i,j))), NORM = 'M' or 'm'
              (
@@ -43,11 +41,10 @@ description: "slantb.f –"
  normF  denotes the  Frobenius norm of a matrix (square root of sum of
  squares).  Note that  max(abs(A(i,j)))  is not a consistent matrix norm.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>NORM</i> </dd>
+<dd> <i>NORM</i> </dd>
 <pre>
           NORM is CHARACTER*1
           Specifies the value to be returned in SLANTB as described
@@ -103,18 +100,16 @@ description: "slantb.f –"
           where LWORK &gt;= N when NORM = 'I'; otherwise, WORK is not
           referenced.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 140 of file slantb.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

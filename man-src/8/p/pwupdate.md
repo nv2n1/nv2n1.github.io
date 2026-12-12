@@ -21,7 +21,7 @@ description: "pwupdate – updates passwd and shadow NIS map"
 <h2>Files</h2>
 <p><i>/etc/passwd</i>, <i>/etc/shadow</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-rpc-yppasswdd/">rpc.yppasswdd</a></code>(8), <code><a href="/docs/linux/man/8-ypserv/">ypserv</a></code>(8)</p>
 <h2>Author</h2>

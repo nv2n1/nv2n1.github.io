@@ -50,11 +50,11 @@ description: "nnrpd – NNTP server for reader clients"
 <dt><code>-s</code> <i>padding</i></dt>
 <dd>As each command is received, <code>nnrpd</code> tries to change its <tt>&quot;argv&quot;</tt> array so that <i><a href="/docs/linux/man/1-ps/">ps</a></i>(1) will print out the command being executed. To get a full display, the <code>-s</code> flag may be used with a long string as its argument, which will be overwritten when the program changes its title.</dd>
 <dt><code>-S</code></dt>
-<dd>If specified, <code>nnrpd</code> will start a negotiation for a TLS session as soon as connected. To use this flag, <code>&#8211;with-openssl</code> must have been specified at configure time. For more information on running <code>nnrpd</code> with TLS support, see &#8220;TLS SUPPORT&#8221;.</dd>
+<dd>If specified, <code>nnrpd</code> will start a negotiation for a TLS session as soon as connected. To use this flag, <code>--with-openssl</code> must have been specified at configure time. For more information on running <code>nnrpd</code> with TLS support, see &#8220;TLS SUPPORT&#8221;.</dd>
 <dt><code>-t</code></dt>
 <dd>If the <code>-t</code> flag is used, then all client commands and initial responses will be traced by reporting them in syslog. This flag is set by <i><a href="/docs/linux/man/8-innd/">innd</a></i>(8) under the control of the <i><a href="/docs/linux/man/8-ctlinnd/">ctlinnd</a></i>(8) <tt>&quot;trace&quot;</tt> command, and is toggled upon receipt of a SIGHUP; see <i><a href="/docs/linux/man/2-signal/">signal</a></i>(2).</dd></dl>
 <h2>Tls Support</h2>
-<p>If INN is built with <code>&#8211;with-openssl</code>, <code>nnrpd</code> will support news reading over TLS (also known as SSL). For clients that use the STARTTLS command, no special configuration is needed beyond creating a TLS/SSL certificate for the server. You should do this in exactly the same way that you would generate a certificate for a web server. </p>
+<p>If INN is built with <code>--with-openssl</code>, <code>nnrpd</code> will support news reading over TLS (also known as SSL). For clients that use the STARTTLS command, no special configuration is needed beyond creating a TLS/SSL certificate for the server. You should do this in exactly the same way that you would generate a certificate for a web server. </p>
 <p> If you&#8217;re happy with a self-signed certificate (which will generate warnings with some news reader clients), you can create and install one in the default path by running <tt>&quot;make cert&quot;</tt> after <tt>&quot;make install&quot;</tt> when installing INN, or by running the following commands: </p>
 <pre> umask 077
  openssl req -new -x509 -nodes -out &lt;pathetc&gt;/cert.pem \
@@ -76,23 +76,23 @@ description: "nnrpd – NNTP server for reader clients"
 <p>to <i>/etc/inetd.conf</i> or the equivalent on your system and let <code>inetd</code> run <code>nnrpd</code>. (Change the path to <code>nnrpd</code> to match your installation.) You may need to replace <tt>&quot;nntps&quot;</tt> with <tt>563</tt> if <tt>&quot;nntps&quot;</tt> isn&#8217;t defined in <i>/etc/services</i> on your system. </p>
 <p> Optionally, you may set the <i>tlsciphers</i>, <i>tlscompression</i>, <i>tlseccurve</i>, <i>tlspreferserverciphers</i>, and <i>tlsprotocols</i> parameters in <i>inn.conf</i> to fine-tune the behaviour of the SSL/TLS negotiation whenever a new attack on the TLS protocol or some supported cipher suite is discovered.</p>
 <h2>Protocol Differences</h2>
-<p><code>nnrpd</code> implements the NNTP commands defined in RFC&nbsp;<wbr>3977 (NNTP), RFC&nbsp;<wbr>4642 (TLS/NNTP), RFC&nbsp;<wbr>4643 (NNTP authentication) and RFC&nbsp;<wbr>6048 (NNTP LIST additions) with the following differences:</p>
+<p><code>nnrpd</code> implements the NNTP commands defined in RFC&nbsp;3977 (NNTP), RFC&nbsp;4642 (TLS/NNTP), RFC&nbsp;4643 (NNTP authentication) and RFC&nbsp;6048 (NNTP LIST additions) with the following differences:</p>
 <dl>
 <dt>1.</dt>
-<dd>The XGTITLE [<i>wildmat</i>] command is provided. This extension is used by ANU-News and documented in RFC&nbsp;<wbr>2980. It returns a <tt>282</tt> reply code, followed by a one-line description of all newsgroups that match the pattern. The default is the current group. </dd>
+<dd>The XGTITLE [<i>wildmat</i>] command is provided. This extension is used by ANU-News and documented in RFC&nbsp;2980. It returns a <tt>282</tt> reply code, followed by a one-line description of all newsgroups that match the pattern. The default is the current group. </dd>
 <p> Note that LIST NEWSGROUPS should be used instead of XGTITLE.</p>
 <dt>2.</dt>
-<dd>The XHDR <i>header</i> [<i>message-ID</i>|<i>range</i>] command is implemented. It returns a <tt>221</tt> reply code, followed by specific headers for the specified range; the default is to return the data for the current article. See RFC&nbsp;<wbr>2980. </dd>
+<dd>The XHDR <i>header</i> [<i>message-ID</i>|<i>range</i>] command is implemented. It returns a <tt>221</tt> reply code, followed by specific headers for the specified range; the default is to return the data for the current article. See RFC&nbsp;2980. </dd>
 <p> Note that HDR should be used instead of XHDR.</p>
 <dt>3.</dt>
-<dd>The XOVER [<i>range</i>] command is provided. It returns a <tt>224</tt> reply code, followed by the overview data for the specified range; the default is to return the data for the current article. See RFC&nbsp;<wbr>2980. </dd>
+<dd>The XOVER [<i>range</i>] command is provided. It returns a <tt>224</tt> reply code, followed by the overview data for the specified range; the default is to return the data for the current article. See RFC&nbsp;2980. </dd>
 <p> Note that OVER should be used instead of XOVER.</p>
 <dt>4.</dt>
-<dd>A new command, XPAT <i>header</i> <i>message-ID</i>|<i>range</i> <i>pattern</i> [<i>pattern</i> &#8230;], is provided. The first argument is the case-insensitive name of the header to be searched. The second argument is either an article range or a single message-ID, as specified in RFC&nbsp;<wbr>2980. The third argument is a <i><a href="/docs/linux/man/3-uwildmat/">uwildmat</a></i>(3)-style pattern; if there are additional arguments, they are joined together separated by a single space to form the complete pattern. This command is similar to the XHDR command. It returns a <tt>221</tt> response code, followed by the text response of all article numbers that match the pattern.</dd>
+<dd>A new command, XPAT <i>header</i> <i>message-ID</i>|<i>range</i> <i>pattern</i> [<i>pattern</i> &#8230;], is provided. The first argument is the case-insensitive name of the header to be searched. The second argument is either an article range or a single message-ID, as specified in RFC&nbsp;2980. The third argument is a <i><a href="/docs/linux/man/3-uwildmat/">uwildmat</a></i>(3)-style pattern; if there are additional arguments, they are joined together separated by a single space to form the complete pattern. This command is similar to the XHDR command. It returns a <tt>221</tt> response code, followed by the text response of all article numbers that match the pattern.</dd>
 <dt>5.</dt>
 <dd>A newsgroup name is case-sensitive for <code>nnrpd</code>.</dd>
 <dt>6.</dt>
-<dd>If IHAVE has been advertised, it will not necessarily be advertised for the entire session (contrary to section 3.4.1 of RFC&nbsp;<wbr>3977). <code>nnrpd</code> only advertises the IHAVE capability when it is really available.</dd>
+<dd>If IHAVE has been advertised, it will not necessarily be advertised for the entire session (contrary to section 3.4.1 of RFC&nbsp;3977). <code>nnrpd</code> only advertises the IHAVE capability when it is really available.</dd>
 <dt>7.</dt>
 <dd><code>nnrpd</code> allows a wider syntax for wildmats and ranges (especially <tt>&quot;-&quot;</tt> and <tt>&quot;-</tt>article-number<tt>&quot;</tt>).</dd></dl>
 <h2>History</h2>

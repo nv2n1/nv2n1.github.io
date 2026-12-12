@@ -4,6 +4,7 @@ name: "stdvariant_alternativestdvariant_alternative_t"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdvariant_alternativestdvariant_alternative_t/"
+description: "std::variant_alternative,std::variant_alternative_t - std::variant_alternative,std::variant_alternative_t"
 ---
 
 std::variant_alternative,std::variant_alternative_t - std::variant_alternative,std::variant_alternative_t
@@ -59,5 +60,5 @@ LWG_2974 C++17 out-of-bounds index resulted in undefined behavior made ill-forme
 variant_size obtains the size of the variant's list of alternatives at compile time 
 variant_size_v <i>(class template)</i> (variable template) 
 <i>(C++17)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains the type of the specified element 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains the type of the specified element 
 tuple_element <i>(class template specialization)</i> 

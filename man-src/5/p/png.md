@@ -15,7 +15,7 @@ description: "png – Portable Network Graphics (PNG) format"
 <p><code><a href="/docs/linux/man/3-libpng/">libpng</a>(3),</code> <a href="/docs/linux/man/3-libpngpf/">libpngpf</a>(3),<code> <a href="/docs/linux/man/3-zlib/">zlib</a>(3),</code> deflate(5),and<code> zlib(5)</code> </p>
 <p> PNG specification (second edition), November 2003:</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&lt;<a rel="nofollow" href="http://www.w3.org/TR/2003/REC-PNG-20031110/">http://www.w3.org/TR/2003/REC-PNG-20031110/</a> PNG 1.2 specification, July 1999:</dd>
+<dd>&nbsp;&nbsp;&lt;<a rel="nofollow" href="http://www.w3.org/TR/2003/REC-PNG-20031110/">http://www.w3.org/TR/2003/REC-PNG-20031110/</a> PNG 1.2 specification, July 1999:</dd>
 <dd><a rel="nofollow" href="http://www.libpng.org/pub/png">http://www.libpng.org/pub/png</a></dd></dl>
 <p> PNG 1.0 specification, October 1996:</p>
 <dl>

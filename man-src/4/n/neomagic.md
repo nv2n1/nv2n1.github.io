@@ -12,7 +12,7 @@ description: "neomagic – Neomagic video driver"
 <pre><code>Section &#34;Device&#34;</code>
 <code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
 <code> Driver &#34;neomagic&#34;</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>neomagic </code> is an Xorg driver for the Neomagic graphics chipsets found in many laptop computers.</p>
@@ -20,23 +20,15 @@ description: "neomagic – Neomagic video driver"
 <p><code>neomagic</code> supports the following chipsets: </p>
 <dl>
 <dt>MagicGraph 128 (NM2070)</dt>
-<dd>
-</dd><dt>MagicGraph 128V (NM2090)</dt>
-<dd>
-</dd><dt>MagicGraph 128ZV (NM2093)</dt>
-<dd>
-</dd><dt>MagicGraph 128ZV+ (NM2097)</dt>
-<dd>
-</dd><dt>MagicGraph 128XD (NM2160)</dt>
-<dd>
-</dd><dt>MagicGraph 256AV (NM2200)</dt>
-<dd>
-</dd><dt>MagicGraph 256AV+ (NM2230)</dt>
-<dd>
-</dd><dt>MagicGraph 256ZX (NM2360)</dt>
-<dd>
-</dd><dt>MagicGraph 256XL+ (NM2380)</dt>
-<dd></dd></dl>
+<dt>MagicGraph 128V (NM2090)</dt>
+<dt>MagicGraph 128ZV (NM2093)</dt>
+<dt>MagicGraph 128ZV+ (NM2097)</dt>
+<dt>MagicGraph 128XD (NM2160)</dt>
+<dt>MagicGraph 256AV (NM2200)</dt>
+<dt>MagicGraph 256AV+ (NM2230)</dt>
+<dt>MagicGraph 256ZX (NM2360)</dt>
+<dt>MagicGraph 256XL+ (NM2380)</dt>
+</dl>
 <p> The driver supports depths 8, 15, 16 and 24 for all chipsets except the NM2070 which does not support depth 24. All depths are accelerated except for depth 24 which is only accelerated on NM2200 and newer models. All visuals are supported in depth 8. TrueColor and DirectColor visuals are supported in the other depths.</p>
 <h2>Configuration Details</h2>
 <p>Please refer to <a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a>(5) for general configuration details. This section only covers configuration details specific to this driver. </p>
@@ -49,8 +41,7 @@ description: "neomagic – Neomagic video driver"
 <dt><code>Option &#34;PCIBurst&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
 <dd>Disable or enable PCI burst modes. Default: enabled.</dd>
 <dt><code>Option &#34;Rotate&#34; &#34;CW&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;Rotate&#34; &#34;CCW&#34;</code></dt>
+<dt><code>Option &#34;Rotate&#34; &#34;CCW&#34;</code></dt>
 <dd>Rotate the display clockwise or counterclockwise. This mode is unaccelerated. Default: no rotation.</dd>
 <dt><code>Option &#34;ShadowFB&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
 <dd>Enable or disable use of the shadow framebuffer layer. Default: off.</dd>

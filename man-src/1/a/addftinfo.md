@@ -10,7 +10,7 @@ description: "addftinfo – add information to troff font files for use with gro
 
 <p> addftinfo &#8211; add information to troff font files for use with groff </p>
 <h2>SYNOPSIS</h2>
-<p> [ <code>-asc-height </code><i>n</i> ] [ <code>-body-depth </code><i>n</i> ] [ <code>-body-height </code><i>n</i> ] [ <code>-cap-height </code><i>n</i> ] [ <code>-comma-depth </code><i>n</i> ] [ <code>-desc-depth </code><i>n</i> ] [ <code>-fig-height </code><i>n</i> ] [ <code>-x-height </code><i>n</i> ] <i>res</i> <i>unitwidth</i> <i>font</i> <code>&#8211;help</code> <code>-v</code> <code>&#8211;version</code></p>
+<p> [ <code>-asc-height </code><i>n</i> ] [ <code>-body-depth </code><i>n</i> ] [ <code>-body-height </code><i>n</i> ] [ <code>-cap-height </code><i>n</i> ] [ <code>-comma-depth </code><i>n</i> ] [ <code>-desc-depth </code><i>n</i> ] [ <code>-fig-height </code><i>n</i> ] [ <code>-x-height </code><i>n</i> ] <i>res</i> <i>unitwidth</i> <i>font</i> <code>--help</code> <code>-v</code> <code>--version</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>addftinfo</code> reads a troff font file and adds some additional font-metric information that is used by the groff system. The font file with the information added is written on the standard output. The information added is guessed using some parametric information about the font and assumptions about the traditional troff names for characters. The main information added is the heights and depths of characters. The <i>res</i> and <i>unitwidth</i> arguments should be the same as the corresponding parameters in the DESC file; <i>font</i> is the name of the file describing the font; if <i>font</i> ends with <code>I</code> the font will be assumed to be italic.</p>
 <h2>OPTIONS</h2>
@@ -38,10 +38,8 @@ description: "addftinfo – add information to troff font files for use with gro
 <p> <code><a href="/docs/linux/man/5-groff_font/">groff_font</a></code>(5), <code><a href="/docs/linux/man/1-groff/">groff</a></code>(1), <code><a href="/docs/linux/man/7-groff_char/">groff_char</a></code>(7) </p>
 <p> You can view a man page <i>name</i><code>(</code><i>n</i><code>)</code> with</p>
 <dl>
-<dt>
-</dt><dd> <code>man</code><i> n name</i></dd></dl>
+<dd> <code>man</code><i> n name</i></dd></dl>
 <p> in text mode and with</p>
 <dl>
-<dt>
-</dt><dd> <code>groffer</code><i> n name</i></dd></dl>
+<dd> <code>groffer</code><i> n name</i></dd></dl>
 <p> in graphical mode (PDF, etc.). </p>

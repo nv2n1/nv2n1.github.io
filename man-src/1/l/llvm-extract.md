@@ -10,7 +10,7 @@ description: "llvm-extract – extract a function from an LLVM module"
 
 <p> llvm-extract &#8211; extract a function from an LLVM module </p>
 <h2>SYNOPSIS</h2>
-<p> <code>llvm-extract</code> [<i>options</i>] <code>&#8211;func</code> <i>function-name</i> [<i>filename</i>]</p>
+<p> <code>llvm-extract</code> [<i>options</i>] <code>--func</code> <i>function-name</i> [<i>filename</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>llvm-extract</code> command takes the name of a function and extracts it from the specified LLVM bitcode file. It is primarily used as a debugging tool to reduce test cases from larger programs that are triggering a bug. </p>
 <p> In addition to extracting the bitcode of the specified function, <code>llvm-extract</code> will also remove unreachable global variables, prototypes, and unused types. </p>
@@ -19,9 +19,9 @@ description: "llvm-extract – extract a function from an LLVM module"
 <dl>
 <dt><code>-f</code></dt>
 <dd> Enable binary output on terminals. Normally, <code>llvm-extract</code> will refuse to write raw bitcode output if the output stream is a terminal. With this option, <code>llvm-extract</code> will write raw bitcode regardless of the output device.</dd>
-<dt><code>&#8211;func</code> <i>function-name</i></dt>
+<dt><code>--func</code> <i>function-name</i></dt>
 <dd> Extract the function named <i>function-name</i> from the LLVM bitcode. May be specified multiple times to extract multiple functions at once.</dd>
-<dt><code>&#8211;glob</code> <i>global-name</i></dt>
+<dt><code>--glob</code> <i>global-name</i></dt>
 <dd> Extract the global variable named <i>global-name</i> from the LLVM bitcode. May be specified multiple times to extract multiple global variables at once.</dd>
 <dt><code>-help</code></dt>
 <dd> Print a summary of command line options.</dd>

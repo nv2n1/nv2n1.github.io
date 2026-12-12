@@ -16,11 +16,9 @@ description: "complex – basics of complex mathematics"
 <p> The basic operations are defined on z = a+b*i and w = c+d*i as:</p>
 <dl>
 <dt><code>addition: z+w = (a+c) + (b+d)*i</code></dt>
-<dd>
-</dd><dt><code>multiplication: z*w = (a*c &#8211; b*d) + (a*d + b*c)*i</code></dt>
-<dd>
-</dd><dt><code>division: z/w = ((a*c + b*d)/(c*c + d*d)) + ((b*c &#8211; a*d)/(c*c + d*d))*i</code></dt>
-<dd></dd></dl>
+<dt><code>multiplication: z*w = (a*c -- b*d) + (a*d + b*c)*i</code></dt>
+<dt><code>division: z/w = ((a*c + b*d)/(c*c + d*d)) + ((b*c -- a*d)/(c*c + d*d))*i</code></dt>
+</dl>
 <p> Nearly all math function have a complex counterpart but there are some complex-only functions.</p>
 <h2>Examples</h2>
 <p>Your C-compiler can work with complex numbers if it supports the C99 standard. Link with <i>-lm</i>. The imaginary unit is represented by I. </p>

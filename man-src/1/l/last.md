@@ -18,58 +18,45 @@ description: "last, lastb – show a listing of last logged in users"
 <p> The pseudo user <code>reboot</code> logs in each time the system is rebooted. Thus <code>last reboot</code> will show a log of all the reboots since the log file was created. </p>
 <p> <code>lastb</code> is the same as <code>last</code>, except that by default it shows a log of the <i>/var/log/btmp</i> file, which contains all the bad login attempts.</p>
 <h2>OPTIONS</h2>
-<p> <code>-a</code>, <code>&#8211;hostlast</code></p>
+<p> <code>-a</code>, <code>--hostlast</code></p>
 <dl>
-<dt>
-</dt><dd> Display the hostname in the last column. Useful in combination with the <code>&#8211;dns</code> option.</dd></dl>
-<p> <code>-d</code>, <code>&#8211;dns</code></p>
+<dd> Display the hostname in the last column. Useful in combination with the <code>--dns</code> option.</dd></dl>
+<p> <code>-d</code>, <code>--dns</code></p>
 <dl>
-<dt>
-</dt><dd> For non-local logins, Linux stores not only the host name of the remote host, but its IP number as well. This option translates the IP number back into a hostname.</dd></dl>
-<p> <code>-f</code>, <code>&#8211;file</code> <i>file</i></p>
+<dd> For non-local logins, Linux stores not only the host name of the remote host, but its IP number as well. This option translates the IP number back into a hostname.</dd></dl>
+<p> <code>-f</code>, <code>--file</code> <i>file</i></p>
 <dl>
-<dt>
-</dt><dd> Tell <code>last</code> to use a specific <i>file</i> instead of <i>/var/log/wtmp</i>. The <code>&#8211;file</code> option can be given multiple times, and all of the specified files will be processed.</dd></dl>
-<p> <code>-F</code>, <code>&#8211;fulltimes</code></p>
+<dd> Tell <code>last</code> to use a specific <i>file</i> instead of <i>/var/log/wtmp</i>. The <code>--file</code> option can be given multiple times, and all of the specified files will be processed.</dd></dl>
+<p> <code>-F</code>, <code>--fulltimes</code></p>
 <dl>
-<dt>
-</dt><dd> Print full login and logout times and dates.</dd></dl>
-<p> <code>-i</code>, <code>&#8211;ip</code></p>
+<dd> Print full login and logout times and dates.</dd></dl>
+<p> <code>-i</code>, <code>--ip</code></p>
 <dl>
-<dt>
-</dt><dd> Like <code>&#8211;dns ,</code> but displays the host&#8217;s IP number instead of the name.</dd></dl>
-<p> <code>&#8211;</code><i>number</i>; <code>-n</code>, <code>&#8211;limit</code> <i>number</i></p>
+<dd> Like <code>--dns ,</code> but displays the host&#8217;s IP number instead of the name.</dd></dl>
+<p> <code>--</code><i>number</i>; <code>-n</code>, <code>--limit</code> <i>number</i></p>
 <dl>
-<dt>
-</dt><dd> Tell <code>last</code> how many lines to show.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;present</code> <i>time</i></p>
+<dd> Tell <code>last</code> how many lines to show.</dd></dl>
+<p> <code>-p</code>, <code>--present</code> <i>time</i></p>
 <dl>
-<dt>
-</dt><dd> Display the users who were present at the specified time. This is like using the options <code>&#8211;since</code> and <code>&#8211;until</code> together with the same <i>time</i>.</dd></dl>
-<p> <code>-R</code>, <code>&#8211;nohostname</code></p>
+<dd> Display the users who were present at the specified time. This is like using the options <code>--since</code> and <code>--until</code> together with the same <i>time</i>.</dd></dl>
+<p> <code>-R</code>, <code>--nohostname</code></p>
 <dl>
-<dt>
-</dt><dd> Suppresses the display of the hostname field.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;since</code> <i>time</i></p>
+<dd> Suppresses the display of the hostname field.</dd></dl>
+<p> <code>-s</code>, <code>--since</code> <i>time</i></p>
 <dl>
-<dt>
-</dt><dd> Display the state of logins since the specified <i>time</i>. This is useful, e.g., to easily determine who was logged in at a particular time. The option is often combined with <code>&#8211;until</code>.</dd></dl>
-<p> <code>-t</code>, <code>&#8211;until</code> <i>time</i></p>
+<dd> Display the state of logins since the specified <i>time</i>. This is useful, e.g., to easily determine who was logged in at a particular time. The option is often combined with <code>--until</code>.</dd></dl>
+<p> <code>-t</code>, <code>--until</code> <i>time</i></p>
 <dl>
-<dt>
-</dt><dd> Display the state of logins until the specified <i>time</i>.</dd></dl>
-<p> <code>&#8211;time-format</code> <i>format</i></p>
+<dd> Display the state of logins until the specified <i>time</i>.</dd></dl>
+<p> <code>--time-format</code> <i>format</i></p>
 <dl>
-<dt>
-</dt><dd> Define the output timestamp <i>format</i> to be one of <i>notime</i>, <i>short</i>, <i>full</i>, or <i>iso</i>. The <i>notime</i> variant will not print any timestamps at all, <i>short</i> is the default, and <i>full</i> is the same as the <code>&#8211;fulltimes</code> option. The <i>iso</i> variant will display the timestamp in ISO-8601 format. The ISO format contains timezone information, making it preferable when printouts are investigated outside of the system.</dd></dl>
-<p> <code>-w</code>, <code>&#8211;fullnames</code></p>
+<dd> Define the output timestamp <i>format</i> to be one of <i>notime</i>, <i>short</i>, <i>full</i>, or <i>iso</i>. The <i>notime</i> variant will not print any timestamps at all, <i>short</i> is the default, and <i>full</i> is the same as the <code>--fulltimes</code> option. The <i>iso</i> variant will display the timestamp in ISO-8601 format. The ISO format contains timezone information, making it preferable when printouts are investigated outside of the system.</dd></dl>
+<p> <code>-w</code>, <code>--fullnames</code></p>
 <dl>
-<dt>
-</dt><dd> Display full user names and domain names in the output.</dd></dl>
-<p> <code>-x</code>, <code>&#8211;system</code></p>
+<dd> Display full user names and domain names in the output.</dd></dl>
+<p> <code>-x</code>, <code>--system</code></p>
 <dl>
-<dt>
-</dt><dd> Display the system shutdown entries and run level changes.</dd></dl>
+<dd> Display the system shutdown entries and run level changes.</dd></dl>
 <h2>TIME FORMATS</h2>
 <p> The options that take the <i>time</i> argument understand the following formats: </p>
 <table BORDER>

@@ -4,6 +4,7 @@ name: "stdbinomial_distributionmin"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbinomial_distributionmin/"
+description: "std::binomial_distribution<IntType>::min - std::binomial_distribution<IntType>::min"
 ---
 
 std::binomial_distribution&lt;IntType&gt;::min - std::binomial_distribution&lt;IntType&gt;::min
@@ -27,5 +28,5 @@ Constant.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the maximum potentially generated value 
+&nbsp;&nbsp;&nbsp;&nbsp;returns the maximum potentially generated value 
 max <i>(public member function)</i> 

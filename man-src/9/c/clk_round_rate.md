@@ -13,8 +13,7 @@ description: "clk_round_rate – adjust a rate to the exact rate a clock can pro
 <h2>Arguments</h2>
 <p><i>clk</i></p>
 <dl>
-<dd>
-</dd><dd>clock source</dd></dl>
+<dd>clock source</dd></dl>
 <p> <i>rate</i></p>
 <dl>
 <dd>desired clock rate in Hz</dd></dl>

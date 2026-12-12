@@ -5,6 +5,7 @@ name: "geta"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-geta/"
+description: "getr, getg, getb, geta – Extract a color component from the current pixel format. Allegro game programming library."
 ---
 
 <p> getr, getg, getb, geta &#8211; Extract a color component from the current pixel format. Allegro game programming library.  </p>

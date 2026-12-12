@@ -18,8 +18,7 @@ description: "kfind – file find utility for KDE"
 <h2>OPTIONS</h2>
 <p> <code>searchpath</code></p>
 <dl>
-<dt>
-</dt><dd> You may optionally supply a colon separated path to prefill the dialog. You might use this ability to set up different icons on your panel or desktop to quickly run searches in different locations.</dd></dl>
+<dd> You may optionally supply a colon separated path to prefill the dialog. You might use this ability to set up different icons on your panel or desktop to quickly run searches in different locations.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> More detailed user documentation is available from m[blue]<code>help:/kfind</code>m[] (either enter this URL into Konqueror, or run <code>khelpcenter</code><i>help:/kfind</i>).</p>
 <h2>AUTHORS</h2>
@@ -28,5 +27,4 @@ description: "kfind – file find utility for KDE"
 <h2>AUTHOR</h2>
 <p> <code>Lauri Watts</code> &lt;lauri [at] kde.org&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>

@@ -17,52 +17,44 @@ description: "opaxlattopology Generates a topology XML file of a cluster using t
 <dd>Output detail level. Default = 0. Levels are additive. </dd>
 <dd>By default, the top level is always produced. Switch, rack, and rack group topology files can be added to the output by choosing the appropriate level. If the output at the group or rack level is specified, then group or rack names must be provided in the spreadsheet. Detailed output can be specified in any combination. A directory for each topology XML file is created hierarchically, with group directories (if specified) at the highest level, followed by rack and switch directories (if specified).</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>1 Intel(R) Omni-Path Edge Switch 100 Series topology files. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>2 Rack topology files. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>4 Rack group topology files. </dd>
 </dl>
 </dl>
 <dt>-v <i>level</i></dt>
 <dd>Verbose level. Range = 0 &#8211; 8. Default = 2. </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0 No output. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>1 Progress output. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>2 Reserved. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>4 Time stamps. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>8 Reserved. </dd>
 </dl>
 </dl>

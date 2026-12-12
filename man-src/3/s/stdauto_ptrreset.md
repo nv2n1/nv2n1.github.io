@@ -4,6 +4,7 @@ name: "stdauto_ptrreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdauto_ptrreset/"
+description: "std::auto_ptr<T>::reset - std::auto_ptr<T>::reset"
 ---
 
 std::auto_ptr&lt;T&gt;::reset - std::auto_ptr&lt;T&gt;::reset
@@ -24,5 +25,5 @@ p - a pointer to an object to manage
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;releases ownership of the managed object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;releases ownership of the managed object 
 release <i>(public member function)</i> 

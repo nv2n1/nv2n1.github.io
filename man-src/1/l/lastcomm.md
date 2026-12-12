@@ -23,52 +23,50 @@ description: "lastcomm – print out information about previously executed comma
  </center> </p>
 <p> The order of the arguments is not important. </p>
 <p> For each entry the following information is printed:<br/>
-+&nbsp;<wbr>command name of the process<br/>
-+&nbsp;<wbr>flags, as recorded by the system accounting routines:<br/>
-&nbsp;<wbr>&nbsp;<wbr>S &#8212; command executed by super-user<br/>
-&nbsp;<wbr>&nbsp;<wbr>F &#8212; command executed after a fork but without a following exec<br/>
-&nbsp;<wbr>&nbsp;<wbr>C &#8212; command run in PDP-11 compatibility mode&nbsp;<wbr>(VAX only)<br/>
-&nbsp;<wbr>&nbsp;<wbr>D &#8212; command terminated with the generation of a core file<br/>
-&nbsp;<wbr>&nbsp;<wbr>X &#8212; command was terminated with the signal SIGTERM<br/>
-+&nbsp;<wbr>the name of the user who ran the process<br/>
-+&nbsp;<wbr>time the process started</p>
++&nbsp;command name of the process<br/>
++&nbsp;flags, as recorded by the system accounting routines:<br/>
+&nbsp;&nbsp;S &#8212; command executed by super-user<br/>
+&nbsp;&nbsp;F &#8212; command executed after a fork but without a following exec<br/>
+&nbsp;&nbsp;C &#8212; command run in PDP-11 compatibility mode&nbsp;(VAX only)<br/>
+&nbsp;&nbsp;D &#8212; command terminated with the generation of a core file<br/>
+&nbsp;&nbsp;X &#8212; command was terminated with the signal SIGTERM<br/>
++&nbsp;the name of the user who ran the process<br/>
++&nbsp;time the process started</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;strict-match</code></dt>
+<dt><code>--strict-match</code></dt>
 <dd> Print only entries that match *all* of the arguments on the command line.</dd>
-<dt><code>&#8211;print-controls </code></dt>
+<dt><code>--print-controls </code></dt>
 <dd> Print control characters.</dd>
-<dt><code>&#8211;user</code><i> name</i></dt>
+<dt><code>--user</code><i> name</i></dt>
 <dd> List records for user with <i>name.</i> This is useful if you&#8217;re trying to match a username that happens to be the same as a command (e.g., <i>ed</i> ).</dd>
-<dt><code>&#8211;command</code><i> name</i></dt>
+<dt><code>--command</code><i> name</i></dt>
 <dd> List records for command <i>name.</i></dd>
-<dt><code>&#8211;tty</code><i> name</i></dt>
+<dt><code>--tty</code><i> name</i></dt>
 <dd> List records for tty <i>name.</i></dd>
-<dt><code>&#8211;forwards</code></dt>
+<dt><code>--forwards</code></dt>
 <dd> Read file forwards instead of backwards. This avoids trying to seek on the file and can be used to read from a pipe. This must be specified prior to any <code>-f</code> arguments.</dd>
-<dt><code>-f</code><i> filename, </i><code>&#8211;file</code><i> filename</i></dt>
-<dd> Read from the file <i>filename </i> instead of <i>acct.</i> A filename of &quot;-&quot; will result in reading from stdin. This must either be the first <code>-f</code> option, or <code>&#8211;forwards</code> must precede all <code>-f</code> options.</dd>
-<dt><code>&#8211;ahz</code><i> hz</i></dt>
+<dt><code>-f</code><i> filename, </i><code>--file</code><i> filename</i></dt>
+<dd> Read from the file <i>filename </i> instead of <i>acct.</i> A filename of &quot;-&quot; will result in reading from stdin. This must either be the first <code>-f</code> option, or <code>--forwards</code> must precede all <code>-f</code> options.</dd>
+<dt><code>--ahz</code><i> hz</i></dt>
 <dd> Use this flag to tell the program what <code>AHZ</code> should be (in hertz). This option is useful if you are trying to view an <i>acct</i> file created on another machine which has the same byte order and file format as your current machine, but has a different value for <code>AHZ.</code></dd>
-<dt><code>-p, &#8211;show-paging</code></dt>
+<dt><code>-p, --show-paging</code></dt>
 <dd> Print paging statistics.</dd>
-<dt><code>&#8211;pid</code></dt>
+<dt><code>--pid</code></dt>
 <dd> Show PID and PPID of the process if acct version 3 format is supported by kernel.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Print verbose internal information.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Print the version number of <code>lastcomm.</code></dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Prints the usage string and default locations of system files to standard output and exits. </dd>
 </dl>
 <h2>FILES</h2>
 <p> <i>acct</i></p>
 <dl>
-<dt>
-</dt><dd> The system wide process accounting file. See <code><a href="/docs/linux/man/5-acct/">acct</a></code>(5) (or <code>pacct</code>(5)) for further details. <i>/var/log/account</i></dd>
+<dd> The system wide process accounting file. See <code><a href="/docs/linux/man/5-acct/">acct</a></code>(5) (or <code>pacct</code>(5)) for further details. <i>/var/log/account</i></dd>
 <dl>
-<dt>
-</dt><dd> This directory contains pacct files which contain the binary process accounting data as written by the kernel.</dd></dl>
+<dd> This directory contains pacct files which contain the binary process accounting data as written by the kernel.</dd></dl>
 </dl>
 <h2>AUTHOR</h2>
 <p> The GNU accounting utilities were written by Noel Cragg &lt;noel [at] gnu.ai.mit.edu&gt;. The man page was adapted from the accounting texinfo page by Susan Kleinmann &lt;sgk [at] sgk.tiac.net&gt;.</p>

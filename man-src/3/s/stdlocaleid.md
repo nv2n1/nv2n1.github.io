@@ -4,6 +4,7 @@ name: "stdlocaleid"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlocaleid/"
+description: "std::locale::id - std::locale::id"
 ---
 
 std::locale::id - std::locale::id
@@ -17,9 +18,9 @@ Facets with the same id belong to the same facet category and replace each other
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a new id 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a new id 
 constructor <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copy assignment operator is deleted 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copy assignment operator is deleted 
 operator= <i>(public member function)</i>
 
 <h2>Example</h2>
@@ -46,9 +47,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;has_facet&lt;myfacet&gt;(myloc) returns true
+&nbsp;&nbsp;has_facet&lt;myfacet&gt;(myloc) returns true
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the base class for all facet categories: each facet of any category is derived from this type 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the base class for all facet categories: each facet of any category is derived from this type 
 facet <i>(class)</i> 

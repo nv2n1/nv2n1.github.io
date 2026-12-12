@@ -32,7 +32,7 @@ description: "Object Data Functions – Functions that retrieve and set data ass
 <pre> int *my_data;
  extern Evas_Object *obj;
  my_data = evas_object_data_del(obj, 'name_of_my_data');</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::data, evas_list_remove_list(), and _Evas_List::next. </p>
 <p> Referenced by evas_object_data_set().</p>
 <h3>EAPI void* evas_object_data_get (const <code>Evas_Object</code> * obj, const char * key)</h3>
@@ -51,7 +51,7 @@ description: "Object Data Functions – Functions that retrieve and set data ass
  my_data = evas_object_data_get(obj, 'name_of_my_data');
  if (my_data) printf('Data stored was %p, my_data);
  else printf('No data was stored on the object);</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::data, and _Evas_List::next.</p>
 <h3>EAPI void evas_object_data_set (<code>Evas_Object</code> * obj, const char * key, const void * data)</h3>
 <p>Set an attached data pointer to an object with a given string key. </p>
@@ -69,7 +69,7 @@ description: "Object Data Functions – Functions that retrieve and set data ass
  my_data = malloc(500);
  evas_object_data_set(obj, 'name_of_data', my_data);
  printf('The data that was attached was %p, evas_object_data_get(obj, 'name_of_data'));</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References evas_list_prepend(), and evas_object_data_del().</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for Evas from the source code.</p>

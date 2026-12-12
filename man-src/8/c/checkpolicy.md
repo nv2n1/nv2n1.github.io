@@ -14,25 +14,25 @@ description: "checkpolicy – SELinux policy compiler"
 <p>This manual page describes the <code>checkpolicy</code> command. <code>checkpolicy</code> is a program that checks and compiles a SELinux security policy configuration into a binary representation that can be loaded into the kernel. If no input file name is specified, checkpolicy will attempt to read from policy.conf or policy, depending on whether the -b flag is specified. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-b,&#8211;binary</code></dt>
+<dt><code>-b,--binary</code></dt>
 <dd>Read an existing binary policy file rather than a source policy.conf file.</dd>
-<dt><code>-C,&#8211;cil</code></dt>
+<dt><code>-C,--cil</code></dt>
 <dd>Write CIL policy file rather than binary policy file.</dd>
-<dt><code>-d,&#8211;debug</code></dt>
+<dt><code>-d,--debug</code></dt>
 <dd>Enter debug mode after loading the policy.</dd>
-<dt><code>-M,&#8211;mls</code></dt>
+<dt><code>-M,--mls</code></dt>
 <dd>Enable the MLS policy when checking and compiling the policy.</dd>
-<dt><code>-o,&#8211;output filename</code></dt>
+<dt><code>-o,--output filename</code></dt>
 <dd>Write a binary policy file to the specified filename.</dd>
 <dt><code>-c policyvers</code></dt>
 <dd>Specify the policy version, defaults to the latest.</dd>
-<dt><code>-t,&#8211;target</code></dt>
+<dt><code>-t,--target</code></dt>
 <dd>Specify the target platform (selinux or xen).</dd>
-<dt><code>-U,&#8211;handle-unknown &lt;action&gt;</code></dt>
+<dt><code>-U,--handle-unknown &lt;action&gt;</code></dt>
 <dd>Specify how the kernel should handle unknown classes or permissions (deny, allow or reject).</dd>
-<dt><code>-V,&#8211;version</code></dt>
+<dt><code>-V,--version</code></dt>
 <dd>Show version information.</dd>
-<dt><code>-h,&#8211;help</code></dt>
+<dt><code>-h,--help</code></dt>
 <dd>Show usage information. </dd>
 </dl>
 <h2>See Also</h2>

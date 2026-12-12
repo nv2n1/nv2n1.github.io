@@ -11,8 +11,7 @@ description: "semanage.conf – global configuration file for the SELinux Manage
 <h2>Description</h2>
 <p>The <code>semanage.conf</code> file is usually located under the directory /etc/selinux and it is used for run-time configuration of the behavior of the SELinux Management library. Each line should contain a configuration parameter followed by the equal sign (&quot;=&quot;) and then followed by the configuration value for that parameter. Anything after the &quot;#&quot; symbol is ignored similarly to empty lines. The following parameters are allowed:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>module-store </code></dt>
 <dd>Specify how the SELinux Management library should interact with the SELinux policy store. When set to &quot;direct&quot;, the SELinux Management library writes to the SELinux policy module store directly (this is the default setting). Otherwise a socket path or a server name can be used for the argument. If the argument begins with &quot;/&quot; (as in &quot;/foo/bar&quot;), it represents the path to a named socket that should be used to connect the policy management server. If the argument does not begin with a &quot;/&quot; (as in &quot;foo.com:4242&quot;), it should be interpreted as the name of a remote policy management server to be used through a TCP connection (default port is 4242 unless a different one is specified after the server name using the colon to separate the two fields).</dd>
 <dt><code>root</code></dt>
@@ -54,7 +53,7 @@ description: "semanage.conf – global configuration file for the SELinux Manage
 <h2>See Also</h2>
 <dl>
 <dt><a href="/docs/linux/man/8-semanage/">semanage</a>(8)</dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p>This manual page was written by Guido Trentalancia &lt;guido [at] trentalancia.com&gt;. </p>
 <p> The SELinux management library was written by Tresys Technology LLC and Red Hat Inc.</p>

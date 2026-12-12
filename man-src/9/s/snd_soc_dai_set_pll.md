@@ -4,6 +4,7 @@ name: "snd_soc_dai_set_pll"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_dai_set_pll/"
+description: "snd_soc_dai_set_pll - configure DAI PLL."
 ---
 
 snd_soc_dai_set_pll - configure DAI PLL.
@@ -15,7 +16,7 @@ snd_soc_dai_set_pll - configure DAI PLL.
 <h2>Arguments</h2>
 
 <i>dai</i>
-<dl><dd></dd><dd>DAI</dd></dl>
+<dl><dd>DAI</dd></dl>
  
 
  <i>pll_id</i>

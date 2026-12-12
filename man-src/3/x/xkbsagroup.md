@@ -14,8 +14,7 @@ description: "XkbSAGroup – Returns the group_XXX field of act converted to a s
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; act</i></dt>
-<dd>
-</dd><dd>action from which to extract group</dd></dl>
+<dd>action from which to extract group</dd></dl>
 <h2>Description</h2>
 <p><i>XkbSAGroup </i> returns the <i>group_XXX </i> field of <i>act </i> converted to a signed int.</p>
 <h2>Structure</h2>

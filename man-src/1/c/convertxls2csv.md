@@ -5,6 +5,7 @@ name: "convertxls2csv"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-convertxls2csv/"
+description: "xls2csv - A script that recodes a spreadsheet's charset and saves as CSV."
 ---
 
 xls2csv - A script that recodes a spreadsheet's charset and saves as CSV. 

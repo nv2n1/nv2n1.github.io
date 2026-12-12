@@ -4,6 +4,7 @@ name: "stdfeholdexcept"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfeholdexcept/"
+description: "std::feholdexcept - std::feholdexcept"
 ---
 
 std::feholdexcept - std::feholdexcept
@@ -26,11 +27,11 @@ envp - pointer to the object of type std::fenv_t where the floating-point enviro
 <h2>See also</h2>
 
 feupdateenv restores the floating-point environment and raises the previously raise exceptions 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
 fegetenv saves or restores the current floating point environment 
 fesetenv <i>(function)</i> 
 <i>(C++11)</i> 
 FE_DFL_ENV default floating-point environment 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(macro constant) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(macro constant) 
 <i>(C++11)</i> 

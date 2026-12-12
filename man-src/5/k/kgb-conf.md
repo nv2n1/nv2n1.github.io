@@ -9,7 +9,7 @@ description: "kgb.conf — KGB bot configuration file"
 
 <p>kgb.conf &#8212; KGB bot configuration file</p>
 <h2>Description</h2>
-<p><i>kgb.conf</i> is the main configuration file of the KGB bot. Its location is in <i>/etc/kgb-bot/</i> unless changed with the <code>&#8211;conf</code> command line option. See <i><a href="/docs/linux/man/1-kgb-bot/">kgb-bot</a></i>(1). </p>
+<p><i>kgb.conf</i> is the main configuration file of the KGB bot. Its location is in <i>/etc/kgb-bot/</i> unless changed with the <code>--conf</code> command line option. See <i><a href="/docs/linux/man/1-kgb-bot/">kgb-bot</a></i>(1). </p>
 <p> The file format is YAML. Elaborate example configuration is at the end of this document.</p>
 <h2>Settings</h2>
 <h3>soap</h3>
@@ -85,8 +85,7 @@ description: "kgb.conf — KGB bot configuration file"
 <dd>Changed path. Default: teal. </dd>
 <p> Depending on the action performed to the path, additional coloring is made:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>addition</dt>
 <dd>Used for added paths. Default: green.</dd>
 <dt>modification</dt>
@@ -99,7 +98,7 @@ description: "kgb.conf — KGB bot configuration file"
 <dd>Used for paths with changed properties (a Subversion concept), combined with other colors depending on the action &#8212; addition, modification or replacement. Default: underline.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>author</dt>
 <dd>Commit author. Default: green.</dd>
 <dt>branch</dt>
@@ -186,7 +185,7 @@ description: "kgb.conf — KGB bot configuration file"
 <h2>Author</h2>
 <dl>
 <dt>Damyan Ivanov dmn [at] debian.org</dt>
-<dd></dd></dl>
+</dl>
 <h2>COPYRIGHT &amp; LICENSE</h2>
 <p>Copyright (C) 2012, 2013 Damyan Ivanov </p>
 <p> This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. </p>

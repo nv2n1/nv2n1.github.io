@@ -13,8 +13,7 @@ description: "pci_iomap_range – create a virtual mapping cookie for a PCI BAR"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>PCI device that owns the BAR</dd></dl>
+<dd>PCI device that owns the BAR</dd></dl>
 <p> <i>bar</i></p>
 <dl>
 <dd>BAR number</dd></dl>

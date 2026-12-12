@@ -4,6 +4,7 @@ name: "rq_flush_dcache_pages"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rq_flush_dcache_pages/"
+description: "rq_flush_dcache_pages - Helper function to flush all pages in a request"
 ---
 
 rq_flush_dcache_pages - Helper function to flush all pages in a request
@@ -15,7 +16,7 @@ rq_flush_dcache_pages - Helper function to flush all pages in a request
 <h2>Arguments</h2>
 
 <i>rq</i>
-<dl><dd></dd><dd>the request to be flushed</dd></dl>
+<dl><dd>the request to be flushed</dd></dl>
 
 <h2>Description</h2>
 

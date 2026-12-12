@@ -4,6 +4,7 @@ name: "stdpoisson_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpoisson_distributionoperator/"
+description: "std::poisson_distribution<IntType>::operator() - std::poisson_distribution<IntType>::operator()"
 ---
 
 std::poisson_distribution&lt;IntType&gt;::operator() - std::poisson_distribution&lt;IntType&gt;::operator()

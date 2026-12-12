@@ -32,7 +32,7 @@ description: "beacon – transmit periodic messages on an AX.25 port."
 <p><code><a href="/docs/linux/man/4-ax25/">ax25</a></code>(4), <code><a href="/docs/linux/man/5-axports/">axports</a></code>(5).</p>
 <h2>Authors</h2>
 <pre>Alan Cox GW4PTS &lt;alan [at] cymru.net&gt;
-<br>
+<br/>
 Jonathan Naylor G4KLX &lt;g4klx [at] g4klx.demon.co.uk&gt;
-<br>
+<br/>
 David Brooke G6GZH &lt;db [at] fusk.demon.co.uk&gt;</pre>

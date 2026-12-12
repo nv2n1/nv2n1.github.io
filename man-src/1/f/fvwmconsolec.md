@@ -18,7 +18,7 @@ description: "FvwmConsoleC.pl – Command editor for fvwm command input interfac
 <h2>FUNCTIONS</h2>
 <p> Functions are bound to a key or key combination to be invoked. The followings are functions available and their default key bindings. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>bind</code></dt>
 <dd> <p> <i>Meta-k, Ctrl-x Ctrl-b</i> <br/>

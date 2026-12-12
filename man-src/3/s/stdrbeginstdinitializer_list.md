@@ -4,6 +4,7 @@ name: "stdrbeginstdinitializer_list"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrbeginstdinitializer_list/"
+description: "std::rbegin(std::initializer_list) - std::rbegin(std::initializer_list)"
 ---
 
 std::rbegin(std::initializer_list) - std::rbegin(std::initializer_list)
@@ -46,9 +47,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;4 
-&nbsp;<wbr>&nbsp;1 
-&nbsp;<wbr>&nbsp;3
+&nbsp;&nbsp;4 
+&nbsp;&nbsp;1 
+&nbsp;&nbsp;3
 
 <h2>See also</h2>
 

@@ -90,34 +90,34 @@ description: "sg3_utils – a package of utilities for sending SCSI commands"
 <p> If an option takes a numeric argument then that argument is assumed to be decimal unless otherwise indicated (e.g. with a leading &quot;0x&quot;, a trailing &quot;h&quot; or as noted in the usage message). </p>
 <p> Some options are used uniformly in most of the utilities in this package. Those options are listed below. Note that there are some exceptions.</p>
 <dl>
-<dt><code>-h</code>, <code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>-?</code>, <code>--help</code></dt>
 <dd>output the usage message then exit. In a few older utilities the &#8216;-h&#8217; option requests hexadecimal output. In these cases the &#8216;-?&#8217; option will output the usage message then exit.</dd>
-<dt><code>-H</code>, <code>&#8211;hex</code></dt>
+<dt><code>-H</code>, <code>--hex</code></dt>
 <dd>for SCSI commands that yield a non-trivial response, print out that response in ASCII hexadecimal.</dd>
-<dt><code>-m</code>, <code>&#8211;maxlen</code>=<i>LEN</i></dt>
+<dt><code>-m</code>, <code>--maxlen</code>=<i>LEN</i></dt>
 <dd>several important SCSI commands (e.g. INQUIRY and MODE SENSE) have response lengths that vary depending on many factors, only some of which these utilities take into account. The maximum response length is typically specified in the &#8216;allocation length&#8217; field of the cdb. In the absence of this option, several utilities use a default allocation length (sometimes recommended in the SCSI draft standards) or a &quot;double fetch&quot; strategy. See <a href="/docs/linux/man/8-sg_logs/">sg_logs</a>(8) for its description of a &quot;double fetch&quot; strategy. These techniques are imperfect and in the presence of faulty SCSI targets can cause problems (e.g. some USB mass storage devices freeze if they receive an INQUIRY allocation length other than 36). Also use of this option disables any &quot;double fetch&quot; strategy that may have otherwise been used.</dd>
-<dt><code>-r</code>, <code>&#8211;raw</code></dt>
+<dt><code>-r</code>, <code>--raw</code></dt>
 <dd>for SCSI commands that yield a non-trivial response, output that response in binary to stdout. If any error messages or warning are produced they are usually sent to stderr. Some utilities that consume data to send to the device along with the SCSI command, use this option to provide that data or indicate that it can be read from stdin.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase the level of verbosity, (i.e. debug output). Can be used multiple times to further increase verbosity. The additional output is usually sent to stderr.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print the version string and then exit. Each utility has its own version number and date of last code change.</dd></dl>
 <h2>Numeric Arguments</h2>
 <p>Many utilities have command line options that take numeric arguments. These numeric arguments can be large values (e.g. a logical block address (LBA) on a disk) and can be inconvenient to enter in the default decimal representation. So various other representations are permitted. </p>
 <p> Multiplicative suffixes are accepted. They are one, two or three letter strings appended directly after the number to which they apply: </p>
-<p>c C&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*1 </p>
-<p>w W&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*2 </p>
-<p>b B&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*512 </p>
-<p>k K KiB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*1024 </p>
-<p>KB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*1000 </p>
-<p>m M MiB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*1048576 </p>
-<p>MB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*1000000 </p>
-<p>g G GiB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*(2^30) </p>
-<p>GB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*(10^9) </p>
-<p>t T TiB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*(2^40) </p>
-<p>TB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*(10^12) </p>
-<p>p P PiB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*(2^50) </p>
-<p>PB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*(10^15) </p>
+<p>c C&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*1 </p>
+<p>w W&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*2 </p>
+<p>b B&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*512 </p>
+<p>k K KiB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*1024 </p>
+<p>KB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*1000 </p>
+<p>m M MiB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*1048576 </p>
+<p>MB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*1000000 </p>
+<p>g G GiB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*(2^30) </p>
+<p>GB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*(10^9) </p>
+<p>t T TiB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*(2^40) </p>
+<p>TB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*(10^12) </p>
+<p>p P PiB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*(2^50) </p>
+<p>PB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*(10^15) </p>
 <p> An example is &quot;2k&quot; for 2048. The large tera and peta suffixes are only available for numeric arguments that might require 64 bits to represent internally. </p>
 <p> A suffix of the form &quot;x&lt;n&gt;&quot; multiplies the leading number by &lt;n&gt;. An example is &quot;2&#215;33&quot; for &quot;66&quot;. The leading number cannot be &quot;0&quot; (zero) as that would be interpreted as a hexadecimal number (see below). </p>
 <p> These multiplicative suffixes are compatible with GNU&#8217;s dd command (since 2002) which claims compliance with SI and with IEC 60027-2. </p>

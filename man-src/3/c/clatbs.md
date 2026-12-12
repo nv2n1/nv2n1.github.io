@@ -18,8 +18,7 @@ description: "clatbs.f –"
 <p> <code>CLATBS</code> solves a triangular banded system of equations. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CLATBS solves one of the triangular systems
     A * x = s*b,  A**T * x = s*b,  or  A**H * x = s*b,
@@ -32,11 +31,10 @@ description: "clatbs.f –"
  is singular (A(j,j) = 0 for some j), then s is set to 0 and a
  non-trivial solution to A*x = 0 is returned.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>UPLO</i> </dd>
+<dd> <i>UPLO</i> </dd>
 <pre>
           UPLO is CHARACTER*1
           Specifies whether the matrix A is upper or lower triangular.
@@ -123,22 +121,19 @@ description: "clatbs.f –"
           = 0:  successful exit
           &lt; 0:  if INFO = -k, the k-th argument had an illegal value
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 A rough bound on x is computed;
 if that is less than overflow, CTBSV
@@ -191,7 +186,7 @@ if that is less than overflow, CTBSV
   and we can safely call CTBSV if 1/M(n) and 1/G(n) are both greater
   than max(underflow, 1/overflow).
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 243 of file clatbs.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

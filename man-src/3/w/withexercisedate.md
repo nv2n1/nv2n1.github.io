@@ -4,6 +4,7 @@ name: "withexercisedate"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-withexercisedate/"
+description: "QuantLib::MakeSwaption - helper class"
 ---
 
 QuantLib::MakeSwaption - helper class 

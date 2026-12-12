@@ -10,7 +10,7 @@ description: "isc-config.sh – Get information about the installed version of I
 <p>isc-config.sh &#8211; Get information about the installed version of ISC BIND </p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>isc-config.sh</code> [<code>&#8211;cflags</code>] [<code>&#8211;exec-prefix</code>] [<code>&#8211;libs</code>] [<code>&#8211;prefix</code>] [<code>&#8211;version</code>] [libraries&#8230;]</dt></dl>
+<dt> <code>isc-config.sh</code> [<code>--cflags</code>] [<code>--exec-prefix</code>] [<code>--libs</code>] [<code>--prefix</code>] [<code>--version</code>] [libraries&#8230;]</dt></dl>
 <h2>Description</h2>
 <p><code>isc-config.sh</code></p>
 <dd>prints information related to the installed version of ISC BIND, such as the compiler and linker flags required to compile and link programs that use ISC BIND libraries. </dd>

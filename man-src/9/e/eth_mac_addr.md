@@ -4,6 +4,7 @@ name: "eth_mac_addr"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-eth_mac_addr/"
+description: "eth_mac_addr - set new Ethernet hardware address"
 ---
 
 eth_mac_addr - set new Ethernet hardware address
@@ -15,7 +16,7 @@ eth_mac_addr - set new Ethernet hardware address
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
  
 
  <i>p</i>

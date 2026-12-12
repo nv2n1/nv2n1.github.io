@@ -38,7 +38,7 @@ description: "dtgsen.f –"
  the selected cluster and the eigenvalues outside the cluster, resp.,
  and norms of &quot;projections&quot; onto left and right eigenspaces w.r.t.
  the selected cluster in the (1,1)-block.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>IJOB</i> </dd>
@@ -138,7 +138,7 @@ description: "dtgsen.f –"
  spaces (deflating subspaces). 0 &lt;= M &lt;= N.</pre>
 <p><i>PL</i> </p>
 <pre> PL is DOUBLE PRECISION</pre>
-<p>&nbsp;<wbr><br/>
+<p>&nbsp;<br/>
  <i>PR</i> </p>
 <pre> PR is DOUBLE PRECISION
  If IJOB = 1, 4 or 5, PL, PR are lower bounds on the
@@ -189,7 +189,7 @@ description: "dtgsen.f –"
  Schur form; the problem is very ill-conditioned.
  (A, B) may have been partially reordered.
  If requested, 0 is returned in DIF(*), PL and PR.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -273,7 +273,7 @@ description: "dtgsen.f –"
  based estimate DIF is not wanted (see DLATDF), then the parameter
  IDIFJB (see below) should be changed from 3 to 4 (routine DLATDF
  (IJOB = 2 will be used)). See DTGSYL for more details.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl COMPACT>
 <dd>Bo Kagstrom and Peter Poromaa, Department of Computing Science, Umea University, S-901 87 Umea, Sweden.</dd></dl>
@@ -297,7 +297,7 @@ description: "dtgsen.f –"
  Sweden, December 1993, Revised April 1994, Also as LAPACK Working
  Note 75. To appear in ACM Trans. on Math. Software, Vol 22, No 1,
  1996.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 451 of file dtgsen.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

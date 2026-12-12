@@ -35,8 +35,7 @@ description: "apgd – server that generates several random passwords"
 <dt><code>-M mode</code></dt>
 <dd>Use symbolsets specified with <code>mode</code> for password generation. <code>mode</code> is a text string consisting of characters <code>S</code>, <code>s</code>, <code>N</code>, <code>n</code>, <code>C</code>, <code>c</code>, <code>L</code>, <code>l</code>. Where:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>S</code></dt>
 <dd>generator <code>must</code> use special symbol set for every generated password.</dd>
 <dt><code>s</code></dt>

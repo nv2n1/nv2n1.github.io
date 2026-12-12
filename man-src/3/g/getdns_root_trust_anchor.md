@@ -20,7 +20,7 @@ description: "getdns_root_trust_anchor — return the getdns list of default roo
 <dl>
 <dt> <i>utc_date_of_anchor</i></dt>
 <dd>time the trust anchors were obtained in epoch seconds (on success) </dd>
-<dt></dt></dl>
+</dl>
 <h2>RETURN VALUES</h2>
 <dd>Returns the default list of trust anchor records used by the library to validate DNSSEC or NULL if no default trust anchors are available. </dd>
 <h2>EXAMPLES</h2>

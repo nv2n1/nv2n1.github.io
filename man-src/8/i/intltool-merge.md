@@ -16,57 +16,45 @@ description: "intltool-merge – merge translated strings into various types of 
 <h3>Mode of operation</h3>
 <dl>
 <dt><code>-b</code></dt>
-<dd>
-</dd><dt><code>&#8211;ba-style</code></dt>
+<dt><code>--ba-style</code></dt>
 <dd>Merge files in bonobo-activation style, which is used for bonobo servers.</dd>
 <dt><code>-d</code></dt>
-<dd>
-</dd><dt><code>&#8211;desktop-style</code></dt>
+<dt><code>--desktop-style</code></dt>
 <dd>Merge files in desktop style, which is similar to the Windows .ini file format.</dd>
 <dt><code>-k</code></dt>
-<dd>
-</dd><dt><code>&#8211;keys-style</code></dt>
+<dt><code>--keys-style</code></dt>
 <dd>Merge files in keys style, which is used for metadata.</dd>
 <dt><code>-o</code></dt>
-<dd>
-</dd><dt><code>&#8211;oaf-style</code></dt>
-<dd>(OBSOLETE) Same as <code>-b</code>/<code>&#8211;ba-style</code>.</dd>
+<dt><code>--oaf-style</code></dt>
+<dd>(OBSOLETE) Same as <code>-b</code>/<code>--ba-style</code>.</dd>
 <dt><code>-r</code></dt>
-<dd>
-</dd><dt><code>&#8211;rfc822deb-style</code></dt>
+<dt><code>--rfc822deb-style</code></dt>
 <dd>Merge files in RFC 822 style, which is usually used in Debian configuration files.</dd>
-<dt><code>&#8211;quoted-style</code></dt>
+<dt><code>--quoted-style</code></dt>
 <dd>Merge files in quoted string style, which just translates any strings within &quot;&quot;.</dd>
 <dt><code>-x</code></dt>
-<dd>
-</dd><dt><code>&#8211;xml-style</code></dt>
+<dt><code>--xml-style</code></dt>
 <dd>Merge files in standard XML style, both as attributes and as raw pcdata. </dd>
 </dl>
 <h3>Other options</h3>
 <dl>
 <dt><code>-u</code></dt>
-<dd>
-</dd><dt><code>&#8211;utf8</code></dt>
+<dt><code>--utf8</code></dt>
 <dd>Convert all strings to UTF-8 before merging.</dd>
 <dt><code>-p</code></dt>
-<dd>
-</dd><dt><code>&#8211;pass-through</code></dt>
+<dt><code>--pass-through</code></dt>
 <dd>Use strings as is in .po files without conversion (STRONGLY unrecommended with -x).</dd>
 <dt><code>-c</code></dt>
-<dd>
-</dd><dt><code>&#8211;cache</code></dt>
+<dt><code>--cache</code></dt>
 <dd>(TBD)</dd>
 <dt><code>-q</code></dt>
-<dd>
-</dd><dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd>Be quiet while running.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Show version information.</dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Show usage and basic help information. </dd>
 </dl>
 <h2>Files</h2>

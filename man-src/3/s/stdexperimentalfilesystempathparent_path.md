@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystempathparent_path"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystempathparent_path/"
+description: "std::experimental::filesystem::path::parent_path - std::experimental::filesystem::path::parent_path"
 ---
 
 std::experimental::filesystem::path::parent_path - std::experimental::filesystem::path::parent_path
@@ -41,9 +42,9 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;The parent path of &quot;/var/tmp/example.txt&quot; is &quot;/var/tmp&quot; 
-&nbsp;<wbr>&nbsp;The parent path of &quot;/&quot; is &quot;&quot; 
-&nbsp;<wbr>&nbsp;The parent path of &quot;/var/tmp/.&quot; is &quot;/var/tmp&quot;
+&nbsp;&nbsp;The parent path of &quot;/var/tmp/example.txt&quot; is &quot;/var/tmp&quot; 
+&nbsp;&nbsp;The parent path of &quot;/&quot; is &quot;&quot; 
+&nbsp;&nbsp;The parent path of &quot;/var/tmp/.&quot; is &quot;/var/tmp&quot;
 
 <h2>See also</h2>
 

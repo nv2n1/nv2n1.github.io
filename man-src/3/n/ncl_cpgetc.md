@@ -4,6 +4,7 @@ name: "ncl_cpgetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpgetc/"
+description: "CPGETC - Retrieves the current value of an internal parameter of type CHARACTER."
 ---
 
 CPGETC - Retrieves the current value of an internal parameter of type CHARACTER. 

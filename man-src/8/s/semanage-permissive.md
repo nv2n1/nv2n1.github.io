@@ -7,7 +7,7 @@ url: "/docs/linux/man/8-semanage-permissive/"
 description: "semanage-permissive – SELinux Policy Management permissive mapping tool"
 ---
 
-<p><code>semanage-permissive &#8211; SELinux Policy Management permissive mapping tool</code></p>
+<p><code>semanage-permissive -- SELinux Policy Management permissive mapping tool</code></p>
 <h2>Synopsis</h2>
 <p><code>semanage permissive [-h] (-a | -d | -l) [-n] [-N] [-S STORE] [type]</code> </p>
 <h2>Description</h2>

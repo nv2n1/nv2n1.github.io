@@ -121,7 +121,7 @@ virt - ls[--options] domname directory virt - ls[--options] disk.img[disk.img...
 <p> With the <i>--uids</i> flag, these additional fields are displayed before the path: </p>
 <dl>
 <dt>uid</dt>
-<dd>  </dd>
+
 <dt>gid</dt>
 <dd> <p> The UID and GID of the owner of the file (displayed numerically). Note these only make sense in the context of a Unix-like guest. </p>
  </dd></dl>
@@ -161,24 +161,24 @@ virt - ls[--options] domname directory virt - ls[--options] disk.img[disk.img...
 <dd> <p> Display brief help. </p>
  </dd>
 <dt><code>-a</code> file</dt>
-<dd>  </dd>
+
 <dt><code>--add</code> file</dt>
 <dd> <p> Add <i>file</i> which should be a disk image from a virtual machine. If the virtual machine has multiple block devices, you must supply all of them with separate <i>-a</i> options. </p>
 <p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>--format=..</i> option. </p>
  </dd>
 <dt><code>-a </code><code>URI</code></dt>
-<dd>  </dd>
+
 <dt><code>--add </code><code>URI</code></dt>
 <dd> <p> Add a remote disk. See ``ADDING REMOTE STORAGE&#8217;&#8216; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1). </p>
  </dd>
 <dt><code>--checksum</code></dt>
-<dd>  </dd>
+
 <dt><code>--checksum=crc|md5|sha1|sha224|sha256|sha384|sha512</code></dt>
 <dd> <p> Display checksum over file contents for regular files. With no argument, this defaults to using <i>md5</i>. Using an argument, you can select the checksum type to use. </p>
 <p> This option only has effect in <i>-lR</i> output mode. See ``RECURSIVE LONG LISTING&#8217;&#8216; above. </p>
  </dd>
 <dt><code>-c</code>URI</dt>
-<dd>  </dd>
+
 <dt><code>--connect</code>URI</dt>
 <dd> <p> If using libvirt, connect to the given <i></i><i>URI</i><i></i>. If omitted, then we connect to the default libvirt hypervisor. </p>
 <p> If you specify guest block devices directly (<i>-a</i>), then libvirt is not used at all. </p>
@@ -187,7 +187,7 @@ virt - ls[--options] domname directory virt - ls[--options] disk.img[disk.img...
 <dd> <p> Write out the results in CSV format (comma-separated values). This format can be imported easily into databases and spreadsheets, but read ``NOTE ABOUT CSV FORMAT&#8217;&#8216; below. </p>
  </dd>
 <dt><code>-d</code> guest</dt>
-<dd>  </dd>
+
 <dt><code>--domain</code> guest</dt>
 <dd> <p> Add all the disks from the named libvirt guest. Domain UUIDs can be used instead of names. </p>
  </dd>
@@ -199,7 +199,7 @@ virt - ls[--options] domname directory virt - ls[--options] disk.img[disk.img...
 <p> This option only has effect in <i>-lR</i> output mode. See ``RECURSIVE LONG LISTING&#8217;&#8216; above. </p>
  </dd>
 <dt><code>--format=raw|qcow2|..</code></dt>
-<dd>  </dd>
+
 <dt><code>--format</code></dt>
 <dd> <p> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>--format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </p>
 <p> For example: </p>
@@ -212,7 +212,7 @@ virt - ls[--options] domname directory virt - ls[--options] disk.img[disk.img...
 <p> If you have untrusted raw-format guest disk images, you should use this option to specify the disk format. This avoids a possible security problem with malicious guests (CVE-2010-3851). </p>
  </dd>
 <dt><code>-h</code></dt>
-<dd>  </dd>
+
 <dt><code>--human-readable</code></dt>
 <dd> <p> Display file sizes in human-readable format. </p>
 <p> This option only has effect in <i>-lR</i> output mode. See ``RECURSIVE LONG LISTING&#8217;&#8216; above. </p>
@@ -221,7 +221,7 @@ virt - ls[--options] domname directory virt - ls[--options] disk.img[disk.img...
 <dd> <p> Read key or passphrase parameters from stdin. The default is to try to read passphrases from the user by opening <i>/dev/tty</i>. </p>
  </dd>
 <dt><code>-m dev[:mountpoint[:options[:fstype]]]</code></dt>
-<dd>  </dd>
+
 <dt><code>--mount dev[:mountpoint[:options[:fstype]]]</code></dt>
 <dd> <p> Mount the named partition or logical volume on the given mountpoint. </p>
 <p> If the mountpoint is omitted, it defaults to <i>/</i>. </p>
@@ -234,11 +234,11 @@ virt - ls[--options] domname directory virt - ls[--options] disk.img[disk.img...
 <p> The fourth part of the parameter is the filesystem driver to use, such as <code>&quot;ext3&quot;</code> or <code>&quot;ntfs&quot;</code>. This is rarely needed, but can be useful if multiple drivers are valid for a filesystem (eg: <code>&quot;ext2&quot;</code> and <code>&quot;ext3&quot;</code>), or if libguestfs misidentifies a filesystem. </p>
  </dd>
 <dt><code>-l</code></dt>
-<dd>  </dd>
+
 <dt><code>--long</code></dt>
-<dd>  </dd>
+
 <dt><code>-R</code></dt>
-<dd>  </dd>
+
 <dt><code>--recursive</code></dt>
 <dd> <p> Select the mode. With neither of these options, <code>&quot;virt-ls&quot;</code> produces a simple, flat list of the files in the named directory. See ``SIMPLE LISTING&#8217;&#8216;. </p>
 <p> <code>&quot;virt-ls -l&quot;</code> produces a ``long listing&#8217;&#8216;, which shows more detail. See ``LONG LISTING&#8217;&#8216;. </p>
@@ -267,12 +267,12 @@ virt - ls[--options] domname directory virt - ls[--options] disk.img[disk.img...
 <p> This option only has effect in <i>-lR</i> output mode. See ``RECURSIVE LONG LISTING&#8217;&#8216; above. </p>
  </dd>
 <dt><code>-v</code></dt>
-<dd>  </dd>
+
 <dt><code>--verbose</code></dt>
 <dd> <p> Enable verbose messages for debugging. </p>
  </dd>
 <dt><code>-V</code></dt>
-<dd>  </dd>
+
 <dt><code>--version</code></dt>
 <dd> <p> Display version number and exit. </p>
  </dd>

@@ -13,8 +13,7 @@ description: "sata_set_spd – set SATA spd according to spd limit"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>Link to set SATA spd for</dd></dl>
+<dd>Link to set SATA spd for</dd></dl>
 <h2>Description</h2>
 <p>Set SATA spd of <i>link</i> according to sata_spd_limit. </p>
 <p> LOCKING: Inherited from caller.</p>

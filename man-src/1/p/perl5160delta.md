@@ -1021,7 +1021,7 @@ used to print "il"
 <dd> <p> Simplified logic in <code>&quot;Perl_sv_magic()&quot;</code> introduces a small change of behavior for error cases involving unknown magic types. Previously, if <code>&quot;Perl_sv_magic()&quot;</code> was passed a magic type unknown to it, it would </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>1.</dt>
 <dd> <p> Croak ``Modification of a read-only value attempted&#8217;&#8216; if read only </p>
@@ -1330,7 +1330,7 @@ used to print "il"
 <p> There were various cases where these could get out of synch, resulting in inconsistent or erratic behavior in edge cases (every mention of <code>&quot;-T&quot;</code> applies to <code>&quot;-B&quot;</code> as well): </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <code>&quot;-T </code>HANDLE <code>&quot;</code>, even though it does a <code>&quot;stat&quot;</code>, was not resetting the last stat type, so an <code>&quot;lstat _&quot;</code> following it would merrily return the wrong results. Also, it was not setting the success status. </p>
@@ -1639,7 +1639,7 @@ used to print "il"
 <dd> <p> Various cases in which FETCH was being ignored or called too many times have been fixed: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <code>&quot;PerlIO::get_layers&quot;</code> [perl #97956] </p>
@@ -1691,7 +1691,7 @@ used to print "il"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> <code>&quot;caller&quot;</code> sets <code>@DB::args</code> to the subroutine arguments when called from the DB package. It used to crash when doing so if <code>@DB::args</code> happened to be tied. Now it croaks instead. </p>
  </dd>
@@ -1954,7 +1954,7 @@ used to print "il"
 <dd> <p> The following CPAN modules have test failures with perl 5.16. Patches have been submitted for all of these, so hopefully there will be new releases soon: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Date::Pcalc version 6.1 </p>
@@ -1968,7 +1968,7 @@ used to print "il"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>Acknowledgements</h2>
 <p> Perl 5.16.0 represents approximately 12 months of development since Perl 5.14.0 and contains approximately 590,000 lines of changes across 2,500 files from 139 authors. </p>

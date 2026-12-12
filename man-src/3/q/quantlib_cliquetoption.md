@@ -24,8 +24,7 @@ description: "QuantLib::CliquetOption – cliquet (Ratchet) option"
 <p> A cliquet option, also known as Ratchet option, is a series of forward-starting (a.k.a. deferred strike) options where the strike for each forward start option is set equal to a fixed percentage of the spot price at the beginning of each period. </p>
 <p> <code>Possible enhancements</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>add local/global caps/floors</dd>
 <dt>*</dt>

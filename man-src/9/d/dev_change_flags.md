@@ -4,6 +4,7 @@ name: "dev_change_flags"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_change_flags/"
+description: "dev_change_flags - change device settings"
 ---
 
 dev_change_flags - change device settings
@@ -15,7 +16,7 @@ dev_change_flags - change device settings
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
  
 
  <i>flags</i>

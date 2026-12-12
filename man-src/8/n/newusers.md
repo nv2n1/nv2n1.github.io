@@ -51,17 +51,17 @@ description: "newusers – update and create new users in batch"
 <p> This command is intended to be used in a large system environment where many accounts are updated at a single time.</p>
 <h2>Options</h2>
 <p>The options which apply to the <code>newusers</code> command are: </p>
-<p> <code>&#8211;badname</code>&nbsp;</p>
+<p> <code>--badname</code>&nbsp;</p>
 <dl>
 <dd>Allow names that do not conform to standards.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help message and exit.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;system</code></p>
+<p> <code>-r</code>, <code>--system</code></p>
 <dl>
 <dd>Create a system account. </dd>
 <p> System users will be created with no aging information in /etc/shadow, and their numeric identifiers are chosen in the <code>SYS_UID_MIN</code>&#8211;<code>SYS_UID_MAX</code> range, defined in login.defs, instead of <code>UID_MIN</code>&#8211;<code>UID_MAX</code> (and their <code>GID</code> counterparts for the creation of groups).</dl>
-<p> <code>-R</code>, <code>&#8211;root</code>&nbsp;<i>CHROOT_DIR</i></p>
+<p> <code>-R</code>, <code>--root</code>&nbsp;<i>CHROOT_DIR</i></p>
 <dl>
 <dd>Apply changes in the <i>CHROOT_DIR</i> directory and use the configuration files from the <i>CHROOT_DIR</i> directory.</dd></dl>
 <h2>Caveats</h2>

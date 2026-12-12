@@ -12,10 +12,8 @@ description: "javac – Java programming language compiler"
 <pre><code>javac</code> [ options ] [ sourcefiles ] [ @argfiles ]</pre>
 <p>Arguments may be in any order. </p>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>options</dt>
 <dd>Command-line options.</dd>
 <dt>sourcefiles</dt>
@@ -28,8 +26,7 @@ description: "javac – Java programming language compiler"
 <p>The <code>javac</code> tool reads class and interface definitions, written in the Java programming language, and compiles them into bytecode class files. </p>
 <p> There are two ways to pass source code filenames to <code>javac</code>: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>For a small number of source files, simply list the file names on the command line.</dd>
 <dt>o</dt>
@@ -47,8 +44,7 @@ description: "javac – Java programming language compiler"
 <p> You can specify different bootstrap or extension classes with the <code>-bootclasspath</code> and <code>-extdirs</code> options; see Cross-Compilation Options below. </p>
 <p> A successful type search may produce a class file, a source file, or both. Here is how <code>javac</code> handles each situation: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd><i>Search produces a class file but no source file:</i> <code>javac</code> uses the class file.</dd>
 <dt>o</dt>
@@ -56,15 +52,13 @@ description: "javac – Java programming language compiler"
 <dt>o</dt>
 <dd><i>Search produces both a source file and a class file:</i> <code>javac</code> determines whether the class file is out of date. If the class file is out of date, <code>javac</code> recompiles the source file and uses the updated class file. Otherwise, <code>javac</code> just uses the class file.</dd></dl>
 <p> <code>javac</code> considers a class file out of date only if it is older than the source file.</dl>
-<p> <code>Note:</code> &nbsp;<wbr> <code>javac</code> can silently compile source files not mentioned on the command line. Use the <code>-verbose</code> option to trace automatic compilation. </p>
+<p> <code>Note:</code> &nbsp; <code>javac</code> can silently compile source files not mentioned on the command line. Use the <code>-verbose</code> option to trace automatic compilation. </p>
 <h2>Options</h2>
 <p>The compiler has a set of standard options that are supported on the current development environment and will be supported in future releases. An additional set of non-standard options are specific to the current virtual machine and compiler implementations and are subject to change in the future. Non-standard options begin with <code>-X</code>. </p>
 <h3>Standard Options</h3>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>-classpath classpath</dt>
 <dd>Set the user class path, overriding the user class path in the <code>CLASSPATH</code> environment variable. If neither <code>CLASSPATH</code> or <code>-classpath</code> is specified, the user class path consists of the current directory. See Setting the Class Path for more details.</dd></dl>
 <p> If the <code>-sourcepath</code> option is not specified, the user class path is searched for both source files and class files. </p>
@@ -78,7 +72,7 @@ description: "javac – Java programming language compiler"
 <dt>-d directory</dt>
 <dd>Set the destination directory for class files. The destination directory must already exist; javac will not create the destination directory. If a class is part of a package, <code>javac</code> puts the class file in a subdirectory reflecting the package name, creating directories as needed. For example, if you specify <code>-d /home/myclasses</code> and the class is called <i>com.mypackage.MyClass</i>, then the class file is called <i>/home/myclasses/com/mypackage/MyClass.class</i>.</dd></dl>
 <p> If <code>-d</code> is not specified, <code>javac</code> puts the class file in the same directory as the source file. </p>
-<p> <code>Note:</code> &nbsp;<wbr> The directory specified by <code>-d</code> is not automatically added to your user class path.</p>
+<p> <code>Note:</code> &nbsp; The directory specified by <code>-d</code> is not automatically added to your user class path.</p>
 <dl>
 <dt>-deprecation</dt>
 <dd>Show a description of each use or override of a deprecated member or class. Without <code>-deprecation</code>, <code>javac</code> shows the names of source files that use or override deprecated members or classes. <code>-deprecation</code> is shorthand for <code>-Xlint:deprecation</code>.</dd>
@@ -91,8 +85,7 @@ description: "javac – Java programming language compiler"
 <dt>-g:{keyword list}</dt>
 <dd>Generate only some kinds of debugging information, specified by a comma separated list of keywords. Valid keywords are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>source</dt>
 <dd>Source file debugging information</dd>
 <dt>lines</dt>
@@ -108,8 +101,7 @@ description: "javac – Java programming language compiler"
 <dt>-source release</dt>
 <dd>Specifies the version of source code accepted. The following values for <i>release</i> are allowed:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.3</dt>
 <dd>The compiler does <i>not</i> support assertions, generics, or other language features introduced after JDK 1.3.</dd>
 <dt>1.4</dt>
@@ -122,7 +114,7 @@ description: "javac – Java programming language compiler"
 <p> <code>Note:</code> No language changes were introduced in JDK 6, so the values <code>1.6</code> and <code>6</code> are not valid.</p>
 <dt>-sourcepath sourcepath</dt>
 <dd>Specify the source code path to search for class or interface definitions. As with the user class path, source path entries are separated by colons (<code>:</code>) and can be directories, JAR archives, or ZIP archives. If packages are used, the local path name within the directory or archive must reflect the package name.</dd></dl>
-<p> <code>Note:</code> &nbsp;<wbr> Classes found through the classpath are subject to automatic recompilation if their sources are found.</p>
+<p> <code>Note:</code> &nbsp; Classes found through the classpath are subject to automatic recompilation if their sources are found.</p>
 <dl>
 <dt>-verbose</dt>
 <dd>Verbose output. This includes information about each class loaded and each source file compiled.</dd>
@@ -134,14 +126,12 @@ description: "javac – Java programming language compiler"
 <dl>
 <dd>By default, classes are compiled against the bootstrap and extension classes of the platform that <code>javac</code> shipped with. But <code>javac</code> also supports <i>cross-compiling</i>, where classes are compiled against a bootstrap and extension classes of a different Java platform implementation. It is important to use <code>-bootclasspath</code> and <code>-extdirs</code> when cross-compiling; see Cross-Compilation Example below. </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>-target version</dt>
 <dd>Generate class files that target a specified version of the VM. Class files will run on the specified target and on later versions, but not on earlier versions of the VM. Valid targets are <code>1.1</code> <code>1.2</code> <code>1.3</code> <code>1.4</code> <code>1.5</code> (also <code>5</code>) and <code>1.6</code> (also <code>6</code>).</dd></dl>
 <p> The default for <code>-target</code> depends on the value of <code>-source</code>:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>If -source is <code>not specified</code>, the value of -target is <code>1.6</code></dd>
 <dt>o</dt>
@@ -158,10 +148,8 @@ description: "javac – Java programming language compiler"
 </dl>
 <h3>Non-Standard Options</h3>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>-Xbootclasspath/p:path</dt>
 <dd>Prepend to the bootstrap class path.</dd>
 <dt>-Xbootclasspath/a:path</dt>
@@ -205,13 +193,11 @@ case 2:
 </dl>
 <h3>The -J Option</h3>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>-Joption</dt>
 <dd>Pass <i>option</i> to the <code>java</code> launcher called by <code>javac</code>. For example, <code>-J-Xms48m</code> sets the startup memory to 48 megabytes. Although it does not begin with <code>-X</code>, it is not a `standard option&#8217; of <code>javac</code>. It is a common convention for <code>-J</code> to pass options to the underlying VM executing applications written in Java.</dd></dl>
-<p> <code>Note:</code> &nbsp;<wbr> <code>CLASSPATH</code>, <code>-classpath</code>, <code>-bootclasspath</code>, and <code>-extdirs</code> do <i>not</i> specify the classes used to run <code>javac</code>. Fiddling with the implementation of the compiler in this way is usually pointless and always risky. If you do need to do this, use the <code>-J</code> option to pass through options to the underlying <code>java</code> launcher.</dl>
+<p> <code>Note:</code> &nbsp; <code>CLASSPATH</code>, <code>-classpath</code>, <code>-bootclasspath</code>, and <code>-extdirs</code> do <i>not</i> specify the classes used to run <code>javac</code>. Fiddling with the implementation of the compiler in this way is usually pointless and always risky. If you do need to do this, use the <code>-J</code> option to pass through options to the underlying <code>java</code> launcher.</dl>
 </dl>
 <h2>Command Line Argument Files</h2>
 <p>To shorten or simplify the javac command line, you can specify one or more files that themselves contain arguments to the <i>javac</i> command (except <i>-J</i> options). This enables you to create javac commands of any length on any operating system. </p>

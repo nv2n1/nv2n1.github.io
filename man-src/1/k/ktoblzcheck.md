@@ -10,7 +10,7 @@ description: "ktoblzcheck – Check Account and BLZ (bank routing code)"
 
 <p> ktoblzcheck &#8211; Check Account and BLZ (bank routing code) </p>
 <h2>SYNOPSIS</h2>
-<p> <code>ktoblzcheck [&#8211;returncode] [&#8211;file=&lt;datafile&gt;] &lt;bank-id&gt; &lt;account-id&gt;</code> </p>
+<p> <code>ktoblzcheck [--returncode] [--file=&lt;datafile&gt;] &lt;bank-id&gt; &lt;account-id&gt;</code> </p>
 <h2>DESCRIPTION</h2>
 <p> This manual page documents briefly the <code>ktoblzcheck</code> application. </p>
 <p> <code>ktoblzcheck</code> is a program that will check a given account and blz for the bank being valid and the account being valid using some checksum calculations, if supported for that particular bank. The output is the clear-text name of the bank specified by &lt;bank-id&gt;, and whether the given &lt;account-id&gt; is a valid account number at this bank.</p>
@@ -20,9 +20,9 @@ description: "ktoblzcheck – Check Account and BLZ (bank routing code)"
 <dd> This is the Bankleitzahl (bank routing id), actually it is the account-id of that particular bank at the Deutsche Bundesbank.</dd>
 <dt><code>&lt;account-id&gt;</code></dt>
 <dd> This is the account number you wish to verify. If the checksum method of the bank specified by the &lt;bank-id&gt; is supported, you will get the account-id verified, i.e. if it is a valid account-id at that particular bank.</dd>
-<dt><code>&#8211;returncode</code></dt>
+<dt><code>--returncode</code></dt>
 <dd> If given, the result is returned via the returncode and no output on the terminal. The following returncodes are possible: 0: account and bank are ok 1: unknown, e.g. checksum not implemented or such 2: account and/or bank not ok 3: bank not found</dd>
-<dt><code>&#8211;file=&lt;datafile&gt;</code></dt>
+<dt><code>--file=&lt;datafile&gt;</code></dt>
 <dd> Specifies the file with the bankdata. This file can be obtained via the internet from the Deutsche Bundesbank on address </dd>
 <pre>
 <a rel="nofollow" href="http://www.bundesbank.de/zahlungsverkehr/zahlungsverkehr_bankleitzahlen_download.php">http://www.bundesbank.de/zahlungsverkehr/zahlungsverkehr_bankleitzahlen_download.php</a>

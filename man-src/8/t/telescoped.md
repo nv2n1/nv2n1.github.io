@@ -9,7 +9,7 @@ description: "telescoped – control the telescope, the server"
 
 <p>telescoped &#8211; control the telescope, the server</p>
 <h2>Synopsis</h2>
-<p>&nbsp;<wbr>telescoped&nbsp;<wbr>[options, values]</p>
+<p>&nbsp;telescoped&nbsp;[options, values]</p>
 <h2>Description</h2>
 <p>The options are as follows:</p>
 <dl>

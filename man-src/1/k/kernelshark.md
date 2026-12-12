@@ -17,16 +17,13 @@ description: "kernelshark – graphical reader for"
 <h2>OPTIONS</h2>
 <p> <code>-h</code></p>
 <dl>
-<dt>
-</dt><dd> Display the help text.</dd></dl>
+<dd> Display the help text.</dd></dl>
 <p> <code>-v</code></p>
 <dl>
-<dt>
-</dt><dd> Display the kernelshark version and exit.</dd></dl>
+<dd> Display the kernelshark version and exit.</dd></dl>
 <p> <code>-i</code> <i>input-file</i></p>
 <dl>
-<dt>
-</dt><dd> Read trace data from the file <i>input-file</i>. By default input is read from <i>trace.dat</i>.</dd></dl>
+<dd> Read trace data from the file <i>input-file</i>. By default input is read from <i>trace.dat</i>.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-trace-cmd/">trace-cmd</a>(1)</p>
 <h2>AUTHOR</h2>
@@ -40,6 +37,5 @@ description: "kernelshark – graphical reader for"
 <dt> 1.</dt>
 <dd> rostedt [at] goodmis.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:rostedt [at] goodmis.org</dd></dl>
+<dd> mailto:rostedt [at] goodmis.org</dd></dl>
 </dl>

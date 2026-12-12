@@ -4,6 +4,7 @@ name: "usb_reset_endpoint"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_reset_endpoint/"
+description: "usb_reset_endpoint - Reset an endpoint's state."
 ---
 
 usb_reset_endpoint - Reset an endpoint's state.
@@ -15,7 +16,7 @@ usb_reset_endpoint - Reset an endpoint's state.
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the device whose endpoint is to be reset</dd></dl>
+<dl><dd>the device whose endpoint is to be reset</dd></dl>
  
 
  <i>epaddr</i>

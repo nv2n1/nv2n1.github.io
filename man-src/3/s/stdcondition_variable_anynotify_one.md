@@ -4,6 +4,7 @@ name: "stdcondition_variable_anynotify_one"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcondition_variable_anynotify_one/"
+description: "std::condition_variable_any::notify_one - std::condition_variable_any::notify_one"
 ---
 
 std::condition_variable_any::notify_one - std::condition_variable_any::notify_one
@@ -72,12 +73,12 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Waiting... 
-&nbsp;<wbr>&nbsp;Notifying falsely... 
-&nbsp;<wbr>&nbsp;Notifying true change... 
-&nbsp;<wbr>&nbsp;...finished waiting. i == 1
+&nbsp;&nbsp;Waiting... 
+&nbsp;&nbsp;Notifying falsely... 
+&nbsp;&nbsp;Notifying true change... 
+&nbsp;&nbsp;...finished waiting. i == 1
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;notifies all waiting threads 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;notifies all waiting threads 
 notify_all <i>(public member function)</i> 

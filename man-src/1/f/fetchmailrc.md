@@ -112,7 +112,7 @@ description: "fetchmail – fetch mail from a POP, IMAP, ETRN, or ODMR-capable s
  Specify the protocol to use when communicating with the remote mailserver. If no protocol is specified, the default is AUTO. <code>proto</code> may be one of the following: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>AUTO</dt>
 <dd> <p> Tries IMAP, POP3, and POP2 (skipping any of these for which support has not been compiled in). </p>
@@ -220,7 +220,7 @@ description: "fetchmail – fetch mail from a POP, IMAP, ETRN, or ODMR-capable s
 <p> Only if this option and --ssl are both missing for a poll, there will be opportunistic TLS for POP3 and IMAP, where fetchmail will attempt to upgrade to TLSv1 or newer. </p>
 <p> Recognized values for --sslproto are given below. You should normally chose one of the auto-negotiating options, i. e. &#8216;<code>auto</code>&#8216; or one of the options ending in a plus (<code>+</code>) character. Note that depending on OpenSSL library version and configuration, some options cause run-time errors because the requested SSL or TLS versions are not supported by the particular installed OpenSSL library. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>&#8216;&#8216;</code>, the empty string</dt>
 <dd> <p> Disable STARTTLS. If --ssl is given for the same server, log an error and pretend that &#8216;<code>auto</code>&#8216; had been used instead. </p>

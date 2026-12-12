@@ -13,8 +13,7 @@ description: "check_short_pattern – [GENERIC] check if a pattern is in the buf
 <h2>Arguments</h2>
 <p><i>buf</i></p>
 <dl>
-<dd>
-</dd><dd>the buffer to search</dd></dl>
+<dd>the buffer to search</dd></dl>
 <p> <i>td</i></p>
 <dl>
 <dd>search pattern descriptor</dd></dl>

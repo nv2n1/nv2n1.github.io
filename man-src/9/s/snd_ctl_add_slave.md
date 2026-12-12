@@ -13,8 +13,7 @@ description: "snd_ctl_add_slave – Add a virtual slave control"
 <h2>Arguments</h2>
 <p><i>master</i></p>
 <dl>
-<dd>
-</dd><dd>vmaster element</dd></dl>
+<dd>vmaster element</dd></dl>
 <p> <i>slave</i></p>
 <dl>
 <dd>slave element to add</dd></dl>

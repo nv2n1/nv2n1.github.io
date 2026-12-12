@@ -13,11 +13,11 @@ description: "IBNODES – show InfiniBand nodes in topology"
 <h2>Description</h2>
 <p>ibnodes is a script which either walks the IB subnet topology or uses an already saved topology file and extracts the IB nodes (CAs and switches).</p>
 <h2>Options</h2>
-<p><code>-C, &#8211;Ca &lt;ca_name&gt;</code> use the specified ca_name. </p>
-<p> <code>-P, &#8211;Port &lt;ca_port&gt;</code> use the specified ca_port. </p>
-<p> <code>-t, &#8211;timeout &lt;timeout_ms&gt;</code> override the default timeout for the solicited mads. </p>
-<p> <code>-h, &#8211;help</code> show the usage message </p>
-<p> <code>&#8211;config, -z &lt;config_file&gt;</code> Specify alternate config file. Default: /etc/infiniband-diags/ibdiag.conf</p>
+<p><code>-C, --Ca &lt;ca_name&gt;</code> use the specified ca_name. </p>
+<p> <code>-P, --Port &lt;ca_port&gt;</code> use the specified ca_port. </p>
+<p> <code>-t, --timeout &lt;timeout_ms&gt;</code> override the default timeout for the solicited mads. </p>
+<p> <code>-h, --help</code> show the usage message </p>
+<p> <code>--config, -z &lt;config_file&gt;</code> Specify alternate config file. Default: /etc/infiniband-diags/ibdiag.conf</p>
 <h3>Local port Selection</h3>
 <p>Multiple port/Multiple CA support: when no IB device or port is specified (see the &quot;local umad parameters&quot; below), the libibumad library selects the port to use by the following criteria:</p>
 <dl>

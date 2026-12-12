@@ -10,21 +10,20 @@ description: "rmdir – remove empty directories"
 
 <p> rmdir &#8211; remove empty directories </p>
 <h2>SYNOPSIS</h2>
-<p> <code>rmdir</code> [<i>,OPTION/</i>]&#8230; <i>,DIRECTORY/</i>&#8230;</p>
+<p> <code>rmdir</code> [<i>OPTION</i>]&#8230; <i>DIRECTORY</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Remove the DIRECTORY(ies), if they are empty.</p>
 <dl>
-<dt> <code>&#8211;ignore-fail-on-non-empty</code></dt>
+<dt> <code>--ignore-fail-on-non-empty</code></dt>
 <dd>ignore each failure that is solely because a directory</dd>
-<dt>
-</dt><dd> is non-empty</dd>
-<dt><code>-p</code>, <code>&#8211;parents</code></dt>
+<dd> is non-empty</dd>
+<dt><code>-p</code>, <code>--parents</code></dt>
 <dd> remove DIRECTORY and its ancestors; e.g., &#8216;rmdir <code>-p</code> a/b/c&#8217; is similar to &#8216;rmdir a/b/c a/b a&#8217;</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> output a diagnostic for every directory processed</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by David MacKenzie.</p>

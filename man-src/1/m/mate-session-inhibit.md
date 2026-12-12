@@ -17,25 +17,20 @@ description: "mate-session-inhibit – inhibit mate-session functionality"
 <dd>can inhibit certain mate-session functionality while executing the given COMMAND. To achieve this, it calls the Inhibit() method of the mate-session D-Bus API and creates an inhibitor. The inhibitor is automatically removed when mate-session-inhibit exits. </dd>
 <p> A typical use case is to prevent the session from going idle (and thus locking the screen) while a movie player is running.</p>
 <h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> print help and exit</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> print help and exit</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> print version information and exit</dd></dl>
-<p> <code>&#8211;app-id</code> ID</p>
+<dd> print version information and exit</dd></dl>
+<p> <code>--app-id</code> ID</p>
 <dl>
-<dt>
-</dt><dd> The application id to use when calling the mate-session Inhibit() method. If this option is not specified, &quot;unknown&quot; is used.</dd></dl>
-<p> <code>&#8211;reason</code> REASON</p>
+<dd> The application id to use when calling the mate-session Inhibit() method. If this option is not specified, &quot;unknown&quot; is used.</dd></dl>
+<p> <code>--reason</code> REASON</p>
 <dl>
-<dt>
-</dt><dd> A human-readable reason to pass along when calling the mate-session Inhibit() method. If this option is not specified, &quot;not specified&quot; is used.</dd></dl>
-<p> <code>&#8211;inhibit</code> ARG</p>
+<dd> A human-readable reason to pass along when calling the mate-session Inhibit() method. If this option is not specified, &quot;not specified&quot; is used.</dd></dl>
+<p> <code>--inhibit</code> ARG</p>
 <dl>
-<dt>
-</dt><dd> ARG specifies the things to inhibit, as a colon-separated list. The possible values are logout, switch-user, suspend, idle, automount. If this option is used more than once, the values are combined. If this option is not specified, &quot;idle&quot; is assumed.</dd></dl>
+<dd> ARG specifies the things to inhibit, as a colon-separated list. The possible values are logout, switch-user, suspend, idle, automount. If this option is used more than once, the values are combined. If this option is not specified, &quot;idle&quot; is assumed.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-systemd-inhibit/">systemd-inhibit</a></code>(1) </p>

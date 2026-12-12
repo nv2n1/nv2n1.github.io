@@ -18,7 +18,7 @@ description: "voms-proxy-destroy – destroys a VOMS proxy"
 <p> <code>-h</code>, <code>-help</code> Displays usage </p>
 <p> <code>-v</code>, <code>-version</code> Displays version </p>
 <p> <code>-debug</code> Enables extra debug output </p>
-<p> <code>-q</code>, <code>&#8211;quiet</code> Quiet mode, minimal output </p>
+<p> <code>-q</code>, <code>--quiet</code> Quiet mode, minimal output </p>
 <p> <code>-f</code>, <code>-file</code> &lt;proxyfile&gt; The name of the file containing the proxy, in case it is in a non-standard place. </p>
 <p> <code>-dry</code> Doesn&#8217;t actually destroy the proxy. </p>
 <p> <code>-c</code>, <code>-conf</code> &lt;file&gt; Read options from file.</p>

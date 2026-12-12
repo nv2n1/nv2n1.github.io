@@ -5,6 +5,7 @@ name: "aa_setfont"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-aa_setfont/"
+description: "aa_setfont - set font specification to be used by rendering functions."
 ---
 
 aa_setfont - set font specification to be used by rendering functions.
@@ -15,9 +16,9 @@ aa_setfont - set font specification to be used by rendering functions.
 
  void aa_setfont 
  ( 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>aa_context *c,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>aa_context *c,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>const struct aa_font *font
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>const struct aa_font *font
  
  ); </b>
 

@@ -20,71 +20,71 @@ description: "partx – tell the kernel about the presence and numbering of on-d
 <p> This will see sda3 as a whole-disk rather than as a partition. </p>
 <p> <code>partx is not an fdisk program</code> &#8211; adding and removing partitions does not change the disk, it just tells the kernel about the presence and numbering of on-disk partitions.</p>
 <h2>Options</h2>
-<p><code>-a</code>, <code>&#8211;add</code></p>
+<p><code>-a</code>, <code>--add</code></p>
 <dl>
 <dd>Add the specified partitions, or read the disk and add all partitions.</dd></dl>
-<p> <code>-b</code>, <code>&#8211;bytes</code></p>
+<p> <code>-b</code>, <code>--bytes</code></p>
 <dl>
 <dd>Print the SIZE column in bytes rather than in human-readable format.</dd></dl>
-<p> <code>-d</code>, <code>&#8211;delete</code></p>
+<p> <code>-d</code>, <code>--delete</code></p>
 <dl>
-<dd>Delete the specified partitions or all partitions. It is not error to remove non-existing partitions, so this option is possible to use together with large <code>&#8211;nr</code> ranges without care about the current partitions set on the device.</dd></dl>
-<p> <code>-g</code>, <code>&#8211;noheadings</code></p>
+<dd>Delete the specified partitions or all partitions. It is not error to remove non-existing partitions, so this option is possible to use together with large <code>--nr</code> ranges without care about the current partitions set on the device.</dd></dl>
+<p> <code>-g</code>, <code>--noheadings</code></p>
 <dl>
-<dd>Do not print a header line with <code>&#8211;show</code> or <code>&#8211;raw</code>.</dd></dl>
-<p> <code>-l</code>, <code>&#8211;list</code></p>
+<dd>Do not print a header line with <code>--show</code> or <code>--raw</code>.</dd></dl>
+<p> <code>-l</code>, <code>--list</code></p>
 <dl>
-<dd>List the partitions. Note that all numbers are in 512-byte sectors. This output format is DEPRECATED in favour of <code>&#8211;show</code>. Do not use it in newly written scripts.</dd></dl>
-<p> <code>-n</code>, <code>&#8211;nr</code> <i>M</i><code>:</code><i>N</i></p>
+<dd>List the partitions. Note that all numbers are in 512-byte sectors. This output format is DEPRECATED in favour of <code>--show</code>. Do not use it in newly written scripts.</dd></dl>
+<p> <code>-n</code>, <code>--nr</code> <i>M</i><code>:</code><i>N</i></p>
 <dl>
-<dd>Specify the range of partitions. For backward compatibility also the format <i>M</i><code>&#8211;</code><i>N</i> is supported. The range may contain negative numbers, for example <code>&#8211;nr -1:-1</code> means the last partition, and <code>&#8211;nr -2:-1</code> means the last two partitions. Supported range specifications are: </dd>
+<dd>Specify the range of partitions. For backward compatibility also the format <i>M</i><code>--</code><i>N</i> is supported. The range may contain negative numbers, for example <code>--nr -1:-1</code> means the last partition, and <code>--nr -2:-1</code> means the last two partitions. Supported range specifications are: </dd>
 <p> <i>M</i></p>
 <dl>
-<dd>Specifies just one partition (e.g. <code>&#8211;nr 3</code>).</dd></dl>
+<dd>Specifies just one partition (e.g. <code>--nr 3</code>).</dd></dl>
 <p> <i>M</i><code>:</code></p>
 <dl>
-<dd>Specifies the lower limit only (e.g. <code>&#8211;nr 2:</code>).</dd></dl>
+<dd>Specifies the lower limit only (e.g. <code>--nr 2:</code>).</dd></dl>
 <p> <code>:</code><i>N</i></p>
 <dl>
-<dd>Specifies the upper limit only (e.g. <code>&#8211;nr :4</code>).</dd></dl>
+<dd>Specifies the upper limit only (e.g. <code>--nr :4</code>).</dd></dl>
 <p> <i>M</i><code>:</code><i>N</i></p>
 <dl>
-<dd>Specifies the lower and upper limits (e.g. <code>&#8211;nr 2:4</code>).</dd></dl>
+<dd>Specifies the lower and upper limits (e.g. <code>--nr 2:4</code>).</dd></dl>
 </dl>
-<p> <code>-o</code>, <code>&#8211;output</code> <i>list</i></p>
+<p> <code>-o</code>, <code>--output</code> <i>list</i></p>
 <dl>
-<dd>Define the output columns to use for <code>&#8211;show</code>, <code>&#8211;pairs</code> and <code>&#8211;raw</code> output. If no output arrangement is specified, then a default set is used. Use <code>&#8211;help</code> to get <i>list</i> of all supported columns. This option cannot be combined with the <code>&#8211;add</code>, <code>&#8211;delete</code>, <code>&#8211;update</code> or <code>&#8211;list</code> options.</dd></dl>
-<p> <code>&#8211;output-all</code></p>
+<dd>Define the output columns to use for <code>--show</code>, <code>--pairs</code> and <code>--raw</code> output. If no output arrangement is specified, then a default set is used. Use <code>--help</code> to get <i>list</i> of all supported columns. This option cannot be combined with the <code>--add</code>, <code>--delete</code>, <code>--update</code> or <code>--list</code> options.</dd></dl>
+<p> <code>--output-all</code></p>
 <dl>
 <dd>Output all available columns.</dd></dl>
-<p> <code>-P</code>, <code>&#8211;pairs</code></p>
+<p> <code>-P</code>, <code>--pairs</code></p>
 <dl>
 <dd>List the partitions using the KEY=&quot;value&quot; format.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;raw</code></p>
+<p> <code>-r</code>, <code>--raw</code></p>
 <dl>
 <dd>List the partitions using the raw output format.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;show</code></p>
+<p> <code>-s</code>, <code>--show</code></p>
 <dl>
-<dd>List the partitions. The output columns can be selected and rearranged with the <code>&#8211;output</code> option. All numbers (except SIZE) are in 512-byte sectors.</dd></dl>
-<p> <code>-t</code>, <code>&#8211;type</code> <i>type</i></p>
+<dd>List the partitions. The output columns can be selected and rearranged with the <code>--output</code> option. All numbers (except SIZE) are in 512-byte sectors.</dd></dl>
+<p> <code>-t</code>, <code>--type</code> <i>type</i></p>
 <dl>
 <dd>Specify the partition table type.</dd></dl>
-<p> <code>&#8211;list-types</code></p>
+<p> <code>--list-types</code></p>
 <dl>
 <dd>List supported partition types and exit.</dd></dl>
-<p> <code>-u</code>, <code>&#8211;update</code></p>
+<p> <code>-u</code>, <code>--update</code></p>
 <dl>
 <dd>Update the specified partitions.</dd></dl>
-<p> <code>-S</code>, <code>&#8211;sector-size</code> <i>size</i></p>
+<p> <code>-S</code>, <code>--sector-size</code> <i>size</i></p>
 <dl>
 <dd>Overwrite default sector size.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;verbose</code></p>
+<p> <code>-v</code>, <code>--verbose</code></p>
 <dl>
 <dd>Verbose mode.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
 <dd>Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help text and exit.</dd></dl>
 <h2>Environment</h2>

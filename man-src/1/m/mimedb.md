@@ -5,6 +5,7 @@ name: "mimedb"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mimedb/"
+description: "mimedb - lookup file information via the mime database Synopsis mimedb [OPTIONS] FILES... Description * FILES is a list of files to analyse * -t,..."
 ---
 
 mimedb - lookup file information via the mime database

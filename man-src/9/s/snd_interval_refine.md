@@ -4,6 +4,7 @@ name: "snd_interval_refine"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_interval_refine/"
+description: "snd_interval_refine - refine the interval value of configurator"
 ---
 
 snd_interval_refine - refine the interval value of configurator
@@ -15,7 +16,7 @@ snd_interval_refine - refine the interval value of configurator
 <h2>Arguments</h2>
 
 <i>i</i>
-<dl><dd></dd><dd>the interval value to refine</dd></dl>
+<dl><dd>the interval value to refine</dd></dl>
  
 
  <i>v</i>

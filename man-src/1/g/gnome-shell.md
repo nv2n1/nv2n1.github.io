@@ -15,70 +15,54 @@ description: "gnome-shell – Graphical shell for the GNOME desktop"
 <p> GNOME shell provides core user interface functions for the GNOME 3 desktop, like switching to windows and launching applications. GNOME shell takes advantage of the capabilities of modern graphics hardware and introduces innovative user interface concepts to provide a visually attractive and easy to use experience. </p>
 <p> gnome-shell is a required component of the GNOME desktop, i.e. it is listed in the RequiredComponents field of /usr/share/gnome-session/sessions/gnome.session. It is started in the window manager phase of the session.</p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;wayland</code></p>
+<p> <code>--wayland</code></p>
 <dl>
-<dt>
-</dt><dd> Run as a wayland compositor</dd></dl>
-<p> <code>&#8211;display-server</code></p>
+<dd> Run as a wayland compositor</dd></dl>
+<p> <code>--display-server</code></p>
 <dl>
-<dt>
-</dt><dd> Run as a full display server, rather than nested</dd></dl>
-<p> <code>&#8211;nested</code></p>
+<dd> Run as a full display server, rather than nested</dd></dl>
+<p> <code>--nested</code></p>
 <dl>
-<dt>
-</dt><dd> Run as a nested compositor</dd></dl>
-<p> <code>&#8211;no-x11</code></p>
+<dd> Run as a nested compositor</dd></dl>
+<p> <code>--no-x11</code></p>
 <dl>
-<dt>
-</dt><dd> Run wayland compositor without starting Xwayland</dd></dl>
-<p> <code>&#8211;x11</code></p>
+<dd> Run wayland compositor without starting Xwayland</dd></dl>
+<p> <code>--x11</code></p>
 <dl>
-<dt>
-</dt><dd> Run with X11 backend</dd></dl>
-<p> <code>&#8211;wayland-display</code>=<i>DISPLAY</i></p>
+<dd> Run with X11 backend</dd></dl>
+<p> <code>--wayland-display</code>=<i>DISPLAY</i></p>
 <dl>
-<dt>
-</dt><dd> Wayland display name to use</dd></dl>
-<p> <code>-d</code>, <code>&#8211;display</code>=<i>DISPLAY</i></p>
+<dd> Wayland display name to use</dd></dl>
+<p> <code>-d</code>, <code>--display</code>=<i>DISPLAY</i></p>
 <dl>
-<dt>
-</dt><dd> X display to use</dd></dl>
-<p> <code>-r</code>, <code>&#8211;replace</code></p>
+<dd> X display to use</dd></dl>
+<p> <code>-r</code>, <code>--replace</code></p>
 <dl>
-<dt>
-</dt><dd> Replace the running window manager</dd></dl>
-<p> <code>&#8211;sm-disable</code></p>
+<dd> Replace the running window manager</dd></dl>
+<p> <code>--sm-disable</code></p>
 <dl>
-<dt>
-</dt><dd> Disable connection to the session manager</dd></dl>
-<p> <code>&#8211;sm-client-id</code>=<i>ID</i></p>
+<dd> Disable connection to the session manager</dd></dl>
+<p> <code>--sm-client-id</code>=<i>ID</i></p>
 <dl>
-<dt>
-</dt><dd> Specify session management <i>ID</i></dd></dl>
-<p> <code>&#8211;sm-save-file</code>=<i>FILE</i></p>
+<dd> Specify session management <i>ID</i></dd></dl>
+<p> <code>--sm-save-file</code>=<i>FILE</i></p>
 <dl>
-<dt>
-</dt><dd> Initialize session from <i>FILE</i></dd></dl>
-<p> <code>&#8211;sync</code></p>
+<dd> Initialize session from <i>FILE</i></dd></dl>
+<p> <code>--sync</code></p>
 <dl>
-<dt>
-</dt><dd> Make X calls synchronous</dd></dl>
-<p> <code>&#8211;mode</code>=<i>MODE</i></p>
+<dd> Make X calls synchronous</dd></dl>
+<p> <code>--mode</code>=<i>MODE</i></p>
 <dl>
-<dt>
-</dt><dd> Use a specific mode, e.g. &quot;gdm&quot; for login screen</dd></dl>
-<p> <code>&#8211;list-modes</code></p>
+<dd> Use a specific mode, e.g. &quot;gdm&quot; for login screen</dd></dl>
+<p> <code>--list-modes</code></p>
 <dl>
-<dt>
-</dt><dd> List possible modes and exit</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> List possible modes and exit</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print version and exit</dd></dl>
-<p> <code>&#8211;help</code></p>
+<dd> Print version and exit</dd></dl>
+<p> <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Display help and exit</dd></dl>
+<dd> Display help and exit</dd></dl>
 <h2>FILES</h2>
 <p> /usr/share/gnome-session/sessions/gnome.session, /usr/share/applications/org.gnome.Shell.desktop.</p>
 <h2>BUGS</h2>

@@ -23,7 +23,7 @@ description: "vconfig – VLAN (802.1q) configuration program."
 <dd><code>set_egress_map [vlan-device] [skb-priority] [vlan-qos]</code> This flags that outbound packets with a particular skb-priority should be tagged with the particular vlan priority vlan-qos. The default vlan priority is 0.</dd>
 <dd><code>set_ingress_map [vlan-device] [skb-priority] [vlan-qos]</code> This flags that inbound packets with the particular vlan priority vlan-qos should be queued with a particular skb-priority. The default skb-priority is 0.</dd>
 <dd><code>set_name_type VLAN_PLUS_VID | VLAN_PLUS_VID_NO_PAD | DEV_PLUS_VID | DEV_PLUS_VID_NO_PAD</code> Sets the way vlan-device names are created. Use vconfig without arguments to see the different formats.</dd>
-<dd></dd></dl>
+</dl>
 <h2>Notes</h2>
 <p>VLAN will use Broadcom&#8217;s NICE interface when the network device supports it. This is necessary, since usually the hardware of these devices already removes the vlan tag from the ethernet packet. The set_flag option on vlan-devices created on such a physical network device will be ignored. Dumping the network-device will show only untagged(non-vlan) traffic, and dumping the vlan-devices will only show traffic intended for that vlan, without the tags.</p>
 <h2>Files</h2>

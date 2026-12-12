@@ -28,7 +28,7 @@ description: "zonec – NSD zone compiler version 3.2.4."
 <dt><code>-z</code><i> zonefile</i></dt>
 <dd>Reads all zone information from <i>zonefile</i>. If <i>zonefile</i> equals `-`, then all zone information is read from stdin, making constructs like:</dd></dl>
 <dl>
-<dd><code># cat zones* </code> | <code>./zonec -C -f nsd.db -o example.net -z &#8211;</code></dd></dl>
+<dd><code># cat zones* </code> | <code>./zonec -C -f nsd.db -o example.net -z --</code></dd></dl>
 <dl>
 <dd>possible. When reading zones from config file this option is ignored.</dd></dl>
 <dl>

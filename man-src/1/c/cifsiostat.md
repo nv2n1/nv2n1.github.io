@@ -10,7 +10,7 @@ description: "cifsiostat – Report CIFS statistics."
 
 <p> cifsiostat &#8211; Report CIFS statistics.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>cifsiostat [ -h ] [ -k | -m ] [ -t ] [ -V ] [ &#8211;dec={ 0 | 1 | 2 } ] [ &#8211;human ] [ &#8211;pretty ] [</code> <i>interval </i><code>[ </code><i>count </i><code>] ]</code> </p>
+<p> <code>cifsiostat [ -h ] [ -k | -m ] [ -t ] [ -V ] [ --dec={ 0 | 1 | 2 } ] [ --human ] [ --pretty ] [</code> <i>interval </i><code>[ </code><i>count </i><code>] ]</code> </p>
 <h2>DESCRIPTION</h2>
 <p> The <code>cifsiostat</code> command displays statistics about read and write operations on CIFS filesystems. </p>
 <p> The <i>interval</i> parameter specifies the amount of time in seconds between each report. The first report contains statistics for the time since system startup (boot). Each subsequent report contains statistics collected during the interval since the previous report. A report consists of a CIFS header row followed by a line of statistics for each CIFS filesystem that is mounted. The <i>count </i>parameter can be specified in conjunction with the <i>interval </i> parameter. If the <i>count </i>parameter is specified, the value of <i>count </i> determines the number of reports generated at <i>interval </i>seconds apart. If the <i>interval </i> parameter is specified without the <i>count </i>parameter, the <code>cifsiostat </code>command generates reports continuously. </p>
@@ -36,17 +36,17 @@ description: "cifsiostat – Report CIFS statistics."
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;dec={ 0 | 1 | 2 }</code></dt>
+<dt><code>--dec={ 0 | 1 | 2 }</code></dt>
 <dd> Specify the number of decimal places to use (0 to 2, default value is 2).</dd>
 <dt><code>-h</code></dt>
-<dd> This option is equivalent to specifying <code>&#8211;human &#8211;pretty</code>.</dd>
-<dt><code>&#8211;human</code></dt>
+<dd> This option is equivalent to specifying <code>--human --pretty</code>.</dd>
+<dt><code>--human</code></dt>
 <dd> Print sizes in human readable format (e.g. 1.0k, 1.2M, etc.) The units displayed with this option supersede any other default units (e.g. kilobytes, sectors&#8230;) associated with the metrics.</dd>
 <dt><code>-k</code></dt>
 <dd> Display statistics in kilobytes per second.</dd>
 <dt><code>-m</code></dt>
 <dd> Display statistics in megabytes per second.</dd>
-<dt><code>&#8211;pretty</code></dt>
+<dt><code>--pretty</code></dt>
 <dd> Make the CIFS report easier to read by a human.</dd>
 <dt><code>-t</code></dt>
 <dd> Print the time for each report displayed. The timestamp format may depend on the value of the <code>S_TIME_FORMAT </code>environment variable (see below).</dd>

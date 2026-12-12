@@ -19,7 +19,7 @@ description: "dsecnd_INT_CPU_TIME.f –"
 <dd>
 <pre> DSECND returns the user time for a process in seconds.
  This version gets the time from the INTERNAL function CPU_TIME.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

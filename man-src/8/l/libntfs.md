@@ -11,7 +11,7 @@ description: "libntfs – library for accessing and managing NTFS volumes"
 <h2>Overview</h2>
 <p><code>libntfs</code> is GPL licensed library for accessing and managing NTFS volumes. It is used by<code> ntfsprogs</code> and some other projects.</p>
 <h2>Accessing Encrypted Files</h2>
-<p>Programs that uses<code> libntfs</code> can transparently access encrypted files on NTFS volumes if<code> libntfs</code> was compiled with <code>&#8211;enable-crypto</code> option (it depends on<code> libgcrypt</code>,<code> GNU TLS</code> and <code>libconfig</code>) and user wrote configuration file. Configuration file should be placed in <code>/etc/libntfs/config</code> or <code>$(HOME)/.libntfs/config</code> and contain list of .PFX key files (see ntfsprogs-&lt;version&gt;/libntfs/config in ntfsprogs source tarball for sample configuration file). Key files can be created/exported using<code> cipher</code> tool under windows.</p>
+<p>Programs that uses<code> libntfs</code> can transparently access encrypted files on NTFS volumes if<code> libntfs</code> was compiled with <code>--enable-crypto</code> option (it depends on<code> libgcrypt</code>,<code> GNU TLS</code> and <code>libconfig</code>) and user wrote configuration file. Configuration file should be placed in <code>/etc/libntfs/config</code> or <code>$(HOME)/.libntfs/config</code> and contain list of .PFX key files (see ntfsprogs-&lt;version&gt;/libntfs/config in ntfsprogs source tarball for sample configuration file). Key files can be created/exported using<code> cipher</code> tool under windows.</p>
 <h2>Authors</h2>
 <p><code>libntfs</code> was written by Anton Altaparmakov, Richard Russon, Szabolcs Szakacsits, Yuval Fledel and Yura Pakhuchiy.</p>
 <h2>Availability</h2>

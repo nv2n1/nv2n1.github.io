@@ -4,6 +4,7 @@ name: "stdless_equal"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdless_equal/"
+description: "std::less_equal<void> - std::less_equal<void>"
 ---
 
 std::less_equal&lt;void&gt; - std::less_equal&lt;void&gt;
@@ -23,7 +24,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tests if the lhs compares less or equal than rhs 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tests if the lhs compares less or equal than rhs 
 operator() <i>(public member function)</i> 
 
  

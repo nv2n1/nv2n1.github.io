@@ -4,6 +4,7 @@ name: "tcp_driver_envs"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tcp_driver_envs/"
+description: "Env Variables - The tcp driver uses the following environment variables * GLOBUS_HOSTNAME Used when setting the hostname in the contact string *..."
 ---
 
 Env Variables - The tcp driver uses the following environment variables
@@ -14,7 +15,7 @@ Env Variables - The tcp driver uses the following environment variables
 </dd><dt>*
 </dt><dd>GLOBUS_TCP_PORT_RANGE_STATE_FILE Used in conjunction with GLOBUS_TCP_PORT_RANGE to maintain last used port among many applications making use of the same port range.</dd></dl>
  
-&nbsp;<wbr> The tcp driver uses the following environment variables
+&nbsp; The tcp driver uses the following environment variables
 <dl><dt>*
 </dt><dd>GLOBUS_HOSTNAME Used when setting the hostname in the contact string
 </dd><dt>*

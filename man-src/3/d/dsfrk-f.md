@@ -26,7 +26,7 @@ description: "dsfrk.f –"
  where alpha and beta are real scalars, C is an n--by--n symmetric
  matrix and A is an n--by--k matrix in the first case and a k--by--n
  matrix in the second case.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>TRANSR</i> </dd>
@@ -89,7 +89,7 @@ description: "dsfrk.f –"
 <pre> C is DOUBLE PRECISION array, dimension (NT)
  NT = N*(N+1)/2. On entry, the symmetric matrix C in RFP
  Format. RFP Format is described by TRANSR, UPLO and N.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

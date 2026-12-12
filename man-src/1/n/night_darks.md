@@ -10,7 +10,7 @@ description: "night_darks – non-iteractive dark snapshoting with CCD camera"
 
 <p> night_darks &#8211; non-iteractive dark snapshoting with CCD camera</p>
 <h2>SYNOPSIS</h2>
-<p>&nbsp;<wbr>night_darks&nbsp;<wbr>[options]&nbsp;<wbr>exptime1&nbsp;<wbr>[exptime2]&nbsp;<wbr>&#8230;</p>
+<p>&nbsp;night_darks&nbsp;[options]&nbsp;exptime1&nbsp;[exptime2]&nbsp;&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> The options are as follows:</p>
 <dl>

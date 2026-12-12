@@ -10,7 +10,7 @@ description: "keactrl – Shell script for managing Kea"
 <p>keactrl &#8211; Shell script for managing Kea</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>keactrl</code> [command] [<code>-c&nbsp;<wbr></code><i>keactrl-config-file</i>] [<code>-s&nbsp;<wbr></code><i>server[,server,&#8230;]</i>]</dt></dl>
+<dt> <code>keactrl</code> [command] [<code>-c&nbsp;</code><i>keactrl-config-file</i>] [<code>-s&nbsp;</code><i>server[,server,&#8230;]</i>]</dt></dl>
 <h2>Description</h2>
 <dd>keactrl is a shell script which controls the startup, shutdown and reconfiguration of the Kea servers (<code>kea-dhcp4</code>, <code>kea-dhcp6</code> and <code>kea-dhcp-ddns</code>). It also provides the means for checking the current status of the servers and determining the configuration files in use.</dd>
 <h2>Configuration File</h2>
@@ -33,10 +33,10 @@ description: "keactrl – Shell script for managing Kea"
 <dl>
 <dd>Print the status of the servers.</dd></dl>
 </dl>
-<p> <code>-c|&#8211;ctrl-config </code><i>keactrl-config-file</i></p>
+<p> <code>-c|--ctrl-config </code><i>keactrl-config-file</i></p>
 <dl>
 <dd>Specify the <code>keactrl</code> configuration file. Without this switch, the <code>keactrl</code> will attempt to use the file [kea-install-dir]/etc/kea/keactrl.conf.</dd></dl>
-<p> <code>-s|&#8211;server </code><i>server[,server,&#8230;]</i></p>
+<p> <code>-s|--server </code><i>server[,server,&#8230;]</i></p>
 <dl>
 <dd>Specifies a subset of the enabled servers to which the command should be issued. The list of servers should be separated by commas with no intervening spaces. Acceptable values are: </dd>
 <p> dhcp4</p>

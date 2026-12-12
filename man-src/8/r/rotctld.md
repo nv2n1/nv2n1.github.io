@@ -21,37 +21,37 @@ description: "rotctld – Hamlib TCP rotator control daemon"
 <p>This program follows the usual GNU command line syntax, with long options starting with two dashes (&#8216;-&#8216;). </p>
 <p> Here is a summary of the supported options:</p>
 <dl>
-<dt><code>-m, &#8211;model=id</code></dt>
+<dt><code>-m, --model=id</code></dt>
 <dd>Select rotator model number. See -l, &quot;list&quot; option below.</dd>
-<dt><code>-r, &#8211;rot-file=device</code></dt>
+<dt><code>-r, --rot-file=device</code></dt>
 <dd>Use <i>device</i> as the file name of the port the rotator is connected. Often a serial port, but could be a USB to serial adapter or USB port device. Typically /dev/ttyS0, /dev/ttyS1, /dev/ttyUSB0, etc. on Linux or COM1, COM2, etc. on Win32.</dd>
-<dt><code>-s, &#8211;serial-speed=baud</code></dt>
+<dt><code>-s, --serial-speed=baud</code></dt>
 <dd>Set serial speed to <i>baud</i> rate. Uses maximum serial speed from rotor backend capabilities (set by -m above) as the default.</dd>
-<dt><code>-T, &#8211;listen-addr=IPADDR</code></dt>
+<dt><code>-T, --listen-addr=IPADDR</code></dt>
 <dd>Use <i>IPADDR</i> as the listening IP address. The default is ANY. </dd>
 <p> N.B.: This option seems mandatory on Win32, eg: -T 127.0.0.1</p>
-<dt><code>-t, &#8211;port=number</code></dt>
+<dt><code>-t, --port=number</code></dt>
 <dd>Use <i>number</i> as the TCP listening port. The default is 4533. </dd>
 <p> <code>N.B.</code>: As <code>rigctld</code>&#8216;s default port is 4532, it is advisable to use odd numbered ports for <code>rotctld</code>, e.g. 4533, 4535, 4537, etc. </p>
 <p> N.B.: This option seems mandatory on Win32, eg: -t 4533</p>
-<dt><code>-L, &#8211;show-conf</code></dt>
+<dt><code>-L, --show-conf</code></dt>
 <dd>List all config parameters for the rotator defined with -m above.</dd>
-<dt><code>-C, &#8211;set-conf=parm=val[,parm=val]*</code></dt>
+<dt><code>-C, --set-conf=parm=val[,parm=val]*</code></dt>
 <dd>Set config parameter. e.g. &#8211;set-conf=stop_bits=2 </dd>
 <p> Use -L option for a list.</p>
-<dt><code>-l, &#8211;list</code></dt>
+<dt><code>-l, --list</code></dt>
 <dd>List all model numbers defined in <code>Hamlib</code> and exit. As of 1.2.15.1 the list is sorted by model number. </dd>
 <p> <code>N.B.</code> In Linux the list can be scrolled back using Shift-PageUp/ Shift-PageDown, or using the scrollbars of a virtual terminal in X or the cmd window in Windows. The output can be piped to &#8216;more&#8217; or &#8216;less&#8217;, e.g. &#8216;rotctld -l | more&#8217;.</p>
-<dt><code>-u, &#8211;dump-caps</code></dt>
+<dt><code>-u, --dump-caps</code></dt>
 <dd>Dump capabilities for the radio defined with -m above and exit.</dd>
-<dt><code>-e, &#8211;end-marker</code></dt>
+<dt><code>-e, --end-marker</code></dt>
 <dd>Use END marker in rotctld protocol. </dd>
 <p> N.B.: This option should be considered obsolete. Please consider using the Extended Response protocol instead (see <i>PROTOCOL</i> below). This option will be removed in a future Hamlib release.</p>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Set verbose mode, cumulative (see DIAGNOSTICS below).</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show a summary of these options and exit.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd>Show the version of <code>rotctld</code> and exit.</dd></dl>
 <p> <code>N.B.</code> Some options may not be implemented by a given backend and will return an error. This is most likely to occur with the <i>&#8211;set-conf</i> and <i>&#8211;show-conf</i> options. </p>
 <p> Please note that the backend for the rotator to be controlled, or the rotator itself may not support some commands. In that case, the operation will fail with a <code>Hamlib</code> error code.</p>
@@ -200,7 +200,7 @@ Latitude: -84.999991
 <p> and on Win32: </p>
 <p> C:\&gt; rotctl -m 2 -r 127.0.0.1:4533</p>
 <h2>Diagnostics</h2>
-<p>The <code>-v</code>, <code>&#8211;version</code> option allows different levels of diagnostics to be output to <code>stderr</code> and correspond to -v for BUG, -vv for ERR, -vvv for WARN, -vvvv for VERBOSE, or -vvvvv for TRACE. </p>
+<p>The <code>-v</code>, <code>--version</code> option allows different levels of diagnostics to be output to <code>stderr</code> and correspond to -v for BUG, -vv for ERR, -vvv for WARN, -vvvv for VERBOSE, or -vvvvv for TRACE. </p>
 <p> A given verbose level is useful for providing needed debugging information to the email address below. For example, TRACE output shows all of the values sent to and received from the rotator which is very useful for rotator backend library development and may be requested by the developers. See the <code>README.betatester</code> and <code>README.developer</code> files for more information.</p>
 <h2>Security</h2>
 <p>No authentication whatsoever; DO NOT leave this TCP port open wide to the Internet. Please ask if stronger security is needed or consider using an SSH tunnel. </p>

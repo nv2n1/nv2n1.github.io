@@ -13,8 +13,7 @@ description: "usb_interface_id – allocate an unused interface ID"
 <h2>Arguments</h2>
 <p><i>config</i></p>
 <dl>
-<dd>
-</dd><dd>configuration associated with the interface</dd></dl>
+<dd>configuration associated with the interface</dd></dl>
 <p> <i>function</i></p>
 <dl>
 <dd>function handling the interface</dd></dl>

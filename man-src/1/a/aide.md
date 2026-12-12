@@ -24,7 +24,7 @@ description: "aide – Advanced Intrusion Detection Environment"
 <dt>&#8211;compare</dt>
 <dd> Compares two databases. They must be defined in configfile with database=&lt;url&gt; and database_new=&lt;url&gt;.</dd>
 <dt>&#8211;config-check, -D</dt>
-<dd> Stops after reading in the configuration file. Any errors will be reported. If <code>aide</code> was compiled with the &quot;<code>&#8211;with-dbhmackey</code>&quot; option, a hash for the config file will be calculated. See the aide manual for more information.</dd></dl>
+<dd> Stops after reading in the configuration file. Any errors will be reported. If <code>aide</code> was compiled with the &quot;<code>--with-dbhmackey</code>&quot; option, a hash for the config file will be calculated. See the aide manual for more information.</dd></dl>
 <h2>PARAMETERS</h2>
 <dl>
 <dt>&#8211;config=<code>configfile</code> , -c <code>configfile</code></dt>
@@ -42,28 +42,21 @@ description: "aide – Advanced Intrusion Detection Environment"
 <dt>&#8211;help,-h</dt>
 <dd> Prints out the standard help message.</dd></dl>
 <h2>DIAGNOSTICS</h2>
-<p> Normally, the exit status is 0 if no errors occurred. Except when the <code>&#8211;check</code> command was requested, in which case the exit status is defined as:</p>
+<p> Normally, the exit status is 0 if no errors occurred. Except when the <code>--check</code> command was requested, in which case the exit status is defined as:</p>
 <dl>
 <dt>1 * (new files detected?) +</dt>
-<dd>
-</dd><dt>2 * (removed files detected?) +</dt>
-<dd>
-</dd><dt>4 * (changed files detected?)</dt>
-<dd></dd></dl>
+<dt>2 * (removed files detected?) +</dt>
+<dt>4 * (changed files detected?)</dt>
+</dl>
 <p> Additionally, the following exit codes are defined for generic error conditions:</p>
 <dl>
 <dt>14 Error writing error</dt>
-<dd>
-</dd><dt>15 Invalid argument error</dt>
-<dd>
-</dd><dt>16 Unimplemented function error</dt>
-<dd>
-</dd><dt>17 Invalid configureline error</dt>
-<dd>
-</dd><dt>18 IO error</dt>
-<dd>
-</dd><dt>19 Version mismatch error</dt>
-<dd></dd></dl>
+<dt>15 Invalid argument error</dt>
+<dt>16 Unimplemented function error</dt>
+<dt>17 Invalid configureline error</dt>
+<dt>18 IO error</dt>
+<dt>19 Version mismatch error</dt>
+</dl>
 <h2>NOTES</h2>
 <p> Please note that due to mmap issues, aide cannot be terminated with SIGTERM. Use SIGKILL to terminate. </p>
 <h2>FILES</h2>

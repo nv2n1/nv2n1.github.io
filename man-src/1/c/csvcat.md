@@ -5,6 +5,7 @@ name: "csvcat"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-csvcat/"
+description: "csvcat - Efficiently concatenate CSV"
 ---
 
 csvcat - Efficiently concatenate CSV

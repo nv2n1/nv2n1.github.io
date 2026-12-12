@@ -4,6 +4,7 @@ name: "testprereqbuild"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-testprereqbuild/"
+description: "Test::Prereq::Build - test prerequisites in Module::Build scripts"
 ---
 
 Test::Prereq::Build - test prerequisites in Module::Build scripts 

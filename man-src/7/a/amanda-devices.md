@@ -53,55 +53,55 @@ device-property &quot;USE_QUBITS&quot; &quot;no&quot;</pre>
 <p>Note that some of these properties are currently unused, and present only for future expansion. Not all devices implement all of these properties. </p>
 <p> APPENDABLE</p>
 <dl>
-<dd>&nbsp;<wbr>(read-only)&nbsp;<wbr>This boolean property indicates whether this device supports appending data to volumes.</dd></dl>
+<dd>&nbsp;(read-only)&nbsp;This boolean property indicates whether this device supports appending data to volumes.</dd></dl>
 <p> BLOCK_SIZE</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>This property gives the block size, in bytes, that will be used to write to the device.&nbsp;<wbr>&nbsp;<wbr>The usual suffixes&nbsp;<wbr>(&quot;kbytes&quot;, etc.)&nbsp;<wbr>are allowed.&nbsp;<wbr>&nbsp;<wbr>The tapetype parameter&nbsp;<wbr><i>blocksize</i>&nbsp;<wbr>sets this property.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;This property gives the block size, in bytes, that will be used to write to the device.&nbsp;&nbsp;The usual suffixes&nbsp;(&quot;kbytes&quot;, etc.)&nbsp;are allowed.&nbsp;&nbsp;The tapetype parameter&nbsp;<i>blocksize</i>&nbsp;sets this property.</dd></dl>
 <p> CANONICAL_NAME</p>
 <dl>
-<dd>&nbsp;<wbr>(read-only)&nbsp;<wbr>This property contains the full canonical name for this device.&nbsp;<wbr>&nbsp;<wbr>This name may not be the same as the user-supplied name, but is a valid name by which to access this device.</dd></dl>
+<dd>&nbsp;(read-only)&nbsp;This property contains the full canonical name for this device.&nbsp;&nbsp;This name may not be the same as the user-supplied name, but is a valid name by which to access this device.</dd></dl>
 <p> COMMENT</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>This string property is entirely for the user&#8217;s convenience.&nbsp;<wbr>&nbsp;<wbr>It is supported by all devices, but no device interprets its value in any way.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;This string property is entirely for the user&#8217;s convenience.&nbsp;&nbsp;It is supported by all devices, but no device interprets its value in any way.</dd></dl>
 <p> COMPRESSION</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>This boolean property represents the compression status of the device, and can be used to enable and disable such compression.&nbsp;<wbr>&nbsp;<wbr>This applies mostly to tape devices, although many tape devices do not support setting compression from software.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;This boolean property represents the compression status of the device, and can be used to enable and disable such compression.&nbsp;&nbsp;This applies mostly to tape devices, although many tape devices do not support setting compression from software.</dd></dl>
 <p> COMPRESSION_RATE</p>
 <dl>
-<dd>&nbsp;<wbr>(read-only)&nbsp;<wbr>This property gives the compression rate, as a decimal ratio.&nbsp;<wbr>&nbsp;<wbr>It may be a measured value over some unspecified period or a simple estimate.</dd></dl>
+<dd>&nbsp;(read-only)&nbsp;This property gives the compression rate, as a decimal ratio.&nbsp;&nbsp;It may be a measured value over some unspecified period or a simple estimate.</dd></dl>
 <p> CONCURRENCY</p>
 <dl>
-<dd>&nbsp;<wbr>(read-only)&nbsp;<wbr>This property indicates the level of concurrent access that this device supports.</dd></dl>
+<dd>&nbsp;(read-only)&nbsp;This property indicates the level of concurrent access that this device supports.</dd></dl>
 <p> FULL_DELETION</p>
 <dl>
-<dd>&nbsp;<wbr>(read-only)&nbsp;<wbr>This property indicates whether the device supports erasing the entire volume.&nbsp;<wbr>&nbsp;<wbr>Aside from S3 and VFS, most devices cannot support this feature.</dd></dl>
+<dd>&nbsp;(read-only)&nbsp;This property indicates whether the device supports erasing the entire volume.&nbsp;&nbsp;Aside from S3 and VFS, most devices cannot support this feature.</dd></dl>
 <p> LEOM</p>
 <dl>
 <dd>(read-write) If this property is true, then the device can detect an EOM condition before actually running out of space, allowing Amanda to forgo caching parts while writing. For some devices, it is necessary to override the conservative default value of this property.</dd></dl>
 <p> MAX_BLOCK_SIZE</p>
 <dl>
-<dd>&nbsp;<wbr>(read-only)&nbsp;<wbr>This property gives the maximum block size this device can support.&nbsp;<wbr>&nbsp;<wbr>See BLOCK SIZES, below.</dd></dl>
+<dd>&nbsp;(read-only)&nbsp;This property gives the maximum block size this device can support.&nbsp;&nbsp;See BLOCK SIZES, below.</dd></dl>
 <p> MEDIUM_ACCESS_TYPE</p>
 <dl>
-<dd>&nbsp;<wbr>(read-only)&nbsp;<wbr>This property gives the type of the media in the device: read only, WORM&nbsp;<wbr>(Write Once, Read Many), read/write, or write only.&nbsp;<wbr>&nbsp;<wbr>Write-only devices do not support recovery, but the data are not necessarily thrown out.</dd></dl>
+<dd>&nbsp;(read-only)&nbsp;This property gives the type of the media in the device: read only, WORM&nbsp;(Write Once, Read Many), read/write, or write only.&nbsp;&nbsp;Write-only devices do not support recovery, but the data are not necessarily thrown out.</dd></dl>
 <p> MIN_BLOCK_SIZE</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>This property gives the minimum block size this device can support.&nbsp;<wbr>&nbsp;<wbr>See BLOCK SIZES, below.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;This property gives the minimum block size this device can support.&nbsp;&nbsp;See BLOCK SIZES, below.</dd></dl>
 <p> MAX_VOLUME_USAGE</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>On devices that support it, this property will limit the total amount of data written to a volume;&nbsp;<wbr>attempts to write beyond this point will cause the device to simulate&nbsp;<wbr>&quot;out of space.&quot;&nbsp;<wbr>&nbsp;<wbr>Zero means no limit.&nbsp;<wbr>&nbsp;<wbr>The tapetype parameter&nbsp;<wbr><i>length</i>&nbsp;<wbr>sets this property.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;On devices that support it, this property will limit the total amount of data written to a volume;&nbsp;attempts to write beyond this point will cause the device to simulate&nbsp;&quot;out of space.&quot;&nbsp;&nbsp;Zero means no limit.&nbsp;&nbsp;The tapetype parameter&nbsp;<i>length</i>&nbsp;sets this property.</dd></dl>
 <p> ENFORCE_MAX_VOLUME_USAGE</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>If this property is false, limit set by MAX_VOLUME_USAGE property&nbsp;<wbr>(and thus the tapetype LENGTH parameter)&nbsp;<wbr>will not be verified while writing to device, allowing the volume to expand without limit. If this property is true, then MAX_VOLUME_USAGE willbe enforced, limiting the total size of the volume. This property is not available on all devices;&nbsp;<wbr>see below.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;If this property is false, limit set by MAX_VOLUME_USAGE property&nbsp;(and thus the tapetype LENGTH parameter)&nbsp;will not be verified while writing to device, allowing the volume to expand without limit. If this property is true, then MAX_VOLUME_USAGE willbe enforced, limiting the total size of the volume. This property is not available on all devices;&nbsp;see below.</dd></dl>
 <p> PARTIAL_DELETION</p>
 <dl>
-<dd>&nbsp;<wbr>(read-only)&nbsp;<wbr>This property indicates whether the device supports deletion of specific files.&nbsp;<wbr>&nbsp;<wbr>Aside from linear tapes and S3, most devices can support this feature.&nbsp;<wbr>&nbsp;<wbr>It is currently unused by Amanda.</dd></dl>
+<dd>&nbsp;(read-only)&nbsp;This property indicates whether the device supports deletion of specific files.&nbsp;&nbsp;Aside from linear tapes and S3, most devices can support this feature.&nbsp;&nbsp;It is currently unused by Amanda.</dd></dl>
 <p> STREAMING</p>
 <dl>
 <dd>(read-only) This property gives the streaming requirement for this device. For example, tape drives often require a steady supply of data to avoid shoe-shining, while disk devices have no such requirement. Streaming is accomplished by buffering <code>device-output-buffer-size</code> bytes of data. The allowed values are &quot;none&quot; (no streaming buffer necessary), &quot;required&quot; (fill the buffer before starting to write), or &quot;desired&quot; (fill the buffer before starting to write, and if the buffer becomes empty, stop writing until it is completely full again).</dd></dl>
 <p> VERBOSE</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>If this boolean property is set, then the device will produce verbose debugging output.&nbsp;<wbr>&nbsp;<wbr>This property is not recognized by most devices.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;If this boolean property is set, then the device will produce verbose debugging output.&nbsp;&nbsp;This property is not recognized by most devices.</dd></dl>
 <h3>Block Sizes</h3>
 <p>Amanda writes device data in blocks. On most devices the block boundaries are embedded in the media along with the data itself, so subsequent reads must use the same block sizes. On tape devices, the block size is dictated by the capabilities of the hardware &#8212; buffer sizes, physical format, and so on. </p>
 <p> Amanda has historically supported a single, fixed block size &#8212; usually 32k. The Device API adds the ability to specify a block size at runtime, using the BLOCK_SIZE property. Devices provide MIN_BLOCK_SIZE and MAX_BLOCK_SIZE as a guide to the range of acceptable block sizes. Note that this does not imply that all sizes in the range MIN_BLOCK_SIZE &#8211; MAX_BLOCK_SIZE are available &#8212; the device may require that block sizes are even multiples of some power of two, for example. Consult the documentation for your hardware and operating system for more information. </p>
@@ -183,10 +183,10 @@ device-property &quot;S3_SECRET_KEY&quot; &quot;agphc2Q7Zmxragphc2RmO2xragpzZGY7
 <dd>(read-write) The number of thread that read data from the s3 device, higher value can provide more throutput.</dd></dl>
 <p> OPENSTACK_SWIFT_API</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>Deprecated, set&nbsp;<wbr>&quot;STORAGE_API to&nbsp;<wbr>&quot;SWIFT-1.0&quot;.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;Deprecated, set&nbsp;&quot;STORAGE_API to&nbsp;&quot;SWIFT-1.0&quot;.</dd></dl>
 <p> PROXY</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>The proxy hostname or IP in the format&nbsp;<wbr>&quot;host[:port]&quot;.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;The proxy hostname or IP in the format&nbsp;&quot;host[:port]&quot;.</dd></dl>
 <p> PASSWORD</p>
 <dl>
 <dd>(read-write) The password (for swift v2).</dd></dl>
@@ -198,13 +198,13 @@ device-property &quot;S3_SECRET_KEY&quot; &quot;agphc2Q7Zmxragphc2RmO2xragpzZGY7
 <dd>(read-write) Default: YES. Set it to &quot;NO&quot; if reusing a connection cause some bug, this is sometime the case with big block size.</dd></dl>
 <p> S3_ACCESS_KEY</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>This property gives the Amazon S3 access key used to access the service.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;This property gives the Amazon S3 access key used to access the service.</dd></dl>
 <p> S3_BUCKET_LOCATION</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>Location constraint for buckets on Amazon S3. As of this writing, it can be set to &quot;*&quot; (US Standard, i.e. lowest-latency choice of US East or West), &quot;us-west-1&quot; (US West, Northern California), &quot;EU&quot; (European Union), or &quot;ap-southeast-1&quot; (Asia Pacific). See : <a rel="nofollow" href="http://docs.amazonwebservices.com/general/latest/gr/index.html?rande.html">http://docs.amazonwebservices.com/general/latest/gr/index.html?rande.html</a> for the most up-to-date list.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;Location constraint for buckets on Amazon S3. As of this writing, it can be set to &quot;*&quot; (US Standard, i.e. lowest-latency choice of US East or West), &quot;us-west-1&quot; (US West, Northern California), &quot;EU&quot; (European Union), or &quot;ap-southeast-1&quot; (Asia Pacific). See : <a rel="nofollow" href="http://docs.amazonwebservices.com/general/latest/gr/index.html?rande.html">http://docs.amazonwebservices.com/general/latest/gr/index.html?rande.html</a> for the most up-to-date list.</dd></dl>
 <p> SSL_CA_INFO</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>Path to CA certificate to use to verify the identity of the S3 server. Only applicable when SSL/TLS is in use. The certificate should be in PEM format if OpenSSL or GnuTLS is being used with libcurl. Multiple certificates can be bundled together simply by concatenating them. If NSS is being used, then it is the directory that the database resides in. The value is passed to <a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3) as CURLOPT_CAINFO.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;Path to CA certificate to use to verify the identity of the S3 server. Only applicable when SSL/TLS is in use. The certificate should be in PEM format if OpenSSL or GnuTLS is being used with libcurl. Multiple certificates can be bundled together simply by concatenating them. If NSS is being used, then it is the directory that the database resides in. The value is passed to <a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3) as CURLOPT_CAINFO.</dd></dl>
 <p> S3_HOST</p>
 <dl>
 <dd>(read-write) The host name to connect, in the form &quot;hostname:port&quot; or &quot;ip:port&quot;, default is &quot;s3.amazonaws.com&quot;</dd></dl>
@@ -225,13 +225,13 @@ device-property &quot;S3_SECRET_KEY&quot; &quot;agphc2Q7Zmxragphc2RmO2xragpzZGY7
 <dd>(read-write) Whether or not to use SSL/TLS to secure communications with Amazon S3.</dd></dl>
 <p> S3_SUBDOMAIN</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>Whether or not to use subdomain hostname.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;Whether or not to use subdomain hostname.</dd></dl>
 <p> S3_USER_TOKEN</p>
 <dl>
 <dd>(read-write) This property specifies the user token for Amanda Enterprise Edition customers.</dd></dl>
 <p> STORAGE_API</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>Which API to use for the cloud: </dd>
+<dd>&nbsp;(read-write)&nbsp;Which API to use for the cloud: </dd>
 <pre> S3 Amanzon S3 api
  SWIFT-1.0 Openstack swift v1.0
  SWIFT-2.0 Openstack swift v2.0
@@ -251,10 +251,10 @@ device-property &quot;S3_SECRET_KEY&quot; &quot;agphc2Q7Zmxragphc2RmO2xragpzZGY7
 <dl>
 <dd>(read-write) If true, verbose data about each HTTP transaction is sent to the debug log.</dd></dl>
 <h3>S3 Url</h3>
-<p>&nbsp;<wbr>&nbsp;<wbr>SSL&nbsp;<wbr>&amp;&amp;&nbsp;<wbr>&nbsp;<wbr>SUBDOMAIN:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="https://bucket.host/service_path/file">https://bucket.host/service_path/file</a><br/>
-&nbsp;<wbr>&nbsp;<wbr>SSL&nbsp;<wbr>&amp;&amp;&nbsp;<wbr>!SUBDOMAIN:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="https://host/service_path/bucket/file">https://host/service_path/bucket/file</a><br/>
-&nbsp;<wbr>!SSL&nbsp;<wbr>&amp;&amp;&nbsp;<wbr>&nbsp;<wbr>SUBDOMAIN:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://bucket.host/service_path/file">http://bucket.host/service_path/file</a><br/>
-&nbsp;<wbr>!SSL&nbsp;<wbr>&amp;&amp;&nbsp;<wbr>!SUBDOMAIN:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://host/service_path/bucket/file">http://host/service_path/bucket/file</a></p>
+<p>&nbsp;&nbsp;SSL&nbsp;&amp;&amp;&nbsp;&nbsp;SUBDOMAIN:&nbsp;&nbsp;&nbsp;<a rel="nofollow" href="https://bucket.host/service_path/file">https://bucket.host/service_path/file</a><br/>
+&nbsp;&nbsp;SSL&nbsp;&amp;&amp;&nbsp;!SUBDOMAIN:&nbsp;&nbsp;&nbsp;<a rel="nofollow" href="https://host/service_path/bucket/file">https://host/service_path/bucket/file</a><br/>
+&nbsp;!SSL&nbsp;&amp;&amp;&nbsp;&nbsp;SUBDOMAIN:&nbsp;&nbsp;&nbsp;<a rel="nofollow" href="http://bucket.host/service_path/file">http://bucket.host/service_path/file</a><br/>
+&nbsp;!SSL&nbsp;&amp;&amp;&nbsp;!SUBDOMAIN:&nbsp;&nbsp;&nbsp;<a rel="nofollow" href="http://host/service_path/bucket/file">http://host/service_path/bucket/file</a></p>
 <h3>Tape Device</h3>
 <pre>tapedev &quot;tape:/dev/nst0&quot;</pre>
 <p>The tape device driver interacts with a tape drive. The device uses the operating system&#8217;s built-in tape support, which is generally similar to that available via the command-line utilities <a href="/docs/linux/man/1-dd/">dd</a>(1) and <a href="/docs/linux/man/1-mt/">mt</a>(1). </p>
@@ -264,43 +264,43 @@ device-property &quot;S3_SECRET_KEY&quot; &quot;agphc2Q7Zmxragphc2RmO2xragpzZGY7
 <p>Most of these properties are automatically detected, but can be overridden in the configuration file if the autodetection fails. Note that tape drives are required to at least support the MTREW (rewind) operation; all other operations can be emulated with the MTREW and read data operations. </p>
 <p> BROKEN_GMT_ONLINE</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>Set this boolean property if the system&#8217;s GMT_ONLINE macro gives incorrect results.&nbsp;<wbr>&nbsp;<wbr>This is currently true for the Linux IDE-TAPE driver.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;Set this boolean property if the system&#8217;s GMT_ONLINE macro gives incorrect results.&nbsp;&nbsp;This is currently true for the Linux IDE-TAPE driver.</dd></dl>
 <p> BSF</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>This boolean property specifies whether the device<br/>
-&nbsp;<wbr>driver may execute the MTBSF operation&nbsp;<wbr>(backward seek file).</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;This boolean property specifies whether the device<br/>
+&nbsp;driver may execute the MTBSF operation&nbsp;(backward seek file).</dd></dl>
 <p> BSF_AFTER_EOM</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>This boolean property specifies whether the device<br/>
-&nbsp;<wbr>driver should execute an MTBSF&nbsp;<wbr>(backward seek file)&nbsp;<wbr>operation after<br/>
-&nbsp;<wbr>MTEOM&nbsp;<wbr>(seek to end of recorded data)&nbsp;<wbr>in order to append.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;This boolean property specifies whether the device<br/>
+&nbsp;driver should execute an MTBSF&nbsp;(backward seek file)&nbsp;operation after<br/>
+&nbsp;MTEOM&nbsp;(seek to end of recorded data)&nbsp;in order to append.</dd></dl>
 <p> BSR</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>This boolean property specifies whether the device<br/>
-&nbsp;<wbr>driver may use the MTBSR operation&nbsp;<wbr>(backward seek record).</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;This boolean property specifies whether the device<br/>
+&nbsp;driver may use the MTBSR operation&nbsp;(backward seek record).</dd></dl>
 <p> EOM</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>This boolean property specifies whether the device<br/>
-&nbsp;<wbr>driver may use the MTEOM command&nbsp;<wbr>(seek to end of recorded data).</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;This boolean property specifies whether the device<br/>
+&nbsp;driver may use the MTEOM command&nbsp;(seek to end of recorded data).</dd></dl>
 <p> FINAL_FILEMARKS</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>This integer property gives the number of filemarks that should be written at EOD.&nbsp;<wbr>&nbsp;<wbr>It is usually 1 or 2.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;This integer property gives the number of filemarks that should be written at EOD.&nbsp;&nbsp;It is usually 1 or 2.</dd></dl>
 <p> FSF</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>This boolean property specifies whether the device driver may use the MTFSF operation&nbsp;<wbr>(forward seek file).</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;This boolean property specifies whether the device driver may use the MTFSF operation&nbsp;(forward seek file).</dd></dl>
 <p> FSF_AFTER_FILEMARK</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>This boolean property specifies whether the device driver needs a FSF to go the next file after the filemark is read. Default to&nbsp;<wbr>&quot;TRUE&quot;&nbsp;<wbr>on Solaris and&nbsp;<wbr>&quot;FALSE&quot;&nbsp;<wbr>on all others machines.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;This boolean property specifies whether the device driver needs a FSF to go the next file after the filemark is read. Default to&nbsp;&quot;TRUE&quot;&nbsp;on Solaris and&nbsp;&quot;FALSE&quot;&nbsp;on all others machines.</dd></dl>
 <p> FSR</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>This boolean property specifies whether the device driver may use the MTFSR operation&nbsp;<wbr>(forward seek record).</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;This boolean property specifies whether the device driver may use the MTFSR operation&nbsp;(forward seek record).</dd></dl>
 <p> NONBLOCKING_OPEN</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>Set this boolean property to&nbsp;<wbr>&quot;true&quot;&nbsp;<wbr>if O_NONBLOCK must be used on the open call. Default to&nbsp;<wbr>&quot;true&quot;&nbsp;<wbr>on Linux and&nbsp;<wbr>&quot;false&quot;&nbsp;<wbr>on all others machines. Without it, Linux wait for a few seconds if no tape are loaded. Solaris have strange error it is set to&nbsp;<wbr>&quot;yes&quot;.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;Set this boolean property to&nbsp;&quot;true&quot;&nbsp;if O_NONBLOCK must be used on the open call. Default to&nbsp;&quot;true&quot;&nbsp;on Linux and&nbsp;&quot;false&quot;&nbsp;on all others machines. Without it, Linux wait for a few seconds if no tape are loaded. Solaris have strange error it is set to&nbsp;&quot;yes&quot;.</dd></dl>
 <p> READ_BLOCK_SIZE</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>This property&nbsp;<wbr>(previously known as&nbsp;<wbr><i>READ_BUFFER_SIZE</i>)&nbsp;<wbr>specifies the block size that will be used for reads;&nbsp;<wbr>this should be large enough to contain any block that may be read from the device&nbsp;<wbr>(for example, from a tape containing variable-sized blocks), and must be larger than BLOCK_SIZE.&nbsp;<wbr>&nbsp;<wbr>This property is most often used when overwriting tapes using a new, smaller block size.<br/>
-&nbsp;<wbr>The tapetype parameter&nbsp;<wbr><i>READBLOCKSIZE</i>&nbsp;<wbr>sets this property.&nbsp;<wbr>&nbsp;<wbr>See BLOCK SIZES, above.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;This property&nbsp;(previously known as&nbsp;<i>READ_BUFFER_SIZE</i>)&nbsp;specifies the block size that will be used for reads;&nbsp;this should be large enough to contain any block that may be read from the device&nbsp;(for example, from a tape containing variable-sized blocks), and must be larger than BLOCK_SIZE.&nbsp;&nbsp;This property is most often used when overwriting tapes using a new, smaller block size.<br/>
+&nbsp;The tapetype parameter&nbsp;<i>READBLOCKSIZE</i>&nbsp;sets this property.&nbsp;&nbsp;See BLOCK SIZES, above.</dd></dl>
 <h3>NDMP Device</h3>
 <pre>tapedev &quot;ndmp:my.filer.com:10000@st1&quot;
 device-property &quot;NDMP_USERNAME&quot; &quot;jimmy&quot;
@@ -333,11 +333,11 @@ device-property &quot;NDMP_PASSWORD&quot; &quot;thelock&quot;</pre>
 <h3>Device-Specific Properties</h3>
 <p>MONITOR_FREE_SPACE</p>
 <dl>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> (read-write) This property controls whether the device will monitor<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> the filesystem&#8217;s free space to detect a full filesystem before an<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> error occurs, and defaults to true. The monitoring operation works on<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> most filesystems, but if it causes problems, use this property to<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> disable it.
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> (read-write) This property controls whether the device will monitor<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> the filesystem&#8217;s free space to detect a full filesystem before an<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> error occurs, and defaults to true. The monitoring operation works on<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> most filesystems, but if it causes problems, use this property to<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> disable it.
 </dd></dl>
 <h3>DVD-RW Device</h3>
 <pre>tapedev &quot;dvdrw:/var/cache/amanda/dvd-cache:/dev/scd0&quot;
@@ -356,22 +356,22 @@ device-property &quot;DVDRW_UNLABELLED_WHEN_UNMOUNTABLE&quot; &quot;true&quot;</
 <p> The CDRW device supports all of the properties of the VFS device, as well as the properties given below. The DVDRW_MOUNT_POINT property is required. Other properties are optional. </p>
 <p> DVDRW_KEEP_CACHE</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>Set this boolean property to&nbsp;<wbr>&quot;true&quot;&nbsp;<wbr>if the disk cache directory should be kept after successfully writing tape data to optical media. The default is false, which causes the cache contents to be deleted immediately after a successful write operation.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;Set this boolean property to&nbsp;&quot;true&quot;&nbsp;if the disk cache directory should be kept after successfully writing tape data to optical media. The default is false, which causes the cache contents to be deleted immediately after a successful write operation.</dd></dl>
 <p> DVDRW_MOUNT_POINT</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>This property specifies the filesystem mount point for the optical media. Non-root users must be able to mount optical media by invoking&nbsp;<wbr>&quot;mount&quot;&nbsp;<wbr>and specifying this mount point.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;This property specifies the filesystem mount point for the optical media. Non-root users must be able to mount optical media by invoking&nbsp;&quot;mount&quot;&nbsp;and specifying this mount point.</dd></dl>
 <p> DVDRW_UNLABELLED_WHEN_UNMOUNTABLE</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>Treat unmountable media as empty, unlabelled media. This is necessary when attempting to label freshly formatted media.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;Treat unmountable media as empty, unlabelled media. This is necessary when attempting to label freshly formatted media.</dd></dl>
 <p> DVDRW_GROWISOFS_COMMAND</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>The command to invoke to burn the DVD.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;The command to invoke to burn the DVD.</dd></dl>
 <p> DVDRW_MOUNT_COMMAND</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>The command to invoke to mount the DVD.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;The command to invoke to mount the DVD.</dd></dl>
 <p> DVDRW_UMOUNT_COMMAND</p>
 <dl>
-<dd>&nbsp;<wbr>(read-write)&nbsp;<wbr>The command to invoke to unmount the DVD.</dd></dl>
+<dd>&nbsp;(read-write)&nbsp;The command to invoke to unmount the DVD.</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-amanda/">amanda</a></code>(8), <code><a href="/docs/linux/man/5-amanda-conf/">amanda.conf</a></code>(5) </p>
 <p> The Amanda Wiki: : <a rel="nofollow" href="http://wiki.zmanda.com/">http://wiki.zmanda.com/</a></p>

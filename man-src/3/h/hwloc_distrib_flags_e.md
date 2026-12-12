@@ -30,8 +30,7 @@ description: "hwlocality_helper_distribute – Distributing items over a topolog
 <p> flags should be 0 or a OR&#8217;ed set of <code>hwloc_distrib_flags_e</code>. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> This function requires the roots objects to have a CPU set. </dd>
+<dd> This function requires the roots objects to have a CPU set. </dd>
 <p> This function replaces the now deprecated hwloc_distribute() and hwloc_distributev() functions.</dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for Hardware Locality (hwloc) from the source code. </p>

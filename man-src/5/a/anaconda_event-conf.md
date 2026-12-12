@@ -4,6 +4,7 @@ name: "anaconda_event-conf"
 section: "5"
 letter: "a"
 url: "/docs/linux/man/5-anaconda_event-conf/"
+description: "anaconda_event.conf - configuration file for libreport."
 ---
 
 anaconda_event.conf - configuration file for libreport.

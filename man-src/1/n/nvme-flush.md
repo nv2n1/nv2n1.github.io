@@ -5,6 +5,7 @@ name: "nvme-flush"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-flush/"
+description: "nvme-flush - Flush command."
 ---
 
 nvme-flush - Flush command. 
@@ -29,8 +30,7 @@ nvme-flush - Flush command.
 
  -n &lt;nsid&gt;, --namespace-id=&lt;nsid&gt;
 <dl>
-<dt>
-</dt><dd> Specify the optional namespace id for this command. Defaults to 0xffffffff, indicating flush for all namespaces.</dd></dl>
+<dd> Specify the optional namespace id for this command. Defaults to 0xffffffff, indicating flush for all namespaces.</dd></dl>
 
 <h2>EXAMPLES</h2>
 

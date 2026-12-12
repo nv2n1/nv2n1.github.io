@@ -4,6 +4,7 @@ name: "stdmake_error_codestderrc"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmake_error_codestderrc/"
+description: "std::make_error_code(std::errc) - std::make_error_code(std::errc)"
 ---
 
 std::make_error_code(std::errc) - std::make_error_code(std::errc)

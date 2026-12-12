@@ -26,14 +26,11 @@ description: "ct – tc connection tracking action"
 <dd><code>Where</code><i> NAT_SPEC </i><code>:= {src|dst} addr</code><i> addr1</i><code>[-</code><i>addr2</i><code>] [port </code><i>port1</i><code>[-</code><i>port2</i><code>]]</code> </dd>
 <p> Specify src/dst and range of nat to configure for the connection (only valid with commit).</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>src/dst &#8211; configure src or dst nat</dt>
-<dd>
-</dd><dt><i>addr1</i><code>/</code><i>addr2</i><code> &#8211; IPv4/IPv6 addresses</code></dt>
-<dd>
-</dd><dt><i>port1</i><code>/</code><i>port2</i><code> &#8211; Port numbers</code></dt>
-<dd></dd></dl>
+<dt><i>addr1</i><code>/</code><i>addr2</i><code> -- IPv4/IPv6 addresses</code></dt>
+<dt><i>port1</i><code>/</code><i>port2</i><code> -- Port numbers</code></dt>
+</dl>
 </dl>
 <dt><code>nat</code></dt>
 <dd>Restore any previous configured nat.</dd>

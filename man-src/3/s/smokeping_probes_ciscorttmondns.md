@@ -4,6 +4,7 @@ name: "smokeping_probes_ciscorttmondns"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_ciscorttmondns/"
+description: "Smokeping::probes::CiscoRTTMonDNS.pm - Probe for SmokePing"
 ---
 
 Smokeping::probes::CiscoRTTMonDNS.pm - Probe for SmokePing 

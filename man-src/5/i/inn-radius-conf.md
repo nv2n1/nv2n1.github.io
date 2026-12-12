@@ -4,6 +4,7 @@ name: "inn-radius-conf"
 section: "5"
 letter: "i"
 url: "/docs/linux/man/5-inn-radius-conf/"
+description: "inn-radius.conf - Configuration for nnrpd RADIUS authenticator"
 ---
 
 inn-radius.conf - Configuration for nnrpd RADIUS authenticator

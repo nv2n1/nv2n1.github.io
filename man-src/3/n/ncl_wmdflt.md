@@ -4,6 +4,7 @@ name: "ncl_wmdflt"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_wmdflt/"
+description: "WMDFLT - returns all values of internal parameters in the Wmap package to their default values."
 ---
 
 WMDFLT - returns all values of internal parameters in the Wmap package to their default values.

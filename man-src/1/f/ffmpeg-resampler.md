@@ -32,8 +32,7 @@ description: "ffmpeg-resampler – FFmpeg Resampler"
 <dt><code>tsf, internal_sample_fmt</code></dt>
 <dd> Set the internal sample format. Default value is <tt>&quot;none&quot;</tt>. This will automatically be chosen when it is not explicitly set.</dd>
 <dt><code>icl, in_channel_layout</code></dt>
-<dd>
-</dd><dt><code>ocl, out_channel_layout</code></dt>
+<dt><code>ocl, out_channel_layout</code></dt>
 <dd> Set the input/output channel layout. </dd>
 <p> See <code>the Channel Layout section in the <a href="/docs/linux/man/1-ffmpeg-utils/">ffmpeg-utils</a>(1) manual</code> for the required syntax.</p>
 <dt><code>clev, center_mix_level</code></dt>
@@ -137,8 +136,7 @@ description: "ffmpeg-resampler – FFmpeg Resampler"
 <dd> select Dolby Pro Logic II</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;none&quot;</tt>.</dd></dl>
 <dt><code>filter_type</code></dt>
 <dd> For swr only, select resampling filter type. This only affects resampling operations. </dd>

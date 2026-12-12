@@ -25,10 +25,10 @@ description: "pwconv, pwunconv, grpconv, grpunconv – convert to and from shado
 <p> Likewise <code>pwunconv</code> and <code>grpunconv</code> are similar. Passwords in the main file are updated from the shadowed file. Entries which exist in the main file but not in the shadowed file are left alone. Finally, the shadowed file is removed. Some password aging information is lost by <code>pwunconv</code>. It will convert what it can.</p>
 <h2>Options</h2>
 <p>The options which apply to the <code>pwconv</code>, <code>pwunconv</code>, <code>grpconv</code>, and <code>grpunconv</code> commands are: </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help message and exit.</dd></dl>
-<p> <code>-R</code>, <code>&#8211;root</code>&nbsp;<i>CHROOT_DIR</i></p>
+<p> <code>-R</code>, <code>--root</code>&nbsp;<i>CHROOT_DIR</i></p>
 <dl>
 <dd>Apply changes in the <i>CHROOT_DIR</i> directory and use the configuration files from the <i>CHROOT_DIR</i> directory.</dd></dl>
 <h2>Bugs</h2>

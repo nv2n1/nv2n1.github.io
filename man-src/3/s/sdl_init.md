@@ -29,7 +29,7 @@ description: "SDL_Init – Initializes SDL"
 <dt><code>SDL_INIT_NOPARACHUTE</code></dt>
 <dd>Prevents SDL from catching fatal signals.</dd>
 <dt><code>SDL_INIT_EVENTTHREAD</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>Return Value</h2>
 <p>Returns <code>-1</code> on an error or <code>0</code> on success.</p>
 <h2>See Also</h2>

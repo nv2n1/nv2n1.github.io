@@ -13,8 +13,7 @@ description: "w1_process_callbacks – execute each dev->async_list callback ent
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>w1_master device</dd></dl>
+<dd>w1_master device</dd></dl>
 <h2>Description</h2>
 <p>The w1 master list_mutex must be held.</p>
 <h2>Return</h2>

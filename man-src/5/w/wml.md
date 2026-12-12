@@ -31,7 +31,7 @@ description: "WML — The widget meta-language file format for creating uil comp
 <dd>Resource Definitions</dd></dl>
 <p> You can use space, tabs, or newlines anywhere in the syntax, as long as you do not split up keywords or strings, except that comments end at a newline. The order of elements is not important to the syntax. This description uses the following additional conventions to describe the syntax of the widget meta-language:</p>
 <dl>
-<dt>[&nbsp;<wbr>&nbsp;<wbr>]</dt>
+<dt>[&nbsp;&nbsp;]</dt>
 <dd>Indicates optional elements.</dd>
 <dt>&#8230;</dt>
 <dd>Indicates where an element of syntax can be repeated.</dd>
@@ -72,7 +72,7 @@ NewString;</code></pre>
  [ ... ]</pre>
 <p>A character set definition begins with the keyword <code>CharacterSet</code>. Following the <code>CharacterSet</code> keyword is a list of character sets that can be further modified with</p>
 <dl>
-<dt><code>FontListElementTag</code>&nbsp;<wbr>|&nbsp;<wbr><code>XmStringCharsetName</code></dt>
+<dt><code>FontListElementTag</code>&nbsp;|&nbsp;<code>XmStringCharsetName</code></dt>
 <dd>Specifies the name of the character set, which will become the character set component of a compound string segment created using this character set. This modifier is required.</dd>
 <dt><code>Alias</code></dt>
 <dd>Specifies one or more aliases for the character set name. Each alias can be used within UIL to refer to the same character set.</dd>
@@ -157,8 +157,7 @@ Children { any.child.name; [&#8230;] };<br/>
 <dt><code>Resources</code></dt>
 <dd>This lists the resources of the widget class. This keyword can be further modified with</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Default</code></dt>
 <dd>This specifies a new default value for this resource. Resource default values are usually set in the resource definition. If an inherited resource&#8217;s default value is changed by the class, the new default value should be noted here.</dd>
 <dt><code>Exclude</code></dt>

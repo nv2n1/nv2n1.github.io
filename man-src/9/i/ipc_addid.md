@@ -4,6 +4,7 @@ name: "ipc_addid"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ipc_addid/"
+description: "ipc_addid - add an ipc identifier"
 ---
 
 ipc_addid - add an ipc identifier
@@ -15,7 +16,7 @@ ipc_addid - add an ipc identifier
 <h2>Arguments</h2>
 
 <i>ids</i>
-<dl><dd></dd><dd>ipc identifier set</dd></dl>
+<dl><dd>ipc identifier set</dd></dl>
  
 
  <i>new</i>

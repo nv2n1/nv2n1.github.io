@@ -4,6 +4,7 @@ name: "abrt-xorg-conf"
 section: "5"
 letter: "a"
 url: "/docs/linux/man/5-abrt-xorg-conf/"
+description: "abrt-xorg.conf - Configuration file for abrt-action-analyze-xorg"
 ---
 
 abrt-xorg.conf - Configuration file for abrt-action-analyze-xorg

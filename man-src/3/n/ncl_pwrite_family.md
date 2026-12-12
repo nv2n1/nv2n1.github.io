@@ -4,6 +4,7 @@ name: "ncl_pwrite_family"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_pwrite_family/"
+description: "Pwrite_family - A utility for drawing text and other characters using polylines."
 ---
 
 Pwrite_family - A utility for drawing text and other characters using polylines.

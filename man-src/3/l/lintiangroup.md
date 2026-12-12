@@ -37,14 +37,10 @@ description: "Lintian::Group — A group of objects that Lintian can process"
 <dt>profile</dt>
 <dd>Hash with active jobs.</dd>
 <dt>&quot;saved_direct_dependencies&quot;</dt>
-<dd>
-</dd><dt>&quot;saved_direct_reliants&quot;</dt>
-<dd>
-</dd><dt>&quot;saved_spelling_exceptions&quot;</dt>
-<dd>
-</dd><dt>&quot;shared_storage&quot;</dt>
-<dd>
-</dd><dt>Lintian::Group-&gt;init_from_file (FILE)</dt>
+<dt>&quot;saved_direct_reliants&quot;</dt>
+<dt>&quot;saved_spelling_exceptions&quot;</dt>
+<dt>&quot;shared_storage&quot;</dt>
+<dt>Lintian::Group-&gt;init_from_file (FILE)</dt>
 <dd>Add all processables from .changes or .buildinfo file FILE.</dd>
 <dt>unpack</dt>
 <dd>Unpack this group.</dd>
@@ -63,8 +59,7 @@ description: "Lintian::Group — A group of objects that Lintian can process"
 <dd>Returns all binary (and udeb) processables in <tt>$group</tt>. </dd>
 <p> If <tt>$group</tt> does not have any binary processables then an empty list is returned.</p>
 <dt>$group-&gt;info</dt>
-<dd>
-</dd><dt>direct_dependencies (PROC)</dt>
+<dt>direct_dependencies (PROC)</dt>
 <dd>If PROC is a part of the underlying processable group, this method returns a listref containing all the direct dependencies of PROC. If PROC is not a part of the group, this returns undef. </dd>
 <p> Note: Only strong dependencies (Pre-Depends and Depends) are considered. </p>
 <p> Note: Self-dependencies (if any) are <i>not</i> included in the result.</p>

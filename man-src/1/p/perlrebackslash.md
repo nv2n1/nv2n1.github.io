@@ -257,7 +257,7 @@ description: "perlrebackslash – Perl Regular Expression Backslash Sequences an
 <p> In contrast, <code>&quot;\b{...}&quot;</code> and <code>&quot;\B{...}&quot;</code> may or may not match at the beginning and end of the line, depending on the boundary type. These implement the Unicode default boundaries, specified in &lt;<a rel="nofollow" href="http://www.unicode.org/reports/tr14/">http://www.unicode.org/reports/tr14/</a>&gt; and &lt;<a rel="nofollow" href="http://www.unicode.org/reports/tr29/">http://www.unicode.org/reports/tr29/</a>&gt;. The boundary types are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&quot;\b{gcb}&quot; or &quot;\b{g}&quot;</dt>
 <dd> <p> This matches a Unicode ``Grapheme Cluster Boundary&#8217;&#8216;. (Actually Perl always uses the improved ``extended&#8217;&#8216; grapheme cluster&quot;). These are explained below under &quot;<code>&quot;\X&quot;</code>&quot;. In fact, <code>&quot;\X&quot;</code> is another way to get the same functionality. It is equivalent to <code>&quot;/.+?\b{gcb}/&quot;</code>. Use whichever is most convenient for your situation. </p>

@@ -4,6 +4,7 @@ name: "stdstrstreambufstrstreambuf"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstrstreambufstrstreambuf/"
+description: "std::strstreambuf::~strstreambuf - std::strstreambuf::~strstreambuf"
 ---
 
 std::strstreambuf::~strstreambuf - std::strstreambuf::~strstreambuf
@@ -57,8 +58,8 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;my_alloc(4096) called 
-&nbsp;<wbr>&nbsp;1.23 
-&nbsp;<wbr>&nbsp;my_free() called 
-&nbsp;<wbr>&nbsp;my_alloc(4096) called 
-&nbsp;<wbr>&nbsp;1.23
+&nbsp;&nbsp;my_alloc(4096) called 
+&nbsp;&nbsp;1.23 
+&nbsp;&nbsp;my_free() called 
+&nbsp;&nbsp;my_alloc(4096) called 
+&nbsp;&nbsp;1.23

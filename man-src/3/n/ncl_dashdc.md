@@ -4,6 +4,7 @@ name: "ncl_dashdc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dashdc/"
+description: "DASHDC - Defines a dash pattern with labels. If DASHDC is called when the \"quick\" version of Dashline is used, an error exit results."
 ---
 
 DASHDC - Defines a dash pattern with labels. If DASHDC is called when the &quot;quick&quot; version of Dashline is used, an error exit results. 
@@ -18,7 +19,7 @@ DASHDC - Defines a dash pattern with labels. If DASHDC is called when the &quot;
 </dt><dd>(an input expression of type INTEGER) specifies that the length to be assigned to each increment of the line pattern is (JCRT/1023.) NDCs (Normalized Device Coordinates). Each increment is either a gap (represented by a dollar sign in IPAT) or a line segment (represented by an apostrophe in IPAT). JCRT must be greater than or equal to 1.
 </dd><dt>JSIZE
 </dt><dd>(an input expression of type INTEGER) specifies the width of the plotted characters, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt> 0
+</dd><dl COMPACT><dl COMPACT><dt> 0
 </dt><dd>.0078 NDCs
 </dd><dt> 1
 </dt><dd>.0117 NDCs

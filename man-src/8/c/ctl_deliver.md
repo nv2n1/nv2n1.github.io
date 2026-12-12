@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-ctl_deliver/"
 description: "ctl_deliver – perform operations on the duplicate delivery database"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>ctl_deliver &#8211; perform operations on the duplicate delivery database</p>
 <h2>Synopsis</h2>
@@ -27,6 +27,6 @@ description: "ctl_deliver – perform operations on the duplicate delivery datab
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-imapd-conf/">imapd.conf</a>(5)</code>, <code><a href="/docs/linux/man/8-cyrus-master/">cyrus-master</a>(8)</code> </p>

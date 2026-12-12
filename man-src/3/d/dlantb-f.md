@@ -36,7 +36,7 @@ description: "dlantb.f –"
  normI denotes the infinity norm of a matrix (maximum row sum) and
  normF denotes the Frobenius norm of a matrix (square root of sum of
  squares). Note that max(abs(A(i,j))) is not a consistent matrix norm.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>NORM</i> </dd>
@@ -79,7 +79,7 @@ description: "dlantb.f –"
 <pre> WORK is DOUBLE PRECISION array, dimension (MAX(1,LWORK)),
  where LWORK &gt;= N when NORM = 'I'; otherwise, WORK is not
  referenced.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

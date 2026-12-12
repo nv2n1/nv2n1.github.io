@@ -5,6 +5,7 @@ name: "find2perl"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-find2perl/"
+description: "find2perl - translate find command lines to Perl code"
 ---
 
 find2perl - translate find command lines to Perl code 

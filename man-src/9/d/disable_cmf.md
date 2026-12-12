@@ -13,8 +13,7 @@ description: "disable_cmf – switch off the channel measurement for a specific 
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>The ccw device to be disabled</dd></dl>
+<dd>The ccw device to be disabled</dd></dl>
 <h2>Description</h2>
 <p>Returns <code>0</code> for success or a negative error value.</p>
 <h2>Context</h2>

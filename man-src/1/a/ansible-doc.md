@@ -14,18 +14,15 @@ description: "ansible-doc – show documentation on Ansible modules"
 <h2>DESCRIPTION</h2>
 <p> <code>ansible-doc</code> displays information on modules installed in Ansible libraries. It displays a terse listing of modules and their short descriptions, provides a printout of their DOCUMENTATION strings, and it can create a short &quot;snippet&quot; which can be pasted into a playbook.</p>
 <h2>OPTIONS</h2>
-<p> <code>-M</code> <i>DIRECTORY</i>, <code>&#8211;module-path=</code><i>DIRECTORY</i></p>
+<p> <code>-M</code> <i>DIRECTORY</i>, <code>--module-path=</code><i>DIRECTORY</i></p>
 <dl>
-<dt>
-</dt><dd> the <i>DIRECTORY</i> search path to load modules from. The default is <i>/usr/share/ansible</i>. This can also be set with the ANSIBLE_LIBRARY environment variable.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;snippet=</code></p>
+<dd> the <i>DIRECTORY</i> search path to load modules from. The default is <i>/usr/share/ansible</i>. This can also be set with the ANSIBLE_LIBRARY environment variable.</dd></dl>
+<p> <code>-s</code>, <code>--snippet=</code></p>
 <dl>
-<dt>
-</dt><dd> Produce a snippet which can be copied into a playbook for modification, like a kind of task template.</dd></dl>
-<p> <code>-l</code>, <code>&#8211;list=</code></p>
+<dd> Produce a snippet which can be copied into a playbook for modification, like a kind of task template.</dd></dl>
+<p> <code>-l</code>, <code>--list=</code></p>
 <dl>
-<dt>
-</dt><dd> Produce a terse listing of modules and a short description of each.</dd></dl>
+<dd> Produce a terse listing of modules and a short description of each.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> ANSIBLE_LIBRARY &#8212; Override the default ansible module library path</p>
 <h2>FILES</h2>

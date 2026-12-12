@@ -4,6 +4,7 @@ name: "stdchronolocate_zone"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronolocate_zone/"
+description: "std::chrono::locate_zone - std::chrono::locate_zone"
 ---
 
 std::chrono::locate_zone - std::chrono::locate_zone
@@ -24,7 +25,7 @@ A call to this function that is the first reference to the time zone database wi
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;locate a time zone with the given name 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;locate a time zone with the given name 
 locate_zone <i>(public member function of std::chrono::tzdb)</i> 
 get_tzdb 
 get_tzdb_list accesses and controls the global time zone database information 

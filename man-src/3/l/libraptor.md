@@ -56,7 +56,7 @@ description: "libraptor – Raptor RDF parser and serializer library"
 <h2>LIBRARY INITIALISATION AND CLEANUP</h2>
 <dl>
 <dt><code>raptor_init()</code></dt>
-<dd>  </dd>
+
 <dt><code>raptor_finish()</code></dt>
 <dd> <p> Initialise and cleanup the library. These must be called before any raptor class such as raptor_parser, raptor_uri is created or used. </p>
  </dd></dl>
@@ -128,25 +128,25 @@ description: "libraptor – Raptor RDF parser and serializer library"
  </dd>
 <dt><code>int raptor_set_feature(raptor_parser *</code><i>parser</i><code>, raptor_feature </code><i>feature</i><code>, int </code><i>value</i><code>)</code></dt>
 <dd> <p> Set a parser feature <i>feature</i> to a particular <i>value</i>. Returns non 0 on failure or if the feature is unknown. The current defined parser features are: <br/>
-&nbsp;<wbr>&nbsp;<wbr><i>Feature&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Values</i> <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_ALLOW_BAGID</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_ALLOW_NON_NS_ATTRIBUTES</code>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_ALLOW_OTHER_PARSETYPES</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_ALLOW_RDF_TYPE_RDF_LIST</code>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_ASSUME_IS_RDF</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_CHECK_RDF_ID</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_HTML_LINK</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_HTML_TAG_SOUP</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_MICROFORMATS</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_NON_NFC_FATAL</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_NORMALIZE_LANGUAGE</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_NO_NET</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_RELATIVE_URIS</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_SCANNING</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_WARN_OTHER_PARSETYPES</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_WWW_TIMEOUT</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Integer <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_WWW_HTTP_CACHE_CONTROL</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>String <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_WWW_HTTP_USER_AGENT</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>String If the <i>allow_bagid</i> feature is true (default true) then the RDF/XML parser will support the rdf:bagID attribute that was removed from the RDF/XML language when it was revised. This support may be removed in future. If the <i>allow_non_ns_attributes</i> feature is true (default true), then the RDF/XML parser will allow non-XML namespaced attributes to be accepted as well as rdf: namespaced ones. For example, &#8216;about&#8217; and &#8216;ID&#8217; will be interpreted as if they were rdf:about and rdf:ID respectively. If the <i>allow_other_parsetypes</i> feature is true (default true) then the RDF/XML parser will allow unknown parsetypes to be present and will pass them on to the user. Unimplemented at present. If the <i>allow_rdf_type_rdf_list</i> feature is true (default false) then the RDF/XML parser will generate the idList rdf:type rdf:List triple in the handling of rdf:parseType=&quot;Collection&quot;. This triple was removed during the revising of RDF/XML after collections were initially added. If the <i>assume_is_rdf</i> feature is true (default false), then the RDF/XML parser will assume the content is RDF/XML, not require that rdf:RDF root element, and immediately interpret the content as RDF/XML. If the <i>check_rdf_id</i> feature is true (default true) then rdf:ID values will be checked for duplicates and cause an error if found. if the <i>html_link</i> feature is true (default true), look for head &amp;lt;link&amp;gt; to type rdf/xml for GRDDL parser If the <i>html_tag_soup</i> feature is true (default true), use a lax HTML parser if an XML parser fails when read HTML for GRDDL parser. If the <i>microformats</i> feature is true (default true), look for microformats for GRDDL parser. If the <i>non_nfc_fatal</i> feature is true (default false) then illegal Unicode Normal Form C in literals will give a fatal error, otherwise it gives a warning. If the <i>normalize_language</i> feature is true (default true) then XML language values such as from xml:lang will be normalized to lowercase. If the <i>no_net</i> feature is true (default false) then network requests are denied. If the <i>scanning</i> feature is true (default false), then the RDF/XML parser will look for embedded rdf:RDF elements inside the XML content, and not require that the XML start with an rdf:RDF root element. If the <i>www_timeout</i> feature is set to an integer larger than 0, it sets the timeout in seconds for internal WWW URI requests for the GRDDL parser. If the <i>www_http_cache_control</i> feature is set to a string value (default none), it is sent as the value of the HTTP Cache-Control: header in requests. If the <i>www_http_user_agent</i> feature is set to a string value, it is sent as the value of the HTTP User-Agent: header in requests. </p>
+&nbsp;&nbsp;<i>Feature&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Values</i> <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_ALLOW_BAGID</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_ALLOW_NON_NS_ATTRIBUTES</code>&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_ALLOW_OTHER_PARSETYPES</code>&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_ALLOW_RDF_TYPE_RDF_LIST</code>&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_ASSUME_IS_RDF</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_CHECK_RDF_ID</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_HTML_LINK</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_HTML_TAG_SOUP</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_MICROFORMATS</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_NON_NFC_FATAL</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_NORMALIZE_LANGUAGE</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_NO_NET</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_RELATIVE_URIS</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_SCANNING</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_WARN_OTHER_PARSETYPES</code>&nbsp;&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_WWW_TIMEOUT</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Integer <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_WWW_HTTP_CACHE_CONTROL</code>&nbsp;&nbsp;&nbsp;String <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_WWW_HTTP_USER_AGENT</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;String If the <i>allow_bagid</i> feature is true (default true) then the RDF/XML parser will support the rdf:bagID attribute that was removed from the RDF/XML language when it was revised. This support may be removed in future. If the <i>allow_non_ns_attributes</i> feature is true (default true), then the RDF/XML parser will allow non-XML namespaced attributes to be accepted as well as rdf: namespaced ones. For example, &#8216;about&#8217; and &#8216;ID&#8217; will be interpreted as if they were rdf:about and rdf:ID respectively. If the <i>allow_other_parsetypes</i> feature is true (default true) then the RDF/XML parser will allow unknown parsetypes to be present and will pass them on to the user. Unimplemented at present. If the <i>allow_rdf_type_rdf_list</i> feature is true (default false) then the RDF/XML parser will generate the idList rdf:type rdf:List triple in the handling of rdf:parseType=&quot;Collection&quot;. This triple was removed during the revising of RDF/XML after collections were initially added. If the <i>assume_is_rdf</i> feature is true (default false), then the RDF/XML parser will assume the content is RDF/XML, not require that rdf:RDF root element, and immediately interpret the content as RDF/XML. If the <i>check_rdf_id</i> feature is true (default true) then rdf:ID values will be checked for duplicates and cause an error if found. if the <i>html_link</i> feature is true (default true), look for head &amp;lt;link&amp;gt; to type rdf/xml for GRDDL parser If the <i>html_tag_soup</i> feature is true (default true), use a lax HTML parser if an XML parser fails when read HTML for GRDDL parser. If the <i>microformats</i> feature is true (default true), look for microformats for GRDDL parser. If the <i>non_nfc_fatal</i> feature is true (default false) then illegal Unicode Normal Form C in literals will give a fatal error, otherwise it gives a warning. If the <i>normalize_language</i> feature is true (default true) then XML language values such as from xml:lang will be normalized to lowercase. If the <i>no_net</i> feature is true (default false) then network requests are denied. If the <i>scanning</i> feature is true (default false), then the RDF/XML parser will look for embedded rdf:RDF elements inside the XML content, and not require that the XML start with an rdf:RDF root element. If the <i>www_timeout</i> feature is set to an integer larger than 0, it sets the timeout in seconds for internal WWW URI requests for the GRDDL parser. If the <i>www_http_cache_control</i> feature is set to a string value (default none), it is sent as the value of the HTTP Cache-Control: header in requests. If the <i>www_http_user_agent</i> feature is set to a string value, it is sent as the value of the HTTP User-Agent: header in requests. </p>
  </dd>
 <dt><code>raptor_parser_set_feature_string(raptor_parser *</code><i>parser</i>, raptor_feature <i>feature</i>, const unsigned char *<i>value</i>)</dt>
 <dd> <p> Set a parser feature <i>feature</i> to a particular string <i>value</i>. Returns non 0 on failure or if the feature is unknown. The current defined parser features are given in <code>raptor_set_feature</code> and at present only take integer values. If an integer value feature is set with this function, <i>value</i> is interpreted as an integer and then that value is used. </p>
@@ -222,7 +222,7 @@ description: "libraptor – Raptor RDF parser and serializer library"
 <dd> <p> Print a raptor statement object in N-Triples format, using all the escapes as defined in <a rel="nofollow" href="http://www.w3.org/TR/rdf-testcases/#ntriples">http://www.w3.org/TR/rdf-testcases/#ntriples</a> </p>
  </dd>
 <dt><code>raptor_statement_part_as_counted_string(const void *</code><i>term</i><code>, raptor_identifier_type </code><i>type</i><code>, raptor_uri* </code><i>literal_datatype</i><code>, const unsigned char *</code><i>literal_language</i><code>, size_t* </code><i>len_p</i><code>)</code></dt>
-<dd>  </dd>
+
 <dt><code>char* raptor_statement_part_as_string(const void *</code><i>term</i><code>, raptor_identifier_type </code><i>type</i><code>, raptor_uri* </code><i>literal_datatype</i><code>, const unsigned char *</code><i>literal_language</i><code>)</code></dt>
 <dd> <p> Turns part of raptor statement into N-Triples format, using all the escapes as defined in <a rel="nofollow" href="http://www.w3.org/TR/rdf-testcases/#ntriples">http://www.w3.org/TR/rdf-testcases/#ntriples</a> The part (subject, predicate, object) of the raptor_statement is passed in as <i>term</i>, the part type (subject_type, predicate_type, object_type) is passed in as <i>type</i>. When the part is a literal, the <i>literal_datatype</i> and <i>literal_language</i> fields are set, otherwise NULL (usually object_datatype, object_literal_language). </p>
  </dd>
@@ -233,8 +233,8 @@ description: "libraptor – Raptor RDF parser and serializer library"
 <dt><code>int raptor_format_locator(char *</code><i>buffer</i><code>, size_t </code><i>length</i><code>, raptor_locator* </code><i>locator</i><code>)</code></dt>
 <dd> <p> This method takes a <i>raptor_locator</i> object as passed to an error, warning or other handler callback and formats it into the <i>buffer</i> of size <i>length</i> bytes. If <i>buffer</i> is NULL or <i>length</i> is insufficient for the size of the formatted locator, returns the number of additional bytes required in the buffer to write the locator. </p>
 <p> In particular, if this form is used: <br/>
-&nbsp;<wbr>&nbsp;<wbr>length=raptor_format_locator(NULL, 0, locator) it will return in <i>length</i> the size of a buffer that can be allocated for <i>locator</i> and a second call will perform the formatting: <br/>
-&nbsp;<wbr>&nbsp;<wbr>raptor_format_locator(buffer, length, locator) </p>
+&nbsp;&nbsp;length=raptor_format_locator(NULL, 0, locator) it will return in <i>length</i> the size of a buffer that can be allocated for <i>locator</i> and a second call will perform the formatting: <br/>
+&nbsp;&nbsp;raptor_format_locator(buffer, length, locator) </p>
  </dd>
 <dt><code>void raptor_print_locator(FILE *</code><i>stream</i><code>, raptor_locator* </code><i>locator</i><code>)</code></dt>
 <dd> <p> This method takes a <i>raptor_locator</i> object as passed to an error, warning or other handler callback, formats and prints it to the given stdio <i>stream</i>. </p>
@@ -277,14 +277,14 @@ description: "libraptor – Raptor RDF parser and serializer library"
 <h2>XML UTILITY FUNCTIONS</h2>
 <dl>
 <dt><code>int raptor_xml_any_escape_string(const unsigned char* </code><i>string</i>, size_t <i>len</i>, unsigned char* <i>buffer</i>, size_t <i>length</i>, char <i>quote</i>, int <i>xml_version</i>, raptor_simple_message_handler <i>error_handler</i>, void* <i>error_data</i>)</dt>
-<dd>  </dd>
+
 <dt><code>int raptor_xml_escape_string(const unsigned char *</code><i>string</i><code>, size_t </code><i>len</i><code>, unsigned char *</code><i>buffer</i><code>, size_t </code><i>length</i><code>, char </code><i>quote</i><code>, raptor_message_handler </code><i>error_handler</i><code>, void *</code><i>error_data</i><code>)</code></dt>
 <dd> <p> Apply the XML escaping rules to the string given in (string, len) into the <i>buffer</i> of size <i>length</i>. If <i>quote</i> is given, the escaped content is for an XML attribute and the appropriate quote character XML element content (CDATA). The <i>error_handler</i> method along with <i>error_data</i> allow error reporting to be given. If buffer is NULL, returns the size of the buffer required to escape. Otherwise the return value is the number of bytes used or &lt;0 on failure. </p>
  </dd>
 <dd> <p> When an <i>xml_version</i> argument is present and has a value 10 (XML 1.0) or 11 (XML 1.1) then that version is used. The default with no argument is to generate XML 1.0. </p>
  </dd>
 <dt><code>int raptor_iostream_write_xml_any_escaped_string(raptor_iostream* </code><i>iostr</i>, const unsigned char* <i>string</i>, size_t <i>len</i>, char <i>quote</i>, int <i>xml_version</i>, raptor_simple_message_handler <i>error_handler</i>, void* <i>error_data</i>)</dt>
-<dd>  </dd>
+
 <dt><code>int raptor_iostream_write_xml_escaped_string(raptor_iostream* </code><i>iostr</i><code>, const unsigned char *</code><i>string</i><code>, size_t </code><i>len</i><code>, char </code><i>quote</i><code>, raptor_simple_message_handler </code><i>error_handler</i><code>, void *</code><i>error_data</i><code>)</code></dt>
 <dd> <p> Write an XML-escaped version of the string given in (string, len) to iostream <i>iostr</i>. If <i>quote</i> is given, the escaped content is for an XML attribute and the appropriate quote character is used, otherwise it is XML element content (CDATA). The <i>error_handler</i> method along with <i>error_data</i> allow error reporting to be given. </p>
  </dd>
@@ -316,11 +316,11 @@ description: "libraptor – Raptor RDF parser and serializer library"
 <dd> <p> Check that a given <i>string</i> is legal UTF-8 encoding and includes only legal Unicode characters U+0 to U+0x10ffff inclusive. Returns non-0 if the string is good. </p>
  </dd>
 <dt><code>int raptor_unicode_is_xml11_namestartchar(raptor_unichar </code><i>c</i>)</dt>
-<dd>  </dd>
+
 <dt><code>int raptor_unicode_is_xml10_namestartchar(raptor_unichar </code><i>c</i>)</dt>
-<dd>  </dd>
+
 <dt><code>int raptor_unicode_is_xml11_namechar(raptor_unichar </code><i>c</i>)</dt>
-<dd>  </dd>
+
 <dt><code>int raptor_unicode_is_xml10_namechar(raptor-unichar </code><i>c</i>)</dt>
 <dd> <p> Check that given Unicode characters are allowed as XML 1.0 or XML 1.0 names - either as the starting character (<code>*_namestartchar</code>) or continuing character (<code>*_namechar</code>). Returns non-0 if the character is allowed. </p>
  </dd></dl>
@@ -418,20 +418,20 @@ description: "libraptor – Raptor RDF parser and serializer library"
  </dd>
 <dt><code>int raptor_serializer_set_feature(raptor_serializer *</code><i>serializer</i><code>, raptor_feature </code><i>feature</i><code>, int </code><i>value</i><code>)</code></dt>
 <dd> <p> Set a serializer feature <i>feature</i> to a particular <i>value</i>. Returns non 0 on failure or if the feature is unknown. The current defined serializer features are: <br/>
-&nbsp;<wbr>&nbsp;<wbr><i>Feature&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Values</i> <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_RELATIVE_URIS</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_WRITE_BASE_URI</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_START_URI</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>URI String <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_BNODE_BORDER</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>String <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_BNODE_FILL</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>String <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_JSON_CALLBACK</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>String <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_JSON_EXTRA_DATA</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>String <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_LITERAL_BORDER</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>String <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_LITERAL_FILL</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>String <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_RESOURCE_BORDER</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>String <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_RESOURCE_FILL</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>String <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_RSS_TRIPLES</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>String <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_ATOM_ENTRY_URI</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>String </p>
+&nbsp;&nbsp;<i>Feature&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Values</i> <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_RELATIVE_URIS</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_WRITE_BASE_URI</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_START_URI</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;URI String <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_BNODE_BORDER</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;String <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_BNODE_FILL</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;String <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_JSON_CALLBACK</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;String <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_JSON_EXTRA_DATA</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;String <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_LITERAL_BORDER</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;String <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_LITERAL_FILL</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;String <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_RESOURCE_BORDER</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;String <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_RESOURCE_FILL</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;String <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_RSS_TRIPLES</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;String <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_ATOM_ENTRY_URI</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;String </p>
 <p> If the <i>relative_uris</i> feature is true (default false) then when serialising, preference is given to generating relative URIs where possible. If the <i>write_base_uri</i> feature is true (default true) then the atom, rdfxml, rdfxml-abbrev and turtle serializers will write an @base or xml:base directive in the output. If the <i>start_uri</i> feature is set to a URI it is used by the serializer to start serializing from. If the <i>bnode_border</i> feature is set, the DOT serializer uses it as the bnode border colour. If the <i>bnode_fill</i> feature is set, the DOT serializer uses it as the bnode fill colour. If the <i>json_callback</i> feature is set, the JSON serializers use it as the name of the callback to wrap the outer JSON object. If the <i>json_extra_data</i> feature is set, the JSON serializers use it as extra data inside the outer JSON object. If the <i>literal_border</i> feature is set, the DOT serializer uses it as the literal border colour. If the <i>literal_fill</i> feature is set, the DOT serializer uses it as the literal fill colour. If the <i>resource_border</i> feature is set, the DOT serializer uses it as the resource border colour. If the <i>resource_fill</i> feature is set, the DOT serializer uses it as the resource fill colour. If the <i>rss_triples</i> feature is set to the string &quot;rdf-xml&quot; for the rss-1.0 serializer or &quot;atom-triples&quot; for the atom serializer, it writes extra rdf triples into the serialized output. If the <i>atom_entry_uri</i> feature is set to a URI string, it is used to trigger generation of an atom entry document for the atom serializer. </p>
  </dd>
 <dt><code>int raptor_serializer_get_feature(raptor_serializer* </code><i>serializer</i><code>, raptor_feature </code><i>feature</i><code>)</code></dt>
@@ -482,17 +482,17 @@ description: "libraptor – Raptor RDF parser and serializer library"
 <dd> <p> Return a copy of the given raptor URI <i>uri</i>. </p>
  </dd>
 <dt><code>unsigned char* raptor_uri_as_counted_string(raptor_uri *uri, size_t* len_p)</code></dt>
-<dd>  </dd>
+
 <dt><code>unsigned char* raptor_uri_as_string(raptor_uri* </code><i>uri</i><code>)</code></dt>
 <dd> <p> Return a shared pointer to a string representation of the given raptor URI <i>uri</i>. This string is shared and must not be freed (otherwise see the <code>raptor_uri_to_*</code> methods below). If <code>raptor_uri_as_counted_string</code> is used, the length of the returned string is stored in *<i>len_p</i> if not NULL. </p>
  </dd>
 <dt><code>unsigned char* raptor_uri_to_counted_string(raptor_uri *</code><i>uri</i>, size_t *<i>len_p</i>)</dt>
-<dd>  </dd>
+
 <dt><code>unsigned char* raptor_uri_to_string(raptor_uri *</code><i>uri</i>)</dt>
 <dd> <p> Return a to a newly alloced string representation of the given raptor URI <i>uri</i>. This string must be freed by the caller using <code>raptor_free_memory</code>. If <code>raptor_uri_to_counted_string</code> is used, the length of the returned string is stored in *<i>len_p</i> if not NULL. </p>
  </dd>
 <dt><code>unsigned char* raptor_uri_to_relative_counted_uri_string(raptor_uri *</code><i>base_uri</i><code>, raptor_uri *</code><i>reference_uri</i><code>, size_t *</code><i>length_p</i><code>)</code></dt>
-<dd>  </dd>
+
 <dt><code>unsigned char* raptor_uri_to_relative_uri_string(raptor_uri *</code><i>base_uri</i><code>, raptor_uri *</code><i>reference_uri</i><code>)</code></dt>
 <dd> <p> Return a new relative URI string of a URI <i>reference_uri against a base URI base_uri</i>. The returned string must be freed with <code>raptor_free_memory</code>. If <code>raptor_uri_to_relative_counted_string</code> is used, the length of the returned string is stored in *<i>len_p</i> if not NULL. </p>
  </dd>
@@ -509,10 +509,10 @@ description: "libraptor – Raptor RDF parser and serializer library"
  </dd>
 <dt><code>char *raptor_uri_filename_to_uri_string(const unsigned char* </code><i>filename</i><code>)</code></dt>
 <dd> <p> This is a standalone function that turns a local filename (Windows or Unix style as appropriate for platform) into a URI string (file). <br/>
-&nbsp;<wbr>The returned string must be freed by the caller. Some systems require memory allocated in a library to be deallocated inside that library in which case <code>raptor_free_memory</code> may be used. </p>
+&nbsp;The returned string must be freed by the caller. Some systems require memory allocated in a library to be deallocated inside that library in which case <code>raptor_free_memory</code> may be used. </p>
  </dd>
 <dt><code>char *raptor_uri_uri_string_to_filename(const unsigned char* </code><i>uri_string</i><code>)</code></dt>
-<dd>  </dd>
+
 <dt><code>char *raptor_uri_uri_string_to_filename(const unsigned char* </code><i>uri_string</i><code>, unsigned char **</code><i>fragment_p</i>)</dt>
 <dd> <p> These are standalone functions that turn a URI string that represents a local filename (file:) into a filename, with optional URI fragment. If <i>fragment_p</i> is not NULL it points to the location to store a newly allocated string containing the fragment. The returned strings must be freed by the caller. Some systems require memory allocated in a library to be deallocated inside that library in which case <code>raptor_free_memory</code> may be used. </p>
  </dd>
@@ -535,7 +535,7 @@ description: "libraptor – Raptor RDF parser and serializer library"
 <h2>WWW CLASS INITIALISATION AND CLEANUP</h2>
 <dl>
 <dt><code>void raptor_www_init(void)</code></dt>
-<dd>  </dd>
+
 <dt><code>void raptor_www_finish(void)</code></dt>
 <dd> <p> Initialise or terminate the raptor_www infrastructure. raptor_www_init and raptor_finish are called by raptor_init and raptor_finish respecitively, otherwise must be called once each. </p>
  </dd>
@@ -550,7 +550,7 @@ description: "libraptor – Raptor RDF parser and serializer library"
 <h2>WWW CONSTRUCTORS</h2>
 <dl>
 <dt><code>raptor_www *raptor_www_new(void)</code></dt>
-<dd>  </dd>
+
 <dt><code>raptor_www *raptor_www_new_with_connection(void* </code><i>connection</i><code>)</code></dt>
 <dd> <p> Create a raptor WWW object capable of URI retrieval. If <i>connection</i> is given, it must match the connection object of the underlying WWW implementation. At present, this is only for libcurl, and allows you to re-use an existing curl handle, or use one which has been set up with some desired qualities. </p>
  </dd></dl>
@@ -657,7 +657,7 @@ description: "libraptor – Raptor RDF parser and serializer library"
 <h2>NAMESPACE CONSTRUCTORS</h2>
 <dl>
 <dt><code>raptor_namespace* raptor_new_namespace(raptor_namespace_stack *</code><i>nstack</i>, const unsigned char *<i>prefix</i>, const unsigned char *<i>ns_uri_string</i>, int <i>depth</i>)</dt>
-<dd>  </dd>
+
 <dt><code>raptor_namespace* raptor_new_namespace_from_uri(raptor_namespace_stack *</code><i>nstack</i>, const unsigned char *<i>prefix</i>, raptor_uri* <i>ns_uri</i>, int <i>depth</i>)</dt>
 <dd> <p> Create a new raptor_namespace object on the given namespace stack <i>nstack</i> with prefix <i>prefix</i> and namespace name either from URI string <i>ns_uri_string</i> or from copying URI <i>ns_uri</i>. If <i>prefix</i> is NULL, it defines the URI for the default namespace prefix. If the namespace name (<i>ns_uri_string</i> or <i>ns_uri</i>) is NULL, it undefines the given <i>prefix</i> in the current scope. Both prefix and URI may be NULL to undefine the default namespace. <i>depth</i> signifies the position of the namespace on the stack; 0 is the bottom of the stack and generally the first depth for user namespace declarations. Namespaces declared on the same depth (such as on the same XML element, typically) can be handily freed with <i>raptor_namespaces_end_for_depth</i> method on the namespace stack class. </p>
  </dd></dl>
@@ -696,7 +696,7 @@ description: "libraptor – Raptor RDF parser and serializer library"
 <h2>NAMESPACE STACK CONSTRUCTORS</h2>
 <dl>
 <dt><code>raptor_namespace_stack* raptor_new_namespaces(raptor_uri_handler *uri_handler, void *uri_context, raptor_simple_message_handler error_handler, void *error_data, int defaults)</code></dt>
-<dd>  </dd>
+
 <dt><code>int raptor_namespaces_init(raptor_namespace_stack *nstack, raptor_uri_handler *handler, void *context, raptor_simple_message_handler error_handler, void *error_data, int defaults)</code></dt>
 <dd> <p> Create or initialise a new raptor_namespace_stack object with the given URI and error handlers. <code>raptor_namespaces_new</code> allocates new memory for the namespace stack and <code>raptor_namespaces_init</code> initialises an existing declared <i>nstack</i>, which could be statically allocated. Note that <code>raptor_uri_get_handler</code> can be useful to return the current raptor URI handler/context. The <i>defaults</i> argument describes which default namespaces are declared in the empty stack. At present, 0 is none, 1 for just the XML namespace and 2 is for a typical set of namespaces used for RDF, RDFS, Dublin Core, OWL, ... that may vary over time. </p>
  </dd>
@@ -1058,11 +1058,11 @@ description: "libraptor – Raptor RDF parser and serializer library"
  </dd>
 <dt><code>int raptor_xml_writer_set_feature(raptor_xml_writer* </code><i>xml_writer</i>, raptor_feature <i>feature</i>, int <i>value</i>)</dt>
 <dd> <p> Set an XML writer feature <i>feature</i> to a particular <i>value</i>. Returns non 0 on failure or if the feature is unknown. The current defined writer features are: <br/>
-&nbsp;<wbr>&nbsp;<wbr><i>Feature&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Values</i> <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_WRITER_AUTO_INDENT</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_WRITER_AUTO_EMPTY</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_WRITER_INDENT_WIDTH</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Integer <br/>
-&nbsp;<wbr>&nbsp;<wbr><code>RAPTOR_FEATURE_WRITER_XML_DECLARATION</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Boolean&nbsp;<wbr>(non 0 true) If the <i>writer_auto_indent</i> feature is set (default true), the XML writer will automatically indent the output. If the <i>writer_auto_empty</i> feature is set (default true), the XML writer will automatically generate empty elements if a start/end element sequence has no content. If the <i>writer_indent_width</i> feature is set (default 2) if the XML writer is outputing indented XML, it will use that many spaces. If the <i>writer_xml_declaration</i> feature is set (default true) the XML declaration is written at the start of serialized XML. </p>
+&nbsp;&nbsp;<i>Feature&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Values</i> <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_WRITER_AUTO_INDENT</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_WRITER_AUTO_EMPTY</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_WRITER_INDENT_WIDTH</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Integer <br/>
+&nbsp;&nbsp;<code>RAPTOR_FEATURE_WRITER_XML_DECLARATION</code>&nbsp;&nbsp;&nbsp;Boolean&nbsp;(non 0 true) If the <i>writer_auto_indent</i> feature is set (default true), the XML writer will automatically indent the output. If the <i>writer_auto_empty</i> feature is set (default true), the XML writer will automatically generate empty elements if a start/end element sequence has no content. If the <i>writer_indent_width</i> feature is set (default 2) if the XML writer is outputing indented XML, it will use that many spaces. If the <i>writer_xml_declaration</i> feature is set (default true) the XML declaration is written at the start of serialized XML. </p>
  </dd>
 <dt><code>int raptor_xml_writer_set_feature_string(raptor_xml_writer *xml_writer, raptor_feature feature, const unsigned char *value)</code></dt>
 <dd> <p> Set an XML writer feature <i>feature</i> to a particular string <i>value</i>. Returns non 0 on failure or if the feature is unknown. The current defined XML writer features are given in <code>raptor_xml_writer_set_feature</code> and at present only take integer values. If an integer value feature is set with this function, <i>value</i> is interpreted as an integer and then that value is used. </p>
@@ -1258,23 +1258,23 @@ description: "libraptor – Raptor RDF parser and serializer library"
 <p> Added <code>raptor_new_uri_for_xmlbase</code>.  </p>
 <h3>0.9.6</h3>
 <p> In this version, the raptor/ntriples parser calling APIs were modified. The following table lists the changes: </p>
-<p> <i>OLD API <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>NEW API (0.9.6+)</i><br/>
+<p> <i>OLD API <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>NEW API (0.9.6+)</i><br/>
  <br/>
- <code>raptor_new()</code><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><code>raptor_new_parser(&quot;rdfxml&quot;)</code><br/>
+ <code>raptor_new()</code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code>raptor_new_parser(&quot;rdfxml&quot;)</code><br/>
  <br/>
- <code>ntriples_new()</code><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><code>raptor_new_parser(&quot;ntriples&quot;)</code><br/>
+ <code>ntriples_new()</code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code>raptor_new_parser(&quot;ntriples&quot;)</code><br/>
  <br/>
- <code>raptor_free</code><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><code>raptor_free_parser</code><br/>
+ <code>raptor_free</code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code>raptor_free_parser</code><br/>
  <br/>
- <code>ntriples_free</code><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><code>raptor_ntriples_parser</code><br/>
+ <code>ntriples_free</code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code>raptor_ntriples_parser</code><br/>
  <br/>
- <code>raptor_ntriples_parse_file</code><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><code>raptor_parse_file</code><br/>
+ <code>raptor_ntriples_parse_file</code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code>raptor_parse_file</code><br/>
  <br/>
- <code>raptor_ntriples_set_error_handler</code><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><code>raptor_set_error_handler</code><br/>
+ <code>raptor_ntriples_set_error_handler</code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code>raptor_set_error_handler</code><br/>
  <br/>
- <code>raptor_ntriples_set_fatal_error_handler</code><code>&nbsp;<wbr></code><code>raptor_set_fatal_error_handler</code><br/>
+ <code>raptor_ntriples_set_fatal_error_handler</code><code>&nbsp;</code><code>raptor_set_fatal_error_handler</code><br/>
  <br/>
- <code>raptor_ntriples_set_statement_handler</code><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><code>raptor_set_statement_handler</code><br/>
+ <code>raptor_ntriples_set_statement_handler</code><code>&nbsp;&nbsp;&nbsp;</code><code>raptor_set_statement_handler</code><br/>
  <br/>
   </p>
 <h2>CONFORMING TO</h2>

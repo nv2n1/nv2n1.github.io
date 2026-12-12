@@ -5,6 +5,7 @@ name: "kde4-gnash"
 section: "1"
 letter: "k"
 url: "/docs/linux/man/1-kde4-gnash/"
+description: "gnash, gtk-gnash, kde4-gnash - GNU Flash (SWF) Player"
 ---
 
 gnash, gtk-gnash, kde4-gnash - GNU Flash (SWF) Player

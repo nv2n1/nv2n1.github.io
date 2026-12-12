@@ -94,7 +94,7 @@ description: "QwtPlotItem –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>Representator </dd>
-<p>&nbsp;<wbr>A&nbsp;<wbr>&#8216;Representator&#8217;&nbsp;<wbr>is an item that represents some sort of data on the plot canvas. The different representator classes are organized according to the characteristics of the data:</p>
+<p>&nbsp;A&nbsp;&#8216;Representator&#8217;&nbsp;is an item that represents some sort of data on the plot canvas. The different representator classes are organized according to the characteristics of the data:</p>
 <dt> &bull;</dt>
 <dd><code>QwtPlotMarker</code> Represents a point or a horizontal/vertical coordinate</dd>
 <dt> &bull;</dt>
@@ -106,7 +106,7 @@ description: "QwtPlotItem –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>Decorators </dd>
-<p>&nbsp;<wbr>A&nbsp;<wbr>&#8216;Decorator&#8217;&nbsp;<wbr>is an item, that displays additional information, that is not related to any data:</p>
+<p>&nbsp;A&nbsp;&#8216;Decorator&#8217;&nbsp;is an item, that displays additional information, that is not related to any data:</p>
 <dt> &bull;</dt>
 <dd><code>QwtPlotGrid</code></dd>
 <dt> &bull;</dt>

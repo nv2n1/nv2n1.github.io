@@ -13,8 +13,7 @@ description: "scsi_dma_unmap – unmap command's sg lists mapped by scsi_dma_map
 <h2>Arguments</h2>
 <p><i>cmd</i></p>
 <dl>
-<dd>
-</dd><dd>scsi command</dd></dl>
+<dd>scsi command</dd></dl>
 <h2>Authors</h2>
 <p><code>James Bottomley</code> &lt;James.Bottomley [at] hansenpartnership.com&gt;</p>
 <dl>

@@ -4,6 +4,7 @@ name: "stdexceptionexception"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexceptionexception/"
+description: "std::exception::~exception - std::exception::~exception"
 ---
 
 std::exception::~exception - std::exception::~exception

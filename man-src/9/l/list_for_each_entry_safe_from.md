@@ -14,8 +14,7 @@ description: "list_for_each_entry_safe_from – iterate over list from current p
 <h2>Arguments</h2>
 <p><i>pos</i></p>
 <dl>
-<dd>
-</dd><dd>the type * to use as a loop cursor.</dd></dl>
+<dd>the type * to use as a loop cursor.</dd></dl>
 <p> <i>n</i></p>
 <dl>
 <dd>another type * to use as temporary storage</dd></dl>

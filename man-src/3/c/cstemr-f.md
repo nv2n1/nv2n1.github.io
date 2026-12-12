@@ -68,8 +68,8 @@ description: "cstemr.f –"
  (Any complex Hermitean tridiagonal matrix has real values on its diagonal
  and potentially complex numbers on its off-diagonals. By applying a
  similarity transform with an appropriate diagonal matrix
- diag(1,e^{i <br>
-hy_1}, ... , e^{i <br>
+ diag(1,e^{i <br/>
+hy_1}, ... , e^{i <br/>
 hy_{n-1}}), the complex Hermitean
  matrix can be transformed into a real symmetric matrix and complex
  arithmetic can be entirely avoided.)
@@ -79,7 +79,7 @@ hy_{n-1}}), the complex Hermitean
  Since LAPACK drivers overwrite the matrix data with the eigenvectors,
  CSTEMR accepts complex workspace to facilitate interoperability
  with CUNMTR or CUPMTR.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>JOBZ</i> </dd>
@@ -208,7 +208,7 @@ hy_{n-1}}), the complex Hermitean
  Here, the digit X = ABS( IINFO ) &lt; 10, where IINFO is
  the nonzero error code returned by SLARRE or
  CLARRV, respectively.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -221,10 +221,10 @@ hy_{n-1}}), the complex Hermitean
 <p> <code>Contributors: </code></p>
 <dl COMPACT>
 <dd>Beresford Parlett, University of California, Berkeley, USA </dd>
-<p>&nbsp;<wbr>Jim Demmel, University of California, Berkeley, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Inderjit Dhillon, University of Texas, Austin, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Osni Marques, LBNL/NERSC, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Christof Voemel, University of California, Berkeley, USA&nbsp;<wbr></dl>
+<p>&nbsp;Jim Demmel, University of California, Berkeley, USA&nbsp; </p>
+<p>&nbsp;Inderjit Dhillon, University of Texas, Austin, USA&nbsp; </p>
+<p>&nbsp;Osni Marques, LBNL/NERSC, USA&nbsp; </p>
+<p>&nbsp;Christof Voemel, University of California, Berkeley, USA&nbsp;</dl>
 <p> Definition at line 328 of file cstemr.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

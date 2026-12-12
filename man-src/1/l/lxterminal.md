@@ -17,33 +17,27 @@ description: "lxterminal – a lightweight terminal emulator based on GTK+ for t
 <p> <code>lxterminal</code> is a program that provides a terminal emulator for the desktop, usually for LXDE. It is a lightweight GTK+ 2.x based desktop panel.</p>
 <h2>OPTIONS</h2>
 <p> This program follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below. </p>
-<p> <code>-e </code><i>STRING</i> <code>&#8211;command=</code><i>STRING</i></p>
+<p> <code>-e </code><i>STRING</i> <code>--command=</code><i>STRING</i></p>
 <dl>
-<dt>
-</dt><dd> Execute the argument to this option inside the terminal.</dd></dl>
-<p> <code>-t </code><i>STRING</i> <code>&#8211;title=</code><i>STRING</i></p>
+<dd> Execute the argument to this option inside the terminal.</dd></dl>
+<p> <code>-t </code><i>STRING</i> <code>--title=</code><i>STRING</i></p>
 <dl>
-<dt>
-</dt><dd> Set the terminal&#8217;s title.</dd></dl>
-<p> <code>&#8211;working-directory=</code><i>DIRECTORY</i></p>
+<dd> Set the terminal&#8217;s title.</dd></dl>
+<p> <code>--working-directory=</code><i>DIRECTORY</i></p>
 <dl>
-<dt>
-</dt><dd> Set the terminal&#8217;s working directory.</dd></dl>
-<p> <code>&#8211;geometry=</code><i>CHARACTERS</i><code>x</code><i>LINES</i></p>
+<dd> Set the terminal&#8217;s working directory.</dd></dl>
+<p> <code>--geometry=</code><i>CHARACTERS</i><code>x</code><i>LINES</i></p>
 <dl>
-<dt>
-</dt><dd> Set the terminal&#8217;s size in characters and lines.</dd></dl>
-<p> <code>-l</code> <code>&#8211;loginshell</code></p>
+<dd> Set the terminal&#8217;s size in characters and lines.</dd></dl>
+<p> <code>-l</code> <code>--loginshell</code></p>
 <dl>
-<dt>
-</dt><dd> Executes login shell.</dd></dl>
+<dd> Executes login shell.</dd></dl>
 <h2>AUTHOR</h2>
 <p> This manual page was written by paulliu grandpaul [at] gmail.com for the Debian system (but may be used by others). Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 2 any later version published by the Free Software Foundation. </p>
 <p> On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL.</p>
 <h2>AUTHOR</h2>
 <p> <code>Ying-Chun Liu</code></p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 2008 paulliu </p>

@@ -58,19 +58,13 @@ description: "rpcinfo – report RPC information"
 <pre> example$ rpcinfo -s klaxon</pre>
 <dl>
 <dt><code>program Ta </code>version(s) Ta netid(s) Ta service Ta owner</dt>
-<dd>
-</dd><dt><code>100000 Ta </code>2,3,4 Ta local,tcp,udp,tcp6,udp6 Ta rpcbind Ta super-user</dt>
-<dd>
-</dd><dt><code>100008 Ta </code>1 Ta udp,tcp,udp6,tcp6 Ta walld Ta super-user</dt>
-<dd>
-</dd><dt><code>100002 Ta </code>2,1 Ta udp,udp6 Ta rusersd Ta super-user</dt>
-<dd>
-</dd><dt><code>100001 Ta </code>2,3,4 Ta udp,udp6 Ta rstatd Ta super-user</dt>
-<dd>
-</dd><dt><code>100012 Ta </code>1 Ta udp,tcp Ta sprayd Ta super-user</dt>
-<dd>
-</dd><dt><code>100007 Ta </code>3 Ta udp,tcp Ta ypbind Ta super-user</dt>
-<dd></dd></dl>
+<dt><code>100000 Ta </code>2,3,4 Ta local,tcp,udp,tcp6,udp6 Ta rpcbind Ta super-user</dt>
+<dt><code>100008 Ta </code>1 Ta udp,tcp,udp6,tcp6 Ta walld Ta super-user</dt>
+<dt><code>100002 Ta </code>2,1 Ta udp,udp6 Ta rusersd Ta super-user</dt>
+<dt><code>100001 Ta </code>2,3,4 Ta udp,udp6 Ta rstatd Ta super-user</dt>
+<dt><code>100012 Ta </code>1 Ta udp,tcp Ta sprayd Ta super-user</dt>
+<dt><code>100007 Ta </code>3 Ta udp,tcp Ta ypbind Ta super-user</dt>
+</dl>
 <p> To show whether the RPC service with program number <i>prognum</i> and version <i>versnum</i> is registered on the machine named <code>klaxon</code> for the transport TCP use: </p>
 <pre> example% rpcinfo -T tcp klaxon prognum versnum</pre>
 <p>To show all RPC services registered with version 2 of the <code>rpcbind</code> protocol on the local machine use: </p>

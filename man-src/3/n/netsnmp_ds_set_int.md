@@ -161,14 +161,12 @@ void netsnmp_ds_shutdown(void);</code></pre>
 <dt><code>int netsnmp_ds_register_config(u_char </code><i>type</i><code>, const char *</code><i>ftype</i><code>, const char *</code><i>token</i><code>, int </code><i>store</i><code>, int </code><i>which</i><code>);</code></dt>
 <dd>Registers a configuration file directive <i>token</i> and attaches it to a default storage type and slot. Specifically, <i>store</i> and <i>which</i> indicate the storage slot in the data type indicated by <i>type,</i> where <i>type</i> is one of the following constants: <code>ASN_BOOLEAN</code>, <code>ASN_INTEGER</code>, or <code>ASN_OCTET_STR</code>. The <i>ftype</i> variable indicates the file name base string searched for the <i>token</i> keyword. For example, the following call:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>netsnmp_ds_register_config(ASN_INTEGER, &quot;snmp&quot;, &quot;testtoken&quot;, DS_APPLICATION_ID, 5)</dd></dl>
 </dl>
 <dd>would indicate that when the snmp.conf file(s) were found and parsed, that any line beginning with the word &quot;testtoken&quot; should be read and the value after &quot;testtoken&quot; should be stored into the int_storage[DS_APPLICATION_ID][5] slot. For example the following line in the configuration file:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>testtoken 502</dd></dl>
 </dl>
 <dd>would set int_storage[DS_APPLICATION_ID][5] = 502. This function returns <code>SNMPERR_SUCCESS</code> if the registration was made successfully, or <code>SNMPERR_GENERR</code> if the registration was not made (perhaps because the <i>store</i> and <i>which</i> parameters do not correspond to a valid slot, or because of a memory allocation failure).</dd>

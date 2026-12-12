@@ -16,14 +16,14 @@ description: "PAPI_get_component_index –"
 @param name
  name of component to find index for
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre> int cidx;
  cidx = PAPI_get_component_index(&quot;cuda&quot;);
  if (cidx==PAPI_OK) {
  printf(&quot;The CUDA component is cidx %d,cidx);
  }
 * </pre>
-<p>&nbsp;<wbr><code>PAPI_get_component_index()</code>&nbsp;<wbr>returns the component index of the named component. This is useful for finding out if a specified component exists.&nbsp;<wbr>&nbsp;<wbr> </p>
+<p>&nbsp;<code>PAPI_get_component_index()</code>&nbsp;returns the component index of the named component. This is useful for finding out if a specified component exists.&nbsp;&nbsp; </p>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_get_event_component</code></dd></dl>

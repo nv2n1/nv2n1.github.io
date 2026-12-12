@@ -11,8 +11,7 @@ description: "npm"
 <p> <code>npm</code> </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm install-ci-test
 alias: npm cit

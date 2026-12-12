@@ -223,8 +223,7 @@ description: "ssh-keygen – OpenSSH authentication key utility"
 <dt><code>clear</code></dt>
 <dd> Clear all enabled permissions. This is useful for clearing the default set of permissions so permissions may be added individually. </dd>
 <dt><code>critical : </code><i>name </i>[<code>= </code><i>contents</i> ]</dt>
-<dd>
-</dd><dt><code>extension : </code><i>name </i>[<code>= </code><i>contents</i> ]</dt>
+<dt><code>extension : </code><i>name </i>[<code>= </code><i>contents</i> ]</dt>
 <dd> Includes an arbitrary certificate critical option or extension. The specified <i>name</i> should include a domain suffix, e.g. &#8220;name [at] example.com&#8221; If <i>contents</i> is specified then it is included as the contents of the extension/option encoded as a string, otherwise the extension/option is created with no contents (usually indicating a flag). Extensions may be ignored by a client or server that does not recognise them, whereas unknown critical options will cause the certificate to be refused. </dd>
 <dt><code>force-command = </code><i>command</i></dt>
 <dd> Forces the execution of <i>command</i> instead of any shell or command specified by the user when the certificate is used for authentication. </dd>
@@ -307,35 +306,24 @@ user1[at] example.com, user2[at] example.com ssh - rsa AAAAX1...
 <h2>FILES</h2>
 <dl>
 <dt><code>~/.ssh/id_dsa </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ecdsa </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ecdsa_sk </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ed25519 </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ed25519_sk </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_rsa </code></dt>
+<dt><code>~/.ssh/id_ecdsa </code></dt>
+<dt><code>~/.ssh/id_ecdsa_sk </code></dt>
+<dt><code>~/.ssh/id_ed25519 </code></dt>
+<dt><code>~/.ssh/id_ed25519_sk </code></dt>
+<dt><code>~/.ssh/id_rsa </code></dt>
 <dd> Contains the DSA, ECDSA, authenticator-hosted ECDSA, Ed25519, authenticator-hosted Ed25519 or RSA authentication identity of the user. This file should not be readable by anyone but the user. It is possible to specify a passphrase when generating the key; that passphrase will be used to encrypt the private part of this file using 128-bit AES. This file is not automatically accessed by <code>ssh-keygen</code> but it is offered as the default file for the private key. <a href="/docs/linux/man/1-ssh/">ssh</a>(1) will read this file when a login attempt is made. </dd>
 <dt><code>~/.ssh/id_dsa.pub </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ecdsa.pub </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ecdsa_sk.pub </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ed25519.pub </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ed25519_sk.pub </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_rsa.pub </code></dt>
+<dt><code>~/.ssh/id_ecdsa.pub </code></dt>
+<dt><code>~/.ssh/id_ecdsa_sk.pub </code></dt>
+<dt><code>~/.ssh/id_ed25519.pub </code></dt>
+<dt><code>~/.ssh/id_ed25519_sk.pub </code></dt>
+<dt><code>~/.ssh/id_rsa.pub </code></dt>
 <dd> Contains the DSA, ECDSA, authenticator-hosted ECDSA, Ed25519, authenticator-hosted Ed25519 or RSA public key for authentication. The contents of this file should be added to ~/.ssh/authorized_keys on all machines where the user wishes to log in using public key authentication. There is no need to keep the contents of this file secret. </dd>
 <dt><code>/etc/ssh/moduli </code></dt>
 <dd> Contains Diffie-Hellman groups used for DH-GEX. The file format is described in <a href="/docs/linux/man/5-moduli/">moduli</a>(5).</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-ssh/">ssh</a>(1), ssh-add1, ssh-agent1, <a href="/docs/linux/man/5-moduli/">moduli</a>(5), <a href="/docs/linux/man/8-sshd/">sshd</a>(8)</p>
 <dl>
-<dt>
-</dt><dd> <i>RFC 4716</i> <i>&quot;The Secure Shell (SSH) Public Key File Format&quot;</i> 2006</dd></dl>
+<dd> <i>RFC 4716</i> <i>&quot;The Secure Shell (SSH) Public Key File Format&quot;</i> 2006</dd></dl>
 <h2>AUTHORS</h2>
 <p> OpenSSH is a derivative of the original and free ssh 1.2.12 release by Tatu Ylonen. Aaron Campbell, Bob Beck, Markus Friedl, Niels Provos, Theo de Raadt and Dug Song removed many bugs, re-added newer features and created OpenSSH. Markus Friedl contributed the support for SSH protocol versions 1.5 and 2.0. </p>

@@ -45,16 +45,14 @@ description: "texconfig – configures teTeX or TeX Live"
 <dt><code>faq</code></dt>
 <dd> Display the list of Frequently Asked Questions about <code>teTeX</code> (and their answers).</dd>
 <dt><code>font vardir DIR, font ro, font rw</code></dt>
-<dd>
-</dd><dt><code>formats</code></dt>
+<dt><code>formats</code></dt>
 <dd> This command allows to edit <code><a href="/docs/linux/man/5-fmtutil-cnf/">fmtutil.cnf</a>(5)</code> and (re)creates any new or changed formats afterwards.</dd>
 <dt><code>hyphen FORMAT</code></dt>
 <dd> This command allows to edit the hyphenation configuration file for formats that support this, and recreates the formats afterwards to enable the new languages. Available formats are shown when no <i>FORMAT</i> is given.</dd>
-<dt>
-</dt><dd> Note that for formats that use LaTeX&#8217;s <i>language.dat,</i><br/>
-&nbsp;<wbr>e.g. <i>(pdf)jadetex</i> and <i>latex</i> itself, this change is not persistent, since this file is a generated file. You should not use this command in these cases, read <code>update-language(1)</code> for alternatives.</dd>
+<dd> Note that for formats that use LaTeX&#8217;s <i>language.dat,</i><br/>
+&nbsp;e.g. <i>(pdf)jadetex</i> and <i>latex</i> itself, this change is not persistent, since this file is a generated file. You should not use this command in these cases, read <code>update-language(1)</code> for alternatives.</dd>
 <dt><code>init [format]</code></dt>
-<dd> Recreate <i>format</i> or all formats if none is given, and the font information. This is the same as calling <code>fmtutil &#8211;byfmt format</code> or <code>fmtutil &#8211;all,</code> respectively, followed by <code>updmap.</code></dd>
+<dd> Recreate <i>format</i> or all formats if none is given, and the font information. This is the same as calling <code>fmtutil --byfmt format</code> or <code>fmtutil --all,</code> respectively, followed by <code>updmap.</code></dd>
 <dt><code>mode-list</code></dt>
 <dd> List available printer modes, together with the printers they were developed for, and their DPI resolution</dd>
 <dt><code>mode MODE</code></dt>

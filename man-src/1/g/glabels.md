@@ -18,25 +18,25 @@ description: "glabels – Label and business card creation program for GNOME"
 <p> <code>glabels-batch</code> is a command line utility to print labels previously prepared with <code>glabels.</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Display a summary of available command-line options.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Display a short usage summary.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Print program version information.</dd></dl>
 <p> <code>Options specific to glabels-batch</code></p>
 <dl>
-<dt><code>-o</code> <i>filename</i>, <code>&#8211;output</code>=<i>filename</i></dt>
+<dt><code>-o</code> <i>filename</i>, <code>--output</code>=<i>filename</i></dt>
 <dd> Set output filename to <i>filename</i>. (default=&quot;output.ps&quot;)</dd>
-<dt><code>-s</code> <i>n</i>, <code>&#8211;sheets</code>=<i>n</i></dt>
+<dt><code>-s</code> <i>n</i>, <code>--sheets</code>=<i>n</i></dt>
 <dd> Set number of sheets to <i>n</i>. (default=1)</dd>
-<dt><code>-c</code> <i>n</i>, <code>&#8211;copies</code>=<i>n</i></dt>
+<dt><code>-c</code> <i>n</i>, <code>--copies</code>=<i>n</i></dt>
 <dd> Set number of copies to <i>n</i>. (default=1)</dd>
-<dt><code>-f</code> <i>n</i>, <code>&#8211;first</code>=<i>n</i></dt>
+<dt><code>-f</code> <i>n</i>, <code>--first</code>=<i>n</i></dt>
 <dd> Set label on first sheet to start printing from to <i>n</i>. (default=1)</dd>
-<dt><code>-l</code>, <code>&#8211;outline</code></dt>
+<dt><code>-l</code>, <code>--outline</code></dt>
 <dd> Print outlines around labels. This is useful for testing printer alignment or printing proof sheets.</dd>
-<dt><code>-r</code>, <code>&#8211;reverse</code></dt>
+<dt><code>-r</code>, <code>--reverse</code></dt>
 <dd> Print mirror image of labels. This is useful for clear labels intended to be seen from the back through glass. </dd>
 </dl>
 <h2>FILES</h2>

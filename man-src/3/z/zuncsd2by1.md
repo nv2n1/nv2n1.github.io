@@ -30,7 +30,7 @@ description: "zuncsd2by1.f –"
  R-by-R nonnegative diagonal matrices satisfying C^2 + S^2 = I, in
  which R = MIN(P,M-P,Q,M-Q)..fi
 <code>Parameters:</code>
-<dl><dt></dt><dd><i>JOBU1</i> 
+<dl><dd><i>JOBU1</i> 
  JOBU1 is CHARACTER
  = 'Y': U1 is computed;
  otherwise: U1 is not computed.</pre>
@@ -104,7 +104,7 @@ description: "zuncsd2by1.f –"
 <p><i>LWORK</i> </p>
 <pre> LWORK is INTEGER
  The dimension of the array WORK.</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre> If LWORK = -1, then a workspace query is assumed; the routine
  only calculates the optimal size of the WORK array, returns
  this value as the first entry of the work array, and no error
@@ -124,17 +124,17 @@ description: "zuncsd2by1.f –"
  only calculates the optimal size of the RWORK array, returns
  this value as the first entry of the work array, and no error
  message related to LRWORK is issued by XERBLA.
- <br>
+ <br/>
 aram[out] IWORK
  nsion (M-MIN(P,M-P,Q,M-Q))</pre>
-<p>&nbsp;<wbr><br/>
+<p>&nbsp;<br/>
  <i>INFO</i> </p>
 <pre> INFO is INTEGER
  = 0: successful exit.
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.
  &gt; 0: ZBBCSD did not converge. See the description of WORK
  above for details.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>References: </code></p>
 <dl>
 <dd>[1] Brian D. Sutton. Computing the complete CS decomposition. Numer. Algorithms, 50(1):33-65, 2009.</dd></dl>

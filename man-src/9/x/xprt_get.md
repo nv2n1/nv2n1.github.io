@@ -4,6 +4,7 @@ name: "xprt_get"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xprt_get/"
+description: "xprt_get - return a reference to an RPC transport."
 ---
 
 xprt_get - return a reference to an RPC transport.
@@ -15,7 +16,7 @@ xprt_get - return a reference to an RPC transport.
 <h2>Arguments</h2>
 
 <i>xprt</i>
-<dl><dd></dd><dd>pointer to the transport</dd></dl>
+<dl><dd>pointer to the transport</dd></dl>
 
 <h2>Copyright</h2>
 

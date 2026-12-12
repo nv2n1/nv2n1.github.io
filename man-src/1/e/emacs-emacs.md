@@ -18,134 +18,130 @@ description: "emacs – GNU project Emacs editor"
 <h3>Emacs Options</h3>
 <p>The following options are of general interest:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>file</i></dt>
 <dd>Edit <i>file</i>.</dd>
-<dt><code>&#8211;file=</code><i>file</i>, <code>&#8211;find-file=</code><i>file</i>, <code>&#8211;visit=</code><i>file</i></dt>
+<dt><code>--file=</code><i>file</i>, <code>--find-file=</code><i>file</i>, <code>--visit=</code><i>file</i></dt>
 <dd>The same as specifying <i>file</i> directly as an argument.</dd>
 <dt><code>+</code><i>number</i></dt>
 <dd>Go to the line specified by <i>number</i> (do not insert a space between the &quot;+&quot; sign and the number). This applies only to the next file specified.</dd>
 <dt><code>+</code><i>line:column</i></dt>
 <dd>Go to the specified <i>line</i> and <i>column</i>.</dd>
-<dt><code>&#8211;chdir=</code><i>directory</i></dt>
+<dt><code>--chdir=</code><i>directory</i></dt>
 <dd>Change to <i>directory</i>.</dd>
-<dt><code>-q</code>, <code>&#8211;no-init-file</code></dt>
+<dt><code>-q</code>, <code>--no-init-file</code></dt>
 <dd>Do not load an init file.</dd>
-<dt><code>-nl</code>, <code>&#8211;no-shared-memory</code></dt>
+<dt><code>-nl</code>, <code>--no-shared-memory</code></dt>
 <dd>Do not use shared memory.</dd>
-<dt><code>&#8211;no-site-file</code></dt>
+<dt><code>--no-site-file</code></dt>
 <dd>Do not load the site-wide startup file.</dd>
-<dt><code>-nsl</code>, <code>&#8211;no-site-lisp</code></dt>
+<dt><code>-nsl</code>, <code>--no-site-lisp</code></dt>
 <dd>Do not add site-lisp directories to load-path.</dd>
-<dt><code>&#8211;no-desktop</code></dt>
+<dt><code>--no-desktop</code></dt>
 <dd>Do not load a saved desktop.</dd>
-<dt><code>-Q</code>, <code>&#8211;quick</code></dt>
+<dt><code>-Q</code>, <code>--quick</code></dt>
 <dd>Similar to &quot;-q &#8211;no-site-file &#8211;no-splash&quot;. Also, avoid processing X resources.</dd>
-<dt><code>&#8211;no-splash</code></dt>
+<dt><code>--no-splash</code></dt>
 <dd>Do not display a splash screen during start-up.</dd>
-<dt><code>&#8211;debug-init</code></dt>
+<dt><code>--debug-init</code></dt>
 <dd>Enable <i>Emacs</i> Lisp debugger during the processing of the user init file <code>~/.emacs</code>. This is useful for debugging problems in the init file.</dd>
-<dt><code>-u</code><i> user</i>, <code>&#8211;user=</code><i>user</i></dt>
+<dt><code>-u</code><i> user</i>, <code>--user=</code><i>user</i></dt>
 <dd>Load <i>user</i>&#8216;s init file.</dd>
-<dt><code>-t</code><i> file</i>, <code>&#8211;terminal=</code><i>file</i></dt>
+<dt><code>-t</code><i> file</i>, <code>--terminal=</code><i>file</i></dt>
 <dd>Use specified <i>file</i> as the terminal instead of using stdin/stdout. This must be the first argument specified in the command line.</dd>
-<dt><code>&#8211;daemon</code><i></i>[=name], <code>&#8211;bg-daemon</code><i></i>[=name]</dt>
+<dt><code>--daemon</code><i></i>[=name], <code>--bg-daemon</code><i></i>[=name]</dt>
 <dd>Start Emacs as a daemon, enabling the Emacs server and disconnecting from the terminal. You can then use the emacsclient (see <code><a href="/docs/linux/man/1-emacsclient/">emacsclient</a></code>(1)) command to connect to the server (with optional <i>name</i>).</dd>
-<dt><code>&#8211;fg-daemon</code><i></i>[=name]</dt>
+<dt><code>--fg-daemon</code><i></i>[=name]</dt>
 <dd>Like &quot;&#8211;bg-daemon&quot;, but don&#8217;t disconnect from the terminal.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Display <i>Emacs</i> version information and exit.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Display this help and exit.</dd></dl>
 </dl>
 <p> The following options are Lisp-oriented (these options are processed in the order encountered):</p>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>-f</code><i> function</i>, <code>&#8211;funcall=</code><i>function</i></dt>
+<dl>
+<dt><code>-f</code><i> function</i>, <code>--funcall=</code><i>function</i></dt>
 <dd>Execute the lisp function <i>function</i>.</dd>
-<dt><code>-l</code><i> file</i>, <code>&#8211;load=</code><i>file</i></dt>
+<dt><code>-l</code><i> file</i>, <code>--load=</code><i>file</i></dt>
 <dd>Load the lisp code in the file <i>file</i>.</dd>
-<dt><code>&#8211;eval=</code><i>expr</i>, <code>&#8211;execute=</code><i>expr</i></dt>
+<dt><code>--eval=</code><i>expr</i>, <code>--execute=</code><i>expr</i></dt>
 <dd>Evaluate the Lisp expression <i>expr</i>.</dd></dl>
 </dl>
 <p> The following options are useful when running <i>Emacs</i> as a batch editor:</p>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>&#8211;batch</code></dt>
+<dl>
+<dt><code>--batch</code></dt>
 <dd>Edit in batch mode. The editor will send messages to stderr. You must use -l and -f options to specify files to execute and functions to call.</dd>
-<dt><code>&#8211;script=</code><i>file</i></dt>
+<dt><code>--script=</code><i>file</i></dt>
 <dd>Run <i>file</i> as an Emacs Lisp script.</dd>
-<dt><code>&#8211;insert=</code><i>file</i></dt>
+<dt><code>--insert=</code><i>file</i></dt>
 <dd>Insert contents of <i>file</i> into the current buffer.</dd>
-<dt><code>&#8211;kill</code></dt>
+<dt><code>--kill</code></dt>
 <dd>Exit <i>Emacs</i> while in batch mode.</dd>
-<dt><code>-L</code><i> dir</i>, <code>&#8211;directory=</code><i>dir</i></dt>
+<dt><code>-L</code><i> dir</i>, <code>--directory=</code><i>dir</i></dt>
 <dd>Add <i>dir</i> to the list of directories <i>Emacs</i> searches for Lisp files.</dd></dl>
 </dl>
 <h3>Using Emacs with X</h3>
 <p><i>Emacs</i> has been tailored to work well with the X window system. If you run <i>Emacs</i> from under X windows, it will create its own X window to display in. You will probably want to start the editor as a background process so that you can continue using your original window. </p>
 <p> <i>Emacs</i> can be started with the following X switches:</p>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>&#8211;name=</code><i>name</i></dt>
+<dl>
+<dt><code>--name=</code><i>name</i></dt>
 <dd>Specify the name which should be assigned to the initial <i>Emacs</i> window. This controls looking up X resources as well as the window title.</dd>
-<dt><code>-T</code><i> name</i>, <code>&#8211;title=</code><i>name</i></dt>
+<dt><code>-T</code><i> name</i>, <code>--title=</code><i>name</i></dt>
 <dd>Specify the title for the initial X window.</dd>
-<dt><code>-r</code>, <code>-rv</code>, <code>&#8211;reverse-video</code></dt>
+<dt><code>-r</code>, <code>-rv</code>, <code>--reverse-video</code></dt>
 <dd>Display the <i>Emacs</i> window in reverse video.</dd>
-<dt><code>-fn</code><i> font</i>, <code>&#8211;font=</code><i>font</i></dt>
+<dt><code>-fn</code><i> font</i>, <code>--font=</code><i>font</i></dt>
 <dd>Set the <i>Emacs</i> window&#8217;s font to that specified by <i>font</i>. You will find the various <i>X</i> fonts in the <i>/usr/lib/X11/fonts</i> directory. Note that <i>Emacs</i> will only accept fixed width fonts. Under the X11 Release 4 font-naming conventions, any font with the value &quot;m&quot; or &quot;c&quot; in the eleventh field of the font name is a fixed width font. Furthermore, fonts whose name are of the form <i>width</i>x<i>height</i> are generally fixed width, as is the font <i>fixed</i>. See <code><a href="/docs/linux/man/1-xlsfonts/">xlsfonts</a></code>(1) for more information. </dd>
 <p> When you specify a font, be sure to put a space between the switch and the font name.</p>
-<dt><code>&#8211;xrm=</code><i>resources</i></dt>
+<dt><code>--xrm=</code><i>resources</i></dt>
 <dd>Set additional X resources.</dd>
-<dt><code>&#8211;color</code>, &#8211;color=<i>mode</i></dt>
+<dt><code>--color</code>, &#8211;color=<i>mode</i></dt>
 <dd>Override color mode for character terminals; <i>mode</i> defaults to &quot;auto&quot;, and can also be &quot;never&quot;, &quot;auto&quot;, &quot;always&quot;, or a mode name like &quot;ansi8&quot;.</dd>
-<dt><code>-bw</code><i> pixels</i>, <code>&#8211;border-width=</code><i>pixels</i></dt>
+<dt><code>-bw</code><i> pixels</i>, <code>--border-width=</code><i>pixels</i></dt>
 <dd>Set the <i>Emacs</i> window&#8217;s border width to the number of pixels specified by <i>pixels</i>. Defaults to one pixel on each side of the window.</dd>
-<dt><code>-ib</code><i> pixels</i>, <code>&#8211;internal-border=</code><i>pixels</i></dt>
+<dt><code>-ib</code><i> pixels</i>, <code>--internal-border=</code><i>pixels</i></dt>
 <dd>Set the window&#8217;s internal border width to the number of pixels specified by <i>pixels</i>. Defaults to one pixel of padding on each side of the window.</dd>
-<dt><code>-g</code><i> geometry</i>, <code>&#8211;geometry=</code><i>geometry</i></dt>
+<dt><code>-g</code><i> geometry</i>, <code>--geometry=</code><i>geometry</i></dt>
 <dd>Set the <i>Emacs</i> window&#8217;s width, height, and position as specified. The geometry specification is in the standard X format; see <code><a href="/docs/linux/man/7-x/">X</a></code>(7) for more information. The width and height are specified in characters; the default for GUI frames is 80 by 36. See the Emacs manual, section &quot;Options for Window Size and Position&quot;, for information on how window sizes interact with selecting or deselecting the tool bar and menu bar.</dd>
-<dt><code>-lsp</code><i> pixels</i>, <code>&#8211;line-spacing=</code><i>pixels</i></dt>
+<dt><code>-lsp</code><i> pixels</i>, <code>--line-spacing=</code><i>pixels</i></dt>
 <dd>Additional space to put between lines.</dd>
-<dt><code>-vb</code>, <code>&#8211;vertical-scroll-bars</code></dt>
+<dt><code>-vb</code>, <code>--vertical-scroll-bars</code></dt>
 <dd>Enable vertical scrollbars.</dd>
-<dt><code>-fh</code>, <code>&#8211;fullheight</code></dt>
+<dt><code>-fh</code>, <code>--fullheight</code></dt>
 <dd>Make the first frame as high as the screen.</dd>
-<dt><code>-fs</code>, <code>&#8211;fullscreen</code></dt>
+<dt><code>-fs</code>, <code>--fullscreen</code></dt>
 <dd>Make the first frame fullscreen.</dd>
-<dt><code>-fw</code>, <code>&#8211;fullwidth</code></dt>
+<dt><code>-fw</code>, <code>--fullwidth</code></dt>
 <dd>Make the first frame as wide as the screen.</dd>
-<dt><code>-mm</code>, <code>&#8211;maximized</code></dt>
+<dt><code>-mm</code>, <code>--maximized</code></dt>
 <dd>Maximize the first frame, like &quot;-fw -fh&quot;.</dd>
-<dt><code>-fg</code><i> color</i>, <code>&#8211;foreground-color=</code><i>color</i></dt>
+<dt><code>-fg</code><i> color</i>, <code>--foreground-color=</code><i>color</i></dt>
 <dd>On color displays, set the color of the text. </dd>
 <p> Use the command <i>M-x list-colors-display</i> for a list of valid color names.</p>
-<dt><code>-bg</code><i> color</i>, <code>&#8211;background-color=</code><i>color</i></dt>
+<dt><code>-bg</code><i> color</i>, <code>--background-color=</code><i>color</i></dt>
 <dd>On color displays, set the color of the window&#8217;s background.</dd>
-<dt><code>-bd</code><i> color</i>, <code>&#8211;border-color=</code><i>color</i></dt>
+<dt><code>-bd</code><i> color</i>, <code>--border-color=</code><i>color</i></dt>
 <dd>On color displays, set the color of the window&#8217;s border.</dd>
-<dt><code>-cr</code><i> color</i>, <code>&#8211;cursor-color=</code><i>color</i></dt>
+<dt><code>-cr</code><i> color</i>, <code>--cursor-color=</code><i>color</i></dt>
 <dd>On color displays, set the color of the window&#8217;s text cursor.</dd>
-<dt><code>-ms</code><i> color</i>, <code>&#8211;mouse-color=</code><i>color</i></dt>
+<dt><code>-ms</code><i> color</i>, <code>--mouse-color=</code><i>color</i></dt>
 <dd>On color displays, set the color of the window&#8217;s mouse cursor.</dd>
-<dt><code>-d</code><i> displayname</i>, <code>&#8211;display=</code><i>displayname</i></dt>
+<dt><code>-d</code><i> displayname</i>, <code>--display=</code><i>displayname</i></dt>
 <dd>Create the <i>Emacs</i> window on the display specified by <i>displayname</i>. Must be the first option specified in the command line.</dd>
-<dt><code>-nbi</code>, <code>&#8211;no-bitmap-icon</code></dt>
+<dt><code>-nbi</code>, <code>--no-bitmap-icon</code></dt>
 <dd>Do not use picture of gnu for Emacs icon.</dd>
-<dt><code>&#8211;iconic</code></dt>
+<dt><code>--iconic</code></dt>
 <dd>Start <i>Emacs</i> in iconified state.</dd>
-<dt><code>-nbc</code>, <code>&#8211;no-blinking-cursor</code></dt>
+<dt><code>-nbc</code>, <code>--no-blinking-cursor</code></dt>
 <dd>Disable blinking cursor.</dd>
-<dt><code>&#8211;parent-id=</code><i>xid</i></dt>
+<dt><code>--parent-id=</code><i>xid</i></dt>
 <dd>Set parent window.</dd>
-<dt><code>-nw</code>, <code>&#8211;no-window-system</code></dt>
+<dt><code>-nw</code>, <code>--no-window-system</code></dt>
 <dd>Tell <i>Emacs</i> not to create a graphical frame. If you use this switch when invoking <i>Emacs</i> from an <code><a href="/docs/linux/man/1-xterm/">xterm</a></code>(1) window, display is done in that window.</dd>
-<dt><code>-D</code>, <code>&#8211;basic-display</code></dt>
+<dt><code>-D</code>, <code>--basic-display</code></dt>
 <dd>This option disables many display features; use it for debugging Emacs.</dd></dl>
 </dl>
 <p> You can set <i>X</i> default values for your <i>Emacs</i> windows in your <i>.Xresources</i> file (see <code><a href="/docs/linux/man/1-xrdb/">xrdb</a></code>(1)). Use the following format:</p>
@@ -153,8 +149,7 @@ description: "emacs – GNU project Emacs editor"
 <dd>emacs.<i>keyword</i>:<i>value</i></dd></dl>
 <p> where <i>value</i> specifies the default value of <i>keyword</i>. <i>Emacs</i> lets you set default values for the following keywords:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>background</code> (class <code>Background</code>)</dt>
 <dd>For color displays, sets the window&#8217;s background color.</dd>
 <dt><code>bitmapIcon</code> (class <code>BitmapIcon</code>)</dt>
@@ -212,7 +207,7 @@ description: "emacs – GNU project Emacs editor"
 <dt><code>verticalScrollBars</code> (class <code>ScrollBars</code>)</dt>
 <dd>Gives frames scroll bars if <i>on</i>; suppresses scroll bars if <i>off</i>.</dd>
 <dt><code>visualClass</code> (class <code>VisualClass</code>)</dt>
-<dd>Specify the &quot;visual&quot; that X should use. This tells X how to handle colors. The value should start with one of <i>TrueColor</i>, <i>PseudoColor</i>, <i>DirectColor</i>, <i>StaticColor</i>, <i>GrayScale</i>, and <i>StaticGray</i>, followed by <code>&#8211;</code><i>depth</i>, where <i>depth</i> is the number of color planes.</dd></dl>
+<dd>Specify the &quot;visual&quot; that X should use. This tells X how to handle colors. The value should start with one of <i>TrueColor</i>, <i>PseudoColor</i>, <i>DirectColor</i>, <i>StaticColor</i>, <i>GrayScale</i>, and <i>StaticGray</i>, followed by <code>--</code><i>depth</i>, where <i>depth</i> is the number of color planes.</dd></dl>
 </dl>
 <h2>Manuals</h2>
 <p>You can order printed copies of the GNU Emacs Manual from the Free Software Foundation, which develops GNU software. See the online store at &lt;<a rel="nofollow" href="https://shop.fsf.org/">https://shop.fsf.org/</a>&gt;.<br/>

@@ -4,6 +4,7 @@ name: "stdexperimentalpackaged_taskpackaged_tasklibraryfundamentalsts"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpackaged_taskpackaged_tasklibraryfundamentalsts/"
+description: "std::experimental::packaged_task<R(Args...)>::packaged_task(libraryfundamentalsTS) -..."
 ---
 
 std::experimental::packaged_task&lt;R(Args...)&gt;::packaged_task(libraryfundamentalsTS) - std::experimental::packaged_task&lt;R(Args...)&gt;::packaged_task(libraryfundamentalsTS)

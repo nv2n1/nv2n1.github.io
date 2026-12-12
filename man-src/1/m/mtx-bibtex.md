@@ -10,16 +10,16 @@ description: "mtx-bibtex – bibtex helpers"
 
 <p>&nbsp;mtx-bibtex &#8211; bibtex helpers </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script bibtex [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script bibtex [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>bibtex helpers</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;toxml</code></dt>
+<dt><code>--toxml</code></dt>
 <dd> convert bibtex database(s) to xml</dd>
-<dt><code>&#8211;tolua</code></dt>
+<dt><code>--tolua</code></dt>
 <dd> convert bibtex database(s) to lua</dd>
-<dt><code>&#8211;search</code></dt>
+<dt><code>--search</code></dt>
 <dd> seatch bibtex database(s)</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

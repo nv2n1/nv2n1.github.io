@@ -4,6 +4,7 @@ name: "smokeping_matchers_checklatency"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_matchers_checklatency/"
+description: "Smokeping::matchers::CheckLatency - Edge triggered alert to check latency is under a value for x number of samples"
 ---
 
 Smokeping::matchers::CheckLatency - Edge triggered alert to check latency is under a value for x number of samples 

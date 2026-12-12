@@ -16,18 +16,15 @@ description: "podofoxmp – Modify or extract XMP information from a PDF file"
 <h2>OPTIONS</h2>
 <p> <code>[inputfile]</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Input PDF file. This is the only option needed to extract the XMP information from a PDF file.</dd></dl>
 <p> <code>[xmpfile]</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Optional file that provides PDF XMP structure. It must be used in conjuction with an [outputfile].</dd></dl>
 <p> <code>[outputfile]</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Output PDF file. It is only used in conjuction with an [xmpfile].</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-podofobox/">podofobox</a></code>(1), <code>podofocolor</code>(1), <code><a href="/docs/linux/man/1-podofocountpages/">podofocountpages</a></code>(1), <code><a href="/docs/linux/man/1-podofocrop/">podofocrop</a></code>(1), <code><a href="/docs/linux/man/1-podofoencrypt/">podofoencrypt</a></code>(1), <code>podofogc</code>(1), <code><a href="/docs/linux/man/1-podofoimg2pdf/">podofoimg2pdf</a></code>(1), <code><a href="/docs/linux/man/1-podofoimgextract/">podofoimgextract</a></code>(1), <code><a href="/docs/linux/man/1-podofoimpose/">podofoimpose</a></code>(1), <code><a href="/docs/linux/man/1-podofoincrementalupdates/">podofoincrementalupdates</a></code>(1), <code><a href="/docs/linux/man/1-podofomerge/">podofomerge</a></code>(1), <code><a href="/docs/linux/man/1-podofopages/">podofopages</a></code>(1), <code><a href="/docs/linux/man/1-podofopdfinfo/">podofopdfinfo</a></code>(1), <code><a href="/docs/linux/man/1-podofotxt2pdf/">podofotxt2pdf</a></code>(1), <code><a href="/docs/linux/man/1-podofotxtextract/">podofotxtextract</a></code>(1), <code><a href="/docs/linux/man/1-podofouncompress/">podofouncompress</a></code>(1) </p>

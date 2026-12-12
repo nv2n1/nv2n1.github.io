@@ -25,8 +25,8 @@ y &#8211; floating point value</p>
 <p>The built-in operator&lt; and operator&gt; for floating-point numbers may raise FE_INVALID if one or both of the arguments is NaN. This function is a &quot;quiet&quot; version of the expression x &lt; y || x &gt; y. </p>
 <h2>See also</h2>
 <p>isless checks if the first floating-point argument is less than the second<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 isgreater checks if the first floating-point argument is greater than the second<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i> </p>

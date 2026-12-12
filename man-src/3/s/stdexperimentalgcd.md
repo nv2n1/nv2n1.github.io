@@ -4,6 +4,7 @@ name: "stdexperimentalgcd"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalgcd/"
+description: "std::experimental::gcd - std::experimental::gcd"
 ---
 
 std::experimental::gcd - std::experimental::gcd
@@ -32,5 +33,5 @@ Throws no exceptions.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constexpr function template returning the least common multiple of two integers 
+&nbsp;&nbsp;&nbsp;&nbsp;constexpr function template returning the least common multiple of two integers 
 lcm <i>(function template)</i> 

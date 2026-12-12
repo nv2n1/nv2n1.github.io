@@ -12,27 +12,27 @@ description: "dlm_tool – a utility for the dlm and dlm_controld daemon"
 <p><code>dlm_tool</code> [COMMAND] [OPTIONS] [ <i>name</i> ] </p>
 <h2>Commands</h2>
 <p><code>ls</code><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Display dlm_controld internal lockspace state.</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Display dlm_controld internal lockspace state.</p>
 <p> <code>status</code><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Dump dlm_controld daemon state.</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Dump dlm_controld daemon state.</p>
 <p> <code>dump</code><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Dump dlm_controld debug buffer.</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Dump dlm_controld debug buffer.</p>
 <p> <code>dump_config</code><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Dump dlm_controld config settings.</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Dump dlm_controld config settings.</p>
 <p> <code>fence_ack</code><i> nodeid</i><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Quit trying to fence a node.</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Quit trying to fence a node.</p>
 <p> <code>log_plock</code><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Dump dlm_controld plock debug buffer.</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Dump dlm_controld plock debug buffer.</p>
 <p> <code>plocks</code><i> name</i><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Dump posix locks from dlm_controld for the lockspace.</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Dump posix locks from dlm_controld for the lockspace.</p>
 <p> <code>join</code><i> name</i><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Join a lockspace.</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Join a lockspace.</p>
 <p> <code>leave</code><i> name</i><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Leave a lockspace.</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Leave a lockspace.</p>
 <p> <code>lockdebug</code><i> name</i><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Complete display of locks from the lockspace.</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Complete display of locks from the lockspace.</p>
 <p> <code>lockdump</code><i> name</i><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Minimal display of locks from the lockspace (deprecated).</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Minimal display of locks from the lockspace (deprecated).</p>
 <h2>Options</h2>
 <p><code>-n</code> Show all node information in ls. </p>
 <p> <code>-d</code> 0|1 Resource directory off/on in join, default 0 </p>

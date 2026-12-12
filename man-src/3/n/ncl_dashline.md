@@ -4,6 +4,7 @@ name: "ncl_dashline"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dashline/"
+description: "Dashline - A set of line-drawing routines that can be used to generate various dashed line patterns (including solid), can add labels to the lines, can..."
 ---
 
 Dashline - A set of line-drawing routines that can be used to generate various dashed line patterns (including solid), can add labels to the lines, can smooth the lines, and can suppress crowding of lines. There are four different versions of Dashline: &quot;normal&quot;, &quot;quick&quot;, &quot;smooth&quot;, and &quot;super&quot;. See the ACCESS Section for details on how to invoke the various versions. 

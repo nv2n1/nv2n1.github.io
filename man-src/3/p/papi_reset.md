@@ -24,7 +24,7 @@ description: "PAPI_reset –"
 PAPI_reset() zeroes the values of the counters contained in EventSet. 
 This call assumes an initialized PAPI library and a properly added event set 
 @par Example:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>int EventSet = PAPI_NULL;
 int Events[] = {PAPI_TOT_INS, PAPI_FP_OPS};
 int ret;

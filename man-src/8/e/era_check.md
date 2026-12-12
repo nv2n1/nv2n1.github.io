@@ -15,13 +15,13 @@ description: "era_check – validate era metadata on device or file."
 <p> This tool cannot be run on live metadata.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Print help and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Print version information and exit.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd>Suppress output messages, return only exit code.</dd>
-<dt><code>&#8211;super-block-only</code></dt>
+<dt><code>--super-block-only</code></dt>
 <dd>Only check the superblock is present.</dd></dl>
 <h2>Example</h2>
 <p>Analyse thin provisioning metadata on logical volume /dev/vg/metadata: </p>

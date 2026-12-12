@@ -164,8 +164,7 @@ void setCDKUSliderVerticalChar(
 <dt><code>currentValue</code></dt>
 <dd> is the value of the slider field when the widget is activated.</dd>
 <dt><code>lowValue</code> and</dt>
-<dd>
-</dd><dt><code>highValue</code></dt>
+<dt><code>highValue</code></dt>
 <dd> are the low and high values of the widget respectively.</dd>
 <dt><code>increment</code></dt>
 <dd> is the regular increment value</dd>
@@ -176,8 +175,7 @@ void setCDKUSliderVerticalChar(
 <dt><code>shadow</code></dt>
 <dd> turns the shadow on or off around this widget.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
+<dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
 <dt><code>positionCDKUSlider</code></dt>
 <dd> allows the user to move the widget around the screen via the cursor/keypad keys. See <code>cdk_position (3)</code> for key bindings.</dd>
 <dt><code>setCDKUSlider</code></dt>

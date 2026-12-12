@@ -4,6 +4,7 @@ name: "ncl_wmdrrg"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_wmdrrg/"
+description: "WMDRRG - plots weather map regions (indicating \"snow\", \"rain\", etc.), or solid regions indicating temperature zones."
 ---
 
 WMDRRG - plots weather map regions (indicating &quot;snow&quot;, &quot;rain&quot;, etc.), or solid regions indicating temperature zones.
@@ -28,13 +29,13 @@ CALL WMDRRG(N,X,Y,ITYPE,NC,XC,YC)
 </dt><dd>(Real, Input) - The Y coordinates (specified in world coordinates) of N points that specify the control points of a spline curve that will be fitted to represent the requested region.
 </dd><dt>ITYPE
 </dt><dd>(Character, Input) - Indicates the weather type to fill the region with, or a solid color.
-</dd><dl><dd></dd><dl><dt>ITYPE can be one of:
-</dt><dd>&nbsp;<wbr>'T'&nbsp;<wbr>for thunderstorms 
-&nbsp;<wbr>'SH'&nbsp;<wbr>for showers 
-&nbsp;<wbr>'R'&nbsp;<wbr>for rain 
-&nbsp;<wbr>'F'&nbsp;<wbr>for flurries 
-&nbsp;<wbr>'SN'&nbsp;<wbr>for snow 
-&nbsp;<wbr>'I'&nbsp;<wbr>for ice <pre><code>'INDEXnn' where the number &quot;nn&quot; denotes a color index for a solid fill.
+</dd><dl><dl><dt>ITYPE can be one of:
+</dt><dd>&nbsp;'T'&nbsp;for thunderstorms 
+&nbsp;'SH'&nbsp;for showers 
+&nbsp;'R'&nbsp;for rain 
+&nbsp;'F'&nbsp;for flurries 
+&nbsp;'SN'&nbsp;for snow 
+&nbsp;'I'&nbsp;for ice <pre><code>'INDEXnn' where the number &quot;nn&quot; denotes a color index for a solid fill.
 NC
 (Integer, input) - If NC is greater than 2, then the region resulting from
 the spline fit to ((X(I),Y(I)),I=1,N) will be clipped against the region in

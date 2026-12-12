@@ -4,6 +4,7 @@ name: "collectd-email"
 section: "5"
 letter: "c"
 url: "/docs/linux/man/5-collectd-email/"
+description: "collectd-email - Documentation of collectd's \"email plugin\""
 ---
 
 collectd-email - Documentation of collectd's &quot;email plugin&quot;

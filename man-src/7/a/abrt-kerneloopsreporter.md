@@ -4,6 +4,7 @@ name: "abrt-kerneloopsreporter"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-abrt-kerneloopsreporter/"
+description: "KerneloopsReporter plugin for abrt(8)"
 ---
 
 KerneloopsReporter plugin for abrt(8)

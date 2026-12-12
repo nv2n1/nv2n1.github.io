@@ -83,10 +83,10 @@ description: "imake – C preprocessor interface to the make utility"
 <p> Note that <i>site.def</i> gets included twice, once before the <i>*.cf</i> file and once after. Although most site customizations should be specified after the <i>*.cf</i> file, some, such as the choice of compiler, need to be specified before, because other variable settings may depend on them. </p>
 <p> The first time <i>site.def</i> is included, the variable BeforeVendorCF is defined, and the second time, the variable AfterVendorCF is defined. All code in <i>site.def</i> should be inside an #ifdef for one of these symbols.</p>
 <h2>FILES</h2>
-<p> Imakefile.c<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>temporary input file for cpp</p>
-<p> /tmp/Imf.XXXXXX<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>temporary Makefile for -s</p>
-<p> /tmp/IIf.XXXXXX<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>temporary Imakefile if specified Imakefile uses # comments</p>
-<p> /usr/bin/cpp<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>default C preprocessor</p>
+<p> Imakefile.c<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>temporary input file for cpp</p>
+<p> /tmp/Imf.XXXXXX<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>temporary Makefile for -s</p>
+<p> /tmp/IIf.XXXXXX<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>temporary Imakefile if specified Imakefile uses # comments</p>
+<p> /usr/bin/cpp<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>default C preprocessor</p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-make/">make</a>(1), <a href="/docs/linux/man/1-xmkmf/">xmkmf</a>(1)<br/>
  Paul DuBois, <i>imake-Related Software and Documentation,</i> <a rel="nofollow" href="http://www.snake.net/software/imake-stuff/">http://www.snake.net/software/imake-stuff/</a><br/>

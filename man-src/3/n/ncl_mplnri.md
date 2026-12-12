@@ -4,6 +4,7 @@ name: "ncl_mplnri"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mplnri/"
+description: "MPLNRI - Reads information from a specified EZMAP database."
 ---
 
 MPLNRI - Reads information from a specified EZMAP database. 

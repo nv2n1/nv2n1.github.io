@@ -4,6 +4,7 @@ name: "stdmake_unsigned"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmake_unsigned/"
+description: "std::make_unsigned - std::make_unsigned"
 ---
 
 std::make_unsigned - std::make_unsigned
@@ -48,18 +49,18 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;char_type is 'unsigned char'? : true 
-&nbsp;<wbr>&nbsp;int_type is 'unsigned int'? : true 
-&nbsp;<wbr>&nbsp;long_type is 'volatile unsigned long'? : true
+&nbsp;&nbsp;char_type is 'unsigned char'? : true 
+&nbsp;&nbsp;int_type is 'unsigned int'? : true 
+&nbsp;&nbsp;long_type is 'volatile unsigned long'? : true
 
 <h2>See also</h2>
 
 is_signed checks if a type is a signed arithmetic type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 is_unsigned checks if a type is an unsigned arithmetic type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 make_signed makes the given integral type signed 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

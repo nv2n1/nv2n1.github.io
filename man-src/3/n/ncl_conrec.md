@@ -4,6 +4,7 @@ name: "ncl_conrec"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_conrec/"
+description: "CONREC - draws a two dimensional contour map from data stored in a rectangular array. The contour lines are labeled."
 ---
 
 CONREC - draws a two dimensional contour map from data stored in a rectangular array. The contour lines are labeled. 

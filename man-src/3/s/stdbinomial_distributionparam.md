@@ -40,5 +40,5 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;A sample of Binomial( 1, 0.5): 0<br/>
-&nbsp;<wbr>&nbsp;A sample of Binomial(100, 0.9): 94</p>
+<p>&nbsp;&nbsp;A sample of Binomial( 1, 0.5): 0<br/>
+&nbsp;&nbsp;A sample of Binomial(100, 0.9): 94</p>

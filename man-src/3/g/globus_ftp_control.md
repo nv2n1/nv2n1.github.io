@@ -43,6 +43,6 @@ globus_module_activate(GLOBUS_FTP_CONTROL_MODULE);
 <pre>
 globus_module_deactivate(GLOBUS_FTP_CONTROL_MODULE);
 </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for globus_ftp_control from the source code. </p>

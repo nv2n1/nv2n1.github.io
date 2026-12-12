@@ -5,6 +5,7 @@ name: "abrt-action-save-package-data"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-action-save-package-data/"
+description: "abrt-action-save-package-data - Query package database and save package and component name."
 ---
 
 abrt-action-save-package-data - Query package database and save package and component name. 
@@ -30,8 +31,7 @@ abrt-action-save-package-data - Query package database and save package and comp
  This tool can be used as an ABRT reporter. Example fragment for /etc/libreport/report_event.conf: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # Determine in which package/component the crash happened (if not yet done):
 EVENT=post-create component=
         abrt-action-save-package-data
@@ -43,20 +43,17 @@ EVENT=post-create component=
 
  -v, --verbose
 <dl>
-<dt>
-</dt><dd> Be verbose</dd></dl>
+<dd> Be verbose</dd></dl>
  
 
  -c CONFFILE
 <dl>
-<dt>
-</dt><dd> Path to configuration file.</dd></dl>
+<dd> Path to configuration file.</dd></dl>
  
 
  -d DIR
 <dl>
-<dt>
-</dt><dd> Path to problem directory.</dd></dl>
+<dd> Path to problem directory.</dd></dl>
 
 <h2>SEE ALSO</h2>
 
@@ -69,5 +66,4 @@ EVENT=post-create component=
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

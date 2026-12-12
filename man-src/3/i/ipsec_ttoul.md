@@ -14,8 +14,8 @@ description: "ipsec_ttoul, ipsec_ultot – convert unsigned-long numbers to and 
 #include &lt;freeswan.h&gt;
 </code></pre>
 <dl>
-<dt> <code>const char *ttoul(const char&nbsp;<wbr>*&nbsp;<wbr></code><i>src</i><code>, size_t&nbsp;<wbr></code><i>srclen</i><code>, int&nbsp;<wbr></code><i>base</i><code>, unsigned long&nbsp;<wbr>*&nbsp;<wbr></code><i>n</i><code>);</code> </dt>
-<dt> <code>size_t ultot(unsigned long&nbsp;<wbr></code><i>n</i><code>, int&nbsp;<wbr></code><i>format</i><code>, char&nbsp;<wbr>*&nbsp;<wbr></code><i>dst</i><code>, size_t&nbsp;<wbr></code><i>dstlen</i><code>);</code></dt></dl>
+<dt> <code>const char *ttoul(const char&nbsp;*&nbsp;</code><i>src</i><code>, size_t&nbsp;</code><i>srclen</i><code>, int&nbsp;</code><i>base</i><code>, unsigned long&nbsp;*&nbsp;</code><i>n</i><code>);</code> </dt>
+<dt> <code>size_t ultot(unsigned long&nbsp;</code><i>n</i><code>, int&nbsp;</code><i>format</i><code>, char&nbsp;*&nbsp;</code><i>dst</i><code>, size_t&nbsp;</code><i>dstlen</i><code>);</code></dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <i>Ttoul</i></p>
 <dd>converts a text-string number into a binary <code>unsigned long</code> value. <i>Ultot</i> does the reverse conversion, back to a text version. </dd>
@@ -26,32 +26,25 @@ description: "ipsec_ttoul, ipsec_ultot – convert unsigned-long numbers to and 
 <p> The <i>format</i> parameter of <code>ultot</code> must be one of: </p>
 <p> <code>&#8216;o&#8217;</code></p>
 <dl>
-<dt>
-</dt><dd> octal conversion with leading 0</dd></dl>
-<p> <code>&nbsp;<wbr>8</code></p>
+<dd> octal conversion with leading 0</dd></dl>
+<p> <code>&nbsp;8</code></p>
 <dl>
-<dt>
-</dt><dd> octal conversion with no leading 0</dd></dl>
+<dd> octal conversion with no leading 0</dd></dl>
 <p> <code>&#8216;d&#8217;</code></p>
 <dl>
-<dt>
-</dt><dd> decimal conversion</dd></dl>
+<dd> decimal conversion</dd></dl>
 <p> 10</p>
 <dl>
-<dt>
-</dt><dd> same as <code>d</code></dd></dl>
+<dd> same as <code>d</code></dd></dl>
 <p> <code>&#8216;x&#8217;</code></p>
 <dl>
-<dt>
-</dt><dd> hexadecimal conversion, including leading <code>0x</code></dd></dl>
+<dd> hexadecimal conversion, including leading <code>0x</code></dd></dl>
 <p> 16</p>
 <dl>
-<dt>
-</dt><dd> hexadecimal conversion with no leading <code>0x</code></dd></dl>
+<dd> hexadecimal conversion with no leading <code>0x</code></dd></dl>
 <p> 17</p>
 <dl>
-<dt>
-</dt><dd> like 16 except padded on left with 0s to eight digits (full width of a 32-bit number)</dd></dl>
+<dd> like 16 except padded on left with 0s to eight digits (full width of a 32-bit number)</dd></dl>
 <p> <i>Ttoul</i> returns NULL for success and a pointer to a string-literal error message for failure; see DIAGNOSTICS. <i>Ultot</i> returns 0 for a failure, and otherwise returns the size of buffer which would be needed to accommodate the full conversion result, including terminating NUL (it is the caller&#8217;s responsibility to check this against the size of the provided buffer to determine whether truncation has occurred).</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-atol/">atol</a></code>(3), <code><a href="/docs/linux/man/3-strtoul/">strtoul</a></code>(3)</p>
@@ -66,8 +59,7 @@ description: "ipsec_ttoul, ipsec_ultot – convert unsigned-long numbers to and 
 <p> The restriction of error reports to literal strings (so that callers don&#8217;t need to worry about freeing them or copying them) does limit the precision of error reporting. </p>
 <p> The error-reporting convention lends itself to slightly obscure code, because many readers will not think of NULL as signifying success. A good way to make it clearer is to write something like: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 const char *error;
 error = ttoul(/* ... */);

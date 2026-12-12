@@ -25,8 +25,7 @@ description: "WildMidi_Init – Initialize the library"
 <dt><i>options</i></dt>
 <dd>The initial options to set for the library. see below.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>WM_MO_LOG_VOLUME</dt>
 <dd>By default the library uses linear volume levels typically used in computer MIDI players. These can differ somewhat to volume levels found on some midi hardware which may use a volume curve based on decibels. This option sets the volume levels to what you&#8217;d expect on such devices.</dd></dl>
 <dl COMPACT>

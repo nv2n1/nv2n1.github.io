@@ -25,7 +25,7 @@ description: "fsck.f2fs – check a Linux F2FS file system"
 <dd>Enable to show every directory entries in the partition.</dd>
 <dt><code>-d</code><i> debug-level</i></dt>
 <dd>Specify the level of debugging options. The default number is 0, which shows basic debugging messages.</dd>
-<dt></dt></dl>
+</dl>
 <h2>Author</h2>
 <dd>Initial checking code was written by Byoung Geun Kim &lt;bgbg.kim [at] samsung.com&gt;. Jaegeuk Kim &lt;jaegeuk [at] kernel.org&gt; reworked most parts of the codes to support fixing any corrupted images.</dd>
 <h2>Availability</h2>

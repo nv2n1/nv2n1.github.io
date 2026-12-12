@@ -35,7 +35,7 @@ description: "libcurl-tutorial – libcurl programming tutorial"
 <p> You program libcurl the same way on all platforms that libcurl runs on. There are only very few minor considerations that differ. If you just make sure to write your code portable enough, you may very well create yourself a very portable program. libcurl shouldn&#8217;t stop you from that. </p>
 <h2>Global Preparation</h2>
 <p> The program must initialize some of the libcurl functionality globally. That means it should be done exactly once, no matter how many times you intend to use the library. Once for your program&#8217;s entire life time. This is done using </p>
-<p>&nbsp;<wbr>curl_global_init() </p>
+<p>&nbsp;curl_global_init() </p>
 <p> and it takes one parameter which is a bit pattern that tells libcurl what to initialize. Using <i>CURL_GLOBAL_ALL</i> will make it initialize all known internal sub modules, and might be a good default option. The current two bits that are specified are:</p>
 <dl>
 <dl>
@@ -54,7 +54,7 @@ description: "libcurl-tutorial – libcurl programming tutorial"
 <p> Recent libcurl versions also offer the multi interface. More about that interface, what it is targeted for and how to use it is detailed in a separate chapter further down. You still need to understand the easy interface first, so please continue reading for better understanding. </p>
 <p> To use the easy interface, you must first create yourself an easy handle. You need one handle for each easy session you want to perform. Basically, you should use one handle for every thread you plan to use for transferring. You must never share the same handle in multiple threads. </p>
 <p> Get an easy handle with </p>
-<p>&nbsp;<wbr>easyhandle&nbsp;<wbr>=&nbsp;<wbr>curl_easy_init(); </p>
+<p>&nbsp;easyhandle&nbsp;=&nbsp;curl_easy_init(); </p>
 <p> It returns an easy handle. Using that you proceed to the next step: setting up your preferred actions. A handle is just a logic entity for the upcoming transfer or series of transfers. </p>
 <p> You set properties and options for this handle using <i><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3)</i>. They control how the subsequent transfer or transfers will be made. Options remain set in the handle until set again to something different. Alas, multiple requests using the same handle will use the same options. </p>
 <p> Many of the options you set in libcurl are &quot;strings&quot;, pointers to data terminated with a zero byte. When you set strings with <i><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3)</i>, libcurl makes its own copy so that they don&#8217;t need to be kept around in your application after being set[4]. </p>
@@ -63,18 +63,18 @@ description: "libcurl-tutorial – libcurl programming tutorial"
  curl_easy_setopt(handle, CURLOPT_URL, &quot;<a rel="nofollow" href="http://domain.com/">http://domain.com/</a>&quot;);
 </pre>
 <p> Let&#8217;s assume for a while that you want to receive data as the URL identifies a remote resource you want to get here. Since you write a sort of application that needs this transfer, I assume that you would like to get the data passed to you directly instead of simply getting it passed to stdout. So, you write your own function that matches this prototype: </p>
-<p>&nbsp;<wbr>size_t write_data(void&nbsp;<wbr>*buffer, size_t size, size_t nmemb, void&nbsp;<wbr>*userp); </p>
+<p>&nbsp;size_t write_data(void&nbsp;*buffer, size_t size, size_t nmemb, void&nbsp;*userp); </p>
 <p> You tell libcurl to pass all data to this function by issuing a function similar to this: </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_WRITEFUNCTION, write_data); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_WRITEFUNCTION, write_data); </p>
 <p> You can control what data your callback function gets in the fourth argument by setting another property: </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_WRITEDATA,&nbsp;<wbr>&amp;internal_struct); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_WRITEDATA,&nbsp;&amp;internal_struct); </p>
 <p> Using that property, you can easily pass local data between your application and the function that gets invoked by libcurl. libcurl itself won&#8217;t touch the data you pass with <i>CURLOPT_WRITEDATA</i>. </p>
 <p> libcurl offers its own default internal callback that will take care of the data if you don&#8217;t set the callback with <i>CURLOPT_WRITEFUNCTION</i>. It will then simply output the received data to stdout. You can have the default callback write the data to a different file handle by passing a &#8216;FILE *&#8217; to a file opened for writing with the <i>CURLOPT_WRITEDATA</i> option. </p>
 <p> Now, we need to take a step back and have a deep breath. Here&#8217;s one of those rare platform-dependent nitpicks. Did you spot it? On some platforms[2], libcurl won&#8217;t be able to operate on files opened by the program. Thus, if you use the default callback and pass in an open file with <i>CURLOPT_WRITEDATA</i>, it will crash. You should therefore avoid this to make your program run fine virtually everywhere. </p>
 <p> (<i>CURLOPT_WRITEDATA</i> was formerly known as <i>CURLOPT_FILE</i>. Both names still work and do the same thing). </p>
 <p> If you&#8217;re using libcurl as a win32 DLL, you MUST use the <i>CURLOPT_WRITEFUNCTION</i> if you set <i>CURLOPT_WRITEDATA</i> &#8211; or you will experience crashes. </p>
 <p> There are of course many more options you can set, and we&#8217;ll get back to a few of them later. Let&#8217;s instead continue to the actual transfer: </p>
-<p>&nbsp;<wbr>success&nbsp;<wbr>=&nbsp;<wbr>curl_easy_perform(easyhandle); </p>
+<p>&nbsp;success&nbsp;=&nbsp;curl_easy_perform(easyhandle); </p>
 <p> <i><a href="/docs/linux/man/3-curl_easy_perform/">curl_easy_perform</a>(3)</i> will connect to the remote site, do the necessary commands and receive the transfer. Whenever it receives data, it calls the callback function we previously set. The function may get one byte at a time, or it may get many kilobytes at once. libcurl delivers as much as possible as often as possible. Your callback function should return the number of bytes it &quot;took care of&quot;. If that is not the exact same amount of bytes that was passed to it, libcurl will abort the operation and return with an error code. </p>
 <p> When the transfer is complete, the function returns a return code that informs you if it succeeded in its mission or not. If a return code isn&#8217;t enough for you, you can use the CURLOPT_ERRORBUFFER to point libcurl to a buffer of yours where it&#8217;ll store a human readable error message as well. </p>
 <p> If you then want to transfer another file, the handle is ready to be used again. Mind you, it is even preferred that you re-use an existing handle if you intend to make another transfer. libcurl will then attempt to re-use the previous connection. </p>
@@ -84,17 +84,17 @@ description: "libcurl-tutorial – libcurl programming tutorial"
 <p> libcurl is completely thread safe, except for two issues: signals and SSL/TLS handlers. Signals are used for timing out name resolves (during DNS lookup) &#8211; when built without c-ares support and not on Windows. </p>
 <p> If you are accessing HTTPS or FTPS URLs in a multi-threaded manner, you are then of course using the underlying SSL library multi-threaded and those libs might have their own requirements on this issue. Basically, you need to provide one or two functions to allow it to function properly. For all details, see this: </p>
 <p> OpenSSL </p>
-<p>&nbsp;<wbr><a rel="nofollow" href="http://www.openssl.org/docs/crypto/threads.html#DESCRIPTION">http://www.openssl.org/docs/crypto/threads.html#DESCRIPTION</a> </p>
+<p>&nbsp;<a rel="nofollow" href="http://www.openssl.org/docs/crypto/threads.html#DESCRIPTION">http://www.openssl.org/docs/crypto/threads.html#DESCRIPTION</a> </p>
 <p> GnuTLS </p>
-<p>&nbsp;<wbr><a rel="nofollow" href="http://www.gnu.org/software/gnutls/manual/html_node/Multi_002dthreaded-applications.html">http://www.gnu.org/software/gnutls/manual/html_node/Multi_002dthreaded-applications.html</a> </p>
+<p>&nbsp;<a rel="nofollow" href="http://www.gnu.org/software/gnutls/manual/html_node/Multi_002dthreaded-applications.html">http://www.gnu.org/software/gnutls/manual/html_node/Multi_002dthreaded-applications.html</a> </p>
 <p> NSS </p>
-<p>&nbsp;<wbr>is claimed to be thread-safe already without anything required. </p>
+<p>&nbsp;is claimed to be thread-safe already without anything required. </p>
 <p> PolarSSL </p>
-<p>&nbsp;<wbr>Required actions unknown. </p>
+<p>&nbsp;Required actions unknown. </p>
 <p> yassl </p>
-<p>&nbsp;<wbr>Required actions unknown. </p>
+<p>&nbsp;Required actions unknown. </p>
 <p> axTLS </p>
-<p>&nbsp;<wbr>Required actions unknown. </p>
+<p>&nbsp;Required actions unknown. </p>
 <p> When using multiple threads you should set the CURLOPT_NOSIGNAL option to 1 for all handles. Everything will or might work fine except that timeouts are not honored during the DNS lookup &#8211; which you can work around by building libcurl with c-ares support. c-ares is a library that provides asynchronous name resolves. On some platforms, libcurl simply will not function properly multi-threaded unless this option is set. </p>
 <p> Also, note that CURLOPT_DNS_USE_GLOBAL_CACHE is not thread-safe. </p>
 <h2>When It Doesn&#8217;t Work</h2>
@@ -107,12 +107,12 @@ description: "libcurl-tutorial – libcurl programming tutorial"
 <p> libcurl tries to keep a protocol independent approach to most transfers, thus uploading to a remote FTP site is very similar to uploading data to a HTTP server with a PUT request. </p>
 <p> Of course, first you either create an easy handle or you re-use one existing one. Then you set the URL to operate on just like before. This is the remote URL, that we now will upload. </p>
 <p> Since we write an application, we most likely want libcurl to get the upload data by asking us for it. To make it do that, we set the read callback and the custom pointer libcurl will pass to our read callback. The read callback should have a prototype similar to: </p>
-<p>&nbsp;<wbr>size_t function(char&nbsp;<wbr>*bufptr, size_t size, size_t nitems, void&nbsp;<wbr>*userp); </p>
+<p>&nbsp;size_t function(char&nbsp;*bufptr, size_t size, size_t nitems, void&nbsp;*userp); </p>
 <p> Where bufptr is the pointer to a buffer we fill in with data to upload and size*nitems is the size of the buffer and therefore also the maximum amount of data we can return to libcurl in this call. The &#8216;userp&#8217; pointer is the custom pointer we set to point to a struct of ours to pass private data between the application and the callback. </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_READFUNCTION, read_function); </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_READDATA,&nbsp;<wbr>&amp;filedata); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_READFUNCTION, read_function); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_READDATA,&nbsp;&amp;filedata); </p>
 <p> Tell libcurl that we want to upload: </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_UPLOAD, 1L); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_UPLOAD, 1L); </p>
 <p> A few protocols won&#8217;t behave properly when uploads are done without any prior knowledge of the expected file size. So, set the upload file size using the CURLOPT_INFILESIZE_LARGE for all known file sizes like this[1]: </p>
 <pre>
  /* in this example, file_size must be an curl_off_t variable */
@@ -122,14 +122,14 @@ description: "libcurl-tutorial – libcurl programming tutorial"
 <h2>Passwords</h2>
 <p> Many protocols use or even require that user name and password are provided to be able to download or upload the data of your choice. libcurl offers several ways to specify them. </p>
 <p> Most protocols support that you specify the name and password in the URL itself. libcurl will detect this and use them accordingly. This is written like this: </p>
-<p>&nbsp;<wbr>protocol://user:password [at] example.com/path/ </p>
+<p>&nbsp;protocol://user:password [at] example.com/path/ </p>
 <p> If you need any odd letters in your user name or password, you should enter them URL encoded, as %XX where XX is a two-digit hexadecimal number. </p>
 <p> libcurl also provides options to set various passwords. The user name and password as shown embedded in the URL can instead get set with the CURLOPT_USERPWD option. The argument passed to libcurl should be a char * to a string in the format &quot;user:password&quot;. In a manner like this: </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_USERPWD,&nbsp;<wbr>&quot;myname:thesecret&quot;); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_USERPWD,&nbsp;&quot;myname:thesecret&quot;); </p>
 <p> Another case where name and password might be needed at times, is for those users who need to authenticate themselves to a proxy they use. libcurl offers another option for this, the CURLOPT_PROXYUSERPWD. It is used quite similar to the CURLOPT_USERPWD option like this: </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_PROXYUSERPWD,&nbsp;<wbr>&quot;myname:thesecret&quot;); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_PROXYUSERPWD,&nbsp;&quot;myname:thesecret&quot;); </p>
 <p> There&#8217;s a long time UNIX &quot;standard&quot; way of storing ftp user names and passwords, namely in the $HOME/.netrc file. The file should be made private so that only the user may read it (see also the &quot;Security Considerations&quot; chapter), as it might contain the password in plain text. libcurl has the ability to use this file to figure out what set of user name and password to use for a particular host. As an extension to the normal functionality, libcurl also supports this file for non-FTP protocols such as HTTP. To make curl use this file, use the CURLOPT_NETRC option: </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_NETRC, 1L); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_NETRC, 1L); </p>
 <p> And a very basic example of how such a .netrc file may look like: </p>
 <pre>
  machine myhost.mydomain.com
@@ -138,16 +138,16 @@ description: "libcurl-tutorial – libcurl programming tutorial"
 </pre>
 <p> All these examples have been cases where the password has been optional, or at least you could leave it out and have libcurl attempt to do its job without it. There are times when the password isn&#8217;t optional, like when you&#8217;re using an SSL private key for secure transfers. </p>
 <p> To pass the known private key password to libcurl: </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_KEYPASSWD,&nbsp;<wbr>&quot;keypassword&quot;); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_KEYPASSWD,&nbsp;&quot;keypassword&quot;); </p>
 <h2>HTTP Authentication</h2>
 <p> The previous chapter showed how to set user name and password for getting URLs that require authentication. When using the HTTP protocol, there are many different ways a client can provide those credentials to the server and you can control which way libcurl will (attempt to) use them. The default HTTP authentication method is called &#8216;Basic&#8217;, which is sending the name and password in clear-text in the HTTP request, base64-encoded. This is insecure. </p>
 <p> At the time of this writing, libcurl can be built to use: Basic, Digest, NTLM, Negotiate, GSS-Negotiate and SPNEGO. You can tell libcurl which one to use with CURLOPT_HTTPAUTH as in: </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_HTTPAUTH, CURLAUTH_DIGEST); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_HTTPAUTH, CURLAUTH_DIGEST); </p>
 <p> And when you send authentication to a proxy, you can also set authentication type the same way but instead with CURLOPT_PROXYAUTH: </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_PROXYAUTH, CURLAUTH_NTLM); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_PROXYAUTH, CURLAUTH_NTLM); </p>
 <p> Both these options allow you to set multiple types (by ORing them together), to make libcurl pick the most secure one out of the types the server/proxy claims to support. This method does however add a round-trip since libcurl must first ask the server what it supports: </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_HTTPAUTH,<br/>
-&nbsp;<wbr>CURLAUTH_DIGEST|CURLAUTH_BASIC); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_HTTPAUTH,<br/>
+&nbsp;CURLAUTH_DIGEST|CURLAUTH_BASIC); </p>
 <p> For convenience, you can use the &#8216;CURLAUTH_ANY&#8217; define (instead of a list with specific types) which allows libcurl to use whatever method it wants. </p>
 <p> When asking for multiple types, libcurl will pick the available one it considers &quot;best&quot; in its own internal order of preference. </p>
 <h2>HTTP POSTing</h2>
@@ -201,7 +201,7 @@ curl_easy_perform(easyhandle); /* post away! */<br/>
 curl_formfree(post);           /* free post */<br/>
 curl_slist_free_all(headers);  /* free custom header list */</p>
 <p> Since all options on an easyhandle are &quot;sticky&quot;, they remain the same until changed even if you do call <i><a href="/docs/linux/man/3-curl_easy_perform/">curl_easy_perform</a>(3)</i>, you may need to tell curl to go back to a plain GET request if you intend to do one as your next request. You force an easyhandle to go back to GET by using the CURLOPT_HTTPGET option: </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_HTTPGET, 1L); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_HTTPGET, 1L); </p>
 <p> Just setting CURLOPT_POSTFIELDS to &quot;&quot; or NULL will *not* stop libcurl from doing a POST. It will just make it POST without any data to send! </p>
 <h2>Showing Progress</h2>
 <p> For historical and traditional reasons, libcurl has a built-in progress meter that can be switched on and then makes it present a progress meter in your terminal. </p>
@@ -236,12 +236,12 @@ curl_slist_free_all(headers);  /* free custom header list */</p>
 <dt>Proxy Options</dt>
 <dd>
 <p> To tell libcurl to use a proxy at a given port number: </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_PROXY,&nbsp;<wbr>&quot;proxy-host.com:8080&quot;); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_PROXY,&nbsp;&quot;proxy-host.com:8080&quot;); </p>
 <p> Some proxies require user authentication before allowing a request, and you pass that information similar to this: </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_PROXYUSERPWD,&nbsp;<wbr>&quot;user:password&quot;); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_PROXYUSERPWD,&nbsp;&quot;user:password&quot;); </p>
 <p> If you want to, you can specify the host name only in the CURLOPT_PROXY option, and set the port number separately with CURLOPT_PROXYPORT. </p>
 <p> Tell libcurl what kind of proxy it is with CURLOPT_PROXYTYPE (if not, it will default to assume a HTTP proxy): </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_PROXYTYPE, CURLPROXY_SOCKS4); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_PROXYTYPE, CURLPROXY_SOCKS4); </p>
 </dd><dt>Environment Variables</dt>
 <dd>
 <p> libcurl automatically checks and uses a set of environment variables to know what proxies to use for certain protocols. The names of the variables are following an ancient de facto standard and are built up as &quot;[protocol]_proxy&quot; (note the lower casing). Which makes the variable &#8216;http_proxy&#8217; checked for a name of a proxy to use when the input URL is HTTP. Following the same rule, the variable named &#8216;ftp_proxy&#8217; is checked for FTP URLs. Again, the proxies are always HTTP proxies, the different names of the variables simply allows different HTTP proxies to be used. </p>
@@ -259,7 +259,7 @@ curl_slist_free_all(headers);  /* free custom header list */</p>
 <p> As tunneling opens a direct connection from your application to the remote machine, it suddenly also re-introduces the ability to do non-HTTP operations over a HTTP proxy. You can in fact use things such as FTP upload or FTP custom commands this way. </p>
 <p> Again, this is often prevented by the administrators of proxies and is rarely allowed. </p>
 <p> Tell libcurl to use proxy tunneling like this: </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_HTTPPROXYTUNNEL, 1L); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_HTTPPROXYTUNNEL, 1L); </p>
 <p> In fact, there might even be times when you want to do plain HTTP operations using a tunnel like this, as it then enables you to operate on the remote server instead of asking the proxy to do so. libcurl will not stand in the way for such innovative actions either! </p>
 <dt>Proxy Auto-Config</dt>
 <dd>
@@ -296,7 +296,7 @@ curl_slist_free_all(headers);  /* free custom header list */</p>
 <dl>
 <dt>CUSTOMREQUEST</dt>
 <dd> If just changing the actual HTTP request keyword is what you want, like when GET, HEAD or POST is not good enough for you, CURLOPT_CUSTOMREQUEST is there for you. It is very simple to use: </dd>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_CUSTOMREQUEST,&nbsp;<wbr>&quot;MYOWNREQUEST&quot;); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_CUSTOMREQUEST,&nbsp;&quot;MYOWNREQUEST&quot;); </p>
 <p> When using the custom request, you change the request keyword of the actual request you are performing. Thus, by default you make a GET request but you can also make a POST operation (as described before) and then replace the POST keyword if you want to. You&#8217;re the boss. </p>
 <dt>Modify Headers</dt>
 <dd> HTTP-like protocols pass a series of headers to the server when doing the request, and you&#8217;re free to pass any amount of extra headers that you think fit. Adding headers is this easy: </dd>
@@ -312,7 +312,7 @@ curl_slist_free_all(headers);  /* free the header list */</p>
 headers = curl_slist_append(headers, &#8220;Host: munged.host.line&#8221;);</p>
 <dt>Delete Headers</dt>
 <dd> If you replace an existing header with one with no contents, you will prevent the header from being sent. For instance, if you want to completely prevent the &quot;Accept:&quot; header from being sent, you can disable it with code similar to this: </dd>
-<p>&nbsp;<wbr>headers&nbsp;<wbr>=&nbsp;<wbr>curl_slist_append(headers,&nbsp;<wbr>&quot;Accept:&quot;); </p>
+<p>&nbsp;headers&nbsp;=&nbsp;curl_slist_append(headers,&nbsp;&quot;Accept:&quot;); </p>
 <p> Both replacing and canceling internal headers should be done with careful consideration and you should be aware that you may violate the HTTP protocol when doing so. </p>
 <dt>Enforcing chunked transfer-encoding</dt>
 <dd>
@@ -320,7 +320,7 @@ headers = curl_slist_append(headers, &#8220;Host: munged.host.line&#8221;);</p>
 </dd><dt>HTTP Version</dt>
 <dd>
 <p> All HTTP requests includes the version number to tell the server which version we support. libcurl speaks HTTP 1.1 by default. Some very old servers don&#8217;t like getting 1.1-requests and when dealing with stubborn old things like that, you can tell libcurl to use 1.0 instead by doing something like this: </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_0); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_0); </p>
 </dd><dt>FTP Custom Commands</dt>
 <dd>
 <p> Not all protocols are HTTP-like, and thus the above may not help you when you want to make, for example, your FTP transfers to behave differently. </p>
@@ -345,7 +345,7 @@ curl_slist_free_all(headers);  /* free the header list */
 <p> In real-world cases, servers send new cookies to replace existing ones to update them. Server use cookies to &quot;track&quot; users and to keep &quot;sessions&quot;. </p>
 <p> Cookies are sent from server to clients with the header Set-Cookie: and they&#8217;re sent from clients to servers with the Cookie: header. </p>
 <p> To just send whatever cookie you want to a server, you can use CURLOPT_COOKIE to set a cookie string like this: </p>
-<p>&nbsp;<wbr>curl_easy_setopt(easyhandle, CURLOPT_COOKIE,&nbsp;<wbr>&quot;name1=var1;&nbsp;<wbr>name2=var2;&quot;); </p>
+<p>&nbsp;curl_easy_setopt(easyhandle, CURLOPT_COOKIE,&nbsp;&quot;name1=var1;&nbsp;name2=var2;&quot;); </p>
 <p> In many cases, that is not enough. You might want to dynamically save whatever cookies the remote server passes to you, and make sure those cookies are then used accordingly on later requests. </p>
 <p> One way to do this, is to save all headers you receive in a plain file and when you make a request, you tell libcurl to read the previous headers to figure out which cookies to use. Set the header file to read cookies from with CURLOPT_COOKIEFILE. </p>
 <p> The CURLOPT_COOKIEFILE option also automatically enables the cookie parser in libcurl. Until the cookie parser is enabled, libcurl will not parse or understand incoming cookies and they will just be ignored. However, when the parser is enabled the cookies will be understood and the cookies will be kept in memory and used properly in subsequent requests when the same handle is used. Many times this is enough, and you may not have to save the cookies to disk at all. Note that the file you specify to CURLOPT_COOKIEFILE doesn&#8217;t have to exist to enable the parser, so a common way to just enable the parser and not read any cookies is to use the name of a file you know doesn&#8217;t exist. </p>
@@ -364,7 +364,7 @@ curl_slist_free_all(headers);  /* free the header list */
 <p> The headers are passed to the callback function one by one, and you can depend on that fact. It makes it easier for you to add custom header parsers etc. </p>
 <p> &quot;Headers&quot; for FTP transfers equal all the FTP server responses. They aren&#8217;t actually true headers, but in this case we pretend they are! ;-) </p>
 <h2>Post Transfer Information</h2>
-<p>&nbsp;<wbr>[&nbsp;<wbr>curl_easy_getinfo&nbsp;<wbr>] </p>
+<p>&nbsp;[&nbsp;curl_easy_getinfo&nbsp;] </p>
 <h2>Security Considerations</h2>
 <p> The libcurl project takes security seriously. The library is written with caution and precautions are taken to mitigate many kinds of risks encountered while operating with potentially malicious servers on the Internet. It is a powerful library, however, which allows application writers to make trade offs between ease of writing and exposure to potential risky operations. If used the right way, you can use libcurl to transfer data pretty safely. </p>
 <p> Many applications are used in closed networks where users and servers can be trusted, but many others are used on arbitrary servers and are fed input from potentially untrusted users. Following is a discussion about some risks in the ways in which applications commonly use libcurl and potential mitigations of those risks. It is by no means comprehensive, but shows classes of attacks that robust applications should consider. The Common Weakness Enumeration project at <a rel="nofollow" href="http://cwe.mitre.org/">http://cwe.mitre.org/</a> is a good reference for many of these and similar types of weaknesses of which application writers should be aware. </p>
@@ -427,7 +427,7 @@ curl_slist_free_all(headers);  /* free the header list */
 <p> When a transfer within the multi stack has finished, the counter of running transfers (as filled in by <i><a href="/docs/linux/man/3-curl_multi_perform/">curl_multi_perform</a>(3)</i>) will decrease. When the number reaches zero, all transfers are done. </p>
 <p> <i><a href="/docs/linux/man/3-curl_multi_info_read/">curl_multi_info_read</a>(3)</i> can be used to get information about completed transfers. It then returns the CURLcode for each easy transfer, to allow you to figure out success on each individual transfer. </p>
 <h2>SSL, Certificates and Other Tricks</h2>
-<p>&nbsp;<wbr>[&nbsp;<wbr>seeding, passwords, keys, certificates, ENGINE, ca certs&nbsp;<wbr>] </p>
+<p>&nbsp;[&nbsp;seeding, passwords, keys, certificates, ENGINE, ca certs&nbsp;] </p>
 <h2>Sharing Data Between Easy Handles</h2>
 <p> You can share some data between easy handles when the easy interface is used, and some data is share automatically when you use the multi interface. </p>
 <p> When you add easy handles to a multi handle, these easy handles will automatically share a lot of the data that otherwise would be kept on a per-easy handle basis when the easy interface is used. </p>

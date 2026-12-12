@@ -5,6 +5,7 @@ name: "librecad"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-librecad/"
+description: "LIBRECAD - A professional CAD System."
 ---
 
 LIBRECAD - A professional CAD System.

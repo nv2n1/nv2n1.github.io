@@ -68,8 +68,7 @@ void arg_freetable(void **argtable, size_t n)
 <p> The mincount=2 and maxcount=3 parameters specify the minimum and maximum number of occurrences of the option on the command line. If the command line option does not appear the required number of times then the parser reports a syntax error. </p>
 <p> The glossary=&quot;the foo factor&quot; parameter is another descriptive string. It appears only in the glossary table that is generated automatically by the <code>arg_print_glossary</code> function (described later).</p>
 <dl>
-<dt>
-</dt><dd> -f, &#8211;foo=&lt;int&gt; the foo factor</dd></dl>
+<dd> -f, &#8211;foo=&lt;int&gt; the foo factor</dd></dl>
 <p> Specifying a NULL glossary string causes that option to be omitted from the glossary table.</p>
 <h3>LITERAL COMMAND LINE OPTIONS</h3>
 <p> -x, -y, -z, &#8211;help, &#8211;verbose </p>
@@ -165,7 +164,7 @@ Every argument table must have an arg_end structure as its last entry.It marks t
 <h3>int arg_parse (int argc, char **argv, void **argtable)</h3>
 <p> Parse the command line arguments in <i>argv[]</i> using the command line syntax specified in <i>argtable[]</i>, returning the number of errors encountered. Error details are recorded in the argument table&#8217;s <code>arg_end</code> structure from where they can be displayed later with the <code>arg_print_errors</code> function. Upon a successful parse, the <code>arg_xxx</code> structures referenced in <i>argtable[]</i> will contain the argument values extracted from the command line.</p>
 <h3>void arg_print_option (FILE *fp, const char *shortopts, const char *longopts, const char *datatype, const char *suffix)</h3>
-<p> This function prints an option&#8217;s syntax, as in <code>-K|&#8211;scalar=&lt;int&gt;</code>, where the short options, long options, and datatype are all given as parameters of this function. It is primarily used within the <code>arg_xxx</code> structures&#8217; <i>errorfn</i> functions as a way of displaying an option&#8217;s syntax inside of error messages. However, it can also be used in user code if desired. The <i>suffix</i> string is provided as a convenience for appending newlines and so forth to the end of the display and can be given as NULL if not required.</p>
+<p> This function prints an option&#8217;s syntax, as in <code>-K|--scalar=&lt;int&gt;</code>, where the short options, long options, and datatype are all given as parameters of this function. It is primarily used within the <code>arg_xxx</code> structures&#8217; <i>errorfn</i> functions as a way of displaying an option&#8217;s syntax inside of error messages. However, it can also be used in user code if desired. The <i>suffix</i> string is provided as a convenience for appending newlines and so forth to the end of the display and can be given as NULL if not required.</p>
 <h3>void arg_print_syntax (FILE *fp, void **argtable, const char *suffix)</h3>
 <p> Prints the GNU style command line syntax for the given argument table, as in: [-abcv] [&#8211;scalar=&lt;n&gt;] [-o myfile] &lt;file&gt; [&lt;file&gt;]<br/>
  The <i>suffix</i> string is provided as a convenience for appending newlines and so forth to the end of the display and can be given as NULL if not required.</p>

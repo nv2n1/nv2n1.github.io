@@ -13,7 +13,7 @@ description: "npm-faq – Frequently Asked Questions"
 <dl>
 <dd>
 <pre>npm config set viewer browser</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> This command will set the npm docs to open in your default web browser rather than <code>man</code>.</p>
 <h2>It didn&#8217;t work.</h2>
 <p>Please provide a little more detail, search for the error via Google <i><a rel="nofollow" href="https://google.com">https://google.com</a></i> or StackOverflow npm <i><a rel="nofollow" href="http://stackoverflow.com/search?q=npm">http://stackoverflow.com/search?q=npm</a></i> to see if another developer has encountered a similar problem.</p>
@@ -29,9 +29,9 @@ description: "npm-faq – Frequently Asked Questions"
 <dd>Use the <code>npm root</code> command to see where modules go, and the <code>npm bin</code> command to see where executables go</dd>
 <dt>&bull;</dt>
 <dd>Global installs are different from local installs. If you install something with the <code>-g</code> flag, then its executables go in <code>npm bin -g</code> and its modules go in <code>npm root -g</code>.</dd>
-<dd></dd></dl>
+</dl>
 <h2>How do I install something on my computer in a central location?</h2>
-<p>Install it globally by tacking <code>-g</code> or <code>&#8211;global</code> to the command. (This is especially important for command line utilities that need to add their bins to the global system <code>PATH</code>.)</p>
+<p>Install it globally by tacking <code>-g</code> or <code>--global</code> to the command. (This is especially important for command line utilities that need to add their bins to the global system <code>PATH</code>.)</p>
 <h2>I installed something globally, but I can&#8217;t &lt;code&gt;require()&lt;/code&gt; it</h2>
 <p>Install it locally. </p>
 <p> The global install location is a place for command-line utilities to put their bins in the system <code>PATH</code>. It&#8217;s not for use with <code>require()</code>. </p>
@@ -56,7 +56,7 @@ description: "npm-faq – Frequently Asked Questions"
 <p> &quot;NPM&quot;, however, <i>is</i> an acronym (more precisely, a capitonym) for the National Association of Pastoral Musicians. You can learn more about them at <i><a rel="nofollow" href="http://npm.org/">http://npm.org/</a></i>. </p>
 <p> In software, &quot;NPM&quot; is a Non-Parametric Mapping utility written by Chris Rorden. You can analyze pictures of brains with it. Learn more about the (capitalized) NPM program at <i><a rel="nofollow" href="http://www.cabiatl.com/mricro/npm/">http://www.cabiatl.com/mricro/npm/</a></i>. </p>
 <p> The first seed that eventually grew into this flower was a bash utility named &quot;pm&quot;, which was a shortened descendent of &quot;pkgmakeinst&quot;, a bash function that was used to install various different things on different platforms, most often using Yahoo&#8217;s <code>yinst</code>. If <code>npm</code> was ever an acronym for anything, it was <code>node pm</code> or maybe <code>new pm</code>. </p>
-<p> So, in all seriousness, the &quot;npm&quot; project is named after its command-line utility, which was organically selected to be easily typed by a right-handed programmer using a US QWERTY keyboard layout, ending with the right-ring-finger in a postition to type the <code>&#8211;</code> key for flags and other command-line arguments. That command-line utility is always lower-case, though it starts most sentences it is a part of.</p>
+<p> So, in all seriousness, the &quot;npm&quot; project is named after its command-line utility, which was organically selected to be easily typed by a right-handed programmer using a US QWERTY keyboard layout, ending with the right-ring-finger in a postition to type the <code>--</code> key for flags and other command-line arguments. That command-line utility is always lower-case, though it starts most sentences it is a part of.</p>
 <h2>How do I list installed packages?</h2>
 <p><code>npm ls</code></p>
 <h2>How do I search for packages?</h2>
@@ -70,7 +70,7 @@ description: "npm-faq – Frequently Asked Questions"
 <dl>
 <dd>
 <pre>curl <a rel="nofollow" href="https://www.npmjs.com/install.sh">https://www.npmjs.com/install.sh</a> | sh</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <h2>What is a &lt;code&gt;package&lt;/code&gt;?</h2>
 <p>A package is any of:</p>
 <dl>
@@ -88,7 +88,7 @@ description: "npm-faq – Frequently Asked Questions"
 <dd>f) a <code>&lt;name&gt;</code> that has a &quot;latest&quot; tag satisfying (e)</dd>
 <dt>&bull;</dt>
 <dd>g) a <code>git</code> url that, when cloned, results in (a).</dd>
-<dd></dd></dl>
+</dl>
 <p> Even if you never publish your package, you can still get a lot of benefits of using npm if you just want to write a node program (a), and perhaps if you also want to be able to easily install it elsewhere after packing it up into a tarball (b). </p>
 <p> Git urls can be of the form:</p>
 <dl>
@@ -97,7 +97,7 @@ description: "npm-faq – Frequently Asked Questions"
 git+<a href="ssh://user@hostname:project.git#commit-ish">ssh://user@hostname:project.git#commit-ish</a>
 git+<a rel="nofollow" href="http://user@hostname/project/blah.git#commit-ish">http://user@hostname/project/blah.git#commit-ish</a>
 git+<a rel="nofollow" href="https://user@hostname/project/blah.git#commit-ish">https://user@hostname/project/blah.git#commit-ish</a></pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> The <code>commit-ish</code> can be any tag, sha, or branch which can be supplied as an argument to <code>git checkout</code>. The default is <code>master</code>.</p>
 <h2>What is a &lt;code&gt;module&lt;/code&gt;?</h2>
 <p>A module is anything that can be loaded with <code>require()</code> in a Node.js program. The following things are all examples of things that can be loaded as modules:</p>
@@ -108,14 +108,14 @@ git+<a rel="nofollow" href="https://user@hostname/project/blah.git#commit-ish">h
 <dd>A folder with an <code>index.js</code> file in it.</dd>
 <dt>&bull;</dt>
 <dd>A JavaScript file.</dd>
-<dd></dd></dl>
+</dl>
 <p> Most npm packages are modules, because they are libraries that you load with <code>require</code>. However, there&#8217;s no requirement that an npm package be a module! Some only contain an executable command-line interface, and don&#8217;t provide a <code>main</code> field for use in Node programs. </p>
 <p> Almost all npm packages (at least, those that are Node programs) <i>contain</i> many modules within them (because every file they load with <code>require()</code> is a module). </p>
 <p> In the context of a Node program, the <code>module</code> is also the thing that was loaded <i>from</i> a file. For example, in the following program:</p>
 <dl>
 <dd>
 <pre>var req = require('request')</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> we might say that &quot;The variable <code>req</code> refers to the <code>request</code> module&quot;.</p>
 <h2>So, why is it the The <code>package.json</code> file defines the package. (See &quot;What is a package?&quot; above.)</h2>
 <p>The <code>node_modules</code> folder is the place Node.js looks for modules. (See &quot;What is a module?&quot; above.) </p>
@@ -138,7 +138,7 @@ git+<a rel="nofollow" href="https://user@hostname/project/blah.git#commit-ish">h
 <dd><i><a rel="nofollow" href="http://github.com/visionmedia/n">http://github.com/visionmedia/n</a></i></dd>
 <dt>&bull;</dt>
 <dd><i><a rel="nofollow" href="http://github.com/creationix/nvm">http://github.com/creationix/nvm</a></i></dd>
-<dd></dd></dl>
+</dl>
 <p> Windows:</p>
 <dl>
 <dt>&bull;</dt>
@@ -149,7 +149,7 @@ git+<a rel="nofollow" href="https://user@hostname/project/blah.git#commit-ish">h
 <dd><i><a rel="nofollow" href="https://github.com/hakobera/nvmw">https://github.com/hakobera/nvmw</a></i></dd>
 <dt>&bull;</dt>
 <dd><i><a rel="nofollow" href="https://github.com/nanjingboy/nvmw">https://github.com/nanjingboy/nvmw</a></i></dd>
-<dd></dd></dl>
+</dl>
 <h2>How can I use npm for development?</h2>
 <p>See npm help 7 <code>npm-developers</code> and npm help 5 <code>package.json</code>. </p>
 <p> You&#8217;ll most likely want to <code>npm link</code> your development folder. That&#8217;s awesomely handy. </p>
@@ -168,7 +168,7 @@ git+<a rel="nofollow" href="https://user@hostname/project/blah.git#commit-ish">h
 <p> If the registry IS down, let us know by emailing <i>support [at] npmjs.com</i> or posting an issue at <i><a rel="nofollow" href="https://github.com/npm/npm/issues">https://github.com/npm/npm/issues</a></i>. If it&#8217;s down for the world (and not just on your local network) then we&#8217;re probably already being pinged about it. </p>
 <p> You can also often get a faster response by visiting the #npm channel on Freenode IRC.</p>
 <h2>Why no namespaces?</h2>
-<p>npm has only one global namespace. If you want to namespace your own packages, you may: simply use the <code>&#8211;</code> character to separate the names or use scoped packages. npm is a mostly anarchic system. There is not sufficient need to impose namespace rules on everyone. </p>
+<p>npm has only one global namespace. If you want to namespace your own packages, you may: simply use the <code>--</code> character to separate the names or use scoped packages. npm is a mostly anarchic system. There is not sufficient need to impose namespace rules on everyone. </p>
 <p> As of 2.0, npm supports scoped packages, which allow you to publish a group of related modules without worrying about name collisions. </p>
 <p> Every npm user owns the scope associated with their username. For example, the user named <code>npm</code> owns the scope <code>@npm</code>. Scoped packages are published inside a scope by naming them as if they were files under the scope directory, e.g., by setting <code>name</code> in <code>package.json</code> to <code>@npm/npm</code>. </p>
 <p> Scoped packages are supported by the public npm registry. The npm client is backwards-compatible with un-scoped registries, so it can be used to work with scoped and un-scoped registries at the same time. </p>
@@ -180,7 +180,7 @@ git+<a rel="nofollow" href="https://user@hostname/project/blah.git#commit-ish">h
 <dd>For the reasoning behind the &quot;one global namespace&quot;, please see this discussion: <i><a rel="nofollow" href="https://github.com/npm/npm/issues/798">https://github.com/npm/npm/issues/798</a></i> (TL;DR: It doesn&#8217;t actually make things better, and can make them worse.)</dd>
 <dt>2.</dt>
 <dd>For the pre-implementation discussion of the scoped package feature, see this discussion: <i><a rel="nofollow" href="https://github.com/npm/npm/issues/5239">https://github.com/npm/npm/issues/5239</a></i></dd>
-<dd></dd></dl>
+</dl>
 <h2>Who does npm?</h2>
 <p>npm was originally written by Isaac Z. Schlueter, and many others have contributed to it, some of them quite substantially. </p>
 <p> The npm open source project, The npm Registry, and the community website <i><a rel="nofollow" href="https://www.npmjs.com">https://www.npmjs.com</a></i> are maintained and operated by the good folks at npm, Inc. <i><a rel="nofollow" href="http://www.npmjs.com">http://www.npmjs.com</a></i></p>
@@ -189,7 +189,7 @@ git+<a rel="nofollow" href="https://user@hostname/project/blah.git#commit-ish">h
 <dl>
 <dt>&bull;</dt>
 <dd><i><a rel="nofollow" href="https://github.com/npm/npm/issues">https://github.com/npm/npm/issues</a></i></dd>
-<dd></dd></dl>
+</dl>
 <h2>Why does npm hate me?</h2>
 <p>npm is not capable of hatred. It loves everyone, especially you.</p>
 <h2>See Also</h2>
@@ -210,5 +210,4 @@ git+<a rel="nofollow" href="https://user@hostname/project/blah.git#commit-ish">h
 <dd>npm help 7 config</dd>
 <dt>&bull;</dt>
 <dd>npm help 5 folders</dd>
-<dd>
-</dd></dl>
+</dl>

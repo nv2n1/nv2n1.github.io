@@ -5,6 +5,7 @@ name: "ppmdim"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmdim/"
+description: "ppmdim - dim a portable pixmap down to total blackness"
 ---
 
 ppmdim - dim a portable pixmap down to total blackness 

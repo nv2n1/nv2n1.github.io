@@ -13,8 +13,7 @@ description: "crypto_rng_alg – obtain name of RNG"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>cipher handle</dd></dl>
+<dd>cipher handle</dd></dl>
 <h2>Description</h2>
 <p>Return the generic name (cra_name) of the initialized random number generator</p>
 <h2>Return</h2>

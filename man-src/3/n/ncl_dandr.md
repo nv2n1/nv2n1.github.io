@@ -4,6 +4,7 @@ name: "ncl_dandr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dandr/"
+description: "DANDR - Draws an isosurface when used in conjunction with entry INIT3D."
 ---
 
 DANDR - Draws an isosurface when used in conjunction with entry INIT3D. 

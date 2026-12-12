@@ -26,7 +26,7 @@ description: "zgees.f –"
  The leading columns of Z then form an orthonormal basis for the
  invariant subspace corresponding to the selected eigenvalues.
  A complex matrix is in Schur form if it is upper triangular.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOBVS</i> </dd>
@@ -108,7 +108,7 @@ description: "zgees.f –"
  eigenvalues in the Schur form no longer satisfy
  SELECT = .TRUE.. This could also be caused by
  underflow due to scaling.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -13,10 +13,8 @@ description: "mysqlmanager – the MySQL Instance Manager"
 <dt> <code>mysqlmanager [</code><i>options</i><code>]</code></dt></dl>
 <h2>Description</h2>
 <dl>
-<dd>
-</dd><dd> <code>Important</code> </dd>
-<dd>
-</dd><dd>MySQL Instance Manager has been deprecated and is removed in MySQL 5.5.  <code>mysqlmanager</code> is the MySQL Instance Manager (IM). This program monitors and manages MySQL Database Server instances. MySQL Instance Manager is available for Unix-like operating systems, as well as Windows. It runs as a daemon that listens on a TCP/IP port. On Unix, it also listens on a Unix socket file. MySQL Instance Manager can be used in place of the mysqld_safe script to start and stop one or more instances of MySQL Server. Because Instance Manager can manage multiple server instances, it can also be used in place of the <code>mysqld_multi</code> script. Instance Manager offers these capabilities:</dd>
+<dd> <code>Important</code> </dd>
+<dd>MySQL Instance Manager has been deprecated and is removed in MySQL 5.5.  <code>mysqlmanager</code> is the MySQL Instance Manager (IM). This program monitors and manages MySQL Database Server instances. MySQL Instance Manager is available for Unix-like operating systems, as well as Windows. It runs as a daemon that listens on a TCP/IP port. On Unix, it also listens on a Unix socket file. MySQL Instance Manager can be used in place of the mysqld_safe script to start and stop one or more instances of MySQL Server. Because Instance Manager can manage multiple server instances, it can also be used in place of the <code>mysqld_multi</code> script. Instance Manager offers these capabilities:</dd>
 <dl>
 <dd>* Instance Manager can start and stop instances, and report on the status of instances.</dd></dl>
 <dl>
@@ -37,62 +35,62 @@ description: "mysqlmanager – the MySQL Instance Manager"
 <dd> <code>Important</code>  </dd>
 <p> MySQL Instance Manager has been deprecated and is removed in MySQL 5.5. </p>
 </dl>
-<p> The MySQL Instance Manager supports a number of command options. For a brief listing, invoke <code>mysqlmanager</code> with the <code>&#8211;help</code> option. Options may be given on the command line or in the Instance Manager configuration file. On Windows, the standard configuration file is my.ini in the directory where Instance Manager is installed. On Unix, the standard file is /etc/my.cnf. To specify a different configuration file, start Instance Manager with the <code>&#8211;defaults-file</code> option. </p>
+<p> The MySQL Instance Manager supports a number of command options. For a brief listing, invoke <code>mysqlmanager</code> with the <code>--help</code> option. Options may be given on the command line or in the Instance Manager configuration file. On Windows, the standard configuration file is my.ini in the directory where Instance Manager is installed. On Unix, the standard file is /etc/my.cnf. To specify a different configuration file, start Instance Manager with the <code>--defaults-file</code> option. </p>
 <p> <code>mysqlmanager</code> supports the following options. The options for managing entries in the password file are described further in the section called lqINSTANCE MANAGER USER AND PASSWORD MANAGEMENTrq. </p>
 <dl>
-<dd>* <code>&#8211;help</code>, <code>-?</code> </dd>
+<dd>* <code>--help</code>, <code>-?</code> </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd>* <code>&#8211;add-user</code> </dd>
-<p> Add a new user (specified with the <code>&#8211;username</code> option) to the password file. This option was added in MySQL 5.1.12.</dl>
+<dd>* <code>--add-user</code> </dd>
+<p> Add a new user (specified with the <code>--username</code> option) to the password file. This option was added in MySQL 5.1.12.</dl>
 <dl>
-<dd>* <code>&#8211;angel-pid-file=</code><i>file_name</i> </dd>
-<p> The file in which the angel process records its process ID when <code>mysqlmanager</code> runs in daemon mode (that is, when the <code>&#8211;run-as-service</code> option is given). The default file name is mysqlmanager.angel.pid. </p>
-<p> If the <code>&#8211;angel-pid-file</code> option is not given, the default angel PID file has the same name as the PID file except that any PID file extension is replaced with an extension of .angel.pid. (For example, mysqlmanager.pid becomes mysqlmanager.angel.pid.) </p>
+<dd>* <code>--angel-pid-file=</code><i>file_name</i> </dd>
+<p> The file in which the angel process records its process ID when <code>mysqlmanager</code> runs in daemon mode (that is, when the <code>--run-as-service</code> option is given). The default file name is mysqlmanager.angel.pid. </p>
+<p> If the <code>--angel-pid-file</code> option is not given, the default angel PID file has the same name as the PID file except that any PID file extension is replaced with an extension of .angel.pid. (For example, mysqlmanager.pid becomes mysqlmanager.angel.pid.) </p>
 <p> This option was added in MySQL 5.1.11.</dl>
 <dl>
-<dd>* <code>&#8211;bind-address=</code><i>IP</i> </dd>
+<dd>* <code>--bind-address=</code><i>IP</i> </dd>
 <p> The IP address to bind to.</dl>
 <dl>
-<dd>* <code>&#8211;check-password-file</code> </dd>
+<dd>* <code>--check-password-file</code> </dd>
 <p> Check the validity and consistency of the password file. This option was added in MySQL 5.1.12.</dl>
 <dl>
-<dd>* <code>&#8211;clean-password-file</code> </dd>
+<dd>* <code>--clean-password-file</code> </dd>
 <p> Drop all users from the password file. This option was added in MySQL 5.1.12.</dl>
 <dl>
-<dd>* <code>&#8211;debug=</code><i>debug_options</i>, <code>-# </code><i>debug_options</i> </dd>
+<dd>* <code>--debug=</code><i>debug_options</i>, <code>-# </code><i>debug_options</i> </dd>
 <p> Write a debugging log. A typical <i>debug_options</i> string is &#8216;d:t:o,<i>file_name</i>&#8216;. This option was added in MySQL 5.1.10.</dl>
 <dl>
-<dd>* <code>&#8211;default-mysqld-path=</code><i>path</i> </dd>
-<p> The path name of the MySQL Server binary. This path name is used for all server instance sections in the configuration file for which no <code>mysqld-path</code> option is present. The default value of this option is the compiled-in path name, which depends on how the MySQL distribution was configured. Example: <code>&#8211;default-mysqld-path=/usr/sbin/mysqld</code></dl>
+<dd>* <code>--default-mysqld-path=</code><i>path</i> </dd>
+<p> The path name of the MySQL Server binary. This path name is used for all server instance sections in the configuration file for which no <code>mysqld-path</code> option is present. The default value of this option is the compiled-in path name, which depends on how the MySQL distribution was configured. Example: <code>--default-mysqld-path=/usr/sbin/mysqld</code></dl>
 <dl>
-<dd>* <code>&#8211;defaults-file=</code><i>file_name</i> </dd>
+<dd>* <code>--defaults-file=</code><i>file_name</i> </dd>
 <p> Read Instance Manager and MySQL Server settings from the given file. All configuration changes made by the Instance Manager will be written to this file. This must be the first option on the command line if it is used, and the file must exist. </p>
 <p> If this option is not given, Instance Manager uses its standard configuration file. On Windows, the standard file is my.ini in the directory where Instance Manager is installed. On Unix, the standard file is /etc/my.cnf.</dl>
 <dl>
-<dd>* <code>&#8211;drop-user</code> </dd>
-<p> Drop a user (specified with the <code>&#8211;username</code> option) from the password file. This option was added in MySQL 5.1.12.</dl>
+<dd>* <code>--drop-user</code> </dd>
+<p> Drop a user (specified with the <code>--username</code> option) from the password file. This option was added in MySQL 5.1.12.</dl>
 <dl>
-<dd>* <code>&#8211;edit-user</code> </dd>
-<p> Change an entry for an existing user (specified with the <code>&#8211;username</code> option) in the password file. This option was added in MySQL 5.1.12.</dl>
+<dd>* <code>--edit-user</code> </dd>
+<p> Change an entry for an existing user (specified with the <code>--username</code> option) in the password file. This option was added in MySQL 5.1.12.</dl>
 <dl>
-<dd>* <code>&#8211;install</code> </dd>
+<dd>* <code>--install</code> </dd>
 <p> On Windows, install Instance Manager as a Windows service. The service name is MySQL Manager.</dl>
 <dl>
-<dd>* <code>&#8211;list-users</code> </dd>
+<dd>* <code>--list-users</code> </dd>
 <p> List the users in the password file. This option was added in MySQL 5.1.12.</dl>
 <dl>
-<dd>* <code>&#8211;log=</code><i>file_name</i> </dd>
-<p> The path to the Instance Manager log file. This option has no effect unless the <code>&#8211;run-as-service</code> option is also given. If the file name specified for the option is a relative name, the log file is created under the directory from which Instance Manager is started. To ensure that the file is created in a specific directory, specify it as a full path name. </p>
-<p> If <code>&#8211;run-as-service</code> is given without <code>&#8211;log</code>, the log file is mysqlmanager.log in the data directory. </p>
-<p> If <code>&#8211;run-as-service</code> is not given, log messages go to the standard output. To capture log output, you can redirect Instance Manager output to a file: </p>
+<dd>* <code>--log=</code><i>file_name</i> </dd>
+<p> The path to the Instance Manager log file. This option has no effect unless the <code>--run-as-service</code> option is also given. If the file name specified for the option is a relative name, the log file is created under the directory from which Instance Manager is started. To ensure that the file is created in a specific directory, specify it as a full path name. </p>
+<p> If <code>--run-as-service</code> is given without <code>--log</code>, the log file is mysqlmanager.log in the data directory. </p>
+<p> If <code>--run-as-service</code> is not given, log messages go to the standard output. To capture log output, you can redirect Instance Manager output to a file: </p>
 <dl>
 <dd>
 <pre>mysqlmanager &gt; im.log</pre>
 </dd></dl>
 </dl>
 <dl>
-<dd>* <code>&#8211;monitoring-interval=</code><i>seconds</i> </dd>
+<dd>* <code>--monitoring-interval=</code><i>seconds</i> </dd>
 <p> The interval in seconds for monitoring server instances. The default value is 20 seconds. Instance Manager tries to connect to each monitored (guarded) instance using the nonexisting MySQL_Instance_Manager user account to check whether it is alive/not hanging. If the result of the connection attempt indicates that the instance is unavailable, Instance Manager performs several attempts to restart the instance. </p>
 <p> Normally, the MySQL_Instance_Manager account does not exist, so the connection attempts by Instance Manager cause the monitored instance to produce messages in its general query log similar to the following: </p>
 <dl>
@@ -103,50 +101,50 @@ description: "mysqlmanager – the MySQL Instance Manager"
 <p> The nonguarded option in the appropriate server instance section disables monitoring for a particular instance. If the instance dies after being started, Instance Manager will not restart it. Instance Manager tries to connect to a nonguarded instance only when you request the instance&#8217;s status (for example, with the SHOW INSTANCES status. </p>
 <p> See the section called lqMYSQL SERVER INSTANCE STATUS MONITORINGrq, for more information.</dl>
 <dl>
-<dd>* <code>&#8211;mysqld-safe-compatible</code> </dd>
+<dd>* <code>--mysqld-safe-compatible</code> </dd>
 <p> Run in a <code>mysqld_safe</code>-compatible manner. For details, see the section called lqSTARTING THE MYSQL SERVER WITH MYSQL INSTANCE MANAGERrq. This option was added in MySQL 5.1.12.</dl>
 <dl>
-<dd>* <code>&#8211;password=</code><i>password</i>, <code>-p </code><i>password</i> </dd>
-<p> Specify the password for an entry to be added to or modified in the password file. Unlike the <code>&#8211;password</code>/<code>-P</code> option for most MySQL programs, the password value is required, not optional. See also the section called lqINSTANCE MANAGER USER AND PASSWORD MANAGEMENTrq. This option was added in MySQL 5.1.12.</dl>
+<dd>* <code>--password=</code><i>password</i>, <code>-p </code><i>password</i> </dd>
+<p> Specify the password for an entry to be added to or modified in the password file. Unlike the <code>--password</code>/<code>-P</code> option for most MySQL programs, the password value is required, not optional. See also the section called lqINSTANCE MANAGER USER AND PASSWORD MANAGEMENTrq. This option was added in MySQL 5.1.12.</dl>
 <dl>
-<dd>* <code>&#8211;password-file=</code><i>file_name</i> </dd>
+<dd>* <code>--password-file=</code><i>file_name</i> </dd>
 <p> The name of the file where the Instance Manager looks for users and passwords. On Windows, the default is mysqlmanager.passwd in the directory where Instance Manager is installed. On Unix, the default file is /etc/mysqlmanager.passwd. See also the section called lqINSTANCE MANAGER USER AND PASSWORD MANAGEMENTrq.</dl>
 <dl>
-<dd>* <code>&#8211;pid-file=</code><i>file_name</i> </dd>
+<dd>* <code>--pid-file=</code><i>file_name</i> </dd>
 <p> The process ID file to use. On Windows, the default file is mysqlmanager.pid in the directory where Instance Manager is installed. On Unix, the default is mysqlmanager.pid in the data directory.</dl>
 <dl>
-<dd>* <code>&#8211;port=</code><i>port_num</i> </dd>
+<dd>* <code>--port=</code><i>port_num</i> </dd>
 <p> The port number to use when listening for TCP/IP connections from clients. The default port number (assigned by IANA) is 2273.</dl>
 <dl>
-<dd>* <code>&#8211;print-defaults</code> </dd>
+<dd>* <code>--print-defaults</code> </dd>
 <p> Print the current defaults and exit. This must be the first option on the command line if it is used.</dl>
 <dl>
-<dd>* <code>&#8211;print-password-line</code> </dd>
+<dd>* <code>--print-password-line</code> </dd>
 <p> Prepare an entry for the password file, print it to the standard output, and exit. You can redirect the output from Instance Manager to a file to save the entry in the file. </p>
-<p> Prior to MySQL 5.1.12, this option was named <code>&#8211;passwd</code>.</dl>
+<p> Prior to MySQL 5.1.12, this option was named <code>--passwd</code>.</dl>
 <dl>
-<dd>* <code>&#8211;remove</code> </dd>
-<p> On Windows, removes Instance Manager as a Windows service. This assumes that Instance Manager has been run with <code>&#8211;install</code> previously.</dl>
+<dd>* <code>--remove</code> </dd>
+<p> On Windows, removes Instance Manager as a Windows service. This assumes that Instance Manager has been run with <code>--install</code> previously.</dl>
 <dl>
-<dd>* <code>&#8211;run-as-service</code> </dd>
+<dd>* <code>--run-as-service</code> </dd>
 <p> On Unix, daemonize and start an angel process. The angel process monitors Instance Manager and restarts it if it crashes. (The angel process itself is simple and unlikely to crash.)</dl>
 <dl>
-<dd>* <code>&#8211;socket=</code><i>path</i> </dd>
+<dd>* <code>--socket=</code><i>path</i> </dd>
 <p> On Unix, the socket file to use for incoming connections. The default file is named /tmp/mysqlmanager.sock. This option has no meaning on Windows.</dl>
 <dl>
-<dd>* <code>&#8211;standalone</code> </dd>
+<dd>* <code>--standalone</code> </dd>
 <p> This option is used on Windows to run Instance Manager in standalone mode. You should specify it when you start Instance Manager from the command line.</dl>
 <dl>
-<dd>* <code>&#8211;user=</code><i>user_name</i> </dd>
+<dd>* <code>--user=</code><i>user_name</i> </dd>
 <p> On Unix, the user name of the system account to use for starting and running <code>mysqlmanager</code>. This option generates a warning and has no effect unless you start <code>mysqlmanager</code> as root (so that it can change its effective user ID), or as the named user. It is recommended that you configure <code>mysqlmanager</code> to run using the same account used to run the <code>mysqld</code> server. (lqUserrq in this context refers to a system login account, not a MySQL user listed in the grant tables.)</dl>
 <dl>
-<dd>* <code>&#8211;username=</code><i>user_name</i>, <code>-u </code><i>user_name</i> </dd>
+<dd>* <code>--username=</code><i>user_name</i>, <code>-u </code><i>user_name</i> </dd>
 <p> Specify the user name for an entry to be added to or modified in the password file. This option was added in MySQL 5.1.12.</dl>
 <dl>
-<dd>* <code>&#8211;version</code>, <code>-V</code> </dd>
+<dd>* <code>--version</code>, <code>-V</code> </dd>
 <p> Display version information and exit.</dl>
 <dl>
-<dd>* <code>&#8211;wait-timeout=</code><i>N</i> </dd>
+<dd>* <code>--wait-timeout=</code><i>N</i> </dd>
 <p> The number of seconds to wait for activity on an incoming connection before closing it. The default is 28800 seconds (8 hours). </p>
 <p> This option was added in MySQL 5.1.7. Before that, the timeout is 30 seconds and cannot be changed.</dl>
 <h2>Mysql Instance Manager Configuration Files</h2>
@@ -154,7 +152,7 @@ description: "mysqlmanager – the MySQL Instance Manager"
 <dd> <code>Important</code>  </dd>
 <p> MySQL Instance Manager has been deprecated and is removed in MySQL 5.5. </p>
 </dl>
-<p> Instance Manager uses its standard configuration file unless it is started with a <code>&#8211;defaults-file</code> option that specifies a different file. On Windows, the standard file is my.ini in the directory where Instance Manager is installed. On Unix, the standard file is /etc/my.cnf. </p>
+<p> Instance Manager uses its standard configuration file unless it is started with a <code>--defaults-file</code> option that specifies a different file. On Windows, the standard file is my.ini in the directory where Instance Manager is installed. On Unix, the standard file is /etc/my.cnf. </p>
 <p> Instance Manager reads options for itself from the [manager] section of the configuration file, and options for server instances from [mysqld] or [mysqld<i>N</i>] sections. The [manager] section contains any of the options listed in the section called lqMYSQL INSTANCE MANAGER COMMAND OPTIONSrq, except for those specified as having to be given as the first option on the command line. Here is a sample [manager] section: </p>
 <dl>
 <dd>
@@ -224,9 +222,9 @@ use-manager</pre>
 <p> After preparing the list of instances, Instance Manager starts the guarded instances in the list. If there are no instances, Instance Manager creates an instance named mysqld and attempts to start it with default (compiled-in) configuration values. This means that the Instance Manager cannot find the <code>mysqld</code> program if it is not installed in the default location. (Section 2.1.5, lqInstallation Layoutsrq, describes default locations for components of MySQL distributions.) If you have installed the MySQL server in a nonstandard location, you should create the Instance Manager configuration file. </p>
 <p> The startup behavior just described is similar to that of <code>mysqld_safe</code>, which always attempts to start a server. However, it lacks the flexibility required for some operations because it is not possible to run Instance Manager in such a way that it refrains from starting any server instances. For example, you cannot invoke Instance Manager for the purpose of configuring an instance without also starting it (a task that a MySQL installer application might want to perform). Consequently, MySQL 5.1.12 introduces the following changes: </p>
 <dl>
-<dd>* A new option, <code>&#8211;mysqld-safe-compatible</code>, may be used to cause Instance Manager to run with startup behavior similar to that used before MySQL 5.1.12: If Instance Manager finds a [mysqld] instance section in the configuration file, it will start it. If Instance Manager finds no [mysqld] section, it creates one using default configuration values, writes a [mysqld] section to the configuration file if it is accessible, and starts the mysqld instance. Instance Manager also starts any other guarded instances listed in the configuration file.</dd></dl>
+<dd>* A new option, <code>--mysqld-safe-compatible</code>, may be used to cause Instance Manager to run with startup behavior similar to that used before MySQL 5.1.12: If Instance Manager finds a [mysqld] instance section in the configuration file, it will start it. If Instance Manager finds no [mysqld] section, it creates one using default configuration values, writes a [mysqld] section to the configuration file if it is accessible, and starts the mysqld instance. Instance Manager also starts any other guarded instances listed in the configuration file.</dd></dl>
 <dl>
-<dd>* Without <code>&#8211;mysqld-safe-compatible</code>, Instance Manager reads its configuration file if it exists and starts instances for any guarded instance sections that it finds. If there are none, it starts no instances.</dd></dl>
+<dd>* Without <code>--mysqld-safe-compatible</code>, Instance Manager reads its configuration file if it exists and starts instances for any guarded instance sections that it finds. If there are none, it starts no instances.</dd></dl>
 <p> Instance Manager also stops all guarded server instances when it shuts down. </p>
 <p> The allowable options for [mysqld<i>N</i>] server instance sections are described in the section called lqMYSQL INSTANCE MANAGER CONFIGURATION FILESrq. In these sections, you can use a special <code>mysqld-path=</code><i>path-to-mysqld-binary</i> option that is recognized only by Instance Manager. Use this option to let Instance Manager know where the <code>mysqld</code> binary resides. If there are multiple instances, it may also be necessary to set other options such as <code>datadir</code> and <code>port</code>, to ensure that each instance has a different data directory and TCP/IP port number. Section 5.6, lqRunning Multiple MySQL Servers on the Same Machinerq, discusses the configuration values that must differ for each instance when you run multiple instance on the same machine. </p>
 <dl>
@@ -247,7 +245,7 @@ use-manager</pre>
 <dd> <code>Important</code>  </dd>
 <p> MySQL Instance Manager has been deprecated and is removed in MySQL 5.5. </p>
 </dl>
-<p> The Instance Manager stores its user information in a password file. On Windows, the default is mysqlmanager.passwd in the directory where Instance Manager is installed. On Unix, the default file is /etc/mysqlmanager.passwd. To specify a different location for the password file, use the <code>&#8211;password-file</code> option. </p>
+<p> The Instance Manager stores its user information in a password file. On Windows, the default is mysqlmanager.passwd in the directory where Instance Manager is installed. On Unix, the default file is /etc/mysqlmanager.passwd. To specify a different location for the password file, use the <code>--password-file</code> option. </p>
 <p> If the password file does not exist or contains no password entries, you cannot connect to the Instance Manager. </p>
 <dl>
 <dd> <code>Note</code>  </dd>
@@ -264,12 +262,12 @@ use-manager</pre>
 <dd>* MySQL Server accounts are associated with a host name, user name, and password (see Section 5.5.1, lqUser Names and Passwordsrq).</dd></dl>
 <dl>
 <dd>* Instance Manager accounts are associated with a user name and password only.</dd></dl>
-<p> This means that a client can connect to Instance Manager with a given user name from any host. To limit connections so that clients can connect only from the local host, start Instance Manager with the <code>&#8211;bind-address=127.0.0.1</code> option so that it listens only to the local network interface. Remote clients will not be able to connect. Local clients can connect like this: </p>
+<p> This means that a client can connect to Instance Manager with a given user name from any host. To limit connections so that clients can connect only from the local host, start Instance Manager with the <code>--bind-address=127.0.0.1</code> option so that it listens only to the local network interface. Remote clients will not be able to connect. Local clients can connect like this: </p>
 <dl>
 <dd>
 <pre>shell&gt; <code>mysql -h 127.0.0.1 -P 2273</code></pre>
 </dd></dl>
-<p> Before MySQL 5.1.12, the only option for creating password file entries is <code>&#8211;passwd</code>, which causes Instance Manager to prompt for user name and password values and display the resulting entry. You can save the output in the /etc/mysqlmanager.passwd password file to store it. Here is an example: </p>
+<p> Before MySQL 5.1.12, the only option for creating password file entries is <code>--passwd</code>, which causes Instance Manager to prompt for user name and password values and display the resulting entry. You can save the output in the /etc/mysqlmanager.passwd password file to store it. Here is an example: </p>
 <dl>
 <dd>
 <pre>shell&gt; <code>mysqlmanager --passwd &gt;&gt; /etc/mysqlmanager.passwd</code>
@@ -284,21 +282,21 @@ Re-type password: <code>mikepass</code></pre>
 <dd>
 <pre>mike:*BBF1F551DD9DD96A01E66EC7DDC073911BAD17BA</pre>
 </dd></dl>
-<p> Use of the <code>&#8211;password</code> option fails if <code>mysqlmanager</code> is invoked directly from an IBM 5250 terminal. To work around this, use a command like the following from the command line to generate the password entry: </p>
+<p> Use of the <code>--password</code> option fails if <code>mysqlmanager</code> is invoked directly from an IBM 5250 terminal. To work around this, use a command like the following from the command line to generate the password entry: </p>
 <dl>
 <dd>
 <pre>shell&gt; <code>mysql -B --skip-column-name \</code>
  <code>-e 'SELECT CONCAT(&quot;</code><i>user_name</i><code>&quot;,&quot;:&quot;,PASSWORD(&quot;</code><i>pass_val</i><code>&quot;));'</code></pre>
 </dd></dl>
 <p> The output from the command can be used an entry in the /etc/mysqlmanager.passwd file. </p>
-<p> Beginning with MySQL 5.1.12, the <code>&#8211;passwd</code> option is renamed to <code>&#8211;print-password-line</code> and there are several other options for managing user accounts from the command line. For example, the <code>&#8211;username</code> and <code>&#8211;password</code> options are available on the command line for specifying the user name and password for an account entry. You can use them to generate an entry with no prompting like this (type the command on a single line): </p>
+<p> Beginning with MySQL 5.1.12, the <code>--passwd</code> option is renamed to <code>--print-password-line</code> and there are several other options for managing user accounts from the command line. For example, the <code>--username</code> and <code>--password</code> options are available on the command line for specifying the user name and password for an account entry. You can use them to generate an entry with no prompting like this (type the command on a single line): </p>
 <dl>
 <dd>
 <pre>shell&gt; <code>mysqlmanager --print-password-line</code>
  <code>--username=mike --password=mikepass &gt;&gt; /etc/mysqlmanager.passwd</code></pre>
 </dd></dl>
-<p> If you omit the <code>&#8211;username</code> or <code>&#8211;password</code> option, Instance Manager prompts for the required value. </p>
-<p> <code>&#8211;print-password-line</code> causes Instance Manager to send the resulting account entry to its output, which you can append to the password file. The following list describes other account-management options that cause Instance Manager to operate directly on the password file. (These options make Instance Manager scriptable for account-management purposes.) For operations on the password file to succeed, the file must exist and it must be accessible by Instance Manager. (The exception is <code>&#8211;clean-password-file</code>, which creates the file if it does not exist. Alternatively, if there is no password file, manually create it as an empty file and ensure that its ownership and access modes allow it to be read and written by Instance Manager.) The default password file is used unless you specify a <code>&#8211;password-file</code> option. </p>
+<p> If you omit the <code>--username</code> or <code>--password</code> option, Instance Manager prompts for the required value. </p>
+<p> <code>--print-password-line</code> causes Instance Manager to send the resulting account entry to its output, which you can append to the password file. The following list describes other account-management options that cause Instance Manager to operate directly on the password file. (These options make Instance Manager scriptable for account-management purposes.) For operations on the password file to succeed, the file must exist and it must be accessible by Instance Manager. (The exception is <code>--clean-password-file</code>, which creates the file if it does not exist. Alternatively, if there is no password file, manually create it as an empty file and ensure that its ownership and access modes allow it to be read and written by Instance Manager.) The default password file is used unless you specify a <code>--password-file</code> option. </p>
 <p> To ensure consistent treatment of the password file, it should be owned by the system account that you use for running Instance Manager to manage server instances, and you should invoke it from that account when you use it to manage accounts in the password file. </p>
 <dl>
 <dd>* Create a new user: </dd>
@@ -306,7 +304,7 @@ Re-type password: <code>mikepass</code></pre>
 <dd>
 <pre>mysqlmanager --add-user --username=<i>user_name</i> [--password=<i>password</i>]</pre>
 </dd></dl>
-<p> This command adds a new entry with the given user name and password to the password file. The <code>&#8211;username</code> (or <code>-u</code>) option is required. <code>mysqlmanager</code> prompts for the password if it is not given on the command line with the <code>&#8211;password</code> (or <code>-p</code>) option. The command fails if the user already exists.</dl>
+<p> This command adds a new entry with the given user name and password to the password file. The <code>--username</code> (or <code>-u</code>) option is required. <code>mysqlmanager</code> prompts for the password if it is not given on the command line with the <code>--password</code> (or <code>-p</code>) option. The command fails if the user already exists.</dl>
 <dl>
 <dd>* Drop an existing user: </dd>
 <dl>
@@ -367,15 +365,15 @@ Re-type password: <code>mikepass</code></pre>
 <tr VALIGN=top>
 <td> starting </td>
 <td> The instance is starting (initializing). Nonguarded instances cannot be<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>in this state. A nonguarded instance goes directly from<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>offline to online.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in this state. A nonguarded instance goes directly from<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;offline to online.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> stopping </td>
 <td> The instance is stopping. Nonguarded instances cannot be in this state.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>A nonguarded instance goes directly from online to<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>offline, or stays offline if startup fails.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A nonguarded instance goes directly from online to<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;offline, or stays offline if startup fails.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -386,32 +384,32 @@ Re-type password: <code>mikepass</code></pre>
 <tr VALIGN=top>
 <td> failed </td>
 <td> The instance was online but it crashed and is being restarted by<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Instance Manager, or else the instance failed to start<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>at all and Instance Manager is again attempting to start<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>it. Nonguarded instances cannot be in this state.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Instance Manager, or else the instance failed to start<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;at all and Instance Manager is again attempting to start<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;it. Nonguarded instances cannot be in this state.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> crashed </td>
 <td> Instance Manager failed to start the instance after several attempts.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Instance Manager will try again later.)&nbsp;<wbr>Nonguarded<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>instances cannot be in this state.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Instance Manager will try again later.)&nbsp;Nonguarded<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;instances cannot be in this state.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> abandoned </td>
 <td> Instance Manager was not able to start the instance, has given up, and<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>will make no further attempts until instructed<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>otherwise. To tell Instance Manager to try again, you<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>must first use STOP INSTANCE to put<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>the instance in offline state, and then use<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>START INSTANCE to start the instance.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>If it is necessary to make configuration changes for the<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>instance, you must do so after putting the instance<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>offline and before starting it.&nbsp;<wbr>(Instance Manager<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>accepts configuration-changing commands only for offline<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>instances.)&nbsp;<wbr>Nonguarded instances cannot be in this<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>state.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;will make no further attempts until instructed<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;otherwise. To tell Instance Manager to try again, you<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;must first use STOP INSTANCE to put<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the instance in offline state, and then use<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;START INSTANCE to start the instance.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If it is necessary to make configuration changes for the<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;instance, you must do so after putting the instance<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;offline and before starting it.&nbsp;(Instance Manager<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;accepts configuration-changing commands only for offline<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;instances.)&nbsp;Nonguarded instances cannot be in this<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;state.
 </td>
 </tr>
 </table>
@@ -442,7 +440,7 @@ Re-type password: <code>mikepass</code></pre>
 <dd>* Instance Manager maintains information about instance configuration in an internal (in-memory) cache. Initially, this information comes from the configuration file if it exists, but some commands change the configuration of an instance. Commands that modify the configuration file fail if the file does not exist or is not accessible to Instance Manager. </dd>
 <p> As of MySQL 5.1.12, configuration-changing commands modify both the in-memory cache and the server instance section recorded in the configuration file to maintain consistency between them. For this to occur, the instance must be offline and the configuration file must be accessible and not malformed. If the configuration file cannot be updated, the command fails and the cache remains unchanged.</dl>
 <dl>
-<dd>* On Windows, the standard file is my.ini in the directory where Instance Manager is installed. On Unix, the standard configuration file is /etc/my.cnf. To specify a different configuration file, start Instance Manager with the <code>&#8211;defaults-file</code> option.</dd></dl>
+<dd>* On Windows, the standard file is my.ini in the directory where Instance Manager is installed. On Unix, the standard configuration file is /etc/my.cnf. To specify a different configuration file, start Instance Manager with the <code>--defaults-file</code> option.</dd></dl>
 <dl>
 <dd>* If a [mysqld] instance section exists in the configuration file, it must not contain any Instance Manager-specific options (see the section called lqMYSQL INSTANCE MANAGER CONFIGURATION FILESrq). Therefore, you must not add any of these options if you change the configuration for an instance named mysqld.</dd></dl>
 <p> The following list describes the commands that Instance Manager accepts, with examples. </p>

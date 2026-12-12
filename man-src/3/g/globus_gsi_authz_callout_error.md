@@ -28,15 +28,13 @@ description: "GSI Authorization Callout Error API –"
 <p> Create an authorization callout error object with an errno. Update the __RESULT parameter to contain a new globus_result_t value pointing to an authorization error with the errno. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>__RESULT</i> A globus_result_t value pointing to a causal error. This will be modified by this macro to point to the new error object.<br/>
+<dd> <i>__RESULT</i> A globus_result_t value pointing to a causal error. This will be modified by this macro to point to the new error object.<br/>
  <i>__ERRNO</i> The errno value of this new error object.</dd></dl>
 <h3>#define GLOBUS_GSI_AUTHZ_CALLOUT_ERROR(__RESULT, __TYPE, __ERRSTR)</h3>
 <p> Create an authorization callout error object. Update the __RESULT parameter to contain a new globus_result_t value pointing to an authorization error of type __TYPE with the detail string __ERRSTR. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>__RESULT</i> A globus_result_t value pointing to a causal error. This will be modified by this macro to point to the new error object.<br/>
+<dd> <i>__RESULT</i> A globus_result_t value pointing to a causal error. This will be modified by this macro to point to the new error object.<br/>
  <i>__TYPE</i> The authorization error value from the globus_gsi_authz_callout_error_t enumeration.<br/>
  <i>__ERRSTR</i> A parenthesized printf string containing the description of the error</dd></dl>
 <h2>Enumeration Type Documentation</h2>

@@ -4,6 +4,7 @@ name: "stdfmastdfmafstdfmal"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfmastdfmafstdfmal/"
+description: "std::fma,std::fmaf,std::fmal - std::fma,std::fmaf,std::fmal"
 ---
 
 std::fma,std::fmaf,std::fmal - std::fma,std::fmaf,std::fmal
@@ -93,31 +94,31 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;0.1 double is 0.10000000000000000555112 (0x1.999999999999ap-4) 
-&nbsp;<wbr>&nbsp;0.1*10 is 1.0000000000000000555112 (0x8.0000000000002p-3), or 1.0 if rounded to double 
-&nbsp;<wbr>&nbsp;0.1 * 10 - 1 = 0 : 1 subtracted after intermediate rounding 
-&nbsp;<wbr>&nbsp;fma(0.1, 10, -1) = 5.55112e-17 (0x1p-54) 
+&nbsp;&nbsp;0.1 double is 0.10000000000000000555112 (0x1.999999999999ap-4) 
+&nbsp;&nbsp;0.1*10 is 1.0000000000000000555112 (0x8.0000000000002p-3), or 1.0 if rounded to double 
+&nbsp;&nbsp;0.1 * 10 - 1 = 0 : 1 subtracted after intermediate rounding 
+&nbsp;&nbsp;fma(0.1, 10, -1) = 5.55112e-17 (0x1p-54) 
 
  
-&nbsp;<wbr>&nbsp;in double-double arithmetic, 0.1 * 10 is representable as 1 + 5.55112e-17 
+&nbsp;&nbsp;in double-double arithmetic, 0.1 * 10 is representable as 1 + 5.55112e-17 
 
  
-&nbsp;<wbr>&nbsp;fma(+Inf, 10, -Inf) = -nan 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FE_INVALID raised
+&nbsp;&nbsp;fma(+Inf, 10, -Inf) = -nan 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FE_INVALID raised
 
 <h2>See also</h2>
 
 remainder 
 remainderf 
 remainderl signed remainder of the division operation 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 remquo 
 remquof 
 remquol signed remainder as well as the three last bits of the division operation 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

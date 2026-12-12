@@ -30,7 +30,7 @@ main(int argc,char **argv)
  matvar_t *matvar;
  size_t nbytes;
  int i;
- char size[32] = {'&nbsp;<wbr>',};
+ char size[32] = {'&nbsp;',};
  matfp = Mat_Open(argv[1],MAT_ACC_RDONLY);
  if ( NULL == matfp ) {
  fprintf(stderr,&quot;Error opening MAT file %s,argv[1]);

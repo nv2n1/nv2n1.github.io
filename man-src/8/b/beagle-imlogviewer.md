@@ -9,18 +9,18 @@ description: "beagle-imlogviewer"
 
 <p>beagle-imlogviewer</p>
 <h2>Synopsis</h2>
-<p><code>beagle-imlogviewer &#8211;client &lt;CLIENT&gt; </code> [<i>options</i>] &lt;log file or directory&gt;</p>
+<p><code>beagle-imlogviewer --client &lt;CLIENT&gt; </code> [<i>options</i>] &lt;log file or directory&gt;</p>
 <h2>Description</h2>
 <p>Beagle tool to the logs of instant messaging programs. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;client</code></dt>
+<dt><code>--client</code></dt>
 <dd>Client that the log belongs to (e.g. gaim).</dd>
-<dt><code>&#8211;highlight-search</code></dt>
+<dt><code>--highlight-search</code></dt>
 <dd>Words to highlight in the buffer.</dd>
-<dt><code>&#8211;search</code></dt>
+<dt><code>--search</code></dt>
 <dd>Search query to filter hits on.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Display a summary of command-line options</dd></dl>
 <h2>Author</h2>
 <p>Novell, Inc.</p>

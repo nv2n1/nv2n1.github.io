@@ -18,8 +18,7 @@ description: "get_protection — report the protection level of a dirfile fragme
 <h2>RETURN VALUE</h2>
 <p> Upon successful completion, <code>get_protection</code>() returns the advisory protection level of the specified fragment, which will be one of the following symbols.</p>
 <dl>
-<dt>
-</dt><dd> <code>GD_PROTECT_NONE</code>,~<code>GD_PROTECT_FORMAT</code>,~<code>GD_PROTECT_DATA</code>,~ <code>GD_PROTECT_ALL</code>. The meaning of these symbols are explained in the <code><a href="/docs/linux/man/3-dirfile_protect/">dirfile_protect</a></code>(3) man page. On error, it returns -1 and sets the dirfile error to a non-zero error value. Possible error values are:</dd>
+<dd> <code>GD_PROTECT_NONE</code>,~<code>GD_PROTECT_FORMAT</code>,~<code>GD_PROTECT_DATA</code>,~ <code>GD_PROTECT_ALL</code>. The meaning of these symbols are explained in the <code><a href="/docs/linux/man/3-dirfile_protect/">dirfile_protect</a></code>(3) man page. On error, it returns -1 and sets the dirfile error to a non-zero error value. Possible error values are:</dd>
 <dt><code>GD_E_BAD_DIRFILE</code></dt>
 <dd> The supplied dirfile was invalid.</dd>
 <dt><code>GD_E_BAD_INDEX</code></dt>

@@ -4,6 +4,7 @@ name: "report_logger"
 section: "5"
 letter: "r"
 url: "/docs/linux/man/5-report_logger/"
+description: "report_logger.conf - configuration file for libreport."
 ---
 
 report_logger.conf - configuration file for libreport.

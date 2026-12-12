@@ -17,55 +17,55 @@ description: "isync – synchronize IMAP4 and Maildir mailboxes"
  <code>isync</code> is deprecated. Please use the <code>-w</code> option to permanently migrate the configuration and start using <code>mbsync</code> directly.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c</code>, <code>&#8211;config</code> <i>file</i></dt>
+<dt><code>-c</code>, <code>--config</code> <i>file</i></dt>
 <dd> Read configuration from <i>file</i>. By default, the configuration is read from ~/.isyncrc if it exists.</dd>
-<dt><code>-1</code>, <code>&#8211;one-to-one</code></dt>
+<dt><code>-1</code>, <code>--one-to-one</code></dt>
 <dd> Instead of using the mailbox specifications in ~/.isyncrc, isync will pick up all mailboxes from the local directory and remote folder and map them 1:1 onto each other according to their names.</dd>
-<dt><code>-I</code>, <code>&#8211;inbox</code> <i>mailbox</i></dt>
+<dt><code>-I</code>, <code>--inbox</code> <i>mailbox</i></dt>
 <dd> Exception to the 1:1 mapping created by -1: the special IMAP mailbox <i>INBOX</i> is mapped to the local <i>mailbox</i> (relative to the maildir).</dd>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
+<dt><code>-a</code>, <code>--all</code></dt>
 <dd> Synchronize all mailboxes (either specified in ~/.isyncrc or determined by the 1:1 mapping).</dd>
-<dt><code>-l</code>, <code>&#8211;list</code></dt>
+<dt><code>-l</code>, <code>--list</code></dt>
 <dd> Don&#8217;t synchronize anything, but list all mailboxes and exit.</dd>
-<dt><code>-L</code>, <code>&#8211;create-local</code></dt>
+<dt><code>-L</code>, <code>--create-local</code></dt>
 <dd> Automatically create the local Maildir mailbox if it doesn&#8217;t already exist.</dd>
-<dt><code>-R</code>, <code>&#8211;create-remote</code></dt>
+<dt><code>-R</code>, <code>--create-remote</code></dt>
 <dd> Automatically create the remote IMAP mailbox if it doesn&#8217;t already exist.</dd>
-<dt><code>-C</code>, <code>&#8211;create</code></dt>
+<dt><code>-C</code>, <code>--create</code></dt>
 <dd> Automatically create any mailboxes if they don&#8217;t already exist. This is simply a combination of -L and -R.</dd>
-<dt><code>-d</code>, <code>&#8211;delete</code></dt>
+<dt><code>-d</code>, <code>--delete</code></dt>
 <dd> Causes <code>isync</code> to propagate message deletions. By default, <i>dead</i> messages are <code>not</code> deleted.</dd>
-<dt><code>-e</code>, <code>&#8211;expunge</code></dt>
+<dt><code>-e</code>, <code>--expunge</code></dt>
 <dd> Causes <code>isync</code> to permanently remove all messages marked for deletion. By default, <i>deleted</i> messages are <code>not</code> expunged.</dd>
-<dt><code>-f</code>, <code>&#8211;fast</code></dt>
+<dt><code>-f</code>, <code>--fast</code></dt>
 <dd> Only fetch new messages existing on the server into the local mailbox. Message deletions and flag changes will not be propagated.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Displays a summary of command line options</dd>
-<dt><code>-p</code>, <code>&#8211;port</code> <i>port</i></dt>
+<dt><code>-p</code>, <code>--port</code> <i>port</i></dt>
 <dd> Specifies the port on the IMAP server to connect to (default: 143 for imap, 993 for imaps)</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Suppress informational messages. If specified twice, suppress warning messages as well.</dd>
-<dt><code>-r</code>, <code>&#8211;remote</code> <i>box</i></dt>
+<dt><code>-r</code>, <code>--remote</code> <i>box</i></dt>
 <dd> Specifies the name of the remote IMAP mailbox to synchronize with (Default: INBOX)</dd>
-<dt><code>-s</code>, <code>&#8211;host</code> [<code>imaps:</code>]<i>host</i></dt>
+<dt><code>-s</code>, <code>--host</code> [<code>imaps:</code>]<i>host</i></dt>
 <dd> Specifies the hostname of the IMAP server</dd>
-<dt><code>-u</code>, <code>&#8211;user</code> <i>user</i></dt>
+<dt><code>-u</code>, <code>--user</code> <i>user</i></dt>
 <dd> Specifies the login name to access the IMAP server (default: $USER)</dd>
-<dt><code>-P</code>, <code>&#8211;pass</code> <i>password</i></dt>
+<dt><code>-P</code>, <code>--pass</code> <i>password</i></dt>
 <dd> Specifies the password to access the IMAP server (prompted for by default)</dd>
-<dt><code>-M</code>, <code>&#8211;maildir</code> <i>dir</i></dt>
+<dt><code>-M</code>, <code>--maildir</code> <i>dir</i></dt>
 <dd> Specifies the location for your local mailboxes.</dd>
-<dt><code>-F</code>, <code>&#8211;folder</code> <i>folder</i>/</dt>
+<dt><code>-F</code>, <code>--folder</code> <i>folder</i>/</dt>
 <dd> Specifies the location for your remote mailboxes.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Displays <code>isync</code> version information.</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd> Enables <i>verbose</i> mode, which displays the IMAP4 network traffic.</dd>
-<dt><code>-D</code>, <code>&#8211;debug</code></dt>
+<dt><code>-D</code>, <code>--debug</code></dt>
 <dd> Enable printing of <i>debug</i> messages.</dd>
-<dt><code>-w</code>, <code>&#8211;write</code></dt>
+<dt><code>-w</code>, <code>--write</code></dt>
 <dd> Don&#8217;t run <code>mbsync</code>, but instead write a permanent config file for it. The UID mappings of all configured mailboxes will be migrated. Note that most command line options that would affect an actual sync operation will be incorporated into the new config file as well; exceptions are &#8211;fast and &#8211;create[-remote|-local]. The name of the new config file is determined by replacing the last occurrence of &quot;isync&quot; with &quot;mbsync&quot;, or appending &quot;.mbsync&quot; if &quot;isync&quot; was not found.</dd>
-<dt><code>-W</code>, <code>&#8211;writeto</code> <i>file</i></dt>
+<dt><code>-W</code>, <code>--writeto</code> <i>file</i></dt>
 <dd> Like <code>-w</code>, but use the specified name for the new config file.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> <code>isync</code> by default reads <i>~/.isyncrc</i> to load configuration data. Each non-empty line of the configuration file that does not start with a hash mark consists of a command. The following commands are understood:</p>

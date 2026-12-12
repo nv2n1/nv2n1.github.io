@@ -4,6 +4,7 @@ name: "remctl_output"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-remctl_output/"
+description: "remctl_output - Retrieve the results of a remctl command"
 ---
 
 remctl_output - Retrieve the results of a remctl command

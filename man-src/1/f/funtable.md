@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-funtable/"
 description: "funtable – copy selected rows from a Funtools file to a FITS binary table"
 ---
 
-<p> <code>funtable &#8211; copy selected rows from a Funtools file to a FITS binary table</code></p>
+<p> <code>funtable -- copy selected rows from a Funtools file to a FITS binary table</code></p>
 <h2>SYNOPSIS</h2>
 <p> funtable [-a] [-i|-z] [-m] [-s cols] &lt;iname&gt; &lt;oname&gt; [columns]</p>
 <h2>OPTIONS</h2>

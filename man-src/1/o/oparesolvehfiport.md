@@ -17,14 +17,13 @@ description: "oparesolvehfiport"
 <dt>&#8211;help</dt>
 <dd> Produces full help text. </dd>
 <dt>
-&nbsp;<wbr><i>hfi</i>&nbsp;<wbr></dt>
+&nbsp;<i>hfi</i>&nbsp;</dt>
 <dd> HFI to send by. Numbered 1..n. 0 = system-wide port num. Default is first HFI. </dd>
 <dt>
-&nbsp;<wbr><i>port</i>&nbsp;<wbr></dt>
+&nbsp;<i>port</i>&nbsp;</dt>
 <dd> Port to send by. Numbered 1..n. 0 (default) is first active port. </dd>
 <dt><code>-h and -p options permit a variety of selections:</code></dt>
-<dd>
-</dd><dt>-h 0 -p 0</dt>
+<dt>-h 0 -p 0</dt>
 <dd> First active port in system. </dd>
 <dt>-h <i>x</i>#8217#160;-p 0</dt>
 <dd> First active port on HFI <i>x</i>. </dd>

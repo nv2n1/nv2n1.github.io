@@ -15,20 +15,13 @@ description: "Lintian::Check::Info – Check script meta data"
 <h2>Class Methods</h2>
 <dl COMPACT>
 <dt>&quot;basedir&quot;</dt>
-<dd>
-</dd><dt>name</dt>
-<dd>
-</dd><dt>module</dt>
-<dd>
-</dd><dt>type</dt>
-<dd>
-</dd><dt>type_table</dt>
-<dd>
-</dd><dt>tag_table</dt>
-<dd>
-</dd><dt>load</dt>
-<dd>
-</dd><dt>$cs-&gt;is_check_type ($type)</dt>
+<dt>name</dt>
+<dt>module</dt>
+<dt>type</dt>
+<dt>type_table</dt>
+<dt>tag_table</dt>
+<dt>load</dt>
+<dt>$cs-&gt;is_check_type ($type)</dt>
 <dd>Returns a truth value if this check can be applied to a <tt>$type</tt> package. </dd>
 <p> Note if <tt>$cs</tt>-&gt;type return undef, this will return a truth value for all inputs.</p>
 <dt>$cs-&gt;add_taginfo ($taginfo)</dt>
@@ -38,7 +31,7 @@ description: "Lintian::Check::Info – Check script meta data"
 <dt>$cs-&gt;tags</dt>
 <dd>Returns the list of tag names in the check. The list nor its contents should be modified.</dd>
 <dt>$cs-&gt;run_check ($proc, $group)</dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p>Originally written by Niels Thykier &lt;niels [at] thykier.net&gt; for Lintian.</p>
 <h2>See Also</h2>

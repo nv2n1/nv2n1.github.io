@@ -5,6 +5,7 @@ name: "fog"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fog/"
+description: "Fog - The console Form Designer for GNU/Linux Version 1.4"
 ---
 
 Fog - The console Form Designer for GNU/Linux Version 1.4

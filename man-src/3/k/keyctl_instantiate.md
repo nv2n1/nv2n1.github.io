@@ -32,8 +32,7 @@ long keyctl_reject(key_serial_t key, unsigned timeout,
 <p> The calling thread must have the appopriate authorisation key resident in one of its keyrings for this to succeed, and that authority must not have been revoked. </p>
 <p> The authorising key is allocated by request_key() when it needs to invoke userspace to generate a key for the requesting process. This is then attached to one of the keyrings of the userspace process to which the task of instantiating the key is given:</p>
 <dl>
-<dt>
-</dt><dd> requester -&gt; request_key() -&gt; instantiator</dd></dl>
+<dd> requester -&gt; request_key() -&gt; instantiator</dd></dl>
 <p> Calling this function modifies the way <code>request_key</code>() works when called thereafter by the calling (instantiator) thread; once the authority is assumed, the keyrings of the initial process are added to the search path, using the initial process&#8217;s UID, GID, groups and security context. </p>
 <p> If a thread has multiple instantiations to deal with, it may call this function to change the authorisation key currently in effect. Supplying a <code>zero</code> <i>key</i> de-assumes the currently assumed authority. </p>
 <p> <code>NOTE!</code> This is a per-thread setting and not a per-process setting so that a multithreaded process can be used to instantiate several keys at once. </p>

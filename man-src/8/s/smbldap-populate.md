@@ -4,6 +4,7 @@ name: "smbldap-populate"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-smbldap-populate/"
+description: "smbldap-populate - Populate your LDAP database"
 ---
 
 smbldap-populate - Populate your LDAP database

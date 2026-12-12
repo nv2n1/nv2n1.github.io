@@ -11,7 +11,7 @@ description: "tex2lyx – translate well-behaved LaTeX into LyX"
 <p> tex2lyx - translate well-behaved LaTeX into LyX  </p>
 <h2>SYNOPSIS</h2>
 <p> The simplest way to use <code>tex2lyx</code> is via the File-&gt;Import-&gt;LaTeX (plain) menu item in LyX. That runs <code>tex2lyx</code> on the given file and loads the resulting file into LyX. You should try that first, and call it from the command line only if you need to use more complicated options. </p>
-<p> <code>tex2lyx</code> [ <code>-userdir</code> <i>userdir</i> ] [ <code>-systemdir</code> <i>systemdir</i> ] [ <code>-f</code> ] [ <code>-n</code> ] [ <code>-c</code> <i>textclass</i> ] [ <code>-e</code> <i>encoding</i> ] [ <code>-fixedenc</code> <i>encoding</i> ] [&nbsp;<wbr><code>-m</code> <i>module1</i>[,<i>module2</i>...]] [&nbsp;<wbr><code>-s</code>&nbsp;<wbr><i>sfile1</i>[,<i>sfile2</i>...]] [ <code>-skipchildren</code> ] [ <code>-roundtrip</code> ] [ <code>-copyfiles</code> ] <i>inputfile</i> [ <i>outputfile</i> ]  </p>
+<p> <code>tex2lyx</code> [ <code>-userdir</code> <i>userdir</i> ] [ <code>-systemdir</code> <i>systemdir</i> ] [ <code>-f</code> ] [ <code>-n</code> ] [ <code>-c</code> <i>textclass</i> ] [ <code>-e</code> <i>encoding</i> ] [ <code>-fixedenc</code> <i>encoding</i> ] [&nbsp;<code>-m</code> <i>module1</i>[,<i>module2</i>...]] [&nbsp;<code>-s</code>&nbsp;<i>sfile1</i>[,<i>sfile2</i>...]] [ <code>-skipchildren</code> ] [ <code>-roundtrip</code> ] [ <code>-copyfiles</code> ] <i>inputfile</i> [ <i>outputfile</i> ]  </p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-c</code></dt>

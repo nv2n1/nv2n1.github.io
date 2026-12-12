@@ -4,6 +4,7 @@ name: "stdgreater_equal"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdgreater_equal/"
+description: "std::greater_equal<void> - std::greater_equal<void>"
 ---
 
 std::greater_equal&lt;void&gt; - std::greater_equal&lt;void&gt;
@@ -23,7 +24,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tests if the lhs compares greater or equal than rhs 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tests if the lhs compares greater or equal than rhs 
 operator() <i>(public member function)</i> 
 
  

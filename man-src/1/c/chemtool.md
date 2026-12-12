@@ -72,33 +72,29 @@ description: "chemtool – chemical structures editor"
 <p> In bond style mode, clicking on any bond in the diagram changes its representation to the type selected in the pull-down menu next to the <i>Type </i> button. </p>
 <p> The additional bond type available in the pulldown menu, </p>
 <dl>
-<dt>
-</dt><dd> curved arrow</dd></dl>
+<dd> curved arrow</dd></dl>
 <p> is only available for drawing. It is actually a shortcut for one of the curve drawing functions described above, with the second and third control points automatically generated. As such, it can not be converted to or from any of the conventional bond types. </p>
 <p> (One can, however, convert it to any of the other curve types, e.g. to change the type of arrowhead). The shape of the arrow will usually need to be adjusted by shifting the control point that appears alongside it in &#8216;Move&#8217; mode. </p>
 <h3>Inserting text</h3>
 <p> Text written into the text box can be positioned with the cursor and may appear left, middle or right-aligned in the drawing. Text size and color is selectable from a fixed list of choices. There are two special characters to be used for sub- and superscripting the following character: </p>
 <dl>
-<dt>
-</dt><dd> &#8216;^&#8217; to shift up <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(e.g. N^+)</dd>
-<p> &#8216;_&#8217; to shift down<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(e.g. CH_3)
+<dd> &#8216;^&#8217; to shift up <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(e.g. N^+)</dd>
+<p> &#8216;_&#8217; to shift down<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(e.g. CH_3)
 </dl>
 <p> The control character &#8216;|&#8217; is used to italicise the following character, as in |t-Bu. </p>
 <p> A bold fonttype, typically used for numbering compounds, can be selected by preceding the character with a &#8216;#&#8217;. </p>
 <p> The special character &#8216;@&#8217; switches to symbol mode, which uses the standard X11 symbol font. All alphabetic keys produce the corresponding Greek characters in this mode, and several other symbols are available if their standard Latin1 equivalents are already mapped onto the keyboard: </p>
 <dl>
-<dt>
-</dt><dd> yen -&gt; infinity </dd>
+<dd> yen -&gt; infinity </dd>
 <p> hyphen -&gt; uparrow </p>
 <p> macron -&gt; downarrow</dl>
 <p> The symbols &#8216;plusminus&#8217; and &#8216;registered&#8217; (trademark) are already in the standard font, although they are not normally available on the keyboard. Use the following commands (or add the declarations to your <i>.xmodmaprc</i> ) to make them available via &lt;AltGr&gt;+&lt;Key&gt; (&lt;RightAlt&gt;+&lt;Key&gt;): </p>
 <dl>
-<dt>
-</dt><dd> xmodmap -e &#8216;keysym r = r R registered&#8217; \<br/>
-&nbsp;<wbr>&nbsp;<wbr>-e&nbsp;<wbr>&#8216;keysym o&nbsp;<wbr>=&nbsp;<wbr>o O yen&#8217;&nbsp;<wbr>\<br/>
-&nbsp;<wbr>&nbsp;<wbr>-e&nbsp;<wbr>&#8216;keysym p&nbsp;<wbr>=&nbsp;<wbr>p P plusminus&#8217;&nbsp;<wbr>\<br/>
-&nbsp;<wbr>&nbsp;<wbr>-e&nbsp;<wbr>&#8216;keysym u&nbsp;<wbr>=&nbsp;<wbr>u U hyphen&#8217;&nbsp;<wbr>\<br/>
-&nbsp;<wbr>&nbsp;<wbr>-e&nbsp;<wbr>&#8216;keysym d&nbsp;<wbr>=&nbsp;<wbr>d D macron&#8217;</dd></dl>
+<dd> xmodmap -e &#8216;keysym r = r R registered&#8217; \<br/>
+&nbsp;&nbsp;-e&nbsp;&#8216;keysym o&nbsp;=&nbsp;o O yen&#8217;&nbsp;\<br/>
+&nbsp;&nbsp;-e&nbsp;&#8216;keysym p&nbsp;=&nbsp;p P plusminus&#8217;&nbsp;\<br/>
+&nbsp;&nbsp;-e&nbsp;&#8216;keysym u&nbsp;=&nbsp;u U hyphen&#8217;&nbsp;\<br/>
+&nbsp;&nbsp;-e&nbsp;&#8216;keysym d&nbsp;=&nbsp;d D macron&#8217;</dd></dl>
 <p> (this leads to AltGr-P = plusminus, AltGr-R = registered in normal mode and AltGr-O = infinity, AltGr-U = uparrow, AltGr-D = downarrow in symbol font). </p>
 <p> For &#8216;dots-and-crosses&#8217; diagrams, the following mappings to the symbol font might be useful: acute -&gt; cross (e.g. keysym x = x X acute) middle dot -&gt; filled dot (e.g. keysym d = d D periodcentered) (using the degree sign for the open dot). </p>
 <p> Circled versions of the plus and minus signs for denoting ionic charge are available as @+ and @- . </p>

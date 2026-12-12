@@ -4,6 +4,7 @@ name: "kernel_to_ipc64_perm"
 section: "9"
 letter: "k"
 url: "/docs/linux/man/9-kernel_to_ipc64_perm/"
+description: "kernel_to_ipc64_perm - convert kernel ipc permissions to user"
 ---
 
 kernel_to_ipc64_perm - convert kernel ipc permissions to user
@@ -15,7 +16,7 @@ kernel_to_ipc64_perm - convert kernel ipc permissions to user
 <h2>Arguments</h2>
 
 <i>in</i>
-<dl><dd></dd><dd>kernel permissions</dd></dl>
+<dl><dd>kernel permissions</dd></dl>
  
 
  <i>out</i>

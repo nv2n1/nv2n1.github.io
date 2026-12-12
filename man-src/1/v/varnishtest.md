@@ -19,7 +19,7 @@ description: "varnishtest – Test program for Varnish"
 <dl>
 <dt><code>-i</code></dt>
 <dd> Find varnishd in build tree</dd>
-<dt><code>-j</code><i>&nbsp;<wbr>jobs</i></dt>
+<dt><code>-j</code><i>&nbsp;jobs</i></dt>
 <dd> Run this many tests in parallel</dd>
 <dt><code>-k</code></dt>
 <dd> Continue on test failure</dd>
@@ -27,11 +27,11 @@ description: "varnishtest – Test program for Varnish"
 <dd> Leave temporary vtc.* if test fails</dd>
 <dt><code>-L</code></dt>
 <dd> Always leave temporary vtc.*</dd>
-<dt><code>-n</code><i>&nbsp;<wbr>iterations</i></dt>
+<dt><code>-n</code><i>&nbsp;iterations</i></dt>
 <dd> Run tests this many times</dd>
 <dt><code>-q</code></dt>
 <dd> Quiet mode: report only failures</dd>
-<dt><code>-t</code><i>&nbsp;<wbr>duration</i></dt>
+<dt><code>-t</code><i>&nbsp;duration</i></dt>
 <dd> Time tests out after this long</dd>
 <dt><code>-v</code></dt>
 <dd> Verbose mode: always report test log</dd>

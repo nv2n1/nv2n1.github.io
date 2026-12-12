@@ -4,6 +4,7 @@ name: "smokeping_probes_radius"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_radius/"
+description: "Smokeping::probes::Radius - a RADIUS authentication probe for SmokePing"
 ---
 
 Smokeping::probes::Radius - a RADIUS authentication probe for SmokePing 

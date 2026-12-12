@@ -36,15 +36,15 @@ description: "mutt_dotlock – Lock mail spool files."
 <h2>DIAGNOSTICS</h2>
 <p> <code>mutt_dotlock</code> gives all diagnostics in its return values:</p>
 <dl>
-<dt><code>0 &#8211; DL_EX_OK</code></dt>
+<dt><code>0 -- DL_EX_OK</code></dt>
 <dd> The program was successful.</dd>
-<dt><code>1 &#8211; DL_EX_ERROR</code></dt>
+<dt><code>1 -- DL_EX_ERROR</code></dt>
 <dd> An unspecified error such as bad command line parameters, lack of system memory and the like has occurred.</dd>
-<dt><code>3 &#8211; DL_EX_EXIST</code></dt>
+<dt><code>3 -- DL_EX_EXIST</code></dt>
 <dd> The user wants to lock a file which has been locked by another process already. If <code>mutt_dotlock</code> is invoked with the <code>-f </code> command line option, <code>mutt_dotlock</code> won&#8217;t generate this error, but break other processes&#8217; locks.</dd>
-<dt><code>4 &#8211; DL_EX_NEED_RPIVS</code></dt>
+<dt><code>4 -- DL_EX_NEED_RPIVS</code></dt>
 <dd> This return value only occurs if <code>mutt_dotlock </code> has been invoked with the <code>-t</code> command line option. It means that <code>mutt_dotlock</code> will have to use its group mail privileges to lock <i>file</i>.</dd>
-<dt><code>5 &#8211; DL_EX_IMPOSSIBLE</code></dt>
+<dt><code>5 -- DL_EX_IMPOSSIBLE</code></dt>
 <dd> This return value only occurs if <code>mutt_dotlock</code> has been invoked with the <code>-t</code> command line option. It means that <code>mutt_dotlock </code> is unable to lock <i>file</i> even with group mail privileges.</dd></dl>
 <h2>NOTES</h2>
 <p> <code>mutt_dotlock</code> tries to implement an NFS-safe dotlocking method which was borrowed from <code>lockfile</code> (1). </p>

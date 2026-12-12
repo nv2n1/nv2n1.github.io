@@ -13,8 +13,7 @@ description: "rio_release_inb_dbell – release inbound doorbell message service
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>RIO master port from which to release the doorbell resource</dd></dl>
+<dd>RIO master port from which to release the doorbell resource</dd></dl>
 <p> <i>start</i></p>
 <dl>
 <dd>Doorbell info range start</dd></dl>

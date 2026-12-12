@@ -35,36 +35,36 @@ description: "ntfsundelete – recover a deleted file from an NTFS volume."
 <p>To recover a file <code>ntfsundelete</code> has to read the file&#8217;s metadata. Unfortunately, this isn&#8217;t always intact. When a file is deleted, the metadata can be left in an inconsistent state. e.g. the file size may be zero; the dates of the file may be set to the time it was deleted, or random.<br/>
  To be safe <code>ntfsundelete</code> will pick the largest file size it finds and write that to disk. It will also try and set the file&#8217;s date to the last modified date. This date may be the correct last modified date, or something unexpected.</p>
 <h2>Options</h2>
-<p>Below is a summary of all the options that <code>ntfsundelete</code> accepts. Nearly all options have two equivalent names. The short name is preceded by <code>&#8211;</code> and the long name is preceded by <code>&#8212;</code>. Any single letter options, that don&#8217;t take an argument, can be combined into a single command, e.g. <code>-fv</code> is equivalent to <code>-f -v</code>. Long named options can be abbreviated to any unique prefix of their name.</p>
+<p>Below is a summary of all the options that <code>ntfsundelete</code> accepts. Nearly all options have two equivalent names. The short name is preceded by <code>--</code> and the long name is preceded by <code>&#8212;</code>. Any single letter options, that don&#8217;t take an argument, can be combined into a single command, e.g. <code>-fv</code> is equivalent to <code>-f -v</code>. Long named options can be abbreviated to any unique prefix of their name.</p>
 <dl>
-<dt><code>-b</code>, <code>&#8211;byte</code> NUM</dt>
+<dt><code>-b</code>, <code>--byte</code> NUM</dt>
 <dd>If any clusters of the file cannot be recovered, the missing parts will be filled with this byte. The default is zeros.</dd>
-<dt><code>-C</code>, <code>&#8211;case</code></dt>
-<dd>When scanning an NTFS volume, any filename matching (using the <code>&#8211;match</code> option) is case-insensitive. This option makes the matching case-sensitive.</dd>
-<dt><code>-c</code>, <code>&#8211;copy</code> RANGE</dt>
-<dd>This wizard&#8217;s option will write a block of MFT FILE records to a file. The default file is <i>mft</i> which will be created in the current directory. This option can be combined with the <code>&#8211;output</code> and <code>&#8211;destination</code> options.</dd>
-<dt><code>-d</code>, <code>&#8211;destination</code> DIR</dt>
-<dd>This option controls where to put the output file of the <code>&#8211;undelete</code> and <code>&#8211;copy</code> options.</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-C</code>, <code>--case</code></dt>
+<dd>When scanning an NTFS volume, any filename matching (using the <code>--match</code> option) is case-insensitive. This option makes the matching case-sensitive.</dd>
+<dt><code>-c</code>, <code>--copy</code> RANGE</dt>
+<dd>This wizard&#8217;s option will write a block of MFT FILE records to a file. The default file is <i>mft</i> which will be created in the current directory. This option can be combined with the <code>--output</code> and <code>--destination</code> options.</dd>
+<dt><code>-d</code>, <code>--destination</code> DIR</dt>
+<dd>This option controls where to put the output file of the <code>--undelete</code> and <code>--copy</code> options.</dd>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd>This will override some sensible defaults, such as not overwriting an existing file. Use this option with caution.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Show a list of options with a brief description of each one.</dd>
-<dt><code>-i</code>, <code>&#8211;inodes</code> RANGE</dt>
+<dt><code>-i</code>, <code>--inodes</code> RANGE</dt>
 <dd>Recover the files with these inode numbers. <i>RANGE</i> can be a single inode number, several numbers separated by commas &quot;,&quot; or a range separated by a dash &quot;-&quot;.</dd>
-<dt><code>-m</code>, <code>&#8211;match</code> PATTERN</dt>
-<dd>Filter the output by only looking for matching filenames. The pattern can include the wildcards &#8216;?&#8217;, match exactly one character or &#8216;*&#8217;, match zero or more characters. By default the matching is case-insensitive. To make the search case sensitive, use the <code>&#8211;case</code> option.</dd>
-<dt><code>-O</code>, <code>&#8211;optimistic</code></dt>
+<dt><code>-m</code>, <code>--match</code> PATTERN</dt>
+<dd>Filter the output by only looking for matching filenames. The pattern can include the wildcards &#8216;?&#8217;, match exactly one character or &#8216;*&#8217;, match zero or more characters. By default the matching is case-insensitive. To make the search case sensitive, use the <code>--case</code> option.</dd>
+<dt><code>-O</code>, <code>--optimistic</code></dt>
 <dd>Recover parts of the file even if they are currently marked as in use.</dd>
-<dt><code>-o</code>, <code>&#8211;output</code> FILE</dt>
-<dd>Use this option to set name of output file that <code>&#8211;undelete</code> or <code>&#8211;copy</code> will create.</dd>
-<dt><code>-P</code>, <code>&#8211;parent</code></dt>
+<dt><code>-o</code>, <code>--output</code> FILE</dt>
+<dd>Use this option to set name of output file that <code>--undelete</code> or <code>--copy</code> will create.</dd>
+<dt><code>-P</code>, <code>--parent</code></dt>
 <dd>Display the parent directory of a deleted file.</dd>
-<dt><code>-p</code>, <code>&#8211;percentage</code> NUM</dt>
-<dd>Filter the output of the <code>&#8211;scan</code> option, by only matching files with a certain amount of recoverable content. <code>Please read the caveats section for more details.</code></dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
-<dd>Reduce the amount of output to a minimum. Naturally, it doesn&#8217;t make sense to combine this option with <code>&#8211;scan</code>.</dd>
-<dt><code>-s</code>, <code>&#8211;scan</code></dt>
-<dd>Search through an NTFS volume and print a list of files that could be recovered. This is the default action of <code>ntfsundelete</code>. This list can be filtered by filename, size, percentage recoverable or last modification time, using the <code>&#8211;match</code>, <code>&#8211;size</code>, <code>&#8211;percent</code> and <code>&#8211;time</code> options, respectively. </dd>
+<dt><code>-p</code>, <code>--percentage</code> NUM</dt>
+<dd>Filter the output of the <code>--scan</code> option, by only matching files with a certain amount of recoverable content. <code>Please read the caveats section for more details.</code></dd>
+<dt><code>-q</code>, <code>--quiet</code></dt>
+<dd>Reduce the amount of output to a minimum. Naturally, it doesn&#8217;t make sense to combine this option with <code>--scan</code>.</dd>
+<dt><code>-s</code>, <code>--scan</code></dt>
+<dd>Search through an NTFS volume and print a list of files that could be recovered. This is the default action of <code>ntfsundelete</code>. This list can be filtered by filename, size, percentage recoverable or last modification time, using the <code>--match</code>, <code>--size</code>, <code>--percent</code> and <code>--time</code> options, respectively. </dd>
 <p> The output of scan will be: </p>
 <pre>Inode Flags %age Date Time Size Filename
  6038 FN.. 93% 2002-07-17 13:42 26629 thesis.doc</pre>
@@ -100,18 +100,18 @@ description: "ntfsundelete – recover a deleted file from an NTFS volume."
 </table>
 </table>
 <p> The percentage field shows how much of the file can potentially be recovered.</p>
-<dt><code>-S</code>, <code>&#8211;size</code> RANGE</dt>
-<dd>Filter the output of the <code>&#8211;scan</code> option, by looking for a particular range of file sizes. The range may be specified as two numbers separated by a &#8216;-&#8216;. The sizes may be abbreviated using the suffixes k, m, g, t, for kilobytes, megabytes, gigabytes and terabytes respectively.</dd>
-<dt><code>-t</code>, <code>&#8211;time</code> SINCE</dt>
-<dd>Filter the output of the <code>&#8211;scan</code> option. Only match files that have been altered since this time. The time must be given as number using a suffix of d, w, m, y for days, weeks, months or years ago.</dd>
-<dt><code>-T</code>, <code>&#8211;truncate</code></dt>
+<dt><code>-S</code>, <code>--size</code> RANGE</dt>
+<dd>Filter the output of the <code>--scan</code> option, by looking for a particular range of file sizes. The range may be specified as two numbers separated by a &#8216;-&#8216;. The sizes may be abbreviated using the suffixes k, m, g, t, for kilobytes, megabytes, gigabytes and terabytes respectively.</dd>
+<dt><code>-t</code>, <code>--time</code> SINCE</dt>
+<dd>Filter the output of the <code>--scan</code> option. Only match files that have been altered since this time. The time must be given as number using a suffix of d, w, m, y for days, weeks, months or years ago.</dd>
+<dt><code>-T</code>, <code>--truncate</code></dt>
 <dd>If <code>ntfsundelete</code> is confident about the size of a deleted file, then it will restore the file to exactly that size. The default behaviour is to round up the size to the nearest cluster (which will be a multiple of 512 bytes).</dd>
-<dt><code>-u</code>, <code>&#8211;undelete</code></dt>
-<dd>Select <code>undelete</code> mode. You can specify the files to be recovered using by using <code>&#8211;match</code> or <code>&#8211;inodes</code> options. This option can be combined with <code>&#8211;output</code>, <code>&#8211;destination</code>, and <code>&#8211;byte</code>. </dd>
-<p> When the file is recovered it will be given its original name, unless the <code>&#8211;output</code> option is used.</p>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-u</code>, <code>--undelete</code></dt>
+<dd>Select <code>undelete</code> mode. You can specify the files to be recovered using by using <code>--match</code> or <code>--inodes</code> options. This option can be combined with <code>--output</code>, <code>--destination</code>, and <code>--byte</code>. </dd>
+<p> When the file is recovered it will be given its original name, unless the <code>--output</code> option is used.</p>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Increase the amount of output that <code>ntfsundelete</code> prints.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Show the version number, copyright and license for <code>ntfsundelete</code>.</dd></dl>
 <h2>Examples</h2>
 <p>Look for deleted files on /dev/hda1.</p>

@@ -13,8 +13,7 @@ description: "ata_build_rw_tf – Build ATA taskfile for given read/write reques
 <h2>Arguments</h2>
 <p><i>tf</i></p>
 <dl>
-<dd>
-</dd><dd>Target ATA taskfile</dd></dl>
+<dd>Target ATA taskfile</dd></dl>
 <p> <i>dev</i></p>
 <dl>
 <dd>ATA device <i>tf</i> belongs to</dd></dl>

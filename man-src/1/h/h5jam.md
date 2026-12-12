@@ -10,19 +10,19 @@ description: "h5jam – Add a user block to a HDF5 file"
 
 <p> h5jam &#8211; Add a user block to a HDF5 file</p>
 <h2>SYNOPSIS</h2>
-<p> <code>h5jam </code> <code>-u</code> <i>user_block</i> <code>-i</code> <i>in_file.h5</i> [<code>-o</code> <i>out_file.h5</i>] [<code>&#8211;clobber</code>]</p>
+<p> <code>h5jam </code> <code>-u</code> <i>user_block</i> <code>-i</code> <i>in_file.h5</i> [<code>-o</code> <i>out_file.h5</i>] [<code>--clobber</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>h5jam</code> concatenates a <i>user_block</i> file and an HDF5 file to create an HDF5 file with a user block. The user block can be either binary or text. The output file is padded so that the HDF5 header begins on byte 512, 1024, etc.. (See the HDF5 File Format.) </p>
 <p> If <i>out_file.h5</i> is given, a new file is created with the <i>user_block</i> followed by the contents of <i>in_file.h5</i>. In this case, <i>infile.h5</i> is unchanged. </p>
 <p> If <i>out_file.h5</i> is not specified, the <i>user_block</i> is added to <i>in_file.h5</i>. </p>
-<p> If <i>in_file.h5</i> already has a user block, the contents of <i>user_block</i> will be added to the end of the existing user block, and the file shifted to the next boundary. If <code>&#8211;clobber</code> is set, any existing user block will be overwritten.</p>
+<p> If <i>in_file.h5</i> already has a user block, the contents of <i>user_block</i> will be added to the end of the existing user block, and the file shifted to the next boundary. If <code>--clobber</code> is set, any existing user block will be overwritten.</p>
 <h2>EXAMPLE USAGE</h2>
 <p> Create new file, <i>newfile.h5</i>, with the text in file <i>mytext.txt</i> as the user block for the HDF5 file <i>file.h5</i>. </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>h5jam -u mytext.txt -i file.h5 -o newfile.h5</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>h5jam -u mytext.txt -i file.h5 -o newfile.h5</p>
 <p> Add text in file <i>mytext.txt</i> to front of HDF5 dataset, <i>file.h5</i>. </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>h5jam -u mytext.txt -i file.h5 </p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>h5jam -u mytext.txt -i file.h5 </p>
 <p> Overwrite the user block (if any) in <i>file.h5</i> with the contents of <i>mytext.txt</i>. </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>h5jam -u mytext.txt -i file.h5 &#8211;clobber</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>h5jam -u mytext.txt -i file.h5 &#8211;clobber</p>
 <h2>RETURN VALUE</h2>
 <p> <code>h5jam</code> returns the size of the output file, or -1 if an error occurs.</p>
 <h2>CAVEATS</h2>

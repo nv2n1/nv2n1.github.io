@@ -4,6 +4,7 @@ name: "ncl_c_shgrid"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_shgrid/"
+description: "c_shgrid - interpolate random data in 3-space using a modified Shepard's algorithm"
 ---
 
 c_shgrid - interpolate random data in 3-space using a modified Shepard's algorithm

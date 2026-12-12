@@ -13,8 +13,7 @@ description: "rio_get_comptag – Begin or continue searching for a RIO device b
 <h2>Arguments</h2>
 <p><i>comp_tag</i></p>
 <dl>
-<dd>
-</dd><dd>RIO component tag to match</dd></dl>
+<dd>RIO component tag to match</dd></dl>
 <p> <i>from</i></p>
 <dl>
 <dd>Previous RIO device found in search, or <code>NULL</code> for new search</dd></dl>

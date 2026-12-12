@@ -4,16 +4,17 @@ name: "ncl_c_dspnt3s"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_dspnt3s/"
+description: "c_dspnt3s - interpolate single precision 3D data at specified points"
 ---
 
 c_dspnt3s - interpolate single precision 3D data at specified points 
 
 <h2>Function Prototype</h2><pre>void c_dspnt3s(int, float [], float [], float [], float[]
-<br>
+<br/>
 int, float [], float [], float [], float *, int *);</pre><h2>Synopsis</h2><pre>void c_dspnt3d(int n, float xi[], float yi[], float zi[], float ui[],
-<br>
+<br/>
  int m, float xo[], float yo[], float zo[], float *uo,
-<br>
+<br/>
  int *ier)</pre><h2>Description</h2><dl COMPACT><dt>n
 </dt><dd>The number of input data points.
 </dd><dt>xi

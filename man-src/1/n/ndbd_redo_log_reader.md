@@ -19,8 +19,7 @@ description: "ndbd_redo_log_reader – check and print content of cluster redo l
 <p> The following table includes options that are specific to the MySQL Cluster program <code>ndbd_redo_log_reader</code>. Additional descriptions follow the table. For options common to all MySQL Cluster programs, see Section 17.4.2, lqOptions Common to MySQL Cluster Programsrq. </p>
 <p> <code>Usage</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ndbd_redo_log_reader <i>file_name</i> [<i>options</i>]
 </pre>
@@ -28,8 +27,7 @@ ndbd_redo_log_reader <i>file_name</i> [<i>options</i>]
 <p> <i>file_name</i> is the name of a cluster REDO log file. REDO log files are located in the numbered directories under the data node&#8217;s data directory (DataDir); the path under this directory to the REDO log files matches the pattern ndb_<i>#</i>_fs/D<i>#</i>/LCP/<i>#</i>/T<i>#</i>F<i>#</i>.Data. In each case, the <i>#</i> represents a number (not necessarily the same number). For more information, see m[blue]<code>Cluster Data Node FileSystemDir Files</code>m[][1]. </p>
 <p> The name of the file to be read may be followed by one or more of the options listed here: </p>
 <dl>
-<dt>
-</dt><dd> * </dd>
+<dd> * </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
@@ -37,7 +35,7 @@ ndbd_redo_log_reader <i>file_name</i> [<i>options</i>]
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -52,8 +50,7 @@ ndbd_redo_log_reader <i>file_name</i> [<i>options</i>]
 </table>
 <p> <code>-noprint</code>: Do not print the contents of the log file.</dl>
 <dl>
-<dt>
-</dt><dd> * </dd>
+<dd> * </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
@@ -61,7 +58,7 @@ ndbd_redo_log_reader <i>file_name</i> [<i>options</i>]
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -86,8 +83,7 @@ ndbd_redo_log_reader <i>file_name</i> [<i>options</i>]
 <dt> 1.</dt>
 <dd> Cluster Data Node FileSystemDir Files</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://dev.mysql.com/doc/ndbapi/en/ndb-internals-ndbd-filesystemdir-files.html">http://dev.mysql.com/doc/ndbapi/en/ndb-internals-ndbd-filesystemdir-files.html</a></dd></dl>
+<dd> <a rel="nofollow" href="http://dev.mysql.com/doc/ndbapi/en/ndb-internals-ndbd-filesystemdir-files.html">http://dev.mysql.com/doc/ndbapi/en/ndb-internals-ndbd-filesystemdir-files.html</a></dd></dl>
 </dl>
 <h2>SEE ALSO</h2>
 <p> For more information, please refer to the MySQL Reference Manual, which may already be installed locally and which is also available online at <a rel="nofollow" href="http://dev.mysql.com/doc/.">http://dev.mysql.com/doc/.</a></p>

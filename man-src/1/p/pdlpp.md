@@ -155,7 +155,7 @@ description: "PDL::PP – Generate PDL routines from concise descriptions"
 <h2>Description</h2>
 <p>Now that you have some idea how to use <tt>&quot;pp_def&quot;</tt> to define new PDL functions it is time to explain the general syntax of <tt>&quot;pp_def&quot;</tt>. <tt>&quot;pp_def&quot;</tt> takes as arguments first the name of the function you are defining and then a hash list that can contain various keys. </p>
 <p> Based on these keys PP generates XS code and a .pm file. The function <tt>&quot;pp_done&quot;</tt> (see example in the SYNOPSIS) is used to tell PDL::PP that there are no more definitions in this file and it is time to generate the .xs and<br/>
-&nbsp;<wbr>.pm file. </p>
+&nbsp;.pm file. </p>
 <p> As a consequence, there may be several <i>pp_def()</i> calls inside a file (by convention files with PP code have the extension .pd or .pp) but generally only one <i>pp_done()</i>. </p>
 <p> There are two main different types of usage of <i>pp_def()</i>, the &#8216;data operation&#8217; and &#8216;slice operation&#8217; prototypes. </p>
 <p> The &#8216;data operation&#8217; is used to take some data, mangle it and output some other data; this includes for example the &#8216;+&#8217; operation, matrix inverse, sumover etc and all the examples we have talked about in this document so far. Implicit and explicit threading and the creation of the result are taken care of automatically in those operations. You can even do dataflow with <tt>&quot;sumit&quot;</tt>, <tt>&quot;sumover&quot;</tt>, etc (don&#8217;t be dismayed if you don&#8217;t understand the concept of dataflow in PDL very well yet; it is still very much experimental). </p>
@@ -352,13 +352,10 @@ description: "PDL::PP – Generate PDL routines from concise descriptions"
 <p>If you want access to the value of the badflag for a given piddle, you can use the <tt>&quot;$PDLSTATExxxx()&quot;</tt> macros:</p>
 <dl>
 <dt>$PDLSTATEISBAD(pdl)</dt>
-<dd>
-</dd><dt>$PDLSTATEISGOOD(pdl)</dt>
-<dd>
-</dd><dt>$PDLSTATESETBAD(pdl)</dt>
-<dd>
-</dd><dt>$PDLSTATESETGOOD(pdl)</dt>
-<dd></dd></dl>
+<dt>$PDLSTATEISGOOD(pdl)</dt>
+<dt>$PDLSTATESETBAD(pdl)</dt>
+<dt>$PDLSTATESETGOOD(pdl)</dt>
+</dl>
 <p> <i></i><i>TODO:</i><i></i> mention the <tt>&quot;FindBadStatusCode&quot;</tt> and <tt>&quot;CopyBadStatusCode&quot;</tt> options to <tt>&quot;pp_def&quot;</tt>, as well as the <tt>&quot;BadDoc&quot;</tt> key.</p>
 <h3>Interfacing your own/library functions using PP</h3>
 <p>Now, consider the following: you have your own C function (that may in fact be part of some library you want to interface to PDL) which takes as arguments two pointers to vectors of double: </p>
@@ -552,8 +549,7 @@ description: "PDL::PP – Generate PDL routines from concise descriptions"
 <dt>Inplace</dt>
 <dd>Setting this key marks the routine as working inplace &#8211; ie the input and output piddles are the same. An example is <tt>&quot;$a-&gt;inplace-&gt;sqrt()&quot;</tt> (or <tt>&quot;sqrt(inplace($a))&quot;</tt>).</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Inplace =&gt; 1</dt>
 <dd>Use when the routine is a unary function, such as <tt>&quot;sqrt&quot;</tt>.</dd>
 <dt>Inplace =&gt; [&#8216;a&#8217;]</dt>

@@ -165,12 +165,12 @@ description: "mcpp – Matsui CPP, an alternative C preprocessor"
 <dd> Putout all the macro definitions currently valid.</dd>
 <dt>#pragma MCPP debug &lt;args&gt;</dt>
 <dd> Start to putout debugging informations.<br/>
-&nbsp;<wbr>&lt;args&gt;&nbsp;<wbr>should be one or more of:<br/>
-&nbsp;<wbr>token expand macro_call path if expression memory getc</dd>
+&nbsp;&lt;args&gt;&nbsp;should be one or more of:<br/>
+&nbsp;token expand macro_call path if expression memory getc</dd>
 <dt>#pragma MCPP end_debug &lt;args&gt;</dt>
 <dd> Stop to putout debugging informations.<br/>
-&nbsp;<wbr>&lt;args&gt;&nbsp;<wbr>are the same with&nbsp;<wbr>&#8216;debug&#8217;.<br/>
-&nbsp;<wbr>No argument specifies all arguments.</dd>
+&nbsp;&lt;args&gt;&nbsp;are the same with&nbsp;&#8216;debug&#8217;.<br/>
+&nbsp;No argument specifies all arguments.</dd>
 <dt>#pragma MCPP push_macro( &quot;MACRO&quot;)</dt>
 <dd> Save the macro definition to the stack.</dd>
 <dt>#pragma MCPP pop_macro( &quot;MACRO&quot;)</dt>

@@ -20,9 +20,9 @@ description: "gnome-globalmenu – Global Menu for GNOME"
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> The behavior of the applet is fully controlled via the preference dialog. The GTK plugin is affected by </p>
 <p> <code>GLOBALMENU_GNOME_ARGS</code><br/>
- <code>&#8211;verbose</code> produce a verbose log.<br/>
- <code>&#8211;log-file=&lt;file&gt;</code> write the log into &lt;file&gt;.<br/>
- <code>&#8211;disable</code> disable Global Menu. </p>
+ <code>--verbose</code> produce a verbose log.<br/>
+ <code>--log-file=&lt;file&gt;</code> write the log into &lt;file&gt;.<br/>
+ <code>--disable</code> disable Global Menu. </p>
 <p> <code>GTK_MENUBAR_NO_MAC</code><br/>
  This environment variable constains binary names of the applications for whom the GTK plugin module should be disabled.</p>
 <h2>SEE ALSO</h2>

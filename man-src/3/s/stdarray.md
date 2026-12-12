@@ -4,6 +4,7 @@ name: "stdarray"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdarray/"
+description: "std::array<T,N>::swap - std::array<T,N>::swap"
 ---
 
 std::array&lt;T,N&gt;::swap - std::array&lt;T,N&gt;::swap
@@ -54,5 +55,5 @@ LWG_2456 C++11 the noexcept specification is ill-formed made to work
 <h2>See also</h2>
 
 std::swap(std::array) specializes the std::swap algorithm 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

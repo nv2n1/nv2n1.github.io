@@ -4,6 +4,7 @@ name: "stdexperimentalconjunction"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalconjunction/"
+description: "std::experimental::conjunction - std::experimental::conjunction"
 ---
 
 std::experimental::conjunction - std::experimental::conjunction
@@ -38,11 +39,11 @@ constexpr bool conjunction_v = conjunction&lt;B...&gt;::value;
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;class...&gt; struct conjunction : std::true_type { }; 
-&nbsp;<wbr>&nbsp;template&lt;class B1&gt; struct conjunction&lt;B1&gt; : B1 { }; 
-&nbsp;<wbr>&nbsp;template&lt;class B1, class... Bn&gt; 
-&nbsp;<wbr>&nbsp;struct conjunction&lt;B1, Bn...&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: std::conditional_t&lt;bool(B1::value), conjunction&lt;Bn...&gt;, B1&gt; {};
+&nbsp;&nbsp;template&lt;class...&gt; struct conjunction : std::true_type { }; 
+&nbsp;&nbsp;template&lt;class B1&gt; struct conjunction&lt;B1&gt; : B1 { }; 
+&nbsp;&nbsp;template&lt;class B1, class... Bn&gt; 
+&nbsp;&nbsp;struct conjunction&lt;B1, Bn...&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: std::conditional_t&lt;bool(B1::value), conjunction&lt;Bn...&gt;, B1&gt; {};
 
 <h2>Notes</h2>
 
@@ -62,5 +63,5 @@ func(T, Ts...)
 <h2>See also</h2>
 
 conjunction variadic logical AND metafunction 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++17)</i> 

@@ -12,8 +12,7 @@ description: "Overview over all eurephia configuration variables. These variable
 <p>These variables are related to the password hash configuration. All of them must be set, but they can be changed over time without affecting the functionality of the already stored passwords.</p>
 <dl>
 <dt>These parameters are the first to be set when <code>eurephia_init</code> is run. The minimum and maximum hash rounds are bechmarked for you with this tool to find more suitable numbers for the hardware eurephia will be running on.</dt>
-<dd>
-</dd><dt><code>passwordhash_salt_length</code></dt>
+<dt><code>passwordhash_salt_length</code></dt>
 <dd>Sets number of bytes to use for the password hash salt.</dd>
 <dt><code>passwordhash_rounds_min</code></dt>
 <dd>Sets the minimum number of hashing rounds to perform when calculating new password hashes.</dd>

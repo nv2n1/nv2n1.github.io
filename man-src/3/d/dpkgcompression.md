@@ -4,6 +4,7 @@ name: "dpkgcompression"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgcompression/"
+description: "Dpkg::Compression - simple database of available compression methods"
 ---
 
 Dpkg::Compression - simple database of available compression methods 

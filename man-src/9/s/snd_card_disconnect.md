@@ -4,6 +4,7 @@ name: "snd_card_disconnect"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_card_disconnect/"
+description: "snd_card_disconnect - disconnect all APIs from the file-operations (user space)"
 ---
 
 snd_card_disconnect - disconnect all APIs from the file-operations (user space)
@@ -15,7 +16,7 @@ snd_card_disconnect - disconnect all APIs from the file-operations (user space)
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>soundcard structure</dd></dl>
+<dl><dd>soundcard structure</dd></dl>
 
 <h2>Description</h2>
 

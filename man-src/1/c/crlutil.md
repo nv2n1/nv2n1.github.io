@@ -26,91 +26,70 @@ description: "crlutil – List, generate, modify, or delete CRLs within the NSS 
 <p> Options specify an action. Option arguments modify an action. The options and arguments for the crlutil command are defined as follows: </p>
 <p> -D</p>
 <dl>
-<dt>
-</dt><dd> Delete Certificate Revocation List from cert database.</dd></dl>
+<dd> Delete Certificate Revocation List from cert database.</dd></dl>
 <p> -E</p>
 <dl>
-<dt>
-</dt><dd> Erase all CRLs of specified type from the cert database</dd></dl>
+<dd> Erase all CRLs of specified type from the cert database</dd></dl>
 <p> -G</p>
 <dl>
-<dt>
-</dt><dd> Create new Certificate Revocation List (CRL).</dd></dl>
+<dd> Create new Certificate Revocation List (CRL).</dd></dl>
 <p> -I</p>
 <dl>
-<dt>
-</dt><dd> Import a CRL to the cert database</dd></dl>
+<dd> Import a CRL to the cert database</dd></dl>
 <p> -L</p>
 <dl>
-<dt>
-</dt><dd> List existing CRL located in cert database file.</dd></dl>
+<dd> List existing CRL located in cert database file.</dd></dl>
 <p> -M</p>
 <dl>
-<dt>
-</dt><dd> Modify existing CRL which can be located in cert db or in arbitrary file. If located in file it should be encoded in ASN.1 encode format.</dd></dl>
+<dd> Modify existing CRL which can be located in cert db or in arbitrary file. If located in file it should be encoded in ASN.1 encode format.</dd></dl>
 <p> -S</p>
 <dl>
-<dt>
-</dt><dd> Show contents of a CRL file which isn&#8217;t stored in the database.</dd></dl>
+<dd> Show contents of a CRL file which isn&#8217;t stored in the database.</dd></dl>
 <p> <code>Arguments</code> </p>
 <p> Option arguments modify an action. </p>
 <p> -a</p>
 <dl>
-<dt>
-</dt><dd> Use ASCII format or allow the use of ASCII format for input and output. This formatting follows RFC #1113.</dd></dl>
+<dd> Use ASCII format or allow the use of ASCII format for input and output. This formatting follows RFC #1113.</dd></dl>
 <p> -B</p>
 <dl>
-<dt>
-</dt><dd> Bypass CA signature checks.</dd></dl>
+<dd> Bypass CA signature checks.</dd></dl>
 <p> -c crl-gen-file</p>
 <dl>
-<dt>
-</dt><dd> Specify script file that will be used to control crl generation/modification. See crl-cript-file format below. If options -M|-G is used and -c crl-script-file is not specified, crlutil will read script data from standard input.</dd></dl>
+<dd> Specify script file that will be used to control crl generation/modification. See crl-cript-file format below. If options -M|-G is used and -c crl-script-file is not specified, crlutil will read script data from standard input.</dd></dl>
 <p> -d directory</p>
 <dl>
-<dt>
-</dt><dd> Specify the database directory containing the certificate and key database files. On Unix the Certificate Database Tool defaults to $HOME/.netscape (that is, ~/.netscape). On Windows NT the default is the current directory. </dd>
+<dd> Specify the database directory containing the certificate and key database files. On Unix the Certificate Database Tool defaults to $HOME/.netscape (that is, ~/.netscape). On Windows NT the default is the current directory. </dd>
 <p> The NSS database files must reside in the same directory.</dl>
 <p> -f password-file</p>
 <dl>
-<dt>
-</dt><dd> Specify a file that will automatically supply the password to include in a certificate or to access a certificate database. This is a plain-text file containing one password. Be sure to prevent unauthorized access to this file.</dd></dl>
+<dd> Specify a file that will automatically supply the password to include in a certificate or to access a certificate database. This is a plain-text file containing one password. Be sure to prevent unauthorized access to this file.</dd></dl>
 <p> -i crl-file</p>
 <dl>
-<dt>
-</dt><dd> Specify the file which contains the CRL to import or show.</dd></dl>
+<dd> Specify the file which contains the CRL to import or show.</dd></dl>
 <p> -l algorithm-name</p>
 <dl>
-<dt>
-</dt><dd> Specify a specific signature algorithm. List of possible algorithms: MD2 | MD4 | MD5 | SHA1 | SHA256 | SHA384 | SHA512</dd></dl>
+<dd> Specify a specific signature algorithm. List of possible algorithms: MD2 | MD4 | MD5 | SHA1 | SHA256 | SHA384 | SHA512</dd></dl>
 <p> -n nickname</p>
 <dl>
-<dt>
-</dt><dd> Specify the nickname of a certificate or key to list, create, add to a database, modify, or validate. Bracket the nickname string with quotation marks if it contains spaces.</dd></dl>
+<dd> Specify the nickname of a certificate or key to list, create, add to a database, modify, or validate. Bracket the nickname string with quotation marks if it contains spaces.</dd></dl>
 <p> -o output-file</p>
 <dl>
-<dt>
-</dt><dd> Specify the output file name for new CRL. Bracket the output-file string with quotation marks if it contains spaces. If this argument is not used the output destination defaults to standard output.</dd></dl>
+<dd> Specify the output file name for new CRL. Bracket the output-file string with quotation marks if it contains spaces. If this argument is not used the output destination defaults to standard output.</dd></dl>
 <p> -P dbprefix</p>
 <dl>
-<dt>
-</dt><dd> Specify the prefix used on the NSS security database files (for example, my_cert8.db and my_key3.db). This option is provided as a special case. Changing the names of the certificate and key databases is not recommended.</dd></dl>
+<dd> Specify the prefix used on the NSS security database files (for example, my_cert8.db and my_key3.db). This option is provided as a special case. Changing the names of the certificate and key databases is not recommended.</dd></dl>
 <p> -t crl-type</p>
 <dl>
-<dt>
-</dt><dd> Specify type of CRL. possible types are: 0 &#8211; SEC_KRL_TYPE, 1 &#8211; SEC_CRL_TYPE. This option is obsolete</dd></dl>
+<dd> Specify type of CRL. possible types are: 0 &#8211; SEC_KRL_TYPE, 1 &#8211; SEC_CRL_TYPE. This option is obsolete</dd></dl>
 <p> -u url</p>
 <dl>
-<dt>
-</dt><dd> Specify the url.</dd></dl>
+<dd> Specify the url.</dd></dl>
 <p> -w pwd-string</p>
 <dl>
-<dt>
-</dt><dd> Provide db password in command line.</dd></dl>
+<dd> Provide db password in command line.</dd></dl>
 <p> -Z algorithm</p>
 <dl>
-<dt>
-</dt><dd> Specify the hash algorithm to use for signing the CRL.</dd></dl>
+<dd> Specify the hash algorithm to use for signing the CRL.</dd></dl>
 <h2>CRL GENERATION SCRIPT SYNTAX</h2>
 <p> CRL generation script file has the following syntax: </p>
 <p> * Line with comments should have # as a first symbol of a line </p>
@@ -166,46 +145,39 @@ description: "crlutil – List, generate, modify, or delete CRLs within the NSS 
 <p> See &quot;Implemented extensions&quot; for more information regarding extensions and their parameters. </p>
 <p> * Creating or modifying a CRL: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 crlutil - G | -M - c crl - gen - file - n nickname[-i crl][-u url][-d keydir][-P dbprefix][-l alg][-a][-B]
 </code></pre>
 </dd></dl>
 <p> * Listing all CRls or a named CRL: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 crlutil &#8211; L[-n crl &#8211; name][-d krydir]
 </dd></dl>
 <p> * Deleting CRL from db: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 crlutil &#8211; D &#8211; n nickname[-d keydir][-P dbprefix]
 </dd></dl>
 <p> * Erasing CRLs from db: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 crlutil &#8211; E[-d keydir][-P dbprefix]
 </dd></dl>
 <p> * Deleting CRL from db: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 crlutil &#8211; D &#8211; n nickname[-d keydir][-P dbprefix]
 </dd></dl>
 <p> * Erasing CRLs from db: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 crlutil &#8211; E[-d keydir][-P dbprefix]
 </dd></dl>
 <p> * Import CRL from file: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 crlutil - I - i crl[-t crlType][-u url][-d keydir][-P dbprefix][-B]
 </code></pre>
@@ -226,6 +198,5 @@ crlutil - I - i crl[-t crlType][-u url][-d keydir][-P dbprefix][-B]
 <dt> 1.</dt>
 <dd> Mozilla NSS bug 836477</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="https://bugzilla.mozilla.org/show_bug.cgi?id=836477">https://bugzilla.mozilla.org/show_bug.cgi?id=836477</a></dd></dl>
+<dd> <a rel="nofollow" href="https://bugzilla.mozilla.org/show_bug.cgi?id=836477">https://bugzilla.mozilla.org/show_bug.cgi?id=836477</a></dd></dl>
 </dl>

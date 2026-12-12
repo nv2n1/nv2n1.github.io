@@ -15,10 +15,8 @@ description: "Bgljfile – a Jvm Access File Generator"
 <p> <code>Bgljfile</code> is a Jvm Access File generator. It produces file that suits Bigloo option <i>-bgljfile</i>. A Jvm Access File is a scheme list. Each elements of that list is a list of at least two elements: a module name, the Java class file that implements that module. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dt><code>file</code></dt>
-<dd>
-</dd><dd> Is an file implementing a module. <code>Bgljfile</code> reads that file to discover the name of the implemented module. </dd>
+<dt><code>file</code></dt>
+<dd> Is an file implementing a module. <code>Bgljfile</code> reads that file to discover the name of the implemented module. </dd>
 <dt><code>-base</code></dt>
 <dd> Set the Jvm base package. </dd>
 <dt><code>-o &lt;file&gt;</code></dt>
@@ -28,12 +26,12 @@ description: "Bgljfile – a Jvm Access File Generator"
 </dl>
 <h2>EXAMPLE</h2>
 <p> If the three files exists and contain legal Bigloo module clause, then: </p>
-<p>$&nbsp;<wbr>bgljfile foo.scm bar.scm gee.scm </p>
+<p>$&nbsp;bgljfile foo.scm bar.scm gee.scm </p>
 <p> could print out a list like: </p>
 <p> ( </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>(foo&nbsp;<wbr>&quot;./foo&quot;) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>(bar&nbsp;<wbr>&quot;./bar&quot;) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>(gee&nbsp;<wbr>&quot;./gee&quot;) </p>
+<p>&nbsp;&nbsp;(foo&nbsp;&quot;./foo&quot;) </p>
+<p>&nbsp;&nbsp;(bar&nbsp;&quot;./bar&quot;) </p>
+<p>&nbsp;&nbsp;(gee&nbsp;&quot;./gee&quot;) </p>
 <p> ) </p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-bigloo/">bigloo</a>(1), <a href="/docs/linux/man/1-bgldepend/">bgldepend</a>(1), <a href="/docs/linux/man/1-bglmake/">bglmake</a>(1), <a href="/docs/linux/man/1-bglpp/">bglpp</a>(1), <a href="/docs/linux/man/1-bglprof/">bglprof</a>(1), <a href="/docs/linux/man/1-bgltags/">bgltags</a>(1) </p>

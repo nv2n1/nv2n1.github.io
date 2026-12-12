@@ -4,13 +4,14 @@ name: "ncl_c_dsgrid2d"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_dsgrid2d/"
+description: "c_dsgrid2d - primary double precision C entry for 2D gridding"
 ---
 
 c_dsgrid2d - primary double precision C entry for 2D gridding
 <h2>Function Prototype</h2><pre>double *c_dsgrid2d(int, double [], double [], double [],
-<br>
+<br/>
  int, int, double [], double [], int *);</pre><h2>Synopsis</h2><pre>double *c_dsgrid2d(int n, double x[], double y[], double z[],
-<br>
+<br/>
  int nx, int ny, double xo[], double yo[], int *ier)</pre><h2>Description</h2><dl COMPACT><dt>n
 </dt><dd>The number of input data points.
 </dd><dt>x
@@ -35,7 +36,7 @@ c_dsgrid2d - primary double precision C entry for 2D gridding
  and we set: 
 
  
-&nbsp;<wbr>&nbsp;<wbr>out&nbsp;<wbr>=&nbsp;<wbr>c_dsgrid2d(n, x, y, z, nx, ny, xo, yo, ier); 
+&nbsp;&nbsp;out&nbsp;=&nbsp;c_dsgrid2d(n, x, y, z, nx, ny, xo, yo, ier); 
 
  then out[i*ny+j] is the interpolated function value at coordinate point (xo[i],yo[j]) for 0 &lt;= i &lt; nx and 0 &lt;= j &lt; ny. The space for out is allocated internal to c_dsgrid2d and is nx*ny doubles in size.
 <h2>Access</h2>To use c_dsgrid2d, load the NCAR Graphics library ngmath.

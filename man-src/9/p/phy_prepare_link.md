@@ -4,6 +4,7 @@ name: "phy_prepare_link"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_prepare_link/"
+description: "phy_prepare_link - prepares the PHY layer to monitor link status"
 ---
 
 phy_prepare_link - prepares the PHY layer to monitor link status
@@ -15,7 +16,7 @@ phy_prepare_link - prepares the PHY layer to monitor link status
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>target phy_device struct</dd></dl>
+<dl><dd>target phy_device struct</dd></dl>
  
 
  <i>handler</i>

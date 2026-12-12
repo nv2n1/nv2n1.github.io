@@ -13,8 +13,7 @@ description: "regulator_enable – enable regulator output"
 <h2>Arguments</h2>
 <p><i>regulator</i></p>
 <dl>
-<dd>
-</dd><dd>regulator source</dd></dl>
+<dd>regulator source</dd></dl>
 <h2>Description</h2>
 <p>Request that the regulator be enabled with the regulator output at the predefined voltage or current value. Calls to <code>regulator_enable</code> must be balanced with calls to <code>regulator_disable</code>.</p>
 <h2>Note</h2>
@@ -25,7 +24,7 @@ description: "regulator_enable – enable regulator output"
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

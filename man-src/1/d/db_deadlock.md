@@ -33,8 +33,7 @@ description: "db5.3_deadlock – Detect and abort deadlocks"
 <dt>y</dt>
 <dd> with the youngest lock</dd></dl>
 </dl>
-<dt>
-</dt><dd> When lock or transaction timeouts have been specified:</dd>
+<dd> When lock or transaction timeouts have been specified:</dd>
 <dl>
 <dl>
 <dt>e</dt>

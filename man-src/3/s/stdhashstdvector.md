@@ -4,6 +4,7 @@ name: "stdhashstdvector"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdhashstdvector/"
+description: "std::hash(std::vector<bool>) - std::hash(std::vector<bool>)"
 ---
 
 std::hash(std::vector&lt;bool&gt;) - std::hash(std::vector&lt;bool&gt;)
@@ -21,5 +22,5 @@ The template specialization of std::hash for std::vector&lt;bool&gt; allows user
 <h2>See also</h2>
 
 hash hash function object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

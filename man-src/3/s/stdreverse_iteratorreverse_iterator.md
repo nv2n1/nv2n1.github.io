@@ -4,6 +4,7 @@ name: "stdreverse_iteratorreverse_iterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdreverse_iteratorreverse_iterator/"
+description: "std::reverse_iterator<Iter>::reverse_iterator - std::reverse_iterator<Iter>::reverse_iterator"
 ---
 
 std::reverse_iterator&lt;Iter&gt;::reverse_iterator - std::reverse_iterator&lt;Iter&gt;::reverse_iterator

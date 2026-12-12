@@ -38,10 +38,10 @@ description: "QuantLib::Lattice – Lattice (tree, finite-differences) base clas
 <dl COMPACT>
 <dd>In version 0.3.7 and earlier, this method was called rollAlmostBack method and performed pre-adjustment. This is no longer true; when migrating your code, you&#8217;ll have to replace calls such as:</dd></dl>
 <pre> method-&gt;rollAlmostBack(asset,t);</pre>
-<p>&nbsp;<wbr>with the two statements:&nbsp;<wbr> </p>
+<p>&nbsp;with the two statements:&nbsp; </p>
 <pre> method-&gt;partialRollback(asset,t);
  asset-&gt;preAdjustValues();</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Implemented in <code>TreeLattice&lt; Impl &gt;</code>, <code>TsiveriotisFernandesLattice&lt; T &gt;</code>, <code>TreeLattice&lt; Impl &gt;</code>, <code>TreeLattice&lt; OneFactorModel::ShortRateTree &gt;</code>, <code>TreeLattice&lt; BlackScholesLattice&lt; T &gt; &gt;</code>, and <code>TreeLattice&lt; TwoFactorModel::ShortRateTree &gt;</code>. </p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for QuantLib from the source code.</p>

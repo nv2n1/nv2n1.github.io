@@ -12,5 +12,5 @@ description: "Usage: – convert FreeHand document into plain text"
 <h2>SYNOPSIS</h2>
 <p> <code>fh2text</code> [<i>OPTION</i>] <i>&lt;FreeHand Document&gt;</i></p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code> Shows this help message </p>
-<p> <code>&#8211;help</code> Shows this help message </p>
+<p> <code>--help</code> Shows this help message </p>
+<p> <code>--help</code> Shows this help message </p>

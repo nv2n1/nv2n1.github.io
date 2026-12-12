@@ -4,6 +4,7 @@ name: "stdexperimentalpmrmemory_resourcedo_allocate"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpmrmemory_resourcedo_allocate/"
+description: "std::experimental::pmr::memory_resource::do_allocate - std::experimental::pmr::memory_resource::do_allocate"
 ---
 
 std::experimental::pmr::memory_resource::do_allocate - std::experimental::pmr::memory_resource::do_allocate
@@ -21,5 +22,5 @@ Throws an exception if storage of the requested size and alignment cannot be obt
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;allocates memory 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;allocates memory 
 allocate <i>(public member function)</i> 

@@ -14,8 +14,7 @@ description: "vpTranspose – transpose a volume"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpTranspose(</code><i>vpc, axis</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>axis;</i></dd></dl>
 <h2>Arguments</h2>
 <dl>

@@ -5,6 +5,7 @@ name: "git-merge-index"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-merge-index/"
+description: "git-merge-index - Run a merge for files needing merging"
 ---
 
 git-merge-index - Run a merge for files needing merging 
@@ -29,26 +30,22 @@ git merge - index[-o][-q]&lt;merge - program&gt;(-a | [--]&lt;file&gt; *)
 
  --
 <dl>
-<dt>
-</dt><dd> Do not interpret any more arguments as options.</dd></dl>
+<dd> Do not interpret any more arguments as options.</dd></dl>
  
 
  -a
 <dl>
-<dt>
-</dt><dd> Run merge against all files in the index that need merging.</dd></dl>
+<dd> Run merge against all files in the index that need merging.</dd></dl>
  
 
  -o
 <dl>
-<dt>
-</dt><dd> Instead of stopping at the first failed merge, do all of them in one shot - continue with merging even when previous merges returned errors, and only return the error code after all the merges.</dd></dl>
+<dd> Instead of stopping at the first failed merge, do all of them in one shot - continue with merging even when previous merges returned errors, and only return the error code after all the merges.</dd></dl>
  
 
  -q
 <dl>
-<dt>
-</dt><dd> Do not complain about a failed merge program (a merge program failure usually indicates conflicts during the merge). This is for porcelains which might want to emit custom messages.</dd></dl>
+<dd> Do not complain about a failed merge program (a merge program failure usually indicates conflicts during the merge). This is for porcelains which might want to emit custom messages.</dd></dl>
  
 
  If <i>git merge-index</i> is called with multiple &lt;file&gt;s (or -a) then it processes them in turn only stopping if merge returns a non-zero exit code. 
@@ -62,8 +59,7 @@ git merge - index[-o][-q]&lt;merge - program&gt;(-a | [--]&lt;file&gt; *)
  Examples: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 torvalds [at] ppc970:~/merge-test&gt; git merge-index cat MM
 This is MM from the original tree.              # original
 This is modified MM in the branch A.            # merge1
@@ -77,8 +73,7 @@ This is modified MM in the branch B.            # current contents
  or 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 torvalds [at] ppc970:~/merge-test&gt; git merge-index cat AA MM
 cat: : No such file or directory
 This is added AA in the branch A.

@@ -22,137 +22,107 @@ description: "cmsutil – Performs basic cryptograpic operations, such as encryp
 <p> Options specify an action. Option arguments modify an action. The options and arguments for the cmsutil command are defined as follows: </p>
 <p> -C</p>
 <dl>
-<dt>
-</dt><dd> Encrypt a message.</dd></dl>
+<dd> Encrypt a message.</dd></dl>
 <p> -D</p>
 <dl>
-<dt>
-</dt><dd> Decode a message.</dd></dl>
+<dd> Decode a message.</dd></dl>
 <p> -E</p>
 <dl>
-<dt>
-</dt><dd> Envelope a message.</dd></dl>
+<dd> Envelope a message.</dd></dl>
 <p> -O</p>
 <dl>
-<dt>
-</dt><dd> Create a certificates-only message.</dd></dl>
+<dd> Create a certificates-only message.</dd></dl>
 <p> -S</p>
 <dl>
-<dt>
-</dt><dd> Sign a message.</dd></dl>
+<dd> Sign a message.</dd></dl>
 <p> <code>Arguments</code> </p>
 <p> Option arguments modify an action. </p>
 <p> -b</p>
 <dl>
-<dt>
-</dt><dd> Decode a batch of files named in infile.</dd></dl>
+<dd> Decode a batch of files named in infile.</dd></dl>
 <p> -c content</p>
 <dl>
-<dt>
-</dt><dd> Use this detached content (decode only).</dd></dl>
+<dd> Use this detached content (decode only).</dd></dl>
 <p> -d dbdir</p>
 <dl>
-<dt>
-</dt><dd> Specify the key/certificate database directory (default is &quot;.&quot;)</dd></dl>
+<dd> Specify the key/certificate database directory (default is &quot;.&quot;)</dd></dl>
 <p> -e envfile</p>
 <dl>
-<dt>
-</dt><dd> Specify a file containing an enveloped message for a set of recipients to which you would like to send an encrypted message. If this is the first encrypted message for that set of recipients, a new enveloped message will be created that you can then use for future messages (encrypt only).</dd></dl>
+<dd> Specify a file containing an enveloped message for a set of recipients to which you would like to send an encrypted message. If this is the first encrypted message for that set of recipients, a new enveloped message will be created that you can then use for future messages (encrypt only).</dd></dl>
 <p> -f pwfile</p>
 <dl>
-<dt>
-</dt><dd> Use password file to set password on all PKCS#11 tokens.</dd></dl>
+<dd> Use password file to set password on all PKCS#11 tokens.</dd></dl>
 <p> -G</p>
 <dl>
-<dt>
-</dt><dd> Include a signing time attribute (sign only).</dd></dl>
+<dd> Include a signing time attribute (sign only).</dd></dl>
 <p> -H hash</p>
 <dl>
-<dt>
-</dt><dd> Use specified hash algorithm (default:SHA1).</dd></dl>
+<dd> Use specified hash algorithm (default:SHA1).</dd></dl>
 <p> -h num</p>
 <dl>
-<dt>
-</dt><dd> Generate email headers with info about CMS message (decode only).</dd></dl>
+<dd> Generate email headers with info about CMS message (decode only).</dd></dl>
 <p> -i infile</p>
 <dl>
-<dt>
-</dt><dd> Use infile as a source of data (default is stdin).</dd></dl>
+<dd> Use infile as a source of data (default is stdin).</dd></dl>
 <p> -k</p>
 <dl>
-<dt>
-</dt><dd> Keep decoded encryption certs in permanent cert db.</dd></dl>
+<dd> Keep decoded encryption certs in permanent cert db.</dd></dl>
 <p> -N nickname</p>
 <dl>
-<dt>
-</dt><dd> Specify nickname of certificate to sign with (sign only).</dd></dl>
+<dd> Specify nickname of certificate to sign with (sign only).</dd></dl>
 <p> -n</p>
 <dl>
-<dt>
-</dt><dd> Suppress output of contents (decode only).</dd></dl>
+<dd> Suppress output of contents (decode only).</dd></dl>
 <p> -o outfile</p>
 <dl>
-<dt>
-</dt><dd> Use outfile as a destination of data (default is stdout).</dd></dl>
+<dd> Use outfile as a destination of data (default is stdout).</dd></dl>
 <p> -P</p>
 <dl>
-<dt>
-</dt><dd> Include an S/MIME capabilities attribute.</dd></dl>
+<dd> Include an S/MIME capabilities attribute.</dd></dl>
 <p> -p password</p>
 <dl>
-<dt>
-</dt><dd> Use password as key database password.</dd></dl>
+<dd> Use password as key database password.</dd></dl>
 <p> -r recipient1,recipient2, &#8230;</p>
 <dl>
-<dt>
-</dt><dd> Specify list of recipients (email addresses) for an encrypted or enveloped message. For certificates-only message, list of certificates to send.</dd></dl>
+<dd> Specify list of recipients (email addresses) for an encrypted or enveloped message. For certificates-only message, list of certificates to send.</dd></dl>
 <p> -T</p>
 <dl>
-<dt>
-</dt><dd> Suppress content in CMS message (sign only).</dd></dl>
+<dd> Suppress content in CMS message (sign only).</dd></dl>
 <p> -u certusage</p>
 <dl>
-<dt>
-</dt><dd> Set type of cert usage (default is certUsageEmailSigner).</dd></dl>
+<dd> Set type of cert usage (default is certUsageEmailSigner).</dd></dl>
 <p> -v</p>
 <dl>
-<dt>
-</dt><dd> Print debugging information.</dd></dl>
+<dd> Print debugging information.</dd></dl>
 <p> -Y ekprefnick</p>
 <dl>
-<dt>
-</dt><dd> Specify an encryption key preference by nickname.</dd></dl>
+<dd> Specify an encryption key preference by nickname.</dd></dl>
 <h2>USAGE</h2>
 <p> Encrypt Example </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 cmsutil - C[-i infile][-o outfile][-d dbdir][-p password] - r "recipient1,recipient2, . . ." - e envfile
 </code></pre>
 </dd></dl>
 <p> Decode Example </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 cmsutil &#8211; D[-i infile][-o outfile][-d dbdir][-p password][-c content][-n][-h num]
 </dd></dl>
 <p> Envelope Example </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 cmsutil &#8211; E[-i infile][-o outfile][-d dbdir][-p password] &#8211; r &#8220;recipient1,recipient2, &#8230;&#8221;
 </dd></dl>
 <p> Certificate-only Example </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 cmsutil &#8211; O[-i infile][-o outfile][-d dbdir][-p password] &#8211; r &#8220;cert1,cert2, . . .&#8221;
 </dd></dl>
 <p> Sign Message Example </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 cmsutil - S[-i infile][-o outfile][-d dbdir][-p password] - N nickname[-TGP][-Y ekprefnick]
 </code></pre>
@@ -173,6 +143,5 @@ cmsutil - S[-i infile][-o outfile][-d dbdir][-p password] - N nickname[-TGP][-Y 
 <dt> 1.</dt>
 <dd> Mozilla NSS bug 836477</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="https://bugzilla.mozilla.org/show_bug.cgi?id=836477">https://bugzilla.mozilla.org/show_bug.cgi?id=836477</a></dd></dl>
+<dd> <a rel="nofollow" href="https://bugzilla.mozilla.org/show_bug.cgi?id=836477">https://bugzilla.mozilla.org/show_bug.cgi?id=836477</a></dd></dl>
 </dl>

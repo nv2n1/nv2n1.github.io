@@ -17,58 +17,47 @@ description: "condor_continue continue suspended jobs from the HTCondor queue"
 <h2>Options</h2>
 <p> <code>-help</code></p>
 <dl>
-<dt>
-</dt><dd> Display usage information</dd>
+<dd> Display usage information</dd>
 </dl>
 <p> <code>-version</code></p>
 <dl>
-<dt>
-</dt><dd> Display version information</dd>
+<dd> Display version information</dd>
 </dl>
 <p> <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i></p>
 <dl>
-<dt>
-</dt><dd> Specify a pool by giving the central manager&#8217;s host name and an optional port number</dd>
+<dd> Specify a pool by giving the central manager&#8217;s host name and an optional port number</dd>
 </dl>
 <p> <code>-name </code> <i>scheddname</i></p>
 <dl>
-<dt>
-</dt><dd> Send the command to a machine identified by <i>scheddname</i></dd>
+<dd> Send the command to a machine identified by <i>scheddname</i></dd>
 </dl>
 <p> <code>-addr </code> <i>&lt;a.b.c.d:port&gt;</i></p>
 <dl>
-<dt>
-</dt><dd> Send the command to a machine located at <i>&lt;a.b.c.d:port&gt;</i></dd>
+<dd> Send the command to a machine located at <i>&lt;a.b.c.d:port&gt;</i></dd>
 </dl>
 <p> <code>-debug</code></p>
 <dl>
-<dt>
-</dt><dd> Causes debugging information to be sent to stderr , based on the value of the configuration variable TOOL_DEBUG</dd>
+<dd> Causes debugging information to be sent to stderr , based on the value of the configuration variable TOOL_DEBUG</dd>
 </dl>
 <p> <i>cluster</i></p>
 <dl>
-<dt>
-</dt><dd> Continue all jobs in the specified cluster</dd>
+<dd> Continue all jobs in the specified cluster</dd>
 </dl>
 <p> <i>cluster.process</i></p>
 <dl>
-<dt>
-</dt><dd> Continue the specific job in the cluster</dd>
+<dd> Continue the specific job in the cluster</dd>
 </dl>
 <p> <i>user</i></p>
 <dl>
-<dt>
-</dt><dd> Continue jobs belonging to specified user</dd>
+<dd> Continue jobs belonging to specified user</dd>
 </dl>
 <p> <code>-constraint </code> <i>expression</i></p>
 <dl>
-<dt>
-</dt><dd> Continue all jobs which match the job ClassAd expression constraint</dd>
+<dd> Continue all jobs which match the job ClassAd expression constraint</dd>
 </dl>
 <p> <i>-all</i></p>
 <dl>
-<dt>
-</dt><dd> Continue all the jobs in the queue</dd>
+<dd> Continue all the jobs in the queue</dd>
 </dl>
 <h2>Exit Status</h2>
 <p> <i>condor_continue</i> will exit with a status value of 0 (zero) upon success, and it will exit with the value 1 (one) upon failure. </p>

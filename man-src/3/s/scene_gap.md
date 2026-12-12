@@ -4,6 +4,7 @@ name: "scene_gap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-scene_gap/"
+description: "scene_gap - Number controlling the scene z-sorting algorithm behaviour. Allegro game programming library."
 ---
 
 scene_gap - Number controlling the scene z-sorting algorithm behaviour. Allegro game programming library.

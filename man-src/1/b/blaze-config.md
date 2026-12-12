@@ -19,17 +19,17 @@ description: "blaze-config – display or set the BlazeBlogger repository option
 <h2>OPTIONS</h2>
 <h2>Command-line options</h2>
 <dl>
-<dt><code>-b</code>, <code>&#8211;blogdir</code> <i>directory</i></dt>
+<dt><code>-b</code>, <code>--blogdir</code> <i>directory</i></dt>
 <dd> Specify the <i>directory</i> where the BlazeBlogger repository is placed. The default option is the current working directory.</dd>
-<dt><code>-e</code>, <code>&#8211;edit</code></dt>
+<dt><code>-e</code>, <code>--edit</code></dt>
 <dd> Open the configuration file in the external text editor.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Avoid displaying messages that are not necessary.</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd> Display all messages. This is the default option.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display usage information and exit.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Display version information and exit.</dd></dl>
 <h2>Available option names</h2>
 <dl>

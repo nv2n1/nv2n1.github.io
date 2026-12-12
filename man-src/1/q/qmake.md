@@ -25,27 +25,25 @@ description: "qmake – distributed parallel make, scheduling by xxQS_NAMExx."
 <dd> Dynamic allocation of resources. If no parallel environment is requested when submitting a qmake job, each make rule will generate an individual xxQS_NAMExx qrsh job. All resource requests given to <i>qmake</i> will be inherited by the jobs processing the make rules.</dd></dl>
 <p> In dynamic allocation mode, additional resource requests for individual rules can be specified by preceding the rule by the definition of an environment variable SGE_RREQ. The rule then takes the form</p>
 <dl>
-<dt>
-</dt><dd> SGE_RREQ=&quot;<i>request</i>&quot; <i>rule</i></dd></dl>
+<dd> SGE_RREQ=&quot;<i>request</i>&quot; <i>rule</i></dd></dl>
 <p> e.g.</p>
 <dl>
-<dt>
-</dt><dd> SGE_RREQ=&quot;-l lic=1&quot; cc -c &#8230;</dd></dl>
+<dd> SGE_RREQ=&quot;-l lic=1&quot; cc -c &#8230;</dd></dl>
 <p> If such makefile rules are executed in a make utility other than <i>qmake</i>, the environment variable SGE_RREQ will be set in the environment established for the rule&#8217;s execution &#8211; presumably without any effect.</p>
 <h2>EXAMPLES</h2>
 <pre>
-<dl><dt></dt><dd>qmake -cwd -v PATH -pe compiling 1-10 --
+<dl><dd>qmake -cwd -v PATH -pe compiling 1-10 --
 </dd></dl>
 </pre>
 <p> will request between 1 and 10 slots in parallel environment &quot;compiling&quot;. If the SGE_ARCH environment variable is set to the machine architecture, a resource request will be inserted into the qmake command line to start the qmake job on the same architecture as the submit host. The <i>make</i> tasks will inherit the complete environment of the calling shell, and as as many parallel tasks will execute as slots have been granted by xxQS_NAMExx. </p>
 <pre>
-<dl><dt></dt><dd>qmake -l arch=sol-sparc -cwd -v PATH -- -j 4
+<dl><dd>qmake -l arch=sol-sparc -cwd -v PATH -- -j 4
 </dd></dl>
 </pre>
 <p> will submit each make rule as an individual qrsh job. A maximum of 4 tasks will be processed in parallel. The qmake job will be started on a machine of architecture sol-sparc. This resource request will also be inherited by the make tasks, i.e. all jobs created for the execution of make tasks will request the architecture sol-sparc. </p>
 <p> If the following Makefile is submitted with the above command line, additional resource requests will be made for individual rules: For the compile and link rules, compiler licenses (comp) and linker licenses (link) will be requested, in addition to the resource request made for the whole job (-l arch=sol-sparc) on the command line. </p>
 <pre>
-<dl><dt></dt><dd>all: test
+<dl><dd>all: test
 clean:
         rm -f test main.o functions.o
 test: main.o functions.o
@@ -57,19 +55,19 @@ functions.o: functions.c
 </pre>
 <p> The command line</p>
 <pre>
-<dl><dt></dt><dd>qmake -cwd -v PATH -l arch=sol-sparc64 -pe make 3 --
+<dl><dd>qmake -cwd -v PATH -l arch=sol-sparc64 -pe make 3 --
 </dd></dl>
 </pre>
 <p> will request 3 parallel <i>make</i> tasks to be executed on hosts of architecture &quot;sol-sparc64&quot;. The submit may be done on a host of any architecture. </p>
 <p> The shell script </p>
 <pre>
-<dl><dt></dt><dd>#!/bin/sh
+<dl><dd>#!/bin/sh
 qmake -inherit --
 </dd></dl>
 </pre>
 <p> can be submitted by </p>
 <pre>
-<dl><dt></dt><dd>qsub -cwd -v PATH -pe make 1-10 [further xxqs_name_sxx options] &lt;script&gt;
+<dl><dd>qsub -cwd -v PATH -pe make 1-10 [further xxqs_name_sxx options] &lt;script&gt;
 </dd></dl>
 </pre>
 <p> <i>Qmake</i> will inherit the resources granted for the job submitted above under parallel environment &quot;make&quot;.</p>
@@ -81,8 +79,7 @@ qmake -inherit --
 <dd> If set, specifies the default xxQS_NAMExx cell. To address a xxQS_NAMExx cell <i>qmake</i> uses (in the order of precedence): </dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
+<dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
 <p> The name of the default cell, i.e. <code>default</code>. </p>
 </dl>
 </dl>
@@ -98,23 +95,23 @@ qmake -inherit --
 <p> If multiple commands are executed in one rule, the makefile has to ensure that they are handled as one command line. </p>
 <p> Example: </p>
 <pre>
-<dl><dt></dt><dd>libx.a:
-</dd><dl><dt></dt><dd>cc -c x.c
+<dl><dd>libx.a:
+</dd><dl><dd>cc -c x.c
 ar ru libx.a x.o
 </dd></dl>
 </dl>
 </pre>
 <p> Building libx.a will fail if the commands are executed in parallel (and possibly on different hosts). Write the following instead: </p>
 <pre>
-<dl><dt></dt><dd>libx.a:
-</dd><dl><dt></dt><dd>cc -c x.c ; ar ru libx.a x.o
+<dl><dd>libx.a:
+</dd><dl><dd>cc -c x.c ; ar ru libx.a x.o
 </dd></dl>
 </dl>
 </pre>
 <p> or </p>
 <pre>
-<dl><dt></dt><dd>libx.a:
-</dd><dl><dt></dt><dd>cc -c x.c ; \
+<dl><dd>libx.a:
+</dd><dl><dd>cc -c x.c ; \
 ar ru libx.a x.o
 </dd></dl>
 </dl>

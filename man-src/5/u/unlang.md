@@ -21,9 +21,9 @@ description: "unlang – FreeRADIUS Processing un-language"
 <dl>
 <dd>
 <pre> chap # call the CHAP module
-<br>
+<br/>
  sql # call the SQL module
-<br>
+<br/>
  ...</pre>
 </dd></dl>
 <dt>if</dt>
@@ -31,9 +31,9 @@ description: "unlang – FreeRADIUS Processing un-language"
 <dl>
 <dd>
 <pre> if (condition) {
-<br>
+<br/>
  ...
-<br>
+<br/>
  }</pre>
 </dd></dl>
 <dt>else</dt>
@@ -41,9 +41,9 @@ description: "unlang – FreeRADIUS Processing un-language"
 <dl>
 <dd>
 <pre> else {
-<br>
+<br/>
  ...
-<br>
+<br/>
  }</pre>
 </dd></dl>
 <dt>elsif</dt>
@@ -51,9 +51,9 @@ description: "unlang – FreeRADIUS Processing un-language"
 <dl>
 <dd>
 <pre> elsif (condition) {
-<br>
+<br/>
  ...
-<br>
+<br/>
  }</pre>
 </dd></dl>
 <dt>foreach</dt>
@@ -62,9 +62,9 @@ description: "unlang – FreeRADIUS Processing un-language"
 <dl>
 <dd>
 <pre> foreach &amp;Attribute-Reference {
-<br>
+<br/>
  ...
-<br>
+<br/>
  }</pre>
 </dd></dl>
 <dt>switch</dt>
@@ -74,9 +74,9 @@ description: "unlang – FreeRADIUS Processing un-language"
 <dl>
 <dd>
 <pre> switch &lt;argument&gt; {
-<br>
+<br/>
  ...
-<br>
+<br/>
  }</pre>
 </dd></dl>
 <dt>case</dt>
@@ -86,18 +86,18 @@ description: "unlang – FreeRADIUS Processing un-language"
 <dl>
 <dd>
 <pre> case &lt;argument&gt; {
-<br>
+<br/>
  ...
-<br>
+<br/>
  }</pre>
 </dd></dl>
 <p> A default entry can be defined by omitting the argument, as given below. This entry will be used if no other &quot;case&quot; entry matches. Only one default entry can exist in a &quot;switch&quot; section. </p>
 <dl>
 <dd>
 <pre> case {
-<br>
+<br/>
  ...
-<br>
+<br/>
  }</pre>
 </dd></dl>
 <dt>update</dt>
@@ -105,11 +105,11 @@ description: "unlang – FreeRADIUS Processing un-language"
 <dl>
 <dd>
 <pre> update &lt;list&gt; {
-<br>
+<br/>
  Attribute-Reference = value
-<br>
+<br/>
  ...
-<br>
+<br/>
  }</pre>
 </dd></dl>
 <p> The &lt;list&gt; can be one of &quot;request&quot;, &quot;reply&quot;, &quot;proxy-request&quot;, &quot;proxy-reply&quot;, &quot;coa&quot;, &quot;disconnect&quot;, or &quot;control&quot;. As of Version 3, the &lt;list&gt; can be omitted, in which case &quot;request&quot; is assumed. </p>
@@ -125,13 +125,13 @@ description: "unlang – FreeRADIUS Processing un-language"
 <dl>
 <dd>
 <pre> redundant {
-<br>
+<br/>
  sql1 # try this
-<br>
+<br/>
  sql2 # try this only if sql1 fails.
-<br>
+<br/>
  ...
-<br>
+<br/>
  }</pre>
 </dd></dl>
 <dt>load-balance</dt>
@@ -140,11 +140,11 @@ description: "unlang – FreeRADIUS Processing un-language"
 <dl>
 <dd>
 <pre> load-balance {
-<br>
+<br/>
  ldap1 # 50% of requests go here
-<br>
+<br/>
  ldap2 # 50% of requests go here
-<br>
+<br/>
  }</pre>
 </dd></dl>
 <p> In general, we recommend using &quot;redundant-load-balance&quot; instead of &quot;load-balance&quot;.</p>
@@ -155,11 +155,11 @@ description: "unlang – FreeRADIUS Processing un-language"
 <dl>
 <dd>
 <pre> redundant-load-balance {
-<br>
+<br/>
  ldap1 # 50%, unless ldap2 is down, then 100%
-<br>
+<br/>
  ldap2 # 50%, unless ldap1 is down, then 100%
-<br>
+<br/>
  }</pre>
 </dd></dl>
 </dl>
@@ -180,15 +180,15 @@ description: "unlang – FreeRADIUS Processing un-language"
 <dl>
 <dd>
 <pre> User-Name
-<br>
+<br/>
  request:User-Name # same as above
-<br>
+<br/>
  reply:User-Name
-<br>
+<br/>
  Tunnel-Password:1
-<br>
+<br/>
  Cisco-AVPAir[2]
-<br>
+<br/>
  outer.request:User-Name # from inside of a TTLS/PEAP tunnel</pre>
 </dd></dl>
 <p> Note that unlike C, there is no way to define new attributes at run-time. They MUST be declared in a dictionary file, and loaded when the server starts. </p>
@@ -207,40 +207,35 @@ description: "unlang – FreeRADIUS Processing un-language"
 <p> If the word &#8216;foo&#8217; is not a quoted string, then it can be taken as a reference to a named attribute. See &quot;Referencing attribute lists&quot;, below, for examples of attribute references. The condition evaluates to true if the named attribute exists. </p>
 <p> Otherwise, if the word &#8216;foo&#8217; is not a quoted string, and is not an attribute reference, then it is interpreted as a reference to a module return code. The condition evaluates to true if the most recent module return code matches the name given here. Valid module return codes are given in MODULE RETURN CODES, below.</p>
 <dt>Negation</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre> (!foo)</pre>
 </dd></dl>
 <p> Evalutes to true if &#8216;foo&#8217; evaluates to false, and vice-versa.</dl>
 <p> Short-circuit operators</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre> (foo || bar)
-<br>
+<br/>
  (foo &amp;&amp; bar)</pre>
 </dd></dl>
 <p> &quot;&amp;&amp;&quot; and &quot;||&quot; are short-circuit operators. &quot;&amp;&amp;&quot; evaluates the first condition, and evaluates the second condition if and only if the result of the first condition is true. &quot;||&quot; is similar, but executes the second command if and only if the result of the first condition is false.</dl>
 <dl>
 <dt>Comparisons</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre> (foo == bar)</pre>
 </dd></dl>
 <p> Compares &#8216;foo&#8217; to &#8216;bar&#8217;, and evaluates to true if the comparison holds true. Valid comparison operators are &quot;==&quot;, &quot;!=&quot;, &quot;&lt;&quot;, &quot;&lt;=&quot;, &quot;&gt;&quot;, &quot;&gt;=&quot;, &quot;=~&quot;, and &quot;!~&quot;, all with their usual meanings. Invalid comparison operators are &quot;:=&quot; and &quot;=&quot;.</p>
 <dt>Attribute</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre> (User-Name == &quot;foo&quot;)</pre>
 </dd></dl>
 <p> Compares the value of the User-Name attribute to the string &#8216;foo&#8217;, and evaluates to true if the comparison holds true. The comparison is done by printing the attribute to a string, and then doing a string comparison of the two sides of the condition.</p>
 <dt>Inter-Attribute</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre> (User-Name == &amp;Filter-Id)</pre>
 </dd></dl>
@@ -249,8 +244,7 @@ description: "unlang – FreeRADIUS Processing un-language"
 <p> Where the left-hand side is an attribute, the &quot;&amp;&quot; can be omitted. However, it is allowed for completeness. e.g. The comparison &quot;(&amp;User-Name == &amp;Filter-Id)&quot; is equivalent to the example above. </p>
 <p> We recommend using attribute references instead of printing attributes to a string, via (User-Name == &quot;%{Filter-Id}&quot;). Attribute references will be faster and more efficient. </p>
 <dt>Casts</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre> (&lt;type&gt;foo == bar)</pre>
 </dd></dl>
@@ -271,20 +265,19 @@ description: "unlang – FreeRADIUS Processing un-language"
 <dl>
 <dd>
 <pre> if (User-Name == &quot;bob&quot;) {
-<br>
+<br/>
  ...
-<br>
+<br/>
  if (Framed-IP-Address &gt; 127.0.0.1) {
-<br>
+<br/>
  ...
-<br>
+<br/>
  if (Service-Type == Login-User) { </pre>
 </dd></dl>
 </dl>
 <dl>
 <dt>&quot;strings&quot;</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Double-quoted strings are expanded by inserting the value of any attributes (see VARIABLES, below) before being evaluated. If the result is a number it is evaluated in a numerical context. </dd>
 <p> String length is limited by line-length, usually about 8000 characters. A double quote character can be used in a string via the normal back-slash escaping method. (&quot;like \&quot;this\&quot; !&quot;)</dl>
 <dt>&#8216;strings&#8217;</dt>
@@ -357,8 +350,7 @@ description: "unlang – FreeRADIUS Processing un-language"
 <dt>Operators</dt>
 <dd>The operator used to assign the value of the attribute may be one of the following, with the given meaning.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>=</dt>
 <dd>Add the attribute to the list, if and only if an attribute of the same name is not already present in that list.</dd>
 <dt>:=</dt>
@@ -410,21 +402,21 @@ description: "unlang – FreeRADIUS Processing un-language"
 <dl>
 <dd>
 <pre> notfound information was not found
-<br>
+<br/>
  noop the module did nothing
-<br>
+<br/>
  ok the module succeeded
-<br>
+<br/>
  updated the module updated the request
-<br>
+<br/>
  fail the module failed
-<br>
+<br/>
  reject the module rejected the request
-<br>
+<br/>
  userlock the user was locked out
-<br>
+<br/>
  invalid the configuration was invalid
-<br>
+<br/>
  handled the module has handled the request itself</pre>
 </dd></dl>
 <p> These return codes can be tested for in a condition, as described above in the CONDITIONS section. </p>

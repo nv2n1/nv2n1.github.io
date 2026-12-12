@@ -13,8 +13,7 @@ description: "scsicam_bios_param – Determine geometry of a disk in cylinders/h
 <h2>Arguments</h2>
 <p><i>bdev</i></p>
 <dl>
-<dd>
-</dd><dd>which device</dd></dl>
+<dd>which device</dd></dl>
 <p> <i>capacity</i></p>
 <dl>
 <dd>size of the disk in sectors</dd></dl>

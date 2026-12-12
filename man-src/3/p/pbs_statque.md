@@ -11,9 +11,9 @@ description: "pbs_statque – obtain status of pbs batch queues"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre>struct batch_status *pbs_statque(int connect, char&nbsp;<wbr>*id,
-struct attrl&nbsp;<wbr>*attrib, 
-char&nbsp;<wbr>*extend)
+<pre>struct batch_status *pbs_statque(int connect, char&nbsp;*id,
+struct attrl&nbsp;*attrib, 
+char&nbsp;*extend)
 void pbs_statfree(struct batch_status *psj)</pre>
 <h2>Description</h2>
 <p>Issue a batch request to obtain the status of a batch queue. A <i>Status Queue</i> batch request is generated and sent to the server over the connection specified by <i> which is the return value of </i><code>pbs_connect</code>(). The <i> is the name of a queue, in the form:</p>

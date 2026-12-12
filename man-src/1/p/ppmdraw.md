@@ -36,9 +36,9 @@ line_here 5 20;
 <dd> This option gives the script. See Script . </dd>
 <p> You may not specify both <code>-script</code> and <code>-scriptfile</code>. </p>
 <dt><code>-scriptfile=</code><i>filename</i></dt>
-<dd> This option names a file that contains the script. <code>&#8211;</code> means Standard Input. </dd>
+<dd> This option names a file that contains the script. <code>--</code> means Standard Input. </dd>
 <p> You may not specify both <code>-script</code> and <code>-scriptfile</code>. </p>
-<p> You may not specify <code>&#8211;</code> (Standard Input) for both <code>-scriptfile</code> and the input image file. </p>
+<p> You may not specify <code>--</code> (Standard Input) for both <code>-scriptfile</code> and the input image file. </p>
 </dl>
 <h2>SCRIPT</h2>
 <p> The heart of <code>ppmdraw</code> function is its script. The script is a character stream. The stream consists of commands. Commands are separated by semicolons. White space is regarded just like in C: Any contiguous stretch of unquoted white space is equivalent to a single space character. Note that this means newlines have no particular significance. </p>

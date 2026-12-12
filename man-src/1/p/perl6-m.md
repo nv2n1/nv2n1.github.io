@@ -5,6 +5,7 @@ name: "perl6-m"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perl6-m/"
+description: "perl6 - Rakudo Perl 6 Compiler"
 ---
 
 perl6 - Rakudo Perl 6 Compiler 
@@ -87,10 +88,8 @@ Target Backend Description == == == == == == = == == == == == =
 <dt>&quot;RAKUDO_PREFIX&quot; (<i>Str</i>; <i>src/core/CompUnit/RepositoryRegistry.pm</i>)
 </dt><dd> When this is set, Rakudo will look for the standard repositories (perl, vendor, site) in the specified directory. This is intended as an escape hatch for build-time bootstrapping issues, where Rakudo may be built as an unprivileged user without write access to the runtime paths in NQP's config.
 </dd><dt>&quot;RAKUDO_PRECOMP_DIST&quot; (<i>src/core/CompUnit/PrecompilationRepository.pm</i>)
-</dt><dd>
-</dd><dt>&quot;RAKUDO_PRECOMP_LOADING&quot; (<i>src/core/CompUnit/PrecompilationRepository.pm</i>)
-</dt><dd>
-</dd><dt>&quot;RAKUDO_PRECOMP_WITH&quot; (<i>src/core/CompUnit/PrecompilationRepository.pm</i>)
+</dt><dt>&quot;RAKUDO_PRECOMP_LOADING&quot; (<i>src/core/CompUnit/PrecompilationRepository.pm</i>)
+</dt><dt>&quot;RAKUDO_PRECOMP_WITH&quot; (<i>src/core/CompUnit/PrecompilationRepository.pm</i>)
 </dt><dd> These are internal variables for passing serialized state to precompilation jobs in child processes. Please do not set them manually.</dd></dl>
 
 <h3>Other</h3>

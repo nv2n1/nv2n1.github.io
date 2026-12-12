@@ -12,29 +12,23 @@ description: "kcgrasstest – command line interface to test the cache tree data
 <h2>DESCRIPTION</h2>
 <p> The command `<code>kcgrasstest</code>&#8216; is a utility for facility test and performance test of the cache tree database. This command is used in the following format. `<i>rnum</i>&#8216; specifies the number of iterations. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  <code>kcgrasstest order </code>[<code>-th </code><i>num</i>][<code>-rnd</code>][<code>-etc</code>][<code>-tran</code>][<code>-tc</code>][<code>-bnum </code><i>num</i>][<code>-psiz </code><i>num</i>][<code>-pccap </code><i>num</i>][<code>-rcd</code>|<code>-rcld</code>|<code>-rcdd</code>][<code>-lv</code>]<i>rnum</i></dd>
 <dl>
-<dt>
-</dt><dd> Performs in-order tests.</dd></dl>
+<dd> Performs in-order tests.</dd></dl>
 <p> <code>kcgrasstest queue </code>[<code>-th </code><i>num</i>][<code>-it </code><i>num</i>][<code>-rnd</code>][<code>-tc</code>][<code>-bnum </code><i>num</i>][<code>-psiz </code><i>num</i>][<code>-pccap </code><i>num</i>][<code>-rcd</code>|<code>-rcld</code>|<code>-rcdd</code>][<code>-lv</code>]<i>rnum</i></p>
 <dl>
-<dt>
-</dt><dd> Performs queuing operations.</dd></dl>
+<dd> Performs queuing operations.</dd></dl>
 <p> <code>kcgrasstest wicked </code>[<code>-th </code><i>num</i>][<code>-it </code><i>num</i>][<code>-tc</code>][<code>-bnum </code><i>num</i>][<code>-psiz </code><i>num</i>][<code>-pccap </code><i>num</i>][<code>-rcd</code>|<code>-rcld</code>|<code>-rcdd</code>][<code>-lv</code>]<i>rnum</i></p>
 <dl>
-<dt>
-</dt><dd> Performs mixed operations selected at random.</dd></dl>
+<dd> Performs mixed operations selected at random.</dd></dl>
 <p> <code>kcgrasstest tran </code>[<code>-th </code><i>num</i>][<code>-it </code><i>num</i>][<code>-tc</code>][<code>-bnum </code><i>num</i>][<code>-psiz </code><i>num</i>][<code>-pccap </code><i>num</i>][<code>-rcd</code>|<code>-rcld</code>|<code>-rcdd</code>][<code>-lv</code>]<i>rnum</i></p>
 <dl>
-<dt>
-</dt><dd> Performs test of transaction.</dd></dl>
+<dd> Performs test of transaction.</dd></dl>
 </dl>
 <p> Options feature the following. </p>
 <dl>
-<dt>
-</dt><dd> <code>-th </code><i>num</i> : specifies the number of worker threads.<br/>
+<dd> <code>-th </code><i>num</i> : specifies the number of worker threads.<br/>
  <code>-rnd</code> : performs random test.<br/>
  <code>-etc</code> : performs miscellaneous operations.<br/>
  <code>-tran</code> : performs transaction.<br/>

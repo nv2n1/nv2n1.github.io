@@ -4,6 +4,7 @@ name: "rpc_clone_client_set_auth"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_clone_client_set_auth/"
+description: "rpc_clone_client_set_auth - Clone an RPC client structure and set its auth"
 ---
 
 rpc_clone_client_set_auth - Clone an RPC client structure and set its auth
@@ -15,7 +16,7 @@ rpc_clone_client_set_auth - Clone an RPC client structure and set its auth
 <h2>Arguments</h2>
 
 <i>clnt</i>
-<dl><dd></dd><dd>RPC client whose parameters are copied</dd></dl>
+<dl><dd>RPC client whose parameters are copied</dd></dl>
  
 
  <i>flavor</i>

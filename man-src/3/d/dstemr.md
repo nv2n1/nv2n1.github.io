@@ -18,8 +18,7 @@ description: "dstemr.f –"
 <p> <code>DSTEMR</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  DSTEMR computes selected eigenvalues and, optionally, eigenvectors
  of a real symmetric tridiagonal matrix T. Any such unreduced matrix has
@@ -67,11 +66,10 @@ description: "dstemr.f –"
  This permits the use of efficient inner loops avoiding a check for
  zero divisors.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOBZ</i> </dd>
+<dd> <i>JOBZ</i> </dd>
 <pre>
           JOBZ is CHARACTER*1
           = 'N':  Compute eigenvalues only;
@@ -233,26 +231,23 @@ the
                 the nonzero error code returned by DLARRE or
                 DLARRV, respectively.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2013</dd></dl>
+<dd> November 2013</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Beresford Parlett, University of California, Berkeley, USA </dd>
-<p>&nbsp;<wbr>Jim Demmel, University of California, Berkeley, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Inderjit Dhillon, University of Texas, Austin, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Osni Marques, LBNL/NERSC, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Christof Voemel, University of California, Berkeley, USA&nbsp;<wbr></dl>
+<dd> Beresford Parlett, University of California, Berkeley, USA </dd>
+<p>&nbsp;Jim Demmel, University of California, Berkeley, USA&nbsp; </p>
+<p>&nbsp;Inderjit Dhillon, University of Texas, Austin, USA&nbsp; </p>
+<p>&nbsp;Osni Marques, LBNL/NERSC, USA&nbsp; </p>
+<p>&nbsp;Christof Voemel, University of California, Berkeley, USA&nbsp;</dl>
 <p> Definition at line 311 of file dstemr.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

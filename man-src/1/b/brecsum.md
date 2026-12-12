@@ -24,7 +24,7 @@ description: "brecsum – Generate SHA1 sums of raw Blackberry database records.
 <dd> Simplistic method to specify device password. In a real application, this would be done using a more secure prompt.</dd>
 <dt><code>-v</code></dt>
 <dd> Dump verbose protocol data during operation.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options. </dd>
 </dl>
 <h2>RETURN STATUS</h2>

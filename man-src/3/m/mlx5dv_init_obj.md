@@ -126,4 +126,4 @@ MLX5DV_OBJ_PD = 1 &lt;&lt; 6,
 <h2>Authors</h2>
 <dl COMPACT>
 <dt>Leon Romanovsky &lt;leonro [at] mellanox.com&gt;</dt>
-<dd></dd></dl>
+</dl>

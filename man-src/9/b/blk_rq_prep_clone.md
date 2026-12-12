@@ -13,8 +13,7 @@ description: "blk_rq_prep_clone – Helper function to setup clone request"
 <h2>Arguments</h2>
 <p><i>rq</i></p>
 <dl>
-<dd>
-</dd><dd>the request to be setup</dd></dl>
+<dd>the request to be setup</dd></dl>
 <p> <i>rq_src</i></p>
 <dl>
 <dd>original request to be cloned</dd></dl>

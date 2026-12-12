@@ -19,32 +19,32 @@ description: "lvmlockd — LVM locking daemon"
 <h2>Options</h2>
 <p>lvmlockd [options] </p>
 <p> For default settings, see lvmlockd -h. </p>
-<p> <code>&#8211;help | -h</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Show this help information. </p>
-<p> <code>&#8211;version | -V</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Show version of lvmlockd. </p>
-<p> <code>&#8211;test | -T</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Test mode, do not call lock manager. </p>
-<p> <code>&#8211;foreground | -f</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Don&#8217;t fork. </p>
-<p> <code>&#8211;daemon-debug | -D</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Don&#8217;t fork and print debugging to stdout. </p>
-<p> <code>&#8211;pid-file | -p</code> <i>path</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>Set path to the pid file. </p>
-<p> <code>&#8211;socket-path | -s</code> <i>path</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>Set path to the socket to listen on. </p>
-<p> <code>&#8211;syslog-priority | -S err|warning|debug</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Write log messages from this level up to syslog. </p>
-<p> <code>&#8211;gl-type | -g sanlock|dlm</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Set global lock type to be sanlock or dlm. </p>
-<p> <code>&#8211;host-id | -i</code> <i>num</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>Set the local sanlock host id. </p>
-<p> <code>&#8211;host-id-file | -F</code> <i>path</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>A file containing the local sanlock host_id. </p>
-<p> <code>&#8211;sanlock-timeout | -o</code> <i>seconds</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>Override the default sanlock I/O timeout. </p>
-<p> <code>&#8211;adopt | -A 0|1</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Adopt locks from a previous instance of lvmlockd.</p>
+<p> <code>--help | -h</code><br/>
+&nbsp;&nbsp;Show this help information. </p>
+<p> <code>--version | -V</code><br/>
+&nbsp;&nbsp;Show version of lvmlockd. </p>
+<p> <code>--test | -T</code><br/>
+&nbsp;&nbsp;Test mode, do not call lock manager. </p>
+<p> <code>--foreground | -f</code><br/>
+&nbsp;&nbsp;Don&#8217;t fork. </p>
+<p> <code>--daemon-debug | -D</code><br/>
+&nbsp;&nbsp;Don&#8217;t fork and print debugging to stdout. </p>
+<p> <code>--pid-file | -p</code> <i>path</i><br/>
+&nbsp;&nbsp;Set path to the pid file. </p>
+<p> <code>--socket-path | -s</code> <i>path</i><br/>
+&nbsp;&nbsp;Set path to the socket to listen on. </p>
+<p> <code>--syslog-priority | -S err|warning|debug</code><br/>
+&nbsp;&nbsp;Write log messages from this level up to syslog. </p>
+<p> <code>--gl-type | -g sanlock|dlm</code><br/>
+&nbsp;&nbsp;Set global lock type to be sanlock or dlm. </p>
+<p> <code>--host-id | -i</code> <i>num</i><br/>
+&nbsp;&nbsp;Set the local sanlock host id. </p>
+<p> <code>--host-id-file | -F</code> <i>path</i><br/>
+&nbsp;&nbsp;A file containing the local sanlock host_id. </p>
+<p> <code>--sanlock-timeout | -o</code> <i>seconds</i><br/>
+&nbsp;&nbsp;Override the default sanlock I/O timeout. </p>
+<p> <code>--adopt | -A 0|1</code><br/>
+&nbsp;&nbsp;Adopt locks from a previous instance of lvmlockd.</p>
 <h2>Usage</h2>
 <h3>Initial set up</h3>
 <p>Using LVM with lvmlockd for the first time includes some one-time set up steps:</p>
@@ -115,7 +115,7 @@ use_lvmlockd = 1</pre>
 <dt>&bull;</dt>
 <dd>Creates a clvm VG when clvm is configured. </dd>
 </dl>
-<p> <code>vgcreate &#8211;shared &lt;vgname&gt; &lt;devices&gt;</code></p>
+<p> <code>vgcreate --shared &lt;vgname&gt; &lt;devices&gt;</code></p>
 <dl>
 <dt>&bull;</dt>
 <dd>Requires lvmlockd to be configured and running.</dd>
@@ -126,7 +126,7 @@ use_lvmlockd = 1</pre>
 <dt>&bull;</dt>
 <dd>lvmlockd obtains locks from the selected lock manager. </dd>
 </dl>
-<p> <code>vgcreate -c|&#8211;clustered y &lt;vgname&gt; &lt;devices&gt;</code></p>
+<p> <code>vgcreate -c|--clustered y &lt;vgname&gt; &lt;devices&gt;</code></p>
 <dl>
 <dt>&bull;</dt>
 <dd>Requires clvm to be configured and running.</dd>

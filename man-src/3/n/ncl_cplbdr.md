@@ -4,6 +4,7 @@ name: "ncl_cplbdr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cplbdr/"
+description: "CPLBDR - Draws labels (an informational label, high and low labels, and line labels)."
 ---
 
 CPLBDR - Draws labels (an informational label, high and low labels, and line labels). 

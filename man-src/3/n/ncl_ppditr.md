@@ -4,6 +4,7 @@ name: "ncl_ppditr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ppditr/"
+description: "PPDITR - generates and returns a set of trapezoids representing the interior of the \"difference\" polygon, which consists of all points that are inside the..."
 ---
 
 PPDITR - generates and returns a set of trapezoids representing the interior of the &quot;difference&quot; polygon, which consists of all points that are inside the subject polygon but not inside the clip polygon.

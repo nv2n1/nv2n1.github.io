@@ -5,6 +5,7 @@ name: "abrt-harvest-vmcore"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-harvest-vmcore/"
+description: "abrt-harvest-vmcore - Converts VMCores to ABRT problems"
 ---
 
 abrt-harvest-vmcore - Converts VMCores to ABRT problems 
@@ -29,8 +30,7 @@ abrt-harvest-vmcore - Converts VMCores to ABRT problems
 
  /etc/abrt/plugins/vmcore.conf
 <dl>
-<dt>
-</dt><dd> Configuration file where user can enable copying or moving VMcore to ABRT problem directory</dd></dl>
+<dd> Configuration file where user can enable copying or moving VMcore to ABRT problem directory</dd></dl>
 
 <h2>SEE ALSO</h2>
 
@@ -43,5 +43,4 @@ abrt-harvest-vmcore - Converts VMCores to ABRT problems
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

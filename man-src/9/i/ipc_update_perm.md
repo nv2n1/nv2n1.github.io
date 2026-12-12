@@ -4,6 +4,7 @@ name: "ipc_update_perm"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ipc_update_perm/"
+description: "ipc_update_perm - update the permissions of an ipc object"
 ---
 
 ipc_update_perm - update the permissions of an ipc object
@@ -15,7 +16,7 @@ ipc_update_perm - update the permissions of an ipc object
 <h2>Arguments</h2>
 
 <i>in</i>
-<dl><dd></dd><dd>the permission given as input.</dd></dl>
+<dl><dd>the permission given as input.</dd></dl>
  
 
  <i>out</i>

@@ -22,26 +22,25 @@ description: "euare-useraddcert – Upload a signing certificate"
 <dd> user the signing certificate is for (default: current user)</dd></dl>
 <h3>optional arguments:</h3>
 <dl>
-<dt><code>-c</code> CERT_CONTENT, <code>&#8211;certificate-body</code> CERT_CONTENT</dt>
+<dt><code>-c</code> CERT_CONTENT, <code>--certificate-body</code> CERT_CONTENT</dt>
 <dd> PEM-encoded contents of the new certificate</dd>
-<dt><code>-f</code> FILE, <code>&#8211;certificate-file</code> FILE</dt>
+<dt><code>-f</code> FILE, <code>--certificate-file</code> FILE</dt>
 <dd> file containing the new certificate</dd>
-<dt><code>&#8211;as-account</code> ACCOUNT</dt>
+<dt><code>--as-account</code> ACCOUNT</dt>
 <dd> [Eucalyptus cloud admin only] run this command as the administrator of another account</dd>
-<dt><code>-U</code> URL, <code>&#8211;url</code> URL</dt>
+<dt><code>-U</code> URL, <code>--url</code> URL</dt>
 <dd> identity service endpoint URL</dd>
-<dt><code>&#8211;region</code> USER [at] REGION</dt>
+<dt><code>--region</code> USER [at] REGION</dt>
 <dd> region and/or user names to search when looking up config file data</dd>
-<dt> <code>-I</code> KEY_ID, <code>&#8211;access-key-id</code> KEY_ID</dt>
-<dt> <code>-S</code> KEY, <code>&#8211;secret-key</code> KEY</dt>
-<dt> <code>&#8211;security-token</code> TOKEN</dt>
-<dt><code>&#8211;debug</code></dt>
-<dd>
-</dd><dd>show debugging output</dd>
-<dt><code>&#8211;debugger</code></dt>
+<dt> <code>-I</code> KEY_ID, <code>--access-key-id</code> KEY_ID</dt>
+<dt> <code>-S</code> KEY, <code>--secret-key</code> KEY</dt>
+<dt> <code>--security-token</code> TOKEN</dt>
+<dt><code>--debug</code></dt>
+<dd>show debugging output</dd>
+<dt><code>--debugger</code></dt>
 <dd> launch interactive debugger on error</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show the program&#8217;s version and exit</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> show this help message and exit </dd>
 </dl>

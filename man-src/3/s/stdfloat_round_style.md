@@ -27,7 +27,7 @@ std::round_toward_infinity Rounding toward positive infinity<br/>
 std::round_toward_neg_infinity Rounding toward negative infinity </p>
 <h2>See also</h2>
 <p>round_style identifies the rounding style used by the type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code><br/>
 FE_DOWNWARD<br/>
 FE_TONEAREST floating-point rounding direction<br/>

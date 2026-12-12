@@ -37,7 +37,7 @@ description: "Linked List Traverse Functions – Functions that you can use to t
  {
  printf('%p, l-&gt;data);
  }</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::accounting.</p>
 <h3>EAPI <code>Evas_List</code>* evas_list_next (const <code>Evas_List</code> * list)</h3>
 <p>Get the next list node after the specified list node. </p>
@@ -56,7 +56,7 @@ description: "Linked List Traverse Functions – Functions that you can use to t
  {
  printf('%p, l-&gt;data);
  }</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::next. </p>
 <p> Referenced by evas_list_sort().</p>
 <h3>EAPI <code>Evas_List</code>* evas_list_prev (const <code>Evas_List</code> * list)</h3>
@@ -77,7 +77,7 @@ description: "Linked List Traverse Functions – Functions that you can use to t
  {
  printf('%p, l-&gt;data);
  }</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::prev. </p>
 <p> Referenced by evas_list_sort().</p>
 <h2>Author</h2>

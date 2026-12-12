@@ -5,6 +5,7 @@ name: "clipjoin"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-clipjoin/"
+description: "clipjoin - Remove superfluous spaces from the clipboard."
 ---
 
 clipjoin - Remove superfluous spaces from the clipboard. 

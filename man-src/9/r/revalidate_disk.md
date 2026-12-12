@@ -4,6 +4,7 @@ name: "revalidate_disk"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-revalidate_disk/"
+description: "revalidate_disk - wrapper for lower-level driver's revalidate_disk call-back"
 ---
 
 revalidate_disk - wrapper for lower-level driver's revalidate_disk call-back
@@ -15,7 +16,7 @@ revalidate_disk - wrapper for lower-level driver's revalidate_disk call-back
 <h2>Arguments</h2>
 
 <i>disk</i>
-<dl><dd></dd><dd>struct gendisk to be revalidated</dd></dl>
+<dl><dd>struct gendisk to be revalidated</dd></dl>
 
 <h2>Description</h2>
 

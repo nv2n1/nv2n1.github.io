@@ -5,6 +5,7 @@ name: "zbackup"
 section: "1"
 letter: "z"
 url: "/docs/linux/man/1-zbackup/"
+description: "zbackup is a globally-deduplicating backup tool, based on the ideas found in rsync ( http://rsync.samba.org/ ). Feed a large .tar into it, and it will store..."
 ---
 
 zbackup is a globally-deduplicating backup tool, based on the ideas found in rsync (<a rel="nofollow" HREF="http://rsync.samba.org/">http://rsync.samba.org/</a>). Feed a large .tar into it, and it will store duplicate regions of it only once, then compress and optionally encrypt the result. Feed another .tar file, and it will also re-use any data found in any previous backups. This way only new changes are stored, and as long as the files are not very different, the amount of storage required is very low. Any of the backup files stored previously can be read back in full at any time. The program is format-agnostic, so you can feed virtually any files to it (any types of archives, proprietary formats, even raw disk images -- but see Caveats (#caveats)). 
@@ -92,13 +93,12 @@ zbackup is a globally-deduplicating backup tool, based on the ideas found in rsy
 
  To build and install:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 cd zbackup
 cmake .
 make
 sudo make install
-#&nbsp;<wbr>or just run as ./zbackup
+#&nbsp;or just run as ./zbackup
 </pre></dd></dl>
  
 
@@ -106,8 +106,7 @@ sudo make install
 
  To use:
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 zbackup init-- non - encrypted &amp;nbsp;
 / my / backup / repo tar c &amp;nbsp;
 / my / precious / data | zbackup backup &amp;nbsp;
@@ -124,8 +123,7 @@ zbackup init-- non - encrypted &amp;nbsp;
 
  If encryption is wanted, create a file with your password:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 #&amp; nbsp; more secure to use an editor
 echo mypassword &amp;nbsp;
 &gt; &amp;nbsp;
@@ -138,16 +136,14 @@ echo mypassword &amp;nbsp;
 
  Then init the repo the following way:
 <dl>
-<dt>
-</dt><dd> <pre>
-zbackup init --password-file&nbsp;<wbr>~/.my_backup_password&nbsp;<wbr>/my/backup/repo
+<dd> <pre>
+zbackup init --password-file&nbsp;~/.my_backup_password&nbsp;/my/backup/repo
 </pre></dd></dl>
  
 
  And always pass the same argument afterwards:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 tar c &amp;nbsp;
 / my / precious / data | zbackup-- password - file &amp;nbsp;
 ~ /.my_backup_password backup &amp;nbsp;
@@ -232,8 +228,7 @@ tar c &amp;nbsp;
 
  The repository has the following directory structure:
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 / repo
         &amp;nbsp;
 &amp;nbsp;
@@ -311,7 +306,7 @@ info
 </dt><dd> info is a very important file which contains all global repository metadata, such as chunk and bundle sizes, and an encryption key encrypted with the user password. It is paramount not to lose it, so backing it up separately somewhere might be a good idea. On the other hand, if you absolutely don't trust your remote storage provider, you might consider not storing it with the rest of the data. It would then be impossible to decrypt it at all, even if your password gets known later.</dd></dl>
  
 
- The program does not have any facilities for sending your backup over the network. You can rsync the repo to another computer or use any kind of cloud storage capable of storing files. Since zbackup never modifies any existing files, the latter is especially easy -- just tell the upload tool you use not to upload any files which already exist on the remote side (e.g. with gsutil it's gsutil cp -R -n&nbsp;<wbr>/my/backup gs:/mybackup/). 
+ The program does not have any facilities for sending your backup over the network. You can rsync the repo to another computer or use any kind of cloud storage capable of storing files. Since zbackup never modifies any existing files, the latter is especially easy -- just tell the upload tool you use not to upload any files which already exist on the remote side (e.g. with gsutil it's gsutil cp -R -n&nbsp;/my/backup gs:/mybackup/). 
 
  To aid with creating backups, there's an utility called tartool included with zbackup. The idea is the following: one sprinkles empty files called .backup and .no-backup across the entire filesystem. Directories where .backup files are placed are marked for backing up. Similarly, directories with .no-backup files are marked not to be backed up. Additionally, it is possible to place .backup-XYZ in the same directory where XYZ is to mark XYZ for backing up, or place .no-backup-XYZ to mark it not to be backed up. Then tartool can be run with three arguments -- the root directory to start from (can be /), the output includes file, and the output excludes file. The tool traverses over the given directory noting the .backup* and .no-backup* files and creating include and exclude lists for the tar utility. The tar utility could then be run as tar c --files-from includes --exclude-from excludes to store all chosen data.
 

@@ -23,7 +23,7 @@ description: "gnutls_privkey_import_x509 – API function"
 <h2>DESCRIPTION</h2>
 <p> This function will import the given private key to the abstract <code>gnutls_privkey_t</code> structure. </p>
 <p> The <code>gnutls_x509_privkey_t</code> object must not be deallocated during the lifetime of this structure. </p>
-<p>&nbsp;<wbr><i>flags</i>&nbsp;<wbr>might be zero or one of&nbsp;<wbr><code>GNUTLS_PRIVKEY_IMPORT_AUTO_RELEASE</code> and <code>GNUTLS_PRIVKEY_IMPORT_COPY</code>.</p>
+<p>&nbsp;<i>flags</i>&nbsp;might be zero or one of&nbsp;<code>GNUTLS_PRIVKEY_IMPORT_AUTO_RELEASE</code> and <code>GNUTLS_PRIVKEY_IMPORT_COPY</code>.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise a negative error value.</p>
 <h2>SINCE</h2>

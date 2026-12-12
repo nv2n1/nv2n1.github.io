@@ -54,15 +54,15 @@ description: "nxtrc – a program to interact with LEGO NXT via BlueTooth"
 <p> On the NXT File names are of the form &quot;Name.Ext&quot; with max 15 characters for the Name and 3 for the Extension. When asking a listing with the <code>-l</code> command you can give a specific file name to see if it&#8217;s on the NXT and list its size, or a Pattern using widlcards. Due to the limitation of the NXT API patterns are limited to the form &quot;*.ext&quot;, &quot;Name.*&quot; or &quot;*.*&quot; this last one is the default and can be omitted. </p>
 <h2>EXAMPLES</h2>
 <p> scan for devices </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>nxtrc -s&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>00:10:20:30:40:50&nbsp;<wbr>&nbsp;<wbr>NXT1&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>00:01:01:02:03:04&nbsp;<wbr>&nbsp;<wbr>NXT2&nbsp;<wbr> </p>
+<p>&nbsp;$&nbsp;nxtrc -s&nbsp; </p>
+<p>&nbsp;&nbsp;00:10:20:30:40:50&nbsp;&nbsp;NXT1&nbsp; </p>
+<p>&nbsp;&nbsp;00:01:01:02:03:04&nbsp;&nbsp;NXT2&nbsp; </p>
 <p> set up Environment Variable for connection with NXT1 and ask for info </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>export BTADDR=00:10:20:30:40:50 </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>nxtrc -i </p>
+<p>&nbsp;$&nbsp;export BTADDR=00:10:20:30:40:50 </p>
+<p>&nbsp;$&nbsp;nxtrc -i </p>
 <p> load program Prog.rxe on NXT1 and run it </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>nxtrc -W Prog.rxe </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>nxtrc -p Prog.rxe </p>
+<p>&nbsp;$&nbsp;nxtrc -W Prog.rxe </p>
+<p>&nbsp;$&nbsp;nxtrc -p Prog.rxe </p>
 <h2>EXIT STATUS</h2>
 <p> <code>nxtrc</code> returns a zero exit status if it succeeds. Non zero is returned in case of failure.</p>
 <h2>AUTHOR</h2>

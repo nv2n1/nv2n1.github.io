@@ -4,6 +4,7 @@ name: "blk_execute_rq"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_execute_rq/"
+description: "blk_execute_rq - insert a request into queue for execution"
 ---
 
 blk_execute_rq - insert a request into queue for execution
@@ -15,7 +16,7 @@ blk_execute_rq - insert a request into queue for execution
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>queue to insert the request in</dd></dl>
+<dl><dd>queue to insert the request in</dd></dl>
  
 
  <i>bd_disk</i>

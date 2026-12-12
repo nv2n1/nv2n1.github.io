@@ -13,8 +13,7 @@ description: "ccwgroup_create_dev – create and register a ccw group device"
 <h2>Arguments</h2>
 <p><i>parent</i></p>
 <dl>
-<dd>
-</dd><dd>parent device for the new device</dd></dl>
+<dd>parent device for the new device</dd></dl>
 <p> <i>gdrv</i></p>
 <dl>
 <dd>driver for the new group device</dd></dl>

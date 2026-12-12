@@ -5,6 +5,7 @@ name: "nytprofcg"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nytprofcg/"
+description: "nytprofcg - Convert an NYTProf profile into Callgrind format"
 ---
 
 nytprofcg - Convert an NYTProf profile into Callgrind format 

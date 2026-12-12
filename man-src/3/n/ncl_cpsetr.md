@@ -4,6 +4,7 @@ name: "ncl_cpsetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpsetr/"
+description: "CPSETR - Sets the value of an internal parameter of type REAL or INTEGER."
 ---
 
 CPSETR - Sets the value of an internal parameter of type REAL or INTEGER. 

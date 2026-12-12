@@ -4,6 +4,7 @@ name: "stdistrstreamistrstream"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdistrstreamistrstream/"
+description: "std::istrstream::~istrstream - std::istrstream::~istrstream"
 ---
 
 std::istrstream::~istrstream - std::istrstream::~istrstream
@@ -38,4 +39,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;1.234
+&nbsp;&nbsp;1.234

@@ -54,19 +54,19 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;I_0(1.2345) = 1.41886<br/>
-&nbsp;<wbr>&nbsp;sum = 1<br/>
-&nbsp;<wbr>&nbsp;sum = 1.381<br/>
-&nbsp;<wbr>&nbsp;sum = 1.41729<br/>
-&nbsp;<wbr>&nbsp;sum = 1.41882<br/>
-&nbsp;<wbr>&nbsp;sum = 1.41886</p>
+<p>&nbsp;&nbsp;I_0(1.2345) = 1.41886<br/>
+&nbsp;&nbsp;sum = 1<br/>
+&nbsp;&nbsp;sum = 1.381<br/>
+&nbsp;&nbsp;sum = 1.41729<br/>
+&nbsp;&nbsp;sum = 1.41882<br/>
+&nbsp;&nbsp;sum = 1.41886</p>
 <h2>External links</h2>
 <p>Weisstein,_Eric_W._&quot;Modified_Bessel_Function_of_the_First_Kind.&quot; From MathWorld&#8211;A Wolfram Web Resource.</p>
 <h2>See also</h2>
 <p>cyl_bessel_j<br/>
 cyl_bessel_jf<br/>
 cyl_bessel_jl cylindrical Bessel functions (of the first kind)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i> </p>

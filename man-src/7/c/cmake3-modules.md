@@ -432,8 +432,7 @@ vc110, vc110sp1, vc110sp2, vc110sp3, vc110sp4</pre>
 <dt><code>LANGUAGE</code></dt>
 <dd>language for which the result will be used, i.e. C/CXX/Fortan/ASM</dd>
 <dt><code>MODE</code></dt>
-<dd>
-</dd><dt><code>EXIST</code></dt>
+<dt><code>EXIST</code></dt>
 <dd>only check for existence of the given package</dd>
 <dt><code>COMPILE</code></dt>
 <dd>print the flags needed for compiling an object file which uses the given package</dd>
@@ -805,8 +804,7 @@ cmake_pop_check_state()</pre>
 <dd>Default : OFF </dd>
 <p> If enabled (ON) multiple packages are generated. By default a single package containing files of all components is generated.</p>
 <dt><code>CPACK_DEBIAN_PACKAGE_NAME</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_NAME</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_NAME</code></dt>
 <dd>Set Package control field (variable is automatically transformed to lower case).</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -818,8 +816,7 @@ cmake_pop_check_state()</pre>
 <dd><code>CPACK_DEBIAN_PACKAGE_NAME</code> suffixed with -&lt;COMPONENT&gt; for component-based installations. </dd>
 <p> See <i><a rel="nofollow" href="https://www.debian.org/doc/debian-policy/ch-controlfields.html#s-f-Source">https://www.debian.org/doc/debian-policy/ch-controlfields.html#s-f-Source</a></i></p>
 <dt><code>CPACK_DEBIAN_FILE_NAME</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_FILE_NAME</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_FILE_NAME</code></dt>
 <dd>Package file name.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -844,16 +841,14 @@ cmake_pop_check_state()</pre>
 <dd>Default : 1 </dd>
 <p> This is the numbering of the DEB package itself, i.e. the version of the packaging and not the version of the content (see <code>CPACK_DEBIAN_PACKAGE_VERSION</code>). One may change the default value if the previous packaging was buggy and/or you want to put here a fancy Linux distro specific numbering.</p>
 <dt><code>CPACK_DEBIAN_PACKAGE_ARCHITECTURE</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_ARCHITECTURE</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_ARCHITECTURE</code></dt>
 <dd>The Debian package architecture</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
 <dt>&bull;</dt>
-<dd>Default : Output of <code>dpkg &#8211;print-architecture</code> (or <code>i386</code> if <code>dpkg</code> is not found)</dd>
+<dd>Default : Output of <code>dpkg --print-architecture</code> (or <code>i386</code> if <code>dpkg</code> is not found)</dd>
 <dt><code>CPACK_DEBIAN_PACKAGE_DEPENDS</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_DEPENDS</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_DEPENDS</code></dt>
 <dd>Sets the Debian dependencies of this package.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -879,8 +874,7 @@ cmake_pop_check_state()</pre>
 <dt>&bull;</dt>
 <dd>Default : <code>CPACK_PACKAGE_CONTACT</code></dd>
 <dt><code>CPACK_DEBIAN_PACKAGE_DESCRIPTION</code></dt>
-<dd>
-</dd><dt><code>CPACK_COMPONENT_&lt;COMPONENT&gt;_DESCRIPTION</code></dt>
+<dt><code>CPACK_COMPONENT_&lt;COMPONENT&gt;_DESCRIPTION</code></dt>
 <dd>The Debian package description</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -891,8 +885,7 @@ cmake_pop_check_state()</pre>
 <dt>&bull;</dt>
 <dd><code>CPACK_PACKAGE_DESCRIPTION_SUMMARY</code></dd>
 <dt><code>CPACK_DEBIAN_PACKAGE_SECTION</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_SECTION</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_SECTION</code></dt>
 <dd>Set Section control field e.g. admin, devel, doc, &#8230;</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -915,8 +908,7 @@ cmake_pop_check_state()</pre>
 <dt>&bull;</dt>
 <dd>gzip</dd>
 <dt><code>CPACK_DEBIAN_PACKAGE_PRIORITY</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_PRIORITY</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_PRIORITY</code></dt>
 <dd>Set Priority control field e.g. required, important, standard, optional, extra</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -931,8 +923,7 @@ cmake_pop_check_state()</pre>
 <dd>Default : &#8211; </dd>
 <p> <code>NOTE:</code> The content of this field is a simple URL without any surrounding characters such as &lt;&gt;.</p>
 <dt><code>CPACK_DEBIAN_PACKAGE_SHLIBDEPS</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_SHLIBDEPS</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_SHLIBDEPS</code></dt>
 <dd>May be set to ON in order to use <code>dpkg-shlibdeps</code> to generate better package dependency list.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -950,8 +941,7 @@ cmake_pop_check_state()</pre>
 <dt>&bull;</dt>
 <dd>Default : &#8211;</dd>
 <dt><code>CPACK_DEBIAN_PACKAGE_PREDEPENDS</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_PREDEPENDS</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_PREDEPENDS</code></dt>
 <dd>Sets the <i>Pre-Depends</i> field of the Debian package. Like <code>Depends</code>, except that it also forces <code>dpkg</code> to complete installation of the packages named before even starting the installation of the package which declares the pre-dependency.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -963,8 +953,7 @@ cmake_pop_check_state()</pre>
 <dd><code>CPACK_DEBIAN_PACKAGE_PREDEPENDS</code> for component-based installations. </dd>
 <p> See <i><a rel="nofollow" href="http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps">http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps</a></i></p>
 <dt><code>CPACK_DEBIAN_PACKAGE_ENHANCES</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_ENHANCES</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_ENHANCES</code></dt>
 <dd>Sets the <i>Enhances</i> field of the Debian package. Similar to <code>Suggests</code> but works in the opposite direction: declares that a package can enhance the functionality of another package.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -976,8 +965,7 @@ cmake_pop_check_state()</pre>
 <dd><code>CPACK_DEBIAN_PACKAGE_ENHANCES</code> for component-based installations. </dd>
 <p> See <i><a rel="nofollow" href="http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps">http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps</a></i></p>
 <dt><code>CPACK_DEBIAN_PACKAGE_BREAKS</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_BREAKS</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_BREAKS</code></dt>
 <dd>Sets the <i>Breaks</i> field of the Debian package. When a binary package (P) declares that it breaks other packages (B), <code>dpkg</code> will not allow the package (P) which declares <i>Breaks</i> be <code>unpacked</code> unless the packages that will be broken (B) are deconfigured first. As long as the package (P) is configured, the previously deconfigured packages (B) cannot be reconfigured again.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -989,8 +977,7 @@ cmake_pop_check_state()</pre>
 <dd><code>CPACK_DEBIAN_PACKAGE_BREAKS</code> for component-based installations. </dd>
 <p> See <i><a rel="nofollow" href="https://www.debian.org/doc/debian-policy/ch-relationships.html#s-breaks">https://www.debian.org/doc/debian-policy/ch-relationships.html#s-breaks</a></i></p>
 <dt><code>CPACK_DEBIAN_PACKAGE_CONFLICTS</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_CONFLICTS</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_CONFLICTS</code></dt>
 <dd>Sets the <i>Conflicts</i> field of the Debian package. When one binary package declares a conflict with another using a <i>Conflicts</i> field, <code>dpkg</code> will not allow them to be unpacked on the system at the same time.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1003,8 +990,7 @@ cmake_pop_check_state()</pre>
 <p> See <i><a rel="nofollow" href="https://www.debian.org/doc/debian-policy/ch-relationships.html#s-conflicts">https://www.debian.org/doc/debian-policy/ch-relationships.html#s-conflicts</a></i> </p>
 <p> <code>NOTE:</code> This is a stronger restriction than <code>Breaks</code>, which prevents the broken package from being configured while the breaking package is in the &quot;Unpacked&quot; state but allows both packages to be unpacked at the same time.</p>
 <dt><code>CPACK_DEBIAN_PACKAGE_PROVIDES</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_PROVIDES</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_PROVIDES</code></dt>
 <dd>Sets the <i>Provides</i> field of the Debian package. A virtual package is one which appears in the <i>Provides</i> control field of another package.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1016,8 +1002,7 @@ cmake_pop_check_state()</pre>
 <dd><code>CPACK_DEBIAN_PACKAGE_PROVIDES</code> for component-based installations. </dd>
 <p> See <i><a rel="nofollow" href="https://www.debian.org/doc/debian-policy/ch-relationships.html#s-virtual">https://www.debian.org/doc/debian-policy/ch-relationships.html#s-virtual</a></i></p>
 <dt><code>CPACK_DEBIAN_PACKAGE_REPLACES</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_REPLACES</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_REPLACES</code></dt>
 <dd>Sets the <i>Replaces</i> field of the Debian package. Packages can declare in their control file that they should overwrite files in certain other packages, or completely replace other packages.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1029,8 +1014,7 @@ cmake_pop_check_state()</pre>
 <dd><code>CPACK_DEBIAN_PACKAGE_REPLACES</code> for component-based installations. </dd>
 <p> See <i><a rel="nofollow" href="http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps">http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps</a></i></p>
 <dt><code>CPACK_DEBIAN_PACKAGE_RECOMMENDS</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_RECOMMENDS</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_RECOMMENDS</code></dt>
 <dd>Sets the <i>Recommends</i> field of the Debian package. Allows packages to declare a strong, but not absolute, dependency on other packages.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1042,8 +1026,7 @@ cmake_pop_check_state()</pre>
 <dd><code>CPACK_DEBIAN_PACKAGE_RECOMMENDS</code> for component-based installations. </dd>
 <p> See <i><a rel="nofollow" href="http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps">http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps</a></i></p>
 <dt><code>CPACK_DEBIAN_PACKAGE_SUGGESTS</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_SUGGESTS</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_SUGGESTS</code></dt>
 <dd>Sets the <i>Suggests</i> field of the Debian package. Allows packages to declare a suggested package install grouping.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1055,8 +1038,7 @@ cmake_pop_check_state()</pre>
 <dd><code>CPACK_DEBIAN_PACKAGE_SUGGESTS</code> for component-based installations. </dd>
 <p> See <i><a rel="nofollow" href="http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps">http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps</a></i></p>
 <dt><code>CPACK_DEBIAN_PACKAGE_GENERATE_SHLIBS</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
 <dt>&bull;</dt>
 <dd>Default : OFF </dd>
@@ -1071,8 +1053,7 @@ cmake_pop_check_state()</pre>
 <p> Defines compatibility policy for auto-generated shlibs control file. Possible values: &quot;=&quot;, &quot;&gt;=&quot; </p>
 <p> See <i><a rel="nofollow" href="https://www.debian.org/doc/debian-policy/ch-sharedlibs.html#s-sharedlibs-shlibdeps">https://www.debian.org/doc/debian-policy/ch-sharedlibs.html#s-sharedlibs-shlibdeps</a></i></p>
 <dt><code>CPACK_DEBIAN_PACKAGE_CONTROL_EXTRA</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_CONTROL_EXTRA</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_CONTROL_EXTRA</code></dt>
 <dd>This variable allow advanced user to add custom script to the control.tar.gz. Typical usage is for conffiles, postinst, postrm, prerm.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1083,8 +1064,7 @@ cmake_pop_check_state()</pre>
  &quot;${CMAKE_CURRENT_SOURCE_DIR/prerm;${CMAKE_CURRENT_SOURCE_DIR}/postrm&quot;)</pre>
 <p><code>NOTE:</code> The original permissions of the files will be used in the final package unless the variable <code>CPACK_DEBIAN_PACKAGE_CONTROL_STRICT_PERMISSION</code> is set. In particular, the scripts should have the proper executable flag prior to the generation of the package.</p>
 <dt><code>CPACK_DEBIAN_PACKAGE_CONTROL_STRICT_PERMISSION</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_CONTROL_STRICT_PERMISSION</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_CONTROL_STRICT_PERMISSION</code></dt>
 <dd>This variable indicates if the Debian policy on control files should be strictly followed.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1094,8 +1074,7 @@ cmake_pop_check_state()</pre>
 <pre>set(CPACK_DEBIAN_PACKAGE_CONTROL_STRICT_PERMISSION TRUE)</pre>
 <p><code>NOTE:</code> This overrides the permissions on the original files, following the rules set by Debian policy <i><a rel="nofollow" href="https://www.debian.org/doc/debian-policy/ch-files.html#s-permissions-owners">https://www.debian.org/doc/debian-policy/ch-files.html#s-permissions-owners</a></i></p>
 <dt><code>CPACK_DEBIAN_PACKAGE_SOURCE</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_SOURCE</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_SOURCE</code></dt>
 <dd>Sets the <code>Source</code> field of the binary Debian package. When the binary package name is not the same as the source package name (in particular when several components/binaries are generated from one source) the source from which the binary has been generated should be indicated with the field <code>Source</code>.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1420,30 +1399,26 @@ cpack_ifw_add_repository(myrepo
 <dd>Default : OFF </dd>
 <p> If enabled (ON) multiple packages are generated. By default a single package containing files of all components is generated.</p>
 <dt><code>CPACK_RPM_PACKAGE_SUMMARY</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_SUMMARY</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_SUMMARY</code></dt>
 <dd>The RPM package summary.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
 <dt>&bull;</dt>
 <dd>Default : <code>CPACK_PACKAGE_DESCRIPTION_SUMMARY</code></dd>
 <dt><code>CPACK_RPM_PACKAGE_NAME</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_NAME</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_NAME</code></dt>
 <dd>The RPM package name.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
 <dt>&bull;</dt>
 <dd>Default : <code>CPACK_PACKAGE_NAME</code></dd>
 <dt><code>CPACK_RPM_FILE_NAME</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_FILE_NAME</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_FILE_NAME</code></dt>
 <dd>Package file name.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
 <dt>&bull;</dt>
-<dd>
-</dd><dt><code>Default</code></dt>
+<dt><code>Default</code></dt>
 <dd><code>&lt;CPACK_PACKAGE_FILE_NAME&gt;[-&lt;component&gt;].rpm</code> with spaces replaced by &#8216;-&#8216; </dd>
 <p> This may be set to <code>RPM-DEFAULT</code> to allow rpmbuild tool to generate package file name by itself. Alternatively provided package file name must end with <code>.rpm</code> suffix. </p>
 <p> <code>NOTE:</code> By using user provided spec file, rpm macro extensions such as for generating debuginfo packages or by simply using multiple components more than one rpm file may be generated, either from a single spec file or from multiple spec files (each component execution produces it&#8217;s own spec file). In such cases duplicate file names may occur as a result of this variable setting or spec file content structure. Duplicate files get overwritten and it is up to the packager to set the variables in a manner that will prevent such errors.</p>
@@ -1454,8 +1429,7 @@ cpack_ifw_add_repository(myrepo
 <dt>&bull;</dt>
 <dd>Default : <code>CPACK_PACKAGE_VERSION</code></dd>
 <dt><code>CPACK_RPM_PACKAGE_ARCHITECTURE</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_ARCHITECTURE</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_ARCHITECTURE</code></dt>
 <dd>The RPM package architecture.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -1484,8 +1458,7 @@ cpack_ifw_add_repository(myrepo
 <dt>&bull;</dt>
 <dd>Default : &quot;unknown&quot;</dd>
 <dt><code>CPACK_RPM_PACKAGE_GROUP</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_GROUP</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_GROUP</code></dt>
 <dd>The RPM package group.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -1498,16 +1471,14 @@ cpack_ifw_add_repository(myrepo
 <dt>&bull;</dt>
 <dd>Default : CPACK_PACKAGE_VENDOR if set or &quot;unknown&quot;</dd>
 <dt><code>CPACK_RPM_PACKAGE_URL</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_URL</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_URL</code></dt>
 <dd>The projects URL.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
 <dt>&bull;</dt>
 <dd>Default : &#8211;</dd>
 <dt><code>CPACK_RPM_PACKAGE_DESCRIPTION</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_DESCRIPTION</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_DESCRIPTION</code></dt>
 <dd>RPM package description.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -1530,8 +1501,7 @@ cpack_ifw_add_repository(myrepo
 <dt>&bull;</dt>
 <dd>gzip</dd>
 <dt><code>CPACK_RPM_PACKAGE_AUTOREQ</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_AUTOREQ</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_AUTOREQ</code></dt>
 <dd>RPM spec autoreq field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1540,8 +1510,7 @@ cpack_ifw_add_repository(myrepo
 <p> May be used to enable (1, yes) or disable (0, no) automatic shared libraries dependency detection. Dependencies are added to requires list. </p>
 <p> <code>NOTE:</code> By default automatic dependency detection is enabled by rpm generator.</p>
 <dt><code>CPACK_RPM_PACKAGE_AUTOPROV</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_AUTOPROV</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_AUTOPROV</code></dt>
 <dd>RPM spec autoprov field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1550,8 +1519,7 @@ cpack_ifw_add_repository(myrepo
 <p> May be used to enable (1, yes) or disable (0, no) automatic listing of shared libraries that are provided by the package. Shared libraries are added to provides list. </p>
 <p> <code>NOTE:</code> By default automatic provides detection is enabled by rpm generator.</p>
 <dt><code>CPACK_RPM_PACKAGE_AUTOREQPROV</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_AUTOREQPROV</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_AUTOREQPROV</code></dt>
 <dd>RPM spec autoreqprov field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1560,8 +1528,7 @@ cpack_ifw_add_repository(myrepo
 <p> Variable enables/disables autoreq and autoprov at the same time. See <code>CPACK_RPM_PACKAGE_AUTOREQ</code> and <code>CPACK_RPM_PACKAGE_AUTOPROV</code> for more details. </p>
 <p> <code>NOTE:</code> By default automatic detection feature is enabled by rpm.</p>
 <dt><code>CPACK_RPM_PACKAGE_REQUIRES</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES</code></dt>
 <dd>RPM spec requires field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1572,8 +1539,7 @@ cpack_ifw_add_repository(myrepo
 <p>The required package list of an RPM file could be printed with: </p>
 <pre>rpm -qp --requires file.rpm</pre>
 <dt><code>CPACK_RPM_PACKAGE_CONFLICTS</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_CONFLICTS</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_CONFLICTS</code></dt>
 <dd>RPM spec conflicts field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1584,8 +1550,7 @@ cpack_ifw_add_repository(myrepo
 <p>The conflicting package list of an RPM file could be printed with: </p>
 <pre>rpm -qp --conflicts file.rpm</pre>
 <dt><code>CPACK_RPM_PACKAGE_REQUIRES_PRE</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES_PRE</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES_PRE</code></dt>
 <dd>RPM spec requires(pre) field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1594,8 +1559,7 @@ cpack_ifw_add_repository(myrepo
 <p> May be used to set RPM preinstall dependencies (requires(pre)). Note that you must enclose the complete requires string between quotes, for example: </p>
 <pre>set(CPACK_RPM_PACKAGE_REQUIRES_PRE &quot;shadow-utils, initscripts&quot;)</pre>
 <dt><code>CPACK_RPM_PACKAGE_REQUIRES_POST</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES_POST</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES_POST</code></dt>
 <dd>RPM spec requires(post) field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1604,8 +1568,7 @@ cpack_ifw_add_repository(myrepo
 <p> May be used to set RPM postinstall dependencies (requires(post)). Note that you must enclose the complete requires string between quotes, for example: </p>
 <pre>set(CPACK_RPM_PACKAGE_REQUIRES_POST &quot;shadow-utils, initscripts&quot;)</pre>
 <dt><code>CPACK_RPM_PACKAGE_REQUIRES_POSTUN</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES_POSTUN</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES_POSTUN</code></dt>
 <dd>RPM spec requires(postun) field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1614,8 +1577,7 @@ cpack_ifw_add_repository(myrepo
 <p> May be used to set RPM postuninstall dependencies (requires(postun)). Note that you must enclose the complete requires string between quotes, for example: </p>
 <pre>set(CPACK_RPM_PACKAGE_REQUIRES_POSTUN &quot;shadow-utils, initscripts&quot;)</pre>
 <dt><code>CPACK_RPM_PACKAGE_REQUIRES_PREUN</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES_PREUN</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES_PREUN</code></dt>
 <dd>RPM spec requires(preun) field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1624,8 +1586,7 @@ cpack_ifw_add_repository(myrepo
 <p> May be used to set RPM preuninstall dependencies (requires(preun)). Note that you must enclose the complete requires string between quotes, for example: </p>
 <pre>set(CPACK_RPM_PACKAGE_REQUIRES_PREUN &quot;shadow-utils, initscripts&quot;)</pre>
 <dt><code>CPACK_RPM_PACKAGE_SUGGESTS</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_SUGGESTS</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_SUGGESTS</code></dt>
 <dd>RPM spec suggest field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1633,8 +1594,7 @@ cpack_ifw_add_repository(myrepo
 <dd>Default : &#8211; </dd>
 <p> May be used to set weak RPM dependencies (suggests). Note that you must enclose the complete requires string between quotes.</p>
 <dt><code>CPACK_RPM_PACKAGE_PROVIDES</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_PROVIDES</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_PROVIDES</code></dt>
 <dd>RPM spec provides field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1643,8 +1603,7 @@ cpack_ifw_add_repository(myrepo
 <p> May be used to set RPM dependencies (provides). The provided package list of an RPM file could be printed with: </p>
 <pre>rpm -qp --provides file.rpm</pre>
 <dt><code>CPACK_RPM_PACKAGE_OBSOLETES</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_OBSOLETES</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_OBSOLETES</code></dt>
 <dd>RPM spec obsoletes field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1685,8 +1644,7 @@ cpack_ifw_add_repository(myrepo
 <p> May be set when invoking cpack in order to trace debug information during CPack RPM run. For example you may launch CPack like this: </p>
 <pre>cpack -D CPACK_RPM_PACKAGE_DEBUG=1 -G RPM</pre>
 <dt><code>CPACK_RPM_USER_BINARY_SPECFILE</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;componentName&gt;_USER_BINARY_SPECFILE</code></dt>
+<dt><code>CPACK_RPM_&lt;componentName&gt;_USER_BINARY_SPECFILE</code></dt>
 <dd>A user provided spec file.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1703,8 +1661,7 @@ cpack_ifw_add_repository(myrepo
 <pre>cpack -D CPACK_RPM_GENERATE_USER_BINARY_SPECFILE_TEMPLATE=1 -G RPM</pre>
 <p>The user may then use this file in order to hand-craft is own binary spec file which may be used with <code>CPACK_RPM_USER_BINARY_SPECFILE</code>.</p>
 <dt><code>CPACK_RPM_PRE_INSTALL_SCRIPT_FILE</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_PRE_UNINSTALL_SCRIPT_FILE</code></dt>
+<dt><code>CPACK_RPM_PRE_UNINSTALL_SCRIPT_FILE</code></dt>
 <dd>Path to file containing pre (un)install script.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1713,8 +1670,7 @@ cpack_ifw_add_repository(myrepo
 <p> May be used to embed a pre (un)installation script in the spec file. The referred script file (or both) will be read and directly put after the <code>%pre</code> or <code>%preun</code> section If <code>CPACK_RPM_PACKAGE_COMPONENT</code> is set to ON the (un)install script for each component can be overridden with <code>CPACK_RPM_&lt;COMPONENT&gt;_PRE_INSTALL_SCRIPT_FILE</code> and <code>CPACK_RPM_&lt;COMPONENT&gt;_PRE_UNINSTALL_SCRIPT_FILE</code>. One may verify which scriptlet has been included with: </p>
 <pre>rpm -qp --scripts package.rpm</pre>
 <dt><code>CPACK_RPM_POST_INSTALL_SCRIPT_FILE</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_POST_UNINSTALL_SCRIPT_FILE</code></dt>
+<dt><code>CPACK_RPM_POST_UNINSTALL_SCRIPT_FILE</code></dt>
 <dd>Path to file containing post (un)install script.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1723,10 +1679,8 @@ cpack_ifw_add_repository(myrepo
 <p> May be used to embed a post (un)installation script in the spec file. The referred script file (or both) will be read and directly put after the <code>%post</code> or <code>%postun</code> section. If <code>CPACK_RPM_PACKAGE_COMPONENT</code> is set to ON the (un)install script for each component can be overridden with <code>CPACK_RPM_&lt;COMPONENT&gt;_POST_INSTALL_SCRIPT_FILE</code> and <code>CPACK_RPM_&lt;COMPONENT&gt;_POST_UNINSTALL_SCRIPT_FILE</code>. One may verify which scriptlet has been included with: </p>
 <pre>rpm -qp --scripts package.rpm</pre>
 <dt><code>CPACK_RPM_USER_FILELIST</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;COMPONENT&gt;_USER_FILELIST</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>CPACK_RPM_&lt;COMPONENT&gt;_USER_FILELIST</code></dt>
+<dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
 <dt>&bull;</dt>
 <dd>Default : &#8211; </dd>
@@ -1767,19 +1721,16 @@ cpack_ifw_add_repository(myrepo
 <dd>Default : CPACK_PACKAGING_INSTALL_PREFIX </dd>
 <p> May be used to set per component <code>CPACK_PACKAGING_INSTALL_PREFIX</code> for relocatable RPM packages.</p>
 <dt><code>CPACK_RPM_NO_INSTALL_PREFIX_RELOCATION</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_NO_&lt;COMPONENT&gt;_INSTALL_PREFIX_RELOCATION</code></dt>
+<dt><code>CPACK_RPM_NO_&lt;COMPONENT&gt;_INSTALL_PREFIX_RELOCATION</code></dt>
 <dd>Removal of default install prefix from relocation paths list.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
 <dt>&bull;</dt>
-<dd>
-</dd><dt><code>Default</code></dt>
+<dt><code>Default</code></dt>
 <dd>CPACK_PACKAGING_INSTALL_PREFIX or CPACK_RPM_&lt;COMPONENT&gt;_PACKAGE_PREFIX are treated as one of relocation paths </dd>
 <p> May be used to remove CPACK_PACKAGING_INSTALL_PREFIX and CPACK_RPM_&lt;COMPONENT&gt;_PACKAGE_PREFIX from relocatable RPM prefix paths.</p>
 <dt><code>CPACK_RPM_ADDITIONAL_MAN_DIRS</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
 <dt>&bull;</dt>
 <dd>Default : &#8211; </dd>
@@ -1808,8 +1759,7 @@ cpack_ifw_add_repository(myrepo
 <dt>&bull;</dt>
 <dd>/usr/lib/.*/man/man.*</dd>
 <dt><code>CPACK_RPM_DEFAULT_USER</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;compName&gt;_DEFAULT_USER</code></dt>
+<dt><code>CPACK_RPM_&lt;compName&gt;_DEFAULT_USER</code></dt>
 <dd>default user ownership of RPM content</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1817,8 +1767,7 @@ cpack_ifw_add_repository(myrepo
 <dd>Default : root </dd>
 <p> Value should be user name and not UID. Note that &lt;compName&gt; must be in upper-case.</p>
 <dt><code>CPACK_RPM_DEFAULT_GROUP</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;compName&gt;_DEFAULT_GROUP</code></dt>
+<dt><code>CPACK_RPM_&lt;compName&gt;_DEFAULT_GROUP</code></dt>
 <dd>default group ownership of RPM content</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1826,8 +1775,7 @@ cpack_ifw_add_repository(myrepo
 <dd>Default : root </dd>
 <p> Value should be group name and not GID. Note that &lt;compName&gt; must be in upper-case.</p>
 <dt><code>CPACK_RPM_DEFAULT_FILE_PERMISSIONS</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;compName&gt;_DEFAULT_FILE_PERMISSIONS</code></dt>
+<dt><code>CPACK_RPM_&lt;compName&gt;_DEFAULT_FILE_PERMISSIONS</code></dt>
 <dd>default permissions used for packaged files</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1854,8 +1802,7 @@ cpack_ifw_add_repository(myrepo
 <dd>WORLD_EXECUTE </dd>
 <p> Note that &lt;compName&gt; must be in upper-case.</p>
 <dt><code>CPACK_RPM_DEFAULT_DIR_PERMISSIONS</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;compName&gt;_DEFAULT_DIR_PERMISSIONS</code></dt>
+<dt><code>CPACK_RPM_&lt;compName&gt;_DEFAULT_DIR_PERMISSIONS</code></dt>
 <dd>default permissions used for packaged directories</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -2257,14 +2204,10 @@ ExternalData_Add_Target(MyData)</pre>
 <dt><code>ExternalData_OBJECT_STORES</code></dt>
 <dd>The <code>ExternalData_OBJECT_STORES</code> variable may be set to a list of local directories that store objects using the layout <code>&lt;dir&gt;/%(algo)/%(hash)</code>. These directories will be searched first for a needed object. If the object is not available in any store then it will be fetched remotely using the URL templates and added to the first local store listed. If no stores are specified the default is a location inside the build tree.</dd>
 <dt><code>ExternalData_SERIES_PARSE</code></dt>
-<dd>
-</dd><dt><code>ExternalData_SERIES_PARSE_PREFIX</code></dt>
-<dd>
-</dd><dt><code>ExternalData_SERIES_PARSE_NUMBER</code></dt>
-<dd>
-</dd><dt><code>ExternalData_SERIES_PARSE_SUFFIX</code></dt>
-<dd>
-</dd><dt><code>ExternalData_SERIES_MATCH</code></dt>
+<dt><code>ExternalData_SERIES_PARSE_PREFIX</code></dt>
+<dt><code>ExternalData_SERIES_PARSE_NUMBER</code></dt>
+<dt><code>ExternalData_SERIES_PARSE_SUFFIX</code></dt>
+<dt><code>ExternalData_SERIES_MATCH</code></dt>
 <dd>See <i>Referencing File Series</i>.</dd>
 <dt><code>ExternalData_SOURCE_ROOT</code></dt>
 <dd>The <code>ExternalData_SOURCE_ROOT</code> variable may be set to the highest source directory containing any path named by a <code>DATA{}</code> reference. The default is <code>CMAKE_SOURCE_DIR</code>. <code>ExternalData_SOURCE_ROOT</code> and <code>CMAKE_SOURCE_DIR</code> must refer to directories within a single source distribution (e.g. they come together in one tarball).</dd>
@@ -2371,7 +2314,7 @@ SHA512 .sha512 US Secure Hash Algorithms, RFC 4634</pre>
 <dt><code>GIT_SUBMODULES &lt;module&gt;&#8230;</code></dt>
 <dd>Git submodules that shall be updated, all if empty</dd>
 <dt><code>GIT_SHALLOW 1</code></dt>
-<dd>Tell Git to clone with <code>&#8211;depth 1</code>. Use when <code>GIT_TAG</code> is not specified or when it names a branch in order to download only the tip of the branch without the rest of its history.</dd>
+<dd>Tell Git to clone with <code>--depth 1</code>. Use when <code>GIT_TAG</code> is not specified or when it names a branch in order to download only the tip of the branch without the rest of its history.</dd>
 <dt><code>HG_REPOSITORY &lt;url&gt;</code></dt>
 <dd>URL of mercurial repo</dd>
 <dt><code>HG_TAG &lt;tag&gt;</code></dt>
@@ -4348,7 +4291,7 @@ LUA_VERSION_PATCH - the patch version of Lua</pre>
 <dl>
 <dt><code>Symbol clash in a MEX target</code></dt>
 <dd>By default, every symbols inside a MEX file defined with the command <code>matlab_add_mex()</code> have hidden visibility, except for the entry point. This is the default behaviour of the MEX compiler, which lowers the risk of symbol collision between the libraries shipped with Matlab, and the libraries to which the MEX file is linking to. This is also the default on Windows platforms. </dd>
-<p> However, this is not sufficient in certain case, where for instance your MEX file is linking against libraries that are already loaded by Matlab, even if those libraries have different SONAMES. A possible solution is to hide the symbols of the libraries to which the MEX target is linking to. This can be achieved in GNU GCC compilers with the linker option <code>-Wl,&#8211;exclude-libs,ALL</code>.</p>
+<p> However, this is not sufficient in certain case, where for instance your MEX file is linking against libraries that are already loaded by Matlab, even if those libraries have different SONAMES. A possible solution is to hide the symbols of the libraries to which the MEX target is linking to. This can be achieved in GNU GCC compilers with the linker option <code>-Wl,--exclude-libs,ALL</code>.</p>
 <dt><code>Tests using GPU resources</code></dt>
 <dd>in case your MEX file is using the GPU and in order to be able to run unit tests on this MEX file, the GPU resources should be properly released by Matlab. A possible solution is to make Matlab aware of the use of the GPU resources in the session, which can be performed by a command such as <code>D = gpuDevice()</code> at the beginning of the test script (or via a fixture).</dd></dl>
 <h3>Reference</h3>
@@ -4589,10 +4532,8 @@ OPENMP_FOUND - true if openmp is detected</pre>
 <dt><code>&lt;MODULE&gt;_DIR</code></dt>
 <dd>(where MODULE is of the form &quot;OSGVOLUME&quot; and there is a FindosgVolume.cmake file)</dd>
 <dt><code>OSG_DIR</code></dt>
-<dd>
-</dd><dt><code>OSGDIR</code></dt>
-<dd>
-</dd><dt><code>OSG_ROOT</code></dt>
+<dt><code>OSGDIR</code></dt>
+<dt><code>OSG_ROOT</code></dt>
 <dd>[CMake 2.8.10]: The CMake variable OSG_DIR can now be used as well to influence detection, instead of needing to specify an environment variable. </dd>
 <p> This module defines the following output variables: </p>
 <pre>OPENSCENEGRAPH_FOUND - Was the OSG and all of the specified components found?</pre>
@@ -4891,7 +4832,7 @@ PIKE_EXECUTABLE = full path to the pike binary</pre>
 PKG_CONFIG_EXECUTABLE ... pathname of the pkg-config program
 PKG_CONFIG_VERSION_STRING ... the version of the pkg-config program found
  (since CMake 2.8.8)</pre>
-<p>For the following variables two sets of values exist; first one is the common one and has the given PREFIX. The second set contains flags which are given out when <code>pkg-config</code> was called with the <code>&#8211;static</code> option. </p>
+<p>For the following variables two sets of values exist; first one is the common one and has the given PREFIX. The second set contains flags which are given out when <code>pkg-config</code> was called with the <code>--static</code> option. </p>
 <pre>&lt;XPREFIX&gt;_FOUND ... set to 1 if module(s) exist
 &lt;XPREFIX&gt;_LIBRARIES ... only the libraries (w/o the '-l')
 &lt;XPREFIX&gt;_LIBRARY_DIRS ... the paths of the libraries (w/o the '-L')

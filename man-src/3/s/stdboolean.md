@@ -4,6 +4,7 @@ name: "stdboolean"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdboolean/"
+description: "std::Boolean - std::Boolean"
 ---
 
 std::Boolean - std::Boolean

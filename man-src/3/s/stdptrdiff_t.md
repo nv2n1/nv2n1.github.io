@@ -4,6 +4,7 @@ name: "stdptrdiff_t"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdptrdiff_t/"
+description: "std::ptrdiff_t - std::ptrdiff_t"
 ---
 
 std::ptrdiff_t - std::ptrdiff_t

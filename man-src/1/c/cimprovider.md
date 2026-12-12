@@ -16,8 +16,8 @@ description: "cimprovider – disable, enable, remove , group, list or display s
 <p> <code>cimprovider</code> <code>-g</code> group <code>-m</code> module </p>
 <p> <code>cimprovider</code> <code>-l</code> [ <code>-s</code> | <code>-f</code> | <code>-m</code> module ] </p>
 <p> <code>cimprovider</code> <code>-h</code> </p>
-<p> <code>cimprovider</code> <code>&#8211;help</code> </p>
-<p> <code>cimprovider</code> <code>&#8211;version</code> </p>
+<p> <code>cimprovider</code> <code>--help</code> </p>
+<p> <code>cimprovider</code> <code>--version</code> </p>
 <h3>Remarks</h3>
 <p> The <code>-l</code> option for this command can be executed by any user(s). All other options require superuser permissions. </p>
 <p> This command disables, enables, or removes one CIM provider module or CIM provider at a time.</p>
@@ -50,7 +50,7 @@ description: "cimprovider – disable, enable, remove , group, list or display s
 <dd> Disables the specified CIM provider <i>R module . </i> If user(s) try to disable a module that is already disabled, an error message is returned and no action is taken.</dd>
 <dt><code>-e</code></dt>
 <dd> Enables the specified CIM provider <i>R module . </i> If user(s) try to enable a module that is already enabled or try to enable a module that is disabling, an error message is returned and no action is taken.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display command usage information.</dd>
 <dt><code>-l </code></dt>
 <dd> Displays all the registered provider modules.</dd>
@@ -66,7 +66,7 @@ description: "cimprovider – disable, enable, remove , group, list or display s
 <dd> Displays the status of provider modules.</dd>
 <dt><code>-f</code></dt>
 <dd> Displays the full status of provider modules with group name.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display CIM Server version number.</dd></dl>
 </dl>
 <h2>EXIT STATUS</h2>
@@ -83,39 +83,30 @@ description: "cimprovider – disable, enable, remove , group, list or display s
 <h2>EXAMPLES</h2>
 <p> Disable provider module &quot;OperatingSystemProvider&quot; and all of its contained providers (placing them in a stopped state).</p>
 <dl>
-<dt>
-</dt><dd> <code>cimprovider -d -m OperatingSystemProvider</code></dd></dl>
+<dd> <code>cimprovider -d -m OperatingSystemProvider</code></dd></dl>
 <p> Enable provider module &quot;OperatingSystemProvider&quot; and all of its contained providers (placing them in an OK state).</p>
 <dl>
-<dt>
-</dt><dd> <code>cimprovider -e -m OperatingSystemProvider</code></dd></dl>
+<dd> <code>cimprovider -e -m OperatingSystemProvider</code></dd></dl>
 <p> Remove (un-register) the &quot;OperatingSystemProvider&quot; provider module and all of its contained providers.</p>
 <dl>
-<dt>
-</dt><dd> <code>cimprovider -r -m OperatingSystemProvider</code></dd></dl>
+<dd> <code>cimprovider -r -m OperatingSystemProvider</code></dd></dl>
 <p> Remove (un-register) the &quot;PG_OperatingSystemProvider&quot; provider that is contained in the &quot;OperatingSystemProvider&quot; provider module.</p>
 <dl>
-<dt>
-</dt><dd> <code>cimprovider -r -m OperatingSystemProvider -p PG_OperatingSystemProvider</code></dd></dl>
+<dd> <code>cimprovider -r -m OperatingSystemProvider -p PG_OperatingSystemProvider</code></dd></dl>
 <p> List the registered provider modules.</p>
 <dl>
-<dt>
-</dt><dd> <code>cimprovider -l</code></dd></dl>
+<dd> <code>cimprovider -l</code></dd></dl>
 <p> List the registered provider modules and their status (such as OK, Stopping, Stopped).</p>
 <dl>
-<dt>
-</dt><dd> <code>cimprovider -l -s</code></dd></dl>
+<dd> <code>cimprovider -l -s</code></dd></dl>
 <p> List the registered providers which are contained in the &quot;OperatingSystemProvider&quot; provider module.</p>
 <dl>
-<dt>
-</dt><dd> <code>cimprovider -l -m OperatingSystemProvider</code></dd></dl>
+<dd> <code>cimprovider -l -m OperatingSystemProvider</code></dd></dl>
 <p> Set the group name of the &quot;OperatingSystemProvider&quot; provider module to &quot;CIMServer&quot;.</p>
 <dl>
-<dt>
-</dt><dd> <code>cimprovider -g CIMServer -m OperatingSystemProvider</code></dd></dl>
+<dd> <code>cimprovider -g CIMServer -m OperatingSystemProvider</code></dd></dl>
 <p> Remove &quot;OperatingSystemProvider&quot; provider module from grouping.</p>
 <dl>
-<dt>
-</dt><dd> <code>cimprovider -g -m OperatingSystemProvider</code></dd></dl>
+<dd> <code>cimprovider -g -m OperatingSystemProvider</code></dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-cimmof/">cimmof</a>(1), cimserver(1). </p>

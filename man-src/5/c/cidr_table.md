@@ -24,14 +24,12 @@ description: "cidr_table – format of Postfix CIDR tables"
 <dd>When a search string does not match the specified <i>pattern</i>, use the specified <i>result</i> value. The <i>pattern</i> must be in <i>network/prefix</i> or <i>network_address</i> form (see ADDRESS PATTERN SYNTAX below). </dd>
 <p> This feature is available in Postfix 3.2 and later.</p>
 <dt><code>if </code><i>pattern</i></dt>
-<dd>
-</dd><dt><code>endif</code></dt>
+<dt><code>endif</code></dt>
 <dd>When a search string matches the specified <i>pattern</i>, match that search string against the patterns between <code>if</code> and <code>endif</code>. The <i>pattern</i> must be in <i>network/prefix</i> or <i>network_address</i> form (see ADDRESS PATTERN SYNTAX below). The <code>if</code>..<code>endif</code> can nest. </dd>
 <p> Note: do not prepend whitespace to text between <code>if</code>..<code>endif</code>. </p>
 <p> This feature is available in Postfix 3.2 and later.</p>
 <dt><code>if !</code><i>pattern</i></dt>
-<dd>
-</dd><dt><code>endif</code></dt>
+<dt><code>endif</code></dt>
 <dd>When a search string does not match the specified <i>pattern</i>, match that search string against the patterns between <code>if</code> and <code>endif</code>. The <i>pattern</i> must be in <i>network/prefix</i> or <i>network_address</i> form (see ADDRESS PATTERN SYNTAX below). The <code>if</code>..<code>endif</code> can nest. </dd>
 <p> Note: do not prepend whitespace to text between <code>if</code>..<code>endif</code>. </p>
 <p> This feature is available in Postfix 3.2 and later.</p>

@@ -4,6 +4,7 @@ name: "rpc_switch_client_transport"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_switch_client_transport/"
+description: "rpc_switch_client_transport -"
 ---
 
 rpc_switch_client_transport -
@@ -15,7 +16,7 @@ rpc_switch_client_transport -
 <h2>Arguments</h2>
 
 <i>clnt</i>
-<dl><dd></dd><dd>pointer to a struct rpc_clnt</dd></dl>
+<dl><dd>pointer to a struct rpc_clnt</dd></dl>
  
 
  <i>args</i>

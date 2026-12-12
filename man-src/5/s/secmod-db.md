@@ -4,6 +4,7 @@ name: "secmod-db"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-secmod-db/"
+description: "secmod.db - Legacy NSS security modules database"
 ---
 
 secmod.db - Legacy NSS security modules database

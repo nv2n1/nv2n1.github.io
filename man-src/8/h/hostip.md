@@ -16,14 +16,14 @@ description: "hostip – Resolve a host name to an IP address"
 <h2>Options</h2>
 <dl>
 <dt>&bull;</dt>
-<dd><code>-6</code>, <code>&#8211;ipv6</code>: ask for AAAA records.</dd>
+<dd><code>-6</code>, <code>--ipv6</code>: ask for AAAA records.</dd>
 <dt>&bull;</dt>
-<dd><code>-h</code>, <code>&#8211;help</code>: show usage.</dd>
+<dd><code>-h</code>, <code>--help</code>: show usage.</dd>
 <dt>&bull;</dt>
-<dd><code>-r</code>, <code>&#8211;resolver-address=&lt;ip&gt;[:port]</code>: the resolver IP address (default: 8.8.8.8, Google DNS).</dd>
+<dd><code>-r</code>, <code>--resolver-address=&lt;ip&gt;[:port]</code>: the resolver IP address (default: 8.8.8.8, Google DNS).</dd>
 <dt>&bull;</dt>
-<dd><code>-V</code>, <code>&#8211;version</code>: show version number.</dd>
-<dd></dd></dl>
+<dd><code>-V</code>, <code>--version</code>: show version number.</dd>
+</dl>
 <h2>Simple Usage Example</h2>
 <pre>$ hostip <a rel="nofollow" href="http://www.example.com">www.example.com</a></pre>
 <h2>Advanced Usage Example</h2>

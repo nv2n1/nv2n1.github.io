@@ -11,12 +11,11 @@ description: "XkbAllocDeviceInfo – Obtain an XkbDeviceInfoRec structure"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>XkbDeviceInfoPtr XkbAllocDeviceInfo</code> <code>(unsigned int </code><i>device_spec</i><code>,</code> <code>unsigned int </code><i>n_buttons</i><code>,</code> <code>unsigned int </code><i>sz_leds</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; device_spec</i></dt>
-<dd>
-</dd><dd>device ID with which structure will be used</dd>
+<dd>device ID with which structure will be used</dd>
 <dt><i>&#8211; n_buttons</i></dt>
 <dd>number of button actions to allocate space for</dd>
 <dt><i>&#8211; sz_leds</i></dt>

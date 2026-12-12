@@ -16,8 +16,7 @@ description: "smtpctl, mailq – control the Simple Mail Transfer Protocol daemo
 <p> The <code>mailq</code> command is provided for compatibility with other MTAs and is simply a shortcut for <code>show</code> queue. </p>
 <p> The following commands are available:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>discover</code> <i>envelope-id</i> | message-id</dt>
 <dd>Schedule a single envelope, or all envelopes with the same message ID that were manually moved to the queue.</dd>
 <dt><code>encrypt</code> [<i>string</i>]</dt>
@@ -31,8 +30,7 @@ description: "smtpctl, mailq – control the Simple Mail Transfer Protocol daemo
 <dt><code>monitor</code></dt>
 <dd>Display updates of some <code><a href="/docs/linux/man/8-smtpd/">smtpd</a></code>(8) internal counters in one second intervals. Each line reports the increment of all counters since the last update, except for some counters which are always absolute values. The first line reports the current value of each counter. The fields are:</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Current number of active SMTP clients (absolute value).</dd>
 <dt>&bull;</dt>
@@ -74,8 +72,7 @@ description: "smtpctl, mailq – control the Simple Mail Transfer Protocol daemo
 <dt><code>profile</code> <i>subsystem</i></dt>
 <dd>Enables real-time profiling of <i>subsystem</i>. Supported subsystems are:</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>queue, to profile cost of queue IO</dd>
 <dt>&bull;</dt>
@@ -109,8 +106,7 @@ description: "smtpctl, mailq – control the Simple Mail Transfer Protocol daemo
 <dt><code>show</code> hoststats</dt>
 <dd>Display status of last delivery for domains that have been active in the last 4 hours. It consists of the following fields, separated by a &quot;|&quot;:</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Domain.</dd>
 <dt>&bull;</dt>
@@ -124,8 +120,7 @@ description: "smtpctl, mailq – control the Simple Mail Transfer Protocol daemo
 <dt><code>show</code> queue</dt>
 <dd>Display information concerning envelopes that are currently in the queue. Each line of output describes a single envelope. It consists of the following fields, separated by a &quot;|&quot;:</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Envelope ID.</dd>
 <dt>&bull;</dt>
@@ -161,8 +156,7 @@ description: "smtpctl, mailq – control the Simple Mail Transfer Protocol daemo
 <dt><code>show</code> routes</dt>
 <dd>Display status of routes currently known by <code><a href="/docs/linux/man/8-smtpd/">smtpd</a></code>(8). Each line consists of a route number, a source address, a destination address, a set of flags, the number of connections on this route, the current penalty level which determines the amount of time the route is disabled if an error occurs, and the delay before it gets reactivated. The following flags are defined:</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>D</dt>
 <dd>The route is currently disabled.</dd>
 <dt>N</dt>
@@ -180,8 +174,7 @@ description: "smtpctl, mailq – control the Simple Mail Transfer Protocol daemo
 <dt><code>trace</code> <i>subsystem</i></dt>
 <dd>Enables real-time tracing of <i>subsystem</i>. Supported subsystems are:</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>imsg</dd>
 <dt>&bull;</dt>
@@ -223,8 +216,7 @@ description: "smtpctl, mailq – control the Simple Mail Transfer Protocol daemo
 <p> A command which specifies a <i>message-id</i> applies to all recipients of a message; a command which specifies an <i>envelope-id</i> applies to a specific recipient of a message.</p>
 <h2>Files</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>/var/run/smtpd.sock</code></dt>
 <dd>Ux -domain socket used for communication with <code><a href="/docs/linux/man/8-smtpd/">smtpd</a></code>(8).</dd></dl>
 </dl>

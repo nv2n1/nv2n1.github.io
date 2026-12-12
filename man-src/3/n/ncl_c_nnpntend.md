@@ -4,6 +4,7 @@ name: "ncl_c_nnpntend"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_nnpntend/"
+description: "c_nnpntend - exit single point mode"
 ---
 
 c_nnpntend - exit single point mode 

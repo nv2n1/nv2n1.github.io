@@ -4,6 +4,7 @@ name: "stdexperimentalrangesmergeable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesmergeable/"
+description: "std::experimental::ranges::Mergeable - std::experimental::ranges::Mergeable"
 ---
 
 std::experimental::ranges::Mergeable - std::experimental::ranges::Mergeable

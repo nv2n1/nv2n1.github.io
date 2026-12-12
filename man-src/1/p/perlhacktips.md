@@ -771,13 +771,13 @@ long pony = *(long *)p; /* BAD */</p>
 <p> The C API for the backtrace is as follows: </p>
 <dl>
 <dt>get_c_backtrace</dt>
-<dd>  </dd>
+
 <dt>free_c_backtrace</dt>
-<dd>  </dd>
+
 <dt>get_c_backtrace_dump</dt>
-<dd>  </dd>
+
 <dt>dump_c_backtrace</dt>
-<dd>  </dd></dl>
+</dl>
 <h3>Poison</h3>
 <p> If you see in a debugger a memory area mysteriously full of 0xABABABAB or 0xEFEFEFEF, you may be seeing the effect of the <code>Poison()</code> macros, see perlclib.  </p>
 <h3>Read-only optrees</h3>

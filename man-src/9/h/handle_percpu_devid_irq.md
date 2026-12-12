@@ -13,8 +13,7 @@ description: "handle_percpu_devid_irq – Per CPU local irq handler with per cpu
 <h2>Arguments</h2>
 <p><i>desc</i></p>
 <dl>
-<dd>
-</dd><dd>the interrupt description structure for this irq</dd></dl>
+<dd>the interrupt description structure for this irq</dd></dl>
 <h2>Description</h2>
 <p>Per CPU interrupts on SMP machines without locking requirements. Same as <code>handle_percpu_irq</code> above but with the following extras: </p>
 <p> action-&gt;percpu_dev_id is a pointer to percpu variables which contain the real device id for the cpu on which this handler is called</p>

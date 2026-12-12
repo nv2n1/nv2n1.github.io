@@ -12,9 +12,8 @@ description: "memcached_delete – libmemcached Documentation"
 <h2>SYNOPSIS</h2>
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
-<dt><code>memcached_return_t memcached_delete(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, time_t<i>&nbsp;<wbr>expiration</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_delete_by_key(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*group_key</i>, size_t<i>&nbsp;<wbr>group_key_length</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, time_t<i>&nbsp;<wbr>expiration</i>)</dt>
+<dt><code>memcached_return_t memcached_delete(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, time_t<i>&nbsp;expiration</i>)</dt>
+<dt><code>memcached_return_t memcached_delete_by_key(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*group_key</i>, size_t<i>&nbsp;group_key_length</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, time_t<i>&nbsp;expiration</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

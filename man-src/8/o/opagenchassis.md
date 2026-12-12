@@ -4,6 +4,7 @@ name: "opagenchassis"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-opagenchassis/"
+description: "opagenchassis Generates a list of IPv4, IPv6, and/or TCP names in a format acceptable for inclusion in the /etc/sysconfig/opa/chassis file."
 ---
 
 opagenchassis 
@@ -27,10 +28,10 @@ opagenchassis [-t <i>portsfile</i>] [-p <i>ports</i>]
 </dd><dt>-p <i>ports</i>
 </dt><dd>List of local HFI ports used to access fabrics for counter clear. Default is first active port. The first HFI in the system is 1. The first port on an HFI is 1. 
 </dd><dd>Uses the format hfi:port, for example:
-</dd><dl><dd></dd><dl><dd>0:0 First active port in system. 
-</dd></dl></dl><dl><dd></dd><dl><dd>0:y Port <i>y</i> within system. 
-</dd></dl></dl><dl><dd></dd><dl><dd>x:0 First active port on HFI <i>x</i>. 
-</dd></dl></dl><dl><dd></dd><dl><dd>x:y HFI <i>x</i>, port <i>y</i>. 
+</dd><dl><dl><dd>0:0 First active port in system. 
+</dd></dl></dl><dl><dl><dd>0:y Port <i>y</i> within system. 
+</dd></dl></dl><dl><dl><dd>x:0 First active port on HFI <i>x</i>. 
+</dd></dl></dl><dl><dl><dd>x:y HFI <i>x</i>, port <i>y</i>. 
 </dd></dl></dl>
  
 

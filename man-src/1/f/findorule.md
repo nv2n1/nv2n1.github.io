@@ -5,6 +5,7 @@ name: "findorule"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-findorule/"
+description: "findorule - command line wrapper to File::Find::Object::Rule"
 ---
 
 findorule - command line wrapper to File::Find::Object::Rule 

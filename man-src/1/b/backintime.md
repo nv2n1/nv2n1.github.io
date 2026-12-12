@@ -34,8 +34,7 @@ description: "backintime – a simple backup tool for Linux."
 <dt>4</dt>
 <dd> There was an error. The second argument is the error code.</dd>
 <dl>
-<dt>
-</dt><dd> Error codes:</dd>
+<dd> Error codes:</dd>
 <dl>
 <dt>1</dt>
 <dd> The application is not configured.</dd>

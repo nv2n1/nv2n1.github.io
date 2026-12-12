@@ -18,8 +18,7 @@ description: "proofd – PROOF (The Parallel ROOT Facility)"
 <p> Since you need to handle sensitive system files, you need to have root (the user, not the program!) privileges. Also, it&#8217;s recommended that you read the appropriate <i><a href="/docs/linux/man/1-man/">man</a></i>(1) pages first. These are <i>inetd</i>(8) (the internet daemon), <i>sysklogd</i>(8) and <i><a href="/docs/linux/man/3-syslog/">syslog</a></i>(3) (the system logger daemon), and <i><a href="/docs/linux/man/8-init/">init</a></i>(8) (the SYSV process control initializer). </p>
 <p> In other words:</p>
 <dl>
-<dt>
-</dt><dd> <i>Be very VERY carefull when installing </i><code>proofd</code></dd></dl>
+<dd> <i>Be very VERY carefull when installing </i><code>proofd</code></dd></dl>
 <p> There, I said it. And ofcourse, no warrenties what so ever.</p>
 <dl>
 <dt>1</dt>
@@ -117,8 +116,7 @@ root[1] gROOT-&gt;Proof("&lt;master hostname&gt;")
 <h2>ORIGINAL AUTHORS</h2>
 <p> The ROOT team (see web page above):</p>
 <dl>
-<dt>
-</dt><dd> <code>Rene Brun</code> and <code>Fons Rademakers</code></dd></dl>
+<dd> <code>Rene Brun</code> and <code>Fons Rademakers</code></dd></dl>
 <h2>COPYRIGHT</h2>
 <p> This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version. </p>
 <p> This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details. </p>

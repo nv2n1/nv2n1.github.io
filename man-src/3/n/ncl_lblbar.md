@@ -4,11 +4,12 @@ name: "ncl_lblbar"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_lblbar/"
+description: "LBLBAR - Draws a complete label bar."
 ---
 
 LBLBAR - Draws a complete label bar. 
 
-<h2>Synopsis</h2>&nbsp;<wbr>CALL LBLBAR&nbsp;<wbr>(IHOV, XLEB, XREB, YBEB, YTEB, NBOX, WSFB,&nbsp;<wbr> 
+<h2>Synopsis</h2>&nbsp;CALL LBLBAR&nbsp;(IHOV, XLEB, XREB, YBEB, YTEB, NBOX, WSFB,&nbsp; 
  + HSFB, LFIN, IFTP, LLBS, NLBS, LBAB)
 <h2>C-Binding Synopsis</h2>#include &lt;ncarg/ncargC.h&gt; 
 
@@ -28,7 +29,7 @@ LBLBAR - Draws a complete label bar.
 </dt><dd>(an input array of type INTEGER) contains a list of indices, one for each box in the bar; each index determines how the filling of the associated box is to be done. These may be color indices or some other kind of indices, depending on the value of the next argument, IFTP.
 </dd><dt>IFTP
 </dt><dd>(an input expression of type INTEGER) specifies how the sub-boxes should be filled, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If the value of IFTP is zero, LBLBAR fills each sub-box by calling the routine SFSGFA, in the package Softfill. In this case, the value of the Softfill internal parameter `TY' determines whether filling is done by calls to the GKS routine GFA or by drawing closely-spaced colored lines, which simulates solid fill, or by drawing lines which form patterns of different apparent densities.
 </dd><dt>&bull;
 </dt><dd>If the value of IFTP is non-zero, the routine LBFILL will be called to do the filling. You may supply your own version of the routine LBFILL.</dd></dl></dl><dd>Prior to the filling of the boxes, the current polyline color and width will be set as specified by the values of the internal parameters 'CFL' and 'WFL', respectively. Therefore, if lines are used to do the fill and the method chosen does not otherwise set polyline color and width, the values of 'CFL' and 'WFL' will take effect. 
@@ -36,7 +37,7 @@ LBLBAR - Draws a complete label bar.
  After filling is complete, the filled sub-boxes may be outlined using the color and line width specified by the Labelbar internal parameters `CBL' and `WBL'. (As mentioned above, this is done only if the argument NBOX is positive; it is suppressed if NBOX is negative.)
 </dd><dt>LLBS
 </dt><dd>(an input array of type CHARACTER) provides a list of labels for the bar; the number of such labels may be equal to:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>the number of boxes less one, in which case the labels are associated with the divisions between the boxes, or to
 </dd><dt>&bull;
 </dt><dd>the number of boxes, in which case the labels are associated with the boxes themselves, or to

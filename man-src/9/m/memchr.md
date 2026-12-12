@@ -13,8 +13,7 @@ description: "memchr – Find a character in an area of memory."
 <h2>Arguments</h2>
 <p><i>s</i></p>
 <dl>
-<dd>
-</dd><dd>The memory area</dd></dl>
+<dd>The memory area</dd></dl>
 <p> <i>c</i></p>
 <dl>
 <dd>The byte to search for</dd></dl>

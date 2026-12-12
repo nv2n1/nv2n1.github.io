@@ -4,6 +4,7 @@ name: "stdfront_insert_iteratorfront_insert_iterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfront_insert_iteratorfront_insert_iterator/"
+description: "std::front_insert_iterator<Container>::front_insert_iterator - std::front_insert_iterator<Container>::front_insert_iterator"
 ---
 
 std::front_insert_iterator&lt;Container&gt;::front_insert_iterator - std::front_insert_iterator&lt;Container&gt;::front_insert_iterator

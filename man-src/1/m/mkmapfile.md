@@ -5,6 +5,7 @@ name: "mkmapfile"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mkmapfile/"
+description: "mkmapfile - create Unicode mapfiles Very Alpha."
 ---
 
 mkmapfile - create Unicode mapfiles 

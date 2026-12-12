@@ -14,21 +14,21 @@ description: "cciss_vol_status – show status of logical drives attached to HP 
 <p>Shows the status of logical drives configured on HP Smartarray controllers.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-p, &#8211;persnickety</code></dt>
+<dt><code>-p, --persnickety</code></dt>
 <dd>Without this option, device nodes which can&#8217;t be opened, or which are not found to be of the correct device type are silently ignored. This lets you use wildcards, e.g.: cciss_vol_status /dev/sg* /dev/cciss/c*d0, and the program will not complain as long as all devices which are found to be of the correct type are found to be ok. However, you may wish to explicitly list the devices you expect to be there, and be notified if they are not there (e.g. perhaps a PCI slot has died, and the system has rebooted, so that what was once /dev/cciss/c1d0 is no longer there at all). This option will cause the program to complain about any device node listed which does not appear to be the right device type, or is not openable.</dd>
-<dt><code>-C, &#8211;copyright</code></dt>
+<dt><code>-C, --copyright</code></dt>
 <dd>If stderr is a terminal, Print out a copyright message, and exit.</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd>This option doesn&#8217;t do anything. Previously, without this option and if stderr is a terminal, a copyright message precedes the normal program output. Now, the copyright message is only printed via the -C option.</dd>
 <dt><code>-s</code></dt>
 <dd>Query each physical drive for S.M.A.R.T data and report any drives in &quot;predictive failure&quot; state.</dd>
-<dt><code>-u, &#8211;try-unknown-devices</code></dt>
+<dt><code>-u, --try-unknown-devices</code></dt>
 <dd>If a device has an unrecognized board ID, normally the program will not attempt to communicate with it. In case you have some Smart Array controller which is newer than this program, the program may not recognize it. This option permits the program to attempt to interrogate the board even if it is unrecognized on the assumption that it is in fact a Smart Array of some kind.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd>Print the version number and exit.</dd>
-<dt><code>-V, &#8211;verbose</code></dt>
+<dt><code>-V, --verbose</code></dt>
 <dd>Print out more information about the controllers and physical drives. For each controller, the board ID, number of logical drives, currently running firmware revision and ROM firmware revision are printed. For each physical drive, the location, vendor, model, serial number, and firmware revision are printed.</dd>
-<dt><code>-x, &#8211;exhaustive</code></dt>
+<dt><code>-x, --exhaustive</code></dt>
 <dd>Deprecated. Previously, it &quot;exhaustively&quot; searched for logical drives, as, under some circumstances some logical drives might otherwise be missed. This option no longer does anything, as the algorithm for finding logical drives was changed to obviate the need for it.</dd></dl>
 <h2>Device</h2>
 <p>The DEVICE argument indicates which RAID controller is to be queried. Note, that it indicates which RAID controller, not which logical drive. </p>
@@ -104,8 +104,7 @@ wumpus:/home/scameron # lsscsi
 <p>Normally, a logical drive in good working order should report a status of &quot;OK.&quot; Possible status values are:</p>
 <dl>
 <dt>&quot;OK.&quot; (0) &#8211; The logical drive is in good working order.</dt>
-<dd>
-</dd><dt>&quot;FAILED.&quot; (1) &#8211; The logical drive has failed, and no i/o to it is poosible.</dt>
+<dt>&quot;FAILED.&quot; (1) &#8211; The logical drive has failed, and no i/o to it is poosible.</dt>
 <dd>Additionally, failed drives will be identified by connector, box and bay, as well as vendor, model, serial number, and firmware revision.</dd>
 <dt>&quot;Using interim recovery mode.&quot; (3) &#8211; One or more drives has failed,</dt>
 <dd>but not so many that the logical drive can no longer operate. The failed drives should be replaced as soon as possible.</dd>
@@ -120,8 +119,7 @@ wumpus:/home/scameron # lsscsi
 <dt>(From fwspec<a rel="nofollow" href="http://www.doc">www.doc</a>, see cpqarray project on sourceforge.net):</dt>
 <dd>Note: If the unit_status value is 6 (Wrong physical drive was replaced) or 7 (A physical drive is not properly connected), the unit_status of all other configured logical drives will be marked as 1 (Logical drive failed). This is to force the user to correct the problem and to insure that once the problem is corrected, the data will not have been corrupted by any user action.</dd>
 <dt>&quot;Hardware is overheating.&quot; (8) &#8211; Hardware is too hot.</dt>
-<dd>
-</dd><dt>&quot;Hardware was overheated.&quot; (9) &#8211; At some point in the past,</dt>
+<dt>&quot;Hardware was overheated.&quot; (9) &#8211; At some point in the past,</dt>
 <dd>the hardware got too hot.</dd>
 <dt>&quot;Currently expannding.&quot; (10) &#8211; The controller is currently in the</dt>
 <dd>process of expanding a logical drive.</dd>
@@ -157,9 +155,8 @@ as by vendor, model, serial number, and firmware revision.</pre>
 <h2>Exit Codes</h2>
 <dl>
 <dt>0 &#8211; All configured logical drives queried have status of &quot;OK.&quot;</dt>
-<dd>
-</dd><dt>1 &#8211; One or more configured logical drives queried have status other than &quot;OK.&quot;</dt>
-<dd></dd></dl>
+<dt>1 &#8211; One or more configured logical drives queried have status other than &quot;OK.&quot;</dt>
+</dl>
 <h2>Bugs</h2>
 <p>MSA500 G1 logical drive numbers may not be reported correctly. </p>
 <p> I&#8217;ve seen enclosure serial numbers contain garbage. </p>

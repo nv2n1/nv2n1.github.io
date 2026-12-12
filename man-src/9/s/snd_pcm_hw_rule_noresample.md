@@ -4,6 +4,7 @@ name: "snd_pcm_hw_rule_noresample"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_hw_rule_noresample/"
+description: "snd_pcm_hw_rule_noresample - add a rule to allow disabling hw resampling"
 ---
 
 snd_pcm_hw_rule_noresample - add a rule to allow disabling hw resampling
@@ -15,7 +16,7 @@ snd_pcm_hw_rule_noresample - add a rule to allow disabling hw resampling
 <h2>Arguments</h2>
 
 <i>runtime</i>
-<dl><dd></dd><dd>PCM runtime instance</dd></dl>
+<dl><dd>PCM runtime instance</dd></dl>
  
 
  <i>base_rate</i>

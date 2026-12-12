@@ -13,8 +13,7 @@ description: "sas_port_delete_phy – remove a phy from a port or wide port"
 <h2>Arguments</h2>
 <p><i>port</i></p>
 <dl>
-<dd>
-</dd><dd>port to remove the phy from</dd></dl>
+<dd>port to remove the phy from</dd></dl>
 <p> <i>phy</i></p>
 <dl>
 <dd>phy to remove</dd></dl>

@@ -15,10 +15,10 @@ description: "mincore – determine whether pages are resident in memory"
 <p> <code>int mincore(void *</code><i>addr</i><code>, size_t </code><i>length</i><code>, unsigned char *</code><i>vec</i><code>);</code> </p>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>mincore</code>():<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Since glibc 2.19:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Glibc 2.19 and earlier:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</p>
+&nbsp;&nbsp;&nbsp;&nbsp;Since glibc 2.19:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Glibc 2.19 and earlier:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</p>
 <h2>DESCRIPTION</h2>
 <p> <code>mincore</code>() returns a vector that indicates whether pages of the calling process&#8217;s virtual memory are resident in core (RAM), and so will not cause a disk access (page fault) if referenced. The kernel returns residency information about the pages starting at the address <i>addr</i>, and continuing for <i>length</i> bytes. </p>
 <p> The <i>addr</i> argument must be a multiple of the system page size. The <i>length</i> argument need not be a multiple of the page size, but since residency information is returned for whole pages, <i>length</i> is effectively rounded up to the next multiple of the page size. One may obtain the page size (<code>PAGE_SIZE</code>) using <i>sysconf(_SC_PAGESIZE)</i>. </p>

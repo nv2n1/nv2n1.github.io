@@ -4,6 +4,7 @@ name: "stdexperimentallatchlatch"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentallatchlatch/"
+description: "std::experimental::latch::~latch - std::experimental::latch::~latch"
 ---
 
 std::experimental::latch::~latch - std::experimental::latch::~latch

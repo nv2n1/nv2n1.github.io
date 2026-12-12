@@ -4,6 +4,7 @@ name: "stdexperimentalrangestagspecifier"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangestagspecifier/"
+description: "std::experimental::ranges::TagSpecifier - std::experimental::ranges::TagSpecifier"
 ---
 
 std::experimental::ranges::TagSpecifier - std::experimental::ranges::TagSpecifier
@@ -18,7 +19,7 @@ The Ranges TS provides a set of tag specifiers in &lt;experimental/ranges/algori
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;augument a tuple-like type with named accessors 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;augument a tuple-like type with named accessors 
 tagged <i>(class template)</i> 
 in 
 in1 

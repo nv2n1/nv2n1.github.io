@@ -12,5 +12,5 @@ description: "Usage: – convert Corel Presentation Exchange file into HTML"
 <h2>SYNOPSIS</h2>
 <p> <code>cmx2xhtml</code> [<i>OPTION</i>] <i>&lt;Corel Binary Metafile&gt;</i></p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code> Shows this help message </p>
-<p> <code>&#8211;help</code> Shows this help message </p>
+<p> <code>--help</code> Shows this help message </p>
+<p> <code>--help</code> Shows this help message </p>

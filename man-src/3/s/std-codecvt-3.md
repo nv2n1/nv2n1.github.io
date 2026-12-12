@@ -5,6 +5,7 @@ name: "std-codecvt-3"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std-codecvt-3/"
+description: "std::mbrtowc - std::mbrtowc"
 ---
 
 std::mbrtowc - std::mbrtowc
@@ -63,43 +64,43 @@ The first of the following that applies:
  // Run this code 
 
  
-&nbsp;<wbr>&nbsp;#include &lt;iostream&gt; 
-&nbsp;<wbr>&nbsp;#include &lt;clocale&gt; 
-&nbsp;<wbr>&nbsp;#include &lt;cstring&gt; 
-&nbsp;<wbr>&nbsp;#include &lt;cwchar&gt; 
+&nbsp;&nbsp;#include &lt;iostream&gt; 
+&nbsp;&nbsp;#include &lt;clocale&gt; 
+&nbsp;&nbsp;#include &lt;cstring&gt; 
+&nbsp;&nbsp;#include &lt;cwchar&gt; 
 
  
-&nbsp;<wbr>&nbsp;void print_mb(const char* ptr) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::mbstate_t state = std::mbstate_t(); // initial state 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;const char* end = ptr + std::strlen(ptr); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int len; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;wchar_t wc; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;while((len = std::mbrtowc(&amp;wc, ptr, end-ptr, &amp;state)) &gt; 0) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::wcout &lt;&lt; &quot;Next &quot; &lt;&lt; len &lt;&lt; &quot; bytes are the character &quot; &lt;&lt; wc &lt;&lt; '\n'; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ptr += len; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;void print_mb(const char* ptr) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::mbstate_t state = std::mbstate_t(); // initial state 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const char* end = ptr + std::strlen(ptr); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int len; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wchar_t wc; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while((len = std::mbrtowc(&amp;wc, ptr, end-ptr, &amp;state)) &gt; 0) { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::wcout &lt;&lt; &quot;Next &quot; &lt;&lt; len &lt;&lt; &quot; bytes are the character &quot; &lt;&lt; wc &lt;&lt; '\n'; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ptr += len; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} 
+&nbsp;&nbsp;} 
 
  
-&nbsp;<wbr>&nbsp;int main() 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::setlocale(LC_ALL, &quot;en_US.utf8&quot;); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// UTF-8 narrow multibyte encoding 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;const char* str = u8&quot;z\u00df\u6c34\U0001d10b&quot;; // or u8&quot;zß水&quot; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// or &quot;\x7a\xc3\x9f\xe6\xb0\xb4\xf0\x9d\x84\x8b&quot;; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;print_mb(str); 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;int main() 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::setlocale(LC_ALL, &quot;en_US.utf8&quot;); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// UTF-8 narrow multibyte encoding 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const char* str = u8&quot;z\u00df\u6c34\U0001d10b&quot;; // or u8&quot;zß水&quot; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// or &quot;\x7a\xc3\x9f\xe6\xb0\xb4\xf0\x9d\x84\x8b&quot;; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print_mb(str); 
+&nbsp;&nbsp;} 
 
 <h2>Output:</h2>
 
  
 
  
-&nbsp;<wbr>&nbsp;Next 1 bytes are the character z 
-&nbsp;<wbr>&nbsp;Next 2 bytes are the character ß 
-&nbsp;<wbr>&nbsp;Next 3 bytes are the character 水 
-&nbsp;<wbr>&nbsp;Next 4 bytes are the character  
+&nbsp;&nbsp;Next 1 bytes are the character z 
+&nbsp;&nbsp;Next 2 bytes are the character ß 
+&nbsp;&nbsp;Next 3 bytes are the character 水 
+&nbsp;&nbsp;Next 4 bytes are the character  
 
  
 
@@ -110,12 +111,12 @@ The first of the following that applies:
  
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts the next multibyte character to wide character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts the next multibyte character to wide character 
 mbtowc <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a wide character to its multibyte representation, given state 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a wide character to its multibyte representation, given state 
 wcrtomb <i>(function)</i> 
 
  
 do_in converts a string from externT to internT, such as when reading from file 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::codecvt&lt;InternT,ExternT,State&gt;)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::codecvt&lt;InternT,ExternT,State&gt;)</i> 
 <b>[virtual]</b>

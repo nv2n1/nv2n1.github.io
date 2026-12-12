@@ -13,7 +13,7 @@ description: "ldns_key"
 <p> #include &lt;stdint.h&gt;<br/>
  #include &lt;stdbool.h&gt; </p>
 <p> #include &lt;ldns/ldns.h&gt; </p>
-<p>&nbsp;<wbr>ldns_key(); </p>
+<p>&nbsp;ldns_key(); </p>
 <h2>DESCRIPTION</h2>
 <dl>
 <dt> <i>ldns_key</i>()</dt></dl>

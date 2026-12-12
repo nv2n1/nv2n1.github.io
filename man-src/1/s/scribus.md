@@ -16,29 +16,29 @@ description: "scribus – cross platform WYSIWYG desktop publishing app"
 <p> Please see the scribus documentation at <i><a rel="nofollow" href="http://docs.scribus.net/">http://docs.scribus.net/</a></i> or the program&#8217;s built in help for more comprehensive and up-to-date documentation. </p>
 <p> This man page only provides summaries of some aspects of the program&#8217;s use. It&#8217;s main purpose is to make sure you can find the full documentation quickly and easily.</p>
 <h2>OPTIONS</h2>
-<p> The definitive options are in the program&#8217;s usage statement. Run: <code>scribus &#8211;help</code> to view the usage statement. </p>
+<p> The definitive options are in the program&#8217;s usage statement. Run: <code>scribus --help</code> to view the usage statement. </p>
 <dl>
-<dt><code>-l, &#8211;lang xx</code></dt>
+<dt><code>-l, --lang xx</code></dt>
 <dd> Overrides the system locale and runs Scribus in language xx. The language is specified with the same POSIX language codes that are used in the LANG and LC_ALL environment variables. For example, English can be selected with &#8216;en&#8217; (generic English), &#8216;en_GB&#8217; (British English), &#8216;en_US&#8217; (American english), etc. Similarly, Deutsch can be selected with &#8216;de&#8217; or &#8216;de_DE&#8217;.</dd>
-<dt><code>-la, &#8211;langs-available</code></dt>
+<dt><code>-la, --langs-available</code></dt>
 <dd> Print a list of languages for which user interface translations are available. To use that language run Scribus as &#8216;scribus -l xx&#8217; where xx is the short language code, or set the locale environment variables as described below.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Prints the Scribus version number and exits.</dd>
-<dt><code>-f, &#8211;file</code></dt>
+<dt><code>-f, --file</code></dt>
 <dd> Open the specified file. It&#8217;s possible to simply pass the file name as an unqualified argument instead of using this, though if the name begins with a &#8211; you will need to use &#8211;, eg &#8216;scribus &#8212; -myfile.sla&#8217;.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print a brief usage summary.</dd>
-<dt><code>-fi, &#8211;font-info </code></dt>
+<dt><code>-fi, --font-info </code></dt>
 <dd> Shows the font file listing as Scribus starts. This can be used for diagnosing missing glyphs within fonts or possible broken font files.</dd>
-<dt><code>-pi, &#8211;profile-info </code></dt>
+<dt><code>-pi, --profile-info </code></dt>
 <dd> Shows the color profiles listing which Scribus can use. This can be used for diagnosing missing or broken color profiles.</dd>
-<dt><code>-ns, &#8211;no-splash</code></dt>
+<dt><code>-ns, --no-splash</code></dt>
 <dd> Suppresses display of the splash screen during Scribus start-up.</dd>
-<dt><code>-nns, &#8211;never-splash </code></dt>
+<dt><code>-nns, --never-splash </code></dt>
 <dd> Stop the showing of the splashscreen on startup. Writes an empty file called .neversplash in ~/.scribus.</dd>
-<dt><code>-sb, &#8211;swap-buttons</code></dt>
+<dt><code>-sb, --swap-buttons</code></dt>
 <dd> Use right to left dialog button ordering (eg. Cancel/No/Yes instead of Yes/No/Cancel)</dd>
-<dt><code>-u, &#8211;upgradecheck</code></dt>
+<dt><code>-u, --upgradecheck</code></dt>
 <dd> Downloads a file from our scribus server indicating latest available versions. </dd>
 </dl>
 <h2>ENVIRONMENT</h2>
@@ -59,10 +59,8 @@ description: "scribus – cross platform WYSIWYG desktop publishing app"
 <dt><code>$HOME/.scribus/</code></dt>
 <dd> User preferences are stored in $HOME/.scribus/ on Unix or Linux . Most other paths are configurable from the Scribus preferences. Scribus 1.3 preferences are separate from Scribus 1.2.x User preferences for Mac OS X, OS/2 and Windows are documented in the help docs (F1) in Scribus. <code>$HOME/.scribus/scribus13.rc</code> Scribus preferences file &#8211; formatted in a custom xml schema. May eventually be retired in favour of new format prefs file. <code>$HOME/.scribus/prefs13.xml</code> Scribus 1.3.8 preferences are separate from Scribus 1.3.3.x</dd>
 <dt><code>$HOME/.fonts/</code></dt>
-<dd>
-</dd><dt><code>$HOME/.fonts.conf</code></dt>
-<dd>
-</dd><dt><code>/etc/fonts</code></dt>
+<dt><code>$HOME/.fonts.conf</code></dt>
+<dt><code>/etc/fonts</code></dt>
 <dd> Fontconfig, the library used by Scribus to locate fonts, is normally configured with files in /etc/fonts, mainly /etc/fonts/fonts.conf and /etc/fonts/local.conf . It may also use a config file $HOME/.fonts.conf and fonts in $HOME/.fonts/ . See <a href="/docs/linux/man/5-fonts-conf/">fonts.conf</a>(5) and the fontconfig documentation for more information. Note that Scribus may also use its internal font path to locate more fonts &#8211; see the Preferences dialog and scribus help.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> The scribus documentation site <a rel="nofollow" href="http://docs.scribus.net/">http://docs.scribus.net/</a> and home page <a href="http://www.scribus.net/">http://www.scribus.net/</a> </p>

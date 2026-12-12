@@ -4,6 +4,7 @@ name: "smokeping_probes_echopingchargen"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_echopingchargen/"
+description: "Smokeping::probes::EchoPingChargen - an echoping (1) probe for SmokePing"
 ---
 
 Smokeping::probes::EchoPingChargen - an 

@@ -19,8 +19,7 @@ description: "vdp – Show / manipulate VDP TLV configuration"
 <dt><code>mode</code></dt>
 <dd>shows or sets modes for VSIs with the following parameters:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&lt;mode&gt;</dt>
 <dd>mode (0=preassociate, 1=preassociate with RR, 2=associate, 3=deassociate)</dd>
 <dt>&lt;mgrid&gt;</dt>

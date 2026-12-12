@@ -4,6 +4,7 @@ name: "rdma_create_id"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_create_id/"
+description: "rdma_create_id - Allocate a communication identifier."
 ---
 
 rdma_create_id - Allocate a communication identifier.

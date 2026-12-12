@@ -15,7 +15,7 @@ description: "globus-gridftp-password – creates an encrypted password to be us
 <h2>Example</h2>
 <pre><code>% gridftp-password.pl &gt;&gt; pwfile</code>
 <code> Password:</code></pre>
-<p>Generates a password line for the current user and append it to file &quot;pwfile&quot;. <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></p>
+<p>Generates a password line for the current user and append it to file &quot;pwfile&quot;. <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></p>
 <h2>Author</h2>
 <p>Initiative for Globus in Europe (IGE), <a rel="nofollow" href="http://www.ige-project.eu">http://www.ige-project.eu</a></p>
 <h2>Copyright</h2>

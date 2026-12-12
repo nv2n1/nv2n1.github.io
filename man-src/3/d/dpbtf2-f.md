@@ -26,7 +26,7 @@ description: "dpbtf2.f –"
  where U is an upper triangular matrix, U**T is the transpose of U, and
  L is lower triangular.
  This is the unblocked version of the algorithm, calling Level 2 BLAS.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -63,7 +63,7 @@ description: "dpbtf2.f –"
  &gt; 0: if INFO = k, the leading minor of order k is not
  positive definite, and the factorization could not be
  completed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -88,7 +88,7 @@ description: "dpbtf2.f –"
  a21 a32 a43 a54 a65 * l21 l32 l43 l54 l65 *
  a31 a42 a53 a64 * * l31 l42 l53 l64 * *
  Array elements marked * are not used by the routine.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 143 of file dpbtf2.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

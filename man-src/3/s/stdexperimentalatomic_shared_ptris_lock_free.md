@@ -4,6 +4,7 @@ name: "stdexperimentalatomic_shared_ptris_lock_free"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalatomic_shared_ptris_lock_free/"
+description: "std::experimental::atomic_shared_ptr<T>::is_lock_free - std::experimental::atomic_shared_ptr<T>::is_lock_free"
 ---
 
 std::experimental::atomic_shared_ptr&lt;T&gt;::is_lock_free - std::experimental::atomic_shared_ptr&lt;T&gt;::is_lock_free

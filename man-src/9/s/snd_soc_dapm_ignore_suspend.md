@@ -4,6 +4,7 @@ name: "snd_soc_dapm_ignore_suspend"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_dapm_ignore_suspend/"
+description: "snd_soc_dapm_ignore_suspend - ignore suspend status for DAPM endpoint"
 ---
 
 snd_soc_dapm_ignore_suspend - ignore suspend status for DAPM endpoint
@@ -15,7 +16,7 @@ snd_soc_dapm_ignore_suspend - ignore suspend status for DAPM endpoint
 <h2>Arguments</h2>
 
 <i>dapm</i>
-<dl><dd></dd><dd>DAPM context</dd></dl>
+<dl><dd>DAPM context</dd></dl>
  
 
  <i>pin</i>

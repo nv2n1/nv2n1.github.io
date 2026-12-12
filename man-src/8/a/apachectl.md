@@ -34,8 +34,7 @@ description: "apache2ctl – Apache HTTP server control interface"
 <dt><code>help</code></dt>
 <dd>Displays a short help message.</dd>
 <dt>The following option was available in earlier versions but has been removed.</dt>
-<dd>
-</dd><dt><code>startssl</code></dt>
+<dt><code>startssl</code></dt>
 <dd>To start httpd with SSL support, you should edit your configuration file to include the relevant directives and then use the normal apache2ctl start.</dd></dl>
 <h2>Environment</h2>
 <p>The behaviour of <code>apache2ctl</code> can be influenced with these environment variables: <code>APACHE_HTTPD</code>, <code>APACHE_LYNX</code>, <code>APACHE_STATUSURL</code>, <code>APACHE_ULIMIT_MAX_FILES</code>, <code>APACHE_RUN_DIR</code>, <code>APACHE_LOCK_DIR</code>, <code>APACHE_RUN_USER</code>, <code>APACHE_ARGUMENTS</code>, <code>APACHE_ENVVARS</code>. See the comments in the script for details. These variables (except <code>APACHE_ENVVARS</code>) can be set in <code>/etc/apache2/envvars</code>.</p>

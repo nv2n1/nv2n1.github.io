@@ -32,21 +32,19 @@ description: "JaxoDraw – A Program for the Interactive Generation of Feynman D
 <h2>OPTIONS</h2>
 <p> Currently, the following command line options are supported: </p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>
  Print all command-line options for <code>JaxoDraw</code>.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Prints out the version number of <code>JaxoDraw</code>.</dd>
-<dt><code>&#8211;info</code></dt>
+<dt><code>--info</code></dt>
 <dd>
  Prints out some information about your system.</dd>
-<dt><code>&#8211;convert</code></dt>
+<dt><code>--convert</code></dt>
 <dd>
  Used to convert a number of <code>JaxoDraw</code> xml files (given as parameters on the command line) to axodraw4j tex files (and vice versa) without the need of bringing up the user interface. Use like eg:</dd>
-<dt>
-</dt><dd> jaxodraw &#8211;convert test1.xml test2.tex</dd>
-<dt>
-</dt><dd> This converts test1.xml to test1.tex and test2.tex to test2.xml.</dd>
+<dd> jaxodraw &#8211;convert test1.xml test2.tex</dd>
+<dd> This converts test1.xml to test1.tex and test2.tex to test2.xml.</dd>
 <dt><code>-verbose</code></dt>
 <dd> Turns on verbose error messaging.</dd>
 <dt><code>-quiet</code></dt>

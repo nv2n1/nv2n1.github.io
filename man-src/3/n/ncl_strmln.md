@@ -4,6 +4,7 @@ name: "ncl_strmln"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_strmln/"
+description: "STRMLN - Plots a streamline representation of field flow data, given two 2-dimensional vector component arrays, U and V. You may control certain..."
 ---
 
 STRMLN - Plots a streamline representation of field flow data, given two 2-dimensional vector component arrays, U and V. You may control certain characteristics of the plot by adjusting the values given to the input arguments. In addition, depending on the value given to the compatibility parameter, CPM, you may set other options by calling STSETI or STSETR to modify internal parameters.
@@ -22,7 +23,7 @@ CALL STRMLN (U,V,WORK,IMAX,IPTSX,JPTSY,NSET,IER)
 
  void c_strmln (float *u, float *v, float *work, int imax, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int iptsx, int jptsy, int nset, int&nbsp;<wbr>*ier)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int iptsx, int jptsy, int nset, int&nbsp;*ier)
 
 <h2>Description</h2>
 
@@ -68,10 +69,10 @@ Beginning with version 3.2 of NCAR Graphics, the STRMLN entry point has been rec
  Given the default value of CPM, all these questions are answered in the affirmative, and a call to STRMLN gives a reasonably faithful emulation of the older version's behavior. 
 
  However, even in this case, it is possible to use the parameter setting routines to control the behavior of features that have no counterpart in the older version of STRMLN, as long as the feature is accessible without calling the new interface. For instance, you could control the streamline linewidth by setting the LWD parameter, but on the other hand you could not draw streamlines masked to an area map because doing so requires direct invocation of STREAM with the proper input arguments. The following two tables show how the STRMLN input arguments and STR02/STR03 common block members map into internal parameters currently supported by Streamlines:
-<dl><dd></dd><dl><dt>Input Argument
+<dl><dl><dt>Input Argument
 </dt><dd>Internal Parameter
 </dd><dt>NSET
-</dt><dd>SET (NSET = 0 is approximately equivalent to SET = 1)</dd></dl></dl><dl><dd></dd><dl><dt>Common Block Member
+</dt><dd>SET (NSET = 0 is approximately equivalent to SET = 1)</dd></dl></dl><dl><dl><dt>Common Block Member
 </dt><dd>Internal Parameter
 </dd><dt>INITA
 </dt><dd>SGD

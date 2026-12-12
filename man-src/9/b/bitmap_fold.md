@@ -13,8 +13,7 @@ description: "bitmap_fold – fold larger bitmap into smaller, modulo specified 
 <h2>Arguments</h2>
 <p><i>dst</i></p>
 <dl>
-<dd>
-</dd><dd>resulting smaller bitmap</dd></dl>
+<dd>resulting smaller bitmap</dd></dl>
 <p> <i>orig</i></p>
 <dl>
 <dd>original larger bitmap</dd></dl>

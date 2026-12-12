@@ -4,6 +4,7 @@ name: "curlopt_nosignal"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-curlopt_nosignal/"
+description: "CURLOPT_NOSIGNAL - skip all signal handling"
 ---
 
 CURLOPT_NOSIGNAL - skip all signal handling

@@ -13,8 +13,7 @@ description: "usb_bulk_msg – Builds a bulk urb, sends it off and waits for com
 <h2>Arguments</h2>
 <p><i>usb_dev</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to the usb device to send the message to</dd></dl>
+<dd>pointer to the usb device to send the message to</dd></dl>
 <p> <i>pipe</i></p>
 <dl>
 <dd>endpoint &#8220;pipe&#8221; to send the message to</dd></dl>

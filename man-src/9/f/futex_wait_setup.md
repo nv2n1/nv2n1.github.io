@@ -13,8 +13,7 @@ description: "futex_wait_setup – Prepare to wait on a futex"
 <h2>Arguments</h2>
 <p><i>uaddr</i></p>
 <dl>
-<dd>
-</dd><dd>the futex userspace address</dd></dl>
+<dd>the futex userspace address</dd></dl>
 <p> <i>val</i></p>
 <dl>
 <dd>the expected value</dd></dl>

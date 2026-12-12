@@ -11,8 +11,7 @@ description: "npm-token – Manage your authentication tokens"
 <p> <code>npm-token</code> &#8211; Manage your authentication tokens </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm token list[--json | --parseable] npm token create[--read - only][--cidr = 1.1.1.1 / 24, 2.2.2.2 / 16] npm token revoke&lt;id | token&gt;
 </code></pre>
@@ -22,12 +21,11 @@ npm token list[--json | --parseable] npm token create[--read - only][--cidr = 1.
 <dl>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>npm token list</code>: Shows a table of all active authentication tokens. You can request this as JSON with <code>&#8211;json</code> or tab-separated values with <code>&#8211;parseable</code>. </dd>
+<dd> <code>npm token list</code>: Shows a table of all active authentication tokens. You can request this as JSON with <code>--json</code> or tab-separated values with <code>--parseable</code>. </dd>
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 + &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+ | id | token | created | read &#8211; only | CIDR whitelist |<br/>
     +&#8211; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+ | 7f3134 | 1fa9ba... | 2017 &#8211; 10 &#8211; 02 | yes | |<br/>
     +&#8211; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+ | c03241 | af7aef... | 2017 &#8211; 10 &#8211; 02 | no | 192.168.0.1 / 24 |<br/>
@@ -41,12 +39,11 @@ npm token list[--json | --parseable] npm token create[--read - only][--cidr = 1.
 <dl>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>npm token create [&#8211;read-only] [&#8211;cidr=&lt;cidr-ranges&gt;]</code>: Create a new authentication token. It can be <code>&#8211;read-only</code> or accept a list of CIDR <i><a rel="nofollow" href="https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing">https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing</a></i> ranges to limit use of this token to. This will prompt you for your password, and, if you have two-factor authentication enabled, an otp. </dd>
+<dd> <code>npm token create [--read-only] [--cidr=&lt;cidr-ranges&gt;]</code>: Create a new authentication token. It can be <code>--read-only</code> or accept a list of CIDR <i><a rel="nofollow" href="https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing">https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing</a></i> ranges to limit use of this token to. This will prompt you for your password, and, if you have two-factor authentication enabled, an otp. </dd>
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 + -- -- -- -- -- -- -- --+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --+ | token | a73c9572 - f1b9 - 8983 - 983d - ba3ac3cc913d |
     +-- -- -- -- -- -- -- --+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --+ | cidr_whitelist | |

@@ -10,33 +10,33 @@ description: "cut – remove sections from each line of files"
 
 <p> cut &#8211; remove sections from each line of files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>cut</code> <i>,OPTION/</i>&#8230; [<i>,FILE/</i>]&#8230;</p>
+<p> <code>cut</code> <i>OPTION</i>&#8230; [<i>FILE</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Print selected parts of lines from each FILE to standard output. </p>
 <p> With no FILE, or when FILE is -, read standard input. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-b</code>, <code>&#8211;bytes</code>=<i>,LIST/</i></dt>
+<dt><code>-b</code>, <code>--bytes</code>=<i>LIST</i></dt>
 <dd> select only these bytes</dd>
-<dt><code>-c</code>, <code>&#8211;characters</code>=<i>,LIST/</i></dt>
+<dt><code>-c</code>, <code>--characters</code>=<i>LIST</i></dt>
 <dd> select only these characters</dd>
-<dt><code>-d</code>, <code>&#8211;delimiter</code>=<i>,DELIM/</i></dt>
+<dt><code>-d</code>, <code>--delimiter</code>=<i>DELIM</i></dt>
 <dd> use DELIM instead of TAB for field delimiter</dd>
-<dt><code>-f</code>, <code>&#8211;fields</code>=<i>,LIST/</i></dt>
+<dt><code>-f</code>, <code>--fields</code>=<i>LIST</i></dt>
 <dd> select only these fields; also print any line that contains no delimiter character, unless the <code>-s</code> option is specified</dd>
 <dt><code>-n</code></dt>
 <dd> (ignored)</dd>
-<dt><code>&#8211;complement</code></dt>
+<dt><code>--complement</code></dt>
 <dd> complement the set of selected bytes, characters or fields</dd>
-<dt><code>-s</code>, <code>&#8211;only-delimited</code></dt>
+<dt><code>-s</code>, <code>--only-delimited</code></dt>
 <dd> do not print lines not containing delimiters</dd>
-<dt><code>&#8211;output-delimiter</code>=<i>,STRING/</i></dt>
+<dt><code>--output-delimiter</code>=<i>STRING</i></dt>
 <dd> use STRING as the output delimiter the default is to use the input delimiter</dd>
-<dt><code>-z</code>, <code>&#8211;zero-terminated</code></dt>
+<dt><code>-z</code>, <code>--zero-terminated</code></dt>
 <dd> line delimiter is NUL, not newline</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> Use one, and only one of <code>-b</code>, <code>-c</code> or <code>-f</code>. Each LIST is made up of one range, or many ranges separated by commas. Selected input is written in the same order that it is read, and is written exactly once. Each range is one of:</p>
 <dl>

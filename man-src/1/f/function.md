@@ -5,6 +5,7 @@ name: "function"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-function/"
+description: "function - create a function Synopsis function [OPTIONS] NAME; BODY; end Description * -d DESCRIPTION or --description=DESCRIPTION is a description of what..."
 ---
 
 function - create a function

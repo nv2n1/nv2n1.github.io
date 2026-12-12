@@ -30,11 +30,11 @@ description: "vpnc – client for Cisco VPN3000 Concentrator, IOS and PIX"
 <h2>Options</h2>
 <p>The program options can be either given as arguments (but not all of them for security reasons) or be stored in a configuration file. </p>
 <dl>
-<dt><code>&#8211;gateway</code><i> &lt;ip/hostname&gt;</i></dt>
+<dt><code>--gateway</code><i> &lt;ip/hostname&gt;</i></dt>
 <dd>IP/name of your IPSec gateway</dd></dl>
 <p> conf-variable: <code>IPSec gateway</code><i> &lt;ip/hostname&gt;</i> </p>
 <dl>
-<dt><code>&#8211;id</code><i> &lt;ASCII string&gt;</i></dt>
+<dt><code>--id</code><i> &lt;ASCII string&gt;</i></dt>
 <dd>your group name</dd></dl>
 <p> conf-variable: <code>IPSec ID</code><i> &lt;ASCII string&gt;</i> </p>
 <dl>
@@ -46,7 +46,7 @@ description: "vpnc – client for Cisco VPN3000 Concentrator, IOS and PIX"
 <dd>your group password (obfuscated)</dd></dl>
 <p> conf-variable: <code>IPSec obfuscated secret</code><i> &lt;hex string&gt;</i> </p>
 <dl>
-<dt><code>&#8211;username</code><i> &lt;ASCII string&gt;</i></dt>
+<dt><code>--username</code><i> &lt;ASCII string&gt;</i></dt>
 <dd>your username</dd></dl>
 <p> conf-variable: <code>Xauth username</code><i> &lt;ASCII string&gt;</i> </p>
 <dl>
@@ -58,24 +58,23 @@ description: "vpnc – client for Cisco VPN3000 Concentrator, IOS and PIX"
 <dd>your password (obfuscated)</dd></dl>
 <p> conf-variable: <code>Xauth obfuscated password</code><i> &lt;hex string&gt;</i> </p>
 <dl>
-<dt><code>&#8211;domain</code><i> &lt;ASCII string&gt;</i></dt>
+<dt><code>--domain</code><i> &lt;ASCII string&gt;</i></dt>
 <dd>(NT-) Domain name for authentication</dd></dl>
 <p> conf-variable: <code>Domain</code><i> &lt;ASCII string&gt;</i> </p>
 <dl>
-<dt><code>&#8211;xauth-inter</code></dt>
+<dt><code>--xauth-inter</code></dt>
 <dd>enable interactive extended authentication (for challenge response auth)</dd></dl>
 <p> conf-variable: <code>Xauth interactive</code> </p>
 <dl>
-<dt><code>&#8211;vendor</code><i> &lt;cisco/netscreen&gt;</i></dt>
+<dt><code>--vendor</code><i> &lt;cisco/netscreen&gt;</i></dt>
 <dd>vendor of your IPSec gateway</dd>
 <dd>Default: cisco</dd></dl>
 <p> conf-variable: <code>Vendor</code><i> &lt;cisco/netscreen&gt;</i> </p>
 <dl>
-<dt><code>&#8211;natt-mode</code><i> &lt;natt/none/force-natt/cisco-udp&gt;</i></dt>
+<dt><code>--natt-mode</code><i> &lt;natt/none/force-natt/cisco-udp&gt;</i></dt>
 <dd>Which NAT-Traversal Method to use:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>natt &#8212; NAT-T as defined in RFC3947</dd>
 <dt>&bull;</dt>
@@ -89,43 +88,42 @@ description: "vpnc – client for Cisco VPN3000 Concentrator, IOS and PIX"
 <dd>Default: natt</dd></dl>
 <p> conf-variable: <code>NAT Traversal Mode</code><i> &lt;natt/none/force-natt/cisco-udp&gt;</i> </p>
 <dl>
-<dt><code>&#8211;script</code><i> &lt;command&gt;</i></dt>
+<dt><code>--script</code><i> &lt;command&gt;</i></dt>
 <dd>command is executed using system() to configure the interface, routing and so on. Device name, IP, etc. are passed using enviroment variables, see README. This script is executed right after ISAKMP is done, but before tunneling is enabled. It is called when vpnc terminates, too</dd>
 <dd>Default: /etc/vpnc/vpnc-script</dd></dl>
 <p> conf-variable: <code>Script</code><i> &lt;command&gt;</i> </p>
 <dl>
-<dt><code>&#8211;dh</code><i> &lt;dh1/dh2/dh5&gt;</i></dt>
+<dt><code>--dh</code><i> &lt;dh1/dh2/dh5&gt;</i></dt>
 <dd>name of the IKE DH Group</dd>
 <dd>Default: dh2</dd></dl>
 <p> conf-variable: <code>IKE DH Group</code><i> &lt;dh1/dh2/dh5&gt;</i> </p>
 <dl>
-<dt><code>&#8211;pfs</code><i> &lt;nopfs/dh1/dh2/dh5/server&gt;</i></dt>
+<dt><code>--pfs</code><i> &lt;nopfs/dh1/dh2/dh5/server&gt;</i></dt>
 <dd>Diffie-Hellman group to use for PFS</dd>
 <dd>Default: server</dd></dl>
 <p> conf-variable: <code>Perfect Forward Secrecy</code><i> &lt;nopfs/dh1/dh2/dh5/server&gt;</i> </p>
 <dl>
-<dt><code>&#8211;enable-1des</code></dt>
+<dt><code>--enable-1des</code></dt>
 <dd>enables weak single DES encryption</dd></dl>
 <p> conf-variable: <code>Enable Single DES</code> </p>
 <dl>
-<dt><code>&#8211;enable-no-encryption</code></dt>
+<dt><code>--enable-no-encryption</code></dt>
 <dd>enables using no encryption for data traffic (key exchanged must be encrypted)</dd></dl>
 <p> conf-variable: <code>Enable no encryption</code> </p>
 <dl>
-<dt><code>&#8211;application-version</code><i> &lt;ASCII string&gt;</i></dt>
+<dt><code>--application-version</code><i> &lt;ASCII string&gt;</i></dt>
 <dd>Application Version to report. Note: Default string is generated at runtime.</dd>
 <dd>Default: Cisco Systems VPN Client 0.5.3:Linux</dd></dl>
 <p> conf-variable: <code>Application version</code><i> &lt;ASCII string&gt;</i> </p>
 <dl>
-<dt><code>&#8211;ifname</code><i> &lt;ASCII string&gt;</i></dt>
+<dt><code>--ifname</code><i> &lt;ASCII string&gt;</i></dt>
 <dd>visible name of the TUN/TAP interface</dd></dl>
 <p> conf-variable: <code>Interface name</code><i> &lt;ASCII string&gt;</i> </p>
 <dl>
-<dt><code>&#8211;ifmode</code><i> &lt;tun/tap&gt;</i></dt>
+<dt><code>--ifmode</code><i> &lt;tun/tap&gt;</i></dt>
 <dd>mode of TUN/TAP interface:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>tun: virtual point to point interface (default)</dd>
 <dt>&bull;</dt>
@@ -134,65 +132,61 @@ description: "vpnc – client for Cisco VPN3000 Concentrator, IOS and PIX"
 <dd>Default: tun</dd></dl>
 <p> conf-variable: <code>Interface mode</code><i> &lt;tun/tap&gt;</i> </p>
 <dl>
-<dt><code>&#8211;debug</code><i> &lt;0/1/2/3/99&gt;</i></dt>
-<dd>
-</dd><dd>Show verbose debug messages</dd>
+<dt><code>--debug</code><i> &lt;0/1/2/3/99&gt;</i></dt>
+<dd>Show verbose debug messages</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
-<dd>&nbsp;<wbr>0: Do not print debug information.</dd>
+<dd>&nbsp;0: Do not print debug information.</dd>
 <dt>&bull;</dt>
-<dd>&nbsp;<wbr>1: Print minimal debug information.</dd>
+<dd>&nbsp;1: Print minimal debug information.</dd>
 <dt>&bull;</dt>
-<dd>&nbsp;<wbr>2: Show statemachine and packet/payload type information.</dd>
+<dd>&nbsp;2: Show statemachine and packet/payload type information.</dd>
 <dt>&bull;</dt>
-<dd>&nbsp;<wbr>3: Dump everything exluding authentication data.</dd>
+<dd>&nbsp;3: Dump everything exluding authentication data.</dd>
 <dt>&bull;</dt>
 <dd>99: Dump everything INCLUDING AUTHENTICATION data (e.g. PASSWORDS).</dd></dl>
 </dl>
 </dl>
 <p> conf-variable: <code>Debug</code><i> &lt;0/1/2/3/99&gt;</i> </p>
 <dl>
-<dt><code>&#8211;no-detach</code></dt>
-<dd>
-</dd><dd>Don&#8217;t detach from the console after login</dd></dl>
+<dt><code>--no-detach</code></dt>
+<dd>Don&#8217;t detach from the console after login</dd></dl>
 <p> conf-variable: <code>No Detach</code> </p>
 <dl>
-<dt><code>&#8211;pid-file</code><i> &lt;filename&gt;</i></dt>
+<dt><code>--pid-file</code><i> &lt;filename&gt;</i></dt>
 <dd>store the pid of background process in &lt;filename&gt;</dd>
 <dd>Default: /var/run/vpnc/pid</dd></dl>
 <p> conf-variable: <code>Pidfile</code><i> &lt;filename&gt;</i> </p>
 <dl>
-<dt><code>&#8211;local-addr</code><i> &lt;ip/hostname&gt;</i></dt>
+<dt><code>--local-addr</code><i> &lt;ip/hostname&gt;</i></dt>
 <dd>local IP to use for ISAKMP / ESP / &#8230; (0.0.0.0 == automatically assign)</dd>
 <dd>Default: 0.0.0.0</dd></dl>
 <p> conf-variable: <code>Local Addr</code><i> &lt;ip/hostname&gt;</i> </p>
 <dl>
-<dt><code>&#8211;local-port</code><i> &lt;0-65535&gt;</i></dt>
+<dt><code>--local-port</code><i> &lt;0-65535&gt;</i></dt>
 <dd>local ISAKMP port number to use (0 == use random port)</dd>
 <dd>Default: 500</dd></dl>
 <p> conf-variable: <code>Local Port</code><i> &lt;0-65535&gt;</i> </p>
 <dl>
-<dt><code>&#8211;udp-port</code><i> &lt;0-65535&gt;</i></dt>
+<dt><code>--udp-port</code><i> &lt;0-65535&gt;</i></dt>
 <dd>Local UDP port number to use (0 == use random port). This is only relevant if cisco-udp nat-traversal is used. This is the _local_ port, the remote udp port is discovered automatically. It is especially not the cisco-tcp port.</dd>
 <dd>Default: 10000</dd></dl>
 <p> conf-variable: <code>Cisco UDP Encapsulation Port</code><i> &lt;0-65535&gt;</i> </p>
 <dl>
-<dt><code>&#8211;dpd-idle</code><i> &lt;0,10-86400&gt;</i></dt>
+<dt><code>--dpd-idle</code><i> &lt;0,10-86400&gt;</i></dt>
 <dd>Send DPD packet after not receiving anything for &lt;idle&gt; seconds. Use 0 to disable DPD completely (both ways).</dd>
 <dd>Default: 600</dd></dl>
 <p> conf-variable: <code>DPD idle timeout (our side)</code><i> &lt;0,10-86400&gt;</i> </p>
 <dl>
-<dt><code>&#8211;non-inter</code></dt>
+<dt><code>--non-inter</code></dt>
 <dd>Don&#8217;t ask anything, exit on missing options</dd></dl>
 <p> conf-variable: <code>Noninteractive</code> </p>
 <dl>
-<dt><code>&#8211;auth-mode</code><i> &lt;psk/cert/hybrid&gt;</i></dt>
+<dt><code>--auth-mode</code><i> &lt;psk/cert/hybrid&gt;</i></dt>
 <dd>Authentication mode:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>psk: pre-shared key (default)</dd>
 <dt>&bull;</dt>
@@ -203,24 +197,22 @@ description: "vpnc – client for Cisco VPN3000 Concentrator, IOS and PIX"
 <dd>Default: psk</dd></dl>
 <p> conf-variable: <code>IKE Authmode</code><i> &lt;psk/cert/hybrid&gt;</i> </p>
 <dl>
-<dt><code>&#8211;ca-file</code><i> &lt;filename&gt;</i></dt>
-<dd>
-</dd><dd>filename and path to the CA-PEM-File</dd></dl>
+<dt><code>--ca-file</code><i> &lt;filename&gt;</i></dt>
+<dd>filename and path to the CA-PEM-File</dd></dl>
 <p> conf-variable: <code>CA-File</code><i> &lt;filename&gt;</i> </p>
 <dl>
-<dt><code>&#8211;ca-dir</code><i> &lt;directory&gt;</i></dt>
+<dt><code>--ca-dir</code><i> &lt;directory&gt;</i></dt>
 <dd>path of the trusted CA-Directory</dd>
 <dd>Default: /etc/ssl/certs</dd></dl>
 <p> conf-variable: <code>CA-Dir</code><i> &lt;directory&gt;</i> </p>
 <dl>
-<dt><code>&#8211;target-network</code><i> &lt;target network/netmask&gt;</i></dt>
+<dt><code>--target-network</code><i> &lt;target network/netmask&gt;</i></dt>
 <dd>Target network in dotted decimal or CIDR notation</dd>
 <dd>Default: 0.0.0.0/0.0.0.0</dd></dl>
 <p> conf-variable: <code>IPSEC target network</code><i> &lt;target network/netmask&gt;</i> </p>
 <dl>
-<dt> <code>&#8211;print-config</code></dt>
-<dd>
-</dd><dd>Prints your configuration; output can be used as vpnc.conf </dd>
+<dt> <code>--print-config</code></dt>
+<dd>Prints your configuration; output can be used as vpnc.conf </dd>
 </dl>
 <h2>Files</h2>
 <p><i>/etc/vpnc.conf</i> <i>/etc/vpnc/default.conf</i></p>
@@ -237,7 +229,7 @@ description: "vpnc – client for Cisco VPN3000 Concentrator, IOS and PIX"
 <p> And another one with hybrid authentication (requires that vpnc was built with openssl support):</p>
 <dl>
 <dd>IPSec gateway vpn.example.com IPSec ID ExampleVpnHybrid IKE Authmode hybrid CA-Dir /etc/vpnc <code>or</code> CA-File /etc/vpnc/vpn-example-com.pem IPSec secret HybS3cret? Xauth username user [at] example.com Xauth password 123456</dd></dl>
-<p> The lines begin with a keyword (no leading spaces!). The values start exactly one space after the keywords, and run to the end of line. This lets you put any kind of weird character (except CR, LF and NUL) in your strings, but it does mean you can&#8217;t add comments after a string, or spaces before them. In case the the <code>CA-Dir</code> option is used, your certificate needs to be named something like 722d15bd.X, where X is a manually assigned number to make sure that files with colliding hashes have different names. The number can be derived from the certificate file itself: openssl x509 -subject_hash -noout -in /etc/vpnc/vpn-example-com.pem See also the <code>&#8211;print-config</code> option to generate a config file, and the example file in the package documentation directory where more advanced usage is demonstrated. Advanced features like manual setting of multiple target routes and disabling /etc/resolv.conf rewriting is documented in the README of the vpnc package. </p>
+<p> The lines begin with a keyword (no leading spaces!). The values start exactly one space after the keywords, and run to the end of line. This lets you put any kind of weird character (except CR, LF and NUL) in your strings, but it does mean you can&#8217;t add comments after a string, or spaces before them. In case the the <code>CA-Dir</code> option is used, your certificate needs to be named something like 722d15bd.X, where X is a manually assigned number to make sure that files with colliding hashes have different names. The number can be derived from the certificate file itself: openssl x509 -subject_hash -noout -in /etc/vpnc/vpn-example-com.pem See also the <code>--print-config</code> option to generate a config file, and the example file in the package documentation directory where more advanced usage is demonstrated. Advanced features like manual setting of multiple target routes and disabling /etc/resolv.conf rewriting is documented in the README of the vpnc package. </p>
 <h2>Todo</h2>
 <p>Certificate support (Pre-Shared-Key + XAUTH is known to be insecure). </p>
 <p> Further points can be found in the TODO file.</p>

@@ -4,6 +4,7 @@ name: "pethtool"
 section: "8"
 letter: "p"
 url: "/docs/linux/man/8-pethtool/"
+description: "pethtool - Display or change ethernet card settings"
 ---
 
 pethtool - Display or change ethernet card settings

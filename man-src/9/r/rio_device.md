@@ -14,8 +14,7 @@ description: "RIO_DEVICE – macro used to describe a specific RIO device"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the 16 bit RIO device ID</dd></dl>
+<dd>the 16 bit RIO device ID</dd></dl>
 <p> <i>ven</i></p>
 <dl>
 <dd>the 16 bit RIO vendor ID</dd></dl>

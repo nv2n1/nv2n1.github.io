@@ -13,7 +13,7 @@ description: "wacom – Wacom input driver"
 <code> Identifier &#34;</code><i>idevname</i><code>&#34;</code>
 <code> Driver &#34;wacom&#34;</code>
 <code> Option &#34;Device&#34; &#34;</code><i>devpath</i><code>&#34;</code>
-&nbsp;<wbr>&nbsp;...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>wacom</code> is an X input driver for Wacom devices. </p>
@@ -30,23 +30,22 @@ description: "wacom – Wacom input driver"
 <p>Please refer to xorg.conf(5x) or xorg.conf.d(5x) for general configuration details and for options that can be used with all input drivers. This section only covers configuration details specific to this driver. </p>
 <p> Multiple instances of the Wacom devices can cohabit. Each device supports the following entries:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Option </code><i>Type</i> <i>stylus|eraser|cursor|pad|touch</i></dt>
 <dd>sets the type of tool the device represents. This option is mandatory. The core options, such as &quot;SendCoreEvents&quot; or &quot;AlwaysCore&quot;, are unnecessary in Gimp if you don&#8217;t need to move system cursor outside of Gimp drawing area. &quot;pad&quot; is for Intuos 3 or Cintiq 21UX tablet ExpressKeys/menu strips, and Graphire 4 or Bamboo tablet buttons, wheel, and/or ring. It is required for Intuos3, CintiqV5, Graphire 4, and Bamboo if you want to use keystroke features. &quot;pad&quot; is reported as a second tool in the driver. &quot;touch&quot; is for the tablet with touch support. Right now only a few Tablet PCs have this feature.</dd>
 <dt><code>Option </code><i>Device</i> <i>path</i></dt>
 <dd>sets the path to the special file which represents serial line where the tablet is plugged. You have to specify it for each subsection with the same value if you want to have multiple devices with the same tablet. This option is mandatory.</dd>
 <dt><code>Option </code><i>Suppress</i> <i>number</i></dt>
 <dd>sets the position increment under which not to transmit coordinates. This entry must be specified only in the first Wacom subsection if you have multiple devices for one tablet. If you don&#8217;t specify this entry, the default value, which is 2, will be used. To disable suppression, the entry should be specified as 0. When suppress is defined, an event will be sent only when at least one of the following conditions is met: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the change between the current X coordinate and the previous one is greater than suppress; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the change between the current Y coordinate and the previous one is greater than suppress; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the change between the current pressure and the previous one is greater than suppress; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the change between the&nbsp;<wbr>&nbsp;current degree of rotation and the previous one of the transducer is greater than suppress; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the change between the current absolute wheel value and the previous one is equal to or greater than suppress; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the change between the current tilt value and the previous one is equal to or greater than suppress (if tilt is supported); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;relative wheel value has changed; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;button value has changed; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;proximity has changed.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the change between the current X coordinate and the previous one is greater than suppress; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the change between the current Y coordinate and the previous one is greater than suppress; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the change between the current pressure and the previous one is greater than suppress; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the change between the&nbsp;&nbsp;current degree of rotation and the previous one of the transducer is greater than suppress; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the change between the current absolute wheel value and the previous one is equal to or greater than suppress; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the change between the current tilt value and the previous one is equal to or greater than suppress (if tilt is supported); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;relative wheel value has changed; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;button value has changed; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;proximity has changed.</p>
 <dt><code>Option </code><i>Mode</i> <i>Relative|Absolute</i></dt>
 <dd>sets the mode of the device. The default value for stylus, pad and eraser is Absolute; cursor is Relative; touch defaults to Relative for tablets with touch pads and Absolute for touch screens.</dd>
 <dt><code>Option </code><i>TopX</i> <i>number</i></dt>

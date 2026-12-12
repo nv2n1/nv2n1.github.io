@@ -13,8 +13,7 @@ description: "fc_host_post_event – called to post an even on an fc_host."
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>host the event occurred on</dd></dl>
+<dd>host the event occurred on</dd></dl>
 <p> <i>event_number</i></p>
 <dl>
 <dd>fc event number obtained from <code>get_fc_event_number</code></dd></dl>

@@ -4,6 +4,7 @@ name: "stdchi_squared_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchi_squared_distributionreset/"
+description: "std::chi_squared_distribution<RealType>::reset - std::chi_squared_distribution<RealType>::reset"
 ---
 
 std::chi_squared_distribution&lt;RealType&gt;::reset - std::chi_squared_distribution&lt;RealType&gt;::reset

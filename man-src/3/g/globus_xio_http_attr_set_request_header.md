@@ -88,7 +88,7 @@ description: "Attributes and Cntls –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>Transfer-Encoding: {identity|chunked} Override the default transfer encoding. If a server knows the exact length of the message body, or does not intend to support persistent connections, it may set this header to be &#8216;identity&#8217;. </dd>
-<p>&nbsp;<wbr>If this is set to&nbsp;<wbr>&#8216;identity&#8217;&nbsp;<wbr>and any of the following are true, then the connection will be closed after the end of the message is sent:&nbsp;<wbr> </p>
+<p>&nbsp;If this is set to&nbsp;&#8216;identity&#8217;&nbsp;and any of the following are true, then the connection will be closed after the end of the message is sent:&nbsp; </p>
 <dt> &bull;</dt>
 <dd>A Content-Length header is not present</dd>
 <dt> &bull;</dt>
@@ -115,7 +115,7 @@ description: "Attributes and Cntls –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>Transfer-Encoding: {identity|chunked} Override the default transfer encoding. If a server knows the exact length of the message body, or does not intend to support persistent connections, it may set this header to be &#8216;identity&#8217;. </dd>
-<p>&nbsp;<wbr>If this is set to&nbsp;<wbr>&#8216;identity&#8217;&nbsp;<wbr>and any of the following are true, then the connection will be closed after the end of the response is sent:&nbsp;<wbr> </p>
+<p>&nbsp;If this is set to&nbsp;&#8216;identity&#8217;&nbsp;and any of the following are true, then the connection will be closed after the end of the response is sent:&nbsp; </p>
 <dt> &bull;</dt>
 <dd>A Content-Length header is not present</dd>
 <dt> &bull;</dt>

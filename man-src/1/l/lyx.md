@@ -30,23 +30,23 @@ description: "LyX – A Document Processor"
 <dd> set geometry of the main window.</dd>
 <dt><code>-dbg</code><i> feature[,feature&#8230;]</i></dt>
 <dd> where feature is a name or number. Use &quot;<code>lyx -dbg</code>&quot; to see the list of available debug features.</dd>
-<dt><code> -x [&#8211;execute]</code> <i>command</dt>
+<dt><code> -x [--execute]</code> <i>command</dt>
 <dd> where command is a lyx command.</dd>
-<dt></i><code> -e [&#8211;export]</code> <i>fmt</dt>
+<dt></i><code> -e [--export]</code> <i>fmt</dt>
 <dd> where fmt is the export format of choice (latex, pdflatex, luatex, xetex, xhtml, text, lyx, ps, pdf, &#8230;). Note that the order of -e and -x switches matters.</dd>
-<dt></i><code> -E [&#8211;export-to]</code> <i>fmt filename</dt>
+<dt></i><code> -E [--export-to]</code> <i>fmt filename</dt>
 <dd> where fmt is the export format of choice (see &#8211;export), and filename is the destination filename. Note that any additional external file needed by filename (such as image files) will be exported as well to the folder containing filename (preserving the relative path embedded within the original LyX document, if any).</dd>
-<dt></i><code> -i [&#8211;import]</code> <i>fmt file.xxx</dt>
+<dt></i><code> -i [--import]</code> <i>fmt file.xxx</dt>
 <dd> where fmt is the import format of choice and file.xxx is the file to be imported.</dd>
-<dt></i><code> -f [&#8211;force-overwrite]</code> <i>what</dt>
+<dt></i><code> -f [--force-overwrite]</code> <i>what</dt>
 <dd> where what is is either &quot;</i><code>all</code>&quot;, &quot;<code>main</code>&quot; or &quot;<code>none</code>&quot;. Specify &quot;<code>all</code>&quot; to allow overwriting all files during a batch export, &quot;<code>main</code>&quot; to allow overwriting the main file only, or &quot;<code>none</code>&quot; to disallow overwriting any file. When this switch is followed by anything else other than &quot;<code>all</code>&quot;, &quot;<code>main</code>&quot; or &quot;<code>none</code>&quot;, the behavior is as if &quot;<code>all</code>&quot; was specified, but what follows is left on the command line for further processing.</dd>
-<dt><code> -n [&#8211;no-remote]</code></dt>
+<dt><code> -n [--no-remote]</code></dt>
 <dd> open documents passed as arguments in a new instance, even if another instance of LyX is already running.</dd>
-<dt><code> -r [&#8211;remote]</code></dt>
+<dt><code> -r [--remote]</code></dt>
 <dd> by using the lyxpipe, ask an already running instance of LyX to open the documents passed as arguments and then exit. If the lyxpipe is not set up or is not working, a new instance is created and execution continues normally.</dd>
 <dt><code>-batch</code></dt>
 <dd> causes LyX to run the given commands without opening a GUI window. Thus, something like: </dd>
-<p>&nbsp;<wbr>lyx -batch -x&nbsp;<wbr>&quot;buffer-print printer default dvips&quot;&nbsp;<wbr>myfile.lyx<br/>
+<p>&nbsp;lyx -batch -x&nbsp;&quot;buffer-print printer default dvips&quot;&nbsp;myfile.lyx<br/>
  will cause LyX to print myfile.lyx to the default printer, using dvips and the default print settings (which, of course, have to have been configured already). </p>
 </dl>
 <h2>ENVIRONMENT</h2>

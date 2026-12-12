@@ -4,6 +4,7 @@ name: "dpkggettext"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkggettext/"
+description: "Dpkg::Gettext - convenience wrapper around Locale::gettext"
 ---
 
 Dpkg::Gettext - convenience wrapper around Locale::gettext 

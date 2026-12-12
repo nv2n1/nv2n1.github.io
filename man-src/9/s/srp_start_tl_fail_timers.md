@@ -13,8 +13,7 @@ description: "srp_start_tl_fail_timers – start the transport layer failure tim
 <h2>Arguments</h2>
 <p><i>rport</i></p>
 <dl>
-<dd>
-</dd><dd>SRP target port.</dd></dl>
+<dd>SRP target port.</dd></dl>
 <h2>Description</h2>
 <p>Start the transport layer fast I/O failure and device loss timers. Do not modify a timer that was already started.</p>
 <h2>Authors</h2>

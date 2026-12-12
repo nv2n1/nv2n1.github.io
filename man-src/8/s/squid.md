@@ -90,11 +90,11 @@ description: "squid – HTTP web proxy caching server"
 <p>Squid was written over many years by a changing team of developers and maintained in turn by <i>Duane Wessels &lt;duane [at] squid-cache.org&gt;</i> <i>Henrik Nordstrom &lt;hno [at] squid-cache.org&gt;</i> <i>Amos Jeffries &lt;amosjeffries [at] squid-cache.org&gt;</i> </p>
 <p> With contributions from many others in the Squid community. see CONTRIBUTORS for a full list of individuals who contributed code. see CREDITS for a list of major code contributing copyright holders.</p>
 <h2>Copyright</h2>
-<p>&nbsp;<wbr>*&nbsp;<wbr>Copyright&nbsp;<wbr>(C)&nbsp;<wbr>1996-2016 The Squid Software Foundation and contributors<br/>
-&nbsp;<wbr>*<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Squid software is distributed under GPLv2+&nbsp;<wbr>license and includes<br/>
-&nbsp;<wbr>*&nbsp;<wbr>contributions from numerous individuals and organizations.<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Please see the COPYING and CONTRIBUTORS files for details.</p>
+<p>&nbsp;*&nbsp;Copyright&nbsp;(C)&nbsp;1996-2016 The Squid Software Foundation and contributors<br/>
+&nbsp;*<br/>
+&nbsp;*&nbsp;Squid software is distributed under GPLv2+&nbsp;license and includes<br/>
+&nbsp;*&nbsp;contributions from numerous individuals and organizations.<br/>
+&nbsp;*&nbsp;Please see the COPYING and CONTRIBUTORS files for details.</p>
 <h2>Questions</h2>
 <p>Questions on the usage of this program can be sent to the <i>Squid Users mailing list</i> &lt;squid-users [at] squid-cache.org&gt;</p>
 <h2>Reporting Bugs</h2>

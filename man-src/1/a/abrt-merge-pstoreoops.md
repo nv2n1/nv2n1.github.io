@@ -5,6 +5,7 @@ name: "abrt-merge-pstoreoops"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-merge-pstoreoops/"
+description: "abrt-merge-pstoreoops - Scans files for split oops message. Can print and/or delete them."
 ---
 
 abrt-merge-pstoreoops - Scans files for split oops message. Can print and/or delete them. 
@@ -27,25 +28,21 @@ abrt-merge-pstoreoops - Scans files for split oops message. Can print and/or del
 
  -o
 <dl>
-<dt>
-</dt><dd> Print found oopses</dd></dl>
+<dd> Print found oopses</dd></dl>
  
 
  -d
 <dl>
-<dt>
-</dt><dd> Delete files with found oopses</dd></dl>
+<dd> Delete files with found oopses</dd></dl>
  
 
  -v, --verbose
 <dl>
-<dt>
-</dt><dd> Be more verbose. Can be given multiple times.</dd></dl>
+<dd> Be more verbose. Can be given multiple times.</dd></dl>
 
 <h2>AUTHORS</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

@@ -4,6 +4,7 @@ name: "ncl_stgetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_stgetr/"
+description: "STGETR - Gets the current value of an internal parameter of type REAL."
 ---
 
 STGETR - Gets the current value of an internal parameter of type REAL.

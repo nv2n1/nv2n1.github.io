@@ -13,8 +13,7 @@ description: "aica_rtc_gettimeofday – Get the time from the AICA RTC"
 <h2>Arguments</h2>
 <p><i>ts</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to resulting timespec</dd></dl>
+<dd>pointer to resulting timespec</dd></dl>
 <h2>Description</h2>
 <p>Grabs the current RTC seconds counter and adjusts it to the Unix Epoch.</p>
 <h2>Author</h2>

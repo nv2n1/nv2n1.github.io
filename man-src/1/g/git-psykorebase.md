@@ -15,29 +15,26 @@ description: "git-psykorebase – Rebase a branch with a merge commit"
 <h2>DESCRIPTION</h2>
 <p> Rebase the <code>feature_branch</code> on top of the <code>target_branch</code>, the <code>feature_branch</code> defaults to the current one.</p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;no-ff</code> Force a commit message even if there are no conflicts. </p>
-<p> <code>&#8211;continue</code> Continue the rebase after conflicts have been resolved.</p>
+<p> <code>--no-ff</code> Force a commit message even if there are no conflicts. </p>
+<p> <code>--continue</code> Continue the rebase after conflicts have been resolved.</p>
 <h2>EXAMPLES</h2>
 <p> Rebase current branch on top of master:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git psykorebase master --no-ff
 </pre>
 </dd></dl>
 <p> Handle conflicts:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git add README.md
 </pre>
 </dd></dl>
 <p> Continue rebase:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git psykorebase --continue
 </pre>

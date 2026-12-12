@@ -17,22 +17,18 @@ description: "trace-cmd-split – split a trace.dat file into smaller files"
 <h2>OPTIONS</h2>
 <p> <code>-i</code> <i>file</i></p>
 <dl>
-<dt>
-</dt><dd> If this option is not specified, then the split command will look for the file named <i>trace.dat</i>. This options will allow the reading of another file other than <i>trace.dat</i>.</dd></dl>
+<dd> If this option is not specified, then the split command will look for the file named <i>trace.dat</i>. This options will allow the reading of another file other than <i>trace.dat</i>.</dd></dl>
 <p> <code>-o</code> <i>file</i></p>
 <dl>
-<dt>
-</dt><dd> By default, the split command will use the input file name as a basis of where to write the split files. The output file will be the input file with an attached &#8216;.#\&#8217; to the end: trace.dat.1, trace.dat.2, etc. </dd>
+<dd> By default, the split command will use the input file name as a basis of where to write the split files. The output file will be the input file with an attached &#8216;.#\&#8217; to the end: trace.dat.1, trace.dat.2, etc. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 This option will change the name of the base file used.
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 -o file  will create file.1, file.2, etc.
 </pre>
@@ -40,34 +36,27 @@ This option will change the name of the base file used.
 </dl>
 <p> <code>-s</code> <i>seconds</i></p>
 <dl>
-<dt>
-</dt><dd> This specifies how many seconds should be recorded before the new file should stop.</dd></dl>
+<dd> This specifies how many seconds should be recorded before the new file should stop.</dd></dl>
 <p> <code>-m</code> <i>milliseconds</i></p>
 <dl>
-<dt>
-</dt><dd> This specifies how many milliseconds should be recorded before the new file should stop.</dd></dl>
+<dd> This specifies how many milliseconds should be recorded before the new file should stop.</dd></dl>
 <p> <code>-u</code> <i>microseconds</i></p>
 <dl>
-<dt>
-</dt><dd> This specifies how many microseconds should be recorded before the new file should stop.</dd></dl>
+<dd> This specifies how many microseconds should be recorded before the new file should stop.</dd></dl>
 <p> <code>-e</code> <i>events</i></p>
 <dl>
-<dt>
-</dt><dd> This specifies how many events should be recorded before the new file should stop.</dd></dl>
+<dd> This specifies how many events should be recorded before the new file should stop.</dd></dl>
 <p> <code>-p</code> <i>pages</i></p>
 <dl>
-<dt>
-</dt><dd> This specifies the number of pages that should be recorded before the new file should stop. </dd>
+<dd> This specifies the number of pages that should be recorded before the new file should stop. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Note: only one of *-p*, *-e*, *-u*, *-m*, *-s* may be specified at a time.
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 If *-p* is specified, then *-c* is automatically set.
 </pre>
@@ -75,18 +64,15 @@ If *-p* is specified, then *-c* is automatically set.
 </dl>
 <p> <code>-r</code></p>
 <dl>
-<dt>
-</dt><dd> This option causes the break up to repeat until end-time is reached (or end of the input if end-time is not specified). </dd>
+<dd> This option causes the break up to repeat until end-time is reached (or end of the input if end-time is not specified). </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 trace-cmd split -r -e 10000
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 This will break up trace.dat into several smaller files, each with at most
 10,000 events in it.
@@ -95,18 +81,15 @@ This will break up trace.dat into several smaller files, each with at most
 </dl>
 <p> <code>-c</code></p>
 <dl>
-<dt>
-</dt><dd> This option causes the above break up to be per CPU. </dd>
+<dd> This option causes the above break up to be per CPU. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 trace-cmd split -c -p 10
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 This will create a file that has 10 pages per each CPU from the input.
 </pre>
@@ -114,18 +97,15 @@ This will create a file that has 10 pages per each CPU from the input.
 </dl>
 <p> <code>-C</code> <i>cpu</i></p>
 <dl>
-<dt>
-</dt><dd> This option will split for a single CPU. Only the cpu named will be extracted from the file. </dd>
+<dd> This option will split for a single CPU. Only the cpu named will be extracted from the file. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 trace-cmd split -C 1
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 This will split out all the events for cpu 1 in the file.
 </pre>
@@ -144,6 +124,5 @@ This will split out all the events for cpu 1 in the file.
 <dt> 1.</dt>
 <dd> rostedt [at] goodmis.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:rostedt [at] goodmis.org</dd></dl>
+<dd> mailto:rostedt [at] goodmis.org</dd></dl>
 </dl>

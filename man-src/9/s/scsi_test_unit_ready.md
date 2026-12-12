@@ -13,8 +13,7 @@ description: "scsi_test_unit_ready – test if unit is ready"
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>scsi device to change the state of.</dd></dl>
+<dd>scsi device to change the state of.</dd></dl>
 <p> <i>timeout</i></p>
 <dl>
 <dd>command timeout</dd></dl>

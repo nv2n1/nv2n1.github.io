@@ -8,7 +8,7 @@ description: "ipmaddr – adds, deletes, and displays multicast addresses"
 ---
 
 <p><code>ipmaddr</code> &#8211; adds, deletes, and displays multicast addresses<br/>
-&nbsp;<wbr></p>
+&nbsp;</p>
 <h2>Synopsis</h2>
 <p><code>/usr/sbin/ipmaddr</code> [&lt;<code>operation</code>&gt;] [&lt;<code>args</code>&gt;] </p>
 <h2>Note</h2>

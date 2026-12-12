@@ -4,6 +4,7 @@ name: "stdfisher_f_distributionmin"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfisher_f_distributionmin/"
+description: "std::fisher_f_distribution<RealType>::min - std::fisher_f_distribution<RealType>::min"
 ---
 
 std::fisher_f_distribution&lt;RealType&gt;::min - std::fisher_f_distribution&lt;RealType&gt;::min
@@ -27,5 +28,5 @@ Constant.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the maximum potentially generated value 
+&nbsp;&nbsp;&nbsp;&nbsp;returns the maximum potentially generated value 
 max <i>(public member function)</i> 

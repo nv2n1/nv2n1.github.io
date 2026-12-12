@@ -120,8 +120,7 @@ description: "XmPrintShell — a shell widget class used for printing in Motif"
 <dt><i>XmNdefaultPixmapResolution</i></dt>
 <dd>Indicates the resolution in dpi (dot per inch) of the image files read and converted by Motif for the widget descendants of this shell. It is used to determine a scaling ratio to be applied to pixmap created thru regular pixmap/icon conversion of the following Widget resources:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmLabel</code>.label*Pixmap, <code>XmIconG</code>.*IconPixmap <code>XmToggleB</code>.selectPixmap, <code>XmPushBG</code>.armPixmap, <code>XmIconG</code>.*IconMask, <code>XmMessageBox</code>.symbolPixmap, <code>XmContainer</code>.*StatePixmap, &#8230;</dd>
 <dt> &bull;</dt>
@@ -130,8 +129,7 @@ description: "XmPrintShell — a shell widget class used for printing in Motif"
 <dt><i>XmNpdmNotificationCallback</i></dt>
 <dd>A callback notifying the application about the status of the PDM (see XmPrintPopupPDM). A XmPrintShellCallbackStruct is used, with reason:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmCR_PDM_NONE</code>: no PDM available on this display for the named selection (provided in detail)</dd>
 <dt> &bull;</dt>

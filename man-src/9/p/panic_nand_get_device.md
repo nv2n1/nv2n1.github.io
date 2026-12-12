@@ -13,8 +13,7 @@ description: "panic_nand_get_device – [GENERIC] Get chip for selected access"
 <h2>Arguments</h2>
 <p><i>chip</i></p>
 <dl>
-<dd>
-</dd><dd>the nand chip descriptor</dd></dl>
+<dd>the nand chip descriptor</dd></dl>
 <p> <i>mtd</i></p>
 <dl>
 <dd>MTD device structure</dd></dl>

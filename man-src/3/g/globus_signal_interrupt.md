@@ -41,8 +41,7 @@ description: "Globus Callback Signal Handling –"
  <i>space</i> the space to deliver callbacks to.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_CALLBACK_ERROR_INVALID_SPACE</dd>
 <dt>&bull;</dt>
@@ -59,8 +58,7 @@ description: "Globus Callback Signal Handling –"
  <i>unreg_arg</i> user arg that will be passed to callback</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_CALLBACK_ERROR_INVALID_ARGUMENT if this signal was registered with persist == false, then there is a race between a signal actually being caught and therefor automatically unregistered and the attempt to manually unregister it. If that race occurs, you will receive this error just as you would for any signal not registered.</dd>
 <dt>&bull;</dt>

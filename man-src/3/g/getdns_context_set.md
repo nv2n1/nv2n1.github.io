@@ -5,6 +5,7 @@ name: "getdns_context_set"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-getdns_context_set/"
+description: "getdns_context_set_append_name, getdns_context_set_context_update_callback, getdns_context_set_dns_root_servers, getdns_context_set_dns_transport,..."
 ---
 
 <b>getdns_context_set_append_name, </b> <b>getdns_context_set_context_update_callback, </b> <b>getdns_context_set_dns_root_servers, </b> <b>getdns_context_set_dns_transport, </b> <b>getdns_context_set_dnssec_trust_anchors, </b> <b>getdns_context_set_dnssec_allowed_skew,</b> <b>getdns_context_set_follow_redirects, </b> <b>getdns_context_set_limit_outstanding_queries, </b> <b>getdns_context_set_namespaces, </b> <b>getdns_context_set_resolution_type, </b> <b>getdns_context_set_suffix, </b> <b>getdns_context_set_timeout, </b> -- getdns context manipulation routines
@@ -20,70 +21,61 @@ url: "/docs/linux/man/3-getdns_context_set/"
  getdns_return_t 
  <b>getdns_context_set_append_name</b> (getdns_context_t context,
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  getdns_append_name_t when_to_append)</dd></dl>
  
 
  getdns_return_t 
  <b>getdns_context_set_context_update_callback</b> (getdns_context_t context,
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  (*callback)(struct getdns_context *context, uint16_t changed_item))</dd></dl>
  
 
  getdns_return_t 
  <b>getdns_context_set_dns_root_servers</b> (getdns_context_t context,
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  getdns_list *root_addresses)</dd></dl>
  
 
  getdns_return_t 
  <b>getdns_context_set_dns_transport</b> (getdns_context_t context,
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  uint16_t transport)</dd></dl>
  
 
  getdns_return_t 
  <b>getdns_contet_set_dnssec_allowed_skew</b> (getdns_context *context,
 <dl>
-<dt>
-</dt><dd> uint32_t skew_seconds)</dd></dl>
+<dd> uint32_t skew_seconds)</dd></dl>
  
 
  getdns_return_t 
  <b>getdns_contet_set_dnssec_trust_anchors</b> (getdns_context *context,
 <dl>
-<dt>
-</dt><dd> getdns_list *trust_anchors)</dd></dl>
+<dd> getdns_list *trust_anchors)</dd></dl>
  
 
  getdns_return_t 
  <b>getdns_context_set_follow_redirects</b> (getdns_context_t context,
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  getdns_redirects_t followredir)</dd></dl>
  
 
  getdns_return_t 
  <b>getdns_context_set_limit_outstanding_queries</b> (getdns_context_t context,
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  uint16_t limit)</dd></dl>
  
 
  getdns_return_t 
  <b>getdns_context_set_namespaces</b> (getdns_context_t context,
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  size_t namespace_count, 
  uint16_t *namespaces)</dd></dl>
  
@@ -91,22 +83,19 @@ url: "/docs/linux/man/3-getdns_context_set/"
  getdns_return_t 
  <b>getdns_context_set_resolution_type</b> (getdns_context_t context,
 <dl>
-<dt>
-</dt><dd> uint16_t restype)</dd></dl>
+<dd> uint16_t restype)</dd></dl>
  
 
  getdns_return_t 
  <b>getdns_context_set_suffix</b> (getdns_context *context,
 <dl>
-<dt>
-</dt><dd> getdns_list *suffixes)</dd></dl>
+<dd> getdns_list *suffixes)</dd></dl>
  
 
  getdns_return_t 
  <b>getdns_context_set_timeout</b> (getdns_context_t context,
 <dl>
-<dt>
-</dt><dd> uint16_t timeout)</dd></dl>
+<dd> uint16_t timeout)</dd></dl>
  
 
 <h2>DESCRIPTION</h2>
@@ -205,7 +194,7 @@ url: "/docs/linux/man/3-getdns_context_set/"
 </dl>
  
 
-<dt></dt></dl>
+</dl>
 
 <h2>RETURN VALUES</h2>
 

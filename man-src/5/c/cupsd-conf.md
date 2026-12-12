@@ -14,52 +14,40 @@ description: "cupsd.conf – server configuration file for cups"
 <p>The following top-level directives are understood by <code><a href="/docs/linux/man/8-cupsd/">cupsd</a></code>(8):</p>
 <dl>
 <dt><code>AccessLogLevel config</code></dt>
-<dd>
-</dd><dt><code>AccessLogLevel actions</code></dt>
-<dd>
-</dd><dt><code>AccessLogLevel all</code></dt>
+<dt><code>AccessLogLevel actions</code></dt>
+<dt><code>AccessLogLevel all</code></dt>
 <dd>Specifies the logging level for the AccessLog file. The &quot;config&quot; level logs when printers and classes are added, deleted, or modified and when configuration files are accessed or updated. The &quot;actions&quot; level logs when print jobs are submitted, held, released, modified, or canceled, and any of the conditions for &quot;config&quot;. The &quot;all&quot; level logs all requests. The default access log level is &quot;actions&quot;.</dd>
 <dt><code>AutoPurgeJobs Yes</code></dt>
-<dd>
-</dd><dt><code>AutoPurgeJobs No</code></dt>
+<dt><code>AutoPurgeJobs No</code></dt>
 <dd>Specifies whether to purge job history data automatically when it is no longer required for quotas. The default is &quot;No&quot;.</dd>
 <dt><code>BrowseDNSSDSubTypes</code><i>_subtype[,&#8230;]</i></dt>
 <dd>Specifies a list of Bonjour sub-types to advertise for each shared printer. For example, &quot;BrowseDNSSDSubTypes _cups,_print&quot; will tell network clients that both CUPS sharing and IPP Everywhere are supported. The default is &quot;_cups&quot; which is necessary for printer sharing to work between systems using CUPS.</dd>
 <dt><code>BrowseLocalProtocols all</code></dt>
-<dd>
-</dd><dt><code>BrowseLocalProtocols dnssd</code></dt>
-<dd>
-</dd><dt><code>BrowseLocalProtocols none</code></dt>
+<dt><code>BrowseLocalProtocols dnssd</code></dt>
+<dt><code>BrowseLocalProtocols none</code></dt>
 <dd>Specifies which protocols to use for local printer sharing. The default is &quot;dnssd&quot; on systems that support Bonjour and &quot;none&quot; otherwise.</dd>
 <dt><code>BrowseWebIF Yes</code></dt>
-<dd>
-</dd><dt><code>BrowseWebIF No</code></dt>
+<dt><code>BrowseWebIF No</code></dt>
 <dd>Specifies whether the CUPS web interface is advertised. The default is &quot;No&quot;.</dd>
 <dt><code>Browsing Yes</code></dt>
-<dd>
-</dd><dt><code>Browsing No</code></dt>
+<dt><code>Browsing No</code></dt>
 <dd>Specifies whether shared printers are advertised. The default is &quot;No&quot;.</dd>
 <dt><code>DefaultAuthType Basic</code></dt>
 <dd>Specifies the default type of authentication to use. The default is &quot;Basic&quot;.</dd>
 <dt><code>DefaultEncryption Never</code></dt>
-<dd>
-</dd><dt><code>DefaultEncryption IfRequested</code></dt>
-<dd>
-</dd><dt><code>DefaultEncryption Required</code></dt>
+<dt><code>DefaultEncryption IfRequested</code></dt>
+<dt><code>DefaultEncryption Required</code></dt>
 <dd>Specifies whether encryption will be used for authenticated requests. The default is &quot;Required&quot;.</dd>
 <dt><code>DefaultLanguage </code><i>locale</i></dt>
 <dd>Specifies the default language to use for text and web content. The default is &quot;en&quot;.</dd>
 <dt><code>DefaultPaperSize Auto</code></dt>
-<dd>
-</dd><dt><code>DefaultPaperSize None</code></dt>
-<dd>
-</dd><dt><code>DefaultPaperSize </code><i>sizename</i></dt>
+<dt><code>DefaultPaperSize None</code></dt>
+<dt><code>DefaultPaperSize </code><i>sizename</i></dt>
 <dd>Specifies the default paper size for new print queues. &quot;Auto&quot; uses a locale-specific default, while &quot;None&quot; specifies there is no default paper size. Specific size names are typically &quot;Letter&quot; or &quot;A4&quot;. The default is &quot;Auto&quot;. Note: The default paper size must use a size name from the PPD file and not a PWG self-describing media size name.</dd>
 <dt><code>DefaultPolicy </code><i>policy-name</i></dt>
 <dd>Specifies the default access policy to use. The default access policy is &quot;default&quot;.</dd>
 <dt><code>DefaultShared Yes</code></dt>
-<dd>
-</dd><dt><code>DefaultShared No</code></dt>
+<dt><code>DefaultShared No</code></dt>
 <dd>Specifies whether local printers are shared by default. The default is &quot;Yes&quot;.</dd>
 <dt><code>DirtyCleanInterval </code><i>seconds</i></dt>
 <dd>Specifies the delay for updating of configuration and state files. A value of 0 causes the update to happen as soon as possible, typically within a few milliseconds. The default value is &quot;30&quot;.</dd>
@@ -79,8 +67,7 @@ description: "cupsd.conf – server configuration file for cups"
 <dd>Specifies the scheduling priority ( <code>nice</code>(8) value) of filters that are run to print a job. The nice value ranges from 0, the highest priority, to 19, the lowest priority. The default is 0.</dd>
 <dd><code>HostNameLookups On</code></dd>
 <dt><code>HostNameLookups Off</code></dt>
-<dd>
-</dd><dt><code>HostNameLookups Double</code></dt>
+<dt><code>HostNameLookups Double</code></dt>
 <dd>Specifies whether to do reverse lookups on connecting clients. The &quot;Double&quot; setting causes <code><a href="/docs/linux/man/8-cupsd/">cupsd</a></code>(8) to verify that the hostname resolved from the address matches one of the addresses returned for that hostname. Double lookups also prevent clients with unregistered addresses from connecting to your server. The default is &quot;Off&quot; to avoid the potential server performance problems with hostname lookups. Only set this option to &quot;On&quot; or &quot;Double&quot; if absolutely required.</dd>
 <dt><code>IdleExitTimeout </code><i>seconds</i></dt>
 <dd>Specifies the length of time to wait before shutting down due to inactivity. The default is &quot;60&quot; seconds. Note: Only applicable when <code><a href="/docs/linux/man/8-cupsd/">cupsd</a></code>(8) is run on-demand (e.g., with <code>-l</code>).</dd>
@@ -91,52 +78,37 @@ description: "cupsd.conf – server configuration file for cups"
 <dt><code>JobRetryLimit </code><i>count</i></dt>
 <dd>Specifies the number of retries that are done for jobs. This is typically used for fax queues but can also be used with normal print queues whose error policy is &quot;retry-job&quot; or &quot;retry-current-job&quot;. The default is &quot;5&quot;.</dd>
 <dt><code>KeepAlive Yes</code></dt>
-<dd>
-</dd><dt><code>KeepAlive No</code></dt>
+<dt><code>KeepAlive No</code></dt>
 <dd>Specifies whether to support HTTP keep-alive connections. The default is &quot;Yes&quot;.</dd>
 <dt><code>&lt;Limit </code><i>operation </i>&#8230;<code>&gt; </code>&#8230; <code>&lt;/Limit&gt;</code></dt>
 <dd>Specifies the IPP operations that are being limited inside a Policy section. IPP operation names are listed below in the section &quot;IPP OPERATION NAMES&quot;.</dd>
 <dt><code>&lt;Limit </code><i>method </i>&#8230;<code>&gt; </code>&#8230; <code>&lt;/Limit&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;LimitExcept </code><i>method </i>&#8230;<code>&gt; </code>&#8230; <code>&lt;/LimitExcept&gt;</code></dt>
+<dt><code>&lt;LimitExcept </code><i>method </i>&#8230;<code>&gt; </code>&#8230; <code>&lt;/LimitExcept&gt;</code></dt>
 <dd>Specifies the HTTP methods that are being limited inside a Location section. HTTP method names are listed below in the section &quot;HTTP METHOD NAMES&quot;.</dd>
 <dt><code>LimitRequestBody </code><i>size</i></dt>
 <dd>Specifies the maximum size of print files, IPP requests, and HTML form data. The default is &quot;0&quot; which disables the limit check.</dd>
 <dt><code>Listen </code><i>ipv4-address</i><code>:</code><i>port</i></dt>
-<dd>
-</dd><dt><code>Listen [</code><i>ipv6-address</i><code>]:</code><i>port</i></dt>
-<dd>
-</dd><dt><code>Listen *:</code><i>port</i></dt>
-<dd>
-</dd><dt><code>Listen </code><i>/path/to/domain/socket</i></dt>
+<dt><code>Listen [</code><i>ipv6-address</i><code>]:</code><i>port</i></dt>
+<dt><code>Listen *:</code><i>port</i></dt>
+<dt><code>Listen </code><i>/path/to/domain/socket</i></dt>
 <dd>Listens to the specified address and port or domain socket path for connections. Multiple Listen directives can be provided to listen on multiple addresses. The Listen directive is similar to the Port directive but allows you to restrict access to specific interfaces or networks. Note: &quot;Listen *:<i>port</i>&quot; and &quot;Port <i>port</i>&quot; effectively listen on all IP addresses, so you cannot combine them with Listen directives for explicit IPv4 or IPv6 addresses on the same port.</dd>
 <dt><code>&lt;Location </code><i>/path</i><code>&gt; </code>&#8230; <code>&lt;/Location&gt;</code></dt>
 <dd>Specifies access control for the named location. Paths are documented below in the section &quot;LOCATION PATHS&quot;.</dd>
 <dt><code>LogDebugHistory </code><i>number</i></dt>
 <dd>Specifies the number of debugging messages that are retained for logging if an error occurs in a print job. Debug messages are logged regardless of the LogLevel setting.</dd>
 <dt><code>LogLevel </code>none</dt>
-<dd>
-</dd><dt><code>LogLevel </code>emerg</dt>
-<dd>
-</dd><dt><code>LogLevel </code>alert</dt>
-<dd>
-</dd><dt><code>LogLevel </code>crit</dt>
-<dd>
-</dd><dt><code>LogLevel </code>error</dt>
-<dd>
-</dd><dt><code>LogLevel </code>warn</dt>
-<dd>
-</dd><dt><code>LogLevel </code>notice</dt>
-<dd>
-</dd><dt><code>LogLevel </code>info</dt>
-<dd>
-</dd><dt><code>LogLevel </code>debug</dt>
-<dd>
-</dd><dt><code>LogLevel </code>debug2</dt>
+<dt><code>LogLevel </code>emerg</dt>
+<dt><code>LogLevel </code>alert</dt>
+<dt><code>LogLevel </code>crit</dt>
+<dt><code>LogLevel </code>error</dt>
+<dt><code>LogLevel </code>warn</dt>
+<dt><code>LogLevel </code>notice</dt>
+<dt><code>LogLevel </code>info</dt>
+<dt><code>LogLevel </code>debug</dt>
+<dt><code>LogLevel </code>debug2</dt>
 <dd>Specifies the level of logging for the ErrorLog file. The value &quot;none&quot; stops all logging while &quot;debug2&quot; logs everything. The default is &quot;warn&quot;.</dd>
 <dt><code>LogTimeFormat </code>standard</dt>
-<dd>
-</dd><dt><code>LogTimeFormat </code>usecs</dt>
+<dt><code>LogTimeFormat </code>usecs</dt>
 <dd>Specifies the format of the date and time in the log files. The value &quot;standard&quot; is the default and logs whole seconds while &quot;usecs&quot; logs microseconds.</dd>
 <dt><code>MaxClients </code><i>number</i></dt>
 <dd>Specifies the maximum number of simultaneous clients that are allowed by the scheduler. The default is &quot;100&quot;.</dd>
@@ -171,16 +143,12 @@ description: "cupsd.conf – server configuration file for cups"
 <dt><code>Port </code><i>number</i></dt>
 <dd>Listens to the specified port number for connections.</dd>
 <dt><code>PreserveJobFiles Yes</code></dt>
-<dd>
-</dd><dt><code>PreserveJobFiles No</code></dt>
-<dd>
-</dd><dt><code>PreserveJobFiles </code><i>seconds</i></dt>
+<dt><code>PreserveJobFiles No</code></dt>
+<dt><code>PreserveJobFiles </code><i>seconds</i></dt>
 <dd>Specifies whether job files (documents) are preserved after a job is printed. If a numeric value is specified, job files are preserved for the indicated number of seconds after printing. The default is &quot;86400&quot; (preserve 1 day).</dd>
 <dt><code>PreserveJobHistory Yes</code></dt>
-<dd>
-</dd><dt><code>PreserveJobHistory No</code></dt>
-<dd>
-</dd><dt><code>PreserveJobHistory </code><i>seconds</i></dt>
+<dt><code>PreserveJobHistory No</code></dt>
+<dt><code>PreserveJobHistory </code><i>seconds</i></dt>
 <dd>Specifies whether the job history is preserved after a job is printed. If a numeric value is specified, the job history is preserved for the indicated number of seconds after printing. If &quot;Yes&quot;, the job history is preserved until the MaxJobs limit is reached. The default is &quot;Yes&quot;.</dd>
 <dt><code>ReadyPaperSizes </code><i>sizename[,&#8230;]</i></dt>
 <dd>Specifies a list of potential paper sizes that are reported as &quot;ready&quot; (loaded). The actual list will only contain sizes that each printer supports. The default is &quot;Letter,Legal,Tabloid,4&#215;6,Env10&quot; when the default paper size is &quot;Letter&quot; and &quot;A3,A4,A5,A6,EnvDL&quot; otherwise. Note: Paper sizes must use the size names from the PPD file and not PWG self-describing media size names.</dd>
@@ -189,48 +157,34 @@ description: "cupsd.conf – server configuration file for cups"
 <dt><code>ServerAdmin </code><i>email-address</i></dt>
 <dd>Specifies the email address of the server administrator. The default value is &quot;root [at] ServerName&quot;.</dd>
 <dt><code>ServerAlias </code><i>hostname </i>[ &#8230; <i>hostname </i>]</dt>
-<dd>
-</dd><dt><code>ServerAlias *</code></dt>
+<dt><code>ServerAlias *</code></dt>
 <dd>The ServerAlias directive is used for HTTP Host header validation when clients connect to the scheduler from external interfaces. Using the special name &quot;*&quot; can expose your system to known browser-based DNS rebinding attacks, even when accessing sites through a firewall. If the auto-discovery of alternate names does not work, we recommend listing each alternate name with a ServerAlias directive instead of using &quot;*&quot;.</dd>
 <dt><code>ServerName </code><i>hostname</i></dt>
 <dd>Specifies the fully-qualified hostname of the server. The default is the value reported by the <code><a href="/docs/linux/man/1-hostname/">hostname</a></code>(1) command.</dd>
 <dt><code>ServerTokens None</code></dt>
-<dd>
-</dd><dt><code>ServerTokens ProductOnly</code></dt>
-<dd>
-</dd><dt><code>ServerTokens Major</code></dt>
-<dd>
-</dd><dt><code>ServerTokens Minor</code></dt>
-<dd>
-</dd><dt><code>ServerTokens Minimal</code></dt>
-<dd>
-</dd><dt><code>ServerTokens OS</code></dt>
-<dd>
-</dd><dt><code>ServerTokens Full</code></dt>
+<dt><code>ServerTokens ProductOnly</code></dt>
+<dt><code>ServerTokens Major</code></dt>
+<dt><code>ServerTokens Minor</code></dt>
+<dt><code>ServerTokens Minimal</code></dt>
+<dt><code>ServerTokens OS</code></dt>
+<dt><code>ServerTokens Full</code></dt>
 <dd>Specifies what information is included in the Server header of HTTP responses. &quot;None&quot; disables the Server header. &quot;ProductOnly&quot; reports &quot;CUPS&quot;. &quot;Major&quot; reports &quot;CUPS/major IPP/2&quot;. &quot;Minor&quot; reports &quot;CUPS/major.minor IPP/2.1&quot;. &quot;Minimal&quot; reports &quot;CUPS/major.minor.patch IPP/2.1&quot;. &quot;OS&quot; reports &quot;CUPS/major.minor.path (osname osversion) IPP/2.1&quot;. &quot;Full&quot; reports &quot;CUPS/major.minor.path (osname osversion; architecture) IPP/2.1&quot;. The default is &quot;Minimal&quot;.</dd>
 <dt><code>SSLListen </code><i>ipv4-address</i><code>:</code><i>port</i></dt>
-<dd>
-</dd><dt><code>SSLListen [</code><i>ipv6-address</i><code>]:</code><i>port</i></dt>
-<dd>
-</dd><dt><code>SSLListen *:</code><i>port</i></dt>
+<dt><code>SSLListen [</code><i>ipv6-address</i><code>]:</code><i>port</i></dt>
+<dt><code>SSLListen *:</code><i>port</i></dt>
 <dd>Listens on the specified address and port for encrypted connections.</dd>
-<dt>
-</dt><dt><code>SSLOptions </code>[<i>AllowDH</i>] [<i>AllowRC4</i>] [<i>AllowSSL3</i>] [<i>DenyCBC</i>] [<i>DenyTLS1.0</i>] [<i>MaxTLS1.0</i>] [<i>MaxTLS1.1</i>] [<i>MaxTLS1.2</i>] [<i>MaxTLS1.3</i>] [<i>MinTLS1.0</i>] [<i>MinTLS1.1</i>] [<i>MinTLS1.2</i>] [<i>MinTLS1.3</i>]</dt>
-<dd>
-</dd><dd>
-</dd><dt><code>SSLOptions None</code></dt>
+<dt><code>SSLOptions </code>[<i>AllowDH</i>] [<i>AllowRC4</i>] [<i>AllowSSL3</i>] [<i>DenyCBC</i>] [<i>DenyTLS1.0</i>] [<i>MaxTLS1.0</i>] [<i>MaxTLS1.1</i>] [<i>MaxTLS1.2</i>] [<i>MaxTLS1.3</i>] [<i>MinTLS1.0</i>] [<i>MinTLS1.1</i>] [<i>MinTLS1.2</i>] [<i>MinTLS1.3</i>]</dt>
+<dt><code>SSLOptions None</code></dt>
 <dd>Sets encryption options (only in /etc/cups/client.conf). By default, CUPS only supports encryption using TLS v1.0 or higher using known secure cipher suites. Security is reduced when <i>Allow</i> options are used. Security is enhanced when <i>Deny</i> options are used. The <i>AllowDH</i> option enables cipher suites using plain Diffie-Hellman key negotiation (not supported on systems using GNU TLS). The <i>AllowRC4</i> option enables the 128-bit RC4 cipher suites, which are required for some older clients. The <i>AllowSSL3</i> option enables SSL v3.0, which is required for some older clients that do not support TLS v1.0. The <i>DenyCBC</i> option disables all CBC cipher suites. The <i>DenyTLS1.0</i> option disables TLS v1.0 support &#8211; this sets the minimum protocol version to TLS v1.1. The <i>MinTLS</i> options set the minimum TLS version to support. The <i>MaxTLS</i> options set the maximum TLS version to support. Not all operating systems support TLS 1.3 at this time.</dd>
 <dt><code>SSLPort </code><i>port</i></dt>
 <dd>Listens on the specified port for encrypted connections.</dd>
 <dt><code>StrictConformance Yes</code></dt>
-<dd>
-</dd><dt><code>StrictConformance No</code></dt>
+<dt><code>StrictConformance No</code></dt>
 <dd>Specifies whether the scheduler requires clients to strictly adhere to the IPP specifications. The default is &quot;No&quot;.</dd>
 <dt><code>Timeout </code><i>seconds</i></dt>
 <dd>Specifies the HTTP request timeout. The default is &quot;900&quot; (15 minutes).</dd>
 <dt><code>WebInterface yes</code></dt>
-<dd>
-</dd><dt><code>WebInterface no</code></dt>
+<dt><code>WebInterface no</code></dt>
 <dd>Specifies whether the web interface is enabled. The default is &quot;No&quot;.</dd></dl>
 <h3>Http Method Names</h3>
 <p>The following HTTP methods are supported by <code><a href="/docs/linux/man/8-cupsd/">cupsd</a></code>(8):</p>
@@ -367,60 +321,36 @@ description: "cupsd.conf – server configuration file for cups"
 <p>The following directives may be placed inside Location and Limit sections in the <code>cupsd.conf</code> file:</p>
 <dl>
 <dt><code>Allow all</code></dt>
-<dd>
-</dd><dt><code>Allow none</code></dt>
-<dd>
-</dd><dt><code>Allow </code><i>host.domain.com</i></dt>
-<dd>
-</dd><dt><code>Allow *.</code><i>domain.com</i></dt>
-<dd>
-</dd><dt><code>Allow </code><i>ipv4-address</i></dt>
-<dd>
-</dd><dt><code>Allow </code><i>ipv4-address</i><code>/</code><i>netmask</i></dt>
-<dd>
-</dd><dt><code>Allow </code><i>ipv4-address</i><code>/</code><i>mm</i></dt>
-<dd>
-</dd><dt><code>Allow [</code><i>ipv6-address</i><code>]</code></dt>
-<dd>
-</dd><dt><code>Allow [</code><i>ipv6-address</i><code>]/</code><i>mm</i></dt>
-<dd>
-</dd><dt><code>Allow @IF(</code><i>name</i><code>)</code></dt>
-<dd>
-</dd><dt><code>Allow @LOCAL</code></dt>
+<dt><code>Allow none</code></dt>
+<dt><code>Allow </code><i>host.domain.com</i></dt>
+<dt><code>Allow *.</code><i>domain.com</i></dt>
+<dt><code>Allow </code><i>ipv4-address</i></dt>
+<dt><code>Allow </code><i>ipv4-address</i><code>/</code><i>netmask</i></dt>
+<dt><code>Allow </code><i>ipv4-address</i><code>/</code><i>mm</i></dt>
+<dt><code>Allow [</code><i>ipv6-address</i><code>]</code></dt>
+<dt><code>Allow [</code><i>ipv6-address</i><code>]/</code><i>mm</i></dt>
+<dt><code>Allow @IF(</code><i>name</i><code>)</code></dt>
+<dt><code>Allow @LOCAL</code></dt>
 <dd>Allows access from the named hosts, domains, addresses, or interfaces. The @IF(name) form uses the current subnets configured for the named interface. The @LOCAL form uses the current subnets configured for all interfaces that are not point-to-point, for example Ethernet and Wi-Fi interfaces are used but DSL and VPN interfaces are not. The Order directive controls whether Allow lines are evaluated before or after Deny lines.</dd>
 <dt><code>AuthType None</code></dt>
-<dd>
-</dd><dt><code>AuthType Basic</code></dt>
-<dd>
-</dd><dt><code>AuthType Default</code></dt>
+<dt><code>AuthType Basic</code></dt>
+<dt><code>AuthType Default</code></dt>
 <dd>Specifies the type of authentication required. The value &quot;Default&quot; corresponds to the DefaultAuthType value.</dd>
 <dt><code>Deny all</code></dt>
-<dd>
-</dd><dt><code>Deny none</code></dt>
-<dd>
-</dd><dt><code>Deny </code><i>host.domain.com</i></dt>
-<dd>
-</dd><dt><code>Deny *.</code><i>domain.com</i></dt>
-<dd>
-</dd><dt><code>Deny </code><i>ipv4-address</i></dt>
-<dd>
-</dd><dt><code>Deny </code><i>ipv4-address</i><code>/</code><i>netmask</i></dt>
-<dd>
-</dd><dt><code>Deny </code><i>ipv4-address</i><code>/</code><i>mm</i></dt>
-<dd>
-</dd><dt><code>Deny [</code><i>ipv6-address</i><code>]</code></dt>
-<dd>
-</dd><dt><code>Deny [</code><i>ipv6-address</i><code>]/</code><i>mm</i></dt>
-<dd>
-</dd><dt><code>Deny @IF(</code><i>name</i><code>)</code></dt>
-<dd>
-</dd><dt><code>Deny @LOCAL</code></dt>
+<dt><code>Deny none</code></dt>
+<dt><code>Deny </code><i>host.domain.com</i></dt>
+<dt><code>Deny *.</code><i>domain.com</i></dt>
+<dt><code>Deny </code><i>ipv4-address</i></dt>
+<dt><code>Deny </code><i>ipv4-address</i><code>/</code><i>netmask</i></dt>
+<dt><code>Deny </code><i>ipv4-address</i><code>/</code><i>mm</i></dt>
+<dt><code>Deny [</code><i>ipv6-address</i><code>]</code></dt>
+<dt><code>Deny [</code><i>ipv6-address</i><code>]/</code><i>mm</i></dt>
+<dt><code>Deny @IF(</code><i>name</i><code>)</code></dt>
+<dt><code>Deny @LOCAL</code></dt>
 <dd>Denies access from the named hosts, domains, addresses, or interfaces. The @IF(name) form uses the current subnets configured for the named interface. The @LOCAL form uses the current subnets configured for all interfaces that are not point-to-point, for example Ethernet and Wi-Fi interfaces are used but DSL and VPN interfaces are not. The Order directive controls whether Deny lines are evaluated before or after Allow lines.</dd>
 <dt><code>Encryption IfRequested</code></dt>
-<dd>
-</dd><dt><code>Encryption Never</code></dt>
-<dd>
-</dd><dt><code>Encryption Required</code></dt>
+<dt><code>Encryption Never</code></dt>
+<dt><code>Encryption Required</code></dt>
 <dd>Specifies the level of encryption that is required for a particular location. The default value is &quot;IfRequested&quot;.</dd>
 <dt><code>Order allow,deny</code></dt>
 <dd>Specifies that access is denied by default. Allow lines are then processed followed by Deny lines to determine whether a client may access a particular resource.</dd>
@@ -440,32 +370,22 @@ description: "cupsd.conf – server configuration file for cups"
 <p>The following directives may be placed inside Policy sections in the <code>cupsd.conf</code> file:</p>
 <dl>
 <dt><code>JobPrivateAccess all</code></dt>
-<dd>
-</dd><dt><code>JobPrivateAccess default</code></dt>
-<dd>
-</dd><dt><code>JobPrivateAccess </code>{<i>user</i>|<code>@</code><i>group</i>|<code>@ACL</code>|<code>@OWNER</code>|<code>@SYSTEM</code>} &#8230;</dt>
+<dt><code>JobPrivateAccess default</code></dt>
+<dt><code>JobPrivateAccess </code>{<i>user</i>|<code>@</code><i>group</i>|<code>@ACL</code>|<code>@OWNER</code>|<code>@SYSTEM</code>} &#8230;</dt>
 <dd>Specifies an access list for a job&#8217;s private values. The &quot;default&quot; access list is &quot;@OWNER @SYSTEM&quot;. &quot;@ACL&quot; maps to the printer&#8217;s requesting-user-name-allowed or requesting-user-name-denied values. &quot;@OWNER&quot; maps to the job&#8217;s owner. &quot;@SYSTEM&quot; maps to the groups listed for the SystemGroup directive in the <code><a href="/docs/linux/man/5-cups-files-conf/">cups-files.conf</a></code>(5) file.</dd>
 <dt><code>JobPrivateValues all</code></dt>
-<dd>
-</dd><dt><code>JobPrivateValues default</code></dt>
-<dd>
-</dd><dt><code>JobPrivateValues none</code></dt>
-<dd>
-</dd><dt><code>JobPrivateValues </code><i>attribute-name </i>[ &#8230; <i>attribute-name </i>]</dt>
+<dt><code>JobPrivateValues default</code></dt>
+<dt><code>JobPrivateValues none</code></dt>
+<dt><code>JobPrivateValues </code><i>attribute-name </i>[ &#8230; <i>attribute-name </i>]</dt>
 <dd>Specifies the list of job values to make private. The &quot;default&quot; values are &quot;job-name&quot;, &quot;job-originating-host-name&quot;, &quot;job-originating-user-name&quot;, and &quot;phone&quot;.</dd>
 <dt><code>SubscriptionPrivateAccess all</code></dt>
-<dd>
-</dd><dt><code>SubscriptionPrivateAccess default</code></dt>
-<dd>
-</dd><dt><code>SubscriptionPrivateAccess </code>{<i>user</i>|<code>@</code><i>group</i>|<code>@ACL</code>|<code>@OWNER</code>|<code>@SYSTEM</code>} &#8230;</dt>
+<dt><code>SubscriptionPrivateAccess default</code></dt>
+<dt><code>SubscriptionPrivateAccess </code>{<i>user</i>|<code>@</code><i>group</i>|<code>@ACL</code>|<code>@OWNER</code>|<code>@SYSTEM</code>} &#8230;</dt>
 <dd>Specifies an access list for a subscription&#8217;s private values. The &quot;default&quot; access list is &quot;@OWNER @SYSTEM&quot;. &quot;@ACL&quot; maps to the printer&#8217;s requesting-user-name-allowed or requesting-user-name-denied values. &quot;@OWNER&quot; maps to the job&#8217;s owner. &quot;@SYSTEM&quot; maps to the groups listed for the SystemGroup directive in the <code><a href="/docs/linux/man/5-cups-files-conf/">cups-files.conf</a></code>(5) file.</dd>
 <dt><code>SubscriptionPrivateValues all</code></dt>
-<dd>
-</dd><dt><code>SubscriptionPrivateValues default</code></dt>
-<dd>
-</dd><dt><code>SubscriptionPrivateValues none</code></dt>
-<dd>
-</dd><dt><code>SubscriptionPrivateValues </code><i>attribute-name </i>[ &#8230; <i>attribute-name </i>]</dt>
+<dt><code>SubscriptionPrivateValues default</code></dt>
+<dt><code>SubscriptionPrivateValues none</code></dt>
+<dt><code>SubscriptionPrivateValues </code><i>attribute-name </i>[ &#8230; <i>attribute-name </i>]</dt>
 <dd>Specifies the list of subscription values to make private. The &quot;default&quot; values are &quot;notify-events&quot;, &quot;notify-pull-method&quot;, &quot;notify-recipient-uri&quot;, &quot;notify-subscriber-user-name&quot;, and &quot;notify-user-data&quot;.</dd></dl>
 <h3>Deprecated Directives</h3>
 <p>The following directives are deprecated and will be removed in a future release of CUPS:</p>
@@ -475,8 +395,7 @@ description: "cupsd.conf – server configuration file for cups"
 <dt><code>Classification </code><i>banner</i></dt>
 <dd>Specifies the security classification of the server. Any valid banner name can be used, including &quot;classified&quot;, &quot;confidential&quot;, &quot;secret&quot;, &quot;topsecret&quot;, and &quot;unclassified&quot;, or the banner can be omitted to disable secure printing functions. The default is no classification banner.</dd>
 <dt><code>ClassifyOverride Yes</code></dt>
-<dd>
-</dd><dt><code>ClassifyOverride No</code></dt>
+<dt><code>ClassifyOverride No</code></dt>
 <dd>Specifies whether users may override the classification (cover page) of individual print jobs using the &quot;job-sheets&quot; option. The default is &quot;No&quot;.</dd>
 <dt><code>DefaultAuthType Negotiate</code></dt>
 <dd>Specifies that Kerberos authentication is required by default.</dd>

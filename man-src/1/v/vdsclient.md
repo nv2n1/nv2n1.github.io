@@ -23,7 +23,7 @@ description: "vdsClient – VDSM's command line interface"
 <dd>List supported methods and their params (Short help)</dd>
 <dt><code>-s</code></dt>
 <dd>Connect to server with SSL.</dd>
-<dt><code>&#8211;truststore &lt;path&gt;</code></dt>
+<dt><code>--truststore &lt;path&gt;</code></dt>
 <dd>Specify the location of VDSM&#8217;s trust store. The default location is /etc/pki/vdsm. </dd>
 </dl>
 <h2>Files</h2>

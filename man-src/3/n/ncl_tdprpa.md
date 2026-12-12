@@ -4,6 +4,7 @@ name: "ncl_tdprpa"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdprpa/"
+description: "TDPRPA - Given the parallelogram coordinates of a point, get the coordinates of its projection in the projection plane. This routine is essentially the..."
 ---
 
 TDPRPA - Given the parallelogram coordinates of a point, get the coordinates of its projection in the projection plane. This routine is essentially the inverse of the routine TDPRPI.

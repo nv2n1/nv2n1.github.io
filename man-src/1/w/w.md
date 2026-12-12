@@ -18,21 +18,21 @@ description: "w – Show who is logged on and what they are doing."
 <p> The PCPU time is the time used by the current process, named in the &quot;what&quot; field.</p>
 <h2>COMMAND-LINE OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;no-header</code></dt>
+<dt><code>-h</code>, <code>--no-header</code></dt>
 <dd> Don&#8217;t print the header.</dd>
-<dt><code>-u</code>, <code>&#8211;no-current</code></dt>
+<dt><code>-u</code>, <code>--no-current</code></dt>
 <dd> Ignores the username while figuring out the current process and cpu times. To demonstrate this, do a <code>su</code> and do a <code>w</code> and a <code>w -u.</code></dd>
-<dt><code>-s</code>, <code>&#8211;short</code></dt>
+<dt><code>-s</code>, <code>--short</code></dt>
 <dd> Use the short format. Don&#8217;t print the login time, JCPU or PCPU times.</dd>
-<dt><code>-f</code>, <code>&#8211;from</code></dt>
+<dt><code>-f</code>, <code>--from</code></dt>
 <dd> Toggle printing the <code>from</code> (remote hostname) field. The default as released is for the <code>from</code> field to not be printed, although your system administrator or distribution maintainer may have compiled a version in which the <code>from</code> field is shown by default.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help text and exit.</dd>
-<dt><code>-i</code>, <code>&#8211;ip-addr</code></dt>
+<dt><code>-i</code>, <code>--ip-addr</code></dt>
 <dd> Display IP address instead of hostname for <code>from</code> field.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Display version information.</dd>
-<dt><code>-o</code>, <code>&#8211;old-style</code></dt>
+<dt><code>-o</code>, <code>--old-style</code></dt>
 <dd> Old style output. Prints blank space for idle times less than one minute.</dd>
 <dt><code>user </code></dt>
 <dd> Show information about the specified user only.</dd></dl>

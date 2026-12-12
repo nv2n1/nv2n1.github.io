@@ -13,7 +13,7 @@ description: "knotc – Knot DNS control utility"
 <h2>Description</h2>
 <h3>Parameters:</h3>
 <dl>
-<dt><code>-c</code>, <code>&#8211;config</code> <i>file</i></dt>
+<dt><code>-c</code>, <code>--config</code> <i>file</i></dt>
 <dd>Select configuration file.</dd>
 <dt><code>-s</code> <i>server</i></dt>
 <dd>Remote UNIX socket/IP address (default /var/run/knot/knot.sock).</dd>
@@ -23,13 +23,13 @@ description: "knotc – Knot DNS control utility"
 <dd>Use key specified on the command line (default algorithm is hmac-md5).</dd>
 <dt><code>-k</code> <i>file</i></dt>
 <dd>Use key file (as in config section &#8216;keys&#8217;).</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd>Force operation &#8211; override some checks.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Verbose mode &#8211; additional runtime information.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Print version of the server.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Print help and usage.</dd></dl>
 <h3>Actions:</h3>
 <dl>
@@ -54,21 +54,14 @@ description: "knotc – Knot DNS control utility"
 <h2>Examples</h2>
 <dl>
 <dt><code>Setup a keyfile for remote control</code></dt>
-<dd>
-</dd><dt>1. Generate key:</dt>
-<dd>
-</dd><dt># dnssec-keygen -a hmac-md5 -b 256 -n HOST knotc-key</dt>
-<dd>
-</dd><dt>2. Extract secret in base64 format and create keyfile:</dt>
-<dd>
-</dd><dt># echo &quot;knotc-key hmac-md5 &lt;secret&gt;&quot; &gt; knotc.key</dt>
-<dd>
-</dd><dt>Make sure the key can be read/written only by the owner for security reasons.</dt>
-<dd>
-</dd><dt><code>Reload server remotely</code></dt>
-<dd>
-</dd><dt># knotc -s 127.0.0.1 -k knotc.key reload</dt>
-<dd></dd></dl>
+<dt>1. Generate key:</dt>
+<dt># dnssec-keygen -a hmac-md5 -b 256 -n HOST knotc-key</dt>
+<dt>2. Extract secret in base64 format and create keyfile:</dt>
+<dt># echo &quot;knotc-key hmac-md5 &lt;secret&gt;&quot; &gt; knotc.key</dt>
+<dt>Make sure the key can be read/written only by the owner for security reasons.</dt>
+<dt><code>Reload server remotely</code></dt>
+<dt># knotc -s 127.0.0.1 -k knotc.key reload</dt>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-knotd/">knotd</a></code>(8), <code><a href="/docs/linux/man/5-knot-conf/">knot.conf</a></code>(5).</p>
 <h2>Note</h2>

@@ -26,14 +26,12 @@ description: "pcre_table – format of Postfix PCRE tables"
 <dt><code>!/</code><i>pattern</i><code>/</code><i>flags result</i></dt>
 <dd>When <i>pattern</i> does <code>not</code> match the input string, use the corresponding <i>result</i> value.</dd>
 <dt><code>if /</code><i>pattern</i><code>/</code><i>flags</i></dt>
-<dd>
-</dd><dt><code>endif</code></dt>
+<dt><code>endif</code></dt>
 <dd>Match the input string against the patterns between <code>if</code> and <code>endif</code>, if and only if that same input string also matches <i>pattern</i>. The <code>if</code>..<code>endif</code> can nest. </dd>
 <p> Note: do not prepend whitespace to patterns inside <code>if</code>..<code>endif</code>. </p>
 <p> This feature is available in Postfix 2.1 and later.</p>
 <dt><code>if !/</code><i>pattern</i><code>/</code><i>flags</i></dt>
-<dd>
-</dd><dt><code>endif</code></dt>
+<dt><code>endif</code></dt>
 <dd>Match the input string against the patterns between <code>if</code> and <code>endif</code>, if and only if that same input string does <code>not</code> match <i>pattern</i>. The <code>if</code>..<code>endif</code> can nest. </dd>
 <p> Note: do not prepend whitespace to patterns inside <code>if</code>..<code>endif</code>. </p>
 <p> This feature is available in Postfix 2.1 and later.</p>
@@ -76,8 +74,8 @@ description: "pcre_table – format of Postfix PCRE tables"
 # A multi-line entry. The text is sent as one line.
 #
 /^noddy@my\.domain$/
-&nbsp;<wbr>550 This user is a funny one. You really don't want to send mail to
-&nbsp;<wbr>them as it only makes their head spin.</pre>
+&nbsp;550 This user is a funny one. You really don't want to send mail to
+&nbsp;them as it only makes their head spin.</pre>
 <h2>Example Header Filter Map</h2>
 <pre>/^Subject: make money fast/ REJECT
 /^To: friend [at] public\.com/ REJECT</pre>

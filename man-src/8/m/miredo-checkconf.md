@@ -14,9 +14,9 @@ description: "miredo-checkconf – Miredo configuration file syntax checking too
 <p><code>miredo-checkconf</code> checks the syntax of a configuration file for Miredo. miredo-checkconf exits with an error code if the syntax was found to be incorrect, contained unused directives or if the file could not be opened.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h</code> or <code>&#8211;help</code></dt>
+<dt><code>-h</code> or <code>--help</code></dt>
 <dd>Display some help and exit. </dd>
-<dt><code>-V</code> or <code>&#8211;version</code></dt>
+<dt><code>-V</code> or <code>--version</code></dt>
 <dd>Display program version and exit. </dd>
 <dt><code>config_file</code></dt>
 <dd>This optional argument specifies the path to the configuration file to be checked. If not given, the default /etc/miredo/miredo.conf will be assumed. </dd>

@@ -23,7 +23,7 @@ description: "ssteqr.f –"
  The eigenvectors of a full or band symmetric matrix can also be found
  if SSYTRD or SSPTRD or SSBTRD has been used to reduce this matrix to
  tridiagonal form.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>COMPZ</i> </dd>
@@ -74,7 +74,7 @@ description: "ssteqr.f –"
  and E contain the elements of a symmetric tridiagonal
  matrix which is orthogonally similar to the original
  matrix.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

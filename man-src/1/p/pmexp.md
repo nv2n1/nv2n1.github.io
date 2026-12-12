@@ -5,6 +5,7 @@ name: "pmexp"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pmexp/"
+description: "pmexp - show a module's exports"
 ---
 
 pmexp - show a module's exports 

@@ -24,11 +24,11 @@ description: "bundle-doctor – Checks the bundle for common problems"
 <dd>Uninstalled gems</dd>
 <dt>&bull;</dt>
 <dd>Missing dependencies</dd>
-<dd></dd></dl>
+</dl>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd>Only output warnings and errors.</dd>
-<dt><code>&#8211;gemfile=&lt;gemfile&gt;</code></dt>
+<dt><code>--gemfile=&lt;gemfile&gt;</code></dt>
 <dd>The location of the Gemfile(5) which Bundler should use. This defaults to a Gemfile(5) in the current working directory. In general, Bundler will assume that the location of the Gemfile(5) is also the project&#8217;s root and will try to find <code>Gemfile.lock</code> and <code>vendor/cache</code> relative to this location. </dd>
 </dl>

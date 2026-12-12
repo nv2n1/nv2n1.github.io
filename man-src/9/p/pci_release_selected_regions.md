@@ -4,6 +4,7 @@ name: "pci_release_selected_regions"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_release_selected_regions/"
+description: "pci_release_selected_regions - Release selected PCI I/O and memory resources"
 ---
 
 pci_release_selected_regions - Release selected PCI I/O and memory resources
@@ -15,7 +16,7 @@ pci_release_selected_regions - Release selected PCI I/O and memory resources
 <h2>Arguments</h2>
 
 <i>pdev</i>
-<dl><dd></dd><dd>PCI device whose resources were previously reserved</dd></dl>
+<dl><dd>PCI device whose resources were previously reserved</dd></dl>
  
 
  <i>bars</i>

@@ -5,6 +5,7 @@ name: "thumbnail"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-thumbnail/"
+description: "thumbnail – create a TIFF file with thumbnail images"
 ---
 
 <p> thumbnail &#8211; create a TIFF file with thumbnail images  </p>

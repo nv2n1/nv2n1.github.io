@@ -37,8 +37,7 @@ description: "dt2dv – convert a DTL text representation of a TeX DVI file to a
 <h2>AUTHOR</h2>
 <p> <code>dt2dv</code> and <code><a href="/docs/linux/man/1-dv2dt/">dv2dt</a></code>(1) were written by</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Geoffrey Tobin
 Department of Electronic Engineering
@@ -52,8 +51,7 @@ Email: &lt;G.Tobin [at] ee.latrobe.edu.au&gt;
 </dd></dl>
 <p> These manual pages were written primarily by</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Nelson H. F. Beebe, Ph.D.
 Center for Scientific Computing

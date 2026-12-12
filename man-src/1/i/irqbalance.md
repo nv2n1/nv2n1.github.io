@@ -17,25 +17,24 @@ description: "irqbalance – distribute hardware interrupts across processors on
 <p> The purpose of <code>irqbalance</code> is to distribute hardware interrupts across processors on a multiprocessor system in order to increase performance. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-o, &#8211;oneshot</code></dt>
+<dt><code>-o, --oneshot</code></dt>
 <dd> Causes irqbalance to be run once, after which the daemon exits.</dd>
-<dt>
-</dt><dd> <code>-d, &#8211;debug</code> Causes irqbalance to print extra debug information. Implies &#8211;foreground. </dd>
-<dt><code>-f, &#8211;foreground</code></dt>
+<dd> <code>-d, --debug</code> Causes irqbalance to print extra debug information. Implies &#8211;foreground. </dd>
+<dt><code>-f, --foreground</code></dt>
 <dd> Causes irqbalance to run in the foreground (without &#8211;debug). </dd>
-<dt><code>-j, &#8211;journal</code></dt>
+<dt><code>-j, --journal</code></dt>
 <dd> Enables log output optimized for systemd-journal. </dd>
-<dt><code>-p, &#8211;powerthresh=&lt;threshold&gt;</code></dt>
+<dt><code>-p, --powerthresh=&lt;threshold&gt;</code></dt>
 <dd> Set the threshold at which we attempt to move a CPU into powersave mode If more than &lt;threshold&gt; CPUs are more than 1 standard deviation below the average CPU softirq workload, and no CPUs are more than 1 standard deviation above (and have more than 1 IRQ assigned to them), attempt to place 1 CPU in powersave mode. In powersave mode, a CPU will not have any IRQs balanced to it, in an effort to prevent that CPU from waking up without need. </dd>
-<dt><code>-i, &#8211;banirq=&lt;irqnum&gt;</code></dt>
-<dd> Add the specified IRQ to the set of banned IRQs. irqbalance will not affect the affinity of any IRQs on the banned list, allowing them to be specified manually. This option is additive and can be specified multiple times. For example to ban IRQs 43 and 44 from balancing, use the following command line: <code>irqbalance &#8211;banirq=43 &#8211;banirq=44</code> </dd>
-<dt><code>-m, &#8211;banmod=&lt;module_name&gt;</code></dt>
-<dd> Add the specified module to the set of banned modules, similar to &#8211;banirq. irqbalance will not affect the affinity of any IRQs of given modules, allowing them to be specified manually. This option is additive and can be specified multiple times. For example to ban all IRQs of module foo and module bar from balancing, use the following command line: <code>irqbalance &#8211;banmod=foo &#8211;banmod=bar</code> </dd>
-<dt><code>-c, &#8211;deepestcache=&lt;integer&gt;</code></dt>
-<dd> This allows a user to specify the cache level at which irqbalance partitions cache domains. Specifying a deeper cache may allow a greater degree of flexibility for irqbalance to assign IRQ affinity to achieve greater performance increases, but setting a cache depth too large on some systems (specifically where all CPUs on a system share the deepest cache level), will cause irqbalance to see balancing as unnecessary. <code>irqbalance &#8211;deepestcache=2</code></dd></dl>
+<dt><code>-i, --banirq=&lt;irqnum&gt;</code></dt>
+<dd> Add the specified IRQ to the set of banned IRQs. irqbalance will not affect the affinity of any IRQs on the banned list, allowing them to be specified manually. This option is additive and can be specified multiple times. For example to ban IRQs 43 and 44 from balancing, use the following command line: <code>irqbalance --banirq=43 --banirq=44</code> </dd>
+<dt><code>-m, --banmod=&lt;module_name&gt;</code></dt>
+<dd> Add the specified module to the set of banned modules, similar to &#8211;banirq. irqbalance will not affect the affinity of any IRQs of given modules, allowing them to be specified manually. This option is additive and can be specified multiple times. For example to ban all IRQs of module foo and module bar from balancing, use the following command line: <code>irqbalance --banmod=foo --banmod=bar</code> </dd>
+<dt><code>-c, --deepestcache=&lt;integer&gt;</code></dt>
+<dd> This allows a user to specify the cache level at which irqbalance partitions cache domains. Specifying a deeper cache may allow a greater degree of flexibility for irqbalance to assign IRQ affinity to achieve greater performance increases, but setting a cache depth too large on some systems (specifically where all CPUs on a system share the deepest cache level), will cause irqbalance to see balancing as unnecessary. <code>irqbalance --deepestcache=2</code></dd></dl>
 <p> The default value for deepestcache is 2. </p>
 <dl>
-<dt><code>-l, &#8211;policyscript=&lt;script&gt;</code></dt>
+<dt><code>-l, --policyscript=&lt;script&gt;</code></dt>
 <dd> When specified, the referenced script or directory will execute once for each discovered IRQ, with the sysfs device path and IRQ number passed as arguments. Note that the device path argument will point to the parent directory from which the IRQ attributes directory may be directly opened. Policy scripts specified need to be owned and executable by the user of irqbalance process, if a directory is specified, non-executable files will be skipped. The script may specify zero or more key=value pairs that will guide irqbalance in the management of that IRQ. Key=value pairs are printed by the script on stdout and will be captured and interpreted by irqbalance. Irqbalance expects a zero exit code from the provided utility. Recognized key=value pairs are:</dd>
 <dt><i>ban=[true | false]</i></dt>
 <dd> Directs irqbalance to exclude the passed in IRQ from balancing.</dd>
@@ -51,9 +50,9 @@ description: "irqbalance – distribute hardware interrupts across processors on
 <dd> This indicates that the script has no policy for the referenced irq, and that script processing should continue</dd>
 <dt><i>2</i></dt>
 <dd> This indicates that an error has occurred in the script, and it should be skipped (further processing to continue) </dd>
-<dt><code>-s, &#8211;pid=&lt;file&gt;</code></dt>
+<dt><code>-s, --pid=&lt;file&gt;</code></dt>
 <dd> Have irqbalance write its process id to the specified file. By default no pidfile is written. The written pidfile is automatically unlinked when irqbalance exits. It is ignored when used with &#8211;debug or &#8211;foreground.</dd>
-<dt><code>-t, &#8211;interval=&lt;time&gt;</code></dt>
+<dt><code>-t, --interval=&lt;time&gt;</code></dt>
 <dd> Set the measurement time for irqbalance. irqbalance will sleep for &lt;time&gt; seconds between samples of the irq load on the system cpus. Defaults to 10.</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>

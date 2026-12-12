@@ -4,6 +4,7 @@ name: "snd_soc_add_dai_controls"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_add_dai_controls/"
+description: "snd_soc_add_dai_controls - add an array of controls to a DAI. Convienience function to add a list of controls."
 ---
 
 snd_soc_add_dai_controls - add an array of controls to a DAI. Convienience function to add a list of controls.
@@ -15,7 +16,7 @@ snd_soc_add_dai_controls - add an array of controls to a DAI. Convienience funct
 <h2>Arguments</h2>
 
 <i>dai</i>
-<dl><dd></dd><dd>DAI to add controls to</dd></dl>
+<dl><dd>DAI to add controls to</dd></dl>
  
 
  <i>controls</i>

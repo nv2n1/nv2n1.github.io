@@ -4,6 +4,7 @@ name: "gen_new_estimator"
 section: "9"
 letter: "g"
 url: "/docs/linux/man/9-gen_new_estimator/"
+description: "gen_new_estimator - create a new rate estimator"
 ---
 
 gen_new_estimator - create a new rate estimator
@@ -15,7 +16,7 @@ gen_new_estimator - create a new rate estimator
 <h2>Arguments</h2>
 
 <i>bstats</i>
-<dl><dd></dd><dd>basic statistics</dd></dl>
+<dl><dd>basic statistics</dd></dl>
  
 
  <i>cpu_bstats</i>

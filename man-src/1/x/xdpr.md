@@ -41,8 +41,7 @@ description: "xdpr – dump an X window directly to a printer"
 <dt><code>ps</code></dt>
 <dd> PostScript printer</dd></dl>
 </dl>
-<dt>
-</dt><dd> The default is PostScript. <code>-device lw</code> (LaserWriter) is equivalent to <code>-device ps</code> and is provided only for backwards compatibility.</dd>
+<dd> The default is PostScript. <code>-device lw</code> (LaserWriter) is equivalent to <code>-device ps</code> and is provided only for backwards compatibility.</dd>
 <dt><code>-help</code></dt>
 <dd> This option displays the list of options known to <i>xdpr.</i></dd></dl>
 <p> Any other arguments will be passed to the <i>xwd,</i> <i>xpr,</i> and <i>lpr</i> or <i>lp</i> commands as appropriate for each.</p>

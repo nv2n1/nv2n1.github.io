@@ -4,6 +4,7 @@ name: "stdfutureshare"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfutureshare/"
+description: "std::future<T>::share - std::future<T>::share"
 ---
 
 std::future&lt;T&gt;::share - std::future&lt;T&gt;::share
@@ -34,5 +35,5 @@ LWG_2556 C++11 share() requires valid() to be true requirement removed and made 
 <h2>See also</h2>
 
 shared_future waits for a value (possibly referenced by other futures) that is set asynchronously 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

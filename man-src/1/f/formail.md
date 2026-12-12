@@ -10,15 +10,15 @@ description: "formail – mail (re)formatter"
 
 <p> formail &#8211; mail (re)formatter </p>
 <h2>SYNOPSIS</h2>
-<p> <code>formail</code> [<i></i><code>+</code>skip] [<i></i><code>&#8211;</code>total] [<code>-bczfrktedqBY</code>] [<code>-p</code> <i>prefix</i>]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [<code>-D</code> <i>maxlen idcache</i>]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [<code>-l</code> <i>folder</i>]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [<code>-x</code> <i>headerfield</i>] [<code>-X</code> <i>headerfield</i>]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [<code>-a</code> <i>headerfield</i>] [<code>-A</code> <i>headerfield</i>]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [<code>-i</code> <i>headerfield</i>] [<code>-I</code> <i>headerfield</i>]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [<code>-u</code> <i>headerfield</i>] [<code>-U</code> <i>headerfield</i>]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [<code>-R</code> <i>oldfield</i> <i>newfield</i>]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [<code>-n</code> [<i>maxprocs</i> ]] [<code>-m</code> <i>minfields</i>] [<code>-s</code> [<i>command</i> [<i>arg</i> &#8230;]]]<br/>
+<p> <code>formail</code> [<i></i><code>+</code>skip] [<i></i><code>--</code>total] [<code>-bczfrktedqBY</code>] [<code>-p</code> <i>prefix</i>]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code>-D</code> <i>maxlen idcache</i>]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code>-l</code> <i>folder</i>]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code>-x</code> <i>headerfield</i>] [<code>-X</code> <i>headerfield</i>]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code>-a</code> <i>headerfield</i>] [<code>-A</code> <i>headerfield</i>]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code>-i</code> <i>headerfield</i>] [<code>-I</code> <i>headerfield</i>]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code>-u</code> <i>headerfield</i>] [<code>-U</code> <i>headerfield</i>]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code>-R</code> <i>oldfield</i> <i>newfield</i>]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code>-n</code> [<i>maxprocs</i> ]] [<code>-m</code> <i>minfields</i>] [<code>-s</code> [<i>command</i> [<i>arg</i> &#8230;]]]<br/>
  <code>formail</code> <code>-v</code> </p>
 <h2>DESCRIPTION</h2>
 <p> <code>formail</code> is a filter that can be used to force mail into mailbox format, perform `From &#8216; escaping, generate auto-replying headers, do simple header munging/extracting or split up a mailbox/digest/articles file. The mail/mailbox/article contents will be expected on stdin. </p>
@@ -54,71 +54,70 @@ description: "formail – mail (re)formatter"
  Tp <i></i><code>-U</code> headerfield Make the last occurrence of this field unique, and thus delete all preceding occurrences of it.<br/>
  Tp <i></i><code>-R</code> oldfield newfield Renames all occurrences of the fieldname <i>oldfield</i> into <i>newfield</i>.<br/>
  Tp <i></i><code>+</code>skip Skip the first <i>skip</i> messages while splitting.<br/>
- Tp <i></i><code>&#8211;</code>total Output at most <i>total</i> messages while splitting. </p>
+ Tp <i></i><code>--</code>total Output at most <i>total</i> messages while splitting. </p>
 <h2>NOTES</h2>
 <p> When renaming, removing, or extracting fields, partial fieldnames may be used to specify all fields that start with the specified value. </p>
 <p> By default, when generating an auto-reply header procmail selects the envelope sender from the input message. This is correct for vacation messages and other automatic replies regarding the routing or delivery of the original message. If the sender is expecting a reply or the reply is being generated in response to the contents of the original message then the -t option should be used. </p>
 <p> <code>RFC822</code>, the original standard governing the format of Internet mail messages, did not specify whether Resent header fields (those that begin with `Resent-&#8216;, such as `Resent-From:&#8217;) should be considered when generating a reply. Since then, the recommended usage of the Resent headers has evolved to consider them as purely informational and not for use when generating a reply. This has been codified in <code>RFC2822</code>, the new Internet Message Format standard, which states in part:</p>
 <dl>
-<dt>
-</dt><dd> Resent fields are used to identify a message as having been reintroduced into the transport system by a user. The purpose of using resent fields is to have the message appear to the final recipient as if it were sent directly by the original sender, with all of the original fields remaining the same&#8230;.They MUST NOT be used in the normal processing of replies or other such automatic actions on messages.</dd></dl>
+<dd> Resent fields are used to identify a message as having been reintroduced into the transport system by a user. The purpose of using resent fields is to have the message appear to the final recipient as if it were sent directly by the original sender, with all of the original fields remaining the same&#8230;.They MUST NOT be used in the normal processing of replies or other such automatic actions on messages.</dd></dl>
 <p> While formail now ignores Resent headers when generating header replies, versions of formail prior to 3.14 gave such headers a high precedence. If the old behavior is needed for established applications it can be specified by calling formail with the option `-a Resent-&#8216; in addition to the -r and -t options. This usage is deprecated and should not be used in new applications. </p>
 <h2>ENVIRONMENT</h2>
 <p> Tp .B FILENO <code>FILENO</code> While splitting, formail assigns the message number currently being output to this variable. By presetting FILENO, you can change the initial message number being used and the width of the zero-padded output. If FILENO is unset it will default to 000. If FILENO is non-empty and does not contain a number, FILENO generation is disabled. </p>
 <h2>EXAMPLES</h2>
 <p> To split up a digest one usually uses: </p>
 <pre>
-<dl><dt></dt><dd>formail +1 -ds &gt;&gt;the_mailbox_of_your_choice
+<dl><dd>formail +1 -ds &gt;&gt;the_mailbox_of_your_choice
 </dd></dl>
 </pre>
 <p> or </p>
 <pre>
-<dl><dt></dt><dd>formail +1 -ds procmail
+<dl><dd>formail +1 -ds procmail
 </dd></dl>
 </pre>
 <p> To remove all Received: fields from the header: </p>
 <pre>
-<dl><dt></dt><dd>formail -I Received:
+<dl><dd>formail -I Received:
 </dd></dl>
 </pre>
 <p> To remove all fields except From: and Subject: from the header: </p>
 <pre>
-<dl><dt></dt><dd>formail -k -X From: -X Subject:
+<dl><dd>formail -k -X From: -X Subject:
 </dd></dl>
 </pre>
 <p> To supersede the Reply-To: field in a header you could use: </p>
 <pre>
-<dl><dt></dt><dd>formail -i &quot;Reply-To: foo@bar&quot;
+<dl><dd>formail -i &quot;Reply-To: foo@bar&quot;
 </dd></dl>
 </pre>
 <p> To convert a non-standard mailbox file into a standard mailbox file you can use: </p>
 <pre>
-<dl><dt></dt><dd>formail -ds &lt;old_mailbox &gt;&gt;new_mailbox
+<dl><dd>formail -ds &lt;old_mailbox &gt;&gt;new_mailbox
 </dd></dl>
 </pre>
 <p> Or, if you have a very tolerant mailer: </p>
 <pre>
-<dl><dt></dt><dd>formail -a Date: -ds &lt;old_mailbox &gt;&gt;new_mailbox
+<dl><dd>formail -a Date: -ds &lt;old_mailbox &gt;&gt;new_mailbox
 </dd></dl>
 </pre>
 <p> To extract the header from a message: </p>
 <pre>
-<dl><dt></dt><dd>formail -X &quot;&quot;
+<dl><dd>formail -X &quot;&quot;
 </dd></dl>
 </pre>
 <p> or </p>
 <pre>
-<dl><dt></dt><dd>sed -e '/^$/ q'
+<dl><dd>sed -e '/^$/ q'
 </dd></dl>
 </pre>
 <p> To extract the body from a message: </p>
 <pre>
-<dl><dt></dt><dd>formail -I &quot;&quot;
+<dl><dd>formail -I &quot;&quot;
 </dd></dl>
 </pre>
 <p> or </p>
 <pre>
-<dl><dt></dt><dd>sed -e '1,/^$/ d'
+<dl><dd>sed -e '1,/^$/ d'
 </dd></dl>
 </pre>
 <h2>SEE ALSO</h2>
@@ -158,30 +157,30 @@ From [	 ]*[^
 <h2>MAILINGLIST</h2>
 <p> There exists a mailinglist for questions relating to any program in the procmail package: </p>
 <pre>
-<dl><dt></dt><dd>&lt;procmail-users [at] procmail.org&gt;
-</dd><dl><dt></dt><dd>for submitting questions/answers.
+<dl><dd>&lt;procmail-users [at] procmail.org&gt;
+</dd><dl><dd>for submitting questions/answers.
 </dd></dl>
 </pre>
 <p> &lt;procmail-users-request [at] procmail.org&gt; </p>
 <pre>
-<dl><dt></dt><dd>for subscription requests.
+<dl><dd>for subscription requests.
 </dd></dl>
 </pre>
 </dl>
 <p> If you would like to stay informed about new versions and official patches send a subscription request to </p>
 <pre>
-<dl><dt></dt><dd>procmail-announce-request [at] procmail.org
+<dl><dd>procmail-announce-request [at] procmail.org
 </dd></dl>
 </pre>
 <p> (this is a readonly list). </p>
 <h2>AUTHORS</h2>
 <p> Stephen R. van den Berg </p>
 <pre>
-<dl><dt></dt><dd>&lt;srb [at] cuci.nl&gt;
+<dl><dd>&lt;srb [at] cuci.nl&gt;
 </dd></dl>
 </pre>
 <p> Philip A. Guenther </p>
 <pre>
-<dl><dt></dt><dd>&lt;guenther [at] sendmail.com&gt;
+<dl><dd>&lt;guenther [at] sendmail.com&gt;
 </dd></dl>
 </pre>

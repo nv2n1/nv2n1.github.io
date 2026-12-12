@@ -4,6 +4,7 @@ name: "stdmutexlock"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmutexlock/"
+description: "std::mutex::lock - std::mutex::lock"
 ---
 
 std::mutex::lock - std::mutex::lock
@@ -62,16 +63,16 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;0 =&gt; 1 
-&nbsp;<wbr>&nbsp;1 =&gt; 2 
-&nbsp;<wbr>&nbsp;0 =&gt; 3 
-&nbsp;<wbr>&nbsp;1 =&gt; 4 
-&nbsp;<wbr>&nbsp;0 =&gt; 5 
-&nbsp;<wbr>&nbsp;1 =&gt; 6
+&nbsp;&nbsp;0 =&gt; 1 
+&nbsp;&nbsp;1 =&gt; 2 
+&nbsp;&nbsp;0 =&gt; 3 
+&nbsp;&nbsp;1 =&gt; 4 
+&nbsp;&nbsp;0 =&gt; 5 
+&nbsp;&nbsp;1 =&gt; 6
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tries to lock the mutex, returns if the mutex is not available 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tries to lock the mutex, returns if the mutex is not available 
 try_lock <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unlocks the mutex 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unlocks the mutex 
 unlock <i>(public member function)</i> 

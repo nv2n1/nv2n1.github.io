@@ -23,17 +23,17 @@ description: "osinfo-db-import – Import an osinfo database archive"
 <p> If run by a privileged account (ie root), the <code>local</code> database location will be used by default, otherwise the <code>user</code> location will be used.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;user</code></dt>
+<dt><code>--user</code></dt>
 <dd> Override the default behaviour to force installation into the <code>user</code> database location.</dd>
-<dt><code>&#8211;local</code></dt>
+<dt><code>--local</code></dt>
 <dd> Override the default behaviour to force installation into the <code>local</code> database location.</dd>
-<dt><code>&#8211;system</code></dt>
+<dt><code>--system</code></dt>
 <dd> Override the default behaviour to force installation into the <code>system</code> database location.</dd>
-<dt><code>&#8211;dir=PATH</code></dt>
+<dt><code>--dir=PATH</code></dt>
 <dd> Override the default behaviour to force installation into the custom directory <code>PATH</code>.</dd>
-<dt><code>&#8211;root=PATH</code></dt>
+<dt><code>--root=PATH</code></dt>
 <dd> Prefix the installation location with the root directory given by <tt>&quot;PATH&quot;</tt>. This is useful when wishing to install into a chroot environment or equivalent.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Display verbose progress information when installing files</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> The exit status will be 0 if all files were installed successfully, or 1 if at least one file could not be installed.</p>

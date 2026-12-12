@@ -23,7 +23,7 @@ xcb_x_print_print_query_screens_cookie_t xcb_x_print_print_query_screens(xcb_con
 } <code>xcb_x_print_print_query_screens_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_x_print_print_query_screens_reply_t *<code>xcb_x_print_print_query_screens_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_x_print_print_query_screens_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_x_print_print_query_screens_reply_t *<code>xcb_x_print_print_query_screens_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_x_print_print_query_screens_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>xcb_window_t *<code>xcb_x_print_print_query_screens_roots</code>(const xcb_x_print_print_query_screens_request_t *<i>reply</i>);</dd>

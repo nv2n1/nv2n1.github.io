@@ -13,8 +13,7 @@ description: "cdev_add – add a char device to the system"
 <h2>Arguments</h2>
 <p><i>p</i></p>
 <dl>
-<dd>
-</dd><dd>the cdev structure for the device</dd></dl>
+<dd>the cdev structure for the device</dd></dl>
 <p> <i>dev</i></p>
 <dl>
 <dd>the first device number for which this device is responsible</dd></dl>

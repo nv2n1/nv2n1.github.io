@@ -4,6 +4,7 @@ name: "xdr_read_pages"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xdr_read_pages/"
+description: "xdr_read_pages - Ensure page-based XDR data to decode is aligned at current pointer position"
 ---
 
 xdr_read_pages - Ensure page-based XDR data to decode is aligned at current pointer position
@@ -15,7 +16,7 @@ xdr_read_pages - Ensure page-based XDR data to decode is aligned at current poin
 <h2>Arguments</h2>
 
 <i>xdr</i>
-<dl><dd></dd><dd>pointer to xdr_stream struct</dd></dl>
+<dl><dd>pointer to xdr_stream struct</dd></dl>
  
 
  <i>len</i>

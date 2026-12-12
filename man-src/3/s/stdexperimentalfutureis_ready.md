@@ -4,6 +4,7 @@ name: "stdexperimentalfutureis_ready"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfutureis_ready/"
+description: "std::experimental::future<T>::is_ready - std::experimental::future<T>::is_ready"
 ---
 
 std::experimental::future&lt;T&gt;::is_ready - std::experimental::future&lt;T&gt;::is_ready
@@ -29,5 +30,5 @@ true if the associated shared state is ready, otherwise false.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if the future has a shared state 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if the future has a shared state 
 valid <i>(public member function of std::future&lt;T&gt;)</i> 

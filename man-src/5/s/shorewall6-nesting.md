@@ -5,6 +5,7 @@ name: "shorewall6-nesting"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-shorewall6-nesting/"
+description: "nesting – shorewall6 Nested Zones"
 ---
 
 <p> nesting &#8211; shorewall6 Nested Zones </p>

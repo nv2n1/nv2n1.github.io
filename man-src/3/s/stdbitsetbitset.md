@@ -107,17 +107,17 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;00000000<br/>
-&nbsp;<wbr>&nbsp;00101010<br/>
-&nbsp;<wbr>&nbsp;0000001111111111111111111111111111111111111111111111111111111111111111<br/>
-&nbsp;<wbr>&nbsp;11110000<br/>
-&nbsp;<wbr>&nbsp;00110010<br/>
-&nbsp;<wbr>&nbsp;00000010<br/>
-&nbsp;<wbr>&nbsp;00000001<br/>
-&nbsp;<wbr>&nbsp;01001101<br/>
-&nbsp;<wbr>&nbsp;00001111</p>
+<p>&nbsp;&nbsp;00000000<br/>
+&nbsp;&nbsp;00101010<br/>
+&nbsp;&nbsp;0000001111111111111111111111111111111111111111111111111111111111111111<br/>
+&nbsp;&nbsp;11110000<br/>
+&nbsp;&nbsp;00110010<br/>
+&nbsp;&nbsp;00000010<br/>
+&nbsp;&nbsp;00000001<br/>
+&nbsp;&nbsp;01001101<br/>
+&nbsp;&nbsp;00001111</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets bits to true or given value<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets bits to true or given value<br/>
 set <i>(public member function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets bits to false<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets bits to false<br/>
 reset <i>(public member function)</i> </p>

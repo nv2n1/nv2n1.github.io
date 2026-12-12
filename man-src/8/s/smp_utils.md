@@ -29,11 +29,11 @@ description: "smp_* – invoke a SAS Serial Management Protocol (SMP) function"
 <dd>This interface is more generic and supported by several SAS HBA drivers including mptsas (and mpt2sas). It was introduced in the Linux 2.6.24 kernel. The SMP functions are passed to the kernel via the bsg driver using a format known as &quot;SCSI Generic Version 4&quot; which gives this interface its name: &quot;sgv4&quot; or just &quot;sg&quot;. The SAS transport layer within the SCSI sub-system unpacks the SMP requests and forwards them to SAS low level drivers that support this interface. The <i>SMP_DEVICE</i> is either a member of the &#8216;/sys/class/bsg&#8217; directory (e.g. /sys/class/bsg/expander-6:0 ) or a device node made for the bsg driver (e.g. /dev/bsg/expander-6:0 ). Such device nodes are dynamic (i.e. they don&#8217;t have fixed major and minor numbers) and should correspond to the major and minor numbers found in the &#8216;sys/class/bsg/&lt;smp_target_device&gt;/dev&#8217; file.</dd></dl>
 <h2>Freebsd Interface</h2>
 <p>The CAM subsystem has been enhanced in FreeBSD 9 to pass-through SMP requests and return the corresponding responses. However CAM does not directly access expander devices because they are not SCSI devices. It makes the assumption that each SAS expander has an integrated SES (enclosure) device and that is addressed. This assumption seems to be true for SAS-2 expanders but not some SAS-1 expanders. Thus invocations look like this: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>smp_discover&nbsp;<wbr>/dev/ses0 </p>
+<p>&nbsp;&nbsp;#&nbsp;smp_discover&nbsp;/dev/ses0 </p>
 <p> where /dev/ses0 is a SES device associated with a SAS expander.</p>
 <h2>Solaris Interface</h2>
 <p>The USMP pass-through mechanism is used. Invocations look like this: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>smp_rep_manufacturer&nbsp;<wbr>/dev/smp/expd0</p>
+<p>&nbsp;&nbsp;#&nbsp;smp_rep_manufacturer&nbsp;/dev/smp/expd0</p>
 <h2>Environment Variables</h2>
 <p>If the device name is not given then the SMP_UTILS_DEVICE environment variable is checked and if present its contents are used as the device name. </p>
 <p> If the SAS address (of the SMP target) is not given and it is required (i.e. it is not implicit in the device name) then the SMP_UTILS_SAS_ADDR environment variable is checked and if present its contents are used as the SAS address. SAS addresses are usually given in hex indicated by a leading &#8216;0x&#8217; or trailing &#8216;h&#8217;. </p>
@@ -41,28 +41,28 @@ description: "smp_* – invoke a SAS Serial Management Protocol (SMP) function"
 <h2>Common Options</h2>
 <p>Mandatory arguments to long options are mandatory for short options as well. If an option takes a numeric argument then that argument is assumed to be decimal unless otherwise indicated (e.g. with a leading &quot;0x&quot; or a trailing &quot;h&quot;).</p>
 <dl>
-<dt><code>-E</code>, <code>&#8211;expected</code>=<i>EX</i></dt>
+<dt><code>-E</code>, <code>--expected</code>=<i>EX</i></dt>
 <dd>revision 4a of the SAS-2 draft introduced an &#8216;expected expander change count&#8217; field in some SMP requests. The idea is to detect other SMP initiators trying to change the state of an expander. The value <i>EX</i> is from 0 to 65535 inclusive with 0 being the default value. When <i>EX</i> is greater than zero then if the value doesn&#8217;t match the expander change count of the SMP target (i.e. the expander) when the request arrives then the target ignores the request and sets a function result of &quot;invalid expander change count&quot; in the response.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>output the usage message for the utility then exit.</dd>
-<dt><code>-H</code>, <code>&#8211;hex</code></dt>
+<dt><code>-H</code>, <code>--hex</code></dt>
 <dd>output the response in hexadecimal. This does not include the trailing CRC field.</dd>
-<dt><code>-I</code>, <code>&#8211;interface</code>=<i>PARAMS</i></dt>
+<dt><code>-I</code>, <code>--interface</code>=<i>PARAMS</i></dt>
 <dd>interface specific parameters. This option is usually not needed since the interface type is guessed by a utility based on the characteristics of the given <i>SMP_DEVICE</i> argument or what is in the corresponding environment variables. <i>PARAMS</i> is of the form: <i>INTF[,force]</i>. If the guess doesn&#8217;t work then the interface can be specified by giving a <i>INTF</i> of either &#8216;mpt&#8217; or &#8216;sgv4&#8217;. Sanity checks are still performed and a utility may refuse if it doesn&#8217;t agree with the given <i>INTF</i>. If the user is really sure then adding a &#8216;,force&#8217; will force the utility to use the given interface.</dd>
-<dt><code>-r</code>, <code>&#8211;raw</code></dt>
+<dt><code>-r</code>, <code>--raw</code></dt>
 <dd>send the response to stdout in binary. This does not include the trailing CRC field. All error messages are sent to stderr.</dd>
-<dt><code>-s</code>, <code>&#8211;sa</code>=<i>SAS_ADDR</i></dt>
+<dt><code>-s</code>, <code>--sa</code>=<i>SAS_ADDR</i></dt>
 <dd>specifies the SAS address of the SMP target device. Typically this is an expander. This option may not be needed if the <i>SMP_DEVICE</i> has the target&#8217;s SAS address associated with it. The <i>SAS_ADDR</i> is in decimal but most SAS addresses are shown in hexadecimal. To give a number in hexadecimal either prefix it with &#8216;0x&#8217; or put a trailing &#8216;h&#8217; on it. If this option is not given then the value in the environment variable SMP_UTILS_SAS_ADDR is used.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase the verbosity of the output. Can be used multiple times.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print the version string and then exit.</dd></dl>
 <h2>Exit Status</h2>
 <p>To aid scripts that call these utilities, the exit status is set to indicate success (0) or failure (1 or more):</p>
 <dl>
 <dt><code>0</code></dt>
 <dd>success</dd>
-<dt><code>1 &#8211; 63</code></dt>
+<dt><code>1 -- 63</code></dt>
 <dd>reserved for SMP function result codes. See the SAS-2 (or later) draft, in the section on the application layer, drilling down further: management application layer then SMP functions. Here are some common function result codes: 1 [unknown SMP function], 2 [SMP function failed], 16 [phy does not exist], 17 [index does not exist], 18 [phy does not support SATA], 19 [unknown phy operation], 22 [phy vacant] and 35 [zone lock violation].</dd>
 <dt><code>91</code></dt>
 <dd>syntax error. Either illegal options, options with bad arguments or a combination of options that is not permitted.</dd>

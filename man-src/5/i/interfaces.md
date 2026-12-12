@@ -129,12 +129,10 @@ iface eth0.3 inet static
 <dt><code>pre-up</code><i> command</i></dt>
 <dd>Run <i>command</i> before bringing the interface up. If this command fails then <code>ifup</code> aborts, refraining from marking the interface as configured, prints an error message, and exits with status 0. This behavior may change in the future.</dd>
 <dt><code>up</code><i> command</i></dt>
-<dd>
-</dd><dt><code>post-up</code><i> command</i></dt>
+<dt><code>post-up</code><i> command</i></dt>
 <dd>Run <i>command</i> after bringing the interface up. If this command fails then <code>ifup</code> aborts, refraining from marking the interface as configured (even though it has really been configured), prints an error message, and exits with status 0. This behavior may change in the future.</dd>
 <dt><code>down</code><i> command</i></dt>
-<dd>
-</dd><dt><code>pre-down</code><i> command</i></dt>
+<dt><code>pre-down</code><i> command</i></dt>
 <dd>Run <i>command</i> before taking the interface down. If this command fails then <code>ifdown</code> aborts, marks the interface as deconfigured (even though it has not really been deconfigured), and exits with status 0. This behavior may change in the future.</dd>
 <dt><code>post-down</code><i> command</i></dt>
 <dd>Run <i>command</i> after taking the interface down. If this command fails then <code>ifdown</code> aborts, marks the interface as deconfigured, and exits with status 0. This behavior may change in the future.</dd>
@@ -164,19 +162,19 @@ iface eth0.3 inet static
 <dt><code>METHOD</code></dt>
 <dd>The method of the interface (e.g., <i>static</i>), or &quot;none&quot; (see below).</dd>
 <dt><code>CLASS</code></dt>
-<dd>The class of interfaces being processed. This is a copy of the value given to the <code>&#8211;allow</code> option when running ifup or ifdown, otherwise it is set to &quot;auto&quot; when the <code>&#8211;all</code> option is used.</dd>
+<dd>The class of interfaces being processed. This is a copy of the value given to the <code>--allow</code> option when running ifup or ifdown, otherwise it is set to &quot;auto&quot; when the <code>--all</code> option is used.</dd>
 <dt><code>CLASS</code></dt>
-<dd>The class of interfaces being processed. This is a copy of the value given to the <code>&#8211;allow</code> option when running ifup or ifdown, otherwise it is set to &quot;auto&quot; when the <code>&#8211;all</code> option is used.</dd>
+<dd>The class of interfaces being processed. This is a copy of the value given to the <code>--allow</code> option when running ifup or ifdown, otherwise it is set to &quot;auto&quot; when the <code>--all</code> option is used.</dd>
 <dt><code>MODE</code></dt>
 <dd><i>start</i> if run from ifup, <i>stop</i> if run from ifdown.</dd>
 <dt><code>PHASE</code></dt>
 <dd>As per MODE, but with finer granularity, distinguishing the <i>pre-up</i>, <i>post-up</i>, <i>pre-down</i> and <i>post-down</i> phases.</dd>
 <dt><code>VERBOSITY</code></dt>
-<dd>Indicates whether <code>&#8211;verbose</code> was used; set to 1 if so, 0 if not.</dd>
+<dd>Indicates whether <code>--verbose</code> was used; set to 1 if so, 0 if not.</dd>
 <dt><code>PATH</code></dt>
 <dd>The command search path: <i>/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin</i></dd></dl>
 <p> Additionally, all options given in an interface definition stanza are exported to the environment in upper case with &quot;IF_&quot; prepended and with hyphens converted to underscores and non-alphanumeric characters discarded. </p>
-<p> When ifupdown is being called with the <code>&#8211;all</code> option, before doing anything to interfaces, it calls all the hook scripts (<i>pre-up</i> or <i>down</i>) with <code>IFACE</code> set to &quot;&#8211;all&quot;, <code>LOGICAL</code> set to the current value of &#8211;allow parameter (or &quot;auto&quot; if it&#8217;s not set), <code>ADDRFAM</code>=&quot;meta&quot; and <code>METHOD</code>=&quot;none&quot;. After all the interfaces have been brought up or taken down, the appropriate scripts (<i>up</i> or <i>post-down</i>) are executed.</p>
+<p> When ifupdown is being called with the <code>--all</code> option, before doing anything to interfaces, it calls all the hook scripts (<i>pre-up</i> or <i>down</i>) with <code>IFACE</code> set to &quot;&#8211;all&quot;, <code>LOGICAL</code> set to the current value of &#8211;allow parameter (or &quot;auto&quot; if it&#8217;s not set), <code>ADDRFAM</code>=&quot;meta&quot; and <code>METHOD</code>=&quot;none&quot;. After all the interfaces have been brought up or taken down, the appropriate scripts (<i>up</i> or <i>post-down</i>) are executed.</p>
 <h2>Concurrency And Parallel Execution</h2>
 <p>Ifupdown uses per-interface locking to ensure that concurrent ifup and ifdown calls to the same interface are run in serial. However, calls to different interfaces will be able to run in parallel. It is therefore important that any hook scripts and <i>pre-up</i>, <i>up</i>, <i>down</i> and <i>post-down</i> commands are written with the possibility of parallel execution in mind. </p>
 <p> It is allowed to recursively call <code>ifup</code> and <code>ifdown</code> from hook scripts and interface commands, as long as these calls refer to a different interface than the one that is already being (de)configured. Loops are detected and will result in the call failing instead of a deadlock, although it is best if one does not rely on that.</p>
@@ -190,17 +188,15 @@ iface eth0.3 inet static
 <p>This method may be used to define the IPv4 loopback interface. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>(No options)</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>The static Method</h3>
 <p>This method may be used to define Ethernet interfaces with statically allocated IPv4 addresses. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>address</code><i> address </i></dt>
 <dd>Address (dotted quad/netmask) <code>required</code></dd>
 <dt><code>netmask</code><i> mask </i></dt>
@@ -224,8 +220,7 @@ iface eth0.3 inet static
 <p>This method may be used to define interfaces for which no configuration is done by default. Such interfaces can be configured manually by means of <code>up</code> and <code>down</code> commands or /etc/network/if-*.d scripts. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>hwaddress</code><i> address </i></dt>
 <dd>Link local address or &quot;random&quot;.</dd>
 <dt><code>mtu</code><i> size </i></dt>
@@ -235,8 +230,7 @@ iface eth0.3 inet static
 <p>This method may be used to obtain an address via DHCP with any of the tools: dhclient, pump, udhcpc, dhcpcd. (They have been listed in their order of precedence.) If you have a complicated DHCP setup you should note that some of these clients use their own configuration files and do not obtain their configuration information via <code>ifup</code>. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>hostname</code><i> hostname </i></dt>
 <dd>Hostname to be requested (pump, dhcpcd, udhcpc)</dd>
 <dt><code>metric</code><i> metric </i></dt>
@@ -256,8 +250,7 @@ iface eth0.3 inet static
 <p>This method may be used to obtain an address via bootp. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>bootfile</code><i> file </i></dt>
 <dd>Tell the server to use <i>file</i> as the bootfile.</dd>
 <dt><code>server</code><i> address</i></dt>
@@ -269,8 +262,7 @@ iface eth0.3 inet static
 <p>This method is used to create GRE or IPIP tunnels. You need to have the <code>ip</code> binary from the <code>iproute</code> package. For GRE tunnels, you will need to load the ip_gre module and the ipip module for IPIP tunnels. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>address</code><i> address </i></dt>
 <dd>Local address (dotted quad) <code>required</code></dd>
 <dt><code>mode</code><i> type </i></dt>
@@ -294,8 +286,7 @@ iface eth0.3 inet static
 <p>This method uses pon/poff to configure a PPP interface. See those commands for details. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>provider</code><i> name </i></dt>
 <dd>Use <i>name</i> as the provider (from /etc/ppp/peers).</dd>
 <dt><code>unit</code><i> number </i></dt>
@@ -307,8 +298,7 @@ iface eth0.3 inet static
 <p>This method uses wvdial to configure a PPP interface. See that command for more details. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>provider</code><i> name </i></dt>
 <dd>Use <i>name</i> as the provider (from /etc/wvdial.conf).</dd></dl>
 </dl>
@@ -316,10 +306,9 @@ iface eth0.3 inet static
 <p>This method uses avahi-autoipd to configure an interface with an IPv4 Link-Layer address (169.254.0.0/16 family). This method is also known as APIPA or IPAC, and often colloquially referred to as &quot;Zeroconf address&quot;. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>(No options)</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>Ipx Address Family</h2>
 <p>This section documents the methods available in the ipx address family.</p>
@@ -327,8 +316,7 @@ iface eth0.3 inet static
 <p>This method may be used to setup an IPX interface. It requires the <i>ipx_interface</i> command. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>frame</code><i> type </i></dt>
 <dd><i>type</i> of Ethernet frames to use (e.g. <code>802.2</code>)</dd>
 <dt><code>netnum</code><i> id </i></dt>
@@ -338,8 +326,7 @@ iface eth0.3 inet static
 <p>This method may be used to setup an IPX interface dynamically. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>frame</code><i> type </i></dt>
 <dd><i>type</i> of Ethernet frames to use (e.g. <code>802.2</code>)</dd></dl>
 </dl>
@@ -349,8 +336,7 @@ iface eth0.3 inet static
 <p>This method may be used to define interfaces with automatically assigned IPv6 addresses. Using this method on its own doesn&#8217;t mean that RDNSS options will be applied, too. To make this happen, <code>rdnssd</code> daemon must be installed, properly configured and running. If stateless DHCPv6 support is turned on, then additional network configuration parameters such as DNS and NTP servers will be retrieved from a DHCP server. Please note that on ifdown, the lease is not currently released (a known bug). </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>privext</code><i> int </i></dt>
 <dd>Privacy extensions (RFC4941) (0=off, 1=assign, 2=prefer)</dd>
 <dt><code>accept_ra</code><i> int </i></dt>
@@ -368,17 +354,15 @@ iface eth0.3 inet static
 <p>This method may be used to define the IPv6 loopback interface. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>(No options)</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>The static Method</h3>
 <p>This method may be used to define interfaces with statically assigned IPv6 addresses. By default, stateless autoconfiguration is disabled for this interface. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>address</code><i> address </i></dt>
 <dd>Address (colon delimited/netmask) <code>required</code></dd>
 <dt><code>netmask</code><i> mask </i></dt>
@@ -412,8 +396,7 @@ iface eth0.3 inet static
 <p>This method may be used to define interfaces for which no configuration is done by default. Such interfaces can be configured manually by means of <code>up</code> and <code>down</code> commands or /etc/network/if-*.d scripts. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>hwaddress</code><i> address </i></dt>
 <dd>Hardware address or &quot;random&quot;</dd>
 <dt><code>mtu</code><i> size </i></dt>
@@ -423,8 +406,7 @@ iface eth0.3 inet static
 <p>This method may be used to obtain network interface configuration via stateful DHCPv6 with dhclient. In stateful DHCPv6, the DHCP server is responsible for assigning addresses to clients. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>hwaddress</code><i> address </i></dt>
 <dd>Hardware address or &quot;random&quot;</dd>
 <dt><code>accept_ra</code><i> int </i></dt>
@@ -442,8 +424,7 @@ iface eth0.3 inet static
 <p>This method may be used to setup an IPv6-over-IPv4 tunnel. It requires the <code>ip</code> command from the <code>iproute</code> package. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>address</code><i> address </i></dt>
 <dd>Address (colon delimited/netmask) <code>required</code></dd>
 <dt><code>netmask</code><i> mask </i></dt>
@@ -467,8 +448,7 @@ iface eth0.3 inet static
 <p>This method may be used to setup an 6to4 tunnel. It requires the <code>ip</code> command from the <code>iproute</code> package. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>local</code><i> address </i></dt>
 <dd>Address of the local endpoint (IPv4 dotted quad) <code>required</code></dd>
 <dt><code>metric</code><i> metric </i></dt>
@@ -486,21 +466,20 @@ iface eth0.3 inet static
 <p>This method may be used to setup an Controller Area Network (CAN) interface. It requires the the <code>ip</code> command from the <code>iproute</code> package. </p>
 <p> <code>Options</code></p>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>bitrate</code><i> bitrate<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt></i></dt>
+<dl>
+<dt><code>bitrate</code><i> bitrate<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></i></dt>
 <dd>bitrate (1..1000000) <code>required</code></dd>
 <dt><code>samplepoint</code><i> samplepoint</i></dt>
 <dd>sample point (0.000..0.999)</dd>
-<dt><code>loopback</code><i> loopback<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt></i></dt>
+<dt><code>loopback</code><i> loopback<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></i></dt>
 <dd>loop back CAN Messages (on|off)</dd>
 <dt><code>listenonly</code><i> listenonly</i></dt>
 <dd>listen only mode (on|off)</dd>
-<dt><code>triple</code><i> triple<tt>&nbsp;<wbr>&nbsp;</tt></i></dt>
+<dt><code>triple</code><i> triple<tt>&nbsp;&nbsp;</tt></i></dt>
 <dd>activate triple sampling (on|off)</dd>
-<dt><code>oneshot</code><i> oneshot<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt></i></dt>
+<dt><code>oneshot</code><i> oneshot<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></i></dt>
 <dd>one shot mode (on|off)</dd>
-<dt><code>berr</code><i> berr<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt></i></dt>
+<dt><code>berr</code><i> berr<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></i></dt>
 <dd>activate berr reporting (on|off)
 </dd></dl>
 </dl>

@@ -4,6 +4,7 @@ name: "ncl_ngritd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ngritd/"
+description: "NGRITD - Given the coordinates of a point, this routine performs a rotation of that point about a specified axis by a specified angle."
 ---
 
 NGRITD - Given the coordinates of a point, this routine performs a rotation of that point about a specified axis by a specified angle.

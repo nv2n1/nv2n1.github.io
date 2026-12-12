@@ -13,8 +13,7 @@ description: "nand_erase – [MTD Interface] erase block(s)"
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>instr</i></p>
 <dl>
 <dd>erase instruction</dd></dl>

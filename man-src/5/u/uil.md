@@ -32,15 +32,12 @@ END MODULE;</code></pre>
 <dl>
 <dt><code>MODULE</code> <i>module_name</i></dt>
 <dd>The name by which the UIL module is known in the UID file. This name is stored in the UID file for later use in the retrieval of resources by the MRM. This name is always stored in uppercase in the UID file.</dd>
-<dt><code>NAMES</code>&nbsp;<wbr><code>=</code>&nbsp;<wbr><code>CASE_INSENSITIVE</code>&nbsp;<wbr>|&nbsp;<wbr><code>CASE_SENSITIVE</code></dt>
-<dd>
-</dd><dd>Indicates whether names should be treated as case sensitive or case insensitive. The default is case sensitive. The case-sensitivity clause should be the first clause in the module header, and in any case must precede any statement that contains a name. If names are case sensitive in a UIL module, UIL keywords in that module must be in lowercase. Each name is stored in the UIL file in the same case as it appears in the UIL module. If names are case insensitive, then keywords can be in uppercase, lowercase, or mixed case, and the uppercase equivalent of each name is stored in the UID file.</dd>
-<dt><code>CHARACTER_SET</code>&nbsp;<wbr><code>=</code>&nbsp;<wbr><code>character_set</code></dt>
-<dd>
-</dd><dd>Specifies the default character set for string literals in the module that do not explicitly set their character set. The default character set, in the absence of this clause is the codeset component of the <code>LANG</code> environment variable, or the value of <code>XmFALLBACK_CHARSET</code> if <code>LANG</code> is not set or has no codeset component. The value of <code>XmFALLBACK_CHARSET</code> is defined by the UIL supplier, but is usually ISO8859-1 (equivalent to ISO_LATIN1). Use of this clause turns off all localized string literal processing turned on by the compiler flag <code>-s</code> or the <code>Uil_command_type</code> data structure element <code>use_setlocale_flag</code>.</dd>
-<dt><code>OBJECTS&nbsp;<wbr>=&nbsp;<wbr>{</code>&nbsp;<wbr><i>widget_name</i> = <code>GADGET</code> | <code>WIDGET;&nbsp;<wbr>}</code></dt>
-<dd>
-</dd><dd>Indicates whether the widget or gadget form of the control specified by <i>widget_name</i> is used by default. By default the widget form is used, so the gadget keyword is usually the only one used. The specified control should be one that has both a widget and gadget version: XmCascadeButton, XmLabel, XmPushButton, XmSeparator, and XmToggleButton. The form of more than one control can be specified by delimiting them with semicolons. The gadget or widget form of an instance of a control can be specified with the <code>GADGET</code> and <code>WIDGET</code> keywords in a particular object declaration.</dd>
+<dt><code>NAMES</code>&nbsp;<code>=</code>&nbsp;<code>CASE_INSENSITIVE</code>&nbsp;|&nbsp;<code>CASE_SENSITIVE</code></dt>
+<dd>Indicates whether names should be treated as case sensitive or case insensitive. The default is case sensitive. The case-sensitivity clause should be the first clause in the module header, and in any case must precede any statement that contains a name. If names are case sensitive in a UIL module, UIL keywords in that module must be in lowercase. Each name is stored in the UIL file in the same case as it appears in the UIL module. If names are case insensitive, then keywords can be in uppercase, lowercase, or mixed case, and the uppercase equivalent of each name is stored in the UID file.</dd>
+<dt><code>CHARACTER_SET</code>&nbsp;<code>=</code>&nbsp;<code>character_set</code></dt>
+<dd>Specifies the default character set for string literals in the module that do not explicitly set their character set. The default character set, in the absence of this clause is the codeset component of the <code>LANG</code> environment variable, or the value of <code>XmFALLBACK_CHARSET</code> if <code>LANG</code> is not set or has no codeset component. The value of <code>XmFALLBACK_CHARSET</code> is defined by the UIL supplier, but is usually ISO8859-1 (equivalent to ISO_LATIN1). Use of this clause turns off all localized string literal processing turned on by the compiler flag <code>-s</code> or the <code>Uil_command_type</code> data structure element <code>use_setlocale_flag</code>.</dd>
+<dt><code>OBJECTS&nbsp;=&nbsp;{</code>&nbsp;<i>widget_name</i> = <code>GADGET</code> | <code>WIDGET;&nbsp;}</code></dt>
+<dd>Indicates whether the widget or gadget form of the control specified by <i>widget_name</i> is used by default. By default the widget form is used, so the gadget keyword is usually the only one used. The specified control should be one that has both a widget and gadget version: XmCascadeButton, XmLabel, XmPushButton, XmSeparator, and XmToggleButton. The form of more than one control can be specified by delimiting them with semicolons. The gadget or widget form of an instance of a control can be specified with the <code>GADGET</code> and <code>WIDGET</code> keywords in a particular object declaration.</dd>
 <dt><i>value_section</i></dt>
 <dd>Provides a way to name a value expression or literal. The value name can then be referred to by declarations that occur elsewhere in the UIL module in any context where a value can be used. Values can be forward referenced. Value sections are described in more detail later in the reference page.</dd>
 <dt><i>procedure_section</i></dt>
@@ -131,7 +128,7 @@ END MODULE;</code></pre>
 <dl>
 <dt>No parameters</dt>
 <dd>No argument type or argument count checking occurs. You can supply either 0 or one arguments in the procedure reference.</dd>
-<dt><code>(&nbsp;<wbr>)</code></dt>
+<dt><code>(&nbsp;)</code></dt>
 <dd>Checks that the argument count is 0 (zero).</dd>
 <dt><code>(ANY)</code></dt>
 <dd>Checks that the argument count is 1. Does not check the argument type. Use the <code>ANY</code> type to prevent type checking on procedure tags.</dd>
@@ -992,7 +989,7 @@ END MODULE;</code></pre>
 <dd>The operands have different writing directions</dd></dl>
 <p> Then the resulting string is a compound string. You cannot use imported or exported values as operands of the concatenation operator. </p>
 <p> The result of each operator has the same type as its operands. You cannot mix types in an expression without using conversion routines. </p>
-<p> You can use parentheses to override the normal precedence of operators. In a sequence of unary operators, the operations are performed in right-to-left order. For example, <code>&#8211; + -A</code> is equivalent to <code>-(+(-A))</code>. In a sequence of binary operators of the same precedence, the operations are performed in left-to-right order. For example, <code>A*B/C*D</code> is equivalent to <code>((A*B)/C)*D</code>. </p>
+<p> You can use parentheses to override the normal precedence of operators. In a sequence of unary operators, the operations are performed in right-to-left order. For example, <code>-- + -A</code> is equivalent to <code>-(+(-A))</code>. In a sequence of binary operators of the same precedence, the operations are performed in left-to-right order. For example, <code>A*B/C*D</code> is equivalent to <code>((A*B)/C)*D</code>. </p>
 <p> A value declaration gives a value a name. You cannot redefine the value of that name in a subsequent value declaration. You can use a value containing operators and functions anywhere you can use a value in a UIL module. You cannot use imported values as operands in expressions. </p>
 <p> Several of the binary operators are defined for multiple data types. For example, the operator for multiplication (<code>*</code>) is defined for both floating-point and integer operands. </p>
 <p> For the UIL compiler to perform these binary operations, both operands must be of the same type. If you supply operands of different data types, the UIL compiler automatically converts one of the operands to the type of the other according to the following conversions rules:</p>
@@ -1046,8 +1043,7 @@ END MODULE;</code></pre>
 <p> Remember that all examples in the following sections assume case-insensitive mode. Keywords are shown in uppercase letters to distinguish them from user-specified names, which are shown in lowercase letters. This use of uppercase letters is not required in case-insensitive mode. In case-sensitive mode, keywords must be in lowercase letters.</p>
 <dl>
 <dt><code>CHARACTER_SET(</code><i>string_expression[</i>, property[, &#8230;]]<code>)</code></dt>
-<dd>
-</dd><dd>You can define your own character sets with the <code>CHARACTER_SET</code> function. You can use the <code>CHARACTER_SET</code> function anywhere a character set can be specified.</dd>
+<dd>You can define your own character sets with the <code>CHARACTER_SET</code> function. You can use the <code>CHARACTER_SET</code> function anywhere a character set can be specified.</dd>
 <dd>The result of the <code>CHARACTER_SET</code> function is a character set with the name <code>string_expression</code> and the properties you specify. <code>string_expression</code> must be a null-terminated string. You can optionally include one or both of the following clauses to specify properties for the resulting character set:</dd></dl>
 <pre>RIGHT_TO_LEFT = <i>boolean_expression</i>
 SIXTEEN_BIT = <i>boolean_expression</i></pre>
@@ -1055,16 +1051,13 @@ SIXTEEN_BIT = <i>boolean_expression</i></pre>
 <dd>The <code>RIGHT_TO_LEFT</code> clause sets the default writing direction of the string from right to left if <i>boolean_expression</i> is True, and right to left otherwise.</dd>
 <dd>The <code>SIXTEEN_BIT</code> clause allows the strings associated with this character set to be interpreted as 16-bit characters if <i>boolean_expression</i> is True, and 8-bit characters otherwise.</dd>
 <dt><code>KEYSYM(</code><i>string_literal</i><code>)</code></dt>
-<dd>
-</dd><dd>The <code>KEYSYM</code> function is used to specify a keysym for a mnemonic resource. <i>string_literal</i> must contain a valid <code>KeySym</code> name. (See XStringToKeysym(3 X11) for more information.)</dd>
+<dd>The <code>KEYSYM</code> function is used to specify a keysym for a mnemonic resource. <i>string_literal</i> must contain a valid <code>KeySym</code> name. (See XStringToKeysym(3 X11) for more information.)</dd>
 <dt><code>COLOR(</code><code>string_expression</code>[<code>,FOREGROUND</code>|<code>BACKGROUND</code>]<code>)</code></dt>
-<dd>
-</dd><dd>The <code>COLOR</code> function supports the definition of colors. Using the <code>COLOR</code> function, you can designate a value to specify a color and then use that value for arguments requiring a color value. The string expression names the color you want to define; the optional keywords <code>FOREGROUND</code> and <code>BACKGROUND</code> identify how the color is to be displayed on a monochrome device when the color is used in the definition of a color table.</dd>
+<dd>The <code>COLOR</code> function supports the definition of colors. Using the <code>COLOR</code> function, you can designate a value to specify a color and then use that value for arguments requiring a color value. The string expression names the color you want to define; the optional keywords <code>FOREGROUND</code> and <code>BACKGROUND</code> identify how the color is to be displayed on a monochrome device when the color is used in the definition of a color table.</dd>
 <dd>The UIL compiler does not have built-in color names. Colors are a server-dependent attribute of an object. Colors are defined on each server and may have different red-green-blue (RGB) values on each server. The string you specify as the color argument must be recognized by the server on which your application runs.</dd>
 <dd>In a UID file, UIL represents a color as a character string. MRM calls X translation routines that convert a color string to the device-specific pixel value. If you are running on a monochrome server, all colors translate to black or white. If you are on a color server, the color names translate to their proper colors if the following conditions are met:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> &bull;</dt>
 <dd>The color is defined.</dd>
 <dt> &bull;</dt>
@@ -1077,8 +1070,7 @@ SIXTEEN_BIT = <i>boolean_expression</i></pre>
 <dl>
 <dd>The mapping comes into play only when the MRM is given a color and the application is to be displayed on a monochrome device. In this case, each color is considered to be in one of the following three categories:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> &bull;</dt>
 <dd>The color is mapped to the background color on the monochrome device.</dd>
 <dt> &bull;</dt>
@@ -1087,16 +1079,14 @@ SIXTEEN_BIT = <i>boolean_expression</i></pre>
 <dd>Monochrome mapping is undefined for this color.</dd></dl>
 </dl>
 <dd>If the color is mapped to the foreground or background color, MRM substitutes the foreground or background color, respectively. If you do not specify the monochrome mapping for a color, MRM passes the color string to the Motif Toolkit for mapping to the foreground or background color.</dd>
-<dt><code>RGB(</code><i>red_integer</i>,&nbsp;<wbr><i>green_integer</i>, <i>blue_integer</i><code>)</code></dt>
-<dd>
-</dd><dd>The three integers define the values for the red, green, and blue components of the color, in that order. The values of these components can range from 0 to 65,535, inclusive. The values may be represented as integer expressions.</dd>
+<dt><code>RGB(</code><i>red_integer</i>,&nbsp;<i>green_integer</i>, <i>blue_integer</i><code>)</code></dt>
+<dd>The three integers define the values for the red, green, and blue components of the color, in that order. The values of these components can range from 0 to 65,535, inclusive. The values may be represented as integer expressions.</dd>
 <dd>In a UID file, UIL represents an <code>RGB</code> value as three integers. MRM calls X translation routines that convert the integers to the device-specific pixel value. If you are running on a monochrome server, all colors translate to black or white. If you are on a color server, <code>RGB</code> values translate to their proper colors if the colormap is not yet full. If the colormap is full, values translate to black or white (foreground or background).</dd>
 <dt><code>COLOR_TABLE(</code><i>color_expression</i><code>=&#8217;</code><i>character</i><code>&#8216;</code>[,&#8230;]<code>)</code></dt>
-<dd>
-</dd><dd>The color expression is a previously defined color, a color defined in line with the <code>COLOR</code> function, or the phrase <code>BACKGROUND COLOR</code> or <code>FOREGROUND COLOR</code>. The character can be any valid UIL character.</dd>
+<dd>The color expression is a previously defined color, a color defined in line with the <code>COLOR</code> function, or the phrase <code>BACKGROUND COLOR</code> or <code>FOREGROUND COLOR</code>. The character can be any valid UIL character.</dd>
 <dd>The <code>COLOR_TABLE</code> function provides a device-independent way to specify a set of colors. The <code>COLOR_TABLE</code> function accepts either previously defined UIL color names or in line color definitions (using the <code>COLOR</code> function). A color table must be private because its contents must be known by the UIL compiler to construct an icon. The colors within a color table, however, can be imported, exported, or private.</dd>
 <dd>The single letter associated with each color is the character you use to represent that color when creating an icon. Each letter used to represent a color must be unique within the color table.</dd>
-<dt><code>ICON(</code>[<code>COLOR_TABLE=</code><i>color_table_name</i>,]&nbsp;<wbr><i>row</i>[,&#8230;<code>)</code></dt>
+<dt><code>ICON(</code>[<code>COLOR_TABLE=</code><i>color_table_name</i>,]&nbsp;<i>row</i>[,&#8230;<code>)</code></dt>
 <dd><i>color-table-name</i> must refer to a previously defined color table, and <i>row</i> is a character expression giving one row of the icon.</dd>
 <dd>The <code>ICON</code> function describes a rectangular icon that is x pixels wide and y pixels high. The strings surrounded by single quotation marks describe the icon. Each string represents a row in the icon; each character in the string represents a pixel.</dd>
 <dd>The first row in an icon definition determines the width of the icon. All rows must have the same number of characters as the first row. The height of the icon is dictated by the number of rows. The maximum number of rows is 999.</dd>
@@ -1109,24 +1099,19 @@ SIXTEEN_BIT = <i>boolean_expression</i></pre>
 <dd>The <code>XBITMAPFILE</code> function is similar to the <code>ICON</code> function in that both describe a rectangular icon that is x pixels wide and y pixels high. However, <code>XBITMAPFILE</code> allows you to specify an external file containing the definition of an X bitmap, whereas all <code>ICON</code> function definitions must be coded directly within UIL. X bitmap files can be generated by many different X applications. UIL reads these files through the <code>XBITMAPFILE</code> function, but does not support creation of these files. The X bitmap file specified as the argument to the <code>XBITMAPFILE</code> function is read at application run time by MRM.</dd>
 <dd>The <code>XBITMAPFILE</code> function returns a value of type <i>pixmap</i> and can be used anywhere a pixmap data type is expected.</dd>
 <dt><code>SINGLE_FLOAT(</code><i>real_number_literal</i><code>)</code></dt>
-<dd>
-</dd><dd>The <code>SINGLE_FLOAT</code> function lets you store floating-point literals in UIL files as single-precision, floating-point numbers. Single-precision floating-point numbers can often be stored using less memory than double-precision, floating-point numbers. The <i>real_number_literal</i> can be either an integer literal or a floating-point literal.</dd>
+<dd>The <code>SINGLE_FLOAT</code> function lets you store floating-point literals in UIL files as single-precision, floating-point numbers. Single-precision floating-point numbers can often be stored using less memory than double-precision, floating-point numbers. The <i>real_number_literal</i> can be either an integer literal or a floating-point literal.</dd>
 <dt><code>FLOAT(</code><i>real_number_literal</i><code>)</code></dt>
-<dd>
-</dd><dd>The <code>FLOAT</code> function lets you store floating-point literals in UIL files as double-precision, floating-point numbers. The <i>real_number_literal</i> can be either an integer literal or a floating-point literal.</dd>
+<dd>The <code>FLOAT</code> function lets you store floating-point literals in UIL files as double-precision, floating-point numbers. The <i>real_number_literal</i> can be either an integer literal or a floating-point literal.</dd>
 <dt><code>FONT(</code><code>string_expression</code>[<code>, CHARACTER_SET=</code><i>char_set</i>]<code>)</code></dt>
-<dd>
-</dd><dd>You define fonts with the <code>FONT</code> function. Using the <code>FONT</code> function, you designate a value to specify a font and then use that value for arguments that require a font value. The UIL compiler has no built-in fonts.</dd>
+<dd>You define fonts with the <code>FONT</code> function. Using the <code>FONT</code> function, you designate a value to specify a font and then use that value for arguments that require a font value. The UIL compiler has no built-in fonts.</dd>
 <dd>Each font makes sense only in the context of a character set. The <code>FONT</code> function has an additional parameter to let you specify the character set for the font. This parameter is optional; if you omit it, the default character set depends on the value of the <code>LANG</code> environment variable if it is set, or on the value of <code>XmFALLBACK_CHARSET</code> if <code>LANG</code> is not set.</dd>
 <dd><code>string_expression</code> specifies the name of the font and the clause <code>CHARACTER_SET</code> = <i>char_set</i> specifies the character set for the font. The string expression used in the <code>FONT</code> function cannot be a compound string.</dd>
 <dt><code>FONTSET(</code><code>string_expression</code>[,&#8230;][<code>, CHARACTER_SET=</code><i>charset</i>]<code>)</code></dt>
-<dd>
-</dd><dd>You define fontsets with the <code>FONTSET</code> function. Using the <code>FONTSET</code> function, you designate a set of values to specify fonts and then use those values for arguments that require a fontset. The UIL compiler has no built-in fonts.</dd>
+<dd>You define fontsets with the <code>FONTSET</code> function. Using the <code>FONTSET</code> function, you designate a set of values to specify fonts and then use those values for arguments that require a fontset. The UIL compiler has no built-in fonts.</dd>
 <dd>Each font makes sense only in the context of a character set. The <code>FONTSET</code> function has an additional parameter to let you specify the character set for the font. This parameter is optional; if you omit it, the default character set depends on the value of the <code>LANG</code> environment variable if it is set, or on the value of <code>XmFALLBACK_CHARSET</code> if <code>LANG</code> is not set.</dd>
 <dd>The string expression specifies the name of the font and the clause <code>CHARACTER_SET</code> = <i>char_set</i> specifies the character set for the font. The string expression used in the <code>FONTSET</code> function cannot be a compound string.</dd>
 <dt><code>FONT_TABLE(</code><i>font_expression</i>[,&#8230;]<code>)</code></dt>
-<dd>
-</dd><dd>A font table is a sequence of pairs of fonts and character sets. At run time, when an object needs to display a string, the object scans the font table for the character set that matches the character set of the string to be displayed. UIL provides the <code>FONT_TABLE</code> function to let you supply such an argument. <i>font_expression</i> is created with the <code>FONT</code> and <code>FONTSET</code> functions.</dd>
+<dd>A font table is a sequence of pairs of fonts and character sets. At run time, when an object needs to display a string, the object scans the font table for the character set that matches the character set of the string to be displayed. UIL provides the <code>FONT_TABLE</code> function to let you supply such an argument. <i>font_expression</i> is created with the <code>FONT</code> and <code>FONTSET</code> functions.</dd>
 <dd>If you specify a single font value to specify an argument that requires a font table, the UIL compiler automatically converts a font value to a font table.</dd>
 <dt><code>COMPOUND_STRING(</code><code>string_expression</code>[,<i>property</i>[,&#8230;]]<code>)</code></dt>
 <dd>Use the <code>COMPOUND_STRING</code> function to set properties of a null-terminated string and to convert it into a compound string. The properties you can set are the writing direction and separator.</dd>
@@ -1145,20 +1130,16 @@ SIXTEEN_BIT = <i>boolean_expression</i></pre>
 <dt><code>ASCIZ_STRING_TABLE(</code><code>string_expression</code>[,&#8230;]<code>)</code></dt>
 <dd>An ASCIZ string table is an array of ASCIZ (null-terminated) string values separated by commas. This function allows you to pass more than one ASCIZ string as a callback tag value. The <code>ASCIZ_STRING_TABLE</code> function generates a value of type <code>asciz_table</code>. The name <code>ASCIZ_TABLE</code> is a synonym for <code>ASCIZ_STRING_TABLE</code>.</dd>
 <dt><code>WIDE_CHARACTER(</code><code>string_expression</code><code>)</code></dt>
-<dd>
-</dd><dd>Use the <code>WIDE_CHARACTER</code> function to generate a wide character string from null-terminated string in the current locale.</dd>
+<dd>Use the <code>WIDE_CHARACTER</code> function to generate a wide character string from null-terminated string in the current locale.</dd>
 <dt><code>CLASS_REC_NAME(</code><code>string_expression</code><code>)</code></dt>
-<dd>
-</dd><dd>Use the <code>CLASS_REC_NAME</code> function to generate a widget class name. For a widget class defined by the toolkit, the string argument is the name of the class. For a user-defined widget, the string argument is the name of the creation routine for the widget.</dd>
+<dd>Use the <code>CLASS_REC_NAME</code> function to generate a widget class name. For a widget class defined by the toolkit, the string argument is the name of the class. For a user-defined widget, the string argument is the name of the creation routine for the widget.</dd>
 <dt><code>INTEGER_TABLE(</code><i>integer_expression</i>[,&#8230;]<code>)</code></dt>
 <dd>An integer table is an array of integer values separated by commas. This function allows you to pass more than one integer per callback tag value. The <code>INTEGER_TABLE</code> function generates a value of type <code>integer_table</code>.</dd>
-<dt><code>ARGUMENT(</code><code>string_expression</code>[,&nbsp;<wbr><i>argument_type</i>]<code>)</code></dt>
-<dd>
-</dd><dd>The <code>ARGUMENT</code> function defines the arguments to a user-defined widget. Each of the objects that can be described by UIL permits a set of arguments, listed in Appendix B. For example, <code>XmNheight</code> is an argument to most objects and has an integer data type. To specify height for a user-defined widget, you can use the built-in argument name <code>XmNheight</code>, and specify an integer value when you declare the user-defined widget. You do not use the <code>ARGUMENT</code> function to specify arguments that are built into the UIL compiler.</dd>
+<dt><code>ARGUMENT(</code><code>string_expression</code>[,&nbsp;<i>argument_type</i>]<code>)</code></dt>
+<dd>The <code>ARGUMENT</code> function defines the arguments to a user-defined widget. Each of the objects that can be described by UIL permits a set of arguments, listed in Appendix B. For example, <code>XmNheight</code> is an argument to most objects and has an integer data type. To specify height for a user-defined widget, you can use the built-in argument name <code>XmNheight</code>, and specify an integer value when you declare the user-defined widget. You do not use the <code>ARGUMENT</code> function to specify arguments that are built into the UIL compiler.</dd>
 <dd>The <code>string_expression</code> name is the name the UIL compiler uses for the argument in the UID file. <i>argument_type</i> is the type of value that can be associated with the argument. If you omit the second argument, the default type is <code>ANY</code> and no value type checking occurs. Use one of the following keywords to specify the argument type:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> &bull;</dt>
 <dd>ANY</dd>
 <dt> &bull;</dt>
@@ -1204,14 +1185,12 @@ SIXTEEN_BIT = <i>boolean_expression</i></pre>
 </dl>
 <dd>You can use the <code>ARGUMENT</code> function to allow the UIL compiler to recognize extensions to the Motif Toolkit. For example, an existing widget may accept a new argument. Using the <code>ARGUMENT</code> function, you can make this new argument available to the UIL compiler before the updated version of the compiler is released.</dd>
 <dt><code>REASON(</code><code>string_expression</code><code>)</code></dt>
-<dd>
-</dd><dd>The <code>REASON</code> function is useful for defining new reasons for user-defined widgets.</dd>
+<dd>The <code>REASON</code> function is useful for defining new reasons for user-defined widgets.</dd>
 <dd>Each of the objects in the Motif Toolkit defines a set of conditions under which it calls a user-defined function. These conditions are known as callback reasons. The user-defined functions are termed callback procedures. In a UIL module, you use a callbacks list to specify which user-defined functions are to be called for which reasons.</dd>
 <dd>Appendix B lists the callback reasons supported by the Motif Toolkit objects.</dd>
 <dd>When you declare a user-defined widget, you can define callback reasons for that widget using the <code>REASON</code> function. The string expression specifies the argument name stored in the UID file for the reason. This reason name is supplied to the widget creation routine at run time.</dd>
 <dt><code>TRANSLATION_TABLE(</code><code>string_expression</code>[,&#8230;]<code>)</code></dt>
-<dd>
-</dd><dd>Each of the Motif Toolkit widgets has a translation table that maps X events (for example, mouse button 1 being pressed) to a sequence of actions. Through widget arguments, such as the common translations argument, you can specify an alternate set of events or actions for a particular widget. The <code>TRANSLATION_TABLE</code> function creates a translation table that can be used as the value of an argument that is of the data type <code>translation_table</code>.</dd>
+<dd>Each of the Motif Toolkit widgets has a translation table that maps X events (for example, mouse button 1 being pressed) to a sequence of actions. Through widget arguments, such as the common translations argument, you can specify an alternate set of events or actions for a particular widget. The <code>TRANSLATION_TABLE</code> function creates a translation table that can be used as the value of an argument that is of the data type <code>translation_table</code>.</dd>
 <dd>You can use one of the following translation table directives with the <code>TRANSLATION_TABLE</code> function: <code>#override</code>, <code>#augment</code>, or <code>#replace</code>. The default is <code>#replace</code>. If you specify one of these directives, it must be the first entry in the translation table.</dd>
 <dd>The <code>#override</code> directive causes any duplicate translations to be ignored. For example, if a translation for &lt;<code>Btn1Down</code>&gt; is already defined in the current translations for a PushButton, the translation defined by <i>new_translations</i> overrides the current definition. If the <code>#augment</code> directive is specified, the current definition takes precedence. The <code>#replace</code> directive replaces all current translations with those specified in the <code>XmNtranslations</code> resource.</dd></dl>
 <h3>Renditions and Render Tables</h3>

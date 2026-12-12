@@ -9,8 +9,8 @@ description: "dhcrelay – Dynamic Host Configuration Protocol Relay Agent"
 
 <p>dhcrelay &#8211; Dynamic Host Configuration Protocol Relay Agent</p>
 <h2>Synopsis</h2>
-<p><code>dhcrelay</code> [ <code>-4</code> ] [ <code>-dqaD</code> ] [ <code>-p</code> <i>port</i> ] [ <code>-c</code> <i>count</i> ] [ <code>-A</code> <i>length</i> ] [ <code>-pf</code> <i>pid-file</i> ] [ <code>&#8211;no-pid</code> ] [ <code>-m</code> <i>append</i> | <i>replace</i> | <i>forward</i> | <i>discard</i> ] [ <code>-i</code> <i>interface0</i> [ <code>&#8230;</code> <code>-i</code> <i>interfaceN </i> ] ] <i>server0</i> [ <i>&#8230;serverN</i> ] </p>
-<p> <code>dhcrelay -6</code> [ <code>-dqI</code> ] [ <code>-p</code> <i>port</i> ] [ <code>-c</code> <i>count</i> ] [ <code>-pf</code> <i>pid-file</i> ] [ <code>&#8211;no-pid</code> ] <code>-l</code> <i>lower0</i> [ <code>&#8230;</code> <code>-l</code> <i>lowerN</i> ] <code>-u</code> <i>upper0 </i> [ <code>&#8230;</code> <code>-u</code> <i>upperN</i> ]</p>
+<p><code>dhcrelay</code> [ <code>-4</code> ] [ <code>-dqaD</code> ] [ <code>-p</code> <i>port</i> ] [ <code>-c</code> <i>count</i> ] [ <code>-A</code> <i>length</i> ] [ <code>-pf</code> <i>pid-file</i> ] [ <code>--no-pid</code> ] [ <code>-m</code> <i>append</i> | <i>replace</i> | <i>forward</i> | <i>discard</i> ] [ <code>-i</code> <i>interface0</i> [ <code>&#8230;</code> <code>-i</code> <i>interfaceN </i> ] ] <i>server0</i> [ <i>&#8230;serverN</i> ] </p>
+<p> <code>dhcrelay -6</code> [ <code>-dqI</code> ] [ <code>-p</code> <i>port</i> ] [ <code>-c</code> <i>count</i> ] [ <code>-pf</code> <i>pid-file</i> ] [ <code>--no-pid</code> ] <code>-l</code> <i>lower0</i> [ <code>&#8230;</code> <code>-l</code> <i>lowerN</i> ] <code>-u</code> <i>upper0 </i> [ <code>&#8230;</code> <code>-u</code> <i>upperN</i> ]</p>
 <h2>Description</h2>
 <p>The Internet Systems Consortium DHCP Relay Agent, dhcrelay, provides a means for relaying DHCP and BOOTP requests from a subnet to which no DHCP server is directly connected to one or more DHCP servers on other subnets. It supports both DHCPv4/BOOTP and DHCPv6 protocols.</p>
 <h2>Operation</h2>

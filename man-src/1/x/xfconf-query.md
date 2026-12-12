@@ -12,36 +12,35 @@ description: "xfconf-query – Command line utility for xfconf system"
 <h2>DESCRIPTION</h2>
 <h3>Usage:</h3>
 <dl>
-<dt>
-</dt><dd> xfconf-query [OPTION&#8230;] &#8211; xfconf commandline utility</dd></dl>
+<dd> xfconf-query [OPTION&#8230;] &#8211; xfconf commandline utility</dd></dl>
 <h3>Help Options:</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show help options</dd></dl>
 <h3>Application Options:</h3>
 <dl>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Version information</dd>
-<dt><code>-c</code>, <code>&#8211;channel</code></dt>
+<dt><code>-c</code>, <code>--channel</code></dt>
 <dd> The channel to query/modify</dd>
-<dt><code>-p</code>, <code>&#8211;property</code></dt>
+<dt><code>-p</code>, <code>--property</code></dt>
 <dd> The property to query/modify</dd>
-<dt><code>-s</code>, <code>&#8211;set</code></dt>
+<dt><code>-s</code>, <code>--set</code></dt>
 <dd> The new value to set for the property</dd>
-<dt><code>-l</code>, <code>&#8211;list</code></dt>
+<dt><code>-l</code>, <code>--list</code></dt>
 <dd> List properties (or channels if <code>-c</code> is not specified)</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Verbose output</dd>
-<dt><code>-n</code>, <code>&#8211;create</code></dt>
+<dt><code>-n</code>, <code>--create</code></dt>
 <dd> Create a new property if it does not already exist</dd>
-<dt><code>-t</code>, <code>&#8211;type</code></dt>
+<dt><code>-t</code>, <code>--type</code></dt>
 <dd> Specify the property value type</dd>
-<dt><code>-r</code>, <code>&#8211;reset</code></dt>
+<dt><code>-r</code>, <code>--reset</code></dt>
 <dd> Reset property</dd>
-<dt><code>-R</code>, <code>&#8211;recursive</code></dt>
+<dt><code>-R</code>, <code>--recursive</code></dt>
 <dd> Recursive (use with <code>-r</code>)</dd>
-<dt><code>-a</code>, <code>&#8211;force-array</code></dt>
+<dt><code>-a</code>, <code>--force-array</code></dt>
 <dd> Force array even if only one element</dd>
-<dt><code>-m</code>, <code>&#8211;monitor</code></dt>
+<dt><code>-m</code>, <code>--monitor</code></dt>
 <dd> Monitor a channel for property changes </dd>
 </dl>

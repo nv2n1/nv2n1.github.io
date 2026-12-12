@@ -10,7 +10,7 @@ description: "doveadm-who – Show who is logged in to the Dovecot server"
 
 <p> doveadm-who &#8211; Show who is logged in to the Dovecot server</p>
 <h2>SYNOPSIS</h2>
-<p> <code>doveadm</code> [<code>-Dv</code>] [<code>-f</code> <i>formatter</i>] <code>who&nbsp;<wbr></code>[<code>-1</code>] [<code>-a</code> <i>anvil_socket_path</i>] [<i>user</i>] [<i>ip</i>[<code>/</code><i>mask</i>]]</p>
+<p> <code>doveadm</code> [<code>-Dv</code>] [<code>-f</code> <i>formatter</i>] <code>who&nbsp;</code>[<code>-1</code>] [<code>-a</code> <i>anvil_socket_path</i>] [<i>user</i>] [<i>ip</i>[<code>/</code><i>mask</i>]]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>who</code> command is used to show which users from which hosts are currently connected to which service.</p>
 <h2>OPTIONS</h2>
@@ -18,14 +18,14 @@ description: "doveadm-who – Show who is logged in to the Dovecot server"
 <dl>
 <dt><code>-D</code></dt>
 <dd> Enables verbosity and debug messages.</dd>
-<dt><code>-f&nbsp;<wbr></code><i>formatter</i></dt>
+<dt><code>-f&nbsp;</code><i>formatter</i></dt>
 <dd> Specifies the <i>formatter</i> for formatting the output. Supported formatters are:</dd>
 <dl>
 <dl>
 <dt><code>flow</code></dt>
 <dd> prints each line with <i>key</i><code>=</code><i>value</i> pairs.</dd>
 <dt><code>pager</code></dt>
-<dd> prints each <i>key</i>:&nbsp;<wbr><i>value</i> pair on its own line and separates records with form feed character (<code>^L</code>).</dd>
+<dd> prints each <i>key</i>:&nbsp;<i>value</i> pair on its own line and separates records with form feed character (<code>^L</code>).</dd>
 <dt><code>tab</code></dt>
 <dd> prints a table header followed by tab separated value lines.</dd>
 <dt><code>table</code></dt>
@@ -38,7 +38,7 @@ description: "doveadm-who – Show who is logged in to the Dovecot server"
 <dl>
 <dt><code>-1</code></dt>
 <dd> Print one line per user and connection. Otherwise the connections are grouped by the username.</dd>
-<dt><code>-a&nbsp;<wbr></code><i>anvil_socket_path</i></dt>
+<dt><code>-a&nbsp;</code><i>anvil_socket_path</i></dt>
 <dd> This option is used to specify an alternative socket. The option&#8217;s argument is either an absolute path to a local UNIX domain socket, or a hostname and port (<i>hostname</i>:<i>port</i>), in order to connect a remote host via a TCP socket. </dd>
 <p> By default <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will use the socket <i>/var/run/dovecot/anvil</i>. The socket may be located in another directory, when the default <i>base_dir</i> setting was overridden in <i>/etc/dovecot/dovecot.conf</i>.</dl>
 <h2>ARGUMENTS</h2>

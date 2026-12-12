@@ -61,8 +61,8 @@ enum ibv_create_cq_attr_flags {<br/>
  This function indicates the end of polling batch of work completions. After calling this function, the user should start a new batch by calling <i>start_poll.</i> </p>
 </dd><dt><code>Polling fields in the completion</code></dt>
 <dd> Below members and functions are used in order to poll the current completion. The current completion is the completion which the iterator points to (start_poll and next_poll advances this iterator). Only fields that the user requested via wc_flags in ibv_create_cq_ex could be queried. In addition, some fields are only valid in certain opcodes and status codes. </dd>
-<p> <code>uint64_t wr_id &#8211; Can be accessed directly from struct ibv_cq_ex.</code> </p>
-<p> <code>enum ibv_wc_status &#8211; Can be accessed directly from struct ibv_cq_ex.</code> </p>
+<p> <code>uint64_t wr_id -- Can be accessed directly from struct ibv_cq_ex.</code> </p>
+<p> <code>enum ibv_wc_status -- Can be accessed directly from struct ibv_cq_ex.</code> </p>
 <p> <code>enum ibv_wc_opcode ibv_wc_read_opcode(struct ibv_cq_ex </code><i>*cq);</i><br/>
 &nbsp;Get the opcode from the current completion. </p>
 <p> <code>uint32_t ibv_wc_read_vendor_err(struct ibv_cq_ex </code><i>*cq);</i><br/>
@@ -112,5 +112,4 @@ struct ibv_wc_tm_info {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Matan Barak &lt;matanb [at] mellanox.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

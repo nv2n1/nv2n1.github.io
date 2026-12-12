@@ -20,7 +20,7 @@ description: "gnutls_transport_set_vec_push_function – API function"
 <dd> a callback function similar to <code>writev()</code></dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Using this function you can override the default <a href="/docs/linux/man/2-writev/">writev</a>(2) function for gnutls to send data. Setting this callback instead of <code>gnutls_transport_set_push_function()</code> is recommended since it introduces less overhead in the TLS handshake process. </p>
-<p>&nbsp;<wbr><i>vec_func</i>&nbsp;<wbr>is of the form, ssize_t (*gnutls_vec_push_func) (gnutls_transport_ptr_t, const giovec_t * iov, int iovcnt);</p>
+<p>&nbsp;<i>vec_func</i>&nbsp;is of the form, ssize_t (*gnutls_vec_push_func) (gnutls_transport_ptr_t, const giovec_t * iov, int iovcnt);</p>
 <h2>SINCE</h2>
 <p> 2.12.0</p>
 <h2>REPORTING BUGS</h2>

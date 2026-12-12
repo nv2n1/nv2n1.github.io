@@ -4,6 +4,7 @@ name: "stdhashstdstringstdwstringstdu16stringstdu32stringstdpmrstring"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdhashstdstringstdwstringstdu16stringstdu32stringstdpmrstring/"
+description: "std::hash(std::string,std::wstring,std::u16string,std::u32string,std::pmr::string, -..."
 ---
 
 std::hash(std::string,std::wstring,std::u16string,std::u32string,std::pmr::string, - std::hash(std::string,std::wstring,std::u16string,std::u32string,std::pmr::string,
@@ -35,9 +36,9 @@ struct hash&lt;std::pmr::u32string&gt;;</code></pre>
 The template specializations of std::hash for the various string classes allow users 
 to obtain hashes of strings. 
 These hashes equal the hashes of corresponding std::basic_string_view 
-classes: If S is one of these string types, SV is the corresponding&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>(since C++17)</i> 
+classes: If S is one of these string types, SV is the corresponding&nbsp;&nbsp;&nbsp;&nbsp;<i>(since C++17)</i> 
 string view type, and s is an object of type S, then std::hash&lt;S&gt;()(s) 
-==&nbsp;<wbr>std::hash&lt;SV&gt;()(SV(s)). 
+==&nbsp;std::hash&lt;SV&gt;()(SV(s)). 
 
 <h2>Example</h2>
 
@@ -56,9 +57,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>325378910
+&nbsp;325378910
 
 <h2>See also</h2>
 
-hash&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>hash function object 
-<i>(C++11)</i>&nbsp;<wbr><i>(class template)</i> 
+hash&nbsp;&nbsp;&nbsp;&nbsp;hash function object 
+<i>(C++11)</i>&nbsp;<i>(class template)</i> 

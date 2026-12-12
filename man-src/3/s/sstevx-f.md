@@ -22,7 +22,7 @@ description: "sstevx.f –"
  of a real symmetric tridiagonal matrix A. Eigenvalues and
  eigenvectors can be selected by specifying either a range of values
  or a range of indices for the desired eigenvalues.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOBZ</i> </dd>
@@ -125,7 +125,7 @@ description: "sstevx.f –"
  &lt; 0: if INFO = -i, the i-th argument had an illegal value
  &gt; 0: if INFO = i, then i eigenvectors failed to converge.
  Their indices are stored in array IFAIL.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

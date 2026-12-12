@@ -10,12 +10,11 @@ description: "docker-network-inspect – inspect a network"
 
 <p> docker-network-inspect &#8211; inspect a network </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker network inspect</code> [<code>-f</code>|<code>&#8211;format</code>[=<i>FORMAT</i>]] [<code>&#8211;help</code>] NETWORK [NETWORK&#8230;] </p>
+<p> <code>docker network inspect</code> [<code>-f</code>|<code>--format</code>[=<i>FORMAT</i>]] [<code>--help</code>] NETWORK [NETWORK&#8230;] </p>
 <h2>DESCRIPTION</h2>
 <p> Returns information about one or more networks. By default, this command renders all results in a JSON object. For example, if you connect two containers to the default bridge network: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ sudo docker run -itd --name=container1 busybox
 f2870c98fd504370fb86e59f32cd0753b1ac9b69b7d80566ffc7192a82b3ed27
@@ -26,8 +25,7 @@ bda12f8922785d1f160be70736f26c1e331ab8aaf8ed8d56728508f2e2fd4727
 <p> The network inspect command shows the containers, by id, in its results. You can specify an alternate format to execute a given template for each result. Go&#8217;s </p>
 <p> &lt;<a rel="nofollow" href="http://golang.org/pkg/text/template/">http://golang.org/pkg/text/template/</a>&gt; package describes all the details of the format. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ sudo docker network inspect bridge
     [{
@@ -74,8 +72,7 @@ $ sudo docker network inspect bridge
 </dd></dl>
 <p> Returns the information about the user-defined network: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ docker network create simple - network 69568e6336d8c96bbf57869030919f7c69524f71183b44d80948bd3927c87f6a $ docker network inspect simple - network[{
     "Name" : "simple-network",
@@ -97,9 +94,9 @@ $ docker network create simple - network 69568e6336d8c96bbf57869030919f7c69524f7
 </code></pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> <code>-f</code>, <code>&#8211;format</code>=&quot;&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>Format the output using the given go template. </p>
-<p> <code>&#8211;help</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Print usage statement </p>
+<p> <code>-f</code>, <code>--format</code>=&quot;&quot;<br/>
+&nbsp;&nbsp;Format the output using the given go template. </p>
+<p> <code>--help</code><br/>
+&nbsp;&nbsp;Print usage statement </p>
 <h2>HISTORY</h2>
 <p> OCT 2015, created by Mary Anthony &lt;mary [at] docker.com&gt; </p>

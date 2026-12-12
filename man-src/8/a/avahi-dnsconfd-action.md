@@ -15,21 +15,16 @@ description: "avahi-dnsconfd.action – avahi-dnsconfd action script"
 <h2>Parameters</h2>
 <dl>
 <dt><code>argv[1]</code> Contains the character &quot;+&quot; if the DNS server is new, &quot;-&quot; when it shall be removed from the DNS server list.</dt>
-<dd>
-</dd><dt><code>argv[2]</code> The IP address of the DNS server.</dt>
-<dd>
-</dd><dt><code>argv[3]</code> Numerical network interface number this DNS server was found on.</dt>
-<dd>
-</dd><dt><code>argv[4]</code> Numerical protocol number this DNS server was found on. (usually 2 for IPv4 and 10 for IPv6)</dt>
-<dd></dd></dl>
+<dt><code>argv[2]</code> The IP address of the DNS server.</dt>
+<dt><code>argv[3]</code> Numerical network interface number this DNS server was found on.</dt>
+<dt><code>argv[4]</code> Numerical protocol number this DNS server was found on. (usually 2 for IPv4 and 10 for IPv6)</dt>
+</dl>
 <h2>Environment</h2>
 <dl>
 <dt><code>AVAHI_INTERFACE</code> Contains the textual interface name the corresponds with argv[3]. (e.g. &quot;eth0&quot;)</dt>
-<dd>
-</dd><dt><code>AVAHI_INTERFACE_DNS_SERVERS</code> Contains a list of all DNS servers that avahi-dnsconfd found on the interface <code>$AVAHI_INTERFACE</code>, separated by spaces.</dt>
-<dd>
-</dd><dt><code>AVAHI_DNS_SERVERS</code> Contains a list of all DNS server that avahi-dnsconfd found on all interfaces, separated by spaces.</dt>
-<dd></dd></dl>
+<dt><code>AVAHI_INTERFACE_DNS_SERVERS</code> Contains a list of all DNS servers that avahi-dnsconfd found on the interface <code>$AVAHI_INTERFACE</code>, separated by spaces.</dt>
+<dt><code>AVAHI_DNS_SERVERS</code> Contains a list of all DNS server that avahi-dnsconfd found on all interfaces, separated by spaces.</dt>
+</dl>
 <h2>Authors</h2>
 <p>The Avahi Developers &lt;avahi (at) lists (dot) freedesktop (dot) org&gt;; Avahi is available from <code><a rel="nofollow" href="http://avahi.org/">http://avahi.org/</a></code></p>
 <h2>See Also</h2>

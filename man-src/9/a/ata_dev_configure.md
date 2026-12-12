@@ -13,8 +13,7 @@ description: "ata_dev_configure – Configure the specified ATA/ATAPI device"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Target device to configure</dd></dl>
+<dd>Target device to configure</dd></dl>
 <h2>Description</h2>
 <p>Configure <i>dev</i> according to <i>dev</i>-&gt;id. Generic and low-level driver specific fixups are also applied. </p>
 <p> LOCKING: Kernel thread context (may sleep)</p>

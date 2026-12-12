@@ -5,6 +5,7 @@ name: "rdma_server"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rdma_server/"
+description: "rdma_server - simple RDMA CM connection and ping-pong test."
 ---
 
 rdma_server - simple RDMA CM connection and ping-pong test.

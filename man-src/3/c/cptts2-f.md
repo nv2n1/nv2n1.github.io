@@ -24,7 +24,7 @@ description: "cptts2.f –"
  D is a diagonal matrix specified in the vector D, U (or L) is a unit
  bidiagonal matrix whose superdiagonal (subdiagonal) is specified in
  the vector E, and X and B are N by NRHS matrices.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>IUPLO</i> </dd>
@@ -59,7 +59,7 @@ description: "cptts2.f –"
 <p><i>LDB</i> </p>
 <pre> LDB is INTEGER
  The leading dimension of the array B. LDB &gt;= max(1,N).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

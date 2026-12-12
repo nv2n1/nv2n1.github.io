@@ -26,16 +26,14 @@ description: "bro-cut – parse Bro logs"
 <dt> <code>-D</code> &lt;fmt&gt; Like <code>-d</code>, but specify format for time (see <a href="/docs/linux/man/3-strftime/">strftime</a>(3) for syntax).</dt>
 <dt> <code>-F</code> &lt;ofs&gt; Sets a different output field separator.</dt>
 <dt><code>-n</code></dt>
-<dd>
-</dd><dd>Print all fields except those specified.</dd>
+<dd>Print all fields except those specified.</dd>
 <dt><code>-u</code></dt>
 <dd> Like <code>-d</code>, but print timestamps in UTC instead of local time.</dd>
 <dt> <code>-U</code> &lt;fmt&gt; Like <code>-D</code>, but print timestamps in UTC instead of local time.</dt></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>BRO_CUT_TIMEFMT</code></dt>
-<dd>
-</dd><dd>For time conversion option <code>-d</code> or <code>-u</code>, the format string can be specified by setting this environment variable.</dd></dl>
+<dd>For time conversion option <code>-d</code> or <code>-u</code>, the format string can be specified by setting this environment variable.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Output three columns and convert time values:<br/>
  cat conn.log | bro-cut -d ts id.orig_h id.orig_p </p>

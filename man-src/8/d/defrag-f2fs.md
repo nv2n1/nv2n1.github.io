@@ -27,7 +27,7 @@ description: "defrag.f2fs – relocate blocks in a given area to the specified r
 <dd>Set the direction to left. If it is not set, the direction becomes right by default.</dd>
 <dt><code>-d</code><i> debug-level</i></dt>
 <dd>Specify the level of debugging options. The default number is 0, which shows basic debugging messages.</dd>
-<dt></dt></dl>
+</dl>
 <h2>Author</h2>
 <dd>This version of <code>defrag.f2fs</code> has been written by Jaegeuk Kim &lt;jaegeuk [at] kernel.org&gt;.</dd>
 <h2>Availability</h2>

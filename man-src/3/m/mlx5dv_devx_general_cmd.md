@@ -5,6 +5,7 @@ name: "mlx5dv_devx_general_cmd"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_devx_general_cmd/"
+description: "mlx5dv_devx_obj_create - Creates a devx object mlx5dv_devx_obj_destroy - Destroys a devx object mlx5dv_devx_obj_modify - Modifies a devx object..."
 ---
 
 mlx5dv_devx_obj_create - Creates a devx object 
@@ -22,8 +23,7 @@ mlx5dv_devx_obj_create - Creates a devx object
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 struct mlx5dv_devx_obj *
 mlx5dv_devx_obj_create(struct ibv_context *context, const void *in, size_t inlen,

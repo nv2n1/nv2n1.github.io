@@ -17,8 +17,7 @@ union waffle_native_config *waffle_config_get_native(struct waffle_config *self)
 <h2>Description</h2>
 <p><code>struct waffle_config</code></p>
 <dl>
-<dd>
-</dd><dd>An opaque type.</dd></dl>
+<dd>An opaque type.</dd></dl>
 <p> <code>waffle_config_choose()</code></p>
 <dl>
 <dd>Choose a config on <i>display</i> that satifisfies the set of attributes specified by <i>attrib_list</i>. The config can later be used to create surfaces and contexts with <code><a href="/docs/linux/man/3-waffle_window_create/">waffle_window_create</a></code>(3) and <code><a href="/docs/linux/man/3-waffle_context_create/">waffle_context_create</a></code>(3). <i>attrib_list</i> consists of a zero-terminated sequence of name/value pairs. If an attribute is absent from <i>attrib_list</i>, then it assumes its default value. If <i>attrib_list</i> is null, then it is intrepreted the same as the empty list, which is the list that contains only the terminal zero. See the section called &#8220;ATTRIBUTES&#8221; below for details on the set of attributes that may appear in <i>attrib_list</i>.  <code>waffle_config_destroy()</code></dd>

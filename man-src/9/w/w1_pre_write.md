@@ -13,8 +13,7 @@ description: "w1_pre_write – pre-write operations"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the master device</dd></dl>
+<dd>the master device</dd></dl>
 <h2>Description</h2>
 <p>Pre-write operation, currently only supporting strong pullups. Program the hardware for a strong pullup, if one has been requested and the hardware supports it.</p>
 <h2>Author</h2>

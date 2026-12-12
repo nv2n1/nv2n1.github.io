@@ -4,6 +4,7 @@ name: "ncl_gqchup"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqchup/"
+description: "GQCHUP (Inquire character up vector) - retrieves the current value of the character up vector."
 ---
 
 GQCHUP (Inquire character up vector) - retrieves the current value of the character up vector.

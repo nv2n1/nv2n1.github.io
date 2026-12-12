@@ -4,6 +4,7 @@ name: "rdma_post_recvv"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_post_recvv/"
+description: "rdma_post_recvv - post a work request to receive incoming messages."
 ---
 
 rdma_post_recvv - post a work request to receive incoming messages.

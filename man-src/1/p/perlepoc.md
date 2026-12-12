@@ -5,6 +5,7 @@ name: "perlepoc"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlepoc/"
+description: "perlepoc - Perl for EPOC"
 ---
 
 perlepoc - Perl for EPOC 
@@ -103,8 +104,6 @@ perlepoc - Perl for EPOC
 
 
 <dt><a HREF="#lbAJ">SUPPORT STATUS OF PERL ON EPOC</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAK">AUTHOR</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAL">LAST UPDATE</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAK">AUTHOR</a>
+</dt><dt><a HREF="#lbAL">LAST UPDATE</a>
+</dt></dl>

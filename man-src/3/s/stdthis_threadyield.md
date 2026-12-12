@@ -4,6 +4,7 @@ name: "stdthis_threadyield"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdthis_threadyield/"
+description: "std::this_thread::yield - std::this_thread::yield"
 ---
 
 std::this_thread::yield - std::this_thread::yield
@@ -54,7 +55,7 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;waited for 128 microseconds
+&nbsp;&nbsp;waited for 128 microseconds
 
 <h2>See also</h2>
 

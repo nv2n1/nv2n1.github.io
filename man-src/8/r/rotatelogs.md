@@ -22,7 +22,7 @@ description: "rotatelogs – Piped logging program to rotate Apache logs"
 <dt><code>-l</code></dt>
 <dd>Causes the use of local time rather than GMT as the base for the interval or for <code><a href="/docs/linux/man/3-strftime/">strftime</a>(3)</code> formatting with size-based rotation.</dd>
 <dt><code>-L</code> <i>linkname</i></dt>
-<dd></dd></dl>
+</dl>
 <dl>
 <dt><code>-p</code> <i>program</i></dt>
 <dd>If given, <code>rotatelogs</code> will execute the specified program every time a new log file is opened. The filename of the newly opened file is passed as the first argument to the program. If executing after a rotation, the old log file is passed as the second argument. <code>rotatelogs</code> does not wait for the specified program to terminate before continuing to operate, and will not log any error code returned on termination. The spawned program uses the same stdin, stdout, and stderr as rotatelogs itself, and also inherits the environment.</dd>
@@ -41,7 +41,7 @@ description: "rotatelogs – Piped logging program to rotate Apache logs"
 <dt><code>-n </code><i>number-of-files</i></dt>
 <dd>Use a circular list of filenames without timestamps. With -n 3, the series of log files opened would be &quot;logfile&quot;, &quot;logfile.1&quot;, &quot;logfile.2&quot;, then overwriting &quot;logfile&quot;. Available in 2.4.5 and later.</dd>
 <dt><i>logfile</i></dt>
-<dd></dd></dl>
+</dl>
 <dl>
 <dt><i>rotationtime</i></dt>
 <dd>The time between log file rotations in seconds. The rotation occurs at the beginning of this interval. For example, if the rotation time is 3600, the log file will be rotated at the beginning of every hour; if the rotation time is 86400, the log file will be rotated every night at midnight. (If no data is logged during an interval, no file will be created.)</dd>
@@ -75,7 +75,7 @@ description: "rotatelogs – Piped logging program to rotate Apache logs"
 <h2>Portability</h2>
 <p>&nbsp; </p>
 <p> The following logfile format string substitutions should be supported by all <code><a href="/docs/linux/man/3-strftime/">strftime</a>(3)</code> implementations, see the <code><a href="/docs/linux/man/3-strftime/">strftime</a>(3)</code> man page for library-specific extensions.<br/>
-&nbsp;<wbr>&nbsp; </p>
+&nbsp;&nbsp; </p>
 <dl>
 <dt>&bull; <code>%A</code> &#8211; full weekday name (localized)</dt>
 <dd>&nbsp; </dd>
@@ -120,5 +120,5 @@ description: "rotatelogs – Piped logging program to rotate Apache logs"
 <dt>&bull; <code>%Z</code> &#8211; time zone name</dt>
 <dd>&nbsp; </dd>
 <dt>&bull; <code>%%</code> &#8211; literal `%&#8217;</dt>
-<dd>&nbsp;<wbr>&nbsp; </dd>
+<dd>&nbsp;&nbsp; </dd>
 </dl>

@@ -16,7 +16,7 @@ description: "pbmtoescp2 – convert a PBM image to a ESC/P2 printer file"
 <h2>DESCRIPTION</h2>
 <p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
 <p> <code>pbmtoescp2</code> reads a PBM image as input. It produces an ESC/P2 raster graphic printer control stream as output. </p>
-<p>&nbsp;<wbr>This program creates an output that is printable on Epson printers that understand the ESC/P2 printer control language (e.g. the Stylus models). For older Epson 9-pin dot matrix printers, which use the ESC/P protocol, see <code>pbmtoepson</code>. </p>
+<p>&nbsp;This program creates an output that is printable on Epson printers that understand the ESC/P2 printer control language (e.g. the Stylus models). For older Epson 9-pin dot matrix printers, which use the ESC/P protocol, see <code>pbmtoepson</code>. </p>
 <h2>OPTIONS</h2>
 <p> Input is read from file <i>pbmfile</i> if specified, otherwise from stdin. Output is written to stdout. </p>
 <dl>

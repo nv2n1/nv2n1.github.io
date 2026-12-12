@@ -12,45 +12,43 @@ description: "srm – securely remove files or directories"
 <h2>SYNOPSIS</h2>
 <p> <code>srm</code> [<i>OPTION</i>]&#8230; <i>FILE</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
-<p> <code>srm</code> removes each specified file by overwriting, renaming, and truncating it before unlinking. This prevents other people from undeleting or recovering any information about the file from the command line. By default srm uses the simple mode to overwrite the file&#8217;s contents. You can choose a different overwrite mode with <code>&#8211;dod</code>, <code>&#8211;doe</code>, <code>&#8211;openbsd</code>, <code>&#8211;rcmp</code>, <code>&#8211;gutmann</code>. If you specify more than one mode option, the last option is used. </p>
+<p> <code>srm</code> removes each specified file by overwriting, renaming, and truncating it before unlinking. This prevents other people from undeleting or recovering any information about the file from the command line. By default srm uses the simple mode to overwrite the file&#8217;s contents. You can choose a different overwrite mode with <code>--dod</code>, <code>--doe</code>, <code>--openbsd</code>, <code>--rcmp</code>, <code>--gutmann</code>. If you specify more than one mode option, the last option is used. </p>
 <p> You can use <code>srm</code> to overwrite block devices. The device node is not removed after overwriting. This feature is available on Linux. Files with multiple hard links will be unlinked but not overwritten. </p>
 <p> <code>srm</code>, like every program that uses the getopt function to parse its arguments, lets you use the &#8212; option to indicate that all following arguments are non-options. To remove a file called `-f&#8217; in the current directory, you could type either</p>
 <dl>
-<dt>
-</dt><dd> rm &#8212; -f</dd></dl>
+<dd> rm &#8212; -f</dd></dl>
 <p> or</p>
 <dl>
-<dt>
-</dt><dd> rm ./-f</dd></dl>
+<dd> rm ./-f</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;directory</code></dt>
+<dt><code>-d</code>, <code>--directory</code></dt>
 <dd> ignored (for compatibility with <code><a href="/docs/linux/man/1-rm/">rm</a>(1)</code>)</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd> ignore nonexistent files, never prompt</dd>
-<dt><code>-i</code>, <code>&#8211;interactive</code></dt>
+<dt><code>-i</code>, <code>--interactive</code></dt>
 <dd> prompt before any removal</dd>
-<dt><code>-r</code>, <code>-R</code>, <code>&#8211;recursive</code></dt>
+<dt><code>-r</code>, <code>-R</code>, <code>--recursive</code></dt>
 <dd> remove the contents of directories recursively</dd>
-<dt><code>-x</code>, <code>&#8211;one-file-system</code></dt>
+<dt><code>-x</code>, <code>--one-file-system</code></dt>
 <dd> when removing a hierarchy recursively, skip any directory that is on a file system different from that of the corresponding command line argument. (Not supported on Windows)</dd>
-<dt><code>-s</code>, <code>&#8211;simple</code></dt>
+<dt><code>-s</code>, <code>--simple</code></dt>
 <dd> Overwrite the file with a single pass of 0x00 bytes. This is the default mode.</dd>
-<dt><code>-P</code>, <code>&#8211;openbsd</code></dt>
+<dt><code>-P</code>, <code>--openbsd</code></dt>
 <dd> OpenBSD compatible rm. Files are overwritten three times, first with the byte 0xFF, then 0x00, and then 0xFF again, before they are deleted.</dd>
-<dt><code>-D</code>, <code>&#8211;dod</code></dt>
+<dt><code>-D</code>, <code>--dod</code></dt>
 <dd> US Dod compliant 7-pass overwrite.</dd>
-<dt><code>-E</code>, <code>&#8211;doe</code></dt>
+<dt><code>-E</code>, <code>--doe</code></dt>
 <dd> US DoE compliant 3-pass overwrite. Twice with a random pattern, finally with the bytes &quot;DoE&quot;. See <a rel="nofollow" href="http://cio.energy.gov/CS-11_Clearing_and_Media_Sanitization_Guidance.pdf">http://cio.energy.gov/CS-11_Clearing_and_Media_Sanitization_Guidance.pdf</a> for details.</dd>
-<dt><code>-G</code>, <code>&#8211;gutmann</code></dt>
+<dt><code>-G</code>, <code>--gutmann</code></dt>
 <dd> Use the 35-pass Gutmann method. See <a rel="nofollow" href="http://en.wikipedia.org/wiki/Gutmann_method">http://en.wikipedia.org/wiki/Gutmann_method</a> for details.</dd>
-<dt><code>-C</code>, <code>&#8211;rcmp</code></dt>
+<dt><code>-C</code>, <code>--rcmp</code></dt>
 <dd> Royal Canadian Mounted Police compliant 3-pass overwrite. First pass writes 0x00 bytes. Second pass writes 0xFF bytes. Third pass writes &quot;RCMP&quot;. See <a rel="nofollow" href="https://www.cse-cst.gc.ca/en/node/270/html/10572">https://www.cse-cst.gc.ca/en/node/270/html/10572</a> for details.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> explain what is being done. Specify this option multiple times to increase verbosity.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display this help and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> output version information and exit.</dd></dl>
 <h2>SIGNALS</h2>
 <dl>

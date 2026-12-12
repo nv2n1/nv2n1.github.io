@@ -13,8 +13,7 @@ description: "rio_lock_device – Acquires host device lock for specified device
 <h2>Arguments</h2>
 <p><i>port</i></p>
 <dl>
-<dd>
-</dd><dd>Master port to send transaction</dd></dl>
+<dd>Master port to send transaction</dd></dl>
 <p> <i>destid</i></p>
 <dl>
 <dd>Destination ID for device/switch</dd></dl>

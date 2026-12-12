@@ -78,11 +78,9 @@ Functions</code></pre>
 <p> <code>Enumerator</code></p>
 <dl>
 <dt><i>QB_LOOP_LOW </i></dt>
-<dd>
-</dd><dt><i>QB_LOOP_MED </i></dt>
-<dd>
-</dd><dt><i>QB_LOOP_HIGH </i></dt>
-<dd></dd></dl>
+<dt><i>QB_LOOP_MED </i></dt>
+<dt><i>QB_LOOP_HIGH </i></dt>
+</dl>
 <h2>Function Documentation</h2>
 <h3><code>qb_loop_t</code>* qb_loop_create (void)</h3>
 <p>Create a new main loop. </p>

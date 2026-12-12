@@ -17,13 +17,13 @@ description: "newsq – list news server outgoing queue"
 <dl>
 <dt><code>-a</code></dt>
 <dd> List all entries, also those without any outgoing messages.</dd>
-<dt><code>&#8211;batch</code><i> batchdir</i></dt>
+<dt><code>--batch</code><i> batchdir</i></dt>
 <dd> Use <i>batchdir</i> as the outgoing news article spool directory instead of the default .</dd>
-<dt><code>&#8211;cnews</code></dt>
+<dt><code>--cnews</code></dt>
 <dd> Set to C News mode.</dd>
 <dt><code>-c</code></dt>
 <dd> Continuously lists state of currently active newsx processes.</dd>
-<dt><code>&#8211;inn</code></dt>
+<dt><code>--inn</code></dt>
 <dd> Set to INN mode.</dd>
 <dt><code>-n</code></dt>
 <dd> Show the size of the outgoing quene.</dd>
@@ -37,8 +37,7 @@ description: "newsq – list news server outgoing queue"
 <h2>DIAGNOSTICS</h2>
 <p> newsq returns error codes as follows:</p>
 <dl>
-<dt>
-</dt><dd> 0 &#8211; Successful completion<br/>
+<dd> 0 &#8211; Successful completion<br/>
  1 &#8211; Outgoing queue is empty<br/>
  2 &#8211; Incorrect arguments supplied.</dd></dl>
 <h2>BUGS</h2>

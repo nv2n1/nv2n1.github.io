@@ -4,6 +4,7 @@ name: "snd_pcm_hw_constraint_ranges"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_hw_constraint_ranges/"
+description: "snd_pcm_hw_constraint_ranges - apply list of range constraints to a parameter"
 ---
 
 snd_pcm_hw_constraint_ranges - apply list of range constraints to a parameter
@@ -15,7 +16,7 @@ snd_pcm_hw_constraint_ranges - apply list of range constraints to a parameter
 <h2>Arguments</h2>
 
 <i>runtime</i>
-<dl><dd></dd><dd>PCM runtime instance</dd></dl>
+<dl><dd>PCM runtime instance</dd></dl>
  
 
  <i>cond</i>

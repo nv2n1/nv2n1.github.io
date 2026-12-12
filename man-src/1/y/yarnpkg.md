@@ -19,48 +19,42 @@ description: "yarnpkg – Fast, reliable and secure npm alternative"
 <p> Here are some of the most common commands you'll need. </p>
 <p> Starting a new project </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 yarn init
 </pre>
 </dd></dl>
 <p> Adding a dependency </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 yarn add[package] yarn add[package] @[ version ] yarn add[package] @[ tag ]
 </code></pre>
 </dd></dl>
 <p> Updating a dependency </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 yarn upgrade[package] yarn upgrade[package] @[ version ] yarn upgrade[package] @[ tag ]
 </code></pre>
 </dd></dl>
 <p> Removing a dependency </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 yarn remove [package]
 </pre>
 </dd></dl>
 <p> Installing all the dependencies of project </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 yarn
 </pre>
 </dd></dl>
 <p> or </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 yarn install
 </pre>
@@ -88,8 +82,7 @@ yarn install
 <p> When running multiple instances of yarn as the same user on the same server, you can ensure only one instance runs at any given time (and avoid conflicts) by passing the global flag &#8211;mutex followed by file or network. </p>
 <p> When using file Yarn will write/read a mutex file .yarn-single-instance in the current working directory by default. You can also specify an alternate or global filename. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 --mutex file
 --mutex file:/tmp/.yarn-mutex
@@ -97,8 +90,7 @@ yarn install
 </dd></dl>
 <p> When using network Yarn will create a server at port 31997 by default. You can also specify an alternate port. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 --mutex network
 --mutex network:30330

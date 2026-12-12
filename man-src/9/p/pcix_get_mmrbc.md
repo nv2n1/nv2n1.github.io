@@ -4,6 +4,7 @@ name: "pcix_get_mmrbc"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pcix_get_mmrbc/"
+description: "pcix_get_mmrbc - get PCI-X maximum memory read byte count"
 ---
 
 pcix_get_mmrbc - get PCI-X maximum memory read byte count
@@ -15,7 +16,7 @@ pcix_get_mmrbc - get PCI-X maximum memory read byte count
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>PCI device to query</dd></dl>
+<dl><dd>PCI device to query</dd></dl>
 
 <h2>Description</h2>
 

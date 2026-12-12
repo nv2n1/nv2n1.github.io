@@ -11,8 +11,7 @@ description: "npm-deprecate – Deprecate a version of a package"
 <p> <code>npm-deprecate</code> &#8211; Deprecate a version of a package </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm deprecate &lt;pkg&gt;[@&lt;version&gt;] &lt;message&gt;
 </pre>
@@ -21,8 +20,7 @@ npm deprecate &lt;pkg&gt;[@&lt;version&gt;] &lt;message&gt;
 <p> This command will update the npm registry entry for a package, providing a deprecation warning to all who attempt to install it. </p>
 <p> It works on version ranges <i><a rel="nofollow" href="https://semver.npmjs.com/">https://semver.npmjs.com/</a></i> as well as specific versions, so you can do something like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm deprecate my-thing@&quot;&lt; 0.2.3&quot; &quot;critical bug fixed in v0.2.3&quot;
 </pre>

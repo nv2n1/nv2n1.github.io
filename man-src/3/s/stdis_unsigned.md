@@ -23,27 +23,27 @@ inline constexpr bool is_unsigned_v = is_unsigned&lt;T&gt;::value; </p>
 <p>Inherited from std::integral_constant</p>
 <h2>Member constants</h2>
 <p>value true if T is an unsigned arithmetic type , false otherwise<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code></p>
 <h2>Member functions</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts the object to bool, returns value<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts the object to bool, returns value<br/>
 operator bool <i>(public member function)</i> </p>
 <p>operator() returns value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i><br/>
 <i>(C++14)</i></p>
 <h2>Member types</h2>
 <p>Type Definition<br/>
 value_type bool<br/>
 type std::integral_constant&lt;bool, value&gt;</p>
 <h2>Possible implementation</h2>
-<p>&nbsp;<wbr>&nbsp;namespace detail {<br/>
-&nbsp;<wbr>&nbsp;template&lt;typename T,bool = std::is_arithmetic&lt;T&gt;::value&gt;<br/>
-&nbsp;<wbr>&nbsp;struct is_unsigned : std::integral_constant&lt;bool, T<code>(0)</code> &lt; T(-1)&gt; {}; </p>
-<p>&nbsp;<wbr>&nbsp;template&lt;typename T&gt;<br/>
-&nbsp;<wbr>&nbsp;struct is_unsigned&lt;T,false&gt; : std::false_type {};<br/>
-&nbsp;<wbr>&nbsp;} // namespace detail </p>
-<p>&nbsp;<wbr>&nbsp;template&lt;typename T&gt;<br/>
-&nbsp;<wbr>&nbsp;struct is_unsigned : detail::is_unsigned&lt;T&gt;::type {};</p>
+<p>&nbsp;&nbsp;namespace detail {<br/>
+&nbsp;&nbsp;template&lt;typename T,bool = std::is_arithmetic&lt;T&gt;::value&gt;<br/>
+&nbsp;&nbsp;struct is_unsigned : std::integral_constant&lt;bool, T<code>(0)</code> &lt; T(-1)&gt; {}; </p>
+<p>&nbsp;&nbsp;template&lt;typename T&gt;<br/>
+&nbsp;&nbsp;struct is_unsigned&lt;T,false&gt; : std::false_type {};<br/>
+&nbsp;&nbsp;} // namespace detail </p>
+<p>&nbsp;&nbsp;template&lt;typename T&gt;<br/>
+&nbsp;&nbsp;struct is_unsigned : detail::is_unsigned&lt;T&gt;::type {};</p>
 <h2>Example</h2>
 <p>// Run this code </p>
 <pre><code>#include &lt;iostream&gt;
@@ -71,22 +71,22 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;false<br/>
-&nbsp;<wbr>&nbsp;false<br/>
-&nbsp;<wbr>&nbsp;false<br/>
-&nbsp;<wbr>&nbsp;true<br/>
-&nbsp;<wbr>&nbsp;false<br/>
-&nbsp;<wbr>&nbsp;false</p>
+<p>&nbsp;&nbsp;false<br/>
+&nbsp;&nbsp;false<br/>
+&nbsp;&nbsp;false<br/>
+&nbsp;&nbsp;true<br/>
+&nbsp;&nbsp;false<br/>
+&nbsp;&nbsp;false</p>
 <h2>See also</h2>
 <p>is_signed checks if a type is a signed arithmetic type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i><br/>
 is_arithmetic checks if a type is an arithmetic type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i><br/>
 make_signed makes the given integral type signed<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i><br/>
 make_unsigned makes the given integral type unsigned<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i> </p>

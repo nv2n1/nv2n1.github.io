@@ -4,6 +4,7 @@ name: "ncl_plchmq"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_plchmq/"
+description: "PCMEQU - Draws characters of \"medium quality\". It does this by drawing lines, just as PCHIQU does, but it does not produce quite such fancy characters. No..."
 ---
 
 PCMEQU - Draws characters of &quot;medium quality&quot;. It does this by drawing lines, just as PCHIQU does, but it does not produce quite such fancy characters. No function codes may be used. Using PCMEQU to draw a given string of characters will create a larger metafile than if PCLOQU were used, which may be a disadvantage. However, it may also be more dependable, in that it does not depend on capabilities the translator may or may not have. 
@@ -29,7 +30,7 @@ CALL PCMEQU (XPOS,YPOS,CHRS,SIZE,ANGD,CNTR)
 </dt><dd>(an input constant or variable of type CHARACTER) contains a character string to be drawn. The number of characters in CHRS is taken to be LEN(CHRS); to use characters &quot;m&quot; through &quot;n&quot; from a character variable CHRS, use the FORTRAN-77 substring notation &quot;CHRS(m:n)&quot;. The string may include any of the 95 characters space, exclamation point, double quote, pound sign, dollar sign, percent sign, ampersand, apostrophe, left parenthesis, right parenthesis, asterisk, plus sign, comma, minus sign, period, slash, 0-9, colon, semi-colon, less than sign, equals sign, greater than sign, question mark, at sign, A-Z, left square bracket, backslash, right square bracket, hat, underscore, backwards quote, a-z, left curly bracket, vertical bar, right curly bracket, and tilde. Function codes, like those in calls to PCHIQU, may not be used.
 </dd><dt>SIZE
 </dt><dd>(an input expression of type REAL) specifies the desired character size. If the internal parameter 'MA' is zero, then the following comments apply:
-</dd><dl><dd></dd><dl><dt>&bull;
+</dd><dl><dl><dt>&bull;
 </dt><dd>If SIZE is less than or equal to zero, its absolute value specifies the size as a multiple of a default digitized size on a 1024x1024 grid, on which blanks are 16 units wide.
 </dd><dt>&bull;
 </dt><dd>If SIZE is greater than zero, but less than one, it specifies the desired width of a blank as a fraction of the distance across the plotter frame. This is the recommended scheme.

@@ -22,7 +22,7 @@ xcb_xvmc_create_surface_cookie_t xcb_xvmc_create_surface(xcb_connection_t *conn,
 } <code>xcb_xvmc_create_surface_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_xvmc_create_surface_reply_t *<code>xcb_xvmc_create_surface_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_xvmc_create_surface_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_xvmc_create_surface_reply_t *<code>xcb_xvmc_create_surface_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_xvmc_create_surface_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>uint32_t *<code>xcb_xvmc_create_surface_priv_data</code>(const xcb_xvmc_create_surface_request_t *<i>reply</i>);</dd>

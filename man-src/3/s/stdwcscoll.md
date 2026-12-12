@@ -50,15 +50,15 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;In the American locale: chrt before hrnec<br/>
-&nbsp;<wbr>&nbsp;In the Czech locale: hrnec before chrt<br/>
-&nbsp;<wbr>&nbsp;In the American locale: ängel before år<br/>
-&nbsp;<wbr>&nbsp;In the Swedish locale: år before ängel</p>
+<p>&nbsp;&nbsp;In the American locale: chrt before hrnec<br/>
+&nbsp;&nbsp;In the Czech locale: hrnec before chrt<br/>
+&nbsp;&nbsp;In the American locale: ängel before år<br/>
+&nbsp;&nbsp;In the Swedish locale: år before ängel</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares two strings in accordance to the current locale<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares two strings in accordance to the current locale<br/>
 strcoll <i>(function)</i><br/>
 do_compare compares two strings using this facet&#8217;s collation rules<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::collate&lt;CharT&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::collate&lt;CharT&gt;)</i><br/>
 <code>[virtual]</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;transform a wide string so that wcscmp would produce the same result as wcscoll<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;transform a wide string so that wcscmp would produce the same result as wcscoll<br/>
 wcsxfrm <i>(function)</i> </p>

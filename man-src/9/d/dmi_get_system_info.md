@@ -4,6 +4,7 @@ name: "dmi_get_system_info"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dmi_get_system_info/"
+description: "dmi_get_system_info - return DMI data value"
 ---
 
 dmi_get_system_info - return DMI data value
@@ -15,7 +16,7 @@ dmi_get_system_info - return DMI data value
 <h2>Arguments</h2>
 
 <i>field</i>
-<dl><dd></dd><dd>data index (see enum dmi_field)</dd></dl>
+<dl><dd>data index (see enum dmi_field)</dd></dl>
 
 <h2>Description</h2>
 

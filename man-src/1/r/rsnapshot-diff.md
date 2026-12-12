@@ -5,6 +5,7 @@ name: "rsnapshot-diff"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rsnapshot-diff/"
+description: "rsnapshot-diff - a utility for comparing the disk usage of two snapshots taken by rsnapshot"
 ---
 
 rsnapshot-diff - a utility for comparing the disk usage of two snapshots taken by rsnapshot 

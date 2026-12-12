@@ -4,6 +4,7 @@ name: "struct_skb_mstamp"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_skb_mstamp/"
+description: "struct_skb_mstamp - multi resolution time stamps"
 ---
 
 struct_skb_mstamp - multi resolution time stamps

@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemcopy_options"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemcopy_options/"
+description: "std::experimental::filesystem::copy_options - std::experimental::filesystem::copy_options"
 ---
 
 std::experimental::filesystem::copy_options - std::experimental::filesystem::copy_options
@@ -72,7 +73,7 @@ int main()
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies files or directories 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies files or directories 
 copy <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies file contents 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies file contents 
 copy_file <i>(function)</i> 

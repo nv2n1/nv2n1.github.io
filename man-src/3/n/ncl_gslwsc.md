@@ -4,6 +4,7 @@ name: "ncl_gslwsc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gslwsc/"
+description: "GSLWSC (Set linewidth scale factor) - sets the linewidth scale factor, or relative thickness of a polyline."
 ---
 
 GSLWSC (Set linewidth scale factor) - sets the linewidth scale factor, or relative thickness of a polyline.

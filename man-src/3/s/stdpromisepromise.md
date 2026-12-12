@@ -4,6 +4,7 @@ name: "stdpromisepromise"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpromisepromise/"
+description: "std::promise<R>::~promise - std::promise<R>::~promise"
 ---
 
 std::promise&lt;R&gt;::~promise - std::promise&lt;R&gt;::~promise

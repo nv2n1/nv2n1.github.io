@@ -30,8 +30,7 @@ size_t&amp;nbsp;error_diag_len
 <h2>DESCRIPTION</h2>
 <p> The drmaa_job_ps() function returns the status of the xxQS_NAMExx job <i>job_id</i> into the integer pointed to by <i>remote_ps</i>. Possible return values are listed below. See for the correspondence between them and the xxQS_NAMExx status. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table>
 <tr VALIGN=top>
 <td>DRMAA_PS_UNDETERMINED </td>
@@ -89,8 +88,7 @@ size_t&amp;nbsp;error_diag_len
 <h3>drmaa_control()</h3>
 <p> The drmaa_control() function applies control operations on xxQS_NAMExx jobs. <i>jobid</i> may contain either an xxQS_NAMExx jobid or `DRMAA_JOB_IDS_SESSION_ALL&#8217; to refer to all jobs submitted during the DRMAA session opened using Legal values for <i>action</i> and their meanings are: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table>
 <tr VALIGN=top>
 <td>DRMAA_CONTROL_SUSPEND </td>
@@ -128,8 +126,7 @@ size_t&amp;nbsp;error_diag_len
 <dd> If set, specifies the default xxQS_NAMExx cell to be used. To address a xxQS_NAMExx cell xxQS_NAMExx uses (in the order of precedence): </dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
+<dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
 <p> The name of the default cell, i.e. <code>default</code>. </p>
 </dl>
 </dl>

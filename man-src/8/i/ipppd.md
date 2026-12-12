@@ -243,7 +243,7 @@ description: "ipppd – (ISDN) Point to Point Protocol daemon"
 <dt>else if the local IP address is specified with a hostname,</dt>
 <dd>then use that name</dd>
 <dt>else use the hostname of this machine (with the domain appended, if given)</dt>
-<dd></dd></dl>
+</dl>
 <p> When authenticating ourselves using PAP, there is also a `username&#8217; which is the local name by default, but can be set with the <code>user</code> option or the <code>+ua</code> option. </p>
 <p> The remote name is set as follows:</p>
 <dl>
@@ -252,7 +252,7 @@ description: "ipppd – (ISDN) Point to Point Protocol daemon"
 <dt>else if the remote IP address is specified with a hostname,</dt>
 <dd>then use that host name</dd>
 <dt>else the remote name is the null string &quot;&quot;.</dt>
-<dd></dd></dl>
+</dl>
 <p> Secrets are selected from the PAP secrets file as follows:</p>
 <dl>
 <dt>*</dt>
@@ -306,13 +306,13 @@ description: "ipppd – (ISDN) Point to Point Protocol daemon"
 <dd>This program or script is executed after a disconnection with the following parameters: <i>interface name,</i> <i>authentication user name,</i> <i>username of ipppd,</i> <i>devicename,</i> <i>speed,</i> <i>remote number</i></dd>
 <dt><code>/etc/ppp/auth-fail</code></dt>
 <dd>This program or script is executed after a authentication failure with the following parameters: <i>interface name,</i> <i>authentication user name,</i> <i>username of ipppd,</i> <i>devicename,</i> <i>speed,</i> <i>remote number,</i> <i>failure reason</i><br/>
-&nbsp;<wbr>Valid reasons are:&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>=&nbsp;<wbr>Timeout during pap auth<br/>
-&nbsp;<wbr>&nbsp;<wbr>2&nbsp;<wbr>=&nbsp;<wbr>pap protocol rejected<br/>
-&nbsp;<wbr>&nbsp;<wbr>3&nbsp;<wbr>=&nbsp;<wbr>pap secrets invalid<br/>
-&nbsp;<wbr>&nbsp;<wbr>9&nbsp;<wbr>=&nbsp;<wbr>Timeout during chap auth<br/>
-&nbsp;<wbr>10&nbsp;<wbr>=&nbsp;<wbr>chap protocol rejected<br/>
-&nbsp;<wbr>11&nbsp;<wbr>=&nbsp;<wbr>chap secrets invalid</dd>
+&nbsp;Valid reasons are:&nbsp;<br/>
+&nbsp;&nbsp;1&nbsp;=&nbsp;Timeout during pap auth<br/>
+&nbsp;&nbsp;2&nbsp;=&nbsp;pap protocol rejected<br/>
+&nbsp;&nbsp;3&nbsp;=&nbsp;pap secrets invalid<br/>
+&nbsp;&nbsp;9&nbsp;=&nbsp;Timeout during chap auth<br/>
+&nbsp;10&nbsp;=&nbsp;chap protocol rejected<br/>
+&nbsp;11&nbsp;=&nbsp;chap secrets invalid</dd>
 <dt><code>/etc/ppp/pap-secrets</code></dt>
 <dd>Usernames, passwords and IP addresses for PAP authentication.</dd>
 <dt><code>/etc/ppp/chap-secrets</code></dt>
@@ -322,8 +322,7 @@ description: "ipppd – (ISDN) Point to Point Protocol daemon"
 <h2>See Also</h2>
 <dl>
 <dt><code><a href="/docs/linux/man/4-ttyi/">ttyI</a></code>(4), <code><a href="/docs/linux/man/8-isdnctrl/">isdnctrl</a></code>(8), <code><a href="/docs/linux/man/8-ipppstats/">ipppstats</a></code>(8),</dt>
-<dd>
-</dd><dt><code>RFC1144</code></dt>
+<dt><code>RFC1144</code></dt>
 <dd>Jacobson, V. <i>Compressing TCP/IP headers for low-speed serial links.</i> 1990 February.</dd>
 <dt><code>RFC1321</code></dt>
 <dd>Rivest, R. <i>The MD5 Message-Digest Algorithm.</i> 1992 April.</dd>

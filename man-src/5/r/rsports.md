@@ -15,8 +15,7 @@ description: "rsports – Rose port configuration file."
 <dd>name address description</dd></dl>
 <p> The field descriptions are: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>name</code></dt>
 <dd>this is the unique Rose port identifier.</dd>
 <dt><code>address</code></dt>

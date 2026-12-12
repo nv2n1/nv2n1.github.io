@@ -15,7 +15,7 @@ description: "plowshare.conf – Configuration file for Plowshare"
 <pre><i>~/.config/plowshare/plowshare.conf</i>
 <i>/etc/plowshare.conf</i></pre>
 </dd></dl>
-<p> Note: Usage of configuration file can be disabled using <code>&#8211;no-plowsharerc</code> command-line option. There is also <code>&#8211;plowsharerc=</code><i>FILE</i> option to specify an alternate configuration file. </p>
+<p> Note: Usage of configuration file can be disabled using <code>--no-plowsharerc</code> command-line option. There is also <code>--plowsharerc=</code><i>FILE</i> option to specify an alternate configuration file. </p>
 <h2>File Format</h2>
 <p><i>plowshare.conf</i> file uses an INI-style format. It is composed of six sections which may be present in any order. Each section may contain lines of the form: </p>
 <dl>

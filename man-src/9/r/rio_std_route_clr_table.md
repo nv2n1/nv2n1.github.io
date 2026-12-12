@@ -13,8 +13,7 @@ description: "rio_std_route_clr_table – Clear swotch route table using standar
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>Master port to issue transaction</dd></dl>
+<dd>Master port to issue transaction</dd></dl>
 <p> <i>destid</i></p>
 <dl>
 <dd>Destination ID of the device</dd></dl>

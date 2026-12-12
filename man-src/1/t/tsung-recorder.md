@@ -24,8 +24,7 @@ description: "tsung-recorder – Proxy recorder for the tsung load testing tool.
 <h2>MANUAL</h2>
 <p> A manual should be available at <i>/usr/share/doc/tsung/user_manual.html</i>. It is also available online at </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <a rel="nofollow" href="http://tsung.erlang-projects.org/user_manual.html">http://tsung.erlang-projects.org/user_manual.html</a>
 </pre>
@@ -47,8 +46,7 @@ description: "tsung-recorder – Proxy recorder for the tsung load testing tool.
 <h2>BUGS</h2>
 <p> Please reports bugs to the mailing list &lt;tsung-users [at] process-one.net&gt;, see </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <a rel="nofollow" href="https://lists.process-one.net/mailman/listinfo/tsung-users">https://lists.process-one.net/mailman/listinfo/tsung-users</a>
 </pre>

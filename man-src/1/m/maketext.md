@@ -5,6 +5,7 @@ name: "maketext"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-maketext/"
+description: "maketext - translate and make messages"
 ---
 
 maketext - translate and make messages 

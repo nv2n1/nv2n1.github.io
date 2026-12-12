@@ -4,6 +4,7 @@ name: "stdsize_t"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdsize_t/"
+description: "std::size_t - std::size_t"
 ---
 
 std::size_t - std::size_t
@@ -46,11 +47,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;9 8 7 6 5 4 3 2 1 0
+&nbsp;&nbsp;9 8 7 6 5 4 3 2 1 0
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;signed integer type returned when subtracting two pointers 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;signed integer type returned when subtracting two pointers 
 ptrdiff_t <i>(typedef)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;byte offset from the beginning of a standard-layout type to specified member 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;byte offset from the beginning of a standard-layout type to specified member 
 offsetof <i>(function macro)</i> 

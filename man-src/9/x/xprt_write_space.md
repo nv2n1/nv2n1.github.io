@@ -4,6 +4,7 @@ name: "xprt_write_space"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xprt_write_space/"
+description: "xprt_write_space - wake the task waiting for transport output buffer space"
 ---
 
 xprt_write_space - wake the task waiting for transport output buffer space
@@ -15,7 +16,7 @@ xprt_write_space - wake the task waiting for transport output buffer space
 <h2>Arguments</h2>
 
 <i>xprt</i>
-<dl><dd></dd><dd>transport with waiting tasks</dd></dl>
+<dl><dd>transport with waiting tasks</dd></dl>
 
 <h2>Description</h2>
 

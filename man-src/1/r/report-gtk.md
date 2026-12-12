@@ -5,6 +5,7 @@ name: "report-gtk"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-report-gtk/"
+description: "report-gtk - GUI tool to analyze and report ABRT problems"
 ---
 
 report-gtk - GUI tool to analyze and report ABRT problems 
@@ -27,44 +28,37 @@ report-gtk - GUI tool to analyze and report ABRT problems
 
  -d, --delete
 <dl>
-<dt>
-</dt><dd> Remove PROBLEM_DIR after reporting</dd></dl>
+<dd> Remove PROBLEM_DIR after reporting</dd></dl>
  
 
  -e EVENT
 <dl>
-<dt>
-</dt><dd> Run only theset EVENTs on PROBLEM_DIR</dd></dl>
+<dd> Run only theset EVENTs on PROBLEM_DIR</dd></dl>
  
 
  -g FILE
 <dl>
-<dt>
-</dt><dd> Alternate GUI file</dd></dl>
+<dd> Alternate GUI file</dd></dl>
  
 
  -p
 <dl>
-<dt>
-</dt><dd> Add program names to log</dd></dl>
+<dd> Add program names to log</dd></dl>
  
 
  -v, --verbose
 <dl>
-<dt>
-</dt><dd> Be verbose</dd></dl>
+<dd> Be verbose</dd></dl>
  
 
  -V, --version
 <dl>
-<dt>
-</dt><dd> Display version and exit</dd></dl>
+<dd> Display version and exit</dd></dl>
  
 
  -x, --expert
 <dl>
-<dt>
-</dt><dd> Enabled advanced features</dd></dl>
+<dd> Enabled advanced features</dd></dl>
 
 <h2>CONFIGURATION</h2>
 
@@ -77,8 +71,7 @@ report-gtk - GUI tool to analyze and report ABRT problems
  Each file has XML formatting with the following DTD: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;!ELEMENT workflow    (name+,description+,events*)&gt;
 &lt;!ELEMENT name        (#PCDATA)&gt;
 &lt;!ATTLIST name         xml:lang CDATA #IMPLIED&gt;
@@ -91,26 +84,22 @@ report-gtk - GUI tool to analyze and report ABRT problems
 
  name
 <dl>
-<dt>
-</dt><dd> User visible name</dd></dl>
+<dd> User visible name</dd></dl>
  
 
  description
 <dl>
-<dt>
-</dt><dd> User visible description</dd></dl>
+<dd> User visible description</dd></dl>
  
 
  events
 <dl>
-<dt>
-</dt><dd> List of executed events</dd></dl>
+<dd> List of executed events</dd></dl>
  
 
  event
 <dl>
-<dt>
-</dt><dd> Name of event. If event is not applicable on the problem data or if it is not defined then process continues with next event sibling.</dd></dl>
+<dd> Name of event. If event is not applicable on the problem data or if it is not defined then process continues with next event sibling.</dd></dl>
 
 <h2>EXAMPLES</h2>
 
@@ -119,8 +108,7 @@ report-gtk - GUI tool to analyze and report ABRT problems
  
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;workflow&gt;
   &lt;name xml:lang=&quot;en&quot;&gt;Example&lt;/name&gt;
   &lt;name xml:lang=&quot;cs&quot;&gt;Př&iacute;klad&lt;/name&gt;
@@ -139,5 +127,4 @@ report-gtk - GUI tool to analyze and report ABRT problems
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

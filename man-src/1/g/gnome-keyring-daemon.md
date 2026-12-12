@@ -19,51 +19,41 @@ description: "gnome-keyring-daemon – The gnome-keyring daemon"
 <p> The daemon will print out various environment variables which should be set in the user&#8217;s environment, in order to interact with the daemon.</p>
 <h2>OPTIONS</h2>
 <p> The various startup arguments below can be used: </p>
-<p> <code>-c</code>, <code>&#8211;components=</code><i>ssh,secrets,pkcs11</i></p>
+<p> <code>-c</code>, <code>--components=</code><i>ssh,secrets,pkcs11</i></p>
 <dl>
-<dt>
-</dt><dd> Ask the daemon to only initialize certain components. Valid components are ssh, secrets, pkcs11. </dd>
+<dd> Ask the daemon to only initialize certain components. Valid components are ssh, secrets, pkcs11. </dd>
 <p> By default all components are initialized.</dl>
-<p> <code>-C</code>, <code>&#8211;control-directory=</code><i>/path/to/directory</i></p>
+<p> <code>-C</code>, <code>--control-directory=</code><i>/path/to/directory</i></p>
 <dl>
-<dt>
-</dt><dd> Use this directory for creating communication sockets. By default a temporary directory is automatically created.</dd></dl>
-<p> <code>-d</code>, <code>&#8211;daemonize</code></p>
+<dd> Use this directory for creating communication sockets. By default a temporary directory is automatically created.</dd></dl>
+<p> <code>-d</code>, <code>--daemonize</code></p>
 <dl>
-<dt>
-</dt><dd> Run as a real daemon, disconnected from the terminal.</dd></dl>
-<p> <code>-f</code>, <code>&#8211;foreground</code></p>
+<dd> Run as a real daemon, disconnected from the terminal.</dd></dl>
+<p> <code>-f</code>, <code>--foreground</code></p>
 <dl>
-<dt>
-</dt><dd> Run in the foreground, and do not fork or become a daemon.</dd></dl>
-<p> <code>-l</code>, <code>&#8211;login</code></p>
+<dd> Run in the foreground, and do not fork or become a daemon.</dd></dl>
+<p> <code>-l</code>, <code>--login</code></p>
 <dl>
-<dt>
-</dt><dd> This argument tells the daemon it is being run by PAM. It reads all of stdin (including any newlines) as a login password and does not complete actual initialization. </dd>
-<p> The daemon should later be initialized with a <code>gnome-keyring-daemon</code>&nbsp;<code>&#8211;start</code> invocation. </p>
-<p> This option implies <code>&#8211;unlock</code>. It may not be used together with either the <code>&#8211;replace</code> or <code>&#8211;start</code> arguments.</dl>
-<p> <code>-r</code>, <code>&#8211;replace</code></p>
+<dd> This argument tells the daemon it is being run by PAM. It reads all of stdin (including any newlines) as a login password and does not complete actual initialization. </dd>
+<p> The daemon should later be initialized with a <code>gnome-keyring-daemon</code>&nbsp;<code>--start</code> invocation. </p>
+<p> This option implies <code>--unlock</code>. It may not be used together with either the <code>--replace</code> or <code>--start</code> arguments.</dl>
+<p> <code>-r</code>, <code>--replace</code></p>
 <dl>
-<dt>
-</dt><dd> Try to replace a running keyring daemon, and assume its environment variables. A successful replacement depends on the GNOME_KEYRING_CONTROL environment variable being set by an earlier daemon. </dd>
-<p> This option may not be used together with either the <code>&#8211;login</code> or <code>&#8211;start</code> arguments.</dl>
-<p> <code>-s</code>, <code>&#8211;start</code></p>
+<dd> Try to replace a running keyring daemon, and assume its environment variables. A successful replacement depends on the GNOME_KEYRING_CONTROL environment variable being set by an earlier daemon. </dd>
+<p> This option may not be used together with either the <code>--login</code> or <code>--start</code> arguments.</dl>
+<p> <code>-s</code>, <code>--start</code></p>
 <dl>
-<dt>
-</dt><dd> Connect to an already running daemon and initialize it. This is often used to complete initialization of a daemon that was started by PAM using the <code>&#8211;login</code> argument. </dd>
-<p> This option may not be used together with either the <code>&#8211;login</code> or <code>&#8211;replace</code> arguments.</dl>
-<p> <code>&#8211;unlock</code></p>
+<dd> Connect to an already running daemon and initialize it. This is often used to complete initialization of a daemon that was started by PAM using the <code>--login</code> argument. </dd>
+<p> This option may not be used together with either the <code>--login</code> or <code>--replace</code> arguments.</dl>
+<p> <code>--unlock</code></p>
 <dl>
-<dt>
-</dt><dd> Read a password from stdin, and use it to unlock the login keyring or create it if the login keyring does not exist.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<dd> Read a password from stdin, and use it to unlock the login keyring or create it if the login keyring does not exist.</dd></dl>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print out the gnome-keyring version and then exit.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> Print out the gnome-keyring version and then exit.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show help options and exit.</dd></dl>
+<dd> Show help options and exit.</dd></dl>
 <h2>BUGS</h2>
 <p> Please send bug reports to either the distribution bug tracker or the upstream bug tracker at m[blue]<code><a rel="nofollow" href="https://bugzilla.gnome.org/enter_bug.cgi?product=gnome-keyring">https://bugzilla.gnome.org/enter_bug.cgi?product=gnome-keyring</a></code>m[]</p>
 <h2>SEE ALSO</h2>

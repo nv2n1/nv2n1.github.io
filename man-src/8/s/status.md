@@ -15,16 +15,16 @@ description: "initctl – init daemon control utility"
 <p> Normally it is invoked directly with the command specified as the first non-option argument; however, symbolic or hard links may be used so that it is invoked as the name of a command, in which case it behaves accordingly.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;show-ids</code></dt>
+<dt><code>--show-ids</code></dt>
 <dd>Usually a job&#8217;s name is sufficient to identify it, except for instance jobs which may have multiple running instances with the same name. To query or stop a specific instance, its unique id is necessary. </dd>
 <p> This option causes all commands to output the unique id of jobs and events, in addition to their name.</p>
-<dt><code>&#8211;by-id</code></dt>
+<dt><code>--by-id</code></dt>
 <dd>Applies to the <code>start</code>, <code>stop</code> and <code>status</code> commands. </dd>
 <p> Normally these accept the job name as arguments; with this option they expect job ids instead.</p>
-<dt><code>&#8211;no-wait</code></dt>
+<dt><code>--no-wait</code></dt>
 <dd>Applies to the <code>start</code>, <code>stop</code> and <code>emit</code> commands. </dd>
 <p> Normally these commands wait for the named jobs or events to be started, stopped or finished respectively. This option causes them to return without waiting once the request has been confirmed.</p>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd>Reduces output of all commands to errors only.</dd></dl>
 <h2>Commands</h2>
 <dl>

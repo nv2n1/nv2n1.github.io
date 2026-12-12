@@ -10,14 +10,14 @@ description: "yes – output a string repeatedly until killed"
 
 <p> yes &#8211; output a string repeatedly until killed </p>
 <h2>SYNOPSIS</h2>
-<p> <code>yes</code> [<i>,STRING/</i>]&#8230;<br/>
- <code>yes</code> <i>,OPTION/</i></p>
+<p> <code>yes</code> [<i>STRING</i>]&#8230;<br/>
+ <code>yes</code> <i>OPTION</i></p>
 <h2>DESCRIPTION</h2>
 <p> Repeatedly output a line with all specified STRING(s), or &#8216;y&#8217;.</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by David MacKenzie.</p>

@@ -13,8 +13,7 @@ description: "usb_string – returns UTF-8 version of a string descriptor"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the device whose string descriptor is being retrieved</dd></dl>
+<dd>the device whose string descriptor is being retrieved</dd></dl>
 <p> <i>index</i></p>
 <dl>
 <dd>the number of the descriptor</dd></dl>

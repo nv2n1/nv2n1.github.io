@@ -4,6 +4,7 @@ name: "ida_remove"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ida_remove/"
+description: "ida_remove - remove the given ID"
 ---
 
 ida_remove - remove the given ID
@@ -15,7 +16,7 @@ ida_remove - remove the given ID
 <h2>Arguments</h2>
 
 <i>ida</i>
-<dl><dd></dd><dd>ida handle</dd></dl>
+<dl><dd>ida handle</dd></dl>
  
 
  <i>id</i>

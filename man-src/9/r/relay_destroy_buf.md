@@ -4,6 +4,7 @@ name: "relay_destroy_buf"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-relay_destroy_buf/"
+description: "relay_destroy_buf - destroy an rchan_buf struct and associated buffer"
 ---
 
 relay_destroy_buf - destroy an rchan_buf struct and associated buffer
@@ -15,7 +16,7 @@ relay_destroy_buf - destroy an rchan_buf struct and associated buffer
 <h2>Arguments</h2>
 
 <i>buf</i>
-<dl><dd></dd><dd>the buffer struct</dd></dl>
+<dl><dd>the buffer struct</dd></dl>
 
 <h2>Copyright</h2>
 

@@ -4,6 +4,7 @@ name: "ncl_gqchxp"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqchxp/"
+description: "GQCHXP (Inquire character expansion factor) - retrieves the current value of the character expansion factor."
 ---
 
 GQCHXP (Inquire character expansion factor) - retrieves the current value of the character expansion factor.

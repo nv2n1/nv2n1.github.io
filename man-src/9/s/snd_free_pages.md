@@ -13,8 +13,7 @@ description: "snd_free_pages – release the pages"
 <h2>Arguments</h2>
 <p><i>ptr</i></p>
 <dl>
-<dd>
-</dd><dd>the buffer pointer to release</dd></dl>
+<dd>the buffer pointer to release</dd></dl>
 <p> <i>size</i></p>
 <dl>
 <dd>the allocated buffer size</dd></dl>

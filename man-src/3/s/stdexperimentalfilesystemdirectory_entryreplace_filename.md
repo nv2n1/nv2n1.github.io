@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemdirectory_entryreplace_filename"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemdirectory_entryreplace_filename/"
+description: "std::experimental::filesystem::directory_entry::replace_filename - std::experimental::filesystem::directory_entry::replace_filename"
 ---
 
 std::experimental::filesystem::directory_entry::replace_filename - std::experimental::filesystem::directory_entry::replace_filename

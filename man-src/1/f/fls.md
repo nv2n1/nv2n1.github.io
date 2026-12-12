@@ -30,7 +30,7 @@ description: "fls – List file and directory names in a disk image."
 <p> file_type inode file_name mod_time acc_time chg_time cre_time size uid gid</p>
 <dt>-m mnt</dt>
 <dd> Display files in time machine format so that a timeline can be<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;created with&nbsp;<a href="/docs/linux/man/1-mactime/">mactime</a>(1).&nbsp;<wbr>&nbsp; The string given as <i>mnt</i> will be prepended to the file names as the mounting point (for example /usr).</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;created with&nbsp;<a href="/docs/linux/man/1-mactime/">mactime</a>(1).&nbsp;&nbsp; The string given as <i>mnt</i> will be prepended to the file names as the mounting point (for example /usr).</dd>
 <dt>-p</dt>
 <dd> Display the full path for each entry. By default it denotes the directory depth on recursive runs with a &#8216;+&#8217; sign.</dd>
 <dt>-r</dt>
@@ -57,17 +57,17 @@ description: "fls – List file and directory names in a disk image."
 <p> Once the inode has been determined, the file can be recovered using <code><a href="/docs/linux/man/1-icat/">icat</a>(1)</code> from The Coroners Toolkit. The amount of information recovered from deleted file entries varies depending on the system. For example, on Linux, a recently deleted file can be easily recovered, while in Solaris not even the inode can be determined. If you just want to find what file name belongs to an inode, it is easier to use <code><a href="/docs/linux/man/1-ffind/">ffind</a>(1).</code> </p>
 <h2>EXAMPLES</h2>
 <p> To get a list of all files and directories in an image use: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt># fls -r image 2</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>or just (if no inode is specified, the root directory inode is used):</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt># fls -r image</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt># fls -r image 2</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>or just (if no inode is specified, the root directory inode is used):</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt># fls -r image</p>
 <p> To get the full path of deleted files in a given directory: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt># fls -d -p image 29</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt># fls -d -p image 29</p>
 <p> To get the mactime output do: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt># fls -m /usr/local image 2</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt># fls -m /usr/local image 2</p>
 <p> If you have a disk image and the file system starts in sector 63, use: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt># fls -o 63 disk-img.dd</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt># fls -o 63 disk-img.dd</p>
 <p> If you have a disk image that is split use: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt># fls -i &quot;split&quot; -o 63 disk-1.dd disk-2.dd disk-3.dd</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt># fls -i &quot;split&quot; -o 63 disk-1.dd disk-2.dd disk-3.dd</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-ffind/">ffind</a></code>(1), <code><a href="/docs/linux/man/1-icat/">icat</a></code>(1) </p>
 <h2>AUTHOR</h2>

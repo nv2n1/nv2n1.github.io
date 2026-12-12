@@ -40,8 +40,7 @@ struct sigevent {
 <dd>Notify the process by sending the signal specified in <i>sigev_signo</i>.</dd>
 <dd>If the signal is caught with a signal handler that was registered using the <code><a href="/docs/linux/man/2-sigaction/">sigaction</a></code>(2) <code>SA_SIGINFO</code> flag, then the following fields are set in the <i>siginfo_t</i> structure that is passed as the second argument of the handler:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>si_code</i></dt>
 <dd>This field is set to a value that depends on the API delivering the notification.</dd>
 <dt><i>si_signo</i></dt>

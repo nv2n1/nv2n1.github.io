@@ -4,6 +4,7 @@ name: "cgitrc"
 section: "5"
 letter: "c"
 url: "/docs/linux/man/5-cgitrc/"
+description: "cgitrc - runtime configuration for cgit"
 ---
 
 cgitrc - runtime configuration for cgit

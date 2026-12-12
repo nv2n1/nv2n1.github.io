@@ -13,8 +13,7 @@ description: "match_string – matches given string in an array"
 <h2>Arguments</h2>
 <p><i>array</i></p>
 <dl>
-<dd>
-</dd><dd>array of strings</dd></dl>
+<dd>array of strings</dd></dl>
 <p> <i>n</i></p>
 <dl>
 <dd>number of strings in the array or -1 for NULL terminated arrays</dd></dl>

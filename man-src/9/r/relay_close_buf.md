@@ -4,6 +4,7 @@ name: "relay_close_buf"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-relay_close_buf/"
+description: "relay_close_buf - close a channel buffer"
 ---
 
 relay_close_buf - close a channel buffer
@@ -15,7 +16,7 @@ relay_close_buf - close a channel buffer
 <h2>Arguments</h2>
 
 <i>buf</i>
-<dl><dd></dd><dd>channel buffer</dd></dl>
+<dl><dd>channel buffer</dd></dl>
 
 <h2>Description</h2>
 

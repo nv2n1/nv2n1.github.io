@@ -19,32 +19,30 @@ description: "mate-session – Start the MATE Desktop Environment."
 <h2>OPTIONS</h2>
 <h3>The following options are supported:</h3>
 <dl>
-<dt><code>-a, &#8211;autostart=DIR</code></dt>
+<dt><code>-a, --autostart=DIR</code></dt>
 <dd> Start all applications defined in &quot;<code>DIR</code>&quot;, instead of starting the applications defined in <code>/</code><i>org</i><code>/</code><i>mate</i><code>/</code><i>desktop</i><code>/</code><i>session</i><code>/</code><i>default-session</i><br/>
- Multiple <code>&#8211;autostart</code> options can be passed.</dd>
-<dt><code>-f, &#8211;failsafe</code></dt>
+ Multiple <code>--autostart</code> options can be passed.</dd>
+<dt><code>-f, --failsafe</code></dt>
 <dd> Run in fail-safe mode. User-specified applications will not be started.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Enable debugging code.</dd>
-<dt><code>&#8211;display=DISPLAY</code></dt>
+<dt><code>--display=DISPLAY</code></dt>
 <dd> X display to use.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Output version information and exit.</dd>
-<dt><code>-?, -h, &#8211;help</code></dt>
+<dt><code>-?, -h, --help</code></dt>
 <dd> Print standard command line options.</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Print all command line options. </dd>
 </dl>
 <h2>ENVIRONMENT</h2>
 <h3><code>mate-session</code> sets several environment variables for the use of its child processes:</h3>
 <p> <code>SESSION_MANAGER</code></p>
 <dl>
-<dt>
-</dt><dd> This variable is used by session-manager aware clients to contact mate-session.</dd></dl>
+<dd> This variable is used by session-manager aware clients to contact mate-session.</dd></dl>
 <p> <code>DISPLAY</code></p>
 <dl>
-<dt>
-</dt><dd> This variable is set to the X display being used by <code>mate-session</code>. Note that if the &#8211;display option is used this might be different from the setting of the environment variable when mate-session is invoked. </dd>
+<dd> This variable is set to the X display being used by <code>mate-session</code>. Note that if the &#8211;display option is used this might be different from the setting of the environment variable when mate-session is invoked. </dd>
 </dl>
 <h2>FILES</h2>
 <pre>
@@ -53,12 +51,10 @@ description: "mate-session – Start the MATE Desktop Environment."
 <code>/usr/share/mate/autostart</code>
 </pre>
 <dl>
-<dt>
-</dt><dd> The applications defined in the above directories will be started on login. <code><a href="/docs/linux/man/1-mate-session-properties/">mate-session-properties</a>(1)</code> can be used to easily configure them.</dd></dl>
+<dd> The applications defined in the above directories will be started on login. <code><a href="/docs/linux/man/1-mate-session-properties/">mate-session-properties</a>(1)</code> can be used to easily configure them.</dd></dl>
 <p> <code>~/.config/mate-session/saved-session</code></p>
 <dl>
-<dt>
-</dt><dd> This directory contains the list of applications of the saved session.</dd></dl>
+<dd> This directory contains the list of applications of the saved session.</dd></dl>
 <h2>BUGS</h2>
 <h3>Should you encounter any bugs, they may be reported at:</h3>
 <p> <a rel="nofollow" href="http://github.com/mate-desktop/mate-session/issues">http://github.com/mate-desktop/mate-session/issues</a></p>

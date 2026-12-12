@@ -22,8 +22,7 @@ description: "QuantLib::HaltonRsg – Halton low-discrepancy sequence generator.
 <p> Halton algorithm for low-discrepancy sequence. For more details see chapter 8, paragraph 2 of &#8216;Monte Carlo Methods in Finance&#8217;, by Peter J�ckel </p>
 <p> <code>Tests</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>the correctness of the returned values is tested by reproducing known good values.</dd>
 <dt>*</dt>

@@ -26,7 +26,7 @@ description: "virt-top – 'top'-like utility for virtualization stats"
 <dd> Display block devices (virtual disks) by default (instead of domains). When virt-top is running, use the <i>3</i> key to toggle between block devices and domains display.</dd>
 <dt><code>-b</code></dt>
 <dd> Batch mode. In this mode keypresses are ignored.</dd>
-<dt><code>-c uri</code> or <code>&#8211;connect uri</code></dt>
+<dt><code>-c uri</code> or <code>--connect uri</code></dt>
 <dd> Connect to the libvirt URI given. </dd>
 <p> To connect to QEMU/KVM you would normally do <i>-c <a href="qemu:///system">qemu:///system</a></i> </p>
 <p> To connect to Xen on the same host, do <i>-c <a href="xen:///">xen:///</a></i> </p>
@@ -42,9 +42,9 @@ description: "virt-top – 'top'-like utility for virtualization stats"
 <p> While virt-top is running you can change the sort order using keys <i>P</i> (cpu), <i>M</i> (memory), <i>T</i> (total time), <i>N</i> (domain ID), <i>F</i> (interactively select the sort field).</p>
 <dt><code>-s</code></dt>
 <dd> Secure mode. Currently this does nothing.</dd>
-<dt><code>&#8211;hist-cpu secs</code></dt>
+<dt><code>--hist-cpu secs</code></dt>
 <dd> Set the time in seconds between updates of the historical <tt>%CPU</tt> at the top right of the display.</dd>
-<dt><code>&#8211;csv file.csv</code></dt>
+<dt><code>--csv file.csv</code></dt>
 <dd> Write the statistics to file <i>file.csv</i>. First a header is written showing the statistics being recorded in each column, then one line is written for each screen update. The CSV file can be loaded directly by most spreadsheet programs. </dd>
 <p> Currently the statistics which this records vary between releases of virt-top (but the column headers will stay the same, so you can use those to process the CSV file). </p>
 <p> Not every version of virt-top supports CSV output &#8211; it depends how the program was compiled (see <i></i><i>README</i><i></i> file in the source distribution for details). </p>
@@ -67,31 +67,31 @@ description: "virt-top – 'top'-like utility for virtualization stats"
  domain&lt;NNN&gt;.csv
 </pre>
 <p> <tt>&quot;global.csv&quot;</tt> will contain the global data. One <tt>&quot;domain&lt;NNN&gt;.csv&quot;</tt> file will also be created for each domain with ID <tt>&quot;NNN&quot;</tt>, containing the per-domain data.</p>
-<dt><code>&#8211;no-csv-cpu</code></dt>
+<dt><code>--no-csv-cpu</code></dt>
 <dd> Disable domain CPU stats in CSV output.</dd>
-<dt><code>&#8211;no-csv-mem</code></dt>
+<dt><code>--no-csv-mem</code></dt>
 <dd> Disable domain memory stats in CSV output.</dd>
-<dt><code>&#8211;no-csv-block</code></dt>
+<dt><code>--no-csv-block</code></dt>
 <dd> Disable domain block device stats in CSV output.</dd>
-<dt><code>&#8211;no-csv-net</code></dt>
+<dt><code>--no-csv-net</code></dt>
 <dd> Disable domain network interface stats in CSV output.</dd>
-<dt><code>&#8211;debug filename</code></dt>
+<dt><code>--debug filename</code></dt>
 <dd> Send debug and error messages to <i>filename</i>. To send error messages to syslog you can do: </dd>
 <pre>
  virt-top --debug &gt;(logger -t virt-top)
 </pre>
 <p> See also REPORTING BUGS below.</p>
-<dt><code>&#8211;init-file filename</code></dt>
+<dt><code>--init-file filename</code></dt>
 <dd> Read <i>filename</i> as the init file instead of the default which is <i></i>$HOME<i>/.virt-toprc</i>. See also INIT FILE below.</dd>
-<dt><code>&#8211;no-init-file</code></dt>
+<dt><code>--no-init-file</code></dt>
 <dd> Do not read any init file.</dd>
-<dt><code>&#8211;script</code></dt>
+<dt><code>--script</code></dt>
 <dd> Script mode. There will be no user interface. This is most useful when used together with the <i>&#8211;csv</i> and <i>-n</i> options.</dd>
-<dt><code>&#8211;stream</code></dt>
+<dt><code>--stream</code></dt>
 <dd> Stream mode. All output is sent to stdout. This can be used from shell scripts etc. There is no user interface.</dd>
-<dt><code>&#8211;block-in-bytes</code></dt>
+<dt><code>--block-in-bytes</code></dt>
 <dd> Show I/O statistics in Bytes. Default is shown in the number of Requests.</dd>
-<dt><code>&#8211;end-time time</code></dt>
+<dt><code>--end-time time</code></dt>
 <dd> The program will exit at the <i>time</i> given. </dd>
 <p> The time may be given in one of the following formats:</p>
 <dl>
@@ -106,8 +106,7 @@ description: "virt-top – 'top'-like utility for virtualization stats"
 <dd> End time is <i>secs</i> seconds in the future.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example to run the program for 3 minutes you could do: </p>
 <pre>
  virt-top --end-time +00:03:00
@@ -117,9 +116,9 @@ description: "virt-top – 'top'-like utility for virtualization stats"
  virt-top --end-time +180
 </pre>
 <p> Not every version of virt-top supports this option &#8211; it depends how the program was compiled (see <i></i><i>README</i><i></i> file in the source distribution for details).</dd></dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display usage summary.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version number and exit.</dd></dl>
 <h2>KEYS</h2>
 <p> Note that keys are case sensitive. For example use upper-case <i>P</i> (shift P) to sort by <tt>%CPU</tt>. <i>^</i> before a key means a Ctrl key, so <i>^L</i> is Ctrl L.</p>
@@ -206,8 +205,7 @@ description: "virt-top – 'top'-like utility for virtualization stats"
 <dt><code>DEVICE</code></dt>
 <dd> The block device name.</dd>
 <dt><code>DOMAIN</code></dt>
-<dd>
-</dd><dt><code>NAME</code></dt>
+<dt><code>NAME</code></dt>
 <dd> The name of the libvirt domain.</dd>
 <dt><code>ID</code></dt>
 <dd> The libvirt domain ID.</dd>
@@ -238,8 +236,7 @@ description: "virt-top – 'top'-like utility for virtualization stats"
 <dt><code>P</code></dt>
 <dd> Paused.</dd>
 <dt><code>D</code></dt>
-<dd>
-</dd><dt><code>O</code></dt>
+<dt><code>O</code></dt>
 <dd> Shutdown.</dd>
 <dt><code>X</code></dt>
 <dd> Crashed.</dd></dl>

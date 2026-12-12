@@ -4,6 +4,7 @@ name: "stdfilesystemrecursive_directory_iteratorpop"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemrecursive_directory_iteratorpop/"
+description: "std::filesystem::recursive_directory_iterator::pop - std::filesystem::recursive_directory_iterator::pop"
 ---
 
 std::filesystem::recursive_directory_iterator::pop - std::filesystem::recursive_directory_iterator::pop

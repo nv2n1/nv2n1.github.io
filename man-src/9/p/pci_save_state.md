@@ -4,6 +4,7 @@ name: "pci_save_state"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_save_state/"
+description: "pci_save_state - save the PCI configuration space of a device before suspending"
 ---
 
 pci_save_state - save the PCI configuration space of a device before suspending
@@ -19,5 +20,3 @@ pci_save_state - save the PCI configuration space of a device before suspending
 
 <h2>Copyright</h2>
 
-<dd>
-</dd>

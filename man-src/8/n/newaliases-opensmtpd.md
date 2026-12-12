@@ -14,8 +14,7 @@ description: "newaliases – rebuild the database for the mail aliases file"
 <p><code>newaliases</code> rebuilds the random access database for the mail aliases file, the location of which is defined in <code><a href="/docs/linux/man/5-smtpd-conf/">smtpd.conf</a></code>(5), and which by default is <i>/etc/opensmtpd/aliases</i>. If using database (db) files this utility must be run every time the <code><a href="/docs/linux/man/5-aliases/">aliases</a></code>(5) file is changed. </p>
 <p> The options are as follows:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-f</code> <i>file</i></dt>
 <dd>Use <i>file</i> as the configuration file, instead of the default <i>/etc/opensmtpd/smtpd.conf</i>.</dd></dl>
 </dl>
@@ -26,8 +25,7 @@ description: "newaliases – rebuild the database for the mail aliases file"
 </dd></dl></pre>
 <h2>Files</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>/etc/opensmtpd/aliases</code></dt>
 <dd>List of local user mail aliases.</dd>
 <dt><code>/etc/opensmtpd/virtual</code></dt>

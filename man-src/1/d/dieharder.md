@@ -8,38 +8,34 @@ url: "/docs/linux/man/1-dieharder/"
 description: "dieharder – A testing and benchmarking tool for random number generators."
 ---
 
-<p> <code>dieharder &#8211; A testing and benchmarking tool for random number</code> <code>generators.</code> </p>
+<p> <code>dieharder -- A testing and benchmarking tool for random number</code> <code>generators.</code> </p>
 <h2>SYNOPSIS</h2>
 <p> dieharder [-a] [-d dieharder test number] [-f filename] [-B]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-D output flag&nbsp;<wbr>[-D output flag]&nbsp;<wbr>&#8230;&nbsp;<wbr>]&nbsp;<wbr>[-F]&nbsp;<wbr>[-c separator]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-g generator number or -1]&nbsp;<wbr>[-h]&nbsp;<wbr>[-k ks_flag]&nbsp;<wbr>[-l]&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-L overlap]&nbsp;<wbr>[-m multiply_p]&nbsp;<wbr>[-n ntuple]&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-p number of p samples]&nbsp;<wbr>[-P Xoff]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-o filename]&nbsp;<wbr>[-s seed strategy]&nbsp;<wbr>[-S random number seed]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-n ntuple]&nbsp;<wbr>[-p number of p samples]&nbsp;<wbr>[-o filename]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-s seed strategy]&nbsp;<wbr>[-S random number seed]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-t number of test samples]&nbsp;<wbr>[-v verbose flag]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-W weak]&nbsp;<wbr>[-X fail]&nbsp;<wbr>[-Y Xtrategy]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-x xvalue]&nbsp;<wbr>[-y yvalue]&nbsp;<wbr>[-z zvalue] </p>
+&nbsp;&nbsp;&nbsp;&nbsp;[-D output flag&nbsp;[-D output flag]&nbsp;&#8230;&nbsp;]&nbsp;[-F]&nbsp;[-c separator]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[-g generator number or -1]&nbsp;[-h]&nbsp;[-k ks_flag]&nbsp;[-l]&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[-L overlap]&nbsp;[-m multiply_p]&nbsp;[-n ntuple]&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[-p number of p samples]&nbsp;[-P Xoff]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[-o filename]&nbsp;[-s seed strategy]&nbsp;[-S random number seed]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[-n ntuple]&nbsp;[-p number of p samples]&nbsp;[-o filename]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[-s seed strategy]&nbsp;[-S random number seed]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[-t number of test samples]&nbsp;[-v verbose flag]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[-W weak]&nbsp;[-X fail]&nbsp;[-Y Xtrategy]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[-x xvalue]&nbsp;[-y yvalue]&nbsp;[-z zvalue] </p>
 <h2>dieharder OPTIONS</h2>
 <dl>
 <dt>-a runs all the tests with standard/default options to create a</dt>
 <dd> user-controllable report. To control the formatting of the report, see -D below. To control the power of the test (which uses default values for tsamples that cannot generally be varied and psamples which generally can) see -m below as a &quot;multiplier&quot; of the default number of psamples (used only in a -a run).</dd>
 <dt>-d test number &#8211; selects specific diehard test.</dt>
-<dd>
-</dd><dt>-f filename &#8211; generators 201 or 202 permit either raw binary or</dt>
+<dt>-f filename &#8211; generators 201 or 202 permit either raw binary or</dt>
 <dd> formatted ASCII numbers to be read in from a file for testing. generator 200 reads in raw binary numbers from stdin. Note well: many tests with default parameters require a lot of rands! To see a sample of the (required) header for ASCII formatted input, run </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>dieharder -o -f example.input -t 10 </p>
+<p>&nbsp;&nbsp;&nbsp;dieharder -o -f example.input -t 10 </p>
 <p> and then examine the contents of example.input. Raw binary input reads 32 bit increments of the specified data stream. stdin_input_raw accepts a pipe from a raw binary stream.</p>
 <dt>-B binary mode (used with -o below) causes output rands to be written in raw binary, not formatted ascii.</dt>
-<dd>
-</dd><dt>-D output flag &#8211; permits fields to be selected for inclusion in</dt>
+<dt>-D output flag &#8211; permits fields to be selected for inclusion in</dt>
 <dd> dieharder output. Each flag can be entered as a binary number that turns on a specific output field or header or by flag name; flags are aggregated. To see all currently known flags use the -F command.</dd>
 <dt>-F &#8211; lists all known flags by name and number.</dt>
-<dd>
-</dd><dt>-c table separator &#8211; where separator is e.g. &#8216;,&#8217; (CSV) or &#8216; &#8216; (whitespace).</dt>
-<dd>
-</dd><dt>-g generator number &#8211; selects a specific generator for testing. Using</dt>
+<dt>-c table separator &#8211; where separator is e.g. &#8216;,&#8217; (CSV) or &#8216; &#8216; (whitespace).</dt>
+<dt>-g generator number &#8211; selects a specific generator for testing. Using</dt>
 <dd> -g -1 causes all known generators to be printed out to the display.</dd>
 <dt>-h prints context-sensitive help &#8212; usually Usage (this message) or a</dt>
 <dd> test synopsis if entered as e.g. dieharder -d 3 -h.</dd>
@@ -50,8 +46,7 @@ description: "dieharder – A testing and benchmarking tool for random number ge
 <p> 2 is slower still, but (we hope) accurate to machine precision for any number of psamples up to some as yet unknown numerical upper limit (it has been tested out to at least hundreds of thousands). </p>
 <p> 3 is kuiper ks, fast, quite inaccurate for small samples, deprecated.</p>
 </dd><dt>-l list all known tests.</dt>
-<dd>
-</dd><dt>-L overlap</dt>
+<dt>-L overlap</dt>
 <dd>
 <p> 1 (use overlap, default) </p>
 <p> 0 (don&#8217;t use overlap) </p>
@@ -59,10 +54,8 @@ description: "dieharder – A testing and benchmarking tool for random number ge
 </dd><dt>-m multiply_p &#8211; multiply default # of psamples in -a(ll) runs to crank</dt>
 <dd> up the resolution of failure. -n ntuple &#8211; set ntuple length for tests on short bit strings that permit the length to be varied (e.g. rgb bitdist).</dd>
 <dt>-o filename &#8211; output -t count random numbers from current generator to file.</dt>
-<dd>
-</dd><dt>-p count &#8211; sets the number of p-value samples per test (default 100).</dt>
-<dd>
-</dd><dt>-P Xoff &#8211; sets the number of psamples that will cumulate before deciding</dt>
+<dt>-p count &#8211; sets the number of p-value samples per test (default 100).</dt>
+<dt>-P Xoff &#8211; sets the number of psamples that will cumulate before deciding</dt>
 <dd> that a generator is &quot;good&quot; and really, truly passes even a -Y 2 T2D run. Currently the default is 100000; eventually it will be set from AES-derived T2D test failure thresholds for fully automated reliable operation, but for now it is more a &quot;boredom&quot; threshold set by how long one might reasonably want to wait on any given test run.</dd>
 <dt>-S seed &#8211; where seed is a uint. Overrides the default random seed</dt>
 <dd> selection. Ignored for file or stdin input.</dd>
@@ -76,10 +69,10 @@ description: "dieharder – A testing and benchmarking tool for random number ge
 <dd> forgiving during e.g. a test-to-destruction run. Default is currently 0.000001, which is basically &quot;certain failure of the null hypothesis&quot;, the desired mode of reproducible generator failure.</dd>
 <dt>-Y Xtrategy &#8211; the Xtrategy flag controls the new &quot;test to failure&quot; (T2F)</dt>
 <dd> modes. These flags and their modes act as follows: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>0 &#8211; just run dieharder with the specified number of tsamples and psamples, do not dynamically modify a run based on results. This is the way it has always run, and is the default. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>1 &#8211;&nbsp;<wbr>&quot;resolve ambiguity&quot;&nbsp;<wbr>(RA)&nbsp;<wbr>mode.&nbsp;<wbr>&nbsp;<wbr>If a test returns&nbsp;<wbr>&quot;weak&quot;, this is an undesired result. What does that mean, after all? If you run a long test series, you will see occasional weak returns for a perfect generators because p is uniformly distributed and will appear in any finite interval from time to time. Even if a test run returns more than one weak result, you cannot be certain that the generator is failing. RA mode adds psamples (usually in blocks of 100) until the test result ends up solidly not weak or proceeds to unambiguous failure. This is morally equivalent to running the test several times to see if a weak result is reproducible, but eliminates the bias of personal judgement in the process since the default failure threshold is very small and very unlikely to be reached by random chance even in many runs. </p>
+<p>&nbsp;&nbsp;0 &#8211; just run dieharder with the specified number of tsamples and psamples, do not dynamically modify a run based on results. This is the way it has always run, and is the default. </p>
+<p>&nbsp;&nbsp;1 &#8211;&nbsp;&quot;resolve ambiguity&quot;&nbsp;(RA)&nbsp;mode.&nbsp;&nbsp;If a test returns&nbsp;&quot;weak&quot;, this is an undesired result. What does that mean, after all? If you run a long test series, you will see occasional weak returns for a perfect generators because p is uniformly distributed and will appear in any finite interval from time to time. Even if a test run returns more than one weak result, you cannot be certain that the generator is failing. RA mode adds psamples (usually in blocks of 100) until the test result ends up solidly not weak or proceeds to unambiguous failure. This is morally equivalent to running the test several times to see if a weak result is reproducible, but eliminates the bias of personal judgement in the process since the default failure threshold is very small and very unlikely to be reached by random chance even in many runs. </p>
 <p> <code>This option should only be used with -k 2.</code> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>2 &#8211;&nbsp;<wbr>&quot;test to destruction&quot;&nbsp;<wbr>mode.&nbsp;<wbr>&nbsp;<wbr>Sometimes you just want to know where or if a generator will .I ever fail a test (or test series). -Y 2 causes psamples to be added 100 at a time until a test returns an overall pvalue lower than the failure threshold or a specified maximum number of psamples (see -P) is reached. </p>
+<p>&nbsp;&nbsp;2 &#8211;&nbsp;&quot;test to destruction&quot;&nbsp;mode.&nbsp;&nbsp;Sometimes you just want to know where or if a generator will .I ever fail a test (or test series). -Y 2 causes psamples to be added 100 at a time until a test returns an overall pvalue lower than the failure threshold or a specified maximum number of psamples (see -P) is reached. </p>
 <p> Note well! In this mode one may well fail due to the <i>alternate</i> null hypothesis &#8212; the test itself is a bad test and fails! Many dieharder tests, despite our best efforts, are numerically unstable or have only approximately known target statistics or are straight up asymptotic results, and will eventually return a failing result even for a gold-standard generator (such as AES), or for the hypercautious the XOR generator with AES, threefish, kiss, all loaded at once and xor&#8217;d together. It is therefore safest to use this mode .I comparatively, executing a T2D run on AES to get an idea of the test failure threshold(s) (something I will eventually do and publish on the web so everybody doesn&#8217;t have to do it independently) and then running it on your target generator. Failure with numbers of psamples within an order of magnitude of the AES thresholds should probably be considered possible test failures, not generator failures. Failures at levels significantly less than the known gold standard generator failure thresholds are, of course, probably failures of the generator. </p>
 <p> <code>This option should only be used with -k 2.</code></p>
 <dt>-v verbose flag &#8212; controls the verbosity of the output for debugging</dt>
@@ -111,9 +104,9 @@ description: "dieharder – A testing and benchmarking tool for random number ge
 <p> or </p>
 <p>dieharder -g 205 -d diehard_opso </p>
 <p> Nearly every aspect or field in dieharder&#8217;s output report format is user-selectable by means of display option flags. In addition, the field separator character can be selected by the user to make the output particularly easy for them to parse (-c &#8216; &#8216;) or import into a spreadsheet (-c &#8216;,&#8217;). Try: </p>
-<p>dieharder -g 205 -d diehard_opso -c&nbsp;<wbr>&#8216;,&#8217;&nbsp;<wbr>-D test_name -D pvalues </p>
+<p>dieharder -g 205 -d diehard_opso -c&nbsp;&#8216;,&#8217;&nbsp;-D test_name -D pvalues </p>
 <p> to see an extremely terse, easy to import report or </p>
-<p>dieharder -g 205 -d diehard_opso -c&nbsp;<wbr>&#8216;&nbsp;<wbr>&#8216;&nbsp;<wbr>-D default -D histogram -D description </p>
+<p>dieharder -g 205 -d diehard_opso -c&nbsp;&#8216;&nbsp;&#8216;&nbsp;-D default -D histogram -D description </p>
 <p> to see a verbose report good for a &quot;beginner&quot; that includes a full description of each test itself. </p>
 <p> Finally, the dieharder binary is remarkably autodocumenting even if the man page is not available. All users should try the following commands to see what they do: </p>
 <p>dieharder -h </p>
@@ -144,7 +137,7 @@ dieharder -d 6 -h </p>
 <p> With that said, one of dieharder&#8217;s most significant advantages is the control that it gives you over a critical test parameter. From the remarks above, we can see that we should feel <i>very uncomfortable</i> about &quot;failing&quot; any given random number generator on the basis of a 5%, or even a 1%, criterion, especially when we apply a test <i>suite</i> like dieharder that returns over 100 (and climbing) distinct test p-values as of the last snapshot. We want failure to be unambiguous and reproducible! </p>
 <p> To accomplish this, one can simply crank up its resolution. If we ran any given test against a random number generator and it returned a p-value of (say) 0.007328, we&#8217;d be perfectly justified in wondering if it is really a good generator. However, the probability of getting this result isn&#8217;t really all that small &#8212; when one uses dieharder for hours at a time numbers like this will definitely happen quite frequently and mean nothing. If one runs the <i>same</i> test again (with a different seed or part of the random sequence) and gets a p-value of 0.009122, and a third time and gets 0.002669 &#8212; well, that&#8217;s three 1% (or less) shots in a row and <i>that</i> should happen only one in a million times. One way to clearly resolve failures, then, is to <i>increase the number of p-values</i> generated in a test run. If the actual distribution of p being returned by the test is not uniform, a KS test will <i>eventually</i> return a p-value that is not some ambiguous 0.035517 but is instead 0.000000, with the latter produced time after time as we rerun. </p>
 <p> For this reason, dieharder is <i>extremely conservative</i> about announcing rng &quot;weakness&quot; or &quot;failure&quot; relative to any given test. It&#8217;s internal criterion for these things are currently p &lt; 0.5% or p &gt; 99.5% weakness (at the 1% level total) and a <i>considerably</i> more stringent criterion for failure: p &lt; 0.05% or p &gt; 99.95%. Note well that the ranges are symmetric &#8212; too high a value of p is just as bad (and unlikely) as too low, and it is <i>critical</i> to flag it, because it is quite possible for a rng to be <i>too good, </i> on average, and not to produce <i>enough</i> low p-values on the full spectrum of dieharder tests. This is where the final kstest is of paramount importance, and where the &quot;histogram&quot; option can be very useful to help you visualize the failure in the distribution of p &#8212; run e.g.: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>dieharder&nbsp;<wbr>[whatever]&nbsp;<wbr>-D default -D histogram </p>
+<p>&nbsp;&nbsp;dieharder&nbsp;[whatever]&nbsp;-D default -D histogram </p>
 <p> and you will see a crude ascii histogram of the pvalues that failed (or passed) any given level of test. </p>
 <p> Scattered reports of weakness or marginal failure in a preliminary -a(ll) run should therefore not be immediate cause for alarm. Rather, they are tests to repeat, to watch out for, to push the rng harder on using the -m option to -a or simply increasing -p for a specific test. Dieharder permits one to increase the number of p-values generated for <i>any</i> test, subject only to the availability of enough random numbers (for file based tests) and time, to make failures unambiguous. A test that is <i>truly</i> weak at -p 100 will almost always fail egregiously at some larger value of psamples, be it -p 1000 or -p 100000. However, because dieharder is a research tool and is under perpetual development and testing, it is <i>strongly suggested</i> that one always consider the alternative null hypothesis &#8212; that the failure is a failure of the test code in dieharder itself in some limit of large numbers &#8212; and take at least some steps (such as running the same test at the same resolution on a &quot;gold standard&quot; generator) to ensure that the failure is indeed probably in the rng and not the dieharder code. </p>
 <p> Lacking a source of <i>perfect </i> random numbers to use as a reference, validating the tests themselves is not easy and always leaves one with some ambiguity (even aes or threefish). During development the best one can usually do is to rely heavily on these &quot;presumed good&quot; random number generators. There are a number of generators that we have theoretical reasons to expect to be extraordinarily good and to lack correlations out to some known underlying dimensionality, and that also test out extremely well quite consistently. By using several such generators and not just one, one can hope that those generators have (at the very least) <i>different</i> correlations and should not all uniformly fail a test in the same way and with the same number of p-values. When all of these generators <i>consistently</i> fail a test at a given level, I tend to suspect that the problem is in the test code, not the generators, although it is very difficult to be <i>certain,</i> and many errors in dieharder&#8217;s code have been discovered and ultimately fixed in just this way by myself or others. </p>
@@ -154,12 +147,12 @@ dieharder -d 6 -h </p>
 <p> Thus far, dieharder has benefitted tremendously from the community. Individuals have openly contributed tests, new generators to be tested, and fixes for existing tests that were revealed by their own work with the testing instrument. Efforts are underway to make dieharder more portable so that it will build on more platforms and faster so that more thorough testing can be done. Please feel free to participate. </p>
 <h2>FILE INPUT</h2>
 <p> The simplest way to use dieharder with an external generator that produces raw binary (presumed random) bits is to pipe the raw binary output from this generator (presumed to be a binary stream of 32 bit unsigned integers) directly into dieharder, e.g.: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>cat&nbsp;<wbr>/dev/urandom | ./dieharder -a -g 200 </p>
+<p>&nbsp;&nbsp;cat&nbsp;/dev/urandom | ./dieharder -a -g 200 </p>
 <p> Go ahead and try this example. It will run the entire dieharder suite of tests on the stream produced by the linux built-in generator /dev/urandom (using /dev/random is not recommended as it is too slow to test in a reasonable amount of time). </p>
 <p> Alternatively, dieharder can be used to test files of numbers produced by a candidate random number generators: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>dieharder -a -g 201 -f random.org_bin&nbsp;<wbr> </p>
+<p>&nbsp;&nbsp;dieharder -a -g 201 -f random.org_bin&nbsp; </p>
 <p> for raw binary input or </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>dieharder -a -g 202 -f random.org.txt </p>
+<p>&nbsp;&nbsp;dieharder -a -g 202 -f random.org.txt </p>
 <p> for formatted ascii input. </p>
 <p> A formatted ascii input file can accept either uints (integers in the range 0 to 2^31-1, one per line) or decimal uniform deviates with at least ten significant digits (that can be multiplied by UINT_MAX = 2^32 to produce a uint without dropping precition), also one per line. Floats with fewer digits will almost certainly fail bitlevel tests, although they may pass some of the tests that act on uniform deviates. </p>
 <p> Finally, one can fairly easily wrap any generator in the same (GSL) random number harness used internally by dieharder and simply test it the same way one would any other internal generator recognized by dieharder. This is strongly recommended where it is possible, because dieharder needs to use a <i>lot</i> of random numbers to thoroughly test a generator. A built in generator can simply let dieharder determine how many it needs and generate them on demand, where a file that is too small will &quot;rewind&quot; and render the test results where a rewind occurs suspect. </p>
@@ -176,47 +169,47 @@ dieharder -d 6 -h </p>
 <p> To sum up, use dieharder to validate your generator (via input from files or an embedded stream). Then by all means use your generator to produce files or streams of random numbers. Do not use dieharder as an accept/reject tool to validate <i>the files themselves!</i> </p>
 <h2>EXAMPLES</h2>
 <p> To demonstrate all tests, run on the default GSL rng, enter: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>dieharder -a </p>
+<p>&nbsp;&nbsp;dieharder -a </p>
 <p> To demonstrate a test of an external generator of a raw binary stream of bits, use the stdin (raw) interface: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>cat&nbsp;<wbr>/dev/urandom | dieharder -g 200 -a </p>
+<p>&nbsp;&nbsp;cat&nbsp;/dev/urandom | dieharder -g 200 -a </p>
 <p> To use it with an ascii formatted file: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>dieharder -g 202 -f testrands.txt -a </p>
+<p>&nbsp;&nbsp;dieharder -g 202 -f testrands.txt -a </p>
 <p> (testrands.txt should consist of a header such as: </p>
-<p>&nbsp;<wbr>#==================================================================<br/>
-&nbsp;<wbr>#&nbsp;<wbr>generator mt19937_1999&nbsp;<wbr>&nbsp;<wbr>seed&nbsp;<wbr>=&nbsp;<wbr>1274511046<br/>
-&nbsp;<wbr>#==================================================================<br/>
-&nbsp;<wbr>type: d<br/>
-&nbsp;<wbr>count: 100000<br/>
-&nbsp;<wbr>numbit: 32<br/>
-&nbsp;<wbr>3129711816<br/>
+<p>&nbsp;#==================================================================<br/>
+&nbsp;#&nbsp;generator mt19937_1999&nbsp;&nbsp;seed&nbsp;=&nbsp;1274511046<br/>
+&nbsp;#==================================================================<br/>
+&nbsp;type: d<br/>
+&nbsp;count: 100000<br/>
+&nbsp;numbit: 32<br/>
+&nbsp;3129711816<br/>
 85411969<br/>
-&nbsp;<wbr>2545911541 </p>
+&nbsp;2545911541 </p>
 <p> etc.). </p>
 <p> To use it with a binary file </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>dieharder -g 201 -f testrands.bin -a </p>
+<p>&nbsp;&nbsp;dieharder -g 201 -f testrands.bin -a </p>
 <p> or </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>cat testrands.bin | dieharder -g 200 -a </p>
+<p>&nbsp;&nbsp;cat testrands.bin | dieharder -g 200 -a </p>
 <p> An example that demonstrates the use of &quot;prefixes&quot; on the output lines that make it relatively easy to filter off the different parts of the output report and chop them up into numbers that can be used in other programs or in spreadsheets, try: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>dieharder -a -c&nbsp;<wbr>&#8216;,&#8217;&nbsp;<wbr>-D default -D prefix </p>
+<p>&nbsp;&nbsp;dieharder -a -c&nbsp;&#8216;,&#8217;&nbsp;-D default -D prefix </p>
 <h2>DISPLAY OPTIONS</h2>
 <p> As of version 3.x.x, dieharder has a single output interface that produces tabular data per test, with common information in headers. The display control options and flags can be used to customize the output to your individual specific needs. </p>
 <p> The options are controlled by binary flags. The flags, and their text versions, are displayed if you enter: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>dieharder -F </p>
+<p>&nbsp;&nbsp;dieharder -F </p>
 <p> by itself on a line. </p>
 <p> The flags can be entered all at once by adding up all the desired option flags. For example, a very sparse output could be selected by adding the flags for the test_name (8) and the associated pvalues (128) to get 136: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>dieharder -a -D 136 </p>
+<p>&nbsp;&nbsp;dieharder -a -D 136 </p>
 <p> Since the flags are cumulated from zero (unless no flag is entered and the default is used) you could accomplish the same display via: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>dieharder -a -D 8 -D pvalues </p>
+<p>&nbsp;&nbsp;dieharder -a -D 8 -D pvalues </p>
 <p> Note that you can enter flags by value or by name, in any combination. Because people use dieharder to obtain values and then with to export them into spreadsheets (comma separated values) or into filter scripts, you can chance the field separator character. For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>dieharder -a -c&nbsp;<wbr>&#8216;,&#8217;&nbsp;<wbr>-D default -D -1 -D -2 </p>
+<p>&nbsp;&nbsp;dieharder -a -c&nbsp;&#8216;,&#8217;&nbsp;-D default -D -1 -D -2 </p>
 <p> produces output that is ideal for importing into a spreadsheet (note that one can subtract field values from the base set of fields provided by the default option as long as it is given first). </p>
 <p> An interesting option is the -D prefix flag, which turns on a field identifier prefix to make it easy to filter out particular kinds of data. However, it is equally easy to turn on any particular kind of output to the exclusion of others directly by means of the flags. </p>
 <p> Two other flags of interest to novices to random number generator testing are the -D histogram (turns on a histogram of the underlying pvalues, per test) and -D description (turns on a complete test description, per test). These flags turn the output table into more of a series of &quot;reports&quot; of each test. </p>
 <h2>PUBLICATION RULES</h2>
 <p> <code>dieharder</code> is entirely original code and can be modified and used at will by any user, provided that: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>a)&nbsp;<wbr>The original copyright notices are maintained and that the source, including all modifications, is made publically available at the time of any derived publication. This is open source software according to the precepts and spirit of the Gnu Public License. See the accompanying file COPYING, which also must accompany any redistribution. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>b)&nbsp;<wbr>The primary author of the code&nbsp;<wbr>(Robert G. Brown)&nbsp;<wbr>is appropriately acknowledged and referenced in any derived publication. It is strongly suggested that George Marsaglia and the Diehard suite and the various authors of the Statistical Test Suite be similarly acknowledged, although this suite shares no actual code with these random number test suites. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>c)&nbsp;<wbr>Full responsibility for the accuracy, suitability, and effectiveness of the program rests with the users and/or modifiers. As is clearly stated in the accompanying copyright.h: </p>
+<p>&nbsp;&nbsp;a)&nbsp;The original copyright notices are maintained and that the source, including all modifications, is made publically available at the time of any derived publication. This is open source software according to the precepts and spirit of the Gnu Public License. See the accompanying file COPYING, which also must accompany any redistribution. </p>
+<p>&nbsp;&nbsp;b)&nbsp;The primary author of the code&nbsp;(Robert G. Brown)&nbsp;is appropriately acknowledged and referenced in any derived publication. It is strongly suggested that George Marsaglia and the Diehard suite and the various authors of the Statistical Test Suite be similarly acknowledged, although this suite shares no actual code with these random number test suites. </p>
+<p>&nbsp;&nbsp;c)&nbsp;Full responsibility for the accuracy, suitability, and effectiveness of the program rests with the users and/or modifiers. As is clearly stated in the accompanying copyright.h: </p>
 <p> THE COPYRIGHT HOLDERS DISCLAIM ALL WARRANTIES WITH REGARD TO THIS SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO EVENT SHALL THE COPYRIGHT HOLDERS BE LIABLE FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. </p>
 <h2>ACKNOWLEDGEMENTS</h2>
 <p> The author of this suite gratefully acknowledges George Marsaglia (the author of the diehard test suite) and the various authors of NIST Special Publication 800-22 (which describes the Statistical Test Suite for testing pseudorandom number generators for cryptographic applications), for excellent descriptions of the tests therein. These descriptions enabled this suite to be developed with a GPL. </p>

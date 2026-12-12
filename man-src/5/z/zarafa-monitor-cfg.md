@@ -122,7 +122,7 @@ description: "zarafa-monitor.cfg – The Zarafa monitor configuration file"
 <p>The following options are reloadable by sending the zarafa-monitor process a HUP signal: </p>
 <p> log_level, mailquota_resend_interval, userquota_warning_template</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Files</h2>
 <p>/etc/zarafa/monitor.cfg</p>
 <dl>

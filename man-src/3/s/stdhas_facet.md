@@ -4,6 +4,7 @@ name: "stdhas_facet"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdhas_facet/"
+description: "std::has_facet - std::has_facet"
 ---
 
 std::has_facet - std::has_facet
@@ -52,13 +53,13 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Can loc classify chars? true 
-&nbsp;<wbr>&nbsp;Can loc classify char32_t? false 
-&nbsp;<wbr>&nbsp;Does loc implement myfacet? true
+&nbsp;&nbsp;Can loc classify chars? true 
+&nbsp;&nbsp;Can loc classify char32_t? false 
+&nbsp;&nbsp;Does loc implement myfacet? true
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;set of polymorphic facets that encapsulate cultural differences 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set of polymorphic facets that encapsulate cultural differences 
 locale <i>(class)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains a facet from a locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains a facet from a locale 
 use_facet <i>(function template)</i> 

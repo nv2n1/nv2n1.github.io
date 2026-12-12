@@ -25,7 +25,7 @@ description: "spotf2.f –"
  A = L * L**T, if UPLO = 'L',
  where U is an upper triangular matrix and L is lower triangular.
  This is the unblocked version of the algorithm, calling Level 2 BLAS.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -58,7 +58,7 @@ description: "spotf2.f –"
  &gt; 0: if INFO = k, the leading minor of order k is not
  positive definite, and the factorization could not be
  completed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

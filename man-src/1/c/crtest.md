@@ -30,8 +30,7 @@ description: "crtest – test cases for QDBM Curia"
 <dd> Perform updating operations selected at random.</dd></dl>
 <p> Options feature the following. </p>
 <dl>
-<dt>
-</dt><dd> <code>-s</code> : make the files sparse.<br/>
+<dd> <code>-s</code> : make the files sparse.<br/>
  <code>-lob</code> : handle large objects.<br/>
  <code>-wb</code> : use the function `crgetwb&#8217; instead of the function `crget&#8217;.<br/>
  <code>-c</code> : perform comparison test with map of Cabin.</dd></dl>

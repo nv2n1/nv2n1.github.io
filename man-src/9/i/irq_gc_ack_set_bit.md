@@ -13,8 +13,7 @@ description: "irq_gc_ack_set_bit – Ack pending interrupt via setting bit"
 <h2>Arguments</h2>
 <p><i>d</i></p>
 <dl>
-<dd>
-</dd><dd>irq_data</dd></dl>
+<dd>irq_data</dd></dl>
 <h2>Authors</h2>
 <p><code>Thomas Gleixner</code> &lt;tglx [at] linutronix.de&gt;</p>
 <dl>

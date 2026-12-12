@@ -4,6 +4,7 @@ name: "snd_ac97_pcm_assign"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ac97_pcm_assign/"
+description: "snd_ac97_pcm_assign - assign AC97 slots to given PCM streams"
 ---
 
 snd_ac97_pcm_assign - assign AC97 slots to given PCM streams
@@ -15,7 +16,7 @@ snd_ac97_pcm_assign - assign AC97 slots to given PCM streams
 <h2>Arguments</h2>
 
 <i>bus</i>
-<dl><dd></dd><dd>the ac97 bus instance</dd></dl>
+<dl><dd>the ac97 bus instance</dd></dl>
  
 
  <i>pcms_count</i>

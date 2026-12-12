@@ -10,12 +10,11 @@ description: "blk_update_request – Special helper function for request stackin
 <p>blk_update_request &#8211; Special helper function for request stacking drivers</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool blk_update_request(struct request&nbsp;<wbr>*&nbsp;<wbr></code><i>req</i><code>, int&nbsp;<wbr></code><i>error</i><code>, unsigned int&nbsp;<wbr></code><i>nr_bytes</i><code>);</code></dt></dl>
+<dt> <code>bool blk_update_request(struct request&nbsp;*&nbsp;</code><i>req</i><code>, int&nbsp;</code><i>error</i><code>, unsigned int&nbsp;</code><i>nr_bytes</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>req</i></p>
 <dl>
-<dd>
-</dd><dd>the request being processed</dd></dl>
+<dd>the request being processed</dd></dl>
 <p> <i>error</i></p>
 <dl>
 <dd><code>0</code> for success, &lt; <code>0</code> for error</dd></dl>

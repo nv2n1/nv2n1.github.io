@@ -4,6 +4,7 @@ name: "stdvariantvalueless_by_exception"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdvariantvalueless_by_exception/"
+description: "std::variant<Types...>::valueless_by_exception - std::variant<Types...>::valueless_by_exception"
 ---
 
 std::variant&lt;Types...&gt;::valueless_by_exception - std::variant&lt;Types...&gt;::valueless_by_exception

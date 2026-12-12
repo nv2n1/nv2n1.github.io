@@ -22,8 +22,7 @@ description: "XmSelectionBoxGetChild — A SelectionBox function that is used to
 <dt><i>child</i></dt>
 <dd>Specifies a component within the SelectionBox. The following values are legal for this parameter:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmDIALOG_APPLY_BUTTON</code></dd>
 <dt> &bull;</dt>

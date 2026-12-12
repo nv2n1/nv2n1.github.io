@@ -1142,8 +1142,7 @@ description: "XmNotebook — The Notebook widget class"
 <dt><code>XmNbackPagePlacement</code></dt>
 <dd>Specifies where to place the back pages. The default is dependent on the <code>XmNlayoutDirection</code> resource of the Notebook&#8217;s instance parents. It can have one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmBOTTOM_RIGHT</code></dt>
 <dd>Displays back pages on the Notebook&#8217;s bottom and right sides.</dd>
 <dt><code>XmBOTTOM_LEFT</code></dt>
@@ -1160,8 +1159,7 @@ description: "XmNotebook — The Notebook widget class"
 <dt><code>XmNbindingType</code></dt>
 <dd>Specifies the binding type. It can have one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmNONE</code></dt>
 <dd>Displays no binding.</dd>
 <dt><code>XmSOLID</code></dt>
@@ -1196,8 +1194,7 @@ description: "XmNotebook — The Notebook widget class"
 <dt><code>XmNorientation</code></dt>
 <dd>Specifies the orientation of the Notebook. It can have one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmHORIZONTAL</code></dt>
 <dd>Places the binding beside the pages, in the left or right side of the frame.</dd>
 <dt><code>XmVERTICAL</code></dt>
@@ -1319,8 +1316,7 @@ description: "XmNotebook — The Notebook widget class"
 <dt><code>XmNnotebookChildType</code></dt>
 <dd>Specifies the child type of the Notebook. It can be one of the following types:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmPAGE</code></dt>
 <dd>The child is a page of the Notebook. This is the default when the child does not have the <code>XmQTactivatable</code>, <code>XmQTaccessTextual</code>, or <code>XmQTnavigator</code> trait.</dd>
 <dt><code>XmMAJOR_TAB</code></dt>

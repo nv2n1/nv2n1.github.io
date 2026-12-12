@@ -8,13 +8,13 @@ url: "/docs/linux/man/8-cyrfetchnews/"
 description: "cyrfetchnews – retrieve new articles from peer and feed to Cyrus"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>cyrfetchnews &#8211; retrieve new articles from peer and feed to Cyrus</p>
 <h2>Synopsis</h2>
 <p><code>cyrfetchnews</code> [ <code>-C</code> <i>config-file</i> ] [ <code>-s</code> <i>servername[:port]</i> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[ <code>-n</code> ] [ <code>-y</code> ] [ <code>-w</code> <i>wildmat</i> ] [ <code>-f</code> <i>tstampfile</i> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[ <code>-a</code> <i>authname</i> [ <code>-p</code> <i>password</i> ] ] <i>peername</i></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;[ <code>-n</code> ] [ <code>-y</code> ] [ <code>-w</code> <i>wildmat</i> ] [ <code>-f</code> <i>tstampfile</i> ] </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;[ <code>-a</code> <i>authname</i> [ <code>-p</code> <i>password</i> ] ] <i>peername</i></p>
 <h2>Description</h2>
 <p><i>Cyrfetchnews</i> retrieves news articles from a peer news server and feeds them to a Cyrus server. <i>Cyrfetchnews</i> connects to the peer specified by <i>peername</i>, requests new articles since the time stored in <i>tstampfile</i> and feeds them to <i>servername</i>. </p>
 <p> <i>Cyrfetchnews</i> reads its configuration options out of the <i><a href="/docs/linux/man/5-imapd-conf/">imapd.conf</a></i>(5) file unless specified otherwise by <code>-C</code>.</p>
@@ -39,4 +39,4 @@ description: "cyrfetchnews – retrieve new articles from peer and feed to Cyrus
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>

@@ -5,6 +5,7 @@ name: "pmeth"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pmeth/"
+description: "pmeth - show a Perl class's methods"
 ---
 
 pmeth - show a Perl class's methods 

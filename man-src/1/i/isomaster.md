@@ -5,6 +5,7 @@ name: "isomaster"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-isomaster/"
+description: "isomaster - an ISO image editor"
 ---
 
 isomaster - an ISO image editor

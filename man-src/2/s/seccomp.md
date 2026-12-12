@@ -24,42 +24,27 @@ int seccomp(unsigned int operation, unsigned int flags, void *args);
 <dl>
 <dt><code>SECCOMP_SET_MODE_STRICT</code></dt>
 <dd> The only system calls that the calling thread is permitted to make are <code><a href="/docs/linux/man/2-read/">read</a></code>(2), <code><a href="/docs/linux/man/2-write/">write</a></code>(2), <code>_exit</code>(2) (but not <code><a href="/docs/linux/man/2-exit_group/">exit_group</a></code>(2)), and <code><a href="/docs/linux/man/2-sigreturn/">sigreturn</a></code>(2). Other system calls result in the delivery of a <code>SIGKILL</code> signal. Strict secure computing mode is useful for number-crunching applications that may need to execute untrusted byte code, perhaps obtained by reading from a pipe or socket.</dd>
-<dt>
-</dt><dd> Note that although the calling thread can no longer call <code><a href="/docs/linux/man/2-sigprocmask/">sigprocmask</a></code>(2), it can use <code><a href="/docs/linux/man/2-sigreturn/">sigreturn</a></code>(2) to block all signals apart from <code>SIGKILL</code> and <code>SIGSTOP</code>. This means that <code><a href="/docs/linux/man/2-alarm/">alarm</a></code>(2) (for example) is not sufficient for restricting the process&#8217;s execution time. Instead, to reliably terminate the process, <code>SIGKILL</code> must be used. This can be done by using <code><a href="/docs/linux/man/2-timer_create/">timer_create</a></code>(2) with <code>SIGEV_SIGNAL</code> and <i>sigev_signo</i> set to <code>SIGKILL</code>, or by using <code><a href="/docs/linux/man/2-setrlimit/">setrlimit</a></code>(2) to set the hard limit for <code>RLIMIT_CPU</code>.</dd>
-<dt>
-</dt><dd> This operation is available only if the kernel is configured with <code>CONFIG_SECCOMP</code> enabled.</dd>
-<dt>
-</dt><dd> The value of <i>flags</i> must be 0, and <i>args</i> must be NULL.</dd>
-<dt>
-</dt><dd> This operation is functionally identical to the call:</dd>
-<dt>
-</dt><dd> prctl(PR_SET_SECCOMP, SECCOMP_MODE_STRICT);</dd>
+<dd> Note that although the calling thread can no longer call <code><a href="/docs/linux/man/2-sigprocmask/">sigprocmask</a></code>(2), it can use <code><a href="/docs/linux/man/2-sigreturn/">sigreturn</a></code>(2) to block all signals apart from <code>SIGKILL</code> and <code>SIGSTOP</code>. This means that <code><a href="/docs/linux/man/2-alarm/">alarm</a></code>(2) (for example) is not sufficient for restricting the process&#8217;s execution time. Instead, to reliably terminate the process, <code>SIGKILL</code> must be used. This can be done by using <code><a href="/docs/linux/man/2-timer_create/">timer_create</a></code>(2) with <code>SIGEV_SIGNAL</code> and <i>sigev_signo</i> set to <code>SIGKILL</code>, or by using <code><a href="/docs/linux/man/2-setrlimit/">setrlimit</a></code>(2) to set the hard limit for <code>RLIMIT_CPU</code>.</dd>
+<dd> This operation is available only if the kernel is configured with <code>CONFIG_SECCOMP</code> enabled.</dd>
+<dd> The value of <i>flags</i> must be 0, and <i>args</i> must be NULL.</dd>
+<dd> This operation is functionally identical to the call:</dd>
+<dd> prctl(PR_SET_SECCOMP, SECCOMP_MODE_STRICT);</dd>
 <dt><code>SECCOMP_SET_MODE_FILTER</code></dt>
 <dd> The system calls allowed are defined by a pointer to a Berkeley Packet Filter (BPF) passed via <i>args</i>. This argument is a pointer to a <i>struct sock_fprog</i>; it can be designed to filter arbitrary system calls and system call arguments. If the filter is invalid, <code>seccomp</code>() fails, returning <code>EINVAL</code> in <i>errno</i>.</dd>
-<dt>
-</dt><dd> If <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) or <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) is allowed by the filter, any child processes will be constrained to the same system call filters as the parent. If <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2) is allowed, the existing filters will be preserved across a call to <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2).</dd>
-<dt>
-</dt><dd> In order to use the <code>SECCOMP_SET_MODE_FILTER</code> operation, either the calling thread must have the <code>CAP_SYS_ADMIN</code> capability in its user namespace, or the thread must already have the <i>no_new_privs</i> bit set. If that bit was not already set by an ancestor of this thread, the thread must make the following call:</dd>
-<dt>
-</dt><dd> prctl(PR_SET_NO_NEW_PRIVS, 1);</dd>
-<dt>
-</dt><dd> Otherwise, the <code>SECCOMP_SET_MODE_FILTER</code> operation fails and returns <code>EACCES</code> in <i>errno</i>. This requirement ensures that an unprivileged process cannot apply a malicious filter and then invoke a set-user-ID or other privileged program using <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2), thus potentially compromising that program. (Such a malicious filter might, for example, cause an attempt to use <code><a href="/docs/linux/man/2-setuid/">setuid</a></code>(2) to set the caller&#8217;s user IDs to nonzero values to instead return 0 without actually making the system call. Thus, the program might be tricked into retaining superuser privileges in circumstances where it is possible to influence it to do dangerous things because it did not actually drop privileges.)</dd>
-<dt>
-</dt><dd> If <code><a href="/docs/linux/man/2-prctl/">prctl</a></code>(2) or <code>seccomp</code>() is allowed by the attached filter, further filters may be added. This will increase evaluation time, but allows for further reduction of the attack surface during execution of a thread.</dd>
-<dt>
-</dt><dd> The <code>SECCOMP_SET_MODE_FILTER</code> operation is available only if the kernel is configured with <code>CONFIG_SECCOMP_FILTER</code> enabled.</dd>
-<dt>
-</dt><dd> When <i>flags</i> is 0, this operation is functionally identical to the call:</dd>
-<dt>
-</dt><dd> prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, args);</dd>
-<dt>
-</dt><dd> The recognized <i>flags</i> are:</dd>
+<dd> If <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) or <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) is allowed by the filter, any child processes will be constrained to the same system call filters as the parent. If <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2) is allowed, the existing filters will be preserved across a call to <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2).</dd>
+<dd> In order to use the <code>SECCOMP_SET_MODE_FILTER</code> operation, either the calling thread must have the <code>CAP_SYS_ADMIN</code> capability in its user namespace, or the thread must already have the <i>no_new_privs</i> bit set. If that bit was not already set by an ancestor of this thread, the thread must make the following call:</dd>
+<dd> prctl(PR_SET_NO_NEW_PRIVS, 1);</dd>
+<dd> Otherwise, the <code>SECCOMP_SET_MODE_FILTER</code> operation fails and returns <code>EACCES</code> in <i>errno</i>. This requirement ensures that an unprivileged process cannot apply a malicious filter and then invoke a set-user-ID or other privileged program using <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2), thus potentially compromising that program. (Such a malicious filter might, for example, cause an attempt to use <code><a href="/docs/linux/man/2-setuid/">setuid</a></code>(2) to set the caller&#8217;s user IDs to nonzero values to instead return 0 without actually making the system call. Thus, the program might be tricked into retaining superuser privileges in circumstances where it is possible to influence it to do dangerous things because it did not actually drop privileges.)</dd>
+<dd> If <code><a href="/docs/linux/man/2-prctl/">prctl</a></code>(2) or <code>seccomp</code>() is allowed by the attached filter, further filters may be added. This will increase evaluation time, but allows for further reduction of the attack surface during execution of a thread.</dd>
+<dd> The <code>SECCOMP_SET_MODE_FILTER</code> operation is available only if the kernel is configured with <code>CONFIG_SECCOMP_FILTER</code> enabled.</dd>
+<dd> When <i>flags</i> is 0, this operation is functionally identical to the call:</dd>
+<dd> prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, args);</dd>
+<dd> The recognized <i>flags</i> are:</dd>
 <dl>
 <dl>
 <dt><code>SECCOMP_FILTER_FLAG_TSYNC</code></dt>
 <dd> When adding a new filter, synchronize all other threads of the calling process to the same seccomp filter tree. A &quot;filter tree&quot; is the ordered list of filters attached to a thread. (Attaching identical filters in separate <code>seccomp</code>() calls results in different filters from this perspective.)</dd>
-<dt>
-</dt><dd> If any thread cannot synchronize to the same filter tree, the call will not attach the new seccomp filter, and will fail, returning the first thread ID found that cannot synchronize. Synchronization will fail if another thread in the same process is in <code>SECCOMP_MODE_STRICT</code> or if it has attached new seccomp filters to itself, diverging from the calling thread&#8217;s filter tree.</dd>
+<dd> If any thread cannot synchronize to the same filter tree, the call will not attach the new seccomp filter, and will fail, returning the first thread ID found that cannot synchronize. Synchronization will fail if another thread in the same process is in <code>SECCOMP_MODE_STRICT</code> or if it has attached new seccomp filters to itself, diverging from the calling thread&#8217;s filter tree.</dd>
 <dt><code>SECCOMP_FILTER_FLAG_LOG</code> (since Linux 4.14)</dt>
 <dd> All filter return actions except <code>SECCOMP_RET_ALLOW</code> should be logged. An administrator may override this filter flag by preventing specific actions from being logged via the <i>/proc/sys/kernel/seccomp/actions_logged</i> file.</dd>
 <dt><code>SECCOMP_FILTER_FLAG_SPEC_ALLOW</code> (since Linux 4.17)</dt>
@@ -67,27 +52,26 @@ int seccomp(unsigned int operation, unsigned int flags, void *args);
 </dl>
 <dt><code>SECCOMP_GET_ACTION_AVAIL</code> (since Linux 4.14)</dt>
 <dd> Test to see if an action is supported by the kernel. This operation is helpful to confirm that the kernel knows of a more recently added filter return action since the kernel treats all unknown actions as <code>SECCOMP_RET_KILL_PROCESS</code>.</dd>
-<dt>
-</dt><dd> The value of <i>flags</i> must be 0, and <i>args</i> must be a pointer to an unsigned 32-bit filter return action.</dd></dl>
+<dd> The value of <i>flags</i> must be 0, and <i>args</i> must be a pointer to an unsigned 32-bit filter return action.</dd></dl>
 <h3>Filters</h3>
 <p> When adding filters via <code>SECCOMP_SET_MODE_FILTER</code>, <i>args</i> points to a filter program: </p>
 <p> struct sock_fprog {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;len;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of BPF instructions&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sock_filter&nbsp;*filter;&nbsp;/*&nbsp;Pointer to array of<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;BPF instructions&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned short&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;len;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of BPF instructions&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sock_filter&nbsp;*filter;&nbsp;/*&nbsp;Pointer to array of<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BPF instructions&nbsp;*/ }; </p>
 <p> Each program must contain one or more BPF instructions: </p>
 <p> struct sock_filter { /* Filter block */<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u16 code;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Actual filter code&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u8&nbsp;<wbr>&nbsp;jt;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Jump true&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u8&nbsp;<wbr>&nbsp;jf;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Jump false&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 k;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Generic multiuse field&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;__u16 code;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Actual filter code&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u8&nbsp;&nbsp;jt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Jump true&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u8&nbsp;&nbsp;jf;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Jump false&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 k;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Generic multiuse field&nbsp;*/ }; </p>
 <p> When executing the instructions, the BPF program operates on the system call information made available (i.e., use the <code>BPF_ABS</code> addressing mode) as a (read-only) buffer of the following form: </p>
 <p> struct seccomp_data {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;nr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;System call number&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 arch;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;AUDIT_ARCH_*&nbsp;value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(see&nbsp;&lt;linux/audit.h&gt;)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 instruction_pointer;&nbsp;<wbr>&nbsp;/*&nbsp;CPU instruction pointer&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 args[6];&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Up to 6 system call arguments&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;nr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;System call number&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 arch;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;AUDIT_ARCH_*&nbsp;value<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(see&nbsp;&lt;linux/audit.h&gt;)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 instruction_pointer;&nbsp;&nbsp;/*&nbsp;CPU instruction pointer&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 args[6];&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Up to 6 system call arguments&nbsp;*/ }; </p>
 <p> Because numbering of system calls varies between architectures and some architectures (e.g., x86-64) allow user-space code to use the calling conventions of multiple architectures (and the convention being used may vary over the life of a process that uses <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2) to execute binaries that employ the different conventions), it is usually necessary to verify the value of the <i>arch</i> field. </p>
 <p> It is strongly recommended to use an allow-list approach whenever possible because such an approach is more robust and simple. A deny-list will have to be updated whenever a potentially dangerous system call is added (or a dangerous flag or option if those are deny-listed), and it is often possible to alter the representation of a value without altering its meaning, leading to a deny-list bypass. See also <i>Caveats</i> below. </p>
 <p> The <i>arch</i> field is not unique for all calling conventions. The x86-64 ABI and the x32 ABI both use <code>AUDIT_ARCH_X86_64</code> as <i>arch</i>, and they run on the same processors. Instead, the mask <code>__X32_SYSCALL_BIT</code> is used on the system call number to tell the two ABIs apart. </p>
@@ -101,18 +85,13 @@ int seccomp(unsigned int operation, unsigned int flags, void *args);
 <dl>
 <dt><code>SECCOMP_RET_KILL_PROCESS</code> (since Linux 4.14)</dt>
 <dd> This value results in immediate termination of the process, with a core dump. The system call is not executed. By contrast with <code>SECCOMP_RET_KILL_THREAD</code> below, all threads in the thread group are terminated. (For a discussion of thread groups, see the description of the <code>CLONE_THREAD</code> flag in <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2).)</dd>
-<dt>
-</dt><dd> The process terminates <i>as though</i> killed by a <code>SIGSYS</code> signal. Even if a signal handler has been registered for <code>SIGSYS</code>, the handler will be ignored in this case and the process always terminates. To a parent process that is waiting on this process (using <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) or similar), the returned <i>wstatus</i> will indicate that its child was terminated as though by a <code>SIGSYS</code> signal.</dd>
+<dd> The process terminates <i>as though</i> killed by a <code>SIGSYS</code> signal. Even if a signal handler has been registered for <code>SIGSYS</code>, the handler will be ignored in this case and the process always terminates. To a parent process that is waiting on this process (using <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) or similar), the returned <i>wstatus</i> will indicate that its child was terminated as though by a <code>SIGSYS</code> signal.</dd>
 <dt><code>SECCOMP_RET_KILL_THREAD</code> (or <code>SECCOMP_RET_KILL</code>)</dt>
 <dd> This value results in immediate termination of the thread that made the system call. The system call is not executed. Other threads in the same thread group will continue to execute.</dd>
-<dt>
-</dt><dd> The thread terminates <i>as though</i> killed by a <code>SIGSYS</code> signal. See <code>SECCOMP_RET_KILL_PROCESS</code> above.</dd>
-<dt>
-</dt><dd> Before Linux 4.11, any process terminated in this way would not trigger a coredump (even though <code>SIGSYS</code> is documented in <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7) as having a default action of termination with a core dump). Since Linux 4.11, a single-threaded process will dump core if terminated in this way.</dd>
-<dt>
-</dt><dd> With the addition of <code>SECCOMP_RET_KILL_PROCESS</code> in Linux 4.14, <code>SECCOMP_RET_KILL_THREAD</code> was added as a synonym for <code>SECCOMP_RET_KILL</code>, in order to more clearly distinguish the two actions.</dd>
-<dt>
-</dt><dd> <code>Note</code>: the use of <code>SECCOMP_RET_KILL_THREAD</code> to kill a single thread in a multithreaded process is likely to leave the process in a permanently inconsistent and possibly corrupt state.</dd>
+<dd> The thread terminates <i>as though</i> killed by a <code>SIGSYS</code> signal. See <code>SECCOMP_RET_KILL_PROCESS</code> above.</dd>
+<dd> Before Linux 4.11, any process terminated in this way would not trigger a coredump (even though <code>SIGSYS</code> is documented in <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7) as having a default action of termination with a core dump). Since Linux 4.11, a single-threaded process will dump core if terminated in this way.</dd>
+<dd> With the addition of <code>SECCOMP_RET_KILL_PROCESS</code> in Linux 4.14, <code>SECCOMP_RET_KILL_THREAD</code> was added as a synonym for <code>SECCOMP_RET_KILL</code>, in order to more clearly distinguish the two actions.</dd>
+<dd> <code>Note</code>: the use of <code>SECCOMP_RET_KILL_THREAD</code> to kill a single thread in a multithreaded process is likely to leave the process in a permanently inconsistent and possibly corrupt state.</dd>
 <dt><code>SECCOMP_RET_TRAP</code></dt>
 <dd> This value results in the kernel sending a thread-directed <code>SIGSYS</code> signal to the triggering thread. (The system call is not executed.) Various fields will be set in the <i>siginfo_t</i> structure (see <code><a href="/docs/linux/man/2-sigaction/">sigaction</a></code>(2)) associated with signal:</dd>
 <dl>
@@ -128,20 +107,15 @@ int seccomp(unsigned int operation, unsigned int flags, void *args);
 <dt>*</dt>
 <dd> <i>si_errno</i> will contain the <code>SECCOMP_RET_DATA</code> portion of the filter return value.</dd></dl>
 </dl>
-<dt>
-</dt><dd> The program counter will be as though the system call happened (i.e., the program counter will not point to the system call instruction). The return value register will contain an architecture-dependent value; if resuming execution, set it to something appropriate for the system call. (The architecture dependency is because replacing it with <code>ENOSYS</code> could overwrite some useful information.)</dd>
+<dd> The program counter will be as though the system call happened (i.e., the program counter will not point to the system call instruction). The return value register will contain an architecture-dependent value; if resuming execution, set it to something appropriate for the system call. (The architecture dependency is because replacing it with <code>ENOSYS</code> could overwrite some useful information.)</dd>
 <dt><code>SECCOMP_RET_ERRNO</code></dt>
 <dd> This value results in the <code>SECCOMP_RET_DATA</code> portion of the filter&#8217;s return value being passed to user space as the <i>errno</i> value without executing the system call.</dd>
 <dt><code>SECCOMP_RET_TRACE</code></dt>
 <dd> When returned, this value will cause the kernel to attempt to notify a <code><a href="/docs/linux/man/2-ptrace/">ptrace</a></code>(2)-based tracer prior to executing the system call. If there is no tracer present, the system call is not executed and returns a failure status with <i>errno</i> set to <code>ENOSYS</code>.</dd>
-<dt>
-</dt><dd> A tracer will be notified if it requests <code>PTRACE_O_TRACESECCOMP</code> using <i>ptrace(PTRACE_SETOPTIONS)</i>. The tracer will be notified of a <code>PTRACE_EVENT_SECCOMP</code> and the <code>SECCOMP_RET_DATA</code> portion of the filter&#8217;s return value will be available to the tracer via <code>PTRACE_GETEVENTMSG</code>.</dd>
-<dt>
-</dt><dd> The tracer can skip the system call by changing the system call number to -1. Alternatively, the tracer can change the system call requested by changing the system call to a valid system call number. If the tracer asks to skip the system call, then the system call will appear to return the value that the tracer puts in the return value register.</dd>
-<dt>
-</dt><dd> Before kernel 4.8, the seccomp check will not be run again after the tracer is notified. (This means that, on older kernels, seccomp-based sandboxes <code>must not</code> allow use of <code><a href="/docs/linux/man/2-ptrace/">ptrace</a></code>(2)&#8212;even of other sandboxed processes&#8212;without extreme care; ptracers can use this mechanism to escape from the seccomp sandbox.)</dd>
-<dt>
-</dt><dd> Note that a tracer process will not be notified if another filter returns an action value with a precedence greater than <code>SECCOMP_RET_TRACE</code>.</dd>
+<dd> A tracer will be notified if it requests <code>PTRACE_O_TRACESECCOMP</code> using <i>ptrace(PTRACE_SETOPTIONS)</i>. The tracer will be notified of a <code>PTRACE_EVENT_SECCOMP</code> and the <code>SECCOMP_RET_DATA</code> portion of the filter&#8217;s return value will be available to the tracer via <code>PTRACE_GETEVENTMSG</code>.</dd>
+<dd> The tracer can skip the system call by changing the system call number to -1. Alternatively, the tracer can change the system call requested by changing the system call to a valid system call number. If the tracer asks to skip the system call, then the system call will appear to return the value that the tracer puts in the return value register.</dd>
+<dd> Before kernel 4.8, the seccomp check will not be run again after the tracer is notified. (This means that, on older kernels, seccomp-based sandboxes <code>must not</code> allow use of <code><a href="/docs/linux/man/2-ptrace/">ptrace</a></code>(2)&#8212;even of other sandboxed processes&#8212;without extreme care; ptracers can use this mechanism to escape from the seccomp sandbox.)</dd>
+<dd> Note that a tracer process will not be notified if another filter returns an action value with a precedence greater than <code>SECCOMP_RET_TRACE</code>.</dd>
 <dt><code>SECCOMP_RET_LOG</code> (since Linux 4.14)</dt>
 <dd> This value results in the system call being executed after the filter return action is logged. An administrator may override the logging of this action via the <i>/proc/sys/kernel/seccomp/actions_logged</i> file.</dd>
 <dt><code>SECCOMP_RET_ALLOW</code></dt>
@@ -154,10 +128,8 @@ int seccomp(unsigned int operation, unsigned int flags, void *args);
 <dd> A read-only ordered list of seccomp filter return actions in string form. The ordering, from left-to-right, is in decreasing order of precedence. The list represents the set of seccomp filter return actions supported by the kernel.</dd>
 <dt><i>actions_logged</i> (since Linux 4.14)</dt>
 <dd> A read-write ordered list of seccomp filter return actions that are allowed to be logged. Writes to the file do not need to be in ordered form but reads from the file will be ordered in the same way as the <i>actions_avail</i> file.</dd>
-<dt>
-</dt><dd> It is important to note that the value of <i>actions_logged</i> does not prevent certain filter return actions from being logged when the audit subsystem is configured to audit a task. If the action is not found in the <i>actions_logged</i> file, the final decision on whether to audit the action for that task is ultimately left up to the audit subsystem to decide for all filter return actions other than <code>SECCOMP_RET_ALLOW</code>.</dd>
-<dt>
-</dt><dd> The &quot;allow&quot; string is not accepted in the <i>actions_logged</i> file as it is not possible to log <code>SECCOMP_RET_ALLOW</code> actions. Attempting to write &quot;allow&quot; to the file will fail with the error <code>EINVAL</code>.</dd></dl>
+<dd> It is important to note that the value of <i>actions_logged</i> does not prevent certain filter return actions from being logged when the audit subsystem is configured to audit a task. If the action is not found in the <i>actions_logged</i> file, the final decision on whether to audit the action for that task is ultimately left up to the audit subsystem to decide for all filter return actions other than <code>SECCOMP_RET_ALLOW</code>.</dd>
+<dd> The &quot;allow&quot; string is not accepted in the <i>actions_logged</i> file as it is not possible to log <code>SECCOMP_RET_ALLOW</code> actions. Attempting to write &quot;allow&quot; to the file will fail with the error <code>EINVAL</code>.</dd></dl>
 <h3>Audit logging of seccomp actions</h3>
 <p> Since Linux 4.14, the kernel provides the facility to log the actions returned by seccomp filters in the audit log. The kernel makes the decision to log an action based on the action type, whether or not the action is present in the <i>actions_logged</i> file, and whether kernel auditing is enabled (e.g., via the kernel boot option <i>audit=1</i>). The rules are as follows:</p>
 <dl>
@@ -264,13 +236,13 @@ int seccomp(unsigned int operation, unsigned int flags, void *args);
 <p> The remaining command-line arguments specify the pathname and additional arguments of a program that the example program should attempt to execute using <code><a href="/docs/linux/man/3-execv/">execv</a></code>(3) (a library function that employs the <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2) system call). Some example runs of the program are shown below. </p>
 <p> First, we display the architecture that we are running on (x86-64) and then construct a shell function that looks up system call numbers on this architecture: </p>
 <p> $ <code>uname -m</code> x86_64 $ <code>syscall_nr() {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cat&nbsp;/usr/src/linux/arch/x86/syscalls/syscall_64.tbl |&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;awk&nbsp;&#8216;$2&nbsp;!=&nbsp;&quot;x32&quot;&nbsp;&amp;&amp;&nbsp;$3&nbsp;==&nbsp;&quot;&#8217;$1&#8217;&quot;&nbsp;{&nbsp;print&nbsp;$1&nbsp;}&#8217; }</code> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;cat&nbsp;/usr/src/linux/arch/x86/syscalls/syscall_64.tbl |&nbsp;\<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;awk&nbsp;&#8216;$2&nbsp;!=&nbsp;&quot;x32&quot;&nbsp;&amp;&amp;&nbsp;$3&nbsp;==&nbsp;&quot;&#8217;$1&#8217;&quot;&nbsp;{&nbsp;print&nbsp;$1&nbsp;}&#8217; }</code> </p>
 <p> When the BPF filter rejects a system call (case [2] above), it causes the system call to fail with the error number specified on the command line. In the experiments shown here, we&#8217;ll use error number 99: </p>
 <p> $ <code>errno 99</code> EADDRNOTAVAIL 99 Cannot assign requested address </p>
 <p> In the following example, we attempt to run the command <code><a href="/docs/linux/man/1-whoami/">whoami</a></code>(1), but the BPF filter rejects the <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2) system call, so that the command is not even executed: </p>
 <p> $ <code>syscall_nr execve</code> 59 $ <code>./a.out</code> Usage: ./a.out &lt;syscall_nr&gt; &lt;arch&gt; &lt;errno&gt; &lt;prog&gt; [&lt;args&gt;] Hint for &lt;arch&gt;: AUDIT_ARCH_I386: 0x40000003<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;AUDIT_ARCH_X86_64: 0xC000003E $ <code>./a.out 59 0xC000003E 99 /bin/whoami</code> execv: Cannot assign requested address </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AUDIT_ARCH_X86_64: 0xC000003E $ <code>./a.out 59 0xC000003E 99 /bin/whoami</code> execv: Cannot assign requested address </p>
 <p> In the next example, the BPF filter rejects the <code><a href="/docs/linux/man/2-write/">write</a></code>(2) system call, so that, although it is successfully started, the <code><a href="/docs/linux/man/1-whoami/">whoami</a></code>(1) command is not able to write output: </p>
 <p> $ <code>syscall_nr write</code> 1 $ <code>./a.out 1 0xC000003E 99 /bin/whoami</code> </p>
 <p> In the final example, the BPF filter rejects a system call that is not used by the <code><a href="/docs/linux/man/1-whoami/">whoami</a></code>(1) command, so it is able to successfully execute and produce output: </p>
@@ -279,74 +251,74 @@ int seccomp(unsigned int operation, unsigned int flags, void *args);
 <p> #include &lt;errno.h&gt; #include &lt;stddef.h&gt; #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;unistd.h&gt; #include &lt;linux/audit.h&gt; #include &lt;linux/filter.h&gt; #include &lt;linux/seccomp.h&gt; #include &lt;sys/prctl.h&gt; </p>
 <p> #define X32_SYSCALL_BIT 0x40000000 #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0])) </p>
 <p> static int install_filter(int syscall_nr, int t_arch, int f_errno) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int upper_nr_limit&nbsp;=&nbsp;0xffffffff; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Assume that AUDIT_ARCH_X86_64 means the normal x86-64 ABI<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(in the x32 ABI, all system calls have bit 30 set in the<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8216;nr&#8217;&nbsp;field, meaning the numbers are&nbsp;&gt;=&nbsp;X32_SYSCALL_BIT)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(t_arch&nbsp;==&nbsp;AUDIT_ARCH_X86_64)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;upper_nr_limit&nbsp;=&nbsp;X32_SYSCALL_BIT &#8211; 1; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sock_filter filter[]&nbsp;=&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;[0]&nbsp;Load architecture from&nbsp;&#8216;seccomp_data&#8217;&nbsp;buffer into<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;accumulator&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;BPF_STMT(BPF_LD | BPF_W | BPF_ABS,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(offsetof(struct seccomp_data, arch))), </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;[1]&nbsp;Jump forward 5 instructions if architecture does not<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;match&nbsp;&#8216;t_arch&#8217;&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, t_arch, 0, 5), </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;[2]&nbsp;Load system call number from&nbsp;&#8216;seccomp_data&#8217;&nbsp;buffer into<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;accumulator&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;BPF_STMT(BPF_LD | BPF_W | BPF_ABS,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(offsetof(struct seccomp_data, nr))), </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;[3]&nbsp;Check ABI &#8211; only needed for x86-64 in deny-list use<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cases.&nbsp;<wbr>&nbsp;Use BPF_JGT instead of checking against the bit<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mask to avoid having to reload the syscall number.&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;BPF_JUMP(BPF_JMP | BPF_JGT | BPF_K, upper_nr_limit, 3, 0), </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;[4]&nbsp;Jump forward 1 instruction if system call number<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;does not match&nbsp;&#8216;syscall_nr&#8217;&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, syscall_nr, 0, 1), </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;[5]&nbsp;Matching architecture and system call: don&#8217;t execute<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the system call, and return&nbsp;&#8216;f_errno&#8217;&nbsp;in&nbsp;&#8216;errno&#8217;&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;BPF_STMT(BPF_RET | BPF_K,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SECCOMP_RET_ERRNO |&nbsp;(f_errno&nbsp;&amp;&nbsp;SECCOMP_RET_DATA)), </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;[6]&nbsp;Destination of system call number mismatch: allow other<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;system calls&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW), </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;[7]&nbsp;Destination of architecture mismatch: kill process&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_KILL_PROCESS),<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sock_fprog prog&nbsp;=&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.len&nbsp;=&nbsp;ARRAY_SIZE(filter),<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.filter&nbsp;=&nbsp;filter,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(seccomp(SECCOMP_SET_MODE_FILTER, 0,&nbsp;&amp;prog))&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;seccomp&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return 1;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return 0; } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int upper_nr_limit&nbsp;=&nbsp;0xffffffff; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Assume that AUDIT_ARCH_X86_64 means the normal x86-64 ABI<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(in the x32 ABI, all system calls have bit 30 set in the<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8216;nr&#8217;&nbsp;field, meaning the numbers are&nbsp;&gt;=&nbsp;X32_SYSCALL_BIT)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(t_arch&nbsp;==&nbsp;AUDIT_ARCH_X86_64)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;upper_nr_limit&nbsp;=&nbsp;X32_SYSCALL_BIT &#8211; 1; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;struct sock_filter filter[]&nbsp;=&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;[0]&nbsp;Load architecture from&nbsp;&#8216;seccomp_data&#8217;&nbsp;buffer into<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;accumulator&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BPF_STMT(BPF_LD | BPF_W | BPF_ABS,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(offsetof(struct seccomp_data, arch))), </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;[1]&nbsp;Jump forward 5 instructions if architecture does not<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;match&nbsp;&#8216;t_arch&#8217;&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, t_arch, 0, 5), </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;[2]&nbsp;Load system call number from&nbsp;&#8216;seccomp_data&#8217;&nbsp;buffer into<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;accumulator&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BPF_STMT(BPF_LD | BPF_W | BPF_ABS,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(offsetof(struct seccomp_data, nr))), </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;[3]&nbsp;Check ABI &#8211; only needed for x86-64 in deny-list use<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cases.&nbsp;&nbsp;Use BPF_JGT instead of checking against the bit<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mask to avoid having to reload the syscall number.&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BPF_JUMP(BPF_JMP | BPF_JGT | BPF_K, upper_nr_limit, 3, 0), </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;[4]&nbsp;Jump forward 1 instruction if system call number<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;does not match&nbsp;&#8216;syscall_nr&#8217;&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, syscall_nr, 0, 1), </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;[5]&nbsp;Matching architecture and system call: don&#8217;t execute<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the system call, and return&nbsp;&#8216;f_errno&#8217;&nbsp;in&nbsp;&#8216;errno&#8217;&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BPF_STMT(BPF_RET | BPF_K,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SECCOMP_RET_ERRNO |&nbsp;(f_errno&nbsp;&amp;&nbsp;SECCOMP_RET_DATA)), </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;[6]&nbsp;Destination of system call number mismatch: allow other<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;system calls&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW), </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;[7]&nbsp;Destination of architecture mismatch: kill process&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_KILL_PROCESS),<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;struct sock_fprog prog&nbsp;=&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.len&nbsp;=&nbsp;ARRAY_SIZE(filter),<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.filter&nbsp;=&nbsp;filter,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(seccomp(SECCOMP_SET_MODE_FILTER, 0,&nbsp;&amp;prog))&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;seccomp&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 1;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;return 0; } </p>
 <p> int main(int argc, char **argv) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(argc&nbsp;&lt;&nbsp;5)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;%s&nbsp;&lt;syscall_nr&gt;&nbsp;&lt;arch&gt;&nbsp;&lt;errno&gt;&nbsp;&lt;prog&gt;&nbsp;[&lt;args&gt;]
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;&lt;&nbsp;5)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;&quot;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;%s&nbsp;&lt;syscall_nr&gt;&nbsp;&lt;arch&gt;&nbsp;&lt;errno&gt;&nbsp;&lt;prog&gt;&nbsp;[&lt;args&gt;]
 &quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;Hint for&nbsp;&lt;arch&gt;: AUDIT_ARCH_I386: 0x%X
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;Hint for&nbsp;&lt;arch&gt;: AUDIT_ARCH_I386: 0x%X
 &quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;AUDIT_ARCH_X86_64: 0x%X
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AUDIT_ARCH_X86_64: 0x%X
 &quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;
 &quot;, argv[0], AUDIT_ARCH_I386, AUDIT_ARCH_X86_64);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0))&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;prctl&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(install_filter(strtol(argv[1], NULL, 0),<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;strtol(argv[2], NULL, 0),<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;strtol(argv[3], NULL, 0)))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;execv(argv[4],&nbsp;&amp;argv[4]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;execv&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0))&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;prctl&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(install_filter(strtol(argv[1], NULL, 0),<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;strtol(argv[2], NULL, 0),<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;strtol(argv[3], NULL, 0)))<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;execv(argv[4],&nbsp;&amp;argv[4]);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;execv&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); }</p>
 <h2>SEE ALSO</h2>
 <p> <code>bpfc</code>(1), <code><a href="/docs/linux/man/1-strace/">strace</a></code>(1), <code><a href="/docs/linux/man/2-bpf/">bpf</a></code>(2), <code><a href="/docs/linux/man/2-prctl/">prctl</a></code>(2), <code><a href="/docs/linux/man/2-ptrace/">ptrace</a></code>(2), <code><a href="/docs/linux/man/2-sigaction/">sigaction</a></code>(2), <code><a href="/docs/linux/man/5-proc/">proc</a></code>(5), <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7), <code><a href="/docs/linux/man/7-socket/">socket</a></code>(7) </p>
 <p> Various pages from the <i>libseccomp</i> library, including: <code>scmp_sys_resolver</code>(1), <code>seccomp_export_bpf</code>(3), <code>seccomp_init</code>(3), <code>seccomp_load</code>(3), and <code>seccomp_rule_add</code>(3). </p>

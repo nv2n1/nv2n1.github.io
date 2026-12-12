@@ -4,6 +4,7 @@ name: "stdbinomial_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbinomial_distributionoperator/"
+description: "std::binomial_distribution<IntType>::operator() - std::binomial_distribution<IntType>::operator()"
 ---
 
 std::binomial_distribution&lt;IntType&gt;::operator() - std::binomial_distribution&lt;IntType&gt;::operator()

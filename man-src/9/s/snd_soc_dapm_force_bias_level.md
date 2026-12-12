@@ -13,8 +13,7 @@ description: "snd_soc_dapm_force_bias_level – Sets the DAPM bias level"
 <h2>Arguments</h2>
 <p><i>dapm</i></p>
 <dl>
-<dd>
-</dd><dd>The DAPM context for which to set the level</dd></dl>
+<dd>The DAPM context for which to set the level</dd></dl>
 <p> <i>level</i></p>
 <dl>
 <dd>The level to set</dd></dl>

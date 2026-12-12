@@ -91,7 +91,7 @@ bench    class    dev      mbox     xmpl.out
 <p> If a partial file name is followed by the end-of-file character (usually control-D), then, instead of completing the name, <code>csh</code> will list all file names matching the prefix. For example, the input </p>
 <blockquote><p><tt>% vi D&lt;control-D&gt;</tt></p></blockquote>
 <p> causes all files beginning with `D&#8217; to be listed: </p>
-<blockquote><p><tt>DSC.NEW<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>DSC.OLD</tt></p></blockquote>
+<blockquote><p><tt>DSC.NEW<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>DSC.OLD</tt></p></blockquote>
 <p> while the input line remains unchanged.</p>
 <p> The same system of escape and end-of-file can also be used to expand partial user names, if the word to be completed (or listed) begins with the tilde character (`~&#8217; ) For example, typing </p>
 <blockquote><p><tt>cd ~ro&lt;escape&gt;</tt></p></blockquote>
@@ -189,22 +189,18 @@ bench    class    dev      mbox     xmpl.out
 <p> The following metasequences are provided for introducing variable values into the shell input. Except as noted, it is an error to reference a variable that is not set. </p>
 <dl>
 <dt><code>$name</code></dt>
-<dd>
-</dd><dt><code>${name}</code></dt>
+<dt><code>${name}</code></dt>
 <dd> Are replaced by the words of the value of variable <i>name</i> each separated by a blank. Braces insulate <i>name</i> from following characters that would otherwise be part of it. Shell variables have names consisting of up to 20 letters and digits starting with a letter. The underscore character is considered a letter. If <i>name</i> is not a shell variable, but is set in the environment, then that value is returned (but `:&#8217; modifiers and the other forms given below are not available here).</dd>
 <dt><code>$name </code>[selector]</dt>
-<dd>
-</dd><dt><code>${name [ selector ] }</code></dt>
+<dt><code>${name [ selector ] }</code></dt>
 <dd> May be used to select only some of the words from the value of <i>name</i> The selector is subjected to `$&#8217; substitution and may consist of a single number or two numbers separated by a `-&#8216; The first word of a variable&#8217;s value is numbered `1&#8242; If the first number of a range is omitted it defaults to `1&#8242; If the last number of a range is omitted it defaults to `$#name&#8217; The selector `*&#8217; selects all words. It is not an error for a range to be empty if the second argument is omitted or in range.</dd>
 <dt><code>$#name</code></dt>
-<dd>
-</dd><dt><code>${#name}</code></dt>
+<dt><code>${#name}</code></dt>
 <dd> Gives the number of words in the variable. This is useful for later use in a &#8220;$argv[selector]&#8221;</dd>
 <dt><code>$0</code></dt>
 <dd> Substitutes the name of the file from which command input is being read. An error occurs if the name is not known.</dd>
 <dt><code>$number</code></dt>
-<dd>
-</dd><dt><code>${number}</code></dt>
+<dt><code>${number}</code></dt>
 <dd> Equivalent to &#8220;$argv[number]&#8221;</dd>
 <dt><code>$*</code></dt>
 <dd> Equivalent to &#8220;$argv[*]&#8221;</dd></dl>
@@ -212,8 +208,7 @@ bench    class    dev      mbox     xmpl.out
 <p> The following substitutions may not be modified with `:&#8217; modifiers.</p>
 <dl>
 <dt><code>$?name</code></dt>
-<dd>
-</dd><dt><code>${?name}</code></dt>
+<dt><code>${?name}</code></dt>
 <dd> Substitutes the string &#8220;1&#8221; if name is set, &#8220;0&#8221; if it is not.</dd>
 <dt><code>$?0</code></dt>
 <dd> Substitutes `1&#8242; if the current input filename is known, `0&#8242; if it is not.</dd>
@@ -234,11 +229,9 @@ bench    class    dev      mbox     xmpl.out
 <p> The sequence &#8220;[&#8230;] &#8221; matches any one of the characters enclosed. Within &#8220;[&#8230;] &#8221; a pair of characters separated by `-&#8216; matches any character lexically between the two (inclusive). Within &#8220;[&#8230;] &#8221; the name of a <i>character class</i> enclosed in `[:&#8217; and `:]&#8217; stands for the list of all characters belonging to that class. Supported character classes:</p>
 <dl>
 <dt><code>alnum Ta </code>cntrl Ta lower Ta space</dt>
-<dd>
-</dd><dt><code>alpha Ta </code>digit Ta print Ta upper</dt>
-<dd>
-</dd><dt><code>blank Ta </code>graph Ta punct Ta xdigit</dt>
-<dd></dd></dl>
+<dt><code>alpha Ta </code>digit Ta print Ta upper</dt>
+<dt><code>blank Ta </code>graph Ta punct Ta xdigit</dt>
+</dl>
 <p> These match characters using the macros specified in ctype(3). A character class may not be used as an endpoint of a range. </p>
 <p> The character `~&#8217; at the beginning of a filename refers to home directories. Standing alone, i.e., `~&#8217; , it expands to the invoker&#8217;s home directory as reflected in the value of the variable <i>home</i> When followed by a name consisting of letters, digits, and `-&#8216; characters, the shell searches for a user with that name and substitutes their home directory; thus &#8220;~ken&#8221; might expand to &#8220;/usr/ken&#8221; and &#8220;~ken/chmach&#8221; to &#8220;/usr/ken/chmach&#8221; If the character `~&#8217; is followed by a character other than a letter or `/&#8217; , or does not appear at the beginning of a word, it is left undisturbed. </p>
 <p> The metanotation &#8220;a{b,c,d}e&#8221; is a shorthand for &#8220;abe ace ade&#8221; Left to right order is preserved, with results of matches being sorted separately at a low level to preserve this order. This construct may be nested. Thus, &#8220;~source/s1/{oldls,ls}.c&#8221; expands to &#8220;/usr/source/s1/oldls.c /usr/source/s1/ls.c&#8221; without chance of error if the home directory for &#8220;source&#8221; is &#8220;/usr/source&#8221; Similarly &#8220;../{memo,*box}&#8221; might expand to &#8220;../memo ../box ../mbox&#8221; (Note that &#8220;memo&#8221; was not sorted with the results of the match to &#8220;*box .&#8221; As a special case `{&#8216; , `}&#8217; , and `{}&#8217; are passed undisturbed.</p>
@@ -250,22 +243,16 @@ bench    class    dev      mbox     xmpl.out
 <dt><code>&lt;&lt; word</code></dt>
 <dd> Read the shell input up to a line that is identical to <i>word</i> <i>word</i> is not subjected to variable, command, or filename substitution, and each input line is compared to <i>word</i> before any substitutions are done on the input line. Unless a quoting `\&#8217; , `&#8217; , `&#8221; or &#8220;&#8217; appears in <i>word</i> variable and command substitution is performed on the intervening lines, allowing `\&#8217; to quote `$&#8217; , `\&#8217; and &#8220;&#8217; Commands that are substituted have all blanks, tabs, and newlines preserved, except for the final newline which is dropped. The resultant text is placed in an anonymous temporary file that is given to the command as its standard input.</dd>
 <dt><code>&gt; name</code></dt>
-<dd>
-</dd><dt><code>&gt;! name</code></dt>
-<dd>
-</dd><dt><code>&gt;&amp; name</code></dt>
-<dd>
-</dd><dt><code>&gt;&amp;! name</code></dt>
+<dt><code>&gt;! name</code></dt>
+<dt><code>&gt;&amp; name</code></dt>
+<dt><code>&gt;&amp;! name</code></dt>
 <dd> The file <i>name</i> is used as the standard output. If the file does not exist then it is created; if the file exists, it is truncated; its previous contents are lost. </dd>
 <p> If the variable <i>noclobber</i> is set, then the file must not exist or be a character special file (e.g., a terminal or /dev/null or an error results. This helps prevent accidental destruction of files. Here, the `!&#8217; forms can be used to suppress this check. </p>
 <p> The forms involving `&amp;&#8217; route the standard error output into the specified file as well as the standard output. <i>name</i> is expanded in the same way as `&lt;&#8216; input filenames are.</p>
 <dt><code>&gt;&gt; name</code></dt>
-<dd>
-</dd><dt><code>&gt;&gt;&amp; name</code></dt>
-<dd>
-</dd><dt><code>&gt;&gt;! name</code></dt>
-<dd>
-</dd><dt><code>&gt;&gt;&amp;! name</code></dt>
+<dt><code>&gt;&gt;&amp; name</code></dt>
+<dt><code>&gt;&gt;! name</code></dt>
+<dt><code>&gt;&gt;&amp;! name</code></dt>
 <dd> Uses file <i>name</i> as the standard output; like `&gt;&#8217; but places output at the end of the file. If the variable <i>noclobber</i> is set, then it is an error for the file not to exist unless one of the `!&#8217; forms is given. Otherwise similar to `&gt;&#8217;</dd></dl>
 <p> A command receives the environment in which the shell was invoked as modified by the input-output parameters and the presence of the command in a pipeline. Thus, unlike some previous shells, commands run from a file of shell commands have no access to the text of the commands by default; instead they receive the original standard input of the shell. The `&lt;&lt;&#8216; mechanism should be used to present inline data. This permits shell command scripts to function as components of pipelines and allows the shell to block read its input. Note that the default standard input for a command run detached is <i>not</i> modified to be the empty file /dev/null instead the standard input remains as the original standard input of the shell. If this is a terminal and if the process attempts to read from the terminal, then the process will block and the user will be notified (see Sx Jobs above). </p>
 <p> The standard error output may be directed through a pipe with the standard output. Simply use the form `|&amp;&#8217; instead of just `|&#8217;</p>
@@ -296,16 +283,13 @@ d       directory
 <p> Built-in commands are executed within the shell. If a built-in command occurs as any component of a pipeline except the last then it is executed in a sub-shell. </p>
 <dl>
 <dt><code>alias</code></dt>
-<dd>
-</dd><dt><code>alias </code><i>name</i></dt>
-<dd>
-</dd><dt><code>alias </code><i>name wordlist</i></dt>
+<dt><code>alias </code><i>name</i></dt>
+<dt><code>alias </code><i>name wordlist</i></dt>
 <dd> The first form prints all aliases. The second form prints the alias for name. The final form assigns the specified <i>wordlist</i> as the alias of <i>name</i> <i>wordlist</i> is command and filename substituted. <i>name</i> is not allowed to be &#8220;alias&#8221; or &#8220;unalias&#8221; </dd>
 <dt><code>alloc</code></dt>
 <dd> Shows the amount of dynamic memory acquired, broken down into used and free memory. With an argument shows the number of free and used blocks in each size category. The categories start at size 8 and double at each step. This command&#8217;s output may vary across system types, since systems other than the <code>VAX</code> may use a different memory allocator. </dd>
 <dt><code>bg</code></dt>
-<dd>
-</dd><dt><code>bg % </code><i>job &#8230;</i></dt>
+<dt><code>bg % </code><i>job &#8230;</i></dt>
 <dd> Puts the current or specified jobs into the background, continuing them if they were stopped. </dd>
 <dt><code>break</code></dt>
 <dd> Causes execution to resume after the <code>end</code> of the nearest enclosing <code>foreach</code> or <code>while</code> The remaining commands on the current line are executed. Multi-level breaks are thus possible by writing them all on one line. </dd>
@@ -314,12 +298,9 @@ d       directory
 <dt><code>case </code><i>label</i></dt>
 <dd> A label in a <code>switch</code> statement as discussed below. </dd>
 <dt><code>cd</code></dt>
-<dd>
-</dd><dt><code>cd </code><i>name</i></dt>
-<dd>
-</dd><dt><code>chdir</code></dt>
-<dd>
-</dd><dt><code>chdir </code><i>name</i></dt>
+<dt><code>cd </code><i>name</i></dt>
+<dt><code>chdir</code></dt>
+<dt><code>chdir </code><i>name</i></dt>
 <dd> Change the shell&#8217;s working directory to directory <i>name</i> If no argument is given then change to the home directory of the user. If <i>name</i> is not found as a subdirectory of the current directory (and does not begin with `/&#8217; , `./&#8217; or `../&#8217; ) , then each component of the variable <i>cdpath</i> is checked to see if it has a subdirectory <i>name</i> Finally, if all else fails but <i>name</i> is a shell variable whose value begins with `/&#8217; , then this is tried to see if it is a directory. </dd>
 <dt><code>continue</code></dt>
 <dd> Continue execution of the nearest enclosing <code>while</code> or <code>foreach</code> The rest of the commands on the current line are executed. </dd>
@@ -328,34 +309,26 @@ d       directory
 <dt><code>dirs</code></dt>
 <dd> Prints the directory stack; the top of the stack is at the left, the first directory in the stack being the current directory. </dd>
 <dt><code>echo </code><i>wordlist</i></dt>
-<dd>
-</dd><dt><code>echo -n </code><i>wordlist</i></dt>
+<dt><code>echo -n </code><i>wordlist</i></dt>
 <dd> The specified words are written to the shell&#8217;s standard output, separated by spaces, and terminated with a newline unless the &#8211;<code>n</code> option is specified. </dd>
 <dt><code>else</code></dt>
-<dd>
-</dd><dt><code>end</code></dt>
-<dd>
-</dd><dt><code>endif</code></dt>
-<dd>
-</dd><dt><code>endsw</code></dt>
+<dt><code>end</code></dt>
+<dt><code>endif</code></dt>
+<dt><code>endsw</code></dt>
 <dd> See the description of the <code>foreach</code> <code>if</code> <code>switch</code> and <code>while</code> statements below. </dd>
 <dt><code>eval </code><i>arg &#8230;</i></dt>
 <dd> (As in <a href="/docs/linux/man/1-sh/">sh</a>(1).) The arguments are read as input to the shell and the resulting command(s) executed in the context of the current shell. This is usually used to execute commands generated as the result of command or variable substitution, since parsing occurs before these substitutions. See <a href="/docs/linux/man/1-tset/">tset</a>(1) for an example of using <code>eval</code> </dd>
 <dt><code>exec </code><i>command</i></dt>
 <dd> The specified command is executed in place of the current shell. </dd>
 <dt><code>exit</code></dt>
-<dd>
-</dd><dt><code>exit ( </code><i>expr</i></dt>
+<dt><code>exit ( </code><i>expr</i></dt>
 <dd> The shell exits either with the value of the <code>status</code> variable (first form) or with the value of the specified <code>expr</code> (second form). </dd>
 <dt><code>fg</code></dt>
-<dd>
-</dd><dt><code>fg % </code><i>job &#8230;</i></dt>
+<dt><code>fg % </code><i>job &#8230;</i></dt>
 <dd> Brings the current or specified jobs into the foreground, continuing them if they were stopped. </dd>
 <dt><code>foreach </code><i>name ( wordlist</i></dt>
-<dd>
-</dd><dt><code>&#8230;</code></dt>
-<dd>
-</dd><dt><code>end</code></dt>
+<dt><code>&#8230;</code></dt>
+<dt><code>end</code></dt>
 <dd> The variable <i>name</i> is successively set to each member of <i>wordlist</i> and the sequence of commands between this command and the matching <code>end</code> are executed. (Both <code>foreach</code> and <code>end</code> must appear alone on separate lines.) The built-in command <code>continue</code> may be used to continue the loop prematurely and the built-in command <code>break</code> to terminate it prematurely. When this command is read from the terminal, the loop is read once prompting with `?&#8217; before any statements in the loop are executed. If you make a mistake typing in a loop at the terminal you can rub it out. </dd>
 <dt><code>glob </code><i>wordlist</i></dt>
 <dd> Like <code>echo</code> but no `\&#8217; escapes are recognized and words are delimited by <code>NUL</code> characters in the output. Useful for programs that wish to use the shell to filename expand a list of words. </dd>
@@ -364,52 +337,35 @@ d       directory
 <dt><code>hashstat</code></dt>
 <dd> Print a statistics line showing how effective the internal hash table has been at locating commands (and avoiding <code>exec &#8216;s</code> An <code>exec</code> is attempted for each component of the <i>path</i> where the hash function indicates a possible hit, and in each component that does not begin with a `/&#8217; </dd>
 <dt><code>history</code></dt>
-<dd>
-</dd><dt><code>history </code><i>n</i></dt>
-<dd>
-</dd><dt><code>history -h </code><i>n</i></dt>
-<dd>
-</dd><dt><code>history -r </code><i>n</i></dt>
+<dt><code>history </code><i>n</i></dt>
+<dt><code>history -h </code><i>n</i></dt>
+<dt><code>history -r </code><i>n</i></dt>
 <dd> Displays the history event list; if <i>n</i> is given, only the <i>n</i> most recent events are printed. The &#8211;<code>h</code> option causes the history list to be printed without leading numbers. This format produces files suitable for sourcing using the &#8211;<code>h</code> option to <code>source</code> The &#8211;<code>r</code> option reverses the order of printout to be most recent first instead of oldest first. </dd>
 <dt><code>if ( </code><i>expr ) </i><code>command</code></dt>
 <dd> If the specified expression evaluates to true, then the single <i>command</i> with arguments is executed. Variable substitution on <i>command</i> happens early, at the same time it does for the rest of the <code>if</code> command. <i>command</i> must be a simple command, not a pipeline, a command list, or a parenthesized command list. Input/output redirection occurs even if <i>expr</i> is false, i.e., when command is <i>not</i> executed (this is a bug). </dd>
 <dt><code>if ( </code><i>expr ) </i><code>then</code></dt>
-<dd>
-</dd><dt><code>&#8230;</code></dt>
-<dd>
-</dd><dt><code>else if ( </code><i>expr2 ) </i><code>then</code></dt>
-<dd>
-</dd><dt><code>&#8230;</code></dt>
-<dd>
-</dd><dt><code>else</code></dt>
-<dd>
-</dd><dt><code>&#8230;</code></dt>
-<dd>
-</dd><dt><code>endif</code></dt>
+<dt><code>&#8230;</code></dt>
+<dt><code>else if ( </code><i>expr2 ) </i><code>then</code></dt>
+<dt><code>&#8230;</code></dt>
+<dt><code>else</code></dt>
+<dt><code>&#8230;</code></dt>
+<dt><code>endif</code></dt>
 <dd> If the specified <i>expr</i> is true then the commands up to the first <code>else</code> are executed; otherwise if <i>expr2</i> is true then the commands up to the second <code>else</code> are executed, etc. Any number of <code>else-if</code> pairs are possible; only one <code>endif</code> is needed. The <code>else</code> part is likewise optional. (The words <code>else</code> and <code>endif</code> must appear at the beginning of input lines; the <code>if</code> must appear alone on its input line or after an <code>else .</code> </dd>
 <dt><code>jobs</code></dt>
-<dd>
-</dd><dt><code>jobs -l</code></dt>
+<dt><code>jobs -l</code></dt>
 <dd> Lists the active jobs; the &#8211;<code>l</code> option lists process IDs in addition to the normal information. </dd>
 <dt><code>kill % </code><i>job</i></dt>
-<dd>
-</dd><dt><code>kill</code></dt>
+<dt><code>kill</code></dt>
 <dd> [-<code>s </code><i>signal_name</i> ] <i>pid</i></dd>
 <dt><code>kill -sig </code><i>pid &#8230;</i></dt>
-<dd>
-</dd><dt><code>kill -l </code>[exit_status]</dt>
+<dt><code>kill -l </code>[exit_status]</dt>
 <dd> Sends either the <code>SIGTERM</code> (terminate) signal or the specified signal to the specified jobs or processes. Signals are either given by number or by names (as given in Aq Pa signal.h , stripped of the prefix &#8220;SIG )&#8221; The signal names are listed by &#8220;kill -l&#8221; if an <i>exit_status</i> is specified, only the corresponding signal name will be written. There is no default; just saying &#8220;kill&#8221; does not send a signal to the current job. If the signal being sent is <code>SIGTERM</code> (terminate) or <code>SIGHUP</code> (hangup), then the job or process will be sent a <code>SIGCONT</code> (continue) signal as well. </dd>
 <dt><code>limit</code></dt>
-<dd>
-</dd><dt><code>limit </code><i>resource</i></dt>
-<dd>
-</dd><dt><code>limit </code><i>resource maximum-use</i></dt>
-<dd>
-</dd><dt><code>limit -h</code></dt>
-<dd>
-</dd><dt><code>limit -h </code><i>resource</i></dt>
-<dd>
-</dd><dt><code>limit -h </code><i>resource maximum-use</i></dt>
+<dt><code>limit </code><i>resource</i></dt>
+<dt><code>limit </code><i>resource maximum-use</i></dt>
+<dt><code>limit -h</code></dt>
+<dt><code>limit -h </code><i>resource</i></dt>
+<dt><code>limit -h </code><i>resource maximum-use</i></dt>
 <dd> Limits the consumption by the current process and each process it creates to not individually exceed <i>maximum-use</i> on the specified <i>resource</i> If no <i>maximum-use</i> is given, then the current limit is printed; if no <i>resource</i> is given, then all limitations are given. If the &#8211;<code>h</code> flag is given, the hard limits are used instead of the current limits. The hard limits impose a ceiling on the values of the current limits. Only the superuser may raise the hard limits, but a user may lower or raise the current limits within the legal range. </dd>
 <p> Resources controllable currently include:</p>
 <dl>
@@ -440,110 +396,78 @@ d       directory
 <dt><code>logout</code></dt>
 <dd> Terminate a login shell. Especially useful if <i>ignoreeof</i> is set. </dd>
 <dt><code>nice</code></dt>
-<dd>
-</dd><dt><code>nice </code><i>+number</i></dt>
-<dd>
-</dd><dt><code>nice </code><i>command</i></dt>
-<dd>
-</dd><dt><code>nice </code><i>+number command</i></dt>
+<dt><code>nice </code><i>+number</i></dt>
+<dt><code>nice </code><i>command</i></dt>
+<dt><code>nice </code><i>+number command</i></dt>
 <dd> The first form sets the scheduling priority for this shell to 4. The second form sets the priority to the given <i>number</i> The final two forms run command at priority 4 and <i>number</i> respectively. The greater the number, the less <code>CPU</code> the process will get. The superuser may specify negative priority by using &#8220;nice -number &#8230;&#8221; <i>command</i> is always executed in a sub-shell, and the restrictions placed on commands in simple <code>if</code> statements apply. </dd>
 <dt><code>nohup</code></dt>
-<dd>
-</dd><dt><code>nohup </code><i>command</i></dt>
+<dt><code>nohup </code><i>command</i></dt>
 <dd> The first form can be used in shell scripts to cause hangups to be ignored for the remainder of the script. The second form causes the specified command to be run with hangups ignored. All processes detached with `&amp;&#8217; are effectively <code>nohup &#8216;ed</code> </dd>
 <dt><code>notify</code></dt>
-<dd>
-</dd><dt><code>notify % </code><i>job &#8230;</i></dt>
+<dt><code>notify % </code><i>job &#8230;</i></dt>
 <dd> Causes the shell to notify the user asynchronously when the status of the current or specified jobs change; normally notification is presented before a prompt. This is automatic if the shell variable <i>notify</i> is set. </dd>
 <dt><code>onintr</code></dt>
-<dd>
-</dd><dt><code>onintr &#8211; </code></dt>
-<dd>
-</dd><dt><code>onintr </code><i>label</i></dt>
-<dd> Control the action of the shell on interrupts. The first form restores the default action of the shell on interrupts, which is to terminate shell scripts or to return to the terminal command input level. The second form <code>onintr &#8211;</code> causes all interrupts to be ignored. The final form causes the shell to execute a <code>goto label</code> when an interrupt is received or a child process terminates because it was interrupted. </dd>
+<dt><code>onintr -- </code></dt>
+<dt><code>onintr </code><i>label</i></dt>
+<dd> Control the action of the shell on interrupts. The first form restores the default action of the shell on interrupts, which is to terminate shell scripts or to return to the terminal command input level. The second form <code>onintr --</code> causes all interrupts to be ignored. The final form causes the shell to execute a <code>goto label</code> when an interrupt is received or a child process terminates because it was interrupted. </dd>
 <p> In any case, if the shell is running detached and interrupts are being ignored, all forms of <code>onintr</code> have no meaning and interrupts continue to be ignored by the shell and all invoked commands. Finally, <code>onintr</code> statements are ignored in the system startup files where interrupts are disabled (/etc/csh.cshrc , /etc/csh.login ) </p>
 <dt><code>popd</code></dt>
-<dd>
-</dd><dt><code>popd </code><i>+n</i></dt>
+<dt><code>popd </code><i>+n</i></dt>
 <dd> Pops the directory stack, returning to the new top directory. With an argument &#8220;+ <i>n</i> &#8221; discards the <i>n </i><code>&#8216;th</code> entry in the stack. The members of the directory stack are numbered from the top starting at 0. </dd>
 <dt><code>pushd</code></dt>
-<dd>
-</dd><dt><code>pushd </code><i>name</i></dt>
-<dd>
-</dd><dt><code>pushd </code><i>+n</i></dt>
+<dt><code>pushd </code><i>name</i></dt>
+<dt><code>pushd </code><i>+n</i></dt>
 <dd> With no arguments, <code>pushd</code> exchanges the top two elements of the directory stack. Given a <i>name</i> argument, <code>pushd</code> changes to the new directory (ala <code>cd</code> and pushes the old current working directory (as in <code>cwd</code> onto the directory stack. With a numeric argument, <code>pushd</code> rotates the <i>n </i><code>&#8216;th</code> argument of the directory stack around to be the top element and changes to it. The members of the directory stack are numbered from the top starting at 0. </dd>
 <dt><code>rehash</code></dt>
 <dd> Causes the internal hash table of the contents of the directories in the <i>path</i> variable to be recomputed. This is needed if new commands are added to directories in the <code>path</code> while you are logged in. This should only be necessary if you add commands to one of your own directories, or if a systems programmer changes the contents of a system directory. </dd>
 <dt><code>repeat </code><i>count command</i></dt>
 <dd> The specified <i>command</i> which is subject to the same restrictions as the <i>command</i> in the one line <code>if</code> statement above, is executed <i>count</i> times. I/O redirections occur exactly once, even if <i>count</i> is 0. </dd>
 <dt><code>set</code></dt>
-<dd>
-</dd><dt><code>set </code><i>name</i></dt>
-<dd>
-</dd><dt><code>set </code><i>name </i><code>=word</code></dt>
-<dd>
-</dd><dt><code>set </code><i>name[index] </i><code>=word</code></dt>
-<dd>
-</dd><dt><code>set </code><i>name </i><code>=(wordlist)</code></dt>
+<dt><code>set </code><i>name</i></dt>
+<dt><code>set </code><i>name </i><code>=word</code></dt>
+<dt><code>set </code><i>name[index] </i><code>=word</code></dt>
+<dt><code>set </code><i>name </i><code>=(wordlist)</code></dt>
 <dd> The first form of the command shows the value of all shell variables. Variables that have other than a single word as their value print as a parenthesized word list. The second form sets <i>name</i> to the null string. The third form sets <i>name</i> to the single <i>word</i> The fourth form sets the <i>index </i><code>&#8216;th</code> component of <i>name</i> to <i>word</i> this component must already exist. The final form sets <i>name</i> to the list of words in <i>wordlist</i> The value is always command and filename expanded. </dd>
 <p> These arguments may be repeated to set multiple values in a single set command. Note however, that variable expansion happens for all arguments before any setting occurs. </p>
 <dt><code>setenv</code></dt>
-<dd>
-</dd><dt><code>setenv </code><i>name</i></dt>
-<dd>
-</dd><dt><code>setenv </code><i>name value</i></dt>
+<dt><code>setenv </code><i>name</i></dt>
+<dt><code>setenv </code><i>name value</i></dt>
 <dd> The first form lists all current environment variables. It is equivalent to <a href="/docs/linux/man/1-printenv/">printenv</a>(1). The last form sets the value of environment variable <i>name</i> to be <i>value</i> a single string. The second form sets <i>name</i> to an empty string. The most commonly used environment variables <code>USER</code> <code>TERM</code> and <code>PATH</code> are automatically imported to and exported from the <code>csh</code> variables <i>user</i> <i>term</i> and <i>path</i> there is no need to use <code>setenv</code> for these. </dd>
 <dt><code>shift</code></dt>
-<dd>
-</dd><dt><code>shift </code><i>variable</i></dt>
+<dt><code>shift </code><i>variable</i></dt>
 <dd> The members of <code>argv</code> are shifted to the left, discarding <code>argv Bq </code>1 It is an error for <code>argv</code> not to be set or to have less than one word as value. The second form performs the same function on the specified variable. </dd>
 <dt><code>source </code><i>name</i></dt>
-<dd>
-</dd><dt><code>source -h </code><i>name</i></dt>
+<dt><code>source -h </code><i>name</i></dt>
 <dd> The shell reads commands from <i>name</i> <code>source</code> commands may be nested; if they are nested too deeply the shell may run out of file descriptors. An error in a <code>source</code> at any level terminates all nested <code>source</code> commands. Normally input during <code>source</code> commands is not placed on the history list; the &#8211;<code>h</code> option causes the commands to be placed on the history list without being executed. </dd>
 <dt><code>stop</code></dt>
-<dd>
-</dd><dt><code>stop % </code><i>job &#8230;</i></dt>
+<dt><code>stop % </code><i>job &#8230;</i></dt>
 <dd> Stops the current or specified jobs that are executing in the background. </dd>
 <dt><code>suspend</code></dt>
 <dd> Causes the shell to stop in its tracks, much as if it had been sent a stop signal with <code>^Z</code> This is most often used to stop shells started by <a href="/docs/linux/man/1-su/">su</a>(1). </dd>
 <dt><code>switch ( </code><i>string</i></dt>
-<dd>
-</dd><dt><code>case </code><i>str1</i></dt>
-<dd>
-</dd><dt><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8230;</code></dt>
-<dd>
-</dd><dt><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;breaksw</code></dt>
-<dd>
-</dd><dt><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8230;</code></dt>
-<dd>
-</dd><dt><code>default</code></dt>
-<dd>
-</dd><dt><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8230;</code></dt>
-<dd>
-</dd><dt><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;breaksw</code></dt>
-<dd>
-</dd><dt><code>endsw</code></dt>
+<dt><code>case </code><i>str1</i></dt>
+<dt><code>&nbsp;&nbsp;&nbsp;&nbsp;&#8230;</code></dt>
+<dt><code>&nbsp;&nbsp;&nbsp;&nbsp;breaksw</code></dt>
+<dt><code>&nbsp;&nbsp;&nbsp;&nbsp;&#8230;</code></dt>
+<dt><code>default</code></dt>
+<dt><code>&nbsp;&nbsp;&nbsp;&nbsp;&#8230;</code></dt>
+<dt><code>&nbsp;&nbsp;&nbsp;&nbsp;breaksw</code></dt>
+<dt><code>endsw</code></dt>
 <dd> Each case label is successively matched against the specified <i>string</i> which is first command and filename expanded. The file metacharacters `*&#8217; , `?&#8217; and &#8220;[&#8230;]&#8221; may be used in the case labels, which are variable expanded. If none of the labels match before the &#8220;default&#8221; label is found, then the execution begins after the default label. Each case label and the default label must appear at the beginning of a line. The command <code>breaksw</code> causes execution to continue after the <code>endsw</code> Otherwise control may fall through case labels and the default label as in C. If no label matches and there is no default, execution continues after the <code>endsw</code> </dd>
 <dt><code>time</code></dt>
-<dd>
-</dd><dt><code>time </code><i>command</i></dt>
+<dt><code>time </code><i>command</i></dt>
 <dd> With no argument, a summary of time used by this shell and its children is printed. If arguments are given the specified simple command is timed and a time summary as described under the <code>time</code> variable is printed. If necessary, an extra shell is created to print the time statistic when the command completes. </dd>
 <dt><code>umask</code></dt>
-<dd>
-</dd><dt><code>umask </code><i>value</i></dt>
+<dt><code>umask </code><i>value</i></dt>
 <dd> The file creation mask is displayed (first form) or set to the specified value (second form). The mask is given in octal. Common values for the mask are 002 giving all access to the group and read and execute access to others or 022 giving all access except write access for users in the group or others. </dd>
 <dt><code>unalias </code><i>pattern</i></dt>
 <dd> All aliases whose names match the specified pattern are discarded. Thus all aliases are removed by <code>unalias *</code> It is not an error for nothing to be <code>unalias ed.</code> </dd>
 <dt><code>unhash</code></dt>
 <dd> Use of the internal hash table to speed location of executed programs is disabled. </dd>
 <dt><code>unlimit</code></dt>
-<dd>
-</dd><dt><code>unlimit </code><i>resource</i></dt>
-<dd>
-</dd><dt><code>unlimit -h</code></dt>
-<dd>
-</dd><dt><code>unlimit -h </code><i>resource</i></dt>
+<dt><code>unlimit </code><i>resource</i></dt>
+<dt><code>unlimit -h</code></dt>
+<dt><code>unlimit -h </code><i>resource</i></dt>
 <dd> Removes the limitation on <i>resource</i> If no <i>resource</i> is specified, then all <i>resource</i> limitations are removed. If &#8211;<code>h</code> is given, the corresponding hard limits are removed. Only the superuser may do this. </dd>
 <dt><code>unset </code><i>pattern</i></dt>
 <dd> All variables whose names match the specified pattern are removed. Thus all variables are removed by <code>unset *</code> this has noticeably distasteful side-effects. It is not an error for nothing to be <code>unset</code> </dd>
@@ -554,20 +478,16 @@ d       directory
 <dt><code>which </code><i>command</i></dt>
 <dd> Displays the resolved command that will be executed by the shell. </dd>
 <dt><code>while ( </code><i>expr</i></dt>
-<dd>
-</dd><dt><code>&#8230;</code></dt>
-<dd>
-</dd><dt><code>end</code></dt>
+<dt><code>&#8230;</code></dt>
+<dt><code>end</code></dt>
 <dd> While the specified expression evaluates to non-zero, the commands between the <code>while</code> and the matching <code>end</code> are evaluated. <code>break</code> and <code>continue</code> may be used to terminate or continue the loop prematurely. (The <code>while</code> and <code>end</code> must appear alone on their input lines.) Prompting occurs here the first time through the loop as for the <code>foreach</code> statement if the input is a terminal. </dd>
 <dt><code>% </code><i>job</i></dt>
 <dd> Brings the specified job into the foreground. </dd>
 <dt><code>% </code><i>job </i><code>&amp;</code></dt>
 <dd> Continues the specified job in the background. </dd>
 <dt><code>@</code></dt>
-<dd>
-</dd><dt><code>@ </code><i>name </i><code>= expr</code></dt>
-<dd>
-</dd><dt><code>@ </code><i>name[index] </i><code>= expr</code></dt>
+<dt><code>@ </code><i>name </i><code>= expr</code></dt>
+<dt><code>@ </code><i>name[index] </i><code>= expr</code></dt>
 <dd> The first form prints the values of all the shell variables. The second form sets the specified <i>name</i> to the value of <i>expr</i> If the expression contains `&lt;&#8216; , `&gt;&#8217; , `&amp;&#8217; or `|&#8217; then at least this part of the expression must be placed within `(&#8216; `)&#8217; The third form assigns the value of <i>expr</i> to the <i>index </i><code>&#8216;th</code> argument of <i>name</i> Both <i>name</i> and its <i>index </i><code>&#8216;th</code> component must already exist. </dd>
 <p> The operators `*=&#8217; , `+=&#8217; , etc. are available as in C. The space separating the name from the assignment operator is optional. Spaces are, however, mandatory in separating components of <i>expr</i> which would otherwise be single words. </p>
 <p> Special postfix `++&#8217; and `&#8211;&#8216; operators increment and decrement <i>name</i> respectively; i.e., &#8220;@ i++&#8221;</dl>

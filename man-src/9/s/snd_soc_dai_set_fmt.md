@@ -4,6 +4,7 @@ name: "snd_soc_dai_set_fmt"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_dai_set_fmt/"
+description: "snd_soc_dai_set_fmt - configure DAI hardware audio format."
 ---
 
 snd_soc_dai_set_fmt - configure DAI hardware audio format.
@@ -15,7 +16,7 @@ snd_soc_dai_set_fmt - configure DAI hardware audio format.
 <h2>Arguments</h2>
 
 <i>dai</i>
-<dl><dd></dd><dd>DAI</dd></dl>
+<dl><dd>DAI</dd></dl>
  
 
  <i>fmt</i>

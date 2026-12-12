@@ -23,7 +23,7 @@ description: "zhecon_rook.f –"
  A = L*D*L**H computed by CHETRF_ROOK.
  An estimate is obtained for norm(inv(A)), and the reciprocal of the
  condition number is computed as RCOND = 1 / (ANORM * norm(inv(A))).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -60,7 +60,7 @@ description: "zhecon_rook.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -72,7 +72,7 @@ description: "zhecon_rook.f –"
 <dd>November 2013</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> November 2013, Igor Kozachenko, Computer Science Division, University of California, Berkeley </p>
 <p> September 2007, Sven Hammarling, Nicholas J. Higham, Craig Lucas, School of Mathematics, University of Manchester </p>
 <p> Definition at line 139 of file zhecon_rook.f.</p>

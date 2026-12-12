@@ -25,6 +25,6 @@ description: "include/antlr3commontreeadaptor.h –"
 <p> Definition of the ANTLR3 common tree adaptor. </p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_COMMON_TREE_ADAPTOR_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_COMMON_TREE_ADAPTOR</code>&quot;</p>
+<p>&nbsp;&nbsp;<code>ANTLR3_COMMON_TREE_ADAPTOR</code>&quot;</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for ANTLR3C from the source code. </p>

@@ -23,8 +23,7 @@ description: "jfs_mkfs – create a JFS formatted partition"
 <dt><code>-J</code><i> journal-options</i></dt>
 <dd>Create the JFS journal on its own device or attach an external JFS journal to the JFS file system using options specified on the command-line. The following journal options are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>journal_dev</code></dt>
 <dd>Create an external JFS journal on the given device.</dd>
 <dt><code>device=</code><i>external-journal</i></dt>
@@ -51,11 +50,11 @@ description: "jfs_mkfs – create a JFS formatted partition"
 <p>Format 3rd partition on 2nd hard disk with the volume label &quot;JFS_hdb3&quot;:</p>
 <dl>
 <dd><code>jfs_mkfs -L JFS_hdb3 /dev/hdb3</code></dd>
-<dd></dd></dl>
+</dl>
 <p> Format 5th partition on 1st hard disk, verifying each block created:</p>
 <dl>
 <dd><code>jfs_mkfs -c /dev/hda5</code></dd>
-<dd></dd></dl>
+</dl>
 <p> Format 3rd partition on 2nd hard disk as external journal, format 4th partition on 1st hard disk as JFS file system, and attach the external journal to the file system:</p>
 <dl>
 <dd><code>jfs_mkfs -j /dev/hdb3 /dev/hda4</code></dd>

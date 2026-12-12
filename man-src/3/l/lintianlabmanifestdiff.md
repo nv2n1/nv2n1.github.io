@@ -4,6 +4,7 @@ name: "lintianlabmanifestdiff"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintianlabmanifestdiff/"
+description: "Lintian::Lab::ManifestDiff -- Difference representation between two Manifests"
 ---
 
 Lintian::Lab::ManifestDiff -- Difference representation between two Manifests 

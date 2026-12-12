@@ -18,18 +18,16 @@ description: "cgebd2.f –"
 <p> <code>CGEBD2</code> reduces a general matrix to bidiagonal form using an unblocked algorithm. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CGEBD2 reduces a complex general m by n matrix A to upper or lower
  real bidiagonal form B by a unitary transformation: Q**H * A * P = B.
  If m &gt;= n, B is upper bidiagonal; if m &lt; n, B is lower bidiagonal.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>M</i> </dd>
+<dd> <i>M</i> </dd>
 <pre>
           M is INTEGER
           The number of rows in the matrix A.  M &gt;= 0.
@@ -100,22 +98,19 @@ description: "cgebd2.f –"
           = 0: successful exit 
           &lt; 0: if INFO = -i, the i-th argument had an illegal value.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 The matrices Q and P are represented as products of elementary
         reflectors : If m &gt;= n,
@@ -160,7 +155,7 @@ tauq is stored in TAUQ(i) and taup in TAUP(i).The contents of A on exit are illu
                                                                                                                         the vector defining G(i)
                                                                                                                             .
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 191 of file cgebd2.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

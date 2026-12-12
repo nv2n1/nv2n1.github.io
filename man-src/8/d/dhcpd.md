@@ -9,7 +9,7 @@ description: "dhcpd – Dynamic Host Configuration Protocol Server"
 
 <p>dhcpd &#8211; Dynamic Host Configuration Protocol Server</p>
 <h2>Synopsis</h2>
-<p><code>dhcpd</code> [ <code>-p</code> <i>port</i> ] [ <code>-f</code> ] [ <code>-d</code> ] [ <code>-q</code> ] [ <code>-t</code> | <code>-T</code> ] [ <code>-4</code> | <code>-6</code> ] [ <code>-s</code> <i>server</i> ] [ <code>-cf</code> <i>config-file</i> ] [ <code>-lf</code> <i>lease-file</i> ] [ <code>-pf</code> <i>pid-file</i> ] [ <code>&#8211;no-pid</code> ] [ <code>-tf</code> <i>trace-output-file</i> ] [ <code>-user</code> <i>user</i> ] [ <code>-group</code> <i>group</i> ] [ <code>-chroot</code> <i>dir</i> ] [ <code>-play</code> <i>trace-playback-file</i> ] [ <i>if0</i> [ <i>&#8230;ifN</i> ] ] </p>
+<p><code>dhcpd</code> [ <code>-p</code> <i>port</i> ] [ <code>-f</code> ] [ <code>-d</code> ] [ <code>-q</code> ] [ <code>-t</code> | <code>-T</code> ] [ <code>-4</code> | <code>-6</code> ] [ <code>-s</code> <i>server</i> ] [ <code>-cf</code> <i>config-file</i> ] [ <code>-lf</code> <i>lease-file</i> ] [ <code>-pf</code> <i>pid-file</i> ] [ <code>--no-pid</code> ] [ <code>-tf</code> <i>trace-output-file</i> ] [ <code>-user</code> <i>user</i> ] [ <code>-group</code> <i>group</i> ] [ <code>-chroot</code> <i>dir</i> ] [ <code>-play</code> <i>trace-playback-file</i> ] [ <i>if0</i> [ <i>&#8230;ifN</i> ] ] </p>
 <p> <code>dhcpd</code> &#8211;version</p>
 <h2>Description</h2>
 <p>The Internet Systems Consortium DHCP Server, dhcpd, implements the Dynamic Host Configuration Protocol (DHCP) and the Internet Bootstrap Protocol (BOOTP). DHCP allows hosts on a TCP/IP network to request and be assigned IP addresses, and also to discover information about the network to which they are attached. BOOTP provides similar functionality, with certain restrictions.</p>
@@ -31,9 +31,9 @@ description: "dhcpd – Dynamic Host Configuration Protocol Server"
 <dd>Run as a DHCP server. This is the default and cannot be combined with <code>-6</code>.</dd>
 <dt><code>-6</code></dt>
 <dd>Run as a DHCPv6 server. This cannot be combined with <code>-4</code>.</dd>
-<dt><code>-p</code><i>&nbsp;<wbr>port</i></dt>
+<dt><code>-p</code><i>&nbsp;port</i></dt>
 <dd>The udp port number on which <code>dhcpd</code> should listen. If unspecified <code>dhcpd</code> uses the default port of 67. This is mostly useful for debugging purposes.</dd>
-<dt><code>-s</code><i>&nbsp;<wbr>address</i></dt>
+<dt><code>-s</code><i>&nbsp;address</i></dt>
 <dd>Specify an address or host name to which <code>dhcpd</code> should send replies rather than the broadcast address (255.255.255.255). This option is only supported in IPv4.</dd>
 <dt><code>-f</code></dt>
 <dd>Force <code>dhcpd</code> to run as a foreground process instead of as a daemon in the background. This is useful when running <code>dhcpd </code> under a debugger, or when running it out of inittab on System V systems.</dd>
@@ -45,27 +45,27 @@ description: "dhcpd – Dynamic Host Configuration Protocol Server"
 <dd>Test the configuration file. The server tests the configuration file for correct syntax, but will not attempt to perform any network operations. This can be used to test a new configuration file automatically before installing it.</dd>
 <dt><code>-T</code></dt>
 <dd>Test the lease file. The server tests the lease file for correct syntax, but will not attempt to perform any network operations. This can be used to test a new leaes file automatically before installing it.</dd>
-<dt><code>-tf</code><i>&nbsp;<wbr>tracefile</i></dt>
+<dt><code>-tf</code><i>&nbsp;tracefile</i></dt>
 <dd>Specify a file into which the entire startup state of the server and all the transactions it processes are logged. This can be useful in submitting bug reports &#8211; if you are getting a core dump every so often, you can start the server with the <code>-tf</code> option and then, when the server dumps core, the trace file will contain all the transactions that led up to it dumping core, so that the problem can be easily debugged with <code>-play</code>.</dd>
-<dt><code>-play</code><i>&nbsp;<wbr>playfile</i></dt>
+<dt><code>-play</code><i>&nbsp;playfile</i></dt>
 <dd>Specify a file from which the entire startup state of the server and all the transactions it processed are read. The <code>-play</code> option must be specified with an alternate lease file, using the <code>-lf</code> switch, so that the DHCP server doesn&#8217;t wipe out your existing lease file with its test data. The DHCP server will refuse to operate in playback mode unless you specify an alternate lease file.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Print version number and exit.</dd>
-<dt><code>-user</code><i>&nbsp;<wbr>user</i></dt>
+<dt><code>-user</code><i>&nbsp;user</i></dt>
 <dd>Setuid to user after completing privileged operations, such as creating sockets that listen on privileged ports.</dd>
-<dt><code>-group</code><i>&nbsp;<wbr>group</i></dt>
+<dt><code>-group</code><i>&nbsp;group</i></dt>
 <dd>Setgid to group after completing privileged operations, such as creating sockets that listen on privileged ports.</dd>
-<dt><code>-chroot</code><i>&nbsp;<wbr>dir</i></dt>
+<dt><code>-chroot</code><i>&nbsp;dir</i></dt>
 <dd>Chroot to directory after processing the command line arguments, but before reading the configuration file.</dd></dl>
 <p> <i>Modifying default file locations:</i> The following options can be used to modify the locations <code>dhcpd</code> uses for it&#8217;s files. Because of the importance of using the same lease database at all times when running dhcpd in production, these options should be used <code>only</code> for testing lease files or database files in a non-production environment.</p>
 <dl>
-<dt><code>-cf</code><i>&nbsp;<wbr>config-file</i></dt>
+<dt><code>-cf</code><i>&nbsp;config-file</i></dt>
 <dd>Path to alternate configuration file.</dd>
-<dt><code>-lf</code><i>&nbsp;<wbr>lease-file</i></dt>
+<dt><code>-lf</code><i>&nbsp;lease-file</i></dt>
 <dd>Path to alternate lease file.</dd>
-<dt><code>-pf</code><i>&nbsp;<wbr>pid-file</i></dt>
+<dt><code>-pf</code><i>&nbsp;pid-file</i></dt>
 <dd>Path to alternate pid file.</dd>
-<dt><code>&#8211;no-pid</code></dt>
+<dt><code>--no-pid</code></dt>
 <dd>Option to disable writing pid files. By default the program will write a pid file. If the program is invoked with this option it will not check for an existing server process.</dd></dl>
 <h2>Configuration</h2>
 <p>The syntax of the <a href="/docs/linux/man/5-dhcpd-conf/">dhcpd.conf</a>(5) file is discussed separately. This section should be used as an overview of the configuration process, and the <a href="/docs/linux/man/5-dhcpd-conf/">dhcpd.conf</a>(5) documentation should be consulted for detailed reference information.</p>

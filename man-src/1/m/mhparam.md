@@ -20,8 +20,7 @@ description: "mhparam – print nmh profile and context components"
 <p> If <code>-all</code> is specified, then all components in the nmh profile are displayed and other arguments are ignored. </p>
 <p> <code>mhparam</code> can provide other information, such as the <code>nmh</code> version identifier, the locations of the nmh <i>etcdir</i> and <i>libdir</i> install directories, all <i>proc</i> settings, and the <i>datalocking</i> method described in the <i><a href="/docs/linux/man/5-mh-profile/">mh-profile</a></i>(5) man page. Information about the configuration of the <code>nmh</code> installation is also available, including the default mail spool locking method. To test whether the configuration includes support for SASL, TLS, and <i>iconv</i>(3), the following commands, respectively, will output a non-null string to indicate support: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 mhparam sasl
 mhparam tls
@@ -31,8 +30,7 @@ mhparam iconv
 <p> Conversely, no output means that the specified support is not included. The <code>-debug</code> switch displays all such other information available from <code>mhparam</code>. </p>
 <p> Examples: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 % mhparam path
 Mail
@@ -69,8 +67,7 @@ iconv
 </dd></dl>
 <p> <code>mhparam</code> is also useful in backquoted operations: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 % fgrep cornell.edu `mhpath +`/`mhparam aliasfile`
 </pre>

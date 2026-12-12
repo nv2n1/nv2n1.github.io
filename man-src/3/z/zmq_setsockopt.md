@@ -4,6 +4,7 @@ name: "zmq_setsockopt"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zmq_setsockopt/"
+description: "zmq_setsockopt - set 0MQ socket options"
 ---
 
 zmq_setsockopt - set 0MQ socket options

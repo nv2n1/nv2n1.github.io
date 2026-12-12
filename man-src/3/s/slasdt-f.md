@@ -20,7 +20,7 @@ description: "slasdt.f –"
 <dd>
 <pre> SLASDT creates a tree of subproblems for bidiagonal divide and
  conquer.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -46,7 +46,7 @@ description: "slasdt.f –"
 <pre> MSUB is INTEGER
  On entry, the maximum row dimension each subproblem at the
  bottom of the tree can be of.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

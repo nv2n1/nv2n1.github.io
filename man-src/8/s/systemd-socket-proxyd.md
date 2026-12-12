@@ -19,16 +19,16 @@ description: "systemd-socket-proxyd – Bidirectionally proxy local sockets to a
 <p> This utility&#8217;s behavior is similar to <code><a href="/docs/linux/man/1-socat/">socat</a></code>(1). The main differences for <code>systemd-socket-proxyd</code> are support for socket activation with &quot;Accept=no&quot; and an event-driven design that scales better with the number of connections.</p>
 <h2>Options</h2>
 <p>The following options are understood: </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Print a short help text and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Print a short version string and exit.</dd></dl>
-<p> <code>&#8211;connections-max=</code>, <code>-c</code></p>
+<p> <code>--connections-max=</code>, <code>-c</code></p>
 <dl>
 <dd>Sets the maximum number of simultaneous connections, defaults to 256. If the limit of concurrent connections is reached further connections will be refused.</dd></dl>
-<p> <code>&#8211;exit-idle-time=</code></p>
+<p> <code>--exit-idle-time=</code></p>
 <dl>
 <dd>Sets the time before exiting when there are no connections, defaults to <code>infinity</code>. Takes a unit-less value in seconds, or a time span value such as &quot;5min 20s&quot;.</dd></dl>
 <h2>Exit Status</h2>
@@ -71,7 +71,7 @@ server {
 <pre># systemctl enable --now proxy-to-nginx.socket
 $ curl <a rel="nofollow" href="http://localhost:80/">http://localhost:80/</a></pre>
 </dd></dl>
-<p> If nginx.service has <i>StopWhenUnneeded=</i> set, then passing <code>&#8211;exit-idle-time=</code> to <code>systemd-socket-proxyd</code> allows both services to stop during idle periods.</p>
+<p> If nginx.service has <i>StopWhenUnneeded=</i> set, then passing <code>--exit-idle-time=</code> to <code>systemd-socket-proxyd</code> allows both services to stop during idle periods.</p>
 <h3>Namespace Example</h3>
 <p>Similar as above, but runs the socket proxy and the main service in the same private namespace, assuming that nginx.service has <i>PrivateTmp=</i> and <i>PrivateNetwork=</i> set, too. </p>
 <p> <code>Example 5. proxy-to-nginx.socket</code> </p>

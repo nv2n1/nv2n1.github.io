@@ -5,6 +5,7 @@ name: "imapsync"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-imapsync/"
+description: "imapsync - Email IMAP tool for syncing, copying and migrating email mailboxes. The imapsync command synchronises mailboxes between two imap servers. More..."
 ---
 
 imapsync - Email IMAP tool for syncing, copying and migrating email mailboxes. 

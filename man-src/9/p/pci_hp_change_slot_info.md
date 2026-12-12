@@ -13,8 +13,7 @@ description: "pci_hp_change_slot_info – changes the slot's information structu
 <h2>Arguments</h2>
 <p><i>slot</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to the slot whose info has changed</dd></dl>
+<dd>pointer to the slot whose info has changed</dd></dl>
 <p> <i>info</i></p>
 <dl>
 <dd>pointer to the info copy into the slot&#8217;s info structure</dd></dl>

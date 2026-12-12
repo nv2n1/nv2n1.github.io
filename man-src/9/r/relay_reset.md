@@ -4,6 +4,7 @@ name: "relay_reset"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-relay_reset/"
+description: "relay_reset - reset the channel"
 ---
 
 relay_reset - reset the channel
@@ -15,7 +16,7 @@ relay_reset - reset the channel
 <h2>Arguments</h2>
 
 <i>chan</i>
-<dl><dd></dd><dd>the channel</dd></dl>
+<dl><dd>the channel</dd></dl>
 
 <h2>Description</h2>
 

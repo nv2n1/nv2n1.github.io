@@ -26,7 +26,7 @@ description: "include/antlr3basetreeadaptor.h –"
 <p> Definition of the ANTLR3 base tree adaptor. </p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_BASE_TREE_ADAPTOR_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_TREE_ADAPTOR</code>&quot;</p>
+<p>&nbsp;&nbsp;<code>ANTLR3_TREE_ADAPTOR</code>&quot;</p>
 <h3>typedef struct <code>ANTLR3_BASE_TREE_ADAPTOR_struct</code> * <code>pANTLR3_TREE_ADAPTOR</code></h3>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for ANTLR3C from the source code. </p>

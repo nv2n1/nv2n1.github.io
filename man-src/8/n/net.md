@@ -327,8 +327,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <h3>Groupmap</h3>
 <p>Manage the mappings between Windows group SIDs and UNIX groups. Common options include:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; unixgroup &#8211; Name of the UNIX group</dd></dl>
 <dl>
 <dd>&bull; ntgroup &#8211; Name of the Windows NT group (must be resolvable to a SID</dd></dl>
@@ -405,8 +404,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <p> <code>Examples:</code> </p>
 <p> Create a trust object on srv1.dom1.dom for the domain dom2</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>net rpc trust create \
  otherdomainsid=S-x-x-xx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxx \
@@ -418,8 +416,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 </dl>
 <p> Create a trust relationship between dom1 and dom2</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>net rpc trust create \
  otherserver=srv2.dom2.test \
@@ -442,8 +439,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <p> <code>Examples:</code> </p>
 <p> Delete a trust object on srv1.dom1.dom for the domain dom2</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>net rpc trust delete \
  otherdomainsid=S-x-x-xx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxx \
@@ -452,8 +448,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 </dl>
 <p> Delete a trust relationship between dom1 and dom2</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>net rpc trust delete \
  otherserver=srv2.dom2.test \
@@ -631,7 +626,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <dl>
 <dd>Check the specified database.</dd></dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> It reports about the finding of the following errors: </p>
 <p> Missing reverse mapping:</p>
 <dl>
@@ -803,8 +798,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <dd>This is a mechanism to check the existence or non-existence of certain keys or values specified in a precheck file before applying the import file. The import file will only be applied if the precheck succeeds. </dd>
 <p> The check-file follows the normal registry file syntax with the following semantics:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; &lt;value name&gt;=&lt;value&gt; checks whether the value exists and has the given value.</dd></dl>
 <dl>
 <dd>&bull; &lt;value name&gt;=- checks whether the value does not exist.</dd></dl>
@@ -848,7 +842,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <dl>
 <dd>Replace the registry database instead of modifying the input or overwrite an existing output database.</dd></dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h3>Eventlog</h3>
 <p>Starting with version 3.4.0 net can read, dump, import and export native win32 eventlog files (usually *.evt). evt files are used by the native Windows eventviewer tools. </p>
 <p> The import and export of evt files can only succeed when <i>eventlog list</i> is used in <i>smb.conf</i> file. See the <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) manpage for details. </p>
@@ -875,11 +869,10 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <dd>net dom unjoin &#8211; Unjoin a remote computer from a domain.</dd></dl>
 <dl>
 <dd>net dom renamecomputer &#8211; Renames a remote computer joined to a domain.</dd></dl>
-<h3>DOM JOIN<tt>&nbsp;<wbr>&nbsp;</tt>domain=DOMAIN ou=OU account=ACCOUNT password=PASSWORD reboot</h3>
+<h3>DOM JOIN<tt>&nbsp;&nbsp;</tt>domain=DOMAIN ou=OU account=ACCOUNT password=PASSWORD reboot</h3>
 <p>Joins a computer into a domain. This command supports the following additional parameters:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>DOMAIN</i> can be a NetBIOS domain name (also known as short domain name) or a DNS domain name for Active Directory Domains. As in Windows, it is also possible to control which Domain Controller to use. This can be achieved by appending the DC name using the \ separator character. Example: MYDOM\MYDC. The <i>DOMAIN</i> parameter cannot be NULL.</dd></dl>
 <dl>
 <dd>&bull; <i>OU</i> can be set to a RFC 1779 LDAP DN, like <i>ou=mymachines,cn=Users,dc=example,dc=com</i> in order to create the machine account in a non-default LDAP container. This optional parameter is only supported when joining Active Directory Domains.</dd></dl>
@@ -896,8 +889,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <h3>DOM UNJOIN account=ACCOUNT password=PASSWORD reboot</h3>
 <p>Unjoins a computer from a domain. This command supports the following additional parameters:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>ACCOUNT</i> defines a domain account that will be used to unjoin the machine from the domain. This domain account needs to have sufficient privileges to unjoin machines.</dd></dl>
 <dl>
 <dd>&bull; <i>PASSWORD</i> defines the password for the domain account defined with <i>ACCOUNT</i>.</dd></dl>
@@ -910,8 +902,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <h3>DOM RENAMECOMPUTER newname=NEWNAME account=ACCOUNT password=PASSWORD reboot</h3>
 <p>Renames a computer that is joined to a domain. This command supports the following additional parameters:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>NEWNAME</i> defines the new name of the machine in the domain.</dd></dl>
 <dl>
 <dd>&bull; <i>ACCOUNT</i> defines a domain account that will be used to rename the machine in the domain. This domain account needs to have sufficient privileges to rename machines.</dd></dl>
@@ -928,8 +919,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <h3>G_LOCK DO lockname timeout command</h3>
 <p>Execute a shell command under a global lock. This might be useful to define the order in which several shell commands will be executed. The locking information is stored in a file called g_lock.tdb. In setups with CTDB running, the locking information will be available on all cluster nodes.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>LOCKNAME</i> defines the name of the global lock.</dd></dl>
 <dl>
 <dd>&bull; <i>TIMEOUT</i> defines the timeout.</dd></dl>
@@ -945,8 +935,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <h3>TDB LOCKING key [DUMP]</h3>
 <p>List sharename, filename and number of share modes for a record from locking.tdb. With the optional DUMP options, dump the complete record.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>KEY</i> Key of the tdb record as hex string.</dd></dl>
 </dl>
 <h3>Help [Command]</h3>

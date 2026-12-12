@@ -5,6 +5,7 @@ name: "report-cli"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-report-cli/"
+description: "report-cli - Work with ABRT problem directories from command line."
 ---
 
 report-cli - Work with ABRT problem directories from command line. 
@@ -35,79 +36,66 @@ report-cli - Work with ABRT problem directories from command line.
 
  -L[PREFIX]
 <dl>
-<dt>
-</dt><dd> List possible events [which start with PREFIX]</dd></dl>
+<dd> List possible events [which start with PREFIX]</dd></dl>
  
 
  -e EVENT
 <dl>
-<dt>
-</dt><dd> Run EVENT on PROBLEM_DIR</dd></dl>
+<dd> Run EVENT on PROBLEM_DIR</dd></dl>
  
 
  -a, --analyze
 <dl>
-<dt>
-</dt><dd> Run analyze event(s) on PROBLEM_DIR</dd></dl>
+<dd> Run analyze event(s) on PROBLEM_DIR</dd></dl>
  
 
  -c, --collect
 <dl>
-<dt>
-</dt><dd> Run collect event(s) on PROBLEM_DIR</dd></dl>
+<dd> Run collect event(s) on PROBLEM_DIR</dd></dl>
  
 
  -r, --report
 <dl>
-<dt>
-</dt><dd> Analyze, collect and report problem data in PROBLEM_DIR</dd></dl>
+<dd> Analyze, collect and report problem data in PROBLEM_DIR</dd></dl>
  
 
  -d, --delete
 <dl>
-<dt>
-</dt><dd> Remove PROBLEM_DIR after reporting</dd></dl>
+<dd> Remove PROBLEM_DIR after reporting</dd></dl>
  
 
  -y, --always
 <dl>
-<dt>
-</dt><dd> Noninteractive: don't ask questions, assume positive answer to all of them</dd></dl>
+<dd> Noninteractive: don't ask questions, assume positive answer to all of them</dd></dl>
  
 
  -o, --report-only
 <dl>
-<dt>
-</dt><dd> With -r: do not run analyzers, run only reporters</dd></dl>
+<dd> With -r: do not run analyzers, run only reporters</dd></dl>
  
 
  -v, --verbose
 <dl>
-<dt>
-</dt><dd> Be verbose</dd></dl>
+<dd> Be verbose</dd></dl>
  
 
  -s
 <dl>
-<dt>
-</dt><dd> Log to syslog</dd></dl>
+<dd> Log to syslog</dd></dl>
  
 
  -p
 <dl>
-<dt>
-</dt><dd> Add program names to log</dd></dl>
+<dd> Add program names to log</dd></dl>
  
 
  -V, --version
 <dl>
-<dt>
-</dt><dd> Display version and exit</dd></dl>
+<dd> Display version and exit</dd></dl>
 
 <h2>AUTHORS</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

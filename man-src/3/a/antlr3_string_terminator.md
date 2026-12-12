@@ -45,6 +45,6 @@ description: "include/antlr3lexer.h –"
 <p>Referenced by matchs().</p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_LEXER_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_LEXER</code>&quot;</p>
+<p>&nbsp;&nbsp;<code>ANTLR3_LEXER</code>&quot;</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for ANTLR3C from the source code.</p>

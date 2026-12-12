@@ -13,8 +13,7 @@ description: "vm_iomap_memory – remap memory to userspace"
 <h2>Arguments</h2>
 <p><i>vma</i></p>
 <dl>
-<dd>
-</dd><dd>user vma to map to</dd></dl>
+<dd>user vma to map to</dd></dl>
 <p> <i>start</i></p>
 <dl>
 <dd>start of area</dd></dl>

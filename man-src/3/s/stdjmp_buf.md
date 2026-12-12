@@ -4,6 +4,7 @@ name: "stdjmp_buf"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdjmp_buf/"
+description: "std::jmp_buf - std::jmp_buf"
 ---
 
 std::jmp_buf - std::jmp_buf
@@ -16,7 +17,7 @@ The std::jmp_buf type is an array type suitable for storing information to resto
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;saves the context 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;saves the context 
 setjmp <i>(function macro)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;jumps to specified location 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;jumps to specified location 
 longjmp <i>(function)</i> 

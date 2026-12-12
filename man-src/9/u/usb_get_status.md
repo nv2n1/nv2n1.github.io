@@ -13,8 +13,7 @@ description: "usb_get_status – issues a GET_STATUS call"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the device whose status is being checked</dd></dl>
+<dd>the device whose status is being checked</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>USB_RECIP_*; for device, interface, or endpoint</dd></dl>

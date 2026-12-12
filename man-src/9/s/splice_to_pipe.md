@@ -10,12 +10,11 @@ description: "splice_to_pipe – fill passed data into a pipe"
 <p>splice_to_pipe &#8211; fill passed data into a pipe</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ssize_t splice_to_pipe(struct pipe_inode_info&nbsp;<wbr>*&nbsp;<wbr></code><i>pipe</i><code>, struct splice_pipe_desc&nbsp;<wbr>*&nbsp;<wbr></code><i>spd</i><code>);</code></dt></dl>
+<dt> <code>ssize_t splice_to_pipe(struct pipe_inode_info&nbsp;*&nbsp;</code><i>pipe</i><code>, struct splice_pipe_desc&nbsp;*&nbsp;</code><i>spd</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>pipe</i></p>
 <dl>
-<dd>
-</dd><dd>pipe to fill</dd></dl>
+<dd>pipe to fill</dd></dl>
 <p> <i>spd</i></p>
 <dl>
 <dd>data to fill</dd></dl>

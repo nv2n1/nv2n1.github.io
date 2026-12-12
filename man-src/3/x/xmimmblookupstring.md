@@ -34,8 +34,7 @@ description: "XmImMbLookupString — An input manager function that retrieves a 
 <dt><i>status_return</i></dt>
 <dd>Specifies the status values returned by the function. These status values are the same as those for the <code>XmbLookupString</code> function. The possible status values are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XBufferOverflow</code></dt>
 <dd>The size of the buffer was insufficient to handle the returned string. The contents of <i>buffer_return</i> and <i>keysym_return</i> are not modified. The required buffer size is returned as a value of the function. The client should repeat the call with a larger buffer size to receive the string.</dd>
 <dt><code>XLookupNone</code></dt>

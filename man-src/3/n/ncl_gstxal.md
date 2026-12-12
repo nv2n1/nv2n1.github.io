@@ -4,6 +4,7 @@ name: "ncl_gstxal"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gstxal/"
+description: "GSTXAL (Set text alignment) - sets the text alignment."
 ---
 
 GSTXAL (Set text alignment) - sets the text alignment.
@@ -13,7 +14,7 @@ GSTXAL (Set text alignment) - sets the text alignment.
  void gset_text_align(const Gtext_align *text_align);
 <h2>Description</h2><dl COMPACT><dt>TXALH
 </dt><dd>(Integer, Input) - Determines the horizontal alignment of the text to be drawn. Options are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>0
+</dd><dl COMPACT><dl COMPACT><dt>0
 </dt><dd>Normal (default)
 </dd><dt>1
 </dt><dd>Left
@@ -22,7 +23,7 @@ GSTXAL (Set text alignment) - sets the text alignment.
 </dd><dt>3
 </dt><dd>Right</dd></dl></dl><dt>TXALV
 </dt><dd>(Integer, Input) - Determines the vertical alignment of the text to be drawn. Options are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>0
+</dd><dl COMPACT><dl COMPACT><dt>0
 </dt><dd>Normal (default)
 </dd><dt>1
 </dt><dd>Top

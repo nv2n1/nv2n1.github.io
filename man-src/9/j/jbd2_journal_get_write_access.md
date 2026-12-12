@@ -13,8 +13,7 @@ description: "jbd2_journal_get_write_access – notify intent to modify a buffer
 <h2>Arguments</h2>
 <p><i>handle</i></p>
 <dl>
-<dd>
-</dd><dd>transaction to add buffer modifications to</dd></dl>
+<dd>transaction to add buffer modifications to</dd></dl>
 <p> <i>bh</i></p>
 <dl>
 <dd>bh to be used for metadata writes</dd></dl>

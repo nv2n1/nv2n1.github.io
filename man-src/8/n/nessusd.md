@@ -14,25 +14,25 @@ description: "nessusd – The server part of the Nessus Security Scanner"
 <p>The <code>Nessus Security Scanner</code> is a security auditing tool made up of two parts: a server, and a client. The server, <code>nessusd</code> is in charge of the attacks, while the client <code>nessus</code> interfaces with the user. <code>nessusd</code> inspect the remote hosts and attempts to list all the vulnerabilities and common misconfigurations that affects them. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-c </code><i>&lt;config-file&gt;</i><code>, &#8211;config-file=</code><i>&lt;config-file&gt;</i></dt>
+<dt><code>-c </code><i>&lt;config-file&gt;</i><code>, --config-file=</code><i>&lt;config-file&gt;</i></dt>
 <dd>Use the alternate configuration file instead of <i>/etc/nessus/nessusd.conf</i> </dd>
-<dt><code>-a </code><i>&lt;address&gt;</i><code>, &#8211;listen=</code><i>&lt;address&gt;</i></dt>
+<dt><code>-a </code><i>&lt;address&gt;</i><code>, --listen=</code><i>&lt;address&gt;</i></dt>
 <dd>Tell the server to only listen to connections on the address <i>&lt;address&gt;</i> which is an IP, not a machine name. For instance, &quot;nessusd -a 192.168.1.1&quot; will make <code>nessusd</code> only listen to requests going to <i>192.168.1.1</i> This option is useful if you are running nessusd on a gateway and if you don&#8217;t want people on the outside to connect to your <code>nessusd</code>. </dd>
-<dt><code>-S </code><i>&lt;ip[,ip2,&#8230;]&gt;</i><code>, &#8211;src-ip=</code><i>&lt;ip[,ip2,&#8230;]&gt;</i></dt>
+<dt><code>-S </code><i>&lt;ip[,ip2,&#8230;]&gt;</i><code>, --src-ip=</code><i>&lt;ip[,ip2,&#8230;]&gt;</i></dt>
 <dd>Force the source IP of the connections established by Nessus to <i>&lt;ip&gt;</i> . Note that you can not set arbitrary addresses here, as most Nessus checks need to fully establish a connection to the remote host. This option is only useful if you have a multi-homed machine with multiple public IP addresses that you would like to use instead of the default one. Example : <code>nessusd -S 192.168.1.1,192.168.1.2,192.168.1.3,192.168.1.4</code> will make <code>nessusd</code> establish connections with a source IP of one among those listed above. For this setup to work, the host running nessusd should have multiple NICs with these IP addresses set. </dd>
-<dt><code>-p </code><i>&lt;port-number&gt;</i><code>, &#8211;port=</code><i>&lt;port-number&gt;</i></dt>
+<dt><code>-p </code><i>&lt;port-number&gt;</i><code>, --port=</code><i>&lt;port-number&gt;</i></dt>
 <dd>Tell the server to listen on connection on the port &lt;port-number&gt; rather than listening on port 1241 (default). </dd>
-<dt><code>-D, &#8211;background</code></dt>
+<dt><code>-D, --background</code></dt>
 <dd>Make the server run in background (daemon mode) </dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd>Prevent the server from printing the loading status of the plugins at startup </dd>
-<dt><code>-d, &#8211;dump-cfg</code></dt>
+<dt><code>-d, --dump-cfg</code></dt>
 <dd>Make the server dumps its compilation options </dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd>Writes the version number and exits </dd>
-<dt><code>-R, &#8211;recompile</code></dt>
+<dt><code>-R, --recompile</code></dt>
 <dd>Compiles every .nasl plugin as a binary file and exits. </dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show a summary of the commands </dd>
 </dl>
 <h2>The Configuration File</h2>
@@ -98,7 +98,7 @@ description: "nessusd – The server part of the Nessus Security Scanner"
 </dl>
 <h2>The Rule Set Format</h2>
 <p>A rule has always the same format which is:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>keyword IP/mask</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>keyword IP/mask</p>
 <p> <i>Keyword </i> is one of <i>reject </i> , <i>accept</i> or <i>default</i> </p>
 <p> In addition to this, the IP address may be preceded by an exclamation mark (!) which means: &#8220;not&#8221; There are three sources of rules: </p>
 <dl>
@@ -137,13 +137,13 @@ description: "nessusd – The server part of the Nessus Security Scanner"
 <p> A very rough estimate is that a full scan for UDP, TCP and RPC as well as all NASL scripts may result in 8 to 32 MB wrth of traffic per scanned host. Reducing the amount of tested part and such will reduce the amout of data to be transfered significantly. </p>
 </dl>
 <h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-nessus/">nessus</a></code>(1),&nbsp;<wbr><code><a href="/docs/linux/man/8-nessus-adduser/">nessus-adduser</a></code>(8),&nbsp;<wbr><code><a href="/docs/linux/man/8-nessus-rmuser/">nessus-rmuser</a></code>(8),&nbsp;<wbr><code><a href="/docs/linux/man/8-nessus-mkcert/">nessus-mkcert</a></code>(8) </p>
+<p><code><a href="/docs/linux/man/1-nessus/">nessus</a></code>(1),&nbsp;<code><a href="/docs/linux/man/8-nessus-adduser/">nessus-adduser</a></code>(8),&nbsp;<code><a href="/docs/linux/man/8-nessus-rmuser/">nessus-rmuser</a></code>(8),&nbsp;<code><a href="/docs/linux/man/8-nessus-mkcert/">nessus-mkcert</a></code>(8) </p>
 <h2>More Information About The Nessus Project</h2>
 <p>The canonical places where you will find more information about the Nessus project are: </p>
 <dl>
 <dd><a rel="nofollow" href="http://www.nessus.org/">http://www.nessus.org/</a> (Official site)<br/>
  <a rel="nofollow" href="http://cvs.nessus.org/">http://cvs.nessus.org/</a> (Developers site)<br/>
  <a rel="nofollow" href="http://list.nessus.org/">http://list.nessus.org/</a> (Mailing lists)</dd></dl>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></p>
 <h2>Authors</h2>
 <p>nessusd was written by Renaud Deraison &lt;deraison [at] cvs.nessus.org&gt;</p>

@@ -16,13 +16,13 @@ description: "freight-add – add a package to Freight"
 <p> The package files are organized in the Freight library so <code><a href="/docs/linux/man/1-freight-cache/">freight-cache</a></code>(1) has an easy time of creating package repositories for each <i>manager</i>/<i>distro</i>[/<i>component</i>] later.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c</code> <i>conf</i>, <code>&#8211;conf=</code><i>conf</i></dt>
+<dt><code>-c</code> <i>conf</i>, <code>--conf=</code><i>conf</i></dt>
 <dd> Use an alternate configuration file.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Verbose mode.</dd>
-<dt><code>-e</code>, <code>&#8211;add-error</code></dt>
+<dt><code>-e</code>, <code>--add-error</code></dt>
 <dd> Raises an error if the package to add is already registered.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show a help message.</dd></dl>
 <h2>FILES</h2>
 <dl>

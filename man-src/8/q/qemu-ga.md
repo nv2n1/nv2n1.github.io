@@ -32,22 +32,22 @@ description: "qemu-ga – QEMU Guest Agent"
 <p> qemu-ga will read a system configuration file on startup (located at <i>/etc/qemu/qemu-ga.conf</i> by default), then parse remaining configuration options on the command line. For the same key, the last option wins, but the lists accumulate (see below for configuration file format).</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-m, &#8211;method=</code><i>method</i></dt>
+<dt><code>-m, --method=</code><i>method</i></dt>
 <dd>
 <pre> Transport method: one of B&lt;unix-listen&gt;, B&lt;virtio-serial&gt;, or
  B&lt;isa-serial&gt; (B&lt;virtio-serial&gt; is the default).</pre>
-</dd><dt><code>-p, &#8211;path=</code><i>path</i></dt>
+</dd><dt><code>-p, --path=</code><i>path</i></dt>
 <dd>
 <pre> Device/socket path (the default for virtio-serial is
  B&lt;/dev/virtio-ports/org.qemu.guest_agent.0&gt;,
  the default for isa-serial is B&lt;/dev/ttyS0&gt;)</pre>
-</dd><dt><code>-l, &#8211;logfile=</code><i>path</i></dt>
+</dd><dt><code>-l, --logfile=</code><i>path</i></dt>
 <dd>
 <pre> Set log file path (default is stderr).</pre>
-</dd><dt><code>-f, &#8211;pidfile=</code><i>path</i></dt>
+</dd><dt><code>-f, --pidfile=</code><i>path</i></dt>
 <dd>
 <pre> Specify pid file (default is B&lt;/var/run/qemu-ga.pid&gt;).</pre>
-</dd><dt><code>-F, &#8211;fsfreeze-hook=</code><i>path</i></dt>
+</dd><dt><code>-F, --fsfreeze-hook=</code><i>path</i></dt>
 <dd>
 <pre> Enable fsfreeze hook. Accepts an optional argument that specifies
  script to run on freeze/thaw. Script will be called with
@@ -55,28 +55,28 @@ description: "qemu-ga – QEMU Guest Agent"
  B&lt;/etc/qemu/fsfreeze-hook&gt;). If using -F with an argument, do
  not follow -F with a space (for example:
  B&lt;-F/var/run/fsfreezehook.sh&gt;).</pre>
-</dd><dt><code>-t, &#8211;statedir=</code><i>path</i></dt>
+</dd><dt><code>-t, --statedir=</code><i>path</i></dt>
 <dd>
 <pre> Specify the directory to store state information (absolute paths only,
  default is B&lt;/var/run&gt;).</pre>
-</dd><dt><code>-v, &#8211;verbose</code></dt>
+</dd><dt><code>-v, --verbose</code></dt>
 <dd>
 <pre> Log extra debugging information.</pre>
-</dd><dt><code>-V, &#8211;version</code></dt>
+</dd><dt><code>-V, --version</code></dt>
 <dd>
 <pre> Print version information and exit.</pre>
-</dd><dt><code>-d, &#8211;daemon</code></dt>
+</dd><dt><code>-d, --daemon</code></dt>
 <dd>
 <pre> Daemonize after startup (detach from terminal).</pre>
-</dd><dt><code>-b, &#8211;blacklist=</code><i>list</i></dt>
+</dd><dt><code>-b, --blacklist=</code><i>list</i></dt>
 <dd>
 <pre> Comma-separated list of RPCs to disable (no spaces, B&lt;?&gt; to list
  available RPCs).</pre>
-</dd><dt><code>-D, &#8211;dump-conf</code></dt>
+</dd><dt><code>-D, --dump-conf</code></dt>
 <dd>
 <pre> Dump the configuration in a format compatible with F&lt;qemu-ga.conf&gt;
  and exit.</pre>
-</dd><dt><code>-h, &#8211;help</code></dt>
+</dd><dt><code>-h, --help</code></dt>
 <dd>
 <pre> Display this help and exit.</pre>
 </dd></dl>
@@ -93,23 +93,15 @@ description: "qemu-ga – QEMU Guest Agent"
 <p>The list of keys follows the command line options:</p>
 <dl>
 <dt><code>daemon= boolean</code></dt>
-<dd>
-</dd><dt><code>method= string</code></dt>
-<dd>
-</dd><dt><code>path= string</code></dt>
-<dd>
-</dd><dt><code>logfile= string</code></dt>
-<dd>
-</dd><dt><code>pidfile= string</code></dt>
-<dd>
-</dd><dt><code>fsfreeze-hook= string</code></dt>
-<dd>
-</dd><dt><code>statedir= string</code></dt>
-<dd>
-</dd><dt><code>verbose= boolean</code></dt>
-<dd>
-</dd><dt><code>blacklist= string list</code></dt>
-<dd></dd></dl>
+<dt><code>method= string</code></dt>
+<dt><code>path= string</code></dt>
+<dt><code>logfile= string</code></dt>
+<dt><code>pidfile= string</code></dt>
+<dt><code>fsfreeze-hook= string</code></dt>
+<dt><code>statedir= string</code></dt>
+<dt><code>verbose= boolean</code></dt>
+<dt><code>blacklist= string list</code></dt>
+</dl>
 <h2>See Also</h2>
 <p><i><a href="/docs/linux/man/1-qemu/">qemu</a></i>(1)</p>
 <h2>Author</h2>

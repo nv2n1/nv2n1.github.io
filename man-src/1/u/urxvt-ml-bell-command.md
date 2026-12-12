@@ -5,6 +5,7 @@ name: "urxvt-ml-bell-command"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt-ml-bell-command/"
+description: "bell-command - execute a command when the bell rings"
 ---
 
 bell-command - execute a command when the bell rings 

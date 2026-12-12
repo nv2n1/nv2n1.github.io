@@ -4,6 +4,7 @@ name: "ncl_ftitle"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ftitle/"
+description: "FTITLE - Used for unscrolled movie or video titles. It reads, from standard input, the information necessary to define the desired title frames, and then..."
 ---
 
 FTITLE - Used for unscrolled movie or video titles. It reads, from standard input, the information necessary to define the desired title frames, and then calls STITLE to create those frames. 
@@ -14,7 +15,7 @@ FTITLE - Used for unscrolled movie or video titles. It reads, from standard inpu
  void c_ftitle (int mtst)
 <h2>Description</h2><dl COMPACT><dt>MTST
 </dt><dd>(an input expression of type INTEGER) is a switch indicating whether this is a &quot;real&quot; run or a &quot;practice&quot; run:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>0
+</dd><dl COMPACT><dl COMPACT><dt>0
 </dt><dd>means &quot;real run&quot;.
 </dd><dt>1
 </dt><dd>means &quot;practice run&quot;.</dd></dl></dl><dd>During real runs, each title frame is repeated as many times as necessary to display it for a user-specified time period (at 'NFS' frames per second). Blank frames are placed before the first title frame ('TM1' seconds worth of them), between consecutive title frames ('TM2' seconds worth of them), and after the last title frame ('TM2' + 'TM3' seconds worth of them). Blank frames are to allow for splicing. 

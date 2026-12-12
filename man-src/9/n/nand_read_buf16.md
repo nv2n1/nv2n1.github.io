@@ -13,8 +13,7 @@ description: "nand_read_buf16 – [DEFAULT] read chip data into buffer"
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>buf</i></p>
 <dl>
 <dd>buffer to store date</dd></dl>

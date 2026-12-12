@@ -8,13 +8,12 @@ description: "ntp_mon – Monitoring Options"
 ---
 
 <p>ntp_mon &#8211; Monitoring Options</p>
-<h2>&nbsp;<wbr></h2>
+<h2>&nbsp;</h2>
 <h2>Introduction</h2>
 <p>The <code>ntpd</code> includes a comprehensive monitoring facility which collects statistical data of various types and writes the data to files associated with each type at defined events or intervals. The files associated with a particular type are collectively called the generation file set for that type. The files in the file set are the members of that set. </p>
 <p> File sets have names specific to the type and generation epoch. The names are constructed from three concatenated elements <i></i><code>prefix</code><i></i>, <i></i><code>filename</code><i></i> and <i></i><code>suffix</code><i></i>: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i></i><code>prefix</code><i></i></dt>
 <dd>The directory path specified in the <code>statsdir</code> command.</dd>
 <dt><i></i><code>name</code><i></i></dt>
@@ -25,13 +24,10 @@ description: "ntp_mon – Monitoring Options"
 <p> Statistics files can be managed using scripts, examples of which are in the <code>46/scripts</code> directory. Using these or similar scripts and Unix <code>cron</code> jobs, the files can be automatically summarized and archived for retrospective analysis.</p>
 <h2>Monitoring Commands</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>filegen </code><i>name</i><code> file </code><i>filename</i><code> [type </code><i>type</i><code>] [link | nolink] [enable | disable]</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i></i><code>name</code><i></i></dt>
 <dd>Specifies the file set type from the list in the next section.</dd>
 <dt><code>file </code><i>filename</i></dt>
@@ -39,8 +35,7 @@ description: "ntp_mon – Monitoring Options"
 <dt><code>type </code><i>typename</i></dt>
 <dd>Specifies the file set interval. The following intervals are supported with default <code>day</code>: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>none</code></dt>
 <dd>The file set is actually a single plain file.</dd>
 <dt><code>pid</code></dt>
@@ -66,8 +61,7 @@ description: "ntp_mon – Monitoring Options"
 </dl>
 <h2>File Set Types</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>clockstats</code></dt>
 <dd>Record reference clock statistics. Each update received from a reference clock driver appends one line to the <code>clockstats</code> file set: <code>49213 525.624 127.127.4.1 93 226 00:08:29.606 D</code> </dd>
 <table BORDER WIDTH=100%>

@@ -13,8 +13,7 @@ description: "ata_port_alloc – allocate and initialize basic ATA port resource
 <h2>Arguments</h2>
 <p><i>host</i></p>
 <dl>
-<dd>
-</dd><dd>ATA host this allocated port belongs to</dd></dl>
+<dd>ATA host this allocated port belongs to</dd></dl>
 <h2>Description</h2>
 <p>Allocate and initialize basic ATA port resources.</p>
 <h2>Return</h2>

@@ -4,6 +4,7 @@ name: "stdstudent_t_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstudent_t_distributionoperator/"
+description: "std::student_t_distribution<RealType>::operator() - std::student_t_distribution<RealType>::operator()"
 ---
 
 std::student_t_distribution&lt;RealType&gt;::operator() - std::student_t_distribution&lt;RealType&gt;::operator()

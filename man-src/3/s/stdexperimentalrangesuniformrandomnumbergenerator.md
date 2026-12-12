@@ -4,6 +4,7 @@ name: "stdexperimentalrangesuniformrandomnumbergenerator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesuniformrandomnumbergenerator/"
+description: "std::experimental::ranges::UniformRandomNumberGenerator - std::experimental::ranges::UniformRandomNumberGenerator"
 ---
 
 std::experimental::ranges::UniformRandomNumberGenerator - std::experimental::ranges::UniformRandomNumberGenerator

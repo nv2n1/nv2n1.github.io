@@ -14,18 +14,12 @@ description: "memcached_stat_get_value – libmemcached Documentation"
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
 <dt><code>memcached_stat_st</code></dt>
-<dd>
-</dd><dt><code>memcached_return_t (*memcached_stat_fn)(memcached_server_instance_st</code><i>&nbsp;<wbr>server</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, const char<i>&nbsp;<wbr>*value</i>, size_t<i>&nbsp;<wbr>value_length</i>, void<i>&nbsp;<wbr>*context</i>)</dt>
-<dd>
-</dd><dt><i>memcached_stat_st</i> *memcached_stat(memcached_st<i>&nbsp;<wbr>*ptr</i>, char<i>&nbsp;<wbr>*args</i>, memcached_return_t<i>&nbsp;<wbr>*error</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_stat_servername(</code><i>memcached_stat_st</i><i>&nbsp;<wbr>*stat</i>, char<i>&nbsp;<wbr>*args</i>, const char<i>&nbsp;<wbr>*hostname</i>, in_port_t<i>&nbsp;<wbr>port</i>)</dt>
-<dd>
-</dd><dt><code>char * memcached_stat_get_value(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, <i>memcached_stat_st</i><i>&nbsp;<wbr>*stat</i>, const char<i>&nbsp;<wbr>*key</i>, memcached_return_t<i>&nbsp;<wbr>*error</i>)</dt>
-<dd>
-</dd><dt><code>char ** memcached_stat_get_keys(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, <i>memcached_stat_st</i><i>&nbsp;<wbr>*stat</i>, memcached_return_t<i>&nbsp;<wbr>*error</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_stat_execute(memcached_st</code><i>&nbsp;<wbr>*memc</i>, const char<i>&nbsp;<wbr>*args</i>, <i>memcached_stat_fn</i><i>&nbsp;<wbr>func</i>, void<i>&nbsp;<wbr>*context</i>)</dt>
+<dt><code>memcached_return_t (*memcached_stat_fn)(memcached_server_instance_st</code><i>&nbsp;server</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, const char<i>&nbsp;*value</i>, size_t<i>&nbsp;value_length</i>, void<i>&nbsp;*context</i>)</dt>
+<dt><i>memcached_stat_st</i> *memcached_stat(memcached_st<i>&nbsp;*ptr</i>, char<i>&nbsp;*args</i>, memcached_return_t<i>&nbsp;*error</i>)</dt>
+<dt><code>memcached_return_t memcached_stat_servername(</code><i>memcached_stat_st</i><i>&nbsp;*stat</i>, char<i>&nbsp;*args</i>, const char<i>&nbsp;*hostname</i>, in_port_t<i>&nbsp;port</i>)</dt>
+<dt><code>char * memcached_stat_get_value(memcached_st</code><i>&nbsp;*ptr</i>, <i>memcached_stat_st</i><i>&nbsp;*stat</i>, const char<i>&nbsp;*key</i>, memcached_return_t<i>&nbsp;*error</i>)</dt>
+<dt><code>char ** memcached_stat_get_keys(memcached_st</code><i>&nbsp;*ptr</i>, <i>memcached_stat_st</i><i>&nbsp;*stat</i>, memcached_return_t<i>&nbsp;*error</i>)</dt>
+<dt><code>memcached_return_t memcached_stat_execute(memcached_st</code><i>&nbsp;*memc</i>, const char<i>&nbsp;*args</i>, <i>memcached_stat_fn</i><i>&nbsp;func</i>, void<i>&nbsp;*context</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

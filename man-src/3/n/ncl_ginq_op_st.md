@@ -16,8 +16,7 @@ description: "ginq_op_st (Inquire operating state value) – returns the operati
 <dt>op_st</dt>
 <dd>(Output) &#8211; Returns the GKS operating state:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GST_GKCL</dt>
 <dd>GKS is closed</dd>
 <dt>GST_GKOP</dt>

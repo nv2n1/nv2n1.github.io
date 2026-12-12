@@ -81,7 +81,7 @@ description: "ANTLR3_COMMON_TOKEN_struct –"
  } <code>tokText</code> </p>
 <p> <code>pANTLR3_STRING</code>(* <code>toString</code> )(struct <code>ANTLR3_COMMON_TOKEN_struct</code> *token)<br/>
  <i>Pointer to a function that returns this token as a text representation that can be printed with embedded control codes such as </i> </p>
-<p>&nbsp;<wbr>replaced with the printable sequence&nbsp;<wbr>&#8216;\n&#8217;&nbsp;<wbr>This also yields a string structure that can be used more easily than the pointer to the input stream in certain situations.&nbsp;<wbr>&quot;<br/>
+<p>&nbsp;replaced with the printable sequence&nbsp;&#8216;\n&#8217;&nbsp;This also yields a string structure that can be used more easily than the pointer to the input stream in certain situations.&nbsp;&quot;<br/>
  <code>ANTLR3_UINT32</code> <code>type</code><br/>
  <i>The actual type of this token. </i><br/>
  <code>ANTLR3_UINT32</code> <code>user1</code><br/>
@@ -94,8 +94,7 @@ description: "ANTLR3_COMMON_TOKEN_struct –"
 <p> The definition of an ANTLR3 common token structure, which all implementations of a token stream should provide, installing any further structures in the custom pointer element of this structure. </p>
 <p> <code>Remarks:</code></p>
 <dl>
-<dt>
-</dt><dd> Token streams are in essence provided by lexers or other programs that serve as lexers.</dd></dl>
+<dd> Token streams are in essence provided by lexers or other programs that serve as lexers.</dd></dl>
 <h2>Field Documentation</h2>
 <h3><code>ANTLR3_UINT32</code> <code>ANTLR3_COMMON_TOKEN_struct::channel</code></h3>
 <p> The virtual channel that this token exists in. </p>
@@ -195,11 +194,11 @@ description: "ANTLR3_COMMON_TOKEN_struct –"
 <p> Affects the union structure tokText below (uses 32 bit so alignment is always good) </p>
 <p> Referenced by antlr3CommonTreeNodeStreamNew(), antlr3SetTokenAPI(), createToken(), createTokenFromToken(), emit(), getText(), setText(), and setText8().</p>
 <h3>union { &#8230; }</h3>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> <code>ANTLR3_COMMON_TOKEN_struct::tokText</code>&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> <code>ANTLR3_COMMON_TOKEN_struct::tokText</code>&quot;</p>
 <p> Referenced by antlr3CommonTreeNodeStreamNew(), createToken(), createTokenFromToken(), emit(), getText(), setText(), and setText8().</p>
 <h3><code>pANTLR3_STRING</code>(* <code>ANTLR3_COMMON_TOKEN_struct::toString</code>)(struct <code>ANTLR3_COMMON_TOKEN_struct</code> *token)</h3>
 <p> Pointer to a function that returns this token as a text representation that can be printed with embedded control codes such as </p>
-<p>&nbsp;<wbr>replaced with the printable sequence&nbsp;<wbr>&#8216;\n&#8217;&nbsp;<wbr>This also yields a string structure that can be used more easily than the pointer to the input stream in certain situations.&nbsp;<wbr> </p>
+<p>&nbsp;replaced with the printable sequence&nbsp;&#8216;\n&#8217;&nbsp;This also yields a string structure that can be used more easily than the pointer to the input stream in certain situations.&nbsp; </p>
 <p> Referenced by antlr3SetTokenAPI(), createTokenFromToken(), and displayRecognitionError().</p>
 <h3><code>ANTLR3_UINT32</code> <code>ANTLR3_COMMON_TOKEN_struct::type</code></h3>
 <p> The actual type of this token. </p>

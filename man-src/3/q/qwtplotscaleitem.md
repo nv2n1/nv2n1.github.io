@@ -55,7 +55,7 @@ description: "QwtPlotScaleItem –"
 scaleItem-&gt;setFont(plot-&gt;axisWidget(QwtPlot::yLeft)-&gt;font());
 scaleItem-&gt;attach(plot);
 plot-&gt;enableAxis(QwtPlot::yLeft, false);</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <h2>Constructor &amp; Destructor Documentation</h2>
 <h3>QwtPlotScaleItem::QwtPlotScaleItem (<code>QwtScaleDraw::Alignment</code>alignment = <code>QwtScaleDraw::BottomScale</code>, const doublepos = 0.0) [explicit]</h3>
 <p>Constructor for scale item at the position pos. </p>

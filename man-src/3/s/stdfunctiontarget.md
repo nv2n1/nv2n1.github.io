@@ -4,6 +4,7 @@ name: "stdfunctiontarget"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfunctiontarget/"
+description: "std::function<R(Args...)>::target - std::function<R(Args...)>::target"
 ---
 
 std::function&lt;R(Args...)&gt;::target - std::function&lt;R(Args...)&gt;::target
@@ -62,12 +63,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;test function: it is plus 
-&nbsp;<wbr>&nbsp;test function: it is minus 
-&nbsp;<wbr>&nbsp;test function: it is the function f 
-&nbsp;<wbr>&nbsp;test function: it is the function g
+&nbsp;&nbsp;test function: it is plus 
+&nbsp;&nbsp;test function: it is minus 
+&nbsp;&nbsp;test function: it is the function f 
+&nbsp;&nbsp;test function: it is the function g
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains the typeid of the stored target 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains the typeid of the stored target 
 target_type <i>(public member function)</i> 

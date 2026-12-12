@@ -38,7 +38,7 @@ description: "gnutls_ocsp_resp_get_single – API function"
 <dd> revocation reason, a <code>gnutls_x509_crl_reason_t</code> enum.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This function will return the certificate information of the<br/>
-&nbsp;<wbr><i>indx</i>&nbsp;<wbr>&#8216;ed response in the Basic OCSP Response&nbsp;<wbr>&nbsp;<wbr><i>resp</i>&nbsp;<wbr>.&nbsp;<wbr>&nbsp;<wbr>The information returned corresponds to the OCSP SingleResponse structure except the final singleExtensions. </p>
+&nbsp;<i>indx</i>&nbsp;&#8216;ed response in the Basic OCSP Response&nbsp;&nbsp;<i>resp</i>&nbsp;.&nbsp;&nbsp;The information returned corresponds to the OCSP SingleResponse structure except the final singleExtensions. </p>
 <p> Each of the pointers to output variables may be NULL to indicate that the caller is not interested in that value.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise a negative error code is returned. If you have reached the last CertID available <code>GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE</code> will be returned.</p>

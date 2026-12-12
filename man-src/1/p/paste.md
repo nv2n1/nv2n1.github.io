@@ -10,21 +10,21 @@ description: "paste – merge lines of files"
 
 <p> paste &#8211; merge lines of files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>paste</code> [<i>,OPTION/</i>]&#8230; [<i>,FILE/</i>]&#8230;</p>
+<p> <code>paste</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Write lines consisting of the sequentially corresponding lines from each FILE, separated by TABs, to standard output. </p>
 <p> With no FILE, or when FILE is -, read standard input. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-d</code>, <code>&#8211;delimiters</code>=<i>,LIST/</i></dt>
+<dt><code>-d</code>, <code>--delimiters</code>=<i>LIST</i></dt>
 <dd> reuse characters from LIST instead of TABs</dd>
-<dt><code>-s</code>, <code>&#8211;serial</code></dt>
+<dt><code>-s</code>, <code>--serial</code></dt>
 <dd> paste one file at a time instead of in parallel</dd>
-<dt><code>-z</code>, <code>&#8211;zero-terminated</code></dt>
+<dt><code>-z</code>, <code>--zero-terminated</code></dt>
 <dd> line delimiter is NUL, not newline</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by David M. Ihnat and David MacKenzie.</p>

@@ -5,6 +5,7 @@ name: "podviewer"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-podviewer/"
+description: "podviewer - a Gtk2-Perl POD Reading Program"
 ---
 
 podviewer - a Gtk2-Perl POD Reading Program 

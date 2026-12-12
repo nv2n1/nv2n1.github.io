@@ -13,8 +13,7 @@ description: "scsi_host_alloc – register a scsi host adapter instance."
 <h2>Arguments</h2>
 <p><i>sht</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to scsi host template</dd></dl>
+<dd>pointer to scsi host template</dd></dl>
 <p> <i>privsize</i></p>
 <dl>
 <dd>extra bytes to allocate for driver</dd></dl>

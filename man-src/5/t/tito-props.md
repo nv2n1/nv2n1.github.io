@@ -4,6 +4,7 @@ name: "tito-props"
 section: "5"
 letter: "t"
 url: "/docs/linux/man/5-tito-props/"
+description: "tito.props - directives for tito(5) how to build package."
 ---
 
 tito.props - directives for 

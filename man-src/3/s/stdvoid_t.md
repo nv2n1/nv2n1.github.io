@@ -4,6 +4,7 @@ name: "stdvoid_t"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdvoid_t/"
+description: "std::void_t - std::void_t"
 ---
 
 std::void_t - std::void_t
@@ -72,8 +73,8 @@ struct is_iterable&lt;T, std::void_t&lt;decltype(std::declval&lt;T&gt;().begin()
                                   decltype(std::declval&lt;T&gt;().end())&gt;&gt;
     : std::true_type {
 }; 
-&nbsp;<wbr>&nbsp;// An iterator trait which value_type is always the value_type of the 
-&nbsp;<wbr>&nbsp;// iterated container, even with back_insert_iterator which value_type is void <pre><code>template &lt;typename T, typename = void&gt;
+&nbsp;&nbsp;// An iterator trait which value_type is always the value_type of the 
+&nbsp;&nbsp;// iterated container, even with back_insert_iterator which value_type is void <pre><code>template &lt;typename T, typename = void&gt;
 struct iterator_trait
     : std::iterator_traits&lt;T&gt; {
 };
@@ -95,14 +96,14 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;false 
-&nbsp;<wbr>&nbsp;false 
-&nbsp;<wbr>&nbsp;true
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;false 
+&nbsp;&nbsp;false 
+&nbsp;&nbsp;true
 
 <h2>See also</h2>
 
 enable_if hides a function overload or template specialization based on compile-time boolean 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

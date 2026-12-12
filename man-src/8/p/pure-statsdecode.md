@@ -15,7 +15,7 @@ description: "pure-statsdecode – Show human-readable dates from a \"stats\" lo
 <p>This program decodes Pure-FTPd&#8217;s &quot;stats&quot; log files and converts timestamps into human-readable dates. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd>means to read the standard input.</dd>
 <dt><code>filename</code></dt>
 <dd>is a log file produced with pure-ftpd -O ftpstats:/path/to/logfile</dd></dl>

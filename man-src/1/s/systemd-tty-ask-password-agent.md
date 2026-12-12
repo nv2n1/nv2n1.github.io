@@ -18,38 +18,30 @@ description: "systemd-tty-ask-password-agent – List or process pending systemd
 <p> <code>systemd-tty-ask-password-agent</code> implements the m[blue]<code>Password Agents Specification</code>m[][1], and is one of many possible response agents which answer to queries formulated with <code><a href="/docs/linux/man/1-systemd-ask-password/">systemd-ask-password</a></code>(1).</p>
 <h2>OPTIONS</h2>
 <p> The following options are understood: </p>
-<p> <code>&#8211;list</code></p>
+<p> <code>--list</code></p>
 <dl>
-<dt>
-</dt><dd> Lists all currently pending system password requests.</dd></dl>
-<p> <code>&#8211;query</code></p>
+<dd> Lists all currently pending system password requests.</dd></dl>
+<p> <code>--query</code></p>
 <dl>
-<dt>
-</dt><dd> Process all currently pending system password requests by querying the user on the calling TTY.</dd></dl>
-<p> <code>&#8211;watch</code></p>
+<dd> Process all currently pending system password requests by querying the user on the calling TTY.</dd></dl>
+<p> <code>--watch</code></p>
 <dl>
-<dt>
-</dt><dd> Continuously process password requests.</dd></dl>
-<p> <code>&#8211;wall</code></p>
+<dd> Continuously process password requests.</dd></dl>
+<p> <code>--wall</code></p>
 <dl>
-<dt>
-</dt><dd> Forward password requests to <code><a href="/docs/linux/man/1-wall/">wall</a></code>(1) instead of querying the user on the calling TTY.</dd></dl>
-<p> <code>&#8211;plymouth</code></p>
+<dd> Forward password requests to <code><a href="/docs/linux/man/1-wall/">wall</a></code>(1) instead of querying the user on the calling TTY.</dd></dl>
+<p> <code>--plymouth</code></p>
 <dl>
-<dt>
-</dt><dd> Ask question with <code><a href="/docs/linux/man/8-plymouth/">plymouth</a></code>(8) instead of querying the user on the calling TTY.</dd></dl>
-<p> <code>&#8211;console</code>[=<i>DEVICE</i>]</p>
+<dd> Ask question with <code><a href="/docs/linux/man/8-plymouth/">plymouth</a></code>(8) instead of querying the user on the calling TTY.</dd></dl>
+<p> <code>--console</code>[=<i>DEVICE</i>]</p>
 <dl>
-<dt>
-</dt><dd> Ask question on TTY <i>DEVICE</i> instead of querying the user on the calling TTY. If <i>DEVICE</i> is not specified, /dev/console will be used.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> Ask question on TTY <i>DEVICE</i> instead of querying the user on the calling TTY. If <i>DEVICE</i> is not specified, /dev/console will be used.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Print a short help text and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> Print a short help text and exit.</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print a short version string and exit.</dd></dl>
+<dd> Print a short version string and exit.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> On success, 0 is returned, a non-zero failure code otherwise.</p>
 <h2>SEE ALSO</h2>
@@ -59,6 +51,5 @@ description: "systemd-tty-ask-password-agent – List or process pending systemd
 <dt> 1.</dt>
 <dd> Password Agents Specification</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="https://systemd.io/PASSWORD_AGENTS/">https://systemd.io/PASSWORD_AGENTS/</a></dd></dl>
+<dd> <a rel="nofollow" href="https://systemd.io/PASSWORD_AGENTS/">https://systemd.io/PASSWORD_AGENTS/</a></dd></dl>
 </dl>

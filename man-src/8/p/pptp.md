@@ -16,45 +16,45 @@ description: "pptp – PPTP driver"
 <h2>Options</h2>
 <p>The first non-option argument on the <code>pptp</code> command line must be the host name or IP address of the PPTP server. </p>
 <p> All long options (starting with &quot;&#8211;&quot;) are interpreted as pptp options, and a fatal error occurs if an unrecognised option is used. </p>
-<p> All command-line arguments which do not start with &quot;-&quot; are interpreted as ppp options, and passed as is to <code>pppd</code> unless <code>&#8211;nolaunchpppd</code> is given.</p>
+<p> All command-line arguments which do not start with &quot;-&quot; are interpreted as ppp options, and passed as is to <code>pppd</code> unless <code>--nolaunchpppd</code> is given.</p>
 <dl>
-<dt><code>&#8211;phone &lt;number&gt;</code></dt>
+<dt><code>--phone &lt;number&gt;</code></dt>
 <dd>Pass &lt;number&gt; to remote host as phone number</dd>
-<dt><code>&#8211;nolaunchpppd</code></dt>
+<dt><code>--nolaunchpppd</code></dt>
 <dd>Do not launch <code>pppd</code> but use stdin as the network connection. Use this flag when including <code>pptp</code> as a <code>pppd</code> connection process using the <code>pty</code> option. See EXAMPLES.</dd>
-<dt><code>&#8211;quirks &lt;quirk&gt;</code></dt>
+<dt><code>--quirks &lt;quirk&gt;</code></dt>
 <dd>Work around a buggy PPTP implementation, adopts special case handling for particular PPTP servers and ADSL modems. Currently recognised values are BEZEQ_ISRAEL only</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd>Run in foreground (for debugging with gdb)</dd>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd>Enable Synchronous HDLC (pppd must use it too)</dd>
-<dt><code>&#8211;timeout &lt;secs&gt;</code></dt>
+<dt><code>--timeout &lt;secs&gt;</code></dt>
 <dd>Time to wait for reordered packets (0.01 to 10 secs)</dd>
-<dt><code>&#8211;nobuffer</code></dt>
+<dt><code>--nobuffer</code></dt>
 <dd>Completely disables buffering and reordering of packets. Any &#8211;timeout specified will be ignored.</dd>
-<dt><code>&#8211;idle-wait &lt;secs&gt;</code></dt>
+<dt><code>--idle-wait &lt;secs&gt;</code></dt>
 <dd>Time to wait before sending a control connection echo request. The RFC2637 default is 60 seconds.</dd>
-<dt><code>&#8211;max-echo-wait &lt;secs&gt;</code></dt>
+<dt><code>--max-echo-wait &lt;secs&gt;</code></dt>
 <dd>Time to wait for an echo reply before closing the control connection. The RFC2637 default is 60 seconds.</dd>
-<dt><code>&#8211;logstring &lt;name&gt;</code></dt>
+<dt><code>--logstring &lt;name&gt;</code></dt>
 <dd>Use &lt;name&gt; instead of &#8216;anon&#8217; in syslog messages</dd>
-<dt><code>&#8211;localbind &lt;addr&gt;</code></dt>
+<dt><code>--localbind &lt;addr&gt;</code></dt>
 <dd>Bind to specified IP address instead of wildcard</dd>
-<dt><code>&#8211;rtmark &lt;n&gt;</code></dt>
+<dt><code>--rtmark &lt;n&gt;</code></dt>
 <dd>Use specified policy routing mark for all packets. This causes both the TCP control connection&#8217;s packets as well as the GRE packets to bear the given policy routing / netfilter mark. This can be used with <i>ip rule</i> (from iproute2) to use a separate routing table for the pptp client. </dd>
 <p> (requires root privileges or the CAP_NET_ADMIN capability.)</p>
-<dt><code>&#8211;nohostroute</code></dt>
+<dt><code>--nohostroute</code></dt>
 <dd>Do not configure a host route pointing towards the PPTP server. (cf. ROUTING below) </dd>
-<dt><code>&#8211;loglevel &lt;level&gt;</code></dt>
+<dt><code>--loglevel &lt;level&gt;</code></dt>
 <dd>Sets the debugging level (0=low, 1=default, 2=high) </dd>
-<dt><code>&#8211;test-type &lt;n&gt;</code></dt>
+<dt><code>--test-type &lt;n&gt;</code></dt>
 <dd>Enable packet reordering tests that damage the integrity of the packet stream to the server. Use this only when testing servers. Zero is the default, and means that packets are sent in the correct order. A value of one (1) causes a single swap between two packets, such that the sequence numbers might be 1 2 3 4 6 5 7 8 9. A value of two (2) causes ten packets to be buffered, then sent out of order but ascending, such that the sequence numbers might be 1 2 3 4 16 6 7 8 9 10 11 12 13 14 15 17 18 19 20. A value of three (3) causes ten packets to be buffered, then sent in the reverse order, like this; 1 2 3 4 16 15 14 13 12 11 10 9 8 7 6 5 17 18 19 20. </dd>
-<dt><code>&#8211;test-rate &lt;n&gt;</code></dt>
+<dt><code>--test-rate &lt;n&gt;</code></dt>
 <dd>Sets the number of packets to pass before causing a reordering test. Default is 100. Has no effect if test-type is zero. The result of test types 2 and 3 are undefined if this value is less than ten. </dd>
 </dl>
 <h2>Routing</h2>
 <p>When PPTP is used in conjunction with a default route on top of the tunnel (or just any route encompassing the PPTP server), the mechanics of routing would cause the PPTP packets themselves to be routed over the tunnel. This would result in an encapsulation loop, destroying connectivity. </p>
-<p> <code>pptp</code> by default works around this by looking up the route towards the PPTP server at startup and configures a host route with that data. This essentially &quot;freezes&quot; routing for PPTP packets at the startup configuration. This behaviour can be disabled with <code>&#8211;nohostroute</code> if undesired (like when using <code>&#8211;rtmark</code> to implement policy routing). </p>
+<p> <code>pptp</code> by default works around this by looking up the route towards the PPTP server at startup and configures a host route with that data. This essentially &quot;freezes&quot; routing for PPTP packets at the startup configuration. This behaviour can be disabled with <code>--nohostroute</code> if undesired (like when using <code>--rtmark</code> to implement policy routing). </p>
 <p> <code>NB:</code> the route added by <code>pptp</code> is currently not deleted at exit!</p>
 <h2>Quirks</h2>
 <dl>

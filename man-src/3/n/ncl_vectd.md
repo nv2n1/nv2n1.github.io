@@ -4,6 +4,7 @@ name: "ncl_vectd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_vectd/"
+description: "VECTD - Defines the second and following of a sequence of points through which a curve is to be drawn."
 ---
 
 VECTD - Defines the second and following of a sequence of points through which a curve is to be drawn.

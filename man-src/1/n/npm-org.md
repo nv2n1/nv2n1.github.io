@@ -11,8 +11,7 @@ description: "npm-org – Manage orgs"
 <p> <code>npm-org</code> &#8211; Manage orgs </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm org set&lt;orgname&gt;&lt;username&gt;[developer | admin | owner] npm org rm&lt;orgname&gt;&lt;username&gt;
     npm org ls&lt;orgname&gt;[&lt;username&gt;]
@@ -21,48 +20,42 @@ npm org set&lt;orgname&gt;&lt;username&gt;[developer | admin | owner] npm org rm
 <h3>Example</h3>
 <p> Add a new developer to an org: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm org set my-org @mx-smith
 </pre>
 </dd></dl>
 <p> Add a new admin to an org (or change a developer to an admin): </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm org set my-org @mx-santos admin
 </pre>
 </dd></dl>
 <p> Remove a user from an org: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm org rm my-org mx-santos
 </pre>
 </dd></dl>
 <p> List all users in an org: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm org ls my-org
 </pre>
 </dd></dl>
 <p> List all users in JSON format: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm org ls my-org --json
 </pre>
 </dd></dl>
 <p> See what role a user has in an org: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm org ls my-org @mx-santos
 </pre>

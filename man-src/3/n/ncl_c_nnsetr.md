@@ -4,6 +4,7 @@ name: "ncl_c_nnsetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_nnsetr/"
+description: "c_nnsetr - Set float valued parameters"
 ---
 
 c_nnsetr - Set float valued parameters

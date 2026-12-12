@@ -4,6 +4,7 @@ name: "alloc_skb_with_frags"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-alloc_skb_with_frags/"
+description: "alloc_skb_with_frags - allocate skb with page frags"
 ---
 
 alloc_skb_with_frags - allocate skb with page frags
@@ -15,7 +16,7 @@ alloc_skb_with_frags - allocate skb with page frags
 <h2>Arguments</h2>
 
 <i>header_len</i>
-<dl><dd></dd><dd>size of linear part</dd></dl>
+<dl><dd>size of linear part</dd></dl>
  
 
  <i>data_len</i>

@@ -4,6 +4,7 @@ name: "stdlogical_or"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlogical_or/"
+description: "std::logical_or<void> - std::logical_or<void>"
 ---
 
 std::logical_or&lt;void&gt; - std::logical_or&lt;void&gt;
@@ -23,7 +24,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;applies operator|| to lhs and rhs 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applies operator|| to lhs and rhs 
 operator() <i>(public member function)</i> 
 
  

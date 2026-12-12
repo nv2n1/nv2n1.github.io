@@ -9,12 +9,12 @@ description: "audisp-prelude – plugin for IDMEF alerts"
 
 <p>audisp-prelude &#8211; plugin for IDMEF alerts</p>
 <h2>Synopsis</h2>
-<p><code>audisp-prelude [ &#8211;test ]</code></p>
+<p><code>audisp-prelude [ --test ]</code></p>
 <h2>Description</h2>
 <p><code>audisp-prelude</code> is a plugin for the audit event dispatcher daemon, audispd, that uses libprelude to send IDMEF alerts for possible Intrusion Detection events. This plugin requires connecting to a prelude-manager to record the events it sends. This plugin will analyze audit events in realtime and send detected events to the prelude-manager for correlation, recording, and display. Events that are currently supported are: Logins, Forbidden Login Location, Max Concurrent Sessions, Max Login Failures, Forbidden Login Time, SE Linux AVCs, SE Linux Enforcement Changes, Abnormal Program Termination, Promiscuous Socket Changes, and watched account logins. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;test</code></dt>
+<dt><code>--test</code></dt>
 <dd>Take input from stdin and write prelude events to stdout but does not send them to the prelude-manager. This can be used for debugging or testing the system with suspicious log files when you do not want it to alert or react. </dd>
 </dl>
 <h2>Installation</h2>

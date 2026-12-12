@@ -4,6 +4,7 @@ name: "bh_uptodate_or_lock"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bh_uptodate_or_lock/"
+description: "bh_uptodate_or_lock - Test whether the buffer is uptodate"
 ---
 
 bh_uptodate_or_lock - Test whether the buffer is uptodate
@@ -15,7 +16,7 @@ bh_uptodate_or_lock - Test whether the buffer is uptodate
 <h2>Arguments</h2>
 
 <i>bh</i>
-<dl><dd></dd><dd>struct buffer_head</dd></dl>
+<dl><dd>struct buffer_head</dd></dl>
 
 <h2>Description</h2>
 

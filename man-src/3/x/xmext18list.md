@@ -4,11 +4,12 @@ name: "xmext18list"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmext18list/"
+description: "The Internationalized Extended List widget"
 ---
 
 The Internationalized Extended List widget
 <h2>Synopsis</h2>#include &lt;Xm/Ext18List.h&gt;
-<h2>Description</h2><table> <tr VALIGN=top></tr><tr VALIGN=top><td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td></tr> </table> 
+<h2>Description</h2><table> <tr VALIGN=top></tr><tr VALIGN=top><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr> </table> 
 
  This widget contains a multi-column list with headers along the top and a search area along the bottom. The list has scrollbars along the right and bottom edges that allow vertical and horizontal scrolling both by column and by pixel. The portion of the list data that is currently visible can be altered by scrollbar actions, widget resource setting and the redisplay of the list data after a string search has been successful. The sorting of elements within a particular column is also supported. To sort the list by the elements in a given column, select the column's title. 
 
@@ -83,22 +84,22 @@ The Internationalized Extended List widget
 
  XmExt18List &lt;named by application&gt; 
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmLabel title
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmLabel title
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmScrollbar vertBar
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmScrollbar vertBar
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmScrollBar horizBar
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmScrollBar horizBar
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmFrame frame
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmFrame frame
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmPushButton find
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmPushButton find
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmText findText
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmText findText
  
 
  
@@ -116,66 +117,66 @@ The Internationalized Extended List widget
  /* 
 
  
-&nbsp;<wbr>*&nbsp;<wbr>Used by the IList widget 
+&nbsp;*&nbsp;Used by the IList widget 
 
  
-&nbsp;<wbr>*/ 
+&nbsp;*/ 
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>String * values;/* The array of column strings */
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>String * values;/* The array of column strings */
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Pixmap pixmap;/* mini-icon pixmaps. */
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Pixmap pixmap;/* mini-icon pixmaps. */
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Boolean selected;/* row selected. */
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Boolean selected;/* row selected. */
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/*
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/*
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> * Provided for the convenience of the application programmer
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> * Provided for the convenience of the application programmer
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> */
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> */
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>short * sort_id;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>short * sort_id;
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XtPointer data;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XtPointer data;
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/*
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/*
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> * Private to the Extended List widget (do not modify these)
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> * Private to the Extended List widget (do not modify these)
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> */
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> */
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>short pix_width;/* of the pixmap. */
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>short pix_width;/* of the pixmap. */
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>short pix_height;/* of the pixmap. */
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>short pix_height;/* of the pixmap. */
  
-&nbsp;<wbr> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>short pix_depth;/* of the pixmap. */
+&nbsp; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>short pix_depth;/* of the pixmap. */
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Boolean old_sel_state;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Boolean old_sel_state;
  
 
  } Xm18RowInfo; 
 
-<dl COMPACT><dd>values<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>This is an array of strings of length numColumns which 
+<dl COMPACT><dd>values<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>This is an array of strings of length numColumns which 
  represents the strings displayed in each column of this row. The data is allocated and maintained by the client. If firstColumnPixmaps is True, then value[0] is never referenced.
-</dd><dd>pixmap<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>This is the pixmap displayed to the left of this row. If 
+</dd><dd>pixmap<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>This is the pixmap displayed to the left of this row. If 
  firstColumnPixmaps is True then this value is never referenced and mayn remain unset. If no pixmap is desired for this row, even though firstColumnPixmaps is True, set the value of pixmap to None. Color pixmaps may be used.
-</dd><dd>sort_id<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>This is provided for the convenience of the client and is expected 
+</dd><dd>sort_id<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>This is provided for the convenience of the client and is expected 
  to be used as a sort index for this row. One value should be specified for each column of the row. See &quot;sortFunctions&quot; below for details.
-</dd><dd>data<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>This is provided for the convenience of the client and may be 
+</dd><dd>data<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>This is provided for the convenience of the client and may be 
  used for any purpose. It is intended to be used as an identifier for the object pointed to by this row
-</dd><dd>selected<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>This value is True if this row is selected; may be set by the 
+</dd><dd>selected<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>This value is True if this row is selected; may be set by the 
  application.</dd></dl>
  
 
@@ -206,52 +207,52 @@ The Internationalized Extended List widget
  Note: if a single SelectionCallback is registered on an extended list in extended_se- lect_mode, the value of call_data is undefined. 
 
 <dl COMPACT><dd>void (callback)(Widget w, XtPointer client_data, XtPointer call_data)
-</dd><dd>w<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>the Extended List widget
-</dd><dd>client_data<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>the client data specified by the application
-</dd><dd>call_data<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>a pointer to an Xm18RowInfo structure corrsponding the the row 
+</dd><dd>w<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>the Extended List widget
+</dd><dd>client_data<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>the client data specified by the application
+</dd><dd>call_data<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>a pointer to an Xm18RowInfo structure corrsponding the the row 
  selected 
 </dd></dl><h2>Sort Function</h2><dl COMPACT><dd>typedef int (Xm18SortFunction) (short column, Xm18RowInfo * row1, Xm18RowInfo * row2);
-</dd><dd>column<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>the column currently being sorted
-</dd><dd>row1, row2<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>the two rows being compared. The return value must be an 
+</dd><dd>column<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>the column currently being sorted
+</dd><dd>row1, row2<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>the two rows being compared. The return value must be an 
  integer less than, equal to, or greater than 0, depending on whether the first argument is less than, equal to, or greater than the second. 
 </dd></dl><h2>Convenience Routines</h2><h2>
 <dt></h2></dt></dl><h2>XmExt18ListGetSelectedRows</h2><dd>Xm18RowInfo ** XmExt18ListGetSelectedRows (Widget w) 
 
- w<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>extended list widget
+ w<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>extended list widget
  
 
  Use the XmExt18ListGetSelectedRows function to find the rows that currently are selected in an extended list. The Xm18RowInfo ** returned by this function contains a NULL terminated array of Xm18RowInfo pointers. The calling routine is responsible for freeing the returned pointer with XtFree(). The function will return NULL if no elements are selected. 
 
-<h2>XmCreateExtended18List</h2>Widget XmCreateExtended18List(Widget parent, String name, <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> ArgList args, Cardinal num_args)
+<h2>XmCreateExtended18List</h2>Widget XmCreateExtended18List(Widget parent, String name, <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> ArgList args, Cardinal num_args)
  
 
- parent<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>parent of the extended list widget to be 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>created
+ parent<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>parent of the extended list widget to be 
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>created
  
- name<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>name of the extended list widget to be
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>created
+ name<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>name of the extended list widget to be
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>created
  
- args<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>arguments to pass to XtCreateWidget for the 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>extended list
+ args<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>arguments to pass to XtCreateWidget for the 
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>extended list
  
- num_args<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>number of arguments passed
+ num_args<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>number of arguments passed
  
 
  This convenience routine simply takes the passed parameters and calls XtCreateWidget, returning the widget created. 
 
 <h2>XmExt18ListUnselectAllItems</h2>void XmExt18ListUnselectAllItems( Widget w ) 
 
- w<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>the extended list widget to be modified
+ w<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>the extended list widget to be modified
  
 
  Unselects all rows of the passed extended list widget and returns nothing. 
 
 <h2>XmExt18ListUnselectItem</h2>void XmExt18ListUnselectItem(Widget w, Xm18RowInfo *row_info) 
 
- w<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>extended list widget
+ w<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>extended list widget
  
- row_info<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>pointer to the row which is to be
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>unselected.
+ row_info<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>pointer to the row which is to be
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>unselected.
  
 
  Unselects the row designated by row_info of the passed extended list widget w 

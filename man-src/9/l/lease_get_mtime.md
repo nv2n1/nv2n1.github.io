@@ -4,6 +4,7 @@ name: "lease_get_mtime"
 section: "9"
 letter: "l"
 url: "/docs/linux/man/9-lease_get_mtime/"
+description: "lease_get_mtime - get the last modified time of an inode"
 ---
 
 lease_get_mtime - get the last modified time of an inode
@@ -15,7 +16,7 @@ lease_get_mtime - get the last modified time of an inode
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>the inode</dd></dl>
+<dl><dd>the inode</dd></dl>
  
 
  <i>time</i>

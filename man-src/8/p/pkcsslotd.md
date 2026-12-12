@@ -15,9 +15,6 @@ description: "pkcsslotd – shared memory manager for opencryptoki"
 <h2>See Also</h2>
 <dl>
 <dt><code><a href="/docs/linux/man/7-opencryptoki/">opencryptoki</a></code>(7),</dt>
-<dd>
-</dd><dt><code><a href="/docs/linux/man/5-opencryptoki-conf/">opencryptoki.conf</a></code>(5),</dt>
-<dd>
-</dd><dt><code><a href="/docs/linux/man/1-pkcsconf/">pkcsconf</a></code>(1),</dt>
-<dd>
-</dd></dl>
+<dt><code><a href="/docs/linux/man/5-opencryptoki-conf/">opencryptoki.conf</a></code>(5),</dt>
+<dt><code><a href="/docs/linux/man/1-pkcsconf/">pkcsconf</a></code>(1),</dt>
+</dl>

@@ -4,16 +4,17 @@ name: "sd_journal_append-3"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sd_journal_append-3/"
+description: "sd_journal_get_fd, sd_journal_get_events, sd_journal_get_timeout, sd_journal_process, sd_journal_wait, sd_journal_reliable_fd, SD_JOURNAL_NOP,..."
 ---
 
 sd_journal_get_fd, sd_journal_get_events, sd_journal_get_timeout, sd_journal_process, sd_journal_wait, sd_journal_reliable_fd, SD_JOURNAL_NOP, SD_JOURNAL_APPEND, SD_JOURNAL_INVALIDATE - Journal change notification interface 
 
-<h2>Synopsis</h2><pre>#include &lt;systemd/sd-journal.h&gt;</pre><dl COMPACT><dt> <b>int sd_journal_get_fd(sd_journal&nbsp;<wbr>*</b><i>j</i><b>);</b>
-</dt><dt> <b>int sd_journal_get_events(sd_journal&nbsp;<wbr>*</b><i>j</i><b>);</b>
-</dt><dt> <b>int sd_journal_get_timeout(sd_journal&nbsp;<wbr>*</b><i>j</i><b>, uint64_t&nbsp;<wbr>*</b><i>timeout_usec</i><b>);</b>
-</dt><dt> <b>int sd_journal_process(sd_journal&nbsp;<wbr>*</b><i>j</i><b>);</b>
-</dt><dt> <b>int sd_journal_wait(sd_journal&nbsp;<wbr>*</b><i>j</i><b>, uint64_t&nbsp;<wbr></b><i>timeout_usec</i><b>);</b>
-</dt><dt> <b>int sd_journal_reliable_fd(sd_journal&nbsp;<wbr>*</b><i>j</i><b>);</b></dt></dl><h2>Description</h2><b>sd_journal_get_fd()</b>
+<h2>Synopsis</h2><pre>#include &lt;systemd/sd-journal.h&gt;</pre><dl COMPACT><dt> <b>int sd_journal_get_fd(sd_journal&nbsp;*</b><i>j</i><b>);</b>
+</dt><dt> <b>int sd_journal_get_events(sd_journal&nbsp;*</b><i>j</i><b>);</b>
+</dt><dt> <b>int sd_journal_get_timeout(sd_journal&nbsp;*</b><i>j</i><b>, uint64_t&nbsp;*</b><i>timeout_usec</i><b>);</b>
+</dt><dt> <b>int sd_journal_process(sd_journal&nbsp;*</b><i>j</i><b>);</b>
+</dt><dt> <b>int sd_journal_wait(sd_journal&nbsp;*</b><i>j</i><b>, uint64_t&nbsp;</b><i>timeout_usec</i><b>);</b>
+</dt><dt> <b>int sd_journal_reliable_fd(sd_journal&nbsp;*</b><i>j</i><b>);</b></dt></dl><h2>Description</h2><b>sd_journal_get_fd()</b>
 <dd>returns a file descriptor that may be asynchronously polled in an external event loop and is signaled as soon as the journal changes, because new entries or files were added, rotation took place, or files have been deleted, and similar. The file descriptor is suitable for usage in <b><a HREF="/docs/linux/man/2-poll/">poll</a></b>(2). Use <b>sd_journal_get_events()</b> for an events mask to watch for. The call takes one argument: the journal context object. Note that not all file systems are capable of generating the necessary events for wakeups from this file descriptor for changes to be noticed immediately. In particular network files systems do not generate suitable file change events in all cases. Cases like this can be detected with <b>sd_journal_reliable_fd()</b>, below. <b>sd_journal_get_timeout()</b> will ensure in these cases that wake-ups happen frequently enough for changes to be noticed, although with a certain latency. 
 
  <b>sd_journal_get_events()</b> will return the <b>poll()</b> mask to wait for. This function will return a combination of <b>POLLIN</b> and <b>POLLOUT</b> and similar to fill into the &quot;.events&quot; field of <i>struct pollfd</i>. 
@@ -48,7 +49,7 @@ else {
  <b>sd_journal_reliable_fd()</b> returns a positive integer if the file descriptor returned by <b>sd_journal_get_fd()</b> will generate wake-ups immediately for all journal changes. Returns 0 if there might be a latency involved. 
 
  <b>sd_journal_process()</b> and <b>sd_journal_wait()</b> return one of <b>SD_JOURNAL_NOP</b>, <b>SD_JOURNAL_APPEND</b> or <b>SD_JOURNAL_INVALIDATE</b> on success or a negative errno-style error code. If <b>SD_JOURNAL_NOP</b> is returned, the journal did not change since the last invocation. If <b>SD_JOURNAL_APPEND</b> is returned, new entries have been appended to the end of the journal. If <b>SD_JOURNAL_INVALIDATE</b>, journal files were added or removed (possibly due to rotation). In the latter event, live-view UIs should probably refresh their entire display, while in the case of <b>SD_JOURNAL_APPEND</b>, it is sufficient to simply continue reading at the previous end of the journal.
-<h2>Notes</h2>The <b>sd_journal_get_fd()</b>, <b>sd_journal_get_events()</b>, <b>sd_journal_reliable_fd()</b>, <b>sd_journal_process()</b> and <b>sd_journal_wait()</b> interfaces are available as a shared library, which can be compiled and linked to with the <b>libsystemd</b>&nbsp;<wbr><b><a HREF="/docs/linux/man/1-pkg-config/">pkg-config</a></b>(1) file.
+<h2>Notes</h2>The <b>sd_journal_get_fd()</b>, <b>sd_journal_get_events()</b>, <b>sd_journal_reliable_fd()</b>, <b>sd_journal_process()</b> and <b>sd_journal_wait()</b> interfaces are available as a shared library, which can be compiled and linked to with the <b>libsystemd</b>&nbsp;<b><a HREF="/docs/linux/man/1-pkg-config/">pkg-config</a></b>(1) file.
 <h2>Examples</h2>Iterating through the journal, in a live view tracking all changes: 
 
 <dl COMPACT><dd><pre>#include &lt;stdio.h&gt;

@@ -13,8 +13,7 @@ description: "mempool_alloc – allocate an element from a specific memory pool"
 <h2>Arguments</h2>
 <p><i>pool</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to the memory pool which was allocated via <code>mempool_create</code>.</dd></dl>
+<dd>pointer to the memory pool which was allocated via <code>mempool_create</code>.</dd></dl>
 <p> <i>gfp_mask</i></p>
 <dl>
 <dd>the usual allocation bitmask.</dd></dl>

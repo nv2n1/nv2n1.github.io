@@ -16,75 +16,52 @@ description: "pdfinfo – Portable Document Format (PDF) document information ex
 <p> If <i>PDF-file</i> is &#8216;-&#8216;, it reads the PDF file from stdin. </p>
 <p> The &#8216;Info&#8217; dictionary contains the following values: </p>
 <dl>
-<dt>
-</dt><dd> title</dd></dl>
+<dd> title</dd></dl>
 <dl>
-<dt>
-</dt><dd> subject</dd></dl>
+<dd> subject</dd></dl>
 <dl>
-<dt>
-</dt><dd> keywords</dd></dl>
+<dd> keywords</dd></dl>
 <dl>
-<dt>
-</dt><dd> author</dd></dl>
+<dd> author</dd></dl>
 <dl>
-<dt>
-</dt><dd> creator</dd></dl>
+<dd> creator</dd></dl>
 <dl>
-<dt>
-</dt><dd> producer</dd></dl>
+<dd> producer</dd></dl>
 <dl>
-<dt>
-</dt><dd> creation date</dd></dl>
+<dd> creation date</dd></dl>
 <dl>
-<dt>
-</dt><dd> modification date</dd></dl>
+<dd> modification date</dd></dl>
 <p> In addition, the following information is printed: </p>
 <dl>
-<dt>
-</dt><dd> custom metadata (yes/no)</dd></dl>
+<dd> custom metadata (yes/no)</dd></dl>
 <dl>
-<dt>
-</dt><dd> metadata stream (yes/no)</dd></dl>
+<dd> metadata stream (yes/no)</dd></dl>
 <dl>
-<dt>
-</dt><dd> tagged (yes/no)</dd></dl>
+<dd> tagged (yes/no)</dd></dl>
 <dl>
-<dt>
-</dt><dd> userproperties (yes/no)</dd></dl>
+<dd> userproperties (yes/no)</dd></dl>
 <dl>
-<dt>
-</dt><dd> suspects (yes/no)</dd></dl>
+<dd> suspects (yes/no)</dd></dl>
 <dl>
-<dt>
-</dt><dd> form (AcroForm / XFA / none)</dd></dl>
+<dd> form (AcroForm / XFA / none)</dd></dl>
 <dl>
-<dt>
-</dt><dd> javascript (yes/no)</dd></dl>
+<dd> javascript (yes/no)</dd></dl>
 <dl>
-<dt>
-</dt><dd> page count</dd></dl>
+<dd> page count</dd></dl>
 <dl>
-<dt>
-</dt><dd> encrypted flag (yes/no)</dd></dl>
+<dd> encrypted flag (yes/no)</dd></dl>
 <dl>
-<dt>
-</dt><dd> print and copy permissions (if encrypted)</dd></dl>
+<dd> print and copy permissions (if encrypted)</dd></dl>
 <dl>
-<dt>
-</dt><dd> page size</dd></dl>
+<dd> page size</dd></dl>
 <dl>
-<dt>
-</dt><dd> file size</dd></dl>
+<dd> file size</dd></dl>
 <dl>
-<dt>
-</dt><dd> linearized (yes/no)</dd></dl>
+<dd> linearized (yes/no)</dd></dl>
 <dl>
-<dt>
-</dt><dd> PDF version</dd></dl>
+<dd> PDF version</dd></dl>
 <dl>
-<dt>
-</dt><dd> metadata (only if requested)</dd></dl>
+<dd> metadata (only if requested)</dd></dl>
 <p> The options -listenc, -meta, -js, -struct, and -struct-text only print the requested information. The &#8216;Info&#8217; dictionary and related data listed above is not printed. At most one of these five options may be used.</p>
 <h2>OPTIONS</h2>
 <dl>
@@ -123,7 +100,7 @@ description: "pdfinfo – Portable Document Format (PDF) document information ex
 <dt><code>-v</code></dt>
 <dd> Print copyright and version information.</dd>
 <dt><code>-h</code></dt>
-<dd> Print usage information. (<code>-help</code> and <code>&#8211;help</code> are equivalent.)</dd></dl>
+<dd> Print usage information. (<code>-help</code> and <code>--help</code> are equivalent.)</dd></dl>
 <h2>EXIT CODES</h2>
 <p> The Xpdf tools use the following exit codes:</p>
 <dl>

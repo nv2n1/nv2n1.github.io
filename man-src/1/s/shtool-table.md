@@ -10,19 +10,19 @@ description: "shtool table – GNU shtool pretty-print a field-separated list"
 
 <p> shtool table &#8211; GNU shtool pretty-print a field-separated list </p>
 <h2>SYNOPSIS</h2>
-<p> <code>shtool table</code> [<code>-F</code>|<code>&#8211;field-sep</code> <i>sep</i>] [<code>-w</code>|<code>&#8211;width</code> <i>width</i>] [<code>-c</code>|<code>&#8211;columns</code> <i>cols</i>] [<code>-s</code>|<code>&#8211;strip</code> <i>strip</i>] <i>str</i><code>sep</code><i>str</i>&#8230;</p>
+<p> <code>shtool table</code> [<code>-F</code>|<code>--field-sep</code> <i>sep</i>] [<code>-w</code>|<code>--width</code> <i>width</i>] [<code>-c</code>|<code>--columns</code> <i>cols</i>] [<code>-s</code>|<code>--strip</code> <i>strip</i>] <i>str</i><code>sep</code><i>str</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> This pretty-prints a list of strings as a table.</p>
 <h2>OPTIONS</h2>
 <p> The following command line options are available.</p>
 <dl>
-<dt><code>-F</code>, <code>&#8211;field-sep</code> <i>sep</i></dt>
+<dt><code>-F</code>, <code>--field-sep</code> <i>sep</i></dt>
 <dd> Separate columns using <i>sep</i>. Default is <tt>&quot;:&quot;</tt>.</dd>
-<dt><code>-w</code>, <code>&#8211;width</code> <i>width</i></dt>
+<dt><code>-w</code>, <code>--width</code> <i>width</i></dt>
 <dd> Width of each column. Default is 15 characters.</dd>
-<dt><code>-c</code>, <code>&#8211;columns</code> <i>cols</i></dt>
+<dt><code>-c</code>, <code>--columns</code> <i>cols</i></dt>
 <dd> Number of columns. Default is <tt>3</tt>.</dd>
-<dt><code>-s</code>, <code>&#8211;strip</code> <i>strip</i></dt>
+<dt><code>-s</code>, <code>--strip</code> <i>strip</i></dt>
 <dd> Strip off any characters past <i>strip</i>. Default is <tt>79</tt>.</dd></dl>
 <h2>EXAMPLE</h2>
 <pre>

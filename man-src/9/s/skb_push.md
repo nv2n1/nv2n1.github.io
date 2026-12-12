@@ -4,6 +4,7 @@ name: "skb_push"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_push/"
+description: "skb_push - add data to the start of a buffer"
 ---
 
 skb_push - add data to the start of a buffer
@@ -15,7 +16,7 @@ skb_push - add data to the start of a buffer
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to use</dd></dl>
+<dl><dd>buffer to use</dd></dl>
  
 
  <i>len</i>

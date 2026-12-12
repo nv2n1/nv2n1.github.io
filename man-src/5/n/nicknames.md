@@ -11,10 +11,8 @@ description: "/var/yp/nicknames – nickname translation table for NIS maps"
 <h2>Description</h2>
 <p><code>nicknames</code> contains a list of aliases and the corresponding NIS maps. There is one entry per line. The default <code>nicknames</code> table looks like:</p>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dt><code>passwd</dt>
+<dl>
+<dt><code>passwd</dt>
 <dd>passwd.byname</dd>
 <dt>group</dt>
 <dd>group.byname</dd>

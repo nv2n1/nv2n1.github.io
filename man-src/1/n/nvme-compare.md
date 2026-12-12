@@ -5,6 +5,7 @@ name: "nvme-compare"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-compare/"
+description: "nvme-compare - Send an NVMe Compare command, provide results"
 ---
 
 nvme-compare - Send an NVMe Compare command, provide results 
@@ -38,8 +39,7 @@ nvme - compare&lt;device&gt;[--start - block = &lt;slba&gt; | -s&lt;slba&gt;]
 
  --start-block=&lt;slba&gt;, -s &lt;slba&gt;
 <dl>
-<dt>
-</dt><dd> Start block.</dd></dl>
+<dd> Start block.</dd></dl>
 
 <h2>EXAMPLES</h2>
 

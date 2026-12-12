@@ -27,7 +27,7 @@ description: "cgeequ.f –"
  number and BIGNUM = largest safe number. Use of these scaling
  factors is not guaranteed to reduce the condition number of A but
  works well in practice.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>M</i> </dd>
@@ -73,7 +73,7 @@ description: "cgeequ.f –"
  &gt; 0: if INFO = i, and i is
  &lt;= M: the i-th row of A is exactly zero
  &gt; M: the (i-M)-th column of A is exactly zero</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

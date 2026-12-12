@@ -105,27 +105,23 @@ description: "inode.h –"
 <p> <code>Enumerator</code></p>
 <dl COMPACT>
 <dt><i>kOnline </i></dt>
-<dd>
-</dd><dt><i>kMigrated </i></dt>
-<dd></dd></dl>
+<dt><i>kMigrated </i></dt>
+</dl>
 <h3>enum <code>dmlite_replica_status</code></h3>
 <p>Possible replica statuses </p>
 <p> <code>Enumerator</code></p>
 <dl COMPACT>
 <dt><i>kAvailable </i></dt>
-<dd>
-</dd><dt><i>kBeingPopulated </i></dt>
-<dd>
-</dd><dt><i>kToBeDeleted </i></dt>
-<dd></dd></dl>
+<dt><i>kBeingPopulated </i></dt>
+<dt><i>kToBeDeleted </i></dt>
+</dl>
 <h3>enum <code>dmlite_replica_type</code></h3>
 <p>Possible replica types </p>
 <p> <code>Enumerator</code></p>
 <dl COMPACT>
 <dt><i>kVolatile </i></dt>
-<dd>
-</dd><dt><i>kPermanent </i></dt>
-<dd></dd></dl>
+<dt><i>kPermanent </i></dt>
+</dl>
 <h2>Function Documentation</h2>
 <h3>int dmlite_iaddreplica (<code>dmlite_context</code> *context, const <code>dmlite_replica</code> *replica)</h3>
 <p>Adds a new replica. </p>

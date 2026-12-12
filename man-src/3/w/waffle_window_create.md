@@ -19,8 +19,7 @@ union waffle_native_window *waffle_window_get_native(struct waffle_window *self)
 <h2>Description</h2>
 <p><code>struct waffle_window</code></p>
 <dl>
-<dd>
-</dd><dd>An opaque type.</dd></dl>
+<dd>An opaque type.</dd></dl>
 <p> <code>waffle_window_create()</code></p>
 <dl>
 <dd>Create a window with the properties specified by <i>config</i>. </dd>

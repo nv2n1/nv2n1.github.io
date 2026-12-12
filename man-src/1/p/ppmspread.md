@@ -5,6 +5,7 @@ name: "ppmspread"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmspread/"
+description: "ppmspread - displace a portable pixmap's pixels by a random amount"
 ---
 
 ppmspread - displace a portable pixmap's pixels by a random amount 

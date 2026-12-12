@@ -4,6 +4,7 @@ name: "stdexperimentalparallelseqstdexperimentalparallelparstdexperimentalparall
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalparallelseqstdexperimentalparallelparstdexperimentalparallelpar_vec/"
+description: "std::experimental::parallel::seq,std::experimental::parallel::par,std::experimental::parallel::par_vec -..."
 ---
 
 std::experimental::parallel::seq,std::experimental::parallel::par,std::experimental::parallel::par_vec - std::experimental::parallel::seq,std::experimental::parallel::par,std::experimental::parallel::par_vec

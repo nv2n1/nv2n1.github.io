@@ -10,11 +10,10 @@ description: "gendesc – Generate a test case description file"
 
 <p> gendesc &#8211; Generate a test case description file</p>
 <h2>SYNOPSIS</h2>
-<p> <code>gendesc</code> [<code>-h</code>|<code>&#8211;help</code>] [<code>-v</code>|<code>&#8211;version</code>]</p>
+<p> <code>gendesc</code> [<code>-h</code>|<code>--help</code>] [<code>-v</code>|<code>--version</code>]</p>
 <dl>
-<dt>
-</dt><dd>
- [<code>-o</code>|<code>&#8211;output-filename</code> <i>filename</i>]<br/>
+<dd>
+ [<code>-o</code>|<code>--output-filename</code> <i>filename</i>]<br/>
  <i>inputfile</i></dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Convert plain text test case descriptions into a format as understood by <code>genhtml</code>. <i>inputfile</i> needs to observe the following format: </p>
@@ -27,30 +26,25 @@ description: "gendesc – Generate a test case description file"
 <p> <code>Example input file:</code> </p>
 <p> test01</p>
 <dl>
-<dt>
-</dt><dd> An example test case description.<br/>
+<dd> An example test case description.<br/>
  Description continued</dd></dl>
 <p> test42</p>
 <dl>
-<dt>
-</dt><dd> Supposedly the answer to most of your questions</dd></dl>
+<dd> Supposedly the answer to most of your questions</dd></dl>
 <p> Note: valid test names can consist of letters, decimal digits and the underscore character (&#8216;_&#8217;).</dl>
 <h2>OPTIONS</h2>
 <p> <code>-h</code><br/>
- <code>&#8211;help</code></p>
+ <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Print a short help text, then exit.</dd></dl>
+<dd> Print a short help text, then exit.</dd></dl>
 <p> <code>-v</code><br/>
- <code>&#8211;version</code></p>
+ <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print version number, then exit.</dd></dl>
+<dd> Print version number, then exit.</dd></dl>
 <p> <code>-o </code><i>filename</i><br/>
- <code>&#8211;output-filename </code><i>filename</i></p>
+ <code>--output-filename </code><i>filename</i></p>
 <dl>
-<dt>
-</dt><dd> Write description data to <i>filename</i>. </dd>
+<dd> Write description data to <i>filename</i>. </dd>
 <p> By default, output is written to STDOUT.</dl>
 <h2>AUTHOR</h2>
 <p> Peter Oberparleiter &lt;Peter.Oberparleiter [at] de.ibm.com&gt; </p>

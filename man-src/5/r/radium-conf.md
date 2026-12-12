@@ -65,11 +65,11 @@ description: "radium.conf – radium resource file."
 <p> The default value is to generate a pid. </p>
 <p> No Commandline equivalent </p>
 <p> <code>RADIUM_SET_PID</code>=yes </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Radium_Adjust_Time</h2>
 <p>Radium can correct for time synchronization problems that may exist between data sources. If configured to do so, radium will adjust all the timestamps in records by the calculated drift between radium and its many data sources. Records whose timevalues have been &#8216;corrected&#8217; are marked so that subsequent readers can differentiate between true primitive time and modified time. </p>
 <p> Commandline equivalent -T<br/>
-&nbsp;<wbr> <code>RADIUM_ADJUST_TIME=</code>no</p>
+&nbsp; <code>RADIUM_ADJUST_TIME=</code>no</p>
 <h2>Radium_Mar_Status_Interval</h2>
 <p>Radium will periodically report on a its own health, providing interface status, total packet and bytes counts, packet drop rates, and flow oriented statistics. </p>
 <p> These records can be used as &quot;keep alives&quot; for periods when there is no network traffic to be monitored. </p>
@@ -94,15 +94,15 @@ description: "radium.conf – radium resource file."
 <p> This option will cause the output file names to be relative to this directory, and so consider this when trying to find your output files. </p>
 <p> Commandline equivalent -C </p>
 <p> <code>RADIUM_CHROOT_DIR=</code>&quot;&quot;<br/>
-&nbsp;<wbr><br/>
-&nbsp;<wbr></p>
+&nbsp;<br/>
+&nbsp;</p>
 <h2>Radium_Setuser_Id</h2>
 <p>Radium can be directed to change its user id using the setuid() system call. This is can used when radium is started as root, in order to access privleged resources, but then after the resources are opened, this directive will cause radium to change its user id value to a &#8216;lesser&#8217; capable account. Recommended when radium is running as a daemon. </p>
 <p> Commandline equivalent -u </p>
 <p> <code>RADIUM_SETUSER_ID=</code>&quot;user&quot;<br/>
-&nbsp;<wbr></p>
+&nbsp;</p>
 <h2>Radium_Setgroup_Id</h2>
-<p>&nbsp;<wbr> Radium can be directed to change its group id using the setgid() system call. This is can used when radium is started as root, in order to access privleged resources, but then after the resources are opened, this directive can be used to change argu&#8217;s group id value to a &#8216;lesser&#8217; capable account. Recommended when radium is running as a daemon. </p>
+<p>&nbsp; Radium can be directed to change its group id using the setgid() system call. This is can used when radium is started as root, in order to access privleged resources, but then after the resources are opened, this directive can be used to change argu&#8217;s group id value to a &#8216;lesser&#8217; capable account. Recommended when radium is running as a daemon. </p>
 <p> Commandline equivalent -g </p>
 <p> <code>RADIUM_SETGROUP_ID=</code>&quot;group&quot;</p>
 <h2>Radium_Classifier_File</h2>
@@ -113,7 +113,7 @@ description: "radium.conf – radium resource file."
 <h2>Radium_Correlate</h2>
 <p>Radium has a correlation function, where flow data from multiple source&#8217;s can be compared and &#8216;correlateda. </p>
 <p> This function is enabled with a single radium configuration keyword RADIUM_CORRELATE=&quot;yes&quot;. With this variable set, radium(). will buffer incoming data to generate delay, and will correlate data from multiple sources with an event window of about 3 seconds. Data that is matchable, which means that it has the same flow identifiers, or the same hints, will treated as if they were &quot;observed&quot; by multiple probes, and merged. </p>
-<p>&nbsp;<wbr>Commandline equivalent&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>none </p>
+<p>&nbsp;Commandline equivalent&nbsp;&nbsp;&nbsp;none </p>
 <p> <code>RADIUM_CORRELATE=</code>&quot;no&quot;</p>
 <h2>Copyright</h2>
 <p>Copyright (c) 2000-2016 QoSient All rights reserved.</p>

@@ -19,69 +19,53 @@ megaput[--no - progress][--path&lt;remotepath&gt;]&lt;paths&gt;...
 <h2>OPTIONS</h2>
 <p> &#8211;path &lt;remotepath&gt;</p>
 <dl>
-<dt>
-</dt><dd> Remote path to upload to. If this path is a directory, files are placed into the directory. If this path doesn&#8217;t exist, and it&#8217;s parent directory does, the file will be uploaded to a specified path (this only works if you specify exactly one file).</dd></dl>
+<dd> Remote path to upload to. If this path is a directory, files are placed into the directory. If this path doesn&#8217;t exist, and it&#8217;s parent directory does, the file will be uploaded to a specified path (this only works if you specify exactly one file).</dd></dl>
 <p> &#8211;no-progress</p>
 <dl>
-<dt>
-</dt><dd> Disable upload progress reporting.</dd></dl>
+<dd> Disable upload progress reporting.</dd></dl>
 <p> -u &lt;email&gt;, &#8211;username &lt;email&gt;</p>
 <dl>
-<dt>
-</dt><dd> Account username (email)</dd></dl>
+<dd> Account username (email)</dd></dl>
 <p> -p &lt;password&gt;, &#8211;password &lt;password&gt;</p>
 <dl>
-<dt>
-</dt><dd> Account password</dd></dl>
+<dd> Account password</dd></dl>
 <p> &#8211;config &lt;path&gt;</p>
 <dl>
-<dt>
-</dt><dd> Load configuration from a file</dd></dl>
+<dd> Load configuration from a file</dd></dl>
 <p> &#8211;ignore-config-file</p>
 <dl>
-<dt>
-</dt><dd> Disable loading .megarc</dd></dl>
+<dd> Disable loading .megarc</dd></dl>
 <p> &#8211;no-ask-password</p>
 <dl>
-<dt>
-</dt><dd> Never ask interactively for a password</dd></dl>
+<dd> Never ask interactively for a password</dd></dl>
 <p> &#8211;reload</p>
 <dl>
-<dt>
-</dt><dd> Reload filesystem cache</dd></dl>
+<dd> Reload filesystem cache</dd></dl>
 <p> &#8211;debug [&lt;options&gt;]</p>
 <dl>
-<dt>
-</dt><dd> Enable debugging of various aspects of the megatools operation. You may enable multiple debugging options separated by commas. (eg. &#8211;debug api,fs) </dd>
+<dd> Enable debugging of various aspects of the megatools operation. You may enable multiple debugging options separated by commas. (eg. &#8211;debug api,fs) </dd>
 <p> Available options are: </p>
 <dl>
-<dt>
-</dt><dd> &bull; </dd>
+<dd> &bull; </dd>
 <p> api: Dump Mega.co.nz API calls</dl>
 <dl>
-<dt>
-</dt><dd> &bull; </dd>
+<dd> &bull; </dd>
 <p> fs: Dump Mega.co.nz filesystem (may require &#8211;reload to actually print something)</dl>
 <dl>
-<dt>
-</dt><dd> &bull; </dd>
+<dd> &bull; </dd>
 <p> cache: Dump cache contents</dl>
 </dl>
 <p> &#8211;version</p>
 <dl>
-<dt>
-</dt><dd> Show version information</dd></dl>
+<dd> Show version information</dd></dl>
 <p> &lt;paths&gt;</p>
 <dl>
-<dt>
-</dt><dd> One or more local files to upload.</dd></dl>
+<dd> One or more local files to upload.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd> &bull; Upload file to the /Root: </dd>
+<dd> &bull; Upload file to the /Root: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ megaput README
 $ megals /Root
@@ -91,11 +75,9 @@ $ megals /Root
 </dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> &bull; Upload file, while naming it differently: </dd>
+<dd> &bull; Upload file, while naming it differently: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ megaput --path /Root/README.TXT README
 $ megals /Root
@@ -109,8 +91,7 @@ $ megals /Root
 <p> Megatools maps node tree structure to a traditional filesystem paths (eg. /Root/SomeFile.DAT). </p>
 <p> <code>NOTE</code>: By the nature of Mega.co.nz storage, several files in the directory can have the same name. To allow access to such files, the names of conflicting files are extended by appending dot and their node handle like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 /Root/conflictingfile
 /Root/conflictingfile.7Fdi3ZjC
@@ -120,24 +101,19 @@ $ megals /Root
 <p> You need to be aware of several special folders: </p>
 <p> /Root</p>
 <dl>
-<dt>
-</dt><dd> Writable directory representing the root of the filesystem.</dd></dl>
+<dd> Writable directory representing the root of the filesystem.</dd></dl>
 <p> /Trash</p>
 <dl>
-<dt>
-</dt><dd> Trash directory where Mega.co.nz web client moves deleted files. This directory is not used by megatools when removing files.</dd></dl>
+<dd> Trash directory where Mega.co.nz web client moves deleted files. This directory is not used by megatools when removing files.</dd></dl>
 <p> /Inbox</p>
 <dl>
-<dt>
-</dt><dd> Not sure.</dd></dl>
+<dd> Not sure.</dd></dl>
 <p> /Contacts</p>
 <dl>
-<dt>
-</dt><dd> Directory containing subdirectories representing your contacts list. If you want to add contacts to the list, simply create subdirectory named after the contact you want to add.</dd></dl>
+<dd> Directory containing subdirectories representing your contacts list. If you want to add contacts to the list, simply create subdirectory named after the contact you want to add.</dd></dl>
 <p> /Contacts/&lt;email&gt;</p>
 <dl>
-<dt>
-</dt><dd> Directories representing individual contacts in your contacts list. These directories contain folders that others shared with you. All shared files are read-only, at the moment.</dd></dl>
+<dd> Directories representing individual contacts in your contacts list. These directories contain folders that others shared with you. All shared files are read-only, at the moment.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/7-megatools/">megatools</a></code>(7), <code><a href="/docs/linux/man/5-megarc/">megarc</a></code>(5), <code><a href="/docs/linux/man/1-megadf/">megadf</a></code>(1), <code><a href="/docs/linux/man/1-megadl/">megadl</a></code>(1), <code><a href="/docs/linux/man/1-megaget/">megaget</a></code>(1), <code><a href="/docs/linux/man/1-megals/">megals</a></code>(1), <code><a href="/docs/linux/man/1-megamkdir/">megamkdir</a></code>(1), <code><a href="/docs/linux/man/1-megaput/">megaput</a></code>(1), <code><a href="/docs/linux/man/1-megareg/">megareg</a></code>(1), <code><a href="/docs/linux/man/1-megarm/">megarm</a></code>(1), <code><a href="/docs/linux/man/1-megamv/">megamv</a></code>(1), <code><a href="/docs/linux/man/1-megasync/">megasync</a></code>(1), <code><a href="/docs/linux/man/1-megafs/">megafs</a></code>(1).</p>
 <h2>MEGATOOLS</h2>

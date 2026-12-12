@@ -18,8 +18,7 @@ description: "dtrsen.f –"
 <p> <code>DTRSEN</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DTRSEN reorders the real Schur factorization of a real matrix
  A = Q*T*Q**T, so that a selected cluster of eigenvalues appears in
@@ -33,11 +32,10 @@ description: "dtrsen.f –"
  2-by-2 diagonal block has its diagonal elements equal and its
  off-diagonal elements of opposite sign.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOB</i> </dd>
+<dd> <i>JOB</i> </dd>
 <pre><code>
           JOB is CHARACTER*1
           Specifies whether condition numbers are required for the
@@ -97,7 +95,7 @@ and if COMPQ = &#8216;V&#8217;, LDQ &gt;= N.</p>
 <pre>
           WR is DOUBLE PRECISION array, dimension (N)
 </pre>
-<p>&nbsp;<wbr><br/>
+<p>&nbsp;<br/>
  <i>WI</i> </p>
 <pre>
           WI is DOUBLE PRECISION array, dimension (N)
@@ -172,22 +170,19 @@ T may have been partially reordered, and WR and WI
 S and
     SEP(if requested) are set to zero.
 </code></pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> April 2012</dd></dl>
+<dd> April 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   DTRSEN first collects the selected eigenvalues by computing an
   orthogonal transformation Z to move them to the top left corner of T.
@@ -238,7 +233,7 @@ S and
   error in the computed right invariant subspace is
                       EPS * norm(T) / SEP
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 313 of file dtrsen.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

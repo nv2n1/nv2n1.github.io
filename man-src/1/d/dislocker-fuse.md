@@ -18,33 +18,33 @@ description: "Dislocker fuse – Read/write BitLocker encrypted volumes under Li
 <h2>OPTIONS</h2>
 <p> Program&#8217;s options are described below: </p>
 <dl>
-<dt><code>-c, &#8211;clearkey</code></dt>
+<dt><code>-c, --clearkey</code></dt>
 <dd> decrypt volume using a clear key which is searched on the volume (default)</dd>
-<dt><code>-f, &#8211;bekfile </code><i>BEK_FILE</i></dt>
+<dt><code>-f, --bekfile </code><i>BEK_FILE</i></dt>
 <dd> decrypt volume using the bek file (present on a USB key)</dd>
-<dt><code>-F, &#8211;force-block=[</code><i>N</i><code>]</code></dt>
+<dt><code>-F, --force-block=[</code><i>N</i><code>]</code></dt>
 <dd> force use of metadata block number <i>N</i> (1, 2 or 3). Without <i>N</i>, the first block is forced. Without this option, the program will try each block until a valid one is found</dd>
 <dt><code>-h</code></dt>
 <dd> print the help and exit</dd>
-<dt><code>-k, &#8211;fvek </code><i>FVEK_FILE</i></dt>
+<dt><code>-k, --fvek </code><i>FVEK_FILE</i></dt>
 <dd> decrypt volume using the FVEK directly. See the FVEK FILE section below to understand what is to be put into this <i>FVEK_FILE</i></dd>
-<dt><code>-l, &#8211;logfile </code><i>LOG_FILE</i></dt>
+<dt><code>-l, --logfile </code><i>LOG_FILE</i></dt>
 <dd> put messages into this file (stdout by default)</dd>
-<dt><code>-O, &#8211;offset </code><i>OFFSET</i></dt>
+<dt><code>-O, --offset </code><i>OFFSET</i></dt>
 <dd> BitLocker partition offset, in bytes, in base 10 (default is 0). Protip: in your shell, you probably can pass <code>-O $((</code><i>0xdeadbeef</i><code>))</code> if you have a 16-based number and are too lazy to convert it in another way.</dd>
-<dt><code>-p, &#8211;recovery-password=[</code><i>RECOVERY_PASSWORD</i><code>]</code></dt>
+<dt><code>-p, --recovery-password=[</code><i>RECOVERY_PASSWORD</i><code>]</code></dt>
 <dd> decrypt volume using the recovery password method. If no recovery-password is provided, it will be asked afterward; this has the advantage that the program will validate each block one by one, on the fly, as you type it and not to leak the password on the commandline</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> do NOT display any information. This option has priority on any previous `<code>-v</code>&#8216;. One probably wants to check the return value of the program when using this option</dd>
-<dt><code>-r, &#8211;readonly</code></dt>
+<dt><code>-r, --readonly</code></dt>
 <dd> do not allow to write on the BitLocker volume (read only mode)</dd>
-<dt><code>-s, &#8211;stateok</code></dt>
+<dt><code>-s, --stateok</code></dt>
 <dd> do not check the volume&#8217;s state, assume it&#8217;s ok to mount it. Do not use this if you don&#8217;t know what you&#8217;re doing</dd>
-<dt><code>-u, &#8211;user-password=[</code><i>USER_PASSWORD</i><code>]</code></dt>
+<dt><code>-u, --user-password=[</code><i>USER_PASSWORD</i><code>]</code></dt>
 <dd> decrypt the volume using the user password method. If no user-password is provided, it will be asked afterward; this has the advantage not to leak the password on the commandline</dd>
-<dt><code>-v, &#8211;verbosity</code></dt>
+<dt><code>-v, --verbosity</code></dt>
 <dd> increase verbosity (CRITICAL level by default), see also `<code>-q</code>&#8216;</dd>
-<dt><code>-V, &#8211;volume </code><i>VOLUME</i></dt>
+<dt><code>-V, --volume </code><i>VOLUME</i></dt>
 <dd> volume to get metadata and encrypted keys from</dd>
 <dt><code>&#8212;</code></dt>
 <dd> mark the end of program&#8217;s options and the beginning of FUSE&#8217;s ones (useful if you want to pass something like -d to FUSE)</dd></dl>
@@ -58,16 +58,12 @@ description: "Dislocker fuse – Read/write BitLocker encrypted volumes under Li
 <h2>EXAMPLES</h2>
 <p> These are examples you can run directly. First, you may want to copy the BitLocker volume:</p>
 <dl>
-<dt>
-</dt><dd> <code>% dd if=/dev/sda2 of=encrypted.bitlocker</code></dd>
-<dt>
-</dt><dd> This will copy the entire volume located into <code>/dev/sda2</code> to <code>encrypted.bitlocker</code>. You&#8217;re not forced to do this step, but this will ensure no write whatsoever is performed on the BitLocker volume.</dd></dl>
+<dd> <code>% dd if=/dev/sda2 of=encrypted.bitlocker</code></dd>
+<dd> This will copy the entire volume located into <code>/dev/sda2</code> to <code>encrypted.bitlocker</code>. You&#8217;re not forced to do this step, but this will ensure no write whatsoever is performed on the BitLocker volume.</dd></dl>
 <p> Then dislock it:</p>
 <dl>
-<dt>
-</dt><dd> <code>% dislocker -V encrypted.bitlocker -f /path/to/usb/file.BEK &#8212; /mnt/ntfs</code></dd>
-<dt>
-</dt><dd> This will create a file into <code>/mnt/ntfs</code> named dislocker-file.</dd>
+<dd> <code>% dislocker -V encrypted.bitlocker -f /path/to/usb/file.BEK &#8212; /mnt/ntfs</code></dd>
+<dd> This will create a file into <code>/mnt/ntfs</code> named dislocker-file.</dd>
 <dt>To mount partitions once decrypted, use this sort of line:</dt>
 <dd> <code>% mount -o loop /mnt/ntfs/dislocker-file /mnt/clear</code></dd></dl>
 <p> &#8212;</p>

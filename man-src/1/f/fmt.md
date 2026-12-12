@@ -10,29 +10,29 @@ description: "fmt – simple optimal text formatter"
 
 <p> fmt &#8211; simple optimal text formatter </p>
 <h2>SYNOPSIS</h2>
-<p> <code>fmt</code> [<i>,-WIDTH/</i>] [<i>,OPTION/</i>]&#8230; [<i>,FILE/</i>]&#8230;</p>
+<p> <code>fmt</code> [<i>-WIDTH</i>] [<i>OPTION</i>]&#8230; [<i>FILE</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
-<p> Reformat each paragraph in the FILE(s), writing to standard output. The option <code>-WIDTH</code> is an abbreviated form of <code>&#8211;width</code>=<i>,DIGITS/</i>. </p>
+<p> Reformat each paragraph in the FILE(s), writing to standard output. The option <code>-WIDTH</code> is an abbreviated form of <code>--width</code>=<i>DIGITS</i>. </p>
 <p> With no FILE, or when FILE is -, read standard input. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-c</code>, <code>&#8211;crown-margin</code></dt>
+<dt><code>-c</code>, <code>--crown-margin</code></dt>
 <dd> preserve indentation of first two lines</dd>
-<dt><code>-p</code>, <code>&#8211;prefix</code>=<i>,STRING/</i></dt>
+<dt><code>-p</code>, <code>--prefix</code>=<i>STRING</i></dt>
 <dd> reformat only lines beginning with STRING, reattaching the prefix to reformatted lines</dd>
-<dt><code>-s</code>, <code>&#8211;split-only</code></dt>
+<dt><code>-s</code>, <code>--split-only</code></dt>
 <dd> split long lines, but do not refill</dd>
-<dt><code>-t</code>, <code>&#8211;tagged-paragraph</code></dt>
+<dt><code>-t</code>, <code>--tagged-paragraph</code></dt>
 <dd> indentation of first line different from second</dd>
-<dt><code>-u</code>, <code>&#8211;uniform-spacing</code></dt>
+<dt><code>-u</code>, <code>--uniform-spacing</code></dt>
 <dd> one space between words, two after sentences</dd>
-<dt><code>-w</code>, <code>&#8211;width</code>=<i>,WIDTH/</i></dt>
+<dt><code>-w</code>, <code>--width</code>=<i>WIDTH</i></dt>
 <dd> maximum line width (default of 75 columns)</dd>
-<dt><code>-g</code>, <code>&#8211;goal</code>=<i>,WIDTH/</i></dt>
+<dt><code>-g</code>, <code>--goal</code>=<i>WIDTH</i></dt>
 <dd> goal width (default of 93% of width)</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Ross Paterson.</p>

@@ -4,6 +4,7 @@ name: "ncl_getusv"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_getusv/"
+description: "GETUSV - gets the value of one of the internal parameters of SPPS."
 ---
 
 GETUSV - gets the value of one of the internal parameters of SPPS. 

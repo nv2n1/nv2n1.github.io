@@ -13,8 +13,7 @@ description: "npmrc – The npm config files"
 <h3>Files</h3>
 <p>The four relevant files are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>per-project config file (/path/to/my/project/.npmrc)</dd>
 <dt>&bull;</dt>
@@ -51,8 +50,7 @@ key[] = &quot;second value&quot;</pre>
 <p><code>path/to/npm/itself/npmrc</code> This is an unchangeable &quot;builtin&quot; configuration file that npm keeps consistent across updates. Set fields in here using the <code>./configure</code> script that comes with npm. This is primarily for distribution maintainers to override default configs in a standard and consistent manner.</p>
 <h3>See also</h3>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>npm help folders</dd>
 <dt>&bull;</dt>

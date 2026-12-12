@@ -4,6 +4,7 @@ name: "dpkgversion"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgversion/"
+description: "Dpkg::Version - handling and comparing dpkg-style version numbers"
 ---
 
 Dpkg::Version - handling and comparing dpkg-style version numbers 
@@ -25,7 +26,7 @@ Dpkg::Version - handling and comparing dpkg-style version numbers
 </dd><dt>&quot;$v&quot;, $v-&gt;<i>as_string()</i>, $v-&gt;as_string(%options)
 </dt><dd>Accepts an optional option hash reference, affecting the string conversion. 
  Options:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>omit_epoch (defaults to 0)
+</dd><dl COMPACT><dl COMPACT><dt>omit_epoch (defaults to 0)
 </dt><dd>Omit the epoch, if present, in the output string.
 </dd><dt>omit_revision (defaults to 0)
 </dt><dd>Omit the revision, if present, in the output string.</dd></dl></dl><dl COMPACT><dd>Returns the string representation of the version number.</dd></dl></dl><h2>Functions</h2>All the functions are exported by default.
@@ -46,7 +47,7 @@ Dpkg::Version - handling and comparing dpkg-style version numbers
 </dd><dt>my @items = version_split_digits($version)
 </dt><dd>Splits a string in items that are each entirely composed either of digits or of non-digits. For instance for ``1.024~beta1+svn234'' it would return (``1'', ``.'', ``024'', ``~beta'', ``1'', ``+svn'', ``234'').
 </dd><dt>my ($ok, $msg) = version_check($version)
-</dt><dd></dd><dt>my $ok = version_check($version)
+</dt><dt>my $ok = version_check($version)
 </dt><dd>Checks the validity of <tt>$version</tt> as a version number. Returns 1 in <tt>$ok</tt> if the version is valid, 0 otherwise. In the latter case, <tt>$msg</tt> contains a description of the problem with the <tt>$version</tt> scalar.</dd></dl><h2>Changes</h2><h3>Version 1.01</h3>New argument: Accept an options argument in <tt>$v</tt>-&gt;<i>as_string()</i>. 
 
  New method: <tt>$v</tt>-&gt;<i>is_native()</i>.

@@ -5,6 +5,7 @@ name: "fribidi_set_debug"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fribidi_set_debug/"
+description: "fribidi_set_debug - set debug state"
 ---
 
 fribidi_set_debug - set debug state 

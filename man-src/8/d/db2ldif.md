@@ -51,9 +51,8 @@ description: "db2ldif – Directory Server script for exporting the database"
 <h2>Example</h2>
 <dl>
 <dt>db2ldif -Z instance3 -n userRoot -a /LDAP/ldif/export.ldif</dt>
-<dd>
-</dd><dt>db2ldif -s &#8216;dc=example,dc=com&#8217; -a /LDAP/ldif/export.ldif -m -E -q</dt>
-<dd></dd></dl>
+<dt>db2ldif -s &#8216;dc=example,dc=com&#8217; -a /LDAP/ldif/export.ldif -m -E -q</dt>
+</dl>
 <h2>Diagnostics</h2>
 <p>Exit status is zero if no errors occur. Errors result in a non-zero exit status and a diagnostic message being written to standard error.</p>
 <h2>Author</h2>

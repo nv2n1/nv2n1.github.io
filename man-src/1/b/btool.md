@@ -68,7 +68,7 @@ description: "btool – Barry Project's program to interface with BlackBerry han
 <dd> Use non-threaded sockets when communicating with the device. This is the behaviour seen in versions 0.12 and earlier, since threads were not yet supported. This option, along with -Z, are for debugging and testing.</dd>
 <dt><code>-Z</code></dt>
 <dd> Use a threaded socket router when communicating with the device. This is the default for btool. This option, along with -Z, are for debugging and testing.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options. </dd>
 </dl>
 <h2>DATABASE COMMAND MODIFIERS</h2>

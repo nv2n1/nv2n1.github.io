@@ -4,6 +4,7 @@ name: "snd_pcm_notify"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_notify/"
+description: "snd_pcm_notify - Add/remove the notify list"
 ---
 
 snd_pcm_notify - Add/remove the notify list
@@ -15,7 +16,7 @@ snd_pcm_notify - Add/remove the notify list
 <h2>Arguments</h2>
 
 <i>notify</i>
-<dl><dd></dd><dd>PCM notify list</dd></dl>
+<dl><dd>PCM notify list</dd></dl>
  
 
  <i>nfree</i>

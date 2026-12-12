@@ -20,8 +20,7 @@ description: "virt-xml – Edit libvirt XML using command line options."
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-c</code> URI</dt>
-<dd>
-</dd><dt><code>&#8211;connect</code>=URI</dt>
+<dt><code>--connect</code>=URI</dt>
 <dd> Connect to a non-default hypervisor. See <i><a href="/docs/linux/man/1-virt-install/">virt-install</a></i>(1) for details</dd>
 <dt><code>domain</code></dt>
 <dd> domain is the name, UUID, or ID of the existing VM. This can be omitted if using &#8211;build-xml, or if XML is passed on stdin. </dd>
@@ -29,122 +28,92 @@ description: "virt-xml – Edit libvirt XML using command line options."
 <p> If XML is passed on stdin, the default output is &#8211;print-xml.</dl>
 <h2>XML ACTIONS</h2>
 <dl>
-<dt><code>&#8211;edit</code> [EDIT-OPTIONS]</dt>
+<dt><code>--edit</code> [EDIT-OPTIONS]</dt>
 <dd> Edit the specified XML block. EDIT-OPTIONS tell <code>virt-xml</code> which block to edit. The type of XML that we are editing is decided by XML option that is passed to <code>virt-xml</code>. So if &#8211;disk is passed, EDIT-OPTIONS select which &lt;disk&gt; block to edit. </dd>
 <p> Certain XML options only ever map to a single XML block, like &#8211;cpu, &#8211;security, &#8211;boot, &#8211;clock, and a few others. In those cases, <code>virt-xml</code> will not complain if a corresponding XML block does not already exist, it will create it for you. </p>
 <p> Most XML options support a special value &#8216;clearxml=yes&#8217;. When combined with &#8211;edit, it will completely blank out the XML block being edited before applying the requested changes. This allows completely rebuilding an XML block. See EXAMPLES for some usage. </p>
 <p> EDIT-OPTIONS examples:</p>
 <dl>
 <dl>
-<dt><code>&#8211;edit</code></dt>
+<dt><code>--edit</code></dt>
 <dd> &#8211;edit without any options implies &#8216;edit the first block&#8217;. So &#8216;&#8211;edit &#8211;disk DISK-OPTIONS&#8216; means &#8216;edit the first &lt;disk&gt;&#8217;. </dd>
 <p> For the single XML block options mentioned above, plain &#8216;&#8211;edit&#8217; without any options is what you always want to use.</p>
-<dt><code>&#8211;edit</code> #</dt>
+<dt><code>--edit</code> #</dt>
 <dd> Select the specified XML block number. So &#8216;&#8211;edit 2 &#8211;disk DISK-OPTS&#8216; means &#8216;edit the second &lt;disk&gt;&#8217;. This option only really applies for device XML.</dd>
-<dt><code>&#8211;edit</code> all</dt>
+<dt><code>--edit</code> all</dt>
 <dd> Modify every XML block of the XML option type. So &#8216;&#8211;edit all &#8211;disk DISK-OPTS&#8216; means &#8216;edit ever &lt;disk&gt; block&#8217;. This option only really applies for device XML.</dd>
-<dt><code>&#8211;edit</code> DEVICE-OPTIONS</dt>
+<dt><code>--edit</code> DEVICE-OPTIONS</dt>
 <dd> Modify every XML block that matches the passed device options. The device options are in the same format as would be passed to the XML option. </dd>
 <p> So &#8216;&#8211;edit path=/tmp/foo &#8211;disk DISK-OPTS&#8216; means &#8216;edit every &lt;disk&gt; with path /tmp/foo&#8217;. This option only really applies for device XML.</dl>
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;add-device</code></dt>
+<dt><code>--add-device</code></dt>
 <dd> Append the specified XML options to the XML &lt;devices&gt; list. Example: &#8216;&#8211;add-device &#8211;disk DISK-OPTIONS&#8216; will create a new &lt;disk&gt; block and add it to the XML. </dd>
 <p> This option will error if specified with a non-device XML option (see &#8211;edit section for a partial list).</p>
-<dt><code>&#8211;remove-device</code></dt>
+<dt><code>--remove-device</code></dt>
 <dd> Remove the specified device from the XML. The device to remove is chosen by the XML option, which takes arguments in the same format as &#8211;edit. Examples</dd>
 <dl>
 <dl>
-<dt><code>&#8211;remove-device</code> &#8211;disk 2</dt>
+<dt><code>--remove-device</code> &#8211;disk 2</dt>
 <dd> Remove the second disk device</dd>
-<dt><code>&#8211;remove-device</code> &#8211;network all</dt>
+<dt><code>--remove-device</code> &#8211;network all</dt>
 <dd> Remove all network devices</dd>
-<dt><code>&#8211;remove-device</code> &#8211;sound pcspk</dt>
+<dt><code>--remove-device</code> &#8211;sound pcspk</dt>
 <dd> Remove all sound devices with model=&#8217;pcspk&#8217;</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This option will error if specified with a non-device XML option (see &#8211;edit section for a partial list).</dd></dl>
-<dt><code>&#8211;build-xml</code></dt>
+<dt><code>--build-xml</code></dt>
 <dd> Just build the specified XML, and print it to stdout. No input domain or input XML is required. Example: &#8216;&#8211;build-xml &#8211;disk DISK-OPTIONS&#8216; will just print the new &lt;disk&gt; device. </dd>
 <p> This option will error if specified with an XML option that does not map cleanly to a specific XML block, like &#8211;vcpus or &#8211;memory.</dl>
 <h2>OUTPUT OPTIONS</h2>
 <p> These options decide what action to take after altering the XML. In the common case these do not need to be specified, as &#8216;XML actions&#8217; will imply a default output action, described in detail above. These are only needed if you want to modify the default output.</p>
 <dl>
-<dt><code>&#8211;update</code></dt>
+<dt><code>--update</code></dt>
 <dd> If the specified domain is running, attempt to alter the running VM configuration. If combined with &#8211;edit, this is an update operation. If combined with &#8211;add-device, this is a device hotplug. If combined with &#8211;remove-device, this is a device hotunplug. </dd>
 <p> Keep in mind, most XML properties and devices do not support live update operations, so don&#8217;t expect it to succeed in all cases.</p>
-<dt><code>&#8211;define</code></dt>
+<dt><code>--define</code></dt>
 <dd> Define the requested XML change. This is typically the default if no output option is specified, but if a &#8211;print option is specified, &#8211;define is required to force the change.</dd>
-<dt><code>&#8211;print-diff</code></dt>
+<dt><code>--print-diff</code></dt>
 <dd> Print the generated XML change in unified diff format. If only this output option is specified, all other output options are disabled and no persistent change is made.</dd>
-<dt><code>&#8211;print-xml</code></dt>
+<dt><code>--print-xml</code></dt>
 <dd> Print the generated XML in its entirety. If only this output option is specified, all other output options are disabled and no persistent change is made.</dd>
-<dt><code>&#8211;confirm</code></dt>
+<dt><code>--confirm</code></dt>
 <dd> Before defining or updating the domain, show the generated XML diff and interactively request confirmation.</dd></dl>
 <h2>XML OPTIONS</h2>
 <dl>
-<dt><code>&#8211;disk</code></dt>
-<dd>
-</dd><dt><code>&#8211;network</code></dt>
-<dd>
-</dd><dt><code>&#8211;graphics</code></dt>
-<dd>
-</dd><dt><code>&#8211;metadata</code></dt>
-<dd>
-</dd><dt><code>&#8211;memory</code></dt>
-<dd>
-</dd><dt><code>&#8211;vcpus</code></dt>
-<dd>
-</dd><dt><code>&#8211;cpu</code></dt>
-<dd>
-</dd><dt><code>&#8211;security</code></dt>
-<dd>
-</dd><dt><code>&#8211;numatune</code></dt>
-<dd>
-</dd><dt><code>&#8211;features</code></dt>
-<dd>
-</dd><dt><code>&#8211;clock</code></dt>
-<dd>
-</dd><dt><code>&#8211;pm</code></dt>
-<dd>
-</dd><dt><code>&#8211;boot</code></dt>
-<dd>
-</dd><dt><code>&#8211;filesystem</code></dt>
-<dd>
-</dd><dt><code>&#8211;controller</code></dt>
-<dd>
-</dd><dt><code>&#8211;input</code></dt>
-<dd>
-</dd><dt><code>&#8211;serial</code></dt>
-<dd>
-</dd><dt><code>&#8211;parallel</code></dt>
-<dd>
-</dd><dt><code>&#8211;channel</code></dt>
-<dd>
-</dd><dt><code>&#8211;console</code></dt>
-<dd>
-</dd><dt><code>&#8211;hostdev</code></dt>
-<dd>
-</dd><dt><code>&#8211;sound</code></dt>
-<dd>
-</dd><dt><code>&#8211;watchdog</code></dt>
-<dd>
-</dd><dt><code>&#8211;video</code></dt>
-<dd>
-</dd><dt><code>&#8211;smartcard</code></dt>
-<dd>
-</dd><dt><code>&#8211;redirdev</code></dt>
-<dd>
-</dd><dt><code>&#8211;memballoon</code></dt>
-<dd>
-</dd><dt><code>&#8211;tpm</code></dt>
-<dd>
-</dd><dt><code>&#8211;rng</code></dt>
-<dd>
-</dd><dt><code>&#8211;panic</code></dt>
+<dt><code>--disk</code></dt>
+<dt><code>--network</code></dt>
+<dt><code>--graphics</code></dt>
+<dt><code>--metadata</code></dt>
+<dt><code>--memory</code></dt>
+<dt><code>--vcpus</code></dt>
+<dt><code>--cpu</code></dt>
+<dt><code>--security</code></dt>
+<dt><code>--numatune</code></dt>
+<dt><code>--features</code></dt>
+<dt><code>--clock</code></dt>
+<dt><code>--pm</code></dt>
+<dt><code>--boot</code></dt>
+<dt><code>--filesystem</code></dt>
+<dt><code>--controller</code></dt>
+<dt><code>--input</code></dt>
+<dt><code>--serial</code></dt>
+<dt><code>--parallel</code></dt>
+<dt><code>--channel</code></dt>
+<dt><code>--console</code></dt>
+<dt><code>--hostdev</code></dt>
+<dt><code>--sound</code></dt>
+<dt><code>--watchdog</code></dt>
+<dt><code>--video</code></dt>
+<dt><code>--smartcard</code></dt>
+<dt><code>--redirdev</code></dt>
+<dt><code>--memballoon</code></dt>
+<dt><code>--tpm</code></dt>
+<dt><code>--rng</code></dt>
+<dt><code>--panic</code></dt>
 <dd> These options alter the XML for a single class of XML elements. More complete documentation is found in <i><a href="/docs/linux/man/1-virt-install/">virt-install</a></i>(1). </dd>
 <p> Generally these options map pretty straightforwardly to the libvirt XML, documented at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html">http://libvirt.org/formatdomain.html</a>&gt; </p>
 <p> Option strings are in the format of: &#8211;option opt=val,opt2=val2,&#8230; example: &#8211;disk path=/tmp/foo,shareable=on. Properties can be used with &#8216;&#8211;option opt=,&#8217;, so to clear a disks cache setting you could use &#8216;&#8211;disk cache=,&#8217; </p>
@@ -153,18 +122,15 @@ description: "virt-xml – Edit libvirt XML using command line options."
 <h2>MISCELLANEOUS OPTIONS</h2>
 <dl>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show the help message and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show program&#8217;s version number and exit</dd>
 <dt><code>-q</code></dt>
-<dd>
-</dd><dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Avoid verbose output.</dd>
 <dt><code>-d</code></dt>
-<dd>
-</dd><dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Print debugging information</dd></dl>
 <h2>EXAMPLES</h2>
 <p> See a list of all suboptions that &#8211;disk and &#8211;network take </p>

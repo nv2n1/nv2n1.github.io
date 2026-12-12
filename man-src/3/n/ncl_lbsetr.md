@@ -4,6 +4,7 @@ name: "ncl_lbsetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_lbsetr/"
+description: "LBSETR - Gives a real value to an internal parameter of Labelbar."
 ---
 
 LBSETR - Gives a real value to an internal parameter of Labelbar. 

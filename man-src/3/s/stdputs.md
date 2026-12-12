@@ -4,6 +4,7 @@ name: "stdputs"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdputs/"
+description: "std::puts - std::puts"
 ---
 
 std::puts - std::puts
@@ -43,15 +44,15 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Hello World
+&nbsp;&nbsp;Hello World
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes a character string to a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes a character string to a file stream 
 fputs <i>(function)</i> 
 printf 
 fprintf 
 sprintf 
 snprintf prints formatted output to stdout, a file stream or a buffer 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 

@@ -4,6 +4,7 @@ name: "ffs"
 section: "9"
 letter: "f"
 url: "/docs/linux/man/9-ffs/"
+description: "ffs - find first set bit in word"
 ---
 
 ffs - find first set bit in word
@@ -15,7 +16,7 @@ ffs - find first set bit in word
 <h2>Arguments</h2>
 
 <i>x</i>
-<dl><dd></dd><dd>the word to search</dd></dl>
+<dl><dd>the word to search</dd></dl>
 
 <h2>Description</h2>
 

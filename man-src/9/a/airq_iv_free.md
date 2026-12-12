@@ -13,8 +13,7 @@ description: "airq_iv_free – free irq bits of an interrupt vector"
 <h2>Arguments</h2>
 <p><i>iv</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to interrupt vector structure</dd></dl>
+<dd>pointer to interrupt vector structure</dd></dl>
 <p> <i>bit</i></p>
 <dl>
 <dd>number of the first irq bit to free</dd></dl>

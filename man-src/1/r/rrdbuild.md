@@ -82,7 +82,7 @@ description: "rrdbuild – Instructions for building RRDtool"
 <h2>BUILDING DEPENDENCIES</h2>
 <p> But again this may have been too optimistic still, and you actually have to compile your own copies of some of the required libraries. Things like libpng and zlib are pretty standard so you will probably have them on your system anyway. Freetype, Fontinst, Cairo, Pango may be installed, but it is possible that they are pretty old and thus don&#8217;t live up to our expectations, so you may want to compile their latest versions.</p>
 <h3>General build tips for AIX</h3>
-<p> If you are working with AIX, you may find the <code>&#8211;disable-shared</code> option will cause things to break for you. In that case you may have to install the shared libraries into the RRDtool PREFIX and work with <code>&#8211;disable-static</code> instead. </p>
+<p> If you are working with AIX, you may find the <code>--disable-shared</code> option will cause things to break for you. In that case you may have to install the shared libraries into the RRDtool PREFIX and work with <code>--disable-static</code> instead. </p>
 <p> Another hint to get RRDtool working on AIX is to use the IBM XL C Compiler: </p>
 <pre>
  export CC=/usr/vac/bin/cc

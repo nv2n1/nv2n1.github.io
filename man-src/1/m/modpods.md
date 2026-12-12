@@ -5,6 +5,7 @@ name: "modpods"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-modpods/"
+description: "modpods - print out paths for the standard modules"
 ---
 
 modpods - print out paths for the standard modules 

@@ -4,6 +4,7 @@ name: "passwd-nntp"
 section: "5"
 letter: "p"
 url: "/docs/linux/man/5-passwd-nntp/"
+description: "passwd.nntp - Passwords for connecting to remote NNTP servers"
 ---
 
 passwd.nntp - Passwords for connecting to remote NNTP servers
@@ -17,7 +18,7 @@ The file <i>pathetc</i>/passwd.nntp contains host / name / password triplets for
 
  The second field is a user name, and the third is a password. If either the username or password is empty, then that portion of the authentication will not occur. (For example, a server may require only a username, in which case the password is not necessary. Note that a username is mandatory with AUTHINFO USER/PASS.) 
 
- The optional fourth field specifies the type of authentication to use. At present, the only recognized ``authentication style'' is <tt>&quot;authinfo&quot;</tt>; this is also the default. It means that AUTHINFO USER/PASS commands are used to authenticate to the remote host. (These NNTP commands are described in RFC&nbsp;<wbr>4643.) 
+ The optional fourth field specifies the type of authentication to use. At present, the only recognized ``authentication style'' is <tt>&quot;authinfo&quot;</tt>; this is also the default. It means that AUTHINFO USER/PASS commands are used to authenticate to the remote host. (These NNTP commands are described in RFC&nbsp;4643.) 
 
  For example: 
 

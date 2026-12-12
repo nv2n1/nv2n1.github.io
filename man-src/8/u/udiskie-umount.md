@@ -15,107 +15,107 @@ description: "udiskie – automounter for removable media"
 <h2>Description</h2>
 <p><code>udiskie</code> is a front-end for UDisks written in python. Its main purpose is automatically mounting removable media, such as CDs or flash drives. It has optional mount notifications, a GTK tray icon and user level CLIs for manual mount and unmount operations. The media will be mounted in a new directory under <i>/media</i> or <i>/run/media/USER/</i>, using the device name if possible.</p>
 <h2>Common Options</h2>
-<p><code>-h, &#8211;help</code></p>
+<p><code>-h, --help</code></p>
 <dl>
 <dd>Show help message and exit.</dd></dl>
-<p> <code>-V, &#8211;version</code></p>
+<p> <code>-V, --version</code></p>
 <dl>
 <dd>Show help message and exit.</dd></dl>
-<p> <code>-v, &#8211;verbose</code></p>
+<p> <code>-v, --verbose</code></p>
 <dl>
 <dd>Verbose output.</dd></dl>
-<p> <code>-q, &#8211;quiet</code></p>
+<p> <code>-q, --quiet</code></p>
 <dl>
 <dd>Quiet output.</dd></dl>
-<p> <code>-0, &#8211;udisks-auto</code></p>
+<p> <code>-0, --udisks-auto</code></p>
 <dl>
 <dd>Auto discover UDisks version (default). Prefers UDisks2 if both are available.</dd></dl>
-<p> <code>-1, &#8211;use-udisks1</code></p>
+<p> <code>-1, --use-udisks1</code></p>
 <dl>
 <dd>Use UDisks1 as DBus backend.</dd></dl>
-<p> <code>-2, &#8211;use-udisks2</code></p>
+<p> <code>-2, --use-udisks2</code></p>
 <dl>
 <dd>Use UDisks2 as DBus backend.</dd></dl>
-<p> <code>-c FILE, &#8211;config=FILE</code></p>
+<p> <code>-c FILE, --config=FILE</code></p>
 <dl>
 <dd>Specify config file.</dd></dl>
-<p> <code>-C, &#8211;no-config</code></p>
+<p> <code>-C, --no-config</code></p>
 <dl>
 <dd>Don&#8217;t use any config file.</dd></dl>
 <h2>Shared Mount And Daemon Options</h2>
-<p><code>-p COMMAND, &#8211;password-prompt=COMMAND</code></p>
+<p><code>-p COMMAND, --password-prompt=COMMAND</code></p>
 <dl>
 <dd>Password retrieval command. The string is formatted with a Device object as its first argument.</dd></dl>
-<p> <code>-P, &#8211;no-password-prompt</code></p>
+<p> <code>-P, --no-password-prompt</code></p>
 <dl>
 <dd>Disable unlocking of LUKS devices.</dd></dl>
 <h2>Daemon Options</h2>
-<p><code>-a, &#8211;automount</code></p>
+<p><code>-a, --automount</code></p>
 <dl>
 <dd>Enable automounting new devices (default).</dd></dl>
-<p> <code>-A, &#8211;no-automount</code></p>
+<p> <code>-A, --no-automount</code></p>
 <dl>
 <dd>Disable automounting new devices.</dd></dl>
-<p> <code>-n, &#8211;notify</code></p>
+<p> <code>-n, --notify</code></p>
 <dl>
 <dd>Enable pop-up notifications (default).</dd></dl>
-<p> <code>-N, &#8211;disable-notify</code></p>
+<p> <code>-N, --disable-notify</code></p>
 <dl>
 <dd>Disable pop-up notifications.</dd></dl>
-<p> <code>-t, &#8211;tray</code></p>
+<p> <code>-t, --tray</code></p>
 <dl>
 <dd>Show tray icon.</dd></dl>
-<p> <code>-s, &#8211;smart-tray</code></p>
+<p> <code>-s, --smart-tray</code></p>
 <dl>
 <dd>Show tray icon that automatically hides when there is no action available.</dd></dl>
-<p> <code>-T, &#8211;no-tray</code></p>
+<p> <code>-T, --no-tray</code></p>
 <dl>
 <dd>Disable tray icon (default).</dd></dl>
-<p> <code>-f PROGRAM, &#8211;file-manager=PROGRAM</code></p>
+<p> <code>-f PROGRAM, --file-manager=PROGRAM</code></p>
 <dl>
 <dd>Set program to open mounted directories. Default is &#8216;xdg-open&#8217;. Pass an empty string to disable this feature. This option is deprecated and will probably be replaced by a python commands file.</dd></dl>
-<p> <code>-F, &#8211;no-file-manager</code></p>
+<p> <code>-F, --no-file-manager</code></p>
 <dl>
 <dd>Disable browsing.</dd></dl>
 <h2>Mount Options</h2>
-<p><code>-a, &#8211;all</code></p>
+<p><code>-a, --all</code></p>
 <dl>
 <dd>Mount all handled devices.</dd></dl>
-<p> <code>-r, &#8211;recursive</code></p>
+<p> <code>-r, --recursive</code></p>
 <dl>
 <dd>Recursively mount cleartext partitions after unlocking a LUKS device. This will happen by default when running the udiskie daemon.</dd></dl>
-<p> <code>-R, &#8211;no-recursive</code></p>
+<p> <code>-R, --no-recursive</code></p>
 <dl>
 <dd>Disable recursive mounting (default).</dd></dl>
-<p> <code>-o OPTIONS, &#8211;options=OPTIONS</code></p>
+<p> <code>-o OPTIONS, --options=OPTIONS</code></p>
 <dl>
 <dd>Set mount options.</dd></dl>
 <h2>Unmount Options</h2>
-<p><code>-a, &#8211;all</code></p>
+<p><code>-a, --all</code></p>
 <dl>
 <dd>Unmount all handled devices.</dd></dl>
-<p> <code>-d, &#8211;detach</code></p>
+<p> <code>-d, --detach</code></p>
 <dl>
 <dd>Detach drive by e.g. powering down its physical port.</dd></dl>
-<p> <code>-D, &#8211;no-detach</code></p>
+<p> <code>-D, --no-detach</code></p>
 <dl>
 <dd>Don&#8217;t detach drive (default).</dd></dl>
-<p> <code>-e, &#8211;eject</code></p>
+<p> <code>-e, --eject</code></p>
 <dl>
 <dd>Eject media from the drive, e.g CDROM.</dd></dl>
-<p> <code>-E, &#8211;no-eject</code></p>
+<p> <code>-E, --no-eject</code></p>
 <dl>
 <dd>Don&#8217;t eject media (default).</dd></dl>
-<p> <code>-f, &#8211;force</code></p>
+<p> <code>-f, --force</code></p>
 <dl>
 <dd>Force removal (recursive unmounting).</dd></dl>
-<p> <code>-F, &#8211;no-force</code></p>
+<p> <code>-F, --no-force</code></p>
 <dl>
 <dd>Don&#8217;t force removal (default).</dd></dl>
-<p> <code>-l, &#8211;lock</code></p>
+<p> <code>-l, --lock</code></p>
 <dl>
 <dd>Lock device after unmounting (default).</dd></dl>
-<p> <code>-L, &#8211;no-lock</code></p>
+<p> <code>-L, --no-lock</code></p>
 <dl>
 <dd>Don&#8217;t lock device.</dd></dl>
 <h2>Example Usage</h2>

@@ -14,7 +14,7 @@ description: "policytool – PolicyTool Administration GUI Utility"
 <p> Run the policytool Administrator&#8217;s utility </p>
 <p> <tt>policytool</tt> </p>
 <p> Run policytool and load the specified policy file </p>
-<p> <tt>policytool</tt><i>[-file&nbsp;<wbr></i><i>filename</i><i>]</i> </p>
+<p> <tt>policytool</tt><i>[-file&nbsp;</i><i>filename</i><i>]</i> </p>
 <p> where: </p>
 <dl>
 <dl>
@@ -36,4 +36,4 @@ description: "policytool – PolicyTool Administration GUI Utility"
 <p> <i>Policy Tool Users&#8217; Guide</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/security/PolicyGuide.html">http://docs.oracle.com/javase/7/docs/technotes/guides/security/PolicyGuide.html</a> </p>
 <p> <i>Security Permissions</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/security/permissions.html">http://docs.oracle.com/javase/7/docs/technotes/guides/security/permissions.html</a> </p>
 <p> <i>Security Overview</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/security/overview/jsoverview.html">http://docs.oracle.com/javase/7/docs/technotes/guides/security/overview/jsoverview.html</a> </p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

@@ -18,8 +18,7 @@ mongoc_bulk_operation_delete (mongoc_bulk_operation_t *bulk,
 <h2>Deprecated</h2>
 <p> <code>NOTE</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> This function is deprecated and should not be used in new code.</dd></dl>
+<dd> This function is deprecated and should not be used in new code.</dd></dl>
 <p> Please use <code><a href="/docs/linux/man/3-mongoc_bulk_operation_remove/">mongoc_bulk_operation_remove</a>(3)</code> instead. </p>
 <h2>Parameters</h2>
 <dl COMPACT>

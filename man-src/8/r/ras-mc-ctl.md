@@ -14,25 +14,25 @@ description: "ras-mc-ctl – RAS memory controller admin utility"
 <p>The <code>ras-mc-ctl</code> program is a <code><a href="/docs/linux/man/1-perl/">perl</a></code>(1) script which performs some useful RAS administration tasks on EDAC (Error Detection and Correction) drivers. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Display a brief usage message.</dd>
-<dt><code>&#8211;mainboard</code></dt>
+<dt><code>--mainboard</code></dt>
 <dd>Print mainboard vendor and model for this hardware, if available. The method used by <code>ras-mc-ctl</code> to obtain the mainboard vendor and model information for the current system is described below in the <i>MAINBOARD CONFIGURATION</i> section.</dd>
-<dt><code>&#8211;status</code></dt>
+<dt><code>--status</code></dt>
 <dd>Print the status of EDAC drivers (loaded or unloaded).</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd>Be less verbose when executing an operation.</dd>
-<dt><code>&#8211;register-labels</code></dt>
+<dt><code>--register-labels</code></dt>
 <dd>Register motherboard DIMM labels into EDAC driver sysfs files. This option uses the detected mainboard manufacturer and model number in combination with a &quot;labels database&quot; found in any of the files under /etc/ras/dimm_labels.d/* or in the labels.db file at /etc/ras/dimm_labels.db. An entry for the current hardware must exist in the labels database for this option to do anything.</dd>
-<dt><code>&#8211;print-labels</code></dt>
+<dt><code>--print-labels</code></dt>
 <dd>Display the configured labels for the current hardware, as well as the current labels registered with EDAC.</dd>
-<dt><code>&#8211;guess-labels</code></dt>
+<dt><code>--guess-labels</code></dt>
 <dd>Print DMI labels, when bank locator is available in the DMI table. It helps to fill the labels database at /etc/ras/dimm_labels.d/.</dd>
-<dt><code>&#8211;labeldb=DB</code></dt>
+<dt><code>--labeldb=DB</code></dt>
 <dd>Specify an alternate location for the labels database.</dd>
-<dt><code>&#8211;delay=time</code></dt>
+<dt><code>--delay=time</code></dt>
 <dd>Specify a delay of <code>time</code> seconds before registering DIMM labels. Only meaninful if used together with &#8211;register-labels.</dd>
-<dt><code>&#8211;layout</code></dt>
+<dt><code>--layout</code></dt>
 <dd>Prints the memory layout as detected by the EDAC driver. Useful to check if the EDAC driver is properly detecting the memory controller architecture. </dd>
 </dl>
 <h2>Mainboard Configuration</h2>

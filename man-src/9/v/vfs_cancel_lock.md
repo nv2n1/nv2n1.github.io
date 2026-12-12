@@ -4,6 +4,7 @@ name: "vfs_cancel_lock"
 section: "9"
 letter: "v"
 url: "/docs/linux/man/9-vfs_cancel_lock/"
+description: "vfs_cancel_lock - file byte range unblock lock"
 ---
 
 vfs_cancel_lock - file byte range unblock lock
@@ -15,7 +16,7 @@ vfs_cancel_lock - file byte range unblock lock
 <h2>Arguments</h2>
 
 <i>filp</i>
-<dl><dd></dd><dd>The file to apply the unblock to</dd></dl>
+<dl><dd>The file to apply the unblock to</dd></dl>
  
 
  <i>fl</i>

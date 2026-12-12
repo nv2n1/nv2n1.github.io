@@ -47,7 +47,7 @@ description: "nessus-adduser – add a user in the nessusd userbase"
 <dd>accept client_ip<br/>
  default deny</dd></dl>
 <h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-nessus-rmuser/">nessus-rmuser</a></code>(8),&nbsp;<wbr><code><a href="/docs/linux/man/8-nessusd/">nessusd</a></code>(8),&nbsp;<wbr><code><a href="/docs/linux/man/1-nessus/">nessus</a></code>(1) </p>
+<p><code><a href="/docs/linux/man/8-nessus-rmuser/">nessus-rmuser</a></code>(8),&nbsp;<code><a href="/docs/linux/man/8-nessusd/">nessusd</a></code>(8),&nbsp;<code><a href="/docs/linux/man/1-nessus/">nessus</a></code>(1) </p>
 <h2>More Information About The Nessus Project</h2>
 <p>The canonical places where you will find more information about the Nessus project are:</p>
 <dl>

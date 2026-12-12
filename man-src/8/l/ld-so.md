@@ -36,7 +36,7 @@ description: "ld.so, ld-linux.so – dynamic linker/loader"
 <dt>o</dt>
 <dd>inside the values of the dynamic section tags <code>DT_NEEDED</code>, <code>DT_RPATH</code>, <code>DT_RUNPATH</code>, <code>DT_AUDIT</code>, and <code>DT_DEPAUDIT</code> of ELF binaries,</dd>
 <dt>o</dt>
-<dd>in the arguments to the <code>ld.so</code> command line options <code>&#8211;audit</code>, <code>&#8211;library-path</code>, and <code>&#8211;preload</code> (see below), and</dd>
+<dd>in the arguments to the <code>ld.so</code> command line options <code>--audit</code>, <code>--library-path</code>, and <code>--preload</code> (see below), and</dd>
 <dt>o</dt>
 <dd>in the filename arguments to the <code><a href="/docs/linux/man/3-dlopen/">dlopen</a></code>(3) and <code><a href="/docs/linux/man/3-dlmopen/">dlmopen</a></code>(3) functions.</dd></dl>
 <p> The substituted tokens are as follows:</p>
@@ -52,20 +52,20 @@ description: "ld.so, ld-linux.so – dynamic linker/loader"
 <p> Note that the dynamic string tokens have to be quoted properly when set from a shell, to prevent their expansion as shell or environment variables.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;audit</code><i> list</i></dt>
+<dt><code>--audit</code><i> list</i></dt>
 <dd>Use objects named in <i>list</i> as auditors. The objects in <i>list</i> are delimited by colons.</dd>
-<dt><code>&#8211;inhibit-cache</code></dt>
+<dt><code>--inhibit-cache</code></dt>
 <dd>Do not use <i>/etc/ld.so.cache</i>.</dd>
-<dt><code>&#8211;library-path</code><i> path</i></dt>
+<dt><code>--library-path</code><i> path</i></dt>
 <dd>Use <i>path</i> instead of <code>LD_LIBRARY_PATH</code> environment variable setting (see below). The names <i>ORIGIN</i>, <i>LIB</i>, and <i>PLATFORM</i> are interpreted as for the <code>LD_LIBRARY_PATH</code> environment variable.</dd>
-<dt><code>&#8211;inhibit-rpath</code><i> list</i></dt>
+<dt><code>--inhibit-rpath</code><i> list</i></dt>
 <dd>Ignore RPATH and RUNPATH information in object names in <i>list</i>. This option is ignored when running in secure-execution mode (see below). The objects in <i>list</i> are delimited by colons or spaces.</dd>
-<dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd>List all dependencies and how they are resolved.</dd>
-<dt><code>&#8211;preload</code> <i>list</i> (since glibc 2.30)</dt>
+<dt><code>--preload</code> <i>list</i> (since glibc 2.30)</dt>
 <dd>Preload the objects specified in <i>list</i>. The objects in <i>list</i> are delimited by colons or spaces. The objects are preloaded as explained in the description of the <code>LD_PRELOAD</code> environment variable below.</dd>
-<dd>By contrast with <code>LD_PRELOAD</code>, the <code>&#8211;preload</code> option provides a way to perform preloading for a single executable without affecting preloading performed in any child process that executes a new program.</dd>
-<dt><code>&#8211;verify</code></dt>
+<dd>By contrast with <code>LD_PRELOAD</code>, the <code>--preload</code> option provides a way to perform preloading for a single executable without affecting preloading performed in any child process that executes a new program.</dd>
+<dt><code>--verify</code></dt>
 <dd>Verify that program is dynamically linked and this dynamic linker can handle it.</dd></dl>
 <h2>Environment</h2>
 <p>Various environment variables influence the operation of the dynamic linker.</p>
@@ -103,12 +103,11 @@ description: "ld.so, ld-linux.so – dynamic linker/loader"
 <dd>Within the names specified in the <code>LD_PRELOAD</code> list, the dynamic linker understands the tokens <i>$ORIGIN</i>, <i>$LIB</i>, and <i>$PLATFORM</i> (or the versions using curly braces around the names) as described above in <i>Dynamic string tokens</i>. (See also the discussion of quoting under the description of <code>LD_LIBRARY_PATH</code>.)</dd>
 <dd>There are various methods of specifying libraries to be preloaded, and these are handled in the following order:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>(1)</dt>
 <dd>The <code>LD_PRELOAD</code> environment variable.</dd>
 <dt>(2)</dt>
-<dd>The <code>&#8211;preload</code> command-line option when invoking the dynamic linker directly.</dd>
+<dd>The <code>--preload</code> command-line option when invoking the dynamic linker directly.</dd>
 <dt>(3)</dt>
 <dd>The <i>/etc/ld.so.preload</i> file (described below).</dd></dl>
 </dl>
@@ -127,8 +126,7 @@ description: "ld.so, ld-linux.so – dynamic linker/loader"
 <dt><code>LD_DEBUG</code> (since glibc 2.1)</dt>
 <dd>Output verbose debugging information about operation of the dynamic linker. The content of this variable is one of more of the following categories, separated by colons, commas, or (if the value is quoted) spaces:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>help</i></dt>
 <dd>Specifying <i>help</i> in the value of this variable does not run the specified program, and displays a help message about which categories can be specified in this environment variable.</dd>
 <dt><i>all</i></dt>

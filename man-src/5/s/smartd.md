@@ -39,18 +39,18 @@ description: "smartd.conf – SMART Disk Monitoring Daemon Configuration File"
 <code># the second disk, start a long self-test every</code>
 <code># Sunday between 3 and 4 am.</code>
 <code>#</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/hda -a -m admin [at] example.com,root [at] localhost </code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/hdc -a -I 194 -I 5 -i 12 -s L/../../7/03</code>
+<code>&nbsp;&nbsp;/dev/hda -a -m admin [at] example.com,root [at] localhost </code>
+<code>&nbsp;&nbsp;/dev/hdc -a -I 194 -I 5 -i 12 -s L/../../7/03</code>
 <code>#</code>
 <code># SCSI disks. Send a TEST warning email to admin on</code>
 <code># startup.</code>
 <code>#</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sda</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sdb -m admin [at] example.com -M test</code>
+<code>&nbsp;&nbsp;/dev/sda</code>
+<code>&nbsp;&nbsp;/dev/sdb -m admin [at] example.com -M test</code>
 <code>#</code>
 <code># Strange device. It's SCSI. Start a scheduled</code>
 <code># long self test between 5 and 6 am Monday/Thursday</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/weird -d scsi -s L/../../(1|4)/05</code>
+<code>&nbsp;&nbsp;/dev/weird -d scsi -s L/../../(1|4)/05</code>
 <code>#</code>
 <code># An ATA disk may appear as a SCSI device to the</code>
 <code># OS. If a SCSI to ATA Translation (SAT) layer</code>
@@ -58,15 +58,15 @@ description: "smartd.conf – SMART Disk Monitoring Daemon Configuration File"
 <code># flagged with the '-d sat' option. This situation</code>
 <code># may become common with SATA disks in SAS and FC</code>
 <code># environments.</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sda -a -d sat</code>
+<code>&nbsp;&nbsp;/dev/sda -a -d sat</code>
 <code>#</code>
 <code># Three disks connected to a MegaRAID controller</code>
 <code># Start short self-tests daily between 1-2, 2-3, and</code>
 <code># 3-4 am.</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sda -d megaraid,0 -a -s S/../.././01</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sda -d megaraid,1 -a -s S/../.././02</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sda -d megaraid,2 -a -s S/../.././03</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/bus/0 -d megaraid,2 -a -s S/../.././03</code>
+<code>&nbsp;&nbsp;/dev/sda -d megaraid,0 -a -s S/../.././01</code>
+<code>&nbsp;&nbsp;/dev/sda -d megaraid,1 -a -s S/../.././02</code>
+<code>&nbsp;&nbsp;/dev/sda -d megaraid,2 -a -s S/../.././03</code>
+<code>&nbsp;&nbsp;/dev/bus/0 -d megaraid,2 -a -s S/../.././03</code>
 <code>#</code>
 <code># Four ATA disks on a 3ware 6/7/8000 controller.</code>
 <code># Start short self-tests daily between midnight and 1am,</code>
@@ -74,43 +74,43 @@ description: "smartd.conf – SMART Disk Monitoring Daemon Configuration File"
 <code># kernel series, /dev/sdX is deprecated in favor of</code>
 <code># /dev/tweN. For example replace /dev/sdc by /dev/twe0</code>
 <code># and /dev/sdd by /dev/twe1.</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sdc -d 3ware,0 -a -s S/../.././00</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sdc -d 3ware,1 -a -s S/../.././01</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sdd -d 3ware,2 -a -s S/../.././02</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sdd -d 3ware,3 -a -s S/../.././03</code>
+<code>&nbsp;&nbsp;/dev/sdc -d 3ware,0 -a -s S/../.././00</code>
+<code>&nbsp;&nbsp;/dev/sdc -d 3ware,1 -a -s S/../.././01</code>
+<code>&nbsp;&nbsp;/dev/sdd -d 3ware,2 -a -s S/../.././02</code>
+<code>&nbsp;&nbsp;/dev/sdd -d 3ware,3 -a -s S/../.././03</code>
 <code>#</code>
 <code># Two ATA disks on a 3ware 9000 controller.</code>
 <code># Start long self-tests Sundays between midnight and</code>
 <code># 1am and 2-3 am</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/twa0 -d 3ware,0 -a -s L/../../7/00</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/twa0 -d 3ware,1 -a -s L/../../7/02</code>
+<code>&nbsp;&nbsp;/dev/twa0 -d 3ware,0 -a -s L/../../7/00</code>
+<code>&nbsp;&nbsp;/dev/twa0 -d 3ware,1 -a -s L/../../7/02</code>
 <code>#</code>
 <code># Two SATA (not SAS) disks on a 3ware 9750 controller.</code>
 <code># Start long self-tests Sundays between midnight and</code>
 <code># 1am and 2-3 am</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/twl0 -d 3ware,0 -a -s L/../../7/00</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/twl0 -d 3ware,1 -a -s L/../../7/02</code>
+<code>&nbsp;&nbsp;/dev/twl0 -d 3ware,0 -a -s L/../../7/00</code>
+<code>&nbsp;&nbsp;/dev/twl0 -d 3ware,1 -a -s L/../../7/02</code>
 <code>#</code>
 <code># Three SATA disks on a HighPoint RocketRAID controller.</code>
 <code># Start short self-tests daily between 1-2, 2-3, and</code>
 <code># 3-4 am.</code>
 <code># under Linux</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sde -d hpt,1/1 -a -s S/../.././01</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sde -d hpt,1/2 -a -s S/../.././02</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sde -d hpt,1/3 -a -s S/../.././03</code>
+<code>&nbsp;&nbsp;/dev/sde -d hpt,1/1 -a -s S/../.././01</code>
+<code>&nbsp;&nbsp;/dev/sde -d hpt,1/2 -a -s S/../.././02</code>
+<code>&nbsp;&nbsp;/dev/sde -d hpt,1/3 -a -s S/../.././03</code>
 <code>#</code>
 <code># Two SATA disks connected to a HighPoint RocketRAID </code>
 <code># via a pmport device. Start long self-tests Sundays</code>
 <code># between midnight and 1am and 2-3 am.</code>
 <code># under Linux</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sde -d hpt,1/4/1 -a -s L/../../7/00</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sde -d hpt,1/4/2 -a -s L/../../7/02</code>
+<code>&nbsp;&nbsp;/dev/sde -d hpt,1/4/1 -a -s L/../../7/00</code>
+<code>&nbsp;&nbsp;/dev/sde -d hpt,1/4/2 -a -s L/../../7/02</code>
 <code># Three SATA disks connected to an Areca</code>
 <code># RAID controller. Start long self-tests Sundays</code>
 <code># between midnight and 3 am.</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sg2 -d areca,1 -a -s L/../../7/00</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sg2 -d areca,2 -a -s L/../../7/01</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/sg2 -d areca,3 -a -s L/../../7/02</code>
+<code>&nbsp;&nbsp;/dev/sg2 -d areca,1 -a -s L/../../7/00</code>
+<code>&nbsp;&nbsp;/dev/sg2 -d areca,2 -a -s L/../../7/01</code>
+<code>&nbsp;&nbsp;/dev/sg2 -d areca,3 -a -s L/../../7/02</code>
 <code>#</code>
 <code># The following line enables monitoring of the </code>
 <code># ATA Error Log and the Self-Test Error Log. </code>
@@ -118,31 +118,31 @@ description: "smartd.conf – SMART Disk Monitoring Daemon Configuration File"
 <code># and Usage Attributes, apart from Attributes</code>
 <code># 9, 194, and 231, and shows continued lines:</code>
 <code>#</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>/dev/hdd -l error&nbsp;<wbr>\</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-l selftest&nbsp;<wbr>\</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-t&nbsp;<wbr>\&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr># Attributes not tracked:</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-I 194&nbsp;<wbr>\&nbsp;<wbr>&nbsp;<wbr># temperature</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-I 231&nbsp;<wbr>\&nbsp;<wbr>&nbsp;<wbr># also temperature</code>
-<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-I 9&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr># power-on hours</code>
+<code>&nbsp;&nbsp;/dev/hdd -l error&nbsp;\</code>
+<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-l selftest&nbsp;\</code>
+<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-t&nbsp;\&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Attributes not tracked:</code>
+<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-I 194&nbsp;\&nbsp;&nbsp;# temperature</code>
+<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-I 231&nbsp;\&nbsp;&nbsp;# also temperature</code>
+<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-I 9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# power-on hours</code>
 <code>#</code>
 <code>################################################</code></pre>
 <h2>Configuration File Directives</h2>
 <p>If a non-comment entry in the configuration file is the text string <code>DEVICESCAN</code> in capital letters, then <code>smartd</code> will ignore any remaining lines in the configuration file, and will scan for devices. <code>DEVICESCAN</code> may optionally be followed by Directives that will apply to all devices that are found in the scan. Please see below for additional details. </p>
 <p> [NEW EXPERIMENTAL SMARTD FEATURE] If an entry in the configuration file starts with <code>DEFAULT</code> instead of a device name, then all directives in this entry are set as defaults for the next device entries. </p>
 <p> This configuration: </p>
-<pre>&nbsp;<wbr>&nbsp;<wbr>DEFAULT -a -R5! -W 2,40,45 -I 194 -s L/../../7/00 -m admin [at] example.com
-&nbsp;<wbr>&nbsp;<wbr>/dev/sda
-&nbsp;<wbr>&nbsp;<wbr>/dev/sdb
-&nbsp;<wbr>&nbsp;<wbr>/dev/sdc
-&nbsp;<wbr>&nbsp;<wbr>DEFAULT -H -m admin [at] example.com
-&nbsp;<wbr>&nbsp;<wbr>/dev/sdd
-&nbsp;<wbr>&nbsp;<wbr>/dev/sde -d removable</pre>
+<pre>&nbsp;&nbsp;DEFAULT -a -R5! -W 2,40,45 -I 194 -s L/../../7/00 -m admin [at] example.com
+&nbsp;&nbsp;/dev/sda
+&nbsp;&nbsp;/dev/sdb
+&nbsp;&nbsp;/dev/sdc
+&nbsp;&nbsp;DEFAULT -H -m admin [at] example.com
+&nbsp;&nbsp;/dev/sdd
+&nbsp;&nbsp;/dev/sde -d removable</pre>
 <p>has the same effect as: </p>
-<pre>&nbsp;<wbr>&nbsp;<wbr>/dev/sda -a -R5! -W 2,40,45 -I 194 -s L/../../7/00 -m admin [at] example.com
-&nbsp;<wbr>&nbsp;<wbr>/dev/sdb -a -R5! -W 2,40,45 -I 194 -s L/../../7/00 -m admin [at] example.com
-&nbsp;<wbr>&nbsp;<wbr>/dev/sdc -a -R5! -W 2,40,45 -I 194 -s L/../../7/00 -m admin [at] example.com
-&nbsp;<wbr>&nbsp;<wbr>/dev/sdd -H -m admin [at] example.com
-&nbsp;<wbr>&nbsp;<wbr>/dev/sde -d removable -H -m admin [at] example.com</pre>
+<pre>&nbsp;&nbsp;/dev/sda -a -R5! -W 2,40,45 -I 194 -s L/../../7/00 -m admin [at] example.com
+&nbsp;&nbsp;/dev/sdb -a -R5! -W 2,40,45 -I 194 -s L/../../7/00 -m admin [at] example.com
+&nbsp;&nbsp;/dev/sdc -a -R5! -W 2,40,45 -I 194 -s L/../../7/00 -m admin [at] example.com
+&nbsp;&nbsp;/dev/sdd -H -m admin [at] example.com
+&nbsp;&nbsp;/dev/sde -d removable -H -m admin [at] example.com</pre>
 <p>The following are the Directives that may appear following the device name or <code>DEVICESCAN</code> or <code>DEFAULT</code> on any line of the <code>/etc/smartmontools/smartd.conf</code> configuration file. Note that <code>these are NOT command-line options for </code> <code>smartd</code>. The Directives below may appear in any order, following the device name. </p>
 <p> <code>For an ATA device,</code> if no Directives appear, then the device will be monitored as if the &#8216;-a&#8217; Directive (monitor all SMART properties) had been given. </p>
 <p> <code>If a SCSI disk is listed,</code> it will be monitored at the maximum implemented level: roughly equivalent to using the &#8216;-H -l selftest&#8217; options for an ATA disk. So with the exception of &#8216;-d&#8217;, &#8216;-m&#8217;, &#8216;-l selftest&#8217;, &#8216;-s&#8217;, and &#8216;-M&#8217;, the Directives below are ignored for SCSI disks. For SCSI disks, the &#8216;-m&#8217; Directive sends a warning email if the SMART status indicates a disk failure or problem, if the SCSI inquiry about disk status fails, or if new errors appear in the self-test log. </p>
@@ -206,7 +206,7 @@ description: "smartd.conf – SMART Disk Monitoring Daemon Configuration File"
 <p> <i>selfteststs[,ns]</i> &#8211; [ATA only] report if the Self-Test execution status has changed since the last check. The report will be logged as LOG_CRIT if the new status indicates an error. Appending &#8216;,ns&#8217; (no standby) to this directive is not implemented on Linux. </p>
 <p> <i>scterc,READTIME,WRITETIME</i> &#8211; [ATA only] sets the SCT Error Recovery Control settings to the specified values (deciseconds) when <code>smartd</code> starts up and has no further effect. Values of 0 disable the feature, other values less than 65 are probably not supported. For RAID configurations, this is typically set to 70,70 deciseconds. [Please see the <code>smartctl -l scterc</code> command-line option.] </p>
 <dt><code>-e NAME[,VALUE]</code></dt>
-<dd>Sets non-SMART device settings when <code>smartd</code> starts up and has no further effect. [Please see the <code>smartctl &#8211;set</code> command-line option.] Valid arguments are: </dd>
+<dd>Sets non-SMART device settings when <code>smartd</code> starts up and has no further effect. [Please see the <code>smartctl --set</code> command-line option.] Valid arguments are: </dd>
 <p> <i>aam,[N|off]</i> &#8211; [ATA only] Sets the Automatic Acoustic Management (AAM) feature. </p>
 <p> <i>apm,[N|off]</i> &#8211; [ATA only] Sets the Advanced Power Management (APM) feature. </p>
 <p> <i>lookahead,[on|off]</i> &#8211; [ATA only] Sets the read look-ahead feature. </p>
@@ -216,8 +216,7 @@ description: "smartd.conf – SMART Disk Monitoring Daemon Configuration File"
 <dt><code>-s REGEXP</code></dt>
 <dd>Run Self-Tests or Offline Immediate Tests, at scheduled times. A Self- or Offline Immediate Test will be run at the end of periodic device polling, if all 12 characters of the string <code>T/MM/DD/d/HH</code> match the extended regular expression <code>REGEXP</code>. Here:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>T</code></dt>
 <dd>is the type of the test. The values that <code>smartd</code> will try to match (in turn) are: &#8216;L&#8217; for a <code>L</code>ong Self-Test, &#8216;S&#8217; for a <code>S</code>hort Self-Test, &#8216;C&#8217; for a <code>C</code>onveyance Self-Test (ATA only), and &#8216;O&#8217; for an <code>O</code>ffline Immediate Test (ATA only). As soon as a match is found, the test will be started and no additional matches will be sought for that device and that polling cycle. </dd>
 <p> To run scheduled Selective Self-Tests, use &#8216;n&#8217; for <code>n</code>ext span, &#8216;r&#8217; to <code>r</code>edo last span, or &#8216;c&#8217; to <code>c</code>ontinue with next span or redo last span based on status of last test. The LBA range is based on the first span from the last test. See the <code>smartctl -t select,[next|redo|cont]</code> options for further info. </p>
@@ -276,8 +275,7 @@ description: "smartd.conf – SMART Disk Monitoring Daemon Configuration File"
 <p> The return status of the executable is recorded by <code>smartd</code> in SYSLOG. The executable is not expected to write to STDOUT or STDERR. If it does, then this is interpreted as indicating that something is going wrong with your executable, and a fragment of this output is logged to SYSLOG to help you to understand the problem. Normally, if you wish to leave some record behind, the executable should send mail or write to a file or device. </p>
 <p> Before running the executable, <code>smartd</code> sets a number of environment variables. These environment variables may be used to control the executable&#8217;s behavior. The environment variables exported by <code>smartd</code> are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>SMARTD_MAILER</code></dt>
 <dd>is set to the argument of -M exec, if present or else to &#8216;mail&#8217; (examples: /bin/mail, mail).</dd>
 <dt><code>SMARTD_DEVICE</code></dt>
@@ -341,12 +339,12 @@ description: "smartd.conf – SMART Disk Monitoring Daemon Configuration File"
 <p> A common use of this Directive is to track the device Temperature (often ID=194 or 231). It is also useful for understanding how different types of system behavior affects the values of certain Attributes. </p>
 <p> If the optional flag &#8216;!&#8217; is appended, a change of the Raw value is considered critical. The report will be logged as LOG_CRIT and a warning email will be sent if &#8216;-m&#8217; is specified. An example is &#8216;-R 5!&#8217; to warn when new sectors are reallocated.</p>
 <dt><code>-C ID[+]</code></dt>
-<dd>[ATA only] Report if the current number of pending sectors is non-zero. Here <code>ID</code> is the id number of the Attribute whose raw value is the Current Pending Sector count. The allowed range of <code>ID</code> is 0 to 255 inclusive. To turn off this reporting, use ID&nbsp;<wbr>=&nbsp;<wbr>0. If the <code>-C ID</code> option is not given, then it defaults to <code>-C 197</code> (since Attribute 197 is generally used to monitor pending sectors). If the name of this Attribute is changed by a &#8216;-v 197,FORMAT,NAME&#8217; directive, the default is changed to <code>-C 0</code>. </dd>
+<dd>[ATA only] Report if the current number of pending sectors is non-zero. Here <code>ID</code> is the id number of the Attribute whose raw value is the Current Pending Sector count. The allowed range of <code>ID</code> is 0 to 255 inclusive. To turn off this reporting, use ID&nbsp;=&nbsp;0. If the <code>-C ID</code> option is not given, then it defaults to <code>-C 197</code> (since Attribute 197 is generally used to monitor pending sectors). If the name of this Attribute is changed by a &#8216;-v 197,FORMAT,NAME&#8217; directive, the default is changed to <code>-C 0</code>. </dd>
 <p> If &#8216;+&#8217; is specified, a report is only printed if the number of sectors has increased between two check cycles. Some disks do not reset this attribute when a bad sector is reallocated. See also &#8216;-v 197,increasing&#8217; below. </p>
 <p> The warning email counter is reset if the number of pending sectors dropped to 0. This typically happens when all pending sectors have been reallocated or could be read again. </p>
 <p> A pending sector is a disk sector (containing 512 bytes of your data) which the device would like to mark as &#8220;bad&quot; and reallocate. Typically this is because your computer tried to read that sector, and the read failed because the data on it has been corrupted and has inconsistent Error Checking and Correction (ECC) codes. This is important to know, because it means that there is some unreadable data on the disk. The problem of figuring out what file this data belongs to is operating system and file system specific. You can typically force the sector to reallocate by writing to it (translation: make the device substitute a spare good sector for the bad one) but at the price of losing the 512 bytes of data stored there.</p>
 <dt><code>-U ID[+]</code></dt>
-<dd>[ATA only] Report if the number of offline uncorrectable sectors is non-zero. Here <code>ID</code> is the id number of the Attribute whose raw value is the Offline Uncorrectable Sector count. The allowed range of <code>ID</code> is 0 to 255 inclusive. To turn off this reporting, use ID&nbsp;<wbr>=&nbsp;<wbr>0. If the <code>-U ID</code> option is not given, then it defaults to <code>-U 198</code> (since Attribute 198 is generally used to monitor offline uncorrectable sectors). If the name of this Attribute is changed by a &#8216;-v 198,FORMAT,NAME&#8217; (except &#8216;-v 198,FORMAT,Offline_Scan_UNC_SectCt&#8217;), directive, the default is changed to <code>-U 0</code>. </dd>
+<dd>[ATA only] Report if the number of offline uncorrectable sectors is non-zero. Here <code>ID</code> is the id number of the Attribute whose raw value is the Offline Uncorrectable Sector count. The allowed range of <code>ID</code> is 0 to 255 inclusive. To turn off this reporting, use ID&nbsp;=&nbsp;0. If the <code>-U ID</code> option is not given, then it defaults to <code>-U 198</code> (since Attribute 198 is generally used to monitor offline uncorrectable sectors). If the name of this Attribute is changed by a &#8216;-v 198,FORMAT,NAME&#8217; (except &#8216;-v 198,FORMAT,Offline_Scan_UNC_SectCt&#8217;), directive, the default is changed to <code>-U 0</code>. </dd>
 <p> If &#8216;+&#8217; is specified, a report is only printed if the number of sectors has increased since the last check cycle. Some disks do not reset this attribute when a bad sector is reallocated. See also &#8216;-v 198,increasing&#8217; below. </p>
 <p> The warning email counter is reset if the number of offline uncorrectable sectors dropped to 0. This typically happens when all offline uncorrectable sectors have been reallocated or could be read again. </p>
 <p> An offline uncorrectable sector is a disk sector which was not readable during an off-line scan or a self-test. This is important to know, because if you have data stored in this disk sector, and you need to read it, the read will fail. Please see the previous &#8216;-C&#8217; option for more details.</p>

@@ -4,6 +4,7 @@ name: "setup_irq"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-setup_irq/"
+description: "setup_irq - setup an interrupt"
 ---
 
 setup_irq - setup an interrupt
@@ -15,7 +16,7 @@ setup_irq - setup an interrupt
 <h2>Arguments</h2>
 
 <i>irq</i>
-<dl><dd></dd><dd>Interrupt line to setup</dd></dl>
+<dl><dd>Interrupt line to setup</dd></dl>
  
 
  <i>act</i>

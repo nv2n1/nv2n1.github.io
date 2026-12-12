@@ -4,6 +4,7 @@ name: "stdfilesystemdirectory_entryassign"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemdirectory_entryassign/"
+description: "std::filesystem::directory_entry::assign - std::filesystem::directory_entry::assign"
 ---
 
 std::filesystem::directory_entry::assign - std::filesystem::directory_entry::assign

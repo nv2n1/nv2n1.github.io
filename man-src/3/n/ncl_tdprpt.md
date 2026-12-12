@@ -4,6 +4,7 @@ name: "ncl_tdprpt"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdprpt/"
+description: "TDPRPT - Given the coordinates of a point in 3-space, get the coordinates of its projection in the projection plane."
 ---
 
 TDPRPT - Given the coordinates of a point in 3-space, get the coordinates of its projection in the projection plane.

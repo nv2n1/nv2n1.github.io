@@ -27,8 +27,8 @@ description: "gnutls_x509_crt_get_extension_info – API function"
 <h2>DESCRIPTION</h2>
 <p> This function will return the requested extension OID in the certificate, and the critical flag for it. The extension OID will be stored as a string in the provided buffer. Use <code>gnutls_x509_crt_get_extension()</code> to extract the data. </p>
 <p> If the buffer provided is not long enough to hold the output, then<br/>
-&nbsp;<wbr><i>oid_size</i>&nbsp;<wbr>is updated and&nbsp;<wbr><code>GNUTLS_E_SHORT_MEMORY_BUFFER</code>&nbsp;<wbr>will be returned. The <i>oid</i> returned will be null terminated, although<br/>
-&nbsp;<wbr><i>oid_size</i>&nbsp;<wbr>will not account for the trailing null.</p>
+&nbsp;<i>oid_size</i>&nbsp;is updated and&nbsp;<code>GNUTLS_E_SHORT_MEMORY_BUFFER</code>&nbsp;will be returned. The <i>oid</i> returned will be null terminated, although<br/>
+&nbsp;<i>oid_size</i>&nbsp;will not account for the trailing null.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise a negative error code is returned. If you have reached the last extension available <code>GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE</code> will be returned.</p>
 <h2>REPORTING BUGS</h2>

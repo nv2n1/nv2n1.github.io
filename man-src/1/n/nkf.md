@@ -55,15 +55,14 @@ description: "nkf – Network Kanji Filter"
 <dd> Specify the escape sequence for US-ASCII/JIS X 0201 Roman. (DEFAULT B)</dd>
 <dt><code>-r</code></dt>
 <dd> {de/en}crypt ROT13/47</dd>
-<dt><code>-h[123] &#8211;hiragana &#8211;katakana &#8211;katakana-hiragana</code></dt>
-<dd>
-</dd><dl>
+<dt><code>-h[123] --hiragana --katakana --katakana-hiragana</code></dt>
 <dl>
-<dt><code>-h1 &#8211;hiragana</code></dt>
+<dl>
+<dt><code>-h1 --hiragana</code></dt>
 <dd> Katakana to Hiragana conversion.</dd>
-<dt><code>-h2 &#8211;katakana</code></dt>
+<dt><code>-h2 --katakana</code></dt>
 <dd> Hiragana to Katakana conversion.</dd>
-<dt><code>-h3 &#8211;katakana-hiragana</code></dt>
+<dt><code>-h3 --katakana-hiragana</code></dt>
 <dd> Katakana to Hiragana and Hiragana to Katakana conversion.</dd></dl>
 </dl>
 <dl>
@@ -146,13 +145,13 @@ description: "nkf – Network Kanji Filter"
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;fj &#8211;unix &#8211;mac &#8211;msdos &#8211;windows</code></dt>
+<dt><code>--fj --unix --mac --msdos --windows</code></dt>
 <dd> Convert for these systems.</dd>
-<dt><code>&#8211;jis &#8211;euc &#8211;sjis &#8211;mime &#8211;base64</code></dt>
+<dt><code>--jis --euc --sjis --mime --base64</code></dt>
 <dd> Convert to named code.</dd>
-<dt><code>&#8211;jis-input &#8211;euc-input &#8211;sjis-input &#8211;mime-input &#8211;base64-input</code></dt>
+<dt><code>--jis-input --euc-input --sjis-input --mime-input --base64-input</code></dt>
 <dd> Assume input system</dd>
-<dt><code>&#8211;ic=</code>input codeset<code> &#8211;oc=</code>output codeset</dt>
+<dt><code>--ic=</code>input codeset<code> --oc=</code>output codeset</dt>
 <dd> Set the input or output codeset. NKF supports following codesets and those codeset names are case insensitive.</dd>
 <dl>
 <dl>
@@ -161,10 +160,8 @@ description: "nkf – Network Kanji Filter"
 <dt>EUC-JP (eucJP-nkf)</dt>
 <dd> a.k.a. AT&amp;T JIS, Japanese EUC, UJIS</dd>
 <dt>eucJP-ascii</dt>
-<dd>
-</dd><dt>eucJP-ms</dt>
-<dd>
-</dd><dt>CP51932</dt>
+<dt>eucJP-ms</dt>
+<dt>CP51932</dt>
 <dd> Microsoft Version of EUC-JP.</dd>
 <dt>Shift_JIS</dt>
 <dd> a.k.a. SJIS, MS_Kanji</dd>
@@ -201,29 +198,29 @@ description: "nkf – Network Kanji Filter"
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;fb-{skip, html, xml, perl, java, subchar}</code></dt>
+<dt><code>--fb-{skip, html, xml, perl, java, subchar}</code></dt>
 <dd> Specify the way that nkf handles unassigned characters. Without this option, &#8211;fb-skip is assumed.</dd>
-<dt><code>&#8211;prefix=</code>escape charactertarget character<code>..</code></dt>
+<dt><code>--prefix=</code>escape charactertarget character<code>..</code></dt>
 <dd> When nkf converts to Shift_JIS, nkf adds a specified escape character to specified 2nd byte of Shift_JIS characters. 1st byte of argument is the escape character and following bytes are target characters.</dd>
-<dt><code>&#8211;no-cp932ext</code></dt>
+<dt><code>--no-cp932ext</code></dt>
 <dd> Handle the characters extended in CP932 as unassigned characters.</dd>
-<dt><code>&#8211;no-best-fit-chars</code></dt>
+<dt><code>--no-best-fit-chars</code></dt>
 <dd> When Unicode to Encoded byte conversion, don&#8217;t convert characters which is not round trip safe. When Unicode to Unicode conversion, with this and -x option, nkf can be used as UTF converter. (In other words, without this and -x option, nkf doesn&#8217;t save some characters) </dd>
 <p> When nkf converts strings that related to path, you should use this opion.</p>
-<dt><code>&#8211;cap-input</code></dt>
+<dt><code>--cap-input</code></dt>
 <dd> Decode hex encoded characters.</dd>
-<dt><code>&#8211;url-input</code></dt>
+<dt><code>--url-input</code></dt>
 <dd> Unescape percent escaped characters.</dd>
-<dt><code>&#8211;numchar-input</code></dt>
+<dt><code>--numchar-input</code></dt>
 <dd> Decode character reference, such as &#8220;&amp;#&#8230;.;&#8221;.</dd>
-<dt><code>&#8211;in-place[=</code><i></i><i>SUFFIX</i><i></i><code>]</code> <code>&#8211;overwrite[=</code><i></i><i>SUFFIX</i><i></i><code>]</code></dt>
+<dt><code>--in-place[=</code><i></i><i>SUFFIX</i><i></i><code>]</code> <code>--overwrite[=</code><i></i><i>SUFFIX</i><i></i><code>]</code></dt>
 <dd> Overwrite <code>original</code> listed files by filtered result. </dd>
 <p> <code>Note</code> &#8211;overwrite preserves timestamps of original files.</p>
-<dt><code>&#8211;guess=[12]</code></dt>
+<dt><code>--guess=[12]</code></dt>
 <dd> Print guessed encoding and newline. (2 is default, 1 is only encoding)</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print nkf&#8217;s help.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print nkf&#8217;s version.</dd>
 <dt><code>&#8212;</code></dt>
 <dd> Ignore rest of -option.</dd></dl>

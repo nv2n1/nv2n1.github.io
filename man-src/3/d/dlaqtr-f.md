@@ -36,7 +36,7 @@ description: "dlaqtr.f –"
  [ d ] [ q ]
  This subroutine is designed for the condition number estimation
  in routine DTRSNA.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>LTRAN</i> </dd>
@@ -88,7 +88,7 @@ description: "dlaqtr.f –"
  a small number in DLALN2 to keep nonsingularity.
  NOTE: In the interests of speed, this routine does not
  check the inputs for errors.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

@@ -18,7 +18,7 @@ description: "mbsnrtowcs – convert a multibyte string to a wide-character stri
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>mbsnrtowcs</code>(): </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>Since glibc 2.10:</dt>
 <dd> <p> _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L </p>

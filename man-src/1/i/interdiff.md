@@ -19,8 +19,7 @@ description: "interdiff – show differences between two diff files"
 <p> To reverse a patch, use /dev/null for <i>diff2</i>. </p>
 <p> To reduce the amount of context in a patch, use: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 interdiff -U1 /dev/null patchfile
 </pre>
@@ -31,86 +30,68 @@ interdiff -U1 /dev/null patchfile
 <h2>OPTIONS</h2>
 <p> <code>-h</code></p>
 <dl>
-<dt>
-</dt><dd> Ignored, for compatibility with older versions of interdiff. This option will go away soon.</dd></dl>
-<p> <code>-p</code> <i>n</i>, <code>&#8211;strip-match=</code><i>n</i></p>
+<dd> Ignored, for compatibility with older versions of interdiff. This option will go away soon.</dd></dl>
+<p> <code>-p</code> <i>n</i>, <code>--strip-match=</code><i>n</i></p>
 <dl>
-<dt>
-</dt><dd> When comparing filenames, ignore the first <i>n</i> pathname components from both patches. (This is similar to the <code>-p</code> option to GNU <code><a href="/docs/linux/man/1-patch/">patch</a></code>(1).)</dd></dl>
-<p> <code>-q</code>, <code>&#8211;quiet</code></p>
+<dd> When comparing filenames, ignore the first <i>n</i> pathname components from both patches. (This is similar to the <code>-p</code> option to GNU <code><a href="/docs/linux/man/1-patch/">patch</a></code>(1).)</dd></dl>
+<p> <code>-q</code>, <code>--quiet</code></p>
 <dl>
-<dt>
-</dt><dd> Quieter output. Don&#8217;t emit rationale lines at the beginning of each patch.</dd></dl>
-<p> <code>-U</code> <i>n</i>, <code>&#8211;unified=</code><i>n</i></p>
+<dd> Quieter output. Don&#8217;t emit rationale lines at the beginning of each patch.</dd></dl>
+<p> <code>-U</code> <i>n</i>, <code>--unified=</code><i>n</i></p>
 <dl>
-<dt>
-</dt><dd> Attempt to display <i>n</i> lines of context (requires at least <i>n</i> lines of context in both input files). (This is similar to the <code>-U</code> option to GNU <code><a href="/docs/linux/man/1-diff/">diff</a></code>(1).)</dd></dl>
-<p> <code>-d</code> <i>PATTERN</i>, <code>&#8211;drop-context=</code><i>PATTERN</i></p>
+<dd> Attempt to display <i>n</i> lines of context (requires at least <i>n</i> lines of context in both input files). (This is similar to the <code>-U</code> option to GNU <code><a href="/docs/linux/man/1-diff/">diff</a></code>(1).)</dd></dl>
+<p> <code>-d</code> <i>PATTERN</i>, <code>--drop-context=</code><i>PATTERN</i></p>
 <dl>
-<dt>
-</dt><dd> Don&#8217;t display any context on files that match the shell wildcard <i>PATTERN</i>. This option can be given multiple times. </dd>
+<dd> Don&#8217;t display any context on files that match the shell wildcard <i>PATTERN</i>. This option can be given multiple times. </dd>
 <p> Note that the interpretation of the shell wildcard pattern does not count slash characters or periods as special (in other words, no flags are given to <code>fnmatch</code>). This is so that &#8220;*/basename&#8221;-type patterns can be given without limiting the number of pathname components.</dl>
-<p> <code>-i</code>, <code>&#8211;ignore-case</code></p>
+<p> <code>-i</code>, <code>--ignore-case</code></p>
 <dl>
-<dt>
-</dt><dd> Consider upper- and lower-case to be the same.</dd></dl>
-<p> <code>-w</code>, <code>&#8211;ignore-all-space</code></p>
+<dd> Consider upper- and lower-case to be the same.</dd></dl>
+<p> <code>-w</code>, <code>--ignore-all-space</code></p>
 <dl>
-<dt>
-</dt><dd> Ignore whitespace changes in patches.</dd></dl>
-<p> <code>-b</code>, <code>&#8211;ignore-space-change</code></p>
+<dd> Ignore whitespace changes in patches.</dd></dl>
+<p> <code>-b</code>, <code>--ignore-space-change</code></p>
 <dl>
-<dt>
-</dt><dd> Ignore changes in the amount of whitespace.</dd></dl>
-<p> <code>-B</code>, <code>&#8211;ignore-blank-lines</code></p>
+<dd> Ignore changes in the amount of whitespace.</dd></dl>
+<p> <code>-B</code>, <code>--ignore-blank-lines</code></p>
 <dl>
-<dt>
-</dt><dd> Ignore changes whose lines are all blank.</dd></dl>
-<p> <code>-z</code>, <code>&#8211;decompress</code></p>
+<dd> Ignore changes whose lines are all blank.</dd></dl>
+<p> <code>-z</code>, <code>--decompress</code></p>
 <dl>
-<dt>
-</dt><dd> Decompress files with extensions .gz and .bz2.</dd></dl>
-<p> <code>&#8211;interpolate</code></p>
+<dd> Decompress files with extensions .gz and .bz2.</dd></dl>
+<p> <code>--interpolate</code></p>
 <dl>
-<dt>
-</dt><dd> Run as &#8220;interdiff&#8221;. This is the default.</dd></dl>
-<p> <code>&#8211;combine</code></p>
+<dd> Run as &#8220;interdiff&#8221;. This is the default.</dd></dl>
+<p> <code>--combine</code></p>
 <dl>
-<dt>
-</dt><dd> Run as &#8220;combinediff&#8221;. See <code><a href="/docs/linux/man/1-combinediff/">combinediff</a></code>(1) for more information about how the behaviour is altered in this mode.</dd></dl>
-<p> <code>&#8211;no-revert-omitted</code></p>
+<dd> Run as &#8220;combinediff&#8221;. See <code><a href="/docs/linux/man/1-combinediff/">combinediff</a></code>(1) for more information about how the behaviour is altered in this mode.</dd></dl>
+<p> <code>--no-revert-omitted</code></p>
 <dl>
-<dt>
-</dt><dd> (For interpolation mode only) When a file is changed by the first patch but not by the second, don&#8217;t revert that change.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<dd> (For interpolation mode only) When a file is changed by the first patch but not by the second, don&#8217;t revert that change.</dd></dl>
+<p> <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Display a short usage message.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> Display a short usage message.</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Display the version number of interdiff.</dd></dl>
+<dd> Display the version number of interdiff.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Basic usage: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 interdiff -z 3.2pre1.patch.gz 3.2pre2.patch.gz
 </pre>
 </dd></dl>
 <p> Reversing a patch: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 interdiff patch /dev/null
 </pre>
 </dd></dl>
 <p> Reversing part of a patch (and ignoring the rest): </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 filterdiff -i file.c patchfile | \
   interdiff /dev/stdin /dev/null
@@ -124,9 +105,7 @@ filterdiff -i file.c patchfile | \
 <h2>AUTHORS</h2>
 <p> <code>Tim Waugh</code> &lt;twaugh [at] redhat.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> Package maintainer</dd></dl>
+<dd> Package maintainer</dd></dl>
 <p> <code>Michael K. Johnson</code> &lt;johnsonm [at] redhat.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> Original man page contributor</dd></dl>
+<dd> Original man page contributor</dd></dl>

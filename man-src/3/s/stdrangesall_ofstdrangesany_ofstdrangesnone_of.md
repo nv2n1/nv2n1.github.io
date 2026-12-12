@@ -4,6 +4,7 @@ name: "stdrangesall_ofstdrangesany_ofstdrangesnone_of"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangesall_ofstdrangesany_ofstdrangesnone_of/"
+description: "std::ranges::all_of,std::ranges::any_of,std::ranges::none_of - std::ranges::all_of,std::ranges::any_of,std::ranges::none_of"
 ---
 
 std::ranges::all_of,std::ranges::any_of,std::ranges::none_of - std::ranges::all_of,std::ranges::any_of,std::ranges::none_of
@@ -61,71 +62,71 @@ At most last - first applications of the predicate and the projection.
 
 <h2>First version</h2>
 
-&nbsp;<wbr>&nbsp;struct all_of_fn { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt; InputIterator I, Sentinel&lt;I&gt; S, class Proj = std::identity, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;IndirectUnaryPredicate&lt;projected&lt;I, Proj&gt;&gt; Pred &gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool operator()( I first, S last, Pred pred, Proj proj = {} ) const 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return ranges::find_if_not(first, last, std::ref(pred), std::ref(proj)) == last; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;struct all_of_fn { 
+&nbsp;&nbsp;&nbsp;&nbsp;template&lt; InputIterator I, Sentinel&lt;I&gt; S, class Proj = std::identity, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IndirectUnaryPredicate&lt;projected&lt;I, Proj&gt;&gt; Pred &gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;bool operator()( I first, S last, Pred pred, Proj proj = {} ) const 
+&nbsp;&nbsp;&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return ranges::find_if_not(first, last, std::ref(pred), std::ref(proj)) == last; 
+&nbsp;&nbsp;&nbsp;&nbsp;} 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt; InputRange R, class Proj = std::identity, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt; Pred &gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool operator()( R&amp;&amp; r, Pred pred, Proj proj = {} ) const 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return operator()(ranges::begin(r), ranges::end(r), std::ref(pred), std::ref(proj)); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;}; 
+&nbsp;&nbsp;&nbsp;&nbsp;template&lt; InputRange R, class Proj = std::identity, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt; Pred &gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;bool operator()( R&amp;&amp; r, Pred pred, Proj proj = {} ) const 
+&nbsp;&nbsp;&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return operator()(ranges::begin(r), ranges::end(r), std::ref(pred), std::ref(proj)); 
+&nbsp;&nbsp;&nbsp;&nbsp;} 
+&nbsp;&nbsp;}; 
 
  
-&nbsp;<wbr>&nbsp;inline constexpr all_of_fn all_of;
+&nbsp;&nbsp;inline constexpr all_of_fn all_of;
 
 <h2>Second version</h2>
 
-&nbsp;<wbr>&nbsp;struct any_of_fn { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt; InputIterator I, Sentinel&lt;I&gt; S, class Proj = std::identity, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;IndirectUnaryPredicate&lt;projected&lt;I, Proj&gt;&gt; Pred &gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool operator()( I first, S last, Pred pred, Proj proj = {} ) const 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return ranges::find_if(first, last, std::ref(pred), std::ref(proj)) != last; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;struct any_of_fn { 
+&nbsp;&nbsp;&nbsp;&nbsp;template&lt; InputIterator I, Sentinel&lt;I&gt; S, class Proj = std::identity, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IndirectUnaryPredicate&lt;projected&lt;I, Proj&gt;&gt; Pred &gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;bool operator()( I first, S last, Pred pred, Proj proj = {} ) const 
+&nbsp;&nbsp;&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return ranges::find_if(first, last, std::ref(pred), std::ref(proj)) != last; 
+&nbsp;&nbsp;&nbsp;&nbsp;} 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt; InputRange R, class Proj = std::identity, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt; Pred &gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool operator()( R&amp;&amp; r, Pred pred, Proj proj = {} ) const 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return operator()(ranges::begin(r), ranges::end(r), std::ref(pred), std::ref(proj)); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;}; 
+&nbsp;&nbsp;&nbsp;&nbsp;template&lt; InputRange R, class Proj = std::identity, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt; Pred &gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;bool operator()( R&amp;&amp; r, Pred pred, Proj proj = {} ) const 
+&nbsp;&nbsp;&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return operator()(ranges::begin(r), ranges::end(r), std::ref(pred), std::ref(proj)); 
+&nbsp;&nbsp;&nbsp;&nbsp;} 
+&nbsp;&nbsp;}; 
 
  
-&nbsp;<wbr>&nbsp;inline constexpr any_of_fn any_of; 
+&nbsp;&nbsp;inline constexpr any_of_fn any_of; 
 
  
 Third version 
 
  
-&nbsp;<wbr>&nbsp;struct none_of_fn { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt; InputIterator I, Sentinel&lt;I&gt; S, class Proj = std::identity, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;IndirectUnaryPredicate&lt;projected&lt;I, Proj&gt;&gt; Pred &gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool operator()( I first, S last, Pred pred, Proj proj = {} ) const 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return ranges::find_if(first, last, std::ref(pred), std::ref(proj)) == last; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;struct none_of_fn { 
+&nbsp;&nbsp;&nbsp;&nbsp;template&lt; InputIterator I, Sentinel&lt;I&gt; S, class Proj = std::identity, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IndirectUnaryPredicate&lt;projected&lt;I, Proj&gt;&gt; Pred &gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;bool operator()( I first, S last, Pred pred, Proj proj = {} ) const 
+&nbsp;&nbsp;&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return ranges::find_if(first, last, std::ref(pred), std::ref(proj)) == last; 
+&nbsp;&nbsp;&nbsp;&nbsp;} 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt; InputRange R, class Proj = std::identity, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt; Pred &gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool operator()( R&amp;&amp; r, Pred pred, Proj proj = {} ) const 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return operator()(ranges::begin(r), ranges::end(r), std::ref(pred), std::ref(proj)); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;}; 
+&nbsp;&nbsp;&nbsp;&nbsp;template&lt; InputRange R, class Proj = std::identity, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt; Pred &gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;bool operator()( R&amp;&amp; r, Pred pred, Proj proj = {} ) const 
+&nbsp;&nbsp;&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return operator()(ranges::begin(r), ranges::end(r), std::ref(pred), std::ref(proj)); 
+&nbsp;&nbsp;&nbsp;&nbsp;} 
+&nbsp;&nbsp;}; 
 
  
-&nbsp;<wbr>&nbsp;inline constexpr none_of_fn none_of;
+&nbsp;&nbsp;inline constexpr none_of_fn none_of;
 
 <h2>Example</h2>
 
@@ -169,17 +170,17 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Among the numbers: 2 4 6 8 10 12 14 16 18 20 
-&nbsp;<wbr>&nbsp;All numbers are even 
-&nbsp;<wbr>&nbsp;None of them are odd 
-&nbsp;<wbr>&nbsp;At least one number is divisible by 7
+&nbsp;&nbsp;Among the numbers: 2 4 6 8 10 12 14 16 18 20 
+&nbsp;&nbsp;All numbers are even 
+&nbsp;&nbsp;None of them are odd 
+&nbsp;&nbsp;At least one number is divisible by 7
 
 <h2>See also</h2>
 
 all_of 
 any_of 
 none_of checks if a predicate is true for all, any or none of the elements in a range 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

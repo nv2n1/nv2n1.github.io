@@ -4,6 +4,7 @@ name: "ncl_ezmxy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ezmxy/"
+description: "EZMXY - Draws, in a manner determined by the current values of the control parameters, a complete graph of one or more curves, each defined by a set of..."
 ---
 
 EZMXY - Draws, in a manner determined by the current values of the control parameters, a complete graph of one or more curves, each defined by a set of points (XDRA(I),YDRA(I,J)) (or (XDRA(I),YDRA(J,I)) or (XDRA(I,J),YDRA(I,J)) or (XDRA(J,I),YDRA(J,I)), depending on the current value of 'ROW.'), for I from 1 to NPTS. The curve number J runs from 1 to MANY. The argument GLAB may be used to specify a &quot;graph label&quot;, to be placed at the top of the graph. 
@@ -15,17 +16,17 @@ EZMXY - Draws, in a manner determined by the current values of the control param
  int npts, char *glab)
 <h2>Description</h2><dl COMPACT><dt>XDRA
 </dt><dd>(an input array of type REAL, dimensioned NPTS or IDXY x MANY or IDXY x NPTS, depending on the current value of 'ROW.') contains curve-point X coordinates. The current value of 'NULL/1.' (default value &quot;1.E36&quot;) may be used in XDRA to signal missing points; curve segments on either side of a missing point are not drawn. Note: Because all non-missing coordinates are used in figuring the minimum and maximum user values along a given axis, it is safest to mark both coordinates as &quot;missing&quot;.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If 'ROW.' has the absolute value &quot;1.&quot; (the default), XDRA is singly-dimensioned. It is subscripted by point number.
 </dd><dt>&bull;
 </dt><dd>If 'ROW.' has the absolute value &quot;2.&quot; or greater, XDRA is doubly-dimensioned. It is subscripted by point number and curve number, in that order if 'ROW.' is positive (the default), and in the reverse order if 'ROW.' is negative.</dd></dl></dl><dt>YDRA
 </dt><dd>(an input array of type REAL, dimensioned IDXY x MANY or IDXY x NPTS, depending on the current value of 'ROW.') contains curve-point Y coordinates. The current value of 'NULL/1.' (default value &quot;1.E36&quot;) may be used in YDRA to signal missing points; curve segments on either side of a missing point are not drawn. Note: Because all non-missing coordinates are used in figuring the minimum and maximum user values along a given axis, it is safest to mark both coordinates as &quot;missing&quot;.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If 'ROW.' is positive (the default), YDRA is subscripted by point number and curve number, in that order.
 </dd><dt>&bull;
 </dt><dd>If 'ROW.' is negative, YDRA is subscripted by curve number and point number, in that order.</dd></dl></dl><dt>IDXY
 </dt><dd>(an input expression of type INTEGER) is the first dimension of the arrays XDRA (if it is doubly-dimensioned) and YDRA (unconditionally), required by EZMXY in order to index these arrays properly.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If 'ROW.' is positive (the default), IDXY must be greater than or equal to NPTS.
 </dd><dt>&bull;
 </dt><dd>If 'ROW.' is negative, IDXY must be greater than or equal to MANY.</dd></dl></dl><dt>MANY

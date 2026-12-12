@@ -13,25 +13,25 @@ description: "kdeoptions – Common commandline options for all applications bas
 <dt> <i>KDE application</i> [KDE Generic Options]</dt></dl>
 <h2>Options</h2>
 <dd>The following options apply to all KDE applications: </dd>
-<p> <code>&#8211;caption</code> <i>caption</i></p>
+<p> <code>--caption</code> <i>caption</i></p>
 <dl>
 <dd>Use <i>caption</i> as name in the titlebar.</dd></dl>
-<p> <code>&#8211;icon</code> <i>icon</i></p>
+<p> <code>--icon</code> <i>icon</i></p>
 <dl>
 <dd>Use <i>icon</i> as the application icon.</dd></dl>
-<p> <code>&#8211;config</code> <i>filename</i></p>
+<p> <code>--config</code> <i>filename</i></p>
 <dl>
 <dd>Use the alternative configuration <i>filename</i></dd></dl>
-<p> <code>&#8211;nocrashhandler</code></p>
+<p> <code>--nocrashhandler</code></p>
 <dl>
 <dd>Disable the crash handler, to get core dumps.</dd></dl>
-<p> <code>&#8211;waitforwm</code></p>
+<p> <code>--waitforwm</code></p>
 <dl>
 <dd>Waits for a WM_NET compatible windowmanager.</dd></dl>
-<p> <code>&#8211;style</code> <i>style</i></p>
+<p> <code>--style</code> <i>style</i></p>
 <dl>
 <dd>Sets the application GUI style.</dd></dl>
-<p> <code>&#8211;geometry</code> <i>geometry</i></p>
+<p> <code>--geometry</code> <i>geometry</i></p>
 <dl>
 <dd>Sets the client geometry of the main widget.</dd></dl>
 <h2>See Also</h2>

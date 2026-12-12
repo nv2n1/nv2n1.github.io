@@ -4,6 +4,7 @@ name: "truncate_setsize"
 section: "9"
 letter: "t"
 url: "/docs/linux/man/9-truncate_setsize/"
+description: "truncate_setsize - update inode and pagecache for a new file size"
 ---
 
 truncate_setsize - update inode and pagecache for a new file size
@@ -15,7 +16,7 @@ truncate_setsize - update inode and pagecache for a new file size
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>inode</dd></dl>
+<dl><dd>inode</dd></dl>
  
 
  <i>newsize</i>

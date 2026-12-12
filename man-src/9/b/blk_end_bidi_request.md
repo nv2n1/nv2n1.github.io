@@ -10,12 +10,11 @@ description: "blk_end_bidi_request – Complete a bidi request"
 <p>blk_end_bidi_request &#8211; Complete a bidi request</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool blk_end_bidi_request(struct request&nbsp;<wbr>*&nbsp;<wbr></code><i>rq</i><code>, int&nbsp;<wbr></code><i>error</i><code>, unsigned int&nbsp;<wbr></code><i>nr_bytes</i><code>, unsigned int&nbsp;<wbr></code><i>bidi_bytes</i><code>);</code></dt></dl>
+<dt> <code>bool blk_end_bidi_request(struct request&nbsp;*&nbsp;</code><i>rq</i><code>, int&nbsp;</code><i>error</i><code>, unsigned int&nbsp;</code><i>nr_bytes</i><code>, unsigned int&nbsp;</code><i>bidi_bytes</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>rq</i></p>
 <dl>
-<dd>
-</dd><dd>the request to complete</dd></dl>
+<dd>the request to complete</dd></dl>
 <p> <i>error</i></p>
 <dl>
 <dd><code>0</code> for success, &lt; <code>0</code> for error</dd></dl>

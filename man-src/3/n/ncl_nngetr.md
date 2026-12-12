@@ -4,6 +4,7 @@ name: "ncl_nngetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nngetr/"
+description: "NNGETR - Retrieves the value of an internal parameter of type REAL."
 ---
 
 NNGETR - Retrieves the value of an internal parameter of type REAL.

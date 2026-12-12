@@ -30,29 +30,21 @@ description: "fetchlog – fetch and convert new messages of a logfile"
 <dd> The maximum number of characters <i>fetchlog</i> will output. If more than <i>len</i> characters are available after cutting and conversion, the first line put out will start with &#8216;&#8230;&#8217;.</dd>
 <dt><code>conv</code></dt>
 <dd> Conversion: one ore more of characters &#8216;bpsno&#8217;.</dd>
-<dt>
-</dt><dd> <code>b</code> [brackets] convert &#8216;&lt;&#8216; and &#8216;&gt;&#8217; to &#8216;(&#8216; and &#8216;)&#8217; for safe HTML output.</dd>
-<dt>
-</dt><dd> <code>p</code> [percent] convert &#8216;%&#8217; to &#8216;p&#8217; for safe <i><a href="/docs/linux/man/1-printf/">printf</a></i>(1) output.</dd>
-<dt>
-</dt><dd> <code>s</code> [shell] convert &#8216;$&#8217;, &#8216;^&#8217;, and the three quotes (backquote, doublequote, singlequote) and &#8216;|&#8217; to &#8216;_&#8217; and &#8216;\&#8217; to &#8216;/&#8217;. This conversion is useful when passing the result of <i>fetchlog</i> to a shell command as a parameter.</dd>
-<dt>
-</dt><dd> <code>n</code> [newline] convert newline characters to &#8216;
+<dd> <code>b</code> [brackets] convert &#8216;&lt;&#8216; and &#8216;&gt;&#8217; to &#8216;(&#8216; and &#8216;)&#8217; for safe HTML output.</dd>
+<dd> <code>p</code> [percent] convert &#8216;%&#8217; to &#8216;p&#8217; for safe <i><a href="/docs/linux/man/1-printf/">printf</a></i>(1) output.</dd>
+<dd> <code>s</code> [shell] convert &#8216;$&#8217;, &#8216;^&#8217;, and the three quotes (backquote, doublequote, singlequote) and &#8216;|&#8217; to &#8216;_&#8217; and &#8216;\&#8217; to &#8216;/&#8217;. This conversion is useful when passing the result of <i>fetchlog</i> to a shell command as a parameter.</dd>
+<dd> <code>n</code> [newline] convert newline characters to &#8216;
 &#8217; sequence to get a single line of output.</dd>
-<dt>
-</dt><dd> <code>o</code> [ok message] Show &#8216;OK: no messages&#8217; if no new messages are available for output.</dd>
+<dd> <code>o</code> [ok message] Show &#8216;OK: no messages&#8217; if no new messages are available for output.</dd>
 <dt><code>logfile</code></dt>
 <dd> Absolute path to the unrotated logfile to fetch data from. The user needs read access to <i>logfile.</i></dd>
 <dt><code>bookmarkfile</code></dt>
 <dd> Absolute path to the file holding the bookmark. The user needs read access to the file when using option <code>-f</code> and write access plus permission to create files in the directory of <i>bookarkfile</i> when using option <code>-F</code> (update bookmark).</dd>
-<dt>
-</dt><dd> If <i>bookmarkfile </i> does not exist <i>fetchlog </i> assumes an infinite old bookmark.</dd>
+<dd> If <i>bookmarkfile </i> does not exist <i>fetchlog </i> assumes an infinite old bookmark.</dd>
 <dt><code>pattern</code></dt>
 <dd> A extended regular expression pattern, see <i><a href="/docs/linux/man/7-re_format/">re_format</a></i>(7) for details. If one or more <i>pattern</i> are defined, <i>fetchlog</i> will only pick lines where any of these <i>pattern</i> match. Pattern matching is done after trimming the lines with respect to <i>first</i> and <i>last</i> and before any conversions takes place. In other words: pattern matching operates on data that <i>fetchlog </i> shows when no conversion is set.</dd>
-<dt>
-</dt><dt><code>-h</code></dt>
-<dd>
-</dd><dd> print help message</dd>
+<dt><code>-h</code></dt>
+<dd> print help message</dd>
 <dt><code>-V</code></dt>
 <dd> print version</dd></dl>
 <h2>MULTIPLE FETCHING</h2>

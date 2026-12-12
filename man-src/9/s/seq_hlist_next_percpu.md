@@ -13,8 +13,7 @@ description: "seq_hlist_next_percpu – move to the next position of the percpu 
 <h2>Arguments</h2>
 <p><i>v</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to current hlist_node</dd></dl>
+<dd>pointer to current hlist_node</dd></dl>
 <p> <i>head</i></p>
 <dl>
 <dd>pointer to percpu array of struct hlist_heads</dd></dl>

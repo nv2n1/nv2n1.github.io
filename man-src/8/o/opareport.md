@@ -180,89 +180,89 @@ description: "opareport"
 <h2>Point Syntax</h2>
 <dl>
 <dt>gid: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is numeric port GID of form: subnet:guid. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is numeric port GID of form: subnet:guid. </dd>
 <dt>lid: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is numeric LID. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is numeric LID. </dd>
 <dt>lid: <i>value</i>:node</dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is numeric LID, selects entire node with given LID. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is numeric LID, selects entire node with given LID. </dd>
 <dt>lid: <i>value</i>:port: <i>value2</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is numeric LID of node,&nbsp;<wbr>&nbsp;<wbr><i>value2</i>&nbsp;<wbr>is port number. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is numeric LID of node,&nbsp;&nbsp;<i>value2</i>&nbsp;is port number. </dd>
 <dt>portguid: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is numeric port GUID. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is numeric port GUID. </dd>
 <dt>nodeguid: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is numeric node GUID. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is numeric node GUID. </dd>
 <dt>nodeguid: <i>value1</i>: <i>port</i>: <i>value2</i></dt>
-<dd>&nbsp;<wbr><i>value1</i>&nbsp;<wbr>is numeric node GUID,&nbsp;<wbr>&nbsp;<wbr><i>value2</i>&nbsp;<wbr>is port number. </dd>
+<dd>&nbsp;<i>value1</i>&nbsp;is numeric node GUID,&nbsp;&nbsp;<i>value2</i>&nbsp;is port number. </dd>
 <dt>iocguid: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is numeric IOC GUID. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is numeric IOC GUID. </dd>
 <dt>iocguid: <i>value1</i>:port: <i>value2</i></dt>
-<dd>&nbsp;<wbr><i>value1</i>&nbsp;<wbr>is numeric IOC GUID,&nbsp;<wbr>&nbsp;<wbr><i>value2</i>&nbsp;<wbr>is port number. </dd>
+<dd>&nbsp;<i>value1</i>&nbsp;is numeric IOC GUID,&nbsp;&nbsp;<i>value2</i>&nbsp;is port number. </dd>
 <dt>systemguid: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is numeric system image GUID. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is numeric system image GUID. </dd>
 <dt>systemguid: <i>value1</i>:port: <i>value2</i></dt>
-<dd>&nbsp;<wbr><i>value1</i>&nbsp;<wbr>is the numeric system image GUID,&nbsp;<wbr>&nbsp;<wbr><i>value2</i>&nbsp;<wbr>is port number. </dd>
+<dd>&nbsp;<i>value1</i>&nbsp;is the numeric system image GUID,&nbsp;&nbsp;<i>value2</i>&nbsp;is port number. </dd>
 <dt>ioc: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is IOC Profile ID String&nbsp;<wbr>(IOC Name). </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is IOC Profile ID String&nbsp;(IOC Name). </dd>
 <dt>ioc: <i>value1</i>:port: <i>value2</i></dt>
-<dd>&nbsp;<wbr><i>value1</i>&nbsp;<wbr>is IOC Profile ID String&nbsp;<wbr>(IOC Name),&nbsp;<wbr>&nbsp;<wbr><i>value2</i>&nbsp;<wbr>is port number. </dd>
+<dd>&nbsp;<i>value1</i>&nbsp;is IOC Profile ID String&nbsp;(IOC Name),&nbsp;&nbsp;<i>value2</i>&nbsp;is port number. </dd>
 <dt>iocpat: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is glob pattern for IOC Profile ID String&nbsp;<wbr>(IOC Name). </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is glob pattern for IOC Profile ID String&nbsp;(IOC Name). </dd>
 <dt>iocpat: <i>value1</i>:port: <i>value2</i></dt>
-<dd>&nbsp;<wbr><i>value1</i>&nbsp;<wbr>is glob pattern for IOC Profile ID String&nbsp;<wbr>(IOC Name),&nbsp;<wbr>&nbsp;<wbr><i>value2</i>&nbsp;<wbr>is port number. </dd>
+<dd>&nbsp;<i>value1</i>&nbsp;is glob pattern for IOC Profile ID String&nbsp;(IOC Name),&nbsp;&nbsp;<i>value2</i>&nbsp;is port number. </dd>
 <dt>ioctype: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is IOC type&nbsp;<wbr>(VNIC or SRP). </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is IOC type&nbsp;(VNIC or SRP). </dd>
 <dt>ioctype: <i>value1</i>:port: <i>value2</i></dt>
-<dd>&nbsp;<wbr><i>value1</i>&nbsp;<wbr>is IOC type&nbsp;<wbr>(VNIC or SRP),&nbsp;<wbr>&nbsp;<wbr><i>value2</i>&nbsp;<wbr>is port number. </dd>
+<dd>&nbsp;<i>value1</i>&nbsp;is IOC type&nbsp;(VNIC or SRP),&nbsp;&nbsp;<i>value2</i>&nbsp;is port number. </dd>
 <dt>node: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is node description&nbsp;<wbr>(node name). </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is node description&nbsp;(node name). </dd>
 <dt>node: <i>value1</i>:port: <i>value2</i></dt>
-<dd>&nbsp;<wbr><i>value1</i>&nbsp;<wbr>is node description&nbsp;<wbr>(node name),&nbsp;<wbr>&nbsp;<wbr><i>value2</i>&nbsp;<wbr>is port number. </dd>
+<dd>&nbsp;<i>value1</i>&nbsp;is node description&nbsp;(node name),&nbsp;&nbsp;<i>value2</i>&nbsp;is port number. </dd>
 <dt>nodepat: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>#8217gt;value</i>&nbsp;<wbr>is glob pattern for node description&nbsp;<wbr>(node name). </dd>
+<dd>&nbsp;<i>#8217gt;value</i>&nbsp;is glob pattern for node description&nbsp;(node name). </dd>
 <dt>nodepat: <i>value1</i>:port: <i>value2</i></dt>
-<dd>&nbsp;<wbr><i>value1</i>&nbsp;<wbr>is the glob pattern for the node description&nbsp;<wbr>(node name),&nbsp;<wbr>&nbsp;<wbr><i>value2</i>&nbsp;<wbr>is port number. </dd>
+<dd>&nbsp;<i>value1</i>&nbsp;is the glob pattern for the node description&nbsp;(node name),&nbsp;&nbsp;<i>value2</i>&nbsp;is port number. </dd>
 <dt>nodedetpat: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is glob pattern for node details. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is glob pattern for node details. </dd>
 <dt>nodedetpat: <i>value1</i>:port: <i>value2</i></dt>
-<dd>&nbsp;<wbr><i>value1</i>&nbsp;<wbr>is the glob pattern for the node details,&nbsp;<wbr>&nbsp;<wbr><i>value2</i>&nbsp;<wbr>is port number. </dd>
+<dd>&nbsp;<i>value1</i>&nbsp;is the glob pattern for the node details,&nbsp;&nbsp;<i>value2</i>&nbsp;is port number. </dd>
 <dt>nodetype: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is node type&nbsp;<wbr>(SW, FI, or RT). </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is node type&nbsp;(SW, FI, or RT). </dd>
 <dt>nodetype: <i>value1</i>:port: <i>value2</i></dt>
-<dd>&nbsp;<wbr><i>value1</i>&nbsp;<wbr>is node type&nbsp;<wbr>(SW, FI, or RT),&nbsp;<wbr>&nbsp;<wbr><i>value2</i>&nbsp;<wbr>is port number. </dd>
+<dd>&nbsp;<i>value1</i>&nbsp;is node type&nbsp;(SW, FI, or RT),&nbsp;&nbsp;<i>value2</i>&nbsp;is port number. </dd>
 <dt>rate: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is string for rate&nbsp;<wbr>(25g, 50g, 75g, 100g), omits switch mgmt port 0. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is string for rate&nbsp;(25g, 50g, 75g, 100g), omits switch mgmt port 0. </dd>
 <dt>portstate: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is a string for state&nbsp;<wbr>(init, armed, active). </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is a string for state&nbsp;(init, armed, active). </dd>
 <dt>portphysstate: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is a string for PHYs state&nbsp;<wbr>(polling, disabled, training, linkup, recovery, offline, test) </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is a string for PHYs state&nbsp;(polling, disabled, training, linkup, recovery, offline, test) </dd>
 <dt>mtucap: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is MTU size&nbsp;<wbr>(2048, 4096, 8192, 10240), omits switch mgmt port 0. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is MTU size&nbsp;(2048, 4096, 8192, 10240), omits switch mgmt port 0. </dd>
 <dt>labelpat: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is glob pattern for cable label. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is glob pattern for cable label. </dd>
 <dt>lengthpat: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is glob pattern for cable length. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is glob pattern for cable length. </dd>
 <dt>cabledetpat: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is glob pattern for cable details. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is glob pattern for cable details. </dd>
 <dt>cabinflenpat: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is glob pattern for cable info length. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is glob pattern for cable info length. </dd>
 <dt>cabinfvendnamepat: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is glob pattern for cable info vendor name. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is glob pattern for cable info vendor name. </dd>
 <dt>cabinfvendpnpat: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is glob pattern for cable info vendor part number. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is glob pattern for cable info vendor part number. </dd>
 <dt>cabinfvendrevpat: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is glob pattern for cable info vendor revision. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is glob pattern for cable info vendor revision. </dd>
 <dt>cabinftype: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is either optical, passive_copper, active_copper, or unknown. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is either optical, passive_copper, active_copper, or unknown. </dd>
 <dt>cabinfvendsnpat: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is glob pattern for cable info vendor serial number. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is glob pattern for cable info vendor serial number. </dd>
 <dt>linkdetpat: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is glob pattern for link details. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is glob pattern for link details. </dd>
 <dt>portdetpat: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is glob pattern for port details. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is glob pattern for port details. </dd>
 <dt>sm</dt>
 <dd>Master subnet manager (SM). </dd>
 <dt>smdetpat: <i>value</i></dt>
-<dd>&nbsp;<wbr><i>value</i>&nbsp;<wbr>is glob pattern for SM details. </dd>
+<dd>&nbsp;<i>value</i>&nbsp;is glob pattern for SM details. </dd>
 <dt>route: <i>point1</i>: <i>point2</i></dt>
 <dd>All ports along the routes between the two given points. </dd>
 <dt>linkqual: <i>value</i></dt>

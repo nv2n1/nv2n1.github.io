@@ -32,7 +32,7 @@ description: "zgeesx.f –"
  and RCONDV, see Section 4.10 of the LAPACK Users' Guide (where
  these quantities are called s and sep respectively).
  A complex matrix is in Schur form if it is upper triangular.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOBVS</i> </dd>
@@ -137,7 +137,7 @@ description: "zgeesx.f –"
  complex eigenvalues so that leading eigenvalues in
  the Schur form no longer satisfy SELECT=.TRUE. This
  could also be caused by underflow due to scaling.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

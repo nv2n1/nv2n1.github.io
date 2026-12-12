@@ -26,7 +26,7 @@ description: "slatdf.f –"
  The factorization of Z returned by SGETC2 has the form Z = P*L*U*Q,
  where P and Q are permutation matrices. L is lower triangular with
  unit diagonal elements and U is upper triangular.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>IJOB</i> </dd>
@@ -77,7 +77,7 @@ description: "slatdf.f –"
 <pre> JPIV is INTEGER array, dimension (N).
  The pivot indices; for 1 &lt;= j &lt;= N, column j of the
  matrix has been interchanged with column JPIV(j).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -105,7 +105,7 @@ description: "slatdf.f –"
  between two Regular Matrix Pairs with Applications in
  Condition Estimation. Report IMINF-95.05, Departement of
  Computing Science, Umea University, S-901 87 Umea, Sweden, 1995.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 171 of file slatdf.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

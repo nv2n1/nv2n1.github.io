@@ -4,6 +4,7 @@ name: "ncl_areas"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_areas/"
+description: "Areas - A set of routines allowing you to create an area map from a set of edges and then to use the area map for various purposes."
 ---
 
 Areas - A set of routines allowing you to create an area map from a set of edges and then to use the area map for various purposes. 

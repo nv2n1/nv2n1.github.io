@@ -4,6 +4,7 @@ name: "png12"
 section: "5"
 letter: "p"
 url: "/docs/linux/man/5-png12/"
+description: "png - Portable Network Graphics (PNG) format"
 ---
 
 png - Portable Network Graphics (PNG) format
@@ -18,7 +19,7 @@ PNG (Portable Network Graphics) is an extensible file format for the lossless, p
 <i><a HREF="/docs/linux/man/3-libpng/">libpng</a>(3)</i>, <i><a HREF="/docs/linux/man/3-zlib/">zlib</a>(3)</i>, <i>deflate(5)</i>, and <i>zlib(5)</i> 
 
  PNG specification (second edition), November 2003:
-<dl><dd>&nbsp;<wbr>&nbsp;<wbr>&lt;<a rel="nofollow" HREF="http://www.w3.org/TR/2003/REC-PNG-20031110/">http://www.w3.org/TR/2003/REC-PNG-20031110/</a> PNG 1.2 specification, July 1999:
+<dl><dd>&nbsp;&nbsp;&lt;<a rel="nofollow" HREF="http://www.w3.org/TR/2003/REC-PNG-20031110/">http://www.w3.org/TR/2003/REC-PNG-20031110/</a> PNG 1.2 specification, July 1999:
 </dd><dd><a rel="nofollow" HREF="http://www.libpng.org/pub/png">http://www.libpng.org/pub/png</a></dd></dl>
  
 

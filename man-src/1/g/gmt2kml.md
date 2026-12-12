@@ -10,7 +10,7 @@ description: "gmt2kml – Convert GMT data tables to KML files for Google Earth"
 
 <p> gmt2kml &#8211; Convert GMT data tables to KML files for Google Earth</p>
 <h2>SYNOPSIS</h2>
-<p> <code>gmt2kml</code> [ <i>table</i> ] [ <code>a</code>|<code>g</code>|<code>s</code>[<i>alt</i>|<code>x</code><i>scale</i>] ] [ <i>cpt</i> ] [ <i>descriptfile</i> ] [ [<i>altitude</i>] ] [ <code>e</code>|<code>s</code>|<code>t</code>|<code>l</code>|<code>p</code> ] [ <code>f|n</code><code>&#8211;</code>|<i>fill</i> ] [ <i>icon</i> ] [ <code>-K</code>] [ <i>col1:name1</i>,<i>col2:name2</i>,&#8230; ] [ [+|*name_template*|<i>name</i>] ] [ <code>-O</code>] [ <code>a</code>|<i>w/e/s/n</i> ] [ <code>c</code>|<code>n</code><i>scale</i>] ] [ <i>title</i>[/<i>foldername</i>] ] [ [<i>level</i>] ] [ [<code>&#8211;</code>|<code>+</code>]<i>pen</i> ] [ <i>args</i> ] [ <code>-bi</code><i>&lt;binary&gt;</i> ] [ <code>-di</code><i>&lt;nodata&gt;</i> ] [ <code>-f</code><i>&lt;flags&gt;</i> ] [ <code>-h</code><i>&lt;headers&gt;</i> ] [ <code>-i</code><i>&lt;flags&gt;</i> ] [ <code>-:</code>[<code>i</code>|<code>o</code>] ] [ &gt; <i>output.kml</i> ] </p>
+<p> <code>gmt2kml</code> [ <i>table</i> ] [ <code>a</code>|<code>g</code>|<code>s</code>[<i>alt</i>|<code>x</code><i>scale</i>] ] [ <i>cpt</i> ] [ <i>descriptfile</i> ] [ [<i>altitude</i>] ] [ <code>e</code>|<code>s</code>|<code>t</code>|<code>l</code>|<code>p</code> ] [ <code>f|n</code><code>--</code>|<i>fill</i> ] [ <i>icon</i> ] [ <code>-K</code>] [ <i>col1:name1</i>,<i>col2:name2</i>,&#8230; ] [ [+|*name_template*|<i>name</i>] ] [ <code>-O</code>] [ <code>a</code>|<i>w/e/s/n</i> ] [ <code>c</code>|<code>n</code><i>scale</i>] ] [ <i>title</i>[/<i>foldername</i>] ] [ [<i>level</i>] ] [ [<code>--</code>|<code>+</code>]<i>pen</i> ] [ <i>args</i> ] [ <code>-bi</code><i>&lt;binary&gt;</i> ] [ <code>-di</code><i>&lt;nodata&gt;</i> ] [ <code>-f</code><i>&lt;flags&gt;</i> ] [ <code>-h</code><i>&lt;headers&gt;</i> ] [ <code>-i</code><i>&lt;flags&gt;</i> ] [ <code>-:</code>[<code>i</code>|<code>o</code>] ] [ &gt; <i>output.kml</i> ] </p>
 <p> <code>Note:</code> No space is allowed between the option flag and the associated arguments.</p>
 <h2>DESCRIPTION</h2>
 <p> <code>gmt2kml</code> reads one or more GMT table file and converts them to a single output file using Google Earth&#8217;s KML format. Data may represent points, lines, or polygons, and you may specify additional attributes such as title, altitude mode, colors, pen widths, transparency, regions, and data descriptions. You may also extend the feature down to ground level (assuming it is above it) and use custom icons for point symbols. </p>
@@ -42,7 +42,7 @@ description: "gmt2kml – Convert GMT data tables to KML files for Google Earth"
 <dt><code>-L</code><i>name1</i>,<i>name2</i>,&#8230;</dt>
 <dd> Extended data given. Append one or more column names separated by commas. We will expect the listed data columns to exist in the input immediately following the data coordinates and they will be encoded in the KML file as Extended Data sets, whose attributes will be available in the Google Earth balloon when the item is selected. This option is not available unless input is an ASCII file.</dd>
 <dt><code>-N</code>[-|+|<i>name_template</i>|<i>name</i>]</dt>
-<dd> By default, if segment headers contain a <code>-L</code>&quot;label string&quot; then we use that for the name of the KML feature (polygon, line segment or set of symbols). Default names for these segments are &quot;Line %d&quot; and &quot;Point Set %d&quot;, depending on the feature, where %d is a sequence number of line segments within a file. Each point within a line segment will be named after the line segment plus a sequence number. Default is simply &quot;Point %d&quot;. Alternatively, select one of these options: (1) append <code>&#8211;</code> to supply individual symbol labels (single word) via the field immediately following the data coordinates, (2) append <code>+</code> to supply individual symbol labels as the rest the end of the data record following the data coordinates, (3) append a string that may include %d or a similar integer format to assign unique name IDs for each feature, with the segment number (for lines and polygons) or point number (symbols) appearing where %d is placed, (4) give no arguments to turn symbol labeling off; line segments will still be named. Note: if <code>-N-</code> is used with <code>-L</code> then the label must appear before the extended data columns. Also note that options (1) and (2) are not available unless input is an ASCII file.</dd>
+<dd> By default, if segment headers contain a <code>-L</code>&quot;label string&quot; then we use that for the name of the KML feature (polygon, line segment or set of symbols). Default names for these segments are &quot;Line %d&quot; and &quot;Point Set %d&quot;, depending on the feature, where %d is a sequence number of line segments within a file. Each point within a line segment will be named after the line segment plus a sequence number. Default is simply &quot;Point %d&quot;. Alternatively, select one of these options: (1) append <code>--</code> to supply individual symbol labels (single word) via the field immediately following the data coordinates, (2) append <code>+</code> to supply individual symbol labels as the rest the end of the data record following the data coordinates, (3) append a string that may include %d or a similar integer format to assign unique name IDs for each feature, with the segment number (for lines and polygons) or point number (symbols) appearing where %d is placed, (4) give no arguments to turn symbol labeling off; line segments will still be named. Note: if <code>-N-</code> is used with <code>-L</code> then the label must appear before the extended data columns. Also note that options (1) and (2) are not available unless input is an ASCII file.</dd>
 <dt><code>-O</code></dt>
 <dd> Appended KML code to an existing KML file [initialize a new KML file].</dd>
 <dt><code>-Ra</code>|<i>w/e/s/n</i></dt>
@@ -53,7 +53,7 @@ description: "gmt2kml – Convert GMT data tables to KML files for Google Earth"
 <dd> Sets the document title [default is unset]. Optionally, append /<i>FolderName</i>; this allows you, with <code>-O</code>, <code>-K</code>, to group features into folders within the KML document. [The default folder name is &quot;<i>Name</i> Features&quot;, where <i>Name</i> is Point, Event, Timespan, Line, or Polygon].</dd>
 <dt><code>-V</code>[<i>level</i>] <i>(more &#8230;)</i></dt>
 <dd> Select verbosity level [c].</dd>
-<dt><code>-W</code>[<code>&#8211;</code>|<code>+</code>]<i>pen</i></dt>
+<dt><code>-W</code>[<code>--</code>|<code>+</code>]<i>pen</i></dt>
 <dd> Set pen attributes for lines or polygon outlines. Append pen attributes to use [Defaults: width = default, color = black, style = solid]. If <code>-C</code> is given you may optionally use <code>-W-</code> to apply the cpt color to the polygon outline only (fill determined by <code>-G</code>) or <code>-W+</code> to use the cpt color for both polygon fill and outline. Note that for KML the pen width is given as integer pixel widths so you must specify pen width as <i>n</i><code>p</code>, where <i>n</i> is an integer.</dd>
 <dt><code>-Z</code><i>args</i></dt>
 <dd> Set one or more attributes of the Document and Region tags. Append <code>+a</code><i>alt_min/alt_max</i> to specify limits on visibility based on altitude. Append <code>+l</code><i>lod_min/lod_max</i> to specify limits on visibility based on Level Of Detail, where <i>lod_max</i> == -1 means it is visible to infinite size. Append <code>+f</code><i>fade_min/fade_max</i> to fade in and out over a ramp [abrupt]. Append <code>+v</code> to make a feature <i>not</i> visible when loaded [visible]. Append <code>+o</code> to open a folder or document in the sidebar when loaded [closed].</dd>
@@ -71,15 +71,15 @@ description: "gmt2kml – Convert GMT data tables to KML files for Google Earth"
 <dd> Select input columns (0 is first column).</dd>
 <dt><code>-:</code>[<code>i</code>|<code>o</code>] <i>(more &#8230;)</i></dt>
 <dd> Swap 1st and 2nd column on input and/or output.</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To convert a file with point locations (lon, lat) into a KML file with red circle symbols, try </p>

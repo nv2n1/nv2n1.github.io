@@ -47,9 +47,9 @@ proc.psusage.stime[1] 1000</pre>
 <dd>The edge or corner that the object is aligned with. Possible alignments include: <i>north</i>, <i>south</i>, <i>east</i>, <i>west</i>, <i>northeast</i>, <i>northwest</i>, <i>southeast</i>, <i>southwest</i> and <i>center</i>. Abbreviations like <i>se</i> and <i>SE</i> are also accepted. The default alignment is <i>center</i>.</dd>
 <dd>The size of an object may not be known as the number of instances for some metrics will vary between hosts and PMDA configurations. Therefore, the position of the object can be used to specify the likely size of the object, so that the position of the surrounding objects is appropriately adjusted.</dd>
 <dd>The following are legal positions:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0 5 The object is centered at grid position 0,5 occupying 1 grid square.</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1 2 north The object is aligned with the north edge of position 1,2 occupying 1 grid square.</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>2 2 2 1 east The object is aligned to the eastern edge of position 3,2 and occupies 2 grid squares (2,2 and 3,2).</dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 5 The object is centered at grid position 0,5 occupying 1 grid square.</dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 2 north The object is aligned with the north edge of position 1,2 occupying 1 grid square.</dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2 2 2 1 east The object is aligned to the eastern edge of position 3,2 and occupies 2 grid squares (2,2 and 3,2).</dd>
 <dt><i>string</i></dt>
 <dd>A string is a series of characters enclosed in double quotes. A string may not contain newlines or escaped double quotes.  There are several parameters that may affect the size, shape and color of objects when they are displayed. These parameters are scoped so that they only alter objects defined later in the same scope. Therefore, parameter settings at the top of a configuration file affect the entire scene, unless they are changed later in the file. Most of these parameters are also resources.</dd>
 <dl>
@@ -109,8 +109,7 @@ proc.psusage.stime[1] 1000</pre>
 <dt><code>_bar</code> [<i>options</i>] <code>(</code> [<i>metric-list</i>] [<i>color-list</i>] [<i>label-list</i>] <code>)</code></dt>
 <dd>A <code>_bar</code> object represents a collection of blocks. The number of blocks depends on the number of metrics and metric instances assigned to the object. By default, the blocks are modulated by changing the height of each block. Alternatively, blocks may be modulated by changing color, or both height and color. Each color in the <i>color-list</i> is assigned to each metric. Therefore, multiple instances of the one metric will have the same color. The <i>options </i> that may be passed to a <code>_bar</code> object are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>pos</i></dt>
 <dd>The position of the <code>_bar</code> object within the current <code>_grid</code> object.</dd>
 <dt><code>_col</code>|<code>_row</code></dt>
@@ -123,8 +122,7 @@ proc.psusage.stime[1] 1000</pre>
 <dd>Set the shape of the blocks. The default is <code>_cube</code>.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>_groupbymetric</code>|<code>_groupbyinst</code>|<code>_groupbyrow|</code>|<code>groupbycol</code></dt>
 <dd>Set the grouping of blocks when launching other tools. For tools like <code><a href="/docs/linux/man/1-pmchart/">pmchart</a></code>(1) some views may generate many small charts which cannot be drawn entirely within the screen. Another problem is it may be more appropriate to generate charts with the same instance in each chart, rather then the same metric. The group specifiers control the algorithm used so that a separate chart will be drawn for each <code>_metrics</code> specification (<code>_groupbymetric</code>), for the first, second etc. instance of each <code>_metric</code> (<code>_groupbyinst</code>), or by the rows and columns of the <code>_bar</code> object depending on <code>_row</code> or <code>_col</code>. The default is <code>_groupbymetric</code>.</dd></dl>
 <p> The options must be specified in this order, although preceding options are not required. Therefore, this is legal: </p>
@@ -161,8 +159,7 @@ proc.psusage.stime[1] 1000</pre>
 <dt><i></i><code>_label</code> [<i>options</i>] <i>string</i></dt>
 <dd>A <code>_label</code> object draws the contexts of <i>string</i> at the location, orientation and size specified in the <i>options</i>:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>pos</i></dt>
 <dd>The position of the <code>_label</code> object in the current <code>_grid </code> object.</dd>
 <dt><code>_left</code>|<code>_right</code>|<code>_up</code>|<code>_down</code></dt>
@@ -173,8 +170,7 @@ proc.psusage.stime[1] 1000</pre>
 <dt><code>_link</code> <i>pos</i> [<i>string</i>]</dt>
 <dd>A <code>_link</code> object draws a straight or L-shaped horizontal round &#8220;pipe&#8221; with diameter equal to 80% of the <i>_baseHeight</i> of an enclosing <code>_grid</code>. The properties of the object are defined by the options:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>pos</i></dt>
 <dd>sets both the position of the <code>_link</code> on the grid and its shape. <code>_link </code> starts in the column and row on the <code>_grid </code> specified by first two numbers in the <i>pos</i> and spans the number of columns and rows set by the second two numbers. The <i>alignment</i> value is used to decide the orientation of the link (links are always aligned at the center): <i>east</i> and <i>west</i> links are straight and going from left to right, <i>north</i> and <i>south</i> links are straight and going from far end of the grid to near end, <i>northeast,</i> <i>northwest,</i> <i>southeast</i> and <i>southwest</i> links are L-shaped and connect the corresponding points of the compass, i.e. a <i>northeast</i> link takes on the general shape of the Latin letter &#8220;L&#8221;.</dd>
 <dt><i>string</i></dt>
@@ -183,8 +179,7 @@ proc.psusage.stime[1] 1000</pre>
 <dt><code>_pipe</code> <i>pos</i> <code>(</code> [<i>metric-list</i>] [<i>color-list</i>] [<i>tag</i>] <code>)</code></dt>
 <dd>A <code>_pipe</code> object represent a set of cylinders, placed on top of each other and oriented parallel to the base plane. The diameter of a <code>_pipe</code> is equal to 80% of <i>_baseHeight</i>. The number of blocks is dependent on the number of metric instances in the <i>metric-list</i>. The colors in the <i>color-list</i> are assigned in turn to each cylinder in the <code>_pipe</code>. The length of the <code>_pipe </code> is defined by the <i>_pipeLength</i>.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>pos</i></dt>
 <dd>defines the position of the <code>_pipe</code> on the enclosing <code>_grid</code> and its orientation with <i>alignment</i> field used to define at which end of the pipe to stack the colored cylinders. The cylinders are stacked at the corresponding point of the compass and the pipe&#8217;s direction is from the point of the compass towards the center of the compass. Only <i>east</i>, <i>west</i>, <i>north</i>, and <i>south</i> are valid values for the pipe&#8217;s alignment.</dd></dl>
 </dl>
@@ -211,8 +206,7 @@ proc.psusage.stime[1] 1000</pre>
 <dt><code>_stack</code> [<i>options</i>] <code>(</code> [<i>metric-list</i>] [<i>color-list</i>] [<i>label</i>] <code>)</code></dt>
 <dd>A <code>_stack</code> object represents a set of blocks placed vertically on top of each other. The number of blocks is dependent on the number of metric instances in the <i>metric-list</i>. The colors in the <i>color-list</i> are assigned to each block in the <code>_stack</code>. By default, the height of the <code>_stack</code> will be the sum of the height of each block. The <i>options</i> that may be passed to a <code>_stack</code> object are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>pos</i></dt>
 <dd>The position of the <code>_stack</code> object within the current <code>_grid</code> object.</dd>
 <dt><code>_show</code>|<code>_hide</code></dt>

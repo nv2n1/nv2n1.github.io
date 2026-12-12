@@ -30,10 +30,8 @@ description: "pccardctl – PCMCIA card control utility lspcmcia – display ext
 <dd>Shut down and then disable power for a socket.</dd>
 <dt><code>resume</code></dt>
 <dd>Restore power to a socket, and re-configure for use.</dd>
-<dt>
-</dt><dt><code>eject</code></dt>
-<dd>
-</dd><dd>Notify all client drivers that this card will be ejected, then cut power to the socket.</dd>
+<dt><code>eject</code></dt>
+<dd>Notify all client drivers that this card will be ejected, then cut power to the socket.</dd>
 <dt><code>insert</code></dt>
 <dd>Notify all client drivers that this card has just been inserted. </dd>
 </dl>

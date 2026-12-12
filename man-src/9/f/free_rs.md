@@ -13,8 +13,7 @@ description: "free_rs – Free the rs control structure, if it is no longer used
 <h2>Arguments</h2>
 <p><i>rs</i></p>
 <dl>
-<dd>
-</dd><dd>the control structure which is not longer used by the caller</dd></dl>
+<dd>the control structure which is not longer used by the caller</dd></dl>
 <h2>Author</h2>
 <p><code>Thomas Gleixner</code> &lt;tglx [at] linutronix.de&gt;</p>
 <dl>

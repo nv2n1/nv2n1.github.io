@@ -13,8 +13,7 @@ description: "mark_bbt_region – [GENERIC] mark the bad block table regions"
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>td</i></p>
 <dl>
 <dd>bad block table descriptor</dd></dl>

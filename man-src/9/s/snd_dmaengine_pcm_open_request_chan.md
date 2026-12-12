@@ -4,6 +4,7 @@ name: "snd_dmaengine_pcm_open_request_chan"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_dmaengine_pcm_open_request_chan/"
+description: "snd_dmaengine_pcm_open_request_chan - Open a dmaengine based PCM substream and request channel"
 ---
 
 snd_dmaengine_pcm_open_request_chan - Open a dmaengine based PCM substream and request channel
@@ -15,7 +16,7 @@ snd_dmaengine_pcm_open_request_chan - Open a dmaengine based PCM substream and r
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>PCM substream</dd></dl>
+<dl><dd>PCM substream</dd></dl>
  
 
  <i>filter_fn</i>

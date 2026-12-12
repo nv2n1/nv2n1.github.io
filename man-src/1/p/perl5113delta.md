@@ -106,12 +106,11 @@ description: "perl5113delta – what is new for perl v5.11.3"
 <h3>Testing improvements</h3>
 <dl>
 <dt>It&#8217;s now possible to override &quot;PERL5OPT&quot; and friends in <i>t/TEST</i></dt>
-<dd></dd></dl>
+</dl>
 <h3>Platform Specific Changes</h3>
 <dl>
 <dt>Win32</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&bull;</dt>
 <dd> Always add a manifest resource to <tt>&quot;perl.exe&quot;</tt> to specify the <tt>&quot;trustInfo&quot;</tt> settings for Windows Vista and later. Without this setting Windows will treat <tt>&quot;perl.exe&quot;</tt> as a legacy application and apply various heuristics like redirecting access to protected file system areas (like the &#8220;Program Files&#8221; folder) to the users &#8220;VirtualStore&#8221; instead of generating a proper &#8220;permission denied&#8221; error. </dd>
@@ -121,17 +120,15 @@ description: "perl5113delta – what is new for perl v5.11.3"
 <dl>
 </dl>
 <dt>cygwin</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>Enable IPv6 support on cygwin 1.7 and newer</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt>OpenVMS</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>Make -UDEBUGGING the default on VMS for 5.12.0.</dt>
 <dd> Like it has been everywhere else for ages and ages. Also make command-line selection of -UDEBUGGING and -DDEBUGGING work in configure.com; before the only way to turn it off was by saying no in answer to the interactive question.</dd></dl>

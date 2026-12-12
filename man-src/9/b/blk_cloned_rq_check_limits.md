@@ -4,6 +4,7 @@ name: "blk_cloned_rq_check_limits"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_cloned_rq_check_limits/"
+description: "blk_cloned_rq_check_limits - Helper function to check a cloned request for new the queue limits"
 ---
 
 blk_cloned_rq_check_limits - Helper function to check a cloned request for new the queue limits
@@ -15,7 +16,7 @@ blk_cloned_rq_check_limits - Helper function to check a cloned request for new t
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>the queue</dd></dl>
+<dl><dd>the queue</dd></dl>
  
 
  <i>rq</i>

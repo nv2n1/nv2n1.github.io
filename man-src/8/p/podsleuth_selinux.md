@@ -37,7 +37,7 @@ description: "podsleuth_selinux – Security Enhanced Linux Policy for the podsl
 <h2>Managed Files</h2>
 <p>The SELinux process type podsleuth_t can manage files labeled with the following file types. The paths listed are the default paths for these file types. Note the processes UID still need to have DAC permissions. </p>
 <p> <code>podsleuth_cache_t</code> </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/var/cache/podsleuth(/.*)?</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/var/cache/podsleuth(/.*)?</p>
 <p> <code>podsleuth_tmp_t</code> </p>
 <p> <code>podsleuth_tmpfs_t</code></p>
 <h2>File Contexts</h2>

@@ -15,19 +15,19 @@ description: "abiword — flexible cross-platform word processor"
 <p> AbiWord is a full-featured, efficient word processing application suitable for a wide range of word processing tasks, and extensible with a variety of plugins. It integrates with <code><a href="/docs/linux/man/1-enchant/">enchant</a></code>(1) to provide spell-checking.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-g </code><i>W</i>x<i>H</i>[+<i>X</i>+<i>Y</i>]<code>, &#8211;geometry=</code><i>W</i>x<i>H</i>[+<i>X</i>+<i>Y</i>]</dt>
+<dt><code>-g </code><i>W</i>x<i>H</i>[+<i>X</i>+<i>Y</i>]<code>, --geometry=</code><i>W</i>x<i>H</i>[+<i>X</i>+<i>Y</i>]</dt>
 <dd> Specifies window geometry at startup.</dd>
-<dt><code>-E </code><i>PLUGIN</i><code>, &#8211;plugin=</code><i>PLUGIN</i></dt>
+<dt><code>-E </code><i>PLUGIN</i><code>, --plugin=</code><i>PLUGIN</i></dt>
 <dd> Execute the specified plugin instead of the main application.</dd>
-<dt><code>&#8211;import-extension=</code><i>EXT</i></dt>
+<dt><code>--import-extension=</code><i>EXT</i></dt>
 <dd> Import the given file as if it had extension <i>EXT</i>, overriding automatic file type detection.</dd>
-<dt><code>-u </code><i>PROFILE</i><code>, &#8211;userprofile=</code><i>PROFILE</i></dt>
+<dt><code>-u </code><i>PROFILE</i><code>, --userprofile=</code><i>PROFILE</i></dt>
 <dd> Use <i>PROFILE</i> instead of the default ~/.AbiSuite/AbiWord.Profile to read and store settings.</dd>
-<dt><code>-t </code><i>DEST</i><code>, &#8211;to=</code><i>DEST</i></dt>
+<dt><code>-t </code><i>DEST</i><code>, --to=</code><i>DEST</i></dt>
 <dd> Convert the given file to another format, writing the result to <i>DEST</i>. The format of <i>DEST</i> is determined by its extension.<br/>
- See also <code>&#8211;to=</code><i>FORMAT</i> and <code>&#8211;to-name</code>.</dd>
-<dt><code>-t </code><i>FORMAT</i><code>, &#8211;to=</code><i>FORMAT</i></dt>
-<dd> Convert the given files(s) to the given format. Unless explicitly specified with <code>&#8211;to-name</code>, the original filename will be used (with a different extension, if necessary). See also <code>EXAMPLES</code>.</dd>
+ See also <code>--to=</code><i>FORMAT</i> and <code>--to-name</code>.</dd>
+<dt><code>-t </code><i>FORMAT</i><code>, --to=</code><i>FORMAT</i></dt>
+<dd> Convert the given files(s) to the given format. Unless explicitly specified with <code>--to-name</code>, the original filename will be used (with a different extension, if necessary). See also <code>EXAMPLES</code>.</dd>
 <dl>
 <dl>
 <dt>The more popular values for <i>FORMAT</i> include:</dt>
@@ -91,13 +91,13 @@ description: "abiword — flexible cross-platform word processor"
 </table>
 </dd></dl>
 </dl>
-<dt><code>&#8211;to-name=</code><i>DEST</i></dt>
-<dd> Only useful in conjunction with <code>&#8211;to=</code><i>FORMAT</i>. Specifies where the converted document shall be written to.</dd>
-<dt><code>&#8211;verbose=</code><i>LEVEL</i></dt>
+<dt><code>--to-name=</code><i>DEST</i></dt>
+<dd> Only useful in conjunction with <code>--to=</code><i>FORMAT</i>. Specifies where the converted document shall be written to.</dd>
+<dt><code>--verbose=</code><i>LEVEL</i></dt>
 <dd> Set level of verbosity [0-2], 2 giving the most detailed output.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display a short help message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Report the version of AbiWord.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To convert the document <i>example.abw</i> to RTF: abiword &#8211;to=rtf example.abw The resulting file will be named <i>example.rtf</i>. To print a document: abiword &#8211;to=ps &#8211;to-name=fd://1 <i>FILENAME</i> | lp</p>

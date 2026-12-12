@@ -13,17 +13,17 @@ description: "ecryptfs-verify – validate an eCryptfs encrypted home or encrypt
 <p> <code>ecryptfs-verify</code> [-h|&#8211;home] [-p|&#8211;private] [-e|&#8211;filenames-encrypted] [-n|&#8211;filenames-not-encrypted] [-u|&#8211;user USER] [&#8211;help] </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;home</code></dt>
+<dt><code>-h, --home</code></dt>
 <dd> True if HOME is correctly configured for encryption, False otherwise</dd>
-<dt><code>-p, &#8211;private</code></dt>
+<dt><code>-p, --private</code></dt>
 <dd> True if a non-HOME directory is correctly configured for encryption, False otherwise</dd>
-<dt><code>-e, &#8211;filenames-encrypted</code></dt>
+<dt><code>-e, --filenames-encrypted</code></dt>
 <dd> True if filenames are set for encryption, False otherwise</dd>
-<dt><code>-n, &#8211;filenames-not-encrypted</code></dt>
+<dt><code>-n, --filenames-not-encrypted</code></dt>
 <dd> True if filenames are not encrypted, False otherwise</dd>
-<dt><code>-u, &#8211;user USER</code></dt>
+<dt><code>-u, --user USER</code></dt>
 <dd> By default, the current user&#8217;s configuration is checked, override with this option</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> This usage information </dd>
 </dl>
 <h2>DESCRIPTION</h2>

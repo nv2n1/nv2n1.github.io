@@ -18,8 +18,7 @@ description: "ctrevc.f –"
 <p> <code>CTREVC</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CTREVC computes some or all of the right and/or left eigenvectors of
  a complex upper triangular matrix T.
@@ -37,11 +36,10 @@ description: "ctrevc.f –"
  Schur form T, then Q*X and Q*Y are the matrices of right and left
  eigenvectors of A.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>SIDE</i> </dd>
+<dd> <i>SIDE</i> </dd>
 <pre>
           SIDE is CHARACTER*1
           = 'R':  compute right eigenvectors only;
@@ -137,22 +135,19 @@ LDVR &gt;= N.
           = 0:  successful exit
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   The algorithm used in this program is basically backward (forward)
   substitution, with scaling to make the the code robust against
@@ -161,7 +156,7 @@ LDVR &gt;= N.
   magnitude has magnitude 1; here the magnitude of a complex number
   (x,y) is taken to be |x| + |y|.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 218 of file ctrevc.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

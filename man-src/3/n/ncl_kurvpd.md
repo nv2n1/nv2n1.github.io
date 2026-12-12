@@ -4,6 +4,7 @@ name: "ncl_kurvpd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_kurvpd/"
+description: "KURVPD - nterpolation and derivatives for closed parametric curves"
 ---
 
 KURVPD - nterpolation and derivatives for closed parametric curves

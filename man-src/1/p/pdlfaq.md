@@ -48,8 +48,7 @@ description: "PDL::FAQ – Frequently asked questions about PDL"
 <dt>&bull;</dt>
 <dd>None of the existing data languages follow the Perl language rules, which the authors firmly believe in:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>TIMTOWTDI: There is more than one way to do it. Minimalist languages are interesting for computer scientists, but for users, a little bit of redundancy makes things wildly easier to cope with and allows individual programming styles &#8211; just as people speak in different ways. For many people this will undoubtedly be a reason to avoid PDL ;)</dd>
 <dt>&bull;</dt>

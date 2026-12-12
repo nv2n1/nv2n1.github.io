@@ -4,6 +4,7 @@ name: "dlaset-f"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dlaset-f/"
+description: "dlaset-f(3) Linux manual page"
 ---
 
 dlaset.f - 
@@ -14,7 +15,7 @@ dlaset.f -
 
  <b>Purpose: </b>
 <dl COMPACT><dd><pre> DLASET initializes an m-by-n matrix A to BETA on the diagonal and
- ALPHA on the offdiagonals.</pre>&nbsp;<wbr></dd></dl>
+ ALPHA on the offdiagonals.</pre>&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
@@ -41,7 +42,7 @@ dlaset.f -
  otherwise, A(i,j) = ALPHA, 1&lt;=i&lt;=m, 1&lt;=j&lt;=n, i.ne.j,
  and, for all UPLO, A(i,i) = BETA, 1&lt;=i&lt;=min(m,n).</pre><i>LDA</i> 
  <pre> LDA is INTEGER
- The leading dimension of the array A. LDA &gt;= max(1,M).</pre>&nbsp;<wbr></dd></dl>
+ The leading dimension of the array A. LDA &gt;= max(1,M).</pre>&nbsp;</dd></dl>
  
 
  <b>Author:</b>

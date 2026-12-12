@@ -176,9 +176,9 @@ description: "editline, el_init, el_end, el_reset, el_gets, el_getc, el_push, el
 <dt><code>el_line</code>()</dt>
 <dd> Return the editing information for the current line in a <i>LineInfo </i> structure, which is defined as follows: </dd>
 <p> typedef struct lineinfo { </p>
-<p>&nbsp;<wbr>const char&nbsp;<wbr>*buffer;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/*&nbsp;<wbr>address of buffer&nbsp;<wbr>*/ </p>
-<p>&nbsp;<wbr>const char&nbsp;<wbr>*cursor;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/*&nbsp;<wbr>address of cursor&nbsp;<wbr>*/ </p>
-<p>&nbsp;<wbr>const char&nbsp;<wbr>*lastchar;&nbsp;<wbr>&nbsp;<wbr>/*&nbsp;<wbr>address of last character&nbsp;<wbr>*/<br/>
+<p>&nbsp;const char&nbsp;*buffer;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;address of buffer&nbsp;*/ </p>
+<p>&nbsp;const char&nbsp;*cursor;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;address of cursor&nbsp;*/ </p>
+<p>&nbsp;const char&nbsp;*lastchar;&nbsp;&nbsp;/*&nbsp;address of last character&nbsp;*/<br/>
  } LineInfo; </p>
 <p> <i>buffer </i> is not NUL terminated. This function may be called after <code>el_gets</code>() to obtain the <i>LineInfo </i> structure pertaining to line returned by that function, and from within user defined functions added with EL_ADDFN .</p>
 <dt><code>el_insertstr</code>()</dt>

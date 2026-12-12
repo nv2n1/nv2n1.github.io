@@ -16,27 +16,27 @@ description: "ioping – simple disk I/O latency monitoring tool"
 <p> This tool generates various I/O patterns and lets you monitor I/O speed and latency in real time.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c</code><i>&nbsp;<wbr>count</i></dt>
+<dt><code>-c</code><i>&nbsp;count</i></dt>
 <dd> Stop after <i>count</i> requests.</dd>
-<dt><code>-i</code><i>&nbsp;<wbr>interval</i></dt>
+<dt><code>-i</code><i>&nbsp;interval</i></dt>
 <dd> Set time between requests to <i>interval</i> (<code>1s</code>).</dd>
-<dt><code>-l</code><i>&nbsp;<wbr>speed</i></dt>
+<dt><code>-l</code><i>&nbsp;speed</i></dt>
 <dd> Set <i>speed</i> limit in bytes per second. Set interval to request-size / speed.</dd>
-<dt><code>-t</code><i>&nbsp;<wbr>time</i></dt>
+<dt><code>-t</code><i>&nbsp;time</i></dt>
 <dd> Minimal valid request time (<code>0us</code>). Too fast requests are ignored in statistics.</dd>
-<dt><code>-T</code><i>&nbsp;<wbr>time</i></dt>
+<dt><code>-T</code><i>&nbsp;time</i></dt>
 <dd> Maximum valid request time. Too slow requests are ignored in statistics.</dd>
-<dt><code>-s</code><i>&nbsp;<wbr>size</i></dt>
+<dt><code>-s</code><i>&nbsp;size</i></dt>
 <dd> Request size (<code>4k</code>).</dd>
-<dt><code>-S</code><i>&nbsp;<wbr>wsize</i></dt>
+<dt><code>-S</code><i>&nbsp;wsize</i></dt>
 <dd> Working set size (<code>1m</code> for directory, whole size for file or device).</dd>
-<dt><code>-o</code><i>&nbsp;<wbr>offset</i></dt>
+<dt><code>-o</code><i>&nbsp;offset</i></dt>
 <dd> Starting offset in the file/device (0).</dd>
-<dt><code>-w</code><i>&nbsp;<wbr>deadline</i></dt>
+<dt><code>-w</code><i>&nbsp;deadline</i></dt>
 <dd> Stop after <i>deadline</i> time passed.</dd>
-<dt><code>-p</code><i>&nbsp;<wbr>period</i></dt>
+<dt><code>-p</code><i>&nbsp;period</i></dt>
 <dd> Print raw statistics for every <i>period</i> requests (see format below).</dd>
-<dt><code>-P</code><i>&nbsp;<wbr>period</i></dt>
+<dt><code>-P</code><i>&nbsp;period</i></dt>
 <dd> Print raw statistics for every <i>period</i> in time.</dd>
 <dt><code>-A</code></dt>
 <dd> Use asynchronous I/O (syscalls <code><a href="/docs/linux/man/2-io_submit/">io_submit</a></code>(2), <code><a href="/docs/linux/man/2-io_submit/">io_submit</a></code>(2), etc).</dd>
@@ -69,29 +69,29 @@ description: "ioping – simple disk I/O latency monitoring tool"
 <h3>Argument suffixes</h3>
 <p> For options that expect time argument (<code>-i</code>, <code>-P</code> and <code>-w</code>), default is seconds, unless you specify one of the following suffixes (case-insensitive):</p>
 <dl>
-<dt><code>us</code>,&nbsp;<wbr><code>usec</code></dt>
+<dt><code>us</code>,&nbsp;<code>usec</code></dt>
 <dd> microseconds (a millionth of a second, 1 / 1 000 000)</dd>
-<dt><code>ms</code>,&nbsp;<wbr><code>msec</code></dt>
+<dt><code>ms</code>,&nbsp;<code>msec</code></dt>
 <dd> milliseconds (a thousandth of a second, 1 / 1 000)</dd>
-<dt><code>s</code>,&nbsp;<wbr><code>sec</code></dt>
+<dt><code>s</code>,&nbsp;<code>sec</code></dt>
 <dd> seconds</dd>
-<dt><code>m</code>,&nbsp;<wbr><code>min</code></dt>
+<dt><code>m</code>,&nbsp;<code>min</code></dt>
 <dd> minutes</dd>
-<dt><code>h</code>,&nbsp;<wbr><code>hour</code></dt>
+<dt><code>h</code>,&nbsp;<code>hour</code></dt>
 <dd> hours</dd></dl>
 <p> For options that expect &quot;size&quot; argument (<code>-s</code>, <code>-S</code> and <code>-o</code>), default is bytes, unless you specify one of the following suffixes (case-insensitive):</p>
 <dl>
 <dt><code>sector</code></dt>
 <dd> disk sectors (a sector is always 512).</dd>
-<dt><code>KiB</code>,&nbsp;<wbr><code>k</code>,&nbsp;<wbr><code>kb</code></dt>
+<dt><code>KiB</code>,&nbsp;<code>k</code>,&nbsp;<code>kb</code></dt>
 <dd> kilobytes (1 024 bytes)</dd>
 <dt><code>page</code></dt>
 <dd> memory pages (a page is always 4KiB).</dd>
-<dt><code>MiB</code>,&nbsp;<wbr><code>m</code>,&nbsp;<wbr><code>mb</code></dt>
+<dt><code>MiB</code>,&nbsp;<code>m</code>,&nbsp;<code>mb</code></dt>
 <dd> megabytes (1 048 576 bytes)</dd>
-<dt><code>GiB</code>,&nbsp;<wbr><code>g</code>,&nbsp;<wbr><code>gb</code></dt>
+<dt><code>GiB</code>,&nbsp;<code>g</code>,&nbsp;<code>gb</code></dt>
 <dd> gigabytes (1 073 741 824 bytes)</dd>
-<dt><code>TiB</code>,&nbsp;<wbr><code>t</code>,&nbsp;<wbr><code>tb</code></dt>
+<dt><code>TiB</code>,&nbsp;<code>t</code>,&nbsp;<code>tb</code></dt>
 <dd> terabytes (1 099 511 627 776 bytes)</dd></dl>
 <p> For options that expect &quot;number&quot; argument (<code>-p</code> and <code>-c</code>) you can optionally specify one of the following suffixes (case-insensitive):</p>
 <dl>

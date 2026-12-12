@@ -4,6 +4,7 @@ name: "stdsystem_errorsystem_error"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdsystem_errorsystem_error/"
+description: "std::system_error::system_error - std::system_error::system_error"
 ---
 
 std::system_error::system_error - std::system_error::system_error
@@ -54,6 +55,6 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;generic:33 
-&nbsp;<wbr>&nbsp;Numerical argument out of domain 
-&nbsp;<wbr>&nbsp;hello world: Numerical argument out of domain
+&nbsp;&nbsp;generic:33 
+&nbsp;&nbsp;Numerical argument out of domain 
+&nbsp;&nbsp;hello world: Numerical argument out of domain

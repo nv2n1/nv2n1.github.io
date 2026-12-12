@@ -4,6 +4,7 @@ name: "stdfunctionassign"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfunctionassign/"
+description: "std::function<R(Args...)>::assign - std::function<R(Args...)>::assign"
 ---
 
 std::function&lt;R(Args...)&gt;::assign - std::function&lt;R(Args...)&gt;::assign

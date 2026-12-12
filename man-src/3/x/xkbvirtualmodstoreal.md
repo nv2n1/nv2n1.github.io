@@ -11,12 +11,11 @@ description: "XkbVirtualModsToReal – Determines the mapping of virtual modifie
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbVirtualModsToReal</code> <code>(XkbDescPtr </code><i>xkb</i><code>,</code> <code>unsigned int </code><i>virtual_mask</i><code>,</code> <code>unsigned int *</code><i>mask_rtrn</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; xkb</i></dt>
-<dd>
-</dd><dd>keyboard description for input device</dd>
+<dd>keyboard description for input device</dd>
 <dt><i>&#8211; virtual_mask</i></dt>
 <dd>virtual modifier mask to translate</dd>
 <dt><i>&#8211; mask_rtrn</i></dt>

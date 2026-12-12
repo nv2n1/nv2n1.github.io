@@ -4,6 +4,7 @@ name: "relay_file_poll"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-relay_file_poll/"
+description: "relay_file_poll - poll file op for relay files"
 ---
 
 relay_file_poll - poll file op for relay files
@@ -15,7 +16,7 @@ relay_file_poll - poll file op for relay files
 <h2>Arguments</h2>
 
 <i>filp</i>
-<dl><dd></dd><dd>the file</dd></dl>
+<dl><dd>the file</dd></dl>
  
 
  <i>wait</i>

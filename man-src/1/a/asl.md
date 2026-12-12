@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-asl/"
 description: "asl – cross assembler for microprocessors and -controllers"
 ---
 
-<p> <code>asl &#8211; cross assembler for microprocessors and -controllers</code></p>
+<p> <code>asl -- cross assembler for microprocessors and -controllers</code></p>
 <h2>SYNTAX</h2>
 <p> <code>asl </code> [ option(s) ] file(s) [ option(s) ] file(s) &#8230; </p>
 <h2>DESCRIPTION</h2>

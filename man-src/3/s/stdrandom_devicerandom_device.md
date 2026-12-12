@@ -4,6 +4,7 @@ name: "stdrandom_devicerandom_device"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrandom_devicerandom_device/"
+description: "std::random_device::random_device - std::random_device::random_device"
 ---
 
 std::random_device::random_device - std::random_device::random_device
@@ -53,5 +54,5 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;7 10 7 0 4 4 6 9 4 7 
-&nbsp;<wbr>&nbsp;2 4 10 6 3 2 0 6 3 7
+&nbsp;&nbsp;7 10 7 0 4 4 6 9 4 7 
+&nbsp;&nbsp;2 4 10 6 3 2 0 6 3 7

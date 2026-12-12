@@ -14,8 +14,7 @@ description: "RIO_OP_READ – Generate rio_mport_read_config_* functions"
 <h2>Arguments</h2>
 <p><i>size</i></p>
 <dl>
-<dd>
-</dd><dd>Size of configuration space read (8, 16, 32 bits)</dd></dl>
+<dd>Size of configuration space read (8, 16, 32 bits)</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>C type of value argument</dd></dl>

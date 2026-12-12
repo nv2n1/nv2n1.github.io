@@ -153,22 +153,21 @@ symDemangles C++ symbol sym and then exits.
 <h2>FILES</h2>
 <p> <i>function_grep.pl</i></p>
 <dl>
-<dt>
-</dt><dd> Perl script used to retrieve a function prototype.</dd></dl>
+<dd> Perl script used to retrieve a function prototype.</dd></dl>
 <p> Files output in <code>spec</code> mode for <i>foo.dll</i>: </p>
 <pre>
 <i>foo.spec</i>
-<dl><dt></dt><dd>This is the <i>.spec</i> file.
+<dl><dd>This is the <i>.spec</i> file.
 </dd></dl>
 <i>foo_dll.h</i>
 <i>foo_main.c</i>
-<dl><dt></dt><dd>These are the source code files containing the minimum set
+<dl><dd>These are the source code files containing the minimum set
 of code to build a stub DLL. The C file contains one
 function, <i>FOO_Init</i>, which does nothing (but must be
 present).
 </dd></dl>
 <i>Makefile.in</i>
-<dl><dt></dt><dd>This is a template for <code>configure</code> to produce a makefile. It
+<dl><dd>This is a template for <code>configure</code> to produce a makefile. It
 is designed for a DLL that will be inserted into the Wine
 source tree.
 </dd></dl>

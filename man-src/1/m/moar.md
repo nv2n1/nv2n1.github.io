@@ -5,6 +5,7 @@ name: "moar"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-moar/"
+description: "moar - a runtime for Perl 6"
 ---
 
 moar - a runtime for Perl 6 

@@ -10,26 +10,26 @@ description: "mtx-youless – youless Fetcher"
 
 <p>&nbsp;mtx-youless &#8211; youless Fetcher </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script youless [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script youless [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>youless Fetcher</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;collect</code></dt>
+<dt><code>--collect</code></dt>
 <dd> collect data from device</dd>
-<dt><code>&#8211;nobackup</code></dt>
+<dt><code>--nobackup</code></dt>
 <dd> don&#8217;t backup old datafile</dd>
-<dt><code>&#8211;nofile</code></dt>
+<dt><code>--nofile</code></dt>
 <dd> don&#8217;t write data to file (for checking)</dd>
-<dt><code>&#8211;electricity</code></dt>
+<dt><code>--electricity</code></dt>
 <dd> collected eletricity data (p)</dd>
-<dt><code>&#8211;gas</code></dt>
+<dt><code>--gas</code></dt>
 <dd> collected gas data</dd>
-<dt><code>&#8211;pulse</code></dt>
+<dt><code>--pulse</code></dt>
 <dd> collected eletricity data (s)</dd>
-<dt><code>&#8211;host</code></dt>
+<dt><code>--host</code></dt>
 <dd> ip address of device</dd>
-<dt><code>&#8211;auto</code></dt>
+<dt><code>--auto</code></dt>
 <dd> fetch (refresh) all data every hour</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

@@ -24,8 +24,7 @@ description: "pbs_job_attributes – pbs job attributes"
 <dt>group_list &#167;</i><i></i></dt>
 <dd>A list of <code> which determines the group under which the job is run on a given host. [internal type: array of strings] When a job is to be placed into execution, the server will select a group name according to the following ordered set of rules:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Select the group name from the list for which the associated host name matches the name of the execution host.</dd>
 <dt>2.</dt>
@@ -63,8 +62,7 @@ description: "pbs_job_attributes – pbs job attributes"
 <dt>User_List &#167;</i></dt>
 <dd>The list of <code> which determines the user name under which the job is run on a given host. [internal type: array of strings] When a job is to be placed into execution, the server will select a user name from the list according to the following ordered set of rules:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Select the user name from the list for which the associated host name matches the name of the execution host.</dd>
 <dt>2.</dt>
@@ -86,7 +84,7 @@ description: "pbs_job_attributes – pbs job attributes"
 <dt>alt_id</i></dt>
 <dd>For a few systems, such as Irix 6.x running Array Services, the session id is insufficient to track which processes belong to the job. Where a different identifier is required, it is recorded in this attribute. If set, it will also be recorded in the end-of-job accounting record.</dd>
 <dd>For Irix 6.x running Array Services, the alt_id attribute is set to the Array Session Handle (ASH) assigned to the job. <i></dd>
-<dt>ctime&nbsp;<wbr></i></dt>
+<dt>ctime&nbsp;</i></dt>
 <dd>The time that the job was created. <i></dd>
 <dt>etime</i></dt>
 <dd>The time that the job became eligible to run, i.e. in a queued state while residing in an execution queue. <i></dd>
@@ -107,8 +105,7 @@ description: "pbs_job_attributes – pbs job attributes"
 <dt>job_state</i></dt>
 <dd>The state of the job.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>E</dt>
 <dd>for exiting, the job has completed execution, with or without errors, and the batch system is doing post-execution clean-up.</dd>
 <dt>H</dt>
@@ -124,11 +121,11 @@ description: "pbs_job_attributes – pbs job attributes"
 <dt>W</dt>
 <dd>for Waiting, the job is not held but the <i> </i><i> attribute contains a time which has not yet been reached.</dd></dl>
 </dl>
-<dt>mtime&nbsp;<wbr></i><i></i></dt>
+<dt>mtime&nbsp;</i><i></i></dt>
 <dd>The time that the job was last modified, changed state, or changed locations. <i></dd>
-<dt>qtime&nbsp;<wbr></i></dt>
+<dt>qtime&nbsp;</i></dt>
 <dd>The time that the job entered the current queue. <i></dd>
-<dt>queue&nbsp;<wbr></i></dt>
+<dt>queue&nbsp;</i></dt>
 <dd>The name of the queue in which the job currently resides. <i></dd>
 <dt>queue_rank</i></dt>
 <dd>An ordered, non-sequential number indicating the job&#8217;s position with in the queue. This is provided as an aid to the scheduler. [This attribute is available to the batch manager only.] <i></dd>
@@ -136,7 +133,7 @@ description: "pbs_job_attributes – pbs job attributes"
 <dd>An identification of the the type of queue in which the job is currently residing. This is provided as an aid to the scheduler. [This attribute is available to the batch manager only.] Format: The letter E or the letter r. <i></dd>
 <dt>resources_used &#167;</i></dt>
 <dd>The amount of resources used by the job. This is provided as part of job status information if the job is running. <i></dd>
-<dt>server&nbsp;<wbr></i></dt>
+<dt>server&nbsp;</i></dt>
 <dd>The name of the server which is currently managing the job. <i></dd>
 <dt>session_id</i></dt>
 <dd>If the job is running, this is set to the session id of the first executing task. <i></dd>

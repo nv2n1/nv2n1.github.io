@@ -4,6 +4,7 @@ name: "stdiswctype"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdiswctype/"
+description: "std::iswctype - std::iswctype"
 ---
 
 std::iswctype - std::iswctype
@@ -44,14 +45,14 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;The character 水 is... 
-&nbsp;<wbr>&nbsp;digit? false 
-&nbsp;<wbr>&nbsp;alpha? true 
-&nbsp;<wbr>&nbsp;space? false 
-&nbsp;<wbr>&nbsp;cntrl? false 
-&nbsp;<wbr>&nbsp;jkanji? true
+&nbsp;&nbsp;The character 水 is... 
+&nbsp;&nbsp;digit? false 
+&nbsp;&nbsp;alpha? true 
+&nbsp;&nbsp;space? false 
+&nbsp;&nbsp;cntrl? false 
+&nbsp;&nbsp;jkanji? true
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;looks up a character classification category in the current C locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;looks up a character classification category in the current C locale 
 wctype <i>(function)</i> 

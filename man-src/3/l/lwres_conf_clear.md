@@ -14,11 +14,11 @@ description: "lwres_conf_init, lwres_conf_clear, lwres_conf_parse, lwres_conf_pr
 #include &lt;lwres/lwres.h&gt;
 </code></pre>
 <dl>
-<dt> <code>void lwres_conf_init(lwres_context_t&nbsp;<wbr>*</code><i>ctx</i><code>);</code></dt>
-<dt> <code>void lwres_conf_clear(lwres_context_t&nbsp;<wbr>*</code><i>ctx</i><code>);</code></dt>
-<dt> <code>lwres_result_t lwres_conf_parse(lwres_context_t&nbsp;<wbr>*</code><i>ctx</i><code>, const char&nbsp;<wbr>*</code><i>filename</i><code>);</code></dt>
-<dt> <code>lwres_result_t lwres_conf_print(lwres_context_t&nbsp;<wbr>*</code><i>ctx</i><code>, FILE&nbsp;<wbr>*</code><i>fp</i><code>);</code></dt>
-<dt> <code>lwres_conf_t * lwres_conf_get(lwres_context_t&nbsp;<wbr>*</code><i>ctx</i><code>);</code></dt></dl>
+<dt> <code>void lwres_conf_init(lwres_context_t&nbsp;*</code><i>ctx</i><code>);</code></dt>
+<dt> <code>void lwres_conf_clear(lwres_context_t&nbsp;*</code><i>ctx</i><code>);</code></dt>
+<dt> <code>lwres_result_t lwres_conf_parse(lwres_context_t&nbsp;*</code><i>ctx</i><code>, const char&nbsp;*</code><i>filename</i><code>);</code></dt>
+<dt> <code>lwres_result_t lwres_conf_print(lwres_context_t&nbsp;*</code><i>ctx</i><code>, FILE&nbsp;*</code><i>fp</i><code>);</code></dt>
+<dt> <code>lwres_conf_t * lwres_conf_get(lwres_context_t&nbsp;*</code><i>ctx</i><code>);</code></dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>lwres_conf_init()</code></p>
 <dd>creates an empty <code>lwres_conf_t</code> structure for lightweight resolver context <i>ctx</i>. </dd>

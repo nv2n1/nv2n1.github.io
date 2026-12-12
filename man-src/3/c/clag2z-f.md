@@ -23,7 +23,7 @@ description: "clag2z.f –"
  from double to single, it is not possible to overflow when
  converting from single to double.
  This is an auxiliary routine so there is no argument checking.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>M</i> </dd>
@@ -47,7 +47,7 @@ description: "clag2z.f –"
 <p><i>INFO</i> </p>
 <pre> INFO is INTEGER
  = 0: successful exit</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

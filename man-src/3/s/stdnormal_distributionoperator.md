@@ -4,6 +4,7 @@ name: "stdnormal_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnormal_distributionoperator/"
+description: "std::normal_distribution<RealType>::operator() - std::normal_distribution<RealType>::operator()"
 ---
 
 std::normal_distribution&lt;RealType&gt;::operator() - std::normal_distribution&lt;RealType&gt;::operator()

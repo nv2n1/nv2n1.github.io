@@ -4,6 +4,7 @@ name: "zzip_closedir"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_closedir/"
+description: "zzip_closedir - ..."
 ---
 
 zzip_closedir - ...

@@ -13,8 +13,7 @@ description: "devm_mdiobus_free – Resource-managed mdiobus_free"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Device this mii_bus belongs to</dd></dl>
+<dd>Device this mii_bus belongs to</dd></dl>
 <p> <i>bus</i></p>
 <dl>
 <dd>the mii_bus associated with the device</dd></dl>

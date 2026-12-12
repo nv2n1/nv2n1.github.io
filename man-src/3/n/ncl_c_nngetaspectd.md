@@ -4,6 +4,7 @@ name: "ncl_c_nngetaspectd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_nngetaspectd/"
+description: "c_nngetaspectd - retrieve a double precision aspect at a specified coordinate."
 ---
 
 c_nngetaspectd - retrieve a double precision aspect at a specified coordinate. 

@@ -26,60 +26,60 @@ description: "global – print the locations of specified object."
 <dl>
 <dt>&lt;no command&gt; <i>pattern</i></dt>
 <dd> Print object which match to the <i>pattern</i>. Extended regular expressions which are the same as those accepted by <code><a href="/docs/linux/man/1-egrep/">egrep</a></code>(1) are available.</dd>
-<dt><code>-c</code>, <code>&#8211;completion</code> [<i>prefix</i>]</dt>
+<dt><code>-c</code>, <code>--completion</code> [<i>prefix</i>]</dt>
 <dd> Print the candidates of object names which start with the specified <i>prefix</i>. <i>Prefix</i> is not specified, print all object names.</dd>
-<dt><code>-f</code>, <code>&#8211;file</code> <i>files</i></dt>
+<dt><code>-f</code>, <code>--file</code> <i>files</i></dt>
 <dd> Print all tags in the <i>files</i>. This option implies the -x option.</dd>
-<dt><code>-g</code>, <code>&#8211;grep</code> <i>pattern</i></dt>
+<dt><code>-g</code>, <code>--grep</code> <i>pattern</i></dt>
 <dd> Print all lines which match to the <i>pattern</i>.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show help.</dd>
-<dt><code>-I</code>, <code>&#8211;idutils</code> <i>pattern</i></dt>
+<dt><code>-I</code>, <code>--idutils</code> <i>pattern</i></dt>
 <dd> Print all lines which match to the <i>pattern</i>. This function use <code>idutils</code>(1) as a search engine. To use this command, you need to install <code>idutils</code>(1) in your system and you must execute <code><a href="/docs/linux/man/1-gtags/">gtags</a></code>(1) with the <code>-I</code> option.</dd>
-<dt><code>-P</code>, <code>&#8211;path</code> [<i>pattern</i>]</dt>
+<dt><code>-P</code>, <code>--path</code> [<i>pattern</i>]</dt>
 <dd> Print the paths which match to the <i>pattern</i>. If no pattern specified, print all paths in the project.</dd>
-<dt><code>-p</code>, <code>&#8211;print-dbpath</code></dt>
+<dt><code>-p</code>, <code>--print-dbpath</code></dt>
 <dd> Print the location of &#8216;GTAGS&#8217;.</dd>
-<dt><code>-u</code>, <code>&#8211;update</code></dt>
+<dt><code>-u</code>, <code>--update</code></dt>
 <dd> Locate tag files and update them incrementally.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version number.</dd></dl>
 <h2>OPTIONS</h2>
 <p> The following options are available:</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;absolute</code></dt>
+<dt><code>-a</code>, <code>--absolute</code></dt>
 <dd> Print absolute path name. By default, print relative path name.</dd>
-<dt><code>&#8211;from-here</code> <i>context</i></dt>
+<dt><code>--from-here</code> <i>context</i></dt>
 <dd> Decide tag type by the context. The <i>context</i> must be &#8216;lineno:path&#8217;. If this option is specified then the <code>-s</code> and <code>-r</code> are ignored. Regular expression is not allowed in the <i>pattern</i>. This option assumes use in conversational environments such as editors and IDEs.</dd>
-<dt><code>-e</code>, <code>&#8211;regexp</code> <i>pattern</i></dt>
+<dt><code>-e</code>, <code>--regexp</code> <i>pattern</i></dt>
 <dd> Use <i>pattern</i> as the pattern; useful to protect patterns beginning with &#8216;-&#8216;.</dd>
-<dt><code>-G</code>, <code>&#8211;basic-regexp</code></dt>
+<dt><code>-G</code>, <code>--basic-regexp</code></dt>
 <dd> Interpret <i>pattern</i> as a basic regular expression. The default is extended regular expression.</dd>
-<dt><code>-i</code>, <code>&#8211;ignore-case</code></dt>
+<dt><code>-i</code>, <code>--ignore-case</code></dt>
 <dd> ignore case distinctions in pattern.</dd>
-<dt><code>-l</code>, <code>&#8211;local</code></dt>
+<dt><code>-l</code>, <code>--local</code></dt>
 <dd> Print just objects which exist under the current directory.</dd>
-<dt><code>-n</code>, <code>&#8211;nofilter</code></dt>
+<dt><code>-n</code>, <code>--nofilter</code></dt>
 <dd> Suppress sort filter and path conversion filter.</dd>
-<dt><code>-O</code>, <code>&#8211;only-other</code></dt>
+<dt><code>-O</code>, <code>--only-other</code></dt>
 <dd> Search pattern only in other than source files like &#8216;README&#8217;. This option is valid only with <code>-g</code> or <code>-P</code> command. This option override the <code>-o</code> option.</dd>
-<dt><code>-o</code>, <code>&#8211;other</code></dt>
+<dt><code>-o</code>, <code>--other</code></dt>
 <dd> Search pattern in not only source files but also other files like &#8216;README&#8217;. This option is valid only with <code>-g</code> or <code>-P</code> command.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Quiet mode.</dd>
-<dt><code>-r</code>, <code>&#8211;reference</code>, <code>&#8211;rootdir</code></dt>
+<dt><code>-r</code>, <code>--reference</code>, <code>--rootdir</code></dt>
 <dd> Print the locations of object references. By default, print object definitions. With the <code>-p</code> option, print the root directory of source tree.</dd>
-<dt><code>&#8211;result</code> <i>format</i></dt>
-<dd> <i>format</i> may be &#8216;path&#8217;, `ctags&#8217;, `ctags-x&#8217;, `grep&#8217; or &#8216;cscope&#8217;. The <code>&#8211;result=ctags</code> and <code>&#8211;result=ctags-x</code> are equivalent to the <code>-t</code> and <code>-x</code> respectively. The <code>&#8211;result</code> option is given to priority more than the -t and -x option.</dd>
-<dt><code>-s</code>, <code>&#8211;symbol</code></dt>
+<dt><code>--result</code> <i>format</i></dt>
+<dd> <i>format</i> may be &#8216;path&#8217;, `ctags&#8217;, `ctags-x&#8217;, `grep&#8217; or &#8216;cscope&#8217;. The <code>--result=ctags</code> and <code>--result=ctags-x</code> are equivalent to the <code>-t</code> and <code>-x</code> respectively. The <code>--result</code> option is given to priority more than the -t and -x option.</dd>
+<dt><code>-s</code>, <code>--symbol</code></dt>
 <dd> Print the locations of specified symbol other than definitions.</dd>
-<dt><code>-T</code>, <code>&#8211;through</code></dt>
+<dt><code>-T</code>, <code>--through</code></dt>
 <dd> Go through all the tag files listed in <code>GTAGSLIBPATH</code>. By default, stop searching when tag is found. This option is ignored when either <code>-s</code>, <code>-r</code> or <code>-l</code> option is specified.</dd>
-<dt><code>-t</code>, <code>&#8211;tags</code></dt>
+<dt><code>-t</code>, <code>--tags</code></dt>
 <dd> Print with standard ctags format.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Verbose mode.</dd>
-<dt><code>-x</code>, <code>&#8211;cxref</code></dt>
+<dt><code>-x</code>, <code>--cxref</code></dt>
 <dd> In addition to the default output, produce the line number and the line contents.</dd></dl>
 <h2>EXAMPLES</h2>
 <pre><code>

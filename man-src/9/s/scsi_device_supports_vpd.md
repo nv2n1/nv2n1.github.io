@@ -13,8 +13,7 @@ description: "scsi_device_supports_vpd – test if a device supports VPD pages"
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>the struct scsi_device to test</dd></dl>
+<dd>the struct scsi_device to test</dd></dl>
 <h2>Description</h2>
 <p>If the &#8216;try_vpd_pages&#8217; flag is set it takes precedence. Otherwise we will assume VPD pages are supported if the SCSI level is at least SPC-3 and &#8216;skip_vpd_pages&#8217; is not set.</p>
 <h2>Authors</h2>

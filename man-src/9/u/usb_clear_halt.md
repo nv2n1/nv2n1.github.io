@@ -13,8 +13,7 @@ description: "usb_clear_halt – tells device to clear endpoint halt/stall condi
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device whose endpoint is halted</dd></dl>
+<dd>device whose endpoint is halted</dd></dl>
 <p> <i>pipe</i></p>
 <dl>
 <dd>endpoint &#8220;pipe&#8221; being cleared</dd></dl>

@@ -13,30 +13,30 @@ description: "lxc-monitor – monitor the container state"
 <p> <code>lxc-monitor</code> [-n <i>name</i>] [-Q <i>name</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>lxc-monitor</code> monitors the state of containers. The <i>name</i> argument may be used to specify which containers to monitor. It is a regular expression, conforming with posix2, so it is possible to monitor all the containers, several of them or just one. If not specified, <i>name</i> will default to &#8216;.*&#8217; which will monitor all containers in <code>lxcpath</code>. </p>
-<p> The <code>-P, &#8211;lxcpath</code>=PATH option may be specified multiple times to monitor more than one container path. Note however that containers with the same name in multiple paths will be indistinguishable in the output.</p>
+<p> The <code>-P, --lxcpath</code>=PATH option may be specified multiple times to monitor more than one container path. Note however that containers with the same name in multiple paths will be indistinguishable in the output.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-Q, &#8211;quit</code></dt>
+<dt><code>-Q, --quit</code></dt>
 <dd> Ask the lxc-monitord daemon on each given <code>lxcpath</code> to quit. After receiving this command, lxc-monitord will exit immediately as soon as it has no clients instead of waiting the normal 30 seconds for new clients. This is useful if you need to unmount the filesystem <code>lxcpath</code> is on.</dd></dl>
 <h2>COMMON OPTIONS</h2>
 <p> These options are common to most of lxc commands.</p>
 <dl>
-<dt><code>-?, -h, &#8211;help</code></dt>
+<dt><code>-?, -h, --help</code></dt>
 <dd> Print a longer usage message than normal.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Give the usage message</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> mute on</dd>
-<dt><code>-P, &#8211;lxcpath=</code><i>PATH</i></dt>
+<dt><code>-P, --lxcpath=</code><i>PATH</i></dt>
 <dd> Use an alternate container path. The default is /var/lib/lxc.</dd>
-<dt><code>-o, &#8211;logfile=</code><i>FILE</i></dt>
+<dt><code>-o, --logfile=</code><i>FILE</i></dt>
 <dd> Output to an alternate log <i>FILE</i>. The default is no log.</dd>
-<dt><code>-l, &#8211;logpriority=</code><i>LEVEL</i></dt>
+<dt><code>-l, --logpriority=</code><i>LEVEL</i></dt>
 <dd> Set log priority to <i>LEVEL</i>. The default log priority is ERROR. Possible values are : FATAL, CRIT, WARN, ERROR, NOTICE, INFO, DEBUG. </dd>
 <p> Note that this option is setting the priority of the events log in the alternate log file. It do not have effect on the ERROR events log on stderr.</p>
-<dt><code>-n, &#8211;name=</code><i>NAME</i></dt>
+<dt><code>-n, --name=</code><i>NAME</i></dt>
 <dd> Use container identifier <i>NAME</i>. The container identifier format is an alphanumeric string.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version number.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>

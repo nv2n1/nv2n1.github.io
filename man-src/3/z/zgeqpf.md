@@ -21,7 +21,7 @@ description: "zgeqpf.f –"
 <pre> This routine is deprecated and has been replaced by routine ZGEQP3.
  ZGEQPF computes a QR factorization with column pivoting of a
  complex M-by-N matrix A: A*P = Q*R.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>M</i> </dd>
@@ -59,7 +59,7 @@ description: "zgeqpf.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -86,7 +86,7 @@ description: "zgeqpf.f –"
  University of Zagreb, Croatia.
  -- April 2011 --
  For more details see LAPACK Working Note 176.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 149 of file zgeqpf.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

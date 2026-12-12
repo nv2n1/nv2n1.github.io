@@ -4,6 +4,7 @@ name: "clk_prepare"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-clk_prepare/"
+description: "clk_prepare - prepare a clock source"
 ---
 
 clk_prepare - prepare a clock source
@@ -15,7 +16,7 @@ clk_prepare - prepare a clock source
 <h2>Arguments</h2>
 
 <i>clk</i>
-<dl><dd></dd><dd>clock source</dd></dl>
+<dl><dd>clock source</dd></dl>
 
 <h2>Description</h2>
 

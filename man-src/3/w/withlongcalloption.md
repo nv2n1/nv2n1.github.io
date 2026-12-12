@@ -4,6 +4,7 @@ name: "withlongcalloption"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-withlongcalloption/"
+description: "QuantLib::DigitalCmsLeg - helper class building a sequence of digital ibor-rate coupons"
 ---
 
 QuantLib::DigitalCmsLeg - helper class building a sequence of digital ibor-rate coupons 

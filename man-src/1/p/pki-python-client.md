@@ -79,8 +79,7 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>insert_line(index, line)</code></dt>
 <dd> Insert property into the list of properties maintained by this object at the specified location (index).</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>index</code> (<i>int</i>) &#8212; point at which to insert value.</dd>
 <dt>&bull;</dt>
 <dd> <code>line</code> (<i>str</i>) &#8212; value to be inserted.</dd>
@@ -105,8 +104,7 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>set(name, value, index=None)</code></dt>
 <dd> Set value of specified property.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> (<i>str</i>) &#8212; name of property to set.</dd>
 <dt>&bull;</dt>
 <dd> <code>value</code> (<i>str</i>) &#8212; value to set</dd>
@@ -131,8 +129,7 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>add_attribute(name, value)</code></dt>
 <dd> Add an attribute to the list.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> (<i>str</i>) &#8212; name of attribute to add</dd>
 <dt>&bull;</dt>
 <dd> <code>value</code> (<i>str</i>) &#8212; value to add</dd>
@@ -162,8 +159,7 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>pki.read_text(message, options=None, default=None, delimiter=&#8217;:&#8217;, allow_empty=True, case_sensitive=True)</code></dt>
 <dd> Get an input from the user. This is used, for example, in pkispawn and pkidestroy to obtain user input.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>message</code> (<i>str</i>) &#8212; prompt to display to the user</dd>
 <dt>&bull;</dt>
 <dd> <code>options</code> (<i>list</i>) &#8212; list of possible inputs by the user.</dd>
@@ -182,8 +178,7 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>class pki.account.AccountClient(connection)</code></dt>
 <dd> Class used to associate an authentication session variable with a connection.</dd>
 <dt><code>To use this class:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> set the authentication credentials with the connection,</dd>
 <dt>&bull;</dt>
 <dd> create an AccountClient and then call login().</dd>
@@ -257,15 +252,13 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>classmethod from_json(attr_list)</code></dt>
 <dd> Return CertData object from JSON dict</dd>
 <dt><code>json_attribute_names = {&#8216;Nonce&#8217;: &#8216;nonce&#8217;, &#8216;SubjectDN&#8217;: &#8216;subject_dn&#8217;, &#8216;NotBefore&#8217;: &#8216;not_before&#8217;, &#8216;IssuerDN&#8217;: &#8216;issuer_dn&#8217;, &#8216;NotAfter&#8217;: &#8216;not_after&#8217;, &#8216;id&#8217;: &#8216;serial_number&#8217;, &#8216;Status&#8217;: &#8216;status&#8217;, &#8216;PKCS7CertChain&#8217;: &#8216;pkcs7_cert_chain&#8217;, &#8216;PrettyPrint&#8217;: &#8216;pretty_repr&#8217;, &#8216;Link&#8217;: &#8216;link&#8217;, &#8216;Encoded&#8217;: &#8216;encoded&#8217;}</code></dt>
-<dd>
-</dd><dt><code>class pki.cert.CertDataInfo</code></dt>
+<dt><code>class pki.cert.CertDataInfo</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> Class containing information contained in a CertRecord on the CA. This data is returned when searching/listing certificate records.</p>
 <dt><code>classmethod from_json(attr_list)</code></dt>
 <dd> Return CertDataInfo object from JSON dict</dd>
 <dt><code>json_attribute_names = {&#8216;IssuedOn&#8217;: &#8216;issued_on&#8217;, &#8216;SubjectDN&#8217;: &#8216;subject_dn&#8217;, &#8216;NotValidBefore&#8217;: &#8216;not_valid_before&#8217;, &#8216;Version&#8217;: &#8216;version&#8217;, &#8216;Type&#8217;: &#8216;type&#8217;, &#8216;id&#8217;: &#8216;serial_number&#8217;, &#8216;Status&#8217;: &#8216;status&#8217;, &#8216;NotValidAfter&#8217;: &#8216;not_valid_after&#8217;, &#8216;IssuedBy&#8217;: &#8216;issued_by&#8217;, &#8216;KeyLength&#8217;: &#8216;key_length&#8217;, &#8216;Link&#8217;: &#8216;link&#8217;, &#8216;KeyAlgorithmOID&#8217;: &#8216;key_algorithm_oid&#8217;}</code></dt>
-<dd>
-</dd><dt><code>class pki.cert.CertDataInfoCollection</code></dt>
+<dt><code>class pki.cert.CertDataInfoCollection</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> Class containing list of CertDataInfo objects and their respective link objects. This data is returned when searching/listing certificate records in the CA.</p>
 <dt><code>classmethod from_json(json_value)</code></dt>
@@ -275,22 +268,14 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>This class encapsulates the parameters required for a certificate</code></dt>
 <dd> enrollment request.</dd>
 <dt><code>add_input(profile_input)</code></dt>
-<dd>
-</dd><dt><code>add_output(profile_output)</code></dt>
-<dd>
-</dd><dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>get_input(profile_input_name)</code></dt>
-<dd>
-</dd><dt><code>get_output(profile_output_name)</code></dt>
-<dd>
-</dd><dt><code>json_attribute_names = {&#8216;RemoteAddress&#8217;: &#8216;remote_address&#8217;, &#8216;RemoteHost&#8217;: &#8216;remote_host&#8217;, &#8216;SerialNumber&#8217;: &#8216;serial_number&#8217;, &#8216;Output&#8217;: &#8216;outputs&#8217;, &#8216;Input&#8217;: &#8216;inputs&#8217;, &#8216;Renewal&#8217;: &#8216;renewal&#8217;, &#8216;ProfileID&#8217;: &#8216;profile_id&#8217;}</code></dt>
-<dd>
-</dd><dt><code>remove_input(profile_input_name)</code></dt>
-<dd>
-</dd><dt><code>remove_output(profile_output_name)</code></dt>
-<dd>
-</dd><dt><code>class pki.cert.CertEnrollmentResult(request, cert)</code></dt>
+<dt><code>add_output(profile_output)</code></dt>
+<dt><code>classmethod from_json(attr_list)</code></dt>
+<dt><code>get_input(profile_input_name)</code></dt>
+<dt><code>get_output(profile_output_name)</code></dt>
+<dt><code>json_attribute_names = {&#8216;RemoteAddress&#8217;: &#8216;remote_address&#8217;, &#8216;RemoteHost&#8217;: &#8216;remote_host&#8217;, &#8216;SerialNumber&#8217;: &#8216;serial_number&#8217;, &#8216;Output&#8217;: &#8216;outputs&#8217;, &#8216;Input&#8217;: &#8216;inputs&#8217;, &#8216;Renewal&#8217;: &#8216;renewal&#8217;, &#8216;ProfileID&#8217;: &#8216;profile_id&#8217;}</code></dt>
+<dt><code>remove_input(profile_input_name)</code></dt>
+<dt><code>remove_output(profile_output_name)</code></dt>
+<dt><code>class pki.cert.CertEnrollmentResult(request, cert)</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> Class containing results of an enrollment request. </p>
 <p> This structure contains information about the cert request generated and any certificates issued.</p>
@@ -298,10 +283,8 @@ description: "pki-python-client – Dogtag Python Client API"
 <dd> Bases: <code>object</code> </dd>
 <p> An object of this class stores represents a certificate request.</p>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>json_attribute_names = {&#8216;certRequestType&#8217;: &#8216;cert_request_type&#8217;, &#8216;certId&#8217;: &#8216;cert_id&#8217;, &#8216;operationResult&#8217;: &#8216;operation_result&#8217;, &#8216;requestType&#8217;: &#8216;request_type&#8217;, &#8216;requestStatus&#8217;: &#8216;request_status&#8217;, &#8216;errorMessage&#8217;: &#8216;error_message&#8217;, &#8216;requestURL&#8217;: &#8216;request_url&#8217;, &#8216;certURL&#8217;: &#8216;cert_url&#8217;}</code></dt>
-<dd>
-</dd><dt><code>class pki.cert.CertRequestInfoCollection</code></dt>
+<dt><code>json_attribute_names = {&#8216;certRequestType&#8217;: &#8216;cert_request_type&#8217;, &#8216;certId&#8217;: &#8216;cert_id&#8217;, &#8216;operationResult&#8217;: &#8216;operation_result&#8217;, &#8216;requestType&#8217;: &#8216;request_type&#8217;, &#8216;requestStatus&#8217;: &#8216;request_status&#8217;, &#8216;errorMessage&#8217;: &#8216;error_message&#8217;, &#8216;requestURL&#8217;: &#8216;request_url&#8217;, &#8216;certURL&#8217;: &#8216;cert_url&#8217;}</code></dt>
+<dt><code>class pki.cert.CertRequestInfoCollection</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> Class containing list of CertRequestInfo objects. This data is returned when listing certificate request records in the CA.</p>
 <dt><code>classmethod from_json(json_value)</code></dt>
@@ -310,34 +293,26 @@ description: "pki-python-client – Dogtag Python Client API"
 <dd> Bases: <code>object</code> </dd>
 <p> Class containing valid cert statuses.</p>
 <dt><code>CANCELED = &#8216;canceled&#8217;</code></dt>
-<dd>
-</dd><dt><code>COMPLETE = &#8216;complete&#8217;</code></dt>
-<dd>
-</dd><dt><code>PENDING = &#8216;pending&#8217;</code></dt>
-<dd>
-</dd><dt><code>REJECTED = &#8216;rejected&#8217;</code></dt>
-<dd>
-</dd><dt><code>class pki.cert.CertReviewResponse(profile_id=None, renewal=False, serial_number=None, remote_host=None, remote_address=None, inputs=None, outputs=None, nonce=None, request_id=None, request_type=None, request_status=None, request_owner=None, request_creation_time=None, request_modification_time=None, request_notes=None, profile_approval_by=None, profile_set_id=None, profile_is_visible=None, profile_name=None, profile_description=None, profile_remote_host=None, profile_remote_address=None, policy_sets=None)</code></dt>
+<dt><code>COMPLETE = &#8216;complete&#8217;</code></dt>
+<dt><code>PENDING = &#8216;pending&#8217;</code></dt>
+<dt><code>REJECTED = &#8216;rejected&#8217;</code></dt>
+<dt><code>class pki.cert.CertReviewResponse(profile_id=None, renewal=False, serial_number=None, remote_host=None, remote_address=None, inputs=None, outputs=None, nonce=None, request_id=None, request_type=None, request_status=None, request_owner=None, request_creation_time=None, request_modification_time=None, request_notes=None, profile_approval_by=None, profile_set_id=None, profile_is_visible=None, profile_name=None, profile_description=None, profile_remote_host=None, profile_remote_address=None, policy_sets=None)</code></dt>
 <dd> Bases: <code>pki.cert.CertEnrollmentRequest</code> </dd>
 <p> An object of this class represent the response from the server when reviewing a certificate enrollment request. It contains a nonce required to perform action on the request.</p>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>json_attribute_names = {&#8216;ProfilePolicySet&#8217;: &#8216;policy_sets&#8217;, &#8216;profileSetId&#8217;: &#8216;profile_set_id&#8217;, &#8216;RemoteAddress&#8217;: &#8216;remote_address&#8217;, &#8216;requestType&#8217;: &#8216;request_type&#8217;, &#8216;RemoteHost&#8217;: &#8216;remote_host&#8217;, &#8216;SerialNumber&#8217;: &#8216;serial_number&#8217;, &#8216;requestCreationTime&#8217;: &#8216;request_creation_time&#8217;, &#8216;requestOwner&#8217;: &#8216;request_owner&#8217;, &#8216;Input&#8217;: &#8216;inputs&#8217;, &#8216;Output&#8217;: &#8216;outputs&#8217;, &#8216;profileIsVisible&#8217;: &#8216;profile_is_visible&#8217;, &#8216;requestStatus&#8217;: &#8216;request_status&#8217;, &#8216;profileRemoteHost&#8217;: &#8216;profile_remote_host&#8217;, &#8216;profileApprovedBy&#8217;: &#8216;profile_approved_by&#8217;, &#8216;requestNotes&#8217;: &#8216;request_notes&#8217;, &#8216;Renewal&#8217;: &#8216;renewal&#8217;, &#8216;profileDescription&#8217;: &#8216;profile_description&#8217;, &#8216;profileRemoteAddr&#8217;: &#8216;profile_remote_address&#8217;, &#8216;ProfileID&#8217;: &#8216;profile_id&#8217;, &#8216;profileName&#8217;: &#8216;profile_name&#8217;, &#8216;requestModificationTime&#8217;: &#8216;request_modification_time&#8217;, &#8216;requestId&#8217;: &#8216;request_id&#8217;}</code></dt>
-<dd>
-</dd><dt><code>class pki.cert.CertRevokeRequest(nonce, reason=None, invalidity_date=None, comments=None)</code></dt>
+<dt><code>json_attribute_names = {&#8216;ProfilePolicySet&#8217;: &#8216;policy_sets&#8217;, &#8216;profileSetId&#8217;: &#8216;profile_set_id&#8217;, &#8216;RemoteAddress&#8217;: &#8216;remote_address&#8217;, &#8216;requestType&#8217;: &#8216;request_type&#8217;, &#8216;RemoteHost&#8217;: &#8216;remote_host&#8217;, &#8216;SerialNumber&#8217;: &#8216;serial_number&#8217;, &#8216;requestCreationTime&#8217;: &#8216;request_creation_time&#8217;, &#8216;requestOwner&#8217;: &#8216;request_owner&#8217;, &#8216;Input&#8217;: &#8216;inputs&#8217;, &#8216;Output&#8217;: &#8216;outputs&#8217;, &#8216;profileIsVisible&#8217;: &#8216;profile_is_visible&#8217;, &#8216;requestStatus&#8217;: &#8216;request_status&#8217;, &#8216;profileRemoteHost&#8217;: &#8216;profile_remote_host&#8217;, &#8216;profileApprovedBy&#8217;: &#8216;profile_approved_by&#8217;, &#8216;requestNotes&#8217;: &#8216;request_notes&#8217;, &#8216;Renewal&#8217;: &#8216;renewal&#8217;, &#8216;profileDescription&#8217;: &#8216;profile_description&#8217;, &#8216;profileRemoteAddr&#8217;: &#8216;profile_remote_address&#8217;, &#8216;ProfileID&#8217;: &#8216;profile_id&#8217;, &#8216;profileName&#8217;: &#8216;profile_name&#8217;, &#8216;requestModificationTime&#8217;: &#8216;request_modification_time&#8217;, &#8216;requestId&#8217;: &#8216;request_id&#8217;}</code></dt>
+<dt><code>class pki.cert.CertRevokeRequest(nonce, reason=None, invalidity_date=None, comments=None)</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> An object of this class encapsulates all the parameters required for revoking a certificate.</p>
 <dt><code>Valid values for reasons for revoking a request are:</code></dt>
 <dd> &#8216;Unspecified&#8217;, &#8216;Key_Compromise&#8217;, &#8216;CA_Compromise&#8217;, &#8216;Affiliation_Changed&#8217;, &#8216;Superseded&#8217;, &#8216;Cessation_of_Operation&#8217;, &#8216;Certificate_Hold&#8217;, &#8216;Remove_from_CRL&#8217;, &#8216;Privilege_Withdrawn&#8217;, &#8216;AA_Compromise&#8217;</dd>
 <dt><code>reasons = [&#8216;Unspecified&#8217;, &#8216;Key_Compromise&#8217;, &#8216;CA_Compromise&#8217;, &#8216;Affiliation_Changed&#8217;, &#8216;Superseded&#8217;, &#8216;Cessation_of_Operation&#8217;, &#8216;Certificate_Hold&#8217;, &#8216;Remove_from_CRL&#8217;, &#8216;Privilege_Withdrawn&#8217;, &#8216;AA_Compromise&#8217;]</code></dt>
-<dd>
-</dd><dt><code>class pki.cert.CertSearchRequest(**cert_search_params)</code></dt>
+<dt><code>class pki.cert.CertSearchRequest(**cert_search_params)</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> An object of this class is used to store the search parameters and send them to server.</p>
 <dt><code>search_params = {&#8216;valid_not_before_from&#8217;: &#8216;validNotBeforeFrom&#8217;, &#8216;cert_type_ssl_client&#8217;: &#8216;certTypeSSLClient&#8217;, &#8216;common_name&#8217;: &#8216;commonName&#8217;, &#8216;serial_to&#8217;: &#8216;serialTo&#8217;, &#8216;validity_unit&#8217;: &#8216;validityUnit&#8217;, &#8216;cert_type_sub_ssl_ca&#8217;: &#8216;certTypeSubSSLCA&#8217;, &#8216;user_id&#8217;: &#8216;userID&#8217;, &#8216;locality&#8217;: &#8216;locality&#8217;, &#8216;org_unit&#8217;: &#8216;orgUnit&#8217;, &#8216;issued_by&#8217;: &#8216;issuedBy&#8217;, &#8216;revocation_reason&#8217;: &#8216;revocationReason&#8217;, &#8216;state&#8217;: &#8216;state&#8217;, &#8216;validity_operation&#8217;: &#8216;validityOperation&#8217;, &#8217;email&#8217;: &#8216;eMail&#8217;, &#8216;status&#8217;: &#8216;status&#8217;, &#8216;valid_not_after_from&#8217;: &#8216;validNotAfterFrom&#8217;, &#8216;match_exactly&#8217;: &#8216;matchExactly&#8217;, &#8216;valid_not_before_to&#8217;: &#8216;validNotBeforeTo&#8217;, &#8216;revoked_on_from&#8217;: &#8216;revokedOnFrom&#8217;, &#8216;validity_count&#8217;: &#8216;validityCount&#8217;, &#8216;org&#8217;: &#8216;org&#8217;, &#8216;cert_type_ssl_server&#8217;: &#8216;certTypeSSLServer&#8217;, &#8216;issued_on_from&#8217;: &#8216;issuedOnFrom&#8217;, &#8216;cert_type_sub_email_ca&#8217;: &#8216;certTypeSubEmailCA&#8217;, &#8216;serial_from&#8217;: &#8216;serialFrom&#8217;, &#8216;country&#8217;: &#8216;country&#8217;, &#8216;issued_on_to&#8217;: &#8216;issuedOnTo&#8217;, &#8216;revoked_by&#8217;: &#8216;revokedBy&#8217;, &#8216;valid_not_after_to&#8217;: &#8216;validNotAfterTo&#8217;, &#8216;cert_type_secure_email&#8217;: &#8216;certTypeSecureEmail&#8217;, &#8216;revoked_on_to&#8217;: &#8216;revokedOnTo&#8217;}</code></dt>
-<dd>
-</dd><dt><code>pki.cert.main()</code></dt>
-<dd></dd></dl>
+<dt><code>pki.cert.main()</code></dt>
+</dl>
 <h3><code>client</code> Module</h3>
 <dl>
 <dt><code>class pki.client.PKIConnection(protocol=&#8217;http&#8217;, hostname=&#8217;localhost&#8217;, port=&#8217;8080&#8242;, subsystem=&#8217;ca&#8217;, accept=&#8217;application/json&#8217;, trust_env=None)</code></dt>
@@ -345,8 +320,7 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>authenticate(username=None, password=None)</code></dt>
 <dd> Set the parameters used for authentication if username/password is to be used. Both username and password must not be None. Note that this method only sets the parameters. Actual authentication occurs when the connection is attempted,</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>username</code> &#8212; username to authenticate connection</dd>
 <dt>&bull;</dt>
 <dd> <code>password</code> &#8212; password to authenticate connection</dd>
@@ -355,8 +329,7 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>delete(*args, **kwargs)</code></dt>
 <dd> Uses python-requests to issue a DEL request to the server.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>path</code> (<i>str</i>) &#8212; path URI for the DEL request</dd>
 <dt>&bull;</dt>
 <dd> <code>headers</code> (<i>dict</i>) &#8212; headers for the DEL request</dd>
@@ -367,8 +340,7 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>get(*args, **kwargs)</code></dt>
 <dd> Uses python-requests to issue a GET request to the server.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>path</code> (<i>str</i>) &#8212; path URI for the GET request</dd>
 <dt>&bull;</dt>
 <dd> <code>headers</code> (<i>dict</i>) &#8212; headers for the GET request</dd>
@@ -383,8 +355,7 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>post(*args, **kwargs)</code></dt>
 <dd> Uses python-requests to issue a POST request to the server.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>path</code> (<i>str</i>) &#8212; path URI for the POST request</dd>
 <dt>&bull;</dt>
 <dd> <code>payload</code> (<i>dict, bytes, file-like object</i>) &#8212; data to be sent in the body of the request</dd>
@@ -399,8 +370,7 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>put(*args, **kwargs)</code></dt>
 <dd> Uses python-requests to issue a PUT request to the server.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>path</code> (<i>str</i>) &#8212; path URI for the PUT request</dd>
 <dt>&bull;</dt>
 <dd> <code>payload</code> (<i>dict, bytes, file-like object</i>) &#8212; data to be sent in the body of the request</dd>
@@ -483,18 +453,15 @@ description: "pki-python-client – Dogtag Python Client API"
 <h3><code>encoder</code> Module</h3>
 <dl>
 <dt><code>pki.encoder.CustomTypeDecoder(dct)</code></dt>
-<dd>
-</dd><dt><code>class pki.encoder.CustomTypeEncoder(skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, sort_keys=False, indent=None, separators=None, encoding=&#8217;utf-8&#8242;, default=None)</code></dt>
+<dt><code>class pki.encoder.CustomTypeEncoder(skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, sort_keys=False, indent=None, separators=None, encoding=&#8217;utf-8&#8242;, default=None)</code></dt>
 <dd> Bases: <code>json.encoder.JSONEncoder</code> </dd>
 <p> A custom JSONEncoder class that knows how to encode core custom objects. </p>
 <p> Custom objects are encoded as JSON object literals (ie, dicts) with one key, &#8216;TypeName&#8217; where &#8216;TypeName&#8217; is the actual name of the type to which the object belongs. That single key maps to another object literal which is just the __dict__ of the object encoded. </p>
 <p> Reason for ignoring the error: E0202 &#8211; An attribute affected in json.encoder line 157 hide this method reported by pylint: </p>
 <p> The error is in json.encoder.JSONEncoder class. There is a default method (which is overridden here) and also a class attribute self.default initialized in the init method of the class. The intention of such usage being that a custom default method object can be passed to init when creating an instance of JSONEncoder, which is then assigned to class&#8217;s default method. (which is valid) But pylint raises an issue due to the usage of same name for a method and an attribute in which case the attribute definition hides the method. The reason and example for the issue: (top rated comment) <i><a rel="nofollow" href="http://stackoverflow.com/questions/12949064/python-what-happens">http://stackoverflow.com/questions/12949064/python-what-happens</a></i>&#8211; when-instance-variable-name-is-same-as-method-name</p>
 <dt><code>static attr_name_conversion(attr_dict, object_class)</code></dt>
-<dd>
-</dd><dt><code>default(obj)</code></dt>
-<dd>
-</dd><dt><code>pki.encoder.decode_cert(data)</code></dt>
+<dt><code>default(obj)</code></dt>
+<dt><code>pki.encoder.decode_cert(data)</code></dt>
 <dd> base64 decode X.509 certificate</dd>
 <dt><code>Parameters</code></dt>
 <dd> <code>data</code> (<i>str, bytes</i>) &#8212; data as bytes or ASCII text</dd>
@@ -514,24 +481,15 @@ description: "pki-python-client – Dogtag Python Client API"
 <dd> Bases: <code>pki.ResourceMessage</code> </dd>
 <p> Class representing the data sent to the DRM when generating and archiving asymmetric keys in the DRM.</p>
 <dt><code>DECRYPT_USAGE = &#8216;decrypt&#8217;</code></dt>
-<dd>
-</dd><dt><code>DERIVE_USAGE = &#8216;derive&#8217;</code></dt>
-<dd>
-</dd><dt><code>ENCRYPT_USAGE = &#8216;encrypt&#8217;</code></dt>
-<dd>
-</dd><dt><code>SIGN_RECOVER_USAGE = &#8216;sign_recover&#8217;</code></dt>
-<dd>
-</dd><dt><code>SIGN_USAGE = &#8216;sign&#8217;</code></dt>
-<dd>
-</dd><dt><code>UNWRAP_USAGE = &#8216;unwrap&#8217;</code></dt>
-<dd>
-</dd><dt><code>VERIFY_RECOVER_USAGE = &#8216;verify_recover&#8217;</code></dt>
-<dd>
-</dd><dt><code>VERIFY_USAGE = &#8216;verify&#8217;</code></dt>
-<dd>
-</dd><dt><code>WRAP_USAGE = &#8216;wrap&#8217;</code></dt>
-<dd>
-</dd><dt><code>class pki.key.Key(key_data)</code></dt>
+<dt><code>DERIVE_USAGE = &#8216;derive&#8217;</code></dt>
+<dt><code>ENCRYPT_USAGE = &#8216;encrypt&#8217;</code></dt>
+<dt><code>SIGN_RECOVER_USAGE = &#8216;sign_recover&#8217;</code></dt>
+<dt><code>SIGN_USAGE = &#8216;sign&#8217;</code></dt>
+<dt><code>UNWRAP_USAGE = &#8216;unwrap&#8217;</code></dt>
+<dt><code>VERIFY_RECOVER_USAGE = &#8216;verify_recover&#8217;</code></dt>
+<dt><code>VERIFY_USAGE = &#8216;verify&#8217;</code></dt>
+<dt><code>WRAP_USAGE = &#8216;wrap&#8217;</code></dt>
+<dt><code>class pki.key.Key(key_data)</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> An instance of this class stores the decoded encrypted secret present in the KeyData object passed in the constructor. All the key retrieval requests return this object.</p>
 <dt><code>class pki.key.KeyArchivalRequest(client_key_id=None, data_type=None, wrapped_private_data=None, trans_wrapped_session_key=None, pki_archive_options=None, algorithm_oid=None, symkey_params=None, key_algorithm=None, key_size=None, realm=None)</code></dt>
@@ -541,41 +499,26 @@ description: "pki-python-client – Dogtag Python Client API"
 <dd> Bases: <code>object</code> </dd>
 <p> Class that encapsulates and mirrors the functions in the KeyResource and KeyRequestResource Java classes in the DRM REST API.</p>
 <dt><code>AES_ALGORITHM = &#8216;AES&#8217;</code></dt>
-<dd>
-</dd><dt><code>ASYMMETRIC_KEY_TYPE = &#8216;asymmetricKey&#8217;</code></dt>
-<dd>
-</dd><dt><code>DES3_ALGORITHM = &#8216;DES3&#8217;</code></dt>
-<dd>
-</dd><dt><code>DESEDE_ALGORITHM = &#8216;DESede&#8217;</code></dt>
-<dd>
-</dd><dt><code>DES_ALGORITHM = &#8216;DES&#8217;</code></dt>
-<dd>
-</dd><dt><code>DES_EDE3_CBC_OID = &#8216;{1 2 840 113549 3 7}&#8217;</code></dt>
-<dd>
-</dd><dt><code>DSA_ALGORITHM = &#8216;DSA&#8217;</code></dt>
-<dd>
-</dd><dt><code>KEY_STATUS_ACTIVE = &#8216;active&#8217;</code></dt>
-<dd>
-</dd><dt><code>KEY_STATUS_INACTIVE = &#8216;inactive&#8217;</code></dt>
-<dd>
-</dd><dt><code>PASS_PHRASE_TYPE = &#8216;passPhrase&#8217;</code></dt>
-<dd>
-</dd><dt><code>RC2_ALGORITHM = &#8216;RC2&#8217;</code></dt>
-<dd>
-</dd><dt><code>RC4_ALGORITHM = &#8216;RC4&#8217;</code></dt>
-<dd>
-</dd><dt><code>RSA_ALGORITHM = &#8216;RSA&#8217;</code></dt>
-<dd>
-</dd><dt><code>SYMMETRIC_KEY_TYPE = &#8216;symmetricKey&#8217;</code></dt>
-<dd>
-</dd><dt><code>approve_request(inst, *args, **kwargs)</code></dt>
+<dt><code>ASYMMETRIC_KEY_TYPE = &#8216;asymmetricKey&#8217;</code></dt>
+<dt><code>DES3_ALGORITHM = &#8216;DES3&#8217;</code></dt>
+<dt><code>DESEDE_ALGORITHM = &#8216;DESede&#8217;</code></dt>
+<dt><code>DES_ALGORITHM = &#8216;DES&#8217;</code></dt>
+<dt><code>DES_EDE3_CBC_OID = &#8216;{1 2 840 113549 3 7}&#8217;</code></dt>
+<dt><code>DSA_ALGORITHM = &#8216;DSA&#8217;</code></dt>
+<dt><code>KEY_STATUS_ACTIVE = &#8216;active&#8217;</code></dt>
+<dt><code>KEY_STATUS_INACTIVE = &#8216;inactive&#8217;</code></dt>
+<dt><code>PASS_PHRASE_TYPE = &#8216;passPhrase&#8217;</code></dt>
+<dt><code>RC2_ALGORITHM = &#8216;RC2&#8217;</code></dt>
+<dt><code>RC4_ALGORITHM = &#8216;RC4&#8217;</code></dt>
+<dt><code>RSA_ALGORITHM = &#8216;RSA&#8217;</code></dt>
+<dt><code>SYMMETRIC_KEY_TYPE = &#8216;symmetricKey&#8217;</code></dt>
+<dt><code>approve_request(inst, *args, **kwargs)</code></dt>
 <dd> Approve a secret recovery request</dd>
 <dt><code>archive_encrypted_data(inst, *args, **kwargs)</code></dt>
 <dd> Archive a secret (symmetric key or passphrase) on the DRM. </dd>
 <p> Refer to archive_key() comments for a description of client_key_id, data_type, key_algorithm and key_size.</p>
 <dt><code>The following parameters are also required:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> encrypted_data &#8211; which is the data encrypted by a session key (168 bit 3DES symmetric key)</dd>
 <dt>&bull;</dt>
 <dd> wrapped_session_key &#8211; the above session key wrapped by the DRM transport certificate public key.</dd>
@@ -678,8 +621,7 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>classmethod from_json(attr_list)</code></dt>
 <dd> Return a KeyData object from a JSON dict</dd>
 <dt><code>json_attribute_names = {&#8216;nonceData&#8217;: &#8216;nonce_data&#8217;, &#8216;wrappedPrivateData&#8217;: &#8216;wrapped_private_data&#8217;}</code></dt>
-<dd>
-</dd><dt><code>class pki.key.KeyInfo</code></dt>
+<dt><code>class pki.key.KeyInfo</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> This is the object that contains information stored in the database record for an archived secret. It does not contain the secret itself.</p>
 <dt><code>classmethod from_json(attr_list)</code></dt>
@@ -687,8 +629,7 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>get_key_id()</code></dt>
 <dd> Return the key ID as parsed from key URL</dd>
 <dt><code>json_attribute_names = {&#8216;publicKey&#8217;: &#8216;public_key&#8217;, &#8216;clientKeyID&#8217;: &#8216;client_key_id&#8217;, &#8216;ownerName&#8217;: &#8216;owner_name&#8217;, &#8216;keyURL&#8217;: &#8216;key_url&#8217;}</code></dt>
-<dd>
-</dd><dt><code>class pki.key.KeyInfoCollection</code></dt>
+<dt><code>class pki.key.KeyInfoCollection</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> This class represents data returned when searching the DRM archived secrets. Essentially, its a list of KeyInfo objects.</p>
 <dt><code>classmethod from_json(json_value)</code></dt>
@@ -706,8 +647,7 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>get_request_id()</code></dt>
 <dd> Return the request ID by parsing the request URL.</dd>
 <dt><code>json_attribute_names = {&#8216;requestType&#8217;: &#8216;request_type&#8217;, &#8216;requestStatus&#8217;: &#8216;request_status&#8217;, &#8216;requestURL&#8217;: &#8216;request_url&#8217;, &#8216;keyURL&#8217;: &#8216;key_url&#8217;}</code></dt>
-<dd>
-</dd><dt><code>class pki.key.KeyRequestInfoCollection</code></dt>
+<dt><code>class pki.key.KeyRequestInfoCollection</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> This class represents the data returned when searching the key requests in the DRM. Essentially, its a list of KeyRequestInfo objects.</p>
 <dt><code>classmethod from_json(json_value)</code></dt>
@@ -728,18 +668,12 @@ description: "pki-python-client – Dogtag Python Client API"
 <dd> Bases: <code>pki.ResourceMessage</code> </dd>
 <p> Class representing the data sent to the DRM when generating and archiving a symmetric key in the DRM.</p>
 <dt><code>DECRYPT_USAGE = &#8216;decrypt&#8217;</code></dt>
-<dd>
-</dd><dt><code>ENCRYPT_USAGE = &#8216;encrypt&#8217;</code></dt>
-<dd>
-</dd><dt><code>SIGN_USAGE = &#8216;sign&#8217;</code></dt>
-<dd>
-</dd><dt><code>UNWRAP_USAGE = &#8216;unwrap&#8217;</code></dt>
-<dd>
-</dd><dt><code>VERIFY_USAGE = &#8216;verify&#8217;</code></dt>
-<dd>
-</dd><dt><code>WRAP_USAGE = &#8216;wrap&#8217;</code></dt>
-<dd>
-</dd><dt><code>pki.key.main()</code></dt>
+<dt><code>ENCRYPT_USAGE = &#8216;encrypt&#8217;</code></dt>
+<dt><code>SIGN_USAGE = &#8216;sign&#8217;</code></dt>
+<dt><code>UNWRAP_USAGE = &#8216;unwrap&#8217;</code></dt>
+<dt><code>VERIFY_USAGE = &#8216;verify&#8217;</code></dt>
+<dt><code>WRAP_USAGE = &#8216;wrap&#8217;</code></dt>
+<dt><code>pki.key.main()</code></dt>
 <dd> Some unit tests &#8211; basically printing different types of requests</dd></dl>
 <h3><code>kra</code> Module</h3>
 <p> Module containing KRAClient class. This class should be used by Python clients to interact with the DRM to expose the functionality of the KeyClient and KeyRequestResource REST APIs.</p>
@@ -753,30 +687,24 @@ description: "pki-python-client – Dogtag Python Client API"
 <dd> Bases: <code>object</code> </dd>
 <p> This class represents the description of a ProfileAttribute. It stores information such as the syntax, constraint and default value of a profile attribute.</p>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>json_attribute_names = {&#8216;DefaultValue&#8217;: &#8216;default_value&#8217;, &#8216;Constraint&#8217;: &#8216;constraint&#8217;, &#8216;Description&#8217;: &#8216;description&#8217;, &#8216;Syntax&#8217;: &#8216;syntax&#8217;}</code></dt>
-<dd>
-</dd><dt><code>class pki.profile.PolicyConstraint(name=None, description=None, class_id=None, policy_constraint_values=None)</code></dt>
+<dt><code>json_attribute_names = {&#8216;DefaultValue&#8217;: &#8216;default_value&#8217;, &#8216;Constraint&#8217;: &#8216;constraint&#8217;, &#8216;Description&#8217;: &#8216;description&#8217;, &#8216;Syntax&#8217;: &#8216;syntax&#8217;}</code></dt>
+<dt><code>class pki.profile.PolicyConstraint(name=None, description=None, class_id=None, policy_constraint_values=None)</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> An object of this class contains the policy constraints applied to a ProfileInput used by a certificate enrollment request.</p>
 <dt><code>add_constraint_value(policy_constraint_value)</code></dt>
 <dd> Add a PolicyConstraintValue to the policy_constraint_values list.</dd>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>get_constraint_value(policy_constraint_value_name)</code></dt>
+<dt><code>get_constraint_value(policy_constraint_value_name)</code></dt>
 <dd> Returns a PolicyConstraintValue object with the given name. None, if there is no match.</dd>
 <dt><code>json_attribute_names = {&#8216;classId&#8217;: &#8216;class_id&#8217;, &#8216;id&#8217;: &#8216;name&#8217;, &#8216;constraint&#8217;: &#8216;policy_constraint_values&#8217;}</code></dt>
-<dd>
-</dd><dt><code>remove_constraint_value(policy_constraint_value_name)</code></dt>
+<dt><code>remove_constraint_value(policy_constraint_value_name)</code></dt>
 <dd> Removes a PolicyConstraintValue with the given name form the policy_constraint_values list.</dd>
 <dt><code>class pki.profile.PolicyConstraintValue(name=None, value=None, descriptor=None)</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> Represents a PolicyConstraintValue</p>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>name</code></dt>
-<dd>
-</dd><dt><code>class pki.profile.PolicyDefault(name=None, class_id=None, description=None, policy_attributes=None, policy_params=None)</code></dt>
+<dt><code>name</code></dt>
+<dt><code>class pki.profile.PolicyDefault(name=None, class_id=None, description=None, policy_attributes=None, policy_params=None)</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> An object of this class contains information of the default usage of a specific ProfileInput.</p>
 <dt><code>add_attribute(policy_attribute)</code></dt>
@@ -784,14 +712,12 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>add_parameter(policy_parameter)</code></dt>
 <dd> Add a profile parameter to the parameters list. @param policy_parameter &#8211; A ProfileParameter object.</dd>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>get_attribute(policy_attribute_name)</code></dt>
+<dt><code>get_attribute(policy_attribute_name)</code></dt>
 <dd> Fetch the policy attribute with the given name from the attributes list.</dd>
 <dt><code>get_parameter(profile_parameter_name)</code></dt>
 <dd> Fetch a profile parameter with the given name from the parameters list.</dd>
 <dt><code>json_attribute_names = {&#8216;classId&#8217;: &#8216;class_id&#8217;, &#8216;params&#8217;: &#8216;policy_params&#8217;, &#8216;id&#8217;: &#8216;name&#8217;, &#8216;policyAttribute&#8217;: &#8216;policy_attributes&#8217;}</code></dt>
-<dd>
-</dd><dt><code>remove_attribute(policy_attribute_name)</code></dt>
+<dt><code>remove_attribute(policy_attribute_name)</code></dt>
 <dd> Remove a policy attribute with the given name from the attributes list.</dd>
 <dt><code>remove_parameter(profile_parameter_name)</code></dt>
 <dd> Remove a profile parameter with the given name from the parameters list.</dd>
@@ -801,12 +727,10 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>add_policy(profile_policy)</code></dt>
 <dd> Add a ProfilePolicy object to the policy_list</dd>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>get_policy(policy_id)</code></dt>
+<dt><code>get_policy(policy_id)</code></dt>
 <dd> Returns a ProfilePolicy object with the given profile id.</dd>
 <dt><code>json_attribute_names = {&#8216;id&#8217;: &#8216;name&#8217;, &#8216;value&#8217;: &#8216;policy_list&#8217;}</code></dt>
-<dd>
-</dd><dt><code>remove_policy(policy_id)</code></dt>
+<dt><code>remove_policy(policy_id)</code></dt>
 <dd> Removes a ProfilePolicy with the given ID from the PolicySet.</dd>
 <dt><code>class pki.profile.PolicySetList(policy_sets=None)</code></dt>
 <dd> Bases: <code>object</code> </dd>
@@ -814,12 +738,10 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>add_policy_set(policy_set)</code></dt>
 <dd> Add a PolicySet object to the policy_sets list.</dd>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>get_policy_set(policy_set_name)</code></dt>
+<dt><code>get_policy_set(policy_set_name)</code></dt>
 <dd> Fetch the PolicySet object for the given name. Returns None, if not found.</dd>
 <dt><code>policy_sets</code></dt>
-<dd>
-</dd><dt><code>remove_policy_set(policy_set_name)</code></dt>
+<dt><code>remove_policy_set(policy_set_name)</code></dt>
 <dd> Remove a PolicySet object with the given name from the policy_sets list.</dd>
 <dt><code>class pki.profile.Profile(profile_id=None, class_id=None, name=None, description=None, enabled=None, visible=None, enabled_by=None, authenticator_id=None, authorization_acl=None, renewal=None, xml_output=None, inputs=None, outputs=None, policy_set_list=None, link=None)</code></dt>
 <dd> Bases: <code>object</code> </dd>
@@ -831,8 +753,7 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>add_policy_set(policy_set)</code></dt>
 <dd> Add a PolicySet object to the policy_sets list of the Profile.</dd>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>get_input(profile_input_id)</code></dt>
+<dt><code>get_input(profile_input_id)</code></dt>
 <dd> Fetches a ProfileInput with the given ProfileInput id. Returns None, if there is no matching input.</dd>
 <dt><code>get_output(profile_output_id)</code></dt>
 <dd> Fetches a ProfileOutput with the given ProfileOutput id. Returns None, if there is no matching output.</dd>
@@ -841,8 +762,7 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>static get_profile_data_from_file(path_to_file)</code></dt>
 <dd> Reads the file for the serialized Profile object. Currently supports only data format in json.</dd>
 <dt><code>json_attribute_names = {&#8216;classId&#8217;: &#8216;class_id&#8217;, &#8216;authenticatorId&#8217;: &#8216;authenticator_id&#8217;, &#8216;Output&#8217;: &#8216;outputs&#8217;, &#8216;PolicySets&#8217;: &#8216;policy_set_list&#8217;, &#8216;xmlOutput&#8217;: &#8216;xml_output&#8217;, &#8216;authzAcl&#8217;: &#8216;authorization_acl&#8217;, &#8216;enabledBy&#8217;: &#8216;enabled_by&#8217;, &#8216;Input&#8217;: &#8216;inputs&#8217;, &#8216;id&#8217;: &#8216;profile_id&#8217;}</code></dt>
-<dd>
-</dd><dt><code>remove_input(profile_input_id)</code></dt>
+<dt><code>remove_input(profile_input_id)</code></dt>
 <dd> Remove a ProfileInput from the inputs list of the Profile.</dd>
 <dt><code>remove_output(profile_output_id)</code></dt>
 <dd> Remove a ProfileOutput from the outputs list of the Profile.</dd>
@@ -852,10 +772,8 @@ description: "pki-python-client – Dogtag Python Client API"
 <dd> Bases: <code>object</code> </dd>
 <p> Represents a profile attribute of a ProfileInput.</p>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>json_attribute_names = {&#8216;Descriptor&#8217;: &#8216;descriptor&#8217;, &#8216;Value&#8217;: &#8216;value&#8217;}</code></dt>
-<dd>
-</dd><dt><code>class pki.profile.ProfileClient(connection)</code></dt>
+<dt><code>json_attribute_names = {&#8216;Descriptor&#8217;: &#8216;descriptor&#8217;, &#8216;Value&#8217;: &#8216;value&#8217;}</code></dt>
+<dt><code>class pki.profile.ProfileClient(connection)</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> This class consists of methods for accessing the ProfileResource.</p>
 <dt><code>create_profile(inst, *args, **kwargs)</code></dt>
@@ -880,15 +798,12 @@ description: "pki-python-client – Dogtag Python Client API"
 <dd> Bases: <code>object</code> </dd>
 <p> Stores information about a profile</p>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>json_attribute_names = {&#8216;profileDescription&#8217;: &#8216;profile_description&#8217;, &#8216;profileId&#8217;: &#8216;profile_id&#8217;, &#8216;profileURL&#8217;: &#8216;profile_url&#8217;, &#8216;profileName&#8217;: &#8216;profile_name&#8217;}</code></dt>
-<dd>
-</dd><dt><code>class pki.profile.ProfileDataInfoCollection</code></dt>
+<dt><code>json_attribute_names = {&#8216;profileDescription&#8217;: &#8216;profile_description&#8217;, &#8216;profileId&#8217;: &#8216;profile_id&#8217;, &#8216;profileURL&#8217;: &#8216;profile_url&#8217;, &#8216;profileName&#8217;: &#8216;profile_name&#8217;}</code></dt>
+<dt><code>class pki.profile.ProfileDataInfoCollection</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> Represents a collection of ProfileDataInfo objects. Also encapsulates the links for the list of the objects stored.</p>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>class pki.profile.ProfileInput(profile_input_id=None, class_id=None, name=None, text=None, attributes=None, config_attributes=None)</code></dt>
+<dt><code>class pki.profile.ProfileInput(profile_input_id=None, class_id=None, name=None, text=None, attributes=None, config_attributes=None)</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> This class encapsulates all the attributes of a profile to generate a specific property of a certificate. Ex. Subject name, Requestor Information etc.</p>
 <dt><code>add_attribute(profile_attribute)</code></dt>
@@ -896,14 +811,12 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>add_config_attribute(profile_attribute)</code></dt>
 <dd> Add a ProfileAttribute object to the config_attributes list.</dd>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>get_attribute(profile_attribute_name)</code></dt>
+<dt><code>get_attribute(profile_attribute_name)</code></dt>
 <dd> Returns a ProfileAttribute object for the given name. None, if no match.</dd>
 <dt><code>get_config_attribute(config_attribute_name)</code></dt>
 <dd> Returns a ProfileAttribute object with the given name. None, if there is no match in the config_attributes list.</dd>
 <dt><code>json_attribute_names = {&#8216;ClassID&#8217;: &#8216;class_id&#8217;, &#8216;Name&#8217;: &#8216;name&#8217;, &#8216;Text&#8217;: &#8216;text&#8217;, &#8216;ConfigAttribute&#8217;: &#8216;config_attributes&#8217;, &#8216;Attribute&#8217;: &#8216;attributes&#8217;, &#8216;id&#8217;: &#8216;profile_input_id&#8217;}</code></dt>
-<dd>
-</dd><dt><code>remove_attribute(profile_attribute_name)</code></dt>
+<dt><code>remove_attribute(profile_attribute_name)</code></dt>
 <dd> Remove a ProfileAttribute object with the given name from the attributes list.</dd>
 <dt><code>remove_config_attribute(config_attribute_name)</code></dt>
 <dd> Remove a ProfileAttribute object with the given name from the config_attributes list.</dd>
@@ -913,31 +826,25 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>add_attribute(profile_attribute)</code></dt>
 <dd> Add a ProfileAttribute object to the attributes list.</dd>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>get_attribute(profile_attribute_name)</code></dt>
+<dt><code>get_attribute(profile_attribute_name)</code></dt>
 <dd> Returns a ProfileAttribute object for the given name. None, if no match.</dd>
 <dt><code>json_attribute_names = {&#8216;classId&#8217;: &#8216;class_id&#8217;, &#8216;id&#8217;: &#8216;profile_output_id&#8217;}</code></dt>
-<dd>
-</dd><dt><code>remove_attribute(profile_attribute_name)</code></dt>
+<dt><code>remove_attribute(profile_attribute_name)</code></dt>
 <dd> Remove a ProfileAttribute object with the given name from the attributes list.</dd>
 <dt><code>class pki.profile.ProfileParameter(name=None, value=None)</code></dt>
 <dd> Bases: <code>object</code></dd>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>class pki.profile.ProfilePolicy(policy_id=None, policy_default=None, policy_constraint=None)</code></dt>
+<dt><code>class pki.profile.ProfilePolicy(policy_id=None, policy_default=None, policy_constraint=None)</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> This class represents the policy a profile adheres to. An object of this class stores the default values for profile and the constraints present on the values of the attributes of the profile submitted for an enrollment request.</p>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>json_attribute_names = {&#8216;id&#8217;: &#8216;policy_id&#8217;, &#8216;def&#8217;: &#8216;policy_default&#8217;, &#8216;constraint&#8217;: &#8216;policy_constraint&#8217;}</code></dt>
-<dd>
-</dd><dt><code>class pki.profile.ProfilePolicySet</code></dt>
+<dt><code>json_attribute_names = {&#8216;id&#8217;: &#8216;policy_id&#8217;, &#8216;def&#8217;: &#8216;policy_default&#8217;, &#8216;constraint&#8217;: &#8216;policy_constraint&#8217;}</code></dt>
+<dt><code>class pki.profile.ProfilePolicySet</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> Stores a list of ProfilePolicy objects.</p>
 <dt><code>classmethod from_json(attr_list)</code></dt>
-<dd>
-</dd><dt><code>pki.profile.main()</code></dt>
-<dd></dd></dl>
+<dt><code>pki.profile.main()</code></dt>
+</dl>
 <h3><code>system</code> Module</h3>
 <dl>
 <dt><code>class pki.system.ConfigurationRequest</code></dt>
@@ -1022,78 +929,44 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>class pki.upgrade.PKIUpgradeScriptlet</code></dt>
 <dd> Bases: <code>object</code></dd>
 <dt><code>backup(path)</code></dt>
-<dd>
-</dd><dt><code>can_upgrade()</code></dt>
-<dd>
-</dd><dt><code>get_backup_dir()</code></dt>
-<dd>
-</dd><dt><code>init()</code></dt>
-<dd>
-</dd><dt><code>revert()</code></dt>
-<dd>
-</dd><dt><code>update_tracker()</code></dt>
-<dd>
-</dd><dt><code>upgrade()</code></dt>
-<dd>
-</dd><dt><code>upgrade_system()</code></dt>
-<dd>
-</dd><dt><code>class pki.upgrade.PKIUpgradeTracker(name, filename, delimiter=&#8217;=&#8217;, version_key=&#8217;PKI_VERSION&#8217;, index_key=&#8217;PKI_UPGRADE_INDEX&#8217;)</code></dt>
+<dt><code>can_upgrade()</code></dt>
+<dt><code>get_backup_dir()</code></dt>
+<dt><code>init()</code></dt>
+<dt><code>revert()</code></dt>
+<dt><code>update_tracker()</code></dt>
+<dt><code>upgrade()</code></dt>
+<dt><code>upgrade_system()</code></dt>
+<dt><code>class pki.upgrade.PKIUpgradeTracker(name, filename, delimiter=&#8217;=&#8217;, version_key=&#8217;PKI_VERSION&#8217;, index_key=&#8217;PKI_UPGRADE_INDEX&#8217;)</code></dt>
 <dd> Bases: <code>object</code></dd>
 <dt><code>get_index()</code></dt>
-<dd>
-</dd><dt><code>get_version()</code></dt>
-<dd>
-</dd><dt><code>remove()</code></dt>
-<dd>
-</dd><dt><code>remove_index()</code></dt>
-<dd>
-</dd><dt><code>remove_version()</code></dt>
-<dd>
-</dd><dt><code>set(version)</code></dt>
-<dd>
-</dd><dt><code>set_index(index)</code></dt>
-<dd>
-</dd><dt><code>set_version(version)</code></dt>
-<dd>
-</dd><dt><code>show()</code></dt>
-<dd>
-</dd><dt><code>class pki.upgrade.PKIUpgrader(upgrade_dir=&#8217;/usr/share/pki/upgrade&#8217;, version=None, index=None, silent=False)</code></dt>
+<dt><code>get_version()</code></dt>
+<dt><code>remove()</code></dt>
+<dt><code>remove_index()</code></dt>
+<dt><code>remove_version()</code></dt>
+<dt><code>set(version)</code></dt>
+<dt><code>set_index(index)</code></dt>
+<dt><code>set_version(version)</code></dt>
+<dt><code>show()</code></dt>
+<dt><code>class pki.upgrade.PKIUpgrader(upgrade_dir=&#8217;/usr/share/pki/upgrade&#8217;, version=None, index=None, silent=False)</code></dt>
 <dd> Bases: <code>object</code></dd>
 <dt><code>all_versions()</code></dt>
-<dd>
-</dd><dt><code>get_current_version()</code></dt>
-<dd>
-</dd><dt><code>get_target_version()</code></dt>
-<dd>
-</dd><dt><code>get_tracker()</code></dt>
-<dd>
-</dd><dt><code>is_complete()</code></dt>
-<dd>
-</dd><dt><code>remove_tracker()</code></dt>
-<dd>
-</dd><dt><code>reset_tracker()</code></dt>
-<dd>
-</dd><dt><code>revert()</code></dt>
-<dd>
-</dd><dt><code>revert_version(version)</code></dt>
-<dd>
-</dd><dt><code>scriptlets(version)</code></dt>
-<dd>
-</dd><dt><code>set_tracker(version)</code></dt>
-<dd>
-</dd><dt><code>show_tracker()</code></dt>
-<dd>
-</dd><dt><code>status()</code></dt>
-<dd>
-</dd><dt><code>upgrade()</code></dt>
-<dd>
-</dd><dt><code>upgrade_version(version)</code></dt>
-<dd>
-</dd><dt><code>version_dir(version)</code></dt>
-<dd>
-</dd><dt><code>versions()</code></dt>
-<dd>
-</dd><dt><code>class pki.upgrade.Version(obj)</code></dt>
+<dt><code>get_current_version()</code></dt>
+<dt><code>get_target_version()</code></dt>
+<dt><code>get_tracker()</code></dt>
+<dt><code>is_complete()</code></dt>
+<dt><code>remove_tracker()</code></dt>
+<dt><code>reset_tracker()</code></dt>
+<dt><code>revert()</code></dt>
+<dt><code>revert_version(version)</code></dt>
+<dt><code>scriptlets(version)</code></dt>
+<dt><code>set_tracker(version)</code></dt>
+<dt><code>show_tracker()</code></dt>
+<dt><code>status()</code></dt>
+<dt><code>upgrade()</code></dt>
+<dt><code>upgrade_version(version)</code></dt>
+<dt><code>version_dir(version)</code></dt>
+<dt><code>versions()</code></dt>
+<dt><code>class pki.upgrade.Version(obj)</code></dt>
 <dd> Bases: <code>object</code></dd></dl>
 <h3><code>util</code> Module</h3>
 <p> Module containing utility functions and classes for the Dogtag python code</p>

@@ -4,6 +4,7 @@ name: "stdferror"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdferror/"
+description: "std::ferror - std::ferror"
 ---
 
 std::ferror - std::ferror
@@ -48,13 +49,13 @@ int main(void)
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Error indicator set
+&nbsp;&nbsp;Error indicator set
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;clears errors 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clears errors 
 clearerr <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks for the end-of-file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks for the end-of-file 
 feof <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if an error has occurred 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if an error has occurred 
 fail <i>(public member function of std::basic_ios&lt;CharT,Traits&gt;)</i> 

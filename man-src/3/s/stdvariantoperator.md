@@ -4,6 +4,7 @@ name: "stdvariantoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdvariantoperator/"
+description: "std::variant<Types...>::operator= - std::variant<Types...>::operator="
 ---
 
 std::variant&lt;Types...&gt;::operator= - std::variant&lt;Types...&gt;::operator=
@@ -93,5 +94,5 @@ P0608R3 C++17 converting assignment blindly assembles an overload set, leading t
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a value in the variant, in place 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a value in the variant, in place 
 emplace <i>(public member function)</i> 

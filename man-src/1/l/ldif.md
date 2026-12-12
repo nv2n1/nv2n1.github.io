@@ -21,7 +21,7 @@ description: "ldif – manipulates an LDIF stream by adding a column with the de
 <h2>USAGE</h2>
 <dl>
 <dt><code>ldif dn &lt; /tmp/ldif</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>AUTHOR</h2>
 <p> ldif was written by the 389 Project.</p>
 <h2>REPORTING BUGS</h2>

@@ -10,7 +10,7 @@ description: "join – join lines of two files on a common field"
 
 <p> join &#8211; join lines of two files on a common field </p>
 <h2>SYNOPSIS</h2>
-<p> <code>join</code> [<i>,OPTION/</i>]&#8230; <i>,FILE1 FILE2/</i></p>
+<p> <code>join</code> [<i>OPTION</i>]&#8230; <i>FILE1 FILE2</i></p>
 <h2>DESCRIPTION</h2>
 <p> For each pair of input lines with identical join fields, write a line to standard output. The default join field is the first, delimited by blanks. </p>
 <p> When FILE1 or FILE2 (not both) is -, read standard input.</p>
@@ -19,7 +19,7 @@ description: "join – join lines of two files on a common field"
 <dd> also print unpairable lines from file FILENUM, where FILENUM is 1 or 2, corresponding to FILE1 or FILE2</dd>
 <dt><code>-e</code> EMPTY</dt>
 <dd> replace missing input fields with EMPTY</dd>
-<dt><code>-i</code>, <code>&#8211;ignore-case</code></dt>
+<dt><code>-i</code>, <code>--ignore-case</code></dt>
 <dd> ignore differences in case when comparing fields</dd>
 <dt><code>-j</code> FIELD</dt>
 <dd> equivalent to &#8216;-1 FIELD <code>-2</code> FIELD&#8217;</dd>
@@ -33,17 +33,17 @@ description: "join – join lines of two files on a common field"
 <dd> join on this FIELD of file 1</dd>
 <dt><code>-2</code> FIELD</dt>
 <dd> join on this FIELD of file 2</dd>
-<dt><code>&#8211;check-order</code></dt>
+<dt><code>--check-order</code></dt>
 <dd> check that the input is correctly sorted, even if all input lines are pairable</dd>
-<dt><code>&#8211;nocheck-order</code></dt>
+<dt><code>--nocheck-order</code></dt>
 <dd> do not check that the input is correctly sorted</dd>
-<dt><code>&#8211;header</code></dt>
+<dt><code>--header</code></dt>
 <dd> treat the first line in each file as field headers, print them without trying to pair them</dd>
-<dt><code>-z</code>, <code>&#8211;zero-terminated</code></dt>
+<dt><code>-z</code>, <code>--zero-terminated</code></dt>
 <dd> line delimiter is NUL, not newline</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> Unless <code>-t</code> CHAR is given, leading blanks separate fields and are ignored, else fields are separated by CHAR. Any FIELD is a field number counted from 1. FORMAT is one or more comma or blank separated specifications, each being &#8216;FILENUM.FIELD&#8217; or &#8216;0&#8217;. Default FORMAT outputs the join field, the remaining fields from FILE1, the remaining fields from FILE2, all separated by CHAR. If FORMAT is the keyword &#8216;auto&#8217;, then the first line of each file determines the number of fields output for each line. </p>
 <p> Important: FILE1 and FILE2 must be sorted on the join fields. E.g., use &quot;sort <code>-k</code> 1b,1&quot; if &#8216;join&#8217; has no options, or use &quot;join <code>-t</code> &#8221;&quot; if &#8216;sort&#8217; has no options. Note, comparisons honor the rules specified by &#8216;LC_COLLATE&#8217;. If the input is not sorted and some lines cannot be joined, a warning message will be given.</p>

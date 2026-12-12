@@ -4,6 +4,7 @@ name: "stddiscrete_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddiscrete_distributionreset/"
+description: "std::discrete_distribution<IntType>::reset - std::discrete_distribution<IntType>::reset"
 ---
 
 std::discrete_distribution&lt;IntType&gt;::reset - std::discrete_distribution&lt;IntType&gt;::reset

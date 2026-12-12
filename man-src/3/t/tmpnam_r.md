@@ -14,8 +14,7 @@ char *tmpnam(char *s);
 char *tmpnam_r(char *s);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>tmpnam_r</code>()</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Since glibc 2.19:</dt>
 <dd>_DEFAULT_SOURCE</dd>
 <dt>Up to and including glibc 2.19:</dt>

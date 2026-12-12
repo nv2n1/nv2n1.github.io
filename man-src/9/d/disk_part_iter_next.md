@@ -4,6 +4,7 @@ name: "disk_part_iter_next"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-disk_part_iter_next/"
+description: "disk_part_iter_next - proceed iterator to the next partition and return it"
 ---
 
 disk_part_iter_next - proceed iterator to the next partition and return it
@@ -15,7 +16,7 @@ disk_part_iter_next - proceed iterator to the next partition and return it
 <h2>Arguments</h2>
 
 <i>piter</i>
-<dl><dd></dd><dd>iterator of interest</dd></dl>
+<dl><dd>iterator of interest</dd></dl>
 
 <h2>Description</h2>
 

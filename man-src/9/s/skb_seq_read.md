@@ -13,8 +13,7 @@ description: "skb_seq_read – Sequentially read skb data"
 <h2>Arguments</h2>
 <p><i>consumed</i></p>
 <dl>
-<dd>
-</dd><dd>number of bytes consumed by the caller so far</dd></dl>
+<dd>number of bytes consumed by the caller so far</dd></dl>
 <p> <i>data</i></p>
 <dl>
 <dd>destination pointer for data to be returned</dd></dl>

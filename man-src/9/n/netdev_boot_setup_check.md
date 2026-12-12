@@ -4,6 +4,7 @@ name: "netdev_boot_setup_check"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_boot_setup_check/"
+description: "netdev_boot_setup_check - check boot time settings"
 ---
 
 netdev_boot_setup_check - check boot time settings
@@ -15,7 +16,7 @@ netdev_boot_setup_check - check boot time settings
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the netdevice</dd></dl>
+<dl><dd>the netdevice</dd></dl>
 
 <h2>Description</h2>
 

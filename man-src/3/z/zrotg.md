@@ -18,7 +18,7 @@ description: "zrotg.f –"
 <dl>
 <dd>
 <pre> ZROTG determines a double complex Givens rotation.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

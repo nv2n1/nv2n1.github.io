@@ -4,6 +4,7 @@ name: "stdnothrow"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnothrow/"
+description: "std::nothrow - std::nothrow"
 ---
 
 std::nothrow - std::nothrow
@@ -39,13 +40,13 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;std::bad_alloc 
-&nbsp;<wbr>&nbsp;Allocation returned nullptr
+&nbsp;&nbsp;std::bad_alloc 
+&nbsp;&nbsp;Allocation returned nullptr
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tag type used to select an non-throwing allocation function 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tag type used to select an non-throwing allocation function 
 nothrow_t <i>(class)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;allocation functions 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;allocation functions 
 operator_new <i>(function)</i> 
 operator_new[] 

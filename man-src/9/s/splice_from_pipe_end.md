@@ -13,8 +13,7 @@ description: "splice_from_pipe_end – finish splicing from pipe"
 <h2>Arguments</h2>
 <p><i>pipe</i></p>
 <dl>
-<dd>
-</dd><dd>pipe to splice from</dd></dl>
+<dd>pipe to splice from</dd></dl>
 <p> <i>sd</i></p>
 <dl>
 <dd>information about the splice operation</dd></dl>

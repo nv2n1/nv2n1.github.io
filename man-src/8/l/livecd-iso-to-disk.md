@@ -42,12 +42,11 @@ description: "livecd-iso-to-disk – installs bootable Live images onto USB/SD s
 <dt>&#8211;xo</dt>
 <dd>Used to prepare an image for the OLPC XO-1 laptop with its compressed, JFFS2 filesystem. Do not use the following options with &#8211;xo:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&#8211;overlay-size-mb &lt;size&gt;, home-size-mb &lt;size&gt;, &#8211;delete-home, &#8211;compress</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>&#8211;xo-no-home</dt>
 <dd>Used together with the &#8211;xo option to prepare an image for an OLPC XO laptop with the home folder on an SD card instead of the internal flash storage.</dd>
 <dt>&#8211;timeout</dt>

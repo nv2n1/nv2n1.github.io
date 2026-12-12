@@ -4,6 +4,7 @@ name: "stdctypenarrowdo_narrow"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdctypenarrowdo_narrow/"
+description: "std::ctype<CharT>::narrow,do_narrow - std::ctype<CharT>::narrow,do_narrow"
 ---
 
 std::ctype&lt;CharT&gt;::narrow,do_narrow - std::ctype&lt;CharT&gt;::narrow,do_narrow
@@ -77,20 +78,20 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;In US English UTF-8 locale: 
-&nbsp;<wbr>&nbsp;'A' narrowed to 0x41 
-&nbsp;<wbr>&nbsp;'Ａ' could not be narrowed 
-&nbsp;<wbr>&nbsp;'ě' could not be narrowed 
-&nbsp;<wbr>&nbsp;In Czech ISO-8859-2 locale: 
-&nbsp;<wbr>&nbsp;'A' narrowed to 0x41 
-&nbsp;<wbr>&nbsp;'Ａ' could not be narrowed 
-&nbsp;<wbr>&nbsp;'ě' narrowed to 0xec
+&nbsp;&nbsp;In US English UTF-8 locale: 
+&nbsp;&nbsp;'A' narrowed to 0x41 
+&nbsp;&nbsp;'Ａ' could not be narrowed 
+&nbsp;&nbsp;'ě' could not be narrowed 
+&nbsp;&nbsp;In Czech ISO-8859-2 locale: 
+&nbsp;&nbsp;'A' narrowed to 0x41 
+&nbsp;&nbsp;'Ａ' could not be narrowed 
+&nbsp;&nbsp;'ě' narrowed to 0xec
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;invokes do_widen 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;invokes do_widen 
 widen <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;narrows characters 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;narrows characters 
 narrow <i>(public member function of std::basic_ios&lt;CharT,Traits&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;narrows a wide character to a single-byte narrow character, if possible 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;narrows a wide character to a single-byte narrow character, if possible 
 wctob <i>(function)</i> 

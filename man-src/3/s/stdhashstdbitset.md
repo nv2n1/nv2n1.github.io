@@ -4,6 +4,7 @@ name: "stdhashstdbitset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdhashstdbitset/"
+description: "std::hash(std::bitset) - std::hash(std::bitset)"
 ---
 
 std::hash(std::bitset) - std::hash(std::bitset)
@@ -36,12 +37,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;67918732 
-&nbsp;<wbr>&nbsp;118251589 
-&nbsp;<wbr>&nbsp;118251589
+&nbsp;&nbsp;67918732 
+&nbsp;&nbsp;118251589 
+&nbsp;&nbsp;118251589
 
 <h2>See also</h2>
 
 hash hash function object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

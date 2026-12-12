@@ -28,7 +28,7 @@ description: "varnishstat – Varnish Cache statistics"
 <dd> Specify a the filename of a stale VSM instance. When using this option the abandonment checking is disabled.</dd>
 <dt><code>-V</code></dt>
 <dd> Display the version number and exit.</dd>
-<dt><code>-w</code><i>&nbsp;<wbr>delay</i></dt>
+<dt><code>-w</code><i>&nbsp;delay</i></dt>
 <dd> Wait delay seconds between updates. The default is 1. Can also be used with -1, -x or -j for repeated output.</dd>
 <dt><code>-x</code></dt>
 <dd> Displays the result as XML.</dd>

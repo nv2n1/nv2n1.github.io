@@ -4,6 +4,7 @@ name: "stdexperimentalanyclear"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalanyclear/"
+description: "std::experimental::any::clear - std::experimental::any::clear"
 ---
 
 std::experimental::any::clear - std::experimental::any::clear

@@ -5,6 +5,7 @@ name: "xdt-csource"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xdt-csource/"
+description: "xdt-csource - C code generation utility for arbitrary data"
 ---
 
 xdt-csource - C code generation utility for arbitrary data 
@@ -50,8 +51,7 @@ xdt-csource - C code generation utility for arbitrary data
 
  Copyright &#169; 2005-2011
 <dl>
-<dt>
-</dt><dd> The Xfce development team. All rights reserved.</dd></dl>
+<dd> The Xfce development team. All rights reserved.</dd></dl>
  
 
  Please report bugs to &lt;<a rel="nofollow" HREF="http://bugzilla.xfce.org/enter_bug.cgi?product=Xfce4-dev-tools">http://bugzilla.xfce.org/enter_bug.cgi?product=Xfce4-dev-tools</a>&gt;.

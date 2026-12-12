@@ -8,15 +8,14 @@ description: "tickadj – set time-related kernel variables"
 ---
 
 <p>tickadj &#8211; set time-related kernel variables</p>
-<h2>&nbsp;<wbr></h2>
+<h2>&nbsp;</h2>
 <h2>Synopsis</h2>
 <p><code>tickadj [ </code><i>tick</i><code> ]</code> <code>tickadj [ -Aqs ] [ -a </code><i>tickadj</i><code> ] [ -t </code><i>tick</i><code> ]</code> </p>
 <h2>Description</h2>
 <p>The <code>tickadj</code> program reads, and optionally modifies, several timekeeping-related variables in older kernels that do not have support for precision ttimekeeping, including HP-UX, SunOS, Ultrix, SGI and probably others. Those machines provide means to patch the kernel <code>/dev/kmem</code>46 Newer machines with kernel time support, including Solaris, Tru64, FreeBSD and Linux, should NOT use the program, even if it appears to work, as it will destabilize the kernel time support. Use the <code>ntptime</code> program instead. The particular variables that can be changed with <code>tickadj</code> include <code>tick</code>, which is the number of microseconds added to the system time for a clock interrupt, <code>tickadj</code>, which sets the slew rate and resolution used by the <code>adjtime</code> system call, and <code>dosynctodr</code>, which indicates to the kernels on some machines whether they should internally adjust the system clock to keep it in line with time-of-day clock or not. On Linux, only the <code>tick</code> variable is supported and the only allowed argument is the tick value. By default, with no arguments, <code>tickadj</code> reads the variables of interest in the kernel and displays them. At the same time, it determines an &quot;optimal&quot; value for the value of the <code>tickadj</code> variable if the intent is to run the <code>ntpd</code> Network Time Protocol (NTP) daemon, and prints this as well. Since the operation of <code>tickadj</code> when reading the kernel mimics the operation of similar parts of the <code>ntpd</code> program fairly closely, this can be useful when debugging problems with <code>ntpd</code>46 Note that <code>tickadj</code> should be run with some caution when being used for the first time on different types of machines. The operations which <code>tickadj</code> tries to perform are not guaranteed to work on all Unix machines and may in rare cases cause the kernel to crash. </p>
 <h2>Command Line Options</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-a </code><i>tickadj</i></dt>
 <dd>Set the kernel variable <code>tickadj</code> to the value <i></i><code>tickadj</code><i></i>specified.</dd>
 <dt><code>-A</code></dt>

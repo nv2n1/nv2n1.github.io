@@ -15,23 +15,23 @@ description: "qemu-io – QEMU Disk exerciser"
 <p> qemu-io is a command line utility to exercise the QEMU I/O path.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c, &#8211;cmd&nbsp;&lt;cmd&gt;</code></dt>
+<dt><code>-c, --cmd&nbsp;&lt;cmd&gt;</code></dt>
 <dd> Command to execute</dd>
-<dt><code>-r, &#8211;read-only</code></dt>
+<dt><code>-r, --read-only</code></dt>
 <dd> Export read-only</dd>
-<dt><code>-s, &#8211;snapshot</code></dt>
+<dt><code>-s, --snapshot</code></dt>
 <dd> Use snapshot file</dd>
-<dt><code>-n, &#8211;nocache</code></dt>
+<dt><code>-n, --nocache</code></dt>
 <dd> Disable host cache</dd>
-<dt><code>-g, &#8211;growable</code></dt>
+<dt><code>-g, --growable</code></dt>
 <dd> Allow file to grow (only applies to protocols)</dd>
-<dt><code>-m, &#8211;misalign</code></dt>
+<dt><code>-m, --misalign</code></dt>
 <dd> Misalign allocations for O_DIRECT</dd>
-<dt><code>-k, &#8211;native-aio</code></dt>
+<dt><code>-k, --native-aio</code></dt>
 <dd> Use kernel AIO implementation (on Linux only)</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display help and exit</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Output version information and exit</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-qemu-img/">qemu-img</a></code>(1), <code><a href="/docs/linux/man/8-qemu-nbd/">qemu-nbd</a></code>(8)</p>

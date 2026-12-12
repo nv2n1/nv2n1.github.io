@@ -4,6 +4,7 @@ name: "d_real"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-d_real/"
+description: "d_real - Return the real dentry"
 ---
 
 d_real - Return the real dentry
@@ -15,7 +16,7 @@ d_real - Return the real dentry
 <h2>Arguments</h2>
 
 <i>dentry</i>
-<dl><dd></dd><dd>the dentry to query</dd></dl>
+<dl><dd>the dentry to query</dd></dl>
  
 
  <i>inode</i>

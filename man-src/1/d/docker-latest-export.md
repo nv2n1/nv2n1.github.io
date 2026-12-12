@@ -10,20 +10,19 @@ description: "docker-export – Export the contents of a container's filesystem 
 
 <p> docker-export &#8211; Export the contents of a container&#8217;s filesystem as a tar archive </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker export</code> [<code>&#8211;help</code>] [<code>-o</code>|<code>&#8211;output</code>[=<i>&quot;&quot;</i>]] CONTAINER </p>
+<p> <code>docker export</code> [<code>--help</code>] [<code>-o</code>|<code>--output</code>[=<i>&quot;&quot;</i>]] CONTAINER </p>
 <h2>DESCRIPTION</h2>
 <p> Export the contents of a container&#8217;s filesystem using the full or shortened container ID or container name. The output is exported to STDOUT and can be redirected to a tar file. </p>
 <p> Stream to a file instead of STDOUT by using <code>-o</code>. </p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Print usage statement </p>
-<p> <code>-o</code>, <code>&#8211;output</code>=&quot;&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>Write to a file, instead of STDOUT </p>
+<p> <code>--help</code><br/>
+&nbsp;&nbsp;Print usage statement </p>
+<p> <code>-o</code>, <code>--output</code>=&quot;&quot;<br/>
+&nbsp;&nbsp;Write to a file, instead of STDOUT </p>
 <h2>EXAMPLES</h2>
 <p> Export the contents of the container called angry_bell to a tar file called angry_bell.tar: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # docker export angry_bell &gt; angry_bell.tar
 # docker export --output=angry_bell-latest.tar angry_bell

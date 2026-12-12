@@ -4,6 +4,7 @@ name: "ext_wbinfo_group_acl"
 section: "8"
 letter: "e"
 url: "/docs/linux/man/8-ext_wbinfo_group_acl/"
+description: "ext_wbinfo_group_acl - external ACL helper for Squid to verify NT Domain group membership using wbinfo."
 ---
 
 <pre> ext_wbinfo_group_acl - external ACL helper for Squid to verify NT Domain group membership using wbinfo.</pre>

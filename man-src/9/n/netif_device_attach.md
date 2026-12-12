@@ -4,6 +4,7 @@ name: "netif_device_attach"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netif_device_attach/"
+description: "netif_device_attach - mark device as attached"
 ---
 
 netif_device_attach - mark device as attached
@@ -15,7 +16,7 @@ netif_device_attach - mark device as attached
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
 
 <h2>Description</h2>
 

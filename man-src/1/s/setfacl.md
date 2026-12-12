@@ -35,7 +35,7 @@ description: "setfacl – set file access control lists"
 <dt><i>-d, &#8211;default</i></dt>
 <dd> All operations apply to the Default ACL. Regular ACL entries in the input set are promoted to Default ACL entries. Default ACL entries in the input set are discarded. (A warning is issued if that happens).</dd>
 <dt><i>&#8211;restore={file|-}</i></dt>
-<dd> Restore a permission backup created by `getfacl -R&#8217; or similar. All permissions of a complete directory subtree are restored using this mechanism. If the input contains owner comments or group comments, setfacl attempts to restore the owner and owning group. If the input contains flags comments (which define the setuid, setgid, and sticky bits), setfacl sets those three bits accordingly; otherwise, it clears them. This option cannot be mixed with other options except `&#8211;test&#8217;. If the file specified is &#8216;<code>&#8211;</code>&#8216;, then it will be read from standard input.</dd>
+<dd> Restore a permission backup created by `getfacl -R&#8217; or similar. All permissions of a complete directory subtree are restored using this mechanism. If the input contains owner comments or group comments, setfacl attempts to restore the owner and owning group. If the input contains flags comments (which define the setuid, setgid, and sticky bits), setfacl sets those three bits accordingly; otherwise, it clears them. This option cannot be mixed with other options except `&#8211;test&#8217;. If the file specified is &#8216;<code>--</code>&#8216;, then it will be read from standard input.</dd>
 <dt><i>&#8211;test</i></dt>
 <dd> Test mode. Instead of changing the ACLs of any files, the resulting ACLs are listed.</dd>
 <dt><i>-R, &#8211;recursive</i></dt>
@@ -90,24 +90,19 @@ description: "setfacl – set file access control lists"
 <h2>EXAMPLES</h2>
 <p> Granting an additional user read access</p>
 <dl>
-<dt>
-</dt><dd> setfacl -m u:lisa:r file</dd></dl>
+<dd> setfacl -m u:lisa:r file</dd></dl>
 <p> Revoking write access from all groups and all named users (using the effective rights mask)</p>
 <dl>
-<dt>
-</dt><dd> setfacl -m m::rx file</dd></dl>
+<dd> setfacl -m m::rx file</dd></dl>
 <p> Removing a named group entry from a file&#8217;s ACL</p>
 <dl>
-<dt>
-</dt><dd> setfacl -x g:staff file</dd></dl>
+<dd> setfacl -x g:staff file</dd></dl>
 <p> Copying the ACL of one file to another</p>
 <dl>
-<dt>
-</dt><dd> getfacl file1 | setfacl &#8211;set-file=- file2</dd></dl>
+<dd> getfacl file1 | setfacl &#8211;set-file=- file2</dd></dl>
 <p> Copying the access ACL into the Default ACL</p>
 <dl>
-<dt>
-</dt><dd> getfacl &#8211;access dir | setfacl -d -M- dir</dd></dl>
+<dd> getfacl &#8211;access dir | setfacl -d -M- dir</dd></dl>
 <h2>CONFORMANCE TO POSIX 1003.1e DRAFT STANDARD 17</h2>
 <p> If the environment variable POSIXLY_CORRECT is defined, the default behavior of setfacl changes as follows: All non-standard options are disabled. The &#8220;default:&#8221; prefix is disabled. The <i>-x</i> and <i>-X</i> options also accept permission fields (and ignore them).</p>
 <h2>AUTHOR</h2>

@@ -52,20 +52,20 @@ description: "wsimport – Java(TM) API for XML Web Services (JAX-WS) 2.0"
 </pre>
 <p> The following table lists the <i>wsimport</i> options. </p>
 <pre>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
 <pre>
 <code>Option</code><code>Description</code>
 <code>-d &lt;directory&gt; </code>
@@ -87,26 +87,26 @@ Multiple JAX-WS and JAXB binding files can be specified using <i>-b</i> option a
 <p> <a rel="nofollow" href="https://jax-ws.dev.java.net/nonav/2.1.1/docs/customizations.html.">https://jax-ws.dev.java.net/nonav/2.1.1/docs/customizations.html.</a> </p>
 <p> The following table lists <i>wsimport</i> non-standard options: </p>
 <pre>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
 <pre>
 <code>Option</code><code>Description</code>
 <code>-XadditionalHeaders</code>
@@ -120,4 +120,4 @@ Multiple JAX-WS and JAXB binding files can be specified using <i>-b</i> option a
 <code>wsimport -p stockquote <a rel="nofollow" href="http://stockquote.example.com/quote?wsdl">http://stockquote.example.com/quote?wsdl</a></code>
 </pre>
 <p> This will generate the Java artifacts and compile them by importing the <i><a rel="nofollow" href="http://stockquote.example.com/quote?wsdl">http://stockquote.example.com/quote?wsdl</a></i>. </p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

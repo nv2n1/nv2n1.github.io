@@ -21,41 +21,32 @@ description: "mosquitto_passwd – manage password files for mosquitto"
 <h2>OPTIONS</h2>
 <p> <code>-b</code></p>
 <dl>
-<dt>
-</dt><dd> Run in batch mode. This allows the password to be provided at the command line which can be convenient but should be used with care because the password will be visible on the command line and in command history.</dd></dl>
+<dd> Run in batch mode. This allows the password to be provided at the command line which can be convenient but should be used with care because the password will be visible on the command line and in command history.</dd></dl>
 <p> <code>-c</code></p>
 <dl>
-<dt>
-</dt><dd> Create a new password file. If the file already exists, it will be overwritten.</dd></dl>
+<dd> Create a new password file. If the file already exists, it will be overwritten.</dd></dl>
 <p> <code>-D</code></p>
 <dl>
-<dt>
-</dt><dd> Delete the specified user from the password file.</dd></dl>
+<dd> Delete the specified user from the password file.</dd></dl>
 <p> <code>-U</code></p>
 <dl>
-<dt>
-</dt><dd> This option can be used to upgrade/convert a password file with plain text passwords into one using hashed passwords. It will modify the specified file. It does not detect whether passwords are already hashed, so using it on a password file that already contains hashed passwords will generate new hashes based on the old hashes and render the password file unusable.</dd></dl>
+<dd> This option can be used to upgrade/convert a password file with plain text passwords into one using hashed passwords. It will modify the specified file. It does not detect whether passwords are already hashed, so using it on a password file that already contains hashed passwords will generate new hashes based on the old hashes and render the password file unusable.</dd></dl>
 <p> <code>passwordfile</code></p>
 <dl>
-<dt>
-</dt><dd> The password file to modify.</dd></dl>
+<dd> The password file to modify.</dd></dl>
 <p> <code>username</code></p>
 <dl>
-<dt>
-</dt><dd> The username to add/update/delete.</dd></dl>
+<dd> The username to add/update/delete.</dd></dl>
 <p> <code>password</code></p>
 <dl>
-<dt>
-</dt><dd> The password to use when in batch mode.</dd></dl>
+<dd> The password to use when in batch mode.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Add a user to a new password file: </p>
 <dl>
-<dt>
-</dt><dd> &bull; mosquitto_passwd -c /etc/mosquitto/passwd ral</dd></dl>
+<dd> &bull; mosquitto_passwd -c /etc/mosquitto/passwd ral</dd></dl>
 <p> Delete a user from a password file </p>
 <dl>
-<dt>
-</dt><dd> &bull; mosquitto_passwd -D /etc/mosquitto/passwd ral</dd></dl>
+<dd> &bull; mosquitto_passwd -D /etc/mosquitto/passwd ral</dd></dl>
 <h2>BUGS</h2>
 <p> <code>mosquitto_passwd</code> bug information can be found at <a rel="nofollow" href="https://bugs.eclipse.org/bugs/describecomponents.cgi?product=Mosquitto">https://bugs.eclipse.org/bugs/describecomponents.cgi?product=Mosquitto</a></p>
 <h2>SEE ALSO</h2>

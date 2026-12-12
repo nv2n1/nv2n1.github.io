@@ -4,6 +4,7 @@ name: "bdev_read_page"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bdev_read_page/"
+description: "bdev_read_page - Start reading a page from a block device"
 ---
 
 bdev_read_page - Start reading a page from a block device
@@ -15,7 +16,7 @@ bdev_read_page - Start reading a page from a block device
 <h2>Arguments</h2>
 
 <i>bdev</i>
-<dl><dd></dd><dd>The device to read the page from</dd></dl>
+<dl><dd>The device to read the page from</dd></dl>
  
 
  <i>sector</i>

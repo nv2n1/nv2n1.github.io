@@ -5,6 +5,7 @@ name: "mlx5dv_devx_destroy_event_channel"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_devx_destroy_event_channel/"
+description: "mlx5dv_devx_create_event_channel - Create an event channel to be used for DEVX asynchronous events. mlx5dv_devx_destroy_event_channel - Destroy a DEVX event..."
 ---
 
 mlx5dv_devx_create_event_channel - Create an event channel to be used for DEVX asynchronous events. 
@@ -14,8 +15,7 @@ mlx5dv_devx_create_event_channel - Create an event channel to be used for DEVX a
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 struct mlx5dv_devx_event_channel {
     int fd;
@@ -37,8 +37,6 @@ mlx5dv_devx_create_event_channel(struct ibv_context *context,
 
 <dl>
 <dt>context
-</dt><dd>
-</dd><dt>
 </dt><dd> <pre>
 RDMA device context to create the channel on.
 </pre>

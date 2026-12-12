@@ -4,6 +4,7 @@ name: "ncl_dpcurv"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dpcurv/"
+description: "DPCURV - Used to draw a complete curve defined by a sequence of points in the user coordinate system."
 ---
 
 DPCURV - Used to draw a complete curve defined by a sequence of points in the user coordinate system. 

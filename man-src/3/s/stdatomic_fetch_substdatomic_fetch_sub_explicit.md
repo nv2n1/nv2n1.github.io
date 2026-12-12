@@ -4,6 +4,7 @@ name: "stdatomic_fetch_substdatomic_fetch_sub_explicit"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomic_fetch_substdatomic_fetch_sub_explicit/"
+description: "std::atomic_fetch_sub,std::atomic_fetch_sub_explicit - std::atomic_fetch_sub,std::atomic_fetch_sub_explicit"
 ---
 
 std::atomic_fetch_sub,std::atomic_fetch_sub_explicit - std::atomic_fetch_sub,std::atomic_fetch_sub_explicit
@@ -41,12 +42,12 @@ The value immediately preceding the effects of this function in the modification
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; 
-&nbsp;<wbr>&nbsp;T atomic_fetch_sub( std::atomic&lt;T&gt;* obj, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typename std::atomic&lt;T&gt;::difference_type arg ) noexcept 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return obj-&gt;fetch_sub(arg); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt; class T &gt; 
+&nbsp;&nbsp;T atomic_fetch_sub( std::atomic&lt;T&gt;* obj, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typename std::atomic&lt;T&gt;::difference_type arg ) noexcept 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return obj-&gt;fetch_sub(arg); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -89,13 +90,13 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;reader 2 processed item 50 
-&nbsp;<wbr>&nbsp;reader 1 processed item 44 
-&nbsp;<wbr>&nbsp;reader 4 processed item 46 
-&nbsp;<wbr>&nbsp;&lt;....&gt; 
-&nbsp;<wbr>&nbsp;reader 0 done 
-&nbsp;<wbr>&nbsp;reader 4 done 
-&nbsp;<wbr>&nbsp;reader 3 done 
+&nbsp;&nbsp;reader 2 processed item 50 
+&nbsp;&nbsp;reader 1 processed item 44 
+&nbsp;&nbsp;reader 4 processed item 46 
+&nbsp;&nbsp;&lt;....&gt; 
+&nbsp;&nbsp;reader 0 done 
+&nbsp;&nbsp;reader 4 done 
+&nbsp;&nbsp;reader 3 done 
 
  
 
@@ -111,10 +112,10 @@ P0558R1 C++11 exact type match required because T is deduced from multiple argum
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;atomically subtracts the argument from the value stored in the atomic object and obtains the value held previously 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;atomically subtracts the argument from the value stored in the atomic object and obtains the value held previously 
 fetch_sub <i>(public member function of std::atomic&lt;T&gt;)</i> 
 atomic_fetch_add 
 atomic_fetch_add_explicit adds a non-atomic value to an atomic object and obtains the previous value of the atomic 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

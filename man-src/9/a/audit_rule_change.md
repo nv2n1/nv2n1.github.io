@@ -4,6 +4,7 @@ name: "audit_rule_change"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-audit_rule_change/"
+description: "audit_rule_change - apply all rules to the specified message type"
 ---
 
 audit_rule_change - apply all rules to the specified message type
@@ -15,7 +16,7 @@ audit_rule_change - apply all rules to the specified message type
 <h2>Arguments</h2>
 
 <i>type</i>
-<dl><dd></dd><dd>audit message type</dd></dl>
+<dl><dd>audit message type</dd></dl>
  
 
  <i>portid</i>

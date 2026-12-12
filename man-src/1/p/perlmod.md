@@ -5,6 +5,7 @@ name: "perlmod"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlmod/"
+description: "perlmod - Perl modules (packages and symbol tables)"
 ---
 
 perlmod - Perl modules (packages and symbol tables) 
@@ -412,4 +413,4 @@ require Cwd;
 
 
 <dt><a HREF="#lbAK">SEE ALSO</a>
-</dt><dd></dd></dl>
+</dt></dl>

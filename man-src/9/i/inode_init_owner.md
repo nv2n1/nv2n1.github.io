@@ -4,6 +4,7 @@ name: "inode_init_owner"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-inode_init_owner/"
+description: "inode_init_owner - Init uid,gid,mode for new inode according to posix standards"
 ---
 
 inode_init_owner - Init uid,gid,mode for new inode according to posix standards
@@ -15,7 +16,7 @@ inode_init_owner - Init uid,gid,mode for new inode according to posix standards
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>New inode</dd></dl>
+<dl><dd>New inode</dd></dl>
  
 
  <i>dir</i>

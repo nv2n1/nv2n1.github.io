@@ -9,7 +9,7 @@ description: "containerd-config.toml – configuration file for containerd"
 
 <p>containerd-config.toml &#8211; configuration file for containerd</p>
 <h2>Synopsis</h2>
-<p>The <code>config.toml</code> file is a configuration file for the containerd daemon. The file must be placed at <code>/etc/containerd/config.toml</code> or specified with the <code>&#8211;config</code> option of <code>containerd</code> to be used by the daemon. If the file does not exist at the appropriate location or is not provided via the <code>&#8211;config</code> option containerd uses its default configuration settings, which can be displayed with the <code>containerd config(1)</code> command. </p>
+<p>The <code>config.toml</code> file is a configuration file for the containerd daemon. The file must be placed at <code>/etc/containerd/config.toml</code> or specified with the <code>--config</code> option of <code>containerd</code> to be used by the daemon. If the file does not exist at the appropriate location or is not provided via the <code>--config</code> option containerd uses its default configuration settings, which can be displayed with the <code>containerd config(1)</code> command. </p>
 <h2>Description</h2>
 <p>The TOML file used to configure the containerd daemon settings has a short list of global settings followed by a series of sections for specific areas of daemon configuration. There is also a section for <code>plugins</code> that allows each containerd plugin to have an area for plugin-specific configuration and settings. </p>
 <h2>Format</h2>
@@ -25,8 +25,7 @@ description: "containerd-config.toml – configuration file for containerd"
 <dt><code>[grpc]</code></dt>
 <dd>Section for gRPC socket listener settings. Contains the following properties: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>address</code> (Default: &quot;/run/containerd/containerd.sock&quot;)</dd>
 <dt>&bull;</dt>
@@ -48,8 +47,7 @@ description: "containerd-config.toml – configuration file for containerd"
 <dt><code>[ttrpc]</code></dt>
 <dd>Section for TTRPC settings. Contains properties: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>address</code> (Default: &quot;&quot;)</dd>
 <dt>&bull;</dt>
@@ -61,8 +59,7 @@ description: "containerd-config.toml – configuration file for containerd"
 <dt><code>[debug]</code></dt>
 <dd>Section to enable and configure a debug socket listener. Contains four properties: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>address</code> (Default: &quot;/run/containerd/debug.sock&quot;)</dd>
 <dt>&bull;</dt>
@@ -76,8 +73,7 @@ description: "containerd-config.toml – configuration file for containerd"
 <dt><code>[metrics]</code></dt>
 <dd>Section to enable and configure a metrics listener. Contains two properties: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>address</code> (Default: &quot;&quot;) Metrics endpoint does not listen by default</dd>
 <dt>&bull;</dt>
@@ -91,8 +87,7 @@ description: "containerd-config.toml – configuration file for containerd"
 <dt><code>[plugins]</code></dt>
 <dd>The plugins section contains configuration options exposed from installed plugins. The following plugins are enabled by default and their settings are shown below. Plugins that are not enabled by default will provide their own configuration values documentation. </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>[plugins.cgroup]</code> has one option <code>no_prometheus</code> (Default: <code>false</code>)</dd>
 <dt>&bull;</dt>
@@ -100,8 +95,7 @@ description: "containerd-config.toml – configuration file for containerd"
 <dt>&bull;</dt>
 <dd><code>[plugins.linux]</code> has several options for configuring the runtime, shim, and related options:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>shim</code> specifies the shim binary (Default: <code>&quot;containerd-shim&quot;</code>),</dd>
 <dt>&bull;</dt>
@@ -117,8 +111,7 @@ description: "containerd-config.toml – configuration file for containerd"
 <dt>&bull;</dt>
 <dd><code>[plugins.&quot;io.containerd.gc.v1.scheduler&quot;]</code> has several options that perform advanced tuning for the scheduler:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>pause_threshold</code> is the maximum amount of time GC should be scheduled (Default: <code>0.02</code>),</dd>
 <dt>&bull;</dt>
@@ -134,8 +127,7 @@ description: "containerd-config.toml – configuration file for containerd"
 <dt>&bull;</dt>
 <dd><code>[plugins.&quot;io.containerd.runtime-shim.v2.shim&quot;]</code> specifies options for configuring the runtime shim:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>platforms</code> specifies the list of supported platforms</dd>
 <dt>&bull;</dt>
@@ -145,8 +137,7 @@ description: "containerd-config.toml – configuration file for containerd"
 <dt>&bull;</dt>
 <dd><code>[plugins.&quot;io.containerd.service.v1.tasks-service&quot;]</code> has one option:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>rdt_config_file</code> (Linux only) specifies path to a configuration used for configuring RDT (Default: <code>&quot;&quot;</code>). Enables support for Intel RDT, a technology for cache and memory bandwidth management. See <a rel="nofollow" href="https://github.com/intel/goresctrl/blob/v0.2.0/doc/rdt.md#configuration">https://github.com/intel/goresctrl/blob/v0.2.0/doc/rdt.md#configuration</a> for details of the configuration file format. </dd>
 </dl>
@@ -158,8 +149,7 @@ description: "containerd-config.toml – configuration file for containerd"
 <dt><code>[cgroup]</code></dt>
 <dd>Section for Linux cgroup specific settings </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>path</code> (Default: &quot;&quot;) Specify a custom cgroup path for created containers </dd>
 </dl>
@@ -167,8 +157,7 @@ description: "containerd-config.toml – configuration file for containerd"
 <dt><code>[proxy_plugins]</code></dt>
 <dd>Proxy plugins configures plugins which are communicated to over gRPC </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>type</code> (Default: &quot;&quot;)</dd>
 <dt>&bull;</dt>
@@ -182,8 +171,7 @@ description: "containerd-config.toml – configuration file for containerd"
 </dl>
 <p> <code>stream_processors</code> </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>accepts</code> (Default: &quot;[]&quot;) Accepts specific media-types</dd>
 <dt>&bull;</dt>

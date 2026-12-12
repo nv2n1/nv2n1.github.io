@@ -9,7 +9,7 @@ description: "rtpr – replace backslashes with newlines."
 
 <p>rtpr &#8211; replace backslashes with newlines.</p>
 <h2>Description</h2>
-<p><code>rtpr</code> is a trivial shell script which converts backslashes in standard input to newlines. It&#8217;s sole purpose is to be fed with input from <code>ip</code> when executed with it&#8217;s <code>&#8211;oneline</code> flag. </p>
+<p><code>rtpr</code> is a trivial shell script which converts backslashes in standard input to newlines. It&#8217;s sole purpose is to be fed with input from <code>ip</code> when executed with it&#8217;s <code>--oneline</code> flag. </p>
 <h2>Examples</h2>
 <dl>
 <dt>ip &#8211;oneline address show | rtpr</dt>

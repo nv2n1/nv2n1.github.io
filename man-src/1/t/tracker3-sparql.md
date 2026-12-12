@@ -20,35 +20,28 @@ tracker3 sparql - q&lt;sparql&gt;[-u] | -f&lt;file&gt;
 <p> When the caller runs a query, the query is in RDF and SPARQL. This can be done two ways. Either by providing a <i>file</i> with the query or by providing a string with the <i>sparql</i> query. </p>
 <p> The <i>file</i> argument can be either a local path or a URI. It also does not have to be an absolute path.</p>
 <h2>OPTIONS</h2>
-<p> <code>-f, &#8211;file=&lt;</code><i>file</i><code>&gt;</code></p>
+<p> <code>-f, --file=&lt;</code><i>file</i><code>&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Use a <i>file</i> with SPARQL content to query or update.</dd></dl>
-<p> <code>-q, &#8211;query=&lt;</code><i>sparql</i><code>&gt;</code></p>
+<dd> Use a <i>file</i> with SPARQL content to query or update.</dd></dl>
+<p> <code>-q, --query=&lt;</code><i>sparql</i><code>&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Use a <i>sparql</i> string to query the database with.</dd></dl>
-<p> <code>-u, &#8211;update</code></p>
+<dd> Use a <i>sparql</i> string to query the database with.</dd></dl>
+<p> <code>-u, --update</code></p>
 <dl>
-<dt>
-</dt><dd> This has to be used with <code>&#8211;query</code>. This tells &quot;tracker3 sparql&quot; to use the SPARQL update extensions so it knows it isn&#8217;t a regular data lookup request. So if your query is intended to change data in the database, this option is needed.</dd></dl>
-<p> <code>-c, &#8211;list-classes</code></p>
+<dd> This has to be used with <code>--query</code>. This tells &quot;tracker3 sparql&quot; to use the SPARQL update extensions so it knows it isn&#8217;t a regular data lookup request. So if your query is intended to change data in the database, this option is needed.</dd></dl>
+<p> <code>-c, --list-classes</code></p>
 <dl>
-<dt>
-</dt><dd> Returns a list of classes which describe the ontology used for storing data. These classes are also used in queries. For example, <i><a rel="nofollow" href="http://www.w3.org/2000/01/rdf-schema#Resource">http://www.w3.org/2000/01/rdf-schema#Resource</a></i> is one of many classes which should be returned here.</dd></dl>
-<p> <code>-x, &#8211;list-class-prefixes</code></p>
+<dd> Returns a list of classes which describe the ontology used for storing data. These classes are also used in queries. For example, <i><a rel="nofollow" href="http://www.w3.org/2000/01/rdf-schema#Resource">http://www.w3.org/2000/01/rdf-schema#Resource</a></i> is one of many classes which should be returned here.</dd></dl>
+<p> <code>-x, --list-class-prefixes</code></p>
 <dl>
-<dt>
-</dt><dd> Returns a list of classes and their related prefixes. Prefixes are used to make querying a lot simpler and are much like an alias. For example, <i><a rel="nofollow" href="http://www.w3.org/2000/01/rdf-schema#Resource">http://www.w3.org/2000/01/rdf-schema#Resource</a></i> has the prefix <i>rdfs</i> so queries can be cut down to:</dd></dl>
+<dd> Returns a list of classes and their related prefixes. Prefixes are used to make querying a lot simpler and are much like an alias. For example, <i><a rel="nofollow" href="http://www.w3.org/2000/01/rdf-schema#Resource">http://www.w3.org/2000/01/rdf-schema#Resource</a></i> has the prefix <i>rdfs</i> so queries can be cut down to:</dd></dl>
 <p> &quot;SELECT ?u WHERE \{ ?u a rdfs:Resource }&quot; </p>
-<p> <code>-p, &#8211;list-properties=[</code><i>class</i><code>]</code></p>
+<p> <code>-p, --list-properties=[</code><i>class</i><code>]</code></p>
 <dl>
-<dt>
-</dt><dd> Returns a list of properties which pertain to a <i>class</i>. You can use both formats here for the <i>class</i>, either the full name <i><a rel="nofollow" href="http://tracker.api.gnome.org/ontology/v3/nfo#Video">http://tracker.api.gnome.org/ontology/v3/nfo#Video</a></i> or the shortened prefix name <i>nfo:Video</i>.</dd></dl>
+<dd> Returns a list of properties which pertain to a <i>class</i>. You can use both formats here for the <i>class</i>, either the full name <i><a rel="nofollow" href="http://tracker.api.gnome.org/ontology/v3/nfo#Video">http://tracker.api.gnome.org/ontology/v3/nfo#Video</a></i> or the shortened prefix name <i>nfo:Video</i>.</dd></dl>
 <p> This gives the following result: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ tracker3 sparql -p nfo:Video
 Properties: 2
@@ -57,34 +50,28 @@ Properties: 2
 </pre>
 </dd></dl>
 <p> These properties <i>nfo:frameRate</i> and <i>nfo:frameCount</i> can then be used in queries. </p>
-<p> See also <code>&#8211;tree</code> and <code>&#8211;query</code>. </p>
-<p> <code>-n, &#8211;list-notifies=[</code><i>class</i><code>]</code></p>
+<p> See also <code>--tree</code> and <code>--query</code>. </p>
+<p> <code>-n, --list-notifies=[</code><i>class</i><code>]</code></p>
 <dl>
-<dt>
-</dt><dd> Returns a list of classes which are notified over D-Bus about any changes that occur in the database. The <i>class</i> does not have to be supplied here. This is optional and filters the results according to any argument supplied. With no <i>class</i>, all classes are listed.</dd></dl>
-<p> <code>-i, &#8211;list-indexes=[</code><i>property</i><code>]</code></p>
+<dd> Returns a list of classes which are notified over D-Bus about any changes that occur in the database. The <i>class</i> does not have to be supplied here. This is optional and filters the results according to any argument supplied. With no <i>class</i>, all classes are listed.</dd></dl>
+<p> <code>-i, --list-indexes=[</code><i>property</i><code>]</code></p>
 <dl>
-<dt>
-</dt><dd> Returns a list of properties which are indexed in the database. Indexes improves query speed but also add an indexing penalty. The <i>property</i> does not have to be supplied here. This is optional and filters the results according to any argument supplied. With no <i>property</i>, all properties are listed. </dd>
+<dd> Returns a list of properties which are indexed in the database. Indexes improves query speed but also add an indexing penalty. The <i>property</i> does not have to be supplied here. This is optional and filters the results according to any argument supplied. With no <i>property</i>, all properties are listed. </dd>
 <dl>
-<dt>
-</dt><dd> &bull; -g, &#8211;list-graphs:: List all the named graphs in the database. These are used by the filesystem miner to separate metadata so that apps can only see the information relevant to them.</dd></dl>
+<dd> &bull; -g, &#8211;list-graphs:: List all the named graphs in the database. These are used by the filesystem miner to separate metadata so that apps can only see the information relevant to them.</dd></dl>
 </dl>
-<p> <code>-t, &#8211;tree=[</code><i>class</i><code>]</code></p>
+<p> <code>-t, --tree=[</code><i>class</i><code>]</code></p>
 <dl>
-<dt>
-</dt><dd> Prints a tree showing all parent classes of <i>class</i> in the ontology. The <i>class</i> can be provided in shorthand or longhand (see <code>&#8211;get-shorthand</code> and <code>&#8211;get-longhand</code> for details). For example:</dd></dl>
+<dd> Prints a tree showing all parent classes of <i>class</i> in the ontology. The <i>class</i> can be provided in shorthand or longhand (see <code>--get-shorthand</code> and <code>--get-longhand</code> for details). For example:</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 $ tracker3 sparql &#8211; t nmo : MMSMessage ROOT + &#8211;rdfs : Resource(C) | +&#8211;nie : InformationElement(C) | | +&#8211;nfo : Document(C) | | | +&#8211;nfo : TextDocument(C) | | | |  `&#8211;nmo : Message(C) | | | | | +&#8211;nmo : PhoneMessage(C) | | | | | |  `&#8211;nmo : MMSMessage(C)
 </dd></dl>
 <p> If no <i>class</i> is given, the entire tree is shown. </p>
-<p> The <code>&#8211;search</code> command line option can be used to highlight parts of the tree you&#8217;re looking for. The search is case insensitive. </p>
-<p> The <code>&#8211;properties</code> command line option can be used to show properties for each class displayed, for example: </p>
+<p> The <code>--search</code> command line option can be used to highlight parts of the tree you&#8217;re looking for. The search is case insensitive. </p>
+<p> The <code>--properties</code> command line option can be used to show properties for each class displayed, for example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 $ tracker3 sparql &#8211; t nfo : FileDataObject &#8211; p ROOT + &#8211;rdfs : Resource(C) | &#8212; &gt; http :                                                                                                                                                                                                     // purl.org/dc/elements/1.1/contributor (P)<br/>
                                                                                          | &#8212; &gt; http :                                                                                                                                                                                       // purl.org/dc/elements/1.1/coverage (P)<br/>
                                                                                                        | &#8212; &gt; http :                                                                                                                                                                         // purl.org/dc/elements/1.1/creator (P)<br/>
@@ -102,13 +89,11 @@ $ tracker3 sparql &#8211; t nfo : FileDataObject &#8211; p ROOT + &#8211;rdfs : 
                                                                                                                                                                                                                                                                                | &#8212; &gt; http : // purl.org/dc/elements/1.1/type (P)<br/>
                                                                                                                                                                                                                                                                                              | &#8212; &gt; nao : deprecated(P) | &#8212; &gt; nao : hasTag(P) | &#8212; &gt; nao : identifier(P) | &#8212; &gt; nao : isRelated(P) | &#8212; &gt; nao : lastModified(P) | &#8212; &gt; nao : numericRating(P) | &#8212; &gt; rdf : type(P) | &#8212; &gt; rdfs : comment(P) | &#8212; &gt; rdfs : label(P) | &#8212; &gt; nrl : added(P) | &#8212; &gt; nrl : damaged(P) | &#8212; &gt; nrl : modified(P) | +&#8211;nie : DataObject(C) | | &#8212; &gt; nfo : belongsToContainer(P) | | &#8212; &gt; nie : byteSize(P) | | &#8212; &gt; nie : created(P) | | &#8212; &gt; nie : dataSource(P) | | &#8212; &gt; nie : interpretedAs(P) | | &#8212; &gt; nie : isPartOf(P) | | &#8212; &gt; nie : lastRefreshed(P) | | &#8212; &gt; nie : url(P) | | &#8212; &gt; tracker : available(P) | | +&#8211;nfo : FileDataObject(C) | | | &#8212; &gt; nfo : fileCreated(P) | | | &#8212; &gt; nfo : fileLastAccessed(P) | | | &#8212; &gt; nfo : fileLastModified(P) | | | &#8212; &gt; nfo : fileName(P) | | | &#8212; &gt; nfo : fileOwner(P) | | | &#8212; &gt; nfo : fileSize(P) | | | &#8212; &gt; nfo : hasHash(P) | | | &#8212; &gt; nfo : permissions(P)
 </dd></dl>
-<p> <code>-s, &#8211;search=&lt;</code><i>needle</i><code>&gt;</code></p>
+<p> <code>-s, --search=&lt;</code><i>needle</i><code>&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Returns a list of classes and properties which partially match <i>needle</i> in the ontology. This is a case insensitive match, for example:</dd></dl>
+<dd> Returns a list of classes and properties which partially match <i>needle</i> in the ontology. This is a case insensitive match, for example:</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ tracker3 sparql -s text
 Classes: 4
@@ -123,26 +108,22 @@ Properties: 4
   <a rel="nofollow" href="http://tracker.api.gnome.org/ontology/v3/scal#textLocation">http://tracker.api.gnome.org/ontology/v3/scal#textLocation</a>
 </pre>
 </dd></dl>
-<p> See also <code>&#8211;tree</code>. </p>
-<p> <code>&#8211;get-shorthand=&lt;</code><i>class</i><code>&gt;</code></p>
+<p> See also <code>--tree</code>. </p>
+<p> <code>--get-shorthand=&lt;</code><i>class</i><code>&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Returns the shorthand for a class given by a URL. For example:</dd></dl>
+<dd> Returns the shorthand for a class given by a URL. For example:</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ tracker3 sparql --get-shorthand <a rel="nofollow" href="http://tracker.api.gnome.org/ontology/v3/nmo#plainTextMessageContent">http://tracker.api.gnome.org/ontology/v3/nmo#plainTextMessageContent</a>
 nmo:plainTextMessageContent
 </pre>
 </dd></dl>
-<p> <code>&#8211;get-longhand=&lt;</code><i>class</i><code>&gt;</code></p>
+<p> <code>--get-longhand=&lt;</code><i>class</i><code>&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Returns the longhand for a class given in the form of CLASS:PROPERTY. For example:</dd></dl>
+<dd> Returns the longhand for a class given in the form of CLASS:PROPERTY. For example:</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ tracker3 sparql --get-longhand nmm:MusicPiece
 <a rel="nofollow" href="http://tracker.api.gnome.org/ontology/v3/nmm#MusicPiece">http://tracker.api.gnome.org/ontology/v3/nmm#MusicPiece</a>
@@ -152,8 +133,7 @@ $ tracker3 sparql --get-longhand nmm:MusicPiece
 <p> List all classes</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ tracker3 sparql -q &quot;SELECT ?cl WHERE { ?cl a rdfs:Class }&quot;
 </pre>
@@ -162,8 +142,7 @@ $ tracker3 sparql -q &quot;SELECT ?cl WHERE { ?cl a rdfs:Class }&quot;
 <p> List all properties for the Resources class (see &#8211;list-properties)</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ tracker3 sparql -q &quot;SELECT ?prop WHERE {
     ?prop a rdf:Property ;
@@ -175,8 +154,7 @@ $ tracker3 sparql -q &quot;SELECT ?prop WHERE {
 <p> List all class namespace prefixes</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ tracker3 sparql -q &quot;SELECT ?prefix ?ns WHERE {
     ?ns a nrl:Namespace ;
@@ -188,8 +166,7 @@ $ tracker3 sparql -q &quot;SELECT ?prefix ?ns WHERE {
 <p> List all music files</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ tracker3 sparql -q &quot;SELECT ?song WHERE { ?song a nmm:MusicPiece }&quot;
 </pre>
@@ -198,8 +175,7 @@ $ tracker3 sparql -q &quot;SELECT ?song WHERE { ?song a nmm:MusicPiece }&quot;
 <p> List all music albums, showing title, track count, and length in seconds.</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 $ tracker3 sparql -q &#8220;SELECT ?title COUNT(?song)<br/>
                       AS songs<br/>
                       SUM(?length) AS totallength<br/>
@@ -220,8 +196,7 @@ GROUP BY ? album &#8221;
 <p> List all music from a particular artist</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 $ tracker3 sparql &#8211; q &#8220;SELECT ?song ?title WHERE {<br/>
     ? song nmm<br/>
     : performer [nmm:artistName &#8216;Artist Name&#8217;];<br/>
@@ -233,8 +208,7 @@ nie : title ? title<br/>
 <p> Set the played count for a song</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 $ tracker3 sparql &#8211; u &#8211; q &#8220;DELETE {<br/>
     &lt; file: /// home/user/Music/song.mp3&gt; nie:usageCounter ?count<br/>
 }<br/>
@@ -250,8 +224,7 @@ WHERE{<br/>
 <p> List all image files</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ tracker3 sparql -q &quot;SELECT ?image WHERE { ?image a nfo:Image }&quot;
 </pre>
@@ -260,8 +233,7 @@ $ tracker3 sparql -q &quot;SELECT ?image WHERE { ?image a nfo:Image }&quot;
 <p> List all image files with a specific tag</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 $ tracker3 sparql &#8211; q &#8220;SELECT ?image WHERE {<br/>
     ? image a nfo<br/>
     : Image;<br/>
@@ -273,8 +245,7 @@ nao : hasTag [nao:prefLabel &#8216;tag&#8217;]<br/>
 <p> List all image files created on a specific month and order by date</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ tracker3 sparql - q "SELECT ?image ?date WHERE {
     ? image a nfo

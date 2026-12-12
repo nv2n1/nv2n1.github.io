@@ -4,6 +4,7 @@ name: "ncl_wmlabt"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_wmlabt/"
+description: "WMLABT - plots weather map regional temperatures labels (like 90s, 80s, etc.)"
 ---
 
 WMLABT - plots weather map regional temperatures labels (like 90s, 80s, etc.)

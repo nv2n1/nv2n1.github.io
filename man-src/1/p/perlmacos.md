@@ -5,6 +5,7 @@ name: "perlmacos"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlmacos/"
+description: "perlmacos - Perl under Mac OS (Classic)"
 ---
 
 perlmacos - Perl under Mac OS (Classic) 

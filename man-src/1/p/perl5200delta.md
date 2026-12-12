@@ -122,22 +122,22 @@ $sref-&gt;$ *;
 <p> Note that the planned removal of these modules from core does not reflect a judgement about the quality of the code and should not be taken as a suggestion that their use be halted. Their disinclusion from core primarily hinges on their necessity to bootstrapping a fully functional, CPAN-capable Perl installation, not on concerns over their design. </p>
 <dl>
 <dt>CGI and its associated CGI:: packages</dt>
-<dd>  </dd>
+
 <dt>inc::latest</dt>
-<dd>  </dd>
+
 <dt>Package::Constants</dt>
-<dd>  </dd>
+
 <dt>Module::Build and its associated Module::Build:: packages</dt>
-<dd>  </dd></dl>
+</dl>
 <h3>Utility removals</h3>
 <p> The following utilities will be removed from the core distribution in a future release, and will at that time need to be installed from CPAN. </p>
 <dl>
 <dt>find2perl</dt>
-<dd>  </dd>
+
 <dt>s2p</dt>
-<dd>  </dd>
+
 <dt>a2p</dt>
-<dd>  </dd></dl>
+</dl>
 <h2>Performance Enhancements</h2>
 <dl>
 <dt>&bull;</dt>
@@ -1019,7 +1019,7 @@ $sref-&gt;$ *;
 <dd> <p> <i>installperl</i> and <i>installman</i>&#8216;s option handling has been refactored to use Getopt::Long. Both are used by the <i>Makefile</i> <code>&quot;install&quot;</code> targets, and are not installed, so these changes are only likely to affect custom installation scripts. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Single letter options now also have long names. </p>
@@ -1110,9 +1110,9 @@ $sref-&gt;$ *;
 <h3>Platform-Specific Notes</h3>
 <dl>
 <dt>Cygwin</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <code>recv()</code> on a connected handle would populate the returned sender address with whatever happened to be in the working buffer. <code>recv()</code> now uses a workaround similar to the Win32 <code>recv()</code> wrapper and returns an empty string when <code><a href="/docs/linux/man/2-recvfrom/">recvfrom</a></code>(2) doesn&#8217;t modify the supplied address length. [perl #118843] </p>
@@ -1123,7 +1123,7 @@ $sref-&gt;$ *;
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>GNU/Hurd</dt>
 <dd> <p> The BSD compatibility library <code>&quot;libbsd&quot;</code> is no longer required for builds. </p>
  </dd>
@@ -1140,9 +1140,9 @@ $sref-&gt;$ *;
 <dd> <p> The code supporting <code>&quot;pack&quot;</code> and <code>&quot;unpack&quot;</code> operations on mixed endian platforms has been removed. We believe that Perl has long been unable to build on mixed endian architectures (such as PDP-11s), so we don&#8217;t think that this change will affect any platforms which were able to build v5.18.0. </p>
  </dd>
 <dt>VMS</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> The <code>&quot;PERL_ENV_TABLES&quot;</code> feature to control the population of <code>%ENV</code> at perl start-up was broken in Perl 5.16.0 but has now been fixed. </p>
@@ -1155,11 +1155,11 @@ $sref-&gt;$ *;
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>Win32</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <code>&quot;rename&quot;</code> and <code>&quot;link&quot;</code> on Win32 now set $! to ENOSPC and EDQUOT when appropriate. [perl #119857] </p>
@@ -1203,11 +1203,11 @@ $sref-&gt;$ *;
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>WinCE</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> The building of XS modules has largely been restored. Several still cannot (yet) be built but it is now possible to build Perl on WinCE with only a couple of further patches (to Socket and ExtUtils::MakeMaker), hopefully to be incorporated soon. </p>
@@ -1218,7 +1218,7 @@ $sref-&gt;$ *;
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>Internal Changes</h2>
 <dl>
@@ -1439,7 +1439,7 @@ $sref-&gt;$ *;
 <dd> <p> A large set of fixes and refactoring for <code>re_intuit_start()</code> was merged, the highlights are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Fixed a panic when compiling the regular expression <code>&quot;/\x{100}[xy]\x{100}{2}/&quot;</code>. </p>
@@ -1452,7 +1452,7 @@ $sref-&gt;$ *;
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> Fixed an alignment error when compiling regular expressions when built with GCC on HP-UX 64-bit. </p>
  </dd>
@@ -1871,7 +1871,7 @@ $sref-&gt;$ *;
 <dd> <p> The following modules are known to have test failures with this version of Perl. Patches have been submitted, so there will hopefully be new releases soon: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Data::Structure::Util version 0.15 </p>
@@ -1884,7 +1884,7 @@ $sref-&gt;$ *;
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>Obituary</h2>
 <p> Diana Rosa, 27, of Rio de Janeiro, went to her long rest on May 10, 2014, along with the plush camel she kept hanging on her computer screen all the time. She was a passionate Perl hacker who loved the language and its community, and who never missed a Rio.pm event. She was a true artist, an enthusiast about writing code, singing arias and graffiting walls. We&#8217;ll never forget you. </p>

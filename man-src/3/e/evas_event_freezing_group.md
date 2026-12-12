@@ -31,7 +31,7 @@ description: "Evas Event Freezing Functions – Functions that deal with the fre
  evas_object_move(object, 50, 100);
  evas_object_resize(object, 200, 200);
  evas_event_thaw(evas);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>EAPI int evas_event_freeze_get (const <code>Evas</code> * e)</h3>
 <p>Return the freeze count of a given canvas. </p>
 <p> <code>Parameters:</code></p>
@@ -41,7 +41,7 @@ description: "Evas Event Freezing Functions – Functions that deal with the fre
 <p> Example: </p>
 <pre> extern Evas *evas;
  while (evas_event_freeze_get(evas) &gt; 0) evas_event_thaw(evas);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>EAPI void evas_event_thaw (<code>Evas</code> * e)</h3>
 <p>Thaw a canvas out after freezing. </p>
 <p> <code>Parameters:</code></p>

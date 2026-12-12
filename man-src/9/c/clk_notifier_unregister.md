@@ -4,6 +4,7 @@ name: "clk_notifier_unregister"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-clk_notifier_unregister/"
+description: "clk_notifier_unregister - change notifier callback"
 ---
 
 clk_notifier_unregister - change notifier callback
@@ -15,7 +16,7 @@ clk_notifier_unregister - change notifier callback
 <h2>Arguments</h2>
 
 <i>clk</i>
-<dl><dd></dd><dd>clock whose rate we are no longer interested in</dd></dl>
+<dl><dd>clock whose rate we are no longer interested in</dd></dl>
  
 
  <i>nb</i>

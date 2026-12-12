@@ -13,8 +13,7 @@ description: "snd_soc_codec_init_bias_level – Initialize CODEC DAPM bias level
 <h2>Arguments</h2>
 <p><i>codec</i></p>
 <dl>
-<dd>
-</dd><dd>The CODEC for which to initialize the DAPM bias level</dd></dl>
+<dd>The CODEC for which to initialize the DAPM bias level</dd></dl>
 <p> <i>level</i></p>
 <dl>
 <dd>The DAPM level to initialize to</dd></dl>

@@ -12,22 +12,21 @@ description: "Finch – A Pimpin' Penguin console frontend to libpurple. Instant
 <h2>SYNOPSIS</h2>
 <dl>
 <dt><code>finch </code><i>[options]</i></dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> <code>finch</code> is a console-based modular messaging client based on libpurple which is capable of connecting to AIM, MSN, Yahoo!, XMPP, ICQ, IRC, SILC, Novell GroupWise, Lotus Sametime, Zephyr, Gadu-Gadu, and QQ all at once. It has many common features found in other clients, as well as many unique features. Finch is not endorsed by or affiliated with America Online, ICQ, Microsoft, or Yahoo. </p>
 <h2>OPTIONS</h2>
 <p> The following options are provided by <code>finch</code> using the standard GNU command line syntax:</p>
 <dl>
-<dt><code>-c, &#8211;config=</code><i>DIR</i></dt>
+<dt><code>-c, --config=</code><i>DIR</i></dt>
 <dd> Use <i>DIR</i> as the directory for config files instead of <i>~/.purple</i>.</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> Print debugging messages to stderr and start with the <code>Debug</code> window. The messages shown in the <code>Debug</code> window are the same as the ones printed in stderr.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print this help and exit.</dd>
-<dt><code>-n, &#8211;nologin</code></dt>
+<dt><code>-n, --nologin</code></dt>
 <dd> Don&#8217;t automatically login when <code>finch</code> starts. Sets all accounts to Offline.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Display the version information window. </dd>
 </dl>
 <h2>GNT Shortcuts</h2>

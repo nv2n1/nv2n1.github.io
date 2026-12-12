@@ -4,6 +4,7 @@ name: "params_period_size"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-params_period_size/"
+description: "params_period_size - Get the period size (in frames) from the hw params"
 ---
 
 params_period_size - Get the period size (in frames) from the hw params
@@ -15,7 +16,7 @@ params_period_size - Get the period size (in frames) from the hw params
 <h2>Arguments</h2>
 
 <i>p</i>
-<dl><dd></dd><dd>hw params</dd></dl>
+<dl><dd>hw params</dd></dl>
 
 <h2>Copyright</h2>
 

@@ -4,6 +4,7 @@ name: "subscriptions"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-subscriptions/"
+description: "subscriptions - Default recommended subscriptions"
 ---
 
 subscriptions - Default recommended subscriptions
@@ -16,7 +17,7 @@ The <i>pathetc</i>/subscriptions file contains a list of newsgroups that is retu
 
  The syntax of the <i>subscriptions</i> file is trivial; it is a simple list of newsgroup names, one per line. The order of newsgroups may be significant; the news reading client may present the groups in that order to the user. 
 
- Be aware that use of the LIST SUBSCRIPTIONS command is not widespread (though documented in RFC&nbsp;<wbr>6048) and most news clients will never ask for this file.
+ Be aware that use of the LIST SUBSCRIPTIONS command is not widespread (though documented in RFC&nbsp;6048) and most news clients will never ask for this file.
 
 <h2>Example</h2>
 

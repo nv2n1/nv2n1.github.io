@@ -16,27 +16,26 @@ description: "mimeopen – Open files by mimetype"
 <p> To use this script you need the freedesktop mime-info database and the freedesktop desktop-file-utils package. See <i>File::MimeInfo::Applications</i>(3) for more details.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a</code>, <code>&#8211;ask</code></dt>
+<dt><code>-a</code>, <code>--ask</code></dt>
 <dd> Do not execute the default application but ask which application to run. This does not change the default application.</dd>
-<dt><code>-d</code>, <code>&#8211;ask-default</code></dt>
+<dt><code>-d</code>, <code>--ask-default</code></dt>
 <dd> Let the user choose a new default program for given files.</dd>
-<dt><code>-n</code>, <code>&#8211;no-ask</code></dt>
+<dt><code>-n</code>, <code>--no-ask</code></dt>
 <dd> Don&#8217;t ask the user which program to use. Choose the default program or the first program known to handle the file mimetype. This does not set the default application.</dd>
-<dt><code>-M</code>, <code>&#8211;magic-only</code></dt>
+<dt><code>-M</code>, <code>--magic-only</code></dt>
 <dd> Do not check for extensions, globs or inode type, only look at the content of the file. This is particularly useful if for some reason you don&#8217;t trust the name or the extension a file has.</dd>
-<dt><code>&#8211;database</code>=<i>mimedir</i>:<i>mimedir</i>:&#8230;</dt>
+<dt><code>--database</code>=<i>mimedir</i>:<i>mimedir</i>:&#8230;</dt>
 <dd> Force the program to look in these directories for the shared mime-info database. The directories specified by the basedir specification are ignored.</dd>
-<dt><code>-D</code>, <code>&#8211;debug</code></dt>
+<dt><code>-D</code>, <code>--debug</code></dt>
 <dd> Print debug information about how the mimetype was determined.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
-<dd>
-</dd><dt><code>-u</code>, <code>&#8211;usage</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
+<dt><code>-u</code>, <code>--usage</code></dt>
 <dd> Print a help message and exits.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Print the version of the program and exit.</dd></dl>
 <h2>DEPRECATED OPTIONS</h2>
 <dl>
-<dt><code>-L</code>, <code>&#8211;dereference</code></dt>
+<dt><code>-L</code>, <code>--dereference</code></dt>
 <dd> Follow symbolic links. Deprecated because this is the logical default for this command. Ignored silently.</dd></dl>
 <h2>BUGS</h2>
 <p> No known bugs, please mail the author if you find one. </p>

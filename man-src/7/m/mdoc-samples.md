@@ -19,117 +19,74 @@ description: "' macro is mandatory. If not specified, the headers, footers and p
 <li> <code>TROFF IDIOSYNCRASIES</code>
 <dl>
 <dt><code>&quot;Macro Usage&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Passing Space Characters in an Argument&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Trailing Blank Space Characters (a warning)&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Escaping Special Characters&quot;</code></dt>
-<dd></dd></dl>
+<dt><code>&quot;Passing Space Characters in an Argument&quot;</code></dt>
+<dt><code>&quot;Trailing Blank Space Characters (a warning)&quot;</code></dt>
+<dt><code>&quot;Escaping Special Characters&quot;</code></dt>
+</dl>
 <li> <code>THE ANATOMY OF A MAN PAGE</code>
 <dl>
 <dt><code>&quot;A manual page template&quot;</code></dt>
-<dd></dd></dl>
+</dl>
 <li> <code>TITLE MACROS</code>
 <li> <code>INTRODUCTION OF MANUAL AND GENERAL TEXT DOMAINS</code>
 <dl>
 <dt><code>&quot;What&#8217;s in a name&#8230;&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;General Syntax&quot;</code></dt>
-<dd></dd></dl>
+<dt><code>&quot;General Syntax&quot;</code></dt>
+</dl>
 <li> <code>MANUAL DOMAIN</code>
 <dl>
 <dt><code>&quot;Addresses&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Author name&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Arguments&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Configuration Declarations (section four only)&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Command Modifier&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Defined Variables&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Errno&#8217;s (Section two only)&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Environment Variables&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Function Argument&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Function Declaration&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Flags&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Functions (library routines)&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Function Types&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Interactive Commands&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Names&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Options&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Pathnames&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Variables&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Cross References&quot;</code></dt>
-<dd></dd></dl>
+<dt><code>&quot;Author name&quot;</code></dt>
+<dt><code>&quot;Arguments&quot;</code></dt>
+<dt><code>&quot;Configuration Declarations (section four only)&quot;</code></dt>
+<dt><code>&quot;Command Modifier&quot;</code></dt>
+<dt><code>&quot;Defined Variables&quot;</code></dt>
+<dt><code>&quot;Errno&#8217;s (Section two only)&quot;</code></dt>
+<dt><code>&quot;Environment Variables&quot;</code></dt>
+<dt><code>&quot;Function Argument&quot;</code></dt>
+<dt><code>&quot;Function Declaration&quot;</code></dt>
+<dt><code>&quot;Flags&quot;</code></dt>
+<dt><code>&quot;Functions (library routines)&quot;</code></dt>
+<dt><code>&quot;Function Types&quot;</code></dt>
+<dt><code>&quot;Interactive Commands&quot;</code></dt>
+<dt><code>&quot;Names&quot;</code></dt>
+<dt><code>&quot;Options&quot;</code></dt>
+<dt><code>&quot;Pathnames&quot;</code></dt>
+<dt><code>&quot;Variables&quot;</code></dt>
+<dt><code>&quot;Cross References&quot;</code></dt>
+</dl>
 <li> <code>GENERAL TEXT DOMAIN</code>
 <dl>
 <dt><code>&quot;AT&amp;T Macro&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;BSD Macro&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;FreeBSD Macro&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;UNIX Macro&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Enclosure/Quoting Macros&quot;</code></dt>
-<dd>
-</dd><dl>
+<dt><code>&quot;BSD Macro&quot;</code></dt>
+<dt><code>&quot;FreeBSD Macro&quot;</code></dt>
+<dt><code>&quot;UNIX Macro&quot;</code></dt>
+<dt><code>&quot;Enclosure/Quoting Macros&quot;</code></dt>
+<dl>
 <dt><code>&quot;Angle Bracket Quote/Enclosure&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Bracket Quotes/Enclosure&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Double Quote macro/Enclosure&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Parenthesis Quote/Enclosure&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Single Quotes/Enclosure&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Prefix Macro&quot;</code></dt>
-<dd></dd></dl>
+<dt><code>&quot;Bracket Quotes/Enclosure&quot;</code></dt>
+<dt><code>&quot;Double Quote macro/Enclosure&quot;</code></dt>
+<dt><code>&quot;Parenthesis Quote/Enclosure&quot;</code></dt>
+<dt><code>&quot;Single Quotes/Enclosure&quot;</code></dt>
+<dt><code>&quot;Prefix Macro&quot;</code></dt>
+</dl>
 <dt><code>&quot;No-</code>[or Normal Text Macro]</dt>
-<dd>
-</dd><dt><code>&quot;Space Macro</code></dt>
-<dd>
-</dd><dt><code>&quot;Section Cross References&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;References and Citations&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Return Values (sections two and three only)&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Trade Names (Acronyms and Type Names)&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Extended Arguments&quot;</code></dt>
-<dd></dd></dl>
+<dt><code>&quot;Space Macro</code></dt>
+<dt><code>&quot;Section Cross References&quot;</code></dt>
+<dt><code>&quot;References and Citations&quot;</code></dt>
+<dt><code>&quot;Return Values (sections two and three only)&quot;</code></dt>
+<dt><code>&quot;Trade Names (Acronyms and Type Names)&quot;</code></dt>
+<dt><code>&quot;Extended Arguments&quot;</code></dt>
+</dl>
 <li> <code>PAGE STRUCTURE DOMAIN</code>
 <dl>
 <dt><code>&quot;Section Headers&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Paragraphs and Line Spacing&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Keeps&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Displays&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Font Modes (Emphasis, Literal, and Symbolic)&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Lists and Columns&quot;</code></dt>
-<dd></dd></dl>
+<dt><code>&quot;Paragraphs and Line Spacing&quot;</code></dt>
+<dt><code>&quot;Keeps&quot;</code></dt>
+<dt><code>&quot;Displays&quot;</code></dt>
+<dt><code>&quot;Font Modes (Emphasis, Literal, and Symbolic)&quot;</code></dt>
+<dt><code>&quot;Lists and Columns&quot;</code></dt>
+</dl>
 <li> <code>PREDEFINED STRINGS</code>
 <li> <code>DIAGNOSTICS</code>
 <li> <code>FORMATTING WITH GROFF, TROFF AND NROFF</code>
@@ -159,18 +116,12 @@ description: "' macro is mandatory. If not specified, the headers, footers and p
 <p> </code></p>
 <dd>Begin list (for the width specifier).</dd>
 <dt><i>Emphasized text.</i></dt>
-<dd>
-</dd><dt><code>Fn </code>Functions (sections two and four).</dt>
-<dd>
-</dd><dt><code></dt>
+<dt><code>Fn </code>Functions (sections two and four).</dt>
+<dt><code></dt>
 <dt>List items.</code></dt>
-<dd>
-</dd><dd>
-</dd><dt><code>Literal text.</code></dt>
-<dd>
-</dd><dt><code>Symbolic text.</code></dt>
-<dd>
-</dd><dt><code>%B</code></dt>
+<dt><code>Literal text.</code></dt>
+<dt><code>Symbolic text.</code></dt>
+<dt><code>%B</code></dt>
 <dd>Book titles.</dd>
 <dt><code>%J</code></dt>
 <dd>Journal names.</dd>
@@ -240,14 +191,11 @@ description: "' macro is mandatory. If not specified, the headers, footers and p
 <dt><code>. </code></dt>
 <dd>The document title is the subject of the man page and must be in <code>CAPITALS</code> due to troff limitations. The section number may be 1, &#8230;, 8, and if it is specified, the volume title may be omitted. A volume title may be arbitrary or one of the following: </dd>
 <dl>
-<dt><code>AMD<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>UNIX Ancestral Manual Documents</code></dt>
-<dd>
-</dd><dt><code>SMM<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>UNIX System Manager&#8217;s Manual</code></dt>
-<dd>
-</dd><dt><code>URM<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>UNIX Reference Manual</code></dt>
-<dd>
-</dd><dt><code>PRMUNIX Programmer&#8217;s Manual</code></dt>
-<dd></dd></dl>
+<dt><code>AMD<tt>&nbsp;&nbsp;&nbsp;</tt>UNIX Ancestral Manual Documents</code></dt>
+<dt><code>SMM<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>UNIX System Manager&#8217;s Manual</code></dt>
+<dt><code>URM<tt>&nbsp;&nbsp;&nbsp;</tt>UNIX Reference Manual</code></dt>
+<dt><code>PRMUNIX Programmer&#8217;s Manual</code></dt>
+</dl>
 <p> The default volume labeling is<br/>
  <code>URM</code> for sections 1, 6, and 7; <code>SMM</code> for section 8; <code>PRM</code> for sections 2, 3, 4, and 5.</p>
 <dt><code>.operating_system release# </code></dt>
@@ -418,8 +366,8 @@ description: "' macro is mandatory. If not specified, the headers, footers and p
 <dd>&#8211;<code>cfv</code></dd>
 <dt><code>.-s v t</code></dt>
 <dd>&#8211;<code>s v t</code></dd>
-<dt><code>.&#8211;,</code></dt>
-<dd>&#8211;<code>&#8211;</code></dd>
+<dt><code>.--,</code></dt>
+<dd>&#8211;<code>--</code></dd>
 <dt><code>.-xyz&nbsp;),</code></dt>
 <dd>&#8211;<code>xyz )</code></dd></dl>
 <p> The `.- &#8216; macro without any arguments results in a dash representing <i>stdin</i>/<i>stdout</i>. Note that giving `.- &#8216; a single dash, will result in two dashes. The `.- &#8216; macro is parsed and is callable.</p>
@@ -584,14 +532,14 @@ description: "' macro is mandatory. If not specified, the headers, footers and p
 <p>The concept of enclosure is similar to quoting. The object being to enclose one or more strings between a pair of characters like quotes or parentheses. The terms quoting and enclosure are used interchangeably throughout this document. Most of the one line enclosure macros end in small letter `q&#8217; to give a hint of quoting, but there are a few irregularities. For each enclosure macro there is also a pair of open and close macros which end in small letters `o&#8217; and `c&#8217; respectively. These can be used across one or more lines of text and while they have nesting limitations, the one line quote macros can be used inside of them. </p>
 <blockquote>
 <dl>
-<p> <i> Quote<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt> Close<tt>&nbsp;<wbr>&nbsp;</tt> Open<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Function<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Result</i> .Aq<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>.Ac<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>.Ao<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Angle Bracket Enclosure&lt;string&gt;<br/>
- .Bq<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>.Bc<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>.Bo<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Bracket Enclosure<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[string]<br/>
- .Dq<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>.Dc<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>.Do<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Double Quote<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>&#8220;string&#8221;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>.Ec<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>.Eo<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Enclose String (in XX)<tt>&nbsp;<wbr>&nbsp;</tt>XXstringXX<br/>
- .Pq<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>.Pc<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>.Po<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Parenthesis Enclosure<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(string)<br/>
- .Ql<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Quoted Literal<tt>&nbsp;<wbr>&nbsp;</tt>`st&#8217; or string<br/>
- .Qq<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>.Qc<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>.Qo<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Straight Double Quote<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>&quot;string&quot;<br/>
- .Sq<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>.Sc<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>.So<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Single Quote<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>`string&#8217;
+<p> <i> Quote<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> Close<tt>&nbsp;&nbsp;</tt> Open<tt>&nbsp;&nbsp;&nbsp;</tt>Function<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Result</i> .Aq<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>.Ac<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>.Ao<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Angle Bracket Enclosure&lt;string&gt;<br/>
+ .Bq<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>.Bc<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>.Bo<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Bracket Enclosure<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[string]<br/>
+ .Dq<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>.Dc<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>.Do<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Double Quote<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>&#8220;string&#8221;<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>.Ec<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>.Eo<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Enclose String (in XX)<tt>&nbsp;&nbsp;</tt>XXstringXX<br/>
+ .Pq<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>.Pc<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>.Po<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Parenthesis Enclosure<tt>&nbsp;&nbsp;&nbsp;</tt>(string)<br/>
+ .Ql<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Quoted Literal<tt>&nbsp;&nbsp;</tt>`st&#8217; or string<br/>
+ .Qq<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>.Qc<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>.Qo<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Straight Double Quote<tt>&nbsp;&nbsp;&nbsp;</tt>&quot;string&quot;<br/>
+ .Sq<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>.Sc<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>.So<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Single Quote<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>`string&#8217;
 </dl>
 </blockquote>
 <p> Except for the irregular macros noted below, all of the quoting macros are parsed and callable. All handle punctuation properly, as long as it is presented one character at a time and separated by spaces. The quoting macros examine opening and closing punctuation to determine whether it comes before or after the enclosing string This makes some nesting possible.</p>
@@ -601,8 +549,7 @@ description: "' macro is mandatory. If not specified, the headers, footers and p
 <dt><code>.`The&#8217; </code></dt>
 <dd>quoted literal macro behaves differently for troff than nroff. If formatted with nroff, a quoted literal is always quoted. If formatted with troff, an item is quoted only if the width of the item is less than three constant width characters. This is to make short strings more visible where the font change to literal (constant width) is less noticeable.</dd>
 <dt><code>.The prefix macro is not callable, but it is parsed: </code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>.( Fa </code>name2</dt>
 <dd>becomes ( Fa name2</dd></dl>
 <p> The `.<code>(no</code> &#8216; space) macro performs the analogous suffix function.</dl>
@@ -610,12 +557,10 @@ description: "' macro is mandatory. If not specified, the headers, footers and p
 <dl>
 <dt><code>.Aq </code>Aq</dt>
 <dt><code>.Aq </code><i>ctype.h&nbsp;),</i></dt>
-<dd>
-</dd><dd>Aq Ar ctype.h ) ,</dd>
+<dd>Aq Ar ctype.h ) ,</dd>
 <dt><code>.Bq </code>Bq</dt>
 <dt><code>.Bq </code><i>Greek , French .</i></dt>
-<dd>
-</dd><dd>Bq Em Greek , French .</dd>
+<dd>Bq Em Greek , French .</dd>
 <dt><code>.&#8220;&#8220;</dt>
 <dt>.&#8220;string abc .&#8221; </code></dt>
 <dd>&#8221; &#8221;</dd>
@@ -626,8 +571,7 @@ description: "' macro is mandatory. If not specified, the headers, footers and p
 <dd>mdoc `man&#8217; mdoc</dd>
 <dt><code>.Qq </code>Qq</dt>
 <dt><code>.Qq </code>string ) ,</dt>
-<dd>
-</dd><dd>Qq string ) ,</dd>
+<dd>Qq string ) ,</dd>
 <dt><code>.Qq </code>string <code>),</code></dt>
 <dd>Qq string Ns ),</dd>
 <dt><code>.&#8220;</dt>
@@ -709,7 +653,7 @@ description: "' macro is mandatory. If not specified, the headers, footers and p
 <dt><code> I </code><i>operation</i> <code>
  </code><i>count </i><code>
 </code></dt>
-<dd></dd></dl>
+</dl>
 </blockquote>
 <dd>Another one: </dd>
 <blockquote>
@@ -724,7 +668,7 @@ description: "' macro is mandatory. If not specified, the headers, footers and p
 <blockquote>
 <dl>
 <dt><code>S / </code><i>old_pattern </i> <code>/ </code><i>new_pattern</i> <code>/ </code>[<code>g</code> ]</dt>
-<dd></dd></dl>
+</dl>
 </blockquote>
 <dd>Another example of `. &#8216; and using enclosure macros: Test the value of a variable. </dd>
 <blockquote>
@@ -738,7 +682,7 @@ description: "' macro is mandatory. If not specified, the headers, footers and p
 <blockquote>
 <dl>
 <dt> <code>.ifndef</code> [! <i>variable</i> ] [<i>operator variable &#8230;</i> ]</dt>
-<dd></dd></dl>
+</dl>
 </blockquote>
 <dd>All of the above examples have used the `. &#8216; macro on the argument list of the `. &#8216; (list-item) macro. The extend macros are not used very often, and when they are it is usually to extend the list-item argument list. Unfortunately, this is also where the extend macros are the most finicky. In the first two examples, spacing was turned off; in the third, spacing was desired in part of the output but not all of it. To make these macros work in this situation make sure the `. &#8216; and `. &#8216; macros are placed as shown in the third example. If the `. &#8216; macro is not alone on the `. &#8216; argument list, spacing will be unpredictable. The `.<code>(no</code> &#8216; space macro) must not occur as the first or last macro on a line in this situation. Out of 900 manual pages (about 1500 actual pages) currently released with BSD only fifteen use the `. &#8216; macro.</dd>
 <h2>Page Structure Domain</h2>
@@ -1034,7 +978,7 @@ numerical ID of parent of process process priority
 <h2>Predefined Strings</h2>
 <p>The following strings are predefined as may be used by preceding with the troff string interpreting sequence `\*(xx&#8217; where <i>xx</i> is the name of the defined string or as `\*x&#8217; where <i>x</i> is the name of the string. The interpreting sequence may be used any where in the text. </p>
 <dl>
-<dt><code>String<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Nroff<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Troff</code></dt>
+<dt><code>String<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Nroff<tt>&nbsp;&nbsp;&nbsp;</tt>Troff</code></dt>
 <dt><code>&lt;= Ta </code>&lt;= Ta &lt;=</dt>
 <dt><code>&gt;= Ta </code>&gt;= Ta &#038;gt=;</dt>
 <dt><code>Rq Ta </code>&#8221; Ta &rdquo;</dt>

@@ -4,6 +4,7 @@ name: "globus_args-h"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_args-h/"
+description: "globus_args.h - Command-line Argument Parser."
 ---
 
 globus_args.h - Command-line Argument Parser.

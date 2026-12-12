@@ -13,8 +13,7 @@ description: "ata_scsi_write_same_xlat – SATL Write Same to ATA SCT Write Same
 <h2>Arguments</h2>
 <p><i>qc</i></p>
 <dl>
-<dd>
-</dd><dd>Command to be translated</dd></dl>
+<dd>Command to be translated</dd></dl>
 <h2>Description</h2>
 <p>Translate a SCSI WRITE SAME command to be either a DSM TRIM command or an SCT Write Same command. Based on WRITE SAME has the UNMAP flag When set translate to DSM TRIM When clear translate to SCT Write Same</p>
 <h2>Author</h2>

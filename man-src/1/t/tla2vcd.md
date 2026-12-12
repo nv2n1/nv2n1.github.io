@@ -15,8 +15,7 @@ description: "tla2vcd – Converts TLA to VCD or LST files"
 <p> Converts TLA files from Tektronix logic analyzers to VCD or LST files. Conversion to VCD allows viewing in tools such as <i><a href="/docs/linux/man/1-gtkwave/">gtkwave</a></i>(1).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dd> <code>-t</code> Generate text LST file instead of VCD file</dd>
+<dd> <code>-t</code> Generate text LST file instead of VCD file</dd>
 <dt><code>-l</code></dt>
 <dd> List the available channels/groups and exit</dd>
 <dt><code>-s</code> &lt;<i>signal_list</i>&gt;</dt>

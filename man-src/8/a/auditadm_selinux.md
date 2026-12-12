@@ -10,7 +10,7 @@ description: "auditadm_r – Audit administrator role – Security Enhanced Linu
 <p>auditadm_r &#8211; <code>Audit administrator role</code> &#8211; Security Enhanced Linux Policy </p>
 <h2>Description</h2>
 <p>SELinux supports Roles Based Access Control (RBAC), some Linux roles are login roles, while other roles need to be transition into. <i>Note:</i> Examples in this man page will use the <code>staff_u</code> SELinux user. Non login roles are usually used for administrative tasks. For example, tasks that require root privileges. Roles control which types a user can run processes with. Roles often have default types assigned to them. The default type for the auditadm_r role is auditadm_t. The <code>newrole</code> program to transition directly to this role. <code>newrole -r auditadm_r -t auditadm_t</code> <code>sudo</code> is the preferred method to do transition from one role to another. You setup sudo to transition to auditadm_r by adding a similar line to the /etc/sudoers file. USERNAME ALL=(ALL) ROLE=auditadm_r TYPE=auditadm_t COMMAND<br/>
- sudo will run COMMAND as staff_u:auditadm_r:auditadm_t:LEVEL When using a a non login role, you need to setup SELinux so that your SELinux user can reach auditadm_r role. Execute the following to see all of the assigned SELinux roles: <code>semanage user -l</code> You need to add auditadm_r to the staff_u user. You could setup the staff_u user to be able to use the auditadm_r role with a command like: <code>$ semanage user -m -R &#8216;staff_r system_r auditadm_r&#8217; staff_u</code> SELinux policy also controls which roles can transition to a different role. You can list these rules using the following command. <code>sesearch &#8211;role_allow</code> SELinux policy allows the secadm_r, staff_r, sysadm_r roles can transition to the auditadm_r role. </p>
+ sudo will run COMMAND as staff_u:auditadm_r:auditadm_t:LEVEL When using a a non login role, you need to setup SELinux so that your SELinux user can reach auditadm_r role. Execute the following to see all of the assigned SELinux roles: <code>semanage user -l</code> You need to add auditadm_r to the staff_u user. You could setup the staff_u user to be able to use the auditadm_r role with a command like: <code>$ semanage user -m -R &#8216;staff_r system_r auditadm_r&#8217; staff_u</code> SELinux policy also controls which roles can transition to a different role. You can list these rules using the following command. <code>sesearch --role_allow</code> SELinux policy allows the secadm_r, staff_r, sysadm_r roles can transition to the auditadm_r role. </p>
 <h2>Booleans</h2>
 <p>SELinux policy is customizable based on least access required. auditadm policy is extremely flexible and has several booleans that allow you to manipulate the policy and run auditadm with the tightest access possible. </p>
 <p> If you want to allow users to resolve user passwd entries directly from ldap rather then using a sssd server, you must turn on the authlogin_nsswitch_use_ldap boolean. Disabled by default. </p>
@@ -50,15 +50,15 @@ description: "auditadm_r – Audit administrator role – Security Enhanced Linu
 <h2>Managed Files</h2>
 <p>The SELinux process type auditadm_t can manage files labeled with the following file types. The paths listed are the default paths for these file types. Note the processes UID still need to have DAC permissions. </p>
 <p> <code>auditd_etc_t</code> </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/etc/audit(/.*)?</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/etc/audit(/.*)?</p>
 <p> <code>auditd_log_t</code> </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/var/log/audit(/.*)?</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/var/log/audit.log.*</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/var/log/audit(/.*)?</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/var/log/audit.log.*</p>
 <p> <code>screen_home_t</code> </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/root/.screen(/.*)?</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/home/[^/]+/.screen(/.*)?</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/home/[^/]+/.screenrc</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/home/[^/]+/.tmux.conf</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/root/.screen(/.*)?</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/home/[^/]+/.screen(/.*)?</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/home/[^/]+/.screenrc</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/home/[^/]+/.tmux.conf</p>
 <h2>Commands</h2>
 <p><code>semanage fcontext</code> can also be used to manipulate default file context mappings. </p>
 <p> <code>semanage permissive</code> can also be used to manipulate whether or not a process type is permissive. </p>

@@ -13,8 +13,7 @@ description: "fc_remote_port_rolechg – notifies the fc transport that the role
 <h2>Arguments</h2>
 <p><i>rport</i></p>
 <dl>
-<dd>
-</dd><dd>The remote port that changed.</dd></dl>
+<dd>The remote port that changed.</dd></dl>
 <p> <i>roles</i></p>
 <dl>
 <dd>New roles for this port.</dd></dl>

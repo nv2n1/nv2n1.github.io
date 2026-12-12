@@ -22,7 +22,6 @@ description: "sponge – soak up standard input and write to a file"
 <h2>OPTIONS</h2>
 <p> <code>-a</code></p>
 <dl>
-<dt>
-</dt><dd> Replace the file with a new file that contains the file&#8217;s original content, with the standard input appended to it. This is done atomically when possible.</dd></dl>
+<dd> Replace the file with a new file that contains the file&#8217;s original content, with the standard input appended to it. This is done atomically when possible.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Colin Watson and Tollef Fog Heen </p>

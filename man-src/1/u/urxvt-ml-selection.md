@@ -5,6 +5,7 @@ name: "urxvt-ml-selection"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt-ml-selection/"
+description: "selection - more intelligent selection (enabled by default)"
 ---
 
 selection - more intelligent selection (enabled by default) 

@@ -15,12 +15,10 @@ description: "XtTranslateCoords – translate widget coordinates"
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>rootx_return</i></dt>
-<dd>
-</dd><dt><i>rooty_return</i></dt>
+<dt><i>rooty_return</i></dt>
 <dd>Returns the root-relative x and y coordinates.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the widget-relative x and y coordinates.</dd>
 <dt><i>w</i></dt>
 <dd>Specifies the widget.</dd></dl>

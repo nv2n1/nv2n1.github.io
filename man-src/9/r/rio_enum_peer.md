@@ -13,8 +13,7 @@ description: "rio_enum_peer – Recursively enumerate a RIO network through a ma
 <h2>Arguments</h2>
 <p><i>net</i></p>
 <dl>
-<dd>
-</dd><dd>RIO network being enumerated</dd></dl>
+<dd>RIO network being enumerated</dd></dl>
 <p> <i>port</i></p>
 <dl>
 <dd>Master port to send transactions</dd></dl>

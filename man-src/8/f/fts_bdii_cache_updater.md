@@ -4,6 +4,7 @@ name: "fts_bdii_cache_updater"
 section: "8"
 letter: "f"
 url: "/docs/linux/man/8-fts_bdii_cache_updater/"
+description: "fts_bdii_cache_updater"
 ---
 
 fts_bdii_cache_updater

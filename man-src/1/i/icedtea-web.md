@@ -13,12 +13,9 @@ description: "icedtea-web provides a Free Software web browser plugin running ap
  icedtea-web also includes a plugin to enable Java applets (</p>
 <p><a rel="nofollow" href="http://www.java.com/en/download/testjava.jsp)">http://www.java.com/en/download/testjava.jsp)</a> within web browsers. </p>
 <dl>
-<dt>
-</dt><dd> Names and email addresses of contributors to this project can be found in the file AUTHORS in the IcedTea-Web root directory.</dd>
-<dt>
-</dt><dd> The full GPLv2 license of this project can be found in the file COPYING in the IcedTea-Web root directory.</dd>
-<dt>
-</dt><dd> News about releases of this project can be found in the file NEWS in the IcedTea-Web root directory. </dd>
+<dd> Names and email addresses of contributors to this project can be found in the file AUTHORS in the IcedTea-Web root directory.</dd>
+<dd> The full GPLv2 license of this project can be found in the file COPYING in the IcedTea-Web root directory.</dd>
+<dd> News about releases of this project can be found in the file NEWS in the IcedTea-Web root directory. </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>NetX features: </code> </p>

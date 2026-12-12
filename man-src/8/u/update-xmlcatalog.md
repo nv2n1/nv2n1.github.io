@@ -9,38 +9,38 @@ description: "update-xmlcatalog – maintain XML catalog files"
 
 <p>update-xmlcatalog &#8211; maintain XML catalog files</p>
 <h2>Synopsis</h2>
-<p><code>update-xmlcatalog</code> <code>&#8211;add</code> <code>&#8211;root</code> <code>&#8211;package</code>&nbsp;<i>package</i> <code>&#8211;type</code>&nbsp;<i>type</i> <code>&#8211;id</code>&nbsp;<i>id</i> </p>
-<p> <code>update-xmlcatalog</code> <code>&#8211;del</code> <code>&#8211;root</code> <code>&#8211;package</code>&nbsp;<i>package</i> <code>&#8211;type</code>&nbsp;<i>type</i> <code>&#8211;id</code>&nbsp;<i>id</i> </p>
-<p> <code>update-xmlcatalog</code> <code>&#8211;add</code> <code>&#8211;package</code>&nbsp;<i>package</i> <code>&#8211;local</code>&nbsp;<i>local</i> <code>&#8211;type</code>&nbsp;<i>type</i> <code>&#8211;id</code>&nbsp;<i>id</i> </p>
-<p> <code>update-xmlcatalog</code> <code>&#8211;del</code> <code>&#8211;package</code>&nbsp;<i>package</i> <code>&#8211;local</code>&nbsp;<i>local</i> <code>&#8211;type</code>&nbsp;<i>type</i> <code>&#8211;id</code>&nbsp;<i>id</i> </p>
-<p> <code>update-xmlcatalog</code> <code>&#8211;add</code> <code>&#8211;local</code>&nbsp;<i>local</i> <code>&#8211;file</code>&nbsp;<i>file</i> <code>&#8211;type</code>&nbsp;<i>type</i> <code>&#8211;id</code>&nbsp;<i>id</i> </p>
-<p> <code>update-xmlcatalog</code> <code>&#8211;del</code> <code>&#8211;local</code>&nbsp;<i>local</i> <code>&#8211;file</code>&nbsp;<i>file</i> <code>&#8211;type</code>&nbsp;<i>type</i> <code>&#8211;id</code>&nbsp;<i>id</i> </p>
-<p> <code>update-xmlcatalog</code> <code>&#8211;help</code></p>
+<p><code>update-xmlcatalog</code> <code>--add</code> <code>--root</code> <code>--package</code>&nbsp;<i>package</i> <code>--type</code>&nbsp;<i>type</i> <code>--id</code>&nbsp;<i>id</i> </p>
+<p> <code>update-xmlcatalog</code> <code>--del</code> <code>--root</code> <code>--package</code>&nbsp;<i>package</i> <code>--type</code>&nbsp;<i>type</i> <code>--id</code>&nbsp;<i>id</i> </p>
+<p> <code>update-xmlcatalog</code> <code>--add</code> <code>--package</code>&nbsp;<i>package</i> <code>--local</code>&nbsp;<i>local</i> <code>--type</code>&nbsp;<i>type</i> <code>--id</code>&nbsp;<i>id</i> </p>
+<p> <code>update-xmlcatalog</code> <code>--del</code> <code>--package</code>&nbsp;<i>package</i> <code>--local</code>&nbsp;<i>local</i> <code>--type</code>&nbsp;<i>type</i> <code>--id</code>&nbsp;<i>id</i> </p>
+<p> <code>update-xmlcatalog</code> <code>--add</code> <code>--local</code>&nbsp;<i>local</i> <code>--file</code>&nbsp;<i>file</i> <code>--type</code>&nbsp;<i>type</i> <code>--id</code>&nbsp;<i>id</i> </p>
+<p> <code>update-xmlcatalog</code> <code>--del</code> <code>--local</code>&nbsp;<i>local</i> <code>--file</code>&nbsp;<i>file</i> <code>--type</code>&nbsp;<i>type</i> <code>--id</code>&nbsp;<i>id</i> </p>
+<p> <code>update-xmlcatalog</code> <code>--help</code></p>
 <h2>Description</h2>
 <p><code>update-xmlcatalog</code> add entries to and removes entries from the root XML catalog file, a package XML catalog file or a local XML catalog file.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;add</code></dt>
+<dt><code>--add</code></dt>
 <dd>Adds the entry to the root XML catalog file, a package XML catalog file or a local XML catalog file. If the XML catalog file does not exist yet, it is automatically created.</dd>
-<dt><code>&#8211;del</code></dt>
+<dt><code>--del</code></dt>
 <dd>Deletes the entry from the root XML catalog file, the package XML catalog file or the local XML catalog file. A resulting empty XML catalog is not automatically deleted from the filesystem.</dd>
-<dt><code>&#8211;file</code> <i>file</i></dt>
+<dt><code>--file</code> <i>file</i></dt>
 <dd>Indicates a local filename.</dd>
-<dt><code>&#8211;id</code> <i>id</i></dt>
+<dt><code>--id</code> <i>id</i></dt>
 <dd>Indicates the XML catalog file entry identifier.</dd>
-<dt><code>&#8211;local</code> <i>local</i></dt>
+<dt><code>--local</code> <i>local</i></dt>
 <dd>Indicates a local XML catalog file.</dd>
-<dt><code>&#8211;package</code> <i>package</i></dt>
+<dt><code>--package</code> <i>package</i></dt>
 <dd>Indicates a package XML catalog file.</dd>
-<dt><code>&#8211;root</code></dt>
+<dt><code>--root</code></dt>
 <dd>Indicates the root XML catalog file.</dd>
-<dt><code>&#8211;type</code> <i>type</i></dt>
+<dt><code>--type</code> <i>type</i></dt>
 <dd>Indicates the XML catalog file entry type (public, system, uri).</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Displays the usage information.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Optional switch to make a verbose output.</dd>
-<dt><code>&#8211;sort</code></dt>
+<dt><code>--sort</code></dt>
 <dd>Optional switch to sort the manipulated catalog content. </dd>
 <p> Tip: To sort a catalog without adding or removing an item, just add an already existing item to the catalog.</dl>
 <h2>Notes</h2>

@@ -5,6 +5,7 @@ name: "perlos400"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlos400/"
+description: "perlos400 - Perl version 5 on OS/400 This document needs to be updated, but we don't know what it should say. Please email comments to perlbug [at] perl.org..."
 ---
 
 perlos400 - Perl version 5 on OS/400 
@@ -84,4 +85,4 @@ perlos400 - Perl version 5 on OS/400
 
 
 <dt><a HREF="#lbAI">AUTHORS</a>
-</dt><dd></dd></dl>
+</dt></dl>

@@ -5,6 +5,7 @@ name: "globus_net_manager_python"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_net_manager_python/"
+description: "Python Module - Net Manager Python Module. Net Manager Python Module. The Net Manager Python module is an example module that provides basic Python language..."
 ---
 
 Python Module - 
@@ -24,7 +25,7 @@ tuples or None 15 def pre_close(task_id, transport, local_contact, remote_contac
 </code></pre> 
 
  
-&nbsp;<wbr>The&nbsp;<wbr><i>task_id</i>,&nbsp;<wbr><i>transport</i>,&nbsp;<wbr><i>local_contact</i>, and&nbsp;<wbr><i>remote_contact</i>&nbsp;<wbr>parameters to these functions are all string objects. The&nbsp;<wbr><i>attrs</i>&nbsp;<wbr>parameter to these functions are lists of 3-tuples&nbsp;<wbr>(scope, name, value). 
+&nbsp;The&nbsp;<i>task_id</i>,&nbsp;<i>transport</i>,&nbsp;<i>local_contact</i>, and&nbsp;<i>remote_contact</i>&nbsp;parameters to these functions are all string objects. The&nbsp;<i>attrs</i>&nbsp;parameter to these functions are lists of 3-tuples&nbsp;(scope, name, value). 
 
  To use this with the GridFTP server, add a file containing the following to the GridFTP configuration directory /etc/grid
 
@@ -36,7 +37,7 @@ xnetmgr &quot;manager=python;pymod=MODULE_NAME;&quot;
 </pre> 
 
  
-&nbsp;<wbr>Where&nbsp;<wbr>'PATH'&nbsp;<wbr>is the directory containing your module and&nbsp;<wbr>'MODULE_NAME'&nbsp;<wbr>is the name of the python module that you would use to import it&nbsp;<wbr>(i.e. without the&nbsp;<wbr>'.py'&nbsp;<wbr>extension). So a module&nbsp;<wbr>'/usr/local/globus/routeman.py'&nbsp;<wbr>would require&nbsp;<wbr> 
+&nbsp;Where&nbsp;'PATH'&nbsp;is the directory containing your module and&nbsp;'MODULE_NAME'&nbsp;is the name of the python module that you would use to import it&nbsp;(i.e. without the&nbsp;'.py'&nbsp;extension). So a module&nbsp;'/usr/local/globus/routeman.py'&nbsp;would require&nbsp; 
 
  <pre>
 $PYTHONPATH /usr/local/globus
@@ -58,7 +59,7 @@ globus_net_manager_attr_init(
 </pre> 
 
  
-&nbsp;<wbr>and pass this to the context functions.&nbsp;<wbr>
+&nbsp;and pass this to the context functions.&nbsp;
 
 <h2>Author</h2>
 

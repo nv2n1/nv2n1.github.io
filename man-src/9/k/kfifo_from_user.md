@@ -14,8 +14,7 @@ description: "kfifo_from_user – puts some data from user space into the fifo"
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>address of the fifo to be used</dd></dl>
+<dd>address of the fifo to be used</dd></dl>
 <p> <i>from</i></p>
 <dl>
 <dd>pointer to the data to be added</dd></dl>

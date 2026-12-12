@@ -5,6 +5,7 @@ name: "math"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-math/"
+description: "math - Perform mathematics calculations Synopsis math EXPRESSION Description math is used to perform mathematical calculations. It is only a very thin..."
 ---
 
 math - Perform mathematics calculations

@@ -11,7 +11,7 @@ description: "cvsgraph.conf – CVS/RCS repository grapher configuration"
 <h2>Overview</h2>
 <p>The configuration file is a context free grammar where empty lines and whitespace are ignored. Comments start with &#8216;#&#8217; and everything until end of line is ignored.<br/>
  A configuration parameter is written as:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;keyword&gt; = &lt;argument&gt; ;</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;keyword&gt; = &lt;argument&gt; ;</p>
 <p> Keywords are defined in <code>PARAMETERS</code>. The argument can be either numerical or string typed. </p>
 <p> Numbers may be entered as octal, decimal or hex as in 0117, 79 and 0x4f respectively. Floating point numbers contain a single &#8216;.&#8217;, but must start with a digit. Integer numbers are automagically converted to floats if required. </p>
 <p> Strings are C-style strings, enclosed in double quotes in which characters may be escaped with &#8216;\&#8217; and written in octal and hex escapes. Note that &#8216;\&#8217; must be escaped if it is to be entered as a character. Escapes recognized are &#8216;\[abfnrtv]&#8217;, &#8216;\[xX][0-9a-fA-F]{2}&#8217; and &#8216;\[012][0-7]{0,2}&#8217;.<br/>
@@ -68,7 +68,7 @@ description: "cvsgraph.conf – CVS/RCS repository grapher configuration"
 <p> Fonts are numbered 0..4 (as defined in libgd) where 0 = tiny, 1 = small, 2 = medium (bold), 3 = large and 4 = giant. </p>
 <p> Colors are strings, similar to HTML type colors in the form &quot;#rrggbb&quot; with parts written in hex, where rr = red (00-ff), gg = green (00-ff) and bb = blue (00-ff). </p>
 <p> Colors and some strings can also be defined as conditional expressions so that revision/branch conditions can be repesented visually: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>color/string&nbsp;<wbr>=&nbsp;<wbr>[&nbsp;<wbr>&quot;key&quot;&nbsp;<wbr>op&nbsp;<wbr>&quot;content&quot;&nbsp;<wbr>truecase falsecase&nbsp;<wbr>];<br/>
+<p>&nbsp;&nbsp;color/string&nbsp;=&nbsp;[&nbsp;&quot;key&quot;&nbsp;op&nbsp;&quot;content&quot;&nbsp;truecase falsecase&nbsp;];<br/>
  Operator &#8216;op&#8217; can be one of:</p>
 <dl>
 <dt>=~</dt>
@@ -92,9 +92,9 @@ description: "cvsgraph.conf – CVS/RCS repository grapher configuration"
 <dt>!=</dt>
 <dd>not equal than string, timestamp or rev/branch number</dd></dl>
 <p> The &#8216;content&#8217; is one of:<br/>
-&nbsp;<wbr>*&nbsp;<wbr>POSIX 1003.2 extended regular expression<br/>
-&nbsp;<wbr>*&nbsp;<wbr>timestamp in UTC format: YYYY[.MM[.DD[.hh[.mm[.ss]]]]]<br/>
-&nbsp;<wbr>*&nbsp;<wbr>revision or branch number </p>
+&nbsp;*&nbsp;POSIX 1003.2 extended regular expression<br/>
+&nbsp;*&nbsp;timestamp in UTC format: YYYY[.MM[.DD[.hh[.mm[.ss]]]]]<br/>
+&nbsp;*&nbsp;revision or branch number </p>
 <p> The &#8216;key&#8217; can be one of:</p>
 <dl>
 <dt>state</dt>
@@ -108,34 +108,34 @@ description: "cvsgraph.conf – CVS/RCS repository grapher configuration"
 <dt>rev</dt>
 <dd>numeric revision- or branch-number</dd></dl>
 <p> Both &#8216;truecase&#8217; and &#8216;falsecase&#8217; can be either a (color-)string, as described above, or a new conditional expression. Examples: </p>
-<p>&nbsp;<wbr>rev_bgcolor&nbsp;<wbr>=&nbsp;<wbr>[&nbsp;<wbr>&quot;state&quot;&nbsp;<wbr>=~&nbsp;<wbr>&quot;dead&quot;&nbsp;<wbr>&quot;#e08080&quot;&nbsp;<wbr>&quot;#f0f0f0&quot;&nbsp;<wbr>]; </p>
-<p>&nbsp;<wbr>branch_color=&nbsp;<wbr>[&nbsp;<wbr>&quot;rev&quot;&nbsp;<wbr>&lt;&nbsp;<wbr>&quot;2.1.2&quot;&nbsp;<wbr>&quot;#000000&quot;&nbsp;<wbr>[&nbsp;<wbr>&quot;tag&quot;&nbsp;<wbr>=~&nbsp;<wbr>&quot;XyZ.*&quot;&nbsp;<wbr>&quot;#123456&quot;&nbsp;<wbr>&quot;#654321&quot;&nbsp;<wbr>]&nbsp;<wbr>]; </p>
-<p>&nbsp;<wbr>rev_idtext&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>[&nbsp;<wbr>&quot;state&quot;&nbsp;<wbr>==&nbsp;<wbr>&quot;dead&quot;&nbsp;<wbr>&quot;Dead&nbsp;<wbr>%R&quot;&nbsp;<wbr>&quot;%R&quot;&nbsp;<wbr>]<br/>
+<p>&nbsp;rev_bgcolor&nbsp;=&nbsp;[&nbsp;&quot;state&quot;&nbsp;=~&nbsp;&quot;dead&quot;&nbsp;&quot;#e08080&quot;&nbsp;&quot;#f0f0f0&quot;&nbsp;]; </p>
+<p>&nbsp;branch_color=&nbsp;[&nbsp;&quot;rev&quot;&nbsp;&lt;&nbsp;&quot;2.1.2&quot;&nbsp;&quot;#000000&quot;&nbsp;[&nbsp;&quot;tag&quot;&nbsp;=~&nbsp;&quot;XyZ.*&quot;&nbsp;&quot;#123456&quot;&nbsp;&quot;#654321&quot;&nbsp;]&nbsp;]; </p>
+<p>&nbsp;rev_idtext&nbsp;&nbsp;=&nbsp;[&nbsp;&quot;state&quot;&nbsp;==&nbsp;&quot;dead&quot;&nbsp;&quot;Dead&nbsp;%R&quot;&nbsp;&quot;%R&quot;&nbsp;]<br/>
  Note that not all colors can be changed on the fly. For example, branch_color cannot be be changed based on revision identification (i.e. author, date or state). The color_bg is always unique and fixed (all expressions will evaluate to the false case). Also, only string rev_text and rev_idtext can be conditional expressions as other do not make much sense to be dynamic. </p>
 <p> Booleans have three possible arguments: true, false and not. `Not&#8217; means inverse of what it was (logical negation) and is represented by the value -1. For the configuration file that means that the default value is negated. However, the not possibility is a very handy tool for command line overrides generated from (CGI) scripts. </p>
 <p> There are several reserved words besides of the keywords. These additional reserved words expand to numerical values:<br/>
  Booleans:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>false = 0</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>true = 1</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>not = -1</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>false = 0</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>true = 1</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>not = -1</p>
 <p> Alignment specifiers:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>left = 0</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>center = 1</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>right = 2</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>left = 0</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>center = 1</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>right = 2</p>
 <p> Image specifiers:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>gif = 0</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>png = 1</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>jpeg = 2</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>gif = 0</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>png = 1</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>jpeg = 2</p>
 <p> Font specifiers:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>tiny = 0</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>small = 1</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>medium = 2</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>large = 3</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>giant = 4</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>tiny = 0</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>small = 1</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>medium = 2</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>large = 3</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>giant = 4</p>
 <p> HTML level specifiers:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>HTML3 = 1</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>HTML4 = 2</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XHTML = 3</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>HTML3 = 1</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>HTML4 = 2</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XHTML = 3</p>
 <h2>Parameters</h2>
 <dl>
 <dt><code>cvsroot</code> <i>string</i></dt>
@@ -187,33 +187,21 @@ description: "cvsgraph.conf – CVS/RCS repository grapher configuration"
 <dd>Set the compliance to different types of HTML. The generated image map is slightly different for version 3.x, 4.x and XHTML. You can use the predefined identifiers (HTML3, HTML4 and XHTML) to set this value. Command line option &#8216;<code>-x</code>&#8216; overrides the setting.<br/>
  Default is HTML3 (3.x compatibility). </dd>
 <dt><code>branch_ttfont</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>branch_tag_ttfont</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>rev_ttfont</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>rev_text_ttfont</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>tag_ttfont</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>title_ttfont</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>msg_ttfont</code> <i>string</i></dt>
+<dt><code>branch_tag_ttfont</code> <i>string</i></dt>
+<dt><code>rev_ttfont</code> <i>string</i></dt>
+<dt><code>rev_text_ttfont</code> <i>string</i></dt>
+<dt><code>tag_ttfont</code> <i>string</i></dt>
+<dt><code>title_ttfont</code> <i>string</i></dt>
+<dt><code>msg_ttfont</code> <i>string</i></dt>
 <dd>Set the TrueType font face or filename for the individual elements. Gd&#8217;s bitmap fonts are used as a fallback if the font cannot be found or contains errors.<br/>
  Default none. </dd>
 <dt><code>branch_ttsize</code> <i>float</i></dt>
-<dd>
-</dd><dt><code>branch_tag_ttsize</code> <i>float</i></dt>
-<dd>
-</dd><dt><code>rev_ttsize</code> <i>float</i></dt>
-<dd>
-</dd><dt><code>rev_text_ttsize</code> <i>float</i></dt>
-<dd>
-</dd><dt><code>tag_ttsize</code> <i>float</i></dt>
-<dd>
-</dd><dt><code>title_ttsize</code> <i>float</i></dt>
-<dd>
-</dd><dt><code>msg_ttsize</code> <i>float</i></dt>
+<dt><code>branch_tag_ttsize</code> <i>float</i></dt>
+<dt><code>rev_ttsize</code> <i>float</i></dt>
+<dt><code>rev_text_ttsize</code> <i>float</i></dt>
+<dt><code>tag_ttsize</code> <i>float</i></dt>
+<dt><code>title_ttsize</code> <i>float</i></dt>
+<dt><code>msg_ttsize</code> <i>float</i></dt>
 <dd>Set the TrueType font size for the individual elements. See also *_ttfont.<br/>
  Default 0.0. </dd>
 <dt><code>tag_font</code> <i>number</i></dt>
@@ -253,12 +241,9 @@ description: "cvsgraph.conf – CVS/RCS repository grapher configuration"
 <dd>The maximum vertical distance between revision boxes. This has only effect if <code>auto_stretch</code> is set to true (or option &#8216;<code>-k</code>&#8216; is specified).<br/>
  Default is 5 times <code>rev_minline</code>. </dd>
 <dt><code>rev_lspace</code> <i>number</i></dt>
-<dd>
-</dd><dt><code>rev_rspace</code> <i>number</i></dt>
-<dd>
-</dd><dt><code>rev_tspace</code> <i>number</i></dt>
-<dd>
-</dd><dt><code>rev_bspace</code> <i>number</i></dt>
+<dt><code>rev_rspace</code> <i>number</i></dt>
+<dt><code>rev_tspace</code> <i>number</i></dt>
+<dt><code>rev_bspace</code> <i>number</i></dt>
 <dd>Interior spacing in revision boxes of left, right, top and bottom respectively. Note that the left right spacing is not used separately because text is center aligned.<br/>
  Default is 0. </dd>
 <dt><code>rev_idtext</code> <i>conditional string</i></dt>
@@ -317,8 +302,7 @@ description: "cvsgraph.conf – CVS/RCS repository grapher configuration"
 <dd>The color of the lines to show merges from mergepoints.<br/>
  Default is black (&quot;#000000&quot;). </dd>
 <dt><code>arrow_width</code> <i>number</i></dt>
-<dd>
-</dd><dt><code>arrow_length</code> <i>number</i></dt>
+<dt><code>arrow_length</code> <i>number</i></dt>
 <dd>Specifies the size of the arrow pointing to the merge destination.<br/>
  Default is arrow_width=3, arrow_length=12. </dd>
 <dt><code>branch_font</code> <i>number</i></dt>
@@ -337,12 +321,9 @@ description: "cvsgraph.conf – CVS/RCS repository grapher configuration"
 <dd>All branch tags&#8217; color.<br/>
  Default is black (&quot;#000000&quot;). </dd>
 <dt><code>branch_lspace</code> <i>number</i></dt>
-<dd>
-</dd><dt><code>branch_rspace</code> <i>number</i></dt>
-<dd>
-</dd><dt><code>branch_tspace</code> <i>number</i></dt>
-<dd>
-</dd><dt><code>branch_bspace</code> <i>number</i></dt>
+<dt><code>branch_rspace</code> <i>number</i></dt>
+<dt><code>branch_tspace</code> <i>number</i></dt>
+<dt><code>branch_bspace</code> <i>number</i></dt>
 <dd>Interior spacing of branch boxes.<br/>
  Default is 0. </dd>
 <dt><code>branch_margin</code> <i>number</i></dt>
@@ -371,8 +352,7 @@ description: "cvsgraph.conf – CVS/RCS repository grapher configuration"
 <dd>The title of the image.<br/>
  Default is empty string. </dd>
 <dt><code>title_x</code> <i>number</i></dt>
-<dd>
-</dd><dt><code>title_y</code> <i>number</i></dt>
+<dt><code>title_y</code> <i>number</i></dt>
 <dd>Position of title.<br/>
  Default is 0. </dd>
 <dt><code>title_font</code> <i>number</i></dt>
@@ -385,12 +365,9 @@ description: "cvsgraph.conf – CVS/RCS repository grapher configuration"
 <dd>The color of the title.<br/>
  Default is black (&quot;#000000&quot;). </dd>
 <dt><code>margin_top</code> <i>number</i></dt>
-<dd>
-</dd><dt><code>margin_bottom</code> <i>number</i></dt>
-<dd>
-</dd><dt><code>margin_left</code> <i>number</i></dt>
-<dd>
-</dd><dt><code>margin_right</code> <i>number</i></dt>
+<dt><code>margin_bottom</code> <i>number</i></dt>
+<dt><code>margin_left</code> <i>number</i></dt>
+<dt><code>margin_right</code> <i>number</i></dt>
 <dd>Margins of the image. Note: the title position is not affected by the margin.<br/>
  Default is 0. </dd>
 <dt><code>image_type</code> <i>number</i></dt>
@@ -409,12 +386,9 @@ description: "cvsgraph.conf – CVS/RCS repository grapher configuration"
 <dd>The name= attribute in &lt;map name=&quot;mapname&quot;&gt;&#8230;&lt;/map&gt; in the generated HTML map.<br/>
  Default is &quot;CvsGraphImageMap&quot;. </dd>
 <dt><code>map_branch_href</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>map_rev_href</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>map_diff_href</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>map_merge_href</code> <i>string</i></dt>
+<dt><code>map_rev_href</code> <i>string</i></dt>
+<dt><code>map_diff_href</code> <i>string</i></dt>
+<dt><code>map_merge_href</code> <i>string</i></dt>
 <dd>These are the href= attributes in the &lt;area&gt; tags of HTML.<br/>
  Default are:<br/>
  branch: &quot;href=\&quot;unset: conf.map_branch_href\&quot;&quot;<br/>
@@ -422,12 +396,9 @@ description: "cvsgraph.conf – CVS/RCS repository grapher configuration"
  diff: &quot;href=\&quot;unset: conf.map_diff_href\&quot;&quot;<br/>
  merge: &quot;href=\&quot;unset: conf.map_merge_href\&quot;&quot; </dd>
 <dt><code>map_branch_alt</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>map_rev_alt</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>map_diff_alt</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>map_merge_alt</code> <i>string</i></dt>
+<dt><code>map_rev_alt</code> <i>string</i></dt>
+<dt><code>map_diff_alt</code> <i>string</i></dt>
+<dt><code>map_merge_alt</code> <i>string</i></dt>
 <dd>These are the alt= attributes in the &lt;area&gt; tags of HTML.<br/>
  Default are &quot;alt=\&quot;%B\&quot;&quot;, &quot;alt=\&quot;%R\&quot;&quot;, &quot;alt=\&quot;%P &amp;lt;-&amp;gt; %R\&quot;&quot; and &quot;alt=\&quot;%P &amp;lt;-&amp;gt; %R\&quot;&quot; respectively. </dd>
 </dl>

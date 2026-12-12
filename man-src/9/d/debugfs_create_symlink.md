@@ -13,8 +13,7 @@ description: "debugfs_create_symlink – create a symbolic link in the debugfs f
 <h2>Arguments</h2>
 <p><i>name</i></p>
 <dl>
-<dd>
-</dd><dd>a pointer to a string containing the name of the symbolic link to create.</dd></dl>
+<dd>a pointer to a string containing the name of the symbolic link to create.</dd></dl>
 <p> <i>parent</i></p>
 <dl>
 <dd>a pointer to the parent dentry for this symbolic link. This should be a directory dentry if set. If this parameter is NULL, then the symbolic link will be created in the root of the debugfs filesystem.</dd></dl>

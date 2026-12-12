@@ -17,19 +17,17 @@ description: "nicotine is a graphical client for the SoulSeek peer-to-peer netwo
 <dl>
 <dt><code>-c</code><i> &lt;file&gt;</i>, &#8211;config=<i>&lt;file&gt;</i></dt>
 <dd> Use &lt;file&gt; as configuration file. If &lt;file&gt; does not exists a new empty configuration file will be created.</dd>
-<dt><code>-d, &#8211;disable-trayicon</code></dt>
-<dd>
-</dd><dt><code>-t, &#8211;enable-trayicon</code></dt>
+<dt><code>-d, --disable-trayicon</code></dt>
+<dt><code>-t, --enable-trayicon</code></dt>
 <dd> Enable/disable the tray icon.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show help and exit.</dd>
-<dt><code>-r, &#8211;enable-rgba</code></dt>
-<dd>
-</dd><dt><code>-x, &#8211;disable-rgba</code></dt>
+<dt><code>-r, --enable-rgba</code></dt>
+<dt><code>-x, --disable-rgba</code></dt>
 <dd> Enable/disable RGBA mode, for full program transparency. Default is not to use RGBA.</dd>
-<dt><code>-s, &#8211;hidden</code></dt>
+<dt><code>-s, --hidden</code></dt>
 <dd> Start the program hidden so only the tray icon is shown.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Show version number and exit.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> Normally the exit status of the program will be 0. In case required dependencies are not present it returns 1, if the given list of arguments cannot be parsed it returns 2.</p>

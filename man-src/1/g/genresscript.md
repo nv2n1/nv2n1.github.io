@@ -17,20 +17,17 @@ description: "genresscript – generate resource script from PE and NE binaries"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-t</code></dt>
-<dd>
-</dd><dt><code>&#8211;type=ID</code></dt>
+<dt><code>--type=ID</code></dt>
 <dd> list resources of this type instead of group_icon</dd>
 <dt><code>-b</code></dt>
-<dd>
-</dd><dt><code>&#8211;base=PATH</code></dt>
+<dt><code>--base=PATH</code></dt>
 <dd> the default extraction name of all resources</dd>
 <dt><code>-s</code></dt>
-<dd>
-</dd><dt><code>&#8211;sort</code></dt>
+<dt><code>--sort</code></dt>
 <dd> sort alphabetically instead of using order in binary</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-extresso/">extresso</a></code>(1), <code><a href="/docs/linux/man/1-icotool/">icotool</a></code>(1), <code><a href="/docs/linux/man/1-wrestool/">wrestool</a></code>(1).</p>

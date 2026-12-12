@@ -26,7 +26,7 @@ description: "gnutls_ocsp_req_add_cert_id – API function"
 <dd> serial number of certificate to check</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This function will add another request to the OCSP request for a particular certificate having the issuer name hash of<br/>
-&nbsp;<wbr><i>issuer_name_hash</i>&nbsp;<wbr>and issuer key hash of&nbsp;<wbr>&nbsp;<wbr><i>issuer_key_hash</i>&nbsp;<wbr>(both hashed using <i>digest</i> ) and serial number <i>serial_number</i> . </p>
+&nbsp;<i>issuer_name_hash</i>&nbsp;and issuer key hash of&nbsp;&nbsp;<i>issuer_key_hash</i>&nbsp;(both hashed using <i>digest</i> ) and serial number <i>serial_number</i> . </p>
 <p> The information needed corresponds to the CertID structure: </p>
 <p> &lt;informalexample&gt;&lt;programlisting&gt; CertID ::= SEQUENCE { hashAlgorithm AlgorithmIdentifier, issuerNameHash OCTET STRING, &#8212; Hash of Issuer&#8217;s DN issuerKeyHash OCTET STRING, &#8212; Hash of Issuers public key serialNumber CertificateSerialNumber } &lt;/programlisting&gt;&lt;/informalexample&gt;</p>
 <h2>RETURNS</h2>

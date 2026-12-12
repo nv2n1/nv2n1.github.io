@@ -4,6 +4,7 @@ name: "cdc_parse_cdc_header"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-cdc_parse_cdc_header/"
+description: "cdc_parse_cdc_header - parse the extra headers present in CDC devices"
 ---
 
 cdc_parse_cdc_header - parse the extra headers present in CDC devices
@@ -15,7 +16,7 @@ cdc_parse_cdc_header - parse the extra headers present in CDC devices
 <h2>Arguments</h2>
 
 <i>hdr</i>
-<dl><dd></dd><dd>the place to put the results of the parsing</dd></dl>
+<dl><dd>the place to put the results of the parsing</dd></dl>
  
 
  <i>intf</i>

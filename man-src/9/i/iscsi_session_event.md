@@ -13,8 +13,7 @@ description: "iscsi_session_event – send session destr. completion event"
 <h2>Arguments</h2>
 <p><i>session</i></p>
 <dl>
-<dd>
-</dd><dd>iscsi class session</dd></dl>
+<dd>iscsi class session</dd></dl>
 <p> <i>event</i></p>
 <dl>
 <dd>type of event</dd></dl>

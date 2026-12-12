@@ -4,6 +4,7 @@ name: "apt-java-1-6-0-openjdk"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-apt-java-1-6-0-openjdk/"
+description: "apt - annotation processing tool"
 ---
 
 <i>apt</i> - annotation processing tool
@@ -44,7 +45,7 @@ url: "/docs/linux/man/1-apt-java-1-6-0-openjdk/"
 
 <h2>Notes</h2>The functionality of <i>apt</i> has been subsumed by the standard annotation-processing infrastructure now offered by <i>javac</i>. Support for <i>apt</i> and its associated APIs may be discontinued in some future JDK release. 
 
-<h2>See Also</h2><dl><dd></dd><dl><dt>*
+<h2>See Also</h2><dl><dl><dt>*
 </dt><dd>javac: [ <i>Solaris and Linux</i> @ <a rel="nofollow" HREF="http://java.sun.com/javase/6/docs/technotes/tools/solaris/javac.html]">http://java.sun.com/javase/6/docs/technotes/tools/solaris/javac.html]</a> [Windows]
 </dd><dt>*
 </dt><dd>java: [ <i>Solaris</i> @ <a rel="nofollow" HREF="http://java.sun.com/javase/6/docs/technotes/tools/solaris/java.html]">http://java.sun.com/javase/6/docs/technotes/tools/solaris/java.html]</a> [ <i>Linux</i> @ <a rel="nofollow" HREF="http://java.sun.com/javase/6/docs/technotes/tools/linux/java.html]">http://java.sun.com/javase/6/docs/technotes/tools/linux/java.html]</a> [Windows]</dd></dl></dl>
@@ -53,4 +54,4 @@ url: "/docs/linux/man/1-apt-java-1-6-0-openjdk/"
  
 
  
-&nbsp;<wbr>
+&nbsp;

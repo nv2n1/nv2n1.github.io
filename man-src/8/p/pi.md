@@ -5,9 +5,10 @@ name: "pi"
 section: "8"
 letter: "p"
 url: "/docs/linux/man/8-pi/"
+description: "- Print help about puppet types on the console. Run with aq-haq to get detailed help."
 ---
 
-&nbsp;<wbr>-&nbsp;<wbr>
+&nbsp;-&nbsp;
 
 
 

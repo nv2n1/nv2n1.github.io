@@ -11,8 +11,7 @@ description: "npm-build – Build a package"
 <p> <code>npm-build</code> &#8211; Build a package </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm build [&lt;package-folder&gt;]
 </pre>
@@ -27,8 +26,7 @@ npm build [&lt;package-folder&gt;]
 <p> This is the plumbing command called by <code>npm link</code> and <code>npm install</code>. </p>
 <p> It should generally be called during installation, but if you need to run it directly, run: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     npm run-script build
 </pre>

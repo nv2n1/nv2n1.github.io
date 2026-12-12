@@ -10,12 +10,11 @@ description: "page_cache_next_hole – find the next hole (not-present entry)"
 <p>page_cache_next_hole &#8211; find the next hole (not-present entry)</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>pgoff_t page_cache_next_hole(struct address_space&nbsp;<wbr>*&nbsp;<wbr></code><i>mapping</i><code>, pgoff_t&nbsp;<wbr></code><i>index</i><code>, unsigned long&nbsp;<wbr></code><i>max_scan</i><code>);</code></dt></dl>
+<dt> <code>pgoff_t page_cache_next_hole(struct address_space&nbsp;*&nbsp;</code><i>mapping</i><code>, pgoff_t&nbsp;</code><i>index</i><code>, unsigned long&nbsp;</code><i>max_scan</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>mapping</i></p>
 <dl>
-<dd>
-</dd><dd>mapping</dd></dl>
+<dd>mapping</dd></dl>
 <p> <i>index</i></p>
 <dl>
 <dd>index</dd></dl>

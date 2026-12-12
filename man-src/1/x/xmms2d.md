@@ -10,7 +10,7 @@ description: "xmms2d – XMMS2 daemon which handles the playback of music and st
 
 <p> xmms2d &#8211; XMMS2 daemon which handles the playback of music and storage of music metadata</p>
 <h2>SYNOPSIS</h2>
-<p> <i>xmms2d</i> [ <code>-vqn</code> ] [ <code>-? / &#8211;help</code> ] [ <code>-V / &#8211;version</code> ] [ <code>-p</code> plugin_path / <code>&#8211;plugindir=</code> plugin_path ] [ <code>-o</code> output_plugin / <code>&#8211;output=</code> output_plugin ] [ <code>-c </code> path_to_config_file / <code>&#8211;conf=</code> path_to_config_file ] [ <code>-s </code> fd / <code>&#8211;status-fd=</code> fd ]</p>
+<p> <i>xmms2d</i> [ <code>-vqn</code> ] [ <code>-? / --help</code> ] [ <code>-V / --version</code> ] [ <code>-p</code> plugin_path / <code>--plugindir=</code> plugin_path ] [ <code>-o</code> output_plugin / <code>--output=</code> output_plugin ] [ <code>-c </code> path_to_config_file / <code>--conf=</code> path_to_config_file ] [ <code>-s </code> fd / <code>--status-fd=</code> fd ]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>XMMS2 </code> is a redesign of the XMMS (<a rel="nofollow" href="http://www.xmms.org)">http://www.xmms.org)</a> music player. It features a client-server model, allowing multiple (even simultaneous!) user interfaces, both textual and graphical. All common audio formats are supported using plugins. On top of this, there is a flexible media library to organise your music. </p>
 <p> <i>xmms2d</i> is the daemon through which <code>XMMS2</code> clients playback and manage music. A client library provided allows third parties to easily write <code>XMMS2</code> clients, especially using the Python and Ruby bindings. </p>
@@ -18,8 +18,7 @@ description: "xmms2d – XMMS2 daemon which handles the playback of music and st
 <p> <i>xmms2d </i> includes command line options to change the way in which the daemon functions.</p>
 <dl>
 <dt><code>These</code>options<code>are</code>currently<code>recognised:</code></dt>
-<dd>
-</dd><dt><i>-v </i></dt>
+<dt><i>-v </i></dt>
 <dd> Increases the vebosity of <i>xmms2d</i></dd>
 <dt><i>-q</i></dt>
 <dd> Decrease the verbosity of <i>xmms2d</i></dd>

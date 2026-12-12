@@ -4,6 +4,7 @@ name: "ncl_c_csa2ls"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_csa2ls/"
+description: "c_csa2ls - cubic spline approximation, simple entry for two-dimensional input, list output"
 ---
 
 c_csa2ls - cubic spline approximation, simple entry for two-dimensional input, list output

@@ -17,120 +17,92 @@ description: "lslogins – display information about known users in the system"
 <p> The default action is to list info about all the users in the system.</p>
 <h2>OPTIONS</h2>
 <p> Mandatory arguments to long options are mandatory for short options too. </p>
-<p> <code>-a</code>, <code>&#8211;acc-expiration</code></p>
+<p> <code>-a</code>, <code>--acc-expiration</code></p>
 <dl>
-<dt>
-</dt><dd> Display data about the date of last password change and the account expiration date (see <code><a href="/docs/linux/man/5-shadow/">shadow</a></code>(5) for more info). (Requires root privileges.)</dd></dl>
-<p> <code>&#8211;btmp-file</code> <i>path</i></p>
+<dd> Display data about the date of last password change and the account expiration date (see <code><a href="/docs/linux/man/5-shadow/">shadow</a></code>(5) for more info). (Requires root privileges.)</dd></dl>
+<p> <code>--btmp-file</code> <i>path</i></p>
 <dl>
-<dt>
-</dt><dd> Alternate path for btmp.</dd></dl>
-<p> <code>-c</code>, <code>&#8211;colon-separate</code></p>
+<dd> Alternate path for btmp.</dd></dl>
+<p> <code>-c</code>, <code>--colon-separate</code></p>
 <dl>
-<dt>
-</dt><dd> Separate info about each user with a colon instead of a newline.</dd></dl>
-<p> <code>-e</code>, <code>&#8211;export</code></p>
+<dd> Separate info about each user with a colon instead of a newline.</dd></dl>
+<p> <code>-e</code>, <code>--export</code></p>
 <dl>
-<dt>
-</dt><dd> Output data in the format of NAME=VALUE.</dd></dl>
-<p> <code>-f</code>, <code>&#8211;failed</code></p>
+<dd> Output data in the format of NAME=VALUE.</dd></dl>
+<p> <code>-f</code>, <code>--failed</code></p>
 <dl>
-<dt>
-</dt><dd> Display data about the users&#8217; last failed login attempts.</dd></dl>
-<p> <code>-G</code>, <code>&#8211;supp-groups</code></p>
+<dd> Display data about the users&#8217; last failed login attempts.</dd></dl>
+<p> <code>-G</code>, <code>--supp-groups</code></p>
 <dl>
-<dt>
-</dt><dd> Show information about supplementary groups.</dd></dl>
-<p> <code>-g</code>, <code>&#8211;groups</code>=<i>groups</i></p>
+<dd> Show information about supplementary groups.</dd></dl>
+<p> <code>-g</code>, <code>--groups</code>=<i>groups</i></p>
 <dl>
-<dt>
-</dt><dd> Only show data of users belonging to <i>groups</i>. More than one group may be specified; the list has to be comma-separated. Unknown group names are ignored. </dd>
+<dd> Only show data of users belonging to <i>groups</i>. More than one group may be specified; the list has to be comma-separated. Unknown group names are ignored. </dd>
 <p> Note that relation between user and group may be invisible for primary group if the user is not explicitly specify as group member (e.g., in <i>/etc/group</i>). If the command <code>lslogins</code> scans for groups than it uses groups database only, and user database with primary GID is not used at all.</dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Display help information and exit.</dd></dl>
-<p> <code>-L</code>, <code>&#8211;last</code></p>
+<dd> Display help information and exit.</dd></dl>
+<p> <code>-L</code>, <code>--last</code></p>
 <dl>
-<dt>
-</dt><dd> Display data containing information about the users&#8217; last login sessions.</dd></dl>
-<p> <code>-l</code>, <code>&#8211;logins</code>=<i>logins</i></p>
+<dd> Display data containing information about the users&#8217; last login sessions.</dd></dl>
+<p> <code>-l</code>, <code>--logins</code>=<i>logins</i></p>
 <dl>
-<dt>
-</dt><dd> Only show data of users with a login specified in <i>logins</i> (user names or user IDS). More than one login may be specified; the list has to be comma-separated. Unknown login names are ignored.</dd></dl>
-<p> <code>-n</code>, <code>&#8211;newline</code></p>
+<dd> Only show data of users with a login specified in <i>logins</i> (user names or user IDS). More than one login may be specified; the list has to be comma-separated. Unknown login names are ignored.</dd></dl>
+<p> <code>-n</code>, <code>--newline</code></p>
 <dl>
-<dt>
-</dt><dd> Display each piece of information on a separate line.</dd></dl>
-<p> <code>&#8211;noheadings</code></p>
+<dd> Display each piece of information on a separate line.</dd></dl>
+<p> <code>--noheadings</code></p>
 <dl>
-<dt>
-</dt><dd> Do not print a header line.</dd></dl>
-<p> <code>&#8211;notruncate</code></p>
+<dd> Do not print a header line.</dd></dl>
+<p> <code>--notruncate</code></p>
 <dl>
-<dt>
-</dt><dd> Don&#8217;t truncate output.</dd></dl>
-<p> <code>-o</code>, <code>&#8211;output</code> <i>list</i></p>
+<dd> Don&#8217;t truncate output.</dd></dl>
+<p> <code>-o</code>, <code>--output</code> <i>list</i></p>
 <dl>
-<dt>
-</dt><dd> Specify which output columns to print. The default list of columns may be extended if <i>list</i> is specified in the format <i>+list</i>.</dd></dl>
-<p> <code>&#8211;output-all</code></p>
+<dd> Specify which output columns to print. The default list of columns may be extended if <i>list</i> is specified in the format <i>+list</i>.</dd></dl>
+<p> <code>--output-all</code></p>
 <dl>
-<dt>
-</dt><dd> Output all available columns. <code>&#8211;help</code> to get a list of all supported columns.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;pwd</code></p>
+<dd> Output all available columns. <code>--help</code> to get a list of all supported columns.</dd></dl>
+<p> <code>-p</code>, <code>--pwd</code></p>
 <dl>
-<dt>
-</dt><dd> Display information related to login by password (see also <code>-afL).</code></dd></dl>
-<p> <code>-r</code>, <code>&#8211;raw</code></p>
+<dd> Display information related to login by password (see also <code>-afL).</code></dd></dl>
+<p> <code>-r</code>, <code>--raw</code></p>
 <dl>
-<dt>
-</dt><dd> Raw output (no columnation).</dd></dl>
-<p> <code>-s</code>, <code>&#8211;system-accs</code></p>
+<dd> Raw output (no columnation).</dd></dl>
+<p> <code>-s</code>, <code>--system-accs</code></p>
 <dl>
-<dt>
-</dt><dd> Show system accounts. These are by default all accounts with a UID between 101 and 999 (inclusive), with the exception of either nobody or nfsnobody (UID 65534). This hardcoded default may be overwritten by parameters SYS_UID_MIN and SYS_UID_MAX in the file <i>/etc/login.defs</i>.</dd></dl>
-<p> <code>&#8211;time-format</code> <i>type</i></p>
+<dd> Show system accounts. These are by default all accounts with a UID between 101 and 999 (inclusive), with the exception of either nobody or nfsnobody (UID 65534). This hardcoded default may be overwritten by parameters SYS_UID_MIN and SYS_UID_MAX in the file <i>/etc/login.defs</i>.</dd></dl>
+<p> <code>--time-format</code> <i>type</i></p>
 <dl>
-<dt>
-</dt><dd> Display dates in short, full or iso format. The default is short, this time format is designed to be space efficient and human readable.</dd></dl>
-<p> <code>-u</code>, <code>&#8211;user-accs</code></p>
+<dd> Display dates in short, full or iso format. The default is short, this time format is designed to be space efficient and human readable.</dd></dl>
+<p> <code>-u</code>, <code>--user-accs</code></p>
 <dl>
-<dt>
-</dt><dd> Show user accounts. These are by default all accounts with UID above 1000 (inclusive), with the exception of either nobody or nfsnobody (UID 65534). This hardcoded default maybe overwritten by parameters UID_MIN and UID_MAX in the file <i>/etc/login.defs</i>.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<dd> Show user accounts. These are by default all accounts with UID above 1000 (inclusive), with the exception of either nobody or nfsnobody (UID 65534). This hardcoded default maybe overwritten by parameters UID_MIN and UID_MAX in the file <i>/etc/login.defs</i>.</dd></dl>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Display version information and exit.</dd></dl>
-<p> <code>&#8211;wtmp-file</code> <i>path</i></p>
+<dd> Display version information and exit.</dd></dl>
+<p> <code>--wtmp-file</code> <i>path</i></p>
 <dl>
-<dt>
-</dt><dd> Alternate path for wtmp.</dd></dl>
-<p> <code>&#8211;lastlog</code> <i>path</i></p>
+<dd> Alternate path for wtmp.</dd></dl>
+<p> <code>--lastlog</code> <i>path</i></p>
 <dl>
-<dt>
-</dt><dd> Alternate path for <code><a href="/docs/linux/man/8-lastlog/">lastlog</a></code>(8).</dd></dl>
-<p> <code>-Z</code>, <code>&#8211;context</code></p>
+<dd> Alternate path for <code><a href="/docs/linux/man/8-lastlog/">lastlog</a></code>(8).</dd></dl>
+<p> <code>-Z</code>, <code>--context</code></p>
 <dl>
-<dt>
-</dt><dd> Display the users&#8217; security context.</dd></dl>
-<p> <code>-z</code>, <code>&#8211;print0</code></p>
+<dd> Display the users&#8217; security context.</dd></dl>
+<p> <code>-z</code>, <code>--print0</code></p>
 <dl>
-<dt>
-</dt><dd> Delimit user entries with a nul character, instead of a newline.</dd></dl>
+<dd> Delimit user entries with a nul character, instead of a newline.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> 0</p>
 <dl>
-<dt>
-</dt><dd> if OK,</dd></dl>
+<dd> if OK,</dd></dl>
 <p> 1</p>
 <dl>
-<dt>
-</dt><dd> if incorrect arguments specified,</dd></dl>
+<dd> if incorrect arguments specified,</dd></dl>
 <p> 2</p>
 <dl>
-<dt>
-</dt><dd> if a serious error occurs (e.g., a corrupt log).</dd></dl>
+<dd> if a serious error occurs (e.g., a corrupt log).</dd></dl>
 <h2>NOTES</h2>
 <p> The default UID thresholds are read from <i>/etc/login.defs</i>.</p>
 <h2>HISTORY</h2>

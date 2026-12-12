@@ -43,8 +43,7 @@ description: "collectd-exec – Documentation of collectd's \"exec plugin\""
 <p> You can mix options and values, but the order is important: Options only effect following values, so specifying an option as last field is allowed, but useless. Also, an option applies to <code>all</code> following values, so you don&#8217;t need to re-set an option over and over again. </p>
 <p> The currently defined <code>Options</code> are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>interval=</code><i>seconds</i></dt>
 <dd>Gives the interval in which the data identified by <i>Identifier</i> is being collected.</dd></dl>
 </dl>
@@ -59,8 +58,7 @@ description: "collectd-exec – Documentation of collectd's \"exec plugin\""
 <p> The <code>PUTNOTIF</code> if followed by a list of options which further describe the notification. The <code>message</code> option is special in that it will consume the rest of the line as its value. The <code>message</code>, <code>severity</code>, and <code>time</code> options are mandatory. </p>
 <p> Valid options are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>message=</code><i>Message</i> (<code>REQUIRED</code>)</dt>
 <dd>Sets the message of the notification. This is the message that will be made accessible to the user, so it should contain some useful information. As with all options: If the message includes spaces, it must be quoted with double quotes. This option is mandatory.</dd>
 <dt><code>severity=failure</code>|<code>warning</code>|<code>okay</code> (<code>REQUIRED</code>)</dt>
@@ -68,30 +66,25 @@ description: "collectd-exec – Documentation of collectd's \"exec plugin\""
 <dt><code>time=</code><i>Time</i> (<code>REQUIRED</code>)</dt>
 <dd>Sets the time of the notification. The time is given as &#8220;epoch&#8221;, i. e. as seconds since January 1st, 1970, 00:00:00. This option is mandatory.</dd>
 <dt><code>host=</code><i>Hostname</i></dt>
-<dd>
-</dd><dt><code>plugin=</code><i>Plugin</i></dt>
-<dd>
-</dd><dt><code>plugin_instance=</code><i>Plugin-Instance</i></dt>
-<dd>
-</dd><dt><code>type=</code><i>Type</i></dt>
-<dd>
-</dd><dt><code>type_instance=</code><i>Type-Instance</i></dt>
+<dt><code>plugin=</code><i>Plugin</i></dt>
+<dt><code>plugin_instance=</code><i>Plugin-Instance</i></dt>
+<dt><code>type=</code><i>Type</i></dt>
+<dt><code>type_instance=</code><i>Type-Instance</i></dt>
 <dd>These &#8220;associative&#8221; options establish a relation between this notification and collected performance data. This connection is purely informal, i. e. the daemon itself doesn&#8217;t do anything with this information. However, websites or GUIs may use this information to place notifications near the affected graph or table. All the options are optional, but <code>plugin_instance</code> without <code>plugin</code> or <code>type_instance</code> without <code>type</code> doesn&#8217;t make much sense and should be avoided.</dd>
 <dt><code>type:key=</code><i>value</i></dt>
 <dd>Sets user defined meta information. The <code>type</code> key is a single character defining the type of the meta information. </dd>
 <p> The current supported types are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>s</code> A string passed as-is.</dt>
-<dd></dd></dl>
-</dl>
-<dl>
-<dd></dd></dl>
 </dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
+</dl>
+</dl>
+<dl>
+</dl>
 </dl>
 <p> Please note that this is the same format as used in the <code>unixsock plugin</code>, see <i><a href="/docs/linux/man/5-collectd-unixsock/">collectd-unixsock</a></i>(5). </p>
 <p> When collectd exits it sends a <code>SIGTERM</code> to all still running child-processes upon which they have to quit.</p>
@@ -110,14 +103,10 @@ description: "collectd-exec – Documentation of collectd's \"exec plugin\""
 <dt><code>Time</code></dt>
 <dd>The time in epoch, i.e. as seconds since 1970-01-01 00:00:00 UTC. The value currently has millisecond precision (i.e. three decimal places), but scripts should accept arbitrary numbers of decimal places, including no decimal places.</dd>
 <dt><code>Host</code></dt>
-<dd>
-</dd><dt><code>Plugin</code></dt>
-<dd>
-</dd><dt><code>PluginInstance</code></dt>
-<dd>
-</dd><dt><code>Type</code></dt>
-<dd>
-</dd><dt><code>TypeInstance</code></dt>
+<dt><code>Plugin</code></dt>
+<dt><code>PluginInstance</code></dt>
+<dt><code>Type</code></dt>
+<dt><code>TypeInstance</code></dt>
 <dd>Identification of the performance data this notification is associated with. All of these fields are optional because notifications do not <code>need</code> to be associated with a certain value.</dd></dl>
 <h2>Environment</h2>
 <p>The following environment variables are set by the plugin before calling <i>exec</i>:</p>

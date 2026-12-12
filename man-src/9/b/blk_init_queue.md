@@ -13,8 +13,7 @@ description: "blk_init_queue – prepare a request queue for use with a block de
 <h2>Arguments</h2>
 <p><i>rfn</i></p>
 <dl>
-<dd>
-</dd><dd>The function to be called to process requests that have been placed on the queue.</dd></dl>
+<dd>The function to be called to process requests that have been placed on the queue.</dd></dl>
 <p> <i>lock</i></p>
 <dl>
 <dd>Request queue spin lock</dd></dl>

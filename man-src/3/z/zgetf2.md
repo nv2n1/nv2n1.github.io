@@ -26,7 +26,7 @@ description: "zgetf2.f –"
  diagonal elements (lower trapezoidal if m &gt; n), and U is upper
  triangular (upper trapezoidal if m &lt; n).
  This is the right-looking Level 2 BLAS version of the algorithm.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>M</i> </dd>
@@ -55,7 +55,7 @@ description: "zgetf2.f –"
  has been completed, but the factor U is exactly
  singular, and division by zero will occur if it is used
  to solve a system of equations.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -4,6 +4,7 @@ name: "stdmap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmap/"
+description: "std::map<Key,T,Compare,Allocator>::~map - std::map<Key,T,Compare,Allocator>::~map"
 ---
 
 std::map&lt;Key,T,Compare,Allocator&gt;::~map - std::map&lt;Key,T,Compare,Allocator&gt;::~map

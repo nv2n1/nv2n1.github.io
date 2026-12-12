@@ -25,8 +25,7 @@ description: "lndir – create a shadow directory of symbolic links to another d
 <dd> Normally <i>lndir</i> outputs the name of each subdirectory as it descends into it. The <code>-silent</code> option suppresses these status messages.</dd>
 <dt>-ignorelinks</dt>
 <dd> Causes the program to not treat symbolic links in <i>fromdir</i> specially. The link created in <i>todir</i> will point back to the corresponding (symbolic link) file in <i>fromdir</i>. If the link is to a directory, this is almost certainly the wrong thing.</dd>
-<dt>
-</dt><dd> This option exists mostly to emulate the behavior the C version of <i>lndir</i> had in X11R6. Its use is not recommended.</dd>
+<dd> This option exists mostly to emulate the behavior the C version of <i>lndir</i> had in X11R6. Its use is not recommended.</dd>
 <dt>-withrevinfo</dt>
 <dd> Causes any source control manager subdirectories (those named BitKeeper, CVS, CVS.adm, .git, .hg, RCS, SCCS, or .svn) to be treated as any other directory, rather than ignored.</dd></dl>
 <h2>DIAGNOSTICS</h2>

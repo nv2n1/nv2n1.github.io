@@ -5,6 +5,7 @@ name: "nvme-get-feature"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-get-feature/"
+description: "nvme-get-feature - Gets an NVMe feature, returns applicable results"
 ---
 
 nvme-get-feature - Gets an NVMe feature, returns applicable results 
@@ -37,20 +38,17 @@ nvme get - feature&lt;device&gt;[--namespace - id = &lt;nsid&gt; | -n&lt;nsid&gt
 
  -n &lt;nsid&gt;, --namespace-id=&lt;nsid&gt;
 <dl>
-<dt>
-</dt><dd> Retrieve the feature for the given nsid. This is optional and most features do not use this value.</dd></dl>
+<dd> Retrieve the feature for the given nsid. This is optional and most features do not use this value.</dd></dl>
  
 
  -f &lt;fid&gt;, --feature-id=&lt;fid&gt;
 <dl>
-<dt>
-</dt><dd> The feature id to send with the command. Value provided should be in hex.</dd></dl>
+<dd> The feature id to send with the command. Value provided should be in hex.</dd></dl>
  
 
  -s &lt;select&gt;, --sel=&lt;select&gt;
 <dl>
-<dt>
-</dt><dd> Select (SEL): This field specifies which value of the attributes to return in the provided data: <table BORDER> <tr VALIGN=top><td> Select </td><td> Description 
+<dd> Select (SEL): This field specifies which value of the attributes to return in the provided data: <table BORDER> <tr VALIGN=top><td> Select </td><td> Description 
 </td></tr> <tr VALIGN=top><td> 0 </td><td> Current 
 </td></tr> <tr VALIGN=top><td> 1 </td><td> Default 
 </td></tr> <tr VALIGN=top><td> 2 </td><td> Saved 
@@ -62,64 +60,53 @@ nvme get - feature&lt;device&gt;[--namespace - id = &lt;nsid&gt; | -n&lt;nsid&gt
 
  -l &lt;data-len&gt;, --data-len=&lt;data-len&gt;
 <dl>
-<dt>
-</dt><dd> The data length for the buffer returned for this feature. Most known features do not use this value. The exception is LBA Range Type</dd></dl>
+<dd> The data length for the buffer returned for this feature. Most known features do not use this value. The exception is LBA Range Type</dd></dl>
  
 
  --cdw11=&lt;cdw11&gt;
 <dl>
-<dt>
-</dt><dd> The value for command dword 11, if applicable. Only known feature using this is the interrupt vector configuration feature.</dd></dl>
+<dd> The value for command dword 11, if applicable. Only known feature using this is the interrupt vector configuration feature.</dd></dl>
  
 
  -b, --raw-binary
 <dl>
-<dt>
-</dt><dd> Print the raw feature buffer to stdout if the feature returns a structure.</dd></dl>
+<dd> Print the raw feature buffer to stdout if the feature returns a structure.</dd></dl>
 
 <h2>EXAMPLES</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Retrieves the feature for Number of Queues, or feature id 7: 
+<dd> &bull; Retrieves the feature for Number of Queues, or feature id 7: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme get-feature /dev/nvme0 -f 7
 </pre></dd></dl>
 </dl>
  
 
 <dl>
-<dt>
-</dt><dd> &bull; The following retrieves the feature for the LBA Range Type, which implicitly requires a buffer and will be printed to the screen in human readable format: 
+<dd> &bull; The following retrieves the feature for the LBA Range Type, which implicitly requires a buffer and will be printed to the screen in human readable format: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme get-feature /dev/nvme0 -f 3
 </pre></dd></dl>
 </dl>
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Retrieves the feature for the some vendor specific feature and specifically requesting a buffer be allocate for this feature, which will be displayed to the user in as a hex dump: 
+<dd> &bull; Retrieves the feature for the some vendor specific feature and specifically requesting a buffer be allocate for this feature, which will be displayed to the user in as a hex dump: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme get-feature /dev/nvme0 -f 0xc0 -l 512
 </pre></dd></dl>
 </dl>
  
 
 <dl>
-<dt>
-</dt><dd> &bull; The following retrieves the feature for the LBA Range Type, which implicitly requires a buffer and will be saved to a file in its raw format: 
+<dd> &bull; The following retrieves the feature for the LBA Range Type, which implicitly requires a buffer and will be saved to a file in its raw format: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme get-feature /dev/nvme0 -f 3 --raw-binary &gt; lba_range.raw
 </pre></dd></dl>
  

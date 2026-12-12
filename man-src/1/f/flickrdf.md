@@ -17,23 +17,23 @@ description: "flickrdf – call Flickr API"
 <h2>OPTIONS</h2>
 <p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options and exit.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Display the version of the program and exit.</dd>
 <dt><code>-d </code><i>DELAY</i>, &#8211;delay <i>DELAY</i></dt>
 <dd> Set delay between requests to <i>DELAY</i> milliseconds.</dd>
-<dt><code>-D, &#8211;debug</code></dt>
+<dt><code>-D, --debug</code></dt>
 <dd> Print lots of debugging output.</dd>
-<dt><code>-o, &#8211;output </code><i>FORMAT</i></dt>
+<dt><code>-o, --output </code><i>FORMAT</i></dt>
 <dd> Set output format to <i>FORMAT</i>. <i>FORMAT</i> is one of:<br/>
-<i>ntriples</i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>N-Triples&nbsp;<wbr>(default)<br/>
-<i>turtle</i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Turtle<br/>
-<i>rdfxml</i>-xmp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>RDF/XML&nbsp;<wbr>(XMP Profile)<br/>
-<i>rdfxml</i>-abbrev&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>RDF/XML&nbsp;<wbr>(Abbreviated)<br/>
-<i>rdfxml</i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>RDF/XML<br/>
-<i>rss-1.0</i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>RSS 1.0<br/>
-<i>dot</i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>GraphViz DOT format The exact list depends on the version of Raptor that flickcurl is linked against.</dd></dl>
+<i>ntriples</i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;N-Triples&nbsp;(default)<br/>
+<i>turtle</i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Turtle<br/>
+<i>rdfxml</i>-xmp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RDF/XML&nbsp;(XMP Profile)<br/>
+<i>rdfxml</i>-abbrev&nbsp;&nbsp;&nbsp;RDF/XML&nbsp;(Abbreviated)<br/>
+<i>rdfxml</i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RDF/XML<br/>
+<i>rss-1.0</i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RSS 1.0<br/>
+<i>dot</i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GraphViz DOT format The exact list depends on the version of Raptor that flickcurl is linked against.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-flickcurl/">flickcurl</a>(1),</code><a href="/docs/linux/man/3-libraptor/">libraptor</a>(3). </p>
 <h2>AUTHOR</h2>

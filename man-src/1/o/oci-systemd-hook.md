@@ -5,6 +5,7 @@ name: "oci-systemd-hook"
 section: "1"
 letter: "o"
 url: "/docs/linux/man/1-oci-systemd-hook/"
+description: "oci-systemd-hook prestart [container.json] oci-systemd-hook poststop"
 ---
 
 oci-systemd-hook prestart [container.json] 

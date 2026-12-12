@@ -20,7 +20,7 @@ description: "gnutls_pkcs11_type_get_name – API function"
 <p> This function will return a human readable description of the PKCS11 object type <i>obj</i> . It will return &quot;Unknown&quot; for unknown types.</p>
 <h2>RETURNS</h2>
 <p> human readable string labeling the PKCS11 object type<br/>
-&nbsp;<wbr><i>type</i>&nbsp;<wbr>.</p>
+&nbsp;<i>type</i>&nbsp;.</p>
 <h2>SINCE</h2>
 <p> 2.12.0</p>
 <h2>REPORTING BUGS</h2>

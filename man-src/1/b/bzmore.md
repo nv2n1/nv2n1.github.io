@@ -68,6 +68,6 @@ description: "bzmore, bzless – file perusal filter for crt viewing of bzip2 co
 <p> The terminal is set to <i>noecho</i> mode by this program so that the output can be continuous. What you type will thus not show on your terminal, except for the / and ! commands. </p>
 <p> If the standard output is not a teletype, then <i>bzmore</i> acts just like <i>bzcat,</i> except that a header is printed before each file.</p>
 <h2>FILES</h2>
-<p> /etc/termcap<tt>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Terminal data base</p>
+<p> /etc/termcap<tt>&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Terminal data base</p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-more/">more</a>(1), <a href="/docs/linux/man/1-less/">less</a>(1), <a href="/docs/linux/man/1-bzip2/">bzip2</a>(1), <a href="/docs/linux/man/1-bzdiff/">bzdiff</a>(1), <a href="/docs/linux/man/1-bzgrep/">bzgrep</a>(1) </p>

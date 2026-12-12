@@ -10,12 +10,11 @@ description: "skb_partial_csum_set – set up and verify partial csum values for
 <p>skb_partial_csum_set &#8211; set up and verify partial csum values for packet</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool skb_partial_csum_set(struct sk_buff&nbsp;<wbr>*&nbsp;<wbr></code><i>skb</i><code>, u16&nbsp;<wbr></code><i>start</i><code>, u16&nbsp;<wbr></code><i>off</i><code>);</code></dt></dl>
+<dt> <code>bool skb_partial_csum_set(struct sk_buff&nbsp;*&nbsp;</code><i>skb</i><code>, u16&nbsp;</code><i>start</i><code>, u16&nbsp;</code><i>off</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>skb</i></p>
 <dl>
-<dd>
-</dd><dd>the skb to set</dd></dl>
+<dd>the skb to set</dd></dl>
 <p> <i>start</i></p>
 <dl>
 <dd>the number of bytes after skb-&gt;data to start checksumming.</dd></dl>

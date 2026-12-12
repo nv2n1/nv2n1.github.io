@@ -15,11 +15,11 @@ description: "scsi_stop – stop (spin down) one or more SCSI disks"
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>print out the usage message then exit.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase level or verbosity.</dd>
-<dt><code>-w</code>, <code>&#8211;wait</code></dt>
+<dt><code>-w</code>, <code>--wait</code></dt>
 <dd>wait for the spin down (stop) on each given <i>DEVICE</i> to complete. The default action is to do each stop in immediate mode.</dd></dl>
 <h2>Notes</h2>
 <p>The sg_start utility calls the SCSI START STOP UNIT command and can either start (spin up) or stop (spin down) a SCSI disk depending on the given command line options.</p>

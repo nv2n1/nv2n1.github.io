@@ -4,6 +4,7 @@ name: "stdany_cast"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdany_cast/"
+description: "std::any_cast - std::any_cast"
 ---
 
 std::any_cast - std::any_cast
@@ -85,8 +86,8 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;12 
-&nbsp;<wbr>&nbsp;bad any_cast 
-&nbsp;<wbr>&nbsp;a is int: 12 
-&nbsp;<wbr>&nbsp;a: hollo 
-&nbsp;<wbr>&nbsp;a: b: hollo
+&nbsp;&nbsp;12 
+&nbsp;&nbsp;bad any_cast 
+&nbsp;&nbsp;a is int: 12 
+&nbsp;&nbsp;a: hollo 
+&nbsp;&nbsp;a: b: hollo

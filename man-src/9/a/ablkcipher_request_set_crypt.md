@@ -13,8 +13,7 @@ description: "ablkcipher_request_set_crypt – set data buffers"
 <h2>Arguments</h2>
 <p><i>req</i></p>
 <dl>
-<dd>
-</dd><dd>request handle</dd></dl>
+<dd>request handle</dd></dl>
 <p> <i>src</i></p>
 <dl>
 <dd>source scatter / gather list</dd></dl>

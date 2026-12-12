@@ -425,8 +425,7 @@ printf '\33]2;%s' &quot;new window title&quot;</code></pre>
 <dt>&#8211; Make sure your locale or imLocale matches a locale supported by your XIM.</dt>
 <dd>For example, <code>kinput2</code> does not support UTF-8 locales, you should use <tt>&quot;ja_JP.EUC-JP&quot;</tt> or equivalent.</dd>
 <dt>&#8211; Make sure your XIM server is actually running.</dt>
-<dd>
-</dd><dt>&#8211; Make sure the &quot;XMODIFIERS&quot; environment variable is set correctly when <i>starting</i> rxvt-unicode.</dt>
+<dt>&#8211; Make sure the &quot;XMODIFIERS&quot; environment variable is set correctly when <i>starting</i> rxvt-unicode.</dt>
 <dd>When you want to use e.g. <code>kinput2</code>, it must be set to <tt>&quot;@im=kinput2&quot;</tt>. For <code>scim</code>, use <tt>&quot;@im=SCIM&quot;</tt>. You can see what input method servers are running with this command: </dd>
 <pre> xprop -root XIM_SERVERS</pre>
 </dl>
@@ -741,8 +740,7 @@ printf '\33]2;%s' &quot;new window title&quot;</code></pre>
 <dt><code>&quot;ESC [ Pm l&quot;</code></dt>
 <dd>Reset Mode (RM)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>&quot;Ps = 4&quot;</code></dt>
 <dd>
 <table>
@@ -774,7 +772,7 @@ printf '\33]2;%s' &quot;new window title&quot;</code></pre>
 </dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>&quot;ESC [ Pm m&quot;</code></dt>
 <dd>Character Attributes (SGR) </dd>
 <table>
@@ -1082,8 +1080,7 @@ printf '\33]2;%s' &quot;new window title&quot;</code></pre>
 <dt><code>&quot;ESC [ ? Pm t&quot;</code></dt>
 <dd>Toggle DEC Private Mode Values (rxvt extension). <i>where</i></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>&quot;Pm = 1&quot;</code> (DECCKM)</dt>
 <dd>
 <table>
@@ -1311,8 +1308,7 @@ printf '\33]2;%s' &quot;new window title&quot;</code></pre>
 </tr>
 </table>
 </dd><dt><code>&quot;Pm = 46&quot;</code> <i>unimplemented</i></dt>
-<dd>
-</dd><dt><code>&quot;Pm = 47&quot;</code></dt>
+<dt><code>&quot;Pm = 47&quot;</code></dt>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1566,7 +1562,7 @@ printf '\33]2;%s' &quot;new window title&quot;</code></pre>
 </dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>XTerm Operating System Commands</h3>
 <dl>
@@ -1745,7 +1741,7 @@ printf '\33]2;%s' &quot;new window title&quot;</code></pre>
 <dd>report mouse position</dd></dl>
 <p> The lower 2 bits of &quot;&lt;b&gt;&quot; indicate the button:</p>
 <dl>
-<dt>Button = <code>&quot;(&lt;b&gt; &#8211; SPACE) &amp; 3&quot;</code></dt>
+<dt>Button = <code>&quot;(&lt;b&gt; -- SPACE) &amp; 3&quot;</code></dt>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1772,7 +1768,7 @@ printf '\33]2;%s' &quot;new window title&quot;</code></pre>
 </dd></dl>
 <p> The upper bits of &quot;&lt;b&gt;&quot; indicate the modifiers when the button was pressed and are added together (X11 mouse report only):</p>
 <dl>
-<dt>State = <code>&quot;(&lt;b&gt; &#8211; SPACE) &amp; ~3&quot;</code></dt>
+<dt>State = <code>&quot;(&lt;b&gt; -- SPACE) &amp; ~3&quot;</code></dt>
 <dd>
 <table>
 <tr VALIGN=top>

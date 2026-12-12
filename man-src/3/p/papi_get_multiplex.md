@@ -14,11 +14,11 @@ description: "PAPI_get_multiplex –"
 <p><code>C Interface:</code></p>
 <dl COMPACT>
 <dd>#include &lt;<code>papi.h</code>&gt; </dd>
-<p>&nbsp;<wbr>int&nbsp;<wbr><code>PAPI_get_multiplex(&nbsp;<wbr>int&nbsp;<wbr>&nbsp;<wbr>EventSet&nbsp;<wbr>)</code>;</dl>
+<p>&nbsp;int&nbsp;<code>PAPI_get_multiplex(&nbsp;int&nbsp;&nbsp;EventSet&nbsp;)</code>;</dl>
 <p> <code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include fpapi.h </dd>
-<p>&nbsp;<wbr><code>PAPIF_get_multiplex(&nbsp;<wbr>C_INT&nbsp;<wbr>&nbsp;<wbr>EventSet,&nbsp;<wbr>&nbsp;<wbr>C_INT&nbsp;<wbr>&nbsp;<wbr>check&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_get_multiplex(&nbsp;C_INT&nbsp;&nbsp;EventSet,&nbsp;&nbsp;C_INT&nbsp;&nbsp;check&nbsp;)</code></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>EventSet</i> an integer handle for a PAPI event set as created by <code>PAPI_create_eventset</code></dd></dl>
@@ -56,7 +56,7 @@ description: "PAPI_get_multiplex –"
 * printf(&quot;This event set already has multiplexing enabled);
 * else if (ret != PAPI_OK) handle_error(ret);
 * </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_multiplex_init</code> </dd>

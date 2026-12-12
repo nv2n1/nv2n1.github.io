@@ -10,7 +10,7 @@ description: "genrandom – generate a file containing random data"
 <p>genrandom &#8211; generate a file containing random data</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>genrandom</code> [<code>-n&nbsp;<wbr></code><i>number</i>] {<i>size</i>} {<i>filename</i>}</dt></dl>
+<dt> <code>genrandom</code> [<code>-n&nbsp;</code><i>number</i>] {<i>size</i>} {<i>filename</i>}</dt></dl>
 <h2>Description</h2>
 <p><code>genrandom</code></p>
 <dd>generates a file or a set of files containing a specified quantity of pseudo-random data, which can be used as a source of entropy for other commands on systems with no random device.</dd>

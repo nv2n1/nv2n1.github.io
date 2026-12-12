@@ -10,7 +10,7 @@ description: "slrn – An easy to use NNTP / spool based newsreader."
 
 <p> slrn &#8211; An easy to use NNTP / spool based newsreader. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>slrn</code> [-aCdknmw] [-C-] [-D<i>name</i>] [-f&nbsp;<wbr><i>newsrc-file</i>] [-i&nbsp;<wbr><i>config-file</i>] [-k0] [&#8211;create] [&#8211;debug&nbsp;<wbr><i>file</i>] [&#8211;help] [&#8211;inews] [&#8211;kill-log <i>file</i>] [&#8211;nntp [-h&nbsp;<wbr><i>server</i>] [-p&nbsp;<wbr><i>port</i>]] [&#8211;show-config] [&#8211;spool] [&#8211;version]</p>
+<p> <code>slrn</code> [-aCdknmw] [-C-] [-D<i>name</i>] [-f&nbsp;<i>newsrc-file</i>] [-i&nbsp;<i>config-file</i>] [-k0] [&#8211;create] [&#8211;debug&nbsp;<i>file</i>] [&#8211;help] [&#8211;inews] [&#8211;kill-log <i>file</i>] [&#8211;nntp [-h&nbsp;<i>server</i>] [-p&nbsp;<i>port</i>]] [&#8211;show-config] [&#8211;spool] [&#8211;version]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>slrn</i> is an easy to use but powerful NNTP / spool based newsreader. </p>
 <p> It is highly customizable, supports scoring, free key bindings and can be extended using the embedded S-Lang interpreter. </p>

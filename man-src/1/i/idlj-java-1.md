@@ -16,7 +16,7 @@ description: "idlj – The IDL-to-Java Compiler"
 </pre>
 <p> where <i>idl-file</i> is the name of a file containing Interface Definition Language (IDL) definitions. <i>Options</i> may appear in any order, but must precede the <i>idl-file</i>. </p>
 <h2>Description</h2>
-<p> The IDL-to-Java Compiler generates the Java bindings for a given IDL file.&nbsp;<wbr> For binding details, see the <i>OMG IDL to Java Language Language Mapping Specification</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/idl/mapping/jidlMapping.html.">http://docs.oracle.com/javase/7/docs/technotes/guides/idl/mapping/jidlMapping.html.</a> Some previous releases of the IDL-to-Java compiler were named <i>idltojava</i>. </p>
+<p> The IDL-to-Java Compiler generates the Java bindings for a given IDL file.&nbsp; For binding details, see the <i>OMG IDL to Java Language Language Mapping Specification</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/idl/mapping/jidlMapping.html.">http://docs.oracle.com/javase/7/docs/technotes/guides/idl/mapping/jidlMapping.html.</a> Some previous releases of the IDL-to-Java compiler were named <i>idltojava</i>. </p>
 <h3>Emitting Client and Server Bindings</h3>
 <p> To generate Java bindings for an IDL file named My.idl: </p>
 <pre>
@@ -280,4 +280,4 @@ foo.baz.bar  =&gt; buzz.fizz.bar</code>
 <dt>o</dt>
 <dd> No import generated for global identifiers. If you invoke on an unexported local impl, you do get an exception, but it seems to be due to a <i>NullPointerException</i> in the <i>ServerDelegate</i> DSI code.</dd></dl>
 </dl>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

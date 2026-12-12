@@ -4,6 +4,7 @@ name: "nginx-upgrade"
 section: "8"
 letter: "n"
 url: "/docs/linux/man/8-nginx-upgrade/"
+description: "nginx-upgrade - tool to upgrade nginx without any downtime"
 ---
 
 nginx-upgrade - tool to upgrade nginx without any downtime

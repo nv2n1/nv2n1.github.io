@@ -29,6 +29,5 @@ description: "gnutls_session_get_server_random – get the session's server rand
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>gnutls</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>gnutls</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info gnutls</code></dd></dl>
+<dd> <code>info gnutls</code></dd></dl>
 <p> should give you access to the complete manual. </p>

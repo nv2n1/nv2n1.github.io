@@ -42,7 +42,7 @@ description: "sbdsqr.f –"
  B. Parlett and V. Fernando, Technical Report CPAM-554, Mathematics
  Department, University of California at Berkeley, July 1992
  for a detailed description of the algorithm.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -118,7 +118,7 @@ description: "sbdsqr.f –"
  elements of a bidiagonal matrix which is orthogonally
  similar to the input matrix B; if INFO = i, i
  elements of E have not converged to zero.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl>
 <dd>
@@ -141,7 +141,7 @@ description: "sbdsqr.f –"
  algorithm through its inner loop. The algorithms stops
  (and so fails to converge) if the number of passes
  through the inner loop exceeds MAXITR*N**2.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

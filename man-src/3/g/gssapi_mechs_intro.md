@@ -5,6 +5,7 @@ name: "gssapi_mechs_intro"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gssapi_mechs_intro/"
+description: "gssapi_mechs_intro - GSS-API mechanisms"
 ---
 
 gssapi_mechs_intro - GSS-API mechanisms

@@ -4,6 +4,7 @@ name: "ncl_cpfy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpfy/"
+description: "CPFY - Converts from plotter address unit coordinates to fractional coordinates."
 ---
 
 CPFY - Converts from plotter address unit coordinates to fractional coordinates.

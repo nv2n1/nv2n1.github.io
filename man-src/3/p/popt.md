@@ -77,7 +77,7 @@ description: "popt – Parse command line options"
 </td>
 <td><i></i>
 </td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 <td>
 </td>
@@ -92,21 +92,21 @@ description: "popt – Parse command line options"
 </td>
 <td><hr />
 </td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
-</td>
-<td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 <td>
 </td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>
+</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 <td><i></i>
 </td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
@@ -119,15 +119,15 @@ description: "popt – Parse command line options"
 </td>
 <td><i></i>
 </td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 <td>
 </td>
 <td><i></i>
 </td>
-<td><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>
+<td><code>&nbsp;&nbsp;&nbsp;&nbsp;</code>
 </td>
 <td>
 </td>
@@ -146,25 +146,25 @@ description: "popt – Parse command line options"
 </td>
 <td><i><hr />
 </i></td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 <td>
 </td>
-<td><i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></i>
+<td><i>&nbsp;&nbsp;&nbsp;&nbsp;</i>
 </td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
-</td>
-<td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 <td>
 </td>
 <td>
 </td>
-<td><i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></i>
+<td>
+</td>
+<td><i>&nbsp;&nbsp;&nbsp;&nbsp;</i>
 </td>
 <td><i></i>
 </td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
@@ -177,15 +177,15 @@ description: "popt – Parse command line options"
 </td>
 <td>
 </td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 <td>
 </td>
 <td>
 </td>
-<td><i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></i>
+<td><i>&nbsp;&nbsp;&nbsp;&nbsp;</i>
 </td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 <td><i></i>
 </td>
@@ -193,7 +193,7 @@ description: "popt – Parse command line options"
 </td>
 <td>
 </td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
@@ -208,7 +208,7 @@ description: "popt – Parse command line options"
 </td>
 <td><i></i>
 </td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 <td>
 </td>
@@ -218,13 +218,13 @@ description: "popt – Parse command line options"
 </td>
 <td>
 </td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 <td>
 </td>
 <td><i></i>
 </td>
-<td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
@@ -239,7 +239,7 @@ description: "popt – Parse command line options"
 </td>
 <td>
 </td>
-<td><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>
+<td><code>&nbsp;&nbsp;&nbsp;&nbsp;</code>
 </td>
 <td>
 </td>
@@ -247,7 +247,7 @@ description: "popt – Parse command line options"
 </td>
 <td>
 </td>
-<td><i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></i>
+<td><i>&nbsp;&nbsp;&nbsp;&nbsp;</i>
 </td>
 <td><code></code>
 </td>
@@ -272,7 +272,7 @@ description: "popt – Parse command line options"
 </td>
 <td>
 </td>
-<td><i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></i>
+<td><i>&nbsp;&nbsp;&nbsp;&nbsp;</i>
 </td>
 <td>
 </td>

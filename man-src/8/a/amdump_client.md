@@ -10,7 +10,7 @@ description: "amdump_client – back up all disks in an Amanda configuration"
 <p>amdump_client &#8211; back up all disks in an Amanda configuration</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amdump_client</code> [<code>-o</code>&nbsp;<wbr><i>configoption</i>&#8230;] [<code>&#8211;config</code>&nbsp;<wbr><i>config</i>] <i>CMD</i> [<i>diskname</i>&#8230;]</dt></dl>
+<dt> <code>amdump_client</code> [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] [<code>--config</code>&nbsp;<i>config</i>] <i>CMD</i> [<i>diskname</i>&#8230;]</dt></dl>
 <h2>Description</h2>
 <p><code>Amdump_client</code></p>
 <dd>initiate backup on the client. There are three commands (CMD): </dd>

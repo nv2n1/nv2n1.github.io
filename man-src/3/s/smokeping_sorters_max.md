@@ -4,6 +4,7 @@ name: "smokeping_sorters_max"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_sorters_max/"
+description: "Smokeping::sorters::Max - Order the target charts by Max RTT"
 ---
 
 Smokeping::sorters::Max - Order the target charts by Max RTT 

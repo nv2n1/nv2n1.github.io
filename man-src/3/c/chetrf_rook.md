@@ -18,8 +18,7 @@ description: "chetrf_rook.f –"
 <p> <code>CHETRF_ROOK</code> computes the factorization of a complex Hermitian indefinite matrix using the bounded Bunch-Kaufman (&#8216;rook&#8217;) diagonal pivoting method (blocked algorithm, calling Level 3 BLAS). </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CHETRF_ROOK computes the factorization of a comlex Hermitian matrix A
  using the bounded Bunch-Kaufman (&quot;rook&quot;) diagonal pivoting method.
@@ -30,11 +29,10 @@ description: "chetrf_rook.f –"
  1-by-1 and 2-by-2 diagonal blocks.
  This is the blocked version of the algorithm, calling Level 3 BLAS.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>UPLO</i> </dd>
+<dd> <i>UPLO</i> </dd>
 <pre>
           UPLO is CHARACTER*1
           = 'U':  Upper triangle of A is stored;
@@ -109,22 +107,19 @@ description: "chetrf_rook.f –"
                 exactly singular, and division by zero will occur if it
                 is used to solve a system of equations.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2013</dd></dl>
+<dd> November 2013</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   If UPLO = 'U', then A = U*D*U**T, where
      U = H(n)*H(n)* ... *P(k)U(k)* ...,
@@ -155,11 +150,10 @@ description: "chetrf_rook.f –"
   If s = 2, the lower triangle of D(k) overwrites A(k,k), A(k+1,k),
   and A(k+1,k+1), and v overwrites A(k+2:n,k:k+1).
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   November 2013,  Igor Kozachenko,
                   Computer Science Division,
@@ -168,7 +162,7 @@ description: "chetrf_rook.f –"
                   School of Mathematics,
                   University of Manchester
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 213 of file chetrf_rook.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

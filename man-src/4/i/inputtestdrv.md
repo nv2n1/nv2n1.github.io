@@ -13,7 +13,7 @@ description: "inputtest – An X.Org input driver for testing"
 <code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
 <code> Driver &#34;inputtest&#34;</code>
 <code> Option &#34;SocketPath&#34; &#34;</code><i>path</i><code>&#34;</code>
-&nbsp;<wbr>&nbsp;...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>inputtest</code> is an Xorg input driver that passes events received over a socket on to the server as input events. It supports the full set of the xf86 driver APIs exposed by Xorg. The primary use cases of this input driver are various integration tests that need to interface with the input subsystem. </p>

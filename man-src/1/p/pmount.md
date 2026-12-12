@@ -12,8 +12,8 @@ description: "pmount – mount arbitrary hotpluggable devices as normal user"
 <h2>SYNOPSIS</h2>
 <p> <code>pmount</code> [ <i>options</i> ] <i>device</i> </p>
 <p> <code>pmount</code> [ <i>options</i> ] <i>device label</i> </p>
-<p> <code>pmount &#8211;lock</code> [ <i>options</i> ] <i>device pid</i> </p>
-<p> <code>pmount &#8211;unlock</code> [ <i>options</i> ] <i>device pid</i> </p>
+<p> <code>pmount --lock</code> [ <i>options</i> ] <i>device pid</i> </p>
+<p> <code>pmount --unlock</code> [ <i>options</i> ] <i>device pid</i> </p>
 <p> <code>pmount</code> </p>
 <h2>DESCRIPTION</h2>
 <p> pmount (&quot;policy mount&quot;) is a wrapper around the standard mount program which permits normal users to mount removable devices without a matching /etc/fstab entry. </p>
@@ -22,7 +22,7 @@ description: "pmount – mount arbitrary hotpluggable devices as normal user"
 <p> <code>pmount</code> <i>device </i> [ <i>label</i> ] </p>
 <p> This will mount <i>device</i> to a directory below /media if policy is met (see below). If <i>label</i> is given, the mount point will be /media/label, otherwise it will be /media/device. </p>
 <p> The device will be mounted with the following flags: async,atime,nodev,noexec,noauto,nosuid,user,rw </p>
-<p> Some applications like CD burners modify a raw device which must not be mounted while the burning process is in progress. To prevent automatic mounting, pmount offers a locking mechanism: <code>pmount &#8211;lock </code> <i>device pid</i> will prevent the pmounting of <i>device</i> until it is unlocked again using <code>pmount &#8211;unlock </code> <i>device pid</i>. The process id <i>pid</i> assigns the lock to a particular process; this allows to lock a device by several processes. </p>
+<p> Some applications like CD burners modify a raw device which must not be mounted while the burning process is in progress. To prevent automatic mounting, pmount offers a locking mechanism: <code>pmount --lock </code> <i>device pid</i> will prevent the pmounting of <i>device</i> until it is unlocked again using <code>pmount --unlock </code> <i>device pid</i>. The process id <i>pid</i> assigns the lock to a particular process; this allows to lock a device by several processes. </p>
 <p> During mount, the list of locks is cleaned, i. e. all locks whose associated process does not exist any more are removed. This prevents forgotten indefinite locks from crashed programs. </p>
 <p> Running <code>pmount</code> without arguments prints the list of mounted removable devices, a bit in the fashion of <code>mount </code> (1). </p>
 <p> Please note that you can use labels and uuids as described in <code>fstab</code> (5) for devices present in <i>/etc/fstab</i>. In this case, the device name need to match exactly the corresponding entry in <i>/etc/fstab</i>, including the <i>LABEL=</i> or <i>UUID=</i> part. </p>
@@ -44,33 +44,32 @@ description: "pmount – mount arbitrary hotpluggable devices as normal user"
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-r, &#8211;read-only</code></dt>
+<dt><code>-r, --read-only</code></dt>
 <dd> Force the device to be mounted read only. If neither -r nor -w is specified, the kernel will choose an appropriate default. </dd>
-<dt><code>-w, &#8211;read-write</code></dt>
+<dt><code>-w, --read-write</code></dt>
 <dd> Force the device to be mounted read/write. If neither -r nor -w is specified, the kernel will choose an appropriate default. </dd>
-<dt><code>-s, &#8211;sync</code></dt>
+<dt><code>-s, --sync</code></dt>
 <dd> Mount the device with the <code>sync</code> option, i. e. without write caching. Default is <code>async</code> (write-back). With this option, write operations are much slower and due to the massive increase of updates of inode/FAT structures, flash devices may suffer heavily if you write large files. This option is intended to make it safe to just rip out USB drives without proper unmounting. </dd>
-<dt><code>-A, &#8211;noatime</code></dt>
+<dt><code>-A, --noatime</code></dt>
 <dd> Mount the device with the <code>noatime</code> option. Default is <code>atime</code>. </dd>
-<dt><code>-e, &#8211;exec</code></dt>
+<dt><code>-e, --exec</code></dt>
 <dd> Mount the device with the <code>exec</code> option. Default is <code>noexec</code>. </dd>
-<dt><code>-t </code><i>filesystem</i>, <code>&#8211;type </code><i>filesystem</i></dt>
+<dt><code>-t </code><i>filesystem</i>, <code>--type </code><i>filesystem</i></dt>
 <dd> Mount as specified file system type. The file system type is automatically determined if this option is not given. See at the bottom for a list of currently supported filesystems. </dd>
-<dt><code>-c </code><i>charset</i>, <code>&#8211;charset </code><i>charset</i></dt>
+<dt><code>-c </code><i>charset</i>, <code>--charset </code><i>charset</i></dt>
 <dd> Use given I/O character set (default: <code>utf8 </code> if called in an UTF-8 locale, otherwise mount default). This corresponds with the mount option <code>iocharset</code> (or <code>nls</code> for NTFS). This option is ignored for file systems that do not support setting the character set (see <code>mount</code> (8) for details). <code>Important note:</code> <code>pmount</code> will now mount VFAT filesystems with <i>iocharset=iso8859-1</i> as <i>iocharset=utf8</i> currently makes the filesystem case-sensitive (which is pretty bad&#8230;). </dd>
-<dt><code>-u </code><i>umask</i>, <code>&#8211;umask </code><i>umask</i></dt>
+<dt><code>-u </code><i>umask</i>, <code>--umask </code><i>umask</i></dt>
 <dd> Use specified umask instead of the default one. For UDF, the default is &#8216;000&#8217;, for VFAT and NTFS the default is &#8216;077&#8217;. This value is ignored for file systems which do not support setting an umask. Note that you can use a value of 077 to forbid anyone else to read/write the files, 027 to allow your group to read the files and 022 to allow anyone to read the files (but only you can write). </dd>
-<dt><code>&#8211;dmask </code><i>dmask</i></dt>
-<dd>
-</dd><dt><code>&#8211;fmask </code><i>fmask</i></dt>
+<dt><code>--dmask </code><i>dmask</i></dt>
+<dt><code>--fmask </code><i>fmask</i></dt>
 <dd> Some filesystems (essentially VFAT and HFS) supports separate <i>umasks</i> (see the <i>-u</i> option just above) for directories and files, to avoid the annoying effect of having all files executable. For these filesystems, you can specify separately the masks using these options. By default, <i>fmask</i> is <i>umask</i> without all executable permissions and <i>dmask</i> is <i>umask</i>. Most of the times, these settings should just do what you want, so there should be seldom any need for using directly the <i>&#8211;fmask</i> and <i>&#8211;dmask</i> options. </dd>
-<dt><code>-p</code><i>&nbsp;<wbr>file</i><code>&nbsp;<wbr>&#8211;passphrase</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-p</code><i>&nbsp;file</i><code>&nbsp;--passphrase</code><i>&nbsp;file</i></dt>
 <dd> If the device is encrypted (dm-crypt with LUKS metadata), read the passphrase from specified <i>file</i> instead of prompting at the terminal. </dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print a help message and exit successfully. </dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> Enable verbose debug messages. </dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Print the current version number and exit successfully. </dd>
 </dl>
 <h2>FILES</h2>

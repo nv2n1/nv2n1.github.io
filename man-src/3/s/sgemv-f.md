@@ -21,7 +21,7 @@ description: "sgemv.f –"
  y := alpha*A*x + beta*y, or y := alpha*A**T*x + beta*y,
  where alpha and beta are scalars, x and y are vectors and A is an
  m by n matrix.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>TRANS</i> </dd>
@@ -78,7 +78,7 @@ description: "sgemv.f –"
 <pre> INCY is INTEGER
  On entry, INCY specifies the increment for the elements of
  Y. INCY must not be zero.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -98,7 +98,7 @@ description: "sgemv.f –"
  Jeremy Du Croz, Nag Central Office.
  Sven Hammarling, Nag Central Office.
  Richard Hanson, Sandia National Labs.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 157 of file sgemv.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

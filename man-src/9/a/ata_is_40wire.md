@@ -13,8 +13,7 @@ description: "ata_is_40wire – check drive side detection"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device</dd></dl>
+<dd>device</dd></dl>
 <h2>Description</h2>
 <p>Perform drive side detection decoding, allowing for device vendors who can&#8217;t follow the documentation.</p>
 <h2>Author</h2>

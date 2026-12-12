@@ -4,6 +4,7 @@ name: "ncl_csseti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_csseti/"
+description: "CSSETI - Sets the value of an internal parameter of type INTEGER."
 ---
 
 CSSETI - Sets the value of an internal parameter of type INTEGER. 

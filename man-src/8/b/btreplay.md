@@ -14,26 +14,26 @@ description: "btreplay – recreate IO loads recorded by blktrace"
 <p>The <i>btrecord</i> and <i>btreplay</i> tools provide the ability to record and replay IOs captured by the <i>blktrace</i> utility. Attempts are made to maintain ordering, CPU mappings and time-separation of IOs. The <i>blktrace</i> utility provides the ability to collect detailed traces from the kernel for each IO processed by the block IO layer. The traces provide a complete timeline for each IO processed, including detailed information concerning when an IO was first received by the block IO layer &#8212; indicating the device, CPU number, time stamp, IO direction, sector number and IO size (number of sectors). Using this information, one is able to <code>replay</code> the IO again on the same machine or another set up entirely. The basic operating work-flow to replay IOs would be something like:</p>
 <dl>
 <dt>&#8211;</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>Run&nbsp;<wbr><i>blktrace</i>&nbsp;<wbr>to collect traces. Here you specify the<br/>
-&nbsp;<wbr>&nbsp;<wbr>device or devices that you wish to trace and later replay IOs upon. Note:<br/>
-&nbsp;<wbr>&nbsp;<wbr>the only traces you are interested in are&nbsp;<wbr><code>QUEUE</code>&nbsp;<wbr>requests &#8212;<br/>
-&nbsp;<wbr>&nbsp;<wbr>thus, to save system resources&nbsp;<wbr>(including storage for traces), one could<br/>
-&nbsp;<wbr>&nbsp;<wbr>specify the&nbsp;<wbr><i>-a queue</i>&nbsp;<wbr>command line option to&nbsp;<wbr><i>blktrace</i>.</dd>
+<dd>&nbsp;&nbsp;Run&nbsp;<i>blktrace</i>&nbsp;to collect traces. Here you specify the<br/>
+&nbsp;&nbsp;device or devices that you wish to trace and later replay IOs upon. Note:<br/>
+&nbsp;&nbsp;the only traces you are interested in are&nbsp;<code>QUEUE</code>&nbsp;requests &#8212;<br/>
+&nbsp;&nbsp;thus, to save system resources&nbsp;(including storage for traces), one could<br/>
+&nbsp;&nbsp;specify the&nbsp;<i>-a queue</i>&nbsp;command line option to&nbsp;<i>blktrace</i>.</dd>
 <dt>&#8211;</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>While&nbsp;<wbr><i>blktrace</i>&nbsp;<wbr>is running, you run the workload that you<br/>
-&nbsp;<wbr>&nbsp;<wbr>are interested in.&nbsp;<wbr></dd>
+<dd>&nbsp;&nbsp;While&nbsp;<i>blktrace</i>&nbsp;is running, you run the workload that you<br/>
+&nbsp;&nbsp;are interested in.&nbsp;</dd>
 <dt>&#8211;</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>When the work load has completed, you stop the&nbsp;<wbr><i>blktrace</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>utility&nbsp;<wbr>(thus saving all traces over the complete workload).&nbsp;<wbr></dd>
+<dd>&nbsp;&nbsp;When the work load has completed, you stop the&nbsp;<i>blktrace</i><br/>
+&nbsp;&nbsp;utility&nbsp;(thus saving all traces over the complete workload).&nbsp;</dd>
 <dt>&#8211;</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>You extract the pertinent IO information from the traces saved by<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>blktrace</i>&nbsp;<wbr>using the&nbsp;<wbr><i>btrecord</i>&nbsp;<wbr>utility. This will parse<br/>
-&nbsp;<wbr>&nbsp;<wbr>each trace file created by&nbsp;<wbr><i>blktrace</i>, and crafty IO descriptions<br/>
-&nbsp;<wbr>&nbsp;<wbr>to be used in the next phase of the workload processing.</dd>
+<dd>&nbsp;&nbsp;You extract the pertinent IO information from the traces saved by<br/>
+&nbsp;&nbsp;<i>blktrace</i>&nbsp;using the&nbsp;<i>btrecord</i>&nbsp;utility. This will parse<br/>
+&nbsp;&nbsp;each trace file created by&nbsp;<i>blktrace</i>, and crafty IO descriptions<br/>
+&nbsp;&nbsp;to be used in the next phase of the workload processing.</dd>
 <dt>&#8211;</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>Once&nbsp;<wbr><i>btrecord</i>&nbsp;<wbr>has successfully created a series of data<br/>
-&nbsp;<wbr>&nbsp;<wbr>files to be processed, you can run the&nbsp;<wbr><i>btreplay</i>&nbsp;<wbr>utility which<br/>
-&nbsp;<wbr>&nbsp;<wbr>attempts to generate the same IOs seen during the sample workload phase. </dd>
+<dd>&nbsp;&nbsp;Once&nbsp;<i>btrecord</i>&nbsp;has successfully created a series of data<br/>
+&nbsp;&nbsp;files to be processed, you can run the&nbsp;<i>btreplay</i>&nbsp;utility which<br/>
+&nbsp;&nbsp;attempts to generate the same IOs seen during the sample workload phase. </dd>
 <h2>Options</h2>
 <p>-c &lt;<i>num</i>&gt;<br/>
  &#8211;cpus=&lt;<i>num</i>&gt;</p>
@@ -57,13 +57,13 @@ description: "btreplay – recreate IO loads recorded by blktrace"
 <dd>Set base name for input files. Each input file has 3 fields:</dd>
 <dl>
 <dt>1.</dt>
-<dd>&nbsp;<wbr>Device identifier&nbsp;<wbr>(taken directly from the device name of the<br/>
-&nbsp;<wbr><i>blktrace</i>&nbsp;<wbr>output file).</dd>
+<dd>&nbsp;Device identifier&nbsp;(taken directly from the device name of the<br/>
+&nbsp;<i>blktrace</i>&nbsp;output file).</dd>
 <dt>2.</dt>
-<dd>&nbsp;<wbr><i>btrecord</i>&nbsp;<wbr>base name &#8212; by default&nbsp;<wbr>&#8220;replay&#8221;.</dd>
+<dd>&nbsp;<i>btrecord</i>&nbsp;base name &#8212; by default&nbsp;&#8220;replay&#8221;.</dd>
 <dt>3.</dt>
-<dd>&nbsp;<wbr>The CPU number&nbsp;<wbr>(again, taken directly from the<br/>
-&nbsp;<wbr><i>blktrace</i>&nbsp;<wbr>output file name).</dd></dl>
+<dd>&nbsp;The CPU number&nbsp;(again, taken directly from the<br/>
+&nbsp;<i>blktrace</i>&nbsp;output file name).</dd></dl>
 <p> This option requires a single parameter that will override the default name (replay), and replace it with the specified value.</dl>
 <p> -I &lt;<i>num</i>&gt;<br/>
  &#8211;iterations=&lt;<i>num</i>&gt;</p>
@@ -75,14 +75,14 @@ description: "btreplay – recreate IO loads recorded by blktrace"
 <dd>Specify device mappings. This option requires a single parameter which specifies the name of a file contain device mappings. The file must be very simply managed, with just two pieces of data per line: </dd>
 <dl>
 <dt>&#8211;</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>The device name on the recorded system&nbsp;<wbr>(with the&nbsp;<wbr>&#8216;<i>/dev/</i>&#8216;<br/>
-&nbsp;<wbr>&nbsp;<wbr>removed). Example:&nbsp;<wbr><i>/dev/sda</i>&nbsp;<wbr>would just be&nbsp;<wbr><i>sda</i>. </dd>
+<dd>&nbsp;&nbsp;The device name on the recorded system&nbsp;(with the&nbsp;&#8216;<i>/dev/</i>&#8216;<br/>
+&nbsp;&nbsp;removed). Example:&nbsp;<i>/dev/sda</i>&nbsp;would just be&nbsp;<i>sda</i>. </dd>
 <dt>&#8211;</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>The device name on the replay system to use&nbsp;<wbr>(again, without the<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8216;<i>/dev/</i>&#8216;&nbsp;<wbr>path prepended). </dd>
+<dd>&nbsp;&nbsp;The device name on the replay system to use&nbsp;(again, without the<br/>
+&nbsp;&nbsp;&#8216;<i>/dev/</i>&#8216;&nbsp;path prepended). </dd>
 </dl>
 <p> An example file for when one would map devices <i>/dev/sda</i> and <i>/dev/sdb</i> on the recorded system to <i>dev/sdg</i> and <i>sdh</i> on the replay system would be: </p>
-<pre><dl><dt></dt><dd>sda sdg
+<pre><dl><dd>sda sdg
 sdb sdh</pre>
 </dd></dl>
 <p> The only entries in the file that are allowed are these two element lines &#8212; we do not (yet?) support the notion of blank lines, or comment lines, or the like. </p>

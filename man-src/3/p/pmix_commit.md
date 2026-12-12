@@ -4,6 +4,7 @@ name: "pmix_commit"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-pmix_commit/"
+description: "PMIx_Commit - Push all previously PMIxPut_ values to the local PMIx server."
 ---
 
 PMIx_Commit - Push all previously PMIxPut_ values to the local PMIx server.

@@ -39,7 +39,7 @@ description: "loopctrl – configure isdnloop ISDN driver"
 <dt><code>start </code><i>protocol</i><i>phone1</i><code> [</code><i>phone2 phone3</i><code>]</code></dt>
 <dd>starts the driver with the given D-channel protocol. If <i>protocol</i> is <code>1tr6</code>, only<i> phone1</i> has to be given. It is meant to be the base number of the virtual S0 interface to which the EAZ is appended. If <i>protocol</i> is <code>dss1</code>, <i>phone1, phone2 </i>and<i> phone3</i> have to be given and represent the three MSNs of the virtual S0 interface.</dd>
 <dt><code>dump</code></dt>
-<dd>is available if the program is configured using the <code>&#8211;enable-dump</code> option only. The contents of internal driver variables is dumped on stdout.</dd></dl>
+<dd>is available if the program is configured using the <code>--enable-dump</code> option only. The contents of internal driver variables is dumped on stdout.</dd></dl>
 <h2>Bugs</h2>
 <p>This program and the isdnloop driver are <code>ALPHA</code> code. The main intention for this driver is for testing the link level and applications.</p>
 <h2>Author</h2>

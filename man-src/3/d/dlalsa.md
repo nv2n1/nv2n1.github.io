@@ -18,8 +18,7 @@ description: "dlalsa.f –"
 <p> <code>DLALSA</code> computes the SVD of the coefficient matrix in compact form. Used by sgelsd. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DLALSA is an itermediate step in solving the least squares problem
  by computing the SVD of the coefficient matrix in compact form (The
@@ -31,11 +30,10 @@ description: "dlalsa.f –"
  right hand side. The singular vector matrices were generated in
  compact form by DLALSA.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ICOMPQ</i> </dd>
+<dd> <i>ICOMPQ</i> </dd>
 <pre>
           ICOMPQ is INTEGER
          Specifies whether the left or the right singular vector
@@ -195,24 +193,21 @@ description: "dlalsa.f –"
           = 0:  successful exit.
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Ming Gu and Ren-Cang Li, Computer Science Division, University of California at Berkeley, USA </dd>
-<p>&nbsp;<wbr>Osni Marques, LBNL/NERSC, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr></dl>
+<dd> Ming Gu and Ren-Cang Li, Computer Science Division, University of California at Berkeley, USA </dd>
+<p>&nbsp;Osni Marques, LBNL/NERSC, USA&nbsp; </p>
+<p>&nbsp;</dl>
 <p> Definition at line 267 of file dlalsa.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

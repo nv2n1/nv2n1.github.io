@@ -13,8 +13,7 @@ description: "pcim_enable_device – Managed pci_enable_device"
 <h2>Arguments</h2>
 <p><i>pdev</i></p>
 <dl>
-<dd>
-</dd><dd>PCI device to be initialized</dd></dl>
+<dd>PCI device to be initialized</dd></dl>
 <h2>Description</h2>
 <p>Managed <code>pci_enable_device</code>.</p>
 <h2>Copyright</h2>

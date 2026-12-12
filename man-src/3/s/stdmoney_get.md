@@ -4,6 +4,7 @@ name: "stdmoney_get"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmoney_get/"
+description: "std::money_get<CharT,InputIt>::~money_get - std::money_get<CharT,InputIt>::~money_get"
 ---
 
 std::money_get&lt;CharT,InputIt&gt;::~money_get - std::money_get&lt;CharT,InputIt&gt;::~money_get

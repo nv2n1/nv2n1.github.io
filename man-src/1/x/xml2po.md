@@ -18,68 +18,54 @@ description: "xml2po – program to create a PO-template file from a DocBook XML
 <p> It can work it&#8217;s magic with most &quot;simple&quot; tags, and for complicated tags one has to provide a list of all tags which are &quot;final&quot; (that will be put into one &quot;message&quot; in PO file), &quot;ignored&quot; (skipped over) and &quot;space preserving&quot;.</p>
 <h2>OPTIONS</h2>
 <p> The program follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below. </p>
-<p> <code>-a</code>, <code>&#8211;automatic-tags</code></p>
+<p> <code>-a</code>, <code>--automatic-tags</code></p>
 <dl>
-<dt>
-</dt><dd> Automatically decide if tags are to be considered &quot;final&quot; or not.</dd></dl>
-<p> <code>-k</code>, <code>&#8211;keep-entities</code></p>
+<dd> Automatically decide if tags are to be considered &quot;final&quot; or not.</dd></dl>
+<p> <code>-k</code>, <code>--keep-entities</code></p>
 <dl>
-<dt>
-</dt><dd> Don&#8217;t expand entities (default). See also the <code>-e</code> option.</dd></dl>
-<p> <code>-e</code>, <code>&#8211;expand-all-entities</code></p>
+<dd> Don&#8217;t expand entities (default). See also the <code>-e</code> option.</dd></dl>
+<p> <code>-e</code>, <code>--expand-all-entities</code></p>
 <dl>
-<dt>
-</dt><dd> Expand all entities (including SYSTEM ones).</dd></dl>
-<p> <code>-m</code>, <code>&#8211;mode=</code><i>TYPE</i></p>
+<dd> Expand all entities (including SYSTEM ones).</dd></dl>
+<p> <code>-m</code>, <code>--mode=</code><i>TYPE</i></p>
 <dl>
-<dt>
-</dt><dd> Treat tags as type <i>TYPE</i> (default: docbook).</dd></dl>
-<p> <code>-o</code>, <code>&#8211;output=</code><i>FILE</i></p>
+<dd> Treat tags as type <i>TYPE</i> (default: docbook).</dd></dl>
+<p> <code>-o</code>, <code>--output=</code><i>FILE</i></p>
 <dl>
-<dt>
-</dt><dd> Print resulting text (XML while merging translations with &quot;-p&quot; or &quot;-t&quot; options, POT template file while extracting strings, and translated PO file with &quot;-r&quot; option) to the given FILE.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;po-file=</code><i>FILE</i></p>
+<dd> Print resulting text (XML while merging translations with &quot;-p&quot; or &quot;-t&quot; options, POT template file while extracting strings, and translated PO file with &quot;-r&quot; option) to the given FILE.</dd></dl>
+<p> <code>-p</code>, <code>--po-file=</code><i>FILE</i></p>
 <dl>
-<dt>
-</dt><dd> Specify a PO FILE containing translation and output XML document with translations merged in.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;reuse=</code><i>FILE</i></p>
+<dd> Specify a PO FILE containing translation and output XML document with translations merged in.</dd></dl>
+<p> <code>-r</code>, <code>--reuse=</code><i>FILE</i></p>
 <dl>
-<dt>
-</dt><dd> Specify a translated XML document in FILE with the same structure to generate translated PO file for XML document given on command line.</dd></dl>
-<p> <code>-t</code>, <code>&#8211;translation=</code><i>FILE</i></p>
+<dd> Specify a translated XML document in FILE with the same structure to generate translated PO file for XML document given on command line.</dd></dl>
+<p> <code>-t</code>, <code>--translation=</code><i>FILE</i></p>
 <dl>
-<dt>
-</dt><dd> Specify a MO file containing translation and output XML document with translations merged in.</dd></dl>
-<p> <code>-u</code>, <code>&#8211;update-translation=</code><i>LANG.po</i></p>
+<dd> Specify a MO file containing translation and output XML document with translations merged in.</dd></dl>
+<p> <code>-u</code>, <code>--update-translation=</code><i>LANG.po</i></p>
 <dl>
-<dt>
-</dt><dd> Update a PO file using <code>msgmerge</code>.</dd></dl>
-<p> <code>-l</code>, <code>&#8211;language=</code><i>LANG</i></p>
+<dd> Update a PO file using <code>msgmerge</code>.</dd></dl>
+<p> <code>-l</code>, <code>--language=</code><i>LANG</i></p>
 <dl>
-<dt>
-</dt><dd> Explicitly set language of the translation.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> Explicitly set language of the translation.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show summary of options.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<dd> Show summary of options.</dd></dl>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Show version of program.</dd></dl>
+<dd> Show version of program.</dd></dl>
 <h2>EXAMPLES</h2>
 <h3>Creating POT template files</h3>
 <p> To create a POT template book.pot from an input file book.xml, which consists of chapter1.xml and chapter2.xml (external entities), run: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
                                 <code>/usr/bin/xml2po</code> <code>-o</code> book.pot book.xml chapter1.xml chapter2.xml
 </pre>
 </dd></dl>
 <p> To expand entities use the <code>-e</code> option: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
                                 <code>/usr/bin/xml2po</code> <code>-e -o</code> book.pot book.xml
 </pre>
@@ -87,8 +73,7 @@ description: "xml2po – program to create a PO-template file from a DocBook XML
 <h3>Creating translated XML files (merging back PO files)</h3>
 <p> After translating book.pot into LANG.po, merge the translations back by using <code>-p</code> option for each XML file: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
                                 <code>/usr/bin/xml2po</code> <code>-p</code> LANG.po <code>-o</code> book.LANG.xml book.xml
                                 <code>/usr/bin/xml2po</code> <code>-p</code> LANG.po <code>-o</code> chapter1.LANG.xml chapter1.xml
@@ -97,8 +82,7 @@ description: "xml2po – program to create a PO-template file from a DocBook XML
 </dd></dl>
 <p> If you used the <code>-e</code> option to expand entities, you should use it again to merge back the translation into an XML file: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
                                 <code>/usr/bin/xml2po</code> <code>-e -p</code> LANG.po <code>-o</code> book.LANG.xml book.xml
 </pre>
@@ -106,16 +90,14 @@ description: "xml2po – program to create a PO-template file from a DocBook XML
 <h3>Updating PO files</h3>
 <p> When base XML file changes, the real advantages of PO files come to surface. There are 2 ways to merge the translation. The first is to produce a new POT template file (additionally use the <code>-e</code> if you decided earlier to expand entities). Afterwards run <code>msgmerge</code> to merge the translation with the new POT file: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
                                 <code>/usr/bin/msgmerge</code> <code>-o</code> tmp.po LANG.po book.pot
 </pre>
 </dd></dl>
 <p> Now rename tmp.po to LANG.po and update your translation. Alternatively, <code>xml2po</code> provides the <code>-u</code> option, which does exactly these two steps for you. The advantage is, that it also runs <code>msgfmt</code> to give you a statistical output of translation status (count of translated, untranslated and fuzzy messages). Additionally use the <code>-e</code> if you decided earlier to expand entities: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
                                 <code>/usr/bin/xml2po</code> <code>-u</code> LANG.po book.xml
 </pre>

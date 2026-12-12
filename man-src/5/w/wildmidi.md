@@ -45,11 +45,10 @@ drumset 0
 <dd>The patches following this setting belong to MIDI drum bank <i>N</i>.</dd></dl>
 <dl>
 <dt><i>patchno</i> <i>patchfile</i> [<code>amp=</code><i>volume</i>] [<code>note=</code><i>miodinte</i>] [<code>keep=loop</code>] [<code>keep=env</code>] [<code>remove=sustain</code>] [<code>remove=clamped</code>] [<code>env_level</code>[<i>0-5</i>]<code>=</code><i>level</i>] [<code>env_time</code>[<i>0-5</i>]<code>=</code><i>time</i>]</dt>
-<dd></dd></dl>
+</dl>
 <p> Example: 0 acpiano.pat amp=110 </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>patchno</i></dt>
 <dd>This is the MIDI patch number the instrument belongs to.</dd></dl>
 <dl>

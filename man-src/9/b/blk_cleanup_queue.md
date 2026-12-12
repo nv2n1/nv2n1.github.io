@@ -4,6 +4,7 @@ name: "blk_cleanup_queue"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_cleanup_queue/"
+description: "blk_cleanup_queue - shutdown a request queue"
 ---
 
 blk_cleanup_queue - shutdown a request queue
@@ -15,7 +16,7 @@ blk_cleanup_queue - shutdown a request queue
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>request queue to shutdown</dd></dl>
+<dl><dd>request queue to shutdown</dd></dl>
 
 <h2>Description</h2>
 

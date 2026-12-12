@@ -15,13 +15,13 @@ description: "mdconvert – Maildir mailbox UID storage scheme converter"
 <p> <code>mdconvert</code> converts Maildir mailboxes between the two UID storage schemes supported by <code>mbsync</code>. See <code>mbsync</code>&#8216;s manual page for details on these schemes.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a</code>, <code>&#8211;alt</code></dt>
+<dt><code>-a</code>, <code>--alt</code></dt>
 <dd> Convert to the <code>alternative</code> (Berkeley DB based) UID storage scheme.</dd>
-<dt><code>-n</code>, <code>&#8211;native</code></dt>
+<dt><code>-n</code>, <code>--native</code></dt>
 <dd> Convert to the <code>native</code> (file name based) UID storage scheme. This is the default.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Displays a summary of command line options.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Displays version information.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-mbsync/">mbsync</a>(1)</p>

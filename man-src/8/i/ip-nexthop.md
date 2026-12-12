@@ -79,8 +79,7 @@ UNBALANCED ]
 <dt>ip nexthop replace id ID</dt>
 <dd>change the configuration of a nexthop or add new one</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>via</code><i> [ FAMILY ] ADDRESS</i></dt>
 <dd>the address of the nexthop router, in the address family FAMILY. Address family must match address family of nexthop instance.</dd>
 <dt><code>dev</code><i> NAME</i></dt>
@@ -101,8 +100,7 @@ UNBALANCED ]
 <dt>ip nexthop show</dt>
 <dd>show the contents of the nexthop table or the nexthops selected by some criteria.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>dev</code><i> DEV </i></dt>
 <dd>show the nexthops using the given device.</dd>
 <dt><code>vrf</code><i> NAME </i></dt>
@@ -121,8 +119,7 @@ UNBALANCED ]
 <dt>ip nexthop bucket show</dt>
 <dd>show the contents of the nexthop bucket table or the nexthop buckets selected by some criteria.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>id</code><i> ID </i></dt>
 <dd>show the nexthop buckets that belong to a nexthop group with a given id</dd>
 <dt><code>nhid</code><i> ID </i></dt>

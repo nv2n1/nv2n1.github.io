@@ -139,8 +139,7 @@ description: "XmSeparatorGadget — The SeparatorGadget widget class"
 <dt><code>XmNseparatorType</code></dt>
 <dd>Specifies the type of line drawing to be done in the Separator widget.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmSINGLE_LINE</code></dt>
 <dd>Single line.</dd>
 <dt><code>XmDOUBLE_LINE</code></dt>

@@ -24,7 +24,7 @@ description: "pbs_mom – start a pbs batch execution mini-server"
 <dd>Specifies the path of the directory used to hold checkpoint files. [Currently this is only valid on Cray systems.] The default directory is PBS_HOME/spool/checkpoint, see the -d option. The directory specified with the -C option must be owned by root and accessible (rwx) only by root to protect the security of the checkpoint files.</dd>
 <dt>-c config</dt>
 <dd>Specifies an alternative configuration file, see description below. If this is a relative file name it will be relative to PBS_HOME/mom_priv, see the -d option. If the specified file cannot be opened, pbs_mom will abort. If the -c option is not supplied, pbs_mom will attempt to open the default<br/>
-&nbsp;<wbr>configuration file&nbsp;<wbr>&quot;config&quot;&nbsp;<wbr>in PBS_HOME/mom_priv.&nbsp;<wbr>&nbsp;<wbr>If this file is not present, pbs_mom will log the fact and continue.</dd>
+&nbsp;configuration file&nbsp;&quot;config&quot;&nbsp;in PBS_HOME/mom_priv.&nbsp;&nbsp;If this file is not present, pbs_mom will log the fact and continue.</dd>
 <dt>-h help</dt>
 <dd>Displays the help/usage message.</dd>
 <dt>-H hostname</dt>
@@ -40,8 +40,8 @@ description: "pbs_mom – start a pbs batch execution mini-server"
 <dt>-R port</dt>
 <dd>Specifies the port number on which the mini-server (MOM) will listen for resource monitor requests, task manager requests and inter-MOM messages.</dd>
 <dt>-p</dt>
-<dd>(Default after version 2.4.0) (Preserve running jobs) &#8212; Specifies the impact on jobs which were in execution when the<tt>&nbsp;<wbr></tt>mini-server shut-down.<br/>
- The -p option tries to preserve any running jobs when the MOM restarts. The new mini-server will not be the parent of any running jobs, MOM has lost control of her<tt>&nbsp;<wbr></tt>offspring (not a new situation for a mother).<br/>
+<dd>(Default after version 2.4.0) (Preserve running jobs) &#8212; Specifies the impact on jobs which were in execution when the<tt>&nbsp;</tt>mini-server shut-down.<br/>
+ The -p option tries to preserve any running jobs when the MOM restarts. The new mini-server will not be the parent of any running jobs, MOM has lost control of her<tt>&nbsp;</tt>offspring (not a new situation for a mother).<br/>
  The MOM will allow the jobs to continue to run and monitor them indirectly via polling. All recovered jobs will report an exit code of 0 when they are complete. The -p option is mutually exclusive with the -r, -P and -q options.</dd>
 <dt>-P</dt>
 <dd>(Terminate all jobs and remove them from the queue) &#8212; Specifies the impact on jobs which were in execution when the mini-server shut-down. With the -P option, it is assumed that either the entire system has been restarted or the MOM has been down so long that it can no longer guarantee that the pid of any running process is the same as the recorded job process pid of a recovering job. Unlike the -p option no attempt is made to try and preserve or recover running jobs. All jobs are terminated and removed from the queue. The -q option is mutually exclusive with the -p, -q and -r options.</dd>
@@ -69,21 +69,17 @@ description: "pbs_mom – start a pbs batch execution mini-server"
 <dd>If a query for &quot;escape&quot; is sent with no qualifiers, the command executed would be &quot;echo %xxx %yyy&quot;. If one qualifier is sent, &quot;escape[xxx=hi there]&quot;, the command executed would be &quot;echo hi there %yyy&quot;. If two qualifiers are sent, &quot;escape[xxx=hi][yyy=there]&quot;, the command executed would be &quot;echo hi there&quot;. If a qualifier is sent with no matching token in the command line, &quot;escape[zzz=snafu]&quot;, an error is reported.</dd>
 <dt>size[fs=&lt;FS&gt;]</dt>
 <dd>Specifies that the available and configured disk space in the &lt;FS&gt; filesystem is to be reported to the pbs_server and scheduler. NOTE: To request disk space on a per job basis, specify the file resource as in &#8216;qsub -l nodes=1,file=1000kb&#8217; For example, the available and configured disk space in the /localscratch filesystem will be reported:</dd>
-<dd>
-</dd><dt>Initialization Value</dt>
+<dt>Initialization Value</dt>
 <dd>An initialization value directive has a name which starts with a dollar sign ($) and must be known to MOM via an internal table. The entries in this table now are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>auto_ideal_load</dt>
-<dd>if jobs are running, sets idea_load based on a simple expression. The expressions start with the variable &#8216;t&#8217; (total assigned CPUs) or &#8216;c&#8217; (existing CPUs), an operator (+ &#8211; / *), and followed by a float constant.</dd>
-<dd>
-</dd><dt>auto_max_load</dt>
-<dd>if jobs are running, sets max_load based on a simple expression. The expressions start with the variable &#8216;t&#8217; (total assigned CPUs) or &#8216;c&#8217; (existing CPUs), an operator (+ &#8211; / *), and followed by a float constant.</dd>
+<dd>if jobs are running, sets idea_load based on a simple expression. The expressions start with the variable &#8216;t&#8217; (total assigned CPUs) or &#8216;c&#8217; (existing CPUs), an operator (+ -- / *), and followed by a float constant.</dd>
+<dt>auto_max_load</dt>
+<dd>if jobs are running, sets max_load based on a simple expression. The expressions start with the variable &#8216;t&#8217; (total assigned CPUs) or &#8216;c&#8217; (existing CPUs), an operator (+ -- / *), and followed by a float constant.</dd>
 <dt>cputmult</dt>
 <dd>which sets a factor used to adjust cpu time used by a job. This is provided to allow adjustment of time charged and limits enforced where the job might run on systems with different cpu performance. If Mom&#8217;s system is faster than the reference system, set cputmult to a decimal value greater than 1.0. If Mom&#8217;s system is slower, set cputmult to a value between 1.0 and 0.0. For example:</dd>
-<dd>
-</dd><dt>configversion</dt>
+<dt>configversion</dt>
 <dd>specifies the version of the config file data, a string.</dd>
 <dt>check_poll_time</dt>
 <dd>specifies the MOM interval in seconds. MOM checks each job for updated resource usages, exited processes, over-limit conditions, etc. once per interval. This value should be equal or lower to pbs_server&#8217;s job_stat_rate. High values result in stale information reported to pbs_server. Low values result in increased system usage by MOM. Default is 45 seconds.</dd>
@@ -107,8 +103,7 @@ description: "pbs_mom – start a pbs batch execution mini-server"
 <dd>Changes the log directory. Default is $TORQUEHOME/mom_logs/. $TORQUEHOME default is /var/spool/torque/ but can be changed in the ./configure script. The value is a string and should be the full path to the desired mom log directory. </dd>
 <dt>logevent</dt>
 <dd>which sets the mask that determines which event types are logged by pbs_mom. For example:</dd>
-<dd>
-</dd><dd>The first example would set the log event mask to 0x1ff (511) which enables logging of all events including debug events. The second example would set the mask to 0x0ff (255) which enables all events except debug events.</dd>
+<dd>The first example would set the log event mask to 0x1ff (511) which enables logging of all events including debug events. The second example would set the mask to 0x0ff (255) which enables all events except debug events.</dd>
 <dt>log_file_suffix</dt>
 <dd>Optional suffix to append to log file names. If %h is the suffix, pbs_mom appends the hostname for where the log files are stored if it knows it, otherwise it will append the hostname where the mom is running. </dd>
 <dt>log_keep_days</dt>
@@ -131,33 +126,27 @@ description: "pbs_mom – start a pbs batch execution mini-server"
 <dd>specifies the fully qualified pathname of the health check script to run (see HEALTH CHECK for more information).</dd>
 <dt>node_check_interval</dt>
 <dd>specifies when to run the MOM health check. The check can be either periodic, event-driver, or both. The value starts with an integer specifying the number of MOM intervals between subsequent executions of the specified health check. After the integer is an optional comma-separated list of event names. Currently supported are &quot;jobstart&quot; and &quot;jobend&quot;. This value defaults to 1 with no events indicating the check is run every MOM interval. (see HEALTH CHECK for more information)</dd>
-<dd>
-</dd><dd>
-</dd><dt>nodefile_suffix</dt>
+<dt>nodefile_suffix</dt>
 <dd>Specifies the suffix to append to a host names to denote the data channel network adapter in a multihomed compute node. With the suffix of &#8216;i&#8217; and the control channel adapter with the name node01, the data channel would have a hostname of node01i.</dd>
 <dt>nospool_dir_list</dt>
 <dd>If the job&#8217;s output file should be in one of the paths specified here, then it will be spooled directly in that directory instead of the normal spool directory.<br/>
  Specified in the format path1, path2, etc.</dd>
 <dt>pbsclient</dt>
 <dd>which causes a host name to be added to the list of hosts which will be allowed to connect to MOM as long as they are using a privilaged port for the purposes of resource monitor requests. For example, here are two configuration file lines which will allow the hosts &quot;fred&quot; and &quot;wilma&quot; to connect:</dd>
-<dd>
-</dd><dd>Two host name are always allowed to connection to pbs_mom, &quot;localhost&quot; and the name returned to pbs_mom by the system call gethostname(). These names need not be specified in the configuration file. The hosts listed as &quot;clients&quot; can issue Resource Monitor (RM) requests. Other MOM nodes and servers do not need to be listed as clients.</dd>
+<dd>Two host name are always allowed to connection to pbs_mom, &quot;localhost&quot; and the name returned to pbs_mom by the system call gethostname(). These names need not be specified in the configuration file. The hosts listed as &quot;clients&quot; can issue Resource Monitor (RM) requests. Other MOM nodes and servers do not need to be listed as clients.</dd>
 <dt>pbsserver</dt>
 <dd>which defines hostnames running pbs_server that will be allowed to submit jobs, issue Resource Monitor (RM) requests, and get status updates. MOM will continually attempt to contact all server hosts for node status and state updates. Like $PBS_SERVER_HOME/server_name, the hostname may be followed by a colon and a port number. This parameter replaces the oft-confused $clienthost parameter from TORQUE 2.0.0p0 and earlier. Note that the hostname in $PBS_SERVER_HOME/server_name is used if no $pbsserver parameters are found</dd>
 <dt>prologalarm</dt>
 <dd>Specifies maximum duration (in seconds) which the MOM will wait for the job prolog or job job epilog to complete. This parameter default to 300 seconds (5 minutes)</dd>
 <dt>rcpcmd</dt>
 <dd>Specify the the full path and argument to be used for remote file copies. This overrides the compile-time default found in configure. This must contain 2 words: the full path to the command and the switches. The copy command must be able to recursively copy files to the remote host and accept arguments of the form &quot;user [at] host:files&quot; For example:</dd>
-<dd>
-</dd><dt>restricted</dt>
+<dt>restricted</dt>
 <dd>which causes a host name to be added to the list of hosts which will be allowed to connect to MOM without needing to use a privilaged port. These names allow for wildcard matching. For example, here is a configuration file line which will allow queries from any host from the domain &quot;ibm.com&quot;.</dd>
-<dd>
-</dd><dd>The restriction which applies to these connections is that only internal queries may be made. No resources from a config file will be found. This is to prevent any shell commands from being run by a non-root process.<br/>
+<dd>The restriction which applies to these connections is that only internal queries may be made. No resources from a config file will be found. This is to prevent any shell commands from being run by a non-root process.<br/>
  This parameter is generally not required except for some versions of OSX.</dd>
 <dt>remote_checkpoint_dirs</dt>
 <dd>Specifies what server checkpoint directories are remotely mounted. This directive is used to tell the MOM which directories are shared with the server. Using remote checkpoint directories eliminates the need to copy the checkpoint files back and forth between the MOM and the server. This parameter is available in 2.4.1 and later.</dd>
-<dd>
-</dd><dt>remote_reconfig</dt>
+<dt>remote_reconfig</dt>
 <dd>Enables the ability to remotely reconfigure pbs_mom with a new config file. Default is disabled. This parameter accepts various forms of true, yes, and 1.</dd>
 <dt>source_login_batch</dt>
 <dd>Specifies whether or not mom will source the /etc/profile, etc. type files for batch jobs. Parameter accepts various forms of true, false, yes, no, 1 and 0. Default is True.</dd>
@@ -174,11 +163,9 @@ description: "pbs_mom – start a pbs batch execution mini-server"
 <dd>Specifies the number of seconds before TCP messages will time out. TCP messages include job obituaries, and TM requests if RPP is disabled. Default is 60 seconds.</dd>
 <dt>usecp</dt>
 <dd>specifies which directories should be staged with cp instead of rcp/scp. If a shared filesystem is available on all hosts in a cluster, this directive is used to make these filesystems known to MOM. For example, if /home is NFS mounted on all nodes in a cluster:</dd>
-<dd>
-</dd><dt>varattr</dt>
+<dt>varattr</dt>
 <dd>This is similar to a shell escape above, but includes a TTL. The command will only be run every TTL seconds. A TTL of -1 will cause the command to be executed only once. A TTL of 0 will cause the command to be run everytime varattr is requested. This parameter may be used multiple times, but all output will be grouped into a single &quot;varattr&quot; attribute in the request and status output. The command should output data in the form of</dd>
-<dd>
-</dd><dt>use_smt</dt>
+<dt>use_smt</dt>
 <dd>This option is only available, if pbs_mom is enabled to use cpusets. It has only effect, if there are more that one logical processor per physical core in the system (simultaneous multithreading or hyperthreading is enabled via BIOS settings). If set to true, all logical processors of allocated cores are added to the cpuset of a job. If set to false, only the first logical processor per allocated core is contained in the cpuset of a job. The default is true.</dd>
 <dt>wallmult</dt>
 <dd>which sets a factor used to adjust wall time usage by to job to a common reference system. The factor is used for walltime calculations and limits the same as cputmult is used for cpu time.</dd></dl>
@@ -186,7 +173,7 @@ description: "pbs_mom – start a pbs batch execution mini-server"
 </dl>
 <p> The configuration file must be executable and &quot;secure&quot;. It must be owned by a user id and group id less than 10 and not be world writable. Output from this file must be in the format $VAR=$VAL, i.e.,</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dt>xauthpath</dt>
 <dd>Specifies the path to the xauth binary to enable X11 fowarding.</dd>
@@ -258,7 +245,7 @@ description: "pbs_mom – start a pbs batch execution mini-server"
 <dt>SIGUSR1, SIGUSR2</dt>
 <dd>causes MOM to increase and decrease logging levels, respectively.</dd>
 <dt>SIGPIPE, SIGINFO</dt>
-<dd>&nbsp;<wbr>are ignored.</dd>
+<dd>&nbsp;are ignored.</dd>
 <dt>SIGBUS, SIGFPE, SIGILL, SIGTRAP, and SIGSYS</dt>
 <dd>cause a core dump if the PBSCOREDUMP environmental variable is defined.</dd></dl>
 <p> All other signals have their default behavior installed.</p>

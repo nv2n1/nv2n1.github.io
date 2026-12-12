@@ -4,6 +4,7 @@ name: "stdresult_of"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdresult_of/"
+description: "std::result_of< _Signature > -"
 ---
 
 std::result_of&lt; _Signature &gt; -

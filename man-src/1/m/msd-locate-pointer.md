@@ -5,6 +5,7 @@ name: "msd-locate-pointer"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-msd-locate-pointer/"
+description: "msd-locate-pointer - create ripples around mouse pointer"
 ---
 
 msd-locate-pointer - create ripples around mouse pointer

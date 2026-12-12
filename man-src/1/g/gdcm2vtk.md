@@ -78,7 +78,7 @@ $ gdcm2vtk inputfile output.mha
 <pre>
 $ gdcm2vtk inputfile output.mha
 </pre>
-<p>&nbsp;<wbr>or&nbsp;<wbr> </p>
+<p>&nbsp;or&nbsp; </p>
 <pre>
 $ gdcm2vtk inputfile output.mhd
 </pre>

@@ -14,9 +14,9 @@ description: "hwloc-diff – Compute differences between two XML topologies"
 <p> <code>hwloc-diff</code> [<i>options</i>] <i>&lt;input1.xml&gt;</i> <i>&lt;input2.xml&gt;</i> <i>&lt;output.xml&gt;</i></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;refname</code> &lt;name&gt;</dt>
+<dt><code>--refname</code> &lt;name&gt;</dt>
 <dd> Use &lt;name&gt; as the identifier for the reference topology in the output XML difference. It is meant to tell which topology should be used when applying the resulting difference. hwloc-patch may use that name to automatically load the relevant reference topology XML. By default, &lt;input1.xml&gt; is used without its full path.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Report version and exit.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> hwloc-diff computes the difference between two XML topologies and stores the result into &lt;output.xml&gt; if any, or dumps it to stdout otherwise. </p>
@@ -26,19 +26,19 @@ description: "hwloc-diff – Compute differences between two XML topologies"
 <h2>EXAMPLES</h2>
 <p> hwloc-diff&#8217;s operation is best described through several examples. </p>
 <p> Compute the difference between two XML topologies and output it to stdout: </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>hwloc-diff fourmi023.xml fourmi024.xml<br/>
-&nbsp;<wbr>Found 11 differences, exporting to stdout<br/>
-&nbsp;<wbr>&lt;?xml version=&quot;1.0&quot;&nbsp;<wbr>encoding=&quot;UTF-8&quot;?&gt;<br/>
-&nbsp;<wbr>&#8230; </p>
+<p>&nbsp;$&nbsp;hwloc-diff fourmi023.xml fourmi024.xml<br/>
+&nbsp;Found 11 differences, exporting to stdout<br/>
+&nbsp;&lt;?xml version=&quot;1.0&quot;&nbsp;encoding=&quot;UTF-8&quot;?&gt;<br/>
+&nbsp;&#8230; </p>
 <p> Output the difference to file diff.xml instead: </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>hwloc-diff fourmi023.xml fourmi024.xml diff.xml<br/>
-&nbsp;<wbr>Found 11 differences, exporting to diff.xml </p>
+<p>&nbsp;$&nbsp;hwloc-diff fourmi023.xml fourmi024.xml diff.xml<br/>
+&nbsp;Found 11 differences, exporting to diff.xml </p>
 <p> When the difference is too complex to be represented: </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>hwloc-diff fourmi023.xml avakas-frontend1.xml<br/>
-&nbsp;<wbr>Found 1 differences, including 1 too complex ones.<br/>
-&nbsp;<wbr>Cannot export differences to stdout </p>
+<p>&nbsp;$&nbsp;hwloc-diff fourmi023.xml avakas-frontend1.xml<br/>
+&nbsp;Found 1 differences, including 1 too complex ones.<br/>
+&nbsp;Cannot export differences to stdout </p>
 <p> Directly compute the difference between two topologies and apply it to another one: </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>hwloc-diff fourmi023.xml fourmi024.xml | hwloc-patch fourmi025.xml &#8211; </p>
+<p>&nbsp;$&nbsp;hwloc-diff fourmi023.xml fourmi024.xml | hwloc-patch fourmi025.xml &#8211; </p>
 <h2>RETURN VALUE</h2>
 <p> Upon successful execution, hwloc-diff outputs the difference. The return value is 0. </p>
 <p> If the difference is too complex to be represented, an error is returned and the output is not generated. </p>

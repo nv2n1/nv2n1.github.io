@@ -13,8 +13,7 @@ description: "futex_lock_pi_atomic – Atomic work required to acquire a pi awar
 <h2>Arguments</h2>
 <p><i>uaddr</i></p>
 <dl>
-<dd>
-</dd><dd>the pi futex user address</dd></dl>
+<dd>the pi futex user address</dd></dl>
 <p> <i>hb</i></p>
 <dl>
 <dd>the pi futex hash bucket</dd></dl>

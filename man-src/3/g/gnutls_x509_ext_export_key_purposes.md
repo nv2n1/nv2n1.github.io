@@ -20,7 +20,7 @@ description: "gnutls_x509_ext_export_key_purposes – API function"
 <dd> The DER-encoded extension data; must be freed using <code>gnutls_free()</code>.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This function will convert the key purposes structure to a DER-encoded PKIX ExtKeyUsageSyntax (2.5.29.37) extension. The output data in<br/>
-&nbsp;<wbr><i>ext</i>&nbsp;<wbr>will be allocated usin&nbsp;<wbr><code>gnutls_malloc()</code>.</p>
+&nbsp;<i>ext</i>&nbsp;will be allocated usin&nbsp;<code>gnutls_malloc()</code>.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise a negative error value.</p>
 <h2>SINCE</h2>

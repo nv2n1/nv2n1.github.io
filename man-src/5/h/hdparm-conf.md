@@ -23,11 +23,9 @@ description: "hdparm.conf – Debian configuration file for hdparm"
 <p> <code>DEV {</code></p>
 <dl>
 <dt>option</dt>
-<dd>
-</dd><dt>option</dt>
-<dd>
-</dd><dt>}</dt>
-<dd></dd></dl>
+<dt>option</dt>
+<dt>}</dt>
+</dl>
 <p> exists. This blocks will cause /sbin/hdparm OPTIONS DEV to be run. Where OPTIONS is the concatenation of all options previously defined outside of a block and all options defined with in the block.</p>
 <h2>Options</h2>
 <p>See <code>man 8 hdparm</code></p>

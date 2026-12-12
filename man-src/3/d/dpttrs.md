@@ -18,8 +18,7 @@ description: "dpttrs.f –"
 <p> <code>DPTTRS</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DPTTRS solves a tridiagonal system of the form
     A * X = B
@@ -28,11 +27,10 @@ description: "dpttrs.f –"
  matrix whose subdiagonal is specified in the vector E, and X and B
  are N by NRHS matrices.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
           The order of the tridiagonal matrix A.  N &gt;= 0.
@@ -75,18 +73,16 @@ description: "dpttrs.f –"
           = 0: successful exit
           &lt; 0: if INFO = -k, the k-th argument had an illegal value
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 110 of file dpttrs.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -19,8 +19,7 @@ description: "hwlocality_linux_libnuma_ulongs – Interoperability with Linux li
 <p> It also offers a consistent behavior on non-NUMA machines or non-NUMA-aware kernels by assuming that the machines have a single NUMA node. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Topology topology must match the current machine. </dd>
+<dd> Topology topology must match the current machine. </dd>
 <p> The behavior of libnuma is undefined if the kernel is not NUMA-aware. (when CONFIG_NUMA is not set in the kernel configuration). This helper and libnuma may thus not be strictly compatible in this case, which may be detected by checking whether numa_available() returns -1.</dl>
 <h2>Function Documentation</h2>
 <h3>static int hwloc_cpuset_from_linux_libnuma_ulongs (<code>hwloc_topology_t</code> topology, <code>hwloc_cpuset_t</code> cpuset, const unsigned long * mask, unsigned long maxnode) [inline], [static]</h3>

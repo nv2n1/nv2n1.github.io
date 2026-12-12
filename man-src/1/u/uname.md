@@ -10,31 +10,31 @@ description: "uname – print system information"
 
 <p> uname &#8211; print system information </p>
 <h2>SYNOPSIS</h2>
-<p> <code>uname</code> [<i>,OPTION/</i>]&#8230;</p>
+<p> <code>uname</code> [<i>OPTION</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Print certain system information. With no OPTION, same as <code>-s</code>.</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
+<dt><code>-a</code>, <code>--all</code></dt>
 <dd> print all information, in the following order, except omit <code>-p</code> and <code>-i</code> if unknown:</dd>
-<dt><code>-s</code>, <code>&#8211;kernel-name</code></dt>
+<dt><code>-s</code>, <code>--kernel-name</code></dt>
 <dd> print the kernel name</dd>
-<dt><code>-n</code>, <code>&#8211;nodename</code></dt>
+<dt><code>-n</code>, <code>--nodename</code></dt>
 <dd> print the network node hostname</dd>
-<dt><code>-r</code>, <code>&#8211;kernel-release</code></dt>
+<dt><code>-r</code>, <code>--kernel-release</code></dt>
 <dd> print the kernel release</dd>
-<dt><code>-v</code>, <code>&#8211;kernel-version</code></dt>
+<dt><code>-v</code>, <code>--kernel-version</code></dt>
 <dd> print the kernel version</dd>
-<dt><code>-m</code>, <code>&#8211;machine</code></dt>
+<dt><code>-m</code>, <code>--machine</code></dt>
 <dd> print the machine hardware name</dd>
-<dt><code>-p</code>, <code>&#8211;processor</code></dt>
+<dt><code>-p</code>, <code>--processor</code></dt>
 <dd> print the processor type (non-portable)</dd>
-<dt><code>-i</code>, <code>&#8211;hardware-platform</code></dt>
+<dt><code>-i</code>, <code>--hardware-platform</code></dt>
 <dd> print the hardware platform (non-portable)</dd>
-<dt><code>-o</code>, <code>&#8211;operating-system</code></dt>
+<dt><code>-o</code>, <code>--operating-system</code></dt>
 <dd> print the operating system</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by David MacKenzie.</p>

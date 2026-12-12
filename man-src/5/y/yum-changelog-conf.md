@@ -16,7 +16,7 @@ description: "yum-changelog.conf(5)"
 <p><code><a href="/docs/linux/man/5-yum-changelog-conf/">yum-changelog.conf</a>(5)</code> utilizes configuration options in the form of</p>
 <dl>
 <dt>OPTION=VALUE</dt>
-<dd></dd></dl>
+</dl>
 <h2>Option</h2>
 <dl>
 <dt>when</dt>
@@ -61,7 +61,7 @@ description: "yum-changelog.conf(5)"
 <dl>
 <dd>Chitlesh Goorah &lt;chitlesh [at] fedoraproject.org&gt;</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-yum-changelog/">yum-changelog</a>(1)</code> </p>

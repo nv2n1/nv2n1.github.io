@@ -13,8 +13,7 @@ description: "rio_set_port_lockout – Sets/clears LOCKOUT bit (RIO EM 1.3) for 
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to RIO device control structure</dd></dl>
+<dd>Pointer to RIO device control structure</dd></dl>
 <p> <i>pnum</i></p>
 <dl>
 <dd>Switch port number to set LOCKOUT bit</dd></dl>

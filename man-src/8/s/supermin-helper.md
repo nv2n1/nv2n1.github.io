@@ -22,15 +22,13 @@ description: "supermin-helper – Reconstruct initramfs from supermin appliance.
 <p> <tt>&quot;kernel&quot;</tt>, <tt>&quot;initrd&quot;</tt> and <tt>&quot;appliance&quot;</tt> are the temporary output files that this script produces. These output files are meant to be used just for booting the appliance, and should be deleted straight afterwards. The extra <tt>&quot;appliance&quot;</tt> parameter is only required when the format is <tt>&quot;ext2&quot;</tt>. None of these parameters are needed for the checksum output <tt>&quot;-f checksum&quot;</tt>.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Display brief command line usage, and exit.</dd>
 <dt><code>-f fmt</code></dt>
-<dd>
-</dd><dt><code>&#8211;format fmt</code></dt>
+<dt><code>--format fmt</code></dt>
 <dd>Select the output format for the appliance. Possible formats are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>cpio</dt>
 <dd>A Linux initramfs. This is the default. </dd>
 <p> In this case you have to supply names for the <tt>&quot;kernel&quot;</tt> and <tt>&quot;initrd&quot;</tt>, where the <tt>&quot;initrd&quot;</tt> is the appliance. </p>
@@ -44,13 +42,12 @@ description: "supermin-helper – Reconstruct initramfs from supermin appliance.
 <p> You can use this in order to cache the output of a previous run of this program: computing the checksum is much quicker than building an appliance, and you only need to invalidate the cache (and consequently rebuild the appliance) when the checksum changes. Note that the host_cpu and the UID of the current user are included in the checksum.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
-<dt><code>&#8211;copy-kernel</code></dt>
+</dl>
+<dt><code>--copy-kernel</code></dt>
 <dd>Copy the kernel instead of symlinking to the kernel in <tt>&quot;/boot&quot;</tt>. </dd>
 <p> This is fractionally slower, but is necessary if you want to change the permissions or SELinux label on the kernel.</p>
 <dt><code>-k file</code></dt>
-<dd>
-</dd><dt><code>&#8211;kmods file</code></dt>
+<dt><code>--kmods file</code></dt>
 <dd>If this option is specified, then <tt>&quot;file&quot;</tt> should be a list of wildcards matching kernel module names, eg: </dd>
 <pre> virtio*.ko
  scsi*.ko
@@ -58,21 +55,16 @@ description: "supermin-helper – Reconstruct initramfs from supermin appliance.
 <p>In this case, only kernel modules matching those wildcards will be included in the output appliance. Note: You must resolve any dependencies yourself as this does not pull in dependent modules automatically. </p>
 <p> If this option is not specified, then every kernel module from the host will be included. This is safer, but can produce rather large appliances which need a lot more memory to boot.</p>
 <dt><code>-u user</code></dt>
-<dd>
-</dd><dt><code>&#8211;user user</code></dt>
-<dd>
-</dd><dt><code>-g group</code></dt>
-<dd>
-</dd><dt><code>&#8211;group group</code></dt>
+<dt><code>--user user</code></dt>
+<dt><code>-g group</code></dt>
+<dt><code>--group group</code></dt>
 <dd>Run supermin-helper as an alternate user and/or group. <tt>&quot;user&quot;</tt> and <tt>&quot;group&quot;</tt> can be specified as either a name, which will be resolved using the system name service, or a uid/gid. Use of these options requires root privileges. </dd>
 <p> Use of these options is required if running supermin-helper as root with the effective uid/gid set to non-root. Bash will reset the effective uid/gid to the real uid/gid when invoked. As supermin-helper uses bash in parts, this will result in the creation of an appliance with a mixture of ownerships.</p>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Enable verbose messages (give multiple times for more verbosity).</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Display version number and exit.</dd></dl>
 <h2>Compressed Input Files</h2>
 <p>supermin-helper ≥ 4.1.4 supports gzip-compressed input cpio image files. <tt>&quot;hostfiles&quot;</tt> cannot be compressed. </p>

@@ -54,10 +54,8 @@ description: "FvwmTabs – a generic tabbing module for the fvwm window manager.
 <dt>*FvwmTabs: fontSelector <i>fontProgram</i></dt>
 <dd>The external font chooser program to launch when dynamically changing fonts. The default <i>fontProgram</i> is <i>gfontsel &#8211;print -f &#8220;%f&#8221;</i>. Anti-gnome users might try <i>xfontsel -print -pattern &#8220;%f&#8221;</i>. If set to <i>none</i>, no font menu options will appear.</dd>
 <dt>*FvwmTabs: autoSwallowClass <i>className</i> [<i>tabManagerId</i>], &#8230;</dt>
-<dd>
-</dd><dt>*FvwmTabs: autoSwallowResource <i>resourceName</i> [<i>tabManagerId</i>], &#8230;</dt>
-<dd>
-</dd><dt>*FvwmTabs: autoSwallowName <i>name</i> [<i>tabManagerId</i>], &#8230;</dt>
+<dt>*FvwmTabs: autoSwallowResource <i>resourceName</i> [<i>tabManagerId</i>], &#8230;</dt>
+<dt>*FvwmTabs: autoSwallowName <i>name</i> [<i>tabManagerId</i>], &#8230;</dt>
 <dd>Specify windows to swallow automatically. These are comma-separated lists that specify the class/resource/name of a window &amp; an optional tab-manager id into which the window should be swallowed. By default, the tab-manager id increments from zero &#8211; ie. 0 is the first tab-manager created, 1 the second, etc, but it may be overridden by specifying an argument to the <i>NewTabber</i> function. (No whitespace is allowed in tabber ids.) You can alternatively specify &#8216;any&#8217; or &#8216;lastFocus&#8217; which will put the window in the tab-manager with the least number of tabs or the last focused tab-manager, respectively. If no tab-manager number is specified, an implicit default value of &#8216;any&#8217; is used. Note that <i>className</i>/<i>resourceName</i>/<i>name</i> can be a (Perl) regular expression.</dd>
 <dt>*FvwmTabs: balloonBG <i>color</i></dt>
 <dd>The backgound color of the balloon popups that appear over the tab buttons. The default color is <i>#C0C080</i>.</dd>

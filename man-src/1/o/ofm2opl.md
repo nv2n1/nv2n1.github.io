@@ -45,8 +45,7 @@ description: "ofm2opl – convert Omega and TeX font-metric files to property-li
 <h2>AUTHOR</h2>
 <p> According to the WEB documentation: </p>
 <dl>
-<dt>
-</dt><dd> The first <code>TFtoPL</code> program was designed by Leo Guibas in the summer of 1978. Contributions by Frank Liang, Doug Wyatt, and Lyle Ramshaw also had a significant effect on the evolution of the present code. </dd>
+<dd> The first <code>TFtoPL</code> program was designed by Leo Guibas in the summer of 1978. Contributions by Frank Liang, Doug Wyatt, and Lyle Ramshaw also had a significant effect on the evolution of the present code. </dd>
 <p> Extensions for an enhanced ligature mechanism were added by D.E. Knuth in 1989. </p>
 <p> Extensions to handle extended font metric files (&#8220;OFM&#8221;) were added by John Plaice in December 1995 and January 1996, resulting in the new program <code>OFM2OPL</code>.</dl>
 <p> <code>ofm2opl</code> is based on the WEB source code for <code><a href="/docs/linux/man/1-tftopl/">tftopl</a></code>(1), although nowadays it is a link to <code>omfonts</code>, implemented entirely in C. </p>

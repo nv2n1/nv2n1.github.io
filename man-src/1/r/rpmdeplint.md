@@ -17,9 +17,9 @@ rpmdeplint COMMAND[--repo NAME, PATH][RPMPATH]
 <p> The <code>rpmdeplint</code> command will test dependency satisfiability of given RPM packages against given repositories.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;repo NAME,PATH</code></dt>
+<dt><code>--repo NAME,PATH</code></dt>
 <dd> You can provide multiple repos of each type. The NAME may be anything you choose. The path must either be a filesystem path or a URL. In either case, the path is expected to point at <i>repodata/repomd.xml</i>.</dd>
-<dt><code>&#8211;repos-from-system</code></dt>
+<dt><code>--repos-from-system</code></dt>
 <dd> Use yum repos from the system-wide configuration in <code>/etc/yum.conf</code> and <code>/etc/yum.repos.d/</code><i>*</i>.repo. Repos which are disabled in the configuration (<code>enabled=0</code>) are ignored. </dd>
 <p> This option can be combined with one or more <i>&#8211;repo</i> options.</dl>
 <h2>ARGUMENTS</h2>

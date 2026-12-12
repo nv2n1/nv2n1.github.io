@@ -16,23 +16,23 @@ description: "cargo-pkgid – Print a fully qualified package specification"
 <p> This command requires that a lockfile is available and dependencies have been fetched.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print this message.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;manifest-path </code>PATH</dt>
+<dt><code>--manifest-path </code>PATH</dt>
 <dd> Path to the manifest to the package to clean.</dd>
 <dl>
 </dl>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Use verbose output.</dd>
 <dl>
 </dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> No output printed to stdout.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;color </code>WHEN</dt>
+<dt><code>--color </code>WHEN</dt>
 <dd> Coloring: auto, always, never.</dd>
 <dl>
 </dl>
@@ -40,26 +40,23 @@ description: "cargo-pkgid – Print a fully qualified package specification"
 <h2>EXAMPLES</h2>
 <p> Retrive package specification for foo package</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-$&nbsp;<wbr>cargo pkgid foo
+$&nbsp;cargo pkgid foo
 </pre>
 </dd></dl>
 <p> Retrieve package specification for version 1.0.0 of foo</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-$&nbsp;<wbr>cargo pkgid foo:1.0.0
+$&nbsp;cargo pkgid foo:1.0.0
 </pre>
 </dd></dl>
 <p> Retrive package specification for foo from crates.io</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-$&nbsp;<wbr>cargo pkgid crates.io/foo
+$&nbsp;cargo pkgid crates.io/foo
 </pre>
 </dd></dl>
 <h2>SEE ALSO</h2>

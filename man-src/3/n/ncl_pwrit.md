@@ -4,6 +4,7 @@ name: "ncl_pwrit"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_pwrit/"
+description: "PWRIT - draws a specified text string at a specified position in the user coordinate system. The call has arguments specifying the size, orientation, and..."
 ---
 
 PWRIT - draws a specified text string at a specified position in the user coordinate system. The call has arguments specifying the size, orientation, and centering of the string.
@@ -34,7 +35,7 @@ CALL PWRIT (PX,PY,CH,NC,IS,IO,IC)
 </dt><dd>(an input expression of type INTEGER) specifies the rotation angle of the text string. IO is measured in degrees counter-clockwise from a horizontal orientation.
 </dd><dt>IC
 </dt><dd>(an input expression of type INTEGER) specifies the centering option, as follows:
-</dd><dl><dd></dd><dl><dt>&lt;0
+</dd><dl><dl><dt>&lt;0
 </dt><dd>(PX,PY) will be in the vertical center of the left edge of the leftmost character in the original horizontal string.
 </dd><dt>=0
 </dt><dd>(PX,PY) will be in the center of the text extent rectangle.

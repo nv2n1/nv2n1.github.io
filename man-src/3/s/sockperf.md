@@ -4,6 +4,7 @@ name: "sockperf"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sockperf/"
+description: "sockperf - SockPerf is a tool for network performance measurement written in C++."
 ---
 
 sockperf - SockPerf is a tool for network performance measurement written in C++.
@@ -211,7 +212,7 @@ SockPerf package contains few scripts that allow to generate special formatted f
 </dt><dd>Configure the routing table to map multicast addresses to the IPoIB interface on both client and server machines, as follows:</dd></dl>
  
 
- <pre>route add -net 224.0.0.0 netmask 240.0.0.0 dev ib0</pre>&nbsp;<wbr>In this case, ib0 is the IPoIB interface.
+ <pre>route add -net 224.0.0.0 netmask 240.0.0.0 dev ib0</pre>&nbsp;In this case, ib0 is the IPoIB interface.
 <dl><dt>&bull;
 </dt><dd>Run the server as follows:</dd></dl>
  
@@ -258,7 +259,7 @@ sockperf: ---&gt; &lt;MIN&gt; observation = 36.438</pre>
 </dt><dd>Configure the routing table to map multicast addresses to the Ethernet interface on both client and server machines, as follows:</dd></dl>
  
 
- <pre>route add -net 224.0.0.0 netmask 240.0.0.0 dev eth2</pre>&nbsp;<wbr>In this case, eth2 is the Ethernet interface.
+ <pre>route add -net 224.0.0.0 netmask 240.0.0.0 dev eth2</pre>&nbsp;In this case, eth2 is the Ethernet interface.
 <dl><dt>&bull;
 </dt><dd>Run the server as follows:</dd></dl>
  
@@ -305,7 +306,7 @@ sockperf: ---&gt; &lt;MIN&gt; observation = 36.438</pre>
 </dt><dd>Configure the routing table to map multicast addresses to the IPoIB interface on both client and server machines, as follows:</dd></dl>
  
 
- <pre>route add -net 224.0.0.0 netmask 240.0.0.0 dev ib0</pre>&nbsp;<wbr>In this case, ib0 is the IPoIB interface.
+ <pre>route add -net 224.0.0.0 netmask 240.0.0.0 dev ib0</pre>&nbsp;In this case, ib0 is the IPoIB interface.
 <dl><dt>&bull;
 </dt><dd>Run the server as follows:</dd></dl>
  
@@ -518,7 +519,7 @@ Download sockperf-&lt;version&gt;.tar.gz.
 
  Uncompress *.tar.gz file in Unix systems in the same folder with the file by runing the following command in the shell: 
 
- <pre>tar -zxvf sockperf-&lt;version&gt;.tar.gz</pre>&nbsp;<wbr>or 2 command:&nbsp;<wbr> 
+ <pre>tar -zxvf sockperf-&lt;version&gt;.tar.gz</pre>&nbsp;or 2 command:&nbsp; 
 
  <pre>gzip -d ./sockperf-&lt;version&gt;.tar.gz
 tar -xf ./sockperf-&lt;version&gt;.tar</pre>The sockperf package uses the GNU autotools compilation and installation framework. 

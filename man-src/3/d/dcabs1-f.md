@@ -18,7 +18,7 @@ description: "dcabs1.f –"
 <dl COMPACT>
 <dd>
 <pre> DCABS1 computes absolute value of a double complex number </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

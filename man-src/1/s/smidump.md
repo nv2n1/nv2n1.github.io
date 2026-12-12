@@ -15,29 +15,29 @@ description: "smidump – dump SMI or SPPI modules in various formats"
 <p> The <code>smidump</code> program is used to dump the contents of a single MIB or PIB module or a collection of modules to stdout in a selectable output format. This format may be a simple tree of nodes, types or imported modules, but also a format fully compliant to SMIv1, SMIv2, SPPI or SMIng or CORBA IDL or C source code. Smidump can thus be used to convert modules from SMIv2 to SMIng and from SMIng to SMIv2, or to develop template based agent code.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show the smidump version and exit.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show a help text and exit. The help text contains a list of all supported output formats.</dd>
-<dt><code>-c </code><i>file</i><code>, &#8211;config=</code><i>file</i></dt>
+<dt><code>-c </code><i>file</i><code>, --config=</code><i>file</i></dt>
 <dd> Read <i>file</i> instead of any other (global and user) configuration file.</dd>
-<dt><code>-f </code><i>format</i><code>, &#8211;format=</code><i>format</i></dt>
+<dt><code>-f </code><i>format</i><code>, --format=</code><i>format</i></dt>
 <dd> Use <i>format</i> when dumping a module. Supported output formats are described below. The default output format is SMIng. The <i>format</i> argument is case insensitive.</dd>
-<dt><code>-l </code><i>level</i><code>, &#8211;level=</code><i>level</i></dt>
+<dt><code>-l </code><i>level</i><code>, --level=</code><i>level</i></dt>
 <dd> Report errors and warnings up to the given severity <i>level</i>. See the <a href="/docs/linux/man/1-smilint/">smilint</a>(1) manual page for a description of the error levels. The default error level is 3.</dd>
-<dt><code>-s, &#8211;severity</code></dt>
+<dt><code>-s, --severity</code></dt>
 <dd> Show the error severity in brackets before error messages.</dd>
-<dt><code>-m, &#8211;error-names</code></dt>
+<dt><code>-m, --error-names</code></dt>
 <dd> Show the error names in braces before error messages.</dd>
-<dt><code>-o </code><i>name</i><code>, &#8211;output=</code><i>name</i><code></dt>
+<dt><code>-o </code><i>name</i><code>, --output=</code><i>name</i><code></dt>
 <dd> Write the output in one or multiple files instead of stdout. The file name(s) are derived from the </code><i>name</i> argument. Not all format support this option.</dd>
-<dt><code>-p </code><i>module</i><code>, &#8211;preload=</code><i>module</i></dt>
+<dt><code>-p </code><i>module</i><code>, --preload=</code><i>module</i></dt>
 <dd> Preload the module <i>module</i> before reading the main module(s). This may be helpful if an incomplete main module misses to import some definitions.</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Suppress comments from dumped modules. What kind of information gets suppressed depends on the output format.</dd>
-<dt><code>-u, &#8211;unified</code></dt>
+<dt><code>-u, --unified</code></dt>
 <dd> Dump a unified output in case of multiple <i>module(s)</i> instead of multiple concatenated output sections. This is not supported for all output formats.</dd>
-<dt><code>-k, &#8211;keep-going</code></dt>
+<dt><code>-k, --keep-going</code></dt>
 <dd> Continue as much as possible after serious parse errors. Note that the output generated after serious parse errors may be incomplete and should be used with care.</dd>
 <dt><i>module(s)</i></dt>
 <dd> These are the module(s) to be dumped. If a module argument represents a path name (identified by containing at least one dot or slash character), this is assumed to be the exact file to read. Otherwise, if a module is identified by its plain module name, it is searched according to libsmi internal rules. See <code>smi_config(3)</code> for more details.</dd></dl>

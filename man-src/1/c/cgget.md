@@ -17,19 +17,19 @@ description: "cgget – print parameter(s) of given group(s)"
 <dl>
 <dt><code>&lt;path&gt;</code></dt>
 <dd> is the name of the cgroup which should be read. This parameter can be used multiple times. </dd>
-<dt><code>-a, &#8211;all</code></dt>
+<dt><code>-a, --all</code></dt>
 <dd> print the variables for all controllers which consist in the given cgroup </dd>
 <dt><code>-g &lt;controller&gt;</code></dt>
 <dd> defines controllers whose values should be displayed. This option can be used multiple times. </dd>
 <dt><code>-g &lt;controller&gt;:&lt;path&gt;</code></dt>
 <dd> defines control groups whose values should be displayed. This option can be used multiple times. </dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> display help and exit </dd>
 <dt><code>-n</code></dt>
 <dd> do not print headers, i.e. names of groups. </dd>
-<dt><code>-r, &#8211;variable &lt;name&gt;</code></dt>
+<dt><code>-r, --variable &lt;name&gt;</code></dt>
 <dd> defines parameter to display. This option can be used multiple times. </dd>
-<dt><code>-v, &#8211;values-only</code></dt>
+<dt><code>-v, --values-only</code></dt>
 <dd> print only values, not parameter names. </dd>
 </dl>
 <h2>EXAMPLES</h2>

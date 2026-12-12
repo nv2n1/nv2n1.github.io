@@ -10,36 +10,36 @@ description: "autom4te – Generate files and scripts thanks to M4"
 
 <p> autom4te &#8211; Generate files and scripts thanks to M4 </p>
 <h2>SYNOPSIS</h2>
-<p> <code>autom4te</code> [<i>,OPTION/</i>]&#8230; [<i>,FILES/</i>]</p>
+<p> <code>autom4te</code> [<i>OPTION</i>]&#8230; [<i>FILES</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> Run GNU M4 on the FILES, avoiding useless runs. Output the traces if tracing, the frozen file if freezing, otherwise the expansion of the FILES. </p>
 <p> If some of the FILES are named &#8216;FILE.m4f&#8217; they are considered to be M4 frozen files of all the previous files (which are therefore not loaded). If &#8216;FILE.m4f&#8217; is not found, then &#8216;FILE.m4&#8217; will be used, together with all the previous files. </p>
 <p> Some files may be optional, i.e., will only be processed if found in the include path, but then must end in &#8216;.m4?&#8217;; the question mark is not part of the actual file name.</p>
 <h3>Operation modes:</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> print this help, then exit</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> print version number, then exit</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> verbosely report processing</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> don&#8217;t remove temporary files</dd>
-<dt><code>-o</code>, <code>&#8211;output</code>=<i>,FILE/</i></dt>
+<dt><code>-o</code>, <code>--output</code>=<i>FILE</i></dt>
 <dd> save output in FILE (defaults to &#8216;-&#8216;, stdout)</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd> don&#8217;t rely on cached values</dd>
-<dt><code>-W</code>, <code>&#8211;warnings</code>=<i>,CATEGORY/</i></dt>
+<dt><code>-W</code>, <code>--warnings</code>=<i>CATEGORY</i></dt>
 <dd> report the warnings falling in CATEGORY</dd>
-<dt><code>-l</code>, <code>&#8211;language</code>=<i>,LANG/</i></dt>
+<dt><code>-l</code>, <code>--language</code>=<i>LANG</i></dt>
 <dd> specify the set of M4 macros to use</dd>
-<dt><code>-C</code>, <code>&#8211;cache</code>=<i>,DIRECTORY/</i></dt>
+<dt><code>-C</code>, <code>--cache</code>=<i>DIRECTORY</i></dt>
 <dd> preserve results for future runs in DIRECTORY</dd>
-<dt><code>&#8211;no-cache</code></dt>
+<dt><code>--no-cache</code></dt>
 <dd> disable the cache</dd>
-<dt><code>-m</code>, <code>&#8211;mode</code>=<i>,OCTAL/</i></dt>
+<dt><code>-m</code>, <code>--mode</code>=<i>OCTAL</i></dt>
 <dd> change the non trace output file mode (0666)</dd>
-<dt><code>-M</code>, <code>&#8211;melt</code></dt>
+<dt><code>-M</code>, <code>--melt</code></dt>
 <dd> don&#8217;t use M4 frozen files</dd></dl>
 <h3>Languages include:</h3>
 <dl>
@@ -82,19 +82,19 @@ description: "autom4te – Generate files and scripts thanks to M4"
 <p> The environment variables &#8216;M4&#8217; and &#8216;WARNINGS&#8217; are honored.</p>
 <h3>Library directories:</h3>
 <dl>
-<dt><code>-B</code>, <code>&#8211;prepend-include</code>=<i>,DIR/</i></dt>
+<dt><code>-B</code>, <code>--prepend-include</code>=<i>DIR</i></dt>
 <dd> prepend directory DIR to search path</dd>
-<dt><code>-I</code>, <code>&#8211;include</code>=<i>,DIR/</i></dt>
+<dt><code>-I</code>, <code>--include</code>=<i>DIR</i></dt>
 <dd> append directory DIR to search path</dd></dl>
 <h3>Tracing:</h3>
 <dl>
-<dt><code>-t</code>, <code>&#8211;trace</code>=<i>,MACRO[/</i>:FORMAT]</dt>
+<dt><code>-t</code>, <code>--trace</code>=<i>MACRO[</i>:FORMAT]</dt>
 <dd> report the MACRO invocations</dd>
-<dt><code>-p</code>, <code>&#8211;preselect</code>=<i>,MACRO/</i></dt>
+<dt><code>-p</code>, <code>--preselect</code>=<i>MACRO</i></dt>
 <dd> prepare to trace MACRO in a future run</dd></dl>
 <h3>Freezing:</h3>
 <dl>
-<dt><code>-F</code>, <code>&#8211;freeze</code></dt>
+<dt><code>-F</code>, <code>--freeze</code></dt>
 <dd> produce an M4 frozen state file for FILES</dd></dl>
 <h3>FORMAT defaults to &#8216;$f:$l:$n:$%&#8217;, and can use the following escapes:</h3>
 <dl>
@@ -130,6 +130,5 @@ description: "autom4te – Generate files and scripts thanks to M4"
 <p> <code><a href="/docs/linux/man/1-autoconf/">autoconf</a></code>(1), <code><a href="/docs/linux/man/1-automake/">automake</a></code>(1), <code><a href="/docs/linux/man/1-autoreconf/">autoreconf</a></code>(1), <code><a href="/docs/linux/man/1-autoupdate/">autoupdate</a></code>(1), <code><a href="/docs/linux/man/1-autoheader/">autoheader</a></code>(1), <code><a href="/docs/linux/man/1-autoscan/">autoscan</a></code>(1), <code><a href="/docs/linux/man/1-config-guess/">config.guess</a></code>(1), <code><a href="/docs/linux/man/1-config-sub/">config.sub</a></code>(1), <code><a href="/docs/linux/man/1-ifnames/">ifnames</a></code>(1), <code><a href="/docs/linux/man/1-libtool/">libtool</a></code>(1). </p>
 <p> The full documentation for <code>autom4te</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>autom4te</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info autom4te</code></dd></dl>
+<dd> <code>info autom4te</code></dd></dl>
 <p> should give you access to the complete manual. </p>

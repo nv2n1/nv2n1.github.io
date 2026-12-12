@@ -10,10 +10,10 @@ description: "lesskey – specify key bindings for less"
 
 <p> lesskey &#8211; specify key bindings for less </p>
 <h2>SYNOPSIS (deprecated)</h2>
-<p> <code>lesskey [-o output] [&#8211;] [input]</code><br/>
- <code>lesskey [&#8211;output=output] [&#8211;] [input]</code><br/>
+<p> <code>lesskey [-o output] [--] [input]</code><br/>
+ <code>lesskey [--output=output] [--] [input]</code><br/>
  <code>lesskey -V</code><br/>
- <code>lesskey &#8211;version</code></p>
+ <code>lesskey --version</code></p>
 <h2>SCOPE</h2>
 <p> This document describes the format of the <i>lesskey</i> source file, which is used by <i>less</i> version 582 and later. In previous versions of <i>less</i>, a separate program called <i>lesskey</i> was used to compile the <i>lesskey </i> source file into a format understood by <i>less</i>. This compilation step is no longer required and the <i>lesskey</i> program is therefore deprecated although the file format remains supported by <i>less</i> itself. </p>
 <h2>FILE FORMAT</h2>
@@ -30,20 +30,18 @@ description: "lesskey – specify key bindings for less"
 <p> The command section begins with the line </p>
 <p> #command </p>
 <p> If the command section is the first section in the file, this line may be omitted. The command section consists of lines of the form: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><i>string</i> &lt;whitespace&gt; <i>action</i> [extra-string] &lt;newline&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>string</i> &lt;whitespace&gt; <i>action</i> [extra-string] &lt;newline&gt;</p>
 <p> Whitespace is any sequence of one or more spaces and/or tabs. The <i>string</i> is the command key(s) which invoke the action. The <i>string</i> may be a single command key, or a sequence of up to 15 keys. The <i>action</i> is the name of the less action, from the list below. The characters in the <i>string</i> may appear literally, or be prefixed by a caret to indicate a control key. A backslash followed by one to three octal digits may be used to specify a character by its octal value. A backslash followed by certain characters specifies input characters as follows:</p>
 <dl>
 <dt></dt>
 <dd> BACKSPACE</dd>
 <dt></dt>
 <dd> ESCAPE</dd>
-<dt>
-</dt>
+
 <dd> NEWLINE</dd>
-<dt>
-</dt>
+
 <dd> RETURN</dd>
-<dt>	</dt>
+
 <dd> TAB</dd>
 <dt>\ku</dt>
 <dd> UP ARROW</dd>
@@ -68,8 +66,7 @@ description: "lesskey – specify key bindings for less"
 <h2>EXAMPLE</h2>
 <p> The following input file describes the set of default command keys used by less: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table>
 <tr VALIGN=top>
 <td>#command</td>
@@ -682,8 +679,7 @@ description: "lesskey – specify key bindings for less"
 <h2>EXAMPLE</h2>
 <p> The following input file describes the set of default line-editing keys used by less: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table>
 <tr VALIGN=top>
 <td>#line-edit</td>

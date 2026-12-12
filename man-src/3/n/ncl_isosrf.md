@@ -4,6 +4,7 @@ name: "ncl_isosrf"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_isosrf/"
+description: "ISOSRF - Draws an isosurface."
 ---
 
 ISOSRF - Draws an isosurface. 
@@ -37,7 +38,7 @@ ISOSRF - Draws an isosurface.
 </dt><dd>(an input expression of type REAL) is the value of fiso in the equation f(u,v,w)=fiso, which defines the isosurface to be drawn.
 </dd><dt>IFLAG
 </dt><dd>(an input expression of type INTEGER) serves two purposes:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The absolute value of IFLAG determines which type of lines are drawn to approximate the isosurface. Three types of lines are considered: lines of constant U, lines of constant V, and lines of constant W. The following table lists the types of lines drawn for various values of ABS(IFLAG): 
  <table> <tr VALIGN=top><td>ABS(IFLAG)</td><td ALIGN=center>Constant U</td><td ALIGN=center>Constant V</td><td ALIGN=center>Constant W
 </td></tr><tr VALIGN=top><td ALIGN=center>1</td><td ALIGN=center>no</td><td ALIGN=center>no</td><td ALIGN=center>yes

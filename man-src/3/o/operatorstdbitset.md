@@ -4,6 +4,7 @@ name: "operatorstdbitset"
 section: "3"
 letter: "o"
 url: "/docs/linux/man/3-operatorstdbitset/"
+description: "operator&,|,^(std::bitset) - operator&,|,^(std::bitset)"
 ---
 
 operator&amp;,|,^(std::bitset) - operator&amp;,|,^(std::bitset)
@@ -65,9 +66,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;b1 &amp; b2: 0010 
-&nbsp;<wbr>&nbsp;b1 | b2: 0111 
-&nbsp;<wbr>&nbsp;b1 ^ b2: 0101
+&nbsp;&nbsp;b1 &amp; b2: 0010 
+&nbsp;&nbsp;b1 | b2: 0111 
+&nbsp;&nbsp;b1 ^ b2: 0101
 
 <h2>See also</h2>
 

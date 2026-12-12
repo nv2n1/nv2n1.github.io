@@ -4,6 +4,7 @@ name: "ncl_agback"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_agback/"
+description: "AGBACK - Draws the background specified by the current values of the control parameters - the primary parameters with default values or with values supplied..."
 ---
 
 AGBACK - Draws the background specified by the current values of the control parameters - the primary parameters with default values or with values supplied by the user, and the secondary parameters with values computed by AGSTUP. 

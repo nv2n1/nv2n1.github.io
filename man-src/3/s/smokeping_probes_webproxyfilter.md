@@ -4,6 +4,7 @@ name: "smokeping_probes_webproxyfilter"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_webproxyfilter/"
+description: "Smokeping::probes::WebProxyFilter - tests webproxy filter performance and function."
 ---
 
 Smokeping::probes::WebProxyFilter - tests webproxy filter performance and function. 

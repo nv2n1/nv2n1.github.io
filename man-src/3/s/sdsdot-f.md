@@ -16,7 +16,7 @@ description: "sdsdot.f –"
 <h3>REAL function sdsdot (integerN, realSB, real, dimension(*)SX, integerINCX, real, dimension(*)SY, integerINCY)</h3>
 <p><code>SDSDOT</code> <code>Purpose: </code></p>
 <dl>
-<dd>&nbsp;<wbr></dd></dl>
+<dd>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

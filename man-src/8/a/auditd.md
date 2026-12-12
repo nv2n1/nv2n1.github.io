@@ -9,7 +9,7 @@ description: "auditd – The Linux Audit daemon"
 
 <p>auditd &#8211; The Linux Audit daemon</p>
 <h2>Synopsis</h2>
-<p><code>auditd</code> [<code>-f</code>]&nbsp;<wbr>[<code>-l</code>]&nbsp;<wbr>[<code>-n</code>]&nbsp;<wbr>[<code>-s disable|enable|nochange</code>]</p>
+<p><code>auditd</code> [<code>-f</code>]&nbsp;[<code>-l</code>]&nbsp;[<code>-n</code>]&nbsp;[<code>-s disable|enable|nochange</code>]</p>
 <h2>Description</h2>
 <p><code>auditd</code> is the userspace component to the Linux Auditing System. It&#8217;s responsible for writing audit records to the disk. Viewing the logs is done with the <code>ausearch</code> or <code>aureport</code> utilities. Configuring the audit system or loading rules is done with the <code>auditctl</code> utility. During startup, the rules in <i>/etc/audit/audit.rules</i> are read by <code>auditctl</code> and loaded into the kernel. Alternately, there is also an <code>augenrules</code> program that reads rules located in <i>/etc/audit/rules.d/</i> and compiles them into an audit.rules file. The audit daemon itself has some configuration options that the admin may wish to customize. They are found in the <code>auditd.conf</code> file.</p>
 <h2>Options</h2>

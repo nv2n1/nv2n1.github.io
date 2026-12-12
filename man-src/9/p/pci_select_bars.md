@@ -4,6 +4,7 @@ name: "pci_select_bars"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_select_bars/"
+description: "pci_select_bars - Make BAR mask from the type of resource"
 ---
 
 pci_select_bars - Make BAR mask from the type of resource
@@ -15,7 +16,7 @@ pci_select_bars - Make BAR mask from the type of resource
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the PCI device for which BAR mask is made</dd></dl>
+<dl><dd>the PCI device for which BAR mask is made</dd></dl>
  
 
  <i>flags</i>

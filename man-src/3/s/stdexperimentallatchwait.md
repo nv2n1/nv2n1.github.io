@@ -4,6 +4,7 @@ name: "stdexperimentallatchwait"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentallatchwait/"
+description: "std::experimental::latch::wait - std::experimental::latch::wait"
 ---
 
 std::experimental::latch::wait - std::experimental::latch::wait

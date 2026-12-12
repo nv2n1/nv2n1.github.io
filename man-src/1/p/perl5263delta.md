@@ -5,6 +5,7 @@ name: "perl5263delta"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perl5263delta/"
+description: "perl5263delta - what is new for perl v5.26.3"
 ---
 
 perl5263delta - what is new for perl v5.26.3 
@@ -143,20 +144,10 @@ perl5263delta - what is new for perl v5.26.3
 
 
 <dt><a HREF="#lbAJ">Incompatible Changes</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAK">Modules and Pragmata</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAM">Diagnostics</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAP">Acknowledgements</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAQ">Reporting Bugs</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAR">Give Thanks</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAS">SEE ALSO</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAK">Modules and Pragmata</a>
+</dt><dt><a HREF="#lbAM">Diagnostics</a>
+</dt><dt><a HREF="#lbAP">Acknowledgements</a>
+</dt><dt><a HREF="#lbAQ">Reporting Bugs</a>
+</dt><dt><a HREF="#lbAR">Give Thanks</a>
+</dt><dt><a HREF="#lbAS">SEE ALSO</a>
+</dt></dl>

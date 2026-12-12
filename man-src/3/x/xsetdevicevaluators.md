@@ -4,6 +4,7 @@ name: "xsetdevicevaluators"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xsetdevicevaluators/"
+description: "XSetDeviceValuators - initialize the valuators on an extension input device"
 ---
 
 XSetDeviceValuators - initialize the valuators on an extension input device 

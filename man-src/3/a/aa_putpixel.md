@@ -5,6 +5,7 @@ name: "aa_putpixel"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-aa_putpixel/"
+description: "aa_putpixel - put pixel to emulated framebuffer #include <aalib.h> void aa_putpixel ( aa_context *c, int x, int y, int color );"
 ---
 
 <p> aa_putpixel - put pixel to emulated framebuffer  </p>
@@ -12,13 +13,13 @@ url: "/docs/linux/man/3-aa_putpixel/"
 <p> <code> #include &lt;aalib.h&gt; </p>
 <p>void aa_putpixel <br/>
  ( <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>aa_context *c,<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>aa_context *c,<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>int x,<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>int x,<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>int y,<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>int y,<br/>
  <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>int color<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>int color<br/>
  <br/>
  ); </code>  </p>
 <h2>PARAMETERS</h2>

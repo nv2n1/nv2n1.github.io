@@ -13,8 +13,7 @@ description: "sata_link_hardreset – reset link via SATA phy reset"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>link to reset</dd></dl>
+<dd>link to reset</dd></dl>
 <p> <i>timing</i></p>
 <dl>
 <dd>timing parameters { interval, duration, timeout } in msec</dd></dl>

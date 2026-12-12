@@ -13,8 +13,7 @@ description: "irq_alloc_generic_chip – Allocate a generic chip and initialize 
 <h2>Arguments</h2>
 <p><i>name</i></p>
 <dl>
-<dd>
-</dd><dd>Name of the irq chip</dd></dl>
+<dd>Name of the irq chip</dd></dl>
 <p> <i>num_ct</i></p>
 <dl>
 <dd>Number of irq_chip_type instances associated with this</dd></dl>

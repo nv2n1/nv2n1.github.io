@@ -35,14 +35,10 @@ description: "voikkospell – test program for Voikko spell checker"
 <dt><code>-l</code></dt>
 <dd> Prints a list of available dictionary variants and exits. The first variant is the default to be used when no specific variant has been requested.</dd>
 <dt><code>ignore_nonwords=</code><i>n</i></dt>
-<dd>
-</dd><dt><code>accept_first_uppercase=</code><i>n</i></dt>
-<dd>
-</dd><dt><code>accept_extra_hyphens=</code><i>n</i></dt>
-<dd>
-</dd><dt><code>accept_missing_hyphens=</code><i>n</i></dt>
-<dd>
-</dd><dt><code>ocr_suggestions=</code><i>n</i></dt>
+<dt><code>accept_first_uppercase=</code><i>n</i></dt>
+<dt><code>accept_extra_hyphens=</code><i>n</i></dt>
+<dt><code>accept_missing_hyphens=</code><i>n</i></dt>
+<dt><code>ocr_suggestions=</code><i>n</i></dt>
 <dd>
  Set the value of the specified boolean option. <i>n</i> can be either 0 (false) or 1 (true).</dd></dl>
 <h2>COMMON OPTIONS</h2>
@@ -56,9 +52,9 @@ description: "voikkospell – test program for Voikko spell checker"
 <dt><code>ignore_numbers=</code><i>n</i></dt>
 <dd> (voikkospell, voikkohyphenate)<br/>
  Set the value of the specified boolean option. <i>n</i> can be either 0 (false) or 1 (true).</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print a help message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version numbers for libvoikko and the test tool.</dd></dl>
 <h2>AUTHOR</h2>
 <p> voikkospell and this manual page were written by Harri Pitk&auml;nen (hatapitk [at] iki.fi). </p>

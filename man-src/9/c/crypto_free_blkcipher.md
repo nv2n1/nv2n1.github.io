@@ -13,8 +13,7 @@ description: "crypto_free_blkcipher – zeroize and free the block cipher handle
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>cipher handle to be freed</dd></dl>
+<dd>cipher handle to be freed</dd></dl>
 <h2>Authors</h2>
 <p><code>Stephan Mueller</code> &lt;smueller [at] chronox.de&gt;</p>
 <dl>

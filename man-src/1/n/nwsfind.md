@@ -16,11 +16,9 @@ description: "nwsfind – Find a NetWare Server"
 <h2>OPTIONS</h2>
 <p> <code>name</code></p>
 <dl>
-<dt>
-</dt><dd> If you look for a specific server, you should give nwsfind this argument. If you omit it, nwsfind looks for the server nearest to you.</dd></dl>
+<dd> If you look for a specific server, you should give nwsfind this argument. If you omit it, nwsfind looks for the server nearest to you.</dd></dl>
 <p> <code>-t</code> <i>type</i></p>
 <dl>
-<dt>
-</dt><dd> By default nwsfind looks for file servers. In case you want to look up another server type, you have to specify its numerical type as <code>type.</code></dd></dl>
+<dd> By default nwsfind looks for file servers. In case you want to look up another server type, you have to specify its numerical type as <code>type.</code></dd></dl>
 <h2>CREDITS</h2>
 <p> nwsfind was written by Volker Lendecke (lendecke [at] math.uni-goettingen.de) </p>

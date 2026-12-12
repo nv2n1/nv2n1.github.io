@@ -13,8 +13,7 @@ description: "get_pfn_range_for_nid – Return the start and end page frames for
 <h2>Arguments</h2>
 <p><i>nid</i></p>
 <dl>
-<dd>
-</dd><dd>The nid to return the range for. If MAX_NUMNODES, the min and max PFN are returned.</dd></dl>
+<dd>The nid to return the range for. If MAX_NUMNODES, the min and max PFN are returned.</dd></dl>
 <p> <i>start_pfn</i></p>
 <dl>
 <dd>Passed by reference. On return, it will have the node start_pfn.</dd></dl>

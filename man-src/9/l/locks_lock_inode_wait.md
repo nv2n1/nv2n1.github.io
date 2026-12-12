@@ -4,6 +4,7 @@ name: "locks_lock_inode_wait"
 section: "9"
 letter: "l"
 url: "/docs/linux/man/9-locks_lock_inode_wait/"
+description: "locks_lock_inode_wait - Apply a lock to an inode"
 ---
 
 locks_lock_inode_wait - Apply a lock to an inode
@@ -15,7 +16,7 @@ locks_lock_inode_wait - Apply a lock to an inode
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>inode of the file to apply to</dd></dl>
+<dl><dd>inode of the file to apply to</dd></dl>
  
 
  <i>fl</i>

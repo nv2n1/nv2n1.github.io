@@ -12,25 +12,25 @@ description: "qwtchangelog – What's new in Qwt 6.1"
 <dl>
 <dt>&bull;</dt>
 <dd><code>QwtPlotBarChart</code> </dd>
-<p>&nbsp;<wbr>Bar chart, see&nbsp;<wbr>&#8216;examples/distrowatch&#8217;</p>
+<p>&nbsp;Bar chart, see&nbsp;&#8216;examples/distrowatch&#8217;</p>
 <dt>&bull;</dt>
 <dd><code>QwtPlotMultiBarChart</code> </dd>
-<p>&nbsp;<wbr>Chart of grouped bars &#8211; stacked or aligned side by side. See&nbsp;<wbr>&#8216;examples/barchart&#8217;</p>
+<p>&nbsp;Chart of grouped bars &#8211; stacked or aligned side by side. See&nbsp;&#8216;examples/barchart&#8217;</p>
 <dt>&bull;</dt>
 <dd><code>QwtPlotTradingCurve</code> </dd>
-<p>&nbsp;<wbr>Candlestick or OHLC charts typically used to describe price movements over time. See&nbsp;<wbr>&#8216;examples/stockchart&#8217;</p>
+<p>&nbsp;Candlestick or OHLC charts typically used to describe price movements over time. See&nbsp;&#8216;examples/stockchart&#8217;</p>
 <dt>&bull;</dt>
 <dd><code>QwtPlotShapeItem</code> </dd>
-<p>&nbsp;<wbr>A plot item to display rectangles, circles, polygons and all other type of shapes&nbsp;<wbr>(&nbsp;<wbr>built from intersections or unifications&nbsp;<wbr>), that can be expressed by a QPainterPath. See&nbsp;<wbr>&#8216;examples/itemeditor&#8217;</p>
+<p>&nbsp;A plot item to display rectangles, circles, polygons and all other type of shapes&nbsp;(&nbsp;built from intersections or unifications&nbsp;), that can be expressed by a QPainterPath. See&nbsp;&#8216;examples/itemeditor&#8217;</p>
 <dt>&bull;</dt>
 <dd><code>QwtPlotLegendItem</code> </dd>
-<p>&nbsp;<wbr>A legend on the plot canvas. See&nbsp;<wbr>&#8216;examples/legends&#8217;</p>
+<p>&nbsp;A legend on the plot canvas. See&nbsp;&#8216;examples/legends&#8217;</p>
 <dt>&bull;</dt>
 <dd><code>QwtPlotZoneItem</code> </dd>
-<p>&nbsp;<wbr>A horizontal or vertical section</p>
+<p>&nbsp;A horizontal or vertical section</p>
 <dt>&bull;</dt>
 <dd><code>QwtPlotTextLabel</code> </dd>
-<p>&nbsp;<wbr>In opposite to a&nbsp;<wbr><code>QwtPlotMarker</code>&nbsp;<wbr>the text is not aligned to a plot coordinate but according to the geometry of the canvas&nbsp;<wbr>(&nbsp;<wbr>f.e top/centered for a title&nbsp;<wbr>). See&nbsp;<wbr>&#8216;playground/curvetracker&#8217;.</dl>
+<p>&nbsp;In opposite to a&nbsp;<code>QwtPlotMarker</code>&nbsp;the text is not aligned to a plot coordinate but according to the geometry of the canvas&nbsp;(&nbsp;f.e top/centered for a title&nbsp;). See&nbsp;&#8216;playground/curvetracker&#8217;.</dl>
 <h2>Scales beyond linear and logarithmic transformations</h2>
 <p>QwtScaleTransformation has been replaced by <code>QwtTransform</code> and its derived classes: </p>
 <dl>
@@ -49,13 +49,13 @@ description: "qwtchangelog – What's new in Qwt 6.1"
 <dl>
 <dt>&bull;</dt>
 <dd><code>QwtDate</code> </dd>
-<p>&nbsp;<wbr>A collection of methods to convert between QDateTime and doubles</p>
+<p>&nbsp;A collection of methods to convert between QDateTime and doubles</p>
 <dt>&bull;</dt>
 <dd><code>QwtDateScaleEngine</code> </dd>
-<p>&nbsp;<wbr>A scale engine that aligns and finds ticks in terms of datetime units.</p>
+<p>&nbsp;A scale engine that aligns and finds ticks in terms of datetime units.</p>
 <dt>&bull;</dt>
 <dd><code>QwtDateScaleDraw</code> </dd>
-<p>&nbsp;<wbr>A scale draw mapping values to datetime strings.</dl>
+<p>&nbsp;A scale draw mapping values to datetime strings.</dl>
 <p> Scales for Qt::UTC and Qt::LocalTime are supported.</p>
 <h2>Redesign of the dial and meter widgets</h2>
 <p>Many parts of the class design of the dial and meter widgets were left over from the 90s ( Qwt 0.2, Qt 1.1 ). </p>
@@ -83,10 +83,10 @@ description: "qwtchangelog – What's new in Qwt 6.1"
 <dl>
 <dt>&bull;</dt>
 <dd>examples/legends </dd>
-<p>&nbsp;<wbr>shows how to use the new legend system</p>
+<p>&nbsp;shows how to use the new legend system</p>
 <dt>&bull;</dt>
 <dd>examples/stockchart </dd>
-<p>&nbsp;<wbr>implementats a QTreeView with checkable items as legend</dl>
+<p>&nbsp;implementats a QTreeView with checkable items as legend</dl>
 <h2>Off-screen paint device for vector graphics</h2>
 <p><code>QwtGraphic</code> can be copied like QImage or QPixmap but is scalable like QSvgGenerator. It is implemented as a record/replay paint device like QPicture.</p>
 <h2>QwtWidgetOverlay</h2>
@@ -156,7 +156,7 @@ plot-&gt;setCanvas( canvas );</pre>
 <dl>
 <dt>&bull;</dt>
 <dd>QwtScaleDiv::isValid(), QwtScaleDiv::invalidate() </dd>
-<p>&nbsp;<wbr>The valid state was left over from early Qwt versions indicating a state of the autoscaler.</dl>
+<p>&nbsp;The valid state was left over from early Qwt versions indicating a state of the autoscaler.</dl>
 <h3>QwtScaleEngine</h3>
 <p>The following methods have been added: </p>
 <dl>
@@ -179,25 +179,25 @@ plot-&gt;setCanvas( canvas );</pre>
 <dl>
 <dt>&bull;</dt>
 <dd><code>QwtWeedingCurveFitter</code> </dd>
-<p>&nbsp;<wbr><code>QwtWeedingCurveFitter::setChunkSize()</code>&nbsp;<wbr>has been added, with drastic performance improvements for huge sets of points.</p>
+<p>&nbsp;<code>QwtWeedingCurveFitter::setChunkSize()</code>&nbsp;has been added, with drastic performance improvements for huge sets of points.</p>
 <dt>&bull;</dt>
 <dd><code>QwtPlotRenderer</code> The frame of the plot canvas can be rendered, what makes the result even closer to WYSWYG. <code>QwtPlotRenderer::exportTo()</code> has been added.</dd>
 <dt>&bull;</dt>
 <dd><code>QwtSystemClock</code> For Qt &gt;= 4.9 <code>QwtSystemClock</code> uses QElapsedTimer internally. As it doesn&#8217;t support a similar feature, QwtSystemClock::precision() has been removed.</dd>
 <dt>&bull;</dt>
 <dd>QwtPlotAbstractSeriesItem </dd>
-<p>&nbsp;<wbr>QwtPlotAbstractSeriesItem has been split into&nbsp;<wbr><code>QwtPlotSeriesItem</code>&nbsp;<wbr>and QwtPlotAbstractSeriesStore.</p>
+<p>&nbsp;QwtPlotAbstractSeriesItem has been split into&nbsp;<code>QwtPlotSeriesItem</code>&nbsp;and QwtPlotAbstractSeriesStore.</p>
 <dt>&bull;</dt>
 <dd><code>QwtText</code> </dd>
-<p>&nbsp;<wbr>A metatype declaration has been added, so that&nbsp;<wbr><code>QwtText</code>&nbsp;<wbr>can be used with QVariant.</p>
+<p>&nbsp;A metatype declaration has been added, so that&nbsp;<code>QwtText</code>&nbsp;can be used with QVariant.</p>
 <dt>&bull;</dt>
 <dd><code>QwtEventPattern</code>, <code>QwtPanner</code>, <code>QwtMagnifier</code> </dd>
-<p>&nbsp;<wbr>Forgotten Qt3 leftovers have been fixed: int -&gt;&nbsp;<wbr>Qt::KeyboardModifiers</p>
+<p>&nbsp;Forgotten Qt3 leftovers have been fixed: int -&gt;&nbsp;Qt::KeyboardModifiers</p>
 <dt>&bull;</dt>
 <dd>QPen Qt5/Qt4 incompatibility The default pen width for Qt5 is 1, what makes it a non cosmetic. To hide this nasty incompatibility several setPen() methods have been added the build pens with a width 0. See QPen::isCosmetic(),</dd>
 <dt>&bull;</dt>
 <dd>qwtUpperSampleIndex() </dd>
-<p>&nbsp;<wbr>A binary search algorithm for sorted samples</p>
+<p>&nbsp;A binary search algorithm for sorted samples</p>
 <dt>&bull;</dt>
 <dd><code>QwtMatrixRasterData</code> <code>QwtMatrixRasterData::setValue()</code> has been added</dd>
 <dt>&bull;</dt>

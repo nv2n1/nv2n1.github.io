@@ -5,6 +5,7 @@ name: "gnudos"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gnudos/"
+description: "GnuDOS - The GnuDOS library for GNU/Linux Version 1.9"
 ---
 
 GnuDOS - The GnuDOS library for GNU/Linux Version 1.9

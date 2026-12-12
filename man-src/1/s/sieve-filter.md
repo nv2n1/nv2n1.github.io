@@ -22,7 +22,7 @@ description: "sieve-filter – Pigeonhole's Sieve mailbox filter tool"
 <p> <code>MAKING A BACKUP IS IMPERATIVE FOR ANY IMPORTANT MAIL!</code> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c&nbsp;<wbr></code><i>config-file</i></dt>
+<dt><code>-c&nbsp;</code><i>config-file</i></dt>
 <dd> Alternative Dovecot configuration file path.</dd>
 <dt><code>-C</code></dt>
 <dd> Force compilation. By default, the compiled binary is stored on disk. When this binary is found during the next execution of <code>sieve-filter</code> and its modification time is more recent than the script file, it is used and the script is not compiled again. This option forces the script to be compiled, thus ignoring any present binary. Refer to <code><a href="/docs/linux/man/1-sievec/">sievec</a></code>(1) for more information about Sieve compilation.</dd>
@@ -30,22 +30,22 @@ description: "sieve-filter – Pigeonhole's Sieve mailbox filter tool"
 <dd> Enable Sieve debugging.</dd>
 <dt><code>-e</code></dt>
 <dd> Turns on execution mode. By default, the sieve-filter command runs in simulation mode in which it changes nothing, meaning that no mailbox is altered in any way and no actions are performed. It only prints what would be done. Using this option, the sieve-filter command becomes active and performs the requested actions.</dd>
-<dt><code>-m&nbsp;<wbr></code><i>default-mailbox</i></dt>
+<dt><code>-m&nbsp;</code><i>default-mailbox</i></dt>
 <dd> The mailbox where the (implicit) <code>keep</code> Sieve action stores messages. This is equal to the <i>source-mailbox</i> by default. Specifying a different folder will have the effect of moving (or copying if <code>-W</code> is omitted) all kept messages to the indicated folder, instead of just leaving them in the <i>source-mailbox</i>. Refer to the explanation of the <i>source-mailbox</i> argument for more information on mailbox naming.</dd>
-<dt><code>-q&nbsp;<wbr></code><i>output-mailbox&nbsp;<wbr></i><code>[not implemented yet]</code></dt>
+<dt><code>-q&nbsp;</code><i>output-mailbox&nbsp;</i><code>[not implemented yet]</code></dt>
 <dd> Store outgoing e-mail into the indicated <i>output-mailbox</i>. By default, the sieve-filter command ignores Sieve actions such as redirect, reject, vacation and notify, but using this option outgoing messages can be appended to the indicated mailbox. This option has no effect in simulation mode. Flags of redirected messages are not preserved.</dd>
-<dt><code>-Q&nbsp;<wbr></code><i>mail-command&nbsp;<wbr></i><code>[not implemented yet]</code></dt>
+<dt><code>-Q&nbsp;</code><i>mail-command&nbsp;</i><code>[not implemented yet]</code></dt>
 <dd> Send outgoing e-mail (e.g. as produced by redirect, reject and vacation) through the specified program. By default, the sieve-filter command ignores Sieve actions such as redirect, reject, vacation and notify, but using this option outgoing messages can be fed to the <code>stdin</code> of an external shell command. This option has no effect in simulation mode. Unless you really know what you are doing, <code>DO NOT USE THIS TO FEED MAIL TO SENDMAIL!</code>.</dd>
-<dt><code>-s&nbsp;<wbr></code><i>script-file&nbsp;<wbr></i><code>[not implemented yet]</code></dt>
+<dt><code>-s&nbsp;</code><i>script-file&nbsp;</i><code>[not implemented yet]</code></dt>
 <dd> Specify additional scripts to be executed before the main script. Multiple <code>-s</code> arguments are allowed and the specified scripts are executed sequentially in the order specified at the command line.</dd>
-<dt><code>-u&nbsp;<wbr></code><i>user</i></dt>
+<dt><code>-u&nbsp;</code><i>user</i></dt>
 <dd> Run the Sieve script for the given <i>user</i>.</dd>
 <dt><code>-v</code></dt>
 <dd> Produce verbose output during filtering.</dd>
 <dt><code>-W</code></dt>
 <dd> Enables write access to the <i>source-mailbox</i>. This allows (re)moving the messages from the <i>source-mailbox</i>, changing their contents, and changing the assigned IMAP flags and keywords.</dd>
-<dt><code>-x&nbsp;<wbr></code><i>extensions</i></dt>
-<dd> Set the available extensions. The parameter is a space-separated list of the active extensions. By prepending the extension identifiers with <code>+</code> or <code>&#8211;</code>, extensions can be included or excluded relative to the configured set of active extensions. If no extensions have a <code>+</code> or <code>&#8211;</code> prefix, only those extensions that are explicitly listed will be enabled. Unknown extensions are ignored and a warning is produced. </dd>
+<dt><code>-x&nbsp;</code><i>extensions</i></dt>
+<dd> Set the available extensions. The parameter is a space-separated list of the active extensions. By prepending the extension identifiers with <code>+</code> or <code>--</code>, extensions can be included or excluded relative to the configured set of active extensions. If no extensions have a <code>+</code> or <code>--</code> prefix, only those extensions that are explicitly listed will be enabled. Unknown extensions are ignored and a warning is produced. </dd>
 <p> For example <code>-x</code> &quot;+imapflags -enotify&quot; will enable the deprecated imapflags extension and disable the enotify extension. The rest of the active extensions depends on the <i>sieve_extensions</i> and <i>sieve_global_extensions</i> settings. By default, i.e. when <i>sieve_extensions</i> and <i>sieve_global_extensions</i> remain unconfigured, all supported extensions are available, except for deprecated extensions or those that are still under development. </p>
 </dl>
 <h2>ARGUMENTS</h2>
@@ -61,23 +61,21 @@ description: "sieve-filter – Pigeonhole's Sieve mailbox filter tool"
 <dd> Specifies what is done with messages in the <i>source-mailbox</i> that where not kept or otherwise stored by the Sieve script; i.e. those messages that would normally be discarded if the Sieve script were executed at delivery. The <i>discard-action</i> parameter accepts one of the following values:</dd>
 <dl>
 <dl>
-<dt><code>keep&nbsp;<wbr></code>(default)</dt>
+<dt><code>keep&nbsp;</code>(default)</dt>
 <dd> Keep discarded messages in source mailbox.</dd>
-<dt><code>move&nbsp;<wbr></code><i>mailbox</i></dt>
+<dt><code>move&nbsp;</code><i>mailbox</i></dt>
 <dd> Move discarded messages to the indicated <i>mailbox</i>. This is for instance useful to move messages to a Trash mailbox. Refer to the explanation of the <i>source-mailbox</i> argument for more information on mailbox naming.</dd>
 <dt><code>delete</code></dt>
 <dd> Flag discarded messages as \DELETED.</dd>
 <dt><code>expunge</code></dt>
 <dd> Expunge discarded messages, meaning that these are removed irreversibly when the tool finishes filtering.</dd></dl>
 </dl>
-<dt>
-</dt><dd> When the <code>-W</code> option is not specified, the <i>source-mailbox</i> is immutable and the specified <i>discard-action</i> has no effect. This means that messages are at most <i>copied</i> to a new location. In contrast, when the <code>-W</code> is specified, messages that are successfully stored somewhere else by the Sieve script are <code>always</code> expunged from the <i>source-mailbox</i>, with the effect that these are thus <i>moved</i> to the new location. This happens irrespective of the specified <i>discard-action</i>. Remember: only discarded messages are affected by the specified <i>discard-action</i>. </dd>
+<dd> When the <code>-W</code> option is not specified, the <i>source-mailbox</i> is immutable and the specified <i>discard-action</i> has no effect. This means that messages are at most <i>copied</i> to a new location. In contrast, when the <code>-W</code> is specified, messages that are successfully stored somewhere else by the Sieve script are <code>always</code> expunged from the <i>source-mailbox</i>, with the effect that these are thus <i>moved</i> to the new location. This happens irrespective of the specified <i>discard-action</i>. Remember: only discarded messages are affected by the specified <i>discard-action</i>. </dd>
 </dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>[&#8230;]</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>EXIT STATUS</h2>
 <p> <code>sieve-filter</code> will exit with one of the following values:</p>
 <dl>

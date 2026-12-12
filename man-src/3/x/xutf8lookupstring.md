@@ -18,8 +18,7 @@ description: "XmbLookupString, XwcLookupString, Xutf8LookupString – obtain com
 <dt><i>buffer_return</i></dt>
 <dd>Returns a multibyte string or wide character string (if any) from the input method.</dd>
 <dt><i>bytes_buffer</i></dt>
-<dd>
-</dd><dt><i>wchars_buffer</i></dt>
+<dt><i>wchars_buffer</i></dt>
 <dd>Specifies space available in the return buffer.</dd>
 <dt><i>event</i></dt>
 <dd>Specifies the key event to be used.</dd>

@@ -4,6 +4,7 @@ name: "ncl_shgetnp"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_shgetnp/"
+description: "SHGETNP - find the nearest points to a specified point in 3-space."
 ---
 
 SHGETNP - find the nearest points to a specified point in 3-space.

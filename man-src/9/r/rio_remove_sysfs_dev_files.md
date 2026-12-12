@@ -13,8 +13,7 @@ description: "rio_remove_sysfs_dev_files – cleanup RIO specific sysfs files"
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>device whose entries we should free</dd></dl>
+<dd>device whose entries we should free</dd></dl>
 <h2>Description</h2>
 <p>Cleanup when <i>rdev</i> is removed from sysfs.</p>
 <h2>Author</h2>

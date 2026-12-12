@@ -11,12 +11,11 @@ description: "XkbGetKeyVirtualModMap – Obtain the virtual modifier map (the vm
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Status XkbGetKeyVirtualModMap</code> <code>(Display *</code><i>dpy</i><code>,</code> <code>unsigned int </code><i>first</i><code>,</code> <code>unsigned int </code><i>num</i><code>,</code> <code>XkbDescPtr </code><i>xkb</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; dpy</i></dt>
-<dd>
-</dd><dd>connection to server</dd>
+<dd>connection to server</dd>
 <dt><i>&#8211; first</i></dt>
 <dd>keycode of first key to fetch</dd>
 <dt><i>&#8211; num</i></dt>

@@ -4,6 +4,7 @@ name: "pci_disable_sriov"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_disable_sriov/"
+description: "pci_disable_sriov - disable the SR-IOV capability"
 ---
 
 pci_disable_sriov - disable the SR-IOV capability
@@ -15,7 +16,7 @@ pci_disable_sriov - disable the SR-IOV capability
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the PCI device</dd></dl>
+<dl><dd>the PCI device</dd></dl>
 
 <h2>Copyright</h2>
 

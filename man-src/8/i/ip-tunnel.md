@@ -46,8 +46,7 @@ KEY := { DOTTED_QUAD | NUMBER }
 <dt><code>ip tunnel delete</code></dt>
 <dd>destroy a tunnel</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>name</code><i> NAME </i><code>(default)</code></dt>
 <dd>select the tunnel device name.</dd>
 <dt><code>mode</code><i> MODE</i></dt>
@@ -59,14 +58,11 @@ KEY := { DOTTED_QUAD | NUMBER }
 <dt><code>local</code><i> ADDRESS</i></dt>
 <dd>set the fixed local address for tunneled packets. It must be an address on another interface of this host.</dd>
 <dt><code>ttl</code><i> N</i></dt>
-<dd>
-</dd><dt><code>hoplimit</code><i> N</i></dt>
+<dt><code>hoplimit</code><i> N</i></dt>
 <dd>set a fixed TTL (IPv4) or hoplimit (IPv6) <i>N</i> on tunneled packets. <i>N</i> is a number in the range 1&#8211;255. 0 is a special value meaning that packets inherit the TTL value. The default value for IPv4 tunnels is: <code>inherit</code>. The default value for IPv6 tunnels is: <code>64</code>.</dd>
 <dt><code>tos</code><i> T</i></dt>
-<dd>
-</dd><dt><code>dsfield</code><i> T</i></dt>
-<dd>
-</dd><dt><code>tclass</code><i> T</i></dt>
+<dt><code>dsfield</code><i> T</i></dt>
+<dt><code>tclass</code><i> T</i></dt>
 <dd>set the type of service (IPv4) or traffic class (IPv6) field on tunneled packets, which can be specified as either a two-digit hex value (e.g. c0) or a predefined string (e.g. internet). The value <code>inherit</code> causes the field to be copied from the original IP header. The values <code>inherit/</code><i>STRING</i> or <code>inherit/</code><i>00</i><code>..</code><i>ff</i> will set the field to <i>STRING</i> or <i>00</i>..<i>ff</i> when tunneling non-IP packets. The default value is 00.</dd>
 <dt><code>dev</code><i> NAME</i></dt>
 <dd>bind the tunnel to the device <i>NAME</i> so that tunneled packets will only be routed via this device and will not be able to escape to another device when the route to endpoint changes.</dd>
@@ -75,10 +71,8 @@ KEY := { DOTTED_QUAD | NUMBER }
 <dt><code>ignore-df</code></dt>
 <dd>enable IPv4 DF suppression on this tunnel. Normally datagrams that exceed the MTU will be fragmented; the presence of the DF flag inhibits this, resulting instead in an ICMP Unreachable (Fragmentation Required) message. Enabling this attribute causes the DF flag to be ignored.</dd>
 <dt><code>key</code><i> K</i></dt>
-<dd>
-</dd><dt><code>ikey</code><i> K</i></dt>
-<dd>
-</dd><dt><code>okey</code><i> K</i></dt>
+<dt><code>ikey</code><i> K</i></dt>
+<dt><code>okey</code><i> K</i></dt>
 <dd>(<code> only GRE tunnels </code>) use keyed GRE with key <i>K</i>. <i>K</i> is either a number or an IP address-like dotted quad. The <code>key</code> parameter sets the key to use in both directions. The <code>ikey</code> and <code>okey</code> parameters set different keys for input and output.</dd>
 <dt><code>csum</code>, <code>icsum</code>, <code>ocsum</code></dt>
 <dd>(<code> only GRE tunnels </code>) generate/require checksums for tunneled packets. The <code>ocsum</code> flag calculates checksums for outgoing packets. The <code>icsum</code> flag requires that all input packets have the correct checksum. The <code>csum</code> flag is equivalent to the combination <code>icsum ocsum</code>.</dd>
@@ -94,15 +88,12 @@ KEY := { DOTTED_QUAD | NUMBER }
 <dt><code>ip tunnel prl</code></dt>
 <dd>potential router list (ISATAP only)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>dev</code><i> NAME</i></dt>
 <dd>mandatory device name.</dd>
 <dt><code>prl-default</code><i> ADDR</i></dt>
-<dd>
-</dd><dt><code>prl-nodefault</code><i> ADDR</i></dt>
-<dd>
-</dd><dt><code>prl-delete</code><i> ADDR</i></dt>
+<dt><code>prl-nodefault</code><i> ADDR</i></dt>
+<dt><code>prl-delete</code><i> ADDR</i></dt>
 <dd>Add or delete <code>ADDR</code> as a potential router or default router.</dd></dl>
 </dl>
 <dt><code>ip tunnel show</code></dt>

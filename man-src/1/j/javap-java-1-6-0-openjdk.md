@@ -138,8 +138,8 @@ javap -J-Djava.security.manager -J-Djava.security.policy=MyPolicy MyClassName</c
 <dt>CLASSPATH</dt>
 <dd>Used to provide the system a path to user-defined classes. Directories are separated by colons, for example, For example:</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>See Also</h2>
 <p>javac, java, jdb, javah, javadoc </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

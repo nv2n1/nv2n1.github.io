@@ -27,17 +27,17 @@ description: "gvmap – find clusters and create a geographical map highlighting
 <dt><code>-c</code><i> k</i></dt>
 <dd> The integer k specifies color scheme used to color the countries. By default k = 1.</dd>
 <dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;Acceptable values are:</dt>
+&nbsp;&nbsp;&nbsp;Acceptable values are:</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;0 : no polygons<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;1 : pastel<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;2 : blue to yellow<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;3 : white to red<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;4 : light grey to red<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;5 : primary colors<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;6 : sequential single hue red<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;7 : sequential single hue lighter red<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;8 : light grey</dd>
+&nbsp;&nbsp;&nbsp;0 : no polygons<br/>
+&nbsp;&nbsp;&nbsp;1 : pastel<br/>
+&nbsp;&nbsp;&nbsp;2 : blue to yellow<br/>
+&nbsp;&nbsp;&nbsp;3 : white to red<br/>
+&nbsp;&nbsp;&nbsp;4 : light grey to red<br/>
+&nbsp;&nbsp;&nbsp;5 : primary colors<br/>
+&nbsp;&nbsp;&nbsp;6 : sequential single hue red<br/>
+&nbsp;&nbsp;&nbsp;7 : sequential single hue lighter red<br/>
+&nbsp;&nbsp;&nbsp;8 : light grey</dd>
 <dt><code>-c_opacity=</code><i>xy</i></dt>
 <dd> Specifies a two-character hexadecimal string specifying the opacity of the polygons.</dd>
 <dt><code>-C</code><i> d</i></dt>
@@ -67,12 +67,12 @@ description: "gvmap – find clusters and create a geographical map highlighting
 <dt><code>-p</code><i> k</i></dt>
 <dd> Indicates what level of points should be shown. By default, no points are shown.</dd>
 <dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;Acceptable values are:</dt>
+&nbsp;&nbsp;&nbsp;Acceptable values are:</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;0 : no points<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;1 : all points<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;2 : label points<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;3 : random/artificial points</dd>
+&nbsp;&nbsp;&nbsp;0 : no points<br/>
+&nbsp;&nbsp;&nbsp;1 : all points<br/>
+&nbsp;&nbsp;&nbsp;2 : label points<br/>
+&nbsp;&nbsp;&nbsp;3 : random/artificial points</dd>
 <dt><code>-Q</code></dt>
 <dd> Use modularity quality for clustering rather than the default modularity clustering.</dd>
 <dt><code>-r</code><i> k</i></dt>

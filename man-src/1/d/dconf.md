@@ -30,49 +30,38 @@ description: "dconf – Simple tool for manipulating a dconf database"
 <h2>COMMANDS</h2>
 <p> <code>read</code></p>
 <dl>
-<dt>
-</dt><dd> Read the value of a key.</dd></dl>
+<dd> Read the value of a key.</dd></dl>
 <p> <code>list</code></p>
 <dl>
-<dt>
-</dt><dd> List the sub-keys and sub-directories of a directory.</dd></dl>
+<dd> List the sub-keys and sub-directories of a directory.</dd></dl>
 <p> <code>write</code></p>
 <dl>
-<dt>
-</dt><dd> Write a new value to a key.</dd></dl>
+<dd> Write a new value to a key.</dd></dl>
 <p> <code>reset</code></p>
 <dl>
-<dt>
-</dt><dd> Reset a key or an entire directory. For directories, <code>-f</code> must be specified.</dd></dl>
+<dd> Reset a key or an entire directory. For directories, <code>-f</code> must be specified.</dd></dl>
 <p> <code>compile</code></p>
 <dl>
-<dt>
-</dt><dd> Compile a binary database from keyfiles. </dd>
+<dd> Compile a binary database from keyfiles. </dd>
 <p> The result is always in little-endian byte order, so it can be safely installed in &#8216;share&#8217;. If it is used on a big endian machine, dconf will automatically byteswap the contents on read.</dl>
 <p> <code>update</code></p>
 <dl>
-<dt>
-</dt><dd> Update the system dconf databases.</dd></dl>
+<dd> Update the system dconf databases.</dd></dl>
 <p> <code>watch</code></p>
 <dl>
-<dt>
-</dt><dd> Watch a key or directory for changes.</dd></dl>
+<dd> Watch a key or directory for changes.</dd></dl>
 <p> <code>dump</code></p>
 <dl>
-<dt>
-</dt><dd> Dump an entire subpath to stdout. The output is in a keyfile-like format, with values in GVariant syntax.</dd></dl>
+<dd> Dump an entire subpath to stdout. The output is in a keyfile-like format, with values in GVariant syntax.</dd></dl>
 <p> <code>load</code></p>
 <dl>
-<dt>
-</dt><dd> Populate a subpath from stdin. The expected format is the same as produced by <code>dump</code>. Attempting to change non-writable keys cancels the load command. To ignore changes to non-writable keys instead, use <code>-f</code>.</dd></dl>
+<dd> Populate a subpath from stdin. The expected format is the same as produced by <code>dump</code>. Attempting to change non-writable keys cancels the load command. To ignore changes to non-writable keys instead, use <code>-f</code>.</dd></dl>
 <p> <code>help</code></p>
 <dl>
-<dt>
-</dt><dd> Display help and exit. If <i>COMMAND</i> is given, display help for this command.</dd></dl>
+<dd> Display help and exit. If <i>COMMAND</i> is given, display help for this command.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> <code>DCONF_PROFILE</code></p>
 <dl>
-<dt>
-</dt><dd> This environment variable determines which dconf profile to use. See <code><a href="/docs/linux/man/7-dconf/">dconf</a></code>(7).</dd></dl>
+<dd> This environment variable determines which dconf profile to use. See <code><a href="/docs/linux/man/7-dconf/">dconf</a></code>(7).</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/7-dconf/">dconf</a></code>(7), <code><a href="/docs/linux/man/1-gsettings/">gsettings</a></code>(1), <code><a href="/docs/linux/man/1-dconf-editor/">dconf-editor</a></code>(1) </p>

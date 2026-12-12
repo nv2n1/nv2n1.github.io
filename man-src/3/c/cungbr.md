@@ -18,8 +18,7 @@ description: "cungbr.f –"
 <p> <code>CUNGBR</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 CUNGBR generates one of the complex unitary matrices Q or P **H
                                                               determined by CGEBRD when reducing a complex matrix A to bidiagonal
@@ -32,11 +31,10 @@ if m
 if k
 &gt;= n, P **H = G(n - 1)...G(2) G(1) and CUNGBR returns P * *H as an N - by - N matrix.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>VECT</i> </dd>
+<dd> <i>VECT</i> </dd>
 <pre>
           VECT is CHARACTER*1
           Specifies whether the matrix Q or the matrix P**H is
@@ -111,18 +109,16 @@ if VECT
           = 0:  successful exit
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> April 2012</dd></dl>
+<dd> April 2012</dd></dl>
 <p> Definition at line 158 of file cungbr.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

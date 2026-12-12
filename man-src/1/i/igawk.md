@@ -16,8 +16,7 @@ description: "igawk – gawk with include files"
 <p> <i>Igawk</i> is a simple shell script that adds the ability to have &#8220;include files&#8221; to <i><a href="/docs/linux/man/1-gawk/">gawk</a></i>(1). </p>
 <p> AWK programs for <i>igawk</i> are the same as for <i>gawk</i>, except that, in addition, you may have lines like</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code> @include getopt.awk </code> </p>
 </dd></dl>
 <p> in your program to include the file <code>getopt.awk</code> from either the current directory or one of the other directories in the search path.</p>

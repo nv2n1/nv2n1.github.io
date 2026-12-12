@@ -15,19 +15,19 @@ description: "systemd-binfmt.service, systemd-binfmt – Configure additional bi
 <p>systemd-binfmt.service is an early boot service that registers additional binary formats for executables in the kernel. </p>
 <p> See <code><a href="/docs/linux/man/5-binfmt-d/">binfmt.d</a></code>(5) for information about the configuration of this service.</p>
 <h2>Options</h2>
-<p><code>&#8211;unregister</code></p>
+<p><code>--unregister</code></p>
 <dl>
 <dd>If passed, instead of registering configured binary formats in the kernel, the reverse operation is executed: all currently registered binary formats are unregistered from the kernel.</dd></dl>
-<p> <code>&#8211;cat-config</code></p>
+<p> <code>--cat-config</code></p>
 <dl>
 <dd>Copy the contents of config files to standard output. Before each file, the filename is printed as a comment.</dd></dl>
-<p> <code>&#8211;no-pager</code></p>
+<p> <code>--no-pager</code></p>
 <dl>
 <dd>Do not pipe output into a pager.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Print a short help text and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Print a short version string and exit.</dd></dl>
 <h2>See Also</h2>

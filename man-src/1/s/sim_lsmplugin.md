@@ -23,8 +23,7 @@ description: "sim_lsmplugin — LibStorageMgmt simulator python plugin"
 <p> No password is required for this plugin. </p>
 <dl>
 <dt><code>URI parameters</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>statefile</code></dt>
 <dd>

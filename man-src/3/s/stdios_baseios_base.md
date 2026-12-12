@@ -4,6 +4,7 @@ name: "stdios_baseios_base"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdios_baseios_base/"
+description: "std::ios_base::~ios_base - std::ios_base::~ios_base"
 ---
 
 std::ios_base::~ios_base - std::ios_base::~ios_base

@@ -17,19 +17,13 @@ description: "vala-gen-project – generate the and automake skeleton for your v
 <h2>OPTIONS</h2>
 <dl>
 <dt>-?, &#8211;help Show help options</dt>
-<dd>
-</dd><dt>-p, &#8211;projectdir=DIRECTORY Project directory</dt>
-<dd>
-</dd><dt>-t, &#8211;type=TYPE Project TYPE: gtk+, console</dt>
-<dd>
-</dd><dt>-l, &#8211;license=TYPE License TYPE: gpl2, gpl3, lgpl2, lgpl3</dt>
-<dd>
-</dd><dt>&#8211;version Display version number</dt>
-<dd>
-</dd><dt>-a, &#8211;author=NAME Author name</dt>
-<dd>
-</dd><dt>-e, &#8211;email=EMAIL Author email address</dt>
-<dd></dd></dl>
+<dt>-p, &#8211;projectdir=DIRECTORY Project directory</dt>
+<dt>-t, &#8211;type=TYPE Project TYPE: gtk+, console</dt>
+<dt>-l, &#8211;license=TYPE License TYPE: gpl2, gpl3, lgpl2, lgpl3</dt>
+<dt>&#8211;version Display version number</dt>
+<dt>-a, &#8211;author=NAME Author name</dt>
+<dt>-e, &#8211;email=EMAIL Author email address</dt>
+</dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>Create a gtk+ project with a gpl2 license and the name valatest</dt>

@@ -12,7 +12,7 @@ description: "bzw – BZFlag world file format"
 <p>The BZFlag world file format describes a world environment that is used by the BZFlag game server, bzfs. <i>X BZW file format</i> The BZFlag world file format describes and environment that includes the game map, physical world attributes, and automatic world weapons. The map may contain a variety of &quot;obstacles&quot; like buildings, pyramids, and meshes. These obstacles make up the world that the BZFlag tanks will drive around in. Map attributes may be set to create worlds of various sizes, the default size is 800&#215;800.</p>
 <dl>
 <dt>Here is small example world:</dt>
-<dd></dd></dl>
+</dl>
 <p> # simple world containing a box, pyramid, and mesh<br/>
  <code>world</code><br/>
  <code> name</code> Simple World<br/>
@@ -68,9 +68,9 @@ description: "bzw – BZFlag world file format"
  <code>end</code><br/>
  <code>The Options object</code><br/>
  A world file interface for setting command line options for BZFS. <code>options</code> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>-set&nbsp;<wbr>_tankSpeed 36 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>-j&nbsp;<wbr>+r -ms 3 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>+f GM{5}&nbsp;<wbr>+f SW{5}<br/>
+<p>&nbsp;&nbsp;-set&nbsp;_tankSpeed 36 </p>
+<p>&nbsp;&nbsp;-j&nbsp;+r -ms 3 </p>
+<p>&nbsp;&nbsp;+f GM{5}&nbsp;+f SW{5}<br/>
  <code>end</code><br/>
  <code>The Water Level object</code><br/>
  Sets how high the water is, in a matter of units. <code>waterLevel</code><br/>
@@ -80,15 +80,15 @@ description: "bzw – BZFlag world file format"
  <code>The Group Definition object</code><br/>
  Defines a group, which may include other group instances<br/>
  This does not place any objects into the world, a group instance must be used to generate world objects from a group definition. <code>define</code> &lt;example_groupdef&gt; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>You can add any object to a group definition, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>except for the following types: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>textureMatrix </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>dynamicColor </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>material </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>physics </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>links </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>weapon </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>zone<br/>
+<p>&nbsp;&nbsp;#&nbsp;You can add any object to a group definition, </p>
+<p>&nbsp;&nbsp;#&nbsp;except for the following types: </p>
+<p>&nbsp;&nbsp;#&nbsp;&nbsp;&nbsp;textureMatrix </p>
+<p>&nbsp;&nbsp;#&nbsp;&nbsp;&nbsp;dynamicColor </p>
+<p>&nbsp;&nbsp;#&nbsp;&nbsp;&nbsp;material </p>
+<p>&nbsp;&nbsp;#&nbsp;&nbsp;&nbsp;physics </p>
+<p>&nbsp;&nbsp;#&nbsp;&nbsp;&nbsp;links </p>
+<p>&nbsp;&nbsp;#&nbsp;&nbsp;&nbsp;weapon </p>
+<p>&nbsp;&nbsp;#&nbsp;&nbsp;&nbsp;zone<br/>
  <code>enddef</code><br/>
  <code>The Group Instantiation object</code><br/>
  Instantiates a group, and possibly modifies subobjects <code>group</code> &lt;example_groupdef&gt; # a valid group definition reference<br/>
@@ -96,30 +96,30 @@ description: "bzw – BZFlag world file format"
  <code> scale</code> 1 1 1 # (<code>repeatable</code>)<br/>
  <code> shear</code> 0 0 0 # (<code>repeatable</code>)<br/>
  <code> spin</code> angle nx ny nz # (<code>repeatable</code>) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>angle degrees about vector n<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;angle degrees about vector n<br/>
  <code> team</code> 0 # change all base colors within group<br/>
  <code> tint</code> 1 1 1 1 # hierarchically tints objects within this group<br/>
  <code> drivethrough</code> # make all subobjects drivethrough<br/>
  <code> shootthrough</code> # make all subobjects shootthrough<br/>
  <code> phydrv</code> example_phydrv # reassign any valid physics drivers<br/>
  <code> matref</code> example_material # set material properties </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>(except for the color)<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;(except for the color)<br/>
  <code>end</code><br/>
  <code>The Dynamic Color object</code> <code>dynamicColor</code><br/>
  <code> name</code> example_dyncol </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>there are 4 channels that can be modified: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>red</code>,&nbsp;<wbr><code>green</code>,&nbsp;<wbr><code>blue</code>,&nbsp;<wbr><code>alpha</code> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>there are 5 types of commands per channel: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>limits</code>,&nbsp;<wbr><code>sinusoid</code>,&nbsp;<wbr><code>clampUp</code>,&nbsp;<wbr><code>clampDown</code>,&nbsp;<wbr><code>sequence</code> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>except for&nbsp;<wbr>&quot;limits&quot;&nbsp;<wbr>and&nbsp;<wbr>&quot;sequence&quot;, the commands are&nbsp;<wbr><code>repeatable</code> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>if a sequence is used, then clampUps and clampDowns have no effect </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>sequences can use three states&nbsp;<wbr>(0, 1, 2). </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0 &#8211; equivalent to an active clampDown </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1 &#8211; equivalent to no clamps </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>2 &#8211; equivalent to an active clampUp </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>if both clampUp and clampDown are active, the value is&nbsp;<wbr>(min+max)/2 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>the sinusoid function starts at the max value </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>the sum of a channel&#8217;s sinusoids is clamped between 0 and 1<br/>
+<p>&nbsp;&nbsp;#&nbsp;there are 4 channels that can be modified: </p>
+<p>&nbsp;&nbsp;#&nbsp;&nbsp;&nbsp;<code>red</code>,&nbsp;<code>green</code>,&nbsp;<code>blue</code>,&nbsp;<code>alpha</code> </p>
+<p>&nbsp;&nbsp;#&nbsp;there are 5 types of commands per channel: </p>
+<p>&nbsp;&nbsp;#&nbsp;&nbsp;&nbsp;<code>limits</code>,&nbsp;<code>sinusoid</code>,&nbsp;<code>clampUp</code>,&nbsp;<code>clampDown</code>,&nbsp;<code>sequence</code> </p>
+<p>&nbsp;&nbsp;#&nbsp;except for&nbsp;&quot;limits&quot;&nbsp;and&nbsp;&quot;sequence&quot;, the commands are&nbsp;<code>repeatable</code> </p>
+<p>&nbsp;&nbsp;#&nbsp;if a sequence is used, then clampUps and clampDowns have no effect </p>
+<p>&nbsp;&nbsp;#&nbsp;sequences can use three states&nbsp;(0, 1, 2). </p>
+<p>&nbsp;&nbsp;#&nbsp;&nbsp;&nbsp;0 &#8211; equivalent to an active clampDown </p>
+<p>&nbsp;&nbsp;#&nbsp;&nbsp;&nbsp;1 &#8211; equivalent to no clamps </p>
+<p>&nbsp;&nbsp;#&nbsp;&nbsp;&nbsp;2 &#8211; equivalent to an active clampUp </p>
+<p>&nbsp;&nbsp;#&nbsp;if both clampUp and clampDown are active, the value is&nbsp;(min+max)/2 </p>
+<p>&nbsp;&nbsp;#&nbsp;the sinusoid function starts at the max value </p>
+<p>&nbsp;&nbsp;#&nbsp;the sum of a channel&#8217;s sinusoids is clamped between 0 and 1<br/>
  <code> red limits</code> 0 1 # min/max limits<br/>
  <code> green sinusoid</code> 0.1 0 0.25 # period, offset, weight<br/>
  <code> blue clampUp</code> 0.1 0 0.75 # period, offset, width<br/>
@@ -148,16 +148,16 @@ description: "bzw – BZFlag world file format"
  <code> emission</code> 0.0 0.0 0.0 1.0 # emission color<br/>
  <code> shininess</code> 0.0 # shininess (0.0 &#8211; 128.0)<br/>
  <code> texture</code> filename # set working texture </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&#8211; non-interlaced PNG </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&#8211; http://&nbsp;<wbr>or ftp://&nbsp;<wbr>hyperlinks can be used&nbsp;<wbr>&nbsp;<wbr>(no spaces) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&#8211; BZFlag default texture names can be used&nbsp;<wbr>&nbsp;<wbr>(.png not required)<br/>
+<p>&nbsp;&nbsp;#&nbsp;&#8211; non-interlaced PNG </p>
+<p>&nbsp;&nbsp;#&nbsp;&#8211; http://&nbsp;or ftp://&nbsp;hyperlinks can be used&nbsp;&nbsp;(no spaces) </p>
+<p>&nbsp;&nbsp;#&nbsp;&#8211; BZFlag default texture names can be used&nbsp;&nbsp;(.png not required)<br/>
  <code> addtexture</code> filename # add texture<br/>
  <code> notextures</code> # specify that no textures are to be used<br/>
  <code> notexalpha</code> # don&#8217;t use the texture&#8217;s alpha channel<br/>
  <code> notexcolor</code> # the color is not applied to the texture </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>if a texture is specified, but not found, the default texture </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>will be used. if the default texture is also not available, then </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>the color will be used&nbsp;<wbr>(untextured)<br/>
+<p>&nbsp;&nbsp;#&nbsp;if a texture is specified, but not found, the default texture </p>
+<p>&nbsp;&nbsp;#&nbsp;will be used. if the default texture is also not available, then </p>
+<p>&nbsp;&nbsp;#&nbsp;the color will be used&nbsp;(untextured)<br/>
  <code> spheremap</code> # use spherical texture coordinate mapping<br/>
  <code> texmat</code> -1 # texture matrix (-1 for none)<br/>
  <code> dyncol</code> -1 # dynamic color (-1 for none)<br/>
@@ -176,14 +176,14 @@ description: "bzw – BZFlag world file format"
  <code> angular</code> 0.0 0.0 0.0 # rotation freq, x/y coordinates<br/>
  <code> slide</code> 0.0 # time until max velocity (&gt; 0.0 enables)<br/>
  <code> death</code> Message goes here. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>the&nbsp;<wbr>&#8216;death&#8217;&nbsp;<wbr>property requires a non-blank message<br/>
+<p>&nbsp;&nbsp;#&nbsp;the&nbsp;&#8216;death&#8217;&nbsp;property requires a non-blank message<br/>
  <code>end</code><br/>
  <code>The Mesh object</code> <code>mesh</code><br/>
  <code> name</code> example_mesh </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>Material properties applied to a mesh apply to all faces </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>that follow the setting. Mesh faces will alter their own </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>properties without affecting the state of the mesh properties. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>The same pattern is used to apply physics drivers.<br/>
+<p>&nbsp;&nbsp;#&nbsp;Material properties applied to a mesh apply to all faces </p>
+<p>&nbsp;&nbsp;#&nbsp;that follow the setting. Mesh faces will alter their own </p>
+<p>&nbsp;&nbsp;#&nbsp;properties without affecting the state of the mesh properties. </p>
+<p>&nbsp;&nbsp;#&nbsp;The same pattern is used to apply physics drivers.<br/>
  <code> vertex</code> 100 200 300 # add a vertex (<code>repeatable</code>)<br/>
  <code> normal</code> 1.0 0 0 # add a normal (<code>repeatable</code>)<br/>
  <code> texcoord</code> 0.1 0.75 # add a texture coordinate (<code>repeatable</code>)<br/>
@@ -197,17 +197,17 @@ description: "bzw – BZFlag world file format"
  <code> smoothbounce</code> # ricochets use normals<br/>
  <code> noclusters</code> # render each mesh face individually<br/>
  <code> face</code> # start a face (<code>repeatable</code>) </p>
-<p>&nbsp;<wbr>#&nbsp;<wbr>the front-face winding is counter-clockwise<br/>
+<p>&nbsp;#&nbsp;the front-face winding is counter-clockwise<br/>
  <code> vertices</code> 1 4 0 3 5 # list of vertices (requires at least three)<br/>
  <code> normals</code> 2 6 0 4 7 # list of normals (optional)<br/>
  <code> texcoords</code> 0 3 2 4 9 # list of texture coordinates (optional)<br/>
  <code> phydrv</code> example_phydrv # assign a physics driver<br/>
  <code> endface</code> # end the face </p>
-<p>&nbsp;<wbr>&nbsp;<wbr># </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&nbsp;<wbr>This next element can be added to increase the rendering speed </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&nbsp;<wbr>of the mesh object. If the client is capable of using this data, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>&nbsp;<wbr>then it is used to draw the mesh instead of the face information. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#<br/>
+<p>&nbsp;&nbsp;# </p>
+<p>&nbsp;&nbsp;#&nbsp;&nbsp;This next element can be added to increase the rendering speed </p>
+<p>&nbsp;&nbsp;#&nbsp;&nbsp;of the mesh object. If the client is capable of using this data, </p>
+<p>&nbsp;&nbsp;#&nbsp;&nbsp;then it is used to draw the mesh instead of the face information. </p>
+<p>&nbsp;&nbsp;#<br/>
  <code> drawInfo</code><br/>
  <code> dlist</code> # display list for all material sets<br/>
  <code> decorative</code> # older clients with not see this mesh<br/>
@@ -379,349 +379,312 @@ description: "bzw – BZFlag world file format"
 <p> The notation {a..b} means that the number of times the item can be present must be between &#8216;a&#8217; and &#8216;b&#8217;, where &#8216;*&#8217; mean infinity. (&#8216;?&#8217; is equivalent to {0..1})</p>
 <dl>
 <dt>angle := &lt;float&gt;</dt>
-<dd>
-</dd><dt>2dpoint := &lt;float&gt; &lt;float&gt;</dt>
-<dd>
-</dd><dt>3dpoint := &lt;float&gt; &lt;float&gt; &lt;float&gt;</dt>
-<dd>
-</dd><dt>rgbColor := &lt;float&gt; &lt;float&gt; &lt;float&gt;</dt>
-<dd>
-</dd><dt>alpha := &lt;float&gt;</dt>
-<dd>
-</dd><dt>rgbaColor := rgbColor alpha? | &lt;color_name&gt; alpha?</dt>
-<dd>
-</dd><dt>channel := &quot;red&quot; | &quot;green&quot; | &quot;blue&quot; | &quot;alpha&quot;</dt>
-<dd>
-</dd><dt><code>(BZWReader.cxx/parseNormalObject)</code></dt>
-<dd>
-</dd><dt>allObjects :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;box&quot;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;pyramid&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;base&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;link&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;teleporter&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;mesh&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;arc&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;meshbox&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;cone&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;meshpyr&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;sphere&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;tetra&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;weapon&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;zone&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;waterLevel&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;dynamicColor&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;textureMatrix&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;material&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;physics&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;transform&quot;</p>
+<dt>2dpoint := &lt;float&gt; &lt;float&gt;</dt>
+<dt>3dpoint := &lt;float&gt; &lt;float&gt; &lt;float&gt;</dt>
+<dt>rgbColor := &lt;float&gt; &lt;float&gt; &lt;float&gt;</dt>
+<dt>alpha := &lt;float&gt;</dt>
+<dt>rgbaColor := rgbColor alpha? | &lt;color_name&gt; alpha?</dt>
+<dt>channel := &quot;red&quot; | &quot;green&quot; | &quot;blue&quot; | &quot;alpha&quot;</dt>
+<dt><code>(BZWReader.cxx/parseNormalObject)</code></dt>
+<dt>allObjects :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;box&quot;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;pyramid&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;base&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;link&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;teleporter&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;mesh&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;arc&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;meshbox&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;cone&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;meshpyr&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;sphere&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;tetra&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;weapon&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;zone&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;waterLevel&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;dynamicColor&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;textureMatrix&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;material&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;physics&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;transform&quot;</p>
 <dt><code>(BZWReader.cxx/BZWReader::readWorldStream)</code></dt>
 <dd>Note: Blank lines and lines starting with # are discarded. </dd>
 <dt>worldStream :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;end&quot;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| allObjects</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;define&quot; &lt;group_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;enddef&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;group&quot; &lt;group_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;teleporter&quot; &lt;name&gt;?</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;options&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;include&quot; &lt;filename&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;world&quot;</p>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;end&quot;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| allObjects</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;define&quot; &lt;group_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;enddef&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;group&quot; &lt;group_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;teleporter&quot; &lt;name&gt;?</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;options&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;include&quot; &lt;filename&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;world&quot;</p>
 <dt><code>(ParseMaterial.cxx/parseMaterials)</code></dt>
-<dd>
-</dd><dt>material :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>object</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;matref&quot; &lt;material_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;resetmat&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;dyncol&quot; &lt;dynamic_color_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;ambient&quot; rgbaColor</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| (&quot;diffuse&quot; | &quot;color&quot;) rgbaColor</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;specular&quot; rgbaColor</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;emission&quot; rgbaColor</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;shininess&quot; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;texture &lt;texture_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;notextures&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;addtexture&quot; &lt;texture_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;texmat&quot; &lt;matrix_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;notexalpha&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;notexcolor&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;spheremap&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;noradar&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;noshadow&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;noculling&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;nosorting&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;nolighting&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;alphathresh&quot; &lt;value&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;groupalpha&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;occluder&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;shader&quot; &lt;shader_name&gt; # NOT IMPLEMENTED</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;addshader&quot; &lt;shader_name&gt; # NOT IMPLEMENTED</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;noshaders&quot; # NOT IMPLEMENTED</p>
+<dt>material :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>object</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;matref&quot; &lt;material_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;resetmat&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;dyncol&quot; &lt;dynamic_color_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;ambient&quot; rgbaColor</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| (&quot;diffuse&quot; | &quot;color&quot;) rgbaColor</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;specular&quot; rgbaColor</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;emission&quot; rgbaColor</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;shininess&quot; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;texture &lt;texture_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;notextures&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;addtexture&quot; &lt;texture_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;texmat&quot; &lt;matrix_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;notexalpha&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;notexcolor&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;spheremap&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;noradar&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;noshadow&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;noculling&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;nosorting&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;nolighting&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;alphathresh&quot; &lt;value&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;groupalpha&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;occluder&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;shader&quot; &lt;shader_name&gt; # NOT IMPLEMENTED</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;addshader&quot; &lt;shader_name&gt; # NOT IMPLEMENTED</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;noshaders&quot; # NOT IMPLEMENTED</p>
 <dt><code>(WorldFileObject:.cxx/WorldFileObject::read)</code></dt>
-<dd>
-</dd><dt>object := &quot;name&quot; &lt;name&gt;</dt>
-<dd>
-</dd><dt><code>(WorldFileLocation.cxx/readWorldFileLocation::read)</code></dt>
-<dd>
-</dd><dt>location :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> (&quot;pos&quot; | &quot;position&quot;) 3dpoint</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;size&quot; 3dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| (&quot;rot&quot; | &quot;rotation&quot;) &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;shift&quot; 3dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;scale&quot; 3dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;shear&quot; 3dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;spin&quot; angle 3dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;xform&quot; &lt;transform_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| object</p>
+<dt>object := &quot;name&quot; &lt;name&gt;</dt>
+<dt><code>(WorldFileLocation.cxx/readWorldFileLocation::read)</code></dt>
+<dt>location :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> (&quot;pos&quot; | &quot;position&quot;) 3dpoint</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;size&quot; 3dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| (&quot;rot&quot; | &quot;rotation&quot;) &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;shift&quot; 3dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;scale&quot; 3dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;shear&quot; 3dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;spin&quot; angle 3dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;xform&quot; &lt;transform_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| object</p>
 <dt><code>(WorldFileObstacle.cxx/WorldFileObstacle::read)</code></dt>
-<dd>
-</dd><dt>obstacle :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;drivethrough&quot;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;shootthrough&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;passable&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| location</p>
+<dt>obstacle :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;drivethrough&quot;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;shootthrough&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;passable&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| location</p>
 <dt><code>(CustomArc.cxx/CustomArc::read)</code></dt>
-<dd>
-</dd><dt>meshbox :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;divisions&quot; &lt;integer&gt;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;angle&quot; angle</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;ratio&quot; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;texsize&quot; &lt;float&gt; &lt;float&gt; &lt;float&gt; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;phydrv&quot; &lt;physics_driver_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;smoothbounce&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;flatshading&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| material</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| (&quot;top&quot; | &quot;bottom&quot; | &quot;inside&quot; | &quot;outside&quot; | &quot;startside&quot; | &quot;endside&quot;) material</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| obstacle</p>
+<dt>meshbox :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;divisions&quot; &lt;integer&gt;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;angle&quot; angle</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;ratio&quot; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;texsize&quot; &lt;float&gt; &lt;float&gt; &lt;float&gt; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;phydrv&quot; &lt;physics_driver_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;smoothbounce&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;flatshading&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| material</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| (&quot;top&quot; | &quot;bottom&quot; | &quot;inside&quot; | &quot;outside&quot; | &quot;startside&quot; | &quot;endside&quot;) material</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| obstacle</p>
 <dt>arc :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;divisions&quot; &lt;integer&gt;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;angle&quot; angle</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;ratio&quot; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;texsize&quot; &lt;float&gt; &lt;float&gt; &lt;float&gt; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;phydrv&quot; &lt;physics_driver_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;smoothbounce&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;flatshading&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| material</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| (&quot;top&quot; | &quot;bottom&quot; | &quot;inside&quot; | &quot;outside&quot; | &quot;startside&quot; | &quot;endside&quot;) material</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| obstacle</p>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;divisions&quot; &lt;integer&gt;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;angle&quot; angle</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;ratio&quot; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;texsize&quot; &lt;float&gt; &lt;float&gt; &lt;float&gt; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;phydrv&quot; &lt;physics_driver_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;smoothbounce&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;flatshading&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| material</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| (&quot;top&quot; | &quot;bottom&quot; | &quot;inside&quot; | &quot;outside&quot; | &quot;startside&quot; | &quot;endside&quot;) material</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| obstacle</p>
 <dt><code>(CustomBase.cxx/CustomBase::read)</code></dt>
-<dd>
-</dd><dt>base :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;color&quot; &lt;integer&gt;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| obstacle</p>
+<dt>base :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;color&quot; &lt;integer&gt;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| obstacle</p>
 <dt><code>(CustomBox.cxx)</code></dt>
-<dd>
-</dd><dt>box := obstacle</dt>
-<dd>
-</dd><dt><code>(CustomCone.cxx/CustomCone::read)</code></dt>
-<dd>
-</dd><dt>meshpyr :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;divisions&quot; &lt;integer&gt;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;angle&quot; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;texsize&quot; &lt;float&gt; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;phydrv&quot; &lt;physics_driver_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;smoothbounce&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;flatshading&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| material</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| (&quot;edge&quot; | &quot;bottom&quot; | &quot;startside&quot; | &quot;endside&quot;) material</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;flipz&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| obstacle</p>
+<dt>box := obstacle</dt>
+<dt><code>(CustomCone.cxx/CustomCone::read)</code></dt>
+<dt>meshpyr :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;divisions&quot; &lt;integer&gt;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;angle&quot; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;texsize&quot; &lt;float&gt; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;phydrv&quot; &lt;physics_driver_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;smoothbounce&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;flatshading&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| material</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| (&quot;edge&quot; | &quot;bottom&quot; | &quot;startside&quot; | &quot;endside&quot;) material</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;flipz&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| obstacle</p>
 <dt>cone :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;divisions&quot; &lt;integer&gt;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;angle&quot; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;texsize&quot; &lt;float&gt; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;phydrv&quot; &lt;physics_driver_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;smoothbounce&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;flatshading&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| material</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| (&quot;edge&quot; | &quot;bottom&quot; | &quot;startside&quot; | &quot;endside&quot;) material</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| obstacle</p>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;divisions&quot; &lt;integer&gt;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;angle&quot; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;texsize&quot; &lt;float&gt; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;phydrv&quot; &lt;physics_driver_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;smoothbounce&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;flatshading&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| material</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| (&quot;edge&quot; | &quot;bottom&quot; | &quot;startside&quot; | &quot;endside&quot;) material</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| obstacle</p>
 <dt><code>(CustomDynamicColor.cxx/CustomDynamicColor::read)</code></dt>
-<dd>
-</dd><dt>dynamicColor :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> object</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| channel &quot;limits&quot; &lt;float&gt; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| channel &quot;sinusoid&quot; &lt;float&gt; &lt;float&gt; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| channel &quot;clampup&quot; &lt;float&gt; &lt;float&gt; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| channel &quot;clampdown&quot; &lt;float&gt; &lt;float&gt; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| channel &quot;sequence&quot; &lt;float&gt; &lt;float&gt; (&quot;0&quot; &quot;1&quot; &quot;2&quot;){1..*}</p>
+<dt>dynamicColor :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> object</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| channel &quot;limits&quot; &lt;float&gt; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| channel &quot;sinusoid&quot; &lt;float&gt; &lt;float&gt; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| channel &quot;clampup&quot; &lt;float&gt; &lt;float&gt; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| channel &quot;clampdown&quot; &lt;float&gt; &lt;float&gt; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| channel &quot;sequence&quot; &lt;float&gt; &lt;float&gt; (&quot;0&quot; &quot;1&quot; &quot;2&quot;){1..*}</p>
 <dt><code>(CustomGate.cxx/CustomGate::read)</code></dt>
-<dd>
-</dd><dt>teleporter :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;border&quot; &lt;float&gt;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;horizontal&quot; # NOT IMPLEMENTED</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| obstacle</p>
+<dt>teleporter :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;border&quot; &lt;float&gt;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;horizontal&quot; # NOT IMPLEMENTED</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| obstacle</p>
 <dt><code>(CustomGroup.cxx/CustomGroup::read)</code></dt>
-<dd>
-</dd><dt>group :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;team&quot; &lt;integer&gt;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;tint&quot; rgbaColor</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;phydrv&quot; &lt;physics_driver_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;matref&quot; &lt;material_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| obstacle</p>
+<dt>group :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;team&quot; &lt;integer&gt;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;tint&quot; rgbaColor</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;phydrv&quot; &lt;physics_driver_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;matref&quot; &lt;material_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| obstacle</p>
 <dt><code>(CustomLink.cxx/CustomLink::read)</code></dt>
-<dd>
-</dd><dt>teleporter_spec :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &lt;integer&gt;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &lt;teleporter_name_with_wilcards&gt; (&quot;:f&quot; | &quot;:b&quot;)?</p>
+<dt>teleporter_spec :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &lt;integer&gt;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &lt;teleporter_name_with_wilcards&gt; (&quot;:f&quot; | &quot;:b&quot;)?</p>
 <dt>link :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;from&quot; &lt;teleporter_spec&gt;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;to&quot; &lt;teleporter_spec&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| object</p>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;from&quot; &lt;teleporter_spec&gt;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;to&quot; &lt;teleporter_spec&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| object</p>
 <dt><code>(MeshDrawInfo.cxx/MeshDrawInfo::parseDrawCmd)</code></dt>
-<dd>
-</dd><dt>drawInfoCmd :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;points&quot; &lt;integer&gt;+</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;lines&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt;{2}*</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;lineloop&quot; &lt;integer&gt; &lt;integer&gt;+</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;linestrip&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer{2}*</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;tris&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt;{3}*</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;tristrip&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt;+</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;trifan&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt;+</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;quads&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt;{4}*</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;quadstrip&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt;{2}+</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;polygon&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt;{3}*</p>
+<dt>drawInfoCmd :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;points&quot; &lt;integer&gt;+</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;lines&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt;{2}*</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;lineloop&quot; &lt;integer&gt; &lt;integer&gt;+</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;linestrip&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer{2}*</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;tris&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt;{3}*</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;tristrip&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt;+</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;trifan&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt;+</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;quads&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt;{4}*</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;quadstrip&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt;{2}+</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;polygon&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt;{3}*</p>
 <dt><code>(MeshDrawInfo.cxx/MeshDrawInfo::parseDrawSet)</code></dt>
-<dd>
-</dd><dt>drawInfoSet :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;matref&quot; &lt;material_name&gt;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;dlist&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;sphere&quot; 3dpoint &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| drawInfoCmd</p>
+<dt>drawInfoSet :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;matref&quot; &lt;material_name&gt;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;dlist&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;sphere&quot; 3dpoint &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| drawInfoCmd</p>
 <dt><code>(MeshDrawInfo.cxx/MeshDrawInfo::parseDrawLod)</code></dt>
-<dd>
-</dd><dt>drawInfoLod :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;lod&quot;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;lengthPerPixel&quot; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| drawInfoSet</p>
+<dt>drawInfoLod :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;lod&quot;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;lengthPerPixel&quot; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| drawInfoSet</p>
 <dt><code>(MeshDrawInfo.cxx/MeshDrawInfo::parse)</code></dt>
-<dd>
-</dd><dt>drawInfo :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;drawInfo&quot;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;dlist&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;decorative&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;angvel&quot; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;extents&quot; 3dpoint 3dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;sphere&quot; 3dpoint &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;corner&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;vertex&quot; 3dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;normal&quot; 3dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;texcoord&quot; &lt;float&gt; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| drawInfoLod</p>
+<dt>drawInfo :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;drawInfo&quot;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;dlist&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;decorative&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;angvel&quot; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;extents&quot; 3dpoint 3dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;sphere&quot; 3dpoint &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;corner&quot; &lt;integer&gt; &lt;integer&gt; &lt;integer&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;vertex&quot; 3dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;normal&quot; 3dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;texcoord&quot; &lt;float&gt; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| drawInfoLod</p>
 <dt><code>(CustomMesh.cxx/CustomMesh::read)</code></dt>
-<dd>
-</dd><dt>mesh :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;face&quot;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| face</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;endface&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;inside&quot; 3dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;outside&quot; 3dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;vertex&quot; 3dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;normal&quot; 3dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;texcoord&quot; &lt;float&gt; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;phydrv&quot; &lt;physics_driver_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;smoothbounce&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;noclusters&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| drawInfo</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| material</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| obstacle</p>
+<dt>mesh :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;face&quot;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| face</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;endface&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;inside&quot; 3dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;outside&quot; 3dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;vertex&quot; 3dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;normal&quot; 3dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;texcoord&quot; &lt;float&gt; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;phydrv&quot; &lt;physics_driver_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;smoothbounce&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;noclusters&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| drawInfo</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| material</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| obstacle</p>
 <dt><code>(CustomMeshFace.cxx/CustomMeshFace::read)</code></dt>
-<dd>
-</dd><dt>face :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;vertices&quot; &lt;integer&gt;{3..*}</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;normals&quot; &lt;integer&gt;{3..*}</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;texcoords&quot; &lt;integer&gt;{3..*}</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;phydrv&quot; &lt;physics_driver_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;smoothbounce&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;noclusters&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;drivethrough&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;shootthrough&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;passable&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| material</p>
+<dt>face :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;vertices&quot; &lt;integer&gt;{3..*}</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;normals&quot; &lt;integer&gt;{3..*}</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;texcoords&quot; &lt;integer&gt;{3..*}</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;phydrv&quot; &lt;physics_driver_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;smoothbounce&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;noclusters&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;drivethrough&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;shootthrough&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;passable&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| material</p>
 <dt><code>(CustomMeshTransform.cxx/CustomMeshTransform::read)</code></dt>
-<dd>
-</dd><dt>transform :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;shift&quot; 3dpoint</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;scale&quot; 3dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;shear&quot; 3dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;spin&quot; angle 3dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;xform&quot; &lt;transform_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| object</p>
+<dt>transform :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;shift&quot; 3dpoint</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;scale&quot; 3dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;shear&quot; 3dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;spin&quot; angle 3dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;xform&quot; &lt;transform_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| object</p>
 <dt><code>(CustomPhysicsDriver.cxx/CustomPhysicsDriver::read)</code></dt>
-<dd>
-</dd><dt>physics :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;linear&quot; 3dpoint</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;angular&quot; &lt;float&gt; 2dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;radial&quot; &lt;float&gt; 2dpoint # NOT IMPLEMENTED</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;slide&quot; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;death&quot; &lt;string&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| object</p>
+<dt>physics :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;linear&quot; 3dpoint</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;angular&quot; &lt;float&gt; 2dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;radial&quot; &lt;float&gt; 2dpoint # NOT IMPLEMENTED</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;slide&quot; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;death&quot; &lt;string&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| object</p>
 <dt><code>(CustomPyramid.cxx/CustomPyramid::read)</code></dt>
-<dd>
-</dd><dt>pyramid :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;flipz&quot;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| obstacle</p>
+<dt>pyramid :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;flipz&quot;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| obstacle</p>
 <dt><code>(CustomSphere.cxx/CustomSphere::read)</code></dt>
-<dd>
-</dd><dt>sphere :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;divisions&quot; &lt;integer&gt;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;radius&quot; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| (&quot;hemi&quot; | &quot;hemisphere&quot;)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;texsize&quot; &lt;float&gt; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;phydrv&quot; &lt;physics_driver_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;smoothbounce&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;flatshading&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| material</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| (&quot;edge&quot; | &quot;bottom&quot;) material</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| obstacle</p>
+<dt>sphere :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;divisions&quot; &lt;integer&gt;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;radius&quot; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| (&quot;hemi&quot; | &quot;hemisphere&quot;)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;texsize&quot; &lt;float&gt; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;phydrv&quot; &lt;physics_driver_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;smoothbounce&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;flatshading&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| material</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| (&quot;edge&quot; | &quot;bottom&quot;) material</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| obstacle</p>
 <dt><code>(CustomTetra.cxx/CustomTetra::read)</code></dt>
 <dd>Note: At most 4 vertices can be specified.<br/>
  Note2: material will apply to all vertices when specified first, otherwise like &quot;normals&quot; and &quot;texcoords&quot; they apply to the previous vertex. </dd>
 <dt>tetra :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;vertex&quot; 3dpoint</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;normals&quot; 3dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;texcoords&quot; 2dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| material</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| obstacle</p>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;vertex&quot; 3dpoint</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;normals&quot; 3dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;texcoords&quot; 2dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| material</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| obstacle</p>
 <dt><code>(CustomTextureMatrix.cxx/CustomTextureMatrix::read)</code></dt>
-<dd>
-</dd><dt>textureMatrix :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;fixedshift&quot; 2dpoint</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;fixedscale&quot; 2dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;fixedspin&quot; angle</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;fixedcenter&quot; 2dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;shift&quot; &lt;float&gt; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;spin&quot; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;scale&quot; &lt;float&gt; &lt;float&gt; &lt;float&gt; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;center&quot; 2dpoint</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| object</p>
+<dt>textureMatrix :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;fixedshift&quot; 2dpoint</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;fixedscale&quot; 2dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;fixedspin&quot; angle</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;fixedcenter&quot; 2dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;shift&quot; &lt;float&gt; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;spin&quot; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;scale&quot; &lt;float&gt; &lt;float&gt; &lt;float&gt; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;center&quot; 2dpoint</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| object</p>
 <dt><code>(CustomWaterLevel.cxx/CustomWaterLevel::read)</code></dt>
-<dd>
-</dd><dt>waterLevel :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;height&quot; &lt;float&gt;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| material</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| object</p>
+<dt>waterLevel :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;height&quot; &lt;float&gt;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| material</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| object</p>
 <dt><code>(CustomWeapon.cxx/CustomWeapon::read)</code></dt>
-<dd>
-</dd><dt>weapon :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;initdelay&quot; &lt;float&gt;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;delay&quot; &lt;float&gt;{1..*}</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;type&quot; &lt;flag_short_name&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| location</p>
+<dt>weapon :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;initdelay&quot; &lt;float&gt;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;delay&quot; &lt;float&gt;{1..*}</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;type&quot; &lt;flag_short_name&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| location</p>
 <dt><code>(CustomWorld.cxx/CustomWorld::read)</code></dt>
-<dd>
-</dd><dt>world :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;size&quot; &lt;float&gt;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;flagHeight&quot; &lt;float&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| object</p>
+<dt>world :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;size&quot; &lt;float&gt;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;flagHeight&quot; &lt;float&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| object</p>
 <dt><code>(CustomZone.cxx/CustomZone::read)</code></dt>
-<dd>
-</dd><dt>zone :=</dt>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;team&quot; &lt;integer&gt;{1..*}</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> &quot;flag&quot; (&quot;good&quot; | &quot;bad&quot; | &lt;flag_short_name&gt;){1..*}</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;safety&quot; &lt;integer&gt;{1..*}</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| &quot;zoneflag&quot; &lt;flag_short_name&gt; &lt;integer&gt;?</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| location</p>
+<dt>zone :=</dt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;team&quot; &lt;integer&gt;{1..*}</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &quot;flag&quot; (&quot;good&quot; | &quot;bad&quot; | &lt;flag_short_name&gt;){1..*}</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;safety&quot; &lt;integer&gt;{1..*}</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| &quot;zoneflag&quot; &lt;flag_short_name&gt; &lt;integer&gt;?</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| location</p>
 </dl>
 <h2>See Also</h2>
 <p>bzflag(6), bzadmin(6), bzfs(6) </p>

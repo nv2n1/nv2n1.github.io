@@ -17,8 +17,7 @@ description: "ndb_print_backup_file – print NDB backup file contents"
 <dd>obtains diagnostic information from a cluster backup file. </dd>
 <p> <code>Usage</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ndb_print_backup_file <i>file_name</i>
 </pre>

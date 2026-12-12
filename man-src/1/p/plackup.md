@@ -5,6 +5,7 @@ name: "plackup"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-plackup/"
+description: "plackup - Run PSGI application with Plack servers"
 ---
 
 plackup - Run PSGI application with Plack servers 

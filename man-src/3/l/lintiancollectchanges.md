@@ -4,6 +4,7 @@ name: "lintiancollectchanges"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintiancollectchanges/"
+description: "Lintian::Collect::Changes - Lintian interface to .changes file data collection"
 ---
 
 Lintian::Collect::Changes - Lintian interface to .changes file data collection 
@@ -19,7 +20,7 @@ Lintian::Collect::Changes - Lintian interface to .changes file data collection
 </dt><dd>Creates a new Lintian::Collect::Changes object. Currently, PACKAGE is ignored. Normally, this method should not be called directly, only via the Lintian::Collect constructor.</dd></dl><h2>Instance Methods</h2>In addition to the instance methods listed below, all instance methods documented in the Lintian::Collect module are also available.
 <dl COMPACT><dt>files
 </dt><dd>Returns a reference to a hash containing information about files listed in the .changes file. Each hash may have the following keys:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>name
+</dd><dl COMPACT><dl COMPACT><dt>name
 </dt><dd>Name of the file.
 </dd><dt>size
 </dt><dd>The size of the file in bytes.
@@ -29,10 +30,10 @@ Lintian::Collect::Changes - Lintian interface to .changes file data collection
 </dt><dd>The priority of the file.
 </dd><dt>checksums
 </dt><dd>A hash with the keys being checksum algorithms and the values themselves being hashes containing
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>sum
+</dd><dl COMPACT><dl COMPACT><dt>sum
 </dt><dd>The result of applying the given algorithm to the file.
 </dd><dt>filesize
-</dt><dd>The size of the file as given in the .changes section relating to the given checksum.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl>
+</dt><dd>The size of the file as given in the .changes section relating to the given checksum.</dd></dl></dl><dl COMPACT></dl></dl>
 </dl><dl COMPACT><dd>Needs-Info requirements for using <i>files</i>: ``field ([FIELD[, DEFAULT]])'' in Lintian::Collect</dd></dl><dt>repacked
 </dt><dd>Returns true if the source package referenced in this changes file has been ``repacked'' and false otherwise. This is determined from the version name containing ``dfsg'' or similar. 
 

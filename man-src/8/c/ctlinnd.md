@@ -147,7 +147,7 @@ description: "ctlinnd – Control the main InterNetNews daemon"
 <h2>Notes</h2>
 <p>In addition to being acted on by the server, certain commands can be forwarded to an appropriate child process. If the site receiving the command is an exploder (such as <code>buffchan</code>) or a funnel that feeds into an exploder, the command can be forwarded. In this case, the server will send a command line to the exploder that consists of the <code>ctlinnd</code> command name. If the site funnels into an exploder that has an asterisk (<tt>&quot;*&quot;</tt>) in its <tt>&quot;W&quot;</tt> flag (see <i><a href="/docs/linux/man/5-newsfeeds/">newsfeeds</a></i>(5) for more information on feed specifications), the site name will be appended to the command; otherwise, no argument is appended.</p>
 <h2>Bugs</h2>
-<p><code>ctlinnd</code> uses Unix domain sockets on most systems to communicate with <code>innd</code> and is therefore limited by whatever maximum packet size the operating system imposes on Unix domain datagrams. This may mean that server replies are limited to 4&nbsp;<wbr>KB on some systems.</p>
+<p><code>ctlinnd</code> uses Unix domain sockets on most systems to communicate with <code>innd</code> and is therefore limited by whatever maximum packet size the operating system imposes on Unix domain datagrams. This may mean that server replies are limited to 4&nbsp;KB on some systems.</p>
 <h2>History</h2>
 <p>Written by Rich <tt>$alz</tt> &lt;rsalz [at] uunet.uu.net&gt; for InterNetNews. Rewritten in POD by Russ Allbery &lt;eagle [at] eyrie.org&gt;. </p>
 <p> <tt>$Id:</tt> ctlinnd.pod 9768 2014-12-07 21:22:57Z iulius $</p>

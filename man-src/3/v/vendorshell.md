@@ -701,8 +701,7 @@ description: "VendorShell — The VendorShell widget class"
 <dt><code>XmNinputPolicy</code></dt>
 <dd>Specifies the policy to follow for creating an Input Context (IC) for this shell. This resource can have the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmPER_SHELL</code></dt>
 <dd>Specifies that only one XIC is created per shell.</dd>
 <dt><code>XmPER_WIDGET</code></dt>
@@ -720,8 +719,7 @@ description: "VendorShell — The VendorShell widget class"
 <dd>Specifies the decoration flags (specific decorations to add or remove from the window manager frame) for the <code>_MOTIF_WM_HINTS</code> property. If any decoration flags are specified by the <code>_MOTIF_WM_HINTS</code> property, only decorations indicated by both that property and the MWM <code>clientDecoration</code> and <code>transientDecoration</code> resources are displayed. If no decoration flags are specified by the <code>_MOTIF_WM_HINTS</code> property, decorations indicated by the MWM <code>clientDecoration</code> and <code>transientDecoration</code> resources are displayed. The default for the <code>XmNmwmDecorations</code> resource is not to specify any decoration flags for the <code>_MOTIF_WM_HINTS</code> property.</dd>
 <dd>The value of this resource is the bitwise inclusive OR of one or more flag bits. The possible flag bit constants, defined in the include file <code>Xm/MwmUtil.h</code>, are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>MWM_DECOR_ALL</code></dt>
 <dd>All decorations <i>except</i> those specified by other flag bits that are set</dd>
 <dt><code>MWM_DECOR_BORDER</code></dt>
@@ -741,8 +739,7 @@ description: "VendorShell — The VendorShell widget class"
 <dd>Specifies the function flags (specific window manager functions to apply or not apply to the client window) for the <code>_MOTIF_WM_HINTS</code> property. If any function flags are specified by the <code>_MOTIF_WM_HINTS</code> property, only functions indicated by both that property and the MWM <code>clientFunctions</code> and <code>transientFunctions</code> resources are applied. If no function flags are specified by the <code>_MOTIF_WM_HINTS</code> property, functions indicated by the MWM <code>clientFunctions</code> and <code>transientFunctions</code> resources are applied. The default for the <code>XmNmwmFunctions</code> resource is not to specify any function flags for the <code>_MOTIF_WM_HINTS</code> property.</dd>
 <dd>The value of this resource is the bitwise inclusive OR of one or more flag bits. The possible flag bit constants, defined in the include file <code>Xm/MwmUtil.h</code>, are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>MWM_FUNC_ALL</code></dt>
 <dd>All functions <i>except</i> those specified by other flag bits that are set</dd>
 <dt><code>MWM_FUNC_RESIZE</code></dt>
@@ -761,8 +758,7 @@ description: "VendorShell — The VendorShell widget class"
 <dd>An application that sets input constraints on a dialog usually uses the BulletinBoard&#8217;s <code>XmNdialogStyle</code> resource rather than the parent DialogShell&#8217;s <code>XmNmwmInputMode</code> resource.</dd>
 <dd>The possible values for this resource, defined in the include file <code>Xm/MwmUtil.h</code>, are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>MWM_INPUT_MODELESS</code></dt>
 <dd>Input goes to any window.</dd>
 <dt><code>MWM_INPUT_PRIMARY_APPLICATION_MODAL</code></dt>
@@ -885,8 +881,7 @@ description: "VendorShell — The VendorShell widget class"
 <dl COMPACT>
 <dd>where:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>unit</i></dt>
 <dd>is &lt;&quot; &quot;, pixels, inches, centimeters, millimeters, points, font units&gt;</dd>
 <dt><i>pixels</i></dt>
@@ -911,8 +906,7 @@ description: "VendorShell — The VendorShell widget class"
 <dl COMPACT>
 <dd><code>XmNunitType</code> can have the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmPIXELS</code></dt>
 <dd>All values provided to the widget are treated as normal pixel values.</dd>
 <dt><code>XmMILLIMETERS</code></dt>

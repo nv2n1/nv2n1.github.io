@@ -4,6 +4,7 @@ name: "basic_pop3_auth"
 section: "8"
 letter: "b"
 url: "/docs/linux/man/8-basic_pop3_auth/"
+description: "basic_pop3_auth - POP3 authenticator for Squid"
 ---
 
 <pre> basic_pop3_auth - POP3 authenticator for Squid</pre>

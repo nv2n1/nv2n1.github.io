@@ -10,7 +10,7 @@ description: "pkcs11-list – list PKCS#11 objects"
 <p>pkcs11-list &#8211; list PKCS#11 objects</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>pkcs11-list</code> [<code>-P</code>] [<code>-m&nbsp;<wbr></code><i>module</i>] [<code>-s&nbsp;<wbr></code><i>slot</i>] [-i&nbsp;<wbr><i>ID</i>] [-l&nbsp;<wbr><i>label</i>] [<code>-p&nbsp;<wbr></code><i>PIN</i>]</dt></dl>
+<dt> <code>pkcs11-list</code> [<code>-P</code>] [<code>-m&nbsp;</code><i>module</i>] [<code>-s&nbsp;</code><i>slot</i>] [-i&nbsp;<i>ID</i>] [-l&nbsp;<i>label</i>] [<code>-p&nbsp;</code><i>PIN</i>]</dt></dl>
 <h2>Description</h2>
 <p><code>pkcs11-list</code></p>
 <dd>lists the PKCS#11 objects with <code>ID</code> or <code>label</code> or by default all objects.</dd>

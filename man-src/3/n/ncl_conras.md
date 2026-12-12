@@ -4,6 +4,7 @@ name: "ncl_conras"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_conras/"
+description: "CONRAS - draws a two dimensional contour map from irregularly distributed data. This is the super version of the Conran_family."
 ---
 
 CONRAS - draws a two dimensional contour map from irregularly distributed data. This is the super version of the Conran_family. 

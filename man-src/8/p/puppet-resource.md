@@ -48,7 +48,7 @@ user { 'luke':
  shell =&gt; '/bin/bash',
  groups =&gt; ['sysadmin','audio','video','puppet']
 }</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <h2>Author</h2>
 <p>Luke Kanies</p>
 <h2>Copyright</h2>

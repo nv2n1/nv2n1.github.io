@@ -49,10 +49,10 @@ description: "mkfs.cramfs – make compressed ROM file system"
 <p> <code>-z</code></p>
 <dl>
 <dd>Make explicit holes.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help text and exit.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
 <dd>Display version information and exit.</dd></dl>
 <h2>Exit Status</h2>

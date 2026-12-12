@@ -84,16 +84,16 @@ description: "zuluCrypt-cli – command line interface frontend to cryptsetup an
  -G module name to use to get a passphrase to open a volume<br/>
  -e mode for opening volumes(ro*/rw) when used with -o/-O. path to destination file when used with -E/-D<br/>
  -e mode for managing a truecrypt header when used with -B/-R.Options can be &quot;fde&quot; for volumes that use whole disk </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>encryption,&quot;sys&quot;&nbsp;<wbr>for a windows system volume.The volume is assumed to be a normal one when the option is not set.<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;encryption,&quot;sys&quot;&nbsp;for a windows system volume.The volume is assumed to be a normal one when the option is not set.<br/>
  -k do not ask for confirmation when doing dangerous operations<br/>
  -d path to a file or partition with encrypted volume<br/>
  -m path component to be added to mount point prefix(/run/media/private/$USER or /home/$USER)<br/>
  -z file system type installed(ext2,ext3,ext4* etc) or or luks/tcrypt header backup path<br/>
  -t type of volume (vera,plain/luks*). &quot;vera&quot; is a necessary argument when opening a VeraCrypt volume<br/>
  -g options to be used when creating a volume. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>default for luks are:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;/dev/urandom.aes.xts-plain64.256.sha1&quot; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>default for tcrypt are:&nbsp;<wbr>&quot;/dev/urandom.aes.xts-plain64.256.ripemd160&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>possible combination for tcrypt:&nbsp;<wbr>&quot;/dev/urandom.serpent:twofish:aes.xts-plain64.256.whirlpool&quot;<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;default for luks are:&nbsp;&nbsp;&nbsp;&quot;/dev/urandom.aes.xts-plain64.256.sha1&quot; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;default for tcrypt are:&nbsp;&quot;/dev/urandom.aes.xts-plain64.256.ripemd160&quot;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;possible combination for tcrypt:&nbsp;&quot;/dev/urandom.serpent:twofish:aes.xts-plain64.256.whirlpool&quot;<br/>
  -h get passphrase interactively<br/>
  -p passphrase<br/>
  -f path to keyfile<br/>

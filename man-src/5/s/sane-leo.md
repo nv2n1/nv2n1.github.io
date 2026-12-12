@@ -23,28 +23,25 @@ description: "sane-leo – SANE backend for LEO Technologies scanners"
 <dd>scanimage &#8211;help -d leo</dd></dl>
 <dl>
 <dt><code>Scan Mode</code></dt>
-<dd>
-</dd><dt><code>&#8211;mode</code></dt>
+<dt><code>--mode</code></dt>
 <dd>selects the basic mode of operation of the scanner. Valid choices are <i>Black &amp; White</i>, <i>Grayscale</i> and <i>Color</i>. The <i>Black &amp; White</i> mode is black and white only (1 bit). <i>Grayscale</i> mode will produce 256 levels of gray (8 bits). <i>Color</i> mode will produce a 24 bit color image.</dd>
-<dt><code>&#8211;resolution</code></dt>
+<dt><code>--resolution</code></dt>
 <dd>selects the resolution for a scan. The scanner can do all resolutions between 1 and 300, in increments of 1.</dd>
 <dt><code>Geometry options</code></dt>
-<dd>
-</dd><dt><code>-l -t -x -y</code></dt>
+<dt><code>-l -t -x -y</code></dt>
 <dd>control the scan area: -l sets the top left x coordinate, -t the top left y coordinate, -x selects the width and -y the height of the scan area. All parameters are specified in millimeters by default.</dd>
 <dt><code>Enhancement options</code></dt>
-<dd>
-</dd><dt><code>&#8211;custom-gamma</code></dt>
+<dt><code>--custom-gamma</code></dt>
 <dd>(grayscale and color mode only) allows the user to specify a gamma table (see the next 3 parameters).</dd>
-<dt><code>&#8211;red-gamma-table</code></dt>
+<dt><code>--red-gamma-table</code></dt>
 <dd>(color mode only) can be used to download a user defined gamma table for the red channel. The table must be 256 bytes long.</dd>
-<dt><code>&#8211;green-gamma-table</code></dt>
+<dt><code>--green-gamma-table</code></dt>
 <dd>(color mode only) can be used to download a user defined gamma table for the green channel. The table must be 256 bytes long.</dd>
-<dt><code>&#8211;blue-gamma-table</code></dt>
+<dt><code>--blue-gamma-table</code></dt>
 <dd>(color mode only) can be used to download a user defined gamma table for the blue channel. The table must be 256 bytes long.</dd>
-<dt><code>&#8211;halftone</code></dt>
+<dt><code>--halftone</code></dt>
 <dd>(Black &amp; White only) select the halftone mask to use. Possible values are <i>Diamond</i>, <i>8&#215;8 Coarse Fatting</i>, <i>8&#215;8 Fine Fatting</i>, <i>8&#215;8 Bayer</i> and <i>8&#215;8 Vertical Line</i>.</dd>
-<dt><code>&#8211;preview</code></dt>
+<dt><code>--preview</code></dt>
 <dd>requests a preview scan. The resolution used for that scan is 28 dpi and the scan area is the maximum allowed. The scan mode is user selected. The default is &quot;no&quot;. </dd>
 <h2>Configuration File</h2>
 <p>The configuration file <i>/etc/sane.d/leo.conf</i> supports only one information: the device name to use (eg <i>/dev/scanner</i>).</p>

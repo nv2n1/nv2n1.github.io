@@ -4,6 +4,7 @@ name: "mongoc_index_opt_geo_t"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_index_opt_geo_t/"
+description: "mongoc_index_opt_geo_t - #include <mongoc.h> typedef struct { uint8_t twod_sphere_version; uint8_t twod_bits_precision; double twod_location_min; double..."
 ---
 
 mongoc_index_opt_geo_t - #include &lt;mongoc.h&gt; 
@@ -11,10 +12,10 @@ mongoc_index_opt_geo_t - #include &lt;mongoc.h&gt;
  typedef struct { 
 uint8_t twod_sphere_version; 
 uint8_t twod_bits_precision; 
-double&nbsp;<wbr>&nbsp;<wbr>twod_location_min; 
-double&nbsp;<wbr>&nbsp;<wbr>twod_location_max; 
-double&nbsp;<wbr>&nbsp;<wbr>haystack_bucket_size; 
-uint8_t&nbsp;<wbr>*padding[32]; } mongoc_index_opt_geo_t;
+double&nbsp;&nbsp;twod_location_min; 
+double&nbsp;&nbsp;twod_location_max; 
+double&nbsp;&nbsp;haystack_bucket_size; 
+uint8_t&nbsp;*padding[32]; } mongoc_index_opt_geo_t;
 <h2>Synopsis</h2><pre>#include &lt;mongoc.h&gt;
 typedef struct
 {

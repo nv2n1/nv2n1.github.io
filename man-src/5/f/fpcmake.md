@@ -16,8 +16,7 @@ description: "Makefile.fpc – Configuration file for fpcmake."
 <dt><code>clean</code></dt>
 <dd>Specifies rules for cleaning the directory of units and programs. The following entries are recognized:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>units</i></dt>
 <dd>names of all units that should be removed when cleaning. Don&#8217;t specify extensions, the makefile will append these by itself.</dd>
 <dt><i>files</i></dt>
@@ -26,19 +25,15 @@ description: "Makefile.fpc – Configuration file for fpcmake."
 <dt><code>defaults</code></dt>
 <dd>The defaults section contains some default settings. The following keywords are recognized:</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd></dd></dl>
+<dl>
+</dl>
 </dl>
 <dt><code>dirs</code></dt>
-<dd>
-</dd><dt><code>info</code></dt>
-<dd>
-</dd><dt><code>install</code></dt>
+<dt><code>info</code></dt>
+<dt><code>install</code></dt>
 <dd>Contains instructions for installation of your units and programs. The following keywods are recognized:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>dirprefix</i></dt>
 <dd>the directory below wchich all installs are done. This corresponds to the <i>&#8211;prefix</i> argument to GNU <i>configure</i> It is used for the installation of programs and units. By default, this is on linux, and on all other platforms.</dd>
 <dt><i>dirbase </i></dt>
@@ -48,8 +43,7 @@ description: "Makefile.fpc – Configuration file for fpcmake."
 <dt><code>libs</code></dt>
 <dd>This section specifies what units should be merged into a library, and what external libraries are needed. It can contain the following keywords:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>libname</i></dt>
 <dd>the name of the library that should be created.</dd>
 <dt><i>libunits</i></dt>
@@ -62,8 +56,7 @@ description: "Makefile.fpc – Configuration file for fpcmake."
 <dt><code>packages</code></dt>
 <dd>Which packages must be used. This section can contain the following keywords:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>packages</i></dt>
 <dd>A comma-separated list of packages that are needed to compile the targets. Valid for all platforms. In order to differentiate between platforms, you can prepend the keyword <i>packages</i> with the OS you are compiling for, e.g. <i>linuxpackages</i> if you want the makefile to use the listed packages on linux only.</dd>
 <dt><i>fcl</i></dt>
@@ -79,10 +72,9 @@ description: "Makefile.fpc – Configuration file for fpcmake."
 <dd>In this section you can insert dependency rules and any other targets you wish to have. Do not insert &#8216;default rules&#8217; here.</dd>
 <dt><code>sections</code></dt>
 <dd>Here you can specify which &#8216;rule sections&#8217; should be included in the Makefile. The sections consist of a series of boolean keywords; each keyword decies whether a particular section will be written to the makefile. By default, all sections are written.<br/>
-&nbsp;<wbr> You can have the following boolean keywords in this section.</dd>
+&nbsp; You can have the following boolean keywords in this section.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>none</i></dt>
 <dd>If this is set to true, then no sections are written.</dd>
 <dt><i>units</i></dt>
@@ -123,8 +115,7 @@ description: "Makefile.fpc – Configuration file for fpcmake."
 <dt><code>targets</code></dt>
 <dd>In this section you can define the various targets. The following keywords can be used there:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>dirs</i></dt>
 <dd>A space separated list of directories where make should also be run.</dd>
 <dt><i>examples</i></dt>
@@ -143,8 +134,7 @@ description: "Makefile.fpc – Configuration file for fpcmake."
 <p> Each keyword is a boolean keyword; you can switch the use of a tool on or off with it. </p>
 <p> The following keywords are recognised:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>toolppdep</i></dt>
 <dd>Use <code>ppdep </code> the dependency tool. <i>True</i> by default.</dd>
 <dt><i>toolppumove</i></dt>
@@ -170,8 +160,7 @@ description: "Makefile.fpc – Configuration file for fpcmake."
 <dd>This section can be used to make zip files from the compiled units and programs. By default all compiled units are zipped. The zip behaviour can be influencd with the presettings and postsettings sections. </dd>
 <p> The following keywords can be used in this unit:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>zipname</i></dt>
 <dd>this file is the name of the zip file that will be produced.</dd>
 <dt><i>ziptarget</i></dt>

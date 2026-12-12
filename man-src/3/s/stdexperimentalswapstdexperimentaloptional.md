@@ -4,6 +4,7 @@ name: "stdexperimentalswapstdexperimentaloptional"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalswapstdexperimentaloptional/"
+description: "std::experimental::swap(std::experimental::optional) - std::experimental::swap(std::experimental::optional)"
 ---
 
 std::experimental::swap(std::experimental::optional) - std::experimental::swap(std::experimental::optional)
@@ -36,5 +37,5 @@ noexcept(noexcept(lhs.swap(rhs)))
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exchanges the contents 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exchanges the contents 
 swap <i>(public member function)</i> 

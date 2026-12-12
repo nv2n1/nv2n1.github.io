@@ -4,6 +4,7 @@ name: "skb_append_datato_frags"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_append_datato_frags/"
+description: "skb_append_datato_frags - append the user data to a skb"
 ---
 
 skb_append_datato_frags - append the user data to a skb
@@ -15,7 +16,7 @@ skb_append_datato_frags - append the user data to a skb
 <h2>Arguments</h2>
 
 <i>sk</i>
-<dl><dd></dd><dd>sock structure</dd></dl>
+<dl><dd>sock structure</dd></dl>
  
 
  <i>skb</i>

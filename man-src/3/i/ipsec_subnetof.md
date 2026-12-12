@@ -12,11 +12,11 @@ description: "ipsec_subnetof, ipsec_hostof, ipsec_broadcastof – given Internet
 <h2>SYNOPSIS</h2>
 <p> <code>#include &lt;libreswan.h&gt;</code> </p>
 <p> <code>struct in_addr subnetof(struct in_addr addr,</code><br/>
- &nbsp;<wbr> <code>struct in_addr mask);</code><br/>
+ &nbsp; <code>struct in_addr mask);</code><br/>
  <code>struct in_addr hostof(struct in_addr addr,</code><br/>
- &nbsp;<wbr> <code>struct in_addr mask);</code><br/>
+ &nbsp; <code>struct in_addr mask);</code><br/>
  <code>struct in_addr broadcastof(struct in_addr addr,</code><br/>
- &nbsp;<wbr> <code>struct in_addr mask);</code></p>
+ &nbsp; <code>struct in_addr mask);</code></p>
 <h2>DESCRIPTION</h2>
 <p> These functions are obsolete; see <i>ipsec_networkof</i>(3) for their replacements. </p>
 <p> <i>Subnetof</i> takes an Internet <i>address</i> and a subnet <i>mask</i> and returns the network part of the address (all in network byte order). <i>Hostof</i> similarly returns the host part, and <i>broadcastof</i> returns the broadcast address (all-1s convention) for the network. </p>

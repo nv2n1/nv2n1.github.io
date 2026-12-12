@@ -18,9 +18,9 @@ wrrd2whisper rrd_path
 <p> The options are described below.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;xFilesFactor</code></dt>
+<dt><code>--xFilesFactor</code></dt>
 <dd> The fraction of data points in a propagation interval that must have known values for a propagation to occur.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show the embedded help.</dd></dl>
 <h2>AUTHOR</h2>
 <p> <code>whisper</code> is a fixed size database, created by Chris Davis. </p>

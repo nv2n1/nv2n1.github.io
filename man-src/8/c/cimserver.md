@@ -9,13 +9,13 @@ description: "cimserver – start or stop the CIM Server; display the version nu
 
 <p>cimserver &#8211; start or stop the CIM Server; display the version number or running status of the CIM Server</p>
 <h2>Synopsis</h2>
-<p><code>cimserver</code> [<i>configProperty</i>=<i>value</i>]<i>&nbsp;<wbr>&#8230;</i> </p>
+<p><code>cimserver</code> [<i>configProperty</i>=<i>value</i>]<i>&nbsp;&#8230;</i> </p>
 <p> <code>cimserver -s</code> [ <code>shutdownTimeout</code> = value ] </p>
 <p> <code>cimserver -v</code> </p>
 <p> <code>cimserver -h</code> </p>
-<p> <code>cimserver &#8211;help</code> </p>
-<p> <code>cimserver &#8211;version</code> </p>
-<p> <code>cimserver &#8211;status</code></p>
+<p> <code>cimserver --help</code> </p>
+<p> <code>cimserver --version</code> </p>
+<p> <code>cimserver --status</code></p>
 <h3>Remarks</h3>
 <p>This command can only be executed by a privileged user.</p>
 <h2>Description</h2>
@@ -34,13 +34,12 @@ description: "cimserver – start or stop the CIM Server; display the version nu
 <h3>Options</h3>
 <p>The <code>cimserver</code> command recognizes the following options:</p>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>-v, &#8211;version</code></dt>
+<dl>
+<dt><code>-v, --version</code></dt>
 <dd>Display the version number or running status of the CIM Server.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Display the command usage.</dd>
-<dt><code>&#8211;status</code></dt>
+<dt><code>--status</code></dt>
 <dd>Display the running status of the CIM Server.</dd>
 <dt><code>-s</code></dt>
 <dd>Stop the CIM Server.</dd>
@@ -51,17 +50,15 @@ description: "cimserver – start or stop the CIM Server; display the version nu
 <h2>Exit Status</h2>
 <p>The <code>cimserver </code> command returns one of the following values:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0</code></dt>
 <dd>Success</dd>
 <dt><code>1 </code></dt>
 <dd>Error</dd></dl>
 </dl>
-<p> The <code>cimserver &#8211;status </code> command returns one of the following values:</p>
+<p> The <code>cimserver --status </code> command returns one of the following values:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0</code></dt>
 <dd>The CIM Server is running</dd>
 <dt><code>1 </code></dt>

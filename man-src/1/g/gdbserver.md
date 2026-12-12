@@ -31,17 +31,17 @@ description: "gdbserver – Remote Server for the GNU Debugger"
         target&gt; gdbserver host:2345 emacs foo.txt
 </pre>
 <p> This says pretty much the same thing as the last example, except that we are going to communicate with the <tt>&quot;host&quot;</tt> GDB via TCP. The <tt>&quot;host:2345&quot;</tt> argument means that we are expecting to see a TCP connection from <tt>&quot;host&quot;</tt> to local TCP port 2345. (Currently, the <tt>&quot;host&quot;</tt> part is ignored.) You can choose any number you want for the port number as long as it does not conflict with any existing TCP ports on the target system. This same port number must be used in the host GDBs <tt>&quot;target remote&quot;</tt> command, which will be described shortly. Note that if you chose a port number that conflicts with another service, <code>gdbserver</code> will print an error message and exit. </p>
-<p> <code>gdbserver</code> can also attach to running programs. This is accomplished via the <code>&#8211;attach</code> argument. The syntax is: </p>
+<p> <code>gdbserver</code> can also attach to running programs. This is accomplished via the <code>--attach</code> argument. The syntax is: </p>
 <pre>
         target&gt; gdbserver --attach &lt;comm&gt; &lt;pid&gt;
 </pre>
 <p> <i>pid</i> is the process ID of a currently running process. It isn&#8217;t necessary to point <code>gdbserver</code> at a binary for the running process. </p>
-<p> To start <tt>&quot;gdbserver&quot;</tt> without supplying an initial command to run or process ID to attach, use the <code>&#8211;multi</code> command line option. In such case you should connect using <tt>&quot;target extended-remote&quot;</tt> to start the program you want to debug. </p>
+<p> To start <tt>&quot;gdbserver&quot;</tt> without supplying an initial command to run or process ID to attach, use the <code>--multi</code> command line option. In such case you should connect using <tt>&quot;target extended-remote&quot;</tt> to start the program you want to debug. </p>
 <pre>
         target&gt; gdbserver --multi &lt;comm&gt;
 </pre>
 <p> Usage (host side): </p>
-<p> You need an unstripped copy of the target program on your host system, since GDB needs to examine its symbol tables and such. Start up GDB as you normally would, with the target program as the first argument. (You may need to use the <code>&#8211;baud</code> option if the serial line is running at anything except 9600 baud.) That is <tt>&quot;gdb TARGET-PROG&quot;</tt>, or <tt>&quot;gdb --baud BAUD TARGET-PROG&quot;</tt>. After that, the only new command you need to know about is <tt>&quot;target remote&quot;</tt> (or <tt>&quot;target extended-remote&quot;</tt>). Its argument is either a device name (usually a serial device, like <i>/dev/ttyb</i>), or a <tt>&quot;HOST:PORT&quot;</tt> descriptor. For example: </p>
+<p> You need an unstripped copy of the target program on your host system, since GDB needs to examine its symbol tables and such. Start up GDB as you normally would, with the target program as the first argument. (You may need to use the <code>--baud</code> option if the serial line is running at anything except 9600 baud.) That is <tt>&quot;gdb TARGET-PROG&quot;</tt>, or <tt>&quot;gdb --baud BAUD TARGET-PROG&quot;</tt>. After that, the only new command you need to know about is <tt>&quot;target remote&quot;</tt> (or <tt>&quot;target extended-remote&quot;</tt>). Its argument is either a device name (usually a serial device, like <i>/dev/ttyb</i>), or a <tt>&quot;HOST:PORT&quot;</tt> descriptor. For example: </p>
 <pre>
         (gdb) target remote /dev/ttyb
 </pre>
@@ -54,7 +54,7 @@ description: "gdbserver – Remote Server for the GNU Debugger"
 <pre>
         (gdb) target extended-remote the-target:2345
 </pre>
-<p> The <code>gdbserver</code> option <code>&#8211;multi</code> may or may not be used in such case.</p>
+<p> The <code>gdbserver</code> option <code>--multi</code> may or may not be used in such case.</p>
 <h2>OPTIONS</h2>
 <p> There are three different modes for invoking <code>gdbserver</code>:</p>
 <dl>
@@ -78,33 +78,33 @@ description: "gdbserver – Remote Server for the GNU Debugger"
 <p> In this mode, GDB can instruct <code>gdbserver</code> which command(s) to run. Unlike the other 2 modes, GDB will not close the connection when a process being debugged exits, so you can debug several processes in the same session.</dl>
 <p> In each of the modes you may specify these options:</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> List all options, with brief explanations.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> This option causes <code>gdbserver</code> to print its version number and exit.</dd>
-<dt><code>&#8211;attach</code></dt>
+<dt><code>--attach</code></dt>
 <dd> <code>gdbserver</code> will attach to a running program. The syntax is: </dd>
 <pre>
         target&gt; gdbserver --attach &lt;comm&gt; &lt;pid&gt;
 </pre>
 <p> <i>pid</i> is the process ID of a currently running process. It isn&#8217;t necessary to point <code>gdbserver</code> at a binary for the running process.</p>
-<dt><code>&#8211;multi</code></dt>
+<dt><code>--multi</code></dt>
 <dd> To start <tt>&quot;gdbserver&quot;</tt> without supplying an initial command to run or process ID to attach, use this command line option. Then you can connect using <tt>&quot;target extended-remote&quot;</tt> and start the program you want to debug. The syntax is: </dd>
 <pre>
         target&gt; gdbserver --multi &lt;comm&gt;
 </pre>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Instruct <tt>&quot;gdbserver&quot;</tt> to display extra status information about the debugging process. This option is intended for <tt>&quot;gdbserver&quot;</tt> development and for bug reports to the developers.</dd>
-<dt><code>&#8211;remote-debug</code></dt>
+<dt><code>--remote-debug</code></dt>
 <dd> Instruct <tt>&quot;gdbserver&quot;</tt> to display remote protocol debug output. This option is intended for <tt>&quot;gdbserver&quot;</tt> development and for bug reports to the developers.</dd>
-<dt><code>&#8211;debug-file=</code><i>filename</i></dt>
+<dt><code>--debug-file=</code><i>filename</i></dt>
 <dd> Instruct <tt>&quot;gdbserver&quot;</tt> to send any debug output to the given <i>filename</i>. This option is intended for <tt>&quot;gdbserver&quot;</tt> development and for bug reports to the developers.</dd>
-<dt><code>&#8211;debug-format=option1</code>[<code>,option2,&#8230;</code>]</dt>
+<dt><code>--debug-format=option1</code>[<code>,option2,&#8230;</code>]</dt>
 <dd> Instruct <tt>&quot;gdbserver&quot;</tt> to include extra information in each line of debugging output.</dd>
-<dt><code>&#8211;wrapper</code></dt>
+<dt><code>--wrapper</code></dt>
 <dd> Specify a wrapper to launch programs for debugging. The option should be followed by the name of the wrapper, then any command-line arguments to pass to the wrapper, then <tt>&quot;--&quot;</tt> indicating the end of the wrapper arguments.</dd>
-<dt><code>&#8211;once</code></dt>
-<dd> By default, <code>gdbserver</code> keeps the listening TCP port open, so that additional connections are possible. However, if you start <tt>&quot;gdbserver&quot;</tt> with the <code>&#8211;once</code> option, it will stop listening for any further connection attempts after connecting to the first GDB session.</dd></dl>
+<dt><code>--once</code></dt>
+<dd> By default, <code>gdbserver</code> keeps the listening TCP port open, so that additional connections are possible. However, if you start <tt>&quot;gdbserver&quot;</tt> with the <code>--once</code> option, it will stop listening for any further connection attempts after connecting to the first GDB session.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> The full documentation for GDB is maintained as a Texinfo manual. If the <tt>&quot;info&quot;</tt> and <tt>&quot;gdb&quot;</tt> programs and GDB&#8216;s Texinfo documentation are properly installed at your site, the command </p>
 <pre>

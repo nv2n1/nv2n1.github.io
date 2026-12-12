@@ -4,6 +4,7 @@ name: "lintianprocessablegroup"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintianprocessablegroup/"
+description: "Lintian::ProcessableGroup -- A group of objects that Lintian can process"
 ---
 
 Lintian::ProcessableGroup -- A group of objects that Lintian can process 

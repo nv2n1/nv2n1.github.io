@@ -17,11 +17,11 @@ description: "a2enconf, a2disconf – enable or disable an apache2 configuration
 <p> Note that many configuration file may have a dependency to specific modules. Unlike module dependencies, these are not resolved automatically. Configuration fragments stored in the conf-available directory are considered non-essential or being installed and manged by reverse dependencies (e.g. web scripts).</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd>Don&#8217;t show informative messages.</dd>
-<dt><code>-m, &#8211;maintmode</code></dt>
+<dt><code>-m, --maintmode</code></dt>
 <dd>Enables the maintainer mode, that is the program invocation is effectuated automatically by a maintainer script. This switch should not be used by end users.</dd>
-<dt><code>-p, &#8211;purge</code></dt>
+<dt><code>-p, --purge</code></dt>
 <dd>When disabling a module, purge all traces of the module in the internal state data base.</dd></dl>
 <h2>Exit Status</h2>
 <p><code>a2enconf</code> and <code>a2disconf</code> exit with status 0 if all <i>configuration</i>s are processed successfully, 1 if errors occur, 2 if an invalid option was used.</p>

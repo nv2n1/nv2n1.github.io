@@ -36,7 +36,7 @@ description: "mkmupfnt – create fontfile for overriding Mup fonts"
 <code>PostScript:</code>
         <i>Zero or more lines of PostScript that will be copied
         exactly as is to the end of the Mup PostScript prolog.</i>
-<br>
+<br/>
 </pre>
 <h2>FILES</h2>
 <p> mkmupfnt.ps PostScript program that extracts font size information</p>

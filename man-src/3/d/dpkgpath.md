@@ -4,6 +4,7 @@ name: "dpkgpath"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgpath/"
+description: "Dpkg::Path - some common path handling functions"
 ---
 
 Dpkg::Path - some common path handling functions 

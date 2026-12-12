@@ -13,12 +13,10 @@ description: "uchardet – universalchardet (Universal Charset Detector)"
 <p> uchardet Command Line Tool</p>
 <h3>Usage:</h3>
 <dl>
-<dt>
-</dt><dd>uchardet [<code>Options</code>] [<code>File</code>]&#8230;</dd>
+<dd>uchardet [<code>Options</code>] [<code>File</code>]&#8230;</dd>
 <dt> <code>-v</code></dt>
 <dd>Print version and build information.</dd>
 <dt> <code>-h</code></dt>
 <dd>Print help text.</dd>
-<dt>
-</dt></dl>
+</dl>
 <dd>uchardet Command Line Tool </dd>

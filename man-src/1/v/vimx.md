@@ -23,9 +23,9 @@ description: "vim – Vi IMproved, a programmer's text editor"
 <p> There are a lot of enhancements above Vi: multi level undo, multi windows and buffers, syntax highlighting, command line editing, filename completion, on-line help, visual selection, etc.. See &quot;:help vi_diff.txt&quot; for a summary of the differences between <code>Vim</code> and Vi. </p>
 <p> While running <code>Vim</code> a lot of help can be obtained from the on-line help system, with the &quot;:help&quot; command. See the ON-LINE HELP section below. </p>
 <p> Most often <code>Vim</code> is started to edit a single file with the command </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>vim file</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>vim file</p>
 <p> More generally <code>Vim</code> is started with: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>vim [options] [filelist]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>vim [options] [filelist]</p>
 <p> If the filelist is missing, the editor will start with an empty buffer. Otherwise exactly one out of the following four may be used to choose one or more files to be edited.</p>
 <dl>
 <dt>file ..</dt>
@@ -62,8 +62,7 @@ description: "vim – Vi IMproved, a programmer's text editor"
 <dt>+/{pat}</dt>
 <dd> For the first file the cursor will be positioned in the line with the first occurrence of {pat}. See &quot;:help search-pattern&quot; for the available search patterns.</dd>
 <dt>+{command}</dt>
-<dd>
-</dd><dt>-c {command}</dt>
+<dt>-c {command}</dt>
 <dd> {command} will be executed after the first file has been read. {command} is interpreted as an Ex command. If the {command} contains spaces it must be enclosed in double quotes (this depends on the shell that is used). Example: Vim &quot;+set si&quot; main.c<br/>
  Note: You can use up to 10 &quot;+&quot; or &quot;-c&quot; commands.</dd>
 <dt>-S {file}</dt>

@@ -24,7 +24,7 @@ description: "dspsvx.f –"
  in packed format and X and B are N-by-NRHS matrices.
  Error bounds on the solution and a condition estimate are also
  provided.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Description: </code></p>
 <dl COMPACT>
 <dd>
@@ -46,7 +46,7 @@ description: "dspsvx.f –"
  4. Iterative refinement is applied to improve the computed solution
  matrix and calculate error bounds and backward error estimates
  for it.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>FACT</i> </dd>
@@ -158,7 +158,7 @@ description: "dspsvx.f –"
  there are a number of situations where the
  computed solution can be more accurate than the
  value of RCOND would suggest.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -180,7 +180,7 @@ description: "dspsvx.f –"
  a44
  Packed storage of the upper triangle of A:
  AP = [ a11, a12, a22, a13, a23, a33, a14, a24, a34, a44 ]</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 277 of file dspsvx.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

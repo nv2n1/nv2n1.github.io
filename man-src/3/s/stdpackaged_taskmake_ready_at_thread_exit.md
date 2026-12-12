@@ -4,6 +4,7 @@ name: "stdpackaged_taskmake_ready_at_thread_exit"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpackaged_taskmake_ready_at_thread_exit/"
+description: "std::packaged_task<R(Args...)>::make_ready_at_thread_exit - std::packaged_task<R(Args...)>::make_ready_at_thread_exit"
 ---
 
 std::packaged_task&lt;R(Args...)&gt;::make_ready_at_thread_exit - std::packaged_task&lt;R(Args...)&gt;::make_ready_at_thread_exit
@@ -63,11 +64,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;worker: done = true 
-&nbsp;<wbr>&nbsp;worker: result is not ready yet 
-&nbsp;<wbr>&nbsp;main: result is ready
+&nbsp;&nbsp;worker: done = true 
+&nbsp;&nbsp;worker: result is not ready yet 
+&nbsp;&nbsp;main: result is ready
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;executes the function 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;executes the function 
 operator() <i>(public member function)</i> 

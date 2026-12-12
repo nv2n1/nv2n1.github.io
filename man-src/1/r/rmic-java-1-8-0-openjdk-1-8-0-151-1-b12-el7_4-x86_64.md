@@ -42,8 +42,7 @@ description: "rmic – Generates stub, skeleton, and tie classes for remote obje
 <dd>Causes the <code>rmic</code> command to generate OMG IDL for the classes specified and any classes referenced. IDL provides a purely declarative, programming language-independent way to specify an API for an object. The IDL is used as a specification for methods and data that can be written in and called from any language that provides CORBA bindings. This includes Java and C++ among others. See Java IDL: IDL to Java Language Mapping at <a rel="nofollow" href="http://docs.oracle.com/javase/8/docs/technotes/guides/idl/mapping/jidlMapping.html">http://docs.oracle.com/javase/8/docs/technotes/guides/idl/mapping/jidlMapping.html</a> </dd>
 <p> When the <code>-idl</code> option is used, other options also include:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>The <code>-always</code> or <code>-alwaysgenerate</code> options force regeneration even when existing stubs/ties/IDL are newer than the input class.</dd>
 <dt>&bull;</dt>
@@ -59,8 +58,7 @@ description: "rmic – Generates stub, skeleton, and tie classes for remote obje
 <pre><code>_&lt;implementationName&gt;_stub.class</code></pre>
 <pre><code>_&lt;interfaceName&gt;_tie.class</code></pre>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>When you use the <code>-iiop</code> option, other options also include:</dd>
 <dt>&bull;</dt>

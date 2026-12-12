@@ -30,11 +30,9 @@ description: "db2index – Directory Server script for indexing attributes"
 <h2>Example</h2>
 <dl>
 <dt>db2index -n userRoot -t uid:eq,sub:1.3.6.1.4.1.42.2.27.9.4.76.1 -t cn:eq,pres</dt>
-<dd>
-</dd><dt>db2index -Z instance2 -s &#8216;dc=example,dc=com&#8217; -t uid:eq:pres:sub -t sn</dt>
-<dd>
-</dd><dt>db2index -Z instance3</dt>
-<dd></dd></dl>
+<dt>db2index -Z instance2 -s &#8216;dc=example,dc=com&#8217; -t uid:eq:pres:sub -t sn</dt>
+<dt>db2index -Z instance3</dt>
+</dl>
 <h2>Diagnostics</h2>
 <p>Exit status is zero if no errors occur. Errors result in a non-zero exit status and a diagnostic message being written to standard error.</p>
 <h2>Author</h2>

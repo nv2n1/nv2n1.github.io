@@ -13,8 +13,7 @@ description: "generic_pipe_buf_get – get a reference to a struct pipe_buffer"
 <h2>Arguments</h2>
 <p><i>pipe</i></p>
 <dl>
-<dd>
-</dd><dd>the pipe that the buffer belongs to</dd></dl>
+<dd>the pipe that the buffer belongs to</dd></dl>
 <p> <i>buf</i></p>
 <dl>
 <dd>the buffer to get a reference to</dd></dl>

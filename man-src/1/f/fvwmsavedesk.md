@@ -4,6 +4,7 @@ name: "fvwmsavedesk"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fvwmsavedesk/"
+description: "FvwmSaveDesk - another fvwm desktop-layout saving module"
 ---
 
 FvwmSaveDesk - another fvwm desktop-layout saving module 

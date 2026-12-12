@@ -4,6 +4,7 @@ name: "stdchronoweekday_lastweekday_last"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoweekday_lastweekday_last/"
+description: "std::chrono::weekday_last::weekday_last - std::chrono::weekday_last::weekday_last"
 ---
 
 std::chrono::weekday_last::weekday_last - std::chrono::weekday_last::weekday_last

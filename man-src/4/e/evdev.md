@@ -16,7 +16,7 @@ description: "evdev – Generic Linux input driver"
 <code> Option &#34;Emulate3Buttons&#34; &#34;</code><i>True</i><code>&#34;</code>
 <code> Option &#34;Emulate3Timeout&#34; &#34;</code><i>50</i><code>&#34;</code>
 <code> Option &#34;GrabDevice&#34; &#34;</code><i>False</i><code>&#34;</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>evdev </code> is an Xorg input driver for Linux&#8217;s generic event devices. It therefore supports all input devices that the kernel knows about, including most mice, keyboards, tablets and touchscreens. <code>evdev</code> is the default driver on the major Linux distributions. The <code>evdev</code> driver can serve as both a pointer and a keyboard input device. Multiple input devices are supported by multiple instances of this driver, with one InputDevice section of your xorg.conf for each input device that will use this driver. It is recommended that <code>evdev</code> devices are configured through the <code>InputClass</code> directive (refer to <a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a>(5)) instead of manual per-device configuration. Devices configured in the <a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a>(5) are not hot-plug capable. </p>
@@ -34,10 +34,8 @@ description: "evdev – Generic Linux input driver"
 <dd>Sets &#34;drag lock buttons&#34; that simulate holding a button down, so that low dexterity people do not have to hold a button down at the same time they move a mouse cursor. Button numbers occur in pairs, with the lock button number occurring first, followed by the button number that is the target of the lock button. Property: &quot;Evdev Drag Lock Buttons&quot;.</dd>
 <dt><code>Option &#34;DragLockButtons&#34; &#34;</code><i>M1</i><code>&#34;</code></dt>
 <dd>Sets a &#34;master drag lock button&#34; that acts as a &#34;Meta Key&#34; indicating that the next button pressed is to be &#34;drag locked&#34;. Property: &quot;Evdev Drag Lock Buttons&quot;.</dd>
-<dt>
-</dt><dt><code>Option &#34;Emulate3Buttons&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>
-</dd><dd>Enable/disable the emulation of the third (middle) mouse button for mice which only have two physical buttons. The third button is emulated by pressing both buttons simultaneously. Default: off. Property: &quot;Evdev Middle Button Emulation&quot;.</dd>
+<dt><code>Option &#34;Emulate3Buttons&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
+<dd>Enable/disable the emulation of the third (middle) mouse button for mice which only have two physical buttons. The third button is emulated by pressing both buttons simultaneously. Default: off. Property: &quot;Evdev Middle Button Emulation&quot;.</dd>
 <dt><code>Option &#34;Emulate3Timeout&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
 <dd>Sets the timeout (in milliseconds) that the driver waits before deciding if two buttons where pressed &quot;simultaneously&quot; when 3 button emulation is enabled. Default: 50. Property: &quot;Evdev Middle Button Timeout&quot;.</dd>
 <dt><code>Option &#34;Emulate3Button&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
@@ -63,12 +61,10 @@ description: "evdev – Generic Linux input driver"
 <dt><code>Option &#34;GrabDevice&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
 <dd>Force a grab on the event device. Doing so will ensure that no other driver can initialise the same device and it will also stop the device from sending events to /dev/kbd or /dev/input/mice. Events from this device will not be sent to virtual devices (e.g. rfkill or the Macintosh mouse button emulation). Default: disabled.</dd>
 <dt><code>Option &#34;InvertX&#34; &#34;</code><i>Bool</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;InvertY&#34; &#34;</code><i>Bool</i><code>&#34;</code></dt>
+<dt><code>Option &#34;InvertY&#34; &#34;</code><i>Bool</i><code>&#34;</code></dt>
 <dd>Invert the given axis. Default: off. Property: &quot;Evdev Axis Inversion&quot;.</dd>
 <dt><code>Option &#34;IgnoreRelativeAxes&#34; &#34;</code><i>Bool</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;IgnoreAbsoluteAxes&#34; &#34;</code><i>Bool</i><code>&#34;</code></dt>
+<dt><code>Option &#34;IgnoreAbsoluteAxes&#34; &#34;</code><i>Bool</i><code>&#34;</code></dt>
 <dd>Ignore the specified type of axis. Default: unset. The X server cannot deal with devices that have both relative and absolute axes. Evdev tries to guess wich axes to ignore given the device type and disables absolute axes for mice and relative axes for tablets, touchscreens and touchpad. These options allow to forcibly disable an axis type. Mouse wheel axes are exempt and will work even if relative axes are ignored. No property, this configuration must be set in the configuration.<br/>
  If either option is set to False, the driver will not ignore the specified axes regardless of the presence of other axes. This may trigger buggy behavior and events from this axis are always forwarded. Users are discouraged from setting this option.</dd>
 <dt><code>Option &#34;Calibration&#34; &#34;</code><i>min-x max-x min-y max-y</i><code>&#34;</code></dt>

@@ -4,6 +4,7 @@ name: "stddiscard_block_engine"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddiscard_block_engine/"
+description: "std::discard_block_engine<Engine,P,R>::seed - std::discard_block_engine<Engine,P,R>::seed"
 ---
 
 std::discard_block_engine&lt;Engine,P,R&gt;::seed - std::discard_block_engine&lt;Engine,P,R&gt;::seed

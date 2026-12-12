@@ -35,7 +35,7 @@ kernel.all.sysfork,forks,,,,8
 <dl>
 <dt><code>-a</code></dt>
 <dd> Performance metric values are retrieved from the set of Performance Co-Pilot (PCP) archive log files identified by the argument <i>archive</i>, which is a comma-separated list of names, each of which may be the base name of an archive or the name of a directory containing one or more archives. See also <code>-u</code>.</dd>
-<dt><code>&#8211;archive-folio</code></dt>
+<dt><code>--archive-folio</code></dt>
 <dd> Read metric source archives from the PCP archive <i>folio</i> (see <code><a href="/docs/linux/man/1-mkaf/">mkaf</a></code>(1)).</dd>
 <dt><code>-A</code></dt>
 <dd> When reporting archived metrics, force the initial sample to be aligned on the boundary of a natural time unit <i>align</i>. Refer to <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1) for a complete description of the syntax for <i>align</i>.</dd>
@@ -99,14 +99,12 @@ kernel.all.sysfork,forks,,,,8
 <dt><code>-T</code></dt>
 <dd> When reporting archived metrics, the report will be restricted to those records logged before or at <i>endtime</i>. Refer to <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1) for a complete description of the syntax for <i>endtime</i>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> When used to define the runtime before <code>pmrep</code> will exit, if no <i>samples</i> is given (see <code>-s</code>) then the number of reported samples depends on <i>interval</i> (see <code>-t</code>). If <i>samples</i> is given then <i>interval</i> will be adjusted to allow reporting of <i>samples</i> during runtime. In case all of <code>-T</code>, <code>-s</code>, and <code>-t</code> are given, <i>endtime</i> determines the actual time <code>pmrep</code> will run.</dd></dl>
 <dt><code>-u</code></dt>
 <dd> When reporting archived metrics, by default values are reported according to the selected sample interval (<code>-t</code> option), not according to the actual record interval in an archive. To this effect PCP interpolates the values to be reported based on the records in the archive. With the <code>-u</code> option uninterpolated reporting is enabled, every recorded value for the selected metrics is reported and the requested sample interval (<code>-t</code>) is ignored.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> So for example, if a PCP archive contains recorded values for every 10 seconds and the requested sample interval is 1 hour, by default <code>pmrep</code> will use an interpolation scheme to compute the values of the requested metrics from the values recorded in the proximity of these requested metrics and values for every 1 hour are reported. With <code>-u</code> every record every 10 seconds are used as such (the reported values are still subject to rate conversion, use <code>-r</code> to disable).</dd></dl>
 <dt><code>-U</code></dt>
 <dd> Omit unit information from of headers.</dd>
@@ -128,40 +126,35 @@ kernel.all.sysfork,forks,,,,8
 <p> The following examples use the PCP facilities for collecting the metric values, no external utilities are needed. The examples expect the default configuration file to contain the <i>metricset</i> specifications. </p>
 <p> Display network interface statistics on the local host:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ pmrep network.interface.total.bytes
 </pre>
 </dd></dl>
 <p> Display per-device disk reads and writes from the host <i>server1</i> using two seconds interval and CSV output format:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ pmrep -h server1 -o csv -t 2s disk.dev.read disk.dev.write
 </pre>
 </dd></dl>
 <p> Display timestamped <code><a href="/docs/linux/man/8-vmstat/">vmstat</a></code>(8) like information using MBs instead of bytes and also include the number of in-use inodes:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ pmrep -p -b MB vfs.inodes.count :vmstat
 </pre>
 </dd></dl>
 <p> Display <code>sar -w</code> and <code>sar -W</code> like information at the same time from the PCP archive <i>./20150921.09.13</i> showing values recorded between 3 &#8211; 5 PM:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ pmrep -a ./20150921.09.13 -S @15:00 -T @17:00 :sar-w :sar-W
 </pre>
 </dd></dl>
 <p> Record all 389 Directory Server, XFS file system and CPU/disk/memory related metrics every five seconds for the next five minutes to the PCP archive <i>./a</i>:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ pmrep -o archive -F ./a -t 5s -T 5m ds389 xfs kernel.all.cpu disk mem
 </pre>

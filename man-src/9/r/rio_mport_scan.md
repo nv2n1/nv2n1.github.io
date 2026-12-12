@@ -13,8 +13,7 @@ description: "rio_mport_scan – execute enumeration/discovery on the specified 
 <h2>Arguments</h2>
 <p><i>mport_id</i></p>
 <dl>
-<dd>
-</dd><dd>number (ID) of mport device</dd></dl>
+<dd>number (ID) of mport device</dd></dl>
 <h2>Author</h2>
 <p><code>Matt Porter</code> &lt;mporter [at] kernel.crashing.org&gt;, &lt;mporter [at] mvista.com&gt;</p>
 <dl>

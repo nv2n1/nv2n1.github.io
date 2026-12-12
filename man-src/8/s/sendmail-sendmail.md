@@ -508,22 +508,22 @@ adds a header reading
 <p>Except for the file <i>/etc/mail/sendmail.cf</i> itself the following pathnames are all specified in <i>/etc/mail/sendmail.cf</i>. Thus, these values are only approximations. </p>
 <dl>
 <dt>
-&nbsp;<wbr>/etc/aliases</dt>
+&nbsp;/etc/aliases</dt>
 <dd>raw data for alias names</dd>
 <dt>
-&nbsp;<wbr>/etc/aliases.db</dt>
+&nbsp;/etc/aliases.db</dt>
 <dd>data base of alias names</dd>
 <dt>
-&nbsp;<wbr>/etc/mail/sendmail.cf</dt>
+&nbsp;/etc/mail/sendmail.cf</dt>
 <dd>configuration file</dd>
 <dt>
-&nbsp;<wbr>/etc/mail/helpfile</dt>
+&nbsp;/etc/mail/helpfile</dt>
 <dd>help file</dd>
 <dt>
-&nbsp;<wbr>/var/log/mail/statistics</dt>
+&nbsp;/var/log/mail/statistics</dt>
 <dd>collected statistics</dd>
 <dt>
-&nbsp;<wbr>/var/spool/mqueue/*</dt>
+&nbsp;/var/spool/mqueue/*</dt>
 <dd>temp files</dd></dl>
 <h2>See Also</h2>
 <p><a href="/docs/linux/man/1-mail/">mail</a>(1), rmail(1), <a href="/docs/linux/man/3-syslog/">syslog</a>(3), <a href="/docs/linux/man/5-aliases/">aliases</a>(5), <a href="/docs/linux/man/7-mailaddr/">mailaddr</a>(7), </p>

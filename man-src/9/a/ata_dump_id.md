@@ -13,8 +13,7 @@ description: "ata_dump_id – IDENTIFY DEVICE info debugging output"
 <h2>Arguments</h2>
 <p><i>id</i></p>
 <dl>
-<dd>
-</dd><dd>IDENTIFY DEVICE page to dump</dd></dl>
+<dd>IDENTIFY DEVICE page to dump</dd></dl>
 <h2>Description</h2>
 <p>Dump selected 16-bit words from the given IDENTIFY DEVICE page. </p>
 <p> LOCKING: caller.</p>

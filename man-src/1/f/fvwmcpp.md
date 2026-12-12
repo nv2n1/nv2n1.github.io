@@ -4,6 +4,7 @@ name: "fvwmcpp"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fvwmcpp/"
+description: "FvwmCpp - the Fvwm Cpp pre-processor"
 ---
 
 FvwmCpp - the Fvwm Cpp pre-processor 

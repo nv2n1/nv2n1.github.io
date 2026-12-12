@@ -5,6 +5,7 @@ name: "sgbmv"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sgbmv/"
+description: "sgbmv(3) Linux manual page"
 ---
 
 sgbmv.f - 
@@ -34,21 +35,19 @@ sgbmv.f -
 
  <b>SGBMV</b> <b>Purpose: </b>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <pre>
  SGBMV  performs one of the matrix-vector operations
     y := alpha*A*x + beta*y,   or   y := alpha*A**T*x + beta*y,
  where alpha and beta are scalars, x and y are vectors and A is an
  m by n band matrix, with kl sub-diagonals and ku super-diagonals.
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>TRANS</i> 
+<dd> <i>TRANS</i> 
  <pre>
           TRANS is CHARACTER*1
            On entry, TRANS specifies the operation to be performed as
@@ -150,13 +149,12 @@ sgbmv.f -
            On entry, INCY specifies the increment for the elements of
            Y. INCY must not be zero.
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Author:</b>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee 
+<dd> Univ. of Tennessee 
  Univ. of California Berkeley 
  Univ. of Colorado Denver 
  NAG Ltd.</dd></dl>
@@ -164,14 +162,12 @@ sgbmv.f -
 
  <b>Date:</b>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
  
 
  <b>Further Details: </b>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <pre>
   Level 2 Blas routine.
   The vector and matrix arguments are not referenced when N = 0, or M = 0
@@ -181,7 +177,7 @@ sgbmv.f -
      Sven Hammarling, Nag Central Office.
      Richard Hanson, Sandia National Labs.
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  

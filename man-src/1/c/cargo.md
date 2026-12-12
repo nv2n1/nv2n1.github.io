@@ -15,27 +15,27 @@ description: "cargo – The Rust package manager"
 <p> This program is a package manager for the Rust language, available at &lt;<a rel="nofollow" href="http://rust-lang.org">http://rust-lang.org</a>&gt;.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display a help message.</dd>
 <dl>
 </dl>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Print version information and exit.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd> List all available cargo commands.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;explain CODE</code></dt>
+<dt><code>--explain CODE</code></dt>
 <dd> Run rustc &#8211;explain CODE</dd>
 <dl>
 </dl>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Use verbose output.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;color</code></dt>
+<dt><code>--color</code></dt>
 <dd> Configure coloring of output.</dd>
 <dl>
 </dl>
@@ -118,40 +118,35 @@ description: "cargo – The Rust package manager"
 <h2>EXAMPLES</h2>
 <p> Build a local package and all of its dependencies</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-$&nbsp;<wbr>cargo build
+$&nbsp;cargo build
 </pre>
 </dd></dl>
 <p> Build a package with optimizations</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-$&nbsp;<wbr>cargo build --release
+$&nbsp;cargo build --release
 </pre>
 </dd></dl>
 <p> Run tests for a cross-compiled target</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-$&nbsp;<wbr>cargo test --target i686-unknown-linux-gnu
+$&nbsp;cargo test --target i686-unknown-linux-gnu
 </pre>
 </dd></dl>
 <p> Create a new project that builds an executable</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-$&nbsp;<wbr>cargo new --bin foobar
+$&nbsp;cargo new --bin foobar
 </pre>
 </dd></dl>
 <p> Create a project in the current directory</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ &amp;nbsp;
 mkdir foo &amp;nbsp;
@@ -163,10 +158,9 @@ cargo init.
 </dd></dl>
 <p> Learn about a command&#8217;s options and usage</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-$&nbsp;<wbr>cargo help clean
+$&nbsp;cargo help clean
 </pre>
 </dd></dl>
 <h2>SEE ALSO</h2>

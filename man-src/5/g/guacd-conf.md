@@ -23,12 +23,12 @@ description: "/etc/guacamole/guacd.conf – Configuration file for guacd"
 <p> Parameters within sections are written as a parameter name, followed by an equals sign, followed by the parameter value, all on one line. Comments may be placed anywhere, and consist of arbitrary text following a <code>#</code> symbol until end-of-line:</p>
 <dl>
 <dt><i>name</i> <code>=</code> <i>value</i> <code>#</code> <i>Some arbitrary comment text</i></dt>
-<dd></dd></dl>
+</dl>
 <p> Beware that it is the combination of the section name with the parameter name that makes up the fully qualified name of a parameter. Each parameter absolutely <i>must</i> be placed only within its proper section, or <code>guacd.conf</code> will fail to be parsed, and <code>guacd</code> will not start. </p>
 <p> If special characters need to be placed within a parameter value, such as whitespace, <code>#</code>, <code>&quot;</code>, or <code>\</code>, the entire value must be enclosed in double quotes, and each occurrence of <code>&quot;</code> or <code>\</code> within the value must be escaped with backslashes:</p>
 <dl>
 <dt><i>name</i> <code>=</code> <code>&quot;</code><i>quoted # value \ with \&quot; special characters</i><code>&quot;</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>Server Parameters</h2>
 <dl>
 <dt><code>bind_host</code> <code>=</code> <i>HOSTNAME</i></dt>
@@ -50,7 +50,7 @@ description: "/etc/guacamole/guacd.conf – Configuration file for guacd"
 <dt><code>server_key</code> <code>=</code> <i>KEY FILE</i></dt>
 <dd>Enables SSL/TLS using the given private key file. Future connections to <code>guacd</code> will require SSL/TLS enabled in the client (the web application).</dd></dl>
 <h2>Example</h2>
-<pre><dl><dt></dt><dd>#
+<pre><dl><dd>#
 # guacd.conf example
 #
 [daemon]

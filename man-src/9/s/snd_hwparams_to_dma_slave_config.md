@@ -4,6 +4,7 @@ name: "snd_hwparams_to_dma_slave_config"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_hwparams_to_dma_slave_config/"
+description: "snd_hwparams_to_dma_slave_config - Convert hw_params to dma_slave_config"
 ---
 
 snd_hwparams_to_dma_slave_config - Convert hw_params to dma_slave_config
@@ -15,7 +16,7 @@ snd_hwparams_to_dma_slave_config - Convert hw_params to dma_slave_config
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>PCM substream</dd></dl>
+<dl><dd>PCM substream</dd></dl>
  
 
  <i>params</i>

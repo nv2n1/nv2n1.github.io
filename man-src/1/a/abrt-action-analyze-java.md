@@ -5,6 +5,7 @@ name: "abrt-action-analyze-java"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-action-analyze-java/"
+description: "abrt-action-analyze-java - Calculate and save UUID & DUPHASH and determine the level of usability for reporting of a Java stack trace."
 ---
 
 abrt-action-analyze-java - Calculate and save UUID &amp; DUPHASH and determine the level of usability for reporting of a Java stack trace. 
@@ -28,8 +29,7 @@ abrt-action-analyze-java - Calculate and save UUID &amp; DUPHASH and determine t
  <i>abrt-action-analyze-java</i> can be used to generate the UUID &amp; DUPHAS of a newly saved Java stack trace. 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 EVENT=post-create analyzer=Java   abrt-action-analyze-java
 </pre></dd></dl>
 
@@ -39,31 +39,26 @@ EVENT=post-create analyzer=Java   abrt-action-analyze-java
 
  -d DIR
 <dl>
-<dt>
-</dt><dd> Path to a problem directory. The tool reads the backtrace from stdin when neither this option nor -f is provided.</dd></dl>
+<dd> Path to a problem directory. The tool reads the backtrace from stdin when neither this option nor -f is provided.</dd></dl>
  
 
  -f FILE
 <dl>
-<dt>
-</dt><dd> Path to a stack trace. The tool reads the backtrace from stdin when neither this option nor -d is provided.</dd></dl>
+<dd> Path to a stack trace. The tool reads the backtrace from stdin when neither this option nor -d is provided.</dd></dl>
  
 
  -o
 <dl>
-<dt>
-</dt><dd> Print the result to stdout.</dd></dl>
+<dd> Print the result to stdout.</dd></dl>
  
 
  -v
 <dl>
-<dt>
-</dt><dd> Be more verbose. Can be given multiple times.</dd></dl>
+<dd> Be more verbose. Can be given multiple times.</dd></dl>
 
 <h2>AUTHORS</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

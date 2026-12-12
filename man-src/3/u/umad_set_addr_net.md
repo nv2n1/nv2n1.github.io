@@ -20,4 +20,4 @@ int umad_set_addr_net(void *umad, int dlid, int dqp, int sl, int qkey);</code></
 <h2>Author</h2>
 <dl>
 <dt>Hal Rosenstock &lt;halr [at] voltaire.com&gt;</dt>
-<dd></dd></dl>
+</dl>

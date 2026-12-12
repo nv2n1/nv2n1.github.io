@@ -4,6 +4,7 @@ name: "netdev_master_upper_dev_link"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_master_upper_dev_link/"
+description: "netdev_master_upper_dev_link - Add a master link to the upper device"
 ---
 
 netdev_master_upper_dev_link - Add a master link to the upper device
@@ -15,7 +16,7 @@ netdev_master_upper_dev_link - Add a master link to the upper device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
  
 
  <i>upper_dev</i>

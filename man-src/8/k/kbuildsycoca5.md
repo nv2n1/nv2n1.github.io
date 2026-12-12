@@ -17,34 +17,34 @@ description: "kbuildsycoca5 – Rebuilds the KService desktop file system config
 <p> The KService library uses this database to efficiently provide the information requested of it. </p>
 <p> Users do not normally need to run this application directly; KService will run it if necessary, when any of the files whose data is cached are changed.</p>
 <h2>Options</h2>
-<p><code>&#8211;global</code></p>
+<p><code>--global</code></p>
 <dl>
 <dd>Ignores any user-set files (in <i>XDG_DATA_HOME</i>). This is currently only supported on Unix systems.</dd></dl>
-<p> <code>&#8211;noincremental</code></p>
+<p> <code>--noincremental</code></p>
 <dl>
-<dd>Rather than using the existing cache and only updating the information that has changed or been added, start with an empty cache. Ignored if <code>&#8211;global</code> is set.</dd></dl>
-<p> <code>&#8211;nosignal</code></p>
+<dd>Rather than using the existing cache and only updating the information that has changed or been added, start with an empty cache. Ignored if <code>--global</code> is set.</dd></dl>
+<p> <code>--nosignal</code></p>
 <dl>
 <dd>Ordinarily, <code>kbuildsyscoca5</code> sends a signal over D-Bus once the cache is updated to all the applications that use KService so that they are always working with the latest information. This option suppresses that behaviour.</dd></dl>
-<p> <code>&#8211;menutest</code></p>
+<p> <code>--menutest</code></p>
 <dl>
 <dd>Test the generation of the application menu database. Does not actually build the cache.</dd></dl>
-<p> <code>&#8211;testmode</code></p>
+<p> <code>--testmode</code></p>
 <dl>
 <dd>Use the QStandardPaths &quot;test mode&quot; to avoid interfering with user data. This is intended for use with unit tests.</dd></dl>
-<p> <code>&#8211;track </code><i>menu-id</i></p>
+<p> <code>--track </code><i>menu-id</i></p>
 <dl>
 <dd>Track a menu ID for debugging.</dd></dl>
-<p> <code>&#8211;author</code></p>
+<p> <code>--author</code></p>
 <dl>
 <dd>Show author information.</dd></dl>
-<p> <code>&#8211;license</code></p>
+<p> <code>--license</code></p>
 <dl>
 <dd>Show license information.</dd></dl>
-<p> <code>-h, &#8211;help</code></p>
+<p> <code>-h, --help</code></p>
 <dl>
 <dd>Show a brief help text.</dd></dl>
-<p> <code>-v , &#8211;version</code></p>
+<p> <code>-v , --version</code></p>
 <dl>
 <dd>Show version information.</dd></dl>
 <h2>Files</h2>

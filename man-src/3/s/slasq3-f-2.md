@@ -21,7 +21,7 @@ description: "slasq3.f –"
 <pre> SLASQ3 checks for deflation, computes a shift (TAU) and calls dqds.
  In case of failure it changes shifts, and tries again until output
  is positive.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>I0</i> </dd>
@@ -82,7 +82,7 @@ description: "slasq3.f –"
 <pre> TAU is REAL
  These are passed as arguments in order to save their values
  between calls to SLASQ3.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

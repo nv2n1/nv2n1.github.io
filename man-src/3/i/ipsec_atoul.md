@@ -14,8 +14,8 @@ description: "ipsec_atoul, ipsec_ultoa – convert unsigned-long numbers to and 
 #include &lt;libreswan.h&gt;
 </code></pre>
 <dl>
-<dt> <code>const char *atoul(const char&nbsp;<wbr>*&nbsp;<wbr></code><i>src</i><code>, size_t&nbsp;<wbr></code><i>srclen</i><code>, int&nbsp;<wbr></code><i>base</i><code>, unsigned long&nbsp;<wbr>*&nbsp;<wbr></code><i>n</i><code>);</code> </dt>
-<dt> <code>size_t ultoa(unsigned long&nbsp;<wbr></code><i>n</i><code>, int&nbsp;<wbr></code><i>base</i><code>, char&nbsp;<wbr>*&nbsp;<wbr></code><i>dst</i><code>, size_t&nbsp;<wbr></code><i>dstlen</i><code>);</code></dt></dl>
+<dt> <code>const char *atoul(const char&nbsp;*&nbsp;</code><i>src</i><code>, size_t&nbsp;</code><i>srclen</i><code>, int&nbsp;</code><i>base</i><code>, unsigned long&nbsp;*&nbsp;</code><i>n</i><code>);</code> </dt>
+<dt> <code>size_t ultoa(unsigned long&nbsp;</code><i>n</i><code>, int&nbsp;</code><i>base</i><code>, char&nbsp;*&nbsp;</code><i>dst</i><code>, size_t&nbsp;</code><i>dstlen</i><code>);</code></dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>These functions are obsolete; see <code>ipsec_ttoul</code>(3) for their replacements. </dd>
 <p> <i>Atoul</i> converts an ASCII number into a binary <code>unsigned long</code> value. <i>Ultoa</i> does the reverse conversion, back to an ASCII version. </p>
@@ -36,8 +36,7 @@ description: "ipsec_atoul, ipsec_ultoa – convert unsigned-long numbers to and 
 <p> The restriction of error reports to literal strings (so that callers don&#8217;t need to worry about freeing them or copying them) does limit the precision of error reporting. </p>
 <p> The error-reporting convention lends itself to slightly obscure code, because many readers will not think of NULL as signifying success. A good way to make it clearer is to write something like: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 const char *error;
 error = atoul(/* ... */);

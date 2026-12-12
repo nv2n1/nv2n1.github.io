@@ -16,14 +16,12 @@ description: "colrm – remove columns from a file"
 <p> If called with one parameter the columns of each line will be removed starting with the specified <i>first</i> column. If called with two parameters the columns from the <i>first</i> column to the <i>last</i> column will be removed. </p>
 <p> Column numbering starts with column 1.</p>
 <h2>OPTIONS</h2>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> Display version information and exit.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Display help text and exit.</dd></dl>
+<dd> Display help text and exit.</dd></dl>
 <h2>HISTORY</h2>
 <p> The <code>colrm</code> command appeared in 3.0BSD.</p>
 <h2>SEE ALSO</h2>

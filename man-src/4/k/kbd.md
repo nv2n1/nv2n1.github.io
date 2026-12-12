@@ -12,7 +12,7 @@ description: "kbd – Keyboard input driver"
 <pre><code>Section &#34;InputDevice&#34;</code>
 <code> Identifier &#34;</code><i>idevname</i><code>&#34;</code>
 <code> Driver &#34;kbd&#34;</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>kbd </code> is an Xorg input driver for keyboards. The driver supports the standard OS-provided keyboard interface, but these are currently only available to this driver module for Linux, BSD, and Solaris. This driver is the replacement for the built-in <code>keyboard</code> driver formerly included in Xorg. </p>
@@ -47,8 +47,8 @@ description: "kbd – Keyboard input driver"
 <h2>Example</h2>
 <p>The following xorg.conf fragment ensures that user will be able to switch between <i>us</i> and <i>sk</i> layouts by pressing the &quot;menu&quot; key. The scroll lock LED shows which layout is currently active. </p>
 <p> The <code>XkbVariant</code> option defines which variants of the two layouts should be used. In case of the <i>us</i> layout its default variant is used. In case of the <i>sk</i> layout its <i>qwerty</i> variant is used. </p>
-<pre><dl><dt></dt><dd>Section &#34;InputDevice&#34;
-</dd><dl><dt></dt><dd>Identifier &quot;Generic Keyboard&quot;
+<pre><dl><dd>Section &#34;InputDevice&#34;
+</dd><dl><dd>Identifier &quot;Generic Keyboard&quot;
 Driver &quot;kbd&quot;
 Option &quot;CoreKeyboard&quot;
 Option &quot;XkbRules&quot; &quot;base&quot;

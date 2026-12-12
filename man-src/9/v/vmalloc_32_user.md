@@ -4,6 +4,7 @@ name: "vmalloc_32_user"
 section: "9"
 letter: "v"
 url: "/docs/linux/man/9-vmalloc_32_user/"
+description: "vmalloc_32_user - allocate zeroed virtually contiguous 32bit memory"
 ---
 
 vmalloc_32_user - allocate zeroed virtually contiguous 32bit memory
@@ -15,7 +16,7 @@ vmalloc_32_user - allocate zeroed virtually contiguous 32bit memory
 <h2>Arguments</h2>
 
 <i>size</i>
-<dl><dd></dd><dd>allocation size</dd></dl>
+<dl><dd>allocation size</dd></dl>
 
 <h2>Description</h2>
 

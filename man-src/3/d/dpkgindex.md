@@ -4,6 +4,7 @@ name: "dpkgindex"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgindex/"
+description: "Dpkg::Index - generic index of control information"
 ---
 
 Dpkg::Index - generic index of control information 
@@ -40,7 +41,7 @@ Dpkg::Index - generic index of control information
 </dd><dt>$index-&gt;sort(\&amp;sortfunc)
 </dt><dd>Sort the index with the given sort function. If no function is given, an alphabetic sort is done based on the keys. The sort function receives the items themselves as parameters and not the keys.
 </dd><dt>my $str = $index-&gt;<i>output()</i>
-</dt><dd></dd><dt>&quot;$index&quot;
+</dt><dt>&quot;$index&quot;
 </dt><dd>Get a string representation of the index. The Dpkg::Control objects are output in the order which they have been read or added except if the order hae been changed with <i>sort()</i>.
 </dd><dt>$index-&gt;output($fh)
 </dt><dd>Print the string representation of the index to a filehandle.</dd></dl><h2>Changes</h2><h3>Version 1.00</h3>Mark the module as public.

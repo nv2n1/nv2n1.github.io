@@ -10,10 +10,10 @@ description: "opusdec – decode audio from Opus format to WAV (or simple audio 
 
 <p> opusdec &#8211; decode audio from Opus format to WAV (or simple audio output)</p>
 <h2>SYNOPSIS</h2>
-<p> <code>opusdec</code> [ <code>-hV</code> ] [ <code>&#8211;rate Hz</code> ] [ <code>&#8211;gain dB</code> ] [ <code>&#8211;no-dither</code> ] [ <code>&#8211;force-wav</code> ] [ <code>&#8211;packet-loss pct</code> ] [ <code>&#8211;save-range file</code> ] <code>input.opus</code> [ <code>output.wav</code> ] </p>
+<p> <code>opusdec</code> [ <code>-hV</code> ] [ <code>--rate Hz</code> ] [ <code>--gain dB</code> ] [ <code>--no-dither</code> ] [ <code>--force-wav</code> ] [ <code>--packet-loss pct</code> ] [ <code>--save-range file</code> ] <code>input.opus</code> [ <code>output.wav</code> ] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>opusdec</code> decodes Opus files into PCM Wave (uncompressed) files. </p>
-<p> If the input file is specified as <code>&#8211;</code> , then <code>opusdec</code> will read from stdin. Likewise, an output filename of <code>&#8211;</code> will cause output to be to stdout. </p>
+<p> If the input file is specified as <code>--</code> , then <code>opusdec</code> will read from stdin. Likewise, an output filename of <code>--</code> will cause output to be to stdout. </p>
 <p> If no output is specified <code>opusdec</code> will attempt to play the audio in realtime if it supports audio playback on your system. </p>
 <h2>OPTIONS</h2>
 <dl>
@@ -41,22 +41,18 @@ description: "opusdec – decode audio from Opus format to WAV (or simple audio 
 <h2>EXAMPLES</h2>
 <p> Decode a file <code>input.opus</code> to <code>output.wav</code></p>
 <dl>
-<dt>
-</dt><dd> opusdec input.opus output.wav</dd></dl>
+<dd> opusdec input.opus output.wav</dd></dl>
 <p> Play a file <code>input.opus</code> and force output at 48000 regardless of the original sampling rate<br/>
  <i>(48kHz output may be faster, due to avoiding resampling and some sound hardware produces higher quality output when run at 48kHz)</i></p>
 <dl>
-<dt>
-</dt><dd> opusdec &#8211;rate 48000 input.opus</dd></dl>
+<dd> opusdec &#8211;rate 48000 input.opus</dd></dl>
 <p> Re-encode a high bitrate Opus file to a lower rate</p>
 <dl>
-<dt>
-</dt><dd> opusdec &#8211;force-wav input.opus &#8211; | opusenc &#8211;bitrate 64 &#8211; output.opus</dd></dl>
+<dd> opusdec &#8211;force-wav input.opus &#8211; | opusenc &#8211;bitrate 64 &#8211; output.opus</dd></dl>
 <p> Play an http stream <code><a rel="nofollow" href="http://icecast.somwhere.org:8000/stream.opus">http://icecast.somwhere.org:8000/stream.opus</a></code> with the help of curl on a system with pulseaudio<br/>
  <i>(press ctrl-c to quit)</i></p>
 <dl>
-<dt>
-</dt><dd> curl <a rel="nofollow" href="http://icecast.somwhere.org:8000/stream.opus">http://icecast.somwhere.org:8000/stream.opus</a> | padsp opusdec &#8211;</dd></dl>
+<dd> curl <a rel="nofollow" href="http://icecast.somwhere.org:8000/stream.opus">http://icecast.somwhere.org:8000/stream.opus</a> | padsp opusdec &#8211;</dd></dl>
 <h2>AUTHORS</h2>
 <p> Jean-Marc Valin &lt;jmvalin [at] jmvalin.ca&gt;<br/>
  Gregory Maxwell &lt;greg [at] xiph.org&gt; </p>

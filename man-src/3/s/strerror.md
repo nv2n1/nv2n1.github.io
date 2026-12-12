@@ -19,7 +19,7 @@ char *strerror_r(int errnum, char *buf, size_t buflen);
 /* GNU-specific */
 char *strerror_l(int errnum, locale_t locale);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>strerrorname_np</code>(), <code>strerrordesc_np</code>():<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_GNU_SOURCE <code>strerror_r</code>():</p>
+&nbsp;&nbsp;&nbsp;&nbsp;_GNU_SOURCE <code>strerror_r</code>():</p>
 <dl>
 <dd>The XSI-compliant version is provided if:<br/>
  (_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L) &amp;&amp; ! &nbsp;_GNU_SOURCE<br/>

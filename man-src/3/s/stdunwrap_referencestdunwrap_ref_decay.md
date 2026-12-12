@@ -4,6 +4,7 @@ name: "stdunwrap_referencestdunwrap_ref_decay"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdunwrap_referencestdunwrap_ref_decay/"
+description: "std::unwrap_reference,std::unwrap_ref_decay - std::unwrap_reference,std::unwrap_ref_decay"
 ---
 
 std::unwrap_reference,std::unwrap_ref_decay - std::unwrap_reference,std::unwrap_ref_decay
@@ -25,7 +26,7 @@ template &lt;class T&gt;
 
 Name Definition 
 type 1) U&amp; if T is std::reference_wrapper&lt;U&gt;; T otherwise 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;2) U&amp; if std::decay_t&lt;T&gt; is std::reference_wrapper&lt;U&gt;; std::decay_t&lt;T&gt; otherwise
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2) U&amp; if std::decay_t&lt;T&gt; is std::reference_wrapper&lt;U&gt;; std::decay_t&lt;T&gt; otherwise
 
 <h2>Helper types</h2>
 
@@ -34,10 +35,10 @@ using unwrap_ref_decay_t = typename unwrap_ref_decay&lt;T&gt;::type;
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template &lt;class T&gt; 
-&nbsp;<wbr>&nbsp;struct unwrap_reference { using type = T; }; 
-&nbsp;<wbr>&nbsp;template &lt;class U&gt; 
-&nbsp;<wbr>&nbsp;struct unwrap_reference&lt;std::reference_wrapper&lt;U&gt;&gt; { using type = U&amp;; };
+&nbsp;&nbsp;template &lt;class T&gt; 
+&nbsp;&nbsp;struct unwrap_reference { using type = T; }; 
+&nbsp;&nbsp;template &lt;class U&gt; 
+&nbsp;&nbsp;struct unwrap_reference&lt;std::reference_wrapper&lt;U&gt;&gt; { using type = U&amp;; };
 
 <h2>Notes</h2>
 
@@ -51,9 +52,9 @@ std::unwrap_ref_decay performs the same transformation as used by std::make_pair
 <h2>See also</h2>
 
 reference_wrapper CopyConstructible and CopyAssignable reference wrapper 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a pair object of type, defined by the argument types 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a pair object of type, defined by the argument types 
 make_pair <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a tuple object of the type defined by the argument types 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a tuple object of the type defined by the argument types 
 make_tuple <i>(function template)</i> 

@@ -19,26 +19,26 @@ description: "rigmem – backup and restore memory of radio transceivers and rec
 <p> This program follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). </p>
 <p> Here is a summary of the supported options:</p>
 <dl>
-<dt><code>-m, &#8211;model=id</code></dt>
+<dt><code>-m, --model=id</code></dt>
 <dd> Select radio model number. See model list (use &#8216;rigctl -l&#8217;).<br/>
  NB: <code>rigmem</code> (or third party software) will use rig model 1901 when using <code>rpc.rigd</code>.</dd>
-<dt><code>-r, &#8211;rig-file=device</code></dt>
+<dt><code>-r, --rig-file=device</code></dt>
 <dd> Use <i>device</i> as the file name of the port the radio is connected. Often a serial port, but could be a USB to serial adapter. Typically /dev/ttyS0, /dev/ttyS1, /dev/ttyUSB0, etc.</dd>
-<dt><code>-s, &#8211;serial-speed=baud</code></dt>
+<dt><code>-s, --serial-speed=baud</code></dt>
 <dd> Set serial speed to <i>baud</i> rate. Uses maximum serial speed from rig backend capabilities as the default.</dd>
-<dt><code>-c, &#8211;civaddr=id</code></dt>
+<dt><code>-c, --civaddr=id</code></dt>
 <dd> Use <i>id</i> as the CI-V address to communicate with the rig. Only useful for Icom rigs.<br/>
  NB: the <i>id</i> is in decimal notation, unless prefixed by <i>0x</i>, in which case it is hexadecimal.</dd>
-<dt><code>-C, &#8211;set-conf=parm=val[,parm=val]*</code></dt>
+<dt><code>-C, --set-conf=parm=val[,parm=val]*</code></dt>
 <dd> Set config parameter. e.g. stop_bits=2<br/>
  Use -L option of <code>rigctl</code> for a list.</dd>
-<dt><code>-x, &#8211;xml</code></dt>
+<dt><code>-x, --xml</code></dt>
 <dd> Use XML format instead of CSV, if libxml2 is available.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Set verbose mode, cumulative (see DIAGNOSTICS below).</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show a summary of these options and exit.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show version of <code>rigmem</code> and exit.</dd></dl>
 <p> <code>NOTE!</code> Some options may not be implemented by a given backend and will return an error. This is most likely to occur with the <i>&#8211;set-conf</i> option.</p>
 <h2>COMMANDS</h2>
@@ -57,7 +57,7 @@ description: "rigmem – backup and restore memory of radio transceivers and rec
 <dt><code>clear</code></dt>
 <dd> This is a very <code>DANGEROUS</code> command, as it will completely clear out everything you have programmed in the memory of your radio. <code>ALL DATA WILL BE LOST</code>. Use at your own risk!</dd></dl>
 <h2>DIAGNOSTICS</h2>
-<p> The <code>-v</code>, <code>&#8211;version</code> option allows different levels of diagnostics to be output to <code>stderr</code> and correspond to -v for BUG, -vv for ERR, -vvv for WARN, -vvvv for VERBOSE, or -vvvvv for TRACE. </p>
+<p> The <code>-v</code>, <code>--version</code> option allows different levels of diagnostics to be output to <code>stderr</code> and correspond to -v for BUG, -vv for ERR, -vvv for WARN, -vvvv for VERBOSE, or -vvvvv for TRACE. </p>
 <p> A given verbose level is useful for providing needed debugging information to the email address below. For example, TRACE output shows all of the values sent to and received from the radio which is very useful for radio backend library development and may be requested by the developers.</p>
 <h2>EXIT STATUS</h2>
 <p> <code>rigmem</code> exits with:<br/>
@@ -65,7 +65,7 @@ description: "rigmem – backup and restore memory of radio transceivers and rec
  1 if there was an invalid command line option or argument;<br/>
  2 if an error was returned by <code>Hamlib</code>.<br/>
  3 the <code>Hamlib</code> backend has no memory support implemented and/or<br/>
-&nbsp;<wbr>&nbsp;<wbr>the rig has no memory access available.</p>
+&nbsp;&nbsp;the rig has no memory access available.</p>
 <h2>BUGS</h2>
 <p> This empty section&#8230;</p>
 <h2>REPORTING BUGS</h2>

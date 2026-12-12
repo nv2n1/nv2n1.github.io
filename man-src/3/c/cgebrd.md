@@ -18,18 +18,16 @@ description: "cgebrd.f –"
 <p> <code>CGEBRD</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CGEBRD reduces a general complex M-by-N matrix A to upper or lower
  bidiagonal form B by a unitary transformation: Q**H * A * P = B.
  If m &gt;= n, B is upper bidiagonal; if m &lt; n, B is lower bidiagonal.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>M</i> </dd>
+<dd> <i>M</i> </dd>
 <pre>
           M is INTEGER
           The number of rows in the matrix A.  M &gt;= 0.
@@ -108,22 +106,19 @@ the
           = 0:  successful exit.
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 The matrices Q and P are represented as products of elementary
         reflectors : If m &gt;= n,
@@ -169,7 +164,7 @@ tauq is stored in TAUQ(i) and taup in TAUP(i).The contents of A on exit are illu
                                                                                                                         the vector defining G(i)
                                                                                                                             .
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 206 of file cgebrd.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

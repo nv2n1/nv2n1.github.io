@@ -30,10 +30,8 @@ description: "mip6d.conf – MIPL Mobile IPv6 Configuration file"
 <h2>Options Common To Home Agent And Mobile Node</h2>
 <dl>
 <dt>These options are used both in the Home Agent and Mobile Node:</dt>
-<dd>
-</dd><dt><code>Interface </code>name<code>;</code></dt>
-<dd>
-</dd><dt>
+<dt><code>Interface </code>name<code>;</code></dt>
+<dt>
 <pre></dt><dd><code>Interface </code>name<code> {</code>
 <code> MnIfPreference </code>number<code>;</code>
 <code> IfType </code>CN | HA | MN<code>;</code>
@@ -130,8 +128,7 @@ description: "mip6d.conf – MIPL Mobile IPv6 Configuration file"
 <dd>Address is the IPv6 address of the Mobile Node&#8217;s Home Agent. DHAAD is used if it is the unspecified address ::. </dd>
 <p> Default: :: </p>
 <dt>The route optimization policies are of the form:</dt>
-<dd>
-</dd><dt><code>MnRoPolicy </code>address boolean<code>;</code></dt>
+<dt><code>MnRoPolicy </code>address boolean<code>;</code></dt>
 <dd>Any number of these policies may be defined. If no policies are defined default behavior depends on the <code>DoRouteOptimizationMN</code> option. </dd>
 <p> The fields for a route optimization policy entry are as follows: <code>address</code> defines the Correspondent Node this policy applies to, if left undefined the uspecified address is used as a wildcard value <code>boolean</code> sets route optimization either enabled or disabled for packets matching this entry. </p>
 </dl>

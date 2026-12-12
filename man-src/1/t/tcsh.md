@@ -54,9 +54,9 @@ description: "tcsh – C shell with file name completion and command line editin
 <dd> Sets the <code>verbose</code> shell variable even before executing <i>~/.tcshrc</i>.</dd>
 <dt><code>-X</code></dt>
 <dd> Is to <code>-x</code> as <code>-V</code> is to <code>-v</code>.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print a help message on the standard output and exit. (+)</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the version/platform/compilation options on the standard output and exit. This information is also contained in the <code>version</code> shell variable. (+)</dd></dl>
 <p> After processing of flag arguments, if arguments remain but none of the <code>-c</code>, <code>-i</code>, <code>-s</code>, or <code>-t</code> options were given, the first argument is taken as the name of a file of commands, or &#8220;script&#8221;, to be executed. The shell opens this file and saves its name for possible resubstitution by `$0&#8242;. Because many systems use either the standard version 6 or version 7 shells whose shell scripts are not compatible with this shell, the shell uses such a `standard&#8217; shell to execute a script whose first character is not a `#&#8217;, i.e., that does not start with a comment. </p>
 <p> Remaining arguments are placed in the <code>argv</code> shell variable.</p>
@@ -94,29 +94,25 @@ description: "tcsh – C shell with file name completion and command line editin
 <p> The shell parses the input buffer to determine whether the word you want to complete should be completed as a filename, command or variable. The first word in the buffer and the first word following `;&#8217;, `|&#8217;, `|&amp;&#8217;, `&amp;&amp;&#8217; or `||&#8217; is considered to be a command. A word beginning with `$&#8217; is considered to be a variable. Anything else is a filename. An empty line is `completed&#8217; as a filename. </p>
 <p> You can list the possible completions of a word at any time by typing `^D&#8217; to run the <i>delete-char-or-list-or-eof</i> editor command. The shell lists the possible completions using the <i>ls-F</i> builtin (q.v.) and reprints the prompt and unfinished command line, for example:</p>
 <dl>
-<dt>
-</dt><dd> &gt; ls /usr/l[^D]<br/>
+<dd> &gt; ls /usr/l[^D]<br/>
  lbin/ lib/ local/ lost+found/<br/>
  &gt; ls /usr/l</dd></dl>
 <p> If the <code>autolist</code> shell variable is set, the shell lists the remaining choices (if any) whenever completion fails:</p>
 <dl>
-<dt>
-</dt><dd> &gt; set autolist<br/>
+<dd> &gt; set autolist<br/>
  &gt; nm /usr/lib/libt[tab]<br/>
  libtermcap.a@ libtermlib.a@<br/>
  &gt; nm /usr/lib/libterm</dd></dl>
 <p> If <code>autolist</code> is set to `ambiguous&#8217;, choices are listed only when completion fails and adds no new characters to the word being completed. </p>
 <p> A filename to be completed can contain variables, your own or others&#8217; home directories abbreviated with `~&#8217; (see <code>Filename substitution</code>) and directory stack entries abbreviated with `=&#8217; (see <code>Directory stack substitution</code>). For example,</p>
 <dl>
-<dt>
-</dt><dd> &gt; ls ~k[^D]<br/>
+<dd> &gt; ls ~k[^D]<br/>
  kahn kas kellogg<br/>
  &gt; ls ~ke[tab]<br/>
  &gt; ls ~kellogg/</dd></dl>
 <p> or</p>
 <dl>
-<dt>
-</dt><dd> &gt; set local = /usr/local<br/>
+<dd> &gt; set local = /usr/local<br/>
  &gt; ls $lo[tab]<br/>
  &gt; ls $local/[^D]<br/>
  bin/ etc/ lib/ man/ src/<br/>
@@ -126,8 +122,7 @@ description: "tcsh – C shell with file name completion and command line editin
 <p> The <i>complete-word-fwd</i> and <i>complete-word-back</i> editor commands (not bound to any keys by default) can be used to cycle up and down through the list of possible completions, replacing the current word with the next or previous word in the list. </p>
 <p> The shell variable <code>fignore</code> can be set to a list of suffixes to be ignored by completion. Consider the following:</p>
 <dl>
-<dt>
-</dt><dd> &gt; ls<br/>
+<dd> &gt; ls<br/>
  Makefile condiments.h~ main.o side.c<br/>
  README main.c meal side.o<br/>
  condiments.h main.c~<br/>
@@ -139,26 +134,22 @@ description: "tcsh – C shell with file name completion and command line editin
 <p> `main.c~&#8217; and `main.o&#8217; are ignored by completion (but not listing), because they end in suffixes in <code>fignore</code>. Note that a `\&#8217; was needed in front of `~&#8217; to prevent it from being expanded to <code>home</code> as described under <code>Filename substitution</code>. <code>fignore</code> is ignored if only one completion is possible. </p>
 <p> If the <code>complete</code> shell variable is set to `enhance&#8217;, completion 1) ignores case and 2) considers periods, hyphens and underscores (`.&#8217;, `-&#8216; and `_&#8217;) to be word separators and hyphens and underscores to be equivalent. If you had the following files</p>
 <dl>
-<dt>
-</dt><dd> comp.lang.c comp.lang.perl comp.std.c++<br/>
+<dd> comp.lang.c comp.lang.perl comp.std.c++<br/>
  comp.lang.c++ comp.std.c</dd></dl>
 <p> and typed `mail -f c.l.c[tab]&#8217;, it would be completed to `mail -f comp.lang.c&#8217;, and ^D would list `comp.lang.c&#8217; and `comp.lang.c++&#8217;. `mail -f c..c++[^D]&#8217; would list `comp.lang.c++&#8217; and `comp.std.c++&#8217;. Typing `rm a&#8211;file[^D]&#8217; in the following directory</p>
 <dl>
-<dt>
-</dt><dd> A_silly_file a-hyphenated-file another_silly_file</dd></dl>
+<dd> A_silly_file a-hyphenated-file another_silly_file</dd></dl>
 <p> would list all three files, because case is ignored and hyphens and underscores are equivalent. Periods, however, are not equivalent to hyphens or underscores. </p>
 <p> If the <code>complete</code> shell variable is set to `Enhance&#8217;, completion ignores case and differences between a hyphen and an underscore word separator only when the user types a lowercase character or a hyphen. Entering an uppercase character or an underscore will not match the corresponding lowercase character or hyphen word separator. Typing `rm a&#8211;file[^D]&#8217; in the directory of the previous example would still list all three files, but typing `rm A&#8211;file&#8217; would match only `A_silly_file&#8217; and typing `rm a__file[^D]&#8217; would match just `A_silly_file&#8217; and `another_silly_file&#8217; because the user explicitly used an uppercase or an underscore character. </p>
 <p> Completion and listing are affected by several other shell variables: <code>recexact</code> can be set to complete on the shortest possible unique match, even if more typing might result in a longer match:</p>
 <dl>
-<dt>
-</dt><dd> &gt; ls<br/>
+<dd> &gt; ls<br/>
  fodder foo food foonly<br/>
  &gt; set recexact<br/>
  &gt; rm fo[tab]</dd></dl>
 <p> just beeps, because `fo&#8217; could expand to `fod&#8217; or `foo&#8217;, but if we type another `o&#8217;,</p>
 <dl>
-<dt>
-</dt><dd> &gt; rm foo[tab]<br/>
+<dd> &gt; rm foo[tab]<br/>
  &gt; rm foo</dd></dl>
 <p> the completion completes on `foo&#8217;, even though `food&#8217; and `foonly&#8217; also match. <code>autoexpand</code> can be set to run the <i>expand-history</i> editor command before each completion attempt, <code>autocorrect</code> can be set to spelling-correct the word to be completed (see <code>Spelling correction</code>) before each completion attempt and <code>correct</code> can be set to complete commands automatically after one hits `return&#8217;. <code>matchbeep</code> can be set to make completion beep or not beep in a variety of situations, and <code>nobeep</code> can be set to never beep at all. <code>nostat</code> can be set to a list of directories and/or patterns that match directories to prevent the completion mechanism from <i><a href="/docs/linux/man/2-stat/">stat</a></i>(2)ing those directories. <code>listmax</code> and <code>listmaxrows</code> can be set to limit the number of items and rows (respectively) that are listed without asking first. <code>recognize_only_executables</code> can be set to make the shell list only executables when listing commands, but it is quite slow. </p>
 <p> Finally, the <i>complete</i> builtin command can be used to tell the shell how to complete words other than filenames, commands and variables. Completion and listing do not work on glob-patterns (see <code>Filename substitution</code>), but the <i>list-glob</i> and <i>expand-glob</i> editor commands perform equivalent functions for glob-patterns.</p>
@@ -167,8 +158,7 @@ description: "tcsh – C shell with file name completion and command line editin
 <p> Individual words can be spelling-corrected with the <i>spell-word</i> editor command (usually bound to M-s and M-S) and the entire input buffer with <i>spell-line</i> (usually bound to M-$). The <code>correct</code> shell variable can be set to `cmd&#8217; to correct the command name or `all&#8217; to correct the entire line each time return is typed, and <code>autocorrect</code> can be set to correct the word to be completed before each completion attempt. </p>
 <p> When spelling correction is invoked in any of these ways and the shell thinks that any part of the command line is misspelled, it prompts with the corrected line:</p>
 <dl>
-<dt>
-</dt><dd> &gt; set correct = cmd<br/>
+<dd> &gt; set correct = cmd<br/>
  &gt; lz /usr/bin<br/>
  CORRECT&gt;ls /usr/bin (y|n|e|a)?</dd></dl>
 <p> One can answer `y&#8217; or space to execute the corrected line, `e&#8217; to leave the uncorrected command in the input buffer, `a&#8217; to abort the command as if `^C&#8217; had been hit, and anything else to execute the original line unchanged. </p>
@@ -313,8 +303,7 @@ description: "tcsh – C shell with file name completion and command line editin
 </dl>
 <p> For example, consider this bit of someone&#8217;s history list:</p>
 <dl>
-<dt>
-</dt><dd> &nbsp;<wbr>9 8:30 nroff -man wumpus.man<br/>
+<dd> &nbsp;9 8:30 nroff -man wumpus.man<br/>
  10 8:31 cp wumpus.man wumpus.man.old<br/>
  11 8:36 vi wumpus.man<br/>
  12 8:37 diff wumpus.man.old wumpus.man</dd></dl>
@@ -383,14 +372,12 @@ description: "tcsh – C shell with file name completion and command line editin
 <p> There is a special abbreviation for substitutions. `^&#8217;, when it is the first character on an input line, is equivalent to `!:s^&#8217;. Thus we might have said `^rot^root&#8217; to make the spelling correction in the previous example. This is the only history substitution which does not explicitly begin with `!&#8217;. </p>
 <p> (+) In <i>csh</i> as such, only one modifier may be applied to each history or variable expansion. In <i>tcsh</i>, more than one may be used, for example</p>
 <dl>
-<dt>
-</dt><dd> % mv wumpus.man /usr/man/man1/wumpus.1<br/>
+<dd> % mv wumpus.man /usr/man/man1/wumpus.1<br/>
  % man !$:t:r<br/>
  man wumpus</dd></dl>
 <p> In <i>csh</i>, the result would be `wumpus.1:r&#8217;. A substitution followed by a colon may need to be insulated from it with braces:</p>
 <dl>
-<dt>
-</dt><dd> &gt; mv a.out /usr/games/wumpus<br/>
+<dd> &gt; mv a.out /usr/games/wumpus<br/>
  &gt; setenv PATH !$:h:$PATH<br/>
  Bad ! modifier: $.<br/>
  &gt; setenv PATH !{-2$:h}:$PATH<br/>
@@ -472,8 +459,7 @@ description: "tcsh – C shell with file name completion and command line editin
 <p> (+) Some glob-patterns can be negated: The sequence `[^&#8230;]&#8217; matches any single character <i>not</i> specified by the characters and/or ranges of characters in the braces. </p>
 <p> An entire glob-pattern can also be negated with `^&#8217;:</p>
 <dl>
-<dt>
-</dt><dd> &gt; echo *<br/>
+<dd> &gt; echo *<br/>
  bang crash crunch ouch<br/>
  &gt; echo ^cr*<br/>
  bang ouch</dd></dl>
@@ -487,8 +473,7 @@ description: "tcsh – C shell with file name completion and command line editin
 <p> The directory stack is a list of directories, numbered from zero, used by the <i>pushd</i>, <i>popd</i> and <i>dirs</i> builtin commands (q.v.). <i>dirs</i> can print, store in a file, restore and clear the directory stack at any time, and the <code>savedirs</code> and <code>dirsfile</code> shell variables can be set to store the directory stack automatically on logout and restore it on login. The <code>dirstack</code> shell variable can be examined to see the directory stack and set to put arbitrary directories into the directory stack. </p>
 <p> The character `=&#8217; followed by one or more digits expands to an entry in the directory stack. The special case `=-&#8216; expands to the last directory in the stack. For example,</p>
 <dl>
-<dt>
-</dt><dd> &gt; dirs -v<br/>
+<dd> &gt; dirs -v<br/>
  0 /usr/bin<br/>
  1 /usr/spool/uucp<br/>
  2 /usr/accts/sys<br/>
@@ -511,12 +496,10 @@ description: "tcsh – C shell with file name completion and command line editin
 <p> Builtin commands are executed within the shell. If any component of a pipeline except the last is a builtin command, the pipeline is executed in a subshell. </p>
 <p> Parenthesized commands are always executed in a subshell.</p>
 <dl>
-<dt>
-</dt><dd> (cd; pwd); pwd</dd></dl>
+<dd> (cd; pwd); pwd</dd></dl>
 <p> thus prints the <code>home</code> directory, leaving you where you were (printing this after the home directory), while</p>
 <dl>
-<dt>
-</dt><dd> cd; pwd</dd></dl>
+<dd> cd; pwd</dd></dl>
 <p> leaves you in the <code>home</code> directory. Parenthesized commands are most often used to prevent <i>cd</i> from affecting the current shell. </p>
 <p> When a command to be executed is found not to be a builtin command the shell attempts to execute the command via <i><a href="/docs/linux/man/2-execve/">execve</a></i>(2). Each word in the variable <code>path</code> names a directory in which the shell will look for the command. If the shell is not given a <code>-f</code> option, the shell hashes the names in these directories into an internal table so that it will try an <i><a href="/docs/linux/man/2-execve/">execve</a></i>(2) in only a directory where there is a possibility that the command resides there. This greatly speeds command location when a large number of directories are present in the search path. This hashing mechanism is not used:</p>
 <dl>
@@ -545,8 +528,7 @@ description: "tcsh – C shell with file name completion and command line editin
 <dt>&gt;&amp;! name</dt>
 <dd> The file name</i> is used as standard output. If the file does not exist then it is created; if the file exists, it is truncated, its previous contents being lost.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the shell variable <code>noclobber</code> is set, then the file must not exist or be a character special file (e.g., a terminal or `/dev/null&#8217;) or an error results. This helps prevent accidental destruction of files. In this case the `!&#8217; forms can be used to suppress this check. </p>
 <p> The forms involving `&amp;&#8217; route the diagnostic output into the specified file as well as the standard output. <i>name</i> is expanded in the same way as `&lt;&#8216; input filenames are.</dd></dl>
 </dl>
@@ -570,15 +552,14 @@ description: "tcsh – C shell with file name completion and command line editin
 <h3>Logical, arithmetical and comparison operators</h3>
 <p> These operators are similar to those of C and have the same precedence. They include</p>
 <dl>
-<dt>
-</dt><dd> || &amp;&amp; | ^ &amp; == != =~ !~ &lt;= &gt;=<br/>
+<dd> || &amp;&amp; | ^ &amp; == != =~ !~ &lt;= &gt;=<br/>
  &lt; &gt; &lt;&lt; &gt;&gt; + &#8211; * / % ! ~ ( )</dd></dl>
 <p> Here the precedence increases to the right, `==&#8217; `!=&#8217; `=~&#8217; and `!~&#8217;, `&lt;=&#8217; `&gt;=&#8217; `&lt;&#8216; and `&gt;&#8217;, `&lt;&lt;&#8216; and `&gt;&gt;&#8217;, `+&#8217; and `-&#8216;, `*&#8217; `/&#8217; and `%&#8217; being, in groups, at the same level. When multiple operators which have same precedence are used in one expression, calculation must be done from operator of right side. The `==&#8217; `!=&#8217; `=~&#8217; and `!~&#8217; operators compare their arguments as strings; all others operate on numbers. The operators `=~&#8217; and `!~&#8217; are like `!=&#8217; and `==&#8217; except that the right hand side is a glob-pattern (see <code>Filename substitution</code>) against which the left hand operand is matched. This reduces the need for use of the <i>switch</i> builtin command in shell scripts when all that is really needed is pattern matching. </p>
 <p> Null or missing arguments are considered `0&#8242;. The results of all expressions are strings, which represent decimal numbers. It is important to note that no two components of an expression can appear in the same word; except when adjacent to components of expressions which are syntactically significant to the parser (`&amp;&#8217; `|&#8217; `&lt;&#8216; `&gt;&#8217; `(&#8216; `)&#8217;) they should be surrounded by spaces.</p>
 <h3>Command exit status</h3>
 <p> Commands can be executed in expressions and their exit status returned by enclosing them in braces (`{}&#8217;). Remember that the braces should be separated from the words of the command by spaces. Command executions succeed, returning true, i.e., `1&#8242;, if the command exits with status 0, otherwise they fail, returning false, i.e., `0&#8242;. If more detailed status information is required then the command should be executed outside of an expression and the <code>status</code> shell variable examined.</p>
 <h3>File inquiry operators</h3>
-<p> Some of these operators perform true/false tests on files and related objects. They are of the form <code>&#8211;</code><i>op file</i>, where <i>op</i> is one of </p>
+<p> Some of these operators perform true/false tests on files and related objects. They are of the form <code>--</code><i>op file</i>, where <i>op</i> is one of </p>
 <dl>
 <dl>
 <dt><code>r</code></dt>
@@ -678,8 +659,7 @@ description: "tcsh – C shell with file name completion and command line editin
 <h3>Jobs</h3>
 <p> The shell associates a <i>job</i> with each pipeline. It keeps a table of current jobs, printed by the <i>jobs</i> command, and assigns them small integer numbers. When a job is started asynchronously with `&amp;&#8217;, the shell prints a line which looks like</p>
 <dl>
-<dt>
-</dt><dd> [1] 1234</dd></dl>
+<dd> [1] 1234</dd></dl>
 <p> indicating that the job which was started asynchronously was job number 1 and had one (top-level) process, whose process id was 1234. </p>
 <p> If you are running a job and wish to do something else you may hit the suspend key (usually `^Z&#8217;), which sends a STOP signal to the current job. The shell will then normally indicate that the job has been `Suspended&#8217; and print another prompt. If the <code>listjobs</code> shell variable is set, all jobs will be listed like the <i>jobs</i> builtin command; if it is set to `long&#8217; the listing will be in long format, like `jobs -l&#8217;. You can then manipulate the state of the suspended job. You can put it in the &#8220;background&#8221; with the <i>bg</i> command or run some other commands and eventually bring the job back into the &#8220;foreground&#8221; with <i>fg</i>. (See also the <i>run-fg-editor</i> editor command.) A `^Z&#8217; takes effect immediately and is like an interrupt in that pending output and unread input are discarded when it is typed. The <i>wait</i> builtin command causes the shell to wait for all background jobs to complete. </p>
 <p> The `^]&#8217; key sends a delayed suspend signal, which does not generate a STOP signal until a program attempts to <i><a href="/docs/linux/man/2-read/">read</a></i>(2) it, to the current job. This can usefully be typed ahead when you have prepared some commands for a job which you wish to stop after it has read them. The `^Y&#8217; key performs this function in <i><a href="/docs/linux/man/1-csh/">csh</a></i>(1); in <i>tcsh</i>, `^Y&#8217; is an editing command. (+) </p>
@@ -717,8 +697,7 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <p> Under Convex/OS, <i>warp</i> prints or sets the universe. </p>
 <p> The <code>VENDOR</code>, <code>OSTYPE</code> and <code>MACHTYPE</code> environment variables indicate respectively the vendor, operating system and machine type (microprocessor class or machine model) of the system on which the shell thinks it is running. These are particularly useful when sharing one&#8217;s home directory between several types of machines; one can, for example,</p>
 <dl>
-<dt>
-</dt><dd> set path = (~/bin.$MACHTYPE /usr/ucb /bin /usr/bin .)</dd></dl>
+<dd> set path = (~/bin.$MACHTYPE /usr/ucb /bin /usr/bin .)</dd></dl>
 <p> in one&#8217;s <i>~/.login</i> and put executables compiled for each machine in the appropriate directory. </p>
 <p> The <code>version</code> shell variable indicates what options were chosen when the shell was compiled. </p>
 <p> Note also the <i>newgrp</i> builtin, the <code>afsuser</code> and <code>echo_style</code> shell variables and the system-dependent locations of the shell&#8217;s input files (see <code>FILES</code>).</p>
@@ -748,8 +727,7 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dt><code>@ </code><i>name</i>[<i>index</i>]<code>++</code>|<code>&#8212;</code></dt>
 <dd> The first form prints the values of all shell variables.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The second form assigns the value of <i>expr</i> to <i>name</i>. The third form assigns the value of <i>expr</i> to the <i>index</i>&#8216;th component of <i>name</i>; both <i>name</i> and its <i>index</i>&#8216;th component must already exist. </p>
 <p> <i>expr</i> may contain the operators `*&#8217;, `+&#8217;, etc., as in C. If <i>expr</i> contains `&lt;&#8216;, `&gt;&#8217;, `&amp;&#8217; or `&#8217; then at least that part of <i>expr</i> must be placed within `()&#8217;. Note that the syntax of <i>expr</i> has nothing to do with that described under <code>Expressions</code>. </p>
 <p> The fourth and fifth forms increment (`++&#8217;) or decrement (`&#8211;&#8216;) <i>name</i> or its <i>index</i>&#8216;th component. </p>
@@ -795,8 +773,7 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <p> Control characters in <i>key</i> can be literal (they can be typed by preceding them with the editor command <i>quoted-insert</i>, normally bound to `^V&#8217;) or written caret-character style, e.g., `^A&#8217;. Delete is written `^?&#8217; (caret-question mark). <i>key</i> and <i>command</i> can contain backslashed escape sequences (in the style of System V <i><a href="/docs/linux/man/1-echo/">echo</a></i>(1)) as follows:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code></code> Bell</dd>
+<dd> <code></code> Bell</dd>
 <dt><code></code></dt>
 <dd> Backspace</dd>
 <dt><code></code></dt>
@@ -833,8 +810,7 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dt><code>cd </code>[<code>-p</code>] [<code>-l</code>] [<code>-n</code>|<code>-v</code>] [I&#8211;] [<i>name</i>]</dt>
 <dd> If a directory <i>name</i> is given, changes the shell&#8217;s working directory to <i>name</i>. If not, changes to <code>home</code>. If <i>name</i> is `-&#8216; it is interpreted as the previous working directory (see <code>Other substitutions</code>). (+) If <i>name</i> is not a subdirectory of the current directory (and does not begin with `/&#8217;, `./&#8217; or `../&#8217;), each component of the variable <code>cdpath</code> is checked to see if it has a subdirectory <i>name</i>. Finally, if all else fails but <i>name</i> is a shell variable whose value begins with `/&#8217;, then this is tried to see if it is a directory.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> With <code>-p</code>, prints the final directory stack, just like <i>dirs</i>. The <code>-l</code>, <code>-n</code> and <code>-v</code> flags have the same effect on <i>cd</i> as on <i>dirs</i>, and they imply <code>-p</code>. (+) Using <code>&#8212;</code> forces a break from option processing so the next word is taken as the directory <i>name</i> even if it begins with &#8216;-&#8216;. (+) </p>
 <p> See also the <code>implicitcd</code> shell variable.</dd></dl>
 <dt><code>chdir</code></dt>
@@ -842,8 +818,7 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dt><code>complete </code>[<i>command</i> [<i>word</i><code>/</code><i>pattern</i><code>/</code><i>list</i>[<code>:</code><i>select</i>]<code>/</code>[[<i>suffix</i>]<code>/</code>] &#8230;]] (+)</dt>
 <dd> Without arguments, lists all completions. With <i>command</i>, lists completions for <i>command</i>. With <i>command</i> and <i>word</i> etc., defines completions.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <i>command</i> may be a full command name or a glob-pattern (see <code>Filename substitution</code>). It can begin with `-&#8216; to indicate that completion should be used only when <i>command</i> is ambiguous. </p>
 <p> <i>word</i> specifies which word relative to the current word is to be completed, and may be one of the following: </p>
 </dd><dl>
@@ -916,29 +891,24 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <p> <i>command</i> invoked from `&#8230;` version has additional environment variable set, the variable name is <code>COMMAND_LINE</code> and contains (as its name indicates) contents of the current (already typed in) command line. One can examine and use contents of the <code>COMMAND_LINE</code> variable in her custom script to build more sophisticated completions (see completion for <a href="/docs/linux/man/1-svn/">svn</a>(1) included in this package). </p>
 <p> Now for some examples. Some commands take only directories as arguments, so there&#8217;s no point completing plain files.</p>
 <dl>
-<dt>
-</dt><dd> &gt; complete cd &#8216;p/1/d/&#8217;</dd></dl>
+<dd> &gt; complete cd &#8216;p/1/d/&#8217;</dd></dl>
 <p> completes only the first word following `cd&#8217; (`p/1&#8242;) with a directory. <code>p</code>-type completion can also be used to narrow down command completion:</p>
 <dl>
-<dt>
-</dt><dd> &gt; co[^D]<br/>
+<dd> &gt; co[^D]<br/>
  complete compress<br/>
  &gt; complete -co* &#8216;p/0/(compress)/&#8217;<br/>
  &gt; co[^D]<br/>
  &gt; compress</dd></dl>
 <p> This completion completes commands (words in position 0, `p/0&#8242;) which begin with `co&#8217; (thus matching `co*&#8217;) to `compress&#8217; (the only word in the list). The leading `-&#8216; indicates that this completion is to be used with only ambiguous commands.</p>
 <dl>
-<dt>
-</dt><dd> &gt; complete find &#8216;n/-user/u/&#8217;</dd></dl>
+<dd> &gt; complete find &#8216;n/-user/u/&#8217;</dd></dl>
 <p> is an example of <code>n</code>-type completion. Any word following `find&#8217; and immediately following `-user&#8217; is completed from the list of users.</p>
 <dl>
-<dt>
-</dt><dd> &gt; complete cc &#8216;c/-I/d/&#8217;</dd></dl>
+<dd> &gt; complete cc &#8216;c/-I/d/&#8217;</dd></dl>
 <p> demonstrates <code>c</code>-type completion. Any word following `cc&#8217; and beginning with `-I&#8217; is completed as a directory. `-I&#8217; is not taken as part of the directory because we used lowercase <code>c</code>. </p>
 <p> Different <i>list</i>s are useful with different commands.</p>
 <dl>
-<dt>
-</dt><dd> &gt; complete alias &#8216;p/1/a/&#8217;<br/>
+<dd> &gt; complete alias &#8216;p/1/a/&#8217;<br/>
  &gt; complete man &#8216;p/*/c/&#8217;<br/>
  &gt; complete set &#8216;p/1/s/&#8217;<br/>
  &gt; complete true &#8216;p/1/x:Truth has no options./&#8217;</dd></dl>
@@ -946,8 +916,7 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <p> Note that the <i>man</i> example, and several other examples below, could just as well have used &#8216;c/*&#8217; or &#8216;n/*&#8217; as &#8216;p/*&#8217;. </p>
 <p> Words can be completed from a variable evaluated at completion time,</p>
 <dl>
-<dt>
-</dt><dd> &gt; complete ftp &#8216;p/1/$hostnames/&#8217;<br/>
+<dd> &gt; complete ftp &#8216;p/1/$hostnames/&#8217;<br/>
  &gt; set hostnames = (rtfm.mit.edu tesla.ee.cornell.edu)<br/>
  &gt; ftp [^D]<br/>
  rtfm.mit.edu tesla.ee.cornell.edu<br/>
@@ -957,39 +926,32 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
  rtfm.mit.edu tesla.ee.cornell.edu uunet.uu.net</dd></dl>
 <p> or from a command run at completion time:</p>
 <dl>
-<dt>
-</dt><dd> &gt; complete kill &#8216;p/*/`ps | awk \{print\ \$1\}`/&#8217;<br/>
+<dd> &gt; complete kill &#8216;p/*/`ps | awk \{print\ \$1\}`/&#8217;<br/>
  &gt; kill -9 [^D]<br/>
  23113 23377 23380 23406 23429 23529 23530 PID</dd></dl>
 <p> Note that the <i>complete</i> command does not itself quote its arguments, so the braces, space and `$&#8217; in `{print $1}&#8217; must be quoted explicitly. </p>
 <p> One command can have multiple completions:</p>
 <dl>
-<dt>
-</dt><dd> &gt; complete dbx &#8216;p/2/(core)/&#8217; &#8216;p/*/c/&#8217;</dd></dl>
+<dd> &gt; complete dbx &#8216;p/2/(core)/&#8217; &#8216;p/*/c/&#8217;</dd></dl>
 <p> completes the second argument to `dbx&#8217; with the word `core&#8217; and all other arguments with commands. Note that the positional completion is specified before the next-word completion. Because completions are evaluated from left to right, if the next-word completion were specified first it would always match and the positional completion would never be executed. This is a common mistake when defining a completion. </p>
 <p> The <i>select</i> pattern is useful when a command takes files with only particular forms as arguments. For example,</p>
 <dl>
-<dt>
-</dt><dd> &gt; complete cc &#8216;p/*/f:*.[cao]/&#8217;</dd></dl>
+<dd> &gt; complete cc &#8216;p/*/f:*.[cao]/&#8217;</dd></dl>
 <p> completes `cc&#8217; arguments to files ending in only `.c&#8217;, `.a&#8217;, or `.o&#8217;. <i>select</i> can also exclude files, using negation of a glob-pattern as described under <code>Filename substitution</code>. One might use</p>
 <dl>
-<dt>
-</dt><dd> &gt; complete rm &#8216;p/*/f:^*.{c,h,cc,C,tex,1,man,l,y}/&#8217;</dd></dl>
+<dd> &gt; complete rm &#8216;p/*/f:^*.{c,h,cc,C,tex,1,man,l,y}/&#8217;</dd></dl>
 <p> to exclude precious source code from `rm&#8217; completion. Of course, one could still type excluded names manually or override the completion mechanism using the <i>complete-word-raw</i> or <i>list-choices-raw</i> editor commands (q.v.). </p>
 <p> The `C&#8217;, `D&#8217;, `F&#8217; and `T&#8217; <i>list</i>s are like `c&#8217;, `d&#8217;, `f&#8217; and `t&#8217; respectively, but they use the <i>select</i> argument in a different way: to restrict completion to files beginning with a particular path prefix. For example, the Elm mail program uses `=&#8217; as an abbreviation for one&#8217;s mail directory. One might use</p>
 <dl>
-<dt>
-</dt><dd> &gt; complete elm c@=@F:$HOME/Mail/@</dd></dl>
+<dd> &gt; complete elm c@=@F:$HOME/Mail/@</dd></dl>
 <p> to complete `elm -f =&#8217; as if it were `elm -f ~/Mail/&#8217;. Note that we used `@&#8217; instead of `/&#8217; to avoid confusion with the <i>select</i> argument, and we used `$HOME&#8217; instead of `~&#8217; because home directory substitution works at only the beginning of a word. </p>
 <p> <i>suffix</i> is used to add a nonstandard suffix (not space or `/&#8217; for directories) to completed words.</p>
 <dl>
-<dt>
-</dt><dd> &gt; complete finger &#8216;c/*@/$hostnames/&#8217; &#8216;p/1/u/@&#8217;</dd></dl>
+<dd> &gt; complete finger &#8216;c/*@/$hostnames/&#8217; &#8216;p/1/u/@&#8217;</dd></dl>
 <p> completes arguments to `finger&#8217; from the list of users, appends an `@&#8217;, and then completes after the `@&#8217; from the `hostnames&#8217; variable. Note again the order in which the completions are specified. </p>
 <p> Finally, here&#8217;s a complex example for inspiration:</p>
 <dl>
-<dt>
-</dt><dd> &gt; complete find \<br/>
+<dd> &gt; complete find \<br/>
  &#8216;n/-name/f/&#8217; &#8216;n/-newer/f/&#8217; &#8216;n/-{,n}cpio/f/&#8217; \<br/>
  &#8216;n/-exec/c/&#8217; &#8216;n/-ok/c/&#8217; &#8216;n/-user/u/&#8217; \<br/>
  &#8216;n/-group/g/&#8217; &#8216;n/-fstype/(nfs 4.2)/&#8217; \<br/>
@@ -1011,8 +973,7 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dt><code>dirs -c </code>(+)</dt>
 <dd> The first form prints the directory stack. The top of the stack is at the left and the first directory in the stack is the current directory. With <code>-l</code>, `~&#8217; or `~<i>name</i>&#8216; in the output is expanded explicitly to <code>home</code> or the pathname of the home directory for user <i>name</i>. (+) With <code>-n</code>, entries are wrapped before they reach the edge of the screen. (+) With <code>-v</code>, entries are printed one per line, preceded by their stack positions. (+) If more than one of <code>-n</code> or <code>-v</code> is given, <code>-v</code> takes precedence. <code>-p</code> is accepted but does nothing.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> With <code>-S</code>, the second form saves the directory stack to <i>filename</i> as a series of <i>cd</i> and <i>pushd</i> commands. With <code>-L</code>, the shell sources <i>filename</i>, which is presumably a directory stack file saved by the <code>-S</code> option or the <code>savedirs</code> mechanism. In either case, <code>dirsfile</code> is used if <i>filename</i> is not given and <i>~/.cshdirs</i> is used if <code>dirsfile</code> is unset. </p>
 <p> Note that login shells do the equivalent of `dirs -L&#8217; on startup and, if <code>savedirs</code> is set, `dirs -S&#8217; before exiting. Because only <i>~/.tcshrc</i> is normally sourced before <i>~/.cshdirs</i>, <code>dirsfile</code> should be set in <i>~/.tcshrc</i> rather than <i>~/.login</i>. </p>
 <p> The last form clears the directory stack.</dd></dl>
@@ -1021,17 +982,14 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dt><code>echotc </code>[<code>-sv</code>] <i>arg</i> &#8230; (+)</dt>
 <dd> Exercises the terminal capabilities (see <i><a href="/docs/linux/man/5-termcap/">termcap</a></i>(5)) in <i>args</i>. For example, &#8216;echotc home&#8217; sends the cursor to the home position, &#8216;echotc cm 3 10&#8217; sends it to column 3 and row 10, and &#8216;echotc ts 0; echo &quot;This is a test.&quot;; echotc fs&#8217; prints &quot;This is a test.&quot; in the status line.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If <i>arg</i> is &#8216;baud&#8217;, &#8216;cols&#8217;, &#8216;lines&#8217;, &#8216;meta&#8217; or &#8216;tabs&#8217;, prints the value of that capability (&quot;yes&quot; or &quot;no&quot; indicating that the terminal does or does not have that capability). One might use this to make the output from a shell script less verbose on slow terminals, or limit command output to the number of lines on the screen:</p>
 </dd><dl>
-<dt>
-</dt><dd> &gt; set history=`echotc lines`<br/>
+<dd> &gt; set history=`echotc lines`<br/>
  &gt; @ history&#8211;</dd></dl>
 <p> Termcap strings may contain wildcards which will not echo correctly. One should use double quotes when setting a shell variable to a terminal capability string, as in the following example that places the date in the status line:</p>
 <dl>
-<dt>
-</dt><dd> &gt; set tosl=&quot;`echotc ts 0`&quot;<br/>
+<dd> &gt; set tosl=&quot;`echotc ts 0`&quot;<br/>
  &gt; set frsl=&quot;`echotc fs`&quot;<br/>
  &gt; echo -n &quot;$tosl&quot;;date; echo -n &quot;$frsl&quot;</dd></dl>
 <p> With <code>-s</code>, nonexistent capabilities return the empty string rather than causing an error. With <code>-v</code>, messages are verbose.</dl>
@@ -1050,7 +1008,7 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dd> The shell exits either with the value of the specified <i>expr</i> (an expression, as described under <code>Expressions</code>) or, without <i>expr</i>, with the value 0.</dd>
 <dt><code>fg </code>[<code>%</code><i>job</i> &#8230;]</dt>
 <dd> Brings the specified jobs (or, without arguments, the current job) into the foreground, continuing each if it is stopped. <i>job</i> may be a number, a string, `&#8217;, `%&#8217;, `+&#8217; or `-&#8216; as described under <code>Jobs</code>. See also the <i>run-fg-editor</i> editor command.</dd>
-<dt><code>filetest &#8211;</code><i>op file</i> &#8230; (+)</dt>
+<dt><code>filetest --</code><i>op file</i> &#8230; (+)</dt>
 <dd> Applies <i>op</i> (which is a file inquiry operator as described under <code>File inquiry operators</code>) to each <i>file</i> and returns the results as a space-separated list.</dd></dl>
 <p> <code>foreach </code><i>name </i><code>(</code><i>wordlist</i><code>)</code><br/>
  &#8230;</p>
@@ -1067,16 +1025,14 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dd> <i>word</i> is filename and command-substituted to yield a string of the form `label&#8217;. The shell rewinds its input as much as possible, searches for a line of the form `label:&#8217;, possibly preceded by blanks or tabs, and continues execution after that line.</dd>
 <dt><code>hashstat</code></dt>
 <dd> Prints a statistics line indicating how effective the internal hash table has been at locating commands (and avoiding <i>exec</i>&#8216;s). An <i>exec</i> is attempted for each component of the <code>path</code> where the hash function indicates a possible hit, and in each component which does not begin with a `/&#8217;.</dd>
-<dt>
-</dt><dd> On machines without <i><a href="/docs/linux/man/2-vfork/">vfork</a></i>(2), prints only the number and size of hash buckets.</dd></dl>
+<dd> On machines without <i><a href="/docs/linux/man/2-vfork/">vfork</a></i>(2), prints only the number and size of hash buckets.</dd></dl>
 <p> <code>history </code>[<code>-hTr</code>] [<i>n</i>]<br/>
  <code>history -S</code>|<code>-L|-M </code>[<i>filename</i>] (+)</p>
 <dl>
 <dt><code>history -c </code>(+)</dt>
 <dd> The first form prints the history event list. If <i>n</i> is given only the <i>n</i> most recent events are printed or saved. With <code>-h</code>, the history list is printed without leading numbers. If <code>-T</code> is specified, timestamps are printed also in comment form. (This can be used to produce files suitable for loading with &#8216;history -L&#8217; or &#8216;source -h&#8217;.) With <code>-r</code>, the order of printing is most recent first rather than oldest first.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> With <code>-S</code>, the second form saves the history list to <i>filename</i>. If the first word of the <code>savehist</code> shell variable is set to a number, at most that many lines are saved. If the second word of <code>savehist</code> is set to `merge&#8217;, the history list is merged with the existing history file instead of replacing it (if there is one) and sorted by time stamp. (+) Merging is intended for an environment like the X Window System with several shells in simultaneous use. Currently it succeeds only when the shells quit nicely one after another. </p>
 <p> With <code>-L</code>, the shell appends <i>filename</i>, which is presumably a history list saved by the <code>-S</code> option or the <code>savehist</code> mechanism, to the history list. <code>-M</code> is like <code>-L</code>, but the contents of <i>filename</i> are merged into the history list and sorted by timestamp. In either case, <code>histfile</code> is used if <i>filename</i> is not given and <i>~/.history</i> is used if <code>histfile</code> is unset. `history -L&#8217; is exactly like &#8216;source -h&#8217; except that it does not require a filename. </p>
 <p> Note that login shells do the equivalent of `history -L&#8217; on startup and, if <code>savehist</code> is set, `history -S&#8217; before exiting. Because only <i>~/.tcshrc</i> is normally sourced before <i>~/.history</i>, <code>histfile</code> should be set in <i>~/.tcshrc</i> rather than <i>~/.login</i>. </p>
@@ -1101,14 +1057,12 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dd> Lists the active jobs. With <code>-l</code>, lists process IDs in addition to the normal information. On TCF systems, prints the site on which each job is executing.</dd></dl>
 <dl>
 <dt><code>kill </code>[<code>-s </code><i>signal</i>] <code>%</code><i>job</i>|<i>pid</i> &#8230;</dt>
-<dd>
-</dd><dt><code>kill -l</code></dt>
+<dt><code>kill -l</code></dt>
 <dd> The first and second forms sends the specified <i>signal</i> (or, if none is given, the TERM (terminate) signal) to the specified jobs or processes. <i>job</i> may be a number, a string, `&#8217;, `%&#8217;, `+&#8217; or `-&#8216; as described under <code>Jobs</code>. Signals are either given by number or by name (as given in <i>/usr/include/signal.h</i>, stripped of the prefix `SIG&#8217;). There is no default <i>job</i>; saying just `kill&#8217; does not send a signal to the current job. If the signal being sent is TERM (terminate) or HUP (hangup), then the job or process is sent a CONT (continue) signal as well. The third form lists the signal names.</dd>
 <dt><code>limit </code>[<code>-h</code>] [<i>resource</i> [<i>maximum-use</i>]]</dt>
 <dd> Limits the consumption by the current process and each process it creates to not individually exceed <i>maximum-use</i> on the specified <i>resource</i>. If no <i>maximum-use</i> is given, then the current limit is printed; if no <i>resource</i> is given, then all limitations are given. If the <code>-h</code> flag is given, the hard limits are used instead of the current limits. The hard limits impose a ceiling on the values of the current limits. Only the super-user may raise the hard limits, but a user may lower or raise the current limits within the legal range.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Controllable resources currently include (if supported by the OS):</p>
 </dd><dl>
 <dt><i>cputime</i></dt>
@@ -1193,11 +1147,11 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <p> <code>listlinks</code> also slows down <i>ls-F</i> and causes partitions holding files pointed to by symbolic links to be mounted. </p>
 <p> If the <code>listflags</code> shell variable is set to `x&#8217;, `a&#8217; or `A&#8217;, or any combination thereof (e.g., `xA&#8217;), they are used as flags to <i>ls-F</i>, making it act like `ls -xF&#8217;, `ls -Fa&#8217;, `ls -FA&#8217; or a combination (e.g., `ls -FxA&#8217;). On machines where `ls -C&#8217; is not the default, <i>ls-F</i> acts like `ls -CF&#8217;, unless <code>listflags</code> contains an `x&#8217;, in which case it acts like `ls -xF&#8217;. <i>ls-F</i> passes its arguments to <i><a href="/docs/linux/man/1-ls/">ls</a></i>(1) if it is given any switches, so `alias ls ls-F&#8217; generally does the right thing. </p>
 <p> The <code>ls-F</code> builtin can list files using different colors depending on the filetype or extension. See the <code>color</code> shell variable and the <code>LS_COLORS</code> environment variable.</dl>
-<p> <code>migrate </code>[<code>&#8211;</code><i>site</i>] <i>pid</i>|<code>%</code><i>jobid</i> &#8230; (+)</p>
+<p> <code>migrate </code>[<code>--</code><i>site</i>] <i>pid</i>|<code>%</code><i>jobid</i> &#8230; (+)</p>
 <dl>
-<dt><code>migrate &#8211;</code><i>site</i> (+)</dt>
+<dt><code>migrate --</code><i>site</i> (+)</dt>
 <dd> The first form migrates the process or job to the site specified or the default site determined by the system path. The second form is equivalent to `migrate &#8211;<i>site</i> $$&#8217;: it migrates the current process to the specified site. Migrating the shell itself can cause unexpected behavior, because the shell does not like to lose its tty. (TCF only)</dd>
-<dt><code>newgrp </code>[<code>&#8211;</code>] <i>[group]</i> (+)</dt>
+<dt><code>newgrp </code>[<code>--</code>] <i>[group]</i> (+)</dt>
 <dd> Equivalent to `exec newgrp&#8217;; see <i><a href="/docs/linux/man/1-newgrp/">newgrp</a></i>(1). Available only if the shell was so compiled; see the <code>version</code> shell variable.</dd>
 <dt><code>nice </code>[<code>+</code><i>number</i>] [<i>command</i>]</dt>
 <dd> Sets the scheduling priority for the shell to <i>number</i>, or, without <i>number</i>, to 4. With <i>command</i>, runs <i>command</i> at the appropriate priority. The greater the <i>number</i>, the less cpu the process gets. The super-user may specify negative priority by using `nice -number &#8230;&#8217;. Command is always executed in a sub-shell, and the restrictions placed on commands in simple <i>if</i> statements apply.</dd>
@@ -1205,20 +1159,17 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dd> With <i>command</i>, runs <i>command</i> such that it will ignore hangup signals. Note that commands may set their own response to hangups, overriding <i>nohup</i>. Without an argument, causes the non-interactive shell only to ignore hangups for the remainder of the script. See also <code>Signal handling</code> and the <i>hup</i> builtin command.</dd>
 <dt><code>notify </code>[<code>%</code><i>job</i> &#8230;]</dt>
 <dd> Causes the shell to notify the user asynchronously when the status of any of the specified jobs (or, without %<i>job</i>, the current job) changes, instead of waiting until the next prompt as is usual. <i>job</i> may be a number, a string, `&#8217;, `%&#8217;, `+&#8217; or `-&#8216; as described under <code>Jobs</code>. See also the <code>notify</code> shell variable.</dd>
-<dt><code>onintr </code>[<code>&#8211;</code>|<i>label</i>]</dt>
+<dt><code>onintr </code>[<code>--</code>|<i>label</i>]</dt>
 <dd> Controls the action of the shell on interrupts. Without arguments, restores the default action of the shell on interrupts, which is to terminate shell scripts or to return to the terminal command input level. With `-&#8216;, causes all interrupts to be ignored. With <i>label</i>, causes the shell to execute a `goto <i>label</i>&#8216; when an interrupt is received or a child process terminates because it was interrupted.</dd>
-<dt>
-</dt><dd> <i>onintr</i> is ignored if the shell is running detached and in system startup files (see <code>FILES</code>), where interrupts are disabled anyway.</dd>
+<dd> <i>onintr</i> is ignored if the shell is running detached and in system startup files (see <code>FILES</code>), where interrupts are disabled anyway.</dd>
 <dt><code>popd </code>[<code>-p</code>] [<code>-l</code>] [<code>-n</code>|<code>-v</code>] [<code>+</code><i>n</i>]</dt>
 <dd> Without arguments, pops the directory stack and returns to the new top directory. With a number `+<i>n</i>&#8216;, discards the <i>n</i>&#8216;th entry in the stack.</dd>
-<dt>
-</dt><dd> Finally, all forms of <i>popd</i> print the final directory stack, just like <i>dirs</i>. The <code>pushdsilent</code> shell variable can be set to prevent this and the <code>-p</code> flag can be given to override <code>pushdsilent</code>. The <code>-l</code>, <code>-n</code> and <code>-v</code> flags have the same effect on <i>popd</i> as on <i>dirs</i>. (+)</dd>
+<dd> Finally, all forms of <i>popd</i> print the final directory stack, just like <i>dirs</i>. The <code>pushdsilent</code> shell variable can be set to prevent this and the <code>-p</code> flag can be given to override <code>pushdsilent</code>. The <code>-l</code>, <code>-n</code> and <code>-v</code> flags have the same effect on <i>popd</i> as on <i>dirs</i>. (+)</dd>
 <dt><code>printenv </code>[<i>name</i>] (+)</dt>
 <dd> Prints the names and values of all environment variables or, with <i>name</i>, the value of the environment variable <i>name</i>.</dd>
 <dt><code>pushd </code>[<code>-p</code>] [<code>-l</code>] [<code>-n</code>|<code>-v</code>] [<i>name</i>|<code>+</code><i>n</i>]</dt>
 <dd> Without arguments, exchanges the top two elements of the directory stack. If <code>pushdtohome</code> is set, <i>pushd</i> without arguments does `pushd ~&#8217;, like <i>cd</i>. (+) With <i>name</i>, pushes the current working directory onto the directory stack and changes to <i>name</i>. If <i>name</i> is `-&#8216; it is interpreted as the previous working directory (see <code>Filename substitution</code>). (+) If <code>dunique</code> is set, <i>pushd</i> removes any instances of <i>name</i> from the stack before pushing it onto the stack. (+) With a number `+<i>n</i>&#8216;, rotates the <i>n</i>th element of the directory stack around to be the top element and changes to it. If <code>dextract</code> is set, however, `pushd +<i>n</i>&#8216; extracts the <i>n</i>th directory, pushes it onto the top of the stack and changes to it. (+)</dd>
-<dt>
-</dt><dd> Finally, all forms of <i>pushd</i> print the final directory stack, just like <i>dirs</i>. The <code>pushdsilent</code> shell variable can be set to prevent this and the <code>-p</code> flag can be given to override <code>pushdsilent</code>. The <code>-l</code>, <code>-n</code> and <code>-v</code> flags have the same effect on <i>pushd</i> as on <i>dirs</i>. (+)</dd>
+<dd> Finally, all forms of <i>pushd</i> print the final directory stack, just like <i>dirs</i>. The <code>pushdsilent</code> shell variable can be set to prevent this and the <code>-p</code> flag can be given to override <code>pushdsilent</code>. The <code>-l</code>, <code>-n</code> and <code>-v</code> flags have the same effect on <i>pushd</i> as on <i>dirs</i>. (+)</dd>
 <dt><code>rehash</code></dt>
 <dd> Causes the internal hash table of the contents of the directories in the <code>path</code> variable to be recomputed. This is needed if the <code>autorehash</code> shell variable is not set and new commands are added to directories in <code>path</code> while you are logged in. With <code>autorehash</code>, a new command will be found automatically, except in the special case where another command of the same name which is located in a different directory already exists in the hash table. Also flushes the cache of home directories built by tilde expansion.</dd>
 <dt><code>repeat </code><i>count command</i></dt>
@@ -1228,29 +1179,25 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <p> <code>sched </code>(+)<br/>
  <code>sched </code>[<code>+</code>]<i>hh:mm command</i> (+)</p>
 <dl>
-<dt><code>sched &#8211;</code><i>n</i> (+)</dt>
+<dt><code>sched --</code><i>n</i> (+)</dt>
 <dd> The first form prints the scheduled-event list. The <code>sched</code> shell variable may be set to define the format in which the scheduled-event list is printed. The second form adds <i>command</i> to the scheduled-event list. For example,</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> &gt; sched 11:00 echo It\&#8217;s eleven o\&#8217;clock.</dd></dl>
+<dd> &gt; sched 11:00 echo It\&#8217;s eleven o\&#8217;clock.</dd></dl>
 <p> causes the shell to echo `It&#8217;s eleven o&#8217;clock.&#8217; at 11 AM. The time may be in 12-hour AM/PM format</p>
 <dl>
-<dt>
-</dt><dd> &gt; sched 5pm set prompt='[%h] It\&#8217;s after 5; go home: &gt;&#8217;</dd></dl>
+<dd> &gt; sched 5pm set prompt='[%h] It\&#8217;s after 5; go home: &gt;&#8217;</dd></dl>
 <p> or may be relative to the current time:</p>
 <dl>
-<dt>
-</dt><dd> &gt; sched +2:15 /usr/lib/uucp/uucico -r1 -sother</dd></dl>
+<dd> &gt; sched +2:15 /usr/lib/uucp/uucico -r1 -sother</dd></dl>
 <p> A relative time specification may not use AM/PM format. The third form removes item <i>n</i> from the event list:</p>
 <dl>
-<dt>
-</dt><dd> &gt; sched </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>Wed Apr&nbsp;<wbr>&nbsp;<wbr>4 15:42&nbsp;<wbr>&nbsp;<wbr>/usr/lib/uucp/uucico -r1 -sother </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>Wed Apr&nbsp;<wbr>&nbsp;<wbr>4 17:00&nbsp;<wbr>&nbsp;<wbr>set prompt=[%h]&nbsp;<wbr>It&#8217;s after 5;&nbsp;<wbr>go home:&nbsp;<wbr>&gt;<br/>
+<dd> &gt; sched </dd>
+<p>&nbsp;&nbsp;1&nbsp;&nbsp;Wed Apr&nbsp;&nbsp;4 15:42&nbsp;&nbsp;/usr/lib/uucp/uucico -r1 -sother </p>
+<p>&nbsp;&nbsp;2&nbsp;&nbsp;Wed Apr&nbsp;&nbsp;4 17:00&nbsp;&nbsp;set prompt=[%h]&nbsp;It&#8217;s after 5;&nbsp;go home:&nbsp;&gt;<br/>
  &gt; sched -2<br/>
  &gt; sched </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>Wed Apr&nbsp;<wbr>&nbsp;<wbr>4 15:42&nbsp;<wbr>&nbsp;<wbr>/usr/lib/uucp/uucico -r1 -sother</dl>
+<p>&nbsp;&nbsp;1&nbsp;&nbsp;Wed Apr&nbsp;&nbsp;4 15:42&nbsp;&nbsp;/usr/lib/uucp/uucico -r1 -sother</dl>
 <p> A command in the scheduled-event list is executed just before the first prompt is printed after the time when the command is scheduled. It is possible to miss the exact time when the command is to be run, but an overdue command will execute at the next prompt. A command which comes due while the shell is waiting for user input is executed immediately. However, normal operation of an already-running command will not be interrupted so that a scheduled-event list element may be run. </p>
 <p> This mechanism is similar to, but not the same as, the <i><a href="/docs/linux/man/1-at/">at</a></i>(1) command on some Unix systems. Its major disadvantage is that it may not run a command at exactly the specified time. Its major advantage is that because <i>sched</i> runs directly from the shell, it has access to shell variables and other structures. This provides a mechanism for changing one&#8217;s working environment based on the time of day.</dl>
 </dl>
@@ -1264,8 +1211,7 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dl>
 <dt><code>set -r </code><i>name</i><code>=</code><i>word</i> &#8230; (+)</dt>
 <dd> The first form of the command prints the value of all shell variables. Variables which contain more than a single word print as a parenthesized word list. The second form sets <i>name</i> to the null string. The third form sets <i>name</i> to the single <i>word</i>. The fourth form sets <i>name</i> to the list of words in <i>wordlist</i>. In all cases the value is command and filename expanded. If <code>-r</code> is specified, the value is set read-only. If <code>-f</code> or <code>-l</code> are specified, set only unique words keeping their order. <code>-f</code> prefers the first occurrence of a word, and <code>-l</code> the last. The fifth form sets the <i>index</i>&#8216;th component of <i>name</i> to <i>word</i>; this component must already exist. The sixth form lists only the names of all shell variables that are read-only. The seventh form makes <i>name</i> read-only, whether or not it has a value. The eighth form is the same as the third form, but make <i>name</i> read-only at the same time.</dd>
-<dt>
-</dt><dd> These arguments can be repeated to set and/or make read-only multiple variables in a single set command. Note, however, that variable expansion happens for all arguments before any setting occurs. Note also that `=&#8217; can be adjacent to both <i>name</i> and <i>word</i> or separated from both by whitespace, but cannot be adjacent to only one or the other. See also the <i>unset</i> builtin command.</dd>
+<dd> These arguments can be repeated to set and/or make read-only multiple variables in a single set command. Note, however, that variable expansion happens for all arguments before any setting occurs. Note also that `=&#8217; can be adjacent to both <i>name</i> and <i>word</i> or separated from both by whitespace, but cannot be adjacent to only one or the other. See also the <i>unset</i> builtin command.</dd>
 <dt><code>setenv </code>[<i>name </i>[<i>value</i>]]</dt>
 <dd> Without arguments, prints the names and values of all environment variables. Given <i>name</i>, sets the environment variable <i>name</i> to <i>value</i> or, without <i>value</i>, to the null string.</dd>
 <dt><code>setpath </code><i>path </i>(+)</dt>
@@ -1274,10 +1220,9 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dd> Sets the system execution path. (TCF only)</dd>
 <dt><code>settc </code><i>cap value </i>(+)</dt>
 <dd> Tells the shell to believe that the terminal capability <i>cap</i> (as defined in <i><a href="/docs/linux/man/5-termcap/">termcap</a></i>(5)) has the value <i>value</i>. No sanity checking is done. Concept terminal users may have to `settc xn no&#8217; to get proper wrapping at the rightmost column.</dd>
-<dt><code>setty </code>[<code>-d</code>|<code>-q</code>|<code>-x</code>] [<code>-a</code>] [[<code>+</code>|<code>&#8211;</code>]<i>mode</i>] (+)</dt>
+<dt><code>setty </code>[<code>-d</code>|<code>-q</code>|<code>-x</code>] [<code>-a</code>] [[<code>+</code>|<code>--</code>]<i>mode</i>] (+)</dt>
 <dd> Controls which tty modes (see <code>Terminal management</code>) the shell does not allow to change. <code>-d</code>, <code>-q</code> or <code>-x</code> tells <i>setty</i> to act on the `edit&#8217;, `quote&#8217; or `execute&#8217; set of tty modes respectively; without <code>-d</code>, <code>-q</code> or <code>-x</code>, `execute&#8217; is used.</dd>
-<dt>
-</dt><dd> Without other arguments, <i>setty</i> lists the modes in the chosen set which are fixed on (`+mode&#8217;) or off (`-mode&#8217;). The available modes, and thus the display, vary from system to system. With <code>-a</code>, lists all tty modes in the chosen set whether or not they are fixed. With <code>+</code><i>mode</i>, <code>&#8211;</code><i>mode</i> or <i>mode</i>, fixes <i>mode</i> on or off or removes control from <i>mode</i> in the chosen set. For example, `setty +echok echoe&#8217; fixes `echok&#8217; mode on and allows commands to turn `echoe&#8217; mode on or off, both when the shell is executing commands.</dd>
+<dd> Without other arguments, <i>setty</i> lists the modes in the chosen set which are fixed on (`+mode&#8217;) or off (`-mode&#8217;). The available modes, and thus the display, vary from system to system. With <code>-a</code>, lists all tty modes in the chosen set whether or not they are fixed. With <code>+</code><i>mode</i>, <code>--</code><i>mode</i> or <i>mode</i>, fixes <i>mode</i> on or off or removes control from <i>mode</i> in the chosen set. For example, `setty +echok echoe&#8217; fixes `echok&#8217; mode on and allows commands to turn `echoe&#8217; mode on or off, both when the shell is executing commands.</dd>
 <dt><code>setxvers</code> [<i>string</i>] (+)</dt>
 <dd> Set the experimental version prefix to <i>string</i>, or removes it if <i>string</i> is omitted. (TCF only)</dd>
 <dt><code>shift </code>[<i>variable</i>]</dt>
@@ -1291,14 +1236,12 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <p> <code>switch (</code><i>string</i><code>)</code><br/>
  <code>case </code><i>str1</i><code>:</code></p>
 <dl>
-<dt>
-</dt><dd> &#8230;<br/>
+<dd> &#8230;<br/>
  <code>breaksw</code></dd></dl>
 <p> &#8230; </p>
 <p> <code>default:</code></p>
 <dl>
-<dt>
-</dt><dd> &#8230;<br/>
+<dd> &#8230;<br/>
  <code>breaksw</code></dd>
 <dt><code>endsw</code></dt>
 <dd> Each case label is successively matched, against the specified <i>string</i> which is first command and filename expanded. The file metacharacters `*&#8217;, `?&#8217; and `[&#8230;]&#8217; may be used in the case labels, which are variable expanded. If none of the labels match before a `default&#8217; label is found, then the execution begins after the default label. Each case label and the default label must appear at the beginning of a line. The command <i>breaksw</i> causes execution to continue after the <i>endsw</i>. Otherwise control may fall through case labels and default labels as in C. If no label matches and there is no default, execution continues after the <i>endsw</i>.</dd>
@@ -1351,49 +1294,42 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dd> Runs after every change of working directory. For example, if the user is working on an X window system using <i><a href="/docs/linux/man/1-xterm/">xterm</a></i>(1) and a re-parenting window manager that supports title bars such as <i><a href="/docs/linux/man/1-twm/">twm</a></i>(1) and does</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> &gt; alias cwdcmd &#8216;echo -n &quot;^[]2;${HOST}:$cwd ^G&quot;&#8217;</dd></dl>
+<dd> &gt; alias cwdcmd &#8216;echo -n &quot;^[]2;${HOST}:$cwd ^G&quot;&#8217;</dd></dl>
 <p> then the shell will change the title of the running <i><a href="/docs/linux/man/1-xterm/">xterm</a></i>(1) to be the name of the host, a colon, and the full current working directory. A fancier way to do that is</p>
 <dl>
-<dt>
-</dt><dd> &gt; alias cwdcmd &#8216;echo -n &quot;^[]2;${HOST}:$cwd^G^[]1;${HOST}^G&quot;&#8217;</dd></dl>
+<dd> &gt; alias cwdcmd &#8216;echo -n &quot;^[]2;${HOST}:$cwd^G^[]1;${HOST}^G&quot;&#8217;</dd></dl>
 <p> This will put the hostname and working directory on the title bar but only the hostname in the icon manager menu. </p>
 <p> Note that putting a <i>cd</i>, <i>pushd</i> or <i>popd</i> in <i>cwdcmd</i> may cause an infinite loop. It is the author&#8217;s opinion that anyone doing so will get what they deserve.</dl>
 <dt><code>jobcmd</code></dt>
 <dd> Runs before each command gets executed, or when the command changes state. This is similar to <i>postcmd</i>, but it does not print builtins.</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> &gt; alias jobcmd &#8216;echo -n &quot;^[]2\;\!#:q^G&quot;&#8217;</dd></dl>
+<dd> &gt; alias jobcmd &#8216;echo -n &quot;^[]2\;\!#:q^G&quot;&#8217;</dd></dl>
 <p> then executing <i>vi foo.c</i> will put the command string in the xterm title bar.</dl>
 <dt><code>helpcommand</code></dt>
 <dd> Invoked by the <code>run-help</code> editor command. The command name for which help is sought is passed as sole argument. For example, if one does</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> &gt; alias helpcommand &#8216;\!:1 &#8211;help&#8217;</dd></dl>
+<dd> &gt; alias helpcommand &#8216;\!:1 &#8211;help&#8217;</dd></dl>
 <p> then the help display of the command itself will be invoked, using the GNU help calling convention. Currently there is no easy way to account for various calling conventions (e.g., the customary Unix `-h&#8217;), except by using a table of many commands.</dl>
 <dt><code>periodic</code></dt>
 <dd> Runs every <code>tperiod</code> minutes. This provides a convenient means for checking on common but infrequent changes such as new mail. For example, if one does</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> &gt; set tperiod = 30<br/>
+<dd> &gt; set tperiod = 30<br/>
  &gt; alias periodic checknews</dd></dl>
 <p> then the <i>checknews</i>(1) program runs every 30 minutes. If <i>periodic</i> is set but <code>tperiod</code> is unset or set to 0, <i>periodic</i> behaves like <i>precmd</i>.</dl>
 <dt><code>precmd</code></dt>
 <dd> Runs just before each prompt is printed. For example, if one does</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> &gt; alias precmd date</dd></dl>
+<dd> &gt; alias precmd date</dd></dl>
 <p> then <i><a href="/docs/linux/man/1-date/">date</a></i>(1) runs just before the shell prompts for each command. There are no limits on what <i>precmd</i> can be set to do, but discretion should be used.</dl>
 <dt><code>postcmd</code></dt>
 <dd> Runs before each command gets executed.</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> &gt; alias postcmd &#8216;echo -n &quot;^[]2\;\!#:q^G&quot;&#8217;</dd></dl>
+<dd> &gt; alias postcmd &#8216;echo -n &quot;^[]2\;\!#:q^G&quot;&#8217;</dd></dl>
 <p> then executing <i>vi foo.c</i> will put the command string in the xterm title bar.</dl>
 <dt><code>shell</code></dt>
 <dd> Specifies the interpreter for executable scripts which do not themselves specify an interpreter. The first word should be a full path name to the desired interpreter (e.g., `/bin/csh&#8217; or `/usr/local/bin/tcsh&#8217;).</dd></dl>
@@ -1427,7 +1363,7 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dt><code>cdpath</code></dt>
 <dd> A list of directories in which <i>cd</i> should search for subdirectories if they aren&#8217;t found in the current directory.</dd>
 <dt><code>color</code></dt>
-<dd> If set, it enables color display for the builtin <code>ls-F</code> and it passes <code>&#8211;color=auto</code> to <code>ls</code>. Alternatively, it can be set to only <code>ls-F</code> or only <code>ls</code> to enable color to only one command. Setting it to nothing is equivalent to setting it to <code>(ls-F ls)</code>.</dd>
+<dd> If set, it enables color display for the builtin <code>ls-F</code> and it passes <code>--color=auto</code> to <code>ls</code>. Alternatively, it can be set to only <code>ls-F</code> or only <code>ls</code> to enable color to only one command. Setting it to nothing is equivalent to setting it to <code>(ls-F ls)</code>.</dd>
 <dt><code>colorcat</code></dt>
 <dd> If set, it enables color escape sequence for NLS message files. And display colorful NLS messages.</dd>
 <dt><code>command </code>(+)</dt>
@@ -1442,8 +1378,7 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dd> Same as continue, but the shell will execute:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> echo `pwd` $argv &gt; ~/.&lt;cmd&gt;_pause; %&lt;cmd&gt;</dd></dl>
+<dd> echo `pwd` $argv &gt; ~/.&lt;cmd&gt;_pause; %&lt;cmd&gt;</dd></dl>
 </dl>
 <dt><code>correct </code>(+)</dt>
 <dd> If set to `cmd&#8217;, commands are automatically spelling-corrected. If set to `complete&#8217;, commands are automatically completed. If set to `all&#8217;, the entire command line is corrected.</dd>
@@ -1461,17 +1396,16 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dd> Has an effect iff &#8216;dspm&#8217; is listed as part of the <code>version</code> shell variable. If set to `euc&#8217;, it enables display and editing EUC-kanji(Japanese) code. If set to `sjis&#8217;, it enables display and editing Shift-JIS(Japanese) code. If set to `big5&#8242;, it enables display and editing Big5(Chinese) code. If set to `utf8&#8242;, it enables display and editing Utf8(Unicode) code. If set to the following format, it enables display and editing of original multi-byte code format:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> &gt; set dspmbyte = 0000&#8230;.(256 bytes)&#8230;.0000</dd></dl>
+<dd> &gt; set dspmbyte = 0000&#8230;.(256 bytes)&#8230;.0000</dd></dl>
 <p> The table requires <code>just</code> 256 bytes. Each character of 256 characters corresponds (from left to right) to the ASCII codes 0x00, 0x01, &#8230; 0xff. Each character is set to number 0,1,2 and 3. Each number has the following meaning: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>0 &#8230; not used for multi-byte characters. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>1 &#8230; used for the first byte of a multi-byte character. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>2 &#8230; used for the second byte of a multi-byte character. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>3 &#8230; used for both the first byte and second byte of a multi-byte character. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Example:<br/>
+<p>&nbsp;&nbsp;0 &#8230; not used for multi-byte characters. </p>
+<p>&nbsp;&nbsp;1 &#8230; used for the first byte of a multi-byte character. </p>
+<p>&nbsp;&nbsp;2 &#8230; used for the second byte of a multi-byte character. </p>
+<p>&nbsp;&nbsp;3 &#8230; used for both the first byte and second byte of a multi-byte character. </p>
+<p>&nbsp;&nbsp;Example:<br/>
  If set to `001322&#8242;, the first character (means 0x00 of the ASCII code) and second character (means 0x01 of ASCII code) are set to `0&#8242;. Then, it is not used for multi-byte characters. The 3rd character (0x02) is set to &#8216;1&#8217;, indicating that it is used for the first byte of a multi-byte character. The 4th character(0x03) is set &#8216;3&#8217;. It is used for both the first byte and the second byte of a multi-byte character. The 5th and 6th characters (0x04,0x05) are set to &#8216;2&#8217;, indicating that they are used for the second byte of a multi-byte character. </p>
 <p> The GNU fileutils version of ls cannot display multi-byte filenames without the -N ( &#8211;literal ) option. If you are using this version, set the second word of dspmbyte to &quot;ls&quot;. If not, for example, &quot;ls-F -l&quot; cannot display multi-byte filenames. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Note:<br/>
+<p>&nbsp;&nbsp;Note:<br/>
  This variable can only be used if KANJI and DSPMBYTE has been defined at compile time.</dl>
 <dt><code>dunique </code>(+)</dt>
 <dd> If set, <i>pushd</i> removes any instances of <i>name</i> from the stack before pushing it onto the stack.</dd>
@@ -1513,8 +1447,7 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dd> The user&#8217;s group name.</dd>
 <dt><code>highlight</code></dt>
 <dd> If set, the incremental search match (in <i>i-search-back</i> and <i>i-search-fwd</i>) and the region between the mark and the cursor are highlighted in reverse video.</dd>
-<dt>
-</dt><dd> Highlighting requires more frequent terminal writes, which introduces extra overhead. If you care about terminal performance, you may want to leave this unset.</dd>
+<dd> Highlighting requires more frequent terminal writes, which introduces extra overhead. If you care about terminal performance, you may want to leave this unset.</dd>
 <dt><code>histchars</code></dt>
 <dd> A string value determining the characters used in <code>History substitution</code> (q.v.). The first character of its value is used as the history substitution character, replacing the default character `!&#8217;. The second character of its value replaces the character `^&#8217; in quick substitutions.</dd>
 <dt><code>histdup </code>(+)</dt>
@@ -1555,8 +1488,7 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dt><code>mail</code></dt>
 <dd> A list of files and directories to check for incoming mail, optionally preceded by a numeric word. Before each prompt, if 10 minutes have passed since the last check, the shell checks each file and says `You have new mail.&#8217; (or, if <code>mail</code> contains multiple files, `You have new mail in <i>name</i>.&#8217;) if the filesize is greater than zero in size and has a modification time greater than its access time.</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If you are in a login shell, then no mail file is reported unless it has been modified after the time the shell has started up, to prevent redundant notifications. Most login programs will tell you whether or not you have mail when you log in. </p>
 <p> If a file specified in <code>mail</code> is a directory, the shell will count each file within that directory as a separate message, and will report `You have <i>n</i> mails.&#8217; or `You have <i>n</i> mails in <i>name</i>.&#8217; as appropriate. This functionality is provided primarily for those systems which store mail in this manner, such as the Andrew Mail System. </p>
 <p> If the first word of <code>mail</code> is numeric it is taken as a different mail checking interval, in seconds. </p>
@@ -1665,8 +1597,7 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <p> `%B&#8217;, `%S&#8217;, `%U&#8217; and `%{<i>string</i>%}&#8217; are available in only eight-bit-clean shells; see the <code>version</code> shell variable. </p>
 <p> The bold, standout and underline sequences are often used to distinguish a superuser shell. For example,</p>
 <dl>
-<dt>
-</dt><dd> &gt; set prompt = &quot;%m [%h] %B[%@]%b [%/] you rang? &quot;<br/>
+<dd> &gt; set prompt = &quot;%m [%h] %B[%@]%b [%/] you rang? &quot;<br/>
  tut [37] <code>[2:54pm]</code> [/usr/accts/sys] you rang? _</dd></dl>
 <p> If `%t&#8217;, `%@&#8217;, `%T&#8217;, `%p&#8217;, or `%P&#8217; is used, and <code>noding</code> is not set, then print `DING!&#8217; on the change of hour (i.e, `:00&#8242; minutes) instead of the actual time. </p>
 <p> Set by default to `%# &#8216; in interactive shells.</dl>
@@ -1703,49 +1634,42 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dt><code>status</code></dt>
 <dd> The exit status from the last command or backquote expansion, or any command in a pipeline is propagated to <code>status</code>. (This is also the default <code>csh</code> behavior.) This default does not match what POSIX mandates (to return the status of the last command only). To match the POSIX behavior, you need to unset <code>anyerror</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the <code>anyerror</code> variable is unset, the exit status of a pipeline is determined only from the last command in the pipeline, and the exit status of a backquote expansion is <i>not</i> propagated to <code>status</code>. </p>
 <p> If a command terminated abnormally, then 0200 is added to the status. Builtin commands which fail return exit status `1&#8242;, all other builtin commands return status `0&#8242;.</dd></dl>
 <dt><code>symlinks </code>(+)</dt>
 <dd> Can be set to several different values to control symbolic link (`symlink&#8217;) resolution:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If set to `chase&#8217;, whenever the current directory changes to a directory containing a symbolic link, it is expanded to the real name of the directory to which the link points. This does not work for the user&#8217;s home directory; this is a bug. </p>
 <p> If set to `ignore&#8217;, the shell tries to construct a current directory relative to the current directory before the link was crossed. This means that <i>cd</i>ing through a symbolic link and then `cd ..&#8217;ing returns one to the original directory. This affects only builtin commands and filename completion. </p>
 <p> If set to `expand&#8217;, the shell tries to fix symbolic links by actually expanding arguments which look like path names. This affects any command, not just builtins. Unfortunately, this does not work for hard-to-recognize filenames, such as those embedded in command options. Expansion may be prevented by quoting. While this setting is usually the most convenient, it is sometimes misleading and sometimes confusing when it fails to recognize an argument which should be expanded. A compromise is to use `ignore&#8217; and use the editor command <i>normalize-path</i> (bound by default to ^X-n) when necessary. </p>
 <p> Some examples are in order. First, let&#8217;s set up some play directories:</p>
 </dd><dl>
-<dt>
-</dt><dd> &gt; cd /tmp<br/>
+<dd> &gt; cd /tmp<br/>
  &gt; mkdir from from/src to<br/>
  &gt; ln -s from/src to/dst</dd></dl>
 <p> Here&#8217;s the behavior with <code>symlinks</code> unset,</p>
 <dl>
-<dt>
-</dt><dd> &gt; cd /tmp/to/dst; echo $cwd<br/>
+<dd> &gt; cd /tmp/to/dst; echo $cwd<br/>
  /tmp/to/dst<br/>
  &gt; cd ..; echo $cwd<br/>
  /tmp/from</dd></dl>
 <p> here&#8217;s the behavior with <code>symlinks</code> set to `chase&#8217;,</p>
 <dl>
-<dt>
-</dt><dd> &gt; cd /tmp/to/dst; echo $cwd<br/>
+<dd> &gt; cd /tmp/to/dst; echo $cwd<br/>
  /tmp/from/src<br/>
  &gt; cd ..; echo $cwd<br/>
  /tmp/from</dd></dl>
 <p> here&#8217;s the behavior with <code>symlinks</code> set to `ignore&#8217;,</p>
 <dl>
-<dt>
-</dt><dd> &gt; cd /tmp/to/dst; echo $cwd<br/>
+<dd> &gt; cd /tmp/to/dst; echo $cwd<br/>
  /tmp/to/dst<br/>
  &gt; cd ..; echo $cwd<br/>
  /tmp/to</dd></dl>
 <p> and here&#8217;s the behavior with <code>symlinks</code> set to `expand&#8217;.</p>
 <dl>
-<dt>
-</dt><dd> &gt; cd /tmp/to/dst; echo $cwd<br/>
+<dd> &gt; cd /tmp/to/dst; echo $cwd<br/>
  /tmp/to/dst<br/>
  &gt; cd ..; echo $cwd<br/>
  /tmp/to<br/>
@@ -1879,13 +1803,11 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dd> A list of user/terminal pairs to watch for logins and logouts. If either the user is `any&#8217; all terminals are watched for the given user and vice versa. Setting <code>watch</code> to `(any any)&#8217; watches all users and terminals. For example,</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> set watch = (george ttyd1 any console $user any)</dd></dl>
+<dd> set watch = (george ttyd1 any console $user any)</dd></dl>
 <p> reports activity of the user `george&#8217; on ttyd1, any user on the console, and oneself (or a trespasser) on any terminal. </p>
 <p> Logins and logouts are checked every 10 minutes by default, but the first word of <code>watch</code> can be set to a number to check every so many minutes. For example,</p>
 <dl>
-<dt>
-</dt><dd> set watch = (1 any any)</dd></dl>
+<dd> set watch = (1 any any)</dd></dl>
 <p> reports any login/logout once every minute. For the impatient, the <i>log</i> builtin command triggers a <code>watch</code> report at any time. All current logins are reported (as with the <i>log</i> builtin) when <code>watch</code> is first set. </p>
 <p> The <code>who</code> shell variable controls the format of <code>watch</code> reports.</dl>
 <dt><code>who </code>(+)</dt>
@@ -1937,35 +1859,35 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dl>
 <dl>
 <dl>
-<dt>no<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0</dt>
+<dt>no<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>0</dt>
 <dd> Normal (non-filename) text</dd>
-<dt>fi<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0</dt>
+<dt>fi<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0</dt>
 <dd> Regular file</dd>
-<dt>di<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>01;34</dt>
+<dt>di<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>01;34</dt>
 <dd> Directory</dd>
-<dt>ln<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>01;36</dt>
+<dt>ln<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>01;36</dt>
 <dd> Symbolic link</dd>
-<dt>pi<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>33</dt>
+<dt>pi<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>33</dt>
 <dd> Named pipe (FIFO)</dd>
-<dt>so<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>01;35</dt>
+<dt>so<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>01;35</dt>
 <dd> Socket</dd>
-<dt>do<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>01;35</dt>
+<dt>do<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>01;35</dt>
 <dd> Door</dd>
-<dt>bd<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>01;33</dt>
+<dt>bd<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>01;33</dt>
 <dd> Block device</dd>
-<dt>cd<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>01;32</dt>
+<dt>cd<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>01;32</dt>
 <dd> Character device</dd>
-<dt>ex<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>01;32</dt>
+<dt>ex<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>01;32</dt>
 <dd> Executable file</dd>
-<dt>mi<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(none)</dt>
+<dt>mi<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(none)</dt>
 <dd> Missing file (defaults to fi)</dd>
-<dt>or<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(none)</dt>
+<dt>or<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(none)</dt>
 <dd> Orphaned symbolic link (defaults to ln)</dd>
-<dt>lc<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>^[[</dt>
+<dt>lc<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>^[[</dt>
 <dd> Left code</dd>
-<dt>rc<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>m</dt>
+<dt>rc<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>m</dt>
 <dd> Right code</dd>
-<dt>ec<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(none)</dt>
+<dt>ec<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(none)</dt>
 <dd> End code (replaces lc+no+rc)
 </dd></dl>
 </dl>

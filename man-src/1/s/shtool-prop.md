@@ -10,13 +10,13 @@ description: "shtool prop – GNU shtool propeller processing indication"
 
 <p> shtool prop &#8211; GNU shtool propeller processing indication </p>
 <h2>SYNOPSIS</h2>
-<p> <code>shtool prop</code> [<code>-p</code>|<code>&#8211;prefix</code> <i>str</i>]</p>
+<p> <code>shtool prop</code> [<code>-p</code>|<code>--prefix</code> <i>str</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> This command displays a processing indication though a running propeller. It is intended to be run at the end of a pipe (&quot;<tt>&quot;|&quot;</tt>&quot;) sequence where on <tt>&quot;stdin&quot;</tt> logging/processing informations found. For every line on <tt>&quot;stdin&quot;</tt> the propeller advances one step clock-wise.</p>
 <h2>OPTIONS</h2>
 <p> The following command line options are available.</p>
 <dl>
-<dt><code>-p</code>, <code>&#8211;prefix</code> <i>str</i></dt>
+<dt><code>-p</code>, <code>--prefix</code> <i>str</i></dt>
 <dd> Set a particular prefix <i>str</i> which is displayed in front of the propeller. The default is no prefix string.</dd></dl>
 <h2>EXAMPLE</h2>
 <pre>

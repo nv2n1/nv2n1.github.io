@@ -19,7 +19,7 @@ description: "modules-load.d – Configure kernel modules to load at boot"
 <p> Each configuration file shall be named in the style of <i>program</i>.conf. Files in /etc/ override files with the same name in /usr/lib/ and /run/. Files in /run/ override files with the same name in /usr/lib/. Packages should install their configuration files in /usr/lib/, files in /etc/ are reserved for the local administrator, who may use this logic to override the configuration files installed from vendor packages. </p>
 <p> If the administrator wants to disable a configuration file supplied by the vendor, the recommended way is to place a symlink to /dev/null in /etc/modules-load.d/ bearing the same filename.</p>
 <h2>Example</h2>
-<p><code>Example 1.&nbsp;<wbr>/etc/modules-load.d/virtio-net.conf example:</code> </p>
+<p><code>Example 1.&nbsp;/etc/modules-load.d/virtio-net.conf example:</code> </p>
 <dl>
 <dd>
 <pre># Load virtio-net.ko at boot

@@ -5,6 +5,7 @@ name: "corelist"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-corelist/"
+description: "corelist - a commandline frontend to Module::CoreList"
 ---
 
 corelist - a commandline frontend to Module::CoreList 

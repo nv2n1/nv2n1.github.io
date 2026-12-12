@@ -13,8 +13,7 @@ description: "sk_clone_lock – clone a socket, and lock its clone"
 <h2>Arguments</h2>
 <p><i>sk</i></p>
 <dl>
-<dd>
-</dd><dd>the socket to clone</dd></dl>
+<dd>the socket to clone</dd></dl>
 <p> <i>priority</i></p>
 <dl>
 <dd>for allocation (<code>GFP_KERNEL</code>, <code>GFP_ATOMIC</code>, etc)</dd></dl>

@@ -170,7 +170,7 @@ $ puppetd --no-storeconfigs</pre>
 <dt>*</dt>
 <dd><code>Default</code>: pelin.lovedthanlost.net</dd></dl>
 <h3>classfile</h3>
-<p>The file in which puppetd stores a list of the classes associated with the retrieved configuration. Can be loaded in the separate <code>puppet</code> executable using the <code>&#8211;loadclasses</code> option.</p>
+<p>The file in which puppetd stores a list of the classes associated with the retrieved configuration. Can be loaded in the separate <code>puppet</code> executable using the <code>--loadclasses</code> option.</p>
 <dl>
 <dt>*</dt>
 <dd><code>Default</code>: $statedir/classes.txt</dd></dl>

@@ -23,9 +23,9 @@ description: "QuantLib::BSpline – B-spline basis functions."
 <hr>
 <p>ratic B-spline has $ p=2 $, a cubic B-spline has $ p=3 $, etc. </p>
 <p> The B-spline basis functions are defined recursively as follows: </p>
-<p> [ xtrm{&nbsp;<wbr>if&nbsp;<wbr>} x_{i} </p>
+<p> [ xtrm{&nbsp;if&nbsp;} x_{i} </p>
 <hr>
-<p>xtrm{&nbsp;<wbr>otherwise} \ N_{i,p}(x) &amp;=&amp; N_{i,p-1}(x) ac{(x &#8211; x_{i})}{ (x_{i+p-1} &#8211; x_{i})} + N_{i+1,p-1}(x) ac{(x_{i+p} &#8211; x)}{(x_{i+p} &#8211; x_{i+1})} 
+<p>xtrm{&nbsp;otherwise} \ N_{i,p}(x) &amp;=&amp; N_{i,p-1}(x) ac{(x &#8211; x_{i})}{ (x_{i+p-1} &#8211; x_{i})} + N_{i+1,p-1}(x) ac{(x_{i+p} &#8211; x)}{(x_{i+p} &#8211; x_{i+1})} 
 d{array} ] </p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for QuantLib from the source code.</p>

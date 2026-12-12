@@ -4,6 +4,7 @@ name: "stdostrstreamstr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdostrstreamstr/"
+description: "std::ostrstream::str - std::ostrstream::str"
 ---
 
 std::ostrstream::str - std::ostrstream::str
@@ -46,10 +47,10 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;The stream holds &quot;Test: 1.23&quot; 
-&nbsp;<wbr>&nbsp;The stream holds &quot;Test: 1.23 More &quot;
+&nbsp;&nbsp;The stream holds &quot;Test: 1.23&quot; 
+&nbsp;&nbsp;The stream holds &quot;Test: 1.23 More &quot;
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;marks the buffer frozen and returns the beginning pointer of the input sequence 
+&nbsp;&nbsp;&nbsp;&nbsp;marks the buffer frozen and returns the beginning pointer of the input sequence 
 str <i>(public member function of std::strstreambuf)</i> 

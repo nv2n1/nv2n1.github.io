@@ -33,7 +33,7 @@ description: "include/antlr3debugeventlistener.h –"
 <p> Referenced by antlr3DebugListenerNew().</p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_DEBUG_EVENT_LISTENER_struct</code></h3>
-<p><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> <code>ANTLR3_DEBUG_EVENT_LISTENER</code>&quot;</p>
+<p><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> <code>ANTLR3_DEBUG_EVENT_LISTENER</code>&quot;</p>
 <p> The ANTLR3 debugging interface for communicating with ANLTR Works. Function comments mostly taken from the Java version.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for ANTLR3C from the source code.</p>

@@ -31,7 +31,7 @@ xcb_xf86dri_get_drawable_info_cookie_t xcb_xf86dri_get_drawable_info(xcb_connect
 } <code>xcb_xf86dri_get_drawable_info_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_xf86dri_get_drawable_info_reply_t *<code>xcb_xf86dri_get_drawable_info_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_xf86dri_get_drawable_info_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_xf86dri_get_drawable_info_reply_t *<code>xcb_xf86dri_get_drawable_info_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_xf86dri_get_drawable_info_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>xcb_xf86dri_drm_clip_rect_t *<code>xcb_xf86dri_get_drawable_info_clip_rects</code>(const xcb_xf86dri_get_drawable_info_request_t *<i>reply</i>);</dd>

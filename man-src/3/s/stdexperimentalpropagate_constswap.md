@@ -4,6 +4,7 @@ name: "stdexperimentalpropagate_constswap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpropagate_constswap/"
+description: "std::experimental::propagate_const<T>::swap - std::experimental::propagate_const<T>::swap"
 ---
 
 std::experimental::propagate_const&lt;T&gt;::swap - std::experimental::propagate_const&lt;T&gt;::swap

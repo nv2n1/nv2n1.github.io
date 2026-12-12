@@ -16,7 +16,7 @@ description: "ldns_update_zocount, ldns_update_prcount, ldns_update_upcount, ldn
 <p> uint16_t ldns_update_zocount(const ldns_pkt *p); </p>
 <p> uint16_t ldns_update_prcount(const ldns_pkt *p); </p>
 <p> uint16_t ldns_update_upcount(const ldns_pkt *p); </p>
-<p>&nbsp;<wbr>ldns_update_adcount(); </p>
+<p>&nbsp;ldns_update_adcount(); </p>
 <h2>DESCRIPTION</h2>
 <dl>
 <dt> <i>ldns_update_zocount</i>()</dt>

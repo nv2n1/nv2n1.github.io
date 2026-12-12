@@ -15,35 +15,35 @@ description: "cpupower frequency-info – Utility to retrieve cpufreq kernel inf
 <p> A small tool which prints out cpufreq information helpful to developers and interested users.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-e</code> <code>&#8211;debug</code></dt>
+<dt><code>-e</code> <code>--debug</code></dt>
 <dd> Prints out debug information.</dd>
-<dt><code>-f</code> <code>&#8211;freq</code></dt>
+<dt><code>-f</code> <code>--freq</code></dt>
 <dd> Get frequency the CPU currently runs at, according to the cpufreq core.</dd>
-<dt><code>-w</code> <code>&#8211;hwfreq</code></dt>
+<dt><code>-w</code> <code>--hwfreq</code></dt>
 <dd> Get frequency the CPU currently runs at, by reading it from hardware (only available to root).</dd>
-<dt><code>-l</code> <code>&#8211;hwlimits</code></dt>
+<dt><code>-l</code> <code>--hwlimits</code></dt>
 <dd> Determine the minimum and maximum CPU frequency allowed.</dd>
-<dt><code>-d</code> <code>&#8211;driver</code></dt>
+<dt><code>-d</code> <code>--driver</code></dt>
 <dd> Determines the used cpufreq kernel driver.</dd>
-<dt><code>-p</code> <code>&#8211;policy</code></dt>
+<dt><code>-p</code> <code>--policy</code></dt>
 <dd> Gets the currently used cpufreq policy.</dd>
-<dt><code>-g</code> <code>&#8211;governors</code></dt>
+<dt><code>-g</code> <code>--governors</code></dt>
 <dd> Determines available cpufreq governors.</dd>
-<dt><code>-a</code> <code>&#8211;related-cpus</code></dt>
+<dt><code>-a</code> <code>--related-cpus</code></dt>
 <dd> Determines which CPUs run at the same hardware frequency.</dd>
-<dt><code>-a</code> <code>&#8211;affected-cpus</code></dt>
+<dt><code>-a</code> <code>--affected-cpus</code></dt>
 <dd> Determines which CPUs need to have their frequency coordinated by software.</dd>
-<dt><code>-s</code> <code>&#8211;stats</code></dt>
+<dt><code>-s</code> <code>--stats</code></dt>
 <dd> Shows cpufreq statistics if available.</dd>
-<dt><code>-y</code> <code>&#8211;latency</code></dt>
+<dt><code>-y</code> <code>--latency</code></dt>
 <dd> Determines the maximum latency on CPU frequency changes.</dd>
-<dt><code>-o</code> <code>&#8211;proc</code></dt>
+<dt><code>-o</code> <code>--proc</code></dt>
 <dd> Prints out information like provided by the /proc/cpufreq interface in 2.4. and early 2.6. kernels.</dd>
-<dt><code>-m</code> <code>&#8211;human</code></dt>
+<dt><code>-m</code> <code>--human</code></dt>
 <dd> human-readable output for the -f, -w, -s and -y parameters.</dd>
-<dt><code>-n</code> <code>&#8211;no-rounding</code></dt>
+<dt><code>-n</code> <code>--no-rounding</code></dt>
 <dd> Output frequencies and latencies without rounding off values.</dd>
-<dt></dt></dl>
+</dl>
 <h2>REMARKS</h2>
 <dd>
 <p> By default only values of core zero are displayed. How to display settings of other cores is described in the <a href="/docs/linux/man/1-cpupower/">cpupower</a>(1) manpage in the &#8211;cpu option section. </p>

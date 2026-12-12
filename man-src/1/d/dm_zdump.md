@@ -5,6 +5,7 @@ name: "dm_zdump"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dm_zdump/"
+description: "dm_zdump - timezone dumper"
 ---
 
 dm_zdump - timezone dumper 

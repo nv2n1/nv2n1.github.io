@@ -13,14 +13,10 @@ description: "hashkit_clone – libhashkit Documentation"
 <p> #include &lt;libhashkit/hashkit.h&gt;</p>
 <dl>
 <dt><code>hashkit_st</code></dt>
-<dd>
-</dd><dt><i>hashkit_st</i> *hashkit_create(<i>hashkit_st</i><i>&nbsp;<wbr>*hash</i>)</dt>
-<dd>
-</dd><dt><i>hashkit_st</i> *hashkit_clone(<i>hashkit_st</i><i>&nbsp;<wbr>*destination</i>, const <i>hashkit_st</i><i>&nbsp;<wbr>*ptr</i>)</dt>
-<dd>
-</dd><dt><code>void hashkit_free(</code><i>hashkit_st</i><i>&nbsp;<wbr>*hash</i>)</dt>
-<dd>
-</dd><dt><code>bool hashkit_is_allocated(const </code><i>hashkit_st</i><i>&nbsp;<wbr>*hash</i>)</dt>
+<dt><i>hashkit_st</i> *hashkit_create(<i>hashkit_st</i><i>&nbsp;*hash</i>)</dt>
+<dt><i>hashkit_st</i> *hashkit_clone(<i>hashkit_st</i><i>&nbsp;*destination</i>, const <i>hashkit_st</i><i>&nbsp;*ptr</i>)</dt>
+<dt><code>void hashkit_free(</code><i>hashkit_st</i><i>&nbsp;*hash</i>)</dt>
+<dt><code>bool hashkit_is_allocated(const </code><i>hashkit_st</i><i>&nbsp;*hash</i>)</dt>
 <dd>
 <p> Compile and link with -lhashkit</dd></dl>
 <h2>DESCRIPTION</h2>

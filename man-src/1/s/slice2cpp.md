@@ -17,10 +17,10 @@ description: "slice2cpp – The Slice to C++ compiler."
  &quot;<a rel="nofollow" href="http://doc.zeroc.com/display/Ice/slice2cpp+Command-Line+Options">http://doc.zeroc.com/display/Ice/slice2cpp+Command-Line+Options</a>&quot;. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>
  Displays help message. </dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Displays the compiler version. </dd>
 <dt><code>-DNAME</code></dt>
 <dd>
@@ -37,42 +37,42 @@ description: "slice2cpp – The Slice to C++ compiler."
 <dt><code>-E</code></dt>
 <dd>
  Print the preprocessor output on stdout. </dd>
-<dt><code>&#8211;output-dir</code> <code>DIR</code></dt>
+<dt><code>--output-dir</code> <code>DIR</code></dt>
 <dd>
  Place the generated files into directory DIR. </dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd>
  Print debug information showing the operation of the Slice parser. </dd>
-<dt><code>&#8211;ice</code></dt>
+<dt><code>--ice</code></dt>
 <dd>
  Permit use of the normally reserved prefix Ice for identifiers. Use this option only when compiling the source code for the Ice run time. </dd>
-<dt><code>&#8211;underscore</code></dt>
+<dt><code>--underscore</code></dt>
 <dd>
  Permit use of underscores in Slice identifiers. </dd>
-<dt><code>&#8211;header-ext</code> <code>EXT</code></dt>
+<dt><code>--header-ext</code> <code>EXT</code></dt>
 <dd>
  Changes the file extension for the generated header files from the default h to EXT. </dd>
-<dt><code>&#8211;source-ext</code> <code>EXT</code></dt>
+<dt><code>--source-ext</code> <code>EXT</code></dt>
 <dd>
  Changes the file extension for the generated source files from the default cpp to EXT. </dd>
-<dt><code>&#8211;add-header</code> <code>HDR[,GUARD]</code></dt>
+<dt><code>--add-header</code> <code>HDR[,GUARD]</code></dt>
 <dd>
  This option adds an include directive for the specified header at the beginning of the generated source file (preceding any other include directives). If GUARD is specified, the include directive is protected by the specified guard. </dd>
-<dt><code>&#8211;include-dir</code> <code>DIR</code></dt>
+<dt><code>--include-dir</code> <code>DIR</code></dt>
 <dd>
  Modifies #include directives in source files to prepend the path name of each header file with the directory DIR. </dd>
-<dt><code>&#8211;impl</code></dt>
+<dt><code>--impl</code></dt>
 <dd>
  Generate sample implementation files. This option will not overwrite an existing file. </dd>
-<dt><code>&#8211;depend</code></dt>
+<dt><code>--depend</code></dt>
 <dd> Prints makefile dependency information to standard output. </dd>
-<dt><code>&#8211;dll-export</code> <code>SYMBOL</code></dt>
+<dt><code>--dll-export</code> <code>SYMBOL</code></dt>
 <dd>
  Use SYMBOL to control DLL exports or imports. This option allows you to selectively export or import global symbols in the generated code. </dd>
-<dt><code>&#8211;checksum</code></dt>
+<dt><code>--checksum</code></dt>
 <dd>
  Generate checksums for Slice definitions. </dd>
-<dt><code>&#8211;stream</code></dt>
+<dt><code>--stream</code></dt>
 <dd>
  Generate streaming helper functions for Slice types. </dd>
 </dl>

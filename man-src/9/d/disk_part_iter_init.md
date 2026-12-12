@@ -4,6 +4,7 @@ name: "disk_part_iter_init"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-disk_part_iter_init/"
+description: "disk_part_iter_init - initialize partition iterator"
 ---
 
 disk_part_iter_init - initialize partition iterator
@@ -15,7 +16,7 @@ disk_part_iter_init - initialize partition iterator
 <h2>Arguments</h2>
 
 <i>piter</i>
-<dl><dd></dd><dd>iterator to initialize</dd></dl>
+<dl><dd>iterator to initialize</dd></dl>
  
 
  <i>disk</i>

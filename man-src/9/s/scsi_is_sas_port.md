@@ -13,8 +13,7 @@ description: "scsi_is_sas_port – check if a struct device represents a SAS por
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device to check</dd></dl>
+<dd>device to check</dd></dl>
 <h2>Return</h2>
 <p><code>1</code> if the device represents a SAS Port, <code>0</code> else</p>
 <h2>Authors</h2>

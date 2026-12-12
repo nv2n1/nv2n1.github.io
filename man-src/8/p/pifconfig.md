@@ -4,6 +4,7 @@ name: "pifconfig"
 section: "8"
 letter: "p"
 url: "/docs/linux/man/8-pifconfig/"
+description: "pifconfig - display information about a network interface"
 ---
 
 pifconfig - display information about a network interface

@@ -25,40 +25,40 @@ description: "sane-genesys – SANE backend for GL646, GL841, GL843, GL847 and G
 <p>To give correct image quality, sheet fed scanners need to be calibrated using the calibration sheet sold with the scanner. To do calibration, you must insert this target in the feeder then start calibration either by passing the &#8211;calibrate option to scanimage or by clicking on the available &#8216;calibrate&#8217; button in the &#8216;advanced options&#8217; in a graphical frontend. The result of the calibration is stored in a file in the home directory of the user doing it. If you plug the scanner in another machine or use it with another account, calibration will have to be redone, unless you use the &#8211;calibration-file option. If no home directory is defined, <code>USERAPPPROFILE</code> will be used, then <code>TMPDIR</code> or <code>TMP.</code> If none of these directories exist, the backend will try to write in the current working directory. Flatbed scanners also make use of the calibration file as a cache to avoid calibration before each scan. Calibration file name is the name of the scanner model if only one scanner is detected. In the case of several identical model, the file name will be the name of the logical USB device name. The expiration time manages the time a calibration is valid in cache. A value of -1 means forever, 0 means no cache.</p>
 <h2>Extras Scan Options</h2>
 <dl>
-<dt><code>&#8211;lamp-off-time number</code></dt>
+<dt><code>--lamp-off-time number</code></dt>
 <dd>The lamp will be turned off after the given time (in minutes). A value of 0 means that the lamp won&#8217;t be turned off. </dd>
-<dt><code>&#8211;threshold percent</code></dt>
+<dt><code>--threshold percent</code></dt>
 <dd>0..100% (in steps of 1). Select minimum brightness to get a white point. Pixels with brightness below that value will be scanned as black. </dd>
-<dt><code>&#8211;brightness value</code></dt>
+<dt><code>--brightness value</code></dt>
 <dd>-100..100 (in steps of 1). Set the brightness enhancement. 0 for no enhancement, negative values to decrease brightness, and positive values to increase it. </dd>
-<dt><code>&#8211;contrast value</code></dt>
+<dt><code>--contrast value</code></dt>
 <dd>-100..100 (in steps of 1). Set the contrast enhancement. 0 for no enhancement, negative values to decrease contrast, and positive values to increase it. </dd>
-<dt><code>&#8211;disable-interpolation yes|no</code></dt>
+<dt><code>--disable-interpolation yes|no</code></dt>
 <dd>When using high resolutions where the horizontal resolution is smaller than vertical resolution, data is expanded by software to preserve picture geometry. This can be disabled by this option to get real scanned data. </dd>
-<dt><code>&#8211;disable-dynamic-lineart yes|no</code></dt>
+<dt><code>--disable-dynamic-lineart yes|no</code></dt>
 <dd>Disable use of a software adaptive algorithm to generate lineart and rely on hardware lineart. </dd>
-<dt><code>&#8211;color-filter None|Red|Green|Blue</code></dt>
+<dt><code>--color-filter None|Red|Green|Blue</code></dt>
 <dd>When using gray or lineart this option selects the used color. Using a color filter will give a monochrome scan. CIS based scanners can to true gray when no filter (None value) is selected. </dd>
-<dt><code>&#8211;lamp-off-scan</code></dt>
+<dt><code>--lamp-off-scan</code></dt>
 <dd>The lamp will be turned off during the scan. Calibration is still done with lamp on. </dd>
-<dt><code>&#8211;clear-calibration</code></dt>
+<dt><code>--clear-calibration</code></dt>
 <dd>Clear calibration cache data, triggering a new calibration for the device when the next scan will happen. </dd>
-<dt><code>&#8211;calibration-file</code></dt>
+<dt><code>--calibration-file</code></dt>
 <dd>Specify the calibration file name to use. At least the directory containing the file must exist, since it won&#8217;t be created. This option is disabled if the backend is run as root. It maybe used in case of sheet-fed scanners to share a calibration file for several users. </dd>
-<dt><code>&#8211;expiration-time</code></dt>
+<dt><code>--expiration-time</code></dt>
 <dd>Specify the time (in minutes) a cached calibration is considered valid. If older than the given value, a new calibration is done. A value of -1 means no expiration and cached value are kept forever unless cleared by userwith the calibration clear option. A value of 0 means cache is disabled. </dd>
 </dl>
 <p> Additionally, several &#8216;software&#8217; options are exposed by the backend. These are reimplementations of features provided natively by larger scanners, but running on the host computer. This enables smaller machines to have similar capabilities. Please note that these features are somewhat simplistic, and may not perform as well as the native implementations. Note also that these features all require that the driver cache the entire image in memory. This will almost certainly result in a reduction of scanning speed. </p>
 <dl>
-<dt><code>&#8211;swcrop</code></dt>
+<dt><code>--swcrop</code></dt>
 <dd>Requests the driver to detect the extremities of the paper within the larger image, and crop the empty edges. </dd>
-<dt><code>&#8211;swdeskew</code></dt>
+<dt><code>--swdeskew</code></dt>
 <dd>Requests the driver to detect the rotation of the paper within the larger image, and counter the rotation. </dd>
-<dt><code>&#8211;swdespeck &#8211;despeck X</code></dt>
+<dt><code>--swdespeck --despeck X</code></dt>
 <dd>Requests the driver to find and remove dots of X diameter or smaller from the image, and fill the space with the average surrounding color. </dd>
-<dt><code>&#8211;swskip 0..100% (in steps of 1) [0]</code></dt>
+<dt><code>--swskip 0..100% (in steps of 1) [0]</code></dt>
 <dd>Request driver to discard pages with low numbers of dark pixels. </dd>
-<dt><code>&#8211;swderotate[=(yes|no)] [no]</code></dt>
+<dt><code>--swderotate[=(yes|no)] [no]</code></dt>
 <dd>Request driver to detect and correct 90 degree image rotation. </dd>
 </dl>
 <h2>System Issues</h2>
@@ -97,11 +97,9 @@ description: "sane-genesys – SANE backend for GL646, GL841, GL843, GL847 and G
 <dt>cncsolutions</dt>
 <dd>(<i><a rel="nofollow" href="http://www.cncsolutions.com.br">http://www.cncsolutions.com.br</a></i>) sponsored and supported the work on the Panasonic KV-SS080. </dd>
 <dt>Brian Paavo from Benthic Science Limited for donating a Canoscan LiDE 700F.</dt>
-<dd>
-</dd><dt>Dany Qumsiyeh for donating a Canoscan LiDE 210 and a LiDE 220.</dt>
-<dd>
-</dd><dt>Luc Verhaegen for donating a Canoscan LiDE 120.</dt>
-<dd></dd></dl>
+<dt>Dany Qumsiyeh for donating a Canoscan LiDE 210 and a LiDE 220.</dt>
+<dt>Luc Verhaegen for donating a Canoscan LiDE 120.</dt>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/7-sane/">sane</a></code>(7), <code><a href="/docs/linux/man/5-sane-usb/">sane-usb</a></code>(5) </p>
 <h2>Author</h2>
@@ -114,6 +112,6 @@ description: "sane-genesys – SANE backend for GL646, GL841, GL843, GL847 and G
  Alexey Osipov &lt;<i>simba [at] lerlan.ru</i>&gt; for HP2400 final support</p>
 <h2>Limitations</h2>
 <p>Powersaving isn&#8217;t implemented for gl646 based scanner. Dynamic (emulated from gray data and with dithering) isn&#8217;t enabled for gl646 scanners. Hardware lineart is limited up to 600 dpi for gl847 based scanners, due to the way image sensors are built. </p>
-<p> This backend will be much slower if not using libusb-1.0. So be sure that sane-backends is built with the <code>&#8211;enable-libusb_1_0 option.</code></p>
+<p> This backend will be much slower if not using libusb-1.0. So be sure that sane-backends is built with the <code>--enable-libusb_1_0 option.</code></p>
 <h2>Bugs</h2>
 <p>For the LiDE 200, the scanned data at 4800 dpi is obtained &quot;as is&quot; from sensor. It seems the windows driver does some digital processing to improve it, which is not implemented in the backend. </p>

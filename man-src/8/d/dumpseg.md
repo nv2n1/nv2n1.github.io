@@ -28,8 +28,7 @@ description: "dumpseg – print segment information of NILFS2"
 <dt><code>finfo</code></dt>
 <dd>File information summary. This information starts with the following fields:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ino</code></dt>
 <dd>Inode number of the file.</dd>
 <dt><code>cno</code></dt>
@@ -41,8 +40,7 @@ description: "dumpseg – print segment information of NILFS2"
 </dl>
 <dd>Then, for each update block in the file, the following information will follow these headings.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>vblocknr</code></dt>
 <dd>Virtual block number. Not printed for data blocks of the Disk Address Translation file (DAT file).</dd>
 <dt><code>blkoff</code></dt>

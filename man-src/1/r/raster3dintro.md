@@ -4,6 +4,7 @@ name: "raster3dintro"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-raster3dintro/"
+description: "raster3dintro(1) Linux manual page"
 ---
 
 <h2>3D Raster data (voxel) in GRASS GIS</h2>

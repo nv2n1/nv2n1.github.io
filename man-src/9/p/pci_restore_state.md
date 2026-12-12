@@ -4,6 +4,7 @@ name: "pci_restore_state"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_restore_state/"
+description: "pci_restore_state - Restore the saved state of a PCI device"
 ---
 
 pci_restore_state - Restore the saved state of a PCI device
@@ -19,5 +20,3 @@ pci_restore_state - Restore the saved state of a PCI device
 
 <h2>Copyright</h2>
 
-<dd>
-</dd>

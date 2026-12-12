@@ -13,8 +13,7 @@ description: "unregister_adapter_interrupt – unregister adapter interrupt hand
 <h2>Arguments</h2>
 <p><i>airq</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to adapter interrupt descriptor</dd></dl>
+<dd>pointer to adapter interrupt descriptor</dd></dl>
 <h2>Author</h2>
 <p><code>Cornelia Huck</code> &lt;cornelia.huck [at] de.ibm.com&gt;</p>
 <dl>

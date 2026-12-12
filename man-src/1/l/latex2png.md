@@ -21,16 +21,14 @@ description: "latex2png – manual page for latex2png 1.1"
 <dd>is the number of dots per inch to use in the created image (default 144 dpi)</dd>
 <dt> <code>-g</code> produce gray images</dt>
 <dt><code>-h</code> help</dt>
-<dd>
-</dd><dt><code>-H</code> home_dir</dt>
+<dt><code>-H</code> home_dir</dt>
 <dd> <i>home_dir </i></dd>
 <dd>is a directory to be included in search path (default is directory that contains the LaTeX file). This is used to create PNG images in another directory (e.g., /tmp) and still allow LaTeX to find files that it needs to include.</dd>
 <dt><code>-k</code> keep intermediate files (for debugging)</dt>
-<dd>
-</dd><dt><code>-m</code> produce monochrome (black and white) image</dt>
+<dt><code>-m</code> produce monochrome (black and white) image</dt>
 <dd> (default)</dd>
 <dt><code>-v</code> version</dt>
-<dd></dd></dl>
+</dl>
 <h3>EXAMPLES:</h3>
 <dl>
 <dt>latex2png <code>-d</code> 144 /tmp/file</dt>

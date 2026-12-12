@@ -4,6 +4,7 @@ name: "ncl_tdgetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdgetr/"
+description: "TDGETR - Retrieves the real value of a Tdpack parameter."
 ---
 
 TDGETR - Retrieves the real value of a Tdpack parameter.

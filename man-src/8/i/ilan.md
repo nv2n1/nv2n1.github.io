@@ -10,12 +10,12 @@ description: "ipmiutil_lan – show and configure IPMI LAN parameters, users, an
 <p>ipmiutil_lan &#8211; show and configure IPMI LAN parameters, users, and set up a PEF rule to send BMC LAN Alerts for OS Critical Stop log events</p>
 <h2>Synopsis</h2>
 <p><code>ipmiutil lan [-abcdefghijklmnopq#rstuvwxyzBDQK -i eth1 ]</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-I ipadr -M macadr -S subnet -B baud_sol&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-G gwyip -H gwymac -L lan_channel_num&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-A alertip -X alertmac -C community&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-u user_to_set -p password_to_set&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-N nodename&nbsp;<wbr>&nbsp;<wbr>-U username -Fimb&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-P/-R rmt_node_pswd -EFJTVY&nbsp;<wbr>] </p>
+&nbsp;&nbsp;&nbsp;[-I ipadr -M macadr -S subnet -B baud_sol&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[-G gwyip -H gwymac -L lan_channel_num&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[-A alertip -X alertmac -C community&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[-u user_to_set -p password_to_set&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[-N nodename&nbsp;&nbsp;-U username -Fimb&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[-P/-R rmt_node_pswd -EFJTVY&nbsp;] </p>
 <h2>Description</h2>
 <p><i>ipmiutil lan</i> shows or sets all of the IPMI LAN Parameters and users to enable remote LAN sessions or BMC LAN Alerts. The IP address and MAC address of the local system, the default gateway, and the alert destination can be defaulted to those specified in Linux, or can be overridden by specific parameters. It also creates a new Platform Event Filter table rule for an OS Critical Stop (0x20) SEL firmware log event, so that it will be enabled to send a BMC LAN Alert. This utility will skip the PEF records if the system does not support IPMI 1.5 or greater. This utility can use either the /dev/ipmi0 driver from OpenIPMI, the /dev/imb driver from Intel, the /dev/ipmikcs driver from valinux, direct user-space IOs, or the IPMI LAN interface if -N. </p>
 <h2>Options</h2>
@@ -41,7 +41,7 @@ description: "ipmiutil_lan – show and configure IPMI LAN parameters, users, an
 <dd>By default, the eth0 interface is used to find IP and MAC addresses. Sometimes, however, the first ethernet port on the baseboard may be represented by Linux as eth1 or eth2 instead. If so, use this option to indicate the correct ethernet interface to use. By default, ipmiutil lan will scan up to 32 eth interfaces for the onboard one that BMC LAN uses.</dd>
 <dt>-j</dt>
 <dd>This sets a custom PEF rule as the last PEF entry. The input is a series of 10 hex bytes, forming the PEF entry. For example, this sample PEF entry would perform a power down action if the Baseboard Temp reached its threshold.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;ipmiutil lan -e -j020110ffff013001950a&quot;</dd>
+&nbsp;&nbsp;&quot;ipmiutil lan -e -j020110ffff013001950a&quot;</dd>
 <dt>-k</dt>
 <dd>This causes ipmiutil lan to also insert two rules to send alerts for transition-to-OK events, including Power Redundancy OK and Temperature OK.</dd>
 <dt>-l</dt>

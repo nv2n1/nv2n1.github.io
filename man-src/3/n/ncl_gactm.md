@@ -4,6 +4,7 @@ name: "ncl_gactm"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gactm/"
+description: "GACTM (Accumulate transformation matrix) - Constructs a GKS segment transformation matrix by starting with an existing matrix and composing it with a shift..."
 ---
 
 GACTM (Accumulate transformation matrix) - Constructs a GKS segment transformation matrix by starting with an existing matrix and composing it with a shift vector, a rotation angle, and X and Y scale factors to create a new transformation matrix. The rotation and scaling are done with respect to a user-defined fixed point.

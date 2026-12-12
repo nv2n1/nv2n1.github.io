@@ -24,37 +24,25 @@ description: "term – format of compiled term file."
 <p>The format has been chosen so that it will be the same on all hardware. An 8 or more bit byte is assumed, but no assumptions about byte ordering or sign extension are made. </p>
 <p> The compiled file is created with the <code>tic</code> program, and read by the routine <code>setupterm</code>(3X). The file is divided into six parts:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>a) <i>header</i>,</dt>
-<dd>
-</dd><dt>b) <i>terminal names</i>,</dt>
-<dd>
-</dd><dt>c) <i>boolean flags</i>,</dt>
-<dd>
-</dd><dt>d) <i>numbers</i>,</dt>
-<dd>
-</dd><dt>e) <i>strings</i>, and</dt>
-<dd>
-</dd><dt>f) <i>string table</i>.</dt>
-<dd></dd></dl>
+<dt>b) <i>terminal names</i>,</dt>
+<dt>c) <i>boolean flags</i>,</dt>
+<dt>d) <i>numbers</i>,</dt>
+<dt>e) <i>strings</i>, and</dt>
+<dt>f) <i>string table</i>.</dt>
+</dl>
 </dl>
 <p> The <i>header</i> section begins the file. This section contains six short integers in the format described below. These integers are</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>(1) the <i>magic number</i> (octal 0432);</dt>
-<dd>
-</dd><dt>(2) the size, in bytes, of the <i>terminal names</i> section;</dt>
-<dd>
-</dd><dt>(3) the number of bytes in the <i>boolean flags</i> section;</dt>
-<dd>
-</dd><dt>(4) the number of short integers in the <i>numbers</i> section;</dt>
-<dd>
-</dd><dt>(5) the number of offsets (short integers) in the <i>strings</i> section;</dt>
-<dd>
-</dd><dt>(6) the size, in bytes, of the <i>string table</i>.</dt>
-<dd></dd></dl>
+<dt>(2) the size, in bytes, of the <i>terminal names</i> section;</dt>
+<dt>(3) the number of bytes in the <i>boolean flags</i> section;</dt>
+<dt>(4) the number of short integers in the <i>numbers</i> section;</dt>
+<dt>(5) the number of offsets (short integers) in the <i>strings</i> section;</dt>
+<dt>(6) the size, in bytes, of the <i>string table</i>.</dt>
+</dl>
 </dl>
 <p> The capabilities in the <i>boolean flags</i>, <i>numbers</i>, and <i>strings</i> sections are in the same order as the file &lt;term.h&gt;. </p>
 <p> Short integers are signed, in the range -32768 to 32767. They are stored as two 8-bit bytes. The first byte contains the least significant 8 bits of the value, and the second byte contains the most significant 8 bits. (Thus, the value represented is 256*second+first.) This format corresponds to the hardware of the VAX and PDP-11 (that is, little-endian machines). Machines where this does not correspond to the hardware must read the integers as two bytes and compute the little-endian value. </p>
@@ -78,7 +66,7 @@ description: "term – format of compiled term file."
 <p> The <code>ncurses</code> libraries and applications support extended terminfo binary format, allowing users to define capabilities which are loaded at runtime. This extension is made possible by using the fact that the other implementations stop reading the terminfo data when they have reached the end of the size given in the header. <code>ncurses</code> checks the size, and if it exceeds that due to the predefined data, continues to parse according to its own scheme. </p>
 <p> First, it reads the extended header (5 short integers): </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>(1)</dt>
 <dd> <p> count of extended boolean capabilities </p>
@@ -162,7 +150,7 @@ and a hexadecimal dump of the compiled terminal description:
 &nbsp;.IP&nbsp;&bull;&nbsp;4 the name field cannot exceed 128 bytes. </p>
 <p> Compiled entries are limited to 32768 bytes because offsets into the <i>strings table</i> use two-byte integers. The legacy format could have supported 32768-byte entries, but was limited a virtual memory page&#8217;s 4096 bytes.  </p>
 <h2>FILES</h2>
-<p> /etc/terminfo/*/*<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code>compiled terminal capability database<br/>
+<p> /etc/terminfo/*/*<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>compiled terminal capability database<br/>
   </p>
 <h2>SEE ALSO</h2>
 <p> <code>ncurses</code>(3NCURSES), <code><a href="/docs/linux/man/5-terminfo/">terminfo</a></code>(5).  </p>

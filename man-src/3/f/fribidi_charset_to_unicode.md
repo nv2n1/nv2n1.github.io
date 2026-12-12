@@ -5,6 +5,7 @@ name: "fribidi_charset_to_unicode"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fribidi_charset_to_unicode/"
+description: "fribidi_charset_to_unicode - convert string to Unicode"
 ---
 
 fribidi_charset_to_unicode - convert string to Unicode 
@@ -15,13 +16,13 @@ fribidi_charset_to_unicode - convert string to Unicode
 
  extern FriBidiStrIndex fribidi_charset_to_unicode 
  ( 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>FriBidiCharSet char_set,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>FriBidiCharSet char_set,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>const char *s,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>const char *s,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>FriBidiStrIndex len,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>FriBidiStrIndex len,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>FriBidiChar *us
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>FriBidiChar *us
  
  ); </b>
 

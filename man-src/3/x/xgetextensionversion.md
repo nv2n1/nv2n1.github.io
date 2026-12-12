@@ -4,6 +4,7 @@ name: "xgetextensionversion"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xgetextensionversion/"
+description: "XGetExtensionVersion - query the version of the input extension."
 ---
 
 XGetExtensionVersion - query the version of the input extension. 

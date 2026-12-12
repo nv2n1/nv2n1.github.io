@@ -25,7 +25,7 @@ description: "slarfx.f –"
  where tau is a real scalar and v is a real vector.
  If tau = 0, then H is taken to be the unit matrix
  This version uses inline code if H has order &lt; 11.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>SIDE</i> </dd>
@@ -58,7 +58,7 @@ description: "slarfx.f –"
  (N) if SIDE = 'L'
  or (M) if SIDE = 'R'
  WORK is not referenced if H has order &lt; 11.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

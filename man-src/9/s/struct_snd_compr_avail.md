@@ -4,6 +4,7 @@ name: "struct_snd_compr_avail"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_snd_compr_avail/"
+description: "struct_snd_compr_avail - avail descriptor"
 ---
 
 struct_snd_compr_avail - avail descriptor

@@ -4,6 +4,7 @@ name: "ncl_velvct"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_velvct/"
+description: "VELVCT - Plots a vector field, given two 2-dimensional vector component arrays, U and V. You may control certain characteristics of the plot by adjusting..."
 ---
 
 VELVCT - Plots a vector field, given two 2-dimensional vector component arrays, U and V. You may control certain characteristics of the plot by adjusting the values given to the input arguments. Other less frequently changed characteristics may be affected by modifying VELDAT, the BLOCK DATA routine that initializes members of the common blocks VEC1 and VEC2. In addition, depending on the value given to the compatibility parameter, CPM, you may set other options by calling VVSETC, VVSETI, or VVSETR to modify internal parameters.
@@ -22,9 +23,9 @@ VELVCT is obsolete, and is supported only to provide compatibility with old NCAR
 
  void c_velvct(float *u, int lu, float *v, int lv, int m, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int n, float flo, float hi, int nset, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int n, float flo, float hi, int nset, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int length, int ispv, float&nbsp;<wbr>*spv)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int length, int ispv, float&nbsp;*spv)
 
 <h2>Description</h2>
 
@@ -82,7 +83,7 @@ Beginning with version 3.2 of NCAR Graphics, the VELVCT entry point has been rec
  However, even in this case, it is possible to use the parameter setting routines to control the behavior of features that have no counterpart in the older version of VELVCT, as long as the feature is accessible without calling the new interface. For instance, you could control the vector linewidth by setting the LWD parameter, although you could not draw vectors masked to an area map because doing so requires direct invocation of VVECTR 
 
  The following two tables show how the VELVCT input arguments and VEC1/VEC2 common block members map into internal parameters currently supported by Vectors. (Consult the vectors_params man page for descriptions of the internal parameters.)
-<dl><dd></dd><dl><dt>Input Argument
+<dl><dl><dt>Input Argument
 </dt><dd>Internal Parameter
 </dd><dt>FLO
 </dt><dd>VLC (VLC is set to -FLO if FLO is positive, 0.0 otherwise)
@@ -97,7 +98,7 @@ Beginning with version 3.2 of NCAR Graphics, the VELVCT entry point has been rec
 </dd><dt>SPV(1)
 </dt><dd>USV
 </dd><dt>SPV(2)
-</dt><dd>VSV</dd></dl></dl><dl><dd></dd><dl><dt>Common Block Member
+</dt><dd>VSV</dd></dl></dl><dl><dl><dt>Common Block Member
 </dt><dd>Internal Parameter
 </dd><dt>EXT
 </dt><dd>VPS

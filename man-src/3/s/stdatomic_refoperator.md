@@ -4,6 +4,7 @@ name: "stdatomic_refoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomic_refoperator/"
+description: "std::atomic_ref<T>::operator= - std::atomic_ref<T>::operator="
 ---
 
 std::atomic_ref&lt;T&gt;::operator= - std::atomic_ref&lt;T&gt;::operator=
@@ -32,5 +33,5 @@ Unlike most assignment operators, the assignment operator for atomic_ref does no
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs an atomic_ref object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs an atomic_ref object 
 constructor <i>(public member function)</i> 

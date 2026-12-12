@@ -25,8 +25,7 @@ description: "mhlist – list information about MIME messages"
 <p> A content specification consists of a content type and a subtype. The initial list of &#8220;standard&#8221; content types and subtypes can be found in RFC 2046. </p>
 <p> A list of commonly used contents is briefly reproduced here: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Type Subtypes-- -- -- -- -- --text plain, enriched multipart mixed, alternative, digest, parallel message rfc822, partial, external - body application octet - stream, postscript image jpeg, gif, png audio basic video mpeg
 </code></pre>

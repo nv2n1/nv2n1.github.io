@@ -18,8 +18,7 @@ description: "dlaneg.f –"
 <p> <code>DLANEG</code> computes the Sturm count. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DLANEG computes the Sturm count, the number of negative pivots
  encountered while factoring tridiagonal T - sigma I = L D L^T.
@@ -37,11 +36,10 @@ description: "dlaneg.f –"
    Scientific Computing, v28, n5, 2006.  DOI 10.1137/050641624
    (Tech report version in LAWN 172 with the same title.)
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
           The order of the matrix.
@@ -74,25 +72,22 @@ description: "dlaneg.f –"
           The twist index for the twisted factorization that is used
           for the negcount.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Osni Marques, LBNL/NERSC, USA </dd>
-<p>&nbsp;<wbr>Christof Voemel, University of California, Berkeley, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Jason Riedy, University of California, Berkeley, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr></dl>
+<dd> Osni Marques, LBNL/NERSC, USA </dd>
+<p>&nbsp;Christof Voemel, University of California, Berkeley, USA&nbsp; </p>
+<p>&nbsp;Jason Riedy, University of California, Berkeley, USA&nbsp; </p>
+<p>&nbsp;</dl>
 <p> Definition at line 119 of file dlaneg.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

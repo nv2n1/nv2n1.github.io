@@ -4,6 +4,7 @@ name: "ncl_ngreop"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ngreop/"
+description: "NGREOP - reopen an existing NCAR Graphics metafile for appending."
 ---
 
 NGREOP - reopen an existing NCAR Graphics metafile for appending.
@@ -12,7 +13,7 @@ NGREOP - reopen an existing NCAR Graphics metafile for appending.
 
 CALL NGREOP(WKID, CONID, ITYPE, FNAME, IOPT, IAT, RAT, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>NCOLRS, NSTART, CTAB)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NCOLRS, NSTART, CTAB)
 
 <h2>C-Binding Synopsis</h2>
 
@@ -21,9 +22,9 @@ CALL NGREOP(WKID, CONID, ITYPE, FNAME, IOPT, IAT, RAT,
 
  void c_ngsrat(int wkid, int conid, int itype, char *fname, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int iopt, int&nbsp;<wbr>*iat, float&nbsp;<wbr>*rat, int ncolrs,&nbsp;<wbr> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int iopt, int&nbsp;*iat, float&nbsp;*rat, int ncolrs,&nbsp; 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int nstart, Gcolr_rep&nbsp;<wbr>*ctab)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int nstart, Gcolr_rep&nbsp;*ctab)
 
 <h2>Description</h2>
 

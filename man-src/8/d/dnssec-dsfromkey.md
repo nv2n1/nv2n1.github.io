@@ -10,8 +10,8 @@ description: "dnssec-dsfromkey – DNSSEC DS RR generation tool"
 <p>dnssec-dsfromkey &#8211; DNSSEC DS RR generation tool</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>dnssec-dsfromkey</code> [<code>-v&nbsp;<wbr></code><i>level</i>] [<code>-1</code>] [<code>-2</code>] [<code>-a&nbsp;<wbr></code><i>alg</i>] [<code>-l&nbsp;<wbr></code><i>domain</i>] [<code>-T&nbsp;<wbr></code><i>TTL</i>] {keyfile}</dt>
-<dt> <code>dnssec-dsfromkey</code> {-s} [<code>-1</code>] [<code>-2</code>] [<code>-a&nbsp;<wbr></code><i>alg</i>] [<code>-K&nbsp;<wbr></code><i>directory</i>] [<code>-l&nbsp;<wbr></code><i>domain</i>] [<code>-s</code>] [<code>-c&nbsp;<wbr></code><i>class</i>] [<code>-T&nbsp;<wbr></code><i>TTL</i>] [<code>-f&nbsp;<wbr></code><i>file</i>] [<code>-A</code>] [<code>-v&nbsp;<wbr></code><i>level</i>] {dnsname}</dt></dl>
+<dt> <code>dnssec-dsfromkey</code> [<code>-v&nbsp;</code><i>level</i>] [<code>-1</code>] [<code>-2</code>] [<code>-a&nbsp;</code><i>alg</i>] [<code>-l&nbsp;</code><i>domain</i>] [<code>-T&nbsp;</code><i>TTL</i>] {keyfile}</dt>
+<dt> <code>dnssec-dsfromkey</code> {-s} [<code>-1</code>] [<code>-2</code>] [<code>-a&nbsp;</code><i>alg</i>] [<code>-K&nbsp;</code><i>directory</i>] [<code>-l&nbsp;</code><i>domain</i>] [<code>-s</code>] [<code>-c&nbsp;</code><i>class</i>] [<code>-T&nbsp;</code><i>TTL</i>] [<code>-f&nbsp;</code><i>file</i>] [<code>-A</code>] [<code>-v&nbsp;</code><i>level</i>] {dnsname}</dt></dl>
 <h2>Description</h2>
 <p><code>dnssec-dsfromkey</code></p>
 <dd>outputs the Delegation Signer (DS) resource record (RR), as defined in RFC 3658 and RFC 4509, for the given key(s).</dd>
@@ -35,7 +35,7 @@ description: "dnssec-dsfromkey – DNSSEC DS RR generation tool"
 <dl>
 <dd>Zone file mode: in place of the keyfile name, the argument is the DNS domain name of a zone master file, which can be read from <code>file</code>. If the zone name is the same as <code>file</code>, then it may be omitted. </dd>
 <p> If <code>file</code> is set to &quot;-&quot;, then the zone data is read from the standard input. This makes it possible to use the output of the <code>dig</code> command as input, as in: </p>
-<p> <code>dig dnskey example.com | dnssec-dsfromkey -f &#8211; example.com</code></dl>
+<p> <code>dig dnskey example.com | dnssec-dsfromkey -f -- example.com</code></dl>
 <p> -A</p>
 <dl>
 <dd>Include ZSK&#8217;s when generating DS records. Without this option, only keys which have the KSK flag set will be converted to DS records and printed. Useful only in zone file mode.</dd></dl>

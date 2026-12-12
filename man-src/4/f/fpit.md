@@ -13,7 +13,7 @@ description: "fpit – Fujitsu Stylistic input driver"
 <code> Identifier N'34'</code><i>idevname</i><code>N'34'</code>
 <code> Driver N'34'fpitN'34'</code>
 <code> Option N'34'DeviceN'34' N'34'</code><i>devpath</i><code>N'34'</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>fpit </code> is an Xorg input driver for Fujitsu Stylistic Tablet PCs. </p>
@@ -24,32 +24,27 @@ description: "fpit – Fujitsu Stylistic input driver"
 <p> For example, add the following to your startup scripts for Stylistic xx00 devices: </p>
 <dl>
 <dt><code>setserial /dev/ttyS3 autoconfig</code></dt>
-<dd>
-</dd><dt><code>setserial /dev/ttyS3 IRQ 15 baud_base 115200 port 0xfce8</code></dt>
-<dd></dd></dl>
+<dt><code>setserial /dev/ttyS3 IRQ 15 baud_base 115200 port 0xfce8</code></dt>
+</dl>
 <p> This driver now supports Stylistic 3400 (and possibly other passive-pen systems) with a special <i>&quot;Passive&quot;</i> paramter. Try this serial configuration for the 3400: </p>
 <dl>
 <dt><code>setserial /dev/ttyS3 autoconfig</code></dt>
-<dd>
-</dd><dt><code>setserial /dev/ttyS3 uart 16450 irq 5 port 0xfd68</code></dt>
-<dd></dd></dl>
+<dt><code>setserial /dev/ttyS3 uart 16450 irq 5 port 0xfd68</code></dt>
+</dl>
 <h2>Configuration Details</h2>
 <p>Please refer to xorg.conf(5x) for general configuration details and for options that can be used with all input drivers. This section only covers configuration details specific to this driver. </p>
 <p> The device supports the following options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Option </code><i>MaximumXPosition</i> <i>number</i></dt>
 <dd>Sets the maximum X position, use this to calibrate your touchscreen&#8217;s right hand edge.</dd>
 <dt><code>Option </code><i>MinimumXPosition</i> <i>number</i></dt>
 <dd>Sets the minimum X position, use this to calibrate your touchscreen&#8217;s left hand edge.</dd>
 <dt><code>Option </code><i>MaximumYPosition</i> <i>number</i></dt>
-<dd>
-</dd><dt><code>Option </code><i>MinimumYPosition</i> <i>number</i></dt>
+<dt><code>Option </code><i>MinimumYPosition</i> <i>number</i></dt>
 <dd>Same as for X axis, but for Y axis.</dd>
 <dt><code>Option </code><i>InvertX</i></dt>
-<dd>
-</dd><dt><code>Option </code><i>InvertY</i></dt>
+<dt><code>Option </code><i>InvertY</i></dt>
 <dd>Invert the specified axis.</dd>
 <dt><code>Option </code><i>SwapXY</i></dt>
 <dd>Swap the X and Y axis (after inversions).</dd>

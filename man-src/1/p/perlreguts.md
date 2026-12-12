@@ -51,8 +51,7 @@ description: "perlreguts – Description of the Perl regular expression engine."
 <p> Other larger <tt>&quot;regnode&quot;</tt>-like structures are defined in <i>regcomp.h</i>. They are almost like subclasses in that they have the same fields as <tt>&quot;regnode&quot;</tt>, with possibly additional fields following in the structure, and in some cases the specific meaning (and name) of some of base fields are overridden. The following is a more complete description.</p>
 <dl>
 <dt>&quot;regnode_1&quot;</dt>
-<dd>
-</dd><dt>&quot;regnode_2&quot;</dt>
+<dt>&quot;regnode_2&quot;</dt>
 <dd> <tt>&quot;regnode_1&quot;</tt> structures have the same header, followed by a single four-byte argument; <tt>&quot;regnode_2&quot;</tt> structures contain two two-byte arguments instead: </dd>
 <pre>
     regnode_1                U32 arg1;
@@ -89,26 +88,21 @@ U32 classflags;
 <p> Broadly speaking, performing a match of a string against a pattern involves the following steps:</p>
 <dl>
 <dt>A. Compilation</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>1. Parsing for size</dt>
-<dd>
-</dd><dt>2. Parsing for construction</dt>
-<dd>
-</dd><dt>3. Peep-hole optimisation and analysis</dt>
-<dd></dd></dl>
+<dt>2. Parsing for construction</dt>
+<dt>3. Peep-hole optimisation and analysis</dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt>B. Execution</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>4. Start position and no-match optimisations</dt>
-<dd>
-</dd><dt>5. Program execution</dt>
-<dd></dd></dl>
+<dt>5. Program execution</dt>
+</dl>
 </dl>
 <dl>
 </dl>

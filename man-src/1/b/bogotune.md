@@ -11,7 +11,7 @@ description: "bogotune – find optimum parameter settings for bogofilter"
 <p> bogotune &#8211; find optimum parameter settings for bogofilter </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>bogotune</code> [-v] [-c&nbsp;<wbr><i>config</i>] [-C] [-d&nbsp;<wbr><i>dir</i>] [-D] [-r&nbsp;<wbr><i>value</i>] [-T&nbsp;<wbr><i>value</i>] -n&nbsp;<wbr><i>okfile</i>&nbsp;<wbr>[[-n]&nbsp;<wbr><i>okfile</i>&nbsp;<wbr>[&#8230;]] -s&nbsp;<wbr><i>spamfile</i>&nbsp;<wbr>[[-s]&nbsp;<wbr><i>spamfile</i>&nbsp;<wbr>[&#8230;]] [-M&nbsp;<wbr><i>file</i>]</dt>
+<dt> <code>bogotune</code> [-v] [-c&nbsp;<i>config</i>] [-C] [-d&nbsp;<i>dir</i>] [-D] [-r&nbsp;<i>value</i>] [-T&nbsp;<i>value</i>] -n&nbsp;<i>okfile</i>&nbsp;[[-n]&nbsp;<i>okfile</i>&nbsp;[&#8230;]] -s&nbsp;<i>spamfile</i>&nbsp;[[-s]&nbsp;<i>spamfile</i>&nbsp;[&#8230;]] [-M&nbsp;<i>file</i>]</dt>
 <dt> <code>bogotune</code> [-h]</dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>Bogotune tries to find optimum parameter settings for bogofilter. It needs at least one set each of spam and non-spam messages. The production wordlist is normally used, but it can be directed to read a different wordlist, or to build its own from half the supplied messages. </dd>
@@ -43,6 +43,5 @@ description: "bogotune – find optimum parameter settings for bogofilter"
 <dt> 1.</dt>
 <dd> the bogofilter project page</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://bogofilter.sourceforge.net/">http://bogofilter.sourceforge.net/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://bogofilter.sourceforge.net/">http://bogofilter.sourceforge.net/</a></dd></dl>
 </dl>

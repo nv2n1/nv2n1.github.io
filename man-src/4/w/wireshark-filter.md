@@ -9,8 +9,8 @@ description: "wireshark-filter – Wireshark filter syntax and reference"
 
 <p>wireshark-filter &#8211; Wireshark filter syntax and reference</p>
 <h2>Synopsis</h2>
-<p><code>wireshark</code> [other options] [&nbsp;<wbr><code>-R</code>&nbsp;<wbr>&#8220;filter expression&#8221;&nbsp;<wbr>] </p>
-<p> <code>tshark</code> [other options] [&nbsp;<wbr><code>-R</code>&nbsp;<wbr>&#8220;filter expression&#8221;&nbsp;<wbr>]</p>
+<p><code>wireshark</code> [other options] [&nbsp;<code>-R</code>&nbsp;&#8220;filter expression&#8221;&nbsp;] </p>
+<p> <code>tshark</code> [other options] [&nbsp;<code>-R</code>&nbsp;&#8220;filter expression&#8221;&nbsp;]</p>
 <h2>Description</h2>
 <p><code>Wireshark</code> and <code>TShark</code> share a powerful filter engine that helps remove the noise from a packet trace and lets you see only the packets that interest you. If a packet meets the requirements expressed in your filter, then it is displayed in the list of packets. Display filters let you compare the fields within a protocol against a specific value, compare fields against fields, and check the existence of specified fields or protocols. </p>
 <p> Filters are also used by other features such as statistics generation and packet list colorization (the latter is only available to <code>Wireshark</code>). This manual page describes their syntax. A comprehensive reference of filter fields can be found within Wireshark and in the display filter reference at &lt;<a rel="nofollow" href="http://www.wireshark.org/docs/dfref/">http://www.wireshark.org/docs/dfref/</a>&gt;.</p>

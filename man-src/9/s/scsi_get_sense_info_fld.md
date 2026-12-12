@@ -13,8 +13,7 @@ description: "scsi_get_sense_info_fld – get information field from sense data 
 <h2>Arguments</h2>
 <p><i>sense_buffer</i></p>
 <dl>
-<dd>
-</dd><dd>byte array of sense data</dd></dl>
+<dd>byte array of sense data</dd></dl>
 <p> <i>sb_len</i></p>
 <dl>
 <dd>number of valid bytes in sense_buffer</dd></dl>

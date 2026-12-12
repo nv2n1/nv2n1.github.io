@@ -19,8 +19,7 @@ description: "git-count – Show commit count"
 <h2>EXAMPLES</h2>
 <p> Output commit total:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git count
 total 1844
@@ -28,8 +27,7 @@ total 1844
 </dd></dl>
 <p> Output verbose commit count details:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git count --all
   visionmedia (1285)

@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemrecursive_directory_iteratordepth"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemrecursive_directory_iteratordepth/"
+description: "std::experimental::filesystem::recursive_directory_iterator::depth - std::experimental::filesystem::recursive_directory_iterator::depth"
 ---
 
 std::experimental::filesystem::recursive_directory_iterator::depth - std::experimental::filesystem::recursive_directory_iterator::depth
@@ -56,10 +57,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;&quot;sandbox/a&quot; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;sandbox/a/b&quot; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;sandbox/a/b/c&quot; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;sandbox/a/b/d&quot; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;sandbox/a/b/d/e&quot; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;sandbox/a/b/file1.txt&quot; 
-&nbsp;<wbr>&nbsp;&quot;sandbox/syma&quot; -&gt; &quot;a&quot;
+&nbsp;&nbsp;&quot;sandbox/a&quot; 
+&nbsp;&nbsp;&nbsp;&quot;sandbox/a/b&quot; 
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;sandbox/a/b/c&quot; 
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;sandbox/a/b/d&quot; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;sandbox/a/b/d/e&quot; 
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;sandbox/a/b/file1.txt&quot; 
+&nbsp;&nbsp;&quot;sandbox/syma&quot; -&gt; &quot;a&quot;

@@ -4,6 +4,7 @@ name: "strpbrk"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-strpbrk/"
+description: "strpbrk - Find the first occurrence of a set of characters"
 ---
 
 strpbrk - Find the first occurrence of a set of characters
@@ -15,7 +16,7 @@ strpbrk - Find the first occurrence of a set of characters
 <h2>Arguments</h2>
 
 <i>cs</i>
-<dl><dd></dd><dd>The string to be searched</dd></dl>
+<dl><dd>The string to be searched</dd></dl>
  
 
  <i>ct</i>

@@ -11,8 +11,7 @@ description: "npm-stop – Stop a package"
 <p> <code>npm-stop</code> &#8211; Stop a package </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm stop [-- &lt;args&gt;]
 </pre>

@@ -36,7 +36,7 @@ description: "zlanhf.f –"
  normI denotes the infinity norm of a matrix (maximum row sum) and
  normF denotes the Frobenius norm of a matrix (square root of sum of
  squares). Note that max(abs(A(i,j))) is not a matrix norm.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>NORM</i> </dd>
@@ -82,7 +82,7 @@ description: "zlanhf.f –"
 <pre> WORK is DOUBLE PRECISION array, dimension (LWORK),
  where LWORK &gt;= N when NORM = 'I' or '1' or 'O'; otherwise,
  WORK is not referenced.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -172,7 +172,7 @@ description: "zlanhf.f –"
  03 13 23 33 11 33 11 21 31 41 51
  -- -- -- -- -- -- -- -- --
  04 14 24 34 44 43 44 22 32 42 52</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 247 of file zlanhf.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

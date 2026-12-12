@@ -13,7 +13,7 @@ description: "tv_extractinfo_ar – read Spanish (Argentinean) language listings
 <p> tv_extractinfo_ar [&#8211;help] [&#8211;output FILE] [FILE&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> Read XMLTV data and attempt to extract information from Spanish-language programme descriptions, putting it into machine-readable form. For example the human-readable text &#8216;(Repeticion)&#8217; in a programme description might be replaced by the XML element &lt;previously-shown&gt;. </p>
-<p> <code>&#8211;output </code><code>FILE</code> write to FILE rather than standard output </p>
+<p> <code>--output </code><code>FILE</code> write to FILE rather than standard output </p>
 <p> This tool also attempts to split multipart programmes into their constituents, by looking for a description that seems to contain lots of times and titles. But this depends on the description following one particular style and is useful only for some listings sources (Ananova). </p>
 <p> If some text is marked with the &#8216;lang&#8217; attribute as being some language other than Spanish (&#8216;es&#8217;), it is ignored.</p>
 <h2>SEE ALSO</h2>

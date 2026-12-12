@@ -14,8 +14,7 @@ description: "kfifo_initialized – Check if the fifo is initialized"
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>address of the fifo to check</dd></dl>
+<dd>address of the fifo to check</dd></dl>
 <h2>Description</h2>
 <p>Return <code>true</code> if fifo is initialized, otherwise <code>false</code>. Assumes the fifo was 0 before.</p>
 <h2>Copyright</h2>

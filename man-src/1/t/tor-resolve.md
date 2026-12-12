@@ -17,24 +17,19 @@ description: "tor-resolve – resolve a hostname to an IP address via tor"
 <h2>OPTIONS</h2>
 <p> <code>-v</code></p>
 <dl>
-<dt>
-</dt><dd> Display verbose output.</dd></dl>
+<dd> Display verbose output.</dd></dl>
 <p> <code>-x</code></p>
 <dl>
-<dt>
-</dt><dd> Perform a reverse lookup: get the PTR record for an IPv4 address.</dd></dl>
+<dd> Perform a reverse lookup: get the PTR record for an IPv4 address.</dd></dl>
 <p> <code>-5</code></p>
 <dl>
-<dt>
-</dt><dd> Use the SOCKS5 protocol. (Default)</dd></dl>
+<dd> Use the SOCKS5 protocol. (Default)</dd></dl>
 <p> <code>-4</code></p>
 <dl>
-<dt>
-</dt><dd> Use the SOCKS4a protocol rather than the default SOCKS5 protocol. Doesn&#8217;t support reverse DNS.</dd></dl>
+<dd> Use the SOCKS4a protocol rather than the default SOCKS5 protocol. Doesn&#8217;t support reverse DNS.</dd></dl>
 <p> <code>-p</code> <i>socksport</i></p>
 <dl>
-<dt>
-</dt><dd> Override the default SOCKS port without setting the hostname.</dd></dl>
+<dd> Override the default SOCKS port without setting the hostname.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-tor/">tor</a></code>(1), <code><a href="/docs/linux/man/1-torify/">torify</a></code>(1). </p>
 <p> See doc/socks-extensions.txt in the Tor package for protocol details.</p>
@@ -43,5 +38,4 @@ description: "tor-resolve – resolve a hostname to an IP address via tor"
 <h2>AUTHOR</h2>
 <p> <code>Peter Palfrader</code></p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>

@@ -113,8 +113,7 @@ description: "systemd-resolved.service, systemd-resolved – Network Name Resolu
 <dt> 3.</dt>
 <dd>For example, if /etc/resolv.conf has</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>nameserver 127.0.0.53
 search foobar.com barbar.com</pre>

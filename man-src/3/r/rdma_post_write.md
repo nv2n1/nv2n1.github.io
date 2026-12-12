@@ -4,6 +4,7 @@ name: "rdma_post_write"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_post_write/"
+description: "rdma_post_write - post an RDMA write work request."
 ---
 
 rdma_post_write - post an RDMA write work request.

@@ -4,6 +4,7 @@ name: "innreport"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-innreport/"
+description: "innreport - summarize INN log files."
 ---
 
 innreport - summarize INN log files.

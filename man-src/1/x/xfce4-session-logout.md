@@ -17,23 +17,23 @@ description: "xfce4-session-logout – Logs out from Xfce"
 <h2>OPTIONS</h2>
 <p> <code>xfce4-session-logout</code> takes the following command line options:</p>
 <dl>
-<dt><code>&#8211;logout</code></dt>
+<dt><code>--logout</code></dt>
 <dd> Log out without displaying the logout dialog.</dd>
-<dt><code>&#8211;halt</code></dt>
+<dt><code>--halt</code></dt>
 <dd> Halt without displaing the logout dialog.</dd>
-<dt><code>&#8211;reboot</code></dt>
+<dt><code>--reboot</code></dt>
 <dd> Reboot without displaying the logout dialog.</dd>
-<dt><code>&#8211;suspend</code></dt>
+<dt><code>--suspend</code></dt>
 <dd> Suspend without displaying the logout dialog.</dd>
-<dt><code>&#8211;hibernate</code></dt>
+<dt><code>--hibernate</code></dt>
 <dd> Hibernate without displaying the logout dialog.</dd>
-<dt><code>&#8211;hybrid-sleep</code></dt>
+<dt><code>--hybrid-sleep</code></dt>
 <dd> Hybrid Sleep without displaying the logout dialog.</dd>
-<dt><code>&#8211;fast</code></dt>
+<dt><code>--fast</code></dt>
 <dd> Do a fast shutdown. This instructs the session manager not to save the session, but instead to quit everything quickly.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print a help screen and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Output version information and exit. </dd>
 </dl>
 <h2>AUTHOR</h2>

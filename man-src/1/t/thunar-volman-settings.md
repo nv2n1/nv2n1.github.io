@@ -5,6 +5,7 @@ name: "thunar-volman-settings"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-thunar-volman-settings/"
+description: "thunar-volman-settings – controls configuration of thunar’s removable media"
 ---
 
 <p> thunar-volman-settings &#8211; controls configuration of thunar&#8217;s removable media </p>
@@ -57,6 +58,6 @@ url: "/docs/linux/man/1-thunar-volman-settings/"
 <p> Please report bugs to Debian&#8217;s bug tracking system. Details can be found at <a rel="nofollow" href="http://bugs.debian.org/">http://bugs.debian.org/</a>  </p>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 2004-2013 <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;The Thunar development team. All rights reserved.  </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The Thunar development team. All rights reserved.  </p>
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>thunar-volman-settings</code> is maintained in /usr/share/doc/thunar/html/C/using-removable-media.html </p>

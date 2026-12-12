@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-quota/"
 description: "quota – report and optionally fix quota usage"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>quota &#8211; report and optionally fix quota usage</p>
 <h2>Synopsis</h2>
@@ -28,4 +28,4 @@ description: "quota – report and optionally fix quota usage"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>

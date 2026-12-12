@@ -4,6 +4,7 @@ name: "ncl_curve"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_curve/"
+description: "CURVE - draws the curve defined by a specified series of points in the user coordinate system. The \"pen\" (for subsequent calls to FRSTPT, VECTOR, PLOTIF,..."
 ---
 
 CURVE - draws the curve defined by a specified series of points in the user coordinate system. The &quot;pen&quot; (for subsequent calls to FRSTPT, VECTOR, PLOTIF, and PLOTIT) is left at the location of the last point in the curve. 

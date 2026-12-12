@@ -32,16 +32,11 @@ description: "hp-config_usb_printer – HP device config using USB"
 <h2>NOTES</h2>
 <dl>
 <dt>1. Using &#8216;lsusb&#8217; to obtain USB IDs: (example)</dt>
-<dd>
-</dd><dt> $ lsusb</dt>
-<dd>
-</dd><dt> Bus 003 Device 011: ID 03f0:c202 Hewlett-Packard</dt>
-<dd>
-</dd><dt> $ hp-config_usb_printer 003:011</dt>
-<dd>
-</dd><dt> (Note: You may have to run &#8216;lsusb&#8217; from /sbin or another location. Use &#8216;$ locate lsusb&#8217; to determine this.)</dt>
-<dd>
-</dd></dl>
+<dt> $ lsusb</dt>
+<dt> Bus 003 Device 011: ID 03f0:c202 Hewlett-Packard</dt>
+<dt> $ hp-config_usb_printer 003:011</dt>
+<dt> (Note: You may have to run &#8216;lsusb&#8217; from /sbin or another location. Use &#8216;$ locate lsusb&#8217; to determine this.)</dt>
+</dl>
 <h2>AUTHOR</h2>
 <p> HPLIP (HP Linux Imaging and Printing) is an HP developed solution for printing, scanning, and faxing with HP inkjet and laser based printers in Linux.</p>
 <h2>REPORTING BUGS</h2>

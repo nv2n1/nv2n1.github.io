@@ -4,6 +4,7 @@ name: "disk_stack_limits"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-disk_stack_limits/"
+description: "disk_stack_limits - adjust queue limits for stacked drivers"
 ---
 
 disk_stack_limits - adjust queue limits for stacked drivers
@@ -15,7 +16,7 @@ disk_stack_limits - adjust queue limits for stacked drivers
 <h2>Arguments</h2>
 
 <i>disk</i>
-<dl><dd></dd><dd>MD/DM gendisk (top)</dd></dl>
+<dl><dd>MD/DM gendisk (top)</dd></dl>
  
 
  <i>bdev</i>

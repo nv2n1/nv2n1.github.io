@@ -4,6 +4,7 @@ name: "ncl_vvsetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_vvsetc/"
+description: "VVSETC - Sets the value of a Vectors parameter of type CHARACTER."
 ---
 
 VVSETC - Sets the value of a Vectors parameter of type CHARACTER.

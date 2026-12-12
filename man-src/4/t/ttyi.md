@@ -105,51 +105,51 @@ description: "ttyI – ISDN character devices with modem emulator"
 <dd>Duration and delay in milliseconds for touch tone dialling (ignored).</dd>
 <dt><code>12</code> (default 69)</dt>
 <dd>Bit-mapped register.<br/>
- Bit<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Description</dd>
-<p> 0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = Suppress response messages.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = Show response messages.</p>
-<p> 1<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = Response messages as text.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = Numeric response messages.</p>
-<p> 2<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = Echo off.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = Echo on.</p>
-<p> 3<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = DCD always on.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = DCD follows carrier.</p>
-<p> 4<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = CTS follows RTS.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = Ignore RTS, CTS always on.</p>
-<p> 5<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = Low-edge on DTR: Hangup and return</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>to command mode.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = Same as 0 but also resets all</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>registers.</p>
-<p> 6<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = DSR always on.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = DSR on only if channel is available.</p>
-<p> 7<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = Cisco-PPP-flag-hack off.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = Cisco-PPP-flag-hack on.</p>
+ Bit<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Description</dd>
+<p> 0<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = Suppress response messages.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = Show response messages.</p>
+<p> 1<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = Response messages as text.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = Numeric response messages.</p>
+<p> 2<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = Echo off.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = Echo on.</p>
+<p> 3<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = DCD always on.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = DCD follows carrier.</p>
+<p> 4<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = CTS follows RTS.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = Ignore RTS, CTS always on.</p>
+<p> 5<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = Low-edge on DTR: Hangup and return</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>to command mode.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = Same as 0 but also resets all</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>registers.</p>
+<p> 6<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = DSR always on.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = DSR on only if channel is available.</p>
+<p> 7<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = Cisco-PPP-flag-hack off.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = Cisco-PPP-flag-hack on.</p>
 <dt><code>13</code> (default 4)</dt>
 <dd>Bit-mapped register.<br/>
- Bit<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Description</dd>
-<p> 0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = Use delayed sending of data.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = Immediately send data.</p>
-<p> 1<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = T.70 protocol off.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = T.70 protocol on.</p>
-<p> 2<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = Don&#8217;t hangup on DTR low.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = Hangup on DTR low.</p>
-<p> 3<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = Standard response messages.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = Extended response messages.</p>
-<p> 4<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = CALLER NUMBER before every RING.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = CALLER NUMBER after first RING.</p>
-<p> 5<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = Disable extended T.70 protocol.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = Enable extended T.70 protocol.</p>
-<p> 6<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = Disable RUNG message.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = RUNG on cancelled incoming call.</p>
-<p> 7<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = Disable display messages from net.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = Enable disable messages from net.</p>
+ Bit<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Description</dd>
+<p> 0<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = Use delayed sending of data.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = Immediately send data.</p>
+<p> 1<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = T.70 protocol off.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = T.70 protocol on.</p>
+<p> 2<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = Don&#8217;t hangup on DTR low.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = Hangup on DTR low.</p>
+<p> 3<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = Standard response messages.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = Extended response messages.</p>
+<p> 4<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = CALLER NUMBER before every RING.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = CALLER NUMBER after first RING.</p>
+<p> 5<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = Disable extended T.70 protocol.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = Enable extended T.70 protocol.</p>
+<p> 6<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = Disable RUNG message.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = RUNG on cancelled incoming call.</p>
+<p> 7<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = Disable display messages from net.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = Enable disable messages from net.</p>
 <dt><code>14</code> (default 0)</dt>
 <dd>Layer-2 protocol. </dd>
-<p>&nbsp;<wbr>0&nbsp;<wbr>=&nbsp;<wbr>X75/LAPB with I-frames. </p>
-<p>&nbsp;<wbr>1&nbsp;<wbr>=&nbsp;<wbr>X75/LAPB with UI-frames. </p>
-<p>&nbsp;<wbr>2&nbsp;<wbr>=&nbsp;<wbr>X75/LAPB with BUI-frames. </p>
-<p>&nbsp;<wbr>3&nbsp;<wbr>=&nbsp;<wbr>HDLC. </p>
-<p>&nbsp;<wbr>4&nbsp;<wbr>=&nbsp;<wbr>TRANSPARENT.<br/>
+<p>&nbsp;0&nbsp;=&nbsp;X75/LAPB with I-frames. </p>
+<p>&nbsp;1&nbsp;=&nbsp;X75/LAPB with UI-frames. </p>
+<p>&nbsp;2&nbsp;=&nbsp;X75/LAPB with BUI-frames. </p>
+<p>&nbsp;3&nbsp;=&nbsp;HDLC. </p>
+<p>&nbsp;4&nbsp;=&nbsp;TRANSPARENT.<br/>
  10 = Analog Modem. (only if hardware supports this)<br/>
  11 = Fax G3. (only if hardware supports this)</p>
 <dt><code>15</code> (default 0)</dt>
@@ -164,17 +164,15 @@ description: "ttyI – ISDN character devices with modem emulator"
 <dt><code>18</code> (default 4)</dt>
 <dd>Service-Octet-1 to accept or to be used on dial out.<br/>
  Bit-mapped register.<br/>
- Bit<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Description</dd>
-<p> 0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Service 1 (audio) when set.</p>
-<p> 1<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Service 5 (BTX) when set.</p>
-<p> 2<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Service 7 (data) when set.</p>
+ Bit<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Description</dd>
+<p> 0<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Service 1 (audio) when set.</p>
+<p> 1<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Service 5 (BTX) when set.</p>
+<p> 2<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Service 7 (data) when set.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>Note: It is possible to set more than one bit. In this case, on outgoing calls, the most significant 1-bit is chosen to select the outgoing service octet. On incoming calls the selected services are accepted, contents of register 14 is ignored and the Layer-2-protocol is automatically set with the following values to match the service of the incoming call:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Incoming service <i>audio</i> (Reg. 20.0 = 1)</dt>
 <dd>L2-protocol is set to 4 (TRANSPARENT).</dd>
 <dt>Incoming service <i>BTX</i> (Reg. 20.1 = 1)</dt>
@@ -194,12 +192,12 @@ description: "ttyI – ISDN character devices with modem emulator"
 <dd>Bit-mapped register. Set on incoming call (during RING) to the value of octet 3a of calling party number Information Element (Screening info). See section <code>4.5.10</code> of <code>ITU Q.931</code>.</dd>
 <dt><code>23</code> (default 0)</dt>
 <dd>Bit-mapped register.<br/>
- Bit<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Description</dd>
-<p> 0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = Disable CPN extended RING.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = Enable CPN extended RING.</p>
-<p> 1<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = Disable CPN extended FCON.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = Enable CPN extended FCON.</p>
-<dt></dt></dl>
+ Bit<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Description</dd>
+<p> 0<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = Disable CPN extended RING.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = Enable CPN extended RING.</p>
+<p> 1<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = Disable CPN extended FCON.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = Enable CPN extended FCON.</p>
+</dl>
 <h2>Note</h2>
 <dd>There used also be <i>cui</i> devices (major device number 44), but since the <i>cua</i> devices for regular tty devices are no longer supported in the kernel, these are also no longer supported for ISDN4linux.</dd>
 <h2>Author</h2>

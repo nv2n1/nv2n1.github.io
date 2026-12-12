@@ -22,8 +22,7 @@ description: "XtGetErrorDatabase, XtGetErrorDatabaseText – obtain error databa
 <dt><i>default</i></dt>
 <dd>Specifies the default message to use.</dd>
 <dt><i>name</i></dt>
-<dd>
-</dd><dt><i>type</i></dt>
+<dt><i>type</i></dt>
 <dd>Specifies the name and type that are concatenated to form the resource name of the error message.</dd>
 <dt><i>nbytes</i></dt>
 <dd>Specifies the size of the buffer in bytes.</dd></dl>

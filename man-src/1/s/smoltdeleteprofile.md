@@ -13,10 +13,9 @@ description: "smoltDeleteProfie – Delete Smolt hardware profile from server"
 <h2>Description</h2>
 <p><code>smoltDeleteProfile</code> deletes the machine&#8217;s profile from a remote Smoon server. Smolt is a cross-desktop hardware reporting tool for GNU/Linux based systems.</p>
 <dl COMPACT>
-<dt></dt></dl>
+</dl>
 <h2>Options</h2>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>-s <i>SMOON_URL</i>, &#8211;server=<i>SMOON_URL</i></dt>
 <dd>Specify the URL of the server</dd>
 <dt>-u <i>USERAGENT</i>, &#8211;useragent=<i>USERAGENT</i>, &#8211;user_agent=<i>USERAGENT</i></dt>

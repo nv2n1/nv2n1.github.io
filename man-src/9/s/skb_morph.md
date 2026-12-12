@@ -4,6 +4,7 @@ name: "skb_morph"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_morph/"
+description: "skb_morph - morph one skb into another"
 ---
 
 skb_morph - morph one skb into another
@@ -15,7 +16,7 @@ skb_morph - morph one skb into another
 <h2>Arguments</h2>
 
 <i>dst</i>
-<dl><dd></dd><dd>the skb to receive the contents</dd></dl>
+<dl><dd>the skb to receive the contents</dd></dl>
  
 
  <i>src</i>

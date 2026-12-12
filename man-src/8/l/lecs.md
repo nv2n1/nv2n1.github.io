@@ -9,7 +9,7 @@ description: "les, bus – ATM LAN Emulation service demons"
 
 <p>les, bus &#8211; ATM LAN Emulation service demons</p>
 <h2>Synopsis</h2>
-<p><code>lecs</code> [<code>-l&nbsp;<wbr></code><i>listen_address</i>] [<code>-f&nbsp;<wbr></code><i>configuration_file</i>] [<code>-d&nbsp;<wbr>]</code></p>
+<p><code>lecs</code> [<code>-l&nbsp;</code><i>listen_address</i>] [<code>-f&nbsp;</code><i>configuration_file</i>] [<code>-d&nbsp;]</code></p>
 <h2>Description</h2>
 <p>LE Service consists of three components: LAN Emulation Configuration Server (<code>lecs</code>), LAN Emulation Server ( <code><a href="/docs/linux/man/8-les/">les</a>(8)</code>) and Broadcast and Unknown Server (<code><a href="/docs/linux/man/8-bus/">bus</a>(8)</code>). </p>
 <p> <code>Lecs</code> implements the distribution of LECs to different emulated LANs. This is done by giving different LAN Emulation Server ATM addresses to LECs. Distribution is based on <code>lecs</code>&#8216;s configuration database and information provided by the LE client. It is not required that a <code>lecs</code> exists for all emulated LANs. It is possible to bypass this configuration phase by directly telling ATM address of the <code><a href="/docs/linux/man/8-les/">les</a>(8)</code> to the LEC. </p>
@@ -59,13 +59,11 @@ Type=Ethernet</pre>
 <p><code>SIGHUP</code> restarts the server.</p>
 <h2>Options</h2>
 <dl>
-<dt>
-</dt><dt><code>-d</code></dt>
-<dd>
-</dd><dd>Reads the configuration file, dumps its contents and exits.</dd>
-<dt><code>-l&nbsp;<wbr></code><i>listen_address</i></dt>
+<dt><code>-d</code></dt>
+<dd>Reads the configuration file, dumps its contents and exits.</dd>
+<dt><code>-l&nbsp;</code><i>listen_address</i></dt>
 <dd>Use the <i>listen_address</i> to where wait connections.</dd>
-<dt><code>-f&nbsp;<wbr></code><i>configuration_file</i></dt>
+<dt><code>-f&nbsp;</code><i>configuration_file</i></dt>
 <dd>Use the specified configuration file instead of <code>.lecs_conf</code>.</dd></dl>
 <h2>Files</h2>
 <dl>

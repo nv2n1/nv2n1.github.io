@@ -25,8 +25,7 @@ description: "db5.3_recover – Restore the database to a consistent state"
 <dt><code>-t</code></dt>
 <dd>Recover to the time specified rather than to the most current possible date. The timestamp argument should be in the form [[CC]YY]MMDDhhmm[.SS] where each pair of letters represents the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>CC</dt>
 <dd>The first two digits of the year (the century).</dd>
 <dt>YY</dt>

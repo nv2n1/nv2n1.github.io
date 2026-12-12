@@ -4,6 +4,7 @@ name: "pci_rescan_bus"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_rescan_bus/"
+description: "pci_rescan_bus - scan a PCI bus for devices."
 ---
 
 pci_rescan_bus - scan a PCI bus for devices.
@@ -15,7 +16,7 @@ pci_rescan_bus - scan a PCI bus for devices.
 <h2>Arguments</h2>
 
 <i>bus</i>
-<dl><dd></dd><dd>PCI bus to scan</dd></dl>
+<dl><dd>PCI bus to scan</dd></dl>
 
 <h2>Description</h2>
 

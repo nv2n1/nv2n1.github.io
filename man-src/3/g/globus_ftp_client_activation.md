@@ -21,7 +21,7 @@ globus_module_activate(GLOBUS_FTP_CLIENT_MODULE);
 <pre>
 globus_module_deactivate(GLOBUS_FTP_CLIENT_MODULE);
 </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Macro Definition Documentation</h2>
 <h3>#define GLOBUS_FTP_CLIENT_MODULE</h3>
 <p> Module descriptor </p>

@@ -4,6 +4,7 @@ name: "smokeping_matchers_base"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_matchers_base/"
+description: "Smokeping::matchers::base - Base Class for implementing SmokePing Matchers"
 ---
 
 Smokeping::matchers::base - Base Class for implementing SmokePing Matchers 

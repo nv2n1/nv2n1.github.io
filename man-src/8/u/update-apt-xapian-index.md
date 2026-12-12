@@ -14,20 +14,20 @@ description: "update-apt-xapian-index – rebuild the Apt Xapian Index"
 <p>Rebuild the Apt Xapian index</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>show program&#8217;s version number and exit</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>show this help message and exit</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd>quiet mode: only output fatal errors</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>verbose mode</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd>force database rebuild even if it&#8217;s already up to date</dd>
-<dt><code>&#8211;pkgfile</code>=<i>PKGFILE</i></dt>
+<dt><code>--pkgfile</code>=<i>PKGFILE</i></dt>
 <dd>do not use the APT cache, but the given Package file</dd>
-<dt><code>&#8211;batch-mode</code></dt>
+<dt><code>--batch-mode</code></dt>
 <dd>use progress reporting suitable from programatic parsing.</dd>
-<dt><code>-u</code>, <code>&#8211;update</code></dt>
+<dt><code>-u</code>, <code>--update</code></dt>
 <dd>incremental update, reindexing only those packages whose version has changed since the last run </dd>
 </dl>

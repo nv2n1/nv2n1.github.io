@@ -21,13 +21,13 @@ description: "mm-common-prepare – Prepare a C++ binding module to use mm-commo
 <p> If no <i>SOURCE-DIR</i> argument has been specified on the command line, the current working directory will be used.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c</code>, <code>&#8211;copy</code></dt>
+<dt><code>-c</code>, <code>--copy</code></dt>
 <dd> copy files instead of creating symbolic links to them</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd> forcefully replace existing files or symbolic links</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display a help message and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show version information and exit</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> The exit status is 0 if OK, or 1 if an error occurred.</p>
@@ -35,25 +35,15 @@ description: "mm-common-prepare – Prepare a C++ binding module to use mm-commo
 <p> The build support files currently installed by <code>mm-common-prepare</code> are listed below.</p>
 <dl>
 <dt><code>Automake include files installed into </code><i>AUX-DIR</i><code>:</code></dt>
-<dd>
-</dd><dt>
-</dt><dd> <i>compile-binding.am</i></dd>
-<dt>
-</dt><dd> <i>dist-changelog.am</i></dd>
-<dt>
-</dt><dd> <i>doc-reference.am</i></dd>
-<dt>
-</dt><dd> <i>generate-binding.am</i></dd>
+<dd> <i>compile-binding.am</i></dd>
+<dd> <i>dist-changelog.am</i></dd>
+<dd> <i>doc-reference.am</i></dd>
+<dd> <i>generate-binding.am</i></dd>
 <dt><code>Documentation utilities installed into </code><i>DOCTOOL-DIR</i><code>:</code></dt>
-<dd>
-</dd><dt>
-</dt><dd> <i>doc-install.pl</i></dd>
-<dt>
-</dt><dd> <i>doc-postprocess.pl</i></dd>
-<dt>
-</dt><dd> <i>doxygen.css</i></dd>
-<dt>
-</dt><dd> <i>tagfile-to-devhelp2.xsl</i></dd></dl>
+<dd> <i>doc-install.pl</i></dd>
+<dd> <i>doc-postprocess.pl</i></dd>
+<dd> <i>doxygen.css</i></dd>
+<dd> <i>tagfile-to-devhelp2.xsl</i></dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-autoreconf/">autoreconf</a></code>(1) </p>
 <p> <i>/usr/share/doc/mm-common/README</i> </p>

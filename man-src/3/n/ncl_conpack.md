@@ -4,6 +4,7 @@ name: "ncl_conpack"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_conpack/"
+description: "Conpack - Provides a sort of tool kit of FORTRAN subroutines that can be called in various combinations to draw different kinds of contour plots."
 ---
 
 Conpack - Provides a sort of tool kit of FORTRAN subroutines that can be called in various combinations to draw different kinds of contour plots. 
@@ -91,7 +92,7 @@ Conpack - Provides a sort of tool kit of FORTRAN subroutines that can be called 
 
  CPMPXY - Maps Conpack output from a rectangular coordinate system superimposed on the data grid to some other coordinate system. 
 
- CPSCAE - Updates a particular element of a user's cell array.<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>
+ CPSCAE - Updates a particular element of a user's cell array.<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>
 
 <h2>Access</h2>To use the Conpack Fortran or C routines, load the NCAR Graphics libraries ncarg, ncarg_gks, and ncarg_c, preferably in that order.
 <h2>Messages</h2>Various error conditions can occur in Conpack. Each of these results in a call to the error-handling routine SETER, with a final argument indicating that the error is recoverable; by default, an error message is printed and execution is terminated, but, if you turn on error recovery (as described in the &quot;man&quot; page for &quot;error_handling&quot;), you can get control back. 

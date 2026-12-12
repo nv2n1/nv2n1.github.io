@@ -17,8 +17,7 @@ description: "hspell – Hebrew spellchecker"
 <p> <code>Hspell</code> currently expects ISO-8859-8-encoded input files. Non-Hebrew characters in the input files are ignored, allowing the easy spellchecking of Hebrew-English texts, as well as HTML or TeX files. If files using a different encoding (e.g., UTF-8) are to be checked, they must be converted first to ISO-8859-8 (e.g., see <a href="/docs/linux/man/1-iconv/">iconv</a>(1), <a href="/docs/linux/man/1-recode/">recode</a>(1)). </p>
 <p> The output will also be in ISO-8859-8 encoding, in so-called &quot;logical order&quot;, so it is normally useful to pipe it to <a href="/docs/linux/man/1-bidiv/">bidiv</a>(1) before viewing, as in: </p>
 <dl>
-<dt>
-</dt><dd> <code>hspell -c filename | bidiv | less</code></dd></dl>
+<dd> <code>hspell -c filename | bidiv | less</code></dd></dl>
 <p> If no input file is given, <code>hspell</code> reads from its standard input.</p>
 <h2>OPTIONS</h2>
 <dl>

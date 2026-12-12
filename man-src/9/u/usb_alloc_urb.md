@@ -13,8 +13,7 @@ description: "usb_alloc_urb – creates a new urb for a USB driver to use"
 <h2>Arguments</h2>
 <p><i>iso_packets</i></p>
 <dl>
-<dd>
-</dd><dd>number of iso packets for this urb</dd></dl>
+<dd>number of iso packets for this urb</dd></dl>
 <p> <i>mem_flags</i></p>
 <dl>
 <dd>the type of memory to allocate, see <code>kmalloc</code> for a list of valid options for this.</dd></dl>

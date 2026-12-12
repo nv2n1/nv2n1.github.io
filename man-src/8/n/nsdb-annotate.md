@@ -18,27 +18,27 @@ description: "nsdb-annotate – modify an fedfsAnnotation attribute"
 <p>The <code><a href="/docs/linux/man/8-nsdb-annotate/">nsdb-annotate</a></code>(8) command is part of a collection of low-level single-use programs that is intended for testing the NSDB protocol or for use in scripts. It allows FedFS administrators to update the <code>fedfsAnnotation</code> attribute of FedFS records stored on an NSDB. </p>
 <p> This command has one positional parameter which specifies the LDAP distinguished name of the FedFS record to be modified. All FedFS object classes may have a <code>fedfsAnnotation</code> attribute, thus a fully qualified distinguished name, rather than, say, an FSN UUID by itself, must be specified. </p>
 <p> The <code>fedfsAnnotation</code> attribute itself is multi-valued. Each attribute value is a structured string containing a keyword in double quotes, an equals-sign, and a value in double quotes. The keyword and value may contain any valid UTF-8 character. Escaping allows double quotes and equals-signs to appear in the keyword and values. </p>
-<p> The <code><a href="/docs/linux/man/8-nsdb-annotate/">nsdb-annotate</a></code>(8) command can construct the structured string from a specified keyword and a value via the <code>&#8211;keyword</code> and <code>&#8211;value</code> command line options, or it can take a single structured string as the full keyword-value via the <code>&#8211;annotation</code> command line option. The <code><a href="/docs/linux/man/8-nsdb-annotate/">nsdb-annotate</a></code>(8) command inserts new values or deletes or replaces existing ones while maintaining the correct structure of each value of the <code>fedfsAnnotation</code> attribute. </p>
+<p> The <code><a href="/docs/linux/man/8-nsdb-annotate/">nsdb-annotate</a></code>(8) command can construct the structured string from a specified keyword and a value via the <code>--keyword</code> and <code>--value</code> command line options, or it can take a single structured string as the full keyword-value via the <code>--annotation</code> command line option. The <code><a href="/docs/linux/man/8-nsdb-annotate/">nsdb-annotate</a></code>(8) command inserts new values or deletes or replaces existing ones while maintaining the correct structure of each value of the <code>fedfsAnnotation</code> attribute. </p>
 <p> Each value of the <code>fedfsAnnotation</code> attribute has no meaning to FedFS and is ignored. Annotation allows local extensions of FedFS without requiring changes to the NSDB&#8217;s FedFS schema.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-a, &#8211;annotation=</code><i>spelled-out-annotation</i></dt>
-<dd>Specifies a properly formed <code>fedfsAnnotation</code> string to process. The form of the string is not checked by the nsdb-annotate (8) command. If the <code>&#8211;delete</code> option is specified and this string exists as a value of the target record&#8217;s <code>fedfsAnnotation</code> attribute, it is removed. Otherwise the value is added.</dd>
-<dt><code>-d, &#8211;debug</dt>
+<dt><code>-a, --annotation=</code><i>spelled-out-annotation</i></dt>
+<dd>Specifies a properly formed <code>fedfsAnnotation</code> string to process. The form of the string is not checked by the nsdb-annotate (8) command. If the <code>--delete</code> option is specified and this string exists as a value of the target record&#8217;s <code>fedfsAnnotation</code> attribute, it is removed. Otherwise the value is added.</dd>
+<dt><code>-d, --debug</dt>
 <dd>Enables debugging messages during operation.</dd>
-<dt>-?, &#8211;help</dt>
+<dt>-?, --help</dt>
 <dd>Displays <a href="/docs/linux/man/8-nsdb-annotate/">nsdb-annotate</a></code>(8) version information and a usage message on <i>stderr</i>.</dd>
-<dt><code>-D, &#8211;binddn=</code><i>bind-distinguished-name</i></dt>
-<dd>Specifies a distinguished name of an entity used to bind to the LDAP server where the NSDB resides. If the <code>&#8211;binddn</code> option is not specified, the value of the FEDFS_NSDB_ADMIN environment variable is consulted. If this variable is not set, the NSDB connection parameter database is searched for this DN. If none of these is specified, or if this entity does not have permission to modify this area of the server&#8217;s DIT, the <code><a href="/docs/linux/man/8-nsdb-annotate/">nsdb-annotate</a></code>(8) command fails.</dd>
-<dt><code>-k, &#8211;keyword=</code><i>annotation-keyword</i></dt>
-<dd>Specifies the keyword part of a <code>fedfsAnnotation</code> string. Use either the <code>&#8211;keyword</code> and <code>&#8211;value</code> options or the <code>&#8211;annotation</code> option to specify the <code>fedfsAnnotation</code> string to process, not both. If the <code>&#8211;delete</code> option is specified and this string exists as a value of the target record&#8217;s <code>fedfsAnnotation</code> attribute, it is removed. Otherwise the value is added.</dd>
-<dt><code>-l, &#8211;nsdbname=</code><i>NSDB-hostname</i></dt>
-<dd>Specifies the hostname of the NSDB where the target record resides. If the <code>&#8211;nsdbname</code> option is not specified, the value of the FEDFS_NSDB_HOST environment variable is consulted. If the variable is not set and the <code>&#8211;nsdbname</code> option is not specified, the <code><a href="/docs/linux/man/8-nsdb-annotate/">nsdb-annotate</a></code>(8) command fails.</dd>
-<dt><code>-r, &#8211;nsdbport=</code><i>NSDB-port</i></dt>
-<dd>Specifies the IP port of the NSDB where the target record resides. If the <code>&#8211;nsdbport</code> option is not specified, the value of the FEDFS_NSDB_PORT environment variable is consulted. The default value if the variable is not set is 389.</dd>
-<dt><code>-v, &#8211;value=</code><i>annotation-value</i></dt>
-<dd>Specifies the value part of a <code>fedfsAnnotation</code> string. Use either the <code>&#8211;keyword</code> and <code>&#8211;value</code> options or the <code>&#8211;annotation</code> option to specify the <code>fedfsAnnotation</code> string to process, not both. If the <code>&#8211;delete</code> option is specified and this string exists as a value of the target record&#8217;s <code>fedfsAnnotation</code> attribute, it is removed. Otherwise the value is added.</dd>
-<dt><code>-y, &#8211;delete</code></dt>
+<dt><code>-D, --binddn=</code><i>bind-distinguished-name</i></dt>
+<dd>Specifies a distinguished name of an entity used to bind to the LDAP server where the NSDB resides. If the <code>--binddn</code> option is not specified, the value of the FEDFS_NSDB_ADMIN environment variable is consulted. If this variable is not set, the NSDB connection parameter database is searched for this DN. If none of these is specified, or if this entity does not have permission to modify this area of the server&#8217;s DIT, the <code><a href="/docs/linux/man/8-nsdb-annotate/">nsdb-annotate</a></code>(8) command fails.</dd>
+<dt><code>-k, --keyword=</code><i>annotation-keyword</i></dt>
+<dd>Specifies the keyword part of a <code>fedfsAnnotation</code> string. Use either the <code>--keyword</code> and <code>--value</code> options or the <code>--annotation</code> option to specify the <code>fedfsAnnotation</code> string to process, not both. If the <code>--delete</code> option is specified and this string exists as a value of the target record&#8217;s <code>fedfsAnnotation</code> attribute, it is removed. Otherwise the value is added.</dd>
+<dt><code>-l, --nsdbname=</code><i>NSDB-hostname</i></dt>
+<dd>Specifies the hostname of the NSDB where the target record resides. If the <code>--nsdbname</code> option is not specified, the value of the FEDFS_NSDB_HOST environment variable is consulted. If the variable is not set and the <code>--nsdbname</code> option is not specified, the <code><a href="/docs/linux/man/8-nsdb-annotate/">nsdb-annotate</a></code>(8) command fails.</dd>
+<dt><code>-r, --nsdbport=</code><i>NSDB-port</i></dt>
+<dd>Specifies the IP port of the NSDB where the target record resides. If the <code>--nsdbport</code> option is not specified, the value of the FEDFS_NSDB_PORT environment variable is consulted. The default value if the variable is not set is 389.</dd>
+<dt><code>-v, --value=</code><i>annotation-value</i></dt>
+<dd>Specifies the value part of a <code>fedfsAnnotation</code> string. Use either the <code>--keyword</code> and <code>--value</code> options or the <code>--annotation</code> option to specify the <code>fedfsAnnotation</code> string to process, not both. If the <code>--delete</code> option is specified and this string exists as a value of the target record&#8217;s <code>fedfsAnnotation</code> attribute, it is removed. Otherwise the value is added.</dd>
+<dt><code>-y, --delete</code></dt>
 <dd>Specifies that the specified value string is deleted rather than added.</dd></dl>
 <h2>Exit Codes</h2>
 <p>The NSDB returns a value that reflects the success of the requested operation.</p>
@@ -87,12 +87,12 @@ description: "nsdb-annotate – modify an fedfsAnnotation attribute"
 <p>Suppose you are the FedFS administrator of the <i>example.net</i> FedFS domain and that you want to modify the record for FSN UUID dc25a644-06e4-11e0-ae55-000c29dc7f8a on the LDAP server <i>nsdb.example.net</i>. You might use:</p>
 <dl>
 <dd>$ nsdb-annotate -l nsdb.example.net \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-k readonly -v yes -D cn=Manager \</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>fedfsFsnUuid=dc25a644-06e4-\</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>11e0-ae55-000c29dc7f8a,o=fedfs</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-k readonly -v yes -D cn=Manager \</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fedfsFsnUuid=dc25a644-06e4-\</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>11e0-ae55-000c29dc7f8a,o=fedfs</p>
 <p> Enter NSDB password:<br/>
  Successfully updated annotation &quot;readonly&quot; = &quot;yes&quot; for </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>fedfsFsnUuid=dc25a644-06e4-11e0-ae55-000c29dc7f8a,o=fedfs </p>
+<p>&nbsp;&nbsp;fedfsFsnUuid=dc25a644-06e4-11e0-ae55-000c29dc7f8a,o=fedfs </p>
 </dl>
 <p> To see the new annotation, use <code><a href="/docs/linux/man/8-nsdb-resolve-fsn/">nsdb-resolve-fsn</a></code>(8).</p>
 <h2>Security</h2>

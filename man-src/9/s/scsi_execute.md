@@ -13,8 +13,7 @@ description: "scsi_execute – insert request and wait for the result"
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>scsi device</dd></dl>
+<dd>scsi device</dd></dl>
 <p> <i>cmd</i></p>
 <dl>
 <dd>scsi command</dd></dl>

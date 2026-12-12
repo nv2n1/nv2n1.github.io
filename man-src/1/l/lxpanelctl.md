@@ -17,20 +17,16 @@ description: "lxpanelctl – controller for lxpanel."
 <h2>COMMANDS</h2>
 <p> <code>menu</code></p>
 <dl>
-<dt>
-</dt><dd> show system menu</dd></dl>
+<dd> show system menu</dd></dl>
 <p> <code>run</code></p>
 <dl>
-<dt>
-</dt><dd> show run dialog</dd></dl>
+<dd> show run dialog</dd></dl>
 <p> <code>restart</code></p>
 <dl>
-<dt>
-</dt><dd> restart lxpanel</dd></dl>
+<dd> restart lxpanel</dd></dl>
 <p> <code>exit</code></p>
 <dl>
-<dt>
-</dt><dd> exit lxpanel</dd></dl>
+<dd> exit lxpanel</dd></dl>
 <h2>SEE ALSO</h2>
 <p> lxpanel (1).</p>
 <h2>AUTHOR</h2>
@@ -39,7 +35,6 @@ description: "lxpanelctl – controller for lxpanel."
 <h2>Author</h2>
 <p> <code>Ying-Chun Liu</code></p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>
 <h2>Copyright</h2>
 <p> Copyright &#169; 2008 paulliu </p>

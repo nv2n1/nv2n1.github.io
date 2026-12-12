@@ -4,6 +4,7 @@ name: "stdchar_traitseqstdchar_traitslt"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchar_traitseqstdchar_traitslt/"
+description: "std::char_traits<CharT>::eq,std::char_traits<CharT>::lt - std::char_traits<CharT>::eq,std::char_traits<CharT>::lt"
 ---
 
 std::char_traits&lt;CharT&gt;::eq,std::char_traits&lt;CharT&gt;::lt - std::char_traits&lt;CharT&gt;::eq,std::char_traits&lt;CharT&gt;::lt

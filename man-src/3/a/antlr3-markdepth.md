@@ -107,8 +107,7 @@ description: "ANTLR3_INPUT_STREAM_struct –"
 <p>Pointer to function to return the current line buffer in the input stream The pointer returned is directly into the input stream so you must copy it if you wish to manipulate it without damaging the input stream. Encoding is obviously in the same form as the input stream. </p>
 <p> <code>Remarks:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>Note taht this function wil lbe inaccurate if setLine is called as there is no way at the moment to position the input stream at a particular line number offset.</dd></dl>
 </dl>
@@ -146,8 +145,7 @@ description: "ANTLR3_INPUT_STREAM_struct –"
 <h3>void(* <code>ANTLR3_INPUT_STREAM_struct::SetNewLineChar</code>)(struct <code>ANTLR3_INPUT_STREAM_struct</code> *input, <code>ANTLR3_UINT32</code> <code>newlineChar</code>)</h3>
 <p>Pointer to function to override the default newline character that the input stream looks for to trigger the line and offset and line buffer recording information. <code>Remarks:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>By default the chracter &#8216; </dd>
 <dt>*</dt>

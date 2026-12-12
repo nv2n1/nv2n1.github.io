@@ -5,6 +5,7 @@ name: "razor-report"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-razor-report/"
+description: "\"razor-report\" - Razor Reporting Agent"
 ---
 
 &quot;razor-report&quot; - Razor Reporting Agent 

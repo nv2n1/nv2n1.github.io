@@ -19,11 +19,9 @@ stg pull[options][--][&lt;repository&gt;]
 <h2>OPTIONS</h2>
 <p> -n, &#8211;nopush</p>
 <dl>
-<dt>
-</dt><dd> Do not push the patches back after pulling.</dd></dl>
+<dd> Do not push the patches back after pulling.</dd></dl>
 <p> -m, &#8211;merged</p>
 <dl>
-<dt>
-</dt><dd> Check for patches merged upstream.</dd></dl>
+<dd> Check for patches merged upstream.</dd></dl>
 <h2>STGIT</h2>
 <p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>

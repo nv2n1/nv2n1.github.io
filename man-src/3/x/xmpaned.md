@@ -16,7 +16,7 @@ description: "XmPaned — The Paned widget class"
 <h3>Geometry Management</h3>
 <p>The Paned widget usually resizes its children to their preferred sizes when a new child is managed. It will first attempt to resize itself to contain its panes exactly. If this is not possible then it will hunt through the children, from bottom to top (or right to left), for a pane to resize. </p>
 <p> The Paned widget will attempt to honor the geometry request of its children. It will first attempt to resize itself to satisfy the request then go through the layout rules below to satisfy the request. Only if all panes are at their min/max values will a geometry request be refused. If the XmNallowResize resource is False for the child then all geometry requests will be denied,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>of course.</p>
+&nbsp;&nbsp;&nbsp;of course.</p>
 <h3>Special Considerations</h3>
 <p>When a user resizes a pane with the sashes, the Paned widget assumes that this new size is the preferred size of both the pane above and the pane below, unless the XmNresizeToPreferred constraint resource is True for that pane.</p>
 <h3>Layout Semantics</h3>
@@ -1761,7 +1761,7 @@ description: "XmPaned — The Paned widget class"
 <dd>Moves the keyboard focus to the next tab group. By default, each pane and sash is a tab group.</dd>
 <dt>PrevTabGroup():</dt>
 <dd>Moves the keyboard focus to the previous tab group. By default, each pane and sash is a tab group.</dd>
-<dt>SashAction(<i>action</i><code>)</code>&nbsp;<wbr>or SashAction(<code>Key,</code><i>increment</i><code>,</code><i>direction</i><code>)</code>:</dt>
+<dt>SashAction(<i>action</i><code>)</code>&nbsp;or SashAction(<code>Key,</code><i>increment</i><code>,</code><i>direction</i><code>)</code>:</dt>
 <dd>The <code>Start</code> action activates the interactive placement of the pane&#8217;s borders. The <code>Move</code> action causes the sash to track the position of the pointer. If one of the panes reaches its minimum or maximum size, adjustment continues with the next adjustable pane. The <code>Commit</code> action ends sash motion.</dd>
 <dd>When sash action is caused by a keyboard event, the sash with the keyboard focus is moved according to the <i>increment</i> and <i>direction</i> specified. <code>DefaultIncr</code> adjusts the sash by one line. <code>LargeIncr</code> adjusts the sash by one view region. The <i>direction</i> is specified as either <code>Up</code>, <code>Down</code>, <code>Left</code>, or <code>Right</code>.</dd>
 <dd>Note that the SashAction action routine is not a direct action routine of the <code>XmPaned,</code> but rather an action of the Sash control created by the <code>XmPaned</code>.</dd></dl>

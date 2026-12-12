@@ -13,8 +13,7 @@ description: "ata_force_xfermask – force xfermask according to libata.force"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>ATA device of interest</dd></dl>
+<dd>ATA device of interest</dd></dl>
 <h2>Description</h2>
 <p>Force xfer_mask according to libata.force and whine about it. For consistency with link selection, device number 15 selects the first device connected to the host link. </p>
 <p> LOCKING: EH context.</p>

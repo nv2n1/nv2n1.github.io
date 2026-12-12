@@ -126,20 +126,20 @@ description: "virt-who-config – configuration for virt-who"
 <dt><code>is_hypervisor</code></dt>
 <dd>If true (default), the option determines that the fake data are fetched from multihost environment. </dd>
 <dt><code>file</code></dt>
-<dd>Absolute path to the JSON file that has the same structure as file returned from <code>virt-who &#8211;print</code> command, for example:<br/>
+<dd>Absolute path to the JSON file that has the same structure as file returned from <code>virt-who --print</code> command, for example:<br/>
  {<br/>
-&nbsp;<wbr>&quot;hypervisors&quot;:&nbsp;<wbr>[ </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>{ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;uuid&quot;:&nbsp;<wbr>&quot;7e98b6ea-0af1-4afa-b846-919549bb0fe2&quot;, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;guests&quot;:&nbsp;<wbr>[ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>{ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;guestId&quot;:&nbsp;<wbr>&quot;8ae19f08-2605-b476-d42e-4bd5a39f466c&quot; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>}, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8230; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>}, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&#8230; </p>
-<p>&nbsp;<wbr>]<br/>
+&nbsp;&quot;hypervisors&quot;:&nbsp;[ </dd>
+<p>&nbsp;&nbsp;{ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;uuid&quot;:&nbsp;&quot;7e98b6ea-0af1-4afa-b846-919549bb0fe2&quot;, </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;guests&quot;:&nbsp;[ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;guestId&quot;:&nbsp;&quot;8ae19f08-2605-b476-d42e-4bd5a39f466c&quot; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}, </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8230; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;] </p>
+<p>&nbsp;&nbsp;}, </p>
+<p>&nbsp;&nbsp;&#8230; </p>
+<p>&nbsp;]<br/>
  } </p>
 </dl>
 <h2>Author</h2>

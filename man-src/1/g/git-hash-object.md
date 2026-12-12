@@ -18,31 +18,24 @@ git hash - object[-t&lt;type&gt;][-w][--path = &lt;file&gt; | --no - filters][--
 <h2>OPTIONS</h2>
 <p> -t &lt;type&gt;</p>
 <dl>
-<dt>
-</dt><dd> Specify the type (default: &quot;blob&quot;).</dd></dl>
+<dd> Specify the type (default: &quot;blob&quot;).</dd></dl>
 <p> -w</p>
 <dl>
-<dt>
-</dt><dd> Actually write the object into the object database.</dd></dl>
+<dd> Actually write the object into the object database.</dd></dl>
 <p> &#8211;stdin</p>
 <dl>
-<dt>
-</dt><dd> Read the object from standard input instead of from a file.</dd></dl>
+<dd> Read the object from standard input instead of from a file.</dd></dl>
 <p> &#8211;stdin-paths</p>
 <dl>
-<dt>
-</dt><dd> Read file names from the standard input, one per line, instead of from the command-line.</dd></dl>
+<dd> Read file names from the standard input, one per line, instead of from the command-line.</dd></dl>
 <p> &#8211;path</p>
 <dl>
-<dt>
-</dt><dd> Hash object as it were located at the given path. The location of file does not directly influence on the hash value, but path is used to determine what Git filters should be applied to the object before it can be placed to the object database, and, as result of applying filters, the actual blob put into the object database may differ from the given file. This option is mainly useful for hashing temporary files located outside of the working directory or files read from stdin.</dd></dl>
+<dd> Hash object as it were located at the given path. The location of file does not directly influence on the hash value, but path is used to determine what Git filters should be applied to the object before it can be placed to the object database, and, as result of applying filters, the actual blob put into the object database may differ from the given file. This option is mainly useful for hashing temporary files located outside of the working directory or files read from stdin.</dd></dl>
 <p> &#8211;no-filters</p>
 <dl>
-<dt>
-</dt><dd> Hash the contents as is, ignoring any input filter that would have been chosen by the attributes mechanism, including the end-of-line conversion. If the file is read from standard input then this is always implied, unless the <code>&#8211;path</code> option is given.</dd></dl>
+<dd> Hash the contents as is, ignoring any input filter that would have been chosen by the attributes mechanism, including the end-of-line conversion. If the file is read from standard input then this is always implied, unless the <code>--path</code> option is given.</dd></dl>
 <p> &#8211;literally</p>
 <dl>
-<dt>
-</dt><dd> Allow <code>&#8211;stdin</code> to hash any garbage into a loose object which might not otherwise pass standard object parsing or git-fsck checks. Useful for stress-testing Git itself or reproducing characteristics of corrupt or bogus objects encountered in the wild.</dd></dl>
+<dd> Allow <code>--stdin</code> to hash any garbage into a loose object which might not otherwise pass standard object parsing or git-fsck checks. Useful for stress-testing Git itself or reproducing characteristics of corrupt or bogus objects encountered in the wild.</dd></dl>
 <h2>GIT</h2>
 <p> Part of the <code><a href="/docs/linux/man/1-git/">git</a></code>(1) suite </p>

@@ -4,6 +4,7 @@ name: "stdrethrow_if_nested"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrethrow_if_nested/"
+description: "std::rethrow_if_nested - std::rethrow_if_nested"
 ---
 
 std::rethrow_if_nested - std::rethrow_if_nested
@@ -33,33 +34,33 @@ Unlike many related functions, this function is not intended to be called with a
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;namespace details { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template &lt;class E&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct can_dynamic_cast 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: std::integral_constant&lt;bool, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::is_polymorphic&lt;E&gt;::value &amp;&amp; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(!std::is_base_of&lt;std::nested_exception, E&gt;::value || 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::is_convertible&lt;E*, std::nested_exception*&gt;::value) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&gt; { }; 
+&nbsp;&nbsp;namespace details { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template &lt;class E&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct can_dynamic_cast 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: std::integral_constant&lt;bool, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::is_polymorphic&lt;E&gt;::value &amp;&amp; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(!std::is_base_of&lt;std::nested_exception, E&gt;::value || 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::is_convertible&lt;E*, std::nested_exception*&gt;::value) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt; { }; 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template &lt;class T&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void rethrow_if_nested_impl(const T&amp; e, std::true_type) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if(auto nep = dynamic_cast&lt;const std::nested_exception*&gt;(std::addressof(e))) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nep-&gt;rethrow_nested(); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template &lt;class T&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;void rethrow_if_nested_impl(const T&amp; e, std::true_type) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if(auto nep = dynamic_cast&lt;const std::nested_exception*&gt;(std::addressof(e))) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nep-&gt;rethrow_nested(); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template &lt;class T&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void rethrow_if_nested_impl(const T&amp;, std::false_type) { } 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template &lt;class T&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;void rethrow_if_nested_impl(const T&amp;, std::false_type) { } 
+&nbsp;&nbsp;} 
 
  
-&nbsp;<wbr>&nbsp;template &lt;class T&gt; 
-&nbsp;<wbr>&nbsp;void rethrow_if_nested(const T&amp; t){ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;details::rethrow_if_nested_impl(t, details::can_dynamic_cast&lt;T&gt;()); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template &lt;class T&gt; 
+&nbsp;&nbsp;void rethrow_if_nested(const T&amp; t){ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;details::rethrow_if_nested_impl(t, details::can_dynamic_cast&lt;T&gt;()); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -113,15 +114,15 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;exception: run() failed 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;exception: Couldn't open nonexistent.file 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exception: basic_ios::clear
+&nbsp;&nbsp;exception: run() failed 
+&nbsp;&nbsp;&nbsp;exception: Couldn't open nonexistent.file 
+&nbsp;&nbsp;&nbsp;&nbsp;exception: basic_ios::clear
 
 <h2>See also</h2>
 
 nested_exception a mixin type to capture and store current exceptions 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 <i>(C++11)</i> 
 throw_with_nested throws its argument with std::nested_exception mixed in 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

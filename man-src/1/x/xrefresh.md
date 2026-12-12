@@ -49,7 +49,7 @@ description: "xrefresh – refresh all or part of an X screen"
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt>DISPLAY &#8211; To get default host and display number.</dt>
-<dd></dd></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/7-x/">X</a>(7)</p>
 <h2>BUGS</h2>

@@ -10,30 +10,29 @@ description: "pcsc-spy – A PC/SC spy command"
 
 <p> pcsc-spy &#8211; A PC/SC spy command </p>
 <h2>SYNOPSIS</h2>
-<p> pcsc-spy [<code>-n</code>|<code>&#8211;nocolor</code>] [<code>-d</code>|<code>&#8211;diffable</code>] [<code>-h</code>|<code>&#8211;help</code>] [<i>fifo_filename</i>]</p>
+<p> pcsc-spy [<code>-n</code>|<code>--nocolor</code>] [<code>-d</code>|<code>--diffable</code>] [<code>-h</code>|<code>--help</code>] [<i>fifo_filename</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> pcsc-spy displays PC/SC calls of an application. It must be used with the <i>libpcscspy.so</i> library. </p>
 <p> To be able to spy the PC/SC layer, the application flow must be modified so that all PC/SC calls are redirected. Two options are available:</p>
 <dl>
 <dt>&#8211; the application is linked with <i>libpcsclite.so.1</i></dt>
-<dd>
-</dd><dt>&#8211; the application loads the <i>libpcsclite.so.1</i> library using <i><a href="/docs/linux/man/3-dlopen/">dlopen</a></i>(3)</dt>
-<dd></dd></dl>
+<dt>&#8211; the application loads the <i>libpcsclite.so.1</i> library using <i><a href="/docs/linux/man/3-dlopen/">dlopen</a></i>(3)</dt>
+</dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;diffable</code></dt>
+<dt><code>-d</code>, <code>--diffable</code></dt>
 <dd> Demove the variable parts (like handler values) from the output so that two execution can be more easily compared.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display a short help text.</dd>
-<dt><code>-n</code>, <code>&#8211;nocolor</code></dt>
+<dt><code>-n</code>, <code>--nocolor</code></dt>
 <dd> Disable the output colorization (if you want redirect the output in a file for example).</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Print the version of the <i>pcsc-spy</i> program plus a copyright, a list of authors.</dd></dl>
 <h2>EXAMPLES</h2>
 <h3>Applications linked with libpcsclite.so.1</h3>
 <p> We will use the standard LD_PRELOAD loader option to load our spying library. </p>
 <p> Example:<br/>
-&nbsp;<wbr>LD_PRELOAD=/usr/lib/libpcscspy.so pcsc_scan</p>
+&nbsp;LD_PRELOAD=/usr/lib/libpcscspy.so pcsc_scan</p>
 <h3>Application loading libpcsclite.so.1</h3>
 <p> This is the case for the PC/SC wrappers like pyscard (for Python) and pcsc-perl (for Perl). The LD_PRELOAD mechanism can&#8217;t be used. Instead we replace the <i>libpcsclite.so.1</i> library by the spying one. </p>
 <p> You may use <i>install_spy.sh</i> and <i>uninstall_spy.sh</i> to install and uninstall the spying library. </p>
@@ -53,13 +52,13 @@ description: "pcsc-spy – A PC/SC spy command"
 <p> and run your PC/SC application.</p>
 <h3>Mac OS X</h3>
 <p> The installation is not automatic. In the pcsc-lite/src/spy directory do:<br/>
-&nbsp;<wbr>make framework </p>
+&nbsp;make framework </p>
 <p> Then copy the PCSC.framework directory in /tmp<br/>
-&nbsp;<wbr>cp -a&nbsp;<wbr>PCSC.framework&nbsp;<wbr>/tmp </p>
+&nbsp;cp -a&nbsp;PCSC.framework&nbsp;/tmp </p>
 <p> Copy the official PCSC.framework (binary only) in /tmp<br/>
-&nbsp;<wbr>cp&nbsp;<wbr>/System/Library/Frameworks/PCSC.framework/PCSC&nbsp;<wbr>/tmp </p>
+&nbsp;cp&nbsp;/System/Library/Frameworks/PCSC.framework/PCSC&nbsp;/tmp </p>
 <p> Run the application to debug as:<br/>
-&nbsp;<wbr>DYLD_FRAMEWORK_PATH=/tmp pcsctest</p>
+&nbsp;DYLD_FRAMEWORK_PATH=/tmp pcsctest</p>
 <h2>FILES</h2>
 <p> <i>~/pcsc-spy</i> FIFO file is used by <i>libpcsclite.so.1</i> to send the raw log lines</p>
 <h2>SEE ALSO</h2>

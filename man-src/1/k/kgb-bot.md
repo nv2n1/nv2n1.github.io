@@ -26,9 +26,9 @@ description: "kgb-bot – an IRC bot helping collaborative work"
     #chan repo commit message line 1
     #chan repo commit message line 2
 </pre>
-<p> There are no colour codes in the output, unless <code>&#8211;simulate-color</code> is also given.</p>
+<p> There are no colour codes in the output, unless <code>--simulate-color</code> is also given.</p>
 <dt>&#8211;simulate-color</dt>
-<dd> Include color codes in the file used by <code>&#8211;simulate</code>.</dd>
+<dd> Include color codes in the file used by <code>--simulate</code>.</dd>
 <dt>&#8211;debug</dt>
 <dd> Log additional debugging information </dd>
 </dl>

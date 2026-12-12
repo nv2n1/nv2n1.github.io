@@ -13,8 +13,7 @@ description: "rio_create_sysfs_dev_files – create RIO specific sysfs files"
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>device whose entries should be created</dd></dl>
+<dd>device whose entries should be created</dd></dl>
 <h2>Description</h2>
 <p>Create files when <i>rdev</i> is added to sysfs.</p>
 <h2>Author</h2>

@@ -13,8 +13,7 @@ description: "find_lock_entry – locate, pin and lock a page cache entry"
 <h2>Arguments</h2>
 <p><i>mapping</i></p>
 <dl>
-<dd>
-</dd><dd>the address_space to search</dd></dl>
+<dd>the address_space to search</dd></dl>
 <p> <i>offset</i></p>
 <dl>
 <dd>the page cache index</dd></dl>

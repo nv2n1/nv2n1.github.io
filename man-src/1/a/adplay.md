@@ -17,7 +17,7 @@ description: "adplay – AdPlay/UNIX console-based OPL2 audio player"
 <h2>EXIT STATUS</h2>
 <p> <code>adplay</code> returns 0 on successful operation. 1 is returned otherwise.</p>
 <h2>OUTPUT MECHANISMS</h2>
-<p> AdPlay/UNIX can play back using many different output mechanisms, which can be selected with the <code>-O</code> argument. The availability of a method depends on compile-time settings. Available methods are printed out after the help text, displayed with <code>&#8211;help</code>. </p>
+<p> AdPlay/UNIX can play back using many different output mechanisms, which can be selected with the <code>-O</code> argument. The availability of a method depends on compile-time settings. Available methods are printed out after the help text, displayed with <code>--help</code>. </p>
 <p> Next is a brief description of all output mechanisms, following their abbreviations:</p>
 <h3>oss &#8212; Open Sound System (OSS) driver</h3>
 <p> This output method is available on most Linux and other UNIX systems.</p>
@@ -39,63 +39,63 @@ description: "adplay – AdPlay/UNIX console-based OPL2 audio player"
 <p> The order of the option commandline parameters is not important, except for the <code>-d</code> option, which always has to be specified after an <code>-O</code> option.</p>
 <h3>Output selection:</h3>
 <dl>
-<dt><code>-O, &#8211;output=OUTPUT</code></dt>
-<dd> Specify output mechanism. Available mechanisms depend on compilation settings and are printed on <code>&#8211;help</code> output. A reasonable default is automatically selected, based on the availability of the output mechanisms.</dd></dl>
+<dt><code>-O, --output=OUTPUT</code></dt>
+<dd> Specify output mechanism. Available mechanisms depend on compilation settings and are printed on <code>--help</code> output. A reasonable default is automatically selected, based on the availability of the output mechanisms.</dd></dl>
 <h3>OSS driver (oss) specific:</h3>
 <dl>
-<dt><code>-d &#8211;device=FILE</code></dt>
+<dt><code>-d --device=FILE</code></dt>
 <dd> Set sound output device file to FILE. This is <code>/dev/dsp</code> by default.</dd></dl>
 <h3>Disk writer (disk) specific:</h3>
 <dl>
-<dt><code>-d &#8211;device=FILE</code></dt>
+<dt><code>-d --device=FILE</code></dt>
 <dd> Write sound data to FILE. The data is written in Microsoft RIFF WAVE format (little-endian). You can specify a single &#8216;-&#8216; to write to stdout instead. This option has no default and must be specified when the disk writer is to be used!</dd></dl>
 <h3>EsounD output (esound) specific:</h3>
 <dl>
-<dt><code>-d &#8211;device=URL</code></dt>
+<dt><code>-d --device=URL</code></dt>
 <dd> Connect to &quot;hostname:port&quot; combination in URL. Example: &quot;myhost.sound.net:1234&quot;. The default is &quot;localhost:16001&quot;.</dd></dl>
 <h3>ALSA driver (alsa) specific:</h3>
 <dl>
-<dt><code>-d &#8211;device=DEVICE</code></dt>
+<dt><code>-d --device=DEVICE</code></dt>
 <dd> Set sound output device to DEVICE. This is <code>plughw:0,0</code> by default.</dd></dl>
 <h3>Playback quality:</h3>
 <dl>
-<dt><code>-8, &#8211;8bit</code></dt>
+<dt><code>-8, --8bit</code></dt>
 <dd> Use only 8-bit samples for playback.</dd>
-<dt><code>&#8211;16bit</code></dt>
+<dt><code>--16bit</code></dt>
 <dd> Use only 16-bit samples for playback (default).</dd>
-<dt><code>-f, &#8211;freq=FREQ</code></dt>
+<dt><code>-f, --freq=FREQ</code></dt>
 <dd> Set playback frequency to FREQ, in Hz. This is 44100Hz by default.</dd>
-<dt><code>&#8211;stereo</code></dt>
+<dt><code>--stereo</code></dt>
 <dd> Use only stereo samples for playback. The sound stream is just doubled, no further audio processing is done. This option is pretty useless unless you have very obscure audio hardware that only accepts stereo streams. AdPlug only generates mono streams because the OPL2 only generates mono sound.</dd>
-<dt><code>&#8211;mono</code></dt>
+<dt><code>--mono</code></dt>
 <dd> Use only mono samples for playback (default).</dd>
-<dt><code>-b &#8211;buffer=SIZE</code></dt>
+<dt><code>-b --buffer=SIZE</code></dt>
 <dd> Set sound buffer size to SIZE samples. If you notice sound skipping with the default setting, try a greater buffer size. Note that this is measured in samples, not bytes! This is 2048 samples by default. Only the OSS, SDL, ALSA and libao output drivers support this option.</dd></dl>
 <h3>Informative output:</h3>
 <dl>
-<dt><code>-i &#8211;instruments</code></dt>
+<dt><code>-i --instruments</code></dt>
 <dd> Display instrument names (if available).</dd>
-<dt><code>-r &#8211;realtime</code></dt>
+<dt><code>-r --realtime</code></dt>
 <dd> Display realtime playback information, while playing. This will display a one-line status bar, containing essential playback information.</dd>
-<dt><code>-m &#8211;message</code></dt>
+<dt><code>-m --message</code></dt>
 <dd> Display the song message (if available).</dd>
-<dt></dt></dl>
+</dl>
 <h3>Playback:</h3>
-<dd> <code>-s &#8211;subsong=N</code> Play subsong number N, instead of the first subsong. Only useful for file formats that support multiple subsongs.</dd>
+<dd> <code>-s --subsong=N</code> Play subsong number N, instead of the first subsong. Only useful for file formats that support multiple subsongs.</dd>
 <dl>
-<dt><code>-o &#8211;once</code></dt>
+<dt><code>-o --once</code></dt>
 <dd> Play just once, don&#8217;t loop. This will exit <code>adplay</code> after the song ended. This is the default when multiple <code>FILEs</code> are given.</dd></dl>
 <h3>Miscellaneous:</h3>
 <dl>
-<dt><code>-D, &#8211;database=FILE</code></dt>
+<dt><code>-D, --database=FILE</code></dt>
 <dd> Additionally use database file FILE. This option may be specified multiple times. Each database file is additionally merged with the others, creating one large database on the fly.</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Be more quiet.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Be more verbose.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show version of program.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Simon Peter &lt;dn.tlp [at] gmx.net&gt; </p>

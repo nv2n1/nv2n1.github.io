@@ -111,10 +111,8 @@ description: "corosync.conf – corosync executive configuration file"
 <dd>This specifies that the code function name should be printed. The default is off.  The following options are valid both for top level logging directive and they can be overridden in logger_subsys entries.</dd>
 <dl>
 <dt>to_stderr</dt>
-<dd>
-</dd><dt>to_logfile</dt>
-<dd>
-</dd><dt>to_syslog</dt>
+<dt>to_logfile</dt>
+<dt>to_syslog</dt>
 <dd>These specify the destination of logging output. Any combination of these options may be specified. Valid options are <code>yes</code> and <code>no.</code> The default is syslog and stderr. Please note, if you are using to_logfile and want to rotate the file, use <a href="/docs/linux/man/8-logrotate/">logrotate</a>(8) with the option <code>copytruncate.</code> eg.</dd>
 <dl>
 <dd>

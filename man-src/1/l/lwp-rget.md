@@ -5,6 +5,7 @@ name: "lwp-rget"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lwp-rget/"
+description: "lwp-rget - Retrieve web documents recursively"
 ---
 
 lwp-rget - Retrieve web documents recursively 
@@ -41,11 +42,11 @@ lwp - rget[--verbose] [--auth = USER:PASS][--depth = N][--hier][--iis][--keepext
 </dd><dt>--limit=<i>n</i>
 </dt><dd> Limit the number of documents to get. The default limit is 50.
 </dd><dt>--nospace
-</dt><dd> Changes spaces in all URLs to underscore characters (_). Useful when downloading files from sites serving URLs with spaces in them.<tt>&nbsp;<wbr>&nbsp;<wbr></tt>Does not
+</dt><dd> Changes spaces in all URLs to underscore characters (_). Useful when downloading files from sites serving URLs with spaces in them.<tt>&nbsp;&nbsp;</tt>Does not
  remove spaces from fragments, e.g., ``file.html#somewhere in here''.
 </dd><dt>--prefix=<i>url_prefix</i>
 </dt><dd> Limit the links to follow. Only URLs that start the prefix string are followed. 
- The default prefix is set as the ``directory'' of the initial URL to follow.<tt>&nbsp;<wbr></tt> For instance if we start lwp-rget with the URL
+ The default prefix is set as the ``directory'' of the initial URL to follow.<tt>&nbsp;</tt> For instance if we start lwp-rget with the URL
  <tt>&quot;<a rel="nofollow" HREF="http://www.sn.no/foo/bar.html">http://www.sn.no/foo/bar.html</a>&quot;</tt>, then prefix will be set to <tt>&quot;<a rel="nofollow" HREF="http://www.sn.no/foo/">http://www.sn.no/foo/</a>&quot;</tt>. 
  Use <tt>&quot;--prefix=''&quot;</tt> if you don't want the fetching to be limited by any prefix.
 </dd><dt>--sleep=<i>n</i>

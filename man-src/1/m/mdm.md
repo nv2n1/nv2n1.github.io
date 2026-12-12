@@ -21,13 +21,13 @@ description: "MDM – The MDM Display Manager"
 <dl>
 <dt><code>-nodaemon</code></dt>
 <dd> Do not fork into the background</dd>
-<dt><code>&#8211;no-console</code></dt>
+<dt><code>--no-console</code></dt>
 <dd> No console (local) servers to be run</dd>
-<dt><code>&#8211;preserve-ld-vars</code></dt>
+<dt><code>--preserve-ld-vars</code></dt>
 <dd> Preserve LD_* variables</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the MDM version</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print simple description of accepted options</dd></dl>
 <p> <code>mdmsetup</code> accepts all standard GNOME options.</p>
 <h2>CONFIGURATION</h2>

@@ -36,8 +36,7 @@ int pkey_mprotect(void *addr, size_t len, int prot, int pkey);
 <dd> The memory should have strong access ordering. This feature is specific to the PowerPC architecture (version 2.06 of the architecture specification adds the SAO CPU feature, and it is available on POWER 7 or PowerPC A2, for example).</dd></dl>
 <p> Additionally (since Linux 2.6.0), <i>prot</i> can have one of the following flags set:</p>
 <dl>
-<dt>
-</dt><dd> <code>PROT_GROWSUP</code> Apply the protection mode up to the end of a mapping that grows upwards. (Such mappings are created for the stack area on architectures&#8212;for example, HP-PARISC&#8212;that have an upwardly growing stack.)</dd>
+<dd> <code>PROT_GROWSUP</code> Apply the protection mode up to the end of a mapping that grows upwards. (Such mappings are created for the stack area on architectures&#8212;for example, HP-PARISC&#8212;that have an upwardly growing stack.)</dd>
 <dt><code>PROT_GROWSDOWN</code></dt>
 <dd> Apply the protection mode down to the beginning of a mapping that grows downward (which should be a stack segment or a segment mapped with the <code>MAP_GROWSDOWN</code> flag set).</dd></dl>
 <p> Like <code>mprotect</code>(), <code>pkey_mprotect</code>() changes the protection on the pages specified by <i>addr</i> and <i>len</i>. The <i>pkey</i> argument specifies the protection key (see <code><a href="/docs/linux/man/7-pkeys/">pkeys</a></code>(7)) to assign to the memory. The protection key must be allocated with <code><a href="/docs/linux/man/2-pkey_alloc/">pkey_alloc</a></code>(2) before it is passed to <code>pkey_mprotect</code>(). For an example of the use of this system call, see <code><a href="/docs/linux/man/7-pkeys/">pkeys</a></code>(7).</p>
@@ -82,43 +81,43 @@ int pkey_mprotect(void *addr, size_t len, int prot, int pkey);
 <h3>Program source</h3>
 <p> #include &lt;unistd.h&gt; #include &lt;signal.h&gt; #include &lt;stdio.h&gt; #include &lt;malloc.h&gt; #include &lt;stdlib.h&gt; #include &lt;errno.h&gt; #include &lt;sys/mman.h&gt; </p>
 <p> #define handle_error(msg) \<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;do&nbsp;{&nbsp;perror(msg);&nbsp;exit(EXIT_FAILURE);&nbsp;}&nbsp;while&nbsp;(0) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;do&nbsp;{&nbsp;perror(msg);&nbsp;exit(EXIT_FAILURE);&nbsp;}&nbsp;while&nbsp;(0) </p>
 <p> static char *buffer; </p>
 <p> static void handler(int sig, siginfo_t *si, void *unused) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Note: calling printf()&nbsp;from a signal handler is not safe<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(and should not be done in production programs), since<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf()&nbsp;is not async-signal-safe;&nbsp;see&nbsp;<a href="/docs/linux/man/7-signal-safety/">signal-safety</a>(7).<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Nevertheless, we use printf()&nbsp;here as a simple way of<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;showing that the handler was called.&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Got SIGSEGV at address:&nbsp;%p
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Note: calling printf()&nbsp;from a signal handler is not safe<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(and should not be done in production programs), since<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf()&nbsp;is not async-signal-safe;&nbsp;see&nbsp;<a href="/docs/linux/man/7-signal-safety/">signal-safety</a>(7).<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Nevertheless, we use printf()&nbsp;here as a simple way of<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;showing that the handler was called.&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Got SIGSEGV at address:&nbsp;%p
 &quot;, si-&gt;si_addr);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); } </p>
 <p> int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int pagesize;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sigaction sa; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sa.sa_flags&nbsp;=&nbsp;SA_SIGINFO;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sigemptyset(&amp;sa.sa_mask);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sa.sa_sigaction&nbsp;=&nbsp;handler;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(sigaction(SIGSEGV,&nbsp;&amp;sa, NULL)&nbsp;==&nbsp;-1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;sigaction&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pagesize&nbsp;=&nbsp;sysconf(_SC_PAGE_SIZE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(pagesize&nbsp;==&nbsp;-1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;sysconf&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Allocate a buffer aligned on a page boundary;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;initial protection is PROT_READ | PROT_WRITE&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;buffer&nbsp;=&nbsp;memalign(pagesize, 4&nbsp;*&nbsp;pagesize);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(buffer&nbsp;==&nbsp;NULL)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;memalign&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Start of region:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%p
+&nbsp;&nbsp;&nbsp;&nbsp;int pagesize;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sigaction sa; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;sa.sa_flags&nbsp;=&nbsp;SA_SIGINFO;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sigemptyset(&amp;sa.sa_mask);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sa.sa_sigaction&nbsp;=&nbsp;handler;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(sigaction(SIGSEGV,&nbsp;&amp;sa, NULL)&nbsp;==&nbsp;-1)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;sigaction&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;pagesize&nbsp;=&nbsp;sysconf(_SC_PAGE_SIZE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(pagesize&nbsp;==&nbsp;-1)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;sysconf&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Allocate a buffer aligned on a page boundary;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initial protection is PROT_READ | PROT_WRITE&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;buffer&nbsp;=&nbsp;memalign(pagesize, 4&nbsp;*&nbsp;pagesize);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(buffer&nbsp;==&nbsp;NULL)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;memalign&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Start of region:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%p
 &quot;, buffer); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(mprotect(buffer&nbsp;+&nbsp;pagesize&nbsp;*&nbsp;2, pagesize,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;PROT_READ)&nbsp;==&nbsp;-1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;mprotect&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(char&nbsp;*p&nbsp;=&nbsp;buffer&nbsp;;&nbsp;;&nbsp;)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*(p++)&nbsp;=&nbsp;&#8216;a&#8217;; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Loop completed
-&quot;);&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Should never happen&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(mprotect(buffer&nbsp;+&nbsp;pagesize&nbsp;*&nbsp;2, pagesize,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PROT_READ)&nbsp;==&nbsp;-1)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;mprotect&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(char&nbsp;*p&nbsp;=&nbsp;buffer&nbsp;;&nbsp;;&nbsp;)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*(p++)&nbsp;=&nbsp;&#8216;a&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Loop completed
+&quot;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Should never happen&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2), <code><a href="/docs/linux/man/3-sysconf/">sysconf</a></code>(3), <code><a href="/docs/linux/man/7-pkeys/">pkeys</a></code>(7)</p>
 <h2>COLOPHON</h2>

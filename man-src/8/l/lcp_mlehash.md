@@ -18,7 +18,7 @@ description: "lcp_mlehash – generate a SHA-1 hash of a TXT MLE binary file sui
 <dd>File name of the MLE binary. If it is a gzip file then it will be un-ziped before hashing.</dd>
 <dt><code>-v</code></dt>
 <dd>Verbose mode, display progress indications.</dd>
-<dt><code>-c&nbsp;<wbr></code><i>cmdline</i></dt>
+<dt><code>-c&nbsp;</code><i>cmdline</i></dt>
 <dd>Specify quote-delimited command line. It is important to specify the command line that is used when launching the MLE or the hash will not match what is calculated by SINIT.</dd>
 <dt><code>-h</code></dt>
 <dd>Print out the help message.</dd></dl>

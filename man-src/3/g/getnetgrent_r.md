@@ -22,10 +22,10 @@ int innetgr(const char *netgroup, const char *host,
 </code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>setnetgrent</code>(), <code>endnetgrent</code>(), <code>getnetgrent</code>(), <code>getnetgrent_r</code>(), <code>innetgr</code>():<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Since glibc 2.19:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Glibc 2.19 and earlier:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</p>
+&nbsp;&nbsp;&nbsp;&nbsp;Since glibc 2.19:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Glibc 2.19 and earlier:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</p>
 <h2>DESCRIPTION</h2>
 <p> The <i>netgroup</i> is a SunOS invention. A netgroup database is a list of string triples (<i>hostname</i>, <i>username</i>, <i>domainname</i>) or other netgroup names. Any of the elements in a triple can be empty, which means that anything matches. The functions described here allow access to the netgroup databases. The file <i>/etc/nsswitch.conf</i> defines what database is searched. </p>
 <p> The <code>setnetgrent</code>() call defines the netgroup that will be searched by subsequent <code>getnetgrent</code>() calls. The <code>getnetgrent</code>() function retrieves the next netgroup entry, and returns pointers in <i>host</i>, <i>user</i>, <i>domain</i>. A null pointer means that the corresponding entry matches any string. The pointers are valid only as long as there is no call to other netgroup-related functions. To avoid this problem you can use the GNU function <code>getnetgrent_r</code>() that stores the strings in the supplied buffer. To free all allocated buffers use <code>endnetgrent</code>(). </p>

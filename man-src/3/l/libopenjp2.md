@@ -57,174 +57,174 @@ description: "libopenjp2 – a library for reading and writing JPEG2000 image fi
 <h2>DECOMPRESSION PARAMETERS</h2>
 <p> typedef struct opj_dparameters<br/>
  {<br/>
-&nbsp;<wbr>/*<br/>
-&nbsp;<wbr>Set the number of highest resolution levels to be discarded.<br/>
-&nbsp;<wbr>The image resolution is effectively divided by 2 to the power&nbsp;<wbr><br/>
-&nbsp;<wbr>of the number of discarded levels.<br/>
-&nbsp;<wbr>The reduce factor is limited by the smallest total number of&nbsp;<wbr><br/>
-&nbsp;<wbr>decomposition levels among tiles.<br/>
-&nbsp;<wbr>if&nbsp;<wbr>!=&nbsp;<wbr>0, then original dimension divided by 2^(reduce);<br/>
-&nbsp;<wbr>if&nbsp;<wbr>==&nbsp;<wbr>0 or not used, image is decoded to the full resolution<br/>
-&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>cp_reduce;<br/>
-&nbsp;<wbr>/*<br/>
-&nbsp;<wbr>Set the maximum number of quality layers to decode.<br/>
-&nbsp;<wbr>If there are less quality layers than the specified number,&nbsp;<wbr><br/>
-&nbsp;<wbr>all the quality layers are decoded.<br/>
-&nbsp;<wbr>if&nbsp;<wbr>!=&nbsp;<wbr>0, then only the first&nbsp;<wbr>&quot;layer&quot;&nbsp;<wbr>layers are decoded;<br/>
-&nbsp;<wbr>if&nbsp;<wbr>==&nbsp;<wbr>0 or not used, all the quality layers are decoded<br/>
-&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>cp_layer; </p>
-<p>&nbsp;<wbr>/*command line encoder parameters&nbsp;<wbr>(not used inside the library)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>input file name&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>char</code>&nbsp;<wbr>infile[OPJ_PATH_LEN];<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>output file name&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>char</code>&nbsp;<wbr>outfile[OPJ_PATH_LEN];<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>input file format: see OPJ_CODEC_FORMAT&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>decod_format;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>output file format&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>cod_format; </p>
-<p>&nbsp;<wbr>/*JPWL decoding parameters&nbsp;<wbr>*/<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>activates the JPWL correction capabilities&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>bool</code>&nbsp;<wbr>jpwl_correct;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>expected number of components&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>jpwl_exp_comps;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>maximum number of tiles&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>jpwl_max_tiles; </p>
-<p>&nbsp;<wbr>/*<br/>
-&nbsp;<wbr>Specify whether the decoding should be done on the entire&nbsp;<wbr><br/>
-&nbsp;<wbr>codestream, or be limited to the main header<br/>
-&nbsp;<wbr>Limiting the decoding to the main header makes it possible&nbsp;<wbr><br/>
-&nbsp;<wbr>to extract the characteristics of the codestream<br/>
-&nbsp;<wbr>if&nbsp;<wbr>==&nbsp;<wbr>NO_LIMITATION, the entire codestream is decoded;<br/>
-&nbsp;<wbr>if&nbsp;<wbr>==&nbsp;<wbr>LIMIT_TO_MAIN_HEADER, only the main header is decoded;<br/>
-&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>OPJ_LIMIT_DECODING</code>&nbsp;<wbr>cp_limit_decoding;<br/>
+&nbsp;/*<br/>
+&nbsp;Set the number of highest resolution levels to be discarded.<br/>
+&nbsp;The image resolution is effectively divided by 2 to the power&nbsp;<br/>
+&nbsp;of the number of discarded levels.<br/>
+&nbsp;The reduce factor is limited by the smallest total number of&nbsp;<br/>
+&nbsp;decomposition levels among tiles.<br/>
+&nbsp;if&nbsp;!=&nbsp;0, then original dimension divided by 2^(reduce);<br/>
+&nbsp;if&nbsp;==&nbsp;0 or not used, image is decoded to the full resolution<br/>
+&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;cp_reduce;<br/>
+&nbsp;/*<br/>
+&nbsp;Set the maximum number of quality layers to decode.<br/>
+&nbsp;If there are less quality layers than the specified number,&nbsp;<br/>
+&nbsp;all the quality layers are decoded.<br/>
+&nbsp;if&nbsp;!=&nbsp;0, then only the first&nbsp;&quot;layer&quot;&nbsp;layers are decoded;<br/>
+&nbsp;if&nbsp;==&nbsp;0 or not used, all the quality layers are decoded<br/>
+&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;cp_layer; </p>
+<p>&nbsp;/*command line encoder parameters&nbsp;(not used inside the library)&nbsp;*/<br/>
+&nbsp;/*&nbsp;input file name&nbsp;*/<br/>
+&nbsp;<code>char</code>&nbsp;infile[OPJ_PATH_LEN];<br/>
+&nbsp;/*&nbsp;output file name&nbsp;*/<br/>
+&nbsp;<code>char</code>&nbsp;outfile[OPJ_PATH_LEN];<br/>
+&nbsp;/*&nbsp;input file format: see OPJ_CODEC_FORMAT&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;decod_format;<br/>
+&nbsp;/*&nbsp;output file format&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;cod_format; </p>
+<p>&nbsp;/*JPWL decoding parameters&nbsp;*/<br/>
+&nbsp;/*&nbsp;activates the JPWL correction capabilities&nbsp;*/<br/>
+&nbsp;<code>bool</code>&nbsp;jpwl_correct;<br/>
+&nbsp;/*&nbsp;expected number of components&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;jpwl_exp_comps;<br/>
+&nbsp;/*&nbsp;maximum number of tiles&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;jpwl_max_tiles; </p>
+<p>&nbsp;/*<br/>
+&nbsp;Specify whether the decoding should be done on the entire&nbsp;<br/>
+&nbsp;codestream, or be limited to the main header<br/>
+&nbsp;Limiting the decoding to the main header makes it possible&nbsp;<br/>
+&nbsp;to extract the characteristics of the codestream<br/>
+&nbsp;if&nbsp;==&nbsp;NO_LIMITATION, the entire codestream is decoded;<br/>
+&nbsp;if&nbsp;==&nbsp;LIMIT_TO_MAIN_HEADER, only the main header is decoded;<br/>
+&nbsp;*/<br/>
+&nbsp;<code>OPJ_LIMIT_DECODING</code>&nbsp;cp_limit_decoding;<br/>
  } opj_dparameters_t; </p>
 <h2>COMPRESSION PARAMETERS</h2>
 <p> typedef struct opj_cparameters<br/>
  {<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>size of tile: tile_size_on&nbsp;<wbr>=&nbsp;<wbr>false&nbsp;<wbr>(not in argument)&nbsp;<wbr><br/>
-&nbsp;<wbr>or tile_size_on&nbsp;<wbr>=&nbsp;<wbr>true&nbsp;<wbr>(in argument)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>bool</code>&nbsp;<wbr>tile_size_on;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>XTOsiz&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>cp_tx0;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>YTOsiz&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>cp_ty0;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>XTsiz&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>cp_tdx;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>YTsiz&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>cp_tdy;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>allocation by rate/distortion&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>cp_disto_alloc;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>allocation by fixed layer&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>cp_fixed_alloc;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>add fixed_quality&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>cp_fixed_quality;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>fixed layer&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int&nbsp;<wbr>*</code>cp_matrice;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>comment for coding&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>char&nbsp;<wbr>*</code>cp_comment;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>coding style&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>csty;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>progression order:<br/>
-&nbsp;<wbr>PROG_UNKNOWN, LRCP(default), RLCP, RPCL, PCRL, CPRL&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>OPJ_PROG_ORDER</code>&nbsp;<wbr>prog_order;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>progression order changes&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>opj_poc_t</code>&nbsp;<wbr>POC[32];<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>number of progression order changes&nbsp;<wbr>(POC), default: 0&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>numpocs;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>number of layers&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>tcp_numlayers;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>rates of layers&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>float</code>&nbsp;<wbr>tcp_rates[100];<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>different psnr for successive layers&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>float</code>&nbsp;<wbr>tcp_distoratio[100];<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>number of resolutions&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>numresolution;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>initial code block width, default: 64&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>cblockw_init;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>initial code block height, default: 64&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>cblockh_init;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>mode switch&nbsp;<wbr>(cblk_style)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>1 : use the irreversible DWT 9-7,&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>0 : use lossless compression&nbsp;<wbr>(default)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>irreversible;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>region of interest: affected component in&nbsp;<wbr>[0..3],&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>-1 means no ROI&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>roi_compno;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>region of interest: upshift value&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>roi_shift;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>number of precinct size specifications&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>res_spec;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>initial precinct width&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>prcw_init[J2K_MAXRLVLS];<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>initial precinct height&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>prch_init[J2K_MAXRLVLS]; </p>
-<p>&nbsp;<wbr>/*command line encoder parameters&nbsp;<wbr>(not used inside the library)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>input file name&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>char</code>&nbsp;<wbr>infile[OPJ_PATH_LEN];<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>output file name&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>char</code>&nbsp;<wbr>outfile[OPJ_PATH_LEN];<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>DEPRECATED. Index generation is now handeld with the&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>opj_encode_with_info()&nbsp;<wbr>function. Set to NULL&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>index_on;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>DEPRECATED. Index generation is now handeld with the&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>opj_encode_with_info()&nbsp;<wbr>function. Set to NULL&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>char</code>&nbsp;<wbr>index[OPJ_PATH_LEN];<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>subimage encoding: origin image offset in x direction&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>image_offset_x0;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>subimage encoding: origin image offset in y direction&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>image_offset_y0;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>subsampling value for dx&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>subsampling_dx;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>subsampling value for dy&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>subsampling_dy;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>input file format&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>decod_format;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>output file format: see OPJ_CODEC_FORMAT&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>cod_format; </p>
-<p>&nbsp;<wbr>/*JPWL encoding parameters&nbsp;<wbr>*/<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>enables writing of EPC in MH, thus activating JPWL&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>bool</code>&nbsp;<wbr>jpwl_epc_on;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>error protection method for MH&nbsp;<wbr>(0,1,16,32,37-128)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>jpwl_hprot_MH;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>tile number of header protection specification&nbsp;<wbr>(&gt;=0)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>jpwl_hprot_TPH_tileno[JPWL_MAX_NO_TILESPECS];<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>error protection methods for TPHs&nbsp;<wbr>(0,1,16,32,37-128)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>jpwl_hprot_TPH[JPWL_MAX_NO_TILESPECS];<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>tile number of packet protection specification&nbsp;<wbr>(&gt;=0)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>jpwl_pprot_tileno[JPWL_MAX_NO_PACKSPECS];<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>packet number of packet protection specification&nbsp;<wbr>(&gt;=0)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>jpwl_pprot_packno[JPWL_MAX_NO_PACKSPECS];<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>error protection methods for packets&nbsp;<wbr>(0,1,16,32,37-128)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>jpwl_pprot[JPWL_MAX_NO_PACKSPECS];<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>enables writing of ESD,&nbsp;<wbr>(0=no/1/2 bytes)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>jpwl_sens_size;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>sensitivity addressing size&nbsp;<wbr>(0=auto/2/4 bytes)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>jpwl_sens_addr;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>sensitivity range&nbsp;<wbr>(0-3)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>jpwl_sens_range;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>sensitivity method for MH&nbsp;<wbr>(-1=no,0-7)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>jpwl_sens_MH;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>tile number of sensitivity specification&nbsp;<wbr>(&gt;=0)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>jpwl_sens_TPH_tileno[JPWL_MAX_NO_TILESPECS];<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>sensitivity methods for TPHs&nbsp;<wbr>(-1=no,0-7)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>jpwl_sens_TPH[JPWL_MAX_NO_TILESPECS]; </p>
-<p>&nbsp;<wbr>/*&nbsp;<wbr>Digital Cinema compliance: OFF-not compliant,&nbsp;<wbr><br/>
-&nbsp;<wbr>CINEMA2K_24, CINEMA2K_48, CINEMA4K_24&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>OPJ_CINEMA_MODE</code>&nbsp;<wbr>cp_cinema;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>Maximum rate for each component.&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>If&nbsp;<wbr>==&nbsp;<wbr>0, component size limitation is not considered&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>int</code>&nbsp;<wbr>max_comp_size;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>Profile name*/<br/>
-&nbsp;<wbr><code>OPJ_RSIZ_CAPABILITIES</code>&nbsp;<wbr>cp_rsiz;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>Tile part generation*/<br/>
-&nbsp;<wbr><code>char</code>&nbsp;<wbr>tp_on;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>Flag for Tile part generation*/<br/>
-&nbsp;<wbr><code>char</code>&nbsp;<wbr>tp_flag;<br/>
-&nbsp;<wbr>/*&nbsp;<wbr>MCT&nbsp;<wbr>(multiple component transform)&nbsp;<wbr>*/<br/>
-&nbsp;<wbr><code>char</code>&nbsp;<wbr>tcp_mct;<br/>
+&nbsp;/*&nbsp;size of tile: tile_size_on&nbsp;=&nbsp;false&nbsp;(not in argument)&nbsp;<br/>
+&nbsp;or tile_size_on&nbsp;=&nbsp;true&nbsp;(in argument)&nbsp;*/<br/>
+&nbsp;<code>bool</code>&nbsp;tile_size_on;<br/>
+&nbsp;/*&nbsp;XTOsiz&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;cp_tx0;<br/>
+&nbsp;/*&nbsp;YTOsiz&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;cp_ty0;<br/>
+&nbsp;/*&nbsp;XTsiz&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;cp_tdx;<br/>
+&nbsp;/*&nbsp;YTsiz&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;cp_tdy;<br/>
+&nbsp;/*&nbsp;allocation by rate/distortion&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;cp_disto_alloc;<br/>
+&nbsp;/*&nbsp;allocation by fixed layer&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;cp_fixed_alloc;<br/>
+&nbsp;/*&nbsp;add fixed_quality&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;cp_fixed_quality;<br/>
+&nbsp;/*&nbsp;fixed layer&nbsp;*/<br/>
+&nbsp;<code>int&nbsp;*</code>cp_matrice;<br/>
+&nbsp;/*&nbsp;comment for coding&nbsp;*/<br/>
+&nbsp;<code>char&nbsp;*</code>cp_comment;<br/>
+&nbsp;/*&nbsp;coding style&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;csty;<br/>
+&nbsp;/*&nbsp;progression order:<br/>
+&nbsp;PROG_UNKNOWN, LRCP(default), RLCP, RPCL, PCRL, CPRL&nbsp;*/<br/>
+&nbsp;<code>OPJ_PROG_ORDER</code>&nbsp;prog_order;<br/>
+&nbsp;/*&nbsp;progression order changes&nbsp;*/<br/>
+&nbsp;<code>opj_poc_t</code>&nbsp;POC[32];<br/>
+&nbsp;/*&nbsp;number of progression order changes&nbsp;(POC), default: 0&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;numpocs;<br/>
+&nbsp;/*&nbsp;number of layers&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;tcp_numlayers;<br/>
+&nbsp;/*&nbsp;rates of layers&nbsp;*/<br/>
+&nbsp;<code>float</code>&nbsp;tcp_rates[100];<br/>
+&nbsp;/*&nbsp;different psnr for successive layers&nbsp;*/<br/>
+&nbsp;<code>float</code>&nbsp;tcp_distoratio[100];<br/>
+&nbsp;/*&nbsp;number of resolutions&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;numresolution;<br/>
+&nbsp;/*&nbsp;initial code block width, default: 64&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;cblockw_init;<br/>
+&nbsp;/*&nbsp;initial code block height, default: 64&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;cblockh_init;<br/>
+&nbsp;/*&nbsp;mode switch&nbsp;(cblk_style)&nbsp;*/<br/>
+&nbsp;/*&nbsp;1 : use the irreversible DWT 9-7,&nbsp;<br/>
+&nbsp;&nbsp;0 : use lossless compression&nbsp;(default)&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;irreversible;<br/>
+&nbsp;/*&nbsp;region of interest: affected component in&nbsp;[0..3],&nbsp;<br/>
+&nbsp;&nbsp;-1 means no ROI&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;roi_compno;<br/>
+&nbsp;/*&nbsp;region of interest: upshift value&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;roi_shift;<br/>
+&nbsp;/*&nbsp;number of precinct size specifications&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;res_spec;<br/>
+&nbsp;/*&nbsp;initial precinct width&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;prcw_init[J2K_MAXRLVLS];<br/>
+&nbsp;/*&nbsp;initial precinct height&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;prch_init[J2K_MAXRLVLS]; </p>
+<p>&nbsp;/*command line encoder parameters&nbsp;(not used inside the library)&nbsp;*/<br/>
+&nbsp;/*&nbsp;input file name&nbsp;*/<br/>
+&nbsp;<code>char</code>&nbsp;infile[OPJ_PATH_LEN];<br/>
+&nbsp;/*&nbsp;output file name&nbsp;*/<br/>
+&nbsp;<code>char</code>&nbsp;outfile[OPJ_PATH_LEN];<br/>
+&nbsp;/*&nbsp;DEPRECATED. Index generation is now handeld with the&nbsp;<br/>
+&nbsp;&nbsp;opj_encode_with_info()&nbsp;function. Set to NULL&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;index_on;<br/>
+&nbsp;/*&nbsp;DEPRECATED. Index generation is now handeld with the&nbsp;<br/>
+&nbsp;&nbsp;opj_encode_with_info()&nbsp;function. Set to NULL&nbsp;*/<br/>
+&nbsp;<code>char</code>&nbsp;index[OPJ_PATH_LEN];<br/>
+&nbsp;/*&nbsp;subimage encoding: origin image offset in x direction&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;image_offset_x0;<br/>
+&nbsp;/*&nbsp;subimage encoding: origin image offset in y direction&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;image_offset_y0;<br/>
+&nbsp;/*&nbsp;subsampling value for dx&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;subsampling_dx;<br/>
+&nbsp;/*&nbsp;subsampling value for dy&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;subsampling_dy;<br/>
+&nbsp;/*&nbsp;input file format&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;decod_format;<br/>
+&nbsp;/*&nbsp;output file format: see OPJ_CODEC_FORMAT&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;cod_format; </p>
+<p>&nbsp;/*JPWL encoding parameters&nbsp;*/<br/>
+&nbsp;/*&nbsp;enables writing of EPC in MH, thus activating JPWL&nbsp;*/<br/>
+&nbsp;<code>bool</code>&nbsp;jpwl_epc_on;<br/>
+&nbsp;/*&nbsp;error protection method for MH&nbsp;(0,1,16,32,37-128)&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;jpwl_hprot_MH;<br/>
+&nbsp;/*&nbsp;tile number of header protection specification&nbsp;(&gt;=0)&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;jpwl_hprot_TPH_tileno[JPWL_MAX_NO_TILESPECS];<br/>
+&nbsp;/*&nbsp;error protection methods for TPHs&nbsp;(0,1,16,32,37-128)&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;jpwl_hprot_TPH[JPWL_MAX_NO_TILESPECS];<br/>
+&nbsp;/*&nbsp;tile number of packet protection specification&nbsp;(&gt;=0)&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;jpwl_pprot_tileno[JPWL_MAX_NO_PACKSPECS];<br/>
+&nbsp;/*&nbsp;packet number of packet protection specification&nbsp;(&gt;=0)&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;jpwl_pprot_packno[JPWL_MAX_NO_PACKSPECS];<br/>
+&nbsp;/*&nbsp;error protection methods for packets&nbsp;(0,1,16,32,37-128)&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;jpwl_pprot[JPWL_MAX_NO_PACKSPECS];<br/>
+&nbsp;/*&nbsp;enables writing of ESD,&nbsp;(0=no/1/2 bytes)&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;jpwl_sens_size;<br/>
+&nbsp;/*&nbsp;sensitivity addressing size&nbsp;(0=auto/2/4 bytes)&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;jpwl_sens_addr;<br/>
+&nbsp;/*&nbsp;sensitivity range&nbsp;(0-3)&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;jpwl_sens_range;<br/>
+&nbsp;/*&nbsp;sensitivity method for MH&nbsp;(-1=no,0-7)&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;jpwl_sens_MH;<br/>
+&nbsp;/*&nbsp;tile number of sensitivity specification&nbsp;(&gt;=0)&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;jpwl_sens_TPH_tileno[JPWL_MAX_NO_TILESPECS];<br/>
+&nbsp;/*&nbsp;sensitivity methods for TPHs&nbsp;(-1=no,0-7)&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;jpwl_sens_TPH[JPWL_MAX_NO_TILESPECS]; </p>
+<p>&nbsp;/*&nbsp;Digital Cinema compliance: OFF-not compliant,&nbsp;<br/>
+&nbsp;CINEMA2K_24, CINEMA2K_48, CINEMA4K_24&nbsp;*/<br/>
+&nbsp;<code>OPJ_CINEMA_MODE</code>&nbsp;cp_cinema;<br/>
+&nbsp;/*&nbsp;Maximum rate for each component.&nbsp;<br/>
+&nbsp;&nbsp;If&nbsp;==&nbsp;0, component size limitation is not considered&nbsp;*/<br/>
+&nbsp;<code>int</code>&nbsp;max_comp_size;<br/>
+&nbsp;/*&nbsp;Profile name*/<br/>
+&nbsp;<code>OPJ_RSIZ_CAPABILITIES</code>&nbsp;cp_rsiz;<br/>
+&nbsp;/*&nbsp;Tile part generation*/<br/>
+&nbsp;<code>char</code>&nbsp;tp_on;<br/>
+&nbsp;/*&nbsp;Flag for Tile part generation*/<br/>
+&nbsp;<code>char</code>&nbsp;tp_flag;<br/>
+&nbsp;/*&nbsp;MCT&nbsp;(multiple component transform)&nbsp;*/<br/>
+&nbsp;<code>char</code>&nbsp;tcp_mct;<br/>
  } opj_cparameters_t; </p>
 <h2>AUTHORS</h2>
 <p> Copyright (c) 2002-2014, Universite catholique de Louvain (UCL), Belgium </p>

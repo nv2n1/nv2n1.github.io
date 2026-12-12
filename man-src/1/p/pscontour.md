@@ -10,10 +10,10 @@ description: "pscontour – Contour table data by direct triangulation [method]"
 
 <p> pscontour &#8211; Contour table data by direct triangulation [method]</p>
 <h2>SYNOPSIS</h2>
-<p> <code>pscontour</code> [ <i>table</i> ] [+]<i>cpt</i> <i>parameters</i> <i>west</i>/<i>east</i>/<i>south</i>/<i>north</i>[/<i>zmin</i>/<i>zmax</i>][<code>r</code>] [ [<code>&#8211;</code>|[+]<i>annot_int</i>][<i>labelinfo</i>] ] [ [<code>p</code>|<code>s</code>]<i>parameters</i> ] [ [<i>template</i>] ] [ <i>indexfile</i> ] [ [<code>d</code>|<code>f</code>|<code>n</code>|<code>l</code>|<code>L</code>|<code>x</code>|<code>X</code>]<i>params</i> ] [ ] [ <code>z</code>|<code>Z</code><i>parameters</i> ] [ ] [ <i>pen</i> ] [ ] [ ] [ ] [ <i>cut</i> ] [ [<i>p</i>|<i>t</i>] ] [ [<code>+|-</code>][<code>+d</code><i>gap</i>[/<i>length</i>]][<code>+l</code>[<i>labels</i>]] ] [ [<i>just</i>/<i>dx</i>/<i>dy</i>/][<code>c</code>|<i>label</i>] ] [ [<i>level</i>] ] [ [<code>+</code>]<i>pen</i> ] [ <i>x_offset</i> ] [ <i>y_offset</i> ] [ <code>-b</code><i>&lt;binary&gt;</i> ] [ <code>-c</code><i>copies</i> ] [ <code>-h</code><i>&lt;headers&gt;</i> ] [ <code>-i</code><i>&lt;flags&gt;</i> ] [ <code>-p</code><i>&lt;flags&gt;</i> ] [ <code>-t</code><i>&lt;transp&gt;</i> ] [ <code>-:</code>[<code>i</code>|<code>o</code>] ] </p>
+<p> <code>pscontour</code> [ <i>table</i> ] [+]<i>cpt</i> <i>parameters</i> <i>west</i>/<i>east</i>/<i>south</i>/<i>north</i>[/<i>zmin</i>/<i>zmax</i>][<code>r</code>] [ [<code>--</code>|[+]<i>annot_int</i>][<i>labelinfo</i>] ] [ [<code>p</code>|<code>s</code>]<i>parameters</i> ] [ [<i>template</i>] ] [ <i>indexfile</i> ] [ [<code>d</code>|<code>f</code>|<code>n</code>|<code>l</code>|<code>L</code>|<code>x</code>|<code>X</code>]<i>params</i> ] [ ] [ <code>z</code>|<code>Z</code><i>parameters</i> ] [ ] [ <i>pen</i> ] [ ] [ ] [ ] [ <i>cut</i> ] [ [<i>p</i>|<i>t</i>] ] [ [<code>+|-</code>][<code>+d</code><i>gap</i>[/<i>length</i>]][<code>+l</code>[<i>labels</i>]] ] [ [<i>just</i>/<i>dx</i>/<i>dy</i>/][<code>c</code>|<i>label</i>] ] [ [<i>level</i>] ] [ [<code>+</code>]<i>pen</i> ] [ <i>x_offset</i> ] [ <i>y_offset</i> ] [ <code>-b</code><i>&lt;binary&gt;</i> ] [ <code>-c</code><i>copies</i> ] [ <code>-h</code><i>&lt;headers&gt;</i> ] [ <code>-i</code><i>&lt;flags&gt;</i> ] [ <code>-p</code><i>&lt;flags&gt;</i> ] [ <code>-t</code><i>&lt;transp&gt;</i> ] [ <code>-:</code>[<code>i</code>|<code>o</code>] ] </p>
 <p> <code>Note:</code> No space is allowed between the option flag and the associated arguments.</p>
 <h2>DESCRIPTION</h2>
-<p> <code>pscontour</code> reads an ASCII [or binary] <i>table</i> and produces a raw contour plot by triangulation. By default, the optimal Delaunay triangulation is performed (using either Shewchuk&#8217;s [1996] or Watson&#8217;s [1982] method as selected during GMT installation; type <code>pscontour &#8211;</code> to see which method is selected), but the user may optionally provide a second file with network information, such as a triangular mesh used for finite element modeling. In addition to contours, the area between contours may be painted according to the CPT file. Alternatively, the x/y/z positions of the contour lines may be saved to one or more output files (or stdout) and no plot is produced.</p>
+<p> <code>pscontour</code> reads an ASCII [or binary] <i>table</i> and produces a raw contour plot by triangulation. By default, the optimal Delaunay triangulation is performed (using either Shewchuk&#8217;s [1996] or Watson&#8217;s [1982] method as selected during GMT installation; type <code>pscontour --</code> to see which method is selected), but the user may optionally provide a second file with network information, such as a triangular mesh used for finite element modeling. In addition to contours, the area between contours may be painted according to the CPT file. Alternatively, the x/y/z positions of the contour lines may be saved to one or more output files (or stdout) and no plot is produced.</p>
 <h2>REQUIRED ARGUMENTS</h2>
 <dl>
 <dt><code>-C</code>[+]<i>cont_int</i></dt>
@@ -34,8 +34,8 @@ description: "pscontour – Contour table data by direct triangulation [method]"
 <dl>
 <dt><i>table</i></dt>
 <dd> One or more ASCII (or binary, see <code>-bi</code>[<i>ncols</i>][<i>type</i>]) data table file(s) holding a number of data columns. If no tables are given then we read from standard input.</dd>
-<dt><code>-A</code>[<code>&#8211;</code>|[+]<i>annot_int</i>][<i>labelinfo</i>]</dt>
-<dd> <i>annot_int</i> is annotation interval in data units; it is ignored if contour levels are given in a file. [Default is no annotations]. Append <code>&#8211;</code> to disable all annotations implied by <code>-C</code>. Alternatively prepend + to the annotation interval to plot that as a single contour. The optional <i>labelinfo</i> controls the specifics of the label formatting and consists of a concatenated string made up of any of the following control arguments:</dd>
+<dt><code>-A</code>[<code>--</code>|[+]<i>annot_int</i>][<i>labelinfo</i>]</dt>
+<dd> <i>annot_int</i> is annotation interval in data units; it is ignored if contour levels are given in a file. [Default is no annotations]. Append <code>--</code> to disable all annotations implied by <code>-C</code>. Alternatively prepend + to the annotation interval to plot that as a single contour. The optional <i>labelinfo</i> controls the specifics of the label formatting and consists of a concatenated string made up of any of the following control arguments:</dd>
 <dt><code>+a</code><i>angle</i></dt>
 <dd> For annotations at a fixed angle, <code>+an</code> for contour-normal, or <code>+ap</code> for contour-parallel [Default]. For <code>+ap</code>, you may optionally append <code>u</code> for up-hill and <code>d</code> for down-hill cartographic annotations.</dd>
 <dt><code>+c</code><i>dx</i>[/<i>dy</i>]</dt>
@@ -110,7 +110,7 @@ description: "pscontour – Contour table data by direct triangulation [method]"
 <dt><code>-V</code>[<i>level</i>] <i>(more &#8230;)</i></dt>
 <dd> Select verbosity level [c].</dd>
 <dt><code>-W</code>[<code>+</code>]<i>pen</i> <i>(more &#8230;)</i></dt>
-<dd> Select contouring and set contour pen attributes. If the <code>+</code> flag is prepended then the color of the contour lines are taken from the CPT file (see <code>-C</code>). If the <code>&#8211;</code> flag is prepended then the color from the CPT file is applied both to the contours and the contour annotations. </dd>
+<dd> Select contouring and set contour pen attributes. If the <code>+</code> flag is prepended then the color of the contour lines are taken from the CPT file (see <code>-C</code>). If the <code>--</code> flag is prepended then the color from the CPT file is applied both to the contours and the contour annotations. </dd>
 <p> <code>-X</code>[<code>a</code>|<code>c</code>|<code>f</code>|<code>r</code>][<i>x-shift</i>[<code>u</code>]]</p>
 <dt><code>-Y</code>[<code>a</code>|<code>c</code>|<code>f</code>|<code>r</code>][<i>y-shift</i>[<code>u</code>]] <i>(more &#8230;)</i></dt>
 <dd> Shift plot origin.</dd>
@@ -130,15 +130,15 @@ description: "pscontour – Contour table data by direct triangulation [method]"
 <dd> Select perspective view.</dd>
 <dt><code>-t</code>[<i>transp</i>] <i>(more &#8230;)</i></dt>
 <dd> Set PDF transparency level in percent.</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To make a raw contour plot from the file topo.xyz and drawing the contours (pen = 2) given in the CPT file topo.cpt on a Lambert map at 0.5 inch/degree along the standard parallels 18 and 24, use </p>

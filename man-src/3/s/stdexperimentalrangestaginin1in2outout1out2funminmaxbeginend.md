@@ -4,6 +4,7 @@ name: "stdexperimentalrangestaginin1in2outout1out2funminmaxbeginend"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangestaginin1in2outout1out2funminmaxbeginend/"
+description: "std::experimental::ranges::tag::in,in1,in2,out,out1,out2,fun,min,max,begin,end - std::experimental::ranges::tag::in,in1,in2,out,out1,out2,fun,min,max,begin,end"
 ---
 
 std::experimental::ranges::tag::in,in1,in2,out,out1,out2,fun,min,max,begin,end - std::experimental::ranges::tag::in,in1,in2,out,out1,out2,fun,min,max,begin,end

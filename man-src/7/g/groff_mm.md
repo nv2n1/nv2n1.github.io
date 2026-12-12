@@ -95,8 +95,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>AL&nbsp;</code><i></i>[type&nbsp;[text-indent&nbsp;[1]]]</dt>
 <dd>Start auto-increment list. Items are numbered beginning with one. The <i>type</i> argument controls the format of numbers.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -196,8 +195,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>COVER&nbsp;</code><i></i>[arg]</dt>
 <dd>Begin a coversheet definition. It is important that <code>.COVER</code> appears before any normal text. This macro uses <i>arg</i> to build the filename <i>/usr/share/groff/1.22.4/tmac/mm/</i>arg<i>.cov</i>. Therefore it is possible to create unlimited types of cover sheets. <i>ms.cov</i> is supposed to look like the ms cover sheet. <code>.COVER</code> requires a <code>.COVEND</code> at the end of the cover definition. Always use this order of the cover macros:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>.COVER
 .TL
@@ -218,8 +216,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dd>Begin floating display (no nesting allowed). A floating display is saved in a queue and is printed in the order entered. <i>Format</i>, <i>fill</i>, and <i>rindent</i> are the same as in <code>DS</code>. Floating displays are controlled by the two number registers <code>De</code> and <code>Df</code>.</dd>
 <dd><code>De register</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -237,8 +234,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 </dl>
 <dd><code>Df register</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -280,8 +276,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dd>Static display start. Begins collection of text until <code>DE</code>. The text is printed together on the same page, unless it is longer than the height of the page. <code>DS</code> can be nested arbitrarily.</dd>
 <dd><code>format</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -330,8 +325,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dd>The values &#8216;L&#8217;, &#8216;I&#8217;, &#8216;C&#8217;, and &#8216;CB&#8217; can also be specified as &#8216;0&#8217;, &#8216;1&#8217;, &#8216;2&#8217;, and &#8216;3&#8217;, respectively, for compatibility reasons.</dd>
 <dd><code>fill</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -363,8 +357,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dd>Equation title. Sets a title for an equation. The <i>override</i> argument changes the numbering.</dd>
 <dd><code>flag</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -437,8 +430,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>FD&nbsp;</code><i></i>[arg&nbsp;[1]]</dt>
 <dd>Footnote default format. Controls the hyphenation (hyphen), right margin justification (adjust), and indentation of footnote text (indent). It can also change the label justification (ljust).</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -563,8 +555,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>GETR&nbsp;</code><i>refname</i></dt>
 <dd>Combine <code>GETHN</code> and <code>GETPN</code> with the text &#8216;chapter&#8217; and &#8216;,~page&#8217;. The string <code>Qrf</code> contains the text for the cross reference:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>.ds Qrf See chapter \*[Qrfh], page \*[Qrfp].</dd></dl>
 </dl>
 <dd><code>Qrf</code> may be changed to support other languages. Strings <code>Qrfh</code> and <code>Qrfp</code> are set by <code>GETR</code> and contain the page and header number, respectively.</dd>
@@ -575,27 +566,23 @@ description: "groff_mm – memorandum macros for GNU roff"
 <p> A call to the paragraph macro~<code>P</code> directly after~<code>H</code> is ignored. <code>H</code>~takes care of spacing and indentation.</p>
 <dd><code>Page ejection before heading</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>Number register <code>Ej</code> controls page ejection before the heading. By default, a level-one heading gets two blank lines before it; higher levels only get one. A new page is ejected before each first-level heading if number register <code>Ej</code> is~1. All levels below or equal the value of <code>Ej</code> get a new page. Default value for <code>Ej</code> is~0.</dd></dl>
 </dl>
 <dd><code>Heading break level</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>A line break occurs after the heading if the heading level is less or equal to number register <code>Hb</code>. Default value is~2.</dd></dl>
 </dl>
 <dd><code>Heading space level</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>A blank line is inserted after the heading if the heading level is less or equal to number register <code>Hs</code>. Default value is~2.</dd>
 <dd>Text follows the heading on the same line if the level is greater than both <code>Hb</code> and <code>Hs</code>.</dd></dl>
 </dl>
 <dd><code>Post-heading indent</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>Indentation of the text after the heading is controlled by number register <code>Hi</code>. Default value is~0.</dd>
 <dd><code>Hi</code> </dd>
 <table>
@@ -619,65 +606,54 @@ description: "groff_mm – memorandum macros for GNU roff"
 </dl>
 <dd><code>Centered section headings</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>All headings whose level is equal or below number register <code>Hc</code> and also less than or equal to <code>Hb</code> or <code>Hs</code> are centered.</dd></dl>
 </dl>
 <dd><code>Font control of the heading</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>The font of each heading level is controlled by string <code>HF</code>. It contains a font number or font name for each level. Default value is</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>2 2 2 2 2 2 2 2 2 2 2 2 2 2</code></dd></dl>
 </dl>
 <dd>(all headings in italic). This could also be written as</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>I I I I I I I I I I I I I I</code></dd></dl>
 </dl>
 <dd>Note that some other implementations use <code>3~3~2~2~2~2~2</code> as the default value. All omitted values are presumed to have value~1.</dd></dl>
 </dl>
 <dd><code>Point size control</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>String <code>HP</code> controls the point size of each heading, in the same way as <code>HF</code> controls the font. A value of~0 selects the default point size. Default value is</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>0 0 0 0 0 0 0 0 0 0 0 0 0 0</code></dd></dl>
 </dl>
 <dd>Beware that only the point size changes, not the vertical size. The latter can be controlled by the user-specified macros <code>HX</code> and/or <code>HZ</code>.</dd></dl>
 </dl>
 <dd><code>Heading counters</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>Fourteen number registers named <code>H1</code> up to <code>H14</code> contain the counter for each heading level. The values are printed using Arabic numerals; this can be changed with the macro <code>HM</code> (see below). All marks are concatenated before printing. To avoid this, set number register <code>Ht</code> to~1. This only prints the current heading counter at each heading.</dd></dl>
 </dl>
 <dd><code>Automatic table of contents</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>All headings whose level is equal or below number register <code>Cl</code> are saved to be printed in the table of contents. Default value is~2.</dd></dl>
 </dl>
 <dd><code>Special control of the heading, user-defined macros</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>The following macros can be defined by the user to get a finer control of vertical spacing, fonts, or other features. Argument <i>level</i> is the level-argument to~<code>H</code>, but~0 for unnumbered headings (see <code>HU</code>). Argument <i>rlevel</i> is the real level; it is set to number register <code>Hu</code> for unnumbered headings. Argument <i>heading-text</i> is the text argument to <code>H</code> and <code>HU</code>.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>HX&nbsp;</code><i>level rlevel heading-text</i></dt>
 <dd>This macro is called just before the printing of the heading. The following registers are available for <code>HX</code>. Note that <code>HX</code> may alter <code>}0</code>, <code>}2</code>, and <code>;3</code>.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>}0&nbsp;</code>(string)</dt>
 <dd>Contains the heading mark plus two spaces if <i>rlevel</i> is non-zero, otherwise empty.</dd>
 <dt><code>;0&nbsp;</code>(register)</dt>
@@ -780,8 +756,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>IND&nbsp;</code><i>arg1 </i>[arg2 [&#8230;]]</dt>
 <dd>Write a line in the index file selected by <code>INITI</code> with all arguments and the page number or header mark separated by tabs.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>Examples</code></dd>
 <dd>arg1	page number<br/>
  arg1	arg2	page number<br/>
@@ -803,8 +778,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dd><i>type</i> selects one of six possible ways to display the mark.</dd>
 <dd><code>type</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -852,8 +826,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dd>The indentation can be changed through number register <code>Li</code>. Default is~6.</dd>
 <dd>All lists begin with a list initialization macro, <code>LB</code>. There are, however, seven predefined list types to make lists easier to use. They all call <code>LB</code> with different default values.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -898,8 +871,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>LT&nbsp;</code><i></i>[<i>arg/</i>]<i></i></dt>
 <dd>Format a letter in one of four different styles depending on the argument. Also see section &#8220;Internals&#8221; below.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -933,8 +905,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>LO&nbsp;</code><i>type </i>[arg]</dt>
 <dd>Specify options in letter (see <code>.LT</code>). This is a list of the standard options:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -973,8 +944,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dd>Memorandum type. The argument <i>arg</i> is part of a filename in <i>/usr/share/groff/1.22.4/tmac/mm/</i>*<i>.MT</i>. Memorandum types 0 to~5 are supported, including type &#8216;string&#8217; (which gets internally mapped to type~6). <i>addressee</i> just sets a variable, used in the AT&amp;T macros.</dd>
 <dd><code>arg</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1026,8 +996,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>NS&nbsp;</code><i></i>[arg&nbsp;[1]]</dt>
 <dd>Print different types of notations. The argument selects between the predefined type of notations. If the second argument is available, then the argument becomes the entire notation. If the argument doesn&#8217;t select a predefined type, it is printed as &#8216;Copy (<i>arg/</i>) to&#8217;. It is possible to add more standard notations, see the string variables <code>Letns</code> and <code>Letnsdef</code>.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1146,14 +1115,12 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>PH&nbsp;</code><i></i>[arg]</dt>
 <dd>Page header, a line printed at the top of each page. The argument should be specified as</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&quot;&#8217;<i>left-part</i>&#8216;<i>center-part</i>&#8216;<i>right-part</i>&#8216;&quot;</dd></dl>
 </dl>
 <dd>where <i>left-part</i>, <i>center-part</i>, and <i>right-part</i> are printed left-justified, centered, and right justified, respectively. Within the argument to <code>PH</code>, the character &#8216;%&#8217; is changed to the current page number. The default argument is</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&quot;&#8221;- % -&#8221;&quot;</dd></dl>
 </dl>
 <dd>which gives the page number between two dashes.</dd>
@@ -1180,8 +1147,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dd><i>arg2</i> tells <code>RP</code> whether to eject a page or not.</dd>
 <dd><code>arg2</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1237,8 +1203,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dd>Equivalent macros can be defined for list of figures, tables, equations and exhibits by defining <code>TX</code><i>xx</i> or <code>TY</code><i>xx</i>, where <i>xx</i> is &#8216;Fg&#8217;, &#8216;TB&#8217;, &#8216;EC&#8217;, or &#8216;EX&#8217;, respectively.</dd>
 <dd>String <code>Ci</code> can be set to control the indentations for each heading-level. It must be scaled, like</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>.ds Ci .25i .5i .75i 1i 1i</dd></dl>
 </dl>
 <dd>By default, the indentation is controlled by the maximum length of headings in each level.</dd>
@@ -1283,8 +1248,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>VERBON&nbsp;</code><i></i>[flag [point-size [font]]]</dt>
 <dd>Begin verbatim output using Courier font. Usually for printing programs. All characters have equal width. The point size can be changed with the second argument. By specifying a third argument it is possible to use another font instead of Courier. <i>flag</i> controls several special features. Its value is the sum of all wanted features.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1438,8 +1402,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>Letns</code></dt>
 <dd>is an array containing the different strings used in <code>.NS</code>. It is really a number of string variables prefixed with <code>Letns!</code>. If the argument doesn&#8217;t exist, it is included between <code>()</code> with <code>Letns!copy</code> as a prefix and <code>Letns!to</code> as a suffix. Observe the space after &#8216;Copy&#8217; and before &#8216;to&#8217;.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1537,7 +1500,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 </dl>
 <dt><code>Letnsdef</code></dt>
 <dd>Define the standard notation used when no argument is given to <code>.NS</code>. Default is~0.</dd>
-<dt><code>MO1 &#8211; MO12</code></dt>
+<dt><code>MO1 -- MO12</code></dt>
 <dd>Strings containing the month names &#8216;January&#8217; through &#8216;December&#8217;.</dd>
 <dt><code>Qrf</code></dt>
 <dd>String containing &#8216;See chapter \*[Qrfh], page \n[Qrfp].&#8217;.</dd>
@@ -1546,8 +1509,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>Tcst</code></dt>
 <dd>Contains the current status of the table of contents and list of figures, etc. Empty outside of <code>.TC</code>. Useful in user-defined macros like <code>.TP</code>.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1616,7 +1578,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dd>Equation labels are left-adjusted if set to~0 and right-adjusted if set to~1. Default is~0.</dd>
 <dt><code>Fs</code></dt>
 <dd>Footnote spacing. Default is~1.</dd>
-<dt><code>H1 &#8211; H7</code></dt>
+<dt><code>H1 -- H7</code></dt>
 <dd>Heading counters</dd>
 <dt><code>H1dot</code></dt>
 <dd>Append a dot after the level-one heading number if value is greater than zero. Default is~1.</dd>
@@ -1629,8 +1591,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>Hi</code></dt>
 <dd>Heading temporary indent. A number in the range 0 to 2, with a default value of~1.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1664,8 +1625,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>Ht</code></dt>
 <dd>Heading numbering type.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1687,8 +1647,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>Hy</code></dt>
 <dd>Hyphenation status of text body.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1718,8 +1677,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>Limsp</code></dt>
 <dd>A flag controlling the insertion of space between prefix and mark in automatic lists (<code>.AL</code>).</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1742,8 +1700,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>N</code></dt>
 <dd>Page numbering style.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1783,8 +1740,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>Np</code></dt>
 <dd>A flag to control whether paragraphs are numbered.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1806,8 +1762,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>Of</code></dt>
 <dd>Format of figure, table, exhibit, and equation titles.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1831,8 +1786,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>Pgps</code></dt>
 <dd>A flag to control whether header and footer point size should follow the current settings or just change when the header and footer are defined.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1853,8 +1807,7 @@ description: "groff_mm – memorandum macros for GNU roff"
 <dt><code>Pt</code></dt>
 <dd>Paragraph type.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <table>
 <tr VALIGN=top>
@@ -1905,13 +1858,10 @@ description: "groff_mm – memorandum macros for GNU roff"
 <h2>Files</h2>
 <dl>
 <dt><i>/usr/:share/:groff/:1.22.4/:tmac/m.tmac</i></dt>
-<dd>
-</dd><dt><i>/usr/share/groff/1.22.4/tmac/mm/</i>*<i>.cov</i></dt>
-<dd>
-</dd><dt><i>/usr/share/groff/1.22.4/tmac/mm/</i>*<i>.MT</i></dt>
-<dd>
-</dd><dt><i>/usr/share/groff/1.22.4/tmac/mm/locale</i></dt>
-<dd></dd></dl>
+<dt><i>/usr/share/groff/1.22.4/tmac/mm/</i>*<i>.cov</i></dt>
+<dt><i>/usr/share/groff/1.22.4/tmac/mm/</i>*<i>.MT</i></dt>
+<dt><i>/usr/share/groff/1.22.4/tmac/mm/locale</i></dt>
+</dl>
 <h2>Authors</h2>
 <p>The GNU version of the <i>mm</i> macro package was written by J&ouml;rgen H&auml;gg of Lund, Sweden.</p>
 <h2>See Also</h2>

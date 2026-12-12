@@ -4,6 +4,7 @@ name: "disable_irq"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-disable_irq/"
+description: "disable_irq - disable an irq and wait for completion"
 ---
 
 disable_irq - disable an irq and wait for completion
@@ -15,7 +16,7 @@ disable_irq - disable an irq and wait for completion
 <h2>Arguments</h2>
 
 <i>irq</i>
-<dl><dd></dd><dd>Interrupt to disable</dd></dl>
+<dl><dd>Interrupt to disable</dd></dl>
 
 <h2>Description</h2>
 

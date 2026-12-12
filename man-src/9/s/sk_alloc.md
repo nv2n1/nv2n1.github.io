@@ -13,8 +13,7 @@ description: "sk_alloc – All socket objects are allocated here"
 <h2>Arguments</h2>
 <p><i>net</i></p>
 <dl>
-<dd>
-</dd><dd>the applicable net namespace</dd></dl>
+<dd>the applicable net namespace</dd></dl>
 <p> <i>family</i></p>
 <dl>
 <dd>protocol family</dd></dl>

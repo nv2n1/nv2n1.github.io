@@ -48,18 +48,18 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;Π(0.5,0) = 1.68575<br/>
-&nbsp;<wbr>&nbsp;K(0.5) = 1.68575<br/>
-&nbsp;<wbr>&nbsp;Π(0,0) = 1.5708<br/>
-&nbsp;<wbr>&nbsp;π/2 = 1.5708<br/>
-&nbsp;<wbr>&nbsp;Π(0.5,1) = inf</p>
+<p>&nbsp;&nbsp;Π(0.5,0) = 1.68575<br/>
+&nbsp;&nbsp;K(0.5) = 1.68575<br/>
+&nbsp;&nbsp;Π(0,0) = 1.5708<br/>
+&nbsp;&nbsp;π/2 = 1.5708<br/>
+&nbsp;&nbsp;Π(0.5,1) = inf</p>
 <h2>External links</h2>
 <p>Weisstein,_Eric_W._&quot;Elliptic_Integral_of_the_Second_Kind.&quot; From MathWorld&#8211;A Wolfram Web Resource.</p>
 <h2>See also</h2>
 <p>ellint_3<br/>
 ellint_3f<br/>
 ellint_3l (incomplete) elliptic integral of the third kind<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i> </p>

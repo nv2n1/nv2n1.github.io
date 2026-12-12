@@ -10,12 +10,11 @@ description: "dmi_match – compare a string to the dmi field (if exists)"
 <p>dmi_match &#8211; compare a string to the dmi field (if exists)</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool dmi_match(enum dmi_field&nbsp;<wbr></code><i>f</i><code>, const char&nbsp;<wbr>*&nbsp;<wbr></code><i>str</i><code>);</code></dt></dl>
+<dt> <code>bool dmi_match(enum dmi_field&nbsp;</code><i>f</i><code>, const char&nbsp;*&nbsp;</code><i>str</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>f</i></p>
 <dl>
-<dd>
-</dd><dd>DMI field identifier</dd></dl>
+<dd>DMI field identifier</dd></dl>
 <p> <i>str</i></p>
 <dl>
 <dd>string to compare the DMI field to</dd></dl>

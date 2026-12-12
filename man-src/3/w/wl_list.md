@@ -4,6 +4,7 @@ name: "wl_list"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-wl_list/"
+description: "wl_list - doubly-linked list"
 ---
 
 wl_list - 
@@ -43,7 +44,7 @@ doubly-linked list
 
  <pre> item_t *item;
  wl_list_for_each(item, foo_list, link) {
- Do_something_with_item(item);</pre>&nbsp;<wbr>
+ Do_something_with_item(item);</pre>&nbsp;
 
 <h2>Author</h2>
 

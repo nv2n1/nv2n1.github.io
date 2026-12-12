@@ -16,17 +16,17 @@ description: "rpc.fedfsd – FedFS administrative service daemon"
 <p> Because <code><a href="/docs/linux/man/8-rpc-fedfsd/">rpc.fedfsd</a></code>(8) can operate on any object in an file server&#8217;s local file systems, FedFS administrative clients should use strong security such as Kerberos when communicating with <code><a href="/docs/linux/man/8-rpc-fedfsd/">rpc.fedfsd</a></code>(8).</p>
 <h3>Command line arguments</h3>
 <dl>
-<dt><code>-?, &#8211;help</dt>
+<dt><code>-?, --help</dt>
 <dd>Prints <a href="/docs/linux/man/8-rpc-fedfsd/">rpc.fedfsd</a></code>(8) version and usage message on <i>stderr</i>, then exits.</dd>
-<dt><code>-d, &#8211;debug</dt>
+<dt><code>-d, --debug</dt>
 <dd>Enables additional debugging messages to be produced during operation.</dd>
-<dt>-F, &#8211;foreground</dt>
+<dt>-F, --foreground</dt>
 <dd>Keeps <a href="/docs/linux/man/8-rpc-fedfsd/">rpc.fedfsd</a></code>(8) attached to its controlling terminal so that operation can be monitored directly, or run under a debugger. <code><a href="/docs/linux/man/8-rpc-fedfsd/">rpc.fedfsd</a></code>(8) also writes log messages on <i>stderr</i> instead of to the system log. If this option is not specified, <code><a href="/docs/linux/man/8-rpc-fedfsd/">rpc.fedfsd</a></code>(8) backgrounds itself soon after it starts.</dd>
-<dt><code>-u, &#8211;uid=</code><i>id</i></dt>
+<dt><code>-u, --uid=</code><i>id</i></dt>
 <dd>Specifies the numeric or text UID that <code><a href="/docs/linux/man/8-rpc-fedfsd/">rpc.fedfsd</a></code>(8) runs under after dropping root privileges. By default, the UID for the user <i>fedfs</i> is used. If that user doesn&#8217;t exist, then the UID for <i>nobody</i> is used instead.</dd>
-<dt><code>-g, &#8211;gid=</code><i>id</i></dt>
+<dt><code>-g, --gid=</code><i>id</i></dt>
 <dd>Specifies the numeric or text GID that <code><a href="/docs/linux/man/8-rpc-fedfsd/">rpc.fedfsd</a></code>(8) runs under after dropping root privileges. By default, the GID for the group <i>fedfs</i> is used. If that group doesn&#8217;t exist, then the GID for <i>nobody</i> is used instead.</dd>
-<dt><code>-o, &#8211;port=</code><i>num</i></dt>
+<dt><code>-o, --port=</code><i>num</i></dt>
 <dd>Specifies the port number used for RPC listener sockets. If this option is not specified, <code><a href="/docs/linux/man/8-rpc-fedfsd/">rpc.fedfsd</a></code>(8) chooses a random ephemeral port for each listener socket.</dd></dl>
 <h3>Access control</h3>
 <p>An Access Control List stored in <i>/etc/fedfsd/access.conf</i> manages whom <code><a href="/docs/linux/man/8-rpc-fedfsd/">rpc.fedfsd</a></code>(8) allows to perform ADMIN operations. The following access types are supported:</p>

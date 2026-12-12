@@ -13,8 +13,7 @@ description: "iscsi_destroy_all_flashnode – destroy all flashnode session entr
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to host data</dd></dl>
+<dd>pointer to host data</dd></dl>
 <h2>Description</h2>
 <p>Destroys all the flashnode session entries and all corresponding children flashnode connection entries from sysfs</p>
 <h2>Authors</h2>

@@ -13,8 +13,7 @@ description: "ata_platform_remove_one – Platform layer callback for device rem
 <h2>Arguments</h2>
 <p><i>pdev</i></p>
 <dl>
-<dd>
-</dd><dd>Platform device that was removed</dd></dl>
+<dd>Platform device that was removed</dd></dl>
 <h2>Description</h2>
 <p>Platform layer indicates to libata via this hook that hot-unplug or module unload event has occurred. Detach all ports. Resource release is handled via devres. </p>
 <p> LOCKING: Inherited from platform layer (may sleep).</p>

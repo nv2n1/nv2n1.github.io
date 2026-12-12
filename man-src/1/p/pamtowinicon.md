@@ -38,7 +38,7 @@ description: "pamtowinicon – convert Netpbm PAM images to a Microsoft Windows 
 <p> The tuple types of the PAMs are irrelevant. </p>
 <h3>AND Mask</h3>
 <p> The so-called &amp;lsquo;AND mask&amp;rsquo; is a special feature of Microsoft Windows icons. It is required for all BMP encoded images. At the first sight, the AND mask is a 1-bit alpha channel, but it is also used for e.g. shading the icon while dragging. See <code>Windows</code>Icons<code>(1)</code><br/>
-&nbsp;<wbr>for details. </p>
+&nbsp;for details. </p>
 <p> If there is no explicit AND mask, but transparency data in the input image, <code>pamtowinicon</code> sets the AND mask to opaque where the sample in the alpha channel is below maxval, and to transparent elsewhere. </p>
 <p> If no transparency data is present in the input image, <code>pamtowinicon</code> assumes the whole image to be fully opaque. </p>
 <h3>BMP Output</h3>

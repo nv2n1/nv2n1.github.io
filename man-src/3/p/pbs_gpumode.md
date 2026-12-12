@@ -11,12 +11,11 @@ description: "pbs_gpumode – change GPU mode"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre>int pbs_gpumode(int connect, char&nbsp;<wbr>*mom_node, int gpu_id, int gpu_mode)</pre>
+<pre>int pbs_gpumode(int connect, char&nbsp;*mom_node, int gpu_id, int gpu_mode)</pre>
 <h2>Description</h2>
 <p>Issue a batch request for the pbs_mom to change the mode on one of it&#8217;s Nvidia GPUs. The GPU&#8217;s mode is changed by sending a <i>GPU Control</i> batch request to the batch server. This call requires PBS Operator or Manager privilege. It also requires that Torque be configured with &#8211;enable-nvidia-gpu. The argument, <i> specifies the host within the cluster on which the GPU is located. The argument is the name of a host that is a member of the cluster of hosts managed by the server. The argument, specifies ID of the GPU on the MOM node. The argument, specifies new mode of the GPU. Valid Nvidia GPU modes are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>0</dt>
 <dd>&#8211; Normal mode.</dd>
 <dt>1</dt>

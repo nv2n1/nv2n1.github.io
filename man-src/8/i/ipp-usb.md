@@ -38,7 +38,7 @@ description: "ipp-usb – Daemon for IPP over USB printer support"
 [section 1]
 variable 1 = value 1 ; and another comment
 variable 2 = value 2</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <h3>Network parameters</h3>
 <p>Network parameters are all in the <code>[network]</code> section:</p>
 <dl>
@@ -56,7 +56,7 @@ variable 2 = value 2</pre>
  interface = loopback # all | loopback
  # Enable or disable IPv6
  ipv6 = enable # enable | disable</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <h3>Logging configuration</h3>
 <p>Logging parameters are all in the <code>[logging]</code> section:</p>
 <dl>
@@ -88,7 +88,7 @@ variable 2 = value 2</pre>
  max-backup-files = 5
  # Enable or disable ANSI colors on console
  console-color = enable # enable | disable</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <h3>Quirks</h3>
 <p>Some devices, due to their firmware bugs, require special handling, called device-specific <code>quirks</code>. <code>ipp-usb</code> loads quirks from the <code>/usr/share/ipp-usb/quirks/*.conf</code> files and from the <code>/etc/ipp-usb/quirks/*.conf</code> files. The <code>/etc/ipp-usb/quirks</code> directory is for system quirks overrides or admin changes. These files have .INI-file syntax with the content that looks like this:</p>
 <dl>
@@ -102,7 +102,7 @@ variable 2 = value 2</pre>
 # Default configuration
 [*]
  http-connection = &quot;&quot;</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> For each discovered device, its model name is matched against sections of the quirks files. The section name contains an exact model name, which contains <code>iManufacturer</code>+<code>iProduct</code> entries from <code>lsusb -v</code> command output, or it may contain glob-style wildcards: <code>*</code> that matches any sequence of characters and <code>?</code> , that matches any single character. To match one of these characters (<code>*</code> and <code>?</code>) literally, use backslash as escape. </p>
 <p> All matching sections from all quirks files are taken in consideration, and applied in priority order. Priority is computed using the following algorithm:</p>
 <dl>
@@ -110,7 +110,7 @@ variable 2 = value 2</pre>
 <dd>When matching model name against section name, amount of non-wildcard matched characters is counted, and the longer match wins</dd>
 <dt>&#x25cb;</dt>
 <dd>Otherwise, section loaded first wins. Files are loaded in alphabetical order, sections read sequentially</dd>
-<dd></dd></dl>
+</dl>
 <p> If some parameter exist in multiple sections, used its value from the most priority section </p>
 <p> The following parameters are defined:</p>
 <dl>
@@ -137,7 +137,7 @@ variable 2 = value 2</pre>
 <dd><code>/usr/share/ipp-usb/quirks/*.conf</code>: device-specific quirks (see above)</dd>
 <dt>&#x25cb;</dt>
 <dd><code>/etc/ipp-usb/quirks/*.conf</code>: device-specific quirks defined by sysadmin (see above)</dd>
-<dd></dd></dl>
+</dl>
 <h2>Copyright</h2>
 <p>Copyright (c) by Alexander Pevzner (pzz [at] apevzner.com)<br/>
  All rights reserved. </p>

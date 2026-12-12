@@ -4,6 +4,7 @@ name: "fts_url_copy"
 section: "8"
 letter: "f"
 url: "/docs/linux/man/8-fts_url_copy/"
+description: "fts_url_copy"
 ---
 
 fts_url_copy

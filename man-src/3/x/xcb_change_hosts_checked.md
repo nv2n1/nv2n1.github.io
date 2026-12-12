@@ -20,8 +20,7 @@ Request function
 <dt><i>mode</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_HOST_MODE_INSERT</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_HOST_MODE_DELETE</i></dt>
@@ -32,8 +31,7 @@ Request function
 <dt><i>family</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_FAMILY_INTERNET</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_FAMILY_DECNET</i></dt>

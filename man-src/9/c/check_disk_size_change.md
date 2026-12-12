@@ -4,6 +4,7 @@ name: "check_disk_size_change"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-check_disk_size_change/"
+description: "check_disk_size_change - checks for disk size change and adjusts bdev size."
 ---
 
 check_disk_size_change - checks for disk size change and adjusts bdev size.
@@ -15,7 +16,7 @@ check_disk_size_change - checks for disk size change and adjusts bdev size.
 <h2>Arguments</h2>
 
 <i>disk</i>
-<dl><dd></dd><dd>struct gendisk to check</dd></dl>
+<dl><dd>struct gendisk to check</dd></dl>
  
 
  <i>bdev</i>

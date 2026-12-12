@@ -4,6 +4,7 @@ name: "stdshared_lockrelease"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_lockrelease/"
+description: "std::shared_lock<Mutex>::release - std::shared_lock<Mutex>::release"
 ---
 
 std::shared_lock&lt;Mutex&gt;::release - std::shared_lock&lt;Mutex&gt;::release
@@ -29,7 +30,7 @@ Pointer to the associated mutex or NULL if there was no associated mutex.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unlocks the associated mutex 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unlocks the associated mutex 
 unlock <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;disassociates the associated mutex without unlocking it 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;disassociates the associated mutex without unlocking it 
 release <i>(public member function of std::unique_lock&lt;Mutex&gt;)</i> 

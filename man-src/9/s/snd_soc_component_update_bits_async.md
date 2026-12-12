@@ -13,8 +13,7 @@ description: "snd_soc_component_update_bits_async – Perform asynchronous read/
 <h2>Arguments</h2>
 <p><i>component</i></p>
 <dl>
-<dd>
-</dd><dd>Component to update</dd></dl>
+<dd>Component to update</dd></dl>
 <p> <i>reg</i></p>
 <dl>
 <dd>Register to update</dd></dl>

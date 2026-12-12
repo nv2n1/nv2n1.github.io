@@ -15,13 +15,13 @@ description: "id3cp – Copies tags from one file to another."
 <p> <code>Id3cp</code> copies tags from SOURCE to DEST.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-1, &#8211;v1tag</code></dt>
+<dt><code>-1, --v1tag</code></dt>
 <dd> Render only the id3v1 tag</dd>
-<dt><code>-2, &#8211;v2tag</code></dt>
+<dt><code>-2, --v2tag</code></dt>
 <dd> Render only the id3v2 tag</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display help and exit</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Display version information and exit</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-id3convert/">id3convert</a>(1), <a href="/docs/linux/man/1-id3info/">id3info</a>(1), <a href="/docs/linux/man/1-id3v2/">id3v2</a>(1)</p>

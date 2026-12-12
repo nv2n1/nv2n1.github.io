@@ -13,8 +13,7 @@ description: "snd_pcm_sgbuf_ops_page – get the page struct at the given offset
 <h2>Arguments</h2>
 <p><i>substream</i></p>
 <dl>
-<dd>
-</dd><dd>the pcm substream instance</dd></dl>
+<dd>the pcm substream instance</dd></dl>
 <p> <i>offset</i></p>
 <dl>
 <dd>the buffer offset</dd></dl>

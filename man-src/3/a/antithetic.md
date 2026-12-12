@@ -29,7 +29,6 @@ RSG
 </code></pre>
 <p> <code>Tests</code></p>
 <dl>
-<dt>
-</dt><dd> the generated paths are checked against cached results</dd></dl>
+<dd> the generated paths are checked against cached results</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for QuantLib from the source code. </p>

@@ -21,7 +21,7 @@ description: "dlasq3.f –"
 <pre> DLASQ3 checks for deflation, computes a shift (TAU) and calls dqds.
  In case of failure it changes shifts, and tries again until output
  is positive.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>I0</i> </dd>
@@ -82,7 +82,7 @@ description: "dlasq3.f –"
 <pre> TAU is DOUBLE PRECISION
  These are passed as arguments in order to save their values
  between calls to DLASQ3.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

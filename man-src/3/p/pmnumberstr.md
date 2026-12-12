@@ -33,7 +33,7 @@ description: "pmNumberStr, pmNumberStr_r – fixed width output format for numbe
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&gt;&nbsp;<wbr>999995000000000</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;&nbsp;999995000000000</td>
 <td> inf?
 </td>
 </tr>
@@ -44,67 +44,67 @@ description: "pmNumberStr, pmNumberStr_r – fixed width output format for numbe
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>999995000000 &#8211; 999995000</td>
+&nbsp;&nbsp;&nbsp;999995000000 &#8211; 999995000</td>
 <td>ddd.ddG
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>999995000 &#8211; 999995</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;999995000 &#8211; 999995</td>
 <td>ddd.ddM
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>999995 &#8211; 999.995</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;999995 &#8211; 999.995</td>
 <td>ddd.ddK
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>999.995 &#8211; 0.005</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;999.995 &#8211; 0.005</td>
 <td>ddd.dd
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0.005 &#8211; -0.005</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.005 &#8211; -0.005</td>
 <td> 0.00
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-0.005 &#8211; -99.95</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-0.005 &#8211; -99.95</td>
 <td>-dd.dd
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-99.995 &#8211; -99995</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-99.995 &#8211; -99995</td>
 <td>-dd.ddK
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-99995 &#8211; -99995000</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-99995 &#8211; -99995000</td>
 <td>-dd.ddM
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-99995000 &#8211; -99995000000</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-99995000 &#8211; -99995000000</td>
 <td>-dd.ddG
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-99995000000 &#8211; -99995000000000</td>
+&nbsp;&nbsp;&nbsp;-99995000000 &#8211; -99995000000000</td>
 <td>-dd.ddT
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&lt;&nbsp;<wbr>-99995000000000</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;&nbsp;-99995000000000</td>
 <td>-inf?
 </td>
 </tr>

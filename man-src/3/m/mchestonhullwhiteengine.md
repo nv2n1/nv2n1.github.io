@@ -5,6 +5,7 @@ name: "mchestonhullwhiteengine"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mchestonhullwhiteengine/"
+description: "ql/pricingengines/vanilla/mchestonhullwhiteengine.hpp - Monte Carlo vanilla option engine for stochastic interest rates."
 ---
 
 ql/pricingengines/vanilla/mchestonhullwhiteengine.hpp - Monte Carlo vanilla option engine for stochastic interest rates. 

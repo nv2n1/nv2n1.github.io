@@ -10,12 +10,12 @@ description: "ipsec_addconn – load a given policy into the pluto IKE daemon"
 <p>ipsec_addconn &#8211; load a given policy into the pluto IKE daemon</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ipsec</code> <i>addconn</i> &#8211;configsetup [&#8211;rootdir&nbsp;<wbr><i>dir</i>] [&#8211;config&nbsp;<wbr><i>filename</i>] [&#8211;ctlbase&nbsp;<wbr><i>socketfile</i>] [&#8211;verbose] [&#8211;noexport] [&#8211;warningsfatal]</dt>
-<dt> <code>ipsec</code> <i>addconn</i> &#8211;liststack [&#8211;rootdir&nbsp;<wbr><i>dir</i>] [&#8211;config&nbsp;<wbr><i>filename</i>] [&#8211;ctlbase&nbsp;<wbr><i>socketfile</i>] [&#8211;verbose] [&#8211;noexport] [&#8211;warningsfatal]</dt>
-<dt> <code>ipsec</code> <i>addconn</i> &#8211;checkconfig [&#8211;rootdir&nbsp;<wbr><i>dir</i>] [&#8211;config&nbsp;<wbr><i>filename</i>] [&#8211;ctlbase&nbsp;<wbr><i>socketfile</i>] [&#8211;verbose] [&#8211;warningsfatal]</dt>
-<dt> <code>ipsec</code> <i>addconn</i> &#8211;autoall [&#8211;rootdir&nbsp;<wbr><i>dir</i>] [&#8211;config&nbsp;<wbr><i>filename</i>] [&#8211;ctlbase&nbsp;<wbr><i>socketfile</i>] [&#8211;verbose] [&#8211;warningsfatal]</dt>
-<dt> <code>ipsec</code> <i>addconn</i> [&#8211;rootdir&nbsp;<wbr><i>dir</i>] [&#8211;config&nbsp;<wbr><i>filename</i>] [&#8211;ctlbase&nbsp;<wbr><i>socketfile</i>] [&#8211;verbose] [&#8211;warningsfatal] <i>name1</i> [<i>name2 ..</i>]</dt>
-<dt> <code>ipsec</code> <i>addconn</i> [&#8211;listall] [&#8211;liststart] [&#8211;listroute] [&#8211;listadd] [&#8211;listignore] [&#8211;rootdir&nbsp;<wbr><i>dir</i>] [&#8211;config&nbsp;<wbr><i>filename</i>] [&#8211;ctlbase&nbsp;<wbr><i>socketfile</i>] [&#8211;verbose] [&#8211;warningsfatal]</dt>
+<dt> <code>ipsec</code> <i>addconn</i> &#8211;configsetup [&#8211;rootdir&nbsp;<i>dir</i>] [&#8211;config&nbsp;<i>filename</i>] [&#8211;ctlbase&nbsp;<i>socketfile</i>] [&#8211;verbose] [&#8211;noexport] [&#8211;warningsfatal]</dt>
+<dt> <code>ipsec</code> <i>addconn</i> &#8211;liststack [&#8211;rootdir&nbsp;<i>dir</i>] [&#8211;config&nbsp;<i>filename</i>] [&#8211;ctlbase&nbsp;<i>socketfile</i>] [&#8211;verbose] [&#8211;noexport] [&#8211;warningsfatal]</dt>
+<dt> <code>ipsec</code> <i>addconn</i> &#8211;checkconfig [&#8211;rootdir&nbsp;<i>dir</i>] [&#8211;config&nbsp;<i>filename</i>] [&#8211;ctlbase&nbsp;<i>socketfile</i>] [&#8211;verbose] [&#8211;warningsfatal]</dt>
+<dt> <code>ipsec</code> <i>addconn</i> &#8211;autoall [&#8211;rootdir&nbsp;<i>dir</i>] [&#8211;config&nbsp;<i>filename</i>] [&#8211;ctlbase&nbsp;<i>socketfile</i>] [&#8211;verbose] [&#8211;warningsfatal]</dt>
+<dt> <code>ipsec</code> <i>addconn</i> [&#8211;rootdir&nbsp;<i>dir</i>] [&#8211;config&nbsp;<i>filename</i>] [&#8211;ctlbase&nbsp;<i>socketfile</i>] [&#8211;verbose] [&#8211;warningsfatal] <i>name1</i> [<i>name2 ..</i>]</dt>
+<dt> <code>ipsec</code> <i>addconn</i> [&#8211;listall] [&#8211;liststart] [&#8211;listroute] [&#8211;listadd] [&#8211;listignore] [&#8211;rootdir&nbsp;<i>dir</i>] [&#8211;config&nbsp;<i>filename</i>] [&#8211;ctlbase&nbsp;<i>socketfile</i>] [&#8211;verbose] [&#8211;warningsfatal]</dt>
 <dt> <code>ipsec</code> <i>addconn &#8211;help</i></dt></dl>
 <h2>Description</h2>
 <p><i>ipsec addconn</i></p>

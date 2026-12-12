@@ -134,7 +134,7 @@ otherwise : U1 is not computed.
           LWORK is INTEGER
            The dimension of the array WORK.
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>
            If LWORK = -1, then a workspace query is assumed; the routine
            only calculates the optimal size of the WORK array, returns
@@ -159,11 +159,11 @@ otherwise : U1 is not computed.
            only calculates the optimal size of the RWORK array, returns
            this value as the first entry of the work array, and no error
            message related to LRWORK is issued by XERBLA.
- <br>
+ <br/>
 aram[out] IWORK
  nsion (M-MIN(P,M-P,Q,M-Q))
 </pre>
-<p>&nbsp;<wbr><br/>
+<p>&nbsp;<br/>
  <i>INFO</i> </p>
 <pre>
           INFO is INTEGER
@@ -177,15 +177,13 @@ aram[out] IWORK
 <p> [1] Brian D. Sutton. Computing the complete CS decomposition. Numer. Algorithms, 50(1):33-65, 2009. </p>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> July 2012</dd></dl>
+<dd> July 2012</dd></dl>
 <p> Definition at line 260 of file cuncsd2by1.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

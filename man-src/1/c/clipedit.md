@@ -5,6 +5,7 @@ name: "clipedit"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-clipedit/"
+description: "clipedit - Edit clipboard contents in one swoop."
 ---
 
 clipedit - Edit clipboard contents in one swoop. 

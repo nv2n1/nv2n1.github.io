@@ -27,7 +27,7 @@ description: "doveadm-director – Manage Dovecot directors"
 <dd> Enables verbosity, including progress counter.</dd></dl>
 <p> Command specific <i>options</i>:</p>
 <dl>
-<dt><code>-a&nbsp;<wbr></code><i>director_socket_path</i></dt>
+<dt><code>-a&nbsp;</code><i>director_socket_path</i></dt>
 <dd> This option is used to specify an alternative socket. The option&#8217;s argument is either an absolute path to a local UNIX domain socket, or a hostname and port (<i>hostname</i>:<i>port</i>), in order to connect a remote host via a TCP socket. </dd>
 <p> By default <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will use the socket <i>/var/run/dovecot/director-admin</i>. The socket may be located in another directory, when the default <i>base_dir</i> setting was overridden in <i>/etc/dovecot/dovecot.conf</i>.</dl>
 <h2>ARGUMENTS</h2>
@@ -52,9 +52,9 @@ description: "doveadm-director – Manage Dovecot directors"
 <p> <code>doveadm director flush</code> drops all user associations either from the given <i>host</i> or <code>all</code> hosts. This command is intended mainly for testing purposes.</p>
 <h3>director map</h3>
 <p> <code>doveadm director map</code> [<code>-a</code> <i>director_socket_path</i>] [<code>-f</code> <i>users_file</i>] [<i>host</i>] </p>
-<p> The command <code>doveadm director map</code> is used to list current <i>user</i>&nbsp;<wbr>&rarr;&nbsp;<wbr><i>host</i> mappings. Note that the director works using 32bit hashes which makes collisions quite likely, so this command can&#8217;t reliably list exactly which users have recently logged in. </p>
+<p> The command <code>doveadm director map</code> is used to list current <i>user</i>&nbsp;&rarr;&nbsp;<i>host</i> mappings. Note that the director works using 32bit hashes which makes collisions quite likely, so this command can&#8217;t reliably list exactly which users have recently logged in. </p>
 <dl>
-<dt><code>-f&nbsp;<wbr></code><i>users_file</i></dt>
+<dt><code>-f&nbsp;</code><i>users_file</i></dt>
 <dd> Path to a file containing all user names (one per line). When given no <i>userdb</i> lookup will be performed. This may be a helpful alternative when for example the network connection to the LDAP or SQL server is slow.</dd>
 <dt><i>host</i></dt>
 <dd> Specify a server&#8217;s IP address or hostname, to list only mappings of the given <i>host</i>.</dd></dl>

@@ -4,6 +4,7 @@ name: "ncl_mapgtr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapgtr/"
+description: "MAPGTR - Gets the current value of a specified EZMAP parameter of type REAL. MPGETR is an alternate name for the routine MAPGTR."
 ---
 
 MAPGTR - Gets the current value of a specified EZMAP parameter of type REAL. 

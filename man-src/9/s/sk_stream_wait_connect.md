@@ -4,6 +4,7 @@ name: "sk_stream_wait_connect"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sk_stream_wait_connect/"
+description: "sk_stream_wait_connect - Wait for a socket to get into the connected state"
 ---
 
 sk_stream_wait_connect - Wait for a socket to get into the connected state
@@ -15,7 +16,7 @@ sk_stream_wait_connect - Wait for a socket to get into the connected state
 <h2>Arguments</h2>
 
 <i>sk</i>
-<dl><dd></dd><dd>sock to wait on</dd></dl>
+<dl><dd>sock to wait on</dd></dl>
  
 
  <i>timeo_p</i>

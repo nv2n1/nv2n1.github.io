@@ -4,6 +4,7 @@ name: "snap-discard-ns"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-snap-discard-ns/"
+description: "snap-discard-ns - internal tool for discarding preserved namespaces of snappy applications"
 ---
 
 snap-discard-ns - internal tool for discarding preserved namespaces of snappy applications

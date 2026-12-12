@@ -15,7 +15,7 @@ description: "apturl – graphical apt-protocol interpreting package installer"
 <h2>Usage</h2>
 <p><code>apturl</code> just needs an URL conforming with the apt-protocol in order to work. Additionally, it recognizes the following options:</p>
 <dl>
-<dt><code>-p, &#8211;http-proxy</code></dt>
+<dt><code>-p, --http-proxy</code></dt>
 <dd>Use the given HTTP proxy in order to download the packages. </dd>
 </dl>
 <h2>Examples</h2>

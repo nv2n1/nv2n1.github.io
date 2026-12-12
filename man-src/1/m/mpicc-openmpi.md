@@ -57,7 +57,7 @@ description: "mpicc — Open MPI C wrapper compiler"
 <p> shell$ cc file1.o file2.o `mpicc -showme:link` -o my_mpi_program</p>
 <h2>Notes</h2>
 <p>It is possible to make the wrapper compilers multi-lib aware. That is, the libraries and includes specified may differ based on the compiler flags specified (for example, with the GNU compilers on Linux, a different library path may be used if -m32 is seen versus -m64 being seen). This is not the default behavior in a standard build, but can be activated (for example, in a binary package providing both 32 and 64 bit support). More information can be found at: </p>
-<p>&nbsp;<wbr>&nbsp;<a rel="nofollow" href="https://github.com/open-mpi/ompi/wiki/compilerwrapper3264">https://github.com/open-mpi/ompi/wiki/compilerwrapper3264</a></p>
+<p>&nbsp;&nbsp;<a rel="nofollow" href="https://github.com/open-mpi/ompi/wiki/compilerwrapper3264">https://github.com/open-mpi/ompi/wiki/compilerwrapper3264</a></p>
 <h2>Files</h2>
 <p>The string that the wrapper compilers insert into the command line before invoking the underlying compiler are stored in a text file created by Open MPI and installed to <i>$pkgdata/mpicc-wrapper-data.txt</i>, where <i>$pkgdata</i> is typically <i>$prefix/share/openmpi</i>, and <i>$prefix</i> is the top installation directory of Open MPI. </p>
 <p> It is rarely necessary to edit this file, but it can be examined to gain insight into what flags the wrappers are placing on the command line.</p>

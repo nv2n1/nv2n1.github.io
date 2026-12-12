@@ -27,8 +27,7 @@ description: "filesystems – Linux filesystem types: ext, ext2, ext3, ext4, hpf
 <dt><code>iso9660</code></dt>
 <dd>is a CD-ROM filesystem type conforming to the ISO 9660 standard.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>High Sierra</code></dt>
 <dd>Linux supports High Sierra, the precursor to the ISO 9660 standard for CD-ROM filesystems. It is automatically recognized within the <code>iso9660</code> filesystem support under Linux.</dd>
 <dt><code>Rock Ridge</code></dt>

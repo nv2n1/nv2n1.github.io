@@ -18,8 +18,7 @@ description: "cgeevx.f –"
 <p> <code> CGEEVX computes the eigenvalues and, optionally, the left and/or right eigenvectors for GE matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CGEEVX computes for an N-by-N complex nonsymmetric matrix A, the
  eigenvalues and, optionally, the left and/or right eigenvectors.
@@ -47,11 +46,10 @@ description: "cgeevx.f –"
  explanation of balancing, see section 4.10.2 of the LAPACK
  Users' Guide.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>BALANC</i> </dd>
+<dd> <i>BALANC</i> </dd>
 <pre>
           BALANC is CHARACTER*1
           Indicates how the input matrix should be diagonally scaled
@@ -214,18 +212,16 @@ the routine
                 have been computed; elements 1:ILO-1 and i+1:N of W
                 contain eigenvalues which have converged.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 284 of file cgeevx.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

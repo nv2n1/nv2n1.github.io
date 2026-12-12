@@ -18,15 +18,15 @@ description: "bbkeys – a general XWindow keygrabber"
 <h2>OPTIONS</h2>
 <p> A summary of the options supported by <code>bbkeys</code> is included below. </p>
 <dl>
-<dt><code>-d or &#8211;display</code> <i>&lt;display name&gt;</i></dt>
+<dt><code>-d or --display</code> <i>&lt;display name&gt;</i></dt>
 <dd> use alternate config file. (default is ~/.bbkeysrc)</dd>
-<dt><code>-D or &#8211;debug</code></dt>
+<dt><code>-D or --debug</code></dt>
 <dd> print debugging information</dd>
-<dt><code>-c or &#8211;config</code> <i>&lt;filename&gt;</i></dt>
+<dt><code>-c or --config</code> <i>&lt;filename&gt;</i></dt>
 <dd> use alternate config file. (default is ~/.bbkeysrc)</dd>
-<dt><code>-v or &#8211;version</code></dt>
+<dt><code>-v or --version</code></dt>
 <dd> display version number and exit</dd>
-<dt><code>-h or &#8211;help</code></dt>
+<dt><code>-h or --help</code></dt>
 <dd> display help message </dd>
 </dl>
 <h2>FILES</h2>

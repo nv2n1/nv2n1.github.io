@@ -38,10 +38,10 @@ description: "pgmmorphconv – perform morphological convolutions: dilation, ero
 <dl>
 <dt>&bull;</dt>
 <dd>
-<p>&nbsp;<wbr>K. Michielsen and H. De Raedt,&nbsp;<wbr>&quot;Integral-Geometry Morphological Image Analysis&quot;,�&nbsp;<wbr>Phys. Rep. 347, 461-538&nbsp;<wbr>(2001). </p>
+<p>&nbsp;K. Michielsen and H. De Raedt,&nbsp;&quot;Integral-Geometry Morphological Image Analysis&quot;,�&nbsp;Phys. Rep. 347, 461-538&nbsp;(2001). </p>
 </dd><dt>&bull;</dt>
 <dd>
-<p>&nbsp;<wbr>J.S. Kole, K. Michielsen, and H. De Raedt,&nbsp;<wbr>&quot;Morphological Image Analysis of Quantum Motion in Billiards&quot;, Phys. Rev. E 63, 016201-1 &#8211; 016201-7&nbsp;<wbr>(2001)&nbsp;<wbr> </p>
+<p>&nbsp;J.S. Kole, K. Michielsen, and H. De Raedt,&nbsp;&quot;Morphological Image Analysis of Quantum Motion in Billiards&quot;, Phys. Rev. E 63, 016201-1 &#8211; 016201-7&nbsp;(2001)&nbsp; </p>
 </dd></dl>
 <h2>AUTHORS</h2>
 <p> Luuk van Dijk, 2001. </p>

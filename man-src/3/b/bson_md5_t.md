@@ -5,6 +5,7 @@ name: "bson_md5_t"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_md5_t/"
+description: "bson_md5_t - BSON MD5 Abstraction"
 ---
 
 bson_md5_t - BSON MD5 Abstraction

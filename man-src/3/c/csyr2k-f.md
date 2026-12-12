@@ -24,7 +24,7 @@ description: "csyr2k.f –"
  where alpha and beta are scalars, C is an n by n symmetric matrix
  and A and B are n by k matrices in the first case and k by n
  matrices in the second case.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -105,7 +105,7 @@ description: "csyr2k.f –"
  On entry, LDC specifies the first dimension of C as declared
  in the calling (sub) program. LDC must be at least
  max( 1, n ).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -124,7 +124,7 @@ description: "csyr2k.f –"
  Iain Duff, AERE Harwell.
  Jeremy Du Croz, Numerical Algorithms Group Ltd.
  Sven Hammarling, Numerical Algorithms Group Ltd.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 189 of file csyr2k.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

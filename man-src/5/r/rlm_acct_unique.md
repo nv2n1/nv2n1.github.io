@@ -20,25 +20,25 @@ description: "rlm_acct_unique – FreeRADIUS Module"
 <dd>
 <pre>modules {
  ...
-<br>
+<br/>
  acct_unique {
-<br>
+<br/>
  key = &quot;User-Name, Acct-Session-Id, NAS-IP-Address, NAS-Port&quot;
-<br>
+<br/>
  }
-<br>
+<br/>
  ...
-<br>
+<br/>
 }
-<br>
+<br/>
  ...
-<br>
+<br/>
 preacct {
  ...
-<br>
+<br/>
  acct_unique
  ...
-<br>
+<br/>
 }</pre>
 </dd></dl>
 <p> After generating the MD5 hash, the module adds it to the accounting request packet received from the client. It will look something like this in your detail file: </p>

@@ -13,28 +13,28 @@ description: "dracut-catimages – creates initial ramdisk image by concatenatin
 <h2>Description</h2>
 <p>dracut-catimages creates an initial ramdisk image by concatenating several images from the command line and /boot/dracut/*.img</p>
 <h2>Options</h2>
-<p><code>-f, &#8211;force</code></p>
+<p><code>-f, --force</code></p>
 <dl>
 <dd>overwrite existing initramfs file.</dd></dl>
-<p> <code>-i, &#8211;imagedir</code></p>
+<p> <code>-i, --imagedir</code></p>
 <dl>
 <dd>Directory with additional images to add (default: /boot/dracut/)</dd></dl>
-<p> <code>-o, &#8211;overlaydir</code></p>
+<p> <code>-o, --overlaydir</code></p>
 <dl>
 <dd>Overlay directory, which contains additional files that will be used to create an additional image</dd></dl>
-<p> <code>&#8211;nooverlay</code></p>
+<p> <code>--nooverlay</code></p>
 <dl>
 <dd>Do not use the overlay directory</dd></dl>
-<p> <code>&#8211;noimagedir</code></p>
+<p> <code>--noimagedir</code></p>
 <dl>
 <dd>Do not use the additional image directory</dd></dl>
-<p> <code>-h, &#8211;help</code></p>
+<p> <code>-h, --help</code></p>
 <dl>
 <dd>display help text and exit.</dd></dl>
-<p> <code>&#8211;debug</code></p>
+<p> <code>--debug</code></p>
 <dl>
 <dd>output debug information of the build process</dd></dl>
-<p> <code>-v, &#8211;verbose</code></p>
+<p> <code>-v, --verbose</code></p>
 <dl>
 <dd>verbose output during the build process</dd></dl>
 <h2>Files</h2>

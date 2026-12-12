@@ -71,22 +71,19 @@ description: "xrandr – primitive command line interface to RandR extension"
 <dd> Specifies a transformation matrix to apply on the output. A bilinear filter is selected automatically unless the &#8211;filter parameter is also specified. The mathematical form corresponds to:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> a b c<br/>
+<dd> a b c<br/>
  d e f<br/>
  g h i</dd></dl>
 <p> The transformation is based on homogeneous coordinates. The matrix multiplied by the coordinate vector of a pixel of the output gives the transformed coordinate vector of a pixel in the graphic buffer. More precisely, the vector (x y) of the output pixel is extended to 3 values (x y w), with 1 as the w coordinate and multiplied against the matrix. The final device coordinates of the pixel are then calculated with the so-called homogenic division by the transformed w coordinate. In other words, the device coordinates (x&#8217; y&#8217;) of the transformed pixel are:</p>
 <dl>
-<dt>
-</dt><dd> x&#8217; = (ax + by + c) / w&#8217; and<br/>
+<dd> x&#8217; = (ax + by + c) / w&#8217; and<br/>
  y&#8217; = (dx + ey + f) / w&#8217; ,<br/>
  with w&#8217; = (gx + hy + i) .</dd></dl>
 <p> Typically, <i>a</i> and <i>e</i> corresponds to the scaling on the X and Y axes, <i>c</i> and <i>f</i> corresponds to the translation on those axes, and <i>g</i>, <i>h</i>, and <i>i</i> are respectively 0, 0 and 1. The matrix can also be used to express more complex transformations such as keystone correction, or rotation. For a rotation of an angle T, this formula can be used:</p>
 <dl>
-<dt>
-</dt><dd> cos T -sin T 0<br/>
+<dd> cos T -sin T 0<br/>
  sin T cos T 0 </dd>
-<p>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;1</dl>
+<p>&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1</dl>
 <p> As a special argument, instead of passing a matrix, one can pass the string <i>none</i>, in which case the default values are used (a unit matrix without filter).</dl>
 <dt>&#8211;filter <i>filtermode</i></dt>
 <dd> Chooses the scaling filter method to be applied when the screen is scaled or transformed. Can be either &#8216;bilinear&#8217; or &#8216;nearest&#8217;.</dd>
@@ -106,8 +103,7 @@ description: "xrandr – primitive command line interface to RandR extension"
 <dt>&#8211;fbmm <i>width</i>x<i>height</i></dt>
 <dd> Sets the value reported as physical size of the X screen as a whole (union of all configured monitors). In configurations with multiple monitors with different DPIs, the value has no physical meaning, but it may be used by some legacy clients which do not support RandR version 1.2 to compute a reference font scaling. Normally, xrandr resets the reported physical size values to keep the DPI constant. This overrides that computation. Default DPI value is 96.</dd>
 <dt>&#8211;dpi <i>dpi</i></dt>
-<dd>
-</dd><dt>&#8211;dpi <i>from-output</i></dt>
+<dt>&#8211;dpi <i>from-output</i></dt>
 <dd> This also sets the value reported as physical size of the X screen as a whole (union of all configured monitors). In configurations with multiple monitors with different DPIs, the value has no physical meaning, but it may be used by some legacy clients which do not support RandR version 1.2 to compute a reference font scaling. This option uses either the specified DPI value, or the DPI of the given output, to compute an appropriate physical size using whatever pixel size will be set. Typical values are the default (96 DPI), the DPI of the only monitor in single-monitor configurations, or the DPI of the primary monitor in multi-monitor configurations.</dd>
 <dt>&#8211;newmode <i>name</i> <i>mode</i></dt>
 <dd> New modelines can be added to the server and then associated with outputs. This option does the former. The <i>mode</i> is specified using the ModeLine syntax for xorg.conf: clock hdisp hsyncstart hsyncend htotal vdisp vsyncstart vsyncend vtotal <i>flags</i>. <i>flags</i> can be zero or more of +HSync, -HSync, +VSync, -VSync, Interlace, DoubleScan, CSync, +CSync, -CSync. Several tools permit to compute the usual modeline from a height, width, and refresh rate, for instance you can use <code>cvt</code>.</dd>
@@ -163,26 +159,21 @@ description: "xrandr – primitive command line interface to RandR extension"
 <h2>EXAMPLES</h2>
 <p> Sets an output called LVDS to its preferred mode, and on its right put an output called VGA to preferred mode of a screen which has been physically rotated clockwise:</p>
 <dl>
-<dt>
-</dt><dd> xrandr &#8211;output LVDS &#8211;auto &#8211;rotate normal &#8211;pos 0x0 &#8211;output VGA &#8211;auto &#8211;rotate left &#8211;right-of LVDS</dd></dl>
+<dd> xrandr &#8211;output LVDS &#8211;auto &#8211;rotate normal &#8211;pos 0x0 &#8211;output VGA &#8211;auto &#8211;rotate left &#8211;right-of LVDS</dd></dl>
 <p> Forces to use a 1024&#215;768 mode on an output called VGA:</p>
 <dl>
-<dt>
-</dt><dd> xrandr &#8211;newmode &quot;1024&#215;768&quot; 63.50 1024 1072 1176 1328 768 771 775 798 -hsync +vsync<br/>
+<dd> xrandr &#8211;newmode &quot;1024&#215;768&quot; 63.50 1024 1072 1176 1328 768 771 775 798 -hsync +vsync<br/>
  xrandr &#8211;addmode VGA 1024&#215;768<br/>
  xrandr &#8211;output VGA &#8211;mode 1024&#215;768</dd></dl>
 <p> Enables panning on a 1600&#215;768 desktop while displaying 1024&#215;768 mode on an output called VGA:</p>
 <dl>
-<dt>
-</dt><dd> xrandr &#8211;fb 1600&#215;768 &#8211;output VGA &#8211;mode 1024&#215;768 &#8211;panning 1600&#215;0</dd></dl>
+<dd> xrandr &#8211;fb 1600&#215;768 &#8211;output VGA &#8211;mode 1024&#215;768 &#8211;panning 1600&#215;0</dd></dl>
 <p> Have one small 1280&#215;800 LVDS screen showing a small version of a huge 3200&#215;2000 desktop, and have a big VGA screen display the surrounding of the mouse at normal size.</p>
 <dl>
-<dt>
-</dt><dd> xrandr &#8211;fb 3200&#215;2000 &#8211;output LVDS &#8211;scale 2.5&#215;2.5 &#8211;output VGA &#8211;pos 0x0 &#8211;panning 3200&#215;2000+0+0/3200&#215;2000+0+0/64/64/64/64</dd></dl>
+<dd> xrandr &#8211;fb 3200&#215;2000 &#8211;output LVDS &#8211;scale 2.5&#215;2.5 &#8211;output VGA &#8211;pos 0x0 &#8211;panning 3200&#215;2000+0+0/3200&#215;2000+0+0/64/64/64/64</dd></dl>
 <p> Displays the VGA output in trapezoid shape so that it is keystone corrected when the projector is slightly above the screen:</p>
 <dl>
-<dt>
-</dt><dd> xrandr &#8211;fb 1024&#215;768 &#8211;output VGA &#8211;transform 1.24,0.16,-124,0,1.24,0,0,0.000316,1</dd></dl>
+<dd> xrandr &#8211;fb 1024&#215;768 &#8211;output VGA &#8211;transform 1.24,0.16,-124,0,1.24,0,0,0.000316,1</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/3-xrandr/">Xrandr</a>(3), <a href="/docs/linux/man/1-cvt/">cvt</a>(1), xkeystone(1), <a href="/docs/linux/man/1-xbacklight/">xbacklight</a>(1)</p>
 <h2>AUTHORS</h2>

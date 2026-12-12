@@ -18,9 +18,9 @@ description: "picosat – Satisfiability (SAT) solver with proof and core suppor
 <dl>
 <dt><code>-h</code></dt>
 <dd> print this command line option summary and exit </dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> print version and exit </dd>
-<dt><code>&#8211;config</code></dt>
+<dt><code>--config</code></dt>
 <dd> print build configuration and exit </dd>
 <dt><code>-v</code></dt>
 <dd> enable verbose output </dd>
@@ -67,30 +67,30 @@ description: "picosat – Satisfiability (SAT) solver with proof and core suppor
 </dl>
 <p> Any boolean expression can be converted into CNF. </p>
 <p> DIMACS CNF format is a simple text format for CNF. Every line beginning &quot;c&quot; is a comment. The first non-comment line must be of the form: </p>
-<p>&nbsp;<wbr>p cnf NUMBER_OF_VARIABLES NUMBER_OF_CLAUSES </p>
+<p>&nbsp;p cnf NUMBER_OF_VARIABLES NUMBER_OF_CLAUSES </p>
 <p> Each of the non-comment lines afterwards defines a clause. Each of these lines is a space-separated list of variables; a positive value means that corresponding variable (so 4 means x4), and a negative value means the negation of that variable (so -5 means -x5). Each line must end in a space and the number 0. </p>
 <h2>EXIT STATUS</h2>
 <p> The output is a number of lines. Most of these will begin with &quot;c&quot; (comment), and give detailed technical information. The output line beginning with &quot;s&quot; declares whether or not it is satisfiable. The line &quot;s SATISFIABLE&quot; is produced if it is satisfiable (exit status 10), and &quot;s UNSATISFIABLE&quot; is produced if it is not satisfiable (exit status 20). </p>
 <p> If it is satisfiable, the output line beginning with &quot;v&quot; declares a set of variable settings that satisfy all formulas. For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>v 1 -2 -3 -4 5 0 </p>
+<p>&nbsp;&nbsp;v 1 -2 -3 -4 5 0 </p>
 <p> Shows that there is a solution with variable 1 true, variables 2, 3, and 4 false, and variable 5 true. </p>
 <h2>EXAMPLE</h2>
 <p> An example of CNF is: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>(x1 | -x5 | x4)&nbsp;<wbr>&amp;<br/>
-&nbsp;<wbr>&nbsp;<wbr>(-x1 | x5 | x3 | x4)&nbsp;<wbr>&amp;<br/>
-&nbsp;<wbr>&nbsp;<wbr>(-x3 | x4). </p>
+<p>&nbsp;&nbsp;(x1 | -x5 | x4)&nbsp;&amp;<br/>
+&nbsp;&nbsp;(-x1 | x5 | x3 | x4)&nbsp;&amp;<br/>
+&nbsp;&nbsp;(-x3 | x4). </p>
 <p> The DIMACS CNF format for the above set of expressions could be: </p>
-<p>&nbsp;<wbr>c Here is a comment.<br/>
-&nbsp;<wbr>p cnf 5 3<br/>
-&nbsp;<wbr>1 -5 4 0<br/>
-&nbsp;<wbr>-1 5 3 4 0<br/>
-&nbsp;<wbr>-3 -4 0 </p>
+<p>&nbsp;c Here is a comment.<br/>
+&nbsp;p cnf 5 3<br/>
+&nbsp;1 -5 4 0<br/>
+&nbsp;-1 5 3 4 0<br/>
+&nbsp;-3 -4 0 </p>
 <p> The &quot;p cnf&quot; line above means that this is SAT problem in CNF format with 5 variables and 3 clauses. The first line after it is the first clause, meaning x1 | -x5 | x4. </p>
 <p> CNFs with conflicting requirements are not satisfiable. For example, the following DIMACS CNF formatted data is not satisfiable, because it requires that variable 1 always be true and also always be false: </p>
-<p>&nbsp;<wbr>c This is not satisfiable.<br/>
-&nbsp;<wbr>p cnf 2 2<br/>
-&nbsp;<wbr>-1 0<br/>
-&nbsp;<wbr>1 0 </p>
+<p>&nbsp;c This is not satisfiable.<br/>
+&nbsp;p cnf 2 2<br/>
+&nbsp;-1 0<br/>
+&nbsp;1 0 </p>
 <h2>AUTHORS</h2>
 <p> picosat was written by Armin Biere &lt;biere [at] jku.at&gt; </p>
 <p> This man page was written by David A. Wheeler. It is released to the public domain; you may use it in any way you wish. </p>

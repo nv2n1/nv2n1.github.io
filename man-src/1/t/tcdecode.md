@@ -30,8 +30,7 @@ description: "tcdecode – read multimedia streams from medium, decode to raw fo
 <dt><code>-x </code><i>codec</i></dt>
 <dd> source codec, if not detected of reading from stdin. This option also specifies video and audio context of the source for decoding. Currently, supported parameter for <i>codec</i> are </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table>
 <tr VALIGN=top>
 <td><i>mp3</i></td>
@@ -76,8 +75,7 @@ description: "tcdecode – read multimedia streams from medium, decode to raw fo
 <dt><code>-y </code><i>codec</i></dt>
 <dd> target codec. <code> tcdecode </code> only decodes to raw format suitable for transcode. Valid option parameter for <i>codec</i> are </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table>
 <tr VALIGN=top>
 <td><i>rgb</i></td>
@@ -108,8 +106,7 @@ description: "tcdecode – read multimedia streams from medium, decode to raw fo
 <dt><code>-A</code> <i>flag</i></dt>
 <dd> audio flag for AC3/A52 decoder [none]. This flag determines the down-mixing configuration. Valid choices for <i>flag</i> are determined by the following bits set: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table>
 <tr VALIGN=top>
 <td>drc off</td>
@@ -134,8 +131,7 @@ description: "tcdecode – read multimedia streams from medium, decode to raw fo
 <dt><code>-d</code> <i>level</i></dt>
 <dd> With this option you can specify a bitmask to enable different levels of verbosity (if supported). You can combine several levels by adding the corresponding values: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table>
 <tr VALIGN=top>
 <td>QUIET</td>

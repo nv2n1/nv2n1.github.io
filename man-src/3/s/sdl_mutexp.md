@@ -4,6 +4,7 @@ name: "sdl_mutexp"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_mutexp/"
+description: "SDL_mutexP - Lock a mutex"
 ---
 
 SDL_mutexP - Lock a mutex

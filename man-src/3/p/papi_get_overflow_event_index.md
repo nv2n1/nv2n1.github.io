@@ -4,6 +4,7 @@ name: "papi_get_overflow_event_index"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-papi_get_overflow_event_index/"
+description: "PAPI_get_overflow_event_index - converts an overflow vector into an array of indexes to overflowing events"
 ---
 
 PAPI_get_overflow_event_index - 
@@ -24,7 +25,7 @@ PAPI_get_overflow_event_index -
  One or more of the arguments is invalid. This could occur if the overflow_vector is empty (zero), if the array or number pointers are NULL, if the value of number is less than one, or if the EventSet is empty.
 @retval PAPI_ENOEVST
 The EventSet specified does not exist.
-@par Examples</pre>&nbsp;<wbr> 
+@par Examples</pre>&nbsp; 
 
  <pre> void handler(int EventSet, void *address, long_long overflow_vector, void *context){
  int Events[4], number, i;
@@ -37,8 +38,8 @@ The EventSet specified does not exist.
  overflow_vector, Events, &amp;number);
  if(retval == PAPI_OK)
  for(i=0; i&lt;number; i++) printf(&quot;Event index[%d] = %d&quot;, i, Events[i]);}
-* </pre>&nbsp;<wbr>&nbsp;<wbr> 
+* </pre>&nbsp;&nbsp; 
 
- <pre>@see PAPI_overflow</pre>&nbsp;<wbr> 
+ <pre>@see PAPI_overflow</pre>&nbsp; 
 
 <h2>Author</h2>Generated automatically by Doxygen for PAPI from the source code.

@@ -14,11 +14,10 @@ description: "lcp_readpol – read the contents of an LCP policy index"
 <p><code>lcp_readpol</code> is used to read the contents of an LCP policy index. Any index can be specified but the output will be parsed as if it contained a policy.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-i&nbsp;<wbr></code><i>index-value</i></dt>
+<dt><code>-i&nbsp;</code><i>index-value</i></dt>
 <dd>Designate the index for reading. Index can be UINT32 or string. 3 strings are supported for the reserved LCP indices. Strings and default index values for each string are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>default</dt>
 <dd>0x50000001(INDEX_LCP_DEF)</dd>
 <dt>owner</dt>
@@ -26,11 +25,11 @@ description: "lcp_readpol – read the contents of an LCP policy index"
 <dt>aux</dt>
 <dd>0x50000002(INDEX_LCP_AUX)</dd></dl>
 </dl>
-<dt><code>-f&nbsp;<wbr></code><i>policy-file</i></dt>
+<dt><code>-f&nbsp;</code><i>policy-file</i></dt>
 <dd>File name to write the policy data to. If no file name is specified then the contents will be displayed.</dd>
-<dt><code>-s&nbsp;<wbr></code><i>size</i></dt>
+<dt><code>-s&nbsp;</code><i>size</i></dt>
 <dd>Value size to read from NV store. If no size inputted, read by length as this index defined.</dd>
-<dt><code>-p&nbsp;<wbr></code><i>password</i></dt>
+<dt><code>-p&nbsp;</code><i>password</i></dt>
 <dd>The TPM owner password</dd>
 <dt><code>-h</code></dt>
 <dd>Print out the help message</dd></dl>

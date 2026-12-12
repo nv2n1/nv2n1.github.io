@@ -49,7 +49,7 @@ MAINPID=&#8230;</p>
 <h2>Return Value</h2>
 <p>On failure, these calls return a negative errno-style error code. If <i>$NOTIFY_SOCKET</i> was not set and hence no status data could be sent, 0 is returned. If the status was sent, these functions return with a positive return value. In order to support both, init systems that implement this scheme and those which do not, it is generally recommended to ignore the return value of this call.</p>
 <h2>Notes</h2>
-<p>These APIs are implemented as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file. </p>
+<p>These APIs are implemented as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file. </p>
 <p> Internally, these functions send a single datagram with the state string as payload to the <code>AF_UNIX</code> socket referenced in the <i>$NOTIFY_SOCKET</i> environment variable. If the first character of <i>$NOTIFY_SOCKET</i> is &quot;@&quot;, the string is understood as Linux abstract namespace socket. The datagram is accompanied by the process credentials of the sending service, using SCM_CREDENTIALS.</p>
 <h2>Environment</h2>
 <p><i>$NOTIFY_SOCKET</i></p>

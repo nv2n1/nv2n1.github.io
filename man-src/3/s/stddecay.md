@@ -4,6 +4,7 @@ name: "stddecay"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddecay/"
+description: "std::decay - std::decay"
 ---
 
 std::decay - std::decay
@@ -32,21 +33,21 @@ using decay_t = typename decay&lt;T&gt;::type;
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; 
-&nbsp;<wbr>&nbsp;struct decay { 
-&nbsp;<wbr>&nbsp;private: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typedef typename std::remove_reference&lt;T&gt;::type U; 
-&nbsp;<wbr>&nbsp;public: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typedef typename std::conditional&lt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::is_array&lt;U&gt;::value, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typename std::remove_extent&lt;U&gt;::type*, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typename std::conditional&lt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::is_function&lt;U&gt;::value, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typename std::add_pointer&lt;U&gt;::type, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typename std::remove_cv&lt;U&gt;::type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&gt;::type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&gt;::type type; 
-&nbsp;<wbr>&nbsp;};
+&nbsp;&nbsp;template&lt; class T &gt; 
+&nbsp;&nbsp;struct decay { 
+&nbsp;&nbsp;private: 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef typename std::remove_reference&lt;T&gt;::type U; 
+&nbsp;&nbsp;public: 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef typename std::conditional&lt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::is_array&lt;U&gt;::value, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typename std::remove_extent&lt;U&gt;::type*, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typename std::conditional&lt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::is_function&lt;U&gt;::value, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typename std::add_pointer&lt;U&gt;::type, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typename std::remove_cv&lt;U&gt;::type 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;::type 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;::type type; 
+&nbsp;&nbsp;};
 
 <h2>Example</h2>
 
@@ -70,16 +71,16 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true
 
 <h2>See also</h2>
 
 remove_cvref combines std::remove_cv and std::remove_reference 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 (C++20) 
 implicit_conversion array-to-pointer, function-to-pointer, lvalue-to-rvalue conversions 

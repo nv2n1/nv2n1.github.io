@@ -4,6 +4,7 @@ name: "ncl_mpsetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mpsetc/"
+description: "MAPSTC - Sets the values of certain EZMAP parameters of type CHARACTER. MPSETC is an alternate name for the routine MAPSTC."
 ---
 
 MAPSTC - Sets the values of certain EZMAP parameters of type CHARACTER. <pre><code>MPSETC is an alternate name for the routine MAPSTC.</code></pre>

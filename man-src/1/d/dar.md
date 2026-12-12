@@ -124,13 +124,10 @@ description: "dar – creates, tests, lists, extracts, compares, merges, isolate
 <dl>
 <dl>
 <dt>&#8211; An existing archive basename, which will be taken as reference</dt>
-<dd>
-</dd><dt>&#8211; a dash (&quot;-&quot;) in direct access mode (default mode, when &#8211;senquential-read is not used) it may imply the use of -o and -i options, this allows the archive of reference to be read from a pair of pipes with dar_slave at the other ends. Dar_slave can be run through ssh on a remote host for example. Note that this type of argument (&quot;-&quot;) is only available when -A is used for isolation (-C option) and merging (-+ options). In sequential mode (&#8211;sequential-mode is used), the archive of reference is read from standard input or from the named pipe specified by -i option. -o option has no use in sequential mode. Note that merging operation (-+ option) cannot read archive of reference in sequential mode.</dt>
-<dd>
-</dd><dt>&#8211; a plus sign (&quot;+&quot;) which makes the reference be the current directory status. This argument is only available for archive creation (-c option). In other word, no file&#8217;s data will be saved, just the current status of the inodes will be recorded in the catalogue. This feature is known as the &quot;snapshot&quot; backup. A snapshot backup can be used as reference later on to detect or save only the files that have changed since the snapshot was made.</dt>
-<dd>
-</dd><dt>&#8211; a &lt;date&gt;, if -af option has been placed before -A on the command-line or in a included file (see -B option). For more about that feature see -af option below. This form is only available for archive creation (-c option).</dt>
-<dd></dd></dl>
+<dt>&#8211; a dash (&quot;-&quot;) in direct access mode (default mode, when &#8211;senquential-read is not used) it may imply the use of -o and -i options, this allows the archive of reference to be read from a pair of pipes with dar_slave at the other ends. Dar_slave can be run through ssh on a remote host for example. Note that this type of argument (&quot;-&quot;) is only available when -A is used for isolation (-C option) and merging (-+ options). In sequential mode (&#8211;sequential-mode is used), the archive of reference is read from standard input or from the named pipe specified by -i option. -o option has no use in sequential mode. Note that merging operation (-+ option) cannot read archive of reference in sequential mode.</dt>
+<dt>&#8211; a plus sign (&quot;+&quot;) which makes the reference be the current directory status. This argument is only available for archive creation (-c option). In other word, no file&#8217;s data will be saved, just the current status of the inodes will be recorded in the catalogue. This feature is known as the &quot;snapshot&quot; backup. A snapshot backup can be used as reference later on to detect or save only the files that have changed since the snapshot was made.</dt>
+<dt>&#8211; a &lt;date&gt;, if -af option has been placed before -A on the command-line or in a included file (see -B option). For more about that feature see -af option below. This form is only available for archive creation (-c option).</dt>
+</dl>
 </dl>
 <p> During backup operation (-c option) the archive of reference, given thanks to the -A option, is used for comparison with existing files on the filesystem. Dar will then backup only files that have changed since the archive of reference was done. If no -A option is given, the backup operation is a full backup. With -A option if the archive of reference is a full backup some call it a differential backup, while if the archive of reference is differential backup, some call this type of backup an incremental backup. For dar there is no difference in structure between incremental and differential backup, both are usually designed globally as &quot;differential&quot; backup in the documentation. </p>
 <p> During merging operation (-+ option), the contents of the -A given archive will been taken eventually with the contents of the -@ auxiliary archive if specified (see below), to form a new archive from files of this or these archives. Note that you can filter out files from the operation and setup subset of the original archive(s). </p>
@@ -139,20 +136,17 @@ description: "dar – creates, tests, lists, extracts, compares, merges, isolate
 <dt>-af, &#8211;alter=fixed-date</dt>
 <dd> Modify the -A option behavior, making it receiving a &lt;date&gt; as argument in place of the [&lt;path&gt;]/&lt;basename&gt; default argument. The &lt;date&gt; is used to define which file to save: file which modification is newer or equal to &lt;date&gt;, and which to consider unchanged: those older than &lt;date&gt;. This option has only a meaning when creating an archive (-c option) and must be placed before -A option to have an effect.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> &lt;date&gt; must be a date in the two following possible formats:</p>
 </dd><dl>
 <dl>
 <dt>&#8211; a number of second since Jan 1st, 1970</dt>
-<dd>
-</dd><dt>&#8211; a date in the following form [[[year/]month/]day-]hour:minute[:second]</dt>
-<dd></dd></dl>
+<dt>&#8211; a date in the following form [[[year/]month/]day-]hour:minute[:second]</dt>
+</dl>
 </dl>
 <p> Here are some examples of date:</p>
 <dl>
-<dt>
-</dt><dd> 91836383927108078 </dd>
+<dd> 91836383927108078 </dd>
 <p> 2005/11/19-19:38:48 Which is 38 past 7 PM and 48 seconds, the 19th of November 2005 </p>
 <p> 20:20 Which is 8 PM of the current day </p>
 <p> 2-00:08 Which is 8 past noon, the second day of the current month </p>
@@ -161,8 +155,7 @@ description: "dar – creates, tests, lists, extracts, compares, merges, isolate
 <dt>-@, &#8211;aux [&lt;path&gt;]/&lt;basename&gt;, &#8211;on-fly-isolate [&lt;path&gt;]/&lt;basename&gt;</dt>
 <dd> specifies an auxiliary archive of reference (merging context) or the name of the on-fly isolated catalogue (creation context). This option is thus only available with -+ option (merging) and -c option (archive creation). Note that &#8211;aux and &#8211;on-fly-isolate are really aliases to the same option, this is the context of use (archive creation or merging) which lead it to behave a way or another.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> In a merging context, over -A option which is mandatory, you may give a second archive of reference thanks to the -@ option. This allows you to merge two archives into a single one. See also -$ option (encryption) -~ option (command execution) and -% (crypto block size) for other options concerning auxiliary archive of reference. They are the respective equivalent of -J, -F and -* options relative to archive given thanks to -A option. </p>
 <p> In a backup context -@ option let the user specify the archive name for an on-fly isolation. With on-fly isolation, you can also use -$ option (to define encryption algorithm and passphrase), -~ option (to execute a command once the on-fly isolated catalogue is completed) and -% option (crypto block size). On-fly isolated catalogue is always bzip2 if possible else gzip else lzo compressed (using compression level 9) else not compressed, and it is also always a single sliced archive. Due to command-line exiguity, it is not possible to change compression algo nor slice size for the on-fly isolation. If you need a more complicated isolation, either look for a GUI over libdar, or do a normal (= not an on-fly) isolation operation (By the way it is possible to isolate an already isolated catalogue, this is equivalent to doing a copy, but you can change encryption, compression or slicing, for example), you can also use dar_xform on an isolated catalogue if you only want to change slices size (this is faster as no decompression/re-compression nor encryption/decryption is necessary). Using the merging operation on an isolated catalogue instead of isolating the isolated catalogue, leads the resulting archive to not be able to be used as a rescue for internal catalogue of the original archive. &#8211;aux-ref is a synonym to &#8211;aux.</dd></dl>
 <dt>-R, &#8211;fs-root &lt;path&gt;</dt>
@@ -203,8 +196,7 @@ description: "dar – creates, tests, lists, extracts, compares, merges, isolate
 <dd> Do only consider the EA that match the given mask. By default, all EA are included if no -u or -U option is present and if the support for EA has been activated at compilation time. This option can be used multiple times. See also the -am and -ae options, they also apply to -U and -u options and read below the Note concerning EA.</dd></dl>
 <p> <code>Note concerning Extended Attributes (EA)</code> </p>
 <dl>
-<dt>
-</dt><dd> Support for EA must be activated at compilation time (the configure script tries to do so if your system has all the required support for that). Thus you can get two binaries of dar (of the same version), one supporting EA and another which does not (dar -V to see whether EA support is activated). The archives they produce are the same and can be read by each other. The only difference is that the binary without EA support is not able to save or restore EAs, but is still able to test them and list their presence. </dd>
+<dd> Support for EA must be activated at compilation time (the configure script tries to do so if your system has all the required support for that). Thus you can get two binaries of dar (of the same version), one supporting EA and another which does not (dar -V to see whether EA support is activated). The archives they produce are the same and can be read by each other. The only difference is that the binary without EA support is not able to save or restore EAs, but is still able to test them and list their presence. </dd>
 <p> In the following when we will speak about Extended Attribute (EA) or EA entry, we will only consider a particular Extended Attribute key and its value. By opposition, the set of all EA associated to a file will be designated by &quot;EA set&quot;. </p>
 <p> Since version 2.3.x the name of EA entries include the namespace for dar be able to consider any type of EA (not only &quot;system&quot; and &quot;user&quot; as previously). Thus the two previous options -u and -U have changed and now take an argument which is a mask applied to EA entry names written in the following form <i>namespace.name</i> where &quot;namespace&quot; is for example &quot;user&quot;. Note that the mask may or may not include the dot (.) and may match arbitrary part of the EA namespace+name, just remind that masks will be applied to the &quot;namespace.name&quot; global string. </p>
 <p> the -am flag here also enables the ordered method, for EA selection too. The ordered versus normal method have been explained above in the file selection note, with some examples using -X and -I. Here this is the same with -U and -u, (just replace -X by -u and -I by -U, the corresponding mask will apply to Extended Attribute selection in place of file selection). </p>
@@ -219,7 +211,7 @@ description: "dar – creates, tests, lists, extracts, compares, merges, isolate
 <dt>extX</dt>
 <dd> this family takes care of Linux ext2/3/4 flag attributes set by <a href="/docs/linux/man/1-chattr/">chattr</a>(1) and read by <a href="/docs/linux/man/1-lsattr/">lsattr</a>(1). Dar only considers flags that are possible to set or clear by users (or privileged user): append-only, compressed, no_dump (Yes, dar can save files having the nodump flag set and restore then afterward with that flag set!), immutable, data-journaling, secure-deletion, no-tail-merging, undeletable, noatime-update, synchronous-directory, synchronous-update, top-of-directory-hierarchy. Note that &quot;extx&quot; and &quot;ext&quot; are aliases for this FSA family. In spite of its name, this family of attributes is not limited to ext2/3/4 filesystems.</dd>
 <dt>
-&nbsp;<wbr>HFS+</dt>
+&nbsp;HFS+</dt>
 <dd> this family takes care of Mac OS X HFS+ birth date of files, in addition of commonly found dates like atime (last access time), ctime (last meta data change) and mtime (last data change).</dd>
 <dt>none</dt>
 <dd> &quot;none&quot; is not a FSA family but can be used alone to ignore all FSA families.</dd></dl>
@@ -282,12 +274,9 @@ description: "dar – creates, tests, lists, extracts, compares, merges, isolate
 <dt>-~, &#8211;aux-execute &lt;string&gt;</dt>
 <dd> same as -E and -F but is applied between slices of the auxiliary archive (-@ option).</dd>
 <dt>-K, &#8211;key [[&lt;algo&gt;]:]&lt;string&gt;</dt>
-<dd>
-</dd><dt>-K, &#8211;key gnupg:[&lt;algo&gt;]:email[,email[&#8230;]]</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <code>In the first syntax,</code> encrypt/decrypt the archive using the &lt;algo&gt; cipher with the &lt;string&gt; as pass phrase. An encrypted archive can only be read if the same pass phrase is given (symmetric encryption). Available ciphers are &quot;blowfish&quot; (alias &quot;bf&quot;), &quot;aes&quot;, &quot;twofish&quot;, &quot;serpent&quot; and &quot;camellia&quot; for strong encryption and &quot;scrambling&quot; (alias &quot;scram&quot;) for a very weak encryption. By default if no &lt;algo&gt; or no &#8216;:&#8217; is given, the blowfish cipher is assumed. If your password contains a column &#8216;:&#8217; you need to specify the cipher to use (or at least use the initial &#8216;:&#8217; which is equivalent to &#8216;bf:&#8217;). If the &lt;string&gt; is empty the pass phrase will be asked at execution time. Thus, the smallest argument that -K can receive is &#8216;:&#8217; which means blowfish cipher with the pass phrase asked at execution time. </dd>
+<dt>-K, &#8211;key gnupg:[&lt;algo&gt;]:email[,email[&#8230;]]</dt>
+<dl>
+<dd> <code>In the first syntax,</code> encrypt/decrypt the archive using the &lt;algo&gt; cipher with the &lt;string&gt; as pass phrase. An encrypted archive can only be read if the same pass phrase is given (symmetric encryption). Available ciphers are &quot;blowfish&quot; (alias &quot;bf&quot;), &quot;aes&quot;, &quot;twofish&quot;, &quot;serpent&quot; and &quot;camellia&quot; for strong encryption and &quot;scrambling&quot; (alias &quot;scram&quot;) for a very weak encryption. By default if no &lt;algo&gt; or no &#8216;:&#8217; is given, the blowfish cipher is assumed. If your password contains a column &#8216;:&#8217; you need to specify the cipher to use (or at least use the initial &#8216;:&#8217; which is equivalent to &#8216;bf:&#8217;). If the &lt;string&gt; is empty the pass phrase will be asked at execution time. Thus, the smallest argument that -K can receive is &#8216;:&#8217; which means blowfish cipher with the pass phrase asked at execution time. </dd>
 <p> Note that giving the passphrase as argument to -K (or -J or &#8216;-$&#8217; see below) may let other users learn pass phrase (thanks to the ps, or top program for examples). It is thus wise to either use an empty pass which will make dar ask the pass phrase when needed, or use -K (or -J option) from a Dar Command File (see -B option), assuming it has the appropriated permission to avoid other users reading it. For those paranoids that are really concerned about security of their passwords, having a password read from a DCF is not that secure, because while the file gets parsed, dar makes use of &quot;unsecured&quot; memory (memory than can be swapped to disk under heavy memory load conditions). It is only when the passphrase has been identified that locked memory (aka secure memory) is used to store the parsed passphrase. So, the most secure way to transmit a passphrase to dar, then to libdar, then to libgcrypt, is having dar asking passphrase at execution time, dar then makes use of secured (locked) memory from the beginning. </p>
 <p> since archive format 9 (archive generated by release 2.5.0 and following) at reading time, it is not necessary to provide the encryption algorithm used, just the passphrase is required, dar will figure out which encryption algorithm had been used at archive creation time. You can either ommit -K in which case dar will ask for the passphrase at execution time, or you can use -K &lt;string&gt; in a DCF file as explained above (avoid using -K directly on command-line). </p>
 <p> <code>The second syntax</code> starts with the word &quot;gnupg&quot; followed by a column &#8216;:&#8217; . In that situation, the same set or symmetric encryption algorithms as described above is available after the column, but the passphrase is not given by the user but randomly chosen by libdar and encrypted using the public key of the target users which email is given in a comma separated list. This random key (see also &#8211;key-length below), once encrypted is placed at the beginning and at the end of the generated archive. At reading time only the listed user will be able to read that archive thanks to their respective private key. This feature implies that each user (the archive creator as well as the target users) have their GnuPG keyring set properly. In particular, the archive creator must have validated the public keys of the target users, and the target users must own the corresponding private key in their keyring. Example: using &quot;&#8211;key gnupg::bob [at] nowhere.org,joe [at] somewhere.com&quot; will generate a blowfish encrypted archive which passprhase randomly chosen by libdar will be encrypted with the public keys of bob [at] nowhere.org and joe [at] somewhere.com. To use AES in place of blowfish one could use &quot;&#8211;key gnupg:aes:bob [at] nowhere.org,joe [at] somewhere.com&quot;. Note that no check is done about the trust you have set in GPG keyring that a particular public key is owned by the phyical person you expect. See also &#8211;sign option below. </p>
@@ -366,8 +355,7 @@ description: "dar – creates, tests, lists, extracts, compares, merges, isolate
 <dt>-/ , &#8211;overwriting-policy &lt;policy&gt;</dt>
 <dd> This option let the user define when or how file overwriting can occur at restoration or archive merging time. It does no apply to slice overwriting which are driven by the -n option, it does instead apply to file during extraction and files inside archives when merging two of them. When considering overwriting, a file is said to be &#8216;in place&#8217; while an other is known as &#8216;new&#8217; or &#8216;to be added&#8217;. At restoration time, the &#8216;in place&#8217; is the one that is present in filesystem while the &#8216;to be added&#8217; is the one from the archive. At merging time, the &#8216;in place&#8217; is the one of the &#8216;-A&#8217; archive of reference while the &#8216;to be added&#8217; is the one from the auxiliary &#8216;-@&#8217; archive or reference.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> As soon as you use -/ option -n only applies only to slice overwriting and the -r, -k and -ae options are ignored (restoration options). </p>
 <p> The given &lt;policy&gt; argument is composed of actions and eventually of conditional expressions. Actions do define how to solve overwriting conflict about file&#8217;s data on one side and file&#8217;s Attributes (Extended and Filesystem Specific) on the other side. An action is thus a couple of action for Data and for EA+FSA. Actions for Data are represented by uppercase letters, while action for EA+FSA are defined by lowercase letters. Both actions are independent of each other:</dd></dl>
 <dl>
@@ -479,8 +467,7 @@ description: "dar – creates, tests, lists, extracts, compares, merges, isolate
 <dt>-_, &#8211;retry-on-change count[:max-byte]</dt>
 <dd> When a file has changed at the time it was read for backup, you can ask dar to retry saving it again. By default a file can be re-saved up to 3 times (this is the &#8216;count&#8217; field), you can set it to zero to disable this feature. In option the overall maximum amount of byte allowed to be wasted due to retry changing file&#8217;s backup can be given after a column charactrer (:), this is the &#8216;max-byte&#8217; field. By default (no &#8211;retry-on-change option specified) a limit of 1 wasted byte is allowed which is the mininum. Specifying zero for max-byte set no limit on the amount of wasted bytes (same as if no &#8216;max-byte&#8217; was specified), each changing file is then saved up to &#8216;count&#8217; times if necessary.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> A file is considered as changed when the last modification time has changed between the time the file has been opened for backup and the time it has been completely read. In some situation it is not possible to replace the already saved data for a file (writing archive to a pipe for example), in that situation only, a second copy of the file is added just after the first previous try which leads that previous try to becomes inaccessible, however it holds some place in the archive, where from the designation of &quot;wasted bytes&quot;. You can remove all wasted bytes from an archive using the merging/fitering feature: dar -+ new_arch -A old_arch -ak. </p>
 <p> Note: since release 2.5.0, in normal condition no byte is wasted when a file changed at the time it was read for backup, except when doing a backup to pipe (using &#8216;-c -&#8216; option), except if the beginning of the modified file is located in a previous slice and except if slice hashing or strong encryption is used.</dd></dl>
 </dl>
@@ -511,8 +498,7 @@ description: "dar – creates, tests, lists, extracts, compares, merges, isolate
 <dt>-7, &#8211;sign email[,email[,&#8230;email]]</dt>
 <dd> When creating an archive with public key encryption (read -K option) it is also possible to sign it with one or more of your private key(s). At the difference of the hash feature above, only the randomly generated key used to cipher the archive, key that is dropped at the beginning and at the end of the archive, is signed. If the archive is modified at some place, that part will not be possible to decipher, but signature verification will stay quick and valid, unless the part that has been tempered is the key inside the archive in which case signature check will report a failure and archive will not be readable at all. If the signature is valid and the archive could be extracted without error, the whole archive could be assumed to be signed by the gnupg key owners, but read below the security note. See also GNUPGHOME in the ENVIRONMENT section at the end of this document.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> A summay information about the signature information is displayed while listing an archive in summary mode &quot;dar -l &lt;archive&gt; -q&quot;. For any operation involving a signed archive, a short message only shows if the archive is signed an one or more signature check failed, no message is displayed in case of successful signature check. This warning may be disabled using the &#8211;alter=blind-to-signatures command.</dd></dl>
 <dt>-ab, &#8211;alter=blind-to-signatures</dt>
 <dd> do not check whether an encrypted archive with public key that has also been signed have correct signatures.</dd>
@@ -567,10 +553,8 @@ description: "dar – creates, tests, lists, extracts, compares, merges, isolate
 <p> <code>LISTING OPTIONS (to use with -l)</code> </p>
 <dl>
 <dt>-T, &#8211;list-format=&lt;normal | tree | xml | slicing&gt;, &#8211;tree-format</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> By default, listing provides a tar-like output (the &#8216;normal&#8217; output). You can however get a tree-like output, an XML structured output or a output focusing on slice(s) where each file&#8217;s data, EA and FSA is located in. Providing -T without argument gives the same as providing the &#8216;tree&#8217; argument to it. The option &#8211;tree-format is an alias to &#8211;list-format=tree (backward compatibility). Note that the files doc/dar-catalog-*.dtd define the format of the XML output listing (This file is also installed under $PREFIX/share/doc) </dd>
+<dl>
+<dd> By default, listing provides a tar-like output (the &#8216;normal&#8217; output). You can however get a tree-like output, an XML structured output or a output focusing on slice(s) where each file&#8217;s data, EA and FSA is located in. Providing -T without argument gives the same as providing the &#8216;tree&#8217; argument to it. The option &#8211;tree-format is an alias to &#8211;list-format=tree (backward compatibility). Note that the files doc/dar-catalog-*.dtd define the format of the XML output listing (This file is also installed under $PREFIX/share/doc) </dd>
 <p> the -Tslicing option can also be used with isolated catalogue generated with dar 2.5.0 or above, as isolated catalogues now contain a copy of the slicing layout of the archive of reference. However, if the archive of reference has been resliced (using dar_xform) after the isolated catalogue has been built, the slicing information would not be correct. For that corner case, you can use the -s and -S options with -Tslicing to specify what are the new slice sizes of the archive of reference.</dl>
 <dt>-as, &#8211;alter=saved</dt>
 <dd> list only saved files</dd>
@@ -722,11 +706,10 @@ description: "dar – creates, tests, lists, extracts, compares, merges, isolate
 <p> The condition stops when the next condition starts, or at End of File. The commands inserted before any condition are equivalent to those inserted after the &quot;all:&quot; condition. Remark : -c -d -x -t -C and -l are mutual exclusive, only one of them can be used while calling dar. </p>
 <p> Here is an example of conditional syntax</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> create:<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>upon creation exclude the </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>following files from compression<br/>
+&nbsp;&nbsp;#&nbsp;upon creation exclude the </p>
+<p>&nbsp;&nbsp;#&nbsp;following files from compression<br/>
  -Z &quot;*.mp3&quot; -Z &quot;*.mpg&quot; </p>
 <p> all:<br/>
  -b<br/>
@@ -746,21 +729,20 @@ description: "dar – creates, tests, lists, extracts, compares, merges, isolate
 <p> Let&#8217;s see an example of use: </p>
 <p> first a DCF file named &#8216;example.dcf&#8217; that will be given on command line: </p>
 <dl>
-<dt>
-</dt><dd> # normal set of files considered for backup </dd>
+<dd> # normal set of files considered for backup </dd>
 <p> create:<br/>
-&nbsp;<wbr>&nbsp;<wbr>-R&nbsp;<wbr>/<br/>
-&nbsp;<wbr>&nbsp;<wbr>-P proc<br/>
-&nbsp;<wbr>&nbsp;<wbr>-P sys<br/>
-&nbsp;<wbr>&nbsp;<wbr>-P mnt<br/>
-&nbsp;<wbr>&nbsp;<wbr>-D </p>
+&nbsp;&nbsp;-R&nbsp;/<br/>
+&nbsp;&nbsp;-P proc<br/>
+&nbsp;&nbsp;-P sys<br/>
+&nbsp;&nbsp;-P mnt<br/>
+&nbsp;&nbsp;-D </p>
 <p> # if the &quot;home&quot; user target is applied on command line the following command get added </p>
 <p> home:<br/>
 -g home </p>
 <p> # if the &quot;verbose&quot; user target is used, we will have some more verbosity &#8230; </p>
 <p> verbose:<br/>
-&nbsp;<wbr>&nbsp;<wbr>-v<br/>
-&nbsp;<wbr>&nbsp;<wbr>-vs</dl>
+&nbsp;&nbsp;-v<br/>
+&nbsp;&nbsp;-vs</dl>
 <p> Then we could run dar in the following ways:</p>
 <dl>
 <dt>dar -c test -B example.dcf</dt>
@@ -772,23 +754,22 @@ description: "dar – creates, tests, lists, extracts, compares, merges, isolate
 <p> Note that if the last option *may* receive an argument, the first user target that follows it will be assumed an argument to that option. To avoid this, either change the order of options on command line for the last option been an option that never or always uses an argument (for example -b never has an argument while -s always has one). Or separate the options from the user targets by the &#8212; word. And of course you can also use the explicit argument of the last option (see EXPLICIT OPTIONAL ARGUMENT section, above). </p>
 <p> Second point: It is allowed to have user targets inside a DCF file. Note however that targets are collected in a first phase, which leads some part of the file to be hidden (because the corresponding conditional syntax or user target is not present). Then, the remaining part of the file is then parsed and actions for each option found is taken. At that time, new user targets found are just recorded, but they do not modify the current DCF file layout, in particular, hidden part of the file stay hidden even if the corresponding user target is read in this same file. Next DCF parsing (which may be triggered by a second -B option on the command line, or by a -B option inside the current parsed DCF file) will thus be done with the additional targets found in that first DCF file, so in a way you may have user targets that activate other user targets, but they will be activated in starting the next -B file. Here follows an examples of two DCF files, first.dcf and second.dcf:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> # cat first.dcf<br/>
-&nbsp;<wbr>&nbsp;<wbr>target3:<br/>
-&nbsp;<wbr>-K toto </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>target1:<br/>
-&nbsp;<wbr>target2<br/>
-&nbsp;<wbr>-B second.dcf<br/>
-&nbsp;<wbr>target3 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>target2:<br/>
-&nbsp;<wbr>#never reached<br/>
-&nbsp;<wbr>-s 10k </p>
+&nbsp;&nbsp;target3:<br/>
+&nbsp;-K toto </p>
+<p>&nbsp;&nbsp;target1:<br/>
+&nbsp;target2<br/>
+&nbsp;-B second.dcf<br/>
+&nbsp;target3 </p>
+<p>&nbsp;&nbsp;target2:<br/>
+&nbsp;#never reached<br/>
+&nbsp;-s 10k </p>
 <p> # cat second.dcf<br/>
-&nbsp;<wbr>&nbsp;<wbr>target2:<br/>
-&nbsp;<wbr>-v<br/>
-&nbsp;<wbr>&nbsp;<wbr>target3:<br/>
-&nbsp;<wbr>-b </p>
+&nbsp;&nbsp;target2:<br/>
+&nbsp;-v<br/>
+&nbsp;&nbsp;target3:<br/>
+&nbsp;-b </p>
 </dd></dl>
 <p> In that example, target1 activates both target2 and target3, but at the time of the parsing of first.dcf, neither target2 nor target3 were yet activated thus &#8216;-K toto&#8217; and &#8216;-s 10k&#8217; will never be given to dar (unless activated beside target1 before first.dcf get parsed), however when comes the time to parse second.dcf, target2 *and* target3 are activated, thus both &#8216;-v&#8217; and &#8216;-b&#8217; will be passed to dar, even if &#8216;target3&#8217; is located after &#8216;-B second.dcf&#8217; in the file first.dcf </p>
 <h2>ENVIRONMENT</h2>
@@ -800,8 +781,7 @@ description: "dar – creates, tests, lists, extracts, compares, merges, isolate
 <dt>GNUPGHOME</dt>
 <dd> for asymetric encryption and signature, the keyring used is $HOME/.gnupg by default. You can change this default by setting GNUPGHOME to the directory containing the keyring. For example, if you are running dar as root and want to use your unprivileged account keyring use the following:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> export GNUPGHOME=~myaccount/.gnupg </p>
 <p> dar -K gnupg:&#8230;@&#8230;,&#8230;@&#8230; &#8211;sign:&#8230;@&#8230; etc.</dd></dl>
 </dl>

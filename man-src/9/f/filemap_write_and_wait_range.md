@@ -4,6 +4,7 @@ name: "filemap_write_and_wait_range"
 section: "9"
 letter: "f"
 url: "/docs/linux/man/9-filemap_write_and_wait_range/"
+description: "filemap_write_and_wait_range - write out & wait on a file range"
 ---
 
 filemap_write_and_wait_range - write out &amp; wait on a file range
@@ -15,7 +16,7 @@ filemap_write_and_wait_range - write out &amp; wait on a file range
 <h2>Arguments</h2>
 
 <i>mapping</i>
-<dl><dd></dd><dd>the address_space for the pages</dd></dl>
+<dl><dd>the address_space for the pages</dd></dl>
  
 
  <i>lstart</i>

@@ -4,6 +4,7 @@ name: "amt-howto"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-amt-howto/"
+description: "amt-howto - Intel AMT with linux mini howto"
 ---
 
 amt-howto - Intel AMT with linux mini howto

@@ -4,6 +4,7 @@ name: "testlintianharness"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-testlintianharness/"
+description: "Test::Lintian::Harness -- Helper tools for t/runtests"
 ---
 
 Test::Lintian::Harness -- Helper tools for t/runtests 

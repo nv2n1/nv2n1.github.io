@@ -4,6 +4,7 @@ name: "stdchronooperatorstdchronooperator-stdchronoyear_month_day"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronooperatorstdchronooperator-stdchronoyear_month_day/"
+description: "std::chrono::operator+,std::chrono::operator-(std::chrono::year_month_day) - std::chrono::operator+,std::chrono::operator-(std::chrono::year_month_day)"
 ---
 
 std::chrono::operator+,std::chrono::operator-(std::chrono::year_month_day) - std::chrono::operator+,std::chrono::operator-(std::chrono::year_month_day)

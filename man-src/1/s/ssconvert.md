@@ -11,7 +11,7 @@ description: "ssconvert – a command line spreadsheet format converter"
 <p> ssconvert &#8211; a command line spreadsheet format converter</p>
 <h2>SYNOPSIS</h2>
 <p> <code>ssconvert</code> [<i>OPTIONS</i>] <i>infile</i> <i>outfile</i> </p>
-<p> <code>ssconvert</code> [<i>OPTIONS</i>] <code>&#8211;merge-to</code> <i>outfile</i> <i>infile1</i> <i>infile2</i> <code>&#8230;</code> </p>
+<p> <code>ssconvert</code> [<i>OPTIONS</i>] <code>--merge-to</code> <i>outfile</i> <i>infile1</i> <i>infile2</i> <code>&#8230;</code> </p>
 <h2>DESCRIPTION</h2>
 <p> <code>ssconvert</code> is a command line utility to convert spreadsheet files between various spreadsheet file formats. It is a companion utility to <code>Gnumeric</code>, the powerful spreadsheet program created by the GNOME project. </p>
 <p> <code>ssconvert</code> accepts either file names or URIs as <i>infile</i> <i>outfile</i>. The special URIs <i>fd://0</i> and <i>fd://1</i> can be used for standard input and standard output respectively. </p>
@@ -19,32 +19,32 @@ description: "ssconvert – a command line spreadsheet format converter"
 <p> This program follows the usual GNU command line syntax, with single letter options starting with a single dash (`-&#8216;) and longer options starting with two dashes (`&#8211;&#8216;). </p>
 <h3>Main options</h3>
 <dl>
-<dt><code>&#8211;recalc</code></dt>
+<dt><code>--recalc</code></dt>
 <dd> Recalculate all cells before writing the result.</dd>
-<dt><code>&#8211;list-exporters</code></dt>
+<dt><code>--list-exporters</code></dt>
 <dd> List the available exporters (file formats that can be written).</dd>
-<dt><code>-T, &#8211;export-type=</code><i>ID</i></dt>
+<dt><code>-T, --export-type=</code><i>ID</i></dt>
 <dd> Specify which exporter to use; see below for a list. This is only necessary when the right format does not follow from the output file name.</dd>
-<dt><code>-O, &#8211;export-options=</code><i>optionsstring</i></dt>
+<dt><code>-O, --export-options=</code><i>optionsstring</i></dt>
 <dd> Specify parameters for the chosen exporter. <i>optionsstring</i> is a list of <i>parameter</i>=<i>value</i> pairs, separated by spaces. The parameter names and values allowed are specific to the exporter and are documented below. Multiple parameters can be specified</dd>
-<dt><code>&#8211;list-importers</code></dt>
-<dd> List the available importers (file formats that can be read). <code>-I, &#8211;import-type=</code><i>ID</i> Specify which importer to use; see below for a list. This is only necessary when the right format does not follow from the input file name.</dd>
-<dt><code>-E, &#8211;import-encoding=</code><i>STRING</i></dt>
+<dt><code>--list-importers</code></dt>
+<dd> List the available importers (file formats that can be read). <code>-I, --import-type=</code><i>ID</i> Specify which importer to use; see below for a list. This is only necessary when the right format does not follow from the input file name.</dd>
+<dt><code>-E, --import-encoding=</code><i>STRING</i></dt>
 <dd> Specify an encoding for imported content.</dd>
-<dt><code>-M, &#8211;merge-to=</code><i>FILENAME</i></dt>
+<dt><code>-M, --merge-to=</code><i>FILENAME</i></dt>
 <dd> Merge a collection of workbooks into one. Sheet size will expand to the largest in all the workbooks. Names in the scope of individual workbooks will end up in the scope of the merged workbook. The merge will be aborted if there are name conflicts.</dd>
-<dt><code>-S, &#8211;export-file-per-sheet</code></dt>
+<dt><code>-S, --export-file-per-sheet</code></dt>
 <dd> Export a file for each sheet if the exporter only supports one sheet at a time. The output filename is treated as a template in which sheet number is substituted for %n and/or sheet name is substituted for %s. If there are not substitutions, a default of &quot;.%s&quot; is added. </dd>
 </dl>
 <h3>Help options</h3>
 <dl>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Display ssconvert&#8217;s version.</dd>
-<dt><code>-h, &#8211;help, &#8211;usage</code></dt>
+<dt><code>-h, --help, --usage</code></dt>
 <dd> Display a brief usage message.</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Show all help options.</dd>
-<dt><code>&#8211;help-libspreadsheet</code></dt>
+<dt><code>--help-libspreadsheet</code></dt>
 <dd> Show Gnumeric options. </dd>
 </dl>
 <h2>LIST OF IMPORTER/EXPORTER IDS</h2>
@@ -176,7 +176,7 @@ description: "ssconvert – a command line spreadsheet format converter"
 <p> To convert the Gnumeric file <i>foo.gnumeric</i> to a Microsoft Excel(TM) format file <i>foo.xls</i>: </p>
 <p> <code>ssconvert</code> <i>foo.gnumeric</i> <i>foo.xls</i> </p>
 <p> The export format can be specified explicitly, to override the default (which is based on the file extension): </p>
-<p> <code>ssconvert</code> <code>&#8211;export-type=</code>Gnumeric_stf:stf_csv <i>foo.xls</i> <i>foo.txt</i> </p>
+<p> <code>ssconvert</code> <code>--export-type=</code>Gnumeric_stf:stf_csv <i>foo.xls</i> <i>foo.txt</i> </p>
 <p> To convert an Excel format file <i>statfuns.xls</i> to a text file, specifying the semicolon as the separator character: </p>
 <p> <code>ssconvert</code> <code>-O &#8216;separator=; format=raw&#8217;</code> <i>samples/excel/statfuns.xls</i> <i>statfuns.txt</i> </p>
 <h2>LICENSE</h2>

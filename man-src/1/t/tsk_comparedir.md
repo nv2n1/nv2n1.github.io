@@ -34,7 +34,7 @@ description: "tsk_comparedir – compare the contents of a directory with the co
 </dl>
 <h2>EXAMPLES</h2>
 <p> To compare the directories in image.dd to those in directory: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt># tsk_comparedir ./image.dd ./directory</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt># tsk_comparedir ./image.dd ./directory</p>
 <h2>AUTHOR</h2>
 <p> Brian Carrier &lt;carrier at sleuthkit dot org&gt; </p>
 <p> Send documentation updates to &lt;doc-updates at sleuthkit dot org&gt; </p>

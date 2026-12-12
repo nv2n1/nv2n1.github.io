@@ -4,6 +4,7 @@ name: "stdios_baseiostate"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdios_baseiostate/"
+description: "std::ios_base::iostate - std::ios_base::iostate"
 ---
 
 std::ios_base::iostate - std::ios_base::iostate
@@ -116,9 +117,9 @@ true false false false false false true true false
 true false true false true true true false true 
 true true false false true false true false true 
 true true true false true true true false true 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns state flags 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns state flags 
 rdstate <i>(public member function of std::basic_ios&lt;CharT,Traits&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets state flags 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets state flags 
 setstate <i>(public member function of std::basic_ios&lt;CharT,Traits&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;modifies state flags 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;modifies state flags 
 clear <i>(public member function of std::basic_ios&lt;CharT,Traits&gt;)</i> 

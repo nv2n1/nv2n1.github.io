@@ -14,7 +14,7 @@ description: "latexdiff – determine and markup differences between two latex f
 <h2>DESCRIPTION</h2>
 <p> Briefly, <i>latexdiff</i> is a utility program to aid in the management of revisions of latex documents. It compares two valid latex files, here called <tt>&quot;old.tex&quot;</tt> and <tt>&quot;new.tex&quot;</tt>, finds significant differences between them (i.e., ignoring the number of white spaces and position of line breaks), and adds special commands to highlight the differences. Where visual highlighting is not possible, e.g. for changes in the formatting, the differences are nevertheless marked up in the source. Note that old.tex and new.tex need to be real files (not pipes or similar) as they are opened twice (unless <tt>&quot;--encoding&quot;</tt> option is used) </p>
 <p> The program treats the preamble differently from the main document. Differences between the preambles are found using line-based differencing (similarly to the Unix diff command, but ignoring white spaces). A comment, &quot;<tt>&quot;%DIF&nbsp;&gt;&quot;</tt>&quot; is appended to each added line, i.e. a line present in <tt>&quot;new.tex&quot;</tt> but not in <tt>&quot;old.tex&quot;</tt>. Discarded lines<br/>
-&nbsp;are deactivated by prepending&nbsp;&quot;<tt>&quot;%DIF&nbsp;&lt;&quot;</tt>&quot;. Changed blocks are preceded&nbsp;<wbr>&nbsp;by comment lines giving information about line numbers in the original files. Where there are insignificant differences, the resulting file <tt>&quot;diff.tex&quot;</tt> will be similar to <tt>&quot;new.tex&quot;</tt>. At the end of the preamble, the definitions for <i>latexdiff</i> markup commands are inserted. In differencing the main body of the text, <i>latexdiff</i> attempts to satisfy the following guidelines (in order of priority):</p>
+&nbsp;are deactivated by prepending&nbsp;&quot;<tt>&quot;%DIF&nbsp;&lt;&quot;</tt>&quot;. Changed blocks are preceded&nbsp;&nbsp;by comment lines giving information about line numbers in the original files. Where there are insignificant differences, the resulting file <tt>&quot;diff.tex&quot;</tt> will be similar to <tt>&quot;new.tex&quot;</tt>. At the end of the preamble, the definitions for <i>latexdiff</i> markup commands are inserted. In differencing the main body of the text, <i>latexdiff</i> attempts to satisfy the following guidelines (in order of priority):</p>
 <dl>
 <dt>1.</dt>
 <dd> If both <tt>&quot;old.tex&quot;</tt> and <tt>&quot;new.tex&quot;</tt> are valid LaTeX, then the resulting <tt>&quot;diff.tex&quot;</tt> should also be valid LateX. (NB If a few plain TeX commands are used within <tt>&quot;old.tex&quot;</tt> or <tt>&quot;new.tex&quot;</tt> then <tt>&quot;diff.tex&quot;</tt> is not guaranteed to work but usually will).</dd>
@@ -70,7 +70,7 @@ description: "latexdiff – determine and markup differences between two latex f
 <dd> <p> Tell latexdiff that .tex file is processed with the packages in list loaded. This is normally not necessary if the .tex file includes the preamble, as the preamble is automatically scanned for <code>&quot;\usepackage&quot;</code> commands. Use of the <code>--packages</code> option disables automatic scanning, so if for any reason package specific parsing needs to be switched off, use <code>--packages=none</code>. The following packages trigger special behaviour: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&quot;amsmath&quot;</dt>
 <dd> <p> Configuration variable MATHARRREPL is set to <code>&quot;align*&quot;</code> (Default: <code>&quot;eqnarray*&quot;</code>). (Note that many of the amsmath array environments are already recognised by default as such) </p>
@@ -102,7 +102,7 @@ description: "latexdiff – determine and markup differences between two latex f
 </dl>
 <dl>
 <dd> <p> [ Default: scan the preamble for <code>&quot;\usepackage&quot;</code> commands to determine <br/>
-&nbsp;<wbr>&nbsp;loaded packages.&nbsp;] </p>
+&nbsp;&nbsp;loaded packages.&nbsp;] </p>
  </dd></dl>
 <dt><code>--show-preamble</code></dt>
 <dd> <p> Print generated or included preamble commands to stdout. </p>
@@ -110,42 +110,42 @@ description: "latexdiff – determine and markup differences between two latex f
 <h3>Configuration</h3>
 <dl>
 <dt><code>--exclude-safecmd=exclude-file</code> or <code>-A exclude-file</code> or <code>--exclude-safecmd=&quot;cmd1,cmd2,...&quot;</code></dt>
-<dd>  </dd>
+
 <dt><code>--replace-safecmd=replace-file</code></dt>
-<dd>  </dd>
+
 <dt><code>--append-safecmd=append-file</code> or <code>-a append-file</code> or <code>--append-safecmd=&quot;cmd1,cmd2,...&quot;</code></dt>
 <dd> <p> Exclude from, replace or append to the list of regular expressions (RegEx) matching commands which are safe to use within the scope of a <code>&quot;\DIFadd&quot;</code> or <code>&quot;\DIFdel&quot;</code> command. The file must contain one Perl-RegEx per line (Comment lines beginning with # or % are ignored). Note that the RegEx needs to match the whole of the token, i.e., /^regex$/ is implied and that the initial ``\&#8216;&#8216; of the command is not included. The <code>--exclude-safecmd</code> and <code>--append-safecmd</code> options can be combined with the -<code>--replace-safecmd</code> option and can be used repeatedly to add cumulatively to the lists. <br/>
 &nbsp;<code>--exclude-safecmd</code> and <code>--append-safecmd</code> can also take a comma separated list as input. If a comma for one of the regex is required, escape it thus ``\,&#8216;&#8216;. In most cases it will be necessary to protect the comma-separated list from the shell by putting it in quotation marks. </p>
  </dd>
 <dt><code>--exclude-textcmd=exclude-file</code> or <code>-X exclude-file</code> or <code>--exclude-textcmd=&quot;cmd1,cmd2,...&quot;</code></dt>
-<dd>  </dd>
+
 <dt><code>--replace-textcmd=replace-file</code></dt>
-<dd>  </dd>
+
 <dt><code>--append-textcmd=append-file</code> or <code>-x append-file</code> or <code>--append-textcmd=&quot;cmd1,cmd2,...&quot;</code></dt>
 <dd> <p> Exclude from, replace or append to the list of regular expressions matching commands whose last argument is text. See entry for <code>--exclude-safecmd</code> directly above for further details. </p>
  </dd>
 <dt><code>--replace-context1cmd=replace-file</code></dt>
-<dd>  </dd>
+
 <dt><code>--append-context1cmd=append-file</code> or</dt>
-<dd>  </dd>
+
 <dt><code>--append-context1cmd=&quot;cmd1,cmd2,...&quot;</code></dt>
 <dd> <p> Replace or append to the list of regex matching commands whose last argument is text but which require a particular context to work, e.g. <code>&quot;\caption&quot;</code> will only work within a figure or table. These commands behave like text commands, except when they occur in a deleted section, when they are disabled, but their argument is shown as deleted text. </p>
  </dd>
 <dt><code>--replace-context2cmd=replace-file</code></dt>
-<dd>  </dd>
+
 <dt><code>--append-context2cmd=append-file</code> or</dt>
-<dd>  </dd>
+
 <dt><code>--append-context2cmd=&quot;cmd1,cmd2,...&quot;</code></dt>
 <dd> <p> As corresponding commands for context1. The only difference is that context2 commands are completely disabled in deleted sections, including their arguments. </p>
 <p> context2 commands are also the only commands in the preamble, whose argument will be processed in word-by-word mode (which only works, if they occur no more than once in the preamble). The algorithm currently cannot cope with repeated context2 commands in the preamble, as they occur e.g. for the <code>&quot;\author&quot;</code> argument in some journal styles (not in the standard styles, though If such a repetition is detected, the whole preamble will be processed in line-by-line mode. In such a case, use <code>&quot;--replace-context2cmd&quot;</code> option to just select the commands, which should be processed and are not used repeatedly in the preamble. </p>
  </dd>
 <dt><code>--exclude-mboxsafecmd=exclude-file</code> or <code>--exclude-mboxsafecmd=&quot;cmd1,cmd2,...&quot;</code></dt>
-<dd>  </dd>
+
 <dt><code>--append-mboxsafecmd=append-file</code> or <code>--append-mboxsafecmd=&quot;cmd1,cmd2,...&quot;</code></dt>
 <dd> <p> Define safe commands, which additionally need to be protected by encapsulating in an <code>&quot;\mbox{..}&quot;</code>. This is sometimes needed to get around incompatibilities between external packages and the ulem package, which is used for highlighting in the default style UNDERLINE as well as CULINECHBAR CFONTSTRIKE </p>
  </dd>
 <dt><code>--config var1=val1,var2=val2,...</code> or <code>-c var1=val1,..</code></dt>
-<dd>  </dd>
+
 <dt><code>-c configfile</code></dt>
 <dd> <p> Set configuration variables. The option can be repeated to set different variables (as an alternative to the comma-separated list). Available variables (see below for further explanations): </p>
 <p> <code>&quot;ARRENV&quot;</code> (RegEx) </p>
@@ -212,8 +212,8 @@ description: "latexdiff – determine and markup differences between two latex f
  </dd>
 <dt><code>--driver=type</code></dt>
 <dd> <p> Choose driver for changebar package (only relevant for styles using <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;changebar:&nbsp;CCHANGEBAR CFONTCHBAR CULINECHBAR CHANGEBAR). Possible drivers are listed in changebar manual, e.g. pdftex,dvips,dvitops <br/>
-&nbsp;<wbr>&nbsp;[Default: dvips] </p>
+&nbsp;&nbsp;&nbsp;changebar:&nbsp;CCHANGEBAR CFONTCHBAR CULINECHBAR CHANGEBAR). Possible drivers are listed in changebar manual, e.g. pdftex,dvips,dvitops <br/>
+&nbsp;&nbsp;[Default: dvips] </p>
  </dd>
 <dt><code>--ignore-warnings</code></dt>
 <dd> <p> Suppress warnings about inconsistencies in length between input and parsed strings and missing characters. These warning messages are often related to non-standard latex or latex constructions with a syntax unknown to <code>&quot;latexdiff&quot;</code> but the resulting difference argument is often fully functional anyway, particularly if the non-standard latex only occurs in parts of the text which have not changed. </p>
@@ -402,7 +402,7 @@ description: "latexdiff – determine and markup differences between two latex f
 <h2>BUGS</h2>
 <dl>
 <dt>Option allow-spaces not implemented entirely consistently. It breaks the rules that number and type of white space does not matter, as different numbers of inter-argument spaces are treated as significant.</dt>
-<dd>  </dd></dl>
+</dl>
 <p> Please submit bug reports using the issue tracker of the github repository page <i><a rel="nofollow" href="https://github.com/ftilmann/latexdiff.git">https://github.com/ftilmann/latexdiff.git</a></i>, or send them to <i>tilmann --- </i><i>AT</i><i> --- gfz-potsdam.de</i>. Include the version number of <i>latexdiff</i> (from comments at the top of the source or use <code>--version</code>). If you come across latex files that are error-free and conform to the specifications set out above, and whose differencing still does not result in error-free latex, please send me those files, ideally edited to only contain the offending passage as long as that still reproduces the problem. If your file relies on non-standard class files, you must include those. I will not look at examples where I have trouble to latex the original files.  </p>
 <h2>SEE ALSO</h2>
 <p> latexrevise, latexdiff-vc  </p>

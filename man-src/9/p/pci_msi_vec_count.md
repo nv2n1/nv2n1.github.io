@@ -4,6 +4,7 @@ name: "pci_msi_vec_count"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_msi_vec_count/"
+description: "pci_msi_vec_count - Return the number of MSI vectors a device can send"
 ---
 
 pci_msi_vec_count - Return the number of MSI vectors a device can send
@@ -15,7 +16,7 @@ pci_msi_vec_count - Return the number of MSI vectors a device can send
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device to report about</dd></dl>
+<dl><dd>device to report about</dd></dl>
 
 <h2>Description</h2>
 

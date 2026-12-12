@@ -24,8 +24,7 @@ description: "multipathd – multipath daemon"
 <h2>Commands</h2>
 <dl>
 <dt>The following commands can be used in interactive mode:</dt>
-<dd>
-</dd><dt><code>list|show paths</code></dt>
+<dt><code>list|show paths</code></dt>
 <dd>Show the paths that multipathd is monitoring, and their state.</dd>
 <dt><code>list|show paths format $format</code></dt>
 <dd>Show the paths that multipathd is monitoring, using a format string with path format wildcards.</dd>

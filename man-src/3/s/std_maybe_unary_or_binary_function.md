@@ -4,6 +4,7 @@ name: "std_maybe_unary_or_binary_function"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std_maybe_unary_or_binary_function/"
+description: "std::_Maybe_unary_or_binary_function< _Res, _ArgTypes > -"
 ---
 
 std::_Maybe_unary_or_binary_function&lt; _Res, _ArgTypes &gt; -

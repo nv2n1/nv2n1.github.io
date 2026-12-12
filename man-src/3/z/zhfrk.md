@@ -26,7 +26,7 @@ description: "zhfrk.f –"
  where alpha and beta are real scalars, C is an n--by--n Hermitian
  matrix and A is an n--by--k matrix in the first case and a k--by--n
  matrix in the second case.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>TRANSR</i> </dd>
@@ -91,7 +91,7 @@ description: "zhfrk.f –"
  described by TRANSR, UPLO and N. Note that the imaginary
  parts of the diagonal elements need not be set, they are
  assumed to be zero, and on exit they are set to zero.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

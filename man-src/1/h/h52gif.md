@@ -15,8 +15,7 @@ description: "h52gif – Converts an HDF5 file to a GIF file."
 <p> h52gif accepts as input the HDF5 file h5_file and the names of images and associated palettes within that file as input and produces the GIF file gif_file, containing those images, as output. </p>
 <p> h52gif expects at least one h5_image. You may repeat</p>
 <dl>
-<dt>
-</dt><dd> -i h5_image [-p h5_palette]</dd></dl>
+<dd> -i h5_image [-p h5_palette]</dd></dl>
 <p> up to 50 times, for a maximum of 50 images.</p>
 <h2>OPTIONS</h2>
 <dl>

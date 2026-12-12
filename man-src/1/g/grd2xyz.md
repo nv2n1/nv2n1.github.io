@@ -13,7 +13,7 @@ description: "grd2xyz – Convert grid file to data table"
 <p> <code>grd2xyz</code> <i>grid</i> [ [<code>f</code>|<code>i</code>] ] [ <i>region</i> ] [ [<i>level</i>] ] [ [<i>weight</i>] ] [ [<i>flags</i>] ] [ <code>-bo</code><i>&lt;binary&gt;</i> ] [ <code>-d</code><i>&lt;nodata&gt;</i> ] [ <code>-f</code><i>&lt;flags&gt;</i> ] [ <code>-ho</code>[<i>n</i>] ] [ <code>-o</code><i>&lt;flags&gt;</i> ] [ <code>-s</code><i>&lt;flags&gt;</i> ] </p>
 <p> <code>Note:</code> No space is allowed between the option flag and the associated arguments.</p>
 <h2>DESCRIPTION</h2>
-<p> <code>grd2xyz</code> reads one or more binary 2-D grid files and writes out xyz-triplets in ASCII [or binary] format to standard output. Modify the precision of the ASCII output format by editing the <i>FORMAT_FLOAT_OUT</i> parameter in your <code>gmt.conf</code> file or use <code>&#8211;</code><code>-D_FORMAT</code>=<i>format</i> on the command line, or choose binary output using single or double precision storage. As an option you may output z-values without the (x,y) coordinates; see <code>-Z</code> below.</p>
+<p> <code>grd2xyz</code> reads one or more binary 2-D grid files and writes out xyz-triplets in ASCII [or binary] format to standard output. Modify the precision of the ASCII output format by editing the <i>FORMAT_FLOAT_OUT</i> parameter in your <code>gmt.conf</code> file or use <code>--</code><code>-D_FORMAT</code>=<i>format</i> on the command line, or choose binary output using single or double precision storage. As an option you may output z-values without the (x,y) coordinates; see <code>-Z</code> below.</p>
 <h2>REQUIRED ARGUMENTS</h2>
 <dl>
 <dt><i>grid</i></dt>
@@ -63,15 +63,15 @@ description: "grd2xyz – Convert grid file to data table"
 <dd> Select output columns (0 is first column).</dd>
 <dt><code>-s</code>[<i>cols</i>][<code>a</code>|<code>r</code>] <i>(more &#8230;)</i></dt>
 <dd> Set handling of NaN records.</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>ASCII FORMAT PRECISION</h2>
 <p> The ASCII output formats of numerical data are controlled by parameters in your <code>gmt.conf</code> file. Longitude and latitude are formatted according to <i>FORMAT_GEO_OUT</i>, whereas other values are formatted according to <i>FORMAT_FLOAT_OUT</i>. Be aware that the format in effect can lead to loss of precision in the output, which can lead to various problems downstream. If you find the output is not written with enough precision, consider switching to binary output (<code>-bo</code> if available) or specify more decimals using the <i>FORMAT_FLOAT_OUT</i> setting.</p>

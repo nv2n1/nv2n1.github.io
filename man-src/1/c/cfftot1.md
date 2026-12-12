@@ -15,19 +15,19 @@ description: "cfftot1 – convert PostScript font from CFF to Type 1"
 <p> <code>Cfftot1</code> converts PostScript font programs in the Compact Font Format (CFF) into Type 1 font programs in PFB or PFA format, preserving all hints that can be represented in Type 1. The input file should be a raw CFF file or a PostScript-flavored OpenType font. If the file <i>output</i> is not specified output goes to the standard output. If the file <i>input</i> is not specified input comes from the standard input.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a</code><i></i>, <code>&#8211;pfa</code></dt>
+<dt><code>-a</code><i></i>, <code>--pfa</code></dt>
 <dd> Output font in ASCII PFA format. </dd>
-<dt><code>-b</code><i></i>, <code>&#8211;pfb</code></dt>
+<dt><code>-b</code><i></i>, <code>--pfb</code></dt>
 <dd> Output font in binary PFB format. This is the default. </dd>
-<dt><code>-n</code><i> name</i>, <code>&#8211;name</code><i> name</i></dt>
+<dt><code>-n</code><i> name</i>, <code>--name</code><i> name</i></dt>
 <dd> Output the CFF&#8217;s component font named <i>name</i>. CFF files can contain more than one font, although few do. Use this option to select a particular font from a multi-font collection. By default cfftot1 chooses the collection&#8217;s first font. </dd>
-<dt><code>-o</code><i> file</i>, <code>&#8211;output</code><i> file</i></dt>
+<dt><code>-o</code><i> file</i>, <code>--output</code><i> file</i></dt>
 <dd> Write output font to <i>file</i> instead of the standard output. </dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Do not generate any error messages. </dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print usage information and exit. </dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Print the version number and some short non-warranty information and exit.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i>Adobe Type 1 Font Format</i> </p>

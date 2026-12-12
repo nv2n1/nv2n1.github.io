@@ -4,6 +4,7 @@ name: "stderror_codeoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stderror_codeoperator/"
+description: "std::error_code::operator= - std::error_code::operator="
 ---
 
 std::error_code::operator= - std::error_code::operator=
@@ -29,5 +30,5 @@ Copy-assignment operator is defined implicitly.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;assigns another error code 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assigns another error code 
 assign <i>(public member function)</i> 

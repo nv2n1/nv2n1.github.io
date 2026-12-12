@@ -30,7 +30,7 @@ description: "srotmg.f –"
  THE VALUES OF GAMSQ AND RGAMSQ SET IN THE DATA STATEMENT MAY BE
  INEXACT. THIS IS OK AS THEY ARE ONLY USED FOR TESTING THE SIZE
  OF SD1 AND SD2. ALL ACTUAL SCALING OF DATA IS DONE USING GAM.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>SD1</i> </dd>
@@ -48,7 +48,7 @@ description: "srotmg.f –"
  SPARAM(3)=SH21
  SPARAM(4)=SH12
  SPARAM(5)=SH22</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -13,8 +13,7 @@ description: "skcipher_request_set_callback – set asynchronous callback functi
 <h2>Arguments</h2>
 <p><i>req</i></p>
 <dl>
-<dd>
-</dd><dd>request handle</dd></dl>
+<dd>request handle</dd></dl>
 <p> <i>flags</i></p>
 <dl>
 <dd>specify zero or an ORing of the flags CRYPTO_TFM_REQ_MAY_BACKLOG the request queue may back log and increase the wait queue beyond the initial maximum size; CRYPTO_TFM_REQ_MAY_SLEEP the request processing may sleep</dd></dl>

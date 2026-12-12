@@ -37,7 +37,7 @@ Request function
 } <code>xcb_list_fonts_with_info_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_list_fonts_with_info_reply_t *<code>xcb_list_fonts_with_info_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_list_fonts_with_info_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_list_fonts_with_info_reply_t *<code>xcb_list_fonts_with_info_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_list_fonts_with_info_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>xcb_fontprop_t *<code>xcb_list_fonts_with_info_properties</code>(const xcb_list_fonts_with_info_request_t *<i>reply</i>);</dd>
@@ -83,15 +83,14 @@ Request function
 <dt><i>draw_direction</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_FONT_DRAW_LEFT_TO_RIGHT</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_FONT_DRAW_RIGHT_TO_LEFT</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>min_byte1</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>max_byte1</i></dt>

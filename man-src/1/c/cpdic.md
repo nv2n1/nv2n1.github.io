@@ -18,7 +18,7 @@ description: "cpdic – User Dictionary Copy Tool"
 <h2>OPTIONS</h2>
 <dl>
 <dt>-cs <i>canna-server</i> (or -cannaserver <i>canna-server</i>)</dt>
-<dd></dd></dl>
+</dl>
 <p> Specifies the name of the server machine that contains a dictionary to be copied.</p>
 <dl>
 <dt>-i</dt>

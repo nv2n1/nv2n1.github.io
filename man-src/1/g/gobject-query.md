@@ -20,38 +20,29 @@ description: "gobject-query – display a tree of types"
 <h2>COMMANDS</h2>
 <p> <code>froots</code></p>
 <dl>
-<dt>
-</dt><dd> iterate over fundamental roots</dd></dl>
+<dd> iterate over fundamental roots</dd></dl>
 <p> <code>tree</code></p>
 <dl>
-<dt>
-</dt><dd> print type tree</dd></dl>
+<dd> print type tree</dd></dl>
 <h2>OPTIONS</h2>
 <p> <code>-r</code> <i>TYPE</i></p>
 <dl>
-<dt>
-</dt><dd> specify the root type</dd></dl>
+<dd> specify the root type</dd></dl>
 <p> <code>-n</code></p>
 <dl>
-<dt>
-</dt><dd> don&#8217;t descend type tree</dd></dl>
+<dd> don&#8217;t descend type tree</dd></dl>
 <p> <code>-b</code> <i>STRING</i></p>
 <dl>
-<dt>
-</dt><dd> specify indent string</dd></dl>
+<dd> specify indent string</dd></dl>
 <p> <code>-i</code> <i>STRING</i></p>
 <dl>
-<dt>
-</dt><dd> specify incremental indent string</dd></dl>
+<dd> specify incremental indent string</dd></dl>
 <p> <code>-s</code> <i>NUMBER</i></p>
 <dl>
-<dt>
-</dt><dd> specify line spacing</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> specify line spacing</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Print brief help and exit.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<dd> Print brief help and exit.</dd></dl>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print version and exit.</dd></dl>
+<dd> Print version and exit.</dd></dl>

@@ -4,6 +4,7 @@ name: "struct_snd_compr_ops"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_snd_compr_ops/"
+description: "struct_snd_compr_ops -"
 ---
 
 struct_snd_compr_ops -

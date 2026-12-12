@@ -13,7 +13,7 @@ description: "llvm-dis – LLVM disassembler"
 <p> <code>llvm-dis</code> [<i>options</i>] [<i>filename</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>llvm-dis</code> command is the LLVM disassembler. It takes an LLVM bitcode file and converts it into human-readable LLVM assembly language. </p>
-<p> If filename is omitted or specified as <code>&#8211;</code>, <code>llvm-dis</code> reads its input from standard input. </p>
+<p> If filename is omitted or specified as <code>--</code>, <code>llvm-dis</code> reads its input from standard input. </p>
 <p> If the input is being read from standard input, then <code>llvm-dis</code> will send its output to standard output by default. Otherwise, the output will be written to a file named after the input file, with a <code>.ll</code> suffix added (any existing <code>.bc</code> suffix will first be removed). You can override the choice of output file using the <code>-o</code> option.</p>
 <h2>OPTIONS</h2>
 <p> <code>-f</code> Enable binary output on terminals. Normally, <code>llvm-dis</code> will refuse to write raw bitcode output if the output stream is a terminal. With this option, <code>llvm-dis</code> will write raw bitcode regardless of the output device. </p>

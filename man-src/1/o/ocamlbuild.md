@@ -10,7 +10,7 @@ description: "ocamlbuild – The OCaml project compilation tool"
 
 <p> ocamlbuild &#8211; The OCaml project compilation tool </p>
 <h2>SYNOPSIS</h2>
-<p> <code>ocamlbuild</code> [ <code>-Is &nbsp;<wbr>dir1,&#8230;</code> ] [ <code>-libs</code><i>&nbsp;<wbr>lib1,&#8230;</i> ] [ <code>-lflags</code><i>&nbsp;<wbr>flag1,&#8230;</i> ] [ <code>-pp</code><i>&nbsp;<wbr>flags</i> ] [ <code>-tags</code><i>&nbsp;<wbr>tag1,&#8230;</i> ] [ <code>-j &nbsp;<wbr>parallel-jobs</code> ] <i>target.native</i> [ <code>&#8212; arg1 arg2 &#8230;</code> ] </p>
+<p> <code>ocamlbuild</code> [ <code>-Is &nbsp;dir1,&#8230;</code> ] [ <code>-libs</code><i>&nbsp;lib1,&#8230;</i> ] [ <code>-lflags</code><i>&nbsp;flag1,&#8230;</i> ] [ <code>-pp</code><i>&nbsp;flags</i> ] [ <code>-tags</code><i>&nbsp;tag1,&#8230;</i> ] [ <code>-j &nbsp;parallel-jobs</code> ] <i>target.native</i> [ <code>&#8212; arg1 arg2 &#8230;</code> ] </p>
 <p> <i>(same options)</i> </p>
 <h2>DESCRIPTION</h2>
 <p> <code><a href="/docs/linux/man/1-ocamlbuild/">ocamlbuild</a></code>(1) orchestrates the compilation process of your OCaml project. It is similar in function to <code><a href="/docs/linux/man/1-make/">make</a></code>(1) except that it is tailor-made to automatically compile most OCaml projects with very little user input. </p>
@@ -126,7 +126,7 @@ description: "ocamlbuild – The OCaml project compilation tool"
 <dd> Stop argument processing, remaining arguments are given to the user program</dd>
 <dt><code>-help</code></dt>
 <dd> Display the list of options</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display the list of options</dd></dl>
 <h2>SEE ALSO</h2>
 <p> The <code>ocamlbuild</code> manual, <code><a href="/docs/linux/man/1-ocaml/">ocaml</a></code>(1), <code><a href="/docs/linux/man/1-make/">make</a></code>(1).<br/>

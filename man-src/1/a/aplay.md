@@ -123,9 +123,9 @@ pcm.copy
             pcm hw} route_policy copy
 }
 </code></pre>
-<dt><code>arecord -t wav &#8211;max-file-time 30 mon.wav</code></dt>
+<dt><code>arecord -t wav --max-file-time 30 mon.wav</code></dt>
 <dd> Record from the default audio source in monaural, 8,000 samples per second, 8 bits per sample. Start a new file every 30 seconds. File names are mon-nn.wav, where nn increases from 01. The file after mon-99.wav is mon-100.wav. </dd>
-<dt><code>arecord -f cd -t wav &#8211;max-file-time 3600 &#8211;use-strftime %Y/%m/%d/listen-%H-%M-%v.wav</code></dt>
+<dt><code>arecord -f cd -t wav --max-file-time 3600 --use-strftime %Y/%m/%d/listen-%H-%M-%v.wav</code></dt>
 <dd> Record in stereo from the default audio source. Create a new file every hour. The files are placed in directories based on their start dates and have names which include their start times and file numbers. </dd>
 </dl>
 <h2>SEE ALSO</h2>

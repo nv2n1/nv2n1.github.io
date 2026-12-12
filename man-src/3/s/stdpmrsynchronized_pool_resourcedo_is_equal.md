@@ -19,5 +19,5 @@ DR Applied to Behavior as published Correct behavior<br/>
 LWG_3000 C++17 unnecessary dynamic_cast was performed removed </p>
 <h2>See also</h2>
 <p>do_is_equal compare for equality with another memory_resource<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(virtual private member function of std::pmr::memory_resource)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(virtual private member function of std::pmr::memory_resource)<br/>
 <code>[virtual]</code> </p>

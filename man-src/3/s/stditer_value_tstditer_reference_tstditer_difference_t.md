@@ -4,6 +4,7 @@ name: "stditer_value_tstditer_reference_tstditer_difference_t"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stditer_value_tstditer_reference_tstditer_difference_t/"
+description: "std::iter_value_t,std::iter_reference_t,std::iter_difference_t, - std::iter_value_t,std::iter_reference_t,std::iter_difference_t,"
 ---
 
 std::iter_value_t,std::iter_reference_t,std::iter_difference_t, - std::iter_value_t,std::iter_reference_t,std::iter_difference_t,
@@ -29,32 +30,32 @@ using iter_common_reference_t =                                          (5) (si
 std::common_reference_t&lt;std::iter_reference_t&lt;T&gt;,                            C++20)
 std::iter_value_t&lt;T&gt;&amp;&gt;;</code></pre> 
 Compute the associated types of an iterator. The exposition-only concept 
-dereferenceable is satisfied if and only if the expression&nbsp;<wbr>*std::declval&lt;T&amp;&gt;()&nbsp;<wbr>is 
-valid and has a referenceable type&nbsp;<wbr>(in particular, not void). 
-1)&nbsp;<wbr>Computes the value type of T. If std::iterator_traits&lt;T&gt;&nbsp;<wbr>is not specialized, then 
-std::iter_value_t&lt;T&gt;&nbsp;<wbr>is std::readable_traits&lt;T&gt;::value_type. Otherwise, it is 
+dereferenceable is satisfied if and only if the expression&nbsp;*std::declval&lt;T&amp;&gt;()&nbsp;is 
+valid and has a referenceable type&nbsp;(in particular, not void). 
+1)&nbsp;Computes the value type of T. If std::iterator_traits&lt;T&gt;&nbsp;is not specialized, then 
+std::iter_value_t&lt;T&gt;&nbsp;is std::readable_traits&lt;T&gt;::value_type. Otherwise, it is 
 std::iterator_traits&lt;T&gt;::value_type. 
-2)&nbsp;<wbr>Computes the reference type of T. 
-3)&nbsp;<wbr>Computes the difference type of T. If std::iterator_traits&lt;T&gt;&nbsp;<wbr>is not specialized, 
-then std::iter_difference_t&lt;T&gt;&nbsp;<wbr>is std::incrementable_traits&lt;T&gt;::difference_type. 
+2)&nbsp;Computes the reference type of T. 
+3)&nbsp;Computes the difference type of T. If std::iterator_traits&lt;T&gt;&nbsp;is not specialized, 
+then std::iter_difference_t&lt;T&gt;&nbsp;is std::incrementable_traits&lt;T&gt;::difference_type. 
 Otherwise, it is std::iterator_traits&lt;T&gt;::difference_type. 
-4)&nbsp;<wbr>Computes the rvalue reference type of T. The&nbsp;<wbr>&quot;see below&quot;&nbsp;<wbr>portion of the 
+4)&nbsp;Computes the rvalue reference type of T. The&nbsp;&quot;see below&quot;&nbsp;portion of the 
 constraint on this alias template is satisfied if and only if the expression 
-ranges::iter_move(std::declval&lt;T&amp;&gt;())&nbsp;<wbr>is valid and has a referenceable type&nbsp;<wbr>(in 
+ranges::iter_move(std::declval&lt;T&amp;&gt;())&nbsp;is valid and has a referenceable type&nbsp;(in 
 particular, not void). 
-5)&nbsp;<wbr>Computes the common reference type of T. This is the common reference type 
+5)&nbsp;Computes the common reference type of T. This is the common reference type 
 between its reference type and an lvalue reference to its value type. 
 
 <h2>See also</h2>
 
-Readable&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>specifies that a type is readable by applying operator&nbsp;<wbr>* 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(concept) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>specifies that a Semiregular type can be incremented with pre- 
-WeaklyIncrementable&nbsp;<wbr>&nbsp;<wbr>and post-increment operators 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(concept) 
-readable_traits&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>computes the value type of a Readable type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>(class template)</i> 
+Readable&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specifies that a type is readable by applying operator&nbsp;* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(concept) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specifies that a Semiregular type can be incremented with pre- 
+WeaklyIncrementable&nbsp;&nbsp;and post-increment operators 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(concept) 
+readable_traits&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;computes the value type of a Readable type 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 incrementable_traits computes the difference type of a WeaklyIncrementable type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>(class template)</i> 
-iterator_traits&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>provides uniform interface to the properties of an iterator 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
+iterator_traits&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;provides uniform interface to the properties of an iterator 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 

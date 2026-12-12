@@ -14,8 +14,7 @@ description: "mailstats – display mail statistics"
 <p>The <code>mailstats</code> utility displays the current mail statistics. </p>
 <p> First, the time at which statistics started being kept is displayed, in the format specified by <a href="/docs/linux/man/3-ctime/">ctime</a>(3). Then, the statistics for each mailer are displayed on a single line, each with the following white space separated fields: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>M</code></dt>
 <dd>The mailer number.</dd>
 <dt><code>msgsfr</code></dt>

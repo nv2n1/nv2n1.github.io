@@ -13,9 +13,9 @@ description: "orte-dvm, ompi_dvm – Establish a Distributed Virtual Machine (DV
 <h2>SYNOPSIS</h2>
 <p> <code>orte-dvm</code> [ options ] </p>
 <p> Invoking <i>orte-dvm</i> via an absolute path name is equivalent to specifying the <i>&#8211;prefix</i> option with a <i>&lt;dir&gt;</i> value equivalent to the directory where <i>orte-dvm</i> resides, minus its last subdirectory. For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>%</code>&nbsp;/usr/local/bin/orte-dvm &#8230; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>%</code>&nbsp;/usr/local/bin/orte-dvm &#8230; </p>
 <p> is equivalent to </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>%</code>&nbsp;orte-dvm &#8211;prefix&nbsp;/usr/local </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>%</code>&nbsp;orte-dvm &#8211;prefix&nbsp;/usr/local </p>
 <h2>QUICK SUMMARY</h2>
 <p> <i>orte-dvm</i> will establish a DVM that can be used to execute subsequent applications. Use of <i>orte-dvm</i> can be advantageous, for example, when you want to execute a number of short-lived tasks. In such cases, the time required to start the ORTE DVM can be a significant fraction of the time to execute the overall application. Thus, creating a persistent DVM can speed the overall execution. In addition, a persistent DVM will support executing multiple parallel applications while maintaining separation between their respective cores.</p>
 <h2>OPTIONS</h2>
@@ -32,7 +32,7 @@ description: "orte-dvm, ompi_dvm – Establish a Distributed Virtual Machine (DV
 <dd> Provide a hostfile to use.</dd>
 <dt><code>-machinefile</code>, &#8211;machinefile &lt;machinefile&gt;</dt>
 <dd> Synonym for <i>-hostfile</i>.</dd>
-<dt><code>&#8211;prefix </code>&lt;dir&gt;</dt>
+<dt><code>--prefix </code>&lt;dir&gt;</dt>
 <dd> Prefix directory that will be used to set the <i>PATH</i> and <i>LD_LIBRARY_PATH</i> on the remote node before invoking the ORTE daemon.</dd></dl>
 <p> Setting MCA parameters:</p>
 <dl>
@@ -46,7 +46,7 @@ description: "orte-dvm, ompi_dvm – Establish a Distributed Virtual Machine (DV
 <dl>
 <dt><code>-d</code>, &#8211;debug-devel</dt>
 <dd> Enable debugging of the ORTE layer.</dd>
-<dt><code>&#8211;debug-daemons-file</code></dt>
+<dt><code>--debug-daemons-file</code></dt>
 <dd> Enable debugging of the ORTE daemons in the DVM, storing output in files.</dd></dl>
 <p> There may be other options listed with <i>orte-dvm &#8211;help</i>.</p>
 <h2>DESCRIPTION</h2>
@@ -58,8 +58,8 @@ description: "orte-dvm, ompi_dvm – Establish a Distributed Virtual Machine (DV
 <dt>orte-dvm -H aa,aa,bb ./a.out</dt>
 <dd> launches two processes on node aa and one on bb.</dd></dl>
 <p> Or, consider the hostfile </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>%</code>&nbsp;cat myhostfile<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;aa slots=2<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;bb slots=2<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;cc slots=2 </p>
+<p>&nbsp;&nbsp;&nbsp;<code>%</code>&nbsp;cat myhostfile<br/>
+&nbsp;&nbsp;&nbsp;aa slots=2<br/>
+&nbsp;&nbsp;&nbsp;bb slots=2<br/>
+&nbsp;&nbsp;&nbsp;cc slots=2 </p>
 <p> Here, we list both the host names (aa, bb, and cc) but also how many &quot;slots&quot; there are for each. Slots indicate how many processes can potentially execute on a node. For best performance, the number of slots may be chosen to be the number of cores on the node or the number of processor sockets. If the hostfile does not provide slots information, a default of 1 is assumed. When running under resource managers (e.g., SLURM, Torque, etc.), Open MPI will obtain both the hostnames and the number of slots directly from the resource manger. </p>

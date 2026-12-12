@@ -14,38 +14,38 @@ description: "fipvlan – Fibre Channel over Ethernet VLAN Discovery"
 <p> <code>fipvlan</code> -h|&#8211;help </p>
 <p> <code>fipvlan</code> -v|&#8211;version</p>
 <h2>Description</h2>
-<p>The <code>fipvlan</code> command performs Fibre Channel over Ethernet (FCoE) Initialization Protocol (FIP) VLAN Discovery over Ethernet interfaces. <code>fipvlan</code> can be used as a diagnostic tool to determine which VLANs have FCoE services available on a network, prior to configuring VLAN interfaces and the <i>Open-FCoE</i> initiator. <code>fipvlan</code> can also be used to create VLAN interfaces as they are discovered, and to start the <i>Open-FCoE</i> initiator. The <code>&#8211;create</code> and <code>&#8211;start</code> options are primarily intended to be used as part of an <i>Open-FCoE</i> boot solution. FCoE instances started in this way cannot be destroyed or reset by fcoeadm. </p>
-<p> <code>fipvlan</code> takes a list of network interface names to run the VLAN discovery protocol over, or the <code>&#8211;auto</code> option to use all available Ethernet interfaces. </p>
+<p>The <code>fipvlan</code> command performs Fibre Channel over Ethernet (FCoE) Initialization Protocol (FIP) VLAN Discovery over Ethernet interfaces. <code>fipvlan</code> can be used as a diagnostic tool to determine which VLANs have FCoE services available on a network, prior to configuring VLAN interfaces and the <i>Open-FCoE</i> initiator. <code>fipvlan</code> can also be used to create VLAN interfaces as they are discovered, and to start the <i>Open-FCoE</i> initiator. The <code>--create</code> and <code>--start</code> options are primarily intended to be used as part of an <i>Open-FCoE</i> boot solution. FCoE instances started in this way cannot be destroyed or reset by fcoeadm. </p>
+<p> <code>fipvlan</code> takes a list of network interface names to run the VLAN discovery protocol over, or the <code>--auto</code> option to use all available Ethernet interfaces. </p>
 <p> <code>fipvlan</code> will enable any interface which is found disabled. If no response is received on that interface it will be shutdown again when <code>fipvlan</code> terminates.</p>
 <h2>Options</h2>
-<p><code>-a</code>, <code>&#8211;auto</code></p>
+<p><code>-a</code>, <code>--auto</code></p>
 <dl>
 <dd>Use all Ethernet interfaces currently available</dd></dl>
-<p> <code>-c</code>, <code>&#8211;create</code></p>
+<p> <code>-c</code>, <code>--create</code></p>
 <dl>
 <dd>Create network interfaces for discovered FCoE VLANs. If a VLAN device already exists for a discovered VLAN, a new VLAN device will not be created.</dd></dl>
-<p> <code>-d</code>, <code>&#8211;debug</code></p>
+<p> <code>-d</code>, <code>--debug</code></p>
 <dl>
 <dd>Enable debugging output</dd></dl>
-<p> <code>-s</code>, <code>&#8211;start</code></p>
+<p> <code>-s</code>, <code>--start</code></p>
 <dl>
 <dd>Start the <i>Open-FCoE</i> initiator on discovered FCoE VLANs</dd></dl>
-<p> <code>-m</code>, <code>&#8211;mode</code></p>
+<p> <code>-m</code>, <code>--mode</code></p>
 <dl>
 <dd>fabric|vn2vn Specify whether VLAN discovery is performed in the default fabric mode, or in VN2VN mode.</dd></dl>
-<p> <code>-f</code>, <code>&#8211;suffix</code> <i>suffix</i></p>
+<p> <code>-f</code>, <code>--suffix</code> <i>suffix</i></p>
 <dl>
 <dd>Append the specified string <i>suffix</i> to VLAN interface names.</dd></dl>
-<p> <code>-l</code>, <code>&#8211;link-retry</code> <i>count</i></p>
+<p> <code>-l</code>, <code>--link-retry</code> <i>count</i></p>
 <dl>
 <dd>Retry check for link up to <i>count</i> times. The link state is checked every 1000 ms. The default number of retries is 20.</dd></dl>
-<p> <code>-u</code>, <code>&#8211;link-up</code></p>
+<p> <code>-u</code>, <code>--link-up</code></p>
 <dl>
 <dd>Leave link up if a FIP response has been received.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display a help message with basic usage instructions</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
 <dd>Display the <code>fipvlan</code> version string</dd></dl>
 <h2>Vlan Naming Conventions</h2>

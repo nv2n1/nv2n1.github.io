@@ -4,6 +4,7 @@ name: "stddata"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddata/"
+description: "std::data - std::data"
 ---
 
 std::data - std::data
@@ -48,39 +49,39 @@ In addition to being included in &lt;iterator&gt;, std::data is guaranteed to be
 
 <h2>First version</h2>
 
-&nbsp;<wbr>&nbsp;template &lt;class C&gt; 
-&nbsp;<wbr>&nbsp;constexpr auto data(C&amp; c) -&gt; decltype(c.data()) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return c.data(); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template &lt;class C&gt; 
+&nbsp;&nbsp;constexpr auto data(C&amp; c) -&gt; decltype(c.data()) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return c.data(); 
+&nbsp;&nbsp;}
 
 <h2>Second version</h2>
 
-&nbsp;<wbr>&nbsp;template &lt;class C&gt; 
-&nbsp;<wbr>&nbsp;constexpr auto data(const C&amp; c) -&gt; decltype(c.data()) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return c.data(); 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;template &lt;class C&gt; 
+&nbsp;&nbsp;constexpr auto data(const C&amp; c) -&gt; decltype(c.data()) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return c.data(); 
+&nbsp;&nbsp;} 
 
  
 Third version 
 
  
-&nbsp;<wbr>&nbsp;template &lt;class T, std::size_t N&gt; 
-&nbsp;<wbr>&nbsp;constexpr T* data(T (&amp;array)[N]) noexcept 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return array; 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;template &lt;class T, std::size_t N&gt; 
+&nbsp;&nbsp;constexpr T* data(T (&amp;array)[N]) noexcept 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return array; 
+&nbsp;&nbsp;} 
 
  
 Fourth version 
 
  
-&nbsp;<wbr>&nbsp;template &lt;class E&gt; 
-&nbsp;<wbr>&nbsp;constexpr const E* data(std::initializer_list&lt;E&gt; il) noexcept 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return il.begin(); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template &lt;class E&gt; 
+&nbsp;&nbsp;constexpr const E* data(std::initializer_list&lt;E&gt; il) noexcept 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return il.begin(); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -99,4 +100,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Hello world!
+&nbsp;&nbsp;Hello world!

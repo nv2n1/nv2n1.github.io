@@ -13,8 +13,7 @@ description: "kgdb_arch_exit – Perform any architecture specific uninitalizati
 <h2>Arguments</h2>
 <p><i>void</i></p>
 <dl>
-<dd>
-</dd><dd>no arguments</dd></dl>
+<dd>no arguments</dd></dl>
 <h2>Description</h2>
 <p>This function will handle the uninitalization of any architecture specific callbacks, for dynamic registration and unregistration.</p>
 <h2>Author</h2>

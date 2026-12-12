@@ -4,6 +4,7 @@ name: "abrt-python-conf"
 section: "5"
 letter: "a"
 url: "/docs/linux/man/5-abrt-python-conf/"
+description: "abrt-python.conf - Configuration file for ABRT's python crash hook"
 ---
 
 abrt-python.conf - Configuration file for ABRT's python crash hook

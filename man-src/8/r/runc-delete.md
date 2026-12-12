@@ -9,10 +9,10 @@ description: "runc-delete – delete any resources held by the container"
 
 <p><code>runc-delete</code> &#8211; delete any resources held by the container </p>
 <h2>Synopsis</h2>
-<p><code>runc delete</code> [<code>&#8211;force</code>|<code>-f</code>] <i>container-id</i> </p>
+<p><code>runc delete</code> [<code>--force</code>|<code>-f</code>] <i>container-id</i> </p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;force</code>|<code>-f</code></dt>
+<dt><code>--force</code>|<code>-f</code></dt>
 <dd>Forcibly delete the running container, using <code>SIGKILL</code> <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7) to stop it first. </dd>
 </dl>
 <h2>Examples</h2>

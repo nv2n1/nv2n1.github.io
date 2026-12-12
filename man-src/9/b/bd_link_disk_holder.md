@@ -13,8 +13,7 @@ description: "bd_link_disk_holder – create symlinks between holding disk and s
 <h2>Arguments</h2>
 <p><i>bdev</i></p>
 <dl>
-<dd>
-</dd><dd>the claimed slave bdev</dd></dl>
+<dd>the claimed slave bdev</dd></dl>
 <p> <i>disk</i></p>
 <dl>
 <dd>the holding disk</dd></dl>

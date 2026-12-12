@@ -4,6 +4,7 @@ name: "bio_copy_data"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bio_copy_data/"
+description: "bio_copy_data - copy contents of data buffers from one chain of bios to another"
 ---
 
 bio_copy_data - copy contents of data buffers from one chain of bios to another
@@ -15,7 +16,7 @@ bio_copy_data - copy contents of data buffers from one chain of bios to another
 <h2>Arguments</h2>
 
 <i>dst</i>
-<dl><dd></dd><dd>destination bio list</dd></dl>
+<dl><dd>destination bio list</dd></dl>
  
 
  <i>src</i>

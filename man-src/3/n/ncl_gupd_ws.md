@@ -18,8 +18,7 @@ description: "gupd_ws (Update workstation) – Insures that the workstation is c
 <dt>upd_regen_flag</dt>
 <dd>(Input) A flag to specify if the current picture should be regenerated. The possible values include:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GUPD_NOT_PEND</dt>
 <dd>Postpone</dd>
 <dt>GUPD_PEND</dt>

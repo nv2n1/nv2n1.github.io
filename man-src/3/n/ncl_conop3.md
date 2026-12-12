@@ -4,6 +4,7 @@ name: "ncl_conop3"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_conop3/"
+description: "CONOP3 - sets option switches and specifys various REAL parameters to be used by the Conran_family utility."
 ---
 
 CONOP3 - sets option switches and specifys various REAL parameters to be used by the Conran_family utility. 
@@ -56,9 +57,9 @@ CONOP3 - sets option switches and specifys various REAL parameters to be used by
 </dd><dt>SLD
 </dt><dd>Input a polygon to define the extent of area to be contoured. (Does not apply to entry CONRAQ.) When this option is activated, only those contours within the shield are drawn. The shield is a polygon specified by the user which must be given in the same coordinate range as the the data. It must define only one polygon. 
  To input a shield: 
-&nbsp;<wbr>&nbsp;<wbr>CALL CONOP3('SLD=ON',ARRAY,LENA) 
+&nbsp;&nbsp;CALL CONOP3('SLD=ON',ARRAY,LENA) 
  Otherwise: 
-&nbsp;<wbr>&nbsp;<wbr>CALL CONOP3('SLD=OFF',0.,0) 
+&nbsp;&nbsp;CALL CONOP3('SLD=OFF',0.,0) 
  Note: ARRAY is a real array LENA elements long. The first LENA/2 elements are X coordinates and the second LENA/2 elements are Y coordinates. This polygon must be closed, that is the first and last points in ARRAY must be the same. 
  <pre>Example:
  DIMENSION SHLD(10)

@@ -4,6 +4,7 @@ name: "abrt-vmcore-conf"
 section: "5"
 letter: "a"
 url: "/docs/linux/man/5-abrt-vmcore-conf/"
+description: "abrt-vmcore.conf - Configuration file for Configuration file for ABRT's VMCore addon"
 ---
 
 abrt-vmcore.conf - Configuration file for Configuration file for ABRT's VMCore addon

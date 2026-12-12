@@ -4,6 +4,7 @@ name: "afsetvirtualbyteorder"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-afsetvirtualbyteorder/"
+description: "afSetVirtualByteOrder, afSetVirtualChannels, afSetVirtualPCMMapping, afSetVirtualSampleFormat - set the virtual data format for a track in an audio file"
 ---
 
 afSetVirtualByteOrder, afSetVirtualChannels, afSetVirtualPCMMapping, afSetVirtualSampleFormat - set the virtual data format for a track in an audio file 

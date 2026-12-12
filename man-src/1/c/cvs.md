@@ -25,7 +25,7 @@ description: "cvs – Concurrent Versions System"
 <dl>
 <dd> <p> cvs [ cvs_options ] cvs_command [ command_options ] [ command_args ] </p>
  </dd>
-<dd>  </dd>
+
 <dd> <p> <code>cvs</code> </p>
  </dd>
 <dd> <p> The name of the <code>cvs</code> program. </p>
@@ -111,7 +111,7 @@ description: "cvs – Concurrent Versions System"
  </dd>
 <dd> <p> <code>-H</code> </p>
  </dd>
-<dd>  </dd>
+
 <dd> <p> <code>--help</code> </p>
  </dd>
 <dd> <p> Display usage information about the specified <code>cvs_command</code> (but do not actually execute the command). If you don&#8217;t specify a command name, <code>cvs -H</code> displays overall help for <code>cvs</code>, including a list of other help options. </p>
@@ -143,7 +143,7 @@ description: "cvs – Concurrent Versions System"
  </dd>
 <dd> <p> <code>-v</code> </p>
  </dd>
-<dd>  </dd>
+
 <dd> <p> <code>--version</code> </p>
  </dd>
 <dd> <p> Display version and copyright information for <code>cvs</code>. </p>
@@ -191,7 +191,7 @@ description: "cvs – Concurrent Versions System"
  </dd>
 <dd> <p> $ cvs diff -D &quot;1 hour ago&quot; cvs.texinfo </p>
  </dd>
-<dd>  </dd>
+
 <dd> <p> <code>-f</code> </p>
  </dd>
 <dd> <p> When you specify a particular date or tag to <code>cvs</code> commands, they normally ignore files that do not contain the tag (or did not exist prior to the date) that you specified. Use the <code>-f</code> option if you want files retrieved even when there is no match for the tag or date. (The most recent revision of the file will be used). </p>
@@ -280,7 +280,7 @@ description: "cvs – Concurrent Versions System"
  </dd>
 <dd> <p> Directory /path/to/repository/doc added to the repository </p>
  </dd>
-<dd>  </dd></dl>
+</dl>
 <h3>Adding a file</h3>
 <dl>
 <dd> <p> $ &gt;TODO </p>
@@ -291,7 +291,7 @@ description: "cvs – Concurrent Versions System"
  </dd>
 <dd> <p> cvs add: use &#8216;cvs commit&#8217; to add this file permanently </p>
  </dd>
-<dd>  </dd></dl>
+</dl>
 <code></code><h3>Undoing a remove command</h3>
 <dl>
 <dd> <p> $ rm -f makefile </p>
@@ -308,7 +308,7 @@ description: "cvs – Concurrent Versions System"
  </dd>
 <dd> <p> cvs add: makefile, version 1.2, resurrected </p>
  </dd>
-<dd>  </dd></dl>
+</dl>
 <h2>admin</h2>
 <h3>Administration</h3>
 <dl>
@@ -611,7 +611,7 @@ description: "cvs – Concurrent Versions System"
  </dd>
 <dd> <p> $ cvs checkout -D yesterday tc </p>
  </dd>
-<dd>  </dd></dl>
+</dl>
 <h2>commit</h2>
 <h3>Check files into the repository</h3>
 <dl>
@@ -706,7 +706,7 @@ description: "cvs – Concurrent Versions System"
  </dd>
 <dd> <p> $ cvs checkout -r EXPR1 whatever_module </p>
  </dd>
-<dd>  </dd></dl>
+</dl>
 <h2>diff</h2>
 <h3>Show differences between revisions</h3>
 <dl>
@@ -777,7 +777,7 @@ description: "cvs – Concurrent Versions System"
  </dd>
 <dd> <p> <code>-C </code><i>lines</i> </p>
  </dd>
-<dd>  </dd>
+
 <dd> <p> <code>--context</code>[<code>=</code><i>lines</i>] </p>
  </dd>
 <dd> <p> Use the context output format, showing <i>lines</i> (an integer) lines of context, or three if <i>lines</i> is not given. For proper operation, <code>patch</code> typically needs at least two lines of context. </p>
@@ -792,7 +792,7 @@ description: "cvs – Concurrent Versions System"
  </dd>
 <dd> <p> <code>-e</code> </p>
  </dd>
-<dd>  </dd>
+
 <dd> <p> <code>--ed</code> </p>
  </dd>
 <dd> <p> Make output that is a valid <code>ed</code> script. </p>
@@ -883,7 +883,7 @@ description: "cvs – Concurrent Versions System"
  </dd>
 <dd> <p> <code>-N</code> </p>
  </dd>
-<dd>  </dd>
+
 <dd> <p> <code>--new-file</code> </p>
  </dd>
 <dd> <p> In directory comparison, if a file is found in only one directory, treat it as present but empty in the other directory. </p>
@@ -914,7 +914,7 @@ description: "cvs – Concurrent Versions System"
  </dd>
 <dd> <p> <code>--report-identical-files</code> </p>
  </dd>
-<dd>  </dd>
+
 <dd> <p> <code>-s</code> </p>
  </dd>
 <dd> <p> Report when two files are the same. </p>
@@ -965,7 +965,7 @@ description: "cvs – Concurrent Versions System"
  </dd>
 <dd> <p> <code>-U </code><i>lines</i> </p>
  </dd>
-<dd>  </dd>
+
 <dd> <p> <code>--unified</code>[<code>=</code><i>lines</i>] </p>
  </dd>
 <dd> <p> Use the unified output format, showing <i>lines</i> (an integer) lines of context, or three if <i>lines</i> is not given. For proper operation, <code>patch</code> typically needs at least two lines of context. </p>
@@ -976,7 +976,7 @@ description: "cvs – Concurrent Versions System"
  </dd>
 <dd> <p> <code>-W </code><i>columns</i> </p>
  </dd>
-<dd>  </dd>
+
 <dd> <p> <code>--width=</code><i>columns</i> </p>
  </dd>
 <dd> <p> Use an output width of <i>columns</i> in side by side format. </p>
@@ -1027,7 +1027,7 @@ myfile </p>
 <dd> <p> &#8216; \ </p>
  </dd>
 <dd> <p> <br/>
---unchanged-group-format=&#8216;%=&#8216;&nbsp;<wbr>\ </p>
+--unchanged-group-format=&#8216;%=&#8216;&nbsp;\ </p>
  </dd>
 <dd> <p> <br/>
 --changed-group-format=&#8216;\begin{em} </p>
@@ -1048,20 +1048,20 @@ myfile </p>
 <dd> <p> cvs diff \ </p>
  </dd>
 <dd> <p> <br/>
---unchanged-group-format=&#8216;&#8216;&nbsp;<wbr>\ </p>
+--unchanged-group-format=&#8216;&#8216;&nbsp;\ </p>
  </dd>
 <dd> <p> <br/>
---old-group-format=&#8216;--------&nbsp;<wbr>%dn line%(n=1?:s)&nbsp;<wbr>deleted at&nbsp;<wbr>%df: </p>
+--old-group-format=&#8216;--------&nbsp;%dn line%(n=1?:s)&nbsp;deleted at&nbsp;%df: </p>
  </dd>
 <dd> <p> %&lt;&#8216; \ </p>
  </dd>
 <dd> <p> <br/>
---new-group-format=&#8216;--------&nbsp;<wbr>%dN line%(N=1?:s)&nbsp;<wbr>added after&nbsp;<wbr>%de: </p>
+--new-group-format=&#8216;--------&nbsp;%dN line%(N=1?:s)&nbsp;added after&nbsp;%de: </p>
  </dd>
 <dd> <p> %&gt;&#8216; \ </p>
  </dd>
 <dd> <p> <br/>
---changed-group-format=&#8216;--------&nbsp;<wbr>%dn line%(n=1?:s)&nbsp;<wbr>changed at&nbsp;<wbr>%df: </p>
+--changed-group-format=&#8216;--------&nbsp;%dn line%(n=1?:s)&nbsp;changed at&nbsp;%df: </p>
  </dd>
 <dd> <p> %&lt;-------- to: </p>
  </dd>
@@ -1164,7 +1164,7 @@ myfile </p>
 <dd> <p> &#8216; \ </p>
  </dd>
 <dd> <p> <br/>
---unchanged-line-format=&#8216;&nbsp;<wbr>%l </p>
+--unchanged-line-format=&#8216;&nbsp;%l </p>
  </dd>
 <dd> <p> &#8216; \ </p>
  </dd>
@@ -1220,12 +1220,12 @@ myfile </p>
 <dd> <p> cvs diff \ </p>
  </dd>
 <dd> <p> <br/>
---old-line-format=&#8216;&lt;&nbsp;<wbr>%l </p>
+--old-line-format=&#8216;&lt;&nbsp;%l </p>
  </dd>
 <dd> <p> &#8216; \ </p>
  </dd>
 <dd> <p> <br/>
---new-line-format=&#8216;&gt;&nbsp;<wbr>%l </p>
+--new-line-format=&#8216;&gt;&nbsp;%l </p>
  </dd>
 <dd> <p> &#8216; \ </p>
  </dd>
@@ -1247,12 +1247,12 @@ myfile </p>
 <dd> <p> %&gt;&#8216; \ </p>
  </dd>
 <dd> <p> <br/>
---unchanged-group-format=&#8216;&#8216;&nbsp;<wbr>\ </p>
+--unchanged-group-format=&#8216;&#8216;&nbsp;\ </p>
  </dd>
 <dd> <p> <br/>
 myfile </p>
  </dd>
-<dd>  </dd></dl>
+</dl>
 <h2>diff examples</h2>
 <p> The following line produces a Unidiff (<code>-u</code> flag) between revision 1.14 and 1.19 of <code>backend.c</code>. Due to the <code>-kk</code> flag no keywords are substituted, so differences that only depend on keyword substitution are ignored. </p>
 <dl>
@@ -1270,7 +1270,7 @@ myfile </p>
  </dd>
 <dd> <p> $ cvs diff -u | less </p>
  </dd>
-<dd>  </dd></dl>
+</dl>
 <h2>export</h2>
 <h3>Export sources from CVS, similar to checkout</h3>
 <dl>
@@ -1571,21 +1571,21 @@ myfile </p>
  </dd>
 <dd> <p> <i>d1</i><code>&lt;</code><i>d2</i> </p>
  </dd>
-<dd>  </dd>
+
 <dd> <p> <i>d2</i><code>&gt;</code><i>d1</i> </p>
  </dd>
 <dd> <p> Select the revisions that were deposited between <i>d1</i> and <i>d2</i>. </p>
  </dd>
 <dd> <p> <code>&lt;</code><i>d</i> </p>
  </dd>
-<dd>  </dd>
+
 <dd> <p> <i>d</i><code>&gt;</code> </p>
  </dd>
 <dd> <p> Select all revisions dated <i>d</i> or earlier. </p>
  </dd>
 <dd> <p> <i>d</i><code>&lt;</code> </p>
  </dd>
-<dd>  </dd>
+
 <dd> <p> <code>&gt;</code><i>d</i> </p>
  </dd>
 <dd> <p> Select all revisions dated <i>d</i> or later. </p>
@@ -1630,7 +1630,7 @@ myfile </p>
  </dd>
 <dd> <p> <code>:</code><i>rev</i> </p>
  </dd>
-<dd>  </dd>
+
 <dd> <p> <code>::</code><i>rev</i> </p>
  </dd>
 <dd> <p> Revisions from the beginning of the branch up to and including <i>rev</i>. </p>
@@ -1649,7 +1649,7 @@ myfile </p>
  </dd>
 <dd> <p> <i>branch1</i><code>:</code><i>branch2</i> </p>
  </dd>
-<dd>  </dd>
+
 <dd> <p> <i>branch1</i><code>::</code><i>branch2</i> </p>
  </dd>
 <dd> <p> A range of branches means all revisions on the branches in that range. </p>
@@ -1763,7 +1763,7 @@ myfile </p>
  </dd>
 <dd> <p> File bar.h,v changed from revision 1.29.2.1 to 1.2 </p>
  </dd>
-<dd>  </dd></dl>
+</dl>
 <h2>release</h2>
 <h3>Indicate that a Module is no longer in use</h3>
 <dl>
@@ -1792,7 +1792,7 @@ myfile </p>
 <dl>
 <dd> <p> <code>U </code><i>file</i> </p>
  </dd>
-<dd>  </dd>
+
 <dd> <p> <code>P </code><i>file</i> </p>
  </dd>
 <dd> <p> There exists a newer revision of this file in the repository, and you have not modified your local copy of the file (<code>U</code> and <code>P</code> mean the same thing). </p>
@@ -1819,7 +1819,7 @@ myfile </p>
 <dd> <p> $ cd .. # You must stand immediately above the </p>
  </dd>
 <dd> <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>sources when you issue&nbsp;<wbr><code>cvs release</code>. </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;sources when you issue&nbsp;<code>cvs release</code>. </p>
  </dd>
 <dd> <p> $ cvs release -d tc </p>
  </dd>
@@ -1829,7 +1829,7 @@ myfile </p>
  </dd>
 <dd> <p> $ </p>
  </dd>
-<dd>  </dd></dl>
+</dl>
 <h2>remove</h2>
 <h3>Remove files from active use</h3>
 <dl>
@@ -1890,7 +1890,7 @@ myfile </p>
  </dd>
 <dd> <p> cvs remove: use &#8216;cvs commit&#8217; to remove this file permanently </p>
  </dd>
-<dd>  </dd></dl>
+</dl>
 <h3>Removing entire directories</h3>
 <dl>
 <dd> <p> $ tree -d a </p>
@@ -1902,7 +1902,7 @@ myfile </p>
 <dd> <p> `-- b </p>
  </dd>
 <dd> <p> <br/>
-&nbsp;<wbr>`-- CVS </p>
+&nbsp;`-- CVS </p>
  </dd>
 <dd> <p> 3 directories </p>
  </dd>
@@ -1916,7 +1916,7 @@ myfile </p>
  </dd>
 <dd> <p> cvs remove: use &#8216;cvs commit&#8217; to remove this file permanently </p>
  </dd>
-<dd>  </dd></dl>
+</dl>
 <h2>update</h2>
 <h3>Bring work tree in sync with repository</h3>
 <dl>
@@ -2044,7 +2044,7 @@ myfile </p>
 <dd> <p> Have helped maintain <code>cvs</code> for many years. </p>
  </dd>
 <dt>And many others too numerous to mention here.</dt>
-<dd>  </dd></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <p> The most comprehensive manual for CVS is Version Management with CVS by Per Cederqvist et al. Depending on your system, you may be able to get it with the <code>info CVS</code> command or it may be available as cvs.pdf (Portable Document Format), cvs.ps (PostScript), cvs.texinfo (Texinfo source), or cvs.html. </p>
 <p> For CVS updates, more information on documentation, software related to CVS, development of CVS, and more, see: </p>

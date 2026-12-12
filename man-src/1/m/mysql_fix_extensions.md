@@ -17,8 +17,7 @@ description: "mysql_fix_extensions – normalize table file name extensions"
 <dd>converts the extensions for MyISAM (or ISAM) table files to their canonical forms. It looks for files with extensions matching any lettercase variant of .frm, .myd, .myi, .isd, and .ism and renames them to have extensions of .frm, .MYD, .MYI, .ISD, and .ISM, respectively. This can be useful after transferring the files from a system with case-insensitive file names (such as Windows) to a system with case-sensitive file names. </dd>
 <p> Invoke <code>mysql_fix_extensions</code> like this, where <i>data_dir</i> is the path name to the MySQL data directory. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>mysql_fix_extensions </code><i>data_dir</i>
 </pre>

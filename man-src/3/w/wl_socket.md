@@ -4,6 +4,7 @@ name: "wl_socket"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-wl_socket/"
+description: "wl_socket(3) Linux manual page"
 ---
 
 wl_socket -

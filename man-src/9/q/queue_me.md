@@ -13,8 +13,7 @@ description: "queue_me – Enqueue the futex_q on the futex_hash_bucket"
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>The futex_q to enqueue</dd></dl>
+<dd>The futex_q to enqueue</dd></dl>
 <p> <i>hb</i></p>
 <dl>
 <dd>The destination hash bucket</dd></dl>

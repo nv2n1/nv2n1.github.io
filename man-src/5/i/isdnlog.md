@@ -12,31 +12,31 @@ description: "/var/log/isdn.log – isdn log file"
 <p>The main purpose of <code>isdnlog</code> is to create a log file with information about all incoming and outgoing calls, namely: this file. The file has 19 fields, separated by pipe characters &quot;|&quot; with fixed length. The fields are:</p>
 <dl>
 <dt>
-&nbsp;<wbr>1</dt>
+&nbsp;1</dt>
 <dd>Time of connect</dd>
 <dt>
-&nbsp;<wbr>2</dt>
+&nbsp;2</dt>
 <dd>Caller&#8217;s number (if transmitted)</dd>
 <dt>
-&nbsp;<wbr>3</dt>
+&nbsp;3</dt>
 <dd>Called number</dd>
 <dt>
-&nbsp;<wbr>4</dt>
+&nbsp;4</dt>
 <dd>Duration of connection in seconds</dd>
 <dt>
-&nbsp;<wbr>5</dt>
+&nbsp;5</dt>
 <dd>Duration of connection in 1/100 seconds</dd>
 <dt>
-&nbsp;<wbr>6</dt>
+&nbsp;6</dt>
 <dd>Time of connect (as usual in seconds since 1970)</dd>
 <dt>
-&nbsp;<wbr>7</dt>
+&nbsp;7</dt>
 <dd>Number of charge signals received (-1 if you don&#8217;t get charge signals)</dd>
 <dt>
-&nbsp;<wbr>8</dt>
+&nbsp;8</dt>
 <dd>I = Incoming or O = Outgoing</dd>
 <dt>
-&nbsp;<wbr>9</dt>
+&nbsp;9</dt>
 <dd>Cause Code if connection was not established</dd>
 <dt>10</dt>
 <dd>Number of bytes transferred (incoming)</dd>

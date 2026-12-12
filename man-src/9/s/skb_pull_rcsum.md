@@ -4,6 +4,7 @@ name: "skb_pull_rcsum"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_pull_rcsum/"
+description: "skb_pull_rcsum - pull skb and update receive checksum"
 ---
 
 skb_pull_rcsum - pull skb and update receive checksum
@@ -15,7 +16,7 @@ skb_pull_rcsum - pull skb and update receive checksum
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to update</dd></dl>
+<dl><dd>buffer to update</dd></dl>
  
 
  <i>len</i>

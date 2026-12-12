@@ -14,7 +14,7 @@ description: "PAPIF_get_clockrate –"
 <p><code>Fortran Prototype:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_set_domain(&nbsp;<wbr>C_INT cr&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_set_domain(&nbsp;C_INT cr&nbsp;)</code></dl>
 <p> <code>Note:</code></p>
 <dl COMPACT>
 <dd>This is a Fortran only interface that returns a value from the <code>PAPI_get_opt</code> call.</dd></dl>

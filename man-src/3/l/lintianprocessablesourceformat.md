@@ -15,8 +15,7 @@ description: "Lintian::Processable::Source::Format – Lintian interface to sour
 <h2>Instance Methods</h2>
 <dl COMPACT>
 <dt>source_format</dt>
-<dd>
-</dd><dt>native</dt>
+<dt>native</dt>
 <dd>Returns true if the source package is native and false otherwise. This is generally determined from the source format, though in the 1.0 case the nativeness is determined by looking for the diff.gz (using the name of the source package and its version). </dd>
 <p> If the source format is 1.0 and the version number is absent, this will return false (as native packages are a lot rarer than non-native ones). </p>
 <p> Note if the source format is missing, it is assumed to be a 1.0 package.</dl>

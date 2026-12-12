@@ -20,7 +20,7 @@ description: "pcp-atop, pmatop – Advanced System and Process Monitor"
  It also shows which processes are responsible for the indicated load with respect to cpu and memory load on process level. Disk load is shown per process if &quot;storage accounting&quot; is active in the kernel. </p>
 <p> Every <i>interval</i> (default: 10 seconds) information is shown about the resource occupation on system level (cpu, memory, disks and network layers), followed by a list of processes which have been active during the last interval (note that all processes that were unchanged during the last interval are not shown, unless the key &#8216;a&#8217; has been pressed). If the list of active processes does not entirely fit on the screen, only the top of the list is shown (sorted in order of activity).<br/>
  The intervals are repeated till the number of <i>samples</i> (specified as command argument) is reached, or till the key &#8216;q&#8217; is pressed in interactive mode. </p>
-<p> When invoked via the <code><a href="/docs/linux/man/1-pcp/">pcp</a></code>(1) command, the <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1) options <code>-h</code>/<code>&#8211;host</code>, <code>-a</code>/<code>&#8211;archive</code>, <code>-O</code>/<code>&#8211;origin</code>, <code>-s</code>/<code>&#8211;samples</code>, <code>-t</code>/<code>&#8211;interval</code>, <code>-Z</code>/<code>&#8211;timezone</code> and several other <i>pcp options</i> become indirectly available. </p>
+<p> When invoked via the <code><a href="/docs/linux/man/1-pcp/">pcp</a></code>(1) command, the <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1) options <code>-h</code>/<code>--host</code>, <code>-a</code>/<code>--archive</code>, <code>-O</code>/<code>--origin</code>, <code>-s</code>/<code>--samples</code>, <code>-t</code>/<code>--interval</code>, <code>-Z</code>/<code>--timezone</code> and several other <i>pcp options</i> become indirectly available. </p>
 <p> When <code>pcp-atop</code> is started, it checks whether the standard output channel is connected to a screen, or to a file/pipe. In the first case it produces screen control codes (via the ncurses library) and behaves interactively; in the second case it produces flat ASCII-output. </p>
 <p> In interactive mode, the output of <code>pcp-atop</code> scales dynamically to the current dimensions of the screen/window.<br/>
  If the window is resized horizontally, columns will be added or removed automatically. For this purpose, every column has a particular weight. The columns with the highest weights that fit within the current width will be shown.<br/>
@@ -31,17 +31,17 @@ description: "pcp-atop, pmatop – Advanced System and Process Monitor"
 <p> For the resource consumption on system level, <code>pcp-atop</code> uses colors to indicate that a critical occupation percentage has been (almost) reached. A critical occupation percentage means that is likely that this load causes a noticeable negative performance influence for applications using this resource. The critical percentage depends on the type of resource: e.g. the performance influence of a disk with a busy percentage of 80% might be more noticeable for applications/user than a CPU with a busy percentage of 90%.<br/>
  Currently <code>pcp-atop</code> uses the following default values to calculate a weighted percentage per resource: </p>
 <dl>
-<dt><code>&nbsp;<wbr>Processor</code></dt>
+<dt><code>&nbsp;Processor</code></dt>
 <dd> A busy percentage of 90% or higher is considered `critical&#8217;.</dd>
-<dt><code>&nbsp;<wbr>Disk</code></dt>
+<dt><code>&nbsp;Disk</code></dt>
 <dd> A busy percentage of 70% or higher is considered `critical&#8217;.</dd>
-<dt><code>&nbsp;<wbr>Network</code></dt>
+<dt><code>&nbsp;Network</code></dt>
 <dd> A busy percentage of 90% or higher for the load of an interface is considered `critical&#8217;.</dd>
-<dt><code>&nbsp;<wbr>Memory</code></dt>
+<dt><code>&nbsp;Memory</code></dt>
 <dd> An occupation percentage of 90% is considered `critical&#8217;. Notice that this occupation percentage is the accumulated memory consumption of the kernel (including slab) and all processes; the memory for the page cache (`cache&#8217; and `buff&#8217; in the MEM-line) and the reclaimable part of the slab (`slrec`) is not implied!<br/>
  If the number of pages swapped out (`swout&#8217; in the PAG-line) is larger than 10 per second, the memory resource is considered `critical&#8217;. A value of at least 1 per second is considered `almost critical&#8217;.<br/>
  If the committed virtual memory exceeds the limit (`vmcom&#8217; and `vmlim&#8217; in the SWP-line), the SWP-line is colored due to overcommitting the system.</dd>
-<dt><code>&nbsp;<wbr>Swap</code></dt>
+<dt><code>&nbsp;Swap</code></dt>
 <dd> An occupation percentage of 80% is considered `critical&#8217; because swap space might be completely exhausted in the near future; it is not critical from a performance point-of-view.</dd></dl>
 <p> These default values can be modified in the configuration file (see separate man-page of pcp-atoprc). </p>
 <p> When a resource exceeds its critical occupation percentage, the concerning values in the screen line are colored red by default.<br/>
@@ -544,26 +544,26 @@ description: "pcp-atop, pmatop – Advanced System and Process Monitor"
 <h2>EXAMPLES</h2>
 <p> To monitor the current system load interactively with an interval of 5 seconds: </p>
 <dl>
-<dt><code>&nbsp;<wbr> pcp atop 5</code></dt>
-<dd></dd></dl>
+<dt><code>&nbsp; pcp atop 5</code></dt>
+</dl>
 <p> To monitor the system load and write it to a file (in plain ASCII) with an interval of one minute during half an hour with active processes sorted on memory consumption: </p>
 <dl>
-<dt><code>&nbsp;<wbr> pcp atop -M 60 30 &gt; /log/pcp-atop.mem</code></dt>
-<dd></dd></dl>
+<dt><code>&nbsp; pcp atop -M 60 30 &gt; /log/pcp-atop.mem</code></dt>
+</dl>
 <p> Store information about the system and process activity in a PCP archive folio with an interval of ten minutes during an hour: </p>
 <dl>
-<dt><code>&nbsp;<wbr> pcp atop -w /tmp/pcp-atop 600 6</code></dt>
-<dd></dd></dl>
+<dt><code>&nbsp; pcp atop -w /tmp/pcp-atop 600 6</code></dt>
+</dl>
 <p> View the contents of this file interactively: </p>
-<p> <code>&nbsp;<wbr> pcp atop -r /tmp/pcp-atop</code> </p>
+<p> <code>&nbsp; pcp atop -r /tmp/pcp-atop</code> </p>
 <p> View the processor and disk utilization of this file in parseable format: </p>
-<p> <code>&nbsp;<wbr> pcp atop -PCPU,DSK -r /tmp/pcp-atop.raw</code> </p>
+<p> <code>&nbsp; pcp atop -PCPU,DSK -r /tmp/pcp-atop.raw</code> </p>
 <p> View the contents of today&#8217;s standard logfile interactively: </p>
-<p> <code>&nbsp;<wbr> pcp atop -r</code> </p>
+<p> <code>&nbsp; pcp atop -r</code> </p>
 <p> View the contents of the standard logfile of the day before yesterday interactively: </p>
-<p> <code>&nbsp;<wbr> pcp atop -r yy</code> </p>
+<p> <code>&nbsp; pcp atop -r yy</code> </p>
 <p> View the contents of the standard logfile of 2014, June 7 from 02:00 PM onwards interactively: </p>
-<p> <code>&nbsp;<wbr> pcp atop -r 20140607 -b 14:00</code> </p>
+<p> <code>&nbsp; pcp atop -r 20140607 -b 14:00</code> </p>
 <h2>FILES</h2>
 <dl>
 <dt><code>/etc/atoprc</code></dt>

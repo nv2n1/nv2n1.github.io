@@ -18,8 +18,7 @@ description: "cgttrf.f –"
 <p> <code>CGTTRF</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CGTTRF computes an LU factorization of a complex tridiagonal matrix A
  using elimination with partial pivoting and row interchanges.
@@ -29,11 +28,10 @@ description: "cgttrf.f –"
  matrices and U is upper triangular with nonzeros in only the main
  diagonal and first two superdiagonals.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
           The order of the matrix A.
@@ -88,18 +86,16 @@ IPIV(i) = i indicates a row interchange was not required.
                 singular, and division by zero will occur if it is used
                 to solve a system of equations.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 125 of file cgttrf.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -13,8 +13,7 @@ description: "ata_sas_port_init – Initialize a SATA device"
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>SATA port to initialize</dd></dl>
+<dd>SATA port to initialize</dd></dl>
 <h2>Description</h2>
 <p>LOCKING: PCI/etc. bus probe sem.</p>
 <h2>Return</h2>

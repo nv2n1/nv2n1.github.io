@@ -12,9 +12,9 @@ description: "libgpsmm, libQgpsmm – C++ and QT class wrapper for the GPS daemo
 <pre>C++:
 #include &lt;libgpsmm&gt;</pre>
 <dl COMPACT>
-<dt> <code>struct gps_data_t *open(char&nbsp;<wbr>*</code><i>host</i><code>, char&nbsp;<wbr>*</code><i>port</i><code>);</code></dt>
+<dt> <code>struct gps_data_t *open(char&nbsp;*</code><i>host</i><code>, char&nbsp;*</code><i>port</i><code>);</code></dt>
 <dt> <code>struct gps_data_t *open(void);</code></dt>
-<dt> <code>struct gps_data_t *send(char&nbsp;<wbr>*</code><i>request</i><code>);</code></dt>
+<dt> <code>struct gps_data_t *send(char&nbsp;*</code><i>request</i><code>);</code></dt>
 <dt> <code>struct gps_data_t *read(void);</code></dt>
 <dt> <code>struct gps_data_t *waiting(int);</code></dt>
 <dt> <code>struct gps_data_t *stream(unsigned int</code><i>flags</i><code>);</code></dt></dl>

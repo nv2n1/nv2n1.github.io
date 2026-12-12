@@ -18,27 +18,27 @@ description: "sg_vpd – fetch Vital Product Data (VPD) pages via a SCSI INQUIRY
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well. The options are arranged in alphabetical order based on the long option name.</p>
 <dl>
-<dt><code>-e</code>, <code>&#8211;enumerate</code></dt>
+<dt><code>-e</code>, <code>--enumerate</code></dt>
 <dd>list the names of the known VPD pages, first the standard pages, then the vendor specific pages. Each group is sorted in abbreviation order. The <i>DEVICE</i> and other options are ignored and this utility exits after listing the VPD page names.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>outputs the usage message summarizing command line options then exits. Ignores <i>DEVICE</i> if given.</dd>
-<dt><code>-H</code>, <code>&#8211;hex</code></dt>
+<dt><code>-H</code>, <code>--hex</code></dt>
 <dd>outputs the requested VPD page in ASCII hexadecimal. Can be used multiple times, see section on the ATA information vpd page.</dd>
-<dt><code>-i</code>, <code>&#8211;ident</code></dt>
+<dt><code>-i</code>, <code>--ident</code></dt>
 <dd>decode the device identification (0x83) VPD page. When used once this option has the same effect as &#8216;&#8211;page=di&#8217;. When use twice then the short form of the device identification VPD page&#8217;s logical unit designator is decoded. In the latter case this option has the same effect as &#8216;&#8211;quiet &#8211;page=di_lu&#8217;.</dd>
-<dt><code>-l</code>, <code>&#8211;long</code></dt>
+<dt><code>-l</code>, <code>--long</code></dt>
 <dd>when decoding some VPD pages, give a little more output. For example the ATA Information VPD page only shows the signature (in hex) and the IDENTIFY (PACKET) DEVICE (in hex) when this option is given.</dd>
-<dt><code>-m</code>, <code>&#8211;maxlen</code>=<i>LEN</i></dt>
+<dt><code>-m</code>, <code>--maxlen</code>=<i>LEN</i></dt>
 <dd>where <i>LEN</i> is the (maximum) response length in bytes. It is placed in the cdb&#8217;s &quot;allocation length&quot; field. If not given (or <i>LEN</i> is zero) then 252 is used (apart from the ATA Information VPD page which defaults to 572) and, if the response indicates this value is insufficient, another INQUIRY command is sent with a larger value in the cdb&#8217;s &quot;allocation length&quot; field. If this option is given and <i>LEN</i> is greater than 0 then only one INQUIRY command is sent. Since many simple devices implement the INQUIRY command badly (and do not support VPD pages) then the safest value to use for <i>LEN</i> is 36. See the sg_inq man page for the more information.</dd>
-<dt><code>-p</code>, <code>&#8211;page</code>=<i>PG</i></dt>
+<dt><code>-p</code>, <code>--page</code>=<i>PG</i></dt>
 <dd>where <i>PG</i> is the VPD page to be decoded or output. The <i>PG</i> argument can either be an abbreviation, a number or a pair or numbers separated by a comma. The VPD page abbreviations can be seen by using the <i>&#8211;enumerate</i> option. If a number is given it is assumed to be decimal unless it has a hexadecimal indicator which is either a leading &#8216;0x&#8217; or a trailing &#8216;h&#8217;. If one number is given then it is assumed to be a VPD page number. If two numbers are given the second number indicates which vendor specific VPD page to decode when several pages share the same VPD page number. If this option is not given (nor &#8216;-i&#8217;, &#8216;-l&#8217; nor &#8216;-V&#8217;) then the &quot;Supported VPD pages&quot; (0x0) VPD page is fetched and decoded. If <i>PG</i> is &#8216;-1&#8217; or &#8216;sinq&#8217; then the standard INQUIRY response is output.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd>suppress the amount of decoding output.</dd>
-<dt><code>-r</code>, <code>&#8211;raw</code></dt>
+<dt><code>-r</code>, <code>--raw</code></dt>
 <dd>output requested VPD page in binary. The output should be piped to a file or another utility when this option is used. The binary is sent to stdout, and errors are sent to stderr.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increases the level or verbosity.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print out version string then exit.</dd></dl>
 <h2>Ata Information Vpd Page</h2>
 <p>This VPD page (0x89 or &#8216;ai&#8217;) is defined by the SCSI to ATA Translation standard. It contains information about the SAT layer, the &quot;signature&quot; of the ATA device and the response to the ATA IDENTIFY (PACKET) DEVICE command. The latter part has 512 bytes of identity, capability and settings data which the hdparm utility is capable of decoding (so this utility doesn&#8217;t decode it). </p>
@@ -50,13 +50,13 @@ description: "sg_vpd – fetch Vital Product Data (VPD) pages via a SCSI INQUIRY
 <p>The exit status of sg_vpd is 0 when it is successful. Otherwise see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p>
 <h2>Examples</h2>
 <p>The examples in this page use Linux device names. For suitable device names in other supported Operating Systems see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page. To see the VPD pages that a device supports, use with no options. The command line invocation is shown first followed by a typical response:<br/>
-#&nbsp;<wbr>sg_vpd&nbsp;<wbr>/dev/sdb<br/>
+#&nbsp;sg_vpd&nbsp;/dev/sdb<br/>
  Supported VPD pages VPD page: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Supported VPD pages&nbsp;<wbr>[sv] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Unit serial number&nbsp;<wbr>[sn] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Device identification&nbsp;<wbr>[di] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Extended inquiry data&nbsp;<wbr>[ei] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Block limits&nbsp;<wbr>(SBC)&nbsp;<wbr>[bl] To see the VPD page numbers associated with each supported page then add the &#8216;&#8211;long&#8217; option to the above command line. To view a VPD page either its number or abbreviation can be given to the &#8216;&#8211;page=&#8217; option. The page name abbreviations are shown within square brackets above. In the next example the Extended inquiry data VPD page is listed: </p>
+<p>&nbsp;&nbsp;Supported VPD pages&nbsp;[sv] </p>
+<p>&nbsp;&nbsp;Unit serial number&nbsp;[sn] </p>
+<p>&nbsp;&nbsp;Device identification&nbsp;[di] </p>
+<p>&nbsp;&nbsp;Extended inquiry data&nbsp;[ei] </p>
+<p>&nbsp;&nbsp;Block limits&nbsp;(SBC)&nbsp;[bl] To see the VPD page numbers associated with each supported page then add the &#8216;&#8211;long&#8217; option to the above command line. To view a VPD page either its number or abbreviation can be given to the &#8216;&#8211;page=&#8217; option. The page name abbreviations are shown within square brackets above. In the next example the Extended inquiry data VPD page is listed: </p>
 <pre><code># sg_vpd --page=ei /dev/sdb
 extended INQUIRY data VPD page:
 ACTIVATE_MICROCODE=0 SPT=0 GRD_CHK=0 APP_CHK=0 REF_CHK=0

@@ -15,16 +15,13 @@ description: "guilt-header – Print a patch header"
 <p> Prints either the topmost patchcqs header or the header of a specified patch. </p>
 <p> -e</p>
 <dl>
-<dt>
-</dt><dd> Open the header in an editor, instead of printing it.</dd></dl>
+<dd> Open the header in an editor, instead of printing it.</dd></dl>
 <p> -E</p>
 <dl>
-<dt>
-</dt><dd> Open the raw patch in an editor, instead of printing it.</dd></dl>
+<dd> Open the raw patch in an editor, instead of printing it.</dd></dl>
 <p> &lt;patchname&gt;</p>
 <dl>
-<dt>
-</dt><dd> Name of the patch.</dd></dl>
+<dd> Name of the patch.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
 <h2>DOCUMENTATION</h2>
@@ -36,11 +33,9 @@ description: "guilt-header – Print a patch header"
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 <dt> 2.</dt>
 <dd> brandon [at] ifup.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:brandon [at] ifup.org</dd></dl>
+<dd> mailto:brandon [at] ifup.org</dd></dl>
 </dl>

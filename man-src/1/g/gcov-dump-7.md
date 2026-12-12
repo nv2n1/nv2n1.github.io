@@ -10,34 +10,29 @@ description: "gcov-dump – offline gcda and gcno profile dump tool"
 
 <p> gcov-dump &#8211; offline gcda and gcno profile dump tool </p>
 <h2>SYNOPSIS</h2>
-<p> gcov-dump [<code>-v</code>|<code>&#8211;version</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-h</code>|<code>&#8211;help</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-l</code>|<code>&#8211;long</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-p</code>|<code>&#8211;positions</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-w</code>|<code>&#8211;working-sets</code>]&nbsp;<i>gcovfiles</i></p>
+<p> gcov-dump [<code>-v</code>|<code>--version</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-h</code>|<code>--help</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-l</code>|<code>--long</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-p</code>|<code>--positions</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-w</code>|<code>--working-sets</code>]&nbsp;<i>gcovfiles</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>gcov-dump</code> is a tool you can use in conjunction with GCC to dump content of gcda and gcno profile files offline.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help about using <code>gcov-dump</code> (on the standard output), and exit without doing any further processing.</dd>
 <dt><code>-l</code></dt>
-<dd>
-</dd><dt><code>&#8211;long</code></dt>
+<dt><code>--long</code></dt>
 <dd> Dump content of records.</dd>
 <dt><code>-p</code></dt>
-<dd>
-</dd><dt><code>&#8211;positions</code></dt>
+<dt><code>--positions</code></dt>
 <dd> Dump positions of records.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display the <code>gcov-dump</code> version number (on the standard output), and exit without doing any further processing.</dd>
 <dt><code>-w</code></dt>
-<dd>
-</dd><dt><code>&#8211;working-sets</code></dt>
+<dt><code>--working-sets</code></dt>
 <dd> Dump working set computed from summary.</dd></dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright (c) 2017 Free Software Foundation, Inc. </p>

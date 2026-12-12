@@ -5,6 +5,7 @@ name: "fi_pingpong"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fi_pingpong/"
+description: "fi_pingpong - Quick and simple pingpong test for libfabric"
 ---
 
 fi_pingpong - Quick and simple pingpong test for libfabric 
@@ -12,8 +13,7 @@ fi_pingpong - Quick and simple pingpong test for libfabric
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 &amp;nbsp;
 fi_pingpong &amp;nbsp;
 [OPTIONS] &amp; nbsp;
@@ -69,16 +69,14 @@ connect to server
 <h3>Start the server</h3>
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 server$&nbsp;fi_pingpong
 </pre></dd></dl>
 
 <h3>Start the client</h3>
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 client$&nbsp;fi_pingpong&nbsp;&lt;server address&gt;
 </pre></dd></dl>
 

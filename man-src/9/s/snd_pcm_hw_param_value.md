@@ -13,8 +13,7 @@ description: "snd_pcm_hw_param_value – return params field var value"
 <h2>Arguments</h2>
 <p><i>params</i></p>
 <dl>
-<dd>
-</dd><dd>the hw_params instance</dd></dl>
+<dd>the hw_params instance</dd></dl>
 <p> <i>var</i></p>
 <dl>
 <dd>parameter to retrieve</dd></dl>

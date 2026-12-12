@@ -47,8 +47,7 @@ description: "sane-scsi – SCSI adapter tips for scanners"
 <h2>Freebsd Info</h2>
 <p>Auto-configuration using the &quot;scsi *&quot; lines in the config files only works if the user running the frontend has read/write access to <i>/dev/xpt0</i>. Instead, you can also set a link <i>/dev/scanner</i> to the appropriate <i>/dev/uk</i> device.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Adaptec AHA1542CF</dt>
 <dd>Reported to work fine under FreeBSD 2.2.2R with the <code>aha</code> driver.</dd>
 <dt>Adaptec 2940</dt>
@@ -70,8 +69,7 @@ description: "sane-scsi – SCSI adapter tips for scanners"
 <p> and the kernel will probe and recognize your scanner (this needs to be done as root). It&#8217;s also possible to dynamically remove a SCSI device by using the &#8220;remove-single-device&#8221; command. For details, please refer to to the SCSI-2.4-HOWTO. </p>
 <p> Scanners are known to work with the following SCSI adapters under Linux. This list isn&#8217;t complete, usually any SCSI adapter supported by Linux should work. </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Acard/Advance SCSI adapters</dt>
 <dd>Some old versions of the kernel driver (<i>atp870u.c</i>) cut the inquiry information. Therefore the scanner couldn&#8217;t be detected correctly. Use a current kernel.</dd>
 <dt>Adaptec AHA-1505/AHA-1542/AHA-2940</dt>

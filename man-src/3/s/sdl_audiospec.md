@@ -45,22 +45,14 @@ description: "SDL_AudioSpec – Audio Specification Structure"
 <dt><code>format</code></dt>
 <dd>Specifies the size and type of each sample element</dd>
 <dt><code>AUDIO_U8</code></dt>
-<dd>
-</dd><dt><code>AUDIO_S8</code></dt>
-<dd>
-</dd><dt><code>AUDIO_U16</code> or <code>AUDIO_U16LSB</code></dt>
-<dd>
-</dd><dt><code>AUDIO_S16</code> or <code>AUDIO_S16LSB</code></dt>
-<dd>
-</dd><dt><code>AUDIO_U16MSB</code></dt>
-<dd>
-</dd><dt><code>AUDIO_S16MSB</code></dt>
-<dd>
-</dd><dt><code>AUDIO_U16SYS</code></dt>
-<dd>
-</dd><dt><code>AUDIO_S16SYS</code></dt>
-<dd>
-</dd><dt><code>channels</code></dt>
+<dt><code>AUDIO_S8</code></dt>
+<dt><code>AUDIO_U16</code> or <code>AUDIO_U16LSB</code></dt>
+<dt><code>AUDIO_S16</code> or <code>AUDIO_S16LSB</code></dt>
+<dt><code>AUDIO_U16MSB</code></dt>
+<dt><code>AUDIO_S16MSB</code></dt>
+<dt><code>AUDIO_U16SYS</code></dt>
+<dt><code>AUDIO_S16SYS</code></dt>
+<dt><code>channels</code></dt>
 <dd>The number of seperate sound channels. 1 is mono (single channel), 2 is stereo (dual channel).</dd>
 <dt><code>samples</code></dt>
 <dd>When used with <i></i><code>SDL_OpenAudio</code> this refers to the size of the audio buffer in samples. A sample a chunk of audio data of the size specified in <code>format</code> mulitplied by the number of channels. When the <code>SDL_AudioSpec</code> is used with <i></i><code>SDL_LoadWAV</code> <code>samples</code> is set to 4096.</dd></dl>

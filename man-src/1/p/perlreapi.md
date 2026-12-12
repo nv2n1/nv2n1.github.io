@@ -79,9 +79,9 @@ description: "perlreapi – Perl regular expression plugin interface"
 <dd> <p> If this is in <code>&quot;rx-&gt;extflags&quot;</code> it will be passed to <code>&quot;Perl_fbm_instr&quot;</code> by <code>&quot;pp_split&quot;</code> which will treat the subject string as a multi-line string. </p>
  </dd>
 <dt>&quot;/s&quot; - RXf_PMf_SINGLELINE</dt>
-<dd>  </dd>
+
 <dt>&quot;/i&quot; - RXf_PMf_FOLD</dt>
-<dd>  </dd>
+
 <dt>&quot;/x&quot; - RXf_PMf_EXTENDED</dt>
 <dd> <p> If present on a regex, <code>&quot;#&quot;</code> comments will be handled differently by the tokenizer in some cases. </p>
 <p> TODO: Document those cases. </p>

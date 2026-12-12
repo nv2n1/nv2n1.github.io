@@ -48,8 +48,7 @@ description: "djview3 – Standalone DjVu viewer"
 <p> The djvulibre browser plugin works by invoking a standalone DjVu viewer with the special option <code>-netscape</code>. See the man page <code><a href="/docs/linux/man/1-nsdejavu/">nsdejavu</a></code>(1) for more details. </p>
 <p> When <code>djview3</code> is invoked by the djvulibre browser plugin, a number of options can be specified as CGI style arguments in document URL according to the following template:</p>
 <dl>
-<dt>
-</dt><dd> <code><a rel="nofollow" href="http://server/dir/file.djvu?djvuopts">http://server/dir/file.djvu?djvuopts</a>&amp;</code><i>keyword=value</i><code>&amp;</code><i>keyword=value</i><code>&amp;</code><i>&#8230;</i></dd></dl>
+<dd> <code><a rel="nofollow" href="http://server/dir/file.djvu?djvuopts">http://server/dir/file.djvu?djvuopts</a>&amp;</code><i>keyword=value</i><code>&amp;</code><i>keyword=value</i><code>&amp;</code><i>&#8230;</i></dd></dl>
 <p> The DjVu browser plugin only recognizes keywords that appear after the word <code>djvuopts</code>. Unrecognized keywords are silently ignored. The following keywords are recognized:</p>
 <dl>
 <dt><code>passive=(yes|no)</code></dt>
@@ -174,8 +173,7 @@ description: "djview3 – Standalone DjVu viewer"
 </table>
 </table>
 <p></center></p>
-<dt>
-</dt><dd> The contents of the toolbar is controlled by keywords placed after the first occurrence of a character plus or minus. Each keyword adds (after a plus) or remove (after a minus) a particular toolbar button or group of buttons. The initial content of the toolbar is determined by the first occurrence of a character plus or minus. When this is a plus the toolbar is initially empty. When this is a minus the toolbar is initially full. The following keywords are recognized:<br/>
+<dd> The contents of the toolbar is controlled by keywords placed after the first occurrence of a character plus or minus. Each keyword adds (after a plus) or remove (after a minus) a particular toolbar button or group of buttons. The initial content of the toolbar is determined by the first occurrence of a character plus or minus. When this is a plus the toolbar is initially empty. When this is a minus the toolbar is initially full. The following keywords are recognized:<br/>
  <center></dd>
 <table BORDER>
 <tr>

@@ -4,6 +4,7 @@ name: "xifreedeviceinfo"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xifreedeviceinfo/"
+description: "XIQueryDevice, XIFreeDeviceInfo - get information about devices."
 ---
 
 XIQueryDevice, XIFreeDeviceInfo - get information about devices. 

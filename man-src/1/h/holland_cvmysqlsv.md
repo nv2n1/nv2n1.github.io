@@ -15,15 +15,15 @@ description: "holland_cvmysqlsv – Holland Addon for CommVault Support"
 <p> holland_cvmysqlsv is a wrapper script that is called by the commvault backup system. This script runs the backup subcommand with no arguments.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;config=</code><i>&lt;file&gt;</i></dt>
+<dt><code>--config=</code><i>&lt;file&gt;</i></dt>
 <dd> Read configuration settings from &lt;file&gt;, if it exists.</dd>
-<dt><code>&#8211;quiet</code>,<code> -q</code></dt>
+<dt><code>--quiet</code>,<code> -q</code></dt>
 <dd> Terbse output</dd>
-<dt><code>&#8211;verbose</code>,<code> -v</code></dt>
+<dt><code>--verbose</code>,<code> -v</code></dt>
 <dd> Verbose output</dd>
-<dt><code>&#8211;version</code>,<code> -V</code></dt>
+<dt><code>--version</code>,<code> -V</code></dt>
 <dd> Show this program&#8217;s version number and exit.</dd>
-<dt><code>&#8211;help</code>,<code> -h</code></dt>
+<dt><code>--help</code>,<code> -h</code></dt>
 <dd> Show this help message and exit.</dd></dl>
 <h2>PROBLEMS</h2>
 <p> Unknown</p>

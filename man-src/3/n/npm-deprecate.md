@@ -20,7 +20,7 @@ description: "npm-deprecate — Deprecate a version of a package"
 <dt>&bull;</dt>
 <dd><code>message</code></dd>
 <dd>The warning message that will be printed whenever a user attempts to install the package.</dd>
-<dd></dd></dl>
+</dl>
 <p> Note that you must be the package owner to deprecate something. See the <code>owner</code> and <code>adduser</code> help topics. </p>
 <p> To un-deprecate a package, specify an empty string (<code>&quot;&quot;</code>) for the <code>message</code> argument.</p>
 <h2>See Also</h2>
@@ -31,5 +31,4 @@ description: "npm-deprecate — Deprecate a version of a package"
 <dd>npm apihelp unpublish</dd>
 <dt>&bull;</dt>
 <dd>npm help registry</dd>
-<dd>
-</dd></dl>
+</dl>

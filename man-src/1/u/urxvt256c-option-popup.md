@@ -5,6 +5,7 @@ name: "urxvt256c-option-popup"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt256c-option-popup/"
+description: "option-popup - option menu (enabled by default)"
 ---
 
 option-popup - option menu (enabled by default) 

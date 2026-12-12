@@ -28,7 +28,7 @@ description: "initramfs.conf – configuration file for mkinitramfs"
 <dd>Set the umask value of the generated initramfs file. Useful to not disclose eventual keys. </dd>
 <dt> COMPCACHE_SIZE</dt>
 <dd>Amount of RAM to use for RAM-based compressed swap space. The default is not to use compcache. </dd>
-<p> An empty value &#8211; compcache isn&#8217;t used, or added to the initramfs at all. </p>
+<p> An empty value -- compcache isn&#8217;t used, or added to the initramfs at all. </p>
 <p> An integer and K (e.g. </code><i>65536 K</i>) &#8211; use a number of kilobytes. </p>
 <p> An integer and M (e.g. <i>256 M</i>) &#8211; use a number of megabytes. </p>
 <p> An integer and G (e.g. <i>1 G</i>) &#8211; use a number of gigabytes. </p>
@@ -49,7 +49,7 @@ description: "initramfs.conf – configuration file for mkinitramfs"
 <h2>Files</h2>
 <dl>
 <dt><i>/etc/initramfs-tools/initramfs.conf</i></dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p>The initramfs-tools are written by Maximilian Attems &lt;maks [at] debian.org&gt;, Jeff Bailey &lt;jbailey [at] raspberryginger.com&gt; and numerous others. Loosely based on mkinitrd.conf by Herbert Xu.</p>
 <h2>See Also</h2>

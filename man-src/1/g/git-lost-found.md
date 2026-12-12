@@ -21,8 +21,7 @@ description: "git-lost-found – Recover lost refs that luckily have not yet bee
 <h2>EXAMPLE</h2>
 <p> Suppose you run <i>git tag -f</i> and mistype the tag to overwrite. The ref to your tag is overwritten, but until you run <i>git prune</i>, the tag itself is still there. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git lost-found
 [1ef2b196d909eed523d4f3c9bf54b78cdd6843c6] GIT 0.99.9c
@@ -31,16 +30,14 @@ $ git lost-found
 </dd></dl>
 <p> Also you can use gitk to browse how any tags found relate to each other. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ gitk $(cd .git/lost-found/commit &amp;&amp; echo ??*)
 </pre>
 </dd></dl>
 <p> After making sure you know which the object is the tag you are looking for, you can reconnect it to your regular refs hierarchy by using the update-ref command. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git cat-file -t 1ef2b196
 tag

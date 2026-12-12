@@ -4,6 +4,7 @@ name: "struct_pipe_buffer"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_pipe_buffer/"
+description: "struct_pipe_buffer - a linux kernel pipe buffer"
 ---
 
 struct_pipe_buffer - a linux kernel pipe buffer

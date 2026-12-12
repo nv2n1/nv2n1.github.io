@@ -13,22 +13,14 @@ description: "memcached_server_push – libmemcached Documentation"
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
 <dt><code>memcached_server_fn</code></dt>
-<dd>
-</dd><dt><code>uint32_t memcached_server_count(memcached_st</code><i>&nbsp;<wbr>*ptr</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_server_add(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*hostname</i>, in_port_t<i>&nbsp;<wbr>port</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_server_add_udp(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*hostname</i>, in_port_t<i>&nbsp;<wbr>port</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_server_add_unix_socket(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*socket</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_server_push(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const memcached_server_st<i>&nbsp;<wbr>*list</i>)</dt>
-<dd>
-</dd><dt><code>memcached_server_instance_st memcached_server_by_key(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, memcached_return_t<i>&nbsp;<wbr>*error</i>)</dt>
-<dd>
-</dd><dt><code>memcached_server_instance_st memcached_server_get_last_disconnect(const memcached_st</code><i>&nbsp;<wbr>*ptr</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_server_cursor(const memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const <i>memcached_server_fn</i><i>&nbsp;<wbr>*callback</i>, void<i>&nbsp;<wbr>*context</i>, uint32_t<i>&nbsp;<wbr>number_of_callbacks</i>)</dt>
+<dt><code>uint32_t memcached_server_count(memcached_st</code><i>&nbsp;*ptr</i>)</dt>
+<dt><code>memcached_return_t memcached_server_add(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*hostname</i>, in_port_t<i>&nbsp;port</i>)</dt>
+<dt><code>memcached_return_t memcached_server_add_udp(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*hostname</i>, in_port_t<i>&nbsp;port</i>)</dt>
+<dt><code>memcached_return_t memcached_server_add_unix_socket(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*socket</i>)</dt>
+<dt><code>memcached_return_t memcached_server_push(memcached_st</code><i>&nbsp;*ptr</i>, const memcached_server_st<i>&nbsp;*list</i>)</dt>
+<dt><code>memcached_server_instance_st memcached_server_by_key(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, memcached_return_t<i>&nbsp;*error</i>)</dt>
+<dt><code>memcached_server_instance_st memcached_server_get_last_disconnect(const memcached_st</code><i>&nbsp;*ptr</i>)</dt>
+<dt><code>memcached_return_t memcached_server_cursor(const memcached_st</code><i>&nbsp;*ptr</i>, const <i>memcached_server_fn</i><i>&nbsp;*callback</i>, void<i>&nbsp;*context</i>, uint32_t<i>&nbsp;number_of_callbacks</i>)</dt>
 <dd>
 <p> compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

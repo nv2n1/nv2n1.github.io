@@ -4,6 +4,7 @@ name: "stdmake_any"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmake_any/"
+description: "std::make_any - std::make_any"
 ---
 
 std::make_any - std::make_any
@@ -23,5 +24,5 @@ Constructs an any object containing an object of type T, passing the provided ar
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs an any object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs an any object 
 constructor <i>(public member function)</i> 

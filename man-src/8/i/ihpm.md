@@ -41,8 +41,7 @@ description: "ipmiutil_hpm – PICMG HPM.1 Upgrade Agent"
 <h2>Parameters</h2>
 <p><i>hpm</i> <code>parameters</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>check</i></dt>
 <dd>Check the target information. </dd>
 <dt><i>check</i> <code>filename</code></dt>
@@ -52,8 +51,7 @@ description: "ipmiutil_hpm – PICMG HPM.1 Upgrade Agent"
 <dt><i>upgrade</i> <code>filename</code> [<code>all</code>] [<code>component x</code>] [<code>activate</code>]</dt>
 <dd>Upgrade the firmware using a valid HPM.1 image file. If no option is specified, the firmware versions are checked first and the firmware is upgraded only if they are different. </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>all</i></dt>
 <dd>Upgrade all components even if the firmware versions are the same (use this only after using &quot;check&quot; command). </dd>
 <dt><i>component</i> <code>x</code></dt>

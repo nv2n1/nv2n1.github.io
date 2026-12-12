@@ -17,28 +17,28 @@ description: "gjots2 – A gnome-2/X11 jotter"
 <dl>
 <dt><code>ccrypt</code></dt>
 <dd>
-&nbsp;<wbr>.cpt</dd>
+&nbsp;.cpt</dd>
 <dt><code>openssl</code></dt>
 <dd>
-&nbsp;<wbr>.ssl</dd>
+&nbsp;.ssl</dd>
 <dt><code>gpg</code></dt>
 <dd>
-&nbsp;<wbr>.gpg</dd></dl>
+&nbsp;.gpg</dd></dl>
 </dl>
 <p> Don&#8217;t forget your passwords. Obviously, the appropriate encryption utility must have been installed. Simple text formatting is provided with the usual cut &amp; paste operations and paragraph formatting (line wrapping) according to the line length set in <i>Settings-&gt;Preferences.</i> Lines are formatted by pressing the <i>Wrap</i> button or ^L. This requires the <code><a href="/docs/linux/man/1-fmt/">fmt</a></code>(1) command which is in the <i>sys-apps/textutils</i> pacakge (on <code>Gentoo</code>). An external editor (configured in <i>Settings-&gt;Preferences</i>) can be invoked by pressing the <code>Ext.Ed</code> button. <code>gjots2</code> is suspended while the editing is carried on. File locking is implemented by a lockfile (<i>.#filename</i>) in the same directory as the file being edited. Multiple users can open the file readonly but only one user can open the file for writing. Since the locking is done with a lockfile even NFS-mounted files can be protected.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Prints help.</dd>
-<dt><code>-g</code>, <code>&#8211;geometry</code> <i>WIDTHxHEIGHT</i>[<i>+X+Y</i>]</dt>
+<dt><code>-g</code>, <code>--geometry</code> <i>WIDTHxHEIGHT</i>[<i>+X+Y</i>]</dt>
 <dd> Initial window geometry for <code>gjots2.</code> Note that the X and Y components are presently ignored.</dd>
-<dt><code>-p</code>, <code>&#8211;purge-password</code></dt>
+<dt><code>-p</code>, <code>--purge-password</code></dt>
 <dd> When opening an encrypted file, <code>gjots</code> now remembers the password for subsequent writes. To restore the old behaviour where <code>gjots</code> purged the password, use this option.</dd>
-<dt><code>-r</code>, <code>&#8211;readonly</code></dt>
+<dt><code>-r</code>, <code>--readonly</code></dt>
 <dd> Opens the gjotsfile in readonly mode (with no locking and no ability to write)</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Produces a trace of program execution possiby useful in debugging</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print the version and quit</dd></dl>
 <h2>FILES</h2>
 <p> <code>$HOME/.gjotsfile</code> The default data file</p>
@@ -73,12 +73,11 @@ title 3's stuff
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-gjots2html/">gjots2html</a></code>(1), <code><a href="/docs/linux/man/1-gjots2docbook/">gjots2docbook</a></code>(1), <code><a href="/docs/linux/man/1-docbook2gjots/">docbook2gjots</a></code>(1). Also, see the <code><a href="/docs/linux/man/1-gjots2/">gjots2</a></code>(1) README, probably as something like:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 gjots /usr/share/doc/gjots-0.8/gjots2.gjots
 </dd></dl>
 or
-<dl><dt></dt><dd>netscape /usr/share/doc/gjots-0.8/gjots2.html
+<dl><dd>netscape /usr/share/doc/gjots-0.8/gjots2.html
 </pre>
 </dd></dl>

@@ -27,7 +27,7 @@ description: "nvim – edit text"
 <dl>
 <dt><i>file &#8230;</i></dt>
 <dd> File(s) to edit. Opens one buffer per file. To switch between buffers, use the <code>:next</code> and <code>:previous</code> commands.</dd>
-<dt><code>&#8211; </code></dt>
+<dt><code>-- </code></dt>
 <dd> Reads text from standard input until <code>EOF</code> then opens a buffer with that text. User input is read from standard error, which should be a terminal.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
@@ -35,7 +35,7 @@ description: "nvim – edit text"
 <dd> Finds <i>tag</i> in the tags file, the associated file becomes the current file and the associated command is executed. Cursor is positioned at the tag location in the file. <code>:help tag-commands</code></dd>
 <dt><code>-q </code>[<i>errorfile</i> ]</dt>
 <dd> QuickFix mode. Display the first error in <i>errorfile</i> If <i>errorfile</i> is omitted, the value of the &#8216;errorfile&#8217; option is used (defaults to <code>errors.err )</code> Further errors can be jumped to with the <code>:cnext</code> command. <code>:help quickfix</code></dd>
-<dt><code>&#8211; </code></dt>
+<dt><code>-- </code></dt>
 <dd> End of options. Remaining arguments are treated as literal file names, including filenames starting with hyphen (`-&#8216; )</dd>
 <dt><code>-e</code></dt>
 <dd> Ex mode, reading stdin as Ex commands. <code>:help Ex-mode</code></dd>
@@ -75,9 +75,9 @@ description: "nvim – edit text"
 <dd> Use <i>vimrc</i> instead of the default ~/.config/nvim/init.vim If <i>vimrc</i> is <code>NORC</code> do not load any initialization files (except plugins). If <i>vimrc</i> is <code>NONE</code> loading plugins is also skipped. <code>:help initialization</code></dd>
 <dt><code>-i </code><i>shada</i></dt>
 <dd> Use <i>shada</i> instead of the default ~/.local/share/nvim/shada/main.shada If <i>shada</i> is <code>NONE</code> do not read or write a ShaDa file. <code>:help shada</code></dd>
-<dt><code>&#8211;noplugin</code></dt>
+<dt><code>--noplugin</code></dt>
 <dd> Skip loading plugins. Implied by <code>-u NONE</code></dd>
-<dt><code>&#8211;clean</code></dt>
+<dt><code>--clean</code></dt>
 <dd> Mimic a fresh install of Nvim. Skip loading non-builtin plugins and shada (viminfo) file.</dd>
 <dt><code>-o </code>[<i>N</i> ]</dt>
 <dd> Open <i>N</i> windows stacked horizontally. If <i>N</i> is omitted, open one window for each file. If <i>N</i> is less than the number of file arguments, allocate windows for the first <i>N</i> files and hide the rest.</dd>
@@ -89,9 +89,9 @@ description: "nvim – edit text"
 <dd> For the first file, position the cursor on line <i>linenum</i> If <i>linenum</i> is omitted, position the cursor on the last line of the file. <code>+5</code> and <code>-c 5</code> on the command-line are equivalent to <code>:5</code> inside <code>nvim.</code></dd>
 <dt><code>+/ </code>[<i>pattern</i> ]</dt>
 <dd> For the first file, position the cursor on the first occurrence of <i>pattern</i> If <i>pattern</i> is omitted, the most recent search pattern is used (if any). <code>+/foo</code> and <code>-c /foo</code> on the command-line are equivalent to <code>/foo</code> and <code>:/foo</code> inside <code>nvim.</code> <code>:help search-pattern</code></dd>
-<dt><code>+</code><i>,command/</i> , &#8211;<code>c </code><i>command</i></dt>
+<dt><code>+</code><i>command</i> , &#8211;<code>c </code><i>command</i></dt>
 <dd> Execute <i>command</i> after reading the first file. Up to 10 instances allowed. Qq Cm +foo and <code>-c &quot;foo&quot;</code> are equivalent.</dd>
-<dt><code>&#8211;cmd </code><i>command</i></dt>
+<dt><code>--cmd </code><i>command</i></dt>
 <dd> Like &#8211;<code>c</code> but execute <i>command</i> before processing any vimrc. Up to 10 instances of these can be used independently from instances of &#8211;<code>c</code></dd>
 <dt><code>-S </code>[<i>session</i> ]</dt>
 <dd> Source <i>session</i> after the first file argument has been read. Equivalent to <code>-c &quot;source session&quot;</code> <i>session</i> cannot start with a hyphen (`-&#8216; ) If <i>session</i> is omitted then Session.vim is used, if found. <code>:help session-file</code></dd>
@@ -101,15 +101,15 @@ description: "nvim – edit text"
 <dd> Append all typed characters to <i>scriptout</i> Can be used for creating a script to be used with &#8211;<code>s</code> or <code>:source!</code></dd>
 <dt><code>-W </code><i>scriptout</i></dt>
 <dd> Like &#8211;<code>w</code> but truncate <i>scriptout</i></dd>
-<dt><code>&#8211;startuptime </code><i>file</i></dt>
+<dt><code>--startuptime </code><i>file</i></dt>
 <dd> During startup, append timing messages to <i>file</i> Can be used to diagnose slow startup times.</dd>
-<dt><code>&#8211;api-info</code></dt>
+<dt><code>--api-info</code></dt>
 <dd> Dump API metadata serialized to msgpack and exit.</dd>
-<dt><code>&#8211;embed</code></dt>
+<dt><code>--embed</code></dt>
 <dd> Use standard input and standard output as a msgpack-rpc channel. :help &#8211;embed</dd>
-<dt><code>&#8211;headless</code></dt>
+<dt><code>--headless</code></dt>
 <dd> Do not start a UI. When supplied with &#8211;embed this implies that the embedding application does not intend to (immediately) start a UI. Also useful for &quot;scraping&quot; messages in a pipe. :help &#8211;headless</dd>
-<dt><code>&#8211;listen </code><i>address</i></dt>
+<dt><code>--listen </code><i>address</i></dt>
 <dd> Start RPC server on this pipe or TCP socket.</dd>
 <dt><code>-h , -help</code></dt>
 <dd> Print usage information and exit.</dd>

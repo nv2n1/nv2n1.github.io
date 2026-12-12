@@ -15,13 +15,13 @@ description: "autopoint – copies standard gettext infrastructure"
 <p> Copies standard gettext infrastructure files into a source package.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> print this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> print version information and exit</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd> force overwriting of files that already exist</dd>
-<dt><code>-n</code>, <code>&#8211;dry-run</code></dt>
+<dt><code>-n</code>, <code>--dry-run</code></dt>
 <dd> print modifications but don&#8217;t perform them</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Bruno Haible</p>
@@ -31,6 +31,5 @@ description: "autopoint – copies standard gettext infrastructure"
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>autopoint</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>autopoint</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info autopoint</code></dd></dl>
+<dd> <code>info autopoint</code></dd></dl>
 <p> should give you access to the complete manual. </p>

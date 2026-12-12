@@ -5,6 +5,7 @@ name: "hesiod_getmailhost"
 section: "3"
 letter: "h"
 url: "/docs/linux/man/3-hesiod_getmailhost/"
+description: "hesiod_getmailhost, hesiod_free_postoffice - Hesiod functions for retrieving user to postoffice mappings"
 ---
 
 hesiod_getmailhost, hesiod_free_postoffice - Hesiod functions for retrieving user to postoffice mappings

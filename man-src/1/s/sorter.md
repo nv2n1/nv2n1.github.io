@@ -79,26 +79,26 @@ description: "sorter – Sort files in an image into categories based on file ty
 <p> There are two rule types in the configuration files. Each rule starts with a header that specifies which rule type it is (category or ext). Both rule types have two additional columns that can be separated by any white space. </p>
 <p> The category rule has the category name as the second column and a Perl regular expression in the third column. The category name can not have any spaces in it and can only be letters and numbers. The regular expression is used to examine the output of &#8216;file&#8217;. The regular expression will be used case insensitive. More than one rule can exist for a category, but only one category can exist for a given file output. For example: </p>
 <p> This saves all file output with &#8216;image data&#8217; anywhere in it to the &#8216;images&#8217; category:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;category&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;images&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;image data </p>
+&nbsp;&nbsp;&nbsp;&nbsp;category&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;images&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;image data </p>
 <p> This saves all file output that has &#8216;ASCII&#8217; followed by anything and then &#8216;text&#8217; to be saved to the &#8216;text&#8217; category:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;category&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;text&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ASCII(.*?)text </p>
+&nbsp;&nbsp;&nbsp;&nbsp;category&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ASCII(.*?)text </p>
 <p> This saves all file output that is just &#8216;data&#8217; to the &#8216;data&#8217; category (the ^ and $ define the boundaries in Perl). The &#8216;data&#8217; value is common in the output of file for unknown binary data.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;category&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;data&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;^data? </p>
+&nbsp;&nbsp;&nbsp;&nbsp;category&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;^data? </p>
 <p> There is a special category of &#8216;ignore&#8217; that is used to skip over files of this type. This is mainly a time and space saver. </p>
 <p> The extension rule is similar except that the second column has the value extensions for the file output. Multiple rules can exist for the same file type. The comparison will be done case insensitive. If no extension is valid for the file type, a rule does not need to be made. That is already assumed. </p>
 <p> For example, the ASCII is used for several file extensions so the following rules could exist: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ext&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;txt,log&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ASCII(.*?)text<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ext&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;c,cpp,h,js&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ASCII(.*?)text </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;ext&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;txt,log&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ASCII(.*?)text<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;ext&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c,cpp,h,js&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ASCII(.*?)text </p>
 <p> Please email me any rules that you find useful for standard investigations and I will incorporate them into future releases (carrier at sleuthkit dot org). </p>
 <h2>EXAMPLES</h2>
 <p> To run sorter with no hash databases, the following can be used: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;#&nbsp;sorter -f ntfs -d data/sorter images/hda1.dd <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt></p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;#&nbsp;sorter -d data/sorter images/hda1.dd </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;#&nbsp;sorter -i raw -f ntfs -o 63 -d data/sorter images/hda.dd </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;sorter -f ntfs -d data/sorter images/hda1.dd <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;sorter -d data/sorter images/hda1.dd </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;sorter -i raw -f ntfs -o 63 -d data/sorter images/hda.dd </p>
 <p> To include the NSRL, an exclude, and an alert hash database: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;#&nbsp;sorter -f ntfs -d data/sorter -a&nbsp;/usr/hash/rootkit.db&nbsp;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>&nbsp;<wbr>&nbsp;-x&nbsp;/usr/hash/win2k.db -n&nbsp;/usr/hash/nsrl/NSRLFile.txt&nbsp;<wbr>&nbsp;<wbr>&nbsp;images/hda1.dd</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;sorter -f ntfs -d data/sorter -a&nbsp;/usr/hash/rootkit.db&nbsp;<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>&nbsp;&nbsp;-x&nbsp;/usr/hash/win2k.db -n&nbsp;/usr/hash/nsrl/NSRLFile.txt&nbsp;&nbsp;&nbsp;images/hda1.dd</p>
 <p> To just identify images using the supplied &#8216;images.sort&#8217; file: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;#&nbsp;sorter -f ntfs -C&nbsp;/usr/local/sleuthkit/share/sort/images.sort&nbsp;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>&nbsp;<wbr>&nbsp;-d data/sorter -h -s images/hda1.dd</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;sorter -f ntfs -C&nbsp;/usr/local/sleuthkit/share/sort/images.sort&nbsp;<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>&nbsp;&nbsp;-d data/sorter -h -s images/hda1.dd</p>
 <h2>REQUIREMENTS</h2>
 <p> The NIST National Software Reference Library (NSRL) can be found at <a rel="nofollow" href="http://www.nsrl.nist.gov">www.nsrl.nist.gov</a>. </p>
 <h2>LICENSE</h2>

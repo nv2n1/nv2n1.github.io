@@ -30,8 +30,7 @@ description: "xfsctl – control XFS filesystems and individual files"
 <dt><code>XFS_IOC_FSGETXATTR</code></dt>
 <dd>Get additional attributes associated with files in XFS file systems. The final argument points to a variable of type <code>struct fsxattr</code>, whose fields include: <code>fsx_xflags</code> (extended flag bits), <code>fsx_extsize</code> (nominal extent size in file system blocks), <code>fsx_nextents</code> (number of data extents in the file). A <code>fsx_extsize</code> value returned indicates that a preferred extent size was previously set on the file, a <code>fsx_extsize</code> of zero indicates that the defaults for that filesystem will be used. Currently the meaningful bits for the <code>fsx_xflags</code> field are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Bit 0 (0x1) &#8211; XFS_XFLAG_REALTIME</dt>
 <dd>The file is a realtime file.</dd>
 <dt>Bit 1 (0x2) &#8211; XFS_XFLAG_PREALLOC</dt>

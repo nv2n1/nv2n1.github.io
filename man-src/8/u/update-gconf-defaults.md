@@ -22,11 +22,11 @@ description: "update-gconf-defaults – generate GConf defaults shipped in Debia
 <p> Files are processed in alphabetical order. Files processed later take precedence over the previous ones if they include the same defaults. Thus, it is recommended to name them <i>NN</i>_<i>package</i> with <i>NN</i> being a 2-digit number and <i>package</i> the package name. It is recommended to set <i>NN</i> as 10 for packages in the Debian archive, 20 for derived distributions, 50 for CDD distributions, and 90 for site-specific packages.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;source</code> <i>source_dir</i></dt>
+<dt><code>--source</code> <i>source_dir</i></dt>
 <dd>Specify an alternate source directory where to find the defaults.</dd>
-<dt><code>&#8211;destination</code> <i>destination_dir</i></dt>
+<dt><code>--destination</code> <i>destination_dir</i></dt>
 <dd>Specify an alternate destination directory where to build the resulting GConf tree.</dd>
-<dt><code>&#8211;mandatory</code></dt>
+<dt><code>--mandatory</code></dt>
 <dd>Sets source and destination directories appropriate for the mandatory values.</dd></dl>
 <h2>Files</h2>
 <dl>

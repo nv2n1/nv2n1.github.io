@@ -13,8 +13,7 @@ description: "crypto_has_ablkcipher – Search for the availability of an ablkci
 <h2>Arguments</h2>
 <p><i>alg_name</i></p>
 <dl>
-<dd>
-</dd><dd>is the cra_name / name or cra_driver_name / driver name of the ablkcipher</dd></dl>
+<dd>is the cra_name / name or cra_driver_name / driver name of the ablkcipher</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>specifies the type of the cipher</dd></dl>

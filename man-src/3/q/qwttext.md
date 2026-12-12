@@ -73,19 +73,19 @@ description: "QwtText –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>Format </dd>
-<p>&nbsp;<wbr>A text might include control sequences&nbsp;<wbr>(f.e tags)&nbsp;<wbr>describing how to render it. Each format&nbsp;<wbr>(f.e MathML, TeX, Qt Rich Text)&nbsp;<wbr>has its own set of control sequences, that can be handles by a special&nbsp;<wbr><code>QwtTextEngine</code>&nbsp;<wbr>for this format.</p>
+<p>&nbsp;A text might include control sequences&nbsp;(f.e tags)&nbsp;describing how to render it. Each format&nbsp;(f.e MathML, TeX, Qt Rich Text)&nbsp;has its own set of control sequences, that can be handles by a special&nbsp;<code>QwtTextEngine</code>&nbsp;for this format.</p>
 <dt>&bull;</dt>
 <dd>Background </dd>
-<p>&nbsp;<wbr>A text might have a background, defined by a QPen and QBrush to improve its visibility. The corners of the background might be rounded.</p>
+<p>&nbsp;A text might have a background, defined by a QPen and QBrush to improve its visibility. The corners of the background might be rounded.</p>
 <dt>&bull;</dt>
 <dd>Font </dd>
-<p>&nbsp;<wbr>A text might have an individual font.</p>
+<p>&nbsp;A text might have an individual font.</p>
 <dt>&bull;</dt>
 <dd>Color </dd>
-<p>&nbsp;<wbr>A text might have an individual color.</p>
+<p>&nbsp;A text might have an individual color.</p>
 <dt>&bull;</dt>
 <dd>Render Flags </dd>
-<p>&nbsp;<wbr>Flags from Qt::AlignmentFlag and Qt::TextFlag used like in QPainter::drawText().</dl>
+<p>&nbsp;Flags from Qt::AlignmentFlag and Qt::TextFlag used like in QPainter::drawText().</dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>QwtTextEngine</code>, <code>QwtTextLabel</code></dd></dl>
@@ -120,15 +120,15 @@ description: "QwtText –"
 <dt><i>RichText </i></dt>
 <dd>Use the Scribe framework (Qt Rich Text) to render the text.</dd>
 <dt><i>MathMLText </i></dt>
-<dd></dd></dl>
+</dl>
 <pre> Use a MathML (<a rel="nofollow" href="http://en.wikipedia.org/wiki/MathML)">http://en.wikipedia.org/wiki/MathML)</a> render engine
  to display the text. The Qwt MathML extension offers such an engine
  based on the MathML renderer of the Qt solutions package. 
  To enable MathML support the following code needs to be added to the
  application:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>QwtText::setTextEngine(QwtText::MathMLText, new QwtMathMLTextEngine()); </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dl COMPACT>
 <dt><i>TeXText </i></dt>
 <dd>Use a TeX (<a rel="nofollow" href="http://en.wikipedia.org/wiki/TeX)">http://en.wikipedia.org/wiki/TeX)</a> render engine to display the text ( not implemented yet ).</dd>

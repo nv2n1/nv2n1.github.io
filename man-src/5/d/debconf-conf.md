@@ -11,23 +11,22 @@ description: "debconf.conf – debconf configuration file"
 <h2>Description</h2>
 <p>Debconf is a configuration system for Debian packages. /etc/debconf.conf and ~/.debconfrc are configuration files debconf uses to determine which databases it should use. These databases are used for storing two types of information; dynamic config data the user enters into it, and static template data. Debconf offers a flexible, extensible database backend. New drivers can be created with a minimum of effort, and sets of drivers can be combined in various ways.</p>
 <h2>Synopsis</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>This is a sample config file that is<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>sufficient to use debconf.<br/>
-&nbsp;<wbr>&nbsp;<wbr>Config: configdb<br/>
-&nbsp;<wbr>&nbsp;<wbr>Templates: templatedb </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Name: configdb<br/>
-&nbsp;<wbr>&nbsp;<wbr>Driver: File<br/>
-&nbsp;<wbr>&nbsp;<wbr>Filename:&nbsp;<wbr>/var/cache/debconf/config.dat </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Name: templatedb<br/>
-&nbsp;<wbr>&nbsp;<wbr>Driver: File<br/>
-&nbsp;<wbr>&nbsp;<wbr>Mode: 644<br/>
-&nbsp;<wbr>&nbsp;<wbr>Filename:&nbsp;<wbr>/var/cache/debconf/templates.dat</p>
+<p>&nbsp;&nbsp;#&nbsp;This is a sample config file that is<br/>
+&nbsp;&nbsp;#&nbsp;sufficient to use debconf.<br/>
+&nbsp;&nbsp;Config: configdb<br/>
+&nbsp;&nbsp;Templates: templatedb </p>
+<p>&nbsp;&nbsp;Name: configdb<br/>
+&nbsp;&nbsp;Driver: File<br/>
+&nbsp;&nbsp;Filename:&nbsp;/var/cache/debconf/config.dat </p>
+<p>&nbsp;&nbsp;Name: templatedb<br/>
+&nbsp;&nbsp;Driver: File<br/>
+&nbsp;&nbsp;Mode: 644<br/>
+&nbsp;&nbsp;Filename:&nbsp;/var/cache/debconf/templates.dat</p>
 <h2>File Format</h2>
 <p>The format of this file is a series of stanzas, each separated by at least one wholly blank line. Comment lines beginning with a &quot;#&quot; character are ignored. </p>
 <p> The first stanza of the file is special, is used to configure debconf as a whole. Two fields are required to be in this first stanza:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Config</code></dt>
 <dd>Specifies the name of the database from which to load config data.</dd>
 <dt><code>Templates</code></dt>
@@ -35,8 +34,7 @@ description: "debconf.conf – debconf configuration file"
 </dl>
 <p> Additional fields that can be used include:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Frontend</code></dt>
 <dd>The frontend Debconf should use, overriding any frontend set in the debconf database.</dd>
 <dt><code>Priority</code></dt>
@@ -53,33 +51,29 @@ description: "debconf.conf – debconf configuration file"
 <dd>If set to &quot;true&quot;, makes some debconf frontends use a special terse display mode that outputs as little as possible. Defaults to false. Terse mode may be temporarily set via the DEBCONF_TERSE environment variable.</dd></dl>
 </dl>
 <p> For example, the first stanza of a file might look like this:<br/>
-&nbsp;<wbr>&nbsp;<wbr>Config: configdb<br/>
-&nbsp;<wbr>&nbsp;<wbr>Templates: templatedb </p>
+&nbsp;&nbsp;Config: configdb<br/>
+&nbsp;&nbsp;Templates: templatedb </p>
 <p> Each remaining stanza in the file sets up a database. A database stanza begins by naming the database:<br/>
-&nbsp;<wbr>&nbsp;<wbr>Name: configdb </p>
+&nbsp;&nbsp;Name: configdb </p>
 <p> Then it indicates what database driver should be used for this database. See DRIVERS, below, for information about what drivers are available.<br/>
-&nbsp;<wbr>&nbsp;<wbr>Driver: File </p>
+&nbsp;&nbsp;Driver: File </p>
 <p> You can indicate that the database is not essential to the proper functioning of debconf by saying it is not required. This will make debconf muddle on if the database fails for some reason.<br/>
-&nbsp;<wbr>&nbsp;<wbr>Required: false </p>
+&nbsp;&nbsp;Required: false </p>
 <p> You can mark any database as readonly and debconf will not write anything to it.<br/>
-&nbsp;<wbr>&nbsp;<wbr>Readonly: true </p>
+&nbsp;&nbsp;Readonly: true </p>
 <p> You can also limit what types of data can go into the database with Accept- and Reject- lines; see ACCESS CONTROLS, below. </p>
 <p> The remainder of each database stanza is used to provide configuration specific to that driver. For example, the Text driver needs to know a directory to put the database in, so you might say:<br/>
-&nbsp;<wbr>&nbsp;<wbr>Filename:&nbsp;<wbr>/var/cache/debconf/config.dat</p>
+&nbsp;&nbsp;Filename:&nbsp;/var/cache/debconf/config.dat</p>
 <h2>Drivers</h2>
 <p>A number of drivers are available, and more can be written with little difficulty. Drivers come in two general types. First there are real drivers &#8212; drivers that actually access and store data in some kind of database, which might be on the local filesystem, or on a remote system. Then there are meta-drivers that combine other drivers together to form more interesting systems. Let&#8217;s start with the former.</p>
 <dl>
-<dt>
-</dt><dt><code>File</code></dt>
-<dd>
-</dd><dd>
-</dd><dl>
+<dt><code>File</code></dt>
+<dl>
 <dd>This database driver allows debconf to store a whole database in a single flat text file. This makes it easy to archive, transfer between machines, and edit. It is one of the more compact database formats in terms of disk space used. It is also one of the slowest. </dd>
 <p> On the downside, the entire file has to be read in each time debconf starts up, and saving it is also slow. </p>
 <p> The following things are configurable for this driver.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Filename</code></dt>
 <dd>The file to use as the database. This is a required field.</dd>
 <dt><code>Mode</code></dt>
@@ -90,17 +84,15 @@ description: "debconf.conf – debconf configuration file"
 <dd>Whether a backup should be made of the old file before changing it. Defaults to true.</dd></dl>
 </dl>
 <p> As example stanza setting up a database using this driver: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Name: mydb<br/>
-&nbsp;<wbr>&nbsp;<wbr>Driver: File<br/>
-&nbsp;<wbr>&nbsp;<wbr>Filename:&nbsp;<wbr>/var/cache/debconf/mydb.dat</dl>
+<p>&nbsp;&nbsp;Name: mydb<br/>
+&nbsp;&nbsp;Driver: File<br/>
+&nbsp;&nbsp;Filename:&nbsp;/var/cache/debconf/mydb.dat</dl>
 <dt><code>DirTree</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>This database driver allows debconf to store data in a hierarchical directory structure. The names of the various debconf templates and questions are used as-is to form directories with files in them. This format for the database is the easiest to browse and fiddle with by hand. It has very good load and save speeds. It also typically occupies the most space, since a lot of small files and subdirectories do take up some additional room. </dd>
 <p> The following things are configurable for this driver.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Directory</code></dt>
 <dd>The directory to put the files in. Required.</dd>
 <dt><code>Extension</code></dt>
@@ -111,25 +103,23 @@ description: "debconf.conf – debconf configuration file"
 <dd>Whether a backup should be made of the old file before changing it. Defaults to true.</dd></dl>
 </dl>
 <p> As example stanza setting up a database using this driver: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Name: mydb<br/>
-&nbsp;<wbr>&nbsp;<wbr>Driver: DirTree<br/>
-&nbsp;<wbr>&nbsp;<wbr>Directory:&nbsp;<wbr>/var/cache/debconf/mydb<br/>
-&nbsp;<wbr>&nbsp;<wbr>Extension: .txt</dl>
+<p>&nbsp;&nbsp;Name: mydb<br/>
+&nbsp;&nbsp;Driver: DirTree<br/>
+&nbsp;&nbsp;Directory:&nbsp;/var/cache/debconf/mydb<br/>
+&nbsp;&nbsp;Extension: .txt</dl>
 <dt><code>PackageDir</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>This database driver is a compromise between the File and DirTree databases. It uses a directory, in which there is (approximately) one file per package that uses debconf. This is fairly fast, while using little more room than the File database driver. </dd>
 <p> This driver is configurable in the same ways as is the DirTree driver, plus:</p>
 <dl>
 <dt><code>Mode</code></dt>
 <dd>The permissions to create files with. Defaults to 600, since the files could contain passwords in some circumstances.</dd></dl>
 <p> As example stanza setting up a database using this driver: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Name: mydb<br/>
-&nbsp;<wbr>&nbsp;<wbr>Driver: PackageDir<br/>
-&nbsp;<wbr>&nbsp;<wbr>Directory:&nbsp;<wbr>/var/cache/debconf/mydb</dl>
+<p>&nbsp;&nbsp;Name: mydb<br/>
+&nbsp;&nbsp;Driver: PackageDir<br/>
+&nbsp;&nbsp;Directory:&nbsp;/var/cache/debconf/mydb</dl>
 <dt><code>LDAP</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>WARNING: This database driver is currently experimental. Use with caution. </dd>
 <p> This database driver accesses a LDAP directory for debconf configuration data. Due to the nature of the beast, LDAP directories should typically be accessed in read-only mode. This is because multiple accesses can take place, and it&#8217;s generally better for data consistency if nobody tries to modify the data while this is happening. Of course, write access is supported for those cases where you do want to update the config data in the directory. </p>
 <p> For information about setting up a LDAP server for debconf, read /usr/share/doc/debconf-doc/README.LDAP (from the debconf-doc package). </p>
@@ -137,8 +127,7 @@ description: "debconf.conf – debconf configuration file"
 <p> Please carefully consider the security implications of using a remote debconf database. Unless you trust the source, and you trust the intervening network, it is not a very safe thing to do. </p>
 <p> The following things are configurable for this driver.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>server</code></dt>
 <dd>The host name or IP address of an LDAP server to connect to.</dd>
 <dt><code>port</code></dt>
@@ -158,27 +147,25 @@ description: "debconf.conf – debconf configuration file"
 <dd>Note that when this option is enabled, the connection to the LDAP server is kept active during the whole Debconf run. This is a little different from the all-in-one behavior where two brief connections are made to LDAP; in the beginning to retrieve all the entries, and in the end to save eventual changes.</dd></dl>
 </dl>
 <p> An example stanza setting up a database using this driver, assuming the remote database is on example.com and can be accessed anonymously: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Name: ldapdb<br/>
-&nbsp;<wbr>&nbsp;<wbr>Driver: LDAP<br/>
-&nbsp;<wbr>&nbsp;<wbr>Readonly: true<br/>
-&nbsp;<wbr>&nbsp;<wbr>Server: example.com<br/>
-&nbsp;<wbr>&nbsp;<wbr>BaseDN: cn=debconf,dc=example,dc=com<br/>
-&nbsp;<wbr>&nbsp;<wbr>KeyByKey: 0 </p>
+<p>&nbsp;&nbsp;Name: ldapdb<br/>
+&nbsp;&nbsp;Driver: LDAP<br/>
+&nbsp;&nbsp;Readonly: true<br/>
+&nbsp;&nbsp;Server: example.com<br/>
+&nbsp;&nbsp;BaseDN: cn=debconf,dc=example,dc=com<br/>
+&nbsp;&nbsp;KeyByKey: 0 </p>
 <p> Another example, this time the LDAP database is on localhost, and can be written to: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Name: ldapdb<br/>
-&nbsp;<wbr>&nbsp;<wbr>Driver: LDAP<br/>
-&nbsp;<wbr>&nbsp;<wbr>Server: localhost<br/>
-&nbsp;<wbr>&nbsp;<wbr>BaseDN: cn=debconf,dc=domain,dc=com<br/>
-&nbsp;<wbr>&nbsp;<wbr>BindPasswd: secret<br/>
-&nbsp;<wbr>&nbsp;<wbr>KeyByKey: 1</dl>
+<p>&nbsp;&nbsp;Name: ldapdb<br/>
+&nbsp;&nbsp;Driver: LDAP<br/>
+&nbsp;&nbsp;Server: localhost<br/>
+&nbsp;&nbsp;BaseDN: cn=debconf,dc=domain,dc=com<br/>
+&nbsp;&nbsp;BindPasswd: secret<br/>
+&nbsp;&nbsp;KeyByKey: 1</dl>
 <dt><code>Pipe</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>This special-purpose database driver reads and writes the database from standard input/output. It may be useful for people with special needs. </dd>
 <p> The following things are configurable for this driver.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Format</code></dt>
 <dd>The format to read and write. See FORMATS below. Defaults to using a rfc-822 like format.</dd>
 <dt><code>Infd</code></dt>
@@ -191,22 +178,20 @@ description: "debconf.conf – debconf configuration file"
 <p> That&#8217;s all of the real drivers, now moving on to meta-drivers..</p>
 <dl>
 <dt><code>Stack</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>This driver stacks up a number of other databases (of any type), and allows them to be accessed as one. When debconf asks for a value, the first database on the stack that contains the value returns it. If debconf writes something to the database, the write normally goes to the first driver on the stack that has the item debconf is modifying, and if none do, the new item is added to the first writable database on the stack. </dd>
 <p> Things become more interesting if one of the databases on the stack is readonly. Consider a stack of the databases foo, bar, and baz, where foo and baz are both readonly. Debconf wants to change an item, and this item is only present in baz, which is readonly. The stack driver is smart enough to realize that won&#8217;t work, and it will copy the item from baz to bar, and the write will take place in bar. Now the item in baz is shadowed by the item in bar, and it will not longer be visible to debconf. </p>
 <p> This kind of thing is particularly useful if you want to point many systems at a central, readonly database, while still allowing things to be overridden on each system. When access controls are added to the picture, stacks allow you to do many other interesting things, like redirect all passwords to one database while a database underneath it handles everything else. </p>
 <p> Only one piece of configuration is needed to set up a stack: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Stack</code></dt>
 <dd>This is where you specify a list of other databases, by name, to tell it what makes up the stack.</dd></dl>
 </dl>
 <p> For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Name: megadb<br/>
-&nbsp;<wbr>&nbsp;<wbr>Driver: stack<br/>
-&nbsp;<wbr>&nbsp;<wbr>Stack: passworddb, configdb, companydb </p>
+<p>&nbsp;&nbsp;Name: megadb<br/>
+&nbsp;&nbsp;Driver: stack<br/>
+&nbsp;&nbsp;Stack: passworddb, configdb, companydb </p>
 <p> WARNING: The stack driver is not very well tested yet. Use at your own risk.</dl>
 </dl>
 <p> <code>Backup</code></p>
@@ -214,25 +199,23 @@ description: "debconf.conf – debconf configuration file"
 <dd>This driver passes all requests on to another database driver. But it also copies all write requests to a backup database driver. </dd>
 <p> You must specify the following fields to set up this driver: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Db</code></dt>
 <dd>The database to read from and write to.</dd>
 <dt><code>Backupdb</code></dt>
 <dd>The name of the database to send copies of writes to.</dd></dl>
 </dl>
 <p> For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Name: backup<br/>
-&nbsp;<wbr>&nbsp;<wbr>Driver: Backup<br/>
-&nbsp;<wbr>&nbsp;<wbr>Db: mydb<br/>
-&nbsp;<wbr>&nbsp;<wbr>Backupdb: mybackupdb</dl>
+<p>&nbsp;&nbsp;Name: backup<br/>
+&nbsp;&nbsp;Driver: Backup<br/>
+&nbsp;&nbsp;Db: mydb<br/>
+&nbsp;&nbsp;Backupdb: mybackupdb</dl>
 <p> <code>Debug</code></p>
 <dl>
 <dd>This driver passes all requests on to another database driver, outputting verbose debugging output about the request and the result. </dd>
 <p> You must specify the following fields to set up this driver: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Db</code></dt>
 <dd>The database to read from and write to.</dd></dl>
 </dl>
@@ -257,26 +240,26 @@ description: "debconf.conf – debconf configuration file"
 <dd>This is a file format loosely based upon the rfc-822 format for email message headers. Similar formats are used throughout Debian; in the dpkg status file, and so on.</dd></dl>
 <h2>Example</h2>
 <p>Here is a more complicated example of a debconf.conf file.<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>This stanza is used for general debconf setup.<br/>
-&nbsp;<wbr>&nbsp;<wbr>Config: stack<br/>
-&nbsp;<wbr>&nbsp;<wbr>Templates: templates<br/>
-&nbsp;<wbr>&nbsp;<wbr>Log: developer<br/>
-&nbsp;<wbr>&nbsp;<wbr>Debug: developer<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>This is my own local database.<br/>
-&nbsp;<wbr>&nbsp;<wbr>Name: mydb<br/>
-&nbsp;<wbr>&nbsp;<wbr>Driver: DirTree<br/>
-&nbsp;<wbr>&nbsp;<wbr>Directory:&nbsp;<wbr>/var/cache/debconf/config<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>This is another database that I use to hold<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>only X server configuration.<br/>
-&nbsp;<wbr>&nbsp;<wbr>Name: X<br/>
-&nbsp;<wbr>&nbsp;<wbr>Driver: File<br/>
-&nbsp;<wbr>&nbsp;<wbr>Filename:&nbsp;<wbr>/etc/X11/debconf.dat<br/>
-&nbsp;<wbr>&nbsp;<wbr>Mode: 644<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>It&#8217;s sorta hard to work out what questions<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>belong to X;&nbsp;<wbr>it should be using a deeper<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>tree structure so I could just match on&nbsp;<wbr>^X/<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>Oh well.<br/>
-&nbsp;<wbr>&nbsp;<wbr>Accept-Name: xserver|xfree86|xbase </p>
+&nbsp;&nbsp;#&nbsp;This stanza is used for general debconf setup.<br/>
+&nbsp;&nbsp;Config: stack<br/>
+&nbsp;&nbsp;Templates: templates<br/>
+&nbsp;&nbsp;Log: developer<br/>
+&nbsp;&nbsp;Debug: developer<br/>
+&nbsp;&nbsp;#&nbsp;This is my own local database.<br/>
+&nbsp;&nbsp;Name: mydb<br/>
+&nbsp;&nbsp;Driver: DirTree<br/>
+&nbsp;&nbsp;Directory:&nbsp;/var/cache/debconf/config<br/>
+&nbsp;&nbsp;#&nbsp;This is another database that I use to hold<br/>
+&nbsp;&nbsp;#&nbsp;only X server configuration.<br/>
+&nbsp;&nbsp;Name: X<br/>
+&nbsp;&nbsp;Driver: File<br/>
+&nbsp;&nbsp;Filename:&nbsp;/etc/X11/debconf.dat<br/>
+&nbsp;&nbsp;Mode: 644<br/>
+&nbsp;&nbsp;#&nbsp;It&#8217;s sorta hard to work out what questions<br/>
+&nbsp;&nbsp;#&nbsp;belong to X;&nbsp;it should be using a deeper<br/>
+&nbsp;&nbsp;#&nbsp;tree structure so I could just match on&nbsp;^X/<br/>
+&nbsp;&nbsp;#&nbsp;Oh well.<br/>
+&nbsp;&nbsp;Accept-Name: xserver|xfree86|xbase </p>
 <pre><code># This is our company's global, read-only
 # (for me!) debconf database.
 Name: company
@@ -292,32 +275,32 @@ Reject-Type: password
 # If this db is not accessible for whatever
 # reason, carry on anyway.
 Required: false</code></pre>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>I use this database to hold<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>passwords safe and secure.<br/>
-&nbsp;<wbr>&nbsp;<wbr>Name: passwords<br/>
-&nbsp;<wbr>&nbsp;<wbr>Driver: File<br/>
-&nbsp;<wbr>&nbsp;<wbr>Filename:&nbsp;<wbr>/etc/debconf/passwords<br/>
-&nbsp;<wbr>&nbsp;<wbr>Mode: 600<br/>
-&nbsp;<wbr>&nbsp;<wbr>Accept-Type: password<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>Let&#8217;s put them all together<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>in a database stack.<br/>
-&nbsp;<wbr>&nbsp;<wbr>Name: stack<br/>
-&nbsp;<wbr>&nbsp;<wbr>Driver: Stack<br/>
-&nbsp;<wbr>&nbsp;<wbr>Stack: passwords, X, mydb, company<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>So, all passwords go to the password database.<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>Most X configuration stuff goes to the X<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>database, and anything else goes to my main<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>database. Values are looked up in each of those<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>in turn, and if none has a particular value, it<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>is looked up in the company-wide LDAP database<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>(unless it&#8217;s a password).<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>A database is also used to hold templates. We&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>don&#8217;t need to make this as fancy.<br/>
-&nbsp;<wbr>&nbsp;<wbr>Name: templates<br/>
-&nbsp;<wbr>&nbsp;<wbr>Driver: File<br/>
-&nbsp;<wbr>&nbsp;<wbr>Mode: 644<br/>
-&nbsp;<wbr>&nbsp;<wbr>Format: 822<br/>
-&nbsp;<wbr>&nbsp;<wbr>Filename:&nbsp;<wbr>/var/cache/debconf/templates</p>
+<p>&nbsp;&nbsp;#&nbsp;I use this database to hold<br/>
+&nbsp;&nbsp;#&nbsp;passwords safe and secure.<br/>
+&nbsp;&nbsp;Name: passwords<br/>
+&nbsp;&nbsp;Driver: File<br/>
+&nbsp;&nbsp;Filename:&nbsp;/etc/debconf/passwords<br/>
+&nbsp;&nbsp;Mode: 600<br/>
+&nbsp;&nbsp;Accept-Type: password<br/>
+&nbsp;&nbsp;#&nbsp;Let&#8217;s put them all together<br/>
+&nbsp;&nbsp;#&nbsp;in a database stack.<br/>
+&nbsp;&nbsp;Name: stack<br/>
+&nbsp;&nbsp;Driver: Stack<br/>
+&nbsp;&nbsp;Stack: passwords, X, mydb, company<br/>
+&nbsp;&nbsp;#&nbsp;So, all passwords go to the password database.<br/>
+&nbsp;&nbsp;#&nbsp;Most X configuration stuff goes to the X<br/>
+&nbsp;&nbsp;#&nbsp;database, and anything else goes to my main<br/>
+&nbsp;&nbsp;#&nbsp;database. Values are looked up in each of those<br/>
+&nbsp;&nbsp;#&nbsp;in turn, and if none has a particular value, it<br/>
+&nbsp;&nbsp;#&nbsp;is looked up in the company-wide LDAP database<br/>
+&nbsp;&nbsp;#&nbsp;(unless it&#8217;s a password).<br/>
+&nbsp;&nbsp;#&nbsp;A database is also used to hold templates. We&nbsp;<br/>
+&nbsp;&nbsp;#&nbsp;don&#8217;t need to make this as fancy.<br/>
+&nbsp;&nbsp;Name: templates<br/>
+&nbsp;&nbsp;Driver: File<br/>
+&nbsp;&nbsp;Mode: 644<br/>
+&nbsp;&nbsp;Format: 822<br/>
+&nbsp;&nbsp;Filename:&nbsp;/var/cache/debconf/templates</p>
 <h2>Notes</h2>
 <p>If you use something like ${HOME} in this file, it will be replaced with the value of the named environment variable. </p>
 <p> Environment variables can also be used to override the databases on the fly, see <code><a href="/docs/linux/man/7-debconf/">debconf</a></code>(7) </p>

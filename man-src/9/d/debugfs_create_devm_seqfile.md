@@ -13,8 +13,7 @@ description: "debugfs_create_devm_seqfile – create a debugfs file that is boun
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device related to this debugfs file.</dd></dl>
+<dd>device related to this debugfs file.</dd></dl>
 <p> <i>name</i></p>
 <dl>
 <dd>name of the debugfs file.</dd></dl>

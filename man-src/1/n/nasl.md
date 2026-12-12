@@ -23,7 +23,7 @@ description: "nasl – Nessus Attack Scripting Language"
 <dd> Sets the return value of safe_checks() to 1. (See the nessusd manual to know what the safe checks are) </dd>
 <dt><code>-D</code></dt>
 <dd> Only run the description part of the script.<br/>
-&nbsp;<wbr></dd>
+&nbsp;</dd>
 <dt><code>-L</code></dt>
 <dd> <code>Lint</code> the script (run extended checks). </dd>
 <dt><code>-X</code></dt>

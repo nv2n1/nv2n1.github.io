@@ -29,7 +29,7 @@ description: "zerofree — zero free blocks from ext2, ext3 and ext4 file-system
 &nbsp;</dd></dl>
 <p> <i>filesystem</i> has to be unmounted or mounted read-only for <code>zerofree</code> to work. It will exit with an error message if the <i>filesystem</i> is mounted writable. To remount the root file-system readonly, you can first switch to single user runlevel (<code>telinit 1</code>) then use <code>mount -o remount,ro </code><i>filesystem</i>.<br/>
 &nbsp; </p>
-<p> <code>zerofree</code> has been written to be run from GNU/Linux systems installed as guest OSes inside a virtual machine. In this case, it is typically run from within the guest system, and a utility is then run from the host system to shrink disk image (<code>VBoxManage modifyhd &#8211;compact</code>, provided with virtualbox, is able to do that for some disk image formats).<br/>
+<p> <code>zerofree</code> has been written to be run from GNU/Linux systems installed as guest OSes inside a virtual machine. In this case, it is typically run from within the guest system, and a utility is then run from the host system to shrink disk image (<code>VBoxManage modifyhd --compact</code>, provided with virtualbox, is able to do that for some disk image formats).<br/>
 &nbsp; </p>
 <p> It may however be useful in other situations: for instance it can be used to make it more difficult to retrieve deleted data. Beware that securely deleting sensitive data is not in general an easy task and usually requires writing several times on the deleted blocks.<br/>
 &nbsp;</p>

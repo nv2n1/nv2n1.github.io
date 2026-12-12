@@ -15,8 +15,7 @@ description: "/etc/isdn/isdnlog.users – user base isdnlog config file"
 <p> Blank lines are ignored. If a line has a &quot;#&quot;, this char and the rest of the line is ignored as comment. If the last char of a line is a &quot;line and the next line are considered one line. These characters are considered special: &quot;$@#,;</p>
 <p> The file consists of lines; each line begins with the name of a user. After the user&#8217;s name the privileges given to this user are specified (on the same line). The following privileges are possible, separated by semicolons &quot;;&quot; : </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ALL</code></dt>
 <dd>All of the privileges below are given. Should only be given to root. </dd>
 <dt><code>MSN=msn[,msn&#8230;]</code></dt>

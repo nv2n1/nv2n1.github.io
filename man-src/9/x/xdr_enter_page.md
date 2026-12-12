@@ -4,6 +4,7 @@ name: "xdr_enter_page"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xdr_enter_page/"
+description: "xdr_enter_page - decode data from the XDR page"
 ---
 
 xdr_enter_page - decode data from the XDR page
@@ -15,7 +16,7 @@ xdr_enter_page - decode data from the XDR page
 <h2>Arguments</h2>
 
 <i>xdr</i>
-<dl><dd></dd><dd>pointer to xdr_stream struct</dd></dl>
+<dl><dd>pointer to xdr_stream struct</dd></dl>
  
 
  <i>len</i>

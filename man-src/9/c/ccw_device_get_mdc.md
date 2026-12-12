@@ -13,8 +13,7 @@ description: "ccw_device_get_mdc – accumulate max data count"
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>ccw device for which the max data count is accumulated</dd></dl>
+<dd>ccw device for which the max data count is accumulated</dd></dl>
 <p> <i>mask</i></p>
 <dl>
 <dd>mask of paths to use</dd></dl>

@@ -18,8 +18,7 @@ description: "docker-logout – Log out from a Docker registry."
 <h2>EXAMPLES</h2>
 <h2>Log out from a registry on your localhost</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # docker logout localhost:8080
 </pre>

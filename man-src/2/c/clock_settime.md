@@ -18,15 +18,14 @@ description: "clock_getres, clock_gettime, clock_settime – clock and time func
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>clock_getres</code>(), <code>clock_gettime</code>(), <code>clock_settime</code>():</p>
 <dl>
-<dt>
-</dt><dd> _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;199309L</dd></dl>
+<dd> _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;199309L</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> The function <code>clock_getres</code>() finds the resolution (precision) of the specified clock <i>clockid</i>, and, if <i>res</i> is non-NULL, stores it in the <i>struct timespec</i> pointed to by <i>res</i>. The resolution of clocks depends on the implementation and cannot be configured by a particular process. If the time value pointed to by the argument <i>tp</i> of <code>clock_settime</code>() is not a multiple of <i>res</i>, then it is truncated to a multiple of <i>res</i>. </p>
 <p> The functions <code>clock_gettime</code>() and <code>clock_settime</code>() retrieve and set the time of the specified clock <i>clockid</i>. </p>
 <p> The <i>res</i> and <i>tp</i> arguments are <i>timespec</i> structures, as specified in <i>&lt;time.h&gt;</i>: </p>
 <p> struct timespec {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;tv_sec;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;seconds&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;long&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tv_nsec;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;nanoseconds&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;time_t&nbsp;&nbsp;&nbsp;tv_sec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;seconds&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;long&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_nsec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;nanoseconds&nbsp;*/ }; </p>
 <p> The <i>clockid</i> argument is the identifier of the particular clock on which to act. A clock may be system-wide and hence visible for all processes, or per-process if it measures time only within a single process. </p>
 <p> All implementations support the system-wide real-time clock, which is identified by <code>CLOCK_REALTIME</code>. Its time represents seconds and nanoseconds since the Epoch. When its time is changed, timers for a relative interval are unaffected, but timers for an absolute point in time are affected. </p>
 <p> More clocks may be implemented. The interpretation of the corresponding time values and the effect on timers is unspecified. </p>
@@ -40,12 +39,10 @@ description: "clock_getres, clock_gettime, clock_settime – clock and time func
 <dd> A faster but less precise version of <code>CLOCK_REALTIME</code>. This clock is not settable. Use when you need very fast, but not fine-grained timestamps. Requires per-architecture support, and probably also architecture support for this flag in the <code><a href="/docs/linux/man/7-vdso/">vdso</a></code>(7).</dd>
 <dt><code>CLOCK_TAI</code> (since Linux 3.10; Linux-specific)</dt>
 <dd> A nonsettable system-wide clock derived from wall-clock time but ignoring leap seconds. This clock does not experience discontinuities and backwards jumps caused by NTP inserting leap seconds as <code>CLOCK_REALTIME</code> does.</dd>
-<dt>
-</dt><dd> The acronym TAI refers to International Atomic Time.</dd>
+<dd> The acronym TAI refers to International Atomic Time.</dd>
 <dt><code>CLOCK_MONOTONIC</code></dt>
 <dd> A nonsettable system-wide clock that represents monotonic time since&#8212;as described by POSIX&#8212;&quot;some unspecified point in the past&quot;. On Linux, that point corresponds to the number of seconds that the system has been running since it was booted.</dd>
-<dt>
-</dt><dd> The <code>CLOCK_MONOTONIC</code> clock is not affected by discontinuous jumps in the system time (e.g., if the system administrator manually changes the clock), but is affected by the incremental adjustments performed by <code><a href="/docs/linux/man/3-adjtime/">adjtime</a></code>(3) and NTP. This clock does not count time that the system is suspended. All <code>CLOCK_MONOTONIC</code> variants guarantee that the time returned by consecutive calls will not go backwards, but successive calls may&#8212;depending on the architecture&#8212;return identical (not-increased) time values.</dd>
+<dd> The <code>CLOCK_MONOTONIC</code> clock is not affected by discontinuous jumps in the system time (e.g., if the system administrator manually changes the clock), but is affected by the incremental adjustments performed by <code><a href="/docs/linux/man/3-adjtime/">adjtime</a></code>(3) and NTP. This clock does not count time that the system is suspended. All <code>CLOCK_MONOTONIC</code> variants guarantee that the time returned by consecutive calls will not go backwards, but successive calls may&#8212;depending on the architecture&#8212;return identical (not-increased) time values.</dd>
 <dt><code>CLOCK_MONOTONIC_COARSE</code> (since Linux 2.6.32; Linux-specific)</dt>
 <dd> A faster but less precise version of <code>CLOCK_MONOTONIC</code>. Use when you need very fast, but not fine-grained timestamps. Requires per-architecture support, and probably also architecture support for this flag in the <code><a href="/docs/linux/man/7-vdso/">vdso</a></code>(7).</dd>
 <dt><code>CLOCK_MONOTONIC_RAW</code> (since Linux 2.6.28; Linux-specific)</dt>
@@ -111,8 +108,7 @@ description: "clock_getres, clock_gettime, clock_settime – clock and time func
 <h2>NOTES</h2>
 <p> POSIX.1 specifies the following:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Setting the value of the <code>CLOCK_REALTIME</code> clock via <code>clock_settime</code>() shall have no effect on threads that are blocked waiting for a relative time service based upon this clock, including the <code>nanosleep</code>() function; nor on the expiration of relative timers based upon this clock. Consequently, these time services shall expire when the requested relative interval elapses, independently of the new or old value of the clock.</dd></dl>
 <p> According to POSIX.1-2001, a process with &quot;appropriate privileges&quot; may set the <code>CLOCK_PROCESS_CPUTIME_ID</code> and <code>CLOCK_THREAD_CPUTIME_ID</code> clocks using <code>clock_settime</code>(). On Linux, these clocks are not settable (i.e., no process has &quot;appropriate privileges&quot;).</p>
 <h3>C library/kernel differences</h3>
@@ -125,46 +121,46 @@ description: "clock_getres, clock_gettime, clock_settime – clock and time func
 <h2>EXAMPLES</h2>
 <p> The program below demonstrates the use of <code>clock_gettime</code>() and <code>clock_getres</code>() with various clocks. This is an example of what we might see when running the program: </p>
 <p> $ <code>./clock_times x</code> CLOCK_REALTIME : 1585985459.446 (18356 days + 7h 30m 59s)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;resolution:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0.000000001 CLOCK_TAI : 1585985496.447 (18356 days + 7h 31m 36s)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;resolution:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0.000000001 CLOCK_MONOTONIC: 52395.722 (14h 33m 15s)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;resolution:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0.000000001 CLOCK_BOOTTIME : 72691.019 (20h 11m 31s)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;resolution:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0.000000001</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resolution:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.000000001 CLOCK_TAI : 1585985496.447 (18356 days + 7h 31m 36s)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resolution:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.000000001 CLOCK_MONOTONIC: 52395.722 (14h 33m 15s)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resolution:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.000000001 CLOCK_BOOTTIME : 72691.019 (20h 11m 31s)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resolution:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.000000001</p>
 <h3>Program source</h3>
 <p> /* clock_times.c </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Licensed under GNU General Public License v2 or later. */ #define _XOPEN_SOURCE 600 #include &lt;time.h&gt; #include &lt;stdint.h&gt; #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;stdbool.h&gt; #include &lt;unistd.h&gt; </p>
+<p>&nbsp;&nbsp;&nbsp;Licensed under GNU General Public License v2 or later. */ #define _XOPEN_SOURCE 600 #include &lt;time.h&gt; #include &lt;stdint.h&gt; #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;stdbool.h&gt; #include &lt;unistd.h&gt; </p>
 <p> #define SECS_IN_DAY (24 * 60 * 60) </p>
 <p> static void displayClock(clockid_t clock, const char *name, bool showRes) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct timespec ts; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(clock_gettime(clock,&nbsp;&amp;ts)&nbsp;==&nbsp;-1)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;clock_gettime&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;%-15s:&nbsp;%10jd.%03ld&nbsp;(&quot;, name,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(intmax_t)&nbsp;ts.tv_sec, ts.tv_nsec&nbsp;/&nbsp;1000000); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;long days&nbsp;=&nbsp;ts.tv_sec&nbsp;/&nbsp;SECS_IN_DAY;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(days&nbsp;&gt;&nbsp;0)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;%ld days&nbsp;+&nbsp;&quot;, days); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;%2dh&nbsp;%2dm&nbsp;%2ds&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(int)&nbsp;(ts.tv_sec&nbsp;%&nbsp;SECS_IN_DAY)&nbsp;/&nbsp;3600,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(int)&nbsp;(ts.tv_sec&nbsp;%&nbsp;3600)&nbsp;/&nbsp;60,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(int)&nbsp;ts.tv_sec&nbsp;%&nbsp;60);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;)
+&nbsp;&nbsp;&nbsp;&nbsp;struct timespec ts; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(clock_gettime(clock,&nbsp;&amp;ts)&nbsp;==&nbsp;-1)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;clock_gettime&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%-15s:&nbsp;%10jd.%03ld&nbsp;(&quot;, name,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(intmax_t)&nbsp;ts.tv_sec, ts.tv_nsec&nbsp;/&nbsp;1000000); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;long days&nbsp;=&nbsp;ts.tv_sec&nbsp;/&nbsp;SECS_IN_DAY;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(days&nbsp;&gt;&nbsp;0)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%ld days&nbsp;+&nbsp;&quot;, days); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%2dh&nbsp;%2dm&nbsp;%2ds&quot;,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(int)&nbsp;(ts.tv_sec&nbsp;%&nbsp;SECS_IN_DAY)&nbsp;/&nbsp;3600,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(int)&nbsp;(ts.tv_sec&nbsp;%&nbsp;3600)&nbsp;/&nbsp;60,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(int)&nbsp;ts.tv_sec&nbsp;%&nbsp;60);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;)
 &quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(clock_getres(clock,&nbsp;&amp;ts)&nbsp;==&nbsp;-1)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;clock_getres&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(showRes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;resolution:&nbsp;%10jd.%09ld
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(clock_getres(clock,&nbsp;&amp;ts)&nbsp;==&nbsp;-1)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;clock_getres&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(showRes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resolution:&nbsp;%10jd.%09ld
 &quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(intmax_t)&nbsp;ts.tv_sec, ts.tv_nsec); } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(intmax_t)&nbsp;ts.tv_sec, ts.tv_nsec); } </p>
 <p> int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool showRes&nbsp;=&nbsp;argc&nbsp;&gt;&nbsp;1; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;displayClock(CLOCK_REALTIME,&nbsp;&quot;CLOCK_REALTIME&quot;, showRes); #ifdef CLOCK_TAI<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;displayClock(CLOCK_TAI,&nbsp;&quot;CLOCK_TAI&quot;, showRes); #endif<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;displayClock(CLOCK_MONOTONIC,&nbsp;&quot;CLOCK_MONOTONIC&quot;, showRes); #ifdef CLOCK_BOOTTIME<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;displayClock(CLOCK_BOOTTIME,&nbsp;&quot;CLOCK_BOOTTIME&quot;, showRes); #endif<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;bool showRes&nbsp;=&nbsp;argc&nbsp;&gt;&nbsp;1; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;displayClock(CLOCK_REALTIME,&nbsp;&quot;CLOCK_REALTIME&quot;, showRes); #ifdef CLOCK_TAI<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;displayClock(CLOCK_TAI,&nbsp;&quot;CLOCK_TAI&quot;, showRes); #endif<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;displayClock(CLOCK_MONOTONIC,&nbsp;&quot;CLOCK_MONOTONIC&quot;, showRes); #ifdef CLOCK_BOOTTIME<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;displayClock(CLOCK_BOOTTIME,&nbsp;&quot;CLOCK_BOOTTIME&quot;, showRes); #endif<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-date/">date</a></code>(1), <code><a href="/docs/linux/man/2-gettimeofday/">gettimeofday</a></code>(2), <code><a href="/docs/linux/man/2-settimeofday/">settimeofday</a></code>(2), <code><a href="/docs/linux/man/2-time/">time</a></code>(2), <code><a href="/docs/linux/man/3-adjtime/">adjtime</a></code>(3), <code><a href="/docs/linux/man/3-clock_getcpuclockid/">clock_getcpuclockid</a></code>(3), <code><a href="/docs/linux/man/3-ctime/">ctime</a></code>(3), <code><a href="/docs/linux/man/3-ftime/">ftime</a></code>(3), <code><a href="/docs/linux/man/3-pthread_getcpuclockid/">pthread_getcpuclockid</a></code>(3), <code><a href="/docs/linux/man/3-sysconf/">sysconf</a></code>(3), <code><a href="/docs/linux/man/7-time/">time</a></code>(7), <code><a href="/docs/linux/man/7-time_namespaces/">time_namespaces</a></code>(7), <code><a href="/docs/linux/man/7-vdso/">vdso</a></code>(7), <code><a href="/docs/linux/man/8-hwclock/">hwclock</a></code>(8)</p>
 <h2>COLOPHON</h2>

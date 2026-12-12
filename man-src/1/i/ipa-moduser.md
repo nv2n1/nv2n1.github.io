@@ -15,23 +15,23 @@ description: "ipa-moduser – Modify a user"
 <p> Updates the user <i>name</i>.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a</code>, <code>&#8211;activate</code></dt>
+<dt><code>-a</code>, <code>--activate</code></dt>
 <dd> Activate a user that was previously inactivated</dd>
-<dt><code>-c</code>, <code>&#8211;gecos</code>=<i>GECOS</i></dt>
+<dt><code>-c</code>, <code>--gecos</code>=<i>GECOS</i></dt>
 <dd> Set the gecos field of the user. This is traditionally the user&#8217;s full name.</dd>
-<dt><code>-d</code>, <code>&#8211;directory</code>=<i>directory</i></dt>
+<dt><code>-d</code>, <code>--directory</code>=<i>directory</i></dt>
 <dd> Set user&#8217;s home directory</dd>
-<dt><code>-f</code>, <code>&#8211;firstname</code>=<i>NAME</i></dt>
+<dt><code>-f</code>, <code>--firstname</code>=<i>NAME</i></dt>
 <dd> Set user&#8217;s first name</dd>
-<dt><code>-l</code>, <code>&#8211;lastname</code>=<i>NAME</i></dt>
+<dt><code>-l</code>, <code>--lastname</code>=<i>NAME</i></dt>
 <dd> Set user&#8217;s last name</dd>
-<dt><code>-s</code>, <code>&#8211;shell</code>=<i>shell</i></dt>
+<dt><code>-s</code>, <code>--shell</code>=<i>shell</i></dt>
 <dd> Set user&#8217;s login shell</dd>
-<dt><code>&#8211;addattr</code> <i>attr=value</i></dt>
+<dt><code>--addattr</code> <i>attr=value</i></dt>
 <dd> Add a new attribute, or value to an existing attribute</dd>
-<dt><code>&#8211;delattr</code> <i>attr=value</i></dt>
+<dt><code>--delattr</code> <i>attr=value</i></dt>
 <dd> Remove an attribute and all values</dd>
-<dt><code>&#8211;setattr</code> <i>attr=value</i></dt>
+<dt><code>--setattr</code> <i>attr=value</i></dt>
 <dd> Set an attribute to a new value, removing all old ones</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> The exit status is 0 on success, nonzero on error. </p>

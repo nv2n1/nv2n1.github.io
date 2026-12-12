@@ -29,7 +29,7 @@ description: "strsen.f –"
  block upper triangular with 1-by-1 and 2-by-2 diagonal blocks; each
  2-by-2 diagonal block has its diagonal elements equal and its
  off-diagonal elements of opposite sign.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOB</i> </dd>
@@ -141,7 +141,7 @@ description: "strsen.f –"
  T may have been partially reordered, and WR and WI
  contain the eigenvalues in the same order as in T; S and
  SEP (if requested) are set to zero.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -202,7 +202,7 @@ description: "strsen.f –"
  the invariant subspace. An approximate bound on the maximum angular
  error in the computed right invariant subspace is
  EPS * norm(T) / SEP</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 314 of file strsen.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

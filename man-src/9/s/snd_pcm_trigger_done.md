@@ -13,8 +13,7 @@ description: "snd_pcm_trigger_done – Mark the master substream"
 <h2>Arguments</h2>
 <p><i>substream</i></p>
 <dl>
-<dd>
-</dd><dd>the pcm substream instance</dd></dl>
+<dd>the pcm substream instance</dd></dl>
 <p> <i>master</i></p>
 <dl>
 <dd>the linked master substream</dd></dl>

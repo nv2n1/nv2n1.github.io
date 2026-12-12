@@ -4,15 +4,16 @@ name: "sd_journal_suppress_location"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sd_journal_suppress_location/"
+description: "sd_journal_print, sd_journal_printv, sd_journal_send, sd_journal_sendv, sd_journal_perror, SD_JOURNAL_SUPPRESS_LOCATION - Submit log entries to the journal"
 ---
 
 sd_journal_print, sd_journal_printv, sd_journal_send, sd_journal_sendv, sd_journal_perror, SD_JOURNAL_SUPPRESS_LOCATION - Submit log entries to the journal 
 
-<h2>Synopsis</h2><pre>#include &lt;systemd/sd-journal.h&gt;</pre><dl COMPACT><dt> <b>int sd_journal_print(int&nbsp;<wbr></b><i>priority</i><b>, const char&nbsp;<wbr>*</b><i>format</i><b>, ...);</b>
-</dt><dt> <b>int sd_journal_printv(int&nbsp;<wbr></b><i>priority</i><b>, const char&nbsp;<wbr>*</b><i>format</i><b>, va_list&nbsp;<wbr></b><i>ap</i><b>);</b>
-</dt><dt> <b>int sd_journal_send(const char&nbsp;<wbr>*</b><i>format</i><b>, ...);</b>
-</dt><dt> <b>int sd_journal_sendv(const struct iovec&nbsp;<wbr>*</b><i>iov</i><b>, int&nbsp;<wbr></b><i>n</i><b>);</b>
-</dt><dt> <b>int sd_journal_perror(const char&nbsp;<wbr>*</b><i>message</i><b>);</b></dt></dl><h2>Description</h2><b>sd_journal_print()</b>
+<h2>Synopsis</h2><pre>#include &lt;systemd/sd-journal.h&gt;</pre><dl COMPACT><dt> <b>int sd_journal_print(int&nbsp;</b><i>priority</i><b>, const char&nbsp;*</b><i>format</i><b>, ...);</b>
+</dt><dt> <b>int sd_journal_printv(int&nbsp;</b><i>priority</i><b>, const char&nbsp;*</b><i>format</i><b>, va_list&nbsp;</b><i>ap</i><b>);</b>
+</dt><dt> <b>int sd_journal_send(const char&nbsp;*</b><i>format</i><b>, ...);</b>
+</dt><dt> <b>int sd_journal_sendv(const struct iovec&nbsp;*</b><i>iov</i><b>, int&nbsp;</b><i>n</i><b>);</b>
+</dt><dt> <b>int sd_journal_perror(const char&nbsp;*</b><i>message</i><b>);</b></dt></dl><h2>Description</h2><b>sd_journal_print()</b>
 <dd>may be used to submit simple, plain text log entries to the system journal. The first argument is a priority value. This is followed by a format string and its parameters, similar to <b><a HREF="/docs/linux/man/3-printf/">printf</a></b>(3) or <b><a HREF="/docs/linux/man/3-syslog/">syslog</a></b>(3). The priority value is one of <b>LOG_EMERG</b>, <b>LOG_ALERT</b>, <b>LOG_CRIT</b>, <b>LOG_ERR</b>, <b>LOG_WARNING</b>, <b>LOG_NOTICE</b>, <b>LOG_INFO</b>, <b>LOG_DEBUG</b>, as defined in syslog.h, see <b><a HREF="/docs/linux/man/3-syslog/">syslog</a></b>(3) for details. It is recommended to use this call to submit log messages in the application locale or system locale and in UTF-8 format, but no such restrictions are enforced. 
 
  <b>sd_journal_printv()</b> is similar to <b>sd_journal_print()</b> but takes a variable argument list encapsulated in an object of type <i>va_list</i> (see <b><a HREF="/docs/linux/man/3-stdarg/">stdarg</a></b>(3) for more information) instead of the format string. It is otherwise equivalent in behavior. 
@@ -40,5 +41,5 @@ sd_journal_send(&quot;MESSAGE=Hello World, this is PID %lu!&quot;, (unsigned lon
 <h2>Async Signal Safety</h2><b>sd_journal_sendv()</b> is &quot;async signal safe&quot; in the meaning of <b><a HREF="/docs/linux/man/7-signal/">signal</a></b>(7). 
 
  <b>sd_journal_print</b>, <b>sd_journal_printv</b>, <b>sd_journal_send</b>, and <b>sd_journal_perror</b> are not async signal safe.
-<h2>Notes</h2>The <b>sd_journal_print()</b>, <b>sd_journal_printv()</b>, <b>sd_journal_send()</b> and <b>sd_journal_sendv()</b> interfaces are available as a shared library, which can be compiled and linked to with the <b>libsystemd</b>&nbsp;<wbr><b><a HREF="/docs/linux/man/1-pkg-config/">pkg-config</a></b>(1) file.
+<h2>Notes</h2>The <b>sd_journal_print()</b>, <b>sd_journal_printv()</b>, <b>sd_journal_send()</b> and <b>sd_journal_sendv()</b> interfaces are available as a shared library, which can be compiled and linked to with the <b>libsystemd</b>&nbsp;<b><a HREF="/docs/linux/man/1-pkg-config/">pkg-config</a></b>(1) file.
 <h2>See Also</h2><b><a HREF="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b><a HREF="/docs/linux/man/3-sd-journal/">sd-journal</a></b>(3), <b><a HREF="/docs/linux/man/3-sd_journal_stream_fd/">sd_journal_stream_fd</a></b>(3), <b><a HREF="/docs/linux/man/3-syslog/">syslog</a></b>(3), <b><a HREF="/docs/linux/man/3-perror/">perror</a></b>(3), <b><a HREF="/docs/linux/man/3-errno/">errno</a></b>(3), <b><a HREF="/docs/linux/man/7-systemd-journal-fields/">systemd.journal-fields</a></b>(7), <b><a HREF="/docs/linux/man/7-signal/">signal</a></b>(7), <b><a HREF="/docs/linux/man/7-socket/">socket</a></b>(7)

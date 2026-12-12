@@ -4,6 +4,7 @@ name: "markdown-pl"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-markdown-pl/"
+description: "Markdown.pl - Convert Markdown syntax to (X)HTML"
 ---
 
 Markdown.pl - Convert Markdown syntax to (X)HTML 

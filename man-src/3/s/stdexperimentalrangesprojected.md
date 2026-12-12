@@ -4,6 +4,7 @@ name: "stdexperimentalrangesprojected"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesprojected/"
+description: "std::experimental::ranges::projected - std::experimental::ranges::projected"
 ---
 
 std::experimental::ranges::projected - std::experimental::ranges::projected

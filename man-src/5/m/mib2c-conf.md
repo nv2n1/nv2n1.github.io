@@ -4,6 +4,7 @@ name: "mib2c-conf"
 section: "5"
 letter: "m"
 url: "/docs/linux/man/5-mib2c-conf/"
+description: "mib2c.conf - How to write mib2c.conf files to do ANYTHING based on MIB input."
 ---
 
 mib2c.conf - How to write mib2c.conf files to do ANYTHING based on MIB input.
@@ -11,10 +12,10 @@ mib2c.conf - How to write mib2c.conf files to do ANYTHING based on MIB input.
 <h2>Synopsis</h2>
 
 % cat &gt; mib2c.test.conf &lt;&lt; EOF @foreach $t table@ 
-&nbsp;<wbr>&nbsp;Starting table&nbsp;$t 
-&nbsp;<wbr>&nbsp;@foreach&nbsp;$c column@ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;echo&nbsp;$t has column&nbsp;$c which has a syntax of&nbsp;$c.syntax 
-&nbsp;<wbr>&nbsp;@end@ 
+&nbsp;&nbsp;Starting table&nbsp;$t 
+&nbsp;&nbsp;@foreach&nbsp;$c column@ 
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;$t has column&nbsp;$c which has a syntax of&nbsp;$c.syntax 
+&nbsp;&nbsp;@end@ 
 
  @end@ EOF 
 
@@ -68,7 +69,7 @@ All commands within mib2c.conf files are embraced by @ signs. Anything with an @
 </dd><dt>@perleval STUFF@
 </dt><dd>evaluates STUFF directly in perl. Note that all mib2c variables interpereted within .conf files are in $vars{NAME} and that a warning will be printed if STUFF does not return 0. (adding a 'return 0;' at the end of STUFF is a workaround.
 </dd><dt>@startperl@
-</dt><dd></dd><dt>@endperl@
+</dt><dt>@endperl@
 </dt><dd>treats everything between these tags as perl code, and evaluates it.
 </dd><dt>@next@
 </dt><dd>restart foreach; should only be used inside a conditional. skips out of current conditional, then continues to skip to end for the current foreach clause.
@@ -79,7 +80,7 @@ All commands within mib2c.conf files are embraced by @ signs. Anything with an @
 </dd><dt>@ifdir dir@
 </dt><dd>If the specified directory exists, process contained part until an appropriate @end@ is found. As with a regular @if expression@, @elsif expression@ and @else@ can be used.
 </dd><dt>@define NAME@
-</dt><dd></dd><dt>@enddefine@
+</dt><dt>@enddefine@
 </dt><dd>Memorizes &quot;&quot;stuff&quot;&quot; between the define and enddefine tags for later calling as NAME by @calldefine NAME@.
 </dd><dt>@calldefine NAME@
 </dt><dd>Executes stuff previously memorized as NAME.

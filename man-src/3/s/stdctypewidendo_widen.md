@@ -4,6 +4,7 @@ name: "stdctypewidendo_widen"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdctypewidendo_widen/"
+description: "std::ctype<CharT>::widen,do_widen - std::ctype<CharT>::widen,do_widen"
 ---
 
 std::ctype&lt;CharT&gt;::widen,do_widen - std::ctype&lt;CharT&gt;::widen,do_widen
@@ -70,20 +71,20 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;In Czech ISO-8859-2 locale: 
-&nbsp;<wbr>&nbsp;The single-byte character 0x61 widens to 0x61 
-&nbsp;<wbr>&nbsp;The single-byte character 0xdf widens to 0xdf 
-&nbsp;<wbr>&nbsp;The single-byte character 0xec widens to 0x11b 
-&nbsp;<wbr>&nbsp;In Czech UTF-8 locale: 
-&nbsp;<wbr>&nbsp;The single-byte character 0x61 widens to 0x61 
-&nbsp;<wbr>&nbsp;The single-byte character 0xdf widens to 0xffffffff 
-&nbsp;<wbr>&nbsp;The single-byte character 0xec widens to 0xffffffff
+&nbsp;&nbsp;In Czech ISO-8859-2 locale: 
+&nbsp;&nbsp;The single-byte character 0x61 widens to 0x61 
+&nbsp;&nbsp;The single-byte character 0xdf widens to 0xdf 
+&nbsp;&nbsp;The single-byte character 0xec widens to 0x11b 
+&nbsp;&nbsp;In Czech UTF-8 locale: 
+&nbsp;&nbsp;The single-byte character 0x61 widens to 0x61 
+&nbsp;&nbsp;The single-byte character 0xdf widens to 0xffffffff 
+&nbsp;&nbsp;The single-byte character 0xec widens to 0xffffffff
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;invokes do_narrow 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;invokes do_narrow 
 narrow <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;widens characters 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;widens characters 
 widen <i>(public member function of std::basic_ios&lt;CharT,Traits&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;widens a single-byte narrow character to wide character, if possible 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;widens a single-byte narrow character to wide character, if possible 
 btowc <i>(function)</i> 

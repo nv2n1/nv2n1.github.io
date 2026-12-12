@@ -11,19 +11,19 @@ description: "shtool move – GNU shtool enhanced"
 <p> shtool move &#8211; GNU shtool enhanced </p>
 <p><a href="/docs/linux/man/1-mv/">mv</a>(1) replacement</p>
 <h2>SYNOPSIS</h2>
-<p> <code>shtool move</code> [<code>-v</code>|<code>&#8211;verbose</code>] [<code>-t</code>|<code>&#8211;trace</code>] [<code>-e</code>|<code>&#8211;expand</code>] [<code>-p</code>|<code>&#8211;preserve</code>] <i>src-file</i> <i>dst-file</i></p>
+<p> <code>shtool move</code> [<code>-v</code>|<code>--verbose</code>] [<code>-t</code>|<code>--trace</code>] [<code>-e</code>|<code>--expand</code>] [<code>-p</code>|<code>--preserve</code>] <i>src-file</i> <i>dst-file</i></p>
 <h2>DESCRIPTION</h2>
 <p> This is a <i><a href="/docs/linux/man/1-mv/">mv</a></i>(1) style command enhanced with the ability to rename multiple files in a single operation and the ability to detect and not touch existing equal destinations files, thus preserving timestamps.</p>
 <h2>OPTIONS</h2>
 <p> The following command line options are available.</p>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Display some processing information.</dd>
-<dt><code>-t</code>, <code>&#8211;trace</code></dt>
+<dt><code>-t</code>, <code>--trace</code></dt>
 <dd> Enable the output of the essential shell commands which are executed.</dd>
-<dt><code>-e</code>, <code>&#8211;expand</code></dt>
+<dt><code>-e</code>, <code>--expand</code></dt>
 <dd> Expand asterisk in <i>src</i> to be used as &quot;<tt>&quot;%&quot;</tt><i>n</i>&quot; (where <i>n</i> is <tt>1</tt>,<tt>2</tt>,&#8230;) in <i>dst-file</i>. This is useful for renaming multiple files at once.</dd>
-<dt><code>-p</code>, <code>&#8211;preserve</code></dt>
+<dt><code>-p</code>, <code>--preserve</code></dt>
 <dd> Detect <i>src-file</i> and <i>dst-file</i> having equal content and not touch existing destination files, thus perserving timestamps. This is useful for applications that monitor timestamps, i.e. suppress make(1L) repeating actions for unchanged files.</dd></dl>
 <h2>EXAMPLE</h2>
 <pre>

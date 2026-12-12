@@ -5,6 +5,7 @@ name: "papi_xml_event_info"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-papi_xml_event_info/"
+description: "papi_xml_event_info - papi_xml_event_info utility. file event_info.c"
 ---
 
 papi_xml_event_info - papi_xml_event_info utility. 

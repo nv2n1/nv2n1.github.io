@@ -29,24 +29,24 @@ description: "Gromit-MPX – Presentation helper to make annotations on screen"
 <h2>OPTIONS (STARTUP)</h2>
 <p> A short summary of the available commandline arguments for invoking Gromit-MPX, see below for the options to control an already running Gromit-MPX process:</p>
 <dl>
-<dt><code>-a, &#8211;active</code></dt>
+<dt><code>-a, --active</code></dt>
 <dd> start Gromit-MPX and immediately activate it.</dd>
-<dt><code>-k &lt;keysym&gt;, &#8211;key &lt;keysym&gt;</code></dt>
+<dt><code>-k &lt;keysym&gt;, --key &lt;keysym&gt;</code></dt>
 <dd> will change the key used to grab the mouse. &lt;keysym&gt; can e.g. be &quot;F9&quot;, &quot;F12&quot;, &quot;Control_R&quot; or &quot;Print&quot;. To determine the keysym for different keys you can use the <code><a href="/docs/linux/man/1-xev/">xev</a></code>(1) command. You can specify &quot;none&quot; to prevent Gromit-MPX from grabbing a key.</dd>
-<dt><code>-K &lt;keycode&gt;, &#8211;keycode &lt;keycode&gt;</code></dt>
+<dt><code>-K &lt;keycode&gt;, --keycode &lt;keycode&gt;</code></dt>
 <dd> will change the key used to grab the mouse. Under rare circumstances identifying the key with the keysym can fail. You can then use the keycode to specify the key uniquely. To determine the keycode for different keys you can use the <code><a href="/docs/linux/man/1-xev/">xev</a></code>(1) command.</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> gives some debug output.</dd></dl>
 <h2>OPTIONS (CONTROL)</h2>
 <p> A sort summary of the available commandline arguments to control an already running Gromit-MPX process, see above for the options available to start Gromit-MPX.</p>
 <dl>
-<dt><code>-q, &#8211;quit</code></dt>
+<dt><code>-q, --quit</code></dt>
 <dd> will cause the main Gromit-MPX process to quit.</dd>
-<dt><code>-t, &#8211;toggle</code></dt>
+<dt><code>-t, --toggle</code></dt>
 <dd> will toggle the grabbing of the cursor.</dd>
-<dt><code>-v, &#8211;visibility</code></dt>
+<dt><code>-v, --visibility</code></dt>
 <dd> will toggle the visibility of the window.</dd>
-<dt><code>-c, &#8211;clear</code></dt>
+<dt><code>-c, --clear</code></dt>
 <dd> will clear the screen.</dd></dl>
 <h2>BUGS</h2>
 <p> When there is no compositing manager such as Compiz or xcompmgr running, Gromit-MPX falls back to a legacy drawing mode. This may drastically slow down your X-Server, especially when you draw very thin lines. It makes heavy use of the shape extension, which is quite expensive if you paint a complex pattern on screen. Especially terminal-programs tend to scroll incredibly slow if something is painted over their window.</p>

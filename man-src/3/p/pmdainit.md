@@ -12,8 +12,8 @@ description: "pmdaInit, pmdaRehash, pmdaSetFlags – initialize a PMDA"
 <p><code> #include &lt;pcp/pmapi.h&gt;<br/>
  #include &lt;pcp/impl.h&gt;<br/>
  #include &lt;pcp/pmda.h&gt; </p>
-<p> void pmdaInit(pmdaInterface *</code><i>dispatch</i>, pmdaIndom *<i>indoms</i>, int&nbsp;<wbr><i>nindoms</i>, pmdaMetric&nbsp;<wbr>*<i>metrics</i>, int&nbsp;<wbr><i>nmetrics</i>); </p>
-<p> void pmdaRehash(pmdaExt *<i>pmda</i>, pmdaMetric&nbsp;<wbr>*<i>metrics</i>, int&nbsp;<wbr><i>nmetrics</i>); </p>
+<p> void pmdaInit(pmdaInterface *</code><i>dispatch</i>, pmdaIndom *<i>indoms</i>, int&nbsp;<i>nindoms</i>, pmdaMetric&nbsp;*<i>metrics</i>, int&nbsp;<i>nmetrics</i>); </p>
+<p> void pmdaRehash(pmdaExt *<i>pmda</i>, pmdaMetric&nbsp;*<i>metrics</i>, int&nbsp;<i>nmetrics</i>); </p>
 <p> void pmdaSetFlags(pmdaInterface *<i>dispatch</i>, int <i>flags</i>); </p>
 <p> cc &#8230; -lpcp_pmda -lpcp</p>
 <h2>Description</h2>

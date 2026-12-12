@@ -74,7 +74,7 @@ description: "munin.conf – Munin configuration file"
 <p>Note that the fields are dumped in the order they appear in the certificate. It&#8217;s best to view the dump of the certificate by running munin-update in debug mode and reviewing the logs. </p>
 <p> Unfortunately, due to the limited functionality of the SSL module in use, it is not possible to provide finer-grained filtering. By default this value is not defined. Affects: munin-update.</p>
 <dt>FIXME: This section MAY be complete, it may be missing a directive or two.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Host Definitions</h2>
 <p>Host definitions can have several types. In all forms, the definition is used to generate the host name and group for the host, and the following lines define its directives. All following directives apply to that node until another node definition or EOF. Note that when defining a nodename it is vital that you use a standard DNS name, as in, one that uses only a-z, &#8216;-&#8216;, and &#8216;.&#8217;. While other characters can be used in a DNS name, it is against the RFC, and Munin uses the other characters as delimiters. If they appear in nodenames, unexpected behavior may occur. </p>
 <p> The simplest node definition defines the section for a new node by simply wrapping the DNS name of the node in brackets, e.g. <tt>&quot;[machine1.your.dom]&quot;</tt>. This will add the node <tt>&quot;machine1.your.dom&quot;</tt> to the group <tt>&quot;your.dom&quot;</tt>. </p>
@@ -88,12 +88,12 @@ description: "munin.conf – Munin configuration file"
 <dt><code>local_address</code> &lt;value&gt;</dt>
 <dd>The local address to connect to the node from. This overrides a group or global directive.</dd>
 <dt>FIXME: This section is incomplete.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Plugin Directives</h2>
 <p>These directives should appear after a node definition and are of the form <tt>&quot;plugin.directive &lt;value&gt;&quot;</tt>. Using these directives you can override various directives for a plugin, such as its contacts, and can also be used to create graphs containing data from other plugins.</p>
 <dl>
 <dt>FIXME: This section is (obviously) incomplete.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Field Directives</h2>
 <p>These directives should appear after a node definition and are of the form <tt>&quot;plugin.field &lt;value&gt;&quot;</tt>. Using these directives you can override values originally set by plugins on the nodes, such as warning and critical levels or graph names.</p>
 <dl>
@@ -106,7 +106,7 @@ description: "munin.conf – Munin configuration file"
 <dt><code>critical</code> &lt;value&gt;</dt>
 <dd>The value at which munin-limits will mark the service as being in a critical state. Value can be a single number to specify a limit that must be passed or they can be a comma separated pair of numbers defining a valid range of values Affects: munin-limits.</dd>
 <dt>FIXME: This section is incomplete.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Examples</h2>
 <p>On all the examples below, all the &#8216;top-level&#8217; parameters (dbdir, logdir, htmldir, tmpldir) are not present. They are only skipped for brevity &#8211; they are needed.</p>
 <h2>Example 1</h2>

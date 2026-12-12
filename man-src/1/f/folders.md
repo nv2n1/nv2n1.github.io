@@ -18,8 +18,7 @@ description: "folder, folders – set/list current folder/message"
 <h2>DESCRIPTION</h2>
 <p> Since the <code>nmh</code> environment is the shell, it is easy to lose track of the current folder from day to day. When <code>folder</code> is given the <code>-print</code> switch (the default), <code>folder</code> will list the current folder, the number of messages in it, the range of the messages (low-high), and the current message within the folder, and will flag extra files if they exist. An example of this summary is: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 inbox + has &amp;nbsp;
 16 messages(&amp;nbsp; &amp;nbsp; 3 - 22);
@@ -32,8 +31,7 @@ cur = &amp;nbsp;
 <p> If the specified (or default) folder doesn&#8217;t exist, the default action is to query the user as to whether the folder should be created; when standard input is not a tty, the answer to the query is assumed to be &#8220;yes&#8221;. </p>
 <p> Specifying <code>-create</code> will cause <code>folder</code> to create new folders without any query. (This is the easy way to create an empty folder for use later.) Specifying <code>-nocreate</code> will cause <code>folder</code> to exit without creating a non-existant folder. Specifying <code>-all</code> will produce a summary line for each top-level folder in the user&#8217;s nmh directory, sorted alphabetically. (If <code>folder</code> is invoked by a name ending with &#8220;s&#8221; (e.g. <code>folders</code>), <code>-all</code> is assumed). Specifying <code>-recurse</code> with <code>-all</code> will also produce a line for all sub-folders. These folders are all preceded by the read-only folders, which occur as &#8220;<i>atr-cur-</i>&#8221; entries in the user&#8217;s <code>nmh</code> context. For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 FOLDER &amp;nbsp;
 &amp;nbsp;
@@ -97,18 +95,12 @@ cur = &amp;nbsp;
 <dt>msg</dt>
 <dd> &#8220;none&#8221;</dd>
 <dt>-nofast</dt>
-<dd>
-</dd><dt>-noheader</dt>
-<dd>
-</dd><dt>-nototal</dt>
-<dd>
-</dd><dt>-nopack</dt>
-<dd>
-</dd><dt>-norecurse</dt>
-<dd>
-</dd><dt>-noverbose</dt>
-<dd>
-</dd><dt>-print</dt>
+<dt>-noheader</dt>
+<dt>-nototal</dt>
+<dt>-nopack</dt>
+<dt>-norecurse</dt>
+<dt>-noverbose</dt>
+<dt>-print</dt>
 <dd> is the default if no <code>-list</code>, <code>-push</code>, or <code>-pop</code> is specified.</dd>
 <dt>-list</dt>
 <dd> is the default if <code>-push</code>, or <code>-pop</code> is specified.</dd></dl>

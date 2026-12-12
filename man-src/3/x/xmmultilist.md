@@ -525,8 +525,7 @@ description: "XmMultiList — The Multi-column List widget"
 <dt><code>XmNheight</code></dt>
 <dd>This is the overall height value assigned to the MultiList widget. Modifying this resource will affect scrollbar size and location.</dd>
 <dt><code>XmNnumColumns</code></dt>
-<dd>
-</dd><dt><code>XmNnumRows</code></dt>
+<dt><code>XmNnumRows</code></dt>
 <dd>These resources specify the number of columns and rows the widget expects to display. These resources are used as the maximum indices for many of the other resources in this widget. Care should be taken when modifying these resources to ensure that the other values have also been modified.</dd>
 <dt><code>XmNselectedColumn</code></dt>
 <dd>This is the index of the currently selected column. This also the column by which the list is being sorted.</dd>
@@ -545,12 +544,12 @@ description: "XmMultiList — The Multi-column List widget"
 <h3>Specifying Children Resources</h3>
 <p>The MultiList widget is composed of many simple widgets. In order to achieve full functionality of the Toolkit, it is sometimes desirable to set attribute values directly on those widgets. The widget ids of the sub-widgets can be obtained by using the XtNameToWidget() function provided by the Xt Intrinsics. </p>
 <p> XmMultiList &lt;named by application&gt; </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmLabel title</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmScrollbar vertBar</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmScrollBar horizBar</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmFrame frame</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmPushButton find</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmText findText</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmLabel title</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmScrollbar vertBar</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmScrollBar horizBar</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmFrame frame</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmPushButton find</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmText findText</p>
 <h3>Using the Resource Database</h3>
 <p>The MultiList widget is actually a collection of pieces. It provides the geometry layout for the collection as well as tying together the pieces to form a consistent package. Many of the resources that are documented as being part of the MultiList widget are really part of the internal list sub-component. The MultiList widget will pass these values through to the proper child when they are set at time of creation or with XtSetValues or XtGetValues. However, when setting a resource via the resource database you must use either the name of the child or the general specification (*) rather than the specific one (.). </p>
 <h3>The XmMultiListRowInfo Structure</h3>
@@ -572,12 +571,12 @@ description: "XmMultiList — The Multi-column List widget"
  short pix_depth; /* of the pixmap. */
  Boolean old_sel_state;
 } XmMultiListRowInfo;</pre>
-<p><i>values</i><tt>&nbsp;<wbr></tt>This is an array of strings of length numColumns which<br/>
- represents the strings displayed in each column of this row. The data is allocated and maintained by the client. If firstColumnPixmaps is True, then value[0] is never referenced. <i>pixmap</i><tt>&nbsp;<wbr>&nbsp;<wbr></tt>This is the pixmap displayed to the left of this row. If<br/>
- firstColumnPixmaps is True then this value is never referenced and mayn remain unset. If no pixmap is desired for this row, even though firstColumnPixmaps is True, set the value of pixmap to None. Color pixmaps may be used. <i>sort_id</i><tt>&nbsp;<wbr></tt>This is provided for the convenience of the client and is expected<br/>
- to be used as a sort index for this row. One value should be specified for each column of the row. See &quot;sortFunctions&quot; below for details. <i>data</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>This is provided for the convenience of the client and may be<br/>
+<p><i>values</i><tt>&nbsp;</tt>This is an array of strings of length numColumns which<br/>
+ represents the strings displayed in each column of this row. The data is allocated and maintained by the client. If firstColumnPixmaps is True, then value[0] is never referenced. <i>pixmap</i><tt>&nbsp;&nbsp;</tt>This is the pixmap displayed to the left of this row. If<br/>
+ firstColumnPixmaps is True then this value is never referenced and mayn remain unset. If no pixmap is desired for this row, even though firstColumnPixmaps is True, set the value of pixmap to None. Color pixmaps may be used. <i>sort_id</i><tt>&nbsp;</tt>This is provided for the convenience of the client and is expected<br/>
+ to be used as a sort index for this row. One value should be specified for each column of the row. See &quot;sortFunctions&quot; below for details. <i>data</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>This is provided for the convenience of the client and may be<br/>
  used for any purpose. It is intended to be used as an identifier for the object pointed to by this row </p>
-<p> <i>selected</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>This value is True if this row is selected; may be set by the<br/>
+<p> <i>selected</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>This value is True if this row is selected; may be set by the<br/>
  application. </p>
 <p> Neither <i>sort_id</i> nor <i>data</i> are used by the MultiList widget; they exist solely for the convenience of the programmer. </p>
 <table BORDER>
@@ -1691,8 +1690,7 @@ description: "XmMultiList — The Multi-column List widget"
 </table>
 <p> The following actions are supported by the MultiList:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>ButtonDown(type)</code></dt>
 <dd>Processes a button press action that may begin with either a select or a double click. The type argument can be either Toggle or Extend. These values determine which mode of an extended select will be initiated on this button event. Consult the OSF/Motif Style Guide for details.</dd>
 <dt><code>Motion()</code></dt>

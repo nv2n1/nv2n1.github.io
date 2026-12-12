@@ -10,53 +10,53 @@ description: "kbuildsycoca4 – Rebuilds the system configuration cache."
 <p>kbuildsycoca4 &#8211; Rebuilds the system configuration cache.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>kbuildsycoca4</code> [[&#8211;nosignal] | [&#8211;noincremental] | [&#8211;checkstamps] | [&#8211;nocheckfiles] | [&#8211;global] | [&#8211;menutest] | [&#8211;track&nbsp;<wbr><i>menu-id</i>] | [&#8211;help] | [&#8211;help-qt] | [&#8211;help-kde] | [&#8211;help-all] | [&#8211;author] | [-v, &#8211;version] | [&#8211;license]]</dt></dl>
+<dt> <code>kbuildsycoca4</code> [[&#8211;nosignal] | [&#8211;noincremental] | [&#8211;checkstamps] | [&#8211;nocheckfiles] | [&#8211;global] | [&#8211;menutest] | [&#8211;track&nbsp;<i>menu-id</i>] | [&#8211;help] | [&#8211;help-qt] | [&#8211;help-kde] | [&#8211;help-all] | [&#8211;author] | [-v, &#8211;version] | [&#8211;license]]</dt></dl>
 <h2>Description</h2>
 <p><code>kbuildsycoca4</code>, as part of the</p>
 <dd>KDE command line tools ensures the proper operation of KDE by reading in all the .desktop, .xml, and .protocol files to construct a binary database. </dd>
 <p> KDE itself accesses this database during operation to provide configuration information a program needs to run. </p>
 <p> This tool is part of ksycoca4, which stands for KDE System Configuration Cache</p>
 <h2>Options</h2>
-<p><code>&#8211;nosignal</code></p>
+<p><code>--nosignal</code></p>
 <dl>
 <dd>Do not signal applications to update</dd></dl>
-<p> <code>&#8211;noincremental</code></p>
+<p> <code>--noincremental</code></p>
 <dl>
 <dd>Disable incremental update, re-read everything</dd></dl>
-<p> <code>&#8211;checkstamps</code></p>
+<p> <code>--checkstamps</code></p>
 <dl>
 <dd>Check file timestamps</dd></dl>
-<p> <code>&#8211;nocheckfiles</code></p>
+<p> <code>--nocheckfiles</code></p>
 <dl>
 <dd>Disable checking files (dangerous)</dd></dl>
-<p> <code>&#8211;global</code></p>
+<p> <code>--global</code></p>
 <dl>
 <dd>Create global database</dd></dl>
-<p> <code>&#8211;menutest</code></p>
+<p> <code>--menutest</code></p>
 <dl>
 <dd>Perform menu generation test run only</dd></dl>
-<p> <code>&#8211;track </code><i>menu-id</i></p>
+<p> <code>--track </code><i>menu-id</i></p>
 <dl>
 <dd>Track menu id for debug purposes</dd></dl>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
 <dd>Show help about options</dd></dl>
-<p> <code>&#8211;help-qt</code></p>
+<p> <code>--help-qt</code></p>
 <dl>
 <dd>Show Qt specific options</dd></dl>
-<p> <code>&#8211;help-kde</code></p>
+<p> <code>--help-kde</code></p>
 <dl>
 <dd>Show KDE specific options</dd></dl>
-<p> <code>&#8211;help-all</code></p>
+<p> <code>--help-all</code></p>
 <dl>
 <dd>Show all options</dd></dl>
-<p> <code>&#8211;author</code></p>
+<p> <code>--author</code></p>
 <dl>
 <dd>Show author information</dd></dl>
-<p> <code>-v , &#8211;version</code></p>
+<p> <code>-v , --version</code></p>
 <dl>
 <dd>Show version information</dd></dl>
-<p> <code>&#8211;license</code></p>
+<p> <code>--license</code></p>
 <dl>
 <dd>Show license information</dd></dl>
 <h2>Usage</h2>

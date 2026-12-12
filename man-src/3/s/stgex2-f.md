@@ -28,7 +28,7 @@ description: "stgex2.f –"
  updated.
  Q(in) * A(in) * Z(in)**T = Q(out) * A(out) * Z(out)**T
  Q(in) * B(in) * Z(in)**T = Q(out) * B(out) * Z(out)**T</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>WANTQ</i> </dd>
@@ -98,7 +98,7 @@ description: "stgex2.f –"
  The problem of swapping is too ill-conditioned.
  &lt;0: If INFO = -16: LWORK is too small. Appropriate value
  for LWORK is returned in WORK(1).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -127,7 +127,7 @@ description: "stgex2.f –"
  Report UMINF - 94.04, Department of Computing Science, Umea
  University, S-901 87 Umea, Sweden, 1994. Also as LAPACK Working
  Note 87. To appear in Numerical Algorithms, 1996.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 221 of file stgex2.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

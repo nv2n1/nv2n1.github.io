@@ -38,24 +38,15 @@ description: "wvdial.conf – wvdial configuration file"
 <dt><i>Phone</i></dt>
 <dd>The phone number you want <code>wvdial</code> to dial. You can add up to 9 other phone numbers that <code>wvdial</code> will dial in order, by adding:</dd>
 <dt><i>Phone1</i></dt>
-<dd>
-</dd><dt><i>Phone2</i></dt>
-<dd>
-</dd><dt><i>Phone3</i></dt>
-<dd>
-</dd><dt><i>Phone4</i></dt>
-<dd>
-</dd><dt><i>Phone5</i></dt>
-<dd>
-</dd><dt><i>Phone6</i></dt>
-<dd>
-</dd><dt><i>Phone7</i></dt>
-<dd>
-</dd><dt><i>Phone8</i></dt>
-<dd>
-</dd><dt><i>Phone9</i></dt>
-<dd>
-</dd><dt><i>Dial Prefix</i></dt>
+<dt><i>Phone2</i></dt>
+<dt><i>Phone3</i></dt>
+<dt><i>Phone4</i></dt>
+<dt><i>Phone5</i></dt>
+<dt><i>Phone6</i></dt>
+<dt><i>Phone7</i></dt>
+<dt><i>Phone8</i></dt>
+<dt><i>Phone9</i></dt>
+<dt><i>Dial Prefix</i></dt>
 <dd><code>wvdial</code> will insert this string after the dial command and before the phone number. For example, to disable call waiting (in North America, anyway) set this to &quot;*70,&quot;.</dd>
 <dt><i>Dial Command</i></dt>
 <dd><code>wvdial</code> will use this string to tell the modem to dial. The default is &quot;ATDT&quot;.</dd>

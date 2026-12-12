@@ -4,6 +4,7 @@ name: "ncl_dpsetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dpsetr/"
+description: "DPSETR - Sets the value of an internal parameter of type REAL or INTEGER."
 ---
 
 DPSETR - Sets the value of an internal parameter of type REAL or INTEGER. 

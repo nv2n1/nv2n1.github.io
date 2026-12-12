@@ -11,14 +11,14 @@ description: "pbs_alterjob – alter pbs batch job"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre><code>int pbs_alterjob(int connect, char&nbsp;<wbr>*job_id, struct attrl&nbsp;<wbr>*attrib,
-char&nbsp;<wbr>*extend)
-int pbs_alterjob_async(int connect, char&nbsp;<wbr>*job_id, struct attrl&nbsp;<wbr>*attrib,
-char&nbsp;<wbr>*extend)
+<pre><code>int pbs_alterjob(int connect, char&nbsp;*job_id, struct attrl&nbsp;*attrib,
+char&nbsp;*extend)
+int pbs_alterjob_async(int connect, char&nbsp;*job_id, struct attrl&nbsp;*attrib,
+char&nbsp;*extend)
 </code></pre>
 <h2>Description</h2>
 <p>Issue a batch request to alter a batch job. A <i>Modify Job</i> batch request is generated and sent to the server over the connection specified by <i> which is the return value of </i><code>pbs_connect</code>(). When the asynchronous <code>pbs_alterjob_async</code>() call is used, the server will validate the request and reply before modifying the job. This version of the call can be used to reduce latency in scheduling, especially when the scheduler must modify a large number of jobs. The argument, <i> identifies which job is to be altered, it is specified in the form:<br/>
- </i><code> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>sequence_number.server </code> The parameter, <i> is a pointer to an attrl</i> structure which is defined in pbs_ifl.h as: </p>
+ </i><code> &nbsp;&nbsp;&nbsp;&nbsp;sequence_number.server </code> The parameter, <i> is a pointer to an attrl</i> structure which is defined in pbs_ifl.h as: </p>
 <pre><code>struct attrl {
     char *name;
     char *resource;
@@ -26,8 +26,7 @@ char&nbsp;<wbr>*extend)
 };</code></pre>
 <p> The <i> list is terminated by the first entry where </i><code> is a null pointer. The member points to a string which is the name of the attribute. The member points to a string which is the value of the attribute. The attribute names are defined in pbs_ifl.h: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>#define ATTR_a Execution_Time</dt>
 <dd>Alter the job&#8217;s execution time.</dd>
 <dt>#define ATTR_A Account_Name</dt>

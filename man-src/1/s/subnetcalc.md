@@ -31,37 +31,22 @@ description: "subnetcalc – IPv4/IPv6 Subnet Calculator"
 <h2>EXAMPLES</h2>
 <dl>
 <dt><code>subnetcalc 132.252.250.0 255.255.255.0</code></dt>
-<dd>
-</dd><dt><code>subnetcalc 132.252.250.0/255.255.255.0 -nocolor</code></dt>
-<dd>
-</dd><dt><code>subnetcalc 132.252.250.0 24</code></dt>
-<dd>
-</dd><dt><code>subnetcalc 132.252.250.0/24 -nocolour</code></dt>
-<dd>
-</dd><dt><code>subnetcalc fec0:2345:6789:1111:221:6aff:fe0b:2674 56</code></dt>
-<dd>
-</dd><dt><code>subnetcalc 2a00:1450:8007::69 64</code></dt>
-<dd>
-</dd><dt><code>subnetcalc ff08::1:2:3</code></dt>
-<dd>
-</dd><dt><code>subnetcalc 131.220.6.5/24</code></dt>
-<dd>
-</dd><dt><code>subnetcalc 132.252.181.87 -n</code></dt>
-<dd>
-</dd><dt><code>subnetcalc <a rel="nofollow" href="http://www.iem.uni-due.de">www.iem.uni-due.de</a> 24</code></dt>
-<dd>
-</dd><dt><code>subnetcalc <a rel="nofollow" href="http://www.six.heise.de">www.six.heise.de</a></code></dt>
-<dd>
-</dd><dt><code>subnetcalc fd00:: 64 -uniquelocal</code></dt>
-<dd>
-</dd><dt><code>subnetcalc fd00::9876:256:7bff:fe1b:3255 56 -uniquelocalhq</code></dt>
-<dd>
-</dd><dt><code>subnetcalc düsseldorf.de 28</code></dt>
-<dd>
-</dd><dt><code>subnetcalc <a rel="nofollow" href="http://www.k">www.k</a>öln.de</code></dt>
-<dd>
-</dd><dt><code>subnetcalc räksmörgås.josefsson.org 24</code></dt>
-<dd></dd></dl>
+<dt><code>subnetcalc 132.252.250.0/255.255.255.0 -nocolor</code></dt>
+<dt><code>subnetcalc 132.252.250.0 24</code></dt>
+<dt><code>subnetcalc 132.252.250.0/24 -nocolour</code></dt>
+<dt><code>subnetcalc fec0:2345:6789:1111:221:6aff:fe0b:2674 56</code></dt>
+<dt><code>subnetcalc 2a00:1450:8007::69 64</code></dt>
+<dt><code>subnetcalc ff08::1:2:3</code></dt>
+<dt><code>subnetcalc 131.220.6.5/24</code></dt>
+<dt><code>subnetcalc 132.252.181.87 -n</code></dt>
+<dt><code>subnetcalc <a rel="nofollow" href="http://www.iem.uni-due.de">www.iem.uni-due.de</a> 24</code></dt>
+<dt><code>subnetcalc <a rel="nofollow" href="http://www.six.heise.de">www.six.heise.de</a></code></dt>
+<dt><code>subnetcalc fd00:: 64 -uniquelocal</code></dt>
+<dt><code>subnetcalc fd00::9876:256:7bff:fe1b:3255 56 -uniquelocalhq</code></dt>
+<dt><code>subnetcalc düsseldorf.de 28</code></dt>
+<dt><code>subnetcalc <a rel="nofollow" href="http://www.k">www.k</a>öln.de</code></dt>
+<dt><code>subnetcalc räksmörgås.josefsson.org 24</code></dt>
+</dl>
 <h2>AUTHORS</h2>
 <p> Thomas Dreibholz<br/>
  <a rel="nofollow" href="http://www.iem.uni-due.de/~dreibh/subnetcalc">http://www.iem.uni-due.de/~dreibh/subnetcalc</a><br/>

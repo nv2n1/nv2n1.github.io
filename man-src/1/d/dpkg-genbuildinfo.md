@@ -16,7 +16,7 @@ description: "dpkg-genbuildinfo – generate Debian .buildinfo files"
 <p> This command was introduced in dpkg 1.18.11.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;build=</code><i>type</i></dt>
+<dt><code>--build=</code><i>type</i></dt>
 <dd> Specifies the build <i>type</i> from a comma-separated list of components. </dd>
 <p> The allowed values are:</p>
 <dl>
@@ -46,25 +46,25 @@ description: "dpkg-genbuildinfo – generate Debian .buildinfo files"
 <dd> Print the buildinfo file to standard output (or <i>filename</i> if specified) rather than to <i>dir</i><code>/</code><i>source-name</i><code>_</code><i>binary-version</i><code>_</code><i>arch</i><code>.buildinfo</code> (where <i>dir</i> is <code>..</code> by default or <i>upload-files-dir</i> if <code>-u</code> was used).</dd>
 <dt><code>-u</code><i>upload-files-dir</i></dt>
 <dd> Look for the files to be uploaded in <i>upload-files-dir</i> rather than <code>..</code> (<code>dpkg-genbuildinfo</code> needs to find these files so that it can include their sizes and checksums in the <code>.buildinfo</code> file).</dd>
-<dt><code>&#8211;always-include-kernel</code></dt>
+<dt><code>--always-include-kernel</code></dt>
 <dd> By default, the <code>Build-Kernel-Version</code> field will not be written out. </dd>
 <p> Specify this option (since dpkg 1.19.0) to always write a <code>Build-Kernel-Version</code> field when generating the <code>.buildinfo</code>.</p>
-<dt><code>&#8211;always-include-path</code></dt>
+<dt><code>--always-include-path</code></dt>
 <dd> By default, the <code>Build-Path</code> field will only be written if the current directory starts with an allowed pattern. </dd>
 <p> On Debian and derivatives the pattern matches on <code>/build/</code> at the start of the pathname. </p>
 <p> Specify this option to always write a <code>Build-Path</code> field when generating the <code>.buildinfo</code>.</p>
-<dt><code>&#8211;admindir=</code><i>dir</i></dt>
+<dt><code>--admindir=</code><i>dir</i></dt>
 <dd> Change the location of the <code>dpkg</code> database. The default location is <i>/var/lib/dpkg</i>.</dd>
 <dt><code>-q</code></dt>
 <dd> <code>dpkg-genbuildinfo</code> might produce informative messages on standard error. <code>-q</code> suppresses these messages.</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Show the usage message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version and exit.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>DEB_BUILD_OPTIONS</code></dt>
-<dd> This variable can be used to enable or disable various features that affect the information included in the .buildinfo file, via the <code>buildinfo</code> option (since dpkg 1.18.19). This option contains a comma-separated list of features, prefixed with the &#8216;<code>+</code>&#8216; or &#8216;<code>&#8211;</code>&#8216; modifiers, to denote whether to enable or disable them. The special feature &#8220;<code>all</code>&#8221; can be used to enable or disable all other features. The feature &#8220;<code>path</code>&#8221; controls whether to unconditionally include the <code>Build-Path</code> field.</dd>
+<dd> This variable can be used to enable or disable various features that affect the information included in the .buildinfo file, via the <code>buildinfo</code> option (since dpkg 1.18.19). This option contains a comma-separated list of features, prefixed with the &#8216;<code>+</code>&#8216; or &#8216;<code>--</code>&#8216; modifiers, to denote whether to enable or disable them. The special feature &#8220;<code>all</code>&#8221; can be used to enable or disable all other features. The feature &#8220;<code>path</code>&#8221; controls whether to unconditionally include the <code>Build-Path</code> field.</dd>
 <dt><code>DPKG_COLORS</code></dt>
 <dd> Sets the color mode (since dpkg 1.18.5). The currently accepted values are: <code>auto</code> (default), <code>always</code> and <code>never</code>.</dd>
 <dt><code>DPKG_NLS</code></dt>

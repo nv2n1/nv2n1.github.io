@@ -4,6 +4,7 @@ name: "eventfd_fget"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-eventfd_fget/"
+description: "eventfd_fget - Acquire a reference of an eventfd file descriptor."
 ---
 
 eventfd_fget - Acquire a reference of an eventfd file descriptor.

@@ -37,8 +37,7 @@ description: "ppmtoacad – convert portable pixmap to AutoCAD database or slide
 <p> AutoCAD Reference Manual: <i>Slide File Format</i> and <i>Binary Drawing Interchange (DXB) Files</i>, <code><a href="/docs/linux/man/5-ppm/">ppm</a></code>(5)</p>
 <h2>AUTHOR</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 John Walker
 Autodesk SA

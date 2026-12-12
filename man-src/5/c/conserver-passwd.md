@@ -18,7 +18,7 @@ description: "conserver.passwd – user access information for conserver(8)"
 <dt><i>username</i></dt>
 <dd>the login name of the authorized user, or the string &#8220;<code>*any*</code>&#8221; to match any user. This is compared against the name sent by the <code>console</code> client, based either on the user&#8217;s identity or on the <code>-l option.</code> Since <code>conserver</code> only uses the first <i>username</i> match, a &#8220;<code>*any*</code>&#8221; entry will apply to any user without an entry earlier in the file.</dd>
 <dt><i>password</i></dt>
-<dd>the encrypted password, or the string &#8220;<code>*passwd*</code>&#8221; to indicate that <code>conserver</code> should look up the user&#8217;s password in the system <code>passwd</code> (or <code>shadow</code>) database. If PAM support has been enabled (<code>&#8211;with-pam</code>), PAM lookups will be done instead of <code>passwd</code> (or <code>shadow</code>) lookups (you may need to edit /etc/pam.conf or create /etc/pam.d/conserver). If this field is empty, password checking is bypassed for this user.</dd></dl>
+<dd>the encrypted password, or the string &#8220;<code>*passwd*</code>&#8221; to indicate that <code>conserver</code> should look up the user&#8217;s password in the system <code>passwd</code> (or <code>shadow</code>) database. If PAM support has been enabled (<code>--with-pam</code>), PAM lookups will be done instead of <code>passwd</code> (or <code>shadow</code>) lookups (you may need to edit /etc/pam.conf or create /etc/pam.d/conserver). If this field is empty, password checking is bypassed for this user.</dd></dl>
 <h2>Example</h2>
 <dl>
 <dt><code>mary:r71mXjfALB5Ak</code></dt>

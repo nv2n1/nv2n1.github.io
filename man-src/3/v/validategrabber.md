@@ -4,6 +4,7 @@ name: "validategrabber"
 section: "3"
 letter: "v"
 url: "/docs/linux/man/3-validategrabber/"
+description: "XMLTV::ValidateGrabber - Validates an XMLTV grabber"
 ---
 
 XMLTV::ValidateGrabber - Validates an XMLTV grabber 
@@ -19,7 +20,7 @@ XMLTV::ValidateGrabber - Validates an XMLTV grabber
 </dt><dd>Run the validation for a grabber. 
  <pre> ValidateGrabber( &quot;tv_grab_new&quot;, &quot;./tv_grab_new&quot;, &quot;./tv_grab_new.conf&quot;, 
  &quot;/tmp/new_&quot;, &quot;./blib/share&quot;, 0 )</pre>ValidateGrabber takes the following parameters:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>a short name for the grabber. This is only used when printing error messages.
 </dd><dt>&bull;
 </dt><dd>the command to run the grabber.

@@ -4,6 +4,7 @@ name: "netif_dormant_off"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netif_dormant_off/"
+description: "netif_dormant_off - set device as not dormant."
 ---
 
 netif_dormant_off - set device as not dormant.
@@ -15,7 +16,7 @@ netif_dormant_off - set device as not dormant.
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
 
 <h2>Description</h2>
 

@@ -4,6 +4,7 @@ name: "eth_hw_addr_random"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-eth_hw_addr_random/"
+description: "eth_hw_addr_random - Generate software assigned random Ethernet and set device flag"
 ---
 
 eth_hw_addr_random - Generate software assigned random Ethernet and set device flag
@@ -15,7 +16,7 @@ eth_hw_addr_random - Generate software assigned random Ethernet and set device f
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>pointer to net_device structure</dd></dl>
+<dl><dd>pointer to net_device structure</dd></dl>
 
 <h2>Description</h2>
 

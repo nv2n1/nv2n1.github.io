@@ -4,6 +4,7 @@ name: "sql"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sql/"
+description: "sql(1) Linux manual page"
 ---
 
 <h2>SQL support in GRASS GIS</h2>
@@ -15,43 +16,37 @@ url: "/docs/linux/man/1-sql/"
  The list of available drivers can vary in various binary distributions of GRASS. 
 
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| dbf<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| DBF files. Data are stored in DBF files.
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| dbf<tt>&nbsp;&nbsp;&nbsp;</tt>| DBF files. Data are stored in DBF files.
  | <a rel="nofollow" HREF="http://shapelib.maptools.org/dbf_api.html">http://shapelib.maptools.org/dbf_api.html</a> 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| sqlite<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| SQLite embedded database.
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| sqlite<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| SQLite embedded database.
  | <a rel="nofollow" HREF="http://sqlite.org/">http://sqlite.org/</a> 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| pg<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| PostgreSQL RDBMS.
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| pg<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>| PostgreSQL RDBMS.
  | <a rel="nofollow" HREF="http://postgresql.org/">http://postgresql.org/</a> 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| mysql<tt>&nbsp;<wbr></tt>| MySQL RDBMS.
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| mysql<tt>&nbsp;</tt>| MySQL RDBMS.
  | <a rel="nofollow" HREF="http://mysql.org/">http://mysql.org/</a> 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| mesql<tt>&nbsp;<wbr></tt>| MySQL embedded database.
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| mesql<tt>&nbsp;</tt>| MySQL embedded database.
  | <a rel="nofollow" HREF="http://mysql.org/">http://mysql.org/</a> 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>| odbc<tt>&nbsp;<wbr>&nbsp;<wbr></tt>| UnixODBC. (PostgreSQL, Oracle, etc.)
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| odbc<tt>&nbsp;&nbsp;</tt>| UnixODBC. (PostgreSQL, Oracle, etc.)
  | <a rel="nofollow" HREF="http://www.unixodbc.org/">http://www.unixodbc.org/</a>
 
 <h2>NOTES</h2>
 
 <dl>
 <dl>
-<dt>
-</dt><dd> 
-&nbsp;<wbr>SQL does not support&nbsp;<wbr>'.'&nbsp;<wbr>(dots)&nbsp;<wbr>in table names.
-</dd><dt>
-</dt><dd> 
-&nbsp;<wbr>Supported table name characters are only: 
+<dd> 
+&nbsp;SQL does not support&nbsp;'.'&nbsp;(dots)&nbsp;in table names.
+</dd><dd> 
+&nbsp;Supported table name characters are only: 
  [A-Za-z][A-Za-z0-9_]*
-</dd><dt>
-</dt><dd> 
-&nbsp;<wbr>A table name must start with a character, not a number.
-</dd><dt>
-</dt><dd> 
-&nbsp;<wbr>Text-string matching requires the text part to be&nbsp;<wbr>'single quoted'. When run from the command line multiple queries should be contained in &quot;double quotes&quot;. e.g. 
+</dd><dd> 
+&nbsp;A table name must start with a character, not a number.
+</dd><dd> 
+&nbsp;Text-string matching requires the text part to be&nbsp;'single quoted'. When run from the command line multiple queries should be contained in &quot;double quotes&quot;. e.g. 
  d.vect map where=&quot;individual='juvenile' and area='beach'&quot; 
-</dd><dt>
-</dt><dd> 
-&nbsp;<wbr>An error message such as&nbsp;<wbr>&quot;dbmi: Protocol error&quot;&nbsp;<wbr>either indicates an invalid column name or an unsupported column type (then the GRASS SQL parser needs to be extended).
-</dd><dt>
-</dt><dd> 
-&nbsp;<wbr>DBF column names are limited to 10 characters&nbsp;<wbr>(DBF API definition)</dd></dl>
+</dd><dd> 
+&nbsp;An error message such as&nbsp;&quot;dbmi: Protocol error&quot;&nbsp;either indicates an invalid column name or an unsupported column type (then the GRASS SQL parser needs to be extended).
+</dd><dd> 
+&nbsp;DBF column names are limited to 10 characters&nbsp;(DBF API definition)</dd></dl>
 </dl>
 
 <h2>EXAMPLES</h2>
@@ -59,7 +54,7 @@ url: "/docs/linux/man/1-sql/"
  Display all vector points except for LAMAR valley and <i>extensive trapping</i> (brackets are superfluous in this example): 
  d.vect trapping_sites_points fcol=black icon=basic/diamond col=white size=13 rs 
  
-&nbsp;<wbr>where=&quot;valley&nbsp;<wbr>&lt;&gt;&nbsp;<wbr>'LAMAR'&nbsp;<wbr>OR&nbsp;<wbr>(valley&nbsp;<wbr>=&nbsp;<wbr>'LAMAR'&nbsp;<wbr>AND description&nbsp;<wbr>=&nbsp;<wbr>'extensive trapping')&quot; 
+&nbsp;where=&quot;valley&nbsp;&lt;&gt;&nbsp;'LAMAR'&nbsp;OR&nbsp;(valley&nbsp;=&nbsp;'LAMAR'&nbsp;AND description&nbsp;=&nbsp;'extensive trapping')&quot; 
  
 
  Select all attributes from table where str1 column values are not 'No Name': 

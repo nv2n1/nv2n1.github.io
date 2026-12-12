@@ -13,8 +13,7 @@ description: "usb_gadget_unregister_driver – unregister a gadget driver"
 <h2>Arguments</h2>
 <p><i>driver</i></p>
 <dl>
-<dd>
-</dd><dd>the driver being unregistered</dd></dl>
+<dd>the driver being unregistered</dd></dl>
 <h2>Context</h2>
 <p>can sleep</p>
 <h2>Description</h2>

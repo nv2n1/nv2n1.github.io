@@ -37,16 +37,16 @@ description: "ovdb_init – Prepare ovdb database for use"
 <p>There are two situations in which the database will need to be upgraded:</p>
 <dl>
 <dt>&bull;</dt>
-<dd>You upgrade the Berkeley&nbsp;<wbr>DB library to a newer version, for example from 2.7.7 to 3.1.17. In this case, the Berkeley&nbsp;<wbr>DB db-&gt;<i>upgrade()</i> method is used.</dd>
+<dd>You upgrade the Berkeley&nbsp;DB library to a newer version, for example from 2.7.7 to 3.1.17. In this case, the Berkeley&nbsp;DB db-&gt;<i>upgrade()</i> method is used.</dd>
 <dt>&bull;</dt>
 <dd>You upgrade ovdb to a newer major version; i.e., ovdb-1.0 to ovdb-2.0.</dd></dl>
 <p> In both of these cases, the database is upgraded in-place; and the upgrade can not be undone. Do not interrupt the upgrade process once it has started, because there is a risk of irrepairable corruption. The upgrade may take several minutes to complete. If an upgrade does get interrupted, try running the upgrade again. </p>
-<p> Here&#8217;s an example procedure to upgrade a database created with Berkeley&nbsp;<wbr>DB&nbsp;<wbr>2.7.7 to use Berkeley&nbsp;<wbr>DB&nbsp;<wbr>3.1.17:</p>
+<p> Here&#8217;s an example procedure to upgrade a database created with Berkeley&nbsp;DB&nbsp;2.7.7 to use Berkeley&nbsp;DB&nbsp;3.1.17:</p>
 <dl>
 <dt>1.</dt>
-<dd>Build and install the Berkeley&nbsp;<wbr>DB&nbsp;<wbr>3.1.17;</dd>
+<dd>Build and install the Berkeley&nbsp;DB&nbsp;3.1.17;</dd>
 <dt>2.</dt>
-<dd>Run configure in the INN source tree and make sure it picks up the right Berkeley&nbsp;<wbr>DB directory (e.g., <i>/usr/local/BerkeleyDB.3.1</i>);</dd>
+<dd>Run configure in the INN source tree and make sure it picks up the right Berkeley&nbsp;DB directory (e.g., <i>/usr/local/BerkeleyDB.3.1</i>);</dd>
 <dt>3.</dt>
 <dd>Do a <tt>&quot;make&quot;</tt>;</dd>
 <dt>4.</dt>

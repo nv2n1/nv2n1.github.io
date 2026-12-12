@@ -13,8 +13,7 @@ description: "sas_port_free – free a SAS PORT"
 <h2>Arguments</h2>
 <p><i>port</i></p>
 <dl>
-<dd>
-</dd><dd>SAS PORT to free</dd></dl>
+<dd>SAS PORT to free</dd></dl>
 <h2>Description</h2>
 <p>Frees the specified SAS PORT.</p>
 <h2>Note</h2>

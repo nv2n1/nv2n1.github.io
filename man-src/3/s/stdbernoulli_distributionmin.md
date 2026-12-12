@@ -4,6 +4,7 @@ name: "stdbernoulli_distributionmin"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbernoulli_distributionmin/"
+description: "std::bernoulli_distribution::min - std::bernoulli_distribution::min"
 ---
 
 std::bernoulli_distribution::min - std::bernoulli_distribution::min
@@ -27,5 +28,5 @@ Constant.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the maximum potentially generated value 
+&nbsp;&nbsp;&nbsp;&nbsp;returns the maximum potentially generated value 
 max <i>(public member function)</i> 

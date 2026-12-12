@@ -4,6 +4,7 @@ name: "ncl_gqcr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqcr/"
+description: "GQCR (Inquire color representation) - retrieves the color value associated with a color index on a particular workstation."
 ---
 
 GQCR (Inquire color representation) - retrieves the color value associated with a color index on a particular workstation.
@@ -17,7 +18,7 @@ GQCR (Inquire color representation) - retrieves the color value associated with 
 </dt><dd>(Integer, Input) - A color index.
 </dd><dt>TYPE
 </dt><dd>(Integer, Input) - Specifies whether the returned color values are the ones that were specified by a call to GSCR or whether they are the color values that are actually being used on the specified workstation (frequently a workstation will not be able to represent a requested color value precisely).
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>0
+</dd><dl COMPACT><dl COMPACT><dt>0
 </dt><dd>Returns the color value set for index CI either by default or by a call to GSCR.
 </dd><dt>1
 </dt><dd>Returns the color value actually used by the workstation to represent the requested color.</dd></dl></dl><dt>ERRIND

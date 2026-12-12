@@ -13,8 +13,7 @@ description: "crypto_ahash_reqtfm – obtain cipher handle from request"
 <h2>Arguments</h2>
 <p><i>req</i></p>
 <dl>
-<dd>
-</dd><dd>asynchronous request handle that contains the reference to the ahash cipher handle</dd></dl>
+<dd>asynchronous request handle that contains the reference to the ahash cipher handle</dd></dl>
 <h2>Description</h2>
 <p>Return the ahash cipher handle that is registered with the asynchronous request handle ahash_request.</p>
 <h2>Return</h2>

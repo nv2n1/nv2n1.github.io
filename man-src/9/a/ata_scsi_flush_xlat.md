@@ -13,8 +13,7 @@ description: "ata_scsi_flush_xlat – Translate SCSI SYNCHRONIZE CACHE command"
 <h2>Arguments</h2>
 <p><i>qc</i></p>
 <dl>
-<dd>
-</dd><dd>Storage for translated ATA taskfile</dd></dl>
+<dd>Storage for translated ATA taskfile</dd></dl>
 <h2>Description</h2>
 <p>Sets up an ATA taskfile to issue FLUSH CACHE or FLUSH CACHE EXT. </p>
 <p> LOCKING: spin_lock_irqsave(host lock)</p>

@@ -25,30 +25,27 @@ description: "GRAM Job States –"
 <dt><i>GLOBUS_GRAM_PROTOCOL_JOB_STATE_ACTIVE </i></dt>
 <dd> The job has received resources and the application is executing.</dd>
 <dt><i>GLOBUS_GRAM_PROTOCOL_JOB_STATE_FAILED </i></dt>
-<dd>
-</dd></dl>
+</dl>
 <pre>
  The job terminated before completion because an error, user-triggered
 </pre>
-<p>&nbsp;<wbr>cancel, or system-triggered cancel.&nbsp;<wbr></p>
+<p>&nbsp;cancel, or system-triggered cancel.&nbsp;</p>
 <dl>
 <dt><i>GLOBUS_GRAM_PROTOCOL_JOB_STATE_DONE </i></dt>
 <dd> The job completed successfully</dd>
 <dt><i>GLOBUS_GRAM_PROTOCOL_JOB_STATE_SUSPENDED </i></dt>
-<dd>
-</dd></dl>
+</dl>
 <pre>
  The job has been suspended. Resources which were allocated for
 </pre>
-<p>&nbsp;<wbr>this job may have been released due to some scheduler-specific reason.&nbsp;<wbr></p>
+<p>&nbsp;this job may have been released due to some scheduler-specific reason.&nbsp;</p>
 <dl>
 <dt><i>GLOBUS_GRAM_PROTOCOL_JOB_STATE_UNSUBMITTED </i></dt>
-<dd>
-</dd></dl>
+</dl>
 <pre>
  The job has not been submitted to the scheduler yet, pending the
 </pre>
-<p>&nbsp;<wbr>reception of the GLOBUS_GRAM_PROTOCOL_JOB_SIGNAL_COMMIT_REQUEST signal from a client.&nbsp;<wbr></p>
+<p>&nbsp;reception of the GLOBUS_GRAM_PROTOCOL_JOB_SIGNAL_COMMIT_REQUEST signal from a client.&nbsp;</p>
 <dl>
 <dt><i>GLOBUS_GRAM_PROTOCOL_JOB_STATE_STAGE_IN </i></dt>
 <dd> The job manager is staging in files to run the job.</dd>

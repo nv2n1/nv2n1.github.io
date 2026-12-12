@@ -15,7 +15,7 @@ description: "npm-repo – Open package repository page in the browser"
 npm repo &lt;pkgname&gt;
 </pre>
 <h2>DESCRIPTION</h2>
-<p> This command tries to guess at the likely location of a package&#8217;s repository URL, and then tries to open it using the <code>&#8211;browser</code> config param.</p>
+<p> This command tries to guess at the likely location of a package&#8217;s repository URL, and then tries to open it using the <code>--browser</code> config param.</p>
 <h2>CONFIGURATION</h2>
 <h3>browser</h3>
 <dl>

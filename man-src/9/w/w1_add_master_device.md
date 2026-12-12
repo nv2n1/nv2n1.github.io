@@ -13,8 +13,7 @@ description: "w1_add_master_device – registers a new master device"
 <h2>Arguments</h2>
 <p><i>master</i></p>
 <dl>
-<dd>
-</dd><dd>master bus device to register</dd></dl>
+<dd>master bus device to register</dd></dl>
 <h2>Author</h2>
 <p><code>David Fries</code> &lt;David [at] Fries.net&gt;</p>
 <dl>

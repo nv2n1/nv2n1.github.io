@@ -5,6 +5,7 @@ name: "sgbcon"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sgbcon/"
+description: "sgbcon(3) Linux manual page"
 ---
 
 sgbcon.f - 
@@ -36,8 +37,7 @@ sgbcon.f -
 
  <b>Purpose: </b>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <pre>
  SGBCON estimates the reciprocal of the condition number of a real
  general band matrix A, in either the 1-norm or the infinity-norm,
@@ -46,13 +46,12 @@ sgbcon.f -
  condition number is computed as
     RCOND = 1 / ( norm(A) * norm(inv(A)) ).
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>NORM</i> 
+<dd> <i>NORM</i> 
  <pre>
           NORM is CHARACTER*1
           Specifies whether the 1-norm condition number or the
@@ -124,13 +123,12 @@ IPIV is INTEGER array, dimension(N)
           = 0:  successful exit
           &lt; 0: if INFO = -i, the i-th argument had an illegal value
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Author:</b>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee 
+<dd> Univ. of Tennessee 
  Univ. of California Berkeley 
  Univ. of Colorado Denver 
  NAG Ltd.</dd></dl>
@@ -138,8 +136,7 @@ IPIV is INTEGER array, dimension(N)
 
  <b>Date:</b>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
  
 
  

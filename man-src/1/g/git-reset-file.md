@@ -21,16 +21,14 @@ description: "git-reset-file – Reset one file"
 <h2>EXAMPLES</h2>
 <p> Reset one file to HEAD</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git reset-file .htaccess
 </pre>
 </dd></dl>
 <p> or reset one file to certain commit</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git reset-file .htaccess dc82b19
 </pre>

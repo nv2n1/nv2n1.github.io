@@ -13,8 +13,7 @@ description: "z8530_sync_txdma_close – Close down a TX driven DMA channel"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Network device to detach</dd></dl>
+<dd>Network device to detach</dd></dl>
 <p> <i>c</i></p>
 <dl>
 <dd>Z8530 channel to move into discard mode</dd></dl>

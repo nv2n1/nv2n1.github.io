@@ -102,7 +102,7 @@ description: "pamlookup – map an image to a new image by using it as indices i
 </tr>
 </table>
 <p> If an index specifies a row or column that exceeds the dimensions of the lookup table image, <code>pamlookup</code> uses the value from the top left corner of the lookup image, or the value you specify with the <code>-missingcolor</code> option. </p>
-<p> The <i>indexfile</i> argument identifies the file containing the index PAM or PNM image. <code>&#8211;</code> means Standard Input. The mandatory <code>-lookupfile</code> option identifies the file containing the lookup table image. Again, <code>&#8211;</code> means Standard Input. It won&#8217;t work if both the index image file and lookup table file are Standard Input. The output image goes to Standard Output. </p>
+<p> The <i>indexfile</i> argument identifies the file containing the index PAM or PNM image. <code>--</code> means Standard Input. The mandatory <code>-lookupfile</code> option identifies the file containing the lookup table image. Again, <code>--</code> means Standard Input. It won&#8217;t work if both the index image file and lookup table file are Standard Input. The output image goes to Standard Output. </p>
 <p> You can use <code>ppmmake</code> and <code>pnmcat</code> to create a lookup table file. </p>
 <p> If you want to use two separate 1-plane images as indices (so that your output reflects the combination of both inputs), use <code>pamstack</code> to combine the two into one two-plane image (and use a 2-dimensional lookup table image). </p>
 <h2>OPTIONS</h2>
@@ -164,7 +164,7 @@ description: "pamlookup – map an image to a new image by using it as indices i
     pamlookup bothimages.ppm -lookupfile=lookup.ppm &gt;imagediff.ppm
 </tt>
 </pre>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-pnmremap/">pnmremap</a></code>(1) , <code><a href="/docs/linux/man/1-ppmmake/">ppmmake</a></code>(1) , <code><a href="/docs/linux/man/1-pnmcat/">pnmcat</a></code>(1) , <code><a href="/docs/linux/man/1-pamstack/">pamstack</a></code>(1) , <code>pnm</code>(1) , <code>pam</code>(1) </p>
 <h2>HISTORY</h2>

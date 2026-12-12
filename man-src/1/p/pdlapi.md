@@ -4,6 +4,7 @@ name: "pdlapi"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pdlapi/"
+description: "PDL::API - making piddles from Perl and C/XS code"
 ---
 
 PDL::API - making piddles from Perl and C/XS code 

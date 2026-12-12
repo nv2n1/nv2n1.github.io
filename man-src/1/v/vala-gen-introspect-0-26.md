@@ -20,7 +20,7 @@ description: "vala-gen-introspect – generate a GI file for GObject and glib ba
 <h2>Options</h2>
 <dl COMPACT>
 <dt>This command currently takes no command line options.</dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code>vapigen</code>(1) </p>
 <h2>Author</h2>

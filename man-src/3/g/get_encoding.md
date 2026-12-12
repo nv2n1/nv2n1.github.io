@@ -18,8 +18,7 @@ description: "get_encoding — report the binary encoding of data in a dirfile"
 <h2>RETURN VALUE</h2>
 <p> Upon successful completion, <code>get_encoding</code>() returns the binary encoding of the specified fragment, which will one of the following symbols:</p>
 <dl>
-<dt>
-</dt><dd> <code>GD_UNENCODED</code>,~<code>GD_TEXT_ENCODED</code>,~<code>GD_SLIM_ENCODED</code>,~ <code>GD_GZIP_ENCODED</code>,~<code>GD_BZIP2_ENCODED</code>,~<code>GD_LZMA_ENCODED</code>,~ <code>GD_ENC_UNSUPPORTED</code>. See <code><a href="/docs/linux/man/3-dirfile_cbopen/">dirfile_cbopen</a></code>(3) and <a href="/docs/linux/man/5-dirfile-encoding/">dirfile-encoding</a>(5) for the meanings of these symbols and details on the supported encoding schemes. If the encoding scheme specified in the dirfile metadata is unknown to GetData, <code>GD_ENC_UNSUPPORTED</code> will be returned. On error, it returns zero and sets the dirfile error to a non-zero error value. Possible error values are:</dd>
+<dd> <code>GD_UNENCODED</code>,~<code>GD_TEXT_ENCODED</code>,~<code>GD_SLIM_ENCODED</code>,~ <code>GD_GZIP_ENCODED</code>,~<code>GD_BZIP2_ENCODED</code>,~<code>GD_LZMA_ENCODED</code>,~ <code>GD_ENC_UNSUPPORTED</code>. See <code><a href="/docs/linux/man/3-dirfile_cbopen/">dirfile_cbopen</a></code>(3) and <a href="/docs/linux/man/5-dirfile-encoding/">dirfile-encoding</a>(5) for the meanings of these symbols and details on the supported encoding schemes. If the encoding scheme specified in the dirfile metadata is unknown to GetData, <code>GD_ENC_UNSUPPORTED</code> will be returned. On error, it returns zero and sets the dirfile error to a non-zero error value. Possible error values are:</dd>
 <dt><code>GD_E_BAD_DIRFILE</code></dt>
 <dd> The supplied dirfile was invalid.</dd>
 <dt><code>GD_E_BAD_INDEX</code></dt>

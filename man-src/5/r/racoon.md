@@ -15,10 +15,8 @@ description: "racoon.conf – configuration file for racoon"
 <dt><i>number</i></dt>
 <dd>means a hexadecimal or a decimal number. The former must be prefixed with `<code>0x</code> &#8216;</dd>
 <dt><i>string</i></dt>
-<dd>
-</dd><dt><i>path</i></dt>
-<dd>
-</dd><dt><i>file</i></dt>
+<dt><i>path</i></dt>
+<dt><i>file</i></dt>
 <dd>means any string enclosed in `&#8217; (double quotes)</dd>
 <dt><i>address</i></dt>
 <dd>means IPv6 and/or IPv4 address.</dd>
@@ -38,13 +36,10 @@ description: "racoon.conf – configuration file for racoon"
 <dd>A directory to which the unprivileged instance of <a href="/docs/linux/man/8-racoon/">racoon</a>(8) should <a href="/docs/linux/man/2-chroot/">chroot</a>(2). This directory should hold a tree where the following files must be reachable:</dd>
 <dl>
 <dt><code>/dev/random </code></dt>
-<dd>
-</dd><dt><code>/dev/urandom </code></dt>
-<dd>
-</dd><dt><code>The certificates</code></dt>
-<dd>
-</dd><dt><code>The file containing the Xauth banner</code></dt>
-<dd></dd></dl>
+<dt><code>/dev/urandom </code></dt>
+<dt><code>The certificates</code></dt>
+<dt><code>The file containing the Xauth banner</code></dt>
+</dl>
 <p> The PSK file, the private keys, and the hook scripts are accessed through the privileged instance of <a href="/docs/linux/man/8-racoon/">racoon</a>(8) and do not need to be reachable in the <a href="/docs/linux/man/2-chroot/">chroot</a>(2)Aped tree.</dl>
 <h3>Path Specification</h3>
 <p>This section specifies various paths used by racoon. When running in privilege separation mode, <code>certificate</code> and <code>script</code> paths are mandatory. A <a href="/docs/linux/man/8-racoon/">racoon</a>(8) restart is required if you want path changes to be taken into account.</p>
@@ -110,8 +105,7 @@ description: "racoon.conf – configuration file for racoon"
 <h3>Remote Nodes Specifications</h3>
 <dl>
 <dt> <code>remote ( </code><i>address | </i><code>anonymous</code> Bq Bq Ar port Bq Ic inherit Ar parent <code>{ </code><i>statements </i><code>}</code></dt>
-<dd>
-</dd><dd>Specifies the IKE phase 1 parameters for each remote node. The default port is 500. If <code>anonymous</code> is specified, the statements will apply to any peer that does not match a more specific <code>remote</code> directive. Sections with <code>inherit </code><i>parent</i> statements (where <i>parent</i> is either <i>address</i> or a keyword <code>anonymous</code> that have all values predefined to those of a given <i>parent</i> In these sections it is enough to redefine only the changed parameters. The following are valid statements. </dd>
+<dd>Specifies the IKE phase 1 parameters for each remote node. The default port is 500. If <code>anonymous</code> is specified, the statements will apply to any peer that does not match a more specific <code>remote</code> directive. Sections with <code>inherit </code><i>parent</i> statements (where <i>parent</i> is either <i>address</i> or a keyword <code>anonymous</code> that have all values predefined to those of a given <i>parent</i> In these sections it is enough to redefine only the changed parameters. The following are valid statements. </dd>
 <dt><code>exchange_mode ( main | aggressive | base</code></dt>
 <dd>Defines the exchange mode for phase 1 when racoon is the initiator. It also means the acceptable exchange mode when racoon is the responder. More than one mode can be specified by separating them with a comma. All of the modes are acceptable. The first exchange mode is what racoon uses when it is the initiator.</dd>
 <dt><code>doi ipsec_doi</code></dt>
@@ -121,8 +115,7 @@ description: "racoon.conf – configuration file for racoon"
 <dt><code>identifier </code><i>idtype</i></dt>
 <dd>This statment is obsolete. Instead, use <code>my_identifier</code></dd>
 <dt> <code>my_identifier Bq </code><i>qualifier</i> <i>idtype &#8230;</i></dt>
-<dd>
-</dd><dd>Specifies the identifier sent to the remote host and the type to use in the phase 1 negotiation. <code>address, fqdn , user_fqdn , keyid</code> and <code>asn1dn</code> can be used as an <i>idtype</i> The <i>qualifier</i> is currently only used for <code>keyid</code> and can be either <code>file</code> or <code>tag</code> The possible values are :</dd>
+<dd>Specifies the identifier sent to the remote host and the type to use in the phase 1 negotiation. <code>address, fqdn , user_fqdn , keyid</code> and <code>asn1dn</code> can be used as an <i>idtype</i> The <i>qualifier</i> is currently only used for <code>keyid</code> and can be either <code>file</code> or <code>tag</code> The possible values are :</dd>
 <dl>
 <dt><code>my_identifier address Bq </code><i>address</i></dt>
 <dd>The type is the IP address. This is the default type if you do not specify an identifier to use.</dd>
@@ -131,8 +124,7 @@ description: "racoon.conf – configuration file for racoon"
 <dt><code>my_identifier fqdn </code><i>string</i></dt>
 <dd>The type is a FQDN (fully-qualified domain name).</dd>
 <dt> <code>my_identifier keyid Bq </code><code>file</code> <i>file</i></dt>
-<dd>
-</dd><dd>The type is a KEY_ID, read from the file.</dd>
+<dd>The type is a KEY_ID, read from the file.</dd>
 <dt><code>my_identifier keyid tag </code><i>string</i></dt>
 <dd>The type is a KEY_ID, specified in the quoted string.</dd>
 <dt><code>my_identifier asn1dn Bq </code><i>string</i></dt>
@@ -162,8 +154,7 @@ description: "racoon.conf – configuration file for racoon"
 <dt><code>peers_certfile ( dnssec | </code><i>certfile | </i><code>plain_rsa </code><i>pubkeyfile</i></dt>
 <dd>If <code>dnssec</code> is defined, <a href="/docs/linux/man/8-racoon/">racoon</a>(8) will ignore the CERT payload from the peer, and try to get the peer&#8217;s certificate from DNS instead. If <i>certfile</i> is defined, <a href="/docs/linux/man/8-racoon/">racoon</a>(8) will ignore the CERT payload from the peer, and will use this certificate as the peer&#8217;s certificate. If <code>plain_rsa</code> is defined, <a href="/docs/linux/man/8-racoon/">racoon</a>(8) will expect <i>pubkeyfile</i> to be the peer&#8217;s public key that was generated by <a href="/docs/linux/man/8-plainrsa-gen/">plainrsa-gen</a>(8).</dd>
 <dt><code>script </code><i>script </i><code>phase1_up</code></dt>
-<dd>
-</dd><dt><code>script </code><i>script </i><code>phase1_down</code></dt>
+<dt><code>script </code><i>script </i><code>phase1_down</code></dt>
 <dd>Shell scripts that get executed when a phase 1 SA goes up or down. Both scripts get either <code>phase1_up</code> or <code>phase1_down</code> as first argument, and the following variables are set in their environment:</dd>
 <dl>
 <dt><code>LOCAL_ADDR</code></dt>
@@ -254,11 +245,9 @@ description: "racoon.conf – configuration file for racoon"
 <dt><code>ph1id </code><i>number</i></dt>
 <dd>An optionnal number to identify the remote proposal and to link it only with sainfos who have the same number. Defaults to 0.</dd>
 <dt> <code>proposal { </code><i>sub-substatements </i><code>}</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>encryption_algorithm </code><i>algorithm</i></dt>
-<dd>
-</dd><dd>Specifies the encryption algorithm used for the phase 1 negotiation. This directive must be defined. <i>algorithm</i> is one of following: <code>des, 3des, blowfish, cast128, aes, camellia</code> for Oakley. For other transforms, this statement should not be used.</dd>
+<dd>Specifies the encryption algorithm used for the phase 1 negotiation. This directive must be defined. <i>algorithm</i> is one of following: <code>des, 3des, blowfish, cast128, aes, camellia</code> for Oakley. For other transforms, this statement should not be used.</dd>
 <dt><code>hash_algorithm </code><i>algorithm</i></dt>
 <dd>Defines the hash algorithm used for the phase 1 negotiation. This directive must be defined. <i>algorithm</i> is one of following: <code>md5, sha1, sha256, sha384, sha512</code> for Oakley.</dd>
 <dt><code>authentication_method </code><i>type</i></dt>
@@ -274,8 +263,7 @@ description: "racoon.conf – configuration file for racoon"
 <h3>Sainfo Specifications</h3>
 <dl>
 <dt> <code>sainfo ( </code><i>source_id destination_id | source_id </i><code>anonymous | anonymous </code><i>destination_id | </i><code>anonymous ) [ from </code><i>idtype [ string ] ] [ </i><code>group </code><i>string</i> <code>{ </code><i>statements </i><code>}</code></dt>
-<dd>
-</dd><dd>defines the parameters of the IKE phase 2 (IPsec-SA establishment). <i>source_id</i> and <i>destination_id</i> are constructed like: <code>address </code><i>address</i> Bq Ic / Ar prefix Bq Ic [ Ar port ] <i>ul_proto</i> or <code>subnet </code><i>address</i> Bq Ic / Ar prefix Bq Ic [ Ar port ] <i>ul_proto</i> or <i>idtype string</i> An id string should be expressed to match the exact value of an ID payload (source is the local end, destination is the remote end). This is not like a filter rule. For example, if you define 3ffe:501:4819::/48 as <i>source_id</i> 3ffe:501:4819:1000:/64 will not match. In the case of a longest prefix (selecting a single host), <i>address</i> instructs to send ID type of ADDRESS while <i>subnet</i> instructs to send ID type of SUBNET. Otherwise, these instructions are identical. The group keyword allows an XAuth group membership check to be performed for this sainfo section. When the mode_cfg auth source is set to <code>system</code> or <code>ldap</code> the XAuth user is verified to be a member of the specified group before allowing a matching SA to be negotiated. </dd>
+<dd>defines the parameters of the IKE phase 2 (IPsec-SA establishment). <i>source_id</i> and <i>destination_id</i> are constructed like: <code>address </code><i>address</i> Bq Ic / Ar prefix Bq Ic [ Ar port ] <i>ul_proto</i> or <code>subnet </code><i>address</i> Bq Ic / Ar prefix Bq Ic [ Ar port ] <i>ul_proto</i> or <i>idtype string</i> An id string should be expressed to match the exact value of an ID payload (source is the local end, destination is the remote end). This is not like a filter rule. For example, if you define 3ffe:501:4819::/48 as <i>source_id</i> 3ffe:501:4819:1000:/64 will not match. In the case of a longest prefix (selecting a single host), <i>address</i> instructs to send ID type of ADDRESS while <i>subnet</i> instructs to send ID type of SUBNET. Otherwise, these instructions are identical. The group keyword allows an XAuth group membership check to be performed for this sainfo section. When the mode_cfg auth source is set to <code>system</code> or <code>ldap</code> the XAuth user is verified to be a member of the specified group before allowing a matching SA to be negotiated. </dd>
 <dt><code>pfs_group </code><i>group</i></dt>
 <dd>define the group of Diffie-Hellman exponentiations. If you do not require PFS then you can omit this directive. Any proposal will be accepted if you do not specify one. <i>group</i> is one of following: <code>modp768 , modp1024 , modp1536</code> <code>modp2048 , modp3072 , modp4096</code> <code>modp6144 , modp8192</code> Or you can define 1, 2, 5, 14, 15, 16, 17, or 18 as the DH group number.</dd>
 <dt><code>lifetime time </code><i>number timeunit</i></dt>
@@ -329,8 +317,7 @@ description: "racoon.conf – configuration file for racoon"
 <dt><code>pool_size </code><i>size</i></dt>
 <dd>Specify the size of the IP address pool, either local or allocated through RADIUS. <code>conf_source</code> selects the local pool or the RADIUS configuration, but in both configurations, you cannot have more than <i>size</i> users connected at the same time. The default is 255.</dd>
 <dt><code>network4 </code><i>address</i></dt>
-<dd>
-</dd><dt><code>netmask4 </code><i>address</i></dt>
+<dt><code>netmask4 </code><i>address</i></dt>
 <dd>The local IP pool base address and network mask from which dynamically allocated IPv4 addresses should be taken. This is used if <code>conf_source</code> is set to <i>local</i> or if the RADIUS server returned <i>255.255.255.254</i> Default is <i>0.0.0.0/0.0.0.0</i></dd>
 <dt><code>dns4 </code><i>addresses</i></dt>
 <dd>A list of IPv4 addresses for DNS servers, separated by commas, or on multiple <code>dns4</code> lines.</dd>
@@ -339,8 +326,7 @@ description: "racoon.conf – configuration file for racoon"
 <dt><code>nbns4</code></dt>
 <dd>can also be used as an alias for</dd>
 <dt><code>wins4</code></dt>
-<dd>
-</dd><dt><code>split_network (include | local_lan) </code><i>network/mask, &#8230;</i></dt>
+<dt><code>split_network (include | local_lan) </code><i>network/mask, &#8230;</i></dt>
 <dd>The network configuration to send, in cidr notation (e.g. 192.168.1.0/24). If <code>include</code> is specified, the tunnel should be only used to encrypt the indicated destinations ; otherwise, if <code>local_lan</code> is used, everything will pass through the tunnel but those destinations.</dd>
 <dt><code>default_domain </code><i>domain</i></dt>
 <dd>The default DNS domain to send.</dd>
@@ -376,8 +362,7 @@ description: "racoon.conf – configuration file for racoon"
 <dt><code>attr_user </code><i>attribute name;</i></dt>
 <dd>The attribute used to specify a users name in an ldap directory. For example, if a user dn is &quot;cn=jdoe,dc=my,dc=net&quot; then the attribute would be &quot;cn&quot;. The default value is <code>cn</code></dd>
 <dt><code>attr_addr </code><i>attribute name;</i></dt>
-<dd>
-</dd><dt><code>attr_mask </code><i>attribute name;</i></dt>
+<dt><code>attr_mask </code><i>attribute name;</i></dt>
 <dd>The attributes used to specify a users network address and subnet mask in an ldap directory. These values are forwarded during mode_cfg negotiation when the conf_source is set to ldap. The default values are <code>racoon-address</code> and <code>racoon-netmask</code></dd>
 <dt><code>attr_group </code><i>attribute name;</i></dt>
 <dd>The attribute used to specify a group name in an ldap directory. For example, if a group dn is &quot;cn=users,dc=my,dc=net&quot; then the attribute would be &quot;cn&quot;. The default value is <code>cn</code></dd>

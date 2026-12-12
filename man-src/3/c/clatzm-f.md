@@ -33,7 +33,7 @@ description: "clatzm.f –"
  C = [ C1, C2 ] m
  1 n-1
  Then C is overwritten by C*P.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>SIDE</i> </dd>
@@ -82,7 +82,7 @@ description: "clatzm.f –"
 <pre> WORK is COMPLEX array, dimension
  (N) if SIDE = 'L'
  (M) if SIDE = 'R'</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

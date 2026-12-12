@@ -4,6 +4,7 @@ name: "stdshared_timed_mutexshared_timed_mutex"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_timed_mutexshared_timed_mutex/"
+description: "std::shared_timed_mutex::~shared_timed_mutex - std::shared_timed_mutex::~shared_timed_mutex"
 ---
 
 std::shared_timed_mutex::~shared_timed_mutex - std::shared_timed_mutex::~shared_timed_mutex

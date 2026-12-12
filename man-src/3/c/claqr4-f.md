@@ -32,7 +32,7 @@ description: "claqr4.f –"
  matrix Q so that this routine can give the Schur factorization
  of a matrix A which has been reduced to the Hessenberg form H
  by the unitary matrix Q: A = Q*H*Q**H = (QZ)*H*(QZ)**H.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>WANTT</i> </dd>
@@ -136,7 +136,7 @@ description: "claqr4.f –"
  less of the value of WANTT.)
  If INFO .GT. 0 and WANTZ is .FALSE., then Z is not
  accessed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -152,7 +152,7 @@ description: "claqr4.f –"
 <p> <code>References: </code></p>
 <dl COMPACT>
 <dd>K. Braman, R. Byers and R. Mathias, The Multi-Shift QR Algorithm Part I: Maintaining Well Focused Shifts, and Level 3 Performance, SIAM Journal of Matrix Analysis, volume 23, pages 929&#8211;947, 2002. </dd>
-<p>&nbsp;<wbr>K. Braman, R. Byers and R. Mathias, The Multi-Shift QR Algorithm Part II: Aggressive Early Deflation, SIAM Journal of Matrix Analysis, volume 23, pages 948&#8211;973, 2002.&nbsp;<wbr></dl>
+<p>&nbsp;K. Braman, R. Byers and R. Mathias, The Multi-Shift QR Algorithm Part II: Aggressive Early Deflation, SIAM Journal of Matrix Analysis, volume 23, pages 948&#8211;973, 2002.&nbsp;</dl>
 <p> Definition at line 249 of file claqr4.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

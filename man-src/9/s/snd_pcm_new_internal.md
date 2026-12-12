@@ -13,8 +13,7 @@ description: "snd_pcm_new_internal – create a new internal PCM instance"
 <h2>Arguments</h2>
 <p><i>card</i></p>
 <dl>
-<dd>
-</dd><dd>the card instance</dd></dl>
+<dd>the card instance</dd></dl>
 <p> <i>id</i></p>
 <dl>
 <dd>the id string</dd></dl>

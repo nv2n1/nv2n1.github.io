@@ -14,85 +14,68 @@ description: "phpcompatinfo – PHP library that parse any data source to find o
 <h2>DESCRIPTION</h2>
 <p> The <a href="/docs/linux/man/1-phpcompatinfo/">phpcompatinfo</a>(1) command parse any data source, defined in a json configuration file, to find out elements, such as classes, interfaces, functions, constants, namespaces.</p>
 <h2>OPTIONS</h2>
-<p> <code>-h, &#8211;help</code></p>
+<p> <code>-h, --help</code></p>
 <dl>
-<dt>
-</dt><dd> Display this help message.</dd></dl>
-<p> <code>-q, &#8211;quiet</code></p>
+<dd> Display this help message.</dd></dl>
+<p> <code>-q, --quiet</code></p>
 <dl>
-<dt>
-</dt><dd> Do not output any message.</dd></dl>
-<p> <code>-v|vv|v, &#8211;verbose</code></p>
+<dd> Do not output any message.</dd></dl>
+<p> <code>-v|vv|v, --verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug.</dd></dl>
-<p> <code>-V, &#8211;version</code></p>
+<dd> Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug.</dd></dl>
+<p> <code>-V, --version</code></p>
 <dl>
-<dt>
-</dt><dd> Display this application version.</dd></dl>
-<p> <code>&#8211;ansi</code></p>
+<dd> Display this application version.</dd></dl>
+<p> <code>--ansi</code></p>
 <dl>
-<dt>
-</dt><dd> Force ANSI output.</dd></dl>
-<p> <code>&#8211;no-ansi</code></p>
+<dd> Force ANSI output.</dd></dl>
+<p> <code>--no-ansi</code></p>
 <dl>
-<dt>
-</dt><dd> Disable ANSI output.</dd></dl>
-<p> <code>&#8211;profile</code></p>
+<dd> Disable ANSI output.</dd></dl>
+<p> <code>--profile</code></p>
 <dl>
-<dt>
-</dt><dd> Display timing and memory usage information.</dd></dl>
-<p> <code>&#8211;progress</code></p>
+<dd> Display timing and memory usage information.</dd></dl>
+<p> <code>--progress</code></p>
 <dl>
-<dt>
-</dt><dd> Show progress bar.</dd></dl>
-<p> <code>&#8211;output</code></p>
+<dd> Show progress bar.</dd></dl>
+<p> <code>--output</code></p>
 <dl>
-<dt>
-</dt><dd> Write results to file or URL.</dd></dl>
-<p> <code>&#8211;manifest</code></p>
+<dd> Write results to file or URL.</dd></dl>
+<p> <code>--manifest</code></p>
 <dl>
-<dt>
-</dt><dd> Show which versions of dependencies are bundled (PHAR version only).</dd></dl>
+<dd> Show which versions of dependencies are bundled (PHAR version only).</dd></dl>
 <h2>ANALYSER:LIST COMMAND</h2>
 <p> The <a href="/docs/linux/man/1-phpcompatinfo/">phpcompatinfo</a>(1) <i>analyser:list</i> command is used to show what analysers are installed (see CONF FILES section).</p>
 <h2>ANALYSER:RUN COMMAND</h2>
 <p> The <a href="/docs/linux/man/1-phpcompatinfo/">phpcompatinfo</a>(1) <i>analyser:run</i> command is used to analyse a data source and display results. </p>
 <p> Usage: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 phpcompatinfo analyser : run[--alias][--format[= "..."]][--filter[= "..."]] source[analysers1]...[analysersN]
 </code></pre>
 </dd></dl>
 <p> Where: </p>
-<p> <code>&#8211;alias</code></p>
+<p> <code>--alias</code></p>
 <dl>
-<dt>
-</dt><dd> If set, the source refers to its alias</dd></dl>
-<p> <code>&#8211;format</code></p>
+<dd> If set, the source refers to its alias</dd></dl>
+<p> <code>--format</code></p>
 <dl>
-<dt>
-</dt><dd> If set, convert result to a specific format. (default: false)</dd></dl>
-<p> <code>&#8211;filter</code></p>
+<dd> If set, convert result to a specific format. (default: false)</dd></dl>
+<p> <code>--filter</code></p>
 <dl>
-<dt>
-</dt><dd> Resource that provide a closure to filter results. (default: false)</dd></dl>
+<dd> Resource that provide a closure to filter results. (default: false)</dd></dl>
 <p> <code>source</code></p>
 <dl>
-<dt>
-</dt><dd> Identify a data source; may be declared in a json configuration file (see CONF FILES section)</dd></dl>
+<dd> Identify a data source; may be declared in a json configuration file (see CONF FILES section)</dd></dl>
 <p> <code>analysers1</code> &#8230; <code>analysersN</code></p>
 <dl>
-<dt>
-</dt><dd> Identify one or more analyser to execute. See <i>analyser:list</i> command to know what analysers are available. (default: [&quot;compatibility&quot;])</dd></dl>
+<dd> Identify one or more analyser to execute. See <i>analyser:list</i> command to know what analysers are available. (default: [&quot;compatibility&quot;])</dd></dl>
 <h2>CONFIG:VALIDATE COMMAND</h2>
 <p> The <a href="/docs/linux/man/1-phpcompatinfo/">phpcompatinfo</a>(1) <i>config:validate</i> command is used to check syntax of your json configuration file </p>
 <p> Usage: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 phpcompatinfo config:validate [file]
 </pre>
@@ -100,14 +83,12 @@ phpcompatinfo config:validate [file]
 <p> Where: </p>
 <p> <code>file</code></p>
 <dl>
-<dt>
-</dt><dd> Path to phpcompatinfo.json file (optional)</dd></dl>
+<dd> Path to phpcompatinfo.json file (optional)</dd></dl>
 <h2>DIAGNOSE:RUN COMMAND</h2>
 <p> The <a href="/docs/linux/man/1-phpcompatinfo/">phpcompatinfo</a>(1) <i>diagnose:run</i> command is used to identify common errors on a platform. </p>
 <p> Usage: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 phpcompatinfo diagnose:run [-vv|-vvv]
 </pre>
@@ -116,56 +97,46 @@ phpcompatinfo diagnose:run [-vv|-vvv]
 <p> The <a href="/docs/linux/man/1-phpcompatinfo/">phpcompatinfo</a>(1) <i>diagram:class</i> command is used to generate diagram about a user class present in a data source </p>
 <p> Usage: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 phpcompatinfo diagram : class[&#8211;alias][&#8211;engine[= &#8220;&#8230;&#8221;]] argument source
 </dd></dl>
 <p> Where: </p>
 <p> <code>argument</code></p>
 <dl>
-<dt>
-</dt><dd> Name of the class to inspect</dd></dl>
+<dd> Name of the class to inspect</dd></dl>
 <p> <code>source</code></p>
 <dl>
-<dt>
-</dt><dd> Identify a data source; may be declared in a json configuration file (see CONF FILES section)</dd></dl>
-<p> <code>&#8211;alias</code></p>
+<dd> Identify a data source; may be declared in a json configuration file (see CONF FILES section)</dd></dl>
+<p> <code>--alias</code></p>
 <dl>
-<dt>
-</dt><dd> If set, the source refers to its alias</dd></dl>
-<p> <code>&#8211;engine</code></p>
+<dd> If set, the source refers to its alias</dd></dl>
+<p> <code>--engine</code></p>
 <dl>
-<dt>
-</dt><dd> Graphical syntax. (default: &quot;plantuml&quot;)</dd></dl>
+<dd> Graphical syntax. (default: &quot;plantuml&quot;)</dd></dl>
 <h2>DIAGRAM:PACKAGE COMMAND</h2>
 <p> The <a href="/docs/linux/man/1-phpcompatinfo/">phpcompatinfo</a>(1) <i>diagram:package</i> command is used to generate diagram about namespaces in a data source </p>
 <p> Usage: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 phpcompatinfo diagram : package[&#8211;alias][&#8211;engine[= &#8220;&#8230;&#8221;]] source
 </dd></dl>
 <p> Where: </p>
 <p> <code>source</code></p>
 <dl>
-<dt>
-</dt><dd> Identify a data source; may be declared in a json configuration file (see CONF FILES section)</dd></dl>
-<p> <code>&#8211;alias</code></p>
+<dd> Identify a data source; may be declared in a json configuration file (see CONF FILES section)</dd></dl>
+<p> <code>--alias</code></p>
 <dl>
-<dt>
-</dt><dd> If set, the source refers to its alias</dd></dl>
-<p> <code>&#8211;engine</code></p>
+<dd> If set, the source refers to its alias</dd></dl>
+<p> <code>--engine</code></p>
 <dl>
-<dt>
-</dt><dd> Graphical syntax. (default: &quot;plantuml&quot;)</dd></dl>
+<dd> Graphical syntax. (default: &quot;plantuml&quot;)</dd></dl>
 <h2>PLUGIN:LIST COMMAND</h2>
 <p> The <a href="/docs/linux/man/1-phpcompatinfo/">phpcompatinfo</a>(1) <i>plugin:list</i> command is used to show what plugins are installed (see CONF FILES section).</p>
 <h2>REFERENCE:LIST COMMAND</h2>
 <p> The <a href="/docs/linux/man/1-phpcompatinfo/">phpcompatinfo</a>(1) <i>reference:list</i> command is used to list all references supported. </p>
 <p> Usage: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 phpcompatinfo reference:list
 </pre>
@@ -174,74 +145,59 @@ phpcompatinfo reference:list
 <p> The <a href="/docs/linux/man/1-phpcompatinfo/">phpcompatinfo</a>(1) <i>reference:show</i> command is used to introspect a reference. </p>
 <p> Usage: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 phpcompatinfo reference : show[&#8211;filter[= &#8220;&#8230;&#8221;]][&#8211;releases][&#8211;ini][&#8211;constants][&#8211;functions][&#8211;interfaces][&#8211;classes] name
 </dd></dl>
 <p> Where: </p>
 <p> <code>name</code></p>
 <dl>
-<dt>
-</dt><dd> Introspection of a reference (case insensitive)</dd></dl>
-<p> <code>&#8211;filter</code></p>
+<dd> Introspection of a reference (case insensitive)</dd></dl>
+<p> <code>--filter</code></p>
 <dl>
-<dt>
-</dt><dd> Resource that provide a closure to filter results (default: false)</dd></dl>
-<p> <code>&#8211;releases</code></p>
+<dd> Resource that provide a closure to filter results (default: false)</dd></dl>
+<p> <code>--releases</code></p>
 <dl>
-<dt>
-</dt><dd> Show releases</dd></dl>
-<p> <code>&#8211;ini</code></p>
+<dd> Show releases</dd></dl>
+<p> <code>--ini</code></p>
 <dl>
-<dt>
-</dt><dd> Show ini Entries</dd></dl>
-<p> <code>&#8211;constants</code></p>
+<dd> Show ini Entries</dd></dl>
+<p> <code>--constants</code></p>
 <dl>
-<dt>
-</dt><dd> Show constants</dd></dl>
-<p> <code>&#8211;functions</code></p>
+<dd> Show constants</dd></dl>
+<p> <code>--functions</code></p>
 <dl>
-<dt>
-</dt><dd> Show functions</dd></dl>
-<p> <code>&#8211;interfaces</code></p>
+<dd> Show functions</dd></dl>
+<p> <code>--interfaces</code></p>
 <dl>
-<dt>
-</dt><dd> Show interfaces</dd></dl>
-<p> <code>&#8211;classes</code></p>
+<dd> Show interfaces</dd></dl>
+<p> <code>--classes</code></p>
 <dl>
-<dt>
-</dt><dd> Show classes</dd></dl>
+<dd> Show classes</dd></dl>
 <h2>REFLECTION:CLASS COMMAND</h2>
 <p> The <a href="/docs/linux/man/1-phpcompatinfo/">phpcompatinfo</a>(1) <i>reflection:class</i> command is used to give information about a user class present in a data source. </p>
 <p> Usage: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 phpcompatinfo reflection : class[&#8211;alias][&#8211;return = &#8220;&#8230;&#8221;] argument source
 </dd></dl>
 <p> Where: </p>
 <p> <code>argument</code></p>
 <dl>
-<dt>
-</dt><dd> Name of the class to reflect.</dd></dl>
+<dd> Name of the class to reflect.</dd></dl>
 <p> <code>source</code></p>
 <dl>
-<dt>
-</dt><dd> Identify a data source; may be declared in a json configuration file (see CONF FILES section)</dd></dl>
-<p> <code>&#8211;alias</code></p>
+<dd> Identify a data source; may be declared in a json configuration file (see CONF FILES section)</dd></dl>
+<p> <code>--alias</code></p>
 <dl>
-<dt>
-</dt><dd> If set, the source refers to its alias</dd></dl>
-<p> <code>&#8211;format</code></p>
+<dd> If set, the source refers to its alias</dd></dl>
+<p> <code>--format</code></p>
 <dl>
-<dt>
-</dt><dd> Format of result to return. False when raw text. (default: false)</dd></dl>
+<dd> Format of result to return. False when raw text. (default: false)</dd></dl>
 <h2>REFLECTION:FUNCTION COMMAND</h2>
 <p> The <a href="/docs/linux/man/1-phpcompatinfo/">phpcompatinfo</a>(1) <i>reflection:function</i> command is used to give information about a user function present in a data source. </p>
 <p> Usage: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 phpcompatinfo reflection : function[--alias][--return = "..."] argument source
 </code></pre>
@@ -249,43 +205,33 @@ phpcompatinfo reflection : function[--alias][--return = "..."] argument source
 <p> Where: </p>
 <p> <code>argument</code></p>
 <dl>
-<dt>
-</dt><dd> Name of the function to reflect.</dd></dl>
+<dd> Name of the function to reflect.</dd></dl>
 <p> <code>source</code></p>
 <dl>
-<dt>
-</dt><dd> Identify a data source; may be declared in a json configuration file (see CONF FILES section)</dd></dl>
-<p> <code>&#8211;alias</code></p>
+<dd> Identify a data source; may be declared in a json configuration file (see CONF FILES section)</dd></dl>
+<p> <code>--alias</code></p>
 <dl>
-<dt>
-</dt><dd> If set, the source refers to its alias</dd></dl>
-<p> <code>&#8211;format</code></p>
+<dd> If set, the source refers to its alias</dd></dl>
+<p> <code>--format</code></p>
 <dl>
-<dt>
-</dt><dd> Format of result to return. False when raw text. (default: false)</dd></dl>
+<dd> Format of result to return. False when raw text. (default: false)</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> <code>0</code></p>
 <dl>
-<dt>
-</dt><dd> Success</dd></dl>
+<dd> Success</dd></dl>
 <p> <code>1</code></p>
 <dl>
-<dt>
-</dt><dd> Failure (syntax or usage error; configuration error; unexpected error).</dd></dl>
+<dd> Failure (syntax or usage error; configuration error; unexpected error).</dd></dl>
 <h2>CONF FILES</h2>
 <p> A configuration file contains data sources that can be analysed, but also optional plugins and analysers installed. Require configuration file is loaded in the following order: </p>
 <dl>
-<dt>
-</dt><dd> 1. The CONF_FILE specified by the environment variables BARTLETTRC and BARTLETT_SCAN_DIR.</dd></dl>
+<dd> 1. The CONF_FILE specified by the environment variables BARTLETTRC and BARTLETT_SCAN_DIR.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 2. phpcompatinfo.json from the current directory.</dd></dl>
+<dd> 2. phpcompatinfo.json from the current directory.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 3. phpcompatinfo.json from the User $HOME/.config directory.</dd></dl>
+<dd> 3. phpcompatinfo.json from the User $HOME/.config directory.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 4. phpcompatinfo.json from the /etc directory.</dd></dl>
+<dd> 4. phpcompatinfo.json from the /etc directory.</dd></dl>
 <h2>BUGS</h2>
 <p> Report any issue at <a rel="nofollow" href="https://github.com/llaville/php-compat-info/issues">https://github.com/llaville/php-compat-info/issues</a></p>
 <h2>AUTHORS</h2>

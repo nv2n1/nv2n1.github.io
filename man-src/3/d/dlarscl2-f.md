@@ -23,7 +23,7 @@ description: "dlarscl2.f –"
  where the diagonal matrix D is stored as a vector.
  Eventually to be replaced by BLAS_dge_diag_scale in the new BLAS
  standard.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>M</i> </dd>
@@ -42,7 +42,7 @@ description: "dlarscl2.f –"
 <p><i>LDX</i> </p>
 <pre> LDX is INTEGER
  The leading dimension of the vector X. LDX &gt;= 0.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

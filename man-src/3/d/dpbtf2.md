@@ -18,8 +18,7 @@ description: "dpbtf2.f –"
 <p> <code>DPBTF2</code> computes the Cholesky factorization of a symmetric/Hermitian positive definite band matrix (unblocked algorithm). </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DPBTF2 computes the Cholesky factorization of a real symmetric
  positive definite band matrix A.
@@ -30,11 +29,10 @@ description: "dpbtf2.f –"
  L is lower triangular.
  This is the unblocked version of the algorithm, calling Level 2 BLAS.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>UPLO</i> </dd>
+<dd> <i>UPLO</i> </dd>
 <pre>
           UPLO is CHARACTER*1
           Specifies whether the upper or lower triangular part of the
@@ -80,22 +78,19 @@ description: "dpbtf2.f –"
                positive definite, and the factorization could not be
                completed.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   The band storage scheme is illustrated by the following example, when
   N = 6, KD = 2, and UPLO = 'U':
@@ -110,7 +105,7 @@ description: "dpbtf2.f –"
      a31  a42  a53  a64   *    *      l31  l42  l53  l64   *    *
   Array elements marked * are not used by the routine.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 143 of file dpbtf2.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

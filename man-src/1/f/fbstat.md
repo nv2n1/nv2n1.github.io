@@ -41,14 +41,11 @@ fbstat[command][option...] [server:] database
 <dt>-nocreation</dt>
 <dd> Suppress creation date.</dd>
 <dt>-user <i>name</i></dt>
-<dd>
-</dd><dt>-password <i>secret</i></dt>
-<dd>
-</dd><dt>-fetch_password <i>file</i></dt>
+<dt>-password <i>secret</i></dt>
+<dt>-fetch_password <i>file</i></dt>
 <dd> Authentication parameters.</dd>
 <dt>-z</dt>
-<dd>
-</dd><dt>-?</dt>
+<dt>-?</dt>
 <dd> Displays version number.</dd></dl>
 <h2>AUTHOR &amp; COPYRIGHT</h2>
 <p> Copyright (C) 2010, Damyan Ivanov. </p>

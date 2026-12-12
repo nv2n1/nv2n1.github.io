@@ -10,21 +10,21 @@ description: "tr – translate or delete characters"
 
 <p> tr &#8211; translate or delete characters </p>
 <h2>SYNOPSIS</h2>
-<p> <code>tr</code> [<i>,OPTION/</i>]&#8230; <i>,SET1 /</i>[<i>,SET2/</i>]</p>
+<p> <code>tr</code> [<i>OPTION</i>]&#8230; <i>SET1 </i>[<i>SET2</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> Translate, squeeze, and/or delete characters from standard input, writing to standard output.</p>
 <dl>
-<dt><code>-c</code>, <code>-C</code>, <code>&#8211;complement</code></dt>
+<dt><code>-c</code>, <code>-C</code>, <code>--complement</code></dt>
 <dd> use the complement of SET1</dd>
-<dt><code>-d</code>, <code>&#8211;delete</code></dt>
+<dt><code>-d</code>, <code>--delete</code></dt>
 <dd> delete characters in SET1, do not translate</dd>
-<dt><code>-s</code>, <code>&#8211;squeeze-repeats</code></dt>
+<dt><code>-s</code>, <code>--squeeze-repeats</code></dt>
 <dd> replace each sequence of a repeated character that is listed in the last specified SET, with a single occurrence of that character</dd>
-<dt><code>-t</code>, <code>&#8211;truncate-set1</code></dt>
+<dt><code>-t</code>, <code>--truncate-set1</code></dt>
 <dd> first truncate SET1 to length of SET2</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> SETs are specified as strings of characters. Most represent themselves. Interpreted sequences are:</p>
 <dl>
@@ -36,17 +36,15 @@ description: "tr – translate or delete characters"
 <dd> audible BEL</dd>
 <dt></dt>
 <dd> backspace</dd>
-<dt></dt>
+
 <dd> form feed</dd>
-<dt>
-</dt>
+
 <dd> new line</dd>
-<dt>
-</dt>
+
 <dd> return</dd>
-<dt>	</dt>
+
 <dd> horizontal tab</dd>
-<dt></dt>
+
 <dd> vertical tab</dd>
 <dt>CHAR1-CHAR2</dt>
 <dd> all characters from CHAR1 to CHAR2 in ascending order</dd>

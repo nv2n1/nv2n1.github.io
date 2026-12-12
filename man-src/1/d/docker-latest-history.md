@@ -10,22 +10,21 @@ description: "docker-history – Show the history of an image"
 
 <p> docker-history &#8211; Show the history of an image </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker history</code> [<code>&#8211;help</code>] [<code>-H</code>|<code>&#8211;human</code>[=<i>true</i>]] [<code>&#8211;no-trunc</code>] [<code>-q</code>|<code>&#8211;quiet</code>] IMAGE </p>
+<p> <code>docker history</code> [<code>--help</code>] [<code>-H</code>|<code>--human</code>[=<i>true</i>]] [<code>--no-trunc</code>] [<code>-q</code>|<code>--quiet</code>] IMAGE </p>
 <h2>DESCRIPTION</h2>
 <p> Show the history of when and how an image was created. </p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Print usage statement </p>
-<p> <code>-H</code>, <code>&#8211;human</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;<wbr>Print sizes and dates in human readable format. The default is&nbsp;<wbr><i>true</i>. </p>
-<p> <code>&#8211;no-trunc</code>=<i>true</i>|<i>false</i><br/>
-Don&#8217;t truncate output. The default is&nbsp;<wbr><i>false</i>. </p>
-<p> <code>-q</code>, <code>&#8211;quiet</code>=<i>true</i>|<i>false</i><br/>
-Only show numeric IDs. The default is&nbsp;<wbr><i>false</i>. </p>
+<p> <code>--help</code><br/>
+&nbsp;&nbsp;Print usage statement </p>
+<p> <code>-H</code>, <code>--human</code>=<i>true</i>|<i>false</i><br/>
+&nbsp;Print sizes and dates in human readable format. The default is&nbsp;<i>true</i>. </p>
+<p> <code>--no-trunc</code>=<i>true</i>|<i>false</i><br/>
+Don&#8217;t truncate output. The default is&nbsp;<i>false</i>. </p>
+<p> <code>-q</code>, <code>--quiet</code>=<i>true</i>|<i>false</i><br/>
+Only show numeric IDs. The default is&nbsp;<i>false</i>. </p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker history fedora
 IMAGE          CREATED          CREATED BY                                      SIZE                COMMENT
@@ -37,8 +36,7 @@ IMAGE          CREATED          CREATED BY                                      
 <h2>Display comments in the image history</h2>
 <p> The docker commit command has a <code>-m</code> flag for adding comments to the image. These comments will be displayed in the image history. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ sudo docker history docker:scm
 IMAGE               CREATED             CREATED BY                                      SIZE                COMMENT

@@ -23,36 +23,34 @@ description: "supermin – Tool for creating supermin appliances"
 <p> In all cases supermin can only build a supermin appliance which is identical in distro, version and architecture to the host. It does <i>not</i> do cross-builds.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Display brief command line usage, and exit.</dd>
-<dt><code>&#8211;exclude </code><code>REGEXP</code></dt>
+<dt><code>--exclude </code><code>REGEXP</code></dt>
 <dd>After doing dependency resolution, exclude packages which match the regular expression. </dd>
 <p> This option is only used with <i>&#8211;names</i>, and it can be given multiple times on the command line.</p>
-<dt><code>&#8211;names</code></dt>
+<dt><code>--names</code></dt>
 <dd>Provide a list of package names, instead of providing packages directly. In this mode supermin may require network access. See &#8220;BASIC OPERATION&#8221; above.</dd>
-<dt><code>&#8211;no-warnings</code></dt>
+<dt><code>--no-warnings</code></dt>
 <dd>Don&#8217;t print warnings about packaging problems.</dd>
 <dt><code>-o outputdir</code></dt>
 <dd>Select the output directory where the two supermin appliance files are written (<tt>&quot;hostfiles&quot;</tt> and <tt>&quot;base.img&quot;</tt>). The default directory is the current directory. Note that if this files exist already in the output directory then they will be overwritten.</dd>
-<dt><code>&#8211;packager-config </code><code>CONFIGFILE</code></dt>
+<dt><code>--packager-config </code><code>CONFIGFILE</code></dt>
 <dd>Set the configuration file for the package manager. This allows you to specify alternate software repositories. </dd>
 <p> For ArchLinux, this sets the pacman configuration file (default <tt>&quot;/etc/pacman.conf&quot;</tt>). See <i>pacman.conf</i>(5). </p>
 <p> For Yum/RPM distributions, this sets the yum configuration file (default <tt>&quot;/etc/yum.conf&quot;</tt>). See <i>yum.conf</i>(5).</p>
-<dt><code>&#8211;save-temps</code></dt>
+<dt><code>--save-temps</code></dt>
 <dd>Don&#8217;t remove temporary files and directories on exit. This is useful for debugging.</dd>
-<dt><code>&#8211;use-installed</code></dt>
+<dt><code>--use-installed</code></dt>
 <dd>If packages are already installed, use the contents (from the local filesystem) instead of downloading them. </dd>
 <p> Note that this can cause malformed appliances if local files have been changed from what was originally in the package. This is particularly a problem for configuration files. </p>
 <p> However this option is useful in some controlled situations: for example when using supermin inside a freshly installed chroot.</p>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Enable verbose messages.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Print the package name and version number, and exit.</dd>
-<dt><code>&#8211;yum-config </code><code>CONFIGFILE</code></dt>
+<dt><code>--yum-config </code><code>CONFIGFILE</code></dt>
 <dd>This is a deprecated alias for <i>&#8211;packager-config </i><i>CONFIGFILE</i><i></i>.</dd></dl>
 <h2>Supermin Appliances</h2>
 <p>Supermin appliances consist of just enough information to be able to build an appliance containing the same operating system (Linux version, distro, release etc) as the host OS.  Since the host and appliance share many common files such as <tt>&quot;/bin/bash&quot;</tt> and <tt>&quot;/lib/libc.so&quot;</tt> there is no reason to ship these files in the appliance. They can simply be read from the host on demand when the appliance is launched. Therefore to save space we just store the names of the host files that we want. </p>

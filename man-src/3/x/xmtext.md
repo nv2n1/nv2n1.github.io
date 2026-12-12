@@ -53,8 +53,7 @@ description: "XmText — The Text widget class"
 <dt><code>_MOTIF_LOSE_SELECTION</code></dt>
 <dd>The widget takes the following actions:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>When losing the <code>PRIMARY</code> selection, it unhighlights the selected text and calls the <code>XmNlosePrimaryCallback</code> procedures.</dd>
 <dt> &bull;</dt>
@@ -837,8 +836,7 @@ description: "XmText — The Text widget class"
 <dt><code>XmNselectionArray</code></dt>
 <dd>Defines the actions for multiple mouse clicks. The value of the resource is an array of <code>XmTextScanType</code> elements. <code>XmTextScanType</code> is an enumeration indicating possible actions. Each mouse click performed within some time of the previous mouse click increments the index into this array and performs the defined action for that index. (This &quot;multiclick&quot; time is specified by the operating environment, and varies among different systems. In general, it is usually set to some fraction of a second.) The possible actions in the order they occur in the default array are as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> 3.</dt>
 <dd><code>XmSELECT_POSITION</code>, which resets the insert cursor position.</dd>
 <dt> 4.</dt>
@@ -1415,8 +1413,7 @@ description: "XmText — The Text widget class"
  XmTextFormat <i>format</i>;
 } XmTextBlockRec, *XmTextBlock;</pre>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>ptr</i></dt>
 <dd>Points to the text to be inserted.</dd>
 <dt><i>length</i></dt>
@@ -1457,8 +1454,7 @@ description: "XmText — The Text widget class"
  int <i>length</i>;
 } XmTextBlockRecWcs, *XmTextBlockWcs;</pre>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>wcsptr</i></dt>
 <dd>Points to the wide character text to be inserted.</dd>
 <dt><i>length</i></dt>
@@ -1514,8 +1510,7 @@ description: "XmText — The Text widget class"
 <dt><i>operation</i></dt>
 <dd>Indicates the type of transfer operation requested.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>When the selection is <code>PRIMARY</code> or <code>SECONDARY</code>, possible values are <code>XmMOVE</code>, <code>XmCOPY</code>, and <code>XmLINK</code>.</dd>
 <dt> &bull;</dt>
@@ -1526,8 +1521,7 @@ description: "XmText — The Text widget class"
 <dt><i>flags</i></dt>
 <dd>Indicates whether or not the destination widget is also the source of the data to be transferred. Following are the possible values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCONVERTING_NONE</code></dt>
 <dd>The destination widget is not the source of the data to be transferred.</dd>
 <dt><code>XmCONVERTING_SAME</code></dt>

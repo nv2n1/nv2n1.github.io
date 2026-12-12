@@ -26,10 +26,10 @@ description: "corosync-cpgtool – A tool for displaying cpg groups and members.
 <dl>
 <dt>Display the groups and process that belong to those cpg groups.</dt>
 <dd>$ corosync-cpgtool<br/>
- Group Name<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> PID<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> Node ID</dd>
+ Group Name<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> PID<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> Node ID</dd>
 <p> example-group<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> 2515<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> 191146176 (192.168.100.11)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> 2471<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> 207923392 (192.168.100.12)</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> 2515<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> 191146176 (192.168.100.11)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> 2471<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> 207923392 (192.168.100.12)</p>
 <dt>Get a comma-delimited list.</dt>
 <dd>$ corosync-cpgtool -d &quot;,&quot;<br/>
  GRP_NAME,PID,NODEID<br/>

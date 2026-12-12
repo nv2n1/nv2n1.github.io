@@ -13,8 +13,7 @@ description: "sdev_evt_alloc – allocate a new scsi event"
 <h2>Arguments</h2>
 <p><i>evt_type</i></p>
 <dl>
-<dd>
-</dd><dd>type of event to allocate</dd></dl>
+<dd>type of event to allocate</dd></dl>
 <p> <i>gfpflags</i></p>
 <dl>
 <dd>GFP flags for allocation</dd></dl>

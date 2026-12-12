@@ -19,11 +19,9 @@ description: "gst-feedback – generate debug info for GStreamer bug reports"
 <p> Generate the feedback information by running <i>gst-feedback</i>:</p>
 <dl>
 <dt><code>gst-feedback</code></dt>
-<dd>
-</dd><dt>Possibly redirect output and errors to a file:</dt>
-<dd>
-</dd><dt><code>gst-feedback &amp;&gt; myfeedback</code></dt>
-<dd></dd></dl>
+<dt>Possibly redirect output and errors to a file:</dt>
+<dt><code>gst-feedback &amp;&gt; myfeedback</code></dt>
+</dl>
 <h2>WARNING</h2>
 <p> The <i>gst-feedback</i> dumps a lot of information about a system, some of which may be considered sensitive. If this is a concern, review the information before posting to a public forum, such as the GStreamer bug tracking system.</p>
 <h2>SEE ALSO</h2>

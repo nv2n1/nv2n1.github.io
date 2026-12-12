@@ -26,13 +26,13 @@ description: "lacheck – A consistency checker for LaTeX documents."
 <p> lacheck compiler </p>
 <dl>
 <dt>&quot;/usr/mef/compiler.tex&quot;, line 34: missing `\\\\ &#8216; after &quot;etc.&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;/usr/mef/compiler.tex&quot;, line 179: double space at &quot; ~&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;/usr/mef/compiler.tex&quot;, line 186: &lt;- unmatched &quot;}&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;/usr/mef/compiler.tex&quot;, line 181: -&gt; unmatched &quot;$$&quot;</dt>
-<dd>  </dd></dl>
+</dl>
 <p> A control space `\ &#8216; should be inserted at line 34, to prevent an end-of-sentence space. Also, at line 179, the first space of the sequence &quot; ~&quot; should probably be deleted. The last two lines is an example, where the user mistyped, and probably inserted an extra &quot;}&quot; somewhere. </p>
 <h2>DIAGNOSTICS</h2>
 <p> Some special cases should be explained. In cases where a sentence ends with something that LaCheck thinks is an abbreviation an missing `\ &#8216; error may also occur, if the following sentence begins with a lowercase letter. </p>

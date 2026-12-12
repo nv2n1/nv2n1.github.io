@@ -15,7 +15,6 @@ description: "mergesolv – merge multiple files in solv format into a single on
 <p> The mergesolv tool reads all solv files specified on the command line, and writes a merged version to standard output. </p>
 <p> <code>-X</code></p>
 <dl>
-<dt>
-</dt><dd> Autoexpand SUSE pattern and product provides into packages.</dd></dl>
+<dd> Autoexpand SUSE pattern and product provides into packages.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Michael Schroeder &lt;mls [at] suse.de&gt; </p>

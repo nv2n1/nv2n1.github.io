@@ -12,13 +12,13 @@ description: "lou_checktable – Test a liblouis Braille translation table"
 <h2>SYNOPSIS</h2>
 <p> <code>lou_checktable</code> [<i>OPTION</i>] <i>TABLE</i></p>
 <h2>DESCRIPTION</h2>
-<p> Test a Braille translation table. If the table contains errors, appropriate messages are displayed. If there are no errors the message &quot;no errors found.&quot; is shown unless you specify the <code>&#8211;quiet</code> option.</p>
+<p> Test a Braille translation table. If the table contains errors, appropriate messages are displayed. If there are no errors the message &quot;no errors found.&quot; is shown unless you specify the <code>--quiet</code> option.</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> display version information and exit</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> do not write to standard error if there are no errors.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by John J. Boyer.</p>
@@ -30,6 +30,5 @@ description: "lou_checktable – Test a liblouis Braille translation table"
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>lou_checktable</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>lou_checktable</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info liblouis</code></dd></dl>
+<dd> <code>info liblouis</code></dd></dl>
 <p> should give you access to the complete manual. </p>

@@ -13,13 +13,10 @@ description: "memcached_append_by_key – Appending to or Prepending to data on 
 <h2>SYNOPSIS</h2>
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
-<dt><code>memcached_return_t memcached_prepend(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, const char<i>&nbsp;<wbr>*value</i>, size_t<i>&nbsp;<wbr>value_length</i>, time_t<i>&nbsp;<wbr>expiration</i>, uint32_t<i>&nbsp;<wbr>flags</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_append(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, const char<i>&nbsp;<wbr>*value</i>, size_t<i>&nbsp;<wbr>value_length</i>, time_t<i>&nbsp;<wbr>expiration</i>, uint32_t<i>&nbsp;<wbr>flags</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_prepend_by_key(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*group_key</i>, size_t<i>&nbsp;<wbr>group_key_length</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, const char<i>&nbsp;<wbr>*value</i>, size_t<i>&nbsp;<wbr>value_length</i>, time_t<i>&nbsp;<wbr>expiration</i>, uint32_t<i>&nbsp;<wbr>flags</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_append_by_key(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*group_key</i>, size_t<i>&nbsp;<wbr>group_key_length</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, const char<i>&nbsp;<wbr>*value</i>, size_t<i>&nbsp;<wbr>value_length</i>, time_t<i>&nbsp;<wbr>expiration</i>, uint32_t<i>&nbsp;<wbr>flags</i>)</dt>
+<dt><code>memcached_return_t memcached_prepend(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, const char<i>&nbsp;*value</i>, size_t<i>&nbsp;value_length</i>, time_t<i>&nbsp;expiration</i>, uint32_t<i>&nbsp;flags</i>)</dt>
+<dt><code>memcached_return_t memcached_append(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, const char<i>&nbsp;*value</i>, size_t<i>&nbsp;value_length</i>, time_t<i>&nbsp;expiration</i>, uint32_t<i>&nbsp;flags</i>)</dt>
+<dt><code>memcached_return_t memcached_prepend_by_key(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*group_key</i>, size_t<i>&nbsp;group_key_length</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, const char<i>&nbsp;*value</i>, size_t<i>&nbsp;value_length</i>, time_t<i>&nbsp;expiration</i>, uint32_t<i>&nbsp;flags</i>)</dt>
+<dt><code>memcached_return_t memcached_append_by_key(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*group_key</i>, size_t<i>&nbsp;group_key_length</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, const char<i>&nbsp;*value</i>, size_t<i>&nbsp;value_length</i>, time_t<i>&nbsp;expiration</i>, uint32_t<i>&nbsp;flags</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

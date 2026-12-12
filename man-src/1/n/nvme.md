@@ -22,148 +22,112 @@ description: "nvme – the dumb pci-e storage utility"
 <h3>Main commands</h3>
 <p> <code><a href="/docs/linux/man/1-nvme-admin-passthru/">nvme-admin-passthru</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Admin Passthrough Command</dd></dl>
+<dd> Admin Passthrough Command</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-compare/">nvme-compare</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> IO Compare</dd></dl>
+<dd> IO Compare</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-error-log/">nvme-error-log</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Retrieve error logs</dd></dl>
+<dd> Retrieve error logs</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-flush/">nvme-flush</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Submit flush</dd></dl>
+<dd> Submit flush</dd></dl>
 <p> <code>nvme-dms</code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Submit Data Set Management</dd></dl>
+<dd> Submit Data Set Management</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-format/">nvme-format</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Format namespace(s)</dd></dl>
+<dd> Format namespace(s)</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-fw-activate/">nvme-fw-activate</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> F/W Activate</dd></dl>
+<dd> F/W Activate</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-fw-download/">nvme-fw-download</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> F/W Download</dd></dl>
+<dd> F/W Download</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-fw-log/">nvme-fw-log</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Retrieve f/w log</dd></dl>
+<dd> Retrieve f/w log</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-get-feature/">nvme-get-feature</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Get Features</dd></dl>
+<dd> Get Features</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-get-log/">nvme-get-log</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Generic Get Log</dd></dl>
+<dd> Generic Get Log</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-smart-log/">nvme-smart-log</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Retrieve Smart Log</dd></dl>
+<dd> Retrieve Smart Log</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-get-ns-id/">nvme-get-ns-id</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Retrieve namespace identifier</dd></dl>
+<dd> Retrieve namespace identifier</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-help/">nvme-help</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> NVMe CLI Help</dd></dl>
+<dd> NVMe CLI Help</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-id-ctrl/">nvme-id-ctrl</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Identify Controller</dd></dl>
+<dd> Identify Controller</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-id-ns/">nvme-id-ns</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Identify Namespace</dd></dl>
+<dd> Identify Namespace</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-create-ns/">nvme-create-ns</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Create a new namespace</dd></dl>
+<dd> Create a new namespace</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-delete-ns/">nvme-delete-ns</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Delete existing namespace</dd></dl>
+<dd> Delete existing namespace</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-attach-ns/">nvme-attach-ns</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Attach namespace</dd></dl>
+<dd> Attach namespace</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-detach-ns/">nvme-detach-ns</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Detach namespace</dd></dl>
+<dd> Detach namespace</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-io-passthru/">nvme-io-passthru</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> IO Passthrough Command</dd></dl>
+<dd> IO Passthrough Command</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-list-ns/">nvme-list-ns</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> List all nvme namespaces</dd></dl>
+<dd> List all nvme namespaces</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-list/">nvme-list</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> List all nvme controllers</dd></dl>
+<dd> List all nvme controllers</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-list-ctrl/">nvme-list-ctrl</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> List controller in NVMe subsystem</dd></dl>
+<dd> List controller in NVMe subsystem</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-read/">nvme-read</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Issue IO Read Command</dd></dl>
+<dd> Issue IO Read Command</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-write/">nvme-write</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Issue IO Write Command</dd></dl>
+<dd> Issue IO Write Command</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-write-zeroes/">nvme-write-zeroes</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Issue IO Write Zeroes Command</dd></dl>
+<dd> Issue IO Write Zeroes Command</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-write-uncor/">nvme-write-uncor</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Issue IO Write Uncorrectable Command</dd></dl>
+<dd> Issue IO Write Uncorrectable Command</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-resv-acquire/">nvme-resv-acquire</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Acquire Namespace Reservation</dd></dl>
+<dd> Acquire Namespace Reservation</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-resv-register/">nvme-resv-register</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Register Namespace Reservation</dd></dl>
+<dd> Register Namespace Reservation</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-resv-release/">nvme-resv-release</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Release Namespace Reservation</dd></dl>
+<dd> Release Namespace Reservation</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-resv-report/">nvme-resv-report</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Report Reservation Capabilities</dd></dl>
+<dd> Report Reservation Capabilities</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-security-recv/">nvme-security-recv</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Security Receive</dd></dl>
+<dd> Security Receive</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-security-send/">nvme-security-send</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Security Send</dd></dl>
+<dd> Security Send</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-set-feature/">nvme-set-feature</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Set Feature</dd></dl>
+<dd> Set Feature</dd></dl>
 <p> <code><a href="/docs/linux/man/1-nvme-show-regs/">nvme-show-regs</a></code>(1)</p>
 <dl>
-<dt>
-</dt><dd> Show NVMe Controller Registers</dd></dl>
+<dd> Show NVMe Controller Registers</dd></dl>
 <h2>FURTHER DOCUMENTATION</h2>
 <p> See the freely available references on the m[blue]<code>Official NVM-Express Site</code>m[][1].</p>
 <h2>AUTHORS</h2>
@@ -177,11 +141,9 @@ description: "nvme – the dumb pci-e storage utility"
 <dt> 1.</dt>
 <dd> Official NVM-Express Site</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://nvmexpress.org">http://nvmexpress.org</a></dd></dl>
+<dd> <a rel="nofollow" href="http://nvmexpress.org">http://nvmexpress.org</a></dd></dl>
 <dt> 2.</dt>
 <dd> Keith Busch</dd>
 <dl>
-<dt>
-</dt><dd> mailto:keith.busch [at] intel.com</dd></dl>
+<dd> mailto:keith.busch [at] intel.com</dd></dl>
 </dl>

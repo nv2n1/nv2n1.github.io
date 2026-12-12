@@ -37,10 +37,8 @@ description: "finger – user information lookup program"
 <dt><code>~/.nofinger </code></dt>
 <dd> If finger finds this file in a user&#8217;s home directory, it will, for finger requests originating outside the local host, firmly deny the existence of that user. For this to work, the finger program, as started by fingerd(8), must be able to see the .nofinger file. This generally means that the home directory containing the file must have the other-users-execute bit set (o+x). See <a href="/docs/linux/man/1-chmod/">chmod</a>(1). If you use this feature for privacy, please test it with &#8220;finger @localhost&#8221; before relying on it, just in case.</dd>
 <dt><code>~/.plan</code></dt>
-<dd>
-</dd><dt><code>~/.project</code></dt>
-<dd>
-</dd><dt><code>~/.pgpkey</code></dt>
+<dt><code>~/.project</code></dt>
+<dt><code>~/.pgpkey</code></dt>
 <dd> These files are printed as part of a long-format request. The .project file is limited to one line; the .plan file may be arbitrarily long.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-chfn/">chfn</a>(1), <a href="/docs/linux/man/1-passwd/">passwd</a>(1), <a href="/docs/linux/man/1-w/">w</a>(1), <a href="/docs/linux/man/1-who/">who</a>(1)</p>

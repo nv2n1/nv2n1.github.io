@@ -13,8 +13,7 @@ description: "ata_cable_80wire – return 80 wire cable type"
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>port</dd></dl>
+<dd>port</dd></dl>
 <h2>Description</h2>
 <p>Helper method for drivers which want to hardwire 80 wire cable detection.</p>
 <h2>Author</h2>

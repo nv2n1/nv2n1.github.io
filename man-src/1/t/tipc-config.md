@@ -5,6 +5,7 @@ name: "tipc-config"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tipc-config/"
+description: "tipc-config - tipc configuration"
 ---
 
 tipc-config - tipc configuration
@@ -71,10 +72,10 @@ tipc-config - tipc configuration
  
 
  Set up TIPC with network id 1234 and address 1.1.8 on eth0 
-&nbsp;<wbr>tipc-config -netid=1234 -a=1.1.8 -be=eth:eth0 
+&nbsp;tipc-config -netid=1234 -a=1.1.8 -be=eth:eth0 
 
  Display the name table 
-&nbsp;<wbr>tipc-config -nt 
+&nbsp;tipc-config -nt 
 
 <h2>SEE ALSO</h2>
 

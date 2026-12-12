@@ -13,8 +13,7 @@ description: "rio_clr_err_stopped – Clears port Error-stopped states."
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to RIO device control structure</dd></dl>
+<dd>Pointer to RIO device control structure</dd></dl>
 <p> <i>pnum</i></p>
 <dl>
 <dd>Switch port number to clear errors</dd></dl>

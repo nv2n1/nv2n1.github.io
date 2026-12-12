@@ -4,6 +4,7 @@ name: "stdiostream_category"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdiostream_category/"
+description: "std::iostream_category - std::iostream_category"
 ---
 
 std::iostream_category - std::iostream_category
@@ -42,14 +43,14 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Caught an ios_base::failure. 
-&nbsp;<wbr>&nbsp;Error code: 1 (unspecified iostream_category error) 
-&nbsp;<wbr>&nbsp;Error category: iostream
+&nbsp;&nbsp;Caught an ios_base::failure. 
+&nbsp;&nbsp;Error code: 1 (unspecified iostream_category error) 
+&nbsp;&nbsp;Error category: iostream
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;stream exception 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stream exception 
 failure <i>(public member class of std::ios_base)</i> 
 io_errc the IO stream error codes 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(enum)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(enum)</i> 
 <i>(C++11)</i> 

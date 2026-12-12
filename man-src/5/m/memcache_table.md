@@ -54,8 +54,7 @@ description: "memcache_table – Postfix memcache client configuration"
  key_format = postscreen:%s</pre>
 <p>The <code>key_format</code> parameter supports the following &#8216;%&#8217; expansions:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>%%</code></dt>
 <dd>This is replaced by a literal &#8216;%&#8217; character.</dd>
 <dt><code>%s</code></dt>

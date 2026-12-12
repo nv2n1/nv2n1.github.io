@@ -13,8 +13,7 @@ description: "regulator_set_voltage_time_sel – get raise/fall time"
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>regulator source device</dd></dl>
+<dd>regulator source device</dd></dl>
 <p> <i>old_selector</i></p>
 <dl>
 <dd>selector for starting voltage</dd></dl>
@@ -30,7 +29,7 @@ description: "regulator_set_voltage_time_sel – get raise/fall time"
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

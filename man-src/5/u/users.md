@@ -66,7 +66,7 @@ description: "users – user authorization file for the FreeRADIUS server"
 <dl>
 <dd>
 <pre>DEFAULT Auth-Type = System
-<br>
+<br/>
  Fall-Through = Yes</pre>
 </dd></dl>
 <dl>
@@ -74,11 +74,11 @@ description: "users – user authorization file for the FreeRADIUS server"
 <dl>
 <dd>
 <pre>DEFAULT Service-Type == Framed-User, Framed-Protocol == PPP
-<br>
+<br/>
  Service-Type = Framed-User,
-<br>
+<br/>
  Framed-Protocol = PPP,
-<br>
+<br/>
  Fall-Through = Yes</pre>
 </dd></dl>
 <dl>

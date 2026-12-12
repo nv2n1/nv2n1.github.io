@@ -14,8 +14,7 @@ description: "unicharset_extractor – extract unicharset from Tesseract boxfile
 <h2>DESCRIPTION</h2>
 <p> Tesseract needs to know the set of possible characters it can output. To generate the unicharset data file, use the unicharset_extractor program on the same training pages bounding box files as used for clustering: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 unicharset_extractor fontfile_1.box fontfile_2.box ...
 </pre>

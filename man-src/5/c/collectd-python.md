@@ -38,8 +38,7 @@ description: "collectd-python – Documentation of collectd's \"python plugin\""
 <p> The <code>collectd</code> module is <i>not</i> imported into the interpreter&#8217;s globals. You have to do it manually. Be sure to read the help text of the module, it can be used as a reference guide during coding. </p>
 <p> This interactive session will behave slightly differently from a daemonized collectd script as well as from a normal Python interpreter:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>1.</code> collectd will try to import the <code>readline</code> module to give you a decent way of entering your commands. The daemonized collectd won&#8217;t do that.</dd>
 <dt>&bull;</dt>
@@ -51,7 +50,7 @@ description: "collectd-python – Documentation of collectd's \"python plugin\""
 <p> There is an example script located in <code>contrib/python/getsigchld.py</code> to do this. If you import this from <i>collectd.conf</i> SIGCHLD will be handled normally and spawning processes from Python will work as intended.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>&lt;<code>Module</code> <i>Name</i>&gt; block</dt>
 <dd>This block may be used to pass on configuration settings to a Python module. The configuration is converted into an instance of the <code>Config</code> class which is passed to the registered configuration callback. See below for details about the <code>Config</code> class and how to register callbacks. </dd>
 <p> The <i>name</i> identifies the callback.</dl>
@@ -134,11 +133,9 @@ description: "collectd-python – Documentation of collectd's \"python plugin\""
 <p> Method resolution order:</p>
 <dl>
 <dt>Values</dt>
-<dd>
-</dd><dt>PluginData</dt>
-<dd>
-</dd><dt>object</dt>
-<dd></dd></dl>
+<dt>PluginData</dt>
+<dt>object</dt>
+</dl>
 <p> Methods defined here:</p>
 <dl>
 <dt><code>dispatch</code>([type][, values][, plugin_instance][, type_instance][, plugin][, host][, time][, interval]) -&gt; None.</dt>
@@ -162,11 +159,9 @@ description: "collectd-python – Documentation of collectd's \"python plugin\""
 <p> Method resolution order:</p>
 <dl>
 <dt>Notification</dt>
-<dd>
-</dd><dt>PluginData</dt>
-<dd>
-</dd><dt>object</dt>
-<dd></dd></dl>
+<dt>PluginData</dt>
+<dt>object</dt>
+</dl>
 <p> Methods defined here:</p>
 <dl>
 <dt><code>dispatch</code>([type][, values][, plugin_instance][, type_instance][, plugin][, host][, time][, interval]) -&gt; None. Dispatch a value list.</dt>
@@ -184,8 +179,7 @@ description: "collectd-python – Documentation of collectd's \"python plugin\""
 <dt><code>register_*</code>(<i>callback</i>[, <i>data</i>][, <i>name</i>]) -&gt; identifier</dt>
 <dd>There are eight different register functions to get callback for eight different events. With one exception all of them are called as shown above.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><i>callback</i> is a callable object that will be called every time the event is triggered.</dd>
 <dt>&bull;</dt>
@@ -219,14 +213,13 @@ description: "collectd-python – Documentation of collectd's \"python plugin\""
 <dd>The only argument passed is a <i>Notification</i> object. See above for the layout of this data type.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>unregister_*</code>(<i>identifier</i>) -&gt; None</dt>
 <dd>Removes a callback or data-set from collectd&#8217;s internal list of callback functions. Every <i>register_*</i> function has an <i>unregister_*</i> function. <i>identifier</i> is either the string that was returned by the register function or a callback function. The identifier will be constructed in the same way as for the register functions.</dd>
 <dt><code>get_dataset</code>(<i>name</i>) -&gt; <i>definition</i></dt>
 <dd>Returns the definition of a dataset specified by <i>name</i>. <i>definition</i> is a list of tuples, each representing one data source. Each tuple has 4 values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>name</dt>
 <dd>A string, the name of the data source.</dd>
 <dt>type</dt>
@@ -237,7 +230,7 @@ description: "collectd-python – Documentation of collectd's \"python plugin\""
 <dd>A float or None, the maximum value.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>flush</code>(<i>plugin[, timeout][, identifier]) &#8211;</i> None</dt>
 <dd>Flush one or all plugins. <i>timeout</i> and the specified <i>identifiers</i> are passed on to the registered flush-callbacks. If omitted, the timeout defaults to <tt>&quot;-1&quot;</tt>. The identifier defaults to None. If the <code>plugin</code> argument has been specified, only named plugin will be flushed.</dd>
 <dt><code>error</code>, <code>warning</code>, <code>notice</code>, <code>info</code>, <code>debug</code>(<i>message</i>)</dt>

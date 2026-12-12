@@ -51,26 +51,24 @@ description: "spatch – apply a semantic patch file to a set of C files"
 <dd> see short list of options</dd>
 <dt><code>-longhelp </code></dt>
 <dd> see all the available options in different categories</dd>
-<dt><code>-help, &#8211;help </code></dt>
+<dt><code>-help, --help </code></dt>
 <dd> show summary of options. </dd>
 </dl>
 <h2>EXAMPLES</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>./spatch -sp_file foo.cocci foo.c </p>
+<p>&nbsp;&nbsp;./spatch -sp_file foo.cocci foo.c </p>
 <p> Apply the semantic patch foo.cocci to the C file foo.c. The semantic patch is applied modulo a set of isomorphisms contained in standard.iso (standard.iso is by default located in /usr/local/share/coccinelle/standard.iso). A patch showing the effect of the application, if any, will be generated on the standard output. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>./spatch -sp_file foo.cocci foo.c -o&nbsp;<wbr>/tmp/newfoo.c </p>
+<p>&nbsp;&nbsp;./spatch -sp_file foo.cocci foo.c -o&nbsp;/tmp/newfoo.c </p>
 <p> The same as the above, except that a modified version of foo.c is stored in /tmp/newfoo.c. </p>
 <p> It is also possible to apply spatch to all of the C files in a directory: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>./spatch -cocci_file foo.cocci -dir foodir .&nbsp;<wbr> </p>
+<p>&nbsp;&nbsp;./spatch -cocci_file foo.cocci -dir foodir .&nbsp; </p>
 <p> If the semantic patch is not working as expected, the option -debug shows selection of information about the application of a semantic patch to a file or directory. </p>
 <h2>FILES</h2>
 <p> <i>/usr/local/share/coccinelle/standard.iso</i></p>
 <dl>
-<dt>
-</dt><dd> This file contains the default set of isomorphisms.</dd></dl>
+<dd> This file contains the default set of isomorphisms.</dd></dl>
 <p> <i>/usr/local/share/coccinelle/standard.h</i></p>
 <dl>
-<dt>
-</dt><dd> This file contains the default set of macro hints. </dd>
+<dd> This file contains the default set of macro hints. </dd>
 </dl>
 <h2>ENVIRONMENT</h2>
 <dl>

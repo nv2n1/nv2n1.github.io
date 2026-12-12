@@ -26,9 +26,9 @@ void endprotoent(void);
 <p> The <code>endprotoent</code>() function closes the connection to the database. </p>
 <p> The <i>protoent</i> structure is defined in <i>&lt;netdb.h&gt;</i> as follows: </p>
 <p> struct protoent {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;*p_name;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;official protocol name&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;**p_aliases;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;alias list&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;p_proto;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;protocol number&nbsp;*/ } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;*p_name;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;official protocol name&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;**p_aliases;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;alias list&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;p_proto;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;protocol number&nbsp;*/ } </p>
 <p> The members of the <i>protoent</i> structure are:</p>
 <dl>
 <dt><i>p_name</i></dt>

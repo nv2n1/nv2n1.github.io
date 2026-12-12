@@ -10,23 +10,22 @@ description: "docker-inspect – Return low-level information on a container or 
 
 <p> docker-inspect &#8211; Return low-level information on a container or image </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker inspect</code> [<code>&#8211;help</code>] [<code>-f</code>|<code>&#8211;format</code>[=<i>FORMAT</i>]] [<code>-s</code>|<code>&#8211;size</code>] [<code>&#8211;type</code>=<i>container</i>|<i>image</i>] CONTAINER|IMAGE [CONTAINER|IMAGE&#8230;] </p>
+<p> <code>docker inspect</code> [<code>--help</code>] [<code>-f</code>|<code>--format</code>[=<i>FORMAT</i>]] [<code>-s</code>|<code>--size</code>] [<code>--type</code>=<i>container</i>|<i>image</i>] CONTAINER|IMAGE [CONTAINER|IMAGE&#8230;] </p>
 <h2>DESCRIPTION</h2>
 <p> This displays all the information available in Docker for a given container or image. By default, this will render all results in a JSON array. If the container and image have the same name, this will return container JSON for unspecified type. If a format is specified, the given template will be executed for each result. </p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code><br/>
-&nbsp;<wbr>Print usage statement </p>
-<p> <code>-f</code>, <code>&#8211;format</code>=&quot;&quot;<br/>
-&nbsp;<wbr>Format the output using the given Go template. </p>
-<p> <code>-s</code>, <code>&#8211;size</code><br/>
-&nbsp;<wbr>Display total file sizes if the type is container. </p>
-<p> <code>&#8211;type</code>=&quot;<i>container</i>|<i>image</i>&quot;<br/>
-&nbsp;<wbr>Return JSON for specified type, permissible values are&nbsp;<wbr>&quot;image&quot;&nbsp;<wbr>or&nbsp;<wbr>&quot;container&quot; </p>
+<p> <code>--help</code><br/>
+&nbsp;Print usage statement </p>
+<p> <code>-f</code>, <code>--format</code>=&quot;&quot;<br/>
+&nbsp;Format the output using the given Go template. </p>
+<p> <code>-s</code>, <code>--size</code><br/>
+&nbsp;Display total file sizes if the type is container. </p>
+<p> <code>--type</code>=&quot;<i>container</i>|<i>image</i>&quot;<br/>
+&nbsp;Return JSON for specified type, permissible values are&nbsp;&quot;image&quot;&nbsp;or&nbsp;&quot;container&quot; </p>
 <h2>EXAMPLES</h2>
 <p> Get information about an image when image name conflicts with the container name, e.g. both image and container are named rhel7: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ docker inspect-- type = image rhel7
     [{
@@ -39,8 +38,7 @@ $ docker inspect-- type = image rhel7
 <h2>Getting information on a container</h2>
 <p> To get information on a container use its ID or instance name: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p>$ docker inspect d2cc496561d6<br/>
     [{<br/>
         &#8220;Id&#8221; : &#8220;d2cc496561d6d520cbc0236b4ba88c362c446a7619992123f11c809cded25b47&#8221;,<br/>
@@ -193,15 +191,13 @@ $ docker inspect-- type = image rhel7
 <h2>Getting the IP address of a container instance</h2>
 <p> To get the IP address of a container use: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p>$ docker inspect&#8211; format = &#8216;&#123;&#123;range .NetworkSettings.Networks}}&#123;&#123;.IPAddress}}&#123;&#123;end}}&#8217; d2cc496561d6 172.17.0.2
 </dd></dl>
 <h2>Listing all port bindings</h2>
 <p> One can loop over arrays and maps in the results to produce simple text output: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p>$ docker inspect&#8211; format = &#8216;&#123;&#123;range $p, $conf := .NetworkSettings.Ports}} \<br/>
   &#123;&#123;$p}} -&gt; &#123;&#123;(index $conf 0).HostPort}} &#123;&#123;end}}&#8217; d2cc496561d6 80 /<br/>
                             tcp-&gt;80
@@ -210,8 +206,7 @@ $ docker inspect-- type = image rhel7
 <p> &lt;<a rel="nofollow" href="https://golang.org/pkg/text/template/">https://golang.org/pkg/text/template/</a>&gt;. </p>
 <h2>Getting size information on a container</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p>$ docker inspect &#8211; s d2cc496561d6<br/>
                        [{<br/>
                            &#8220;SizeRw&#8221; : 0,<br/>
@@ -221,8 +216,7 @@ $ docker inspect-- type = image rhel7
 <h2>Getting information on an image</h2>
 <p> Use an image&#8217;s ID or name (e.g., repository/name[:tag]) to get information about the image: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ docker inspect ded7cd95e059
     [{

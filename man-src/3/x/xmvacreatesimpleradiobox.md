@@ -32,8 +32,7 @@ description: "XmVaCreateSimpleRadioBox — A RowColumn widget convenience creati
 <dt><code>XmVaRADIOBUTTON</code></dt>
 <dd>This is followed by four additional arguments. The set specifies one button in the RadioBox and some of its resource values. Following are the additional four arguments, in order:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>label</i></dt>
 <dd>The label string, of type <code>XmString</code>.</dd>
 <dt><i>mnemonic</i></dt>
@@ -48,8 +47,7 @@ description: "XmVaCreateSimpleRadioBox — A RowColumn widget convenience creati
 <dt><code>XtVaTypedArg</code></dt>
 <dd>This is followed by four additional arguments. The set specifies a resource and its value for the RowColumn widget. A resource type conversion is performed if necessary. Following are the additional four arguments, in this order:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>name</i></dt>
 <dd>The resource name, of type <code>String</code></dd>
 <dt><i>type</i></dt>

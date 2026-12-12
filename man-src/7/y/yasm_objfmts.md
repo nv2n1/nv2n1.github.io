@@ -10,7 +10,7 @@ description: "yasm_objfmts – Yasm Supported Object Formats"
 <p>yasm_objfmts &#8211; Yasm Supported Object Formats</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>yasm</code> <code>-f&nbsp;<wbr></code><i>objfmt</i> <i>&#8230;</i></dt></dl>
+<dt> <code>yasm</code> <code>-f&nbsp;</code><i>objfmt</i> <i>&#8230;</i></dt></dl>
 <h2>Description</h2>
 <dd>The standard Yasm distribution includes a number of modules for different object formats (Yasm&#8217;s primary output). </dd>
 <p> The object format is selected on the <code><a href="/docs/linux/man/1-yasm/">yasm</a></code>(1) command line by use of the <code>-f </code><i>objfmt</i> command line option.</p>

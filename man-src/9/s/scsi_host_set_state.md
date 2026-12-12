@@ -13,8 +13,7 @@ description: "scsi_host_set_state – Take the given host through the host state
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>scsi host to change the state of.</dd></dl>
+<dd>scsi host to change the state of.</dd></dl>
 <p> <i>state</i></p>
 <dl>
 <dd>state to change to.</dd></dl>

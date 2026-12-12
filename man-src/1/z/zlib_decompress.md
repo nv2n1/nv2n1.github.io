@@ -15,23 +15,20 @@ description: "zlib_decompress – decompress mysqlpump ZLIB-compressed output"
 <h2>DESCRIPTION</h2>
 <dd>The <code>zlib_decompress</code> utility decompresses <code>mysqlpump</code> output that was created using ZLIB compression. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
   <code>Note</code>  </dd>
 <p> If MySQL was configured with the <code>-DWITH_ZLIB=system</code> option, <code>zlib_decompress</code> is not built. In this case, the system <code>openssl zlib</code> command can be used instead. </p>
 </dl>
 <p> Invoke <code>zlib_decompress</code> like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>zlib_decompress </code><i>input_file</i><i>output_file</i>
 </pre>
 </dd></dl>
 <p> Example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>mysqlpump --compress-output=ZLIB &gt; dump.zlib</code>
 shell&gt; <code>zlib_decompress dump.zlib dump.txt</code>

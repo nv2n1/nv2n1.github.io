@@ -4,6 +4,7 @@ name: "stdassume_aligned"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdassume_aligned/"
+description: "std::assume_aligned - std::assume_aligned"
 ---
 
 std::assume_aligned - std::assume_aligned

@@ -4,6 +4,7 @@ name: "blk_delay_queue"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_delay_queue/"
+description: "blk_delay_queue - restart queueing after defined interval"
 ---
 
 blk_delay_queue - restart queueing after defined interval
@@ -15,7 +16,7 @@ blk_delay_queue - restart queueing after defined interval
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>The struct request_queue in question</dd></dl>
+<dl><dd>The struct request_queue in question</dd></dl>
  
 
  <i>msecs</i>

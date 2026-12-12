@@ -43,15 +43,15 @@ description: "mgd77convert – Convert MGD77 data to other file formats"
 <dd> Set the level of verification reporting [none] and where to send such reports [stderr]. Append a combination of <code>w</code> for warnings, <code>e</code> for errors, and <code>+</code> to send such log information to stdout.</dd>
 <dt><code>-V</code>[<i>level</i>] <i>(more &#8230;)</i></dt>
 <dd> Select verbosity level [c].</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To convert a large set of a77,h77 pairs to proper mgd77 files, try </p>

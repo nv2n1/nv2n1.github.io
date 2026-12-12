@@ -19,8 +19,7 @@ dblink_get_connections() returns text[]
 <p> Returns a text array of connection names, or NULL if none.</p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 SELECT dblink_get_connections();
 </pre>

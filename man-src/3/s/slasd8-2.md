@@ -25,7 +25,7 @@ description: "slasd8.f –"
  the arrays VF and VL, the first and last components of all the
  right singular vectors of the original bidiagonal matrix.
  SLASD8 is called from SLASD6.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>ICOMPQ</i> </dd>
@@ -86,7 +86,7 @@ description: "slasd8.f –"
  = 0: successful exit.
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.
  &gt; 0: if INFO = 1, a singular value did not converge</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

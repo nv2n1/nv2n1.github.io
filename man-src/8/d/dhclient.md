@@ -9,7 +9,7 @@ description: "dhclient – Dynamic Host Configuration Protocol Client"
 
 <p>dhclient &#8211; Dynamic Host Configuration Protocol Client</p>
 <h2>Synopsis</h2>
-<p><code>dhclient</code> [ <code>-4</code> | <code>-6</code> ] [ <code>-S</code> ] [ <code>-N</code> [ <code>-N&#8230;</code> ] ] [ <code>-T</code> [ <code>-T&#8230;</code> ] ] [ <code>-P</code> [ <code>-P&#8230;</code> ] ] <code>-R</code> ] [ <code>-i</code> ] [ <code>-I</code> ] [ <code>-4o6</code> <i>port</i> ] [ <code>-D</code> <i>LL|LLT</i> ] [ <code>-p</code> <i>port-number</i> ] [ <code>-d</code> ] [ <code>-df</code> <i>duid-lease-file</i> ] [ <code>-e</code> <i>VAR=value</i> ] [ <code>-q</code> ] [ <code>-1</code> ] [ <code>-r</code> | <code>-x</code> ] [ <code>-lf</code> <i>lease-file</i> ] [ <code>-pf</code> <i>pid-file</i> ] [ <code>&#8211;no-pid</code> ] [ <code>-cf</code> <i>config-file</i> ] [ <code>-sf</code> <i>script-file</i> ] [ <code>-s</code> <i>server-addr</i> ] [ <code>-g</code> <i>relay</i> ] [ <code>-n</code> ] [ <code>-nw</code> ] [ <code>-w</code> ] [ <code>&#8211;dad-wait-time</code> <i>seconds</i> ] [ <code>&#8211;prefix-len-hint</code> <i>length</i> ] [ <code>&#8211;decline-wait-time</code> <i>seconds</i> ] [ <code>-v</code> ] [ <code>&#8211;version</code> ] [ <i>if0</i> [ <i>&#8230;ifN</i> ] ]</p>
+<p><code>dhclient</code> [ <code>-4</code> | <code>-6</code> ] [ <code>-S</code> ] [ <code>-N</code> [ <code>-N&#8230;</code> ] ] [ <code>-T</code> [ <code>-T&#8230;</code> ] ] [ <code>-P</code> [ <code>-P&#8230;</code> ] ] <code>-R</code> ] [ <code>-i</code> ] [ <code>-I</code> ] [ <code>-4o6</code> <i>port</i> ] [ <code>-D</code> <i>LL|LLT</i> ] [ <code>-p</code> <i>port-number</i> ] [ <code>-d</code> ] [ <code>-df</code> <i>duid-lease-file</i> ] [ <code>-e</code> <i>VAR=value</i> ] [ <code>-q</code> ] [ <code>-1</code> ] [ <code>-r</code> | <code>-x</code> ] [ <code>-lf</code> <i>lease-file</i> ] [ <code>-pf</code> <i>pid-file</i> ] [ <code>--no-pid</code> ] [ <code>-cf</code> <i>config-file</i> ] [ <code>-sf</code> <i>script-file</i> ] [ <code>-s</code> <i>server-addr</i> ] [ <code>-g</code> <i>relay</i> ] [ <code>-n</code> ] [ <code>-nw</code> ] [ <code>-w</code> ] [ <code>--dad-wait-time</code> <i>seconds</i> ] [ <code>--prefix-len-hint</code> <i>length</i> ] [ <code>--decline-wait-time</code> <i>seconds</i> ] [ <code>-v</code> ] [ <code>--version</code> ] [ <i>if0</i> [ <i>&#8230;ifN</i> ] ]</p>
 <h2>Description</h2>
 <p>The Internet Systems Consortium DHCP Client, <code>dhclient</code>, provides a means for configuring one or more network interfaces using the Dynamic Host Configuration Protocol, BOOTP protocol, or if these protocols fail, by statically assigning an address.</p>
 <h2>Operation</h2>
@@ -63,11 +63,9 @@ description: "dhclient – Dynamic Host Configuration Protocol Client"
 <dd>Use a DUID with DHCPv4 clients. If no DUID is available in the lease file one will be constructed and saved. The DUID will be used to construct a RFC4361 style client id that will be included in the client&#8217;s messages. This client id can be overridden by setting a client id in the configuration file. Overriding the client id in this fashion is discouraged.</dd>
 <dt><code>-I</code></dt>
 <dd>Use the standard DDNS scheme from RFCs 4701 &amp; 4702.</dd>
-<dt>
-</dt><dt><code>&#8211;decline-wait-time</code><i>&nbsp;seconds</i></dt>
-<dd>
-</dd><dd>Specify the time (in seconds) that an IPv4 client should wait after declining an address before issuing a discover. The default is 10 seconds as recommended by RFC 2131, Section 3.1.5. A value of zero equates to no wait at all.</dd></dl>
-<p> <code>&#8211;version</code> Print version number and exit. </p>
+<dt><code>--decline-wait-time</code><i>&nbsp;seconds</i></dt>
+<dd>Specify the time (in seconds) that an IPv4 client should wait after declining an address before issuing a discover. The default is 10 seconds as recommended by RFC 2131, Section 3.1.5. A value of zero equates to no wait at all.</dd></dl>
+<p> <code>--version</code> Print version number and exit. </p>
 <p> <i>Options available for DHCPv6 mode:</i></p>
 <dl>
 <dt><code>-S</code></dt>
@@ -83,13 +81,13 @@ description: "dhclient – Dynamic Host Configuration Protocol Client"
 <dd>Override the default when selecting the type of DUID to use. By default, DHCPv6 <code>dhclient</code> creates an identifier based on the link-layer address (DUID-LL) if it is running in stateless mode (with <code>-S</code>, not requesting an address), or it creates an identifier based on the link-layer address plus a timestamp (DUID-LLT) if it is running in stateful mode (without <code>-S</code>, requesting an address). When DHCPv4 is configured to use a DUID using <code>-i</code> option the default is to use a DUID-LLT. <code>-D</code> overrides these default, with a value of either <i>LL</i> or <i>LLT</i>.</dd>
 <dt><code>-N</code></dt>
 <dd>Restore normal address query for IPv6. This implies <code>-6</code>. It is used to restore normal operation after using <code>-T</code> or <code>-P</code>. Multiple addresses can be requested with multiple <code>-N</code> flags.</dd>
-<dt><code>&#8211;address-prefix-len</code><i>&nbsp;length</i></dt>
+<dt><code>--address-prefix-len</code><i>&nbsp;length</i></dt>
 <dd>Specify the length of the prefix for IPv6 addresses. This value is passed by dhclient into the client script via the environment variable, ip6_prefixlen, when binding IPv6 addresses. The default value is 128. Alternatively you may change the default at compile time by setting DHCLIENT_DEFAULT_PREFIX_LEN in includes/site.h.</dd></dl>
 <dl>
-<dt><code>&#8211;dad-wait-time</code><i>&nbsp;seconds</i></dt>
+<dt><code>--dad-wait-time</code><i>&nbsp;seconds</i></dt>
 <dd>Specify maximum time (in seconds) that the client should wait for the duplicate address detection (DAD) to complete on an interface. This value is propagated to the dhclient script in a dad_wait_time environment variable. If any of the IPv6 addresses on the interface are tentative (DAD is in progress), the script will wait for the specified number of seconds for DAD to complete. If the script ignores this variable the parameter has no effect.</dd></dl>
 <dl>
-<dt><code>&#8211;prefix-len-hint</code><i>&nbsp;length</i></dt>
+<dt><code>--prefix-len-hint</code><i>&nbsp;length</i></dt>
 <dd>When used in conjunction with -P, it directs the client to use the given length to use a prefix hint of, &quot;::/length&quot;, when requesting new prefixes.</dd></dl>
 <p> <i>Modifying default file locations:</i> The following options can be used to modify the locations a client uses for its files. They can be particularly useful if, for example, <code>/var/lib/dhcp</code> or <code>/var/run</code> have not been mounted when the DHCP client is started.</p>
 <dl>
@@ -101,7 +99,7 @@ description: "dhclient – Dynamic Host Configuration Protocol Client"
 <dd>Path to the lease database file. If unspecified, the default <code>/var/lib/dhcp/dhclient.leases</code> is used. See <code><a href="/docs/linux/man/5-dhclient-leases/">dhclient.leases</a>(5)</code> for a description of this file.</dd>
 <dt><code>-pf</code><i>&nbsp;pid-file</i></dt>
 <dd>Path to the process ID file. If unspecified, the default <code>/var/run/dhclient.pid</code> is used.</dd>
-<dt><code>&#8211;no-pid</code></dt>
+<dt><code>--no-pid</code></dt>
 <dd>Option to disable writing pid files. By default the program will write a pid file. If the program is invoked with this option it will not attempt to kill any existing client processes even if invoked with <code>-r</code> or <code>-x</code>.</dd>
 <dt><code>-sf</code><i>&nbsp;script-file</i></dt>
 <dd>Path to the network configuration script invoked by <code>dhclient</code> when it gets a lease. If unspecified, the default <code>/sbin/dhclient-script</code> is used. See <code><a href="/docs/linux/man/8-dhclient-script/">dhclient-script</a>(8)</code> for a description of this file.</dd></dl>

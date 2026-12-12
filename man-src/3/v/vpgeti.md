@@ -14,20 +14,17 @@ description: "vpGeti, vpGetd, vpGetp – get the value of an option"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpGeti(</code><i>vpc, option, iptr</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>option;</i></dd>
 <dd>int *<i>iptr;</i>  vpResult</dd>
 <dl>
 <dt> <code>vpGetd(</code><i>vpc, option, dptr</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>option;</i></dd>
 <dd>double *<i>dptr;</i>  vpResult</dd>
 <dl>
 <dt> <code>vpGetp(</code><i>vpc, option, pptr</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>option;</i></dd>
 <dd>void *<i>pptr;</i></dd></dl>
 <h2>Arguments</h2>
@@ -90,16 +87,11 @@ description: "vpGeti, vpGetd, vpGetp – get the value of an option"
 <dt>VP_SHADE_WEIGHT_FIELD</dt>
 <dd>Get the field number used for indexing the shading lookup table for weight values (see <a href="/docs/linux/man/3-vpsetlookupshader/">vpSetLookupShader</a>(3)).</dd>
 <dt>VP_LIGHT0</dt>
-<dd>
-</dd><dt>VP_LIGHT1</dt>
-<dd>
-</dd><dt>VP_LIGHT2</dt>
-<dd>
-</dd><dt>VP_LIGHT3</dt>
-<dd>
-</dd><dt>VP_LIGHT4</dt>
-<dd>
-</dd><dt>VP_LIGHT5</dt>
+<dt>VP_LIGHT1</dt>
+<dt>VP_LIGHT2</dt>
+<dt>VP_LIGHT3</dt>
+<dt>VP_LIGHT4</dt>
+<dt>VP_LIGHT5</dt>
 <dd>The retrieved value is nonzero if the corresponding light is enabled, or 0 if it is disabled.</dd>
 <dt>VP_LIGHT_BOTH_SIDES</dt>
 <dd>The retrieved value is nonzero if two-sided lighting is enabled (see <a href="/docs/linux/man/3-vpsetlight/">vpSetLight</a>(3)), or 0 if it is disabled.</dd>
@@ -134,16 +126,12 @@ description: "vpGeti, vpGetd, vpGetp – get the value of an option"
 <dt>VP_INT_HEIGHT_HINT</dt>
 <dd>Get the current hint for the height (in pixels) of the intermediate image (see <a href="/docs/linux/man/3-vprenderrawvolume/">vpRenderRawVolume</a>(3)).</dd>
 <dt>VP_VIEW_X_AXIS</dt>
-<dd>
-</dd><dt>VP_VIEW_Y_AXIS</dt>
-<dd>
-</dd><dt>VP_VIEW_Z_AXIS</dt>
+<dt>VP_VIEW_Y_AXIS</dt>
+<dt>VP_VIEW_Z_AXIS</dt>
 <dd>The retrieved value is non-zero if computing a preclassified volume for the corresponding major viewing axis is enabled (see <a href="/docs/linux/man/3-vpclassifyvolume/">vpClassifyVolume</a>(3)).</dd>
 <dt>VP_VIEW_X_SIZE</dt>
-<dd>
-</dd><dt>VP_VIEW_Y_SIZE</dt>
-<dd>
-</dd><dt>VP_VIEW_Z_SIZE</dt>
+<dt>VP_VIEW_Y_SIZE</dt>
+<dt>VP_VIEW_Z_SIZE</dt>
 <dd>Get the size (in bytes) of the preclassified volume for the corresponding major viewing axis.</dd>
 <dt>VP_MMOCTREE_THRESHOLDS</dt>
 <dd>Get the current min-max octree range thresholds. <i>iptr</i> must point to an array of integers containing one entry for each threshold (use VP_CLASSIFY_FIELD_COUNT to determine the number of thresholds, which equals the number of arguments to the opacity transfer function).</dd>

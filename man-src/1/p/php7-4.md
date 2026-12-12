@@ -26,100 +26,76 @@ description: "php – PHP Command Line Interface 'CLI'"
 <p> If none of -r -f -B -R -F -E or -S is present but a single parameter is given then this parameter is taken as the filename to parse and execute (same as with -f). If no parameter is present then the standard input is read and executed.</p>
 <h2>Options</h2>
 <dl COMPACT>
-<dd><code>&#8211;interactive</code></dd>
+<dd><code>--interactive</code></dd>
 <dd><code>-a</code> Run PHP interactively. This lets you enter snippets of PHP code that directly get executed. When readline support is enabled you can edit the lines and also have history support.</dd>
-<dt><code>&#8211;bindpath </code><i>address:port</i>|<i>port</i></dt>
-<dd>
-</dd><dd><code>-b </code><i>address:port</i>|<i>port</i> Bind Path for external FASTCGI Server mode (CGI only).</dd>
-<dt><code>&#8211;no-chdir</code></dt>
-<dd>
-</dd><dd><code>-C</code> Do not chdir to the script&#8217;s directory (CGI only).</dd>
-<dt><code>&#8211;no-header</code></dt>
-<dd>
-</dd><dd><code>-q</code> Quiet-mode. Suppress HTTP header output (CGI only).</dd>
-<dt><code>&#8211;timing </code><i>count</i></dt>
-<dd>
-</dd><dd><code>-T </code><i>count</i> Measure execution time of script repeated count times (CGI only).</dd>
-<dt><code>&#8211;php-ini </code><i>path</i>|<i>file</i></dt>
-<dd>
-</dd><dd><code>-c </code><i>path</i>|<i>file</i> Look for <code>php.ini</code> file in the directory <i>path</i> or use the specified <i>file</i></dd>
-<dt><code>&#8211;no-php-ini</code></dt>
-<dd>
-</dd><dd><code>-n</code> No <code>php.ini</code> file will be used</dd>
-<dt><code>&#8211;define </code><i>foo</i>[=<i>bar</i>]</dt>
-<dd>
-</dd><dd><code>-d </code><i>foo</i>[=<i>bar</i>] Define INI entry <i>foo</i> with value <i>bar</i></dd>
+<dt><code>--bindpath </code><i>address:port</i>|<i>port</i></dt>
+<dd><code>-b </code><i>address:port</i>|<i>port</i> Bind Path for external FASTCGI Server mode (CGI only).</dd>
+<dt><code>--no-chdir</code></dt>
+<dd><code>-C</code> Do not chdir to the script&#8217;s directory (CGI only).</dd>
+<dt><code>--no-header</code></dt>
+<dd><code>-q</code> Quiet-mode. Suppress HTTP header output (CGI only).</dd>
+<dt><code>--timing </code><i>count</i></dt>
+<dd><code>-T </code><i>count</i> Measure execution time of script repeated count times (CGI only).</dd>
+<dt><code>--php-ini </code><i>path</i>|<i>file</i></dt>
+<dd><code>-c </code><i>path</i>|<i>file</i> Look for <code>php.ini</code> file in the directory <i>path</i> or use the specified <i>file</i></dd>
+<dt><code>--no-php-ini</code></dt>
+<dd><code>-n</code> No <code>php.ini</code> file will be used</dd>
+<dt><code>--define </code><i>foo</i>[=<i>bar</i>]</dt>
+<dd><code>-d </code><i>foo</i>[=<i>bar</i>] Define INI entry <i>foo</i> with value <i>bar</i></dd>
 <dt><code>-e</code></dt>
 <dd>Generate extended information for debugger/profiler</dd>
-<dt><code>&#8211;file </code><i>file</i></dt>
-<dd>
-</dd><dd><code>-f </code><i>file</i> Parse and execute <i>file</i></dd>
-<dt><code>&#8211;help</code></dt>
-<dd>
-</dd><dd><code>-h</code> This help</dd>
-<dt><code>&#8211;hide-args</code></dt>
-<dd>
-</dd><dd><code>-H</code> Hide script name (<i>file</i>) and parameters (<i>args&#8230;</i>) from external tools. For example you may want to use this when a php script is started as a daemon and the command line contains sensitive data such as passwords.</dd>
-<dt><code>&#8211;info</code></dt>
-<dd>
-</dd><dd><code>-i</code> PHP information and configuration</dd>
-<dt><code>&#8211;syntax-check</code></dt>
-<dd>
-</dd><dd><code>-l</code> Syntax check only (lint)</dd>
-<dt><code>&#8211;modules</code></dt>
-<dd>
-</dd><dd><code>-m</code> Show compiled in modules</dd>
-<dt><code>&#8211;run </code><i>code</i></dt>
-<dd>
-</dd><dd><code>-r </code><i>code</i> Run PHP <i>code</i> without using script tags <code>&#8216;&lt;?..?&gt;&#8217;</code></dd>
-<dt><code>&#8211;process-begin </code><i>code</i></dt>
-<dd>
-</dd><dd><code>-B </code><i>begin_code</i> Run PHP <i>begin_code</i> before processing input lines</dd>
-<dt><code>&#8211;process-code </code><i>code</i></dt>
-<dd>
-</dd><dd><code>-R </code><i>code</i> Run PHP <i>code</i> for every input line</dd>
-<dt><code>&#8211;process-file </code><i>file</i></dt>
-<dd>
-</dd><dd><code>-F </code><i>file</i> Parse and execute <i>file</i> for every input line</dd>
-<dt><code>&#8211;process-end </code><i>code</i></dt>
-<dd>
-</dd><dd><code>-E </code><i>end_code</i> Run PHP <i>end_code</i> after processing all input lines</dd>
-<dt><code>&#8211;syntax-highlight</code></dt>
-<dd>
-</dd><dd><code>-s</code> Output HTML syntax highlighted source</dd>
-<dt><code>&#8211;server </code><i>addr:port</i></dt>
-<dd>
-</dd><dd><code>-S </code><i>addr:port</i> Start built-in web server on the given local address and port</dd>
-<dt><code>&#8211;docroot </code><i>docroot</i></dt>
-<dd>
-</dd><dd><code>-t </code><i>docroot</i> Specify the document root to be used by the built-in web server</dd>
-<dt><code>&#8211;version</code></dt>
-<dd>
-</dd><dd><code>-v</code> Version number</dd>
-<dt><code>&#8211;strip</code></dt>
-<dd>
-</dd><dd><code>-w</code> Output source with stripped comments and whitespace</dd>
-<dt><code>&#8211;zend-extension </code><i>file</i></dt>
-<dd>
-</dd><dd><code>-z </code><i>file</i> Load Zend extension <i>file</i></dd>
+<dt><code>--file </code><i>file</i></dt>
+<dd><code>-f </code><i>file</i> Parse and execute <i>file</i></dd>
+<dt><code>--help</code></dt>
+<dd><code>-h</code> This help</dd>
+<dt><code>--hide-args</code></dt>
+<dd><code>-H</code> Hide script name (<i>file</i>) and parameters (<i>args&#8230;</i>) from external tools. For example you may want to use this when a php script is started as a daemon and the command line contains sensitive data such as passwords.</dd>
+<dt><code>--info</code></dt>
+<dd><code>-i</code> PHP information and configuration</dd>
+<dt><code>--syntax-check</code></dt>
+<dd><code>-l</code> Syntax check only (lint)</dd>
+<dt><code>--modules</code></dt>
+<dd><code>-m</code> Show compiled in modules</dd>
+<dt><code>--run </code><i>code</i></dt>
+<dd><code>-r </code><i>code</i> Run PHP <i>code</i> without using script tags <code>&#8216;&lt;?..?&gt;&#8217;</code></dd>
+<dt><code>--process-begin </code><i>code</i></dt>
+<dd><code>-B </code><i>begin_code</i> Run PHP <i>begin_code</i> before processing input lines</dd>
+<dt><code>--process-code </code><i>code</i></dt>
+<dd><code>-R </code><i>code</i> Run PHP <i>code</i> for every input line</dd>
+<dt><code>--process-file </code><i>file</i></dt>
+<dd><code>-F </code><i>file</i> Parse and execute <i>file</i> for every input line</dd>
+<dt><code>--process-end </code><i>code</i></dt>
+<dd><code>-E </code><i>end_code</i> Run PHP <i>end_code</i> after processing all input lines</dd>
+<dt><code>--syntax-highlight</code></dt>
+<dd><code>-s</code> Output HTML syntax highlighted source</dd>
+<dt><code>--server </code><i>addr:port</i></dt>
+<dd><code>-S </code><i>addr:port</i> Start built-in web server on the given local address and port</dd>
+<dt><code>--docroot </code><i>docroot</i></dt>
+<dd><code>-t </code><i>docroot</i> Specify the document root to be used by the built-in web server</dd>
+<dt><code>--version</code></dt>
+<dd><code>-v</code> Version number</dd>
+<dt><code>--strip</code></dt>
+<dd><code>-w</code> Output source with stripped comments and whitespace</dd>
+<dt><code>--zend-extension </code><i>file</i></dt>
+<dd><code>-z </code><i>file</i> Load Zend extension <i>file</i></dd>
 <dt><i>args&#8230;</i></dt>
-<dd>Arguments passed to script. Use <code>&#8216;&#8211;&#8216;</code> <i>args</i> when first argument starts with <code>&#8216;-&#8216;</code> or script is read from stdin</dd>
-<dt><code>&#8211;rfunction</code></dt>
+<dd>Arguments passed to script. Use <code>&#8216;--&#8216;</code> <i>args</i> when first argument starts with <code>&#8216;-&#8216;</code> or script is read from stdin</dd>
+<dt><code>--rfunction</code></dt>
 <dd><i>name</i></dd>
-<dd><code>&#8211;rf</code> <i>name</i> Shows information about function <code>name</code></dd>
-<dt><code>&#8211;rclass</code></dt>
+<dd><code>--rf</code> <i>name</i> Shows information about function <code>name</code></dd>
+<dt><code>--rclass</code></dt>
 <dd><i>name</i></dd>
-<dd><code>&#8211;rc</code> <i>name</i> Shows information about class <code>name</code></dd>
-<dt><code>&#8211;rextension</code></dt>
+<dd><code>--rc</code> <i>name</i> Shows information about class <code>name</code></dd>
+<dt><code>--rextension</code></dt>
 <dd><i>name</i></dd>
-<dd><code>&#8211;re</code> <i>name</i> Shows information about extension <code>name</code></dd>
-<dt><code>&#8211;rzendextension</code></dt>
+<dd><code>--re</code> <i>name</i> Shows information about extension <code>name</code></dd>
+<dt><code>--rzendextension</code></dt>
 <dd><i>name</i></dd>
-<dd><code>&#8211;rz</code> <i>name</i> Shows information about Zend extension <code>name</code></dd>
-<dt><code>&#8211;rextinfo</code></dt>
+<dd><code>--rz</code> <i>name</i> Shows information about Zend extension <code>name</code></dd>
+<dt><code>--rextinfo</code></dt>
 <dd><i>name</i></dd>
-<dd><code>&#8211;ri</code> <i>name</i> Shows configuration for extension <code>name</code></dd>
-<dt><code>&#8211;ini</code></dt>
+<dd><code>--ri</code> <i>name</i> Shows configuration for extension <code>name</code></dd>
+<dt><code>--ini</code></dt>
 <dd>Show configuration file names</dd></dl>
 <h2>Files</h2>
 <dl COMPACT>

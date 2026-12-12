@@ -15,19 +15,19 @@ description: "PAPI_disable_component_by_name –"
  component does not exist
 etval ENOINIT
  unable to disable the component, the library has already been initialized
-<br>
+<br/>
 aram component_name
  name of the component to disable.
-<br>
+<br/>
 ar Example:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre> int result;
  result = PAPI_disable_component_by_name(&quot;example&quot;);
  if (result==PAPI_OK)
  printf(&quot;component //...
  PAPI_library_init(PAPI_VER_CURRENT);
 * </pre>
-<p>&nbsp;<wbr><code>PAPI_disable_component_by_name()</code>&nbsp;<wbr>allows the user to disable a component before&nbsp;<wbr><code>PAPI_library_init()</code>&nbsp;<wbr>time. This is useful if the user knows they do not with to use events from that component and want to reduce the PAPI library overhead. </p>
+<p>&nbsp;<code>PAPI_disable_component_by_name()</code>&nbsp;allows the user to disable a component before&nbsp;<code>PAPI_library_init()</code>&nbsp;time. This is useful if the user knows they do not with to use events from that component and want to reduce the PAPI library overhead. </p>
 <p> <code>PAPI_disable_component_by_name()</code> must be called before <code>PAPI_library_init()</code>. </p>
 <p> <code>See Also:</code></p>
 <dl COMPACT>

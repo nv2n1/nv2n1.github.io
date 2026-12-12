@@ -4,6 +4,7 @@ name: "free_percpu_irq"
 section: "9"
 letter: "f"
 url: "/docs/linux/man/9-free_percpu_irq/"
+description: "free_percpu_irq - free an interrupt allocated with request_percpu_irq"
 ---
 
 free_percpu_irq - free an interrupt allocated with request_percpu_irq
@@ -15,7 +16,7 @@ free_percpu_irq - free an interrupt allocated with request_percpu_irq
 <h2>Arguments</h2>
 
 <i>irq</i>
-<dl><dd></dd><dd>Interrupt line to free</dd></dl>
+<dl><dd>Interrupt line to free</dd></dl>
  
 
  <i>dev_id</i>

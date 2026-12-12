@@ -51,12 +51,9 @@ description: "SDL_AudioCVT – Audio Conversion Structure"
 <p> Many of the fields in the <code>SDL_AudioCVT</code> structure should be considered private and their function will not be discussed here.</p>
 <dl COMPACT>
 <dt><code>Uint8 *</code><code>buf</code></dt>
-<dd>
-</dd><dt><code>int</code> <code>len</code></dt>
-<dd>
-</dd><dt><code>int</code> <code>len_mult</code></dt>
-<dd>
-</dd><dt><code>double</code> <code>len_ratio</code></dt>
-<dd></dd></dl>
+<dt><code>int</code> <code>len</code></dt>
+<dt><code>int</code> <code>len_mult</code></dt>
+<dt><code>double</code> <code>len_ratio</code></dt>
+</dl>
 <h2>See Also</h2>
 <p><i></i><code>SDL_BuildAudioCVT</code>, <i></i><code>SDL_ConvertAudio</code>, <i></i><code>SDL_AudioSpec</code></p>

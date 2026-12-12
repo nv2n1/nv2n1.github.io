@@ -4,6 +4,7 @@ name: "stdexperimentalobserver_ptrreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalobserver_ptrreset/"
+description: "std::experimental::observer_ptr<W>::reset - std::experimental::observer_ptr<W>::reset"
 ---
 
 std::experimental::observer_ptr&lt;W&gt;::reset - std::experimental::observer_ptr&lt;W&gt;::reset
@@ -25,5 +26,5 @@ ptr - pointer to a new object to watch
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns a pointer to the watched object and stops watching the object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns a pointer to the watched object and stops watching the object 
 release <i>(public member function)</i> 

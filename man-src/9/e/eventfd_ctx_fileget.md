@@ -4,6 +4,7 @@ name: "eventfd_ctx_fileget"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-eventfd_ctx_fileget/"
+description: "eventfd_ctx_fileget - Acquires a reference to the internal eventfd context."
 ---
 
 eventfd_ctx_fileget - Acquires a reference to the internal eventfd context.

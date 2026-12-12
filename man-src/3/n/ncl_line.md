@@ -4,6 +4,7 @@ name: "ncl_line"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_line/"
+description: "LINE - draws a line from the point (X1,Y1) to the point (X2,Y2). The \"pen\" (for subsequent calls to FRSTPT, VECTOR, PLOTIF, and PLOTIT) is left at (X2,Y2)."
 ---
 
 LINE - draws a line from the point (X1,Y1) to the point (X2,Y2). The &quot;pen&quot; (for subsequent calls to FRSTPT, VECTOR, PLOTIF, and PLOTIT) is left at (X2,Y2). 

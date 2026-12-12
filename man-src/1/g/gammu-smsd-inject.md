@@ -17,11 +17,11 @@ description: "gammu-smsd-inject – Inject messages into queue of SMS daemon for
 <p> Support for this program depends on features available in currently used SMSD service backend, currently only files (<a href="/docs/linux/man/7-gammu-smsd-files/">gammu-smsd-files</a>(7)) does not support this feature. </p>
 <p> Program accepts following options (please note that long options might be not accepted on some platforms):</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Shows help.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Shows version information and compiled in features.</dd>
-<dt><code>-c</code>, <code>&#8211;config</code>=<i>file</i></dt>
+<dt><code>-c</code>, <code>--config</code>=<i>file</i></dt>
 <dd> Configuration file to use, default is /etc/gammu-smsdrc, on Windows there is no default and configuration file path has to be always specified.</dd></dl>
 <p> For description of message types and their parameters, please check <a href="/docs/linux/man/1-gammu/">gammu</a>(1). The options are identical to ones you can use for gammu sendsms. </p>
 <h2>EXAMPLE</h2>
@@ -56,9 +56,9 @@ description: "gammu-smsd-inject – Inject messages into queue of SMS daemon for
 <h2>REPORTING BUGS</h2>
 <p> Please report bugs to &lt;<a rel="nofollow" href="http://bugs.cihar.com">http://bugs.cihar.com</a>&gt;. </p>
 <p> Before reporting a bug, please enable verbose logging in SMSD configuration: </p>
-<p>&nbsp;<wbr>[gammu]<br/>
-&nbsp;<wbr>logformat&nbsp;<wbr>=&nbsp;<wbr>textall </p>
-<p>&nbsp;<wbr>[smsd]<br/>
-&nbsp;<wbr>debuglevel&nbsp;<wbr>=&nbsp;<wbr>255<br/>
-&nbsp;<wbr>logfile&nbsp;<wbr>=&nbsp;<wbr>smsd.log </p>
+<p>&nbsp;[gammu]<br/>
+&nbsp;logformat&nbsp;=&nbsp;textall </p>
+<p>&nbsp;[smsd]<br/>
+&nbsp;debuglevel&nbsp;=&nbsp;255<br/>
+&nbsp;logfile&nbsp;=&nbsp;smsd.log </p>
 <p> and include this verbose log within bug report. </p>

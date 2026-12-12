@@ -16,45 +16,37 @@ description: "guilt-new – Create a new patch"
 <h2>OPTIONS</h2>
 <p> -f</p>
 <dl>
-<dt>
-</dt><dd> Force patch creation if there are unrefreshed changes. These changes will get automatically imported into the new patch.</dd></dl>
+<dd> Force patch creation if there are unrefreshed changes. These changes will get automatically imported into the new patch.</dd></dl>
 <p> -s</p>
 <dl>
-<dt>
-</dt><dd> Add a Signed-off-by with your committer identifier string to the patch message.</dd></dl>
+<dd> Add a Signed-off-by with your committer identifier string to the patch message.</dd></dl>
 <p> -e</p>
 <dl>
-<dt>
-</dt><dd> Edit the patch message interactively. This option can be combined with -s to easily sign off on the patch.</dd></dl>
+<dd> Edit the patch message interactively. This option can be combined with -s to easily sign off on the patch.</dd></dl>
 <p> -m &lt;message&gt;</p>
 <dl>
-<dt>
-</dt><dd> The &quot;&lt;message&gt;&quot; string will used as the commit message. This option can be combined with -s to easily sign off on the patch.</dd></dl>
+<dd> The &quot;&lt;message&gt;&quot; string will used as the commit message. This option can be combined with -s to easily sign off on the patch.</dd></dl>
 <p> &lt;patchname&gt;</p>
 <dl>
-<dt>
-</dt><dd> Name of the patch to create. This must be a legal relative pathname string. For example, &quot;foo&quot;, &quot;foo/bar&quot;, and &quot;foo/bar/foobar&quot; are all valid.</dd></dl>
+<dd> Name of the patch to create. This must be a legal relative pathname string. For example, &quot;foo&quot;, &quot;foo/bar&quot;, and &quot;foo/bar/foobar&quot; are all valid.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Create a new patch called <i>foobar</i>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ guilt-new foobar
 </pre>
 </dd></dl>
 <p> Create a patch called <i>foo</i> and supply a patch description interactively: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ guilt-new -e foo
 </pre>
 </dd></dl>
 <p> Create a patch called <i>bar</i> with a provided patch description and sign off on the patch: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ guilt-new -s -m patch-fu bar
 </pre>
@@ -70,6 +62,5 @@ $ guilt-new -s -m patch-fu bar
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 </dl>

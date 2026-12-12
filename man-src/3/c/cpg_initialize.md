@@ -18,8 +18,7 @@ description: "cpg_initialize – Create a new connection to the CPG service"
 <p> Every time an CPG event occurs within the joined group, one of the callbacks specified by the argument <i>callbacks</i> is called. The callback functions are described by the following type definitions: </p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 typedef void (*cpg_deliver_fn_t)(
     cpg_handle_t handle,
@@ -40,8 +39,7 @@ typedef void (*cpg_confchg_fn_t)(
 <p> The <i>callbacks</i> argument is of the type:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 typedef struct {<br/>
     cpg_deliver_fn_t cpg_deliver_fn;<br/>
     cpg_confchg_fn_t cpg_confchg_fn;<br/>
@@ -52,8 +50,7 @@ typedef struct {<br/>
 <p> The <i>cpg_address</i> structure is defined</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 struct cpg_address {
     unsigned int nodeid;
@@ -66,8 +63,7 @@ struct cpg_address {
 <p> where nodeid is a 32 bit unique node identifier, pid is the process ID of the process that has joined/left the group or sent the message, and reason is an integer code indicating why the node joined/left the group. </p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 CPG_REASON_JOIN     - the process joined a group using cpg_join().
 CPG_REASON_LEAVE    - the process left a group using cpg_leave()

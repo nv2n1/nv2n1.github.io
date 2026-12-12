@@ -20,6 +20,6 @@ description: "QuantLib::TreeLattice1D – One-dimensional tree-based lattice."
 <p>One-dimensional tree-based lattice. </p>
 <p> Derived classes must implement the following interface: </p>
 <pre> Real underlying(Size i, Size index) const;</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for QuantLib from the source code.</p>

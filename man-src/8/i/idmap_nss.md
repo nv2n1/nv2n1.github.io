@@ -4,6 +4,7 @@ name: "idmap_nss"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-idmap_nss/"
+description: "idmap_nss - Samba's idmap_nss Backend for Winbind"
 ---
 
 idmap_nss - Samba's idmap_nss Backend for Winbind

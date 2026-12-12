@@ -20,8 +20,7 @@ description: "jhat – Java Heap Analysis Tool"
 <p>The <code>jhat</code> command parses a java heap dump file and launches a webserver. jhat enables you to browse heap dumps using your favorite webbrowser. jhat supports pre-designed queries (such as &#8216;show all instances of a known class &quot;Foo&quot;&#8217;) as well as <code>OQL</code> (<code>O</code>bject <code>Q</code>uery <code>L</code>anguage) &#8211; a SQL-like query language to query heap dumps. Help on OQL is available from the OQL help page shown by jhat. With the default port, OQL help is available at <a rel="nofollow" href="http://localhost:7000/oqlhelp/">http://localhost:7000/oqlhelp/</a> </p>
 <p> There are several ways to generate a java heap dump: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>Use jmap -dump option to obtain a heap dump at runtime;</dd>
 <dt>*</dt>
@@ -46,18 +45,17 @@ description: "jhat – Java Heap Analysis Tool"
 <dd>Specify a baseline heap dump. Objects in both heap dumps with the same object ID will be marked as not being &quot;new&quot;. Other objects will be marked as &quot;new&quot;. This is useful while comparing two different heap dumps.</dd>
 <dt>-debug int</dt>
 <dd>Set debug level for this tool. 0 means no debug output. Set higher values for more verbose modes.</dd>
-<dt>-version&nbsp;<wbr></dt>
+<dt>-version&nbsp;</dt>
 <dd>Report version number and exit.</dd>
-<dt>-h&nbsp;<wbr></dt>
+<dt>-h&nbsp;</dt>
 <dd>Output help message and exit.</dd>
-<dt>-help&nbsp;<wbr></dt>
+<dt>-help&nbsp;</dt>
 <dd>Output help message and exit.</dd>
-<dt>-J&lt;flag&gt;&nbsp;<wbr></dt>
+<dt>-J&lt;flag&gt;&nbsp;</dt>
 <dd>Pass &lt;flag&gt; to the Java virtual machine on which jhat is run. For example, -J-Xmx512m to use a maximum heap size of 512MB.</dd></dl>
 <h2>See Also</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>jmap &#8211; Java Memory Map</dd>
 <dt>*</dt>
@@ -65,4 +63,4 @@ description: "jhat – Java Heap Analysis Tool"
 <dt>*</dt>
 <dd><i>hprof &#8211; Heap and CPU profiling tool</i> @ <a rel="nofollow" href="https://docs.oracle.com/javase/7/docs/technotes/samples/hprof.html.">https://docs.oracle.com/javase/7/docs/technotes/samples/hprof.html.</a></dd></dl>
 </dl>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

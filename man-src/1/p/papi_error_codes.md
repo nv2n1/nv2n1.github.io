@@ -5,6 +5,7 @@ name: "papi_error_codes"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-papi_error_codes/"
+description: "papi_error_codes - papi_error_codes utility. file error_codes.c"
 ---
 
 papi_error_codes - papi_error_codes utility. 

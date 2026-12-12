@@ -14,7 +14,7 @@ description: "PAPI_query_named_event –"
 <p><code>C Interface:</code></p>
 <dl COMPACT>
 <dd>#include &lt;<code>papi.h</code>&gt; </dd>
-<p>&nbsp;<wbr>int&nbsp;<wbr><code>PAPI_query_named_event(char&nbsp;<wbr>*EventName)</code>;</dl>
+<p>&nbsp;int&nbsp;<code>PAPI_query_named_event(char&nbsp;*EventName)</code>;</dl>
 <p> <code>PAPI_query_named_event()</code> asks the PAPI library if the PAPI named event can be counted on this architecture. If the event CAN be counted, the function returns PAPI_OK. If the event CANNOT be counted, the function returns an error code. This function also can be used to check the syntax of native and user events. </p>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>

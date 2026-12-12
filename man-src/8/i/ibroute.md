@@ -15,26 +15,26 @@ description: "IBROUTE –"
 <p>ibroute uses SMPs to display the forwarding tables (unicast (LinearForwardingTable or LFT) or multicast (MulticastForwardingTable or MFT)) for the specified switch LID and the optional lid (mlid) range. The default range is all valid entries in the range 1&#8230;FDBTop.</p>
 <h3>Options</h3>
 <dl>
-<dt><code>-a, &#8211;all</code></dt>
+<dt><code>-a, --all</code></dt>
 <dd>show all lids in range, even invalid entries</dd>
-<dt><code>-n, &#8211;no_dests</code></dt>
+<dt><code>-n, --no_dests</code></dt>
 <dd>do not try to resolve destinations</dd>
-<dt><code>-M, &#8211;Multicast</code></dt>
+<dt><code>-M, --Multicast</code></dt>
 <dd>show multicast forwarding tables In this case, the range parameters are specifying the mlid range.</dd></dl>
 <h3>Addressing Flags</h3>
-<p><code>-D, &#8211;Direct</code> The address specified is a directed route </p>
+<p><code>-D, --Direct</code> The address specified is a directed route </p>
 <pre>Examples:
  [options] -D [options] &quot;0&quot; # self port
  [options] -D [options] &quot;0,1,2,1,4&quot; # out via port 1, then 2, ...
  (Note the second number in the path specified must match the port being
  used. This can be specified using the port selection flag '-P' or the
  port found through the automatic selection process.)</pre>
-<p><code>-G, &#8211;Guid</code> The address specified is a Port GUID </p>
-<p> <code>-L, &#8211;Lid</code> The address specified is a LID </p>
-<p> <code>-s, &#8211;sm_port &lt;smlid&gt;</code> use &#8216;smlid&#8217; as the target lid for SA queries.</p>
+<p><code>-G, --Guid</code> The address specified is a Port GUID </p>
+<p> <code>-L, --Lid</code> The address specified is a LID </p>
+<p> <code>-s, --sm_port &lt;smlid&gt;</code> use &#8216;smlid&#8217; as the target lid for SA queries.</p>
 <h3>Port Selection flags</h3>
-<p><code>-C, &#8211;Ca &lt;ca_name&gt;</code> use the specified ca_name. </p>
-<p> <code>-P, &#8211;Port &lt;ca_port&gt;</code> use the specified ca_port.</p>
+<p><code>-C, --Ca &lt;ca_name&gt;</code> use the specified ca_name. </p>
+<p> <code>-P, --Port &lt;ca_port&gt;</code> use the specified ca_port.</p>
 <h3>Local port Selection</h3>
 <p>Multiple port/Multiple CA support: when no IB device or port is specified (see the &quot;local umad parameters&quot; below), the libibumad library selects the port to use by the following criteria:</p>
 <dl>
@@ -55,17 +55,17 @@ ibaddr -C mthca0 -P 2 # use the specified port only.</pre>
 <dd>raise the IB debugging level. May be used several times (-ddd or -d -d -d).</dd>
 <dt><code>-e</code></dt>
 <dd>show send and receive errors (timeouts and others) </dd>
-<p> <code>-h, &#8211;help</code> show the usage message</p>
-<dt><code>-v, &#8211;verbose</code></dt>
+<p> <code>-h, --help</code> show the usage message</p>
+<dt><code>-v, --verbose</code></dt>
 <dd>increase the application verbosity level. May be used several times (-vv or -v -v -v) </dd>
-<p> <code>-V, &#8211;version</code> show the version info.</dl>
+<p> <code>-V, --version</code> show the version info.</dl>
 <h3>Configuration flags</h3>
-<p><code>-t, &#8211;timeout &lt;timeout_ms&gt;</code> override the default timeout for the solicited mads.</p>
+<p><code>-t, --timeout &lt;timeout_ms&gt;</code> override the default timeout for the solicited mads.</p>
 <dl>
-<dt><code>-y, &#8211;m_key &lt;key&gt;</code></dt>
+<dt><code>-y, --m_key &lt;key&gt;</code></dt>
 <dd>use the specified M_key for requests. If non-numeric value (like &#8216;x&#8217;) is specified then a value will be prompted for. </dd>
-<p> <code>&#8211;node-name-map &lt;node-name-map&gt;</code> Specify a node name map. This file maps GUIDs to more user friendly names. See FILES section. </p>
-<p> <code>&#8211;config, -z &lt;config_file&gt;</code> Specify alternate config file. Default: /etc/infiniband-diags/ibdiag.conf</dl>
+<p> <code>--node-name-map &lt;node-name-map&gt;</code> Specify a node name map. This file maps GUIDs to more user friendly names. See FILES section. </p>
+<p> <code>--config, -z &lt;config_file&gt;</code> Specify alternate config file. Default: /etc/infiniband-diags/ibdiag.conf</dl>
 <h3>Files</h3>
 <h3>Config File</h3>
 <p>/etc/infiniband-diags/ibdiag.conf </p>

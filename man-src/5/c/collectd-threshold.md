@@ -68,12 +68,10 @@ description: "collectd-threshold – Documentation of collectd's Threshold plugi
 <p> The other statements specify the threshold to configure. They <code>must</code> be included in a <tt>&quot;Type&quot;</tt> block. Currently the following statements are recognized:</p>
 <dl>
 <dt><code>FailureMax</code> <i>Value</i></dt>
-<dd>
-</dd><dt><code>WarningMax</code> <i>Value</i></dt>
+<dt><code>WarningMax</code> <i>Value</i></dt>
 <dd>Sets the upper bound of acceptable values. If unset defaults to positive infinity. If a value is greater than <code>FailureMax</code> a <code>FAILURE</code> notification will be created. If the value is greater than <code>WarningMax</code> but less than (or equal to) <code>FailureMax</code> a <code>WARNING</code> notification will be created.</dd>
 <dt><code>FailureMin</code> <i>Value</i></dt>
-<dd>
-</dd><dt><code>WarningMin</code> <i>Value</i></dt>
+<dt><code>WarningMin</code> <i>Value</i></dt>
 <dd>Sets the lower bound of acceptable values. If unset defaults to negative infinity. If a value is less than <code>FailureMin</code> a <code>FAILURE</code> notification will be created. If the value is less than <code>WarningMin</code> but greater than (or equal to) <code>FailureMin</code> a <code>WARNING</code> notification will be created.</dd>
 <dt><code>DataSource</code> <i>DSName</i></dt>
 <dd>Some data sets have more than one &#8220;data source&#8221;. Interesting examples are the <tt>&quot;if_octets&quot;</tt> data set, which has received (<tt>&quot;rx&quot;</tt>) and sent (<tt>&quot;tx&quot;</tt>) bytes and the <tt>&quot;disk_ops&quot;</tt> data set, which holds <tt>&quot;read&quot;</tt> and <tt>&quot;write&quot;</tt> operations. The system load data set, <tt>&quot;load&quot;</tt>, even has three data sources: <tt>&quot;shortterm&quot;</tt>, <tt>&quot;midterm&quot;</tt>, and <tt>&quot;longterm&quot;</tt>. </dd>
@@ -86,7 +84,7 @@ description: "collectd-threshold – Documentation of collectd's Threshold plugi
 <dt><code>PersistOK</code> <code>true</code>|<code>false</code></dt>
 <dd>Sets how OKAY notifications act. If set to <code>true</code> one notification will be generated for each value that is in the acceptable range. If set to <code>false</code> (the default) then a notification is only generated if a value is in range but the previous value was not.</dd>
 <dt><code>Percentage</code> <code>true</code>|<code>false</code></dt>
-<dd>If set to <code>true</code>, the minimum and maximum values given are interpreted as percentage value, relative to the other data sources. This is helpful for example for the &#8220;df&#8221; type, where you may want to issue a warning when less than 5&nbsp;<wbr>% of the total space is available. Defaults to <code>false</code>.</dd>
+<dd>If set to <code>true</code>, the minimum and maximum values given are interpreted as percentage value, relative to the other data sources. This is helpful for example for the &#8220;df&#8221; type, where you may want to issue a warning when less than 5&nbsp;% of the total space is available. Defaults to <code>false</code>.</dd>
 <dt><code>Hits</code> <i>Value</i></dt>
 <dd>Sets the number of occurrences which the threshold must be raised before to dispatch any notification or, in other words, the number of <code>Interval</code>s that the threshold must be match before dispatch any notification.</dd>
 <dt><code>Hysteresis</code> <i>Value</i></dt>

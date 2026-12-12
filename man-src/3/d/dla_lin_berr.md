@@ -18,8 +18,7 @@ description: "dla_lin_berr.f –"
 <p> <code>DLA_LIN_BERR</code> computes a component-wise relative backward error. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     DLA_LIN_BERR computes component-wise relative backward error from
     the formula
@@ -27,11 +26,10 @@ description: "dla_lin_berr.f –"
     where abs(Z) is the component-wise absolute value of the matrix
     or vector Z.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
      The number of linear equations, i.e., the order of the
@@ -67,18 +65,16 @@ description: "dla_lin_berr.f –"
           BERR is DOUBLE PRECISION array, dimension (NRHS)
      The component-wise relative backward error from the formula above.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 102 of file dla_lin_berr.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

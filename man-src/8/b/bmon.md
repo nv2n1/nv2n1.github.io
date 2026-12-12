@@ -9,41 +9,41 @@ description: "bmon – bandwidth monitor and rate estimator"
 
 <p>bmon &#8211; bandwidth monitor and rate estimator</p>
 <h2>Synopsis</h2>
-<p><code>bmon</code> [<code>&#8211;show-all</code>] [<code>&#8211;use-si</code>] [<code>&#8211;input</code>=<i>MODULE</i>] [<code>&#8211;output</code>=<i>MODULE</i>] [OPTIONS&#8230;] </p>
+<p><code>bmon</code> [<code>--show-all</code>] [<code>--use-si</code>] [<code>--input</code>=<i>MODULE</i>] [<code>--output</code>=<i>MODULE</i>] [OPTIONS&#8230;] </p>
 <h2>Description</h2>
 <p>bmon is a monitoring and debugging tool to capture networking related statistics and prepare them visually in a human friendly way. It features various output methods including an interactive curses user interface and a programmable text output for scripting. </p>
 <h2>Options</h2>
-<p><code> -h</code>, <code>&#8211;help</code></p>
+<p><code> -h</code>, <code>--help</code></p>
 <dl>
 <dd>Prints a short help text and exits.</dd></dl>
-<p> <code> -V</code>, <code>&#8211;version</code></p>
+<p> <code> -V</code>, <code>--version</code></p>
 <dl>
 <dd>Prints the versioning identifier and exits.</dd></dl>
-<p> <code> -i</code>, <code>&#8211;input=</code>MODULE[:OPTIONS][,MODULE&#8230;]</p>
+<p> <code> -i</code>, <code>--input=</code>MODULE[:OPTIONS][,MODULE&#8230;]</p>
 <dl>
 <dd>Set list of input modules to load and use. Multiple modules can be used in parallel. bmon automatically loads a useful and working input module by default. See INPUT MODULES for more details.</dd></dl>
-<p> <code> -o</code>, <code>&#8211;ouptut</code>MODULE[:OPTIONS][,MODULE&#8230;]</p>
+<p> <code> -o</code>, <code>--ouptut</code>MODULE[:OPTIONS][,MODULE&#8230;]</p>
 <dl>
 <dd>Set list of output modules to load and use. Multiple modules can be used in parallel. By default, bmon will use the curses output mode, if that is not available due to an incompatible console it will fall back to a simple text mode. See OUTPUT MODULES for more details.</dd></dl>
-<p> <code> -U</code>, <code>&#8211;use-si</code></p>
+<p> <code> -U</code>, <code>--use-si</code></p>
 <dl>
 <dd>Use SI unit system instead of 1KB = 1&#8217;024 bytes.</dd></dl>
-<p> <code> -f</code>, <code>&#8211;configfile=</code>FILE</p>
+<p> <code> -f</code>, <code>--configfile=</code>FILE</p>
 <dl>
 <dd>Set alternative path to configuration file.</dd></dl>
-<p> <code> -p</code>, <code>&#8211;policy=</code>POLICY</p>
+<p> <code> -p</code>, <code>--policy=</code>POLICY</p>
 <dl>
 <dd>Set policy defining which network interfaces to display. See INTERFACE SELECTION for more details.</dd></dl>
-<p> <code> -a</code>, <code>&#8211;show-all=</code></p>
+<p> <code> -a</code>, <code>--show-all=</code></p>
 <dl>
 <dd>Display all interfaces, even interface that are administratively down.</dd></dl>
-<p> <code> -r</code>, <code>&#8211;read-interval=</code>FLOAT</p>
+<p> <code> -r</code>, <code>--read-interval=</code>FLOAT</p>
 <dl>
 <dd>Set interval in seconds in which input modules read statistics from their source. The default is 1.0 seconds.</dd></dl>
-<p> <code> -R</code>, <code>&#8211;rate-interval=</code>FLOAT</p>
+<p> <code> -R</code>, <code>--rate-interval=</code>FLOAT</p>
 <dl>
 <dd>Set interval in seconds in which the rate per counter is calculated. The default is 1.0 seconds.</dd></dl>
-<p> <code> -L</code>, <code>&#8211;lifetime=</code>FLOAT</p>
+<p> <code> -L</code>, <code>--lifetime=</code>FLOAT</p>
 <dl>
 <dd>Set lifetime of an element in seconds before it is no longer displayed without receiving any statistical updates. The default is 30 seconds.</dd></dl>
 <h2>Input Modules</h2>

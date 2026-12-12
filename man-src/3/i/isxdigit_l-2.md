@@ -40,15 +40,14 @@ description: "isalnum, isalpha, isascii, isblank, iscntrl, isdigit, isgraph, isl
 <p> <code>isascii</code>():</p>
 <dl COMPACT>
 <dd>_XOPEN_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Glibc since 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_SVID_SOURCE</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc since 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_SVID_SOURCE</dd></dl>
 <p> <code>isblank</code>():</p>
 <dl COMPACT>
 <dd>_ISOC99_SOURCE || _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L</dd></dl>
 <p> <code>isalnum_l</code>(), <code>isalpha_l</code>(), <code>isblank_l</code>(), <code>iscntrl_l</code>(), <code>isdigit_l</code>(), <code>isgraph_l</code>(), <code>islower_l</code>(), <code>isprint_l</code>(), <code>ispunct_l</code>(), <code>isspace_l</code>(), <code>isupper_l</code>(), <code>isxdigit_l</code>():</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>Since glibc 2.10:</dt>
 <dd>_XOPEN_SOURCE&nbsp;&gt;=&nbsp;700</dd>
 <dt>Before glibc 2.10:</dt>
@@ -56,8 +55,7 @@ description: "isalnum, isalpha, isascii, isblank, iscntrl, isdigit, isgraph, isl
 </dl>
 <p> <code>isascii_l</code>():</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>Since glibc 2.10:</dt>
 <dd>_XOPEN_SOURCE&nbsp;&gt;=&nbsp;700 &amp;&amp; (_SVID_SOURCE || _BSD_SOURCE)</dd>
 <dt>Before glibc 2.10:</dt>

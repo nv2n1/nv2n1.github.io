@@ -18,15 +18,12 @@ stg diff[options][--][ &lt; files or dirs &gt; ]
 <h2>OPTIONS</h2>
 <p> -r rev1[..[rev2]], &#8211;range rev1[..[rev2]]</p>
 <dl>
-<dt>
-</dt><dd> Show the diff between revisions.</dd></dl>
+<dd> Show the diff between revisions.</dd></dl>
 <p> -s, &#8211;stat</p>
 <dl>
-<dt>
-</dt><dd> Show the stat instead of the diff.</dd></dl>
+<dd> Show the stat instead of the diff.</dd></dl>
 <p> -O OPTIONS, &#8211;diff-opts OPTIONS</p>
 <dl>
-<dt>
-</dt><dd> Extra options to pass to &quot;git diff&quot;.</dd></dl>
+<dd> Extra options to pass to &quot;git diff&quot;.</dd></dl>
 <h2>STGIT</h2>
 <p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>

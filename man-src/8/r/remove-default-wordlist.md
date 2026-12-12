@@ -4,6 +4,7 @@ name: "remove-default-wordlist"
 section: "8"
 letter: "r"
 url: "/docs/linux/man/8-remove-default-wordlist/"
+description: "remove-default-wordlist - remove default wordlist"
 ---
 
 remove-default-wordlist - remove default wordlist

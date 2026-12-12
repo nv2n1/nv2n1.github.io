@@ -13,8 +13,7 @@ description: "jbd2_journal_set_triggers – Add triggers for commit writeout"
 <h2>Arguments</h2>
 <p><i>bh</i></p>
 <dl>
-<dd>
-</dd><dd>buffer to trigger on</dd></dl>
+<dd>buffer to trigger on</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>struct jbd2_buffer_trigger_type containing the trigger(s).</dd></dl>

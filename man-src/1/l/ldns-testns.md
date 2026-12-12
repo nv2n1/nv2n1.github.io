@@ -40,10 +40,10 @@ description: "ldns-testns – simple fake nameserver tool"
 <p> MATCH [opcode] [qtype] [qname] [serial=&lt;value&gt;] MATCH [UDP|TCP] MATCH &#8230; </p>
 <p> ; Then the REPLY header is specified. </p>
 <p> REPLY opcode, rcode or flags.<br/>
-&nbsp;<wbr>&nbsp;<wbr>(opcode)&nbsp;<wbr>&nbsp;<wbr>QUERY IQUERY STATUS NOTIFY UPDATE<br/>
-&nbsp;<wbr>&nbsp;<wbr>(rcode)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>NOERROR FORMERR SERVFAIL NXDOMAIN NOTIMPL YXDOMAIN<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>YXRRSET NXRRSET NOTAUTH NOTZONE<br/>
-&nbsp;<wbr>&nbsp;<wbr>(flags)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>QR AA TC RD CD RA AD </p>
+&nbsp;&nbsp;(opcode)&nbsp;&nbsp;QUERY IQUERY STATUS NOTIFY UPDATE<br/>
+&nbsp;&nbsp;(rcode)&nbsp;&nbsp;&nbsp;NOERROR FORMERR SERVFAIL NXDOMAIN NOTIMPL YXDOMAIN<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;YXRRSET NXRRSET NOTAUTH NOTZONE<br/>
+&nbsp;&nbsp;(flags)&nbsp;&nbsp;&nbsp;QR AA TC RD CD RA AD </p>
 <p> REPLY &#8230; </p>
 <p> ; any additional actions to do. </p>
 <p> ADJUST copy_id ; &#8216;copy_id&#8217; copies the ID from the query to the answer. </p>
@@ -54,11 +54,11 @@ description: "ldns-testns – simple fake nameserver tool"
 <p> SECTION AUTHORITY &lt;RRs, one per line&gt; </p>
 <p> SECTION ADDITIONAL &lt;RRs, one per line&gt; </p>
 <p> EXTRA_PACKET ; follow with SECTION, REPLY for more packets. HEX_ANSWER_BEGIN ; follow with hex data<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>;&nbsp;<wbr>this replaces any answer packet constructed<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>;&nbsp;<wbr>with the SECTION keywords&nbsp;<wbr>(only SECTION QUERY<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>;&nbsp;<wbr>is used to match queries). If the data cannot<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>;&nbsp;<wbr>be parsed, ADJUST rules for the answer packet<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>;&nbsp;<wbr>are ignored </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;&nbsp;this replaces any answer packet constructed<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;&nbsp;with the SECTION keywords&nbsp;(only SECTION QUERY<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;&nbsp;is used to match queries). If the data cannot<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;&nbsp;be parsed, ADJUST rules for the answer packet<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;&nbsp;are ignored </p>
 <p> HEX_ANSWER_END </p>
 <p> ENTRY_END </p>
 <h2>AUTHOR</h2>

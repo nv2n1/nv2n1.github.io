@@ -5,6 +5,7 @@ name: "memerror"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-memerror/"
+description: "memerror - libmemcached Documentation Translates a memcached error code into a string"
 ---
 
 memerror - libmemcached Documentation 
@@ -30,7 +31,7 @@ memerror - libmemcached Documentation
  For a full list of operations run the tool with option:
 <dl>
 <dt><b>--help</b>
-</dt><dd></dd></dl>
+</dt></dl>
 
 <h2>HOME</h2>
 

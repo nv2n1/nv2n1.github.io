@@ -10,35 +10,35 @@ description: "night_temperature – a camera temperature"
 
 <p> night_temperature &#8211; a camera temperature</p>
 <h2>SYNOPSIS</h2>
-<p>&nbsp;<wbr>night_temperature&nbsp;<wbr>[get|set]&nbsp;<wbr>[-t temperature]&nbsp;<wbr>[-off]&nbsp;<wbr>[-host address]</p>
+<p>&nbsp;night_temperature&nbsp;[get|set]&nbsp;[-t temperature]&nbsp;[-off]&nbsp;[-host address]</p>
 <h2>DESCRIPTION</h2>
 <p> The options are as follows: </p>
 <p> options </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> get:</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> get:</p>
 <dl>
 <dt><code>-t</code></dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>print ccd current temperature in degrees of Celsius</dd>
+&nbsp;&nbsp;print ccd current temperature in degrees of Celsius</dd>
 <dt><code>-ta</code></dt>
 <dd>
-&nbsp;<wbr>print air current temperature in degrees of Celsius</dd>
+&nbsp;print air current temperature in degrees of Celsius</dd>
 <dt><code>-ts</code></dt>
 <dd>
-&nbsp;<wbr>print temperature setpoint in degrees of Celsius</dd>
+&nbsp;print temperature setpoint in degrees of Celsius</dd>
 <dt><code>-r</code></dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>print current cooling power&nbsp;<wbr>(relatively, in percents)</dd>
+&nbsp;&nbsp;print current cooling power&nbsp;(relatively, in percents)</dd>
 <dt><code>-f</code></dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>print current status of fan, on or off</dd></dl>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> without switches print all available cooling information</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> set:</p>
+&nbsp;&nbsp;print current status of fan, on or off</dd></dl>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> without switches print all available cooling information</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> set:</p>
 <dl>
 <dt><code>-t</code></dt>
 <dd> temperature set temperature of a cooler</dd>
 <dt><code>-off</code></dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set regulation of temperature to off</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set regulation of temperature to off</dd>
 <dt><code>-host</code></dt>
 <dd> address:port internet address server, local connect is default</dd></dl>
 <h2>ENVIRONMENT</h2>

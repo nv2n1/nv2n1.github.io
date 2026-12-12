@@ -4,6 +4,7 @@ name: "stdbind_front"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbind_front/"
+description: "std::bind_front - std::bind_front"
 ---
 
 std::bind_front - std::bind_front
@@ -52,7 +53,7 @@ The return type of std::bind_front behaves as if its copy/move constructors perf
 Given an object G obtained from an earlier call to bind_front(f, args...), when a glvalue g designating G is invoked in a function call expression g(call_args...), an invocation of the stored object takes place, as if by 
 
  
-&nbsp;<wbr>&nbsp;std::invoke(g.fd, std::get&lt;Ns&gt;(g.tup)..., call_args...) 
+&nbsp;&nbsp;std::invoke(g.fd, std::get&lt;Ns&gt;(g.tup)..., call_args...) 
 
  
 , where 
@@ -83,8 +84,8 @@ The arguments to std::bind_front are copied or moved, and are never passed by re
 <h2>See also</h2>
 
 bind binds one or more arguments to a function object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 mem_fn creates a function object out of a pointer to a member 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

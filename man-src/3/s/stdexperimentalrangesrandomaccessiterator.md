@@ -4,6 +4,7 @@ name: "stdexperimentalrangesrandomaccessiterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesrandomaccessiterator/"
+description: "std::experimental::ranges::RandomAccessIterator - std::experimental::ranges::RandomAccessIterator"
 ---
 
 std::experimental::ranges::RandomAccessIterator - std::experimental::ranges::RandomAccessIterator

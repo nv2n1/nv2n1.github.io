@@ -4,6 +4,7 @@ name: "stdfgetwc"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfgetwc/"
+description: "std::fgetwc - std::fgetwc"
 ---
 
 std::fgetwc - std::fgetwc
@@ -25,13 +26,13 @@ The next wide character from the stream or WEOF if an error has occurred or the 
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets a character from a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets a character from a file stream 
 fgetc <i>(function)</i> 
 getc 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets a wide string from a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets a wide string from a file stream 
 fgetws <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes a wide character to a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes a wide character to a file stream 
 fputwc <i>(function)</i> 
 putwc 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;puts a wide character back into a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;puts a wide character back into a file stream 
 ungetwc <i>(function)</i> 

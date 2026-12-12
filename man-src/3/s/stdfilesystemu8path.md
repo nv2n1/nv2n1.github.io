@@ -84,10 +84,10 @@ File name in narrow multibyte encoding: &quot; &lt;&lt; p.string() &lt;&lt; '
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;File contents<br/>
-&nbsp;<wbr>&nbsp;File name in narrow multibyte encoding: 要らない.txt<br/>
-&nbsp;<wbr>&nbsp;File name in wide encoding: 要らない.txt</p>
+<p>&nbsp;&nbsp;File contents<br/>
+&nbsp;&nbsp;File name in narrow multibyte encoding: 要らない.txt<br/>
+&nbsp;&nbsp;File name in wide encoding: 要らない.txt</p>
 <h2>See also</h2>
 <p>path represents a path<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i><br/>
 <i>(C++17)</i> </p>

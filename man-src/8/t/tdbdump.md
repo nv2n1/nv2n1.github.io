@@ -10,7 +10,7 @@ description: "tdbdump – tool for printing the contents of a TDB file"
 <p>tdbdump &#8211; tool for printing the contents of a TDB file</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>tdbdump</code> [-k&nbsp;<wbr><i>keyname</i>] [-e] [-h] {filename}</dt></dl>
+<dt> <code>tdbdump</code> [-k&nbsp;<i>keyname</i>] [-e] [-h] {filename}</dt></dl>
 <h2>Description</h2>
 <dd>This tool is part of the <code>samba</code>(1) suite. </dd>
 <p> <code>tdbdump</code> is a very simple utility that &#8216;dumps&#8217; the contents of a TDB (Trivial DataBase) file to standard output in a human-readable format. </p>

@@ -4,6 +4,7 @@ name: "ncl_gqpmci"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqpmci/"
+description: "GQPMCI (Inquire polymarker color index) - retrieves the polymarker color index."
 ---
 
 GQPMCI (Inquire polymarker color index) - retrieves the polymarker color index.

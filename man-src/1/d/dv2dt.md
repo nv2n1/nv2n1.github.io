@@ -21,7 +21,7 @@ description: "dv2dt – convert a binary TeX DVI file to DTL text representation
 <dd> <p> <i>0 set_char_0</i> Set character 0 from current font. </p>
  </dd>
 <dt><i>...</i></dt>
-<dd>  </dd>
+
 <dt><i>127 set_char_127</i></dt>
 <dd> <p> Set character 127 from current font. </p>
  </dd>
@@ -158,7 +158,7 @@ description: "dv2dt – convert a binary TeX DVI file to DTL text representation
 <dd> <p> Set current font number <i>(f) = 0</i>. </p>
  </dd>
 <dt><i>...</i></dt>
-<dd>  </dd>
+
 <dt><i>234 fnt_num_63</i></dt>
 <dd> <p> Set <i>f = 63</i>. </p>
  </dd>
@@ -190,7 +190,7 @@ description: "dv2dt – convert a binary TeX DVI file to DTL text representation
 <dd> <p> Define font <i>k</i>. The parameters are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>c</i></dt>
 <dd> <p> Checksum for TFM file. </p>
@@ -224,7 +224,7 @@ description: "dv2dt – convert a binary TeX DVI file to DTL text representation
 <dd> <p> Begin preamble. The parameters are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>i</i></dt>
 <dd> <p> DVI format. Standard TeX has <i>ID = 2</i>, and TeX-XeT has <i>ID = 3</i>. </p>
@@ -249,7 +249,7 @@ description: "dv2dt – convert a binary TeX DVI file to DTL text representation
 <dd> <p> Begin postamble. The parameters are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>p</i></dt>
 <dd> <p> Pointer to final bop. </p>
@@ -274,7 +274,7 @@ description: "dv2dt – convert a binary TeX DVI file to DTL text representation
 <dd> <p> End postamble. The parameters are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>q</i></dt>
 <dd> <p> Byte offset from the beginning of the DVI file to the <i>post</i> command that started the postamble. </p>
@@ -290,7 +290,7 @@ description: "dv2dt – convert a binary TeX DVI file to DTL text representation
 <dd> <p> Undefined. </p>
  </dd>
 <dt><i>...</i></dt>
-<dd>  </dd>
+
 <dt><i>255</i></dt>
 <dd> <p> Undefined. </p>
  </dd></dl>

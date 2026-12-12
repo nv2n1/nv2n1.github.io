@@ -25,7 +25,7 @@ description: "webalizer – A web server log file analysis tool."
 <dt><code>o</code></dt>
 <dd> Any command line arguments given to the program are parsed. This may include the specification of a configuration file, which is processed at the time it is encountered.</dd>
 <dt><code>o</code></dt>
-<dd> If a log file was specified, it is opened and made ready for processing. If no log file was given, <i>STDIN</i> is used for input. If the log filename &#8216;<code>&#8211;</code>&#8216; is specified, <i>STDIN</i> will be forced.</dd>
+<dd> If a log file was specified, it is opened and made ready for processing. If no log file was given, <i>STDIN</i> is used for input. If the log filename &#8216;<code>--</code>&#8216; is specified, <i>STDIN</i> will be forced.</dd>
 <dt><code>o</code></dt>
 <dd> If an output directory was specified, the program does a <code><a href="/docs/linux/man/2-chdir/">chdir</a>(2)</code> to that directory in preparation for generating output. If no output directory was given, the current directory is used.</dd>
 <dt><code>o</code></dt>

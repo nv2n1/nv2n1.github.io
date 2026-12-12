@@ -15,35 +15,29 @@ description: "condor_router_history Display the history for routed jobs"
 <h2>Description</h2>
 <p> <i>condor_router_history</i> summarizes statistics for routed jobs over the previous 24 hours. With no command line options, statistics for run time, number of jobs completed, and number of jobs aborted are listed per route (site). </p>
 <h2>Options</h2>
-<p> <code>&#8211;h</code></p>
+<p> <code>--h</code></p>
 <dl>
-<dt>
-</dt><dd> Display usage information and exit.</dd>
+<dd> Display usage information and exit.</dd>
 </dl>
-<p> <code>&#8211;show_records</code></p>
+<p> <code>--show_records</code></p>
 <dl>
-<dt>
-</dt><dd> Displays individual records in addition to the summary.</dd>
+<dd> Displays individual records in addition to the summary.</dd>
 </dl>
-<p> <code>&#8211;show_iwd</code></p>
+<p> <code>--show_iwd</code></p>
 <dl>
-<dt>
-</dt><dd> Include working directory in displayed records.</dd>
+<dd> Include working directory in displayed records.</dd>
 </dl>
-<p> <code>&#8211;age </code> <i>days</i></p>
+<p> <code>--age </code> <i>days</i></p>
 <dl>
-<dt>
-</dt><dd> Set the ending time of the summary to be <i>days</i> days ago.</dd>
+<dd> Set the ending time of the summary to be <i>days</i> days ago.</dd>
 </dl>
-<p> <code>&#8211;days </code> <i>days</i></p>
+<p> <code>--days </code> <i>days</i></p>
 <dl>
-<dt>
-</dt><dd> Set the number of days to summarize.</dd>
+<dd> Set the number of days to summarize.</dd>
 </dl>
-<p> <code>&#8211;start </code> <i>YYYY-MM-DD HH:MM</i></p>
+<p> <code>--start </code> <i>YYYY-MM-DD HH:MM</i></p>
 <dl>
-<dt>
-</dt><dd> Set the start time of the summary.</dd>
+<dd> Set the start time of the summary.</dd>
 </dl>
 <h2>Exit Status</h2>
 <p> <i>condor_router_history</i> will exit with a status of 0 (zero) upon success, and non-zero otherwise. </p>

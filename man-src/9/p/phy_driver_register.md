@@ -4,6 +4,7 @@ name: "phy_driver_register"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_driver_register/"
+description: "phy_driver_register - register a phy_driver with the PHY layer"
 ---
 
 phy_driver_register - register a phy_driver with the PHY layer
@@ -15,7 +16,7 @@ phy_driver_register - register a phy_driver with the PHY layer
 <h2>Arguments</h2>
 
 <i>new_driver</i>
-<dl><dd></dd><dd>new phy_driver to register</dd></dl>
+<dl><dd>new phy_driver to register</dd></dl>
  
 
  <i>owner</i>

@@ -39,11 +39,11 @@ description: "jrunscript – command line script shell"
 <dd>Evaluate the given script file (batch mode).</dd>
 <dt>-f &#8211;</dt>
 <dd>Read and evaluate a script from standard input (interactive mode).</dd>
-<dt>-help&nbsp;<wbr></dt>
+<dt>-help&nbsp;</dt>
 <dd>Output help message and exit.</dd>
-<dt>-?&nbsp;<wbr></dt>
+<dt>-?&nbsp;</dt>
 <dd>Output help message and exit.</dd>
-<dt>-q&nbsp;<wbr></dt>
+<dt>-q&nbsp;</dt>
 <dd>List all script engines available and exit.</dd></dl>
 <h2>Arguments</h2>
 <p>If [arguments&#8230;] are present and if no <code>-e</code> or <code>-f</code> option is used, then the first argument is the script file and the rest of the arguments, if any, are passed as script arguments. If [arguments..] and <code>-e</code> or <code>-f</code> option are used, then all [arguments..] are passed as script arguments. If [arguments..], <code>-e</code> and <code>-f</code> are missing, interactive mode is used. Script arguments are available to a script in an engine variable named &quot;arguments&quot; of type String array. </p>
@@ -79,4 +79,4 @@ js&gt;</code></pre>
 <p> test.js is script file to execute and arg1, arg2 and arg3 are passed to script as script arguments. Script can access these using &quot;arguments&quot; array.</p>
 <h2>See Also</h2>
 <p>If JavaScript is used, then before evaluating any user defined script, jrunscript initializes certain built-in functions and objects. These JavaScript built-ins are documented in jsdocs. </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

@@ -4,6 +4,7 @@ name: "snd_ctl_add_vmaster_hook"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ctl_add_vmaster_hook/"
+description: "snd_ctl_add_vmaster_hook - Add a hook to a vmaster control"
 ---
 
 snd_ctl_add_vmaster_hook - Add a hook to a vmaster control
@@ -15,7 +16,7 @@ snd_ctl_add_vmaster_hook - Add a hook to a vmaster control
 <h2>Arguments</h2>
 
 <i>kcontrol</i>
-<dl><dd></dd><dd>vmaster kctl element</dd></dl>
+<dl><dd>vmaster kctl element</dd></dl>
  
 
  <i>hook</i>

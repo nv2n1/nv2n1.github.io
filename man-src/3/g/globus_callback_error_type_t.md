@@ -54,8 +54,7 @@ description: "Globus Callback –"
 <p> Error types. Possible error types returned by the api in this module. You can use the error API to check results against these types. </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>Error Handling Helpers</code></dd></dl>
+<dd> <code>Error Handling Helpers</code></dd></dl>
 <p> <code>Enumerator</code></p>
 <dl>
 <dt><i>GLOBUS_CALLBACK_ERROR_INVALID_CALLBACK_HANDLE </i></dt>

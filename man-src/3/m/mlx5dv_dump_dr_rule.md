@@ -5,6 +5,7 @@ name: "mlx5dv_dump_dr_rule"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_dump_dr_rule/"
+description: "mlx5dv_dump_dr_domain - Dump DR Domain mlx5dv_dump_dr_table - Dump DR Table mlx5dv_dump_dr_matcher - Dump DR Matcher mlx5dv_dump_dr_rule - Dump DR Rule"
 ---
 
 mlx5dv_dump_dr_domain - Dump DR Domain 
@@ -18,8 +19,7 @@ mlx5dv_dump_dr_domain - Dump DR Domain
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 int mlx5dv_dump_dr_domain(FILE *fout, struct mlx5dv_dr_domain *domain);
 int mlx5dv_dump_dr_table(FILE *fout, struct mlx5dv_dr_table *table);

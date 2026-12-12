@@ -4,6 +4,7 @@ name: "ncl_mprset"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mprset/"
+description: "MPRSET - Reset the internal state of EZMAP/EZMAPA to the default."
 ---
 
 MPRSET - Reset the internal state of EZMAP/EZMAPA to the default. 

@@ -4,6 +4,7 @@ name: "stdchronotreat_as_floating_point"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronotreat_as_floating_point/"
+description: "std::chrono::treat_as_floating_point - std::chrono::treat_as_floating_point"
 ---
 
 std::chrono::treat_as_floating_point - std::chrono::treat_as_floating_point
@@ -57,10 +58,10 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Running some timed piece of code... 
-&nbsp;<wbr>&nbsp;Timing stats: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Time in milliseconds, using default rep: 2 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Time in milliseconds, using floating point rep: 2.57307
+&nbsp;&nbsp;Running some timed piece of code... 
+&nbsp;&nbsp;Timing stats: 
+&nbsp;&nbsp;&nbsp;&nbsp;Time in milliseconds, using default rep: 2 
+&nbsp;&nbsp;&nbsp;&nbsp;Time in milliseconds, using floating point rep: 2.57307
 
 <h2>See also</h2>
 

@@ -20,14 +20,14 @@ description: "btree – btree database access method"
 <p> The btree data structure is a sorted, balanced tree structure storing associated key/data pairs. </p>
 <p> The btree access-method-specific data structure provided to <code><a href="/docs/linux/man/3-dbopen/">dbopen</a></code>(3) is defined in the <i>&lt;db.h&gt;</i> include file as follows: </p>
 <p> typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned long flags;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;cachesize;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;maxkeypage;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;minkeypage;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;psize;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(*compare)(const DBT&nbsp;*key1, const DBT&nbsp;*key2);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(*prefix)(const DBT&nbsp;*key1, const DBT&nbsp;*key2);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;lorder; } BTREEINFO; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned long flags;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;cachesize;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxkeypage;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;minkeypage;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;psize;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(*compare)(const DBT&nbsp;*key1, const DBT&nbsp;*key2);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;size_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(*prefix)(const DBT&nbsp;*key1, const DBT&nbsp;*key2);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lorder; } BTREEINFO; </p>
 <p> The elements of this structure are as follows:</p>
 <dl>
 <dt><i>flags</i></dt>
@@ -36,8 +36,7 @@ description: "btree – btree database access method"
 <dl>
 <dt><code>R_DUP</code></dt>
 <dd> Permit duplicate keys in the tree, that is, permit insertion if the key to be inserted already exists in the tree. The default behavior, as described in <code><a href="/docs/linux/man/3-dbopen/">dbopen</a></code>(3), is to overwrite a matching key when inserting a new key or to fail if the <code>R_NOOVERWRITE</code> flag is specified. The <code>R_DUP</code> flag is overridden by the <code>R_NOOVERWRITE</code> flag, and if the <code>R_NOOVERWRITE</code> flag is specified, attempts to insert duplicate keys into the tree will fail.</dd>
-<dt>
-</dt><dd> If the database contains duplicate keys, the order of retrieval of key/data pairs is undefined if the <i>get</i> routine is used, however, <i>seq</i> routine calls with the <code>R_CURSOR</code> flag set will always return the logical &quot;first&quot; of any group of duplicate keys.</dd></dl>
+<dd> If the database contains duplicate keys, the order of retrieval of key/data pairs is undefined if the <i>get</i> routine is used, however, <i>seq</i> routine calls with the <code>R_CURSOR</code> flag set will always return the logical &quot;first&quot; of any group of duplicate keys.</dd></dl>
 </dl>
 <dt><i>cachesize</i></dt>
 <dd> A suggested maximum size (in bytes) of the memory cache. This value is <i>only</i> advisory, and the access method will allocate more memory rather than fail. Since every search examines the root page of the tree, caching the most recently used pages substantially improves access time. In addition, physical writes are delayed as long as possible, so a moderate cache can reduce the number of I/O operations significantly. Obviously, using a cache increases (but only increases) the likelihood of corruption or lost data if the system crashes while a tree is being modified. If <i>cachesize</i> is 0 (no size is specified), a default cache is used.</dd>

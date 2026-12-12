@@ -27,8 +27,7 @@ description: "unzipsfx – self-extracting stub for prepending to ZIP archives"
 <dt>[&#8230;]</dt>
 <dd> matches any single character found inside the brackets; ranges are specified by a beginning character, a hyphen, and an ending character. If an exclamation point or a caret (`!&#8217; or `^&#8217;) follows the left bracket, then the range of characters within the brackets is complemented (that is, anything <i>except</i> the characters inside the brackets is considered a match).</dd></dl>
 </dl>
-<dt>
-</dt><dd> (Be sure to quote any character that might otherwise be interpreted or modified by the operating system, particularly under Unix and VMS.)</dd>
+<dd> (Be sure to quote any character that might otherwise be interpreted or modified by the operating system, particularly under Unix and VMS.)</dd>
 <dt>[<code>-x</code>&nbsp;<i>xfile(s)</i>]</dt>
 <dd> An optional list of archive members to be excluded from processing. Since wildcard characters match directory separators (`/&#8217;), this option may be used to exclude any files that are in subdirectories. For example, &#8220;foosfx *.[ch] -x */*&#8221; would extract all C source files in the main directory, but none in any subdirectories. Without the <code>-x</code> option, all C source files in all directories within the zipfile would be extracted.</dd></dl>
 <p> If <i>unzipsfx</i> is compiled with SFX_EXDIR defined, the following option is also enabled:</p>

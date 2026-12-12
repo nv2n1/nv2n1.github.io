@@ -13,13 +13,13 @@ description: "update-mime – create or update MIME information"
 <h2>Description</h2>
 <p><code>update-mime</code> updates the <code>/etc/mailcap</code> file to reflect mime information changed by a Debian package during installation or removal.</p>
 <h3>Options</h3>
-<p><code>&#8211;local</code> Generate files in the current user&#8217;s home directory instead of the <i>/etc</i> directory. This allows users to create a custom ordering configuration and get a complete <i>~/.mailcap</i> file out of it. In this local mode, the order overriding file (see below) will be looked for in the <i>~/.mailcap.order</i> file. </p>
+<p><code>--local</code> Generate files in the current user&#8217;s home directory instead of the <i>/etc</i> directory. This allows users to create a custom ordering configuration and get a complete <i>~/.mailcap</i> file out of it. In this local mode, the order overriding file (see below) will be looked for in the <i>~/.mailcap.order</i> file. </p>
 <h2>Overriding Order</h2>
 <p>The order of entries in the <i>/etc/mailcap</i> file can be altered by editing the <i>/etc/mailcap.order</i> file. Please see the <code><a href="/docs/linux/man/5-mailcap-order/">mailcap.order</a>(5)</code> man page for more information.</p>
 <h2>Creating Entries</h2>
 <p>To create entries in the mailcap file, packages need to create a file in the <i>/usr/lib/mime/packages</i> directory. In this file goes the verbatim desired mailcap entries. In addition to the standard mailcap options (described below) is a new <i>priority</i> option. Specifying this will provide for simple ranking of programs within a given mime type. An animation viewer, for example, may be able to display a static picture, but probably wouldn&#8217;t be the best choice and so would give an option like &quot;priority=2&quot;. Priorities range from 0 to 9, with 0 being the lowest and 9 being the highest. If the <i>priority</i> option is omitted, a value of 5 is used. </p>
 <p> The following are standard options that can be specified in the mailcap entry. Options are separated by semicolons (;) but must all be on the same line. Each line should look like: </p>
-<p>&nbsp;<wbr>&nbsp;mime/type;&nbsp;viewer;&nbsp;option;&nbsp;another=val;&nbsp;etc;&nbsp;priority=5 </p>
+<p>&nbsp;&nbsp;mime/type;&nbsp;viewer;&nbsp;option;&nbsp;another=val;&nbsp;etc;&nbsp;priority=5 </p>
 <p> Mime types of the form &quot;class/*&quot; and even &quot;*/*&quot; are now acceptable (they were previously disallowed). When using &quot;class/*&quot;, it is probably a good idea to add a &quot;priority=[1-4]&quot; option so specific rules using the default priority will get chosen first. If using &quot;*/*&quot;, though, you probably want to add a &quot;priority=0&quot; option to make that rule a &quot;last resort&quot;.</p>
 <h3>Commands</h3>
 <dl>
@@ -39,8 +39,8 @@ description: "update-mime – create or update MIME information"
 <dt><code>test=&lt;conditional&gt;</code></dt>
 <dd>The &quot;test&quot; option may be used to test some external condition (e.g., the machine architecture, or the window system in use) to determine whether or not the mailcap line applies. It specifies a program to be run to test some condition. If the test fails, a subsequent mailcap entry will be sought. Multiple test options are not permitted &#8212; since a test can call a program, it can already be arbitrarily complex. </dd>
 <p> <code>Note:</code> When testing for X by looking at the <i>DISPLAY</i> environment variable, please use one of: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;test=test -z&nbsp;&quot;$DISPLAY&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(no X)<br/>
-&nbsp;<wbr>&nbsp;or&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;test=test -n&nbsp;&quot;$DISPLAY&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(have X) </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test=test -z&nbsp;&quot;$DISPLAY&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(no X)<br/>
+&nbsp;&nbsp;or&nbsp;&nbsp;&nbsp;&nbsp;test=test -n&nbsp;&quot;$DISPLAY&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(have X) </p>
 <p> Many programs recognize these strings and optimize for them.</p>
 <dt><code>needsterminal</code></dt>
 <dd>The &quot;needsterminal&quot; option, if given, indicates that the commands must be run on an interactive terminal. This is needed to inform window-oriented user agents that an interactive terminal is needed. (The decision is not left exclusively to the command because in some circumstances it may not be possible for such programs to tell whether or not they are on interactive terminals.) The needsterminal command applies to the view, compose and edit commands, if they exist. Note that this is NOT a test &#8212; it is a requirement for the environment in which the program will be executed, and will typically cause the creation of a terminal window when not executed on either a real terminal or a terminal window.</dd>

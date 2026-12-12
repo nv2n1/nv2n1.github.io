@@ -4,6 +4,7 @@ name: "usb_make_path"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_make_path/"
+description: "usb_make_path - returns stable device path in the usb tree"
 ---
 
 usb_make_path - returns stable device path in the usb tree
@@ -15,7 +16,7 @@ usb_make_path - returns stable device path in the usb tree
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the device whose path is being constructed</dd></dl>
+<dl><dd>the device whose path is being constructed</dd></dl>
  
 
  <i>buf</i>

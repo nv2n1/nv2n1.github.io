@@ -19,20 +19,16 @@ description: "gvfsd-fuse – Fuse daemon for gvfs"
 <h2>OPTIONS</h2>
 <p> <code>-d</code></p>
 <dl>
-<dt>
-</dt><dd> Enable fuse debug output. This implies <code>-f</code>.</dd></dl>
+<dd> Enable fuse debug output. This implies <code>-f</code>.</dd></dl>
 <p> <code>-f</code></p>
 <dl>
-<dt>
-</dt><dd> Run in the foreground.</dd></dl>
+<dd> Run in the foreground.</dd></dl>
 <p> <code>-s</code></p>
 <dl>
-<dt>
-</dt><dd> Run single-threaded.</dd></dl>
+<dd> Run single-threaded.</dd></dl>
 <p> <code>-o OPTION</code></p>
 <dl>
-<dt>
-</dt><dd> Set a fuse-specific option. See the fuse documentation for a list of these.</dd></dl>
+<dd> Set a fuse-specific option. See the fuse documentation for a list of these.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> On success 0 is returned, a non-zero failure code otherwise.</p>
 <h2>SEE ALSO</h2>

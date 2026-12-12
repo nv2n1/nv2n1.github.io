@@ -82,8 +82,7 @@ description: "djpeg – decompress a JPEG file to an image file"
 <h2>EXAMPLES</h2>
 <p> This example decompresses the JPEG file foo.jpg, quantizes it to 256 colors, and saves the output in 8-bit BMP format in foo.bmp:</p>
 <dl>
-<dt>
-</dt><dd> <code>djpeg -colors 256 -bmp</code> <i>foo.jpg</i> <code>&gt;</code> <i>foo.bmp</i></dd></dl>
+<dd> <code>djpeg -colors 256 -bmp</code> <i>foo.jpg</i> <code>&gt;</code> <i>foo.bmp</i></dd></dl>
 <h2>HINTS</h2>
 <p> To get a quick preview of an image, use the <code>-grayscale</code> and/or <code>-scale</code> switches. <code>-grayscale -scale 1/8</code> is the fastest case. </p>
 <p> Several options are available that trade off image quality to gain speed. <code>-fast</code> turns on the recommended settings. </p>

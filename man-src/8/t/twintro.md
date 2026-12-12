@@ -5,6 +5,7 @@ name: "twintro"
 section: "8"
 letter: "t"
 url: "/docs/linux/man/8-twintro/"
+description: "twintro – introduction to Tripwire software"
 ---
 
 <p> twintro &#8211; introduction to <i>Tripwire</i> software  </p>
@@ -12,7 +13,7 @@ url: "/docs/linux/man/8-twintro/"
 <p> <i>Tripwire 2.4</i> is a file integrity assessment product for Linux networks. Rather than preventing an intruder or virus from attacking system files, <i>Tripwire</i> detects intrusions when they do occur. By comparing system files and directories against a previously stored &quot;baseline&quot; database, <i>Tripwire</i> finds any additions, deletions, or changes to specified properties. This allows the system administrator to determine the extent of the problem and begin necessary damage control. </p>
 <p> After <i>Tripwire</i> is installed on a system, the following four commands are used: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code><a href="/docs/linux/man/8-tripwire/">tripwire</a></code>(8) </dt>
 <dd> <p> is used for most of the basic operations of the software. This includes creation of the <i>Tripwire</i> database, and checking the integrity of the filesystem against that database. </p>
@@ -29,7 +30,7 @@ url: "/docs/linux/man/8-twintro/"
 </dl>
 <p> In addition to the command references listed above, the following three man pages provide information on important components of the <i>Tripwire</i> package. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code><a href="/docs/linux/man/5-twfiles/">twfiles</a></code>(5) </dt>
 <dd> <p> provides an overview of the various files created and used by <i>Tripwire</i>, including default locations and settings. </p>
@@ -41,7 +42,7 @@ url: "/docs/linux/man/8-twintro/"
 <dd> <p> explains the policy file, which specifies the files and directories <i>Tripwire</i> should check, and how they should be scanned. </p>
  </dd></dl>
 </dl>
-<p> Using the <code>--help</code> flag with any <i>Tripwire</i> command (e.g.&nbsp;<wbr><code>tripwire --help</code>) will print a short summary of the command modes for that command. If a mode selector is also specified (e.g.&nbsp;<wbr><code>tripwire --check --help</code>), a mode-specific usage message will be displayed. Using the <code>all</code> argument with the <code>--help</code> flag (e.g.&nbsp;<wbr><code>tripwire --help all</code>) will print detailed usage messages for all modes of the specified command.  </p>
+<p> Using the <code>--help</code> flag with any <i>Tripwire</i> command (e.g.&nbsp;<code>tripwire --help</code>) will print a short summary of the command modes for that command. If a mode selector is also specified (e.g.&nbsp;<code>tripwire --check --help</code>), a mode-specific usage message will be displayed. Using the <code>all</code> argument with the <code>--help</code> flag (e.g.&nbsp;<code>tripwire --help all</code>) will print detailed usage messages for all modes of the specified command.  </p>
 <h2>VERSION INFORMATION</h2>
 <p> This man page describes <i>Tripwire 2.4</i>.  </p>
 <h2>AUTHORS</h2>

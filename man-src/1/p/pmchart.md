@@ -77,12 +77,12 @@ description: "pmchart – strip chart tool for Performance Co-Pilot"
 <dd> The first line defines the configuration file type and should be </dd>
 <pre>
 #kmchart
-<br>
+<br/>
 </pre>
 <p> although <code>pmchart</code> provides backwards compatibility for the older <code>pmchart</code> view formats with an initial line of </p>
 <pre>
 #pmchart
-<br>
+<br/>
 </pre>
 <dt>2.</dt>
 <dd> After the first line, lines beginning with &quot;#&quot; as the first non-white space character are treated as comments and skipped. Similarly blank lines are skipped.</dd>
@@ -90,32 +90,30 @@ description: "pmchart – strip chart tool for Performance Co-Pilot"
 <dd> The next line should be </dd>
 <pre>
 version &lt;n&gt; &lt;host-clause&gt;
-<br>
+<br/>
 </pre>
 <p> where <tt>&lt;n&gt;</tt> depends on the configuration file type, and is 1 for pmchart else 1.1, 1.2 or 2.0 for pmchart.</p>
 <dl>
-<dt>
-</dt><dd> The <tt>&lt;host-clause&gt;</tt> part is optional (and ignored) for <code>pmchart</code> configuration files, but required for the <code>pmchart</code> configuration files, and is of the form </dd>
+<dd> The <tt>&lt;host-clause&gt;</tt> part is optional (and ignored) for <code>pmchart</code> configuration files, but required for the <code>pmchart</code> configuration files, and is of the form </dd>
 <pre>
 host literal
-<br>
+<br/>
 </pre>
 <p> or </p>
 <pre>
 host dynamic
-<br>
+<br/>
 </pre>
 </dl>
 <dt>4.</dt>
 <dd> A configuration contains one or more charts defined as follows: </dd>
 <pre>
 chart [title &lt;title&gt;] style &lt;style&gt; &lt;options&gt;
-<br>
+<br/>
 </pre>
 <p> If specified, the title will appear centred and above the graph area of the chart. The <tt>&lt;title&gt;</tt> is usually enclosed in quotes (&quot;) and if it contains the sequence &quot;%h&quot; this will be replaced by the short form of the hostname for the default source of metrics at the time this chart was loaded. Alternatively, &quot;%H&quot; can be used to insert the full host name. If the hostname appears to be an inet or IPv6 address, no shortening will be attempted; it will be used as-is in both replacement cases. After the view is loaded, the title visibility and setting can be manipulated using the <i>Chart Title</i> text box in the <i>Edit&rarr;Chart</i> dialog.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <tt>&lt;style&gt;</tt> controls the initial plotting style of the chart, and should be one of the keywords plot (line graph), bar, stacking (stacked bar), area or utilization. After the view is loaded, the plotting style can be changed using the <i>Edit&rarr;Chart</i> Style dropdown list. </p>
 <p> The <tt>&lt;options&gt;</tt> are zero or more of the optional elements: </p>
 <pre><code>
@@ -130,8 +128,7 @@ chart [title &lt;title&gt;] style &lt;style&gt; &lt;options&gt;
 plot<br/>
     [legend&lt;title&gt;][color&lt;colorspec&gt;][host&lt;hostspec&gt;] metric&lt;metricname&gt;[instance&lt;inst&gt; | matching&lt;pat&gt; | not -matching&lt;pat&gt;]</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The keyword plot may be replaced with the keyword optional-plot, in which case if the source of performance data does not include the specified performance metric and/or instance, then this plot is silently dropped from the chart. </p>
 <p> If specified, the title will appear in the chart legend. The <tt>&lt;title&gt;</tt> is usually enclosed in quotes (&quot;) and it may contain one or more wildcard characters which will be expanded using metric name, instance name, and host name for the plot. The wildcards are &quot;%i&quot; (short unique instance name, up to the first whitespace), &quot;%I&quot; (full instance name), &quot;%h&quot; (short host name, up to the first dot), %H (full host name), &quot;%m&quot; (metric name shortened to the final two PMNS components), and &quot;%M&quot; (full metric name). </p>
 <p> For older <code>pmchart</code> configuration files, the keyword title must be used instead of legend. Nowadays <code>pmchart</code> supports either keyword. </p>
@@ -144,7 +141,7 @@ rgbi:rr:gg:bb
 #rrrgggbbb
 #rrrrggggbbbb
 &lt;Xcolor&gt;
-<br>
+<br/>
 </pre>
 <p> where each of <tt>r</tt>, <tt>g</tt> and <tt>b</tt> are hexadecimal digits (0-9 and A-F) representing respectively the red, green and blue color components. <tt>&lt;Xcolor&gt;</tt> is one of the color names from the X color database, e.g. red or steelblue, see also the output from <code><a href="/docs/linux/man/1-showrgb/">showrgb</a></code>(1). </p>
 <p> The &quot;color&quot; #-cycle specifies that <code>pmchart</code> should use the next in a pallet of colors that it uses cyclically for each chart. This is the default if the color clause is omitted. </p>
@@ -166,8 +163,7 @@ rgbi:rr:gg:bb
 tab&lt;label&gt;[host&lt;host&gt;][points&lt;points&gt;[samples&lt;samples&gt;]]
 </code></pre>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 All chart specifications following this keyword will be created
 on the new Tab, until the end of the configuration file or until

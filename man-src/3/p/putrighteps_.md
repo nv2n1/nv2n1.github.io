@@ -125,7 +125,7 @@ description: "QuantLib::DigitalCoupon – Digital-payoff coupon."
  </dd></dl>
 <p> <code>Tests</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>*</dt>
 <dd> <p> the correctness of the returned value in case of Asset-or-nothing embedded option is tested by pricing the digital option with Cox-Rubinstein formula. </p>

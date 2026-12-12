@@ -4,6 +4,7 @@ name: "pci_enable_device"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_enable_device/"
+description: "pci_enable_device - Initialize device before it's used by a driver."
 ---
 
 pci_enable_device - Initialize device before it's used by a driver.
@@ -15,7 +16,7 @@ pci_enable_device - Initialize device before it's used by a driver.
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>PCI device to be initialized</dd></dl>
+<dl><dd>PCI device to be initialized</dd></dl>
 
 <h2>Description</h2>
 

@@ -4,6 +4,7 @@ name: "gm_georect"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gm_georect/"
+description: "gm_georect(1) Linux manual page"
 ---
 
 <h2>GEORECTIFY TOOL (gis.m)</h2>
@@ -21,31 +22,31 @@ url: "/docs/linux/man/1-gm_georect/"
 <dl>
 <dt><code>1</code></dt>
 <dd>
-&nbsp;<wbr>click the radio button to georectify either raster or vector maps (you can only georectify raster <code>OR</code> vector maps in a single georectification session),</dd>
+&nbsp;click the radio button to georectify either raster or vector maps (you can only georectify raster <code>OR</code> vector maps in a single georectification session),</dd>
 <dt><code>2</code></dt>
 <dd>
-&nbsp;<wbr>select the source&nbsp;<wbr>(XY)&nbsp;<wbr>location/mapset of the map to be georectified,</dd>
+&nbsp;select the source&nbsp;(XY)&nbsp;location/mapset of the map to be georectified,</dd>
 <dt><code>3</code></dt>
 <dd> if needed, create an <i>imagery group</i> for the map to georectify. (the <i>imagery group </i><code>target</code> is automatically set to the current location and mapset),</dd>
 <dt><code>4</code></dt>
 <dd>
-&nbsp;<wbr>select the&nbsp;<wbr><i>imagery group</i>&nbsp;<wbr>containing the map to georectify,</dd>
+&nbsp;select the&nbsp;<i>imagery group</i>&nbsp;containing the map to georectify,</dd>
 <dt><code>5</code></dt>
 <dd>
-&nbsp;<wbr>select the map/image to display for marking GCPs interactively (a raster or vector in the group you want to georectify),</dd>
+&nbsp;select the map/image to display for marking GCPs interactively (a raster or vector in the group you want to georectify),</dd>
 <dt><code>6</code></dt>
 <dd>
-&nbsp;<wbr>click the&nbsp;<wbr>&quot;<code>Start Georectifying</code>&quot;&nbsp;<wbr>button to begin marking GCPs.</dd></dl>
+&nbsp;click the&nbsp;&quot;<code>Start Georectifying</code>&quot;&nbsp;button to begin marking GCPs.</dd></dl>
 <h3>GCP Marking</h3>
 <p> This opens a special map display with an ungeorectified map to use for marking GCPs, and a GCP manager window. The GCP map display can be zoomed and panned like a normal map display. </p>
 <p> The GCP manager window holds the x/y coordinates and geographic coordinates of each GCP, and displays the <i>error</i> for each GCP (i.e., the distance that the actual GCP marked deviates from its expected placement using a transformation equation). </p>
 <dl>
 <dt><code>1</code></dt>
 <dd>
-&nbsp;<wbr>Click in an empty x/y entry box in the GCP manager to begin marking a new GCP,</dd>
+&nbsp;Click in an empty x/y entry box in the GCP manager to begin marking a new GCP,</dd>
 <dt><code>2</code></dt>
 <dd>
-&nbsp;<wbr>Click on the ungeorectified map to mark a GCP and automatically enter its x/y coordinates in the entry box. (Your cursor will automatically jump to the corresponding geographic coordinate entry box for the same GCP),</dd>
+&nbsp;Click on the ungeorectified map to mark a GCP and automatically enter its x/y coordinates in the entry box. (Your cursor will automatically jump to the corresponding geographic coordinate entry box for the same GCP),</dd>
 <dt><code>3</code></dt>
 <dd> Enter the corresponding geographic coordinates for the GCP <code>OR</code> click on the same place in a georectified map (in a normal map display) to automatically extract the geographic coordinates and enter them into the geographic coordinate entry box in the GCP manager window (Note: use the <code>pointer tool</code> in the map display window)</dd></dl>
 <h3><code>GCP Management</code>Continue marking GCPs until you</h3>

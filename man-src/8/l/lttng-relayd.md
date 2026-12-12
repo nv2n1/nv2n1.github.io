@@ -19,26 +19,26 @@ description: "lttng-relayd — LTTng remote trace collection daemon"
 <h2>Options</h2>
 <p>This program follow the usual GNU command line syntax with long options starting with two dashes. Below is a summary of the available options. </p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show summary of possible options and commands</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Increase verbosity </dd>
 <p> There is three debugging level which will print on stderr. Maximum verbosity is <code>-vvv</code>.</p>
-<dt><code>-d, &#8211;daemonize</code></dt>
+<dt><code>-d, --daemonize</code></dt>
 <dd>Start as a daemon</dd>
-<dt><code>-b, &#8211;background</code></dt>
+<dt><code>-b, --background</code></dt>
 <dd>Start as a daemon, keeping console open</dd>
-<dt><code>-g, &#8211;group NAME</code></dt>
+<dt><code>-g, --group NAME</code></dt>
 <dd>Specify the tracing group name. (default: tracing)</dd>
-<dt><code>-C, &#8211;control-port</code></dt>
+<dt><code>-C, --control-port</code></dt>
 <dd>Control port URL (<a href="tcp://0.0.0.0:5342">tcp://0.0.0.0:5342</a> is the default)</dd>
-<dt><code>-D, &#8211;data-port</code></dt>
+<dt><code>-D, --data-port</code></dt>
 <dd>Data port URL (<a href="tcp://0.0.0.0:5343">tcp://0.0.0.0:5343</a> is the default)</dd>
-<dt><code>-L, &#8211;live-port URL</code></dt>
+<dt><code>-L, --live-port URL</code></dt>
 <dd>Live view port URL (<a href="tcp://localhost:5344">tcp://localhost:5344</a> is the default).</dd>
-<dt><code>-o, &#8211;output</code></dt>
+<dt><code>-o, --output</code></dt>
 <dd>Output base directory. Must use an absolute path (~/lttng-traces is the default)</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd>Show version number</dd></dl>
 <h2>Environment Variables</h2>
 <dl>

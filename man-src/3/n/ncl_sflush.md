@@ -4,6 +4,7 @@ name: "ncl_sflush"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_sflush/"
+description: "SFLUSH - Flushes polylines, accumulated through calls to the routines PLOTIF and PLOTIT, from the SPPS polyline buffer shared by those routines; updates all..."
 ---
 
 SFLUSH - Flushes polylines, accumulated through calls to the routines PLOTIF and PLOTIT, from the SPPS polyline buffer shared by those routines; updates all open workstations; and flushes all system-level I/O buffers.

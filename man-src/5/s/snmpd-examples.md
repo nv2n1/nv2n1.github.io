@@ -94,8 +94,7 @@ rwcommunity private</pre>
 </dd></dl>
 <p> would define the commonly-expected read and write community strings for SNMPv1 and SNMPv2c requests. This behaviour is <code>not</code> configured by default, and would need to be set up explicitly.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>It would also be a very good idea to change <i>private</i> to something a little less predictable!</dd></dl>
 </dl>

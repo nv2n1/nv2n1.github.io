@@ -14,24 +14,24 @@ description: "IBQUERYERRORS – query and report IB port counters"
 <p>The default behavior is to report the port error counters which exceed a threshold for each port in the fabric. The default threshold is zero (0). Error fields can also be suppressed entirely. </p>
 <p> In addition to reporting errors on every port. ibqueryerrors can report the port transmit and receive data as well as report full link information to the remote port if available.</p>
 <h2>Options</h2>
-<p><code>-s, &#8211;suppress &lt;err1,err2,&#8230;&gt;</code> Suppress the errors listed in the comma separated list provided. </p>
-<p> <code>-c, &#8211;suppress-common</code> Suppress some of the common &quot;side effect&quot; counters. These counters usually do not indicate an error condition and can be usually be safely ignored. </p>
-<p> <code>-r, &#8211;report-port</code> Report the port information. This includes LID, port, external port (if applicable), link speed setting, remote GUID, remote port, remote external port (if applicable), and remote node description information. </p>
-<p> <code>&#8211;data</code> Include the optional transmit and receive data counters. </p>
-<p> <code>&#8211;threshold-file &lt;filename&gt;</code> Specify an alternate threshold file. The default is /etc/infiniband-diags/error_thresholds </p>
-<p> <code>&#8211;switch</code> print data for switch&#8217;s only </p>
-<p> <code>&#8211;ca</code> print data for CA&#8217;s only </p>
-<p> <code>&#8211;skip-sl</code> Use the default sl for queries. This is not recommended when using a QoS aware routing engine as it can cause a credit deadlock. </p>
-<p> <code>&#8211;router</code> print data for routers only </p>
-<p> <code>&#8211;clear-errors -k</code> Clear error counters after read. </p>
-<p> <code>&#8211;clear-counts -K</code> Clear data counters after read. </p>
-<p> <code>CAUTION</code> clearing data or error counters will occur regardless of if they are printed or not. See <code>&#8211;counters</code> and <code>&#8211;data</code> for details on controling which counters are printed. </p>
-<p> <code>&#8211;details</code> include receive error and transmit discard details </p>
-<p> <code>&#8211;counters</code> print data counters only</p>
+<p><code>-s, --suppress &lt;err1,err2,&#8230;&gt;</code> Suppress the errors listed in the comma separated list provided. </p>
+<p> <code>-c, --suppress-common</code> Suppress some of the common &quot;side effect&quot; counters. These counters usually do not indicate an error condition and can be usually be safely ignored. </p>
+<p> <code>-r, --report-port</code> Report the port information. This includes LID, port, external port (if applicable), link speed setting, remote GUID, remote port, remote external port (if applicable), and remote node description information. </p>
+<p> <code>--data</code> Include the optional transmit and receive data counters. </p>
+<p> <code>--threshold-file &lt;filename&gt;</code> Specify an alternate threshold file. The default is /etc/infiniband-diags/error_thresholds </p>
+<p> <code>--switch</code> print data for switch&#8217;s only </p>
+<p> <code>--ca</code> print data for CA&#8217;s only </p>
+<p> <code>--skip-sl</code> Use the default sl for queries. This is not recommended when using a QoS aware routing engine as it can cause a credit deadlock. </p>
+<p> <code>--router</code> print data for routers only </p>
+<p> <code>--clear-errors -k</code> Clear error counters after read. </p>
+<p> <code>--clear-counts -K</code> Clear data counters after read. </p>
+<p> <code>CAUTION</code> clearing data or error counters will occur regardless of if they are printed or not. See <code>--counters</code> and <code>--data</code> for details on controling which counters are printed. </p>
+<p> <code>--details</code> include receive error and transmit discard details </p>
+<p> <code>--counters</code> print data counters only</p>
 <h3>Partial Scan flags</h3>
 <p>The node to start a partial scan can be specified with the following addresses. </p>
-<p> <code>&#8211;port-guid, -G &lt;port_guid&gt;</code> Specify a port_guid </p>
-<p> <code>-D, &#8211;Direct &lt;dr_path&gt;</code> The address specified is a directed route </p>
+<p> <code>--port-guid, -G &lt;port_guid&gt;</code> Specify a port_guid </p>
+<p> <code>-D, --Direct &lt;dr_path&gt;</code> The address specified is a directed route </p>
 <pre>Examples:
  -D &quot;0&quot; # self port
  -D &quot;0,1,2,1,4&quot; # out via port 1, then 2, ...
@@ -41,10 +41,10 @@ description: "IBQUERYERRORS – query and report IB port counters"
 <p><code>Note:</code> For switches results are printed for all ports not just switch port 0. </p>
 <p> <code>-S &lt;port_guid&gt;</code> same as &quot;-G&quot;. (provided only for backward compatibility)</p>
 <h3>Cache File flags</h3>
-<p><code>&#8211;load-cache &lt;filename&gt;</code> Load and use the cached ibnetdiscover data stored in the specified filename. May be useful for outputting and learning about other fabrics or a previous state of a fabric.</p>
+<p><code>--load-cache &lt;filename&gt;</code> Load and use the cached ibnetdiscover data stored in the specified filename. May be useful for outputting and learning about other fabrics or a previous state of a fabric.</p>
 <h3>Port Selection flags</h3>
-<p><code>-C, &#8211;Ca &lt;ca_name&gt;</code> use the specified ca_name. </p>
-<p> <code>-P, &#8211;Port &lt;ca_port&gt;</code> use the specified ca_port.</p>
+<p><code>-C, --Ca &lt;ca_name&gt;</code> use the specified ca_name. </p>
+<p> <code>-P, --Port &lt;ca_port&gt;</code> use the specified ca_port.</p>
 <h3>Local port Selection</h3>
 <p>Multiple port/Multiple CA support: when no IB device or port is specified (see the &quot;local umad parameters&quot; below), the libibumad library selects the port to use by the following criteria:</p>
 <dl>
@@ -60,14 +60,14 @@ ibaddr -P 2 # use the second (active/up) port from the first available IB device
 ibaddr -C mthca0 -P 2 # use the specified port only.</pre>
 </dl>
 <h3>Configuration flags</h3>
-<p><code>&#8211;config, -z &lt;config_file&gt;</code> Specify alternate config file. Default: /etc/infiniband-diags/ibdiag.conf</p>
+<p><code>--config, -z &lt;config_file&gt;</code> Specify alternate config file. Default: /etc/infiniband-diags/ibdiag.conf</p>
 <dl>
-<dt><code>&#8211;outstanding_smps, -o &lt;val&gt;</code></dt>
+<dt><code>--outstanding_smps, -o &lt;val&gt;</code></dt>
 <dd>Specify the number of outstanding SMP&#8217;s which should be issued during the scan </dd>
 <p> Default: 2 </p>
-<p> <code>&#8211;node-name-map &lt;node-name-map&gt;</code> Specify a node name map. This file maps GUIDs to more user friendly names. See FILES section. </p>
-<p> <code>-t, &#8211;timeout &lt;timeout_ms&gt;</code> override the default timeout for the solicited mads.</p>
-<dt><code>-y, &#8211;m_key &lt;key&gt;</code></dt>
+<p> <code>--node-name-map &lt;node-name-map&gt;</code> Specify a node name map. This file maps GUIDs to more user friendly names. See FILES section. </p>
+<p> <code>-t, --timeout &lt;timeout_ms&gt;</code> override the default timeout for the solicited mads.</p>
+<dt><code>-y, --m_key &lt;key&gt;</code></dt>
 <dd>use the specified M_key for requests. If non-numeric value (like &#8216;x&#8217;) is specified then a value will be prompted for.</dd></dl>
 <h3>Debugging flags</h3>
 <dl>
@@ -75,10 +75,10 @@ ibaddr -C mthca0 -P 2 # use the specified port only.</pre>
 <dd>raise the IB debugging level. May be used several times (-ddd or -d -d -d).</dd>
 <dt><code>-e</code></dt>
 <dd>show send and receive errors (timeouts and others) </dd>
-<p> <code>-h, &#8211;help</code> show the usage message</p>
-<dt><code>-v, &#8211;verbose</code></dt>
+<p> <code>-h, --help</code> show the usage message</p>
+<dt><code>-v, --verbose</code></dt>
 <dd>increase the application verbosity level. May be used several times (-vv or -v -v -v) </dd>
-<p> <code>-V, &#8211;version</code> show the version info. </p>
+<p> <code>-V, --version</code> show the version info. </p>
 <p> <code>-R</code> (This option is obsolete and does nothing)</dl>
 <h2>Exit Status</h2>
 <p><code>-1</code> if scan fails. </p>

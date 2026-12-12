@@ -4,6 +4,7 @@ name: "snd_pcm_stop"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_stop/"
+description: "snd_pcm_stop - try to stop all running streams in the substream group"
 ---
 
 snd_pcm_stop - try to stop all running streams in the substream group
@@ -15,7 +16,7 @@ snd_pcm_stop - try to stop all running streams in the substream group
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>the PCM substream instance</dd></dl>
+<dl><dd>the PCM substream instance</dd></dl>
  
 
  <i>state</i>

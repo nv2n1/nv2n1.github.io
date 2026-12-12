@@ -4,6 +4,7 @@ name: "sc_timedregion"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_timedregion/"
+description: "sc::TimedRegion -"
 ---
 
 sc::TimedRegion -

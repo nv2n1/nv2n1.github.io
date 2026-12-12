@@ -4,6 +4,7 @@ name: "skb_pad"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_pad/"
+description: "skb_pad - zero pad the tail of an skb"
 ---
 
 skb_pad - zero pad the tail of an skb
@@ -15,7 +16,7 @@ skb_pad - zero pad the tail of an skb
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to pad</dd></dl>
+<dl><dd>buffer to pad</dd></dl>
  
 
  <i>pad</i>

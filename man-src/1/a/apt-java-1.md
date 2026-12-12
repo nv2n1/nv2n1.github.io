@@ -77,4 +77,4 @@ description: "apt – annotation processing tool"
 <dt>o</dt>
 <dd> <a href="/docs/linux/man/1-javac/">javac</a>(1), <a href="/docs/linux/man/1-java/">java</a>(1)</dd></dl>
 </dl>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

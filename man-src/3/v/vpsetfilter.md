@@ -14,8 +14,7 @@ description: "vpSetFilter – define a resampling filter"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpSetFilter(</code><i>vpc, num_taps, num_phases, weights</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>num_taps, num_phases;</i></dd>
 <dd>float *<i>weights;</i></dd></dl>
 <h2>Arguments</h2>

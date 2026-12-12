@@ -21,74 +21,74 @@ description: "g_kinetics – derives information about kinetic processes from yo
 <p> In order to compile this program you need access to the GNU scientific library.</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> temp.xvg</i> <code>Input</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-d</code><i> data.xvg</i> <code>Input</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-d2</code><i> data2.xvg</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-o</code><i> ft_all.xvg</i> <code>Output</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-o2</code><i> it_all.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-o3</code><i> ft_repl.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-ee</code><i> err_est.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-g</code><i> remd.log</i> <code>Output</code><br/>
-&nbsp;<wbr>Log file&nbsp;<wbr> </p>
+&nbsp;Log file&nbsp; </p>
 <p> <code>-m</code><i> melt.xvg</i> <code>Output</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-tu</code><i> enum</i><code> ps</code><br/>
-&nbsp;<wbr>Time unit:&nbsp;<wbr><code>&nbsp;<wbr>ps</code>,&nbsp;<wbr><code>&nbsp;<wbr>fs</code>,&nbsp;<wbr><code>&nbsp;<wbr>ns</code>,&nbsp;<wbr><code>&nbsp;<wbr>us</code>,&nbsp;<wbr><code>&nbsp;<wbr>ms</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>s</code> </p>
+&nbsp;Time unit:&nbsp;<code>&nbsp;ps</code>,&nbsp;<code>&nbsp;fs</code>,&nbsp;<code>&nbsp;ns</code>,&nbsp;<code>&nbsp;us</code>,&nbsp;<code>&nbsp;ms</code>&nbsp;or&nbsp;<code>&nbsp;s</code> </p>
 <p> <code>-[no]w</code><i>no </i><br/>
-&nbsp;<wbr>View output xvg, xpm, eps and pdb files </p>
+&nbsp;View output xvg, xpm, eps and pdb files </p>
 <p> <code>-[no]xvgr</code><i>yes </i><br/>
-&nbsp;<wbr>Add specific codes&nbsp;<wbr>(legends etc.)&nbsp;<wbr>in the output xvg files for the xmgrace program </p>
+&nbsp;Add specific codes&nbsp;(legends etc.)&nbsp;in the output xvg files for the xmgrace program </p>
 <p> <code>-[no]time</code><i>yes </i><br/>
-&nbsp;<wbr>Expect a time in the input </p>
+&nbsp;Expect a time in the input </p>
 <p> <code>-b</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>First time to read from set </p>
+&nbsp;First time to read from set </p>
 <p> <code>-e</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Last time to read from set </p>
+&nbsp;Last time to read from set </p>
 <p> <code>-bfit</code><i> real</i><code> -1 </code><br/>
-&nbsp;<wbr>Time to start the fit from </p>
+&nbsp;Time to start the fit from </p>
 <p> <code>-efit</code><i> real</i><code> -1 </code><br/>
-&nbsp;<wbr>Time to end the fit </p>
+&nbsp;Time to end the fit </p>
 <p> <code>-T</code><i> real</i><code> 298.15</code><br/>
-&nbsp;<wbr>Reference temperature for computing rate constants </p>
+&nbsp;Reference temperature for computing rate constants </p>
 <p> <code>-n</code><i> int</i><code> 1</code><br/>
-&nbsp;<wbr>Read data for&nbsp;<wbr>&nbsp;<wbr>replicas. Only necessary when files are written in xmgrace format using&nbsp;<wbr>@type and&nbsp;<wbr>&amp;&nbsp;<wbr>as delimiters. </p>
+&nbsp;Read data for&nbsp;&nbsp;replicas. Only necessary when files are written in xmgrace format using&nbsp;@type and&nbsp;&amp;&nbsp;as delimiters. </p>
 <p> <code>-cut</code><i> real</i><code> 0.2 </code><br/>
-&nbsp;<wbr>Cut-off&nbsp;<wbr>(max)&nbsp;<wbr>value for regarding a structure as folded </p>
+&nbsp;Cut-off&nbsp;(max)&nbsp;value for regarding a structure as folded </p>
 <p> <code>-ucut</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Cut-off&nbsp;<wbr>(max)&nbsp;<wbr>value for regarding a structure as intermediate&nbsp;<wbr>(if not folded) </p>
+&nbsp;Cut-off&nbsp;(max)&nbsp;value for regarding a structure as intermediate&nbsp;(if not folded) </p>
 <p> <code>-euf</code><i> real</i><code> 10 </code><br/>
-&nbsp;<wbr>Initial guess for energy of activation for folding&nbsp;<wbr>(kJ/mole) </p>
+&nbsp;Initial guess for energy of activation for folding&nbsp;(kJ/mole) </p>
 <p> <code>-efu</code><i> real</i><code> 30 </code><br/>
-&nbsp;<wbr>Initial guess for energy of activation for unfolding&nbsp;<wbr>(kJ/mole) </p>
+&nbsp;Initial guess for energy of activation for unfolding&nbsp;(kJ/mole) </p>
 <p> <code>-ei</code><i> real</i><code> 10 </code><br/>
-&nbsp;<wbr>Initial guess for energy of activation for intermediates&nbsp;<wbr>(kJ/mole) </p>
+&nbsp;Initial guess for energy of activation for intermediates&nbsp;(kJ/mole) </p>
 <p> <code>-maxiter</code><i> int</i><code> 100</code><br/>
-&nbsp;<wbr>Max number of iterations </p>
+&nbsp;Max number of iterations </p>
 <p> <code>-[no]back</code><i>yes </i><br/>
-&nbsp;<wbr>Take the back reaction into account </p>
+&nbsp;Take the back reaction into account </p>
 <p> <code>-tol</code><i> real</i><code> 0.001 </code><br/>
-&nbsp;<wbr>Absolute tolerance for convergence of the Nelder and Mead simplex algorithm </p>
+&nbsp;Absolute tolerance for convergence of the Nelder and Mead simplex algorithm </p>
 <p> <code>-skip</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>Skip points in the output xvg file </p>
+&nbsp;Skip points in the output xvg file </p>
 <p> <code>-[no]split</code><i>yes </i><br/>
-&nbsp;<wbr>Estimate error by splitting the number of replicas in two and refitting </p>
+&nbsp;Estimate error by splitting the number of replicas in two and refitting </p>
 <p> <code>-[no]sum</code><i>yes </i><br/>
-&nbsp;<wbr>Average folding before computing chi2 </p>
+&nbsp;Average folding before computing chi2 </p>
 <p> <code>-[no]discrete</code><i>yes </i><br/>
-&nbsp;<wbr>Use a discrete folding criterium&nbsp;<wbr>(F &#8211; U)&nbsp;<wbr>or a continuous one </p>
+&nbsp;Use a discrete folding criterium&nbsp;(F &#8211; U)&nbsp;or a continuous one </p>
 <p> <code>-mult</code><i> int</i><code> 1</code><br/>
-&nbsp;<wbr>Factor to multiply the data with before discretization </p>
+&nbsp;Factor to multiply the data with before discretization </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

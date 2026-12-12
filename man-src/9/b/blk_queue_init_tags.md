@@ -4,6 +4,7 @@ name: "blk_queue_init_tags"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_queue_init_tags/"
+description: "blk_queue_init_tags - initialize the queue tag info"
 ---
 
 blk_queue_init_tags - initialize the queue tag info
@@ -15,7 +16,7 @@ blk_queue_init_tags - initialize the queue tag info
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>the request queue for the device</dd></dl>
+<dl><dd>the request queue for the device</dd></dl>
  
 
  <i>depth</i>

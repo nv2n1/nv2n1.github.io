@@ -4,6 +4,7 @@ name: "ncl_agseti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_agseti/"
+description: "AGSETI - Allows a user program to store the real equivalent of an integer as the value of a single parameter."
 ---
 
 AGSETI - Allows a user program to store the real equivalent of an integer as the value of a single parameter. 

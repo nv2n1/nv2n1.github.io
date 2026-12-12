@@ -4,6 +4,7 @@ name: "stdrecursive_mutextry_lock"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrecursive_mutextry_lock/"
+description: "std::recursive_mutex::try_lock - std::recursive_mutex::try_lock"
 ---
 
 std::recursive_mutex::try_lock - std::recursive_mutex::try_lock
@@ -55,12 +56,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;lock acquired 
-&nbsp;<wbr>&nbsp;lock not acquired
+&nbsp;&nbsp;lock acquired 
+&nbsp;&nbsp;lock not acquired
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;locks the mutex, blocks if the mutex is not available 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;locks the mutex, blocks if the mutex is not available 
 lock <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unlocks the mutex 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unlocks the mutex 
 unlock <i>(public member function)</i> 

@@ -17,62 +17,48 @@ description: "regshell – Windows registry file browser using readline"
 <h2>OPTIONS</h2>
 <p> &#8211;help</p>
 <dl>
-<dt>
-</dt><dd> Show list of available options.</dd></dl>
+<dd> Show list of available options.</dd></dl>
 <p> &#8211;backend BACKEND</p>
 <dl>
-<dt>
-</dt><dd> Name of backend to load. Possible values are: creg, regf, dir and rpc. The default is <i>dir</i>.</dd></dl>
+<dd> Name of backend to load. Possible values are: creg, regf, dir and rpc. The default is <i>dir</i>.</dd></dl>
 <p> &#8211;credentials=CREDENTIALS</p>
 <dl>
-<dt>
-</dt><dd> Credentials to use, if any. Password should be separated from user name by a percent sign.</dd></dl>
+<dd> Credentials to use, if any. Password should be separated from user name by a percent sign.</dd></dl>
 <h2>COMMANDS</h2>
 <p> ck|cd &lt;keyname&gt;</p>
 <dl>
-<dt>
-</dt><dd> Go to the specified subkey.</dd></dl>
+<dd> Go to the specified subkey.</dd></dl>
 <p> ch|predef [predefined-key-name]</p>
 <dl>
-<dt>
-</dt><dd> Go to the specified predefined key.</dd></dl>
+<dd> Go to the specified predefined key.</dd></dl>
 <p> list|ls</p>
 <dl>
-<dt>
-</dt><dd> List subkeys and values of the current key.</dd></dl>
+<dd> List subkeys and values of the current key.</dd></dl>
 <p> mkkey|mkdir &lt;keyname&gt;</p>
 <dl>
-<dt>
-</dt><dd> Create a key with the specified <i>keyname</i> as a subkey of the current key.</dd></dl>
+<dd> Create a key with the specified <i>keyname</i> as a subkey of the current key.</dd></dl>
 <p> rmval|rm &lt;valname&gt;</p>
 <dl>
-<dt>
-</dt><dd> Delete the specified value.</dd></dl>
+<dd> Delete the specified value.</dd></dl>
 <p> rmkey|rmdir &lt;keyname&gt;</p>
 <dl>
-<dt>
-</dt><dd> Delete the specified subkey recursively.</dd></dl>
+<dd> Delete the specified subkey recursively.</dd></dl>
 <p> pwd|pwk</p>
 <dl>
-<dt>
-</dt><dd> Print the full name of the current key.</dd></dl>
+<dd> Print the full name of the current key.</dd></dl>
 <p> set|update</p>
 <dl>
-<dt>
-</dt><dd> Update the value of a key value. Not implemented at the moment.</dd></dl>
+<dd> Update the value of a key value. Not implemented at the moment.</dd></dl>
 <p> help|?</p>
 <dl>
-<dt>
-</dt><dd> Print a list of available commands.</dd></dl>
+<dd> Print a list of available commands.</dd></dl>
 <p> exit|quit</p>
 <dl>
-<dt>
-</dt><dd> Leave regshell.</dd></dl>
+<dd> Leave regshell.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Browsing thru a nt4 registry file </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>regshell -b nt4 NTUSER.DAT</code>
 $$$PROTO.HIV&gt; <code>ls</code>
@@ -92,8 +78,7 @@ $$$PROTO.HIV&gt; <code>exit</code>
 </dd></dl>
 <p> Listing the subkeys of HKEY_CURRENT_USER\AppEvents on a remote computer: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>regshell --remote=ncacn_np:aurelia -c &quot;jelmer%secret&quot;</code>
 HKEY_CURRENT_MACHINE&gt; <code>predef HKEY_CURRENT_USER</code>
@@ -117,11 +102,9 @@ HKEY_CURRENT_USER\AppEvents&gt; <code>exit</code>
 <dt> 1.</dt>
 <dd> Samba</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.samba.org/">http://www.samba.org/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.samba.org/">http://www.samba.org/</a></dd></dl>
 <dt> 2.</dt>
 <dd> Samba Team</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.samba.org/samba/team/">http://www.samba.org/samba/team/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.samba.org/samba/team/">http://www.samba.org/samba/team/</a></dd></dl>
 </dl>

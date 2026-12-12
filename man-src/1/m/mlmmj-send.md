@@ -29,8 +29,7 @@ description: "mlmmj-send – send mail to a mailinglist or similar"
 <dd>This binary is used to send all kinds of mail to mlmmj managed mailinglists, but can potentially be used standalone for sending mails. </dd>
 <p> The only option that is not self explanatory is the <code>-l</code> list control option:</p>
 <dl>
-<dt>
-</dt><dd> &#8216;1&#8217; means &#8216;send a single mail&#8217; </dd>
+<dd> &#8216;1&#8217; means &#8216;send a single mail&#8217; </dd>
 <p> This is used together with <code>-F</code> and <code>-T</code> to send one mail to one recipient. </p>
 <p> &#8216;2&#8217; means &#8216;mail to moderators&#8217; </p>
 <p> Used for sending mails to the moderators of a list. </p>
@@ -44,8 +43,6 @@ description: "mlmmj-send – send mail to a mailinglist or similar"
 <h2>AUTHORS</h2>
 <p> This manual page was written by the following persons:</p>
 <dl>
-<dt>
-</dt><dd>S&oslash;ren Boll Overgaard &lt;boll [at] debian.org&gt; (based on html2man output)</dd>
-<dt>
-</dt><dd>Mads Martin J&oslash;rgensen &lt;mmj [at] mmj.dk&gt; </dd>
+<dd>S&oslash;ren Boll Overgaard &lt;boll [at] debian.org&gt; (based on html2man output)</dd>
+<dd>Mads Martin J&oslash;rgensen &lt;mmj [at] mmj.dk&gt; </dd>
 </dl>

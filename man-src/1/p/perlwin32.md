@@ -96,7 +96,7 @@ description: "perlwin32 – Perl under Windows"
 <p> Several required files will still be missing: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> cvtres.exe is required by link.exe when using a .res file. It is actually installed by the .NET Framework SDK, but into a location such as the following: </p>
@@ -306,7 +306,7 @@ description: "perlwin32 – Perl under Windows"
 <p> 64-bit Windows running on Itanium is capable of running 32-bit x86 binaries transparently. This means that you could use a 32-bit build of Perl on a 64-bit system. Given this, why would one want to build a 64-bit build of Perl? Here are some reasons why you would bother: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> A 64-bit native application will run much more efficiently on Itanium hardware. </p>
@@ -322,7 +322,7 @@ description: "perlwin32 – Perl under Windows"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h3>Running Perl Scripts</h3>
 <p> Perl scripts on UNIX use the ``#!&#8216;&#8216; (a.k.a ``shebang&#8217;&#8216;) line to indicate to the OS that it should execute the file using perl. Windows has no comparable means to indicate arbitrary files are executables. </p>
@@ -364,15 +364,15 @@ description: "perlwin32 – Perl under Windows"
 <h2>AUTHORS</h2>
 <dl>
 <dt>Gary Ng &lt;71564.1743 [at] CompuServe.COM&gt;</dt>
-<dd>  </dd>
+
 <dt>Gurusamy Sarathy &lt;gsar [at] activestate.com&gt;</dt>
-<dd>  </dd>
+
 <dt>Nick Ing-Simmons &lt;nick [at] ing-simmons.net&gt;</dt>
-<dd>  </dd>
+
 <dt>Jan Dubois &lt;jand [at] activestate.com&gt;</dt>
-<dd>  </dd>
+
 <dt>Steve Hay &lt;steve.m.hay [at] googlemail.com&gt;</dt>
-<dd>  </dd></dl>
+</dl>
 <p> This document is maintained by Jan Dubois.  </p>
 <h2>SEE ALSO</h2>
 <p> perl  </p>

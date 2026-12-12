@@ -54,8 +54,7 @@ void config_perror(const char *string);
 <h2>Description</h2>
 <p>The functions are a fairly extensible system of parsing various configuration files at the run time of an application. The configuration file flow is broken into the following phases:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Registration of handlers.</dd>
 <dt>2.</dt>
@@ -73,8 +72,7 @@ void config_perror(const char *string);
 <dt><code>register_config_handler()</code></dt>
 <dd>Registers a configuration handler routine, which should be called to process configuration directives starting with the specified token. For example:</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>register_config_handler(&quot;snmp&quot;, &quot;exampleToken&quot;, example_handler, NULL, &quot;ARG1 [ARG2]&quot;);</dd></dl>
 </dl>
 <dl>
@@ -104,16 +102,13 @@ void config_perror(const char *string);
 <h3>Application Handlers</h3>
 <dl>
 <dt><code>register_app_config_handler()</code></dt>
-<dd>
-</dd><dt><code>register_app_prenetsnmp_mib_handler()</code></dt>
-<dd>
-</dd><dt><code>unregister_app_config_handler()</code></dt>
+<dt><code>register_app_prenetsnmp_mib_handler()</code></dt>
+<dt><code>unregister_app_config_handler()</code></dt>
 <dd>These functions are analagous to <code>register_config_handler()</code>, <code>register_prenetsnmp_mib_handler()</code> and <code>unregister_config_handler()</code> but do not require the file type argument (which is filled in by the application). It is intended that MIB modules written for the agent use these functions to allow the agent to have more control over which configuration files are read (typically the <i>snmpd.conf</i> files).</dd></dl>
 <h2>Reading Configuration Files</h2>
 <dl>
 <dt><code>read_premib_configs()</code></dt>
-<dd>
-</dd><dt><code>read_configs()</code></dt>
+<dt><code>read_configs()</code></dt>
 <dd>These routines process the configuration files found in the configuration search path (see below). For each entry, the handler registered for that configuration token is called.</dd></dl>
 <p> <code>read_premib_configs()</code> is run before the MIB files are read in, and processes those configuration tokens registered using <code>register_prenetsnmp_mib_handler()</code> (or <code>register_app_prenetsnmp_mib_handler()</code> ). All other entries are ignored. </p>
 <p> <code>read_configs()</code> is run after the MIB files have been read in, and processes those configuration tokens registered using <code>register_config_handler()</code> (or <code>register_app_config_handler()</code> ). If it encounters a configuration token for which no handler has been registered (either pre- or post-mib), then it will display a warning message, and continue processing with the next line of the configuration file.</p>

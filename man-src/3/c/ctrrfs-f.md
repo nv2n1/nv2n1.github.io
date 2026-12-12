@@ -24,7 +24,7 @@ description: "ctrrfs.f –"
  The solution matrix X must be computed by CTRTRS or some other
  means before entering this routine. CTRRFS does not do iterative
  refinement because doing so cannot improve the backward error.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -96,7 +96,7 @@ description: "ctrrfs.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

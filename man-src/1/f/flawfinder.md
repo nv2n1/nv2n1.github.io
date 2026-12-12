@@ -10,7 +10,7 @@ description: "flawfinder – find potential security flaws (\"hits\") in source 
 
 <p> flawfinder - find potential security flaws (&quot;hits&quot;) in source code  </p>
 <h2>SYNOPSIS</h2>
-<p> <code>flawfinder</code> [<code>--help</code>] [<code>--version</code>] [<code>--allowlink</code>] [<code>--inputs</code>|<code>-I</code>] [ <code>--minlevel </code><i>X</i> | <code>-m</code>&nbsp;<wbr><i>X</i> ] [<code>--falsepositive</code>|<code>-F</code>] [<code>--neverignore</code>|<code>-n</code>] [<code>--patch&nbsp;<wbr></code><i>filename</i>|<code>-P&nbsp;<wbr></code><i>filename</i>] [<code>--followdotdir</code>] [<code>--context</code>|<code>-c</code>] [<code>--columns</code>|<code>-C</code>] [<code>--dataonly</code>|<code>-D</code>] [<code>--html</code>] [<code>--immediate</code>|<code>-i</code>] [<code>--singleline</code>|<code>-S</code>] [<code>--omittime</code>] [<code>--quiet</code>|<code>-Q</code>] [ <code>--loadhitlist&nbsp;<wbr></code><i>F</i> ] [ <code>--savehitlist&nbsp;<wbr></code><i>F</i> ] [ <code>--diffhitlist&nbsp;<wbr></code><i>F</i> ] [<code>--</code>] <i>[ source code file or source root directory ]+</i>  </p>
+<p> <code>flawfinder</code> [<code>--help</code>] [<code>--version</code>] [<code>--allowlink</code>] [<code>--inputs</code>|<code>-I</code>] [ <code>--minlevel </code><i>X</i> | <code>-m</code>&nbsp;<i>X</i> ] [<code>--falsepositive</code>|<code>-F</code>] [<code>--neverignore</code>|<code>-n</code>] [<code>--patch&nbsp;</code><i>filename</i>|<code>-P&nbsp;</code><i>filename</i>] [<code>--followdotdir</code>] [<code>--context</code>|<code>-c</code>] [<code>--columns</code>|<code>-C</code>] [<code>--dataonly</code>|<code>-D</code>] [<code>--html</code>] [<code>--immediate</code>|<code>-i</code>] [<code>--singleline</code>|<code>-S</code>] [<code>--omittime</code>] [<code>--quiet</code>|<code>-Q</code>] [ <code>--loadhitlist&nbsp;</code><i>F</i> ] [ <code>--savehitlist&nbsp;</code><i>F</i> ] [ <code>--diffhitlist&nbsp;</code><i>F</i> ] [<code>--</code>] <i>[ source code file or source root directory ]+</i>  </p>
 <h2>DESCRIPTION</h2>
 <p> Flawfinder searches through C/C++ source code looking for potential security flaws. To run flawfinder, simply give flawfinder a list of directories or files. For each directory given, all files that have C/C++ filename extensions in that directory (and its subdirectories, recursively) will be examined. Thus, for most projects, simply give flawfinder the name of the source code&#8217;s topmost directory (use ``.&#8216;&#8216; for the current directory), and flawfinder will examine all of the project&#8217;s C/C++ source code. If you only want to have <i>changes</i> reviewed, save a unified diff of those changes (created by &quot;diff -u&quot; or &quot;svn diff&quot;) in a patch file and use the --patch (-P) option. </p>
 <p> Flawfinder will produce a list of ``hits&#8217;&#8216; (potential security flaws), sorted by risk; the riskiest hits are shown first. The risk level is shown inside square brackets and varies from 0, very little risk, to 5, great risk. This risk level depends not only on the function, but on the values of the parameters of the function. For example, constant strings are often less risky than fully variable strings in many contexts, and in those contexts the hit will have a lower risk level. Flawfinder knows about gettext (a common library for internationalized programs) and will treat constant strings passed through gettext as though they were constant strings; this reduces the number of false hits in internationalized programs. Flawfinder will do the same sort of thing with _T() and _TEXT(), common Microsoft macros for handling internationalized programs Flawfinder correctly ignores most text inside comments and strings. Normally flawfinder shows all hits with a risk level of at least 1, but you can use the --minlevel option to show only hits with higher risk levels if you wish. </p>
@@ -19,11 +19,11 @@ description: "flawfinder – find potential security flaws (\"hits\") in source 
 <dl>
 <dt>*</dt>
 <dd> <p> <br/>
-&nbsp;<wbr>//&nbsp;<wbr>Flawfinder: ignore </p>
+&nbsp;//&nbsp;Flawfinder: ignore </p>
  </dd>
 <dt>*</dt>
 <dd> <p> <br/>
-&nbsp;<wbr>/*&nbsp;<wbr>Flawfinder: ignore&nbsp;<wbr>*/ </p>
+&nbsp;/*&nbsp;Flawfinder: ignore&nbsp;*/ </p>
  </dd></dl>
 <p> Note that, for compatibility&#8217;s sake, you can replace &quot;Flawfinder:&quot; with &quot;ITS4:&quot; or &quot;RATS:&quot; in these specially-formatted comments. Since it&#8217;s possible that such lines are wrong, you can use the ``--neverignore&#8217;&#8216; option, which causes flawfinder to never ignore any line no matter what the comments say. Thus, responses that would otherwise be ignored would be included (or, more confusingly, --neverignore ignores the ignores). This comment syntax is actually a more general syntax for special directives to flawfinder, but currently only ignoring lines is supported. </p>
 <p> Flawfinder uses an internal database called the ``ruleset&#8217;&#8216;; the ruleset identifies functions that are common causes of security flaws. The standard ruleset includes a large number of different potential problems, including both general issues that can impact any C/C++ program, as well as a number of specific Unix-like and Windows functions that are especially problematic. As noted above, every potential security flaw found in a given source code file (matching an entry in the ruleset) is called a ``hit,&#8216;&#8216; and the set of hits found during any particular run of the program is called the ``hitlist.&#8216;&#8216; Hitlists can be saved (using --savehitlist), reloaded back for redisplay (using --loadhitlist), and you can show only the hits that are different from another run (using --diffhitlist). </p>
@@ -41,7 +41,7 @@ description: "flawfinder – find potential security flaws (\"hits\") in source 
 <p> If you&#8217;ve determined that some line isn&#8217;t really a problem, and you&#8217;re sure of it, you can insert just before or on the offending line a comment like </p>
 <dl>
 <dd> <p> <br/>
-&nbsp;<wbr>/*&nbsp;<wbr>Flawfinder: ignore&nbsp;<wbr>*/ </p>
+&nbsp;/*&nbsp;Flawfinder: ignore&nbsp;*/ </p>
  </dd></dl>
 <p> to keep them from showing up in the output. </p>
 <p> Once you&#8217;ve done that, you should go back and search for the program&#8217;s inputs, to make sure that the program strongly filters any of its untrusted inputs. Flawfinder can identify many program inputs by using the --inputs option, like this: </p>
@@ -69,22 +69,22 @@ description: "flawfinder – find potential security flaws (\"hits\") in source 
 <dd> <p> Allow the use of symbolic links; normally symbolic links are skipped. Don&#8217;t use this option if you&#8217;re analyzing code by others; attackers could do many things to cause problems for an analysis with this option enabled. For example, an attacker could insert symbolic links to files such as /etc/passwd (leaking information about the file) or create a circular loop, which would cause flawfinder to run ``forever&#8217;&#8216;. Another problem with enabling this option is that if the same file is referenced multiple times using symbolic links, it will be analyzed multiple times (and thus reported multiple times). Note that flawfinder already includes some protection against symbolic links to special file types such as device file types (e.g., /dev/zero or C:\mystuff\com1). Note that for flawfinder version 1.01 and before, this was the default. </p>
  </dd>
 <dt><code>--inputs</code></dt>
-<dd>  </dd>
+
 <dt><code>-I</code></dt>
 <dd> <p> Show only functions that obtain data from outside the program; this also sets minlevel to 0. </p>
  </dd>
 <dt><code>--minlevel=</code><i>X</i></dt>
-<dd>  </dd>
+
 <dt><code>-m</code><i> X</i></dt>
 <dd> <p> Set minimum risk level to X for inclusion in hitlist. This can be from 0 (``no risk&#8217;&#8216;) to 5 (``maximum risk&#8217;&#8216;); the default is 1. </p>
  </dd>
 <dt><code>--falsepositive</code></dt>
-<dd>  </dd>
+
 <dt><code>-F</code></dt>
 <dd> <p> Do not include hits that are likely to be false positives. Currently, this means that function names are ignored if they&#8217;re not followed by &quot;(&quot;, and that declarations of character arrays aren&#8217;t noted. Thus, if you have use a variable named &quot;access&quot; everywhere, this will eliminate references to this ordinary variable. This isn&#8217;t the default, because this also increases the likelihood of missing important hits; in particular, function names in #define clauses and calls through function pointers will be missed. </p>
  </dd>
 <dt><code>--neverignore</code></dt>
-<dd>  </dd>
+
 <dt><code>-n</code></dt>
 <dd> <p> Never ignore security issues, even if they have an ``ignore&#8217;&#8216; directive in a comment. </p>
  </dd>
@@ -94,17 +94,17 @@ description: "flawfinder – find potential security flaws (\"hits\") in source 
 <h3>Selecting Output Format</h3>
 <dl>
 <dt><code>--columns</code></dt>
-<dd>  </dd>
+
 <dt><code>-C</code></dt>
 <dd> <p> Show the column number (as well as the file name and line number) of each hit; this is shown after the line number by adding a colon and the column number in the line (the first character in a line is column number 1). This is useful for editors that can jump to specific columns, or for integrating with other tools (such as those to further filter out false positives). </p>
  </dd>
 <dt><code>--context</code></dt>
-<dd>  </dd>
+
 <dt><code>-c</code></dt>
 <dd> <p> Show context, i.e., the line having the &quot;hit&quot;/potential flaw. By default the line is shown immediately after the warning. </p>
  </dd>
 <dt><code>--dataonly</code></dt>
-<dd>  </dd>
+
 <dt><code>-D</code></dt>
 <dd> <p> Don&#8217;t display the header and footer. Use this along with --quiet to see just the data itself. </p>
  </dd>
@@ -112,12 +112,12 @@ description: "flawfinder – find potential security flaws (\"hits\") in source 
 <dd> <p> Format the output as HTML instead of as simple text. </p>
  </dd>
 <dt><code>--immediate</code></dt>
-<dd>  </dd>
+
 <dt><code>-i</code></dt>
 <dd> <p> Immediately display hits (don&#8217;t just wait until the end). </p>
  </dd>
 <dt><code>--singleline</code></dt>
-<dd>  </dd>
+
 <dt><code>-S</code></dt>
 <dd> <p> Display as single line of text output for each hit. Useful for interacting with compilation tools. </p>
  </dd>
@@ -125,7 +125,7 @@ description: "flawfinder – find potential security flaws (\"hits\") in source 
 <dd> <p> Omit timing information. This is useful for regression tests of flawfinder itself, so that the output doesn&#8217;t vary depending on how long the analysis takes. </p>
  </dd>
 <dt><code>--quiet</code></dt>
-<dd>  </dd>
+
 <dt><code>-Q</code></dt>
 <dd> <p> Don&#8217;t display status information (i.e., which files are being examined) while the analysis is going on. </p>
  </dd></dl>

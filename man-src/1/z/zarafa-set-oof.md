@@ -19,26 +19,21 @@ description: "zarafa-set-oof – Control a user's out of office settings."
 <p> zarafa-set-oof needs atleast a state command. Valid states are: </p>
 <p> <code>0</code></p>
 <dl>
-<dt>
-</dt><dd> Disable the user&#8217;s out of office reply.</dd></dl>
+<dd> Disable the user&#8217;s out of office reply.</dd></dl>
 <p> <code>1</code></p>
 <dl>
-<dt>
-</dt><dd> Enable the user&#8217;s out of office reply.</dd></dl>
-<p> <code>&#8211;</code></p>
+<dd> Enable the user&#8217;s out of office reply.</dd></dl>
+<p> <code>--</code></p>
 <dl>
-<dt>
-</dt><dd> Don&#8217;t enable or disable the user&#8217;s out of office reply. Just update the subject and message, unless the user&#8217;s out of office reply is enabled. </dd>
+<dd> Don&#8217;t enable or disable the user&#8217;s out of office reply. Just update the subject and message, unless the user&#8217;s out of office reply is enabled. </dd>
 <p> This is useful to update all out of office settings without enabling them and without changing the messages of enabled replies because that might overwrite some useful information that a user has set.</dl>
 <h2>OPTIONS</h2>
 <p> The options used by actions are as follows: </p>
 <p> <code>SUBJECT</code></p>
 <dl>
-<dt>
-</dt><dd> Set a new subject for the oof message. This subject will be placed between square brackets when the message is sent.</dd></dl>
+<dd> Set a new subject for the oof message. This subject will be placed between square brackets when the message is sent.</dd></dl>
 <p> <code>MESSAGE FILE</code> <i>/path/to/message</i></p>
 <dl>
-<dt>
-</dt><dd> The contents of this file will be used as plain text body in the oof email.</dd></dl>
+<dd> The contents of this file will be used as plain text body in the oof email.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Zarafa. </p>

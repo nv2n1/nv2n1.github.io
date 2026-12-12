@@ -40,7 +40,7 @@ description: "mdoc assemble – Compile documentation for use in monodoc(1)"
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-f</code>, <code>&#8211;format</code>=<i>FORMAT</i></dt>
+<dt><code>-f</code>, <code>--format</code>=<i>FORMAT</i></dt>
 <dd> Specifies the documentation format used within <i>PATHS</i>. Valid <i>FORMAT</i> values include: <i>ecma</i>, <i>ecmaspec</i>, <i>error</i>, <i>hb</i>, <i>man</i>, <i>simple</i>, and <i>xhtml</i>. </dd>
 <p> See the <i>FORMATS</i> section below for more information about these formats. </p>
 <p> The default format (if none is specifed) is <i>ecma</i>. </p>
@@ -49,9 +49,9 @@ description: "mdoc assemble – Compile documentation for use in monodoc(1)"
   mdoc assemble -o PREFIX A B --format=man C D --format=xhtml E
 </pre>
 <p> will assemble directories <i>A</i> and <i>B</i> with the <i>ecma</i> format, files <i>C</i> and <i>D</i> with the <i>man</i> formt, and directory <i>E</i> with the <i>xhtml</i> format.</p>
-<dt><code>-o</code>, <code>&#8211;out</code>=<i>PREFIX</i></dt>
+<dt><code>-o</code>, <code>--out</code>=<i>PREFIX</i></dt>
 <dd> Specify the output file prefix. <code>mdoc assemble</code> creates the files <i>PREFIX.zip</i> and <i>PREFIX.tree</i>.</dd>
-<dt><code>-h</code>, <code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>-?</code>, <code>--help</code></dt>
 <dd> Display a help message and exit.</dd></dl>
 <h2>FORMATS</h2>
 <p> The following documentation formats are supported:</p>
@@ -106,6 +106,6 @@ description: "mdoc assemble – Compile documentation for use in monodoc(1)"
 <h2>MAILING LISTS</h2>
 <dl>
 <dt>Visit <a rel="nofollow" href="http://lists.ximian.com/mailman/listinfo/mono-docs-list">http://lists.ximian.com/mailman/listinfo/mono-docs-list</a> for details.</dt>
-<dd></dd></dl>
+</dl>
 <h2>WEB SITE</h2>
 <p> See also: <a rel="nofollow" href="http://www.mono-project.com/docs/tools+libraries/tools/mdoc/">http://www.mono-project.com/docs/tools+libraries/tools/mdoc/</a> </p>

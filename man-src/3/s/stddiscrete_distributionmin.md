@@ -4,6 +4,7 @@ name: "stddiscrete_distributionmin"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddiscrete_distributionmin/"
+description: "std::discrete_distribution<IntType>::min - std::discrete_distribution<IntType>::min"
 ---
 
 std::discrete_distribution&lt;IntType&gt;::min - std::discrete_distribution&lt;IntType&gt;::min
@@ -27,5 +28,5 @@ Constant.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the maximum potentially generated value 
+&nbsp;&nbsp;&nbsp;&nbsp;returns the maximum potentially generated value 
 max <i>(public member function)</i> 

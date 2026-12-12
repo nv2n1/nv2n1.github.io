@@ -4,6 +4,7 @@ name: "snd_pcm_hw_constraint_msbits"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_hw_constraint_msbits/"
+description: "snd_pcm_hw_constraint_msbits - add a hw constraint msbits rule"
 ---
 
 snd_pcm_hw_constraint_msbits - add a hw constraint msbits rule
@@ -15,7 +16,7 @@ snd_pcm_hw_constraint_msbits - add a hw constraint msbits rule
 <h2>Arguments</h2>
 
 <i>runtime</i>
-<dl><dd></dd><dd>PCM runtime instance</dd></dl>
+<dl><dd>PCM runtime instance</dd></dl>
  
 
  <i>cond</i>

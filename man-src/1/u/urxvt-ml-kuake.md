@@ -5,6 +5,7 @@ name: "urxvt-ml-kuake"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt-ml-kuake/"
+description: "kuake - kuake-like hotkey terminal"
 ---
 
 kuake - kuake-like hotkey terminal 

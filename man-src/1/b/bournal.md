@@ -16,7 +16,7 @@ description: "bournal – When nobody else cares what you have to say!"
 <h2>OPTIONS</h2>
 <p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options</dd>
 <dt><code>-i</code></dt>
 <dd> Interactive mode&#8211;Open a bournal shell to run several operations without having to reenter your password. Readline editing options are supported.</dd>
@@ -34,9 +34,9 @@ description: "bournal – When nobody else cares what you have to say!"
 <dd> Read all entries at once</dd>
 <dt><code>-p </code></dt>
 <dd> Change the encryption password</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Show version information</dd>
-<dt><code>&#8211;hack_the_gibson</code></dt>
+<dt><code>--hack_the_gibson</code></dt>
 <dd> Hack the planet (for updates)</dd></dl>
 <h2>SYSTEM REQUIREMENTS</h2>
 <dl>

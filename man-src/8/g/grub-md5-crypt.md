@@ -13,11 +13,11 @@ description: "grub-md5-crypt – Encrypt a password in MD5 format"
 <h2>Description</h2>
 <p>Encrypt a password in MD5 format.</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>print this message and exit</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd>print the version information and exit</dd>
-<dt><code>&#8211;grub-shell</code>=<i>FILE</i></dt>
+<dt><code>--grub-shell</code>=<i>FILE</i></dt>
 <dd>use FILE as the grub shell</dd></dl>
 <h2>Reporting Bugs</h2>
 <p>Report bugs to &lt;bug-grub [at] gnu.org&gt;.</p>

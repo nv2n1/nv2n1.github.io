@@ -4,6 +4,7 @@ name: "ncl_tdgrds"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdgrds/"
+description: "TDGRDS - Draw perimeters, optionally with ticks or grid lines, on the six sides of a box. This routine calls TDPARA and will therefore change the definition..."
 ---
 
 TDGRDS - Draw perimeters, optionally with ticks or grid lines, on the six sides of a box. This routine calls TDPARA and will therefore change the definition of the reference parallelogram.

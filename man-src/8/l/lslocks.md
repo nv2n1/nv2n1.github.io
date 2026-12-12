@@ -14,38 +14,38 @@ description: "lslocks – list local system locks"
 <p><code>lslocks</code> lists information about all the currently held file locks in a Linux system. </p>
 <p> Note that lslocks also lists OFD (Open File Description) locks, these locks are not associated with any process (PID is -1). OFD locks are associated with the open file description on which they are acquired. This lock type is available since Linux 3.15, see <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2) for more details.</p>
 <h2>Options</h2>
-<p><code>-b</code>, <code>&#8211;bytes</code></p>
+<p><code>-b</code>, <code>--bytes</code></p>
 <dl>
 <dd>Print the SIZE column in bytes rather than in a human-readable format.</dd></dl>
-<p> <code>-i</code>, <code>&#8211;noinaccessible</code></p>
+<p> <code>-i</code>, <code>--noinaccessible</code></p>
 <dl>
 <dd>Ignore lock files which are inaccessible for the current user.</dd></dl>
-<p> <code>-J</code>, <code>&#8211;json</code></p>
+<p> <code>-J</code>, <code>--json</code></p>
 <dl>
 <dd>Use JSON output format.</dd></dl>
-<p> <code>-n</code>, <code>&#8211;noheadings</code></p>
+<p> <code>-n</code>, <code>--noheadings</code></p>
 <dl>
 <dd>Do not print a header line.</dd></dl>
-<p> <code>-o</code>, <code>&#8211;output</code> <i>list</i></p>
+<p> <code>-o</code>, <code>--output</code> <i>list</i></p>
 <dl>
-<dd>Specify which output columns to print. Use <code>&#8211;help</code> to get a list of all supported columns. </dd>
+<dd>Specify which output columns to print. Use <code>--help</code> to get a list of all supported columns. </dd>
 <p> The default list of columns may be extended if <i>list</i> is specified in the format <i>+list</i> (e.g., <code>lslocks -o +BLOCKER</code>).</dl>
-<p> <code>&#8211;output-all</code></p>
+<p> <code>--output-all</code></p>
 <dl>
 <dd>Output all available columns.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;pid</code> <i>pid</i></p>
+<p> <code>-p</code>, <code>--pid</code> <i>pid</i></p>
 <dl>
 <dd>Display only the locks held by the process with this <i>pid</i>.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;raw</code></p>
+<p> <code>-r</code>, <code>--raw</code></p>
 <dl>
 <dd>Use the raw output format.</dd></dl>
-<p> <code>-u</code>, <code>&#8211;notruncate</code></p>
+<p> <code>-u</code>, <code>--notruncate</code></p>
 <dl>
 <dd>Do not truncate text in columns.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
 <dd>Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help text and exit.</dd></dl>
 <h2>Output</h2>
@@ -75,7 +75,7 @@ description: "lslocks – list local system locks"
 <dd>Ending offset of the lock.</dd></dl>
 <p> PATH</p>
 <dl>
-<dd>Full path of the lock. If none is found, or there are no permissions to read the path, it will fall back to the device&#8217;s mountpoint and &quot;&#8230;&quot; is appended to the path. The path might be truncated; use <code>&#8211;notruncate</code> to get the full path.</dd></dl>
+<dd>Full path of the lock. If none is found, or there are no permissions to read the path, it will fall back to the device&#8217;s mountpoint and &quot;&#8230;&quot; is appended to the path. The path might be truncated; use <code>--notruncate</code> to get the full path.</dd></dl>
 <p> BLOCKER</p>
 <dl>
 <dd>The PID of the process which blocks the lock.</dd></dl>

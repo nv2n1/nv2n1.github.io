@@ -4,6 +4,7 @@ name: "phy_register_fixup"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_register_fixup/"
+description: "phy_register_fixup - creates a new phy_fixup and adds it to the list"
 ---
 
 phy_register_fixup - creates a new phy_fixup and adds it to the list
@@ -15,7 +16,7 @@ phy_register_fixup - creates a new phy_fixup and adds it to the list
 <h2>Arguments</h2>
 
 <i>bus_id</i>
-<dl><dd></dd><dd>A string which matches phydev-&gt;mdio.dev.bus_id (or PHY_ANY_ID)</dd></dl>
+<dl><dd>A string which matches phydev-&gt;mdio.dev.bus_id (or PHY_ANY_ID)</dd></dl>
  
 
  <i>phy_uid</i>

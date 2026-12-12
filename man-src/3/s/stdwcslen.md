@@ -4,6 +4,7 @@ name: "stdwcslen"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdwcslen/"
+description: "std::wcslen - std::wcslen"
 ---
 
 std::wcslen - std::wcslen
@@ -39,11 +40,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;The length of &quot;爆ぜろリアル！弾けろシナプス！パニッシュメントディス、ワールド！&quot; is 32
+&nbsp;&nbsp;The length of &quot;爆ぜろリアル！弾けろシナプス！パニッシュメントディス、ワールド！&quot; is 32
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the length of a given string 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the length of a given string 
 strlen <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the number of bytes in the next multibyte character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the number of bytes in the next multibyte character 
 mblen <i>(function)</i> 

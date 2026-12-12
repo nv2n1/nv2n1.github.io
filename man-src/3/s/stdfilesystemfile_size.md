@@ -4,6 +4,7 @@ name: "stdfilesystemfile_size"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemfile_size/"
+description: "std::filesystem::file_size - std::filesystem::file_size"
 ---
 
 std::filesystem::file_size - std::filesystem::file_size
@@ -54,16 +55,16 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;File size = 1 
-&nbsp;<wbr>&nbsp;filesystem error: cannot get file size: Is a directory [/dev]
+&nbsp;&nbsp;File size = 1 
+&nbsp;&nbsp;filesystem error: cannot get file size: Is a directory [/dev]
 
 <h2>See also</h2>
 
 resize_file changes the size of a regular file by truncation or zero-fill 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 
 space determines available free space on the file system 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the size of the file to which the directory entry refers 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the size of the file to which the directory entry refers 
 file_size <i>(public member function of std::filesystem::directory_entry)</i> 

@@ -4,6 +4,7 @@ name: "stdfilesystemhard_link_count"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemhard_link_count/"
+description: "std::filesystem::hard_link_count - std::filesystem::hard_link_count"
 ---
 
 std::filesystem::hard_link_count - std::filesystem::hard_link_count
@@ -52,13 +53,13 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Number of hard links for current path is 2 
-&nbsp;<wbr>&nbsp;Number of hard links for .. is 3
+&nbsp;&nbsp;Number of hard links for current path is 2 
+&nbsp;&nbsp;Number of hard links for .. is 3
 
 <h2>See also</h2>
 
 create_hard_link creates a hard link 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the number of hard links referring to the file to which the directory entry refers 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the number of hard links referring to the file to which the directory entry refers 
 hard_link_count <i>(public member function of std::filesystem::directory_entry)</i> 

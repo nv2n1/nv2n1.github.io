@@ -4,6 +4,7 @@ name: "papif_add_named_event"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-papif_add_named_event/"
+description: "PAPIF_add_named_event - add PAPI preset or native hardware event to an event set by name"
 ---
 
 PAPIF_add_named_event - 

@@ -170,10 +170,10 @@ description: "Highlight – a universal sourcecode to formatted text converter"
 <dd> number all output lines, optional padding</dd>
 <dt>&#8211;line-number-ref[=p]</dt>
 <dd> number all output lines and generate an anchor, made of the specified prefix<br/>
-&nbsp;<wbr>p&nbsp;<wbr>+&nbsp;<wbr>the line number&nbsp;<wbr>&nbsp;<wbr>(default=&#8217;line&#8217;)</dd>
+&nbsp;p&nbsp;+&nbsp;the line number&nbsp;&nbsp;(default=&#8217;line&#8217;)</dd>
 <dt>&#8211;output-dir=path</dt>
 <dd>
-&nbsp;<wbr>output directory</dd>
+&nbsp;output directory</dd>
 <dt>&#8211;failsafe</dt>
 <dd> if no language definition is found for the input, it is simply copied to the output </dd>
 </dl>

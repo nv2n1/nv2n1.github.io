@@ -11,8 +11,7 @@ description: "npm-whoami – Display npm username"
 <p> <code>npm-whoami</code> &#8211; Display npm username </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm whoami [--registry &lt;registry&gt;]
 </pre>

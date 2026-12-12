@@ -20,7 +20,7 @@ description: "zgeqrt2.f –"
 <dd>
 <pre> ZGEQRT2 computes a QR factorization of a complex M-by-N matrix A, 
  using the compact WY representation of Q. </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>M</i> </dd>
@@ -51,7 +51,7 @@ description: "zgeqrt2.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -76,7 +76,7 @@ description: "zgeqrt2.f –"
  block reflector H is then given by
  H = I - V * T * V**H
  where V**H is the conjugate transpose of V.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 128 of file zgeqrt2.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

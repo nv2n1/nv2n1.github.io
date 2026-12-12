@@ -19,27 +19,21 @@ stg log[options][--][&lt;patches&gt;]
 <h2>OPTIONS</h2>
 <p> -b BRANCH, &#8211;branch BRANCH</p>
 <dl>
-<dt>
-</dt><dd> Use BRANCH instead of the default one.</dd></dl>
+<dd> Use BRANCH instead of the default one.</dd></dl>
 <p> -d, &#8211;diff</p>
 <dl>
-<dt>
-</dt><dd> Show the refresh diffs.</dd></dl>
+<dd> Show the refresh diffs.</dd></dl>
 <p> -n NUMBER, &#8211;number NUMBER</p>
 <dl>
-<dt>
-</dt><dd> Limit the output to NUMBER commits.</dd></dl>
+<dd> Limit the output to NUMBER commits.</dd></dl>
 <p> -f, &#8211;full</p>
 <dl>
-<dt>
-</dt><dd> Show the full commit ids.</dd></dl>
+<dd> Show the full commit ids.</dd></dl>
 <p> -g, &#8211;graphical</p>
 <dl>
-<dt>
-</dt><dd> Run gitk instead of printing.</dd></dl>
+<dd> Run gitk instead of printing.</dd></dl>
 <p> &#8211;clear</p>
 <dl>
-<dt>
-</dt><dd> Clear the log history.</dd></dl>
+<dd> Clear the log history.</dd></dl>
 <h2>STGIT</h2>
 <p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>

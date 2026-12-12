@@ -4,6 +4,7 @@ name: "bitmap_to_u32array"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bitmap_to_u32array/"
+description: "bitmap_to_u32array - copy the contents of bitmap to a u32 array of bits"
 ---
 
 bitmap_to_u32array - copy the contents of bitmap to a u32 array of bits
@@ -15,7 +16,7 @@ bitmap_to_u32array - copy the contents of bitmap to a u32 array of bits
 <h2>Arguments</h2>
 
 <i>buf</i>
-<dl><dd></dd><dd>array of u32 (in host byte order), the dest bitmap, non NULL</dd></dl>
+<dl><dd>array of u32 (in host byte order), the dest bitmap, non NULL</dd></dl>
  
 
  <i>nwords</i>

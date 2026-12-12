@@ -4,6 +4,7 @@ name: "nntpsend"
 section: "5"
 letter: "n"
 url: "/docs/linux/man/5-nntpsend/"
+description: "nntpsend.ctl - list of sites to feed via nntpsend"
 ---
 
 nntpsend.ctl - list of sites to feed via nntpsend

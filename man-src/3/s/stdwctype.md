@@ -4,6 +4,7 @@ name: "stdwctype"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdwctype/"
+description: "std::wctype - std::wctype"
 ---
 
 std::wctype - std::wctype
@@ -41,5 +42,5 @@ std::wctype_t object suitable for use with std::iswctype to classify wide charac
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;classifies a wide character according to the specified LC_CTYPE category 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;classifies a wide character according to the specified LC_CTYPE category 
 iswctype <i>(function)</i> 

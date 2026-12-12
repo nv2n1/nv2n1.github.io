@@ -4,6 +4,7 @@ name: "ncl_yiqrgb"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_yiqrgb/"
+description: "YIQRGB - Converts a color specification given in the YIQ color space to the equivalent color specification in the Red, Green, Blue (RGB) color space."
 ---
 
 YIQRGB - Converts a color specification given in the YIQ color space to the equivalent color specification in the Red, Green, Blue (RGB) color space.

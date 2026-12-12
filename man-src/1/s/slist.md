@@ -18,15 +18,12 @@ description: "slist – Lists available NetWare Servers"
 <h2>OPTIONS</h2>
 <p> <code>pattern</code></p>
 <dl>
-<dt>
-</dt><dd> <code>pattern</code> is used to list only servers whose names match the specified pattern. For a server to be listed, the pattern must match the full server name. You can use wildcards for the pattern, but you must protect these wildcards from any command line expansion by quoting. Case doesn&#8217;t matter.</dd></dl>
+<dd> <code>pattern</code> is used to list only servers whose names match the specified pattern. For a server to be listed, the pattern must match the full server name. You can use wildcards for the pattern, but you must protect these wildcards from any command line expansion by quoting. Case doesn&#8217;t matter.</dd></dl>
 <h2>EXAMPLE</h2>
 <dl>
 <dt>slist &quot;I*&quot;</dt>
-<dd>
-</dd><dt>or</dt>
-<dd>
-</dd><dt>slist &quot;i*&quot;</dt>
+<dt>or</dt>
+<dt>slist &quot;i*&quot;</dt>
 <dd> List all available Netware servers on your Network, that begin with an &quot;I&quot;. </dd>
 </dl>
 <h2>SEE ALSO</h2>

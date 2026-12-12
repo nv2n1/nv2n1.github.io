@@ -5,6 +5,7 @@ name: "urxvt256c-ml-selection-pastebin"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt256c-ml-selection-pastebin/"
+description: "selection-pastebin - automatic pastebin upload"
 ---
 
 selection-pastebin - automatic pastebin upload 

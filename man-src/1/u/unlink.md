@@ -10,14 +10,14 @@ description: "unlink – call the unlink function to remove the specified file"
 
 <p> unlink &#8211; call the unlink function to remove the specified file </p>
 <h2>SYNOPSIS</h2>
-<p> <code>unlink</code> <i>,FILE/</i><br/>
- <code>unlink</code> <i>,OPTION/</i></p>
+<p> <code>unlink</code> <i>FILE</i><br/>
+ <code>unlink</code> <i>OPTION</i></p>
 <h2>DESCRIPTION</h2>
 <p> Call the unlink function to remove the specified FILE.</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Michael Stone.</p>

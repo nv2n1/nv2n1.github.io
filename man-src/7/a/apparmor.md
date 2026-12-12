@@ -76,14 +76,10 @@ comm=&quot;sh&quot; capability=2  capname=&quot;dac_override&quot;</code></pre>
 <h2>Files</h2>
 <dl>
 <dt><i>/etc/init.d/apparmor</i></dt>
-<dd>
-</dd><dt><i>/etc/apparmor.d/</i></dt>
-<dd>
-</dd><dt><i>/var/lib/apparmor/</i></dt>
-<dd>
-</dd><dt><i>/var/log/audit/audit.log</i></dt>
-<dd>
-</dd><dt><i>/var/log/messages</i></dt>
-<dd></dd></dl>
+<dt><i>/etc/apparmor.d/</i></dt>
+<dt><i>/var/lib/apparmor/</i></dt>
+<dt><i>/var/log/audit/audit.log</i></dt>
+<dt><i>/var/log/messages</i></dt>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-apparmor_parser/">apparmor_parser</a></code>(8), <code>aa_change_hat</code>(2), <code><a href="/docs/linux/man/5-apparmor-d/">apparmor.d</a></code>(5), <code>aa-autodep</code>(1), <code>clean</code>(1), <code><a href="/docs/linux/man/8-auditd/">auditd</a></code>(8), <code>aa-unconfined</code>(8), <code>aa-enforce</code>(1), <code>aa-complain</code>(1), and &lt;<a rel="nofollow" href="https://wiki.apparmor.net">https://wiki.apparmor.net</a>&gt;. </p>

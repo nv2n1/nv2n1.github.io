@@ -129,23 +129,23 @@ description: "file – determine file type"
  </dd>
 <dl>
 <dt><code>Name Ta </code><code>Default Ta </code><code>Explanation</code></dt>
-<dd>  </dd>
+
 <dt><code>bytes Ta </code>1048576 Ta max number of bytes to read from file </dt>
-<dd>  </dd>
+
 <dt><code>elf_notes Ta </code>256 Ta max ELF notes processed </dt>
-<dd>  </dd>
+
 <dt><code>elf_phnum Ta </code>2048 Ta max ELF program sections processed </dt>
-<dd>  </dd>
+
 <dt><code>elf_shnum Ta </code>32768 Ta max ELF sections processed </dt>
-<dd>  </dd>
+
 <dt><code>encoding Ta </code>65536 Ta max number of bytes to scan for encoding evaluation </dt>
-<dd>  </dd>
+
 <dt><code>indir Ta </code>50 Ta recursion limit for indirect magic </dt>
-<dd>  </dd>
+
 <dt><code>name Ta </code>50 Ta use count limit for name/use magic </dt>
-<dd>  </dd>
+
 <dt><code>regex Ta </code>8192 Ta length limit for regex searches </dt>
-<dd>  </dd></dl>
+</dl>
 <dt><code>-r , --raw</code></dt>
 <dd> <p> Don&#8217;t translate unprintable characters to \ooo. Normally <code>file</code> translates unprintable characters to their octal representation. </p>
  </dd>

@@ -13,36 +13,21 @@ description: "djbdns – djbdns DNS tools"
 <p> <code>djbdns</code> is a collection of DNS tools, originally written by Dr D J Bernstein. This release of djbdns includes the following ones </p>
 <dl>
 <dt>+ dnscache</dt>
-<dd>
-</dd><dt>+ dnsfilter</dt>
-<dd>
-</dd><dt>+ dnsip</dt>
-<dd>
-</dd><dt>+ dnsipq</dt>
-<dd>
-</dd><dt>+ dnsmx</dt>
-<dd>
-</dd><dt>+ dnsname</dt>
-<dd>
-</dd><dt>+ dnsq</dt>
-<dd>
-</dd><dt>+ dnsqr</dt>
-<dd>
-</dd><dt>+ dnstrace</dt>
-<dd>
-</dd><dt>+ dnstracesort</dt>
-<dd>
-</dd><dt>+ dnstxt</dt>
-<dd>
-</dd><dt>+ tinydns</dt>
-<dd>
-</dd><dt>+ tinydns-data</dt>
-<dd>
-</dd><dt>+ tinydns-edit</dt>
-<dd>
-</dd><dt>+ tinydns-get</dt>
-<dd>
-</dd></dl>
+<dt>+ dnsfilter</dt>
+<dt>+ dnsip</dt>
+<dt>+ dnsipq</dt>
+<dt>+ dnsmx</dt>
+<dt>+ dnsname</dt>
+<dt>+ dnsq</dt>
+<dt>+ dnsqr</dt>
+<dt>+ dnstrace</dt>
+<dt>+ dnstracesort</dt>
+<dt>+ dnstxt</dt>
+<dt>+ tinydns</dt>
+<dt>+ tinydns-data</dt>
+<dt>+ tinydns-edit</dt>
+<dt>+ tinydns-get</dt>
+</dl>
 <h2>BUGS</h2>
 <p> Report bugs to &lt;pj.pandit [at] yahoo.co.in&gt; </p>
 <h2>AUTHOR</h2>

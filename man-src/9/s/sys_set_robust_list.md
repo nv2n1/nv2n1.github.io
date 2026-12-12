@@ -13,8 +13,7 @@ description: "sys_set_robust_list – Set the robust-futex list head of a task"
 <h2>Arguments</h2>
 <p><i>head</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to the list-head</dd></dl>
+<dd>pointer to the list-head</dd></dl>
 <p> <i>len</i></p>
 <dl>
 <dd>length of the list-head, as userspace expects</dd></dl>

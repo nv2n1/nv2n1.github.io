@@ -33,18 +33,18 @@ gdal2tiles.py[-p profile][-r resampling][-s srs][-z zoom]
 <dd> Resume mode. Generate only missing files.</dd>
 <dt><code>-a</code> <i>NODATA</i>, &#8211;srcnodata=<i>NODATA</i>:</dt>
 <dd> NODATA transparency value to assign to the input data.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Generate verbose output of tile generation.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show help message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show program&#8217;s version number and exit.</dd></dl>
 <p> <code>KML (Google Earth) options:</code> </p>
 <p> Options for generated Google Earth SuperOverlay metadata</p>
 <dl>
-<dt><code>-k, &#8211;force-kml</code></dt>
+<dt><code>-k, --force-kml</code></dt>
 <dd> Generate KML for Google Earth &#8211; default for &#8216;geodetic&#8217; profile and &#8216;raster&#8217; in EPSG:4326. For a dataset with different projection use with caution!</dd>
-<dt><code>-n, &#8211;no-kml</code>:</dt>
+<dt><code>-n, --no-kml</code>:</dt>
 <dd> Avoid automatic generation of KML files for EPSG:4326.</dd>
 <dt><code>-u</code> <i>URL</i>, &#8211;url=<i>URL</i>:</dt>
 <dd> URL address where the generated tiles are going to be published.</dd></dl>

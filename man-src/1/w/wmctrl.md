@@ -83,46 +83,36 @@ description: "wmctrl – interact with a EWMH/NetWM compatible X Window Manager.
 <dd> A Desktop is always specified by an integer which represents the desktop numbers. Desktop numbers start at 0. Use -1 to pin to all desktops. </dd>
 <dt><i>&lt;MVARG&gt;</i></dt>
 <dd> A move and resize argument has the format <code>&#8216;</code><i>g</i><code>,</code><i>x</i><code>,</code><i>y,</i><code>w</code><i>,</i><code>h</code><i>&#8216;.</i> All five components are integers. The first value, <i>g</i>, is the gravity of the window, with 0 being the most common value (the default value for the window). Please see the EWMH specification for other values.</dd>
-<dt>
-</dt><dd> The four remaining values are a standard geometry specification: <i>x</i><code>,</code><i>y</i> is the position of the top left corner of the window, and <i>w</i><code>,</code><i>h</i> is the width and height of the window, with the exception that the value of -1 in any position is interpreted to mean that the current geometry value should not be modified. </dd>
+<dd> The four remaining values are a standard geometry specification: <i>x</i><code>,</code><i>y</i> is the position of the top left corner of the window, and <i>w</i><code>,</code><i>h</i> is the width and height of the window, with the exception that the value of -1 in any position is interpreted to mean that the current geometry value should not be modified. </dd>
 <dt><i>&lt;WIN&gt;</i></dt>
 <dd> This argument specifies a window that is the target of an action. By default the argument is treated as if were a string, and windows are examined until one is found with a title the contains the specified string as a substring. The substring matching is done in a case insensitive manner. The <code>-F</code> option may be used to force exact, case sensitive title matching. The option <code>-i</code> may be used to interpret the window target as a numeric window identity instead of a string.</dd>
-<dt>
-</dt><dd> The window name string <code>:SELECT:</code> is treated specially. If this window name is used then <code>wmctrl</code> waits for the user to select the target window by clicking on it.</dd>
-<dt>
-</dt><dd> The window name string <code>:ACTIVE:</code> may be used to instruct <code>wmctrl </code> to use the currently active window for the action. </dd>
+<dd> The window name string <code>:SELECT:</code> is treated specially. If this window name is used then <code>wmctrl</code> waits for the user to select the target window by clicking on it.</dd>
+<dd> The window name string <code>:ACTIVE:</code> may be used to instruct <code>wmctrl </code> to use the currently active window for the action. </dd>
 <dt><i>&lt;WORKAROUND&gt;</i></dt>
 <dd> There is only one work around currently implemeted. It is specified by using the string <code>DESKTOP_TITLES_INVALID_UTF8</code> and it causes the printing of non-ASCII desktop tiles correctly when using Window Maker. </dd>
 </dl>
 <h2>EXAMPLES</h2>
 <p> Getting a list of windows managed by the window manager</p>
 <dl>
-<dt>
-</dt><dd> wmctrl -l</dd></dl>
+<dd> wmctrl -l</dd></dl>
 <p> Getting a list of windows with PID and geometry information.</p>
 <dl>
-<dt>
-</dt><dd> wmctrl -p -G -l</dd></dl>
+<dd> wmctrl -p -G -l</dd></dl>
 <p> Going to the window with a name containing &#8217;emacs&#8217; in it</p>
 <dl>
-<dt>
-</dt><dd> wmctrl -a emacs</dd></dl>
+<dd> wmctrl -a emacs</dd></dl>
 <p> Shade a window with a title that contains the word &#8216;mozilla&#8217;</p>
 <dl>
-<dt>
-</dt><dd> wmctrl -r mozilla -b add,shaded</dd></dl>
+<dd> wmctrl -r mozilla -b add,shaded</dd></dl>
 <p> Close a very specifically titled window sticky</p>
 <dl>
-<dt>
-</dt><dd> wmctrl -F -c &#8216;Debian bug tracking system &#8211; Mozilla&#8217;</dd></dl>
+<dd> wmctrl -F -c &#8216;Debian bug tracking system &#8211; Mozilla&#8217;</dd></dl>
 <p> Toggle the &#8216;stickiness&#8217; of a window with a specific window identity</p>
 <dl>
-<dt>
-</dt><dd> wmctrl -i -r 0x0120002 -b add,sticky</dd></dl>
+<dd> wmctrl -i -r 0x0120002 -b add,sticky</dd></dl>
 <p> Change the title of window to a specified string but choose the window by clicking on it</p>
 <dl>
-<dt>
-</dt><dd> wmctrl -r :SELECT: -T &quot;Selected Window&quot;</dd></dl>
+<dd> wmctrl -r :SELECT: -T &quot;Selected Window&quot;</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-zenity/">zenity</a></code>(1) is a useful dialog program for building scripts with <code>wmctrl</code>. </p>
 <p> Some examples of EWMH/NetWM compatible window managers include recent versions of Enlightenment, Icewm, Kwin, Sawfish and Xfce.</p>

@@ -26,8 +26,7 @@ description: "globus_libc.h –"
 <p> create a new string from all of the strings in array </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>array</i> an array of strings to concatenate (null entries are skipped)<br/>
+<dd> <i>array</i> an array of strings to concatenate (null entries are skipped)<br/>
  <i>count</i> length of array</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for globus_common from the source code. </p>

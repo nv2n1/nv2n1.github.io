@@ -33,8 +33,7 @@ description: "QuantLib::ImpliedTermStructure – Implied term structure at a giv
 <dd>This term structure will remain linked to the original structure, i.e., any changes in the latter will be reflected in this structure as well.</dd></dl>
 <p> <code>Tests</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>the correctness of the returned values is tested by checking them against numerical calculations.</dd>
 <dt>*</dt>

@@ -26,14 +26,14 @@ description: "bximage – Interactive Disk Image Creator for Bochs"
 <dd> Image size in megabytes (e.g. 1.44 for floppy image, 10 for hard disk image).</dd>
 <dt><code>-q</code></dt>
 <dd> Quiet mode (don&#8217;t prompt for user input). Without this option bximage uses the command line parameters as defaults for the interactive mode. If this option is given and one of the required parameters is missing, bximage will fall back to interactive mode.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print a summary of the command line options for bximage and exit.</dd></dl>
 <p> The <i>filename</i> parameter specifies the name of the image to be created.</p>
 <h2>LICENSE</h2>
 <p> This program is distributed under the terms of the GNU Lesser General Public License as published by the Free Software Foundation. See the COPYING file located in /usr/share/doc/bochs-2.3.8/ for details on the license and the lack of warranty.</p>
 <h2>AVAILABILITY</h2>
 <p> The latest version of this program can be found at:<br/>
-&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://bochs.sourceforge.net/getcurrent.html">http://bochs.sourceforge.net/getcurrent.html</a></p>
+&nbsp;&nbsp;<a rel="nofollow" href="http://bochs.sourceforge.net/getcurrent.html">http://bochs.sourceforge.net/getcurrent.html</a></p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-bochs/">bochs</a>(1), <a href="/docs/linux/man/5-bochsrc/">bochsrc</a>(5), bochs-dlx(1), <a href="/docs/linux/man/1-bxcommit/">bxcommit</a>(1) </p>
 <pre>

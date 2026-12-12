@@ -13,8 +13,7 @@ description: "scsi_dev_info_list_add – add one dev_info list entry."
 <h2>Arguments</h2>
 <p><i>compatible</i></p>
 <dl>
-<dd>
-</dd><dd>if true, null terminate short strings. Otherwise space pad.</dd></dl>
+<dd>if true, null terminate short strings. Otherwise space pad.</dd></dl>
 <p> <i>vendor</i></p>
 <dl>
 <dd>vendor string</dd></dl>

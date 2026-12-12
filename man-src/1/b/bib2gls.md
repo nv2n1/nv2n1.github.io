@@ -5,6 +5,7 @@ name: "bib2gls"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bib2gls/"
+description: "bib2gls [ option ]+ auxfile"
 ---
 
 <p> <code>bib2gls</code> [<i>option</i>]+ <i>auxfile</i>  </p>

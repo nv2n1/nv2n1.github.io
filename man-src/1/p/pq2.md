@@ -63,15 +63,15 @@ description: "pq2 – The command line interface to a dataset meta-repository ba
 <dd> Defines the metrics to be used in the distribution analysis. The possibilities supported currently are: &#8216;F&#8217; to use the number of files, and &#8216;S&#8217; to use the file size.</dd>
 <dt><code>-f</code> &lt;<i>result file</i>&gt;</dt>
 <dd> Defines the file where to save the result of the analysis; by the default the result is send to the screen. The output contains one line per each file that needs to be moved with the format &#8216;file source destination&#8217; where &#8216;file&#8217; is the file name, &#8216;source&#8217; is the source server URL and &#8216;destination&#8217; is the destination server URL.</dd>
-<dt><code>&#8211;outfile</code> &lt;<i>output file</i>&gt;</dt>
+<dt><code>--outfile</code> &lt;<i>output file</i>&gt;</dt>
 <dd> Defines the file where to save the output of the analysis in binary form (ROOT file); this output can be used as starting point for a next run, allowing to run over many datasets in separate steps.</dd>
-<dt><code>&#8211;infile</code> &lt;<i>input file</i>&gt;</dt>
+<dt><code>--infile</code> &lt;<i>input file</i>&gt;</dt>
 <dd> Defines the ROOT file from where to fetch the output of a previous run (saved with &#8211;outfile).</dd>
 <dt><code>-i</code> &lt;<i>ignored servers</i>&gt;</dt>
 <dd> Specify a server or a comma-separated list of servers to be ignored in the analysis; this allows to exclude, for example, the redirector.</dd>
 <dt><code>-e</code> &lt;<i>excluded servers</i>&gt;</dt>
 <dd> Specify a server or a comma-separated list of servers to be excluded from the target servers; this can be used, for example, to determine the files movements to drain a server.</dd>
-<dt><code>&#8211;plot</code> [&lt;<i>plot file</i>&gt;]</dt>
+<dt><code>--plot</code> [&lt;<i>plot file</i>&gt;]</dt>
 <dd> Defines the file with the output plot with the original distribution with the server names and the +-10% limits; the extension (if known) defines the format; the default format is &#8216;png&#8217; and the default name &#8216;plot.png&#8217;. The plot can also be obtained directly from a binary output file (saved with &#8216;&#8211;outfile &lt;outfile&gt;.root&#8217;) but just specifying &#8216;&#8211;infile &lt;outfile&gt;.root &#8211;plot&#8217; </dd>
 </dl>
 <h2>ENVIRONMENT VARIABLES</h2>

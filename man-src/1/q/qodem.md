@@ -16,33 +16,32 @@ description: "qodem – Qodem Terminal Emulator"
  args&#8230; ] </p>
 <dl>
 <dt><code>qodem</code> [ &#8211;help | -h | -? ]</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> <i>Qodem</i> is an open-source clone implementation of the popular DOS-based Qmodem serial communications program. Qodem incorporates many features that are useful on all kinds of text-based consoles such as scrollback buffer, session capture, screen dump, dialing directory, and also includes serial port handling and modem dialing. </p>
 <p> The major features of Qodem are: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Unicode display: translation of CP437&nbsp;<wbr>(PC VGA), VT100 DEC Special<br/>
-&nbsp;<wbr>Graphics characters, VT220 National Replacement Character sets,<br/>
-&nbsp;<wbr>etc., to Unicode </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Terminal interface conveniences: scrollback buffer, capture file,<br/>
-&nbsp;<wbr>screen dump, dialing directory, keyboard macros, script support </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Connection methods: serial, local shell, command line, telnet,<br/>
-&nbsp;<wbr>ssh, rlogin, rsh </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Emulations: ANSI, Avatar, VT52, VT100/102, VT220, Linux, and XTerm </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Transfer protocols: Xmodem, Ymodem, Zmodem, and Kermit </p>
+<p>&nbsp;&nbsp;*&nbsp;Unicode display: translation of CP437&nbsp;(PC VGA), VT100 DEC Special<br/>
+&nbsp;Graphics characters, VT220 National Replacement Character sets,<br/>
+&nbsp;etc., to Unicode </p>
+<p>&nbsp;&nbsp;*&nbsp;Terminal interface conveniences: scrollback buffer, capture file,<br/>
+&nbsp;screen dump, dialing directory, keyboard macros, script support </p>
+<p>&nbsp;&nbsp;*&nbsp;Connection methods: serial, local shell, command line, telnet,<br/>
+&nbsp;ssh, rlogin, rsh </p>
+<p>&nbsp;&nbsp;*&nbsp;Emulations: ANSI, Avatar, VT52, VT100/102, VT220, Linux, and XTerm </p>
+<p>&nbsp;&nbsp;*&nbsp;Transfer protocols: Xmodem, Ymodem, Zmodem, and Kermit </p>
 <h2>TERMINAL REQUIREMENTS</h2>
 <p> Qodem requires the following characteristics of its shell/terminal: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Unicode capability.&nbsp;<wbr>&nbsp;<wbr>The raw Linux console, UXTerm, URxvt,<br/>
-&nbsp;<wbr>Konsole, and gnome-terminal all work well. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>A Unicode font that includes the CP437&nbsp;<wbr>(PC VGA)&nbsp;<wbr>glyphs. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>The meta key must use escape prefixing rather than setting the 8th<br/>
-&nbsp;<wbr>bit on the character.&nbsp;<wbr>&nbsp;<wbr>Many terminal emulators do this by<br/>
-&nbsp;<wbr>default.&nbsp;<wbr>&nbsp;<wbr>Qodem sends an xterm escape sequence to enable this<br/>
-&nbsp;<wbr>behavior.&nbsp;<wbr>&nbsp;<wbr>For XTerm, this can be enabled by clicking<br/>
-&nbsp;<wbr>CTRL-Mouse1&nbsp;<wbr>(left button)&nbsp;<wbr>and checking&nbsp;<wbr>&quot;Meta Sends Escape&quot;, or by<br/>
-&nbsp;<wbr>adding the following lines to&nbsp;<wbr>~/.Xresources:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XTerm*metaSendsEscape: true</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>UXTerm*metaSendsEscape: true</p>
+<p>&nbsp;&nbsp;*&nbsp;Unicode capability.&nbsp;&nbsp;The raw Linux console, UXTerm, URxvt,<br/>
+&nbsp;Konsole, and gnome-terminal all work well. </p>
+<p>&nbsp;&nbsp;*&nbsp;A Unicode font that includes the CP437&nbsp;(PC VGA)&nbsp;glyphs. </p>
+<p>&nbsp;&nbsp;*&nbsp;The meta key must use escape prefixing rather than setting the 8th<br/>
+&nbsp;bit on the character.&nbsp;&nbsp;Many terminal emulators do this by<br/>
+&nbsp;default.&nbsp;&nbsp;Qodem sends an xterm escape sequence to enable this<br/>
+&nbsp;behavior.&nbsp;&nbsp;For XTerm, this can be enabled by clicking<br/>
+&nbsp;CTRL-Mouse1&nbsp;(left button)&nbsp;and checking&nbsp;&quot;Meta Sends Escape&quot;, or by<br/>
+&nbsp;adding the following lines to&nbsp;~/.Xresources:<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XTerm*metaSendsEscape: true</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>UXTerm*metaSendsEscape: true</p>
 <h2>EMULATIONS</h2>
 <p> Emulations supported by Qodem and their status follows. Note that TTY, DEBUG, ANSI.SYS, AVATAR, LINUX, and XTERM emulations can use both CP437 (PC VGA) and ISO-8859-1 glyphs for 8-bit characters (see Alt-; Codepage below). If ISO-8859-1 is used, the C0 control characters (0x00 &#8211; 0x1F) are mapped to the equivalent CP437 glyphs since there are no glyphs defined in that range for ISO-8859-1.</p>
 <dl>
@@ -163,15 +162,15 @@ description: "qodem – Qodem Terminal Emulator"
 <dd> This selects whether or not lines that scroll off the top of the screen will be saved to the scrollback buffer.</dd>
 <dt><code>Alt-= Doorway Mode</code></dt>
 <dd> This selects between three doorway modes: &quot;Doorway OFF&quot;, &quot;Doorway MIXED&quot; and &quot;Doorway FULL&quot;. When doorway mode is &quot;Doorway OFF&quot;, terminal mode responds to all of its command keys as described in this section. When doorway mode is &quot;Doorway FULL&quot;, all Alt- command keystrokes except <code>Alt-=</code> are passed to the remote side. When doorway mode is &quot;Doorway MIXED&quot;, terminal mode supports a few commands but passes the majority of Alt- command keystrokes to the remote side. The default commands supported in &quot;Doorway MIXED&quot; mode are:<br/>
-&nbsp;<wbr>&nbsp;<wbr>Alt-D Phonebook<br/>
-&nbsp;<wbr>&nbsp;<wbr>Alt-P Capture<br/>
-&nbsp;<wbr>&nbsp;<wbr>Alt-T Screen Dump<br/>
-&nbsp;<wbr>&nbsp;<wbr>Alt-Y COM Parameters<br/>
-&nbsp;<wbr>&nbsp;<wbr>Alt-Z Menu<br/>
-&nbsp;<wbr>&nbsp;<wbr>Alt-/&nbsp;<wbr>Scrollback<br/>
-&nbsp;<wbr>&nbsp;<wbr>Alt-PgUp or Ctrl-PgUp Upload Files<br/>
-&nbsp;<wbr>&nbsp;<wbr>Alt-PgDn or Ctrl-PgDn Download Files</dd>
-<dt><code>Alt&#8211; Status Lines</code></dt>
+&nbsp;&nbsp;Alt-D Phonebook<br/>
+&nbsp;&nbsp;Alt-P Capture<br/>
+&nbsp;&nbsp;Alt-T Screen Dump<br/>
+&nbsp;&nbsp;Alt-Y COM Parameters<br/>
+&nbsp;&nbsp;Alt-Z Menu<br/>
+&nbsp;&nbsp;Alt-/&nbsp;Scrollback<br/>
+&nbsp;&nbsp;Alt-PgUp or Ctrl-PgUp Upload Files<br/>
+&nbsp;&nbsp;Alt-PgDn or Ctrl-PgDn Download Files</dd>
+<dt><code>Alt-- Status Lines</code></dt>
 <dd> This toggles the status line on or off.</dd>
 <dt><code>Alt-+ CR/CRLF Mode</code></dt>
 <dd> This toggles whether or not received carriage returns imply line feed or not.</dd>
@@ -183,67 +182,66 @@ description: "qodem – Qodem Terminal Emulator"
 <p> UTF-8 is NOT supported in filenames, modem strings, and remote addresses. </p>
 <h2>SCRIPT SUPPORT</h2>
 <p> Qodem does not have its own scripting language. Instead, any program that reads and writes to the standard input and output can be run as a Qodem script: </p>
-<p>&nbsp;<wbr>*&nbsp;<wbr>Characters sent from the remote connection are visible to the<br/>
+<p>&nbsp;*&nbsp;Characters sent from the remote connection are visible to the<br/>
 script in its standard input. </p>
-<p>&nbsp;<wbr>*&nbsp;<wbr>Characters the script emits to its standard output are passed on<br/>
+<p>&nbsp;*&nbsp;Characters the script emits to its standard output are passed on<br/>
 the remote connection. </p>
-<p>&nbsp;<wbr>*&nbsp;<wbr>Messages to the standard error are reported to the user and also<br/>
+<p>&nbsp;*&nbsp;Messages to the standard error are reported to the user and also<br/>
 recorded in the session log. </p>
 <p> Since scripts are communicating with the remote system and not Qodem itself, they are unable to script Qodem&#8217;s behavior, e.g. change the terminal emulation, hangup and dial another phonebook entry, download a file, etc. However, they can be written in any language, and they can be tested outside Qodem. </p>
 <p> Scripts replace the user, and as such have similar constraints: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Script standard input, output, and error must all be in UTF-8 encoding. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Scripts should send carriage return&nbsp;<wbr>(0x0D, or&nbsp;<wbr>
-)&nbsp;<wbr>instead of new<br/>
-&nbsp;<wbr>line&nbsp;<wbr>(0x0A, or&nbsp;<wbr>
-)&nbsp;<wbr>to the remote side &#8211; the same as if a user<br/>
-&nbsp;<wbr>pressed the Enter key.&nbsp;<wbr>&nbsp;<wbr>They should expect to see either bare<br/>
-&nbsp;<wbr>carriage return&nbsp;<wbr>(0x0D, or&nbsp;<wbr>
-)&nbsp;<wbr>or carriage return followed by<br/>
-&nbsp;<wbr>newline&nbsp;<wbr>(0x0D 0x0A, or&nbsp;<wbr>
-)&nbsp;<wbr>from the remote side. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Input and output translate byte translation&nbsp;<wbr>(the Alt-A Translate Tables)&nbsp;<wbr>are honored for scripts. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>While a script is running:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; Zmodem and Kermit autostart are disabled.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; Keyboard function key macros are disabled.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; Qodem functions accessed through the Alt-character<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>combinations and PgUp/PgDn are unavailable.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; Pressing Alt-P will pause the script. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>While a script is paused:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; The script will receive nothing on its standard input.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; Anything in the script&#8217;s standard output will be held until<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>the script is resumed.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; The script process will not be signaled;&nbsp;<wbr>it may continue<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>running in its own process.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; The only Alt-character function recognized is AltP to<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>resume the script.&nbsp;<wbr>&nbsp;<wbr>All other Alt- keys will be ignored.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; Keys pressed will be sent directly to the remote system.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; Keyboard function key macros will work. </p>
+<p>&nbsp;&nbsp;*&nbsp;Script standard input, output, and error must all be in UTF-8 encoding. </p>
+<p>&nbsp;&nbsp;*&nbsp;Scripts should send carriage return&nbsp;(0x0D, or&nbsp;
+)&nbsp;instead of new<br/>
+&nbsp;line&nbsp;(0x0A, or&nbsp;
+)&nbsp;to the remote side &#8211; the same as if a user<br/>
+&nbsp;pressed the Enter key.&nbsp;&nbsp;They should expect to see either bare<br/>
+&nbsp;carriage return&nbsp;(0x0D, or&nbsp;
+)&nbsp;or carriage return followed by<br/>
+&nbsp;newline&nbsp;(0x0D 0x0A, or&nbsp;
+)&nbsp;from the remote side. </p>
+<p>&nbsp;&nbsp;*&nbsp;Input and output translate byte translation&nbsp;(the Alt-A Translate Tables)&nbsp;are honored for scripts. </p>
+<p>&nbsp;&nbsp;*&nbsp;While a script is running:<br/>
+&nbsp;&nbsp;&#8211; Zmodem and Kermit autostart are disabled.<br/>
+&nbsp;&nbsp;&#8211; Keyboard function key macros are disabled.<br/>
+&nbsp;&nbsp;&#8211; Qodem functions accessed through the Alt-character<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;combinations and PgUp/PgDn are unavailable.<br/>
+&nbsp;&nbsp;&#8211; Pressing Alt-P will pause the script. </p>
+<p>&nbsp;&nbsp;*&nbsp;While a script is paused:<br/>
+&nbsp;&nbsp;&#8211; The script will receive nothing on its standard input.<br/>
+&nbsp;&nbsp;&#8211; Anything in the script&#8217;s standard output will be held until<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;the script is resumed.<br/>
+&nbsp;&nbsp;&#8211; The script process will not be signaled;&nbsp;it may continue<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;running in its own process.<br/>
+&nbsp;&nbsp;&#8211; The only Alt-character function recognized is AltP to<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;resume the script.&nbsp;&nbsp;All other Alt- keys will be ignored.<br/>
+&nbsp;&nbsp;&#8211; Keys pressed will be sent directly to the remote system.<br/>
+&nbsp;&nbsp;&#8211; Keyboard function key macros will work. </p>
 <p> Scripts are launched in two ways: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>In TERMINAL mode, press Alt-F and enter the script filename.&nbsp;<wbr>&nbsp;<wbr>The<br/>
-&nbsp;<wbr>script will start immediately. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>In the phonebook, add a script filename to a phonebook entry.&nbsp;<wbr>&nbsp;<wbr>The<br/>
-&nbsp;<wbr>script will start once that entry is connected. </p>
+<p>&nbsp;&nbsp;*&nbsp;In TERMINAL mode, press Alt-F and enter the script filename.&nbsp;&nbsp;The<br/>
+&nbsp;script will start immediately. </p>
+<p>&nbsp;&nbsp;*&nbsp;In the phonebook, add a script filename to a phonebook entry.&nbsp;&nbsp;The<br/>
+&nbsp;script will start once that entry is connected. </p>
 <p> Script command-line arguments can be passed directly in both the Alt-F script dialog and the phonebook linked script field. For example, pressing Alt-F and entering &quot;my_script.pl arg1&quot; will launch my_script.pl and with its first command-line argument ($ARGV[0] in Perl) set to &quot;arg1&quot;. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;enable-capture FILENAME</code></dt>
+<dt><code>--enable-capture FILENAME</code></dt>
 <dd> Capture the entire session and save to FILENAME.</dd>
-<dt><code>&#8211;connect HOST</code></dt>
-<dd> Immediately open a connection to HOST. The default connection method is &quot;ssh&quot; unless specified with the <code>&#8211;connect-method</code> option.</dd>
-<dt><code>&#8211;connect-method METHOD</code></dt>
-<dd> Use METHOD to connect for the <code>&#8211;connect</code> and <code>&#8211;dial</code> options. Valid values are &quot;ssh&quot;, &quot;rlogin&quot;, &quot;rsh&quot;, &quot;telnet&quot;, and &quot;shell&quot;.</dd>
-<dt><code>&#8211;username USERNAME</code></dt>
-<dd> Use USERNAME when connecting with the <code>&#8211;connect</code> option. This value is passed on the command line to <code>ssh</code>, <code>rsh</code>, and <code>rlogin</code>.</dd>
+<dt><code>--connect HOST</code></dt>
+<dd> Immediately open a connection to HOST. The default connection method is &quot;ssh&quot; unless specified with the <code>--connect-method</code> option.</dd>
+<dt><code>--connect-method METHOD</code></dt>
+<dd> Use METHOD to connect for the <code>--connect</code> and <code>--dial</code> options. Valid values are &quot;ssh&quot;, &quot;rlogin&quot;, &quot;rsh&quot;, &quot;telnet&quot;, and &quot;shell&quot;.</dd>
+<dt><code>--username USERNAME</code></dt>
+<dd> Use USERNAME when connecting with the <code>--connect</code> option. This value is passed on the command line to <code>ssh</code>, <code>rsh</code>, and <code>rlogin</code>.</dd>
 <dt><code>args&#8230;</code></dt>
 <dd> Spawn a local shell and pass args to it.</dd>
-<dt><code>&#8211;help</code>, <code>-h</code>, <code>-?</code></dt>
+<dt><code>--help</code>, <code>-h</code>, <code>-?</code></dt>
 <dd> Display usage screen. </dd>
 </dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>
 <dt>Qodem makes use of the following variables:</dt>
-<dd>
-</dd><dt><code>HOME</code></dt>
+<dt><code>HOME</code></dt>
 <dd> The user&#8217;s home directory. Qodem creates two directories: <code>$HOME/.qodem</code> for qodem&#8217;s internal files (phonebook, keyboard macro files, translate tables, etc.) and <code>$HOME/qodem</code> for uploaded and downloaded files, session log, capture, etc.</dd>
 <dt><code>EDITOR</code></dt>
 <dd> If present, this will be used when spawning external editors (log view, edit configuration, view file, edit phonebook note). If not present, by default (editable in the options file) use <code>vi</code>.</dd>

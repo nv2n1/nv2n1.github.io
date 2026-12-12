@@ -40,8 +40,7 @@ description: "ipmiutil_sunoem – OEM commands for Sun servers"
 <h2>Commands</h2>
 <dl>
 <dt><i>led</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>These commands provide a way to get and set the status of LEDs on a Sun Microsystems server. Use &#8216;sdr list generic&#8217; to get a list of devices that are controllable LEDs. The <i>ledtype</i> parameter is optional and not necessary to provide on the command line unless it is required by hardware.</dd>
 <dl>
 <dt><i>get</i> <code>sensorid</code> [<code>ledtype</code>]</dt>
@@ -64,13 +63,10 @@ description: "ipmiutil_sunoem – OEM commands for Sun servers"
 <dt><i>fan</i> <i>speed</i> 0-100</dt>
 <dd>Set system fan speed (PWM duty cycle).</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>sshkey</i></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>set</i> <code>userid</code> <code>keyfile</code></dt>
 <dd>This command will allow you to specify an SSH key to use for a particular user on the Service Processor. This key will be used for CLI logins to the SP and not for IPMI sessions. View available users and their userids with the &#8216;user list&#8217; command.</dd>
 <dt><i>del</i> <code>userid</code></dt>

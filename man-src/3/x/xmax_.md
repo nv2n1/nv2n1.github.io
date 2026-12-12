@@ -41,7 +41,7 @@ description: "QuantLib::Solver1D – Base class for 1-D solvers."
  ...
  }
  };</pre>
-<p>&nbsp;<wbr>Before calling solveImpl, the base class will set its protected data members so that:</p>
+<p>&nbsp;Before calling solveImpl, the base class will set its protected data members so that:</p>
 <dl>
 <dt>*</dt>
 <dd>xMin_ and xMax_ form a valid bracket;</dd>
@@ -51,8 +51,7 @@ description: "QuantLib::Solver1D – Base class for 1-D solvers."
 <dd>root_ is a valid initial guess. The implementation of solveImpl can safely assume all of the above.</dd></dl>
 <p> <code>Possible enhancements</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>clean up the interface so that it is clear whether the accuracy is specified for $ x $ or $ f(x) $.</dd>
 <dt>*</dt>

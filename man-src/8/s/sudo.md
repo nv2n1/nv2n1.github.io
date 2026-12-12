@@ -41,7 +41,7 @@ Path askpass /usr/X11R6/bin/ssh-askpass</pre>
 <dd>Run the command in the specified <i>directory</i> instead of the current working directory. The security policy may return an error if the user does not have permission to specify the working directory.</dd>
 <dt><code>-E , -preserve-env</code></dt>
 <dd>Indicates to the security policy that the user wishes to preserve their existing environment variables. The security policy may return an error if the user does not have permission to preserve the environment.</dd>
-<dt><code>&#8211;preserve-env=list</code></dt>
+<dt><code>--preserve-env=list</code></dt>
 <dd>Indicates to the security policy that the user wishes to add the comma-separated list of environment variables to those preserved from the user&#8217;s environment. The security policy may return an error if the user does not have permission to preserve the environment. This option may be specified multiple times.</dd>
 <dt><code>-e , -edit</code></dt>
 <dd>Edit one or more files instead of running a command. In lieu of a path name, the string &quot;sudoedit&quot; is used when consulting the security policy. If the user is authorized by the policy, the following steps are taken: </dd>
@@ -72,7 +72,7 @@ Path askpass /usr/X11R6/bin/ssh-askpass</pre>
 <dd>When used without a command, invalidates the user&#8217;s cached credentials. In other words, the next time <code>sudo</code> is run a password will be required. This option does not require a password, and was added to allow a user to revoke <code>sudo</code> permissions from a .logout file. </dd>
 <p> When used in conjunction with a command or an option that may require a password, this option will cause <code>sudo</code> to ignore the user&#8217;s cached credentials. As a result, <code>sudo</code> will prompt for a password (if one is required by the security policy) and will not update the user&#8217;s cached credentials. </p>
 <p> Not all security policies support credential caching.</p>
-<dt><code>-l , &#8211;list</code></dt>
+<dt><code>-l , --list</code></dt>
 <dd>If no <i>command</i> is specified, list the allowed (and forbidden) commands for the invoking user (or the user specified by the &#8211;<code>U</code> option) on the current host. A longer list format is used if this option is specified multiple times and the security policy supports a verbose output format. </dd>
 <p> If a <i>command</i> is specified and is permitted by the security policy, the fully-qualified path to the command is displayed along with any command line arguments. If a <i>command</i> is specified but not allowed by the policy, <code>sudo</code> will exit with a status value of 1.</p>
 <dt><code>-n , -non-interactive</code></dt>
@@ -115,8 +115,8 @@ Path askpass /usr/X11R6/bin/ssh-askpass</pre>
 <dd>Print the <code>sudo</code> version string as well as the version string of any configured plugins. If the invoking user is already root, the &#8211;<code>V</code> option will display the arguments passed to configure when <code>sudo</code> was built; plugins may display additional information such as default options.</dd>
 <dt><code>-v , -validate</code></dt>
 <dd>Update the user&#8217;s cached credentials, authenticating the user if necessary. For the <i>sudoers</i> plugin, this extends the <code>sudo</code> timeout for another <code>15</code> minutes by default, but does not run a command. Not all security policies support cached credentials.</dd>
-<dt><code>&#8211; </code></dt>
-<dd>The &#8211;<code>&#8211;</code> option indicates that <code>sudo</code> should stop processing command line arguments.</dd></dl>
+<dt><code>-- </code></dt>
+<dd>The &#8211;<code>--</code> option indicates that <code>sudo</code> should stop processing command line arguments.</dd></dl>
 <p> Options that take a value may only be specified once unless otherwise indicated in the description. This is to help guard against problems caused by poorly written scripts that invoke <code>sudo</code> with user-controlled input. </p>
 <p> Environment variables to be set for the command may also be passed on the command line in the form of <i>VAR </i><code>= </code><i>value</i> e.g., <code>LD_LIBRARY_PATH = /usr/local/pkg/lib </code> Variables passed on the command line are subject to restrictions imposed by the security policy plugin. The <i>sudoers</i> policy subjects variables passed on the command line to the same restrictions as normal environment variables with one important exception. If the <i>setenv</i> option is set in <i>sudoers</i> the command to be run has the <code>SETENV</code> tag set or the command matched is <code>ALL</code> the user may set variables that would otherwise be forbidden. See <a href="/docs/linux/man/5-sudoers/">sudoers</a>(5) for more information.</p>
 <h2>Command Execution</h2>

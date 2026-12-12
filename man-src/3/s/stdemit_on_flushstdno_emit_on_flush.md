@@ -4,6 +4,7 @@ name: "stdemit_on_flushstdno_emit_on_flush"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdemit_on_flushstdno_emit_on_flush/"
+description: "std::emit_on_flush,std::no_emit_on_flush - std::emit_on_flush,std::no_emit_on_flush"
 ---
 
 std::emit_on_flush,std::no_emit_on_flush - std::emit_on_flush,std::no_emit_on_flush
@@ -36,5 +37,5 @@ os (reference to the stream after manipulation)
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;changes the current emit-on-sync policy 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;changes the current emit-on-sync policy 
 set_emit_on_sync <i>(public member function of std::basic_syncbuf&lt;CharT,Traits,Allocator&gt;)</i> 

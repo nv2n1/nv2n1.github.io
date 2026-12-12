@@ -10,7 +10,7 @@ description: "tc-stab – Generic size table manipulations"
 <p>tc-stab &#8211; Generic size table manipulations</p>
 <h2>Synopsis</h2>
 <pre>tc qdisc add ... stab
-<dl><dt></dt><dd>[ <code>mtu</code> BYTES ] [ <code>tsize</code> SLOTS ]
+<dl><dd>[ <code>mtu</code> BYTES ] [ <code>tsize</code> SLOTS ]
 [ <code>mpu</code> BYTES ] [ <code>overhead</code> BYTES ]
 [ <code>linklayer</code> { adsl | atm | ethernet } ] ...
 </dd></dl></pre>
@@ -37,13 +37,13 @@ description: "tc-stab – Generic size table manipulations"
 <h2>Typical Overheads</h2>
 <p>The following values are typical for different adsl scenarios (based on <code>[1]</code> and <code>[2]</code>): </p>
 <pre>LLC based:
-<dl><dt></dt><dd>PPPoA - 14 (PPP - 2, ATM - 12)
+<dl><dd>PPPoA - 14 (PPP - 2, ATM - 12)
 PPPoE - 40+ (PPPoE - 8, ATM - 18, ethernet 14, possibly FCS - 4+padding)
 Bridged - 32 (ATM - 18, ethernet 14, possibly FCS - 4+padding)
 IPoA - 16 (ATM - 16)
 </dd></dl>
 VC Mux based:
-<dl><dt></dt><dd>PPPoA - 10 (PPP - 2, ATM - 8)
+<dl><dd>PPPoA - 10 (PPP - 2, ATM - 8)
 PPPoE - 32+ (PPPoE - 8, ATM - 10, ethernet 14, possibly FCS - 4+padding)
 Bridged - 24+ (ATM - 10, ethernet 14, possibly FCS - 4+padding)
 IPoA - 8 (ATM - 8)

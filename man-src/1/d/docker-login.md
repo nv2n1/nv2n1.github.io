@@ -26,8 +26,7 @@ description: "docker-login – Log in to a Docker registry"
 <h2>EXAMPLES</h2>
 <h2>Login to a registry on your localhost</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # docker login localhost:8080
 </pre>
@@ -35,9 +34,9 @@ description: "docker-login – Log in to a Docker registry"
 <h2>See also</h2>
 <p> <code><a href="/docs/linux/man/1-docker-logout/">docker-logout</a>(1)</code> to log out from a Docker registry. </p>
 <h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>&#8211;help</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>help for login</p>
-<p> <code>-p</code>, <code>&#8211;password</code>=&quot;&quot; <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Password</p>
-<p> <code>&#8211;password-stdin</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Take the password from stdin</p>
-<p> <code>-u</code>, <code>&#8211;username</code>=&quot;&quot; <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Username</p>
+<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for login</p>
+<p> <code>-p</code>, <code>--password</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Password</p>
+<p> <code>--password-stdin</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Take the password from stdin</p>
+<p> <code>-u</code>, <code>--username</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Username</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker/">docker</a>(1)</code> </p>

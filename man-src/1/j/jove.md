@@ -10,32 +10,32 @@ description: "jove – an interactive display-oriented text editor"
 
 <p> jove &#8211; an interactive display-oriented text editor</p>
 <h2>SYNOPSIS</h2>
-<p> <code>jove</code> [ <code>-d</code><i>&nbsp;<wbr>directory</i> ] [ <code>-l</code><i>&nbsp;<wbr>libdir</i> ] [ <code>-s</code><i>&nbsp;<wbr>sharedir</i> ] [ <code>-ls</code><i>&nbsp;<wbr>bothdir</i> ] [ <code>-J</code> ] [ <code>-j</code> ] [ <code>-w</code><i>n</i> ] [ <code>-t</code><i>&nbsp;<wbr>tag</i> ] [ <code>+</code><i>n file</i> ] [ <code>+/</code><i>pattern file</i> ] [ <code>-p</code><i>&nbsp;<wbr>file</i> ] [ <i>file</i>&#8230; ]<br/>
+<p> <code>jove</code> [ <code>-d</code><i>&nbsp;directory</i> ] [ <code>-l</code><i>&nbsp;libdir</i> ] [ <code>-s</code><i>&nbsp;sharedir</i> ] [ <code>-ls</code><i>&nbsp;bothdir</i> ] [ <code>-J</code> ] [ <code>-j</code> ] [ <code>-w</code><i>n</i> ] [ <code>-t</code><i>&nbsp;tag</i> ] [ <code>+</code><i>n file</i> ] [ <code>+/</code><i>pattern file</i> ] [ <code>-p</code><i>&nbsp;file</i> ] [ <i>file</i>&#8230; ]<br/>
  <code>jove -r</code></p>
 <h2>DESCRIPTION</h2>
 <p> JOVE is Jonathan&#8217;s Own Version of Emacs. It is based on the original EMACS editor written at MIT by Richard Stallman. Although JOVE is meant to be compatible with EMACS, there are some major differences between the two editors and you shouldn&#8217;t rely on their behaving identically. </p>
 <p> JOVE works on any reasonable display terminal that is described in the <i>termcap</i> file (see <a href="/docs/linux/man/5-termcap/">TERMCAP</a>(5) for more details). When you start up JOVE, it checks to see whether you have your <i>TERM</i> environment variable set. On most systems that will automatically be set up for you, but if it&#8217;s not JOVE will ask you what kind of terminal you are using. To avoid having to type this every time you run JOVE you can set your <i>TERM</i> environment variable yourself. How you do this depends on which shell you are running. If you are running the C Shell, as most of you are, you type </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>%&nbsp;<wbr>setenv TERM <i>type</i> </p>
+<p>&nbsp;&nbsp;%&nbsp;setenv TERM <i>type</i> </p>
 <p> and with the Bourne Shell, you type </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>$&nbsp;<wbr>TERM= <i>type</i> ; export TERM </p>
+<p>&nbsp;&nbsp;$&nbsp;TERM= <i>type</i> ; export TERM </p>
 <p> where <i>type</i> is the name of the kind of terminal you are using (e.g., vt100). If neither of these works get somebody to help you.</p>
 <h2>INVOKING JOVE</h2>
 <p> If you run JOVE with no arguments you will be placed in an empty buffer, called <i>Main.</i> Otherwise, any arguments you supply are considered file names and each is &#8220;given&#8221; its own buffer. Only the first file is actually read in &#8212; reading other files is deferred until you actually try to use the buffers they are attached to. This is for efficiency&#8217;s sake: most of the time, when you run JOVE on a big list of files, you end up editing only a few of them. </p>
 <p> The names of all of the files specified on the command line are saved in a buffer, called <i>*minibuf*.</i> The mini-buffer is a special JOVE buffer that is used when JOVE is prompting for some input to many commands (for example, when JOVE is prompting for a file name). When you are being prompted for a file name, you can type ^N (that&#8217;s Control-N) and ^P to cycle through the list of files that were specified on the command line. The file name will be inserted where you are typing and then you can edit it as if you typed it in yourself. </p>
 <p> JOVE recognizes the following switches:</p>
 <dl>
-<dt><code>-d</code><i>&nbsp;<wbr>dirname</i></dt>
+<dt><code>-d</code><i>&nbsp;dirname</i></dt>
 <dd> <i>dirname</i> is taken to be the name of the current directory. This is for systems that don&#8217;t have a version of C shell that automatically maintains the <i>CWD</i> environment variable. If <code>-d</code> is not specified on a system without a modified C shell, JOVE will have to figure out the current directory itself, and that can be slow. You can simulate the modified C shell by putting the following lines in your C shell initialization file (.cshrc): </dd>
 <pre>
         alias cd        'cd \!*; setenv CWD $cwd'
         alias popd      'popd \!*; setenv CWD $cwd'
         alias pushd     'pushd \!*; setenv CWD $cwd'
 </pre>
-<dt><code>-l</code><i>&nbsp;<wbr>libdir</i></dt>
+<dt><code>-l</code><i>&nbsp;libdir</i></dt>
 <dd> Allows the user to specify the directory in which binary files required by JOVE can be found (default /usr/lib64/jove).</dd>
-<dt><code>-s</code><i>&nbsp;<wbr>sharedir</i></dt>
+<dt><code>-s</code><i>&nbsp;sharedir</i></dt>
 <dd> Allows the user to specify the directory in which initialization files required by JOVE can be found (default /usr/share/jove).</dd>
-<dt><code>-ls</code><i>&nbsp;<wbr>bothdir</i></dt>
+<dt><code>-ls</code><i>&nbsp;bothdir</i></dt>
 <dd> Allows the user to specify the directory in which binary files and initialization files required by JOVE can be found.</dd>
 <dt><code>-J</code></dt>
 <dd> Inhibits reading of the system-wide initialization file (/usr/share/jove/jove.rc).</dd>
@@ -45,9 +45,9 @@ description: "jove – an interactive display-oriented text editor"
 <dd> Reads the file designated by the following argument, and positions point at the <i>n&#8217;th</i> line instead of the (default) first line. This can be specified more than once but it doesn&#8217;t make sense to use it twice on the same file; in that case the second one wins. If no numeric argument is given after the +, the point is positioned at the end of the file.</dd>
 <dt><code>+/</code><i>pattern</i></dt>
 <dd> Reads the file designated by the following argument, and positions point at the first match of the pattern.</dd>
-<dt><code>-p</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-p</code><i>&nbsp;file</i></dt>
 <dd> Parses the error messages in <i>file</i>. The error messages are assumed to be in a format similar to the C compiler, LINT, or GREP output.</dd>
-<dt><code>-t</code><i>&nbsp;<wbr>tag</i></dt>
+<dt><code>-t</code><i>&nbsp;tag</i></dt>
 <dd> Runs the <i>find-tag</i> command on <i>tag</i> (see <a href="/docs/linux/man/1-ctags/">ctags</a>(1)).</dd>
 <dt><code>-w</code><i>n</i></dt>
 <dd> Divides the window into <i>n</i> windows (if <i>n</i> is omitted, it is taken to be 2). Subsequent files in the list are read in and displayed in succeeding windows.</dd></dl>

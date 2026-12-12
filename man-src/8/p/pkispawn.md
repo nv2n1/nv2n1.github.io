@@ -40,16 +40,16 @@ description: "pkispawn – Sets up an instance of Certificate Server."
 <dd>Specifies the subsystem to be installed and configured, where &lt;subsystem&gt; is CA, KRA, OCSP, TKS, or TPS.</dd>
 <dt><code>-f &lt;config_file&gt;</code></dt>
 <dd>Specifies the path to the user-defined configuration file. This file contains differences between the default configuration and the custom configuration.</dd>
-<dt><code>&#8211;precheck</code></dt>
+<dt><code>--precheck</code></dt>
 <dd>Execute pre-checks and exit.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Prints additional help information.</dd>
 <dt><code>-v</code></dt>
 <dd>Displays verbose information about the installation. This flag can be provided multiple times to increase verbosity. See <code>pkispawn -h </code> for details. </dd>
 </dl>
 <h2>Separate Versus Shared Instances</h2>
 <dl>
-<dd></dd></dl>
+</dl>
 <h3>Separate PKI instances:</h3>
 <p>As described above, this version of Certificate System continues to support separate PKI instances for all subsystems. </p>
 <p> Separate PKI instances run as a single Java-based Apache Tomcat instance, contain a single PKI subsystem (CA, KRA, OCSP, TKS, or TPS), and must utilize unique ports if co-located on the same physical machine or virtual machine (VM).</p>
@@ -91,7 +91,7 @@ etc.</pre>
 <dt><i>Management port:</i></dt>
 <dd>the management port of the Tomcat instance. The default value is 8005.</dd>
 <dt><code>Note:</code> When deploying a new subsystem into an existing instance, pkispawn will attempt to read the ports from <code>deployment.cfg</code> files stored for previously installed subsystems for this instance. If successful, the installer will not prompt for these ports.</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Administrative User Parameters</code></p>
 <dl>
 <dt><i>Username:</i></dt>
@@ -134,7 +134,7 @@ etc.</pre>
 <dd>password for the security domain administrator. Required for all subsystems that are not root CAs. </dd>
 </dl>
 <h2>Pre-Check Mode</h2>
-<p>This option is only available when pkispawn is invoked in a non-interactive mode. When the <code>&#8211;precheck</code> option is provided, a set of basic tests are performed to ensure that the parameters provided to pkispawn are valid and consistent. </p>
+<p>This option is only available when pkispawn is invoked in a non-interactive mode. When the <code>--precheck</code> option is provided, a set of basic tests are performed to ensure that the parameters provided to pkispawn are valid and consistent. </p>
 <p> pkispawn will then exit with an exit code of 0 on success, or 1 on failure. This mode can be used to perform basic tests prior to doing any actual installation of the Certificate Server instance. </p>
 <p> Flags are available to disable specific tests. For instance, one might want to disable validation of the credentials for the internal database user if the directory server instance has not yet been created. </p>
 <p> See <code> <a href="/docs/linux/man/5-pki_default-cfg/">pki_default.cfg</a>(5) </code> for more details about available flags.</p>
@@ -199,40 +199,40 @@ pki_ds_password=<i>Secret123</i>
 # Optionally keep client databases
 pki_client_database_purge=False
 the following command:
-</dd><dl><dt></dt><dd><code>pkispawn -s KRA -f myconfig.txt</code>
+</dd><dl><dd><code>pkispawn -s KRA -f myconfig.txt</code>
 </dd></dl>
 where <i>myconfig.txt</i> contains the following text:
-<dl><dt></dt><dd>[DEFAULT]
+<dl><dd>[DEFAULT]
 pki_admin_password=<i>Secret123</i>
 pki_client_database_password=<i>Secret123</i>
 pki_client_pkcs12_password=<i>Secret123</i>
 pki_ds_password=<i>Secret123</i>
 pki_security_domain_password=<i>Secret123</i>
 the following command:
-</dd><dl><dt></dt><dd><code>pkispawn -s OCSP -f myconfig.txt</code>
+</dd><dl><dd><code>pkispawn -s OCSP -f myconfig.txt</code>
 </dd></dl>
 where <i>myconfig.txt</i> contains the following text:
-<dl><dt></dt><dd>[DEFAULT]
+<dl><dd>[DEFAULT]
 pki_admin_password=<i>Secret123</i>
 pki_client_database_password=<i>Secret123</i>
 pki_client_pkcs12_password=<i>Secret123</i>
 pki_ds_password=<i>Secret123</i>
 pki_security_domain_password=<i>Secret123</i>
 the following command:
-</dd><dl><dt></dt><dd><code>pkispawn -s TKS -f myconfig.txt</code>
+</dd><dl><dd><code>pkispawn -s TKS -f myconfig.txt</code>
 </dd></dl>
 where <i>myconfig.txt</i> contains the following text:
-<dl><dt></dt><dd>[DEFAULT]
+<dl><dd>[DEFAULT]
 pki_admin_password=<i>Secret123</i>
 pki_client_database_password=<i>Secret123</i>
 pki_client_pkcs12_password=<i>Secret123</i>
 pki_ds_password=<i>Secret123</i>
 pki_security_domain_password=<i>Secret123</i>
 the following command:
-</dd><dl><dt></dt><dd><code>pkispawn -s TPS -f myconfig.txt</code>
+</dd><dl><dd><code>pkispawn -s TPS -f myconfig.txt</code>
 </dd></dl>
 where <i>myconfig.txt</i> contains the following text:
-<dl><dt></dt><dd>[DEFAULT]
+<dl><dd>[DEFAULT]
 pki_admin_password=<i>Secret123</i>
 pki_client_database_password=<i>Secret123</i>
 pki_client_pkcs12_password=<i>Secret123</i>
@@ -265,7 +265,7 @@ point the browser to https://&lt;hostname&gt;:8443 and click the
 relevant top-level links.
 To install TPS in a shared instance the following section must be
 added to <i>myconfig.txt</i>:
-<dl><dt></dt><dd>[TPS]
+<dl><dd>[TPS]
 pki_authdb_basedn=<i>dc=example,dc=com</i></pre>
 <p> TPS requires an authentication database. The <code>pki_authdb_basedn</code> specifies the base DN of the authentication database. TPS also requires that a CA and a TKS subsystems are already installed in the same instance. Since they are in the same instance, a shared secret key will automatically be generated in TKS and imported into TPS. Optionally, server-side key generation can be enabled in TPS by adding the following parameter in [TPS]:</p>
 </dd><dl>
@@ -296,10 +296,10 @@ pki_security_domain_https_port=<i>18443</i>
 pki_ajp_port=<i>18009</i>
 pki_tomcat_server_port=<i>18005</i>
 the following command:
-</dd><dl><dt></dt><dd><code>pkispawn -s KRA -f myconfig.txt</code>
+</dd><dl><dd><code>pkispawn -s KRA -f myconfig.txt</code>
 </dd></dl>
 where <i>myconfig.txt</i> contains the following text:
-<dl><dt></dt><dd>[DEFAULT]
+<dl><dd>[DEFAULT]
 pki_admin_password=<i>Secret123</i>
 pki_client_database_password=<i>Secret123</i>
 pki_client_pkcs12_password=<i>Secret123</i>
@@ -325,10 +325,10 @@ pki_tomcat_server_port=<i>28005</i>
 # PKI Administrator Certificate
 pki_import_admin_cert=False
 the following command:
-</dd><dl><dt></dt><dd><code>pkispawn -s OCSP -f myconfig.txt</code>
+</dd><dl><dd><code>pkispawn -s OCSP -f myconfig.txt</code>
 </dd></dl>
 where <i>myconfig.txt</i> contains the following text:
-<dl><dt></dt><dd>[DEFAULT]
+<dl><dd>[DEFAULT]
 pki_admin_password=<i>Secret123</i>
 pki_client_database_password=<i>Secret123</i>
 pki_client_pkcs12_password=<i>Secret123</i>
@@ -354,10 +354,10 @@ pki_tomcat_server_port=<i>29005</i>
 # PKI Administrator Certificate
 pki_import_admin_cert=False
 the following command:
-</dd><dl><dt></dt><dd><code>pkispawn -s TKS -f myconfig.txt</code>
+</dd><dl><dd><code>pkispawn -s TKS -f myconfig.txt</code>
 </dd></dl>
 where <i>myconfig.txt</i> contains the following text:
-<dl><dt></dt><dd>[DEFAULT]
+<dl><dd>[DEFAULT]
 pki_admin_password=<i>Secret123</i>
 pki_client_database_password=<i>Secret123</i>
 pki_client_pkcs12_password=<i>Secret123</i>
@@ -383,10 +383,10 @@ pki_tomcat_server_port=<i>30005</i>
 # PKI Administrator Certificate
 pki_import_admin_cert=False
 the following command:
-</dd><dl><dt></dt><dd><code>pkispawn -s TPS -f myconfig.txt</code>
+</dd><dl><dd><code>pkispawn -s TPS -f myconfig.txt</code>
 </dd></dl>
 where <i>myconfig.txt</i> contains the following text:
-<dl><dt></dt><dd>[DEFAULT]
+<dl><dd>[DEFAULT]
 pki_admin_password=<i>Secret123</i>
 pki_client_database_password=<i>Secret123</i>
 pki_client_pkcs12_password=<i>Secret123</i>
@@ -445,7 +445,7 @@ and optionally the server-side key generation can be enabled.
 If the CA, KRA, or TKS subsystems required by TPS are running
 on a remote instance the following parameters must be added into
 the [TPS] section to specify their locations:
-<dl><dt></dt><dd>pki_ca_uri=<i>https://&lt;ca_hostname&gt;:&lt;ca_https_port&gt;</i>
+<dl><dd>pki_ca_uri=<i>https://&lt;ca_hostname&gt;:&lt;ca_https_port&gt;</i>
 pki_kra_uri=<i>https://&lt;kra_hostname&gt;:&lt;kra_https_port&gt;</i>
 pki_tks_uri=<i>https://&lt;tks_hostname&gt;:&lt;tks_https_port&gt;</i></pre>
 <p> If TPS and TKS are installed on separate instances the shared secret key should be imported over the wire between the TKS and TPS automatically. If the automated procedure fails for any unlikely reason the following manual procedure will serve as a fallback. The key needs to be created on the TKS side and imported into the TPS side in this case. Generate the shared secret key (if needed) in TKS with the following command:</p>
@@ -487,10 +487,10 @@ pki_subsystem_token=&lt;hsm_token_name&gt;
 pki_ca_signing_token=&lt;hsm_token_name&gt;
 pki_ocsp_signing_token=&lt;hsm_token_name&gt;
 the following command:
-</dd><dl><dt></dt><dd><code>pkispawn -s KRA -f myconfig.txt</code>
+</dd><dl><dd><code>pkispawn -s KRA -f myconfig.txt</code>
 </dd></dl>
 where <i>myconfig.txt</i> contains the following text:
-<dl><dt></dt><dd>[DEFAULT]
+<dl><dd>[DEFAULT]
 pki_admin_password=<i>Secret123</i>
 pki_client_database_password=<i>Secret123</i>
 pki_client_pkcs12_password=<i>Secret123</i>
@@ -511,10 +511,10 @@ pki_subsystem_token=&lt;hsm_token_name&gt;
 pki_storage_token=&lt;hsm_token_name&gt;
 pki_transport_token=&lt;hsm_token_name&gt;
 the following command:
-</dd><dl><dt></dt><dd><code>pkispawn -s OCSP -f myconfig.txt</code>
+</dd><dl><dd><code>pkispawn -s OCSP -f myconfig.txt</code>
 </dd></dl>
 where <i>myconfig.txt</i> contains the following text:
-<dl><dt></dt><dd>[DEFAULT]
+<dl><dd>[DEFAULT]
 pki_admin_password=<i>Secret123</i>
 pki_client_database_password=<i>Secret123</i>
 pki_client_pkcs12_password=<i>Secret123</i>
@@ -534,10 +534,10 @@ pki_subsystem_token=&lt;hsm_token_name&gt;
 # Provide OCSP-specific HSM token names
 pki_ocsp_signing_token=&lt;hsm_token_name&gt;
 the following command:
-</dd><dl><dt></dt><dd><code>pkispawn -s TKS -f myconfig.txt</code>
+</dd><dl><dd><code>pkispawn -s TKS -f myconfig.txt</code>
 </dd></dl>
 where <i>myconfig.txt</i> contains the following text:
-<dl><dt></dt><dd>[DEFAULT]
+<dl><dd>[DEFAULT]
 pki_admin_password=<i>Secret123</i>
 pki_client_database_password=<i>Secret123</i>
 pki_client_pkcs12_password=<i>Secret123</i>
@@ -554,10 +554,10 @@ pki_audit_signing_token=&lt;hsm_token_name&gt;
 pki_ssl_server_token=&lt;hsm_token_name&gt;
 pki_subsystem_token=&lt;hsm_token_name&gt;
 the following command:
-</dd><dl><dt></dt><dd><code>pkispawn -s TPS -f myconfig.txt</code>
+</dd><dl><dd><code>pkispawn -s TPS -f myconfig.txt</code>
 </dd></dl>
 where <i>myconfig.txt</i> contains the following text:
-<dl><dt></dt><dd>[DEFAULT]
+<dl><dd>[DEFAULT]
 pki_admin_password=<i>Secret123</i>
 pki_client_database_password=<i>Secret123</i>
 pki_client_pkcs12_password=<i>Secret123</i>

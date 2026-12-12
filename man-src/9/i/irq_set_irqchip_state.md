@@ -4,6 +4,7 @@ name: "irq_set_irqchip_state"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-irq_set_irqchip_state/"
+description: "irq_set_irqchip_state - set the state of a forwarded interrupt."
 ---
 
 irq_set_irqchip_state - set the state of a forwarded interrupt.
@@ -15,7 +16,7 @@ irq_set_irqchip_state - set the state of a forwarded interrupt.
 <h2>Arguments</h2>
 
 <i>irq</i>
-<dl><dd></dd><dd>Interrupt line that is forwarded to a VM</dd></dl>
+<dl><dd>Interrupt line that is forwarded to a VM</dd></dl>
  
 
  <i>which</i>

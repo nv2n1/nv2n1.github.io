@@ -59,8 +59,7 @@ description: "scanspool – Perform a sanity scan over all articles in news spoo
 <dt>&quot;path/123:&quot; (to stdout)</dt>
 <dd>Issues such as:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>basename starts with 0;</dd>
 <dt>&bull;</dt>
@@ -71,7 +70,7 @@ description: "scanspool – Perform a sanity scan over all articles in news spoo
 <dd>article in a directory not related to an <i>active</i> non-aliased newsgroup.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>&quot;	 &#8230;&quot; (to stdout)</dt>
 <dd>Verbose messages start with a tab.</dd></dl>
 <h2>Bugs</h2>

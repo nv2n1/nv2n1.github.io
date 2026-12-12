@@ -17,8 +17,7 @@ description: "rcp – copy file to and from remote machines"
 <p> Supported options:</p>
 <dl>
 <dt> &#8211;<code>4</code> &#8211;<code>5</code> &#8211;<code>K</code> &#8211;<code>F</code> &#8211;<code>x</code> &#8211;<code>z</code></dt>
-<dd>
-</dd><dd>These options are passed on to <a href="/docs/linux/man/1-rsh/">rsh</a>(1).</dd>
+<dd>These options are passed on to <a href="/docs/linux/man/1-rsh/">rsh</a>(1).</dd>
 <dt><code>-P </code><i>port</i></dt>
 <dd> This will pass the option &#8211;<code>p </code><i>port</i> to <a href="/docs/linux/man/1-rsh/">rsh</a>(1).</dd>
 <dt><code>-p</code></dt>

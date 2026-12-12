@@ -46,7 +46,7 @@ description: "aumix – adjust audio mixer"
 <dd> line 2</dd>
 <dt><code>-3</code></dt>
 <dd> line 3</dd></dl>
-<p> For each channel, <code>q</code> queries, <code>+</code> and <code>&#8211;</code> increment and decrement by one, or an amount if one is specified. If no <code>+</code> or <code>&#8211;</code> is given after the channel option, a number sets a specific level (monophonically).</p>
+<p> For each channel, <code>q</code> queries, <code>+</code> and <code>--</code> increment and decrement by one, or an amount if one is specified. If no <code>+</code> or <code>--</code> is given after the channel option, a number sets a specific level (monophonically).</p>
 <h3>OTHER OPTIONS</h3>
 <dl>
 <dt><code>-C </code><i>color_scheme_file</i></dt>
@@ -93,8 +93,8 @@ vol:50:50
 <dd> select a new control.</dd>
 <dt><code>Tab, Enter, &lt;, &gt;, comma and period</code></dt>
 <dd> toggle between level and balance controls</dd>
-<dt><code>+ , &#8211; , [ , ] , left and right cursor and digits</code></dt>
-<dd> adjust the setting of the current device. The <code>+</code> and right cursor keys increase the level by 3%; the <code>&#8211;</code> and left cursor keys decrease it by the same amount. The <code>[</code> key sets it to 0% and <code>]</code> sets it to 100%. The digits <code>1</code> to <code>9</code> set it to 10% through 90%. The same keys work analogously on the balance controls.</dd>
+<dt><code>+ , -- , [ , ] , left and right cursor and digits</code></dt>
+<dd> adjust the setting of the current device. The <code>+</code> and right cursor keys increase the level by 3%; the <code>--</code> and left cursor keys decrease it by the same amount. The <code>[</code> key sets it to 0% and <code>]</code> sets it to 100%. The digits <code>1</code> to <code>9</code> set it to 10% through 90%. The same keys work analogously on the balance controls.</dd>
 <dt><code>Space</code></dt>
 <dd> toggles between record and play for controls which are capable of this.</dd>
 <dt><code>|</code></dt>

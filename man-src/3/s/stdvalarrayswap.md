@@ -4,6 +4,7 @@ name: "stdvalarrayswap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdvalarrayswap/"
+description: "std::valarray<T>::swap - std::valarray<T>::swap"
 ---
 
 std::valarray&lt;T&gt;::swap - std::valarray&lt;T&gt;::swap

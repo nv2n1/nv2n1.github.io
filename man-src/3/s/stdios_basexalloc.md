@@ -4,6 +4,7 @@ name: "stdios_basexalloc"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdios_basexalloc/"
+description: "std::ios_base::xalloc - std::ios_base::xalloc"
 ---
 
 std::ios_base::xalloc - std::ios_base::xalloc
@@ -70,14 +71,14 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;cout, narrow-character test 
-&nbsp;<wbr>&nbsp;myout, narrow-character test [special handling for mystream] 
-&nbsp;<wbr>&nbsp;wcout, wide-character test 
-&nbsp;<wbr>&nbsp;mywout, wide-character test [special handling for mystream]
+&nbsp;&nbsp;cout, narrow-character test 
+&nbsp;&nbsp;myout, narrow-character test [special handling for mystream] 
+&nbsp;&nbsp;wcout, wide-character test 
+&nbsp;&nbsp;mywout, wide-character test [special handling for mystream]
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;resizes the private storage if necessary and access to the void* element at the given index 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resizes the private storage if necessary and access to the void* element at the given index 
 pword <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;resizes the private storage if necessary and access to the long element at the given index 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resizes the private storage if necessary and access to the long element at the given index 
 iword <i>(public member function)</i> 

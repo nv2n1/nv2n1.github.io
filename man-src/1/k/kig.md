@@ -11,7 +11,7 @@ description: "kig – an interactive geometry program for KDE"
 <p> kig &#8211; an interactive geometry program for KDE</p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>kig</code> [<code>-c, &#8211;convert-to-native</code> [<code>-o, &#8211;outfile </code><i>filename</i>]] [KDE Generic Options] [Qt Generic Options] </dt>
+<dt> <code>kig</code> [<code>-c, --convert-to-native</code> [<code>-o, --outfile </code><i>filename</i>]] [KDE Generic Options] [Qt Generic Options] </dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <dd>Kig is an application for interactive geometry. It is intended to serve two purposes: </dd>
@@ -26,10 +26,10 @@ description: "kig – an interactive geometry program for KDE"
 <h2>OPTIONS</h2>
 <p> App options, in a variablelist </p>
 <dl>
-<dt><code>-c, &#8211;convert-to-native</code></dt>
-<dd> Do not show a GUI. Instead convert the specified file to native Kig format. The native Kig file will be written to standard output unless <code>&#8211;outfile</code> is passed. </dd>
-<dt><code>-o, &#8211;outfile </code><i>filename</i></dt>
-<dd> Used with <code>&#8211;convert-to-native</code> to specify where to save the newly created Kig file. Not specifying this option, or providing a filename of <i>&#8211;</i> will output the file to standard output. </dd>
+<dt><code>-c, --convert-to-native</code></dt>
+<dd> Do not show a GUI. Instead convert the specified file to native Kig format. The native Kig file will be written to standard output unless <code>--outfile</code> is passed. </dd>
+<dt><code>-o, --outfile </code><i>filename</i></dt>
+<dd> Used with <code>--convert-to-native</code> to specify where to save the newly created Kig file. Not specifying this option, or providing a filename of <i>&#8211;</i> will output the file to standard output. </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <p> More detailed user documentation is available from <i>help:/kig</i> (either enter this URL into Konqueror, or run <code>khelpcenter</code> <i>help:/kig</i>). </p>

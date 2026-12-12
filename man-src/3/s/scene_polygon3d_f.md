@@ -5,6 +5,7 @@ name: "scene_polygon3d_f"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-scene_polygon3d_f/"
+description: "scene_polygon3d, scene_polygon3d_f – Puts a polygon in the scene rendering list. Allegro game programming library."
 ---
 
 <p> scene_polygon3d, scene_polygon3d_f &#8211; Puts a polygon in the scene rendering list. Allegro game programming library.  </p>

@@ -4,6 +4,7 @@ name: "ncl_pwritx"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_pwritx/"
+description: "PWRITX - draws text and other characters using polylines."
 ---
 
 PWRITX - draws text and other characters using polylines.

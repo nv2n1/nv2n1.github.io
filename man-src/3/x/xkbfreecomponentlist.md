@@ -11,12 +11,11 @@ description: "XkbFreeComponentList – Free the structure returned by XkbListCom
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>void XkbFreeComponentList</code> <code>(XkbComponentListPtr </code><i>list</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; list</i></dt>
-<dd>
-</dd><dd>pointer to XkbComponentListRec to free</dd></dl>
+<dd>pointer to XkbComponentListRec to free</dd></dl>
 <h2>Description</h2>
 <p>When you are done using the structure returned by <i>XkbListComponents, </i> free it using <i>XkbFreeComponentList.</i></p>
 <h2>See Also</h2>

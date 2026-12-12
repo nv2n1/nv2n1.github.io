@@ -80,73 +80,61 @@ description: "Reading key presses –"
 <p> This function asks the server to return the provided key ranges (inclusive) to the application, and not give them to <i>brltty</i>. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ranges</i> key ranges, which are inclusive<br/>
+<dd> <i>ranges</i> key ranges, which are inclusive<br/>
  <i>count</i> number of ranges</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The given codes should be raw keycodes (i.e. some driver name was given to <code>brlapi_enterTtyMode()</code>)</dd></dl>
+<dd> The given codes should be raw keycodes (i.e. some driver name was given to <code>brlapi_enterTtyMode()</code>)</dd></dl>
 <h3>int <code>BRLAPI_STDCALL</code> brlapi_acceptKeys (<code>brlapi_rangeType_t</code>type, const <code>brlapi_keyCode_t</code>keys[], unsigned intcount)</h3>
 <p> Accept some key presses from the braille keyboard </p>
 <p> This function asks the server to give the provided keys to the application, and not give them to <i>brltty</i>. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>type</i> type of keys to be ignored<br/>
+<dd> <i>type</i> type of keys to be ignored<br/>
  <i>keys</i> array of keys to be ignored<br/>
  <i>count</i> number of keys</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The given codes should be <i>brltty</i> commands (NULL or &#8221; was given to <code>brlapi_enterTtyMode()</code>)</dd></dl>
+<dd> The given codes should be <i>brltty</i> commands (NULL or &#8221; was given to <code>brlapi_enterTtyMode()</code>)</dd></dl>
 <h3>int <code>BRLAPI_STDCALL</code> brlapi_describeKeyCode (<code>brlapi_keyCode_t</code>code, <code>brlapi_describedKeyCode_t</code> *description)</h3>
 <p> Describe the components of a key code. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>code</i> the keycode to be described<br/>
+<dd> <i>code</i> the keycode to be described<br/>
  <i>description</i> pointer to the structure that receives the description</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> 0 on success, -1 on error</dd></dl>
+<dd> 0 on success, -1 on error</dd></dl>
 <h3>int <code>BRLAPI_STDCALL</code> brlapi_expandKeyCode (<code>brlapi_keyCode_t</code>code, <code>brlapi_expandedKeyCode_t</code> *expansion)</h3>
 <p> Expand the components of a key code </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>code</i> the key code to be expanded<br/>
+<dd> <i>code</i> the key code to be expanded<br/>
  <i>expansion</i> pointer to the structure that receives the components</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> 0 on success, -1 on error</dd></dl>
+<dd> 0 on success, -1 on error</dd></dl>
 <h3>int <code>BRLAPI_STDCALL</code> brlapi_ignoreKeyRanges (<code>brlapi_range_t</code>ranges[], unsigned intcount)</h3>
 <p> Ignore some key presses from the braille keyboard </p>
 <p> This function asks the server to give the provided key ranges to <i>brltty</i>, rather than returning them to the application via <code>brlapi_readKey()</code>. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ranges</i> key ranges, which are inclusive<br/>
+<dd> <i>ranges</i> key ranges, which are inclusive<br/>
  <i>count</i> number of ranges</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The given codes should be raw keycodes (i.e. some driver name was given to <code>brlapi_enterTtyMode()</code>)</dd></dl>
+<dd> The given codes should be raw keycodes (i.e. some driver name was given to <code>brlapi_enterTtyMode()</code>)</dd></dl>
 <h3>int <code>BRLAPI_STDCALL</code> brlapi_ignoreKeys (<code>brlapi_rangeType_t</code>type, const <code>brlapi_keyCode_t</code>keys[], unsigned intcount)</h3>
 <p> Ignore some key presses from the braille keyboard </p>
 <p> This function asks the server to give the provided keys to <i>brltty</i>, rather than returning them to the application via <code>brlapi_readKey()</code>. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>type</i> type of keys to be ignored<br/>
+<dd> <i>type</i> type of keys to be ignored<br/>
  <i>keys</i> array of keys to be ignored<br/>
  <i>count</i> number of keys</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The given codes should be <i>brltty</i> commands (NULL or &#8221; was given to <code>brlapi_enterTtyMode()</code>)</dd></dl>
+<dd> The given codes should be <i>brltty</i> commands (NULL or &#8221; was given to <code>brlapi_enterTtyMode()</code>)</dd></dl>
 <h3>int <code>BRLAPI_STDCALL</code> brlapi_readKey (intwait, <code>brlapi_keyCode_t</code> *code)</h3>
 <p> Read a key from the braille keyboard </p>
 <p> This function returns one key press&#8217;s code. </p>
@@ -156,13 +144,11 @@ description: "Reading key presses –"
 <p> By default, all the keypresses will be passed to the client, none will go through brltty, so the application will have to handle console switching itself for instance. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>wait</i> tells whether the call should block until a key is pressed (1) or should only probe key presses (0);<br/>
+<dd> <i>wait</i> tells whether the call should block until a key is pressed (1) or should only probe key presses (0);<br/>
  <i>code</i> holds the key code if a key press is indeed read.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> -1 on error or signal interrupt and *code is then undefined, 0 if block was 0 and no key was pressed so far, or 1 and *code holds the key code.</dd></dl>
+<dd> -1 on error or signal interrupt and *code is then undefined, 0 if block was 0 and no key was pressed so far, or 1 and *code holds the key code.</dd></dl>
 <p> Programming hints: </p>
 <p> If your application is only driven by braille command keypresses, you can just call brlapi_readKey(1, &amp;code) so that it keeps blocking, waiting for keypresses. </p>
 <p> Else, you&#8217;ll probably want to use the file descriptor returned by <code>brlapi_openConnection()</code> in your &#8216;big polling loop&#8217;. For instance: </p>
@@ -180,7 +166,6 @@ description: "Reading key presses –"
 <p> The while loop is needed for processing <i>all</i> pending key presses, else some of them may be left in libbrlapi&#8217;s internal key buffer and you wouldn&#8217;t get them immediately. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> If the read is interrupted by a signal, <code>brlapi_readKey()</code> will return -1, brlapi_errno will be BRLAPI_ERROR_LIBCERR and errno will be EINTR.</dd></dl>
+<dd> If the read is interrupted by a signal, <code>brlapi_readKey()</code> will return -1, brlapi_errno will be BRLAPI_ERROR_LIBCERR and errno will be EINTR.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for BrlAPI from the source code. </p>

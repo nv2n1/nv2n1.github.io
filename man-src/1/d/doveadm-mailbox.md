@@ -18,14 +18,14 @@ description: "doveadm-mailbox – Commands related to handling mailboxes"
 <dl>
 <dt><code>-D</code></dt>
 <dd> Enables verbosity and debug messages.</dd>
-<dt><code>-f&nbsp;<wbr></code><i>formatter</i></dt>
+<dt><code>-f&nbsp;</code><i>formatter</i></dt>
 <dd> Specifies the <i>formatter</i> for formatting the output. Supported formatters are:</dd>
 <dl>
 <dl>
 <dt><code>flow</code></dt>
 <dd> prints each line with <i>key</i><code>=</code><i>value</i> pairs.</dd>
 <dt><code>pager</code></dt>
-<dd> prints each <i>key</i>:&nbsp;<wbr><i>value</i> pair on its own line and separates records with form feed character (<code>^L</code>).</dd>
+<dd> prints each <i>key</i>:&nbsp;<i>value</i> pair on its own line and separates records with form feed character (<code>^L</code>).</dd>
 <dt><code>tab</code></dt>
 <dd> prints a table header followed by tab separated value lines.</dd>
 <dt><code>table</code></dt>
@@ -38,27 +38,27 @@ description: "doveadm-mailbox – Commands related to handling mailboxes"
 <dt><code>-A</code></dt>
 <dd> If the <code>-A</code> option is present, the <i>command</i> will be performed for all users. Using this option in combination with system users from <code>userdb { driver = passwd }</code> is not recommended, because it contains also users with a lower UID than the one configured with the <i>first_valid_uid</i> setting. </dd>
 <p> When the SQL userdb module is used make sure that the <i>iterate_query</i> setting in <i>/etc/dovecot/dovecot-sql.conf.ext</i> matches your database layout. When using the LDAP userdb module, make sure that the <i>iterate_attrs</i> and <i>iterate_filter</i> settings in <i>/etc/dovecot/dovecot-ldap.conf.ext</i> match your LDAP schema. Otherwise <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will be unable to iterate over all users.</p>
-<dt><code>-S&nbsp;<wbr></code><i>socket_path</i></dt>
+<dt><code>-S&nbsp;</code><i>socket_path</i></dt>
 <dd> The option&#8217;s argument is either an absolute path to a local UNIX domain socket, or a hostname and port (<i>hostname</i>:<i>port</i>), in order to connect a remote host via a TCP socket. </dd>
 <p> This allows an administrator to execute <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) mail commands through the given socket.</p>
-<dt><code>-u&nbsp;<wbr></code><i>user/mask</i></dt>
+<dt><code>-u&nbsp;</code><i>user/mask</i></dt>
 <dd> Run the <i>command</i> only for the given <i>user</i>. It&#8217;s also possible to use &#8216;<code>*</code>&#8216; and &#8216;<code>?</code>&#8216; wildcards (e.g. -u *@example.org).<br/>
- When neither the <code>-A</code> option nor <code>-u&nbsp;<wbr></code><i>user</i> was specified, the <i>command</i> will be executed with the environment of the currently logged in user.</dd></dl>
+ When neither the <code>-A</code> option nor <code>-u&nbsp;</code><i>user</i> was specified, the <i>command</i> will be executed with the environment of the currently logged in user.</dd></dl>
 <h2>ARGUMENTS</h2>
 <dl>
 <dt><i>mailbox</i></dt>
 <dd> Is the name of a <i>mailbox</i>, as visible to IMAP clients, except in UTF-8 format. The hierarchy separator between a parent and child mailbox is commonly &#8216;<code>/</code>&#8216; or &#8216;<code>.</code>&#8216;, but this depends on your selected mailbox storage format and namespace configuration. The mailbox names may also require a namespace prefix.</dd></dl>
 <h2>COMMANDS</h2>
 <h3>mailbox create</h3>
-<p> <code>doveadm mailbox create</code> [<code>-A</code>|<code>-u</code> <i>user</i>] [<code>-S</code> <i>socket_path</i>] [<code>-g</code> <i>guid</i>] [<code>-s</code>] <i>mailbox&nbsp;<wbr></i>&#8230; </p>
+<p> <code>doveadm mailbox create</code> [<code>-A</code>|<code>-u</code> <i>user</i>] [<code>-S</code> <i>socket_path</i>] [<code>-g</code> <i>guid</i>] [<code>-s</code>] <i>mailbox&nbsp;</i>&#8230; </p>
 <p> This command is used to create one or more mailboxes. The mailbox format of the created mailboxes depends on the <i>mail_location</i> setting, or the user&#8217;s <i>mail</i> field, returned by the userdb. </p>
 <dl>
-<dt><code>-g</code><i>&nbsp;<wbr>guid</i></dt>
+<dt><code>-g</code><i>&nbsp;guid</i></dt>
 <dd> Create the mailbox with the specified GUID.</dd>
 <dt><code>-s</code></dt>
 <dd> When this option was given, the created mailboxes will be also added to the user&#8217;s subscriptions.</dd></dl>
 <h3>mailbox delete</h3>
-<p> <code>doveadm mailbox delete</code> [<code>-A</code>|<code>-u</code> <i>user</i>] [<code>-S</code> <i>socket_path</i>] [<code>-s</code>] <i>mailbox&nbsp;<wbr></i>&#8230; </p>
+<p> <code>doveadm mailbox delete</code> [<code>-A</code>|<code>-u</code> <i>user</i>] [<code>-S</code> <i>socket_path</i>] [<code>-s</code>] <i>mailbox&nbsp;</i>&#8230; </p>
 <p> This command deletes a mailbox and expunges all the messages it contains. If the mailbox has any children, they won&#8217;t be deleted.<br/>
  When the <code>-s</code> option is present, the deleted mailboxes will be also unsubscribed.</p>
 <h3>mailbox list</h3>
@@ -71,7 +71,7 @@ description: "doveadm-mailbox – Commands related to handling mailboxes"
 <dt><code>-8</code></dt>
 <dd> Lists the mailboxes with UTF-8 encoding.</dd></dl>
 <h3>mailbox mutf7</h3>
-<p> <code>doveadm mailbox mutf7</code> [<code>-7</code>|<code>-8</code>] <i>name&nbsp;<wbr></i>&#8230; </p>
+<p> <code>doveadm mailbox mutf7</code> [<code>-7</code>|<code>-8</code>] <i>name&nbsp;</i>&#8230; </p>
 <p> The <code>mailbox mutf7</code> command may be used to convert the international mailbox <i>name</i> into a modified version of the UTF-7 encoding and vice versa. See RFC 3501, section 5.1.3 (Mailbox International Naming Convention). </p>
 <dl>
 <dt><code>-7</code></dt>
@@ -85,7 +85,7 @@ description: "doveadm-mailbox – Commands related to handling mailboxes"
 <p> The <code>mailbox rename</code> command is used to rename the mailbox <i>old_name</i> to <i>new_name</i>.<br/>
  When the <code>-s</code> option is given, <i>old_name</i> will be unsubscribed and <i>new_name</i> will be subscribed.</p>
 <h3>mailbox status</h3>
-<p> <code>doveadm</code> [<code>-f</code> <i>formatter</i>] <code>mailbox status</code> [<code>-A</code>|<code>-u</code> <i>user</i>] [<code>-S</code> <i>socket_path</i>] [<code>-t</code>] <i>fields mailbox&nbsp;<wbr></i>&#8230; </p>
+<p> <code>doveadm</code> [<code>-f</code> <i>formatter</i>] <code>mailbox status</code> [<code>-A</code>|<code>-u</code> <i>user</i>] [<code>-S</code> <i>socket_path</i>] [<code>-t</code>] <i>fields mailbox&nbsp;</i>&#8230; </p>
 <p> Show the <code>status</code> of one or more mailboxes. The <i>mailbox</i> name may also contain wildcards.<br/>
  This command uses by default the output <i>formatter</i> <code>flow</code>.</p>
 <dl>
@@ -116,10 +116,10 @@ description: "doveadm-mailbox – Commands related to handling mailboxes"
 </dl>
 </dl>
 <h3>mailbox subscribe</h3>
-<p> <code>doveadm mailbox subscribe</code> [<code>-A</code>|<code>-u</code> <i>user</i>] [<code>-S</code> <i>socket_path</i>] <i>mailbox&nbsp;<wbr></i>&#8230; </p>
+<p> <code>doveadm mailbox subscribe</code> [<code>-A</code>|<code>-u</code> <i>user</i>] [<code>-S</code> <i>socket_path</i>] <i>mailbox&nbsp;</i>&#8230; </p>
 <p> This command is used to subscribe one or more mailboxes.</p>
 <h3>mailbox unsubscribe</h3>
-<p> <code>doveadm mailbox unsubscribe</code> [<code>-A</code>|<code>-u</code> <i>user</i>] [<code>-S</code> <i>socket_path</i>] <i>mailbox&nbsp;<wbr></i>&#8230; </p>
+<p> <code>doveadm mailbox unsubscribe</code> [<code>-A</code>|<code>-u</code> <i>user</i>] [<code>-S</code> <i>socket_path</i>] <i>mailbox&nbsp;</i>&#8230; </p>
 <p> This command is used to unsubscribe one or more mailboxes.</p>
 <h2>EXAMPLE</h2>
 <p> List subscribed mailboxes, beginning with &#8216;dovecot&#8217;, of user bob. </p>

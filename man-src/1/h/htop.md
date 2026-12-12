@@ -18,29 +18,29 @@ description: "htop – interactive process viewer"
 <h2>COMMAND-LINE OPTIONS</h2>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-d &#8211;delay=DELAY</code></dt>
+<dt><code>-d --delay=DELAY</code></dt>
 <dd> Delay between updates, in tenths of seconds. If the delay value is less than 1 it is increased to 1, i.e. 1/10 second. If the delay value is greater than 100, it is decreased to 100, i.e. 10 seconds.</dd>
-<dt><code>-C &#8211;no-color &#8211;no-colour</code></dt>
+<dt><code>-C --no-color --no-colour</code></dt>
 <dd> Start <code>htop</code> in monochrome mode</dd>
-<dt><code>-F &#8211;filter=FILTER</dt>
+<dt><code>-F --filter=FILTER</dt>
 <dd> Filter processes by command</dd>
-<dt>-h &#8211;help</dt>
+<dt>-h --help</dt>
 <dd> Display a help message and exit</dd>
-<dt>-p &#8211;pid=PID,PID&#8230;</code></dt>
+<dt>-p --pid=PID,PID&#8230;</code></dt>
 <dd> Show only the given PIDs</dd>
-<dt><code>-s &#8211;sort-key COLUMN</code></dt>
+<dt><code>-s --sort-key COLUMN</code></dt>
 <dd> Sort by this column (use &#8211;sort-key help for a column list). This will force a list view unless you specify -t at the same time.</dd>
-<dt><code>-u &#8211;user=USERNAME</code></dt>
+<dt><code>-u --user=USERNAME</code></dt>
 <dd> Show only the processes of a given user</dd>
-<dt><code>-U &#8211;no-unicode</code></dt>
+<dt><code>-U --no-unicode</code></dt>
 <dd> Do not use unicode but ASCII characters for graph meters</dd>
-<dt><code>-M &#8211;no-mouse</code></dt>
+<dt><code>-M --no-mouse</code></dt>
 <dd> Disable support of mouse control</dd>
-<dt><code>-V &#8211;version</dt>
+<dt><code>-V --version</dt>
 <dd> Output version information and exit</dd>
-<dt>-t &#8211;tree</dt>
+<dt>-t --tree</dt>
 <dd> Show processes in tree view. This can be used to force a tree view when requesting a sort order with -s.</dd>
-<dt>-H &#8211;highlight-changes=DELAY</code></dt>
+<dt>-H --highlight-changes=DELAY</code></dt>
 <dd> Highlight new and old processes</dd></dl>
 <h2>INTERACTIVE COMMANDS</h2>
 <p> The following commands are supported while in <code>htop</code>:</p>
@@ -100,7 +100,7 @@ description: "htop – interactive process viewer"
 <dd> Quit</dd>
 <dt><code>I</code></dt>
 <dd> Invert the sort order: if sort order is increasing, switch to decreasing, and vice-versa.</dd>
-<dt><code>+, &#8211;</code></dt>
+<dt><code>+, --</code></dt>
 <dd> When in tree view mode, expand or collapse subtree. When a subtree is collapsed a &quot;+&quot; sign shows to the left of the process name.</dd>
 <dt><code>a (on multiprocessor machines)</code></dt>
 <dd> Set CPU affinity: mark which CPUs a process is allowed to use.</dd>
@@ -143,12 +143,12 @@ description: "htop – interactive process viewer"
 <dd> The process ID.</dd>
 <dt><code>STATE (S)</code></dt>
 <dd> The state of the process:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>S</code>&nbsp;for sleeping&nbsp;(idle)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>R</code>&nbsp;for running<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>D</code>&nbsp;for disk sleep&nbsp;(uninterruptible)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>Z</code>&nbsp;for zombie&nbsp;(waiting for parent to read its exit status)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>T</code>&nbsp;for traced or suspended&nbsp;(e.g by SIGTSTP)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>W</code>&nbsp;for paging</dd>
+&nbsp;&nbsp;&nbsp;<code>S</code>&nbsp;for sleeping&nbsp;(idle)<br/>
+&nbsp;&nbsp;&nbsp;<code>R</code>&nbsp;for running<br/>
+&nbsp;&nbsp;&nbsp;<code>D</code>&nbsp;for disk sleep&nbsp;(uninterruptible)<br/>
+&nbsp;&nbsp;&nbsp;<code>Z</code>&nbsp;for zombie&nbsp;(waiting for parent to read its exit status)<br/>
+&nbsp;&nbsp;&nbsp;<code>T</code>&nbsp;for traced or suspended&nbsp;(e.g by SIGTSTP)<br/>
+&nbsp;&nbsp;&nbsp;<code>W</code>&nbsp;for paging</dd>
 <dt><code>PPID</code></dt>
 <dd> The parent process ID.</dd>
 <dt><code>PGRP</code></dt>
@@ -251,9 +251,9 @@ description: "htop – interactive process viewer"
 <dd> Incremental sum of voluntary and nonvoluntary context switches.</dd>
 <dt><code>IO_PRIORITY (IO)</code></dt>
 <dd> The I/O scheduling class followed by the priority if the class supports it:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>R</code>&nbsp;for Realtime<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>B</code>&nbsp;for Best-effort<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>id</code>&nbsp;for Idle</dd>
+&nbsp;&nbsp;&nbsp;<code>R</code>&nbsp;for Realtime<br/>
+&nbsp;&nbsp;&nbsp;<code>B</code>&nbsp;for Best-effort<br/>
+&nbsp;&nbsp;&nbsp;<code>id</code>&nbsp;for Idle</dd>
 <dt><code>PERCENT_CPU_DELAY (CPUD%)</code></dt>
 <dd> The percentage of time spent waiting for a CPU (while runnable). Requires CAP_NET_ADMIN.</dd>
 <dt><code>PERCENT_IO_DELAY (IOD%)</code></dt>

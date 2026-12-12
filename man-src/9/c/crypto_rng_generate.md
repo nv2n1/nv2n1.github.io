@@ -13,8 +13,7 @@ description: "crypto_rng_generate – get random number"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>cipher handle</dd></dl>
+<dd>cipher handle</dd></dl>
 <p> <i>src</i></p>
 <dl>
 <dd>Input buffer holding additional data, may be NULL</dd></dl>

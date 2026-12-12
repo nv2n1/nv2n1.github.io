@@ -11,23 +11,21 @@ description: "pkexec – Execute a command as another user"
 <p> pkexec &#8211; Execute a command as another user </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>pkexec</code> [<code>&#8211;version</code>] [<code>&#8211;disable-internal-agent</code>] [<code>&#8211;help</code>]</dt>
-<dt> <code>pkexec</code> [<code>&#8211;user</code>&nbsp;<i>username</i>] <i>PROGRAM</i> [<i>ARGUMENTS</i>&#8230;]</dt></dl>
+<dt> <code>pkexec</code> [<code>--version</code>] [<code>--disable-internal-agent</code>] [<code>--help</code>]</dt>
+<dt> <code>pkexec</code> [<code>--user</code>&nbsp;<i>username</i>] <i>PROGRAM</i> [<i>ARGUMENTS</i>&#8230;]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>pkexec</code></p>
 <dd>allows an authorized user to execute <i>PROGRAM</i> as another user. If <i>username</i> is not specified, then the program will be executed as the administrative super user, <i>root</i>.</dd>
 <h2>RETURN VALUE</h2>
 <p> Upon successful completion, the return value is the return value of <i>PROGRAM</i>. If the calling process is not authorized or an authorization could not be obtained through authentication or an error occured, <code>pkexec</code> exits with a return value of 127. If the authorization could not be obtained because the user dismissed the authentication dialog, <code>pkexec</code> exits with a return value of 126.</p>
 <h2>AUTHENTICATION AGENT</h2>
-<p> <code>pkexec</code>, like any other PolicyKit application, will use the authentication agent registered for the calling process. However, if no authentication agent is available, then <code>pkexec</code> will register its own textual authentication agent. This behavior can be turned off by passing the <code>&#8211;disable-internal-agent</code> option.</p>
+<p> <code>pkexec</code>, like any other PolicyKit application, will use the authentication agent registered for the calling process. However, if no authentication agent is available, then <code>pkexec</code> will register its own textual authentication agent. This behavior can be turned off by passing the <code>--disable-internal-agent</code> option.</p>
 <h2>SECURITY NOTES</h2>
 <p> Executing a program as another user is a privileged operation. By default the required authorization (See the section called &#8220;REQUIRED AUTHORIZATIONS&#8221;) requires administrator authentication. In addition, the authentication dialog presented to the user will display the full path to the program to be executed so the user is aware of what will happen: </p>
 <dl>
-<dt>
-</dt><dd> [IMAGE][1] </dd>
+<dd> [IMAGE][1] </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 +----------------------------------------------------------+
 |                     Authenticate                     [X] |
@@ -60,8 +58,7 @@ description: "pkexec – Execute a command as another user"
 <h2>EXAMPLE</h2>
 <p> To specify what kind of authorization is needed to execute the program /usr/bin/pk-example-frobnicate as another user, simply write an action definition file like this </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;!DOCTYPE policyconfig PUBLIC
@@ -88,11 +85,9 @@ description: "pkexec – Execute a command as another user"
 </dd></dl>
 <p> and drop it in the /usr/share/polkit-1/actions directory under a suitable name (e.g. matching the namespace of the action). Note that in addition to specifying the program, the authentication message, description, icon and defaults can be specified. Note that occurences of the strings $(user), $(program) and $(command_line) in the message will be replaced with respectively the user (of the form &quot;Real Name (username)&quot; or just &quot;username&quot; if there is no real name for the username), the binary to execute (a fully-qualified path, e.g. &quot;/usr/bin/pk-example-frobnicate&quot;) and the command-line, e.g. &quot;pk-example-frobnicate foo bar&quot;. For example, for the action defined above, the following authentication dialog will be shown: </p>
 <dl>
-<dt>
-</dt><dd> [IMAGE][2] </dd>
+<dd> [IMAGE][2] </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 +&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;-+<br/>
 |                     Authenticate                     [X] |<br/>
 +&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;-+<br/>
@@ -118,11 +113,9 @@ description: "pkexec – Execute a command as another user"
 </dl>
 <p> If the user is using the da_DK locale, the dialog looks like this: </p>
 <dl>
-<dt>
-</dt><dd> [IMAGE][3] </dd>
+<dd> [IMAGE][3] </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 +----------------------------------------------------------+
 |                     Autorisering                     [X] |

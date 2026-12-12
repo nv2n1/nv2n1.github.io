@@ -15,17 +15,17 @@ description: "mate-screensaver – The MATE Desktop Screensaver and Locker"
 <p> MATE Screensaver is the default screen saver and locker for the MATE Desktop. It is designed with simplicity and security in mind. <code>mate-screensaver</code> integrates well with the MATE desktop, and it supports User Switching and the ability to lock down configuration settings.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;display=DISPLAY</code></dt>
+<dt><code>--display=DISPLAY</code></dt>
 <dd> X display to use.</dd>
-<dt><code>&#8211;no-daemon</code></dt>
+<dt><code>--no-daemon</code></dt>
 <dd> Don&#8217;t start as a daemon</dd>
-<dt><code> &#8211;debug</code></dt>
+<dt><code> --debug</code></dt>
 <dd> Enable debugging messages for <code>mate-screensaver</code></dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Output version information and exit.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print standard command line options.</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Print all command line options.</dd></dl>
 <p> This program also accepts the standard GTK options.</p>
 <h2>BUGS</h2>

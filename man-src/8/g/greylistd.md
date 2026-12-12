@@ -12,14 +12,14 @@ description: "greylistd – simple greylisting system for mail transport agents"
 <p><code>greylistd</code></p>
 <h2>Description</h2>
 <h3>Greylisting</h3>
-<p>This daemon provides a simple greylisting implementation for use with Exim and other mail transport agents (MTAs). For a more elaborate introduction to greylisting, please refer to Evan Harris&#8217; whitepaper at: <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><a rel="nofollow" href="http://projects.puremagic.com/greylisting/">http://projects.puremagic.com/greylisting/</a></p>
+<p>This daemon provides a simple greylisting implementation for use with Exim and other mail transport agents (MTAs). For a more elaborate introduction to greylisting, please refer to Evan Harris&#8217; whitepaper at: <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a rel="nofollow" href="http://projects.puremagic.com/greylisting/">http://projects.puremagic.com/greylisting/</a></p>
 <p> Greylisting is a simple but highly effective means to weed out messages that are being delivered via spamware/ratware tools. The idea is to establish whether a prior relationship exists between the sender and the receiver of a message. Most of the time it does, and the delivery proceeds normally. </p>
 <p> On the other hand, if no prior relationship exists, the delivery is temporarily rejected, using a 451 SMTP response. Legitimate MTAs will treat this response accordingly, and retry the delivery in a while. In contrast, ratware will usually fail to retry the delivery in a normal fashion. </p>
 <p> As a result, greylisting is currently more than 90% effective in blocking incoming junk mail, while nearly all legitimate mail goes through. </p>
 <p> Three pieces of information (herafter called a <i>triplet</i>) from the delivery attempt are cached for future reference: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&#8211; The address of the host attempting the delivery<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; The envelope sender address&nbsp;<wbr>(MAIL FROM:)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; The envelope recipient address&nbsp;<wbr>(RCPT TO:) </p>
+<p>&nbsp;&nbsp;&#8211; The address of the host attempting the delivery<br/>
+&nbsp;&nbsp;&#8211; The envelope sender address&nbsp;(MAIL FROM:)<br/>
+&nbsp;&nbsp;&#8211; The envelope recipient address&nbsp;(RCPT TO:) </p>
 <p> If a delivery attempt was temporarily rejected, then after an initial timeout (60 minutes by default), but before a retry expiration time (8 hours by default), new delivery attempts with the same <i>triplet</i> are accepted, and the <i>triplet</i> is added to a whitelist. This allows for delivery retries, presumably from legitimate MTAs, and ensures that future mail from the same contact is not subject to greylisting. </p>
 <p> If a whitelisted <i>triplet</i> has not been seen for an extended duration (by default 60 days), it is expired. This prevents unlimited growth of the list. </p>
 <p> The downside to greylisting is that legitimate mail from people who have never sent you mail in the past (or, at least, within the last 60 days) are subject to a one-hour delay. </p>
@@ -37,7 +37,7 @@ description: "greylistd – simple greylisting system for mail transport agents"
 <dt> &#8211;</dt>
 <dd>Can defer the incoming delivery, based on the response.</dd></dl>
 <p> Some MTAs either have limited or no support for such external filters in the SMTP transaction (e.g. Sendmail), or define a very custom interface for such filters (e.g. Postifx &quot;Policy Servers&quot;). That said, solutions exist for these other MTAs as well. For Postfix, check into &quot;postgrey&quot;, and for Sendmail there is &quot;relaydelay&quot;. For other MTAs, check the links on Evan Harris&#8217; greylisting project page:<br/>
-&nbsp;<wbr><a rel="nofollow" href="http://projects.puremagic.com/greylisting/links.html">http://projects.puremagic.com/greylisting/links.html</a> </p>
+&nbsp;<a rel="nofollow" href="http://projects.puremagic.com/greylisting/links.html">http://projects.puremagic.com/greylisting/links.html</a> </p>
 <h2>Files</h2>
 <h3>/etc/greylistd/config</h3>
 <p>Configuration settings. Currently, this file consists of three sections:</p>
@@ -51,7 +51,7 @@ description: "greylistd – simple greylisting system for mail transport agents"
 <h3>/var/lib/greylistd/states</h3>
 <p>(default path, can be modified in the configuration file) </p>
 <p> Runtime data. Theare are four sections: <code>[white]</code>, <code>[grey]</code>, <code>[black]</code> and <code>[statistics]</code>. The first three sections consist of lines of the form: </p>
-<p>&nbsp;<wbr><i>hash</i>&nbsp;<wbr>=&nbsp;<wbr><i>lastseen firstseen count</i> </p>
+<p>&nbsp;<i>hash</i>&nbsp;=&nbsp;<i>lastseen firstseen count</i> </p>
 <p> where:</p>
 <dl>
 <dt> &#8211;</dt>
@@ -67,7 +67,7 @@ description: "greylistd – simple greylisting system for mail transport agents"
 <p>(default path, can be modified in the configuration file) </p>
 <p> Unhashed data &#8211; i.e. the original triplets passed to greylistd. Internally, <code><a href="/docs/linux/man/8-greylistd/">greylistd</a></code>(8) hashes the provided data into a single 32-bit value for efficiency. Prior to version 0.6, the original data was not retained; as of version 0.6, data is optionally saved into this file. </p>
 <p> Data items are saved in the form:<br/>
-&nbsp;<wbr><i>hash</i>&nbsp;<wbr>=&nbsp;<wbr><i>data</i>&nbsp;<wbr>&#8230;</p>
+&nbsp;<i>hash</i>&nbsp;=&nbsp;<i>data</i>&nbsp;&#8230;</p>
 <h3>/var/run/greylistd/socket</h3>
 <p>(default path, can be modified in the configuration file) </p>
 <p> The UNIX domain socket providing the main interface to &quot;greylistd&quot;. The MTA can either connect to this socket directly, or use the supplied &quot;greylist&quot; utility to do so.</p>
@@ -81,7 +81,7 @@ description: "greylistd – simple greylisting system for mail transport agents"
 <p> This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. </p>
 <p> This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. </p>
 <p> On a Debian GNU/Linux system, the full text of the GPL is available in /usr/share/common-licenses/GPL. It is also available at: </p>
-<p>&nbsp;<wbr><a rel="nofollow" href="http://www.gnu.org/licenses/gpl.html">http://www.gnu.org/licenses/gpl.html</a></p>
+<p>&nbsp;<a rel="nofollow" href="http://www.gnu.org/licenses/gpl.html">http://www.gnu.org/licenses/gpl.html</a></p>
 <h2>See Also</h2>
 <dl>
 <dt><a rel="nofollow" href="http://projects.puremagic.com/greylisting/">http://projects.puremagic.com/greylisting/</a></dt>

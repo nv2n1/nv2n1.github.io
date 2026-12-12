@@ -16,23 +16,23 @@ description: "raptor-config – script to get information about the installed ve
 <h2>OPTIONS</h2>
 <p> <i>raptor-config</i> accepts the following options:</p>
 <dl>
-<dt><code>&#8211;cflags</code></dt>
+<dt><code>--cflags</code></dt>
 <dd> Print the compiler flags that are necessary to compile a raptor program.</dd>
-<dt><code>&#8211;options</code></dt>
+<dt><code>--options</code></dt>
 <dd> Print raptor compiled options such as parsers and serializers available, the XML parser used (if any) and the WWW retrieval library used (if any).</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print a help message summarising usage.</dd>
-<dt><code>&#8211;libs</code></dt>
+<dt><code>--libs</code></dt>
 <dd> Print the linker flags that are necessary to link a raptor program. This excludes linker arguments used to build the raptor shared library.</dd>
-<dt><code>&#8211;libtool-libs</code></dt>
+<dt><code>--libtool-libs</code></dt>
 <dd> Print the path to the libtool file for raptor.</dd>
-<dt><code>&#8211;private-libs</code></dt>
+<dt><code>--private-libs</code></dt>
 <dd> Print the linker flags that are necessary to build the raptor shared library. This option is not usually needed because the raptor shared library has already been dynamically linked against these flags.</dd>
-<dt><code>&#8211;prefix=PREFIX</code></dt>
+<dt><code>--prefix=PREFIX</code></dt>
 <dd> If specified, use PREFIX instead of the installation prefix that raptor was built with when computing the output for the &#8211;cflags and &#8211;libs options. This option must be specified before any &#8211;libs or &#8211;cflags options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the currently installed version of raptor on the standard output.</dd>
-<dt><code>&#8211;version-decimal</code></dt>
+<dt><code>--version-decimal</code></dt>
 <dd> Print the currently installed version of raptor as a decimal integer.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-libraptor/">libraptor</a>(3)</code></p>

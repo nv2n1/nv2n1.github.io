@@ -4,6 +4,7 @@ name: "disk_clear_events"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-disk_clear_events/"
+description: "disk_clear_events - synchronously check, clear and return pending events"
 ---
 
 disk_clear_events - synchronously check, clear and return pending events
@@ -15,7 +16,7 @@ disk_clear_events - synchronously check, clear and return pending events
 <h2>Arguments</h2>
 
 <i>disk</i>
-<dl><dd></dd><dd>disk to fetch and clear events from</dd></dl>
+<dl><dd>disk to fetch and clear events from</dd></dl>
  
 
  <i>mask</i>

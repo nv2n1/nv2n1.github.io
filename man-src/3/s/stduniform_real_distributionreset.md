@@ -4,6 +4,7 @@ name: "stduniform_real_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stduniform_real_distributionreset/"
+description: "std::uniform_real_distribution<RealType>::reset - std::uniform_real_distribution<RealType>::reset"
 ---
 
 std::uniform_real_distribution&lt;RealType&gt;::reset - std::uniform_real_distribution&lt;RealType&gt;::reset

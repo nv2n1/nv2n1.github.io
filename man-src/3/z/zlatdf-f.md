@@ -26,7 +26,7 @@ description: "zlatdf.f –"
  The factorization of Z returned by ZGETC2 has the form
  Z = P * L * U * Q, where P and Q are permutation matrices. L is lower
  triangular with unit diagonal elements and U is upper triangular.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>IJOB</i> </dd>
@@ -78,7 +78,7 @@ description: "zlatdf.f –"
 <pre> JPIV is INTEGER array, dimension (N).
  The pivot indices; for 1 &lt;= j &lt;= N, column j of the
  matrix has been interchanged with column JPIV(j).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -97,10 +97,10 @@ description: "zlatdf.f –"
 <p> <code>References: </code></p>
 <dl>
 <dd>[1] Bo Kagstrom and Lars Westin, Generalized Schur Methods with Condition Estimators for Solving the Generalized Sylvester Equation, IEEE Transactions on Automatic Control, Vol. 34, No. 7, July 1989, pp 745-751. </dd>
-<p>&nbsp;<wbr>[2]&nbsp;<wbr>Peter Poromaa, On Efficient and Robust Estimators for the Separation between two Regular Matrix Pairs with Applications in Condition Estimation. Report UMINF-95.05, Department of Computing Science, Umea University, S-901 87 Umea, Sweden,</p>
+<p>&nbsp;[2]&nbsp;Peter Poromaa, On Efficient and Robust Estimators for the Separation between two Regular Matrix Pairs with Applications in Condition Estimation. Report UMINF-95.05, Department of Computing Science, Umea University, S-901 87 Umea, Sweden,</p>
 <dl>
 <dt>1995.</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> Definition at line 169 of file zlatdf.f.</p>
 <h2>Author</h2>

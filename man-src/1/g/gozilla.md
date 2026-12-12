@@ -29,17 +29,17 @@ description: "gozilla – force mozilla to display specified source file."
 <dd> browser to use. By default, it is assumed <code>mozilla</code>.</dd>
 <dt><code>-d</code> <i>name</i></dt>
 <dd> print function.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show help.</dd>
 <dt><code>-p</code></dt>
 <dd> just print generated target URL.</dd>
 <dt><i>file</i></dt>
 <dd> path of source file or alias name.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Quiet mode.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Verbose mode.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version number.</dd></dl>
 <h2>FILES</h2>
 <dl>

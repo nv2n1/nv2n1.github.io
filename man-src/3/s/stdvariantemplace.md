@@ -4,6 +4,7 @@ name: "stdvariantemplace"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdvariantemplace/"
+description: "std::variant<Types...>::emplace - std::variant<Types...>::emplace"
 ---
 
 std::variant&lt;Types...&gt;::emplace - std::variant&lt;Types...&gt;::emplace
@@ -61,9 +62,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;abc 
-&nbsp;<wbr>&nbsp;def 
-&nbsp;<wbr>&nbsp;ghi
+&nbsp;&nbsp;abc 
+&nbsp;&nbsp;def 
+&nbsp;&nbsp;ghi
 
 <h2>See also</h2>
 

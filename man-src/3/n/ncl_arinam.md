@@ -4,6 +4,7 @@ name: "ncl_arinam"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_arinam/"
+description: "ARINAM - Initializes an area map."
 ---
 
 ARINAM - Initializes an area map. 

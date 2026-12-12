@@ -25,10 +25,10 @@ description: "QwtCompassWindArrow –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>QPalette::Light </dd>
-<p>&nbsp;<wbr>Used for Style1, or the light half of Style2</p>
+<p>&nbsp;Used for Style1, or the light half of Style2</p>
 <dt>&bull;</dt>
 <dd>QPalette::Dark </dd>
-<p>&nbsp;<wbr>Used for the dark half of Style2</dl>
+<p>&nbsp;Used for the dark half of Style2</dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>QwtDial</code>, <code>QwtCompass</code></dd></dl>

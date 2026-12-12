@@ -11,32 +11,32 @@ description: "_______TaskjugglerUI ____ – a KDE graphical front-end for taskju
 <h2>Synopsis</h2>
 <dl>
 <dt> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>TaskjugglerUI<br/>
-</code>&nbsp;<wbr>[<code>&nbsp;<wbr></code><i>&nbsp;<wbr>Qt-options&nbsp;<wbr></i><code>&nbsp;<wbr></code>]&nbsp;<wbr>[<code>&nbsp;<wbr></code><i>&nbsp;<wbr></i><i>&nbsp;<wbr>KDE-options&nbsp;<wbr></i><i>&nbsp;<wbr></i><code>&nbsp;<wbr></code>]&nbsp;<wbr>[<code>&nbsp;<wbr></code><i>&nbsp;<wbr></i><i>&nbsp;<wbr>URL&nbsp;<wbr></i><i>&nbsp;<wbr></i><code>&nbsp;<wbr></code>]</dt></dl>
+&nbsp;&nbsp;&nbsp;TaskjugglerUI<br/>
+</code>&nbsp;[<code>&nbsp;</code><i>&nbsp;Qt-options&nbsp;</i><code>&nbsp;</code>]&nbsp;[<code>&nbsp;</code><i>&nbsp;</i><i>&nbsp;KDE-options&nbsp;</i><i>&nbsp;</i><code>&nbsp;</code>]&nbsp;[<code>&nbsp;</code><i>&nbsp;</i><i>&nbsp;URL&nbsp;</i><i>&nbsp;</i><code>&nbsp;</code>]</dt></dl>
 <h2>Description</h2>
 <p><code> TaskjugglerUI </code></p>
 <dd>is a graphical user interface for taskjuggler. </dd>
 <p> It&#8217;s completely an integrated project management environment.</p>
 <h2>Options</h2>
-<p><code> &#8211;help </code></p>
+<p><code> --help </code></p>
 <dl>
 <dd>Show help about options</dd></dl>
-<p> <code> &#8211;help-qt </code></p>
+<p> <code> --help-qt </code></p>
 <dl>
 <dd>Show Qt specific options</dd></dl>
-<p> <code> &#8211;help-kde </code></p>
+<p> <code> --help-kde </code></p>
 <dl>
 <dd>Show KDE specific options</dd></dl>
-<p> <code> &#8211;help-all </code></p>
+<p> <code> --help-all </code></p>
 <dl>
 <dd>Show all options</dd></dl>
-<p> <code> &#8211;author </code></p>
+<p> <code> --author </code></p>
 <dl>
 <dd>Show author information</dd></dl>
-<p> <code> -v </code> <code> &#8211;version </code></p>
+<p> <code> -v </code> <code> --version </code></p>
 <dl>
 <dd>Show version information</dd></dl>
-<p> <code> &#8211;license </code></p>
+<p> <code> --license </code></p>
 <dl>
 <dd>Show license information</dd></dl>
 <p> <code> URL </code></p>

@@ -4,6 +4,7 @@ name: "gammu-smsd-mysql"
 section: "7"
 letter: "g"
 url: "/docs/linux/man/7-gammu-smsd-mysql/"
+description: "gammu-smsd-mysql - gammu-smsd (1) backend using MySQL database server as a message storage"
 ---
 
 gammu-smsd-mysql - <a HREF="/docs/linux/man/1-gammu-smsd/">gammu-smsd</a>(1) backend using MySQL database server as a message storage 

@@ -37,8 +37,7 @@ description: "XmTextField — The TextField class"
 <dt><code>_MOTIF_CLIPBOARD_TARGETS</code></dt>
 <dd>The widget transfers, as type <code>ATOM</code>, a list of the targets to which the widget can convert data to be placed on the clipboard immediately. These include the following targets:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>UTF8_STRING</code></dd>
 <dt> &bull;</dt>
@@ -53,8 +52,7 @@ description: "XmTextField — The TextField class"
 <dt><code>_MOTIF_LOSE_SELECTION</code></dt>
 <dd>The widget takes the following actions:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>When losing the <code>PRIMARY</code> selection, it unhighlights the selected text and calls the <code>XmNlosePrimaryCallback</code> procedures.</dd>
 <dt> &bull;</dt>
@@ -898,8 +896,7 @@ description: "XmTextField — The TextField class"
 <dt><code>XmNselectionArray</code></dt>
 <dd>Defines the actions for multiple mouse clicks. Each mouse click performed within some time of the previous mouse click will increment the index into this array and perform the defined action for that index. (This &quot;multi-click&quot; time is specified by the operating environment, and varies among different systems. In general, it is usually set to some fraction of a second.) The possible actions are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmSELECT_POSITION</code></dt>
 <dd>Resets the insert cursor position</dd>
 <dt><code>XmSELECT_WORD</code></dt>
@@ -1965,8 +1962,7 @@ description: "XmTextField — The TextField class"
  XmTextFormat <i>format</i>
 } XmTextBlockRec, *XmTextBlock;</pre>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>ptr</i></dt>
 <dd>The text to be inserted. <i>ptr</i> points to a temporary storage space that is reused after the callback is finished. Therefore, if an application needs to save the text to be inserted, it should copy the text into its own data space.</dd>
 <dt><i>length</i></dt>
@@ -2007,8 +2003,7 @@ description: "XmTextField — The TextField class"
  int <i>length</i>;
 } XmTextBlockRecWcs, *XmTextBlockWcs;</pre>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>wcsptr</i></dt>
 <dd>Points to the wide character text to be inserted</dd>
 <dt><i>length</i></dt>
@@ -2096,8 +2091,7 @@ description: "XmTextField — The TextField class"
 <dt><i>operation</i></dt>
 <dd>Indicates the type of transfer operation requested.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>When the selection is <code>PRIMARY</code> or <code>SECONDARY</code>, possible values are <code>XmMOVE</code>, <code>XmCOPY</code>, and <code>XmLINK</code>.</dd>
 <dt> &bull;</dt>
@@ -2108,8 +2102,7 @@ description: "XmTextField — The TextField class"
 <dt><i>flags</i></dt>
 <dd>Indicates whether or not the destination widget is also the source of the data to be transferred. Following are the possible values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCONVERTING_NONE</code></dt>
 <dd>The destination widget is not the source of the data to be transferred.</dd>
 <dt><code>XmCONVERTING_SAME</code></dt>

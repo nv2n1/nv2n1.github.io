@@ -146,8 +146,7 @@ void setCDKViewerVerticalChar(
 <dt><code>ypos</code></dt>
 <dd> controls the placement of the object along the vertical axis. It may be an integer or one of the pre-defined values <i>TOP</i>, <i>BOTTOM</i>, and <i>CENTER</i>.</dd>
 <dt><code>height</code> and</dt>
-<dd>
-</dd><dt><code>width</code></dt>
+<dt><code>width</code></dt>
 <dd> are the height and width of the viewer window.</dd>
 <dt><code>buttons</code></dt>
 <dd> is an array of the button labels which are to be attached to the viewer on the bottom.</dd>
@@ -160,16 +159,13 @@ void setCDKViewerVerticalChar(
 <dt><code>shadow</code></dt>
 <dd> turns the shadow on or off around this widget.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
+<dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
 <dt><code>positionCDKViewer</code></dt>
 <dd> allows the user to move the widget around the screen via the cursor/keypad keys. See <code>cdk_position (3)</code> for key bindings.</dd>
 <dt><code>setCDKViewer</code></dt>
 <dd> lets the programmer modify several elements of an existing viewer widget. The parameter <code>title</code> is the title to be displayed on the top of the viewer.</dd>
-<dt>
-</dt><dd> The parameter <code>list</code> is the information to display, while <code>listSize</code> states how many rows there are in the <code>list</code> array. If <code>listSize</code> is negative, <code>list</code> is scanned to find its length, including files which will be included via embedded links.</dd>
-<dt>
-</dt><dd> The parameter <code>buttonAttribute</code> states the attribute of the current highlighted button. The boolean parameter <code>interpret</code> tells the viewer to interpret the contents of <code>list</code> for Cdk display command. The <code>showLineInfo</code> boolean flag tells the viewer to show to show the line number and percentage in the top left corner of the viewer window. The parameters <code>box</code> and <code>shadow</code> are the same as in the function description of <code>newCDKViewer</code>.</dd>
+<dd> The parameter <code>list</code> is the information to display, while <code>listSize</code> states how many rows there are in the <code>list</code> array. If <code>listSize</code> is negative, <code>list</code> is scanned to find its length, including files which will be included via embedded links.</dd>
+<dd> The parameter <code>buttonAttribute</code> states the attribute of the current highlighted button. The boolean parameter <code>interpret</code> tells the viewer to interpret the contents of <code>list</code> for Cdk display command. The <code>showLineInfo</code> boolean flag tells the viewer to show to show the line number and percentage in the top left corner of the viewer window. The parameters <code>box</code> and <code>shadow</code> are the same as in the function description of <code>newCDKViewer</code>.</dd>
 <dt><code>setCDKViewerBackgroundAttrib</code></dt>
 <dd> sets the background attribute of the widget. The parameter <code>attribute</code> is a curses attribute, e.g., A_BOLD.</dd>
 <dt><code>setCDKViewerBackgroundColor</code></dt>

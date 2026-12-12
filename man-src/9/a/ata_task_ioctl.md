@@ -13,8 +13,7 @@ description: "ata_task_ioctl – Handler for HDIO_DRIVE_TASK ioctl"
 <h2>Arguments</h2>
 <p><i>scsidev</i></p>
 <dl>
-<dd>
-</dd><dd>Device to which we are issuing command</dd></dl>
+<dd>Device to which we are issuing command</dd></dl>
 <p> <i>arg</i></p>
 <dl>
 <dd>User provided data for issuing command</dd></dl>

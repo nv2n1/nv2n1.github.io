@@ -4,6 +4,7 @@ name: "ncl_dashline_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dashline_params/"
+description: "Dashline_params - Brief descriptions of all internal parameters of Dashline."
 ---
 
 Dashline_params - Brief descriptions of all internal parameters of Dashline. 
@@ -13,10 +14,10 @@ Dashline_params - Brief descriptions of all internal parameters of Dashline.
  There are four different versions of Dashline: normal, quick, smooth, and super. Which version is used depends on options used on the ncargf77 command line. The lines drawn by the different versions can vary considerably in appearance. 
 
  The following set of common blocks may be used to access any of the internal parameters of the Dashline utility:
-<dl COMPACT><dd>&nbsp;<wbr>COMMON&nbsp;<wbr>/SMFLAG/&nbsp;<wbr>IOFFS 
-&nbsp;<wbr>COMMON&nbsp;<wbr>/INTPR&nbsp;<wbr>/&nbsp;<wbr>IPAU,FPART,TENSN,NP,SMALL,L1,ADDLR,ADDTB,MLLINE, 
+<dl COMPACT><dd>&nbsp;COMMON&nbsp;/SMFLAG/&nbsp;IOFFS 
+&nbsp;COMMON&nbsp;/INTPR&nbsp;/&nbsp;IPAU,FPART,TENSN,NP,SMALL,L1,ADDLR,ADDTB,MLLINE, 
  + ICLOSE 
-&nbsp;<wbr>COMMON&nbsp;<wbr>/DASHD1/&nbsp;<wbr>ISL,L,ISIZE,IP(100),NWDSM1,IPFLAG(100),MNCSTR,IGP</dd></dl>
+&nbsp;COMMON&nbsp;/DASHD1/&nbsp;ISL,L,ISIZE,IP(100),NWDSM1,IPFLAG(100),MNCSTR,IGP</dd></dl>
  
 
  The following table indicates which of the internal parameters affect the behavior of the various versions of Dashline (&quot;Y&quot; indicates an effect, &quot;N&quot; indicates no effect):
@@ -48,13 +49,13 @@ Dashline_params - Brief descriptions of all internal parameters of Dashline.
 </dt><dd>An internal or external call to move the &quot;drawing pen&quot; (pen-up) to a specific position is executed only if the position is more than ICLOSE units away from the current pen position (the distance is measured as the absolute difference in X-coordinates plus the absolute difference in Y-coordinates). The unit of measurement is 32767 integer units in each of the X and Y dimensions. [Default = 6]
 </dd><dt>IGP
 </dt><dd>Flag to control whether gaps are left for labels along a curve. If no gaps are left, the labels don't look as good, but you can be sure of what the curve is doing in the regions occupied by the labels.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>9
+</dd><dl COMPACT><dl COMPACT><dt>9
 </dt><dd>A gap is left.
 </dd><dt>0
 </dt><dd>No gap is left.</dd></dl></dl><dd>[Default = 9]
 </dd><dt>IOFFS
 </dt><dd>Flag used to turn smoothing off.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>0
+</dd><dl COMPACT><dl COMPACT><dt>0
 </dt><dd>Smoothing.
 </dd><dt>1
 </dt><dd>No smoothing.</dd></dl></dl><dd>[Default = 0]

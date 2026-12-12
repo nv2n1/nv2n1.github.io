@@ -34,7 +34,7 @@ description: "sbdsdc.f –"
  The code currently calls SLASDQ if singular values only are desired.
  However, it can be slightly modified to compute singular values
  using the divide and conquer method.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -118,7 +118,7 @@ description: "sbdsdc.f –"
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.
  &gt; 0: The algorithm failed to compute a singular value.
  The update process of divide and conquer failed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

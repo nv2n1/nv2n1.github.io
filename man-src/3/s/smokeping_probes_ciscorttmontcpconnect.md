@@ -4,6 +4,7 @@ name: "smokeping_probes_ciscorttmontcpconnect"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_ciscorttmontcpconnect/"
+description: "Smokeping::probes::CiscoRTTMonTcpConnect - Probe for SmokePing"
 ---
 
 Smokeping::probes::CiscoRTTMonTcpConnect - Probe for SmokePing 

@@ -4,6 +4,7 @@ name: "usb_driver_set_configuration"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_driver_set_configuration/"
+description: "usb_driver_set_configuration - Provide a way for drivers to change device configurations"
 ---
 
 usb_driver_set_configuration - Provide a way for drivers to change device configurations
@@ -15,7 +16,7 @@ usb_driver_set_configuration - Provide a way for drivers to change device config
 <h2>Arguments</h2>
 
 <i>udev</i>
-<dl><dd></dd><dd>the device whose configuration is being updated</dd></dl>
+<dl><dd>the device whose configuration is being updated</dd></dl>
  
 
  <i>config</i>

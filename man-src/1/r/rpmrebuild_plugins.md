@@ -39,8 +39,7 @@ description: "rpmrebuild_plugins – is an engine to expand rpmrebuild functiona
 <h2>SPECFILE PIECES</h2>
 <p> Query&quot; queries for the following information:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  preamble<br/>
  conflicts<br/>
  obsoletes<br/>
@@ -68,9 +67,8 @@ description: "rpmrebuild_plugins – is an engine to expand rpmrebuild functiona
 <p> rpm building (or rebuilding) process has two inputs: specfile and package&#8217;s files under buildroot directory. So, there are two plugins type:</p>
 <dl>
 <dt>&#8211; for specfile modification (exemple : demo.plug).</dt>
-<dd>
-</dd><dt>&#8211; for files (under buildroot) modification (exemple : demofiles.plug).</dt>
-<dd></dd></dl>
+<dt>&#8211; for files (under buildroot) modification (exemple : demofiles.plug).</dt>
+</dl>
 <h2>PLUGIN&#8217;S INTERFACE</h2>
 <p> Plugins are executed AFTER rpm package is queried and BEFORE new package is rebuilded in the order specified on the command line.</p>
 <dl>
@@ -103,19 +101,13 @@ description: "rpmrebuild_plugins – is an engine to expand rpmrebuild functiona
 <p> Some plugins are given as examples :</p>
 <dl>
 <dt>demofiles.plug (change-files) : a &quot;dummy&quot; plugin to show what can be done with a file plugin</dt>
-<dd>
-</dd><dt>demo.plug (change-spec-*) : a &quot;dummy&quot; plugin to show how spec plugins work</dt>
-<dd>
-</dd><dt>uniq.plug (change-spec) : a very simple &quot;real&quot; plugin to sort and clean duplicate spec lines</dt>
-<dd>
-</dd><dt>file2pacDep.plug (change-spec-requires) : a &quot;real&quot; plugin to convert file dependencies to package dependencies</dt>
-<dd>
-</dd><dt>nodoc.plug (change-spec-files): a &quot;real&quot; plugin to remove documentation from a package</dt>
-<dd>
-</dd><dt>set_tag.plug (change-spec-preamble) : a &quot;real&quot; plugin to change a tag in spec file</dt>
-<dd>
-</dd><dt>unset_tag.plug (change-spec-preamble) : a &quot;real&quot; plugin to comment a tag in spec file</dt>
-<dd></dd></dl>
+<dt>demo.plug (change-spec-*) : a &quot;dummy&quot; plugin to show how spec plugins work</dt>
+<dt>uniq.plug (change-spec) : a very simple &quot;real&quot; plugin to sort and clean duplicate spec lines</dt>
+<dt>file2pacDep.plug (change-spec-requires) : a &quot;real&quot; plugin to convert file dependencies to package dependencies</dt>
+<dt>nodoc.plug (change-spec-files): a &quot;real&quot; plugin to remove documentation from a package</dt>
+<dt>set_tag.plug (change-spec-preamble) : a &quot;real&quot; plugin to change a tag in spec file</dt>
+<dt>unset_tag.plug (change-spec-preamble) : a &quot;real&quot; plugin to comment a tag in spec file</dt>
+</dl>
 <h2>PLUGINS&#8217; MANPAGES FILENAME CONVENTION</h2>
 <p> If you are going to write plugin (and manpage for it) it&#8217;s strongly recommended than manpage&#8217;s file looks like <code>name.1rrp</code> &#8211; this way command <code>&#8216;man -k rrp&#8217;</code> will provide list of all rpmrebuild&#8217;s plugins installed. Please note, that <code>makewhatis</code> should be run before newly installed manpages will be available for <code>&#8216;man -k rrp&#8217; </code></p>
 <h2>AUTHORS</h2>
@@ -123,7 +115,7 @@ description: "rpmrebuild_plugins – is an engine to expand rpmrebuild functiona
  Valery Reznic &lt;valery_reznic [at] users.sourceforge.net&gt;</p>
 <dl>
 <dt>See &lt;URL:<a rel="nofollow" href="http://rpmrebuild.sourceforge.net/">http://rpmrebuild.sourceforge.net/</a>&gt;.</dt>
-<dd></dd></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/8-rpm/">rpm</a>(8), <a href="/docs/linux/man/8-rpmbuild/">rpmbuild</a>(8), <a href="/docs/linux/man/1-rpmrebuild/">rpmrebuild</a>(1), demofiles.plug(1), demo.plug(1), nodoc.plug(1), uniq.plug(1), file2pacDep.plug(1), set_tag.plug(1), unset_tag.plug(1)<br/>
-&nbsp;<wbr>&#8216;man -k rrp&#8217;&nbsp;<wbr>for plugins specific manpages </p>
+&nbsp;&#8216;man -k rrp&#8217;&nbsp;for plugins specific manpages </p>

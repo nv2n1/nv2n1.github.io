@@ -19,5 +19,4 @@ const char *unicode_locale_chset(void);</code></pre>
 <h2>Author</h2>
 <p><code>Sam Varshavchik</code></p>
 <dl>
-<dd>
-</dd><dd>Author</dd></dl>
+<dd>Author</dd></dl>

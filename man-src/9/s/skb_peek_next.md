@@ -13,8 +13,7 @@ description: "skb_peek_next – peek skb following the given one from a queue"
 <h2>Arguments</h2>
 <p><i>skb</i></p>
 <dl>
-<dd>
-</dd><dd>skb to start from</dd></dl>
+<dd>skb to start from</dd></dl>
 <p> <i>list_</i></p>
 <dl>
 <dd>list to peek at</dd></dl>

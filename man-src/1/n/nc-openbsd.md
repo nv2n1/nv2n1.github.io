@@ -92,7 +92,7 @@ description: "nc – arbitrary TCP and UDP connections and listens"
 <dt><code>-z</code></dt>
 <dd>Only scan for listening daemons, without sending any data to them. Cannot be used together with &#8211;<code>l</code></dd></dl>
 <p> <i>destination</i> can be a numerical IP address or a symbolic hostname (unless the &#8211;<code>n</code> option is given). In general, a destination must be specified, unless the &#8211;<code>l</code> option is given (in which case the local host is used). For UNIX sockets, a destination is required and is the socket path to connect to (or listen on if the &#8211;<code>l</code> option is given). </p>
-<p> <i>port</i> can be specified as a numeric port number or as a service name. Port ranges may be specified as numeric port numbers of the form <i>nn </i><code>&#8211; </code><i>mm</i> In general, a destination port must be specified, unless the &#8211;<code>U</code> option is given.</p>
+<p> <i>port</i> can be specified as a numeric port number or as a service name. Port ranges may be specified as numeric port numbers of the form <i>nn </i><code>-- </code><i>mm</i> In general, a destination port must be specified, unless the &#8211;<code>U</code> option is given.</p>
 <h2>Client/Server Model</h2>
 <p>It is quite simple to build a very basic client/server model using <code>nc.</code> On one console, start <code>nc</code> listening on a specific port for a connection. For example: </p>
 <blockquote><p><tt>$ nc -l 1234</tt></p></blockquote>

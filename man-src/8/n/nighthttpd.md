@@ -9,7 +9,7 @@ description: "nighthttpd – a http server for nightviewd and telescoped"
 
 <p>nighthttpd &#8211; a http server for nightviewd and telescoped</p>
 <h2>Synopsis</h2>
-<p>&nbsp;<wbr>nighthttpd&nbsp;<wbr>[options]</p>
+<p>&nbsp;nighthttpd&nbsp;[options]</p>
 <h2>Description</h2>
 <p>The nighthttpd is a http server to provide internet access for nighthttpd and telescoped daemons of Nightview. It is designed as 1.0/http server with a few extensions to 1.1 (it is without keep-alieve support). This daemon is prepared for use in nightview including of a specific CGI support. It is not intended as a general http daemon. </p>
 <p> The options are as follows:</p>

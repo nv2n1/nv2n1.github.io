@@ -13,8 +13,7 @@ description: "nand_memory_bbt – [GENERIC] create a memory based bad block tabl
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>bd</i></p>
 <dl>
 <dd>descriptor for the good/bad block search pattern</dd></dl>

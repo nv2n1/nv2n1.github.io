@@ -13,8 +13,7 @@ description: "sata_down_spd_limit – adjust SATA spd limit downward"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>Link to adjust SATA spd limit for</dd></dl>
+<dd>Link to adjust SATA spd limit for</dd></dl>
 <p> <i>spd_limit</i></p>
 <dl>
 <dd>Additional limit</dd></dl>

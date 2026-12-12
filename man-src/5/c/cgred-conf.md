@@ -21,8 +21,7 @@ description: "cgred.conf – libcgroup configuration file"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/cgred.conf</code></dt>
-<dd>
-</dd><dt>default libcgroup configuration file</dt>
-<dd></dd></dl>
+<dt>default libcgroup configuration file</dt>
+</dl>
 <h2>See Also</h2>
 <p>cgrules.conf (5), cgconfig.conf (5), cgrules.d (5) </p>

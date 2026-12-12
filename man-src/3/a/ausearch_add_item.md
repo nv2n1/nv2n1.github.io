@@ -18,13 +18,13 @@ description: "ausearch_add_item – build up search rule"
 <dl>
 <dt><i>exists</i></dt>
 <dd>
-&nbsp;<wbr>just check that a field name exists</dd>
+&nbsp;just check that a field name exists</dd>
 <dt><i>=</i></dt>
 <dd>
-&nbsp;<wbr>locate the field name and check that the value associated with it is equal to the value given in this rule.</dd>
+&nbsp;locate the field name and check that the value associated with it is equal to the value given in this rule.</dd>
 <dt><i>!=</i></dt>
 <dd>
-&nbsp;<wbr>locate the field name and check that the value associated with it is NOT equal to the value given in this rule.</dd></dl>
+&nbsp;locate the field name and check that the value associated with it is NOT equal to the value given in this rule.</dd></dl>
 </dl>
 <p> The value parameter is compared to the uninterpreted field value. If you are trying to match against a field who&#8217;s type is AUPARSE_TYPE_ESCAPED, you will want to use the ausearch_add_interpreted_item() function instead. </p>
 <p> The how value determines how this search condition will affect the existing search expression if one is already defined. The possible values are:</p>

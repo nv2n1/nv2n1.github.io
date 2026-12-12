@@ -18,17 +18,17 @@ description: "update-language, update-fmtutil, update-fmtlang – update various
 <p> These programs can be used either in system-wide mode if called by root, or in a user-specific mode if called by a user without super-user privileges.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-c&nbsp;<wbr></code><i>DIR</i><code>, &#8211;conf-dir=</code><i>DIR</i></dt>
+<dt><code>-c&nbsp;</code><i>DIR</i><code>, --conf-dir=</code><i>DIR</i></dt>
 <dd>directory where the user-specific configuration files are looked for in user-specific mode (default <i>TEXMFCONFIG/language.d</i> for <code>update-language</code> and <i>TEXMFCONFIG/fmt.d</i> for <code>update-fmtutil</code>, where <i>TEXMFCONFIG</i> is usually <i>$HOME/.texmf-config</i>).</dd>
-<dt><code>-o&nbsp;<wbr></code><i>FILE</i><code>, &#8211;output-file=</code><i>FILE</i></dt>
+<dt><code>-o&nbsp;</code><i>FILE</i><code>, --output-file=</code><i>FILE</i></dt>
 <dd>file to write the output to. Per default, in system-wide mode, <code>update-language</code> writes to <i>/var/lib/texmf/tex/generic/config/language.dat</i> and <code>update-fmtutil</code> writes to <i>/var/lib/texmf/web2c/fmtutil.cnf</i>.</dd>
-<dt><code>&#8211;checks</code></dt>
+<dt><code>--checks</code></dt>
 <dd>perform sanity checks on the generated config file. Don&#8217;t use this in maintainer scripts.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd>don&#8217;t write anything to the standard output during normal operation</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>print a summary of the command-line usage and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>output version information and exit </dd>
 </dl>
 <h2>Usage</h2>

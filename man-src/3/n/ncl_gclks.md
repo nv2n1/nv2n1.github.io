@@ -4,6 +4,7 @@ name: "ncl_gclks"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gclks/"
+description: "GCLKS (Close GSK) - closes the GKS package."
 ---
 
 GCLKS (Close GSK) - closes the GKS package.

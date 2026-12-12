@@ -21,11 +21,11 @@ description: "pmvarrun – updates /var/run/pam_mount/user"
 <p>Some programs or login helpers incorrectly call the PAM stack in a way that the login phase is done as root and the logout phase as a normal user. Nevertheless, pmvarrun supports this, and the same permissions as in root-root can be used. While the user may not be able to unlink his file from /var/run/pam_mount, it will be truncated to indicate the same state.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;help</code>, <code>-h</code></dt>
+<dt><code>--help</code>, <code>-h</code></dt>
 <dd>Display help.</dd>
-<dt><code>&#8211;user</code> <i>user</i>, <code>-u</code> <i>user</i></dt>
+<dt><code>--user</code> <i>user</i>, <code>-u</code> <i>user</i></dt>
 <dd>User to handle, must be a valid username.</dd>
-<dt><code>&#8211;operation</code> <i>number</i>, <code>-o</code> <i>number</i></dt>
+<dt><code>--operation</code> <i>number</i>, <code>-o</code> <i>number</i></dt>
 <dd>Increase volume count by <i>number</i>.</dd>
 <dt><code>-d</code></dt>
 <dd>Turn on debugging.</dd></dl>

@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-bson_snprintf/"
 description: "bson_snprintf() – This is a portable wrapper around snprintf(). It also enforces a trailing in the resulting string."
 ---
 
-<p> bson_snprintf() - This is a portable wrapper around snprintf(). It also enforces a trailing &nbsp;<wbr> in the resulting string.  </p>
+<p> bson_snprintf() - This is a portable wrapper around snprintf(). It also enforces a trailing &nbsp; in the resulting string.  </p>
 <h2>SYNOPSIS</h2>
 <pre><code>int
 bson_snprintf (char *str,

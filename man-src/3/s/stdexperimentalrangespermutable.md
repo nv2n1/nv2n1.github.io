@@ -4,6 +4,7 @@ name: "stdexperimentalrangespermutable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangespermutable/"
+description: "std::experimental::ranges::Permutable - std::experimental::ranges::Permutable"
 ---
 
 std::experimental::ranges::Permutable - std::experimental::ranges::Permutable

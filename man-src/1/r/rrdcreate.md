@@ -10,17 +10,17 @@ description: "rrdcreate – Set up a new Round Robin Database"
 
 <p> rrdcreate &#8211; Set up a new Round Robin Database </p>
 <h2>SYNOPSIS</h2>
-<p> <code>rrdtool</code> <code>create</code> <i>filename</i> [<code>&#8211;start</code>|<code>-b</code>&nbsp;<wbr><i>start time</i>] [<code>&#8211;step</code>|<code>-s</code>&nbsp;<wbr><i>step</i>] [<code>&#8211;no-overwrite</code>] [<code>DS:</code><i>ds-name</i><code>:</code><i></i><i>DST</i><i></i><code>:</code><i>dst arguments</i>] [<code>RRA:</code><i></i><i>CF</i><i></i><code>:</code><i>cf arguments</i>]</p>
+<p> <code>rrdtool</code> <code>create</code> <i>filename</i> [<code>--start</code>|<code>-b</code>&nbsp;<i>start time</i>] [<code>--step</code>|<code>-s</code>&nbsp;<i>step</i>] [<code>--no-overwrite</code>] [<code>DS:</code><i>ds-name</i><code>:</code><i></i><i>DST</i><i></i><code>:</code><i>dst arguments</i>] [<code>RRA:</code><i></i><i>CF</i><i></i><code>:</code><i>cf arguments</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> The create function of RRDtool lets you set up new Round Robin Database (<code>RRD</code>) files. The file is created at its final, full size and filled with <i>*UNKNOWN*</i> data.</p>
 <h3><i>filename</i></h3>
 <p> The name of the <code>RRD</code> you want to create. <code>RRD</code> files should end with the extension <i>.rrd</i>. However, <code>RRDtool</code> will accept any filename.</p>
-<h3><code>&#8211;start</code>|<code>-b</code> <i>start time</i> (default: now &#8211; 10s)</h3>
+<h3><code>--start</code>|<code>-b</code> <i>start time</i> (default: now &#8211; 10s)</h3>
 <p> Specifies the time in seconds since 1970-01-01 UTC when the first value should be added to the <code>RRD</code>. <code>RRDtool</code> will not accept any data timed before or at the time specified. </p>
 <p> See also AT-STYLE TIME SPECIFICATION section in the <i>rrdfetch</i> documentation for other ways to specify time.</p>
-<h3><code>&#8211;step</code>|<code>-s</code> <i>step</i> (default: 300 seconds)</h3>
+<h3><code>--step</code>|<code>-s</code> <i>step</i> (default: 300 seconds)</h3>
 <p> Specifies the base interval in seconds with which data will be fed into the <code>RRD</code>.</p>
-<h3><code>&#8211;no-overwrite</code></h3>
+<h3><code>--no-overwrite</code></h3>
 <p> Do not clobber an existing file of the same name.</p>
 <h3><code>DS:</code><i>ds-name</i><code>:</code><i></i><i>DST</i><i></i><code>:</code><i>dst arguments</i></h3>
 <p> A single <code>RRD</code> can accept input from several data sources (<code>DS</code>), for example incoming and outgoing traffic on a specific communication line. With the <code>DS</code> configuration option you must define some basic properties of each data source you want to store in the <code>RRD</code>. </p>

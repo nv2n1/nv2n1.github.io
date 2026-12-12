@@ -10,12 +10,11 @@ description: "ether_addr_equal_64bits – Compare two Ethernet addresses"
 <p>ether_addr_equal_64bits &#8211; Compare two Ethernet addresses</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool ether_addr_equal_64bits(const u8&nbsp;<wbr></code><i>addr1[6+2]</i><code>, const u8&nbsp;<wbr></code><i>addr2[6+2]</i><code>);</code></dt></dl>
+<dt> <code>bool ether_addr_equal_64bits(const u8&nbsp;</code><i>addr1[6+2]</i><code>, const u8&nbsp;</code><i>addr2[6+2]</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>addr1[6+2]</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to an array of 8 bytes</dd></dl>
+<dd>Pointer to an array of 8 bytes</dd></dl>
 <p> <i>addr2[6+2]</i></p>
 <dl>
 <dd>Pointer to an other array of 8 bytes</dd></dl>

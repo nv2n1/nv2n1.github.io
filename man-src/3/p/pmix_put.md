@@ -4,6 +4,7 @@ name: "pmix_put"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-pmix_put/"
+description: "PMIx_Put - Push a value into the client's namespace"
 ---
 
 PMIx_Put - Push a value into the client's namespace
@@ -16,14 +17,14 @@ pmix_status_t PMIx_Init(pmix_scope_t scope, const char key[], pmix_value_t *val)
 <h2>Arguments</h2>
 
 scope : Defines a scope for data &quot;put&quot; by PMI per the following:
-<dl><dd><pre>*&nbsp;<wbr>PMI_LOCAL - the data is intended only for other application
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>processes on the same node. Data marked in this way
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>will not be included in data packages sent to remote requestors
-*&nbsp;<wbr>PMI_REMOTE - the data is intended solely for applications processes on
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>remote nodes. Data marked in this way will not be shared with
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>other processes on the same node
-*&nbsp;<wbr>PMI_GLOBAL - the data is to be shared with all other requesting processes,
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>regardless of location</pre></dd></dl>
+<dl><dd><pre>*&nbsp;PMI_LOCAL - the data is intended only for other application
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;processes on the same node. Data marked in this way
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;will not be included in data packages sent to remote requestors
+*&nbsp;PMI_REMOTE - the data is intended solely for applications processes on
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;remote nodes. Data marked in this way will not be shared with
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;other processes on the same node
+*&nbsp;PMI_GLOBAL - the data is to be shared with all other requesting processes,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;regardless of location</pre></dd></dl>
  
 
  key String key identifying the information. This can be either one of the PMIx defined attributes, or a user-defined value 

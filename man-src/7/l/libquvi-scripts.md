@@ -4,6 +4,7 @@ name: "libquvi-scripts"
 section: "7"
 letter: "l"
 url: "/docs/linux/man/7-libquvi-scripts/"
+description: "libquvi-scripts - Overview of query media library scripts"
 ---
 
 libquvi-scripts - Overview of query media library scripts

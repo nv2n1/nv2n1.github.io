@@ -15,25 +15,18 @@ description: "gpt-setup – Create automake and autoconf files to convert softwa
 <h2>Description of the Files that <code>gpt-setup</code> Creates</h2>
 <dl>
 <dt><code>Makefile.am</code>. <code>gpt-setup</code> creates a Makefile.am in the top level directory and every subdirectory except for those called CVS or RCS. The Makefile.am files contain a list of sources, subdirectories, libraries, programs, and scripts. All libraries will be built as libtool libraries. <code>NOTE</code> that all of the sources found will be included in all of the targets found. All libraries and executables have flags from the autoconf variables GPT_INCLUDES, GPT_CFLAGS, GPT_LDFLAGS, and GPT_LIBS added to them. All of the Makefiles contain directives to include files from globus_core that contain standard make targets and rules.</dt>
-<dd>
-</dd><dt><code>configure.in</code> <code>gpt-setup</code> creates a top level configure.in containing the standard GLOBUS_* macros from globus_core. The script detects the occurance of *.in files and headers and adds them to AM_CONFIG_HEADER and AC_OUTPUT.</dt>
-<dd>
-</dd><dt><code>bootstrap</code> <code>gpt-setup</code> creates a top level bootstrap script which is used to invoke aclocal, automake, autoheader, and autoconf in the correct order.</dt>
-<dd>
-</dd><dt><code>pkgdata</code> <code>gpt-setup</code> creates a pkgdata directory that contains the following:</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dt><code>configure.in</code> <code>gpt-setup</code> creates a top level configure.in containing the standard GLOBUS_* macros from globus_core. The script detects the occurance of *.in files and headers and adds them to AM_CONFIG_HEADER and AC_OUTPUT.</dt>
+<dt><code>bootstrap</code> <code>gpt-setup</code> creates a top level bootstrap script which is used to invoke aclocal, automake, autoheader, and autoconf in the correct order.</dt>
+<dt><code>pkgdata</code> <code>gpt-setup</code> creates a pkgdata directory that contains the following:</dt>
+<dl>
+<dl>
 <dt><code>pkg_data_src.gpt.in</code> is a file that contains the packaging metadata for the newly created package. <code>gpt-setup</code> inserts the name and version of the package as well as a list of all of the libraries that the package provides.</dt>
-<dd>
-</dd><dt><code>MyFilelists.pm</code> is a perl module that is used by <code>gpt_sort_file_list</code> to sort the installed files from the source package into binary packages. The module can be modified to take care of special files.</dt>
-<dd>
-</dd><dt><code>Makefile.am</code> is a makefile that assembles the filelists and packaging data into the various files.</dt>
-<dd></dd></dl>
+<dt><code>MyFilelists.pm</code> is a perl module that is used by <code>gpt_sort_file_list</code> to sort the installed files from the source package into binary packages. The module can be modified to take care of special files.</dt>
+<dt><code>Makefile.am</code> is a makefile that assembles the filelists and packaging data into the various files.</dt>
+</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>Post gpt-setup Tasks (What is Left to the Developer)</h2>
 <p><code>gpt-setup</code> does not do everything that is needed to compile a package. Some tasks need a developer&#8217;s touch. Here is a checklist of tasks that may need to be done by hand:</p>

@@ -18,42 +18,42 @@ description: "deluser, delgroup – remove a user or group from the system"
 <h2>Description</h2>
 <p><code>deluser</code> and <code>delgroup</code> remove users and groups from the system according to command line options and configuration information in <i>/etc/deluser.conf</i> and <i>/etc/adduser.conf</i>. They are friendlier front ends to the <code>userdel</code> and <code>groupdel</code> programs, removing the home directory as option or even all files on the system owned by the user to be removed, running a custom script, and other features. <code>deluser</code> and <code>delgroup</code> can be run in one of three modes:</p>
 <h3>Remove a normal user</h3>
-<p>If called with one non-option argument and without the <code>&#8211;group</code> option, <code>deluser</code> will remove a normal user. </p>
-<p> By default, <code>deluser</code> will remove the user without removing the home directory, the mail spool or any other files on the system owned by the user. Removing the home directory and mail spool can be achieved using the <code>&#8211;remove-home</code> option. </p>
-<p> The <code>&#8211;remove-all-files</code> option removes all files on the system owned by the user. Note that if you activate both options <code>&#8211;remove-home</code> will have no effect because all files including the home directory and mail spool are already covered by the <code>&#8211;remove-all-files</code> option. </p>
-<p> If you want to backup all files before deleting them you can activate the <code>&#8211;backup</code> option which will create a file username.tar(.gz|.bz2) in the directory specified by the <code>&#8211;backup-to</code> option (defaulting to the current working directory). Both the remove and backup options can also be activated for default in the configuration file /etc/deluser.conf. See <code><a href="/docs/linux/man/5-deluser-conf/">deluser.conf</a>(5)</code> for details. </p>
-<p> If you want to remove the root account (uid 0), then use the <code>&#8211;force </code> parameter; this may prevent to remove the root user by accident. </p>
+<p>If called with one non-option argument and without the <code>--group</code> option, <code>deluser</code> will remove a normal user. </p>
+<p> By default, <code>deluser</code> will remove the user without removing the home directory, the mail spool or any other files on the system owned by the user. Removing the home directory and mail spool can be achieved using the <code>--remove-home</code> option. </p>
+<p> The <code>--remove-all-files</code> option removes all files on the system owned by the user. Note that if you activate both options <code>--remove-home</code> will have no effect because all files including the home directory and mail spool are already covered by the <code>--remove-all-files</code> option. </p>
+<p> If you want to backup all files before deleting them you can activate the <code>--backup</code> option which will create a file username.tar(.gz|.bz2) in the directory specified by the <code>--backup-to</code> option (defaulting to the current working directory). Both the remove and backup options can also be activated for default in the configuration file /etc/deluser.conf. See <code><a href="/docs/linux/man/5-deluser-conf/">deluser.conf</a>(5)</code> for details. </p>
+<p> If you want to remove the root account (uid 0), then use the <code>--force </code> parameter; this may prevent to remove the root user by accident. </p>
 <p> If the file <code>/usr/local/sbin/deluser.local</code> exists, it will be executed after the user account has been removed in order to do any local cleanup. The arguments passed to <code>deluser.local</code> are:<br/>
  username uid gid home-directory</p>
 <h3>Remove a group</h3>
-<p>If <code>deluser</code> is called with the <code>&#8211;group</code> option, or <code>delgroup</code> is called, a group will be removed. </p>
+<p>If <code>deluser</code> is called with the <code>--group</code> option, or <code>delgroup</code> is called, a group will be removed. </p>
 <p> Warning: The primary group of an existing user cannot be removed. </p>
-<p> If the option <code>&#8211;only-if-empty</code> is given, the group won&#8217;t be removed if it has any members left.</p>
+<p> If the option <code>--only-if-empty</code> is given, the group won&#8217;t be removed if it has any members left.</p>
 <h3>Remove a user from a specific group</h3>
 <p>If called with two non-option arguments, <code>deluser</code> will remove a user from a specific group.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;conf FILE</code></dt>
+<dt><code>--conf FILE</code></dt>
 <dd>Use FILE instead of the default files <i>/etc/deluser.conf</i> and <i>/etc/adduser.conf</i></dd>
-<dt><code>&#8211;group</code></dt>
+<dt><code>--group</code></dt>
 <dd>Remove a group. This is the default action if the program is invoked as <i>delgroup</i>.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Display brief instructions.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd>Suppress progress messages.</dd>
-<dt><code>&#8211;system</code></dt>
+<dt><code>--system</code></dt>
 <dd>Only delete if user/group is a system user/group. This avoids accidentally deleting non-system users/groups. Additionally, if the user does not exist, no error value is returned. This option is mainly for use in Debian package maintainer scripts.</dd>
-<dt><code>&#8211;only-if-empty </code></dt>
+<dt><code>--only-if-empty </code></dt>
 <dd>Only remove if no members are left.</dd>
-<dt><code>&#8211;backup</code></dt>
+<dt><code>--backup</code></dt>
 <dd>Backup all files contained in the userhome and the mailspool-file to a file named /$user.tar.bz2 or /$user.tar.gz.</dd>
-<dt><code>&#8211;backup-to</code></dt>
+<dt><code>--backup-to</code></dt>
 <dd>Place the backup files not in / but in the directory specified by this parameter. This implicitly sets &#8211;backup also.</dd>
-<dt><code>&#8211;remove-home</code></dt>
+<dt><code>--remove-home</code></dt>
 <dd>Remove the home directory of the user and its mailspool. If &#8211;backup is specified, the files are deleted after having performed the backup.</dd>
-<dt><code>&#8211;remove-all-files</code></dt>
+<dt><code>--remove-all-files</code></dt>
 <dd>Remove all files from the system owned by this user. Note: &#8211;remove-home does not have an effect any more. If &#8211;backup is specified, the files are deleted after having performed the backup.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Display version and copyright information.</dd></dl>
 <h2>Return Value</h2>
 <dl>

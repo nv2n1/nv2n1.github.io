@@ -4,6 +4,7 @@ name: "stdfilesystemhash_value"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemhash_value/"
+description: "std::filesystem::hash_value - std::filesystem::hash_value"
 ---
 
 std::filesystem::hash_value - std::filesystem::hash_value
@@ -33,8 +34,8 @@ hash_value originates from the boost.filesystem library where it was used for in
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares the lexical representations of two paths lexicographically 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares the lexical representations of two paths lexicographically 
 compare <i>(public member function)</i> 
 hash hash function object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

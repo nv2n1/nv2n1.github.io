@@ -5,6 +5,7 @@ name: "tic"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tic/"
+description: "tic - the terminfo entry-description compiler"
 ---
 
 <b>tic</b> - the <i>terminfo</i> entry-description compiler 
@@ -21,8 +22,7 @@ url: "/docs/linux/man/1-tic/"
 &nbsp;.IP&nbsp;&bull;&nbsp;4 For directory trees, the top-level directory, e.g., /usr/share/terminfo, specifies the location of the database. 
 &nbsp;.IP&nbsp;&bull;&nbsp;4 For hashed databases, a filename is needed. If the given file is not found by that name, but can be found by adding the suffix &quot;.db&quot;, then that is used.
 <dl>
-<dt>
-</dt><dd> The default name for the hashed database is the same as the default directory name (only adding a &quot;.db&quot; suffix).</dd></dl>
+<dd> The default name for the hashed database is the same as the default directory name (only adding a &quot;.db&quot; suffix).</dd></dl>
  
 
  In either case (directory or hashed database), <b>tic</b> will create the container if it does not exist. For a directory, this would be the ``terminfo'' leaf, versus a &quot;terminfo.db&quot; file. 
@@ -57,18 +57,15 @@ url: "/docs/linux/man/1-tic/"
 </dt><dd> tells <b>tic</b> to retain commented-out capabilities rather than discarding them. Capabilities are commented by prefixing them with a period. This sets the <b>-x</b> option, because it treats the commented-out entries as user-defined names. If the source is termcap, accept the 2-character names required by version 6. Otherwise these are ignored.
 </dd><dt><b>-C</b>
 </dt><dd> Force source translation to termcap format. Note: this differs from the <b>-C</b> option of <b><a HREF="/docs/linux/man/1-infocmp/">infocmp</a></b>(1) in that it does not merely translate capability names, but also translates terminfo strings to termcap format. Capabilities that are not translatable are left in the entry under their terminfo names but commented out with two preceding dots. The actual format used incorporates some improvements for escaped characters from terminfo format. For a stricter BSD-compatible translation, add the <b>-K</b> option.
-</dd><dt>
-</dt><dd> If this is combined with <b>-c</b>, <b>tic</b> makes additional checks to report cases where the terminfo values do not have an exact equivalent in termcap form. For example:
+</dd><dd> If this is combined with <b>-c</b>, <b>tic</b> makes additional checks to report cases where the terminfo values do not have an exact equivalent in termcap form. For example:
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
 &nbsp;.IP&nbsp;&bull;&nbsp;4 <b>sgr</b> usually will not convert, because termcap lacks the ability to work with more than two parameters, and because termcap lacks many of the arithmetic/logical operators used in terminfo. 
 &nbsp;.IP&nbsp;&bull;&nbsp;4 capabilities with more than one delay or with delays before the end of the string will not convert completely.</dd></dl>
 
 <dt><b>-c</b>
 </dt><dd> tells <b>tic</b> to only check <i>file</i> for errors, including syntax problems and bad use-links. If you specify <b>-C</b> (<b>-I</b>) with this option, the code will print warnings about entries which, after use resolution, are more than 1023 (4096) bytes long. Due to a fixed buffer length in older termcap libraries, as well as buggy checking for the buffer length (and a documented limit in terminfo), these entries may cause core dumps with other implementations.
-</dd><dt>
-</dt><dd> <b>tic</b> checks string capabilities to ensure that those with parameters will be valid expressions. It does this check only for the predefined string capabilities; those which are defined with the <b>-x</b> option are ignored.
+</dd><dd> <b>tic</b> checks string capabilities to ensure that those with parameters will be valid expressions. It does this check only for the predefined string capabilities; those which are defined with the <b>-x</b> option are ignored.
 </dd><dt><b>-D</b>
 </dt><dd> tells <b>tic</b> to print the database locations that it knows about, and exit. The first location shown is the one to which it would write compiled terminal descriptions. If <b>tic</b> is not able to find a writable database location according to the rules summarized above, it will print a diagnostic and exit with an error rather than printing a list of database locations.
 </dd><dt><b>-e </b><i>names</i>
@@ -119,11 +116,9 @@ url: "/docs/linux/man/1-tic/"
 </dt><dd> reports the version of ncurses which was used in this program, and exits.
 </dd><dt><b>-v</b><i>n</i>
 </dt><dd> specifies that (verbose) output be written to standard error trace information showing <b>tic</b>'s progress.
-</dd><dt>
-</dt><dd> The optional parameter <i>n</i> is a number from 1 to 10, inclusive, indicating the desired level of detail of information. If ncurses is built without tracing support, the optional parameter is ignored. If <i>n</i> is omitted, the default level is 1. If <i>n</i> is specified and greater than 1, the level of detail is increased.
+</dd><dd> The optional parameter <i>n</i> is a number from 1 to 10, inclusive, indicating the desired level of detail of information. If ncurses is built without tracing support, the optional parameter is ignored. If <i>n</i> is omitted, the default level is 1. If <i>n</i> is specified and greater than 1, the level of detail is increased.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  The debug flag levels are as follows:
 </dd><dl>
 <dt>1
@@ -146,8 +141,7 @@ url: "/docs/linux/man/1-tic/"
 
 <dt><b>-W</b>
 </dt><dd> By itself, the <b>-w</b> option will not force long strings to be wrapped. Use the <b>-W</b> option to do this.
-</dd><dt>
-</dt><dd> If you specify both <b>-f</b> and <b>-W</b> options, the latter is ignored when <b>-f</b> has already split the line.
+</dd><dd> If you specify both <b>-f</b> and <b>-W</b> options, the latter is ignored when <b>-f</b> has already split the line.
 </dd><dt><b>-w</b><i>n</i>
 </dt><dd> specifies the width of the output. The parameter is optional. If it is omitted, it defaults to 60.
 </dd><dt><b>-x</b>
@@ -158,8 +152,7 @@ url: "/docs/linux/man/1-tic/"
 <dl>
 <dt><i>file</i>
 </dt><dd> contains one or more <b>terminfo</b> terminal descriptions in source format [see <b><a HREF="/docs/linux/man/5-terminfo/">terminfo</a></b>(5)]. Each description in the file describes the capabilities of a particular terminal.
-</dd><dt>
-</dt><dd> If <i>file</i> is ``-'', then the data is read from the standard input. The <i>file</i> parameter may also be the path of a character-device.</dd></dl>
+</dd><dd> If <i>file</i> is ``-'', then the data is read from the standard input. The <i>file</i> parameter may also be the path of a character-device.</dd></dl>
 
 <h3>PROCESSING</h3>
 
@@ -224,18 +217,15 @@ url: "/docs/linux/man/1-tic/"
 &nbsp;.IP&nbsp;&bull;&nbsp;4 Most of tic's options are not supported by SVr4 <b>tic</b>: 
 
 <dl>
-<dt>
-</dt><dd> <b>-0</b> <b>-1</b> <b>-C</b> <b>-G</b> <b>-I</b> <b>-N</b> <b>-R</b> <b>-T</b> <b>-V</b> <b>-a</b> <b>-e</b> <b>-f</b> <b>-g</b> <b>-o</b> <b>-r</b> <b>-s</b> <b>-t</b> <b>-x</b></dd></dl>
+<dd> <b>-0</b> <b>-1</b> <b>-C</b> <b>-G</b> <b>-I</b> <b>-N</b> <b>-R</b> <b>-T</b> <b>-V</b> <b>-a</b> <b>-e</b> <b>-f</b> <b>-g</b> <b>-o</b> <b>-r</b> <b>-s</b> <b>-t</b> <b>-x</b></dd></dl>
  
 &nbsp;.IP&nbsp;&bull;&nbsp;4 The NetBSD <b>tic</b> supports a few of the ncurses options 
 
 <dl>
-<dt>
-</dt><dd> <b>-a</b> <b>-o</b> <b>-x</b></dd></dl>
+<dd> <b>-a</b> <b>-o</b> <b>-x</b></dd></dl>
 
 <dl>
-<dt>
-</dt><dd> and adds <b>-S</b> (a feature which does the same thing as infocmp's <b>-e</b> and <b>-E</b> options).</dd></dl>
+<dd> and adds <b>-S</b> (a feature which does the same thing as infocmp's <b>-e</b> and <b>-E</b> options).</dd></dl>
  
 
  The SVr4 <b>-c</b> mode does not report bad ``use='' links. 

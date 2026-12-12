@@ -53,14 +53,10 @@ description: "logconv.pl – analyzes Directory Server access log files"
 <h2>USAGE</h2>
 <p> Examples:</p>
 <dl>
-<dt>
-</dt><dd> logconv.pl <code>-s</code> 10 <code>-V</code> access</dd>
-<dt>
-</dt><dd> logconv.pl <code>-d</code> &quot;cn=directory manager&quot; /export/server4/slapd-host/logs/access*</dd>
-<dt>
-</dt><dd> logconv.pl <code>-s</code> 50 <code>-ibgju</code> access*</dd>
-<dt>
-</dt><dd> logconv.pl <code>-S</code> &quot;[28/Mar/2002:13:14:22 <code>-0800]</code>&quot; <code>-E</code> &quot;[28/Mar/2002:13:50:05 <code>-0800]</code>&quot; <code>-e</code> access
+<dd> logconv.pl <code>-s</code> 10 <code>-V</code> access</dd>
+<dd> logconv.pl <code>-d</code> &quot;cn=directory manager&quot; /export/server4/slapd-host/logs/access*</dd>
+<dd> logconv.pl <code>-s</code> 50 <code>-ibgju</code> access*</dd>
+<dd> logconv.pl <code>-S</code> &quot;[28/Mar/2002:13:14:22 <code>-0800]</code>&quot; <code>-E</code> &quot;[28/Mar/2002:13:50:05 <code>-0800]</code>&quot; <code>-e</code> access
 </dd></dl>
 <h2>AUTHOR</h2>
 <p> logconv.pl was written by the 389 Project.</p>

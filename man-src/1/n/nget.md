@@ -148,15 +148,12 @@ description: "nget – retrieve files from NNTP (usenet news) hosts"
 <h2>CONFIGURATION</h2>
 <p> Upon startup, nget will read ~/.nget5/.ngetrc for default configuration values and host/group aliases. An example .ngetrc should have been included with nget. nget will also check ~/_nget5/ and _ngetrc if needed, to handle OS and filesystems that can&#8217;t (or won&#8217;t) handle files starting with a period. Options are specified one per line in the form:</p>
 <dl>
-<dt>
-</dt><dd> <code>key=value</code></dd></dl>
+<dd> <code>key=value</code></dd></dl>
 <p> Values may be strings(any sequence of characters ending in a newline, not quoted), integers(whole numbers), floats(decimal numbers), boolean(0=false/1=true). Subsections are specified in the form:</p>
 <dl>
-<dt>
-</dt><dd> <code>{section_name</code></dd>
+<dd> <code>{section_name</code></dd>
 <dl>
-<dt>
-</dt><dd> <code>data</code></dd></dl>
+<dd> <code>data</code></dd></dl>
 <p> <code>}</code></dl>
 <p> where data is any number of options.</p>
 <h3>Global Configuration Options</h3>
@@ -239,14 +236,11 @@ description: "nget – retrieve files from NNTP (usenet news) hosts"
 <dt>linelenience (special, default=0)</dt>
 <dd> The linelenience option may be specified as either a single int, or two ints seperated by a comma. If only a single int, X is specified, then it will be interpeted as shorthand for &quot;-X,+X&quot;. These values specify the ammount that the real (recieved) number of lines (inclusive) for an article may deviate from the values returned by the server in the header listings. For example, &quot;-1,2&quot; means that the real number of lines may be one less than, equal to, one greater than, or two greater than the expected amount. For example, the following host section defines a single host &quot;host1&quot;, with nntp authentication for user &quot;bob&quot;, password &quot;something&quot;, and the fullxover option enabled.</dd>
 <dl>
-<dt>
-</dt><dd> <code>{halias</code></dd>
+<dd> <code>{halias</code></dd>
 <dl>
-<dt>
-</dt><dd> <code>{host1</code></dd>
+<dd> <code>{host1</code></dd>
 <dl>
-<dt>
-</dt><dd> <code>addr=news.host1.com</code><br/>
+<dd> <code>addr=news.host1.com</code><br/>
  <code>id=3838</code><br/>
  <code>user=bob</code><br/>
  <code>pass=something</code><br/>
@@ -258,14 +252,11 @@ description: "nget – retrieve files from NNTP (usenet news) hosts"
 <h3>Server Priority Configuration</h3>
 <p> Multiserver priorities are defined in the hpriority section. Multiple priority groups can be made, and different newsgroups can be configured to use their own priority grouping, or they will default to the &quot;default&quot; group. The -a option will use the &quot;_grouplist&quot; priority group if it exists, otherwise it will use the &quot;default&quot; group. The hpriority section contains a subsection for each priority group, with data items of server=prio-multiplier, and the special items _level=float and _glevel=float. _level sets the priority level assigned to any host not listed in the group, and _glevel sets the required priority needed for -g and -a to automatically use that host. Both _level and _glevel default to 1.0 if not specified. The priority group &quot;trustsizes&quot; also has special meaning, and is used to choose which servers reporting of article line/byte counts to trust when reporting to the user. For example, the following section defines the default priority group and the trustsizes priority group. If all hosts have a certain article, goodhost will be most likely to be chosen, and badhost least likely. It also sets the default priority level to 1.01, meaning any hosts not listed in this group will have a priority of 1.01. When using -g without first specifying a host, only those with prios 1.2 or above will be selected.</p>
 <dl>
-<dt>
-</dt><dd> <code>{hpriority</code></dd>
+<dd> <code>{hpriority</code></dd>
 <dl>
-<dt>
-</dt><dd> <code>{default</code></dd>
+<dd> <code>{default</code></dd>
 <dl>
-<dt>
-</dt><dd> <code>_level=1.01</code><br/>
+<dd> <code>_level=1.01</code><br/>
  <code>_glevel=1.2</code><br/>
  <code>host1=1.9</code><br/>
  <code>goodhost=2.0</code><br/>
@@ -273,23 +264,19 @@ description: "nget – retrieve files from NNTP (usenet news) hosts"
 <p> <code>}</code><br/>
  <code>{trustsizes</code></p>
 <dl>
-<dt>
-</dt><dd> <code>goodhost=5.0</code><br/>
+<dd> <code>goodhost=5.0</code><br/>
  <code>badhost=0.1</code></dd></dl>
 <p> <code>}</code></dl>
 <p> <code>}</code></dl>
 <h3>Newsgroup Alias Configuration</h3>
 <p> Newsgroup aliases are defined in the galias section. An alias can be a simple alias=fullname data item, or a subsection containing group=, prio=, and usegz= items. The per-group usegz setting will override the global setting. An alias can also refer to multiple groups (either fullnames or further aliases). For example, the following galias section defines an alias of &quot;abpl&quot; for the group &quot;alt.binaries.pictures.linux&quot;, &quot;chocobo&quot; for the group &quot;alt.chocobo&quot;, and ospics for both alt.binaries.pictures.linux and alt.binaries.pictures.freebsd. In addition, the chocobo group is assigned to use the chocoprios priority grouping when deciding what server to retrieve from.</p>
 <dl>
-<dt>
-</dt><dd> <code>{galias</code></dd>
+<dd> <code>{galias</code></dd>
 <dl>
-<dt>
-</dt><dd> <code>abpl=alt.binaries.pictures.linux</code><br/>
+<dd> <code>abpl=alt.binaries.pictures.linux</code><br/>
  <code>{chocobo</code></dd>
 <dl>
-<dt>
-</dt><dd> <code>group=alt.chocobo</code><br/>
+<dd> <code>group=alt.chocobo</code><br/>
  <code>prio=chocoprios</code></dd></dl>
 <p> <code>}</code><br/>
  <code>ospics=abpl,alt.binaries.pictures.freebsd</code></dl>
@@ -329,8 +316,7 @@ description: "nget – retrieve files from NNTP (usenet news) hosts"
 <dd> Number of parity sets that are complete.</dd></dl>
 </dl>
 <dt>WARNINGS</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>group</dt>
 <dd> Updating group info failed for some (but not all) attempted servers.</dd>

@@ -21,7 +21,7 @@ description: "gnutls_ocsp_resp_get_responder – API function"
 <h2>DESCRIPTION</h2>
 <p> This function will extract the name of the Basic OCSP Response in the provided buffer. The name will be in the form &quot;C=xxxx,O=yyyy,CN=zzzz&quot; as described in RFC2253. The output string will be ASCII or UTF-8 encoded, depending on the certificate data. </p>
 <p> The caller needs to deallocate memory by calling <code>gnutls_free()</code> on<br/>
-&nbsp;<wbr><i>dn</i>&nbsp;<wbr>-&gt;data.</p>
+&nbsp;<i>dn</i>&nbsp;-&gt;data.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise a negative error code is returned.</p>
 <h2>REPORTING BUGS</h2>

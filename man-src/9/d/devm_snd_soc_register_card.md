@@ -4,6 +4,7 @@ name: "devm_snd_soc_register_card"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-devm_snd_soc_register_card/"
+description: "devm_snd_soc_register_card - resource managed card registration"
 ---
 
 devm_snd_soc_register_card - resource managed card registration
@@ -15,7 +16,7 @@ devm_snd_soc_register_card - resource managed card registration
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>Device used to manage card</dd></dl>
+<dl><dd>Device used to manage card</dd></dl>
  
 
  <i>card</i>

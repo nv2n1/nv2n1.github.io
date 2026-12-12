@@ -4,6 +4,7 @@ name: "stdunique_lockrelease"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdunique_lockrelease/"
+description: "std::unique_lock<Mutex>::release - std::unique_lock<Mutex>::release"
 ---
 
 std::unique_lock&lt;Mutex&gt;::release - std::unique_lock&lt;Mutex&gt;::release
@@ -29,5 +30,5 @@ Pointer to the associated mutex or NULL if there was no associated mutex.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unlocks the associated mutex 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unlocks the associated mutex 
 unlock <i>(public member function)</i> 

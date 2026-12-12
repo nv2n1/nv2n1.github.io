@@ -24,7 +24,7 @@ description: "myproxy-admin-change-pass – change credential passphrase"
 <dd>Specifies the MyProxy account under which the credential should be stored.</dd>
 <dt><code>-k</code><i> name</i></dt>
 <dd>Specifies the credential name.</dd>
-<dt><code>-S, &#8211;stdin_pass</code></dt>
+<dt><code>-S, --stdin_pass</code></dt>
 <dd>By default, the command prompts for a passphrase and reads the passphrase from the active tty. When running the command non-interactively, there may be no associated tty. Specifying this option tells the command to read passphrases from standard input without prompts or confirmation.</dd></dl>
 <h2>Exit Status</h2>
 <p>0 on success, &gt;0 on error</p>

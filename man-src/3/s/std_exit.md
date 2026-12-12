@@ -4,6 +4,7 @@ name: "std_exit"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std_exit/"
+description: "std::_Exit - std::_Exit"
 ---
 
 std::_Exit - std::_Exit
@@ -41,7 +42,7 @@ class Local {
         std::cout &lt;&lt; &quot;Local dtor\n&quot;;
     }
 };</code></pre> 
-&nbsp;<wbr>&nbsp;Static static_variable; // dtor of this object will *not* be called <pre><code>void atexit_handler()
+&nbsp;&nbsp;Static static_variable; // dtor of this object will *not* be called <pre><code>void atexit_handler()
 {
     std::cout &lt;&lt; &quot;atexit handler\n&quot;;
 }
@@ -62,11 +63,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;test
+&nbsp;&nbsp;test
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;causes abnormal program termination (without cleaning up) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;causes abnormal program termination (without cleaning up) 
 abort <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;causes normal program termination with cleaning up 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;causes normal program termination with cleaning up 
 exit <i>(function)</i> 

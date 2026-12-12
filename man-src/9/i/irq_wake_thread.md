@@ -4,6 +4,7 @@ name: "irq_wake_thread"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-irq_wake_thread/"
+description: "irq_wake_thread - wake the irq thread for the action identified by dev_id"
 ---
 
 irq_wake_thread - wake the irq thread for the action identified by dev_id
@@ -15,7 +16,7 @@ irq_wake_thread - wake the irq thread for the action identified by dev_id
 <h2>Arguments</h2>
 
 <i>irq</i>
-<dl><dd></dd><dd>Interrupt line</dd></dl>
+<dl><dd>Interrupt line</dd></dl>
  
 
  <i>dev_id</i>

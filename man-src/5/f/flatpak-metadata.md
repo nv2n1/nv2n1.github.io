@@ -164,7 +164,7 @@ description: "flatpak-metadata – Information about an application or runtime"
 <dd>Extra arguments that were passed to flatpak run.</dd></dl>
 <p> <code>sandbox</code> (boolean)</p>
 <dl>
-<dd>Whether the <code>&#8211;sandbox</code> option was passed to flatpak run.</dd></dl>
+<dd>Whether the <code>--sandbox</code> option was passed to flatpak run.</dd></dl>
 <p> <code>build</code> (boolean)</p>
 <dl>
 <dd>Whether this instance was created by flatpak build.</dd></dl>
@@ -235,7 +235,7 @@ description: "flatpak-metadata – Information about an application or runtime"
 </dl>
 <p> <code>autoprune-unless</code> (string)</p>
 <dl>
-<dd>A condition that must be false for the extension to be considered unused when pruning. For example, <code>flatpak uninstall &#8211;unused</code> uses this information. The only currently recognized value is active-gl-driver, which is true if the name of the active GL driver matches the extension point basename. Available since 0.11.8.</dd></dl>
+<dd>A condition that must be false for the extension to be considered unused when pruning. For example, <code>flatpak uninstall --unused</code> uses this information. The only currently recognized value is active-gl-driver, which is true if the name of the active GL driver matches the extension point basename. Available since 0.11.8.</dd></dl>
 <p> <code>enable-if</code> (string)</p>
 <dl>
 <dd>A condition that must be true for the extension to be enabled. As of 1.1.1 this supports multiple conditions separated by semi-colons. See <code>download-if</code> for available conditions.</dd></dl>

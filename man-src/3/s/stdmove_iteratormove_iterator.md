@@ -4,6 +4,7 @@ name: "stdmove_iteratormove_iterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmove_iteratormove_iterator/"
+description: "std::move_iterator<Iter>::move_iterator - std::move_iterator<Iter>::move_iterator"
 ---
 
 std::move_iterator&lt;Iter&gt;::move_iterator - std::move_iterator&lt;Iter&gt;::move_iterator

@@ -4,6 +4,7 @@ name: "stdregex_traitsgetloc"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregex_traitsgetloc/"
+description: "std::regex_traits<CharT>::getloc - std::regex_traits<CharT>::getloc"
 ---
 
 std::regex_traits&lt;CharT&gt;::getloc - std::regex_traits&lt;CharT&gt;::getloc
@@ -29,5 +30,5 @@ The current locale of the traits object.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets the locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets the locale 
 imbue <i>(public member function)</i> 

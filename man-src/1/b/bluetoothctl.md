@@ -12,17 +12,16 @@ description: "bluetoothctl: – interactive bluetooth control tool"
 <h2>DESCRIPTION</h2>
 <p>&nbsp;bluetoothctl ver 5.49 Usage:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 &nbsp;bluetoothctl&nbsp;[options]</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;agent</code></dt>
+<dt><code>--agent</code></dt>
 <dd> Register agent handler: &lt;capability&gt;</dd>
-<dt><code>&#8211;timeout</code></dt>
+<dt><code>--timeout</code></dt>
 <dd> Timeout in seconds for non-interactive mode</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help </dd>
 </dl>

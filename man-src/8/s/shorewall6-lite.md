@@ -10,48 +10,48 @@ description: "shorewall6-lite – Administration tool for Shoreline 6 Firewall L
 <p>shorewall6-lite &#8211; Administration tool for Shoreline 6 Firewall Lite (Shorewall6 Lite)</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>add</code> <i>interface</i>[:<i>host-list</i>]&#8230; <i>zone</i></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>allow</code> <i>address</i></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>blacklist</code> <i>address</i></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>call</code> <i>function</i>&nbsp;<wbr>[<i>parameter</i>&nbsp;<wbr>&#8230;]</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>clear</code>&nbsp;<wbr>[<code>-f</code>]</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>close</code>&nbsp;<wbr>{&nbsp;<wbr><i>open-number</i>&nbsp;<wbr>|&nbsp;<wbr><i>source</i><i>dest</i>&nbsp;<wbr>[<i>protocol</i>&nbsp;<wbr>[&nbsp;<wbr><i>port</i>&nbsp;<wbr>]]}<i>&nbsp;<wbr></i></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>close</code><i>&nbsp;<wbr>source</i><i>&nbsp;<wbr>dest</i>&nbsp;<wbr>[&nbsp;<wbr><i>protocol</i>&nbsp;<wbr>[&nbsp;<wbr><i>port</i>&nbsp;<wbr>]&nbsp;<wbr>]</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>delete</code> <i>interface</i>[:<i>host-list</i>]&#8230; <i>zone</i></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>disable</code> {&nbsp;<wbr><i>interface</i>&nbsp;<wbr>|&nbsp;<wbr><i>provider</i>&nbsp;<wbr>}</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>drop</code> <i>address</i></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>add</code> <i>interface</i>[:<i>host-list</i>]&#8230; <i>zone</i></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>allow</code> <i>address</i></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>blacklist</code> <i>address</i></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>call</code> <i>function</i>&nbsp;[<i>parameter</i>&nbsp;&#8230;]</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>clear</code>&nbsp;[<code>-f</code>]</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>close</code>&nbsp;{&nbsp;<i>open-number</i>&nbsp;|&nbsp;<i>source</i><i>dest</i>&nbsp;[<i>protocol</i>&nbsp;[&nbsp;<i>port</i>&nbsp;]]}<i>&nbsp;</i></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>close</code><i>&nbsp;source</i><i>&nbsp;dest</i>&nbsp;[&nbsp;<i>protocol</i>&nbsp;[&nbsp;<i>port</i>&nbsp;]&nbsp;]</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>delete</code> <i>interface</i>[:<i>host-list</i>]&#8230; <i>zone</i></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>disable</code> {&nbsp;<i>interface</i>&nbsp;|&nbsp;<i>provider</i>&nbsp;}</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>drop</code> <i>address</i></dt>
 <dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>dump</code> [<code>-x</code>] [<code>-l</code>] [<code>-m</code>] [<code>-c</code>]</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>enable</code> {&nbsp;<wbr><i>interface</i>&nbsp;<wbr>|&nbsp;<wbr><i>provider</i>&nbsp;<wbr>}</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>forget</code> [<i>filename</i>]</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>enable</code> {&nbsp;<i>interface</i>&nbsp;|&nbsp;<i>provider</i>&nbsp;}</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>forget</code> [<i>filename</i>]</dt>
 <dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>help</code></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>hits</code>&nbsp;<wbr>[<code>-t</code>]</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>hits</code>&nbsp;[<code>-t</code>]</dt>
 <dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>iptrace</code> <i>iptables match expression</i></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>logdrop</code> <i>address</i></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>logdrop</code> <i>address</i></dt>
 <dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>logwatch</code> [<code>-m</code>] [<i>refresh-interval</i>]</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>logreject</code> <i>address</i></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>logreject</code> <i>address</i></dt>
 <dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>noiptrace</code> <i>iptables match expression</i></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>open</code><i>&nbsp;<wbr>source</i><i>&nbsp;<wbr>dest</i>&nbsp;<wbr>[&nbsp;<wbr><i>protocol</i>&nbsp;<wbr>[&nbsp;<wbr><i>port</i>&nbsp;<wbr>]&nbsp;<wbr>]</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>reenable</code> {&nbsp;<wbr><i>interface</i>&nbsp;<wbr>|&nbsp;<wbr><i>provider</i>&nbsp;<wbr>}</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>reject</code> <i>address</i></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>reset</code></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>restart</code> [<code>-n</code>] [<code>-p</code>] [<code>-C</code>]</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>restore</code> [<code>-C</code>] [<i>filename</i>]</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>run</code> command [<i>parameter &#8230;</i>]</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>save</code> [<code>-C</code>] [<i>filename</i>]</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>savesets</code></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} [<code>-b</code>] [<code>-x</code>] [<code>-l</code>] [<code>-t</code>&nbsp;<wbr>{<code>filter</code>|<code>mangle</code>|<code>nat</code>|<code>raw|rawpost</code>}] [[<code>chain</code>]&nbsp;<wbr><i>chain</i>&#8230;]</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} [<code>-f</code>] <code>capabilities</code></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} [<code>-x</code>] <code>{bl|blacklists}</code></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} {<code>classifiers|connections|config|events|filters|ip|ipa|zones|policies|marks</code>}</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} <code>event</code>&nbsp;<wbr><i>event</i></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} [<code>-c</code>] <code>routing</code></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} [<code>-x</code>] {<code>mangle|nat|raw|rawpost</code>}</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} <code>tc</code></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;<wbr></code>} [<code>-m</code>] <code>log</code></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>start</code> [<code>-n</code>] [<code>-p</code>] [<code>-f</code>] [<code>-C</code>]</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;<wbr>[<code>nolock</code>]] [-<i>options</i>] <code>stop</code></dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>status</code>&nbsp;<wbr>[<code>-i</code>]</dt>
-<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>version</code>&nbsp;<wbr>[<code>-a</code>]</dt></dl>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>open</code><i>&nbsp;source</i><i>&nbsp;dest</i>&nbsp;[&nbsp;<i>protocol</i>&nbsp;[&nbsp;<i>port</i>&nbsp;]&nbsp;]</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>reenable</code> {&nbsp;<i>interface</i>&nbsp;|&nbsp;<i>provider</i>&nbsp;}</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>reject</code> <i>address</i></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>reset</code></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>restart</code> [<code>-n</code>] [<code>-p</code>] [<code>-C</code>]</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>restore</code> [<code>-C</code>] [<i>filename</i>]</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>run</code> command [<i>parameter &#8230;</i>]</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>save</code> [<code>-C</code>] [<i>filename</i>]</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>savesets</code></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} [<code>-b</code>] [<code>-x</code>] [<code>-l</code>] [<code>-t</code>&nbsp;{<code>filter</code>|<code>mangle</code>|<code>nat</code>|<code>raw|rawpost</code>}] [[<code>chain</code>]&nbsp;<i>chain</i>&#8230;]</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} [<code>-f</code>] <code>capabilities</code></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} [<code>-x</code>] <code>{bl|blacklists}</code></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} {<code>classifiers|connections|config|events|filters|ip|ipa|zones|policies|marks</code>}</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} <code>event</code>&nbsp;<i>event</i></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} [<code>-c</code>] <code>routing</code></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} [<code>-x</code>] {<code>mangle|nat|raw|rawpost</code>}</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} <code>tc</code></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] {<code>show | list | ls&nbsp;</code>} [<code>-m</code>] <code>log</code></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>start</code> [<code>-n</code>] [<code>-p</code>] [<code>-f</code>] [<code>-C</code>]</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>&nbsp;[<code>nolock</code>]] [-<i>options</i>] <code>stop</code></dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>status</code>&nbsp;[<code>-i</code>]</dt>
+<dt> <code>shorewall6-lite</code> [<code>trace</code>|<code>debug</code>] [-<i>options</i>] <code>version</code>&nbsp;[<code>-a</code>]</dt></dl>
 <h2>Description</h2>
 <dd>The shorewall6-lite utility is used to control the Shoreline Firewall Lite (Shorewall Lite).</dd>
 <h2>Options</h2>

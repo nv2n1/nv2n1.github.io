@@ -35,8 +35,7 @@ Visual *
 <dt><code>best</code> ?<i>depth</i>?</dt>
 <dd>Choose the &#8220;best possible&#8221; visual, using the following rules, in decreasing order of priority:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>(a)</dt>
 <dd>a visual that has exactly the desired depth is best, followed by a visual with greater depth than requested (but as little extra as possible), followed by a visual with less depth than requested (but as great a depth as possible);</dd>
 <dt>(b)</dt>

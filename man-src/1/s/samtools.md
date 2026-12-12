@@ -91,7 +91,7 @@ description: "samtools – Utilities for the Sequence Alignment/Map (SAM) format
 <p> The output from this command should be suitable for any operation that requires all reads from the same template to be grouped together. </p>
 <dt><code>cram-size</code></dt>
 <dd> samtools cram-size [<i>options</i>] <i>in.cram</i> </dd>
-<p> Produces a summary of CRAM block Content ID numbers and their associated Data Series stored within them. Optionally a more detailed breakdown of how each data series is encoded per container may also be listed using the <code>-e</code> or <code>&#8211;encodings</code> option. </p>
+<p> Produces a summary of CRAM block Content ID numbers and their associated Data Series stored within them. Optionally a more detailed breakdown of how each data series is encoded per container may also be listed using the <code>-e</code> or <code>--encodings</code> option. </p>
 <dt><code>idxstats</code></dt>
 <dd> samtools idxstats <i>in.sam</i>|<i>in.bam</i>|<i>in.cram</i> </dd>
 <p> Retrieve and print stats in the index file corresponding to the input file. Before calling idxstats, the input BAM file should be indexed by samtools index. </p>
@@ -230,7 +230,7 @@ description: "samtools – Utilities for the Sequence Alignment/Map (SAM) format
 <dd> samtools faidx &lt;ref.fasta&gt; [region1 [&#8230;]] </dd>
 <p> Index reference sequence in the FASTA format or extract subsequence from indexed reference sequence. If no region is specified, <code>faidx</code> will index the file and create <i>&lt;ref.fasta&gt;.fai</i> on the disk. If regions are specified, the subsequences will be retrieved and printed to stdout in the FASTA format. </p>
 <p> The input file can be compressed in the <code>BGZF</code> format. </p>
-<p> FASTQ files can be read and indexed by this command. Without using <code>&#8211;fastq</code> any extracted subsequence will be in FASTA format. </p>
+<p> FASTQ files can be read and indexed by this command. Without using <code>--fastq</code> any extracted subsequence will be in FASTA format. </p>
 <dt><code>fqidx</code></dt>
 <dd> samtools fqidx &lt;ref.fastq&gt; [region1 [&#8230;]] </dd>
 <p> Index reference sequence in the FASTQ format or extract subsequence from indexed reference sequence. If no region is specified, <code>fqidx</code> will index the file and create <i>&lt;ref.fastq&gt;.fai</i> on the disk. If regions are specified, the subsequences will be retrieved and printed to stdout in the FASTQ format. </p>
@@ -269,26 +269,26 @@ description: "samtools – Utilities for the Sequence Alignment/Map (SAM) format
 <dd> samtools depad [<code>-SsCu1</code>] [<code>-T</code> <i>ref.fa</i>] [<code>-o</code> <i>output</i>] <i>in.bam</i> </dd>
 <p> Converts a BAM aligned against a padded reference to a BAM aligned against the depadded reference. The padded reference may contain verbatim &quot;*&quot; bases in it, but &quot;*&quot; bases are also counted in the reference numbering. This means that a sequence base-call aligned against a reference &quot;*&quot; is considered to be a cigar match (&quot;M&quot; or &quot;X&quot;) operator (if the base-call is &quot;A&quot;, &quot;C&quot;, &quot;G&quot; or &quot;T&quot;). After depadding the reference &quot;*&quot; bases are deleted and such aligned sequence base-calls become insertions. Similarly transformations apply for deletions and padding cigar operations. </p>
 <dt><code>ampliconclip</code></dt>
-<dd> samtools ampliconclip [<code>-o</code> <i>out.file</i>] [<code>-f</code> <i>stat.file</i>] [<code>&#8211;soft-clip</code>] [<code>&#8211;hard-clip</code>] [<code>&#8211;both-ends</code>] [<code>&#8211;strand</code>] [<code>&#8211;clipped</code>] [<code>&#8211;fail</code>] [<code>&#8211;no-PG</code>] <code>-b</code> <i>bed.file in.file</i> </dd>
+<dd> samtools ampliconclip [<code>-o</code> <i>out.file</i>] [<code>-f</code> <i>stat.file</i>] [<code>--soft-clip</code>] [<code>--hard-clip</code>] [<code>--both-ends</code>] [<code>--strand</code>] [<code>--clipped</code>] [<code>--fail</code>] [<code>--no-PG</code>] <code>-b</code> <i>bed.file in.file</i> </dd>
 <p> Clip reads in a SAM compatible file based on data from a BED file. </p>
 <dt><code>samples</code></dt>
 <dd> samtools samples [<code>-o</code> <i>out.file</i>] [<code>-i</code>] [<code>-T</code> <i>TAG</i>] [<code>-f</code> <i>refs.fasta</i>] [<code>-F</code> <i>refs_list</i>] [<code>-X</code>] </dd>
 <p> Prints the samples from alignment files </p>
 <dt><code>reset</code></dt>
-<dd> samtools reset [<code>-o</code> <i>FILE</i>] [<code>-x</code>/<code>&#8211;remove-tag</code> <i>tag_list</i>] [<code>&#8211;keep-tag</code> <i>tag_list</i>] [<code>&#8211;reject-PG</code> <i>pgid</i>] [<code>&#8211;no-RG</code>] [<code>&#8211;no-PG</code>] [&#8230;] </dd>
+<dd> samtools reset [<code>-o</code> <i>FILE</i>] [<code>-x</code>/<code>--remove-tag</code> <i>tag_list</i>] [<code>--keep-tag</code> <i>tag_list</i>] [<code>--reject-PG</code> <i>pgid</i>] [<code>--no-RG</code>] [<code>--no-PG</code>] [&#8230;] </dd>
 <p> Removes alignment information from records, producing an unaligned SAM, BAM or CRAM file. Flags are reset, header tags are updated or removed as appropriate, and auxiliary tags are removed or retained as specified. Note that the sort order is unchanged. </p>
 </dl>
 <h2>SAMTOOLS OPTIONS</h2>
 <p> These are options that are passed after the <code>samtools</code> command, before any sub-command is specified. </p>
 <dl>
-<dt><code>help</code>,&nbsp;<code>&#8211;help</code></dt>
+<dt><code>help</code>,&nbsp;<code>--help</code></dt>
 <dd> Display a brief usage message listing the samtools commands available. If the name of a command is also given, e.g., <code>samtools help view</code>, the detailed usage message for that particular command is displayed. </dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display the version numbers and copyright information for samtools and the important libraries used by samtools. </dd>
-<dt><code>&#8211;version-only</code></dt>
+<dt><code>--version-only</code></dt>
 <dd> Display the full samtools version number in a machine-readable format.</dd></dl>
 <h2>GLOBAL COMMAND OPTIONS</h2>
-<p> Several long-options are shared between multiple samtools sub-commands: <code>&#8211;input-fmt</code>, <code>&#8211;input-fmt-option</code>, <code>&#8211;output-fmt</code>, <code>&#8211;output-fmt-option</code>, <code>&#8211;reference</code>, <code>&#8211;write-index</code>, and <code>&#8211;verbosity</code>. The input format is auto-detected and specifying the format is unnecessary, so this option is rarely offered. Note that not all subcommands have all options. Consult the subcommand help for more details. </p>
+<p> Several long-options are shared between multiple samtools sub-commands: <code>--input-fmt</code>, <code>--input-fmt-option</code>, <code>--output-fmt</code>, <code>--output-fmt-option</code>, <code>--reference</code>, <code>--write-index</code>, and <code>--verbosity</code>. The input format is auto-detected and specifying the format is unnecessary, so this option is rarely offered. Note that not all subcommands have all options. Consult the subcommand help for more details. </p>
 <p> Format strings recognised are &quot;sam&quot;, &quot;sam.gz&quot;, &quot;bam&quot; and &quot;cram&quot;. They may be followed by a comma separated list of options as <i>key</i> or <i>key</i>=<i>value</i>. See below for examples. </p>
 <p> The <code>fmt-option</code> arguments accept either a single <i>option</i> or <i>option</i>=<i>value</i>. Note that some options only work on some file formats and only on read or write streams. If value is unspecified for a boolean option, the value is assumed to be 1. The valid options are as follows.</p>
 <dl>
@@ -478,7 +478,7 @@ description: "samtools – Utilities for the Sequence Alignment/Map (SAM) format
 <pre><code>
 samtools view-- input - fmt - option decode_md = 0 --output - fmt cram, version = 3.0 --output - fmt - option embed_ref-- output - fmt - option seqs_per_slice = 2000 - o foo.cram foo.bam samtools view - O cram, small - o bar.cram bar.bam
 </code></pre>
-<p> The <code>&#8211;write-index</code> option enables automatic index creation while writing out BAM, CRAM or bgzf SAM files. Note to get compressed SAM as the output format you need to manually request a compression level, otherwise all SAM files are uncompressed. By default SAM and BAM will use CSI indices while CRAM will use CRAI indices. If you need to create BAI indices note that it is possible to specify the name of the index being written to, and hence the format, by using the <code>filename##idx##indexname</code> notation. </p>
+<p> The <code>--write-index</code> option enables automatic index creation while writing out BAM, CRAM or bgzf SAM files. Note to get compressed SAM as the output format you need to manually request a compression level, otherwise all SAM files are uncompressed. By default SAM and BAM will use CSI indices while CRAM will use CRAI indices. If you need to create BAI indices note that it is possible to specify the name of the index being written to, and hence the format, by using the <code>filename##idx##indexname</code> notation. </p>
 <p> For example: to convert a BAM to a compressed SAM with CSI indexing: </p>
 <pre>
 samtools view -h -O sam,level=6 --write-index in.bam -o out.sam.gz
@@ -487,7 +487,7 @@ samtools view -h -O sam,level=6 --write-index in.bam -o out.sam.gz
 <pre>
 samtools view --write-index in.sam -o out.bam##idx##out.bam.bai
 </pre>
-<p> The <code>&#8211;verbosity </code><i>INT</i> option sets the verbosity level for samtools and HTSlib. The default is 3 (HTS_LOG_WARNING); 2 reduces warning messages and 0 or 1 also reduces some error messages, while values greater than 3 produce increasing numbers of additional warnings and logging messages. </p>
+<p> The <code>--verbosity </code><i>INT</i> option sets the verbosity level for samtools and HTSlib. The default is 3 (HTS_LOG_WARNING); 2 reduces warning messages and 0 or 1 also reduces some error messages, while values greater than 3 produce increasing numbers of additional warnings and logging messages. </p>
 <h2>REFERENCE SEQUENCES</h2>
 <p> The CRAM format requires use of a reference sequence for both reading and writing. </p>
 <p> When reading a CRAM the <code>@SQ</code> headers are interrogated to identify the reference sequence MD5sum (<code>M5:</code> tag) and the local reference sequence filename (<code>UR:</code> tag). Note that <i>http://</i> and <i>ftp://</i> based URLs in the UR: field are not used, but local fasta filenames (with or without <i>file://</i>) can be used. </p>
@@ -534,7 +534,7 @@ samtools view --write-index in.sam -o out.bam##idx##out.bam.bai
 </tr>
 <tr VALIGN=top>
 <td>Math ops:</td>
-<td><code>+, &#8211;</code></td>
+<td><code>+, --</code></td>
 <td>Addition / subtraction
 </td>
 </tr>

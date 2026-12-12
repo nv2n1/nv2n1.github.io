@@ -22,7 +22,7 @@ description: "ztpqrt.f –"
  &quot;triangular-pentagonal&quot; matrix C, which is composed of a 
  triangular block A and pentagonal block B, using the compact 
  WY representation for Q.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>M</i> </dd>
@@ -70,7 +70,7 @@ description: "ztpqrt.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -112,7 +112,7 @@ description: "ztpqrt.f –"
  reflector factor is computed: T1, T2, ..., TB. The NB-by-NB (and IB-by-IB 
  for the last block) T's are stored in the NB-by-N matrix T as
  T = [T1 T2 ... TB].</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 189 of file ztpqrt.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

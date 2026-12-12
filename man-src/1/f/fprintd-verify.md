@@ -30,20 +30,16 @@ description: "fprintd – Fingerprint management daemon, and test applications"
 <h2>TEST APPLICATIONS</h2>
 <h3>fprintd-enroll</h3>
 <dl>
-<dt>
-</dt><dd> Will enroll the user&#8217;s right index finger into the database.</dd></dl>
+<dd> Will enroll the user&#8217;s right index finger into the database.</dd></dl>
 <h3>fprintd-list</h3>
 <dl>
-<dt>
-</dt><dd> Will list the user&#8217;s enrolled fingerprints.</dd></dl>
+<dd> Will list the user&#8217;s enrolled fingerprints.</dd></dl>
 <h3>fprintd-verify</h3>
 <dl>
-<dt>
-</dt><dd> Will verify the user&#8217;s fingerprints against the database.</dd></dl>
+<dd> Will verify the user&#8217;s fingerprints against the database.</dd></dl>
 <h3>fprintd-enroll</h3>
 <dl>
-<dt>
-</dt><dd> Will enroll the user&#8217;s right index finger into the database.</dd></dl>
+<dd> Will enroll the user&#8217;s right index finger into the database.</dd></dl>
 <h2>AUTHOR</h2>
 <p> <code>fprintd</code> was written by Bastien Nocera and Daniel Drake.</p>
 <h2>DIRECTORIES</h2>
@@ -51,5 +47,4 @@ description: "fprintd – Fingerprint management daemon, and test applications"
 <h2>SEE ALSO</h2>
 <dl>
 <dt><code>gnome-control-center</code></dt>
-<dd>
-</dd></dl>
+</dl>

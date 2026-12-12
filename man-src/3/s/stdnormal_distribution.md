@@ -4,6 +4,7 @@ name: "stdnormal_distribution"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnormal_distribution/"
+description: "std::normal_distribution - std::normal_distribution"
 ---
 
 std::normal_distribution - std::normal_distribution
@@ -14,27 +15,27 @@ std::normal_distribution - std::normal_distribution
 template&lt; class RealType = double &gt;  (since C++11)
 class normal_distribution;</code></pre> 
 Generates random numbers according to the Normal_(or_Gaussian)_random_number_distribution. It is defined as: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;f(x; μ,σ) = 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;1 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;σ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;√ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;2π 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exp⎛ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;⎜ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;⎝ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-1 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;2 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;⎛ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;⎜ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;⎝ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;x-μ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;σ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;⎞ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;⎟ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;⎠2 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;⎞ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;⎟ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;⎠ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f(x; μ,σ) = 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;σ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;√ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2π 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exp⎛ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⎜ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⎝ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-1 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⎛ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⎜ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⎝ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x-μ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;σ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⎞ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⎟ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⎠2 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⎞ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⎟ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⎠ 
 Here μ is the mean and σ is the standard_deviation (stddev). 
 std::normal_distribution satisfies all requirements of RandomNumberDistribution 
 
@@ -50,34 +51,34 @@ param_type the type of the parameter set, see RandomNumberDistribution.
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs new distribution 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs new distribution 
 constructor <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;resets the internal state of the distribution 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resets the internal state of the distribution 
 reset <i>(public member function)</i>
 
 <h2>Generation</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;generates the next random number in the distribution 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;generates the next random number in the distribution 
 operator() <i>(public member function)</i>
 
 <h2>Characteristics</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the distribution parameters 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the distribution parameters 
 mean <i>(public member function)</i> 
 stddev 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets or sets the distribution parameter object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets or sets the distribution parameter object 
 param <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the minimum potentially generated value 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the minimum potentially generated value 
 min <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the maximum potentially generated value 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the maximum potentially generated value 
 max <i>(public member function)</i>
 
 <h2>Non-member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares two distribution objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares two distribution objects 
 operator== <i>(function)</i> 
 operator!= 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;performs stream input and output on pseudo-random number distribution 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;performs stream input and output on pseudo-random number distribution 
 operator&lt;&lt; <i>(function template)</i> 
 operator&gt;&gt;
 
@@ -109,21 +110,21 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;-2 
-&nbsp;<wbr>&nbsp;-1 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;0 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;1 * 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;2 *** 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;3 ****** 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;4 ******** 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;5 ********** 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;6 ******** 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;7 ***** 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;8 *** 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;9 * 
-&nbsp;<wbr>&nbsp;10 
-&nbsp;<wbr>&nbsp;11 
-&nbsp;<wbr>&nbsp;12
+&nbsp;&nbsp;-2 
+&nbsp;&nbsp;-1 
+&nbsp;&nbsp;&nbsp;0 
+&nbsp;&nbsp;&nbsp;1 * 
+&nbsp;&nbsp;&nbsp;2 *** 
+&nbsp;&nbsp;&nbsp;3 ****** 
+&nbsp;&nbsp;&nbsp;4 ******** 
+&nbsp;&nbsp;&nbsp;5 ********** 
+&nbsp;&nbsp;&nbsp;6 ******** 
+&nbsp;&nbsp;&nbsp;7 ***** 
+&nbsp;&nbsp;&nbsp;8 *** 
+&nbsp;&nbsp;&nbsp;9 * 
+&nbsp;&nbsp;10 
+&nbsp;&nbsp;11 
+&nbsp;&nbsp;12
 
 <h2>External links</h2>
 

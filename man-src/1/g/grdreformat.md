@@ -33,32 +33,32 @@ description: "grdreformat – Converting between different grid file formats."
 <h2>FORMAT IDENTIFIER</h2>
 <p> By default, grids will be written as floating point data stored in binary files using the netCDF format and meta-data structure. This format is conform the COARDS conventions. <code>GMT</code> versions prior to 4.1 produced netCDF files that did not conform to these conventions. Although these files are still supported, their use is deprecated. To write other than floating point COARDS-compliant netCDF files, append the =<i>id</i> suffix to the filename <i>outgrdfile</i>.<br/>
  When reading files, <code>grdreformat</code> and other <code>GMT</code> programs will automatically recognize any type of netCDF grid file. These can be in either COARDS-compliant or pre-4.1 format, and contain floating-point or integer data. To read other types of grid files, append the =<i>id</i> suffix to the filename <i>ingrdfile</i>. </p>
-<p> <i>id<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT 3 netCDF legacy formats </i></p>
-<p> <code>cb</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT netCDF format (byte) (deprecated) </p>
-<p> <code>cs</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT netCDF format (short) (deprecated) </p>
-<p> <code>ci</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT netCDF format (int) (deprecated) </p>
-<p> <code>cf</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT netCDF format (float) (deprecated) </p>
-<p> <code>cd</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT netCDF format (double) (deprecated) </p>
-<p> <i>id<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT native binary formats </i></p>
-<p> <code>bm</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT native, C-binary format (bit-mask) </p>
-<p> <code>bb</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT native, C-binary format (byte) </p>
-<p> <code>bs</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT native, C-binary format (short) </p>
-<p> <code>bi</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT native, C-binary format (int) </p>
-<p> <code>bf</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT native, C-binary format (float) </p>
-<p> <code>bd</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT native, C-binary format (double) </p>
-<p> <i>id<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT 4 netCDF standard </i></p>
-<p> <code>nb</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT netCDF format (byte) (COARDS-compliant) </p>
-<p> <code>ns</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT netCDF format (short) (COARDS-compliant) </p>
-<p> <code>ni</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT netCDF format (int) (COARDS-compliant) </p>
-<p> <code>nf</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT netCDF format (float) (COARDS-compliant) [DEFAULT]</p>
-<p> <code>nd</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GMT netCDF format (double) (COARDS-compliant) </p>
-<p> <i>id<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Misc formats </i></p>
-<p> <code>rb</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>SUN rasterfile format (8-bit standard) </p>
-<p> <code>rf</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GEODAS grid format GRD98 (NGDC) </p>
-<p> <code>sf</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Golden Software Surfer format 6 (float) </p>
-<p> <code>sd</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Golden Software Surfer format 7 (double, read-only) </p>
-<p> <code>af</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Atlantic Geoscience Center format AGC (float) </p>
-<p> <code>gd</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Import through GDAL (convert to float) &#8212; NON-STANDARD </p>
+<p> <i>id<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT 3 netCDF legacy formats </i></p>
+<p> <code>cb</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT netCDF format (byte) (deprecated) </p>
+<p> <code>cs</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT netCDF format (short) (deprecated) </p>
+<p> <code>ci</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT netCDF format (int) (deprecated) </p>
+<p> <code>cf</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT netCDF format (float) (deprecated) </p>
+<p> <code>cd</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT netCDF format (double) (deprecated) </p>
+<p> <i>id<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT native binary formats </i></p>
+<p> <code>bm</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT native, C-binary format (bit-mask) </p>
+<p> <code>bb</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT native, C-binary format (byte) </p>
+<p> <code>bs</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT native, C-binary format (short) </p>
+<p> <code>bi</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT native, C-binary format (int) </p>
+<p> <code>bf</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT native, C-binary format (float) </p>
+<p> <code>bd</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT native, C-binary format (double) </p>
+<p> <i>id<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT 4 netCDF standard </i></p>
+<p> <code>nb</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT netCDF format (byte) (COARDS-compliant) </p>
+<p> <code>ns</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT netCDF format (short) (COARDS-compliant) </p>
+<p> <code>ni</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT netCDF format (int) (COARDS-compliant) </p>
+<p> <code>nf</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT netCDF format (float) (COARDS-compliant) [DEFAULT]</p>
+<p> <code>nd</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GMT netCDF format (double) (COARDS-compliant) </p>
+<p> <i>id<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Misc formats </i></p>
+<p> <code>rb</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SUN rasterfile format (8-bit standard) </p>
+<p> <code>rf</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GEODAS grid format GRD98 (NGDC) </p>
+<p> <code>sf</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Golden Software Surfer format 6 (float) </p>
+<p> <code>sd</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Golden Software Surfer format 7 (double, read-only) </p>
+<p> <code>af</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Atlantic Geoscience Center format AGC (float) </p>
+<p> <code>gd</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Import through GDAL (convert to float) &#8212; NON-STANDARD </p>
 <h2>GMT STANDARD NETCDF FILES</h2>
 <p> The standard format used for gdrfiles is based on netCDF and conforms to the COARDS conventions. Files written in this format can be read by numerous third-party programs and are platform-independent. Some disk-space can be saved by storing the data as bytes or shorts in stead of integers. Use the <i>scale</i> and <i>offset</i> parameters to make this work without loss of data range or significance. For more details, see Appendix B. </p>
 <p> <code>Multi-variable grid files</code><br/>

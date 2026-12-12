@@ -14,7 +14,7 @@ description: "autotrace – converts bitmap image data into vector graphics"
 <h2>DESCRIPTION</h2>
 <p> The <i>autotrace</i> program accepts bitmap graphics from the file <i>inputfile</i> specified on the command line, and as output produces a collection of splines approximating the original image, the converting the image from bitmap to vector format. It behaves in a manner similar to the commercial software known as *tream*ine or *orel*race. The result is sent to standard output unless the <code>-output-file</code> option is active.</p>
 <h2>OPTIONS</h2>
-<p> Options can begin with either <code>&#8212;</code> or <code>&#8211;</code>. Any unambiguous abbreviation can be used for the option name. Option names and values can be separated with either a space or equal sign (=).</p>
+<p> Options can begin with either <code>&#8212;</code> or <code>--</code>. Any unambiguous abbreviation can be used for the option name. Option names and values can be separated with either a space or equal sign (=).</p>
 <dl>
 <dt><code>-background-color</code><i> hexvalue</i></dt>
 <dd> Employ the color specified by the hexadecimal code <i>hexcode</i> as the background that should be ignored, for example FFFFFF (default: no background color).</dd>
@@ -45,20 +45,14 @@ description: "autotrace – converts bitmap image data into vector graphics"
 <dl>
 <dl>
 <dt><code>BMP</code> (Windows bitmap format)</dt>
-<dd>
-</dd><dt><code>PBM</code> (Portable BitMap format)</dt>
-<dd>
-</dd><dt><code>PGM</code> (Portable Graymap format)</dt>
-<dd>
-</dd><dt><code>PNM</code> (Portable Anymap format)</dt>
-<dd>
-</dd><dt><code>PPM</code> (Portable Pixmap format)</dt>
-<dd>
-</dd><dt><code>TGA</code> (Targa format)</dt>
-<dd></dd></dl>
+<dt><code>PBM</code> (Portable BitMap format)</dt>
+<dt><code>PGM</code> (Portable Graymap format)</dt>
+<dt><code>PNM</code> (Portable Anymap format)</dt>
+<dt><code>PPM</code> (Portable Pixmap format)</dt>
+<dt><code>TGA</code> (Targa format)</dt>
 </dl>
-<dt>
-</dt><dd> The supported input formats are determined when the application is built and depend upon the availability of other software (the <code>-list-input-formats</code> command can be used to determine which are supported locally).</dd>
+</dl>
+<dd> The supported input formats are determined when the application is built and depend upon the availability of other software (the <code>-list-input-formats</code> command can be used to determine which are supported locally).</dd>
 <dt><code>-line-reversion-threshold</code><i> real</i></dt>
 <dd> When a spline is closer to a straight line than the specified real number weighted by the square of the curve length (default: .01), maintain it as a straight line, even if it is a list with curves.</dd>
 <dt><code>-line-threshold</code><i> real</i></dt>
@@ -76,38 +70,23 @@ description: "autotrace – converts bitmap image data into vector graphics"
 <dl>
 <dl>
 <dt><code>ai</code>(Adobe Illustrator)</dt>
-<dd>
-</dd><dt><code>cgm</code>(Computer Graphics Metafile)</dt>
-<dd>
-</dd><dt><code>dr2d</code>(IFF DR2D format, used almost exclusively on Amiga platforms)</dt>
-<dd>
-</dd><dt><code>dxf</code>(AutoCAD Drawing Exchange format)</dt>
-<dd>
-</dd><dt><code>emf</code>(Windows Enhanced Metafile format)</dt>
-<dd>
-</dd><dt><code>epd</code>(Encapsulated Vectorial Graphics format)</dt>
-<dd>
-</dd><dt><code>eps</code>(Encapsulated )</dt>
-<dd>
-</dd><dt><code>er</code>(Elastic Reality Shape format)</dt>
-<dd>
-</dd><dt><code>fig</code>(<i>xfig</i> (1) 3.2)</dt>
-<dd>
-</dd><dt><code>mif</code>(FrameMaker MIF format)</dt>
-<dd>
-</dd><dt><code>pdf</code>(Portable Data Format)</dt>
-<dd>
-</dd><dt><code>p2e</code>(<i>pstoedit</i> (1) frontend)</dt>
-<dd>
-</dd><dt><code>sk</code>(Sketch)</dt>
-<dd>
-</dd><dt><code>svg</code>(Scalable Vector Graphics)</dt>
-<dd>
-</dd><dt><code>swf</code>(Shockwave Flash 3)</dt>
-<dd></dd></dl>
+<dt><code>cgm</code>(Computer Graphics Metafile)</dt>
+<dt><code>dr2d</code>(IFF DR2D format, used almost exclusively on Amiga platforms)</dt>
+<dt><code>dxf</code>(AutoCAD Drawing Exchange format)</dt>
+<dt><code>emf</code>(Windows Enhanced Metafile format)</dt>
+<dt><code>epd</code>(Encapsulated Vectorial Graphics format)</dt>
+<dt><code>eps</code>(Encapsulated )</dt>
+<dt><code>er</code>(Elastic Reality Shape format)</dt>
+<dt><code>fig</code>(<i>xfig</i> (1) 3.2)</dt>
+<dt><code>mif</code>(FrameMaker MIF format)</dt>
+<dt><code>pdf</code>(Portable Data Format)</dt>
+<dt><code>p2e</code>(<i>pstoedit</i> (1) frontend)</dt>
+<dt><code>sk</code>(Sketch)</dt>
+<dt><code>svg</code>(Scalable Vector Graphics)</dt>
+<dt><code>swf</code>(Shockwave Flash 3)</dt>
 </dl>
-<dt>
-</dt><dd> The supported output formats are determined when the application is built and depend upon the availability of other software (the <code>-list-output-formats</code> command can be used to determine which are supported locally).</dd>
+</dl>
+<dd> The supported output formats are determined when the application is built and depend upon the availability of other software (the <code>-list-output-formats</code> command can be used to determine which are supported locally).</dd>
 <dt><code>-preserve-width</code></dt>
 <dd> Whether to preserve line width prior to thinning.</dd>
 <dt><code>-remove-adjacent-corners</code></dt>

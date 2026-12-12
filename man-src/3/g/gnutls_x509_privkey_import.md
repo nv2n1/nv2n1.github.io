@@ -22,7 +22,7 @@ description: "gnutls_x509_privkey_import – API function"
 <dd> One of DER or PEM</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This function will convert the given DER or PEM encoded key to the native <code>gnutls_x509_privkey_t</code> format. The output will be stored in<br/>
-&nbsp;<wbr><i>key</i>&nbsp;<wbr>. </p>
+&nbsp;<i>key</i>&nbsp;. </p>
 <p> If the key is PEM encoded it should have a header that contains &quot;PRIVATE KEY&quot;. Note that this function falls back to PKCS <code>8</code> decoding without password, if the default format fails to import.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise a negative error value.</p>

@@ -211,7 +211,7 @@ UseWinList honor WinListSkip? true</pre>
 <dt><code>Mouse actions</code>: Mouse <i>Button</i> <i>Modifiers</i> <i>FunctionList</i></dt>
 <dd><i>Button</i> and <i>Modifiers</i> are exactly the same as for the fvwm <i>Mouse</i> command. </dd>
 <dt><code>Select actions</code>: Select <i>FunctionList</i></dt>
-<dd></dd></dl>
+</dl>
 <p> A <i>FunctionList</i> is a sequence of commands separated by commas. They are executed in left to right order, in one shared context &#8211; which currently only contains a pointer to the &quot;current&quot; button. If a button is selected (typically by the mouse pointer sitting on it) when the action is executed, then the current button is initialized to that button. Otherwise, it points to nothing. </p>
 <p> Most of the available commands then modify this &quot;current&quot; button, either by moving it around, making it become the selected button, or sending commands to fvwm acting on the window represented by that button. Note that while this current button is initialized to be the selected button, the selected button does not implicitly follow it around. This way, the user can send commands to various windows, without changing which button is selected. </p>
 <p> Commands take five types of arguments: <i>Integer</i>, <i>Manager</i>, <i>Window</i>, <i>Button</i>, and <i>String</i>. A <i>String</i> is a string specified exactly as for fvwm &#8211; either in quotes or as a single word not in quotes. Again, you may bind a sequence of commands to an event, by listing them separated by commas. </p>

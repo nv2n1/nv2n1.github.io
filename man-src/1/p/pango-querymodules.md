@@ -19,48 +19,38 @@ description: "pango-querymodules – Module registration utility"
 <p> If called with MODULE arguments, it looks for the specified modules. The arguments may be absolute or relative paths. </p>
 <p> At runtime, Pango looks for the loadable module information (i.e. the output of pango-querymodules) in <i>libdir</i>/pango/1.8.0/modules.cache.</p>
 <h2>OPTIONS</h2>
-<p> <code>-?</code>, <code>&#8211;help</code></p>
+<p> <code>-?</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Prints a short help text and exits.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> Prints a short help text and exits.</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Prints version information.</dd></dl>
-<p> <code>&#8211;system</code></p>
+<dd> Prints version information.</dd></dl>
+<p> <code>--system</code></p>
 <dl>
-<dt>
-</dt><dd> Do not load user-specific configuration.</dd></dl>
-<p> <code>&#8211;update-cache</code></p>
+<dd> Do not load user-specific configuration.</dd></dl>
+<p> <code>--update-cache</code></p>
 <dl>
-<dt>
-</dt><dd> Update the Pango module cache file directly, instead of writing the information to stdout.</dd></dl>
+<dd> Update the Pango module cache file directly, instead of writing the information to stdout.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> <code>PANGO_RC_FILE</code></p>
 <dl>
-<dt>
-</dt><dd> Specifies an additional rc file for the Pango configuration database, in addition to the system-wide and per-user files.</dd></dl>
+<dd> Specifies an additional rc file for the Pango configuration database, in addition to the system-wide and per-user files.</dd></dl>
 <h2>FILES</h2>
 <p> <i>sysconfdir</i>/pango/pangorc</p>
 <dl>
-<dt>
-</dt><dd> System-wide Pango configuration file.</dd></dl>
+<dd> System-wide Pango configuration file.</dd></dl>
 <p> <code>$XDG_CONFIG_HOME</code>/pango/pangorc</p>
 <dl>
-<dt>
-</dt><dd> User-specific Pango configuration file.</dd></dl>
+<dd> User-specific Pango configuration file.</dd></dl>
 <p> <i>libdir</i>/pango/1.8.0/modules.cache</p>
 <dl>
-<dt>
-</dt><dd> Location of the module cache file read by Pango.</dd></dl>
+<dd> Location of the module cache file read by Pango.</dd></dl>
 <h2>BUGS</h2>
 <p> None known yet.</p>
 <h2>AUTHORS</h2>
 <p> <code>Owen Taylor</code></p>
 <dl>
-<dt>
-</dt><dd> Developer</dd></dl>
+<dd> Developer</dd></dl>
 <p> <code>Behdad Esfahbod</code></p>
 <dl>
-<dt>
-</dt><dd> Developer</dd></dl>
+<dd> Developer</dd></dl>

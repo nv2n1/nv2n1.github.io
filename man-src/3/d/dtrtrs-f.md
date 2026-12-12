@@ -22,7 +22,7 @@ description: "dtrtrs.f –"
  A * X = B or A**T * X = B,
  where A is a triangular matrix of order N, and B is an N-by-NRHS
  matrix. A check is made to verify that A is nonsingular.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -73,7 +73,7 @@ description: "dtrtrs.f –"
  &gt; 0: if INFO = i, the i-th diagonal element of A is zero,
  indicating that the matrix is singular and the solutions
  X have not been computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

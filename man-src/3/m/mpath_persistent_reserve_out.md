@@ -18,10 +18,10 @@ description: "mpath_persistent_reserve_out"
  <i>rq_servact</i> <code>PROUT command service action. Input argument</code><br/>
  <i>rq_scope</i> <code>Persistent reservation scope. The value should be always LU_SCOPE (0h).</code><br/>
  <i>rq_type</i> <code>Persistent reservation type. The valid values of persistent reservation types are</code><br/>
-5h&nbsp;<wbr>(Write exclusive &#8211; registrants only)<br/>
-6h&nbsp;<wbr>(Exclusive access &#8211; registrants only)<br/>
-7h&nbsp;<wbr>(Write exclusive &#8211; All registrants)<br/>
-8h&nbsp;<wbr>(Exclusive access &#8211; All registrants).<br/>
+5h&nbsp;(Write exclusive &#8211; registrants only)<br/>
+6h&nbsp;(Exclusive access &#8211; registrants only)<br/>
+7h&nbsp;(Write exclusive &#8211; All registrants)<br/>
+8h&nbsp;(Exclusive access &#8211; All registrants).<br/>
  <i>paramp</i> <code>PROUT command parameter data. The paramp is a struct which describes PROUT parameter list. Caller should manage the memory allocation of this structure.</code><br/>
  <i>noisy</i> <code>Turn on debugging trace: Input argument. 0-&gt;Disable, 1-&gt;Enable.</code><br/>
  <i>verbose</i> <code>Set verbosity level. Input argument. value: 0 to 3. 0-&gt;Crits and Errors, 1-&gt;Warnings, 2-&gt;Info, 3-&gt;Debug</code> </p>
@@ -42,4 +42,4 @@ description: "mpath_persistent_reserve_out"
  <i>MPATH_PR_DMMP_ERROR</i> <code>if Device Mapper related error.(e.g Error in getting dm info) </code><br/>
  <i>MPATH_PR_OTHER</i> <code>if other error/warning has occurred(e.g transport or driver error)</code> </p>
 <h2>See Also</h2>
-<p><i>mpath_persistent_reserve_in<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>mpathpersist /usr/share/doc/mpathpersist/README</i></p>
+<p><i>mpath_persistent_reserve_in<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>mpathpersist /usr/share/doc/mpathpersist/README</i></p>

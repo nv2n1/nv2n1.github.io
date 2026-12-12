@@ -4,6 +4,7 @@ name: "sock_release"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sock_release/"
+description: "sock_release - close a socket"
 ---
 
 sock_release - close a socket
@@ -15,7 +16,7 @@ sock_release - close a socket
 <h2>Arguments</h2>
 
 <i>sock</i>
-<dl><dd></dd><dd>socket to close</dd></dl>
+<dl><dd>socket to close</dd></dl>
 
 <h2>Description</h2>
 

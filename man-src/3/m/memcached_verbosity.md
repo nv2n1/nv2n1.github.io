@@ -13,7 +13,7 @@ description: "memcached_verbosity – libmemcached Documentation"
 <h2>SYNOPSIS</h2>
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
-<dt><code>memcached_return_t memcached_verbosity(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, uint32_t<i>&nbsp;<wbr>verbosity</i>)</dt>
+<dt><code>memcached_return_t memcached_verbosity(memcached_st</code><i>&nbsp;*ptr</i>, uint32_t<i>&nbsp;verbosity</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

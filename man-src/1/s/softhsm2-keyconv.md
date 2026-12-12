@@ -10,25 +10,24 @@ description: "softhsm2-keyconv – converting from BIND to PKCS#8 key file forma
 
 <p> softhsm2-keyconv &#8211; converting from BIND to PKCS#8 key file format</p>
 <h2>SYNOPSIS</h2>
-<p> <code>softhsm2-keyconv</code> <code>&#8211;in</code> <i>path</i> <code>&#8211;out</code> <i>path</i> [<code>&#8211;pin</code> <i>PIN</i>]</p>
+<p> <code>softhsm2-keyconv</code> <code>--in</code> <i>path</i> <code>--out</code> <i>path</i> [<code>--pin</code> <i>PIN</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>softhsm2-keyconv</code> can convert BIND .private-key files to the PKCS#8 file format. This is so that you can import the PKCS#8 file into libsofthsm using the command <code>softhsm2-util</code>. If you have another file format, then <code>openssl</code> probably can help you to convert it into the PKCS#8 file format.</p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code>, <code>-h</code> Shows the help screen.</p>
+<p> <code>--help</code>, <code>-h</code> Shows the help screen.</p>
 <dl>
-<dt><code>&#8211;in </code><i>path</i></dt>
+<dt><code>--in </code><i>path</i></dt>
 <dd> The <i>path</i> to the input file.</dd>
-<dt><code>&#8211;out </code><i>path</i></dt>
+<dt><code>--out </code><i>path</i></dt>
 <dd> The <i>path</i> to the output file.</dd>
-<dt><code>&#8211;pin </code><i>PIN</i></dt>
+<dt><code>--pin </code><i>PIN</i></dt>
 <dd> The <i>PIN</i> will be used to encrypt the PKCS#8 file. If not given then the PKCS#8 file will be unencrypted.</dd>
-<dt><code>&#8211;version</code>, <code>-v</code></dt>
+<dt><code>--version</code>, <code>-v</code></dt>
 <dd> Show the version info.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> The following command can be used to convert a BIND .private-key file to a PKCS#8 file: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 softhsm2 - keyconv-- in Kexample.com.+ 007 + 05474.private
     &amp; nbsp;

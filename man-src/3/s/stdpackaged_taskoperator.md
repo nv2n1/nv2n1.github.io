@@ -4,6 +4,7 @@ name: "stdpackaged_taskoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpackaged_taskoperator/"
+description: "std::packaged_task<R(Args...)>::operator= - std::packaged_task<R(Args...)>::operator="
 ---
 
 std::packaged_task&lt;R(Args...)&gt;::operator= - std::packaged_task&lt;R(Args...)&gt;::operator=

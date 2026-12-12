@@ -17,8 +17,7 @@ description: "dsymm.f –"
 <h3>subroutine dsymm (characterSIDE, characterUPLO, integerM, integerN, double precisionALPHA, double precision, dimension(lda,*)A, integerLDA, double precision, dimension(ldb,*)B, integerLDB, double precisionBETA, double precision, dimension(ldc,*)C, integerLDC)</h3>
 <p> <code>DSYMM</code> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DSYMM  performs one of the matrix-matrix operations
     C := alpha*A*B + beta*C,
@@ -27,11 +26,10 @@ description: "dsymm.f –"
  where alpha and beta are scalars,  A is a symmetric matrix and  B and
  C are  m by n matrices.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>SIDE</i> </dd>
+<dd> <i>SIDE</i> </dd>
 <pre>
           SIDE is CHARACTER*1
            On entry,  SIDE  specifies whether  the  symmetric matrix  A
@@ -135,22 +133,19 @@ description: "dsymm.f –"
            in  the  calling  (sub)  program.   LDC  must  be  at  least
            max( 1, m ).
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   Level 3 Blas routine.
   -- Written on 8-February-1989.
@@ -159,7 +154,7 @@ description: "dsymm.f –"
      Jeremy Du Croz, Numerical Algorithms Group Ltd.
      Sven Hammarling, Numerical Algorithms Group Ltd.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 190 of file dsymm.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

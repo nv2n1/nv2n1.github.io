@@ -41,53 +41,45 @@ description: "opahostadmin"
 <dt>-S</dt>
 <dd>Securely prompts for user password on remote system. </dd>
 <dt>
-&nbsp;<wbr><i>operation</i>&nbsp;<wbr></dt>
+&nbsp;<i>operation</i>&nbsp;</dt>
 <dd>Performs the specified <i>operation</i>, which can be one or more of the following: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>load Starts initial installation of all hosts. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>upgrade Upgrades installation of all hosts. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>configipoib Creates ifcfg-ib1 using host IP address from /etc/hosts file. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>reboot Reboots hosts, ensures they go down and come back. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>sacache Confirms sacache has all hosts in it. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>ipoibping Verifies this host can ping each host through IPoIB. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>mpiperf Verifies latency and bandwidth for each host. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>mpiperfdeviation Verifies latency and bandwidth for each host against a defined threshold (or relative to average host performance). </dd>
 </dl>
 </dl>
@@ -131,27 +123,27 @@ description: "opahostadmin"
 <dd>Performs an initial installation of Intel(R) Omni-Path Software on a group of hosts. Any existing installation is uninstalled and existing configuration files are removed. Subsequently, the hosts are installed with a default Intel(R) Omni-Path Software configuration. The -I option can be used to select different install packages. Default = oftools ipoib mpi The -r option can be used to specify a release to install other than the one that this host is presently running. The <i>FF_PRODUCT</i>. <i>FF_PRODUCT_VERSION</i>.tgz file (for example, IntelOPA-Basic. <i>version</i>.tgz) is expected to exist in the directory specified by -d. Default is the current working directory. The specified software is copied to all the selected hosts and installed. </dd>
 <dt>upgrade</dt>
 <dd>Upgrades all selected hosts without modifying existing configurations. This operation is comparable to the -U option when running ./INSTALL manually. The -r option can be used to upgrade to a release different from this host. The default is to upgrade to the same release as this host. The <i>FF_PRODUCT</i>. <i>FF_PRODUCT_VERSION</i>.tgz file (for example, IntelOPA-Basic. <i>version</i>.tgz) is expected to exist in the directory specified by -d. (The default is the current working directory.) The specified software is copied to all the end nodes and installed.</dd>
-<dd></dd></dl>
+</dl>
 <p> <code>NOTE:</code> Only components that are currently installed are upgraded. This operation fails for hosts that do not have Intel(R) Omni-Path Software installed. </p>
 <dl>
 <dt>configipoib</dt>
 <dd>Creates a ifcfg-ib1 configuration file for each node using the IP address found using the resolver on the node. The standard Linux* resolver is used through the host command. (If running OFA Delta, this option configures ifcfg-ib0 .) </dd>
 <dd>If the host is not found, /etc/hosts on the node is checked. The -i option specifies an IPoIB suffix to apply to the host name to create the IPoIB host name for the node. The default suffix is -ib. The -m option specifies a netmask other than the default for the given class of IP address, such as when dividing a class A or B address into smaller IP subnets. IPoIB is configured for a static IP address and is autostarted at boot. For the Intel(R) OP Software Stack, the default /etc/sysconfig/ipoib.cfg file is used, which provides a redundant IPoIB configuration using both ports of the first HFI in the system.</dd>
-<dd></dd></dl>
+</dl>
 <p> <code>NOTE:</code> opahostadmin configipoib now supports DHCP (auto or static options) for configuring the IPoIB interface. You must specify these options in /etc/sysconfig/opa/opafastfabric.conf against the <code>FF_IPOIB_CONFIG</code> variable. If no options are found, the static IP configuration is used by default. If auto is specified, then one IP address from either static or dhcp is chosen. Static is used if the IP address can be obtained out of /etc/hosts or the resolver, otherwise DHCP is used. </p>
 <dl>
 <dt>reboot</dt>
 <dd>Reboots the given hosts and ensures they go down and come back up by pinging them during the reboot process. The ping rate is slow (5 seconds), so if the servers boot faster than this, false failures may be seen. </dd>
 <dt>sacache</dt>
 <dd>Verifies the given hosts can properly communicate with the SA and any cached SA data that is up to date. To run this command, Intel(R) Omni-Path Fabric software must be installed and running on the given hosts. The subnet manager and switches must be up. If this test fails: opacmdall &#8216;opasaquery -o desc&#8217; can be run against any problem hosts. </dd>
-<dd></dd></dl>
+</dl>
 <p> <code>NOTE:</code> This operation requires that the hosts being queried are specified by a resolvable TCP/IP host name. This operation FAILS if the selected hosts are specified by IP address. </p>
 <dl>
 <dt>ipoibping</dt>
 <dd>Verifies IPoIB basic operation by ensuring that the host can ping all other nodes through IPoIB. To run this command, Intel(R) Omni-Path Fabric software must be installed, IPoIB must be configured and running on the host, and the given hosts, the SM, and switches must be up. The -i option can specify an alternate IPoIB hostname suffix. </dd>
 <dt>mpiperf</dt>
 <dd>Verifies that MPI is operational and checks MPI end-to-end latency and bandwidth between pairs of nodes (for example, 1-2, 3-4, 5-6). Use this to verify switch latency/hops, PCI bandwidth, and overall MPI performance. The test.res file contains the results of each pair of nodes tested. </dd>
-<dd></dd></dl>
+</dl>
 <p> <code>NOTE:</code> This option is available for the Intel(R) Omni-Path Fabric Host Software OFA Delta packaging, but is not presently available for other packagings of OFED. </p>
 <dl>
 <dd>To obtain accurate results, this test should be run at a time when no other stressful applications (for example, MPI jobs or high stress file system operations) are running on the given hosts.</dd>
@@ -162,7 +154,7 @@ description: "opahostadmin"
 <dd>By default, concurrent mode is used to quickly analyze the fabric and host performance. Pairs that have 20% less bandwidth or 50% more latency than the average pair are reported as failures.</dd>
 <dd>The tool can be run in a sequential or a concurrent mode. Sequential mode runs each host against a reference host. By default, the reference host is selected based on the best performance from a quick test of the first 40 hosts. In concurrent mode, hosts are paired up and all pairs are run concurrently. Since there may be fabric contention during such a run, any poor performing pairs are then rerun sequentially against the reference host.</dd>
 <dd>Concurrent mode runs the tests in the shortest amount of time, however, the results could be slightly less accurate due to switch contention. In heavily oversubscribed fabric designs, if concurrent mode is producing unexpectedly low performance, try sequential mode.</dd>
-<dd></dd></dl>
+</dl>
 <p> <code>NOTE:</code> This option is available for the Intel(R) Omni-Path Fabric Host Software OFA Delta packaging, but is not presently available for other packagings of OFED. </p>
 <dl>
 <dd>To obtain accurate results, this test should be run at a time when no other stressful applications (for example, MPI jobs, high stress file system operations) are running on the given hosts.</dd>
@@ -177,104 +169,87 @@ description: "opahostadmin"
  [-latsize size][-c] [-b] [-v] [-vv]<br/>
  [-h reference_host] </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-bwtol Percent of bandwidth degradation allowed below average value. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-bwbidir Performs a bidirectional bandwidth test. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-bwunidir Performs a unidirectional bandwidth test (default). </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-bwdelta Limit in MB/s of bandwidth degradation allowed below average value. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-bwthres Lower limit in MB/s of bandwidth allowed. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-bwloop Number of loops to execute each bandwidth test. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-bwsize Size of message to use for bandwidth test. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-lattol Percent of latency degradation allowed above average value. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-latdelta Limit in usec of latency degradation allowed above average value. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-latthres Lower limit in usec of latency allowed. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-latloop Number of loops to execute each latency test. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-latsize Size of message to use for latency test. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-c Runs test pairs concurrently instead of the default of sequential. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-b When comparing results against tolerance and delta, uses best instead of average. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-v Verbose output. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-vv Very verbose output. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>-h Reference host to use for sequential pairing. </dd>
 </dl>
 </dl>

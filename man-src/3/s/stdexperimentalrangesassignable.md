@@ -4,6 +4,7 @@ name: "stdexperimentalrangesassignable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesassignable/"
+description: "std::experimental::ranges::Assignable - std::experimental::ranges::Assignable"
 ---
 
 std::experimental::ranges::Assignable - std::experimental::ranges::Assignable
@@ -31,8 +32,8 @@ Given
 Assignable&lt;T, U&gt; is satisfied only if * std::addressof(t = u) == std::addressof(o) (i.e., the assignment expression yields an lvalue referring to the left operand);
 
 * After evaluating t = u: 
-&nbsp;<wbr>&nbsp;o t is equal to u2, unless u is a non-const xvalue that refers to o (i.e., the assignment is a self-move-assignment), 
-&nbsp;<wbr>&nbsp;o if u is a glvalue: <pre><code>#If it is a non - const xvalue, the object to which it refers is in a valid but unspecified state;
+&nbsp;&nbsp;o t is equal to u2, unless u is a non-const xvalue that refers to o (i.e., the assignment is a self-move-assignment), 
+&nbsp;&nbsp;o if u is a glvalue: <pre><code>#If it is a non - const xvalue, the object to which it refers is in a valid but unspecified state;
 #Otherwise, the object it refers to is not modified;
 </code></pre> 
 There need not be any subsumption relationship between Assignable&lt;T, U&gt; and std::is_lvalue_reference&lt;T&gt;::value. 

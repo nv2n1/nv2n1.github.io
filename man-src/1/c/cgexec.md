@@ -19,9 +19,9 @@ description: "cgexec – run the task in given control groups"
 <p> This flag can be used multiple times to define multiple pairs of lists of controllers and relative paths. Instead of the list of all mounted controllers, the wildcard <code>b&quot;*b&quot;</code> can be used. </p>
 <p> If this option is not used, <code>cgexec</code> will automatically place the task in the right cgroup based on <code>/etc/cgrules.conf</code>. </p>
 <p> If <code>/etc/cgrules.conf</code> configuration file is used, there can be used template names. Then the control group name contains a template in destination tag (see <code>cgrules.conf</code> (5)) and if the cgroup does not exist in execution time, it is created, based on <code>/etc/cgconfig.conf</code> specification. If the specifications are not present the group is created with the default kernel values. </p>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display this help and exit. </dd>
-<dt><code>&#8211;sticky</code></dt>
+<dt><code>--sticky</code></dt>
 <dd> If running the task <code>command</code> with this option, the daemon of service cgred (cgrulesengd process) does not change both the task of the <code>command</code> and the child tasks. Without this option, the daemon does not change the task of the <code>command</code> but it changes the child tasks to the right cgroup based on <code>/etc/cgrules.conf</code> automatically. </dd>
 </dl>
 <h2>EXAMPLES</h2>

@@ -13,8 +13,7 @@ description: "handle_early_requeue_pi_wakeup – Detect early wakeup on the init
 <h2>Arguments</h2>
 <p><i>hb</i></p>
 <dl>
-<dd>
-</dd><dd>the hash_bucket futex_q was original enqueued on</dd></dl>
+<dd>the hash_bucket futex_q was original enqueued on</dd></dl>
 <p> <i>q</i></p>
 <dl>
 <dd>the futex_q woken while waiting to be requeued</dd></dl>

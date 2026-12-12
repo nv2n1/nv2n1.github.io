@@ -5,6 +5,7 @@ name: "perlintro"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlintro/"
+description: "perlintro -- a brief introduction and overview of Perl"
 ---
 
 perlintro -- a brief introduction and overview of Perl 
@@ -570,4 +571,4 @@ sub square
 
 
 <dt><a HREF="#lbAQ">AUTHOR</a>
-</dt><dd></dd></dl>
+</dt></dl>

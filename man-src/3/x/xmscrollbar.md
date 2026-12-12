@@ -690,8 +690,7 @@ description: "XmScrollBar — The ScrollBar widget class"
 <dt><code>XmNeditable</code></dt>
 <dd>Specifies how ScrollBar will react to user input. This resource can be True or False values, as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>True</code></dt>
 <dd>Allows the scrollbar to be sensitive to user input. This is the default value.</dd>
 <dt><code>False</code></dt>
@@ -699,7 +698,7 @@ description: "XmScrollBar — The ScrollBar widget class"
 </dl>
 <dd>When <code>XmNeditable</code> is used on a widget it sets the dropsite to <code>XmDROP_SITE_ACTIVE</code>.</dd>
 <dt><code>XmNincrement</code></dt>
-<dd>Specifies the amount by which the value increases or decreases when the user takes an action that moves the slider by one increment. The actual change in value is the lesser of <code>XmNincrement</code> and (previous <code>XmNvalue</code>&nbsp;<wbr>&#8211; <code>XmNminimum</code>) when the slider moves to the end of the ScrollBar with the minimum value, and the lesser of <code>XmNincrement</code> and (<code>XmNmaximum</code>&#8211; <code>XmNsliderSize</code>&nbsp;<wbr>&#8211; previous <code>XmNvalue</code>) when the slider moves to the end of the ScrollBar with the maximum value. The value of this resource must be greater than 0 (zero).</dd>
+<dd>Specifies the amount by which the value increases or decreases when the user takes an action that moves the slider by one increment. The actual change in value is the lesser of <code>XmNincrement</code> and (previous <code>XmNvalue</code>&nbsp;&#8211; <code>XmNminimum</code>) when the slider moves to the end of the ScrollBar with the minimum value, and the lesser of <code>XmNincrement</code> and (<code>XmNmaximum</code>&#8211; <code>XmNsliderSize</code>&nbsp;&#8211; previous <code>XmNvalue</code>) when the slider moves to the end of the ScrollBar with the maximum value. The value of this resource must be greater than 0 (zero).</dd>
 <dt><code>XmNincrementCallback</code></dt>
 <dd>Specifies the list of callbacks that is called when the user takes an action that moves the ScrollBar by one increment and the value increases. The reason passed to the callback is <code>XmCR_INCREMENT</code>.</dd>
 <dt><code>XmNinitialDelay</code></dt>
@@ -713,7 +712,7 @@ description: "XmScrollBar — The ScrollBar widget class"
 <dt><code>XmNpageDecrementCallback</code></dt>
 <dd>Specifies the list of callbacks that is called when the user takes an action that moves the ScrollBar by one page increment and the value decreases. The reason passed to the callback is <code>XmCR_PAGE_DECREMENT</code>.</dd>
 <dt><code>XmNpageIncrement</code></dt>
-<dd>Specifies the amount by which the value increases or decreases when the user takes an action that moves the slider by one page increment. The actual change in value is the lesser of <code>XmNpageIncrement</code> and (previous <code>XmNvalue</code>&nbsp;<wbr>&#8211; <code>XmNminimum</code>) when the slider moves to the end of the ScrollBar with the minimum value, and the lesser of <code>XmNpageIncrement</code> and (<code>XmNmaximum</code>&#8211; <code>XmNsliderSize</code>&nbsp;<wbr>&#8211; previous <code>XmNvalue</code>) when the slider moves to the end of the ScrollBar with the maximum value. The value of this resource must be greater than 0 (zero).</dd>
+<dd>Specifies the amount by which the value increases or decreases when the user takes an action that moves the slider by one page increment. The actual change in value is the lesser of <code>XmNpageIncrement</code> and (previous <code>XmNvalue</code>&nbsp;&#8211; <code>XmNminimum</code>) when the slider moves to the end of the ScrollBar with the minimum value, and the lesser of <code>XmNpageIncrement</code> and (<code>XmNmaximum</code>&#8211; <code>XmNsliderSize</code>&nbsp;&#8211; previous <code>XmNvalue</code>) when the slider moves to the end of the ScrollBar with the maximum value. The value of this resource must be greater than 0 (zero).</dd>
 <dt><code>XmNpageIncrementCallback</code></dt>
 <dd>Specifies the list of callbacks that is called when the user takes an action that moves the ScrollBar by one page increment and the value increases. The reason passed to the callback is <code>XmCR_PAGE_INCREMENT</code>.</dd>
 <dt><code>XmNprocessingDirection</code></dt>
@@ -723,8 +722,7 @@ description: "XmScrollBar — The ScrollBar widget class"
 <dt><code>XmNshowArrows</code></dt>
 <dd>Specifies whether the arrows are displayed and how they are to be displayed. This resource can take the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmEACH_SIDE</code></dt>
 <dd>Indicates that one arrow is displayed on each end of the ScrollBar slider. This corresponds to a value of True in previous releases.</dd>
 <dt><code>XmMAX_SIDE</code></dt>
@@ -738,8 +736,7 @@ description: "XmScrollBar — The ScrollBar widget class"
 <dt><code>XmNsliderMark</code></dt>
 <dd>Specifies the shape the slider is to be displayed in. This resource can take the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmETCHED_LINE</code></dt>
 <dd>Specifies the slider as an etched line.</dd>
 <dt><code>XmNONE</code></dt>
@@ -752,20 +749,18 @@ description: "XmScrollBar — The ScrollBar widget class"
 <dt><code>XmNslidingMode</code></dt>
 <dd>Specifies the mode the slider works in. There are two possible modes:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmSLIDER</code></dt>
 <dd>Allows the slider to move freely between the minimum and maximum ends of the scale. This is the default value.</dd>
 <dt><code>XmTHERMOMETER</code></dt>
 <dd>Forces the slider to be anchored to one side of the trough area.</dd></dl>
 </dl>
 <dt><code>XmNsliderSize</code></dt>
-<dd>Specifies the length of the slider between the values of 1 and (<code>XmNmaximum</code>&nbsp;<wbr>&#8211; <code>XmNminimum</code>). The value is constrained to be within these inclusive bounds. The default value is (<code>XmNmaximum</code>&nbsp;<wbr>&#8211; <code>XmNminimum</code>) divided by 10, with a minimum of 1.</dd>
+<dd>Specifies the length of the slider between the values of 1 and (<code>XmNmaximum</code>&nbsp;&#8211; <code>XmNminimum</code>). The value is constrained to be within these inclusive bounds. The default value is (<code>XmNmaximum</code>&nbsp;&#8211; <code>XmNminimum</code>) divided by 10, with a minimum of 1.</dd>
 <dt><code>XmNsliderVisual</code></dt>
 <dd>Specifies the color of the slider visual. This resource can take the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmBACKGROUND_COLOR</code></dt>
 <dd>Specifies that the slider visual is in the background color.</dd>
 <dt><code>XmFOREGROUND_COLOR</code></dt>
@@ -785,7 +780,7 @@ description: "XmScrollBar — The ScrollBar widget class"
 <dt><code>XmNtroughColor</code></dt>
 <dd>Specifies the color of the slider trough. This color defaults to the color used for selections.</dd>
 <dt><code>XmNvalue</code></dt>
-<dd>Specifies the slider&#8217;s position, between <code>XmNminimum</code> and (<code>XmNmaximum</code>&nbsp;<wbr>&#8211; <code>XmNsliderSize</code>). The value is constrained to be within these inclusive bounds. The initial value of this resource is the larger of 0 (zero) and <code>XmNminimum</code>.</dd>
+<dd>Specifies the slider&#8217;s position, between <code>XmNminimum</code> and (<code>XmNmaximum</code>&nbsp;&#8211; <code>XmNsliderSize</code>). The value is constrained to be within these inclusive bounds. The initial value of this resource is the larger of 0 (zero) and <code>XmNminimum</code>.</dd>
 <dt><code>XmNvalueChangedCallback</code></dt>
 <dd>Specifies the list of callbacks that is called when the slider is released after being dragged. These callbacks are also called in place of <code>XmNincrementCallback</code>, <code>XmNdecrementCallback</code>, <code>XmNpageIncrementCallback</code>, <code>XmNpageDecrementCallback</code>, <code>XmNtoTopCallback</code>, or <code>XmNtoBottomCallback</code> when one of these callback lists would normally be called but the value of the corresponding resource is NULL. The reason passed to the callback is <code>XmCR_VALUE_CHANGED</code>.</dd></dl>
 <h3>Inherited Resources</h3>

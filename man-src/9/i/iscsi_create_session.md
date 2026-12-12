@@ -13,8 +13,7 @@ description: "iscsi_create_session – create iscsi class session"
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>scsi host</dd></dl>
+<dd>scsi host</dd></dl>
 <p> <i>transport</i></p>
 <dl>
 <dd>iscsi transport</dd></dl>

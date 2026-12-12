@@ -20,7 +20,7 @@ description: "systemd-getty-generator – Generator for enabling getty instances
 <dl>
 <dt> 1.</dt>
 <dd>Container<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Interface</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;Interface</dd>
 <dl>
 <dd><a rel="nofollow" href="https://systemd.io/CONTAINER_INTERFACE">https://systemd.io/CONTAINER_INTERFACE</a></dd></dl>
 <dt> 2.</dt>

@@ -16,18 +16,12 @@ description: "e2pall – convert all EPS files in a LaTeX document to PDF"
 <p> <code>e2pall</code> will check to be sure that an existing PDF file is up-to-date with the EPS file, and will not run <code><a href="/docs/linux/man/1-epstopdf/">epstopdf</a></code>(1) if the PDF file is newer than the EPS file. </p>
 <h2>BUGS</h2>
 <dl>
-<dt>
-</dt><dd> Seems to be broken</dd>
-<dt>
-</dt><dd> Cannot handle \input{<i>filename</i>} or \includegraphics{<i>filename</i>} split over more than one line</dd>
-<dt>
-</dt><dd> Must be run from same directory as the LaTeX file</dd>
-<dt>
-</dt><dd> Does not look down $TEXINPUTS</dd>
-<dt>
-</dt><dd> Cannot handle documents that use \include commands</dd>
-<dt>
-</dt><dd> Assumes <i>all</i> files included with \includegraphics are EPS files</dd>
+<dd> Seems to be broken</dd>
+<dd> Cannot handle \input{<i>filename</i>} or \includegraphics{<i>filename</i>} split over more than one line</dd>
+<dd> Must be run from same directory as the LaTeX file</dd>
+<dd> Does not look down $TEXINPUTS</dd>
+<dd> Cannot handle documents that use \include commands</dd>
+<dd> Assumes <i>all</i> files included with \includegraphics are EPS files</dd>
 </dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-epstopdf/">epstopdf</a></code>(1) </p>

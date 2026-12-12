@@ -35,22 +35,21 @@ description: "helcor – Heliocentric correction of CCD output data file(s)"
 <dd> Object&#8217;s declination.</dd>
 <dt><code>-r</code></dt>
 <dd> Reverse mode (heliocentric to geocentric jd).</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Prints short help.</dd>
-<dt><code>&#8211;license</code></dt>
+<dt><code>--license</code></dt>
 <dd> Prints the license.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Prints the program name and its version.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Quiet mode &#8212; inhibits the screen printouts.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Debug mode &#8212; extends the screen printouts. </dd>
 </dl>
 <h2>EXAMPLES</h2>
 <p> The program converts geocentric julian dates in data.dat file to heliocentric dates and the resulting table stores in helioc.dat file. Object&#8217;s coordinates are R.A. = 22h 00m, DEC. = +58d 10m.</p>
 <dl>
-<dt>
-</dt><dd> <code>helcor mask=helioc.dat ra=2200 dec=5810 data.dat</code> </dd>
+<dd> <code>helcor mask=helioc.dat ra=2200 dec=5810 data.dat</code> </dd>
 </dl>
 <h2>EXIT STATUS</h2>
 <p> helcor returns a zero exist status if it succeeds to convert all specified file. Otherwise, it will stop immediately when the error occurs and returns nonzero code. </p>

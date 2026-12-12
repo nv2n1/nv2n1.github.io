@@ -13,8 +13,7 @@ description: "irq_set_msi_desc – set MSI descriptor data for an irq"
 <h2>Arguments</h2>
 <p><i>irq</i></p>
 <dl>
-<dd>
-</dd><dd>Interrupt number</dd></dl>
+<dd>Interrupt number</dd></dl>
 <p> <i>entry</i></p>
 <dl>
 <dd>Pointer to MSI descriptor data</dd></dl>

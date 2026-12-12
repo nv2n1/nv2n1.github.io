@@ -4,6 +4,7 @@ name: "stdexperimentalatomic_shared_ptrexchange"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalatomic_shared_ptrexchange/"
+description: "std::experimental::atomic_shared_ptr<T>::exchange - std::experimental::atomic_shared_ptr<T>::exchange"
 ---
 
 std::experimental::atomic_shared_ptr&lt;T&gt;::exchange - std::experimental::atomic_shared_ptr&lt;T&gt;::exchange

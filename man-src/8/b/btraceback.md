@@ -7,7 +7,7 @@ url: "/docs/linux/man/8-btraceback/"
 description: "btraceback – wrapper script around gdb and bsmtp"
 ---
 
-<p>&nbsp;<wbr>btraceback &#8211; wrapper script around gdb and bsmtp</p>
+<p>&nbsp;btraceback &#8211; wrapper script around gdb and bsmtp</p>
 <h2>Synopsis</h2>
 <p><code>btraceback </code> <i>/path/to/binary </i> <i>pid</i> </p>
 <h2>Description</h2>
@@ -21,16 +21,13 @@ description: "btraceback – wrapper script around gdb and bsmtp"
 <h2>Files</h2>
 <dl>
 <dt><i>/usr/lib/bacula/btraceback</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>The script itself.</dd></dl>
 <dt><i>/usr/sbin/btraceback</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>symbolic link to <i>/usr/lib/bacula/btraceback</i></dd></dl>
 <dt><i>/etc/bacula/scripts/btraceback.gdb</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>the GDB command batch used to output a stack trace</dd></dl>
 </dl>
 <h2>Author</h2>

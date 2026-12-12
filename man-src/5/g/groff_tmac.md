@@ -49,8 +49,7 @@ description: "groff_tmac – macro files in the roff typesetting system"
 <dt><i>fr</i></dt>
 <dd>This file adds support for French localization, including the main macro packages (me, mom, mm, and ms). Example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><i>sh#</i> groff -ms -mfr foo.ms &gt; foo.ps</dd></dl>
 </dl>
 <dd>Note that <i>fr.tmac</i> sets the input encoding to latin-9 to get proper support of the &#8216;oe&#8217; ligature.</dd>
@@ -86,16 +85,14 @@ description: "groff_tmac – macro files in the roff typesetting system"
 <dd>A single macro is provided in this file, <code>PSPIC</code>, to include a PostScript graphic in a document. The following output devices support inclusion of PS images: <code>-Tps</code>, <code>-Tdvi</code>, <code>-Thtml</code>, and <code>-Txhtml</code>; for all other devices the image is replaced with a hollow rectangle of the same size. This macro file is already loaded at start-up by <code>troff</code> so it isn&#8217;t necessary to call it explicitly.</dd>
 <dd>Syntax:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>.PSPIC</code> [<code>-L</code>|<code>-R</code>|<code>-C</code>|<code>-I</code>&nbsp;<i>n</i>] <i>file</i> [<i>width</i> [,<i>height/</i>]]</dd></dl>
 </dl>
 <dd><i>file</i> is the name of the PostScript file; <i>width</i> and <i>height</i> give the desired width and height of the image. If neither a <i>width</i> nor a <i>height</i> argument is specified, the image&#8217;s natural width (as given in the file&#8217;s bounding box) or the current line length is used as the width, whatever is smaller. The <i>width</i> and <i>height</i> arguments may have scaling indicators attached; the default scaling indicator is~<code>i</code>. This macro scales the graphic uniformly in the x and y~directions so that it is no more than <i>width</i> wide and <i>height</i> high. Option <code>-C</code> centers the graphic horizontally, which is the default. The <code>-L</code> and <code>-R</code> options cause the graphic to be left-aligned and right-aligned, respectively. The <code>-I</code> option causes the graphic to be indented by~<i>n</i> (default scaling indicator is~<code>m</code>).</dd>
 <dd>For use of <code>.PSPIC</code> within a diversion it is recommended to extend it with the following code, assuring that the diversion&#8217;s width completely covers the image&#8217;s width.</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>.am PSPIC .&nbsp;<wbr>&nbsp;vpt 0 \h'(\n[ps-offset]u + \n[ps-deswid]u)&#8217; .&nbsp;<wbr>&nbsp;sp -1 .&nbsp;<wbr>&nbsp;vpt 1 ..</dd></dl>
+<dl>
+<dd>.am PSPIC .&nbsp;&nbsp;vpt 0 \h'(\n[ps-offset]u + \n[ps-deswid]u)&#8217; .&nbsp;&nbsp;sp -1 .&nbsp;&nbsp;vpt 1 ..</dd></dl>
 </dl>
 <dt><i>ptx</i></dt>
 <dd>A single macro is provided in this file, <code>xx</code>, for formatting permuted index entries as produced by the GNU <code><a href="/docs/linux/man/1-ptx/">ptx</a></code>(1) program. In case you need a different formatting, copy the macro into your document and adapt it to your needs.</dd>
@@ -149,7 +146,7 @@ description: "groff_tmac – macro files in the roff typesetting system"
 <p>The phase when groff reads a macro is called <i>copy-in mode</i> or <i>copy mode</i> in roff-talk. This is comparable to the C~preprocessing phase during the development of a program written in the C~language. </p>
 <p> In this phase, groff interprets all backslashes; that means that all escape sequences in the macro body are interpreted and replaced by their value. For constant expressions, this is wanted, but strings and registers that might change between calls of the macro must be protected from being evaluated. This is most easily done by doubling the backslash that introduces the escape sequence. This doubling is most important for the positional parameters. For example, to print information on the arguments that were passed to the macro to the terminal, define a macro named &#8216;.print_args&#8217;, say.</p>
 <dl>
-<dd>.ds midpart was called with .de print_args .&nbsp;<wbr>&nbsp;tm&nbsp;[I]\$0[] &nbsp;\*[midpart]&nbsp;\n[.$]&nbsp;arguments: .&nbsp;<wbr>&nbsp;tm&nbsp;\$* ..</dd></dl>
+<dd>.ds midpart was called with .de print_args .&nbsp;&nbsp;tm&nbsp;[I]\$0[] &nbsp;\*[midpart]&nbsp;\n[.$]&nbsp;arguments: .&nbsp;&nbsp;tm&nbsp;\$* ..</dd></dl>
 <p> When calling this macro by</p>
 <dl>
 <dd>.print_args arg1 arg2</dd></dl>
@@ -161,23 +158,21 @@ description: "groff_tmac – macro files in the roff typesetting system"
 <h3>Draft Mode</h3>
 <p>Writing groff macros is easy when the escaping mechanism is temporarily disabled. In groff, this is done by enclosing the macro definition(s) into a pair of <code>.eo</code> and <code>.ec</code> requests. Then the body in the macro definition is just like a normal part of the document &#8212; text enhanced by calls of requests, macros, strings, registers, etc. For example, the code above can be written in a simpler way by</p>
 <dl>
-<dd>.eo .ds midpart was called with .de print_args .&nbsp;<wbr>&nbsp;tm&nbsp;[I]\$0[] &nbsp;\*[midpart]&nbsp;
-[.$]&nbsp;arguments: .&nbsp;<wbr>&nbsp;tm&nbsp;\$* .. .ec</dd></dl>
+<dd>.eo .ds midpart was called with .de print_args .&nbsp;&nbsp;tm&nbsp;[I]\$0[] &nbsp;\*[midpart]&nbsp;
+[.$]&nbsp;arguments: .&nbsp;&nbsp;tm&nbsp;\$* .. .ec</dd></dl>
 <p> Unfortunately, draft mode cannot be used universally. Although it is good enough for defining normal macros, draft mode fails with advanced applications, such as indirectly defined strings, registers, etc. An optimal way is to define and test all macros in draft mode and then do the backslash doubling as a final step; do not forget to remove the <i>.eo</i> request.</p>
 <h3>Tips for Macro Definitions</h3>
 <dl>
 <dt>&bull;</dt>
 <dd>Start every line with a dot, for example, by using the groff request <code>.nop</code> for text lines, or write your own macro that handles also text lines with a leading dot.</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>.de Text .&nbsp;<wbr>&nbsp;if (\n[.$] == 0)&nbsp;\ .&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return .&nbsp;<wbr>&nbsp;nop&nbsp;\)\$*\) ..</dd></dl>
+<dl>
+<dd>.de Text .&nbsp;&nbsp;if (\n[.$] == 0)&nbsp;\ .&nbsp;&nbsp;&nbsp;&nbsp;return .&nbsp;&nbsp;nop&nbsp;\)\$*\) ..</dd></dl>
 </dl>
 <dt>&bull;</dt>
 <dd>Write a comment macro that works both for copy-in and draft mode; for as escaping is off in draft mode, trouble might occur when normal comments are used. For example, the following macro just ignores its arguments, so it acts like a comment line:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>.de c .. .c This is like a comment line.</dd></dl>
 </dl>
 <dt>&bull;</dt>
@@ -206,24 +201,21 @@ description: "groff_tmac – macro files in the roff typesetting system"
 <dt>&bull;</dt>
 <dd>a platform-specific directory, being</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><i>/usr/:lib/:groff/:site-tmac</i></dd></dl>
 </dl>
 <dd>in this installation</dd>
 <dt>&bull;</dt>
 <dd>a site-specific (platform-independent) directory, being</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><i>/usr/:share/:groff/:site-tmac</i></dd></dl>
 </dl>
 <dd>in this installation</dd>
 <dt>&bull;</dt>
 <dd>the main tmac directory, being</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><i>/usr/:share/:groff/:1.22.4/:tmac</i></dd></dl>
 </dl>
 <dd>in this installation</dd></dl>

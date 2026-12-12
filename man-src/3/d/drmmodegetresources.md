@@ -12,7 +12,7 @@ description: "drmModeGetResources – retrieve current display configuration inf
 <pre>#include &lt;xf86drm.h&gt;</pre>
 <pre>#include &lt;xf86drmMode.h&gt;</pre>
 <dl COMPACT>
-<dt> <code>drmModeResPtr drmModeGetResources(int&nbsp;<wbr></code><i>fd</i><code>);</code></dt></dl>
+<dt> <code>drmModeResPtr drmModeGetResources(int&nbsp;</code><i>fd</i><code>);</code></dt></dl>
 <h2>Description</h2>
 <p><code>drmModeGetResources</code></p>
 <dd>allocates, populates, and returns a drmModeRes structure containing information about the current display configuration. The structure contains the following fields: </dd>

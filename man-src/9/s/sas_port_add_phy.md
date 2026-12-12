@@ -13,8 +13,7 @@ description: "sas_port_add_phy – add another phy to a port to form a wide port
 <h2>Arguments</h2>
 <p><i>port</i></p>
 <dl>
-<dd>
-</dd><dd>port to add the phy to</dd></dl>
+<dd>port to add the phy to</dd></dl>
 <p> <i>phy</i></p>
 <dl>
 <dd>phy to add</dd></dl>

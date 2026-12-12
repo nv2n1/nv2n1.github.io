@@ -18,43 +18,43 @@ description: "sg_rbuf – reads data using SCSI READ BUFFER command"
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
-<dt><code>-b</code>, <code>&#8211;buffer</code>=<i>EACH</i></dt>
+<dt><code>-b</code>, <code>--buffer</code>=<i>EACH</i></dt>
 <dd>where <i>EACH</i> is the number of bytes to be transferred by each READ BUFFER command. The default is the actual available buffer size returned by the READ BUFFER (descriptor) command. The maximum is the same as the default, hence this argument can only be used to reduce the size of each transfer to less than the device&#8217;s actual available buffer size.</dd>
-<dt><code>-d</code>, <code>&#8211;dio</code></dt>
+<dt><code>-d</code>, <code>--dio</code></dt>
 <dd>use direct IO if available. This option is only available if the <i>DEVICE</i> is a sg driver device node (e.g. /dev/sg1). In this case the sg driver will attempt to configure the DMA from the SCSI adapter to transfer directly into user memory. This will eliminate the copy via kernel buffers. If not available then this will be reported and indirect IO will be done instead.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>print usage message then exit.</dd>
-<dt><code>-m</code>, <code>&#8211;mmap</code></dt>
+<dt><code>-m</code>, <code>--mmap</code></dt>
 <dd>use memory mapped IO if available. This option is only available if the <i>DEVICE</i> is a sg driver device node (e.g. /dev/sg1). In this case the sg driver will attempt to configure the DMA from the SCSI adapter to transfer directly into user memory. This will eliminate the copy via kernel buffers.</dd>
-<dt><code>-O</code>, <code>&#8211;old</code></dt>
+<dt><code>-O</code>, <code>--old</code></dt>
 <dd>switch to older style options.</dd>
-<dt><code>-q</code>, <code>&#8211;quick</code></dt>
+<dt><code>-q</code>, <code>--quick</code></dt>
 <dd>only transfer the data into kernel buffers (typically by DMA from the SCSI adapter card) and do not move it into the user space. This option is only available if the <i>DEVICE</i> is a sg driver device node (e.g. /dev/sg1).</dd>
-<dt><code>-s</code>, <code>&#8211;size</code>=<i>OVERALL</i></dt>
+<dt><code>-s</code>, <code>--size</code>=<i>OVERALL</i></dt>
 <dd>where <i>OVERALL</i> is the size of total transfer in bytes. The default is 200 MiB (200*1024*1024 bytes). The actual number of bytes transferred may be slightly less than requested since all transfers are the same size (and an integer division is involved rounding towards zero).</dd>
-<dt><code>-t</code>, <code>&#8211;time</code></dt>
+<dt><code>-t</code>, <code>--time</code></dt>
 <dd>times the bulk data transfer component of this command. The elapsed time is printed out plus a MB/sec calculation. In this case &quot;MB&quot; is 1,000,000 bytes. The gettimeofday() system call is used internally for the time calculation.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase level of verbosity. Can be used multiple times.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print out version string then exit.</dd></dl>
 <h2>Notes</h2>
 <p>This command is typically used on modern SCSI disks which have a RAM cache in their drive electronics. If no IO to the magnetic media, or slower devices like flash RAM, is involved then the disk may be able to source data fast enough to saturate the bandwidth of the SCSI transport. The bottleneck may then be the DMA element in the HBA, the Linux drivers or the host machine&#8217;s hardware (e.g. speed of RAM). </p>
 <p> Various numeric arguments (e.g. <i>OVERALL</i>) may include multiplicative suffixes or be given in hexadecimal. See the &quot;NUMERIC ARGUMENTS&quot; section in the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p>
 <h2>Examples</h2>
 <p>On the test system /dev/sg0 corresponds to a fast disk on a U2W SCSI bus (max 80 MB/sec). The disk specifications state that its cache is 4 MB. </p>
-<p>$&nbsp;<wbr>time ./sg_rbuf&nbsp;<wbr>/dev/sg0<br/>
+<p>$&nbsp;time ./sg_rbuf&nbsp;/dev/sg0<br/>
  READ BUFFER reports: buffer capacity=3434944, </p>
-<p>&nbsp;<wbr>offset boundary=6<br/>
+<p>&nbsp;offset boundary=6<br/>
  Read 200 MiB (actual 199 MiB, 209531584 bytes), </p>
-<p>&nbsp;<wbr>buffer size=3354 KiB<br/>
+<p>&nbsp;buffer size=3354 KiB<br/>
  real 0m5.072s, user 0m0.000s, sys 0m2.280s </p>
 <p> So that is approximately 40 MB/sec at 40 % utilization. Now with the addition of the &quot;-q&quot; option this throughput improves and the utilization drops to 0%. </p>
-<p>$&nbsp;<wbr>time ./sg_rbuf -q&nbsp;<wbr>/dev/sg0<br/>
+<p>$&nbsp;time ./sg_rbuf -q&nbsp;/dev/sg0<br/>
  READ BUFFER reports: buffer capacity=3434944, </p>
-<p>&nbsp;<wbr>offset boundary=6<br/>
+<p>&nbsp;offset boundary=6<br/>
  Read 200 MiB (actual 199 MiB, 209531584 bytes), </p>
-<p>&nbsp;<wbr>buffer size=3354 KiB<br/>
+<p>&nbsp;buffer size=3354 KiB<br/>
  real 0m2.784s, user 0m0.000s, sys 0m0.000s</p>
 <h2>Exit Status</h2>
 <p>The exit status of sg_rbuf is 0 when it is successful. Otherwise see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p>

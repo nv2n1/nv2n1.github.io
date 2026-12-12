@@ -5,6 +5,7 @@ name: "drmaa_jobt"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-drmaa_jobt/"
+description: "Job template operations. - The function drmaa_allocate_job_template() SHALL allocate a new job template, returned in jt . The function..."
 ---
 
 Job template operations. - 

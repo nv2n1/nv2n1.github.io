@@ -4,6 +4,7 @@ name: "stdcall_once"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcall_once/"
+description: "std::call_once - std::call_once"
 ---
 
 std::call_once - std::call_once
@@ -30,8 +31,8 @@ Executes the Callable object f exactly once, even if called concurrently, from s
  
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If that invocation throws an exception, it is propagated to the caller of call_once, and the flag is not flipped so that another call will be attempted (such call to call_once is known as exceptional). 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If that invocation returns normally (such call to call_once is known as returning), the flag is flipped, and all other calls to call_once with the same flag are guaranteed to be passive. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If that invocation throws an exception, it is propagated to the caller of call_once, and the flag is not flipped so that another call will be attempted (such call to call_once is known as exceptional). 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If that invocation returns normally (such call to call_once is known as returning), the flag is flipped, and all other calls to call_once with the same flag are guaranteed to be passive. 
 
  
 
@@ -111,13 +112,13 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Simple example: called once 
-&nbsp;<wbr>&nbsp;throw: call_once will retry 
-&nbsp;<wbr>&nbsp;throw: call_once will retry 
-&nbsp;<wbr>&nbsp;Didn't throw, call_once will not attempt again
+&nbsp;&nbsp;Simple example: called once 
+&nbsp;&nbsp;throw: call_once will retry 
+&nbsp;&nbsp;throw: call_once will retry 
+&nbsp;&nbsp;Didn't throw, call_once will not attempt again
 
 <h2>See also</h2>
 
 once_flag helper object to ensure that call_once invokes the function only once 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 <i>(C++11)</i> 

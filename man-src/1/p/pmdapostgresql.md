@@ -31,11 +31,11 @@ description: "pmdapostgresql – PostgreSQL database PMDA"
 <dt>&bull;</dt>
 <dd> $os_user &#8211; operating system username (PMDA will run with the corresponding user id) [default: $username]</dd></dl>
 <p> Once this is setup, you can access the names and values for the postgresql performance metrics by doing the following as root: </p>
-<p>#&nbsp;<wbr>cd&nbsp;<wbr>$PCP_PMDAS_DIR/postgresql </p>
-<p>#&nbsp;<wbr>./Install </p>
+<p>#&nbsp;cd&nbsp;$PCP_PMDAS_DIR/postgresql </p>
+<p>#&nbsp;./Install </p>
 <p> To uninstall, do the following as root: </p>
-<p>#&nbsp;<wbr>cd&nbsp;<wbr>$PCP_PMDAS_DIR/postgresql </p>
-<p>#&nbsp;<wbr>./Remove </p>
+<p>#&nbsp;cd&nbsp;$PCP_PMDAS_DIR/postgresql </p>
+<p>#&nbsp;./Remove </p>
 <p> <code>pmdapostgresql</code> is launched by <i><a href="/docs/linux/man/1-pmcd/">pmcd</a></i>(1) and should never be executed directly. The Install and Remove scripts notify <i><a href="/docs/linux/man/1-pmcd/">pmcd</a></i>(1) when the agent is installed or removed.</p>
 <h2>FILES</h2>
 <dl>

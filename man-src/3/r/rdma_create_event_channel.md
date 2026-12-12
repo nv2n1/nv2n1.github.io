@@ -4,6 +4,7 @@ name: "rdma_create_event_channel"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_create_event_channel/"
+description: "rdma_create_event_channel - Open a channel used to report communication events."
 ---
 
 rdma_create_event_channel - Open a channel used to report communication events.

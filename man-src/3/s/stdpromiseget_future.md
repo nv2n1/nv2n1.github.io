@@ -4,6 +4,7 @@ name: "stdpromiseget_future"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpromiseget_future/"
+description: "std::promise<R>::get_future - std::promise<R>::get_future"
 ---
 
 std::promise&lt;R&gt;::get_future - std::promise&lt;R&gt;::get_future

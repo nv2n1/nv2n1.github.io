@@ -97,20 +97,17 @@ description: "gs – Ghostscript (PostScript and PDF language interpreter and pr
 <dt><code>&#8212;</code><i> filename arg1 &#8230;</i></dt>
 <dd> Takes the next argument as a file name as usual, but takes all remaining arguments (even if they have the syntactic form of switches) and defines the name &quot;ARGUMENTS&quot; in &quot;userdict&quot; (not &quot;systemdict&quot;) as an array of those strings, <code>before</code> running the file. When Ghostscript finishes executing the file, it exits back to the shell.</dd>
 <dt><code>-D</code><i>name</i><code>=</code><i>token</i></dt>
-<dd>
-</dd><dt> <code>-d</code><i>name</i><code>=</code><i>token</i></dt>
+<dt> <code>-d</code><i>name</i><code>=</code><i>token</i></dt>
 <dd>Define a name in &quot;systemdict&quot; with the given definition. The token must be exactly one token (as defined by the &quot;token&quot; operator) and may contain no whitespace.</dd>
 <dt><code>-D</code><i>name</i></dt>
-<dd>
-</dd><dt> <code>-d</code><i>name</i></dt>
+<dt> <code>-d</code><i>name</i></dt>
 <dd>Define a name in &quot;systemdict&quot; with value=null.</dd>
 <dt><code>-S</code><i>name</i><code>=</code><i>string</i></dt>
-<dd>
-</dd><dt> <code>-s</code><i>name</i><code>=</code><i>string</i></dt>
+<dt> <code>-s</code><i>name</i><code>=</code><i>string</i></dt>
 <dd>Define a name in &quot;systemdict&quot; with a given string as value. This is different from <code>-d</code>. For example, <code>-dname=35</code> is equivalent to the program fragment<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>/name 35 def</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/name 35 def</dd>
 <p> whereas <code>-sname=35</code> is equivalent to<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>/name (35) def</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/name (35) def</p>
 <dt><code>-P</code></dt>
 <dd> Makes Ghostscript to look first in the current directory for library files. By default, Ghostscript no longer looks in the current directory, unless, of course, the first explicitly supplied directory is &quot;.&quot; in <code>-I</code>. See also the <code>INITIALIZATION FILES</code> section below, and bundled <code>Use.htm</code> for detailed discussion on search paths and how Ghostcript finds files.</dd>
 <dt><code>-q</code></dt>
@@ -118,12 +115,11 @@ description: "gs – Ghostscript (PostScript and PDF language interpreter and pr
 <dt><code>-g</code><i>number1</i><code>x</code><i>number2</i></dt>
 <dd> Equivalent to <code>-dDEVICEWIDTH=</code><i>number1</i> and <code>-dDEVICEHEIGHT=</code><i>number2</i>. This is for the benefit of devices (such as X11 windows) that require (or allow) width and height to be specified.</dd>
 <dt><code>-r</code><i>number</i></dt>
-<dd>
-</dd><dt> <code>-r</code><i>number1</i><code>x</code><i>number2</i></dt>
+<dt> <code>-r</code><i>number1</i><code>x</code><i>number2</i></dt>
 <dd>Equivalent to <code>-dDEVICEXRESOLUTION=</code><i>number1</i> and <code>-dDEVICEYRESOLUTION=</code><i>number2</i>. This is for the benefit of devices such as printers that support multiple X and Y resolutions. If only one number is given, it is used for both X and Y resolutions.</dd>
 <dt><code>-I</code><i>directories</i></dt>
 <dd> Adds the designated list of directories at the head of the search path for library files.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> This is not really a switch, but indicates to Ghostscript that standard input is coming from a file or a pipe and not interactively from the command line. Ghostscript reads from standard input until it reaches end-of-file, executing it like any other file, and then continues with processing the command line. When the command line has been entirely processed, Ghostscript exits rather than going into its interactive mode.</dd></dl>
 <p> Note that the normal initialization file &quot;gs_init.ps&quot; makes &quot;systemdict&quot; read-only, so the values of names defined with <code>-D</code>, <code>-d</code>, <code>-S</code>, or <code>-s</code> cannot be changed (although, of course, they can be superseded by definitions in &quot;userdict&quot; or other dictionaries.)</p>
 <h2>SPECIAL NAMES</h2>

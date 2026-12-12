@@ -313,7 +313,7 @@ DEFAULT=$SAVEDEFAULT
 <p> <br/>
   <code>Variable assignment</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>VARIABLE= expression 
@@ -330,7 +330,7 @@ DEFAULT=$SAVEDEFAULT
 <p> <br/>
   <code>cc - deliver a copy of the message</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>cc expression 
@@ -342,7 +342,7 @@ DEFAULT=$SAVEDEFAULT
 <p> <br/>
   <code>dotlock - create a manual dot-lock</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>dotlock expression  {
@@ -364,7 +364,7 @@ DEFAULT=$SAVEDEFAULT
 <p> <br/>
   <code>echo - output diagnostic information</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>echo expression 
@@ -375,7 +375,7 @@ DEFAULT=$SAVEDEFAULT
 <p> <br/>
   <code>exception - trap fatal errors</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>exception {
@@ -388,7 +388,7 @@ DEFAULT=$SAVEDEFAULT
 <p> <br/>
   <code>exit - terminate filtering unconditionally</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>exit
@@ -400,7 +400,7 @@ DEFAULT=$SAVEDEFAULT
 <p> <br/>
   <code>flock - create an manual flock() lock</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>flock expression  {
@@ -421,7 +421,7 @@ DEFAULT=$SAVEDEFAULT
 <p> <br/>
   <code>foreach - iterate over text sections matched by a pattern</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>foreach /pattern/:options
@@ -447,7 +447,7 @@ foreach (expression) =~ /pattern/:options
 <p> <br/>
   <code>if - conditional execution</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>if ( expression )
@@ -517,7 +517,7 @@ elsif ( expression )
 <p> <br/>
   <code>import - access original environment variable</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>import variable 
@@ -547,7 +547,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>include - execute filtering instructions from another file</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>include expression 
@@ -559,7 +559,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>log, logfile - log message deliveries</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>logfile expression log expression 
@@ -572,7 +572,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>to - deliver message to a mailbox</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>to expression 
@@ -587,7 +587,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>while - repeatedly execute a block of statements</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>while ( expression )
@@ -601,7 +601,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>xfilter - filter message through another program</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>xfilter expression 
@@ -612,7 +612,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>|| - logical or</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>
@@ -625,7 +625,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>&amp;&amp; - logical and</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>
@@ -638,7 +638,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>&lt;, &lt;=, &gt;, &gt;=, ==, != - numerical comparison</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>
@@ -661,7 +661,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>lt, le, gt, ge, eq, ne - text comparison</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>
@@ -684,7 +684,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>| - bitwise or</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>
@@ -696,7 +696,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>&amp; - bitwise and</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>
@@ -708,7 +708,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>+, -, *, / - numerical operations</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>
@@ -723,7 +723,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>=~ /pattern/:options - pattern match against string</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>
@@ -736,7 +736,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>/pattern/:options - pattern match against message</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>/ pattern /: option 
@@ -748,7 +748,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>!, ~ - logical/bitwise not operator.</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>! expression ~ expression 
@@ -761,7 +761,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>escape(string) - escape special characters in a string.</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>
@@ -804,7 +804,7 @@ PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 <p> <br/>
   <code>getaddr(string) - extract RFC 2822 addresses from a header.</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>if ( /^From:\s*(.*)/ )
@@ -850,7 +850,7 @@ foreach /^(To|Cc): .*/
 <p> <br/>
   <code>hasaddr(string) - Search for an address.</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>if ( hasaddr( string ) )
@@ -866,7 +866,7 @@ foreach /^(To|Cc): .*/
 <p> <br/>
   <code>length (string) - length of a string</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>if (length( string ) &gt; 80)
@@ -880,7 +880,7 @@ foreach /^(To|Cc): .*/
 <p> <br/>
   <code>lookup (expr, &#8216;filename&#8217;, &#8216;options&#8217;) - read file for patterns</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>if (lookup( expr , file, &quot; option &quot;))
@@ -916,7 +916,7 @@ foreach /^(To|Cc): .*/
 <p> <br/>
   <code>substr(string,start [,count]) - return substring</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>foo=substr($foo, 1, 10)
@@ -927,7 +927,7 @@ foreach /^(To|Cc): .*/
 <p> <br/>
   <code>time - return current time</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>foo=time
@@ -938,7 +938,7 @@ foreach /^(To|Cc): .*/
 <p> <br/>
   <code>tolower(string) - Convert string to lowercase.</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>foo=tolower( string )
@@ -949,7 +949,7 @@ foreach /^(To|Cc): .*/
 <p> <br/>
   <code>toupper(string) - Convert string to uppercase.</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p>  </p>
 <pre><code>foo=toupper( string )

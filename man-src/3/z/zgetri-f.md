@@ -22,7 +22,7 @@ description: "zgetri.f –"
  computed by ZGETRF.
  This method inverts U and then computes inv(A) by solving the system
  inv(A)*L = inv(U) for inv(A).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -58,7 +58,7 @@ description: "zgetri.f –"
  &lt; 0: if INFO = -i, the i-th argument had an illegal value
  &gt; 0: if INFO = i, U(i,i) is exactly zero; the matrix is
  singular and its inverse could not be computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

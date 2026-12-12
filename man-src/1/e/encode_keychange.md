@@ -16,12 +16,9 @@ description: "encode_keychange – produce the KeyChange string for SNMPv3"
 <p> The transform is used to convert passphrase to master key for a given user (Ku), convert master key to the localized key (Kul), and to hash the old Kul with the random bits. </p>
 <p> Passphrases are obtained by examining a number of sources until success (in order listed):</p>
 <dl>
-<dt>
-</dt><dd> command line options (see <code>-N</code> and <code>-O</code> options below);</dd>
-<dt>
-</dt><dd> the file <code>$HOME/.snmp/passphrase.ek</code> which should only contain two lines with old and new passphrase;</dd>
-<dt>
-</dt><dd> standard input <code>-or-</code> user input from the terminal.</dd></dl>
+<dd> command line options (see <code>-N</code> and <code>-O</code> options below);</dd>
+<dd> the file <code>$HOME/.snmp/passphrase.ek</code> which should only contain two lines with old and new passphrase;</dd>
+<dd> standard input <code>-or-</code> user input from the terminal.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-E</code> [0x]&lt;<i>engineID</i>&gt; EngineID used for Kul generation.</dt>
@@ -40,10 +37,9 @@ description: "encode_keychange – produce the KeyChange string for SNMPv3"
 <dd> Be verbose.</dd>
 <dt><code>-V</code></dt>
 <dd> Echo passphrases to terminal.</dd></dl>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
 <h2>SEE ALSO</h2>
 <p> The localized key method is defined in RFC 2274, Sections 2.6 and A.2, and originally documented in</p>
 <dl>
-<dt>
-</dt><dd> U. Blumenthal, N. C. Hien, B. Wijnen, &quot;Key Derivation for Network Management Applications&quot;, IEEE Network Magazine, April/May issue, 1997. </dd>
+<dd> U. Blumenthal, N. C. Hien, B. Wijnen, &quot;Key Derivation for Network Management Applications&quot;, IEEE Network Magazine, April/May issue, 1997. </dd>
 </dl>

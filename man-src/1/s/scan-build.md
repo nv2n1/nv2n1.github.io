@@ -20,13 +20,13 @@ description: "scan-build – Clang static analyzer"
 <dd> Also analyze functions in #included files.</dd>
 <dt><code>-enable-checker </code><i>checker_name , &#8211;</i><code>disable-checker </code><i>checker_name</i></dt>
 <dd> Enable/disable <i>checker_name</i> See Sx CHECKERS .</dd>
-<dt><code>-h , &#8211;help</code></dt>
+<dt><code>-h , --help</code></dt>
 <dd> Display this message.</dd>
-<dt><code>&#8211;help-checkers</code></dt>
+<dt><code>--help-checkers</code></dt>
 <dd> List default checkers, see Sx CHECKERS .</dd>
-<dt><code>&#8211;html-title </code>[= <i>title</i> ]</dt>
+<dt><code>--html-title </code>[= <i>title</i> ]</dt>
 <dd> Specify the title used on generated HTML pages. A default title is generated if <i>title</i> is not specified.</dd>
-<dt><code>-k , &#8211;keep-going</code></dt>
+<dt><code>-k , --keep-going</code></dt>
 <dd> Add a &#8220;keep on going&#8221; option to <i>build_command</i> Currently supports make and xcodebuild. This is a convenience option; one can specify this behavior directly using build options.</dd>
 <dt><code>-o</code></dt>
 <dd> Target directory for HTML report files. Subdirectories will be created as needed to represent separate invocations of the analyzer. If this option is not specified, a directory is created in /tmp (TMPDIR on Mac OS X) to store the reports.</dd>
@@ -34,15 +34,15 @@ description: "scan-build – Clang static analyzer"
 <dd> Output the results as a set of <code>.plist</code> files. (By default the output of is a set of HTML files.)</dd>
 <dt><code>-plist-html</code></dt>
 <dd> Output the results as a set of HTML and .plist files</dd>
-<dt><code>&#8211;status-bugs</code></dt>
+<dt><code>--status-bugs</code></dt>
 <dd> Set exit status to 1 if it found potential bugs and 0 otherwise. By default the exit status of is that returned by <i>build_command</i></dd>
-<dt><code>&#8211;use-c++ </code>[= <i>compiler_path</i> ]</dt>
+<dt><code>--use-c++ </code>[= <i>compiler_path</i> ]</dt>
 <dd> Guess the default compiler for your C++ and Objective-C++ code. Use this option to specify an alternate compiler.</dd>
-<dt><code>&#8211;use-cc </code>[= <i>compiler_path</i> ]</dt>
+<dt><code>--use-cc </code>[= <i>compiler_path</i> ]</dt>
 <dd> Guess the default compiler for your C and Objective-C code. Use this option to specify an alternate compiler.</dd>
 <dt><code>-v</code></dt>
 <dd> Verbose output from and the analyzer. A second and third <i>v</i> increases verbosity.</dd>
-<dt><code>-V , &#8211;view</code></dt>
+<dt><code>-V , --view</code></dt>
 <dd> View analysis results in a web browser when the build completes.</dd>
 <dt><code>-constraints </code>[<i>model</i> ]</dt>
 <dd> Specify the contraint engine used by the analyzer. By default the `range&#8217; model is used. Specifying `basic&#8217; uses a simpler, less powerful constraint model used by checker-0.160 and earlier.</dd>

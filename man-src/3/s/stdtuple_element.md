@@ -4,6 +4,7 @@ name: "stdtuple_element"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtuple_element/"
+description: "std::tuple_element<std::tuple> - std::tuple_element<std::tuple>"
 ---
 
 std::tuple_element&lt;std::tuple&gt; - std::tuple_element&lt;std::tuple&gt;
@@ -54,21 +55,21 @@ using tuple_element_t = typename tuple_element&lt;I, T&gt;::type;
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; std::size_t I, class T &gt; 
-&nbsp;<wbr>&nbsp;struct tuple_element; 
+&nbsp;&nbsp;template&lt; std::size_t I, class T &gt; 
+&nbsp;&nbsp;struct tuple_element; 
 
  
-&nbsp;<wbr>&nbsp;// recursive case 
-&nbsp;<wbr>&nbsp;template&lt; std::size_t I, class Head, class... Tail &gt; 
-&nbsp;<wbr>&nbsp;struct tuple_element&lt;I, std::tuple&lt;Head, Tail...&gt;&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: std::tuple_element&lt;I-1, std::tuple&lt;Tail...&gt;&gt; { }; 
+&nbsp;&nbsp;// recursive case 
+&nbsp;&nbsp;template&lt; std::size_t I, class Head, class... Tail &gt; 
+&nbsp;&nbsp;struct tuple_element&lt;I, std::tuple&lt;Head, Tail...&gt;&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: std::tuple_element&lt;I-1, std::tuple&lt;Tail...&gt;&gt; { }; 
 
  
-&nbsp;<wbr>&nbsp;// base case 
-&nbsp;<wbr>&nbsp;template&lt; class Head, class... Tail &gt; 
-&nbsp;<wbr>&nbsp;struct tuple_element&lt;0, std::tuple&lt;Head, Tail...&gt;&gt; { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typedef Head type; 
-&nbsp;<wbr>&nbsp;};
+&nbsp;&nbsp;// base case 
+&nbsp;&nbsp;template&lt; class Head, class... Tail &gt; 
+&nbsp;&nbsp;struct tuple_element&lt;0, std::tuple&lt;Head, Tail...&gt;&gt; { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef Head type; 
+&nbsp;&nbsp;};
 
 <h2>Example</h2>
 
@@ -90,12 +91,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;true
+&nbsp;&nbsp;true
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains the type of the elements of array 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains the type of the elements of array 
 std::tuple_element&lt;std::array&gt; <i>(class template specialization)</i> 
 std::tuple_element&lt;std::pair&gt; obtains the type of the elements of pair 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template specialization)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template specialization)</i> 
 <i>(C++11)</i> 

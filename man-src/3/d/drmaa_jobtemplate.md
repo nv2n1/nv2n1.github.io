@@ -13,7 +13,7 @@ description: "drmaa_allocate_job_template, drmaa_delete_job_template, drmaa_set_
 <p> <code>#include drmaa.h</code> </p>
 <pre>
 <code>int drmaa_allocate_job_template(
-<dl><dt></dt><dd>drmaa_job_template_t **jt,
+<dl><dd>drmaa_job_template_t **jt,
 char *error_diagnosis,
 size_t error_diag_len
 </dd></dl>
@@ -22,7 +22,7 @@ size_t error_diag_len
 <p> </code></p>
 <pre>
 <code>int drmaa_delete_job_template(
-<dl><dt></dt><dd>drmaa_job_template_t *jt,
+<dl><dd>drmaa_job_template_t *jt,
 char *error_diagnosis,
 size_t error_diag_len
 </dd></dl>
@@ -68,7 +68,7 @@ size_t error_diag_len
 <p> </code></p>
 <pre>
 <code>int drmaa_get_next_attr_value(
-<dl><dt></dt><dd>drmaa_attr_values_t* values,
+<dl><dd>drmaa_attr_values_t* values,
 char *value,
 int value_len
 </dd></dl>
@@ -77,7 +77,7 @@ int value_len
 <p> </code></p>
 <pre>
 <code>int drmaa_get_num_attr_values(
-<dl><dt></dt><dd>drmaa_attr_values_t* values,
+<dl><dd>drmaa_attr_values_t* values,
 int *size
 </dd></dl>
 </code></pre>
@@ -85,7 +85,7 @@ int *size
 <p> </code></p>
 <pre>
 <code>void drmaa_release_attr_values(
-<dl><dt></dt><dd>drmaa_attr_values_t* values
+<dl><dd>drmaa_attr_values_t* values
 </dd></dl>
 </code></pre>
 <p> <code>); </p>
@@ -116,8 +116,7 @@ int *size
 <dd> If set, specifies the default xxQS_NAMExx cell to be used. To address a xxQS_NAMExx cell xxQS_NAMExx uses (in the order of precedence): </dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
+<dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
 <p> The name of the default cell, i.e. <code>default</code>. </p>
 </dl>
 </dl>

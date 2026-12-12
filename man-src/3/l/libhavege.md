@@ -11,7 +11,7 @@ description: "libhavege, havege_create, havege_run, havege_rng, havege_destroy, 
 <p> libhavege, havege_create, havege_run, havege_rng, havege_destroy, havege_status, havege_status_dump, havege_version &#8211; haveged RNG</p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt></dt></dl>
+</dl>
 <pre><code>
 #include &lt;haveged/havege.h&gt;
 H_PARAMS params = {0};
@@ -26,7 +26,7 @@ rc = havege_rng(handle, handle-&gt;io_buf, handle-&gt;i_readSz / sizeof(H_UINT))
 havege_status_dump(handle, H_SD_TOPIC_BUILD, status_buf, sizeof(status_buf));
 havege_destroy(handle);
 </code></pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>DESCRIPTION</h2>
 <p> The libhavege library provides the haveged random number generator and it&#8217;s associated tuning and testing facilities in a development sub-package. All haveged conditional build features are preserved and all haveged options not directly related to it&#8217;s daemon or file system interfaces are available. This means that the same haveged tuning and testing components are present in the library with the equivalent controls provided by the haveged command line. </p>
 <h2>API METHODS</h2>
@@ -40,13 +40,12 @@ havege_destroy(handle);
 <p> <code>int havege_run(H_PTR </code><i>hptr</i><code>);</code> </p>
 <p> Warm up the RNG and run the start-up tests. The operation succeeded if the error member of the handle is H_NOERR. A failed handle should be disposed of by a call to havege_destroy(). Possible error values: H_NOERR, H_NOCOLLECT, H_NOWALK, H_NOTESTMEM, H_NOTASK, H_NOTESTTOT, H_NOWAIT, H_NOTIMER, and any havege_rng() error. </p>
 <p> <code>void havege_status(H_PTR </code><i>hptr</i><code>, H_STATUS </code><i>hsts</i><code>);</code><br/>
-&nbsp;<wbr> Fills in the h_status structure with read-only information collected from the package build, run-time tuning, and test components.<br/>
-&nbsp;<wbr> </p>
+&nbsp; Fills in the h_status structure with read-only information collected from the package build, run-time tuning, and test components.<br/>
+&nbsp; </p>
 <p> <code>int havege_status_dump(H_PTR </code><i>hptr</i><code>, H_SD_TOPIC </code><i>topic</i><code>, char </code><i>*buf</i><code>, size_t </code><i>len</i><code>);</code> </p>
 <p> Calls havege_status() and formats standard presentations of havege status in the supplied buffer. The standard formats are: </p>
 <dl>
-<dt>
-</dt><dd> H_SD_TOPIC_BUILD </dd>
+<dd> H_SD_TOPIC_BUILD </dd>
 <p> ver: %s; arch: %s; vend: %s; build: (%s); collect: %dK </p>
 <p> H_SD_TOPIC_TUNE </p>
 <p> cpu: (%s); data: %dK (%s); inst: %dK (%s); idx: %d/%d; sz: %d/%d </p>
@@ -55,7 +54,7 @@ havege_destroy(handle);
 <p> H_SD_TOPIC_SUM </p>
 <p> fills: %d, generated: %.4g %c bytes</dl>
 <p> <code>const char *havege_version(const char *</code><i>version</i><code>);</code><br/>
-&nbsp;<wbr> Return/check library prep version. The prep version is the package version used to build the library. A null argument returns the prep version unconditionally. Using the definition of the prep string in havege.h as input returns the prep version if the header file is compatible with the library, or NULL if it is not. Intended to be called before attempting any initialization. </p>
+&nbsp; Return/check library prep version. The prep version is the package version used to build the library. A null argument returns the prep version unconditionally. Using the definition of the prep string in havege.h as input returns the prep version if the header file is compatible with the library, or NULL if it is not. Intended to be called before attempting any initialization. </p>
 <h2>NOTES</h2>
 <p> The sizes of the processor level 1 instruction and data caches are used to tune the HAVEGE algorithm for maximum sensitivity. If these sizes not specified, haveged will attempt to determine the sizes dynamically from the Linux sysfs and/or cpuid instruction with a fallback to a compiled default if no better information is not available. </p>
 <p> The haveged RNG includes a run time test facility based upon the test suite defined in the AIS-31 specification from the The German Federal Office for Information Security (Bundesamt für Sicherheit in der Informationstechnik). The test suite consists of 11 statistical tests packaged into two test suites (&quot;A&quot; and &quot;B&quot;). The tests can be run at initialization (a.k.a. a &quot;tot&quot; test), or continuously to monitor all output. Failure of a suite will abort operation unless the behavior is explicitly waived in the test setup options. </p>
@@ -81,8 +80,7 @@ havege_destroy(handle);
 <h2>FILES</h2>
 <p> Tuning information may be extracted from the following virtual file paths if tuning is required and the path exists. </p>
 <dl>
-<dt>
-</dt><dd> <i>/proc/cpuinfo</i> </dd>
+<dd> <i>/proc/cpuinfo</i> </dd>
 <p> <i>/proc/self/status</i> </p>
 <p> <i>/sys/devices/system/cpu/online</i> </p>
 <p> <i>/sys/devices/system/cpu/cpu%d/cache/index%d/level</i></dl>
@@ -90,98 +88,79 @@ havege_destroy(handle);
 <p> To enable diagnostic output, supply a msg_out callback when creating the handle. All possible errors are enumerated in havege.h and reproduced here for reference. </p>
 <p> <code>01 H_NOHANDLE</code></p>
 <dl>
-<dt>
-</dt><dd> No memory for handle </dd>
+<dd> No memory for handle </dd>
 </dl>
 <p> <code>02 H_NOBUF</code></p>
 <dl>
-<dt>
-</dt><dd> Output buffer allocation failed </dd>
+<dd> Output buffer allocation failed </dd>
 </dl>
 <p> <code>03 H_NOINIT</code></p>
 <dl>
-<dt>
-</dt><dd> Semaphore init failed </dd>
+<dd> Semaphore init failed </dd>
 </dl>
 <p> <code>04 H_NOCOLLECT</code></p>
 <dl>
-<dt>
-</dt><dd> Collector allocation failed </dd>
+<dd> Collector allocation failed </dd>
 </dl>
 <p> <code>05 H_NOWALK</code></p>
 <dl>
-<dt>
-</dt><dd> Walk buffer allocation failed </dd>
+<dd> Walk buffer allocation failed </dd>
 </dl>
 <p> <code>06 H_NOTESTSPEC</code></p>
 <dl>
-<dt>
-</dt><dd> Invalid test specification </dd>
+<dd> Invalid test specification </dd>
 </dl>
 <p> <code>07 H_NOTESTINIT</code></p>
 <dl>
-<dt>
-</dt><dd> Test setup failed </dd>
+<dd> Test setup failed </dd>
 </dl>
 <p> <code>08 H_NOTESTMEM</code></p>
 <dl>
-<dt>
-</dt><dd> Unable to allocate test memory </dd>
+<dd> Unable to allocate test memory </dd>
 </dl>
 <p> <code>09 H_NOTESTTOT</code></p>
 <dl>
-<dt>
-</dt><dd> Power on (i.e. &#8216;tot&#8217;) test failed </dd>
+<dd> Power on (i.e. &#8216;tot&#8217;) test failed </dd>
 </dl>
 <p> <code>10 H_NOTESTRUN</code></p>
 <dl>
-<dt>
-</dt><dd> Continuous test failed </dd>
+<dd> Continuous test failed </dd>
 </dl>
 <p> <code>11 H_NOCORES</code></p>
 <dl>
-<dt>
-</dt><dd> Too many cores specified </dd>
+<dd> Too many cores specified </dd>
 </dl>
 <p> <code>12 H_NOTASK</code></p>
 <dl>
-<dt>
-</dt><dd> Unable to create child task </dd>
+<dd> Unable to create child task </dd>
 </dl>
 <p> <code>13 H_NOWAIT</code></p>
 <dl>
-<dt>
-</dt><dd> sem_wait failed </dd>
+<dd> sem_wait failed </dd>
 </dl>
 <p> <code>14 H_NOPOST</code></p>
 <dl>
-<dt>
-</dt><dd> sem_post failed </dd>
+<dd> sem_post failed </dd>
 </dl>
 <p> <code>15 H_NODONE</code></p>
 <dl>
-<dt>
-</dt><dd> sem_post done failed </dd>
+<dd> sem_post done failed </dd>
 </dl>
 <p> <code>16 H_NORQST</code></p>
 <dl>
-<dt>
-</dt><dd> sem_post request failed </dd>
+<dd> sem_post request failed </dd>
 </dl>
 <p> <code>17 H_NOCOMP</code></p>
 <dl>
-<dt>
-</dt><dd> wait for completion failed </dd>
+<dd> wait for completion failed </dd>
 </dl>
 <p> <code>18 H_EXIT</code></p>
 <dl>
-<dt>
-</dt><dd> Exit signal </dd>
+<dd> Exit signal </dd>
 </dl>
 <p> <code>19 H_NOTIMER</code></p>
 <dl>
-<dt>
-</dt><dd> Timer failed </dd>
+<dd> Timer failed </dd>
 </dl>
 <h2>EXAMPLE</h2>
 <p> The following minimal program writes the contents of 16 collection buffers of random data to stdout with continuous testing. </p>
@@ -240,8 +219,7 @@ int main(void)
 <h2>SEE ALSO</h2>
 <dl>
 <dt><code><a href="/docs/linux/man/8-haveged/">haveged</a>(8)</code></dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>REFERENCES</h2>
 <p> <code><a href="/docs/linux/man/8-haveged/">haveged</a>(8)</code> references provides a basic reading list. The following links are suggested as sources for further exploration.</p>
 <dl>

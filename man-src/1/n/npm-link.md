@@ -11,8 +11,7 @@ description: "npm-link – Symlink a package folder"
 <p> <code>npm-link</code> &#8211; Symlink a package folder </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm link(in package dir)
     npm link[&lt;@scope&gt; / ]&lt;pkg&gt;[@&lt;version&gt;] alias : npm ln
@@ -28,8 +27,7 @@ npm link(in package dir)
 <p> This is handy for installing your own stuff, so that you can work on it and test it iteratively without having to continually rebuild. </p>
 <p> For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     cd ~/projects/node-redis    # go into the package directory
     npm link                    # creates global link
@@ -40,8 +38,7 @@ npm link(in package dir)
 <p> Now, any changes to ~/projects/node-redis will be reflected in ~/projects/node-bloggy/node_modules/node-redis/. Note that the link should be to the package name, not the directory name for that package. </p>
 <p> You may also shortcut the two steps in one. For example, to do the above use-case in a shorter way: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 cd ~/projects/node-bloggy  # go into the dir of your main project
 npm link ../node-redis     # link the dir of your dependency
@@ -49,8 +46,7 @@ npm link ../node-redis     # link the dir of your dependency
 </dd></dl>
 <p> The second line is the equivalent of doing: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 (cd ../node-redis; npm link)
 npm link redis
@@ -60,8 +56,7 @@ npm link redis
 <p> Note that in this case, you are referring to the directory name, <code>node-redis</code>, rather than the package name <code>redis</code>. </p>
 <p> If your linked package is scoped (see npm help <code>scope</code>) your link command must include that scope, e.g. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm link @myorg/privatepackage
 </pre>

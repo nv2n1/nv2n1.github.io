@@ -21,30 +21,30 @@ template &lt;class Source&gt;
 template &lt;class InputIt&gt;
 (4)(filesystem TS)
     path &amp;append(InputIt first, InputIt last);</code></pre>
-<p>1)&nbsp;<wbr>First, appends the preferred directory separator to this, except if any of the<br/>
+<p>1)&nbsp;First, appends the preferred directory separator to this, except if any of the<br/>
 following conditions is true:<br/>
-*&nbsp;<wbr>the separator would be redundant&nbsp;<wbr>(*this already ends with a separator)<br/>
-*&nbsp;<wbr>*this is empty, or adding it would turn a relative path to an absolute path in<br/>
+*&nbsp;the separator would be redundant&nbsp;(*this already ends with a separator)<br/>
+*&nbsp;*this is empty, or adding it would turn a relative path to an absolute path in<br/>
 some other way<br/>
-*&nbsp;<wbr>p is an empty path.<br/>
-*&nbsp;<wbr>p.native()&nbsp;<wbr>begins with a directory separator.<br/>
-Then, appends p.native()&nbsp;<wbr>to the pathname maintained by&nbsp;<wbr>*this<br/>
-2,3)&nbsp;<wbr>Same as&nbsp;<wbr><code>(1)</code>, but accepts any std::basic_string, null-terminated multicharacter<br/>
+*&nbsp;p is an empty path.<br/>
+*&nbsp;p.native()&nbsp;begins with a directory separator.<br/>
+Then, appends p.native()&nbsp;to the pathname maintained by&nbsp;*this<br/>
+2,3)&nbsp;Same as&nbsp;<code>(1)</code>, but accepts any std::basic_string, null-terminated multicharacter<br/>
 string, or an input iterator pointing to a null-terminated multicharacter sequence.<br/>
-4)&nbsp;<wbr>Same as&nbsp;<wbr><code>(1)</code>, but accepts any iterator pair that designates a multicharacter<br/>
+4)&nbsp;Same as&nbsp;<code>(1)</code>, but accepts any iterator pair that designates a multicharacter<br/>
 string. </p>
 <h2>Parameters</h2>
-<p>p&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; pathname to append<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>std::basic_string, null-terminated multicharacter string, or an input<br/>
-source&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; iterator pointing to a null-terminated multicharacter sequence, which<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>represents a path name&nbsp;<wbr>(either in portable or in native format)<br/>
-first, last&nbsp;<wbr>&nbsp;<wbr>&#8211; pair of LegacyInputIterators that specify a multicharacter sequence<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>that represents a path name</p>
+<p>p&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; pathname to append<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::basic_string, null-terminated multicharacter string, or an input<br/>
+source&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; iterator pointing to a null-terminated multicharacter sequence, which<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;represents a path name&nbsp;(either in portable or in native format)<br/>
+first, last&nbsp;&nbsp;&#8211; pair of LegacyInputIterators that specify a multicharacter sequence<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;that represents a path name</p>
 <h2>Type requirements</h2>
 <p>&#8211;<br/>
 InputIt must meet the requirements of LegacyInputIterator.<br/>
 &#8211;<br/>
-The value type of InputIt must be one of the encoded character types&nbsp;<wbr>(char, wchar_t,<br/>
+The value type of InputIt must be one of the encoded character types&nbsp;(char, wchar_t,<br/>
 char16_t and char32_t)</p>
 <h2>Return value</h2>
 <p>*this </p>
@@ -68,8 +68,8 @@ allocation fails.</p>
 &#8217;;<br/>
 }</p>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&quot;C:&quot;&nbsp;<wbr>/&nbsp;<wbr>&quot;Users&quot;&nbsp;<wbr>==&nbsp;<wbr>&quot;C:Users&quot;<br/>
-&nbsp;<wbr>&quot;C:&quot;&nbsp;<wbr>/&nbsp;<wbr>&quot;Users&quot;&nbsp;<wbr>/&nbsp;<wbr>&quot;batman&quot;&nbsp;<wbr>==&nbsp;<wbr>&quot;C:Usersatman&quot;</p>
+<p>&nbsp;&quot;C:&quot;&nbsp;/&nbsp;&quot;Users&quot;&nbsp;==&nbsp;&quot;C:Users&quot;<br/>
+&nbsp;&quot;C:&quot;&nbsp;/&nbsp;&quot;Users&quot;&nbsp;/&nbsp;&quot;batman&quot;&nbsp;==&nbsp;&quot;C:Usersatman&quot;</p>
 <h2>See also</h2>
 <pre><code>concat     concatenates two paths without introducing a directory separator
 operator+= (public member function)

@@ -4,6 +4,7 @@ name: "ncl_maplmb"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_maplmb/"
+description: "MAPLMB - Draws a limb line."
 ---
 
 MAPLMB - Draws a limb line. 

@@ -4,6 +4,7 @@ name: "device_add_disk"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-device_add_disk/"
+description: "device_add_disk - add partitioning information to kernel list"
 ---
 
 device_add_disk - add partitioning information to kernel list
@@ -15,7 +16,7 @@ device_add_disk - add partitioning information to kernel list
 <h2>Arguments</h2>
 
 <i>parent</i>
-<dl><dd></dd><dd>parent device for the disk</dd></dl>
+<dl><dd>parent device for the disk</dd></dl>
  
 
  <i>disk</i>

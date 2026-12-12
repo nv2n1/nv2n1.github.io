@@ -4,6 +4,7 @@ name: "stdexperimentalerased_type"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalerased_type/"
+description: "std::experimental::erased_type - std::experimental::erased_type"
 ---
 
 std::experimental::erased_type - std::experimental::erased_type

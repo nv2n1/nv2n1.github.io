@@ -11,8 +11,8 @@ description: "ecl – Embeddable Common LISP"
 <p> ecl &#8211; Embeddable Common LISP </p>
 <h2>SYNOPSIS</h2>
 <p> <code>ecl</code> [<code>-dir</code> <i>dir</i>] [<code>-load</code> <i>file</i>] [<code>-eval</code> <i>expr</i>]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [<code>-compile</code> <i>file</i><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [<code>-o</code> <i>ofile</i>] [<code>-c</code> [<i>cfile</i>]] [<code>-h</code> [<i>hfile</i>]] [<code>-data</code> [<i>datafile</i>]] [<code>-s</code>] [<code>-q</code>]] </p>
+ &nbsp;&nbsp;&nbsp;&nbsp; [<code>-compile</code> <i>file</i><br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code>-o</code> <i>ofile</i>] [<code>-c</code> [<i>cfile</i>]] [<code>-h</code> [<i>hfile</i>]] [<code>-data</code> [<i>datafile</i>]] [<code>-s</code>] [<code>-q</code>]] </p>
 <h2>DESCRIPTION</h2>
 <p> ECL stands for Embeddable Common-Lisp. The ECL project is an effort to modernize Giuseppe Attardi&#8217;s ECL environment to produce an implementation of the Common-Lisp language which complies to the ANSI X3J13 definition of the language. </p>
 <p> The current ECL implementation features:</p>
@@ -77,9 +77,7 @@ description: "ecl – Embeddable Common LISP"
 <dd> Default initialization files loaded at startup unless the option <code>-norc</code> is provided. (if they exist).</dd></dl>
 <h2>SEE ALSO</h2>
 <dl>
-<dt>
-</dt><dd> ANSI Common Lisp standard X3.226-1994</dd>
-<dt>
-</dt><dd> The Common Lisp HyperSpec</dd></dl>
+<dd> ANSI Common Lisp standard X3.226-1994</dd>
+<dd> The Common Lisp HyperSpec</dd></dl>
 <h2>BUGS</h2>
 <p> Probably some. Report them! </p>

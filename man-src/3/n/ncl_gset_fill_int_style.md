@@ -16,8 +16,7 @@ description: "gset_fill_int_style (Set fill area interior style) – sets the fi
 <dt>fill_int_style</dt>
 <dd>(Input) &#8211; Gives the style of fill to be used in subsequent calls to the gfill_area output primitive. Options are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GSTYLE_HOLLOW</dt>
 <dd>Hollow fill (the default)</dd>
 <dt>GSTYLE_SOLID</dt>

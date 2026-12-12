@@ -10,13 +10,13 @@ description: "dspam_clean – perform periodic maintenance of metadata"
 
 <p> dspam_clean &#8211; perform periodic maintenance of metadata</p>
 <h2>SYNOPSIS</h2>
-<p> <code>dspam_clean</code> [<code>&#8211;profile</code>=PROFILE] [<i>-s[signature_life]</i>] [<i>-p[probability_life]</i>] [<i>-u[sl,hcl,shl,ihl]</i>] [<i>user1 user2 &#8230; userN</i>] </p>
+<p> <code>dspam_clean</code> [<code>--profile</code>=PROFILE] [<i>-s[signature_life]</i>] [<i>-p[probability_life]</i>] [<i>-u[sl,hcl,shl,ihl]</i>] [<i>user1 user2 &#8230; userN</i>] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>dspam_clean</code> is used to perform periodic housecleaning on DSPAM&#8217;s metadata dictionary by deleting old or useless data. </p>
 <p> <code>dspam_clean</code> has no effect if you use the &quot;hash&quot; storage driver. In that case, you should use the tools <code>cssclean</code> and <code>csscompress</code> (which do not currently have manual pages). </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&nbsp;<wbr>&#8211;profile=</code><i>PROFILE</i></dt>
+<dt><code>&nbsp;--profile=</code><i>PROFILE</i></dt>
 <dd> Specify a storage profile from dspam.conf. The storage profile selected will be used for all database connectivity. See dspam.conf for more information. </dd>
 <dt><code>-s</code></dt>
 <dd> Performs stale signature purging. If a value is specified, the default value of 14 days will be overridden. Specifying an age of 0 will delete all signatures from the user(s) processed. </dd>
@@ -29,7 +29,7 @@ description: "dspam_clean – perform periodic maintenance of metadata"
 <p> <code>shl</code> Tokens witha single spam hit </p>
 <p> <code>ihl</code> Tokens with a single innocent hit </p>
 <p> Ages may be overridden by specifying a format string, such as -u30,15,10,10 where each number represents the respective life. Specifying a life of zero will delete all unused tokens in the category. </p>
-<dt><code>&nbsp;<wbr>user1 user2 &#8230; userN</code></dt>
+<dt><code>&nbsp;user1 user2 &#8230; userN</code></dt>
 <dd> Specify the username(s) to perform the selected maintenance operations on. If no username is specified, all users are processed. </dd>
 </dl>
 <h2>EXIT VALUE</h2>

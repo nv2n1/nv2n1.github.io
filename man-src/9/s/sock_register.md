@@ -4,6 +4,7 @@ name: "sock_register"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sock_register/"
+description: "sock_register - add a socket protocol handler"
 ---
 
 sock_register - add a socket protocol handler
@@ -15,7 +16,7 @@ sock_register - add a socket protocol handler
 <h2>Arguments</h2>
 
 <i>ops</i>
-<dl><dd></dd><dd>description of protocol</dd></dl>
+<dl><dd>description of protocol</dd></dl>
 
 <h2>Description</h2>
 

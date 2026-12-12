@@ -4,6 +4,7 @@ name: "ncl_set3"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_set3/"
+description: "SET3 - Defines the transformation from three dimensions to two dimensions."
 ---
 
 SET3 - Defines the transformation from three dimensions to two dimensions.
@@ -28,7 +29,7 @@ CALL SET3 (XMIN,XMAX,YMIN,YMAX,UMIN,UMAX,VMIN,VMAX,WMIN,WMAX,PEYE)
 </dt><dd>(input expressions of type REAL) are the limiting coordinates, in a 3-D coordinate space of the user's choosing, of the rectangular box that is to be projected. This box normally contains all of the objects whose projections are to be drawn.
 </dd><dt>PEYE
 </dt><dd>(an input array, dimensioned 3, of type REAL) is an array specifying the coordinates, in the user's 3-D coordinate system, of the eye position. The point
-</dd><dl><dd></dd><dl><dd>(PEYE(1),PEYE(2),PEYE(3))</dd></dl></dl><dd>must be outside the box defined by UMIN, UMAX, VMIN, VMAX, WMIN, and WMAX. Objects will be drawn as they appear from this point.</dd></dl>
+</dd><dl><dl><dd>(PEYE(1),PEYE(2),PEYE(3))</dd></dl></dl><dd>must be outside the box defined by UMIN, UMAX, VMIN, VMAX, WMIN, and WMAX. Objects will be drawn as they appear from this point.</dd></dl>
  
 
  The call to SET3 says what portion of the 3-D coordinate system is to be projected, from what point it is to be projected, and where the resulting picture is to be placed on the plotter frame. 

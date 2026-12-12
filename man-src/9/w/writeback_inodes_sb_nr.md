@@ -4,6 +4,7 @@ name: "writeback_inodes_sb_nr"
 section: "9"
 letter: "w"
 url: "/docs/linux/man/9-writeback_inodes_sb_nr/"
+description: "writeback_inodes_sb_nr - writeback dirty inodes from given super_block"
 ---
 
 writeback_inodes_sb_nr - writeback dirty inodes from given super_block
@@ -15,7 +16,7 @@ writeback_inodes_sb_nr - writeback dirty inodes from given super_block
 <h2>Arguments</h2>
 
 <i>sb</i>
-<dl><dd></dd><dd>the superblock</dd></dl>
+<dl><dd>the superblock</dd></dl>
  
 
  <i>nr</i>

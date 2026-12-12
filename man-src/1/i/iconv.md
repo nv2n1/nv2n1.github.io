@@ -20,25 +20,23 @@ description: "iconv – convert text from one character encoding to another"
 <dd> Use <i>from-encoding</i> for input characters.</dd>
 <dt><code>-t</code><i> to-encoding</i>, &#8211;to-code=<i>to-encoding</i></dt>
 <dd> Use <i>to-encoding</i> for output characters.</dd>
-<dt>
-</dt><dd> If the string <code>//IGNORE</code> is appended to <i>to-encoding</i>, characters that cannot be converted are discarded and an error is printed after conversion.</dd>
-<dt>
-</dt><dd> If the string <code>//TRANSLIT</code> is appended to <i>to-encoding</i>, characters being converted are transliterated when needed and possible. This means that when a character cannot be represented in the target character set, it can be approximated through one or several similar looking characters. Characters that are outside of the target character set and cannot be transliterated are replaced with a question mark (?) in the output.</dd>
-<dt><code>-l</code>, <code>&#8211;list</code></dt>
+<dd> If the string <code>//IGNORE</code> is appended to <i>to-encoding</i>, characters that cannot be converted are discarded and an error is printed after conversion.</dd>
+<dd> If the string <code>//TRANSLIT</code> is appended to <i>to-encoding</i>, characters being converted are transliterated when needed and possible. This means that when a character cannot be represented in the target character set, it can be approximated through one or several similar looking characters. Characters that are outside of the target character set and cannot be transliterated are replaced with a question mark (?) in the output.</dd>
+<dt><code>-l</code>, <code>--list</code></dt>
 <dd> List all known character set encodings.</dd>
 <dt><code>-c</code></dt>
 <dd> Silently discard characters that cannot be converted instead of terminating when encountering such characters.</dd>
 <dt><code>-o</code><i> outputfile</i>, &#8211;output=<i>outputfile</i></dt>
 <dd> Use <i>outputfile</i> for output.</dd>
-<dt><code>-s</code>, <code>&#8211;silent</code></dt>
+<dt><code>-s</code>, <code>--silent</code></dt>
 <dd> This option is ignored; it is provided only for compatibility.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Print progress information on standard error when processing multiple files.</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Print a usage summary and exit.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Print a short usage summary and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print the version number, license, and disclaimer of warranty for <code>iconv</code>.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> Zero on success, nonzero on errors.</p>

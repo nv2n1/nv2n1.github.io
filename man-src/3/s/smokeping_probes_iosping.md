@@ -4,6 +4,7 @@ name: "smokeping_probes_iosping"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_iosping/"
+description: "Smokeping::probes::IOSPing - Cisco IOS Probe for SmokePing"
 ---
 
 Smokeping::probes::IOSPing - Cisco IOS Probe for SmokePing 

@@ -4,6 +4,7 @@ name: "stdexperimentalrangespredicate"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangespredicate/"
+description: "std::experimental::ranges::Predicate - std::experimental::ranges::Predicate"
 ---
 
 std::experimental::ranges::Predicate - std::experimental::ranges::Predicate

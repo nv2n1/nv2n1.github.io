@@ -4,6 +4,7 @@ name: "grass-mesql"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-grass-mesql/"
+description: "MySQL database driver in GRASS enables GRASS to store vector attributes in MySQL embedded database without necessity to run MySQL server."
 ---
 
 MySQL database driver in GRASS enables GRASS to store vector attributes in MySQL embedded database without necessity to run MySQL server. 
@@ -13,23 +14,20 @@ MySQL database driver in GRASS enables GRASS to store vector attributes in MySQL
  GRASS modules require 2 parameters to connect to a database. Those parameters are 'driver' and 'database'. For MySQL embedded driver the parameter 'driver' should be set to value 'mesql'. The parameter 'database' is a full path to the directory where database tables are stored. The best place is a directory in the mapset. The directory must be created before use of the driver. In the name of database it is possible to use 3 variables:
 <dl>
 <dl>
-<dt>
-</dt><dd> 
-&nbsp;<wbr>$GISDBASE - path to current GISBASE
-</dd><dt>
-</dt><dd> 
-&nbsp;<wbr>$LOCATION_NAME - name of current location
-</dd><dt>
-</dt><dd> 
-&nbsp;<wbr>$MAPSET - name of current mapset</dd></dl>
+<dd> 
+&nbsp;$GISDBASE - path to current GISBASE
+</dd><dd> 
+&nbsp;$LOCATION_NAME - name of current location
+</dd><dd> 
+&nbsp;$MAPSET - name of current mapset</dd></dl>
 </dl>
  
 
  Examples of connection parameters: 
  
-&nbsp;<wbr>&nbsp;<wbr>db.connect driver=mesql database='$GISDBASE/$LOCATION_NAME/$MAPSET/mysql' 
+&nbsp;&nbsp;db.connect driver=mesql database='$GISDBASE/$LOCATION_NAME/$MAPSET/mysql' 
  
-&nbsp;<wbr>&nbsp;<wbr>db.connect driver=mesql database=/home/user1/db 
+&nbsp;&nbsp;db.connect driver=mesql database=/home/user1/db 
 
 <h2>Data types, indexes</h2>
 

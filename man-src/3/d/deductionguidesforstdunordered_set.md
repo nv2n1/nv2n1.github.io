@@ -47,8 +47,8 @@ Note: the extent to which the library determines that a type does not satisfy Le
 The size_type parameter type in these guides refers to the size_type member type of the type deduced by the deduction guide. </p>
 <h2>Example</h2>
 <p>// Run this code </p>
-<p>&nbsp;<wbr>&nbsp;#include &lt;unordered_set&gt;<br/>
-&nbsp;<wbr>&nbsp;int main() {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::unordered_set s = {1,2,3,4}; // guide #2 deduces std::unordered_set&lt;int&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::unordered_set s2(s.begin(), s.end()); // guide #1 deduces std::unordered_set&lt;int&gt;<br/>
-&nbsp;<wbr>&nbsp;}</p>
+<p>&nbsp;&nbsp;#include &lt;unordered_set&gt;<br/>
+&nbsp;&nbsp;int main() {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::unordered_set s = {1,2,3,4}; // guide #2 deduces std::unordered_set&lt;int&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::unordered_set s2(s.begin(), s.end()); // guide #1 deduces std::unordered_set&lt;int&gt;<br/>
+&nbsp;&nbsp;}</p>

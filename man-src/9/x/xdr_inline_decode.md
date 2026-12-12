@@ -10,12 +10,11 @@ description: "xdr_inline_decode – Retrieve XDR data to decode"
 <p>xdr_inline_decode &#8211; Retrieve XDR data to decode</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>__be32 * xdr_inline_decode(struct xdr_stream&nbsp;<wbr>*&nbsp;<wbr></code><i>xdr</i><code>, size_t&nbsp;<wbr></code><i>nbytes</i><code>);</code></dt></dl>
+<dt> <code>__be32 * xdr_inline_decode(struct xdr_stream&nbsp;*&nbsp;</code><i>xdr</i><code>, size_t&nbsp;</code><i>nbytes</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>xdr</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to xdr_stream struct</dd></dl>
+<dd>pointer to xdr_stream struct</dd></dl>
 <p> <i>nbytes</i></p>
 <dl>
 <dd>number of bytes of data to decode</dd></dl>

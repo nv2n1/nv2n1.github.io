@@ -15,31 +15,26 @@ description: "resolveip – resolve host name to IP address or vice versa"
 <h2>DESCRIPTION</h2>
 <dd>The <code>resolveip</code> utility resolves host names to IP addresses and vice versa. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
   <code>Note</code>  </dd>
 <p> <code>resolveip</code> is deprecated and is removed in MySQL 8.0. <code>nslookup</code>, <code>host</code>, or <code>dig</code> can be used instead. </p>
 </dl>
 <p> Invoke <code>resolveip</code> like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 shell &gt; resolveip[options]{host_name | ip - addr}...
 </code></pre>
 </dd></dl>
 <p> <code>resolveip</code> supports the following options. </p>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;help</code>, <code>&#8211;info</code>, <code>-?</code>, <code>-I</code> </dd>
+<dd> &bull; <code>--help</code>, <code>--info</code>, <code>-?</code>, <code>-I</code> </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;silent</code>, <code>-s</code> </dd>
+<dd> &bull; <code>--silent</code>, <code>-s</code> </dd>
 <p> Silent mode. Produce less output.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;version</code>, <code>-V</code> </dd>
+<dd> &bull; <code>--version</code>, <code>-V</code> </dd>
 <p> Display version information and exit.</dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 1997, 2019, Oracle and/or its affiliates. All rights reserved. </p>

@@ -56,8 +56,7 @@ description: "ANTLR3_REWRITE_RULE_ELEMENT_STREAM_struct –"
 <p> Once you start <code>next()</code>ing, do not try to add more elements. It will break the cursor tracking I believe. </p>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>pANTLR3_REWRITE_RULE_NODE_STREAM</code> </dd>
+<dd> <code>pANTLR3_REWRITE_RULE_NODE_STREAM</code> </dd>
 <p> <code>pANTLR3_REWRITE_RULE_ELEMENT_STREAM</code> </p>
 <p> <code>pANTLR3_REWRITE_RULE_SUBTREE_STREAM</code></dl>
 <p> TODO: add mechanism to detect/puke on modification after reading from stream</p>

@@ -5,6 +5,7 @@ name: "esdmon"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-esdmon/"
+description: "esdmon - The Enlightened Sound Daemon"
 ---
 
 esdmon - The Enlightened Sound Daemon 

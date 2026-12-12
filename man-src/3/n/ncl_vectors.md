@@ -4,6 +4,7 @@ name: "ncl_vectors"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_vectors/"
+description: "Vectors - Utility for creating a vector field plot given two arrays containing the vector components on a uniform grid. In addition, the user may pass in..."
 ---
 
 Vectors - Utility for creating a vector field plot given two arrays containing the vector components on a uniform grid. In addition, the user may pass in another array of scalar data defined over the same grid space independent of but presumably related in some fashion to the vector data. The utility will then color each vector based on the scalar value at the grid point. Alternatively, the user can choose to color the vectors based on vector magnitude.
@@ -36,7 +37,7 @@ The following two calls are the minimum required to create a vector field plot u
 </dd><dt>&bull;
 </dt><dd>VVGETR - Returns a parameter value of type REAL.
 </dd><dt>&bull;
-</dt><dd></dd></dl>
+</dt></dl>
  
 
  Vectors supports three obsolete routines for compatibility with old NCAR Graphics codes. The compatibility mode parameter, CPM, offers a number of options that allow considerable flexibility in making the transition to the new version of the utility. When writing new code you are encouraged not to use these entry points, since they provide less capability than the standard Vectors interface, and may eventually be phased out.

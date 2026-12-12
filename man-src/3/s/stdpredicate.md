@@ -4,6 +4,7 @@ name: "stdpredicate"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpredicate/"
+description: "std::Predicate - std::Predicate"
 ---
 
 std::Predicate - std::Predicate

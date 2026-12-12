@@ -9,7 +9,7 @@ description: "sar – Collect, report, or save system activity information."
 
 <p>sar &#8211; Collect, report, or save system activity information.</p>
 <h2>Synopsis</h2>
-<p><code>sar [ -A ] [ -B ] [ -b ] [ -C ] [ -D ] [ -d ] [ -F [ MOUNT ] ] [ -H ] [ -h ] [ -p ]</code> <code>[ -r [ ALL ] ] [ -S ] [ -t ] [ -u [ ALL ] ] [ -V ] [ -v ] [ -W ] [ -w ] [ -y ] [ -z ]</code> <code>[ &#8211;dec={ 0 | 1 | 2 } ]</code> <code>[ &#8211;dev=</code><i>dev_list </i><code>] [ &#8211;fs=</code><i>fs_list </i><code>] [ &#8211;help ] [ &#8211;human ] [ &#8211;iface=</code><i>iface_list</i> <code>] [ &#8211;pretty ] [ &#8211;sadc ] [ -I { </code><i>int_list </i><code>| SUM | ALL } ] [ -P { </code><i>cpu_list</i> <code>| ALL } ] [ -m {</code> <i>keyword</i><code>[,&#8230;] | ALL } ] [ -n { </code><i>keyword</i><code>[,&#8230;] | ALL } ] [ -q [ </code><i>keyword</i><code>[,&#8230;] | ALL ] ]</code> <code>[ -j { SID | ID | LABEL | PATH | UUID | &#8230; } ]</code> <code>[ -f [ </code><i>filename </i><code>] | -o [ </code><i>filename </i><code>] | -[0-9]+ ]</code> <code>[ -i </code><i>interval </i><code>] [ -s [ </code><i>hh</i><code>:</code><i>mm</i><code>[:</code><i>ss</i><code>]</code> <code>] ] [ -e [ </code><i>hh</i><code>:</code><i>mm</i><code>[:</code><i>ss</i><code>] ] ] [ </code><i>interval </i><code>[ </code><i>count </i><code>] ]</code> </p>
+<p><code>sar [ -A ] [ -B ] [ -b ] [ -C ] [ -D ] [ -d ] [ -F [ MOUNT ] ] [ -H ] [ -h ] [ -p ]</code> <code>[ -r [ ALL ] ] [ -S ] [ -t ] [ -u [ ALL ] ] [ -V ] [ -v ] [ -W ] [ -w ] [ -y ] [ -z ]</code> <code>[ --dec={ 0 | 1 | 2 } ]</code> <code>[ --dev=</code><i>dev_list </i><code>] [ --fs=</code><i>fs_list </i><code>] [ --help ] [ --human ] [ --iface=</code><i>iface_list</i> <code>] [ --pretty ] [ --sadc ] [ -I { </code><i>int_list </i><code>| SUM | ALL } ] [ -P { </code><i>cpu_list</i> <code>| ALL } ] [ -m {</code> <i>keyword</i><code>[,&#8230;] | ALL } ] [ -n { </code><i>keyword</i><code>[,&#8230;] | ALL } ] [ -q [ </code><i>keyword</i><code>[,&#8230;] | ALL ] ]</code> <code>[ -j { SID | ID | LABEL | PATH | UUID | &#8230; } ]</code> <code>[ -f [ </code><i>filename </i><code>] | -o [ </code><i>filename </i><code>] | -[0-9]+ ]</code> <code>[ -i </code><i>interval </i><code>] [ -s [ </code><i>hh</i><code>:</code><i>mm</i><code>[:</code><i>ss</i><code>]</code> <code>] ] [ -e [ </code><i>hh</i><code>:</code><i>mm</i><code>[:</code><i>ss</i><code>] ] ] [ </code><i>interval </i><code>[ </code><i>count </i><code>] ]</code> </p>
 <h2>Description</h2>
 <p>The <code>sar</code> command writes to standard output the contents of selected cumulative activity counters in the operating system. The accounting system, based on the values in the <i>count </i>and <i>interval</i> parameters, writes information the specified number of times spaced at the specified intervals in seconds. If the <i>interval </i>parameter is set to zero, the <code>sar</code> command displays the average statistics for the time since the system was started. If the <i>interval </i>parameter is specified without the <i>count</i> parameter, then reports are generated continuously. The collected data can also be saved in the file specified by the <code>-o </code><i>filename</i> flag, in addition to being displayed onto the screen. If <i>filename </i>is omitted, <code>sar</code> uses the standard system activity daily data file (see below). By default all the data available from the kernel are saved in the data file. </p>
 <p> The <code>sar</code> command extracts and writes to standard output records previously saved in a file. This file can be either the one specified by the <code>-f</code> flag or, by default, the standard system activity daily data file. It is also possible to enter <code>-1</code>, <code>-2 </code>etc. as an argument to <code>sar</code> to display data of that days ago. For example, <code>-1 </code>will point at the standard system activity file of yesterday. </p>
@@ -29,8 +29,7 @@ description: "sar – Collect, report, or save system activity information."
 <dt><code>-B</code></dt>
 <dd>Report paging statistics. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>pgpgin/s</dt>
 <dd>Total number of kilobytes the system paged in from disk per second.</dd>
 <dt>pgpgout/s</dt>
@@ -53,8 +52,7 @@ description: "sar – Collect, report, or save system activity information."
 <dt><code>-b</code></dt>
 <dd>Report I/O and transfer rate statistics. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>tps</dt>
 <dd>Total number of transfers per second that were issued to physical devices. A transfer is an I/O request to a physical device. Multiple logical requests can be combined into a single I/O request to the device. A transfer is of indeterminate size.</dd>
 <dt>rtps</dt>
@@ -75,10 +73,9 @@ description: "sar – Collect, report, or save system activity information."
 <dt><code>-D</code></dt>
 <dd>Use <i>saYYYYMMDD </i>instead of <i>saDD</i> as the standard system activity daily data file name. This option works only when used in conjunction with option <code>-o </code>to save data to file.</dd>
 <dt><code>-d</code></dt>
-<dd>Report activity for each block device. When data are displayed, the device name is displayed as it (should) appear in <i>/dev</i>. <code>sar </code>uses data in <i>/sys </i>to determine the device name based on its major and minor numbers. If this name resolution fails, <code>sar </code>will use name mapping controlled by <i>/etc/sysstat/sysstat.ioconf </i>file. Persistent device names can also be printed if option <code>-j</code> is used (see below). Statistics for all devices are displayed unless a restricted list is specified using option <code>&#8211;dev=</code> (see corresponding option entry). Note that disk activity depends on <code>sadc</code>&#8216;s options <code>-S DISK </code>and <code>-S XDISK</code> to be collected. The following values are displayed:</dd>
+<dd>Report activity for each block device. When data are displayed, the device name is displayed as it (should) appear in <i>/dev</i>. <code>sar </code>uses data in <i>/sys </i>to determine the device name based on its major and minor numbers. If this name resolution fails, <code>sar </code>will use name mapping controlled by <i>/etc/sysstat/sysstat.ioconf </i>file. Persistent device names can also be printed if option <code>-j</code> is used (see below). Statistics for all devices are displayed unless a restricted list is specified using option <code>--dev=</code> (see corresponding option entry). Note that disk activity depends on <code>sadc</code>&#8216;s options <code>-S DISK </code>and <code>-S XDISK</code> to be collected. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>tps</dt>
 <dd>Total number of transfers per second that were issued to physical devices. A transfer is an I/O request to a physical device. Multiple logical requests can be combined into a single I/O request to the device. A transfer is of indeterminate size.</dd>
 <dt>rkB/s</dt>
@@ -98,18 +95,17 @@ description: "sar – Collect, report, or save system activity information."
 <dt>%util</dt>
 <dd>Percentage of elapsed time during which I/O requests were issued to the device (bandwidth utilization for the device). Device saturation occurs when this value is close to 100% for devices serving requests serially. But for devices serving requests in parallel, such as RAID arrays and modern SSDs, this number does not reflect their performance limits.</dd></dl>
 </dl>
-<dt><code>&#8211;dec={ 0 | 1 | 2 }</code></dt>
+<dt><code>--dec={ 0 | 1 | 2 }</code></dt>
 <dd>Specify the number of decimal places to use (0 to 2, default value is 2).</dd>
-<dt><code>&#8211;dev=</code><i>dev_list</i></dt>
+<dt><code>--dev=</code><i>dev_list</i></dt>
 <dd>Specify the block devices for which statistics are to be displayed by <code>sar</code>. <i>dev_list </i>is a list of comma-separated device names.</dd>
 <dt><code>-e [ </code><i>hh</i><code>:</code><i>mm</i><code>[:</code><i>ss</i><code>] ]</code></dt>
 <dd>Set the ending time of the report. The default ending time is 18:00:00. Hours must be given in 24-hour format. This option can be used when data are read from or written to a file (options <code>-f </code>or <code>-o</code>).</dd>
 <dt><code>-F [ MOUNT ]</code></dt>
-<dd>Display statistics for currently mounted filesystems. Pseudo-filesystems are ignored. At the end of the report, <code>sar</code> will display a summary of all those filesystems. Use of the <code>MOUNT</code> parameter keyword indicates that mountpoint will be reported instead of filesystem device. Statistics for all filesystems are displayed unless a restricted list is specified using option <code>&#8211;fs=</code> (see corresponding option entry). Note that filesystems statistics depend on <code>sadc</code>&#8216;s option <code>-S XDISK </code> to be collected. </dd>
+<dd>Display statistics for currently mounted filesystems. Pseudo-filesystems are ignored. At the end of the report, <code>sar</code> will display a summary of all those filesystems. Use of the <code>MOUNT</code> parameter keyword indicates that mountpoint will be reported instead of filesystem device. Statistics for all filesystems are displayed unless a restricted list is specified using option <code>--fs=</code> (see corresponding option entry). Note that filesystems statistics depend on <code>sadc</code>&#8216;s option <code>-S XDISK </code> to be collected. </dd>
 <p> The following values are displayed:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>MBfsfree</dt>
 <dd>Total amount of free space in megabytes (including space available only to privileged user).</dd>
 <dt>MBfsused</dt>
@@ -127,13 +123,12 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dt><code>-f [ </code><i>filename </i><code>]</code></dt>
 <dd>Extract records from <i>filename </i>(created by the <code>-o </code><i>filename</i> flag). The default value of the <i>filename</i> parameter is the current standard system activity daily data file. If <i>filename</i> is a directory instead of a plain file then it is considered as the directory where the standard system activity daily data files are located. Option <code>-f </code>is exclusive of option <code>-o</code>.</dd>
-<dt><code>&#8211;fs=</code><i>fs_list</i></dt>
+<dt><code>--fs=</code><i>fs_list</i></dt>
 <dd>Specify the filesystems for which statistics are to be displayed by <code>sar</code>. <i>fs_list</i> is a list of comma-separated filesystem names or mountpoints.</dd>
 <dt><code>-H</code></dt>
 <dd>Report hugepages utilization statistics. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>kbhugfree</dt>
 <dd>Amount of hugepages memory in kilobytes that is not yet allocated.</dd>
 <dt>kbhugused</dt>
@@ -146,16 +141,16 @@ description: "sar – Collect, report, or save system activity information."
 <dd>Amount of surplus hugepages memory in kilobytes.</dd></dl>
 </dl>
 <dt><code>-h</code></dt>
-<dd>This option is equivalent to specifying <code>&#8211;pretty &#8211;human</code>.</dd>
-<dt><code>&#8211;help</code></dt>
+<dd>This option is equivalent to specifying <code>--pretty --human</code>.</dd>
+<dt><code>--help</code></dt>
 <dd>Display a short help message then exit.</dd>
-<dt><code>&#8211;human</code></dt>
+<dt><code>--human</code></dt>
 <dd>Print sizes in human readable format (e.g. 1.0k, 1.2M, etc.) The units displayed with this option supersede any other default units (e.g. kilobytes, sectors&#8230;) associated with the metrics.</dd>
 <dt><code>-I { </code><i>int_list </i><code>| SUM | ALL }</code></dt>
 <dd>Report statistics for interrupts. <i>int_list</i> is a list of comma-separated values or range of values (e.g., <code>0-16,35,400-</code>). The <code>SUM</code> keyword indicates that the total number of interrupts received per second is to be displayed. The <code>ALL</code> keyword indicates that statistics from all interrupts, including potential APIC interrupt sources, are to be reported. Note that interrupt statistics depend on <code>sadc</code>&#8216;s option <code>-S INT</code> to be collected.</dd>
 <dt><code>-i </code><i>interval</i></dt>
 <dd>Select data records at seconds as close as possible to the number specified by the <i>interval </i>parameter.</dd>
-<dt><code>&#8211;iface=</code><i>iface_list</i></dt>
+<dt><code>--iface=</code><i>iface_list</i></dt>
 <dd>Specify the network interfaces for which statistics are to be displayed by <code>sar</code>. <i>iface_list</i> is a list of comma-separated interface names.</dd>
 <dt><code>-j { SID | ID | LABEL | PATH | UUID | &#8230; }</code></dt>
 <dd>Display persistent device names. Use this option in conjunction with option <code>-d</code>. Keywords <code>ID</code>, <code>LABEL</code>, etc. specify the type of the persistent name. These keywords are not limited, only prerequisite is that directory with required persistent names is present in <i>/dev/disk</i>. Keyword <code>SID</code> tries to get a stable identifier to use as the device name. A stable identifier won&#8217;t change across reboots for the same physical device. If it exists, this identifier is normally the WWN (World Wide Name) of the device, as read from the <i>/dev/disk/by-id </i>directory.</dd>
@@ -164,15 +159,13 @@ description: "sar – Collect, report, or save system activity information."
 <p> Possible keywords are <code>CPU</code>, <code>FAN</code>, <code>FREQ</code>, <code>IN</code>, <code>TEMP </code>and <code>USB</code>. </p>
 <p> With the <code>CPU</code> keyword, statistics about CPU are reported. The following value is displayed:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>MHz</dt>
 <dd>Instantaneous CPU clock frequency in MHz.</dd></dl>
 </dl>
 <dd>With the <code>FAN</code> keyword, statistics about fans speed are reported. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>rpm</dt>
 <dd>Fan speed expressed in revolutions per minute.</dd>
 <dt>drpm</dt>
@@ -182,15 +175,13 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>FREQ</code> keyword, statistics about CPU clock frequency are reported. The following value is displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>wghMHz</dt>
 <dd>Weighted average CPU clock frequency in MHz. Note that the cpufreq-stats driver must be compiled in the kernel for this option to work.</dd></dl>
 </dl>
 <dd>With the <code>IN</code> keyword, statistics about voltage inputs are reported. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>inV</dt>
 <dd>Voltage input expressed in Volts.</dd>
 <dt>%in</dt>
@@ -200,8 +191,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>TEMP</code> keyword, statistics about devices temperature are reported. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>degC</dt>
 <dd>Device temperature expressed in degrees Celsius.</dd>
 <dt>%temp</dt>
@@ -211,8 +201,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>USB </code>keyword, the <code>sar</code> command takes a snapshot of all the USB devices currently plugged into the system. At the end of the report, <code>sar</code> will display a summary of all those USB devices. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>BUS</dt>
 <dd>Root hub number of the USB device.</dd>
 <dt>idvendor</dt>
@@ -230,10 +219,9 @@ description: "sar – Collect, report, or save system activity information."
 <dt><code>-n { </code><i>keyword</i><code>[,&#8230;] | ALL }</code></dt>
 <dd>Report network statistics. </dd>
 <p> Possible keywords are <code>DEV</code>, <code>EDEV</code>, <code>FC</code>, <code>ICMP</code>, <code>EICMP</code>, <code>ICMP6</code>, <code>EICMP6</code>, <code>IP</code>, <code>EIP</code>, <code>IP6</code>, <code>EIP6</code>, <code>NFS</code>, <code>NFSD</code>, <code>SOCK</code>, <code>SOCK6</code>, <code>SOFT</code>, <code>TCP</code>, <code>ETCP</code>, <code>UDP </code>and <code>UDP6</code>. </p>
-<p> With the <code>DEV</code> keyword, statistics from the network devices are reported. Statistics for all network interfaces are displayed unless a restricted list is specified using option <code>&#8211;iface=</code> (see corresponding option entry). The following values are displayed:</p>
+<p> With the <code>DEV</code> keyword, statistics from the network devices are reported. Statistics for all network interfaces are displayed unless a restricted list is specified using option <code>--iface=</code> (see corresponding option entry). The following values are displayed:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>IFACE</dt>
 <dd>Name of the network interface for which statistics are reported.</dd>
 <dt>rxpck/s</dt>
@@ -253,10 +241,9 @@ description: "sar – Collect, report, or save system activity information."
 <dt>%ifutil</dt>
 <dd>Utilization percentage of the network interface. For half-duplex interfaces, utilization is calculated using the sum of rxkB/s and txkB/s as a percentage of the interface speed. For full-duplex, this is the greater of rxkB/S or txkB/s.</dd></dl>
 </dl>
-<dd>With the <code>EDEV</code> keyword, statistics on failures (errors) from the network devices are reported. Statistics for all network interfaces are displayed unless a restricted list is specified using option <code>&#8211;iface=</code> (see corresponding option entry). The following values are displayed:</dd>
+<dd>With the <code>EDEV</code> keyword, statistics on failures (errors) from the network devices are reported. Statistics for all network interfaces are displayed unless a restricted list is specified using option <code>--iface=</code> (see corresponding option entry). The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>IFACE</dt>
 <dd>Name of the network interface for which statistics are reported.</dd>
 <dt>rxerr/s</dt>
@@ -280,8 +267,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>FC</code> keyword, statistics about fibre channel traffic are reported. Note that fibre channel statistics depend on <code>sadc</code>&#8216;s option <code>-S DISK</code> to be collected. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>FCHOST</dt>
 <dd>Name of the fibre channel host bus adapter (HBA) interface for which statistics are reported.</dd>
 <dt>fch_rxf/s</dt>
@@ -295,8 +281,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>ICMP</code> keyword, statistics about ICMPv4 network traffic are reported. Note that ICMPv4 statistics depend on <code>sadc</code>&#8216;s option <code>-S SNMP</code> to be collected. The following values are displayed (formal SNMP names between square brackets):</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>imsg/s</dt>
 <dd>The total number of ICMP messages which the entity received per second [icmpInMsgs]. Note that this counter includes all those counted by ierr/s.</dd>
 <dt>omsg/s</dt>
@@ -328,8 +313,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>EICMP</code> keyword, statistics about ICMPv4 error messages are reported. Note that ICMPv4 statistics depend on <code>sadc</code>&#8216;s option <code>-S SNMP</code> to be collected. The following values are displayed (formal SNMP names between square brackets):</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>ierr/s</dt>
 <dd>The number of ICMP messages per second which the entity received but determined as having ICMP-specific errors (bad ICMP checksums, bad length, etc.) [icmpInErrors].</dd>
 <dt>oerr/s</dt>
@@ -357,8 +341,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>ICMP6</code> keyword, statistics about ICMPv6 network traffic are reported. Note that ICMPv6 statistics depend on <code>sadc</code>&#8216;s option <code>-S IPV6</code> to be collected. The following values are displayed (formal SNMP names between square brackets):</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>imsg6/s</dt>
 <dd>The total number of ICMP messages received by the interface per second which includes all those counted by ierr6/s [ipv6IfIcmpInMsgs].</dd>
 <dt>omsg6/s</dt>
@@ -396,8 +379,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>EICMP6</code> keyword, statistics about ICMPv6 error messages are reported. Note that ICMPv6 statistics depend on <code>sadc</code>&#8216;s option <code>-S IPV6</code> to be collected. The following values are displayed (formal SNMP names between square brackets):</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>ierr6/s</dt>
 <dd>The number of ICMP messages per second which the interface received but determined as having ICMP-specific errors (bad ICMP checksums, bad length, etc.) [ipv6IfIcmpInErrors]</dd>
 <dt>idtunr6/s</dt>
@@ -423,8 +405,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>IP</code> keyword, statistics about IPv4 network traffic are reported. Note that IPv4 statistics depend on <code>sadc</code>&#8216;s option <code>-S SNMP</code> to be collected. The following values are displayed (formal SNMP names between square brackets):</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>irec/s</dt>
 <dd>The total number of input datagrams received from interfaces per second, including those received in error [ipInReceives].</dd>
 <dt>fwddgm/s</dt>
@@ -444,8 +425,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>EIP</code> keyword, statistics about IPv4 network errors are reported. Note that IPv4 statistics depend on <code>sadc</code>&#8216;s option <code>-S SNMP</code> to be collected. The following values are displayed (formal SNMP names between square brackets):</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>ihdrerr/s</dt>
 <dd>The number of input datagrams discarded per second due to errors in their IP headers, including bad checksums, version number mismatch, other format errors, time-to-live exceeded, errors discovered in processing their IP options, etc. [ipInHdrErrors]</dd>
 <dt>iadrerr/s</dt>
@@ -465,8 +445,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>IP6</code> keyword, statistics about IPv6 network traffic are reported. Note that IPv6 statistics depend on <code>sadc</code>&#8216;s option <code>-S IPV6</code> to be collected. The following values are displayed (formal SNMP names between square brackets):</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>irec6/s</dt>
 <dd>The total number of input datagrams received from interfaces per second, including those received in error [ipv6IfStatsInReceives].</dd>
 <dt>fwddgm6/s</dt>
@@ -490,8 +469,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>EIP6</code> keyword, statistics about IPv6 network errors are reported. Note that IPv6 statistics depend on <code>sadc</code>&#8216;s option <code>-S IPV6</code> to be collected. The following values are displayed (formal SNMP names between square brackets):</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>ihdrer6/s</dt>
 <dd>The number of input datagrams discarded per second due to errors in their IPv6 headers, including version number mismatch, other format errors, hop count exceeded, errors discovered in processing their IPv6 options, etc. [ipv6IfStatsInHdrErrors]</dd>
 <dt>iadrer6/s</dt>
@@ -517,8 +495,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>NFS</code> keyword, statistics about NFS client activity are reported. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>call/s</dt>
 <dd>Number of RPC requests made per second.</dd>
 <dt>retrans/s</dt>
@@ -534,8 +511,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>NFSD</code> keyword, statistics about NFS server activity are reported. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>scall/s</dt>
 <dd>Number of RPC requests received per second.</dd>
 <dt>badcall/s</dt>
@@ -561,8 +537,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>SOCK</code> keyword, statistics on sockets in use are reported (IPv4). The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>totsck</dt>
 <dd>Total number of sockets used by the system.</dd>
 <dt>tcpsck</dt>
@@ -578,8 +553,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>SOCK6</code> keyword, statistics on sockets in use are reported (IPv6). Note that IPv6 statistics depend on <code>sadc</code>&#8216;s option <code>-S IPV6</code> to be collected. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>tcp6sck</dt>
 <dd>Number of TCPv6 sockets currently in use.</dd>
 <dt>udp6sck</dt>
@@ -591,8 +565,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>SOFT</code> keyword, statistics about software-based network processing are reported. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>total/s</dt>
 <dd>The total number of network frames processed per second.</dd>
 <dt>dropd/s</dt>
@@ -606,8 +579,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>TCP</code> keyword, statistics about TCPv4 network traffic are reported. Note that TCPv4 statistics depend on <code>sadc</code>&#8216;s option <code>-S SNMP</code> to be collected. The following values are displayed (formal SNMP names between square brackets):</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>active/s</dt>
 <dd>The number of times TCP connections have made a direct transition to the SYN-SENT state from the CLOSED state per second [tcpActiveOpens].</dd>
 <dt>passive/s</dt>
@@ -619,8 +591,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>ETCP</code> keyword, statistics about TCPv4 network errors are reported. Note that TCPv4 statistics depend on <code>sadc</code>&#8216;s option <code>-S SNMP</code> to be collected. The following values are displayed (formal SNMP names between square brackets):</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>atmptf/s</dt>
 <dd>The number of times per second TCP connections have made a direct transition to the CLOSED state from either the SYN-SENT state or the SYN-RCVD state, plus the number of times per second TCP connections have made a direct transition to the LISTEN state from the SYN-RCVD state [tcpAttemptFails].</dd>
 <dt>estres/s</dt>
@@ -634,8 +605,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>UDP</code> keyword, statistics about UDPv4 network traffic are reported. Note that UDPv4 statistics depend on <code>sadc</code>&#8216;s option <code>-S SNMP</code> to be collected. The following values are displayed (formal SNMP names between square brackets):</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>idgm/s</dt>
 <dd>The total number of UDP datagrams delivered per second to UDP users [udpInDatagrams].</dd>
 <dt>odgm/s</dt>
@@ -647,8 +617,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>UDP6</code> keyword, statistics about UDPv6 network traffic are reported. Note that UDPv6 statistics depend on <code>sadc</code>&#8216;s option <code>-S IPV6</code> to be collected. The following values are displayed (formal SNMP names between square brackets):</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>idgm6/s</dt>
 <dd>The total number of UDP datagrams delivered per second to UDP users [udpInDatagrams].</dd>
 <dt>odgm6/s</dt>
@@ -663,15 +632,14 @@ description: "sar – Collect, report, or save system activity information."
 <dd>Save the readings in the file in binary form. Each reading is in a separate record. The default value of the <i>filename</i> parameter is the current standard system activity daily data file. If <i>filename</i> is a directory instead of a plain file then it is considered as the directory where the standard system activity daily data files are located. Option <code>-o </code>is exclusive of option <code>-f</code>. All the data available from the kernel are saved in the file (in fact, <code>sar </code>calls its data collector <code>sadc </code>with the option <code>-S ALL</code>. See <code><a href="/docs/linux/man/8-sadc/">sadc</a></code>(8) manual page).</dd>
 <dt><code>-P { </code><i>cpu_list </i><code>| ALL }</code></dt>
 <dd>Report per-processor statistics for the specified processor or processors. <i>cpu_list</i> is a list of comma-separated values or range of values (e.g., <code>0,2,4-7,12-</code>). Note that processor 0 is the first processor, and processor <code>all</code> is the global average among all processors. Specifying the <code>ALL</code> keyword reports statistics for each individual processor, and globally for all processors. Offline processors are not displayed.</dd>
-<dt><code>-p</code>, <code>&#8211;pretty</code></dt>
+<dt><code>-p</code>, <code>--pretty</code></dt>
 <dd>Make reports easier to read by a human. This option may be especially useful when displaying e.g., network interfaces or block devices statistics.</dd>
 <dt><code>-q [ </code><i>keyword</i><code>[,&#8230;] | ALL ]</code></dt>
 <dd>Report system load and pressure-stall statistics. </dd>
 <p> Possible keywords are <code>CPU</code>, <code>IO</code>, <code>LOAD</code>, <code>MEM </code>and PSI . </p>
 <p> With the <code>CPU</code> keyword, CPU pressure statistics are reported. The following values are displayed:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>%scpu-10</dt>
 <dd>Percentage of the time that at least some runnable tasks were delayed because the CPU was unavailable to them, over the last 10 second window.</dd>
 <dt>%scpu-60</dt>
@@ -683,8 +651,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>IO</code> keyword, I/O pressure statistics are reported. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>%sio-10</dt>
 <dd>Percentage of the time that at least some tasks lost waiting for I/O, over the last 10 second window.</dd>
 <dt>%sio-60</dt>
@@ -704,8 +671,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>LOAD</code> keyword, queue length and load averages statistics are reported. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>runq-sz</dt>
 <dd>Run queue length (number of tasks running or waiting for run time).</dd>
 <dt>plist-sz</dt>
@@ -721,8 +687,7 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dd>With the <code>MEM</code> keyword, memory pressure statistics are reported. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>%smem-10</dt>
 <dd>Percentage of the time during which at least some tasks were waiting for memory resources, over the last 10 second window.</dd>
 <dt>%smem-60</dt>
@@ -745,8 +710,7 @@ description: "sar – Collect, report, or save system activity information."
 <dt><code>-r [ ALL ]</code></dt>
 <dd>Report memory utilization statistics. The <code>ALL</code> keyword indicates that all the memory fields should be displayed. The following values may be displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>kbmemfree</dt>
 <dd>Amount of free memory available in kilobytes.</dd>
 <dt>kbavail</dt>
@@ -783,8 +747,7 @@ description: "sar – Collect, report, or save system activity information."
 <dt><code>-S</code></dt>
 <dd>Report swap space utilization statistics. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>kbswpfree</dt>
 <dd>Amount of free swap space in kilobytes.</dd>
 <dt>kbswpused</dt>
@@ -798,15 +761,14 @@ description: "sar – Collect, report, or save system activity information."
 </dl>
 <dt><code>-s [ </code><i>hh</i><code>:</code><i>mm</i><code>[:</code><i>ss</i><code>] ]</code></dt>
 <dd>Set the starting time of the data, causing the <code>sar</code> command to extract records time-tagged at, or following, the time specified. The default starting time is 08:00:00. Hours must be given in 24-hour format. This option can be used only when data are read from a file (option <code>-f</code>).</dd>
-<dt><code>&#8211;sadc</code></dt>
+<dt><code>--sadc</code></dt>
 <dd>Indicate which data collector is called by <code>sar</code>. If the data collector is sought in <code>PATH</code> then enter &quot;which sadc&quot; to know where it is located.</dd>
 <dt><code>-t</code></dt>
 <dd>When reading data from a daily data file, indicate that <code>sar</code> should display the timestamps in the original local time of the data file creator. Without this option, the <code>sar</code> command displays the timestamps in the user&#8217;s locale time.</dd>
 <dt><code>-u [ ALL ]</code></dt>
 <dd>Report CPU utilization. The <code>ALL</code> keyword indicates that all the CPU fields should be displayed. The report may show the following fields:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>%user</dt>
 <dd>Percentage of CPU utilization that occurred while executing at the user level (application). Note that this field includes time spent running virtual processors.</dd>
 <dt>%usr</dt>
@@ -837,8 +799,7 @@ description: "sar – Collect, report, or save system activity information."
 <dt><code>-v</code></dt>
 <dd>Report status of inode, file and other kernel tables. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>dentunusd</dt>
 <dd>Number of unused cache entries in the directory cache.</dd>
 <dt>file-nr</dt>
@@ -851,8 +812,7 @@ description: "sar – Collect, report, or save system activity information."
 <dt><code>-W</code></dt>
 <dd>Report swapping statistics. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>pswpin/s</dt>
 <dd>Total number of swap pages the system brought in per second.</dd>
 <dt>pswpout/s</dt>
@@ -861,8 +821,7 @@ description: "sar – Collect, report, or save system activity information."
 <dt><code>-w</code></dt>
 <dd>Report task creation and system switching activity. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>proc/s</dt>
 <dd>Total number of tasks created per second.</dd>
 <dt>cswch/s</dt>
@@ -871,8 +830,7 @@ description: "sar – Collect, report, or save system activity information."
 <dt><code>-y</code></dt>
 <dd>Report TTY devices activity. The following values are displayed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>rcvin/s</dt>
 <dd>Number of receive interrupts per second for current serial line. Serial line number is given in the TTY column.</dd>
 <dt>xmtin/s</dt>
@@ -898,8 +856,7 @@ description: "sar – Collect, report, or save system activity information."
 <dt><code>S_COLORS_SGR</code></dt>
 <dd>Specify the colors and other attributes used to display statistics on the terminal. Its value is a colon-separated list of capabilities that defaults to <code>C=33;22:H=31;1:I=32;22:M=35;1:N=34;1:R=31;22:Z=34;22</code>. Supported capabilities are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>C=</code></dt>
 <dd>SGR (Select Graphic Rendition) substring for comments inserted in the binary daily data files.</dd>
 <dt><code>H=</code></dt>

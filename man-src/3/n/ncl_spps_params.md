@@ -4,6 +4,7 @@ name: "ncl_spps_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_spps_params/"
+description: "SPPS_params - This document briefly describes all of the internal parameters of SPPS."
 ---
 
 SPPS_params - This document briefly describes all of the internal parameters of SPPS.

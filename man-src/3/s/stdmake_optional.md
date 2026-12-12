@@ -4,6 +4,7 @@ name: "stdmake_optional"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmake_optional/"
+description: "std::make_optional - std::make_optional"
 ---
 
 std::make_optional - std::make_optional
@@ -45,5 +46,5 @@ T need not be movable for overloads (2-3) due to guaranteed copy elision.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs the optional object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs the optional object 
 constructor <i>(public member function)</i> 

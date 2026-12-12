@@ -24,7 +24,7 @@ description: "ctrexc.f –"
  The Schur form T is reordered by a unitary similarity transformation
  Z**H*T*Z, and optionally the matrix Q of Schur vectors is updated by
  postmultplying it with Z.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>COMPQ</i> </dd>
@@ -62,7 +62,7 @@ description: "ctrexc.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

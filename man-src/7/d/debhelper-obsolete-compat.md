@@ -23,8 +23,7 @@ description: "debhelper-obsolete-compat – List of no longer supported compat l
 <dt>v3</dt>
 <dd>This mode works like v2, with the following additions:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>Debhelper config files support globbing via <code>*</code> and <code>?</code>, when appropriate. To turn this off and use those characters raw, just prefix with a backslash.</dd>
 <dt>&#8211;</dt>
@@ -37,8 +36,7 @@ description: "debhelper-obsolete-compat – List of no longer supported compat l
 <dt>v4</dt>
 <dd>Changes from v3 are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd><code>dh_makeshlibs -V</code> will not include the Debian part of the version number in the generated dependency line in the shlibs file.</dd>
 <dt>&#8211;</dt>
@@ -54,19 +52,18 @@ description: "debhelper-obsolete-compat – List of no longer supported compat l
 <dd>This is the lowest supported compatibility level. </dd>
 <p> Changes from v4 are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>Comments are ignored in debhelper config files.</dd>
 <dt>&#8211;</dt>
-<dd><code>dh_strip &#8211;dbg-package</code> now specifies the name of a package to put debugging symbols in, not the packages to take the symbols from.</dd>
+<dd><code>dh_strip --dbg-package</code> now specifies the name of a package to put debugging symbols in, not the packages to take the symbols from.</dd>
 <dt>&#8211;</dt>
 <dd><code>dh_installdocs</code> skips installing empty files.</dd>
 <dt>&#8211;</dt>
 <dd><code>dh_install</code> errors out if wildcards expand to nothing.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>See Also</h2>
 <p><i><a href="/docs/linux/man/7-debhelper/">debhelper</a></i>(7)</p>

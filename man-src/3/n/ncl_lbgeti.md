@@ -4,6 +4,7 @@ name: "ncl_lbgeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_lbgeti/"
+description: "LBGETI - Retrieves the integer value of an internal parameter of Labelbar."
 ---
 
 LBGETI - Retrieves the integer value of an internal parameter of Labelbar. 

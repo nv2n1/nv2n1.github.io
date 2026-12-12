@@ -71,16 +71,13 @@ ppd_file_t *ppdOpenFile(const char *filename);</code></pre>
 <dt><code>NOTICE:</code><i> message</i></dt>
 <dd>Sets the &quot;printer-state-message&quot; attribute and adds the specified message to the current <code>ErrorLog</code> using the &quot;notice&quot; log level.</dd>
 <dt><code>PAGE:</code><i> page-number #-copies</i></dt>
-<dd>
-</dd><dt><code>PAGE:</code><i> total #-pages</i></dt>
+<dt><code>PAGE:</code><i> total #-pages</i></dt>
 <dd>Adds an entry to the current <code>PageLog</code>. The first form adds <i>#-copies</i> to the &quot;job-media-sheets-completed&quot; attribute. The second form sets the &quot;job-media-sheets-completed&quot; attribute to <i>#-pages</i>.</dd>
 <dt><code>PPD:</code><i> Keyword=Value</i> [ <i>&#8230; KeywordN=Value</i> ]</dt>
 <dd>Sets the named keywords in the printer&#8217;s PPD file. This is typically used to update default option keywords such as <code>DefaultPageSize</code> and the various installable options in the PPD file.</dd>
 <dt><code>STATE:</code><i> printer-state-reason </i>[ <i>&#8230; printer-state-reason</i> ]</dt>
-<dd>
-</dd><dt><code>STATE: +</code><i> printer-state-reason </i>[ <i>&#8230; printer-state-reason</i> ]</dt>
-<dd>
-</dd><dt><code>STATE: &#8211;</code><i> printer-state-reason </i>[ <i>&#8230; printer-state-reason</i> ]</dt>
+<dt><code>STATE: +</code><i> printer-state-reason </i>[ <i>&#8230; printer-state-reason</i> ]</dt>
+<dt><code>STATE: --</code><i> printer-state-reason </i>[ <i>&#8230; printer-state-reason</i> ]</dt>
 <dd>Sets, adds, or removes &quot;printer-state-reason&quot; keywords for the current queue. Typically this is used to indicate media, ink, and toner conditions on a printer.</dd>
 <dt><code>WARNING:</code><i> message</i></dt>
 <dd>Sets the &quot;printer-state-message&quot; attribute and adds the specified message to the current <code>ErrorLog</code> using the &quot;warning&quot; log level.</dd></dl>

@@ -24,41 +24,35 @@ description: "iprop ipropd-master ipropd-slave – propagate changes to a Heimda
 <p> Supported options for <code>ipropd-master</code></p>
 <dl>
 <dt><code>-c </code><i>string , &#8211;</i><code>-config-file= </code><i>string</i></dt>
-<dd>
-</dd><dt><code>-r </code><i>string , &#8211;</i><code>-realm= </code><i>string</i></dt>
-<dd>
-</dd><dt><code>-k </code><i>kspec , &#8211;</i><code>-keytab= </code><i>kspec</i></dt>
+<dt><code>-r </code><i>string , &#8211;</i><code>-realm= </code><i>string</i></dt>
+<dt><code>-k </code><i>kspec , &#8211;</i><code>-keytab= </code><i>kspec</i></dt>
 <dd>keytab to get authentication from</dd>
 <dt><code>-d </code><i>file , &#8211;</i><code>-database= </code><i>file</i></dt>
 <dd>Database (default per KDC)</dd>
-<dt><code>&#8211;slave-stats-file= </code><i>file</i></dt>
+<dt><code>--slave-stats-file= </code><i>file</i></dt>
 <dd>file for slave status information</dd>
-<dt><code>&#8211;time-missing= </code><i>time</i></dt>
+<dt><code>--time-missing= </code><i>time</i></dt>
 <dd>time before slave is polled for presence (default 2 min)</dd>
-<dt><code>&#8211;time-gone= </code><i>time</i></dt>
+<dt><code>--time-gone= </code><i>time</i></dt>
 <dd>time of inactivity after which a slave is considered gone (default 5 min)</dd>
-<dt><code>&#8211;detach</code></dt>
+<dt><code>--detach</code></dt>
 <dd>detach from console</dd>
-<dt><code>&#8211;version</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
-<dd></dd></dl>
+<dt><code>--version</code></dt>
+<dt><code>--help</code></dt>
+</dl>
 <p> Supported options for <code>ipropd-slave</code></p>
 <dl>
 <dt><code>-c </code><i>string , &#8211;</i><code>-config-file= </code><i>string</i></dt>
-<dd>
-</dd><dt><code>-r </code><i>string , &#8211;</i><code>-realm= </code><i>string</i></dt>
-<dd>
-</dd><dt><code>-k </code><i>kspec , &#8211;</i><code>-keytab= </code><i>kspec</i></dt>
+<dt><code>-r </code><i>string , &#8211;</i><code>-realm= </code><i>string</i></dt>
+<dt><code>-k </code><i>kspec , &#8211;</i><code>-keytab= </code><i>kspec</i></dt>
 <dd>keytab to get authentication from</dd>
-<dt><code>&#8211;time-lost= </code><i>time</i></dt>
+<dt><code>--time-lost= </code><i>time</i></dt>
 <dd>time before server is considered lost (default 5 min)</dd>
-<dt><code>&#8211;detach</code></dt>
+<dt><code>--detach</code></dt>
 <dd>detach from console</dd>
-<dt><code>&#8211;version</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
-<dd></dd></dl>
+<dt><code>--version</code></dt>
+<dt><code>--help</code></dt>
+</dl>
 <p> Time arguments for the relevant options above may be specified in forms like 5 min, 300 s, or simply a number of seconds.</p>
 <h2>Files</h2>
 <p>slaves slave-stats in the database directory.</p>

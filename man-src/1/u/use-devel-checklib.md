@@ -5,6 +5,7 @@ name: "use-devel-checklib"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-use-devel-checklib/"
+description: "use-devel-checklib - a script to package Devel::CheckLib with your code."
 ---
 
 use-devel-checklib - a script to package Devel::CheckLib with your code. 

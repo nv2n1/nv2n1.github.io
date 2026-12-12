@@ -4,6 +4,7 @@ name: "stdshared_ptroperatorbool"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_ptroperatorbool/"
+description: "std::shared_ptr<T>::operatorbool - std::shared_ptr<T>::operatorbool"
 ---
 
 std::shared_ptr&lt;T&gt;::operatorbool - std::shared_ptr&lt;T&gt;::operatorbool
@@ -48,10 +49,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;ptr is not a valid pointer. 
-&nbsp;<wbr>&nbsp;*ptr=7
+&nbsp;&nbsp;ptr is not a valid pointer. 
+&nbsp;&nbsp;*ptr=7
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the stored pointer 
+&nbsp;&nbsp;&nbsp;&nbsp;returns the stored pointer 
 get <i>(public member function)</i> 

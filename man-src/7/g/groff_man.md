@@ -277,7 +277,7 @@ description: "groff_man – GNU roff macro package for formatting man pages"
 <dd>.SY groff .OP \-abcegiklpstzCEGNRSUVXZ .OP \-d cs .OP \-f fam .OP \-F dir .OP \-I dir .OP \-K arg .OP \-L arg .OP \-m name .OP \-M dir .OP \-n num .OP \-o list .OP \-P arg .OP \-r cn .OP \-T dev .OP \-w name .OP \-W name .RI [ file \&amp;.\|.\|.\&amp;] .YS . .SY groff .B \-h .SY groff .B \-\-help .YS</dd>
 <dd> produces the following output.</dd>
 <dl>
-<dd>[ <code>-abcegiklpstzCEGNRSUVXZ</code> ] [ <code>-d </code><i>cs</i> ] [ <code>-f </code><i>fam</i> ] [ <code>-F </code><i>dir</i> ] [ <code>-I </code><i>dir</i> ] [ <code>-K </code><i>arg</i> ] [ <code>-L </code><i>arg</i> ] [ <code>-m </code><i>name</i> ] [ <code>-M </code><i>dir</i> ] [ <code>-n </code><i>num</i> ] [ <code>-o </code><i>list</i> ] [ <code>-P </code><i>arg</i> ] [ <code>-r </code><i>cn</i> ] [ <code>-T </code><i>dev</i> ] [ <code>-w </code><i>name</i> ] [ <code>-W </code><i>name</i> ] [<i>file</i> &#8230;] <code>-h</code> <code>&#8211;help</code></dd></dl>
+<dd>[ <code>-abcegiklpstzCEGNRSUVXZ</code> ] [ <code>-d </code><i>cs</i> ] [ <code>-f </code><i>fam</i> ] [ <code>-F </code><i>dir</i> ] [ <code>-I </code><i>dir</i> ] [ <code>-K </code><i>arg</i> ] [ <code>-L </code><i>arg</i> ] [ <code>-m </code><i>name</i> ] [ <code>-M </code><i>dir</i> ] [ <code>-n </code><i>num</i> ] [ <code>-o </code><i>list</i> ] [ <code>-P </code><i>arg</i> ] [ <code>-r </code><i>cn</i> ] [ <code>-T </code><i>dev</i> ] [ <code>-w </code><i>name</i> ] [ <code>-W </code><i>name</i> ] [<i>file</i> &#8230;] <code>-h</code> <code>--help</code></dd></dl>
 <p> Several features of the above example are of note.</p>
 <dl>
 <dt>&bull;</dt>
@@ -290,7 +290,7 @@ description: "groff_man – GNU roff macro package for formatting man pages"
 <dd>Option arguments and command operands are presented in <i>italics</i> (underlined on some output devices, such as terminals and emulators), to cue the user that they must be replaced with appropriate text.</dd>
 <dt>&bull;</dt>
 <dd>Symbols that are neither to be typed literally nor simply replaced appear in the roman style; brackets surround optional arguments, and an ellipsis indicates that the previous syntactical element may be repeated arbitrarily.</dd>
-<dd>Some man pages use a brace-and-pipe notation such as &#8220;{<code>&#8211;diff</code>|<code>&#8211;compare</code>}&#8221; to indicate that one and only one of the &#8216;|&#8217;-separated items within the braces must be input. If this braced construct is furthermore surrounded by square brackets, it means that at most one of the items is accepted.</dd>
+<dd>Some man pages use a brace-and-pipe notation such as &#8220;{<code>--diff</code>|<code>--compare</code>}&#8221; to indicate that one and only one of the &#8216;|&#8217;-separated items within the braces must be input. If this braced construct is furthermore surrounded by square brackets, it means that at most one of the items is accepted.</dd>
 <dd>Authors of man pages should note the use of the zero-width space escape sequence &#8216;\&amp;&#8217; on both sides of the ellipsis; this is a good practice to avoid surprises in the event the ellipsis gets refilled in your text editor. See &#8220;Portability&#8221;, below. The morbidly curious may consult <i><a href="/docs/linux/man/7-groff/">groff</a></i>(7) regarding the narrow-space escape sequence &#8216;\|&#8217;.</dd></dl>
 <h3>Hyperlink and email macros</h3>
 <p>Email addresses are bracketed with <code>.MT</code>/<code>.ME</code> and URL hyperlinks with <code>.UR</code>/<code>.UE</code>. These macros are not defined on legacy Unix systems running classic <i>troff</i>. To be certain your page will be portable to those systems, copy their definitions from the <i>an-ext.tmac</i> file of a <i>groff</i> installation.</p>
@@ -299,8 +299,7 @@ description: "groff_man – GNU roff macro package for formatting man pages"
 <dd><code>.ME</code> [<i>punctuation</i>] Identify <i>address</i> as an RFC 6068 <i>addr-spec</i> for a &#8220;mailto:&#8221; URI with the text between the two macro calls as the link text. A <i>punctuation</i> argument to <code>.ME</code> is placed at the end of the link text without intervening space. Note that <i>address</i> may not be visible in the output text, particularly if the man page is being viewed as HTML. On a device that is not a browser, <i>address</i> is set in angle brackets after the link text and before <i>punctuation</i>.</dd>
 <dd>When rendered by <i>groff</i> to a TTY or PostScript output device,</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>Contact .MT fred.foonly@\:fubar.net Fred Foonly .ME for more information.</dd></dl>
 </dl>
 <dd>displays as: &#8220;Contact Fred Foonly &lt;fred.foonly@:fubar.net&gt; for more information.&#8221;.</dd>
@@ -309,8 +308,7 @@ description: "groff_man – GNU roff macro package for formatting man pages"
 <dd><code>.UE</code> [<i>punctuation</i>] Identify <i>URL</i> as an RFC 3986 URI hyperlink with the text between the two macro calls as the link text. A <i>punctuation</i> argument to <code>.UE</code> is placed at the end of the link text without intervening space. Note that <i>URL</i> may not be visible in the output text, particularly if the man page is being viewed as HTML. On a device that is not a browser, <i>URL</i> is set in angle brackets after the link text and before <i>punctuation</i>.</dd>
 <dd>When rendered by <i>groff</i> to a TTY or PostScript output device,</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>The GNU Project of the Free Software Foundation hosts the .UR <a rel="nofollow" href="https://\:www.gnu.org/\:software/\:groff/">https://\:www.gnu.org/\:software/\:groff/</a> Groff home page .UE .</dd></dl>
 </dl>
 <dd>displays as: &#8220;The GNU Project of the Free Software Foundation hosts the Groff home page &lt;<a rel="nofollow" href="https://:www.gnu.org/:software/:groff/">https://:www.gnu.org/:software/:groff/</a>&gt;.&#8221;.</dd>
@@ -336,7 +334,7 @@ description: "groff_man – GNU roff macro package for formatting man pages"
 <dd> <p> ~... Set each argument in bold and italics, alternately. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .BI \-r name = n </p>
  </dd></dl>
@@ -345,7 +343,7 @@ description: "groff_man – GNU roff macro package for formatting man pages"
 <dd> <p> ~... Set each argument in bold and roman, alternately. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Any such change becomes effective with the first use of .BR .NH , .I after the new alias is defined. </p>
  </dd></dl>
@@ -354,7 +352,7 @@ description: "groff_man – GNU roff macro package for formatting man pages"
 <dd> <p> ~... Set each argument in italics and bold, alternately. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> All macro package files must be named .IB name .tmac to fully use the .I tmac mechanism. </p>
  </dd></dl>
@@ -363,7 +361,7 @@ description: "groff_man – GNU roff macro package for formatting man pages"
 <dd> <p> ~... Set each argument in italics and roman, alternately. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> This is the first command of the .IR prologue . </p>
  </dd></dl>
@@ -372,7 +370,7 @@ description: "groff_man – GNU roff macro package for formatting man pages"
 <dd> <p> ~... Set each argument in roman and bold, alternately. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Also, the statement .RB \(oq &quot;delim on&quot; \(cq is not handled specially. </p>
  </dd></dl>
@@ -381,7 +379,7 @@ description: "groff_man – GNU roff macro package for formatting man pages"
 <dd> <p> ~... Set each argument in roman and italics, alternately. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .RI [ file \&amp;.\|.\|.\&amp;] </p>
  </dd></dl>
@@ -435,7 +433,7 @@ description: "groff_man – GNU roff macro package for formatting man pages"
 <dd> <p> Adjustable, non-breaking space character. Use this escape to prevent a break inside a short phrase or between a numerical quantity and its corresponding unit(s). </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Before starting the motor, set the output speed to\~1. There are 1,024\~bytes in 1\~kiB. CSTR\~#8 documents the B language. </p>
  </dd></dl>
@@ -481,7 +479,7 @@ description: "groff_man – GNU roff macro package for formatting man pages"
 <dd> <p> If this escape sequence occurs at the end of an input line, no white space is inserted between the last glyph on it and the first glyph resulting from the next input line. This is occasionally useful when three different fonts are needed in a single word. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Normally, the final output file should be named .IB file .pdf\c \&amp;. </p>
  </dd></dl>
@@ -489,7 +487,7 @@ description: "groff_man – GNU roff macro package for formatting man pages"
 <dd> <p> Note that when using this trick with the <code>.BI</code> or <code>.RI</code> macros, you will need to manually add an italic correction escape &#8216;\/&#8216; before the &#8216;\c&#8217; due to way macros expand their arguments. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Files processed with .B groff \-mom (or .BI &quot;\-m &quot; mom\/\c ) produce PostScript output by default. </p>
  </dd></dl>
@@ -503,7 +501,7 @@ description: "groff_man – GNU roff macro package for formatting man pages"
 <dd> <p> Switch to bold, italic, roman, or back to the previous font, respectively. Either these or &#8216;\c&#8217; is needed when three different fonts are required in a single whitespace-delimited word. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .RB [ \-\-reference\-dictionary=\fI\,name\/\fP ] </p>
  </dd>

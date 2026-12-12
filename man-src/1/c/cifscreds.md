@@ -27,11 +27,11 @@ description: "cifscreds – manage NTLM credentials in kernel keyring"
 <dd> Update stored credentials in the kernel with a new username and password.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;domain</code></dt>
+<dt><code>-d</code>, <code>--domain</code></dt>
 <dd> The provided host/domain argument is a NT domainname. </dd>
 <p> Ordinarily the second argument provided to cifscreds is treated as a hostname or IP address. This option causes the cifscreds program to treat that argument as an NT domainname instead. </p>
 <p> If there are not host specific credentials for the mounted server, then the kernel will next look for a set of domain credentials equivalent to the domain= option provided at mount time.</p>
-<dt><code>-u</code>, <code>&#8211;username</code></dt>
+<dt><code>-u</code>, <code>--username</code></dt>
 <dd> Ordinarily, the username is derived from the unix username of the user adding the credentials. This option allows the user to substitute a different username.</dd></dl>
 <h2>NOTES</h2>
 <p> The cifscreds utility requires a kernel built with support for the <code>login</code> key type. That key type was added in v3.3 in mainline Linux kernels. </p>

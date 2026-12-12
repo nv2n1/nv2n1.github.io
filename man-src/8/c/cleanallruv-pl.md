@@ -21,7 +21,7 @@ description: "cleanallruv.pl – Directory Server perl script for issuing a clea
 <dd>The Directory Manager DN, or root DN. If not specified, the script will search the server instance configuration for the value.</dd>
 <dt><code>-w</code> <i>password</i></dt>
 <dd>The rootdn password.</dd>
-<dt><code>-w &#8211;</code></dt>
+<dt><code>-w --</code></dt>
 <dd>Prompt for the rootdn password.</dd>
 <dt><code>-j</code> <i>password filename</i></dt>
 <dd>The name of the file that contains the root DN password.</dd>
@@ -42,7 +42,7 @@ description: "cleanallruv.pl – Directory Server perl script for issuing a clea
 <dt>cleanallruv.pl -Z instance1 -D &#8216;cn=directory manager&#8217; -j /tmp/pw.txt -b &#8216;dc=example,dc=com&#8217; -r 87 -P STARTTLS</dt>
 <dd>Note: security must be enabled to use protocol STARTTLS. If STARTTLS is not available it will default to next strongest/available protocol automatically.</dd>
 <dt>cleanallruv.pl -j /export/rootdnpw.txt -b &#8216;dc=example,dc=com&#8217; -A -r 87</dt>
-<dd></dd></dl>
+</dl>
 <h2>Diagnostics</h2>
 <p>Exit status is zero if no errors occur. Errors result in a non-zero exit status and a diagnostic message being written to standard error.</p>
 <h2>Author</h2>

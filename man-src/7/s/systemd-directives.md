@@ -4,6 +4,7 @@ name: "systemd-directives"
 section: "7"
 letter: "s"
 url: "/docs/linux/man/7-systemd-directives/"
+description: "systemd.directives - Index of configuration directives"
 ---
 
 systemd.directives - Index of configuration directives

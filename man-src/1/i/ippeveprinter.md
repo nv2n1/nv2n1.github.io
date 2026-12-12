@@ -10,19 +10,19 @@ description: "ippeveprinter – an ipp everywhere printer application for cups"
 
 <p> ippeveprinter &#8211; an ipp everywhere printer application for cups </p>
 <h2>SYNOPSIS</h2>
-<p> <code>ippeveprinter</code> [ <code>&#8211;help</code> ] [ <code>&#8211;no-web-forms</code> ] [ <code>&#8211;pam-service</code> <i>service</i> ] [ <code>&#8211;version</code> ] [ <code>-2</code> ] [ <code>-A</code> ] [ <code>-D</code> <i>device-uri</i> ] [ <code>-F</code> <i>output-type/subtype</i> ] [ <code>-K</code> <i>keypath</i> ] [ <code>-M</code> <i>manufacturer</i> ] [ <code>-P</code> <i>filename.ppd</i> ] [ <code>-V</code> <i>ipp-version</i> ] [ <code>-a</code> <i>filename.conf</i> ] [ <code>-c</code> <i>command</i> ] [ <code>-d</code> <i>spool-directory</i> ] [ <code>-f</code> <i>type/subtype[,&#8230;]</i> ] [ <code>-i</code> <i>iconfile.png</i> ] [ <code>-k</code> ] [ <code>-l</code> <i>location</i> ] [ <code>-m</code> <i>model</i> ] [ <code>-n</code> <i>hostname</i> ] [ <code>-p</code> <i>port</i> ] [ <code>-r</code> <i>subtype[,subtype]</i> ] [ <code>-s</code> <i>speed[,color-speed]</i> ] [ <code>-v[vvv]</code> ] <i>service-name</i></p>
+<p> <code>ippeveprinter</code> [ <code>--help</code> ] [ <code>--no-web-forms</code> ] [ <code>--pam-service</code> <i>service</i> ] [ <code>--version</code> ] [ <code>-2</code> ] [ <code>-A</code> ] [ <code>-D</code> <i>device-uri</i> ] [ <code>-F</code> <i>output-type/subtype</i> ] [ <code>-K</code> <i>keypath</i> ] [ <code>-M</code> <i>manufacturer</i> ] [ <code>-P</code> <i>filename.ppd</i> ] [ <code>-V</code> <i>ipp-version</i> ] [ <code>-a</code> <i>filename.conf</i> ] [ <code>-c</code> <i>command</i> ] [ <code>-d</code> <i>spool-directory</i> ] [ <code>-f</code> <i>type/subtype[,&#8230;]</i> ] [ <code>-i</code> <i>iconfile.png</i> ] [ <code>-k</code> ] [ <code>-l</code> <i>location</i> ] [ <code>-m</code> <i>model</i> ] [ <code>-n</code> <i>hostname</i> ] [ <code>-p</code> <i>port</i> ] [ <code>-r</code> <i>subtype[,subtype]</i> ] [ <code>-s</code> <i>speed[,color-speed]</i> ] [ <code>-v[vvv]</code> ] <i>service-name</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>ippeveprinter</code> is a simple Internet Printing Protocol (IPP) server conforming to the IPP Everywhere (PWG 5100.14) specification. It can be used to test client software or act as a very basic print server that runs a command for every job that is printed.</p>
 <h2>OPTIONS</h2>
 <p> The following options are recognized by <code>ippeveprinter:</code></p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show program usage.</dd>
-<dt><code>&#8211;no-web-forms</code></dt>
+<dt><code>--no-web-forms</code></dt>
 <dd> Disable the web interface forms used to update the media and supply levels.</dd>
-<dt><code>&#8211;pam-service </code><i>service</i></dt>
+<dt><code>--pam-service </code><i>service</i></dt>
 <dd> Set the PAM service name. The default service is &quot;cups&quot;.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the CUPS version.</dd>
 <dt><code>-2</code></dt>
 <dd> Report support for two-sided (duplex) printing.</dd>
@@ -37,8 +37,7 @@ description: "ippeveprinter – an ipp everywhere printer application for cups"
 <dt><code>-P </code><i>filename.ppd</i></dt>
 <dd> Load printer attributes from the specified PPD file. This option is typically used in conjunction with the <code>ippeveps</code>(7) printer command (&quot;-c ippeveps&quot;).</dd>
 <dt><code>-V 1.1</code></dt>
-<dd>
-</dd><dt><code>-V 2.0</code></dt>
+<dt><code>-V 2.0</code></dt>
 <dd> Specifies the maximum IPP version to report. 2.0 is the default.</dd>
 <dt><code>-c </code><i>command</i></dt>
 <dd> Run the specified command for each document that is printed. If &quot;command&quot; is not an absolute path (&quot;/path/to/command&quot;), <code>ippeveprinter</code> looks for the command in the &quot;command&quot; subdirectory of the CUPS binary directory, typically /usr/lib/cups/command or /usr/libexec/cups/command. The <code><a href="/docs/linux/man/1-cups-config/">cups-config</a></code>(1) command can be used to discover the correct binary directory (&quot;cups-config &#8211;serverbin&quot;). In addition, the CUPS_SERVERBIN environment variable can be used to override the default location of this directory &#8211; see the <code><a href="/docs/linux/man/1-cups/">cups</a></code>(1) man page for more details.</dd>
@@ -89,7 +88,7 @@ description: "ippeveprinter – an ipp everywhere printer application for cups"
 <dd> Logs an informational/progress message if -v has been specified and copies the message to the &quot;job-state-message&quot; attribute unless an error has been reported.</dd>
 <dt><code>STATE: </code><i>keyword[,keyword,&#8230;]</i></dt>
 <dd> Sets the printer&#8217;s &quot;printer-state-reasons&quot; attribute to the listed keywords.</dd>
-<dt><code>STATE: &#8211;</code><i>keyword[,keyword,&#8230;]</i></dt>
+<dt><code>STATE: --</code><i>keyword[,keyword,&#8230;]</i></dt>
 <dd> Removes the listed keywords from the printer&#8217;s &quot;printer-state-reasons&quot; attribute.</dd>
 <dt><code>STATE: +</code><i>keyword[,keyword,&#8230;]</i></dt>
 <dd> Adds the listed keywords to the printer&#8217;s &quot;printer-state-reasons&quot; attribute.</dd></dl>

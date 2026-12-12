@@ -18,8 +18,7 @@ SHOW ALL</pre>
 <dt><i>name</i></dt>
 <dd>The name of a run-time parameter. Available parameters are documented in in the documentation and on the SET [<code><a href="/docs/linux/man/7-set/">set</a></code>(7)] reference page. In addition, there are a few parameters that can be shown but not set:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>SERVER_VERSION</code></dt>
 <dd>Shows the server&#8217;s version number.</dd>
 <dt><code>SERVER_ENCODING</code></dt>

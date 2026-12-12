@@ -9,7 +9,7 @@ description: "insserv – boot sequence organizer using LSB init.d script depend
 
 <p>insserv &#8211; boot sequence organizer using LSB init.d script dependency information</p>
 <h2>Synopsis</h2>
-<p><code>insserv</code> [<code>-v</code>] [<code>-c&nbsp;<wbr>&lt;config&gt;</code>] [<code>-p&nbsp;<wbr>&lt;path&gt;</code>] [<code>-d</code>] [<code>-f</code>] [[<i>/</i>]<i>path/to/init.d/</i>]<i>script</i>&nbsp;<wbr>&#8230; <code>insserv</code> [<code>-v</code>] [<code>-c&nbsp;<wbr>&lt;config&gt;</code>] [<code>-p&nbsp;<wbr>&lt;path&gt;</code>] [[<i>/</i>]<i>path/to/init.d/</i>]<i>script</i>[<i>,start=&lt;lvl1,lvl2,&#8230;&gt;,stop=&lt;lvl1,lvl2,&#8230;&gt;</i>] <code>insserv</code> [<code>-v</code>] [<code>-c&nbsp;<wbr>&lt;config&gt;</code>] [<code>-p&nbsp;<wbr>&lt;path&gt;</code>] <code>-r</code> [<code>-d</code>] [<code>-f</code>] [[<i>/</i>]<i>path/to/init.d/</i>]<i>script</i>&nbsp;<wbr>&#8230; <code>insserv</code> <code>-h</code> </p>
+<p><code>insserv</code> [<code>-v</code>] [<code>-c&nbsp;&lt;config&gt;</code>] [<code>-p&nbsp;&lt;path&gt;</code>] [<code>-d</code>] [<code>-f</code>] [[<i>/</i>]<i>path/to/init.d/</i>]<i>script</i>&nbsp;&#8230; <code>insserv</code> [<code>-v</code>] [<code>-c&nbsp;&lt;config&gt;</code>] [<code>-p&nbsp;&lt;path&gt;</code>] [[<i>/</i>]<i>path/to/init.d/</i>]<i>script</i>[<i>,start=&lt;lvl1,lvl2,&#8230;&gt;,stop=&lt;lvl1,lvl2,&#8230;&gt;</i>] <code>insserv</code> [<code>-v</code>] [<code>-c&nbsp;&lt;config&gt;</code>] [<code>-p&nbsp;&lt;path&gt;</code>] <code>-r</code> [<code>-d</code>] [<code>-f</code>] [[<i>/</i>]<i>path/to/init.d/</i>]<i>script</i>&nbsp;&#8230; <code>insserv</code> <code>-h</code> </p>
 <h2>Description</h2>
 <p><code>insserv</code> is a low level tool used by <code>update-rc.d</code> which enables an installed system init script (`boot script&#8217;) by reading the comment header of the script, e.g.: </p>
 <pre> ### BEGIN INIT INFO
@@ -55,27 +55,27 @@ description: "insserv – boot sequence organizer using LSB init.d script depend
 <h2>Options</h2>
 <p>Currently there exists nine options for <code>insserv</code>.</p>
 <dl>
-<dt><code>-v</code>,&nbsp;<wbr><code>&#8211;verbose</code></dt>
+<dt><code>-v</code>,&nbsp;<code>--verbose</code></dt>
 <dd>Write out what is currently going on.</dd>
-<dt><code>-c&nbsp;<wbr>&lt;config&gt;</code>,&nbsp;<wbr><code>&#8211;config&nbsp;<wbr>&lt;config&gt;</code></dt>
+<dt><code>-c&nbsp;&lt;config&gt;</code>,&nbsp;<code>--config&nbsp;&lt;config&gt;</code></dt>
 <dd>Specify path to the insserv.conf file and the insserv.conf.d directory. Useful for testing.</dd>
-<dt><code>-o&nbsp;<wbr>&lt;path&gt;</code>,&nbsp;<wbr><code>&#8211;override&nbsp;<wbr>&lt;path&gt;</code></dt>
+<dt><code>-o&nbsp;&lt;path&gt;</code>,&nbsp;<code>--override&nbsp;&lt;path&gt;</code></dt>
 <dd>LSB comment headers found in this path will override existing LSB comment headers of scripts in the init.d directory (default path is <i>/etc/insserv/overrides/</i>).</dd>
-<dt><code>-p&nbsp;<wbr>&lt;path&gt;</code>,&nbsp;<wbr><code>&#8211;path&nbsp;<wbr>&lt;path&gt;</code></dt>
+<dt><code>-p&nbsp;&lt;path&gt;</code>,&nbsp;<code>--path&nbsp;&lt;path&gt;</code></dt>
 <dd>Specify path to init.d directory. Useful for testing.</dd>
-<dt><code>-n</code>,&nbsp;<wbr><code>&#8211;dryrun</code></dt>
+<dt><code>-n</code>,&nbsp;<code>--dryrun</code></dt>
 <dd>Do not update symlinks.</dd>
-<dt><code>-r</code>,&nbsp;<wbr><code>&#8211;remove</code></dt>
+<dt><code>-r</code>,&nbsp;<code>--remove</code></dt>
 <dd>Remove the listed scripts from all runlevels.</dd>
-<dt><code>-d</code>,&nbsp;<wbr><code>&#8211;default</code></dt>
+<dt><code>-d</code>,&nbsp;<code>--default</code></dt>
 <dd>Use default runlevels as defined in the scripts. This may restore an edited runlevel link scheme.</dd>
-<dt><code>-f</code>,&nbsp;<wbr><code>&#8211;force</code></dt>
+<dt><code>-f</code>,&nbsp;<code>--force</code></dt>
 <dd>Ignore if a required service is missed. Beside this if start and or stop levels are specified on the command line the default levels of the script will be ignored.</dd>
-<dt><code>-u&nbsp;<wbr>&lt;path&gt;</code>,&nbsp;<wbr><code>&#8211;upstart-job&nbsp;<wbr>&lt;path&gt;</code></dt>
+<dt><code>-u&nbsp;&lt;path&gt;</code>,&nbsp;<code>--upstart-job&nbsp;&lt;path&gt;</code></dt>
 <dd>Path to replace existing upstart job path. (default path is <i>/lib/init/upstart-job</i>).</dd>
-<dt><code>-s</code>,&nbsp;<wbr><code>&#8211;showall</code></dt>
+<dt><code>-s</code>,&nbsp;<code>--showall</code></dt>
 <dd>Output runlevel and sequence information. Do not update symlinks.</dd>
-<dt><code>-h</code>,&nbsp;<wbr><code>&#8211;help</code></dt>
+<dt><code>-h</code>,&nbsp;<code>--help</code></dt>
 <dd>Print out short usage message.</dd></dl>
 <p> But you may use the argument syntax described in the following section.</p>
 <h2>Arguments</h2>
@@ -85,8 +85,8 @@ description: "insserv – boot sequence organizer using LSB init.d script depend
 <dt>[[<i>/</i>]<i>path/to/init.d/</i>]<i>script &#8230;</i></dt>
 <dd>List of scripts which have to be added to the runlevels. If a path is used it should point to the absolute or relative location of the boot scripts. <code>insserv</code> checks for the existence of these scripts. For the runlevels the information found in the script is used.</dd>
 <dt>[[<i>/</i>]<i>path/to/init.d/</i>]<i>script</i>[<i>,start=&lt;lvl1,lvl2,&#8230;&gt;</i>]</dt>
-<dd>List of scripts which have to be added to the specified runlevels to be started with. You may use this extension to override the default values for start and stop runlevels of the script. Note that <code>lvl1</code>,&nbsp;<wbr><code>lvl2</code>, &#8230; are the known runlevels explained above. The extension <i>,stop=&lt;lvl1,lvl2,&#8230;&gt;</i> is also possible.</dd>
-<dt><code>-r</code>&nbsp;<wbr>[[<i>/</i>]<i>path/to/init.d/</i>]<i>script &#8230;</i></dt>
+<dd>List of scripts which have to be added to the specified runlevels to be started with. You may use this extension to override the default values for start and stop runlevels of the script. Note that <code>lvl1</code>,&nbsp;<code>lvl2</code>, &#8230; are the known runlevels explained above. The extension <i>,stop=&lt;lvl1,lvl2,&#8230;&gt;</i> is also possible.</dd>
+<dt><code>-r</code>&nbsp;[[<i>/</i>]<i>path/to/init.d/</i>]<i>script &#8230;</i></dt>
 <dd>List of scripts which should be removed from the runlevels. If a path is used it should point to the absolute or relative location of the boot scripts. <code>insserv</code> checks for the existence of these scripts.</dd></dl>
 <h2>Overrides</h2>
 <p>Beside using the extensions <i>,start=&lt;lvl1,lvl2,&#8230;&gt;</i> and <i>,stop=&lt;lvl1,lvl2,&#8230;&gt;</i> it is possible to use override files replace a LSB comment header or simple provide a missing LSB comment header. This can be done by placing a file with the new LSB comment header using the same name as the boot or init script in the directory <i>/etc/insserv/overrides/</i>. For third party boot scripts without LSB header it is possible to add a file with the same name in the directory <i>/usr/share/insserv/overrides/</i> to make them completely LSB compliant.</p>
@@ -95,15 +95,14 @@ description: "insserv – boot sequence organizer using LSB init.d script depend
 <h2>Exit Codes</h2>
 <p>The exit codes have the following conditions:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>0</dt>
 <dd>Service was successfully installed or removed</dd>
 <dt>1</dt>
 <dd>Service was not installed or removed</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Note</h2>
 <p>Please be aware that the following patterns of boot script file names will be not accepted by <code>insserv:</code> </p>
 <pre> *.dpkg*

@@ -136,8 +136,8 @@ nmatch</p>
 <p>must be at least<br/>
 N+1.)</p>
 <p>Any unused structure elements will contain the value -1. The <i>regmatch_t</i> structure which is the type of <i>pmatch</i> is defined in <i>&lt;regex.h&gt;</i>. typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;regoff_t rm_so;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;regoff_t rm_eo; } regmatch_t; Each <i>rm_so</i> element that is not -1 indicates the start offset of the next largest substring match within the string. The relative <i>rm_eo</i> element indicates the end offset of the match, which is the offset of the first character after the matching text.</p>
+&nbsp;&nbsp;&nbsp;&nbsp;regoff_t rm_so;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;regoff_t rm_eo; } regmatch_t; Each <i>rm_so</i> element that is not -1 indicates the start offset of the next largest substring match within the string. The relative <i>rm_eo</i> element indicates the end offset of the match, which is the offset of the first character after the matching text.</p>
 <h3>POSIX error reporting</h3>
 <p><code>regerror</code>() is used to turn the error codes that can be returned by both <code>regcomp</code>() and <code>regexec</code>() into error message strings. <code>regerror</code>() is passed the error code, <i>errcode</i>, the pattern buffer, <i>preg</i>, a pointer to a character string buffer, <i>errbuf</i>, and the size of the string buffer, <i>errbuf_size</i>. It returns the size of the <i>errbuf</i> required to contain the null-terminated error message string. If both <i>errbuf</i> and <i>errbuf_size</i> are nonzero, <i>errbuf</i> is filled in with the first <i>errbuf_size &#8211; 1</i> characters of the error message and a terminating null byte (&#8216;\0&#8217;).  </p>
 <h3>POSIX pattern buffer freeing</h3>
@@ -224,34 +224,34 @@ N+1.)</p>
 <p> #include &lt;stdint.h&gt; #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;regex.h&gt; </p>
 <p> #define ARRAY_SIZE(arr) (sizeof((arr)) / sizeof((arr)[0])) </p>
 <p> static const char *const str = <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;1)&nbsp;John Driverhacker;\n2)&nbsp;John Doe;\n3)&nbsp;John Foo;\n&quot;; static const char *const re = &quot;John.*o&quot;; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;1)&nbsp;John Driverhacker;\n2)&nbsp;John Doe;\n3)&nbsp;John Foo;\n&quot;; static const char *const re = &quot;John.*o&quot;; </p>
 <p> int main(void) { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;static const char&nbsp;*s&nbsp;=&nbsp;str; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;regex_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;regex; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;regmatch_t&nbsp;<wbr>&nbsp;pmatch[1]; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;regoff_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;off, len; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;static const char&nbsp;*s&nbsp;=&nbsp;str; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;regex_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;regex; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;regmatch_t&nbsp;&nbsp;pmatch[1]; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;regoff_t&nbsp;&nbsp;&nbsp;&nbsp;off, len; </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(regcomp(&amp;regex, re, REG_NEWLINE)) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(regcomp(&amp;regex, re, REG_NEWLINE)) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;String&nbsp;=&nbsp;\&quot;%s\&quot;\n&quot;, str); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Matches:\n&quot;); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;String&nbsp;=&nbsp;\&quot;%s\&quot;\n&quot;, str); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Matches:\n&quot;); </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(int i&nbsp;=&nbsp;0;&nbsp;;&nbsp;i++)&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(regexec(&amp;regex, s, ARRAY_SIZE(pmatch), pmatch, 0)) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(int i&nbsp;=&nbsp;0;&nbsp;;&nbsp;i++)&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(regexec(&amp;regex, s, ARRAY_SIZE(pmatch), pmatch, 0)) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break; </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;off&nbsp;=&nbsp;pmatch[0].rm_so&nbsp;+&nbsp;(s &#8211; str); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;len&nbsp;=&nbsp;pmatch[0].rm_eo &#8211; pmatch[0].rm_so; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;#%d:\n&quot;, i); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;offset&nbsp;=&nbsp;%jd;&nbsp;length&nbsp;=&nbsp;%jd\n&quot;,&nbsp;(intmax_t)&nbsp;off, <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(intmax_t)&nbsp;len); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;substring&nbsp;=&nbsp;\&quot;%.*s\&quot;\n&quot;, len, s&nbsp;+&nbsp;pmatch[0].rm_so); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;off&nbsp;=&nbsp;pmatch[0].rm_so&nbsp;+&nbsp;(s &#8211; str); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;len&nbsp;=&nbsp;pmatch[0].rm_eo &#8211; pmatch[0].rm_so; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;#%d:\n&quot;, i); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;offset&nbsp;=&nbsp;%jd;&nbsp;length&nbsp;=&nbsp;%jd\n&quot;,&nbsp;(intmax_t)&nbsp;off, <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(intmax_t)&nbsp;len); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;substring&nbsp;=&nbsp;\&quot;%.*s\&quot;\n&quot;, len, s&nbsp;+&nbsp;pmatch[0].rm_so); </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;s&nbsp;+=&nbsp;pmatch[0].rm_eo; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s&nbsp;+=&nbsp;pmatch[0].rm_eo; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }  </p>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }  </p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-grep/">grep</a></code>(1), <code><a href="/docs/linux/man/7-regex/">regex</a></code>(7) </p>
 <p> The glibc manual section, <i>Regular Expressions</i>  </p>

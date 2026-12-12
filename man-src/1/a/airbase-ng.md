@@ -96,8 +96,7 @@ description: "airbase-ng – multi-purpose tool aimed at attacking clients as op
 <dd> The wildcard ESSIDs will also be beaconed this number of seconds. A good typical value to use is &quot;-C 60&quot; (require -P).</dd></dl>
 <dl>
 <dt><code>Filter options:</code></dt>
-<dd>
-</dd><dt><i>&#8211;bssid &lt;MAC&gt;, -b &lt;MAC&gt;</i></dt>
+<dt><i>&#8211;bssid &lt;MAC&gt;, -b &lt;MAC&gt;</i></dt>
 <dd> BSSID to filter/use.</dd>
 <dt><i>&#8211;bssids &lt;file&gt;, -B &lt;file&gt;</i></dt>
 <dd> Read a list of BSSIDs out of that file.</dd>

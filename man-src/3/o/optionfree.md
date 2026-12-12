@@ -4,6 +4,7 @@ name: "optionfree"
 section: "3"
 letter: "o"
 url: "/docs/linux/man/3-optionfree/"
+description: "optionFree - free allocated option processing memory"
 ---
 
 optionFree - free allocated option processing memory

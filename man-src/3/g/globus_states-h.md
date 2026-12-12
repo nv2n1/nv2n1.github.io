@@ -4,6 +4,7 @@ name: "globus_states-h"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_states-h/"
+description: "globus_states.h - State Machine."
 ---
 
 globus_states.h - 

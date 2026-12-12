@@ -4,6 +4,7 @@ name: "sc_isphericaltransformcca"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_isphericaltransformcca/"
+description: "sc::ISphericalTransformCCA -"
 ---
 
 sc::ISphericalTransformCCA -

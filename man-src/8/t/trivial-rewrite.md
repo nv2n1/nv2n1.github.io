@@ -16,8 +16,7 @@ description: "trivial-rewrite – Postfix address rewriting and resolving daemon
 <dt><code>rewrite </code><i>context address</i></dt>
 <dd>Rewrite an address to standard form, according to the address rewriting context:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>local</code></dt>
 <dd>Append the domain names specified with <code>$myorigin</code> or <code>$mydomain</code> to incomplete addresses; do <code>swap_bangpath</code> and <code>allow_percent_hack</code> processing as described below, and strip source routed addresses (<i>@site,@site:user [at] domain</i>) to <i>user [at] domain</i> form.</dd>
 <dt><code>remote</code></dt>
@@ -26,8 +25,7 @@ description: "trivial-rewrite – Postfix address rewriting and resolving daemon
 <dt><code>resolve </code><i>sender</i> <i>address</i></dt>
 <dd>Resolve the address to a (<i>transport</i>, <i>nexthop</i>, <i>recipient</i>, <i>flags</i>) quadruple. The meaning of the results is as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>transport</i></dt>
 <dd>The delivery agent to use. This is the first field of an entry in the <code>master.cf</code> file.</dd>
 <dt><i>nexthop</i></dt>

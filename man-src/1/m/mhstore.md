@@ -21,8 +21,7 @@ description: "mhstore – store contents of MIME messages into files"
 <p> A content specification consists of a content type and a subtype. The initial list of &#8220;standard&#8221; content types and subtypes can be found in RFC 2046. </p>
 <p> A list of commonly used contents is briefly reproduced here: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Type Subtypes-- -- -- -- -- --text plain, enriched multipart mixed, alternative, digest, parallel message rfc822, partial, external - body application octet - stream, postscript image jpeg, gif, png audio basic video mpeg
 </code></pre>
@@ -34,18 +33,15 @@ Type Subtypes-- -- -- -- -- --text plain, enriched multipart mixed, alternative,
 <h3>Storing the Contents</h3>
 <p> The <code>mhstore</code> will store the contents of the named messages in &#8220;native&#8221; (decoded) format. Two things must be determined: the directory to store the content, and the filenames. Files are written in the directory given by the &#8220;nmh-storage&#8221; profile entry, e.g., </p>
 <dl>
-<dt>
-</dt><dd> nmh-storage: /tmp</dd></dl>
+<dd> nmh-storage: /tmp</dd></dl>
 <p> If this entry isn&#8217;t present, the current working directory is used. </p>
 <p> If the <code>-outfile</code> switch is given, its argument is used for the filename to store all of the content, with &#8220;-&#8221; indicating standard output. If the <code>-auto</code> switch is given, then <code>mhstore</code> will check if the message contains information indicating the filename that should be used to store the content. This information should be specified as the &#8220;filename&#8221; attribute in the &#8220;Content-Disposition&#8221; header or as the &#8220;name&#8221; attribute in the &#8220;Content-Type&#8221; header for the content you are storing. For security reasons, this filename will be ignored if it begins with the character &#8216;/&#8217;, &#8216;.&#8217;, &#8216;|&#8217;, or &#8216;!&#8217;, or if it contains the character &#8216;%&#8217;. We also recommend using a &#8220;nmh-storage&#8221; profile entry or a <code>-clobber</code> switch setting other than the default of &#8220;always&#8221; to avoid overwriting existing files. </p>
 <p> If the <code>-auto</code> switch is not given (or is being ignored for security reasons) then <code>mhstore</code> will look in the user&#8217;s profile for a &#8220;formatting string&#8221; to determine how the different contents should be stored. First, <code>mhstore</code> will look for an entry of the form: </p>
 <dl>
-<dt>
-</dt><dd> mhstore-store-&lt;type&gt;/&lt;subtype&gt;</dd></dl>
+<dd> mhstore-store-&lt;type&gt;/&lt;subtype&gt;</dd></dl>
 <p> to determine the formatting string. If this isn&#8217;t found, <code>mhstore</code> will look for an entry of the form: </p>
 <dl>
-<dt>
-</dt><dd> mhstore-store-&lt;type&gt;</dd></dl>
+<dd> mhstore-store-&lt;type&gt;</dd></dl>
 <p> to determine the formatting string. </p>
 <p> If the formatting string starts with a &#8220;+&#8221; character, then content is stored in the named folder. A formatting string consisting solely of a &#8220;+&#8221; character is interpreted to be the current folder. </p>
 <p> If the formatting string consists solely of a &#8220;-&#8221; character, then the content is sent to the standard output. </p>
@@ -53,8 +49,7 @@ Type Subtypes-- -- -- -- -- --text plain, enriched multipart mixed, alternative,
 <p> Otherwise the formatting string will represent a pathname in which to store the content. If the formatting string starts with a &#8216;/&#8217;, then the content will be stored in the full path given, else the file name will be relative to the value of &#8220;nmh-storage&#8221; or the current working directory. Any escapes (given below) will be expanded, except for the a-escape. Note that if &#8220;nmh-storage&#8221; is not an absolute path, it will be relative to the folder that contains the message(s). </p>
 <p> A command or pathname formatting string may contain the following escapes. If the content isn&#8217;t part of a multipart (of any subtype listed above) content, the p-escapes are ignored. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 %a  Parameters from Content-Type  (only valid with command)
 %m  Insert message number
@@ -68,8 +63,7 @@ Type Subtypes-- -- -- -- -- --text plain, enriched multipart mixed, alternative,
 <p> If no formatting string is found, <code>mhstore</code> will check to see if the content is application/octet-stream with parameter &#8220;type=tar&#8221;. If so, <code>mhstore</code> will choose an appropriate filename. If the content is not application/octet-stream, then <code>mhstore</code> will check to see if the content is a message. If so, <code>mhstore</code> will use the value &#8220;+&#8221;. As a last resort, <code>mhstore</code> will use the value &#8220;%m%P.%s&#8221;. </p>
 <p> Example profile entries might be: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 mhstore-store-text: %m%P.txt
 mhstore-store-text: +inbox
@@ -83,8 +77,7 @@ mhstore-store-application/PostScript: %m%P.ps
 <h3>Overwriting Existing Files</h3>
 <p> The <code>-clobber</code> switch controls whether <code>mhstore</code> should overwrite existing files. The allowed values for this switch and corresponding behavior when <code>mhstore</code> encounters an existing file are: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 always    Overwrite existing file (default)
 auto      Create new file of form name-n.extension
@@ -100,8 +93,7 @@ never     Do not overwrite existing file
 <p> <code>mhstore</code> is also able to reassemble messages that have been split into multiple messages of type &#8220;message/partial&#8221;. </p>
 <p> When asked to store a content containing a partial message, <code>mhstore</code> will try to locate all of the portions and combine them accordingly. The default is to store the combined parts as a new message in the current folder, although this can be changed using formatting strings as discussed above. Thus, if someone has sent you a message in several parts (such as the output from <code>sendfiles</code>), you can easily reassemble them all into a single message in the following fashion: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 % mhlist 5-8
  msg part  type/subtype             size description
@@ -137,12 +129,10 @@ reassembling partials 5,6,7,8 to folder inbox as message 9
 <dd> url</dd></dl>
 <p> For the &#8220;anon-ftp&#8221; and &#8220;ftp&#8221; access types, <code>mhstore</code> will look for the &#8220;nmh-access-ftp&#8221; profile entry, e.g., </p>
 <dl>
-<dt>
-</dt><dd> nmh-access-ftp: my<a href="ftp://ftp.sh">ftp.sh</a></dd></dl>
+<dd> nmh-access-ftp: my<a href="ftp://ftp.sh">ftp.sh</a></dd></dl>
 <p> to determine the pathname of a program to perform the FTP retrieval. This program is invoked with these arguments: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 domain name of FTP-site
 username
@@ -156,8 +146,7 @@ local filename
 <p> The program should terminate with an exit status of zero if the retrieval is successful, and a non-zero exit status otherwise. </p>
 <p> For the &#8220;url&#8221; access types, <code>mhstore</code> will look for the &#8220;nmh-access-url&#8221; profile entry, e.g., </p>
 <dl>
-<dt>
-</dt><dd> nmh-access-url: curl -L</dd></dl>
+<dd> nmh-access-url: curl -L</dd></dl>
 <p> to determine the program to use to perform the HTTP retrieval. This program is invoked with one argument: the URL of the content to retrieve. The program should write the content to standard out, and should terminate with a status of zero if the retrieval is successful and a non-zero exit status otherwise. </p>
 <h3>The Content Cache</h3>
 <p> When <code>mhstore</code> encounters an external content containing a &#8220;Content-ID:&#8221; field, and if the content allows caching, then depending on the caching behavior of <code>mhstore</code>, the content might be read from or written to a cache. </p>
@@ -165,18 +154,15 @@ local filename
 <p> There are two directories where contents may be cached: the profile entry &#8220;nmh-cache&#8221; names a directory containing world-readable contents, and, the profile entry &#8220;nmh-private-cache&#8221; names a directory containing private contents. The former should be an absolute (rooted) directory name. </p>
 <p> For example, </p>
 <dl>
-<dt>
-</dt><dd> nmh-cache: /tmp</dd></dl>
+<dd> nmh-cache: /tmp</dd></dl>
 <p> might be used if you didn&#8217;t care that the cache got wiped after each reboot of the system. The latter is interpreted relative to the user&#8217;s nmh directory, if not rooted, e.g., </p>
 <dl>
-<dt>
-</dt><dd> nmh-private-cache: .cache</dd></dl>
+<dd> nmh-private-cache: .cache</dd></dl>
 <p> (which is the default value).</p>
 <h3>User Environment</h3>
 <p> Because the environment in which <code>mhstore</code> operates may vary for different machines, <code>mhstore</code> will look for the environment variable <code>$MHSTORE</code>. If present, this specifies the name of an additional user profile which should be read. Hence, when a user logs in on a particular machine, this environment variable should be set to refer to a file containing definitions useful for that machine. Finally, <code>mhstore</code> will attempt to consult </p>
 <dl>
-<dt>
-</dt><dd> /etc/nmh/mhn.defaults</dd></dl>
+<dd> /etc/nmh/mhn.defaults</dd></dl>
 <p> which is created automatically during <code>nmh</code> installation. </p>
 <p> See &quot;Profile Lookup&quot; in <i><a href="/docs/linux/man/5-mh-profile/">mh-profile</a></i>(5) for the profile search order, and for how duplicate entries are treated.</p>
 <h2>FILES</h2>

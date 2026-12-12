@@ -16,7 +16,7 @@ description: "gv-update-userconfig – update ~/.gv config file"
 <p> You can specify a file which is used instead of <code>.gv</code> by using the optional filename argument. This is useful if the environment variable XUSERSEARCHPATH is used. </p>
 <p> This is done by removing all entries known to cause problems with the current version of GNU gv (i.e. the one the version of this program belongs to) and updating the version information in that file. This resets all problematic items back to the default values. </p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code>, <code>&#8211;usage</code></dt>
+<dt><code>-h</code>, <code>--help</code>, <code>--usage</code></dt>
 <dd> displays a short help message</dd>
 <dt><code>-r</code></dt>
 <dd> removes all resources from <i>~</i><code>/.gv</code> that equal the default resources being shipped with GNU gv (ignoring whitespaces).</dd>

@@ -10,20 +10,20 @@ description: "docker-attach – Attach to a running container"
 
 <p> docker-attach &#8211; Attach to a running container </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker attach</code> [<code>&#8211;detach-keys</code>[=<i>[]</i>]] [<code>&#8211;help</code>] [<code>&#8211;no-stdin</code>] [<code>&#8211;sig-proxy</code>[=<i>true</i>]] CONTAINER </p>
+<p> <code>docker attach</code> [<code>--detach-keys</code>[=<i>[]</i>]] [<code>--help</code>] [<code>--no-stdin</code>] [<code>--sig-proxy</code>[=<i>true</i>]] CONTAINER </p>
 <h2>DESCRIPTION</h2>
 <p> The <code>docker attach</code> command allows you to attach to a running container using the container&#8217;s ID or name, either to view its ongoing output or to control it interactively. You can attach to the same contained process multiple times simultaneously, screen sharing style, or quickly view the progress of your detached process. </p>
-<p> To stop a container, use CTRL-c. This key sequence sends SIGKILL to the container. You can detach from the container (and leave it running) using a configurable key sequence. The default sequence is CTRL-p CTRL-q. You configure the key sequence using the <code>&#8211;detach-keys</code> option or a configuration file. See <code>config-json(5)</code> for documentation on using a configuration file. </p>
+<p> To stop a container, use CTRL-c. This key sequence sends SIGKILL to the container. You can detach from the container (and leave it running) using a configurable key sequence. The default sequence is CTRL-p CTRL-q. You configure the key sequence using the <code>--detach-keys</code> option or a configuration file. See <code>config-json(5)</code> for documentation on using a configuration file. </p>
 <p> It is forbidden to redirect the standard input of a docker attach command while attaching to a tty-enabled container (i.e.: launched with -t). </p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;detach-keys</code>=&quot;&quot;<br/>
-&nbsp;<wbr>Override the key sequence for detaching a container. Format is a single character&nbsp;<wbr>[a-Z]&nbsp;<wbr>or ctrl-&lt;value&gt;&nbsp;<wbr>where&nbsp;<wbr>&lt;value&gt;&nbsp;<wbr>is one of: a-z,&nbsp;<wbr>@,&nbsp;<wbr>^,&nbsp;<wbr>[, , or&nbsp;<wbr>_. </p>
-<p> <code>&#8211;help</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Print usage statement </p>
-<p> <code>&#8211;no-stdin</code>=<i>true</i>|<i>false</i><br/>
-Do not attach STDIN. The default is&nbsp;<wbr><i>false</i>. </p>
-<p> <code>&#8211;sig-proxy</code>=<i>true</i>|<i>false</i><br/>
-Proxy all received signals to the process&nbsp;<wbr>(non-TTY mode only). SIGCHLD, SIGKILL, and SIGSTOP are not proxied. The default is&nbsp;<wbr><i>true</i>. </p>
+<p> <code>--detach-keys</code>=&quot;&quot;<br/>
+&nbsp;Override the key sequence for detaching a container. Format is a single character&nbsp;[a-Z]&nbsp;or ctrl-&lt;value&gt;&nbsp;where&nbsp;&lt;value&gt;&nbsp;is one of: a-z,&nbsp;@,&nbsp;^,&nbsp;[, , or&nbsp;_. </p>
+<p> <code>--help</code><br/>
+&nbsp;&nbsp;Print usage statement </p>
+<p> <code>--no-stdin</code>=<i>true</i>|<i>false</i><br/>
+Do not attach STDIN. The default is&nbsp;<i>false</i>. </p>
+<p> <code>--sig-proxy</code>=<i>true</i>|<i>false</i><br/>
+Proxy all received signals to the process&nbsp;(non-TTY mode only). SIGCHLD, SIGKILL, and SIGSTOP are not proxied. The default is&nbsp;<i>true</i>. </p>
 <h2>Override the detach sequence</h2>
 <p> If you want, you can configure an override the Docker key sequence for detach. This is useful if the Docker default sequence conflicts with key sequence you use for other applications. There are two ways to define your own detach key sequence, as a per-container override or as a configuration property on your entire configuration. </p>
 <p> To override the sequence for an individual container, use the &#8211;detach-keys=&quot;&lt;sequence&gt;&quot; flag with the docker attach command. The format of the &lt;sequence&gt; is either a letter [a-Z], or the ctrl- combined with any of the following:</p>
@@ -36,8 +36,7 @@ Proxy all received signals to the process&nbsp;<wbr>(non-TTY mode only). SIGCHLD
 <h2>Attaching to a container</h2>
 <p> In this example the top command is run inside a container, from an image called fedora, in detached mode. The ID from the container is passed into the <code>docker attach</code> command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # ID=$(sudo docker run -d fedora /usr/bin/top -b)
 # sudo docker attach $ID

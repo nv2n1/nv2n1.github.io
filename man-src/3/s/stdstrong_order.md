@@ -4,6 +4,7 @@ name: "stdstrong_order"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstrong_order/"
+description: "std::strong_order - std::strong_order"
 ---
 
 std::strong_order - std::strong_order
@@ -20,9 +21,9 @@ Specifically,
 * Otherwise, if the expression a &lt;=&gt; b is well-formed and its result is convertible to std::strong_ordering, returns that result. 
 * Otherwise, if the expression a &lt;=&gt; b is well-formed, but its result is not convertible to std::strong_ordering, then the function is defined as deleted. 
 * Otherwise, if the expression a &lt;=&gt; b is ill-formed, but the expressions a == b and a &lt; b are both well-formed and convertible to bool, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* if a == b is true, returns std::strong_ordering::equal 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* otherwise, if a &lt; b is true, returns std::strong_ordering::less 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* otherwise, returns std::strong_ordering::greater 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* if a == b is true, returns std::strong_ordering::equal 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* otherwise, if a &lt; b is true, returns std::strong_ordering::less 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* otherwise, returns std::strong_ordering::greater 
 * Otherwise, the function is defined as deleted. 
 
 <h2>Parameters</h2>
@@ -45,8 +46,8 @@ A value of type std::strong_ordering, as described above.
 <h2>See also</h2>
 
 strong_ordering the result type of 3-way comparison that supports all 6 operators and is substitutable 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 (C++20) 
 weak_order performs 3-way comparison and produces a result of type std::weak_ordering 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 (C++20) 

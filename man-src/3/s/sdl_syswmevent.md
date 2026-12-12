@@ -13,7 +13,7 @@ description: "SDL_SysWMEvent – Platform-dependent window manager event."
 <pre><tt>typedef struct {
  Uint8 type; /* Always SDL_SysWM */
  } SDL_SysWMEvent;</tt></pre>
-<p>&nbsp;<wbr>If you want to obtain system-specific information about the window manager, you can fill the version member of a&nbsp;<wbr><code>SDL_SysWMinfo</code>&nbsp;<wbr>structure&nbsp;<wbr>(details can be found in&nbsp;<wbr><code>SDL_syswm.h</code>, which must be included)&nbsp;<wbr>using the&nbsp;<wbr><code>SDL_VERSION()</code>&nbsp;<wbr>macro found in&nbsp;<wbr><code>SDL_version.h</code>, and pass it to the function:&nbsp;<wbr> </p>
+<p>&nbsp;If you want to obtain system-specific information about the window manager, you can fill the version member of a&nbsp;<code>SDL_SysWMinfo</code>&nbsp;structure&nbsp;(details can be found in&nbsp;<code>SDL_syswm.h</code>, which must be included)&nbsp;using the&nbsp;<code>SDL_VERSION()</code>&nbsp;macro found in&nbsp;<code>SDL_version.h</code>, and pass it to the function:&nbsp; </p>
 <p> <code>int SDL_GetWMInfo</code>(<code>SDL_SysWMinfo *info</code>);</p>
 <h2>See Also</h2>
 <p><i></i><code>SDL_EventState</code></p>

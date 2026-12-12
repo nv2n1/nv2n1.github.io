@@ -4,6 +4,7 @@ name: "stdexperimentalfuturefuture"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfuturefuture/"
+description: "std::experimental::future<T>::future - std::experimental::future<T>::future"
 ---
 
 std::experimental::future&lt;T&gt;::future - std::experimental::future&lt;T&gt;::future
@@ -42,5 +43,5 @@ LWG_2697 Concurrency TS behavior of unwrapping constructor is unclear with an in
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs the future object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs the future object 
 constructor <i>(public member function of std::future&lt;T&gt;)</i> 

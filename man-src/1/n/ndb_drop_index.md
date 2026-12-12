@@ -17,8 +17,7 @@ description: "ndb_drop_index – drop index from an NDB table"
 <dd>drops the specified index from an NDB table. <i>It is recommended that you use this utility only as an example for writing NDB API applications</i> &#8212; see the Warning later in this section for details. </dd>
 <p> <code>Usage</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ndb_drop_index -c <i>connect_string</i> <i>table_name</i> <i>index</i> -d <i>db_name</i>
 </pre>
@@ -26,14 +25,12 @@ ndb_drop_index -c <i>connect_string</i> <i>table_name</i> <i>index</i> -d <i>db_
 <p> The statement shown above drops the index named <i>index</i> from the <i>table</i> in the <i>database</i>. </p>
 <p> <code>Additional Options</code>: None that are specific to this application. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
   <code>Warning</code>  </dd>
 <p> <i>Operations performed on Cluster table indexes using the NDB API are not visible to MySQL and make the table unusable by a MySQL server</i>. If you use this program to drop an index, then try to access the table from an SQL node, an error results, as shown here: </p>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 shell&gt; ./ndb_drop_index -c localhost dogs ix -d ctest1
 Dropping index dogs/idx...OK

@@ -22,16 +22,13 @@ description: "opaswitchadmin"
 <dt>-L <i>nodefile</i></dt>
 <dd>File with nodes in the cluster. Default is /etc/sysconfig/opa/switches file. </dd>
 <dt>-P <i>packages</i></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dd>For upgrades File name or directory where the firmware image is to install. For the directory specified, .emfw file in the directory tree is used. shell wild cards may also be used within quotes. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>For capture File name to upload to. Default is switchcapture file. </dd>
 </dl>
 </dl>
@@ -41,93 +38,79 @@ description: "opaswitchadmin"
 <dd>List of local HFI ports used to access fabrics for switch access. Default is first active port. The first HFI in the system is 1. The first port on an HFI is 1. </dd>
 <dd>Uses the format hfi:port, for example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0:0 First active port in system. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0:y Port <i>y</i> within system. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>x:0 First active port on HFI <i>x</i>. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>x:y HFI <i>x</i>, port <i>y</i>. </dd>
 </dl>
 </dl>
 <dt>-a <i>action</i></dt>
 <dd>Action for firmware file for switch upgrade. The action argument can be one or more of the following: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>select Ensures firmware is in primary (default). </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>run Ensures firmware is in primary and running. </dd>
 </dl>
 </dl>
 <dt>-O</dt>
 <dd>Override for firmware upgrades, bypasses the previous firmware version checks, and forces the update unconditionally. </dd>
 <dt>
-&nbsp;<wbr><i>operation</i>&nbsp;<wbr></dt>
+&nbsp;<i>operation</i>&nbsp;</dt>
 <dd>Performs the specified <i>operation</i>, which can be one or more of the following: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>reboot Reboots switches, ensures they go down and come back. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>configure Runs wizard to set up switch configuration. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>upgrade Upgrades installation of all switches. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>info Reports firmware and hardware version, part number, and data rate capability of all nodes. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>hwvpd Completes hardware Vital Product Data (VPD) report of all nodes. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>ping Pings all nodes and tests for presence. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>fwverify Reports integrity of failsafe firmware of all nodes. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>getconfig Gets port configurations of an externally managed switch. </dd>
 </dl>
 </dl>
@@ -180,8 +163,7 @@ description: "opaswitchadmin"
 <dt>configure</dt>
 <dd>Runs the switch setup wizard, which asks a series of questions. Once the wizard has finished prompting for configuration information, all the selected switches are configured according to the entered responses. The following items are configurable for all Intel(R) Omni-Path Switch 100 Series : </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>MTU</dd>
 <dt>&bull;</dt>
@@ -194,14 +176,13 @@ description: "opaswitchadmin"
 <dd>OPA Node Description </dd>
 </dl>
 </dl>
-<dd></dd></dl>
+</dl>
 <p> <code>NOTE:</code> Typically, the Node Description is updated automatically during a firmware upgrade, if it is configured properly in the switches file. Updating the node description is also available using the configure option without performing a firmware upgrade. </p>
 <dl>
 <dt>info</dt>
 <dd>Queries the switches and displays the following information: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Firmware version</dd>
 <dt>&bull;</dt>
@@ -220,8 +201,7 @@ description: "opaswitchadmin"
 <dt>hwvpd</dt>
 <dd>Queries the switches and displays the Vital Product Data (VPD) including: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Serial number</dd>
 <dt>&bull;</dt>
@@ -244,7 +224,7 @@ description: "opaswitchadmin"
 </dl>
 <dt>ping</dt>
 <dd>Issues an inband packet to the switches to test for presence and reports on presence/non-presence of each selected switch. </dd>
-<dd></dd></dl>
+</dl>
 <p> <code>NOTE:</code> It is not necessary to supply a password (using -S) for this operation. </p>
 <dl>
 <dt>fwverify</dt>

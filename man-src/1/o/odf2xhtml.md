@@ -18,12 +18,10 @@ description: "odf2xhtml – Convert ODF to HTML"
 <h2>Options</h2>
 <p> -p, &#8211;plain</p>
 <dl>
-<dt>
-</dt><dd> The -p flag will generate HTML without CSS.</dd></dl>
+<dd> The -p flag will generate HTML without CSS.</dd></dl>
 <h2>Example</h2>
 <dl>
-<dt>
-</dt><dd>  </dd>
+
 <pre>
 odf2xhtml odf-file
 </pre>
@@ -34,5 +32,4 @@ odf2xhtml odf-file
 <h2>Author</h2>
 <p> <code>S&oslash;ren Roug</code></p>
 <dl>
-<dt>
-</dt><dd> Original author</dd></dl>
+<dd> Original author</dd></dl>

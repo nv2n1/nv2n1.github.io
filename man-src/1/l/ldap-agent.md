@@ -25,8 +25,7 @@ description: "ldap-agent – SNMP agent for Directory Server"
 <p> Sample usage:</p>
 <dl>
 <dt><code>ldap-agent /etc/dirsrv/config/ldap-agent.conf</code></dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>AUTHOR</h2>
 <p> ldap-agent was written by the 389 Project.</p>
 <h2>REPORTING BUGS</h2>

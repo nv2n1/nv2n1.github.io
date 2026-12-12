@@ -4,6 +4,7 @@ name: "stdinsert_iteratorinsert_iterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdinsert_iteratorinsert_iterator/"
+description: "std::insert_iterator<Container>::insert_iterator - std::insert_iterator<Container>::insert_iterator"
 ---
 
 std::insert_iterator&lt;Container&gt;::insert_iterator - std::insert_iterator&lt;Container&gt;::insert_iterator

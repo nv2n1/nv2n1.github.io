@@ -10,13 +10,13 @@ description: "djvm – Manipulate bundled multi-page DjVu documents."
 
 <p> djvm &#8211; Manipulate bundled multi-page DjVu documents.</p>
 <h2>SYNOPSIS</h2>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Creating a bundled document:</h2>
+<h2>&nbsp;&nbsp;&nbsp;Creating a bundled document:</h2>
 <p> <code>djvm -c[reate] </code><i>doc.djvu</i><i>page1.djvu</i><code> &#8230; </code><i>pageN.djvu</i></p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Inserting:</h2>
+<h2>&nbsp;&nbsp;&nbsp;Inserting:</h2>
 <p> <code>djvm -i[nsert] </code><i>doc.djvu</i><i>page.djvu</i><code> [</code><i>pagenum</i><code>]</code></p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Removing:</h2>
+<h2>&nbsp;&nbsp;&nbsp;Removing:</h2>
 <p> <code>djvm -d[elete] </code><i>doc.djvu</i><i>pagenum</i></p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Listing:</h2>
+<h2>&nbsp;&nbsp;&nbsp;Listing:</h2>
 <p> <code>djvm -l[ist] </code><i>doc.djvu</i> </p>
 <h2>DESCRIPTION</h2>
 <p> This program creates or modifies a bundled multi-page DjVu document. Multi-page bundled documents can be used directly or converted to indirect document using command <code>djvmcvt</code>. </p>

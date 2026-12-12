@@ -24,7 +24,7 @@ description: "gnutls_certificate_set_x509_key_file – API function"
 <dd> is PEM or DER</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This function sets a certificate/private key pair in the gnutls_certificate_credentials_t structure. This function may be called more than once, in case multiple keys/certificates exist for the server. For clients that need to send more than its own end entity certificate, e.g., also an intermediate CA cert, then the<br/>
-&nbsp;<wbr><i>certfile</i>&nbsp;<wbr>must contain the ordered certificate chain. </p>
+&nbsp;<i>certfile</i>&nbsp;must contain the ordered certificate chain. </p>
 <p> Note that the names in the certificate provided will be considered when selecting the appropriate certificate to use (in case of multiple certificate/key pairs). </p>
 <p> This function can also accept URLs at <i>keyfile</i> and <i>certfile</i> . In that case it will import the private key and certificate indicated by the URLs. Note that the supported URLs are the ones indicated by <code>gnutls_url_is_supported()</code>. </p>
 <p> In case the <i>certfile</i> is provided as a PKCS <code>11</code> URL, then the certificate, and its present issuers in the token are are imported (i.e., the required trust chain). </p>

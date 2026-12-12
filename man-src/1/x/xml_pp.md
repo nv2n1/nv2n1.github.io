@@ -5,6 +5,7 @@ name: "xml_pp"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xml_pp/"
+description: "xml_pp - xml pretty-printer"
 ---
 
 xml_pp - xml pretty-printer 

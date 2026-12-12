@@ -13,8 +13,7 @@ description: "regulator_suspend_finish – resume regulators from system wide su
 <h2>Arguments</h2>
 <p><i>void</i></p>
 <dl>
-<dd>
-</dd><dd>no arguments</dd></dl>
+<dd>no arguments</dd></dl>
 <h2>Description</h2>
 <p>Turn on regulators that might be turned off by regulator_suspend_prepare and that should be turned on according to the regulators properties.</p>
 <h2>Authors</h2>
@@ -23,7 +22,7 @@ description: "regulator_suspend_finish – resume regulators from system wide su
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

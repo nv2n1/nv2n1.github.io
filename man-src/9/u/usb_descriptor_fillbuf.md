@@ -13,8 +13,7 @@ description: "usb_descriptor_fillbuf – fill buffer with descriptors"
 <h2>Arguments</h2>
 <p><i>buf</i></p>
 <dl>
-<dd>
-</dd><dd>Buffer to be filled</dd></dl>
+<dd>Buffer to be filled</dd></dl>
 <p> <i>buflen</i></p>
 <dl>
 <dd>Size of buf</dd></dl>

@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-bat/"
 description: "bat – Bacula Administration Tool Console"
 ---
 
-<p>&nbsp;<wbr>bat &#8211; Bacula Administration Tool Console </p>
+<p>&nbsp;bat &#8211; Bacula Administration Tool Console </p>
 <h2>SYNOPSIS</h2>
 <p> <code>bat</code> [options] </p>
 <h2>DESCRIPTION</h2>

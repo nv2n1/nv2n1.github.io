@@ -31,23 +31,23 @@ description: "sysreporter – Simple system statistics aggregator and emailer"
 <h2>EXAMPLES</h2>
 <p> To generate a report and email it use one of the following: </p>
 <pre>
-<dl><dt></dt><dd>sysreport run
+<dl><dd>sysreport run
 sysreport run email
 </dd></dl>
 </pre>
 <p> To generate a report and print it to standard out: </p>
 <pre>
-<dl><dt></dt><dd>sysreport run stdout
+<dl><dd>sysreport run stdout
 </dd></dl>
 </pre>
 <p> To enable a report by its number: </p>
 <pre>
-<dl><dt></dt><dd>sysreport enable 43
+<dl><dd>sysreport enable 43
 </dd></dl>
 </pre>
 <p> Or by name (enable all apache reports): </p>
 <pre>
-<dl><dt></dt><dd>sysreport enable apache
+<dl><dd>sysreport enable apache
 </dd></dl>
 </pre>
 <h2>BUGS</h2>

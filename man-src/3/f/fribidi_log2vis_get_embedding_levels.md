@@ -5,6 +5,7 @@ name: "fribidi_log2vis_get_embedding_levels"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fribidi_log2vis_get_embedding_levels/"
+description: "fribidi_log2vis_get_embedding_levels - get embedding levels"
 ---
 
 fribidi_log2vis_get_embedding_levels - get embedding levels 
@@ -15,13 +16,13 @@ fribidi_log2vis_get_embedding_levels - get embedding levels
 
  extern FriBidiLevel fribidi_log2vis_get_embedding_levels 
  ( 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>const FriBidiCharType *bidi_types,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>const FriBidiCharType *bidi_types,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>const FriBidiStrIndex len,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>const FriBidiStrIndex len,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>FriBidiParType *pbase_dir,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>FriBidiParType *pbase_dir,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>FriBidiLevel *embedding_levels
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>FriBidiLevel *embedding_levels
  
  ); </b>
 

@@ -4,6 +4,7 @@ name: "rdma_post_send"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_post_send/"
+description: "rdma_post_send - post a work request to send a message."
 ---
 
 rdma_post_send - post a work request to send a message.

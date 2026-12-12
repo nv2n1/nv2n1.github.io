@@ -4,6 +4,7 @@ name: "pptpsetup"
 section: "8"
 letter: "p"
 url: "/docs/linux/man/8-pptpsetup/"
+description: "pptpsetup - Point-to-Point Tunneling Protocol setup"
 ---
 
 pptpsetup - Point-to-Point Tunneling Protocol setup

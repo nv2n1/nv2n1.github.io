@@ -44,21 +44,21 @@ An implementation of this function is also available_in_boost.math<br/>
 The first few Legendre polynomials are: * legendre(0, x) = 1</p>
 <p>* legendre(1, x) = x</p>
 <p>* legendre(2, x) =<br/>
-&nbsp;<wbr>&nbsp;1<br/>
-&nbsp;<wbr>&nbsp;2<br/>
-&nbsp;<wbr>&nbsp;(3&#215;2<br/>
-&nbsp;<wbr>&nbsp;-1)<br/>
+&nbsp;&nbsp;1<br/>
+&nbsp;&nbsp;2<br/>
+&nbsp;&nbsp;(3&#215;2<br/>
+&nbsp;&nbsp;-1)<br/>
 * legendre(3, x) =<br/>
-&nbsp;<wbr>&nbsp;1<br/>
-&nbsp;<wbr>&nbsp;2<br/>
-&nbsp;<wbr>&nbsp;(5&#215;3<br/>
-&nbsp;<wbr>&nbsp;-3x)<br/>
+&nbsp;&nbsp;1<br/>
+&nbsp;&nbsp;2<br/>
+&nbsp;&nbsp;(5&#215;3<br/>
+&nbsp;&nbsp;-3x)<br/>
 * legendre(4, x) =<br/>
-&nbsp;<wbr>&nbsp;1<br/>
-&nbsp;<wbr>&nbsp;8<br/>
-&nbsp;<wbr>&nbsp;(35&#215;4<br/>
-&nbsp;<wbr>&nbsp;-30&#215;2<br/>
-&nbsp;<wbr>&nbsp;+3) </p>
+&nbsp;&nbsp;1<br/>
+&nbsp;&nbsp;8<br/>
+&nbsp;&nbsp;(35&#215;4<br/>
+&nbsp;&nbsp;-30&#215;2<br/>
+&nbsp;&nbsp;+3) </p>
 <h2>Example</h2>
 <p>// Run this code </p>
 <pre><code>#include &lt;cmath&gt;
@@ -81,20 +81,20 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;-0.335938=-0.335938<br/>
-&nbsp;<wbr>&nbsp;0.157715=0.157715</p>
+<p>&nbsp;&nbsp;-0.335938=-0.335938<br/>
+&nbsp;&nbsp;0.157715=0.157715</p>
 <h2>See also</h2>
 <p>laguerre<br/>
 laguerref<br/>
 laguerrel Laguerre polynomials<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 hermite<br/>
 hermitef<br/>
 hermitel Hermite polynomials<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i> </p>

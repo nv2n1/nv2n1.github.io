@@ -18,22 +18,22 @@ std::random_device may be implemented in terms of an implementation-defined pseu
 result_type unsigned int</p>
 <h2>Member functions</h2>
 <h2>Construction</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs the engine<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs the engine<br/>
 constructor <i>(public member function)</i> </p>
 <p>operator= the assignment operator is deleted<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i><br/>
 (deleted)</p>
 <h2>Generation</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;advances the engine&#8217;s state and returns the generated value<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;advances the engine&#8217;s state and returns the generated value<br/>
 operator() <i>(public member function)</i></p>
 <h2>Characteristics</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains the entropy estimate for the non-deterministic random number generator<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains the entropy estimate for the non-deterministic random number generator<br/>
 entropy <i>(public member function)</i> </p>
 <p>min gets the smallest possible value in the output range<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member function)</i><br/>
 <code>[static]</code> </p>
 <p>max gets the largest possible value in the output range<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member function)</i><br/>
 <code>[static]</code></p>
 <h2>Notes</h2>
 <p>A notable implementation where std::random_device is deterministic is MinGW (bug_338), although replacement implementations exist, such as mingw-std-random_device. </p>
@@ -62,13 +62,13 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;0 : ********************<br/>
-&nbsp;<wbr>&nbsp;1 : *******************<br/>
-&nbsp;<wbr>&nbsp;2 : ********************<br/>
-&nbsp;<wbr>&nbsp;3 : ********************<br/>
-&nbsp;<wbr>&nbsp;4 : ********************<br/>
-&nbsp;<wbr>&nbsp;5 : *******************<br/>
-&nbsp;<wbr>&nbsp;6 : ********************<br/>
-&nbsp;<wbr>&nbsp;7 : ********************<br/>
-&nbsp;<wbr>&nbsp;8 : *******************<br/>
-&nbsp;<wbr>&nbsp;9 : ********************</p>
+<p>&nbsp;&nbsp;0 : ********************<br/>
+&nbsp;&nbsp;1 : *******************<br/>
+&nbsp;&nbsp;2 : ********************<br/>
+&nbsp;&nbsp;3 : ********************<br/>
+&nbsp;&nbsp;4 : ********************<br/>
+&nbsp;&nbsp;5 : *******************<br/>
+&nbsp;&nbsp;6 : ********************<br/>
+&nbsp;&nbsp;7 : ********************<br/>
+&nbsp;&nbsp;8 : *******************<br/>
+&nbsp;&nbsp;9 : ********************</p>

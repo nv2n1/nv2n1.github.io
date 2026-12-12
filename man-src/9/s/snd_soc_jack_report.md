@@ -13,8 +13,7 @@ description: "snd_soc_jack_report – Report the current status for a jack"
 <h2>Arguments</h2>
 <p><i>jack</i></p>
 <dl>
-<dd>
-</dd><dd>the jack</dd></dl>
+<dd>the jack</dd></dl>
 <p> <i>status</i></p>
 <dl>
 <dd>a bitmask of enum snd_jack_type values that are currently detected.</dd></dl>

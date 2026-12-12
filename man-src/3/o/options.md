@@ -28,8 +28,7 @@ description: "XMLTV::Options – Command-line parsing for XMLTV grabbers"
  } );</pre>
 <p>ParseOptions returns two hashrefs:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>A hashref with the values for all command-line options in the format returned by Getopt::Long (See &#8220;Storing options in a hash&#8221; in Getopt::Long). This includes both options that the grabber must handle as well as options that ParseOptions handles for the grabber.</dd>
 <dt>&bull;</dt>
@@ -39,33 +38,23 @@ description: "XMLTV::Options – Command-line parsing for XMLTV grabbers"
 <dd>ParseOptions handles the following options automatically without returning:</dd>
 <dl COMPACT>
 <dt>&#8211;help</dt>
-<dd>
-</dd><dt>&#8211;info (or &#8211;man)</dt>
-<dd>
-</dd><dt>&#8211;capabilities</dt>
-<dd>
-</dd><dt>&#8211;version</dt>
-<dd>
-</dd><dt>&#8211;description</dt>
-<dd>
-</dd><dt>&#8211;preferredmethod</dt>
+<dt>&#8211;info (or &#8211;man)</dt>
+<dt>&#8211;capabilities</dt>
+<dt>&#8211;version</dt>
+<dt>&#8211;description</dt>
+<dt>&#8211;preferredmethod</dt>
 <dd>Handled automatically if the preferredmethod capability has been set and the preferredmethod option has been specified in the call to ParseOptions.</dd></dl>
 </dl>
 <dl COMPACT>
 <dd>ParseOptions also takes care of the following options without returning, by calling the stage_sub, listchannels_sub, list_lineups_sub and get_lineup_sub callbacks supplied by the grabber:</dd>
 <dl COMPACT>
 <dt>&#8211;configure</dt>
-<dd>
-</dd><dt>&#8211;configure-api</dt>
-<dd>
-</dd><dt>&#8211;stage</dt>
-<dd>
-</dd><dt>&#8211;list-channels</dt>
-<dd>
-</dd><dt>&#8211;list-lineups</dt>
-<dd>
-</dd><dt>&#8211;get-lineup</dt>
-<dd></dd></dl>
+<dt>&#8211;configure-api</dt>
+<dt>&#8211;stage</dt>
+<dt>&#8211;list-channels</dt>
+<dt>&#8211;list-lineups</dt>
+<dt>&#8211;get-lineup</dt>
+</dl>
 </dl>
 <dl COMPACT>
 <dd>ParseOptions will thus only return to the grabber when the grabber shall actually grab data. </dd>
@@ -73,21 +62,17 @@ description: "XMLTV::Options – Command-line parsing for XMLTV grabbers"
 <p> The grabber must check the following options on its own:</p>
 <dl COMPACT>
 <dt>&#8211;days</dt>
-<dd>
-</dd><dt>&#8211;offset</dt>
-<dd>
-</dd><dt>&#8211;quiet</dt>
-<dd>
-</dd><dt>&#8211;debug</dt>
-<dd></dd></dl>
+<dt>&#8211;offset</dt>
+<dt>&#8211;quiet</dt>
+<dt>&#8211;debug</dt>
+</dl>
 </dl>
 <dl COMPACT>
 <dd>and any other options that are grabber specific. This can be done by reading <tt>$opt</tt>-&gt;{days} etc.</dd></dl>
 <dt><code>Changing the behaviour of ParseOptions</code></dt>
 <dd>The behaviour of ParseOptions can be influenced by passing named arguments in the hashref. The following arguments are supported:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>grabber_name</dt>
 <dd>Required. The name of the grabber (e.g. tv_grab_se_swedb). This is used when printing the synopsis.</dd>
 <dt>description</dt>
@@ -127,7 +112,7 @@ description: "XMLTV::Options – Command-line parsing for XMLTV grabbers"
 <dd>Optional. Default []. An arrayref containing option definitions in the format accepted by Getopt::Long. This can be used to support grabber-specific options. The use of grabber-specific options is discouraged.</dd></dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>Copyright</h2>
 <p>Copyright (C) 2005,2006 Mattias Holmlund. </p>

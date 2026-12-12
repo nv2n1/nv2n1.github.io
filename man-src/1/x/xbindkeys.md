@@ -16,30 +16,30 @@ description: "xbindkeys – a grabbing keys program for X"
 <h2>COMMAND LINE OPTIONS</h2>
 <p> Available command line options are as follows:</p>
 <dl>
-<dt><code>-d, &#8211;defaults</code></dt>
+<dt><code>-d, --defaults</code></dt>
 <dd> Print a default rc file</dd>
-<dt><code>-f, &#8211;file</code></dt>
+<dt><code>-f, --file</code></dt>
 <dd> Use an alternative rc file</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Short help on options plus version/author info.</dd>
-<dt><code>-X, &#8211;display</code></dt>
+<dt><code>-X, --display</code></dt>
 <dd> Set X display to use</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> More information on xbindkeys when it run </dd>
-<dt><code>-k, &#8211;key</code></dt>
+<dt><code>-k, --key</code></dt>
 <dd> Identify one key pressed (useful to fill the configuration file) </dd>
-<dt><code>-mk, &#8211;multikey</code></dt>
+<dt><code>-mk, --multikey</code></dt>
 <dd> Identify multi key pressed (useful to fill the configuration file) </dd>
-<dt><code>-g, &#8211;geometry</code></dt>
+<dt><code>-g, --geometry</code></dt>
 <dd> size and position of window with -k|-mk option </dd>
-<dt><code>-n, &#8211;nodaemon</code></dt>
+<dt><code>-n, --nodaemon</code></dt>
 <dd> don&#8217;t start as daemon </dd>
 </dl>
 <p> If guile support have not been disabled:</p>
 <dl>
-<dt><code>-dg, &#8211;defaults-guile</code></dt>
+<dt><code>-dg, --defaults-guile</code></dt>
 <dd> Print a default guile configuration file </dd>
-<dt><code>-fg, &#8211;file-guile</code></dt>
+<dt><code>-fg, --file-guile</code></dt>
 <dd> Use an alternative guile configuration file </dd>
 </dl>
 <h2>XBINDKEYSRC</h2>
@@ -58,7 +58,7 @@ description: "xbindkeys – a grabbing keys program for X"
        associated key
 </pre>
 <p> To specify an associated key, you can use &#8216;xbindkeys &#8211;key&#8217; or<br/>
-&nbsp;<wbr>&#8216;xbindkeys &#8211;multikey&#8217;&nbsp;<wbr>and put one of the two lines in the&nbsp;<wbr> configuration file. </p>
+&nbsp;&#8216;xbindkeys &#8211;multikey&#8217;&nbsp;and put one of the two lines in the&nbsp; configuration file. </p>
 <p> A list of keys is in /usr/include/X11/keysym.h and in /usr/include/X11/keysymdef.h. The XK_ is not needed. </p>
 <p> List of modifiers: </p>
 <pre>
@@ -67,7 +67,7 @@ description: "xbindkeys – a grabbing keys program for X"
 </pre>
 <p> The release modifier is not a standard X modifier, but you can use it if you want to catch release events instead of press events. </p>
 <p> By defaults, xbindkeys does not pay attention with the modifiers NumLock, CapsLock and ScrollLock. Add the lines above in the configuration file, if you want to pay attention to them. </p>
-<p>&nbsp;<wbr>keystate_numlock&nbsp;<wbr>=&nbsp;<wbr>enable </p>
+<p>&nbsp;keystate_numlock&nbsp;=&nbsp;enable </p>
 <pre>
     keystate_capslock = enable
     keystate_scrolllock= enable

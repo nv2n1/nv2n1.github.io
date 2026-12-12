@@ -9,37 +9,37 @@ description: "grub-bios-setup – set up a device to boot using GRUB"
 
 <p>grub-bios-setup &#8211; set up a device to boot using GRUB</p>
 <h2>Synopsis</h2>
-<p><code>grub-bios-setup</code> [<i>,OPTION/</i>&#8230;] <i>,DEVICE/</i></p>
+<p><code>grub-bios-setup</code> [<i>OPTION</i>&#8230;] <i>DEVICE</i></p>
 <h2>Description</h2>
 <p>Set up images to boot from DEVICE. </p>
 <p> You should not normally run this program directly. Use grub-install instead.</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;allow-floppy</code></dt>
+<dt><code>-a</code>, <code>--allow-floppy</code></dt>
 <dd>make the drive also bootable as floppy (default for fdX devices). May break on some BIOSes.</dd>
-<dt><code>-b</code>, <code>&#8211;boot-image</code>=<i>,FILE/</i></dt>
+<dt><code>-b</code>, <code>--boot-image</code>=<i>FILE</i></dt>
 <dd>use FILE as the boot image [default=boot.img]</dd>
-<dt><code>-c</code>, <code>&#8211;core-image</code>=<i>,FILE/</i></dt>
+<dt><code>-c</code>, <code>--core-image</code>=<i>FILE</i></dt>
 <dd>use FILE as the core image [default=core.img]</dd>
-<dt><code>-d</code>, <code>&#8211;directory</code>=<i>,DIR/</i></dt>
+<dt><code>-d</code>, <code>--directory</code>=<i>DIR</i></dt>
 <dd>use GRUB files in the directory DIR [default=/boot/grub]</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd>install even if problems are detected</dd>
-<dt><code>-m</code>, <code>&#8211;device-map</code>=<i>,FILE/</i></dt>
+<dt><code>-m</code>, <code>--device-map</code>=<i>FILE</i></dt>
 <dd>use FILE as the device map [default=/boot/grub/device.map]</dd>
-<dt><code>&#8211;no-rs-codes</code></dt>
+<dt><code>--no-rs-codes</code></dt>
 <dd>Do not apply any reed-solomon codes when embedding core.img. This option is only available on x86 BIOS targets.</dd>
-<dt><code>-s</code>, <code>&#8211;skip-fs-probe</code></dt>
+<dt><code>-s</code>, <code>--skip-fs-probe</code></dt>
 <dd>do not probe for filesystems in DEVICE</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>print verbose messages.</dd>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd>give this help list</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd>give a short usage message</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print program version</dd></dl>
 <p> Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options. </p>
-<p> DEVICE must be an OS device (e.g. <i>,/dev/sda/</i>).</p>
+<p> DEVICE must be an OS device (e.g. <i>/dev/sda</i>).</p>
 <h2>Reporting Bugs</h2>
 <p>Report bugs to &lt;bug-grub [at] gnu.org&gt;.</p>
 <h2>See Also</h2>

@@ -4,6 +4,7 @@ name: "stdis_nothrow_assignable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdis_nothrow_assignable/"
+description: "std::is_nothrow_assignable< _Tp, _Up > -"
 ---
 
 std::is_nothrow_assignable&lt; _Tp, _Up &gt; -

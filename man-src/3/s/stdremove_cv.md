@@ -4,6 +4,7 @@ name: "stdremove_cv"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdremove_cv/"
+description: "std::remove_cv< typename > -"
 ---
 
 std::remove_cv&lt; typename &gt; -

@@ -4,6 +4,7 @@ name: "snd_dmaengine_pcm_open"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_dmaengine_pcm_open/"
+description: "snd_dmaengine_pcm_open - Open a dmaengine based PCM substream"
 ---
 
 snd_dmaengine_pcm_open - Open a dmaengine based PCM substream
@@ -15,7 +16,7 @@ snd_dmaengine_pcm_open - Open a dmaengine based PCM substream
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>PCM substream</dd></dl>
+<dl><dd>PCM substream</dd></dl>
  
 
  <i>chan</i>

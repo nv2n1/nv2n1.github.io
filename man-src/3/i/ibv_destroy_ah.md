@@ -47,5 +47,4 @@ struct ibv_global_route {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Dotan Barak &lt;dotanba [at] gmail.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

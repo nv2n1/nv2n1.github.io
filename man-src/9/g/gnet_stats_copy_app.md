@@ -13,8 +13,7 @@ description: "gnet_stats_copy_app – copy application specific statistics into 
 <h2>Arguments</h2>
 <p><i>d</i></p>
 <dl>
-<dd>
-</dd><dd>dumping handle</dd></dl>
+<dd>dumping handle</dd></dl>
 <p> <i>st</i></p>
 <dl>
 <dd>application specific statistics data</dd></dl>

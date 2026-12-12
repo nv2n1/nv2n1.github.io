@@ -32,6 +32,6 @@ description: "knsec3hash – Simple utility to compute NSEC3 hash (libknot equiv
 <p> Jan Vcelak (<code><a rel="nofollow" href="http://knot-dns.cz">http://knot-dns.cz</a></code>)</p>
 <dl>
 <dt>Please send any bugs or comments to <code>knot-dns [at] labs.nic.cz</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/8-knotc/">knotc</a></code>(8), <code><a href="/docs/linux/man/8-knotd/">knotd</a></code>(8). </p>

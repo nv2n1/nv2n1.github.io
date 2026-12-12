@@ -27,15 +27,11 @@ description: "oz-install – tool to automatically install operating systems int
 <dl>
 <dl>
 <dt>0 &#8211; errors only (this is the default)</dt>
-<dd>
-</dd><dt>1 &#8211; errors and warnings</dt>
-<dd>
-</dd><dt>2 &#8211; errors, warnings, and information</dt>
-<dd>
-</dd><dt>3 &#8211; all messages</dt>
-<dd>
-</dd><dt>4 &#8211; all messages, prepended with the level and classname</dt>
-<dd></dd></dl>
+<dt>1 &#8211; errors and warnings</dt>
+<dt>2 &#8211; errors, warnings, and information</dt>
+<dt>3 &#8211; all messages</dt>
+<dt>4 &#8211; all messages, prepended with the level and classname</dt>
+</dl>
 </dl>
 <dt><code>-f</code></dt>
 <dd> Force the generation of new installation media. By default, oz-install will always try to use a locally cached version of the oz-modified install media if it is available. Failing that, oz-install will try to use a locally cached version of the pristine install media if it is available. You can use this flag to force it to always download and regenerate the oz-modified install media, even if it has a local version available.</dd>

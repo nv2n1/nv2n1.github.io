@@ -21,13 +21,13 @@ description: "sisnan.f –"
 <pre> SISNAN returns .TRUE. if its argument is NaN, and .FALSE.
  otherwise. To be replaced by the Fortran 2003 intrinsic in the
  future.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>SIN</i> </dd>
 <pre> SIN is REAL
  Input to test for NaN.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

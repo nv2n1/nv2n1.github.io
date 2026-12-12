@@ -4,6 +4,7 @@ name: "stdexperimentalswapstdexperimentalpackaged_task"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalswapstdexperimentalpackaged_task/"
+description: "std::experimental::swap(std::experimental::packaged_task) - std::experimental::swap(std::experimental::packaged_task)"
 ---
 
 std::experimental::swap(std::experimental::packaged_task) - std::experimental::swap(std::experimental::packaged_task)
@@ -30,5 +31,5 @@ lhs, rhs - packaged_tasks whose states to swap
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps two task objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps two task objects 
 swap <i>(public member function of std::packaged_task&lt;R(Args...)&gt;)</i> 

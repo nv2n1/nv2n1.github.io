@@ -15,8 +15,7 @@ description: "snmpcheck – enumerate information via SNMP protocol"
 <p> Like to snmpwalk, snmpcheck permits to enumerate information via SNMP protocol. It allows enumeration (hardware, software, network) of any devices with SNMP protocol support. It could be useful for penetration testing or systems monitoring. </p>
 <p> Snmpcheck supports the following enumerations (in alfabetic order):</p>
 <dl>
-<dt>
-</dt><dd> contact, description, devices, domain, hardware and storage informations, hostname, IIS statistics, IP forwarding, listening UDP ports, location, motd, mountpoints, network interfaces, network services, processes, routing information, software components, system uptime, TCP connections, total memory, uptime, user accounts, detect write access (separate action by enumeration) </dd>
+<dd> contact, description, devices, domain, hardware and storage informations, hostname, IIS statistics, IP forwarding, listening UDP ports, location, motd, mountpoints, network interfaces, network services, processes, routing information, software components, system uptime, TCP connections, total memory, uptime, user accounts, detect write access (separate action by enumeration) </dd>
 </dl>
 <p> Tested on GNU/Linux, *BSD and Windows (Cygwin and ActivePerl) systems. </p>
 <p> Distributed under GPL license and based on &quot;Athena-2k&quot; script by jshaw. </p>

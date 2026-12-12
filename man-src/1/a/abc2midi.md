@@ -12,12 +12,12 @@ description: "abc2midi – converts abc file to MIDI file(s)"
 <h2>SYNOPSIS</h2>
 <p> abc2midi <i>infile</i> [<i>refnum</i>] [-c] [-v] [-ver] [-t] [-n limit] [-RS] [-quiet] [-Q tempo] [-NFNP] [-OCC] [-NCOM] [-o outfile]</p>
 <h2>DESCRIPTION</h2>
-<p>&nbsp;<wbr>The default action is to write a MIDI file for each abc tune<br/>
-&nbsp;<wbr>with the filename&nbsp;<wbr>&lt;stem&gt;N.mid, where&nbsp;<wbr>&lt;stem&gt;&nbsp;<wbr>is the filestem<br/>
-&nbsp;<wbr>of the abc file and N is the tune reference number. If the -o<br/>
-&nbsp;<wbr>option is used, only one file is written. This is the tune<br/>
-&nbsp;<wbr>specified by the reference number or, if no reference number<br/>
-&nbsp;<wbr>is given, the first tune in the file.</p>
+<p>&nbsp;The default action is to write a MIDI file for each abc tune<br/>
+&nbsp;with the filename&nbsp;&lt;stem&gt;N.mid, where&nbsp;&lt;stem&gt;&nbsp;is the filestem<br/>
+&nbsp;of the abc file and N is the tune reference number. If the -o<br/>
+&nbsp;option is used, only one file is written. This is the tune<br/>
+&nbsp;specified by the reference number or, if no reference number<br/>
+&nbsp;is given, the first tune in the file.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><i>refnum</i></dt>
@@ -150,7 +150,7 @@ description: "abc2midi – converts abc file to MIDI file(s)"
 <h2>AUTHOR</h2>
 <p> James Allwright &lt;J.R.Allwright [at] westminster.ac.uk&gt;</p>
 <h2>SUPPORTED</h2>
-<p>&nbsp;<wbr>by Seymour Shlien&nbsp;<wbr>&lt;seymour.shlien [at] crc.ca&gt;</p>
+<p>&nbsp;by Seymour Shlien&nbsp;&lt;seymour.shlien [at] crc.ca&gt;</p>
 <h2>VERSION</h2>
 <p> This man page describes abc2midi version 1.85 June 25 2006.</p>
 <h2>COPYRIGHT</h2>

@@ -162,8 +162,7 @@ void setCDKHistogramViewType(
 <dt><code>title</code></dt>
 <dd> is the string which will be displayed at the top of the widget. The title can be more than one line; just provide a carriage return character at the line break.</dd>
 <dt><code>height</code> and</dt>
-<dd>
-</dd><dt><code>width</code></dt>
+<dt><code>width</code></dt>
 <dd> control the height and width of the widget. If you provide a value of zero for either of the height or the width, the widget will be created with the full width and height of the screen. If you provide a negative value, the widget will be created the full height or width minus the value provided.</dd>
 <dt><code>orient</code></dt>
 <dd> specifies the orientation of the histogram. It is one of these pre-defined values: <i>VERTICAL</i> and <i>HORIZONTAL</i>.</dd>
@@ -174,8 +173,7 @@ void setCDKHistogramViewType(
 <dt><code>shadow</code></dt>
 <dd> turns the shadow on or off around this widget.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
+<dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
 <dt><code>positionCDKHistogram</code></dt>
 <dd> allows the user to move the widget around the screen via the cursor/keypad keys. See <code>cdk_position (3)</code> for key bindings.</dd>
 <dt><code>setCDKHistogram</code></dt>
@@ -210,16 +208,11 @@ void setCDKHistogramViewType(
 </table>
 <p></center> </p>
 <dl>
-<dt>
-</dt><dd> The <code>statsPosition</code> parameter states where the statistics will be displayed. It accepts <i>TOP</i>, <i>BOTTOM</i>, and <i>CENTER</i>.</dd>
-<dt>
-</dt><dd> The parameter <code>statsAttribute</code> sets the attributes of the statistics.</dd>
-<dt>
-</dt><dd> The parameters <code>lowValue</code>, <code>highValue</code>, and <code>currentValue</code> are the low, high, and current values respectively.</dd>
-<dt>
-</dt><dd> The <code>filler</code> character is the character to use in the unused space in the histogram.</dd>
-<dt>
-</dt><dd> If the <code>box</code> parameter is true, the widget is drawn with a box.</dd>
+<dd> The <code>statsPosition</code> parameter states where the statistics will be displayed. It accepts <i>TOP</i>, <i>BOTTOM</i>, and <i>CENTER</i>.</dd>
+<dd> The parameter <code>statsAttribute</code> sets the attributes of the statistics.</dd>
+<dd> The parameters <code>lowValue</code>, <code>highValue</code>, and <code>currentValue</code> are the low, high, and current values respectively.</dd>
+<dd> The <code>filler</code> character is the character to use in the unused space in the histogram.</dd>
+<dd> If the <code>box</code> parameter is true, the widget is drawn with a box.</dd>
 <dt><code>setCDKHistogramBackgroundAttrib</code></dt>
 <dd> the background color attribute the widget. The parameter <code>attribute</code> is a curses attribute, e.g., A_BOLD.</dd>
 <dt><code>setCDKHistogramBackgroundColor</code></dt>

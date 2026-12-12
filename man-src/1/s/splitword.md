@@ -21,5 +21,4 @@ description: "splitwd – Collect several text-form dictionary files into a sing
 <h2>SEE ALSO</h2>
 <dl>
 <dt><a href="/docs/linux/man/1-ctow/">ctow</a>(1)</dt>
-<dd>
-</dd></dl>
+</dl>

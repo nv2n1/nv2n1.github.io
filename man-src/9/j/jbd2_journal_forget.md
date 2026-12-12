@@ -13,8 +13,7 @@ description: "jbd2_journal_forget – bforget for potentially-journaled buffers.
 <h2>Arguments</h2>
 <p><i>handle</i></p>
 <dl>
-<dd>
-</dd><dd>transaction handle</dd></dl>
+<dd>transaction handle</dd></dl>
 <p> <i>bh</i></p>
 <dl>
 <dd>bh to &#8216;forget&#8217;</dd></dl>

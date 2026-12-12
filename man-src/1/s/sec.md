@@ -52,10 +52,10 @@ description: "sec – simple event correlator"
 <p> SEC reads lines from files, named pipes, or standard input, matches the lines with patterns (regular expressions, Perl subroutines, etc.) for recognizing input events, and correlates events according to the rules in its configuration file(s). Rules are matched against input in the order they are given in the configuration file. If there are two or more configuration files, rule sequence from every file is matched against input (unless explicitly specified otherwise). SEC can produce output by executing external programs (e.g., <code><a href="/docs/linux/man/1-snmptrap/">snmptrap</a></code>(1) or <code><a href="/docs/linux/man/1-mail/">mail</a></code>(1)), by writing to files, by sending data to TCP and UDP based servers, by calling precompiled Perl subroutines, etc. </p>
 <p> SEC can be run in various ways. For example, the following command line starts it as a daemon, in order to monitor events appended to the /var/log/messages syslog file with rules from /etc/sec/syslog.rules: </p>
 <p> /usr/bin/sec --detach --conf=/etc/sec/syslog.rules \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>--input=/var/log/messages </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--input=/var/log/messages </p>
 <p> Each time /var/log/messages is rotated, a new instance of /var/log/messages is opened and processed from the beginning. The following command line runs SEC in a shell pipeline, configuring it to process lines from standard input, and to exit when the /usr/bin/nc tool closes its standard output and exits: </p>
 <p> /usr/bin/nc -l 8080 | /usr/bin/sec --notail --input=- \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>--conf=/etc/sec/my.conf </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--conf=/etc/sec/my.conf </p>
 <p> Some SEC rules start event correlation operations, while other rules react immediately to input events or system clock. For example, suppose that SEC has been started with the following command line </p>
 <p> /usr/bin/sec --conf=/etc/sec/sshd.rules --input=/var/log/secure </p>
 <p> in order to monitor the /var/log/secure syslog file for sshd events. Also, suppose that the /etc/sec/sshd.rules configuration file contains the following rule for correlating SSH failed login syslog events: </p>
@@ -99,7 +99,7 @@ description: "sec – simple event correlator"
  count=create USER_$1_COUNTED 60 <br/>
  desc=Repeated SSH login failures for 30 distinct users within 1m <br/>
  action=pipe &#8216;%s&#8217; /bin/mail -s &#8216;SSH login alert&#8217; root [at] localhost; \ <br/>
-&nbsp;<wbr>create COUNTING_OFF 3600 <br/>
+&nbsp;create COUNTING_OFF 3600 <br/>
  window=60 <br/>
  thresh=30 </p>
 <p> The first rule looks almost identical to the rule from the previous example, but its <i>action</i> field is different -- after three SSH login failures have been observed for the same user name within one minute by an event correlation operation, the operation will emit the synthetic event 3_SSH_LOGIN_FAILURES_FOR_&lt;username&gt;. Although synthetic events are created by SEC, they are treated like regular events received from input sources and are matched against rules. The regular expression pattern of the second rule will match the 3_SSH_LOGIN_FAILURES_FOR_&lt;username&gt; event and start a new event correlation operation if no such events have been previously seen. Also, each time a synthetic event for some user name has matched the rule, a context with the lifetime of 1 minute for that user name is created (see the <i>count</i> field). Note that this prevents further matches for the same user name, since a synthetic event for &lt;username&gt; can match the rule only if the context USER_&lt;username&gt;_COUNTED *does not* exist (as requested by the boolean expression in the <i>context</i> field; see CONTEXTS AND CONTEXT EXPRESSIONS section for more information). The operation started by the rule sends an e-mail warning to the local root-user if 30 synthetic events have been observed within 1 minute (see the <i>thresh</i> and <i>window</i> fields). Note that due to the use of the USER_&lt;username&gt;_COUNTED contexts, all synthetic events concern different user names. After sending an e-mail warning, the operation will also create the context COUNTING_OFF with the lifetime of 1 hour, and will continue to run until the 1 minute event correlation window expires. After the operation has finished, the presence of the COUNTING_OFF context will keep the second rule disabled (as requested by the boolean expression in the <i>context</i> field). Therefore, at most one e-mail warning per 1 hour is issued by above rules. </p>
@@ -214,8 +214,8 @@ description: "sec – simple event correlator"
 <p> Each SEC configuration file consists of rule definitions which are separated by empty lines, whitespace lines and/or comment lines. Each rule definition consists of keyword=value fields, one keyword and value per line. Values are case insensitive only where character case is not important (like the values specifying rule types, e.g., &#8216;Single&#8217; and &#8216;single&#8217; are treated identically). The backslash character (\) may be used at the end of a line to continue the current rule field in the next line. Lines which begin with the number sign (#) are treated as comments and ignored (whitespace characters may precede #). Any comment line, empty line, whitespace line, or end of file will terminate the preceding rule definition. For inserting comments into rule definitions, the <i>rem</i> keyword can be used. For example, the following lines define two rules: </p>
 <p> type=Single <br/>
  rem=this rule matches any line which contains \ <br/>
-&nbsp;<wbr>three consecutive A characters and writes the string&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&quot;three A characters were observed&quot;&nbsp;<wbr>to standard output <br/>
+&nbsp;three consecutive A characters and writes the string&nbsp;\ <br/>
+&nbsp;&quot;three A characters were observed&quot;&nbsp;to standard output <br/>
  ptype=SubStr <br/>
  pattern=AAA <br/>
  desc=Three A characters <br/>
@@ -257,7 +257,7 @@ description: "sec – simple event correlator"
  ptype=SubStr <br/>
  pattern=BBB <br/>
  rem=after this rule has matched, don&#8217;t consider following rules, \ <br/>
-&nbsp;<wbr>since&nbsp;<wbr>&#8216;continue&#8217;&nbsp;<wbr>defaults to&nbsp;<wbr>&#8216;DontCont&#8217; <br/>
+&nbsp;since&nbsp;&#8216;continue&#8217;&nbsp;defaults to&nbsp;&#8216;DontCont&#8217; <br/>
  desc=Three B characters <br/>
  action=write - three B characters were observed </p>
 <p> type=Single <br/>
@@ -276,7 +276,7 @@ description: "sec – simple event correlator"
 <p> For the input line &quot;AAABBBCCCDDD&quot;, this ruleset writes strings &quot;three A characters were observed&quot; and &quot;three D characters were observed&quot; to standard output. If the input line is &quot;BBBCCCDDD&quot;, the string &quot;three B characters were observed&quot; is written to standard output. For the input line &quot;CCCDDD&quot;, strings &quot;three C characters were observed&quot; and &quot;three D characters were observed&quot; are sent to standard output, while the input line &quot;DDD&quot; produces the output string &quot;three D characters were observed&quot;. </p>
 <p> If there are two or more configuration files, rule sequence from every file is matched against input (unless explicitly specified otherwise). For example, suppose SEC is started with the command line </p>
 <p> /usr/bin/sec --input=- \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>--conf=/etc/sec/sec1.rules --conf=/etc/sec/sec2.rules </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--conf=/etc/sec/sec1.rules --conf=/etc/sec/sec2.rules </p>
 <p> and the configuration file /etc/sec/sec1.rules has the following content: </p>
 <p> type=Single <br/>
  ptype=SubStr <br/>
@@ -463,14 +463,14 @@ description: "sec – simple event correlator"
  ptype=Cached <br/>
  pattern=SSH <br/>
  context=SSH :&gt; ( sub { $_[0]-&gt;{&quot;status&quot;} eq &quot;Failed&quot; &amp;&amp; \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>$_[0]-&gt;{&quot;port&quot;}&nbsp;<wbr>&lt;&nbsp;<wbr>1024&nbsp;<wbr>&amp;&amp;&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>}&nbsp;<wbr>) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$_[0]-&gt;{&quot;port&quot;}&nbsp;&lt;&nbsp;1024&nbsp;&amp;&amp;&nbsp;\ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;}&nbsp;) <br/>
  desc=Probe of invalid user $+{user} from privileged port of $+{ip} <br/>
  action=pipe &#8216;%t: %s&#8217; /bin/mail -s &#8216;SSH alert&#8217; root [at] localhost </p>
 <p> The first rule matches and parses SSH login messages, and stores parsing results to the pattern match cache under the name <code>SSH</code>. The pattern of the second rule (defined with <i>ptype=Cached</i> and <i>pattern=SSH</i>) matches any input event for which the entry <code>SSH</code> has been previously created in the pattern match cache (in other words, the event has been recognized and parsed as an SSH login message). For each matching event, the second rule passes the reference to the <code>SSH</code> cache entry to the Perl function </p>
 <p> sub { $_[0]-&gt;{&quot;status&quot;} eq &quot;Failed&quot; &amp;&amp; \ <br/>
-$_[0]-&gt;{&quot;port&quot;}&nbsp;<wbr>&lt;&nbsp;<wbr>1024&nbsp;<wbr>&amp;&amp;&nbsp;<wbr>\ <br/>
-defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
+$_[0]-&gt;{&quot;port&quot;}&nbsp;&lt;&nbsp;1024&nbsp;&amp;&amp;&nbsp;\ <br/>
+defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;} </p>
 <p> The function checks the values of $+{status}, $+{port}, and $+{invuser} match variables under the <code>SSH</code> entry, and returns true if $+{status} equals to the string &quot;Failed&quot; (i.e., login attempt failed), the value of $+{port} is less than 1024, and $+{invuser} holds a defined value (i.e., user account does not exist). If the function (and thus context expression) evaluates TRUE, the rule sends a warning e-mail to root [at] localhost that a non-existing user account was probed from a privileged port of a client host. </p>
 <p> If the context expression operand begins with the <i>varset</i> keyword, the following string is treated as a name of an entry in the pattern match cache. The operand evaluates TRUE if the given entry exists, and FALSE otherwise. </p>
 <p> For example, the following context expression definition evaluates TRUE if the pattern match cache entry <code>SSH</code> exists and under this entry, the value of the match variable $+{user} equals to the string &quot;risto&quot;: </p>
@@ -743,16 +743,16 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
 <p> action=pipe &#8216;%t: $0&#8217; /bin/mail -s &quot;alert message&quot; root [at] localhost </p>
 <p> Add the value of the $0 variable to the event store of the context <code>ftp_&lt;the value of $1&gt;</code>, and set the context to expire after 30 minutes. When the context expires, its event store will be mailed to the local root: </p>
 <p> action=add ftp_$1 $0; \ <br/>
-&nbsp;<wbr>set ftp_$1 1800&nbsp;<wbr>(report ftp_$1&nbsp;<wbr>/bin/mail root [at] localhost) </p>
+&nbsp;set ftp_$1 1800&nbsp;(report ftp_$1&nbsp;/bin/mail root [at] localhost) </p>
 <p> Create a subroutine for weeding out comment lines from the input list, and use this subroutine for removing comment lines from the event store of the context <code>C1</code>: </p>
 <p> action=eval %funcptr ( sub { my(@buf) = split(/\n/, $_[0]); \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>my(@ret)&nbsp;<wbr>=&nbsp;<wbr>grep(!/^#/,&nbsp;<wbr>@buf);&nbsp;<wbr>return&nbsp;<wbr>@ret;&nbsp;<wbr>}&nbsp;<wbr>);&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>copy C1&nbsp;<wbr>%in;&nbsp;<wbr>call&nbsp;<wbr>%out&nbsp;<wbr>%funcptr&nbsp;<wbr>%in;&nbsp;<wbr>fill C1&nbsp;<wbr>%out </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;my(@ret)&nbsp;=&nbsp;grep(!/^#/,&nbsp;@buf);&nbsp;return&nbsp;@ret;&nbsp;}&nbsp;);&nbsp;\ <br/>
+&nbsp;copy C1&nbsp;%in;&nbsp;call&nbsp;%out&nbsp;%funcptr&nbsp;%in;&nbsp;fill C1&nbsp;%out </p>
 <p> The following action list achieves the same goal as the previous action list with <i>while </i> and <i>if </i> actions: </p>
 <p> action=getsize %size C1; while %size ( shift C1 %event; \ <br/>
-&nbsp;<wbr>lcall&nbsp;<wbr>%nocomment&nbsp;<wbr>%event -&gt;&nbsp;<wbr>(&nbsp;<wbr>sub&nbsp;<wbr>{&nbsp;<wbr>$_[0]&nbsp;<wbr>!~&nbsp;<wbr>/^#/&nbsp;<wbr>}&nbsp;<wbr>);&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>if&nbsp;<wbr>%nocomment&nbsp;<wbr>(&nbsp;<wbr>add C1&nbsp;<wbr>%event&nbsp;<wbr>);&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>lcall&nbsp;<wbr>%size&nbsp;<wbr>%size -&gt;&nbsp;<wbr>(&nbsp;<wbr>sub&nbsp;<wbr>{&nbsp;<wbr>$_[0]-1;&nbsp;<wbr>}&nbsp;<wbr>)&nbsp;<wbr>)  </p>
+&nbsp;lcall&nbsp;%nocomment&nbsp;%event -&gt;&nbsp;(&nbsp;sub&nbsp;{&nbsp;$_[0]&nbsp;!~&nbsp;/^#/&nbsp;}&nbsp;);&nbsp;\ <br/>
+&nbsp;if&nbsp;%nocomment&nbsp;(&nbsp;add C1&nbsp;%event&nbsp;);&nbsp;\ <br/>
+&nbsp;lcall&nbsp;%size&nbsp;%size -&gt;&nbsp;(&nbsp;sub&nbsp;{&nbsp;$_[0]-1;&nbsp;}&nbsp;)&nbsp;)  </p>
 <h2>PARSING ISSUES</h2>
 <p> As already noted, SEC context expressions and action lists may contain parentheses which are used for grouping and masking purposes. When SEC parses its configuration, it checks whether parentheses in context expressions and action lists are balanced (i.e., whether each parenthesis has a counterpart), since unbalanced parentheses introduce ambiguity. This can cause SEC to reject some legitimate constructs, e.g., </p>
 <p> action=eval %o (print &quot;)&quot;;) </p>
@@ -808,13 +808,13 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
  context=ftp_$1 <br/>
  desc=ftp session event for ristov2 pid $1 <br/>
  action=add ftp_$1 $0; set ftp_$1 1800 \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(report ftp_$1&nbsp;<wbr>/bin/mail root [at] localhost) </p>
+&nbsp;&nbsp;&nbsp;(report ftp_$1&nbsp;/bin/mail root [at] localhost) </p>
 <p> type=single <br/>
  ptype=regexp <br/>
  pattern=ftpd\[(\d+)\]: \S+ \(ristov2.*FTP session closed <br/>
  desc=ftp session closed for ristov2 pid $1 <br/>
  action=report ftp_$1 /bin/mail root [at] localhost; \ <br/>
-&nbsp;<wbr>delete ftp_$1 </p>
+&nbsp;delete ftp_$1 </p>
 <p> This ruleset is created for monitoring the ftpd log file. The first rule creates the context <code>ftp_&lt;pid&gt;</code> when someone connects from host ristov2 over FTP and establishes a new ftp session (the session is identified by the PID of the process which has been created for handling this session). The second rule adds all further log file lines for the session &lt;pid&gt; to the event store of the context <code>ftp_&lt;pid&gt; </code> (before adding a line, the rule checks if the context exists). After adding a line, the rule extends context&#8217;s lifetime for 30 minutes and sets the action list that will be executed when the context expires. The third rule mails collected log file lines to root [at] localhost when the session &lt;pid&gt; is closed. Collected lines will also be mailed when the session &lt;pid&gt; has been inactive for 30 minutes (no log file lines observed for that session). </p>
 <p> Note that the log file line that has matched the first rule is also matched against the second rule (since the first rule has the <i>continue</i> field set to TakeNext). Since the second rule always matches this line, it will become the first line in the event store of <code>ftp_&lt;pid&gt;</code>. The second rule has also its <i>continue</i> field set to TakeNext, since otherwise no log file lines would reach the third rule.  </p>
 <h3>SINGLEWITHSCRIPT RULE</h3>
@@ -1268,7 +1268,7 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
 <dd> <p> counting threshold for events matched by <i>pattern</i> and <i>context </i> (value is an integer constant, default is 1). </p>
  </dd>
 <dt><code>...</code></dt>
-<dd>  </dd>
+
 <dt><i>continueN</i> (optional) </dt>
 <dd> <p> TakeNext, DontCont, EndMatch or GoTo &lt;label&gt; (apart from &lt;label&gt;, values are case insensitive). Specifies the point-of-continue after a match by <i>patternN</i> and <i>contextN</i>. </p>
  </dd>
@@ -1415,7 +1415,7 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
  pattern=sshd\[\d+\]: Failed .+ for (\S+) from ([\d.]+) port \d+ ssh2 <br/>
  desc=Three SSH login failures within 1m for user $1 from $2 <br/>
  action=pipe &#8216;%t: %s&#8217; /bin/mail root [at] localhost; \ <br/>
-&nbsp;<wbr>create SUPPRESS_IP_$2 3600 <br/>
+&nbsp;create SUPPRESS_IP_$2 3600 <br/>
  window=60 <br/>
  thresh=3 </p>
 <p> The first rule filters out SSH login failure events for an already reported source IP address, so that they will not be matched against the second rule during 3600 seconds after sending an e-mail warning.  </p>
@@ -1643,12 +1643,12 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
 <p> With the <code>--jointbuf</code> option, SEC employs a joint input buffer for all input sources which holds N last input lines (the value of N can be set with the <code>--bufsize</code> option). Updating the input buffer means that the new line becomes the first element of the buffer, while the last element (the oldest line) is removed from the end of the buffer. With the <code>--nojointbuf</code> option, SEC maintains a buffer of N lines for each input file, and if the input line comes from file F, the buffer of F is updated as described previously. There is also a separate buffer for synthetic and internal events. </p>
 <p> Suppose SEC is started with the following command line </p>
 <p> /usr/bin/sec --conf=/etc/sec/test-multiline.conf --jointbuf \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>--input=/var/log/prog1.log --input=/var/log/prog2.log </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--input=/var/log/prog1.log --input=/var/log/prog2.log </p>
 <p> and the configuration file /etc/sec/test-multiline.conf has the following content: </p>
 <p> type=Single <br/>
  rem=this rule matches two consecutive lines where the first \ <br/>
-&nbsp;<wbr>line contains&nbsp;<wbr>&quot;test1&quot;&nbsp;<wbr>and the second line&nbsp;<wbr>&quot;test2&quot;, and&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>writes the matching lines to standard output <br/>
+&nbsp;line contains&nbsp;&quot;test1&quot;&nbsp;and the second line&nbsp;&quot;test2&quot;, and&nbsp;\ <br/>
+&nbsp;writes the matching lines to standard output <br/>
  ptype=RegExp2 <br/>
  pattern=test1.*\n.*test2 <br/>
  desc=two consecutive test lines <br/>
@@ -1669,12 +1669,12 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
  Dec 31 12:41:53 test prog2: test2 (file /var/log/prog2.log) </p>
 <p> The content of input buffers can be modified with the <i>rewrite</i> action, and modifications become visible immediately during ongoing event processing iteration. Suppose SEC is started with the following command line </p>
 <p> /usr/bin/sec --conf=/etc/sec/test-rewrite.conf \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>--input=- --nojointbuf </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--input=- --nojointbuf </p>
 <p> and the configuration file /etc/sec/test-rewrite.conf has the following content: </p>
 <p> type=Single <br/>
  rem=this rule matches two consecutive lines where the first \ <br/>
-&nbsp;<wbr>line contains&nbsp;<wbr>&quot;test1&quot;&nbsp;<wbr>and the second line&nbsp;<wbr>&quot;test2&quot;, and&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>joins these lines in the input buffer <br/>
+&nbsp;line contains&nbsp;&quot;test1&quot;&nbsp;and the second line&nbsp;&quot;test2&quot;, and&nbsp;\ <br/>
+&nbsp;joins these lines in the input buffer <br/>
  ptype=RegExp2 <br/>
  pattern=^(.*test1.*)\n(.*test2.*)$ <br/>
  continue=TakeNext <br/>
@@ -1682,7 +1682,7 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
  action=rewrite 2 Joined $1 and $2 </p>
 <p> type=Single <br/>
  rem=this rule matches a line which begins with &quot;Joined&quot;, \ <br/>
-&nbsp;<wbr>and writes this line to standard output <br/>
+&nbsp;and writes this line to standard output <br/>
  ptype=RegExp <br/>
  pattern=^Joined <br/>
  desc=output joined lines <br/>
@@ -1740,9 +1740,9 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
  context=[!_FILE_EVENT_/dev/logpipe] </p>
 <p> passes only the lines that were read from /dev/logpipe, and also synthetic events that were generated with the _FILE_EVENT_/dev/logpipe internal context (e.g., with the action <i>cevent _FILE_EVENT_/dev/logpipe 0 This is a test event</i>). As another example, if SEC has been started with the command line </p>
 <p> /usr/bin/sec --intevents --intcontexts --conf=/etc/sec/my.conf \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>--input=/var/log/messages=MESSAGES&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>--input=/var/log/secure=SECURE&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>--input=/var/log/cron=CRON&nbsp;<wbr> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--input=/var/log/messages=MESSAGES&nbsp;\ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--input=/var/log/secure=SECURE&nbsp;\ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--input=/var/log/cron=CRON&nbsp; </p>
 <p> and the rule file /etc/sec/my.conf contains the following rules </p>
 <p> type=Single <br/>
  ptype=RegExp <br/>
@@ -1771,7 +1771,7 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
  context=SEC_INTERNAL_EVENT <br/>
  desc=start the logger tool <br/>
  action=free %emptystring; owritecl /var/log/pipe %emptystring; \ <br/>
-&nbsp;<wbr>shellcmd&nbsp;<wbr>/usr/bin/logger -f&nbsp;<wbr>/var/log/pipe -p user.notice </p>
+&nbsp;shellcmd&nbsp;/usr/bin/logger -f&nbsp;/var/log/pipe -p user.notice </p>
 <p> Note that if /var/log/pipe is never opened for writing by a <i>write</i> action, /usr/bin/logger will never see EOF and will thus not terminate. The <i>owritecl</i> action opens and closes /var/log/pipe without writing any bytes, in order to ensure the presence of EOF in such cases. This allows any previous /usr/bin/logger process to terminate before the new process is started.  </p>
 <h2>PERL INTEGRATION</h2>
 <p> SEC supports patterns, context expressions, and actions which involve calls to the Perl <code>eval</code>() function or the execution of precompiled Perl code. The use of Perl code in SEC patterns and context expressions allows for creating proper match conditions for scenarios which can&#8217;t be handled by a simple regular expression match. For example, consider the following iptables syslog events: </p>
@@ -1781,10 +1781,10 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
 <p> type=Jump <br/>
  ptype=PerlFunc <br/>
  pattern=sub { my(%var); my($line) = $_[0]; \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>if&nbsp;<wbr>($line&nbsp;<wbr>!~&nbsp;<wbr>/kernel: iptables:/g)&nbsp;<wbr>{&nbsp;<wbr>return 0;&nbsp;<wbr>}&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&nbsp;<wbr>while&nbsp;<wbr>($line&nbsp;<wbr>=~&nbsp;<wbr>/\G\s*([A-Z]+)(?:=(\S*))?/g)&nbsp;<wbr>{&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>$var{$1}&nbsp;<wbr>=&nbsp;<wbr>defined($2)?$2:1;&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&nbsp;<wbr>}&nbsp;<wbr>return&nbsp;<wbr>\%var;&nbsp;<wbr>} <br/>
+&nbsp;&nbsp;if&nbsp;($line&nbsp;!~&nbsp;/kernel: iptables:/g)&nbsp;{&nbsp;return 0;&nbsp;}&nbsp;\ <br/>
+&nbsp;&nbsp;while&nbsp;($line&nbsp;=~&nbsp;/\G\s*([A-Z]+)(?:=(\S*))?/g)&nbsp;{&nbsp;\ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;$var{$1}&nbsp;=&nbsp;defined($2)?$2:1;&nbsp;\ <br/>
+&nbsp;&nbsp;}&nbsp;return&nbsp;\%var;&nbsp;} <br/>
  varmap=IPTABLES <br/>
  desc=parse iptables event <br/>
  cfset=iptables </p>
@@ -1804,7 +1804,7 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
  ptype=Cached <br/>
  pattern=IPTABLES <br/>
  context=IPTABLES :&gt; ( sub { return exists($_[0]-&gt;{&quot;SYN&quot;}) &amp;&amp; \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>exists($_[0]-&gt;{&quot;FIN&quot;})&nbsp;<wbr>;&nbsp;<wbr>}&nbsp;<wbr>) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exists($_[0]-&gt;{&quot;FIN&quot;})&nbsp;;&nbsp;}&nbsp;) <br/>
  desc=SYN+FIN flood from host $+{SRC} <br/>
  action=logonly <br/>
  window=10 <br/>
@@ -1823,25 +1823,25 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
  continue=TakeNext <br/>
  desc=Load the Storable module and terminate if it is not found <br/>
  action=eval %ret (require Storable); \ <br/>
-&nbsp;<wbr>if&nbsp;<wbr>%ret&nbsp;<wbr>(&nbsp;<wbr>logonly Storabe loaded&nbsp;<wbr>)&nbsp;<wbr>else&nbsp;<wbr>(&nbsp;<wbr>eval&nbsp;<wbr>%o&nbsp;<wbr><a href="/docs/linux/man/1-exit/">exit</a>(1)&nbsp;<wbr>)&nbsp;<wbr> </p>
+&nbsp;if&nbsp;%ret&nbsp;(&nbsp;logonly Storabe loaded&nbsp;)&nbsp;else&nbsp;(&nbsp;eval&nbsp;%o&nbsp;<a href="/docs/linux/man/1-exit/">exit</a>(1)&nbsp;)&nbsp; </p>
 <p> type=Single <br/>
  ptype=SubStr <br/>
  pattern=SEC_STARTUP <br/>
  context=SEC_INTERNAL_EVENT <br/>
  desc=Restore all SEC contexts from /var/lib/sec/SEC_CONTEXTS on startup <br/>
  action=lcall %ret -&gt; ( sub { \ <br/>
-&nbsp;<wbr>my&nbsp;<wbr>$ptr&nbsp;<wbr>=&nbsp;<wbr>$main::context_list{&quot;SEC_INTERNAL_EVENT&quot;};&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>%main::context_list&nbsp;<wbr>=&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>%{Storable::retrieve(&quot;/var/lib/sec/SEC_CONTEXTS&quot;)};&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>$main::context_list{&quot;SEC_INTERNAL_EVENT&quot;}&nbsp;<wbr>=&nbsp;<wbr>$ptr;&nbsp;<wbr>}&nbsp;<wbr>) </p>
+&nbsp;my&nbsp;$ptr&nbsp;=&nbsp;$main::context_list{&quot;SEC_INTERNAL_EVENT&quot;};&nbsp;\ <br/>
+&nbsp;%main::context_list&nbsp;=&nbsp;\ <br/>
+&nbsp;&nbsp;&nbsp;%{Storable::retrieve(&quot;/var/lib/sec/SEC_CONTEXTS&quot;)};&nbsp;\ <br/>
+&nbsp;$main::context_list{&quot;SEC_INTERNAL_EVENT&quot;}&nbsp;=&nbsp;$ptr;&nbsp;}&nbsp;) </p>
 <p> type=Single <br/>
  ptype=SubStr <br/>
  pattern=SEC_SHUTDOWN <br/>
  context=SEC_INTERNAL_EVENT <br/>
  desc=Save all SEC contexts into /var/lib/sec/SEC_CONTEXTS on shutdown <br/>
  action=lcall %ret -&gt; ( sub { \ <br/>
-&nbsp;<wbr>Storable::store(\%main::context_list,&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;/var/lib/sec/SEC_CONTEXTS&quot;);&nbsp;<wbr>}&nbsp;<wbr>) </p>
+&nbsp;Storable::store(\%main::context_list,&nbsp;\ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;/var/lib/sec/SEC_CONTEXTS&quot;);&nbsp;}&nbsp;) </p>
 <p> However, note that modifying data structures within SEC code is recommended only for advanced users who have carefully studied relevant parts of the code. </p>
 <p> Finally, sometimes larger chunks of Perl code have to be used for event processing and correlation. However, writing many lines of code directly into a rule is cumbersome and may decrease its readability. In such cases it is recommended to separate the code into a custom Perl module which is loaded at SEC startup, and use the code through the module interface (see <code><a href="/docs/linux/man/1-perlmod/">perlmod</a></code>(1) for further details): </p>
 <p> type=Single <br/>
@@ -1850,7 +1850,7 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
  context=SEC_INTERNAL_EVENT <br/>
  desc=Load the SecStuff module <br/>
  action=eval %ret (require &#8216;/usr/local/sec/SecStuff.pm&#8217;); \ <br/>
-&nbsp;<wbr>if&nbsp;<wbr>%ret&nbsp;<wbr>(&nbsp;<wbr>none&nbsp;<wbr>)&nbsp;<wbr>else&nbsp;<wbr>(&nbsp;<wbr>eval&nbsp;<wbr>%o&nbsp;<wbr><a href="/docs/linux/man/1-exit/">exit</a>(1)&nbsp;<wbr>) </p>
+&nbsp;if&nbsp;%ret&nbsp;(&nbsp;none&nbsp;)&nbsp;else&nbsp;(&nbsp;eval&nbsp;%o&nbsp;<a href="/docs/linux/man/1-exit/">exit</a>(1)&nbsp;) </p>
 <p> type=Single <br/>
  ptype=PerlFunc <br/>
  pattern=sub { return SecStuff::my_match($_[0]); } <br/>
@@ -1950,7 +1950,7 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
 <h3>Example 2 - hierarchically organized rulesets for iptables and sshd events</h3>
 <p> This section presents an example of hierarchically organized rules for processing Linux iptables events from /var/log/messages and SSH login events from /var/log/secure. It is assumed that all rule files reside in the /etc/sec directory and that the rule hierarchy has two levels. The file /etc/sec/main.rules contains first-level Jump rules for matching and parsing events from input files and submitting them to proper rulesets for further processing. All other rule files in the /etc/sec directory contain second-level rules which receive their input from first-level Jump rules. Also, the example assumes that SEC is started with the following command line: </p>
 <p> /usr/bin/sec --conf=/etc/sec/*.rules --intcontexts \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>--input=/var/log/messages --input=/var/log/secure </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--input=/var/log/messages --input=/var/log/secure </p>
 <p> # <br/>
  # the content of /etc/sec/main.rules <br/>
  # </p>
@@ -1958,10 +1958,10 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
  context=[ _FILE_EVENT_/var/log/messages ] <br/>
  ptype=PerlFunc <br/>
  pattern=sub { my(%var); my($line) = $_[0]; \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>if&nbsp;<wbr>($line&nbsp;<wbr>!~&nbsp;<wbr>/kernel: iptables:/g)&nbsp;<wbr>{&nbsp;<wbr>return 0;&nbsp;<wbr>}&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&nbsp;<wbr>while&nbsp;<wbr>($line&nbsp;<wbr>=~&nbsp;<wbr>/\G\s*([A-Z]+)(?:=(\S*))?/g)&nbsp;<wbr>{&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>$var{$1}&nbsp;<wbr>=&nbsp;<wbr>defined($2)?$2:1;&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&nbsp;<wbr>}&nbsp;<wbr>return&nbsp;<wbr>\%var;&nbsp;<wbr>} <br/>
+&nbsp;&nbsp;if&nbsp;($line&nbsp;!~&nbsp;/kernel: iptables:/g)&nbsp;{&nbsp;return 0;&nbsp;}&nbsp;\ <br/>
+&nbsp;&nbsp;while&nbsp;($line&nbsp;=~&nbsp;/\G\s*([A-Z]+)(?:=(\S*))?/g)&nbsp;{&nbsp;\ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;$var{$1}&nbsp;=&nbsp;defined($2)?$2:1;&nbsp;\ <br/>
+&nbsp;&nbsp;}&nbsp;return&nbsp;\%var;&nbsp;} <br/>
  varmap=IPTABLES <br/>
  desc=parse iptables events and direct to relevant ruleset <br/>
  cfset=iptables </p>
@@ -1990,22 +1990,22 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
  ptype=Cached <br/>
  pattern=IPTABLES <br/>
  context=IPTABLES :&gt; ( sub { return exists($_[0]-&gt;{&quot;SYN&quot;}) &amp;&amp; \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>exists($_[0]-&gt;{&quot;FIN&quot;})&nbsp;<wbr>;&nbsp;<wbr>}&nbsp;<wbr>)&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&amp;&amp;&nbsp;<wbr>!SUPPRESS_IP_$+{SRC} <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exists($_[0]-&gt;{&quot;FIN&quot;})&nbsp;;&nbsp;}&nbsp;)&nbsp;\ <br/>
+&nbsp;&nbsp;&amp;&amp;&nbsp;!SUPPRESS_IP_$+{SRC} <br/>
  desc=SYN+FIN flood from host $+{SRC} <br/>
  action=pipe &#8216;%t: %s&#8217; /bin/mail -s &#8216;iptables alert&#8217; root [at] localhost; \ <br/>
-&nbsp;<wbr>create SUPPRESS_IP_$+{SRC}&nbsp;<wbr>3600 <br/>
+&nbsp;create SUPPRESS_IP_$+{SRC}&nbsp;3600 <br/>
  window=10 <br/>
  thresh=100 </p>
 <p> type=SingleWithThreshold <br/>
  ptype=Cached <br/>
  pattern=IPTABLES <br/>
  context=IPTABLES :&gt; ( sub { return exists($_[0]-&gt;{&quot;SYN&quot;}) &amp;&amp; \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>!exists($_[0]-&gt;{&quot;ACK&quot;})&nbsp;<wbr>;&nbsp;<wbr>}&nbsp;<wbr>)&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&amp;&amp;&nbsp;<wbr>!SUPPRESS_IP_$+{SRC} <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!exists($_[0]-&gt;{&quot;ACK&quot;})&nbsp;;&nbsp;}&nbsp;)&nbsp;\ <br/>
+&nbsp;&nbsp;&amp;&amp;&nbsp;!SUPPRESS_IP_$+{SRC} <br/>
  desc=SYN flood from host $+{SRC} <br/>
  action=pipe &#8216;%t: %s&#8217; /bin/mail -s &#8216;iptables alert&#8217; root [at] localhost; \ <br/>
-&nbsp;<wbr>create SUPPRESS_IP_$+{SRC}&nbsp;<wbr>3600 <br/>
+&nbsp;create SUPPRESS_IP_$+{SRC}&nbsp;3600 <br/>
  window=10 <br/>
  thresh=100 </p>
 <p> # <br/>
@@ -2018,8 +2018,8 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
  ptype=Cached <br/>
  pattern=SSH_LOGIN <br/>
  context=SSH_LOGIN :&gt; ( sub { return $_[0]-&gt;{&quot;status&quot;} eq &quot;Failed&quot; &amp;&amp; \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>$_[0]-&gt;{&quot;srcport&quot;}&nbsp;<wbr>&lt;&nbsp;<wbr>1024&nbsp;<wbr>&amp;&amp;&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>defined($_[0]-&gt;{&quot;invuser&quot;});&nbsp;<wbr>}&nbsp;<wbr>) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$_[0]-&gt;{&quot;srcport&quot;}&nbsp;&lt;&nbsp;1024&nbsp;&amp;&amp;&nbsp;\ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;defined($_[0]-&gt;{&quot;invuser&quot;});&nbsp;}&nbsp;) <br/>
  continue=TakeNext <br/>
  desc=Probe of invalid user $+{user} from privileged port of $+{srcip} <br/>
  action=pipe &#8216;%t: %s&#8217; /bin/mail -s &#8216;SSH alert&#8217; root [at] localhost </p>
@@ -2027,7 +2027,7 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
  ptype=Cached <br/>
  pattern=SSH_LOGIN <br/>
  context=SSH_LOGIN :&gt; ( sub { return $_[0]-&gt;{&quot;status&quot;} eq &quot;Failed&quot; &amp;&amp; \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>defined($_[0]-&gt;{&quot;invuser&quot;});&nbsp;<wbr>}&nbsp;<wbr>) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;defined($_[0]-&gt;{&quot;invuser&quot;});&nbsp;}&nbsp;) <br/>
  desc=Ten login probes for invalid users from $+{srcip} within 60s <br/>
  action=pipe &#8216;%t: %s&#8217; /bin/mail -s &#8216;SSH alert&#8217; root [at] localhost <br/>
  thresh=10 <br/>
@@ -2041,9 +2041,9 @@ defined($_[0]-&gt;{&quot;invuser&quot;})&nbsp;<wbr>} </p>
  ptype2=Cached <br/>
  pattern2=SSH_LOGIN <br/>
  context2=SSH_LOGIN :&gt; \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(&nbsp;<wbr>sub&nbsp;<wbr>{&nbsp;<wbr>return&nbsp;<wbr>$_[0]-&gt;{&quot;status&quot;}&nbsp;<wbr>eq&nbsp;<wbr>&quot;Accepted&quot;;&nbsp;<wbr>}&nbsp;<wbr>)&nbsp;<wbr>&amp;&amp;&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>$+{user}&nbsp;<wbr>%+{user}&nbsp;<wbr>$+{srcip}&nbsp;<wbr>%+{srcip}&nbsp;<wbr>-&gt;&nbsp;<wbr>\ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(&nbsp;<wbr>sub&nbsp;<wbr>{&nbsp;<wbr>return&nbsp;<wbr>$_[0]&nbsp;<wbr>eq&nbsp;<wbr>$_[1]&nbsp;<wbr>&nbsp;<wbr>&amp;&amp;&nbsp;<wbr>&nbsp;<wbr>$_[2]&nbsp;<wbr>eq&nbsp;<wbr>$_[3];&nbsp;<wbr>}&nbsp;<wbr>&nbsp;<wbr>) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;sub&nbsp;{&nbsp;return&nbsp;$_[0]-&gt;{&quot;status&quot;}&nbsp;eq&nbsp;&quot;Accepted&quot;;&nbsp;}&nbsp;)&nbsp;&amp;&amp;&nbsp;\ <br/>
+&nbsp;&nbsp;&nbsp;$+{user}&nbsp;%+{user}&nbsp;$+{srcip}&nbsp;%+{srcip}&nbsp;-&gt;&nbsp;\ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;sub&nbsp;{&nbsp;return&nbsp;$_[0]&nbsp;eq&nbsp;$_[1]&nbsp;&nbsp;&amp;&amp;&nbsp;&nbsp;$_[2]&nbsp;eq&nbsp;$_[3];&nbsp;}&nbsp;&nbsp;) <br/>
  desc2=User $+{user} logged in successfully from $+{srcip} within 60s <br/>
  action2=logonly <br/>
  window=60 </p>

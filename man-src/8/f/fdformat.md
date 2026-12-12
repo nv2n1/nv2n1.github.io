@@ -12,7 +12,7 @@ description: "fdformat – low-level format a floppy disk"
 <p><code>fdformat</code> [options]<i> device</i></p>
 <h2>Description</h2>
 <p><code>fdformat</code> does a low-level format on a floppy disk. <i>device</i> is usually one of the following (for floppy devices the major = 2, and the minor is shown for informational purposes only): </p>
-<pre><dl><dt></dt><dd>/dev/fd0d360 (minor = 4)
+<pre><dl><dd>/dev/fd0d360 (minor = 4)
 /dev/fd0h1200 (minor = 8)
 /dev/fd0D360 (minor = 12)
 /dev/fd0H360 (minor = 12)
@@ -34,17 +34,17 @@ description: "fdformat – low-level format a floppy disk"
 <p>The generic floppy devices, /dev/fd0 and /dev/fd1, will fail to work with <code>fdformat</code> when a non-standard format is being used, or if the format has not been autodetected earlier. In this case, use <code>setfdprm</code>(8) to load the disk parameters.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-f</code>, <code>&#8211;from</code> <i>N</i></dt>
+<dt><code>-f</code>, <code>--from</code> <i>N</i></dt>
 <dd>Start at the track <i>N</i> (default is 0).</dd>
-<dt><code>-t</code>, <code>&#8211;to</code> <i>N</i></dt>
+<dt><code>-t</code>, <code>--to</code> <i>N</i></dt>
 <dd>Stop at the track <i>N</i>.</dd>
-<dt><code>-r</code>, <code>&#8211;repair</code> <i>N</i></dt>
+<dt><code>-r</code>, <code>--repair</code> <i>N</i></dt>
 <dd>Try to repair tracks failed during the verification (max <i>N</i> retries).</dd>
-<dt><code>-n</code>, <code>&#8211;no-verify</code></dt>
+<dt><code>-n</code>, <code>--no-verify</code></dt>
 <dd>Skip the verification that is normally performed after the formatting.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Display version information and exit.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Display help text and exit.</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/4-fd/">fd</a></code>(4), <code>emkfs</code>(8), <code><a href="/docs/linux/man/8-mkfs/">mkfs</a></code>(8), <code>setfdprm</code>(8)</p>

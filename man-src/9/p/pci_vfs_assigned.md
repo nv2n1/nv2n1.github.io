@@ -4,6 +4,7 @@ name: "pci_vfs_assigned"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_vfs_assigned/"
+description: "pci_vfs_assigned - returns number of VFs are assigned to a guest"
 ---
 
 pci_vfs_assigned - returns number of VFs are assigned to a guest
@@ -15,7 +16,7 @@ pci_vfs_assigned - returns number of VFs are assigned to a guest
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the PCI device</dd></dl>
+<dl><dd>the PCI device</dd></dl>
 
 <h2>Description</h2>
 

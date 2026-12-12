@@ -4,6 +4,7 @@ name: "ncl_cpdrpl"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpdrpl/"
+description: "CPDRPL - Provides a useful polyline-drawer for the routine CPCLDM."
 ---
 
 CPDRPL - Provides a useful polyline-drawer for the routine CPCLDM. 

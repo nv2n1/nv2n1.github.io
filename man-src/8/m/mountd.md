@@ -24,40 +24,40 @@ description: "rpc.mountd – NFS mount daemon"
 <p> Note, however, that there is little to guarantee that the contents of <i>/var/lib/nfs/rmtab</i> are accurate. A client may continue accessing an export even after invoking UMNT. If the client reboots without sending a UMNT request, stale entries remain for that client in <i>/var/lib/nfs/rmtab</i>.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-d kind or &#8211;debug kind</code></dt>
+<dt><code>-d kind or --debug kind</code></dt>
 <dd>Turn on debugging. Valid kinds are: all, auth, call, general and parse.</dd>
-<dt><code>-F or &#8211;foreground</code></dt>
+<dt><code>-F or --foreground</code></dt>
 <dd>Run in foreground (do not daemonize)</dd>
-<dt><code>-f export-file or &#8211;exports-file export-file</code></dt>
+<dt><code>-f export-file or --exports-file export-file</code></dt>
 <dd>This option specifies the exports file, listing the clients that this server is prepared to serve and parameters to apply to each such mount (see <code><a href="/docs/linux/man/5-exports/">exports</a></code>(5)). By default, export information is read from <i>/etc/exports</i>.</dd>
-<dt><code>-h or &#8211;help</code></dt>
+<dt><code>-h or --help</code></dt>
 <dd>Display usage message.</dd>
-<dt><code>-o num or &#8211;descriptors num</code></dt>
+<dt><code>-o num or --descriptors num</code></dt>
 <dd>Set the limit of the number of open file descriptors to num. The default is to leave the limit unchanged.</dd>
-<dt><code>-N mountd-version or &#8211;no-nfs-version mountd-version</code></dt>
-<dd>This option can be used to request that <code>rpc.mountd</code> do not offer certain versions of NFS. The current version of <code>rpc.mountd</code> can support both NFS version 2, 3 and 4. If the either one of these version should not be offered, <code>rpc.mountd</code> must be invoked with the option <code>&#8211;no-nfs-version &lt;vers&gt; .</code></dd>
-<dt><code>-n or &#8211;no-tcp</code></dt>
+<dt><code>-N mountd-version or --no-nfs-version mountd-version</code></dt>
+<dd>This option can be used to request that <code>rpc.mountd</code> do not offer certain versions of NFS. The current version of <code>rpc.mountd</code> can support both NFS version 2, 3 and 4. If the either one of these version should not be offered, <code>rpc.mountd</code> must be invoked with the option <code>--no-nfs-version &lt;vers&gt; .</code></dd>
+<dt><code>-n or --no-tcp</code></dt>
 <dd>Don&#8217;t advertise TCP for mount.</dd>
-<dt><code>-p num or -P num or &#8211;port num</code></dt>
+<dt><code>-p num or -P num or --port num</code></dt>
 <dd>Specifies the port number used for RPC listener sockets. If this option is not specified, <code>rpc.mountd</code> will try to consult <i>/etc/services</i>, if gets port succeed, set the same port for all listener socket, otherwise chooses a random ephemeral port for each listener socket.</dd>
 <dd>This option can be used to fix the port value of <code>rpc.mountd</code>&#8216;s listeners when NFS MOUNT requests must traverse a firewall between clients and servers.</dd>
-<dt><code>-H prog or &#8211;ha-callout prog</code></dt>
+<dt><code>-H prog or --ha-callout prog</code></dt>
 <dd>Specify a high availability callout program. This program receives callouts for all MOUNT and UNMOUNT requests. This allows <code>rpc.mountd</code> to be used in a High Availability NFS (HA-NFS) environment.</dd>
 <dd>The callout program is run with 4 arguments. The first is <code>mount</code> or <code>unmount</code> depending on the reason for the callout. The second will be the name of the client performing the mount. The third will be the path that the client is mounting. The last is the number of concurrent mounts that we believe the client has of that path.</dd>
 <dd>This callout is not needed with 2.6 and later kernels. Instead, mount the nfsd filesystem on <i>/proc/fs/nfsd</i>.</dd>
-<dt><code>-s,</code><i></i><code> &#8211;state-directory-path </code><i>directory</i></dt>
+<dt><code>-s,</code><i></i><code> --state-directory-path </code><i>directory</i></dt>
 <dd>Specify a directory in which to place statd state information. If this option is not specified the default of <i>/var/lib/nfs</i> is used.</dd>
-<dt><code>-r,</code><i></i><code> &#8211;reverse-lookup</code></dt>
+<dt><code>-r,</code><i></i><code> --reverse-lookup</code></dt>
 <dd><code>rpc.mountd</code> tracks IP addresses in the <i>rmtab</i> file. When a DUMP request is made (by someone running <code>showmount -a</code>, for instance), it returns IP addresses instead of hostnames by default. This option causes <code>rpc.mountd</code> to perform a reverse lookup on each IP address and return that hostname instead. Enabling this can have a substantial negative effect on performance in some situations.</dd>
-<dt><code>-t N</code> or <code>&#8211;num-threads=N </code>or<code> &#8211;num-threads N </code></dt>
+<dt><code>-t N</code> or <code>--num-threads=N </code>or<code> --num-threads N </code></dt>
 <dd>This option specifies the number of worker threads that rpc.mountd spawns. The default is 1 thread, which is probably enough. More threads are usually only needed for NFS servers which need to handle mount storms of hundreds of NFS mounts in a few seconds, or when your DNS server is slow or unreliable.</dd>
-<dt><code>-u or &#8211;no-udp</code></dt>
+<dt><code>-u or --no-udp</code></dt>
 <dd>Don&#8217;t advertise UDP for mounting</dd>
-<dt><code>-V version or &#8211;nfs-version version</code></dt>
+<dt><code>-V version or --nfs-version version</code></dt>
 <dd>This option can be used to request that <code>rpc.mountd</code> offer certain versions of NFS. The current version of <code>rpc.mountd</code> can support both NFS version 2 and the newer version 3.</dd>
-<dt><code>-v or &#8211;version</code></dt>
+<dt><code>-v or --version</code></dt>
 <dd>Print the version of <code>rpc.mountd</code> and exit.</dd>
-<dt><code>-g or &#8211;manage-gids</code></dt>
+<dt><code>-g or --manage-gids</code></dt>
 <dd>Accept requests from the kernel to map user id numbers into lists of group id numbers for use in access control. An NFS request will normally (except when using Kerberos or other cryptographic authentication) contains a user-id and a list of group-ids. Due to a limitation in the NFS protocol, at most 16 groups ids can be listed. If you use the <code>-g</code> flag, then the list of group ids received from the client will be replaced by a list of group ids determined by an appropriate lookup on the server. Note that the &#8216;primary&#8217; group id is not affected so a <code>newgroup</code> command on the client will still be effective. This function requires a Linux Kernel with version at least 2.6.21. </dd>
 </dl>
 <h2>Configuration File</h2>

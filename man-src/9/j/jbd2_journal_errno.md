@@ -13,8 +13,7 @@ description: "jbd2_journal_errno – returns the journal's error state."
 <h2>Arguments</h2>
 <p><i>journal</i></p>
 <dl>
-<dd>
-</dd><dd>journal to examine.</dd></dl>
+<dd>journal to examine.</dd></dl>
 <h2>Description</h2>
 <p>This is the errno number set with <code>jbd2_journal_abort</code>, the last time the journal was mounted &#8211; if the journal was stopped without calling abort this will be 0. </p>
 <p> If the journal has been aborted on this mount time -EROFS will be returned.</p>

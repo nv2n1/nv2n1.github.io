@@ -4,6 +4,7 @@ name: "snd_pcm_hw_constraint_mask64"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_hw_constraint_mask64/"
+description: "snd_pcm_hw_constraint_mask64 - apply the given bitmap mask constraint"
 ---
 
 snd_pcm_hw_constraint_mask64 - apply the given bitmap mask constraint
@@ -15,7 +16,7 @@ snd_pcm_hw_constraint_mask64 - apply the given bitmap mask constraint
 <h2>Arguments</h2>
 
 <i>runtime</i>
-<dl><dd></dd><dd>PCM runtime instance</dd></dl>
+<dl><dd>PCM runtime instance</dd></dl>
  
 
  <i>var</i>

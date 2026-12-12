@@ -16,12 +16,12 @@ description: "newer – compare file modification times"
 <h2>OPTIONS</h2>
 <p> <code>newer</code> accepts the following options:</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help message and exit.</dd>
-<dt><code>&#8211;quiet, -q</code></dt>
+<dt><code>--quiet, -q</code></dt>
 <dd> Do not print any output, including error messages.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version information and exit.</dd>
-<dt><code>&#8211;verbose, -v</code></dt>
+<dt><code>--verbose, -v</code></dt>
 <dd> List missing source files. This is the default. </dd>
 </dl>

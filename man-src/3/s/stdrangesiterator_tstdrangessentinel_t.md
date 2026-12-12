@@ -4,6 +4,7 @@ name: "stdrangesiterator_tstdrangessentinel_t"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangesiterator_tstdrangessentinel_t/"
+description: "std::ranges::iterator_t,std::ranges::sentinel_t - std::ranges::iterator_t,std::ranges::sentinel_t"
 ---
 
 std::ranges::iterator_t,std::ranges::sentinel_t - std::ranges::iterator_t,std::ranges::sentinel_t

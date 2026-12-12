@@ -4,6 +4,7 @@ name: "modifyrepo_c"
 section: "8"
 letter: "m"
 url: "/docs/linux/man/8-modifyrepo_c/"
+description: "modifyrepo_c - Modify a repomd.xml of rpm-md format repository"
 ---
 
 modifyrepo_c - Modify a repomd.xml of rpm-md format repository

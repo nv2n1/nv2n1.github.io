@@ -5,13 +5,14 @@ name: "mtpaint"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mtpaint/"
+description: "mtpaint - A pixel based painting program"
 ---
 
 mtpaint - A pixel based painting program
 
 <h2>SYNOPSIS</h2>
 
- mtpaint&nbsp;<wbr>[option]&nbsp;<wbr>[imagefile ...&nbsp;<wbr>]
+ mtpaint&nbsp;[option]&nbsp;[imagefile ...&nbsp;]
 
 <h2>DESCRIPTION</h2>
 

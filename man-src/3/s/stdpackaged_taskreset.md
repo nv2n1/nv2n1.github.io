@@ -4,6 +4,7 @@ name: "stdpackaged_taskreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpackaged_taskreset/"
+description: "std::packaged_task<R(Args...)>::reset - std::packaged_task<R(Args...)>::reset"
 ---
 
 std::packaged_task&lt;R(Args...)&gt;::reset - std::packaged_task&lt;R(Args...)&gt;::reset
@@ -53,5 +54,5 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;2^9 = 512 
-&nbsp;<wbr>&nbsp;2^10 = 1024
+&nbsp;&nbsp;2^9 = 512 
+&nbsp;&nbsp;2^10 = 1024

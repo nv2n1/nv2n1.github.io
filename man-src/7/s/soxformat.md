@@ -17,14 +17,14 @@ description: "SoX – Sound eXchange, the Swiss Army knife of audio manipulation
 <p><code>.raw</code> (also with <code>-t sndfile</code>), <code>.f32</code>, <code>.f64</code>, <code>.s8</code>, <code>.s16</code>, <code>.s24</code>, <code>.s32</code>,<br/>
  <code>.u8</code>, <code>.u16</code>, <code>.u24</code>, <code>.u32</code>, <code>.ul</code>, <code>.al</code>, <code>.lu</code>, <code>.la</code> </p>
 <dl>
-<dt>&nbsp;<wbr></dt>
+<dt>&nbsp;</dt>
 <dd>Raw (headerless) audio files. For <code>raw</code>, the sample rate and the data encoding must be given using command-line format options; for the other listed types, the sample rate defaults to 8kHz (but may be overridden), and the data encoding is defined by the given suffix. Thus <code>f32</code> and <code>f64</code> indicate files encoded as 32 and 64-bit (IEEE single and double precision) floating point PCM respectively; <code>s8</code>, <code>s16</code>, <code>s24</code>, and <code>s32</code> indicate 8, 16, 24, and 32-bit signed integer PCM respectively; <code>u8</code>, <code>u16</code>, <code>u24</code>, and <code>u32</code> indicate 8, 16, 24, and 32-bit unsigned integer PCM respectively; <code>ul</code> indicates `&mu;-law&#8217; (8-bit), <code>al</code> indicates `A-law&#8217; (8-bit), and <code>lu</code> and <code>la</code> are inverse bit order `&mu;-law&#8217; and inverse bit order `A-law&#8217; respectively. For all raw formats, the number of channels defaults to 1 (but may be overridden). </dd>
 <p> Headerless audio files on a SPARC computer are likely to be of format <code>ul</code>; on a Mac, they&#8217;re likely to be <code>u8</code> but with a sample rate of 11025 or 22050 Hz. </p>
 <p> See <code>.ima</code> and <code>.vox</code> for raw ADPCM formats, and <code>.cdda</code> for raw CD digital audio.</dl>
 <p> <code>.f4</code>, <code>.f8</code>, <code>.s1</code>, <code>.s2</code>, <code>.s3</code>, <code>.s4</code>,<br/>
  <code>.u1</code>, <code>.u2</code>, <code>.u3</code>, <code>.u4</code>, <code>.sb</code>, <code>.sw</code>, <code>.sl</code>, <code>.ub</code>, <code>.uw</code> </p>
 <dl>
-<dt>&nbsp;<wbr></dt>
+<dt>&nbsp;</dt>
 <dd>Deprecated aliases for <code>f32</code>, <code>f64</code>, <code>s8</code>, <code>s16</code>, <code>s24</code>, <code>s32</code>,<br/>
  <code>u8</code>, <code>u16</code>, <code>u24</code>, <code>u32</code>, <code>s8</code>, <code>s16</code>, <code>s32</code>, <code>u8</code>, and <code>u16</code> respectively.</dd>
 <dt><code>.8svx</code> (also with <code>-t sndfile</code>)</dt>

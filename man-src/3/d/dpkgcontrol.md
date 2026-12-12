@@ -4,6 +4,7 @@ name: "dpkgcontrol"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgcontrol/"
+description: "Dpkg::Control - parse and manipulate official control-like information"
 ---
 
 Dpkg::Control - parse and manipulate official control-like information 

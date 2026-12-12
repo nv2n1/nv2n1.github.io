@@ -4,6 +4,7 @@ name: "eth_header_cache"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-eth_header_cache/"
+description: "eth_header_cache - fill cache entry from neighbour"
 ---
 
 eth_header_cache - fill cache entry from neighbour
@@ -15,7 +16,7 @@ eth_header_cache - fill cache entry from neighbour
 <h2>Arguments</h2>
 
 <i>neigh</i>
-<dl><dd></dd><dd>source neighbour</dd></dl>
+<dl><dd>source neighbour</dd></dl>
  
 
  <i>hh</i>

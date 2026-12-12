@@ -4,6 +4,7 @@ name: "ncl_dpline"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dpline/"
+description: "DPLINE - Draws a straight-line segment between two points in the user coordinate system."
 ---
 
 DPLINE - Draws a straight-line segment between two points in the user coordinate system. 

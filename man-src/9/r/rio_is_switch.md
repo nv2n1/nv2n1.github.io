@@ -13,8 +13,7 @@ description: "rio_is_switch – Tests if a RIO device has switch capabilities"
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device</dd></dl>
+<dd>RIO device</dd></dl>
 <h2>Description</h2>
 <p>Gets the RIO device Processing Element Features register contents and tests for switch capabilities. Returns 1 if the device is a switch or 0 if it is not a switch. The RIO device struct is freed.</p>
 <h2>Author</h2>

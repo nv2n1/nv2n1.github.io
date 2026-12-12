@@ -14,25 +14,25 @@ description: "tap2deb – create Debian packages which wrap .tap files"
 <h2>DESCRIPTION</h2>
 <p> Create a ready to upload Debian package in &quot;.build&quot;</p>
 <dl>
-<dt><code>-u</code>, <code>&#8211;unsigned</code></dt>
+<dt><code>-u</code>, <code>--unsigned</code></dt>
 <dd> do not sign the Debian package</dd>
-<dt><code>-t</code>, <code>&#8211;tapfile</code> <i>&lt;tapfile&gt;</i></dt>
+<dt><code>-t</code>, <code>--tapfile</code> <i>&lt;tapfile&gt;</i></dt>
 <dd> Build the application around the given .tap (default twistd.tap)</dd>
-<dt><code>-y</code>, <code>&#8211;type</code> <i>&lt;type&gt;</i></dt>
+<dt><code>-y</code>, <code>--type</code> <i>&lt;type&gt;</i></dt>
 <dd> The configuration has the given type . Allowable types are <code>tap</code>, <code>source</code>, <code>xml</code> and <code>python</code>. The first three types are <code>mktap</code> output formats, while the last one is a manual building of application (see <code><a href="/docs/linux/man/1-twistd/">twistd</a>(1)</code>, the <code>-y</code> option).</dd>
-<dt><code>-p</code>, <code>&#8211;protocol</code> <i>&lt;protocol&gt;</i></dt>
+<dt><code>-p</code>, <code>--protocol</code> <i>&lt;protocol&gt;</i></dt>
 <dd> The name of the protocol this will be used to serve. This is intended as a part of the description. Default is the name of the tapfile, minus any extensions.</dd>
-<dt><code>-d</code>, <code>&#8211;debfile</code> <i>&lt;debfile&gt;</i></dt>
+<dt><code>-d</code>, <code>--debfile</code> <i>&lt;debfile&gt;</i></dt>
 <dd> The name of the debian package. Default is &#8216;twisted-&#8216;+protocol.</dd>
-<dt><code>-V</code>, <code>&#8211;set-version</code> <i>&lt;version&gt;</i></dt>
+<dt><code>-V</code>, <code>--set-version</code> <i>&lt;version&gt;</i></dt>
 <dd> The version of the Debian package. The default is 1.0</dd>
-<dt><code>-e</code>, <code>&#8211;description</code> <i>&lt;description&gt;</i></dt>
+<dt><code>-e</code>, <code>--description</code> <i>&lt;description&gt;</i></dt>
 <dd> The one-line description. Default is uninteresting.</dd>
-<dt><code>-l</code>, <code>&#8211;long_description</code> <i>&lt;long_description&gt;</i></dt>
+<dt><code>-l</code>, <code>--long_description</code> <i>&lt;long_description&gt;</i></dt>
 <dd> A multi-line description. Default is explanation about this being an automatic package created from tap2deb.</dd>
-<dt><code>-m</code>, <code>&#8211;maintainer</code> <i>&lt;maintainer&gt;</i></dt>
+<dt><code>-m</code>, <code>--maintainer</code> <i>&lt;maintainer&gt;</i></dt>
 <dd> The maintainer, as &quot;Name Lastname &lt;email address&gt;&quot;. This will go in the meta-files, as well as be used as the id to sign the package.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Output version information and exit.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Moshe Zadka, based on twistd&#8217;s help messages</p>

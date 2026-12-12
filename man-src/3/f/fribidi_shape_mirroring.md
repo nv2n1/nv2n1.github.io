@@ -5,6 +5,7 @@ name: "fribidi_shape_mirroring"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fribidi_shape_mirroring/"
+description: "fribidi_shape_mirroring - do mirroring shaping"
 ---
 
 fribidi_shape_mirroring - do mirroring shaping 
@@ -15,11 +16,11 @@ fribidi_shape_mirroring - do mirroring shaping
 
  extern void fribidi_shape_mirroring 
  ( 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>const FriBidiLevel *embedding_levels,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>const FriBidiLevel *embedding_levels,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>const FriBidiStrIndex len,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>const FriBidiStrIndex len,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>FriBidiChar *str
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>FriBidiChar *str
  
  ); </b>
 

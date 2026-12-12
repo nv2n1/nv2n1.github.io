@@ -129,7 +129,7 @@ description: "XDGA – Client library for the XFree86-DGA extension."
  int viewportFlags;
  int reserved1;
  int reserved2;
-<br>
+<br/>
 } XDGAMode;</pre>
 <dl COMPACT>
 <dt><i>num</i></dt>
@@ -141,8 +141,7 @@ description: "XDGA – Client library for the XFree86-DGA extension."
 <dt><i>flags</i></dt>
 <dd>Any of the following may be OR&#8217;d together:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XDGAConcurrentAccess</code></dt>
 <dd>Indicates that concurrent client/server access to the framebuffer is possible. If this flag is not set it is very important to call <code>XDGASync</code>() before directly accessing the framebuffer if a call to <code>XDGAFillRectangle</code>(), <code>XDGACopyArea</code>() or <code>XDGACopyTransparentArea</code>() or any Xlib rendering function has been made prior to such accesses.</dd>
 <dt><code>XDGASolidFillRect</code></dt>
@@ -154,17 +153,14 @@ description: "XDGA – Client library for the XFree86-DGA extension."
 <dt><code>XDGAPixmap</code></dt>
 <dd>Indicates that a Pixmap will be returned when the mode is initialized. This means that rendering with Xlib is possible for this mode.</dd>
 <dt><code>XDGAInterlaced</code></dt>
-<dd>
-</dd><dt><code>XDGADoublescan</code></dt>
+<dt><code>XDGADoublescan</code></dt>
 <dd>Indicates that the mode is an interlaced or doublescan mode.</dd></dl>
 </dl>
 <dt><i>imageWidth</i></dt>
-<dd>
-</dd><dt><i>imageHeight</i></dt>
+<dt><i>imageHeight</i></dt>
 <dd>The width and height of the framebuffer area accessible by the client. This rectangle is always justified to the upper left-hand corner.</dd>
 <dt><i>pixmapWidth</i></dt>
-<dd>
-</dd><dt><i>pixmapHeight</i></dt>
+<dt><i>pixmapHeight</i></dt>
 <dd>The width and height of the framebuffer area accessible by Xlib. This rectangle is always justified to the upper left-hand corner. These fields are only valid if the <code>XDGAPixmap</code> flag is set in the <i>flags</i> field.</dd>
 <dt><i>bytesPerScanline</i></dt>
 <dd>The pitch of the framebuffer in bytes.</dd>
@@ -175,30 +171,24 @@ description: "XDGA – Client library for the XFree86-DGA extension."
 <dt><i>bitsPerPixel</i></dt>
 <dd>The number of bits taken up by each pixel.</dd>
 <dt><i>redMask</i></dt>
-<dd>
-</dd><dt><i>greenMask</i></dt>
-<dd>
-</dd><dt><i>blueMask</i></dt>
+<dt><i>greenMask</i></dt>
+<dt><i>blueMask</i></dt>
 <dd>The RGB masks. These do not apply to color-indexed modes.</dd>
 <dt><i>visualClass</i></dt>
 <dd><code>TrueColor</code>, <code>PseudoColor</code>, <code>DirectColor</code>, etc.</dd>
 <dt><i>viewportWidth</i></dt>
-<dd>
-</dd><dt><i>viewportHeight</i></dt>
+<dt><i>viewportHeight</i></dt>
 <dd>The dimensions of the portion of the framebuffer which will be displayed on the screen.</dd>
 <dt><i>xViewportStep</i></dt>
-<dd>
-</dd><dt><i>yViewportStep</i></dt>
+<dt><i>yViewportStep</i></dt>
 <dd>The granularity of the x,y viewport positioning possible with the <code>XDGASetViewport</code>() function.</dd>
 <dt><i>maxViewportX</i></dt>
-<dd>
-</dd><dt><i>maxViewportY</i></dt>
+<dt><i>maxViewportY</i></dt>
 <dd>The maximum x and y positions possible with the <code>XDGASetViewport</code>() function.</dd>
 <dt><i>viewportFlags</i></dt>
 <dd>Any of the following may be OR&#8217;d together</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XDGAFlipRetrace</code></dt>
 <dd>Indicates that the hardware can switch viewports during the vertical retrace.</dd>
 <dt><code>XDGAFlipImmediate</code></dt>
@@ -210,7 +200,7 @@ description: "XDGA – Client library for the XFree86-DGA extension."
  XDGAMode mode;
  unsigned char *data;
  Pixmap pixmap;
-<br>
+<br/>
 } XDGADevice;</pre>
 <dl COMPACT>
 <dt><i>mode</i></dt>
@@ -225,8 +215,7 @@ description: "XDGA – Client library for the XFree86-DGA extension."
 <p> <code>XDGACloseFramebuffer</code>() should be called prior to client exit to unmap the memory. </p>
 <p> <code>XDGAChangePixmapMode</code>() can be used to change between two pixmap sizes in cases where a Pixmap is available for Xlib rendering. The following values for the <i>mode</i> parameter are available:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XDGAPixmapModeLarge</code></dt>
 <dd>The pixmap size is defined by the <i>pixmapWidth</i> and <i>pixmapHeight</i> fields in the <i>XDGAMode</i> structure. The <i>x</i> and <i>y</i> values are ignored in this case.</dd>
 <dt><code>XDGAPixmapModeSmall</code></dt>
@@ -250,7 +239,7 @@ description: "XDGA – Client library for the XFree86-DGA extension."
  Time time; /* milliseconds */
  unsigned int state; /* key or button mask */
  unsigned int button; /* detail */
-<br>
+<br/>
 } XDGAButtonEvent;</pre>
 <pre>typedef struct {
  int type; /* KeyPress or KeyRelease + the DGA event base*/
@@ -260,7 +249,7 @@ description: "XDGA – Client library for the XFree86-DGA extension."
  Time time; /* milliseconds */
  unsigned int state; /* key or button mask */
  unsigned int keycode; /* detail */
-<br>
+<br/>
 } XDGAKeyEvent;</pre>
 <pre>typedef struct {
  int type; /* MotionNotify + the DGA event base*/
@@ -271,7 +260,7 @@ description: "XDGA – Client library for the XFree86-DGA extension."
  unsigned int state; /* key or button mask */
  int dx; /* relative pointer motion */
  int dy; /* relative pointer motion */
-<br>
+<br/>
 } XDGAMotionEvent;</pre>
 <p><code>XDGAKeyEventToXKeyEvent</code>() is a helper function to translate <i>XDGAKeyEvent</i>s into <i>XKeyEvent</i>s suitable for use with <a href="/docs/linux/man/3-xlookupkeysym/">XLookupKeysym</a>(3). </p>
 <p> <code>XDGAFillRectangle</code>(), <code>XDGACopyArea</code>(), and <code>XDGACopyTransparentArea</code>() are included with some reservation since DGA is not intended as a rendering API. These are merely convenience routines and are optionally supported. The associated flags will be set in the <i>XDGAMode</i>&#8216;s <i>flags</i> field if these functions are supported. These functions will be no-ops otherwise. they do not provide direct access to the hardware, but are simply context-less operations performed by the server. </p>

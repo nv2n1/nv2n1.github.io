@@ -5,6 +5,7 @@ name: "faqpods"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-faqpods/"
+description: "faqpods - print out pod paths for the standard perl faqs"
 ---
 
 faqpods - print out pod paths for the standard perl faqs 

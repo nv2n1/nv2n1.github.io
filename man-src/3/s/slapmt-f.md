@@ -24,7 +24,7 @@ description: "slapmt.f –"
  X(*,K(J)) is moved X(*,J) for J = 1,2,...,N.
  If FORWRD = .FALSE., backward permutation:
  X(*,J) is moved to X(*,K(J)) for J = 1,2,...,N.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>FORWRD</i> </dd>
@@ -49,7 +49,7 @@ description: "slapmt.f –"
  On entry, K contains the permutation vector. K is used as
  internal workspace, but reset to its original value on
  output.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

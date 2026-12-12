@@ -23,7 +23,7 @@ description: "dlagtm.f –"
  where A is a tridiagonal matrix of order N, B and X are N by NRHS
  matrices, and alpha and beta are real scalars, each of which may be
  0., 1., or -1.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>TRANS</i> </dd>
@@ -70,7 +70,7 @@ description: "dlagtm.f –"
 <p><i>LDB</i> </p>
 <pre> LDB is INTEGER
  The leading dimension of the array B. LDB &gt;= max(N,1).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

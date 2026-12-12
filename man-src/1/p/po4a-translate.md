@@ -5,6 +5,7 @@ name: "po4a-translate"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-po4a-translate/"
+description: "po4a-translate - convert a po file back to documentation format"
 ---
 
 po4a-translate - convert a po file back to documentation format 

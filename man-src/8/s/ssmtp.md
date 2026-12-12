@@ -127,9 +127,9 @@ description: "ssmtp, sendmail – send a message using smtp"
 </dd></dl>
 <p> Messages root sends will be identified as from jdoe [at] isp.com and sent through mail.isp.com.</p>
 <h2>Files</h2>
-<p>&nbsp;<wbr>/etc/ssmtp/ssmtp.conf &#8211; configuration file </p>
-<p>&nbsp;<wbr>/etc/ssmtp/revaliases &#8211; reverse aliases file </p>
-<p>&nbsp;<wbr>/etc/aliases &#8211; aliases file</p>
+<p>&nbsp;/etc/ssmtp/ssmtp.conf &#8211; configuration file </p>
+<p>&nbsp;/etc/ssmtp/revaliases &#8211; reverse aliases file </p>
+<p>&nbsp;/etc/aliases &#8211; aliases file</p>
 <h2>See Also</h2>
 <p>RFC821, RFC822, <a href="/docs/linux/man/5-ssmtp-conf/">ssmtp.conf</a>(5). </p>
 <h2>Authors</h2>

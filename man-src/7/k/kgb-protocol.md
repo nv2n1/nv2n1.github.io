@@ -35,8 +35,7 @@ description: "KGB_protocol – specification of the client-server communication 
 <dt><code>extra</code> <i>map</i></dt>
 <dd>A map with additional parameters. Currently supported members are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>web_link</code></dt>
 <dd>A URL with commit details (e.g. gitweb or viewvc).</dd>
 <dt><code>use_irc_notices</code></dt>
@@ -45,7 +44,7 @@ description: "KGB_protocol – specification of the client-server communication 
 <dd>A flag whether to use colors when sending commit notifications. Defaults to 1.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>relay_message <i>message</i></h3>
 <p>This method takes only one string argument which is the message to relay to IRC. There are no restrictions or requirements to the message content, which is relayed verbatim to project&#8217;s IRC channels.</p>
@@ -58,7 +57,7 @@ description: "KGB_protocol – specification of the client-server communication 
 <h2>Author</h2>
 <dl>
 <dt>Damyan Ivanov dmn [at] debian.org</dt>
-<dd></dd></dl>
+</dl>
 <h2>COPYRIGHT &amp; LICENSE</h2>
 <p>Copyright (C) 2012 Damyan Ivanov </p>
 <p> This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. </p>

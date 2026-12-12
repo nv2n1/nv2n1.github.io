@@ -4,6 +4,7 @@ name: "pci_set_power_state"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_set_power_state/"
+description: "pci_set_power_state - Set the power state of a PCI device"
 ---
 
 pci_set_power_state - Set the power state of a PCI device
@@ -15,7 +16,7 @@ pci_set_power_state - Set the power state of a PCI device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>PCI device to handle.</dd></dl>
+<dl><dd>PCI device to handle.</dd></dl>
  
 
  <i>state</i>

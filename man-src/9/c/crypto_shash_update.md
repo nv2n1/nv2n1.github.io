@@ -13,8 +13,7 @@ description: "crypto_shash_update – add data to message digest for processing"
 <h2>Arguments</h2>
 <p><i>desc</i></p>
 <dl>
-<dd>
-</dd><dd>operational state handle that is already initialized</dd></dl>
+<dd>operational state handle that is already initialized</dd></dl>
 <p> <i>data</i></p>
 <dl>
 <dd>input data to be added to the message digest</dd></dl>

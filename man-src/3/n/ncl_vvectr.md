@@ -4,6 +4,7 @@ name: "ncl_vvectr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_vvectr/"
+description: "VVECTR - Manages the coordinate system mapping, color setting, auxiliary text output, and drawing of the vector field plot, according to the specifications..."
 ---
 
 VVECTR - Manages the coordinate system mapping, color setting, auxiliary text output, and drawing of the vector field plot, according to the specifications established by the parameter setting routines and the initialization routine, VVINIT.
@@ -18,11 +19,11 @@ CALL VVECTR (U,V,P,IAM,VVUDMV,WRK)
 
  void c_vvectr(float *u, float *v, float *p, int *iam, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int&nbsp;<wbr>(*vvudmv_)(float&nbsp;<wbr>*xcs, float&nbsp;<wbr>*ycs,&nbsp;<wbr> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;(*vvudmv_)(float&nbsp;*xcs, float&nbsp;*ycs,&nbsp; 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int&nbsp;<wbr>*ncs, int&nbsp;<wbr>*iai, int&nbsp;<wbr>*iag, int&nbsp;<wbr>*nai),&nbsp;<wbr> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;*ncs, int&nbsp;*iai, int&nbsp;*iag, int&nbsp;*nai),&nbsp; 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>float&nbsp;<wbr>*wrk)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float&nbsp;*wrk)
 
 <h2>Description</h2>
 

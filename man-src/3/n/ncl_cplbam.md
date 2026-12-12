@@ -4,6 +4,7 @@ name: "ncl_cplbam"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cplbam/"
+description: "CPLBAM - Adds label boxes (for the informational label, high and low labels, and contour-line labels) to an area map. The ultimate object of this will..."
 ---
 
 CPLBAM - Adds label boxes (for the informational label, high and low labels, and contour-line labels) to an area map. The ultimate object of this will usually be to prevent contour lines drawn by CPCLDM from passing through labels or to prevent fill of the label boxes as contour bands are filled. 

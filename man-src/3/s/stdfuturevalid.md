@@ -4,6 +4,7 @@ name: "stdfuturevalid"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfuturevalid/"
+description: "std::future<T>::valid - std::future<T>::valid"
 ---
 
 std::future&lt;T&gt;::valid - std::future&lt;T&gt;::valid
@@ -30,5 +31,5 @@ true if *this refers to a shared state, otherwise false.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;waits for the result to become available 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;waits for the result to become available 
 wait <i>(public member function)</i> 

@@ -46,7 +46,7 @@ description: "lavpipe – creates raw YUV streams from pipe list scripts"
 <dl>
 <dt><i>num</i></dt>
 <dd> This is the number of input commands. lavpipe will read the next <i>num</i> lines and interpret them as input stream commands. </dd>
-<dt><i>command</i>&nbsp;<wbr>(<i>num</i>&nbsp;<wbr>times)</dt>
+<dt><i>command</i>&nbsp;(<i>num</i>&nbsp;times)</dt>
 <dd> This is a valid command line with two variables $o and $n that will be replaced by lavpipe with the offset and number of frames that the program has to output. Example:<br/>
  <code>lav2yuv -o $o -f $n input.avi</code> </dd>
 </dl>
@@ -67,7 +67,7 @@ description: "lavpipe – creates raw YUV streams from pipe list scripts"
 <dd> This is a valid command line to a YUV filter tool that reads <i>num</i> input streams and writes one output stream, combining its inputs. Optionally, the filter tool can be given the two $o and $n variables that will be replaced by lavpipe as in the source commands (see above). For further info read <i>README.lavpipe</i> or the documentation for the filter programs (if available). An example filter could look like this:<br/>
  <code>transist.flt -o 0 -O 255 -s $o -n $n -d 50</code><br/>
  And if the sequence only has one input that simply should be copied to the output, you can use a dash instead of a command line:<br/>
- <code>&#8211;</code> </dd>
+ <code>--</code> </dd>
 </dl>
 <p> And here&#8217;s an example for a complete pipe list that implements a transistion from scene1.avi to scene2.avi </p>
 <p> <code>REMOVE THE COMMENTS AFTER The #</code> </p>
@@ -79,7 +79,7 @@ description: "lavpipe – creates raw YUV streams from pipe list scripts"
  <code>50</code> # first sequence: 50 frames<br/>
  <code>1</code> # contains one input:<br/>
  <code>0 0</code> # scene1.avi, offset 0<br/>
- <code>&#8211;</code> # simple output<br/>
+ <code>--</code> # simple output<br/>
  <code>25</code> # second sequence: 25 frames<br/>
  <code>2</code> # contains two inputs:<br/>
  <code>0 50</code> # scene1.avi, offset 50<br/>
@@ -88,7 +88,7 @@ description: "lavpipe – creates raw YUV streams from pipe list scripts"
  <code>50</code> # third sequence: 50 frames<br/>
  <code>1</code> # contains one input:<br/>
  <code>1 25</code> # scene2.avi, offset 25<br/>
- <code>&#8211;</code> # simple output </p>
+ <code>--</code> # simple output </p>
 <h2>BUGS</h2>
 <p> I&#8217;m sure there are enough of them. lavpipe often accepts malformed pipe lists and then writes out a video that was all but intended &#8211; without warning. </p>
 <p> <code>The mention of $n above is wrong. At one time there were two parameters but now a program is allowed to produce as many frames as it wants. THe author of the program hard coded, for reasons unknown, $n to be 0.</code></p>
@@ -99,7 +99,7 @@ description: "lavpipe – creates raw YUV streams from pipe list scripts"
 <h2>AUTHOR</h2>
 <p> This man page was written by Philipp Zabel.<br/>
  If you have questions, remarks, problems or you just want to contact the developers, the main mailing list for the MJPEG-tools is:<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>mjpeg-users [at] lists.sourceforge.net</i> </p>
+&nbsp;&nbsp;<i>mjpeg-users [at] lists.sourceforge.net</i> </p>
 <dl>
 <dt>For more info, see our website at</dt>
 <dd> <i><a rel="nofollow" href="http://mjpeg.sourceforge.net">http://mjpeg.sourceforge.net</a></i> </dd>

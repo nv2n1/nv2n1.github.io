@@ -13,8 +13,7 @@ description: "enable_cmf – switch on the channel measurement for a specific de
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>The ccw device to be enabled</dd></dl>
+<dd>The ccw device to be enabled</dd></dl>
 <h2>Description</h2>
 <p>Returns <code>0</code> for success or a negative error value.</p>
 <h2>Note</h2>

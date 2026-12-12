@@ -4,6 +4,7 @@ name: "snd_soc_new_compress"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_new_compress/"
+description: "snd_soc_new_compress - create a new compress."
 ---
 
 snd_soc_new_compress - create a new compress.
@@ -15,7 +16,7 @@ snd_soc_new_compress - create a new compress.
 <h2>Arguments</h2>
 
 <i>rtd</i>
-<dl><dd></dd><dd>The runtime for which we will create compress</dd></dl>
+<dl><dd>The runtime for which we will create compress</dd></dl>
  
 
  <i>num</i>

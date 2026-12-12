@@ -25,7 +25,7 @@ xcb_randr_query_output_property_cookie_t xcb_randr_query_output_property(xcb_con
 } <code>xcb_randr_query_output_property_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_randr_query_output_property_reply_t *<code>xcb_randr_query_output_property_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_randr_query_output_property_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_randr_query_output_property_reply_t *<code>xcb_randr_query_output_property_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_randr_query_output_property_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>int32_t *<code>xcb_randr_query_output_property_valid_values</code>(const xcb_randr_query_output_property_request_t *<i>reply</i>);</dd>

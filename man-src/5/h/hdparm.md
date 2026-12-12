@@ -20,11 +20,9 @@ description: "hdparm.conf – Debian configuration file for hdparm"
 <p> <code>DEV {</code></p>
 <dl>
 <dt>option</dt>
-<dd>
-</dd><dt>option</dt>
-<dd>
-</dd><dt>}</dt>
-<dd></dd></dl>
+<dt>option</dt>
+<dt>}</dt>
+</dl>
 <p> exists. This blocks will cause /sbin/hdparm OPTIONS DEV to be run. Where OPTIONS is the concatenation of all options previously defined outside of a block and all options defined with in the block.</p>
 <h2>Options</h2>
 <dl>
@@ -77,18 +75,18 @@ description: "hdparm.conf – Debian configuration file for hdparm"
 <dt><code>-M</code> Set the acoustic management properties of a drive</dt>
 <dd>acoustic_management</dd>
 <dt><code>-p</code> Set the chipset PIO mode</dt>
-<dd>&nbsp;<wbr>chipset_pio_mode</dd>
-<dt><code>&#8211;security-freeze</code> Freeze the drive&#8217;s security status</dt>
+<dd>&nbsp;chipset_pio_mode</dd>
+<dt><code>--security-freeze</code> Freeze the drive&#8217;s security status</dt>
 <dd>security_freeze</dd>
-<dt><code>&#8211;security-unlock</code> Unlock the drive&#8217;s security</dt>
+<dt><code>--security-unlock</code> Unlock the drive&#8217;s security</dt>
 <dd>security_unlock = PWD</dd>
-<dt><code>&#8211;security-set-pass</code> Set security password</dt>
+<dt><code>--security-set-pass</code> Set security password</dt>
 <dd>security_pass = password</dd>
-<dt><code>&#8211;security-disable</code> Disable drive locking</dt>
+<dt><code>--security-disable</code> Disable drive locking</dt>
 <dd>security_disable</dd>
-<dt><code>&#8211;user-master</code> Specifies which password to select</dt>
+<dt><code>--user-master</code> Specifies which password to select</dt>
 <dd>security_mode = u</dd>
-<dt><code>&#8211;security-mode</code> Set the security mode</dt>
+<dt><code>--security-mode</code> Set the security mode</dt>
 <dd>security_mode = h</dd>
 <dt>Root file systems.</dt>
 <dd>Please see README.Debian for details. ROOTFS = /dev/hda</dd></dl>

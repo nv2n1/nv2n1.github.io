@@ -21,15 +21,15 @@ int modify_ldt(int func, void *ptr, unsigned long bytecount);
 <p> When <i>func</i> is 1 or 0x11, <code>modify_ldt</code>() modifies the LDT entry indicated by <i>ptr-&gt;entry_number</i>. <i>ptr</i> points to a <i>user_desc</i> structure and <i>bytecount</i> must equal the size of this structure. </p>
 <p> The <i>user_desc</i> structure is defined in <i>&lt;asm/ldt.h&gt;</i> as: </p>
 <p> struct user_desc {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;entry_number;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;base_addr;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;limit;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;seg_32bit:1;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;contents:2;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;read_exec_only:1;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;limit_in_pages:1;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;seg_not_present:1;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;useable:1; }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;entry_number;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;base_addr;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;limit;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;seg_32bit:1;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;contents:2;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;read_exec_only:1;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;limit_in_pages:1;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;seg_not_present:1;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;useable:1; }; </p>
 <p> In Linux 2.4 and earlier, this structure was named <i>modify_ldt_ldt_s</i>. </p>
 <p> The <i>contents</i> field is the segment type (data, expand-down data, non-conforming code, or conforming code). The other fields match their descriptions in the CPU manual, although <code>modify_ldt</code>() cannot set the hardware-defined &quot;accessed&quot; bit described in the CPU manual. </p>
 <p> A <i>user_desc</i> is considered &quot;empty&quot; if <i>read_exec_only</i> and <i>seg_not_present</i> are set to 1 and all of the other fields are 0. An LDT entry can be cleared by setting it to an &quot;empty&quot; <i>user_desc</i> or, if <i>func</i> is 1, by setting both <i>base</i> and <i>limit</i> to 0. </p>

@@ -5,6 +5,7 @@ name: "perlhaiku"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlhaiku/"
+description: "perlhaiku - Perl version 5.10+ on Haiku"
 ---
 
 perlhaiku - Perl version 5.10+ on Haiku 

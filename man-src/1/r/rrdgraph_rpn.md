@@ -89,18 +89,18 @@ will be the average between(t1 - shift1 - window) and (t1 - shift1) and between(
 <p> The function is by design NAN-safe. This also allows for extrapolation into the future (say a few days) &#8211; you may need to define the data series whit the optional start= parameter, so that the source data series has enough data to provide prediction also at the beginning of a graph&#8230; </p>
 <p> Here an example, that will create a 10 day graph that also shows the prediction 3 days into the future with its uncertainty value (as defined by avg+-4*sigma) This also shows if the prediction is exceeded at a certain point. </p>
 <p> rrdtool graph image.png &#8211;imgformat=PNG \<br/>
-&nbsp;<wbr>&#8211;start=-7days &#8211;end=+3days &#8211;width=1000 &#8211;height=200 &#8211;alt-autoscale-max&nbsp;<wbr>\<br/>
-&nbsp;<wbr>DEF:value=value.rrd:value:AVERAGE:start=-14days&nbsp;<wbr>\<br/>
-&nbsp;<wbr>LINE1:value#ff0000:value&nbsp;<wbr>\<br/>
-&nbsp;<wbr>CDEF:predict=86400,-7,1800,value,PREDICT&nbsp;<wbr>\<br/>
-&nbsp;<wbr>CDEF:sigma=86400,-7,1800,value,PREDICTSIGMA&nbsp;<wbr>\<br/>
-&nbsp;<wbr>CDEF:upper=predict,sigma,3,*,+&nbsp;<wbr>\<br/>
-&nbsp;<wbr>CDEF:lower=predict,sigma,3,*,-&nbsp;<wbr>\<br/>
-&nbsp;<wbr>LINE1:predict#00ff00:prediction&nbsp;<wbr>\<br/>
-&nbsp;<wbr>LINE1:upper#0000ff:upper\&nbsp;<wbr>certainty\&nbsp;<wbr>limit&nbsp;<wbr>\<br/>
-&nbsp;<wbr>LINE1:lower#0000ff:lower\&nbsp;<wbr>certainty\&nbsp;<wbr>limit&nbsp;<wbr>\<br/>
-&nbsp;<wbr>CDEF:exceeds=value,UN,0,value,lower,upper,LIMIT,UN,IF&nbsp;<wbr>\<br/>
-&nbsp;<wbr>TICK:exceeds#aa000080:1 </p>
+&nbsp;&#8211;start=-7days &#8211;end=+3days &#8211;width=1000 &#8211;height=200 &#8211;alt-autoscale-max&nbsp;\<br/>
+&nbsp;DEF:value=value.rrd:value:AVERAGE:start=-14days&nbsp;\<br/>
+&nbsp;LINE1:value#ff0000:value&nbsp;\<br/>
+&nbsp;CDEF:predict=86400,-7,1800,value,PREDICT&nbsp;\<br/>
+&nbsp;CDEF:sigma=86400,-7,1800,value,PREDICTSIGMA&nbsp;\<br/>
+&nbsp;CDEF:upper=predict,sigma,3,*,+&nbsp;\<br/>
+&nbsp;CDEF:lower=predict,sigma,3,*,-&nbsp;\<br/>
+&nbsp;LINE1:predict#00ff00:prediction&nbsp;\<br/>
+&nbsp;LINE1:upper#0000ff:upper\&nbsp;certainty\&nbsp;limit&nbsp;\<br/>
+&nbsp;LINE1:lower#0000ff:lower\&nbsp;certainty\&nbsp;limit&nbsp;\<br/>
+&nbsp;CDEF:exceeds=value,UN,0,value,lower,upper,LIMIT,UN,IF&nbsp;\<br/>
+&nbsp;TICK:exceeds#aa000080:1 </p>
 <p> Note: Experience has shown that a factor between 3 and 5 to scale sigma is a good discriminator to detect abnormal behavior. This obviously depends also on the type of data and how &#8220;noisy&#8221; the data series is. </p>
 <p> This prediction can only be used for short term extrapolations &#8211; say a few days into the future-</p>
 <dt>Special values</dt>
@@ -115,7 +115,7 @@ will be the average between(t1 - shift1 - window) and (t1 - shift1) and between(
 <p> <code>COUNT</code> </p>
 <p> Pushes the number 1 if this is the first value of the data set, the number 2 if it is the second, and so on. This special value allows you to make calculations based on the position of the value within the data set. This function cannot be used in <code>VDEF</code> instructions.</p>
 <dt>Time</dt>
-<dd> Time inside RRDtool is measured in seconds since the epoch. The epoch is defined to be <tt>&quot;Thu Jan&nbsp;<wbr>&nbsp;<wbr>1 00:00:00 UTC 1970&quot;</tt>. </dd>
+<dd> Time inside RRDtool is measured in seconds since the epoch. The epoch is defined to be <tt>&quot;Thu Jan&nbsp;&nbsp;1 00:00:00 UTC 1970&quot;</tt>. </dd>
 <p> <code>NOW</code> </p>
 <p> Pushes the current time on the stack. </p>
 <p> <code>TIME</code> </p>
@@ -144,7 +144,7 @@ will be the average between(t1 - shift1 - window) and (t1 - shift1) and between(
 <dt>PERCENT, PERCENTNAN</dt>
 <dd> This should follow a <code>DEF</code> or <code>CDEF</code> <i>vname</i>. The <i>vname</i> is popped, another number is popped which is a certain percentage (0..100). The data set is then sorted and the value returned is chosen such that <i>percentage</i> percent of the values is lower or equal than the result. For PERCENTNAN <i>Unknown</i> values are ignored, but for PERCENT <i>Unknown</i> values are considered lower than any finite number for this purpose so if this operator returns an <i>unknown</i> you have quite a lot of them in your data. <code>Inf</code>inite numbers are lesser, or more, than the finite numbers and are always more than the <i>Unknown</i> numbers. (NaN &lt; -INF &lt; finite values &lt; INF) </dd>
 <p> Example: <tt>&quot;VDEF:perc95=mydata,95,PERCENT&quot;</tt><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><tt>&quot;VDEF:percnan95=mydata,95,PERCENTNAN&quot;</tt></p>
+&nbsp;&nbsp;&nbsp;<tt>&quot;VDEF:percnan95=mydata,95,PERCENTNAN&quot;</tt></p>
 <dt>LSLSLOPE, LSLINT, LSLCORREL</dt>
 <dd> Return the parameters for a <code>L</code>east <code>S</code>quares <code>L</code>ine <i>(y = mx +b)</i> which approximate the provided dataset. LSLSLOPE is the slope <i>(m)</i> of the line related to the COUNT position of the data. LSLINT is the y-intercept <i>(b)</i>, which happens also to be the first data point on the graph. LSLCORREL is the Correlation Coefficient (also know as Pearson&#8217;s Product Moment Correlation Coefficient). It will range from 0 to +/-1 and represents the quality of fit for the approximation. </dd>
 <p> Example: <tt>&quot;VDEF:slope=mydata,LSLSLOPE&quot;</tt></dl>

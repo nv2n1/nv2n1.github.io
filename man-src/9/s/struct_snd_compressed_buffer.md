@@ -4,6 +4,7 @@ name: "struct_snd_compressed_buffer"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_snd_compressed_buffer/"
+description: "struct_snd_compressed_buffer - compressed buffer"
 ---
 
 struct_snd_compressed_buffer - compressed buffer

@@ -4,6 +4,7 @@ name: "stdwcsspn"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdwcsspn/"
+description: "std::wcsspn - std::wcsspn"
 ---
 
 std::wcsspn - std::wcsspn
@@ -30,8 +31,8 @@ The length of the maximum initial segment that contains only characters from wid
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the length of the maximum initial segment that consists 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the length of the maximum initial segment that consists 
 wcscspn of only the wide not found in another wide string 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;finds the first location of any wide character in one wide string, in another wide string 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finds the first location of any wide character in one wide string, in another wide string 
 wcspbrk <i>(function)</i> 

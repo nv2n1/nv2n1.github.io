@@ -4,6 +4,7 @@ name: "file_update_time"
 section: "9"
 letter: "f"
 url: "/docs/linux/man/9-file_update_time/"
+description: "file_update_time - update mtime and ctime time"
 ---
 
 file_update_time - update mtime and ctime time
@@ -15,7 +16,7 @@ file_update_time - update mtime and ctime time
 <h2>Arguments</h2>
 
 <i>file</i>
-<dl><dd></dd><dd>file accessed</dd></dl>
+<dl><dd>file accessed</dd></dl>
 
 <h2>Description</h2>
 

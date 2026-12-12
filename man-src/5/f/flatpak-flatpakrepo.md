@@ -9,7 +9,7 @@ description: "flatpak-flatpakrepo – Reference to a remote"
 
 <p>flatpak-flatpakrepo &#8211; Reference to a remote</p>
 <h2>Description</h2>
-<p>Flatpak uses flatpakrepo files to share information about remotes. The flatpakrepo file contains enough information to add the remote. Use the <code>flatpak remote-add &#8211;from</code> command to do so. </p>
+<p>Flatpak uses flatpakrepo files to share information about remotes. The flatpakrepo file contains enough information to add the remote. Use the <code>flatpak remote-add --from</code> command to do so. </p>
 <p> flatpakrepo files may also contain additional information that is useful when displaying a remote to the user, e.g. in an app store. </p>
 <p> The filename extension commonly used for flatpakrepo files is .flatpakrepo.</p>
 <h2>File Format</h2>

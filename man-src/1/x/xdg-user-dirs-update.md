@@ -20,47 +20,35 @@ description: "xdg-user-dirs-update – Update XDG user dir configuration"
 <p> <code>xdg-user-dirs-update</code> is normally run automatically at the start of a user session to update the XDG user dirs according to the users locale.</p>
 <h2>OPTIONS</h2>
 <p> The following options are understood: </p>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Print help output and exit.</dd></dl>
-<p> <code>&#8211;force</code></p>
+<dd> Print help output and exit.</dd></dl>
+<p> <code>--force</code></p>
 <dl>
-<dt>
-</dt><dd> Update existing user-dirs.dir, but force a full reset. This means: Don&#8217;t reset nonexisting directories to HOME, rather recreate the directory. Never use backwards compatible non-translated names. Always recreate user-dirs.locale.</dd></dl>
-<p> <code>&#8211;dummy-output </code><i>PATH</i></p>
+<dd> Update existing user-dirs.dir, but force a full reset. This means: Don&#8217;t reset nonexisting directories to HOME, rather recreate the directory. Never use backwards compatible non-translated names. Always recreate user-dirs.locale.</dd></dl>
+<p> <code>--dummy-output </code><i>PATH</i></p>
 <dl>
-<dt>
-</dt><dd> Write the configuration to <i>PATH</i> instead of the default configuration file. Also, no directories are created.</dd></dl>
-<p> <code>&#8211;set </code><i>NAME</i><i>PATH</i></p>
+<dd> Write the configuration to <i>PATH</i> instead of the default configuration file. Also, no directories are created.</dd></dl>
+<p> <code>--set </code><i>NAME</i><i>PATH</i></p>
 <dl>
-<dt>
-</dt><dd> Sets the XDG user dir with the given name. </dd>
+<dd> Sets the XDG user dir with the given name. </dd>
 <p> <i>NAME</i> should be one of the following:</p>
 <dl>
-<dt>
-</dt><dd> DESKTOP</dd></dl>
+<dd> DESKTOP</dd></dl>
 <dl>
-<dt>
-</dt><dd> DOWNLOAD</dd></dl>
+<dd> DOWNLOAD</dd></dl>
 <dl>
-<dt>
-</dt><dd> TEMPLATES</dd></dl>
+<dd> TEMPLATES</dd></dl>
 <dl>
-<dt>
-</dt><dd> PUBLICSHARE</dd></dl>
+<dd> PUBLICSHARE</dd></dl>
 <dl>
-<dt>
-</dt><dd> DOCUMENTS</dd></dl>
+<dd> DOCUMENTS</dd></dl>
 <dl>
-<dt>
-</dt><dd> MUSIC</dd></dl>
+<dd> MUSIC</dd></dl>
 <dl>
-<dt>
-</dt><dd> PICTURES</dd></dl>
+<dd> PICTURES</dd></dl>
 <dl>
-<dt>
-</dt><dd> VIDEOS</dd></dl>
+<dd> VIDEOS</dd></dl>
 <p> <i>PATH</i> must be an absolute path, e.g. $HOME/Some/Directory.</dl>
 <h2>FILES</h2>
 <p> The XDG user dirs configuration is stored in the user-dirs.dir file in the location pointed to by the <code>XDG_CONFIG_HOME</code> environment variable.</p>

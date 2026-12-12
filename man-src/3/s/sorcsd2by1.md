@@ -30,7 +30,7 @@ description: "sorcsd2by1.f –"
  R-by-R nonnegative diagonal matrices satisfying C^2 + S^2 = I, in
  which R = MIN(P,M-P,Q,M-Q)..fi
 <code>Parameters:</code>
-<dl><dt></dt><dd><i>JOBU1</i> 
+<dl><dd><i>JOBU1</i> 
  JOBU1 is CHARACTER
  = 'Y': U1 is computed;
  otherwise: U1 is not computed.</pre>
@@ -104,12 +104,12 @@ description: "sorcsd2by1.f –"
 <p><i>LWORK</i> </p>
 <pre> LWORK is INTEGER
  The dimension of the array WORK.</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre> If LWORK = -1, then a workspace query is assumed; the routine
  only calculates the optimal size of the WORK array, returns
  this value as the first entry of the work array, and no error
  message related to LWORK is issued by XERBLA.</pre>
-<p>&nbsp;<wbr><br/>
+<p>&nbsp;<br/>
  <i>IWORK</i> </p>
 <pre> IWORK is INTEGER array, dimension (M-MIN(P,M-P,Q,M-Q))</pre>
 <p><i>INFO</i> </p>

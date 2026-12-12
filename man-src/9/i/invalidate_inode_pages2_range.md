@@ -4,6 +4,7 @@ name: "invalidate_inode_pages2_range"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-invalidate_inode_pages2_range/"
+description: "invalidate_inode_pages2_range - remove range of pages from an address_space"
 ---
 
 invalidate_inode_pages2_range - remove range of pages from an address_space
@@ -15,7 +16,7 @@ invalidate_inode_pages2_range - remove range of pages from an address_space
 <h2>Arguments</h2>
 
 <i>mapping</i>
-<dl><dd></dd><dd>the address_space</dd></dl>
+<dl><dd>the address_space</dd></dl>
  
 
  <i>start</i>

@@ -10,7 +10,7 @@ description: "anytermd – A terminal-emulating HTTP daemon"
 
 <p> anytermd &#8211; A terminal-emulating HTTP daemon</p>
 <h2>SYNOPSIS</h2>
-<p> anytermd [<code>&#8211;command</code> <i>arg</i>] [<code>&#8211;device</code> <i>arg</i>] [<code>&#8211;port</code> <i>arg</i>] [<code>&#8211;user</code> <i>arg</i>] [<code>&#8211;auth</code> <i>arg</i>] [<code>&#8211;charset</code> <i>arg</i>] [<code>&#8211;foreground</code>] [<code>&#8211;diff</code>] [<code>&#8211;nodiff</code>] [<code>&#8211;max-sessions</code> <i>arg</i>] [<code>&#8211;max-http-connections</code> <i>arg</i>] [<code>&#8211;local-only</code>] [<code>&#8211;name</code> <i>arg</i>] </p>
+<p> anytermd [<code>--command</code> <i>arg</i>] [<code>--device</code> <i>arg</i>] [<code>--port</code> <i>arg</i>] [<code>--user</code> <i>arg</i>] [<code>--auth</code> <i>arg</i>] [<code>--charset</code> <i>arg</i>] [<code>--foreground</code>] [<code>--diff</code>] [<code>--nodiff</code>] [<code>--max-sessions</code> <i>arg</i>] [<code>--max-http-connections</code> <i>arg</i>] [<code>--local-only</code>] [<code>--name</code> <i>arg</i>] </p>
 <p> anytermd &#8211;help</p>
 <h2>DESCRIPTION</h2>
 <p> Anyterm provides a terminal window on a web page, so you can run command-line programs on a machine even when the only access to it is over HTTP. </p>
@@ -18,33 +18,33 @@ description: "anytermd – A terminal-emulating HTTP daemon"
 <h2>OPTIONS</h2>
 <p> Default values are indicated in parentheses ().</p>
 <dl>
-<dt><code>-c | &#8211;command</code> <i>arg</i> (=/bin/bash)</dt>
+<dt><code>-c | --command</code> <i>arg</i> (=/bin/bash)</dt>
 <dd> Command to run in terminal</dd>
-<dt><code>-d | &#8211;device</code> <i>arg</i></dt>
+<dt><code>-d | --device</code> <i>arg</i></dt>
 <dd> Device to connect to (e.g. serial port)</dd>
-<dt><code>-p | &#8211;port</code> <i>arg</i> (=8080)</dt>
+<dt><code>-p | --port</code> <i>arg</i> (=8080)</dt>
 <dd> Port number to listen on</dd>
-<dt><code>-u | &#8211;user</code> <i>arg</i></dt>
+<dt><code>-u | --user</code> <i>arg</i></dt>
 <dd> User to run as</dd>
-<dt><code>-a | &#8211;auth</code> <i>arg</i> (=none)</dt>
+<dt><code>-a | --auth</code> <i>arg</i> (=none)</dt>
 <dd> Authorisation: none|null|trivial</dd>
-<dt><code>-s | &#8211;charset</code> <i>arg</i> (=ascii)</dt>
+<dt><code>-s | --charset</code> <i>arg</i> (=ascii)</dt>
 <dd> Character set</dd>
-<dt><code>-f | &#8211;foreground</code></dt>
+<dt><code>-f | --foreground</code></dt>
 <dd> run in foreground</dd>
-<dt><code>&#8211;diff</code></dt>
+<dt><code>--diff</code></dt>
 <dd> Send only differences to browser</dd>
-<dt><code>-n | &#8211;nodiff</code></dt>
+<dt><code>-n | --nodiff</code></dt>
 <dd> Send whole screen to browser each time</dd>
-<dt><code>-m | &#8211;max-sessions</code> <i>arg</i> (=20)</dt>
+<dt><code>-m | --max-sessions</code> <i>arg</i> (=20)</dt>
 <dd> Maximum number of simultaneous sessions</dd>
-<dt><code>&#8211;max-http-connections</code> <i>arg</i> (=unlimited)</dt>
+<dt><code>--max-http-connections</code> <i>arg</i> (=unlimited)</dt>
 <dd> Maximum number of simultaneous HTTP connections</dd>
-<dt><code>&#8211;local-only</code></dt>
+<dt><code>--local-only</code></dt>
 <dd> Accept connections only from localhost</dd>
-<dt><code>&#8211;name</code> <i>arg</i> (=anyterm)</dt>
+<dt><code>--name</code> <i>arg</i> (=anyterm)</dt>
 <dd> Name used for logging and pid file</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> show help message</dd></dl>
 <h2>SECURITY</h2>
 <p> <i>Do not run anytermd as root.</i> </p>

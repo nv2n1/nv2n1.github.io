@@ -37,8 +37,7 @@ description: "Restart Marker Plugin –"
  <i>user_saved_marker</i> pointer to an unitialized restart marker</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_TRUE to indicate that the plugin should use &#8216;user_saved_marker&#8217; to restart the transfer (and subsequently, destroy the marker)</dd>
 <dt>&bull;</dt>
@@ -55,8 +54,7 @@ description: "Restart Marker Plugin –"
  <i>error_url</i> the url which is the source of the above error (GLOBUS_NULL on success)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>n/a</dd></dl>
 </dl>
@@ -72,8 +70,7 @@ description: "Restart Marker Plugin –"
  <i>marker</i> the restart marker that has been received. Thsi marker is owned by the caller. The user must use the copy method to keep it. Note: this restart marker currently contains all ranges received as of yet. Should I instead only pass a marker with the ranges just made available? If so, the user may need a way to combine restart markers (globus_ftp_client_restart_marker_combine)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>n/a</dd></dl>
 </dl>
@@ -86,8 +83,7 @@ description: "Restart Marker Plugin –"
 <dd><i>plugin</i> plugin previously initialized with init (above)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_SUCCESS</dd>
 <dt>&bull;</dt>
@@ -105,8 +101,7 @@ description: "Restart Marker Plugin –"
  <i>complete_cb</i> the callback to be called to indicate transfer completion</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_SUCCESS</dd>
 <dt>&bull;</dt>

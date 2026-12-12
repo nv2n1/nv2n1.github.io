@@ -15,31 +15,31 @@ description: "gst-play-1.0 – Simple command line playback testing tool"
 <h2>Options</h2>
 <p><i>gst-play-1.0</i> accepts the following options:</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Print help synopsis and available command line options</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Print version and exit</dd>
-<dt><code>&#8211;audiosink=SOMESINK</code></dt>
+<dt><code>--audiosink=SOMESINK</code></dt>
 <dd>Use the SOMESINK element as audio sink instead of autoaudiosink</dd>
-<dt><code>&#8211;videosink=SOMESINK</code></dt>
+<dt><code>--videosink=SOMESINK</code></dt>
 <dd>Use the SOMESINK element as video sink instead of autovideosink</dd>
-<dt><code>&#8211;volume=VOLUME</code></dt>
+<dt><code>--volume=VOLUME</code></dt>
 <dd>Set initial playback volume to VOLUME, where 0.0=silent and 1.0=unchanged</dd>
-<dt><code>&#8211;shuffle</code></dt>
+<dt><code>--shuffle</code></dt>
 <dd>Shuffle playlist (play files in random order)</dd>
-<dt><code>&#8211;no-interactive</code></dt>
+<dt><code>--no-interactive</code></dt>
 <dd>Disable control through keyboard interaction in terminal (see below)</dd>
-<dt><code>&#8211;gapless</code></dt>
+<dt><code>--gapless</code></dt>
 <dd>Enable gapless playback</dd>
-<dt><code>-v, &#8211;flags</code></dt>
+<dt><code>-v, --flags</code></dt>
 <dd>Control playback behaviour setting playbin &#8216;flags&#8217; property</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Output status information and property notifications</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd>Do not print any output (apart from errors)</dd>
-<dt><code>&#8211;use-playbin3</code></dt>
+<dt><code>--use-playbin3</code></dt>
 <dd>Use playbin3 pipeline (default varies depending on &#8216;USE_PLAYBIN&#8217; env variable)</dd>
-<dt><code>&#8211;wait-on-eos</code></dt>
+<dt><code>--wait-on-eos</code></dt>
 <dd>Keep showing the last frame on EOS until quit or playlist change command (gapless is ignored) </dd>
 </dl>
 <h2>Interactive Keyboard Control</h2>

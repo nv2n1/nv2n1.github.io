@@ -10,9 +10,9 @@ description: "eventlogadm – push records into the Samba event log store"
 <p>eventlogadm &#8211; push records into the Samba event log store</p>
 <h2>Synopsis</h2>
 <dl>
-<dd>eventlogadm [<code>-s</code>] [<code>-d</code>] [<code>-h</code>] <code>-o</code>&nbsp;<wbr>addsource&nbsp;<wbr><i>EVENTLOG</i>&nbsp;<wbr><i>SOURCENAME</i>&nbsp;<wbr><i>MSGFILE</i></dd>
-<dd>eventlogadm [<code>-s</code>] [<code>-d</code>] [<code>-h</code>] <code>-o</code>&nbsp;<wbr>write&nbsp;<wbr><i>EVENTLOG</i></dd>
-<dd>eventlogadm [<code>-s</code>] [<code>-d</code>] [<code>-h</code>] <code>-o</code>&nbsp;<wbr>dump&nbsp;<wbr><i>EVENTLOG</i>&nbsp;<wbr><i>RECORD_NUMBER</i></dd></dl>
+<dd>eventlogadm [<code>-s</code>] [<code>-d</code>] [<code>-h</code>] <code>-o</code>&nbsp;addsource&nbsp;<i>EVENTLOG</i>&nbsp;<i>SOURCENAME</i>&nbsp;<i>MSGFILE</i></dd>
+<dd>eventlogadm [<code>-s</code>] [<code>-d</code>] [<code>-h</code>] <code>-o</code>&nbsp;write&nbsp;<i>EVENTLOG</i></dd>
+<dd>eventlogadm [<code>-s</code>] [<code>-d</code>] [<code>-h</code>] <code>-o</code>&nbsp;dump&nbsp;<i>EVENTLOG</i>&nbsp;<i>RECORD_NUMBER</i></dd></dl>
 <h2>Description</h2>
 <p>This tool is part of the <code>samba</code>(1) suite. </p>
 <p> eventlogadm is a filter that accepts formatted event log records on standard input and writes them to the Samba event log store. Windows client can then manipulate these record using the usual administration tools.</p>

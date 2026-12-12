@@ -4,6 +4,7 @@ name: "globus_config-h"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_config-h/"
+description: "globus_config.h - Globus Platform Configuration."
 ---
 
 globus_config.h - 

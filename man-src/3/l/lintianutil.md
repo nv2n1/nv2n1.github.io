@@ -78,8 +78,7 @@ description: "Lintian::Util – Lintian utility functions"
 <dd>Executes the given <tt>&quot;COMMAND&quot;</tt> with the (optional) arguments <tt>&quot;ARGS&quot;</tt> and returns the status code as one would see it from a shell script. Shell features cannot be used. </dd>
 <p> OPTS, if given, is a hash reference with zero or more of the following key-value pairs:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>chdir</dt>
 <dd>The child process with chdir to the given directory before executing the command.</dd>
 <dt>in</dt>
@@ -90,7 +89,7 @@ description: "Lintian::Util – Lintian utility functions"
 <dd>Each key/value pair defined in the hashref associated with <code>update-env-vars</code> will be updated in the child processes&#8217;s environment. If a value is <tt>&quot;undef&quot;</tt>, then the corresponding environment variable will be removed (if set). Otherwise, the environment value will be set to that value.</dd></dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt>&quot;safe_qx(@cmd)&quot;</dt>
 <dd>Emulates the <tt>&quot;qx()&quot;</tt> operator by returning the captured output just like Capture::Tiny; </dd>
 <p> Examples: </p>
@@ -99,8 +98,7 @@ description: "Lintian::Util – Lintian utility functions"
 <dt>copy_dir (ARGS)</dt>
 <dd>Convenient way of calling <i>cp -a </i><i>ARGS</i><i></i>.</dd>
 <dt>human_bytes(SIZE)</dt>
-<dd>
-</dd><dt>gunzip_file (IN, OUT)</dt>
+<dt>gunzip_file (IN, OUT)</dt>
 <dd>Decompresses contents of the file IN and stores the contents in the file OUT. IN is <i>not</i> removed by this call. On error, this function will cause a trappable error.</dd>
 <dt>open_gz (FILE)</dt>
 <dd>Opens a handle that reads from the GZip compressed FILE. </dd>
@@ -143,9 +141,9 @@ description: "Lintian::Util – Lintian utility functions"
 <p> As the name suggests, this is a path &#8220;normalization&#8221; rather than a true path resolution (for that use Cwd::realpath). Particularly, it assumes none of the path segments are symlinks. </p>
 <p> normalize_pkg_path will return <tt>&quot;q{}&quot;</tt> (i.e. the empty string) if PATH is normalized to the root dir and <tt>&quot;undef&quot;</tt> if the path cannot be normalized without escaping the package root. </p>
 <p> Examples:<br/>
-&nbsp;<wbr>&nbsp;normalize_pkg_path(&#8216;usr/share/java/../../../usr/share/ant/file&#8217;)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;eq&nbsp;&#8216;usr/share/ant/file&#8217;<br/>
-&nbsp;<wbr>&nbsp;normalize_pkg_path(&#8216;usr/..&#8217;)&nbsp;eq q{}; </p>
+&nbsp;&nbsp;normalize_pkg_path(&#8216;usr/share/java/../../../usr/share/ant/file&#8217;)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;eq&nbsp;&#8216;usr/share/ant/file&#8217;<br/>
+&nbsp;&nbsp;normalize_pkg_path(&#8216;usr/..&#8217;)&nbsp;eq q{}; </p>
 <pre> The following will return C&lt;undef&gt;:
  normalize_pkg_path('usr/bin/../../../../etc/passwd')</pre>
 <dt>normalize_pkg_path(CURDIR, LINK_TARGET)</dt>
@@ -166,8 +164,7 @@ description: "Lintian::Util – Lintian utility functions"
 <dd>Returns true if and only if PATH is PARENTDIR or a path stored somewhere within PARENTDIR (or its subdirs). </dd>
 <p> This function will resolve the paths; any failure to resolve the path will cause a trappable error.</p>
 <dt>read_md5sums</dt>
-<dd>
-</dd><dt>unescape_md5sum_filename</dt>
-<dd></dd></dl>
+<dt>unescape_md5sum_filename</dt>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-lintian/">lintian</a></code>(1)</p>

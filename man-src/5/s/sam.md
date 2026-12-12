@@ -12,73 +12,73 @@ description: "sam – Sequence Alignment/Map file format"
 <p>Sequence Alignment/Map (SAM) format is TAB-delimited. Apart from the header lines, which are started with the `@&#8217; symbol, each alignment line consists of: </p>
 <table>
 <tr VALIGN=top>
-<td ALIGN=right>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>1&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>QNAME</code></td>
 <td>Query template/pair NAME
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>2&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>FLAG</code></td>
 <td>bitwise FLAG
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>3&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>3&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>RNAME</code></td>
 <td>Reference sequence NAME
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>POS</code></td>
 <td>1-based leftmost POSition/coordinate of clipped sequence
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>5&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>5&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>MAPQ</code></td>
 <td>MAPping Quality (Phred-scaled)
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>6&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>6&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>CIGAR</code></td>
 <td>extended CIGAR string
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>7&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>7&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>MRNM</code></td>
 <td>Mate Reference sequence NaMe (`=&#8217; if same as RNAME)
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>MPOS</code></td>
 <td>1-based Mate POSition
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>9&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>9&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>TLEN</code></td>
 <td>inferred Template LENgth (insert size)
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>10&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>10&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>SEQ</code></td>
 <td>query SEQuence on the same strand as the reference
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>11&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>11&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>QUAL</code></td>
 <td>query QUALity (ASCII-33 gives the Phred base quality)
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>12+&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>12+&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>OPT</code></td>
 <td>variable OPTional fields in the format TAG:VTYPE:VALUE
 </td>

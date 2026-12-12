@@ -189,7 +189,7 @@ description: "gbdfed – GTK-based BDF font editor"
  </dd></dl>
 <dl>
 <dt><i>Name Glyphs</i></dt>
-<dd>  </dd></dl>
+</dl>
 <dl>
 <dd> <p> <i>Unicode Names</i> This will rename all the glyphs using names taken from a file in the Unicode Character Database format. This file can be set in the configuration file or set using the <i>Setup</i> dialog. </p>
  </dd></dl>

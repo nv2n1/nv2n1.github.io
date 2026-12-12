@@ -17,13 +17,13 @@ description: "i.zc – Zero-crossing \"edge detection\" raster function for imag
  <code>i.zc input</code>=<i>string</i> <code>output</code>=<i>string</i> [<code>width</code>=<i>integer</i>] [<code>threshold</code>=<i>float</i>] [<code>orientations</code>=<i>integer</i>] [&#8211;<code>overwrite</code>] [&#8211;<code>verbose</code>] [&#8211;<code>quiet</code>]</p>
 <h3>Flags:</h3>
 <dl>
-<dt><code>&#8211;overwrite</code></dt>
+<dt><code>--overwrite</code></dt>
 <dd>
  Allow output files to overwrite existing files</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>
  Verbose module output</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd>
  Quiet module output</dd></dl>
 <h3>Parameters:</h3>

@@ -10,7 +10,7 @@ description: "samba – Server to provide AD and SMB/CIFS services to clients"
 <p>samba &#8211; Server to provide AD and SMB/CIFS services to clients</p>
 <h2>Synopsis</h2>
 <dl>
-<dd>samba [-D] [-i] [-M&nbsp;<wbr>&lt;model&gt;] [&#8211;maximum-runtime=&lt;seconds&gt;] [-b] [&#8211;help] [&#8211;usage] [-d&nbsp;<wbr>&lt;debug level&gt;] [&#8211;debug-stderr] [-s&nbsp;<wbr>&lt;configuration file&gt;] [&#8211;option=&lt;smb_conf_param&gt;=&lt;value&gt;] [-l&nbsp;<wbr>&lt;log directory&gt;] [&#8211;leak-report] [&#8211;leak-report-full] [-V]</dd></dl>
+<dd>samba [-D] [-i] [-M&nbsp;&lt;model&gt;] [&#8211;maximum-runtime=&lt;seconds&gt;] [-b] [&#8211;help] [&#8211;usage] [-d&nbsp;&lt;debug level&gt;] [&#8211;debug-stderr] [-s&nbsp;&lt;configuration file&gt;] [&#8211;option=&lt;smb_conf_param&gt;=&lt;value&gt;] [-l&nbsp;&lt;log directory&gt;] [&#8211;leak-report] [&#8211;leak-report-full] [-V]</dd></dl>
 <h2>Description</h2>
 <p>This program is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
 <p> samba is the server daemon that provides Active Directory, filesharing and printing services to clients. The server provides filespace and directory services to clients using the SMB (or CIFS) protocol and other related protocols such as DCE/RPC, LDAP and Kerberos. </p>

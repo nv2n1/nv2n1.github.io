@@ -17,7 +17,7 @@ description: "update-fonts-scale – generate fonts.scale files"
 <p> The format for <i>fonts.scale</i> files is given in the <code>mkfontdir</code>(1x) manual page. </p>
 <p> An example of how to use <code>update-fonts-scale</code> in package maintainer scripts is provided in the Debian Policy Manual.</p>
 <h2>Options</h2>
-<p><code>-h</code>, <code>&#8211;help</code> displays a brief usage message and exits.</p>
+<p><code>-h</code>, <code>--help</code> displays a brief usage message and exits.</p>
 <h2>Operands</h2>
 <p><code>update-fonts-scale</code> takes one or more X font directory names to operate on as operands. Only the final path component of the directory name should be specified; e.g.,</p>
 <dl>

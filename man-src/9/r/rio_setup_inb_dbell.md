@@ -13,8 +13,7 @@ description: "rio_setup_inb_dbell – bind inbound doorbell callback"
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>RIO master port to bind the doorbell callback</dd></dl>
+<dd>RIO master port to bind the doorbell callback</dd></dl>
 <p> <i>dev_id</i></p>
 <dl>
 <dd>Device specific pointer to pass on event</dd></dl>

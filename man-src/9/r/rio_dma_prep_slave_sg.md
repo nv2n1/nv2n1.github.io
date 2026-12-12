@@ -13,8 +13,7 @@ description: "rio_dma_prep_slave_sg – RapidIO specific wrapper for device_prep
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device control structure</dd></dl>
+<dd>RIO device control structure</dd></dl>
 <p> <i>dchan</i></p>
 <dl>
 <dd>DMA channel to configure</dd></dl>

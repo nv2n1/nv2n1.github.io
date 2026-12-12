@@ -4,6 +4,7 @@ name: "rpc_clnt_iterate_for_each_xprt"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_clnt_iterate_for_each_xprt/"
+description: "rpc_clnt_iterate_for_each_xprt - Apply a function to all transports"
 ---
 
 rpc_clnt_iterate_for_each_xprt - Apply a function to all transports
@@ -15,7 +16,7 @@ rpc_clnt_iterate_for_each_xprt - Apply a function to all transports
 <h2>Arguments</h2>
 
 <i>clnt</i>
-<dl><dd></dd><dd>pointer to client</dd></dl>
+<dl><dd>pointer to client</dd></dl>
  
 
  <i>fn</i>

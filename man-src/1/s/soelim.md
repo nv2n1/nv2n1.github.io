@@ -14,8 +14,7 @@ description: "soelim – interpret .so requests in groff input"
 <h2>DESCRIPTION</h2>
 <p> <code>soelim</code> reads <i>files</i> and replaces lines of the form</p>
 <dl>
-<dt>
-</dt><dd> <code>.so~</code><i>file</i></dd></dl>
+<dd> <code>.so~</code><i>file</i></dd></dl>
 <p> by the contents of <i>file</i>. It is useful if files included with <code>.so</code> need to be preprocessed. Normally, <code>soelim</code> should be invoked with the <code>-s</code> option of <code>groff</code>. </p>
 <p> To embed &#8216;\&#8217; in the file name, write &#8216;\&#8217; or &#8216;&#8217;. To embed a space, write &#8216;\&nbsp;&#8216;. Any other escape sequence in <i>file</i> makes <code>soelim</code> ignore the whole line. </p>
 <p> Note that there must be no whitespace between the leading dot and the two characters &#8216;s&#8217; and &#8216;o&#8217;. Otherwise, only <code>groff</code> interprets the <code>.so</code> request (and <code>soelim</code> ignores it).</p>
@@ -26,8 +25,7 @@ description: "soelim – interpret .so requests in groff input"
 <dd> Recognize <code>.so</code> even when followed by a character other than space or newline.</dd>
 <dt><code>-I</code><i>dir</i></dt>
 <dd> This option may be used to add a directory to the search path for files (both those on the command line and those named in <code>.so</code> requests). The search path is initialized with the current directory. This option may be specified more than once; the directories are then searched in the order specified (but before the current directory). If you want to make the current directory be read before other directories, add <code>-I.</code> at the appropriate place.</dd>
-<dt>
-</dt><dd> No directory search is performed for files with an absolute file name.</dd>
+<dd> No directory search is performed for files with an absolute file name.</dd>
 <dt><code>-r</code></dt>
 <dd> Do not add <code>.lf</code> requests (for general use, with non-groff files).</dd>
 <dt><code>-t</code></dt>

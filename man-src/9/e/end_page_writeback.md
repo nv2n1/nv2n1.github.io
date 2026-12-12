@@ -4,6 +4,7 @@ name: "end_page_writeback"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-end_page_writeback/"
+description: "end_page_writeback - end writeback against a page"
 ---
 
 end_page_writeback - end writeback against a page
@@ -15,7 +16,7 @@ end_page_writeback - end writeback against a page
 <h2>Arguments</h2>
 
 <i>page</i>
-<dl><dd></dd><dd>the page</dd></dl>
+<dl><dd>the page</dd></dl>
 
 <h2>Copyright</h2>
 

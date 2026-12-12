@@ -9,11 +9,11 @@ description: "fedfs-domainroot – set up FedFS domain root infrastructure"
 
 <p>fedfs-domainroot &#8211; set up FedFS domain root infrastructure</p>
 <h2>Synopsis</h2>
-<p><code>fedfs-domainroot</code> [<code>-h</code>, <code>&#8211;help</code>] [<code>&#8211;version</code>] </p>
-<p> <code>fedfs-domainroot</code> [<code>&#8211;silent</code>] [<code>&#8211;statedir</code>= <i>statedir</i>] <code>add</code> <i>domainname</i> </p>
-<p> <code>fedfs-domainroot</code> [<code>&#8211;silent</code>] [<code>&#8211;statedir</code>= <i>statedir</i>] <code>remove</code> <i>domainname</i> [<code>&#8211;force</code>] </p>
-<p> <code>fedfs-domainroot</code> [<code>&#8211;silent</code>] [<code>&#8211;statedir</code>= <i>statedir</i>] <code>status</code> </p>
-<p> <code>fedfs-domainroot</code> [<code>&#8211;silent</code>] [<code>&#8211;statedir</code>= <i>statedir</i>] <code>clean</code> [<code>&#8211;force</code>]</p>
+<p><code>fedfs-domainroot</code> [<code>-h</code>, <code>--help</code>] [<code>--version</code>] </p>
+<p> <code>fedfs-domainroot</code> [<code>--silent</code>] [<code>--statedir</code>= <i>statedir</i>] <code>add</code> <i>domainname</i> </p>
+<p> <code>fedfs-domainroot</code> [<code>--silent</code>] [<code>--statedir</code>= <i>statedir</i>] <code>remove</code> <i>domainname</i> [<code>--force</code>] </p>
+<p> <code>fedfs-domainroot</code> [<code>--silent</code>] [<code>--statedir</code>= <i>statedir</i>] <code>status</code> </p>
+<p> <code>fedfs-domainroot</code> [<code>--silent</code>] [<code>--statedir</code>= <i>statedir</i>] <code>clean</code> [<code>--force</code>]</p>
 <h2>Introduction</h2>
 <p>RFC 5716 introduces the Federated File System (FedFS, for short). FedFS is an extensible standardized mechanism by which system administrators construct a coherent namespace across multiple file servers using <i>file system referrals</i>. For further details, see <code><a href="/docs/linux/man/7-fedfs/">fedfs</a></code>(7). </p>
 <p> The top directory of a FedFS domain namespace is known as a <i>domain root</i> directory. FedFS-enabled clients discover the fileserver that exports a FedFS domain&#8217;s root directory using a DNS SRV query. Using a well-known export path, clients then mount the domain root directory on that fileserver in the normal fashion. </p>
@@ -32,24 +32,24 @@ description: "fedfs-domainroot – set up FedFS domain root infrastructure"
 <dl>
 <dt><code>clean</code></dt>
 <dd>Remove the <i>/.domainroot</i> directory and other infrastructure (as long as it is empty). The user is asked to confirm before action is taken.</dd>
-<dd>By default, this process stops when a step encounters an error. Adding the <code>&#8211;force</code> option forces the process to try each step even if an error occurs, and bypasses the confirmation request.</dd>
+<dd>By default, this process stops when a step encounters an error. Adding the <code>--force</code> option forces the process to try each step even if an error occurs, and bypasses the confirmation request.</dd>
 <dt><code>status</code></dt>
 <dd>Display the status of the domain root infrastructure on the local system. This includes whether NFSD is running, and what domain root directories are currently configured and exported. This subcommand takes no arguments.</dd>
 <dt><code>add</code></dt>
 <dd>Create a new FedFS domain root directory under <i>/.domainroot</i> and export it. This subcommand takes a FedFS domain name as an argument.</dd>
 <dt><code>remove</code></dt>
 <dd>Remove an existing FedFS domain root directory from <i>/.domainroot</i>. This subcommand takes a FedFS domain name as an argument. The user is asked to confirm before action is taken.</dd>
-<dd>By default, this process stops when a step encounters an error. Adding the <code>&#8211;force</code> option forces the process to try each step even if an error occurs, and bypasses the confirmation request.</dd></dl>
+<dd>By default, this process stops when a step encounters an error. Adding the <code>--force</code> option forces the process to try each step even if an error occurs, and bypasses the confirmation request.</dd></dl>
 <h3>Command line options</h3>
 <p>The following options are specified before the subcommand on the command line.</p>
 <dl>
-<dt><code>-h, &#8211;help</dt>
+<dt><code>-h, --help</dt>
 <dd>Display usage and copyright information, then exit.</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd>Display fedfs-utils version information, then exit.</dd>
-<dt>&#8211;silent</dt>
+<dt>--silent</dt>
 <dd>Process quietly.</dd>
-<dt>&#8211;statedir=</code><i>state-directory</i></dt>
+<dt>--statedir=</code><i>state-directory</i></dt>
 <dd>Find FedFS domain root directories on the local system in the <i>domainroots</i> subdirectory of the specified directory. By default, the state directory is <i>/var/lib/fedfs</i>.</dd></dl>
 <h2>Exit Codes</h2>
 <p>The <code><a href="/docs/linux/man/8-fedfs-domainroot/">fedfs-domainroot</a></code>(8) command returns one of two values upon exit.</p>
@@ -71,8 +71,8 @@ description: "fedfs-domainroot – set up FedFS domain root infrastructure"
 <dl>
 <dd># fedfs-domainroot &#8211;silent status<br/>
  FedFS domain roots: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>example.net is exported with options<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*(ro,subtree_check,mp,insecure,sec=sys:none)<br/>
+<p>&nbsp;&nbsp;example.net is exported with options<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*(ro,subtree_check,mp,insecure,sec=sys:none)<br/>
  # </p>
 </dl>
 <p> When you want to remove this domain root (say, because you have moved it to another fileserver), remove it&#8217;s contents, then use:</p>
@@ -84,7 +84,7 @@ description: "fedfs-domainroot – set up FedFS domain root infrastructure"
 <p>To enable discovery of new domain roots by FedFS-enabled file-access clients, a DNS SRV record must be added to an appropriate authoritative DNS server. </p>
 <p> If you created your domain root on the fileserver named <i>foo.example.net</i>, a record for the above domain root should be added to the DNS server authoritative for the <i>example.net</i> domain. Such a record might look like</p>
 <dl>
-<dd>&nbsp;<wbr>_nfs-domainroot._tcp<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>IN SRV<tt>&nbsp;<wbr>&nbsp;<wbr></tt>0 0 2049<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>foo.example.net.</dd>
+<dd>&nbsp;_nfs-domainroot._tcp<tt>&nbsp;&nbsp;&nbsp;</tt>IN SRV<tt>&nbsp;&nbsp;</tt>0 0 2049<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>foo.example.net.</dd>
 </dl>
 <p> Adding DNS SRV records is outside the scope of the <code><a href="/docs/linux/man/8-fedfs-domainroot/">fedfs-domainroot</a></code>(8) command. Consult with your network administrator for details on how to add appropriate DNS SRV records for your FedFS domain root.</p>
 <h2>Security</h2>

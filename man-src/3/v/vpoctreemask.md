@@ -14,8 +14,7 @@ description: "vpOctreeMask – compute a mask representing one level of a min-ma
 <p> vpResult</p>
 <dl>
 <dt> <code>vpOctreeMask(</code><i>vpc, array, array_size, max_level</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext <i>*vpc;</i></dd>
+<dd>vpContext <i>*vpc;</i></dd>
 <dd>unsigned char *<i>array;</i></dd>
 <dd>int <i>array_size;</i></dd>
 <dd>int <i>max_level;</i></dd></dl>

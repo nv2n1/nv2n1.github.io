@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-funmerge/"
 description: "funmerge – merge one or more Funtools table files"
 ---
 
-<p> <code>funmerge &#8211; merge one or more Funtools table files</code></p>
+<p> <code>funmerge -- merge one or more Funtools table files</code></p>
 <h2>SYNOPSIS</h2>
 <p> funmerge [-w|-x] -f [colname] &lt;iname1&gt; &lt;iname2&gt; &#8230; &lt;oname&gt;</p>
 <h2>OPTIONS</h2>

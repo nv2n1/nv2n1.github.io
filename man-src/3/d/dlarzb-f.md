@@ -21,7 +21,7 @@ description: "dlarzb.f –"
 <pre> DLARZB applies a real block reflector H or its transpose H**T to
  a real distributed M-by-N C from the left or the right.
  Currently, only STOREV = 'R' and DIRECT = 'B' are supported.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>SIDE</i> </dd>
@@ -87,7 +87,7 @@ description: "dlarzb.f –"
  The leading dimension of the array WORK.
  If SIDE = 'L', LDWORK &gt;= max(1,N);
  if SIDE = 'R', LDWORK &gt;= max(1,M).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -102,7 +102,7 @@ description: "dlarzb.f –"
 <dd>A. Petitet, Computer Science Dept., Univ. of Tenn., Knoxville, USA</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl COMPACT>
-<dd>&nbsp;<wbr></dd></dl>
+<dd>&nbsp;</dd></dl>
 <p> Definition at line 183 of file dlarzb.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

@@ -16,6 +16,6 @@ description: "avstopam – convert an AVS X image to a Netpbm image"
 <p> <code>avstopam</code> reads a Stardent &lt;acronym xml:lang=&quot;en&quot; title=&quot;Application Visualization System&quot;&gt;AVS&lt;/acronym&gt; X image as input and produces a Netpbm image as output. </p>
 <p> <i>avsfile</i> is the input file, which defaults to Standard Input. Output is always on Standard Output. </p>
 <h2>AUTHOR</h2>
-<p> Copyright&nbsp;<wbr>&#169; 2010 Scott Pakin, <i>scott+pbm [at] pakin.org.</i> </p>
+<p> Copyright&nbsp;&#169; 2010 Scott Pakin, <i>scott+pbm [at] pakin.org.</i> </p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-pamtoavs/">pamtoavs</a></code>(1) , <code>pam</code>(1) </p>

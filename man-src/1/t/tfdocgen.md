@@ -16,9 +16,9 @@ description: "tfdocgen – Tilp Framework Doc Generator"
 <h2>OPTIONS</h2>
 <p> <code>tfdocgen</code> accepts the following options:</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show version of program.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Romain LIEVIN &lt;roms [at] tilp.info&gt;. </p>

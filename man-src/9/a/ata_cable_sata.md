@@ -13,8 +13,7 @@ description: "ata_cable_sata – return SATA cable type"
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>port</dd></dl>
+<dd>port</dd></dl>
 <h2>Description</h2>
 <p>Helper method for drivers which have SATA cables</p>
 <h2>Author</h2>

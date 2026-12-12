@@ -16,9 +16,9 @@ description: "std::experimental::filesystem::path::c_str,std::experimental::file
 operator string_type() const;
 (3)(filesystem TS)</code></pre>
 <p>Accesses the native path name as a character string.<br/>
-1)&nbsp;<wbr>Equivalent to native().c_str().<br/>
-2)&nbsp;<wbr>Returns the native string representation of the pathname by reference.<br/>
-3)&nbsp;<wbr>Returns the native string representation of the pathname by value. </p>
+1)&nbsp;Equivalent to native().c_str().<br/>
+2)&nbsp;Returns the native string representation of the pathname by reference.<br/>
+3)&nbsp;Returns the native string representation of the pathname by value. </p>
 <h2>Parameters</h2>
 <p><i>(none)</i></p>
 <h2>Return value</h2>
@@ -30,7 +30,7 @@ OS APIs. </p>
 noexcept specification:<br/>
 noexcept</p>
 <h2>Notes</h2>
-<p>The conversion function&nbsp;<wbr><code>(3)</code>&nbsp;<wbr>is provided so that standard file-opening APIs that<br/>
+<p>The conversion function&nbsp;<code>(3)</code>&nbsp;is provided so that standard file-opening APIs that<br/>
 accept std::basic_string file names, such as the std::ifstream constructor, can use<br/>
 pathnames with no changes to code: fs::path p = &quot;/tmp/text.txt&quot;;</p>
 <p>std::ifstream f(p);</p>
@@ -69,17 +69,17 @@ File name in narrow multibyte encoding: &quot;
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>File contents<br/>
-&nbsp;<wbr>File name in narrow multibyte encoding:&nbsp;<wbr>要らない.txt<br/>
-&nbsp;<wbr>File name in wide encoding:&nbsp;<wbr>要らない.txt</p>
+<p>&nbsp;File contents<br/>
+&nbsp;File name in narrow multibyte encoding:&nbsp;要らない.txt<br/>
+&nbsp;File name in wide encoding:&nbsp;要らない.txt</p>
 <h2>See also</h2>
 <p>string<br/>
-wstring&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>returns the path in native pathname format converted to a string<br/>
-u8string&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>(public member function)</i><br/>
+wstring&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the path in native pathname format converted to a string<br/>
+u8string&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i><br/>
 u16string<br/>
 u32string<br/>
 generic_string<br/>
-generic_wstring&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>returns the path in generic pathname format converted to a string<br/>
-generic_u8string&nbsp;<wbr>&nbsp;<wbr><i>(public member function)</i><br/>
+generic_wstring&nbsp;&nbsp;&nbsp;returns the path in generic pathname format converted to a string<br/>
+generic_u8string&nbsp;&nbsp;<i>(public member function)</i><br/>
 generic_u16string<br/>
 generic_u32string </p>

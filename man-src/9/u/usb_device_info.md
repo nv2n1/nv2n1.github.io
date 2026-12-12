@@ -14,8 +14,7 @@ description: "USB_DEVICE_INFO – macro used to describe a class of usb devices"
 <h2>Arguments</h2>
 <p><i>cl</i></p>
 <dl>
-<dd>
-</dd><dd>bDeviceClass value</dd></dl>
+<dd>bDeviceClass value</dd></dl>
 <p> <i>sc</i></p>
 <dl>
 <dd>bDeviceSubClass value</dd></dl>

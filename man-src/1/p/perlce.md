@@ -139,11 +139,11 @@ description: "perlce – Perl for WinCE"
  </dd>
 <dt>&bull;</dt>
 <dd> <p> run <br/>
-&nbsp;<wbr>&nbsp;compile.bat </p>
+&nbsp;&nbsp;compile.bat </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> run <br/>
-&nbsp;<wbr>&nbsp;compile.bat dist </p>
+&nbsp;&nbsp;compile.bat dist </p>
  </dd></dl>
 <p> <i>Makefile.ce</i> has <code>&quot;CROSS_NAME&quot;</code> macro, and it is used further to refer to your cross-compilation scheme. You could assign a name to it, but this is not necessary, because by default it is assigned after your machine configuration name, such as ``wince-sh3-hpc-wce211&#8217;&#8216;, and this is enough to distinguish different builds at the same time. This option could be handy for several different builds on same platform to perform, say, threaded build. In a following example we assume that all required environment variables are set properly for C cross-compiler (a special *.bat file could fit perfectly to this purpose) and your <i>compile.bat</i> has proper ``MACHINE&#8217;&#8216; parameter set, to, say, <code>&quot;wince-mips-pocket-wce300&quot;</code>. </p>
 <pre><code>  compile.bat

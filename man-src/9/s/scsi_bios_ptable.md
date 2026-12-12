@@ -13,8 +13,7 @@ description: "scsi_bios_ptable – Read PC partition table out of first sector o
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>from this device</dd></dl>
+<dd>from this device</dd></dl>
 <h2>Description</h2>
 <p>Reads the first sector from the device and returns <code>0x42</code> bytes starting at offset <code>0x1be</code>.</p>
 <h2>Return</h2>

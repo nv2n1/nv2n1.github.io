@@ -10,8 +10,8 @@ description: "tset, reset – terminal initialization"
 
 <p> <code>tset</code>, <code>reset</code> &#8211; terminal initialization </p>
 <h2>SYNOPSIS</h2>
-<p> <code>tset</code> [<code>-IQVcqrsw</code>] [<code>&#8211;</code>] [<code>-e</code> <i>ch</i>] [<code>-i</code> <i>ch</i>] [<code>-k</code> <i>ch</i>] [<code>-m</code> <i>mapping</i>] [<i>terminal</i>]<br/>
- <code>reset</code> [<code>-IQVcqrsw</code>] [<code>&#8211;</code>] [<code>-e</code> <i>ch</i>] [<code>-i</code> <i>ch</i>] [<code>-k</code> <i>ch</i>] [<code>-m</code> <i>mapping</i>] [<i>terminal</i>]</p>
+<p> <code>tset</code> [<code>-IQVcqrsw</code>] [<code>--</code>] [<code>-e</code> <i>ch</i>] [<code>-i</code> <i>ch</i>] [<code>-k</code> <i>ch</i>] [<code>-m</code> <i>mapping</i>] [<i>terminal</i>]<br/>
+ <code>reset</code> [<code>-IQVcqrsw</code>] [<code>--</code>] [<code>-e</code> <i>ch</i>] [<code>-i</code> <i>ch</i>] [<code>-k</code> <i>ch</i>] [<code>-m</code> <i>mapping</i>] [<i>terminal</i>]</p>
 <h2>DESCRIPTION</h2>
 <h3>tset &#8211; initialization</h3>
 <p> This program initializes terminals. </p>
@@ -30,8 +30,7 @@ description: "tset, reset – terminal initialization"
 <p> Once the terminal description is retrieved,<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 if the &#8220;<code>-w</code>&#8221; option is enabled, <code>tset</code> may update the terminal&#8217;s window size.</p>
 <dl>
-<dt>
-</dt><dd> If the window size cannot be obtained from the operating system, but the terminal description (or environment, e.g., <code>LINES</code> and <code>COLUMNS</code> variables specify this), use this to set the operating system&#8217;s notion of the window size.<br/>
+<dd> If the window size cannot be obtained from the operating system, but the terminal description (or environment, e.g., <code>LINES</code> and <code>COLUMNS</code> variables specify this), use this to set the operating system&#8217;s notion of the window size.<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 if the &#8220;<code>-c</code>&#8221; option is enabled, the backspace, interrupt and line kill characters (among many other things) are set<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 unless the &#8220;<code>-I</code>&#8221; option is enabled, the terminal and tab <i>initialization</i> strings are sent to the standard error output, and <code>tset</code> waits one second (in case a hardware reset was issued).<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 Finally, if the erase, interrupt and line kill characters have changed, or are not set to their default values, their values are displayed to the standard error output.</dd></dl>
@@ -44,7 +43,7 @@ description: "tset, reset – terminal initialization"
 <p> before doing the terminal initialization described above. Also, rather than using the terminal <i>initialization</i> strings, it uses the terminal <i>reset</i> strings. </p>
 <p> The <code>reset</code> command is useful after a program dies leaving a terminal in an abnormal state:<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 you may have to type </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>&lt;LF&gt;</i><code>reset</code><i>&lt;LF&gt;</i> </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<i>&lt;LF&gt;</i><code>reset</code><i>&lt;LF&gt;</i> </p>
 <p> (the line-feed character is normally control-J) to get the terminal to work, as carriage-return may no longer work in the abnormal state.<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 Also, the terminal will often not echo the command.</p>
 <h2>OPTIONS</h2>
@@ -79,7 +78,7 @@ description: "tset, reset – terminal initialization"
 <h2>SETTING THE ENVIRONMENT</h2>
 <p> It is often desirable to enter the terminal type and information about the terminal&#8217;s capabilities into the shell&#8217;s environment. This is done using the <code>-s</code> option. </p>
 <p> When the <code>-s</code> option is specified, the commands to enter the information into the shell&#8217;s environment are written to the standard output. If the <code>SHELL</code> environmental variable ends in &#8220;csh&#8221;, the commands are for <code>csh</code>, otherwise, they are for <code>sh</code>. Note, the <code>csh</code> commands set and unset the shell variable <code>noglob</code>, leaving it unset. The following line in the <code>.login</code> or <code>.profile</code> files will initialize the environment correctly: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;eval&nbsp;`tset -s options &#8230;&nbsp;`</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;eval&nbsp;`tset -s options &#8230;&nbsp;`</p>
 <h2>TERMINAL TYPE MAPPING</h2>
 <p> When the terminal is not hardwired into the system (or the current system information is incorrect) the terminal type derived from the <i>/etc/ttys</i> file or the <code>TERM</code> environmental variable is often something generic like <code>network</code>, <code>dialup</code>, or <code>unknown</code>. When <code>tset</code> is used in a startup script it is often desirable to provide information about the type of terminal used on such ports. </p>
 <p> The <code>-m</code> options maps from some set of conditions to a terminal type, that is, to tell <code>tset</code> &#8220;If I&#8217;m on this port at a particular speed, guess that I&#8217;m on that kind of terminal&#8221;. </p>

@@ -4,6 +4,7 @@ name: "phy_get_eee_err"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_get_eee_err/"
+description: "phy_get_eee_err - report the EEE wake error count"
 ---
 
 phy_get_eee_err - report the EEE wake error count
@@ -15,7 +16,7 @@ phy_get_eee_err - report the EEE wake error count
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>target phy_device struct</dd></dl>
+<dl><dd>target phy_device struct</dd></dl>
 
 <h2>Description</h2>
 

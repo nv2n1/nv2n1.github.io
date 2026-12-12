@@ -10,7 +10,7 @@ description: "amfetchdump – extract backup images from multiple Amanda tapes."
 <p>amfetchdump &#8211; extract backup images from multiple Amanda tapes.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amfetchdump</code> [-c | -C | -l] [-p | -n] [-a] [-O&nbsp;<wbr><i>directory</i>] [-d&nbsp;<wbr><i>device</i>] [-h | &#8211;header-file&nbsp;<wbr><i>filename</i> | &#8211;header-fd&nbsp;<wbr><i>fd</i>] [&#8211;decompress | &#8211;no-decompress | &#8211;server-decompress | &#8211;client-decompress] [&#8211;extract &#8211;directory<i>&nbsp;<wbr>directory</i>&nbsp;<wbr>[&#8211;data-path<i>&nbsp;<wbr>amanda|directtcp</i>]&nbsp;<wbr>[&#8211;application-property&nbsp;<wbr><i>NAME=VALUE</i>]*] [&#8211;decrypt | &#8211;no-decrypt | &#8211;server-decrypt | &#8211;client-decrypt] [&#8211;exact_match] [<code>-o</code>&nbsp;<wbr><i>configoption</i>&#8230;] <i>config</i> <i>hostname</i> [<i>disk</i>&nbsp;<wbr>[&nbsp;<wbr><i>date</i>&nbsp;<wbr>[&nbsp;<wbr><i>level</i>&nbsp;<wbr>[&nbsp;<wbr><i>hostname</i>&nbsp;<wbr>[&#8230;]&nbsp;<wbr>]&nbsp;<wbr>]&nbsp;<wbr>]]</dt></dl>
+<dt> <code>amfetchdump</code> [-c | -C | -l] [-p | -n] [-a] [-O&nbsp;<i>directory</i>] [-d&nbsp;<i>device</i>] [-h | &#8211;header-file&nbsp;<i>filename</i> | &#8211;header-fd&nbsp;<i>fd</i>] [&#8211;decompress | &#8211;no-decompress | &#8211;server-decompress | &#8211;client-decompress] [&#8211;extract &#8211;directory<i>&nbsp;directory</i>&nbsp;[&#8211;data-path<i>&nbsp;amanda|directtcp</i>]&nbsp;[&#8211;application-property&nbsp;<i>NAME=VALUE</i>]*] [&#8211;decrypt | &#8211;no-decrypt | &#8211;server-decrypt | &#8211;client-decrypt] [&#8211;exact_match] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i> <i>hostname</i> [<i>disk</i>&nbsp;[&nbsp;<i>date</i>&nbsp;[&nbsp;<i>level</i>&nbsp;[&nbsp;<i>hostname</i>&nbsp;[&#8230;]&nbsp;]&nbsp;]&nbsp;]]</dt></dl>
 <h2>Description</h2>
 <p><code>Amfetchdump</code></p>
 <dd>pulls one or more matching dumps from tape or from the holding disk, handling the reassembly of multi-tape split dump files as well as any tape autochanger operations. The dump are by default decompressed and decrypted. </dd>
@@ -26,10 +26,10 @@ description: "amfetchdump – extract backup images from multiple Amanda tapes."
 <p> <code>-h</code></p>
 <dl>
 <dd>Output the amanda header as a 32K block to same output as the image.</dd></dl>
-<p> <code>&#8211;header-fd</code> <i>fd</i></p>
+<p> <code>--header-fd</code> <i>fd</i></p>
 <dl>
 <dd>Output the amanda header to the numbered file descriptor.</dd></dl>
-<p> <code>&#8211;header-file</code> <i>filename</i></p>
+<p> <code>--header-file</code> <i>filename</i></p>
 <dl>
 <dd>Output the amanda header to the filename.</dd></dl>
 <p> <code>-d</code> <i>device_or_changer</i></p>
@@ -44,49 +44,49 @@ description: "amfetchdump – extract backup images from multiple Amanda tapes."
 <p> <code>-C</code></p>
 <dl>
 <dd>Compress output, smallest file size method available.</dd></dl>
-<p> <code>&#8211;decompress</code></p>
+<p> <code>--decompress</code></p>
 <dl>
 <dd>Always do the decompression, this is the default.</dd></dl>
-<p> <code>&#8211;no-decompress</code></p>
+<p> <code>--no-decompress</code></p>
 <dl>
 <dd>Never do the decompression.</dd></dl>
-<p> <code>&#8211;server-decompress</code></p>
+<p> <code>--server-decompress</code></p>
 <dl>
 <dd>Do the decompression only if the compression was done on the server.</dd></dl>
-<p> <code>&#8211;client-decompress</code></p>
+<p> <code>--client-decompress</code></p>
 <dl>
 <dd>Do the decompression only if the compression was done on the client.</dd></dl>
-<p> <code>&#8211;decrypt</code></p>
+<p> <code>--decrypt</code></p>
 <dl>
 <dd>Always do the decryption, this is the default.</dd></dl>
-<p> <code>&#8211;no-decrypt</code></p>
+<p> <code>--no-decrypt</code></p>
 <dl>
 <dd>Never do the decryption.</dd></dl>
-<p> <code>&#8211;server-decrypt</code></p>
+<p> <code>--server-decrypt</code></p>
 <dl>
 <dd>Do the decryption only if the encryption was done on the server.</dd></dl>
-<p> <code>&#8211;client-decrypt</code></p>
+<p> <code>--client-decrypt</code></p>
 <dl>
 <dd>Do the decryption only if the encryption was done on the client.</dd></dl>
-<p> <code>&#8211;exact-match</code></p>
+<p> <code>--exact-match</code></p>
 <dl>
 <dd>The host and disk are parsed as exact values</dd></dl>
-<p> <code>&#8211;extract</code></p>
+<p> <code>--extract</code></p>
 <dl>
 <dd>Extract the backup on the server in the <i>directory</i> directory.</dd></dl>
-<p> <code>&#8211;directory</code> <i>directory</i></p>
+<p> <code>--directory</code> <i>directory</i></p>
 <dl>
-<dd>Where to extract the backup with the <code>&#8211;extract</code> option. </dd>
+<dd>Where to extract the backup with the <code>--extract</code> option. </dd>
 <p> Warning: All files in that directory can be removed.</dl>
-<p> <code>&#8211;data-path</code> amanda|directtcp</p>
+<p> <code>--data-path</code> amanda|directtcp</p>
 <dl>
-<dd>The data path to use with <code>&#8211;extract</code>, the default is to use the fatest data path.</dd></dl>
-<p> <code>&#8211;application-property</code> <i>NAME=VALUE</i></p>
+<dd>The data path to use with <code>--extract</code>, the default is to use the fatest data path.</dd></dl>
+<p> <code>--application-property</code> <i>NAME=VALUE</i></p>
 <dl>
-<dd>Application property to send to the application with <code>&#8211;extract.</code></dd></dl>
+<dd>Application property to send to the application with <code>--extract.</code></dd></dl>
 <p> <code>-l</code></p>
 <dl>
-<dd>Leave dumps in the compressed/uncompressed and encrypted/unencrypted state in which they were found on tape. It is a synonym for <code>&#8211;no-decompression</code> <code>&#8211;no-decryption</code></dd></dl>
+<dd>Leave dumps in the compressed/uncompressed and encrypted/unencrypted state in which they were found on tape. It is a synonym for <code>--no-decompression</code> <code>--no-decryption</code></dd></dl>
 <p> <code>-a</code></p>
 <dl>
 <dd>Assume that all tapes are already available, via tape changer or otherwise, instead of prompting the operator to ensure that all tapes are loaded.</dd></dl>

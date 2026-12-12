@@ -812,8 +812,7 @@ description: "XmSelectionBox — The SelectionBox widget class"
 <dt><code>XmNchildPlacement</code></dt>
 <dd>Specifies the placement of the work area child. The possible values are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmPLACE_ABOVE_SELECTION</code></dt>
 <dd>Places the work area child above the Text area</dd>
 <dt><code>XmPLACE_BELOW_SELECTION</code></dt>
@@ -824,8 +823,7 @@ description: "XmSelectionBox — The SelectionBox widget class"
 <dt><code>XmNdialogType</code></dt>
 <dd>Determines the set of SelectionBox children widgets that are created and managed at initialization. The possible values are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmDIALOG_PROMPT</code></dt>
 <dd>All standard children except the list and list label are created, and all except the <code>Apply</code> button are managed</dd>
 <dt><code>XmDIALOG_COMMAND</code></dt>

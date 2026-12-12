@@ -4,6 +4,7 @@ name: "security_module_enable"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-security_module_enable/"
+description: "security_module_enable - Load given security module on boot ?"
 ---
 
 security_module_enable - Load given security module on boot ?
@@ -15,7 +16,7 @@ security_module_enable - Load given security module on boot ?
 <h2>Arguments</h2>
 
 <i>module</i>
-<dl><dd></dd><dd>the name of the module</dd></dl>
+<dl><dd>the name of the module</dd></dl>
 
 <h2>Description</h2>
 

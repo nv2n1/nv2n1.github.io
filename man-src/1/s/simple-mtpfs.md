@@ -13,11 +13,11 @@ description: "SIMPLE-MTPFS – filesystem driver for MTP based devices"
 <h3>mounting</h3>
 <dl>
 <dt><code>simple-mtpfs &lt;device&gt;</code> <code>mountpoint</code> [<i>options</i>]</dt>
-<dd></dd></dl>
+</dl>
 <h3>unmounting</h3>
 <dl>
 <dt><code>fusermount -u mountpoint</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> SIMPLE-MTPFS (Simple Media Transfer Protocol FileSystem) is a file system for Linux (and other operating systems with a FUSE implementation, such as Mac OS X or FreeBSD) capable of operating on files on MTP devices attached via USB to local machine. On the local computer where the SIMPLE-MTPFS is mounted, the implementation makes use of the FUSE (Filesystem in Userspace) kernel module. The practical effect of this is that the end user can seamlessly interact with MTP device files.</p>
 <h2>OPTIONS</h2>
@@ -25,16 +25,16 @@ description: "SIMPLE-MTPFS – filesystem driver for MTP based devices"
 <dl>
 <dt><code>-o</code> opt,[opt&#8230;]</dt>
 <dd> mount options</dd>
-<dt><code>-h</code> <code>&#8211;help</code></dt>
+<dt><code>-h</code> <code>--help</code></dt>
 <dd> print help</dd>
-<dt><code>-V</code> <code>&#8211;version</code></dt>
+<dt><code>-V</code> <code>--version</code></dt>
 <dd> print version</dd></dl>
 <h3>SIMPLE-MTPFS options:</h3>
 <dl>
-<dt><code>-l</code> <code>&#8211;list-devices</code></dt>
+<dt><code>-l</code> <code>--list-devices</code></dt>
 <dd> list available MTP devices</dd>
 <dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>&#8211;device</code></dt>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>--device</code></dt>
 <dd> select device no. to mount</dd>
 <dt><code>-o</code> enable-move</dt>
 <dd> enable move operation, which can be very slow (depends on the moved content)</dd></dl>

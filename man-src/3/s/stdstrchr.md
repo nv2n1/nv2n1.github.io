@@ -4,6 +4,7 @@ name: "stdstrchr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstrchr/"
+description: "std::strchr - std::strchr"
 ---
 
 std::strchr - std::strchr
@@ -45,18 +46,18 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Found 'T' starting at 'Try not. Do, or do not. There is no try.' 
-&nbsp;<wbr>&nbsp;Found 'T' starting at 'There is no try.'
+&nbsp;&nbsp;Found 'T' starting at 'Try not. Do, or do not. There is no try.' 
+&nbsp;&nbsp;Found 'T' starting at 'There is no try.'
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;searches an array for the first occurrence of a character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;searches an array for the first occurrence of a character 
 memchr <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;find characters in the string 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;find characters in the string 
 find <i>(public member function of std::basic_string&lt;CharT,Traits,Allocator&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;finds the first occurrence of a wide character in a wide string 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finds the first occurrence of a wide character in a wide string 
 wcschr <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;finds the last occurrence of a character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finds the last occurrence of a character 
 strrchr <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;finds the first location of any character from a set of separators 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finds the first location of any character from a set of separators 
 strpbrk <i>(function)</i> 

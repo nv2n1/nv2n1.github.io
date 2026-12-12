@@ -4,6 +4,7 @@ name: "stdmoney_base"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmoney_base/"
+description: "std::money_base - std::money_base"
 ---
 
 std::money_base - std::money_base
@@ -37,9 +38,9 @@ The default format, returned by the standard specializations of std::moneypunct 
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;defines monetary formatting parameters used by std::money_get and std::money_put 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;defines monetary formatting parameters used by std::money_get and std::money_put 
 moneypunct <i>(class template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;parses and constructs a monetary value from an input character sequence 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;parses and constructs a monetary value from an input character sequence 
 money_get <i>(class template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;formats a monetary value for output as a character sequence 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;formats a monetary value for output as a character sequence 
 money_put <i>(class template)</i> 

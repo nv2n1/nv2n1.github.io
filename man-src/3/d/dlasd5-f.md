@@ -26,7 +26,7 @@ description: "dlasd5.f –"
  0 &lt;= D(i) &lt; D(j) for i &lt; j .
  We also assume RHO &gt; 0 and that the Euclidean norm of the vector
  Z is one.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>I</i> </dd>
@@ -52,7 +52,7 @@ description: "dlasd5.f –"
 <p><i>WORK</i> </p>
 <pre> WORK is DOUBLE PRECISION array, dimension ( 2 )
  WORK contains (D(j) + sigma_I) in its j-th component.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

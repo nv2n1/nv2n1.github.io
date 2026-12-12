@@ -43,12 +43,12 @@ If a domain error occurs, an implementation-defined value is returned </p>
 <p>Errors are reported as specified in math_errhandling.<br/>
 If the result of std::lround or std::llround is outside the range representable by the return type, a domain error or a range error may occur.<br/>
 If the implementation supports IEEE floating-point arithmetic (IEC 60559), </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;For the std::round function: </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For the std::round function: </p>
 <p>* The current rounding_mode has no effect.<br/>
 * If arg is ±∞, it is returned, unmodified<br/>
 * If arg is ±0, it is returned, unmodified<br/>
 * If arg is NaN, NaN is returned </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;For std::lround and std::llround functions: </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For std::lround and std::llround functions: </p>
 <p>* FE_INEXACT is never raised<br/>
 * The current rounding_mode has no effect.<br/>
 * If arg is ±∞, FE_INVALID is raised and an implementation-defined value is returned<br/>
@@ -82,7 +82,7 @@ double round(double x)
 <p>#include &lt;cmath&gt;</p>
 <p>#include &lt;cfenv&gt;</p>
 <p>#include &lt;climits&gt;<br/>
-&nbsp;<wbr>&nbsp;#pragma STDC FENV_ACCESS ON </p>
+&nbsp;&nbsp;#pragma STDC FENV_ACCESS ON </p>
 <pre><code>int main()
 {
     // round
@@ -122,33 +122,33 @@ double round(double x)
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;round(+2.3) = 2 round(+2.5) = 3 round(+2.7) = 3<br/>
-&nbsp;<wbr>&nbsp;round(-2.3) = -2 round(-2.5) = -3 round(-2.7) = -3<br/>
-&nbsp;<wbr>&nbsp;round(-0.0) = -0<br/>
-&nbsp;<wbr>&nbsp;round(-Inf) = -inf<br/>
-&nbsp;<wbr>&nbsp;lround(+2.3) = 2 lround(+2.5) = 3 lround(+2.7) = 3<br/>
-&nbsp;<wbr>&nbsp;lround(-2.3) = -2 lround(-2.5) = -3 lround(-2.7) = -3<br/>
-&nbsp;<wbr>&nbsp;lround(-0.0) = 0<br/>
-&nbsp;<wbr>&nbsp;lround(-Inf) = -9223372036854775808<br/>
-&nbsp;<wbr>&nbsp;std::lround(LONG_MAX+1.5) = -9223372036854775808<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FE_INVALID was raised</p>
+<p>&nbsp;&nbsp;round(+2.3) = 2 round(+2.5) = 3 round(+2.7) = 3<br/>
+&nbsp;&nbsp;round(-2.3) = -2 round(-2.5) = -3 round(-2.7) = -3<br/>
+&nbsp;&nbsp;round(-0.0) = -0<br/>
+&nbsp;&nbsp;round(-Inf) = -inf<br/>
+&nbsp;&nbsp;lround(+2.3) = 2 lround(+2.5) = 3 lround(+2.7) = 3<br/>
+&nbsp;&nbsp;lround(-2.3) = -2 lround(-2.5) = -3 lround(-2.7) = -3<br/>
+&nbsp;&nbsp;lround(-0.0) = 0<br/>
+&nbsp;&nbsp;lround(-Inf) = -9223372036854775808<br/>
+&nbsp;&nbsp;std::lround(LONG_MAX+1.5) = -9223372036854775808<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FE_INVALID was raised</p>
 <h2>See also</h2>
 <p>floor<br/>
 floorf<br/>
 floorl nearest integer not greater than the given value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 ceil<br/>
 ceilf<br/>
 ceill nearest integer not less than the given value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 trunc<br/>
 truncf<br/>
 truncl nearest integer not greater in magnitude than the given value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

@@ -10,14 +10,13 @@ description: "gtranslator — a comfortable gettext po file editor with many bel
 
 <p> gtranslator &#8212; a comfortable gettext po file editor with many bells and whistles. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>gtranslator [ &#8211;help ] [ &#8211;version ] [ -a filename ] [ -e po-file ] [ -g geometry-string ] [ -l po-file-to-learn ] [ -b ] [ -s ]</code> </p>
+<p> <code>gtranslator [ --help ] [ --version ] [ -a filename ] [ -e po-file ] [ -g geometry-string ] [ -l po-file-to-learn ] [ -b ] [ -s ]</code> </p>
 <h2>DESCRIPTION</h2>
 <p> gtranslator is a comfortable gettext po file editor with many features like special char featured editing, plural forms view, div. charset support, comfortable prefs, list view of messages, regular expression based search function, compile/update possiblities and much much more. </p>
 <dl>
 <dt>Of course all standard features of a good application like DnD, session support, supplement files for mime types and menu items are present.</dt>
-<dd>
-</dd><dt>Instant comment view, a comfortable quick navigation messages table with customizable colors, colorschemes, UTF-8 support, a high level of preferizabilation and a personal learn buffer/translation memory with autotranslation capabilities are the main features of gtranslator besides the comfortable editing of the translation entries.</dt>
-<dd></dd></dl>
+<dt>Instant comment view, a comfortable quick navigation messages table with customizable colors, colorschemes, UTF-8 support, a high level of preferizabilation and a personal learn buffer/translation memory with autotranslation capabilities are the main features of gtranslator besides the comfortable editing of the translation entries.</dt>
+</dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt><i>-a &#8211;auto-translate=po-file</i></dt>
@@ -43,10 +42,8 @@ description: "gtranslator — a comfortable gettext po file editor with many bel
 <h2>FILES</h2>
 <dl>
 <dt><code>~/.gconf/apps/gtranslator</code></dt>
-<dd>
-</dd><dt>Your personal gtranslator settings will be stored there.</dt>
-<dd>
-</dd><dt><code>~/.gtranslator</code></dt>
+<dt>Your personal gtranslator settings will be stored there.</dt>
+<dt><code>~/.gtranslator</code></dt>
 <dd> This directory is used by gtranslator for all it&#8217;s &quot;private&quot; files (e.g. temporary files).</dd>
 <dt><code>~/.gtranslator/colorschemes/</code></dt>
 <dd> Your personal colorschemes can be placed in this directory &#8212; gtranslator does also list the colorschemes in this directory in the colorscheme selection box.</dd>

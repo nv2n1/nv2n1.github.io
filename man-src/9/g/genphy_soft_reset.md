@@ -4,6 +4,7 @@ name: "genphy_soft_reset"
 section: "9"
 letter: "g"
 url: "/docs/linux/man/9-genphy_soft_reset/"
+description: "genphy_soft_reset - software reset the PHY via BMCR_RESET bit"
 ---
 
 genphy_soft_reset - software reset the PHY via BMCR_RESET bit
@@ -15,7 +16,7 @@ genphy_soft_reset - software reset the PHY via BMCR_RESET bit
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>target phy_device struct</dd></dl>
+<dl><dd>target phy_device struct</dd></dl>
 
 <h2>Description</h2>
 

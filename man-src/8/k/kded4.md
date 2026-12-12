@@ -114,29 +114,29 @@ description: "kded4 – KDE daemon – triggers Sycoca database updates when nee
 <dd>Input Actions service performing configured actions on key presses.</dd></dl>
 <p> The init modules can be enabled/disabled using <code>systemsettings</code>, in System Administration &gt; Startup and Shutdown &gt; Service Manager.</p>
 <h2>Generic Options</h2>
-<p><code>&#8211;author</code></p>
+<p><code>--author</code></p>
 <dl>
 <dd>Show author information.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
 <dd>Show help about options.</dd></dl>
-<p> <code>&#8211;help-all</code></p>
+<p> <code>--help-all</code></p>
 <dl>
 <dd>Show all options.</dd></dl>
-<p> <code>&#8211;help-kde</code></p>
+<p> <code>--help-kde</code></p>
 <dl>
 <dd>Show KDE specific options.</dd></dl>
-<p> <code>&#8211;help-qt</code></p>
+<p> <code>--help-qt</code></p>
 <dl>
 <dd>Show Qt specific options.</dd></dl>
-<p> <code>&#8211;license</code></p>
+<p> <code>--license</code></p>
 <dl>
 <dd>Show license information.</dd></dl>
-<p> <code>-v</code> <code>&#8211;version</code></p>
+<p> <code>-v</code> <code>--version</code></p>
 <dl>
 <dd>Show version information</dd></dl>
 <h2>Application Options</h2>
-<p><code>&#8211;check</code></p>
+<p><code>--check</code></p>
 <dl>
 <dd>Check Sycoca database only once.</dd></dl>
 <h2>Usage</h2>
@@ -145,7 +145,7 @@ description: "kded4 – KDE daemon – triggers Sycoca database updates when nee
 <dd>
 <pre>KDE Daemon (kded) already running.</pre>
 </dd></dl>
-<p> If <code>kded4</code> is called with <code>kded4 &#8211;check</code>, then it updates the KDE sycoca using <code>kbuildsycoca4</code>.</p>
+<p> If <code>kded4</code> is called with <code>kded4 --check</code>, then it updates the KDE sycoca using <code>kbuildsycoca4</code>.</p>
 <h2>See Also</h2>
 <p><i><a href="/docs/linux/man/7-kdeoptions/">kdeoptions</a></i>(7), <i><a href="/docs/linux/man/7-qtoptions/">qtoptions</a></i>(7), <i><a href="/docs/linux/man/8-kbuildsycoca4/">kbuildsycoca4</a></i>(8)</p>
 <h2>Bugs</h2>

@@ -14,8 +14,7 @@ description: "vpClassifyScanline – incrementally create a preclassified volume
 <p> vpResult</p>
 <dl>
 <dt> <code>vpClassifyScanline(</code><i>vpc, voxels</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>void *<i>voxels;</i></dd></dl>
 <h2>Arguments</h2>
 <dl>

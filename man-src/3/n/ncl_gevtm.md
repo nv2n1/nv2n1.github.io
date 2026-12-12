@@ -4,6 +4,7 @@ name: "ncl_gevtm"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gevtm/"
+description: "GEVTM (Evaluate transformation matrix) - Constructs a GKS segment transformation matrix starting from a given point, a shift vector, a rotation angle, and X..."
 ---
 
 GEVTM (Evaluate transformation matrix) - Constructs a GKS segment transformation matrix starting from a given point, a shift vector, a rotation angle, and X and Y scale factors.

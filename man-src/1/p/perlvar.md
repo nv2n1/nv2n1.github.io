@@ -33,8 +33,7 @@ description: "perlvar – Perl predefined variables"
 <h3>General Variables</h3>
 <dl>
 <dt>$ARG</dt>
-<dd>
-</dd><dt>$_</dt>
+<dt>$_</dt>
 <dd> The default input and pattern-searching space. The following pairs are equivalent: </dd>
 <pre><code>
 while (&lt;&gt;) {
@@ -65,19 +64,16 @@ while (&lt;&gt;) {
 <dd> The default place to put the next value or input record when a <tt>&quot;&lt;FH&gt;&quot;</tt>, <tt>&quot;readline&quot;</tt>, <tt>&quot;readdir&quot;</tt> or <tt>&quot;each&quot;</tt> operation&#8217;s result is tested by itself as the sole criterion of a <tt>&quot;while&quot;</tt> test. Outside a <tt>&quot;while&quot;</tt> test, this will not happen.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <tt>$_</tt> is a global variable. </p>
 <p> However, between perl v5.10.0 and v5.24.0, it could be used lexically by writing <tt>&quot;my $_&quot;</tt>. Making <tt>$_</tt> refer to the global <tt>$_</tt> in the same scope was then possible with <tt>&quot;our $_&quot;</tt>. This experimental feature was removed and is now a fatal error, but you may encounter it in older code. </p>
 <p> Mnemonic: underline is understood in certain operations.</dd></dl>
 <dt>@ARG</dt>
-<dd>
-</dd><dt>@_</dt>
+<dt>@_</dt>
 <dd> Within a subroutine the array <tt>@_</tt> contains the parameters passed to that subroutine. Inside a subroutine, <tt>@_</tt> is the default array for the array operators <tt>&quot;pop&quot;</tt> and <tt>&quot;shift&quot;</tt>. </dd>
 <p> See perlsub.</p>
 <dt>$LIST_SEPARATOR</dt>
-<dd>
-</dd><dt>$&quot;</dt>
+<dt>$&quot;</dt>
 <dd> When an array or an array slice is interpolated into a double-quoted string or a similar context such as <tt>&quot;/.../&quot;</tt>, its elements are separated by this value. Default is a space. For example, this: </dd>
 <pre>
     print &quot;The array is: @array
@@ -90,10 +86,8 @@ while (&lt;&gt;) {
 </pre>
 <p> Mnemonic: works in double-quoted context.</p>
 <dt>$PROCESS_ID</dt>
-<dd>
-</dd><dt>$PID</dt>
-<dd>
-</dd><dt>$$</dt>
+<dt>$PID</dt>
+<dt>$$</dt>
 <dd> The process number of the Perl running this script. Though you <i>can</i> set this variable, doing so is generally discouraged, although it can be invaluable for some testing purposes. It will be reset automatically across <tt>&quot;fork()&quot;</tt> calls. </dd>
 <p> Note for Linux and Debian GNU/kFreeBSD users: Before Perl v5.16.0 perl would emulate POSIX semantics on Linux systems using LinuxThreads, a partial implementation of POSIX Threads that has since been superseded by the Native POSIX Thread Library (NPTL). </p>
 <p> LinuxThreads is now obsolete on Linux, and caching <tt>&quot;getpid()&quot;</tt> like this made embedding perl unnecessarily complex (since you&#8217;d have to manually update the value of $$), so now <tt>$$</tt> and <tt>&quot;getppid()&quot;</tt> will always return the same values as the underlying C library. </p>
@@ -101,8 +95,7 @@ while (&lt;&gt;) {
 <p> To see if your system is affected by this discrepancy check if <tt>&quot;getconf GNU_LIBPTHREAD_VERSION | grep -q NPTL&quot;</tt> returns a false value. NTPL threads preserve the POSIX semantics. </p>
 <p> Mnemonic: same as shells.</p>
 <dt>$PROGRAM_NAME</dt>
-<dd>
-</dd><dt>$0</dt>
+<dt>$0</dt>
 <dd> Contains the name of the program being executed. </dd>
 <p> On some (but not all) operating systems assigning to <tt>$0</tt> modifies the argument area that the <tt>&quot;ps&quot;</tt> program sees. On some platforms you may have to use special <tt>&quot;ps&quot;</tt> options or a different <tt>&quot;ps&quot;</tt> to see the changes. Modifying the <tt>$0</tt> is more useful as a way of indicating the current program state than it is for hiding the program you&#8217;re running. </p>
 <p> Note that there are platform-specific limitations on the maximum length of <tt>$0</tt>. In the most extreme case it may be limited to the space occupied by the original <tt>$0</tt>. </p>
@@ -113,36 +106,28 @@ while (&lt;&gt;) {
 <p> On Linux as of perl v5.14.0 the legacy process name will be set with <tt><a href="/docs/linux/man/2-prctl/">prctl</a>(2)</tt>, in addition to altering the POSIX name via <tt>&quot;argv[0]&quot;</tt> as perl has done since version 4.000. Now system utilities that read the legacy process name such as ps, top and killall will recognize the name you set when assigning to <tt>$0</tt>. The string you supply will be cut off at 16 bytes, this is a limitation imposed by Linux. </p>
 <p> Mnemonic: same as <code>sh</code> and <code>ksh</code>.</p>
 <dt>$REAL_GROUP_ID</dt>
-<dd>
-</dd><dt>$GID</dt>
-<dd>
-</dd><dt>$(</dt>
+<dt>$GID</dt>
+<dt>$(</dt>
 <dd> The real gid of this process. If you are on a machine that supports membership in multiple groups simultaneously, gives a space separated list of groups you are in. The first number is the one returned by <tt>&quot;getgid()&quot;</tt>, and the subsequent ones by <tt>&quot;getgroups()&quot;</tt>, one of which may be the same as the first number. </dd>
 <p> However, a value assigned to <tt>$(</tt> must be a single number used to set the real gid. So the value given by <tt>$(</tt> should <i>not</i> be assigned back to <tt>$(</tt> without being forced numeric, such as by adding zero. Note that this is different to the effective gid (<tt>$)</tt>) which does take a list. </p>
 <p> You can change both the real gid and the effective gid at the same time by using <tt>&quot;POSIX::setgid()&quot;</tt>. Changes to <tt>$(</tt> require a check to <tt>$!</tt> to detect any possible errors after an attempted change. </p>
 <p> Mnemonic: parentheses are used to <i>group</i> things. The real gid is the group you <i>left</i>, if you&#8217;re running setgid.</p>
 <dt>$EFFECTIVE_GROUP_ID</dt>
-<dd>
-</dd><dt>$EGID</dt>
-<dd>
-</dd><dt>$)</dt>
+<dt>$EGID</dt>
+<dt>$)</dt>
 <dd> The effective gid of this process. If you are on a machine that supports membership in multiple groups simultaneously, gives a space separated list of groups you are in. The first number is the one returned by <tt>&quot;getegid()&quot;</tt>, and the subsequent ones by <tt>&quot;getgroups()&quot;</tt>, one of which may be the same as the first number. </dd>
 <p> Similarly, a value assigned to <tt>$)</tt> must also be a space-separated list of numbers. The first number sets the effective gid, and the rest (if any) are passed to <tt>&quot;setgroups()&quot;</tt>. To get the effect of an empty list for <tt>&quot;setgroups()&quot;</tt>, just repeat the new effective gid; that is, to force an effective gid of 5 and an effectively empty <tt>&quot;setgroups()&quot;</tt> list, say <tt>&quot; $) = &quot;5 5&quot; &quot;</tt>. </p>
 <p> You can change both the effective gid and the real gid at the same time by using <tt>&quot;POSIX::setgid()&quot;</tt> (use only a single numeric argument). Changes to <tt>$)</tt> require a check to <tt>$!</tt> to detect any possible errors after an attempted change. </p>
 <p> <tt>$&lt;</tt>, <tt>$&gt;</tt>, <tt>$(</tt> and <tt>$)</tt> can be set only on machines that support the corresponding <i>set[re][ug]</i>id()<i></i> routine. <tt>$(</tt> and <tt>$)</tt> can be swapped only on machines supporting <tt>&quot;setregid()&quot;</tt>. </p>
 <p> Mnemonic: parentheses are used to <i>group</i> things. The effective gid is the group that&#8217;s <i>right</i> for you, if you&#8217;re running setgid.</p>
 <dt>$REAL_USER_ID</dt>
-<dd>
-</dd><dt>$UID</dt>
-<dd>
-</dd><dt>$&lt;</dt>
+<dt>$UID</dt>
+<dt>$&lt;</dt>
 <dd> The real uid of this process. You can change both the real uid and the effective uid at the same time by using <tt>&quot;POSIX::setuid()&quot;</tt>. Since changes to <tt>$&lt;</tt> require a system call, check <tt>$!</tt> after a change attempt to detect any possible errors. </dd>
 <p> Mnemonic: it&#8217;s the uid you came <i>from</i>, if you&#8217;re running setuid.</p>
 <dt>$EFFECTIVE_USER_ID</dt>
-<dd>
-</dd><dt>$EUID</dt>
-<dd>
-</dd><dt>$&gt;</dt>
+<dt>$EUID</dt>
+<dt>$&gt;</dt>
 <dd> The effective uid of this process. For example: </dd>
 <pre>
     $&lt; = $&gt;;            # set real to effective uid
@@ -152,10 +137,8 @@ while (&lt;&gt;) {
 <p> <tt>$&lt;</tt> and <tt>$&gt;</tt> can be swapped only on machines supporting <tt>&quot;setreuid()&quot;</tt>. </p>
 <p> Mnemonic: it&#8217;s the uid you went <i>to</i>, if you&#8217;re running setuid.</p>
 <dt>$SUBSCRIPT_SEPARATOR</dt>
-<dd>
-</dd><dt>$SUBSEP</dt>
-<dd>
-</dd><dt>$;</dt>
+<dt>$SUBSEP</dt>
+<dt>$;</dt>
 <dd> The subscript separator for multidimensional array emulation. If you refer to a hash element as </dd>
 <pre>
     $foo{$x,$y,$z}
@@ -174,8 +157,7 @@ while (&lt;&gt;) {
 <p> Consider using &#8220;real&#8221; multidimensional arrays as described in perllol. </p>
 <p> Mnemonic: comma (the syntactic subscript separator) is a semi-semicolon.</p>
 <dt>$a</dt>
-<dd>
-</dd><dt>$b</dt>
+<dt>$b</dt>
 <dd> Special package variables when using <tt>&quot;sort()&quot;</tt>, see &#8220;sort&#8221; in perlfunc. Because of this specialness <tt>$a</tt> and <tt>$b</tt> don&#8217;t need to be declared (using <tt>&quot;use vars&quot;</tt>, or <tt>&quot;our()&quot;</tt>) even when using the <tt>&quot;strict 'vars'&quot;</tt> pragma. Don&#8217;t lexicalize them with <tt>&quot;my $a&quot;</tt> or <tt>&quot;my $b&quot;</tt> if you want to be able to use them in the <tt>&quot;sort()&quot;</tt> comparison block or function.</dd>
 <dt>%ENV</dt>
 <dd> The hash <tt>%ENV</tt> contains your current environment. Setting a value in <tt>&quot;ENV&quot;</tt> changes the environment for any child processes you subsequently <tt>&quot;fork()&quot;</tt> off. </dd>
@@ -195,8 +177,7 @@ system($ ^ X, &#8216;-e&#8217;,<br/>
        q / print(ref $ENV{&#8216;bar&#8217;} ? &#8216;ref&#8217; : &#8216;non ref&#8217;) /);</p>
 <p> This happens because you can&#8217;t really share arbitrary data structures with foreign processes.</p>
 <dt>$OLD_PERL_VERSION</dt>
-<dd>
-</dd><dt>$]</dt>
+<dt>$]</dt>
 <dd> The revision, version, and subversion of the Perl interpreter, represented as a decimal of the form 5.XXXYYY, where XXX is the version / 1e3 and YYY is the subversion / 1e6. For example, Perl v5.10.1 would be &#8220;5.010001&#8221;. </dd>
 <p> This variable can be used to determine whether the Perl interpreter executing a script is in the right range of versions: </p>
 <pre>
@@ -210,8 +191,7 @@ system($ ^ X, &#8216;-e&#8217;,<br/>
 <p> The <tt>$OLD_PERL_VERSION</tt> form was added in Perl v5.20.0 for historical reasons but its use is discouraged. (If your reason to use <tt>$]</tt> is to run code on old perls then referring to it as <tt>$OLD_PERL_VERSION</tt> would be self-defeating.) </p>
 <p> Mnemonic: Is this version of perl in the right bracket?</p>
 <dt>$SYSTEM_FD_MAX</dt>
-<dd>
-</dd><dt>$^F</dt>
+<dt>$^F</dt>
 <dd> The maximum system file descriptor, ordinarily 2. System file descriptors are passed to <tt>&quot;exec()&quot;</tt>ed processes, while higher file descriptors are not. Also, during an <tt>&quot;open()&quot;</tt>, system file descriptors are preserved even if the <tt>&quot;open()&quot;</tt> fails (ordinary file descriptors are closed before the <tt>&quot;open()&quot;</tt> is attempted). The close-on-exec status of a file descriptor will be decided according to the value of <tt>$^F</tt> when the corresponding file, pipe, or socket was opened, not the time of the <tt>&quot;exec()&quot;</tt>.</dd>
 <dt>@F</dt>
 <dd> The array <tt>@F</tt> contains the fields of each line read in when autosplit mode is turned on. See perlrun for the <code>-a</code> switch. This array is package-specific, and must be declared or given a full package name if not in package main when running under <tt>&quot;strict 'vars'&quot;</tt>.</dd>
@@ -226,8 +206,7 @@ system($ ^ X, &#8216;-e&#8217;,<br/>
 <dd> The hash <tt>%INC</tt> contains entries for each filename included via the <tt>&quot;do&quot;</tt>, <tt>&quot;require&quot;</tt>, or <tt>&quot;use&quot;</tt> operators. The key is the filename you specified (with module names converted to pathnames), and the value is the location of the file found. The <tt>&quot;require&quot;</tt> operator uses this hash to determine whether a particular file has already been included. </dd>
 <p> If the file was loaded via a hook (e.g. a subroutine reference, see &#8220;require&#8221; in perlfunc for a description of these hooks), this hook is by default inserted into <tt>%INC</tt> in place of a filename. Note, however, that the hook may have set the <tt>%INC</tt> entry by itself to provide some more specific info.</p>
 <dt>$INPLACE_EDIT</dt>
-<dd>
-</dd><dt>$^I</dt>
+<dt>$^I</dt>
 <dd> The current value of the inplace-edit extension. Use <tt>&quot;undef&quot;</tt> to disable inplace editing. </dd>
 <p> Mnemonic: value of <code>-i</code> switch.</p>
 <dt>@ISA</dt>
@@ -241,8 +220,7 @@ system($ ^ X, &#8216;-e&#8217;,<br/>
 <p> would allocate a 64K buffer for use in an emergency. See the <i></i><i>INSTALL</i><i></i> file in the Perl distribution for information on how to add custom C compilation flags when compiling perl. To discourage casual use of this advanced feature, there is no English long name for this variable. </p>
 <p> This variable was added in Perl 5.004.</p>
 <dt>$OSNAME</dt>
-<dd>
-</dd><dt>$^O</dt>
+<dt>$^O</dt>
 <dd> The name of the operating system under which this copy of Perl was built, as determined during the configuration process. For examples see &#8220;PLATFORMS&#8221; in perlport. </dd>
 <p> The value is identical to <tt>$Config{'osname'}</tt>. See also Config and the <code>-V</code> command-line switch documented in perlrun. </p>
 <p> In Windows platforms, <tt>$^O</tt> is not very helpful: since it is always <tt>&quot;MSWin32&quot;</tt>, it doesn&#8217;t tell the difference between 95/98/ME/NT/2000/XP/CE/.NET. Use <tt>&quot;Win32::GetOSName()&quot;</tt> or <code>Win32::GetOSVersion()</code> (see Win32 and perlport) to distinguish between the variants. </p>
@@ -297,12 +275,10 @@ die &#8220;Something wrong, but could not load Carp to give &#8221;<br/>
 <p> Having to even think about the <tt>$^S</tt> variable in your exception handlers is simply wrong. <tt>$SIG{__DIE__}</tt> as currently implemented invites grievous and difficult to track down errors. Avoid it and use an <tt>&quot;END{}&quot;</tt> or CORE::GLOBAL::die override instead. </p>
 <p> See &#8220;die&#8221; in perlfunc, &#8220;warn&#8221; in perlfunc, &#8220;eval&#8221; in perlfunc, and warnings for additional information.</p>
 <dt>$BASETIME</dt>
-<dd>
-</dd><dt>$^T</dt>
+<dt>$^T</dt>
 <dd> The time at which the program began running, in seconds since the epoch (beginning of 1970). The values returned by the <code>-M</code>, <code>-A</code>, and <code>-C</code> filetests are based on this value.</dd>
 <dt>$PERL_VERSION</dt>
-<dd>
-</dd><dt>$^V</dt>
+<dt>$^V</dt>
 <dd> The revision, version, and subversion of the Perl interpreter, represented as a version object. </dd>
 <p> This variable first appeared in perl v5.6.0; earlier versions of perl will see an undefined value. Before perl v5.10.0 <tt>$^V</tt> was represented as a v-string rather than a version object. </p>
 <p> <tt>$^V</tt> can be used to determine whether the Perl interpreter executing a script is in the right range of versions. For example: </p>
@@ -324,8 +300,7 @@ die &#8220;Something wrong, but could not load Carp to give &#8221;<br/>
 <p> This variable could be set in the <i>sitecustomize.pl</i> file to configure the local Perl installation to use &#8220;sloppy&#8221; <tt>&quot;stat()&quot;</tt> by default. See the documentation for <code>-f</code> in perlrun for more information about site customization. </p>
 <p> This variable was added in Perl v5.10.0.</p>
 <dt>$EXECUTABLE_NAME</dt>
-<dd>
-</dd><dt>$^X</dt>
+<dt>$^X</dt>
 <dd> The name used to execute the current copy of Perl, from C&#8217;s <tt>&quot;argv[0]&quot;</tt> or (where supported) <i>/proc/self/exe</i>. </dd>
 <p> Depending on the host operating system, the value of <tt>$^X</tt> may be a relative or absolute pathname of the perl program file, or may be the string used to invoke perl but not the pathname of the perl program file. Also, most operating systems permit invoking programs that are not in the PATH environment variable, so there is no guarantee that the value of <tt>$^X</tt> is in PATH. For VMS, the value may or may not include a version number. </p>
 <p> You usually can use the value of <tt>$^X</tt> to re-invoke an independent copy of the same perl that is currently running, e.g., </p>
@@ -411,8 +386,7 @@ print $`, $ &amp;, $&#8217;; # bad: performance hit print #good : no performance
 <p> Note that unlike most other regex magic variables there is no single letter equivalent to <tt>&quot;@{^CAPTURE}&quot;</tt>. </p>
 <p> This variable was added in 5.25.7</p>
 <dt>$MATCH</dt>
-<dd>
-</dd><dt>$&amp;</dt>
+<dt>$&amp;</dt>
 <dd> The string matched by the last successful pattern match (not counting any matches hidden within a BLOCK or <tt>&quot;eval()&quot;</tt> enclosed by the current BLOCK). </dd>
 <p> See &#8220;Performance issues&#8221; above for the serious performance implications of using this variable (even once) in your code. </p>
 <p> This variable is read-only and dynamically-scoped. </p>
@@ -424,8 +398,7 @@ print $`, $ &amp;, $&#8217;; # bad: performance hit print #good : no performance
 <p> This variable was added in Perl v5.10.0. </p>
 <p> This variable is read-only and dynamically-scoped.</p>
 <dt>$PREMATCH</dt>
-<dd>
-</dd><dt>$`</dt>
+<dt>$`</dt>
 <dd> The string preceding whatever was matched by the last successful pattern match, not counting any matches hidden within a BLOCK or <tt>&quot;eval&quot;</tt> enclosed by the current BLOCK. </dd>
 <p> See &#8220;Performance issues&#8221; above for the serious performance implications of using this variable (even once) in your code. </p>
 <p> This variable is read-only and dynamically-scoped. </p>
@@ -437,8 +410,7 @@ print $`, $ &amp;, $&#8217;; # bad: performance hit print #good : no performance
 <p> This variable was added in Perl v5.10.0. </p>
 <p> This variable is read-only and dynamically-scoped.</p>
 <dt>$POSTMATCH</dt>
-<dd>
-</dd><dt>$&#8217;</dt>
+<dt>$&#8217;</dt>
 <dd> The string following whatever was matched by the last successful pattern match (not counting any matches hidden within a BLOCK or <tt>&quot;eval()&quot;</tt> enclosed by the current BLOCK). Example: </dd>
 <pre>
     local $_ = 'abcdefghi';
@@ -456,8 +428,7 @@ print $`, $ &amp;, $&#8217;; # bad: performance hit print #good : no performance
 <p> This variable was added in Perl v5.10.0. </p>
 <p> This variable is read-only and dynamically-scoped.</p>
 <dt>$LAST_PAREN_MATCH</dt>
-<dd>
-</dd><dt>$+</dt>
+<dt>$+</dt>
 <dd> The text matched by the highest used capture group of the last successful search pattern. It is logically equivalent to the highest numbered capture variable (<tt>$1</tt>, <tt>$2</tt>, &#8230;) which has a defined value. </dd>
 <p> This is useful if you don&#8217;t know which one of a set of alternative patterns matched. For example: </p>
 <pre>
@@ -466,8 +437,7 @@ print $`, $ &amp;, $&#8217;; # bad: performance hit print #good : no performance
 <p> This variable is read-only and dynamically-scoped. </p>
 <p> Mnemonic: be positive and forward looking.</p>
 <dt>$LAST_SUBMATCH_RESULT</dt>
-<dd>
-</dd><dt>$^N</dt>
+<dt>$^N</dt>
 <dd> The text matched by the used group most-recently closed (i.e. the group with the rightmost closing parenthesis) of the last successful search pattern. This is subtly different from <tt>$+</tt>. For example in </dd>
 <pre>
     &quot;ab&quot; =~ /^((.)(.))$/
@@ -486,15 +456,12 @@ print $`, $ &amp;, $&#8217;; # bad: performance hit print #good : no performance
 <p> This variable was added in Perl v5.8.0. </p>
 <p> Mnemonic: the (possibly) Nested parenthesis that most recently closed.</p>
 <dt>@LAST_MATCH_END</dt>
-<dd>
-</dd><dt>@+</dt>
+<dt>@+</dt>
 <dd> This array holds the offsets of the ends of the last successful submatches in the currently active dynamic scope. <tt>$+[0]</tt> is the offset into the string of the end of the entire match. This is the same value as what the <tt>&quot;pos&quot;</tt> function returns when called on the variable that was matched against. The <i>n</i>th element of this array holds the offset of the <i>n</i>th submatch, so <tt>$+[1]</tt> is the offset past where <tt>$1</tt> ends, <tt>$+[2]</tt> the offset past where <tt>$2</tt> ends, and so on. You can use <tt>$#+</tt> to determine how many subgroups were in the last successful match. See the examples given for the <tt>&quot;@-&quot;</tt> variable. </dd>
 <p> This variable was added in Perl v5.6.0.</p>
 <dt>%{^CAPTURE}</dt>
-<dd>
-</dd><dt>%LAST_PAREN_MATCH</dt>
-<dd>
-</dd><dt>%+</dt>
+<dt>%LAST_PAREN_MATCH</dt>
+<dt>%+</dt>
 <dd> Similar to <tt>&quot;@+&quot;</tt>, the <tt>&quot;%+&quot;</tt> hash allows access to the named capture buffers, should they exist, in the last successful match in the currently active dynamic scope. </dd>
 <p> For example, <tt>$+{foo}</tt> is equivalent to <tt>$1</tt> after the following match: </p>
 <pre>
@@ -507,8 +474,7 @@ print $`, $ &amp;, $&#8217;; # bad: performance hit print #good : no performance
 <p> This variable was added in Perl v5.10.0. The <tt>&quot;%{^CAPTURE}&quot;</tt> alias was added in 5.25.7. </p>
 <p> This variable is read-only and dynamically-scoped.</p>
 <dt>@LAST_MATCH_START</dt>
-<dd>
-</dd><dt>@-</dt>
+<dt>@-</dt>
 <dd> <tt>&quot;$-[0]&quot;</tt> is the offset of the start of the last successful match. <tt>&quot;$-[</tt>n<tt>]&quot;</tt> is the offset of the start of the substring matched by <i>n</i>-th subpattern, or undef if the subpattern did not match. </dd>
 <p> Thus, after a match against <tt>$_</tt>, <tt>$&amp;</tt> coincides with <tt>&quot;substr $_, $-[0], $+[0] - $-[0]&quot;</tt>. Similarly, $<i>n</i> coincides with <tt>&quot;substr $_, $-[n], $+[n] - $-[n]&quot;</tt> if <tt>&quot;$-[n]&quot;</tt> is defined, and $+ coincides with <tt>&quot;substr $_, $-[$#-], $+[$#-] - $-[$#-]&quot;</tt>. One can use <tt>&quot;$#-&quot;</tt> to find the last matched subgroup in the last successful match. Contrast with <tt>$#+</tt>, the number of subgroups in the regular expression. Compare with <tt>&quot;@+&quot;</tt>. </p>
 <p> This array holds the offsets of the beginnings of the last successful submatches in the currently active dynamic scope. <tt>&quot;$-[0]&quot;</tt> is the offset into the string of the beginning of the entire match. The <i>n</i>th element of this array holds the offset of the <i>n</i>th submatch, so <tt>&quot;$-[1]&quot;</tt> is the offset where <tt>$1</tt> begins, <tt>&quot;$-[2]&quot;</tt> the offset where <tt>$2</tt> begins, and so on. </p>
@@ -516,25 +482,18 @@ print $`, $ &amp;, $&#8217;; # bad: performance hit print #good : no performance
 <dl>
 <dl>
 <dt>&quot;$`&quot; is the same as &quot;substr($var, 0, $-[0])&quot;</dt>
-<dd>
-</dd><dt>$&amp; is the same as &quot;substr($var, $-[0], $+[0] &#8211; $-[0])&quot;</dt>
-<dd>
-</dd><dt>&quot;$&#8217;&quot; is the same as &quot;substr($var, $+[0])&quot;</dt>
-<dd>
-</dd><dt>$1 is the same as &quot;substr($var, $-[1], $+[1] &#8211; $-[1])&quot;</dt>
-<dd>
-</dd><dt>$2 is the same as &quot;substr($var, $-[2], $+[2] &#8211; $-[2])&quot;</dt>
-<dd>
-</dd><dt>$3 is the same as &quot;substr($var, $-[3], $+[3] &#8211; $-[3])&quot;</dt>
-<dd></dd></dl>
+<dt>$&amp; is the same as &quot;substr($var, $-[0], $+[0] &#8211; $-[0])&quot;</dt>
+<dt>&quot;$&#8217;&quot; is the same as &quot;substr($var, $+[0])&quot;</dt>
+<dt>$1 is the same as &quot;substr($var, $-[1], $+[1] &#8211; $-[1])&quot;</dt>
+<dt>$2 is the same as &quot;substr($var, $-[2], $+[2] &#8211; $-[2])&quot;</dt>
+<dt>$3 is the same as &quot;substr($var, $-[3], $+[3] &#8211; $-[3])&quot;</dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This variable was added in Perl v5.6.0.</dd></dl>
 <dt>%{^CAPTURE_ALL}</dt>
-<dd>
-</dd><dt>%-</dt>
+<dt>%-</dt>
 <dd> Similar to <tt>&quot;%+&quot;</tt>, this variable allows access to the named capture groups in the last successful match in the currently active dynamic scope. To each capture group name found in the regular expression, it associates a reference to an array containing the list of values captured by all buffers with that name (should there be several of them), in the order where they appear. </dd>
 <p> Here&#8217;s an example: </p>
 <p>    if (&#8216;1234&#8217; =~ /(?&lt;A&gt;1)(?&lt;B&gt;2)(?&lt;A&gt;3)(?&lt;B&gt;4)/) {<br/>
@@ -562,8 +521,7 @@ print $`, $ &amp;, $&#8217;; # bad: performance hit print #good : no performance
 <p> This variable was added in Perl v5.10.0. The <tt>&quot;%{^CAPTURE_ALL}&quot;</tt> alias was added in 5.25.7. </p>
 <p> This variable is read-only and dynamically-scoped.</p>
 <dt>$LAST_REGEXP_CODE_RESULT</dt>
-<dd>
-</dd><dt>$^R</dt>
+<dt>$^R</dt>
 <dd> The result of evaluation of the last successful <tt>&quot;(?{ code })&quot;</tt> regular expression assertion (see perlre). May be written to. </dd>
 <p> This variable was added in Perl 5.005.</p>
 <dt>${^RE_COMPILE_RECURSION_LIMIT}</dt>
@@ -650,22 +608,16 @@ sub nasty_break<br/>
 <dt>ARGVOUT</dt>
 <dd> The special filehandle that points to the currently open output file when doing edit-in-place processing with <code>-i</code>. Useful when you have to do a lot of inserting and don&#8217;t want to keep modifying <tt>$_</tt>. See perlrun for the <code>-i</code> switch.</dd>
 <dt>IO::Handle-&gt;output_field_separator( EXPR )</dt>
-<dd>
-</dd><dt>$OUTPUT_FIELD_SEPARATOR</dt>
-<dd>
-</dd><dt>$OFS</dt>
-<dd>
-</dd><dt>$,</dt>
+<dt>$OUTPUT_FIELD_SEPARATOR</dt>
+<dt>$OFS</dt>
+<dt>$,</dt>
 <dd> The output field separator for the print operator. If defined, this value is printed between each of print&#8217;s arguments. Default is <tt>&quot;undef&quot;</tt>. </dd>
 <p> You cannot call <tt>&quot;output_field_separator()&quot;</tt> on a handle, only as a static method. See IO::Handle. </p>
 <p> Mnemonic: what is printed when there is a &#8220;,&#8221; in your print statement.</p>
 <dt>HANDLE-&gt;input_line_number( EXPR )</dt>
-<dd>
-</dd><dt>$INPUT_LINE_NUMBER</dt>
-<dd>
-</dd><dt>$NR</dt>
-<dd>
-</dd><dt>$.</dt>
+<dt>$INPUT_LINE_NUMBER</dt>
+<dt>$NR</dt>
+<dt>$.</dt>
 <dd> Current line number for the last filehandle accessed. </dd>
 <p> Each filehandle in Perl counts the number of lines that have been read from it. (Depending on the value of <tt>$/</tt>, Perl&#8217;s idea of what constitutes a line may not match yours.) When a line is read from a filehandle (via <tt>&quot;readline()&quot;</tt> or <tt>&quot;&lt;&gt;&quot;</tt>), or when <tt>&quot;tell()&quot;</tt> or <tt>&quot;seek()&quot;</tt> is called on it, <tt>$.</tt> becomes an alias to the line counter for that filehandle. </p>
 <p> You can adjust the counter by assigning to <tt>$.</tt>, but this will not actually move the seek pointer. <i>Localizing </i>$.<i> will not localize the filehandle&#8217;s line count</i>. Instead, it will localize perl&#8217;s notion of which filehandle <tt>$.</tt> is currently aliased to. </p>
@@ -673,12 +625,9 @@ sub nasty_break<br/>
 <p> You can also use <tt>&quot;HANDLE-&gt;input_line_number(EXPR)&quot;</tt> to access the line counter for a given filehandle without having to worry about which handle you last accessed. </p>
 <p> Mnemonic: many programs use &#8220;.&#8221; to mean the current line number.</p>
 <dt>IO::Handle-&gt;input_record_separator( EXPR )</dt>
-<dd>
-</dd><dt>$INPUT_RECORD_SEPARATOR</dt>
-<dd>
-</dd><dt>$RS</dt>
-<dd>
-</dd><dt>$/</dt>
+<dt>$INPUT_RECORD_SEPARATOR</dt>
+<dt>$RS</dt>
+<dt>$/</dt>
 <dd> The input record separator, newline by default. This influences Perl&#8217;s idea of what a &#8220;line&#8221; is. Works like <code>awk</code>&#8216;s RS variable, including treating empty lines as a terminator if set to the null string (an empty line cannot contain any spaces or tabs). You may set it to a multi-character string to match a multi-character terminator, or to <tt>&quot;undef&quot;</tt> to read through the end of file. Setting it to <tt>&quot;
 &quot;</tt> means something slightly different than setting to <tt>&quot;&quot;</tt>, if the file contains consecutive empty lines. Setting to <tt>&quot;&quot;</tt> will treat two or more consecutive empty lines as a single empty line. Setting to <tt>&quot;
 &quot;</tt> will blindly assume that the next input character belongs to the next paragraph, even if it&#8217;s a newline. </dd>
@@ -737,21 +686,16 @@ gamma delta
 <p> See also &#8220;Newlines&#8221; in perlport. Also see &#8220;$.&#8221;. </p>
 <p> Mnemonic: / delimits line boundaries when quoting poetry.</p>
 <dt>IO::Handle-&gt;output_record_separator( EXPR )</dt>
-<dd>
-</dd><dt>$OUTPUT_RECORD_SEPARATOR</dt>
-<dd>
-</dd><dt>$ORS</dt>
-<dd>
-</dd><dt>$\</dt>
+<dt>$OUTPUT_RECORD_SEPARATOR</dt>
+<dt>$ORS</dt>
+<dt>$\</dt>
 <dd> The output record separator for the print operator. If defined, this value is printed after the last of print&#8217;s arguments. Default is <tt>&quot;undef&quot;</tt>. </dd>
 <p> You cannot call <tt>&quot;output_record_separator()&quot;</tt> on a handle, only as a static method. See IO::Handle. </p>
 <p> Mnemonic: you set <tt>&quot;$\&quot;</tt> instead of adding &#8220;
 &#8221; at the end of the print. Also, it&#8217;s just like <tt>$/</tt>, but it&#8217;s what you get &#8220;back&#8221; from Perl.</p>
 <dt>HANDLE-&gt;autoflush( EXPR )</dt>
-<dd>
-</dd><dt>$OUTPUT_AUTOFLUSH</dt>
-<dd>
-</dd><dt>$|</dt>
+<dt>$OUTPUT_AUTOFLUSH</dt>
+<dt>$|</dt>
 <dd> If set to nonzero, forces a flush right away and after every write or print on the currently selected output channel. Default is 0 (regardless of whether the channel is really buffered by the system or not; <tt>$|</tt> tells you only whether you&#8217;ve asked Perl explicitly to flush after each write). STDOUT will typically be line buffered if output is to the terminal and block buffered otherwise. Setting this variable is useful primarily when you are outputting to a pipe or socket, such as when you are running a Perl program under <code>rsh</code> and want to see the output as it&#8217;s happening. This has no effect on input buffering. See &#8220;getc&#8221; in perlfunc for that. See &#8220;select&#8221; in perlfunc on how to select the output channel. See also IO::Handle. </dd>
 <p> Mnemonic: when you want your pipes to be piping hot.</p>
 <dt>${^LAST_FH}</dt>
@@ -761,58 +705,43 @@ gamma delta
 <p> The special variables for formats are a subset of those for filehandles. See perlform for more information about Perl&#8217;s formats.</p>
 <dl>
 <dt>$ACCUMULATOR</dt>
-<dd>
-</dd><dt>$^A</dt>
+<dt>$^A</dt>
 <dd> The current value of the <tt>&quot;write()&quot;</tt> accumulator for <tt>&quot;format()&quot;</tt> lines. A format contains <tt>&quot;formline()&quot;</tt> calls that put their result into <tt>$^A</tt>. After calling its format, <tt>&quot;write()&quot;</tt> prints out the contents of <tt>$^A</tt> and empties. So you never really see the contents of <tt>$^A</tt> unless you call <tt>&quot;formline()&quot;</tt> yourself and then look at it. See perlform and &#8220;formline PICTURE,LIST&#8221; in perlfunc.</dd>
 <dt>IO::Handle-&gt;format_formfeed(EXPR)</dt>
-<dd>
-</dd><dt>$FORMAT_FORMFEED</dt>
-<dd>
-</dd><dt>$^L</dt>
+<dt>$FORMAT_FORMFEED</dt>
+<dt>$^L</dt>
 <dd> What formats output as a form feed. The default is <tt>&quot;&quot;</tt>. </dd>
 <p> You cannot call <tt>&quot;format_formfeed()&quot;</tt> on a handle, only as a static method. See IO::Handle.</p>
 <dt>HANDLE-&gt;format_page_number(EXPR)</dt>
-<dd>
-</dd><dt>$FORMAT_PAGE_NUMBER</dt>
-<dd>
-</dd><dt>$%</dt>
+<dt>$FORMAT_PAGE_NUMBER</dt>
+<dt>$%</dt>
 <dd> The current page number of the currently selected output channel. </dd>
 <p> Mnemonic: <tt>&quot;%&quot;</tt> is page number in <code>nroff</code>.</p>
 <dt>HANDLE-&gt;format_lines_left(EXPR)</dt>
-<dd>
-</dd><dt>$FORMAT_LINES_LEFT</dt>
-<dd>
-</dd><dt>$-</dt>
+<dt>$FORMAT_LINES_LEFT</dt>
+<dt>$-</dt>
 <dd> The number of lines left on the page of the currently selected output channel. </dd>
 <p> Mnemonic: lines_on_page &#8211; lines_printed.</p>
 <dt>IO::Handle-&gt;format_line_break_characters EXPR</dt>
-<dd>
-</dd><dt>$FORMAT_LINE_BREAK_CHARACTERS</dt>
-<dd>
-</dd><dt>$:</dt>
+<dt>$FORMAT_LINE_BREAK_CHARACTERS</dt>
+<dt>$:</dt>
 <dd> The current set of characters after which a string may be broken to fill continuation fields (starting with <tt>&quot;^&quot;</tt>) in a format. The default is &#8220;
 -&#8221;, to break on a space, newline, or a hyphen. </dd>
 <p> You cannot call <tt>&quot;format_line_break_characters()&quot;</tt> on a handle, only as a static method. See IO::Handle. </p>
 <p> Mnemonic: a &#8220;colon&#8221; in poetry is a part of a line.</p>
 <dt>HANDLE-&gt;format_lines_per_page(EXPR)</dt>
-<dd>
-</dd><dt>$FORMAT_LINES_PER_PAGE</dt>
-<dd>
-</dd><dt>$=</dt>
+<dt>$FORMAT_LINES_PER_PAGE</dt>
+<dt>$=</dt>
 <dd> The current page length (printable lines) of the currently selected output channel. The default is 60. </dd>
 <p> Mnemonic: = has horizontal lines.</p>
 <dt>HANDLE-&gt;format_top_name(EXPR)</dt>
-<dd>
-</dd><dt>$FORMAT_TOP_NAME</dt>
-<dd>
-</dd><dt>$^</dt>
+<dt>$FORMAT_TOP_NAME</dt>
+<dt>$^</dt>
 <dd> The name of the current top-of-page format for the currently selected output channel. The default is the name of the filehandle with <tt>&quot;_TOP&quot;</tt> appended. For example, the default format top name for the <tt>&quot;STDOUT&quot;</tt> filehandle is <tt>&quot;STDOUT_TOP&quot;</tt>. </dd>
 <p> Mnemonic: points to top of page.</p>
 <dt>HANDLE-&gt;format_name(EXPR)</dt>
-<dd>
-</dd><dt>$FORMAT_NAME</dt>
-<dd>
-</dd><dt>$~</dt>
+<dt>$FORMAT_NAME</dt>
+<dt>$~</dt>
 <dd> The name of the current report format for the currently selected output channel. The default format name is the same as the filehandle name. For example, the default format name for the <tt>&quot;STDOUT&quot;</tt> filehandle is just <tt>&quot;STDOUT&quot;</tt>. </dd>
 <p> Mnemonic: brother to <tt>$^</tt>.</dl>
 <h3>Error Variables</h3>
@@ -835,8 +764,7 @@ gamma delta
 <p> Under VMS this reflects the actual VMS exit status; i.e. it is the same as <tt>$?</tt> when the pragma <tt>&quot;use vmsish 'status'&quot;</tt> is in effect. </p>
 <p> This variable was added in Perl v5.10.0.</p>
 <dt>$EXTENDED_OS_ERROR</dt>
-<dd>
-</dd><dt>$^E</dt>
+<dt>$^E</dt>
 <dd> Error information specific to the current operating system. At the moment, this differs from <tt>&quot;$!&quot;</tt> under only VMS, OS/2, and Win32 (and for MacPerl). On all other platforms, <tt>$^E</tt> is always just the same as <tt>$!</tt>. </dd>
 <p> Under VMS, <tt>$^E</tt> provides the VMS status value from the last system error. This is more specific information about the last system error than that provided by <tt>$!</tt>. This is particularly important when <tt>$!</tt> is set to <code>EVMSERR</code>. </p>
 <p> Under OS/2, <tt>$^E</tt> is set to the error code of the last call to OS/2 API either via CRT, or directly from perl. </p>
@@ -845,8 +773,7 @@ gamma delta
 <p> This variable was added in Perl 5.003. </p>
 <p> Mnemonic: Extra error explanation.</p>
 <dt>$EXCEPTIONS_BEING_CAUGHT</dt>
-<dd>
-</dd><dt>$^S</dt>
+<dt>$^S</dt>
 <dd> Current state of the interpreter. </dd>
 <p>$ ^ S State&#8211; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -undef Parsing module, eval, or main program true(1) Executing an eval<br/>
                                                                                                                 false(0) Otherwise</p>
@@ -854,8 +781,7 @@ gamma delta
 <p> The English name <tt>$EXCEPTIONS_BEING_CAUGHT</tt> is slightly misleading, because the <tt>&quot;undef&quot;</tt> value does not indicate whether exceptions are being caught, since compilation of the main program does not catch exceptions. </p>
 <p> This variable was added in Perl 5.004.</p>
 <dt>$WARNING</dt>
-<dd>
-</dd><dt>$^W</dt>
+<dt>$^W</dt>
 <dd> The current value of the warning switch, initially true if <code>-w</code> was used, false otherwise, but directly modifiable. </dd>
 <p> See also warnings. </p>
 <p> Mnemonic: related to the <code>-w</code> switch.</p>
@@ -863,10 +789,8 @@ gamma delta
 <dd> The current set of warning checks enabled by the <tt>&quot;use warnings&quot;</tt> pragma. It has the same scoping as the <tt>$^H</tt> and <tt>&quot;%^H&quot;</tt> variables. The exact values are considered internal to the warnings pragma and may change between versions of Perl. </dd>
 <p> This variable was added in Perl v5.6.0.</p>
 <dt>$OS_ERROR</dt>
-<dd>
-</dd><dt>$ERRNO</dt>
-<dd>
-</dd><dt>$!</dt>
+<dt>$ERRNO</dt>
+<dt>$!</dt>
 <dd> When referenced, <tt>$!</tt> retrieves the current value of the C <tt>&quot;errno&quot;</tt> integer variable. If <tt>$!</tt> is assigned a numerical value, that value is stored in <tt>&quot;errno&quot;</tt>. When referenced as a string, <tt>$!</tt> yields the system error string corresponding to <tt>&quot;errno&quot;</tt>. </dd>
 <p> Many system or library calls set <tt>&quot;errno&quot;</tt> if they fail, to indicate the cause of failure. They usually do <code>not</code> set <tt>&quot;errno&quot;</tt> to zero if they succeed. This means <tt>&quot;errno&quot;</tt>, hence <tt>$!</tt>, is meaningful only <i>immediately</i> after a <code>failure</code>: </p>
 <p>if (open my $fh, &#8220;&lt;&#8220;, $filename) {<br/>
@@ -882,15 +806,12 @@ gamma delta
 <p> Here, <i>meaningless</i> means that <tt>$!</tt> may be unrelated to the outcome of the <tt>&quot;open()&quot;</tt> operator. Assignment to <tt>$!</tt> is similarly ephemeral. It can be used immediately before invoking the <tt>&quot;die()&quot;</tt> operator, to set the exit value, or to inspect the system error string corresponding to error <i>n</i>, or to restore <tt>$!</tt> to a meaningful state. </p>
 <p> Mnemonic: What just went bang?</p>
 <dt>%OS_ERROR</dt>
-<dd>
-</dd><dt>%ERRNO</dt>
-<dd>
-</dd><dt>%!</dt>
+<dt>%ERRNO</dt>
+<dt>%!</dt>
 <dd> Each element of <tt>&quot;%!&quot;</tt> has a true value only if <tt>$!</tt> is set to that value. For example, <tt>$!{ENOENT}</tt> is true if and only if the current value of <tt>$!</tt> is <tt>&quot;ENOENT&quot;</tt>; that is, if the most recent error was &#8220;No such file or directory&#8221; (or its moral equivalent: not all operating systems give that exact error, and certainly not all languages). The specific true value is not guaranteed, but in the past has generally been the numeric value of <tt>$!</tt>. To check if a particular key is meaningful on your system, use <tt>&quot;exists $!{the_key}&quot;</tt>; for a list of legal keys, use <tt>&quot;keys %!&quot;</tt>. See Errno for more information, and also see &#8220;$!&#8221;. </dd>
 <p> This variable was added in Perl 5.005.</p>
 <dt>$CHILD_ERROR</dt>
-<dd>
-</dd><dt>$?</dt>
+<dt>$?</dt>
 <dd> The status returned by the last pipe close, backtick (<tt>&quot;``&quot;</tt>) command, successful call to <tt>&quot;wait()&quot;</tt> or <tt>&quot;waitpid()&quot;</tt>, or from the <tt>&quot;system()&quot;</tt> operator. This is just the 16-bit status word returned by the traditional Unix <tt>&quot;wait()&quot;</tt> system call (or else is made up to look like it). Thus, the exit value of the subprocess is really (<tt>&quot;$? &gt;&gt; 8&quot;</tt>), and <tt>&quot;$? &amp; 127&quot;</tt> gives which signal, if any, the process died from, and <tt>&quot;$? &amp; 128&quot;</tt> reports whether there was a core dump. </dd>
 <p> Additionally, if the <tt>&quot;h_errno&quot;</tt> variable is supported in C, its value is returned via <tt>$?</tt> if any <tt>&quot;gethost*()&quot;</tt> function fails. </p>
 <p> If you have installed a signal handler for <tt>&quot;SIGCHLD&quot;</tt>, the value of <tt>$?</tt> will usually be wrong outside that handler. </p>
@@ -903,8 +824,7 @@ gamma delta
 <p> Under VMS, the pragma <tt>&quot;use vmsish 'status'&quot;</tt> makes <tt>$?</tt> reflect the actual VMS exit status, instead of the default emulation of POSIX status; see &#8220;$?&#8221; in perlvms for details. </p>
 <p> Mnemonic: similar to <code>sh</code> and <code>ksh</code>.</p>
 <dt>$EVAL_ERROR</dt>
-<dd>
-</dd><dt>$@</dt>
+<dt>$@</dt>
 <dd> The Perl error from the last <tt>&quot;eval&quot;</tt> operator, i.e. the last exception that was caught. For <tt>&quot;eval BLOCK&quot;</tt>, this is either a runtime error message or the string or reference <tt>&quot;die&quot;</tt> was called with. The <tt>&quot;eval STRING&quot;</tt> form also catches syntax errors and other compile time exceptions. </dd>
 <p> If no error occurs, <tt>&quot;eval&quot;</tt> sets <tt>$@</tt> to the empty string. </p>
 <p> Warning messages are not collected in this variable. You can, however, set up a routine to process warnings by setting <tt>$SIG{__WARN__}</tt> as described in &#8220;%SIG&#8221;. </p>
@@ -913,13 +833,11 @@ gamma delta
 <p> These variables provide information about the current interpreter state.</p>
 <dl>
 <dt>$COMPILING</dt>
-<dd>
-</dd><dt>$^C</dt>
+<dt>$^C</dt>
 <dd> The current value of the flag associated with the <code>-c</code> switch. Mainly of use with <code>-MO=&#8230;</code> to allow code to alter its behavior when being compiled, such as for example to <tt>&quot;AUTOLOAD&quot;</tt> at compile time rather than normal, deferred loading. Setting <tt>&quot;$^C = 1&quot;</tt> is similar to calling <tt>&quot;B::minus_c&quot;</tt>. </dd>
 <p> This variable was added in Perl v5.6.0.</p>
 <dt>$DEBUGGING</dt>
-<dd>
-</dd><dt>$^D</dt>
+<dt>$^D</dt>
 <dd> The current value of the debugging flags. May be read or set. Like its command-line equivalent, you can use numeric or symbolic values, e.g. <tt>&quot;$^D = 10&quot;</tt> or <tt>&quot;$^D = &quot;st&quot;&quot;</tt>. See &quot;<code>-D</code><i>number</i>&quot; in perlrun. The contents of this variable also affects the debugger operation. See &#8220;Debugger Internals&#8221; in perldebguts. </dd>
 <p> Mnemonic: value of <code>-D</code> switch.</p>
 <dt>${^ENCODING}</dt>
@@ -955,8 +873,7 @@ gamma delta
 <dd> Global destruction.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Also note that there&#8217;s no value for UNITCHECK-blocks. That&#8217;s because those are run for each compilation unit individually, and therefore is not a global interpreter phase. </p>
 <p> Not every program has to go through each of the possible phases, but transition from one phase to another can only happen in the order described in the above list. </p>
 <p> An example of all of the phases Perl code can see: </p>

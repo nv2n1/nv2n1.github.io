@@ -13,8 +13,7 @@ description: "scsi_remove_host – remove a scsi host"
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>a pointer to a scsi host to remove</dd></dl>
+<dd>a pointer to a scsi host to remove</dd></dl>
 <h2>Authors</h2>
 <p><code>James Bottomley</code> &lt;James.Bottomley [at] hansenpartnership.com&gt;</p>
 <dl>

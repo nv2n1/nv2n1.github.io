@@ -23,15 +23,15 @@ description: "rosdep – rosdep command"
 <p> <code>what-needs &lt;rosdeps&gt;&#8230;</code> Print a list of packages that declare a rosdep on (at least one of) &lt;rosdeps&gt; </p>
 <p> <code>where-defined &lt;rosdeps&gt;&#8230;</code> Print a list of YAML files that declare a rosdep on (at least one of) &lt;rosdeps&gt;</p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;os=OS_NAME:OS_VERSION</code> Override OS name and version (colon-separated), e.g. ubuntu:lucid </p>
-<p> <code>-i, &#8211;include_duplicates</code> Do not deduplicate </p>
-<p> <code>-a, &#8211;all</code> Select all ROS packages. Only valid for commands that take &lt;packages&gt; as arguments. </p>
-<p> <code>-h, &#8211;help</code> Show usage information </p>
-<p> <code>-v, &#8211;verbose</code> Enable verbose output</p>
+<p> <code>--os=OS_NAME:OS_VERSION</code> Override OS name and version (colon-separated), e.g. ubuntu:lucid </p>
+<p> <code>-i, --include_duplicates</code> Do not deduplicate </p>
+<p> <code>-a, --all</code> Select all ROS packages. Only valid for commands that take &lt;packages&gt; as arguments. </p>
+<p> <code>-h, --help</code> Show usage information </p>
+<p> <code>-v, --verbose</code> Enable verbose output</p>
 <h2>INSTALL OPTIONS</h2>
-<p> <code>&#8211;reinstall</code> (re)install all dependencies, even if already installed </p>
-<p> <code>-y, &#8211;default-yes</code> Tell the package manager to default to y or fail when installing </p>
-<p> <code>-s, &#8211;simulate</code> Simulate install </p>
+<p> <code>--reinstall</code> (re)install all dependencies, even if already installed </p>
+<p> <code>-y, --default-yes</code> Tell the package manager to default to y or fail when installing </p>
+<p> <code>-s, --simulate</code> Simulate install </p>
 <p> <code>-r</code> Continue installing despite errors.</p>
 <h2>AUTHOR</h2>
 <p> Tully Foote, Ken Conley</p>

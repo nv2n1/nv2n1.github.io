@@ -5,6 +5,7 @@ name: "gnutls_ocsp_resp_get_signature"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gnutls_ocsp_resp_get_signature/"
+description: "gnutls_ocsp_resp_get_signature - API function #include <gnutls/ocsp.h> int gnutls_ocsp_resp_get_signature(gnutls_ocsp_resp_t resp , gnutls_datum_t * sig );"
 ---
 
 <p> gnutls_ocsp_resp_get_signature - API function  </p>

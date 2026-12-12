@@ -37,7 +37,7 @@ description: "luajit – Just-In-Time Compiler for the Lua Language"
 <dd> Ignore environment variables.</dd>
 <dt><code>&#8212;</code></dt>
 <dd> Stop processing options.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Read script from stdin instead.</dd></dl>
 <p> After all options are processed, the given <i>script</i> is run. The arguments are passed in the global <i>arg</i> table. </p>
 <p> Interactive mode is only entered, if no <i>script</i> and no <code>-e</code> option is given. Interactive mode can be left with EOF (<i>Ctrl-Z</i><code>). </code></p>
@@ -46,7 +46,7 @@ description: "luajit – Just-In-Time Compiler for the Lua Language"
 <dt>luajit hello.lua world</dt>
 <dd>
 <p> Prints &quot;Hello world&quot;, assuming <i>hello.lua</i> contains: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>print(&quot;Hello&quot;, arg[1])</p>
+<p>&nbsp;&nbsp;print(&quot;Hello&quot;, arg[1])</p>
 </dd><dt>luajit -e &quot;local x=0; for i=1,1e9 do x=x+i end; print(x)&quot;</dt>
 <dd>
 <p> Calculates the sum of the numbers from 1 to 1000000000.<br/>

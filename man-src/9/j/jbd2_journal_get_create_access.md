@@ -13,8 +13,7 @@ description: "jbd2_journal_get_create_access – notify intent to use newly crea
 <h2>Arguments</h2>
 <p><i>handle</i></p>
 <dl>
-<dd>
-</dd><dd>transaction to new buffer to</dd></dl>
+<dd>transaction to new buffer to</dd></dl>
 <p> <i>bh</i></p>
 <dl>
 <dd>new buffer.</dd></dl>

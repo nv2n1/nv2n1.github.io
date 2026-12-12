@@ -15,23 +15,23 @@ description: "BMP – Media Player"
 <p> <i>BMP</i> is a media player</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd> Show help options</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Display version and paths/files used by the current BMPx installation</dd>
-<dt><code>-c, &#8211;configure</code></dt>
+<dt><code>-c, --configure</code></dt>
 <dd> Prints the arguments passed to configure for the installed version of BMPx</dd>
-<dt><code>-n, &#8211;no-network</code></dt>
+<dt><code>-n, --no-network</code></dt>
 <dd> Start BMPx in &quot;offline&quot; mode, that is, don&#8217;t enable network dependent sources (Last.fm, Radios), and don&#8217;t use network dependent services (Musicbrainz)</dd>
-<dt><code>-u, &#8211;uris</code></dt>
+<dt><code>-u, --uris</code></dt>
 <dd> Parse the command line arguments as URIs to play (this is the default anyway so this option shouldn&#8217;t be really needed; legacy reasons)</dd>
-<dt><code>-f, &#8211;files</code></dt>
+<dt><code>-f, --files</code></dt>
 <dd> By default, beep-media-player-2 will expect the arguments passed to it on the commandline without options to be URIs (e.g. file:///music/file.ogg, or <a rel="nofollow" href="http://somehost.com/stream.ogg">http://somehost.com/stream.ogg</a>); using this switch will make it treat the arguments as filenames of locally (on this host) acecssible files instead</dd>
-<dt><code>&#8211;ppaus</code></dt>
+<dt><code>--ppaus</code></dt>
 <dd> Pause/Resume Playback</dd>
-<dt><code>&#8211;ppnext</code></dt>
+<dt><code>--ppnext</code></dt>
 <dd> Skip to the next Track/Item</dd>
-<dt><code>&#8211;pprev</code></dt>
+<dt><code>--pprev</code></dt>
 <dd> Skip to the previous Track/Item</dd></dl>
 <h2>FILES/PATHS</h2>
 <dl>

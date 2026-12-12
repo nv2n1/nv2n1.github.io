@@ -38,11 +38,11 @@ description: "glite-lb-logd – local logger daemon"
 <dd>Print version and exit. </dd>
 <dt><code>-h</code>, &#8211;help</dt>
 <dd>Print help and exit. </dd>
-<dt><code>&#8211;noAuth</code></dt>
+<dt><code>--noAuth</code></dt>
 <dd>Don&#8217;t require valid X509 credentials to run the daemon. Used for debugging only. </dd>
-<dt><code>&#8211;noIPC</code></dt>
+<dt><code>--noIPC</code></dt>
 <dd>Don&#8217;t send messages to interlogger. </dd>
-<dt><code>&#8211;noParse</code></dt>
+<dt><code>--noParse</code></dt>
 <dd>Don&#8217;t parse messages for correctness. Dangerous, for debugging only! Don&#8217;t use at all. </dd>
 </dl>
 <h2>Files</h2>
@@ -52,7 +52,7 @@ description: "glite-lb-logd – local logger daemon"
 <dt><i>/var/spool/glite/lb-locallogger/dglogd.log*</i></dt>
 <dd>Default location of the event storage files.</dd>
 <dt>No configuration files needed.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Environment</h2>
 <dl>
 <dt><code>X509_USER_KEY</code></dt>

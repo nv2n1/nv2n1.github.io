@@ -117,29 +117,29 @@ description: "guestfish – the guest filesystem shell"
 <dd> <p> Displays general help on options. </p>
  </dd>
 <dt><code>-h</code></dt>
-<dd>  </dd>
+
 <dt><code>--cmd-help</code></dt>
 <dd> <p> Lists all available guestfish commands. </p>
  </dd>
 <dt><code>-h cmd</code></dt>
-<dd>  </dd>
+
 <dt><code>--cmd-help cmd</code></dt>
 <dd> <p> Displays detailed help on a single command <code>&quot;cmd&quot;</code>. </p>
  </dd>
 <dt><code>-a image</code></dt>
-<dd>  </dd>
+
 <dt><code>--add image</code></dt>
 <dd> <p> Add a block device or virtual machine image to the shell. </p>
 <p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>--format=..</i> option. </p>
 <p> Using this flag is mostly equivalent to using the <code>&quot;add&quot;</code> command, with <code>&quot;readonly:true&quot;</code> if the <i>--ro</i> flag was given, and with <code>&quot;format:...&quot;</code> if the <i>--format=...</i> flag was given. </p>
  </dd>
 <dt><code>-a </code><code>URI</code></dt>
-<dd>  </dd>
+
 <dt><code>--add </code><code>URI</code></dt>
 <dd> <p> Add a remote disk. See ``ADDING REMOTE STORAGE&#8217;&#8216;. </p>
  </dd>
 <dt><code>-c </code><code>URI</code></dt>
-<dd>  </dd>
+
 <dt><code>--connect </code><code>URI</code></dt>
 <dd> <p> When used in conjunction with the <i>-d</i> option, this specifies the libvirt URI to use. The default is to use the default libvirt connection. </p>
  </dd>
@@ -147,7 +147,7 @@ description: "guestfish – the guest filesystem shell"
 <dd> <p> If using the <i>--listen</i> option and a csh-like shell, use this option. See section ``REMOTE CONTROL AND CSH&#8217;&#8216; below. </p>
  </dd>
 <dt><code>-d libvirt-domain</code></dt>
-<dd>  </dd>
+
 <dt><code>--domain libvirt-domain</code></dt>
 <dd> <p> Add disks from the named libvirt domain. If the <i>--ro</i> option is also used, then any libvirt domain can be used. However in write mode, only libvirt domains which are shut down can be named here. </p>
 <p> Domain UUIDs can be used instead of names. </p>
@@ -157,14 +157,14 @@ description: "guestfish – the guest filesystem shell"
 <dd> <p> When prompting for keys and passphrases, guestfish normally turns echoing off so you cannot see what you are typing. If you are not worried about Tempest attacks and there is no one else in the room you can specify this flag to see what you are typing. </p>
  </dd>
 <dt><code>-f file</code></dt>
-<dd>  </dd>
+
 <dt><code>--file file</code></dt>
 <dd> <p> Read commands from <code>&quot;file&quot;</code>. To write pure guestfish scripts, use: </p>
 <pre><code> #!/usr/bin/guestfish -f
 </code></pre>
  </dd>
 <dt><code>--format=raw|qcow2|..</code></dt>
-<dd>  </dd>
+
 <dt><code>--format</code></dt>
 <dd> <p> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>--format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </p>
 <p> For example: </p>
@@ -177,7 +177,7 @@ description: "guestfish – the guest filesystem shell"
 <p> If you have untrusted raw-format guest disk images, you should use this option to specify the disk format. This avoids a possible security problem with malicious guests (CVE-2010-3851). See also ``add&#8217;&#8216;. </p>
  </dd>
 <dt><code>-i</code></dt>
-<dd>  </dd>
+
 <dt><code>--inspector</code></dt>
 <dd> <p> Using <i><a href="/docs/linux/man/1-virt-inspector/">virt-inspector</a></i>(1) code, inspect the disks looking for an operating system and mount filesystems as they would be mounted on the real virtual machine. </p>
 <p> Typical usage is either: </p>
@@ -205,7 +205,7 @@ description: "guestfish – the guest filesystem shell"
 <dd> <p> Connect to a live virtual machine. (Experimental, see ``ATTACHING TO RUNNING DAEMONS&#8217;&#8216; in <i>guestfs</i>(3)). </p>
  </dd>
 <dt><code>-m dev[:mountpoint[:options[:fstype]]]</code></dt>
-<dd>  </dd>
+
 <dt><code>--mount dev[:mountpoint[:options[:fstype]]]</code></dt>
 <dd> <p> Mount the named partition or logical volume on the given mountpoint. </p>
 <p> If the mountpoint is omitted, it defaults to <i>/</i>. </p>
@@ -222,14 +222,14 @@ description: "guestfish – the guest filesystem shell"
 <dd> <p> Enable QEMU user networking in the guest. </p>
  </dd>
 <dt><code>-N [filename=]type</code></dt>
-<dd>  </dd>
+
 <dt><code>--new [filename=]type</code></dt>
-<dd>  </dd>
+
 <dt><code>-N help</code></dt>
 <dd> <p> Prepare a fresh disk image formatted as ``type&#8217;&#8216;. This is an alternative to the <i>-a</i> option: whereas <i>-a</i> adds an existing disk, <i>-N</i> creates a preformatted disk with a filesystem and adds it. See ``PREPARED DISK IMAGES&#8217;&#8216; below. </p>
  </dd>
 <dt><code>-n</code></dt>
-<dd>  </dd>
+
 <dt><code>--no-sync</code></dt>
 <dd> <p> Disable autosync. This is enabled by default. See the discussion of autosync in the <i>guestfs</i>(3) manpage. </p>
  </dd>
@@ -254,7 +254,7 @@ description: "guestfish – the guest filesystem shell"
 <dd> <p> Send remote commands to <code>$GUESTFISH_PID</code> or <code>&quot;pid&quot;</code>. See section ``REMOTE CONTROL GUESTFISH OVER A SOCKET&#8217;&#8216; below. </p>
  </dd>
 <dt><code>-r</code></dt>
-<dd>  </dd>
+
 <dt><code>--ro</code></dt>
 <dd> <p> This changes the <i>-a</i>, <i>-d</i> and <i>-m</i> options so that disks are added and mounts are done read-only. </p>
 <p> The option must always be used if the disk image or virtual machine might be running, and is generally recommended in cases where you don&#8217;t need write access to the disk. </p>
@@ -265,17 +265,17 @@ description: "guestfish – the guest filesystem shell"
 <dd> <p> This option is provided for backwards compatibility and does nothing. </p>
  </dd>
 <dt><code>-v</code></dt>
-<dd>  </dd>
+
 <dt><code>--verbose</code></dt>
 <dd> <p> Enable very verbose messages. This is particularly useful if you find a bug. </p>
  </dd>
 <dt><code>-V</code></dt>
-<dd>  </dd>
+
 <dt><code>--version</code></dt>
 <dd> <p> Display the guestfish / libguestfs version number and exit. </p>
  </dd>
 <dt><code>-w</code></dt>
-<dd>  </dd>
+
 <dt><code>--rw</code></dt>
 <dd> <p> This changes the <i>-a</i>, <i>-d</i> and <i>-m</i> options so that disks are added and mounts are done read-write. </p>
 <p> See ``OPENING DISKS FOR READ AND WRITE&#8217;&#8216; below. </p>
@@ -755,7 +755,7 @@ description: "guestfish – the guest filesystem shell"
 <dd> <p> A literal backslash character. </p>
  </dd>
 <dt>\[</dt>
-<dd>  </dd>
+
 <dt>\]</dt>
 <dd> <p> (These should only be used in <code>&quot;GUESTFISH_PS1&quot;</code>.) </p>
 <p> Place non-printing characters (eg. terminal control codes for colours) between <code>&quot;\[...\]&quot;</code>. What this does it to tell the <i><a href="/docs/linux/man/3-readline/">readline</a></i>(3) library that it should treat this subsequence as zero-width, so that command-line redisplay, editing etc works. </p>
@@ -1060,7 +1060,7 @@ description: "guestfish – the guest filesystem shell"
 <p> See also: ``REMOTE STORAGE&#8217;&#8216; in <i>guestfs</i>(3). </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&quot;protocol = &quot;file&quot;&quot;</dt>
 <dd> <p> <i>filename</i> is interpreted as a local file or device. This is the default if the optional protocol parameter is omitted. </p>
@@ -1075,7 +1075,7 @@ description: "guestfish – the guest filesystem shell"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&quot;server&quot;</dt>
 <dd> <p> For protocols which require access to a remote server, this is a list of server(s). </p>
 <pre><code> Protocol Number of servers required
@@ -1105,7 +1105,7 @@ description: "guestfish – the guest filesystem shell"
 <dd> <p> Choose whether or not libguestfs will obey sync operations (safe but slow) or not (unsafe but fast). The possible values for this string are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&quot;cachemode = &quot;writeback&quot;&quot;</dt>
 <dd> <p> This is the default. </p>
@@ -1117,13 +1117,13 @@ description: "guestfish – the guest filesystem shell"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&quot;discard&quot;</dt>
 <dd> <p> Enable or disable discard (a.k.a. trim or unmap) support on this drive. If enabled, operations such as ``fstrim&#8217;&#8216; will be able to discard / make thin / punch holes in the underlying host file or device. </p>
 <p> Possible discard settings are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&quot;discard = &quot;disable&quot;&quot;</dt>
 <dd> <p> Disable discard support. This is the default. </p>
@@ -1137,7 +1137,7 @@ description: "guestfish – the guest filesystem shell"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&quot;copyonread&quot;</dt>
 <dd> <p> The boolean parameter <code>&quot;copyonread&quot;</code> enables copy-on-read support. This only affects disk formats which have backing files, and causes reads to be stored in the overlay layer, speeding up multiple reads of the same area of disk. </p>
 <p> The default is false. </p>
@@ -1618,12 +1618,12 @@ description: "guestfish – the guest filesystem shell"
 <p> This utility function is useful when displaying device names to the user. It takes a number of irregular device names and returns them in a consistent format: </p>
 <dl>
 <dt><i>/dev/hdX</i></dt>
-<dd>  </dd>
+
 <dt><i>/dev/vdX</i></dt>
 <dd> <p> These are returned as <i>/dev/sdX</i>. Note this works for device names and partition names. This is approximately the reverse of the algorithm described in ``BLOCK DEVICE NAMING&#8217;&#8216; in <i>guestfs</i>(3). </p>
  </dd>
 <dt><i>/dev/mapper/VG-LV</i></dt>
-<dd>  </dd>
+
 <dt><i>/dev/dm-N</i></dt>
 <dd> <p> Converted to <i>/dev/VG/LV</i> form using ``lvm-canonical-lv-name&#8217;&#8216;. </p>
  </dd></dl>
@@ -3631,7 +3631,7 @@ description: "guestfish – the guest filesystem shell"
 <dd> <p> Flags associated with this device. This is a string containing (in no specific order) zero or more of the following flags: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&quot;W&quot;</dt>
 <dd> <p> write-mostly </p>
@@ -3647,7 +3647,7 @@ description: "guestfish – the guest filesystem shell"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <p> This command depends on the feature <code>&quot;mdadm&quot;</code>. See also ``feature-available&#8217;&#8216;.  </p>
 <h3>md-stop</h3>
@@ -4052,13 +4052,13 @@ description: "guestfish – the guest filesystem shell"
 <p> Possible values for <code>&quot;parttype&quot;</code> are: </p>
 <dl>
 <dt><code>efi</code></dt>
-<dd>  </dd>
+
 <dt><code>gpt</code></dt>
 <dd> <p> Intel EFI / GPT partition table. </p>
 <p> This is recommended for &gt;= 2 TB partitions that will be accessed from Linux and Intel-based Mac OS X.  It also has limited backwards compatibility with the <code>&quot;mbr&quot;</code> format. </p>
  </dd>
 <dt><code>mbr</code></dt>
-<dd>  </dd>
+
 <dt><code>msdos</code></dt>
 <dd> <p> The standard PC ``Master Boot Record&#8217;&#8216; (MBR) format used by MS-DOS and Windows. This partition type will <code>only</code> work for device sizes up to 2 TB.  For large disks we recommend using <code>&quot;gpt&quot;</code>. </p>
  </dd></dl>
@@ -4068,7 +4068,7 @@ description: "guestfish – the guest filesystem shell"
 <dd> <p> AIX disk labels. </p>
  </dd>
 <dt><code>amiga</code></dt>
-<dd>  </dd>
+
 <dt><code>rdb</code></dt>
 <dd> <p> Amiga ``Rigid Disk Block&#8217;&#8216; format. </p>
  </dd>
@@ -4555,23 +4555,23 @@ description: "guestfish – the guest filesystem shell"
 <p> The <code>&quot;creds&quot;</code> list must be a non-empty list of strings. Possible strings are: </p>
 <dl>
 <dt>&quot;username&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;authname&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;language&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;cnonce&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;passphrase&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;echoprompt&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;noechoprompt&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;realm&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;external&quot;</dt>
-<dd>  </dd></dl>
+</dl>
 <p> See libvirt documentation for the meaning of these credential types. </p>
 <p> See ``LIBVIRT AUTHENTICATION&#8217;&#8216; in <i>guestfs</i>(3) for documentation and example code.  </p>
 <h3>set-memsize</h3>
@@ -4978,7 +4978,7 @@ description: "guestfish – the guest filesystem shell"
 <dd> <p> Set the last mounted directory. This is the same as the tune2fs <code>&quot;-M&quot;</code> option. </p>
  </dd>
 <dt>&quot;reservedblockscount&quot; Set the number of reserved filesystem blocks. This is the same as the tune2fs &quot;-r&quot; option.</dt>
-<dd>  </dd>
+
 <dt>&quot;user&quot;</dt>
 <dd> <p> Set the user who can use the reserved filesystem blocks. This is the same as the tune2fs <code>&quot;-u&quot;</code> option except that it can only be specified as a number. </p>
  </dd></dl>
@@ -5237,7 +5237,7 @@ description: "guestfish – the guest filesystem shell"
 </code></pre>
 <p> <code>&quot;pathordevice&quot;</code> is a mounted XFS filesystem or a device containing an XFS filesystem. This command returns the geometry of the filesystem. </p>
 <p> The returned struct contains geometry information. Missing fields are returned as <code>&quot;-1&quot;</code> (for numeric fields) or empty string. </p>
-<p> This command depends on the feature <code>&quot;xfs&quot;</code>. See also ``feature-available&#8217;&#8216;. &nbsp;<wbr> </p>
+<p> This command depends on the feature <code>&quot;xfs&quot;</code>. See also ``feature-available&#8217;&#8216;. &nbsp; </p>
 <h3>xfs-repair</h3>
 <pre><code> xfs-repair device [forcelogzero:true|false] [nomodify:true|false] [noprefetch:true|false] [forcegeometry:true|false] [maxmem:N] [ihashsize:N] [bhashsize:N] [agstride:N] [logdev:..] [rtdev:..]
 </code></pre>
@@ -5246,60 +5246,60 @@ description: "guestfish – the guest filesystem shell"
 <p> Regardless, the filesystem to be repaired must be unmounted, otherwise, the resulting filesystem may be inconsistent or corrupt. </p>
 <p> The returned status indicates whether filesystem corruption was detected (returns <code>1</code>) or was not detected (returns <code>0</code>). </p>
 <p> This command has one or more optional arguments. See ``OPTIONAL ARGUMENTS&#8217;&#8216;. </p>
-<p> This command depends on the feature <code>&quot;xfs&quot;</code>. See also ``feature-available&#8217;&#8216;. &nbsp;<wbr> </p>
+<p> This command depends on the feature <code>&quot;xfs&quot;</code>. See also ``feature-available&#8217;&#8216;. &nbsp; </p>
 <h3>zegrep</h3>
 <pre><code> zegrep regex path
 </code></pre>
 <p> This calls the external <code>&quot;zegrep&quot;</code> program and returns the matching lines. </p>
 <p> Because of the message protocol, there is a transfer limit of somewhere between 2MB and 4MB. See ``PROTOCOL LIMITS&#8217;&#8216; in <i>guestfs</i>(3). </p>
 <p> <i>This function is deprecated.</i> In new code, use the ``grep&#8217;&#8216; call instead. </p>
-<p> Deprecated functions will not be removed from the API, but the fact that they are deprecated indicates that there are problems with correct use of these functions. &nbsp;<wbr> </p>
+<p> Deprecated functions will not be removed from the API, but the fact that they are deprecated indicates that there are problems with correct use of these functions. &nbsp; </p>
 <h3>zegrepi</h3>
 <pre><code> zegrepi regex path
 </code></pre>
 <p> This calls the external <code>&quot;zegrep -i&quot;</code> program and returns the matching lines. </p>
 <p> Because of the message protocol, there is a transfer limit of somewhere between 2MB and 4MB. See ``PROTOCOL LIMITS&#8217;&#8216; in <i>guestfs</i>(3). </p>
 <p> <i>This function is deprecated.</i> In new code, use the ``grep&#8217;&#8216; call instead. </p>
-<p> Deprecated functions will not be removed from the API, but the fact that they are deprecated indicates that there are problems with correct use of these functions. &nbsp;<wbr> </p>
+<p> Deprecated functions will not be removed from the API, but the fact that they are deprecated indicates that there are problems with correct use of these functions. &nbsp; </p>
 <h3>zero</h3>
 <pre><code> zero device
 </code></pre>
 <p> This command writes zeroes over the first few blocks of <code>&quot;device&quot;</code>. </p>
 <p> How many blocks are zeroed isn&#8217;t specified (but it&#8217;s <i>not</i> enough to securely wipe the device). It should be sufficient to remove any partition tables, filesystem superblocks and so on. </p>
 <p> If blocks are already zero, then this command avoids writing zeroes. This prevents the underlying device from becoming non-sparse or growing unnecessarily. </p>
-<p> See also: ``zero-device&#8217;&#8216;, ``scrub-device&#8217;&#8216;, ``is-zero-device&#8217;&#8216; &nbsp;<wbr> </p>
+<p> See also: ``zero-device&#8217;&#8216;, ``scrub-device&#8217;&#8216;, ``is-zero-device&#8217;&#8216; &nbsp; </p>
 <h3>zero-device</h3>
 <pre><code> zero-device device
 </code></pre>
 <p> This command writes zeroes over the entire <code>&quot;device&quot;</code>. Compare with ``zero&#8217;&#8216; which just zeroes the first few blocks of a device. </p>
-<p> If blocks are already zero, then this command avoids writing zeroes. This prevents the underlying device from becoming non-sparse or growing unnecessarily. &nbsp;<wbr> </p>
+<p> If blocks are already zero, then this command avoids writing zeroes. This prevents the underlying device from becoming non-sparse or growing unnecessarily. &nbsp; </p>
 <h3>zero-free-space</h3>
 <pre><code> zero-free-space directory
 </code></pre>
 <p> Zero the free space in the filesystem mounted on <i>directory</i>. The filesystem must be mounted read-write. </p>
 <p> The filesystem contents are not affected, but any free space in the filesystem is freed. </p>
-<p> Free space is not ``trimmed&#8217;&#8216;. You may want to call ``fstrim&#8217;&#8216; either as an alternative to this, or after calling this, depending on your requirements. &nbsp;<wbr> </p>
+<p> Free space is not ``trimmed&#8217;&#8216;. You may want to call ``fstrim&#8217;&#8216; either as an alternative to this, or after calling this, depending on your requirements. &nbsp; </p>
 <h3>zerofree</h3>
 <pre><code> zerofree device
 </code></pre>
 <p> This runs the <i>zerofree</i> program on <code>&quot;device&quot;</code>. This program claims to zero unused inodes and disk blocks on an ext2/3 filesystem, thus making it possible to compress the filesystem more effectively. </p>
 <p> You should <code>not</code> run this program if the filesystem is mounted. </p>
 <p> It is possible that using this program can damage the filesystem or data on the filesystem. </p>
-<p> This command depends on the feature <code>&quot;zerofree&quot;</code>. See also ``feature-available&#8217;&#8216;. &nbsp;<wbr> </p>
+<p> This command depends on the feature <code>&quot;zerofree&quot;</code>. See also ``feature-available&#8217;&#8216;. &nbsp; </p>
 <h3>zfgrep</h3>
 <pre><code> zfgrep pattern path
 </code></pre>
 <p> This calls the external <code>&quot;zfgrep&quot;</code> program and returns the matching lines. </p>
 <p> Because of the message protocol, there is a transfer limit of somewhere between 2MB and 4MB. See ``PROTOCOL LIMITS&#8217;&#8216; in <i>guestfs</i>(3). </p>
 <p> <i>This function is deprecated.</i> In new code, use the ``grep&#8217;&#8216; call instead. </p>
-<p> Deprecated functions will not be removed from the API, but the fact that they are deprecated indicates that there are problems with correct use of these functions. &nbsp;<wbr> </p>
+<p> Deprecated functions will not be removed from the API, but the fact that they are deprecated indicates that there are problems with correct use of these functions. &nbsp; </p>
 <h3>zfgrepi</h3>
 <pre><code> zfgrepi pattern path
 </code></pre>
 <p> This calls the external <code>&quot;zfgrep -i&quot;</code> program and returns the matching lines. </p>
 <p> Because of the message protocol, there is a transfer limit of somewhere between 2MB and 4MB. See ``PROTOCOL LIMITS&#8217;&#8216; in <i>guestfs</i>(3). </p>
 <p> <i>This function is deprecated.</i> In new code, use the ``grep&#8217;&#8216; call instead. </p>
-<p> Deprecated functions will not be removed from the API, but the fact that they are deprecated indicates that there are problems with correct use of these functions. &nbsp;<wbr> </p>
+<p> Deprecated functions will not be removed from the API, but the fact that they are deprecated indicates that there are problems with correct use of these functions. &nbsp; </p>
 <h3>zfile</h3>
 <pre><code> zfile meth path
 </code></pre>
@@ -5307,23 +5307,23 @@ description: "guestfish – the guest filesystem shell"
 <p> <code>&quot;method&quot;</code> must be one of <code>&quot;gzip&quot;</code>, <code>&quot;compress&quot;</code> or <code>&quot;bzip2&quot;</code>. </p>
 <p> Since 1.0.63, use ``file&#8217;&#8216; instead which can now process compressed files. </p>
 <p> <i>This function is deprecated.</i> In new code, use the ``file&#8217;&#8216; call instead. </p>
-<p> Deprecated functions will not be removed from the API, but the fact that they are deprecated indicates that there are problems with correct use of these functions. &nbsp;<wbr> </p>
+<p> Deprecated functions will not be removed from the API, but the fact that they are deprecated indicates that there are problems with correct use of these functions. &nbsp; </p>
 <h3>zgrep</h3>
 <pre><code> zgrep regex path
 </code></pre>
 <p> This calls the external <code>&quot;zgrep&quot;</code> program and returns the matching lines. </p>
 <p> Because of the message protocol, there is a transfer limit of somewhere between 2MB and 4MB. See ``PROTOCOL LIMITS&#8217;&#8216; in <i>guestfs</i>(3). </p>
 <p> <i>This function is deprecated.</i> In new code, use the ``grep&#8217;&#8216; call instead. </p>
-<p> Deprecated functions will not be removed from the API, but the fact that they are deprecated indicates that there are problems with correct use of these functions. &nbsp;<wbr> </p>
+<p> Deprecated functions will not be removed from the API, but the fact that they are deprecated indicates that there are problems with correct use of these functions. &nbsp; </p>
 <h3>zgrepi</h3>
 <pre><code> zgrepi regex path
 </code></pre>
 <p> This calls the external <code>&quot;zgrep -i&quot;</code> program and returns the matching lines. </p>
 <p> Because of the message protocol, there is a transfer limit of somewhere between 2MB and 4MB. See ``PROTOCOL LIMITS&#8217;&#8216; in <i>guestfs</i>(3). </p>
 <p> <i>This function is deprecated.</i> In new code, use the ``grep&#8217;&#8216; call instead. </p>
-<p> Deprecated functions will not be removed from the API, but the fact that they are deprecated indicates that there are problems with correct use of these functions. &nbsp;<wbr> </p>
+<p> Deprecated functions will not be removed from the API, but the fact that they are deprecated indicates that there are problems with correct use of these functions. &nbsp; </p>
 <h2>EXIT STATUS</h2>
-<p> guestfish returns 0 if the commands completed without error, or 1 if there was an error. &nbsp;<wbr> </p>
+<p> guestfish returns 0 if the commands completed without error, or 1 if there was an error. &nbsp; </p>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>
 <dt>EDITOR</dt>
@@ -5402,24 +5402,24 @@ description: "guestfish – the guest filesystem shell"
 <dd> <p> Libguestfs and guestfish may run some external programs, and rely on <code>$PATH</code> being set to a reasonable value. If using the libvirt backend, libvirt will not work at all unless <code>$PATH</code> contains the path of qemu/KVM. </p>
  </dd>
 <dt>SUPERMIN_KERNEL</dt>
-<dd>  </dd>
+
 <dt>SUPERMIN_KERNEL_VERSION</dt>
-<dd>  </dd>
+
 <dt>SUPERMIN_MODULES</dt>
 <dd> <p> These three environment variables allow the kernel that libguestfs uses in the appliance to be selected. If <code>$SUPERMIN_KERNEL</code> is not set, then the most recent host kernel is chosen. For more information about kernel selection, see <i><a href="/docs/linux/man/1-supermin/">supermin</a></i>(1). </p>
  </dd>
 <dt>TMPDIR</dt>
 <dd> <p> See ``LIBGUESTFS_CACHEDIR&#8217;&#8216;, ``LIBGUESTFS_TMPDIR&#8217;&#8216;. </p>
  </dd></dl>
-<p> &nbsp;<wbr> </p>
+<p> &nbsp; </p>
 <h2>FILES</h2>
 <dl>
 <dt>$XDG_CONFIG_HOME/libguestfs/libguestfs-tools.conf</dt>
-<dd>  </dd>
+
 <dt>$HOME/.libguestfs-tools.rc</dt>
-<dd>  </dd>
+
 <dt>$XDG_CONFIG_DIRS/libguestfs/libguestfs-tools.conf</dt>
-<dd>  </dd>
+
 <dt>/etc/libguestfs-tools.conf</dt>
 <dd> <p> This configuration file controls the default read-only or read-write mode (<i>--ro</i> or <i>--rw</i>). </p>
 <p> See <i>libguestfs-tools.conf</i>(5). </p>
@@ -5428,7 +5428,7 @@ description: "guestfish – the guest filesystem shell"
 <dd> <p> If compiled with GNU readline support, then the command history is saved in this file. </p>
  </dd>
 <dt>$HOME/.inputrc</dt>
-<dd>  </dd>
+
 <dt>/etc/inputrc</dt>
 <dd> <p> If compiled with GNU readline support, then these files can be used to configure readline. For further information, please see ``INITIALIZATION FILE&#8217;&#8216; in <i><a href="/docs/linux/man/3-readline/">readline</a></i>(3). </p>
 <p> To write rules which only apply to guestfish, use: </p>
@@ -5439,7 +5439,7 @@ description: "guestfish – the guest filesystem shell"
 <p> Variables that you can set in inputrc that change the behaviour of guestfish in useful ways include: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>completion-ignore-case (default: on)</dt>
 <dd> <p> By default, guestfish will ignore case when tab-completing paths on the disk. Use: </p>
@@ -5449,23 +5449,23 @@ description: "guestfish – the guest filesystem shell"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>test1.img</dt>
-<dd>  </dd>
+
 <dt>test2.img (etc)</dt>
 <dd> <p> When using the <i>-N</i> or <i>--new</i> option, the prepared disk or filesystem will be created in the file <i>test1.img</i> in the current directory. The second use of <i>-N</i> will use <i>test2.img</i> and so on. Any existing file with the same name will be overwritten. You can use a different filename by using the <code>&quot;filename=&quot;</code> prefix. </p>
  </dd></dl>
-<p> &nbsp;<wbr> </p>
+<p> &nbsp; </p>
 <h2>SEE ALSO</h2>
-<p> <i>guestfs</i>(3), <a rel="nofollow" href="http://libguestfs.org/,">http://libguestfs.org/,</a> <i><a href="/docs/linux/man/1-virt-alignment-scan/">virt-alignment-scan</a></i>(1), <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1), <i><a href="/docs/linux/man/1-virt-cat/">virt-cat</a></i>(1), <i><a href="/docs/linux/man/1-virt-copy-in/">virt-copy-in</a></i>(1), <i><a href="/docs/linux/man/1-virt-copy-out/">virt-copy-out</a></i>(1), <i><a href="/docs/linux/man/1-virt-customize/">virt-customize</a></i>(1), <i><a href="/docs/linux/man/1-virt-df/">virt-df</a></i>(1), <i><a href="/docs/linux/man/1-virt-diff/">virt-diff</a></i>(1), <i><a href="/docs/linux/man/1-virt-edit/">virt-edit</a></i>(1), <i><a href="/docs/linux/man/1-virt-filesystems/">virt-filesystems</a></i>(1), <i><a href="/docs/linux/man/1-virt-inspector/">virt-inspector</a></i>(1), <i><a href="/docs/linux/man/1-virt-list-filesystems/">virt-list-filesystems</a></i>(1), <i><a href="/docs/linux/man/1-virt-list-partitions/">virt-list-partitions</a></i>(1), <i><a href="/docs/linux/man/1-virt-log/">virt-log</a></i>(1), <i><a href="/docs/linux/man/1-virt-ls/">virt-ls</a></i>(1), <i><a href="/docs/linux/man/1-virt-make-fs/">virt-make-fs</a></i>(1), <i><a href="/docs/linux/man/1-virt-p2v/">virt-p2v</a></i>(1), <i><a href="/docs/linux/man/1-virt-rescue/">virt-rescue</a></i>(1), <i><a href="/docs/linux/man/1-virt-resize/">virt-resize</a></i>(1), <i><a href="/docs/linux/man/1-virt-sparsify/">virt-sparsify</a></i>(1), <i><a href="/docs/linux/man/1-virt-sysprep/">virt-sysprep</a></i>(1), <i><a href="/docs/linux/man/1-virt-tar/">virt-tar</a></i>(1), <i><a href="/docs/linux/man/1-virt-tar-in/">virt-tar-in</a></i>(1), <i><a href="/docs/linux/man/1-virt-tar-out/">virt-tar-out</a></i>(1), <i><a href="/docs/linux/man/1-virt-v2v/">virt-v2v</a></i>(1), <i><a href="/docs/linux/man/1-virt-win-reg/">virt-win-reg</a></i>(1), <i>libguestfs-tools.conf</i>(5), <i><a href="/docs/linux/man/1-display/">display</a></i>(1), <i><a href="/docs/linux/man/1-hexedit/">hexedit</a></i>(1), <i><a href="/docs/linux/man/1-supermin/">supermin</a></i>(1). &nbsp;<wbr> </p>
+<p> <i>guestfs</i>(3), <a rel="nofollow" href="http://libguestfs.org/,">http://libguestfs.org/,</a> <i><a href="/docs/linux/man/1-virt-alignment-scan/">virt-alignment-scan</a></i>(1), <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1), <i><a href="/docs/linux/man/1-virt-cat/">virt-cat</a></i>(1), <i><a href="/docs/linux/man/1-virt-copy-in/">virt-copy-in</a></i>(1), <i><a href="/docs/linux/man/1-virt-copy-out/">virt-copy-out</a></i>(1), <i><a href="/docs/linux/man/1-virt-customize/">virt-customize</a></i>(1), <i><a href="/docs/linux/man/1-virt-df/">virt-df</a></i>(1), <i><a href="/docs/linux/man/1-virt-diff/">virt-diff</a></i>(1), <i><a href="/docs/linux/man/1-virt-edit/">virt-edit</a></i>(1), <i><a href="/docs/linux/man/1-virt-filesystems/">virt-filesystems</a></i>(1), <i><a href="/docs/linux/man/1-virt-inspector/">virt-inspector</a></i>(1), <i><a href="/docs/linux/man/1-virt-list-filesystems/">virt-list-filesystems</a></i>(1), <i><a href="/docs/linux/man/1-virt-list-partitions/">virt-list-partitions</a></i>(1), <i><a href="/docs/linux/man/1-virt-log/">virt-log</a></i>(1), <i><a href="/docs/linux/man/1-virt-ls/">virt-ls</a></i>(1), <i><a href="/docs/linux/man/1-virt-make-fs/">virt-make-fs</a></i>(1), <i><a href="/docs/linux/man/1-virt-p2v/">virt-p2v</a></i>(1), <i><a href="/docs/linux/man/1-virt-rescue/">virt-rescue</a></i>(1), <i><a href="/docs/linux/man/1-virt-resize/">virt-resize</a></i>(1), <i><a href="/docs/linux/man/1-virt-sparsify/">virt-sparsify</a></i>(1), <i><a href="/docs/linux/man/1-virt-sysprep/">virt-sysprep</a></i>(1), <i><a href="/docs/linux/man/1-virt-tar/">virt-tar</a></i>(1), <i><a href="/docs/linux/man/1-virt-tar-in/">virt-tar-in</a></i>(1), <i><a href="/docs/linux/man/1-virt-tar-out/">virt-tar-out</a></i>(1), <i><a href="/docs/linux/man/1-virt-v2v/">virt-v2v</a></i>(1), <i><a href="/docs/linux/man/1-virt-win-reg/">virt-win-reg</a></i>(1), <i>libguestfs-tools.conf</i>(5), <i><a href="/docs/linux/man/1-display/">display</a></i>(1), <i><a href="/docs/linux/man/1-hexedit/">hexedit</a></i>(1), <i><a href="/docs/linux/man/1-supermin/">supermin</a></i>(1). &nbsp; </p>
 <h2>AUTHORS</h2>
-<p> Richard W.M. Jones (<code>&quot;rjones at redhat dot com&quot;</code>) &nbsp;<wbr> </p>
+<p> Richard W.M. Jones (<code>&quot;rjones at redhat dot com&quot;</code>) &nbsp; </p>
 <h2>COPYRIGHT</h2>
-<p> Copyright (C) 2009-2016 Red Hat Inc. &nbsp;<wbr> </p>
+<p> Copyright (C) 2009-2016 Red Hat Inc. &nbsp; </p>
 <h2>LICENSE</h2>
 <p> This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. </p>
 <p> This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details. </p>
-<p> You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA. &nbsp;<wbr> </p>
+<p> You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA. &nbsp; </p>
 <h2>BUGS</h2>
 <p> To get a list of bugs against libguestfs, use this link: <a rel="nofollow" href="https://bugzilla.redhat.com/buglist.cgi?component=libguestfs">https://bugzilla.redhat.com/buglist.cgi?component=libguestfs</a>&amp;product=Virtualization+Tools </p>
 <p> To report a new bug against libguestfs, use this link: <a rel="nofollow" href="https://bugzilla.redhat.com/enter_bug.cgi?component=libguestfs">https://bugzilla.redhat.com/enter_bug.cgi?component=libguestfs</a>&amp;product=Virtualization+Tools </p>

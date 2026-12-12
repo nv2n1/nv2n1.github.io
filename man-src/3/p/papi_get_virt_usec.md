@@ -28,14 +28,14 @@ Like the real time counters, this count is guaranteed to exist on every
 platform PAPI supports. However on some platforms, the resolution can be 
 as bad as 1/Hz as defined by the operating system.
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre> s = PAPI_get_virt_cyc();
  your_slow_code();
  e = PAPI_get_virt_cyc();
  printf(&quot;Process has run for cycles: %lld
 &quot;,e-s);
 * </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd>PAPIF </dd>

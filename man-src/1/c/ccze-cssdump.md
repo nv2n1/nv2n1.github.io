@@ -16,25 +16,22 @@ description: "ccze-cssdump – Dump CCZE color setup into CSS format"
 <h2>OPTIONS</h2>
 <p> This program follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code>-F, &#8211;rcfile </code><i>rcfile</i></dt>
+<dt><code>-F, --rcfile </code><i>rcfile</i></dt>
 <dd> Read <i>rcfile</i> as a configuration file upon startup.</dd>
-<dt><code>-l, &#8211;load</code></dt>
+<dt><code>-l, --load</code></dt>
 <dd> Load the default configuration files upon startup.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show summary of options and exit.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show version of program.</dd></dl>
 <h2>FILES</h2>
 <dl>
 <dt><i>/etc/colorizerc</i>, <i>$HOME/.colorizerc</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> These files are the default configuration files for <code>colorize</code>, and are parsed by <code>ccze</code> for the sake of full compatibility.</dd></dl>
+<dl>
+<dd> These files are the default configuration files for <code>colorize</code>, and are parsed by <code>ccze</code> for the sake of full compatibility.</dd></dl>
 <p> <i>/etc/cczerc</i>, <i>$HOME/.cczerc</i></p>
 <dl>
-<dt>
-</dt><dd> This two are the main configuration files, in which one can change the colors used by the program to his liking. See the comments in the beginning of <i>/etc/cczerc</i> for a description on the files&#8217; structure.</dd></dl>
+<dd> This two are the main configuration files, in which one can change the colors used by the program to his liking. See the comments in the beginning of <i>/etc/cczerc</i> for a description on the files&#8217; structure.</dd></dl>
 </dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-ccze/">ccze</a></code>(1)</p>

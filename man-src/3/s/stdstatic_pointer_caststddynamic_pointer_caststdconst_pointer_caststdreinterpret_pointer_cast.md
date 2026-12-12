@@ -53,36 +53,36 @@ After calling the rvalue overloads (2,4,6,8), r is empty and r.get() == nullptr,
 <p>The expressions std::shared_ptr&lt;T&gt;(static_cast&lt;T*&gt;(r.get())), std::shared_ptr&lt;T&gt;(dynamic_cast&lt;T*&gt;(r.get())) and std::shared_ptr&lt;T&gt;(const_cast&lt;T*&gt;(r.get())) might seem to have the same effect, but they all will likely result in undefined behavior, attempting to delete the same object twice! </p>
 <h2>Possible implementation</h2>
 <h2>First version</h2>
-<p>&nbsp;<wbr>&nbsp;template&lt; class T, class U &gt;<br/>
-&nbsp;<wbr>&nbsp;std::shared_ptr&lt;T&gt; static_pointer_cast( const std::shared_ptr&lt;U&gt;&amp; r ) noexcept<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;auto p = static_cast&lt;typename std::shared_ptr&lt;T&gt;::element_type*&gt;(r.get());<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::shared_ptr&lt;T&gt;(r, p);<br/>
-&nbsp;<wbr>&nbsp;}</p>
+<p>&nbsp;&nbsp;template&lt; class T, class U &gt;<br/>
+&nbsp;&nbsp;std::shared_ptr&lt;T&gt; static_pointer_cast( const std::shared_ptr&lt;U&gt;&amp; r ) noexcept<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auto p = static_cast&lt;typename std::shared_ptr&lt;T&gt;::element_type*&gt;(r.get());<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::shared_ptr&lt;T&gt;(r, p);<br/>
+&nbsp;&nbsp;}</p>
 <h2>Second version</h2>
-<p>&nbsp;<wbr>&nbsp;template&lt; class T, class U &gt;<br/>
-&nbsp;<wbr>&nbsp;std::shared_ptr&lt;T&gt; dynamic_pointer_cast( const std::shared_ptr&lt;U&gt;&amp; r ) noexcept<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if (auto p = dynamic_cast&lt;typename std::shared_ptr&lt;T&gt;::element_type*&gt;(r.get())) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::shared_ptr&lt;T&gt;(r, p);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} else {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::shared_ptr&lt;T&gt;();<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;} </p>
+<p>&nbsp;&nbsp;template&lt; class T, class U &gt;<br/>
+&nbsp;&nbsp;std::shared_ptr&lt;T&gt; dynamic_pointer_cast( const std::shared_ptr&lt;U&gt;&amp; r ) noexcept<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (auto p = dynamic_cast&lt;typename std::shared_ptr&lt;T&gt;::element_type*&gt;(r.get())) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::shared_ptr&lt;T&gt;(r, p);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} else {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::shared_ptr&lt;T&gt;();<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;} </p>
 <p>Third version </p>
-<p>&nbsp;<wbr>&nbsp;template&lt; class T, class U &gt;<br/>
-&nbsp;<wbr>&nbsp;std::shared_ptr&lt;T&gt; const_pointer_cast( const std::shared_ptr&lt;U&gt;&amp; r ) noexcept<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;auto p = const_cast&lt;typename std::shared_ptr&lt;T&gt;::element_type*&gt;(r.get());<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::shared_ptr&lt;T&gt;(r, p);<br/>
-&nbsp;<wbr>&nbsp;} </p>
+<p>&nbsp;&nbsp;template&lt; class T, class U &gt;<br/>
+&nbsp;&nbsp;std::shared_ptr&lt;T&gt; const_pointer_cast( const std::shared_ptr&lt;U&gt;&amp; r ) noexcept<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auto p = const_cast&lt;typename std::shared_ptr&lt;T&gt;::element_type*&gt;(r.get());<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::shared_ptr&lt;T&gt;(r, p);<br/>
+&nbsp;&nbsp;} </p>
 <p>Fourth version </p>
-<p>&nbsp;<wbr>&nbsp;template&lt; class T, class U &gt;<br/>
-&nbsp;<wbr>&nbsp;std::shared_ptr&lt;T&gt; reinterpret_pointer_cast( const std::shared_ptr&lt;U&gt;&amp; r ) noexcept<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;auto p = reinterpret_cast&lt;typename std::shared_ptr&lt;T&gt;::element_type*&gt;(r.get());<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::shared_ptr&lt;T&gt;(r, p);<br/>
-&nbsp;<wbr>&nbsp;}</p>
+<p>&nbsp;&nbsp;template&lt; class T, class U &gt;<br/>
+&nbsp;&nbsp;std::shared_ptr&lt;T&gt; reinterpret_pointer_cast( const std::shared_ptr&lt;U&gt;&amp; r ) noexcept<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auto p = reinterpret_cast&lt;typename std::shared_ptr&lt;T&gt;::element_type*&gt;(r.get());<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::shared_ptr&lt;T&gt;(r, p);<br/>
+&nbsp;&nbsp;}</p>
 <h2>Example</h2>
 <p>// Run this code </p>
 <pre><code>#include &lt;iostream&gt;
@@ -136,11 +136,11 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;Base pointer says: I am base!<br/>
-&nbsp;<wbr>&nbsp;Derived pointer says: I am derived!<br/>
-&nbsp;<wbr>&nbsp;Base pointer to derived says: I am derived!<br/>
-&nbsp;<wbr>&nbsp;Downcasted pointer says: I am derived!<br/>
-&nbsp;<wbr>&nbsp;Pointers to underlying derived: 3</p>
+<p>&nbsp;&nbsp;Base pointer says: I am base!<br/>
+&nbsp;&nbsp;Derived pointer says: I am derived!<br/>
+&nbsp;&nbsp;Base pointer to derived says: I am derived!<br/>
+&nbsp;&nbsp;Downcasted pointer says: I am derived!<br/>
+&nbsp;&nbsp;Pointers to underlying derived: 3</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs new shared_ptr<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs new shared_ptr<br/>
 constructor <i>(public member function)</i> </p>

@@ -16,8 +16,7 @@ description: "r2e – receive RSS feeds by email"
 <p> The program is configured by ~/.rss2email/config.py </p>
 <p> For a quick start with r2e, try these steps: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>r2e new </code><i>your [at] address</i>
 <code>r2e add </code><i><a rel="nofollow" href="http://feed.url/somewhere.rss">http://feed.url/somewhere.rss</a></i>
@@ -26,7 +25,7 @@ description: "r2e – receive RSS feeds by email"
 The last command should eventually be put into your crontab, if you
 want things be sent you automatically.
 It is possible to use authenticated feeds using the following syntax:
-<dl><dt></dt><dd><code>r2e add </code><i><a rel="nofollow" href="http://user:password@example.com/feed">http://user:password@example.com/feed</a></i>
+<dl><dd><code>r2e add </code><i><a rel="nofollow" href="http://user:password@example.com/feed">http://user:password@example.com/feed</a></i>
 </dd></dl>
 </pre>
 <h2>ACTIONS</h2>
@@ -35,7 +34,7 @@ It is possible to use authenticated feeds using the following syntax:
 <dd> Create a new feedfile. If the second option is specified, it sets the default email address that mails are sent to.</dd>
 <dt><code>add url [youremail]</code></dt>
 <dd> Subscribe to a feed. The first option is the URL of the feed. The optional second option is the email address to send new items to. Repeat for each feed you want to subscribe to.</dd>
-<dt><code>run [&#8211;no-send] [num]</code></dt>
+<dt><code>run [--no-send] [num]</code></dt>
 <dd> Scan the feeds and send emails for new items. This can be run in a cron job.</dd></dl>
 <p> The &#8211;no-send option stops r2e from sending any email. This can be useful the first time you run it, as otherwise it would send every available story. </p>
 <p> If a number is specified, r2e will only download that feed. The list command lists the feed numbers.</p>

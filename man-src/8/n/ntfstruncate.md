@@ -13,21 +13,21 @@ description: "ntfstruncate – truncate a file on an NTFS volume"
 <h2>Description</h2>
 <p><code>ntfstruncate</code> truncates (or extends) a specified attribute belonging to a file or directory, to a specified length.</p>
 <h2>Options</h2>
-<p>Below is a summary of all the options that <code>ntfstruncate</code> accepts. Nearly all options have two equivalent names. The short name is preceded by <code>&#8211;</code> and the long name is preceded by <code>&#8212;</code>. Any single letter options, that don&#8217;t take an argument, can be combined into a single command, e.g. <code>-fv</code> is equivalent to <code>-f -v</code>. Long named options can be abbreviated to any unique prefix of their name.</p>
+<p>Below is a summary of all the options that <code>ntfstruncate</code> accepts. Nearly all options have two equivalent names. The short name is preceded by <code>--</code> and the long name is preceded by <code>&#8212;</code>. Any single letter options, that don&#8217;t take an argument, can be combined into a single command, e.g. <code>-fv</code> is equivalent to <code>-f -v</code>. Long named options can be abbreviated to any unique prefix of their name.</p>
 <dl>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd>This will override some sensible defaults, such as not using a mounted volume. Use this option with caution.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Show a list of options with a brief description of each one.</dd>
 <dt><code>-l</code></dt>
 <dd>Display licensing information.</dd>
-<dt><code>-n</code>, <code>&#8211;no-action</code></dt>
+<dt><code>-n</code>, <code>--no-action</code></dt>
 <dd>Simulate the truncation without actually write to device.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd>Suppress some debug/warning/error messages.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Display more debug/warning/error messages.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Show the version number, copyright and license of <code>ntfstruncate</code>.</dd>
 <dt><code>attr-type</code></dt>
 <dd>Define a particular attribute type to be truncated (advanced use only). By default, the unnamed $DATA attribute (the contents of a plain file) will be truncated. The attribute has to be specified by a number in decimal or hexadecimal : </dd>

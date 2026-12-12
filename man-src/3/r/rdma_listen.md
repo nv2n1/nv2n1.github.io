@@ -4,6 +4,7 @@ name: "rdma_listen"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_listen/"
+description: "rdma_listen - Listen for incoming connection requests."
 ---
 
 rdma_listen - Listen for incoming connection requests.

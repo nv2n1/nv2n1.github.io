@@ -13,8 +13,7 @@ description: "napi_schedule_irqoff – schedule NAPI poll"
 <h2>Arguments</h2>
 <p><i>n</i></p>
 <dl>
-<dd>
-</dd><dd>NAPI context</dd></dl>
+<dd>NAPI context</dd></dl>
 <h2>Description</h2>
 <p>Variant of <code>napi_schedule</code>, assuming hard irqs are masked.</p>
 <h2>Copyright</h2>

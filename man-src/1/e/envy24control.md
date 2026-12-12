@@ -17,8 +17,7 @@ description: "envy24control – GUI control tool for Envy24 (ice1712) based soun
 <p> <code>envy24control</code> [<i>-c</i> card-number] [<i>-D</i> control-name] [<i>-o</i> 0-num DACs max 8] [<i>-i</i> 0-num ADCs max 8] [<i>-p</i> 0-8] [<i>-s</i> 0-2] [<i>-f</i> &lt;profiles file name&gt;] [<i>-v</i>] [&lt;profile number&gt;|&lt;profile name&gt;] [<i>-m</i> midi-channel] [<i>-M</i>] [<i>-w</i> window-width] [<i>-t</i> 0-9]</p>
 <dl>
 <dt>If no control-name is given, then the first sound card is used.</dt>
-<dd>
-</dd></dl>
+</dl>
 <h3>Options</h3>
 <dl>
 <dt><i>-c</i> card-number</dt>

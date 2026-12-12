@@ -13,8 +13,7 @@ description: "srp_remove_host – tear down a Scsi_Host's SRP data structures"
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>Scsi Host that is torn down</dd></dl>
+<dd>Scsi Host that is torn down</dd></dl>
 <h2>Description</h2>
 <p>Removes all SRP remote ports for a given Scsi_Host. Must be called just before scsi_remove_host for SRP HBAs.</p>
 <h2>Authors</h2>

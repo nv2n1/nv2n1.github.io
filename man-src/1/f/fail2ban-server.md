@@ -10,7 +10,7 @@ description: "fail2ban-server – start the server"
 
 <p> fail2ban-server &#8211; start the server</p>
 <h2>SYNOPSIS</h2>
-<p> <code>fail2ban-server</code> [<i>,OPTIONS/</i>]</p>
+<p> <code>fail2ban-server</code> [<i>OPTIONS</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> Fail2Ban v0.9.6 reads log file that contains password failure report and bans the corresponding IP addresses using firewall rules. </p>
 <p> Only use this command for debugging purpose. Start the server with fail2ban-client instead. The default behaviour is to start the server in background.</p>
@@ -26,9 +26,9 @@ description: "fail2ban-server – start the server"
 <dd> pidfile path</dd>
 <dt><code>-x</code></dt>
 <dd> force execution of the server (remove socket file)</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display this help message</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> print the version</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Cyril Jaquier &lt;cyril.jaquier [at] fail2ban.org&gt;. Many contributions by Yaroslav O. Halchenko &lt;debian [at] onerussian.com&gt;.</p>

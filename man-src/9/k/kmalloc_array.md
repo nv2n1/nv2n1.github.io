@@ -4,6 +4,7 @@ name: "kmalloc_array"
 section: "9"
 letter: "k"
 url: "/docs/linux/man/9-kmalloc_array/"
+description: "kmalloc_array - allocate memory for an array."
 ---
 
 kmalloc_array - allocate memory for an array.
@@ -15,7 +16,7 @@ kmalloc_array - allocate memory for an array.
 <h2>Arguments</h2>
 
 <i>n</i>
-<dl><dd></dd><dd>number of elements.</dd></dl>
+<dl><dd>number of elements.</dd></dl>
  
 
  <i>size</i>

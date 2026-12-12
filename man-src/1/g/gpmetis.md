@@ -13,14 +13,12 @@ description: "gpmetis – Partitions a graph into a specified number of parts."
 <p> <code>gpmetis</code> [<i>options</i>] <i>graphfile nparts</i></p>
 <h2>DESCRIPTION</h2>
 <dl>
-<dt>
-</dt><dd> Required parameters</dd>
+<dd> Required parameters</dd>
 <dt>graphfile</dt>
 <dd> Stores the graph to be partitioned.</dd>
 <dt>nparts</dt>
 <dd> The number of partitions to split the graph.</dd>
-<dt>
-</dt><dd> Optional parameters</dd>
+<dd> Optional parameters</dd>
 <dt> <code>-ptype</code>=<i>string</i></dt>
 <dd>Specifies the scheme to be used for computing the k-way partitioning. The possible values are:</dd>
 <dt>rb</dt>

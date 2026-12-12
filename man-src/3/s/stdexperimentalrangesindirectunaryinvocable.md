@@ -4,6 +4,7 @@ name: "stdexperimentalrangesindirectunaryinvocable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesindirectunaryinvocable/"
+description: "std::experimental::ranges::IndirectUnaryInvocable,std::experimental::ranges::IndirectRegularUnaryInvocable -..."
 ---
 
 std::experimental::ranges::IndirectUnaryInvocable,std::experimental::ranges::IndirectRegularUnaryInvocable - std::experimental::ranges::IndirectUnaryInvocable,std::experimental::ranges::IndirectRegularUnaryInvocable

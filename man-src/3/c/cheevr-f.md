@@ -68,7 +68,7 @@ description: "cheevr.f –"
  hence may abort due to a floating point exception in environments
  which do not handle NaNs and infinities in the ieee standard default
  manner.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>JOBZ</i> </dd>
@@ -214,7 +214,7 @@ description: "cheevr.f –"
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value
  &gt; 0: Internal error</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -227,10 +227,10 @@ description: "cheevr.f –"
 <p> <code>Contributors: </code></p>
 <dl COMPACT>
 <dd>Inderjit Dhillon, IBM Almaden, USA </dd>
-<p>&nbsp;<wbr>Osni Marques, LBNL/NERSC, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Ken Stanley, Computer Science Division, University of California at Berkeley, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Jason Riedy, Computer Science Division, University of California at Berkeley, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;Osni Marques, LBNL/NERSC, USA&nbsp; </p>
+<p>&nbsp;Ken Stanley, Computer Science Division, University of California at Berkeley, USA&nbsp; </p>
+<p>&nbsp;Jason Riedy, Computer Science Division, University of California at Berkeley, USA&nbsp; </p>
+<p>&nbsp;</dl>
 <p> Definition at line 347 of file cheevr.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

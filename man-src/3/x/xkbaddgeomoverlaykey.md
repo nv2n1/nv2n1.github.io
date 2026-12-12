@@ -11,12 +11,11 @@ description: "XkbAddGeomOverlayKey – Add a key to an existing overlay row"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>XkbOverlayKeyPtr XkbAddGeomOverlayKey</code> <code>(XkbOverlayPtr </code><i>overlay</i><code>,</code> <code>XkbRowPtr </code><i>row</i><code>,</code> <code>char *</code><i>under</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; overlay</i></dt>
-<dd>
-</dd><dd>overlay to be updated</dd>
+<dd>overlay to be updated</dd>
 <dt><i>&#8211; row</i></dt>
 <dd>row in overlay to be updated</dd>
 <dt><i>&#8211; under</i></dt>

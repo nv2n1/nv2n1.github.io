@@ -15,13 +15,13 @@ description: "xpdtest – xproofd test utility"
 <p> This manual page documents the <code>xpdtest</code> program, an utility whose purpose is to test the status of an xproofd daemon running on the local machine. The target is to run <code>xpdtest</code> inside a monitor infrastructure, for example <code>monit</code> (see <i><a rel="nofollow" href="http://mmonit.com/monit/">http://mmonit.com/monit/</a></i> ), capable to take some decisions and to do some actions following the result of <code>xpdtest.</code> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help, -h</code></dt>
+<dt><code>--help, -h</code></dt>
 <dd> Gives a short list of options avaliable, and exit</dd>
 <dt><code>-t</code> &lt;test&gt;</dt>
 <dd> type of test to be run:<br/>
-&nbsp;<wbr>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ping the daemon&nbsp;<wbr>(includes process existence check if pid specified;&nbsp;<wbr>see below)<br/>
-&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ping the daemon and check connection for default user<br/>
-&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ping the daemon and check connection for the default user and all recent users </dd>
+&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ping the daemon&nbsp;(includes process existence check if pid specified;&nbsp;see below)<br/>
+&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ping the daemon and check connection for default user<br/>
+&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ping the daemon and check connection for the default user and all recent users </dd>
 <p> The default user is the one specified in the URL (e.g. &#8216;user&#8217; for user [at] localhost); if no explicit specification is found in the URL, the user under which <code>xpdtest</code> is run is used; it can be also passed via the environment variable <code>XPDTEST_TEST.</code></p>
 <dt><code>-u</code> &lt;url&gt;</dt>
 <dd> URL where the xproofd under test responds; it can be also passed via the environment variable <code>XPDTEST_URL</code> (default is &#8216;localhost:1093&#8217;).</dd>
@@ -48,8 +48,7 @@ description: "xpdtest – xproofd test utility"
 <h2>ORIGINAL AUTHORS</h2>
 <p> The ROOT team:</p>
 <dl>
-<dt>
-</dt><dd> <code>Rene Brun</code> and <code>Fons Rademakers</code></dd></dl>
+<dd> <code>Rene Brun</code> and <code>Fons Rademakers</code></dd></dl>
 <p> More information can be found at the <code>ROOT</code> website: <i><a rel="nofollow" href="http://root.cern.ch">http://root.cern.ch</a></i></p>
 <h2>COPYRIGHT</h2>
 <p> This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version. </p>

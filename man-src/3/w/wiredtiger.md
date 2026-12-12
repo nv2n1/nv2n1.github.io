@@ -42,30 +42,30 @@ description: "WiredTiger – Getting Started with the API WiredTiger application
  home, wiredtiger_strerror(ret));
  return (ret);
  }</pre>
-<p>&nbsp;<wbr>The configuration string&nbsp;<wbr>&#8216;create&#8217;&nbsp;<wbr>is passed to&nbsp;<wbr><code>wiredtiger_open</code>&nbsp;<wbr>to indicate the database should be created if it does not already exist. </p>
+<p>&nbsp;The configuration string&nbsp;&#8216;create&#8217;&nbsp;is passed to&nbsp;<code>wiredtiger_open</code>&nbsp;to indicate the database should be created if it does not already exist. </p>
 <p> The code block above also shows simple error handling with <code>wiredtiger_strerror</code> (a function that returns a string describing an error code passed as its argument). More complex error handling can be configured by passing an implementation of <code>WT_EVENT_HANDLER</code> to <code>wiredtiger_open</code> or <code>WT_CONNECTION::open_session</code>.</p>
 <h2>Creating a table</h2>
 <p>Create a table we can use to store data: </p>
 <pre> ret = session-&gt;create(session,
  &quot;table:access&quot;, &quot;key_format=S,value_format=S&quot;);</pre>
-<p>&nbsp;<wbr>This call creates a table called&nbsp;<wbr>&#8216;access&#8217;, configured to use strings for its key and value columns.&nbsp;<wbr>(See&nbsp;<wbr><code>Schema, Columns, Column Groups, Indices and Projections</code>&nbsp;<wbr>for more information on tables with other types of key and value columns.)</p>
+<p>&nbsp;This call creates a table called&nbsp;&#8216;access&#8217;, configured to use strings for its key and value columns.&nbsp;(See&nbsp;<code>Schema, Columns, Column Groups, Indices and Projections</code>&nbsp;for more information on tables with other types of key and value columns.)</p>
 <h2>Accessing data with cursors</h2>
 <p>Now that we have a table, we open a cursor to perform some operations on it: </p>
 <pre> ret = session-&gt;open_cursor(session,
  &quot;table:access&quot;, NULL, NULL, &amp;cursor);</pre>
-<p>&nbsp;<wbr>Here, the string&nbsp;<wbr>&#8216;table:access&#8217;&nbsp;<wbr>specifies that we are opening the cursor on the table named&nbsp;<wbr>&#8216;access&#8217;. </p>
+<p>&nbsp;Here, the string&nbsp;&#8216;table:access&#8217;&nbsp;specifies that we are opening the cursor on the table named&nbsp;&#8216;access&#8217;. </p>
 <p> Then we insert a new row into the table. The <code>WT_CURSOR::set_key</code> and <code>WT_CURSOR::set_value</code> calls put the application&#8217;s key and value into the cursor, respectively. The <code>WT_CURSOR::insert</code> call creates a record containing that value and inserts it into the table. </p>
 <pre> cursor-&gt;set_key(cursor, &quot;key1&quot;); /* Insert a record. */
  cursor-&gt;set_value(cursor, &quot;value1&quot;);
  ret = cursor-&gt;insert(cursor);</pre>
-<p>&nbsp;<wbr>Now we iterate through all of the records in the table, printing them out as we go: </p>
+<p>&nbsp;Now we iterate through all of the records in the table, printing them out as we go: </p>
 <pre> ret = cursor-&gt;reset(cursor); /* Restart the scan. */
  while ((ret = cursor-&gt;next(cursor)) == 0) {
  ret = cursor-&gt;get_key(cursor, &amp;key);
  ret = cursor-&gt;get_value(cursor, &amp;value);
  printf(&quot;Got record: %s : %s, key, value);
  }</pre>
-<p>&nbsp;<wbr>Note that the key and value parts of the records are returned as C strings because the table was created that way&nbsp;<wbr>(even if it was created by a previous run of the example). No data extraction or conversion is required in the application. </p>
+<p>&nbsp;Note that the key and value parts of the records are returned as C strings because the table was created that way&nbsp;(even if it was created by a previous run of the example). No data extraction or conversion is required in the application. </p>
 <p> Because the cursor was positioned in the table after the <code>WT_CURSOR::insert</code> call, we had to re-position it using the WT_CURSOR::first call; if we weren&#8217;t using the cursor for the call to <code>WT_CURSOR::insert</code> above, this loop would simplify to: </p>
 <pre>while ((ret = cursor-&gt;next(cursor)) == 0) {
  ...

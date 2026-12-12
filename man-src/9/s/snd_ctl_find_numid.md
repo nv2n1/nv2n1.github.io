@@ -13,8 +13,7 @@ description: "snd_ctl_find_numid – find the control instance with the given nu
 <h2>Arguments</h2>
 <p><i>card</i></p>
 <dl>
-<dd>
-</dd><dd>the card instance</dd></dl>
+<dd>the card instance</dd></dl>
 <p> <i>numid</i></p>
 <dl>
 <dd>the number-id to search</dd></dl>

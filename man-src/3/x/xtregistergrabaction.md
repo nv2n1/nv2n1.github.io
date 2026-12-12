@@ -17,12 +17,9 @@ description: "XtRegisterGrabAction – register button and key grabs"
 <dt><i>action_proc</i></dt>
 <dd>Specifies the action procedure to search for in translation tables.</dd>
 <dt><i>action</i></dt>
-<dd>
-</dd><dt><i>event</i></dt>
-<dd>
-</dd><dt><i>params</i></dt>
-<dd>
-</dd><dt><i>num_params</i></dt>
+<dt><i>event</i></dt>
+<dt><i>params</i></dt>
+<dt><i>num_params</i></dt>
 <dd>Specify arguments to <code>XtGrabButton</code> or <code>XtGrabKey</code></dd></dl>
 <h2>Description</h2>
 <p><code>XtRegisterGrabAction</code> adds the specified <i>action_proc</i> to a list known to the translation manager.</p>

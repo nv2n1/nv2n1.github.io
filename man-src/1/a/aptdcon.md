@@ -58,17 +58,14 @@ description: "aptdcon – command line client for aptdaemon"
 <h2>EXAMPLES</h2>
 <p> The following command will install the package xterm and remove the package eterm in the same run:</p>
 <dl>
-<dt>
-</dt><dd> $ aptdcon &#8211;install &quot;xterm&quot; &#8211;remove &quot;eterm&quot;</dd></dl>
+<dd> $ aptdcon &#8211;install &quot;xterm&quot; &#8211;remove &quot;eterm&quot;</dd></dl>
 <p> To handle more than one package the names have to be put into quotation marks. The following command will install xterm and eterm:</p>
 <dl>
-<dt>
-</dt><dd> $ aptdcon &#8211;install &quot;xterm eterm&quot;</dd></dl>
+<dd> $ aptdcon &#8211;install &quot;xterm eterm&quot;</dd></dl>
 <p> The following command will add the backport repository to the sources.list in a separate file <i>/etc/apt/sources.list.d/backports.list</i> :</p>
 <dl>
-<dt>
-</dt><dd> $ aptdcon &#8211;sources-file backports.list \ </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8211;add-repostiry&nbsp;&quot;deb&nbsp;<a rel="nofollow" href="http://archive.backports.org/debian">http://archive.backports.org/debian</a>&nbsp;stable main&quot;</dl>
+<dd> $ aptdcon &#8211;sources-file backports.list \ </dd>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&#8211;add-repostiry&nbsp;&quot;deb&nbsp;<a rel="nofollow" href="http://archive.backports.org/debian">http://archive.backports.org/debian</a>&nbsp;stable main&quot;</dl>
 <h2>DIAGNOSTICS</h2>
 <p> By default aptdaemon logs to the syslog facility AptDaemon. Furthermore you can use the -d option to get additional information on the command line.</p>
 <h2>HOMEPAGE</h2>

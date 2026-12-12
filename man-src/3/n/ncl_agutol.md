@@ -4,6 +4,7 @@ name: "ncl_agutol"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_agutol/"
+description: "AGUTOL - Provides a way for the user to change the user-system-to-label-system mapping for one or more of the four axes."
 ---
 
 AGUTOL - Provides a way for the user to change the user-system-to-label-system mapping for one or more of the four axes. 

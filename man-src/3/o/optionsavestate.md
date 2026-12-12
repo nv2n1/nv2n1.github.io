@@ -4,6 +4,7 @@ name: "optionsavestate"
 section: "3"
 letter: "o"
 url: "/docs/linux/man/3-optionsavestate/"
+description: "optionSaveState - saves the option state to memory"
 ---
 
 optionSaveState - saves the option state to memory

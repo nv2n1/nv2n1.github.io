@@ -4,6 +4,7 @@ name: "stdwcscat"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdwcscat/"
+description: "std::wcscat - std::wcscat"
 ---
 
 std::wcscat - std::wcscat
@@ -43,13 +44,13 @@ int main(void)
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Земля, прощай. В добрый путь.
+&nbsp;&nbsp;Земля, прощай. В добрый путь.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;appends a certain amount of wide characters from one wide string to another 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;appends a certain amount of wide characters from one wide string to another 
 wcsncat <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;concatenates two strings 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;concatenates two strings 
 strcat <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies one wide string to another 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies one wide string to another 
 wcscpy <i>(function)</i> 

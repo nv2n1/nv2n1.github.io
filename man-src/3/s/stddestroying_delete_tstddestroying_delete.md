@@ -4,6 +4,7 @@ name: "stddestroying_delete_tstddestroying_delete"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddestroying_delete_tstddestroying_delete/"
+description: "std::destroying_delete_t,std::destroying_delete - std::destroying_delete_t,std::destroying_delete"
 ---
 
 std::destroying_delete_t,std::destroying_delete - std::destroying_delete_t,std::destroying_delete
@@ -21,6 +22,6 @@ Tag type used to identify the destroying delete form of operator_delete.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;deallocation functions 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;deallocation functions 
 operator_delete <i>(function)</i> 
 operator_delete[] 

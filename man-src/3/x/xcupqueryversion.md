@@ -11,10 +11,10 @@ description: "XcupQueryVersion – Returns TOG-CUP protocol version supported by
 <h2>Synopsis</h2>
 <pre><code>cc</code> [ <i>flag</i> ... ] <i>file</i> ... -<code>lXext</code> [ <i>library</i> ... ]
 #include &lt;X11/extensions/Xcup.h&gt;
-<dl COMPACT><dt></dt><dd>Status <code>XcupQueryVersion</code>(Display *<i>display</i>,
+<dl COMPACT><dd>Status <code>XcupQueryVersion</code>(Display *<i>display</i>,
 int *<i>major_version_return</i>, int *<i>minor_version_return</i>);
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dd></dl></pre>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dd></dl></pre>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>display</i></dt>

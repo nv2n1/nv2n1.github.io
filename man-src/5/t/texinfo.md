@@ -4,6 +4,7 @@ name: "texinfo"
 section: "5"
 letter: "t"
 url: "/docs/linux/man/5-texinfo/"
+description: "texinfo - software documentation system"
 ---
 
 texinfo - software documentation system

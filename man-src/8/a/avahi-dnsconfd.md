@@ -10,26 +10,26 @@ description: "avahi-dnsconfd – Unicast DNS server from mDNS/DNS-SD configurati
 <p>avahi-dnsconfd &#8211; Unicast DNS server from mDNS/DNS-SD configuration daemon</p>
 <h2>Synopsis</h2>
 <p><code>avahi-dnsconfd [</code><i>options</i><code>] </p>
-<p> avahi-dnsconfd &#8211;kill </p>
-<p> avahi-dnsconfd &#8211;refresh </p>
-<p> avahi-dnsconfd &#8211;check </code></p>
+<p> avahi-dnsconfd --kill </p>
+<p> avahi-dnsconfd --refresh </p>
+<p> avahi-dnsconfd --check </code></p>
 <h2>Description</h2>
 <p>avahi-dnsconfd connects to a running avahi-daemon and runs the script <i>/etc/avahi/dnsconfd.action</i> for each unicast DNS server that is announced on the local LAN. This is useful for configuring unicast DNS servers in a DHCP-like fashion with mDNS.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-D | &#8211;daemonize</code></dt>
+<dt><code>-D | --daemonize</code></dt>
 <dd>Daemonize after startup and redirect log messages to syslog.</dd>
-<dt><code>-s | &#8211;syslog</code></dt>
-<dd>Log to syslog instead of STDERR. Implied by <code>&#8211;daemonize</code>.</dd>
-<dt><code>-k | &#8211;kill</code></dt>
+<dt><code>-s | --syslog</code></dt>
+<dd>Log to syslog instead of STDERR. Implied by <code>--daemonize</code>.</dd>
+<dt><code>-k | --kill</code></dt>
 <dd>Kill an already running avahi-dnsconfd. (equivalent to sending a SIGTERM)</dd>
-<dt><code>-r | &#8211;refresh</code></dt>
+<dt><code>-r | --refresh</code></dt>
 <dd>Tell an already running avahi-dnsconfd to refresh the DNS server data. (equivalent to sending a SIGHUP)</dd>
-<dt><code>-c | &#8211;check</code></dt>
+<dt><code>-c | --check</code></dt>
 <dd>Return 0 as return code when avahi-dnsconfd is already running.</dd>
-<dt><code>-h | &#8211;help</code></dt>
+<dt><code>-h | --help</code></dt>
 <dd>Show help</dd>
-<dt><code>-v | &#8211;version</code></dt>
+<dt><code>-v | --version</code></dt>
 <dd>Show version information</dd></dl>
 <h2>Files</h2>
 <p><i>/etc/avahi/avahi-dnsconfd.action</i>: the script to run when a DNS server is found or removed.</p>

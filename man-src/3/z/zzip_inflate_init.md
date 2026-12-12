@@ -4,6 +4,7 @@ name: "zzip_inflate_init"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_inflate_init/"
+description: "zzip_inflate_init - ..."
 ---
 
 zzip_inflate_init - ...

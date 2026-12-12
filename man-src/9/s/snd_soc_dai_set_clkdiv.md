@@ -4,6 +4,7 @@ name: "snd_soc_dai_set_clkdiv"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_dai_set_clkdiv/"
+description: "snd_soc_dai_set_clkdiv - configure DAI clock dividers."
 ---
 
 snd_soc_dai_set_clkdiv - configure DAI clock dividers.
@@ -15,7 +16,7 @@ snd_soc_dai_set_clkdiv - configure DAI clock dividers.
 <h2>Arguments</h2>
 
 <i>dai</i>
-<dl><dd></dd><dd>DAI</dd></dl>
+<dl><dd>DAI</dd></dl>
  
 
  <i>div_id</i>

@@ -13,8 +13,7 @@ description: "scsi_partsize – Parse cylinders/heads/sectors from PC partition 
 <h2>Arguments</h2>
 <p><i>buf</i></p>
 <dl>
-<dd>
-</dd><dd>partition table, see <code>scsi_bios_ptable</code></dd></dl>
+<dd>partition table, see <code>scsi_bios_ptable</code></dd></dl>
 <p> <i>capacity</i></p>
 <dl>
 <dd>size of the disk in sectors</dd></dl>

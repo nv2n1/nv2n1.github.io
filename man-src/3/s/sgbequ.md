@@ -5,6 +5,7 @@ name: "sgbequ"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sgbequ/"
+description: "sgbequ(3) Linux manual page"
 ---
 
 sgbequ.f - 
@@ -36,8 +37,7 @@ sgbequ.f -
 
  <b>Purpose: </b>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <pre>
  SGBEQU computes row and column scalings intended to equilibrate an
  M-by-N band matrix A and reduce its condition number.  R returns the
@@ -49,13 +49,12 @@ sgbequ.f -
  factors is not guaranteed to reduce the condition number of A but
  works well in practice.
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>M</i> 
+<dd> <i>M</i> 
  <pre>
           M is INTEGER
           The number of rows of the matrix A.  M &gt;= 0.
@@ -130,13 +129,12 @@ sgbequ.f -
                 &lt;= M:  the i-th row of A is exactly zero
                 &gt;  M:  the (i-M)-th column of A is exactly zero
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Author:</b>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee 
+<dd> Univ. of Tennessee 
  Univ. of California Berkeley 
  Univ. of Colorado Denver 
  NAG Ltd.</dd></dl>
@@ -144,8 +142,7 @@ sgbequ.f -
 
  <b>Date:</b>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
  
 
  

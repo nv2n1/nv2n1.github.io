@@ -5,6 +5,7 @@ name: "esdfilt"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-esdfilt/"
+description: "esdfilt - The Enlightened Sound Daemon"
 ---
 
 esdfilt - The Enlightened Sound Daemon 

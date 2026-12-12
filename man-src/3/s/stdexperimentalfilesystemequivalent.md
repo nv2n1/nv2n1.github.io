@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemequivalent"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemequivalent/"
+description: "std::experimental::filesystem::equivalent - std::experimental::filesystem::equivalent"
 ---
 
 std::experimental::filesystem::equivalent - std::experimental::filesystem::equivalent
@@ -61,11 +62,11 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;&quot;.&quot; is equivalent to &quot;/var/tmp/test&quot; 
-&nbsp;<wbr>&nbsp;&quot;/lib/libc.so.6&quot; is equivalent to &quot;/lib/libc-2.12.so&quot;
+&nbsp;&nbsp;&quot;.&quot; is equivalent to &quot;/var/tmp/test&quot; 
+&nbsp;&nbsp;&quot;/lib/libc.so.6&quot; is equivalent to &quot;/lib/libc-2.12.so&quot;
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;determines file attributes 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;determines file attributes 
 status determines file attributes, checking the symlink target 
 symlink_status <i>(function)</i> 

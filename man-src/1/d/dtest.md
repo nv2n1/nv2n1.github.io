@@ -23,16 +23,11 @@ description: "dtest – simple uDAPL send/receive and RDMA test"
 <dt><code>-B</code>=<i>BURST_COUNT</i></dt>
 <dd> use busrt count <i>BURST_COUNT</i> for interations (default 10)</dd>
 <dt><code>-v</code>, verbose output(default off)</dt>
-<dd>
-</dd><dt><code>-c</code>, use consumer notification events (default off)</dt>
-<dd>
-</dd><dt><code>-p</code>, use polling (default wait for event)</dt>
-<dd>
-</dd><dt><code>-d</code>, delay in seconds before close (default off)</dt>
-<dd>
-</dd><dt><code>-s</code>, run as server (default &#8211; run as server)</dt>
-<dd>
-</dd><dt><code>-h</code>=<i>HOSTNAME</i></dt>
+<dt><code>-c</code>, use consumer notification events (default off)</dt>
+<dt><code>-p</code>, use polling (default wait for event)</dt>
+<dt><code>-d</code>, delay in seconds before close (default off)</dt>
+<dt><code>-s</code>, run as server (default &#8211; run as server)</dt>
+<dt><code>-h</code>=<i>HOSTNAME</i></dt>
 <dd> use <i>HOSTNAME</i> to specify server hostname or IP address (default &#8211; none) </dd>
 </dl>
 <h2>EXAMPLES</h2>

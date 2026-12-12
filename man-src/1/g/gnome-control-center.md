@@ -22,123 +22,95 @@ description: "gnome-control-center – Configure GNOME settings"
 <p> The following panel names can be specified: </p>
 <p> <code>background</code></p>
 <dl>
-<dt>
-</dt><dd> The background panel lets you set your desktop background.</dd></dl>
+<dd> The background panel lets you set your desktop background.</dd></dl>
 <p> <code>bluetooth</code></p>
 <dl>
-<dt>
-</dt><dd> The bluetooth panel lets you configure your computer&#8217;s Bluetooth adapter, and pair the computer with Bluetooth keyboards, phones, etc.</dd></dl>
+<dd> The bluetooth panel lets you configure your computer&#8217;s Bluetooth adapter, and pair the computer with Bluetooth keyboards, phones, etc.</dd></dl>
 <p> <code>color</code></p>
 <dl>
-<dt>
-</dt><dd> The color panel can calibrate monitors, web cams and printers for accurate color reproduction.</dd></dl>
+<dd> The color panel can calibrate monitors, web cams and printers for accurate color reproduction.</dd></dl>
 <p> <code>datetime</code></p>
 <dl>
-<dt>
-</dt><dd> The datetime panel lets you set the timezone and time format. </dd>
+<dd> The datetime panel lets you set the timezone and time format. </dd>
 <p> Some operations in this panel affect all user accounts on the computer and require privieges.</dl>
 <p> <code>display</code></p>
 <dl>
-<dt>
-</dt><dd> The display panel configures the resolution and arrangement of monitors and laptop panels. Note that monitors can be rearranged by drag-and-drop, and you can change which monitor is your main display by dragging the black bar.</dd></dl>
+<dd> The display panel configures the resolution and arrangement of monitors and laptop panels. Note that monitors can be rearranged by drag-and-drop, and you can change which monitor is your main display by dragging the black bar.</dd></dl>
 <p> <code>info-overview</code></p>
 <dl>
-<dt>
-</dt><dd> The info-overview panel shows a general overview of the system configuration. It also lets you change the default applications for various tasks and the handling of removable media.</dd></dl>
+<dd> The info-overview panel shows a general overview of the system configuration. It also lets you change the default applications for various tasks and the handling of removable media.</dd></dl>
 <p> <code>keyboard</code></p>
 <dl>
-<dt>
-</dt><dd> The keyboard panel can change how the keyboard reacts to key presses and lets you change keyboard shortcuts or create custom shortcuts. </dd>
+<dd> The keyboard panel can change how the keyboard reacts to key presses and lets you change keyboard shortcuts or create custom shortcuts. </dd>
 <p> You can open this panel on a specific tab by passing <code>typing</code> or <code>shortcuts</code> as extra argument.</dl>
 <p> <code>mouse</code></p>
 <dl>
-<dt>
-</dt><dd> The mouse panel can change how mice and touchpads react to user input.</dd></dl>
+<dd> The mouse panel can change how mice and touchpads react to user input.</dd></dl>
 <p> <code>network</code></p>
 <dl>
-<dt>
-</dt><dd> The network panel provides a view of available network devices (wired, wireless or mobile) and their current configuration. It also provides a way to create new VPN connections and configure proxy settings. </dd>
+<dd> The network panel provides a view of available network devices (wired, wireless or mobile) and their current configuration. It also provides a way to create new VPN connections and configure proxy settings. </dd>
 <p> You can open this panel on a specific dialog by passing <code>create-wifi</code>, <code>connect-hidden-wifi</code>, <code>connect-3g</code>, <code>connect-8021x-wifi</code> or <code>show-device</code> as extra argument. The last three parameters require an additional extra argument for the network object in the form <i>/org/freedesktop/NetworkManager/Devices/0</i>.</dl>
 <p> <code>notifications</code></p>
 <dl>
-<dt>
-</dt><dd> The notifications panel provides a way to control the display of notifications.</dd></dl>
+<dd> The notifications panel provides a way to control the display of notifications.</dd></dl>
 <p> <code>online-accounts</code></p>
 <dl>
-<dt>
-</dt><dd> The online-accounts panel shows your configured online accounts and lets you add or remove accounts.</dd></dl>
+<dd> The online-accounts panel shows your configured online accounts and lets you add or remove accounts.</dd></dl>
 <p> <code>power</code></p>
 <dl>
-<dt>
-</dt><dd> The power panel shows the fill level of batteries and can configure what happens when the computer is idle or runs out of battery.</dd></dl>
+<dd> The power panel shows the fill level of batteries and can configure what happens when the computer is idle or runs out of battery.</dd></dl>
 <p> <code>printers</code></p>
 <dl>
-<dt>
-</dt><dd> The printers panel shows all known printers and their status. It is possible to inspect queued print jobs and add new printers. </dd>
+<dd> The printers panel shows all known printers and their status. It is possible to inspect queued print jobs and add new printers. </dd>
 <p> Some operations in this panel require privileges.</dl>
 <p> <code>privacy</code></p>
 <dl>
-<dt>
-</dt><dd> The privacy panel allows to control visible file usage history, temporary files, and name.</dd></dl>
+<dd> The privacy panel allows to control visible file usage history, temporary files, and name.</dd></dl>
 <p> <code>region</code></p>
 <dl>
-<dt>
-</dt><dd> The region panel contains regional settings such as the display language, formatting for times, dates, numbers, and input sources.</dd></dl>
+<dd> The region panel contains regional settings such as the display language, formatting for times, dates, numbers, and input sources.</dd></dl>
 <p> <code>search</code></p>
 <dl>
-<dt>
-</dt><dd> The search panel controls the results visible in the overview, and the files and folders to be indexed.</dd></dl>
+<dd> The search panel controls the results visible in the overview, and the files and folders to be indexed.</dd></dl>
 <p> <code>screen</code></p>
 <dl>
-<dt>
-</dt><dd> The screen panel contains settings that control the screen brightness and screen lock behavior.</dd></dl>
+<dd> The screen panel contains settings that control the screen brightness and screen lock behavior.</dd></dl>
 <p> <code>sharing</code></p>
 <dl>
-<dt>
-</dt><dd> The sharing panel contains settings that control what is shared over the network.</dd></dl>
+<dd> The sharing panel contains settings that control what is shared over the network.</dd></dl>
 <p> <code>sound</code></p>
 <dl>
-<dt>
-</dt><dd> The sound panel shows all known sound devices and their configuration, including volume and balance settings. </dd>
+<dd> The sound panel shows all known sound devices and their configuration, including volume and balance settings. </dd>
 <p> You can open this panel on a specific tab by passing <code>output</code>, <code>input</code>, <code>hardware</code>, <code>effects</code> or <code>applications</code> as extra argument.</dl>
 <p> <code>universal-access</code></p>
 <dl>
-<dt>
-</dt><dd> The universal-access panel contains settings for accessible technologies such as the screen reader, magnifier, screen keyboard and AccessX options.</dd></dl>
+<dd> The universal-access panel contains settings for accessible technologies such as the screen reader, magnifier, screen keyboard and AccessX options.</dd></dl>
 <p> <code>user-accounts</code></p>
 <dl>
-<dt>
-</dt><dd> The user-accounts panel shows all user accounts that exist on the computer and allows to change them in some ways, such as changing the user name, password or permissions. It also allows to create or remove accounts. </dd>
+<dd> The user-accounts panel shows all user accounts that exist on the computer and allows to change them in some ways, such as changing the user name, password or permissions. It also allows to create or remove accounts. </dd>
 <p> Some operations in this panel require privileges.</dl>
 <p> <code>wacom</code></p>
 <dl>
-<dt>
-</dt><dd> the wacom panel shows connected Wacom graphics tablets and lets you calibrate and configure such devices.</dd></dl>
+<dd> the wacom panel shows connected Wacom graphics tablets and lets you calibrate and configure such devices.</dd></dl>
 <h2>OPTIONS</h2>
-<p> <code>-?</code>, <code>&#8211;help</code></p>
+<p> <code>-?</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Prints a short help text and exits.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> Prints a short help text and exits.</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Prints the program version and exits.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;verbose</code></p>
+<dd> Prints the program version and exits.</dd></dl>
+<p> <code>-v</code>, <code>--verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Enables verbose mode.</dd></dl>
-<p> <code>-l</code>, <code>&#8211;list</code></p>
+<dd> Enables verbose mode.</dd></dl>
+<p> <code>-l</code>, <code>--list</code></p>
 <dl>
-<dt>
-</dt><dd> Lists the available panels and exits.</dd></dl>
-<p> <code>-o</code>, <code>&#8211;overview</code></p>
+<dd> Lists the available panels and exits.</dd></dl>
+<p> <code>-o</code>, <code>--overview</code></p>
 <dl>
-<dt>
-</dt><dd> Opens the overview.</dd></dl>
-<p> <code>-s</code> <i>term</i>, <code>&#8211;search</code> <i>term</i></p>
+<dd> Opens the overview.</dd></dl>
+<p> <code>-s</code> <i>term</i>, <code>--search</code> <i>term</i></p>
 <dl>
-<dt>
-</dt><dd> Sets the following search term.</dd></dl>
+<dd> Sets the following search term.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> On success 0 is returned, a non-zero failure code otherwise.</p>
 <h2>SEE ALSO</h2>

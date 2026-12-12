@@ -13,8 +13,7 @@ description: "scsi_schedule_eh – schedule EH for SCSI host"
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI host to invoke error handling on.</dd></dl>
+<dd>SCSI host to invoke error handling on.</dd></dl>
 <h2>Description</h2>
 <p>Schedule SCSI EH without scmd.</p>
 <h2>Authors</h2>

@@ -13,8 +13,7 @@ description: "scsi_alloc_target – allocate a new or find an existing target"
 <h2>Arguments</h2>
 <p><i>parent</i></p>
 <dl>
-<dd>
-</dd><dd>parent of the target (need not be a scsi host)</dd></dl>
+<dd>parent of the target (need not be a scsi host)</dd></dl>
 <p> <i>channel</i></p>
 <dl>
 <dd>target channel number (zero if no channels)</dd></dl>

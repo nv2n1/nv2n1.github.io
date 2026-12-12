@@ -27,8 +27,7 @@ description: "XmTransferValue — A toolkit function that transfers data to a de
 <dt><i>proc</i></dt>
 <dd>Specifies a callback procedure to be invoked when the selection has been converted and the data, if any, is available. This procedure is responsible for inserting or otherwise handling any data transferred. The procedure can also terminate the data transfer by calling <code>XmTransferDone</code>. The <i>proc</i> receives three arguments:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The widget that requested the conversion</dd>
 <dt> &bull;</dt>

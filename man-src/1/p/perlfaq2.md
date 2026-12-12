@@ -5,6 +5,7 @@ name: "perlfaq2"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlfaq2/"
+description: "perlfaq2 - Obtaining and Learning about Perl"
 ---
 
 perlfaq2 - Obtaining and Learning about Perl 
@@ -163,4 +164,4 @@ perlfaq2 - Obtaining and Learning about Perl
 
 
 <dt><a HREF="#lbAT">AUTHOR AND COPYRIGHT</a>
-</dt><dd></dd></dl>
+</dt></dl>

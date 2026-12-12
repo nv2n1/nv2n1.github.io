@@ -15,7 +15,7 @@ description: "ci – check in RCS revisions"
 <p> <code>ci</code> stores new revisions into RCS files. Each file name matching an RCS suffix is taken to be an RCS file. All others are assumed to be working files containing new revisions. <code>ci</code> deposits the contents of each working file into the corresponding RCS file. If only a working file is given, <code>ci</code> tries to find the corresponding RCS file in an RCS subdirectory and then in the working file&#8217;s directory. For more details, see FILE NAMING below. </p>
 <p> For <code>ci</code> to work, the caller&#8217;s login must be on the access list, except if the access list is empty or the caller is the superuser or the owner of the file. To append a new revision to an existing branch, the tip revision on that branch must be locked by the caller. Otherwise, only a new branch can be created. This restriction is not enforced for the owner of the file if non-strict locking is used (see <code><a href="/docs/linux/man/1-rcs/">rcs</a></code>(1)). A lock held by someone else can be broken with the <code>rcs</code> command. </p>
 <p> Unless the <code>-f</code> option is given, <code>ci</code> checks whether the revision to be deposited differs from the preceding one. If not, instead of creating a new revision <code>ci</code> reverts to the preceding one. To revert, ordinary <code>ci</code> removes the working file and any lock; <code>ci -l</code> keeps and <code>ci -u</code> removes any lock, and then they both generate a new working file much as if <code>co -l</code> or <code>co -u</code> had been applied to the preceding revision. When reverting, any <code>-n</code> and <code>-s</code> options apply to the preceding revision. </p>
-<p> For each revision deposited, <code>ci</code> prompts for a log message. The log message should summarize the change and must be terminated by end-of-file or by a line containing <code>.</code>&nbsp;<wbr>by itself. If several files are checked in <code>ci</code> asks whether to reuse the previous log message. If the standard input is not a terminal, <code>ci</code> suppresses the prompt and uses the same log message for all files. See also <code>-m</code>. </p>
+<p> For each revision deposited, <code>ci</code> prompts for a log message. The log message should summarize the change and must be terminated by end-of-file or by a line containing <code>.</code>&nbsp;by itself. If several files are checked in <code>ci</code> asks whether to reuse the previous log message. If the standard input is not a terminal, <code>ci</code> suppresses the prompt and uses the same log message for all files. See also <code>-m</code>. </p>
 <p> If the RCS file does not exist, <code>ci</code> creates it and deposits the contents of the working file as the initial revision (default number: <code>1.1</code>). The access list is initialized to empty. Instead of the log message, <code>ci</code> requests descriptive text (see <code>-t</code> below). </p>
 <p> The number <i>rev</i> of the deposited revision can be given by any of the options <code>-f</code>, <code>-i</code>, <code>-I</code>, <code>-j</code>, <code>-k</code>, <code>-l</code>, <code>-M</code>, <code>-q</code>, <code>-r</code>, or <code>-u</code>. <i>rev</i> can be symbolic, numeric, or mixed. Symbolic names in <i>rev</i> must already be defined; see the <code>-n</code> and <code>-N</code> options for assigning names during checkin. If <i>rev</i> is <code>$</code>, <code>ci</code> determines the revision number from keyword values in the working file. </p>
 <p> If <i>rev</i> begins with a period, then the default branch (normally the trunk) is prepended to it. If <i>rev</i> is a branch number followed by a period, then the latest revision on that branch is used. </p>
@@ -35,8 +35,7 @@ description: "ci – check in RCS revisions"
 <dt><code>-u</code>[<i>rev</i>]</dt>
 <dd> works like <code>-l</code>, except that the deposited revision is not locked. This lets one read the working file immediately after checkin.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <code>-l</code>, bare <code>-r</code>, and <code>-u</code> options are mutually exclusive and silently override each other. For example, <code>ci -u -r</code> is equivalent to <code>ci -r</code> because bare <code>-r</code> overrides <code>-u</code>.</dd></dl>
 <dt><code>-f</code>[<i>rev</i>]</dt>
 <dd> forces a deposit; the new revision is deposited even it is not different from the preceding one.</dd>
@@ -53,7 +52,7 @@ description: "ci – check in RCS revisions"
 <dt><code>-d</code>[<i>date</i>]</dt>
 <dd> uses <i>date</i> for the checkin date and time. The <i>date</i> is specified in free format as explained in <code><a href="/docs/linux/man/1-co/">co</a></code>(1). This is useful for lying about the checkin date, and for <code>-k</code> if no date is available. If <i>date</i> is empty, the working file&#8217;s time of last modification is used.</dd>
 <dt><code>-M</code>[<i>rev</i>]</dt>
-<dd> Set the modification time on any new working file to be the date of the retrieved revision. For example, <code>ci -d -M -u</code><i>&nbsp;<wbr>f</i> does not alter <i>f</i>&#8216;s modification time, even if <i>f</i>&#8216;s contents change due to keyword substitution. Use this option with care; it can confuse <code><a href="/docs/linux/man/1-make/">make</a></code>(1).</dd>
+<dd> Set the modification time on any new working file to be the date of the retrieved revision. For example, <code>ci -d -M -u</code><i>&nbsp;f</i> does not alter <i>f</i>&#8216;s modification time, even if <i>f</i>&#8216;s contents change due to keyword substitution. Use this option with care; it can confuse <code><a href="/docs/linux/man/1-make/">make</a></code>(1).</dd>
 <dt><code>-m</code>[<i>msg</i>]</dt>
 <dd> uses the string <i>msg</i> as the log message for all revisions checked in. If <i>msg</i> is omitted, it defaults to &quot;*** empty log message ***&quot;. By convention, log messages that start with <code>#</code> are comments and are ignored by programs like GNU Emacs&#8217;s <code>vc</code> package. Also, log messages that start with <code>{</code><i>clumpname</i><code>}</code> (followed by white space) are meant to be clumped together if possible, even if they are associated with different files; the <code>{</code><i>clumpname</i><code>}</code> label is used only for clumping, and is not considered to be part of the log message itself.</dd>
 <dt><code>-n</code><i>name</i></dt>
@@ -63,14 +62,13 @@ description: "ci – check in RCS revisions"
 <dt><code>-s</code><i>state</i></dt>
 <dd> sets the state of the checked-in revision to the identifier <i>state</i>. The default state is <code>Exp</code>.</dd>
 <dt><code>-t</code><i>file</i></dt>
-<dd> writes descriptive text from the contents of the named <i>file</i> into the RCS file, deleting the existing text. The <i>file</i> cannot begin with <code>&#8211;</code>.</dd>
+<dd> writes descriptive text from the contents of the named <i>file</i> into the RCS file, deleting the existing text. The <i>file</i> cannot begin with <code>--</code>.</dd>
 <dt><code>-t-</code><i>string</i></dt>
 <dd> Write descriptive text from the <i>string</i> into the RCS file, deleting the existing text.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <code>-t</code> option, in both its forms, has effect only during an initial checkin; it is silently ignored otherwise. </p>
-<p> During the initial checkin, if <code>-t</code> is not given, <code>ci</code> obtains the text from standard input, terminated by end-of-file or by a line containing <code>.</code>&nbsp;<wbr>by itself. The user is prompted for the text if interaction is possible; see <code>-I</code>. </p>
+<p> During the initial checkin, if <code>-t</code> is not given, <code>ci</code> obtains the text from standard input, terminated by end-of-file or by a line containing <code>.</code>&nbsp;by itself. The user is prompted for the text if interaction is possible; see <code>-I</code>. </p>
 <p> For backward compatibility with older versions of RCS, a bare <code>-t</code> option is ignored.</dd></dl>
 <dt><code>-T</code></dt>
 <dd> Set the RCS file&#8217;s modification time to the new revision&#8217;s time if the former precedes the latter and there is a new revision; preserve the RCS file&#8217;s modification time otherwise. If you have locked a revision, <code>ci</code> usually updates the RCS file&#8217;s modification time to the current time, because the lock is stored in the RCS file and removing the lock requires changing the RCS file. This can create an RCS file newer than the working file in one of two ways: first, <code>ci -M</code> can create a working file with a date before the current time; second, when reverting to the previous revision the RCS file can change while the working file remains unchanged. These two cases can cause excessive recompilation caused by a <code><a href="/docs/linux/man/1-make/">make</a></code>(1) dependency of the working file on the RCS file. The <code>-T</code> option inhibits this recompilation by lying about the RCS file&#8217;s date. Use this option with care; it can suppress recompilation even when a checkin of one working file should affect another working file associated with the same RCS file. For example, suppose the RCS file&#8217;s time is 01:00, the (changed) working file&#8217;s time is 02:00, some other copy of the working file has a time of 03:00, and the current time is 04:00. Then <code>ci -d -T</code> sets the RCS file&#8217;s time to 02:00 instead of the usual 04:00; this causes <code><a href="/docs/linux/man/1-make/">make</a></code>(1) to think (incorrectly) that the other copy is newer than the RCS file.</dd>
@@ -86,8 +84,7 @@ description: "ci – check in RCS revisions"
 <dd> specifies the date output format in keyword substitution, and specifies the default time zone for <i>date</i> in the <code>-d</code><i>date</i> option. The <i>zone</i> should be empty, a numeric UTC offset, or the special string <code>LT</code> for local time. The default is an empty <i>zone</i>, which uses the traditional RCS format of UTC without any time zone indication and with slashes separating the parts of the date; otherwise, times are output in ISO 8601 format with time zone indication. For example, if local time is January 11, 1990, 8pm Pacific Standard Time, eight hours west of UTC, then the time is output as follows:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>option</i>      <i>time output</i>
 <code>-z</code>          <code>1990/01/12 04:00:00</code>          <i>(default)</i>
@@ -107,8 +104,7 @@ description: "ci – check in RCS revisions"
 <h2>EXAMPLES</h2>
 <p> Suppose <code>,v</code> is an RCS suffix and the current directory contains a subdirectory <code>RCS</code> with an RCS file <code>io.c,v</code>. Then each of the following commands check in a copy of <code>io.c</code> into <code>RCS/io.c,v</code> as the latest revision, removing <code>io.c</code>. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 ci io.c;
 ci RCS / io.c, v;
@@ -121,8 +117,7 @@ ci io.c, v io.c;
 </dd></dl>
 <p> Suppose instead that the empty suffix is an RCS suffix and the current directory contains a subdirectory <code>RCS</code> with an RCS file <code>io.c</code>. The each of the following commands checks in a new revision. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 ci io.c;<br/>
 ci RCS / io.c;<br/>
 ci io.c RCS / io.c;<br/>
@@ -147,8 +142,7 @@ ci RCS / io.c io.c;
 <dt>&bull;</dt>
 <dd> Have <i>A</i> set up <i>B</i> to contain copies of <code>ci</code> and <code>co</code> that are setuid to <i>A</i> by copying the commands from their standard installation directory <i>D</i> as follows:</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 mkdir B
             cp D /
@@ -162,8 +156,7 @@ mkdir B
 <dt>&bull;</dt>
 <dd> Have each user prepend <i>B</i> to their command search path as follows:</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>PATH=</code><i>B</i><code>:$PATH;  export  PATH</code>  # ordinary shell
 <code>set  path=(</code><i>B</i>  <code>$path)</code>  # C shell
@@ -173,8 +166,7 @@ mkdir B
 <dt>&bull;</dt>
 <dd> Have <i>A</i> create each RCS directory <i>R</i> with write access only to <i>A</i> as follows:</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>mkdir</code>  <i>R</i>
 <code>chmod  go-w</code>  <i>R</i>
@@ -184,8 +176,7 @@ mkdir B
 <dt>&bull;</dt>
 <dd> If you want to let only certain users read the RCS files, put the users into a group <i>G</i>, and have <i>A</i> further protect the RCS directory as follows:</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>chgrp</code>  <i>G  R</i>
 <code>chmod  g-w,o-rwx</code>  <i>R</i>
@@ -223,10 +214,8 @@ mkdir B
 <p> Walter F. Tichy, RCS&#8211;A System for Version Control, <i>Software&#8211;Practice &amp; Experience</i> <code>15</code>, 7 (July 1985), 637-654. </p>
 <p> The full documentation for RCS is maintained as a Texinfo manual. If the <code><a href="/docs/linux/man/1-info/">info</a></code>(1) and RCS programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info rcs</code></dd></dl>
+<dd> <code>info rcs</code></dd></dl>
 <p> should give you access to the complete manual. Additionally, the RCS homepage:</p>
 <dl>
-<dt>
-</dt><dd> <code><a rel="nofollow" href="http://www.gnu.org/software/rcs/">http://www.gnu.org/software/rcs/</a></code></dd></dl>
+<dd> <code><a rel="nofollow" href="http://www.gnu.org/software/rcs/">http://www.gnu.org/software/rcs/</a></code></dd></dl>
 <p> has news and links to the latest release, development site, etc. </p>

@@ -4,6 +4,7 @@ name: "snd_soc_dapm_free"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_dapm_free/"
+description: "snd_soc_dapm_free - free dapm resources"
 ---
 
 snd_soc_dapm_free - free dapm resources
@@ -15,7 +16,7 @@ snd_soc_dapm_free - free dapm resources
 <h2>Arguments</h2>
 
 <i>dapm</i>
-<dl><dd></dd><dd>DAPM context</dd></dl>
+<dl><dd>DAPM context</dd></dl>
 
 <h2>Description</h2>
 

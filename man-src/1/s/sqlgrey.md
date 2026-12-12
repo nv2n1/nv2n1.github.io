@@ -46,8 +46,7 @@ description: "sqlgrey – Postfix Greylisting Policy Server"
 <dd> don&#8217;t impose any further mail delay when a <tt>&quot;CLIENT IP&quot;</tt> / <tt>&quot;DOMAIN&quot;</tt> couple is known.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> It can be disabled by setting <i>group-domain-level</i> to 0.</dd></dl>
 </dl>
 <p> General idea: </p>
@@ -80,14 +79,14 @@ description: "sqlgrey – Postfix Greylisting Policy Server"
 <h3>Disabling greylisting for some users</h3>
 <p> If you want to disable greylisting for some users you can configure Postfix like this: </p>
 <p> /etc/postfix/sqlgrey_recipient_access:<br/>
-&nbsp;<wbr>&nbsp;<wbr>i_like_spam [at] ee.ethz.ch&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>OK </p>
+&nbsp;&nbsp;i_like_spam [at] ee.ethz.ch&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OK </p>
 <p> Then you&#8217;ll add a check_recipient_access in main.cf before the check_policy_service :<br/>
-&nbsp;<wbr>smtpd_recipient_restrictions&nbsp;<wbr>=<br/>
-&nbsp;<wbr>&#8230;<br/>
-&nbsp;<wbr>reject_unauth_destination<br/>
-&nbsp;<wbr>check_client_access&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>hash:/etc/postfix/sqlgrey_client_access<br/>
-&nbsp;<wbr>check_recipient_access hash:/etc/postfix/sqlgrey_recipient_access<br/>
-&nbsp;<wbr>check_policy_service inet:127.0.0.1:10023</p>
+&nbsp;smtpd_recipient_restrictions&nbsp;=<br/>
+&nbsp;&#8230;<br/>
+&nbsp;reject_unauth_destination<br/>
+&nbsp;check_client_access&nbsp;&nbsp;&nbsp;&nbsp;hash:/etc/postfix/sqlgrey_client_access<br/>
+&nbsp;check_recipient_access hash:/etc/postfix/sqlgrey_recipient_access<br/>
+&nbsp;check_policy_service inet:127.0.0.1:10023</p>
 <h2>SEE ALSO</h2>
 <p> See &lt;<a rel="nofollow" href="http://www.greylisting.org/">http://www.greylisting.org/</a>&gt; for a description of what greylisting is and &lt;<a rel="nofollow" href="http://www.postfix.org/SMTPD_POLICY_README.html">http://www.postfix.org/SMTPD_POLICY_README.html</a>&gt; for a description of how Postfix policy servers work.</p>
 <h2>COPYRIGHT</h2>
@@ -97,4 +96,4 @@ description: "sqlgrey – Postfix Greylisting Policy Server"
 <p> This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details. </p>
 <p> You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA</p>
 <h2>AUTHOR</h2>
-<p> Lionel Bouton&nbsp;<wbr>&lt;lionel-dev [at] bouton.name&gt; </p>
+<p> Lionel Bouton&nbsp;&lt;lionel-dev [at] bouton.name&gt; </p>

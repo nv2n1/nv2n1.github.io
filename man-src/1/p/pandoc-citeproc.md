@@ -5,6 +5,7 @@ name: "pandoc-citeproc"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pandoc-citeproc/"
+description: "pandoc-citeproc - filter to resolve citations in a pandoc document."
 ---
 
 pandoc-citeproc - filter to resolve citations in a pandoc document.
@@ -29,8 +30,7 @@ pandoc-citeproc - filter to resolve citations in a pandoc document.
 
  To process citations with pandoc, call pandoc-citeproc as a filter:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc --filter pandoc-citeproc input.md -s -o output.html
 </pre></dd></dl>
  
@@ -41,8 +41,7 @@ pandoc --filter pandoc-citeproc input.md -s -o output.html
 
  bibliography: A path, or YAML list of paths, of bibliography files to use. These may be in any of the formats supported by bibutils.
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 Format &amp;nbsp;
 &amp;nbsp;
 &amp;nbsp;
@@ -189,8 +188,7 @@ File extension-- -- -- -- -- --&amp;nbsp;
 
  references: A YAML list of references. Each reference is a YAML object. The format is essentially CSL JSON format. Here is an example:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 - id:doe2006
          &amp;nbsp;
 &amp;nbsp;
@@ -232,8 +230,7 @@ container - title : Journal of Generic Studies
 
  citation-abbreviations: Path to a CSL abbreviations JSON file. The format is described here (<a rel="nofollow" HREF="http://citationstylist.org/2011/10/19/abbreviations-for-zotero-test-release">http://citationstylist.org/2011/10/19/abbreviations-for-zotero-test-release</a>). Here is a short example:
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 {
     &amp;nbsp;
     "default" : &amp;nbsp;

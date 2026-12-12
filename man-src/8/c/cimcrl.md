@@ -20,8 +20,7 @@ description: "cimcrl – Add, remove or list X509 Certificate Revocation Lists i
 <h3>Options</h3>
 <p><code>cimcrl </code> recognizes the following options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-a</code></dt>
 <dd>Adds a CRL to the truststore. If the specified <code>file </code> does not contain a valid X509 CRL an error message is returned and no action is taken. If the CRL for the specified issuer already exists in the CRL store, it is replaced with the CRL in the specified <code>file</code></dd>
 <dt><code>-r</code></dt>
@@ -32,16 +31,15 @@ description: "cimcrl – Add, remove or list X509 Certificate Revocation Lists i
 <dd>Specifies a PEM format file containing an X509 CRL.</dd>
 <dt><code>-i issuer</code></dt>
 <dd>Specifies the issuer name of the CRL.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Displays the command help message.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Displays the CIM Server version.</dd></dl>
 </dl>
 <h2>Exit Status</h2>
 <p>When an error occurs, an error message is written to the standard error stream and a non-zero exit status value is returned. The following exit status values are defined:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0</code></dt>
 <dd>Success</dd>
 <dt><code>1</code></dt>

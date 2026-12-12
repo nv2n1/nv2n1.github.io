@@ -4,6 +4,7 @@ name: "stdostringstreamrdbuf"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdostringstreamrdbuf/"
+description: "std::basic_ostringstream::rdbuf - std::basic_ostringstream::rdbuf"
 ---
 
 std::basic_ostringstream::rdbuf - std::basic_ostringstream::rdbuf

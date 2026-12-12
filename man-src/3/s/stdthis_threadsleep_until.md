@@ -4,6 +4,7 @@ name: "stdthis_threadsleep_until"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdthis_threadsleep_until/"
+description: "std::this_thread::sleep_until - std::this_thread::sleep_until"
 ---
 
 std::this_thread::sleep_until - std::this_thread::sleep_until
@@ -32,5 +33,5 @@ Any exception thrown by Clock or Duration (clocks and durations provided by the 
 <h2>See also</h2>
 
 sleep_for stops the execution of the current thread for a specified time duration 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 

@@ -4,6 +4,7 @@ name: "stdexperimentalrangesforwarditerator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesforwarditerator/"
+description: "std::experimental::ranges::ForwardIterator - std::experimental::ranges::ForwardIterator"
 ---
 
 std::experimental::ranges::ForwardIterator - std::experimental::ranges::ForwardIterator

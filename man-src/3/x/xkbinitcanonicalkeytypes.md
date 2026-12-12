@@ -11,12 +11,11 @@ description: "XkbInitCanonicalKeyTypes – Set the definitions of the canonical 
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Status XkbInitCanonicalKeyTypes</code> <code>(XkbDescPtr </code><i>xkb</i><code>,</code> <code>unsigned int </code><i>which</i><code>,</code> <code>int </code><i>keypadVMod</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; xkb</i></dt>
-<dd>
-</dd><dd>keyboard description containing client map to initialize</dd>
+<dd>keyboard description containing client map to initialize</dd>
 <dt><i>&#8211; which</i></dt>
 <dd>mask of types to initialize</dd>
 <dt><i>&#8211; keypadVMod</i></dt>

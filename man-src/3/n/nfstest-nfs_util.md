@@ -68,7 +68,7 @@ going to the server specified by the ipaddr and port.
 </dt><dd>Destination IP address [default: self.server]
 </dd><dt><code>port:</code>
 </dt><dd>Destination port [default: self.port]
-</dd></dl></dl><dl><dt></dt><dd>Store the callback IP/TCP expression in object attribute cb_dst
+</dd></dl></dl><dl><dd>Store the callback IP/TCP expression in object attribute cb_dst
 Return a tuple: (pktcall, pktreply).
 </dd></dl>
 <code>find_getdeviceinfo(self, deviceid=None)</code>
@@ -77,7 +77,7 @@ going to the server specified by the ipaddr for self.server and port
 given by self.port.
 <dl><dl><dt><code>deviceid:</code>
 </dt><dd>Look for an specific deviceid [default: any deviceid]
-</dd></dl></dl><dl><dt></dt><dd>Return a tuple: (pktcall, pktreply, dslist).
+</dd></dl></dl><dl><dd>Return a tuple: (pktcall, pktreply, dslist).
 </dd></dl>
 <code>find_layoutget(self, filehandle)</code>
 Find the call and its corresponding reply for the NFSv4 LAYOUTGET
@@ -107,7 +107,7 @@ The reply must also match the given status.
 </dt><dd>The match fails if packet index hits this limit [default: no limit]
 </dd><dt><code>call_only:</code>
 </dt><dd>Find the call only [default: False]
-</dd></dl></dl><dl><dt></dt><dd>Return a tuple: (pktcall, pktreply).
+</dd></dl></dl><dl><dd>Return a tuple: (pktcall, pktreply).
 </dd></dl>
 <code>find_open(self, **kwargs)</code>
 Find the call and its corresponding reply for the NFSv4 OPEN of the
@@ -134,7 +134,7 @@ deleg_stateid [default: None]
 </dt><dd>The match fails if packet index hits this limit [default: no limit]
 </dd><dt><code>anyclaim:</code>
 </dt><dd>Find open for either regular open or using delegate_cur_info [default: False]
-</dd></dl></dl><dl><dt></dt><dd>Must specify either filename, claimfh or both.
+</dd></dl></dl><dl><dd>Must specify either filename, claimfh or both.
 Return a tuple: (filehandle, open_stateid, deleg_stateid).
 </dd></dl>
 <code>get_abs_offset(self, offset, ds_index=None)</code>
@@ -190,7 +190,7 @@ base name.
 information
 </dd><dt><code>clients:</code>
 </dt><dd>List of Host() objects to monitor
-</dd></dl></dl><dl><dt></dt><dd>Return the name of the trace file created.
+</dd></dl></dl><dl><dd>Return the name of the trace file created.
 </dd></dl>
 <code>trace_stop(self)</code>
 Stop the trace started by trace_start().
@@ -205,7 +205,7 @@ given ipaddr and port.
 </dt><dd>Find commits for this file handle
 </dd><dt><code>init:</code>
 </dt><dd>Initialized test variables [default: False]
-</dd></dl></dl><dl><dt></dt><dd>Return the number of commits sent to the server.
+</dd></dl></dl><dl><dd>Return the number of commits sent to the server.
 </dd></dl>
 <code>verify_create_session(self, ipaddr, port, ds=False, nocreate=False, ds_index=None, exchid_status=0, cs_status=0)</code>
 Verify initial connection to the metadata server(MDS)/data server(DS).
@@ -228,7 +228,7 @@ these operations are sent by the client [default: False]
 </dt><dd>Expected status for EXCHANGE_ID [default: 0]
 </dd><dt><code>cs_status:</code>
 </dt><dd>Expected status for CREATE_SESSION [default: 0]
-</dd></dl></dl><dl><dt></dt><dd>Return the sessionid and it is also stored in the object
+</dd></dl></dl><dl><dd>Return the sessionid and it is also stored in the object
 attribute sessionid.
 </dd></dl>
 <code>verify_io(self, iomode, stateid, ipaddr=None, port=None, src_ipaddr=None, filehandle=None, ds_index=None, init=False, maxindex=None, pattern=None)</code>
@@ -260,7 +260,7 @@ to the DS -- filehandle is taken from x.layout for this index
 </dt><dd>The match fails if packet index hits this limit [default: no limit]
 </dd><dt><code>pattern:</code>
 </dt><dd>Data pattern to compare [default: default data pattern]
-</dd></dl></dl><dl><dt></dt><dd>Return the number of I/O operations sent to the server.
+</dd></dl></dl><dl><dd>Return the number of I/O operations sent to the server.
 </dd></dl>
 <code>verify_layoutcommit(self, filehandle, filesize)</code>
 Verify layoutcommit is properly sent to the server specified by
@@ -289,7 +289,7 @@ If iomode == 1, the reply I/O mode could be equal to 1 or 2
 </dt><dd>Expected layout range for LAYOUTGET reply [default: None]
 </dd><dt><code>length:</code>
 </dt><dd>Expected layout range for LAYOUTGET reply [default: None]
-</dd></dl></dl><dl><dt></dt><dd>If both offset and length are not given, verify LAYOUTGET reply
+</dd></dl></dl><dl><dd>If both offset and length are not given, verify LAYOUTGET reply
 should be a full layout [0, NFS4_UINT64_MAX]. If only one is
 provided the following defaults are used: offset = 0,
 length = NFS4_UINT64_MAX.
@@ -306,7 +306,7 @@ The layout information is taken from object attribute layout.
 </dt><dd>I/O size
 </dd><dt><code>ds_index:</code>
 </dt><dd>Data server index
-</dd></dl></dl><dl><dt></dt><dd>Return True if stripe is correctly verified, False otherwise.
+</dd></dl></dl><dl><dd>Return True if stripe is correctly verified, False otherwise.
 </dd></dl>
 <code>Static methods defined here:</code>
 ----------------------------

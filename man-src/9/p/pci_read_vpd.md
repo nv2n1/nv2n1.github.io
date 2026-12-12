@@ -10,12 +10,11 @@ description: "pci_read_vpd – Read one entry from Vital Product Data"
 <p>pci_read_vpd &#8211; Read one entry from Vital Product Data</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ssize_t pci_read_vpd(struct pci_dev&nbsp;<wbr>*&nbsp;<wbr></code><i>dev</i><code>, loff_t&nbsp;<wbr></code><i>pos</i><code>, size_t&nbsp;<wbr></code><i>count</i><code>, void&nbsp;<wbr>*&nbsp;<wbr></code><i>buf</i><code>);</code></dt></dl>
+<dt> <code>ssize_t pci_read_vpd(struct pci_dev&nbsp;*&nbsp;</code><i>dev</i><code>, loff_t&nbsp;</code><i>pos</i><code>, size_t&nbsp;</code><i>count</i><code>, void&nbsp;*&nbsp;</code><i>buf</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>pci device struct</dd></dl>
+<dd>pci device struct</dd></dl>
 <p> <i>pos</i></p>
 <dl>
 <dd>offset in vpd space</dd></dl>

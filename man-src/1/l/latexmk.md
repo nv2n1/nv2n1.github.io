@@ -24,7 +24,7 @@ description: "latexmk – generate LaTeX document"
 <p> A very annoying complication handled very reliably by <i>latexmk</i>, is that LaTeX is a multiple pass system. On each run, LaTeX reads in information generated on a previous run, for things like cross referencing and indexing. In the simplest cases, a second run of LaTeX suffices, and often the log file contains a message about the need for another pass. However, there is a wide variety of add-on macro packages to LaTeX, with a variety of behaviors. The result is to break simple-minded determinations of how many runs are needed and of which programs. <i>Latexmk</i> has a highly general and efficient solution to these issues. The solution involves retaining between runs information on the source files, and a symptom is that <i>latexmk</i> generates an extra file (with extension <i>.fdb_latexmk</i>, by default) that contains the source file information. </p>
 <h2>LATEXMK OPTIONS AND ARGUMENTS ON COMMAND LINE</h2>
 <p> In general the command line to invoke <i>latexmk</i> has the form </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>latexmk [options] [file]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>latexmk [options] [file]</p>
 <p> All options can be introduced by single or double &quot;-&quot; characters, e.g., &quot;latexmk -help&quot; or &quot;latexmk &#8211;help&quot;. </p>
 <p> <code>Note 1</code>: In the documentation, &#8216;<i>*latex</i>&#8216; means any of the supported engines, i.e., currently <i>latex</i>, <i>lualatex</i>, <i>pdflatex</i>, <i>xelatex</i>. Mention of a specific one of these normally refers that specific engines. Earlier versions of this documentation weren&#8217;t so consistent. Which of these is used to compile a document, depends on the configuration and the command line arguments. </p>
 <p> <code>Note 2</code>: <code>In addition to the options in the list below, </code><i>latexmk</i> recognizes almost all the options recognized by the <i>*latex</i> programs in their current TeXLive and MiKTeX implementations. Some of the options for these programs trigger special action or behavior by <i>latexmk</i>, in which case they have specific explanations in this document; in this case they may or may not be passed to *latex as well. </p>
@@ -34,7 +34,7 @@ description: "latexmk – generate LaTeX document"
 <dt><code>file</code></dt>
 <dd> One or more files can be specified. If no files are specified, <i>latexmk</i> will, by default, run on all files in the current working directory with a &quot;.tex&quot; extension. This behavior can be changed: see the description concerning the <i>@default_files</i> variable in the section &quot;List of configuration variables usable in initialization files&quot;. </dd>
 <p> If a file is specified without an extension, then the &quot;.tex&quot; extension is automatically added, just as LaTeX does. Thus, if you specify: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>latexmk foo</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>latexmk foo</p>
 <p> then <i>latexmk</i> will operate on the file &quot;foo.tex&quot;. </p>
 <p> There are certain restrictions on what characters can be in a filename; certain characters are either prohibited or problematic for the <i>latex</i> etc programs. These characters are: &quot;$&quot;, &quot;%&quot;, &quot;\&quot;, &quot;~&quot;, the double quote character, and the control characters null, tab, form feed, carriage return, line feed, and delete. In addition &quot;&amp;&quot; is prohibited when it is the first character of a filename. </p>
 <p> <i>Latexmk</i> gives a fatal error when it detects any of the above characters in the TeX filename(s) specified on the command line. <i>However</i> before testing for illegal characters, <i>latexmk</i> removes matching pairs of double quotes from a filename. This matches the behavior of <i>latex</i> etc, and deals with problems that occasionally result from filenames that have been incorrectly quoted on the command line. <i>In addition</i>, under Microsoft Windows, the forward slash character &quot;\&quot; is a directory separator, so <i>latexmk</i> replaces it by a backward slash &quot;/&quot;, which is also a legal directory separator in Windows, and is accepted by <i>latex</i> etc. </p>
@@ -97,7 +97,7 @@ description: "latexmk – generate LaTeX document"
 <dd> Remove the file containing the database of source file information, before doing the other actions requested. </dd>
 <dt><code>-d</code></dt>
 <dd> Set draft mode. This prints the banner message &quot;DRAFT&quot; across your page when converting the dvi file to postscript. Size and intensity can be modified with the <code>-bs</code> and <code>-bi</code> options. The <code>-bm</code> option will override this option as this is really just a short way of specifying: </dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>latexmk -bm DRAFT</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>latexmk -bm DRAFT</p>
 <p> Note that if the <code>-d</code> option is specified, the <code>-ps</code> option is assumed. </p>
 <dt><code>-deps </code></dt>
 <dd> Show a list of dependent files after processing. This is in the form of a dependency list of the form used by the <i>make</i> program, and it is therefore suitable for use in a Makefile. It gives an overall view of the files without listing intermediate files, as well as <i>latexmk</i> can determine them. </dd>
@@ -116,7 +116,7 @@ description: "latexmk – generate LaTeX document"
 <dt><code>-dF</code></dt>
 <dd> Dvi file filtering. The argument to this option is a filter which will generate a filtered dvi file with the extension &quot;.dviF&quot;. All extra processing (e.g. conversion to postscript, preview, printing) will then be performed on this filtered dvi file. </dd>
 <p> Example usage: To use dviselect to select only the even pages of the dvi file: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>latexmk -dF &quot;dviselect even&quot; foo.tex</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>latexmk -dF &quot;dviselect even&quot; foo.tex</p>
 <dt><code>-diagnostics</code></dt>
 <dd> Print detailed diagnostics during a run. This may help for debugging problems or to understand <i>latexmk</i>&#8216;s behavior in difficult situations. </dd>
 <dt><code>-dir-report</code></dt>
@@ -131,12 +131,12 @@ description: "latexmk – generate LaTeX document"
 <dd> Execute the specified initialization code before processing. The code is <i>Perl</i> code of the same form as is used in <i>latexmk</i>&#8216;s initialization files. For more details, see the information on the <code>-r</code> option, and the section about &quot;Configuration/initialization (RC) files&quot;. The code is typically a sequence of assignment statements separated by semicolons. </dd>
 <p> The code is executed when the <code>-e</code> option is encountered during <i>latexmk</i>&#8216;s parsing of its command line. See the <code>-r</code> option for a way of executing initialization code from a file. An error results in <i>latexmk</i> stopping. Multiple instances of the <code>-r</code> and <code>-e</code> options can be used, and they are executed in the order they appear on the command line. </p>
 <p> Some care is needed to deal with proper quoting of special characters in the code on the command line. For example, suppose you want to set the latex command to use its -shell-escape option, then under UNIX/Linux you could use the line </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>latexmk -e &#8216;$latex=q/latex %O -shell-escape %S/&#8217; file.tex</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>latexmk -e &#8216;$latex=q/latex %O -shell-escape %S/&#8217; file.tex</p>
 <p> Note that the single quotes block normal UNIX/Linux command shells from treating the characters inside the quotes as special. (In this example, the q/&#8230;/ construct is a <i>Perl</i> idiom equivalent to using single quotes. This avoids the complications of getting a quote character inside an already quoted string in a way that is independent of both the shell and the operating-system.) </p>
 <p> The above command line will NOT work under MS-Windows with cmd.exe or command.com or 4nt.exe. For MS-Windows with these command shells you could use </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>latexmk -e &quot;$latex=q/latex %O -shell-escape %S/&quot; file.tex</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>latexmk -e &quot;$latex=q/latex %O -shell-escape %S/&quot; file.tex</p>
 <p> or </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>latexmk -e &quot;$latex=&#8217;latex %O -shell-escape %S&#8217;&quot; file.tex</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>latexmk -e &quot;$latex=&#8217;latex %O -shell-escape %S&#8217;&quot; file.tex</p>
 <p> The last two examples will NOT work with UNIX/Linux command shells. </p>
 <p> (<i>Note</i>: the above examples show are to show how to use the <code>-e</code> to specify initialization code to be executed. But the particular effect can be achieved also by the use of the <code>-latex</code> option with less problems in dealing with quoting.) </p>
 <dt><code>-emulate-aux-dir</code></dt>
@@ -161,12 +161,12 @@ description: "latexmk – generate LaTeX document"
 <dd> Set the basename of output files(s) to STRING, instead of the default, which is the basename of the specified TeX file. (At present, STRING should not contain spaces.) </dd>
 <p> This is like the same option for current implementations of the <i>*latex</i>, and the passing of this option to these programs is part of <i>latexmk</i>&#8216;s implementation of <code>-jobname</code>. </p>
 <p> There is one enhancement, that the STRING may contain the placeholder &#8216;%A&#8217;. This will be substituted by the basename of the TeX file. The primary purpose is when multiple files are specified on the command line to <i>latexmk</i>, and you wish to use a jobname with a different file-dependent value for each file. For example, suppose you had .tex files test1.tex and test2.tex, and you wished to compare the results of compilation by <i>*latex</i> and those with <i>xelatex</i>. Then under a unix-type operating system you could use the command line </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;latexmk -pdf -jobname=%A-pdflatex&nbsp;*.tex<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;latexmk -pdfxe -jobname=%A-xelatex&nbsp;*.tex </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;latexmk -pdf -jobname=%A-pdflatex&nbsp;*.tex<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;latexmk -pdfxe -jobname=%A-xelatex&nbsp;*.tex </p>
 <p> Then the .aux, .log, and .pdf files from the use of <i>pdflatex</i> would have basenames test1-pdflatex and test2-pdflatex, while from <i>xelatex</i>, the basenames would be test1-xelatex and test2-xelatex. </p>
 <p> Under MS-Windows with cmd.exe, you would need to double the percent sign, so that the percent character is passed to latexmk rather than being used to substitute an environment variable: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;latexmk -pdf -jobname=%%A-pdflatex&nbsp;*.tex<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;latexmk -pdfxe -jobname=%%A-xelatex&nbsp;*.tex </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;latexmk -pdf -jobname=%%A-pdflatex&nbsp;*.tex<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;latexmk -pdfxe -jobname=%%A-xelatex&nbsp;*.tex </p>
 <dt><code>-l</code></dt>
 <dd> Run in landscape mode, using the landscape mode for the previewers and the dvi to postscript converters. This option is not normally needed nowadays, since current previewers normally determine this information automatically. </dd>
 <dt><code>-l-</code></dt>
@@ -176,7 +176,7 @@ description: "latexmk – generate LaTeX document"
 <p> <i>Note: to set the </i>command<i> used when latex is specified, see the </i><code>-latex=&quot;COMMAND&quot;</code><i> option.</i> </p>
 <dt><code>-latex=COMMAND</code></dt>
 <dd> This sets the string specifying the command to run latex, and is typically used to add desired options. Since the string normally contains spaces, it should be quoted, e.g., </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;latexmk -latex=&quot;latex &#8211;shell-escape&nbsp;%O&nbsp;%S&quot;&nbsp;<wbr>&nbsp;foo.tex </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;latexmk -latex=&quot;latex &#8211;shell-escape&nbsp;%O&nbsp;%S&quot;&nbsp;&nbsp;foo.tex </p>
 <p> The specification of the contents of the string are the same as for the <i>$latex</i> configuration variable. Depending on your operating system and the command-line shell you are using, you may need to change the single quotes to double quotes (or something else). </p>
 <p> <i>Note: This option when provided with the COMMAND argument only sets the command for invoking latex; it does not turn on the use of latex. That is done by other options or in an initialization file.</i> </p>
 <p> To set the command for running <i>pdflatex</i> (rather than the command for <i>latex</i>) see the <code>-pdflatex</code> option. </p>
@@ -189,7 +189,7 @@ description: "latexmk – generate LaTeX document"
 <dt><code>-lualatex</code></dt>
 <dd> Use <i>lualatex</i>. That is, use <i>lualatex</i> to process the source file(s) to pdf. The generation of dvi and postscript files is turned off. </dd>
 <p> This option is equivalent to using the following set of options </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-pdflua -dvi- -ps- </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-pdflua -dvi- -ps- </p>
 <p> (<i>Note</i>: Note that the method of implementation of this option, but not its intended effect, differ from some earlier versions of <i>latexmk</i>.) </p>
 <dt><code>-lualatex=COMMAND</code></dt>
 <dd> This sets the string specifying the command to run <i>lualatex</i>. It behaves like the <code>-pdflatex</code> option, but sets the variable <i>$lualatex</i>. </dd>
@@ -258,7 +258,7 @@ description: "latexmk – generate LaTeX document"
 <p> <i>Note: to set the </i>command<i> used when pdflatex is specified, see the </i><code>-pdflatex=&quot;COMMAND&quot;</code><i> option.</i> </p>
 <dt><code>-pdflatex=COMMAND</code></dt>
 <dd> This sets the string specifying the command to run <i>pdflatex</i>, and is typically used to add desired options. Since the string normally contains spaces, it should be quoted, e.g., </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;latexmk -pdf -pdflatex=&quot;pdflatex &#8211;shell-escape&nbsp;%O&nbsp;%S&quot;&nbsp;<wbr>&nbsp;foo.tex </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;latexmk -pdf -pdflatex=&quot;pdflatex &#8211;shell-escape&nbsp;%O&nbsp;%S&quot;&nbsp;&nbsp;foo.tex </p>
 <p> The specification of the contents of the string are the same as for the <i>$pdflatex</i> configuration variable. (The option <code>-pdflatex</code> in fact sets the variable <i>$pdflatex</i>.) Depending on your operating system and the command-line shell you are using, you may need to change the single quotes to double quotes (or something else). </p>
 <p> <i>Note: This option when provided with the COMMAND argument only sets the command for invoking pdflatex; it does not turn on the use of pdflatex. That is done by other options or in an initialization file.</i> </p>
 <p> To set the command for running <i>latex</i> (rather than the command for <i>pdflatex</i>) see the <code>-latex</code> option. </p>
@@ -271,11 +271,11 @@ description: "latexmk – generate LaTeX document"
 <p> Given that CODE is some TeX code, this options sets that code to be executed before inputting source file. This only works if the command for invoking the relevant <i>*latex</i> is suitably configured. See the documentation of the variable <i>$pre_tex_code</i>, and the substitution strings %P and %U for more details. This option works by setting the variable <i>$pre_tex_code</i>. </p>
 <p> See also the <code>-usepretex</code> option. </p>
 <p> An example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;latexmk -pretex=&#8217;\AtBeginDocument{Message\par}&#8217;&nbsp;-usepretex foo.tex </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;latexmk -pretex=&#8217;\AtBeginDocument{Message\par}&#8217;&nbsp;-usepretex foo.tex </p>
 <p> But this is better written </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;latexmk -usepretex=&#8217;\AtBeginDocument{Message\par}&#8217;&nbsp;foo.tex </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;latexmk -usepretex=&#8217;\AtBeginDocument{Message\par}&#8217;&nbsp;foo.tex </p>
 <p> If you already have a suitable command configured, you only need </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;latexmk -pretex=&#8217;\AtBeginDocument{Message\par}&#8217;&nbsp;foo.tex </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;latexmk -pretex=&#8217;\AtBeginDocument{Message\par}&#8217;&nbsp;foo.tex </p>
 </dd><dt><code>-print=dvi</code>,<code> -print=ps</code>,<code> -print=pdf</code>,<code> -print=auto,</code></dt>
 <dd> Define which kind of file is printed. This option also ensures that the requisite file is made, and turns on printing. </dd>
 <p> The (default) case <code>-print=auto</code> determines the kind of print file automatically from the set of files that is being made. The first in the list postscript, pdf, dvi that is among the files to be made is the one used for print out. </p>
@@ -286,9 +286,9 @@ description: "latexmk – generate LaTeX document"
 <dt><code>-pF</code></dt>
 <dd> Postscript file filtering. The argument to this option is a filter which will generate a filtered postscript file with the extension &quot;.psF&quot;. All extra processing (e.g. preview, printing) will then be performed on this filtered postscript file. </dd>
 <p> Example of usage: Use psnup to print two pages on the one page: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>latexmk -ps -pF &#8216;psnup -2&#8217; foo.tex</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>latexmk -ps -pF &#8216;psnup -2&#8217; foo.tex</p>
 <p> or </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>latexmk -ps -pF &quot;psnup -2&quot; foo.tex</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>latexmk -ps -pF &quot;psnup -2&quot; foo.tex</p>
 <p> Whether to use single or double quotes round the &quot;psnup -2&quot; will depend on your command interpreter, as used by the particular version of perl and the operating system on your computer. </p>
 <dt><code>-pv</code></dt>
 <dd> Run file previewer. If the <code>-view</code> option is used, this will select the kind of file to be previewed (.dvi, .ps or .pdf). Otherwise the viewer views the &quot;highest&quot; kind of file selected, by the <code>-dvi</code>, <code>-ps</code>, <code>-pdf</code>, <code>-pdfps</code> options, in the order .dvi, .ps, .pdf (low to high). If no file type has been selected, the dvi previewer will be used. This option is incompatible with the <code>-p</code> and <code>-pvc</code> options, so it turns them off. </dd>
@@ -356,7 +356,7 @@ description: "latexmk – generate LaTeX document"
 <p> The result is that <i>$latex = &#8216;latex %O %P&#8217;</i>, and similarly for <i>$pdflatex</i>, <i>$lualatex</i>, and <i>$xelatex</i>. (The option <code>-no-pdf</code> needed for <i>$xelatex</i> is provided automatically, given that %O appears in the definition.) </p>
 <dt><code>-usepretex=CODE</code></dt>
 <dd> Equivalent to <code>-pretex=CODE -usepretex</code>. Example </dd>
-<p>&nbsp;<wbr>&nbsp;latexmk -usepretex=&#8217;\AtBeginDocument{Message\par}&#8217;&nbsp;foo.tex </p>
+<p>&nbsp;&nbsp;latexmk -usepretex=&#8217;\AtBeginDocument{Message\par}&#8217;&nbsp;foo.tex </p>
 <dt><code>-v </code>or<code> -version</code></dt>
 <dd> Print version number of <i>latexmk</i>. </dd>
 <dt><code>-verbose</code></dt>
@@ -369,13 +369,13 @@ description: "latexmk – generate LaTeX document"
 <dt><code>-xelatex</code></dt>
 <dd> Use <i>xelatex</i>. That is, use <i>xelatex</i> to process the source file(s) to pdf. The generation of dvi and postscript files is turned off. </dd>
 <p> This option is equivalent to using the following set of options </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-pdfxe -dvi- -ps- </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-pdfxe -dvi- -ps- </p>
 <p> [<i>Note</i>: Note that the method of implementation of this option, but not its intended primary effect, differ from some earlier versions of <i>latexmk</i>. <i>Latexmk</i> first uses <i>xelatex</i> to make an .xdv file, and does all the extra runs needed (including those of <i>bibtex</i>, etc). Only after that does it make the pdf file from the .xdv file, using <i>xdvipdfmx</i>. See the documentation for the <code>-pdfxe</code> for why this is done.] </p>
 <dt><code>-xelatex=COMMAND</code></dt>
 <dd> This sets the string specifying the command to run <i>xelatex</i>. It sets the variable <i>$xelatex</i>. </dd>
 <p> <i>Warning</i>: It is important to ensure that the <code>-no-pdf</code> is used when <i>xelatex</i> is invoked, since <i>latexmk</i> expects <i>xelatex</i> to produce an .xdv file, not a .pdf file. If you provide %O in the command specification, this will be done automatically. See the documentation for the <code>-pdfxe</code> option for why <i>latexmk</i> makes a .xdv file rather than a .pdf file when <i>xelatex</i> is used. </p>
 <p> An example of the use of the <code>-pdfxelatex</code> option: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;latexmk -pdfxe -pdfxelatex=&quot;xelatex &#8211;shell-escape&nbsp;%O&nbsp;%S&quot;&nbsp;<wbr>&nbsp;foo.tex </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;latexmk -pdfxe -pdfxelatex=&quot;xelatex &#8211;shell-escape&nbsp;%O&nbsp;%S&quot;&nbsp;&nbsp;foo.tex </p>
 <p> <i>Note: This option when provided with the COMMAND argument only sets the command for invoking lualatex; it does not turn on the use of lualatex. That is done by other options or in an initialization file.</i> </p>
 </dl>
 <p> <code>Compatibility between options</code> </p>
@@ -408,7 +408,7 @@ description: "latexmk – generate LaTeX document"
 <p> d. Further tricks can involve replacing the standard commands that <i>latexmk</i> runs by other commands or scripts. </p>
 <p> e. For possible examples of code for use in an RC file, see the directory example_rcfiles in the distribution of <i>latexmk</i> (e.g., at <a rel="nofollow" href="http://mirror.ctan.org/support/latexmk/example_rcfiles">http://mirror.ctan.org/support/latexmk/example_rcfiles</a>). Even if these examples don&#8217;t do what you want, they may provide suitable inspiration. </p>
 <p> f. There&#8217;s a useful trick that can be used when you use <i>lualatex</i> instead of <i>pdflatex</i> (and in some related situations). The problem is that <i>latexmk</i> won&#8217;t notice a dependency on a file, bar.baz say, that is input by the lua code in your document instead of by the LaTeX part. (Thus if you change bar.baz and rerun <i>latexmk</i>, then <i>latexmk</i> will think no files have changed and not rerun <i>lualatex</i>, whereas if you had &#8216;\input{bar.baz}&#8217; in the LaTeX part of the document, <i>latexmk</i> would notice the change.) One solution is just to put the following somewhere in the LaTeX part of the document: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;	ypeout{(bar.baz)} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	ypeout{(bar.baz)} </p>
 <p> This puts a line in the log file that <i>latexmk</i> will treat as implying that the file bar.baz was read. (At present I don&#8217;t know a way of doing this automatically.) Of course, if the file has a different name, change bar.baz to the name of your file. </p>
 <p> g. See also the section &quot;Advanced Configuration: Some extra resources&quot;. </p>
 <p> h. Look on tex.stackexchange, i.e., at <a rel="nofollow" href="http://tex.stackexchange.com/questions/tagged/latexmk">http://tex.stackexchange.com/questions/tagged/latexmk</a> Someone may have already solved your problem. </p>
@@ -428,21 +428,21 @@ description: "latexmk – generate LaTeX document"
 <p> In this section is explained which configuration files are read by <i>latexmk</i>. Subsequent sections &quot;How to Set Variables in Initialization Files&quot;, &quot;Format of Command Specifications&quot;, &quot;List of Configuration Variables Usable in Initialization Files&quot;, &quot;Custom Dependencies&quot;, and &quot;Advanced Configuration&quot; give details on what can be configured and how. </p>
 <p> <i>Latexmk</i> can be customized using initialization files, which are read at startup in the following order: </p>
 <p> 1) The system RC file, if it exists.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;On a UNIX system,&nbsp;<i>latexmk</i>&nbsp;searches the following directories for a<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;system RC file, which may be named either&nbsp;&quot;LatexMk&quot;&nbsp;or&nbsp;&quot;latexmkrc&quot;.&nbsp;<wbr>&nbsp;The<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;directories are searched in the following order, and&nbsp;<i>latexmk</i>&nbsp;uses<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;the first such file it finds&nbsp;(if any):<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;/etc&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;/opt/local/share/latexmk&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;/usr/local/share/latexmk&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;/usr/local/lib/latexmk&quot;.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;On a MS-Windows system it looks just in&nbsp;&quot;C:\latexmk&quot;.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;On a cygwin system&nbsp;(i.e., a MS-Windows system in which Perl is that of cygwin), <i>latexmk</i> looks in the directories<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;/cygdrive/c/latexmk&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;/etc&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;/opt/local/share/latexmk&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;/usr/local/share/latexmk&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;/usr/local/lib/latexmk&quot;. </p>
+&nbsp;&nbsp;&nbsp;On a UNIX system,&nbsp;<i>latexmk</i>&nbsp;searches the following directories for a<br/>
+&nbsp;&nbsp;&nbsp;system RC file, which may be named either&nbsp;&quot;LatexMk&quot;&nbsp;or&nbsp;&quot;latexmkrc&quot;.&nbsp;&nbsp;The<br/>
+&nbsp;&nbsp;&nbsp;directories are searched in the following order, and&nbsp;<i>latexmk</i>&nbsp;uses<br/>
+&nbsp;&nbsp;&nbsp;the first such file it finds&nbsp;(if any):<br/>
+&nbsp;&nbsp;&nbsp;&quot;/etc&quot;,<br/>
+&nbsp;&nbsp;&nbsp;&quot;/opt/local/share/latexmk&quot;,<br/>
+&nbsp;&nbsp;&nbsp;&quot;/usr/local/share/latexmk&quot;,<br/>
+&nbsp;&nbsp;&nbsp;&quot;/usr/local/lib/latexmk&quot;.<br/>
+&nbsp;&nbsp;&nbsp;On a MS-Windows system it looks just in&nbsp;&quot;C:\latexmk&quot;.<br/>
+&nbsp;&nbsp;&nbsp;On a cygwin system&nbsp;(i.e., a MS-Windows system in which Perl is that of cygwin), <i>latexmk</i> looks in the directories<br/>
+&nbsp;&nbsp;&nbsp;&quot;/cygdrive/c/latexmk&quot;,<br/>
+&nbsp;&nbsp;&nbsp;&quot;/etc&quot;,<br/>
+&nbsp;&nbsp;&nbsp;&quot;/opt/local/share/latexmk&quot;,<br/>
+&nbsp;&nbsp;&nbsp;&quot;/usr/local/share/latexmk&quot;,<br/>
+&nbsp;&nbsp;&nbsp;&quot;/usr/local/lib/latexmk&quot;. </p>
 <p> If the environment variable LATEXMKRCSYS is set, its value is used as the name of the system RC file, instead of any of the above. </p>
 <p> 2) The user&#8217;s RC file, if it exists. This can be in one of two places. The traditional one is &quot;.latexmkrc&quot; in the user&#8217;s home directory. The other possibility is &quot;latexmk/latexmkrc&quot; in the user&#8217;s XDG configuration home directory. The actual file read is the first of &quot;$XDG_CONFIG_HOME/latexmk/latexmkrc&quot; or &quot;$HOME/.latexmkrc&quot; which exists. (See <a rel="nofollow" href="https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html">https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html</a> for details on the XDG Base Directory Specification.) </p>
 <p> Here $HOME is the user&#8217;s home directory. [<i>Latexmk</i> determines the user&#8217;s home directory as follows: It is the value of the environment variable HOME, if this variable exists, which normally is the case on UNIX-like systems (including Linux and OS-X). Otherwise the environment variable USERPROFILE is used, if it exists, which normally is the case on MS-Windows systems. Otherwise a blank string is used instead of $HOME, in which case <i>latexmk</i> does not look for an RC file in it.] </p>
@@ -454,20 +454,20 @@ description: "latexmk – generate LaTeX document"
 <p> <i> For possible examples of code for in an RC file, see the directory example_rcfiles in the distribution of latexmk</i> (e.g., at <a rel="nofollow" href="http://mirror.ctan.org/support/latexmk/example_rcfiles">http://mirror.ctan.org/support/latexmk/example_rcfiles</a>). </p>
 <h2>HOW TO SET VARIABLES IN INITIALIZATION FILES</h2>
 <p> The important variables that can be configured are described in the section &quot;List of configuration variables usable in initialization files&quot;. (See the earlier section &quot;Configuration/Initialization (rc) Files&quot; for the files where the configurations are done.) Syntax for setting these variables is of the following forms: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>$bibtex = &#8216;bibtex %O %S&#8217;;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$bibtex = &#8216;bibtex %O %S&#8217;;</p>
 <p> for the setting of a string variable, </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>$preview_mode = 1;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$preview_mode = 1;</p>
 <p> for the setting of a numeric variable, and </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>@default_files = (&#8216;paper&#8217;, &#8216;paper1&#8217;);</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>@default_files = (&#8216;paper&#8217;, &#8216;paper1&#8217;);</p>
 <p> for the setting of an array of strings. It is possible to append an item to an array variable as follows: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>push @default_files, &#8216;paper2&#8217;;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>push @default_files, &#8216;paper2&#8217;;</p>
 <p> Note that simple &quot;scalar&quot; variables have names that begin with a $ character and array variables have names that begin with a @ character. Each statement ends with a semicolon. </p>
 <p> Strings should be enclosed in single quotes. (You could use double quotes, as in many programming languages. But then the <i>Perl</i> programming language brings into play some special rules for interpolating variables into strings. People not fluent in <i>Perl</i> will want to avoid these complications.) </p>
 <p> You can do much more complicated things, but for this you will need to consult a manual for the <i>Perl</i> programming language. </p>
 <h2>FORMAT OF COMMAND SPECIFICATIONS</h2>
 <p> Some of the variables set the commands that <i>latexmk</i> uses for carrying out its work, for example to generate a .dvi file from a .tex file or to view a postscript file. This section describes some important features of how the commands are specified. (Note that some of the possibilities listed here do not apply to the <i>$kpsewhich</i> variable; see its documentation.) </p>
 <p> <code>Placeholders</code>: Supposed you wanted <i>latexmk</i> to use the command elatex in place of the regular latex command, and suppose moreover that you wanted to give it the option &quot;&#8211;shell-escape&quot;. You could do this by the following setting: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$latex&nbsp;=&nbsp;&#8216;elatex &#8211;shell-escape&nbsp;%O&nbsp;%S&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$latex&nbsp;=&nbsp;&#8216;elatex &#8211;shell-escape&nbsp;%O&nbsp;%S&#8217;; </p>
 <p> The two items starting with the % character are placeholders. These are substituted by appropriate values before the command is run. Thus %S will be replaced by the source file that elatex will be applied to, and %O will be replaced by any options that <i>latexmk</i> has decided to use for this command. (E.g., if you used the <code>-silent</code> option in the invocation of <i>latexmk</i>, it results in the replacement of %O by &quot;-interaction=batchmode&quot;.) </p>
 <p> The available placeholders are:</p>
 <dl>
@@ -500,39 +500,39 @@ description: "latexmk – generate LaTeX document"
 <p> See the default values in the section &quot;List of configuration variables usable in initialization files&quot; for what is normally the most appropriate usage. </p>
 <p> If you omit to supply any placeholders whatever in the specification of a command, <i>latexmk</i> will supply what its author thinks are appropriate defaults. This gives compatibility with configuration files for previous versions of <i>latexmk</i>, which didn&#8217;t use placeholders. </p>
 <p> <code>&quot;Detaching&quot; a command</code>: Normally when <i>latexmk</i> runs a command, it waits for the command to run to completion. This is appropriate for commands like latex, of course. But for previewers, the command should normally run detached, so that <i>latexmk</i> gets the previewer running and then returns to its next task (or exits if there is nothing else to do). To achieve this effect of detaching a command, you need to precede the command name with &quot;start &quot;, as in </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$dvi_previewer&nbsp;=&nbsp;&#8216;start xdvi&nbsp;%O&nbsp;%S&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$dvi_previewer&nbsp;=&nbsp;&#8216;start xdvi&nbsp;%O&nbsp;%S&#8217;; </p>
 <p> This will be translated to whatever is appropriate for your operating system. </p>
 <p> Notes: (1) In some circumstances, <i>latexmk</i> will always run a command detached. This is the case for a previewer in preview continuous mode, since otherwise previewing continuously makes no sense. (2) This precludes the possibility of running a command named start. (3) If the word start occurs more than once at the beginning of the command string, that is equivalent to having just one. (4) Under cygwin, some complications happen, since cygwin amounts to a complicated merging of UNIX and MS-Windows. See the source code for how I&#8217;ve handled the problem. </p>
 <p> <code>Command names containing spaces</code>: Under MS-Windows it is common that the name of a command includes spaces, since software is often installed in a subdirectory of &quot;C:\Program Files&quot;. Such command names should be enclosed in double quotes, as in </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$lpr_pdf&nbsp;=&nbsp;&#8216;&quot;c:/Program Files/Ghostgum/gsview/gsview32.exe&quot;&nbsp;/p&nbsp;%S&#8217;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$pdf_previewer&nbsp;=&nbsp;&#8216;start&nbsp;&quot;c:/Program Files/SumatraPDF/SumatraPDF.exe&quot;&nbsp;%O&nbsp;%S&#8217;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$pdf_previewer&nbsp;=&nbsp;&#8216;start&nbsp;&quot;c:/Program Files/SumatraPDF&nbsp;(x86)/SumatraPDF.exe&quot;&nbsp;%O&nbsp;%S&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$lpr_pdf&nbsp;=&nbsp;&#8216;&quot;c:/Program Files/Ghostgum/gsview/gsview32.exe&quot;&nbsp;/p&nbsp;%S&#8217;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$pdf_previewer&nbsp;=&nbsp;&#8216;start&nbsp;&quot;c:/Program Files/SumatraPDF/SumatraPDF.exe&quot;&nbsp;%O&nbsp;%S&#8217;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$pdf_previewer&nbsp;=&nbsp;&#8216;start&nbsp;&quot;c:/Program Files/SumatraPDF&nbsp;(x86)/SumatraPDF.exe&quot;&nbsp;%O&nbsp;%S&#8217;; </p>
 <p> (Note about the above example: Under MS-Windows forward slashes are equivalent to backslashes in a filename under almost all circumstances, provided that the filename is inside double quotes. It is easier to use forward slashes in examples like the one above, since then one does not have to worry about the rules for dealing with forward slashes in strings in the Perl language.) </p>
 <p> <code>Command names under Cygwin</code>: If <i>latexmk</i> is executed by Cygwin&#8217;s Perl, <i> be particularly certain that pathnames in commands have </i><code>forward</code><i> slashes</i> not the usual backslashes for the separator of pathname components. See the above examples. Backslashes often get misinterpreted by the Unix shell used by Cygwin&#8217;s Perl to execute external commands. Forward slashes don&#8217;t suffer from this problem, and (when quoted, as above) are equally acceptable to MS-Windows. </p>
 <p> <code>Using MS-Windows file associations</code>: A useful trick under modern versions of MS-Windows (e.g., WinXP) is to use just the command &#8216;start&#8217; by itself: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$dvi_previewer&nbsp;=&nbsp;&#8216;start&nbsp;%S&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$dvi_previewer&nbsp;=&nbsp;&#8216;start&nbsp;%S&#8217;; </p>
 <p> Under MS-Windows, this will cause to be run whatever program the system has associated with dvi files. (The same applies for a postscript viewer and a pdf viewer.) But note that this trick is not always suitable for the pdf previwer, if your system has acroread for the default pdf viewer. As explained elsewhere, acroread under MS-Windows does not work well with <i>latex</i> and <i>latexmk</i>, because acroread locks the pdf file. </p>
 <p> <code>Not using a certain command</code>: If a command is not to be run, the command name NONE is used, as in </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$lpr&nbsp;<wbr>&nbsp;=&nbsp;&#8216;NONE lpr&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$lpr&nbsp;&nbsp;=&nbsp;&#8216;NONE lpr&#8217;; </p>
 <p> This typically is used when an appropriate command does not exist on your system. The string after the &quot;NONE&quot; is effectively a comment. </p>
 <p> <code>Options to commands</code>: Setting the name of a command can be used not only for changing the name of the command called, but also to add options to command. Suppose you want <i>latexmk</i> to use latex with source specials enabled. Then you might use the following line in an initialization file: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$latex&nbsp;=&nbsp;&#8216;latex &#8211;src-specials&nbsp;%O&nbsp;%S&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$latex&nbsp;=&nbsp;&#8216;latex &#8211;src-specials&nbsp;%O&nbsp;%S&#8217;; </p>
 <p> <code>Running a subroutine instead of an external command</code>: Use a specification starting with &quot;internal&quot;, as in </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$latex&nbsp;=&nbsp;&#8216;internal mylatex&nbsp;%O&nbsp;%S&#8217;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sub mylatex&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;my&nbsp;@args&nbsp;=&nbsp;@_;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;#&nbsp;Possible preprocessing here<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return system&nbsp;&#8216;latex&#8217;,&nbsp;@args;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$latex&nbsp;=&nbsp;&#8216;internal mylatex&nbsp;%O&nbsp;%S&#8217;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sub mylatex&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;my&nbsp;@args&nbsp;=&nbsp;@_;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;Possible preprocessing here<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return system&nbsp;&#8216;latex&#8217;,&nbsp;@args;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> For some of the more exotic possibilities that then become available, see the section &quot;ADVANCED CONFIGURATION: Some extra resources and advanced tricks&quot;. Also see some of the examples in the directory <i>example_rcfiles</i> in the <i>latexmk</i> distribution. </p>
 <p> <code>Advanced tricks</code>: Normally one specifies a single command for the commands invoked by <i>latexmk</i>. Naturally, if there is some complicated additional processing you need to do in your special situation, you can write a script (or batch file) to do the processing, and then configure <i>latexmk</i> to use your script in place of the standard program. </p>
 <p> You can also use a Perl subroutine instead of a script &#8212; see above. This is generally the most flexible and portable solution. </p>
 <p> It is also possible to configure <i>latexmk</i> to run multiple commands. For example, if when running <i>pdflatex</i> to generate a pdf file from a tex file you need to run another program after <i>pdflatex</i> to perform some extra processing, you could do something like: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$pdflatex&nbsp;=&nbsp;&#8216;pdflatex &#8211;shell-escape&nbsp;%O&nbsp;%S;&nbsp;pst2pdf_for_latexmk&nbsp;%B&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$pdflatex&nbsp;=&nbsp;&#8216;pdflatex &#8211;shell-escape&nbsp;%O&nbsp;%S;&nbsp;pst2pdf_for_latexmk&nbsp;%B&#8217;; </p>
 <p> This definition assumes you are using a UNIX-like system (which includes Linux and OS-X), so that the two commands to be run are separated by the semicolon in the middle of the string. </p>
 <p> If you are using MS-Windows, you would replace the above line by </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$pdflatex&nbsp;=&nbsp;&#8216;cmd&nbsp;/c pdflatex &#8211;shell-escape&nbsp;%O&nbsp;%S&#8217;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.&nbsp;&#8216;&amp;&amp;&nbsp;pst2pdf_for_latexmk&nbsp;%B&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;$pdflatex&nbsp;=&nbsp;&#8216;cmd&nbsp;/c pdflatex &#8211;shell-escape&nbsp;%O&nbsp;%S&#8217;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;&#8216;&amp;&amp;&nbsp;pst2pdf_for_latexmk&nbsp;%B&#8217;; </p>
 <p> Here, the UNIX command separator ; is replaced by &amp;&amp;. In addition, there is a problem that some versions of <i>Perl</i> on MS-Windows do not obey the command separator; this problem is overcome by explicitly invoking the MS-Windows command-line processor <i>cmd.exe</i>. </p>
 <h2>LIST OF CONFIGURATION VARIABLES USABLE IN INITIALIZATION FILES</h2>
 <p> In this section are specified the variables whose values can be adjusted to configure <i>latexmk</i>. (See the earlier section &quot;Configuration/Initialization (rc) Files&quot; for the files where the configurations are done.) </p>
@@ -575,16 +575,16 @@ description: "latexmk – generate LaTeX document"
 <dd> A decimal number that specifies how large the banner message will be printed. Experimentation is necessary to get the right scale for your message, as a rule of thumb the scale should be about equal to 1100 divided by the number of characters in the message. The Default is just right for 5 character messages. This is equivalent to the <code>-bs</code> option.</dd>
 <dt><code>@BIBINPUTS</code></dt>
 <dd> This is an array variable, now mostly obsolete, that specifies directories where <i>latexmk</i> should look for .bib files. By default it is set from the BIBINPUTS environment variable of the operating system. If that environment variable is not set, a single element list consisting of the current directory is set. The format of the directory names depends on your operating system, of course. Examples for setting this variable are: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;@BIBINPUTS&nbsp;=&nbsp;(&nbsp;&quot;.&quot;,&nbsp;&quot;C:\bibfiles&quot;&nbsp;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;@BIBINPUTS&nbsp;=&nbsp;(&nbsp;&quot;.&quot;,&nbsp;&quot;\serveribfiles&quot;&nbsp;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;@BIBINPUTS&nbsp;=&nbsp;(&nbsp;&quot;.&quot;,&nbsp;&quot;C:/bibfiles&quot;&nbsp;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;@BIBINPUTS&nbsp;=&nbsp;(&nbsp;&quot;.&quot;,&nbsp;&quot;//server/bibfiles&quot;&nbsp;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;@BIBINPUTS&nbsp;=&nbsp;(&nbsp;&quot;.&quot;,&nbsp;&quot;/usr/local/texmf/bibtex/bib&quot;&nbsp;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BIBINPUTS&nbsp;=&nbsp;(&nbsp;&quot;.&quot;,&nbsp;&quot;C:\bibfiles&quot;&nbsp;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BIBINPUTS&nbsp;=&nbsp;(&nbsp;&quot;.&quot;,&nbsp;&quot;\serveribfiles&quot;&nbsp;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BIBINPUTS&nbsp;=&nbsp;(&nbsp;&quot;.&quot;,&nbsp;&quot;C:/bibfiles&quot;&nbsp;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BIBINPUTS&nbsp;=&nbsp;(&nbsp;&quot;.&quot;,&nbsp;&quot;//server/bibfiles&quot;&nbsp;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BIBINPUTS&nbsp;=&nbsp;(&nbsp;&quot;.&quot;,&nbsp;&quot;/usr/local/texmf/bibtex/bib&quot;&nbsp;); </p>
 <p> Note that under MS Windows, either a forward slash &quot;/&quot; or a backward slash &quot;\&quot; can be used to separate pathname components, so the first two and the second two examples are equivalent. Each backward slash should be doubled to avoid running afoul of <i>Perl</i>&#8216;s rules for writing strings. </p>
 <p> <i>Important note:</i> This variable is now mostly obsolete in the current version of <i>latexmk</i>, since it has a better method of searching for files using the kpsewhich command. However, if your system is an unusual one without the kpsewhich command, you may need to set the variable <i>@BIBINPUTS</i>.</p>
 <dt><code>$biber [biber %O %S]</code></dt>
 <dd> The biber processing program.</dd>
-<dt><code>$biber_silent_switch [&#8211;onlylog]</code></dt>
+<dt><code>$biber_silent_switch [--onlylog]</code></dt>
 <dd> Switch(es) for the biber processing program when silent mode is on.</dd>
 <dt><code>$bibtex [bibtex %O %S]</code></dt>
 <dd> The BibTeX processing program.</dd>
@@ -599,10 +599,10 @@ description: "latexmk – generate LaTeX document"
 <dt><code>$bibtex_use [1]</code></dt>
 <dd> Under what conditions to run <i>bibtex</i> or <i>biber</i>. When <i>latexmk</i> discovers from the log file that one (or more) <i>bibtex</i>/<i>biber</i>-generated bibliographies are used, it can run <i>bibtex</i> or <i>biber</i> whenever it appears necessary to regenerate the bbl file(s) from their source bib database file(s). But sometimes, the bib file(s) are not available (e.g., for a document obtained from an external archive), but the bbl files are provided. In that case use of <i>bibtex</i> or <i>biber</i> will result in incorrect overwriting of the precious bbl files. The variable <i>$bibtex_use</i> controls whether this happens, and also controls whether or not .bbl files are deleted in a cleanup operation. </dd>
 <p> The possible values of <i>$bibtex_use</i> are:<br/>
-&nbsp;<wbr>&nbsp;0: never use BibTeX or biber;&nbsp; never delete .bbl files in a cleanup.<br/>
-&nbsp;<wbr>&nbsp;1: only use&nbsp;<i>bibtex</i>&nbsp;or&nbsp;<i>biber</i>&nbsp;if the bib files exist; never delete .bbl files in a cleanup.<br/>
-&nbsp;<wbr>&nbsp;1.5: only use&nbsp;<i>bibtex</i>&nbsp;or&nbsp;<i>biber</i>&nbsp;if the bib files exist; conditionally delete .bbl files in a cleanup (i.e., delete them only when the bib files all exist).<br/>
-&nbsp;<wbr>&nbsp;2: run&nbsp;<i>bibtex</i>&nbsp;or&nbsp;<i>biber</i>&nbsp;whenever it appears necessary to update the bbl files, without testing for the existence of the bib files; always delete .bbl files in a cleanup. </p>
+&nbsp;&nbsp;0: never use BibTeX or biber;&nbsp; never delete .bbl files in a cleanup.<br/>
+&nbsp;&nbsp;1: only use&nbsp;<i>bibtex</i>&nbsp;or&nbsp;<i>biber</i>&nbsp;if the bib files exist; never delete .bbl files in a cleanup.<br/>
+&nbsp;&nbsp;1.5: only use&nbsp;<i>bibtex</i>&nbsp;or&nbsp;<i>biber</i>&nbsp;if the bib files exist; conditionally delete .bbl files in a cleanup (i.e., delete them only when the bib files all exist).<br/>
+&nbsp;&nbsp;2: run&nbsp;<i>bibtex</i>&nbsp;or&nbsp;<i>biber</i>&nbsp;whenever it appears necessary to update the bbl files, without testing for the existence of the bib files; always delete .bbl files in a cleanup. </p>
 <p> Note that the value 1.5 does <i>not</i> work properly if the document uses <i>biber</i> instead of <i>bibtex</i>. (There&#8217;s a long story why not.) </p>
 <dt><code>$cleanup_includes_cusdep_generated [0]</code></dt>
 <dd> If nonzero, specifies that cleanup also deletes files that are generated by custom dependencies. (When doing a clean up, e.g., by use of the <code>-C</code> option, custom dependencies are those listed in the <i>.fdb_latexmk</i> file from a previous run.)</dd>
@@ -615,11 +615,11 @@ description: "latexmk – generate LaTeX document"
 <dt><code>$clean_ext []</code></dt>
 <dd> Extra extensions of files for <i>latexmk</i> to remove when any of the clean-up options (<code>-c</code> or <code>-C</code>) is selected. The value of this variable is a string containing the extensions separated by spaces. </dd>
 <p> It is also possible to specify a more general pattern of file to be deleted, by using the place holder %R, as in commands, and it is also possible to use wildcards. Thus setting </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$clean_ext&nbsp;=&nbsp;&quot;out&nbsp;%R-blx.bib&nbsp;%R-figures*.log pythontex-files-%R/*&quot;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;$clean_ext&nbsp;=&nbsp;&quot;out&nbsp;%R-blx.bib&nbsp;%R-figures*.log pythontex-files-%R/*&quot;; </p>
 <p> in an initialization file will imply that when a clean-up operation is specified, not only is the standard set of files deleted, but also files of the form FOO.out, FOO-blx.bib, FOO-figures*.log, and pythontex-files-FOO/*, where FOO stands for the basename of the file being processed (as in FOO.tex). </p>
 <p> The files to be deleted are relative to the directory specified by <i>$aux_dir</i>. (Note that if <i>$out_dir</i> but not <i>$aux_dir</i> is set, then in its initialization, <i>latexmk</i> sets <i>$aux_dir</i> equal to <i>$out_dir</i>. A normal situation is therefore that <i>$aux_dir</i> equals <i>$out_dir</i>, which is the only case supported by TeXLive, unlike MiKTeX.) </p>
 <p> The filenames specified for a clean-up operation can refer not only to regular files but also to directories. Directories are only deleted if they are empty. An example of an application is to pythontex, which creates files in a particular directory. You can arrange to remove both the files and the directory by setting </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$clean_ext&nbsp;=&nbsp;&quot;pythontex-files-%R pythontex-files-%R&quot;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;$clean_ext&nbsp;=&nbsp;&quot;pythontex-files-%R pythontex-files-%R&quot;; </p>
 <p> See also the variable <i>@generated_exts</i>.</p>
 <dt><code>$clean_full_ext []</code></dt>
 <dd> Extra extensions of files for <i>latexmk</i> to remove when the <code>-C</code> option is selected, i.e., extensions of files to remove when the .dvi, etc files are to be cleaned-up. </dd>
@@ -631,11 +631,11 @@ description: "latexmk – generate LaTeX document"
 <p> The commands are executed at the following points: <i>$compiling_cmd</i> at the start of compilation, <i>$success_cmd</i> at the end of a completely successful compilation, <i>$failure_cmd</i> at the end of an unsuccessful compilation, <i>$warning_cmd</i> at the of an otherwise successful compilation that gives warnings about undefined citations or references or about multiply defined references. If any of above variables is undefined or blank (the default situation), then the corresponding command is not executed. </p>
 <p> However, when <i>$warning_cmd</i> is not set, then in the case of a compilation with warnings about references or citations, but with no other error, one or other of <i>$success_cmd</i> or <i>$failure_cmd</i> is used (if it is set) according to the setting of <i>$warnings_as_errors</i>. </p>
 <p> An example of a simple setting of these variables is as follows </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$compiling_cmd&nbsp;=&nbsp;&quot;xdotool search &#8211;name&nbsp;\&quot;%D\&quot;&nbsp;set_window &#8211;name&nbsp;\&quot;%D compiling\&quot;&quot;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$success_cmd&nbsp;<wbr>&nbsp;<wbr>&nbsp;=&nbsp;&quot;xdotool search &#8211;name&nbsp;\&quot;%D\&quot;&nbsp;set_window &#8211;name&nbsp;\&quot;%D OK\&quot;&quot;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$warning_cmd&nbsp;<wbr>&nbsp;<wbr>&nbsp;=&nbsp;&quot;xdotool search &#8211;name&nbsp;\&quot;%D\&quot;&nbsp;&quot;.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;set_window &#8211;name&nbsp;\&quot;%D CITE/REF ISSUE\&quot;&quot;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$failure_cmd&nbsp;<wbr>&nbsp;<wbr>&nbsp;=&nbsp;&quot;xdotool search &#8211;name&nbsp;\&quot;%D\&quot;&nbsp;set_window &#8211;name&nbsp;\&quot;%D FAILURE\&quot;&quot;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;$compiling_cmd&nbsp;=&nbsp;&quot;xdotool search &#8211;name&nbsp;\&quot;%D\&quot;&nbsp;set_window &#8211;name&nbsp;\&quot;%D compiling\&quot;&quot;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;$success_cmd&nbsp;&nbsp;&nbsp;=&nbsp;&quot;xdotool search &#8211;name&nbsp;\&quot;%D\&quot;&nbsp;set_window &#8211;name&nbsp;\&quot;%D OK\&quot;&quot;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;$warning_cmd&nbsp;&nbsp;&nbsp;=&nbsp;&quot;xdotool search &#8211;name&nbsp;\&quot;%D\&quot;&nbsp;&quot;.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;set_window &#8211;name&nbsp;\&quot;%D CITE/REF ISSUE\&quot;&quot;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;$failure_cmd&nbsp;&nbsp;&nbsp;=&nbsp;&quot;xdotool search &#8211;name&nbsp;\&quot;%D\&quot;&nbsp;set_window &#8211;name&nbsp;\&quot;%D FAILURE\&quot;&quot;; </p>
 <p> These assume that the program <i>xdotool</i> is installed, that the previewer is using an X-Window system for display, and that the title of the window contains the name of the displayed file, as it normally does. When the commands are executed, the placeholder string %D is replaced by the name of the destination file, which is the previewed file. The above commands result in an appropriate string being appended to the filename in the window title: &quot; compiling&quot;, &quot; OK&quot;, or &quot; FAILURE&quot;. </p>
 <p> Other placeholders that can be used are %S, %T, and %R, with %S and %T normally being identical. These can be useful for a command changing the title of the edit window. The visual indication in a window title can useful, since the user does not have to keep shifting attention to the (possibly hidden) compilation window to know the status of the compilation. </p>
 <p> More complicated situations can best be handled by defining a Perl subroutine to invoke the necessary commands, and using the &quot;internal&quot; keyword in the definitions to get the subroutine to be invoked. (See the section &quot;Format of Command Specifications&quot; for how to do this.) </p>
@@ -645,17 +645,17 @@ description: "latexmk – generate LaTeX document"
 <dt><code>@default_excluded_files [()]</code></dt>
 <dd> When <i>latexmk</i> is invoked with no files specified on the command line, then, by default, it will process all files in the current directory with the extension .tex. (In general, it will process the files specified in the <i>@default_files</i> variable.) </dd>
 <p> But sometimes you want to exclude particular files from this default list. In that case you can specify the excluded files in the array <i>@default_excluded_files</i>. For example if you wanted to process all .tex files with the exception of common.tex, which is a not a standard alone LaTeX file but a file input by some or all of the others, you could do </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;@default_files&nbsp;=&nbsp;(&quot;*.tex&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;@default_excluded_files&nbsp;=&nbsp;(&quot;common.tex&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@default_files&nbsp;=&nbsp;(&quot;*.tex&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@default_excluded_files&nbsp;=&nbsp;(&quot;common.tex&quot;); </p>
 <p> If you have a variable or large number of files to be processed, this method saves you from having to list them in detail in <i>@default_files</i> and having to update the list every time you change the set of files to be processed. </p>
 <p> Notes: 1. This variable has no effect except when no files are specified on the <i>latexmk</i> command line. 2. Wildcards are allowed in <i>@default_excluded_files</i>.</p>
 <dt><code>@default_files [(*.tex)]</code></dt>
 <dd> Default list of files to be processed. </dd>
 <p> If no filenames are specified on the command line, <i>latexmk</i> processes all tex files specified in the <i>@default_files</i> variable, which by default is set to all tex files (&quot;*.tex&quot;) in the current directory. This is a convenience: just run <i>latexmk</i> and it will process an appropriate set of files. But sometimes you want only some of these files to be processed. In this case you can list the files to be processed by setting <i>@default_files</i> in an initialization file (e.g., the file &quot;latexmkrc&quot; in the current directory). Then if no files are specified on the command line then the files you specify by setting <i>@default_files</i> are processed. </p>
 <p> Three examples: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;@default_files&nbsp;=&nbsp;(&quot;paper_current&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;@default_files&nbsp;=&nbsp;(&quot;paper1&quot;,&nbsp;&quot;paper2.tex&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;@default_files&nbsp;=&nbsp;(&quot;*.tex&quot;,&nbsp;&quot;*.dtx&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@default_files&nbsp;=&nbsp;(&quot;paper_current&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@default_files&nbsp;=&nbsp;(&quot;paper1&quot;,&nbsp;&quot;paper2.tex&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@default_files&nbsp;=&nbsp;(&quot;*.tex&quot;,&nbsp;&quot;*.dtx&quot;); </p>
 <p> Note that more than file may be given, and that the default extension is &quot;.tex&quot;. Wild cards are allowed. The parentheses are because <i>@default_files</i> is an array variable, i.e., a sequence of filename specifications is possible. </p>
 <p> If you want <i>latexmk</i> to process all .tex files with a few exceptions, see the <i>@default_excluded_files</i> array variable.</p>
 <dt><code>$dependents_phony [0]</code></dt>
@@ -678,7 +678,7 @@ description: "latexmk – generate LaTeX document"
 <dd> The command to invoke a dvi-previewer in landscape mode. [Under MS-Windows the default is &quot;start&quot;; then <i>latexmk</i> arranges to use the MS-Windows <i>start</i> program, which will cause to be run whatever command the system has associated with .dvi files.]</dd>
 <dt><code>$dvipdf [dvipdf -dALLOWPSTRANSPARENCY %O %S %D]</code></dt>
 <dd> Command to convert .dvi to .pdf file. A common reconfiguration is to use the dvipdfm command, which needs its arguments in a different order: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$dvipdf&nbsp;=&nbsp;&quot;dvipdfm&nbsp;%O -o&nbsp;%D&nbsp;%S&quot;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$dvipdf&nbsp;=&nbsp;&quot;dvipdfm&nbsp;%O -o&nbsp;%D&nbsp;%S&quot;; </p>
 <p> WARNING: The default dvipdf script generates pdf files with bitmapped fonts, which do not look good when viewed by acroread. That script should be modified to give dvips the options &quot;-P pdf&quot; to ensure that type 1 fonts are used in the pdf file.</p>
 <dt><code>$dvipdf_silent_switch [-q]</code></dt>
 <dd> Switch(es) for dvipdf program when silent mode is on. </dd>
@@ -695,11 +695,11 @@ description: "latexmk – generate LaTeX document"
 <dd> When the dvi previewer is set to be updated by running a command, this is the command that is run. See the information for the variable <i>$dvi_update_method</i> for further information, and see information on the variable <i>$pdf_update_method</i> for an example for the analogous case of a pdf previewer.</dd>
 <dt><code>$dvi_update_method [2 under UNIX, 1 under MS-Windows]</code></dt>
 <dd> How the dvi viewer updates its display when the dvi file has changed. The values here apply equally to the <i>$pdf_update_method</i> and to the <i>$ps_update_method</i> variables.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;=&gt;&nbsp;update is automatic,&nbsp;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;1=&gt;&nbsp;manual update by user, which may only mean a mouse click on the viewer&#8217;s window or may mean a more serious action.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;2&nbsp;=&gt;&nbsp;Send the signal, whose number is in the variable <i>$dvi_update_signal</i>. The default value under UNIX is suitable for <i>xdvi</i>.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;3&nbsp;=&gt;&nbsp;Viewer cannot do an update, because it locks the file.&nbsp;(As with <i>acroread</i> under MS-Windows.)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;4&nbsp;=&gt;&nbsp;run a command to do the update.&nbsp;<wbr>&nbsp;The command is specified by the variable <i>$dvi_update_command</i>. </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;=&gt;&nbsp;update is automatic,&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;1=&gt;&nbsp;manual update by user, which may only mean a mouse click on the viewer&#8217;s window or may mean a more serious action.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;2&nbsp;=&gt;&nbsp;Send the signal, whose number is in the variable <i>$dvi_update_signal</i>. The default value under UNIX is suitable for <i>xdvi</i>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;=&gt;&nbsp;Viewer cannot do an update, because it locks the file.&nbsp;(As with <i>acroread</i> under MS-Windows.)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;4&nbsp;=&gt;&nbsp;run a command to do the update.&nbsp;&nbsp;The command is specified by the variable <i>$dvi_update_command</i>. </dd>
 <p> See information on the variable <i>$pdf_update_method</i> for an example of updating by command.</p>
 <dt><code>$dvi_update_signal [Under UNIX: SIGUSR1, which is a system-dependent value]</code></dt>
 <dd> The number of the signal that is sent to the dvi viewer when it is updated by sending a signal &#8212; see the information on the variable <i>$dvi_update_method</i>. The default value is the one appropriate for <i>xdvi</i> on a UNIX system.</dd>
@@ -725,7 +725,7 @@ description: "latexmk – generate LaTeX document"
 <p> This list specifies files known to be generated by <i>*latex</i>. It is used in two ways: (a) The specified files are deleted in a cleanup operation (with the <code>-c</code>, <code>-C</code>, <code>-CA</code>, <code>-g</code> and <code>-gg</code> options), and (b) It affects the determination of whether a rerun of *latex is needed after a run that gives an error. </p>
 <p> (Concerning item (b): Normally, a change of a source file during a run should provoke a rerun. This includes a file generated by LaTeX, e.g., an aux file, that is read in on subsequent runs. But after a run that results in an error, a new run should not occur until the user has made a change in the files. But the user may have corrected an error in a source .tex file during the run. So <i>latexmk</i> needs to distinguish user-generated and automatically generated files; it determines the automatically generated files as those with extensions in the list in @generated_exts.) </p>
 <p> A convenient way to add an extra extension to the list, without losing the already defined ones is to use a push command in the line in an RC file. E.g., </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;push&nbsp;@generated_exts,&nbsp;&quot;end&quot;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;push&nbsp;@generated_exts,&nbsp;&quot;end&quot;; </p>
 <p> adds the extension &quot;end&quot; to the list of predefined generated extensions. (This extension is used by the RevTeX package, for example.)</p>
 <dt><code>$go_mode [0]</code></dt>
 <dd> If nonzero, process files regardless of timestamps, and is then equivalent to the <code>-g</code> option.</dd>
@@ -733,21 +733,21 @@ description: "latexmk – generate LaTeX document"
 <dd> <code>!!!This variable is for experts only!!!</code> </dd>
 <p> The general rule <i>latexmk</i> uses for determining when an extra run of some program is needed is that one of the source files has changed. But consider for example a latex package that causes an encapsulated postscript file (an &quot;eps&quot; file) to be made that is to be read in on the next run. The file contains a comment line giving its creation date and time. On the next run the time changes, <i>latex</i> sees that the eps file has changed, and therefore reruns latex. This causes an infinite loop, that is only terminated because <i>latexmk</i> has a limit on the number of runs to guard against pathological situations. </p>
 <p> But the changing line has no real effect, since it is a comment. You can instruct <i>latex</i> to ignore the offending line as follows: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$hash_calc_ignore_pattern{&#8216;eps&#8217;}&nbsp;=&nbsp;&#8216;^%%CreationDate:&nbsp;&#8216;; </p>
+<p>&nbsp;&nbsp;&nbsp;$hash_calc_ignore_pattern{&#8216;eps&#8217;}&nbsp;=&nbsp;&#8216;^%%CreationDate:&nbsp;&#8216;; </p>
 <p> This creates a rule for files with extension <i>.eps</i> about lines to ignore. The left-hand side is a <i>Perl</i> idiom for setting an item in a hash. Note that the file extension is specified without a period. The value, on the right-hand side, is a string containing a regular expression. (See documentation on <i>Perl</i> for how they are to be specified in general.) This particular regular expression specifies that lines beginning with &quot;%%CreationDate: &quot; are to be ignored in deciding whether a file of the given extension <i>.eps</i> has changed. </p>
 <p> There is only one regular expression available for each extension. If you need more one pattern to specify lines to ignore, then you need to combine the patterns into a single regular expression. The simplest method is separate the different simple patterns by a vertical bar character (indicating &quot;alternation&quot; in the jargon of regular expressions). For example, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$hash_calc_ignore_pattern{&#8216;eps&#8217;}&nbsp;=&nbsp;&#8216;^%%CreationDate: |^%%Title:&nbsp;&#8216;; </p>
+<p>&nbsp;&nbsp;&nbsp;$hash_calc_ignore_pattern{&#8216;eps&#8217;}&nbsp;=&nbsp;&#8216;^%%CreationDate: |^%%Title:&nbsp;&#8216;; </p>
 <p> causes lines starting with either &quot;^%%CreationDate: &quot; or &quot;^%%Title: &quot; to be ignored. </p>
 <p> It may happen that a pattern to be ignored is specified in, for example, in a system or user initialization file, and you wish to remove this in a file that is read later. To do this, you use Perl&#8217;s delete function, e.g., </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;delete&nbsp;$hash_calc_ignore_pattern{&#8216;eps&#8217;}; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;delete&nbsp;$hash_calc_ignore_pattern{&#8216;eps&#8217;}; </p>
 <dt><code>$jobname []</code></dt>
 <dd>
 <p> This specifies the jobname, i.e., the basename that is used for generated files (.aux, .log, .dvi, .ps, .pdf, etc). If this variable is a null string, then the basename is the basename of the main tex file. (At present, the string in <i>$jobname</i> should not contain spaces.) </p>
 <p> The placeholder &#8216;%A&#8217; is permitted. This will be substituted by the basename of the TeX file. The primary purpose is when a variety of tex files are to be processed, and you want to use a different jobname for each but one that is distinct for each. Thus if you wanted to compare compilations of a set of files on different operating systems, with distinct filenames for all the cases, you could set </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$jobname&nbsp;=&nbsp;&quot;%A-$^O&quot;; </p>
+<p>&nbsp;&nbsp;&nbsp;$jobname&nbsp;=&nbsp;&quot;%A-$^O&quot;; </p>
 <p> in an initialization file. (Here <i>$^O</i> is a variable provided by perl that contains perl&#8217;s name for the operating system.) </p>
 <p> Suppose you had .tex files test1.tex and test2.tex. Then when you run </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;latexmk -pdf&nbsp;*.tex </p>
+<p>&nbsp;&nbsp;&nbsp;latexmk -pdf&nbsp;*.tex </p>
 <p> both files will be compiled. The .aux, .log, and .pdf files will have basenames test1-MSWin32 ante test2-MSWin32 on a MS-Windows system, test1-darwin and test2-darwin on an OS-X system, and a variety of similar cases on linux systems. </p>
 </dd><dt><code>$kpsewhich [kpsewhich %S]</code></dt>
 <dd> The program called to locate a source file when the name alone is not sufficient. Most filenames used by <i>latexmk</i> have sufficient path information to be found directly. But sometimes, notably when a .bib or a .bst file is found from the log file of a <i>bibtex</i> or <i>biber</i> run, only the base name of the file is known, but not its path. The program specified by <i>$kpsewhich</i> is used to find it. </dd>
@@ -759,31 +759,31 @@ description: "latexmk – generate LaTeX document"
 <dd> If nonzero, run in landscape mode, using the landscape mode previewers and dvi to postscript converters. Equivalent to the <code>-l</code> option. Normally not needed with current previewers.</dd>
 <dt><code>$latex [latex %O %S]</code></dt>
 <dd> Specifies the command line for the LaTeX processing program. Note that as with other programs, you can use this variable not just to change the name of the program used, but also specify options to the program. E.g., </dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>$latex = &quot;latex &#8211;src-specials %O %S&quot;;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$latex = &quot;latex &#8211;src-specials %O %S&quot;;</p>
 <p> To do a coordinated setting of all of <i>$latex</i>, <i>$pdflatex</i>, <i>$lualatex</i>, and <i>$xelatex</i>, see the section &quot;Advanced Configuration&quot;. </p>
 <dt><code>%latex_input_extensions</code></dt>
 <dd> This variable specifies the extensions tried by <i>latexmk</i> when it finds that a LaTeX run resulted in an error that a file has not been found, and the file is given without an extension. This typically happens when LaTeX commands of the form \input{file} or \includegraphics{figure}, when the relevant source file does not exist. </dd>
 <p> In this situation, <i>latexmk</i> searches for custom dependencies to make the missing file(s), but restricts it to the extensions specified by the variable %latex_input_extensions. The default extensions are &#8216;tex&#8217; and &#8216;eps&#8217;. </p>
 <p> (For Perl experts: %latex_input_extensions is a hash whose keys are the extensions. The values are irrelevant.) Two subroutines are provided for manipulating this and the related variable %pdflatex_input_extensions, add_input_ext and remove_input_ext. They are used as in the following examples are possible lines in an initialization file: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;remove_input_ext(&nbsp;&#8216;latex&#8217;,&nbsp;&#8216;tex&#8217;&nbsp;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;remove_input_ext(&nbsp;&#8216;latex&#8217;,&nbsp;&#8216;tex&#8217;&nbsp;); </p>
 <p> removes the extension &#8216;tex&#8217; from latex_input_extensions </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;add_input_ext(&nbsp;&#8216;latex&#8217;,&nbsp;&#8216;asdf&#8217;&nbsp;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;add_input_ext(&nbsp;&#8216;latex&#8217;,&nbsp;&#8216;asdf&#8217;&nbsp;); </p>
 <p> add the extension &#8216;asdf to latex_input_extensions. (Naturally with such an extension, you should have made an appropriate custom dependency for <i>latexmk</i>, and should also have done the appropriate programming in the LaTeX source file to enable the file to be read. The standard extensions are handled by LaTeX and its graphics/graphicx packages.)</p>
 <dt><code>$latex_silent_switch [-interaction=batchmode]</code></dt>
 <dd> Switch(es) for the LaTeX processing program when silent mode is on. </dd>
 <p> If you use MikTeX, you may prefer the results if you configure the options to include -c-style-errors, e.g., by the following line in an initialization file </p>
-<p>&nbsp;<wbr>&nbsp;$latex_silent_switch&nbsp;=&nbsp;&quot;-interaction=batchmode -c-style-errors&quot;; </p>
+<p>&nbsp;&nbsp;$latex_silent_switch&nbsp;=&nbsp;&quot;-interaction=batchmode -c-style-errors&quot;; </p>
 <dt><code>$lpr [lpr %O %S under UNIX/Linux, &quot;NONE lpr&quot; under MS-Windows]</code></dt>
 <dd> The command to print postscript files. </dd>
 <p> Under MS-Windows (unlike UNIX/Linux), there is no standard program for printing files. But there are ways you can do it. For example, if you have <i>gsview</i> installed, you could use it with the option &quot;/p&quot;: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$lpr&nbsp;=&nbsp;&#8216;&quot;c:/Program Files/Ghostgum/gsview/gsview32.exe&quot;&nbsp;/p&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;$lpr&nbsp;=&nbsp;&#8216;&quot;c:/Program Files/Ghostgum/gsview/gsview32.exe&quot;&nbsp;/p&#8217;; </p>
 <p> If <i>gsview</i> is installed in a different directory, you will need to make the appropriate change. Note the combination of single and double quotes around the name. The single quotes specify that this is a string to be assigned to the configuration variable <i>$lpr</i>. The double quotes are part of the string passed to the operating system to get the command obeyed; this is necessary because one part of the command name (&quot;Program Files&quot;) contains a space which would otherwise be misinterpreted.</p>
 <dt><code>$lpr_dvi [NONE lpr_dvi]</code></dt>
 <dd> The printing program to print dvi files.</dd>
 <dt><code>$lpr_pdf [NONE lpr_pdf]</code></dt>
 <dd> The printing program to print pdf files. </dd>
 <p> Under MS-Windows you could set this to use <i>gsview</i>, if it is installed, e.g., </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$lpr&nbsp;=&nbsp;&#8216;&quot;c:/Program Files/Ghostgum/gsview/gsview32.exe&quot;&nbsp;/p&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;$lpr&nbsp;=&nbsp;&#8216;&quot;c:/Program Files/Ghostgum/gsview/gsview32.exe&quot;&nbsp;/p&#8217;; </p>
 <p> If <i>gsview</i> is installed in a different directory, you will need to make the appropriate change. Note the double quotes around the name: this is necessary because one part of the command name (&quot;Program Files&quot;) contains a space which would otherwise be misinterpreted.</p>
 <dt><code>$lualatex [lualatex %O %S]</code></dt>
 <dd> Specifies the command line for the LaTeX processing program that is to be used when the <i>lualatex</i> program is called for (e.g., by the option <code>-lualatex</code>. </dd>
@@ -823,7 +823,7 @@ description: "latexmk – generate LaTeX document"
 <dt><code>$pdflatex [pdflatex %O %S]</code></dt>
 <dd> Specifies the command line for the LaTeX processing program in a version that makes a pdf file instead of a dvi file. </dd>
 <p> An example use of this variable is to add certain options to the command line for the program, e.g., </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$pdflatex&nbsp;=&nbsp;&quot;pdflatex &#8211;shell-escape&nbsp;%O&nbsp;%S&quot;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$pdflatex&nbsp;=&nbsp;&quot;pdflatex &#8211;shell-escape&nbsp;%O&nbsp;%S&quot;; </p>
 <p> (In some earlier versions of <i>latexmk</i>, you needed to use an assignment to <i>$pdflatex</i> to allow the use of <i>lualatex</i> or <i>xelatex</i> instead of <i>pdflatex</i>. There are now separate configuration variables for the use of <i>lualatex</i> or <i>xelatex</i>. See <i>$lualatex</i> and <i>$xelatex</i>.) </p>
 <p> To do a coordinated setting of all of <i>$latex</i>, <i>$pdflatex</i>, <i>$lualatex</i>, and <i>$xelatex</i>, see the section &quot;Advanced Configuration&quot;.</p>
 <dt><code>%pdflatex_input_extensions</code></dt>
@@ -845,9 +845,9 @@ description: "latexmk – generate LaTeX document"
 <dd> How the pdf viewer updates its display when the pdf file has changed. See the information on the variable <i>$dvi_update_method</i> for the codes. (Note that information needs be changed slightly so that for the value 4, to run a command to do the update, the command is specified by the variable <i>$pdf_update_command</i>, and for the value 2, to specify update by signal, the signal is specified by <i>$pdf_update_signal</i>.) </dd>
 <p> Note that acroread under MS-Windows (but not UNIX) locks the pdf file, so the default value is then 3. </p>
 <p> Arranging to use a command to get a previewer explicitly updated requires three variables to be set. For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$pdf_previewer&nbsp;=&nbsp;&quot;start xpdf -remote&nbsp;%R&nbsp;%O&nbsp;%S&quot;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$pdf_update_method&nbsp;=&nbsp;4;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$pdf_update_command&nbsp;=&nbsp;&quot;xpdf -remote&nbsp;%R -reload&quot;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;$pdf_previewer&nbsp;=&nbsp;&quot;start xpdf -remote&nbsp;%R&nbsp;%O&nbsp;%S&quot;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;$pdf_update_method&nbsp;=&nbsp;4;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;$pdf_update_command&nbsp;=&nbsp;&quot;xpdf -remote&nbsp;%R -reload&quot;; </p>
 <p> The first setting arranges for the xpdf program to be used in its &quot;remote server mode&quot;, with the server name specified as the rootname of the TeX file. The second setting arranges for updating to be done in response to a command, and the third setting sets the update command.</p>
 <dt><code>$pdf_update_signal [Under UNIX: SIGHUP, which is a system-dependent value]</code></dt>
 <dd> The number of the signal that is sent to the pdf viewer when it is updated by sending a signal &#8212; see the information on the variable <i>$pdf_update_method</i>. The default value is the one appropriate for <i>gv</i> on a UNIX system.</dd>
@@ -860,11 +860,11 @@ description: "latexmk – generate LaTeX document"
 <dt><code>$pre_tex_code [&#8221;]</code></dt>
 <dd>
 <p> Sets TeX code to be executed before inputting the source file. This works if the relevant one of <i>$latex</i>, etc contains a suitable command line with a %P or %U substitution. For example you could do </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$latex&nbsp;=&nbsp;&#8216;latex&nbsp;%O&nbsp;%P&#8217;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$pre_tex_code&nbsp;=&nbsp;&#8216;\AtBeginDocument{An initial message\par}&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$latex&nbsp;=&nbsp;&#8216;latex&nbsp;%O&nbsp;%P&#8217;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$pre_tex_code&nbsp;=&nbsp;&#8216;\AtBeginDocument{An initial message\par}&#8217;; </p>
 <p> To set all of <i>$latex</i>, <i>$pdflatex</i>, <i>$lualatex</i>, and <i>$xelatex</i> you could use the subroutine <i>alt_tex_cmds</i>: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&amp;alt_tex_cmds;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$pre_tex_code&nbsp;=&nbsp;&#8216;\AtBeginDocument{An initial message\par}&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&amp;alt_tex_cmds;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$pre_tex_code&nbsp;=&nbsp;&#8216;\AtBeginDocument{An initial message\par}&#8217;; </p>
 </dd><dt><code>$preview_continuous_mode [0]</code></dt>
 <dd> If nonzero, run a previewer to view the document, and continue running <i>latexmk</i> to keep .dvi up-to-date. Equivalent to the <code>-pvc</code> option. Which previewer is run depends on the other settings, see the command line options <code>-view=</code>, and the variable <i>$view</i>.</dd>
 <dt><code>$preview_mode [0]</code></dt>
@@ -963,9 +963,9 @@ description: "latexmk – generate LaTeX document"
 <h3>Defining a custom dependency:</h3>
 <p> The old method of configuring <i>latexmk</i> to use a custom dependency was to directly manipulate the <i>@cus_dep_list</i> array that contains information defining the custom dependencies. (See the section &quot;Old Method of Defining Custom Dependencies&quot; for details.) This method still works, but is no longer preferred. </p>
 <p> A better method is to use the subroutines that allow convenient manipulations of the custom dependency list. These are </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;add_cus_dep(&nbsp;fromextension, toextension, must, subroutine&nbsp;)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;remove_cus_dep(&nbsp;fromextension, toextension&nbsp;)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;show_cus_dep() </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;add_cus_dep(&nbsp;fromextension, toextension, must, subroutine&nbsp;)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;remove_cus_dep(&nbsp;fromextension, toextension&nbsp;)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;show_cus_dep() </p>
 <p> The arguments are as follows:</p>
 <dl>
 <dt><code>from extension:</code></dt>
@@ -988,26 +988,26 @@ description: "latexmk – generate LaTeX document"
 <h3>Function to implement custom dependency, traditional method:</h3>
 <p> The function that implements a custom dependency gets the information on the files to be processed in two ways. The first is through its one argument; the argument contains the base name of the source and destination files. The second way is described later. </p>
 <p> A simple and typical example of code in an initialization rcfile using the first method is: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;add_cus_dep(&nbsp;&#8216;fig&#8217;,&nbsp;&#8216;eps&#8217;, 0,&nbsp;&#8216;fig2eps&#8217;&nbsp;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sub fig2eps&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;system(&nbsp;&quot;fig2dev -Leps&nbsp;\&quot;$_[0].fig\&quot;&nbsp;\&quot;$_[0].eps\&quot;&quot;&nbsp;);&nbsp;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;add_cus_dep(&nbsp;&#8216;fig&#8217;,&nbsp;&#8216;eps&#8217;, 0,&nbsp;&#8216;fig2eps&#8217;&nbsp;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sub fig2eps&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;system(&nbsp;&quot;fig2dev -Leps&nbsp;\&quot;$_[0].fig\&quot;&nbsp;\&quot;$_[0].eps\&quot;&quot;&nbsp;);&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> The first line adds a custom dependency that converts a file with extension &quot;fig&quot;, as created by the <i>xfig</i> program, to an encapsulated postscript file, with extension &quot;eps&quot;. The remaining lines define a subroutine that carries out the conversion. If a rule for converting &quot;fig&quot; to &quot;eps&quot; files already exists (e.g., from a previously read-in initialization file), the <i>latexmk</i> will delete this rule before making the new one. </p>
 <p> Suppose <i>latexmk</i> is using this rule to convert a file &quot;figure.fig&quot; to &quot;figure.eps&quot;. Then it will invoke the fig2eps subroutine defined in the above code with a single argument &quot;figure&quot;, which is the basename of each of the files (possibly with a path component). This argument is referred to by <i>Perl</i> as $_[0]. In the example above, the subroutine uses the <i>Perl</i> command system to invoke the program fig2dev. The double quotes around the string are a <i>Perl</i> idiom that signify that each string of the form of a variable name, $_[0] in this case, is to be substituted by its value. </p>
 <p> If the return value of the subroutine is non-zero, then <i>latexmk</i> will assume an error occurred during the execution of the subroutine. In the above example, no explicit return value is given, and instead the return value is the value returned by the last (and only) statement, i.e., the invocation of system, which returns the value 0 on success. </p>
 <p> If you use <i>pdflatex</i>, <i>lualatex</i> or <i>xelatex</i> instead of <i>latex</i>, then you will probably prefer to convert your graphics files to pdf format, in which case you would replace the above code in an initialization file by </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;add_cus_dep(&nbsp;&#8216;fig&#8217;,&nbsp;&#8216;pdf, 0,&nbsp;&#8216;fig2pdf&#8217;&nbsp;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sub fig2pdf&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;system(&nbsp;&quot;fig2dev -Lpdf&nbsp;\&quot;$_[0].fig\&quot;&nbsp;\&quot;$_[0].pdf\&quot;&quot;&nbsp;);&nbsp;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;add_cus_dep(&nbsp;&#8216;fig&#8217;,&nbsp;&#8216;pdf, 0,&nbsp;&#8216;fig2pdf&#8217;&nbsp;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sub fig2pdf&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;system(&nbsp;&quot;fig2dev -Lpdf&nbsp;\&quot;$_[0].fig\&quot;&nbsp;\&quot;$_[0].pdf\&quot;&quot;&nbsp;);&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <code>Note 1:</code> In the command lines given in the system commands in the above examples, double quotes have been inserted around the file names (implemented by &#8216;\&quot;&#8217; in the Perl language). They immunize the running of the program against special characters in filenames. Very often these quotes are not necessary, i.e., they can be omitted. But it is normally safer to keep them in. Even though the rules for quoting vary between operating systems, command shells and individual pieces of software, the quotes in the above examples do not cause problems in the cases I have tested. </p>
 <p> <code>Note 2:</code> One case in which the quotes are important is when the files are in a subdirectory and your operating system is Microsoft Windows. Then the separator character for directory components can be either a forward slash &#8216;/&#8217; or Microsoft&#8217;s more usual backward slash &#8216;\&#8217;. Forward slashes are generated by <i>latexmk</i>, to maintain its sanity from software like MiKTeX that mixes both directory separators; but their correct use normally requires quoted filenames. (See a log file from a run of MiKTeX (at least in v. 2.9) for an example of the use of both directory separators.) </p>
 <p> <code>Note 3:</code> The subroutines implementing custom dependencies in the examples given just have a single line invoking an external program. That&#8217;s the usual situation. But since the subroutines are in the Perl language, you can implement much more complicated processing if you need it. </p>
 <h3>Removing custom dependencies, and when you might need to do this:</h3>
 <p> If you have some general custom dependencies defined in the system or user initialization file, you may find that for a particular project they are undesirable. So you might want to delete the unneeded ones. A situation where this would be desirable is where there are multiple custom dependencies with the same from-extension or the same to-extension. In that case, <i>latexmk</i> might choose a different one from the one you want for a specific project. As an example, to remove any &quot;fig&quot; to &quot;eps&quot; rule you would use: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;remove_cus_dep(&nbsp;&#8216;fig&#8217;,&nbsp;&#8216;eps&#8217;&nbsp;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;remove_cus_dep(&nbsp;&#8216;fig&#8217;,&nbsp;&#8216;eps&#8217;&nbsp;); </p>
 <p> If you have complicated sets of custom dependencies, you may want to get a listing of the custom dependencies. This is done by using the line </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;show_cus_dep(); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;show_cus_dep(); </p>
 <p> in an initialization file. </p>
 <h3>Function implementing custom dependency, alternative methods:</h3>
 <p> So far the examples for functions to implement custom dependencies have used the argument of the function to specify the base name of converted file. This method has been available since very old versions of <i>latexmk</i>, and many examples can be found, e.g., on the web. </p>
@@ -1015,26 +1015,26 @@ description: "latexmk – generate LaTeX document"
 <p> Examples of their use is given in the following examples, concerning multiple index files and glossaries. </p>
 <p> The only index-file conversion built-in to <i>latexmk</i> is from an &quot;.idx&quot; file written on one run of <i>*latex</i> to an &quot;.ind&quot; file to be read in on a subsequent run. But with the index.sty package, for example, you can create extra indexes with extensions that you configure. <i>Latexmk</i> does not know how to deduce the extensions from the information it has. But you can easily write a custom dependency. For example if your latex file uses the command &quot;
 ewindex{special}{ndx}{nnd}{Special index}&quot; you will need to get <i>latexmk</i> to convert files with the extension <i>.ndx</i> to <i>.nnd</i>. The most elementary method is to define a custom dependency as follows: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;add_cus_dep(&nbsp;&#8216;ndx&#8217;,&nbsp;&#8216;nnd&#8217;, 0,&nbsp;&#8216;ndx2nnd&#8217;&nbsp;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sub ndx2nnd&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return system(&nbsp;&quot;makeindex -o&nbsp;\&quot;$_[0].nnd\&quot;&nbsp;\&quot;$_[0].ndx\&quot;&quot;&nbsp;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;push&nbsp;@generated_exts,&nbsp;&#8216;ndx&#8217;,&nbsp;&#8216;nnd&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;add_cus_dep(&nbsp;&#8216;ndx&#8217;,&nbsp;&#8216;nnd&#8217;, 0,&nbsp;&#8216;ndx2nnd&#8217;&nbsp;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sub ndx2nnd&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return system(&nbsp;&quot;makeindex -o&nbsp;\&quot;$_[0].nnd\&quot;&nbsp;\&quot;$_[0].ndx\&quot;&quot;&nbsp;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;push&nbsp;@generated_exts,&nbsp;&#8216;ndx&#8217;,&nbsp;&#8216;nnd&#8217;; </p>
 <p> Notice the added line compared with earlier examples. The extra line gets the extensions &quot;ndx&quot; and &quot;nnd&quot; added to the list of extensions for generated files; then the extra index files will be deleted by clean-up operations </p>
 <p> But if you have yet more indexes with yet different extensions, e.g., &quot;adx&quot; and &quot;and&quot;, then you will need a separate function for each pair of extensions. This is quite annoying. You can use the <i>Run_subst</i> function to simplify the definitions to use a single function: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;add_cus_dep(&nbsp;&#8216;ndx&#8217;,&nbsp;&#8216;nnd&#8217;, 0,&nbsp;&#8216;dx2nd&#8217;&nbsp;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;add_cus_dep(&nbsp;&#8216;adx&#8217;,&nbsp;&#8216;and&#8217;, 0,&nbsp;&#8216;dx2nd&#8217;&nbsp;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sub dx2nd&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return Run_subst(&nbsp;&quot;makeindex -o&nbsp;%D&nbsp;%S&quot;&nbsp;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;push&nbsp;@generated_exts,&nbsp;&#8216;ndx&#8217;,&nbsp;&#8216;nnd&#8217;,&nbsp;&#8216;adx&#8217;,&nbsp;&#8216;and&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;add_cus_dep(&nbsp;&#8216;ndx&#8217;,&nbsp;&#8216;nnd&#8217;, 0,&nbsp;&#8216;dx2nd&#8217;&nbsp;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;add_cus_dep(&nbsp;&#8216;adx&#8217;,&nbsp;&#8216;and&#8217;, 0,&nbsp;&#8216;dx2nd&#8217;&nbsp;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sub dx2nd&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return Run_subst(&nbsp;&quot;makeindex -o&nbsp;%D&nbsp;%S&quot;&nbsp;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;push&nbsp;@generated_exts,&nbsp;&#8216;ndx&#8217;,&nbsp;&#8216;nnd&#8217;,&nbsp;&#8216;adx&#8217;,&nbsp;&#8216;and&#8217;; </p>
 <p> You could also instead use </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;add_cus_dep(&nbsp;&#8216;ndx&#8217;,&nbsp;&#8216;nnd&#8217;, 0,&nbsp;&#8216;dx2nd&#8217;&nbsp;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;add_cus_dep(&nbsp;&#8216;adx&#8217;,&nbsp;&#8216;and&#8217;, 0,&nbsp;&#8216;dx2nd&#8217;&nbsp;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sub dx2nd&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return Run_subst(&nbsp;$makeindex&nbsp;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;push&nbsp;@generated_exts,&nbsp;&#8216;ndx&#8217;,&nbsp;&#8216;nnd&#8217;,&nbsp;&#8216;adx&#8217;,&nbsp;&#8216;and&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;add_cus_dep(&nbsp;&#8216;ndx&#8217;,&nbsp;&#8216;nnd&#8217;, 0,&nbsp;&#8216;dx2nd&#8217;&nbsp;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;add_cus_dep(&nbsp;&#8216;adx&#8217;,&nbsp;&#8216;and&#8217;, 0,&nbsp;&#8216;dx2nd&#8217;&nbsp;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sub dx2nd&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return Run_subst(&nbsp;$makeindex&nbsp;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;push&nbsp;@generated_exts,&nbsp;&#8216;ndx&#8217;,&nbsp;&#8216;nnd&#8217;,&nbsp;&#8216;adx&#8217;,&nbsp;&#8216;and&#8217;; </p>
 <p> This last example uses the command specification in <i>$makeindex</i>, and so any customization you have made for the standard index also applies to your extra indexes. </p>
 <p> Similar techniques can be applied for glossaries. </p>
 <p> Those of you with experience with Makefiles, may get concerned that the <i>.ndx</i> file is written during a run of <i>*latex</i> and is always later than the <i>.nnd</i> last read in. Thus the <i>.nnd</i> appears to be perpetually out-of-date. This situation, of circular dependencies, is endemic to latex, and is one of the issues that <i>latexmk</i> is programmed to overcome. It examines the contents of the files (by use of a checksum), and only does a remake when the file contents have actually changed. </p>
@@ -1042,10 +1042,10 @@ ewindex{special}{ndx}{nnd}{Special index}&quot; you will need to get <i>latexmk<
 <h3>Old Method of Defining Custom Dependencies:</h3>
 <p> In much older versions of <i>latexmk</i>, the only method of defining custom dependencies was to directly manipulate the table of custom dependencies. This is contained in the <i>@cus_dep_list</i> array. It is an array of strings, and each string in the array has four items in it, each separated by a space, the from-extension, the to-extension, the &quot;must&quot; item, and the name of the subroutine for the custom dependency. These were all defined above. </p>
 <p> An example of the old method of defining custom dependencies is as follows. It is the code in an RC file to ensure automatic conversion of <i>.fig</i> files to <i>.eps</i> files: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;push&nbsp;@cus_dep_list,&nbsp;&quot;fig eps 0 fig2eps&quot;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sub fig2eps&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return system(&nbsp;&quot;fig2dev -Lps&nbsp;\&quot;$_[0].fig\&quot;&nbsp;\&quot;$_[0].eps\&quot;&quot;&nbsp;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;push&nbsp;@cus_dep_list,&nbsp;&quot;fig eps 0 fig2eps&quot;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sub fig2eps&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return system(&nbsp;&quot;fig2dev -Lps&nbsp;\&quot;$_[0].fig\&quot;&nbsp;\&quot;$_[0].eps\&quot;&quot;&nbsp;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> This method still works, and is almost equivalent to the code given earlier that used the <i>add_cus_dep</i> subroutine. However, the old method doesn&#8217;t delete any previous custom-dependency for the same conversion. So the new method is preferable. </p>
 <h2>ADVANCED CONFIGURATION: Some extra resources and advanced tricks</h2>
 <p> For most purposes, simple configuration for <i>latexmk</i> along the lines of the examples given is sufficient. But sometimes you need something harder. In this section, I indicate some extra possibilities. Generally to use these, you need to be fluent in the Perl language, since this is what is used in the rc files. </p>
@@ -1056,7 +1056,7 @@ ewindex{special}{ndx}{nnd}{Special index}&quot; you will need to get <i>latexmk<
 <dd>
 <p> The first parameter is the name of one of the system&#8217;s environment variables for search paths. The remaining parameters are values that should be in the variable. For each of the value parameters, if it isn&#8217;t already in the variable, then it is prepended to the variable; in that case the environment variable is created if it doesn&#8217;t already exist. For separating values, the character appropriate the the operating system is used &#8212; see the configuration variable <i>$search_path_separator</i>. </p>
 <p> Example: </p>
-<p>&nbsp;<wbr>&nbsp;ensure_path(&nbsp;&#8216;TEXINPUTS&#8217;,&nbsp;&#8216;./custom_cls_sty_files//&#8217;&nbsp;); </p>
+<p>&nbsp;&nbsp;ensure_path(&nbsp;&#8216;TEXINPUTS&#8217;,&nbsp;&#8216;./custom_cls_sty_files//&#8217;&nbsp;); </p>
 <p> (In this example, the trailing &#8216;//&#8217; is documented by TeX systems to mean that <i>*latex</i> search for files in the specified directory and in all subdirectories.) </p>
 <p> Technically <i>ensure_path</i> works by setting Perl&#8217;s variable <i>$ENV{var}</i>, where <i>var</i> is the name of the target variable. The changed value is then passed as an environment variable to any invoked programs. </p>
 </dd></dl>
@@ -1078,8 +1078,7 @@ ewindex{special}{ndx}{nnd}{Special index}&quot; you will need to get <i>latexmk<
 <dt><code>rdb_list_source( $rule )</code></dt>
 <dd> This subroutine returns the list of source files (i.e., the dependency list) for the given rule.</dd>
 <dt><code>rdb_set_source( $rule, file, &#8230; )</code></dt>
-<dd>
-</dd><dt><code>rdb_set_source( $rule, @files )</code></dt>
+<dt><code>rdb_set_source( $rule, @files )</code></dt>
 <dd> This subroutine sets the dependency list for the given rule to be the specified files. Files that are already in the list have unchanged information. Files that were not in the list are added to it. Files in the previous dependency list that are not in the newly specified list of files are removed from the dependency list.</dd>
 <dt><code>Run_subst( command_spec )</code></dt>
 <dd> This subroutine runs the command specified by <i>command_spec</i>. The specification is a string in the format listed in the section &quot;Format of Command Specifications&quot;. An important action of the <i>Run_subst</i> is to make substitutions of placeholders, e.g., %S and %D for source and destination files; these get substituted before the command is run. In addition, the command after substitution is printed to the screen unless <i>latexmk</i> is running in silent mode. </dd>
@@ -1087,13 +1086,13 @@ ewindex{special}{ndx}{nnd}{Special index}&quot; you will need to get <i>latexmk<
 <h3>Coordinated Setting of Commands for *latex</h3>
 <p> To set all of <i>$latex</i>, <i>$pdflatex</i>, <i>$lualatex</i>, and <i>$xelatex</i> to a common pattern, you can use one of the following subroutines, std_tex_cmds, alt_tex_cmds, and set_tex_cmds. </p>
 <p> They work as follows </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&amp;std_tex_cmds; </p>
+<p>&nbsp;&nbsp;&nbsp;&amp;std_tex_cmds; </p>
 <p> This results in <i>$latex = &#8216;latex %O %S&#8217;</i>, and similarly for <i>$pdflatex</i>, <i>$lualatex</i>, and <i>$xelatex</i>. Note the ampersand in the invocation; this indicates to Perl that a subroutine is being called. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&amp;alt_tex_cmds; </p>
+<p>&nbsp;&nbsp;&nbsp;&amp;alt_tex_cmds; </p>
 <p> This results in <i>$latex = &#8216;latex %O %P&#8217;</i>, and similarly for <i>$pdflatex</i>, <i>$lualatex</i>, and <i>$xelatex</i>. Note the ampersand in the invocation; this indicates to Perl that a subroutine is being called. </p>
-<p>&nbsp;<wbr>&nbsp;set_tex_cmds(&nbsp;CMD_SPEC&nbsp;); </p>
+<p>&nbsp;&nbsp;set_tex_cmds(&nbsp;CMD_SPEC&nbsp;); </p>
 <p> Here CMD_SPEC is the command line without the program name. This results in <i>$latex = &#8216;CMD_SPEC&#8217;</i>, and similarly for <i>$pdflatex</i>, <i>$lualatex</i>, and <i>$xelatex</i>. An example would be </p>
-<p>&nbsp;<wbr>&nbsp;set_tex_cmds(&nbsp;&#8216;&#8211;interaction=batchmode&nbsp;%O&nbsp;%S&#8217;&nbsp;); </p>
+<p>&nbsp;&nbsp;set_tex_cmds(&nbsp;&#8216;&#8211;interaction=batchmode&nbsp;%O&nbsp;%S&#8217;&nbsp;); </p>
 <h3>Advanced configuration: Using <i>latexmk</i><code> with </code><i>make</i></h3>
 <p> This section is targeted only at advanced users who use the <i>make</i> program for complex projects, as for software development, with the dependencies specified by a Makefile. </p>
 <p> Now the basic task of <i>latexmk</i> is to run the appropriate programs to make a viewable version of a LaTeX document. However, the usual <i>make</i> program is not suited to this purpose for at least two reasons. First is that the use of LaTeX involves circular dependencies (e.g., via .aux files), and these cannot be handled by the standard <i>make</i> program. Second is that in a large document the set of source files can change quite frequently, particularly with included graphics files; in this situation keeping a Makefile manually updated is inappropriate and error-prone, especially when the dependencies can be determined automatically. <i>Latexmk</i> solves both of these problems robustly. </p>
@@ -1101,29 +1100,29 @@ ewindex{special}{ndx}{nnd}{Special index}&quot; you will need to get <i>latexmk<
 <p> Nevertheless there are projects for which a Makefile is appropriate, and it is useful to know how to use <i>latexmk</i> from a Makefile. A typical example would be to generate documentation for a software project. Potentially the interaction with the rest of the rules in the Makefile could be quite complicated, for example if some of the source files for a LaTeX document are generated by the project&#8217;s software. </p>
 <p> In this section, I give a couple of examples of how <i>latexmk</i> can be usefully invoked from a Makefile. The examples use specific features of current versions of GNU <i>make</i>, which is the default on both linux and OS-X systems. They may need modifications for other versions of <i>make</i>. </p>
 <p> The simplest method is simply to delegate all the relevant tasks to <i>latexmk</i>, as is suitable for a straightforward LaTeX document. For this a suitable Makefile is like </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.PHONY : FORCE_MAKE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;all : try.pdf<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%.pdf :&nbsp;%.tex FORCE_MAKE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;latexmk -pdf -dvi- -ps-&nbsp;$&lt;&nbsp; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;.PHONY : FORCE_MAKE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;all : try.pdf<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;%.pdf :&nbsp;%.tex FORCE_MAKE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;latexmk -pdf -dvi- -ps-&nbsp;$&lt;&nbsp; </p>
 <p> (Note: the last line must be introduced by a tab for the Makefile to function correctly!) Naturally, if making try.pdf from its associated LaTeX file try.tex were the only task to be performed, a direct use of <i>latexmk</i> without a Makefile would normally be better. The benefit of using a Makefile for a LaTeX document would be in a larger project, where lines such as the above would be only be a small part of a larger Makefile. </p>
 <p> The above example has a pattern rule for making a .pdf file from a .tex file, and it is defined to use <i>latexmk</i> in the obvious way. There is a conventional default target named &quot;all&quot;, with a prerequisite of try.pdf. So when <i>make</i> is invoked, by default it makes try.pdf. The only complication is that there may be many source files beyond try.tex, but these aren&#8217;t specified in the Makefile, so changes in them will not by themselves cause <i>latexmk</i> to be invoked. Instead, the pattern rule is equipped with a &quot;phony&quot; prerequisite FORCE_MAKE; this has the effect of causing the rule to be always out-of-date, so that <i>latexmk</i> is always run. It is <i>latexmk</i> that decides whether any action is needed, e.g., a rerun of <i>pdflatex</i>. Effectively the Makefile delegates all decisions to <i>latexmk</i>, while <i>make</i> has no knowledge of the list of source files except for primary LaTeX file for the document. If there are, for example, graphics files to be made, these must be made by custom dependencies configured in <i>latexmk</i>. </p>
 <p> But something better is needed in more complicated situations, for example, when the making of graphics files needs to be specified by rules in the Makefile. To do this, one can use a Makefile like the following: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;TARGETS&nbsp;=&nbsp;document1.pdf document2.pdf<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;DEPS_DIR&nbsp;=&nbsp;.deps<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;LATEXMK&nbsp;=&nbsp;latexmk -recorder -use-make -deps&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-e&nbsp;&#8216;warn qq(In Makefile, turn off custom dependencies
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TARGETS&nbsp;=&nbsp;document1.pdf document2.pdf<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DEPS_DIR&nbsp;=&nbsp;.deps<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LATEXMK&nbsp;=&nbsp;latexmk -recorder -use-make -deps&nbsp;\<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-e&nbsp;&#8216;warn qq(In Makefile, turn off custom dependencies
 );&#8217;&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-e&nbsp;&#8216;@cus_dep_list&nbsp;=&nbsp;();&#8217;&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-e&nbsp;&#8216;show_cus_dep();&#8217;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;all :&nbsp;$(TARGETS)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$(foreach file,$(TARGETS),$(eval -include&nbsp;$(DEPS_DIR)/$(file)P))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$(DEPS_DIR)&nbsp;:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mkdir&nbsp;$@<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%.pdf :&nbsp;%.tex<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;[&nbsp;!&nbsp;-e&nbsp;$(DEPS_DIR)&nbsp;];&nbsp;then mkdir&nbsp;$(DEPS_DIR);&nbsp;fi<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$(LATEXMK)&nbsp;-pdf -dvi- -ps- -deps-out=$(DEPS_DIR)/$@P&nbsp;$&lt;&nbsp;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%.pdf :&nbsp;%.fig<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fig2dev -Lpdf&nbsp;$&lt;&nbsp;$@ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-e&nbsp;&#8216;@cus_dep_list&nbsp;=&nbsp;();&#8217;&nbsp;\<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-e&nbsp;&#8216;show_cus_dep();&#8217;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;all :&nbsp;$(TARGETS)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$(foreach file,$(TARGETS),$(eval -include&nbsp;$(DEPS_DIR)/$(file)P))<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$(DEPS_DIR)&nbsp;:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mkdir&nbsp;$@<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%.pdf :&nbsp;%.tex<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;[&nbsp;!&nbsp;-e&nbsp;$(DEPS_DIR)&nbsp;];&nbsp;then mkdir&nbsp;$(DEPS_DIR);&nbsp;fi<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$(LATEXMK)&nbsp;-pdf -dvi- -ps- -deps-out=$(DEPS_DIR)/$@P&nbsp;$&lt;&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%.pdf :&nbsp;%.fig<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fig2dev -Lpdf&nbsp;$&lt;&nbsp;$@ </p>
 <p> (Again, the lines containing the commands for the rules should be started with tabs.) This example was inspired by how GNU <i>automake</i> handles automatic dependency tracking of C source files. </p>
 <p> After each run of <i>latexmk</i>, dependency information is put in a file in the .deps subdirectory. The Makefile causes these dependency files to be read by <i>make</i>, which now has the full dependency information for each target .pdf file. To make things less trivial it is specificed that two files document1.pdf and document2.pdf are the targets. The dependency files are .deps/document1.pdfP and .deps/document2.pdfP. </p>
 <p> There is now no need for the phony prerequisite for the rule to make .pdf files from .tex files. But I have added a rule to make .pdf files from .fig files produced by the <i>xfig</i> program; these are commonly used for graphics insertions in LaTeX documents. <i>Latexmk</i> is arranged to output a dependency file after each run. It is given the <code>-recorder</code> option, which improves its detection of files generated during a run of <i>pdflatex</i>; such files should not be in the dependency list. The <code>-e</code> options are used to turn off all custom dependencies, and to document this. Instead the <code>-use-make</code> is used to delegate the making of missing files to <i>make</i> itself. </p>

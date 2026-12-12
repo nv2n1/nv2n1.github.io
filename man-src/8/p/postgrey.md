@@ -111,7 +111,7 @@ description: "postgrey – Postfix Greylisting Policy Server"
 <p>When a message is greylisted, an error message like this will be sent at the SMTP-level: </p>
 <pre> Greylisted, see <a rel="nofollow" href="http://postgrey.schweikert.ch/help/example.com.html">http://postgrey.schweikert.ch/help/example.com.html</a></pre>
 <p>Usually no user should see that error message and the idea of that URL is to provide some help to system administrators seeing that message or users of broken mail clients which try to send mails directly and get a greylisting error. Note that the default help-URL contains the original recipient domain (example.com), so that domain-specific help can be presented to the user (on the default page it is said to contact postmaster [at] example.com) </p>
-<p> You can change the text (and URL) with the <code>&#8211;greylist-text</code> parameter. The following special variables will be replaced in the text:</p>
+<p> You can change the text (and URL) with the <code>--greylist-text</code> parameter. The following special variables will be replaced in the text:</p>
 <dl>
 <dt>%s</dt>
 <dd>How many seconds left until the greylisting is over (300).</dd>
@@ -120,7 +120,7 @@ description: "postgrey – Postfix Greylisting Policy Server"
 <h3>Greylist Header</h3>
 <p>When a message is greylisted, an additional header can be prepended to the header section of the mail: </p>
 <pre> X-Greylist: delayed %t seconds by postgrey-%v at %h; %d</pre>
-<p>You can change the text with the <code>&#8211;x-greylist-header</code> parameter. The following special variables will be replaced in the text:</p>
+<p>You can change the text with the <code>--x-greylist-header</code> parameter. The following special variables will be replaced in the text:</p>
 <dl>
 <dt>%t</dt>
 <dd>How many seconds the mail has been delayed due to greylisting.</dd>
@@ -141,4 +141,4 @@ description: "postgrey – Postfix Greylisting Policy Server"
 <p> This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details. </p>
 <p> You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.</p>
 <h2>Author</h2>
-<p>David Schweikert&nbsp;<wbr>&lt;david [at] schweikert.ch&gt;</p>
+<p>David Schweikert&nbsp;&lt;david [at] schweikert.ch&gt;</p>

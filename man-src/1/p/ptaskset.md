@@ -8,16 +8,16 @@ url: "/docs/linux/man/1-ptaskset/"
 description: "ptaskset (python-schedutils) – set or get the affinity of a process"
 ---
 
-<p> <code>ptaskset (python-schedutils) &#8211; set or get the affinity of a process</code></p>
+<p> <code>ptaskset (python-schedutils) -- set or get the affinity of a process</code></p>
 <h2>SYNOPSIS</h2>
 <p> ptaskset [options] [mask | cpu-list] [pid | cmd [args&#8230;]]</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-p, &#8211;pid</code></dt>
+<dt><code>-p, --pid</code></dt>
 <dd> operate on existing given pid</dd>
-<dt><code>-c, &#8211;cpu-list</code></dt>
+<dt><code>-c, --cpu-list</code></dt>
 <dd> display and specify cpus in list format</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> display help</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-taskset/">taskset</a></code>(1)</p>

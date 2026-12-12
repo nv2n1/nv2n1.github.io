@@ -13,8 +13,7 @@ description: "alloc_pages_exact_nid – allocate an exact number of physically-c
 <h2>Arguments</h2>
 <p><i>nid</i></p>
 <dl>
-<dd>
-</dd><dd>the preferred node ID where memory should be allocated</dd></dl>
+<dd>the preferred node ID where memory should be allocated</dd></dl>
 <p> <i>size</i></p>
 <dl>
 <dd>the number of bytes to allocate</dd></dl>

@@ -13,8 +13,7 @@ description: "bdev_direct_access – Get the address for directly-accessibly mem
 <h2>Arguments</h2>
 <p><i>bdev</i></p>
 <dl>
-<dd>
-</dd><dd>The device containing the memory</dd></dl>
+<dd>The device containing the memory</dd></dl>
 <p> <i>dax</i></p>
 <dl>
 <dd>control and output parameters for -&gt;direct_access</dd></dl>

@@ -13,8 +13,7 @@ description: "requeue_pi_wake_futex – Wake a task that acquired the lock durin
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>the futex_q</dd></dl>
+<dd>the futex_q</dd></dl>
 <p> <i>key</i></p>
 <dl>
 <dd>the key of the requeue target futex</dd></dl>

@@ -25,6 +25,6 @@ mongoc_client_pool_set_ssl_opts (mongoc_client_pool_t *pool,
 <dt><code>opts</code></dt>
 <dd>A <code>mongoc_ssl_opt_t</code> that will not be modified.</dd></dl>
 <h2>Availability</h2>
-<p>This feature requires that the MongoDB C driver was compiled with <code>&#8211;enable-ssl</code> \&amp;. </p>
+<p>This feature requires that the MongoDB C driver was compiled with <code>--enable-ssl</code> \&amp;. </p>
 <h2>Colophon</h2>
 <p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>

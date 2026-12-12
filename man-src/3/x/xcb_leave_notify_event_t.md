@@ -54,8 +54,7 @@ description: "xcb_leave_notify_event_t – the pointer is in a different window"
 <dt><i>state</i></dt>
 <dd>NOT YET DOCUMENTED.</dd>
 <dt><i>mode</i></dt>
-<dd>
-</dd><dt><i>same_screen_focus</i></dt>
+<dt><i>same_screen_focus</i></dt>
 <dd>NOT YET DOCUMENTED.</dd></dl>
 <h2>Description</h2>
 <h2>See Also</h2>

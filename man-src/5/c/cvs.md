@@ -13,23 +13,15 @@ description: "cvs – Concurrent Versions System support files"
 <h2>Synopsis</h2>
 <dl>
 <dt><code>$CVSROOT/CVSROOT/commitinfo,v</code></dt>
-<dd>
-</dd><dt><code>$CVSROOT/CVSROOT/cvsignore,v</code></dt>
-<dd>
-</dd><dt><code>$CVSROOT/CVSROOT/cvswrappers,v</code></dt>
-<dd>
-</dd><dt><code>$CVSROOT/CVSROOT/editinfo,v</code></dt>
-<dd>
-</dd><dt><code>$CVSROOT/CVSROOT/history</code></dt>
-<dd>
-</dd><dt><code>$CVSROOT/CVSROOT/loginfo,v</code></dt>
-<dd>
-</dd><dt><code>$CVSROOT/CVSROOT/modules,v</code></dt>
-<dd>
-</dd><dt><code>$CVSROOT/CVSROOT/rcsinfo,v</code></dt>
-<dd>
-</dd><dt><code>$CVSROOT/CVSROOT/taginfo,v</code></dt>
-<dd></dd></dl>
+<dt><code>$CVSROOT/CVSROOT/cvsignore,v</code></dt>
+<dt><code>$CVSROOT/CVSROOT/cvswrappers,v</code></dt>
+<dt><code>$CVSROOT/CVSROOT/editinfo,v</code></dt>
+<dt><code>$CVSROOT/CVSROOT/history</code></dt>
+<dt><code>$CVSROOT/CVSROOT/loginfo,v</code></dt>
+<dt><code>$CVSROOT/CVSROOT/modules,v</code></dt>
+<dt><code>$CVSROOT/CVSROOT/rcsinfo,v</code></dt>
+<dt><code>$CVSROOT/CVSROOT/taginfo,v</code></dt>
+</dl>
 <h2>Description</h2>
 <p><code>cvs</code> is a system for providing source control to hierarchical collections of source directories. Commands and procedures for using <code>cvs</code> are described in <code>cvs</code>(<code>1</code>). </p>
 <p> <code>cvs</code> manages <i>source repositories</i>, the directories containing master copies of the revision-controlled files, by copying particular revisions of the files to (and modifications back from) developers&#8217; private <i>working directories</i>. In terms of file structure, each individual source repository is an immediate subdirectory of <code>$CVSROOT</code>. </p>

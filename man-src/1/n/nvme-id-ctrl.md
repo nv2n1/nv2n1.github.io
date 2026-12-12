@@ -5,6 +5,7 @@ name: "nvme-id-ctrl"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-id-ctrl/"
+description: "nvme-id-ctrl - Send NVMe Identify Controller, return result and structure"
 ---
 
 nvme-id-ctrl - Send NVMe Identify Controller, return result and structure 
@@ -33,42 +34,35 @@ nvme id - ctrl&lt;device&gt;[-v | --vendor - specific][-b | --raw - binary]
 
  -b, --raw-binary
 <dl>
-<dt>
-</dt><dd> Print the raw buffer to stdout. Structure is not parsed by program. This overrides the vendor specific and human readable options.</dd></dl>
+<dd> Print the raw buffer to stdout. Structure is not parsed by program. This overrides the vendor specific and human readable options.</dd></dl>
  
 
  -v, --vendor-specific
 <dl>
-<dt>
-</dt><dd> In addition to parsing known fields, this option will dump the vendor specific region of the structure in hex with ascii interpretation.</dd></dl>
+<dd> In addition to parsing known fields, this option will dump the vendor specific region of the structure in hex with ascii interpretation.</dd></dl>
  
 
  -H, --human-readable
 <dl>
-<dt>
-</dt><dd> This option will parse and format many of the bit fields into human-readable formats.</dd></dl>
+<dd> This option will parse and format many of the bit fields into human-readable formats.</dd></dl>
 
 <h2>EXAMPLES</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Has the program interpret the returned buffer and display the known fields in a human readable format: 
+<dd> &bull; Has the program interpret the returned buffer and display the known fields in a human readable format: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme id-ctrl /dev/nvme0
 </pre></dd></dl>
 </dl>
  
 
 <dl>
-<dt>
-</dt><dd> &bull; In addition to showing the known fields, has the program to display the vendor unique field: 
+<dd> &bull; In addition to showing the known fields, has the program to display the vendor unique field: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme id-ctrl /dev/nvme0 --vendor-specific
 # nvme id-ctrl /dev/nvme0 -v
 </pre></dd></dl>
@@ -78,11 +72,9 @@ nvme id - ctrl&lt;device&gt;[-v | --vendor - specific][-b | --raw - binary]
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Have the program return the raw structure in binary: 
+<dd> &bull; Have the program return the raw structure in binary: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme id-ctrl /dev/nvme0 --raw-binary &gt; id_ctrl.raw
 # nvme id-ctrl /dev/nvme0 -b &gt; id_ctrl.raw
 </pre></dd></dl>
@@ -92,11 +84,9 @@ nvme id - ctrl&lt;device&gt;[-v | --vendor - specific][-b | --raw - binary]
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Alternatively you may want to send the data to another program that can parse the raw buffer. 
+<dd> &bull; Alternatively you may want to send the data to another program that can parse the raw buffer. 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme id-ctrl /dev/nvme0 --raw-binary | nvme_parse_id_ctrl
 </pre></dd></dl>
  
@@ -105,8 +95,7 @@ nvme id - ctrl&lt;device&gt;[-v | --vendor - specific][-b | --raw - binary]
  
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 /* File: nvme_parse_id_ctrl.c */
 #include &lt;linux/nvme.h&gt;
 #include &lt;stdio.h&gt;

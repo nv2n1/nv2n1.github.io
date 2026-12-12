@@ -52,80 +52,80 @@ int perf_event_open(struct perf_event_attr *attr,
 <dd> This flag activates per-container system-wide monitoring. A container is an abstraction that isolates a set of resources for finer-grained control (CPUs, memory, etc.). In this mode, the event is measured only if the thread running on the monitored CPU belongs to the designated container (cgroup). The cgroup is identified by passing a file descriptor opened on its directory in the cgroupfs filesystem. For instance, if the cgroup to monitor is called <i>test</i>, then a file descriptor opened on <i>/dev/cgroup/test</i> (assuming cgroupfs is mounted on <i>/dev/cgroup</i>) must be passed as the <i>pid</i> parameter. cgroup monitoring is available only for system-wide events and may therefore require extra permissions.</dd></dl>
 <p> The <i>perf_event_attr</i> structure provides detailed configuration information for the event being created. </p>
 <p> struct perf_event_attr {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 type;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Type of event&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 size;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Size of attribute structure&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 config;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Type-specific configuration&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;union&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 sample_period;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Period of sampling&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 sample_freq;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Frequency of sampling&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 sample_type;&nbsp;<wbr>&nbsp;/*&nbsp;Specifies values included in sample&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 read_format;&nbsp;<wbr>&nbsp;/*&nbsp;Specifies values returned in read&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 disabled&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;off by default&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;inherit&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;children inherit it&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pinned&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;must always be on PMU&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exclusive&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;only group on PMU&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exclude_user&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;don&#8217;t count user&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exclude_kernel : 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;don&#8217;t count kernel&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exclude_hv&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;don&#8217;t count hypervisor&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exclude_idle&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;don&#8217;t count when idle&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mmap&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;include mmap data&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;comm&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;include comm data&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;freq&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;use freq, not period&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;inherit_stat&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;per task counts&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;enable_on_exec : 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;next exec enables&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;task&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;trace fork/exit&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;watermark&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;wakeup_watermark&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;precise_ip&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 2,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;skid constraint&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mmap_data&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;non-exec mmap data&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sample_id_all&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;sample_type all events&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exclude_host&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;don&#8217;t count in host&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exclude_guest&nbsp;<wbr>&nbsp;: 1,&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;don&#8217;t count in guest&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exclude_callchain_kernel : 1,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;exclude kernel callchains&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exclude_callchain_user&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;exclude user callchains&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mmap2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;:&nbsp;<wbr>&nbsp;1,&nbsp;<wbr>&nbsp;/*&nbsp;include mmap with inode data&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;comm_exec&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;:&nbsp;<wbr>&nbsp;1,&nbsp;<wbr>&nbsp;/*&nbsp;flag comm events that are<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;due to exec&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;use_clockid&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;:&nbsp;<wbr>&nbsp;1,&nbsp;<wbr>&nbsp;/*&nbsp;use clockid for time fields&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;context_switch :&nbsp;<wbr>&nbsp;1,&nbsp;<wbr>&nbsp;/*&nbsp;context switch data&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;write_backward :&nbsp;<wbr>&nbsp;1,&nbsp;<wbr>&nbsp;/*&nbsp;Write ring buffer from end<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;to beginning&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;namespaces&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;:&nbsp;<wbr>&nbsp;1,&nbsp;<wbr>&nbsp;/*&nbsp;include namespaces data&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ksymbol&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;:&nbsp;<wbr>&nbsp;1,&nbsp;<wbr>&nbsp;/*&nbsp;include ksymbol events&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bpf_event&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;:&nbsp;<wbr>&nbsp;1,&nbsp;<wbr>&nbsp;/*&nbsp;include bpf events&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;aux_output&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;:&nbsp;<wbr>&nbsp;1,&nbsp;<wbr>&nbsp;/*&nbsp;generate AUX records<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;instead of events&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cgroup&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;:&nbsp;<wbr>&nbsp;1,&nbsp;<wbr>&nbsp;/*&nbsp;include cgroup events&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;text_poke&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;:&nbsp;<wbr>&nbsp;1,&nbsp;<wbr>&nbsp;/*&nbsp;include text poke events&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__reserved_1&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 30; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;union&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 wakeup_events;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;wakeup every n events&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 wakeup_watermark;&nbsp;/*&nbsp;bytes before wakeup&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bp_type;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;breakpoint type&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;union&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 bp_addr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;breakpoint address&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 kprobe_func;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;for perf_kprobe&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 uprobe_path;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;for perf_uprobe&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 config1;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;extension of config&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;union&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 bp_len;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;breakpoint length&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 kprobe_addr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;with kprobe_func&nbsp;==&nbsp;NULL&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 probe_offset;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;for perf_[k,u]probe&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 config2;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;extension of config1&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;};<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 branch_sample_type;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;enum perf_branch_sample_type&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 sample_regs_user;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;user regs to dump on samples&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 sample_stack_user;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;size of stack to dump on<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;samples&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__s32 clockid;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;clock to use for time fields&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 sample_regs_intr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;regs to dump on samples&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 aux_watermark;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;aux bytes before wakeup&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u16 sample_max_stack;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;max frames in callchain&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u16&nbsp;__reserved_2;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;align to u64&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 type;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Type of event&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 size;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Size of attribute structure&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 config;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Type-specific configuration&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;union&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u64 sample_period;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Period of sampling&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u64 sample_freq;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Frequency of sampling&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;__u64 sample_type;&nbsp;&nbsp;/*&nbsp;Specifies values included in sample&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 read_format;&nbsp;&nbsp;/*&nbsp;Specifies values returned in read&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;__u64 disabled&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;off by default&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inherit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;children inherit it&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pinned&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;must always be on PMU&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exclusive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;only group on PMU&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exclude_user&nbsp;&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;don&#8217;t count user&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exclude_kernel : 1,&nbsp;&nbsp;&nbsp;/*&nbsp;don&#8217;t count kernel&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exclude_hv&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;don&#8217;t count hypervisor&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exclude_idle&nbsp;&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;don&#8217;t count when idle&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mmap&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;include mmap data&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;comm&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;include comm data&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;freq&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;use freq, not period&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inherit_stat&nbsp;&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;per task counts&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enable_on_exec : 1,&nbsp;&nbsp;&nbsp;/*&nbsp;next exec enables&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;task&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;trace fork/exit&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;watermark&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;wakeup_watermark&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;precise_ip&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 2,&nbsp;&nbsp;&nbsp;/*&nbsp;skid constraint&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mmap_data&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;non-exec mmap data&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sample_id_all&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;sample_type all events&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exclude_host&nbsp;&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;don&#8217;t count in host&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exclude_guest&nbsp;&nbsp;: 1,&nbsp;&nbsp;&nbsp;/*&nbsp;don&#8217;t count in guest&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exclude_callchain_kernel : 1,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;exclude kernel callchains&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exclude_callchain_user&nbsp;&nbsp;&nbsp;: 1,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;exclude user callchains&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mmap2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp;1,&nbsp;&nbsp;/*&nbsp;include mmap with inode data&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;comm_exec&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp;1,&nbsp;&nbsp;/*&nbsp;flag comm events that are<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;due to exec&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use_clockid&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp;1,&nbsp;&nbsp;/*&nbsp;use clockid for time fields&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;context_switch :&nbsp;&nbsp;1,&nbsp;&nbsp;/*&nbsp;context switch data&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;write_backward :&nbsp;&nbsp;1,&nbsp;&nbsp;/*&nbsp;Write ring buffer from end<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to beginning&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;namespaces&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp;1,&nbsp;&nbsp;/*&nbsp;include namespaces data&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ksymbol&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp;1,&nbsp;&nbsp;/*&nbsp;include ksymbol events&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bpf_event&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp;1,&nbsp;&nbsp;/*&nbsp;include bpf events&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aux_output&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp;1,&nbsp;&nbsp;/*&nbsp;generate AUX records<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;instead of events&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cgroup&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp;1,&nbsp;&nbsp;/*&nbsp;include cgroup events&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text_poke&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp;1,&nbsp;&nbsp;/*&nbsp;include text poke events&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__reserved_1&nbsp;&nbsp;&nbsp;: 30; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;union&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u32 wakeup_events;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;wakeup every n events&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u32 wakeup_watermark;&nbsp;/*&nbsp;bytes before wakeup&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;__u32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bp_type;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;breakpoint type&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;union&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u64 bp_addr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;breakpoint address&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u64 kprobe_func;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;for perf_kprobe&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u64 uprobe_path;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;for perf_uprobe&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u64 config1;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;extension of config&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;union&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u64 bp_len;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;breakpoint length&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u64 kprobe_addr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;with kprobe_func&nbsp;==&nbsp;NULL&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u64 probe_offset;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;for perf_[k,u]probe&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u64 config2;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;extension of config1&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;};<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 branch_sample_type;&nbsp;&nbsp;&nbsp;/*&nbsp;enum perf_branch_sample_type&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 sample_regs_user;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;user regs to dump on samples&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 sample_stack_user;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;size of stack to dump on<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;samples&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__s32 clockid;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;clock to use for time fields&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 sample_regs_intr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;regs to dump on samples&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 aux_watermark;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;aux bytes before wakeup&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u16 sample_max_stack;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;max frames in callchain&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u16&nbsp;__reserved_2;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;align to u64&nbsp;*/ </p>
 <p> }; </p>
 <p> The fields of the <i>perf_event_attr</i> structure are described in more detail below:</p>
 <dl>
@@ -152,14 +152,11 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <dt><i>size</i></dt>
 <dd> The size of the <i>perf_event_attr</i> structure for forward/backward compatibility. Set this using <i>sizeof(struct perf_event_attr)</i> to allow the kernel to see the struct size at the time of compilation.</dd>
-<dt>
-</dt><dd> The related define <code>PERF_ATTR_SIZE_VER0</code> is set to 64; this was the size of the first published struct. <code>PERF_ATTR_SIZE_VER1</code> is 72, corresponding to the addition of breakpoints in Linux 2.6.33. <code>PERF_ATTR_SIZE_VER2</code> is 80 corresponding to the addition of branch sampling in Linux 3.4. <code>PERF_ATTR_SIZE_VER3</code> is 96 corresponding to the addition of <i>sample_regs_user</i> and <i>sample_stack_user</i> in Linux 3.7. <code>PERF_ATTR_SIZE_VER4</code> is 104 corresponding to the addition of <i>sample_regs_intr</i> in Linux 3.19. <code>PERF_ATTR_SIZE_VER5</code> is 112 corresponding to the addition of <i>aux_watermark</i> in Linux 4.1.</dd>
+<dd> The related define <code>PERF_ATTR_SIZE_VER0</code> is set to 64; this was the size of the first published struct. <code>PERF_ATTR_SIZE_VER1</code> is 72, corresponding to the addition of breakpoints in Linux 2.6.33. <code>PERF_ATTR_SIZE_VER2</code> is 80 corresponding to the addition of branch sampling in Linux 3.4. <code>PERF_ATTR_SIZE_VER3</code> is 96 corresponding to the addition of <i>sample_regs_user</i> and <i>sample_stack_user</i> in Linux 3.7. <code>PERF_ATTR_SIZE_VER4</code> is 104 corresponding to the addition of <i>sample_regs_intr</i> in Linux 3.19. <code>PERF_ATTR_SIZE_VER5</code> is 112 corresponding to the addition of <i>aux_watermark</i> in Linux 4.1.</dd>
 <dt><i>config</i></dt>
 <dd> This specifies which event you want, in conjunction with the <i>type</i> field. The <i>config1</i> and <i>config2</i> fields are also taken into account in cases where 64 bits is not enough to fully specify the event. The encoding of these fields are event dependent.</dd>
-<dt>
-</dt><dd> There are various ways to set the <i>config</i> field that are dependent on the value of the previously described <i>type</i> field. What follows are various possible settings for <i>config</i> separated out by <i>type</i>.</dd>
-<dt>
-</dt><dd> If <i>type</i> is <code>PERF_TYPE_HARDWARE</code>, we are measuring one of the generalized hardware CPU events. Not all of these are available on all platforms. Set <i>config</i> to one of the following:</dd>
+<dd> There are various ways to set the <i>config</i> field that are dependent on the value of the previously described <i>type</i> field. What follows are various possible settings for <i>config</i> separated out by <i>type</i>.</dd>
+<dd> If <i>type</i> is <code>PERF_TYPE_HARDWARE</code>, we are measuring one of the generalized hardware CPU events. Not all of these are available on all platforms. Set <i>config</i> to one of the following:</dd>
 <dl>
 <dl>
 <dt><code>PERF_COUNT_HW_CPU_CYCLES</code></dt>
@@ -183,8 +180,7 @@ int perf_event_open(struct perf_event_attr *attr,
 <dt><code>PERF_COUNT_HW_REF_CPU_CYCLES</code> (since Linux 3.3)</dt>
 <dd> Total cycles; not affected by CPU frequency scaling.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If <i>type</i> is <code>PERF_TYPE_SOFTWARE</code>, we are measuring software events provided by the kernel. Set <i>config</i> to one of the following:</dd>
+<dd> If <i>type</i> is <code>PERF_TYPE_SOFTWARE</code>, we are measuring software events provided by the kernel. Set <i>config</i> to one of the following:</dd>
 <dl>
 <dl>
 <dt><code>PERF_COUNT_SW_CPU_CLOCK</code></dt>
@@ -210,17 +206,14 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> If <i>type</i> is <code>PERF_TYPE_TRACEPOINT</code>, then we are measuring kernel tracepoints. The value to use in <i>config</i> can be obtained from under debugfs <i>tracing/events/*/*/id</i> if ftrace is enabled in the kernel.</dd></dl>
+<dd> If <i>type</i> is <code>PERF_TYPE_TRACEPOINT</code>, then we are measuring kernel tracepoints. The value to use in <i>config</i> can be obtained from under debugfs <i>tracing/events/*/*/id</i> if ftrace is enabled in the kernel.</dd></dl>
 <dl>
-<dt>
-</dt><dd> If <i>type</i> is <code>PERF_TYPE_HW_CACHE</code>, then we are measuring a hardware CPU cache event. To calculate the appropriate <i>config</i> value, use the following equation:</dd>
+<dd> If <i>type</i> is <code>PERF_TYPE_HW_CACHE</code>, then we are measuring a hardware CPU cache event. To calculate the appropriate <i>config</i> value, use the following equation:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> config = (perf_hw_cache_id) |<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(perf_hw_cache_op_id&nbsp;&lt;&lt;&nbsp;8)&nbsp;|<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(perf_hw_cache_op_result_id&nbsp;&lt;&lt;&nbsp;16); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(perf_hw_cache_op_id&nbsp;&lt;&lt;&nbsp;8)&nbsp;|<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(perf_hw_cache_op_result_id&nbsp;&lt;&lt;&nbsp;16); </p>
 <p> where <i>perf_hw_cache_id</i> is one of:</p>
 </dd><dl>
 <dl>
@@ -266,8 +259,7 @@ int perf_event_open(struct perf_event_attr *attr,
 <dd> These fields describe the kprobe/uprobe for dynamic PMUs <code>kprobe</code> and <code>uprobe</code>. For <code>kprobe</code>: use <i>kprobe_func</i> and <i>probe_offset</i>, or use <i>kprobe_addr</i> and leave <i>kprobe_func</i> as NULL. For <code>uprobe</code>: use <i>uprobe_path</i> and <i>probe_offset</i>.</dd>
 <dt><i>sample_period</i>, <i>sample_freq</i></dt>
 <dd> A &quot;sampling&quot; event is one that generates an overflow notification every N events, where N is given by <i>sample_period</i>. A sampling event has <i>sample_period</i> &gt; 0. When an overflow occurs, requested data is recorded in the mmap buffer. The <i>sample_type</i> field controls what data is recorded on each overflow.</dd>
-<dt>
-</dt><dd> <i>sample_freq</i> can be used if you wish to use frequency rather than period. In this case, you set the <i>freq</i> flag. The kernel will adjust the sampling period to try and achieve the desired rate. The rate of adjustment is a timer tick.</dd>
+<dd> <i>sample_freq</i> can be used if you wish to use frequency rather than period. In this case, you set the <i>freq</i> flag. The kernel will adjust the sampling period to try and achieve the desired rate. The rate of adjustment is a timer tick.</dd>
 <dt><i>sample_type</i></dt>
 <dd> The various bits in this field specify which values to include in the sample. They will be recorded in a ring-buffer, which is available to user space using <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2). The order in which the values are saved in the sample are documented in the MMAP Layout subsection below; it is not the <i>enum perf_event_sample_format</i> order.</dd>
 <dl>
@@ -296,8 +288,7 @@ int perf_event_open(struct perf_event_attr *attr,
 <dd> Records additional data, if applicable. Usually returned by tracepoint events.</dd>
 <dt><code>PERF_SAMPLE_BRANCH_STACK</code> (since Linux 3.4)</dt>
 <dd> This provides a record of recent branches, as provided by CPU branch sampling hardware (such as Intel Last Branch Record). Not all hardware supports this feature.</dd>
-<dt>
-</dt><dd> See the <i>branch_sample_type</i> field for how to filter which branches are reported.</dd>
+<dd> See the <i>branch_sample_type</i> field for how to filter which branches are reported.</dd>
 <dt><code>PERF_SAMPLE_REGS_USER</code> (since Linux 3.7)</dt>
 <dd> Records the current user-level CPU register state (the values in the process before the kernel was called).</dd>
 <dt><code>PERF_SAMPLE_STACK_USER</code> (since Linux 3.7)</dt>
@@ -308,14 +299,11 @@ int perf_event_open(struct perf_event_attr *attr,
 <dd> Records the data source: where in the memory hierarchy the data associated with the sampled instruction came from. This is available only if the underlying hardware supports this feature.</dd>
 <dt><code>PERF_SAMPLE_IDENTIFIER</code> (since Linux 3.12)</dt>
 <dd> Places the <code>SAMPLE_ID</code> value in a fixed position in the record, either at the beginning (for sample events) or at the end (if a non-sample event).</dd>
-<dt>
-</dt><dd> This was necessary because a sample stream may have records from various different event sources with different <i>sample_type</i> settings. Parsing the event stream properly was not possible because the format of the record was needed to find <code>SAMPLE_ID</code>, but the format could not be found without knowing what event the sample belonged to (causing a circular dependency).</dd>
-<dt>
-</dt><dd> The <code>PERF_SAMPLE_IDENTIFIER</code> setting makes the event stream always parsable by putting <code>SAMPLE_ID</code> in a fixed location, even though it means having duplicate <code>SAMPLE_ID</code> values in records.</dd>
+<dd> This was necessary because a sample stream may have records from various different event sources with different <i>sample_type</i> settings. Parsing the event stream properly was not possible because the format of the record was needed to find <code>SAMPLE_ID</code>, but the format could not be found without knowing what event the sample belonged to (causing a circular dependency).</dd>
+<dd> The <code>PERF_SAMPLE_IDENTIFIER</code> setting makes the event stream always parsable by putting <code>SAMPLE_ID</code> in a fixed location, even though it means having duplicate <code>SAMPLE_ID</code> values in records.</dd>
 <dt><code>PERF_SAMPLE_TRANSACTION</code> (since Linux 3.13)</dt>
 <dd> Records reasons for transactional memory abort events (for example, from Intel TSX transactional memory support).</dd>
-<dt>
-</dt><dd> The <i>precise_ip</i> setting must be greater than 0 and a transactional memory abort event must be measured or no values will be recorded. Also note that some perf_event measurements, such as sampled cycle counting, may cause extraneous aborts (by causing an interrupt during a transaction).</dd>
+<dd> The <i>precise_ip</i> setting must be greater than 0 and a transactional memory abort event must be measured or no values will be recorded. Also note that some perf_event measurements, such as sampled cycle counting, may cause extraneous aborts (by causing an interrupt during a transaction).</dd>
 <dt><code>PERF_SAMPLE_REGS_INTR</code> (since Linux 3.19)</dt>
 <dd> Records a subset of the current CPU register state as specified by <i>sample_regs_intr</i>. Unlike <code>PERF_SAMPLE_REGS_USER</code> the register values will return kernel register state if the overflow happened while kernel code is running. If the CPU supports hardware sampling of register state (i.e., PEBS on Intel x86) and <i>precise_ip</i> is set higher than zero then the register values returned are those captured by hardware at the time of the sampled instruction&#8217;s retirement.</dd>
 <dt><code>PERF_SAMPLE_PHYS_ADDR</code> (since Linux 4.13)</dt>
@@ -338,18 +326,15 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <dt><i>disabled</i></dt>
 <dd> The <i>disabled</i> bit specifies whether the counter starts out disabled or enabled. If disabled, the event can later be enabled by <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2), <code><a href="/docs/linux/man/2-prctl/">prctl</a></code>(2), or <i>enable_on_exec</i>.</dd>
-<dt>
-</dt><dd> When creating an event group, typically the group leader is initialized with <i>disabled</i> set to 1 and any child events are initialized with <i>disabled</i> set to 0. Despite <i>disabled</i> being 0, the child events will not start until the group leader is enabled.</dd>
+<dd> When creating an event group, typically the group leader is initialized with <i>disabled</i> set to 1 and any child events are initialized with <i>disabled</i> set to 0. Despite <i>disabled</i> being 0, the child events will not start until the group leader is enabled.</dd>
 <dt><i>inherit</i></dt>
 <dd> The <i>inherit</i> bit specifies that this counter should count events of child tasks as well as the task specified. This applies only to new children, not to any existing children at the time the counter is created (nor to any new children of existing children).</dd>
-<dt>
-</dt><dd> Inherit does not work for some combinations of <i>read_format</i> values, such as <code>PERF_FORMAT_GROUP</code>.</dd>
+<dd> Inherit does not work for some combinations of <i>read_format</i> values, such as <code>PERF_FORMAT_GROUP</code>.</dd>
 <dt><i>pinned</i></dt>
 <dd> The <i>pinned</i> bit specifies that the counter should always be on the CPU if at all possible. It applies only to hardware counters and only to group leaders. If a pinned counter cannot be put onto the CPU (e.g., because there are not enough hardware counters or because of a conflict with some other event), then the counter goes into an &#8216;error&#8217; state, where reads return end-of-file (i.e., <code><a href="/docs/linux/man/2-read/">read</a></code>(2) returns 0) until the counter is subsequently enabled or disabled.</dd>
 <dt><i>exclusive</i></dt>
 <dd> The <i>exclusive</i> bit specifies that when this counter&#8217;s group is on the CPU, it should be the only group using the CPU&#8217;s counters. In the future this may allow monitoring programs to support PMU features that need to run alone so that they do not disrupt other hardware counters.</dd>
-<dt>
-</dt><dd> Note that many unexpected situations may prevent events with the <i>exclusive</i> bit set from ever running. This includes any users running a system-wide measurement as well as any kernel use of the performance counters (including the commonly enabled NMI Watchdog Timer interface).</dd>
+<dd> Note that many unexpected situations may prevent events with the <i>exclusive</i> bit set from ever running. This includes any users running a system-wide measurement as well as any kernel use of the performance counters (including the commonly enabled NMI Watchdog Timer interface).</dd>
 <dt><i>exclude_user</i></dt>
 <dd> If this bit is set, the count excludes events that happen in user space.</dd>
 <dt><i>exclude_kernel</i></dt>
@@ -374,8 +359,7 @@ int perf_event_open(struct perf_event_attr *attr,
 <dd> If set, have an overflow notification happen when we cross the <i>wakeup_watermark</i> boundary. Otherwise, overflow notifications happen after <i>wakeup_events</i> samples.</dd>
 <dt><i>precise_ip</i> (since Linux 2.6.35)</dt>
 <dd> This controls the amount of skid. Skid is how many instructions execute between an event of interest happening and the kernel being able to stop and record the event. Smaller skid is better and allows more accurate reporting of which events correspond to which instructions, but hardware is often limited with how small this can be.</dd>
-<dt>
-</dt><dd> The possible values of this field are the following:</dd>
+<dd> The possible values of this field are the following:</dd>
 <dl>
 <dl>
 <dt>0</dt>
@@ -391,18 +375,15 @@ int perf_event_open(struct perf_event_attr *attr,
 <dd> This is the counterpart of the <i>mmap</i> field. This enables generation of <code>PERF_RECORD_MMAP</code> samples for <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2) calls that do not have <code>PROT_EXEC</code> set (for example data and SysV shared memory).</dd>
 <dt><i>sample_id_all</i> (since Linux 2.6.38)</dt>
 <dd> If set, then TID, TIME, ID, STREAM_ID, and CPU can additionally be included in non-<code>PERF_RECORD_SAMPLE</code>s if the corresponding <i>sample_type</i> is selected.</dd>
-<dt>
-</dt><dd> If <code>PERF_SAMPLE_IDENTIFIER</code> is specified, then an additional ID value is included as the last value to ease parsing the record stream. This may lead to the <i>id</i> value appearing twice.</dd>
-<dt>
-</dt><dd> The layout is described by this pseudo-structure:</dd>
-<dt>
-</dt><dd> struct sample_id {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{&nbsp;u32 pid, tid;&nbsp;}&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_TID set&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{&nbsp;u64 time;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_TIME set&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{&nbsp;u64 id;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_ID set&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{&nbsp;u64 stream_id;}&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_STREAM_ID set&nbsp;<wbr>&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{&nbsp;u32 cpu, res;&nbsp;}&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_CPU set&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{&nbsp;u64 id;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_IDENTIFIER set&nbsp;*/ };</dd>
+<dd> If <code>PERF_SAMPLE_IDENTIFIER</code> is specified, then an additional ID value is included as the last value to ease parsing the record stream. This may lead to the <i>id</i> value appearing twice.</dd>
+<dd> The layout is described by this pseudo-structure:</dd>
+<dd> struct sample_id {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;u32 pid, tid;&nbsp;}&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_TID set&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;u64 time;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_TIME set&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;u64 id;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_ID set&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;u64 stream_id;}&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_STREAM_ID set&nbsp;&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;u32 cpu, res;&nbsp;}&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_CPU set&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;u64 id;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_IDENTIFIER set&nbsp;*/ };</dd>
 <dt><i>exclude_host</i> (since Linux 3.2)</dt>
 <dd> When conducting measurements that include processes running VM instances (i.e., have executed a <code>KVM_RUN</code> <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2)), only measure events happening inside a guest instance. This is only meaningful outside the guests; this setting does not change counts gathered inside of a guest. Currently, this functionality is x86 only.</dd>
 <dt><i>exclude_guest</i> (since Linux 3.2)</dt>
@@ -435,10 +416,8 @@ int perf_event_open(struct perf_event_attr *attr,
 <dd> This enables the generation of <code>PERF_RECORD_TEXT_POKE</code> records when there&#8217;s a changes to the kernel text (i.e., self-modifying code).</dd>
 <dt><i>wakeup_events</i>, <i>wakeup_watermark</i></dt>
 <dd> This union sets how many samples (<i>wakeup_events</i>) or bytes (<i>wakeup_watermark</i>) happen before an overflow notification happens. Which one is used is selected by the <i>watermark</i> bit flag.</dd>
-<dt>
-</dt><dd> <i>wakeup_events</i> counts only <code>PERF_RECORD_SAMPLE</code> record types. To receive overflow notification for all <code>PERF_RECORD</code> types choose watermark and set <i>wakeup_watermark</i> to 1.</dd>
-<dt>
-</dt><dd> Prior to Linux 3.0, setting <i>wakeup_events</i> to 0 resulted in no overflow notifications; more recent kernels treat 0 the same as 1.</dd>
+<dd> <i>wakeup_events</i> counts only <code>PERF_RECORD_SAMPLE</code> record types. To receive overflow notification for all <code>PERF_RECORD</code> types choose watermark and set <i>wakeup_watermark</i> to 1.</dd>
+<dd> Prior to Linux 3.0, setting <i>wakeup_events</i> to 0 resulted in no overflow notifications; more recent kernels treat 0 the same as 1.</dd>
 <dt><i>bp_type</i> (since Linux 2.6.33)</dt>
 <dd> This chooses the breakpoint type. It is one of:</dd>
 <dl>
@@ -464,8 +443,7 @@ int perf_event_open(struct perf_event_attr *attr,
 <dd> <i>config2</i> is a further extension of the <i>config1</i> field.</dd>
 <dt><i>branch_sample_type</i> (since Linux 3.4)</dt>
 <dd> If <code>PERF_SAMPLE_BRANCH_STACK</code> is enabled, then this specifies what branches to include in the branch record.</dd>
-<dt>
-</dt><dd> The first part of the value is the privilege level, which is a combination of one of the values listed below. If the user does not set privilege level explicitly, the kernel will use the event&#8217;s privilege level. Event and branch privilege levels do not have to match.</dd>
+<dd> The first part of the value is the privilege level, which is a combination of one of the values listed below. If the user does not set privilege level explicitly, the kernel will use the event&#8217;s privilege level. Event and branch privilege levels do not have to match.</dd>
 <dl>
 <dl>
 <dt><code>PERF_SAMPLE_BRANCH_USER</code></dt>
@@ -516,23 +494,21 @@ int perf_event_open(struct perf_event_attr *attr,
 <dl>
 <dt>*</dt>
 <dd> If <code>PERF_FORMAT_GROUP</code> was specified to allow reading all events in a group at once:</dd>
-<dt>
-</dt><dd> struct read_format {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 nr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;The number of events&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 time_enabled;&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_FORMAT_TOTAL_TIME_ENABLED&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 time_running;&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_FORMAT_TOTAL_TIME_RUNNING&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 value;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;The value of the event&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 id;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_FORMAT_ID&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;values[nr]; };</dd>
+<dd> struct read_format {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64 nr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;The number of events&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64 time_enabled;&nbsp;&nbsp;/*&nbsp;if PERF_FORMAT_TOTAL_TIME_ENABLED&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64 time_running;&nbsp;&nbsp;/*&nbsp;if PERF_FORMAT_TOTAL_TIME_RUNNING&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u64 value;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;The value of the event&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u64 id;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_FORMAT_ID&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;values[nr]; };</dd>
 <dt>*</dt>
 <dd> If <code>PERF_FORMAT_GROUP</code> was <i>not</i> specified:</dd>
-<dt>
-</dt><dd> struct read_format {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 value;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;The value of the event&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 time_enabled;&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_FORMAT_TOTAL_TIME_ENABLED&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 time_running;&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_FORMAT_TOTAL_TIME_RUNNING&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 id;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_FORMAT_ID&nbsp;*/ };</dd></dl>
+<dd> struct read_format {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64 value;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;The value of the event&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64 time_enabled;&nbsp;&nbsp;/*&nbsp;if PERF_FORMAT_TOTAL_TIME_ENABLED&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64 time_running;&nbsp;&nbsp;/*&nbsp;if PERF_FORMAT_TOTAL_TIME_RUNNING&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64 id;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_FORMAT_ID&nbsp;*/ };</dd></dl>
 <p> The values read are as follows:</p>
 <dl>
 <dt><i>nr</i></dt>
@@ -549,36 +525,36 @@ int perf_event_open(struct perf_event_attr *attr,
 <p> Before kernel 2.6.39, there is a bug that means you must allocate an mmap ring buffer when sampling even if you do not plan to access it. </p>
 <p> The structure of the first metadata mmap page is as follows: </p>
 <p> struct perf_event_mmap_page {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 version;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;version number of this structure&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 compat_version;&nbsp;/*&nbsp;lowest version this is compat with&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 lock;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;seqlock for synchronization&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 index;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;hardware counter identifier&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__s64 offset;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;add to hardware counter value&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 time_enabled;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;time event active&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 time_running;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;time event on CPU&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;union&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;capabilities;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 cap_usr_time&nbsp;/&nbsp;cap_usr_rdpmc&nbsp;/&nbsp;cap_bit0 : 1,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cap_bit0_is_deprecated : 1,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cap_user_rdpmc&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cap_user_time&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cap_user_time_zero&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: 1,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;};<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;};<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u16 pmc_width;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u16 time_shift;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 time_mult;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 time_offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64&nbsp;__reserved[120];&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Pad to 1 k&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 data_head;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;head in the data section&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 data_tail;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;user-space written tail&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 data_offset;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;where the buffer starts&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 data_size;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;data buffer size&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 aux_head;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 aux_tail;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 aux_offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 aux_size; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 version;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;version number of this structure&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 compat_version;&nbsp;/*&nbsp;lowest version this is compat with&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 lock;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;seqlock for synchronization&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 index;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;hardware counter identifier&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__s64 offset;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;add to hardware counter value&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 time_enabled;&nbsp;&nbsp;&nbsp;/*&nbsp;time event active&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 time_running;&nbsp;&nbsp;&nbsp;/*&nbsp;time event on CPU&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;union&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u64&nbsp;&nbsp;&nbsp;capabilities;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u64 cap_usr_time&nbsp;/&nbsp;cap_usr_rdpmc&nbsp;/&nbsp;cap_bit0 : 1,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cap_bit0_is_deprecated : 1,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cap_user_rdpmc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 1,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cap_user_time&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 1,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cap_user_time_zero&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 1,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;};<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;};<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u16 pmc_width;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u16 time_shift;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 time_mult;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 time_offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64&nbsp;__reserved[120];&nbsp;&nbsp;&nbsp;/*&nbsp;Pad to 1 k&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 data_head;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;head in the data section&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 data_tail;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;user-space written tail&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 data_offset;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;where the buffer starts&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 data_size;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;data buffer size&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 aux_head;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 aux_tail;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 aux_offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 aux_size; </p>
 <p> } </p>
 <p> The following list describes the fields in the <i>perf_event_mmap_page</i> structure in more detail:</p>
 <dl>
@@ -598,70 +574,55 @@ int perf_event_open(struct perf_event_attr *attr,
 <dd> Time the event was running.</dd>
 <dt><i>cap_usr_time</i> / <i>cap_usr_rdpmc</i> / <i>cap_bit0</i> (since Linux 3.4)</dt>
 <dd> There was a bug in the definition of <i>cap_usr_time</i> and <i>cap_usr_rdpmc</i> from Linux 3.4 until Linux 3.11. Both bits were defined to point to the same location, so it was impossible to know if <i>cap_usr_time</i> or <i>cap_usr_rdpmc</i> were actually set.</dd>
-<dt>
-</dt><dd> Starting with Linux 3.12, these are renamed to <i>cap_bit0</i> and you should use the <i>cap_user_time</i> and <i>cap_user_rdpmc</i> fields instead.</dd>
+<dd> Starting with Linux 3.12, these are renamed to <i>cap_bit0</i> and you should use the <i>cap_user_time</i> and <i>cap_user_rdpmc</i> fields instead.</dd>
 <dt><i>cap_bit0_is_deprecated</i> (since Linux 3.12)</dt>
 <dd> If set, this bit indicates that the kernel supports the properly separated <i>cap_user_time</i> and <i>cap_user_rdpmc</i> bits.</dd>
-<dt>
-</dt><dd> If not-set, it indicates an older kernel where <i>cap_usr_time</i> and <i>cap_usr_rdpmc</i> map to the same bit and thus both features should be used with caution.</dd>
+<dd> If not-set, it indicates an older kernel where <i>cap_usr_time</i> and <i>cap_usr_rdpmc</i> map to the same bit and thus both features should be used with caution.</dd>
 <dt><i>cap_user_rdpmc</i> (since Linux 3.12)</dt>
 <dd> If the hardware supports user-space read of performance counters without syscall (this is the &quot;rdpmc&quot; instruction on x86), then the following code can be used to do a read:</dd>
-<dt>
-</dt><dd> u32 seq, time_mult, time_shift, idx, width; u64 count, enabled, running; u64 cyc, time_offset; </dd>
+<dd> u32 seq, time_mult, time_shift, idx, width; u64 count, enabled, running; u64 cyc, time_offset; </dd>
 <p> do {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;seq&nbsp;=&nbsp;pc-&gt;lock;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;barrier();<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;enabled&nbsp;=&nbsp;pc-&gt;time_enabled;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;running&nbsp;=&nbsp;pc-&gt;time_running; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(pc-&gt;cap_usr_time&nbsp;&amp;&amp;&nbsp;enabled&nbsp;!=&nbsp;running)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cyc&nbsp;=&nbsp;rdtsc();<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time_offset&nbsp;=&nbsp;pc-&gt;time_offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time_mult&nbsp;<wbr>&nbsp;<wbr>&nbsp;=&nbsp;pc-&gt;time_mult;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time_shift&nbsp;<wbr>&nbsp;=&nbsp;pc-&gt;time_shift;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;idx&nbsp;=&nbsp;pc-&gt;index;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;count&nbsp;=&nbsp;pc-&gt;offset; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(pc-&gt;cap_usr_rdpmc&nbsp;&amp;&amp;&nbsp;idx)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;width&nbsp;=&nbsp;pc-&gt;pmc_width;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;count&nbsp;+=&nbsp;rdpmc(idx &#8211; 1);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;barrier(); } while (pc-&gt;lock != seq);</p>
+&nbsp;&nbsp;&nbsp;&nbsp;seq&nbsp;=&nbsp;pc-&gt;lock;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;barrier();<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;enabled&nbsp;=&nbsp;pc-&gt;time_enabled;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;running&nbsp;=&nbsp;pc-&gt;time_running; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(pc-&gt;cap_usr_time&nbsp;&amp;&amp;&nbsp;enabled&nbsp;!=&nbsp;running)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cyc&nbsp;=&nbsp;rdtsc();<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;time_offset&nbsp;=&nbsp;pc-&gt;time_offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;time_mult&nbsp;&nbsp;&nbsp;=&nbsp;pc-&gt;time_mult;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;time_shift&nbsp;&nbsp;=&nbsp;pc-&gt;time_shift;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;idx&nbsp;=&nbsp;pc-&gt;index;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;count&nbsp;=&nbsp;pc-&gt;offset; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(pc-&gt;cap_usr_rdpmc&nbsp;&amp;&amp;&nbsp;idx)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;width&nbsp;=&nbsp;pc-&gt;pmc_width;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;count&nbsp;+=&nbsp;rdpmc(idx &#8211; 1);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;barrier(); } while (pc-&gt;lock != seq);</p>
 <dt><i>cap_user_time</i> (since Linux 3.12)</dt>
 <dd> This bit indicates the hardware has a constant, nonstop timestamp counter (TSC on x86).</dd>
 <dt><i>cap_user_time_zero</i> (since Linux 3.12)</dt>
 <dd> Indicates the presence of <i>time_zero</i> which allows mapping timestamp values to the hardware clock.</dd>
 <dt><i>pmc_width</i></dt>
 <dd> If <i>cap_usr_rdpmc</i>, this field provides the bit-width of the value read using the rdpmc or equivalent instruction. This can be used to sign extend the result like:</dd>
-<dt>
-</dt><dd> pmc &lt;&lt;= 64 &#8211; pmc_width; pmc &gt;&gt;= 64 &#8211; pmc_width; // signed shift right count += pmc;</dd>
+<dd> pmc &lt;&lt;= 64 &#8211; pmc_width; pmc &gt;&gt;= 64 &#8211; pmc_width; // signed shift right count += pmc;</dd>
 <dt><i>time_shift</i>, <i>time_mult</i>, <i>time_offset</i></dt>
-<dd>
-</dd><dt>
-</dt><dd> If <i>cap_usr_time</i>, these fields can be used to compute the time delta since <i>time_enabled</i> (in nanoseconds) using rdtsc or similar.</dd>
-<dt>
-</dt><dd> u64 quot, rem; u64 delta; </dd>
+<dd> If <i>cap_usr_time</i>, these fields can be used to compute the time delta since <i>time_enabled</i> (in nanoseconds) using rdtsc or similar.</dd>
+<dd> u64 quot, rem; u64 delta; </dd>
 <p> quot = cyc &gt;&gt; time_shift; rem = cyc &amp; (((u64)1 &lt;&lt; time_shift) &#8211; 1); delta = time_offset + quot * time_mult +<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;((rem&nbsp;*&nbsp;time_mult)&nbsp;&gt;&gt;&nbsp;time_shift);</p>
-<dt>
-</dt><dd> Where <i>time_offset</i>, <i>time_mult</i>, <i>time_shift</i>, and <i>cyc</i> are read in the seqcount loop described above. This delta can then be added to enabled and possible running (if idx), improving the scaling:</dd>
-<dt>
-</dt><dd> enabled += delta; if (idx)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;running&nbsp;+=&nbsp;delta; quot = count / running; rem = count % running; count = quot * enabled + (rem * enabled) / running;</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;((rem&nbsp;*&nbsp;time_mult)&nbsp;&gt;&gt;&nbsp;time_shift);</p>
+<dd> Where <i>time_offset</i>, <i>time_mult</i>, <i>time_shift</i>, and <i>cyc</i> are read in the seqcount loop described above. This delta can then be added to enabled and possible running (if idx), improving the scaling:</dd>
+<dd> enabled += delta; if (idx)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;running&nbsp;+=&nbsp;delta; quot = count / running; rem = count % running; count = quot * enabled + (rem * enabled) / running;</dd>
 <dt><i>time_zero</i> (since Linux 3.12)</dt>
-<dd>
-</dd><dt>
-</dt><dd> If <i>cap_usr_time_zero</i> is set, then the hardware clock (the TSC timestamp counter on x86) can be calculated from the <i>time_zero</i>, <i>time_mult</i>, and <i>time_shift</i> values:</dd>
-<dt>
-</dt><dd> time = timestamp &#8211; time_zero; quot = time / time_mult; rem = time % time_mult; cyc = (quot &lt;&lt; time_shift) + (rem &lt;&lt; time_shift) / time_mult;</dd>
-<dt>
-</dt><dd> And vice versa:</dd>
-<dt>
-</dt><dd> quot = cyc &gt;&gt; time_shift; rem = cyc &amp; (((u64)1 &lt;&lt; time_shift) &#8211; 1); timestamp = time_zero + quot * time_mult +<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;((rem&nbsp;*&nbsp;time_mult)&nbsp;&gt;&gt;&nbsp;time_shift);</dd>
+<dd> If <i>cap_usr_time_zero</i> is set, then the hardware clock (the TSC timestamp counter on x86) can be calculated from the <i>time_zero</i>, <i>time_mult</i>, and <i>time_shift</i> values:</dd>
+<dd> time = timestamp &#8211; time_zero; quot = time / time_mult; rem = time % time_mult; cyc = (quot &lt;&lt; time_shift) + (rem &lt;&lt; time_shift) / time_mult;</dd>
+<dd> And vice versa:</dd>
+<dd> quot = cyc &gt;&gt; time_shift; rem = cyc &amp; (((u64)1 &lt;&lt; time_shift) &#8211; 1); timestamp = time_zero + quot * time_mult +<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;((rem&nbsp;*&nbsp;time_mult)&nbsp;&gt;&gt;&nbsp;time_shift);</dd>
 <dt><i>data_head</i></dt>
 <dd> This points to the head of the data section. The value continuously increases, it does not wrap. The value needs to be manually wrapped by the size of the mmap buffer before accessing the samples.</dd>
-<dt>
-</dt><dd> On SMP-capable platforms, after reading the <i>data_head</i> value, user space should issue an rmb().</dd>
+<dd> On SMP-capable platforms, after reading the <i>data_head</i> value, user space should issue an rmb().</dd>
 <dt><i>data_tail</i></dt>
 <dd> When the mapping is <code>PROT_WRITE</code>, the <i>data_tail</i> value should be written by user space to reflect the last read data. In this case, the kernel will not overwrite unread data.</dd>
 <dt><i>data_offset</i> (since Linux 4.1)</dt>
@@ -670,27 +631,23 @@ int perf_event_open(struct perf_event_attr *attr,
 <dd> Contains the size of the perf sample region within the mmap buffer.</dd>
 <dt><i>aux_head</i>, <i>aux_tail</i>, <i>aux_offset</i>, <i>aux_size</i> (since Linux 4.1)</dt>
 <dd> The AUX region allows <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2)-ing a separate sample buffer for high-bandwidth data streams (separate from the main perf sample buffer). An example of a high-bandwidth stream is instruction tracing support, as is found in newer Intel processors.</dd>
-<dt>
-</dt><dd> To set up an AUX area, first <i>aux_offset</i> needs to be set with an offset greater than <i>data_offset</i>+<i>data_size</i> and <i>aux_size</i> needs to be set to the desired buffer size. The desired offset and size must be page aligned, and the size must be a power of two. These values are then passed to mmap in order to map the AUX buffer. Pages in the AUX buffer are included as part of the <code>RLIMIT_MEMLOCK</code> resource limit (see <code><a href="/docs/linux/man/2-setrlimit/">setrlimit</a></code>(2)), and also as part of the <i>perf_event_mlock_kb</i> allowance.</dd>
-<dt>
-</dt><dd> By default, the AUX buffer will be truncated if it will not fit in the available space in the ring buffer. If the AUX buffer is mapped as a read only buffer, then it will operate in ring buffer mode where old data will be overwritten by new. In overwrite mode, it might not be possible to infer where the new data began, and it is the consumer&#8217;s job to disable measurement while reading to avoid possible data races.</dd>
-<dt>
-</dt><dd> The <i>aux_head</i> and <i>aux_tail</i> ring buffer pointers have the same behavior and ordering rules as the previous described <i>data_head</i> and <i>data_tail</i>.</dd></dl>
+<dd> To set up an AUX area, first <i>aux_offset</i> needs to be set with an offset greater than <i>data_offset</i>+<i>data_size</i> and <i>aux_size</i> needs to be set to the desired buffer size. The desired offset and size must be page aligned, and the size must be a power of two. These values are then passed to mmap in order to map the AUX buffer. Pages in the AUX buffer are included as part of the <code>RLIMIT_MEMLOCK</code> resource limit (see <code><a href="/docs/linux/man/2-setrlimit/">setrlimit</a></code>(2)), and also as part of the <i>perf_event_mlock_kb</i> allowance.</dd>
+<dd> By default, the AUX buffer will be truncated if it will not fit in the available space in the ring buffer. If the AUX buffer is mapped as a read only buffer, then it will operate in ring buffer mode where old data will be overwritten by new. In overwrite mode, it might not be possible to infer where the new data began, and it is the consumer&#8217;s job to disable measurement while reading to avoid possible data races.</dd>
+<dd> The <i>aux_head</i> and <i>aux_tail</i> ring buffer pointers have the same behavior and ordering rules as the previous described <i>data_head</i> and <i>data_tail</i>.</dd></dl>
 <p> The following 2^n ring-buffer pages have the layout described below. </p>
 <p> If <i>perf_event_attr.sample_id_all</i> is set, then all event types will have the sample_type selected fields related to where/when (identity) an event took place (TID, TIME, ID, CPU, STREAM_ID) described in <code>PERF_RECORD_SAMPLE</code> below, it will be stashed just after the <i>perf_event_header</i> and the fields already present for the existing fields, that is, at the end of the payload. This allows a newer perf.data file to be supported by older perf tools, with the new optional fields being ignored. </p>
 <p> The mmap values start with a header: </p>
 <p> struct perf_event_header {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;type;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u16&nbsp;<wbr>&nbsp;<wbr>&nbsp;misc;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u16&nbsp;<wbr>&nbsp;<wbr>&nbsp;size; }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32&nbsp;&nbsp;&nbsp;type;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u16&nbsp;&nbsp;&nbsp;misc;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u16&nbsp;&nbsp;&nbsp;size; }; </p>
 <p> Below, we describe the <i>perf_event_header</i> fields in more detail. For ease of reading, the fields with shorter descriptions are presented first.</p>
 <dl>
 <dt><i>size</i></dt>
 <dd> This indicates the size of the record.</dd>
 <dt><i>misc</i></dt>
 <dd> The <i>misc</i> field contains additional information about the sample.</dd>
-<dt>
-</dt><dd> The CPU mode can be determined from this value by masking with <code>PERF_RECORD_MISC_CPUMODE_MASK</code> and looking for one of the following (note these are not bit masks, only one can be set at a time):</dd>
+<dd> The CPU mode can be determined from this value by masking with <code>PERF_RECORD_MISC_CPUMODE_MASK</code> and looking for one of the following (note these are not bit masks, only one can be set at a time):</dd>
 <dl>
 <dl>
 <dt><code>PERF_RECORD_MISC_CPUMODE_UNKNOWN</code></dt>
@@ -708,8 +665,7 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> Since the following three statuses are generated by different record types, they alias to the same bit:</dd>
+<dd> Since the following three statuses are generated by different record types, they alias to the same bit:</dd>
 <dl>
 <dt><code>PERF_RECORD_MISC_MMAP_DATA</code> (since Linux 3.10)</dt>
 <dd> This is set when the mapping is not executable; otherwise the mapping is executable.</dd>
@@ -719,8 +675,7 @@ int perf_event_open(struct perf_event_attr *attr,
 <dd> When a <code>PERF_RECORD_SWITCH</code> or <code>PERF_RECORD_SWITCH_CPU_WIDE</code> record is generated, this bit indicates that the context switch is away from the current process (instead of into the current process).</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> In addition, the following bits can be set:</dd>
+<dd> In addition, the following bits can be set:</dd>
 <dl>
 <dt><code>PERF_RECORD_MISC_EXACT_IP</code></dt>
 <dd> This indicates that the content of <code>PERF_SAMPLE_IP</code> points to the actual instruction that triggered the event. See also <i>perf_event_attr.precise_ip</i>.</dd>
@@ -736,14 +691,13 @@ int perf_event_open(struct perf_event_attr *attr,
 <dl>
 <dt><code>PERF_RECORD_MMAP</code></dt>
 <dd> The MMAP events record the <code>PROT_EXEC</code> mappings so that we can correlate user-space IPs to code. They have the following structure:</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid, tid;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;addr;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;len;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pgoff;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;filename[]; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;pid, tid;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;addr;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;len;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;pgoff;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;filename[]; };</dd>
 <dl>
 <dl>
 <dt><i>pid</i></dt>
@@ -755,12 +709,11 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <dt><code>PERF_RECORD_LOST</code></dt>
 <dd> This record indicates when events are lost.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;id;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;lost;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sample_id sample_id; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;id;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;lost;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sample_id sample_id; };</dd>
 <dl>
 <dl>
 <dt><i>id</i></dt>
@@ -770,13 +723,12 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <dt><code>PERF_RECORD_COMM</code></dt>
 <dd> This record indicates a change in the process name.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tid;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;comm[];<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sample_id sample_id; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;pid;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;tid;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;comm[];<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sample_id sample_id; };</dd>
 <dl>
 <dl>
 <dt><i>pid</i></dt>
@@ -788,77 +740,72 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <dt><code>PERF_RECORD_EXIT</code></dt>
 <dd> This record indicates a process exit event.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid, ppid;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tid, ptid;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sample_id sample_id; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;pid, ppid;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;tid, ptid;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;time;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sample_id sample_id; };</dd>
 <dt><code>PERF_RECORD_THROTTLE</code>, <code>PERF_RECORD_UNTHROTTLE</code></dt>
 <dd> This record indicates a throttle/unthrottle event.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;id;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;stream_id;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sample_id sample_id; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;time;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;id;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;stream_id;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sample_id sample_id; };</dd>
 <dt><code>PERF_RECORD_FORK</code></dt>
 <dd> This record indicates a fork event.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid, ppid;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tid, ptid;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sample_id sample_id; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;pid, ppid;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;tid, ptid;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;time;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sample_id sample_id; };</dd>
 <dt><code>PERF_RECORD_READ</code></dt>
 <dd> This record indicates a read event.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid, tid;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct read_format values;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sample_id sample_id; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;pid, tid;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct read_format values;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sample_id sample_id; };</dd>
 <dt><code>PERF_RECORD_SAMPLE</code></dt>
 <dd> This record indicates a sample.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sample_id;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_IDENTIFIER&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ip;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_IP&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid, tid;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_TID&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_TIME&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;addr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_ADDR&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;id;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_ID&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;stream_id;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_STREAM_ID&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cpu, res;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_CPU&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;period;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_PERIOD&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct read_format v;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_READ&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_CALLCHAIN&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ips[nr];&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_CALLCHAIN&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_RAW&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;data[size];&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_RAW&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bnr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_BRANCH_STACK&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_branch_entry lbr[bnr];<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_BRANCH_STACK&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;abi;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_REGS_USER&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;regs[weight(mask)];<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_REGS_USER&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_STACK_USER&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;data[size];&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_STACK_USER&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;dyn_size;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_STACK_USER&nbsp;&amp;&amp;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size&nbsp;!=&nbsp;0&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;weight;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_WEIGHT&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;data_src;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_DATA_SRC&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;transaction;&nbsp;/*&nbsp;if PERF_SAMPLE_TRANSACTION&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;abi;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_REGS_INTR&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;regs[weight(mask)];<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_REGS_INTR&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;phys_addr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_PHYS_ADDR&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cgroup;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;if PERF_SAMPLE_CGROUP&nbsp;*/ };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;sample_id;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_IDENTIFIER&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;ip;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_IP&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;pid, tid;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_TID&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;time;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_TIME&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;addr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_ADDR&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;id;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_ID&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;stream_id;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_STREAM_ID&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;cpu, res;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_CPU&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;period;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_PERIOD&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct read_format v;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_READ&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;nr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_CALLCHAIN&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;ips[nr];&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_CALLCHAIN&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;size;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_RAW&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;data[size];&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_RAW&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;bnr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_BRANCH_STACK&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_branch_entry lbr[bnr];<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_BRANCH_STACK&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;abi;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_REGS_USER&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;regs[weight(mask)];<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_REGS_USER&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;size;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_STACK_USER&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;data[size];&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_STACK_USER&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;dyn_size;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_STACK_USER&nbsp;&amp;&amp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;size&nbsp;!=&nbsp;0&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;weight;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_WEIGHT&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;data_src;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_DATA_SRC&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;transaction;&nbsp;/*&nbsp;if PERF_SAMPLE_TRANSACTION&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;abi;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_REGS_INTR&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;regs[weight(mask)];<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_REGS_INTR&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;phys_addr;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_PHYS_ADDR&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;cgroup;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;if PERF_SAMPLE_CGROUP&nbsp;*/ };</dd>
 <dl>
 <dl>
 <dt><i>sample_id</i></dt>
@@ -885,8 +832,7 @@ int perf_event_open(struct perf_event_attr *attr,
 <dd> If <code>PERF_SAMPLE_CALLCHAIN</code> is enabled, then a 64-bit number is included which indicates how many following 64-bit instruction pointers will follow. This is the current callchain.</dd>
 <dt><i>size</i>, <i>data[size]</i></dt>
 <dd> If <code>PERF_SAMPLE_RAW</code> is enabled, then a 32-bit value indicating size is included followed by an array of 8-bit values of length size. The values are padded with 0 to have 64-bit alignment.</dd>
-<dt>
-</dt><dd> This RAW record data is opaque with respect to the ABI. The ABI doesn&#8217;t make any promises with respect to the stability of its content, it may vary depending on event, hardware, and kernel version.</dd>
+<dd> This RAW record data is opaque with respect to the ABI. The ABI doesn&#8217;t make any promises with respect to the stability of its content, it may vary depending on event, hardware, and kernel version.</dd>
 <dt><i>bnr</i>, <i>lbr[bnr]</i></dt>
 <dd> If <code>PERF_SAMPLE_BRANCH_STACK</code> is enabled, then a 64-bit value indicating the number of records is included, followed by <i>bnr</i> <i>perf_branch_entry</i> structures which each include the fields:</dd>
 <dl>
@@ -910,10 +856,8 @@ int perf_event_open(struct perf_event_attr *attr,
 <p> The type of branches recorded is specified by the <i>branch_sample_type</i> field.</dl>
 <dt><i>abi</i>, <i>regs[weight(mask)]</i></dt>
 <dd> If <code>PERF_SAMPLE_REGS_USER</code> is enabled, then the user CPU registers are recorded.</dd>
-<dt>
-</dt><dd> The <i>abi</i> field is one of <code>PERF_SAMPLE_REGS_ABI_NONE</code>, <code>PERF_SAMPLE_REGS_ABI_32</code>, or <code>PERF_SAMPLE_REGS_ABI_64</code>.</dd>
-<dt>
-</dt><dd> The <i>regs</i> field is an array of the CPU registers that were specified by the <i>sample_regs_user</i> attr field. The number of values is the number of bits set in the <i>sample_regs_user</i> bit mask.</dd>
+<dd> The <i>abi</i> field is one of <code>PERF_SAMPLE_REGS_ABI_NONE</code>, <code>PERF_SAMPLE_REGS_ABI_32</code>, or <code>PERF_SAMPLE_REGS_ABI_64</code>.</dd>
+<dd> The <i>regs</i> field is an array of the CPU registers that were specified by the <i>sample_regs_user</i> attr field. The number of values is the number of bits set in the <i>sample_regs_user</i> bit mask.</dd>
 <dt><i>size</i>, <i>data[size]</i>, <i>dyn_size</i></dt>
 <dd> If <code>PERF_SAMPLE_STACK_USER</code> is enabled, then the user stack is recorded. This can be used to generate stack backtraces. <i>size</i> is the size requested by the user in <i>sample_stack_user</i> or else the maximum record size. <i>data</i> is the stack data (a raw dump of the memory pointed to by the stack pointer at the time of sampling). <i>dyn_size</i> is the amount of data actually dumped (can be less than <i>size</i>). Note that <i>dyn_size</i> is omitted if <i>size</i> is 0.</dd>
 <dt><i>weight</i></dt>
@@ -1017,8 +961,7 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <dt><i>transaction</i></dt>
 <dd> If the <code>PERF_SAMPLE_TRANSACTION</code> flag is set, then a 64-bit field is recorded describing the sources of any transactional memory aborts.</dd>
-<dt>
-</dt><dd> The field is a bitwise combination of the following values:</dd>
+<dd> The field is a bitwise combination of the following values:</dd>
 <dl>
 <dl>
 <dt><code>PERF_TXN_ELISION</code></dt>
@@ -1038,14 +981,11 @@ int perf_event_open(struct perf_event_attr *attr,
 <dt><code>PERF_TXN_CAPACITY_READ</code></dt>
 <dd> Abort due to read capacity overflow.</dd></dl>
 </dl>
-<dt>
-</dt><dd> In addition, a user-specified abort code can be obtained from the high 32 bits of the field by shifting right by <code>PERF_TXN_ABORT_SHIFT</code> and masking with the value <code>PERF_TXN_ABORT_MASK</code>.</dd>
+<dd> In addition, a user-specified abort code can be obtained from the high 32 bits of the field by shifting right by <code>PERF_TXN_ABORT_SHIFT</code> and masking with the value <code>PERF_TXN_ABORT_MASK</code>.</dd>
 <dt><i>abi</i>, <i>regs[weight(mask)]</i></dt>
 <dd> If <code>PERF_SAMPLE_REGS_INTR</code> is enabled, then the user CPU registers are recorded.</dd>
-<dt>
-</dt><dd> The <i>abi</i> field is one of <code>PERF_SAMPLE_REGS_ABI_NONE</code>, <code>PERF_SAMPLE_REGS_ABI_32</code>, or <code>PERF_SAMPLE_REGS_ABI_64</code>.</dd>
-<dt>
-</dt><dd> The <i>regs</i> field is an array of the CPU registers that were specified by the <i>sample_regs_intr</i> attr field. The number of values is the number of bits set in the <i>sample_regs_intr</i> bit mask.</dd>
+<dd> The <i>abi</i> field is one of <code>PERF_SAMPLE_REGS_ABI_NONE</code>, <code>PERF_SAMPLE_REGS_ABI_32</code>, or <code>PERF_SAMPLE_REGS_ABI_64</code>.</dd>
+<dd> The <i>regs</i> field is an array of the CPU registers that were specified by the <i>sample_regs_intr</i> attr field. The number of values is the number of bits set in the <i>sample_regs_intr</i> bit mask.</dd>
 <dt><i>phys_addr</i></dt>
 <dd> If the <code>PERF_SAMPLE_PHYS_ADDR</code> flag is set, then the 64-bit physical address is recorded.</dd>
 <dt><i>cgroup</i></dt>
@@ -1053,22 +993,21 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <dt><code>PERF_RECORD_MMAP2</code></dt>
 <dd> This record includes extended information on <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2) calls returning executable mappings. The format is similar to that of the <code>PERF_RECORD_MMAP</code> record, but includes extra values that allow uniquely identifying shared mappings.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tid;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;addr;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;len;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pgoff;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;maj;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;min;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ino;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ino_generation;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;prot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;flags;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;filename[];<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sample_id sample_id; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;pid;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;tid;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;addr;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;len;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;pgoff;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;maj;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;min;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;ino;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;ino_generation;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;prot;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;flags;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;filename[];<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sample_id sample_id; };</dd>
 <dl>
 <dl>
 <dt><i>pid</i></dt>
@@ -1098,13 +1037,12 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <dt><code>PERF_RECORD_AUX</code> (since Linux 4.1)</dt>
 <dd> This record reports that new data is available in the separate AUX buffer region.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;aux_offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;aux_size;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;flags;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sample_id sample_id; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;aux_offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;aux_size;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;flags;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sample_id sample_id; };</dd>
 <dl>
 <dl>
 <dt><i>aux_offset</i></dt>
@@ -1124,11 +1062,10 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <dt><code>PERF_RECORD_ITRACE_START</code> (since Linux 4.1)</dt>
 <dd> This record indicates which process has initiated an instruction trace event, allowing tools to properly correlate the instruction addresses in the AUX buffer with the proper executable.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tid; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;pid;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;tid; };</dd>
 <dl>
 <dl>
 <dt><i>pid</i></dt>
@@ -1138,11 +1075,10 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <dt><code>PERF_RECORD_LOST_SAMPLES</code> (since Linux 4.2)</dt>
 <dd> When using hardware sampling (such as Intel PEBS) this record indicates some number of samples that may have been lost.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;lost;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sample_id sample_id; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;lost;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sample_id sample_id; };</dd>
 <dl>
 <dl>
 <dt><i>lost</i></dt>
@@ -1150,18 +1086,16 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <dt><code>PERF_RECORD_SWITCH</code> (since Linux 4.3)</dt>
 <dd> This record indicates a context switch has happened. The <code>PERF_RECORD_MISC_SWITCH_OUT</code> bit in the <i>misc</i> field indicates whether it was a context switch into or away from the current process.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sample_id sample_id; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sample_id sample_id; };</dd>
 <dt><code>PERF_RECORD_SWITCH_CPU_WIDE</code> (since Linux 4.3)</dt>
 <dd> As with <code>PERF_RECORD_SWITCH</code> this record indicates a context switch has happened, but it only occurs when sampling in CPU-wide mode and provides additional information on the process being switched to/from. The <code>PERF_RECORD_MISC_SWITCH_OUT</code> bit in the <i>misc</i> field indicates whether it was a context switch into or away from the current process.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32 next_prev_pid;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32 next_prev_tid;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sample_id sample_id; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32 next_prev_pid;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32 next_prev_tid;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sample_id sample_id; };</dd>
 <dl>
 <dl>
 <dt><i>next_prev_pid</i></dt>
@@ -1171,14 +1105,13 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <dt><code>PERF_RECORD_NAMESPACES</code> (since Linux 4.11)</dt>
 <dd> This record includes various namespace information of a process.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tid;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nr_namespaces;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct&nbsp;{&nbsp;u64 dev, inode&nbsp;}&nbsp;[nr_namespaces];<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sample_id sample_id; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;pid;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;tid;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;nr_namespaces;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;{&nbsp;u64 dev, inode&nbsp;}&nbsp;[nr_namespaces];<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sample_id sample_id; };</dd>
 <dl>
 <dl>
 <dt><i>pid</i></dt>
@@ -1188,8 +1121,7 @@ int perf_event_open(struct perf_event_attr *attr,
 <dt><i>nr_namespace</i></dt>
 <dd> is the number of namespaces in this record</dd></dl>
 </dl>
-<dt>
-</dt><dd> Each namespace has <i>dev</i> and <i>inode</i> fields and is recorded in the fixed position like below:</dd>
+<dd> Each namespace has <i>dev</i> and <i>inode</i> fields and is recorded in the fixed position like below:</dd>
 <dl>
 <dl>
 <dt><code>NET_NS_INDEX</code>=<code>0</code></dt>
@@ -1209,15 +1141,14 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <dt><code>PERF_RECORD_KSYMBOL</code> (since Linux 5.0)</dt>
 <dd> This record indicates kernel symbol register/unregister events.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;addr;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;len;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u16&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ksym_type;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u16&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;flags;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;name[];<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sample_id sample_id; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;addr;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32&nbsp;&nbsp;&nbsp;&nbsp;len;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u16&nbsp;&nbsp;&nbsp;&nbsp;ksym_type;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u16&nbsp;&nbsp;&nbsp;&nbsp;flags;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;name[];<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sample_id sample_id; };</dd>
 <dl>
 <dl>
 <dt><i>addr</i></dt>
@@ -1236,14 +1167,13 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <dt><code>PERF_RECORD_BPF_EVENT</code> (since Linux 5.0)</dt>
 <dd> This record indicates BPF program is loaded or unloaded.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u16 type;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u16 flags;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32 id;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u8 tag[BPF_TAG_SIZE];<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sample_id sample_id; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u16 type;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u16 flags;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32 id;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u8 tag[BPF_TAG_SIZE];<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sample_id sample_id; };</dd>
 <dl>
 <dl>
 <dt><i>type</i></dt>
@@ -1262,12 +1192,11 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <dt><code>PERF_RECORD_CGROUP</code> (since Linux 5.7)</dt>
 <dd> This record indicates a new cgroup is created and activated.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;id;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;path[];<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sample_id sample_id; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;id;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;path[];<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sample_id sample_id; };</dd>
 <dl>
 <dl>
 <dt><i>id</i></dt>
@@ -1277,14 +1206,13 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <dt><code>PERF_RECORD_TEXT_POKE</code> (since Linux 5.8)</dt>
 <dd> This record indicates a change in the kernel text. This includes addition and removal of the text and the corresponding length is zero in this case.</dd>
-<dt>
-</dt><dd> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_header header;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;addr;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u16&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;old_len;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u16&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;new_len;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bytes[];<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sample_id sample_id; };</dd>
+<dd> struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_header header;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64&nbsp;&nbsp;&nbsp;&nbsp;addr;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u16&nbsp;&nbsp;&nbsp;&nbsp;old_len;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u16&nbsp;&nbsp;&nbsp;&nbsp;new_len;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bytes[];<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sample_id sample_id; };</dd>
 <dl>
 <dl>
 <dt><i>addr</i></dt>
@@ -1316,61 +1244,46 @@ int perf_event_open(struct perf_event_attr *attr,
 <dl>
 <dt><code>PERF_EVENT_IOC_ENABLE</code></dt>
 <dd> This enables the individual event or event group specified by the file descriptor argument.</dd>
-<dt>
-</dt><dd> If the <code>PERF_IOC_FLAG_GROUP</code> bit is set in the ioctl argument, then all events in a group are enabled, even if the event specified is not the group leader (but see BUGS).</dd>
+<dd> If the <code>PERF_IOC_FLAG_GROUP</code> bit is set in the ioctl argument, then all events in a group are enabled, even if the event specified is not the group leader (but see BUGS).</dd>
 <dt><code>PERF_EVENT_IOC_DISABLE</code></dt>
 <dd> This disables the individual counter or event group specified by the file descriptor argument.</dd>
-<dt>
-</dt><dd> Enabling or disabling the leader of a group enables or disables the entire group; that is, while the group leader is disabled, none of the counters in the group will count. Enabling or disabling a member of a group other than the leader affects only that counter; disabling a non-leader stops that counter from counting but doesn&#8217;t affect any other counter.</dd>
-<dt>
-</dt><dd> If the <code>PERF_IOC_FLAG_GROUP</code> bit is set in the ioctl argument, then all events in a group are disabled, even if the event specified is not the group leader (but see BUGS).</dd>
+<dd> Enabling or disabling the leader of a group enables or disables the entire group; that is, while the group leader is disabled, none of the counters in the group will count. Enabling or disabling a member of a group other than the leader affects only that counter; disabling a non-leader stops that counter from counting but doesn&#8217;t affect any other counter.</dd>
+<dd> If the <code>PERF_IOC_FLAG_GROUP</code> bit is set in the ioctl argument, then all events in a group are disabled, even if the event specified is not the group leader (but see BUGS).</dd>
 <dt><code>PERF_EVENT_IOC_REFRESH</code></dt>
 <dd> Non-inherited overflow counters can use this to enable a counter for a number of overflows specified by the argument, after which it is disabled. Subsequent calls of this ioctl add the argument value to the current count. An overflow notification with <code>POLL_IN</code> set will happen on each overflow until the count reaches 0; when that happens a notification with <code>POLL_HUP</code> set is sent and the event is disabled. Using an argument of 0 is considered undefined behavior.</dd>
 <dt><code>PERF_EVENT_IOC_RESET</code></dt>
 <dd> Reset the event count specified by the file descriptor argument to zero. This resets only the counts; there is no way to reset the multiplexing <i>time_enabled</i> or <i>time_running</i> values.</dd>
-<dt>
-</dt><dd> If the <code>PERF_IOC_FLAG_GROUP</code> bit is set in the ioctl argument, then all events in a group are reset, even if the event specified is not the group leader (but see BUGS).</dd>
+<dd> If the <code>PERF_IOC_FLAG_GROUP</code> bit is set in the ioctl argument, then all events in a group are reset, even if the event specified is not the group leader (but see BUGS).</dd>
 <dt><code>PERF_EVENT_IOC_PERIOD</code></dt>
 <dd> This updates the overflow period for the event.</dd>
-<dt>
-</dt><dd> Since Linux 3.7 (on ARM) and Linux 3.14 (all other architectures), the new period takes effect immediately. On older kernels, the new period did not take effect until after the next overflow.</dd>
-<dt>
-</dt><dd> The argument is a pointer to a 64-bit value containing the desired new period.</dd>
-<dt>
-</dt><dd> Prior to Linux 2.6.36, this ioctl always failed due to a bug in the kernel.</dd>
+<dd> Since Linux 3.7 (on ARM) and Linux 3.14 (all other architectures), the new period takes effect immediately. On older kernels, the new period did not take effect until after the next overflow.</dd>
+<dd> The argument is a pointer to a 64-bit value containing the desired new period.</dd>
+<dd> Prior to Linux 2.6.36, this ioctl always failed due to a bug in the kernel.</dd>
 <dt><code>PERF_EVENT_IOC_SET_OUTPUT</code></dt>
 <dd> This tells the kernel to report event notifications to the specified file descriptor rather than the default one. The file descriptors must all be on the same CPU.</dd>
-<dt>
-</dt><dd> The argument specifies the desired file descriptor, or -1 if output should be ignored.</dd>
+<dd> The argument specifies the desired file descriptor, or -1 if output should be ignored.</dd>
 <dt><code>PERF_EVENT_IOC_SET_FILTER</code> (since Linux 2.6.33)</dt>
 <dd> This adds an ftrace filter to this event.</dd>
-<dt>
-</dt><dd> The argument is a pointer to the desired ftrace filter.</dd>
+<dd> The argument is a pointer to the desired ftrace filter.</dd>
 <dt><code>PERF_EVENT_IOC_ID</code> (since Linux 3.12)</dt>
 <dd> This returns the event ID value for the given event file descriptor.</dd>
-<dt>
-</dt><dd> The argument is a pointer to a 64-bit unsigned integer to hold the result.</dd>
+<dd> The argument is a pointer to a 64-bit unsigned integer to hold the result.</dd>
 <dt><code>PERF_EVENT_IOC_SET_BPF</code> (since Linux 4.1)</dt>
 <dd> This allows attaching a Berkeley Packet Filter (BPF) program to an existing kprobe tracepoint event. You need <code>CAP_PERFMON</code> (since Linux 5.8) or <code>CAP_SYS_ADMIN</code> privileges to use this ioctl.</dd>
-<dt>
-</dt><dd> The argument is a BPF program file descriptor that was created by a previous <code><a href="/docs/linux/man/2-bpf/">bpf</a></code>(2) system call.</dd>
+<dd> The argument is a BPF program file descriptor that was created by a previous <code><a href="/docs/linux/man/2-bpf/">bpf</a></code>(2) system call.</dd>
 <dt><code>PERF_EVENT_IOC_PAUSE_OUTPUT</code> (since Linux 4.7)</dt>
 <dd> This allows pausing and resuming the event&#8217;s ring-buffer. A paused ring-buffer does not prevent generation of samples, but simply discards them. The discarded samples are considered lost, and cause a <code>PERF_RECORD_LOST</code> sample to be generated when possible. An overflow signal may still be triggered by the discarded sample even though the ring-buffer remains empty.</dd>
-<dt>
-</dt><dd> The argument is an unsigned 32-bit integer. A nonzero value pauses the ring-buffer, while a zero value resumes the ring-buffer.</dd>
+<dd> The argument is an unsigned 32-bit integer. A nonzero value pauses the ring-buffer, while a zero value resumes the ring-buffer.</dd>
 <dt><code>PERF_EVENT_MODIFY_ATTRIBUTES</code> (since Linux 4.17)</dt>
 <dd> This allows modifying an existing event without the overhead of closing and reopening a new event. Currently this is supported only for breakpoint events.</dd>
-<dt>
-</dt><dd> The argument is a pointer to a <i>perf_event_attr</i> structure containing the updated event settings.</dd>
+<dd> The argument is a pointer to a <i>perf_event_attr</i> structure containing the updated event settings.</dd>
 <dt><code>PERF_EVENT_IOC_QUERY_BPF</code> (since Linux 4.16)</dt>
 <dd> This allows querying which Berkeley Packet Filter (BPF) programs are attached to an existing kprobe tracepoint. You can only attach one BPF program per event, but you can have multiple events attached to a tracepoint. Querying this value on one tracepoint event returns the ID of all BPF programs in all events attached to the tracepoint. You need <code>CAP_PERFMON</code> (since Linux 5.8) or <code>CAP_SYS_ADMIN</code> privileges to use this ioctl.</dd>
-<dt>
-</dt><dd> The argument is a pointer to a structure struct perf_event_query_bpf {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ids_len;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;prog_cnt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ids[0]; };</dd>
-<dt>
-</dt><dd> The <i>ids_len</i> field indicates the number of ids that can fit in the provided <i>ids</i> array. The <i>prog_cnt</i> value is filled in by the kernel with the number of attached BPF programs. The <i>ids</i> array is filled with the ID of each attached BPF program. If there are more programs than will fit in the array, then the kernel will return <code>ENOSPC</code> and <i>ids_len</i> will indicate the number of program IDs that were successfully copied.</dd></dl>
+<dd> The argument is a pointer to a structure struct perf_event_query_bpf {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32&nbsp;&nbsp;&nbsp;&nbsp;ids_len;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32&nbsp;&nbsp;&nbsp;&nbsp;prog_cnt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32&nbsp;&nbsp;&nbsp;&nbsp;ids[0]; };</dd>
+<dd> The <i>ids_len</i> field indicates the number of ids that can fit in the provided <i>ids</i> array. The <i>prog_cnt</i> value is filled in by the kernel with the number of attached BPF programs. The <i>ids</i> array is filled with the ID of each attached BPF program. If there are more programs than will fit in the array, then the kernel will return <code>ENOSPC</code> and <i>ids_len</i> will indicate the number of program IDs that were successfully copied.</dd></dl>
 <h3>Using <a href="/docs/linux/man/2-prctl/">prctl</a>(2)</h3>
 <p> A process can enable or disable all currently open event groups using the <code><a href="/docs/linux/man/2-prctl/">prctl</a></code>(2) <code>PR_TASK_PERF_EVENTS_ENABLE</code> and <code>PR_TASK_PERF_EVENTS_DISABLE</code> operations. This applies only to events created locally by the calling process. This does not apply to events created by other processes attached to the calling process or inherited events from a parent process. Only group leaders are enabled and disabled, not any other members of the groups.</p>
 <h3>perf_event related configuration files</h3>
@@ -1390,8 +1303,7 @@ int perf_event_open(struct perf_event_attr *attr,
 <dt>-1</dt>
 <dd> no restrictions.</dd></dl>
 </dl>
-<dt>
-</dt><dd> The existence of the <i>perf_event_paranoid</i> file is the official method for determining if a kernel supports <code>perf_event_open</code>().</dd>
+<dd> The existence of the <i>perf_event_paranoid</i> file is the official method for determining if a kernel supports <code>perf_event_open</code>().</dd>
 <dt><i>/proc/sys/kernel/perf_event_max_sample_rate</i></dt>
 <dd> This sets the maximum sample rate. Setting this too high can allow users to sample at a rate that impacts overall machine performance and potentially lock up the machine. The default value is 100000 (samples per second).</dd>
 <dt><i>/proc/sys/kernel/perf_event_max_stack</i></dt>
@@ -1401,23 +1313,19 @@ int perf_event_open(struct perf_event_attr *attr,
 </dl>
 <p> Files in <i>/sys/bus/event_source/devices/</i> </p>
 <dl>
-<dt>
-</dt><dd> Since Linux 2.6.34, the kernel supports having multiple PMUs available for monitoring. Information on how to program these PMUs can be found under <i>/sys/bus/event_source/devices/</i>. Each subdirectory corresponds to a different PMU.</dd>
+<dd> Since Linux 2.6.34, the kernel supports having multiple PMUs available for monitoring. Information on how to program these PMUs can be found under <i>/sys/bus/event_source/devices/</i>. Each subdirectory corresponds to a different PMU.</dd>
 <dl>
 <dt><i>/sys/bus/event_source/devices/*/type</i> (since Linux 2.6.38)</dt>
 <dd> This contains an integer that can be used in the <i>type</i> field of <i>perf_event_attr</i> to indicate that you wish to use this PMU.</dd>
 <dt><i>/sys/bus/event_source/devices/cpu/rdpmc</i> (since Linux 3.4)</dt>
 <dd> If this file is 1, then direct user-space access to the performance counter registers is allowed via the rdpmc instruction. This can be disabled by echoing 0 to the file.</dd>
-<dt>
-</dt><dd> As of Linux 4.0 the behavior has changed, so that 1 now means only allow access to processes with active perf events, with 2 indicating the old allow-anyone-access behavior.</dd>
+<dd> As of Linux 4.0 the behavior has changed, so that 1 now means only allow access to processes with active perf events, with 2 indicating the old allow-anyone-access behavior.</dd>
 <dt><i>/sys/bus/event_source/devices/*/format/</i> (since Linux 3.4)</dt>
 <dd> This subdirectory contains information on the architecture-specific subfields available for programming the various <i>config</i> fields in the <i>perf_event_attr</i> struct.</dd>
-<dt>
-</dt><dd> The content of each file is the name of the config field, followed by a colon, followed by a series of integer bit ranges separated by commas. For example, the file <i>event</i> may contain the value <i>config1:1,6-10,44</i> which indicates that event is an attribute that occupies bits 1,6-10, and 44 of <i>perf_event_attr::config1</i>.</dd>
+<dd> The content of each file is the name of the config field, followed by a colon, followed by a series of integer bit ranges separated by commas. For example, the file <i>event</i> may contain the value <i>config1:1,6-10,44</i> which indicates that event is an attribute that occupies bits 1,6-10, and 44 of <i>perf_event_attr::config1</i>.</dd>
 <dt><i>/sys/bus/event_source/devices/*/events/</i> (since Linux 3.4)</dt>
 <dd> This subdirectory contains files with predefined events. The contents are strings describing the event settings expressed in terms of the fields found in the previously mentioned <i>./format/</i> directory. These are not necessarily complete lists of all events supported by a PMU, but usually a subset of events deemed useful or interesting.</dd>
-<dt>
-</dt><dd> The content of each file is a list of attribute names separated by commas. Each entry has an optional value (either hex or decimal). If no value is specified, then it is assumed to be a single-bit field with a value of 1. An example entry may look like this: <i>event=0x2,inv,ldlat=3</i>.</dd>
+<dd> The content of each file is a list of attribute names separated by commas. Each entry has an optional value (either hex or decimal). If no value is specified, then it is assumed to be a single-bit field with a value of 1. An example entry may look like this: <i>event=0x2,inv,ldlat=3</i>.</dd>
 <dt><i>/sys/bus/event_source/devices/*/uevent</i></dt>
 <dd> This file is the standard kernel device interface for injecting hotplug events.</dd>
 <dt><i>/sys/bus/event_source/devices/*/cpumask</i> (since Linux 3.7)</dt>
@@ -1458,8 +1366,7 @@ int perf_event_open(struct perf_event_attr *attr,
 <dd> Returned if <code>PERF_SAMPLE_CALLCHAIN</code> is requested and <i>sample_max_stack</i> is larger than the maximum specified in <i>/proc/sys/kernel/perf_event_max_stack</i>.</dd>
 <dt><code>EPERM</code></dt>
 <dd> Returned on many (but not all) architectures when an unsupported <i>exclude_hv</i>, <i>exclude_idle</i>, <i>exclude_user</i>, or <i>exclude_kernel</i> setting is specified.</dd>
-<dt>
-</dt><dd> It can also happen, as with <code>EACCES</code>, when the requested event requires <code>CAP_PERFMON</code> (since Linux 5.8) or <code>CAP_SYS_ADMIN</code> permissions (or a more permissive perf_event paranoid setting). This includes setting a breakpoint on a kernel address, and (since Linux 3.13) setting a kernel function-trace tracepoint.</dd>
+<dd> It can also happen, as with <code>EACCES</code>, when the requested event requires <code>CAP_PERFMON</code> (since Linux 5.8) or <code>CAP_SYS_ADMIN</code> permissions (or a more permissive perf_event paranoid setting). This includes setting a breakpoint on a kernel address, and (since Linux 3.13) setting a kernel function-trace tracepoint.</dd>
 <dt><code>ESRCH</code></dt>
 <dd> Returned if attempting to attach to a process that does not exist.</dd></dl>
 <h2>VERSION</h2>
@@ -1485,37 +1392,37 @@ int perf_event_open(struct perf_event_attr *attr,
 <p> The following is a short example that measures the total instruction count of a call to <code><a href="/docs/linux/man/3-printf/">printf</a></code>(3). </p>
 <p> #include &lt;stdlib.h&gt; #include &lt;stdio.h&gt; #include &lt;unistd.h&gt; #include &lt;string.h&gt; #include &lt;sys/ioctl.h&gt; #include &lt;linux/perf_event.h&gt; #include &lt;asm/unistd.h&gt; </p>
 <p> static long perf_event_open(struct perf_event_attr *hw_event, pid_t pid,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int cpu, int group_fd, unsigned long flags) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int ret; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ret&nbsp;=&nbsp;syscall(__NR_perf_event_open, hw_event, pid, cpu,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;group_fd, flags);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return ret; } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int cpu, int group_fd, unsigned long flags) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int ret; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;ret&nbsp;=&nbsp;syscall(__NR_perf_event_open, hw_event, pid, cpu,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;group_fd, flags);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;return ret; } </p>
 <p> int main(int argc, char **argv) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct perf_event_attr pe;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;long long count;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int fd; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;memset(&amp;pe, 0, sizeof(pe));<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pe.type&nbsp;=&nbsp;PERF_TYPE_HARDWARE;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pe.size&nbsp;=&nbsp;sizeof(pe);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pe.config&nbsp;=&nbsp;PERF_COUNT_HW_INSTRUCTIONS;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pe.disabled&nbsp;=&nbsp;1;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pe.exclude_kernel&nbsp;=&nbsp;1;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pe.exclude_hv&nbsp;=&nbsp;1; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fd&nbsp;=&nbsp;perf_event_open(&amp;pe, 0, -1, -1, 0);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(fd&nbsp;==&nbsp;-1)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;Error opening leader&nbsp;%llx
+&nbsp;&nbsp;&nbsp;&nbsp;struct perf_event_attr pe;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;long long count;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int fd; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;memset(&amp;pe, 0, sizeof(pe));<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;pe.type&nbsp;=&nbsp;PERF_TYPE_HARDWARE;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;pe.size&nbsp;=&nbsp;sizeof(pe);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;pe.config&nbsp;=&nbsp;PERF_COUNT_HW_INSTRUCTIONS;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;pe.disabled&nbsp;=&nbsp;1;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;pe.exclude_kernel&nbsp;=&nbsp;1;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;pe.exclude_hv&nbsp;=&nbsp;1; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;fd&nbsp;=&nbsp;perf_event_open(&amp;pe, 0, -1, -1, 0);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(fd&nbsp;==&nbsp;-1)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Error opening leader&nbsp;%llx
 &quot;, pe.config);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ioctl(fd, PERF_EVENT_IOC_RESET, 0);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ioctl(fd, PERF_EVENT_IOC_ENABLE, 0); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Measuring instruction count for this printf
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;ioctl(fd, PERF_EVENT_IOC_RESET, 0);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;ioctl(fd, PERF_EVENT_IOC_ENABLE, 0); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Measuring instruction count for this printf
 &quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ioctl(fd, PERF_EVENT_IOC_DISABLE, 0);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;read(fd,&nbsp;&amp;count, sizeof(count)); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Used&nbsp;%lld instructions
+<p>&nbsp;&nbsp;&nbsp;&nbsp;ioctl(fd, PERF_EVENT_IOC_DISABLE, 0);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;read(fd,&nbsp;&amp;count, sizeof(count)); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Used&nbsp;%lld instructions
 &quot;, count); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;close(fd); }</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;close(fd); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-perf/">perf</a></code>(1), <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2), <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2), <code><a href="/docs/linux/man/2-open/">open</a></code>(2), <code><a href="/docs/linux/man/2-prctl/">prctl</a></code>(2), <code><a href="/docs/linux/man/2-read/">read</a></code>(2) </p>
 <p> <i>Documentation/admin-guide/perf-security.rst</i> in the kernel source tree</p>

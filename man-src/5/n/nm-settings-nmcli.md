@@ -616,244 +616,244 @@ description: "nm-settings-nmcli – Description of settings and properties of Ne
 <p> Properties: </p>
 <p> <code>coalesce-adaptive-rx</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-adaptive-tx</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-pkt-rate-high</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-pkt-rate-low</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-rx-frames</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-rx-frames-high</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-rx-frames-irq</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-rx-frames-low</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-rx-usecs</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-rx-usecs-high</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-rx-usecs-irq</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-rx-usecs-low</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-sample-interval</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-stats-block-usecs</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-tx-frames</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-tx-frames-high</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-tx-frames-irq</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-tx-frames-low</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-tx-usecs</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-tx-usecs-high</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-tx-usecs-irq</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>coalesce-tx-usecs-low</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-esp-hw-offload</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-esp-tx-csum-hw-offload</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-fcoe-mtu</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-gro</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-gso</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-highdma</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-hw-tc-offload</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-l2-fwd-offload</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-loopback</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-lro</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-macsec-hw-offload</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-ntuple</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-rx</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-rx-all</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-rx-fcs</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-rx-gro-hw</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-rx-gro-list</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-rx-udp-gro-forwarding</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-rx-udp_tunnel-port-offload</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-rx-vlan-filter</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-rx-vlan-stag-filter</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-rx-vlan-stag-hw-parse</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-rxhash</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-rxvlan</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-sg</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tls-hw-record</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tls-hw-rx-offload</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tls-hw-tx-offload</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tso</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-checksum-fcoe-crc</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-checksum-ip-generic</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-checksum-ipv4</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-checksum-ipv6</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-checksum-sctp</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-esp-segmentation</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-fcoe-segmentation</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-gre-csum-segmentation</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-gre-segmentation</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-gso-list</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-gso-partial</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-gso-robust</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-ipxip4-segmentation</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-ipxip6-segmentation</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-nocache-copy</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-scatter-gather</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-scatter-gather-fraglist</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-sctp-segmentation</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-tcp-ecn-segmentation</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-tcp-mangleid-segmentation</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-tcp-segmentation</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-tcp6-segmentation</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-tunnel-remcsum-segmentation</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-udp-segmentation</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-udp_tnl-csum-segmentation</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-udp_tnl-segmentation</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-tx-vlan-stag-hw-insert</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>feature-txvlan</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>pause-autoneg</code></p>
 <dl>
 <dd>Whether to automatically negotiate on pause frame of flow control mechanism defined by IEEE 802.3x standard.</dd></dl>
@@ -865,16 +865,16 @@ description: "nm-settings-nmcli – Description of settings and properties of Ne
 <dd>Whether TX pause should be enabled. Only valid when automatic negotiation is disabled</dd></dl>
 <p> <code>ring-rx</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>ring-rx-jumbo</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>ring-rx-mini</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>ring-tx</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h3>gsm setting</h3>
 <p>GSM-based Mobile Broadband Settings. </p>
 <p> Properties: </p>

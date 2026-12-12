@@ -4,6 +4,7 @@ name: "blk_queue_dma_alignment"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_queue_dma_alignment/"
+description: "blk_queue_dma_alignment - set dma length and memory alignment"
 ---
 
 blk_queue_dma_alignment - set dma length and memory alignment
@@ -15,7 +16,7 @@ blk_queue_dma_alignment - set dma length and memory alignment
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>the request queue for the device</dd></dl>
+<dl><dd>the request queue for the device</dd></dl>
  
 
  <i>mask</i>

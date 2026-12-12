@@ -39,7 +39,7 @@ description: "amanda-auth – Communication/Authentication methods between Amand
 <p>If configuring with &#8211;with-krb5-security, the configure script will search under /usr/kerberos/lib, /usr/cygnus/lib, /usr/lib, and /opt/kerberos/lib for the kerberos bits, libkrb.a, in this order. Kerberos support will not be added if it does not find them. If the kerberos bits are found under some other hierarchy, you can specify this via &#8211;with-krb5-security=DIR where DIR is where the kerberos bits live. The configure script will then look in the &#8216;lib&#8217; directory under this hierarchy for libkrb.a. </p>
 <p> The <code>auth</code> parameter selects a communication/authentication method to use between the client and the backup server. These methods are described each in their own section below.</p>
 <h3>Usernames</h3>
-<p>When Amanda is built, a username is specified with the <code>&#8211;with-user</code> option. Most Amanda processes run under this user&#8217;s identity, to minimize security risks. In binary distributions, this username is usually one of &#8216;amanda&#8217;, &#8216;amandabackup&#8217;, or &#8216;backup&#8217;. The examples below use &#8216;amandabackup&#8217; since it is unambiguous. You may need to adjust accordingly for your system.</p>
+<p>When Amanda is built, a username is specified with the <code>--with-user</code> option. Most Amanda processes run under this user&#8217;s identity, to minimize security risks. In binary distributions, this username is usually one of &#8216;amanda&#8217;, &#8216;amandabackup&#8217;, or &#8216;backup&#8217;. The examples below use &#8216;amandabackup&#8217; since it is unambiguous. You may need to adjust accordingly for your system.</p>
 <h3>Authenticated Peer Hostnames</h3>
 <p>Amanda&#8217;s authentication mechanisms provide an authenticated hostname of the system on the other end of the connection, which is used to restrict access to only particular hosts. The degree of &quot;authentication&quot; performed on this hostname varies with the authentication mechanism, and is discussed below.</p>
 <h2>Bsd, Bsdudp, And Bsdtcp Communication And Authentication</h2>
@@ -245,12 +245,12 @@ define dumptype rsh_example {
 <p> To use SSH, you need to set up SSH keys either by storing the passphrase in cleartext, using ssh-agent, or using no passphrase at all. All of these options have security implications which should be carefully considered before adoption. </p>
 <p> When you use a public key on the client to do data encryption (see <a rel="nofollow" href="http://wiki.zmanda.com/index.php/How_To:Set_up_data_encryption">http://wiki.zmanda.com/index.php/How_To:Set_up_data_encryption</a>), you can lock away the private key in a secure place. Both, transport and storage will be encrypted with such a setup. See <a href="http://wiki.zmanda.com/index.php/Encryption">http://wiki.zmanda.com/index.php/Encryption</a> for an overview of encryption options. </p>
 <p> Enable SSH authentication and set the <code>ssh-keys</code> option in all DLEs for that host by adding the following to the DLE itself or to the corresponding dumptype in amanda.conf: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>auth&nbsp;<wbr>&quot;ssh&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>ssh-keys&nbsp;<wbr>&quot;/home/amandabackup/.ssh/id_rsa_amdump&quot; </p>
+<p>&nbsp;&nbsp;auth&nbsp;&quot;ssh&quot;<br/>
+&nbsp;&nbsp;ssh-keys&nbsp;&quot;/home/amandabackup/.ssh/id_rsa_amdump&quot; </p>
 <p> <code>ssh-keys</code> is the path to the private key on the client. If the username to which Amanda should connect is different from the default, then you should also add </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>client-username&nbsp;<wbr>&quot;otherusername&quot; </p>
+<p>&nbsp;&nbsp;client-username&nbsp;&quot;otherusername&quot; </p>
 <p> If your server <code>amandad</code> path and client <code>amandad</code> path are different, you should also add </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>amandad-path&nbsp;<wbr>&quot;/client/amandad/path&quot; </p>
+<p>&nbsp;&nbsp;amandad-path&nbsp;&quot;/client/amandad/path&quot; </p>
 <p> For a marginal increase in security, prepend the keys used for AMANDA in the clients&#8217; authorized_keys file with the following: </p>
 <pre> from=&quot;amanda_server.your.domain.com&quot;,no-port-forwarding,no-X11-forwarding,no-agent-forwarding,command=&quot;/absolute/path/to/amandad -auth=ssh amdump&quot;</pre>
 <p>This will limit that key to connect only from Amanda server and only be able to execute <code>amandad</code>(8). </p>

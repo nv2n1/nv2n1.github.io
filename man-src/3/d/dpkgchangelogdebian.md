@@ -4,6 +4,7 @@ name: "dpkgchangelogdebian"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgchangelogdebian/"
+description: "Dpkg::Changelog::Debian - parse Debian changelogs"
 ---
 
 Dpkg::Changelog::Debian - parse Debian changelogs 

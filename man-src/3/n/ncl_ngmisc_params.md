@@ -4,6 +4,7 @@ name: "ncl_ngmisc_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ngmisc_params/"
+description: "Ngmisc_params - This document briefly describes all Ngmisc internal parameters."
 ---
 
 Ngmisc_params - This document briefly describes all Ngmisc internal parameters.
@@ -16,7 +17,7 @@ Parameter descriptions, in alphabetical order, of all Ngmisc internal parameters
 </dd><dt>'CL' - Integer - 1
 </dt><dd>Specifies whether clipping to NDC space is on in NCAR GKS. A value of &quot;1&quot; will turn clipping on and a value of &quot;0&quot; will turn it off. This flag controls whether filled areas and polylines are clipped if they go out of the world coordinate rectangle that gets mapped onto NDC space. This clipping is not to be confused with the clipping that is controlled by the GKS GSCLIP function - that function controls whether clipping is to be done to the viewport of the current normalization transformation, not to NDC space itself (unless the viewport of the current normalization transformation is the entirety of NDC space).
 </dd><dt>'CM' - Integer - 1
-</dt><dd>If CM equals 1, then the RGB color model is used for PostScript output; if CM equals 0, then the CMYK color model is used for PostScript output.<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>
+</dt><dd>If CM equals 1, then the RGB color model is used for PostScript output; if CM equals 0, then the CMYK color model is used for PostScript output.<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>
 </dd><dt>'CO' - Integer - 25
 </dt><dd>A positive integer specifying a scale factor for the integer coordinate values in PostScript output from NCAR GKS. This value will apply to the first PostScript workstation opened with GOPWK after specifying the value for 'CO'. The default coordinates in PostScript user space represent units of 1/72 of an inch; for an 8 1/2 inch by 11 inch page in portrait mode, the default PostScript user coordinate space is 0 to 612 in X and 0 to 792 in Y. The value of 'CO' will multiply the PostScript user coordinates by the specified amount. Specifying larger values for CO will increase the accuracy of coordinate positions at the expense of larger files (more space is needed to represent the larger integer coordinate values); smaller numbers reduce the accuracy of coordinate positions, but reduce file sizes.
 </dd><dt>'CT' - Integer - 0

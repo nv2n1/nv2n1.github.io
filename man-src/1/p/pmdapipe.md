@@ -30,12 +30,10 @@ description: "pmdapipe – command output capture performance metrics domain age
 <p> Blank lines and comments are permitted (even encouraged) in the configuration file. A comment begins with a &#8220;#&#8221; character and finishes at the end of the line. </p>
 <p> Each command configuration line is of the form:</p>
 <dl>
-<dt>
-</dt><dd> <i>instance</i> <i>username</i> <i>command</i> <i>options</i></dd></dl>
+<dd> <i>instance</i> <i>username</i> <i>command</i> <i>options</i></dd></dl>
 <p> Where,</p>
 <dl>
-<dt>
-</dt><dd> <i>instance</i> is a string identifying the pipe command, also exported as the metric instance identifier.</dd></dl>
+<dd> <i>instance</i> is a string identifying the pipe command, also exported as the metric instance identifier.</dd></dl>
 <dl>
 <dt><i>username</i></dt>
 <dd> is the name of the user account under which the command should run (e.g. &quot;root&quot;)</dd></dl>
@@ -45,20 +43,18 @@ description: "pmdapipe – command output capture performance metrics domain age
 <dl>
 <dt><i>options</i></dt>
 <dd> is an optional space-separated list of parameters to pass to the <i>command</i></dd>
-<dt>
-</dt><dd> This <i>options</i> list may contain numeric parameters prefixed by the dollar-sign, and these will be substituted with user-supplied values at the time the <i>command</i> is run (similar to shell parameter substitution).</dd></dl>
+<dd> This <i>options</i> list may contain numeric parameters prefixed by the dollar-sign, and these will be substituted with user-supplied values at the time the <i>command</i> is run (similar to shell parameter substitution).</dd></dl>
 <p> Parameters are passed as a single space-separated or comma-separated string to the <i>pipe.firehose</i> metric, using the <code>pmStore (3)</code> interface. The <code>pmval</code> command provides store access via its <code>-x</code> option. User-supplied parameters are restricted to containing alphanumeric characters. </p>
 <p> The access control section of the file must start with a line of the form:</p>
 <dl>
 <dt><code>[access]</code></dt>
-<dd></dd></dl>
+</dl>
 <p> Leading and trailing whitespace may appear around and within the brackets and the case of the <code>access</code> keyword is ignored. No other text may appear on the line except a trailing comment. </p>
 <p> Following this line, the remainder of the configuration file should contain lines that allow or disallow use of <i>commands</i> from particular users or groups. </p>
 <p> User names and group names will be verified using the local <code>/etc/passwd</code> and <code>/etc/groups</code> files (or an alternative directory service), using the <code><a href="/docs/linux/man/3-getpwent/">getpwent</a></code>(3) and <code><a href="/docs/linux/man/3-getgrent/">getgrent</a></code>(3) routines. </p>
 <p> Access for users or groups are allowed or disallowed by specifying statements of the form:</p>
 <dl>
-<dt>
-</dt><dd> <code>allow user</code> <i>username</i> <code>:</code> <i>instance</i><br/>
+<dd> <code>allow user</code> <i>username</i> <code>:</code> <i>instance</i><br/>
  <code>disallow user</code> <i>username</i> <code>:</code> <i>instance</i><br/>
  <code>allow group</code> <i>groupname</i> <code>:</code> <i>instance</i><br/>
  <code>disallow group</code> <i>groupname</i> <code>:</code> <i>instance</i></dd></dl>

@@ -4,6 +4,7 @@ name: "ncl_icfell"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_icfell/"
+description: "ICFELL - Called to check for existing error conditions and (perhaps) to update the current error message and error flag."
 ---
 
 ICFELL - Called to check for existing error conditions and (perhaps) to update the current error message and error flag. 

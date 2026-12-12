@@ -4,6 +4,7 @@ name: "stdexperimentalfunctionget_memory_resource"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfunctionget_memory_resource/"
+description: "std::experimental::function<R(Args...)>::get_memory_resource - std::experimental::function<R(Args...)>::get_memory_resource"
 ---
 
 std::experimental::function&lt;R(Args...)&gt;::get_memory_resource - std::experimental::function&lt;R(Args...)&gt;::get_memory_resource
@@ -23,5 +24,5 @@ A pointer to the memory resource used by this object to allocate memory.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a new std::experimental::function instance 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a new std::experimental::function instance 
 constructor <i>(public member function)</i> 

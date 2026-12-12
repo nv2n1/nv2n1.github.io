@@ -4,6 +4,7 @@ name: "bdf2gdfont-pl"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bdf2gdfont-pl/"
+description: "bdf2gdfont.pl - Convert X11 \"BDF\" fonts into a loadable font format for GD."
 ---
 
 bdf2gdfont.pl - Convert X11 &quot;BDF&quot; fonts into a loadable font format for GD. 

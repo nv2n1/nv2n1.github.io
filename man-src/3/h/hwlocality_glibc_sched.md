@@ -16,8 +16,7 @@ description: "hwlocality_glibc_sched – Interoperability with glibc sched affin
 <p> This interface offers ways to convert between hwloc cpusets and glibc cpusets such as those manipulated by sched_getaffinity() or pthread_attr_setaffinity_np(). </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Topology topology must match the current machine.</dd></dl>
+<dd> Topology topology must match the current machine.</dd></dl>
 <h2>Function Documentation</h2>
 <h3>static int hwloc_cpuset_from_glibc_sched_affinity (<code>hwloc_topology_t</code> topology, <code>hwloc_cpuset_t</code> hwlocset, const cpu_set_t * schedset, size_t schedsetsize) [inline], [static]</h3>
 <p> Convert glibc sched affinity CPU set schedset into hwloc CPU set. This function may be used before calling sched_setaffinity or any other function that takes a cpu_set_t as input parameter. </p>

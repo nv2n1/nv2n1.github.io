@@ -8,7 +8,7 @@ description: "ntpdc – special NTP query program"
 ---
 
 <p>ntpdc &#8211; special NTP query program</p>
-<h2>&nbsp;<wbr></h2>
+<h2>&nbsp;</h2>
 <h2>Synopsis</h2>
 <p><code>ntpdc [ -46dilnps ] [ -c </code><i>command</i><code> ] [ </code><i>host</i><code> ] [ &#8230; ]</code> </p>
 <h2>Description</h2>
@@ -16,8 +16,7 @@ description: "ntpdc – special NTP query program"
 <h2>Command Line Options</h2>
 <p>Specifying a command line option other than <code>-i</code> or <code>-n</code> will cause the specified query (queries) to be sent to the indicated host(s) immediately. Otherwise, <code>ntpdc</code> will attempt to read interactive format commands from the standard input. </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-4</code></dt>
 <dd>Force DNS resolution of following host names on the command line to the IPv4 namespace.</dd>
 <dt><code>-6</code></dt>
@@ -41,11 +40,9 @@ description: "ntpdc – special NTP query program"
 <p>Interactive format commands consist of a keyword followed by zero to four arguments. Only enough characters of the full keyword to uniquely identify the command need be typed. The output of a command is normally sent to the standard output, but optionally the output of individual commands may be sent to a file by appending a <code>&lt;</code>, followed by a file name, to the command line. </p>
 <p> A number of interactive format commands are executed entirely within the <code>ntpdc</code> program itself and do not result in NTP mode 7 requests being sent to a server. These are described following. </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>? [ </code><i>command_keyword</i><code> ]</code></dt>
-<dd>
-</dd><dt><code>help [ </code><i>command_keyword</i><code> ]</code></dt>
+<dt><code>help [ </code><i>command_keyword</i><code> ]</code></dt>
 <dd>A <code>?</code> by itself will print a list of all the command keywords known to this incarnation of <code>ntpq</code>46 A <code>?</code> followed by a command keyword will print function and usage information about the command. This command is probably a better source of information about <code>ntpq</code> than this manual page.</dd>
 <dt><code>delay </code><i>milliseconds</i></dt>
 <dd>Specify a time interval to be added to timestamps included in requests which require authentication. This is used to enable (unreliable) server reconfiguration over long delay network paths or between machines whose clocks are unsynchronized. Actually the server does not now require timestamps in authenticated requests, so this command may be obsolete.</dd>
@@ -65,12 +62,11 @@ description: "ntpdc – special NTP query program"
 <h2>Control Message Commands</h2>
 <p>Query commands result in NTP mode 7 packets containing requests for information being sent to the server. These are read-only commands in that they make no modification of the server configuration state. </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>listpeers</code></dt>
 <dd>Obtains and prints a brief list of the peers for which the server is maintaining state. These should include all configured peer associations as well as those peers whose stratum is such that they are considered by the server to be possible future synchronization candidates.</dd>
 <dt><code>peers</code></dt>
-<dd>Obtains a list of peers for which the server is maintaining state, along with a summary of that state. Summary information includes the address of the remote peer, the local interface address (0.0.0.0 if a local address has yet to be determined), the stratum of the remote peer (a stratum of 16 indicates the remote peer is unsynchronized), the polling interval, in seconds, the reachability register, in octal, and the current estimated delay, offset and dispersion of the peer, all in seconds. The character in the left margin indicates the mode this peer entry is operating in. A <code>+</code> denotes symmetric active, a <code>&#8211;</code> indicates symmetric passive, a <code>=</code> means the remote server is being polled in client mode, a <code>^</code> indicates that the server is broadcasting to this address, a <code>~</code> denotes that the remote peer is sending broadcasts and a <code>*</code> marks the peer the server is currently synchronizing to. </dd>
+<dd>Obtains a list of peers for which the server is maintaining state, along with a summary of that state. Summary information includes the address of the remote peer, the local interface address (0.0.0.0 if a local address has yet to be determined), the stratum of the remote peer (a stratum of 16 indicates the remote peer is unsynchronized), the polling interval, in seconds, the reachability register, in octal, and the current estimated delay, offset and dispersion of the peer, all in seconds. The character in the left margin indicates the mode this peer entry is operating in. A <code>+</code> denotes symmetric active, a <code>--</code> indicates symmetric passive, a <code>=</code> means the remote server is being polled in client mode, a <code>^</code> indicates that the server is broadcasting to this address, a <code>~</code> denotes that the remote peer is sending broadcasts and a <code>*</code> marks the peer the server is currently synchronizing to. </dd>
 <p> The contents of the host field may be one of four forms. It may be a host name, an IP address, a reference clock implementation name with its parameter or <code>REFCLK(</code><i>implementation number</i><code>, </code><i>parameter</i><code>)</code>46 On <code>hostnames no</code> only IP-addresses will be displayed. </p>
 <dt><code>dmpeers</code></dt>
 <dd>A slightly different peer summary list. Identical to the output of the <code>peers</code> command, except for the character in the leftmost column. Characters only appear beside peers which were included in the final stage of the clock selection algorithm. A <code>46</code> indicates that this peer was cast off in the falseticker detection, while a <code>+</code> indicates that the peer made it through. A <code>*</code> denotes the peer the server is currently synchronizing with.</dd>
@@ -113,15 +109,12 @@ description: "ntpdc – special NTP query program"
 <p> Authenticated requests always include a timestamp in the packet data, which is included in the computation of the authentication code. This timestamp is compared by the server to its receive time stamp. If they differ by more than a small amount the request is rejected. This is done for two reasons. First, it makes simple replay attacks on the server, by someone who might be able to overhear traffic on your LAN, much more difficult. Second, it makes it more difficult to request configuration changes to your server from topologically remote hosts. While the reconfiguration facility will work well with a server on the local host, and may work adequately between time-synchronized hosts on the same LAN, it will work very poorly for more distant hosts. As such, if reasonable passwords are chosen, care is taken in the distribution and protection of keys and appropriate source address restrictions are applied, the run time reconfiguration facility should provide an adequate level of security. </p>
 <p> The following commands all make authenticated requests. </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>addpeer </code><i>peer_address</i><code> [ </code><i>keyid</i><code> ] [ </code><i>version</i><code> ] [ minpoll# | prefer | iburst | burst | minpoll </code><i>N</i><code> | maxpoll </code><i>N</i><code> [&#8230;] ]</code></dt>
-<dd>
-</dd><dt><code>addpeer </code><i>peer_address</i><code> [ prefer | iburst | burst | minpoll </code><i>N</i><code> | maxpoll </code><i>N</i><code> | keyid</code><i>N</i><code> | version </code><i>N</i><code> [&#8230;] ]</code></dt>
+<dt><code>addpeer </code><i>peer_address</i><code> [ prefer | iburst | burst | minpoll </code><i>N</i><code> | maxpoll </code><i>N</i><code> | keyid</code><i>N</i><code> | version </code><i>N</i><code> [&#8230;] ]</code></dt>
 <dd>Add a configured peer association at the given address and operating in symmetric active mode. Note that an existing association with the same peer may be deleted when this command is executed, or may simply be converted to conform to the new configuration, as appropriate. If the <code>keyid</code> is nonzero, all outgoing packets to the remote server will have an authentication field attached encrypted with this key. If the value is 0 (or not given) no authentication will be done. If ntpdc&#8217;s key number has not yet been set (<i>e.g.,</i> by the keyid command), it will be set to this value. The <code>version#</code> can be 1 through 4 and defaults to 3. The remaining options are either a numeric value for <code>minpoll</code> or literals <code>prefer</code>, <code>iburst</code>, <code>burst</code>, <code>minpoll </code><i>N</i>, <code>keyid </code><i>N</i>, <code>version </code> <i>N</i>, or <code>maxpoll </code><i>N</i> (where <i>N</i> is a numeric value), and have the action as specified in the <code>peer</code> configuration file command of ntpd. See the Server Options page for further information. Each flag (or its absence) replaces the previous setting. The <code>prefer</code> keyword indicates a preferred peer (and thus will be used primarily for clock synchronisation if possible). The preferred peer also determines the validity of the PPS signal &#8211; if the preferred peer is suitable for synchronisation so is the PPS signal. The <code>dynamic</code> keyword allows association configuration even when no suitable network interface is found at configuration time. The dynamic interface update mechanism may complete the configuration when new interfaces appear (e.g. WLAN/PPP interfaces) at a later time and thus render the association operable.</dd>
 <dt><code>addserver </code><i>peer_address</i><code> [ </code><i>keyid</i><code> ] [ </code><i>version</i><code> ] [ minpoll# | prefer | iburst | burst | minpoll </code><i>N</i><code> | maxpoll </code><i>N</i><code> [&#8230;] ]</code></dt>
-<dd>
-</dd><dt><code>addserver </code><i>peer_address</i><code> [ prefer | iburst | burst | minpoll </code><i>N</i><code> | maxpoll </code><i>N</i><code> | keyid</code><i>N</i><code> | version </code><i>N</i><code> [&#8230;] ]</code></dt>
+<dt><code>addserver </code><i>peer_address</i><code> [ prefer | iburst | burst | minpoll </code><i>N</i><code> | maxpoll </code><i>N</i><code> | keyid</code><i>N</i><code> | version </code><i>N</i><code> [&#8230;] ]</code></dt>
 <dd>Identical to the addpeer command, except that the operating mode is client.</dd>
 <dt><code>broadcast </code><i>peer_address</i><code> [ </code><i>keyid</i><code> ] [ </code><i>version</i><code> ] [ </code><i>prefer</i><code> ]</code></dt>
 <dd>Identical to the addpeer command, except that the operating mode is broadcast. In this case a valid non-zero key identifier and key are required. The <code>peer_address</code> parameter can be the broadcast address of the local network or a multicast group address assigned to NTP. If a multicast address, a multicast-capable kernel is required.</dd>
@@ -130,8 +123,7 @@ description: "ntpdc – special NTP query program"
 <dt><code>fudge </code><i>peer_address</i><code> [ </code><i>time1</i><code> ] [ </code><i>time2</i><code> ] [ </code><i>stratum</i><code> ] [ </code><i>refid</i><code> ]</code></dt>
 <dd>This command provides a way to set certain data for a reference clock. See the source listing for further information.</dd>
 <dt><code>enable [ auth | bclient | calibrate | kernel | monitor | ntp | pps | stats]</code></dt>
-<dd>
-</dd><dt><code>disable [ auth | bclient | calibrate | kernel | monitor | ntp | pps | stats]</code></dt>
+<dt><code>disable [ auth | bclient | calibrate | kernel | monitor | ntp | pps | stats]</code></dt>
 <dd>These commands operate in the same way as the <code>enable</code> and <code>disable</code> configuration file commands of <code>ntpd</code>46 See the Miscellaneous Options page for further information.</dd>
 <dt><code>restrict </code><i>address mask flag</i><code> [ </code><i>flag</i><code> ]</code></dt>
 <dd>This command operates in the same way as the <code>restrict</code> configuration file commands of <code>ntpd</code>46</dd>
@@ -142,8 +134,7 @@ description: "ntpdc – special NTP query program"
 <dt><code>readkeys</code></dt>
 <dd>Causes the current set of authentication keys to be purged and a new set to be obtained by rereading the keys file (which must have been specified in the <code>ntpd</code> configuration file). This allows encryption keys to be changed without restarting the server.</dd>
 <dt><code>trustedkey </code><i>keyid</i><code> [&#8230;]</code></dt>
-<dd>
-</dd><dt><code>untrustedkey </code><i>keyid</i><code> [&#8230;]</code></dt>
+<dt><code>untrustedkey </code><i>keyid</i><code> [&#8230;]</code></dt>
 <dd>These commands operate in the same way as the <code>trustedkey</code> and <code>untrustedkey</code> configuration file commands of <code>ntpd</code>46</dd>
 <dt><code>authinfo</code></dt>
 <dd>Returns information concerning the authentication module, including known keys and counts of encryptions and decryptions which have been done.</dd>

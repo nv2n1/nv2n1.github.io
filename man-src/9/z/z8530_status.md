@@ -13,8 +13,7 @@ description: "z8530_status – Handle a PIO status exception"
 <h2>Arguments</h2>
 <p><i>chan</i></p>
 <dl>
-<dd>
-</dd><dd>Z8530 channel to process</dd></dl>
+<dd>Z8530 channel to process</dd></dl>
 <h2>Description</h2>
 <p>A status event occurred in PIO synchronous mode. There are several reasons the chip will bother us here. A transmit underrun means we failed to feed the chip fast enough and just broke a packet. A DCD change is a line up or down.</p>
 <h2>Author</h2>

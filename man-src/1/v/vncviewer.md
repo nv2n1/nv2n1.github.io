@@ -16,8 +16,7 @@ description: "vncviewer – VNC viewer for X"
 <p> <code>vncviewer</code> is a viewer (client) for Virtual Network Computing. This manual page documents version 4 for the X window system. </p>
 <p> If you run the viewer with no arguments it will prompt you for a VNC server to connect to. Alternatively, specify the VNC server as an argument, e.g.: </p>
 <dl>
-<dt>
-</dt><dd> vncviewer snoopy:2</dd></dl>
+<dd> vncviewer snoopy:2</dd></dl>
 <p> where &#8216;snoopy&#8217; is the name of the machine, and &#8216;2&#8217; is the display number of the VNC server on that machine. Either the machine name or display number can be omitted. So for example &quot;:1&quot; means display number 1 on the same machine, and &quot;snoopy&quot; means &quot;snoopy:0&quot; i.e. display 0 on machine &quot;snoopy&quot;. </p>
 <p> If the VNC server is successfully contacted, you will be prompted for a password to authenticate you. If the password is correct, a window will appear showing the desktop of the VNC server. </p>
 <h2>AUTOMATIC PROTOCOL SELECTION</h2>

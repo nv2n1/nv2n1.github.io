@@ -5,6 +5,7 @@ name: "expr"
 section: "3"
 letter: "e"
 url: "/docs/linux/man/3-expr/"
+description: "expr - c-like expression library"
 ---
 
 expr - c-like expression library
@@ -14,8 +15,7 @@ expr - c-like expression library
  
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;graphviz/expr.h&gt;
 Expr_t *exopen(Exdisc_t *);
 Excc_t *exccopen(Expr_t *, Exccdisc_t *);

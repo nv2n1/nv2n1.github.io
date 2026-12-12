@@ -14,19 +14,19 @@ description: "rhn_register – Connect to Red Hat Satellite."
 <p><code>rhn_register</code> is a client program that registers your system with &quot;<code>Red Hat Satellite</code>&quot;. After registering, your system can receive software updates, install new software, and remotely manage your system. It can run both in graphical and text modes. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Increase the debugging output. </dd>
-<dt><code>&#8211;proxy=PROXY</code></dt>
+<dt><code>--proxy=PROXY</code></dt>
 <dd>Specify an http proxy to use. </dd>
-<dt><code>&#8211;proxyUser=PROXYUSER</code></dt>
+<dt><code>--proxyUser=PROXYUSER</code></dt>
 <dd>Specify a username to use for an authenticated proxy. This option must be used in conjunction with <code>proxyPassword</code>. </dd>
-<dt><code>&#8211;proxyPassword=PROXYPASSWORD</code></dt>
+<dt><code>--proxyPassword=PROXYPASSWORD</code></dt>
 <dd>Specify a password to use for an authenticated proxy. This option must be used in conjunction with <code>proxyUser</code>. </dd>
-<dt><code>&#8211;nox</code></dt>
+<dt><code>--nox</code></dt>
 <dd>Run in text mode. </dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Show the program&#8217;s version number and exit. </dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show a help message and exit. </dd>
 </dl>
 <h2>Files</h2>

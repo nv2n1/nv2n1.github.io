@@ -96,7 +96,7 @@ $ pycodestyle --statistics -qq Python-2.5/Lib
 612     W601 .has_key() is deprecated, use 'in'
 1188    W602 deprecated form of raising exception
 </pre>
-<p> You can also make <code>pycodestyle.py</code> show the error text in different formats by using <code>&#8211;format</code> having options default/pylint/custom: </p>
+<p> You can also make <code>pycodestyle.py</code> show the error text in different formats by using <code>--format</code> having options default/pylint/custom: </p>
 <pre><code>
 $ pycodestyle testsuite / E40.py-- format = default testsuite / E40.py : 2 : 10 : E401 multiple imports on one line $ pycodestyle testsuite / E40.py-- format = pylint
                                                                                                                                                                     testsuite /
@@ -1285,7 +1285,7 @@ max-line-length = 160
 </tr>
 </table>
 <p></center> </p>
-<p> <code>(*)</code> In the default configuration, the checks <code>E121</code>, <code>E123</code>, <code>E126</code>, <code>E133</code>, <code>E226</code>, <code>E241</code>, <code>E242</code>, <code>E704</code> and <code>W503</code> are ignored because they are not rules unanimously accepted, and <i>PEP 8</i> does not enforce them. The check <code>E133</code> is mutually exclusive with check <code>E123</code>. Use switch <code>&#8211;hang- closing</code> to report <code>E133</code> instead of <code>E123</code>. </p>
+<p> <code>(*)</code> In the default configuration, the checks <code>E121</code>, <code>E123</code>, <code>E126</code>, <code>E133</code>, <code>E226</code>, <code>E241</code>, <code>E242</code>, <code>E704</code> and <code>W503</code> are ignored because they are not rules unanimously accepted, and <i>PEP 8</i> does not enforce them. The check <code>E133</code> is mutually exclusive with check <code>E123</code>. Use switch <code>--hang- closing</code> to report <code>E133</code> instead of <code>E123</code>. </p>
 <p> <code>(^)</code> These checks can be disabled at the line level using the <code># noqa</code> special comment. This possibility should be reserved for special cases. <i>Special cases aren&#8217;t special enough to break the rules.</i> </p>
 <p> Note: most errors can be listed with such one-liner: </p>
 <pre>
@@ -1512,12 +1512,12 @@ def blank_lines(logical_line, blank_lines, indent_level, line_number)
 <dt>&bull;</dt>
 <dd> <code>previous_logical</code>: previous logical line </dd>
 <p> Check plugins can also maintain per-file state. If you need this, declare a parameter named <code>checker_state</code>. You will be passed a dict, which will be the same one for all lines in the same file but a different one for different files. Each check plugin gets its own dict, so you don&#8217;t need to worry about clobbering the state of other plugins. </p>
-<p> The docstring of each check function shall be the relevant part of text from <i>PEP 8</i>. It is printed if the user enables <code>&#8211;show-pep8</code>. Several docstrings contain examples directly from the <i>PEP 8</i> document. </p>
+<p> The docstring of each check function shall be the relevant part of text from <i>PEP 8</i>. It is printed if the user enables <code>--show-pep8</code>. Several docstrings contain examples directly from the <i>PEP 8</i> document. </p>
 <pre><code>
 Okay : spam(ham[1], {eggs : 2})
            E201 : spam(ham[1], {eggs : 2})
 </code></pre>
-<p> These examples are verified automatically when <code>pycodestyle.py</code> is run with the <code>&#8211;doctest</code> option. You can add examples for your own check functions. The format is simple: <code>&quot;Okay&quot;</code> or error/warning code followed by colon and space, the rest of the line is example source code. If you put <code>&#8216;r&#8217;</code> before the docstring, you can use <code>
+<p> These examples are verified automatically when <code>pycodestyle.py</code> is run with the <code>--doctest</code> option. You can add examples for your own check functions. The format is simple: <code>&quot;Okay&quot;</code> or error/warning code followed by colon and space, the rest of the line is example source code. If you put <code>&#8216;r&#8217;</code> before the docstring, you can use <code>
 </code> for newline and <code>	</code> for tab. </p>
 <p> Then be sure to pass the tests: </p>
 <pre>
@@ -1602,7 +1602,7 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <dt>&bull;</dt>
 <dd> Strip whitespace from around paths during normalization. (Issue #339 / #343)</dd>
 <dt>&bull;</dt>
-<dd> Update <code>&#8211;format</code> documentation. (Issue #198 / Pull Request #310)</dd>
+<dd> Update <code>--format</code> documentation. (Issue #198 / Pull Request #310)</dd>
 <dt>&bull;</dt>
 <dd> Add <code>.tox/</code> to default excludes. (Issue #335)</dd>
 <dt>&bull;</dt>
@@ -1612,7 +1612,7 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <dt>&bull;</dt>
 <dd> Allow trailing backslash if in an inline comment. (Issue #374)</dd>
 <dt>&bull;</dt>
-<dd> If <code>&#8211;config</code> is used, only that configuration is processed. Otherwise, merge the user and local configurations are merged. (Issue #368 / #369) </dd>
+<dd> If <code>--config</code> is used, only that configuration is processed. Otherwise, merge the user and local configurations are merged. (Issue #368 / #369) </dd>
 <p> Bug fixes:</p>
 <dt>&bull;</dt>
 <dd> Don&#8217;t crash if Checker.build_tokens_line() returns None. (Issue #306)</dd>
@@ -1674,7 +1674,7 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <dt>&bull;</dt>
 <dd> Fix E501 not detected in comments with Python 2.5.</dd>
 <dt>&bull;</dt>
-<dd> Fix caret position with <code>&#8211;show-source</code> when line contains tabs.</dd></dl>
+<dd> Fix caret position with <code>--show-source</code> when line contains tabs.</dd></dl>
 <h3>1.5.1 (2014-03-27)</h3>
 <p> Bug fixes:</p>
 <dl>
@@ -1703,7 +1703,7 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <dt>&bull;</dt>
 <dd> Allow the checkers to report errors on empty files. (Issue #240)</dd>
 <dt>&bull;</dt>
-<dd> Fix ignoring too many checks when <code>&#8211;select</code> is used with codes declared in a flake8 extension. (Issue #216)</dd>
+<dd> Fix ignoring too many checks when <code>--select</code> is used with codes declared in a flake8 extension. (Issue #216)</dd>
 <dt>&bull;</dt>
 <dd> Fix regression with multiple brackets. (Issue #214)</dd>
 <dt>&bull;</dt>
@@ -1730,11 +1730,11 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <dt>&bull;</dt>
 <dd> When both a <code>tox.ini</code> and a <code>setup.cfg</code> are present in the project directory, merge their contents. The <code>tox.ini</code> file takes precedence (same as before). (Issue #182)</dd>
 <dt>&bull;</dt>
-<dd> Give priority to <code>&#8211;select</code> over <code>&#8211;ignore</code>. (Issue #188)</dd>
+<dd> Give priority to <code>--select</code> over <code>--ignore</code>. (Issue #188)</dd>
 <dt>&bull;</dt>
 <dd> Compare full path when excluding a file. (Issue #186)</dd>
 <dt>&bull;</dt>
-<dd> New option <code>&#8211;hang-closing</code> to switch to the alternative style of closing bracket indentation for hanging indent. Add error E133 for closing bracket which is missing indentation. (Issue #103)</dd>
+<dd> New option <code>--hang-closing</code> to switch to the alternative style of closing bracket indentation for hanging indent. Add error E133 for closing bracket which is missing indentation. (Issue #103)</dd>
 <dt>&bull;</dt>
 <dd> Accept both styles of closing bracket indentation for hanging indent. Do not report error E123 in the default configuration. (Issue #103) </dd>
 <p> Bug fixes:</p>
@@ -1753,7 +1753,7 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <h3>1.4.5 (2013-03-06)</h3>
 <dl>
 <dt>&bull;</dt>
-<dd> When no path is specified, do not try to read from stdin. The feature was added in 1.4.3, but it is not supported on Windows. Use <code>&#8211;</code> filename argument to read from stdin. This usage is supported since 1.3.4. (Issue #170)</dd>
+<dd> When no path is specified, do not try to read from stdin. The feature was added in 1.4.3, but it is not supported on Windows. Use <code>--</code> filename argument to read from stdin. This usage is supported since 1.3.4. (Issue #170)</dd>
 <dt>&bull;</dt>
 <dd> Do not require <code>setuptools</code> in setup.py. It works around an issue with <code>pip</code> and Python 3. (Issue #172)</dd>
 <dt>&bull;</dt>
@@ -1775,13 +1775,13 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <dt>&bull;</dt>
 <dd> Fix a false positive E128 for continuation line indentation with tabs.</dd>
 <dt>&bull;</dt>
-<dd> Fix regression with the <code>&#8211;diff</code> option. (Issue #169)</dd>
+<dd> Fix regression with the <code>--diff</code> option. (Issue #169)</dd>
 <dt>&bull;</dt>
 <dd> Fix the <code>TestReport</code> class to print the unexpected warnings and errors.</dd></dl>
 <h3>1.4.3 (2013-02-22)</h3>
 <dl>
 <dt>&bull;</dt>
-<dd> Hide the <code>&#8211;doctest</code> and <code>&#8211;testsuite</code> options when installed.</dd>
+<dd> Hide the <code>--doctest</code> and <code>--testsuite</code> options when installed.</dd>
 <dt>&bull;</dt>
 <dd> Fix crash with AST checkers when the syntax is invalid. (Issue #160)</dd>
 <dt>&bull;</dt>
@@ -1821,7 +1821,7 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <h3>1.4 (2012-12-22)</h3>
 <dl>
 <dt>&bull;</dt>
-<dd> Report E226 instead of E225 for optional whitespace around common operators (<code>*</code>, <code>**</code>, <code>/</code>, <code>+</code> and <code>&#8211;</code>). This new error code is ignored in the default configuration because PEP 8 recommends to &quot;use your own judgement&quot;. (Issue #96)</dd>
+<dd> Report E226 instead of E225 for optional whitespace around common operators (<code>*</code>, <code>**</code>, <code>/</code>, <code>+</code> and <code>--</code>). This new error code is ignored in the default configuration because PEP 8 recommends to &quot;use your own judgement&quot;. (Issue #96)</dd>
 <dt>&bull;</dt>
 <dd> Lines with a <code># nopep8</code> at the end will not issue errors on line length E501 or continuation line indentation E12*. (Issue #27)</dd>
 <dt>&bull;</dt>
@@ -1848,11 +1848,11 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <dt>&bull;</dt>
 <dd> Fix false positive E221 when operator is preceded by a comma. (Issue #135)</dd>
 <dt>&bull;</dt>
-<dd> Fix <code>&#8211;diff</code> failing on one-line hunk. (Issue #137)</dd>
+<dd> Fix <code>--diff</code> failing on one-line hunk. (Issue #137)</dd>
 <dt>&bull;</dt>
-<dd> Fix the <code>&#8211;exclude</code> switch for directory paths. (Issue #111)</dd>
+<dd> Fix the <code>--exclude</code> switch for directory paths. (Issue #111)</dd>
 <dt>&bull;</dt>
-<dd> Use <code>&#8211;</code> filename to read from standard input. (Issue #128)</dd></dl>
+<dd> Use <code>--</code> filename to read from standard input. (Issue #128)</dd></dl>
 <h3>1.3.3 (2012-06-27)</h3>
 <dl>
 <dt>&bull;</dt>
@@ -1860,7 +1860,7 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <h3>1.3.2 (2012-06-26)</h3>
 <dl>
 <dt>&bull;</dt>
-<dd> Revert to the previous behaviour for <code>&#8211;show-pep8</code>: do not imply <code>&#8211;first</code>. (Issue #89)</dd>
+<dd> Revert to the previous behaviour for <code>--show-pep8</code>: do not imply <code>--first</code>. (Issue #89)</dd>
 <dt>&bull;</dt>
 <dd> Add E902 for IO errors. (Issue #87)</dd>
 <dt>&bull;</dt>
@@ -1903,11 +1903,11 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <dt>&bull;</dt>
 <dd> Fix E127 and E128 for continuation line indentation. (Issue #74)</dd>
 <dt>&bull;</dt>
-<dd> New option <code>&#8211;format</code> to customize the error format. (Issue #23)</dd>
+<dd> New option <code>--format</code> to customize the error format. (Issue #23)</dd>
 <dt>&bull;</dt>
-<dd> New option <code>&#8211;diff</code> to check only modified code. The unified diff is read from STDIN. Example: <code>hg diff | pep8 &#8211;diff</code> (Issue #39)</dd>
+<dd> New option <code>--diff</code> to check only modified code. The unified diff is read from STDIN. Example: <code>hg diff | pep8 --diff</code> (Issue #39)</dd>
 <dt>&bull;</dt>
-<dd> Correctly report the count of failures and set the exit code to 1 when the <code>&#8211;doctest</code> or the <code>&#8211;testsuite</code> fails.</dd>
+<dd> Correctly report the count of failures and set the exit code to 1 when the <code>--doctest</code> or the <code>--testsuite</code> fails.</dd>
 <dt>&bull;</dt>
 <dd> Correctly detect the encoding in Python 3. (Issue #69)</dd>
 <dt>&bull;</dt>
@@ -1915,7 +1915,7 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <h3>1.2 (2012-06-01)</h3>
 <dl>
 <dt>&bull;</dt>
-<dd> Add E121 through E128 for continuation line indentation. These checks are disabled by default. If you want to force all checks, use switch <code>&#8211;select=E,W</code>. Patch by Sam Vilain. (Issue #64)</dd>
+<dd> Add E121 through E128 for continuation line indentation. These checks are disabled by default. If you want to force all checks, use switch <code>--select=E,W</code>. Patch by Sam Vilain. (Issue #64)</dd>
 <dt>&bull;</dt>
 <dd> Add E721 for direct type comparisons. (Issue #47)</dd>
 <dt>&bull;</dt>
@@ -1925,11 +1925,11 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <dt>&bull;</dt>
 <dd> Add E502 for explicit line join between brackets.</dd>
 <dt>&bull;</dt>
-<dd> Fix E901 when printing source with <code>&#8211;show-source</code>.</dd>
+<dd> Fix E901 when printing source with <code>--show-source</code>.</dd>
 <dt>&bull;</dt>
 <dd> Report all errors for each checker, instead of reporting only the first occurrence for each line.</dd>
 <dt>&bull;</dt>
-<dd> Option <code>&#8211;show-pep8</code> implies <code>&#8211;first</code>.</dd></dl>
+<dd> Option <code>--show-pep8</code> implies <code>--first</code>.</dd></dl>
 <h3>1.1 (2012-05-24)</h3>
 <dl>
 <dt>&bull;</dt>
@@ -1951,9 +1951,9 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <h3>0.7.0 (2012-03-26)</h3>
 <dl>
 <dt>&bull;</dt>
-<dd> Now <code>&#8211;first</code> prints only the first occurrence of each error. The <code>&#8211;repeat</code> flag becomes obsolete because it is the default behaviour. (Issue #6)</dd>
+<dd> Now <code>--first</code> prints only the first occurrence of each error. The <code>--repeat</code> flag becomes obsolete because it is the default behaviour. (Issue #6)</dd>
 <dt>&bull;</dt>
-<dd> Allow specifying <code>&#8211;max-line-length</code>. (Issue #36)</dd>
+<dd> Allow specifying <code>--max-line-length</code>. (Issue #36)</dd>
 <dt>&bull;</dt>
 <dd> Make the shebang more flexible. (Issue #26)</dd>
 <dt>&bull;</dt>
@@ -1963,7 +1963,7 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <dt>&bull;</dt>
 <dd> Add PyPI classifiers. (Issue #43)</dd>
 <dt>&bull;</dt>
-<dd> Fix the <code>&#8211;exclude</code> option. (Issue #48)</dd>
+<dd> Fix the <code>--exclude</code> option. (Issue #48)</dd>
 <dt>&bull;</dt>
 <dd> Fix W602, accept <code>raise</code> with 3 arguments. (Issue #34)</dd>
 <dt>&bull;</dt>
@@ -1987,7 +1987,7 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <dt>&bull;</dt>
 <dd> Exit code is always 1 if any error or warning is found. (Issue #10)</dd>
 <dt>&bull;</dt>
-<dd> <code>&#8211;ignore</code> checks are now really ignored, especially in conjunction with <code>&#8211;count</code>. (Issue #8)</dd>
+<dd> <code>--ignore</code> checks are now really ignored, especially in conjunction with <code>--count</code>. (Issue #8)</dd>
 <dt>&bull;</dt>
 <dd> Blank lines with spaces yield W293 instead of W291: some developers want to ignore this warning and indent the blank lines to paste their code easily in the Python interpreter.</dd>
 <dt>&bull;</dt>
@@ -2007,17 +2007,17 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <h3>0.5.0 (2010-02-17)</h3>
 <dl>
 <dt>&bull;</dt>
-<dd> Changed the <code>&#8211;count</code> switch to print to sys.stderr and set exit code to 1 if any error or warning is found.</dd>
+<dd> Changed the <code>--count</code> switch to print to sys.stderr and set exit code to 1 if any error or warning is found.</dd>
 <dt>&bull;</dt>
-<dd> E241 and E242 are removed from the standard checks. If you want to include these checks, use switch <code>&#8211;select=E,W</code>. (Issue #4)</dd>
+<dd> E241 and E242 are removed from the standard checks. If you want to include these checks, use switch <code>--select=E,W</code>. (Issue #4)</dd>
 <dt>&bull;</dt>
 <dd> Blank line is not mandatory before the first class method or nested function definition, even if there&#8217;s a docstring. (Issue #1)</dd>
 <dt>&bull;</dt>
-<dd> Add the switch <code>&#8211;version</code>.</dd>
+<dd> Add the switch <code>--version</code>.</dd>
 <dt>&bull;</dt>
 <dd> Fix decoding errors with Python 3. (Issue #13 [1])</dd>
 <dt>&bull;</dt>
-<dd> Add <code>&#8211;select</code> option which is mirror of <code>&#8211;ignore</code>.</dd>
+<dd> Add <code>--select</code> option which is mirror of <code>--ignore</code>.</dd>
 <dt>&bull;</dt>
 <dd> Add checks E261 and E262 for spaces before inline comments.</dd>
 <dt>&bull;</dt>
@@ -2047,7 +2047,7 @@ $ python pycodestyle.py --verbose pycodestyle.py
 <dt>&bull;</dt>
 <dd> New and greatly expanded self tests.</dd>
 <dt>&bull;</dt>
-<dd> Added <code>&#8211;count</code> option to print the total number of errors and warnings.</dd>
+<dd> Added <code>--count</code> option to print the total number of errors and warnings.</dd>
 <dt>&bull;</dt>
 <dd> Further improvements to the handling of comments and blank lines. (Issue #1 [1] and others changes.)</dd>
 <dt>&bull;</dt>

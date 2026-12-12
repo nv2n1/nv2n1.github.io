@@ -4,6 +4,7 @@ name: "stdshared_ptrswap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_ptrswap/"
+description: "std::shared_ptr<T>::swap - std::shared_ptr<T>::swap"
 ---
 
 std::shared_ptr&lt;T&gt;::swap - std::shared_ptr&lt;T&gt;::swap

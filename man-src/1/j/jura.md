@@ -33,7 +33,7 @@ description: "jura – Job Usage Reporter of ARC"
 <dl>
 <dt><code>ctrl_dir</code></dt>
 <dd>
-&nbsp;<wbr>The A-REX control directory for a mapped local UNIX user</dd></dl>
+&nbsp;The A-REX control directory for a mapped local UNIX user</dd></dl>
 <h2>EXTENDED DESCRIPTION</h2>
 <p> Normally, <code>jura</code> is invoked by A-REX periodically with the appropriate command line arguments, but it can also be executed interactively. </p>
 <p> Job log files, i.e. files produced by A-REX for each job and stored under <i>&lt;ctrl_dir&gt;/logs</i> contain various usage data and configuration options for accounting (see NORDUGRID-TECH-24 for details of their content). These files are parsed by <code>jura</code>, converted into UR format, and submitted in batches to reporting destinations. A destination is a resource usage logging service; currently SGAS LUTS and CAR 1.2 message propagation are supported. Job log files older than the expiration time specified with the <code>-E</code> option are deleted without parsing. </p>

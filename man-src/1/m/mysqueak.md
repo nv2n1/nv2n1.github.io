@@ -21,6 +21,5 @@ description: "mysqueak – desktop frontend to Squeak"
 <h2>FILES</h2>
 <p> <i>~/MySqueak</i></p>
 <dl>
-<dt>
-</dt><dd> the user&#8217;s copies of a squeak.image, squeak.changes, and squeak.sources are kept here. </dd>
+<dd> the user&#8217;s copies of a squeak.image, squeak.changes, and squeak.sources are kept here. </dd>
 </dl>

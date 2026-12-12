@@ -13,8 +13,7 @@ description: "encode_rs8 – Calculate the parity for data values (8bit data wid
 <h2>Arguments</h2>
 <p><i>rs</i></p>
 <dl>
-<dd>
-</dd><dd>the rs control structure</dd></dl>
+<dd>the rs control structure</dd></dl>
 <p> <i>data</i></p>
 <dl>
 <dd>data field of a given type</dd></dl>

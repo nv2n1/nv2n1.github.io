@@ -4,6 +4,7 @@ name: "vfs_test_lock"
 section: "9"
 letter: "v"
 url: "/docs/linux/man/9-vfs_test_lock/"
+description: "vfs_test_lock - test file byte range lock"
 ---
 
 vfs_test_lock - test file byte range lock
@@ -15,7 +16,7 @@ vfs_test_lock - test file byte range lock
 <h2>Arguments</h2>
 
 <i>filp</i>
-<dl><dd></dd><dd>The file to test lock for</dd></dl>
+<dl><dd>The file to test lock for</dd></dl>
  
 
  <i>fl</i>

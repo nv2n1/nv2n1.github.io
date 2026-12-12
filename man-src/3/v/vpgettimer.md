@@ -14,14 +14,12 @@ description: "vpGetTimer, vpClearTimer – interval timer facility"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpGetTimer(</code><i>vpc, option, iptr</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>option;</i></dd>
 <dd>int *<i>iptr;</i>;  vpResult</dd>
 <dl>
 <dt> <code>vpClearTimer(</code><i>vpc, option</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>option;</i></dd></dl>
 <h2>Arguments</h2>
 <dl>

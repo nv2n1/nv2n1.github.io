@@ -4,6 +4,7 @@ name: "rpc_peeraddr2str"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_peeraddr2str/"
+description: "rpc_peeraddr2str - return remote peer address in printable format"
 ---
 
 rpc_peeraddr2str - return remote peer address in printable format
@@ -15,7 +16,7 @@ rpc_peeraddr2str - return remote peer address in printable format
 <h2>Arguments</h2>
 
 <i>clnt</i>
-<dl><dd></dd><dd>RPC client structure</dd></dl>
+<dl><dd>RPC client structure</dd></dl>
  
 
  <i>format</i>

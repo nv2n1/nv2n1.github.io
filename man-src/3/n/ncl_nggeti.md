@@ -4,6 +4,7 @@ name: "ncl_nggeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nggeti/"
+description: "NGGETI - Gets the current integer value of an internal parameter of Ngmisc of type INTEGER. See the ngmisc_params man page for a complete list of all the..."
 ---
 
 <pre><code>NGGETI -

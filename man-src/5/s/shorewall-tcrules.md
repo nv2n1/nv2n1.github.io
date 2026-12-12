@@ -100,15 +100,15 @@ SAME $FW 0.0.0.0/0 tcp 80,443</pre>
 <dd><i>shift</i> = 0 <code>src</code> and <code>dst</code> specify whether the mark is to be based on the source or destination address respectively. The selected address is first shifted right by <i>shift</i>, then LANDed with <i>mask1</i> and then LORed with <i>mask2</i>. The <i>shift</i> argument is intended to be used primarily with IPv6 addresses. </dd>
 <p> Example: IPMARK(src,0xff,0x10100)</p>
 <dd>Suppose that the source IP address is 192.168.4.3 =<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0xc0a80403;&nbsp;<wbr>then</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0xc0a80403;&nbsp;then</dd>
 <dd>0xc0a80403 &gt;&gt; 0 = 0xc0a80403</dd>
 <dd>0xc0a80403 LAND 0xFF = 0x03</dd>
 <dd>0x03 LOR 0x0x10100 = 0x10103 or class ID<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1:103 It is important to realize that, while class IDs are composed of a <i>major</i> and a <i>minor</i> value, the set of values must be unique. That is, the same numeric value cannot be used as both a <i>major</i> and a <i>minor</i> number for the same interface unless class nesting occurs (which is not currently possible with Shorewall). You should keep this in mind when deciding how to map IP addresses to class IDs. </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1:103 It is important to realize that, while class IDs are composed of a <i>major</i> and a <i>minor</i> value, the set of values must be unique. That is, the same numeric value cannot be used as both a <i>major</i> and a <i>minor</i> number for the same interface unless class nesting occurs (which is not currently possible with Shorewall). You should keep this in mind when deciding how to map IP addresses to class IDs. </dd>
 <p> For example, suppose that your internal network is 192.168.1.0/29 (host IP addresses 192.168.1.1 &#8211; 192.168.1.6). Your first notion might be to use IPMARK(src,0xFF,0x10000) so as to produce class IDs 1:1 through 1:6. But 1:1 is an invalid class ID since the <i>major</i> and <i>minor</i> classes are equal. So you might chose instent to use IPMARK(src,0xFF,0x10100) as in the example above so that all of your <i>minor</i> classes will have a value &gt; 256.</dl>
 </dl>
 </dl>
-<p> <code>SOURCE</code> &#8211; {<code>&#8211;</code>|{<i>interface</i>|<code>$FW</code>}|[{<i>interface</i>|<code>$FW</code>}:]<i>address-or-range</i>[<code>,</code><i>address-or-range</i>]&#8230;}[<i>exclusion</i>]</p>
+<p> <code>SOURCE</code> &#8211; {<code>--</code>|{<i>interface</i>|<code>$FW</code>}|[{<i>interface</i>|<code>$FW</code>}:]<i>address-or-range</i>[<code>,</code><i>address-or-range</i>]&#8230;}[<i>exclusion</i>]</p>
 <dl>
 <dd>May be: </dd>
 <dl>
@@ -128,7 +128,7 @@ SAME $FW 0.0.0.0/0 tcp 80,443</pre>
 <p> Example: ~00-A0-C9-15-39-78 </p>
 <p> You may exclude certain hosts from the set already defined through use of an <i>exclusion</i> (see <i>shorewall-exclusion</i>[5](5)).</dl>
 </dl>
-<p> <code>DEST</code> &#8211; {<code>&#8211;</code>|{<i>interface</i>|[<i>interface</i>:]<i>address-or-range</i>[<code>,</code><i>address-or-range</i>]&#8230;}[<i>exclusion</i>]</p>
+<p> <code>DEST</code> &#8211; {<code>--</code>|{<i>interface</i>|[<i>interface</i>:]<i>address-or-range</i>[<code>,</code><i>address-or-range</i>]&#8230;}[<i>exclusion</i>]</p>
 <dl>
 <dd>May be: </dd>
 <dl>
@@ -138,15 +138,15 @@ SAME $FW 0.0.0.0/0 tcp 80,443</pre>
 <dl>
 <dd>You may exclude certain hosts from the set already defined through use of an <i>exclusion</i> (see <i>shorewall-exclusion</i>[5](5)).</dd></dl>
 </dl>
-<p> <code>PROTO</code> &#8211; {<code>&#8211;</code>|<code>tcp:syn</code>|<code>ipp2p</code>|<code>ipp2p:udp</code>|<code>ipp2p:all</code>|<i>protocol-number</i>|<i>protocol-name</i>|<code>all}</code></p>
+<p> <code>PROTO</code> &#8211; {<code>--</code>|<code>tcp:syn</code>|<code>ipp2p</code>|<code>ipp2p:udp</code>|<code>ipp2p:all</code>|<i>protocol-number</i>|<i>protocol-name</i>|<code>all}</code></p>
 <dl>
 <dd>Protocol &#8211; <code>ipp2p</code> requires ipp2p match support in your kernel and iptables.</dd></dl>
-<p> <code>PORT(S)</code> (Optional) &#8211; [<code>&#8211;</code>|<i>port-name-number-or-range</i>[<code>,</code><i>port-name-number-or-range</i>]&#8230;]</p>
+<p> <code>PORT(S)</code> (Optional) &#8211; [<code>--</code>|<i>port-name-number-or-range</i>[<code>,</code><i>port-name-number-or-range</i>]&#8230;]</p>
 <dl>
 <dd>Destination Ports. A comma-separated list of Port names (from <a href="/docs/linux/man/5-services/">services</a>(5)), <i>port number</i>s or <i>port range</i>s; if the protocol is <code>icmp</code>, this column is interpreted as the destination icmp-type(s). ICMP types may be specified as a numeric type, a numberic type and code separated by a slash (e.g., 3/4), or a typename. See <i><a rel="nofollow" href="http://www.shorewall.net/configuration_file_basics.htm#ICMP">http://www.shorewall.net/configuration_file_basics.htm#ICMP</a></i>. </dd>
 <p> If the protocol is <code>ipp2p</code>, this column is interpreted as an ipp2p option without the leading &quot;&#8211;&quot; (example <code>bit</code> for bit-torrent). If no PORT is given, <code>ipp2p</code> is assumed. </p>
 <p> This column is ignored if PROTOCOL = all but must be entered if any of the following field is supplied. In that case, it is suggested that this field contain &quot;-&quot;</dl>
-<p> <code>SOURCE PORT(S)</code> (Optional) &#8211; [<code>&#8211;</code>|<i>port-name-number-or-range</i>[<code>,</code><i>port-name-number-or-range</i>]&#8230;]</p>
+<p> <code>SOURCE PORT(S)</code> (Optional) &#8211; [<code>--</code>|<i>port-name-number-or-range</i>[<code>,</code><i>port-name-number-or-range</i>]&#8230;]</p>
 <dl>
 <dd>Source port(s). If omitted, any source port is acceptable. Specified as a comma-separated list of port names, port numbers or port ranges.</dd></dl>
 <p> <code>USER</code> (Optional) &#8211; [<code>!</code>][<i>user-name-or-number</i>][<code>:</code><i>group-name-or-number</i>][<code>+</code><i>program-name</i>]</p>
@@ -206,7 +206,7 @@ SAME $FW 0.0.0.0/0 tcp 80,443</pre>
 <p> A packet matches if the the packet/byte count is within the range defined by <i>min</i> and <i>max</i> (unless ! is given in which case, a packet matches if the packet/byte count is not within the range). <i>min</i> is an integer which defines the beginning of the byte/packet range. <i>max</i> is an integer which defines the end of the byte/packet range; if omitted, only the beginning of the range is checked. The first letter gives the direction which the range refers to:<code>O</code> &#8211; The original direction of the connection. .sp &#8211; The opposite direction from the original connection. .sp <code>B</code> &#8211; The total of both directions. </p>
 <p> If omitted, <code>B</code> is assumed. </p>
 <p> The second letter determines what the range refers to.<code>B</code> &#8211; Bytes .sp <code>P</code> &#8211; Packets .sp <code>A</code> &#8211; Average packet size.If omitted, <code>B</code> is assumed.</dl>
-<p> <code>HELPER &#8211; </code><i>helper</i></p>
+<p> <code>HELPER -- </code><i>helper</i></p>
 <dl>
 <dd>Names a Netfiler protocol helper module such as <code>ftp</code>, <code>sip</code>, <code>amanda</code>, etc. A packet will match if it was accepted by the named helper module. You can also append &quot;-&quot; and a port number to the helper module name (e.g., <code>ftp-21</code>) to specify the port number that the original connection was made on. </dd>
 <p> Example: Mark all FTP data connections with mark 4: </p>

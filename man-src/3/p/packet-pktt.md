@@ -12,17 +12,17 @@ description: "packet.pktt – Packet trace module"
 <p>The Packet trace module is a python module that takes a trace file created by tcpdump and unpacks the contents of each packet. You can decode one packet at a time, or do a search for specific packets. The main difference between these modules and other tools used to decode trace files is that you can use this module to completely automate your tests. </p>
 <p> How does it work? It opens the trace file and reads one record at a time keeping track where each record starts. This way, very large trace files can be opened without having to wait for the file to load and avoid loading the whole file into memory. </p>
 <p> Packet layers supported:<br/>
-&nbsp;<wbr>&#8211; ETHERNET II&nbsp;<wbr>(RFC 894)<br/>
-&nbsp;<wbr>&#8211; IP layer&nbsp;<wbr>(supports IPv4 and IPv6)<br/>
-&nbsp;<wbr>&#8211; UDP layer<br/>
-&nbsp;<wbr>&#8211; TCP layer<br/>
-&nbsp;<wbr>&#8211; RPC layer<br/>
-&nbsp;<wbr>&#8211; NFS v4.0<br/>
-&nbsp;<wbr>&#8211; NFS v4.1 including pNFS file layouts<br/>
-&nbsp;<wbr>&#8211; NFS v4.2<br/>
-&nbsp;<wbr>&#8211; PORTMAP v2<br/>
-&nbsp;<wbr>&#8211; MOUNT v3<br/>
-&nbsp;<wbr>&#8211; NLM v4</p>
+&nbsp;&#8211; ETHERNET II&nbsp;(RFC 894)<br/>
+&nbsp;&#8211; IP layer&nbsp;(supports IPv4 and IPv6)<br/>
+&nbsp;&#8211; UDP layer<br/>
+&nbsp;&#8211; TCP layer<br/>
+&nbsp;&#8211; RPC layer<br/>
+&nbsp;&#8211; NFS v4.0<br/>
+&nbsp;&#8211; NFS v4.1 including pNFS file layouts<br/>
+&nbsp;&#8211; NFS v4.2<br/>
+&nbsp;&#8211; PORTMAP v2<br/>
+&nbsp;&#8211; MOUNT v3<br/>
+&nbsp;&#8211; NLM v4</p>
 <h2>Classes</h2>
 <h3>class Header(baseobj.BaseObj)</h3>
 <pre><code>Methods defined here:</code>
@@ -92,7 +92,7 @@ to the packet at the beginning of the search.
 </dt><dd>Rewind to index where matching started if match fails
 </dd><dt><code>reply:</code>
 </dt><dd>Match RPC replies of previously matched calls as well
-</dd></dl></dl><dl><dt></dt><dd>Examples:
+</dd></dl></dl><dl><dd>Examples:
  # Find the packet with both the ACK and SYN TCP flags set to 1
  pkt = x.match(&quot;TCP.flags.ACK == 1 and TCP.flags.SYN == 1&quot;)
  # Find the next NFS EXCHANGE_ID request

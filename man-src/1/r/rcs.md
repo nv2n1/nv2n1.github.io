@@ -29,15 +29,14 @@ description: "rcs – change RCS file attributes"
 <dt><code>-c</code><i>string</i></dt>
 <dd> Set the comment leader to <i>string</i>. An initial <code>ci</code>, or an <code>rcs -i</code> without <code>-c</code>, guesses the comment leader from the suffix of the working file name.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This option is obsolescent, since RCS normally uses the preceding <code>$Log$</code> line&#8217;s prefix when inserting log lines during checkout (see <code><a href="/docs/linux/man/1-co/">co</a></code>(1)). However, older versions of RCS use the comment leader instead of the <code>$Log$</code> line&#8217;s prefix, so if you plan to access a file with both old and new versions of RCS, make sure its comment leader matches its <code>$Log$</code> line prefix.</dd></dl>
 <dt><code>-k</code><i>subst</i></dt>
 <dd> Set the default keyword substitution to <i>subst</i>. The effect of keyword substitution is described in <code><a href="/docs/linux/man/1-co/">co</a></code>(1). Giving an explicit <code>-k</code> option to <code>co</code>, <code>rcsdiff</code>, and <code>rcsmerge</code> overrides this default. Beware <code>rcs -kv,</code> because <code>-kv</code> is incompatible with <code>co -l.</code> Use <code>rcs -kkv</code> to restore the normal default keyword substitution.</dd>
 <dt><code>-l</code>[<i>rev</i>]</dt>
 <dd> Lock the revision with number <i>rev</i>. If a branch is given, lock the latest revision on that branch. If <i>rev</i> is omitted, lock the latest revision on the default branch. Locking prevents overlapping changes. If someone else already holds the lock, the lock is broken as with <code>rcs -u</code> (see below).</dd>
 <dt><code>-u</code>[<i>rev</i>]</dt>
-<dd> Unlock the revision with number <i>rev</i>. If a branch is given, unlock the latest revision on that branch. If <i>rev</i> is omitted, remove the latest lock held by the caller. Normally, only the locker of a revision can unlock it. Somebody else unlocking a revision breaks the lock. If RCS was configured <code>&#8211;with-mailer</code>, then this causes a mail message to be sent to the original locker. The message contains a commentary solicited from the breaker. The commentary is terminated by end-of-file or by a line containing <code>.</code>&nbsp;<wbr>by itself.</dd>
+<dd> Unlock the revision with number <i>rev</i>. If a branch is given, unlock the latest revision on that branch. If <i>rev</i> is omitted, remove the latest lock held by the caller. Normally, only the locker of a revision can unlock it. Somebody else unlocking a revision breaks the lock. If RCS was configured <code>--with-mailer</code>, then this causes a mail message to be sent to the original locker. The message contains a commentary solicited from the breaker. The commentary is terminated by end-of-file or by a line containing <code>.</code>&nbsp;by itself.</dd>
 <dt><code>-L</code></dt>
 <dd> Set locking to <i>strict</i>. Strict locking means that the owner of an RCS file is not exempt from locking for checkin. This option should be used for files that are shared.</dd>
 <dt><code>-U</code></dt>
@@ -47,7 +46,7 @@ description: "rcs – change RCS file attributes"
 <dt><code>-M</code></dt>
 <dd> Do not send mail when breaking somebody else&#8217;s lock. This option is not meant for casual use; it is meant for programs that warn users by other means, and invoke <code>rcs -u</code> only as a low-level lock-breaking operation.</dd>
 <dt><code>-n</code><i>name</i>[<code>:</code>[<i>rev</i>]]</dt>
-<dd> Associate the symbolic name <i>name</i> with the branch or revision <i>rev</i>. Delete the symbolic name if both <code>:</code> and <i>rev</i> are omitted; otherwise, print an error message if <i>name</i> is already associated with another number. If <i>rev</i> is symbolic, it is expanded before association. A <i>rev</i> consisting of a branch number followed by a <code>.</code> stands for the current latest revision in the branch. A <code>:</code> with an empty <i>rev</i> stands for the current latest revision on the default branch, normally the trunk. For example, <code>rcs -n</code><i>name</i><code>: RCS/*</code> associates <i>name</i> with the current latest revision of all the named RCS files; this contrasts with <code>rcs -n</code><i>name</i><code>:$&nbsp;<wbr>RCS/*</code> which associates <i>name</i> with the revision numbers extracted from keyword strings in the corresponding working files.</dd>
+<dd> Associate the symbolic name <i>name</i> with the branch or revision <i>rev</i>. Delete the symbolic name if both <code>:</code> and <i>rev</i> are omitted; otherwise, print an error message if <i>name</i> is already associated with another number. If <i>rev</i> is symbolic, it is expanded before association. A <i>rev</i> consisting of a branch number followed by a <code>.</code> stands for the current latest revision in the branch. A <code>:</code> with an empty <i>rev</i> stands for the current latest revision on the default branch, normally the trunk. For example, <code>rcs -n</code><i>name</i><code>: RCS/*</code> associates <i>name</i> with the current latest revision of all the named RCS files; this contrasts with <code>rcs -n</code><i>name</i><code>:$&nbsp;RCS/*</code> which associates <i>name</i> with the revision numbers extracted from keyword strings in the corresponding working files.</dd>
 <dt><code>-N</code><i>name</i>[<code>:</code>[<i>rev</i>]]</dt>
 <dd> Act like <code>-n</code>, except override any previous assignment of <i>name</i>.</dd>
 <dt><code>-o</code><i>range</i></dt>
@@ -59,7 +58,7 @@ description: "rcs – change RCS file attributes"
 <dt><code>-s</code><i>state</i>[:<i>rev</i>]</dt>
 <dd> Set the state attribute of the revision <i>rev</i> to <i>state</i>. If <i>rev</i> is a branch number, assume the latest revision on that branch. If <i>rev</i> is omitted, assume the latest revision on the default branch. Any identifier is acceptable for <i>state</i>. A useful set of states is <code>Exp</code> (for experimental), <code>Stab</code> (for stable), and <code>Rel</code> (for released). By default, <code><a href="/docs/linux/man/1-ci/">ci</a></code>(1) sets the state of a revision to <code>Exp</code>.</dd>
 <dt><code>-t</code>[<i>file</i>]</dt>
-<dd> Write descriptive text from the contents of the named <i>file</i> into the RCS file, deleting the existing text. The <i>file</i> name cannot begin with <code>&#8211;</code>. If <i>file</i> is omitted, obtain the text from standard input, terminated by end-of-file or by a line containing <code>.</code>&nbsp;<wbr>by itself. Prompt for the text if interaction is possible; see <code>-I</code>. With <code>-i</code>, descriptive text is obtained even if <code>-t</code> is not given.</dd>
+<dd> Write descriptive text from the contents of the named <i>file</i> into the RCS file, deleting the existing text. The <i>file</i> name cannot begin with <code>--</code>. If <i>file</i> is omitted, obtain the text from standard input, terminated by end-of-file or by a line containing <code>.</code>&nbsp;by itself. Prompt for the text if interaction is possible; see <code>-I</code>. With <code>-i</code>, descriptive text is obtained even if <code>-t</code> is not given.</dd>
 <dt><code>-t-</code><i>string</i></dt>
 <dd> Write descriptive text from the <i>string</i> into the RCS file, deleting the existing text.</dd>
 <dt><code>-T</code></dt>
@@ -101,14 +100,12 @@ description: "rcs – change RCS file attributes"
 <p> Walter F. Tichy, RCS&#8211;A System for Version Control, <i>Software&#8211;Practice &amp; Experience</i> <code>15</code>, 7 (July 1985), 637-654. </p>
 <p> The full documentation for RCS is maintained as a Texinfo manual. If the <code><a href="/docs/linux/man/1-info/">info</a></code>(1) and RCS programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info rcs</code></dd></dl>
+<dd> <code>info rcs</code></dd></dl>
 <p> should give you access to the complete manual. Additionally, the RCS homepage:</p>
 <dl>
-<dt>
-</dt><dd> <code><a rel="nofollow" href="http://www.gnu.org/software/rcs/">http://www.gnu.org/software/rcs/</a></code></dd></dl>
+<dd> <code><a rel="nofollow" href="http://www.gnu.org/software/rcs/">http://www.gnu.org/software/rcs/</a></code></dd></dl>
 <p> has news and links to the latest release, development site, etc.</p>
 <h2>BUGS</h2>
 <p> A catastrophe (e.g. a system crash) can cause RCS to leave behind a semaphore file that causes later invocations of RCS to claim that the RCS file is in use. To fix this, remove the semaphore file. A semaphore file&#8217;s name typically begins with <code>,</code> or ends with <code>_</code>. </p>
-<p> The separator for revision ranges in the <code>-o</code> option used to be <code>&#8211;</code> instead of <code>:</code>, but this leads to confusion when symbolic names contain <code>&#8211;</code>. For backwards compatibility <code>rcs -o</code> still supports the old <code>&#8211;</code> separator, but it warns about this obsolete use. </p>
+<p> The separator for revision ranges in the <code>-o</code> option used to be <code>--</code> instead of <code>:</code>, but this leads to confusion when symbolic names contain <code>--</code>. For backwards compatibility <code>rcs -o</code> still supports the old <code>--</code> separator, but it warns about this obsolete use. </p>
 <p> Symbolic names need not refer to existing revisions or branches. For example, the <code>-o</code> option does not remove symbolic names for the outdated revisions; you must use <code>-n</code> to remove the names. </p>

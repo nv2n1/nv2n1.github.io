@@ -22,8 +22,8 @@ int ioctl(int fd, MTIOCPOS, (struct mtpos *)mt_pos);</code></pre>
 <p>The driver supports three <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) requests. Requests not recognized by the <code>st</code> driver are passed to the <code>SCSI</code> driver. The definitions below are from <i>/usr/include/linux/mtio.h</i>:</p>
 <h3>MTIOCTOP &#8212; perform a tape operation</h3>
 <p>This request takes an argument of type <i>(struct mtop&nbsp;*)</i>. Not all drives support all operations. The driver returns an <code>EIO</code> error if the drive rejects an operation. /* Structure for MTIOCTOP &#8211; mag tape op command: */ struct mtop {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;short&nbsp;<wbr>&nbsp;<wbr>&nbsp;mt_op;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;operations defined below&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mt_count;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;how many of them&nbsp;*/ }; Magnetic tape operations for normal tape use:</p>
+&nbsp;&nbsp;&nbsp;&nbsp;short&nbsp;&nbsp;&nbsp;mt_op;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;operations defined below&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mt_count;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;how many of them&nbsp;*/ }; Magnetic tape operations for normal tape use:</p>
 <dl>
 <dt><code>MTBSF</code></dt>
 <dd>Backward space over <i>mt_count</i> filemarks.</dd>
@@ -85,8 +85,7 @@ int ioctl(int fd, MTIOCPOS, (struct mtpos *)mt_pos);</code></pre>
 <dd>Set various drive and driver options according to bits encoded in <i>mt_count</i>. These consist of the drive&#8217;s buffering mode, a set of Boolean driver options, the buffer write threshold, defaults for the block size and density, and timeouts (only in kernels 2.1 and later). A single operation can affect only one item in the list below (the Booleans counted as one item.)</dd>
 <dd>A value having zeros in the high-order 4 bits will be used to set the drive&#8217;s buffering mode. The buffering modes are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>0</dt>
 <dd>The drive will not report <code>GOOD</code> status on write commands until the data blocks are actually written to the medium.</dd>
 <dt>1</dt>
@@ -99,8 +98,7 @@ int ioctl(int fd, MTIOCPOS, (struct mtpos *)mt_pos);</code></pre>
 <dd>The default options for a tape device are set with <code>MT_ST_DEFBOOLEANS</code>. A nonactive tape device (e.g., device with minor 32 or 160) is activated when the default options for it are defined the first time. An activated device inherits from the device activated at start-up the options not set explicitly.</dd>
 <dd>The Boolean options are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>MT_ST_BUFFER_WRITES</code> (Default: true)</dt>
 <dd>Buffer all write operations in fixed-block mode. If this option is false and the drive uses a fixed block size, then all write operations must be for a multiple of the block size. This option must be set false to write reliable multivolume archives.</dd>
 <dt><code>MT_ST_ASYNC_WRITES</code> (Default: true)</dt>
@@ -180,15 +178,15 @@ If the pattern is nonzero, the pattern must match
 the masked sense data byte.
 MTIOCGET --- get status</code></pre>
 <p> This request takes an argument of type <i>(struct mtget&nbsp;*)</i>. /* structure for MTIOCGET &#8211; mag tape get status command */ struct mtget {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;long&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mt_type;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;long&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mt_resid;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;the following registers are device dependent&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;long&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mt_dsreg;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;long&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mt_gstat;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;long&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mt_erreg;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;The next two fields are not always used&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;daddr_t&nbsp;<wbr>&nbsp;mt_fileno;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;daddr_t&nbsp;<wbr>&nbsp;mt_blkno; };</p>
+&nbsp;&nbsp;&nbsp;&nbsp;long&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mt_type;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;long&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mt_resid;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;the following registers are device dependent&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;long&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mt_dsreg;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;long&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mt_gstat;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;long&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mt_erreg;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;The next two fields are not always used&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;daddr_t&nbsp;&nbsp;mt_fileno;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;daddr_t&nbsp;&nbsp;mt_blkno; };</p>
 <dl>
 <dt><i>mt_type</i></dt>
 <dd>The header file defines many values for <i>mt_type</i>, but the current driver reports only the generic types <code>MT_ISSCSI1</code> (Generic SCSI-1 tape) and <code>MT_ISSCSI2</code> (Generic SCSI-2 tape).</dd>
@@ -199,8 +197,7 @@ MTIOCGET --- get status</code></pre>
 <dt><i>mt_gstat</i></dt>
 <dd>reports generic (device independent) status information. The header file defines macros for testing these status bits:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>GMT_EOF</code>(<i>x</i>):</dt>
 <dd>The tape is positioned just after a filemark (always false after an <code>MTSEEK</code> operation).</dd>
 <dt> <code>GMT_BOT</code>(<i>x</i>):</dt>
@@ -232,7 +229,7 @@ MTIOCGET --- get status</code></pre>
 <dd>reports the block number (zero-based) within the current file. This value is set to -1 when the block number is unknown (e.g., after <code>MTBSF</code>, <code>MTBSS</code>, or <code>MTSEEK</code>).</dd></dl>
 <h3>MTIOCPOS &#8212; get tape position</h3>
 <p>This request takes an argument of type <i>(struct mtpos&nbsp;*)</i> and reports the drive&#8217;s notion of the current tape block number, which is not the same as <i>mt_blkno</i> returned by <code>MTIOCGET</code>. This drive must be a SCSI-2 drive that supports the <code>READ POSITION</code> command (device-specific address) or a Tandberg-compatible SCSI-1 drive (Tandberg, Archive Viper, Wangtek, &#8230; ). /* structure for MTIOCPOS &#8211; mag tape get position command */ struct mtpos {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;long mt_blkno;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;current block number&nbsp;*/ };</p>
+&nbsp;&nbsp;&nbsp;&nbsp;long mt_blkno;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;current block number&nbsp;*/ };</p>
 <h2>Return Value</h2>
 <dl>
 <dt><code>EACCES</code></dt>

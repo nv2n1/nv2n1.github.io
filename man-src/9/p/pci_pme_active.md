@@ -4,6 +4,7 @@ name: "pci_pme_active"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_pme_active/"
+description: "pci_pme_active - enable or disable PCI device's PME# function"
 ---
 
 pci_pme_active - enable or disable PCI device's PME# function
@@ -15,7 +16,7 @@ pci_pme_active - enable or disable PCI device's PME# function
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>PCI device to handle.</dd></dl>
+<dl><dd>PCI device to handle.</dd></dl>
  
 
  <i>enable</i>

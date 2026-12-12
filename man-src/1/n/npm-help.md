@@ -11,8 +11,7 @@ description: "npm-help – Get help on npm"
 <p> <code>npm-help</code> &#8211; Get help on npm </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm help &lt;term&gt; [&lt;terms..&gt;]
 </pre>

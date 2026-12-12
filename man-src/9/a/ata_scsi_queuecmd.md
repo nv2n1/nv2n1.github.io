@@ -13,8 +13,7 @@ description: "ata_scsi_queuecmd – Issue SCSI cdb to libata-managed device"
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI host of command to be sent</dd></dl>
+<dd>SCSI host of command to be sent</dd></dl>
 <p> <i>cmd</i></p>
 <dl>
 <dd>SCSI command to be sent</dd></dl>

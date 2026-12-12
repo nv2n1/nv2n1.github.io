@@ -5,6 +5,7 @@ name: "sgbbrd"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sgbbrd/"
+description: "sgbbrd(3) Linux manual page"
 ---
 
 sgbbrd.f - 
@@ -36,21 +37,19 @@ sgbbrd.f -
 
  <b>Purpose: </b>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <pre>
  SGBBRD reduces a real general m-by-n band matrix A to upper
  bidiagonal form B by an orthogonal transformation: Q**T * A * P = B.
  The routine computes B, and optionally forms Q or P**T, or computes
  Q**T*C for a given matrix C.
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>VECT</i> 
+<dd> <i>VECT</i> 
  <pre>
           VECT is CHARACTER*1
           Specifies whether or not the matrices Q and P**T are to be
@@ -156,13 +155,12 @@ LDC &gt;= 1 if NCC = 0.
           = 0:  successful exit.
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value.
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Author:</b>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee 
+<dd> Univ. of Tennessee 
  Univ. of California Berkeley 
  Univ. of Colorado Denver 
  NAG Ltd.</dd></dl>
@@ -170,8 +168,7 @@ LDC &gt;= 1 if NCC = 0.
 
  <b>Date:</b>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
  
 
  

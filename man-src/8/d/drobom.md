@@ -28,7 +28,7 @@ description: "drobom – CLI for managing data robotics (drobo) storage units"
 <dt>-V, &#8211;version</dt>
 <dd>print the version id.</dd>
 <dt>
-&nbsp;<wbr>-y, &#8211;yes&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></dt>
+&nbsp;-y, &#8211;yes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd>answer all questions yes (generally overwrites stuff)</dd></dl>
 <h3>command is one of:</h3>
 <dl>
@@ -40,8 +40,7 @@ description: "drobom – CLI for managing data robotics (drobo) storage units"
 <dd>print diagnostics file to standard output<br/>
  &lt;diagdumpfile&gt; the diagnostic dump file to read.</dd>
 <dt>fwcheck query drobo.com for updates to firmware for the given Drobo</dt>
-<dd>
-</dd><dt>fwload &lt;fwimage&gt;</dt>
+<dt>fwload &lt;fwimage&gt;</dt>
 <dd>load a specific firmware for the given Drobo. Arguments:<br/>
  &lt;fwimage&gt; the firmware file to load.</dd>
 <dt>fwupgrade</dt>
@@ -59,8 +58,7 @@ description: "drobom – CLI for managing data robotics (drobo) storage units"
 <dt>set lunsize Set the size of LUNS on device. Arguments:</dt>
 <dd>&lt;sz&gt; integer number of TiB to set the lunsize to Note: After execution, Drobo reboots, wait a few minutes before accessing again</dd>
 <dt>set time &#8211; sets various Drobo&#8217;s clock to UTC</dt>
-<dd>
-</dd><dt>shutdown</dt>
+<dt>shutdown</dt>
 <dd>shutdown drobo (DRI calls this &#8216;standby&#8217;)</dd>
 <dt>status</dt>
 <dd>report how is the Drobo doing</dd></dl>

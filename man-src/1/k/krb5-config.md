@@ -10,32 +10,32 @@ description: "krb5-config – tool for linking against MIT Kerberos libraries"
 
 <p> krb5-config &#8211; tool for linking against MIT Kerberos libraries</p>
 <h2>SYNOPSIS</h2>
-<p> <code>krb5-config</code> [<code>&#8211;</code><code>-help</code> | <code>&#8211;</code><code>-all</code> | <code>&#8211;</code><code>-version</code> | <code>&#8211;</code><code>-vendor</code> | <code>&#8211;</code><code>-prefix</code> | <code>&#8211;</code><code>-exec-prefix</code> | <code>&#8211;</code><code>-defccname</code> | <code>&#8211;</code><code>-defktname</code> | <code>&#8211;</code><code>-defcktname</code> | <code>&#8211;</code><code>-cflags</code> | <code>&#8211;</code><code>-libs</code> [<i>libraries</i>]]</p>
+<p> <code>krb5-config</code> [<code>--</code><code>-help</code> | <code>--</code><code>-all</code> | <code>--</code><code>-version</code> | <code>--</code><code>-vendor</code> | <code>--</code><code>-prefix</code> | <code>--</code><code>-exec-prefix</code> | <code>--</code><code>-defccname</code> | <code>--</code><code>-defktname</code> | <code>--</code><code>-defcktname</code> | <code>--</code><code>-cflags</code> | <code>--</code><code>-libs</code> [<i>libraries</i>]]</p>
 <h2>DESCRIPTION</h2>
 <p> krb5-config tells the application programmer what flags to use to compile and link programs against the installed Kerberos libraries.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;</code><code>-help</code></dt>
+<dt><code>--</code><code>-help</code></dt>
 <dd> prints a usage message. This is the default behavior when no options are specified.</dd>
-<dt><code>&#8211;</code><code>-all</code></dt>
+<dt><code>--</code><code>-all</code></dt>
 <dd> prints the version, vendor, prefix, and exec-prefix.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> prints the version number of the Kerberos installation.</dd>
-<dt><code>&#8211;</code><code>-vendor</code></dt>
+<dt><code>--</code><code>-vendor</code></dt>
 <dd> prints the name of the vendor of the Kerberos installation.</dd>
-<dt><code>&#8211;</code><code>-prefix</code></dt>
+<dt><code>--</code><code>-prefix</code></dt>
 <dd> prints the prefix for which the Kerberos installation was built.</dd>
-<dt><code>&#8211;</code><code>-exec-prefix</code></dt>
+<dt><code>--</code><code>-exec-prefix</code></dt>
 <dd> prints the prefix for executables for which the Kerberos installation was built.</dd>
-<dt><code>&#8211;</code><code>-defccname</code></dt>
+<dt><code>--</code><code>-defccname</code></dt>
 <dd> prints the built-in default credentials cache location.</dd>
-<dt><code>&#8211;</code><code>-defktname</code></dt>
+<dt><code>--</code><code>-defktname</code></dt>
 <dd> prints the built-in default keytab location.</dd>
-<dt><code>&#8211;</code><code>-defcktname</code></dt>
+<dt><code>--</code><code>-defcktname</code></dt>
 <dd> prints the built-in default client (initiator) keytab location.</dd>
-<dt><code>&#8211;</code><code>-cflags</code></dt>
+<dt><code>--</code><code>-cflags</code></dt>
 <dd> prints the compilation flags used to build the Kerberos installation.</dd>
-<dt><code>&#8211;</code><code>-libs</code> [<i>library</i>]</dt>
+<dt><code>--</code><code>-libs</code> [<i>library</i>]</dt>
 <dd> prints the compiler options needed to link against <i>library</i>. Allowed values for <i>library</i> are: <center></dd>
 <table>
 <tr VALIGN=top>

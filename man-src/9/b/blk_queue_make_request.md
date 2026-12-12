@@ -13,8 +13,7 @@ description: "blk_queue_make_request – define an alternate make_request functi
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>the request queue for the device to be affected</dd></dl>
+<dd>the request queue for the device to be affected</dd></dl>
 <p> <i>mfn</i></p>
 <dl>
 <dd>the alternate make_request function</dd></dl>

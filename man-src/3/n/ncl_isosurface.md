@@ -4,6 +4,7 @@ name: "ncl_isosurface"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_isosurface/"
+description: "Isosurface - Allows the user to draw a perspective view of the surface defined by the equation f(u,v,w)=fiso, where the function f is approximated by a..."
 ---
 
 Isosurface - Allows the user to draw a perspective view of the surface defined by the equation f(u,v,w)=fiso, where the function f is approximated by a 3-dimensional array of data and fiso is a user-specified &quot;isovalue&quot;. Contours created by taking slices in any of three directions through the surface are drawn with hidden portions of the contour lines removed. 

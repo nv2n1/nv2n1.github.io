@@ -26,8 +26,7 @@ description: "rpcdebug – set and clear NFS and RPC kernel debug flags"
 <dt><code>-m</code><i> module</i></dt>
 <dd>Specify which module&#8217;s flags to set or clear. Available modules are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>nfsd</code></dt>
 <dd>The NFS server.</dd>
 <dt><code>nfs</code></dt>

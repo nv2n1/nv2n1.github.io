@@ -25,116 +25,116 @@ description: "Inkscape – an SVG (Scalable Vector Graphics) editing program."
 <p> <code>Inkscape</code> uses SVG as its native document format, and has the goal of becoming the most fully compliant drawing program for SVG files available in the Open Source community.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Shows a help message.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Shows the Inkscape version and build date.</dd>
-<dt><code>&#8211;debug-info</code></dt>
+<dt><code>--debug-info</code></dt>
 <dd> Prints technical information including Inkscape version, dependency versions and operating system. This Information is useful when debugging issues with Inkscape and should be included whenever filing a bug report.</dd>
-<dt><code>&#8211;system-data-directory</code></dt>
+<dt><code>--system-data-directory</code></dt>
 <dd> Prints the system data directory where data files that ship with Inkscape are stored. This includes files which Inkscape requires to run (like unit definitions, built-in key maps, files describing UI layout, icon themes, etc.), core extensions, stock resources (filters, fonts, markers, color palettes, symbols, templates) and documentation (SVG example files, tutorials). </dd>
 <p> The location in which Inkscape expects the system data directory can be overridden with the INKSCAPE_DATADIR environment variable.</p>
-<dt><code>&#8211;user-data-directory</code></dt>
+<dt><code>--user-data-directory</code></dt>
 <dd> Prints the user profile directory where user-specific data files and preferences are stored. Custom extensions and resources (filters, fonts, markers, color palettes, symbols, templates) should be installed into their respective subdirectories in this directory. In addition placing a file with a name identical to one in the system data directory here allows to override most presets from the system data directory (e.g. default templates, UI files, etc.). </dd>
 <p> The default location of the profile directory can be overridden with the INKSCAPE_PROFILE_DIR environment variable.</p>
-<dt><code>-p</code>, <code>&#8211;pipe</code></dt>
+<dt><code>-p</code>, <code>--pipe</code></dt>
 <dd> Reads input file from standard input (stdin).</dd>
-<dt><code>&#8211;pdf-page</code>=<i></i><i>PAGE</i><i></i></dt>
+<dt><code>--pdf-page</code>=<i></i><i>PAGE</i><i></i></dt>
 <dd> Imports the given page of a pdf file. Numbering starts with 1.</dd>
-<dt><code>&#8211;pdf-poppler</code></dt>
+<dt><code>--pdf-poppler</code></dt>
 <dd> By default Inkscape imports PDF files via an internal (poppler-derived) library. Text is stored as text. Meshes are converted to tiles. Use &#8211;pdf-poppler to import via an external (poppler with cairo backend) library instead. Text consists of groups containing cloned glyphs where each glyph is a path. Images are stored internally. Meshes cause entire document to be rendered as a raster image.</dd>
-<dt><code>&#8211;convert-dpi-method</code>=<i></i><i>METHOD</i><i></i></dt>
+<dt><code>--convert-dpi-method</code>=<i></i><i>METHOD</i><i></i></dt>
 <dd> Choose method used to rescale legacy (pre-0.92) files which render slightly smaller due to the switch from 90 DPI to 96 DPI when interpreting lengths expressed in units of pixels. Possible values are &#8220;none&#8221; (no change, document will render at 94% of its original size), &#8220;scale-viewbox&#8221; (document will be rescaled globally, individual lengths will stay untouched) and &#8220;scale-document&#8221; (each length will be re-scaled individually).</dd>
-<dt><code>&#8211;no-convert-text-baseline-spacing</code></dt>
+<dt><code>--no-convert-text-baseline-spacing</code></dt>
 <dd> Do not automatically fix text baselines in legacy (pre-0.92) files on opening. Inkscape 0.92 adopts the CSS standard definition for the &#8216;line-height&#8217; property, which differs from past versions. By default, the line height values in files created prior to Inkscape 0.92 will be adjusted on loading to preserve the intended text layout. This command line option will skip that adjustment.</dd>
-<dt><code>-o</code>, <code>&#8211;export-filename</code>=<i></i><i>FILENAME</i><i></i></dt>
+<dt><code>-o</code>, <code>--export-filename</code>=<i></i><i>FILENAME</i><i></i></dt>
 <dd> Sets the name of the output file. The default is to re-use the name of the input file. If &#8211;export-type is also used, the file extension will be adjusted (or added) as appropriate. Otherwise the file type to export will be inferred from the extension of the specified filename. </dd>
 <p> Usage of the special filename &#8220;-&#8221; makes Inkscape write the image data to standard output (stdout).</p>
-<dt><code>&#8211;export-overwrite</code></dt>
+<dt><code>--export-overwrite</code></dt>
 <dd> Overwrites input file.</dd>
-<dt><code>&#8211;export-type</code>=<i>TYPE[,TYPE]*</i></dt>
+<dt><code>--export-type</code>=<i>TYPE[,TYPE]*</i></dt>
 <dd> Specify the file type to export. Possible values: svg, png, ps, eps, pdf, emf, wmf and every file type for which an export extension exists. It is possible to export more than one file type at a time. </dd>
 <p> Note that PostScript does not support transparency, so any transparent objects in the original SVG will be automatically rasterized. Used fonts are subset and embedded. The default export area is page; you can set it to drawing by &#8211;export-area-drawing. </p>
 <p> Note that PDF format preserves the transparency in the original SVG.</p>
-<dt><code>&#8211;export-extension</code>=<i>EXTENSION-ID</i></dt>
+<dt><code>--export-extension</code>=<i>EXTENSION-ID</i></dt>
 <dd> Allows to specify an output extension that will be used for exporting, which is especially relevant if there is more than one export option for a given file type. If set, the file extension in &#8211;export-filename and &#8211;export-type may be omitted. Additionally, if set, only one file type may be given in &#8211;export-type.</dd>
-<dt><code>-C</code>, <code>&#8211;export-area-page</code></dt>
+<dt><code>-C</code>, <code>--export-area-page</code></dt>
 <dd> In SVG, PNG, PDF, PS exported area is the page. This is the default for SVG, PNG, PDF, and PS, so you don&#8217;t need to specify this unless you are using &#8211;export-id to export a specific object. For EPS this option is currently not supported.</dd>
-<dt><code>-D</code>, <code>&#8211;export-area-drawing</code></dt>
+<dt><code>-D</code>, <code>--export-area-drawing</code></dt>
 <dd> In SVG, PNG, PDF, PS, and EPS export, exported area is the drawing (not page), i.e. the bounding box of all objects of the document (or of the exported object if &#8211;export-id is used). With this option, the exported image will display all the visible objects of the document without margins or cropping. This is the default export area for EPS. For PNG, it can be used in combination with &#8211;export-use-hints.</dd>
-<dt><code>-a</code> <i>x0:y0:x1:y1</i>, <code>&#8211;export-area</code>=<i>x0:y0:x1:y1</i></dt>
+<dt><code>-a</code> <i>x0:y0:x1:y1</i>, <code>--export-area</code>=<i>x0:y0:x1:y1</i></dt>
 <dd> In PNG export, set the exported area in SVG user units (anonymous length units normally used in Inkscape SVG). The default is to export the entire document page. The point (0,0) is the lower-left corner.</dd>
-<dt><code>&#8211;export-area-snap</code></dt>
+<dt><code>--export-area-snap</code></dt>
 <dd> For PNG export, snap the export area outwards to the nearest integer SVG user unit (px) values. If you are using the default export resolution of 96 dpi and your graphics are pixel-snapped to minimize antialiasing, this switch allows you to preserve this alignment even if you are exporting some object&#8217;s bounding box (with &#8211;export-id or &#8211;export-area-drawing) which is itself not pixel-aligned.</dd>
-<dt><code>-d</code> <i></i><i>DPI</i><i></i>, <code>&#8211;export-dpi</code>=<i></i><i>DPI</i><i></i></dt>
+<dt><code>-d</code> <i></i><i>DPI</i><i></i>, <code>--export-dpi</code>=<i></i><i>DPI</i><i></i></dt>
 <dd> The resolution used for PNG export. It is also used for fallback rasterization of filtered objects when exporting to PS, EPS, or PDF (unless you specify &#8211;export-ignore-filters to suppress rasterization). The default is 96 dpi, which corresponds to 1 SVG user unit (px, also called &#8220;user unit&#8221;) exporting to 1 bitmap pixel. This value overrides the DPI hint if used with &#8211;export-use-hints.</dd>
-<dt><code>-w</code> <i></i><i>WIDTH</i><i></i>, <code>&#8211;export-width</code>=<i></i><i>WIDTH</i><i></i></dt>
+<dt><code>-w</code> <i></i><i>WIDTH</i><i></i>, <code>--export-width</code>=<i></i><i>WIDTH</i><i></i></dt>
 <dd> The width of generated bitmap in pixels. This value overrides the &#8211;export-dpi setting (or the DPI hint if used with &#8211;export-use-hints).</dd>
-<dt><code>-h</code> <i></i><i>HEIGHT</i><i></i>, <code>&#8211;export-height</code>=<i></i><i>HEIGHT</i><i></i></dt>
+<dt><code>-h</code> <i></i><i>HEIGHT</i><i></i>, <code>--export-height</code>=<i></i><i>HEIGHT</i><i></i></dt>
 <dd> The height of generated bitmap in pixels. This value overrides the &#8211;export-dpi setting (or the DPI hint if used with &#8211;export-use-hints).</dd>
-<dt><code>&#8211;export-margin</code>=<i></i><i>MARGIN</i><i></i></dt>
+<dt><code>--export-margin</code>=<i></i><i>MARGIN</i><i></i></dt>
 <dd> Adds a margin around the exported area. The size of the margin is specified in units of page size (for SVG) or millimeters (for PS/PDF). The option currently has no effect for other export formats.</dd>
-<dt><code>-i</code> <i></i><i>ID</i><i></i>, <code>&#8211;export-id</code>=<i>OBJECT-ID[;OBJECT-ID]*</i></dt>
+<dt><code>-i</code> <i></i><i>ID</i><i></i>, <code>--export-id</code>=<i>OBJECT-ID[;OBJECT-ID]*</i></dt>
 <dd> For PNG, PS, EPS, PDF and plain SVG export, the id attribute value of the object(s) that you want to export from the document; all other objects are not exported. By default the exported area is the bounding box of the object; you can override this using &#8211;export-area (PNG only) or &#8211;export-area-page. </dd>
 <p> If you specify many values with a semicolon separated list of objects, each one will be exported separately. In this case the exported files will be named this way: [input_filename]_[ID].[export_type]</p>
-<dt><code>-j</code>, <code>&#8211;export-id-only</code></dt>
+<dt><code>-j</code>, <code>--export-id-only</code></dt>
 <dd> For PNG and plain SVG, only export the object whose id is given in &#8211;export-id. All other objects are hidden and won&#8217;t show in export even if they overlay the exported object. Without &#8211;export-id, this option is ignored. For PDF export, this is the default, so this option has no effect.</dd>
-<dt><code>-l</code>, <code>&#8211;export-plain-svg</code></dt>
+<dt><code>-l</code>, <code>--export-plain-svg</code></dt>
 <dd> Export document(s) to plain SVG format, without sodipodi: or inkscape: namespaces and without RDF metadata. Use the &#8211;export-filename option to specify the filename.</dd>
-<dt><code>&#8211;export-ps-level</code>=<i></i><i>LEVEL</i><i></i></dt>
+<dt><code>--export-ps-level</code>=<i></i><i>LEVEL</i><i></i></dt>
 <dd> Set language version for PS and EPS export. PostScript level 2 or 3 is supported. Default is 3.</dd>
-<dt><code>&#8211;export-pdf-version</code>=<i></i><i>VERSION</i><i></i></dt>
+<dt><code>--export-pdf-version</code>=<i></i><i>VERSION</i><i></i></dt>
 <dd> Select the PDF version of the exported PDF file. This option basically exposes the PDF version selector found in the PDF-export dialog of the GUI. You must provide one of the versions from that combo-box, e.g. &#8220;1.4&#8221;. The default pdf export version is &#8220;1.4&#8221;.</dd>
-<dt><code>-T</code>, <code>&#8211;export-text-to-path</code></dt>
+<dt><code>-T</code>, <code>--export-text-to-path</code></dt>
 <dd> Convert text objects to paths on export, where applicable (for PS, EPS, PDF and SVG export).</dd>
-<dt><code>&#8211;export-latex</code></dt>
+<dt><code>--export-latex</code></dt>
 <dd> (for PS, EPS, and PDF export) Used for creating images for LaTeX documents, where the image&#8217;s text is typeset by LaTeX. When exporting to PDF/PS/EPS format, this option splits the output into a PDF/PS/EPS file (e.g. as specified by &#8211;export-type) and a LaTeX file. Text will not be output in the PDF/PS/EPS file, but instead will appear in the LaTeX file. This LaTeX file includes the PDF/PS/EPS. Inputting (\input{image.tex}) the LaTeX file in your LaTeX document will show the image and all text will be typeset by LaTeX. See the resulting LaTeX file for more information. Also see GNUPlot&#8217;s `epslatex&#8217; output terminal.</dd>
-<dt><code>&#8211;export-ignore-filters</code></dt>
+<dt><code>--export-ignore-filters</code></dt>
 <dd> Export filtered objects (e.g. those with blur) as vectors, ignoring the filters (for PS, EPS, and PDF export). By default, all filtered objects are rasterized at &#8211;export-dpi (default 96 dpi), preserving the appearance.</dd>
-<dt><code>-t</code>, <code>&#8211;export-use-hints</code></dt>
+<dt><code>-t</code>, <code>--export-use-hints</code></dt>
 <dd> While exporting to PNG, use export filename and DPI hints stored in the exported object (only with &#8211;export-id). These hints are set automatically when you export selection from within Inkscape. So, for example, if you export a shape with id=&#8220;path231&#8221; as /home/me/shape.png at 300 dpi from document.svg using Inkscape GUI, and save the document, then later you will be able to reexport that shape to the same file with the same resolution simply with </dd>
 <pre>
     inkscape -i path231 -t document.svg
 </pre>
 <p> If you use &#8211;export-dpi, &#8211;export-width, or &#8211;export-height with this option, then the DPI hint will be ignored and the value from the command line will be used. If you use &#8211;export-filename with this option, then the filename hint will be ignored and the filename from the command line will be used.</p>
-<dt><code>-b</code> <i></i><i>COLOR</i><i></i>, <code>&#8211;export-background</code>=<i></i><i>COLOR</i><i></i></dt>
+<dt><code>-b</code> <i></i><i>COLOR</i><i></i>, <code>--export-background</code>=<i></i><i>COLOR</i><i></i></dt>
 <dd> Background color of exported PNG. This may be any SVG supported color string, for example &#8220;#ff007f&#8221; or &#8220;rgb(255, 0, 128)&#8221;. If not set, then the page color set in Inkscape in the Document Properties dialog will be used (stored in the pagecolor= attribute of sodipodi:namedview).</dd>
-<dt><code>-y</code> <i></i><i>VALUE</i><i></i>, <code>&#8211;export-background-opacity</code>=<i></i><i>VALUE</i><i></i></dt>
+<dt><code>-y</code> <i></i><i>VALUE</i><i></i>, <code>--export-background-opacity</code>=<i></i><i>VALUE</i><i></i></dt>
 <dd> Opacity of the background of exported PNG. This may be a value either between 0.0 and 1.0 (0.0 meaning full transparency, 1.0 full opacity) or greater than 1 up to 255 (255 meaning full opacity). If not set and the -b option is not used, then the page opacity set in Inkscape in the Document Properties dialog will be used (stored in the inkscape:pageopacity= attribute of sodipodi:namedview). If not set but the -b option is used, then the value of 255 (full opacity) will be used.</dd>
-<dt><code>-I</code>, <code>&#8211;query-id</code>=<i>OBJECT-ID[,OBJECT-ID]*</i></dt>
+<dt><code>-I</code>, <code>--query-id</code>=<i>OBJECT-ID[,OBJECT-ID]*</i></dt>
 <dd> Set the ID(s) of the object(s) whose dimensions are queried in a comma-separated list. If not set, query options will return the dimensions of the drawing (i.e. all document objects), not the page or viewbox. </dd>
 <p> If you specify many values with a comma separated list of objects, any geometry query (e.g. &#8211;query-x) will return a comma separated list of values corresponding to the list of objects in <i>&#8211;query-id</i>.</p>
-<dt><code>-S</code>, <code>&#8211;query-all</code></dt>
+<dt><code>-S</code>, <code>--query-all</code></dt>
 <dd> Prints a comma delimited listing of all objects in the SVG document with IDs defined, along with their x, y, width, and height values.</dd>
-<dt><code>-X</code>, <code>&#8211;query-x</code></dt>
+<dt><code>-X</code>, <code>--query-x</code></dt>
 <dd> Query the X coordinate of the drawing or, if specified, of the object with &#8211;query-id. The returned value is in px (SVG user units).</dd>
-<dt><code>-Y</code>, <code>&#8211;query-y</code></dt>
+<dt><code>-Y</code>, <code>--query-y</code></dt>
 <dd> Query the Y coordinate of the drawing or, if specified, of the object with &#8211;query-id. The returned value is in px (SVG user units).</dd>
-<dt><code>-W</code>, <code>&#8211;query-width</code></dt>
+<dt><code>-W</code>, <code>--query-width</code></dt>
 <dd> Query the width of the drawing or, if specified, of the object with &#8211;query-id. The returned value is in px (SVG user units).</dd>
-<dt><code>-H</code>, <code>&#8211;query-height</code></dt>
+<dt><code>-H</code>, <code>--query-height</code></dt>
 <dd> Query the height of the drawing or, if specified, of the object with &#8211;query-id. The returned value is in px (SVG user units).</dd>
-<dt><code>&#8211;vacuum-defs</code></dt>
+<dt><code>--vacuum-defs</code></dt>
 <dd> Remove all unused items from the <tt>&quot;&lt;defs&gt;&quot;</tt> section of the SVG file. If this option is invoked in conjunction with &#8211;export-plain-svg, only the exported file will be affected. If it is used alone, the specified file will be modified in place.</dd>
-<dt><code>&#8211;select</code>=<i>OBJECT-ID[,OBJECT-ID]*</i></dt>
+<dt><code>--select</code>=<i>OBJECT-ID[,OBJECT-ID]*</i></dt>
 <dd> The &#8211;select command will cause objects that have the ID specified to be selected. You can select many objects width a comma separated list. This allows various verbs to act upon them. To remove all the selections use <tt>&quot;--verb=EditDeselect&quot;</tt>. The object IDs available are dependent on the document specified to load.</dd>
-<dt><code>&#8211;actions</code>=<i></i><i>ACTION</i><i>(:ARG)[;ACTION(:ARG)]*</i></dt>
+<dt><code>--actions</code>=<i></i><i>ACTION</i><i>(:ARG)[;ACTION(:ARG)]*</i></dt>
 <dd> Actions are a new method to call functions with an optional single parameter. To get a list of the action IDs available, use the &#8211;action-list command line option. Eventually all verbs will be replaced by actions. Temporarily, any verb can be used as an action (without a parameter). Note, most verbs require a GUI (even if they don&#8217;t use it). To close the GUI automatically at the end of processing, use &#8211;batch-process. In addition all export options have matching actions (remove the &#8216;&#8211;&#8216; in front of the option and replace &#8216;=&#8217; with &#8216;:&#8217;). </dd>
 <p> If only actions are used &#8211;batch-process must be used. </p>
 <p> Export can be forced at any point with the export-do action. This allows one to do multiple exports on a single file.</p>
-<dt><code>&#8211;action-list</code></dt>
+<dt><code>--action-list</code></dt>
 <dd> Prints a list of all available actions.</dd>
-<dt><code>&#8211;verb</code>=<i>VERB[;VERB]*</i></dt>
+<dt><code>--verb</code>=<i>VERB[;VERB]*</i></dt>
 <dd> The &#8211;verb command will execute a specific verb or list of verbs as if they were called from a menu or button. Dialogs will appear if that is part of the verb. To get a list of the verb IDs available, use the &#8211;verb-list command line option. </dd>
 <p> Note that the &#8211;verb command requires a GUI. </p>
 <p> Together with &#8211;select provides some basic scripting for Inkscape from the command line. They both can receive many arguments as needed on the command line and are executed in order on every document.</p>
-<dt><code>&#8211;verb-list</code></dt>
+<dt><code>--verb-list</code></dt>
 <dd> Lists all the verbs that are available in Inkscape by ID. This ID can be used in defining keymaps or menus. It can also be used with the &#8211;verb command line option.</dd>
-<dt><code>-g</code>, <code>&#8211;with-gui</code></dt>
+<dt><code>-g</code>, <code>--with-gui</code></dt>
 <dd> Try to use the GUI (on Unix, use the X server even if <tt>$DISPLAY</tt> is not set).</dd>
-<dt><code>&#8211;batch-process</code></dt>
+<dt><code>--batch-process</code></dt>
 <dd> Close GUI after executing all actions or verbs.</dd>
-<dt><code>&#8211;shell</code></dt>
+<dt><code>--shell</code></dt>
 <dd> With this parameter, Inkscape will enter an interactive command line shell mode. In this mode, you type in commands at the prompt and Inkscape executes them, without you having to run a new copy of Inkscape for each command. This feature is mostly useful for scripting and server uses: it adds no new capabilities but allows you to improve the speed and memory requirements of any script that repeatedly calls Inkscape to perform command line tasks (such as export or conversions). </dd>
 <p> In shell mode Inkscape expects a sequence of actions (or verbs) as input. They will be processed line by line, that means typically when pressing enter. It is possible (but not necessary) to put all actions on a single line. </p>
 <p> The following example opens a file and exports it into two different formats, then opens another file and exports a single object: </p>

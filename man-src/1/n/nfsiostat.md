@@ -18,53 +18,43 @@ description: "nfsiostat – Report input/output statistics for network filesyste
 <p> The Network Filesystem (NFS) report provides statistics for each mounted network filesystem. Transfer rates are shown in 1K blocks by default, unless the environment variable POSIXLY_CORRECT is set, in which case 512-byte blocks are used. The report shows the following fields: </p>
 <p> <code>Filesystem:</code></p>
 <dl>
-<dt>
-</dt><dd> This columns shows the hostname of the NFS server followed by a colon and by the directory name where the network filesystem is mounted. </dd>
+<dd> This columns shows the hostname of the NFS server followed by a colon and by the directory name where the network filesystem is mounted. </dd>
 </dl>
 <p> <code>rBlk_nor/s (rkB_nor/s, rMB_nor)</code></p>
 <dl>
-<dt>
-</dt><dd> Indicate the number of blocks (kilobytes, megabytes) read by applications via the <a href="/docs/linux/man/2-read/">read</a>(2) system call interface. A block has a size of 512 bytes. </dd>
+<dd> Indicate the number of blocks (kilobytes, megabytes) read by applications via the <a href="/docs/linux/man/2-read/">read</a>(2) system call interface. A block has a size of 512 bytes. </dd>
 </dl>
 <p> <code>wBlk_nor/s (wkB_nor/s, wMB_nor/s)</code></p>
 <dl>
-<dt>
-</dt><dd> Indicate the number of blocks (kilobytes, megabytes) written by applications via the <a href="/docs/linux/man/2-write/">write</a>(2) system call interface. </dd>
+<dd> Indicate the number of blocks (kilobytes, megabytes) written by applications via the <a href="/docs/linux/man/2-write/">write</a>(2) system call interface. </dd>
 </dl>
 <p> <code>rBlk_dir/s (rkB_dir/s, rMB_dir/s)</code></p>
 <dl>
-<dt>
-</dt><dd> Indicate the number of blocks (kilobytes, megabytes) read from files opened with the O_DIRECT flag. </dd>
+<dd> Indicate the number of blocks (kilobytes, megabytes) read from files opened with the O_DIRECT flag. </dd>
 </dl>
 <p> <code>wBlk_dir/s (wkB_dir/s, wMB_dir/s)</code></p>
 <dl>
-<dt>
-</dt><dd> Indicate the number of blocks (kilobytes, megabytes) written to files opened with the O_DIRECT flag. </dd>
+<dd> Indicate the number of blocks (kilobytes, megabytes) written to files opened with the O_DIRECT flag. </dd>
 </dl>
 <p> <code>rBlk_svr/s (rkB_svr/s, rMB_svr/s)</code></p>
 <dl>
-<dt>
-</dt><dd> Indicate the number of blocks (kilobytes, megabytes) read from the server by the NFS client via an NFS READ request. </dd>
+<dd> Indicate the number of blocks (kilobytes, megabytes) read from the server by the NFS client via an NFS READ request. </dd>
 </dl>
 <p> <code>wBlk_svr/s (wkB_svr/s, wMB_svr/s)</code></p>
 <dl>
-<dt>
-</dt><dd> Indicate the number of blocks (kilobytes, megabytes) written to the server by the NFS client via an NFS WRITE request. </dd>
+<dd> Indicate the number of blocks (kilobytes, megabytes) written to the server by the NFS client via an NFS WRITE request. </dd>
 </dl>
 <p> <code>ops/s</code></p>
 <dl>
-<dt>
-</dt><dd> Indicate the number of operations that were issued to the filesystem per second. </dd>
+<dd> Indicate the number of operations that were issued to the filesystem per second. </dd>
 </dl>
 <p> <code>rops/s</code></p>
 <dl>
-<dt>
-</dt><dd> Indicate the number of &#8216;read&#8217; operations that were issued to the filesystem per second. </dd>
+<dd> Indicate the number of &#8216;read&#8217; operations that were issued to the filesystem per second. </dd>
 </dl>
 <p> <code>wops/s</code></p>
 <dl>
-<dt>
-</dt><dd> Indicate the number of &#8216;write&#8217; operations that were issued to the filesystem per second.</dd></dl>
+<dd> Indicate the number of &#8216;write&#8217; operations that were issued to the filesystem per second.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt>-h</dt>

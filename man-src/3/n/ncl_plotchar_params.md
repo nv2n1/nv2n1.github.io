@@ -4,6 +4,7 @@ name: "ncl_plotchar_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_plotchar_params/"
+description: "Plotchar_params - This document briefly describes all the internal parameters of Plotchar."
 ---
 
 Plotchar_params - This document briefly describes all the internal parameters of Plotchar.
@@ -12,7 +13,7 @@ Plotchar_params - This document briefly describes all the internal parameters of
 
 The following shows all of the internal parameters that affect the behavior of PCHIQU. Each entry includes the name of a parameter, its FORTRAN type, its default value, and a short description of the parameter.
 <dl><dt>Internal Parameters of PCHIQU
-</dt><dd></dd><dl><dd></dd><dl><dt>'AS' - Real - 0.
+</dt><dl><dl><dt>'AS' - Real - 0.
 </dt><dd>When this parameter is nonzero, it forces extra space between characters. A negative value is interpreted in digitization units. A positive value is interpreted as a multiplier of the nominal character width specified by the argument SIZE (and, in the case of the PWRITX database, one of 'PW', 'IW', or 'CW', whichever is appropriate).
 </dd><dt>'BC' - Integer array - all -1's
 </dt><dd>An array of three &quot;box colors&quot;. Element 1 applies to the outline of the box, element 2 to fill of the box, and element 3 to fill of the box shadow. The value &quot;-1&quot; means &quot;unspecified&quot;; and a value greater than or equal to 0 selects a particular color index. To access element 1, use the parameter name '<a HREF="/docs/linux/man/1-bc/">BC</a>(1)'; to access element 2, use 'BC(2)'; etc. The name 'BC' by itself refers to element 1.
@@ -54,7 +55,7 @@ The following shows all of the internal parameters that affect the behavior of P
 </dt><dd>Output only - distance from (XPOS,YPOS) to the top edge of the text-extent box for the last string drawn, in the fractional system.
 </dd><dt>'FB' - Real - .00003
 </dt><dd>Fidelity parameter for Bezier curves used to draw the filled fonts. The value specifies how close the interpolated curve should be to the actual Bezier curve and is specified as a fraction of the height of the plotter frame.
-</dd><dt>'FC' - Character - ':'&nbsp;<wbr>(a colon)
+</dd><dt>'FC' - Character - ':'&nbsp;(a colon)
 </dt><dd>Function-code character.
 </dd><dt>'FN' - Character or Integer - 0
 </dt><dd>Font number. The default value, 0, implies the use of the PWRITX database. Use a positive value &quot;n&quot; to force the use of fontcap database &quot;n&quot;. Use a character-string font name, as shown in table 2 in the programmer document for PLOTCHAR, in a call to PCSETC; a call to PCGETC will return one of these font names. The list of font names is also reproduced later in this man page.

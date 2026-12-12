@@ -13,8 +13,7 @@ description: "ata_tf_from_fis – Convert SATA FIS to ATA taskfile"
 <h2>Arguments</h2>
 <p><i>fis</i></p>
 <dl>
-<dd>
-</dd><dd>Buffer from which data will be input</dd></dl>
+<dd>Buffer from which data will be input</dd></dl>
 <p> <i>tf</i></p>
 <dl>
 <dd>Taskfile to output</dd></dl>

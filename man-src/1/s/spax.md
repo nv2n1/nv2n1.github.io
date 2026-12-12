@@ -12,16 +12,16 @@ description: "pax – portable archive interchange"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt><code>spax</code></dt>
-<dd> <p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<i>other options</i>] [-cdnv] [-H|-L] [-f&nbsp;<wbr><i>archive] [-o options</i>]... [-s <i>replstr]... [pattern</i>...] </p>
+<dd> <p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<i>other options</i>] [-cdnv] [-H|-L] [-f&nbsp;<i>archive] [-o options</i>]... [-s <i>replstr]... [pattern</i>...] </p>
  </dd>
 <dt><code>spax</code></dt>
-<dd> <p> -r&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<i>other options</i>] [-cdiknuv] [-H|-L] [-f&nbsp;<wbr><i>archive] [-o options</i>]... [-p&nbsp;<wbr><i>string</i>]... [-s&nbsp;<wbr><i>replstr</i>]... [<i>pattern...] </p>
+<dd> <p> -r&nbsp;&nbsp;&nbsp;[<i>other options</i>] [-cdiknuv] [-H|-L] [-f&nbsp;<i>archive] [-o options</i>]... [-p&nbsp;<i>string</i>]... [-s&nbsp;<i>replstr</i>]... [<i>pattern...] </p>
  </dd>
 <dt></i><code>spax</code></dt>
-<dd> <p> -w&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<i>other options</i>] [-dituvX] [-H|-L] [-b&nbsp;<wbr><i>blocksize</i>] [-a] [-f&nbsp;<wbr><i>archive] [-o options</i>]... [-s&nbsp;<wbr><i>replstr</i>]... [-x&nbsp;<wbr><i>format</i>] [<i>file</i>...] </p>
+<dd> <p> -w&nbsp;&nbsp;&nbsp;[<i>other options</i>] [-dituvX] [-H|-L] [-b&nbsp;<i>blocksize</i>] [-a] [-f&nbsp;<i>archive] [-o options</i>]... [-s&nbsp;<i>replstr</i>]... [-x&nbsp;<i>format</i>] [<i>file</i>...] </p>
  </dd>
 <dt><code>spax</code></dt>
-<dd> <p> -r -w[<i>other options</i>] [-diklntuvX] [-H|-L] [-o&nbsp;<wbr><i>options</i>]... [-p&nbsp;<wbr><i>string</i>]... [-s&nbsp;<wbr><i>replstr</i>]... [<i>file</i>...] <i>directory</i> </p>
+<dd> <p> -r -w[<i>other options</i>] [-diklntuvX] [-H|-L] [-o&nbsp;<i>options</i>]... [-p&nbsp;<i>string</i>]... [-s&nbsp;<i>replstr</i>]... [<i>file</i>...] <i>directory</i> </p>
  </dd></dl>
 <h2>DESCRIPTION</h2>
 <p> The <code>pax </code> utility shall read, write, and write lists of the members of archive files and copy directory hierarchies. A variety of archive formats shall be supported; see the <code>-x</code> format option. </p>
@@ -198,7 +198,7 @@ description: "pax – portable archive interchange"
 <p> Any other &#8216;%&#8216; characters in string produce undefined results. </p>
 <p> If no -o exthdr.name= string is specified, <code>pax </code> shall use the following default value: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>%d/PaxHeaders.%p/%f </p>
+&nbsp;&nbsp;%d/PaxHeaders.%p/%f </p>
  </dd></dl>
 <dt><code>globexthdr.name=</code><i>string</i></dt>
 <dd> <p> (Applicable only to the <code>-x pax </code> format.) When used in write or copy mode with the appropriate options, <code>pax</code> shall create global extended header records with ustar header blocks that will be treated as regular files by previous versions of <code>pax</code>. This keyword allows user control over the name that is written into the ustar header blocks for global extended header records. The name shall be the contents of string, after the following character substitutions have been made: </p>
@@ -262,7 +262,7 @@ description: "pax – portable archive interchange"
 <dd> <p> (Applicable only to the <code>-x pax </code> format.) This keyword allows user control over the action <code>pax </code> takes upon encountering values in an extended header record that, in read or copy mode, are invalid in the destination hierarchy or, in list mode, cannot be written in the codeset and current locale of the implementation. The following are invalid values that shall be recognized by <code>pax</code>: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>+</code></dt>
 <dd> <p> In read or copy mode, a filename or link name that contains character encodings invalid in the destination hierarchy. (For example, the name may contain embedded NULs.) </p>
@@ -317,7 +317,7 @@ description: "pax – portable archive interchange"
 <dd> <p> Specify one or more file characteristic options (privileges). The string option-argument shall be a string specifying file characteristics to be retained or discarded on extraction. The string shall consist of the specification characters a , e, m, o, and p. Other implementation-defined characters can be included. Multiple characteristics can be concatenated within the same string and multiple <code>-p </code> options can be specified. The meaning of the specification characters are as follows: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>a</code></dt>
 <dd> <p> Do not preserve file access times. </p>
@@ -360,7 +360,7 @@ description: "pax – portable archive interchange"
 <dd> <p> Specify the output archive format. The <code>pax </code> utility shall support the following formats: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>cpio</code></dt>
 <dd> <p> The cpio interchange format; see the EXTENDED DESCRIPTION section. The default blocksize for this format for character special archive files shall be 5120. Implementations shall support all blocksize values less than or equal to 32256 that are multiples of 512. </p>
@@ -390,7 +390,7 @@ description: "pax – portable archive interchange"
 <dd> <p> The sequence (<i>keyword</i>) can occur before a format conversion specifier. The conversion argument is defined by the value of <i>keyword</i>. The implementation shall support the following <i>keywords</i>: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>&bull;</code></dt>
 <dd> <p> Any of the Field Name entries in ustar Header Block and Octet-Oriented cpio Archive Entry. The implementation may support the <i>cpio</i> keywords without the leading <code>c_</code> in addition to the form required by Values for <code>cpio</code> <code>c_mode</code> Field. </p>
@@ -409,7 +409,7 @@ description: "pax – portable archive interchange"
 <dd> <p> An additional conversion specifier character, <code>T</code>, shall be used to specify time formats. The <code>T</code> conversion specifier character can be preceded by the sequence (<code>keyword=</code><i>subformat</i>), where <i>subformat</i> is a date format as defined by date operands. The default <i>keyword</i> shall be <code>mtime </code> and the default subformat shall be: </p>
  </dd></dl>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>%b&nbsp;<wbr>%e&nbsp;<wbr>%H:%M&nbsp;<wbr>%Y </p>
+&nbsp;&nbsp;&nbsp;&nbsp;%b&nbsp;%e&nbsp;%H:%M&nbsp;%Y </p>
 <dl>
 <dt><code>8.</code></dt>
 <dd> <p> An additional conversion specifier character, <code>M</code>, shall be used to specify the file mode string as defined in <code><a href="/docs/linux/man/1-ls/">ls</a></code>(1) Standard Output. If (<i>keyword</i>) is omitted, the <code>mode </code> <i>keyword</i> shall be used. For example, <code>%.1M</code> writes the single character corresponding to the <i>&lt;entry type&gt;</i> field of the <code>ls -l</code> command. </p>
@@ -421,7 +421,7 @@ description: "pax – portable archive interchange"
 <dd> <p> An additional conversion specifier character, <code>F</code>, shall be used to specify a pathname. The <code>F</code> conversion character can be preceded by a sequence of comma-separated keywords: </p>
  </dd></dl>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(keyword[,keyword]&nbsp;<wbr>...&nbsp;<wbr>) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;(keyword[,keyword]&nbsp;...&nbsp;) </p>
 <dl>
 <dd> <p> The values for all the keywords that are non-null shall be concatenated together, each separated by a &#8216;/&#8216;. The default shall be (<code>path</code>) if the keyword path is defined; otherwise, the default shall be (<code>prefix, name</code>). </p>
  </dd></dl>
@@ -430,7 +430,7 @@ description: "pax – portable archive interchange"
 <dd> <p> An additional conversion specifier character, <code>L</code>, shall be used to specify a symbolic line expansion. If the current file is a symbolic link, then <code>%L</code> shall expand to: </p>
  </dd></dl>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;%s -&gt;&nbsp;<wbr>%s&quot;,&nbsp;<wbr>&lt;value of keyword&gt;,&nbsp;<wbr>&lt;contents of link&gt; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;%s -&gt;&nbsp;%s&quot;,&nbsp;&lt;value of keyword&gt;,&nbsp;&lt;contents of link&gt; </p>
 <p> Otherwise, the <code>%L</code> conversion specification shall be the equivalent of <code>%F</code>. </p>
 <h2>OPERANDS</h2>
 <p> The following operands shall be supported: </p>
@@ -487,24 +487,24 @@ description: "pax – portable archive interchange"
 <p> In <code>write </code> mode, if <code>-f </code> is not specified, the standard output shall be the archive formatted according to one of the specifications in the EXTENDED DESCRIPTION section, or some other implementation-defined format (see <code>-x</code><i> format</i><code>).</code> </p>
 <p> In <code>list </code> mode, when the <code>-o listopt= </code> format has been specified, the selected archive members shall be written to standard output using the format described under List Mode Format Specifications. In <code>list </code> mode without the <code>-o listopt= </code> format option, the table of contents of the selected archive members shall be written to standard output using the following format: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;%s\n&quot;,&nbsp;<wbr>&lt;pathname&gt; </p>
+&nbsp;&nbsp;&quot;%s\n&quot;,&nbsp;&lt;pathname&gt; </p>
 <p> If the <code>-v </code> option is specified in <code>list </code> mode, the table of contents of the selected archive members shall be written to standard output using the following formats. </p>
 <p> For pathnames representing hard links to previous members of the archive: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;%s&nbsp;<wbr>==&nbsp;<wbr>%s\n&quot;,&nbsp;<wbr>&lt;ls -l listing&gt;,&nbsp;<wbr>&lt;linkname&gt; </p>
+&nbsp;&nbsp;&quot;%s&nbsp;==&nbsp;%s\n&quot;,&nbsp;&lt;ls -l listing&gt;,&nbsp;&lt;linkname&gt; </p>
 <p> For all other pathnames: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;%s\n&quot;,&nbsp;<wbr>&lt;ls -l listing&gt; </p>
+&nbsp;&nbsp;&quot;%s\n&quot;,&nbsp;&lt;ls -l listing&gt; </p>
 <p> where <i>&lt;ls -l listing&gt;</i> shall be the format specified by the <code><a href="/docs/linux/man/1-ls/">ls</a></code>(1) utility with the <code>-l </code> option. When writing pathnames in this format, it is unspecified what is written for fields for which the underlying archive format does not have the correct information, although the correct number of &lt;blank&gt;-separated fields shall be written. </p>
 <p> In <code>list </code> mode, standard output shall not be buffered more than a line at a time. </p>
 <h2>STDERR</h2>
 <p> If <code>-v </code> is specified in <code>read</code>, <code>write</code>, or <code>copy </code> modes, <code>pax </code> shall write the pathnames it processes to the standard error output using the following format: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;%s\n&quot;,&nbsp;<wbr>&lt;pathname&gt; </p>
+&nbsp;&nbsp;&quot;%s\n&quot;,&nbsp;&lt;pathname&gt; </p>
 <p> These pathnames shall be written as soon as processing is begun on the file or archive member, and shall be flushed to standard error. The trailing &lt;newline&gt;, which shall not be buffered, is written when the file has been read or written. </p>
 <p> If the <code>-s </code> option is specified, and the replacement string has a trailing <code>&#8216;p&#8217;</code>, substitutions shall be written to standard error in the following format: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;%s&nbsp;<wbr>&gt;&gt;&nbsp;<wbr>%s\n&quot;,&nbsp;<wbr>&lt;original pathname&gt;,&nbsp;<wbr>&lt;new pathname&gt; </p>
+&nbsp;&nbsp;&quot;%s&nbsp;&gt;&gt;&nbsp;%s\n&quot;,&nbsp;&lt;original pathname&gt;,&nbsp;&lt;new pathname&gt; </p>
 <p> In all operating modes of <code>pax</code>, optional messages of unspecified format concerning the input archive format and volume number, the number of files, blocks, volumes, and media parts as well as other diagnostic messages may be written to standard error. </p>
 <p> In all formats, for both standard output and standard error, it is unspecified how non-printable characters in pathnames or link names are written. </p>
 <p> When <code>pax</code> is in <code>read </code> mode or <code>list </code> mode, using the <code>-x pax </code> archive format, and a filename, link name, owner name, or any other field in an extended header record cannot be translated from the <code>pax</code> UTF-8 codeset format to the codeset and current locale of the implementation, <code>pax </code> shall write a diagnostic message to standard error, shall process the file as described for the <code>-o invalid=</code> option, and then shall process the next file in the archive. </p>
@@ -515,7 +515,7 @@ description: "pax – portable archive interchange"
 <h3>pax Interchange Format</h3>
 <p> A <code>pax </code> archive tape or file produced in the <code>-x pax </code> format shall contain a series of blocks. The physical layout of the archive shall be identical to the <code>ustar </code> format described in ustar Interchange Format. Each file archived shall be represented by the following sequence: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>&bull;</code></dt>
 <dd> <p> An optional header block with extended header records. This header block is of the form described in <code>pax Header Block</code>, with a <i>typeflag </i> value of <code>x</code> or <code>g</code>. The extended header records, described in <code>pax Extended Header</code>, shall be included as the data for this header block. </p>
@@ -620,7 +620,7 @@ description: "pax – portable archive interchange"
 <p> A <code>pax </code> extended header contains values that are inappropriate for the <code>ustar</code> header block because of limitations in that format: fields requiring a character encoding other than that described in the ISO/IEC 646:1991 standard, fields representing file attributes not described in the <code>ustar</code> header, and fields whose format or length do not fit the requirements of the <code>ustar</code> header. The values in an extended header add attributes to the following file (or files; see the description of the <i>typeflag </i> <code>g </code> header block) or override values in the following header block(s), as indicated in the following list of keywords. </p>
 <p> An extended header shall consist of one or more records, each constructed as follows: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;%d&nbsp;<wbr>%s=%s\n&quot;,&nbsp;<wbr>&lt;length&gt;,&nbsp;<wbr>&lt;keyword&gt;,&nbsp;<wbr>&lt;value&gt; </p>
+&nbsp;&nbsp;&quot;%d&nbsp;%s=%s\n&quot;,&nbsp;&lt;length&gt;,&nbsp;&lt;keyword&gt;,&nbsp;&lt;value&gt; </p>
 <p> The extended header records shall be encoded according to the ISO/IEC 10646-1:2000 standard (UTF-8). The <i>&lt;length&gt; </i> field, &lt;blank&gt;, equals sign, and &lt;newline&gt; shown shall be limited to the portable character set, as encoded in UTF-8. The <i>&lt;keyword&gt; </i> and <i>&lt;value&gt; </i> fields can be any UTF-8 characters. The <i>&lt;length&gt;</i> field shall be the decimal length of the extended header record in octets, including the trailing &lt;newline&gt;. </p>
 <p> The <i>&lt;keyword&gt;</i> field shall be one of the entries from the following list or a keyword provided as an implementation extension. Keywords consisting entirely of lowercase letters, digits, and periods are reserved for future standardization. A keyword shall not include an equals sign. (In the following list, the notations &quot;file(s)&quot; or &quot;block(s)&quot; is used to acknowledge that a keyword affects the following single file after a <i>typeflag </i> <code>x </code> extended header, but possibly multiple files after <i>typeflag </i> <code>g</code>. Any requirements in the list for <code>pax </code> to include a record when in <code>write</code> or <code>copy </code> mode shall apply only when such a record has not already been provided through the use of the <code>-o </code> option. When used in <code>copy</code> mode, <code>pax </code> shall behave as if an archive had been created with applicable extended header records and then extracted.) </p>
 <dl>
@@ -774,7 +774,7 @@ description: "pax – portable archive interchange"
 <h3>pax Extended Header Keyword Precedence</h3>
 <p> This section describes the precedence in which the various header records and fields and command line options are selected to apply to a file in the archive. When <code>pax </code> is used in <code>read </code> or <code>list </code> modes, it shall determine a file attribute in the following sequence: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>1.</dt>
 <dd> <p> If <code>-o delete=</code><i>keyword-prefix</i> is used, the affected attributes shall be determined from step 7., if applicable, or ignored otherwise. </p>
@@ -821,98 +821,98 @@ description: "pax – portable archive interchange"
 </tr>
 <tr VALIGN=top>
 <td>name</td>
-<td>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>100&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>0&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>100&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>mode</td>
-<td>100&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>100&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>uid</td>
-<td>108&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>108&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>gid</td>
-<td>116&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>116&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>size</td>
-<td>124&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>12&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>124&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>12&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>mtime</td>
-<td>136&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>12&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>136&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>12&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>chksum</td>
-<td>148&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>148&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>typeflag</td>
-<td>156&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>156&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>1&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>linkname</td>
-<td>157&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>100&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>157&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>100&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>magic</td>
-<td>257&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>6&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>257&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>6&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>version</td>
-<td>263&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>263&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>2&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>uname</td>
-<td>265&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>265&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>32&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>gname</td>
-<td>297&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>297&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>32&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>devmajor</td>
-<td>329&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>329&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>devminor</td>
-<td>337&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>337&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>prefix</td>
-<td>345&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>155&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>345&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>155&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 </table>
@@ -1421,26 +1421,26 @@ description: "pax – portable archive interchange"
 <h2>EXAMPLES</h2>
 <p> The following command: </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pax -w -f&nbsp;<wbr>/dev/rmt/1m .</code> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pax -w -f&nbsp;/dev/rmt/1m .</code> </p>
 <p> copies the contents of the current directory to tape drive 1, medium density (assuming historical System V device naming procedures-the historical BSD device name would be /dev/rmt9). </p>
 <p> The following commands: </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>mkdir newdirpax -rw olddir newdir</code> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mkdir newdirpax -rw olddir newdir</code> </p>
 <p> copy the olddir directory hierarchy to newdir. </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pax -r -s&nbsp;<wbr>&#8216;,^//*usr//*,,&#8216;&nbsp;<wbr>-f a.pax</code> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pax -r -s&nbsp;&#8216;,^//*usr//*,,&#8216;&nbsp;-f a.pax</code> </p>
 <p> reads the archive a.pax, with all files rooted in /usr in the archive extracted relative to the current directory. </p>
 <p> Using the option: </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-o listopt=&quot;%M&nbsp;<wbr>%(atime)T&nbsp;<wbr>%(size)D&nbsp;<wbr>%(name)s&quot;</code> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-o listopt=&quot;%M&nbsp;%(atime)T&nbsp;%(size)D&nbsp;%(name)s&quot;</code> </p>
 <p> overrides the default output description in Standard Output and instead writes: </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-rw-rw--- Jan 12 15:53 1492&nbsp;<wbr>/usr/foo/bar</code> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-rw-rw--- Jan 12 15:53 1492&nbsp;/usr/foo/bar</code> </p>
 <p> Using the options: </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-o listopt=&#8216;%L\t%(size)D\n%.7&#8217;&nbsp;<wbr>\</code> <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-o listopt=&#8216;%L\t%(size)D\n%.7&#8217;&nbsp;\</code> <br/>
  <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-o listopt=&#8216;(name)s\n%(atime)T\n%T&#8217;</code> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-o listopt=&#8216;(name)s\n%(atime)T\n%T&#8217;</code> </p>
 <p> overrides the default output description in Standard Output and instead writes: </p>
 <p> <code>/usr/foo/bar -&gt; /tmp 1492</code> <br/>
  <code>/usr/fo</code> <br/>
@@ -1466,7 +1466,7 @@ description: "pax – portable archive interchange"
 <p> The <code>-d </code> option (do not create intermediate directories not listed in the archive) found in early proposals was originally provided as a complement to the historic <code>-d </code> option of <code>cpio</code>. It has been deleted. </p>
 <p> The <code>-s </code> option in early proposals specified a subset of the substitution command from the ed utility. As there was no reason for only a subset to be supported, the <code>-s </code> option is now compatible with the current ed specification. Since the delimiter can be any non-null character, the following usage with single spaces is valid: </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pax -s&nbsp;<wbr>&quot;&nbsp;<wbr>foo bar&nbsp;<wbr>&quot;&nbsp;<wbr>...</code> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pax -s&nbsp;&quot;&nbsp;foo bar&nbsp;&quot;&nbsp;...</code> </p>
 <p> The <code>-t description is worded so as to note that this may cause the</code> access time update caused by some other activity (which occurs while the file is being read) to be overwritten. </p>
 <p> The default behavior of <code>pax </code> with regard to file modification times is the same as historical implementations of <code>tar</code>. It is not the historical behavior of <code>cpio</code>. </p>
 <p> Because the <code>-i </code> option uses <code>/dev/tty</code>, utilities without a controlling terminal are not able to use this option. </p>
@@ -1518,7 +1518,7 @@ description: "pax – portable archive interchange"
 <dd> <p> It was easier to extend in an upwards-compatible way. It offered version flags and header block type fields with room for future standardization. The <code>cpio </code> format, while possessing a more flexible file naming methodology, could not be extended without breaking some theoretical implementation or using a dummy filename that could be a legitimate filename. </p>
  </dd>
 <dt><code>&bull;</code></dt>
-<dd> <p> Industry experience since the original &quot;<code>tar</code>&nbsp;<wbr>wars&quot; fought in developing the ISO POSIX-1 standard has clearly been in favor of the <code>ustar </code> format, which is generally the default output format selected for <code>pax </code> implementations on new systems. </p>
+<dd> <p> Industry experience since the original &quot;<code>tar</code>&nbsp;wars&quot; fought in developing the ISO POSIX-1 standard has clearly been in favor of the <code>ustar </code> format, which is generally the default output format selected for <code>pax </code> implementations on new systems. </p>
  </dd></dl>
 <p> The new format was designed with one additional goal in mind: reasonable behavior when an older <code>tar </code> or <code>pax </code> utility happened to read an archive. Since the POSIX.1-1990 standard mandated that a &quot;format-reading utility&quot; had to treat unrecognized <i>typeflag </i> values as regular files, this allowed the format to include all the extended information in a pseudo-regular file that preceded each real file. An option is given that allows the archive creator to set up reasonable names for these files on the older systems. Also, the normative text suggests that reasonable file access values be used for this <code>ustar </code> header block. Making these header files inaccessible for convenient reading and deleting would not be reasonable. File permissions of 600 or 700 are suggested. </p>
 <p> The ustar <i>typeflag </i> field was used to accommodate the additional functionality of the new format rather than <i>magic </i> or <i>version</i> because the POSIX.1-1990 standard (and, by reference, the previous version of <code>pax</code>), mandated the behavior of the format-reading utility when it encountered an unknown <i>typeflag</i>, but was silent about the other two fields. </p>

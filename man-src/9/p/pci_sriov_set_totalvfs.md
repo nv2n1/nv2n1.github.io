@@ -4,6 +4,7 @@ name: "pci_sriov_set_totalvfs"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_sriov_set_totalvfs/"
+description: "pci_sriov_set_totalvfs - - reduce the TotalVFs available"
 ---
 
 pci_sriov_set_totalvfs - - reduce the TotalVFs available
@@ -15,7 +16,7 @@ pci_sriov_set_totalvfs - - reduce the TotalVFs available
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the PCI PF device</dd></dl>
+<dl><dd>the PCI PF device</dd></dl>
  
 
  <i>numvfs</i>

@@ -4,6 +4,7 @@ name: "stdexperimentalrangesstricttotallyordered"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesstricttotallyordered/"
+description: "std::experimental::ranges::StrictTotallyOrdered,std::experimental::ranges::StrictTotallyOrderedWith -..."
 ---
 
 std::experimental::ranges::StrictTotallyOrdered,std::experimental::ranges::StrictTotallyOrderedWith - std::experimental::ranges::StrictTotallyOrdered,std::experimental::ranges::StrictTotallyOrderedWith

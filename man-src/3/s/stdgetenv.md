@@ -4,6 +4,7 @@ name: "stdgetenv"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdgetenv/"
+description: "std::getenv - std::getenv"
 ---
 
 std::getenv - std::getenv
@@ -42,7 +43,7 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Your PATH is: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
+&nbsp;&nbsp;Your PATH is: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
 
 <h2>See also</h2>
 

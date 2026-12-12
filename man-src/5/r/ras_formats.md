@@ -4,6 +4,7 @@ name: "ras_formats"
 section: "5"
 letter: "r"
 url: "/docs/linux/man/5-ras_formats/"
+description: "ras_formats - Information on raster formats supported by NCAR Graphics and NCAR View."
 ---
 
 ras_formats - Information on raster formats supported by NCAR Graphics and NCAR View.

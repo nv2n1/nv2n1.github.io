@@ -28,8 +28,7 @@ description: "wish – Simple windowing shell"
 <dt><code>-use</code> <i>id</i></dt>
 <dd> Specifies that the main window for the application is to be embedded in the window whose identifier is <i>id</i>, instead of being created as an independent toplevel window. <i>Id</i> must be specified in the same way as the value for the <code>-use</code> option for toplevel widgets (i.e. it has a form like that returned by the <code>winfo id</code> command).</dd>
 <dl>
-<dt>
-</dt><dd> Note that on some platforms this will only work correctly if <i>id</i> refers to a Tk <code>frame</code> or <code>toplevel</code> that has its <code>-container</code> option enabled.</dd></dl>
+<dd> Note that on some platforms this will only work correctly if <i>id</i> refers to a Tk <code>frame</code> or <code>toplevel</code> that has its <code>-container</code> option enabled.</dd></dl>
 <dt><code>-visual </code><i>visual</i></dt>
 <dd> Specifies the visual to use for the window. <i>Visual</i> may have any of the forms supported by the <code>Tk_GetVisual</code> procedure.</dd>
 <dt><code>&#8212;</code></dt>
@@ -61,8 +60,7 @@ description: "wish – Simple windowing shell"
 <h2>SCRIPT FILES</h2>
 <p> If you create a Tcl script in a file whose first line is</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>#!/usr/local/bin/wish</code>
 </pre>
@@ -70,8 +68,7 @@ description: "wish – Simple windowing shell"
 <p> then you can invoke the script file directly from your shell if you mark it as executable. This assumes that <code>wish</code> has been installed in the default location in /usr/local/bin; if it is installed somewhere else then you will have to modify the above line to match. Many UNIX systems do not allow the <code>#!</code> line to exceed about 30 characters in length, so be sure that the <code>wish</code> executable can be accessed with a short file name. </p>
 <p> An even better approach is to start your script files with the following three lines:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>#!/bin/sh
 # the next line restarts using wish \

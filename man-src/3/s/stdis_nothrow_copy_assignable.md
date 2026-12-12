@@ -4,6 +4,7 @@ name: "stdis_nothrow_copy_assignable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdis_nothrow_copy_assignable/"
+description: "std::is_nothrow_copy_assignable< _Tp > -"
 ---
 
 std::is_nothrow_copy_assignable&lt; _Tp &gt; -

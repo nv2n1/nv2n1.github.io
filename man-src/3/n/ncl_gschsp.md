@@ -4,6 +4,7 @@ name: "ncl_gschsp"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gschsp/"
+description: "GSCHSP (Set character spacing) - sets the character spacing for text."
 ---
 
 GSCHSP (Set character spacing) - sets the character spacing for text.

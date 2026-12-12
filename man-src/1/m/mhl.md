@@ -25,8 +25,7 @@ description: "mhl – produce formatted listings of nmh messages"
 <p> The format file can contain information controlling screen clearing, screen size, wrap-around control, transparent text, component ordering, and component formatting. Also, a list of components to ignore may be specified, and a couple of &#8220;special&#8221; components are defined to provide added functionality. Message output will be in the order specified by the order in the format file. </p>
 <p> Each line of a format file has one of the following forms: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 ;
 comment
@@ -47,13 +46,11 @@ comment
 <dd> Remaining lines define the global environment.</dd></dl>
 <p> For example, the line: </p>
 <dl>
-<dt>
-</dt><dd> width=80,length=40,clearscreen,overflowtext=&quot;***&quot;,overflowoffset=5</dd></dl>
+<dd> width=80,length=40,clearscreen,overflowtext=&quot;***&quot;,overflowoffset=5</dd></dl>
 <p> defines the screen size to be 80 columns by 40 rows, specifies that the screen should be cleared prior to each page, that the overflow indentation is 5, and that overflow text should be flagged with &#8220;***&#8221;. </p>
 <p> Following are all of the current variables and their arguments. If they follow a component, they apply only to that component, otherwise, their affect is global. Since the whole format is parsed before any output processing, the last global switch setting for a variable applies to the whole message if that variable is used in a global context (i.e., bell, clearscreen, width, length). </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 variable      type       semantics<br/>
 width          integer    screen width or component width<br/>
 length         integer    screen length or component length<br/>
@@ -106,16 +103,14 @@ formatarg      string     Argument to format filter
 <p> To specify the value of integer-valued and string-valued variables, follow their name with an equals-sign and the value. Integer-valued variables are given decimal values, while string-valued variables are given arbitrary text bracketed by double-quotes. If a value is suffixed by &#8220;/G&#8221; or &#8220;/L&#8221;, then its value is useful in a global-only or local-only context (respectively). </p>
 <p> A line of the form: </p>
 <dl>
-<dt>
-</dt><dd> ignores=component,&#8230;</dd></dl>
+<dd> ignores=component,&#8230;</dd></dl>
 <p> specifies a list of components which are never output. </p>
 <p> The component &#8220;MessageName&#8221; (case-insensitive) will output the actual message name (file name) preceded by the folder name if one is specified or found in the environment. The format is identical to that produced by the <code>-header</code> option to <code>show</code>. </p>
 <p> The component &#8220;Extras&#8221; will output all of the components of the message which were not matched by explicit components, or included in the ignore list. If this component is not specified, an ignore list is not needed since all non-specified components will be ignored. </p>
 <p> If &#8220;nocomponent&#8221; is NOT specified, then the component name will be output as it appears in the format file. </p>
 <p> The default format file is: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 ;
 mhl.format;
@@ -140,8 +135,7 @@ body:nocomponent,overflowtext=,overflowoffset=0,noleftadjust
 <p> By default, <code>mhl</code> does not apply any formatting string to fields containing address or dates (see <i><a href="/docs/linux/man/5-mh-mail/">mh-mail</a></i>(5) for a list of these fields). Note that this results in faster operation since <code>mhl</code> must parse both addresses and dates in order to apply a format string to them. If desired, <code>mhl</code> can be given a default format string for either address or date fields (but not both). To do this, on a global line specify: either the flag addrfield or datefield, along with the appropriate formatfield variable string. </p>
 <p> The &#8220;format&#8221; flag specifies that this component will be run through the filter program specified by the <i>formatproc</i> profile entry. This filter program is expected to read data on standard input and output data on standard output. Currently the &#8220;format&#8221; flag is only supported for the &#8220;body&#8221; component. The component name will be prefixed to the output <i>after</i> the filter has been run. The expected use of this is to filter a message body to create more pleasing text to use in a reply message. A suggested filter to use for <i><a href="/docs/linux/man/1-repl/">repl</a>(1)</i> is as follows: </p>
 <dl>
-<dt>
-</dt><dd> body:component=&quot;&gt;&quot;,overflowtext=&quot;&gt;&quot;,overflowoffset=0,format,nowrap</dd></dl>
+<dd> body:component=&quot;&gt;&quot;,overflowtext=&quot;&gt;&quot;,overflowoffset=0,format,nowrap</dd></dl>
 <p> The <code>-fmtproc</code> and <code>-nofmtproc</code> switches can be used to override the <i>formatproc</i> profile entry. </p>
 <p> The <i>formatarg</i> option specifies a string that is used as an argument to the format filter. This string is processed by <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5) and all of the message components are available for use. Multiple <i>formatarg</i> options can be used to build up multiple arguments to the format filter.</p>
 <h2>FILES</h2>

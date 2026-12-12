@@ -25,24 +25,20 @@ description: "gmtswitch – Switching between different GMT versions"
 <p> If you have official versions installed then running gmtswitch the very first time will examine your hard disk starting at / and look for directories with GMT4 or GMT5 in the name. This will fail to find the subversion directories and possibly others you have placed elsewhere. The fastest way to get up and running is this:</p>
 <dl>
 <dt>1.</dt>
-<dd>
-</dd><dt><code>Edit/Create ~/.gmtversions and add the paths to all GMT installations</code></dt>
+<dt><code>Edit/Create ~/.gmtversions and add the paths to all GMT installations</code></dt>
 <dd> you have or care to consider. Each path goes on separate lines and points to the top dir of each distribution, e.g., /Users/pwessel/UH/RESEARCH/PROJECTS/GMTdev/GMT4.5.7</dd>
 <dt>2.</dt>
-<dd>
-</dd><dt><code>In your .bashrc or .[t]csrh or wherever you are maintaining your PATH</code></dt>
+<dt><code>In your .bashrc or .[t]csrh or wherever you are maintaining your PATH</code></dt>
 <dd> or path variable, remove any directories you have added that contain GMT, and add the new path $HOME/this_gmt/bin (might be $home for csh users). Make sure this path appears before any others that might contain a GMT installation, such as those used by package managers (e.g., /sw/bin for fink, /opt/local/bin for Macports, etc.).</dd>
 <dt>3.</dt>
 <dd> Make the new path take effect (quit/restart terminal, logout/login, etc).</dd>
 <dt>4.</dt>
-<dd>
-</dd><dt><code>cd to the most recent GMT directory where a gmtswitch version lives,</code></dt>
+<dt><code>cd to the most recent GMT directory where a gmtswitch version lives,</code></dt>
 <dd> and run gmtswitch with no argument. Select one of the version from the menu.</dd>
 <dt>5.</dt>
 <dd> If in csh you may have to say rehash afterwards.</dd>
 <dt>6.</dt>
-<dd>
-</dd><dt><code>Type psxy &#8211; and the synopsis should tell you that you got the</code></dt>
+<dt><code>Type psxy -- and the synopsis should tell you that you got the</code></dt>
 <dd> correct version. You can now run gmtswitch from anywhere; try it out and make sure that you can switch between the versions.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To switch to GMT version 4.5.7 (assuming it was installed as such and not via a package manager), try gmtswitch GMT4.5.7 </p>

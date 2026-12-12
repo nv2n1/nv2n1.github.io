@@ -38,8 +38,7 @@ description: "dc_client – Distributed session cache client proxy"
           -sockgroup ssl -sockperms 440
 </pre>
 <dt><code>-server</code> address</dt>
-<dd>
-</dd><dt><code>-connect</code> address</dt>
+<dt><code>-connect</code> address</dt>
 <dd> These flags are identical, and specify the address of the cache server <code>dc_client</code> should connect to. Cache operations requested by clients of <code>dc_client</code> (using short-lived local connections to the service address specified by <code>-listen</code>) are multiplexed to/from the cache server over this persistent connection. The syntax is that defined by the <i>libnal</i> API and would typically be over TCP/IPv4, particularly if the cache server is running on a remote machine. Eg. </dd>
 <pre>
     # Connect to a remote cache server listening on port 9001

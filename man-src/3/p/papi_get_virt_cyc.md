@@ -4,6 +4,7 @@ name: "papi_get_virt_cyc"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-papi_get_virt_cyc/"
+description: "PAPI_get_virt_cyc - get virtual time counter value in clock cycles"
 ---
 
 PAPI_get_virt_cyc - 
@@ -27,12 +28,12 @@ Like the real time counters, this count is guaranteed to exist on every platform
 PAPI supports. 
 However on some platforms, the resolution can be as bad as 1/Hz as defined 
 by the operating system.
-@par Examples:</pre>&nbsp;<wbr> 
+@par Examples:</pre>&nbsp; 
 
  <pre> s = PAPI_get_virt_cyc();
  your_slow_code();
  e = PAPI_get_virt_cyc();
  printf(&quot;Process has run for cycles: %lld\n&quot;,e-s);
-* </pre>&nbsp;<wbr> 
+* </pre>&nbsp; 
 
 <h2>Author</h2>Generated automatically by Doxygen for PAPI from the source code.

@@ -16,8 +16,7 @@ description: "inspect – Boost code inspection tool"
 <p> The program is run in the directory to be scanned for errors. Sub-directories are also included in the scan. </p>
 <p> If the first program argument is -cvs, only files and directories in the CVS tree of the current directory are scanned. Otherwise all files and sub-directories are included in the scan.</p>
 <dl>
-<dt>
-</dt><dd> Options:</dd>
+<dd> Options:</dd>
 <dt> <code>-license</code></dt>
 <dt> <code>-copyright</code></dt>
 <dt> <code>-crlf</code></dt>

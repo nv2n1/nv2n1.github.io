@@ -15,15 +15,14 @@ description: "dm-tool – a tool to control the display manager"
 <p> <code>dm-tool</code> is a tool to communicate with the LightDM display manager.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show help options</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show release version</dd>
-<dt><code>&#8211;session-bus</code></dt>
+<dt><code>--session-bus</code></dt>
 <dd> Attempt to connect to the display manager using the session bus. This is useful if you are running a display manager in a test mode. If this option is not present dm-tool will connect using the system bus.</dd>
 <dt>The following commands are available:</dt>
-<dd>
-</dd><dt><code>switch-to-greeter</code></dt>
+<dt><code>switch-to-greeter</code></dt>
 <dd> Switch to the greeter suitable for logging into a new session.</dd>
 <dt><code>switch-to-user USERNAME [SESSION]</code></dt>
 <dd> Switch to a user session. If this user is already logged in then the display manager will switch to that session, otherwise a new session is started. If authentication is required a greeter will start to collect this. If the session option is provided then this session type will be used, otherwise the default for this user is used.</dd>

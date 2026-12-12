@@ -14,8 +14,7 @@ description: "shost_for_each_device – iterate over all devices of a host"
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>the struct scsi_device to use as a cursor</dd></dl>
+<dd>the struct scsi_device to use as a cursor</dd></dl>
 <p> <i>shost</i></p>
 <dl>
 <dd>the struct scsi_host to iterate over</dd></dl>

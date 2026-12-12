@@ -4,6 +4,7 @@ name: "stdexperimentallatchcount_down"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentallatchcount_down/"
+description: "std::experimental::latch::count_down - std::experimental::latch::count_down"
 ---
 
 std::experimental::latch::count_down - std::experimental::latch::count_down

@@ -123,22 +123,14 @@ description: "dnstop – displays various tables of DNS traffic on your network"
 <h2>Authors</h2>
 <dl>
 <dt><code>Duane Wessels (wessels [at] measurement-factory.com) </code></dt>
-<dd>
-</dd><dt><code>Mark Foster (mark [at] foster.cc) </code></dt>
-<dd>
-</dd><dt><code>Jose Nazario (jose [at] monkey.org) </code></dt>
-<dd>
-</dd><dt><code>Sam Norris &lt;@ChangeIP.com&gt; </code></dt>
-<dd>
-</dd><dt><code>Max Horn &lt;@quendi.de&gt; </code></dt>
-<dd>
-</dd><dt><code>John Morrissey &lt;jwm [at] horde.net&gt; </code></dt>
-<dd>
-</dd><dt><code>Florian Forster &lt;octo [at] verplant.org&gt; </code></dt>
-<dd>
-</dd><dt><code>Dave Plonka &lt;plonka [at] cs.wisc.edu&gt; </code></dt>
-<dd>
-</dd><dt><code><a rel="nofollow" href="http://dnstop.measurement-factory.com/">http://dnstop.measurement-factory.com/</a> </code></dt>
-<dd></dd></dl>
+<dt><code>Mark Foster (mark [at] foster.cc) </code></dt>
+<dt><code>Jose Nazario (jose [at] monkey.org) </code></dt>
+<dt><code>Sam Norris &lt;@ChangeIP.com&gt; </code></dt>
+<dt><code>Max Horn &lt;@quendi.de&gt; </code></dt>
+<dt><code>John Morrissey &lt;jwm [at] horde.net&gt; </code></dt>
+<dt><code>Florian Forster &lt;octo [at] verplant.org&gt; </code></dt>
+<dt><code>Dave Plonka &lt;plonka [at] cs.wisc.edu&gt; </code></dt>
+<dt><code><a rel="nofollow" href="http://dnstop.measurement-factory.com/">http://dnstop.measurement-factory.com/</a> </code></dt>
+</dl>
 <h2>Bugs</h2>
 <p>Does not support TCP at this time. </p>

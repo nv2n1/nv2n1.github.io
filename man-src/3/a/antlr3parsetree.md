@@ -20,10 +20,9 @@ description: "include/antlr3parsetree.h –"
 <p> Abstraction of Common tree to provide payload and string representation of node. </p>
 <p> <code>Todo</code></p>
 <dl>
-<dt>
-</dt><dd> May not need this in the end</dd></dl>
+<dd> May not need this in the end</dd></dl>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_PARSE_TREE_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_PARSE_TREE</code>&quot;</p>
+<p>&nbsp;&nbsp;<code>ANTLR3_PARSE_TREE</code>&quot;</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for ANTLR3C from the source code. </p>

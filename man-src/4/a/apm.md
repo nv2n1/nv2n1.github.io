@@ -12,7 +12,7 @@ description: "apm – Alliance ProMotion video driver"
 <pre><code>Section N'34'DeviceN'34'</code>
 <code> Identifier N'34'</code><i>devname</i><code>N'34'</code>
 <code> Driver N'34'apmN'34'</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>apm </code> is an Xorg driver for Alliance ProMotion video cards. The driver is accelerated for supported hardware/depth combination. It supports framebuffer depths of 8, 15, 16, 24 and 32 bits. For 6420, 6422, AT24, AT3D and AT25, all depths are fully accelerated except 24 bpp for which only screen to screen copy and rectangle filling is accelerated.</p>
@@ -20,15 +20,11 @@ description: "apm – Alliance ProMotion video driver"
 <p>The <code>apm</code> driver supports PCI and ISA video cards on the following Alliance ProMotion chipsets</p>
 <dl>
 <dt><code>ProMotion 6420</code></dt>
-<dd>
-</dd><dt><code>ProMotion 6422</code></dt>
-<dd>
-</dd><dt><code>AT24</code></dt>
-<dd>
-</dd><dt><code>AT3D</code></dt>
-<dd>
-</dd><dt><code>AT25</code></dt>
-<dd></dd></dl>
+<dt><code>ProMotion 6422</code></dt>
+<dt><code>AT24</code></dt>
+<dt><code>AT3D</code></dt>
+<dt><code>AT25</code></dt>
+</dl>
 <h2>Configuration Details</h2>
 <p>Please refer to <a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a>(5) for general configuration details. This section only covers configuration details specific to this driver. </p>
 <p> The driver auto-detects the chipset type, but the following <code>ChipSet</code> names may optionally be specified in the config file <code>N&#8217;34&#8217;DeviceN&#8217;34&#8217;</code> section, and will override the auto-detection: </p>
@@ -47,14 +43,11 @@ description: "apm – Alliance ProMotion video driver"
 <dt><code>Option N&#8217;34&#8217;PciRetryN&#8217;34&#8217; N&#8217;34&#8217;</code><i>boolean</i><code>N&#8217;34&#8217;</code></dt>
 <dd>Enable or disable PCI retries. Default: off.</dd>
 <dt><code>Option N&#8217;34&#8217;Remap_DPMS_OnN&#8217;34&#8217; N&#8217;34&#8217;</code><i>string</i><code>N&#8217;34&#8217;</code></dt>
-<dd>
-</dd><dt><code>Option N&#8217;34&#8217;Remap_DPMS_StandbyN&#8217;34&#8217; N&#8217;34&#8217;</code><i>string</i><code>N&#8217;34&#8217;</code></dt>
-<dd>
-</dd><dt><code>Option N&#8217;34&#8217;Remap_DPMS_SuspendN&#8217;34&#8217; N&#8217;34&#8217;</code><i>string</i><code>N&#8217;34&#8217;</code></dt>
-<dd>
-</dd><dt><code>Option N&#8217;34&#8217;Remap_DPMS_OffN&#8217;34&#8217; N&#8217;34&#8217;</code><i>string</i><code>N&#8217;34&#8217;</code></dt>
+<dt><code>Option N&#8217;34&#8217;Remap_DPMS_StandbyN&#8217;34&#8217; N&#8217;34&#8217;</code><i>string</i><code>N&#8217;34&#8217;</code></dt>
+<dt><code>Option N&#8217;34&#8217;Remap_DPMS_SuspendN&#8217;34&#8217; N&#8217;34&#8217;</code><i>string</i><code>N&#8217;34&#8217;</code></dt>
+<dt><code>Option N&#8217;34&#8217;Remap_DPMS_OffN&#8217;34&#8217; N&#8217;34&#8217;</code><i>string</i><code>N&#8217;34&#8217;</code></dt>
 <dd>Remaps the corresponding DPMS events. I&#8217;ve found that my Hercules 128/3D swaps Off and Suspend events. You can correct that with </dd>
-<pre><dl><dl><dt></dt><dd><code>Option N'34'Remap_DPMS_SuspendN'34' N'34'OffN'34'</code>
+<pre><dl><dl><dd><code>Option N'34'Remap_DPMS_SuspendN'34' N'34'OffN'34'</code>
 <code>Option N'34'Remap_DPMS_OffN'34' N'34'SuspendN'34'</code>
 </dd></dl></pre>
 <p>in the <code>Device</code> section of the config file.</p>

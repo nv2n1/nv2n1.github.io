@@ -4,11 +4,12 @@ name: "ncl_agstup"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_agstup/"
+description: "AGSTUP - Performs \"set-up\" tasks required before AGBACK and AGCURV may be called. Basically, AGSTUP examines the current values of the primary control..."
 ---
 
 AGSTUP - Performs &quot;set-up&quot; tasks required before AGBACK and AGCURV may be called. Basically, AGSTUP examines the current values of the primary control parameters for errors and computes from them and from its arguments the values of secondary control parameters. The primary and secondary control parameters together determine how the routines AGBACK and AGCURV will behave. 
 
-<h2>Synopsis</h2>&nbsp;<wbr>CALL AGSTUP&nbsp;<wbr>(XDRA,NVIX,IIVX,NEVX,IIEX,YDRA,NVIY,IIVY, 
+<h2>Synopsis</h2>&nbsp;CALL AGSTUP&nbsp;(XDRA,NVIX,IIVX,NEVX,IIEX,YDRA,NVIY,IIVY, 
  + NEVY,IIEY)
 <h2>C-Binding Synopsis</h2>#include &lt;ncarg/ncargC.h&gt; 
 
@@ -32,24 +33,24 @@ AGSTUP - Performs &quot;set-up&quot; tasks required before AGBACK and AGCURV may
 </td></tr><tr VALIGN=top><td>-------</td><td>-----------</td><td>----</td><td>----</td><td>----</td><td>----</td><td>---</td><td>
 </td></tr><tr VALIGN=top><td>X(100)</td><td>all data</td><td>X(1)</td><td>1</td><td>-</td><td>100</td><td>1</td><td>
 </td></tr><tr VALIGN=top><td>
-&nbsp;<wbr></td><td>(X(I),I=1,99,2)</td><td>X(1)</td><td>1</td><td>-</td><td>50</td><td>2</td><td>
+&nbsp;</td><td>(X(I),I=1,99,2)</td><td>X(1)</td><td>1</td><td>-</td><td>50</td><td>2</td><td>
 </td></tr><tr VALIGN=top><td>
-&nbsp;<wbr></td><td>(X(I),I=51,99,2)</td><td>X(51)</td><td>1</td><td>-</td><td>25</td><td>2</td><td>
+&nbsp;</td><td>(X(I),I=51,99,2)</td><td>X(51)</td><td>1</td><td>-</td><td>25</td><td>2</td><td>
 </td></tr><tr VALIGN=top><td>X(10,10)</td><td>all data</td><td>X(1,1)</td><td>10</td><td>10</td><td>10</td><td>1</td><td>
 </td></tr><tr VALIGN=top><td>
-&nbsp;<wbr></td><td> </td><td>X(1,1)</td><td>1</td><td>-</td><td>100</td><td>1</td><td>
+&nbsp;</td><td> </td><td>X(1,1)</td><td>1</td><td>-</td><td>100</td><td>1</td><td>
 </td></tr><tr VALIGN=top><td>
-&nbsp;<wbr></td><td>((X(I,J),I=1,10),J=1,6)</td><td>X(1,1)</td><td>6</td><td>10</td><td>10</td><td>1</td><td>
+&nbsp;</td><td>((X(I,J),I=1,10),J=1,6)</td><td>X(1,1)</td><td>6</td><td>10</td><td>10</td><td>1</td><td>
 </td></tr><tr VALIGN=top><td>
-&nbsp;<wbr></td><td> </td><td>X(1,1)</td><td>10</td><td>1</td><td>6</td><td>10</td><td>
+&nbsp;</td><td> </td><td>X(1,1)</td><td>10</td><td>1</td><td>6</td><td>10</td><td>
 </td></tr><tr VALIGN=top><td>
-&nbsp;<wbr></td><td> </td><td>X(1,1)</td><td>-</td><td>60</td><td>1</td><td></td><td>
+&nbsp;</td><td> </td><td>X(1,1)</td><td>-</td><td>60</td><td>1</td><td></td><td>
 </td></tr><tr VALIGN=top><td>
-&nbsp;<wbr></td><td>((X(I,J),I=3,7),J=3,9)</td><td>X(3,3)</td><td>7</td><td>10</td><td>5</td><td>1</td><td>
+&nbsp;</td><td>((X(I,J),I=3,7),J=3,9)</td><td>X(3,3)</td><td>7</td><td>10</td><td>5</td><td>1</td><td>
 </td></tr><tr VALIGN=top><td>
-&nbsp;<wbr></td><td> </td><td>X(3,3)</td><td>5</td><td>1</td><td>7</td><td>10</td><td>
+&nbsp;</td><td> </td><td>X(3,3)</td><td>5</td><td>1</td><td>7</td><td>10</td><td>
 </td></tr><tr VALIGN=top><td>
-&nbsp;<wbr></td><td>((X(I,J),I=3,7,4),J=3,9,3)</td><td>X(3,3)</td><td>3</td><td>30</td><td>2</td><td>4</td><td>
+&nbsp;</td><td>((X(I,J),I=3,7,4),J=3,9,3)</td><td>X(3,3)</td><td>3</td><td>30</td><td>2</td><td>4</td><td>
 </td></tr><tr VALIGN=top><td>none</td><td>1., 2., . . ., 62.</td><td>-</td><td>-</td><td>-</td><td>62</td><td>0</td><td>
 </td></tr> </table> 
 

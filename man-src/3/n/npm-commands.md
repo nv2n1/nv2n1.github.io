@@ -18,5 +18,4 @@ description: "npm-commands — npm commands"
 <dl>
 <dt>&bull;</dt>
 <dd>npm help index</dd>
-<dd>
-</dd></dl>
+</dl>

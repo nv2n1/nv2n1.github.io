@@ -11,14 +11,13 @@ description: "obexctl – A command-line interface of BlueZ for OBEX (file trans
 <p> obexctl &#8211; A command-line interface of BlueZ for OBEX (file transfer) </p>
 <p> Usage:</p>
 <dl>
-<dt>
-</dt><dd> obexctl [options]</dd></dl>
+<dd> obexctl [options]</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;timeout</code></dt>
+<dt><code>--timeout</code></dt>
 <dd> Timeout in seconds for non-interactive mode</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help </dd>
 </dl>

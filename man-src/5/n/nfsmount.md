@@ -23,38 +23,33 @@ description: "nfsmount.conf – Configuration file for NFS mounts"
 <h2>Examples</h2>
 <p>These are some example lines of how sections and variables are defined in the configuration file. </p>
 <p> [ NFSMount_Global_Options ] </p>
-<p>&nbsp;<wbr>Proto=Tcp</p>
+<p>&nbsp;Proto=Tcp</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>The TCP/IPv4 protocol will be used on every NFS mount.</dd>
-<dt></dt></dl>
+</dl>
 </dl>
 <p> [ Server &#8220;nfsserver.foo.com&#8221; ]</p>
-<dd>&nbsp;<wbr>rsize=32k</dd>
-<dd>&nbsp;<wbr>wsize=32k</dd>
-<dd>&nbsp;<wbr>proto=udp6</dd>
+<dd>&nbsp;rsize=32k</dd>
+<dd>&nbsp;wsize=32k</dd>
+<dd>&nbsp;proto=udp6</dd>
 <dl>
-<dt>
-</dt><dl>
-<dd>
-</dd><dd>A 32k (32768 bytes) block size will be used as the read and write size on all mounts to the &#8216;nfsserver.foo.com&#8217; server. UDP/IPv6 is the protocol to be used.</dd>
 <dl>
-<dt></dt></dl>
+<dd>A 32k (32768 bytes) block size will be used as the read and write size on all mounts to the &#8216;nfsserver.foo.com&#8217; server. UDP/IPv6 is the protocol to be used.</dd>
+<dl>
+</dl>
 </dl>
 <p> [ MountPoint &#8220;/export/home&#8221; ]</p>
-<dd>&nbsp;<wbr>Background=True</dd>
+<dd>&nbsp;Background=True</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>All mounts to the &#8216;/export/home&#8217; export will be performed in the background (i.e. done asynchronously).</dd>
-<dt></dt></dl>
+</dl>
 </dl>
 </dl>
 <h2>Files</h2>
 <dl>
 <dt><i>/etc/nfsmount.conf</i></dt>
-<dd>
-</dd><dd>Default NFS mount configuration file</dd></dl>
+<dd>Default NFS mount configuration file</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-nfs/">nfs</a></code>(5), <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8), </p>

@@ -20,7 +20,7 @@ description: "brltty – refreshable braille display driver for Linux/Unix"
 <dt>2.</dt>
 <dd>Boot Parameters</dd>
 <dt>3.</dt>
-<dd>Environment Variables (if the <code>-E</code> (<code>&#8211;environment-variables</code>) option is in effect)</dd>
+<dd>Environment Variables (if the <code>-E</code> (<code>--environment-variables</code>) option is in effect)</dd>
 <dt>4.</dt>
 <dd>The Configuration File</dd>
 <dt>5.</dt>
@@ -29,13 +29,13 @@ description: "brltty – refreshable braille display driver for Linux/Unix"
 <p>The options are processed sequentially from left to right. If an option is specified more than once, or in case of a conflict, the rightmost specification takes precedence. </p>
 <p> The following options are supported:</p>
 <dl>
-<dt><code>-a </code><i>table</i> (<code>&#8211;attributes-table=</code>)</dt>
+<dt><code>-a </code><i>table</i> (<code>--attributes-table=</code>)</dt>
 <dd>The path to the attributes table. Relative paths are anchored at <code>/etc/brltty</code>. The <code>.atb</code> extension is optional. The built-in default is <code>attributes.atb</code>.</dd>
-<dt><code>-b </code><i>driver</i><code>,</code>&#8230;|<code>auto</code> (<code>&#8211;braille-driver=</code>)</dt>
+<dt><code>-b </code><i>driver</i><code>,</code>&#8230;|<code>auto</code> (<code>--braille-driver=</code>)</dt>
 <dd>The driver for the braille display (see Driver Specification). The built-in default is <code>auto</code>.</dd>
-<dt><code>-c </code><i>table</i> (<code>&#8211;contraction-table=</code>)</dt>
+<dt><code>-c </code><i>table</i> (<code>--contraction-table=</code>)</dt>
 <dd>The path to the contraction table. Relative paths are anchored at <code>/etc/brltty</code>. The <code>.ctb</code> extension is optional.</dd>
-<dt><code>-d </code><i>device</i><code>,</code>&#8230; (<code>&#8211;braille-device=</code>)</dt>
+<dt><code>-d </code><i>device</i><code>,</code>&#8230; (<code>--braille-device=</code>)</dt>
 <dd>The device to which the braille display is connected. The built-in default is <code>usb:</code>.</dd>
 <dl>
 <dd>The general form of a braille device specification is <i>qualifier</i><code>:</code><i>data</i>. For backward compatibility with earlier releases, if the qualifier is omitted then <code>serial:</code> is assumed. The following device types are supported:</dd>
@@ -47,21 +47,20 @@ description: "brltty – refreshable braille display driver for Linux/Unix"
 <dt><code>USB</code></dt>
 <dd>For a USB device, specify <code>usb:</code>. <code>brltty</code> will search for the first USB device which matches the braille display driver being used. If this is inadequate, e.g. if you have more than one USB braille display which requires the same driver, then you can refine the device specification by appending the serial number of the display to it, e.g. <code>usb:12345</code>. N.B.: The &quot;identification by serial number&quot; feature doesn&#8217;t work for some models because some manufacturers either don&#8217;t set the USB serial number descriptor at all or do set it but not to a unique value.</dd></dl>
 <p> A comma-delimited list of braille devices may be specified. If this is done then autodetection is performed on each listed device in sequence. This feature is particularly useful if you have a braille display with more than one interface, e.g. both a serial and a USB port.</dl>
-<dt><code>-e</code> (<code>&#8211;standard-error</code>)</dt>
+<dt><code>-e</code> (<code>--standard-error</code>)</dt>
 <dd>Write logs to standard error rather than to the system log (useful for debugging).</dd>
-<dt><code>-f </code><i>file</i> (<code>&#8211;configuration-file=</code>)</dt>
+<dt><code>-f </code><i>file</i> (<code>--configuration-file=</code>)</dt>
 <dd>The path to the configuration file. Relative paths are anchored at the current working directory. The built-in default is <code>/etc/brltty.conf</code>.</dd>
-<dt><code>-h</code> (<code>&#8211;help</code>)</dt>
+<dt><code>-h</code> (<code>--help</code>)</dt>
 <dd>Print a command line usage summary and then exit.</dd>
-<dt><code>-i </code><i>name</i> (<code>&#8211;speech-input=</code>)</dt>
+<dt><code>-i </code><i>name</i> (<code>--speech-input=</code>)</dt>
 <dd>The file system object (FIFO, named pipe, named socket, etc) which gives other applications access to <code>brltty</code>&#8216;s speech driver for text-to-speech conversion. It&#8217;s created at start-up and removed at termination. Relative paths are anchored at the current working directory. The built-in default is that the file system object is not created.</dd>
-<dt><code>-k </code><i>file</i> (<code>&#8211;key-table=</code>)</dt>
+<dt><code>-k </code><i>file</i> (<code>--key-table=</code>)</dt>
 <dd>Path to key table file.</dd>
-<dt><code>-l </code><i>level</i> (<code>&#8211;log-level=</code>)</dt>
+<dt><code>-l </code><i>level</i> (<code>--log-level=</code>)</dt>
 <dd>The minimum severity level for messages written to the log. Any of the following numbers, or any abbreviation of their corresponding names, may be specified:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0</code></dt>
 <dd><code>emergency</code></dd>
 <dt><code>1</code></dt>
@@ -82,23 +81,21 @@ description: "brltty – refreshable braille display driver for Linux/Unix"
 </dl>
 <p> The built-in default is <code>notice</code>.</p>
 <dl>
-<dt><code>-m </code><i>device</i> (<code>&#8211;midi-device=</code>)</dt>
+<dt><code>-m </code><i>device</i> (<code>--midi-device=</code>)</dt>
 <dd>The device to use for the Musical Instrument Digital Interface. For ALSA it&#8217;s <i>client</i><code>:</code><i>port</i>, where each may be either a number or a case-sensitive substring of its name. For other interfaces it&#8217;s the full path to an appropriate system device. The built-in default is:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Linux/ALSA</dt>
 <dd>the first available MIDI output port</dd>
 <dt>Linux/OSS</dt>
 <dd><code>/dev/sequencer</code></dd></dl>
 </dl>
-<dt><code>-n</code> (<code>&#8211;no-daemon</code>)</dt>
+<dt><code>-n</code> (<code>--no-daemon</code>)</dt>
 <dd>Remain in the foreground (useful for debugging).</dd>
-<dt><code>-p </code><i>device</i> (<code>&#8211;pcm-device=</code>)</dt>
+<dt><code>-p </code><i>device</i> (<code>--pcm-device=</code>)</dt>
 <dd>The device to use for digital audio. For ALSA it&#8217;s <i>name</i>[<code>:</code><i>argument</i><code>,</code>&#8230;]. For other interfaces it&#8217;s the full path to an appropriate system device. The built-in default is:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>FreeBSD</dt>
 <dd><code>/dev/dsp</code></dd>
 <dt>Linux/ALSA</dt>
@@ -114,134 +111,133 @@ description: "brltty – refreshable braille display driver for Linux/Unix"
 <dt>Solaris</dt>
 <dd><code>/dev/audio</code></dd></dl>
 </dl>
-<dt><code>-q</code> (<code>&#8211;quiet</code>)</dt>
-<dd>Suppress the start-up messages. This is done by reducing the default log level (see the <code>-l</code> (<code>&#8211;log-level=</code>) option) to <code>warning</code> (<code>information</code> if either <code>-v</code> (<code>&#8211;verify</code>) or <code>-V</code> (<code>&#8211;version</code>) is also specified).</dd>
-<dt><code>-r</code> (<code>&#8211;release-device</code>)</dt>
+<dt><code>-q</code> (<code>--quiet</code>)</dt>
+<dd>Suppress the start-up messages. This is done by reducing the default log level (see the <code>-l</code> (<code>--log-level=</code>) option) to <code>warning</code> (<code>information</code> if either <code>-v</code> (<code>--verify</code>) or <code>-V</code> (<code>--version</code>) is also specified).</dd>
+<dt><code>-r</code> (<code>--release-device</code>)</dt>
 <dd>Release the device to which the braille display is connected when the current screen or window can&#8217;t be read.</dd>
-<dt><code>-s </code><i>driver</i><code>,</code>&#8230;|<code>auto</code> (<code>&#8211;speech-driver=</code>)</dt>
+<dt><code>-s </code><i>driver</i><code>,</code>&#8230;|<code>auto</code> (<code>--speech-driver=</code>)</dt>
 <dd>The driver for the speech synthesizer (see Driver Specification). The built-in default is <code>auto</code>.</dd>
-<dt><code>-t </code><i>table</i> (<code>&#8211;text-table=</code>)</dt>
+<dt><code>-t </code><i>table</i> (<code>--text-table=</code>)</dt>
 <dd>The path to the text table. Relative paths are anchored at <code>/etc/brltty</code>. The <code>.ttb</code> extension is optional. The built-in default is <code>nabcc.ttb</code> (the North American Braille Computer Code).</dd>
-<dt><code>-v</code> (<code>&#8211;verify</code>)</dt>
-<dd>Print the start-up messages and then exit. This always includes the versions of <code>brltty</code> itself, the server side of its application programming interface, and each of the selected braille and speech drivers. If the <code>-q</code> (<code>&#8211;quiet</code>) option isn&#8217;t also specified then it also includes the values of the options after all sources have been considered. If more than one braille driver and/or more than one braille device has been specified then braille display autodetection is performed. If more than one speech driver has been specified then speech synthesizer autodetection is performed.</dd>
-<dt><code>-x </code><i>driver</i> (<code>&#8211;screen-driver=</code>)</dt>
+<dt><code>-v</code> (<code>--verify</code>)</dt>
+<dd>Print the start-up messages and then exit. This always includes the versions of <code>brltty</code> itself, the server side of its application programming interface, and each of the selected braille and speech drivers. If the <code>-q</code> (<code>--quiet</code>) option isn&#8217;t also specified then it also includes the values of the options after all sources have been considered. If more than one braille driver and/or more than one braille device has been specified then braille display autodetection is performed. If more than one speech driver has been specified then speech synthesizer autodetection is performed.</dd>
+<dt><code>-x </code><i>driver</i> (<code>--screen-driver=</code>)</dt>
 <dd>The screen driver. The built-in default is operating system appropriate.</dd>
-<dt><code>-A </code><i>name</i><code>=</code><i>value</i><code>,</code>&#8230; (<code>&#8211;api-parameters=</code>)</dt>
+<dt><code>-A </code><i>name</i><code>=</code><i>value</i><code>,</code>&#8230; (<code>--api-parameters=</code>)</dt>
 <dd>Parameters for the application programming interface. If the same parameter is specified more than once then the rightmost specification is used. Parameter names may be abbreviated.</dd>
-<dt><code>-B </code>[<i>driver</i><code>:</code>]<i>name</i><code>=</code><i>value</i><code>,</code>&#8230; (<code>&#8211;braille-parameters=</code>)</dt>
+<dt><code>-B </code>[<i>driver</i><code>:</code>]<i>name</i><code>=</code><i>value</i><code>,</code>&#8230; (<code>--braille-parameters=</code>)</dt>
 <dd>Parameters for the braille display driver. If the same parameter is specified more than once then the rightmost specification is used. Parameter names may be abbreviated. If a parameter assignment is qualified with a driver identification code then it&#8217;s only processed if that braille display driver is being used.</dd>
-<dt><code>-D</code> (<code>&#8211;drivers-directory=</code>)</dt>
+<dt><code>-D</code> (<code>--drivers-directory=</code>)</dt>
 <dd>Path to directory for loading drivers.</dd>
-<dt><code>-E</code> (<code>&#8211;environment-variables</code>)</dt>
+<dt><code>-E</code> (<code>--environment-variables</code>)</dt>
 <dd>Recognize environment variables.</dd>
-<dt><code>-F </code><i>file</i> (<code>&#8211;preferences-file=</code>)</dt>
+<dt><code>-F </code><i>file</i> (<code>--preferences-file=</code>)</dt>
 <dd>The path to the preferences file. Relative paths are anchored at <code>/var/lib/brltty</code>. The built-in default is <code>brltty.prefs</code>.</dd>
-<dt><code>-H</code> (<code>&#8211;full-help</code>)</dt>
+<dt><code>-H</code> (<code>--full-help</code>)</dt>
 <dd>Print a usage summary (all options), and then exit.</dd>
-<dt><code>-I</code> (<code>&#8211;install-service</code>)</dt>
+<dt><code>-I</code> (<code>--install-service</code>)</dt>
 <dd>(Windows only) Install <code>brltty</code> as the <code>BrlAPI</code> service so that it will be automatically started when the system is booted and so that applications can know that a <code>BrlAPI</code> server is running.</dd>
-<dt><code>-K </code><i>arg</i> (<code>&#8211;keyboard-properties=</code>)</dt>
+<dt><code>-K </code><i>arg</i> (<code>--keyboard-properties=</code>)</dt>
 <dd>Properties of the keyboard.</dd>
-<dt><code>-L </code><i>file</i> (<code>&#8211;log-file=</code>)</dt>
+<dt><code>-L </code><i>file</i> (<code>--log-file=</code>)</dt>
 <dd>The file to which log messages are written. Relative paths are anchored at the current working directory. The default is to send log messages to the system log.</dd>
-<dt><code>-M </code><i>csecs</i> (<code>&#8211;message-delay=</code>)</dt>
+<dt><code>-M </code><i>csecs</i> (<code>--message-delay=</code>)</dt>
 <dd>The message hold time in hundredths of a second. The built-in default is <code>400</code> (4 seconds).</dd>
-<dt><code>-N</code> (<code>&#8211;no-api</code>)</dt>
+<dt><code>-N</code> (<code>--no-api</code>)</dt>
 <dd>Don&#8217;t start the application programming interface.</dd>
-<dt><code>-P </code><i>file</i> (<code>&#8211;pid-file=</code>)</dt>
+<dt><code>-P </code><i>file</i> (<code>--pid-file=</code>)</dt>
 <dd>The full path to the process identifier file. If this option is supplied, <code>brltty</code> writes its process identifier (pid) into the specified file at start-up. The file is removed when <code>brltty</code> terminates.</dd>
-<dt><code>-R</code> (<code>&#8211;remove-service</code>)</dt>
+<dt><code>-R</code> (<code>--remove-service</code>)</dt>
 <dd>(Windows only) Remove the <code>BrlAPI</code> service so that <code>brltty</code> will not be automatically started when the system is booted and so that applications can know that no <code>BrlAPI</code> server is running.</dd>
-<dt><code>-S </code>[<i>driver</i><code>:</code>]<i>name</i><code>=</code><i>value</i><code>,</code>&#8230; (<code>&#8211;speech-parameters=</code>)</dt>
+<dt><code>-S </code>[<i>driver</i><code>:</code>]<i>name</i><code>=</code><i>value</i><code>,</code>&#8230; (<code>--speech-parameters=</code>)</dt>
 <dd>Parameters for the speech synthesizer driver. If the same parameter is specified more than once then the rightmost specification is used. Parameter names may be abbreviated. If a parameter assignment is qualified with a driver identification code then it&#8217;s only processed if that speech synthesizer driver is being used.</dd>
-<dt><code>-T </code><i>directory</i> (<code>&#8211;tables-directory=</code>)</dt>
+<dt><code>-T </code><i>directory</i> (<code>--tables-directory=</code>)</dt>
 <dd>Path to directory for text and attributes tables.</dd>
-<dt><code>-U </code><i>csecs</i> (<code>&#8211;update-interval=</code>)</dt>
+<dt><code>-U </code><i>csecs</i> (<code>--update-interval=</code>)</dt>
 <dd>The braille window update interval in hundredths of a second. The built-in default is <code>4</code> (25 times per second).</dd>
-<dt><code>-V</code> (<code>&#8211;version</code>)</dt>
-<dd>Print the versions of <code>brltty</code> itself, the server side of its application programming interface, and those drivers which were configured in at build-time, and then exit. If the <code>-q</code> (<code>&#8211;quiet</code>) option isn&#8217;t also specified then also print copyright information.</dd>
-<dt><code>-W </code><i>directory</i> (<code>&#8211;writable-directory=</code>)</dt>
+<dt><code>-V</code> (<code>--version</code>)</dt>
+<dd>Print the versions of <code>brltty</code> itself, the server side of its application programming interface, and those drivers which were configured in at build-time, and then exit. If the <code>-q</code> (<code>--quiet</code>) option isn&#8217;t also specified then also print copyright information.</dd>
+<dt><code>-W </code><i>directory</i> (<code>--writable-directory=</code>)</dt>
 <dd>Path to directory which can be written to.</dd>
-<dt><code>-X </code><i>name</i><code>=</code><i>value</i><code>,</code>&#8230; (<code>&#8211;screen-parameters=</code>)</dt>
+<dt><code>-X </code><i>name</i><code>=</code><i>value</i><code>,</code>&#8230; (<code>--screen-parameters=</code>)</dt>
 <dd>Parameters for the screen driver. If the same parameter is specified more than once then the rightmost specification is used. Parameter names may be abbreviated.</dd></dl>
 <h3>Environment Variables</h3>
-<p>The following environment variables are recognized if the <code>-E</code> (<code>&#8211;environment-variables</code>) option is specified:</p>
+<p>The following environment variables are recognized if the <code>-E</code> (<code>--environment-variables</code>) option is specified:</p>
 <dl>
 <dt><code>BRLTTY_API_PARAMETERS=</code><i>name</i><code>=</code><i>value</i><code>,</code>&#8230;</dt>
-<dd>Parameters for the application programming interface. See the <code>-A</code> (<code>&#8211;api-parameters=</code>) option for details.</dd>
+<dd>Parameters for the application programming interface. See the <code>-A</code> (<code>--api-parameters=</code>) option for details.</dd>
 <dt><code>BRLTTY_ATTRIBUTES_TABLE=</code><i>table</i></dt>
-<dd>The attributes table. See the <code>-a</code> (<code>&#8211;attributes-table=</code>) option for details.</dd>
+<dd>The attributes table. See the <code>-a</code> (<code>--attributes-table=</code>) option for details.</dd>
 <dt><code>BRLTTY_BRAILLE_DEVICE=</code><i>device</i><code>,</code>&#8230;</dt>
-<dd>The device to which the braille display is connected. See the <code>-d</code> (<code>&#8211;braille-device=</code>) option for details.</dd>
+<dd>The device to which the braille display is connected. See the <code>-d</code> (<code>--braille-device=</code>) option for details.</dd>
 <dt><code>BRLTTY_BRAILLE_DRIVER=</code><i>driver</i><code>,</code>&#8230;|<code>auto</code></dt>
-<dd>The driver for the braille display. See the <code>-b</code> (<code>&#8211;braille-driver=</code>) option for details.</dd>
+<dd>The driver for the braille display. See the <code>-b</code> (<code>--braille-driver=</code>) option for details.</dd>
 <dt><code>BRLTTY_BRAILLE_PARAMETERS=</code>[<i>driver</i><code>:</code>]<i>name</i><code>=</code><i>value</i><code>,</code>&#8230;</dt>
-<dd>Parameters for the braille display driver. See the <code>-B</code> (<code>&#8211;braille-parameters=</code>) option for details.</dd>
+<dd>Parameters for the braille display driver. See the <code>-B</code> (<code>--braille-parameters=</code>) option for details.</dd>
 <dt><code>BRLTTY_CONFIGURATION_FILE=</code><i>file</i></dt>
-<dd>The configuration file. See the <code>-f</code> (<code>&#8211;configuration-file=</code>) option for details.</dd>
+<dd>The configuration file. See the <code>-f</code> (<code>--configuration-file=</code>) option for details.</dd>
 <dt><code>BRLTTY_CONTRACTION_TABLE=</code><i>table</i></dt>
-<dd>The contraction table. See the <code>-c</code> (<code>&#8211;contraction-table=</code>) option for details.</dd>
+<dd>The contraction table. See the <code>-c</code> (<code>--contraction-table=</code>) option for details.</dd>
 <dt><code>BRLTTY_MIDI_DEVICE=</code><i>device</i></dt>
-<dd>The device to use for the Musical Instrument Digital Interface. See the <code>-m</code> (<code>&#8211;midi-device=</code>) option for details.</dd>
+<dd>The device to use for the Musical Instrument Digital Interface. See the <code>-m</code> (<code>--midi-device=</code>) option for details.</dd>
 <dt><code>BRLTTY_PCM_DEVICE=</code><i>device</i></dt>
-<dd>The device to use for digital audio. See the <code>-p</code> (<code>&#8211;pcm-device=</code>) option for details.</dd>
+<dd>The device to use for digital audio. See the <code>-p</code> (<code>--pcm-device=</code>) option for details.</dd>
 <dt><code>BRLTTY_PREFERENCES_FILE=</code><i>file</i></dt>
-<dd>The preferences file. See the <code>-F</code> (<code>&#8211;preferences-file=</code>) option for details.</dd>
+<dd>The preferences file. See the <code>-F</code> (<code>--preferences-file=</code>) option for details.</dd>
 <dt><code>BRLTTY_RELEASE_DEVICE=on</code>|<code>off</code></dt>
-<dd>Release the device to which the braille display is connected when the current screen or window can&#8217;t be read. See the <code>-r</code> (<code>&#8211;release-device</code>) option for details.</dd>
+<dd>Release the device to which the braille display is connected when the current screen or window can&#8217;t be read. See the <code>-r</code> (<code>--release-device</code>) option for details.</dd>
 <dt><code>BRLTTY_SCREEN_DRIVER=</code><i>driver</i></dt>
-<dd>The screen driver. See the <code>-x</code> (<code>&#8211;screen-driver=</code>) option for details.</dd>
+<dd>The screen driver. See the <code>-x</code> (<code>--screen-driver=</code>) option for details.</dd>
 <dt><code>BRLTTY_SCREEN_PARAMETERS=</code><i>name</i><code>=</code><i>value</i><code>,</code>&#8230;</dt>
-<dd>Parameters for the screen driver. See the <code>-X</code> (<code>&#8211;screen-parameters=</code>) option for details.</dd>
+<dd>Parameters for the screen driver. See the <code>-X</code> (<code>--screen-parameters=</code>) option for details.</dd>
 <dt><code>BRLTTY_SPEECH_DRIVER=</code><i>driver</i><code>,</code>&#8230;|<code>auto</code></dt>
-<dd>The driver for the speech synthesizer. See the <code>-s</code> (<code>&#8211;speech-driver=</code>) option for details.</dd>
+<dd>The driver for the speech synthesizer. See the <code>-s</code> (<code>--speech-driver=</code>) option for details.</dd>
 <dt><code>BRLTTY_SPEECH_INPUT=</code><i>name</i></dt>
-<dd>The file system object which gives other applications access to <code>brltty</code>&#8216;s speech driver for text-to-speech conversion. See the <code>-i</code> (<code>&#8211;speech-input=</code>) option for details.</dd>
+<dd>The file system object which gives other applications access to <code>brltty</code>&#8216;s speech driver for text-to-speech conversion. See the <code>-i</code> (<code>--speech-input=</code>) option for details.</dd>
 <dt><code>BRLTTY_SPEECH_PARAMETERS=</code>[<i>driver</i><code>:</code>]<i>name</i><code>=</code><i>value</i><code>,</code>&#8230;</dt>
-<dd>Parameters for the speech synthesizer driver. See the <code>-S</code> (<code>&#8211;speech-parameters=</code>) option for details.</dd>
+<dd>Parameters for the speech synthesizer driver. See the <code>-S</code> (<code>--speech-parameters=</code>) option for details.</dd>
 <dt><code>BRLTTY_TEXT_TABLE=</code><i>table</i></dt>
-<dd>The text table. See the <code>-t</code> (<code>&#8211;text-table=</code>) option for details.</dd></dl>
+<dd>The text table. See the <code>-t</code> (<code>--text-table=</code>) option for details.</dd></dl>
 <h3>The Configuration File</h3>
 <p>Blank lines are ignored. If the character <code>#</code> occurs on any line then all characters from it to the end of that line are treated as a comment. </p>
 <p> The following configuration directives are supported:</p>
 <dl>
 <dt><code>api-parameters </code><i>name</i><code>=</code><i>value</i><code>,</code>&#8230;</dt>
-<dd>Parameters for the application programming interface. See the <code>-A</code> (<code>&#8211;api-parameters=</code>) option for details.</dd>
+<dd>Parameters for the application programming interface. See the <code>-A</code> (<code>--api-parameters=</code>) option for details.</dd>
 <dt><code>attributes-table </code><i>table</i></dt>
-<dd>The attributes table. See the <code>-a</code> (<code>&#8211;attributes-table=</code>) option for details.</dd>
+<dd>The attributes table. See the <code>-a</code> (<code>--attributes-table=</code>) option for details.</dd>
 <dt><code>braille-device </code><i>device</i><code>,</code>&#8230;</dt>
-<dd>The device to which the braille display is connected. See the <code>-d</code> (<code>&#8211;braille-device=</code>) option for details.</dd>
+<dd>The device to which the braille display is connected. See the <code>-d</code> (<code>--braille-device=</code>) option for details.</dd>
 <dt><code>braille-driver </code><i>driver</i><code>,</code>&#8230;|<code>auto</code></dt>
-<dd>The driver for the braille display. See the <code>-b</code> (<code>&#8211;braille-driver=</code>) option for details.</dd>
+<dd>The driver for the braille display. See the <code>-b</code> (<code>--braille-driver=</code>) option for details.</dd>
 <dt><code>braille-parameters </code>[<i>driver</i><code>:</code>]<i>name</i><code>=</code><i>value</i><code>,</code>&#8230;</dt>
-<dd>Parameters for the braille display driver. See the <code>-B</code> (<code>&#8211;braille-parameters=</code>) option for details.</dd>
+<dd>Parameters for the braille display driver. See the <code>-B</code> (<code>--braille-parameters=</code>) option for details.</dd>
 <dt><code>contraction-table </code><i>table</i></dt>
-<dd>The contraction table. See the <code>-c</code> (<code>&#8211;contraction-table=</code>) option for details.</dd>
+<dd>The contraction table. See the <code>-c</code> (<code>--contraction-table=</code>) option for details.</dd>
 <dt><code>midi-device </code><i>device</i></dt>
-<dd>The device to use for the Musical Instrument Digital Interface. See the <code>-m</code> (<code>&#8211;midi-device=</code>) option for details.</dd>
+<dd>The device to use for the Musical Instrument Digital Interface. See the <code>-m</code> (<code>--midi-device=</code>) option for details.</dd>
 <dt><code>pcm-device </code><i>device</i></dt>
-<dd>The device to use for digital audio. See the <code>-p</code> (<code>&#8211;pcm-device=</code>) option for details.</dd>
+<dd>The device to use for digital audio. See the <code>-p</code> (<code>--pcm-device=</code>) option for details.</dd>
 <dt>The preferences file.</dt>
-<dd>See the <code>-F</code> (<code>&#8211;preferences-file=</code>) option for details.</dd>
+<dd>See the <code>-F</code> (<code>--preferences-file=</code>) option for details.</dd>
 <dt><code>release-device on</code>|<code>off</code></dt>
-<dd>Release the device to which the braille display is connected when the current screen or window can&#8217;t be read. See the <code>-r</code> (<code>&#8211;release-device</code>) option for details.</dd>
+<dd>Release the device to which the braille display is connected when the current screen or window can&#8217;t be read. See the <code>-r</code> (<code>--release-device</code>) option for details.</dd>
 <dt><code>screen-driver </code><i>driver</i></dt>
-<dd>The screen driver. See the <code>-x</code> (<code>&#8211;screen-driver=</code>) option for details.</dd>
+<dd>The screen driver. See the <code>-x</code> (<code>--screen-driver=</code>) option for details.</dd>
 <dt><code>screen-parameters </code><i>name</i><code>=</code><i>value</i><code>,</code>&#8230;</dt>
-<dd>Parameters for the screen driver. See the <code>-X</code> (<code>&#8211;screen-parameters=</code>) option for details.</dd>
+<dd>Parameters for the screen driver. See the <code>-X</code> (<code>--screen-parameters=</code>) option for details.</dd>
 <dt><code>speech-driver </code><i>driver</i><code>,</code>&#8230;|<code>auto</code></dt>
-<dd>The driver for the speech synthesizer. See the <code>-s</code> (<code>&#8211;speech-driver=</code>) option for details.</dd>
+<dd>The driver for the speech synthesizer. See the <code>-s</code> (<code>--speech-driver=</code>) option for details.</dd>
 <dt><code>speech-input me</code></dt>
-<dd>The file system object which gives other applications access to <code>brltty</code>&#8216;s speech driver for text-to-speech conversion. See the <code>-i</code> (<code>&#8211;speech-input=</code>) option for details.</dd>
+<dd>The file system object which gives other applications access to <code>brltty</code>&#8216;s speech driver for text-to-speech conversion. See the <code>-i</code> (<code>--speech-input=</code>) option for details.</dd>
 <dt><code>speech-parameters </code>[<i>driver</i><code>:</code>]<i>name</i><code>=</code><i>value</i><code>,</code>&#8230;</dt>
-<dd>Parameters for the speech synthesizer driver. See the <code>-S</code> (<code>&#8211;speech-parameters=</code>) option for details.</dd>
+<dd>Parameters for the speech synthesizer driver. See the <code>-S</code> (<code>--speech-parameters=</code>) option for details.</dd>
 <dt><code>text-table </code><i>table</i></dt>
-<dd>The text table. See the <code>-t</code> (<code>&#8211;text-table=</code>) option for details.</dd></dl>
+<dd>The text table. See the <code>-t</code> (<code>--text-table=</code>) option for details.</dd></dl>
 <h3>Driver Specification</h3>
 <p>A braille display or speech synthesizer driver must be specified via its identification code:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>al</code></dt>
 <dd>Alva</dd>
 <dt><code>at</code></dt>

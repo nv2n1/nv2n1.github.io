@@ -4,6 +4,7 @@ name: "ncl_gstxp"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gstxp/"
+description: "GSTXP (Set text path) - sets the text paths or directions in which text is to be drawn."
 ---
 
 GSTXP (Set text path) - sets the text paths or directions in which text is to be drawn.
@@ -13,7 +14,7 @@ GSTXP (Set text path) - sets the text paths or directions in which text is to be
  void gset_text_path(Gtext_path text_path);
 <h2>Description</h2><dl COMPACT><dt>TXP
 </dt><dd>(Integer, Input) - Gives the direction in which a character string is to be drawn. Options are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>0
+</dd><dl COMPACT><dl COMPACT><dt>0
 </dt><dd>Draw successive characters in the string such that character n+l appears to the right of character n. This is text path &quot;right&quot; and is the default.
 </dd><dt>1
 </dt><dd>Draw character n+1 to the left of character n. This is text path &quot;left&quot;.

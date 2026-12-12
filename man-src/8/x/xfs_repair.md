@@ -34,12 +34,10 @@ description: "xfs_repair – repair an XFS filesystem"
 <dt><code>-c</code><i> subopt</i><code>=</code><i>value</i></dt>
 <dd>Change filesystem parameters. Refer to <code><a href="/docs/linux/man/8-xfs_admin/">xfs_admin</a></code>(8) for information on changing filesystem parameters.</dd>
 <dt> <code>-o</code> <i>subopt</i>[<code>=</code><i>value</i>]</dt>
-<dd>
-</dd><dd>Override what the program might conclude about the filesystem if left to its own devices.</dd>
+<dd>Override what the program might conclude about the filesystem if left to its own devices.</dd>
 <dd>The <i>subopt</i>ions supported are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>bhash=</code><i>bhashsize</i></dt>
 <dd>overrides the default buffer cache hash size. The total number of buffer cache entries are limited to 8 times this amount. The default size is set to use up the remainder of 75% of the system&#8217;s physical RAM size.</dd>
 <dt><code>ag_stride=</code><i>ags_per_concat_unit</i></dt>
@@ -107,7 +105,7 @@ description: "xfs_repair – repair an XFS filesystem"
 <p> <i>fork-type</i> <code>fork in ino</code> <i>ino</i> <code>claims dup extent &#8230;</code></p>
 <dl>
 <dd>Inode <i>ino</i> claims a block in an extent known to be claimed more than once. The offset in the inode, start and length of the extent is given. The message is slightly different if the inode is a real-time (rt) inode and the extent is therefore a real-time (rt) extent.</dd></dl>
-<p> <code>inode</code> <i>ino</i> <code>&#8211; bad extent &#8230;</code></p>
+<p> <code>inode</code> <i>ino</i> <code>-- bad extent &#8230;</code></p>
 <dl>
 <dd>An extent record in the blockmap of inode <i>ino</i> claims blocks that are out of the legal range of the filesystem. The message supplies the start, end, and file offset of the extent. The message is slightly different if the extent is a real-time (rt) extent.</dd></dl>
 <p> <code>bad</code> <i>fork-type</i> <code>fork in inode</code> <i>ino</i></p>
@@ -119,7 +117,7 @@ description: "xfs_repair – repair an XFS filesystem"
 <p> <code>bad attribute fork in inode</code> <i>ino</i>, <code>clearing attr fork</code></p>
 <dl>
 <dd>There was something wrong with the portion of the inode that stores XFS attributes (the attribute fork) so the program reset the attribute fork. As a result of this, all attributes on that inode are lost.</dd></dl>
-<p> <code>correcting nextents for inode</code> <i>ino</i>, <code>was</code> <i>x</i> <code>&#8211; counted</code> <i>y</i></p>
+<p> <code>correcting nextents for inode</code> <i>ino</i>, <code>was</code> <i>x</i> <code>-- counted</code> <i>y</i></p>
 <dl>
 <dd>The program found that the number of extents used to store the data in the inode is wrong and corrected the number. The message refers to nextents if the count is wrong on the number of extents used to store attribute information.</dd></dl>
 <p> <code>entry</code> <i>name</i> <code>in dir</code> <i>dir_ino</i> <code>not consistent with .. value</code> <code>(</code><i>xxxx</i><code>)</code> <code>in dir ino</code> <i>ino</i><code>,</code> <code>junking entry</code> <i>name</i> <code>in directory inode</code> <i>dir_ino</i></p>

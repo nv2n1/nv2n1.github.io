@@ -4,6 +4,7 @@ name: "stdswapstdtuple"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswapstdtuple/"
+description: "std::swap(std::tuple) - std::swap(std::tuple)"
 ---
 
 std::swap(std::tuple) - std::swap(std::tuple)

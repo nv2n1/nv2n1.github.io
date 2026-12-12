@@ -5,6 +5,7 @@ name: "ucmatose"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-ucmatose/"
+description: "ucmatose - RDMA CM connection and simple ping-pong test."
 ---
 
 ucmatose - RDMA CM connection and simple ping-pong test.

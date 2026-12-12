@@ -60,8 +60,7 @@ description: "Lintian::Collect::Binary – Lintian interface to binary package d
 <dd>Returns a hashref mapping a FILE to its script/interpreter information (if FILE is a script). If FILE is not a script, it is not in the hash (and callers should use exists to test membership to ensure this invariant holds). </dd>
 <p> The value for a given FILE consists of a table with the following keys (and associated value):</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>calls_env</dt>
 <dd>Returns a truth value if the script uses env (/usr/bin/env or /bin/env) in the &#8220;#!&#8221;. Otherwise it is <tt>&quot;undef&quot;</tt>.</dd>
 <dt>interpreter</dt>
@@ -82,8 +81,7 @@ description: "Lintian::Collect::Binary – Lintian interface to binary package d
 <dt>java_info</dt>
 <dd>Returns a hashref containing information about JAR files found in binary packages, in the form <i>file name</i> -&gt; <i>info</i>, where <i>info</i> is a hash containing the following keys:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>manifest</dt>
 <dd>A hash containing the contents of the JAR file manifest. For instance, to find the classpath of <i></i>$file<i></i>, you could use: </dd>
 <pre> if (exists $info-&gt;java_info-&gt;{$file}{'manifest'}) {
@@ -101,8 +99,7 @@ description: "Lintian::Collect::Binary – Lintian interface to binary package d
 <dt>relation (FIELD)</dt>
 <dd>Returns a Lintian::Relation object for the specified FIELD, which should be one of the possible relationship fields of a Debian package or one of the following special values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>all</dt>
 <dd>The concatenation of Pre-Depends, Depends, Recommends, and Suggests.</dd>
 <dt>strong</dt>
@@ -116,8 +113,7 @@ description: "Lintian::Collect::Binary – Lintian interface to binary package d
 <dt>is_pkg_class ([TYPE])</dt>
 <dd>Returns a truth value if the package is the given TYPE of special package. TYPE can be one of &#8220;transitional&#8221;, &#8220;debug&#8221; or &#8220;any-meta&#8221;. If omitted it defaults to &#8220;any-meta&#8221;. The semantics for these values are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>transitional</dt>
 <dd>The package is (probably) a transitional package (e.g. it is probably empty, just depend on stuff will eventually disappear.) </dd>
 <p> Guessed from package description.</p>

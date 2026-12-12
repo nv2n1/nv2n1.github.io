@@ -225,8 +225,7 @@ int main(int argc, char **argv)
 <dd> The source code includes multiple hash algorithms to choose from. While we believe that the default perl hash is robust to attack, we have included the hash function Siphash as a fall-back option. At the time of release of Perl 5.18.0 Siphash is believed to be of cryptographic strength. This is not the default as it is much slower than the default hash.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Without compiling a special Perl, there is no way to get the exact same behavior of any versions prior to Perl 5.18.0. The closest one can get is by setting PERL_PERTURB_KEYS to 0 and setting the PERL_HASH_SEED to a known value. We do not advise those settings for production use due to the above security considerations. </p>
 <p> <code>Perl has never guaranteed any ordering of the hash keys</code>, and the ordering has already changed several times during the lifetime of Perl 5. Also, the ordering of hash keys has always been, and continues to be, affected by the insertion order and the history of changes made to the hash over its lifetime. </p>
 <p> Also note that while the order of the hash elements might be randomized, this &#8220;pseudo-ordering&#8221; should <code>not</code> be used for applications like shuffling a list randomly (use <tt>&quot;List::Util::shuffle()&quot;</tt> for that, see List::Util, a standard core module since Perl 5.8.0; or the CPAN module <tt>&quot;Algorithm::Numerical::Shuffle&quot;</tt>), or for generating permutations (use e.g. the CPAN modules <tt>&quot;Algorithm::Permute&quot;</tt> or <tt>&quot;Algorithm::FastPermute&quot;</tt>), or for any cryptographic applications. </p>

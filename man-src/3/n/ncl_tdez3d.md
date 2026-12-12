@@ -4,6 +4,7 @@ name: "ncl_tdez3d"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdez3d/"
+description: "TDEZ3D - Provides a simplified interface to TDPACK for drawing isosurfaces."
 ---
 
 TDEZ3D - Provides a simplified interface to TDPACK for drawing isosurfaces. 
@@ -15,9 +16,9 @@ TDEZ3D - Provides a simplified interface to TDPACK for drawing isosurfaces.
 
  void c_tdez3d (int nx, int ny, int nz, float *x, float *y, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>float&nbsp;<wbr>*z, float&nbsp;<wbr>*u, float value, float rmult,&nbsp;<wbr> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float&nbsp;*z, float&nbsp;*u, float value, float rmult,&nbsp; 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>float theta, float phi, int ist)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float theta, float phi, int ist)
 <h2>Description</h2>
  The arguments of TDEZ3D are as follows:
 <dl COMPACT>

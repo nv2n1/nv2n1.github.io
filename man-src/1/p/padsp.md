@@ -18,7 +18,7 @@ description: "padsp – PulseAudio OSS Wrapper"
 <p> Equivalent to using <i>padsp</i> is starting an application with $LD_PRELOAD set to <i>libpulsedsp.so</i></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h | &#8211;help</code></dt>
+<dt><code>-h | --help</code></dt>
 <dd> Show help.</dd>
 <dt><code>-s</code> <i>SERVER</i></dt>
 <dd> Set the PulseAudio server to connect to.</dd>

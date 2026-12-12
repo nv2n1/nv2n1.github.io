@@ -20,10 +20,10 @@ description: "lavtrans – Convert MJPEG videos to other MJPEG video formats"
 <dl>
 <dt><code>-f</code> [<code>a</code>|<code>q</code>|<code>m</code>|<code>i</code>|<code>w</code>]</dt>
 <dd> Specifies the output format that should be saved.<br/>
-&nbsp;<wbr>&nbsp;<wbr>a &#8211; output to AVI file<br/>
-&nbsp;<wbr>&nbsp;<wbr>q &#8211; output to Qicktime file<br/>
-&nbsp;<wbr>&nbsp;<wbr>i &#8211; output single JPEG images,<br/>
-&nbsp;<wbr>&nbsp;<wbr>w &#8211; output WAV file&nbsp;<wbr>(sound only!) </dd>
+&nbsp;&nbsp;a &#8211; output to AVI file<br/>
+&nbsp;&nbsp;q &#8211; output to Qicktime file<br/>
+&nbsp;&nbsp;i &#8211; output single JPEG images,<br/>
+&nbsp;&nbsp;w &#8211; output WAV file&nbsp;(sound only!) </dd>
 <dt><code>-i</code><i> num</i></dt>
 <dd> Convert a single frame to a JPEG file. </dd>
 <dt><code>-o</code><i> outputfile</i></dt>
@@ -36,7 +36,7 @@ description: "lavtrans – Convert MJPEG videos to other MJPEG video formats"
 <h2>AUTHOR</h2>
 <p> This man page was written by Bernhard Praschinger.<br/>
  If you have questions, remarks, problems or you just want to contact the developers, the main mailing list for the MJPEG-tools is:<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>mjpeg-users [at] lists.sourceforge.net</i> </p>
+&nbsp;&nbsp;<i>mjpeg-users [at] lists.sourceforge.net</i> </p>
 <dl>
 <dt>For more info, see our website at</dt>
 <dd> <i><a rel="nofollow" href="http://mjpeg.sourceforge.net">http://mjpeg.sourceforge.net</a></i> </dd>

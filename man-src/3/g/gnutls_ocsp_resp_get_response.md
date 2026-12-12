@@ -5,6 +5,7 @@ name: "gnutls_ocsp_resp_get_response"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gnutls_ocsp_resp_get_response/"
+description: "gnutls_ocsp_resp_get_response - API function"
 ---
 
 gnutls_ocsp_resp_get_response - API function
@@ -28,8 +29,8 @@ gnutls_ocsp_resp_get_response - API function
 <h2>DESCRIPTION</h2>
 
  This function will extract the response type OID in and the response data from an OCSP response. Normally the 
-&nbsp;<wbr><i>response_type_oid</i>&nbsp;<wbr>is always&nbsp;<wbr>&quot;1.3.6.1.5.5.7.48.1.1&quot;&nbsp;<wbr>which means the 
-&nbsp;<wbr><i>response</i>&nbsp;<wbr>should be decoded as a Basic OCSP Response, but technically other response types could be used. 
+&nbsp;<i>response_type_oid</i>&nbsp;is always&nbsp;&quot;1.3.6.1.5.5.7.48.1.1&quot;&nbsp;which means the 
+&nbsp;<i>response</i>&nbsp;should be decoded as a Basic OCSP Response, but technically other response types could be used. 
 
  This function is typically only useful when you want to extract the response type OID of an response for diagnostic purposes. Otherwise <b>gnutls_ocsp_resp_import()</b> will decode the basic OCSP response part and the caller need not worry about that aspect.
 

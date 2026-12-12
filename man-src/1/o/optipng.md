@@ -20,12 +20,10 @@ description: "OptiPNG – Optimize Portable Network Graphics files"
 <p> <code>OptiPNG</code> processes each image file given in the command line as follows: </p>
 <p> &#8211; If the image is in PNG format:</p>
 <dl>
-<dt>
-</dt><dd> Attempts to optimize the given file in-place. If optimization is successful, or if the option <code>-force</code> is enabled, replaces the original file with its optimized version. The original file is backed up if the option <code>-keep</code> is enabled.</dd></dl>
+<dd> Attempts to optimize the given file in-place. If optimization is successful, or if the option <code>-force</code> is enabled, replaces the original file with its optimized version. The original file is backed up if the option <code>-keep</code> is enabled.</dd></dl>
 <p> &#8211; If the image is in an external format:</p>
 <dl>
-<dt>
-</dt><dd> Creates an optimized PNG version of the given file. The output file name is composed from the original file name and the .png extension.</dd></dl>
+<dd> Creates an optimized PNG version of the given file. The output file name is composed from the original file name and the .png extension.</dd></dl>
 <p> Existing files are <i>not</i> overwritten, unless the option <code>-clobber</code> is enabled. </p>
 <h2>OPTIONS</h2>
 <h3>General options</h3>
@@ -125,14 +123,12 @@ description: "OptiPNG – Optimize Portable Network Graphics files"
 <p> Options may come in any order (except for <code>&#8212;</code>), before, after, or alternating with file names. Option names are case-insensitive and may be abbreviated to their shortest unique prefix. </p>
 <p> Some options may have arguments that follow the option name, separated by whitespace or the equal sign (&#8216;<code>=</code>&#8216;). If the option argument is a number or a rangeset, the separator may be omitted. For example:</p>
 <dl>
-<dt>
-</dt><dd> <code>-out</code> newfile.png &nbsp;&lt;=&gt; &nbsp;<code>-out=</code>newfile.png<br/>
+<dd> <code>-out</code> newfile.png &nbsp;&lt;=&gt; &nbsp;<code>-out=</code>newfile.png<br/>
  <code>-o3</code> &nbsp;&lt;=&gt; &nbsp;<code>-o 3</code> &nbsp;&lt;=&gt; &nbsp;<code>-o=3</code><br/>
  <code>-f0,3-5</code> &nbsp;&lt;=&gt; &nbsp;<code>-f 0,3-5</code> &nbsp;&lt;=&gt; &nbsp;<code>-f=0,3-5</code></dd></dl>
 <p> Rangeset arguments are cumulative; e.g.</p>
 <dl>
-<dt>
-</dt><dd> <code>-f0 -f3-5</code> &nbsp;&lt;=&gt; &nbsp;<code>-f0,3-5</code><br/>
+<dd> <code>-f0 -f3-5</code> &nbsp;&lt;=&gt; &nbsp;<code>-f0,3-5</code><br/>
  <code>-zs0 -zs1 -zs2-3</code> &nbsp;&lt;=&gt; &nbsp;<code>-zs0,1,2,3</code> &nbsp;&lt;=&gt; &nbsp;<code>-zs0-3</code> </dd>
 </dl>
 <h2>EXTENDED DESCRIPTION</h2>
@@ -150,14 +146,13 @@ description: "OptiPNG – Optimize Portable Network Graphics files"
 <p> Step 1 may be customized via the no-reduce options <code>-nb</code>, <code>-nc</code>, <code>-np</code> and <code>-nx</code>. Step 2 may be customized via the <code>-o</code> option, and may be fine-tuned via the options <code>-zc</code>, <code>-zm</code>, <code>-zs</code> and <code>-zw</code>. Step 3 is always executed. Step 4 is executed only if a new IDAT is being created, and may be fine-tuned via the option <code>-zw</code>. </p>
 <p> Extremely exhaustive searches are not generally expected to yield significant improvements in compression ratio, and are recommended to advanced users only. </p>
 <h2>EXAMPLES</h2>
-<p> optipng file.png &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# default speed<br/>
+<p> optipng file.png &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# default speed<br/>
  optipng -o5 file.png &nbsp;# slow<br/>
  optipng -o7 file.png &nbsp;# very slow </p>
 <h2>BUGS</h2>
 <p> Lossless image reductions are not completely implemented. (This does <i>not</i> affect the integrity of the output files.) Here are the missing pieces:</p>
 <dl>
-<dt>
-</dt><dd> &#8211; The color palette reductions are implemented only partially.<br/>
+<dd> &#8211; The color palette reductions are implemented only partially.<br/>
  &#8211; The bit depth reductions below 8, for grayscale images, are not implemented yet.</dd></dl>
 <p> Encoding of images whose total IDAT size exceeds 2GB is not supported. </p>
 <p> TIFF support is limited to uncompressed, PNG-compatible (grayscale, RGB and RGBA) images. </p>

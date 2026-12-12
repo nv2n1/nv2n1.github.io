@@ -12,28 +12,23 @@ description: "pmempool-rm – Remove (unlink) poolset files"
 <h2>SYNOPSIS</h2>
 <p> <code>pmempool rm</code> [&lt;options&gt;] &lt;file&gt;..</p>
 <h2>DESCRIPTION</h2>
-<p> The <code>pmempool</code> invoked with <code>rm</code> command removes (unlinks) all files specified in command line arguments. If the specified file is a poolset file all parts will be removed. All files are removed using the <code>unlink (3)</code> call. Without specifying the <code>-i|&#8211;interactive</code> option, the <code>rm</code> command prompts only before removing <i>write-protected</i> files. If specified file does not exist the <code>rm</code> command terminates with error code. The <code>-f|&#8211;force</code> command ignores non-existing files and never prompts before removing a file. See <code>EXAMPLES</code> section for example usage of the <code>rm</code> command.</p>
+<p> The <code>pmempool</code> invoked with <code>rm</code> command removes (unlinks) all files specified in command line arguments. If the specified file is a poolset file all parts will be removed. All files are removed using the <code>unlink (3)</code> call. Without specifying the <code>-i|--interactive</code> option, the <code>rm</code> command prompts only before removing <i>write-protected</i> files. If specified file does not exist the <code>rm</code> command terminates with error code. The <code>-f|--force</code> command ignores non-existing files and never prompts before removing a file. See <code>EXAMPLES</code> section for example usage of the <code>rm</code> command.</p>
 <h3>Available options:</h3>
-<p> <code>-h, &#8211;help</code></p>
+<p> <code>-h, --help</code></p>
 <dl>
-<dt>
-</dt><dd> Print help message.</dd></dl>
-<p> <code>-v, &#8211;verbose</code></p>
+<dd> Print help message.</dd></dl>
+<p> <code>-v, --verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Be verbose and print all removing files.</dd></dl>
-<p> <code>-s, &#8211;only-pools</code></p>
+<dd> Be verbose and print all removing files.</dd></dl>
+<p> <code>-s, --only-pools</code></p>
 <dl>
-<dt>
-</dt><dd> Remove only pool files and do not remove poolset files.</dd></dl>
-<p> <code>-f, &#8211;force</code></p>
+<dd> Remove only pool files and do not remove poolset files.</dd></dl>
+<p> <code>-f, --force</code></p>
 <dl>
-<dt>
-</dt><dd> Remove all specified files, ignore not existing files, never prompt.</dd></dl>
-<p> <code>-i, &#8211;interactive</code></p>
+<dd> Remove all specified files, ignore not existing files, never prompt.</dd></dl>
+<p> <code>-i, --interactive</code></p>
 <dl>
-<dt>
-</dt><dd> Prompt before removing every single file.</dd></dl>
+<dd> Prompt before removing every single file.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>pmempool rm pool.obj pool.blk</dt>

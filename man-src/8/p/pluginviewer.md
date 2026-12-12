@@ -35,5 +35,4 @@ description: "pluginviewer – list loadable SASL plugins and their properties"
 <h2>See Also</h2>
 <dl>
 <dt>rfc4422 &#8211; Simple Authentication and Security Layer (SASL)</dt>
-<dd>
-</dd></dl>
+</dl>

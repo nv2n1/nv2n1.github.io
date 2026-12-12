@@ -4,6 +4,7 @@ name: "stdnested_exceptionnested_ptr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnested_exceptionnested_ptr/"
+description: "std::nested_exception::nested_ptr - std::nested_exception::nested_ptr"
 ---
 
 std::nested_exception::nested_ptr - std::nested_exception::nested_ptr

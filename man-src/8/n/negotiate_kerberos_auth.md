@@ -33,12 +33,12 @@ description: "negotiate_kerberos_auth – Squid kerberos based authentication he
 <dd>Provide Replay Cache Type (Default: dfl)</dd></dl>
 <h2>Configuration</h2>
 <p>This helper is intended to be used as an <code>authentication</code> helper in <code>squid.conf.</code> </p>
-<pre>auth_param negotiate program /path/to/negotiate_kerberos_auth<br>
-auth_param negotiate children 10<br>
+<pre>auth_param negotiate program /path/to/negotiate_kerberos_auth<br/>
+auth_param negotiate children 10<br/>
 auth_param negotiate keep_alive on</pre>
 <p><code>NOTE:</code> The following squid startup file modification may be required: </p>
 <p> Add the following lines to the squid startup script to point squid to a keytab file which contains the HTTP/fqdn service principal for the default Kerberos domain. The keytab name can also be provided by the -k &lt;keytab name&gt; option. The fqdn must be the proxy name set in IE<br/>
-&nbsp;<wbr>or firefox. You can not use an IP address. </p>
+&nbsp;or firefox. You can not use an IP address. </p>
 <p> KRB5_KTNAME=/etc/squid/HTTP.keytab export KRB5_KTNAME </p>
 <p> If you use a different Kerberos domain than the machine itself is in you can point squid to the seperate Kerberos config file by setting the following environmnet variable in the startup script. </p>
 <p> KRB5_CONFIG=/etc/krb5-squid.conf export KRB5_CONFIG </p>
@@ -50,11 +50,11 @@ auth_param negotiate keep_alive on</pre>
 <p>This program was written by <i>Markus Moeller &lt;markus_moeller [at] compuserve.com&gt;</i> </p>
 <p> This manual was written by <i>Markus Moeller &lt;markus_moeller [at] compuserve.com&gt;</i></p>
 <h2>Copyright</h2>
-<p>&nbsp;<wbr>*&nbsp;<wbr>Copyright&nbsp;<wbr>(C)&nbsp;<wbr>1996-2014 The Squid Software Foundation and contributors<br/>
-&nbsp;<wbr>*<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Squid software is distributed under GPLv2+&nbsp;<wbr>license and includes<br/>
-&nbsp;<wbr>*&nbsp;<wbr>contributions from numerous individuals and organizations.<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Please see the COPYING and CONTRIBUTORS files for details. </p>
+<p>&nbsp;*&nbsp;Copyright&nbsp;(C)&nbsp;1996-2014 The Squid Software Foundation and contributors<br/>
+&nbsp;*<br/>
+&nbsp;*&nbsp;Squid software is distributed under GPLv2+&nbsp;license and includes<br/>
+&nbsp;*&nbsp;contributions from numerous individuals and organizations.<br/>
+&nbsp;*&nbsp;Please see the COPYING and CONTRIBUTORS files for details. </p>
 <p> This program and documentation is copyright to the authors named above. </p>
 <p> Distributed under the GNU General Public License (GNU GPL) version 2 or later (GPLv2+).</p>
 <h2>Questions</h2>

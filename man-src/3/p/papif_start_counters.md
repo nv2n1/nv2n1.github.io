@@ -14,7 +14,7 @@ description: "PAPIF_start_counters –"
 <p><code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_start_counters</code>(&nbsp;<wbr>C_INT(*)&nbsp;<wbr>events, C_INT array_len, C_INT check&nbsp;<wbr>)</dl>
+<p>&nbsp;<code>PAPIF_start_counters</code>(&nbsp;C_INT(*)&nbsp;events, C_INT array_len, C_INT check&nbsp;)</dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_start_counters</code></dd></dl>

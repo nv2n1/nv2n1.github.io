@@ -4,6 +4,7 @@ name: "stdexperimentalfunctionfunction"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfunctionfunction/"
+description: "std::experimental::function<R(Args...)>::function - std::experimental::function<R(Args...)>::function"
 ---
 
 std::experimental::function&lt;R(Args...)&gt;::function - std::experimental::function&lt;R(Args...)&gt;::function

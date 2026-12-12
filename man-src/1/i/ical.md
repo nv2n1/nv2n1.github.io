@@ -10,7 +10,7 @@ description: "ical – A Hijri/Islamic calendar (and converter)"
 
 <p> ical &#8211; A Hijri/Islamic calendar (and converter) </p>
 <h2>SYNOPSIS</h2>
-<p> <code>ical</code> [<code>&#8211;gregorian</code> yyyymmdd] [<code>&#8211;hijri</code> yyyymmdd] [<code>&#8211;umm_alqura</code>] [<code>&#8211;fixed_view</code>] [<code>&#8211;dual</code>] [<code>&#8211;help</code>]</p>
+<p> <code>ical</code> [<code>--gregorian</code> yyyymmdd] [<code>--hijri</code> yyyymmdd] [<code>--umm_alqura</code>] [<code>--fixed_view</code>] [<code>--dual</code>] [<code>--help</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>ical</code> program is a Hijri/Islamic calendar displayer. It utilizes and includes a Gregorian to Hijri (and vice-versa) date converter. The application uses and offers multiple calculation methods with not all of them agreeing at all times. The reason for this multiplicity is due to not having one agreed upon method and so various entities develop and advocate their calculations. </p>
 <p> <code>ical</code> is able to comprehend and calculate both pre-epoch or pre-Hijrah, denoted as &quot;B.H&quot;, as well as post-epoch or post-Hijrah, denoted as &quot;A.H&quot;, dates. <code>ical</code> also utilizes Gregorian&#8217;s pre-epoch &quot;B.C&quot; and post-epoch &quot;A.D&quot; dates and notes them per its output. When entering pre-epoch years, negative numbers ought to be utilized. </p>
@@ -18,17 +18,17 @@ description: "ical – A Hijri/Islamic calendar (and converter)"
 <h2>OPTIONS</h2>
 <p> <code>ical</code> follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of all options is noted below:</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options</dd>
-<dt><code>-g, &#8211;gregorian </code><i>yyyymmdd</i></dt>
+<dt><code>-g, --gregorian </code><i>yyyymmdd</i></dt>
 <dd> Specify the Gregorian date to be converted where &#8216;y&#8217; stands for year, &#8216;m&#8217; for month and &#8216;d&#8217; for day</dd>
-<dt><code>-hi, &#8211;hijri </code><i>yyyymmdd</i></dt>
+<dt><code>-hi, --hijri </code><i>yyyymmdd</i></dt>
 <dd> Specify the Hijri date to be converted where &#8216;y&#8217; stands for year, &#8216;m&#8217; for month and &#8216;d&#8217; for day</dd>
-<dt><code>-u, &#8211;umm_alqura</code></dt>
+<dt><code>-u, --umm_alqura</code></dt>
 <dd> Specify to use the Umm Al-Qura calculation method (used mostly in Saudi Arabia)</dd>
-<dt><code>-f, &#8211;fixed_view</code></dt>
+<dt><code>-f, --fixed_view</code></dt>
 <dd> Show a fixed week view (ie. start on Sun and end on Sat) else default to showing the preferred week view of the resulting calendar (Gregorian starts on Sunday, Hijri starts on Saturday)</dd>
-<dt><code>-d, &#8211;dual</code></dt>
+<dt><code>-d, --dual</code></dt>
 <dd> Show both converstion from and to calendar months simultaneously</dd></dl>
 <h2>BACKGROUND</h2>
 <p> The Hijri calendar is used in most of the Arab world and is the symbolic calendar of the Islamic faithed worldwide. This calendar is known as the &quot;Hijri&quot; (based on the word &quot;Hijrah&quot; &#8211; denoting migration in Arabic) to signal Prophet Mohammed&#8217;s (PBUH) migration from Makkah to Medinah on Thursday, July 15, 622 AD (Julian). </p>

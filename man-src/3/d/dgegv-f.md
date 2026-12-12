@@ -39,7 +39,7 @@ description: "dgegv.f –"
  u**H*A = lambda*u**H*B or mu*v**H*A = v**H*B
  are left eigenvectors of (A,B).
  Note: this routine performs &quot;full balancing&quot; on A and B</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>JOBVL</i> </dd>
@@ -172,7 +172,7 @@ description: "dgegv.f –"
  =N+8: error return from DGGBAK (computing VL)
  =N+9: error return from DGGBAK (computing VR)
  =N+10: error return from DLASCL (various calls)</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -206,7 +206,7 @@ description: "dgegv.f –"
  are computed, then only the diagonal blocks will be correct.
  [*] See DHGEQZ, DGEGS, or read the book &quot;Matrix Computations&quot;,
  by Golub &amp; van Loan, pub. by Johns Hopkins U. Press.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 306 of file dgegv.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

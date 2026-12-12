@@ -11,8 +11,7 @@ description: "npm-config – Manage the npm configuration files"
 <p> <code>npm-config</code> &#8211; Manage the npm configuration files </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm config set&lt;key&gt;&lt;value&gt;[-g | --global] npm config get&lt;key&gt;
     npm config delete&lt;key&gt;
@@ -30,8 +29,7 @@ npm config set&lt;key&gt;&lt;value&gt;[-g | --global] npm config get&lt;key&gt;
 <p> Config supports the following sub-commands:</p>
 <h3>set</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm config set key value
 </pre>
@@ -40,8 +38,7 @@ npm config set key value
 <p> If value is omitted, then it sets it to &quot;true&quot;.</p>
 <h3>get</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm config get key
 </pre>
@@ -49,17 +46,15 @@ npm config get key
 <p> Echo the config value to stdout.</p>
 <h3>list</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm config list
 </pre>
 </dd></dl>
-<p> Show all the config settings. Use <code>-l</code> to also show defaults. Use <code>&#8211;json</code> to show the settings in json format.</p>
+<p> Show all the config settings. Use <code>-l</code> to also show defaults. Use <code>--json</code> to show the settings in json format.</p>
 <h3>delete</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm config delete key
 </pre>
@@ -67,13 +62,12 @@ npm config delete key
 <p> Deletes the key from all configuration files.</p>
 <h3>edit</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm config edit
 </pre>
 </dd></dl>
-<p> Opens the config file in an editor. Use the <code>&#8211;global</code> flag to edit the global config.</p>
+<p> Opens the config file in an editor. Use the <code>--global</code> flag to edit the global config.</p>
 <h3>See Also</h3>
 <dl>
 <dl>

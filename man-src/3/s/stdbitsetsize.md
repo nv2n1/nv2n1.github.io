@@ -4,6 +4,7 @@ name: "stdbitsetsize"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbitsetsize/"
+description: "std::bitset<N>::size - std::bitset<N>::size"
 ---
 
 std::bitset&lt;N&gt;::size - std::bitset&lt;N&gt;::size
@@ -24,5 +25,5 @@ number of bits that the bitset can hold, i.e. the template parameter N
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the number of bits set to true 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the number of bits set to true 
 count <i>(public member function)</i> 

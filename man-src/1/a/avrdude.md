@@ -560,8 +560,7 @@ description: "avrdude – driver program for \"simple\" Atmel AVR MCU programmer
 <dt><code>-e</code></dt>
 <dd> Causes a chip erase to be executed. This will reset the contents of the flash ROM and EEPROM to the value `0xff&#8217; , and clear all lock bits. Except for ATxmega devices which can use page erase, it is basically a prerequisite command before the flash ROM can be reprogrammed again. The only exception would be if the new contents would exclusively cause bits to be programmed from the value `1&#8242; to `0&#8242; Note that in order to reprogram EERPOM cells, no explicit prior chip erase is required since the MCU provides an auto-erase cycle in that case before programming the cell.</dd>
 <dt><code> -E </code><i>exitspec </i>[, <i>exitspec</i> ]</dt>
-<dd>
-</dd><dd>By default, leaves the parallel port in the same state at exit as it has been found at startup. This option modifies the state of the `/RESET&#8217; and `Vcc&#8217; lines the parallel port is left at, according to the <i>exitspec</i> arguments provided, as follows:</dd>
+<dd>By default, leaves the parallel port in the same state at exit as it has been found at startup. This option modifies the state of the `/RESET&#8217; and `Vcc&#8217; lines the parallel port is left at, according to the <i>exitspec</i> arguments provided, as follows:</dd>
 <dl>
 <dt><i>reset</i></dt>
 <dd> The `/RESET&#8217; signal will be left activated at program exit, that is it will be held <i>low</i> in order to keep the MCU in reset state afterwards. Note in particular that the programming algorithm for the AT90S1200 device mandates that the `/RESET&#8217; signal is active <i>before</i> powering up the MCU, so in case an external power supply is used for this MCU type, a previous invocation of with this option specified is one of the possible ways to guarantee this condition.</dd>
@@ -601,8 +600,7 @@ description: "avrdude – driver program for \"simple\" Atmel AVR MCU programmer
 <dt><code>-u</code></dt>
 <dd> Disable the safemode fuse bit checks. Safemode is enabled by default and is intended to prevent unintentional fuse bit changes. When enabled, safemode will issue a warning if the any fuse bits are found to be different at program exit than they were when was invoked. Safemode won&#8217;t alter fuse bits itself, but rather will prompt for instructions, unless the terminal is non-interactive, in which case safemode is disabled. See the &#8211;<code>s</code> option to disable safemode prompting.</dd>
 <dt><code> -U </code><i>memtype </i><i>: </i><i>op </i><i>: </i><i>filename </i>[: <i>format</i> ]</dt>
-<dd>
-</dd><dd>Perform a memory operation as indicated. The <i>memtype</i> field specifies the memory type to operate on. The available memory types are device-dependent, the actual configuration can be viewed with the <code>part</code> command in terminal mode. Typically, a device&#8217;s memory configuration at least contains the memory types <i>flash</i> and <i>eeprom</i> All memory types currently known are:</dd>
+<dd>Perform a memory operation as indicated. The <i>memtype</i> field specifies the memory type to operate on. The available memory types are device-dependent, the actual configuration can be viewed with the <code>part</code> command in terminal mode. Typically, a device&#8217;s memory configuration at least contains the memory types <i>flash</i> and <i>eeprom</i> All memory types currently known are:</dd>
 <dl>
 <dt><code>calibration</code></dt>
 <dd> One or more bytes of RC oscillator calibration data.</dd>
@@ -710,8 +708,7 @@ description: "avrdude – driver program for \"simple\" Atmel AVR MCU programmer
 <dd> <i>STK500 and STK600 programmer only:</i> Display the current voltage and master oscillator parameters. </dd>
 <p> <i>JTAG ICE only:</i> Display the current target supply voltage and JTAG bit clock rate/period.</p>
 <dt><i>?</i></dt>
-<dd>
-</dd><dt><i>help</i></dt>
+<dt><i>help</i></dt>
 <dd> Give a short on-line summary of the available commands.</dd>
 <dt><i>quit</i></dt>
 <dd> Leave terminal mode and thus <code>avrdude</code></dd></dl>
@@ -759,23 +756,20 @@ description: "avrdude – driver program for \"simple\" Atmel AVR MCU programmer
 <h3>Programmers accepting extended parameters</h3>
 <dl>
 <dt><i>JTAG ICE mkII</i></dt>
-<dd>
-</dd><dt><i>AVR Dragon</i></dt>
+<dt><i>AVR Dragon</i></dt>
 <dd> When using the JTAG ICE mkII or AVR Dragon in JTAG mode, the following extended parameter is accepted:</dd>
 <dl>
 <dt><i>jtagchain=UB,UA,BB,BA</i></dt>
 <dd> Setup the JTAG scan chain for <i>UB</i> units before, <i>UA</i> units after, <i>BB</i> bits before, and <i>BA</i> bits after the target AVR, respectively. Each AVR unit within the chain shifts by 4 bits. Other JTAG units might require a different bit shift count.</dd></dl>
 <dt><i>AVR910</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>devcode=VALUE</i></dt>
 <dd> Override the device code selection by using <i>VALUE</i> as the device code. The programmer is not queried for the list of supported device codes, and the specified <i>VALUE</i> is not verified but used directly within the `T&#8217; command sent to the programmer. <i>VALUE</i> can be specified using the conventional number notation of the C programming language.</dd></dl>
 <dl>
 <dt><i>no_blockmode</i></dt>
 <dd> Disables the default checking for block transfer capability. Use <i>no_blockmode</i> only if your <i>AVR910</i> programmer creates errors during initial sequence.</dd></dl>
 <dt><i>buspirate</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>reset={cs,aux,aux2}</i></dt>
 <dd> The default setup assumes the BusPirate&#8217;s CS output pin connected to the RESET pin on AVR side. It is however possible to have multiple AVRs connected to the same BP with MISO, MOSI and SCK lines common for all of them. In such a case one AVR should have its RESET connected to BusPirate&#8217;s CS pin, second AVR&#8217;s RESET connected to BusPirate&#8217;s AUX pin and if your BusPirate has an AUX2 pin (only available on BusPirate version v1a with firmware 3.0 or newer) use that to activate RESET on the third AVR. </dd>
 <p> It may be a good idea to decouple the BusPirate and the AVR&#8217;s SPI buses from each other using a 3-state bus buffer. For example 74HC125 or 74HC244 are some good candidates with the latches driven by the appropriate reset pin (cs, aux or aux2). Otherwise the SPI traffic in one active circuit may interfere with programming the AVR in the other design.</p>

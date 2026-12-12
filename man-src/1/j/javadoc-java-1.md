@@ -11,7 +11,7 @@ description: "javadoc – The Java API Documentation Generator"
 <p> javadoc &#8211; The Java API Documentation Generator </p>
 <p> Generates HTML pages of API documentation from Java source files. This document contains Javadoc examples for Solaris.</p>
 <h2>SYNOPSIS</h2>
-<p> <tt>javadoc</tt><i>&nbsp;<wbr>[&nbsp;<wbr></i><i>options</i><i>&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr>packagenames&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr>sourcefilenames&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr>-subpackages</i>&nbsp;<wbr><i>pkg1:pkg2:&#8230;</i><i>&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr></i><i>@argfiles</i><i>&nbsp;<wbr>]</i> </p>
+<p> <tt>javadoc</tt><i>&nbsp;[&nbsp;</i><i>options</i><i>&nbsp;]&nbsp;[&nbsp;packagenames&nbsp;]&nbsp;[&nbsp;sourcefilenames&nbsp;]&nbsp;[&nbsp;-subpackages</i>&nbsp;<i>pkg1:pkg2:&#8230;</i><i>&nbsp;]&nbsp;[&nbsp;</i><i>@argfiles</i><i>&nbsp;]</i> </p>
 <p> Arguments can be in any order. See processing of Source Files for details on how the Javadoc tool determines which &quot;<i>.java</i>&quot; files to process.</p>
 <dl>
 <dl>
@@ -393,14 +393,12 @@ public int x, y;      // Avoid this  </code>
 <code>public int </code><code>x</code>
 </pre>
 <dl>
-<dt>
-</dt><dd> The horizontal and vertical distances of point (x,y)</dd></dl>
+<dd> The horizontal and vertical distances of point (x,y)</dd></dl>
 <pre>
 <code>public int </code><code>y</code>
 </pre>
 <dl>
-<dt>
-</dt><dd> The horizontal and vertical distances of point (x,y)</dd></dl>
+<dd> The horizontal and vertical distances of point (x,y)</dd></dl>
 <p> <code>Use header tags carefully</code> &#8211; When writing documentation comments for members, it&#8217;s best not to use HTML heading tags such as &lt;H1&gt; and &lt;H2&gt;, because the Javadoc tool creates an entire structured document and these structural tags might interfere with the formatting of the generated document. However, it is fine to use these headings in class and package comments to provide your own structure.</p>
 <h3>Automatic Copying of Method Comments</h3>
 <p> The Javadoc tool has the ability to copy or &quot;inherit&quot; method comments in classes and interfaces under the following two circumstances. Constructors, fields and nested classes do not inherit doc comments.</p>
@@ -506,8 +504,8 @@ name &#8211; text Adds an &#8220;Author&#8221; entry with the specified name &#8
  <a rel="nofollow" href="http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#@author.">http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#@author.</a> </p>
 <dl>
 <dl>
-<dt>@deprecated&nbsp;<wbr> deprecated-text Note: You can deprecate a program element using the @Deprecated annotation.</dt>
-<dd></dd></dl>
+<dt>@deprecated&nbsp; deprecated-text Note: You can deprecate a program element using the @Deprecated annotation.</dt>
+</dl>
 </dl>
 <p> Adds a comment indicating that this API should no longer be used (even though it may continue to work). The Javadoc tool moves the <i>deprecated-text</i> ahead of the main description, placing it in italics and preceding it with a bold warning: &quot;Deprecated&quot;. This tag is valid in all doc comments: overview, package, class, interface, constructor, method and field. </p>
 <p> The first sentence of <i>deprecated-text</i> should at least tell the user when the API was deprecated and what to use as a replacement. The Javadoc tool copies just the first sentence to the summary section and index. Subsequent sentences can also explain why it has been deprecated. You should include a <i>{@link}</i> tag (for Javadoc 1.2 or later) that points to the replacement API: </p>
@@ -525,7 +523,7 @@ name &#8211; text Adds an &#8220;Author&#8221; entry with the specified name &#8
 <p> For more about deprecation, see <i>The @deprecated tag</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/javadoc/deprecation/index.html.">http://docs.oracle.com/javase/7/docs/technotes/guides/javadoc/deprecation/index.html.</a> </p>
 <dl>
 <dl>
-<dt>{@code&nbsp;<wbr> text}</dt>
+<dt>{@code&nbsp; text}</dt>
 <dd> Equivalent to <i>&lt;code&gt;{@literal}&lt;/code&gt;</i>.</dd></dl>
 <p> Displays <i>text</i> in <i>code</i> font without interpreting the text as HTML markup or nested javadoc tags. This enables you to use regular angle brackets (<i>&lt;</i> and <i>&gt;</i>) instead of the HTML entities (<i>&lt;</i> and <i>&gt;</i>) in doc comments, such as in parameter types (<i>&lt;Object&gt;</i>), inequalities (<i>3 &lt; 4</i>), or arrows (<i>&lt;-</i>). For example, the doc comment text: </p>
 <pre>
@@ -578,10 +576,10 @@ name &#8211; text Adds an &#8220;Author&#8221; entry with the specified name &#8
           </code>
 </pre>
 <dl>
-<dt>@exception&nbsp;<wbr> class-name&nbsp;<wbr> description</dt>
+<dt>@exception&nbsp; class-name&nbsp; description</dt>
 <dd> The <i>@exception</i> tag is a synonym for <i>@throws</i>.</dd></dl>
 <dl>
-<dt>{@inheritDoc}&nbsp;<wbr></dt>
+<dt>{@inheritDoc}&nbsp;</dt>
 <dd> Inherits (copies) documentation from the &quot;nearest&quot; inheritable class or implementable interface into the current doc comment at this tag&#8217;s location. This allows you to write more general comments higher up the inheritance tree, and to write around the copied text.</dd></dl>
 <p> This tag is valid only in these places in a doc comment:</p>
 <dl>
@@ -593,7 +591,7 @@ name &#8211; text Adds an &#8220;Author&#8221; entry with the specified name &#8
 </dl>
 <p> See Automatic Copying of Method Comments for a more precise description of how comments are found in the inheritance hierarchy. Note that if this tag is missing, the comment is or is not automatically inherited according to rules described in that section. </p>
 <dl>
-<dt>{@link&nbsp;<wbr> package.class#member&nbsp;<wbr> label}</dt>
+<dt>{@link&nbsp; package.class#member&nbsp; label}</dt>
 <dd> Inserts an in-line link with visible text <i>label</i> that points to the documentation for the specified package, class or member name of a referenced class. This tag is valid in all doc comments: overview, package, class, interface, constructor, method and field, including the text portion of any tag (such as @return, @param and @deprecated).</dd></dl>
 <p> This tag is very simliar to <i>@see</i> &#8212; both require the same references and accept exactly the same syntax for <i>package.class</i><i>#</i><i>member</i> and <i>label</i>. The main difference is that <i>{@link}</i> generates an in-line link rather than placing the link in the &quot;See Also&quot; section. Also, the <i>{@link}</i> tag begins and ends with curly braces to separate it from the rest of the in-line text. If you need to use &quot;}&quot; inside the label, use the HTML entity notation &amp;#125; </p>
 <p> There is no limit to the number of <i>{@link}</i> tags allowed in a sentence. You can use this tag in the main description part of any documentation comment or in the text portion of any tag (such as @deprecated, @return or @param). </p>
@@ -616,7 +614,7 @@ method.</p>
 <p> You can extend <i>{@link}</i> to link to classes not being documented by using the <i>-link</i> option. </p>
 <p> For more details, see <i>writing {@link} tags</i> @ <a rel="nofollow" href="http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#{@link}.">http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#{@link}.</a> </p>
 <dl>
-<dt>{@linkplain&nbsp;<wbr> package.class#member&nbsp;<wbr> label}</dt>
+<dt>{@linkplain&nbsp; package.class#member&nbsp; label}</dt>
 <dd> Identical to <i>{@link}</i>, except the link&#8217;s label is displayed in plain text than code font. Useful when the label is plain text. Example: </dd>
 <pre>
 <code>     Refer to {@linkplain add() the overridden method}.
@@ -626,18 +624,18 @@ method.</p>
 <p> This would display as: </p>
 <p> Refer to the overridden method. </p>
 <dl>
-<dt>{@literal&nbsp;<wbr> text}</dt>
+<dt>{@literal&nbsp; text}</dt>
 <dd> Displays <i>text</i> without interpreting the text as HTML markup or nested javadoc tags. This enables you to use regular angle brackets (<i>&lt;</i> and <i>&gt;</i>) instead of the HTML entities (<i>&lt;</i> and <i>&gt;</i>) in doc comments, such as in parameter types (<i>&lt;Object&gt;</i>), inequalities (<i>3 &lt; 4</i>), or arrows (<i>&lt;-</i>). For example, the doc comment text: </dd>
 <pre>
 <tt>{@literal A&lt;B&gt;C}</tt>
 </pre>
 </dl>
 <p> displays unchanged in the generated HTML page in your browser, as: </p>
-<p> <i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></i>A&lt;B&gt;C </p>
+<p> <i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</i>A&lt;B&gt;C </p>
 <p> The noteworthy point is that the <i>&lt;B&gt;</i> is not interpreted as bold (and it is not in code font). </p>
 <p> If you want the same functionality but with the text in code font, use <i>{@code}</i>. </p>
 <dl>
-<dt>@param&nbsp;<wbr> parameter-name description</dt>
+<dt>@param&nbsp; parameter-name description</dt>
 <dd> Adds a parameter with the specified <i>parameter-name</i> followed by the specified <i>description</i> to the &quot;Parameters&quot; section. When writing the doc comment, you may continue the <i>description</i> onto multiple lines. This tag is valid only in a doc comment for a method, constructor or class.</dd></dl>
 <p> The <i>parameter-name</i> can be the name of a parameter in a method or constructor, or the name of a type parameter of a class, method or constructor. Use angle brackets around this parameter name to specify the use of a type parameter. </p>
 <p> Example of a type parameter of a class: </p>
@@ -663,11 +661,11 @@ method.</p>
 </pre>
 <p> For more details, see <i>writing @param tags</i> @ <a rel="nofollow" href="http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#@param.">http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#@param.</a> </p>
 <dl>
-<dt>@return&nbsp;<wbr> description</dt>
+<dt>@return&nbsp; description</dt>
 <dd> Adds a &quot;Returns&quot; section with the <i>description</i> text. This text should describe the return type and permissible range of values. This tag is valid only in a doc comment for a method.</dd></dl>
 <p> For more details, see <i>writing @return tags</i> @ <a rel="nofollow" href="http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#@return.">http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#@return.</a> </p>
 <dl>
-<dt>@see&nbsp;<wbr> reference</dt>
+<dt>@see&nbsp; reference</dt>
 <dd> Adds a &quot;See Also&quot; heading with a link or text entry that points to <i>reference</i>. A doc comment may contain any number of <i>@see</i> tags, which are all grouped under the same heading. The <i>@see</i> tag has three variations; the third form below is the most common. This tag is valid in any doc comment: overview, package, class, interface, constructor, method or field. For inserting an in-line link within a sentence to a package, class or member, see <i>{@link}</i>.</dd>
 <dl>
 <dl>
@@ -702,7 +700,7 @@ method.</p>
 <dt>See Also:</dt>
 <dd> Java Spec</dd></dl>
 </dl>
-<dt>@see&nbsp;<wbr> package.class#member&nbsp;<wbr> label</dt>
+<dt>@see&nbsp; package.class#member&nbsp; label</dt>
 <dd> Adds a link, with visible text <i>label</i>, that points to the documentation for the specified name in the Java Language that is referenced. The <i>label</i> is optional; if omitted, the name appears instead as the visible text, suitably shortened &#8212; see How a name is displayed. Use -noqualifier to globally remove the package name from this visible text. Use the label when you want the visible text to be different from the auto-generated visible text.</dd></dl>
 <p> Only in version 1.2, just the name but not the label would automatically appear in &lt;code&gt; HTML tags, Starting with 1.2.2, the &lt;code&gt; is always included around the visible text, whether or not a label is used. </p>
 <dl>
@@ -770,7 +768,7 @@ Examples of @see</p>
 </dl>
 <dl>
 <dl>
-<dt>@serial&nbsp;<wbr> field-description | include | exclude</dt>
+<dt>@serial&nbsp; field-description | include | exclude</dt>
 <dd> Used in the doc comment for a default serializable field.</dd></dl>
 <p> An optional <i>field-description</i> should explain the meaning of the field and list the acceptable values. If needed, the description can span multiple lines. The standard doclet adds this information to the serialized form page. </p>
 <p> If a serializable field was added to a class some time after the class was made serializable, a statement should be added to its main description to identify at which version it was added. </p>
@@ -786,14 +784,14 @@ Examples of @see</p>
 <p> The tag @serial at a class level overrides @serial at a package level. </p>
 <p> For more information about how to use these tags, along with an example, see &quot; <i>Documenting Serializable Fields and Data for a Class</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/platform/serialization/spec/serial-arch.html,">http://docs.oracle.com/javase/7/docs/platform/serialization/spec/serial-arch.html,</a>&quot; Section 1.6 of the <i>Java Object Serialization Specification</i>. Also see the <i>Serialization FAQ</i> @ <a rel="nofollow" href="http://java.sun.com/javase/technologies/core/basic/serializationFAQ.jsp#javadoc_warn_missing,">http://java.sun.com/javase/technologies/core/basic/serializationFAQ.jsp#javadoc_warn_missing,</a> which covers common questions, such as &quot;Why do I see javadoc warnings stating that I am missing @serial tags for private fields if I am not running javadoc with the -private switch?&quot;. Also see <i>Sun&#8217;s criteria</i> @ <a rel="nofollow" href="http://java.sun.com/j2se/javadoc/writingapispecs/serialized-criteria.html">http://java.sun.com/j2se/javadoc/writingapispecs/serialized-criteria.html</a> for including classes in the serialized form specification. </p>
 <dl>
-<dt>@serialField&nbsp;<wbr> field-name&nbsp;<wbr> field-type&nbsp;<wbr> field-description</dt>
+<dt>@serialField&nbsp; field-name&nbsp; field-type&nbsp; field-description</dt>
 <dd> Documents an <i>ObjectStreamField</i> component of a <i>Serializable</i> class&#8217;s <i>serialPersistentFields</i> member. One <i>@serialField</i> tag should be used for each <i>ObjectStreamField</i> component.</dd></dl>
 <dl>
-<dt>@serialData&nbsp;<wbr> data-description</dt>
+<dt>@serialData&nbsp; data-description</dt>
 <dd> The <i>data-description</i> documents the types and order of data in the serialized form. Specifically, this data includes the optional data written by the <i>writeObject</i> method and all data (including base classes) written by the <i>Externalizable.writeExternal</i> method.</dd></dl>
 <p> The <i>@serialData</i> tag can be used in the doc comment for the <i>writeObject</i>, <i>readObject</i>, <i>writeExternal</i>, <i>readExternal</i>, <i>writeReplace</i>, and <i>readResolve</i> methods. </p>
 <dl>
-<dt>@since&nbsp;<wbr> since-text</dt>
+<dt>@since&nbsp; since-text</dt>
 <dd> Adds a &quot;Since&quot; heading with the specified <i>since-text</i> to the generated documentation. The text has no special internal structure. This tag is valid in any doc comment: overview, package, class, interface, constructor, method or field. This tag means that this change or feature has existed since the software release specified by the <i>since-text</i>. For example: </dd>
 <pre>
 <code>    @since 1.5
@@ -802,13 +800,13 @@ Examples of @see</p>
 </dl>
 <p> For source code in the Java platform, this tag indicates the version of the Java platform API specification (not necessarily when it was added to the reference implementation). Multiple @since tags are allowed and are treated like multiple @author tags. You could use multiple tags if the prgram element is used by more than one API. </p>
 <dl>
-<dt>@throws&nbsp;<wbr> class-name&nbsp;<wbr> description</dt>
+<dt>@throws&nbsp; class-name&nbsp; description</dt>
 <dd> The <i>@throws</i> and <i>@exception</i> tags are synonyms. Adds a &quot;Throws&quot; subheading to the generated documentation, with the <i>class-name</i> and <i>description</i> text. The <i>class-name</i> is the name of the exception that may be thrown by the method. This tag is valid only in the doc comment for a method or constructor. If this class is not fully-specified, the Javadoc tool uses the search order to look up this class. Multiple <i>@throws</i> tags can be used in a given doc comment for the same or different exceptions.</dd></dl>
 <p> To ensure that all checked exceptions are documented, if a <i>@throws</i> tag does not exist for an exception in the throws clause, the Javadoc tool automatically adds that exception to the HTML output (with no description) as if it were documented with @throws tag. </p>
 <p> The <i>@throws</i> documentation is copied from an overridden method to a subclass only when the exception is explicitly declared in the overridden method. The same is true for copying from an interface method to an implementing method. You can use {@inheritDoc} to force @throws to inherit documentation. </p>
 <p> For more details, see <i>writing @throws tags</i> @ <a rel="nofollow" href="http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#@exception.">http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#@exception.</a> </p>
 <dl>
-<dt>{@value&nbsp;<wbr> package.class#field}</dt>
+<dt>{@value&nbsp; package.class#field}</dt>
 <dd> When <i>{@value}</i> is used (without any argument) in the doc comment of a static field, it displays the value of that constant: </dd>
 <pre>
 <code>    /**
@@ -829,7 +827,7 @@ String evalScript(String script)<br/>
 <p> The argument <i>package.class#field</i> takes a form identical to that of the @see argument, except that the member must be a static field. </p>
 <p> These values of these constants are also displayed on the <i>Constant Field Values</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/api/constant-values.html">http://docs.oracle.com/javase/7/docs/api/constant-values.html</a> page. </p>
 <dl>
-<dt>@version&nbsp;<wbr> version-text</dt>
+<dt>@version&nbsp; version-text</dt>
 <dd> Adds a &quot;Version&quot; subheading with the specified <i>version-text</i> to the generated docs when the -version option is used. This tag is intended to hold the current version number of the software that this code is part of (as opposed to @since, which holds the version number where this code was introduced). The <i>version-text</i> has no special internal structure. To see where the version tag can be used, see Where Tags Can Be Used.</dd></dl>
 <p> A doc comment may contain multiple <i>@version</i> tags. If it makes sense, you can specify one version number per <i>@version</i> tag or multiple version numbers per tag. In the former case, the Javadoc tool inserts a comma (<i>,</i>) and space between names. In the latter case, the entire text is simply copied to the generated document without being parsed. Therefore, you can use multiple names per line if you want a localized name separator other than comma. </p>
 <p> For more details, see <i>writing @version tags</i> @ <a rel="nofollow" href="http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#@version.">http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#@version.</a></dl>
@@ -1004,28 +1002,28 @@ char charAt(int index)
 <p> The javadoc tool uses doclets to determine its output. The Javadoc tool uses the default standard doclet unless a custom doclet is specified with the -doclet option. The Javadoc tool provides a set of command-line options that can be used with any doclet &#8212; these options are described below under the sub-heading Javadoc Options. The standard doclet provides an additional set of command-line options that are described below under the sub-heading Options Provided by the Standard Doclet. All option names are case-insensitive, though their arguments can be case-sensitive. </p>
 <p> The options are: </p>
 <pre>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
 Options shown in <i>italic</i> are the Javadoc core options, which are provided by the front end of the Javadoc tool and are available to all doclets. The standard doclet itself provides the non-italic options.
 </pre>
 <h3>Javadoc Options</h3>
 <dl>
 <dl>
-<dt>-overview &nbsp;<wbr>path/filename</dt>
+<dt>-overview &nbsp;path/filename</dt>
 <dd> Specifies that javadoc should retrieve the text for the overview documentation from the &quot;source&quot; file specified by <i>path/filename</i> and place it on the Overview page (<i>overview-summary.html</i>). The <i>path/filename</i> is relative to the current directory. </dd>
 <p> While you can use any name you want for <i>filename</i> and place it anywhere you want for <i>path</i>, a typical thing to do is to name it <i>overview.html</i> and place it in the source tree at the directory that contains the topmost package directories. In this location, no <i>path</i> is needed when documenting packages, since <i>-sourcepath</i> will point to this file. For example, if the source tree for the <i>java.lang</i> package is <i>/src/classes/java/lang/</i>, then you could place the overview file at <i>/src/classes/overview.html</i>. See Real World Example. </p>
 <p> For information about the file specified by <i>path/filename</i>, see overview comment file. </p>
@@ -1041,14 +1039,14 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 <dd> Shows all classes and members.</dd>
 <dt>-help</dt>
 <dd> Displays the online help, which lists these javadoc and doclet command line options.</dd>
-<dt>-doclet&nbsp;<wbr> class</dt>
+<dt>-doclet&nbsp; class</dt>
 <dd> Specifies the class file that starts the doclet used in generating the documentation. Use the fully-qualified name. This doclet defines the content and formats the output. If the <tt>-doclet</tt> option is not used, javadoc uses the standard doclet for generating the default HTML format. This class must contain the <i>start(Root)</i> method. The path to this starting class is defined by the <i>-docletpath</i> option. </dd>
 <p> For example, to call the MIF doclet, use: </p>
 <pre>
 <code>    -doclet com.sun.tools.doclets.mif.MIFDoclet</code>
 </pre>
 <p> For full, working examples of running a particular doclet, see the <i>MIF Doclet documentation</i> @ <a rel="nofollow" href="http://java.sun.com/j2se/javadoc/mifdoclet/docs/mifdoclet.html.">http://java.sun.com/j2se/javadoc/mifdoclet/docs/mifdoclet.html.</a></p>
-<dt>-docletpath&nbsp;<wbr> classpathlist</dt>
+<dt>-docletpath&nbsp; classpathlist</dt>
 <dd> Specifies the path to the doclet starting class file (specified with the <i>-doclet</i> option) and any jar files it depends on. If the starting class file is in a jar file, then this specifies the path to that jar file, as shown in the example below. You can specify an absolute path or a path relative to the current directory. If <i>classpathlist</i> contains multiple paths or jar files, they should be separated with a colon (:) on Solaris and a semi-colon (;) on Windows. This option is not necessary if the doclet starting class is already in the search path. </dd>
 <p> Example of path to jar file that contains the starting doclet class file. Notice the jar filename is included. </p>
 <pre>
@@ -1073,7 +1071,7 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 <dd> <code>1.3</code> &#8211; javadoc does <i>not</i> support assertions, generics, or other language features introduced after JDK 1.3.</dd></dl>
 </dl>
 <p> Use the value of <i>release</i> corresponding to that used when compiling the code with javac.</p>
-<dt>-sourcepath&nbsp;<wbr> sourcepathlist</dt>
+<dt>-sourcepath&nbsp; sourcepathlist</dt>
 <dd> Specifies the search paths for finding source files (<i>.java</i>) when passing package names or <i>-subpackages</i> into the <i>javadoc</i> command. The <i>sourcepathlist</i> can contain multiple paths by separating them with a colon (<i>:</i>). The Javadoc tool will search in all subdirectories of the specified paths. Note that this option is not only used to locate the source files being documented, but also to find source files that are not being documented but whose comments are inherited by the source files being documented. </dd>
 <p> Note that you can use the <i>-sourcepath</i> option only when passing package names into the javadoc command &#8212; it will not locate <i>.java</i> files passed into the <i>javadoc</i> command. (To locate <i>.java</i> files, cd to that directory or include the path ahead of each file, as shown at Documenting One or More Classes.) If <i>-sourcepath</i> is omitted, javadoc uses the class path to find the source files (see -classpath). Therefore, the default -sourcepath is the value of class path. If -classpath is omitted and you are passing package names into javadoc, it looks in the current directory (and subdirectories) for the source files. </p>
 <p> Set <i>sourcepathlist</i> to the root directory of the source tree for the package you are documenting. For example, suppose you want to document a package called <i>com.mypackage</i> whose source files are located at: </p>
@@ -1089,7 +1087,7 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 <pre>
 <code>  % </code><code>javadoc -sourcepath /home/user1/src:/home/user2/src com.mypackage</code>
 </pre>
-<dt>-classpath&nbsp;<wbr> classpathlist</dt>
+<dt>-classpath&nbsp; classpathlist</dt>
 <dd> Specifies the paths where javadoc will look for referenced classes (<i>.class</i> files) &#8212; these are the documented classes plus any classes referenced by those classes. The <i>classpathlist</i> can contain multiple paths by separating them with a colon (<i>:</i>). The Javadoc tool will search in all subdirectories of the specified paths. Follow the instructions in <i>class path</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/tools/index.html#general">http://docs.oracle.com/javase/7/docs/technotes/tools/index.html#general</a> documentation for specifying <i>classpathlist</i>. </dd>
 <p> If <i>-sourcepath</i> is omitted, the Javadoc tool uses <i>-classpath</i> to find the source files as well as class files (for backward compatibility). Therefore, if you want to search for source and class files in separate paths, use both <i>-sourcepath</i> and <i>-classpath</i>. </p>
 <p> For example, if you want to document <i>com.mypackage</i>, whose source files reside in the directory <i>/home/user/src/com/mypackage</i>, and if this package relies on a library in <i>/home/user/lib</i>, you would specify: </p>
@@ -1100,7 +1098,7 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 <p> For an in-depth description of how the Javadoc tool uses <i>-classpath</i> to find user classes as it relates to extension classes and bootstrap classes, see <i>How Classes Are Found</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/tools/findingclasses.html.">http://docs.oracle.com/javase/7/docs/technotes/tools/findingclasses.html.</a> </p>
 <p> As a special convenience, a class path element containing a basename of <i>*</i> is considered equivalent to specifying a list of all the files in the directory with the extension <i>.jar</i> or <i>.JAR</i> (a Java program cannot tell the difference between the two invocations). </p>
 <p> For example, if directory <i>foo</i> contains <i>a.jar</i> and <i>b.JAR</i>, then the class path element <i>foo/*</i> is expanded to a <i>A.jar:b.JAR</i>, except that the order of jar files is unspecified. All jar files in the specified directory, even hidden ones, are included in the list. A classpath entry consisting simply of <i>*</i> expands to a list of all the jar files in the current directory. The <i>CLASSPATH</i> environment variable, where defined, will be similarly expanded. Any classpath wildcard expansion occurs before the Java virtual machine is started &#8212; no Java program will ever see unexpanded wildcards except by querying the environment. For example; by invoking <i>System.getenv(&quot;CLASSPATH&quot;)</i>.</p>
-<dt>-subpackages&nbsp;<wbr>&nbsp;<wbr>package1:package2:&#8230;</dt>
+<dt>-subpackages&nbsp;&nbsp;package1:package2:&#8230;</dt>
 <dd> Generates documentation from source files in the specified packages and recursively in their subpackages. This option is useful when adding new subpackages to the source code, as they are automatically included. Each <i>package</i> argument is any top-level subpackage (such as <i>java</i>) or fully qualified package (such as <i>javax.swing</i>) that does not need to contain source files. Arguments are separated by colons (on all operating systmes). Wildcards are not needed or allowed. Use <i>-sourcepath</i> to specify where to find the packages. This option is smart about not processing source files that are in the source tree but do not belong to the packages, as described at processing of source files. </dd>
 <p> For example: </p>
 <pre>
@@ -1108,21 +1106,21 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 </pre>
 <p> This command generates documentation for packages named &quot;java&quot; and &quot;javax.swing&quot; and all their subpackages. </p>
 <p> You can use <i>-subpackages</i> in conjunction with <i>-exclude</i> to exclude specific packages.</p>
-<dt>-exclude&nbsp;<wbr>&nbsp;<wbr>packagename1:packagename2:&#8230;</dt>
+<dt>-exclude&nbsp;&nbsp;packagename1:packagename2:&#8230;</dt>
 <dd> Unconditionally excludes the specified packages and their subpackages from the list formed by <i>-subpackages</i>. It excludes those packages even if they would otherwise be included by some previous or later <i>-subpackages</i> option. For example: </dd>
 <pre>
 <code>  % </code><code>javadoc -sourcepath /home/user/src -subpackages java -exclude java.net:java.lang</code>
 </pre>
 <p> would include <i>java.io</i>, <i>java.util</i>, and <i>java.math</i> (among others), but would exclude packages rooted at <i>java.net</i> and <i>java.lang</i>. Notice this excludes <i>java.lang.ref</i>, a subpackage of <i>java.lang</i>).</p>
-<dt>-bootclasspath&nbsp;<wbr> classpathlist</dt>
+<dt>-bootclasspath&nbsp; classpathlist</dt>
 <dd> Specifies the paths where the boot classes reside. These are nominally the Java platform classes. The bootclasspath is part of the search path the Javadoc tool will use to look up source and class files. See <i>How Classes Are Found</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/tools/findingclasses.html#srcfiles.">http://docs.oracle.com/javase/7/docs/technotes/tools/findingclasses.html#srcfiles.</a> for more details. Separate directories in <i>classpathlist</i> with colons (:).</dd>
-<dt>-extdirs&nbsp;<wbr> dirlist</dt>
+<dt>-extdirs&nbsp; dirlist</dt>
 <dd> Specifies the directories where extension classes reside. These are any classes that use the Java Extension mechanism. The extdirs is part of the search path the Javadoc tool will use to look up source and class files. See <i>-classpath</i> (above) for more details. Separate directories in <i>dirlist</i> with colons (:).</dd>
 <dt>-verbose</dt>
 <dd> Provides more detailed messages while javadoc is running. Without the verbose option, messages appear for loading the source files, generating the documentation (one message per source file), and sorting. The verbose option causes the printing of additional messages specifying the number of milliseconds to parse each java source file.</dd>
 <dt>-quiet</dt>
 <dd> Shuts off non-error and non-warning messages, leaving only the warnings and errors appear, making them easier to view. Also suppresses the version string.</dd>
-<dt>-breakiterator&nbsp;<wbr></dt>
+<dt>-breakiterator&nbsp;</dt>
 <dd> Uses the internationalized sentence boundary of <i>java.text.BreakIterator</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/api/java/text/BreakIterator.html">http://docs.oracle.com/javase/7/docs/api/java/text/BreakIterator.html</a> to determine the end of the first sentence for English (all other locales already use <i>BreakIterator</i>), rather than an English language, locale-specific algorithm. By <i>first sentence</i>, we mean the first sentence in the main description of a package, class or member. This sentence is copied to the package, class or member summary, and to the alphabetic index. </dd>
 <p> From JDK 1.2 forward, the BreakIterator class is already used to determine the end of sentence for all languages but English. Therefore, the <i>-breakiterator</i> option has no effect except for English from 1.2 forward. English has its own default algorithm:</p>
 <dl>
@@ -1133,11 +1131,11 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 <dd> Breakiterator sentence-break algorithm &#8211; In general, stops at a period, question mark or exclamation mark followed by a space if the next word starts with a capital letter. This is meant to handle most abbreviations (such as &quot;The serial no. is valid&quot;, but won&#8217;t handle &quot;Mr. Smith&quot;). Doesn&#8217;t stop at HTML tags or sentences that begin with numbers or symbols. Stops at the last period in &quot;../filename&quot;, even if embedded in an HTML tag.</dd></dl>
 </dl>
 <p> NOTE: We have removed from 1.5.0 the breakiterator warning messages that were in 1.4.x and have left the default sentence-break algorithm unchanged. That is, the -breakiterator option is not the default in 1.5.0, nor do we expect it to become the default. This is a reversal from our former intention that the default would change in the &quot;next major release&quot; (1.5.0). This means if you have not modified your source code to eliminate the breakiterator warnings in 1.4.x, then you don&#8217;t have to do anything, and the warnings go away starting with 1.5.0. The reason for this reversal is because any benefit to having breakiterator become the default would be outweighed by the incompatible source change it would require. We regret any extra work and confusion this has caused.</p>
-<dt>-locale&nbsp;<wbr> language_country_variant</dt>
+<dt>-locale&nbsp; language_country_variant</dt>
 <dd> <code>Important</code> &#8211; The <i>-locale</i> option must be placed <i>ahead</i> (to the left) of any options provided by the standard doclet or any other doclet. Otherwise, the navigation bars will appear in English. This is the only command-line option that is order-dependent. </dd>
 <p> Specifies the locale that javadoc uses when generating documentation. The argument is the name of the locale, as described in java.util.Locale documentation, such as <i>en_US</i> (English, United States) or <i>en_US_WIN</i> (Windows variant). </p>
 <p> Specifying a locale causes javadoc to choose the resource files of that locale for messages (strings in the navigation bar, headings for lists and tables, help file contents, comments in stylesheet.css, and so forth). It also specifies the sorting order for lists sorted alphabetically, and the sentence separator to determine the end of the first sentence. It does not determine the locale of the doc comment text specified in the source files of the documented classes.</p>
-<dt>-encoding&nbsp;<wbr> name</dt>
+<dt>-encoding&nbsp; name</dt>
 <dd> Specifies the encoding name of the source files, such as <i>EUCJIS/SJIS</i>. If this option is not specified, the platform default converter is used. </dd>
 <p> Also see -docencoding and -charset.</p>
 <dt>-Jflag</dt>
@@ -1156,7 +1154,7 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 <h3>Options Provided by the Standard Doclet</h3>
 <dl>
 <dl>
-<dt>-d&nbsp;<wbr> directory</dt>
+<dt>-d&nbsp; directory</dt>
 <dd> Specifies the destination directory where javadoc saves the generated HTML files. (The &quot;d&quot; means &quot;destination.&quot;) Omitting this option causes the files to be saved to the current directory. The value <i>directory</i> can be absolute, or relative to the current working directory. As of 1.4, the destination directory is automatically created when javadoc is run. </dd>
 <p> For example, the following generates the documentation for the package <i>com.mypackage</i> and saves the results in the <i>/home/user/doc/</i> directory: </p>
 <pre>
@@ -1173,30 +1171,30 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 <dd> Includes the @author text in the generated docs.</dd>
 <dt>-splitindex</dt>
 <dd> Splits the index file into multiple files, alphabetically, one file per letter, plus a file for any index entries that start with non-alphabetical characters.</dd>
-<dt>-windowtitle&nbsp;<wbr> title</dt>
+<dt>-windowtitle&nbsp; title</dt>
 <dd> Specifies the title to be placed in the HTML &lt;title&gt; tag. This appears in the window title and in any browser bookmarks (favorite places) that someone creates for this page. This title should not contain any HTML tags, as the browser will not properly interpret them. Any internal quotation marks within <i>title</i> may have to be escaped. If -windowtitle is omitted, the Javadoc tool uses the value of -doctitle for this option. </dd>
 <pre>
 <code>  % </code><code>javadoc -windowtitle &quot;Java SE Platform&quot; com.mypackage</code>
 </pre>
-<dt>-doctitle&nbsp;<wbr> title</dt>
+<dt>-doctitle&nbsp; title</dt>
 <dd> Specifies the title to be placed near the top of the overview summary file. The title will be placed as a centered, level-one heading directly beneath the upper navigation bar. The <i>title</i> may contain html tags and white space, though if it does, it must be enclosed in quotes. Any internal quotation marks within <i>title</i> may have to be escaped. </dd>
 <pre>
 <code>  % </code><code>javadoc -doctitle &quot;Java(TM)&quot; com.mypackage</code>
 </pre>
-<dt>-title&nbsp;<wbr> title</dt>
+<dt>-title&nbsp; title</dt>
 <dd> <code>This option no longer exists.</code> It existed only in Beta versions of Javadoc 1.2. It has been renamed to <i>-doctitle</i>. This option is being renamed to make it clear that it defines the document title rather than the window title.</dd>
-<dt>-header&nbsp;<wbr> header</dt>
+<dt>-header&nbsp; header</dt>
 <dd> Specifies the header text to be placed at the top of each output file. The header will be placed to the right of the upper navigation bar. <i>header</i> may contain HTML tags and white space, though if it does, it must be enclosed in quotes. Any internal quotation marks within <i>header</i> may have to be escaped. </dd>
 <pre>
 <code>  % </code><code>javadoc -header &quot;&lt;b&gt;Java 2 Platform &lt;/b&gt;&lt;br&gt;v1.4&quot; com.mypackage</code>
 </pre>
-<dt>-footer&nbsp;<wbr> footer</dt>
+<dt>-footer&nbsp; footer</dt>
 <dd> Specifies the footer text to be placed at the bottom of each output file. The footer will be placed to the right of the lower navigation bar. <i>footer</i> may contain html tags and white space, though if it does, it must be enclosed in quotes. Any internal quotation marks within <i>footer</i> may have to be escaped.</dd>
 <dt>-top</dt>
 <dd> Specifies the text to be placed at the top of each output file.</dd>
-<dt>-bottom&nbsp;<wbr> text</dt>
+<dt>-bottom&nbsp; text</dt>
 <dd> Specifies the text to be placed at the bottom of each output file. The text will be placed at the bottom of the page, below the lower navigation bar. The <i>text</i> may contain HTML tags and white space, though if it does, it must be enclosed in quotes. Any internal quotation marks within <i>text</i> may have to be escaped.</dd>
-<dt>-link&nbsp;<wbr> extdocURL</dt>
+<dt>-link&nbsp; extdocURL</dt>
 <dd> Creates links to existing javadoc-generated documentation of external referenced classes. It takes one argument:</dd>
 <dl>
 <dl>
@@ -1272,13 +1270,13 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 </pre>
 <p> When javadoc is run without the <i>-link</i> option, when it encounters a name that belongs to an external referenced class, it prints the name with no link. However, when the <i>-link</i> option is used, the Javadoc tool searches the <i>package-list</i> file at the specified <i>extdocURL</i> location for that package name. If it finds the package name, it prefixes the name with <i>extdocURL</i>. </p>
 <p> In order for there to be no broken links, all of the documentation for the external references must exist at the specified URLs. The Javadoc tool will not check that these pages exist &#8212; only that the package-list exists. </p>
-<p> <code>Multiple Links</code> &#8211; You can supply multiple <i>-link</i> options to link to any number of external generated documents. &nbsp;<wbr> Javadoc 1.2 has a known bug which prevents you from supplying more than one <i>-link</i> command. This was fixed in 1.2.2. </p>
+<p> <code>Multiple Links</code> &#8211; You can supply multiple <i>-link</i> options to link to any number of external generated documents. &nbsp; Javadoc 1.2 has a known bug which prevents you from supplying more than one <i>-link</i> command. This was fixed in 1.2.2. </p>
 <p> Specify a different link option for each external document to link to: </p>
-<p> &nbsp;<wbr>&nbsp;<wbr> <i>% </i><tt>javadoc -link</tt> <i>extdocURL1</i> <tt>-link</tt> <i>extdocURL2</i> <i>&#8230; </i><tt>-link</tt> <i>extdocURLn</i> <tt>com.mypackage</tt> </p>
-<p> where <i>extdocURL1</i>,&nbsp;<wbr> <i>extdocURL2</i>,&nbsp;<wbr> &#8230; <i>extdocURLn</i> point respectively to the roots of external documents, each of which contains a file named <i>package-list</i>. </p>
+<p> &nbsp;&nbsp; <i>% </i><tt>javadoc -link</tt> <i>extdocURL1</i> <tt>-link</tt> <i>extdocURL2</i> <i>&#8230; </i><tt>-link</tt> <i>extdocURLn</i> <tt>com.mypackage</tt> </p>
+<p> where <i>extdocURL1</i>,&nbsp; <i>extdocURL2</i>,&nbsp; &#8230; <i>extdocURLn</i> point respectively to the roots of external documents, each of which contains a file named <i>package-list</i>. </p>
 <p> <code>Cross-links</code> &#8211; Note that &quot;bootstrapping&quot; may be required when cross-linking two or more documents that have not previously been generated. In other words, if <i>package-list</i> does not exist for either document, when you run the Javadoc tool on the first document, the <i>package-list</i> will not yet exist for the second document. Therefore, to create the external links, you must re-generate the first document after generating the second document. </p>
 <p> In this case, the purpose of first generating a document is to create its <i>package-list</i> (or you can create it by hand it if you&#8217;re certain of the package names). Then generate the second document with its external links. The Javadoc tool prints a warning if a needed external <i>package-list</i> file does not exist.</p>
-<dt>-linkoffline&nbsp;<wbr> extdocURL&nbsp;<wbr> packagelistLoc</dt>
+<dt>-linkoffline&nbsp; extdocURL&nbsp; packagelistLoc</dt>
 <dd> This option is a variation of <i>-link</i>; they both create links to javadoc-generated documentation for external referenced classes. Use the <i>-linkoffline</i> option when linking to a document on the web when the Javadoc tool itself is &quot;offline&quot; &#8212; that is, it cannot access the document through a web connection. </dd>
 <p> More specifically, use <i>-linkoffline</i> if the external document&#8217;s <i>package-list</i> file is not accessible or does not exist at the <i>extdocURL</i> location but does exist at a different location, which can be specified by <i>packageListLoc</i> (typically local). Thus, if <i>extdocURL</i> is accessible only on the World Wide Web, <i>-linkoffline</i> removes the constraint that the Javadoc tool have a web connection when generating the documentation. </p>
 <p> Another use is as a &quot;hack&quot; to update docs: After you have run javadoc on a full set of packages, then you can run javadoc again on onlya smaller set of changed packages, so that the updated files can be inserted back into the original set. Examples are given below. </p>
@@ -1299,15 +1297,15 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 <p> <code>Manually Creating a </code><tt>package-list</tt><code> File</code> &#8211; If a <i>package-list</i> file does not yet exist, but you know what package names your document will link to, you can create your own copy of this file by hand and specify its path with <i>packagelistLoc</i>. An example would be the previous case where the package list for <i>com.spipackage</i> did not exist when <i>com.apipackage</i> was first generated. This technique is useful when you need to generate documentation that links to new external documentation whose package names you know, but which is not yet published. This is also a way of creating <i>package-list</i> files for packages generated with Javadoc 1.0 or 1.1, where <i>package-list</i> files were not generated. Likewise, two companies can share their unpublished <i>package-list</i> files, enabling them to release their cross-linked documentation simultaneously. </p>
 <p> <code>Linking to Multiple Documents</code> &#8211; You can include <i>-linkoffline</i> once for each generated document you want to refer to (each option is shown on a separate line for clarity): </p>
 <p> <i>% </i><tt>javadoc -linkoffline</tt> <i>extdocURL1</i> <i>packagelistLoc1</i> <i>\</i><br/>
- <i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></i><tt>-linkoffline</tt> <i>extdocURL2</i> <i>packagelistLoc2</i> <i>\</i><br/>
- <i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8230;</i> </p>
+ <i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</i><tt>-linkoffline</tt> <i>extdocURL2</i> <i>packagelistLoc2</i> <i>\</i><br/>
+ <i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8230;</i> </p>
 <p> <code>Updating docs</code> &#8211; Another use for <i>-linkoffline</i> option is useful if your project has dozens or hundreds of packages, if you have already run javadoc on the entire tree, and now, in a separate run, you want to quickly make some small changes and re-run javadoc on just a small portion of the source tree. This is somewhat of a hack in that it works properly only if your changes are only to doc comments and not to declarations. If you were to add, remove or change any declarations from the source code, then broken links could show up in the index, package tree, inherited member lists, use page, and other places. </p>
 <p> First, you create a new destination directory (call it <i>update</i>) for this new small run. Let us say the original destination directory was named <i>html</i>. In the simplest example, cd to the parent of <i>html</i>. Set the first argument of <i>-linkoffline</i> to the current directory &quot;.&quot; and set the second argument to the relative path to <i>html</i>, where it can find <i>package-list</i>, and pass in only the package names of the packages you want to update: </p>
 <pre>
 <code>  % </code><code>javadoc -d update -linkoffline . html com.mypackage</code>
 </pre>
 <p> When the Javadoc tool is done, copy these generated class pages in <i>update/com/package</i> (not the overview or index), over the original files in <i>html/com/package</i>.</p>
-<dt>-linksource&nbsp;<wbr></dt>
+<dt>-linksource&nbsp;</dt>
 <dd> Creates an HTML version of each source file (with line numbers) and adds links to them from the standard HTML documentation. Links are created for classes, interfaces, constructors, methods and fields whose declarations are in a source file. Otherwise, links are not created, such as for default constructors and generated classes. </dd>
 <p> <code>This option exposes </code><tt>all</tt><code> private implementation details in the included source files, including private classes, private fields, and the bodies of private methods, </code><tt>regardless of the </tt><tt>-public</tt><code>, </code><tt>-package</tt><code>, </code><tt>-protected</tt><code> and </code><tt>-private</tt><code> options.</code> Unless you also use the <i>-private</i> option, not all private classes or interfaces will necessarily be accessible via links. </p>
 <p> Each link appears on the name of the identifier in its declaration. For example, the link to the source code of the <i>Button</i> class would be on the word &quot;Button&quot;: </p>
@@ -1320,7 +1318,7 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 <pre>
 <code>    public String getLabel()</code>
 </pre>
-<dt>-group&nbsp;<wbr> groupheading&nbsp;<wbr> packagepattern:packagepattern:&#8230;</dt>
+<dt>-group&nbsp; groupheading&nbsp; packagepattern:packagepattern:&#8230;</dt>
 <dd> Separates packages on the overview page into whatever groups you specify, one group per table. You specify each group with a different <i>-group</i> option. The groups appear on the page in the order specified on the command line; packages are alphabetized within a group. For a given <i>-group</i> option, the packages matching the list of <i>packagepattern</i> expressions appear in a table with the heading <i>groupheading</i>.</dd>
 <dl>
 <dl>
@@ -1361,19 +1359,19 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 <dd> Omits the HELP link in the navigation bars at the top and bottom of each page of output.</dd>
 <dt>-nonavbar</dt>
 <dd> Prevents the generation of the navigation bar, header and footer, otherwise found at the top and bottom of the generated pages. Has no affect on the &quot;bottom&quot; option. The <i>-nonavbar</i> option is useful when you are interested only in the content and have no need for navigation, such as converting the files to PostScript or PDF for print only.</dd>
-<dt>-helpfile&nbsp;<wbr> path/filename</dt>
+<dt>-helpfile&nbsp; path/filename</dt>
 <dd> Specifies the path of an alternate help file <i>path/filename</i> that the HELP link in the top and bottom navigation bars link to. Without this option, the Javadoc tool automatically creates a help file <i>help-doc.html</i> that is hard-coded in the Javadoc tool. This option enables you to override this default. The <i>filename</i> can be any name and is not restricted to <i>help-doc.html</i> &#8212; the Javadoc tool will adjust the links in the navigation bar accordingly. For example: </dd>
 <pre>
 <code>  % </code><code>javadoc -helpfile /home/user/myhelp.html java.awt</code>
 </pre>
-<dt>-stylesheetfile&nbsp;<wbr> path/filename</dt>
+<dt>-stylesheetfile&nbsp; path/filename</dt>
 <dd> Specifies the path of an alternate HTML stylesheet file. Without this option, the Javadoc tool automatically creates a stylesheet file <i>stylesheet.css</i> that is hard-coded in the Javadoc tool. This option enables you to override this default. The <i>filename</i> can be any name and is not restricted to <i>stylesheet.css</i>. For example: </dd>
 <pre>
 <code>  % </code><code>javadoc -stylesheetfile /home/user/mystylesheet.css com.mypackage</code>
 </pre>
 <dt>-serialwarn</dt>
 <dd> Generates compile-time warnings for missing @serial tags. By default, Javadoc 1.2.2 (and later versions) generates no serial warnings. (This is a reversal from earlier versions.) Use this option to display the serial warnings, which helps to properly document default serializable fields and <i>writeExternal</i> methods.</dd>
-<dt>-charset&nbsp;<wbr> name</dt>
+<dt>-charset&nbsp; name</dt>
 <dd> Specifies the HTML character set for this document. The name should be a preferred MIME name as given in the <i>IANA Registry</i> @ <a rel="nofollow" href="http://www.iana.org/assignments/character-sets.">http://www.iana.org/assignments/character-sets.</a> For example: </dd>
 <pre>
 <code>  % </code><code>javadoc -charset &quot;iso-8859-1&quot; mypackage</code>
@@ -1384,7 +1382,7 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 </pre>
 <p> This META tag is described in the <i>HTML standard</i> @ <a rel="nofollow" href="http://www.w3.org/TR/REC-html40/charset.html#h-5.2.2.">http://www.w3.org/TR/REC-html40/charset.html#h-5.2.2.</a> (4197265 and 4137321) </p>
 <p> Also see -encoding and -docencoding.</p>
-<dt>-docencoding&nbsp;<wbr> name</dt>
+<dt>-docencoding&nbsp; name</dt>
 <dd> Specifies the encoding of the generated HTML files. The name should be a preferred MIME name as given in the <i>IANA Registry</i> @ <a rel="nofollow" href="http://www.iana.org/assignments/character-sets.">http://www.iana.org/assignments/character-sets.</a> If you omit this option but use -encoding, then the encoding of the generated HTML files is determined by -encoding. Example: </dd>
 <pre>
 <code>  % </code><code>javadoc -docencoding &quot;ISO-8859-1&quot; mypackage</code>
@@ -1399,7 +1397,7 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
      &lt;META NAME=&quot;keywords&quot; CONTENT=&quot;length()&quot;&gt;
      &lt;META NAME=&quot;keywords&quot; CONTENT=&quot;charAt()&quot;&gt;</code>
 </pre>
-<dt>-tag&nbsp;<wbr>&nbsp;<wbr>tagname:Xaoptcmf:&quot;taghead&quot;</dt>
+<dt>-tag&nbsp;&nbsp;tagname:Xaoptcmf:&quot;taghead&quot;</dt>
 <dd> Enables the Javadoc tool to interpret a simple, one-argument custom block tag <i>@</i><i>tagname</i> in doc comments. So the Javadoc tool can &quot;spell-check&quot; tag names, it is important to include a <i>-tag</i> option for every custom tag that is present in the source code, disabling (with <i>X</i>) those that are not being output in the current run. </dd>
 <p> The colon (<tt>:</tt>) is always the separator. To use a colon in <i>tagname</i>, see Use of Colon in Tag Name. </p>
 <p> The <i>-tag</i> option outputs the tag&#8217;s heading <i>taghead</i> in bold, followed on the next line by the text from its single argument, as shown in the example below. Like any block tag, this argument&#8217;s text can contain inline tags, which are also interpreted. The output is similar to standard one-argument tags, such as <i>@return</i> and <i>@author</i>. Omitting <i>taghead</i> causes <i>tagname</i> to appear as the heading. </p>
@@ -1460,7 +1458,7 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 <p> <code>Avoiding Conflicts</code> &#8211; If you want to slice out your own namespace, you can use a dot-separated naming convention similar to that used for packages: <i>com.mycompany.todo</i>. Oracle will continue to create standard tags whose names do not contain dots. Any tag you create will override the behavior of a tag by the same name defined by Oracle. In other words, if you create a tag or taglet <i>@todo</i>, it will always have the same behavior you define, even if Oracle later creates a standard tag of the same name. </p>
 <p> <code>Annotations vs. Javadoc Tags</code> &#8211; In general, if the markup you want to add is intended to affect or produce documentation, it should probably be a javadoc tag; otherwise, it should be an annotation. See <i>Comparing Annotations and Javadoc Tags</i> @ <a rel="nofollow" href="http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#annotations">http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#annotations</a>&lt; </p>
 <p> You can also create more complex block tags, or custom inline tags with the -taglet option.</p>
-<dt>-taglet&nbsp;<wbr>&nbsp;<wbr>class</dt>
+<dt>-taglet&nbsp;&nbsp;class</dt>
 <dd> Specifies the class file that starts the taglet used in generating the documentation for that tag. Use the fully-qualified name for <i>class</i>. This taglet also defines the number of text arguments that the custom tag has. The taglet accepts those arguments, processes them, and generates the output. For extensive documentation with example taglets, see:</dd>
 <dl>
 <dl>
@@ -1480,13 +1478,13 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
     -tag see</code>
 </pre>
 <p> Alternatively, you can use the <i>-taglet</i> option in place of its <i>-tag</i> option, but that may be harder to read.</p>
-<dt>-tagletpath&nbsp;<wbr>&nbsp;<wbr>tagletpathlist</dt>
+<dt>-tagletpath&nbsp;&nbsp;tagletpathlist</dt>
 <dd> Specifies the search paths for finding taglet class files (.class). The <i>tagletpathlist</i> can contain multiple paths by separating them with a colon (<i>:</i>). The Javadoc tool will search in all subdirectories of the specified paths.</dd>
-<dt>-docfilessubdirs&nbsp;<wbr></dt>
+<dt>-docfilessubdirs&nbsp;</dt>
 <dd> Enables deep copying of &quot;<i>doc-files</i>&quot; directories. In other words, subdirectories and all contents are recursively copied to the destination. For example, the directory <i>doc-files/example/images</i> and all its contents would now be copied. There is also an option to exclude subdirectories.</dd>
-<dt>-excludedocfilessubdir&nbsp;<wbr>&nbsp;<wbr>name1:name2&#8230;</dt>
+<dt>-excludedocfilessubdir&nbsp;&nbsp;name1:name2&#8230;</dt>
 <dd> Excludes any &quot;<i>doc-files</i>&quot; subdirectories with the given names. This prevents the copying of SCCS and other source-code-control subdirectories.</dd>
-<dt>-noqualifier&nbsp;<wbr>&nbsp;<wbr>all&nbsp;<wbr> | &nbsp;<wbr>packagename1:packagename2:&#8230;</dt>
+<dt>-noqualifier&nbsp;&nbsp;all&nbsp; | &nbsp;packagename1:packagename2:&#8230;</dt>
 <dd> Omits qualifying package name from ahead of class names in output. The argument to <i>-noqualifier</i> is either &quot;<i>all</i>&quot; (all package qualifiers are omitted) or a colon-separate list of packages, with wildcards, to be removed as qualifiers. The package name is removed from places where class or interface names appear. </dd>
 <p> The following example omits all package qualifiers: </p>
 <pre>
@@ -1501,12 +1499,12 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 <code>    -noqualifier java.*:com.sun.*</code>
 </pre>
 <p> Where a package qualifier would appear due to the above behavior, the name can be suitably shortened &#8212; see How a name is displayed. This rule is in effect whether or not <i>-noqualifier</i> is used.</p>
-<dt>-notimestamp&nbsp;<wbr></dt>
+<dt>-notimestamp&nbsp;</dt>
 <dd> Suppresses the timestamp, which is hidden in an HTML comment in the generated HTML near the top of each page. Useful when you want to run javadoc on two source bases and diff them, as it prevents timestamps from causing a diff (which would otherwise be a diff on every page). The timestamp includes the javadoc version number, and currently looks like this: </dd>
 <pre>
 <code>     &lt;!-- Generated by javadoc (build 1.5.0_01) on Thu Apr 02 14:04:52 IST 2009 --&gt;</code>
 </pre>
-<dt>-nocomment&nbsp;<wbr></dt>
+<dt>-nocomment&nbsp;</dt>
 <dd> Suppress the entire comment body, including the main description and all tags, generating only declarations. This option enables re-using source files originally intended for a different purpose, to produce skeleton HTML documentation at the early stages of a new project.</dd>
 <dt>-sourcetab tabLength</dt>
 <dd> Specify the number of spaces each tab takes up in the source.</dd></dl>
@@ -1583,7 +1581,7 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 <dl>
 <dl>
 <dt>o</dt>
-<dd> <code>Case 1 &#8211; Run recursively starting from one or more packages</code> &#8211; This example uses -sourcepath so javadoc can be run from any directory and -subpackages (a new 1.4 option) for recursion. It traverses the subpackages of the <i>java</i> directory excluding packages rooted at <i>java.net</i> and <i>java.lang</i>. Notice this excludes <i>java.lang.ref</i>, a subpackage of <i>java.lang</i>). </dd>
+<dd> <code>Case 1 -- Run recursively starting from one or more packages</code> &#8211; This example uses -sourcepath so javadoc can be run from any directory and -subpackages (a new 1.4 option) for recursion. It traverses the subpackages of the <i>java</i> directory excluding packages rooted at <i>java.net</i> and <i>java.lang</i>. Notice this excludes <i>java.lang.ref</i>, a subpackage of <i>java.lang</i>). </dd>
 <pre>
 <code>  % </code><code>javadoc </code><code>-d</code><code> /home/html </code><code>-sourcepath</code><code> /home/src </code><code>-subpackages</code><code> java </code><code>-exclude</code><code> java.net:java.lang</code>
 </pre>
@@ -1591,18 +1589,18 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 <p> To also traverse down other package trees, append their names to the <i>-subpackages</i> argument, such as <i>java:javax:org.xml.sax</i>.</p>
 <dl>
 <dt>o</dt>
-<dd> <code>Case 2 &#8211; Run on explicit packages after changing to the &quot;root&quot; source directory</code> &#8211; Change to the parent directory of the fully-qualified package. Then run javadoc, supplying names of one or more packages you want to document: </dd>
+<dd> <code>Case 2 -- Run on explicit packages after changing to the &quot;root&quot; source directory</code> &#8211; Change to the parent directory of the fully-qualified package. Then run javadoc, supplying names of one or more packages you want to document: </dd>
 <pre>
 <code>  % </code><code>cd /home/src/</code>
   % <code>javadoc -d /home/html java.awt java.awt.event</code>
 </pre>
 <dt>o</dt>
-<dd> <code>Case 3 &#8211; Run from any directory on explicit packages in a single directory tree</code> &#8211; In this case, it doesn&#8217;t matter what the current directory is. Run javadoc supplying <i>-sourcepath</i> with the parent directory of the top-level package, and supplying names of one or more packages you want to document: </dd>
+<dd> <code>Case 3 -- Run from any directory on explicit packages in a single directory tree</code> &#8211; In this case, it doesn&#8217;t matter what the current directory is. Run javadoc supplying <i>-sourcepath</i> with the parent directory of the top-level package, and supplying names of one or more packages you want to document: </dd>
 <pre>
 <code>  % </code><code>javadoc -d /home/html -sourcepath /home/src java.awt java.awt.event</code>
 </pre>
 <dt>o</dt>
-<dd> <code>Case 4 &#8211; Run from any directory on explicit packages in multiple directory trees</code> &#8211; This is the same as case 3, but for packages in separate directory trees. Run javadoc supplying <i>-sourcepath</i> with the path to each tree&#8217;s root (colon-separated) and supply names of one or more packages you want to document. All source files for a given package do not need to be located under a single root directory &#8212; they just need to be found somewhere along the sourcepath. </dd>
+<dd> <code>Case 4 -- Run from any directory on explicit packages in multiple directory trees</code> &#8211; This is the same as case 3, but for packages in separate directory trees. Run javadoc supplying <i>-sourcepath</i> with the path to each tree&#8217;s root (colon-separated) and supply names of one or more packages you want to document. All source files for a given package do not need to be located under a single root directory &#8212; they just need to be found somewhere along the sourcepath. </dd>
 <pre>
 <code>  % </code><code>javadoc -d /home/html -sourcepath /home/src1:/home/src2 java.awt java.awt.event</code>
 </pre>
@@ -1614,21 +1612,21 @@ Options shown in <i>italic</i> are the Javadoc core options, which are provided 
 <dl>
 <dl>
 <dt>o</dt>
-<dd> <code>Case 1 &#8211; Changing to the source directory</code> &#8211; Change to the directory holding the <i>.java</i> files. Then run javadoc, supplying names of one or more source files you want to document. </dd>
+<dd> <code>Case 1 -- Changing to the source directory</code> &#8211; Change to the directory holding the <i>.java</i> files. Then run javadoc, supplying names of one or more source files you want to document. </dd>
 <pre>
 <code>  % </code><code>cd /home/src/java/awt</code>
   % <code>javadoc -d /home/html Button.java Canvas.java Graphics*.java</code>
 </pre>
 <p> This example generates HTML-formatted documentation for the classes <i>Button</i>, <i>Canvas</i> and classes beginning with <i>Graphics</i>. Because source files rather than package names were passed in as arguments to javadoc, the document has two frames &#8212; for the list of classes and the main page.</p>
 <dt>o</dt>
-<dd> <code>Case 2 &#8211; Changing to the package root directory</code> &#8211; This is useful for documenting individual source files from different subpackages off the same root. Change to the package root directory, and supply the source files with paths from the root. </dd>
+<dd> <code>Case 2 -- Changing to the package root directory</code> &#8211; This is useful for documenting individual source files from different subpackages off the same root. Change to the package root directory, and supply the source files with paths from the root. </dd>
 <pre>
 <code>  % </code><code>cd /home/src/</code>
   % <code>javadoc -d /home/html java/awt/Button.java java/applet/Applet.java</code>
 </pre>
 <p> This example generates HTML-formatted documentation for the classes <i>Button</i> and <i>Applet</i>.</p>
 <dt>o</dt>
-<dd> <code>Case 3 &#8211; From any directory</code> &#8211; In this case, it doesn&#8217;t matter what the current directory is. Run javadoc supplying the absolute path (or path relative to the current directory) to the <i>.java</i> files you want to document. </dd>
+<dd> <code>Case 3 -- From any directory</code> &#8211; In this case, it doesn&#8217;t matter what the current directory is. Run javadoc supplying the absolute path (or path relative to the current directory) to the <i>.java</i> files you want to document. </dd>
 <pre>
 <code>  % </code><code>javadoc -d /home/html /home/src/java/awt/Button.java /home/src/java/awt/Graphics*.java</code>
 </pre>
@@ -1754,4 +1752,4 @@ SRCDIR = '/java/jdk/1.7.0/src/share/classes'</code>
 <dt>o</dt>
 <dd> <i>How Javac and Javadoc Find Classes</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/tools/findingclasses.html#srcfiles">http://docs.oracle.com/javase/7/docs/technotes/tools/findingclasses.html#srcfiles</a> (tools.jar)</dd></dl>
 </dl>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

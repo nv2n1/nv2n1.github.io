@@ -60,8 +60,7 @@ description: "udp-receiver – receive files broadcast by udp-sender"
 <dd> The final output is seekable (file or device)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> With the <tt>&quot;--print-uncompressed-position&quot;</tt>, options, you can change this behavior:</p>
 </dd><dl>
 <dt>&bull;</dt>

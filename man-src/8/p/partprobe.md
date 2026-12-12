@@ -16,13 +16,13 @@ description: "partprobe – inform the OS of partition table changes"
 <h2>Options</h2>
 <p>This program uses short UNIX style options.</p>
 <dl>
-<dt><code>-d, &#8211;dry-run</code></dt>
+<dt><code>-d, --dry-run</code></dt>
 <dd>Don&#8217;t update the kernel.</dd>
-<dt><code>-s, &#8211;summary</code></dt>
+<dt><code>-s, --summary</code></dt>
 <dd>Show a summary of devices and their partitions.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show summary of options.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd>Show version of program.</dd></dl>
 <h2>Reporting Bugs</h2>
 <p>Report bugs to &lt;bug-parted [at] gnu.org&gt;</p>

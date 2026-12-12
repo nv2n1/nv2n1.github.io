@@ -4,6 +4,7 @@ name: "withstepsperyear"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-withstepsperyear/"
+description: "QuantLib::MakeMCVarianceSwapEngine - Monte Carlo variance-swap engine factory."
 ---
 
 QuantLib::MakeMCVarianceSwapEngine - Monte Carlo variance-swap engine factory. 

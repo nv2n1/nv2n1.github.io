@@ -597,8 +597,7 @@ description: "XmComboBox — The ComboBox widget class"
 <dt><code>XmNcomboBoxType</code></dt>
 <dd>Specifies the type of ComboBox to be created. This can be one of the following:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCOMBO_BOX</code></dt>
 <dd>Generates a ComboBox where the list is always displayed, and the text entry field is editable.</dd>
 <dt><code>XmDROP_DOWN_COMBO_BOX</code></dt>
@@ -623,8 +622,7 @@ description: "XmComboBox — The ComboBox widget class"
 <dt><code>XmNmatchBehavior</code></dt>
 <dd>Defines the matching algorithm applied to match the text typed by the user in the TextField field with items in the list. The current values are <code>XmNONE</code> and <code>XmQUICK_NAVIGATE</code>, as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmNONE</code></dt>
 <dd>Indicates that there is no assigned matching algorithm.</dd>
 <dt><code>XmQUICK_NAVIGATE</code></dt>
@@ -633,8 +631,7 @@ description: "XmComboBox — The ComboBox widget class"
 <dt><code>XmNpositionMode</code></dt>
 <dd>Specifies how the value of the <code>XmNselectedPosition</code> resource and the <code>item_position</code> field of the callback structure are to be interpreted. Note that the convenience functions <code>XmComboBoxDeletePos</code> and <code>XmComboBoxAddItem</code> are not affected by this resource, and (like <code>XmList</code>) always use 1-based positions. Valid values for this resource are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmZERO_BASED</code></dt>
 <dd>(DtComboBox compatibility mode: default) <code>XmNselectedPosition</code> is in <code>[0,itemcount-1]</code>. The <code>item_position</code> in the <code>XmComboBoxCallbackStruct</code> is 0 if the first element in the list was selected. Note that 0 is also returned if no element in the list was selected (that is, a new item was entered in the text field).</dd>
 <dt><code>XmONE_BASED</code></dt>

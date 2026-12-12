@@ -4,6 +4,7 @@ name: "struct_snd_enc_vorbis"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_snd_enc_vorbis/"
+description: "struct_snd_enc_vorbis -"
 ---
 
 struct_snd_enc_vorbis -

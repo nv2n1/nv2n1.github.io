@@ -5,6 +5,7 @@ name: "tidy_changelog"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tidy_changelog/"
+description: "tidy_changelog - command-line tool for CPAN::Changes"
 ---
 
 tidy_changelog - command-line tool for CPAN::Changes 

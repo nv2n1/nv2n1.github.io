@@ -28,17 +28,14 @@ description: "tcexport – Simple frontend to transcode's encoding subsystem"
 <dt><code>-c </code><i>f1</i>&#8211;<i>f2</i>[,<i>f3</i>&#8211;<i>f4</i>[, &#8230; ] ]</dt>
 <dd> encode only frames <i>f1-f2</i> [and <i>f3-f4</i> and so on]. Default is to encode all available frames. Use this and you will get statistics about remaining encoding time. The <i>f[N]</i> parameters may also be timecodes in the HH:MM:SS.FRAME format. Example:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 -c 500-0:5:01,:10:20-1:18:02.1
 </pre>
 </dd><dl>
-<dt>
-</dt><dd> Will encode only from frame 500 to 5 minutes and 1 second and from 10 min, 20 sec to 1 hour, 18 min, 2 sec and one frame.</dd></dl>
+<dd> Will encode only from frame 500 to 5 minutes and 1 second and from 10 min, 20 sec to 1 hour, 18 min, 2 sec and one frame.</dd></dl>
 </dl>
-<dt>
-</dt><dd> Note that tcexport, ad well as transcode, starts counting frames at <i>0</i> and excludes the last frame specified. That means that &quot;-c 0-100&quot; will encoded 100 frames starting at frame <i>0</i> up to frame <i>99</i></dd>
+<dd> Note that tcexport, ad well as transcode, starts counting frames at <i>0</i> and excludes the last frame specified. That means that &quot;-c 0-100&quot; will encoded 100 frames starting at frame <i>0</i> up to frame <i>99</i></dd>
 <dt><code>-N</code> <i>video_format,audio_format</i></dt>
 <dd> Setup the desired <i>encoded</i> video and audio format respectively. You <i>must</i> always use this option since there is some encoder modules (notably encode_ffmpeg) that support a lot of codecs, and tcexport nor modules can automatically choose a sane one not have defaults (yet).</dd>
 <dt><code>-R </code><i>n</i>[<i>,video_log</i>[<i>,audio_log</i>]]</dt>
@@ -49,8 +46,7 @@ description: "tcexport – Simple frontend to transcode's encoding subsystem"
 <dd> The codec tries to achieve constant bitrate output. This means, each encoded frame is mostly the same size. This type of encoding can help in maintaining constant filling of hardware buffer on set top players or smooth streaming over networks. By the way, Constant bitrate is often obtained sacrifying quality during high motion scenes.</dd>
 <dt><i>1</i> Variable bitrate encoding: First pass.</dt>
 <dd> In this mode, the codec analyses the complete sequence in order to collect data that can improve the distribution of bits in a second VBR pass. The collected data is written to second sub argument (default: divx4.log). This data is codec dependant and cannot be used across codecs. It is strongly advised to use the same codec settings for the VBR analysis pass and the VBR encoding pass if you want predictable results.</dd>
-<dt>
-</dt><dd> The video output of the first pass is not of much use and can grow very large. It&#8217;s a good idea to not save the video output to a file but directly to /dev/null. Usually the bitrate is ignored during first pass. Disabling audio export makes sense too, so use -y.</dd>
+<dd> The video output of the first pass is not of much use and can grow very large. It&#8217;s a good idea to not save the video output to a file but directly to /dev/null. Usually the bitrate is ignored during first pass. Disabling audio export makes sense too, so use -y.</dd>
 <dt><i>2</i> Variable bitrate encoding: Second pass.</dt>
 <dd> The first pass allowed the codec collecting data about the complete sequence. During the second pass, the codec will use that data in order to find an efficient bit distribution that respects both the desired bitrate and the natural bitrate curve shape. This ensures a good compromise between quality and desired bitrate.</dd>
 <dt><i>3</i> Constant quantizer encoding.</dt>
@@ -75,12 +71,12 @@ description: "tcexport – Simple frontend to transcode's encoding subsystem"
 </dl>
 <h2>RETURN VALUES</h2>
 <p> <code>tcexport</code> uses following return values: </p>
-<p>&nbsp;<wbr>0&nbsp;<wbr>&nbsp;<wbr>successfull </p>
-<p>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>bad parameter or command line option </p>
-<p>&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>error while reading/writing from/to a file </p>
-<p>&nbsp;<wbr>3&nbsp;<wbr>&nbsp;<wbr>requested an inexistent&nbsp;<wbr>(or unreadable)&nbsp;<wbr>module </p>
-<p>&nbsp;<wbr>4&nbsp;<wbr>&nbsp;<wbr>a module raised an internal error </p>
-<p>&nbsp;<wbr>5&nbsp;<wbr>&nbsp;<wbr>error while probing input file(s). Make sure they are of right format.<br/>
+<p>&nbsp;0&nbsp;&nbsp;successfull </p>
+<p>&nbsp;1&nbsp;&nbsp;bad parameter or command line option </p>
+<p>&nbsp;2&nbsp;&nbsp;error while reading/writing from/to a file </p>
+<p>&nbsp;3&nbsp;&nbsp;requested an inexistent&nbsp;(or unreadable)&nbsp;module </p>
+<p>&nbsp;4&nbsp;&nbsp;a module raised an internal error </p>
+<p>&nbsp;5&nbsp;&nbsp;error while probing input file(s). Make sure they are of right format.<br/>
  64 internal error. Please provide a report of what&#8217;s happened on transcode-devel mailing list </p>
 <h2>AUTHORS</h2>
 <p> <code>tcexport</code> was written by Francesco Romani<br/>

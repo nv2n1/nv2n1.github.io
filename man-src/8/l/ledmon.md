@@ -19,17 +19,17 @@ description: "ledmon – Intel(R) LED monitor service for storage enclosures."
 <p> The ledmon application is part of Intel(R) Enclosure LED Utilities. Only single instance of the application is allowed.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-c</code> or <code>&#8211;config</code>=<i>path</i></dt>
+<dt><code>-c</code> or <code>--config</code>=<i>path</i></dt>
 <dd>Sets a path to local configuration file. If this option is specified the global configuration file and user configuration file has no effect.</dd>
-<dt><code>-l</code> or <code>&#8211;log</code>=<i>path</i></dt>
+<dt><code>-l</code> or <code>--log</code>=<i>path</i></dt>
 <dd>Sets a path to local log file. If this option is specified the global log file <i>/var/log/ledmon.log</i> is not used.</dd>
-<dt><code>-t</code> or <code>&#8211;interval</code>=<i>seconds</i></dt>
+<dt><code>-t</code> or <code>--interval</code>=<i>seconds</i></dt>
 <dd>Sets time interval between scans of sysfs. The value is given in seconds. The minimum is 5 seconds the maximum is not specified.</dd>
-<dt><code>&#8211;quiet</code> or <code>&#8211;error</code> or <code>&#8211;warning</code> or <code>&#8211;info</code> or <code>&#8211;debug</code> or <code>&#8211;all</code></dt>
+<dt><code>--quiet</code> or <code>--error</code> or <code>--warning</code> or <code>--info</code> or <code>--debug</code> or <code>--all</code></dt>
 <dd>Verbose level &#8211; &#8216;quiet&#8217; means no logging at all and &#8216;all&#8217; means to log everything. The levels are given in order. If user specifies more then one verbose option the last option comes into effect.</dd>
-<dt><code>-h</code> or <code>&#8211;help</code></dt>
+<dt><code>-h</code> or <code>--help</code></dt>
 <dd>Prints this text out and exits.</dd>
-<dt><code>-v</code> or <code>&#8211;version</code></dt>
+<dt><code>-v</code> or <code>--version</code></dt>
 <dd>Displays version of ledmon and information about the license and exits.</dd></dl>
 <h2>Files</h2>
 <dl>

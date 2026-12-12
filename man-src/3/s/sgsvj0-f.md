@@ -22,7 +22,7 @@ description: "sgsvj0.f –"
  purpose. It applies Jacobi rotations in the same way as SGESVJ does, but
  it does not check convergence (stopping criterion). Few tuning
  parameters (marked by [TP]) are available for the implementer.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOBV</i> </dd>
@@ -113,7 +113,7 @@ description: "sgsvj0.f –"
 <pre> INFO is INTEGER
  = 0 : successful exit.
  &lt; 0 : if INFO = -i, then the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -59,14 +59,10 @@ description: "lp – print files"
 <dd>
  Sets the job name.</dd>
 <dt>-H hh:mm</dt>
-<dd>
-</dd><dt>-H hold</dt>
-<dd>
-</dd><dt>-H immediate</dt>
-<dd>
-</dd><dt>-H restart</dt>
-<dd>
-</dd><dt>-H resume</dt>
+<dt>-H hold</dt>
+<dt>-H immediate</dt>
+<dt>-H restart</dt>
+<dt>-H resume</dt>
 <dd>
  Specifies when the job should be printed. A value of <i>immediate</i> will print the file immediately, a value of <i>hold</i> will hold the job indefinitely, and a UTC time value (HH:MM) will hold the job until the specified UTC (not local) time. Use a value of <i>resume</i> with the <i>-i</i> option to resume a held job. Use a value of <i>restart</i> with the <i>-i</i> option to restart a completed job.</dd>
 <dt>-P page-list</dt>
@@ -79,29 +75,22 @@ description: "lp – print files"
 <dd>
  Sets the page size to <i>size</i>. Most printers support at least the size names &quot;a4&quot;, &quot;letter&quot;, and &quot;legal&quot;.</dd>
 <dt>-o landscape</dt>
-<dd>
-</dd><dt>-o orientation-requested=4</dt>
+<dt>-o orientation-requested=4</dt>
 <dd>
  Prints the job in landscape (rotated 90 degrees).</dd>
 <dt>-o sides=one-sided</dt>
-<dd>
-</dd><dt>-o sides=two-sided-long-edge</dt>
-<dd>
-</dd><dt>-o sides=two-sided-short-edge</dt>
+<dt>-o sides=two-sided-long-edge</dt>
+<dt>-o sides=two-sided-short-edge</dt>
 <dd>
  Prints on one or two sides of the paper. The value &quot;two-sided-long-edge&quot; is normally used when printing portrait (unrotated) pages, while &quot;two-sided-short-edge&quot; is used for landscape pages.</dd>
 <dt>-o fit-to-page</dt>
 <dd>
  Scales the print file to fit on the page.</dd>
 <dt>-o number-up=2</dt>
-<dd>
-</dd><dt>-o number-up=4</dt>
-<dd>
-</dd><dt>-o number-up=6</dt>
-<dd>
-</dd><dt>-o number-up=9</dt>
-<dd>
-</dd><dt>-o number-up=16</dt>
+<dt>-o number-up=4</dt>
+<dt>-o number-up=6</dt>
+<dt>-o number-up=9</dt>
+<dt>-o number-up=16</dt>
 <dd>
  Prints multiple document pages on each output page.</dd>
 <dt>-o cpi=N</dt>
@@ -111,12 +100,9 @@ description: "lp – print files"
 <dd>
  Sets the number of lines per inch to use when printing a text file. The default is 6.</dd>
 <dt>-o page-bottom=N</dt>
-<dd>
-</dd><dt>-o page-left=N</dt>
-<dd>
-</dd><dt>-o page-right=N</dt>
-<dd>
-</dd><dt>-o page-top=N</dt>
+<dt>-o page-left=N</dt>
+<dt>-o page-right=N</dt>
+<dt>-o page-top=N</dt>
 <dd>
  Sets the page margins when printing text files. The values are in points &#8211; there are 72 points to the inch.</dd></dl>
 <h2>EXAMPLES</h2>

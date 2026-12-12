@@ -11,49 +11,49 @@ description: "task – A command line todo manager."
 <p> task &#8211; A command line todo manager.</p>
 <h2>SYNOPSIS</h2>
 <p> <code>task &lt;filter&gt; &lt;command&gt; [ &lt;mods&gt; | &lt;args&gt; ]</code><br/>
- <code>task &#8211;version</code> </p>
+ <code>task --version</code> </p>
 <h2>DESCRIPTION</h2>
 <p> Taskwarrior is a command line todo list manager. It maintains a list of tasks that you want to do, allowing you to add/remove, and otherwise manipulate them. Taskwarrior has a rich set of subcommands that allow you to do various things with it. </p>
 <p> At the core, Taskwarrior is a list processing program. You add text and additional related parameters and redisplay the information in a nice way. It turns into a todo list program when you add due dates and recurrence. It turns into an organized todo list program when you add priorities, tags (one word descriptors), project groups, etc. </p>
 <h2>FILTER</h2>
 <p> The &lt;filter&gt; consists of zero or more search criteria that select tasks. For example, to list all pending tasks belonging to the &#8216;Home&#8217; project: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>task project:Home list </p>
+<p>&nbsp;&nbsp;task project:Home list </p>
 <p> You can specify multiple filter terms, each of which further restricts the result: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>task project:Home&nbsp;<wbr>+weekend garden list </p>
+<p>&nbsp;&nbsp;task project:Home&nbsp;+weekend garden list </p>
 <p> This example applies three filters: the &#8216;Home&#8217; project, the &#8216;weekend&#8217; tag, and the description or annotations must contain the character sequence &#8216;garden&#8217;. In this example, &#8216;garden&#8217; is translated internally to: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>description.contains:garden </p>
+<p>&nbsp;&nbsp;description.contains:garden </p>
 <p> as a convenient shortcut. The &#8216;contains&#8217; here is an attribute modifier, which is used to exert more control over the filter than simply absence or presence. See the section &#8216;ATTRIBUTE MODIFIERS&#8217; below for a complete list of modifiers. </p>
 <p> Note that a filter may have zero terms, which means that all tasks apply to the command. This can be dangerous, and this special case is confirmed, and cannot be overridden. For example, this command: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>task modify&nbsp;<wbr>+work<br/>
-&nbsp;<wbr>&nbsp;<wbr>This command has no filter, and will modify all tasks.&nbsp;<wbr>&nbsp;<wbr>Are you sure?&nbsp;<wbr>(yes/no) </p>
+<p>&nbsp;&nbsp;task modify&nbsp;+work<br/>
+&nbsp;&nbsp;This command has no filter, and will modify all tasks.&nbsp;&nbsp;Are you sure?&nbsp;(yes/no) </p>
 <p> will add the &#8216;work&#8217; tag to all tasks, but only after confirmation. </p>
 <p> More filter examples: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>task&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&lt;command&gt;&nbsp;<wbr>&lt;mods&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>task 28&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&lt;command&gt;&nbsp;<wbr>&lt;mods&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>task&nbsp;<wbr>+weekend&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&lt;command&gt;&nbsp;<wbr>&lt;mods&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>task project:Home due.before:today&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&lt;command&gt;&nbsp;<wbr>&lt;mods&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>task ebeeab00-ccf8-464b-8b58-f7f2d606edfb&nbsp;<wbr>&lt;command&gt;&nbsp;<wbr>&lt;mods&gt; </p>
+<p>&nbsp;&nbsp;task&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;command&gt;&nbsp;&lt;mods&gt;<br/>
+&nbsp;&nbsp;task 28&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;command&gt;&nbsp;&lt;mods&gt;<br/>
+&nbsp;&nbsp;task&nbsp;+weekend&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;command&gt;&nbsp;&lt;mods&gt;<br/>
+&nbsp;&nbsp;task project:Home due.before:today&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;command&gt;&nbsp;&lt;mods&gt;<br/>
+&nbsp;&nbsp;task ebeeab00-ccf8-464b-8b58-f7f2d606edfb&nbsp;&lt;command&gt;&nbsp;&lt;mods&gt; </p>
 <p> By default filter elements are combined with an implicit &#8216;and&#8217; operator, but &#8216;or&#8217; and &#8216;xor&#8217; may also be used, provided parentheses are included: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>task&nbsp;<wbr>&#8216;(&nbsp;<wbr>/[Cc]at|[Dd]og/&nbsp;<wbr>or&nbsp;<wbr>/[0-9]+/&nbsp;<wbr>)&#8217;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&lt;command&gt;&nbsp;<wbr>&lt;mods&gt; </p>
+<p>&nbsp;&nbsp;task&nbsp;&#8216;(&nbsp;/[Cc]at|[Dd]og/&nbsp;or&nbsp;/[0-9]+/&nbsp;)&#8217;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;command&gt;&nbsp;&lt;mods&gt; </p>
 <p> The parentheses isolate the logical term from any default command filter or implicit report filter which would be combined with an implicit &#8216;and&#8217;. </p>
 <p> A filter may target specific tasks using ID or UUID numbers. To specify multiple tasks use one of these forms (space-separated list of ID numbers, UUID numbers or ID ranges): </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>task 1 2 3&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>delete<br/>
-&nbsp;<wbr>&nbsp;<wbr>task 1-3&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>info<br/>
-&nbsp;<wbr>&nbsp;<wbr>task 1 2-5 19&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>modify pri:H<br/>
-&nbsp;<wbr>&nbsp;<wbr>task 4-7 ebeeab00-ccf8-464b-8b58-f7f2d606edfb info </p>
+<p>&nbsp;&nbsp;task 1 2 3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;delete<br/>
+&nbsp;&nbsp;task 1-3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info<br/>
+&nbsp;&nbsp;task 1 2-5 19&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;modify pri:H<br/>
+&nbsp;&nbsp;task 4-7 ebeeab00-ccf8-464b-8b58-f7f2d606edfb info </p>
 <h2>MODIFICATIONS</h2>
 <p> The &lt;mods&gt; consist of zero or more changes to apply to the selected tasks, such as: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>task&nbsp;<wbr>&lt;filter&gt;&nbsp;<wbr>&lt;command&gt;&nbsp;<wbr>project:Home<br/>
-&nbsp;<wbr>&nbsp;<wbr>task&nbsp;<wbr>&lt;filter&gt;&nbsp;<wbr>&lt;command&gt;&nbsp;<wbr>+weekend&nbsp;<wbr>+garden due:tomorrow<br/>
-&nbsp;<wbr>&nbsp;<wbr>task&nbsp;<wbr>&lt;filter&gt;&nbsp;<wbr>&lt;command&gt;&nbsp;<wbr>Description/annotation text<br/>
-&nbsp;<wbr>&nbsp;<wbr>task&nbsp;<wbr>&lt;filter&gt;&nbsp;<wbr>&lt;command&gt;&nbsp;<wbr>/from/to/&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&lt;- replace first match<br/>
-&nbsp;<wbr>&nbsp;<wbr>task&nbsp;<wbr>&lt;filter&gt;&nbsp;<wbr>&lt;command&gt;&nbsp;<wbr>/from/to/g&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&lt;- replace all matches </p>
+<p>&nbsp;&nbsp;task&nbsp;&lt;filter&gt;&nbsp;&lt;command&gt;&nbsp;project:Home<br/>
+&nbsp;&nbsp;task&nbsp;&lt;filter&gt;&nbsp;&lt;command&gt;&nbsp;+weekend&nbsp;+garden due:tomorrow<br/>
+&nbsp;&nbsp;task&nbsp;&lt;filter&gt;&nbsp;&lt;command&gt;&nbsp;Description/annotation text<br/>
+&nbsp;&nbsp;task&nbsp;&lt;filter&gt;&nbsp;&lt;command&gt;&nbsp;/from/to/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;- replace first match<br/>
+&nbsp;&nbsp;task&nbsp;&lt;filter&gt;&nbsp;&lt;command&gt;&nbsp;/from/to/g&nbsp;&nbsp;&nbsp;&nbsp;&lt;- replace all matches </p>
 <h2>SUBCOMMANDS</h2>
 <p> Taskwarrior supports different kinds of commands. There are read commands, write commands, miscellaneous commands and script helper commands. Read commands do not allow modification of tasks. Write commands can alter almost any aspect of a task. Script helper commands are provided to help you write add-on scripts, for example, shell completion (only minimal output is generated, as with verbose=nothing). </p>
 <h2>READ SUBCOMMANDS</h2>
 <p> Reports are read subcommands. There are several reports currently predefined in Taskwarrior. The output and sort behavior of these reports can be configured in the configuration file. See also the man page <a href="/docs/linux/man/5-taskrc/">taskrc</a>(5). There are also other read subcommands that are not reports. </p>
 <dl>
-<dt><code>task &#8211;version</code></dt>
+<dt><code>task --version</code></dt>
 <dd> This is the only conventional command line argument that Taskwarrior supports, and is intended for add-on scripts to verify the version number of an installed Taskwarrior without invoking the mechanisms that create default files. </dd>
 <dt><code>task &lt;filter&gt;</code></dt>
 <dd> With no command specified, the default command is run, and the filter applied. </dd>
@@ -85,16 +85,16 @@ description: "task – A command line todo manager."
 <dd> Displays only a count of tasks matching the filter. </dd>
 <dt><code>task &lt;filter&gt; export</code></dt>
 <dd> Exports all tasks in the JSON format. Redirect the output to a file, if you wish to save it, or pipe it to another command or script to convert it to another format. The standard task release comes with a few example scripts, such as: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>export-csv.pl<br/>
-&nbsp;<wbr>&nbsp;<wbr>export-sql.py<br/>
-&nbsp;<wbr>&nbsp;<wbr>export-xml.py<br/>
-&nbsp;<wbr>&nbsp;<wbr>export-yaml.pl<br/>
-&nbsp;<wbr>&nbsp;<wbr>export-html.pl<br/>
-&nbsp;<wbr>&nbsp;<wbr>export-tsv.pl<br/>
-&nbsp;<wbr>&nbsp;<wbr>export-xml.rb<br/>
-&nbsp;<wbr>&nbsp;<wbr>export-ical.pl<br/>
-&nbsp;<wbr>&nbsp;<wbr>export-xml.pl<br/>
-&nbsp;<wbr>&nbsp;<wbr>export-yad.pl </p>
+<p>&nbsp;&nbsp;export-csv.pl<br/>
+&nbsp;&nbsp;export-sql.py<br/>
+&nbsp;&nbsp;export-xml.py<br/>
+&nbsp;&nbsp;export-yaml.pl<br/>
+&nbsp;&nbsp;export-html.pl<br/>
+&nbsp;&nbsp;export-tsv.pl<br/>
+&nbsp;&nbsp;export-xml.rb<br/>
+&nbsp;&nbsp;export-ical.pl<br/>
+&nbsp;&nbsp;export-xml.pl<br/>
+&nbsp;&nbsp;export-yad.pl </p>
 <dt><code>task &lt;filter&gt; ghistory.annual</code></dt>
 <dd> Shows a graphical report of task status by year. </dd>
 <dt><code>task &lt;filter&gt; ghistory.monthly</code></dt>
@@ -107,13 +107,13 @@ description: "task – A command line todo manager."
 <dd> Shows a report of task history by month. Note that &#8216;history&#8217; is an alias to &#8216;history.monthly&#8217;. </dd>
 <dt><code>task &lt;filter&gt; ids</code></dt>
 <dd> Applies the filter then extracts only the task IDs and presents them as a space-separated list. This is useful as input to a task command, to achieve this: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>task&nbsp;<wbr>$(task project:Home ids)&nbsp;<wbr>modify priority:H </p>
+<p>&nbsp;&nbsp;task&nbsp;$(task project:Home ids)&nbsp;modify priority:H </p>
 <p> This example first gets the IDs for the project:Home filter, then sets the priority to H for each of those tasks. This can also be achieved directly: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>task project:Home modify priority:H </p>
+<p>&nbsp;&nbsp;task project:Home modify priority:H </p>
 <p> This command is mainly of use to external scripts. </p>
 <dt><code>task &lt;filter&gt; uuids</code></dt>
 <dd> Applies the filter on all tasks (even deleted and completed tasks) then extracts only the task UUIDs and presents them as a comma-separated list. This is useful as input to a task command, to achieve this: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>task&nbsp;<wbr>$(task project:Home status:completed uuids)&nbsp;<wbr>modify status:pending </p>
+<p>&nbsp;&nbsp;task&nbsp;$(task project:Home status:completed uuids)&nbsp;modify status:pending </p>
 <p> This example first gets the UUIDs for the project:Home and status:completed filters, then makes each of those tasks pending again. </p>
 <p> This command is mainly of use to external scripts. </p>
 <dt><code>task udas</code></dt>
@@ -170,8 +170,8 @@ description: "task – A command line todo manager."
 <p> If no file or &quot;-&quot; is specified, import tasks from STDIN. </p>
 <p> Setting rc.recurrence.confirmation to an appropriate level is recommended if import is to be used in automated workflows. See <a href="/docs/linux/man/5-taskrc/">taskrc</a>(5). </p>
 <p> For importing other file formats, the standard task release comes with a few example scripts, such as: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>import-todo.sh.pl<br/>
-&nbsp;<wbr>&nbsp;<wbr>import-yaml.pl </p>
+<p>&nbsp;&nbsp;import-todo.sh.pl<br/>
+&nbsp;&nbsp;import-yaml.pl </p>
 <dt><code>task log &lt;mods&gt;</code></dt>
 <dd> Adds a new task that is already completed, to the task list. </dd>
 <dt><code>task &lt;filter&gt; modify &lt;mods&gt;</code></dt>
@@ -189,33 +189,33 @@ description: "task – A command line todo manager."
 <dt><code>task calc &lt;expression&gt;</code></dt>
 <dd> Evaluates an algebraic expression. Can be used to test how Taskwarrior parses and evaluates the expression given on the command line. </dd>
 <p> Examples: </p>
-<p>&nbsp;<wbr>task calc 1&nbsp;<wbr>+&nbsp;<wbr>1<br/>
-&nbsp;<wbr>2 </p>
-<p>&nbsp;<wbr>task calc now&nbsp;<wbr>+&nbsp;<wbr>8d<br/>
-&nbsp;<wbr>2015-03-26T18:06:57 </p>
-<p>&nbsp;<wbr>task calc eom<br/>
-&nbsp;<wbr>2015-03-31T23:59:59 </p>
+<p>&nbsp;task calc 1&nbsp;+&nbsp;1<br/>
+&nbsp;2 </p>
+<p>&nbsp;task calc now&nbsp;+&nbsp;8d<br/>
+&nbsp;2015-03-26T18:06:57 </p>
+<p>&nbsp;task calc eom<br/>
+&nbsp;2015-03-31T23:59:59 </p>
 <dt><code>task config [name [value | &#8221;]]</code></dt>
 <dd> Add, modify and remove settings directly in the Taskwarrior configuration. This command either modifies the &#8216;name&#8217; setting with a new value of &#8216;value&#8217;, or adds a new entry that is equivalent to &#8216;name=value&#8217;: </dd>
-<p>&nbsp;<wbr>task config name value </p>
+<p>&nbsp;task config name value </p>
 <p> This command sets a blank value. This has the effect of suppressing any default value: </p>
-<p>&nbsp;<wbr>task config name&nbsp;<wbr>&#8221; </p>
+<p>&nbsp;task config name&nbsp;&#8221; </p>
 <p> Finally, this command removes any &#8216;name=&#8230;&#8217; entry from the .taskrc file: </p>
-<p>&nbsp;<wbr>task config name </p>
+<p>&nbsp;task config name </p>
 <dt><code>task context &lt;name&gt;</code></dt>
 <dd> Sets the currently active context. See the CONTEXT section. </dd>
 <p> Example: </p>
-<p>&nbsp;<wbr>task context work </p>
+<p>&nbsp;task context work </p>
 <dt><code>task context delete &lt;name&gt;</code></dt>
 <dd> Deletes the context with the name &lt;name&gt;. If the context being deleted is currently set as active, it will be unset. </dd>
 <p> Example: </p>
-<p>&nbsp;<wbr>task context delete work </p>
+<p>&nbsp;task context delete work </p>
 <dt><code>task context define &lt;name&gt; &lt;filter&gt;</code></dt>
 <dd> Defines a new context with name &lt;name&gt; and definition &lt;filter&gt;. This command does not affect the currently set context, just adds a new context definition. </dd>
 <p> Examples: </p>
-<p>&nbsp;<wbr>task context define work project:Work<br/>
-&nbsp;<wbr>task context define home project:Home or&nbsp;<wbr>+home<br/>
-&nbsp;<wbr>task context define superurgent due:today and&nbsp;<wbr>+urgent </p>
+<p>&nbsp;task context define work project:Work<br/>
+&nbsp;task context define home project:Home or&nbsp;+home<br/>
+&nbsp;task context define superurgent due:today and&nbsp;+urgent </p>
 <dt><code>task context list</code></dt>
 <dd> Outputs a list of available contexts along with their definitions. </dd>
 <dt><code>task context none</code></dt>
@@ -265,7 +265,7 @@ description: "task – A command line todo manager."
 <dd> Shows the combined defaults and overrides of the configuration settings, for use by third-party applications. </dd>
 <dt><code>task &lt;filter&gt; _unique &lt;attribute&gt;</code></dt>
 <dd> Reports a unique set of attribute values. For example, to see all the active projects: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>task&nbsp;<wbr>+PENDING&nbsp;<wbr>_unique projects </p>
+<p>&nbsp;&nbsp;task&nbsp;+PENDING&nbsp;_unique projects </p>
 <dt><code>task &lt;filter&gt; _uuids</code></dt>
 <dd> Shows only the UUIDs of matching tasks among all tasks (even deleted and completed tasks), in the form of a list. Deprecated in favor of _unique. </dd>
 <dt><code>task _udas</code></dt>
@@ -286,20 +286,20 @@ description: "task – A command line todo manager."
 <dd> Shows the UUIDs and descriptions of matching tasks. </dd>
 <dt><code>task _get &lt;DOM&gt; [&lt;DOM&gt; &#8230;]</code></dt>
 <dd> Accesses and displays the DOM reference(s). Used to extract individual values from tasks, or the system. Supported DOM references are: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>rc.&lt;name&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>context.program<br/>
-&nbsp;<wbr>&nbsp;<wbr>context.args<br/>
-&nbsp;<wbr>&nbsp;<wbr>context.width<br/>
-&nbsp;<wbr>&nbsp;<wbr>context.height<br/>
-&nbsp;<wbr>&nbsp;<wbr>system.version<br/>
-&nbsp;<wbr>&nbsp;<wbr>system.os<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;id&gt;.&lt;attribute&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;uuid&gt;.&lt;attribute&gt; </p>
+<p>&nbsp;&nbsp;rc.&lt;name&gt;<br/>
+&nbsp;&nbsp;context.program<br/>
+&nbsp;&nbsp;context.args<br/>
+&nbsp;&nbsp;context.width<br/>
+&nbsp;&nbsp;context.height<br/>
+&nbsp;&nbsp;system.version<br/>
+&nbsp;&nbsp;system.os<br/>
+&nbsp;&nbsp;&lt;id&gt;.&lt;attribute&gt;<br/>
+&nbsp;&nbsp;&lt;uuid&gt;.&lt;attribute&gt; </p>
 <p> Note that the &#8216;rc.&lt;name&gt;&#8217; reference may need to be escaped using &#8216;&#8211;&#8216; to prevent the reference from being interpreted as an override. </p>
 <p> Note that if the DOM reference is not valid, or the reference evaluates to a missing value, the command exits with 1. </p>
 <p> Additionally, some components of the attributes of particular types may be extracted by DOM references. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>$&nbsp;<wbr>task&nbsp;<wbr>_get 2.due.year<br/>
-&nbsp;<wbr>&nbsp;<wbr>2015 </p>
+<p>&nbsp;&nbsp;$&nbsp;task&nbsp;_get 2.due.year<br/>
+&nbsp;&nbsp;2015 </p>
 <p> For a full list of supported attribute-specific DOM references, consult the online documentation at: &lt;<a rel="nofollow" href="http://taskwarrior.org/docs/dom.html">http://taskwarrior.org/docs/dom.html</a>&gt; </p>
 </dl>
 <h2>ATTRIBUTES AND METADATA</h2>
@@ -310,40 +310,40 @@ description: "task – A command line todo manager."
 <dt><code>+tag|-tag</code></dt>
 <dd> Tags are arbitrary words associated with a task. Use + to add a tag and &#8211; to remove a tag from a task. A task can have any quantity of tags. </dd>
 <p> Certain tags (called &#8216;special tags&#8217;), can be used to affect the way tasks are treated. For example, if a task has the special tag &#8216;nocolor&#8217;, then it is exempt from all color rules. The supported special tags are: </p>
-<p>&nbsp;<wbr>+nocolor&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Disable color rules processing for this task<br/>
-&nbsp;<wbr>+nonag&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Completion of this task suppresses all nag messages<br/>
-&nbsp;<wbr>+nocal&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>This task will not appear on the calendar<br/>
-&nbsp;<wbr>+next&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Elevates task so it appears on&nbsp;<wbr>&#8216;next&#8217;&nbsp;<wbr>report </p>
+<p>&nbsp;+nocolor&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Disable color rules processing for this task<br/>
+&nbsp;+nonag&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Completion of this task suppresses all nag messages<br/>
+&nbsp;+nocal&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This task will not appear on the calendar<br/>
+&nbsp;+next&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Elevates task so it appears on&nbsp;&#8216;next&#8217;&nbsp;report </p>
 <p> There are also virtual tags, which represent task metadata in tag form. These tags do not exist, but can be used to filter tasks. The supported virtual tags are: </p>
-<p>&nbsp;<wbr>ACTIVE&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is started<br/>
-&nbsp;<wbr>ANNOTATED&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task has annotations<br/>
-&nbsp;<wbr>BLOCKED&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is blocked<br/>
-&nbsp;<wbr>BLOCKING&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is blocking<br/>
-&nbsp;<wbr>CHILD&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task has a parent<br/>
-&nbsp;<wbr>COMPLETED&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task has completed status<br/>
-&nbsp;<wbr>DELETED&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task has deleted status<br/>
-&nbsp;<wbr>DUE&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is due<br/>
-&nbsp;<wbr>DUETODAY&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is due today<br/>
-&nbsp;<wbr>LATEST&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is the newest added task<br/>
-&nbsp;<wbr>MONTH&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is due this month<br/>
-&nbsp;<wbr>ORPHAN&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task has any orphaned UDA values<br/>
-&nbsp;<wbr>OVERDUE&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is overdue<br/>
-&nbsp;<wbr>PARENT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is a parent<br/>
-&nbsp;<wbr>PENDING&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task has pending status<br/>
-&nbsp;<wbr>PRIORITY&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task has a priority<br/>
-&nbsp;<wbr>PROJECT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task has a project<br/>
-&nbsp;<wbr>READY&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is actionable<br/>
-&nbsp;<wbr>SCHEDULED&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is scheduled<br/>
-&nbsp;<wbr>TAGGED&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task has tags<br/>
-&nbsp;<wbr>TODAY&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is due today<br/>
-&nbsp;<wbr>TOMORROW&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is due sometime tomorrow<br/>
-&nbsp;<wbr>UDA&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task has any UDA values<br/>
-&nbsp;<wbr>UNBLOCKED&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is not blocked<br/>
-&nbsp;<wbr>UNTIL&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task expires<br/>
-&nbsp;<wbr>WAITING&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is waiting<br/>
-&nbsp;<wbr>WEEK&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is due this week<br/>
-&nbsp;<wbr>YEAR&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task is due this year<br/>
-&nbsp;<wbr>YESTERDAY&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches if the task was due sometime yesterday </p>
+<p>&nbsp;ACTIVE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is started<br/>
+&nbsp;ANNOTATED&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task has annotations<br/>
+&nbsp;BLOCKED&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is blocked<br/>
+&nbsp;BLOCKING&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is blocking<br/>
+&nbsp;CHILD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task has a parent<br/>
+&nbsp;COMPLETED&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task has completed status<br/>
+&nbsp;DELETED&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task has deleted status<br/>
+&nbsp;DUE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is due<br/>
+&nbsp;DUETODAY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is due today<br/>
+&nbsp;LATEST&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is the newest added task<br/>
+&nbsp;MONTH&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is due this month<br/>
+&nbsp;ORPHAN&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task has any orphaned UDA values<br/>
+&nbsp;OVERDUE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is overdue<br/>
+&nbsp;PARENT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is a parent<br/>
+&nbsp;PENDING&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task has pending status<br/>
+&nbsp;PRIORITY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task has a priority<br/>
+&nbsp;PROJECT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task has a project<br/>
+&nbsp;READY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is actionable<br/>
+&nbsp;SCHEDULED&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is scheduled<br/>
+&nbsp;TAGGED&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task has tags<br/>
+&nbsp;TODAY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is due today<br/>
+&nbsp;TOMORROW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is due sometime tomorrow<br/>
+&nbsp;UDA&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task has any UDA values<br/>
+&nbsp;UNBLOCKED&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is not blocked<br/>
+&nbsp;UNTIL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task expires<br/>
+&nbsp;WAITING&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is waiting<br/>
+&nbsp;WEEK&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is due this week<br/>
+&nbsp;YEAR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task is due this year<br/>
+&nbsp;YESTERDAY&nbsp;&nbsp;&nbsp;&nbsp;Matches if the task was due sometime yesterday </p>
 <p> You can use +BLOCKED to filter blocked tasks, or -BLOCKED for unblocked tasks. Similarly, -BLOCKED is equivalent to +UNBLOCKED. It is an error to attempt to add or remove a virtual tag. </p>
 <dt><code>project:&lt;project-name&gt;</code></dt>
 <dd> Specifies the project to which a task is related to. </dd>
@@ -369,8 +369,7 @@ description: "task – A command line todo manager."
 <h2>ATTRIBUTE MODIFIERS</h2>
 <p> Attribute modifiers improve filters. Supported modifiers are: </p>
 <dl>
-<dt>
-</dt><dd> <code>before (synonyms under, below)</code><br/>
+<dd> <code>before (synonyms under, below)</code><br/>
  <code>after (synonyms over, above)</code><br/>
  <code>none</code><br/>
  <code>any</code><br/>
@@ -384,64 +383,63 @@ description: "task – A command line todo manager."
  <code>noword</code></dd></dl>
 <p> For example: </p>
 <dl>
-<dt>
-</dt><dd> task due.before:eom priority.not:L list</dd></dl>
+<dd> task due.before:eom priority.not:L list</dd></dl>
 <p> The <i>before</i> modifier is used to compare values, preserving semantics, so project.before:B list all projects that begin with &#8216;A&#8217;. Priority &#8216;L&#8217; is before &#8216;M&#8217;, and due:2011-01-01 is before due:2011-01-02. The synonyms &#8216;under&#8217; and &#8216;below&#8217; are included to allow filters that read more naturally. </p>
 <p> The <i>after</i> modifier is the inverse of the <i>before</i> modifier. </p>
 <p> The <i>none</i> modifier requires that the attribute does not have a value. For example: </p>
-<p>&nbsp;<wbr>task priority:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list<br/>
-&nbsp;<wbr>task priority.none: list </p>
+<p>&nbsp;task priority:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list<br/>
+&nbsp;task priority.none: list </p>
 <p> are equivalent, and list tasks that do not have a priority. </p>
 <p> The <i>any</i> modifier requires that the attribute has a value, but any value will suffice. </p>
 <p> The <i>is</i> modifier requires an exact match with the value. </p>
 <p> The <i>isnt</i> modifier is the inverse of the <i>is</i> modifier. </p>
 <p> The <i>has</i> modifier is used to search for a substring, such as: </p>
-<p>&nbsp;<wbr>task description.has:foo list<br/>
-&nbsp;<wbr>task foo&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list </p>
+<p>&nbsp;task description.has:foo list<br/>
+&nbsp;task foo&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list </p>
 <p> These are equivalent and will return any task that has &#8216;foo&#8217; in the description or annotations. </p>
 <p> The <i>hasnt</i> modifier is the inverse of the <i>has</i> modifier. </p>
 <p> The <i>startswith</i> modifier matches against the left, or beginning of an attribute, such that: </p>
-<p>&nbsp;<wbr>task project.startswith:H list<br/>
-&nbsp;<wbr>task project:H&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list </p>
+<p>&nbsp;task project.startswith:H list<br/>
+&nbsp;task project:H&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list </p>
 <p> are equivalent and will match any project starting with &#8216;H&#8217;. Matching all projects not starting with &#8216;H&#8217; is done with: </p>
-<p>&nbsp;<wbr>task project.not:H&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list </p>
+<p>&nbsp;task project.not:H&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list </p>
 <p> The <i>endswith</i> modifier matches against the right, or end of an attribute. </p>
 <p> The <i>word</i> modifier requires that the attribute contain the whole word specified, such that this: </p>
-<p>&nbsp;<wbr>task description.word:bar list </p>
+<p>&nbsp;task description.word:bar list </p>
 <p> Will match the description &#8216;foo bar baz&#8217; but does not match &#8216;dog food&#8217;. </p>
 <p> The <i>noword</i> modifier is the inverse of the <i>word</i> modifier. </p>
 <h2>EXPRESSIONS AND OPERATORS</h2>
 <p> You can use the following operators in filter expressions: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>and&nbsp;<wbr>&nbsp;<wbr>or&nbsp;<wbr>&nbsp;<wbr>xor&nbsp;<wbr>&nbsp;<wbr>!&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Logical operators<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;&nbsp;<wbr>&nbsp;<wbr>&lt;=&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>&nbsp;<wbr>==&nbsp;<wbr>&nbsp;<wbr>!=&nbsp;<wbr>&nbsp;<wbr>!==&nbsp;<wbr>&nbsp;<wbr>&gt;=&nbsp;<wbr>&nbsp;<wbr>&gt;&nbsp;<wbr>&nbsp;<wbr>Relational operators<br/>
-&nbsp;<wbr>&nbsp;<wbr>(&nbsp;<wbr>&nbsp;<wbr>)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Precedence </p>
+<p>&nbsp;&nbsp;and&nbsp;&nbsp;or&nbsp;&nbsp;xor&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Logical operators<br/>
+&nbsp;&nbsp;&lt;&nbsp;&nbsp;&lt;=&nbsp;&nbsp;=&nbsp;&nbsp;==&nbsp;&nbsp;!=&nbsp;&nbsp;!==&nbsp;&nbsp;&gt;=&nbsp;&nbsp;&gt;&nbsp;&nbsp;Relational operators<br/>
+&nbsp;&nbsp;(&nbsp;&nbsp;)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Precedence </p>
 <p> For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>task due.before:eom priority.not:L list<br/>
-&nbsp;<wbr>&nbsp;<wbr>task&nbsp;<wbr>&#8216;(&nbsp;<wbr>due&nbsp;<wbr>&lt;&nbsp;<wbr>eom or priority&nbsp;<wbr>!=&nbsp;<wbr>L&nbsp;<wbr>)&#8217;&nbsp;<wbr>list<br/>
-&nbsp;<wbr>&nbsp;<wbr>task&nbsp;<wbr>&#8216;!&nbsp;<wbr>(&nbsp;<wbr>project:Home or project:Garden&nbsp;<wbr>)&#8217;&nbsp;<wbr>list </p>
+<p>&nbsp;&nbsp;task due.before:eom priority.not:L list<br/>
+&nbsp;&nbsp;task&nbsp;&#8216;(&nbsp;due&nbsp;&lt;&nbsp;eom or priority&nbsp;!=&nbsp;L&nbsp;)&#8217;&nbsp;list<br/>
+&nbsp;&nbsp;task&nbsp;&#8216;!&nbsp;(&nbsp;project:Home or project:Garden&nbsp;)&#8217;&nbsp;list </p>
 <p> The <i>=</i> operator tests for approximate equality. Dates compare equal if they are on the same day (hour and minutes are ignored). Strings compare equal if the left operand starts with the right operand. The <i>==</i> operator tests for exact equality. The <i>!=</i> and <i>!==</i> operators are the negation of <i>=</i> and <i>==</i> respectively. The negation operator is <i>!</i>. </p>
 <p> Note that the parentheses are required when using a logical operator other than the &#8216;and&#8217; operator. The reason is that some reports contain filters that must be combined with the command line. Consider this example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>task project:Home or project:Garden list </p>
+<p>&nbsp;&nbsp;task project:Home or project:Garden list </p>
 <p> While this looks correct, it is not. The &#8216;list&#8217; report contains a filter of: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>task show report.list.filter </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Config Variable&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;&nbsp;<wbr>&nbsp;<wbr>&#8212;&#8212;&#8212;&#8212;&#8211;<br/>
-&nbsp;<wbr>&nbsp;<wbr>report.list.filter status:pending </p>
+<p>&nbsp;&nbsp;task show report.list.filter </p>
+<p>&nbsp;&nbsp;Config Variable&nbsp;&nbsp;&nbsp;&nbsp;Value<br/>
+&nbsp;&nbsp;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;&nbsp;&nbsp;&#8212;&#8212;&#8212;&#8212;&#8211;<br/>
+&nbsp;&nbsp;report.list.filter status:pending </p>
 <p> Which means the example is really: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>task status:pending project:Home or project:Garden list </p>
+<p>&nbsp;&nbsp;task status:pending project:Home or project:Garden list </p>
 <p> The implied &#8216;and&#8217; operator makes it: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>task status:pending and project:Home or project:Garden list </p>
+<p>&nbsp;&nbsp;task status:pending and project:Home or project:Garden list </p>
 <p> This is a precedence error &#8211; the &#8216;and&#8217; and &#8216;or&#8217; need to be grouped using parentheses, like this: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>task status:pending and&nbsp;<wbr>(&nbsp;<wbr>project:Home or project:Garden&nbsp;<wbr>)&nbsp;<wbr>list </p>
+<p>&nbsp;&nbsp;task status:pending and&nbsp;(&nbsp;project:Home or project:Garden&nbsp;)&nbsp;list </p>
 <p> The original example therefore must be entered as: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>task&nbsp;<wbr>&#8216;(&nbsp;<wbr>project:Home or project:Garden&nbsp;<wbr>)&#8217;&nbsp;<wbr>list </p>
+<p>&nbsp;&nbsp;task&nbsp;&#8216;(&nbsp;project:Home or project:Garden&nbsp;)&#8217;&nbsp;list </p>
 <p> This includes quotes to escape the parentheses, so that the shell doesn&#8217;t interpret them and hide them from Taskwarrior. </p>
 <p> There is redundancy between operators, attribute modifiers and other syntactic sugar. For example, the following are all equivalent: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>task foo&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list<br/>
-&nbsp;<wbr>&nbsp;<wbr>task&nbsp;<wbr>/foo/&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list<br/>
-&nbsp;<wbr>&nbsp;<wbr>task description.contains:foo list<br/>
-&nbsp;<wbr>&nbsp;<wbr>task description.has:foo&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list<br/>
-&nbsp;<wbr>&nbsp;<wbr>task&nbsp;<wbr>&#8216;description&nbsp;<wbr>~&nbsp;<wbr>foo&#8217;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list </p>
+<p>&nbsp;&nbsp;task foo&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list<br/>
+&nbsp;&nbsp;task&nbsp;/foo/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list<br/>
+&nbsp;&nbsp;task description.contains:foo list<br/>
+&nbsp;&nbsp;task description.has:foo&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list<br/>
+&nbsp;&nbsp;task&nbsp;&#8216;description&nbsp;~&nbsp;foo&#8217;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list </p>
 <h2>SPECIFYING DATES AND FREQUENCIES</h2>
 <h3>DATES</h3>
 <p> Taskwarrior reads dates from the command line and displays dates in the reports. The expected and desired date format is determined by the configuration variable <i>dateformat</i> </p>
@@ -518,80 +516,71 @@ description: "task – A command line todo manager."
 </dl>
 <h2>CONTEXT</h2>
 <p> Context is a user-defined filter, which is automatically applied to all commands that filter the task list. In particular, any report command will have its result affected by the current active context. </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>task list<br/>
-&nbsp;<wbr>ID Age Project&nbsp;<wbr>&nbsp;<wbr>Description&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Urg<br/>
-&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>2d&nbsp;<wbr>&nbsp;<wbr>Sport&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Run 5 miles&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1.42<br/>
-&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>1d&nbsp;<wbr>&nbsp;<wbr>Home&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Clean the dishes&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1.14 </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>task context home<br/>
-&nbsp;<wbr>Context&nbsp;<wbr>&#8216;home&#8217;&nbsp;<wbr>set. Use&nbsp;<wbr>&#8216;task context none&#8217;&nbsp;<wbr>to remove. </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>task list<br/>
-&nbsp;<wbr>ID Age Project&nbsp;<wbr>&nbsp;<wbr>Description&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Urg<br/>
-&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>1d&nbsp;<wbr>&nbsp;<wbr>Home&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Clean the dishes&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1.14<br/>
-&nbsp;<wbr>Context&nbsp;<wbr>&#8216;home&#8217;&nbsp;<wbr>set. Use&nbsp;<wbr>&#8216;task context none&#8217;&nbsp;<wbr>to remove. </p>
+<p>&nbsp;$&nbsp;task list<br/>
+&nbsp;ID Age Project&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Urg<br/>
+&nbsp;1&nbsp;&nbsp;2d&nbsp;&nbsp;Sport&nbsp;&nbsp;&nbsp;&nbsp;Run 5 miles&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.42<br/>
+&nbsp;2&nbsp;&nbsp;1d&nbsp;&nbsp;Home&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Clean the dishes&nbsp;&nbsp;&nbsp;1.14 </p>
+<p>&nbsp;$&nbsp;task context home<br/>
+&nbsp;Context&nbsp;&#8216;home&#8217;&nbsp;set. Use&nbsp;&#8216;task context none&#8217;&nbsp;to remove. </p>
+<p>&nbsp;$&nbsp;task list<br/>
+&nbsp;ID Age Project&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Urg<br/>
+&nbsp;2&nbsp;&nbsp;1d&nbsp;&nbsp;Home&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Clean the dishes&nbsp;&nbsp;&nbsp;1.14<br/>
+&nbsp;Context&nbsp;&#8216;home&#8217;&nbsp;set. Use&nbsp;&#8216;task context none&#8217;&nbsp;to remove. </p>
 <p> As seen in the example above, context is applied by specifying its name to the &quot;context&quot; command. To change the currently applied context, just pass the new context&#8217;s name to the &#8216;context&#8217; command. </p>
 <p> To unset any context, use the &#8216;none&#8217; subcommand. </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>task context none<br/>
-&nbsp;<wbr>Context unset. </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>task list<br/>
-&nbsp;<wbr>ID Age Project&nbsp;<wbr>&nbsp;<wbr>Description&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Urg<br/>
-&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>2d&nbsp;<wbr>&nbsp;<wbr>Sport&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Run 5 miles&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1.42<br/>
-&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>1d&nbsp;<wbr>&nbsp;<wbr>Home&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Clean the dishes&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1.14 </p>
+<p>&nbsp;$&nbsp;task context none<br/>
+&nbsp;Context unset. </p>
+<p>&nbsp;$&nbsp;task list<br/>
+&nbsp;ID Age Project&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Urg<br/>
+&nbsp;1&nbsp;&nbsp;2d&nbsp;&nbsp;Sport&nbsp;&nbsp;&nbsp;&nbsp;Run 5 miles&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.42<br/>
+&nbsp;2&nbsp;&nbsp;1d&nbsp;&nbsp;Home&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Clean the dishes&nbsp;&nbsp;&nbsp;1.14 </p>
 <p> Context can be defined using the &#8216;define&#8217; subcommand, specifying both the name of the new context, and it&#8217;s assigned filter. </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>task context define home project:Home<br/>
-&nbsp;<wbr>Are you sure you want to add&nbsp;<wbr>&#8216;context.home&#8217;&nbsp;<wbr>with a value of&nbsp;<wbr>&#8216;project:Home&#8217;?&nbsp;<wbr>(yes/no)&nbsp;<wbr>yes<br/>
-&nbsp;<wbr>Context&nbsp;<wbr>&#8216;home&#8217;&nbsp;<wbr>successfully defined. </p>
+<p>&nbsp;$&nbsp;task context define home project:Home<br/>
+&nbsp;Are you sure you want to add&nbsp;&#8216;context.home&#8217;&nbsp;with a value of&nbsp;&#8216;project:Home&#8217;?&nbsp;(yes/no)&nbsp;yes<br/>
+&nbsp;Context&nbsp;&#8216;home&#8217;&nbsp;successfully defined. </p>
 <p> To remove the definition, use the &#8216;delete&#8217; subcommand. </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>task context delete home<br/>
-&nbsp;<wbr>Are you sure you want to remove&nbsp;<wbr>&#8216;context.home&#8217;?&nbsp;<wbr>(yes/no)&nbsp;<wbr>yes<br/>
-&nbsp;<wbr>Context&nbsp;<wbr>&#8216;home&#8217;&nbsp;<wbr>successfully undefined. </p>
+<p>&nbsp;$&nbsp;task context delete home<br/>
+&nbsp;Are you sure you want to remove&nbsp;&#8216;context.home&#8217;?&nbsp;(yes/no)&nbsp;yes<br/>
+&nbsp;Context&nbsp;&#8216;home&#8217;&nbsp;successfully undefined. </p>
 <p> To check what is the currently active context, use the &#8216;show&#8217; subcommand. </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>task context show<br/>
-&nbsp;<wbr>Context&nbsp;<wbr>&#8216;home&#8217;&nbsp;<wbr>with filter&nbsp;<wbr>&#8216;project:Home&#8217;&nbsp;<wbr>is currently applied. </p>
+<p>&nbsp;$&nbsp;task context show<br/>
+&nbsp;Context&nbsp;&#8216;home&#8217;&nbsp;with filter&nbsp;&#8216;project:Home&#8217;&nbsp;is currently applied. </p>
 <p> Contexts can store arbitrarily complex filters. </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>task context define family project:Family or&nbsp;<wbr>+paul or&nbsp;<wbr>+nancy<br/>
-&nbsp;<wbr>Are you sure you want to add&nbsp;<wbr>&#8216;context.home&#8217;&nbsp;<wbr>with a value of&nbsp;<wbr>&#8216;project:Family or&nbsp;<wbr>+paul or&nbsp;<wbr>+nancy&#8217;?&nbsp;<wbr>(yes/no)&nbsp;<wbr>yes<br/>
-&nbsp;<wbr>Context&nbsp;<wbr>&#8216;family&#8217;&nbsp;<wbr>successfully defined. </p>
+<p>&nbsp;$&nbsp;task context define family project:Family or&nbsp;+paul or&nbsp;+nancy<br/>
+&nbsp;Are you sure you want to add&nbsp;&#8216;context.home&#8217;&nbsp;with a value of&nbsp;&#8216;project:Family or&nbsp;+paul or&nbsp;+nancy&#8217;?&nbsp;(yes/no)&nbsp;yes<br/>
+&nbsp;Context&nbsp;&#8216;family&#8217;&nbsp;successfully defined. </p>
 <p> Contexts are permanent, and the currently set context name is stored in the &quot;context&quot; configuration variable. The context definition is stored in the &quot;context.&lt;name&gt;&quot; configuration variable. </p>
 <h2>COMMAND ABBREVIATION</h2>
 <p> All Taskwarrior commands may be abbreviated as long as a unique prefix is used, for example: </p>
 <dl>
-<dt>
-</dt><dd> $ task li</dd></dl>
+<dd> $ task li</dd></dl>
 <p> is an unambiguous abbreviation for </p>
 <dl>
-<dt>
-</dt><dd> $ task list</dd></dl>
+<dd> $ task list</dd></dl>
 <p> but </p>
 <dl>
-<dt>
-</dt><dd> $ task l</dd></dl>
+<dd> $ task l</dd></dl>
 <p> could be list, ls or long. </p>
 <p> Note that you can restrict the minimum abbreviation size using the configuration setting: </p>
 <dl>
-<dt>
-</dt><dd> abbreviation.minimum=3</dd></dl>
+<dd> abbreviation.minimum=3</dd></dl>
 <h2>SPECIFYING DESCRIPTIONS</h2>
 <p> Some task descriptions need to be escaped because of the shell and the special meaning of some characters to the shell. This can be done either by adding quotes to the description or escaping the special character: </p>
 <dl>
-<dt>
-</dt><dd> $ task add &quot;quoted &#8216; quote&quot;<br/>
+<dd> $ task add &quot;quoted &#8216; quote&quot;<br/>
  $ task add escaped \&#8217; quote</dd></dl>
 <p> The argument &#8212; (a double dash) tells Taskwarrior to treat all other args as description: </p>
 <dl>
-<dt>
-</dt><dd> $ task add &#8212; project:Home needs scheduling</dd></dl>
+<dd> $ task add &#8212; project:Home needs scheduling</dd></dl>
 <p> In other situations, the shell sees spaces and breaks up arguments. For example, this command: </p>
 <dl>
-<dt>
-</dt><dd> $ task 123 modify /from this/to that/</dd></dl>
+<dd> $ task 123 modify /from this/to that/</dd></dl>
 <p> is broken up into several arguments, which is corrected with quotes: </p>
 <dl>
-<dt>
-</dt><dd> $ task 123 modify &quot;/from this/to that/&quot;</dd></dl>
+<dd> $ task 123 modify &quot;/from this/to that/&quot;</dd></dl>
 <p> It is sometimes necessary to force the shell to pass quotes to Taskwarrior intact, so you can use: </p>
 <dl>
-<dt>
-</dt><dd> $ task add project:\&#8217;Three Word Project\&#8217; description</dd></dl>
+<dd> $ task add project:\&#8217;Three Word Project\&#8217; description</dd></dl>
 <p> Taskwarrior supports Unicode using only the UTF8 encoding, with no Byte Order Marks in the data files. </p>
 <h2>CONFIGURATION FILE AND OVERRIDE OPTIONS</h2>
 <p> Taskwarrior stores its configuration in a file in the user&#8217;s home directory: ~/.taskrc. The default configuration file can be overridden with: </p>
@@ -608,8 +597,7 @@ description: "task – A command line todo manager."
 <h2>MORE EXAMPLES</h2>
 <p> For examples please see the online documentation starting at </p>
 <dl>
-<dt>
-</dt><dd> &lt;<a rel="nofollow" href="http://taskwarrior.org/docs">http://taskwarrior.org/docs</a>&gt;</dd></dl>
+<dd> &lt;<a rel="nofollow" href="http://taskwarrior.org/docs">http://taskwarrior.org/docs</a>&gt;</dd></dl>
 <p> Note that the online documentation can be more detailed and more current than this man page. </p>
 <h2>FILES</h2>
 <dl>

@@ -15,30 +15,25 @@ description: "XParseGeometry, XWMGeometry – parse window geometry"
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>position</i></dt>
-<dd>
-</dd><dt><i>default_position</i></dt>
+<dt><i>default_position</i></dt>
 <dd>Specify the geometry specifications.</dd>
 <dt><i>display</i></dt>
 <dd>Specifies the connection to the X server.</dd>
 <dt><i>fheight</i></dt>
-<dd>
-</dd><dt><i>fwidth</i></dt>
+<dt><i>fwidth</i></dt>
 <dd>Specify the font height and width in pixels (increment size).</dd>
 <dt><i>parsestring</i></dt>
 <dd>Specifies the string you want to parse.</dd>
 <dt><i>screen</i></dt>
 <dd>Specifies the screen.</dd>
 <dt><i>width_return</i></dt>
-<dd>
-</dd><dt><i>height_return</i></dt>
+<dt><i>height_return</i></dt>
 <dd>Return the width and height determined.</dd>
 <dt><i>xadder</i></dt>
-<dd>
-</dd><dt><i>yadder</i></dt>
+<dt><i>yadder</i></dt>
 <dd>Specify additional interior padding needed in the window.</dd>
 <dt><i>x_return</i></dt>
-<dd>
-</dd><dt><i>y_return</i></dt>
+<dt><i>y_return</i></dt>
 <dd>Return the x and y offsets.</dd>
 <dt><i>bwidth</i></dt>
 <dd>Specifies the border width.</dd>

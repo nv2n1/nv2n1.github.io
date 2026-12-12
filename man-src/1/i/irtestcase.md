@@ -20,15 +20,15 @@ description: "irtestcase – create or check decoding testcases."
 <p> The optional socket is the lircd output socket (lircd must be running). It defaults to LIRC_SOCKET_PATH in environment, falling back to a hardcoded default value (usually /var/run/lirc/lircd). </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-l, &#8211;lircrc &lt;lircrc config file&gt;</code></dt>
+<dt><code>-l, --lircrc &lt;lircrc config file&gt;</code></dt>
 <dd> Log also applications strings (as <a href="/docs/linux/man/1-ircat/">ircat</a>(1)) using lircrc type config file. </dd>
-<dt><code>-p, &#8211;prog &lt;program id&gt;</code></dt>
+<dt><code>-p, --prog &lt;program id&gt;</code></dt>
 <dd> When using -l/&#8211;lircrc, the program name matching the PROG = entries in lircrc </dd>
-<dt><code>-t, &#8211;testdata</code></dt>
+<dt><code>-t, --testdata</code></dt>
 <dd> Use data i file instead of &quot;live&quot; input from the remote. This can be the durations.log file from a previous run, see FILES. It can also be logged output from <a href="/docs/linux/man/1-mode2/">mode2</a>(1). </dd>
-<dt><code>-v , &#8211;version</code></dt>
+<dt><code>-v , --version</code></dt>
 <dd> Print version and exit. </dd>
-<dt><code>-h , &#8211;help</code></dt>
+<dt><code>-h , --help</code></dt>
 <dd> Print help message. </dd>
 </dl>
 <h2>FILES</h2>

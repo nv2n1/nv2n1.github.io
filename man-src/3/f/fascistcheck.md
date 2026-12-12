@@ -10,7 +10,7 @@ description: "FascistCheck – a pro-active password checker library"
 <p>FascistCheck &#8211; a pro-active password checker library</p>
 <h2>Synopsis</h2>
 <p><code>#include &lt;crack.h&gt;</code> </p>
-<p> <code>static char const CRACKLIB_DICTPATH[] = &nbsp;<wbr>&#8230;;</code> </p>
+<p> <code>static char const CRACKLIB_DICTPATH[] = &nbsp;&#8230;;</code> </p>
 <p> <code>extern char const *</code><br/>
  <code>FascistCheck(char const passwd[], char const dictpath[]);</code></p>
 <h2>Description</h2>

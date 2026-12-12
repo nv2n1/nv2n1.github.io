@@ -4,6 +4,7 @@ name: "operatorstdnormal_distribution"
 section: "3"
 letter: "o"
 url: "/docs/linux/man/3-operatorstdnormal_distribution/"
+description: "operator<<,>>(std::normal_distribution) - operator<<,>>(std::normal_distribution)"
 ---
 
 operator&lt;&lt;,&gt;&gt;(std::normal_distribution) - operator&lt;&lt;,&gt;&gt;(std::normal_distribution)

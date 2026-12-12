@@ -10,10 +10,10 @@ description: "check-bios-nx – determine if BIOS has blocked CPU's NX capabilit
 
 <p> <code>check-bios-nx</code> &#8211; determine if BIOS has blocked CPU&#8217;s NX capabilities</p>
 <h2>SYNOPSIS</h2>
-<p> <code>check-bios-nx [-h|&#8211;help] [&#8211;verbose]</code> </p>
+<p> <code>check-bios-nx [-h|--help] [--verbose]</code> </p>
 <h2>OPTIONS</h2>
-<p> <code>-h|&#8211;help</code> &#8211; display a help message and exit </p>
-<p> <code>&#8211;verbose</code> &#8211; explain in detail what has been detected </p>
+<p> <code>-h|--help</code> &#8211; display a help message and exit </p>
+<p> <code>--verbose</code> &#8211; explain in detail what has been detected </p>
 <h2>DESCRIPTION</h2>
 <p> This program attempts to determine if the running x86-based CPU has NX capabilities (regardless of it being disabled by the BIOS). </p>
 <p> If the CPU is NX-capable but the nx bit is missing from flags, exit 1 (i.e. &quot;BIOS settings need changing&quot;), otherwise exit 0 (i.e. &quot;nothing wrong with BIOS&quot;) </p>

@@ -28,9 +28,8 @@ struct ibv_srq_attr {
 <p> The argument <i>srq_attr_mask</i> specifies the SRQ attributes to be modified. The argument is either 0 or the bitwise OR of one or more of the following flags: </p>
 <dl>
 <dt><code>IBV_SRQ_MAX_WR </code> Resize the SRQ</dt>
-<dd>
-</dd><dt><code>IBV_SRQ_LIMIT </code> Set the SRQ limit</dt>
-<dd></dd></dl>
+<dt><code>IBV_SRQ_LIMIT </code> Set the SRQ limit</dt>
+</dl>
 <h2>RETURN VALUE</h2>
 <p> <code>ibv_modify_srq()</code> returns 0 on success, or the value of errno on failure (which indicates the failure reason).</p>
 <h2>NOTES</h2>
@@ -42,5 +41,4 @@ struct ibv_srq_attr {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Dotan Barak &lt;dotanba [at] gmail.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

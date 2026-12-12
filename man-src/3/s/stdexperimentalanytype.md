@@ -4,6 +4,7 @@ name: "stdexperimentalanytype"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalanytype/"
+description: "std::experimental::any::type - std::experimental::any::type"
 ---
 
 std::experimental::any::type - std::experimental::any::type

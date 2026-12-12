@@ -25,30 +25,24 @@ description: "reporter-rhtsupport – Reports problem to RHTSupport."
 <p> Configuration file lines should have <i>PARAM = VALUE</i> format. The parameters are: </p>
 <p> <i>Login</i></p>
 <dl>
-<dt>
-</dt><dd> Login to RHTSupport account.</dd></dl>
+<dd> Login to RHTSupport account.</dd></dl>
 <p> <i>Password</i></p>
 <dl>
-<dt>
-</dt><dd> Password to RHTSupport account.</dd></dl>
+<dd> Password to RHTSupport account.</dd></dl>
 <p> <i>URL</i></p>
 <dl>
-<dt>
-</dt><dd> HTTP(S) address. (default: m[blue]<code><a rel="nofollow" href="https://api.access.redhat.com/rs">https://api.access.redhat.com/rs</a></code>m[])</dd></dl>
+<dd> HTTP(S) address. (default: m[blue]<code><a rel="nofollow" href="https://api.access.redhat.com/rs">https://api.access.redhat.com/rs</a></code>m[])</dd></dl>
 <p> <i>SSLVerify</i></p>
 <dl>
-<dt>
-</dt><dd> Use yes/true/on/1 to verify server&#8217;s SSL certificate. (default: yes)</dd></dl>
+<dd> Use yes/true/on/1 to verify server&#8217;s SSL certificate. (default: yes)</dd></dl>
 <p> <i>SubmitUReport</i></p>
 <dl>
-<dt>
-</dt><dd> Use yes/true/on/1 to enable submitting uReport together wit creating a new case. (default: no)</dd></dl>
+<dd> Use yes/true/on/1 to enable submitting uReport together wit creating a new case. (default: no)</dd></dl>
 <p> Parameters can be overridden via $RHTSupport_PARAM environment variables.</p>
 <h3>Integration with ABRT events</h3>
 <p> <i>reporter-rhtsupport</i> can be used as an ABRT reporter. Example fragment for /etc/libreport/report_event.conf: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # Report Python crashes
 EVENT=report_RHTSupport analyzer=Python
@@ -58,36 +52,28 @@ EVENT=report_RHTSupport analyzer=Python
 <h2>OPTIONS</h2>
 <p> -d DIR</p>
 <dl>
-<dt>
-</dt><dd> Path to problem directory.</dd></dl>
+<dd> Path to problem directory.</dd></dl>
 <p> -c CONFFILE</p>
 <dl>
-<dt>
-</dt><dd> Path to configuration file.</dd></dl>
+<dd> Path to configuration file.</dd></dl>
 <p> -t[ID]</p>
 <dl>
-<dt>
-</dt><dd> Upload FILEs to the already created case on RHTSupport site.</dd></dl>
+<dd> Upload FILEs to the already created case on RHTSupport site.</dd></dl>
 <p> -u</p>
 <dl>
-<dt>
-</dt><dd> Submit uReport together with creating a new case.</dd></dl>
+<dd> Submit uReport together with creating a new case.</dd></dl>
 <p> -C UR_CONFFILE</p>
 <dl>
-<dt>
-</dt><dd> Configuration file for submitting uReports.</dd></dl>
+<dd> Configuration file for submitting uReports.</dd></dl>
 <p> -F CONF_FORMAT_FILE</p>
 <dl>
-<dt>
-</dt><dd> Formatting file for a new case.</dd></dl>
+<dd> Formatting file for a new case.</dd></dl>
 <h2>FILES</h2>
 <p> /usr/share/libreport/conf.d/plugins/rhtsupport.conf</p>
 <dl>
-<dt>
-</dt><dd> Readonly default configuration files.</dd></dl>
+<dd> Readonly default configuration files.</dd></dl>
 <p> /etc/libreport/plugins/rhtsupport.conf</p>
 <dl>
-<dt>
-</dt><dd> Configuration file.</dd></dl>
+<dd> Configuration file.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/5-abrt_event-conf/">abrt_event.conf</a>(5), <a href="/docs/linux/man/5-rhtsupport-conf/">rhtsupport.conf</a>(5), <a href="/docs/linux/man/5-rhtsupport_event-conf/">rhtsupport_event.conf</a>(5) </p>

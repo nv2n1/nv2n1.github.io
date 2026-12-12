@@ -4,6 +4,7 @@ name: "blk_rq_map_kern"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_rq_map_kern/"
+description: "blk_rq_map_kern - map kernel data to a request, for REQ_TYPE_BLOCK_PC usage"
 ---
 
 blk_rq_map_kern - map kernel data to a request, for REQ_TYPE_BLOCK_PC usage
@@ -15,7 +16,7 @@ blk_rq_map_kern - map kernel data to a request, for REQ_TYPE_BLOCK_PC usage
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>request queue where request should be inserted</dd></dl>
+<dl><dd>request queue where request should be inserted</dd></dl>
  
 
  <i>rq</i>

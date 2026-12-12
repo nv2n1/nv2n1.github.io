@@ -27,7 +27,7 @@ description: "dlartgp.f –"
  If G=0, then CS=(+/-)1 and SN=0.
  If F=0 and (G .ne. 0), then CS=0 and SN=(+/-)1.
  The sign is chosen so that R &gt;= 0.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>F</i> </dd>
@@ -47,7 +47,7 @@ description: "dlartgp.f –"
  The nonzero component of the rotated vector.
  This version has a few statements commented out for thread safety
  (machine parameters are computed on each entry). 10 feb 03, SJH.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

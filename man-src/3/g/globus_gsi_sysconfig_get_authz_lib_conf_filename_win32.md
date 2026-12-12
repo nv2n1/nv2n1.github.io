@@ -322,6 +322,6 @@ description: "Functions for Win32 platforms –"
  </dd></dl>
 <p> <code>Returns:</code> </p>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for globus_gsi_sysconfig from the source code. </p>

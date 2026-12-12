@@ -4,6 +4,7 @@ name: "dpkgcontrolfieldscore"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgcontrolfieldscore/"
+description: "Dpkg::Control::FieldsCore - manage (list of official) control fields"
 ---
 
 Dpkg::Control::FieldsCore - manage (list of official) control fields 

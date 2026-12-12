@@ -5,6 +5,7 @@ name: "libinn"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libinn/"
+description: "libinn - InterNetNews library routines"
 ---
 
 libinn - InterNetNews library routines
@@ -114,8 +115,7 @@ HASH
 
  <i>HeaderCleanFrom</i> removes the extraneous information from the value of a ``From'' or ``Reply-To'' header and leaves just the official mailing address. In particular, the following transformations are made to the <i>from</i> parameter:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 address          --&gt;  address
 address (stuff)  --&gt;  address
 stuff &lt;address&gt;  --&gt;  address
@@ -169,8 +169,7 @@ stuff &lt;address&gt;  --&gt;  address
 <h2>EXAMPLES</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 char *p;
 char *Article;
 char buff[256], errbuff[256];

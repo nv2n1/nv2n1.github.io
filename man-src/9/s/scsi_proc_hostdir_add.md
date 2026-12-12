@@ -13,8 +13,7 @@ description: "scsi_proc_hostdir_add – Create directory in /proc for a scsi hos
 <h2>Arguments</h2>
 <p><i>sht</i></p>
 <dl>
-<dd>
-</dd><dd>owner of this directory</dd></dl>
+<dd>owner of this directory</dd></dl>
 <h2>Description</h2>
 <p>Sets sht-&gt;proc_dir to the new directory.</p>
 <h2>Authors</h2>

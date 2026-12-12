@@ -5,6 +5,7 @@ name: "ppmshift"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmshift/"
+description: "ppmshift - shift lines of a portable pixmap left or right by a random amount"
 ---
 
 ppmshift - shift lines of a portable pixmap left or right by a random amount 
@@ -22,17 +23,17 @@ ppmshift - shift lines of a portable pixmap left or right by a random amount
 <h2>EXAMPLE</h2>
 
  Check this out: Save your favourite model's picture from something like alt.binaries.pictures.supermodels (ok, or from any other picture source), convert it to ppm, and process it e.g. like this, assuming the picture is 800x600 pixels: 
-&nbsp;<wbr>&nbsp;#&nbsp;take the upper half, and leave it like it is 
-&nbsp;<wbr>&nbsp;pnmcut 0 0 800 300 cs.ppm&nbsp;&gt;upper.ppm 
+&nbsp;&nbsp;#&nbsp;take the upper half, and leave it like it is 
+&nbsp;&nbsp;pnmcut 0 0 800 300 cs.ppm&nbsp;&gt;upper.ppm 
 
  
-&nbsp;<wbr>&nbsp;#&nbsp;take the lower half, flip it upside down, dim it and distort it a little 
-&nbsp;<wbr>&nbsp;pnmcut 0 300 800 300 cs.ppm | pnmflip -tb | ppmdim 0.7 |&nbsp; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ppmshift 10&nbsp;&gt;lower.ppm 
+&nbsp;&nbsp;#&nbsp;take the lower half, flip it upside down, dim it and distort it a little 
+&nbsp;&nbsp;pnmcut 0 300 800 300 cs.ppm | pnmflip -tb | ppmdim 0.7 |&nbsp; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ppmshift 10&nbsp;&gt;lower.ppm 
 
  
-&nbsp;<wbr>&nbsp;#&nbsp;and concatenate the two pieces 
-&nbsp;<wbr>&nbsp;pnmcat -tb upper.ppm lower.ppm&nbsp;&gt;newpic.ppm The resulting picture looks like the image being reflected on a water surface with slight ripples.
+&nbsp;&nbsp;#&nbsp;and concatenate the two pieces 
+&nbsp;&nbsp;pnmcat -tb upper.ppm lower.ppm&nbsp;&gt;newpic.ppm The resulting picture looks like the image being reflected on a water surface with slight ripples.
 
 <h2>SEE ALSO</h2>
 

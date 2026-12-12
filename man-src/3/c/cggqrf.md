@@ -18,8 +18,7 @@ description: "cggqrf.f –"
 <p> <code>CGGQRF</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 CGGQRF computes a generalized QR factorization of an N - by - M matrix A and an N - by - P matrix B : A = Q * R, B = Q * T * Z,
                                                                                                       where Q is an N - by - N unitary matrix, Z is a P - by - P unitary matrix,
@@ -35,11 +34,10 @@ P
     if B is square and nonsingular, the GQR factorization of A and B implicitly gives the QR factorization of inv(B) * A : inv(B) *A = Z * *H * (inv(T) * R) where inv(B)
 denotes the inverse of the matrix B, and Z' denotes the conjugate transpose of matrix Z.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
           The number of rows of the matrices A and B. N &gt;= 0.
@@ -120,22 +118,19 @@ the remaining<br/>
            = 0:  successful exit
            &lt; 0:  if INFO = -i, the i-th argument had an illegal value.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 The matrix Q is represented as a product of elementary reflectors
     Q = H(1) H(2)...H(k),
@@ -160,7 +155,7 @@ v(1
       : p - k + i - 1),
     and taub in TAUB(i).To form Z explicitly, use LAPACK subroutine CUNGRQ.To use Z to update another matrix, use LAPACK subroutine CUNMRQ.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 215 of file cggqrf.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

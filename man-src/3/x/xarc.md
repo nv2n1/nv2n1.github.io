@@ -29,12 +29,10 @@ description: "XDrawArc, XDrawArcs, XArc – draw arcs and arc structure"
 <dt><i>narcs</i></dt>
 <dd>Specifies the number of arcs in the array.</dd>
 <dt><i>width</i></dt>
-<dd>
-</dd><dt><i>height</i></dt>
+<dt><i>height</i></dt>
 <dd>Specify the width and height, which are the major and minor axes of the arc.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the x and y coordinates, which are relative to the origin of the drawable and specify the upper-left corner of the bounding rectangle.</dd></dl>
 <h2>Description</h2>
 <p>delim %% <code>XDrawArc</code> draws a single circular or elliptical arc, and <code>XDrawArcs</code> draws multiple circular or elliptical arcs. Each arc is specified by a rectangle and two angles. The center of the circle or ellipse is the center of the rectangle, and the major and minor axes are specified by the width and height. Positive angles indicate counterclockwise motion, and negative angles indicate clockwise motion. If the magnitude of angle2 is greater than 360 degrees, <code>XDrawArc</code> or <code>XDrawArcs</code> truncates it to 360 degrees. </p>

@@ -328,15 +328,14 @@ description: "bugzilla – command-line interface to Bugzilla over XML-RPC"
 <p> Additionally, the &#8211;no-cache-credentials option will tell the bugzilla tool to _not_ save any credentials to ~/.bugzillacookies or ~/.bugzillatoken. </p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd> bugzilla query &#8211;bug_id 62037 </dd>
+<dd> bugzilla query &#8211;bug_id 62037 </dd>
 <p> bugzilla query &#8211;version 15 &#8211;component python-bugzilla </p>
 <p> # All boolean options can be formatted like this<br/>
  bugzilla query &#8211;blocked &quot;123456 | 224466&quot; </p>
 <p> bugzilla login </p>
 <p> bugzilla new -p Fedora -v rawhide -c python-bugzilla \<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211;summary&nbsp;<wbr>&quot;python-bugzilla causes headaches&quot;&nbsp;<wbr>\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211;comment&nbsp;<wbr>&quot;python-bugzilla made my brain hurt when I used it.&quot; </p>
+&nbsp;&nbsp;&nbsp;&#8211;summary&nbsp;&quot;python-bugzilla causes headaches&quot;&nbsp;\<br/>
+&nbsp;&nbsp;&nbsp;&#8211;comment&nbsp;&quot;python-bugzilla made my brain hurt when I used it.&quot; </p>
 <p> bugzilla attach &#8211;file ~/Pictures/cam1.jpg &#8211;desc &quot;me, in pain&quot; $BUGID </p>
 <p> bugzilla attach &#8211;getall $BUGID </p>
 <p> bugzilla modify &#8211;close NOTABUG &#8211;comment &quot;Actually, you&#8217;re hungover.&quot; $BUGID </p>

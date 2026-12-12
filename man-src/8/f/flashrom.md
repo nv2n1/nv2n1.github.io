@@ -10,8 +10,8 @@ description: "flashrom – detect, read, write, verify and erase flash chips"
 <p>flashrom &#8211; detect, read, write, verify and erase flash chips</p>
 <h2>Synopsis</h2>
 <p><code>flashrom </code>[<code>-n</code>] [<code>-V</code>] [<code>-f</code>] [<code>-h</code>|<code>-R</code>|<code>-L</code>|<code>-z</code>|<code>-E</code>|<code>-r</code> &lt;file&gt;|<code>-w</code> &lt;file&gt;|<code>-v</code> &lt;file&gt;]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-c</code>&nbsp;<wbr>&lt;chipname&gt;]&nbsp;<wbr>[<code>-m</code>&nbsp;<wbr>[&lt;vendor&gt;:]&lt;board&gt;]&nbsp;<wbr>[<code>-l</code>&nbsp;<wbr>&lt;file&gt;]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-i</code>&nbsp;<wbr>&lt;image&gt;]&nbsp;<wbr>[<code>-p</code>&nbsp;<wbr>&lt;programmername&gt;[:&lt;parameters&gt;]]</p>
+&nbsp;&nbsp;&nbsp;[<code>-c</code>&nbsp;&lt;chipname&gt;]&nbsp;[<code>-m</code>&nbsp;[&lt;vendor&gt;:]&lt;board&gt;]&nbsp;[<code>-l</code>&nbsp;&lt;file&gt;]<br/>
+&nbsp;&nbsp;&nbsp;[<code>-i</code>&nbsp;&lt;image&gt;]&nbsp;[<code>-p</code>&nbsp;&lt;programmername&gt;[:&lt;parameters&gt;]]</p>
 <h2>Description</h2>
 <p><code>flashrom</code> is a utility for detecting, reading, writing, verifying and erasing flash chips. It&#8217;s often used to flash BIOS/EFI/coreboot/firmware images in-system using a supported mainboard, but it also supports flashing of network cards (NICs), SATA controller cards, and other external devices which can program flash chips. </p>
 <p> It supports a wide range of DIP32, PLCC32, DIP8, SO8/SOIC8, TSOP32, TSOP40, and TSOP48 chips, which use various protocols such as LPC, FWH, parallel flash, or SPI.</p>
@@ -19,56 +19,56 @@ description: "flashrom – detect, read, write, verify and erase flash chips"
 <p><code>IMPORTANT:</code> Please note that the command line interface for flashrom will change before flashrom 1.0. Do not use flashrom in scripts or other automated tools without checking that your flashrom version won&#8217;t interpret options in a different way. </p>
 <p> You can specify one of <code>-h</code>, <code>-R</code>, <code>-L</code>, <code>-z</code>, <code>-E</code>, <code>-r</code>, <code>-w</code>, <code>-v</code> or no operation. If no operation is specified, flashrom will only probe for flash chips. It is recommended that if you try flashrom the first time on a system, you run it in probe only mode and check the output. Also you are advised to make a backup of your current ROM contents with <code>-r</code> before you try to write a new image.</p>
 <dl>
-<dt><code>-r, &#8211;read &lt;file&gt;</code></dt>
+<dt><code>-r, --read &lt;file&gt;</code></dt>
 <dd>Read flash ROM contents and save them into the given <code>&lt;file&gt;</code>.</dd>
-<dt><code>-w, &#8211;write &lt;file&gt;</code></dt>
+<dt><code>-w, --write &lt;file&gt;</code></dt>
 <dd>Write <code>&lt;file&gt;</code> into flash ROM. This will first automatically <code>erase</code> the chip, then write to it.</dd>
-<dt><code>-n, &#8211;noverify</code></dt>
+<dt><code>-n, --noverify</code></dt>
 <dd>Skip the automatic verification of flash ROM contents after writing. Using this option is <code>not</code> recommended, you should only use it if you know what you are doing and if you feel that the time for verification takes too long. </dd>
 <p> Typical usage is: <code>flashrom -n -w &lt;file&gt;</code> </p>
-<p> This option is only useful in combination with <code>&#8211;write</code>.</p>
-<dt><code>-v, &#8211;verify &lt;file&gt;</code></dt>
+<p> This option is only useful in combination with <code>--write</code>.</p>
+<dt><code>-v, --verify &lt;file&gt;</code></dt>
 <dd>Verify the flash ROM contents against the given <code>&lt;file&gt;</code>.</dd>
-<dt><code>-E, &#8211;erase</code></dt>
+<dt><code>-E, --erase</code></dt>
 <dd>Erase the flash ROM chip.</dd>
-<dt><code>-V, &#8211;verbose</code></dt>
+<dt><code>-V, --verbose</code></dt>
 <dd>More verbose output. This option can be supplied multiple times (max. 2 times, i.e. <code>-VV</code>) for even more debug output.</dd>
-<dt><code>-c, &#8211;chip &lt;chipname&gt;</code></dt>
+<dt><code>-c, --chip &lt;chipname&gt;</code></dt>
 <dd>Probe only for the specified flash ROM chip. This option takes the chip name as printed by <code>flashrom -L</code> without the vendor name as parameter. Please note that the chip name is case sensitive.</dd>
-<dt><code>-m, &#8211;mainboard [&lt;vendor&gt;:]&lt;board&gt;</code></dt>
+<dt><code>-m, --mainboard [&lt;vendor&gt;:]&lt;board&gt;</code></dt>
 <dd>Override mainboard settings. </dd>
 <p> flashrom reads the coreboot table to determine the current mainboard. If no coreboot table could be read or if you want to override these values, you can specify -m, e.g.: </p>
-<p> <code> flashrom &#8211;mainboard AGAMI:ARUMA -w agami_aruma.rom</code> </p>
+<p> <code> flashrom --mainboard AGAMI:ARUMA -w agami_aruma.rom</code> </p>
 <p> See the &#8216;Known boards&#8217; or &#8216;Known laptops&#8217; section in the output of &#8216;flashrom -L&#8217; for a list of boards which require the specification of the board name, if no coreboot table is found.</p>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd>Force one or more of the following actions: </dd>
 <p> * Force chip read and pretend the chip is there. </p>
 <p> * Force chip access even if the chip is bigger than the maximum supported size for the flash bus. </p>
 <p> * Force erase even if erase is known bad. </p>
 <p> * Force write even if write is known bad.</p>
-<dt><code>-l, &#8211;layout &lt;file&gt;</code></dt>
+<dt><code>-l, --layout &lt;file&gt;</code></dt>
 <dd>Read ROM layout from <code>&lt;file&gt;</code>. </dd>
 <p> flashrom supports ROM layouts. This allows you to flash certain parts of the flash chip only. A ROM layout file looks like follows: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>00000000:00008fff gfxrom<br/>
-&nbsp;<wbr>&nbsp;<wbr>00009000:0003ffff normal<br/>
-&nbsp;<wbr>&nbsp;<wbr>00040000:0007ffff fallback </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>i.e.:<br/>
-&nbsp;<wbr>&nbsp;<wbr>startaddr:endaddr name </p>
+<p>&nbsp;&nbsp;00000000:00008fff gfxrom<br/>
+&nbsp;&nbsp;00009000:0003ffff normal<br/>
+&nbsp;&nbsp;00040000:0007ffff fallback </p>
+<p>&nbsp;&nbsp;i.e.:<br/>
+&nbsp;&nbsp;startaddr:endaddr name </p>
 <p> All addresses are offsets within the file, not absolute addresses! If you only want to update the normal image in a ROM you can say: </p>
-<p> <code> flashrom &#8211;layout rom.layout &#8211;image normal -w agami_aruma.rom</code> </p>
+<p> <code> flashrom --layout rom.layout --image normal -w agami_aruma.rom</code> </p>
 <p> To update normal and fallback but leave the VGA BIOS alone, say: </p>
 <p> <code> flashrom -l rom.layout -i normal<br/>
  </code> <code> -i fallback -w agami_aruma.rom</code> </p>
 <p> Currently overlapping sections are not supported.</p>
-<dt><code>-i, &#8211;image &lt;name&gt;</code></dt>
+<dt><code>-i, --image &lt;name&gt;</code></dt>
 <dd>Only flash image <code>&lt;name&gt;</code> from flash layout.</dd>
-<dt><code>-L, &#8211;list-supported</code></dt>
+<dt><code>-L, --list-supported</code></dt>
 <dd>List the flash chips, chipsets, mainboards, and PCI card &quot;programmers&quot; supported by flashrom. </dd>
 <p> There are many unlisted boards which will work out of the box, without special support in flashrom. Please let us know if you can verify that other boards work or do not work out of the box. </p>
 <p> <code>IMPORTANT:</code> For verification you have to test an ERASE and/or WRITE operation, so make sure you only do that if you have proper means to recover from failure!</p>
-<dt><code>-z, &#8211;list-supported-wiki</code></dt>
-<dd>Same as <code>&#8211;list-supported</code>, but outputs the supported hardware in MediaWiki syntax, so that it can be easily pasted into the wiki page at <a rel="nofollow" href="http://www.flashrom.org/.">http://www.flashrom.org/.</a> Please note that MediaWiki output is not compiled in by default.</dd>
-<dt><code>-p, &#8211;programmer &lt;name&gt;[:parameter[,parameter[,parameter]]]</code></dt>
+<dt><code>-z, --list-supported-wiki</code></dt>
+<dd>Same as <code>--list-supported</code>, but outputs the supported hardware in MediaWiki syntax, so that it can be easily pasted into the wiki page at <a rel="nofollow" href="http://www.flashrom.org/.">http://www.flashrom.org/.</a> Please note that MediaWiki output is not compiled in by default.</dd>
+<dt><code>-p, --programmer &lt;name&gt;[:parameter[,parameter[,parameter]]]</code></dt>
 <dd>Specify the programmer device. Currently supported are: </dd>
 <p> <code>* internal</code> (default, for in-system flashing in the mainboard) </p>
 <p> <code>* dummy</code> (just prints all operations and accesses) </p>
@@ -88,9 +88,9 @@ description: "flashrom – detect, read, write, verify and erase flash chips"
 <p> <code>* rayer_spi</code> (for SPI flash ROMs attached to a RayeR parport based programmer) </p>
 <p> <code>* nicintel_spi</code> (for SPI flash ROMs attached to an Intel Gigabit network cards) </p>
 <p> Some programmers have optional or mandatory parameters which are described in detail in the <code>PROGRAMMER SPECIFIC INFO</code> section. Support for some programmers can be disabled at compile time. <code>flashrom -h</code> lists all supported programmers.</p>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show a help text and exit.</dd>
-<dt><code>-R, &#8211;version</code></dt>
+<dt><code>-R, --version</code></dt>
 <dd>Show version information and exit.</dd></dl>
 <h2>Programmer Specific Info</h2>
 <p>Some programmer drivers accept further parameters to set programmer-specific parameters. These parameters are separated from the programmer name by a colon. While some programmers take arguments at fixed positions, other programmers use a key/value interface in which the key and value is separated by an equal sign and different pairs are separated by a comma or a colon.</p>

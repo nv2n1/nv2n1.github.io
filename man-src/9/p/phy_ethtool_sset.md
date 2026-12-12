@@ -13,8 +13,7 @@ description: "phy_ethtool_sset – generic ethtool sset function, handles all th
 <h2>Arguments</h2>
 <p><i>phydev</i></p>
 <dl>
-<dd>
-</dd><dd>target phy_device struct</dd></dl>
+<dd>target phy_device struct</dd></dl>
 <p> <i>cmd</i></p>
 <dl>
 <dd>ethtool_cmd</dd></dl>

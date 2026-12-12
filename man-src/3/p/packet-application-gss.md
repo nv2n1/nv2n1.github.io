@@ -11,7 +11,7 @@ description: "packet.application.gss – GSS module"
 <h2>Description</h2>
 <p>Decode GSS layers. </p>
 <p> NOTE:<br/>
-&nbsp;<wbr>&nbsp;<wbr>Only procedures RPCSEC_GSS_INIT and RPCSEC_GSS_DATA are supported</p>
+&nbsp;&nbsp;Only procedures RPCSEC_GSS_INIT and RPCSEC_GSS_DATA are supported</p>
 <h2>Classes</h2>
 <h3>class GSS(baseobj.BaseObj)</h3>
 <pre>GSS Data object

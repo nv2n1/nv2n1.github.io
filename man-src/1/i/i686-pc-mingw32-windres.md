@@ -29,64 +29,52 @@ description: "windres – manipulate Windows resources."
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-i</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>&#8211;input</code> <i>filename</i></dt>
+<dt><code>--input</code> <i>filename</i></dt>
 <dd> The name of the input file. If this option is not used, then <code>windres</code> will use the first non-option argument as the input file name. If there are no non-option arguments, then <code>windres</code> will read from standard input. <code>windres</code> can not read a COFF file from standard input.</dd>
 <dt><code>-o</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>&#8211;output</code> <i>filename</i></dt>
+<dt><code>--output</code> <i>filename</i></dt>
 <dd> The name of the output file. If this option is not used, then <code>windres</code> will use the first non-option argument, after any used for the input file name, as the output file name. If there is no non-option argument, then <code>windres</code> will write to standard output. <code>windres</code> can not write a COFF file to standard output. Note, for compatibility with <code>rc</code> the option <code>-fo</code> is also accepted, but its use is not recommended.</dd>
 <dt><code>-J</code> <i>format</i></dt>
-<dd>
-</dd><dt><code>&#8211;input-format</code> <i>format</i></dt>
+<dt><code>--input-format</code> <i>format</i></dt>
 <dd> The input format to read. <i>format</i> may be <code>res</code>, <code>rc</code>, or <code>coff</code>. If no input format is specified, <code>windres</code> will guess, as described above.</dd>
 <dt><code>-O</code> <i>format</i></dt>
-<dd>
-</dd><dt><code>&#8211;output-format</code> <i>format</i></dt>
+<dt><code>--output-format</code> <i>format</i></dt>
 <dd> The output format to generate. <i>format</i> may be <code>res</code>, <code>rc</code>, or <code>coff</code>. If no output format is specified, <code>windres</code> will guess, as described above.</dd>
 <dt><code>-F</code> <i>target</i></dt>
-<dd>
-</dd><dt><code>&#8211;target</code> <i>target</i></dt>
-<dd> Specify the BFD format to use for a COFF file as input or output. This is a BFD target name; you can use the <code>&#8211;help</code> option to see a list of supported targets. Normally <code>windres</code> will use the default format, which is the first one listed by the <code>&#8211;help</code> option.</dd>
-<dt><code>&#8211;preprocessor</code> <i>program</i></dt>
+<dt><code>--target</code> <i>target</i></dt>
+<dd> Specify the BFD format to use for a COFF file as input or output. This is a BFD target name; you can use the <code>--help</code> option to see a list of supported targets. Normally <code>windres</code> will use the default format, which is the first one listed by the <code>--help</code> option.</dd>
+<dt><code>--preprocessor</code> <i>program</i></dt>
 <dd> When <code>windres</code> reads an <tt>&quot;rc&quot;</tt> file, it runs it through the C preprocessor first. This option may be used to specify the preprocessor to use, including any leading arguments. The default preprocessor argument is <tt>&quot;gcc -E -xc-header -DRC_INVOKED&quot;</tt>.</dd>
 <dt><code>-I</code> <i>directory</i></dt>
-<dd>
-</dd><dt><code>&#8211;include-dir</code> <i>directory</i></dt>
+<dt><code>--include-dir</code> <i>directory</i></dt>
 <dd> Specify an include directory to use when reading an <tt>&quot;rc&quot;</tt> file. <code>windres</code> will pass this to the preprocessor as an <code>-I</code> option. <code>windres</code> will also search this directory when looking for files named in the <tt>&quot;rc&quot;</tt> file. If the argument passed to this command matches any of the supported <i>formats</i> (as described in the <code>-J</code> option), it will issue a deprecation warning, and behave just like the <code>-J</code> option. New programs should not use this behaviour. If a directory happens to match a <i>format</i>, simple prefix it with <code>./</code> to disable the backward compatibility.</dd>
 <dt><code>-D</code> <i>target</i></dt>
-<dd>
-</dd><dt><code>&#8211;define</code> <i>sym</i><code>[=</code><i>val</i><code>]</code></dt>
+<dt><code>--define</code> <i>sym</i><code>[=</code><i>val</i><code>]</code></dt>
 <dd> Specify a <code>-D</code> option to pass to the preprocessor when reading an <tt>&quot;rc&quot;</tt> file.</dd>
 <dt><code>-U</code> <i>target</i></dt>
-<dd>
-</dd><dt><code>&#8211;undefine</code> <i>sym</i></dt>
+<dt><code>--undefine</code> <i>sym</i></dt>
 <dd> Specify a <code>-U</code> option to pass to the preprocessor when reading an <tt>&quot;rc&quot;</tt> file.</dd>
 <dt><code>-r</code></dt>
 <dd> Ignored for compatibility with rc.</dd>
 <dt><code>-v</code></dt>
 <dd> Enable verbose mode. This tells you what the preprocessor is if you didn&#8217;t specify one.</dd>
 <dt><code>-c</code> <i>val</i></dt>
-<dd>
-</dd><dt><code>&#8211;codepage</code> <i>val</i></dt>
+<dt><code>--codepage</code> <i>val</i></dt>
 <dd> Specify the default codepage to use when reading an <tt>&quot;rc&quot;</tt> file. <i>val</i> should be a hexadecimal prefixed by <code>0x</code> or decimal codepage code. The valid range is from zero up to 0xffff, but the validity of the codepage is host and configuration dependent.</dd>
 <dt><code>-l</code> <i>val</i></dt>
-<dd>
-</dd><dt><code>&#8211;language</code> <i>val</i></dt>
+<dt><code>--language</code> <i>val</i></dt>
 <dd> Specify the default language to use when reading an <tt>&quot;rc&quot;</tt> file. <i>val</i> should be a hexadecimal language code. The low eight bits are the language, and the high eight bits are the sublanguage.</dd>
-<dt><code>&#8211;use-temp-file</code></dt>
+<dt><code>--use-temp-file</code></dt>
 <dd> Use a temporary file to instead of using popen to read the output of the preprocessor. Use this option if the popen implementation is buggy on the host (eg., certain non-English language versions of Windows 95 and Windows 98 are known to have buggy popen where the output will instead go the console).</dd>
-<dt><code>&#8211;no-use-temp-file</code></dt>
+<dt><code>--no-use-temp-file</code></dt>
 <dd> Use popen, not a temporary file, to read the output of the preprocessor. This is the default behaviour.</dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Prints a usage summary.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Prints the version number for <code>windres</code>.</dd>
-<dt><code>&#8211;yydebug</code></dt>
+<dt><code>--yydebug</code></dt>
 <dd> If <code>windres</code> is compiled with <tt>&quot;YYDEBUG&quot;</tt> defined as <tt>1</tt>, this will turn on parser debugging.</dd>
 <dt><code>@</code><i>file</i></dt>
 <dd> Read command-line options from <i>file</i>. The options read are inserted in place of the original @<i>file</i> option. If <i>file</i> does not exist, or cannot be read, then the option will be treated literally, and not removed. </dd>

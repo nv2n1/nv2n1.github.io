@@ -44,8 +44,7 @@ void config_perror(const char *string);
 <h2>Description</h2>
 <p>The functions are a fairly extensible system of parsing various configuration files at the run time of an application. The configuration file flow is broken into the following phases:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Registration of handlers.</dd>
 <dt>2.</dt>
@@ -70,8 +69,7 @@ void config_perror(const char *string);
 <dt><code>register_config_handler()</code></dt>
 <dd>The <code>handler()</code> function above could be registered for the configuration file <i>snmp.conf,</i> with the token <i>genericToken</i> and the help string (discussed later) <i>ARG1 [ARG2]</i> using the following call to the <code>register_config_handler()</code> function:</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>register_config_handler(&quot;snmp&quot;, &quot;genericToken&quot;, handler, NULL, &quot;ARG1 [ARG2]&quot;);</dd></dl>
 </dl>
 <dl>
@@ -81,10 +79,8 @@ void config_perror(const char *string);
 <dt><code>unregister_config_handler()</code></dt>
 <dd>Removes the registered configuration handler for the <i>filePrefix</i> and <i>token</i>. </dd>
 <dt><code>register_app_config_handler()</code></dt>
-<dd>
-</dd><dt><code>register_app_premib_handler()</code></dt>
-<dd>
-</dd><dt><code>unregister_app_config_handler()</code></dt>
+<dt><code>register_app_premib_handler()</code></dt>
+<dt><code>unregister_app_config_handler()</code></dt>
 <dd>These functions are analagous to <code>register_config_handler()</code>, <code>register_premib_handler()</code> and <code>unregister_config_handler()</code> but don&#8217;t require the file type argument (which is filled in by the application). It is intended that MIB modules written for the agent use these functions to allow the agent to have more control over which configuration files are read (typically the <i>snmpd.conf</i> files).</dd></dl>
 <h2>Help Strings</h2>
 <p>The <i>usageLine</i> parameter passed to <code>register_config_handler()</code> and similar calls, is used to display help information when the <code>read_config_print_usage()</code> function is called. This function is used by all of the applications when the <code>-H</code> flag is passed on the command line. It prints a summary of all of the configuration file lines, and the associated files, that the configuration system understands. The <i>usageLine</i> parameter should be a list of arguments expected after the token, and not a lengthy description (which should go into a manual page instead). The <i>lead</i> prefix will be prepended to each line that the function prints to stderr, where it displays its output. </p>

@@ -84,9 +84,9 @@ description: "Further options for FSVS. – FSVS understands some other options,
 <p>Using the commandline: </p>
 <pre> fsvs -o path=environment
  fsvs -opath=environment</pre>
-<p>&nbsp;<wbr>Using environment variables:&nbsp;<wbr> </p>
+<p>&nbsp;Using environment variables:&nbsp; </p>
 <pre> FSVS_PATH=absolute fsvs st</pre>
-<p>&nbsp;<wbr>A configuration file:&nbsp;<wbr> </p>
+<p>&nbsp;A configuration file:&nbsp; </p>
 <pre> # FSVS configuration file
  path=wcroot</pre>
 <h2>Displaying paths</h2>
@@ -94,31 +94,31 @@ description: "Further options for FSVS. – FSVS understands some other options,
 <p> There are several possible settings, of which one can be chosen via the path option. </p>
 <dl>
 <dt>*</dt>
-<dd>&nbsp;<wbr>wcroot&nbsp;<wbr> </dd>
-<p>&nbsp;<wbr>This is the old, traditional FSVS setting, where all paths are printed relative to the working copy root.</dl>
+<dd>&nbsp;wcroot&nbsp; </dd>
+<p>&nbsp;This is the old, traditional FSVS setting, where all paths are printed relative to the working copy root.</dl>
 <dl>
 <dt>*</dt>
-<dd>&nbsp;<wbr>parameter&nbsp;<wbr> </dd>
-<p>&nbsp;<wbr>With this setting FSVS works like most other programs &#8211; it uses the first best-matching parameter given by the user, and appends the rest of the path. </p>
-<p>&nbsp;<wbr>This is the new default.&nbsp;<wbr></dl>
+<dd>&nbsp;parameter&nbsp; </dd>
+<p>&nbsp;With this setting FSVS works like most other programs &#8211; it uses the first best-matching parameter given by the user, and appends the rest of the path. </p>
+<p>&nbsp;This is the new default.&nbsp;</dl>
 <p> <code>Note:</code></p>
 <dl>
 <dd>Internally FSVS still first parses all arguments, and then does a single run through the entries. So if some entry matches more than one parameter, it is printed using the first.
 </dd></dl>
 <dl>
 <dt>*</dt>
-<dd>&nbsp;<wbr>absolute&nbsp;<wbr> </dd>
-<p>&nbsp;<wbr>All paths are printed in absolute form. This is useful if you want to paste them into other consoles without worrying whether the current directory matches.&nbsp;<wbr></dl>
+<dd>&nbsp;absolute&nbsp; </dd>
+<p>&nbsp;All paths are printed in absolute form. This is useful if you want to paste them into other consoles without worrying whether the current directory matches.&nbsp;</dl>
 <p> The next two are nearly identical to absolute, but the beginning of paths are substituted by environment variables. This makes sense if you want the advantage of full paths, but have some of them abbreviated. </p>
 <dl>
 <dt>*</dt>
-<dd>&nbsp;<wbr>environment&nbsp;<wbr> </dd>
-<p>&nbsp;<wbr>Match variables to directories after reading the known entries, and use this cached information. This is faster, but might miss the best case if new entries are found&nbsp;<wbr>(which would not be checked against possible longer hits).&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Furthermore, as this works via associating environment variables to entries, the environment variables must at least match the working copy base &#8211; shorter paths won&#8217;t be substituted.&nbsp;<wbr></p>
+<dd>&nbsp;environment&nbsp; </dd>
+<p>&nbsp;Match variables to directories after reading the known entries, and use this cached information. This is faster, but might miss the best case if new entries are found&nbsp;(which would not be checked against possible longer hits).&nbsp; </p>
+<p>&nbsp;Furthermore, as this works via associating environment variables to entries, the environment variables must at least match the working copy base &#8211; shorter paths won&#8217;t be substituted.&nbsp;</p>
 <dt>*</dt>
 <dd>full-environment </dd>
-<p>&nbsp;<wbr>Check for matches just before printing the path.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>This is slower, but find the best fit.&nbsp;<wbr></dl>
+<p>&nbsp;Check for matches just before printing the path.&nbsp; </p>
+<p>&nbsp;This is slower, but find the best fit.&nbsp;</dl>
 <p> <code>Note:</code></p>
 <dl>
 <dd>The string of the environment variables must match a directory name; the filename is always printed literally, and partial string matches are not allowed. Feedback wanted. </dd>
@@ -201,7 +201,7 @@ $ fsvs -o path=parameters st X11 /etc/X11/xinit</pre>
 <dl>
 <dt>*</dt>
 <dd>The internal data paths derived from $FSVS_WAA and $FSVS_CONF use the value given for softroot as a base directory, if they do not already start with it. </dd>
-<p>&nbsp;<wbr>(If that creates a conflict for you, eg. in that you want to use&nbsp;<wbr>/var as the softroot, and your&nbsp;<wbr>$FSVS_WAA should be&nbsp;<wbr>/var/fsvs, you can make the string comparison fail by using&nbsp;<wbr>/./var for either path.)</dl>
+<p>&nbsp;(If that creates a conflict for you, eg. in that you want to use&nbsp;/var as the softroot, and your&nbsp;$FSVS_WAA should be&nbsp;/var/fsvs, you can make the string comparison fail by using&nbsp;/./var for either path.)</dl>
 <dl>
 <dt>*</dt>
 <dd>When a directory name for $FSVS_CONF or $FSVS_WAA is derived from some file path, the part matching softroot is cut off, so that the generated names match the situation after rebooting.</dd></dl>
@@ -251,9 +251,9 @@ $ fsvs -o path=parameters st X11 /etc/X11/xinit</pre>
 <pre> author=unknown
  author=$LOGNAME
  author=$SUDO_USER</pre>
-<p>&nbsp;<wbr>where the last non-empty value is taken;&nbsp;<wbr>and if your .authorized_keys has lines like&nbsp;<wbr> </p>
+<p>&nbsp;where the last non-empty value is taken;&nbsp;and if your .authorized_keys has lines like&nbsp; </p>
 <pre> environment='FSVS_AUTHOR=some_user' ssh-rsa ...</pre>
-<p>&nbsp;<wbr>that would override the config values. </p>
+<p>&nbsp;that would override the config values. </p>
 <p> <code>Note:</code></p>
 <dl>
 <dd>Your sshd_config needs the PermitUserEnvironment setting; you can also take a look at the AcceptEnv and SendEnv documentation.</dd></dl>
@@ -311,8 +311,8 @@ ef cpfd &#8216;copyfrom-detect&#8217;</h2>
 <p> <code>Note:</code></p>
 <dl>
 <dd>As there&#8217;s no known <i>good</i> version after this renaming, a zero byte file gets created. </dd>
-<p>&nbsp;<wbr>Any&nbsp;<wbr><code>resolve</code>&nbsp;<wbr>or&nbsp;<wbr><code>revert</code>&nbsp;<wbr>command would make that current, and the changes that are kept in&nbsp;<wbr><i>filename</i>.mine would be lost!&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>You could only&nbsp;<wbr><code>revert</code>&nbsp;<wbr>to the last repository version, ie. the data of&nbsp;<wbr><i>filename</i>.r<i>XXX</i>.</dl>
+<p>&nbsp;Any&nbsp;<code>resolve</code>&nbsp;or&nbsp;<code>revert</code>&nbsp;command would make that current, and the changes that are kept in&nbsp;<i>filename</i>.mine would be lost!&nbsp; </p>
+<p>&nbsp;You could only&nbsp;<code>revert</code>&nbsp;to the last repository version, ie. the data of&nbsp;<i>filename</i>.r<i>XXX</i>.</dl>
 <dl>
 <dt>*</dt>
 <dd>merge &#8211; Call the program merge with the common ancestor, the local and the remote version.</dd></dl>
@@ -341,4 +341,4 @@ ef cpfd &#8216;copyfrom-detect&#8217;</h2>
 <p> The default value is $FSVS_CONF/auth/. </p>
 <p> /etc/fsvs/config could have eg. </p>
 <pre> config_dir=/root/.subversion</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

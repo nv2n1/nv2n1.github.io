@@ -18,7 +18,7 @@ description: "hugs, runhugs, ffihugs – Hugs 98, functional programming system"
 <p> The interpreter is started using the <i>hugs</i> command. After processing options, it loads the standard module <code>Prelude</code> and any other modules listed on the command line. </p>
 <p> Each Haskell module is stored in a separate file. When loading a module <i>name</i>, <i>Hugs</i> replaces each `<code>.</code>&#8216; in <i>name</i> with a `<code>/</code>&#8216; and looks in each of the directories on its search path (see <code>-P</code> under <code>OPTIONS</code>) for the files <i>name</i><code>.hs</code> and <i>name</i><code>.lhs</code>. (The recognized suffixes may be changed using the <code>-S</code> option, described under <code>OPTIONS</code>.) It also tries <i>name</i> as a literal filename. Files ending in &quot;<code>.lhs</code>&quot; are treated as literate scripts.</p>
 <h2>OPTIONS</h2>
-<p> Some options are toggled with <code>+</code> or <code>&#8211;</code> to turn them on or off, respectively.</p>
+<p> Some options are toggled with <code>+</code> or <code>--</code> to turn them on or off, respectively.</p>
 <h3>Language conformance</h3>
 <dl>
 <dt><code>+98</code></dt>
@@ -58,7 +58,7 @@ description: "hugs, runhugs, ffihugs – Hugs 98, functional programming system"
 <dt><code>+I</code></dt>
 <dd> Display results of IO programs (default: off)</dd></dl>
 <h3>Parameters</h3>
-<p> Other options (in which <code>&#8211;</code> could be replaced by <code>+</code>, the choice making no difference) are:</p>
+<p> Other options (in which <code>--</code> could be replaced by <code>+</code>, the choice making no difference) are:</p>
 <dl>
 <dt><code>-h</code><i>num</i></dt>
 <dd> Set heap size (cannot be changed within <i>Hugs</i>; default: 250K)</dd>
@@ -70,8 +70,7 @@ description: "hugs, runhugs, ffihugs – Hugs 98, functional programming system"
 <dd> Set search path for source files to <i>str</i>, which should be a colon-separated list of directories. A null entry in this list will be replaced by the previous search path; a null <i>str</i> means the default path. Any occurrence of <code>{Hugs}</code> in this string is expanded to the Hugs library directory, namely <code>/usr/lib64/hugs</code>. Similarly, <code>{Home}</code> is expanded to your home directory (the value of the <code>HOME</code> environment variable). An entry of the form `<i>directory</i><code>/*</code>&#8216; means all the immediate subdirectories of <i>directory</i>. The default value is</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>.:{Home}/lib/hugs/packages/*:/usr/local/lib/hugs/packages/*:{Hugs}/packages/*</code></dd></dl>
+<dd> <code>.:{Home}/lib/hugs/packages/*:/usr/local/lib/hugs/packages/*:{Hugs}/packages/*</code></dd></dl>
 </dl>
 <dt><code>-S</code><i>str</i></dt>
 <dd> Set the colon-separated list of source file suffixes to <i>str</i> (default: <code>.hs:.lhs</code>). A null entry in this list will be replaced by the previous suffix list; a null <i>str</i> means the default list.</dd>
@@ -131,7 +130,7 @@ description: "hugs, runhugs, ffihugs – Hugs 98, functional programming system"
 <h2>STANDALONE PROGRAMS</h2>
 <p> The <i>runhugs</i> command is an interpreter for an executable Hugs script, which must contain a Haskell <code>Main</code> module. For example, the executable file <code>hello</code> might contain the lines </p>
 <pre>
-<dl><dt></dt><dd><code>#!/usr/bin/runhugs +l
+<dl><dd><code>#!/usr/bin/runhugs +l
 &gt; module Main where
 &gt; main = putStr &quot;Hello, World
 &quot;</code>
@@ -142,15 +141,13 @@ description: "hugs, runhugs, ffihugs – Hugs 98, functional programming system"
 <h2>C INTERFACE</h2>
 <p> On architectures that support dynamic linking, <i>Hugs</i> implements the part of the <i>Haskell 98 Foreign Function Interface</i> (FFI) that allows Haskell functions to call C routines. (On the x86, PowerPC and Sparc architectures, all <code>foreign import</code>s are supported; on others, only <code>static</code> imports are provided.) Modules containing such <code>foreign</code> declarations must be compiled using the <i>ffihugs</i> command before use with <code>hugs</code>. Additional arguments for the C compiler may be supplied via <i>compiler_argument</i>s. For example, suppose you have some C functions in <code>test.c</code> and some FFI declarations for those functions in <code>Test.hs</code> and the code in <code>test.c</code> needs to be compiled with <code>-lm</code>. Then you would compile the module with the command</p>
 <dl>
-<dt>
-</dt><dd> <code>ffihugs Test.hs test.c -lm </code></dd></dl>
+<dd> <code>ffihugs Test.hs test.c -lm </code></dd></dl>
 <p> which generates an object file <code>Test.so</code>. Then when <i>hugs</i> loads <code>Test.hs</code>, it will also load <code>Test.so</code>. </p>
 <p> In the standard FFI, each <code>foreign import</code> declaration should name a C header file containing the prototype of the function. Because this is often cumbersome, <code>ffihugs</code> provides the following additional option:</p>
 <dl>
 <dt><code>-i</code><i>str</i></dt>
 <dd> Specify an include for the generated C file. The include string should be something that can follow &quot;<code>#include</code>&quot; in a C program, as in</dd>
-<dt>
-</dt><dd> <code>ffihugs &#8216;-i&lt;math.h&gt;&#8217; &#8216;-i&quot;mydefs.h&quot;&#8217; Test.hs test.c -lm</code></dd></dl>
+<dd> <code>ffihugs &#8216;-i&lt;math.h&gt;&#8217; &#8216;-i&quot;mydefs.h&quot;&#8217; Test.hs test.c -lm</code></dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>HUGSFLAGS</code></dt>

@@ -40,55 +40,52 @@ description: "virt-dib – Run diskimage-builder elements"
 <p> This builds a ramdisk for the Ironic OpenStack component based on the Ubuntu distribution.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help.</dd>
 <dt><code>-B</code> PATH</dt>
 <dd> Set the path to the library directory of <tt>&quot;diskimage-builder&quot;</tt>. This is usually the <i>lib</i> subdirectory in the sources and when installed, and <i>/usr/share/diskimage-builder/lib</i> when installed in <i>/usr</i>. </dd>
 <p> This parameter is <code>mandatory</code>, as virt-dib needs to provide it for the elements (as some of them might use scripts in it). Virt-dib itself does not make use of the library directory.</p>
-<dt><code>&#8211;arch</code> ARCHITECTURE</dt>
+<dt><code>--arch</code> ARCHITECTURE</dt>
 <dd> Use the specified architecture for the output image. The default value is the same as the host running virt-dib. </dd>
 <p> Right now this option does nothing more than setting the <tt>&quot;ARCH&quot;</tt> environment variable for the elements, and it&#8217;s up to them to produce an image for the requested architecture.</p>
-<dt><code>&#8211;colors</code></dt>
-<dd>
-</dd><dt><code>&#8211;colours</code></dt>
+<dt><code>--colors</code></dt>
+<dt><code>--colours</code></dt>
 <dd> Use ANSI colour sequences to colourize messages. This is the default when the output is a tty. If the output of the program is redirected to a file, ANSI colour sequences are disabled unless you use this option.</dd>
-<dt><code>&#8211;debug</code> LEVEL</dt>
+<dt><code>--debug</code> LEVEL</dt>
 <dd> Set the debug level to <tt>&quot;LEVEL&quot;</tt>, which is a non-negative integer number. The default is <tt>0</tt>. </dd>
 <p> This debug level is different than what <i>-x</i> and <i>-v</i> set, and it increases the debugging information printed out. Specifically, this sets the <tt>&quot;DIB_DEBUG_TRACE&quot;</tt>, and any value &gt; <tt>0</tt> enables tracing in the scripts executed.</p>
-<dt><code>&#8211;drive</code> DISK</dt>
+<dt><code>--drive</code> DISK</dt>
 <dd> Add the specified disk to be used as helper drive where to cache files of the elements, like disk images, distribution packages, etc. </dd>
 <p> See &#8220;HELPER DRIVE&#8221;.</p>
 <dt><code>-p</code> PATH</dt>
-<dd>
-</dd><dt><code>&#8211;element-path</code> PATH</dt>
+<dt><code>--element-path</code> PATH</dt>
 <dd> Add a new path with elements. Paths are used in the same order as the <i>-p</i> parameters appear, so a path specified first is looked first, and so on. </dd>
 <p> Obviously, it is recommended to add the path to the own elements of <tt>&quot;diskimage-builder&quot;</tt>, as most of the other elements will rely on them.</p>
-<dt><code>&#8211;extra-packages</code> PACKAGE,&#8230;</dt>
+<dt><code>--extra-packages</code> PACKAGE,&#8230;</dt>
 <dd> Install additional packages in the image being built. </dd>
 <p> This relies on the <tt>&quot;install-packages&quot;</tt> binary provided by the package management elements. </p>
 <p> This option can be specified multiple times, each time with multiple packages separated by comma.</p>
-<dt><code>&#8211;envvar</code> VARIABLE</dt>
-<dd>
-</dd><dt><code>&#8211;envvar</code> VARIABLE=VALUE</dt>
+<dt><code>--envvar</code> VARIABLE</dt>
+<dt><code>--envvar</code> VARIABLE=VALUE</dt>
 <dd> Carry or set an environment variable for the elements. </dd>
 <p> See &#8220;ENVIRONMENT VARIABLES&#8221; below for more information on the interaction and usage of environment variables. </p>
 <p> This option can be used in two ways:</p>
 <dl>
 <dl>
-<dt><code>&#8211;envvar</code> VARIABLE</dt>
+<dt><code>--envvar</code> VARIABLE</dt>
 <dd> Carry the environment variable <tt>&quot;VARIABLE&quot;</tt>. If it is not set, nothing is exported to the elements.</dd>
-<dt><code>&#8211;envvar</code> VARIABLE=VALUE</dt>
+<dt><code>--envvar</code> VARIABLE=VALUE</dt>
 <dd> Set the environment variable <tt>&quot;VARIABLE&quot;</tt> with value <tt>&quot;VALUE&quot;</tt> for the elements, regardless whether an environment variable with the same name exists. </dd>
 <p> This can be useful to pass environment variable without exporting them in the environment where virt-dib runs.</dl>
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;exclude-element</code> ELEMENT</dt>
+<dt><code>--exclude-element</code> ELEMENT</dt>
 <dd> Ignore the specified element.</dd>
-<dt><code>&#8211;exclude-script</code> SCRIPT</dt>
+<dt><code>--exclude-script</code> SCRIPT</dt>
 <dd> Ignore any element script named <tt>&quot;SCRIPT&quot;</tt>, whichever element it is in. </dd>
 <p> This can be useful in case some script does not run well with virt-dib, for example when they really need <tt>&quot;diskimage-builder&quot;</tt>&#8216;s environment.</p>
-<dt><code>&#8211;formats</code> FORMAT,&#8230;</dt>
+<dt><code>--formats</code> FORMAT,&#8230;</dt>
 <dd> Set the list of output formats, separating them with comma. </dd>
 <p> Supported formats are:</p>
 <dl>
@@ -105,40 +102,38 @@ description: "virt-dib – Run diskimage-builder elements"
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;fs-type</code> FILESYSTEM</dt>
+<dt><code>--fs-type</code> FILESYSTEM</dt>
 <dd> Set the filesystem type to use for the root filesystem. The default is <tt>&quot;ext4&quot;</tt>. </dd>
 <p> See also &#8220;guestfs_filesystem_available&#8221; in <i>guestfs</i>(3).</p>
-<dt><code>&#8211;image-cache</code> DIRECTORY</dt>
+<dt><code>--image-cache</code> DIRECTORY</dt>
 <dd> Set the path in the host where cache the resources used by the elements of the <tt>&quot;extra-data.d&quot;</tt> phase. The default is <i>~/.cache/image-create</i>. </dd>
 <p> Please note that most of the resources fetched after <tt>&quot;extra-data&quot;</tt> will be cached in the helper drive specified with <i>&#8211;drive</i>; see also &#8220;HELPER DRIVE&#8221;.</p>
-<dt><code>&#8211;install-type</code> TYPE</dt>
+<dt><code>--install-type</code> TYPE</dt>
 <dd> Specify the default installation type. Defaults to <tt>&quot;source&quot;</tt>. </dd>
 <p> Set to <tt>&quot;package&quot;</tt> to use package based installations by default.</p>
-<dt><code>&#8211;machine-readable</code></dt>
+<dt><code>--machine-readable</code></dt>
 <dd> This option is used to make the output more machine friendly when being parsed by other programs. See &#8220;MACHINE READABLE OUTPUT&#8221; below.</dd>
 <dt><code>-m</code> MB</dt>
-<dd>
-</dd><dt><code>&#8211;memsize</code> MB</dt>
+<dt><code>--memsize</code> MB</dt>
 <dd> Change the amount of memory allocated to the appliance. Increase this if you find that the virt-dib execution runs out of memory. </dd>
 <p> The default can be found with this command: </p>
 <pre>
  guestfish get-memsize
 </pre>
-<dt><code>&#8211;mkfs-options</code> &quot;OPTION STRING&quot;</dt>
+<dt><code>--mkfs-options</code> &quot;OPTION STRING&quot;</dt>
 <dd> Add the specified options to <i><a href="/docs/linux/man/1-mkfs/">mkfs</a></i>(1), to be able to fine-tune the root filesystem creation. Note that this is not possible to override the filesystem type. </dd>
 <p> You should use <i>&#8211;mkfs-options</i> at most once. To pass multiple options, separate them with space, eg: </p>
 <pre>
  virt-dib ... --mkfs-options '-O someopt -I foo'
 </pre>
-<dt><code>&#8211;network</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-network</code></dt>
+<dt><code>--network</code></dt>
+<dt><code>--no-network</code></dt>
 <dd> Enable or disable network access from the guest during the installation. </dd>
 <p> Enabled is the default. Use <i>&#8211;no-network</i> to disable access. </p>
 <p> The network only allows outgoing connections and has other minor limitations. See &#8220;NETWORK&#8221; in <i><a href="/docs/linux/man/1-virt-rescue/">virt-rescue</a></i>(1). </p>
 <p> This does not affect whether the guest can access the network once it has been booted, because that is controlled by your hypervisor or cloud environment and has nothing to do with virt-dib. </p>
 <p> If you use <i>&#8211;no-network</i>, then the environment variable <tt>&quot;DIB_OFFLINE&quot;</tt> is set to <tt>1</tt>, signaling the elements that they should use only cached resources when available. Note also that, unlike with <tt>&quot;diskimage-builder&quot;</tt> where elements may still be able to access to the network even with <tt>&quot;DIB_OFFLINE=&quot;</tt>, under virt-dib network will be fully unaccessible.</p>
-<dt><code>&#8211;name</code> NAME</dt>
+<dt><code>--name</code> NAME</dt>
 <dd> Set the name of the output image file. The default is <tt>&quot;image&quot;</tt>. </dd>
 <p> According to the chosen name, there will be the following in the current directory:</p>
 <dl>
@@ -151,46 +146,43 @@ description: "virt-dib – Run diskimage-builder elements"
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;no-delete-on-failure</code></dt>
+<dt><code>--no-delete-on-failure</code></dt>
 <dd> Don&#8217;t delete the output files on failure to build. You can use this to debug failures to run scripts. </dd>
 <p> The default is to delete the output file if virt-dib fails (or, for example, some script that it runs fails).</p>
 <dt><code>-q</code></dt>
-<dd>
-</dd><dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Don&#8217;t print ordinary progress messages.</dd>
-<dt><code>&#8211;qemu-img-options</code> option[,option,&#8230;]</dt>
+<dt><code>--qemu-img-options</code> option[,option,&#8230;]</dt>
 <dd> Pass <i>&#8211;qemu-img-options</i> option(s) to the <i><a href="/docs/linux/man/1-qemu-img/">qemu-img</a></i>(1) command to fine-tune the output format. Options available depend on the output format (see <i>&#8211;formats</i>) and the installed version of the qemu-img program. </dd>
 <p> You should use <i>&#8211;qemu-img-options</i> at most once. To pass multiple options, separate them with commas, eg: </p>
 <pre>
  virt-dib ... --qemu-img-options cluster_size=512,preallocation=metadata ...
 </pre>
-<dt><code>&#8211;ramdisk</code></dt>
+<dt><code>--ramdisk</code></dt>
 <dd> Set the ramdisk building mode. </dd>
 <p> See &#8220;RAMDISK BUILDING&#8221;.</p>
-<dt><code>&#8211;ramdisk-element</code> NAME</dt>
+<dt><code>--ramdisk-element</code> NAME</dt>
 <dd> Set the name for the additional element added in ramdisk building mode. The default is <tt>&quot;ramdisk&quot;</tt>. </dd>
 <p> See &#8220;RAMDISK BUILDING&#8221;.</p>
-<dt><code>&#8211;root-label</code> LABEL</dt>
+<dt><code>--root-label</code> LABEL</dt>
 <dd> Set the label for the root filesystem in the created image. </dd>
 <p> Please note that some filesystems have different restrictions on the length of their labels; for example, on <tt>&quot;ext2/3/4&quot;</tt> filesystems labels cannot be longer than 16 characters, while on <tt>&quot;xfs&quot;</tt> they have at most 12 characters. </p>
 <p> The default depends on the actual filesystem for the root partition (see <i>&#8211;fs-type</i>): on <tt>&quot;xfs&quot;</tt> is <tt>&quot;img-rootfs&quot;</tt>, while <tt>&quot;cloudimg-rootfs&quot;</tt> on any other filesystem.</p>
-<dt><code>&#8211;size</code> SIZE</dt>
+<dt><code>--size</code> SIZE</dt>
 <dd> Select the size of the output disk, where the size can be specified using common names such as <tt>&quot;32G&quot;</tt> (32 gigabytes) etc. The default size is <tt>&quot;5G&quot;</tt>. </dd>
 <p> To specify size in bytes, the number must be followed by the lowercase letter <i>b</i>, eg: <tt>&quot;--size 10737418240b&quot;</tt>. </p>
 <p> See also <i><a href="/docs/linux/man/1-virt-resize/">virt-resize</a></i>(1) for resizing partitions of an existing disk image.</p>
-<dt><code>&#8211;skip-base</code></dt>
+<dt><code>--skip-base</code></dt>
 <dd> Skip the inclusion of the <tt>&quot;base&quot;</tt> element.</dd>
-<dt><code>&#8211;smp</code> N</dt>
+<dt><code>--smp</code> N</dt>
 <dd> Enable N ≥ 2 virtual CPUs for scripts to use.</dd>
 <dt><code>-u</code></dt>
 <dd> Do not compress resulting qcow2 images. The default is to compress them.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enable debugging messages.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version number and exit.</dd>
 <dt><code>-x</code></dt>
 <dd> Enable tracing of libguestfs API calls.</dd></dl>

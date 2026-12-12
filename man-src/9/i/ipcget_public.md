@@ -13,8 +13,7 @@ description: "ipcget_public – get an ipc object or create a new one"
 <h2>Arguments</h2>
 <p><i>ns</i></p>
 <dl>
-<dd>
-</dd><dd>ipc namespace</dd></dl>
+<dd>ipc namespace</dd></dl>
 <p> <i>ids</i></p>
 <dl>
 <dd>ipc identifier set</dd></dl>

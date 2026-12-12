@@ -4,6 +4,7 @@ name: "streqvcmp"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-streqvcmp/"
+description: "streqvcmp - compare two strings with an equivalence mapping"
 ---
 
 streqvcmp - compare two strings with an equivalence mapping

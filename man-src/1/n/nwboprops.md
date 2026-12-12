@@ -17,39 +17,30 @@ description: "nwboprops – List properies of a NetWare Bindery Object"
 <h2>OPTIONS</h2>
 <p> <code>-h</code></p>
 <dl>
-<dt>
-</dt><dd> <code>-h</code> is used to print out a short help text.</dd></dl>
+<dd> <code>-h</code> is used to print out a short help text.</dd></dl>
 <p> <code>-S</code> <i>server</i></p>
 <dl>
-<dt>
-</dt><dd> <code>server</code> is the name of the server you want to use.</dd></dl>
+<dd> <code>server</code> is the name of the server you want to use.</dd></dl>
 <p> <code>-U</code> <i>user</i></p>
 <dl>
-<dt>
-</dt><dd> <code>user</code> is the user name to use for login.</dd></dl>
+<dd> <code>user</code> is the user name to use for login.</dd></dl>
 <p> <code>-P</code> <i>password</i></p>
 <dl>
-<dt>
-</dt><dd> <code>password</code> is the password to use for login. If neither <code>-n</code> nor <code>-P</code> are given, and the user has no open connection to the server, nwboprops prompts for a password.</dd></dl>
+<dd> <code>password</code> is the password to use for login. If neither <code>-n</code> nor <code>-P</code> are given, and the user has no open connection to the server, nwboprops prompts for a password.</dd></dl>
 <p> <code>-n</code></p>
 <dl>
-<dt>
-</dt><dd> <code>-n</code> should be given if no password is required for the login.</dd></dl>
+<dd> <code>-n</code> should be given if no password is required for the login.</dd></dl>
 <p> <code>-C</code></p>
 <dl>
-<dt>
-</dt><dd> By default, passwords are converted to uppercase before they are sent to the server, because most servers require this. You can turn off this conversion by <code>-C.</code></dd></dl>
+<dd> By default, passwords are converted to uppercase before they are sent to the server, because most servers require this. You can turn off this conversion by <code>-C.</code></dd></dl>
 <p> <code>-o</code> <i>object name</i></p>
 <dl>
-<dt>
-</dt><dd> The name of the object to be inspected.</dd></dl>
+<dd> The name of the object to be inspected.</dd></dl>
 <p> <code>-t</code> <i>object type</i></p>
 <dl>
-<dt>
-</dt><dd> The type of the object. <i>Object type</i> must be specified as a decimal value. Common values are 1 for user objects, 2 for group objects and 3 for print queues. Other values are allowed, but are usually used for specialized applications.</dd></dl>
+<dd> The type of the object. <i>Object type</i> must be specified as a decimal value. Common values are 1 for user objects, 2 for group objects and 3 for print queues. Other values are allowed, but are usually used for specialized applications.</dd></dl>
 <p> <code>-v</code></p>
 <dl>
-<dt>
-</dt><dd> By default, only the property name is listed. In verbose mode, activated by <code>-v,</code> the property flag, the property security byte and the value flag are also listed.</dd></dl>
+<dd> By default, only the property name is listed. In verbose mode, activated by <code>-v,</code> the property flag, the property security byte and the value flag are also listed.</dd></dl>
 <h2>AUTHORS</h2>
 <p> nwboprops was written by Volker Lendecke with the corresponding Caldera utility in mind. See the Changes file of ncpfs for other contributors. </p>

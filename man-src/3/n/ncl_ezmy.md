@@ -4,6 +4,7 @@ name: "ncl_ezmy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ezmy/"
+description: "EZMY - Draws, in a manner determined by the current values of the control parameters, a complete graph of one or more curves, each defined by a set of..."
 ---
 
 EZMY - Draws, in a manner determined by the current values of the control parameters, a complete graph of one or more curves, each defined by a set of points (I,YDRA(I,J)) (or (I,YDRA(J,I)), depending on the current value of 'ROW.'), for I from 1 to NPTS. The curve number J runs from 1 to MANY. The argument GLAB may be used to specify a &quot;graph label&quot;, to be placed at the top of the graph. 
@@ -15,12 +16,12 @@ EZMY - Draws, in a manner determined by the current values of the control parame
  char *glab)
 <h2>Description</h2><dl COMPACT><dt>YDRA
 </dt><dd>(an input array of type REAL, dimensioned IDXY x MANY or IDXY x NPTS, depending on the current value of 'ROW.') defines curve-point Y coordinates. The current value of 'NULL/1.' (default value &quot;1.E36&quot;) may be used in YDRA to signal missing points; curve segments on either side of a missing point are omitted.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If 'ROW.' is positive (the default), the first subscript of YDRA is a point number and the second is a curve number.
 </dd><dt>&bull;
 </dt><dd>If 'ROW.' is negative, the order of the subscripts is reversed (&quot;row-wise&quot;, as opposed to &quot;column-wise&quot;, storage); the first subscript is a curve number and the second is a point number.</dd></dl></dl><dt>IDXY
 </dt><dd>(an input expression of type INTEGER) defines the first dimension of the array YDRA, which is required by EZMY in order to index the array properly.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If 'ROW.' is positive (the default), IDXY must be greater than or equal to NPTS.
 </dd><dt>&bull;
 </dt><dd>If 'ROW.' is negative, IDXY must be greater than or equal to MANY.</dd></dl></dl><dt>MANY

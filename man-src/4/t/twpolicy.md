@@ -11,8 +11,8 @@ description: "twpolicy – Tripwire policy file reference"
 <h2>Description</h2>
 <p>The policy file describes system objects to be monitored by <i>Tripwire</i>, and specifies what properties for each object should be collected and stored in the database file. Each object in the policy file is associated with a property mask, which describes what changes to the file or directory <i>Tripwire</i> should monitor, and which ones can safely be ignored. By customizing the various aspects of the policy file, the system administrator can very closely control how <i>Tripwire</i> checks the integrity of any system. </p>
 <p> During installation, an encoded and signed policy file (<i>tw.pol</i>) will be created in the <i>/etc/tripwire</i> directory, and a plain text copy of this policy file (<i>twpol.txt</i>) will be generated in the same directory. An additional text file (<i>policyguide.txt</i>) illustrates all of the features of the policy language. Both of the text files are heavily commented and can be used as a reference during policy file creation. </p>
-<p> A new policy file is first created using the <code>twadmin &#8211;create-polfile</code> command. With this command, the user can designate an existing plain text file as the current policy file. Using the current site key and passphrase, the new configuration file is encoded, signed and saved. </p>
-<p> Once the initial policy file has been generated, any changes should be made with the <code>tripwire &#8211;update-policy</code> command, rather than by simply overwriting the policy file with the <code>twadmin &#8211;create-polfile</code> command. This is an important distinction&#8211;when a new policy file is created, the <i>Tripwire</i> database must be re-initialized. If an intruder has modified files since the last integrity check, these changes will not be detected, and will be included as part of the new &quot;baseline&quot; database.</p>
+<p> A new policy file is first created using the <code>twadmin --create-polfile</code> command. With this command, the user can designate an existing plain text file as the current policy file. Using the current site key and passphrase, the new configuration file is encoded, signed and saved. </p>
+<p> Once the initial policy file has been generated, any changes should be made with the <code>tripwire --update-policy</code> command, rather than by simply overwriting the policy file with the <code>twadmin --create-polfile</code> command. This is an important distinction&#8211;when a new policy file is created, the <i>Tripwire</i> database must be re-initialized. If an intruder has modified files since the last integrity check, these changes will not be detected, and will be included as part of the new &quot;baseline&quot; database.</p>
 <h2>Components Of The Policy File</h2>
 <p>The basic components of policy files are comments, rules, directives, and variables. Each of these components is described in greater detail below.</p>
 <h3>Comments</h3>
@@ -26,7 +26,7 @@ description: "twpolicy – Tripwire policy file reference"
  2) Stop points tell <i>Tripwire</i> not to scan a particular file or directory.</p>
 <h3>Normal Rules</h3>
 <p>The format for a normal rule is:<br/>
- <i>object_name</i> -&gt; <i>property_mask</i>;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></p>
+ <i>object_name</i> -&gt; <i>property_mask</i>;<tt>&nbsp;&nbsp;&nbsp;</tt></p>
 <p> where the <i>object_name</i> is the fully qualified pathname for a directory or file, and <i>property_mask</i> specifies what properties of an object to examine or ignore. The &#8216;-&gt;&#8217; token separates the pathname and the property mask. Whitespace must separate the object name and &#8216;-&gt;&#8217; token. A semicolon must terminate the rule. If the pathname specified is a directory, the directory and all of its descendants will be scanned with the indicated property mask. If the pathname refers to an individual file, only that file will be scanned with the specified property mask. Examples: </p>
 <p>  </p>
 <pre># Defines Tripwire behavior for entire /bin directory tree.
@@ -80,7 +80,7 @@ l File is increasing in size (a &quot;growing file&quot;)
 m Modification timestamp
 n Number of links (inode reference count)
 p Permissions and file mode bits
-r ID of device pointed to by inode&nbsp;<wbr> (valid only for device objects)s File size
+r ID of device pointed to by inode&nbsp; (valid only for device objects)s File size
 t File type
 u File owner's user ID
 C CRC-32 hash value
@@ -119,7 +119,7 @@ S SHA hash value</pre>
  Example:  </dd>
 <pre>/etc -&gt; +ug (rulename=watchme);</pre>
 <dt><tt>emailto</tt></dt>
-<dd>The <tt>emailto</tt> attribute associates one or more email addresses with a rule or group of rules. When an integrity check is run with the <code>&#8211;email-report</code> option and a rule is violated, a report of that violation will be sent to the specified email address(es), using the report format specified by the <tt>EMAILREPORTLEVEL</tt> variable in the configuration file.<br/>
+<dd>The <tt>emailto</tt> attribute associates one or more email addresses with a rule or group of rules. When an integrity check is run with the <code>--email-report</code> option and a rule is violated, a report of that violation will be sent to the specified email address(es), using the report format specified by the <tt>EMAILREPORTLEVEL</tt> variable in the configuration file.<br/>
  Example:  </dd>
 <pre>/etc -&gt; +ug (emailto=admin [at] domain.com);</pre>
 <dd>To specify multiple email addresses, include them as a quoted, semicolon-delimited list.  </dd>
@@ -193,7 +193,7 @@ $(DIR1) -&gt; $(param1); # Double substitution.</pre>
 <dd>IgnoreAll tracks a file&#8217;s presence or absence, but doesn&#8217;t check any other properties.<br/>
  Value:  -pinugtsdrlbamcCMSH </dd>
 <dt>IgnoreNone</dt>
-<dd>IgnoreNone turns on all properties and provides a convenient starting point for defining your own property masks. (For example,&nbsp;<wbr><tt>mymask&nbsp;<wbr>=&nbsp;<wbr>$(IgnoreNone)&nbsp;<wbr>-ar;</tt>)<br/>
+<dd>IgnoreNone turns on all properties and provides a convenient starting point for defining your own property masks. (For example,&nbsp;<tt>mymask&nbsp;=&nbsp;$(IgnoreNone)&nbsp;-ar;</tt>)<br/>
  Value:  +pinugtsdrbamcCMSH-l </dd></dl>
 <h2>Version Information</h2>
 <p>This man page describes <i>Tripwire 2.4</i>.</p>

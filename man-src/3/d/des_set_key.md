@@ -29,7 +29,7 @@ description: "DES crypto functions –"
 <p> void HC_DEPRECATED <code>DES_init_random_number_generator</code> (DES_cblock *seed) </p>
 <p> void HC_DEPRECATED <code>DES_random_key</code> (DES_cblock *key) </p>
 <h2>Detailed Description</h2>
-<p>See the <code>DES &#8211; Data Encryption Standard crypto interface</code> for description and examples.</p>
+<p>See the <code>DES -- Data Encryption Standard crypto interface</code> for description and examples.</p>
 <h2>Function Documentation</h2>
 <h3>uint32_t DES_cbc_cksum (const void *in, DES_cblock *output, longlength, DES_key_schedule *ks, DES_cblock *iv)</h3>
 <p>Crete a checksum using DES in CBC encryption mode. This mode is only used for Kerberos 4, and it should stay that way. </p>
@@ -111,7 +111,7 @@ description: "DES crypto functions –"
  <i>ks</i> key schedule to use<br/>
  <i>encp</i> if non zero, encrypt. if zero, decrypt.</dd></dl>
 <h3>void HC_DEPRECATED DES_init_random_number_generator (DES_cblock *seed)</h3>
-<p>Seed the random number generator. Deprecated, use <code>RAND &#8211; random number</code> </p>
+<p>Seed the random number generator. Deprecated, use <code>RAND -- random number</code> </p>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>seed</i> a seed to seed that random number generate with.</dd></dl>

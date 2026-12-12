@@ -12,56 +12,56 @@ description: "libppm – functions for PPM programs"
 <h2>SYNOPSIS</h2>
 <p> <code>#include &lt;netpbm/ppm.h&gt;</code> </p>
 <p> <code>void ppm_init(</code><code>int *</code> <i>argcP</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>char&nbsp;<wbr>*</code>&nbsp;<wbr><i>argv</i><code>[]</code><code>);</code> </p>
+&nbsp;&nbsp;<code>char&nbsp;*</code>&nbsp;<i>argv</i><code>[]</code><code>);</code> </p>
 <p> <code>pixel ** ppm_allocarray(</code> </p>
 <p> <code>int </code><i>cols</i><code>,</code><code>int</code> <i>rows</i><code>);</code> </p>
 <p> <code>pixel * ppm_allocrow(</code><code>int</code> <i>cols</i><code>);</code> </p>
 <p> <code>void ppm_freearray(</code><code>pixel **</code> <i>pixels</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int</code>&nbsp;<wbr><i>rows</i><code>);</code> </p>
+&nbsp;&nbsp;<code>int</code>&nbsp;<i>rows</i><code>);</code> </p>
 <p> <code>void ppm_freerow(</code><code>pixel *</code> <i>pixelrow</i><code>);</code> </p>
 <p> <code>void ppm_readppminit(</code><code>FILE *</code> <i>fp</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int&nbsp;<wbr>*</code>&nbsp;<wbr><i>colsP</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int&nbsp;<wbr>*</code>&nbsp;<wbr><i>rowsP</i><code>,</code> </p>
+&nbsp;&nbsp;<code>int&nbsp;*</code>&nbsp;<i>colsP</i><code>,</code><br/>
+&nbsp;&nbsp;<code>int&nbsp;*</code>&nbsp;<i>rowsP</i><code>,</code> </p>
 <p> <code>pixval *</code> <i>maxvalP</i><code>,</code><code>int *</code> <i>formatP</i><code> );</code> </p>
 <p> <code>void ppm_readppmrow(</code><code>FILE *</code><i>fp</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixel&nbsp;<wbr>*</code>&nbsp;<wbr><i>pixelrow</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int&nbsp;<wbr></code><i>cols</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixval&nbsp;<wbr></code><i>maxval</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int&nbsp;<wbr></code><i>format</i><code>);</code> </p>
+&nbsp;&nbsp;<code>pixel&nbsp;*</code>&nbsp;<i>pixelrow</i><code>,</code><br/>
+&nbsp;&nbsp;<code>int&nbsp;</code><i>cols</i><code>,</code><br/>
+&nbsp;&nbsp;<code>pixval&nbsp;</code><i>maxval</i><code>,</code><br/>
+&nbsp;&nbsp;<code>int&nbsp;</code><i>format</i><code>);</code> </p>
 <p> <code>pixel ** ppm_readppm(</code><code>FILE *</code> <i>fp</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int&nbsp;<wbr>*</code>&nbsp;<wbr><i>colsP</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int&nbsp;<wbr>*</code>&nbsp;<wbr><i>rowsP</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixvalP&nbsp;<wbr>*</code>&nbsp;<wbr><i>maxvalP</i><code>);</code> </p>
+&nbsp;&nbsp;<code>int&nbsp;*</code>&nbsp;<i>colsP</i><code>,</code><br/>
+&nbsp;&nbsp;<code>int&nbsp;*</code>&nbsp;<i>rowsP</i><code>,</code><br/>
+&nbsp;&nbsp;<code>pixvalP&nbsp;*</code>&nbsp;<i>maxvalP</i><code>);</code> </p>
 <p> <code>void ppm_writeppminit(</code><code>FILE * </code><i>fp</i>,<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int</code>&nbsp;<wbr><i>cols</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int</code>&nbsp;<wbr><i>rows</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixval</code>&nbsp;<wbr><i>maxval</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int</code>&nbsp;<wbr><i>forceplain</i><code>);</code> </p>
+&nbsp;&nbsp;<code>int</code>&nbsp;<i>cols</i><code>,</code><br/>
+&nbsp;&nbsp;<code>int</code>&nbsp;<i>rows</i><code>,</code><br/>
+&nbsp;&nbsp;<code>pixval</code>&nbsp;<i>maxval</i><code>,</code><br/>
+&nbsp;&nbsp;<code>int</code>&nbsp;<i>forceplain</i><code>);</code> </p>
 <p> <code>void ppm_writeppmrow(</code><code>FILE *</code> <i>fp</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixel&nbsp;<wbr>*</code>&nbsp;<wbr><i>pixelrow</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int</code>&nbsp;<wbr><i>cols</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixval</code>&nbsp;<wbr><i>maxval</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int</code>&nbsp;<wbr><i>forceplain</i><code>);</code> </p>
+&nbsp;&nbsp;<code>pixel&nbsp;*</code>&nbsp;<i>pixelrow</i><code>,</code><br/>
+&nbsp;&nbsp;<code>int</code>&nbsp;<i>cols</i><code>,</code><br/>
+&nbsp;&nbsp;<code>pixval</code>&nbsp;<i>maxval</i><code>,</code><br/>
+&nbsp;&nbsp;<code>int</code>&nbsp;<i>forceplain</i><code>);</code> </p>
 <p> <code>void ppm_writeppm(</code><code>FILE *</code> <i>fp</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixel&nbsp;<wbr>**</code>&nbsp;<wbr><i>pixels</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int</code>&nbsp;<wbr><i>cols</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int</code>&nbsp;<wbr><i>rows</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixval</code>&nbsp;<wbr><i>maxval</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int</code>&nbsp;<wbr><i>forceplain</i><code>);</code> </p>
+&nbsp;&nbsp;<code>pixel&nbsp;**</code>&nbsp;<i>pixels</i><code>,</code><br/>
+&nbsp;&nbsp;<code>int</code>&nbsp;<i>cols</i><code>,</code><br/>
+&nbsp;&nbsp;<code>int</code>&nbsp;<i>rows</i><code>,</code><br/>
+&nbsp;&nbsp;<code>pixval</code>&nbsp;<i>maxval</i><code>,</code><br/>
+&nbsp;&nbsp;<code>int</code>&nbsp;<i>forceplain</i><code>);</code> </p>
 <p> <code>void ppm_writeppm(</code><code>FILE *</code> <i>fp</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixel&nbsp;<wbr>**</code>&nbsp;<wbr><i>pixels</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int</code>&nbsp;<wbr><i>cols</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int</code>&nbsp;<wbr><i>rows</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixval</code>&nbsp;<wbr><i>maxval</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int</code>&nbsp;<wbr><i>forceplain</i><code>);</code> </p>
+&nbsp;&nbsp;<code>pixel&nbsp;**</code>&nbsp;<i>pixels</i><code>,</code><br/>
+&nbsp;&nbsp;<code>int</code>&nbsp;<i>cols</i><code>,</code><br/>
+&nbsp;&nbsp;<code>int</code>&nbsp;<i>rows</i><code>,</code><br/>
+&nbsp;&nbsp;<code>pixval</code>&nbsp;<i>maxval</i><code>,</code><br/>
+&nbsp;&nbsp;<code>int</code>&nbsp;<i>forceplain</i><code>);</code> </p>
 <p> <code>void ppm_nextimage(</code><code>FILE *</code> <i>file</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int&nbsp;<wbr>*&nbsp;<wbr>const</code>&nbsp;<wbr><i>eofP</i><code>);</code> </p>
+&nbsp;&nbsp;<code>int&nbsp;*&nbsp;const</code>&nbsp;<i>eofP</i><code>);</code> </p>
 <p> <code>void ppm_check(</code><code>FILE *</code> <i>file</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>const enum pm_check_type</code>&nbsp;<wbr><i>check_type</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>const int</code>&nbsp;<wbr><i>format</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>const int</code>&nbsp;<wbr><i>cols</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>const int</code>&nbsp;<wbr><i>rows</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>const int</code>&nbsp;<wbr><i>maxval</i><code>,</code> <code>enum pm_check_code * const</code> <i>retval</i><code>);</code> </p>
+&nbsp;&nbsp;<code>const enum pm_check_type</code>&nbsp;<i>check_type</i><code>,</code><br/>
+&nbsp;&nbsp;<code>const int</code>&nbsp;<i>format</i><code>,</code><br/>
+&nbsp;&nbsp;<code>const int</code>&nbsp;<i>cols</i><code>,</code><br/>
+&nbsp;&nbsp;<code>const int</code>&nbsp;<i>rows</i><code>,</code><br/>
+&nbsp;&nbsp;<code>const int</code>&nbsp;<i>maxval</i><code>,</code> <code>enum pm_check_code * const</code> <i>retval</i><code>);</code> </p>
 <p> <code>typedef &#8230; pixel;</code> </p>
 <p> <code>typedef &#8230; pixval;</code> </p>
 <p> <code>#define PPM_MAXMAXVAL &#8230;</code> </p>
@@ -74,28 +74,28 @@ description: "libppm – functions for PPM programs"
 <p> <code>pixval PPM_GETG(pixel</code> <i>p</i><code>)</code> </p>
 <p> <code>pixval PPM_GETB(pixel</code> <i>p</i><code>)</code> </p>
 <p> <code>void PPM_ASSIGN(pixel</code> <i>p</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixval</code>&nbsp;<wbr><i>red</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixval</code>&nbsp;<wbr><i>grn</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixval</code>&nbsp;<wbr><i>blu</i><code>)</code> </p>
+&nbsp;&nbsp;<code>pixval</code>&nbsp;<i>red</i><code>,</code><br/>
+&nbsp;&nbsp;<code>pixval</code>&nbsp;<i>grn</i><code>,</code><br/>
+&nbsp;&nbsp;<code>pixval</code>&nbsp;<i>blu</i><code>)</code> </p>
 <p> <code>int PPM_EQUAL(pixel</code> <i>p</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixel</code>&nbsp;<wbr><i>q</i><code>)</code> </p>
+&nbsp;&nbsp;<code>pixel</code>&nbsp;<i>q</i><code>)</code> </p>
 <p> <code>int PPM_ISGRAY(pixel</code> <i>p</i><code>)</code> </p>
 <p> <code>void</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>PPM_DEPTH(pixel</code>&nbsp;<wbr><i>newp</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixel</code>&nbsp;<wbr><i>p</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixval</code>&nbsp;<wbr><i>oldmaxval</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixval</code>&nbsp;<wbr><i>newmaxval</i><code>)</code> </p>
+&nbsp;&nbsp;<code>PPM_DEPTH(pixel</code>&nbsp;<i>newp</i><code>,</code><br/>
+&nbsp;&nbsp;<code>pixel</code>&nbsp;<i>p</i><code>,</code><br/>
+&nbsp;&nbsp;<code>pixval</code>&nbsp;<i>oldmaxval</i><code>,</code><br/>
+&nbsp;&nbsp;<code>pixval</code>&nbsp;<i>newmaxval</i><code>)</code> </p>
 <p> <code>pixel ppm_parsecolor(char *</code> <i>colorname</i><code>,</code><br/>
-<code>pixval</code>&nbsp;<wbr><i>maxval</i><code>)</code> </p>
+<code>pixval</code>&nbsp;<i>maxval</i><code>)</code> </p>
 <p> <code>char * ppm_colorname(pixel *</code> <i>colorP</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>pixval</code>&nbsp;<wbr><i>maxval</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int</code>&nbsp;<wbr><i>hexok</i><code>)</code> </p>
+&nbsp;&nbsp;<code>pixval</code>&nbsp;<i>maxval</i><code>,</code><br/>
+&nbsp;&nbsp;<code>int</code>&nbsp;<i>hexok</i><code>)</code> </p>
 <p> <code>void ppm_readcolornamefile(</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>const char&nbsp;<wbr>*</code><i>fileName</i>,&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int</code>&nbsp;<wbr><i>mustOpen</i>,<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>colorhash_table&nbsp;<wbr>*</code>&nbsp;<wbr><i>chtP</i>,&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>const char&nbsp;<wbr>***</code>&nbsp;<wbr><i>colornamesP</i><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>)</code> </p>
+&nbsp;&nbsp;<code>const char&nbsp;*</code><i>fileName</i>,&nbsp;<br/>
+&nbsp;&nbsp;<code>int</code>&nbsp;<i>mustOpen</i>,<br/>
+&nbsp;&nbsp;<code>colorhash_table&nbsp;*</code>&nbsp;<i>chtP</i>,&nbsp;<br/>
+&nbsp;&nbsp;<code>const char&nbsp;***</code>&nbsp;<i>colornamesP</i><br/>
+&nbsp;&nbsp;<code>)</code> </p>
 <h2>DESCRIPTION</h2>
 <p> These library functions are part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
 <h3>TYPES AND CONSTANTS</h3>
@@ -240,7 +240,7 @@ ppm_name_from_bk_color(bk_color bkColor);
 <dd> <code>/usr/X11R6/lib/X11/rgb.txt</code> </dd>
 </dl>
 <p> You can see the color names from a typical X11 color dictionary, which is probably very close to what is on your system, along with the colors, here . <code>This</code> website (1)<br/>
-&nbsp;<wbr>shows a bunch of other versions you could use. </p>
+&nbsp;shows a bunch of other versions you could use. </p>
 <p> Netpbm is packaged with a color dictionary. A standard Netpbm installation installs this file as &quot;misc/rgb.txt&quot; in the Netpbm directory. This color dictionary has colors from everywhere the Netpbm maintainer could find them, and is a superset of XFree 86&#8217;s color dictionary. </p>
 <p> <code>ppm_parsecolor</code> </p>
 <p> <code>ppm_parsecolor()</code> interprets a color specification and returns a pixel of the color that it indicates. The color specification is ASCII text, in one of these formats: </p>
@@ -249,10 +249,10 @@ ppm_name_from_bk_color(bk_color bkColor);
 <dd> a name, as defined in the system color dictionary . </dd>
 <dt>&bull;</dt>
 <dd>
-&nbsp;<wbr>An X11-style hexadecimal specifier: <tt>rgb:</tt><i>r</i>/<i>g</i>/<i>b</i>, where <i>r</i>, <i>g</i>, and <i>b</i> are each 1- to 4-digit hexadecimal numbers. For each, the maxval is the maximum number that can be represented in the number of hexadecimal digits given. Example: <tt>rgb:01/ff/8000</tt> specifies 1/255 red intensity, maximum green intensity, and about half blue intensity. </dd>
+&nbsp;An X11-style hexadecimal specifier: <tt>rgb:</tt><i>r</i>/<i>g</i>/<i>b</i>, where <i>r</i>, <i>g</i>, and <i>b</i> are each 1- to 4-digit hexadecimal numbers. For each, the maxval is the maximum number that can be represented in the number of hexadecimal digits given. Example: <tt>rgb:01/ff/8000</tt> specifies 1/255 red intensity, maximum green intensity, and about half blue intensity. </dd>
 <dt>&bull;</dt>
 <dd>
-&nbsp;<wbr>An X11-style decimal specifier: <tt>rgbi:</tt><i>r</i>/<i>g</i>/<i>b</i>, where <i>r</i>, <i>g</i>, and <i>b</i> are floating point numbers from 0 to 1. </dd>
+&nbsp;An X11-style decimal specifier: <tt>rgbi:</tt><i>r</i>/<i>g</i>/<i>b</i>, where <i>r</i>, <i>g</i>, and <i>b</i> are floating point numbers from 0 to 1. </dd>
 <dt>&bull;</dt>
 <dd> an old-X11-style hexadecimal triple: <tt>#rgb</tt>, <tt>#rrggbb</tt>, <tt>#rrrgggbbb</tt>, or <tt>#rrrrggggbbbb</tt>. </dd>
 <dt>&bull;</dt>

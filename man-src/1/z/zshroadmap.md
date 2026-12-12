@@ -24,8 +24,7 @@ description: "zshroadmap – informal introduction to the zsh manual The Zsh Man
 <h3>Extending the line editor</h3>
 <p> Apart from completion, the line editor is highly extensible by means of shell functions. Some useful functions are provided with the shell; they provide facilities such as: </p>
 <dl>
-<dt>
-</dt><dd> <code>insert-composed-char</code> composing characters not found on the keyboard</dd>
+<dd> <code>insert-composed-char</code> composing characters not found on the keyboard</dd>
 <dt><code>match-words-by-style</code></dt>
 <dd> configuring what the line editor considers a word when moving or deleting by word</dd>
 <dt><code>history-beginning-search-backward-end</code>, etc.</dt>
@@ -41,8 +40,7 @@ description: "zshroadmap – informal introduction to the zsh manual The Zsh Man
 <p> The shell has a rich set of patterns which are available for file matching (described in the documentation as `filename generation&#8217; and also known for historical reasons as `globbing&#8217;) and for use when programming. These are described in the section `Filename Generation&#8217; in <i><a href="/docs/linux/man/1-zshexpn/">zshexpn</a></i>(1). </p>
 <p> Of particular interest are the following patterns that are not commonly supported by other systems of pattern matching: </p>
 <dl>
-<dt>
-</dt><dd> <code>**</code> for matching over multiple directories</dd>
+<dd> <code>**</code> for matching over multiple directories</dd>
 <dt><code>|</code></dt>
 <dd> for matching either of two alternatives</dd>
 <dt><code>~</code>, <code>^</code></dt>
@@ -56,8 +54,7 @@ description: "zshroadmap – informal introduction to the zsh manual The Zsh Man
 <p> The most convenient way of adding enhancements to the shell is typically by writing a shell function and arranging for it to be autoloaded. Functions are described in the section `Functions&#8217; in <i><a href="/docs/linux/man/1-zshmisc/">zshmisc</a></i>(1). Users changing from the C shell and its relatives should notice that aliases are less used in zsh as they don&#8217;t perform argument substitution, only simple text replacement. </p>
 <p> A few general functions, other than those for the line editor described above, are provided with the shell and are described in <i><a href="/docs/linux/man/1-zshcontrib/">zshcontrib</a></i>(1). Features include: </p>
 <dl>
-<dt>
-</dt><dd> <code>promptinit</code> a prompt theme system for changing prompts easily, see the section `Prompt Themes&#8217; </dd>
+<dd> <code>promptinit</code> a prompt theme system for changing prompts easily, see the section `Prompt Themes&#8217; </dd>
 <dt><code>zsh-mime-setup</code></dt>
 <dd> a MIME-handling system which dispatches commands according to the suffix of a file as done by graphical file managers</dd>
 <dt><code>zcalc</code></dt>

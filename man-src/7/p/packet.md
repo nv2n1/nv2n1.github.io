@@ -39,33 +39,31 @@ packet_socket = socket(AF_PACKET, int socket_type, int protocol);</code></pre>
 <p>Packet socket options are configured by calling <code><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></code>(2) with level <code>SOL_PACKET</code>.</p>
 <dl>
 <dt><code>PACKET_ADD_MEMBERSHIP</code></dt>
-<dd>
-</dd><dt><code>PACKET_DROP_MEMBERSHIP</code></dt>
+<dt><code>PACKET_DROP_MEMBERSHIP</code></dt>
 <dd>Packet sockets can be used to configure physical-layer multicasting and promiscuous mode. <code>PACKET_ADD_MEMBERSHIP</code> adds a binding and <code>PACKET_DROP_MEMBERSHIP</code> drops it. They both expect a <i>packet_mreq</i> structure as argument:</dd>
 <dd>struct packet_mreq {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mr_ifindex;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;interface index&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short mr_type;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;action&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short mr_alen;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;address length&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char&nbsp;<wbr>&nbsp;mr_address[8];&nbsp;/*&nbsp;physical-layer address&nbsp;*/ };</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mr_ifindex;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;interface index&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned short mr_type;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;action&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned short mr_alen;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;address length&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char&nbsp;&nbsp;mr_address[8];&nbsp;/*&nbsp;physical-layer address&nbsp;*/ };</dd>
 <dd><i>mr_ifindex</i> contains the interface index for the interface whose status should be changed. The <i>mr_type</i> field specifies which action to perform. <code>PACKET_MR_PROMISC</code> enables receiving all packets on a shared medium (often known as &quot;promiscuous mode&quot;), <code>PACKET_MR_MULTICAST</code> binds the socket to the physical-layer multicast group specified in <i>mr_address</i> and <i>mr_alen</i>, and <code>PACKET_MR_ALLMULTI</code> sets the socket up to receive all multicast packets arriving at the interface.</dd>
 <dd>In addition, the traditional ioctls <code>SIOCSIFFLAGS</code>, <code>SIOCADDMULTI</code>, <code>SIOCDELMULTI</code> can be used for the same purpose.</dd>
 <dt><code>PACKET_AUXDATA</code> (since Linux 2.6.21)</dt>
 <dd>If this binary option is enabled, the packet socket passes a metadata structure along with each packet in the <code><a href="/docs/linux/man/2-recvmsg/">recvmsg</a></code>(2) control field. The structure can be read with <code><a href="/docs/linux/man/3-cmsg/">cmsg</a></code>(3). It is defined as</dd>
 <dd>struct tpacket_auxdata {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 tp_status;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 tp_len;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;packet length&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 tp_snaplen;&nbsp;<wbr>&nbsp;/*&nbsp;captured length&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u16 tp_mac;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u16 tp_net;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u16 tp_vlan_tci;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u16 tp_vlan_tpid;&nbsp;/*&nbsp;Since Linux 3.14;&nbsp;earlier, these<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;were unused padding bytes&nbsp;*/ };</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 tp_status;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 tp_len;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;packet length&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 tp_snaplen;&nbsp;&nbsp;/*&nbsp;captured length&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u16 tp_mac;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u16 tp_net;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u16 tp_vlan_tci;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u16 tp_vlan_tpid;&nbsp;/*&nbsp;Since Linux 3.14;&nbsp;earlier, these<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;were unused padding bytes&nbsp;*/ };</dd>
 <dt><code>PACKET_FANOUT</code> (since Linux 3.1)</dt>
 <dd>To scale processing across threads, packet sockets can form a fanout group. In this mode, each matching packet is enqueued onto only one socket in the group. A socket joins a fanout group by calling <code><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></code>(2) with level <code>SOL_PACKET</code> and option <code>PACKET_FANOUT</code>. Each network namespace can have up to 65536 independent groups. A socket selects a group by encoding the ID in the first 16 bits of the integer option value. The first packet socket to join a group implicitly creates it. To successfully join an existing group, subsequent packet sockets must have the same protocol, device settings, fanout mode and flags (see below). Packet sockets can leave a fanout group only by closing the socket. The group is deleted when the last socket is closed.</dd>
 <dd>Fanout supports multiple algorithms to spread traffic between sockets, as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>The default mode, <code>PACKET_FANOUT_HASH</code>, sends packets from the same flow to the same socket to maintain per-flow ordering. For each packet, it chooses a socket by taking the packet flow hash modulo the number of sockets in the group, where a flow hash is a hash over network-layer address and optional transport-layer port fields.</dd>
 <dt>*</dt>
@@ -90,8 +88,8 @@ packet_socket = socket(AF_PACKET, int socket_type, int protocol);</code></pre>
 <dt><code>PACKET_STATISTICS</code></dt>
 <dd>Retrieve packet socket statistics in the form of a structure</dd>
 <dd>struct tpacket_stats {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int tp_packets;&nbsp;<wbr>&nbsp;/*&nbsp;Total packet count&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int tp_drops;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Dropped packet count&nbsp;*/ };</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int tp_packets;&nbsp;&nbsp;/*&nbsp;Total packet count&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int tp_drops;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Dropped packet count&nbsp;*/ };</dd>
 <dd>Receiving statistics resets the internal counters. The statistics structure differs when using a ring of variant <code>TPACKET_V3</code>.</dd>
 <dt><code>PACKET_TIMESTAMP</code> (with <code>PACKET_RX_RING</code>; since Linux 2.6.36)</dt>
 <dd>The packet receive ring always stores a timestamp in the metadata header. By default, this is a software generated timestamp generated when the packet is copied into the ring. This integer option selects the type of timestamp. Besides the default, it support the two hardware formats described in <i>Documentation/networking/timestamping.rst</i> in the Linux kernel source tree.</dd>

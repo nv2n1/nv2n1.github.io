@@ -4,6 +4,7 @@ name: "ncl_gasetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gasetr/"
+description: "GASETR - Gives a real value to an internal parameter of Gridall."
 ---
 
 GASETR - Gives a real value to an internal parameter of Gridall. 

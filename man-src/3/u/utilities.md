@@ -4,6 +4,7 @@ name: "utilities"
 section: "3"
 letter: "u"
 url: "/docs/linux/man/3-utilities/"
+description: "Utilities - Iterators are meant to build a sequence on the fly from one or more other sequences, without having to allocate place for storing it. A couple..."
 ---
 
 Utilities - Iterators are meant to build a sequence on the fly from one or more other sequences, without having to allocate place for storing it. A couple of examples: suppose we have a function which calculates the average of a sequence, and that for genericity we have implemented it as a template function which takes the beginning and the end of the sequence, so that its declaration is: <pre> template &lt;class Iterator&gt;

@@ -10,8 +10,8 @@ description: "dnssec-importkey – Import DNSKEY records from external systems s
 <p>dnssec-importkey &#8211; Import DNSKEY records from external systems so they can be managed.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>dnssec-importkey</code> [<code>-K&nbsp;<wbr></code><i>directory</i>] [<code>-L&nbsp;<wbr></code><i>ttl</i>] [<code>-P&nbsp;<wbr></code><i>date/offset</i>] [<code>-D&nbsp;<wbr></code><i>date/offset</i>] [<code>-h</code>] [<code>-v&nbsp;<wbr></code><i>level</i>] [<code>-V</code>] {<code>keyfile</code>}</dt>
-<dt> <code>dnssec-importkey</code> {<code>-f&nbsp;<wbr></code><i>filename</i>} [<code>-K&nbsp;<wbr></code><i>directory</i>] [<code>-L&nbsp;<wbr></code><i>ttl</i>] [<code>-P&nbsp;<wbr></code><i>date/offset</i>] [<code>-D&nbsp;<wbr></code><i>date/offset</i>] [<code>-h</code>] [<code>-v&nbsp;<wbr></code><i>level</i>] [<code>-V</code>] [<code>dnsname</code>]</dt></dl>
+<dt> <code>dnssec-importkey</code> [<code>-K&nbsp;</code><i>directory</i>] [<code>-L&nbsp;</code><i>ttl</i>] [<code>-P&nbsp;</code><i>date/offset</i>] [<code>-D&nbsp;</code><i>date/offset</i>] [<code>-h</code>] [<code>-v&nbsp;</code><i>level</i>] [<code>-V</code>] {<code>keyfile</code>}</dt>
+<dt> <code>dnssec-importkey</code> {<code>-f&nbsp;</code><i>filename</i>} [<code>-K&nbsp;</code><i>directory</i>] [<code>-L&nbsp;</code><i>ttl</i>] [<code>-P&nbsp;</code><i>date/offset</i>] [<code>-D&nbsp;</code><i>date/offset</i>] [<code>-h</code>] [<code>-v&nbsp;</code><i>level</i>] [<code>-V</code>] [<code>dnsname</code>]</dt></dl>
 <h2>Description</h2>
 <p><code>dnssec-importkey</code></p>
 <dd>reads a public DNSKEY record and generates a pair of .key/.private files. The DNSKEY record may be read from an existing .key file, in which case a corresponding .private file will be generated, or it may be read from any other file or from the standard input, in which case both .key and .private files will be generated. </dd>

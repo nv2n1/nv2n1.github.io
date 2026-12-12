@@ -42,7 +42,7 @@ description: "mm2gv – Matrix Market-DOT converters"
 <dd> Specifies how square matrices are handled. If <i>bflag</i> is 0, a square matrix will always be treated as an adjacency matrix. If <i>bflag</i> is 1 (the default), a square matrix with a symmetric pattern of non-zero entries will be used as an adjacency matrix; otherwise, it will be used a bipartite graph. If <i>bflag</i> is 2, a symmetric matrix will be used as an adjacency matrix; otherwise, it will be used a bipartite graph. If <i>bflag</i> is 3, any input matrix will be treated like a bipartite graph.</dd>
 <dt><code>-o</code><i>outfile</i></dt>
 <dd> Prints output to the file <i>outfile</i>. If not given, <code>mm2gv</code> uses stdout.</dd>
-<dt></dt></dl>
+</dl>
 <h2>OPERANDS</h2>
 <dd> The following operand is supported:</dd>
 <dl>

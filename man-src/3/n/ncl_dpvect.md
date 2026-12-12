@@ -4,6 +4,7 @@ name: "ncl_dpvect"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dpvect/"
+description: "DPVECT - Specifies the second and following points in a sequence of points, in the user coordinate system, defining a curve to be drawn."
 ---
 
 DPVECT - Specifies the second and following points in a sequence of points, in the user coordinate system, defining a curve to be drawn. 

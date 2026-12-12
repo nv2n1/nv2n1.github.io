@@ -4,6 +4,7 @@ name: "ncl_dsgrid3d"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dsgrid3d/"
+description: "DSGRID3D - double precision Fortran entry for 3D gridding"
 ---
 
 DSGRID3D - double precision Fortran entry for 3D gridding

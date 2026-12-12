@@ -11,20 +11,20 @@ description: "Cervisia – Graphical CVS frontend"
 <p> Cervisia &#8211; Graphical CVS frontend</p>
 <h2>SYNOPSIS</h2>
 <p> <code>cervisia</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr><code>&#8211;display</code>&nbsp;<wbr><i>display</i>&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr><code>&#8211;caption</code>&nbsp;<wbr><i>caption</i>&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr><code>&#8211;icon</code>&nbsp;<wbr><i>icon</i>&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr><code>&#8211;miniicon</code>&nbsp;<wbr><i>miniicon</i>&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr><code>&#8211;config</code>&nbsp;<wbr><i>filename</i>&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr><code>&#8211;dcopserver</code>&nbsp;<wbr><i>server</i>&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr><code>&#8211;nocrashhandler</code>&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr><code>&#8211;waitforwm</code>&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr><code>&#8211;style</code>&nbsp;<wbr><i>style</i>&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr><code>&#8211;geometry</code>&nbsp;<wbr><i>geometry</i>&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr><code>&#8211;resolve</code>&nbsp;<wbr><i>filename</i>&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr><code>&#8211;log</code>&nbsp;<wbr><i>filename</i>&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr><code>&#8211;annotate</code>&nbsp;<wbr><i>filename</i>&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr><i>directory</i>&nbsp;<wbr>]</p>
+&nbsp;&nbsp;&nbsp;[&nbsp;<code>--display</code>&nbsp;<i>display</i>&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[&nbsp;<code>--caption</code>&nbsp;<i>caption</i>&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[&nbsp;<code>--icon</code>&nbsp;<i>icon</i>&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[&nbsp;<code>--miniicon</code>&nbsp;<i>miniicon</i>&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[&nbsp;<code>--config</code>&nbsp;<i>filename</i>&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[&nbsp;<code>--dcopserver</code>&nbsp;<i>server</i>&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[&nbsp;<code>--nocrashhandler</code>&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[&nbsp;<code>--waitforwm</code>&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[&nbsp;<code>--style</code>&nbsp;<i>style</i>&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[&nbsp;<code>--geometry</code>&nbsp;<i>geometry</i>&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[&nbsp;<code>--resolve</code>&nbsp;<i>filename</i>&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[&nbsp;<code>--log</code>&nbsp;<i>filename</i>&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[&nbsp;<code>--annotate</code>&nbsp;<i>filename</i>&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[&nbsp;<i>directory</i>&nbsp;]</p>
 <h2>DESCRIPTION</h2>
 <p> Cervisia is a graphical user interface for the Concurrent Versions System. It is based on the KDE libraries and therefore shares their Look&#8217;n&#8217;Feel, configuration and help system.</p>
 <h2>OPTIONS</h2>
@@ -32,29 +32,29 @@ description: "Cervisia – Graphical CVS frontend"
 <dl>
 <dt><i>directory</i></dt>
 <dd> Tells Cervisia to open the sandbox in <i>directory</i> at startup</dd>
-<dt><code>&#8211;resolve</code> <i>filename</i></dt>
+<dt><code>--resolve</code> <i>filename</i></dt>
 <dd> Shows a resolve dialog for the given file</dd>
-<dt><code>&#8211;log</code> <i>filename</i></dt>
+<dt><code>--log</code> <i>filename</i></dt>
 <dd> Shows a log dialog for the given file</dd>
-<dt><code>&#8211;annotate</code> <i>filename</i></dt>
+<dt><code>--annotate</code> <i>filename</i></dt>
 <dd> Shows a annotation dialog for the given file</dd>
-<dt><code>&#8211;caption</code> <i>caption</i></dt>
+<dt><code>--caption</code> <i>caption</i></dt>
 <dd> Sets the caption, i. e. what is shown in the title bar</dd>
-<dt><code>&#8211;icon</code> <i>icon</i></dt>
+<dt><code>--icon</code> <i>icon</i></dt>
 <dd> Sets the program&#8217;s icon (used by window managers and panels)</dd>
-<dt><code>&#8211;miniicon</code> <i>miniicon</i></dt>
+<dt><code>--miniicon</code> <i>miniicon</i></dt>
 <dd> Sets the program&#8217;s mini icon (used by window managers and panels)</dd>
-<dt><code>&#8211;config</code> <i>filename</i></dt>
+<dt><code>--config</code> <i>filename</i></dt>
 <dd> Uses the given file for the configuration</dd>
-<dt><code>&#8211;dcopserver</code> <i>server</i></dt>
+<dt><code>--dcopserver</code> <i>server</i></dt>
 <dd> Sets the dcopserver the program should use</dd>
-<dt><code>&#8211;nocrashhandler</code></dt>
+<dt><code>--nocrashhandler</code></dt>
 <dd> Disables the crash handler. Use this to get core dumps</dd>
-<dt><code>&#8211;waitforwm</code></dt>
+<dt><code>--waitforwm</code></dt>
 <dd> Waits for a WM_NET compatible windowmanager</dd>
-<dt><code>&#8211;style</code> <i>style</i></dt>
+<dt><code>--style</code> <i>style</i></dt>
 <dd> Sets the application GUI style</dd>
-<dt><code>&#8211;geometry</code> <i>geometry</i></dt>
+<dt><code>--geometry</code> <i>geometry</i></dt>
 <dd> Sets the geometry of the main window</dd></dl>
 <h2>FILES</h2>
 <p> <i>_KDECONFDIR_/cervisiarc</i> &#8211; global configuration file </p>

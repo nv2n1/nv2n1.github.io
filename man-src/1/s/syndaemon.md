@@ -66,6 +66,6 @@ description: "syndaemon – a program that monitors keyboard activity and disabl
 <p> Peter Osterlund &lt;petero2 [at] telia.com&gt;.</p>
 <dl>
 <dt>This man page was written by Mattia Dongili &lt;malattia [at] debian.org&gt;</dt>
-<dd></dd></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-xorg/">Xorg</a>(1), <a href="/docs/linux/man/1-synclient/">synclient</a>(1), <a href="/docs/linux/man/4-synaptics/">synaptics</a>(4) </p>

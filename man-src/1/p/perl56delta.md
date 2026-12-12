@@ -1066,7 +1066,7 @@ description: "perl56delta – what's new for perl v5.6.0"
 <dd> <p> (F) While under the <code>&quot;use filetest&quot;</code> pragma, we cannot switch the real and effective uids or gids. </p>
  </dd>
 <dt>This Perl can&#8217;t reset CRTL environ elements (%s)</dt>
-<dd>  </dd>
+
 <dt>This Perl can&#8217;t set CRTL environ elements (%s=%s)</dt>
 <dd> <p> (W internal) Warnings peculiar to VMS. You tried to change or delete an element of the CRTL&#8216;s internal environ array, but your copy of Perl wasn&#8217;t built with a CRTL that contained the <code>setenv()</code> function. You&#8217;ll need to rebuild Perl with a CRTL that does, or redefine <i></i><i>PERL_ENV_TABLES</i><i></i> (see perlvms) so that the environ array isn&#8217;t the target of the change to <code>%ENV</code> which produced the warning. </p>
  </dd>
@@ -1280,23 +1280,23 @@ description: "perl56delta – what's new for perl v5.6.0"
 <p> As discussed above, many features are still experimental. Interfaces and implementation of these features are subject to change, and in extreme cases, even subject to removal in some future release of Perl. These features include the following: </p>
 <dl>
 <dt>Threads</dt>
-<dd>  </dd>
+
 <dt>Unicode</dt>
-<dd>  </dd>
+
 <dt>64-bit support</dt>
-<dd>  </dd>
+
 <dt>Lvalue subroutines</dt>
-<dd>  </dd>
+
 <dt>Weak references</dt>
-<dd>  </dd>
+
 <dt>The pseudo-hash data type</dt>
-<dd>  </dd>
+
 <dt>The Compiler suite</dt>
-<dd>  </dd>
+
 <dt>Internal implementation of file globbing</dt>
-<dd>  </dd>
+
 <dt>The DB module</dt>
-<dd>  </dd>
+
 <dt>The regular expression code constructs:</dt>
 <dd> <p> <code>&quot;(?{ code })&quot;</code> and <code>&quot;(??{ code })&quot;</code> </p>
  </dd></dl>

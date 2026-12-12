@@ -4,6 +4,7 @@ name: "netdev_bonding_info_change"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_bonding_info_change/"
+description: "netdev_bonding_info_change - Dispatch event about slave change"
 ---
 
 netdev_bonding_info_change - Dispatch event about slave change
@@ -15,7 +16,7 @@ netdev_bonding_info_change - Dispatch event about slave change
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
  
 
  <i>bonding_info</i>

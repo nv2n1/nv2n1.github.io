@@ -4,6 +4,7 @@ name: "sc_isphericaltransformv3"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_isphericaltransformv3/"
+description: "sc::ISphericalTransformV3 -"
 ---
 
 sc::ISphericalTransformV3 -

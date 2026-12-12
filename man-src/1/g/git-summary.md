@@ -21,8 +21,7 @@ description: "git-summary – Show repository summary"
 <h2>EXAMPLES</h2>
 <p> Outputs a repo summary:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git summary
 project  : express
@@ -53,8 +52,7 @@ authors  :
 </dd></dl>
 <p> This command can also take a commitish, and will print a summary for the range of commits included in the commitish:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git summary v42..
 </pre>

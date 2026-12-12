@@ -4,6 +4,7 @@ name: "ncl_dplast"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dplast/"
+description: "DPLAST - Says that the preceding call to DPVECT defined the final point in a sequence of points, in the user coordinate system, defining a curve to be drawn."
 ---
 
 DPLAST - Says that the preceding call to DPVECT defined the final point in a sequence of points, in the user coordinate system, defining a curve to be drawn. 

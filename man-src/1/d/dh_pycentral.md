@@ -27,9 +27,9 @@ description: "dh_pycentral – use the python-central framework to handle Python
 <dt><code>-V</code> <i>version</i></dt>
 <dd> If the .py files your package ships are meant to be used by a specific pythonX.Y version, you can use this option to specify the desired version, such as 2.3. Do not use if you ship modules in /usr/lib/site-python. </dd>
 <p> With the new policy, this option is mostly deprecated. Use the XS-Python-Field to indicate that you&#8217;re using a specific python version.</p>
-<dt><code>-n</code>, <code>&#8211;noscripts</code></dt>
+<dt><code>-n</code>, <code>--noscripts</code></dt>
 <dd> Do not modify postinst/postrm scripts.</dd>
-<dt><code>-X</code><i>item</i>, <code>&#8211;exclude=</code><i>item</i></dt>
+<dt><code>-X</code><i>item</i>, <code>--exclude=</code><i>item</i></dt>
 <dd> Exclude files that contain &#8220;item&#8221; anywhere in their filename from being taken into account to generate the python dependency. You may use this option multiple times to build up a list of things to exclude.</dd></dl>
 <h2>CONFORMS TO</h2>
 <p> Python policy, version 0.4.1 (2006-06-20)</p>

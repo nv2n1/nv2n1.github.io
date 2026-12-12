@@ -17,11 +17,11 @@ description: "ipsets – Specifying the name if an ipset in Shorewall configurat
 <dd>Note: In the above syntax descriptions, the square brackets (&quot;[]&quot;) are to be taken literally rather than as meta-characters. In most places where a network address may be entered, an ipset may be substituted. Set names must be prefixed by the character &quot;+&quot;, must start with a letter and may be composed of alphanumeric characters, &quot;-&quot; and &quot;_&quot;. Whether the set is matched against the packet source or destination is determined by which column the set name appears (SOURCE or DEST). For those set types that specify a tuple, two alternative syntaxes are available:</dd>
 <dl>
 <dd>[<i>number</i>] &#8211; Indicates that &#8216;src&#8217; or<br/>
-&#8216;dst&#8217;&nbsp;<wbr>should be repeated&nbsp;<wbr><i>number</i>&nbsp;<wbr>times.<br/>
+&#8216;dst&#8217;&nbsp;should be repeated&nbsp;<i>number</i>&nbsp;times.<br/>
 Example: myset[2].</dd></dl>
 <dl>
 <dd>[<i>flag</i>,&#8230;] where<br/>
-<i>flag</i>&nbsp;<wbr>is&nbsp;<wbr><code>src</code>&nbsp;<wbr>or<br/>
+<i>flag</i>&nbsp;is&nbsp;<code>src</code>&nbsp;or<br/>
 <code>dst</code>. Example: myset[src,dst].</dd></dl>
 <p> In a SOURCE or SPORT column, the following pairs are equivalent:</p>
 <dl>

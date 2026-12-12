@@ -22,7 +22,7 @@ description: "zgbbrd.f –"
  bidiagonal form B by a unitary transformation: Q**H * A * P = B.
  The routine computes B, and optionally forms Q or P**H, or computes
  Q**H*C for a given matrix C.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>VECT</i> </dd>
@@ -98,7 +98,7 @@ description: "zgbbrd.f –"
 <pre> INFO is INTEGER
  = 0: successful exit.
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

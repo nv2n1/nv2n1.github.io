@@ -42,8 +42,7 @@ description: "git-ignore – Add .gitignore patterns"
 <h2>EXAMPLES</h2>
 <p> All arguments are optional so calling git-ignore alone will display first the global then the local gitignore files:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ git ignore
             Global gitignore : /
@@ -66,8 +65,7 @@ $ git ignore
 </dd></dl>
 <p> If you only want to see the global context use the &#8211;global argument (for local use &#8211;local):</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git ignore
 Global gitignore: /home/alice/.gitignore
@@ -79,8 +77,7 @@ Thumbs.db
 </dd></dl>
 <p> To quickly append a new pattern to the default/local context simply:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git ignore *.log
 Adding pattern(s) to: .gitignore
@@ -89,8 +86,7 @@ Adding pattern(s) to: .gitignore
 </dd></dl>
 <p> You can now configure any patterns without ever using an editor, with a context and pattern arguments: The resulting configuration is also returned for your convenience.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git ignore --local &quot;&quot; &quot;# Temporary files&quot; *.tmp &quot;*.log&quot; tmp/*  &quot;&quot; &quot;# Files I'd like to keep&quot; '!work'  &quot;&quot;
 Adding pattern(s) to: .gitignore

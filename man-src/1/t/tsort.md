@@ -10,14 +10,14 @@ description: "tsort – perform topological sort"
 
 <p> tsort &#8211; perform topological sort </p>
 <h2>SYNOPSIS</h2>
-<p> <code>tsort</code> [<i>,OPTION/</i>] [<i>,FILE/</i>]</p>
+<p> <code>tsort</code> [<i>OPTION</i>] [<i>FILE</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> Write totally ordered list consistent with the partial ordering in FILE. </p>
 <p> With no FILE, or when FILE is -, read standard input.</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Mark Kettenis.</p>

@@ -5,6 +5,7 @@ name: "nvme-reset"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-reset/"
+description: "nvme-reset - Reset the nvme controller."
 ---
 
 nvme-reset - Reset the nvme controller. 
@@ -34,11 +35,9 @@ nvme-reset - Reset the nvme controller.
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Resets the controller. 
+<dd> &bull; Resets the controller. 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme reset /dev/nvme0
 </pre></dd></dl>
 </dl>

@@ -21,22 +21,22 @@ description: "mairixrc – configuration file for"
 <dd>This defines the path to the common parent directory of all your maildir folders. If the path is relative, it is treated as relative to the location of the <i>mairixrc</i> file.</dd>
 <dt><code>maildir=</code><i>list-of-folder-specifications</i></dt>
 <dd>This is a colon-separated list of the Maildir folders (relative to `base&#8217;) that you want indexed. Any entry that ends `&#8230;&#8217; is recursively scanned to find any Maildir folders underneath it. More than one line starting with `maildir&#8217; can be included. In this case, mairix joins the lines together with colons as though a single list of folders had been given on a single very long line. Each colon-separated entry may be a wildcard. See the discussion under mbox (below) for the wildcard syntax. For example</dd></dl>
-<pre><dl><dt></dt><dd>maildir=zzz/foo*...
+<pre><dl><dd>maildir=zzz/foo*...
 </dd></dl></pre>
 <dl>
 <dd>will match maildir folders like these (relative to the <i>base-directory</i>)</dd></dl>
-<pre><dl><dt></dt><dd>zzz/foobar/xyz
+<pre><dl><dd>zzz/foobar/xyz
 zzz/fooquux
 zzz/foo
 zzz/fooabc/u/v/w
 </dd></dl></pre>
 <dl>
 <dd>and</dd></dl>
-<pre><dl><dt></dt><dd>maildir=zzz/foo[abc]*
+<pre><dl><dd>maildir=zzz/foo[abc]*
 </dd></dl></pre>
 <dl>
 <dd>will match maildir folders like these (relative to the folder_base)</dd></dl>
-<pre><dl><dt></dt><dd>zzz/fooa
+<pre><dl><dd>zzz/fooa
 zzz/fooaaaxyz
 zzz/foobcd
 zzz/fooccccccc
@@ -46,8 +46,7 @@ zzz/fooccccccc
 <dt><code>mh=</code><i>list-of-folder-specifications</i></dt>
 <dd>This is a colon-separated list of the MH folders (relative to recursively scanned to find any MH folders underneath it. More than one line starting with &#8216;mh&#8217; can be included. In this case, mairix joins the lines together with colons as though a single list of folders had been given on a single very long line. Each colon-separated entry may be a wildcard, see the discussion under maildir (above) and mbox (below) for the syntax and semantics of specifying wildcards. recognizes the types of MH folders created by the following email applications:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>xmh</dd>
 <dt>*</dt>
@@ -81,12 +80,12 @@ zzz/fooccccccc
 <dd>matches &#8216;foo/a&#8217;, &#8216;foo/aardvark/xxx&#8217;, &#8216;foo/zzz/foobar&#8217;, &#8216;foo/w/x/y/zzz&#8217;, but not &#8216;foo/A/foobar&#8217; Regular files that are mbox folder candidates are examined internally. Only files containing standard mbox &#8216;From &#8216; separator lines will be scanned for messages. If a regular file has a name ending in &#8216;.gz&#8217;, and gzip support is compiled into the <code>mairix</code> binary, the file will be treated as a gzipped mbox. If a regular file has a name ending in &#8216;.bz2&#8217;, and bzip support is compiled into the <code>mairix</code> binary, the file will be treated as a bzip2&#8217;d mbox. More than one line starting with &#8216;mbox&#8217; can be included. In this case, <code>mairix</code> joins the lines together with colons as though a single list of folders had been given on a single very long line. <code>mairix</code> performs no locking of mbox folders when it is accessing them. If a mail delivery program is modifying the mbox at the same time, it is likely that one or messages in the mbox will never get indexed by <code>mairix</code> (until the database is removed and recreated from scratch, anyway.) The assumption is that <code>mairix</code> will be used to index archive folders rather than incoming ones, so this is unlikely to be much of a problem in reality. <code>mairix</code> can support a maximum of 65536 separate mboxes, and a maximum of 65536 messages within any one mbox.</dd>
 <dt><code>omit=</code><i>list-of-glob-patterns</i></dt>
 <dd>This is a colon-separated list of glob patterns for folders to be omitted from the indexing. This allows wide wildcards and recursive elements to be used in the <code>maildir</code>,<code>mh</code>, and<code>mbox</code> directives, with the <code>omit</code> option used to selectively remove unwanted folders from the folder lists. Within the glob patterns, a single &#8216;*&#8217; matches any sequence of characters other than &#8216;/&#8217;. However &#8216;**&#8217; matches any sequence of characters including &#8216;/&#8217;. This allows glob patterns to be constructed which have a wildcard for just one directory component, or for any number of directory components. The _omit_ option can be specified as many times as required so that the list of patterns doesn&#8217;t all have to fit on one line. As an example,</dd></dl>
-<pre><dl><dt></dt><dd>mbox=bulk...
+<pre><dl><dd>mbox=bulk...
 omit=bulk/spam*
 </dd></dl></pre>
 <dl>
 <dd>will index all mbox folders at any level under the &#8216;bulk&#8217; subdirectory of the base folder, except for those folders whose names start &#8216;bulk/spam&#8217;, e.g. &#8216;bulk/spam&#8217;, &#8216;bulk/spam2005&#8217; etc. In constrast,</dd></dl>
-<pre><dl><dt></dt><dd>mbox=bulk...
+<pre><dl><dd>mbox=bulk...
 omit=bulk/spam**
 </dd></dl></pre>
 <dl>
@@ -104,22 +103,21 @@ omit=bulk/spam**
 <dl>
 <dt><code>Home directory expansion</code></dt>
 <dd>If the sequence &#8216;~/&#8217; appears at the start of the text after the equals sign, it is expanded to the user&#8217;s home directory. Example:</dd></dl>
-<pre><dl><dt></dt><dd>database=~/Mail/mairix_database
+<pre><dl><dd>database=~/Mail/mairix_database
 </dd></dl></pre>
 <dl>
-<dd>
-</dd><dt><code>Environment expansion</code></dt>
+<dt><code>Environment expansion</code></dt>
 <dd>If a &#8216;$&#8217; is followed by a sequence of alpha-numeric characters (or &#8216;_&#8217;), the whole string is replaced by looking up the corresponding environment variable. Similarly, if &#8216;$&#8217; is followed by an open brace (&#8216;{&#8216;), everything up to the next close brace is looked up as an environment variable and the result replaces the entire sequence. Suppose in the shell we do</dd></dl>
-<pre><dl><dt></dt><dd>export FOO=bar
+<pre><dl><dd>export FOO=bar
 </dd></dl></pre>
 <dl>
 <dd>and the &#8216;.mairixrc&#8217; file contains</dd></dl>
-<pre><dl><dt></dt><dd>maildir=xxx/$FOO
+<pre><dl><dd>maildir=xxx/$FOO
 mbox=yyy/a${FOO}b
 </dd></dl></pre>
 <dl>
 <dd>this is equivalent to</dd></dl>
-<pre><dl><dt></dt><dd>maildir=xxx/bar
+<pre><dl><dd>maildir=xxx/bar
 mbox=yyy/abarb
 </dd></dl></pre>
 <dl>

@@ -4,6 +4,7 @@ name: "rdma_destroy_qp"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_destroy_qp/"
+description: "rdma_destroy_qp - Deallocate a QP."
 ---
 
 rdma_destroy_qp - Deallocate a QP.

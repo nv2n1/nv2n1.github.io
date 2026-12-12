@@ -64,8 +64,8 @@ tipc bearer get
 <h2>Options</h2>
 <p>Options (flags) that can be passed anywhere in the command chain.</p>
 <dl>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
-<dd>Show help about last valid command. For example <code>tipc bearer &#8211;help</code> will show bearer help and <code>tipc &#8211;help</code> will show general help. The position of the option in the string is irrelevant.</dd></dl>
+<dt><code>-h</code>,<code> --help</code></dt>
+<dd>Show help about last valid command. For example <code>tipc bearer --help</code> will show bearer help and <code>tipc --help</code> will show general help. The position of the option in the string is irrelevant.</dd></dl>
 <h2>Description</h2>
 <h3>Bearer identification</h3>
 <dl>

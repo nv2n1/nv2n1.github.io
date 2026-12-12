@@ -13,8 +13,7 @@ description: "netif_tx_napi_add – initialize a NAPI context"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>network device</dd></dl>
+<dd>network device</dd></dl>
 <p> <i>napi</i></p>
 <dl>
 <dd>NAPI context</dd></dl>

@@ -13,8 +13,7 @@ description: "scsi_complete_async_scans – Wait for asynchronous scans to compl
 <h2>Arguments</h2>
 <p><i>void</i></p>
 <dl>
-<dd>
-</dd><dd>no arguments</dd></dl>
+<dd>no arguments</dd></dl>
 <h2>Description</h2>
 <p>When this function returns, any host which started scanning before this function was called will have finished its scan. Hosts which started scanning after this function was called may or may not have finished.</p>
 <h2>Authors</h2>

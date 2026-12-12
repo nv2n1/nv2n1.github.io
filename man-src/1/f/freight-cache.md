@@ -18,19 +18,19 @@ description: "freight-cache – (re)builds package repositories"
 <p> From version 0.0.8 onwards, distros in an APT repository no longer share the contents of the <code>pool/</code>. After upgrading to this version and running <code>freight-cache</code> for all your distros, it is safe and recommended to <code>rm -rf $VARCACHE/pool/main</code> to reset link counts to the proper value.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-k</code>, <code>&#8211;keep</code></dt>
+<dt><code>-k</code>, <code>--keep</code></dt>
 <dd> Keep unreferenced versions of packages. This is different than keeping multiple versions of a package in the repository, which is supported without any special options.</dd>
-<dt><code>-g</code> <i>email</i>, <code>&#8211;gpg=</code><i>email</i></dt>
+<dt><code>-g</code> <i>email</i>, <code>--gpg=</code><i>email</i></dt>
 <dd> Use an alternate GPG key. May be given multiple times.</dd>
-<dt><code>-p</code> <i>passphrase file</i>, <code>&#8211;passphrase-file=</code><i>passphrase file</i></dt>
+<dt><code>-p</code> <i>passphrase file</i>, <code>--passphrase-file=</code><i>passphrase file</i></dt>
 <dd> Use an alternate file containing the GPG key passphrase. This file should obviously be protected and only readable by the user running Freight.</dd>
-<dt><code>-a</code> <i>digest algorithm</i>, <code>&#8211;digest-algo=</code><i>digest algorithm</i></dt>
+<dt><code>-a</code> <i>digest algorithm</i>, <code>--digest-algo=</code><i>digest algorithm</i></dt>
 <dd> Message digest algorithm that GPG should use to sign the repository, e.g SHA512</dd>
-<dt><code>-c</code> <i>conf</i>, <code>&#8211;conf=</code><i>conf</i></dt>
+<dt><code>-c</code> <i>conf</i>, <code>--conf=</code><i>conf</i></dt>
 <dd> Use an alternate configuration file.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Verbose mode.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show a help message.</dd></dl>
 <h2>FILES</h2>
 <dl>

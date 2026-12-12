@@ -4,6 +4,7 @@ name: "ncl_curvp2"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_curvp2/"
+description: "CURVP2 - interpolate a periodic function at a specified point"
 ---
 
 CURVP2 - interpolate a periodic function at a specified point

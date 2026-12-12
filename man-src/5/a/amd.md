@@ -67,8 +67,7 @@ description: "amd.conf – Amd configuration file"
 <dd>Same as the <code>-C</code> option to Amd. Specifies the alternate HP-UX cluster to use. </dd>
 <dt><code>debug_mtab_file</code> (string, default=/tmp/mnttab)</dt>
 <dd>Path to mtab file that is used by Amd to store a list of mounted file systems during debug-mtab mode. This option only applies to systems that store mtab information on disk.</dd>
-<dd>
-</dd><dt><code>debug_options</code> (string, default no debug options)</dt>
+<dt><code>debug_options</code> (string, default no debug options)</dt>
 <dd>Same as the <code>-D</code> option to Amd. Specify any debugging options for Amd. Works only if am-utils was configured for debugging using the &#8211;enable-debug option. The &quot;mem&quot; option, as well as all other options, can be turned on via &#8211;enable-debug=mem. Otherwise debugging options are ignored. Options are comma delimited, and can be preceded by the string &quot;no&quot; to negate their meaning. You can get the list of supported debugging options by running Amd -H. Possible values are: </dd>
 <pre><code>all</code> all options
 <code>amq</code> register for amq

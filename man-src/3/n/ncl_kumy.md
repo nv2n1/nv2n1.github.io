@@ -4,6 +4,7 @@ name: "ncl_kumy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_kumy/"
+description: "KUMY - Converts from user coordinates to metacode coordinates."
 ---
 
 KUMY - Converts from user coordinates to metacode coordinates.

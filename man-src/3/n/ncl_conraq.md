@@ -4,6 +4,7 @@ name: "ncl_conraq"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_conraq/"
+description: "CONRAQ - draws a two dimensional contour map from irregularly distributed data. This is the small quick version of the Conran_family. It also has the fewest..."
 ---
 
 CONRAQ - draws a two dimensional contour map from irregularly distributed data. This is the small quick version of the Conran_family. It also has the fewest available number of options. 

@@ -4,6 +4,7 @@ name: "ncl_mplndm"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mplndm/"
+description: "MPLNDM - Reads a specified EZMAP database and draws boundary lines from it, masked by a specified area map."
 ---
 
 MPLNDM - Reads a specified EZMAP database and draws boundary lines from it, masked by a specified area map. 

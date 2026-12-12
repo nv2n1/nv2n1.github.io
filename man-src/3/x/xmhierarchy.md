@@ -234,8 +234,7 @@ description: "XmHierarchy — The Hierarchy widget class"
 <dt><code>XmNcloseFolderPixmap</code></dt>
 <dd>This resource defines a pixmap for the closed representation of the folder pixmap to be used throughout the tree. It can be a color pixmap or bitmap. If the user does not specify a pixmap the default bitmap will be used.</dd>
 <dt><code>XmNhorizontalMargin</code></dt>
-<dd>
-</dd><dt><code>XmNverticalMargin</code></dt>
+<dt><code>XmNverticalMargin</code></dt>
 <dd>The exact definition of these resources are left to the subclass of the hierarchy widget that does the geometry layout. They are intended to be used as the amount of space between the object and the edges of the window it is displayed in. They are included here for consistency.</dd>
 <dt><code>XmNopenFolderPixmap</code></dt>
 <dd>This resource defines a pixmap for the open representation of the folder pixmap to be used throughout the tree . It can be a color pixmap or bitmap. If the user does not specify a pixmap the default opened folder bitmap.</dd>

@@ -14,27 +14,27 @@ description: "glutWindowStatusFunc – Sets the window status callback."
 <p>In openglut.h Ft void Fn glutWindowStatusFunc void( *callback )( int state )</p>
 <h2>Parameters</h2>
 <p>Bf Em<br/>
-&nbsp;<wbr>callback Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Client window status hook.</p>
+&nbsp;callback Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Client window status hook.</p>
 <h2>Description</h2>
 <p>When the visibility status of your window changes, OpenGLUT either invokes the Bf Sy<br/>
-&nbsp;<wbr>callback Ef<br/>
-&nbsp;<wbr>registered by this function or the Visibility Bf Sy<br/>
-&nbsp;<wbr>callback&#8212;or Ef<br/>
-&nbsp;<wbr>neither, if you have not registered either callback. </p>
+&nbsp;callback Ef<br/>
+&nbsp;registered by this function or the Visibility Bf Sy<br/>
+&nbsp;callback&#8212;or Ef<br/>
+&nbsp;neither, if you have not registered either callback. </p>
 <p> This differs from glutVisbilityFunc() in that the callback has three states, rather than two, that it may receive. These states are: </p>
-<p>&nbsp;<wbr>&#8211;&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>GLUT_VISIBLE Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(every pixel visible)<br/>
-&nbsp;<wbr>&#8211;&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>GLUT_FULLY_COVERED Ef<br/>
-&nbsp;<wbr>(every pixel obscured)<br/>
-&nbsp;<wbr>&#8211;&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>GLUT_HIDDEN Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(intermediate) </p>
+<p>&nbsp;&#8211;&nbsp; Bf Sy<br/>
+&nbsp;GLUT_VISIBLE Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(every pixel visible)<br/>
+&nbsp;&#8211;&nbsp; Bf Sy<br/>
+&nbsp;GLUT_FULLY_COVERED Ef<br/>
+&nbsp;(every pixel obscured)<br/>
+&nbsp;&#8211;&nbsp; Bf Sy<br/>
+&nbsp;GLUT_HIDDEN Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(intermediate) </p>
 <p> The callback is bound to the Bf Li<br/>
-&nbsp;<wbr>current window Ef<br/>
-&nbsp;<wbr>. </p>
+&nbsp;current window Ef<br/>
+&nbsp;. </p>
 <h2>Caveats</h2>
 <p>Makes glutVisibilityFunc() obsolete. </p>
 <h2>See Also</h2>

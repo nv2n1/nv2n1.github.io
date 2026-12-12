@@ -13,8 +13,7 @@ description: "unmap_kernel_range_noflush – unmap kernel VM area"
 <h2>Arguments</h2>
 <p><i>addr</i></p>
 <dl>
-<dd>
-</dd><dd>start of the VM area to unmap</dd></dl>
+<dd>start of the VM area to unmap</dd></dl>
 <p> <i>size</i></p>
 <dl>
 <dd>size of the VM area to unmap</dd></dl>

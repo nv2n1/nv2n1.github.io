@@ -16,13 +16,11 @@ description: "guilt-rebase – Rebase pushed patches"
 <h2>OPTIONS</h2>
 <p> &lt;upstream&gt;</p>
 <dl>
-<dt>
-</dt><dd> Branch, tag, or a commit hash identifying upstream repository history.</dd></dl>
+<dd> Branch, tag, or a commit hash identifying upstream repository history.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Rebase current tree against Linuscqs 2.6 tree </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git-fetch <a href="git://git.kernel.org/pub/scm/linux/kernel/git/tovalds/linux-2.6.git">git://git.kernel.org/pub/scm/linux/kernel/git/tovalds/linux-2.6.git</a>
 $ guilt-rebase FETCH_HEAD
@@ -39,6 +37,5 @@ $ guilt-rebase FETCH_HEAD
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 </dl>

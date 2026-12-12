@@ -13,13 +13,12 @@ description: "sched_getcpu – determine CPU on which the calling thread is runn
 int sched_getcpu(void);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>sched_getcpu</code>():</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Since glibc 2.14:</dt>
 <dd>_GNU_SOURCE</dd>
 <dt>Before glibc 2.14:</dt>
 <dd>_BSD_SOURCE || _SVID_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;_GNU_SOURCE also suffices&nbsp;*/</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;_GNU_SOURCE also suffices&nbsp;*/</dd></dl>
 </dl>
 <h2>Description</h2>
 <p><code>sched_getcpu</code>() returns the number of the CPU on which the calling thread is currently executing.</p>

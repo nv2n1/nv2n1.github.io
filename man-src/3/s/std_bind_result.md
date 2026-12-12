@@ -4,6 +4,7 @@ name: "std_bind_result"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std_bind_result/"
+description: "std::_Bind_result< _Result, _Signature > -"
 ---
 
 std::_Bind_result&lt; _Result, _Signature &gt; -

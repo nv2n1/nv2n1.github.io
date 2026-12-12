@@ -30,16 +30,13 @@ description: "dvitodvi – rearrange pages in a DVI file"
 <h2>EXAMPLES</h2>
 <p> This section contains some sample re-arrangements. To put two pages on one sheet (of landscaped A3 paper), the pagespec to use is: </p>
 <dl>
-<dt>
-</dt><dd> 2:0+1(21cm,0)</dd></dl>
+<dd> 2:0+1(21cm,0)</dd></dl>
 <p> To reduce an A3 page to A4 size, the pagespec to use is: </p>
 <dl>
-<dt>
-</dt><dd> 700@(-.3in,-.3in)</dd></dl>
+<dd> 700@(-.3in,-.3in)</dd></dl>
 <p> To select all of the odd pages in reverse order, use: </p>
 <dl>
-<dt>
-</dt><dd> 2:-0</dd></dl>
+<dd> 2:-0</dd></dl>
 <h2>AUTHOR</h2>
 <p> Angus Duggan, from <a href="/docs/linux/man/1-dviselect/">dviselect</a>(1), by Chris Torek, University of Maryland. Currently maintained as part of TeX Live (<a rel="nofollow" href="https://tug.org/texlive">https://tug.org/texlive</a>).</p>
 <h2>SEE ALSO</h2>

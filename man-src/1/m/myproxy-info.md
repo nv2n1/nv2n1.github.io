@@ -16,23 +16,23 @@ description: "myproxy-info – display information about MyProxy credentials"
 <p> The <code>myproxy-info</code> command provides information only for credentials stored in the <code><a href="/docs/linux/man/8-myproxy-server/">myproxy-server</a></code>(8) credential repository using <code><a href="/docs/linux/man/1-myproxy-init/">myproxy-init</a></code>(1). In the case where the <code><a href="/docs/linux/man/8-myproxy-server/">myproxy-server</a></code>(8) is acting as a Certificate Authority, issuing end entity credentials via the <code><a href="/docs/linux/man/1-myproxy-logon/">myproxy-logon</a></code>(1) command, the <code>myproxy-info</code> command will return &quot;no credentials found&quot;.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Displays command usage text and exits.</dd>
-<dt><code>-u, &#8211;usage</code></dt>
+<dt><code>-u, --usage</code></dt>
 <dd> Displays command usage text and exits.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Enables verbose debugging output to the terminal.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Displays version information and exits.</dd>
-<dt><code>-s</code><i> hostname[:port], </i><code>&#8211;pshost</code><i> hostname[:port]</i></dt>
+<dt><code>-s</code><i> hostname[:port], </i><code>--pshost</code><i> hostname[:port]</i></dt>
 <dd> Specifies the hostname(s) of the myproxy-server(s). Multiple hostnames, each hostname optionally followed by a &#8216;:&#8217; and port number, may be specified in a comma-separated list. This option is required if the <code>MYPROXY_SERVER</code> environment variable is not defined. If specified, this option overrides the <code>MYPROXY_SERVER</code> environment variable. If a port number is specified with a hostname, it will override the -p option as well as the <code>MYPROXY_SERVER_PORT</code> environment variable for that host.</dd>
-<dt><code>-p</code><i> port, </i><code>&#8211;psport</code><i> port</i></dt>
+<dt><code>-p</code><i> port, </i><code>--psport</code><i> port</i></dt>
 <dd> Specifies the TCP port number of the <code><a href="/docs/linux/man/8-myproxy-server/">myproxy-server</a></code>(8). Default: 7512</dd>
-<dt><code>-l</code><i> username, </i><code>&#8211;username</code><i> username</i></dt>
+<dt><code>-l</code><i> username, </i><code>--username</code><i> username</i></dt>
 <dd> Specifies the MyProxy account to query. By default, the command uses the value of the <code>LOGNAME</code> environment variable. Use this option to specify a different account username on the MyProxy server. The MyProxy username need not correspond to a real Unix username.</dd>
-<dt><code>-d, &#8211;dn_as_username</code></dt>
+<dt><code>-d, --dn_as_username</code></dt>
 <dd> Use the certificate subject (DN) as the default username, instead of the <code>LOGNAME </code> environment variable.</dd>
-<dt><code>-k</code><i> name, </i><code>&#8211;credname</code><i> name</i></dt>
+<dt><code>-k</code><i> name, </i><code>--credname</code><i> name</i></dt>
 <dd> Specifies name of the credential to query. If not specified, the command displays all credentials associated with the MyProxy username.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> 0 on success, &gt;0 on error</p>

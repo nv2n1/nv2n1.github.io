@@ -4,6 +4,7 @@ name: "stdtr2__reflection_typelist"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtr2__reflection_typelist/"
+description: "std::tr2::__reflection_typelist< _Elements > -"
 ---
 
 std::tr2::__reflection_typelist&lt; _Elements &gt; -

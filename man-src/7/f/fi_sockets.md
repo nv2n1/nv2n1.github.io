@@ -4,6 +4,7 @@ name: "fi_sockets"
 section: "7"
 letter: "f"
 url: "/docs/linux/man/7-fi_sockets/"
+description: "fi_sockets - The Sockets Fabric Provider"
 ---
 
 fi_sockets - The Sockets Fabric Provider

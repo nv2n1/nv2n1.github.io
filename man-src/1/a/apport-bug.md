@@ -18,8 +18,7 @@ description: "apport-bug, apport-collect – file a bug report using Apport, or 
 <p> You should always start with running <code>apport-bug</code> without arguments, which will present a list of known symptoms. This will generate the most useful bug reports. </p>
 <p> If there is no matching symptom, you need to determine the affected program or package yourself. You can provide a package name or program name to <code>apport-bug</code>, e. g.: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 apport-bug firefox
 apport-bug /usr/bin/unzip
@@ -27,8 +26,7 @@ apport-bug /usr/bin/unzip
 </dd></dl>
 <p> In order to add more information to the bug report that could help the developers to fix the problem, you can also specify a process ID instead: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ pidof gnome-terminal
 5139
@@ -37,8 +35,7 @@ $ apport-bug 5139
 </dd></dl>
 <p> As a special case, to report a bug against the Linux kernel, you do not need to use the full package name (such as linux-image-2.6.28-4-generic); you can just use </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 apport-bug linux
 </pre>
@@ -46,14 +43,13 @@ apport-bug linux
 <p> to report a bug against the currently running kernel. </p>
 <p> Finally, you can use this program to report a previously stored crash or bug report: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 apport-bug /var/crash/_bin_bash.1000.crash
 apport-bug /tmp/apport.firefox.332G9t.apport
 </pre>
 </dd></dl>
-<p> Bug reports can be written to a file by using the <code>&#8211;save</code> option or by using <code>apport-cli</code>. </p>
+<p> Bug reports can be written to a file by using the <code>--save</code> option or by using <code>apport-cli</code>. </p>
 <p> <code>apport-bug</code> detects whether KDE or Gnome is running and calls <code>apport-gtk</code> or <code>apport-kde</code> accordingly. If neither is available, or the session does not run under X11, it calls <code>apport-cli</code> for a command-line client. </p>
 <h2>UPDATING EXISTING REPORTS</h2>
 <p> <code>apport-collect</code> collects the same information as apport-bug, but adds it to an already reported problem you have submitted. This is useful if the report was not originally filed through Apport, and the developers ask you to attach information from your system. </p>

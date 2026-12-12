@@ -4,6 +4,7 @@ name: "stdkill_dependency"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdkill_dependency/"
+description: "std::kill_dependency - std::kill_dependency"
 ---
 
 std::kill_dependency - std::kill_dependency
@@ -62,5 +63,5 @@ void h(int i)
 <h2>See also</h2>
 
 memory_order defines memory ordering constraints for the given atomic operation 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(enum)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(enum)</i> 
 <i>(C++11)</i> 

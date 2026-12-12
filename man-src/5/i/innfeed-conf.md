@@ -13,7 +13,7 @@ description: "innfeed.conf – Configuration file for innfeed"
 <p> <i>key</i>:<i>value</i> entries are a keyword and a value separated by a colon (which can itself be surrounded by whitespace). For example: </p>
 <pre> max-connections: 10</pre>
 <p>A legal <i>key</i> starts with a letter and contains only letters, digits, and the <tt>&quot;_&quot;</tt> and <tt>&quot;-&quot;</tt> characters. There are 5 different types of values: integers, floating-point numbers, characters, booleans, and strings. </p>
-<p> Integer and floating-point numbers are as to be expected, except that exponents in floating-point numbers are not supported.<tt>&nbsp;<wbr>&nbsp;<wbr></tt>A boolean value<br/>
+<p> Integer and floating-point numbers are as to be expected, except that exponents in floating-point numbers are not supported.<tt>&nbsp;&nbsp;</tt>A boolean value<br/>
  is either <tt>&quot;true&quot;</tt> or <tt>&quot;false&quot;</tt> (case is not significant). A character value is a single-quoted character as defined by the C-language. A string value is any other sequence of characters. If the string needs to contain whitespace, then it must be quoted with double quotes, and uses the same format for embedding non-printing characters as normal C-language string. </p>
 <p> Peer entries look like: </p>
 <pre> peer &lt;name&gt; {
@@ -158,8 +158,7 @@ description: "innfeed.conf – Configuration file for innfeed"
 <p> Users should note that adding additional connections is not always productive &#8212; just because opening twice as many connections results in a small percentage increase of articles accepted by the remote peer, this may be at considerable resource cost both locally and at the remote site, whereas the remote site might well have received the extra articles sent from another peer a fraction of a second later. Opening large numbers of connections is considered antisocial. </p>
 <p> The meanings of the various settings are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0</code> (no method)</dt>
 <dd>Increase of connections up to <i>max-connections</i> is unrestrained.</dd>
 <dt><code>1</code> (maximize articles per second)</dt>
@@ -170,7 +169,7 @@ description: "innfeed.conf – Configuration file for innfeed"
 <dd>This method uses a combination of methods 1 and 2 above. For sites accepting a large percentage of articles, method 2 will be used to ensure these sites are offered as complete a feed as possible. For sites accepting a small percentage of articles, method 1 is used, to minimize remote resource usage. For intermediate sites, an appropriate combination is used.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>dynamic-backlog-low</i></dt>
 <dd>This key requires a floating-point value between 0 and 100. It represents (as a percentage) the low water mark for the host queue. If the host queue falls below this level while using <i>dynamic-method</i> 2 or 3, and if 2 or more connections are open, <code>innfeed</code> will attempt to drop connections to the host. An Infinite Impulse Response (IIR) filter is applied to the value to prevent connection flap (see <i>dynamic-filter</i>). The default value is <tt>20.0</tt>. This value must be smaller than <i>dynamic-backlog-high</i>.</dd>
 <dt><i>dynamic-backlog-high</i></dt>

@@ -16,7 +16,7 @@ description: "npm-disputes – Handling Module Name Disputes"
 <dd>Email the author, CC <i>support [at] npmjs.com</i></dd>
 <dt>3.</dt>
 <dd>After a few weeks, if there&#8217;s no resolution, we&#8217;ll sort it out.</dd>
-<dd></dd></dl>
+</dl>
 <p> Don&#8217;t squat on package names. Publish code or move out of the way.</p>
 <h2>Description</h2>
 <p>There sometimes arise cases where a user publishes a module, and then later, some other user wants to use that name. Here are some common ways that happens (each of these is based on actual events.)</p>
@@ -29,7 +29,7 @@ description: "npm-disputes – Handling Module Name Disputes"
 <dd>Bob writes a 10-line flow-control library, and calls it <code>foo</code>, and publishes it to the npm registry. Being a simple little thing, it never really has to be updated. Joe works for Foo Inc, the makers of the critically acclaimed and widely-marketed <code>foo</code> JavaScript toolkit framework. They publish it to npm as <code>foojs</code>, but people are routinely confused when <code>npm install foo</code> is some different thing.</dd>
 <dt>4.</dt>
 <dd>Bob writes a parser for the widely-known <code>foo</code> file format, because he needs it for work. Then, he gets a new job, and never updates the prototype. Later on, Joe writes a much more complete <code>foo</code> parser, but can&#8217;t publish, because Bob&#8217;s <code>foo</code> is in the way.</dd>
-<dd></dd></dl>
+</dl>
 <p> The validity of Joe&#8217;s claim in each situation can be debated. However, Joe&#8217;s appropriate course of action in each case is the same.</p>
 <dl>
 <dt>1.</dt>
@@ -38,7 +38,7 @@ description: "npm-disputes – Handling Module Name Disputes"
 <dd>Joe emails Bob, explaining the situation <code>as respectfully as possible</code>, and what he would like to do with the module name. He adds the npm support staff <i>support [at] npmjs.com</i> to the CC list of the email. Mention in the email that Bob can run <code>npm owner add joe foo</code> to add Joe as an owner of the <code>foo</code> package.</dd>
 <dt>3.</dt>
 <dd>After a reasonable amount of time, if Bob has not responded, or if Bob and Joe can&#8217;t come to any sort of resolution, email support <i>support [at] npmjs.com</i> and we&#8217;ll sort it out. (&quot;Reasonable&quot; is usually at least 4 weeks, but extra time is allowed around common holidays.)</dd>
-<dd></dd></dl>
+</dl>
 <h2>Reasoning</h2>
 <p>In almost every case so far, the parties involved have been able to reach an amicable resolution without any major intervention. Most people really do want to be reasonable, and are probably not even aware that they&#8217;re in your way. </p>
 <p> Module ecosystems are most vibrant and powerful when they are as self-directed as possible. If an admin one day deletes something you had worked on, then that is going to make most people quite upset, regardless of the justification. When humans solve their problems by talking to other humans with respect, everyone has the chance to end up feeling good about the interaction.</p>
@@ -57,7 +57,7 @@ description: "npm-disputes – Handling Module Name Disputes"
 <dd>Putting empty packages in the registry. Packages must have SOME functionality. It can be silly, but it can&#8217;t be <i>nothing</i>. (See also: squatting.)</dd>
 <dt>6.</dt>
 <dd>Doing weird things with the registry, like using it as your own personal application database or otherwise putting non-packagey things into it.</dd>
-<dd></dd></dl>
+</dl>
 <p> If you see bad behavior like this, please report it right away.</p>
 <h2>See Also</h2>
 <dl>
@@ -65,5 +65,4 @@ description: "npm-disputes – Handling Module Name Disputes"
 <dd>npm help 7 registry</dd>
 <dt>&bull;</dt>
 <dd>npm help owner</dd>
-<dd>
-</dd></dl>
+</dl>

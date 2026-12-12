@@ -13,8 +13,7 @@ description: "create_bbt – [GENERIC] Create a bad block table by scanning the 
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>buf</i></p>
 <dl>
 <dd>temporary buffer</dd></dl>

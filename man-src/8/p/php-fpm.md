@@ -4,11 +4,12 @@ name: "php-fpm"
 section: "8"
 letter: "p"
 url: "/docs/linux/man/8-php-fpm/"
+description: "php-fpm – PHP FastCGI Process Manager ‘PHP-FPM’"
 ---
 
 <dl>
 <dt>php-fpm &#8211; PHP FastCGI Process Manager &#8216;PHP-FPM&#8217;</dt>
-<dd></dd></dl>
+</dl>
 <h2>Synopsis</h2>
 <p><code>php-fpm</code> [options] </p>
 <h2>Description</h2>
@@ -18,32 +19,32 @@ url: "/docs/linux/man/8-php-fpm/"
 <dl>
 <dt><code>-C</code></dt>
 <dd>Do not chdir to the script&#8217;s directory</dd>
-<dd><code>&#8211;php-ini </code><i>path</i>|<i>file</i></dd>
+<dd><code>--php-ini </code><i>path</i>|<i>file</i></dd>
 <dd><code>-c </code><i>path</i>|<i>file</i> Look for <code>php.ini </code> file in the directory <i>path</i> or use the specified <i>file</i></dd>
-<dd><code>&#8211;no-php-ini</code></dd>
+<dd><code>--no-php-ini</code></dd>
 <dd><code>-n</code> No <code>php.ini </code> file will be used</dd>
-<dd><code>&#8211;define </code><i>foo</i>[=<i>bar</i>]</dd>
+<dd><code>--define </code><i>foo</i>[=<i>bar</i>]</dd>
 <dd><code>-d </code><i>foo</i>[=<i>bar</i>] Define INI entry <i>foo</i> with value <i>bar</i></dd>
 <dt><code>-e</code></dt>
 <dd>Generate extended information for debugger/profiler</dd>
-<dd><code>&#8211;help</code></dd>
+<dd><code>--help</code></dd>
 <dd><code>-h</code> This help</dd>
-<dd><code>&#8211;info</code></dd>
+<dd><code>--info</code></dd>
 <dd><code>-i</code> PHP information and configuration</dd>
-<dd><code>&#8211;modules</code></dd>
+<dd><code>--modules</code></dd>
 <dd><code>-m</code> Show compiled in modules</dd>
-<dd><code>&#8211;version</code></dd>
-<dd><code>-v</code> Version number <code>&#8211;prefix </code><i>path</i></dd>
+<dd><code>--version</code></dd>
+<dd><code>-v</code> Version number <code>--prefix </code><i>path</i></dd>
 <dd><code>-p</code> Specify alternative prefix path (the default is /usr)</dd>
-<dd><code>&#8211;fpm-config </code><i>file</i></dd>
+<dd><code>--fpm-config </code><i>file</i></dd>
 <dd><code>-y</code> Specify alternative path to FastCGI process manager configuration file (the default is /etc/php-fpm.conf)</dd>
-<dd><code>&#8211;test</code></dd>
+<dd><code>--test</code></dd>
 <dd><code>-t</code> Test FPM configuration file and exit If called twice (-tt), the configuration is dumped before exiting.</dd>
-<dd><code>&#8211;daemonize</code></dd>
+<dd><code>--daemonize</code></dd>
 <dd><code>-D</code> Force to run in background and ignore daemonize option from configuration file.</dd>
-<dd><code>&#8211;nodaemonize</code></dd>
+<dd><code>--nodaemonize</code></dd>
 <dd><code>-F</code> Force to stay in foreground and ignore daemonize option from configuration file.</dd>
-<dd><code>&#8211;zend-extension </code><i>file</i></dd>
+<dd><code>--zend-extension </code><i>file</i></dd>
 <dd><code>-z </code><i>file</i> Load Zend extension <i>file</i></dd></dl>
 <h2>Files</h2>
 <dl>
@@ -57,21 +58,19 @@ url: "/docs/linux/man/8-php-fpm/"
 <dd>sudo /etc/init.d/php-fpm start</dd></dl>
 <dl>
 <dt>For any unix systems which use systemd for their main process manager, you should use the unit file provided to start and stop the php-fpm daemon.</dt>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>sudo systemctl start php-fpm.service</dd></dl>
 <dl>
 <dt>If your installation has no appropriate init script, launch php-fpm with no arguments. It will launch as a daemon (background process) by default. The file /var/run/php-fpm.pid determines whether php-fpm is already up and running. Once started, php-fpm then responds to several POSIX signals:</dt>
-<dd></dd></dl>
+</dl>
 <dl>
-<dd><code>SIGINT,SIGTERM <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></code>immediate termination</dd>
+<dd><code>SIGINT,SIGTERM <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></code>immediate termination</dd>
 <dl>
-<dt><code>SIGQUIT <tt>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></code>graceful stop</dt>
-<dd>
-</dd><dt><code>SIGUSR1 <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></code>re-open log file</dt>
-<dd>
-</dd><dt><code>SIGUSR2 <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></code>graceful reload of all workers + reload of fpm conf/binary</dt>
-<dd></dd></dl>
+<dt><code>SIGQUIT <tt>&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></code>graceful stop</dt>
+<dt><code>SIGUSR1 <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></code>re-open log file</dt>
+<dt><code>SIGUSR2 <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></code>graceful reload of all workers + reload of fpm conf/binary</dt>
+</dl>
 </dl>
 <h2>Tips</h2>
 <p>The PHP-FPM CGI daemon will work well with most popular webservers, including Apache2, lighttpd and nginx.</p>

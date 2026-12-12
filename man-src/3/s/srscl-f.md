@@ -21,7 +21,7 @@ description: "srscl.f –"
 <pre> SRSCL multiplies an n-element real vector x by the real scalar 1/a.
  This is done without overflow or underflow as long as
  the final result x/a does not overflow or underflow.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -39,7 +39,7 @@ description: "srscl.f –"
 <pre> INCX is INTEGER
  The increment between successive values of the vector SX.
  &gt; 0: SX(1) = X(1) and SX(1+(i-1)*INCX) = x(i), 1&lt; i&lt;= n</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

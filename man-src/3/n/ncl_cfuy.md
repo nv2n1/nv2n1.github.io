@@ -4,6 +4,7 @@ name: "ncl_cfuy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cfuy/"
+description: "CFUY - Converts from fractional coordinates to user coordinates."
 ---
 
 CFUY - Converts from fractional coordinates to user coordinates.

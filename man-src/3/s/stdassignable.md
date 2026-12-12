@@ -4,6 +4,7 @@ name: "stdassignable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdassignable/"
+description: "std::Assignable - std::Assignable"
 ---
 
 std::Assignable - std::Assignable
@@ -31,8 +32,8 @@ Given
 Assignable&lt;LHS, RHS&gt; is satisfied only if * std::addressof(lhs = rhs) == std::addressof(lcopy) (i.e., the assignment expression yields an lvalue referring to the left operand);
 
 * After evaluating lhs = rhs: 
-&nbsp;<wbr>&nbsp;o lhs is equal to rcopy, unless rhs is a non-const xvalue that refers to lcopy (i.e., the assignment is a self-move-assignment), 
-&nbsp;<wbr>&nbsp;o if rhs is a glvalue: #If it is a non - const xvalue, the object to which it refers is in a valid but unspecified state;
+&nbsp;&nbsp;o lhs is equal to rcopy, unless rhs is a non-const xvalue that refers to lcopy (i.e., the assignment is a self-move-assignment), 
+&nbsp;&nbsp;o if rhs is a glvalue: #If it is a non - const xvalue, the object to which it refers is in a valid but unspecified state;
 #Otherwise, the object it refers to is not modified;
  
 Equality preservation 
@@ -52,7 +53,7 @@ Unless noted otherwise, every expression used in a requires-expression is requir
 is_assignable 
 is_trivially_assignable 
 is_nothrow_assignable checks if a type has a assignment operator for a specific argument 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

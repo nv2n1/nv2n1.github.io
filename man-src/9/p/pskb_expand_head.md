@@ -4,6 +4,7 @@ name: "pskb_expand_head"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pskb_expand_head/"
+description: "pskb_expand_head - reallocate header of sk_buff"
 ---
 
 pskb_expand_head - reallocate header of sk_buff
@@ -15,7 +16,7 @@ pskb_expand_head - reallocate header of sk_buff
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to reallocate</dd></dl>
+<dl><dd>buffer to reallocate</dd></dl>
  
 
  <i>nhead</i>

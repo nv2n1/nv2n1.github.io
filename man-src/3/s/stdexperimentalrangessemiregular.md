@@ -4,6 +4,7 @@ name: "stdexperimentalrangessemiregular"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangessemiregular/"
+description: "std::experimental::ranges::Semiregular - std::experimental::ranges::Semiregular"
 ---
 
 std::experimental::ranges::Semiregular - std::experimental::ranges::Semiregular

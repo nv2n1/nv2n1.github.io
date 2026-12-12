@@ -24,8 +24,7 @@ char *basename(char *path);
 <p> These functions may return pointers to statically allocated memory which may be overwritten by subsequent calls. Alternatively, they may return a pointer to some part of <i>path</i>, so that the string referred to by <i>path</i> should not be modified or freed until the pointer returned by the function is no longer required. </p>
 <p> The following list of examples (taken from SUSv2) shows the strings returned by <code>dirname</code>() and <code>basename</code>() for different paths:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table>
 <tr VALIGN=top>
 <td><code>path </code></td>

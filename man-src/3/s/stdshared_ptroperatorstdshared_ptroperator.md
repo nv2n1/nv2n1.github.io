@@ -46,8 +46,8 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;a = 10<br/>
-&nbsp;<wbr>&nbsp;a = 10</p>
+<p>&nbsp;&nbsp;a = 10<br/>
+&nbsp;&nbsp;a = 10</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the stored pointer<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;returns the stored pointer<br/>
 get <i>(public member function)</i> </p>

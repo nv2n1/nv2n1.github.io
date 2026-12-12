@@ -59,7 +59,7 @@ int * atoms</code></pre>
  stretch&lt;StreSimpleCo&gt;:( label = R12
  atom_labels = [ H1 H2 ]
  molecule = $:molecule )</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Constructor &amp; Destructor Documentation</h2>
 <h3>sc::SimpleCo::SimpleCo (int, const char * = 0)</h3>
 <p>This constructor takes an integer argument which is the number of atoms needed to describe the coordinate. A second optional char* argument is a label for the coordinate. This argument is passed on to the <code>IntCoor</code> constructor.</p>

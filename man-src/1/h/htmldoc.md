@@ -22,7 +22,7 @@ description: "htmldoc – convert html source files into html, postscript, or pd
 <p> A very common mistake is to try converting a web page using:</p>
 <dl>
 <dt>htmldoc -f filename.pdf filename.html</dt>
-<dd></dd></dl>
+</dl>
 <p> which will likely produce a PDF file with no pages. To convert web page files you <code>must</code> use the <i>&#8211;webpage</i> or <i>&#8211;continuous</i> options at the command-line or choose <i>Web Page</i> or <i>Continuous</i> in the input tab of the GUI.</p>
 <h2>OPTIONS</h2>
 <p> The following command-line options are supported by <i>HTMLDOC</i>: </p>
@@ -34,8 +34,7 @@ description: "htmldoc – convert html source files into html, postscript, or pd
 <dd>
  Specifies the background color for all pages. </dd>
 <dt>&#8211;bodyfont <i>{courier,helvetica,monospace,sans,serif,times}</i></dt>
-<dd>
-</dd><dt>&#8211;textfont <i>{courier,helvetica,monospace,sans,serif,times}</i></dt>
+<dt>&#8211;textfont <i>{courier,helvetica,monospace,sans,serif,times}</i></dt>
 <dd>
  Specifies the default typeface for all normal text. </dd>
 <dt>&#8211;bodyimage <i>filename</i></dt>
@@ -81,8 +80,7 @@ description: "htmldoc – convert html source files into html, postscript, or pd
 <dd>
  Sets the page footer to use on body pages. See the <i>HEADERS/FOOTERS FORMATS</i> section below. </dd>
 <dt>&#8211;format <i>format</i></dt>
-<dd>
-</dd><dt>-t <i>format</i></dt>
+<dt>-t <i>format</i></dt>
 <dd>
  Specifies the output format: html, htmlsep (separate HTML files for each heading in the table-of-contents), ps or ps2 (PostScript Level 2), ps1 (PostScript Level 1), ps3 (PostScript Level 3), pdf11 (PDF 1.1/Acrobat 2.0), pdf12 (PDF 1.2/Acrobat 3.0), pdf or pdf13 (PDF 1.3/Acrobat 4.0), or pdf14 (PDF 1.4/Acrobat 5.0). </dd>
 <dt>&#8211;gray</dt>
@@ -165,13 +163,11 @@ description: "htmldoc – convert html source files into html, postscript, or pd
 <dd>
  Sets the number of pages that are placed on each output page. Valid values are 1, 2, 4, 6, 9, and 16. </dd>
 <dt>&#8211;outdir <i>directory</i></dt>
-<dd>
-</dd><dt>-d <i>directory</i></dt>
+<dt>-d <i>directory</i></dt>
 <dd>
  Specifies that output should be sent to a directory in multiple files. (Not compatible with PDF output) </dd>
 <dt>&#8211;outfile <i>filename</i></dt>
-<dd>
-</dd><dt>-f <i>filename</i></dt>
+<dt>-f <i>filename</i></dt>
 <dd>
  Specifies that output should be sent to a single file. </dd>
 <dt>&#8211;owner-password <i>password</i></dt>
@@ -219,8 +215,7 @@ description: "htmldoc – convert html source files into html, postscript, or pd
 <dd>
  Enables the generation of a title page. </dd>
 <dt>&#8211;titlefile <i>filename</i></dt>
-<dd>
-</dd><dt>&#8211;titleimage <i>filename</i></dt>
+<dt>&#8211;titleimage <i>filename</i></dt>
 <dd>
  Specifies the file to use for the title page. If the file is an image then the title page is automatically generated using the document meta data and title image. </dd>
 <dt>&#8211;tocfooter <i>fff</i></dt>
@@ -242,8 +237,7 @@ description: "htmldoc – convert html source files into html, postscript, or pd
 <dd>
  Specifies the user password for encryption of PDF files. </dd>
 <dt>&#8211;verbose</dt>
-<dd>
-</dd><dt>-v</dt>
+<dt>-v</dt>
 <dd>
  Provides verbose messages. </dd>
 <dt>&#8211;version</dt>

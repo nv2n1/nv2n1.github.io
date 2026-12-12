@@ -4,6 +4,7 @@ name: "dbfdump-pl"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dbfdump-pl/"
+description: "dbfdump.pl - Dump the record of the dbf file"
 ---
 
 dbfdump.pl - Dump the record of the dbf file 

@@ -927,8 +927,7 @@ include(TestForANSIForScope)</pre>
 <dt><code>LANGUAGE</code></dt>
 <dd>language for which the result will be used, i.e. C/CXX/Fortran/ASM</dd>
 <dt><code>MODE</code></dt>
-<dd>
-</dd><dt><code>EXIST</code></dt>
+<dt><code>EXIST</code></dt>
 <dd>only check for existence of the given package</dd>
 <dt><code>COMPILE</code></dt>
 <dd>print the flags needed for compiling an object file which uses the given package</dd>
@@ -940,7 +939,7 @@ include(TestForANSIForScope)</pre>
 <p>The builtin Graphviz support of CMake.</p>
 <h3>Generating Graphviz files</h3>
 <p>CMake can generate <i>Graphviz</i> files showing the dependencies between the targets in a project, as well as external libraries which are linked against. </p>
-<p> When running CMake with the <code>&#8211;graphviz=foo.dot</code> option, it produces:</p>
+<p> When running CMake with the <code>--graphviz=foo.dot</code> option, it produces:</p>
 <dl>
 <dt>&bull;</dt>
 <dd>a <code>foo.dot</code> file, showing all dependencies in the project</dd>
@@ -1191,8 +1190,8 @@ cmake_pop_check_state()</pre>
 <p> This is the key: For each generator listed in <i>CPACK_GENERATOR</i> in <code>CPackConfig.cmake</code>, cpack will <i>reset</i> <i>CPACK_GENERATOR</i> internally to <i>the one currently being used</i> and then include the <i>CPACK_PROJECT_CONFIG_FILE</i>. </p>
 <p> For a list of available generators, see <code><a href="/docs/linux/man/7-cpack-generators/">cpack-generators</a>(7)</code>.</dl>
 <h3>Targets package and package_source</h3>
-<p>If CMake is run with the Makefile, Ninja, or Xcode generator, then <code>include(CPack)</code> generates a target <code>package</code>. This makes it possible to build a binary installer from CMake, Make, or Ninja: Instead of <code>cpack</code>, one may call <code>cmake &#8211;build . &#8211;target package</code> or <code>make package</code> or <code>ninja package</code>. The VS generator creates an uppercase target <code>PACKAGE</code>. </p>
-<p> If CMake is run with the Makefile or Ninja generator, then <code>include(CPack)</code> also generates a target <code>package_source</code>. To build a source package, instead of <code>cpack -G TGZ &#8211;config CPackSourceConfig.cmake</code> one may call <code>cmake &#8211;build . &#8211;target package_source</code>, <code>make package_source</code>, or <code>ninja package_source</code>.</p>
+<p>If CMake is run with the Makefile, Ninja, or Xcode generator, then <code>include(CPack)</code> generates a target <code>package</code>. This makes it possible to build a binary installer from CMake, Make, or Ninja: Instead of <code>cpack</code>, one may call <code>cmake --build . --target package</code> or <code>make package</code> or <code>ninja package</code>. The VS generator creates an uppercase target <code>PACKAGE</code>. </p>
+<p> If CMake is run with the Makefile or Ninja generator, then <code>include(CPack)</code> also generates a target <code>package_source</code>. To build a source package, instead of <code>cpack -G TGZ --config CPackSourceConfig.cmake</code> one may call <code>cmake --build . --target package_source</code>, <code>make package_source</code>, or <code>ninja package_source</code>.</p>
 <h3>Variables common to all CPack Generators</h3>
 <p>Before including this CPack module in your <code>CMakeLists.txt</code> file, there are a variety of variables that can be set to customize the resulting installers. The most commonly-used variables are:</p>
 <dl>
@@ -1378,7 +1377,7 @@ list(REMOVE_ITEM CPACK_COMPONENTS_ALL &quot;foo&quot; &quot;bar&quot;)</pre>
 <p> INSTALL_TYPES lists the installation types of which this component is a part. When one of these installations types is selected, this component will automatically be selected. Installation types are described with the cpack_add_install_type command, detailed below. </p>
 <p> DOWNLOADED indicates that this component should be downloaded on-the-fly by the installer, rather than packaged in with the installer itself. For more information, see the cpack_configure_downloads command. </p>
 <p> ARCHIVE_FILE provides a name for the archive file created by CPack to be used for downloaded components. If not supplied, CPack will create a file with some name based on CPACK_PACKAGE_FILE_NAME and the name of the component. See cpack_configure_downloads for more information. </p>
-<p> PLIST gives a filename that is passed to pkgbuild with the <code>&#8211;component-plist</code> argument when using the productbuild generator.</dl>
+<p> PLIST gives a filename that is passed to pkgbuild with the <code>--component-plist</code> argument when using the productbuild generator.</dl>
 <h3>Add component group</h3>
 <dl>
 <dt><code>cpack_add_component_group</code></dt>
@@ -1670,20 +1669,17 @@ list(REMOVE_ITEM CPACK_COMPONENTS_ALL &quot;foo&quot; &quot;bar&quot;)</pre>
 <dd>List of all source files which are relevant for setting the <code>VS_CSHARP_&lt;tagname&gt;</code> properties (including <code>.cs</code>, <code>.resx</code> and <code>.Designer.cs</code> extensions). </dd>
 <p> In the list of all given files for all files ending with <code>.Designer.cs</code> and <code>.resx</code> is searched. For every <i>designer</i> or <i>resource</i> file a file with the same base name but only <code>.cs</code> as extension is searched. If this is found, the <code>VS_CSHARP_&lt;tagname&gt;</code> properties are set as follows:</p>
 <dt>for the <code>.cs</code> file:</dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd>VS_CSHARP_SubType &quot;Form&quot;</dd>
 <dt>for the <code>.Designer.cs</code> file (if it exists):</dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd>VS_CSHARP_DependentUpon &lt;cs-filename&gt;</dd>
 <dt>&bull;</dt>
 <dd>VS_CSHARP_DesignTime &quot;&quot; (delete tag if previously defined)</dd>
 <dt>&bull;</dt>
 <dd>VS_CSHARP_AutoGen &quot;&quot;(delete tag if previously defined)</dd>
 <dt>for the <code>.resx</code> file (if it exists):</dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd>VS_RESOURCE_GENERATOR &quot;&quot; (delete tag if previously defined)</dd>
 <dt>&bull;</dt>
 <dd>VS_CSHARP_DependentUpon &lt;cs-filename&gt;</dd>
@@ -1696,20 +1692,17 @@ list(REMOVE_ITEM CPACK_COMPONENTS_ALL &quot;foo&quot; &quot;bar&quot;)</pre>
 <dd>List of all source files which are relevant for setting the <code>VS_CSHARP_&lt;tagname&gt;</code> properties (including <code>.cs</code>, <code>.resx</code>, <code>.settings</code> and <code>.Designer.cs</code> extensions). </dd>
 <p> In the list of all given files for all files ending with <code>.Designer.cs</code> is searched. For every <i>designer</i> file all files with the same base name but different extensions are searched. If a match is found, the source file properties of the <i>designer</i> file are set depending on the extension of the matched file:</p>
 <dt>if match is <code>.resx</code> file:</dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd>VS_CSHARP_AutoGen &quot;True&quot;</dd>
 <dt>&bull;</dt>
 <dd>VS_CSHARP_DesignTime &quot;True&quot;</dd>
 <dt>&bull;</dt>
 <dd>VS_CSHARP_DependentUpon &lt;resx-filename&gt;</dd>
 <dt>if match is <code>.cs</code> file:</dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd>VS_CSHARP_DependentUpon &lt;cs-filename&gt;</dd>
 <dt>if match is <code>.settings</code> file:</dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd>VS_CSHARP_AutoGen &quot;True&quot;</dd>
 <dt>&bull;</dt>
 <dd>VS_CSHARP_DesignTimeSharedInput &quot;True&quot;</dd>
@@ -1928,14 +1921,10 @@ ExternalData_Add_Target(MyData)</pre>
 <dt><code>ExternalData_OBJECT_STORES</code></dt>
 <dd>The <code>ExternalData_OBJECT_STORES</code> variable may be set to a list of local directories that store objects using the layout <code>&lt;dir&gt;/%(algo)/%(hash)</code>. These directories will be searched first for a needed object. If the object is not available in any store then it will be fetched remotely using the URL templates and added to the first local store listed. If no stores are specified the default is a location inside the build tree.</dd>
 <dt><code>ExternalData_SERIES_PARSE</code></dt>
-<dd>
-</dd><dt><code>ExternalData_SERIES_PARSE_PREFIX</code></dt>
-<dd>
-</dd><dt><code>ExternalData_SERIES_PARSE_NUMBER</code></dt>
-<dd>
-</dd><dt><code>ExternalData_SERIES_PARSE_SUFFIX</code></dt>
-<dd>
-</dd><dt><code>ExternalData_SERIES_MATCH</code></dt>
+<dt><code>ExternalData_SERIES_PARSE_PREFIX</code></dt>
+<dt><code>ExternalData_SERIES_PARSE_NUMBER</code></dt>
+<dt><code>ExternalData_SERIES_PARSE_SUFFIX</code></dt>
+<dt><code>ExternalData_SERIES_MATCH</code></dt>
 <dd>See <i>Referencing File Series</i>.</dd>
 <dt><code>ExternalData_SOURCE_ROOT</code></dt>
 <dd>The <code>ExternalData_SOURCE_ROOT</code> variable may be set to the highest source directory containing any path named by a <code>DATA{}</code> reference. The default is <code>CMAKE_SOURCE_DIR</code>. <code>ExternalData_SOURCE_ROOT</code> and <code>CMAKE_SOURCE_DIR</code> must refer to directories within a single source distribution (e.g. they come together in one tarball).</dd>
@@ -2048,8 +2037,7 @@ LOG_DIR = &lt;STAMP_DIR&gt;</pre>
 <dt><code>DOWNLOAD_COMMAND &lt;cmd&gt;&#8230;</code></dt>
 <dd>Overrides the command used for the download step (<code>generator expressions</code> are supported). If this option is specified, all other download options will be ignored. Providing an empty string for <code>&lt;cmd&gt;</code> effectively disables the download step.</dd>
 <dt><i>URL Download</i></dt>
-<dd>
-</dd><dt><code>URL &lt;url1&gt; [&lt;url2&gt;&#8230;]</code></dt>
+<dt><code>URL &lt;url1&gt; [&lt;url2&gt;&#8230;]</code></dt>
 <dd>List of paths and/or URL(s) of the external project&#8217;s source. When more than one URL is given, they are tried in turn until one succeeds. A URL may be an ordinary path in the local file system (in which case it must be the only URL provided) or any downloadable URL supported by the <code>file(DOWNLOAD)</code> command. A local filesystem path may refer to either an existing directory or to an archive file, whereas a URL is expected to point to a file which can be treated as an archive. When an archive is used, it will be unpacked automatically unless the <code>DOWNLOAD_NO_EXTRACT</code> option is set to prevent it. The archive type is determined by inspecting the actual content rather than using logic based on the file extension. </dd>
 <p> Changed in version 3.7: Multiple URLs are allowed. </p>
 <dt><code>URL_HASH &lt;algo&gt;=&lt;hashValue&gt;</code></dt>
@@ -2113,16 +2101,16 @@ LOG_DIR = &lt;STAMP_DIR&gt;</pre>
 <p> Changed in version 3.16: When <code>CMP0097</code> is set to <code>NEW</code>, if this value is set to an empty string then no submodules are initialized or updated. </p>
 <dt><code>GIT_SUBMODULES_RECURSE &lt;bool&gt;</code></dt>
 <dd>New in version 3.17. </dd>
-<p> Specify whether git submodules (if any) should update recursively by passing the <code>&#8211;recursive</code> flag to <code>git submodule update</code>. If not specified, the default is on.</p>
+<p> Specify whether git submodules (if any) should update recursively by passing the <code>--recursive</code> flag to <code>git submodule update</code>. If not specified, the default is on.</p>
 <dt><code>GIT_SHALLOW &lt;bool&gt;</code></dt>
 <dd>New in version 3.6. </dd>
-<p> When this option is enabled, the <code>git clone</code> operation will be given the <code>&#8211;depth 1</code> option. This performs a shallow clone, which avoids downloading the whole history and instead retrieves just the commit denoted by the <code>GIT_TAG</code> option.</p>
+<p> When this option is enabled, the <code>git clone</code> operation will be given the <code>--depth 1</code> option. This performs a shallow clone, which avoids downloading the whole history and instead retrieves just the commit denoted by the <code>GIT_TAG</code> option.</p>
 <dt><code>GIT_PROGRESS &lt;bool&gt;</code></dt>
 <dd>New in version 3.8. </dd>
-<p> When enabled, this option instructs the <code>git clone</code> operation to report its progress by passing it the <code>&#8211;progress</code> option. Without this option, the clone step for large projects may appear to make the build stall, since nothing will be logged until the clone operation finishes. While this option can be used to provide progress to prevent the appearance of the build having stalled, it may also make the build overly noisy if lots of external projects are used.</p>
+<p> When enabled, this option instructs the <code>git clone</code> operation to report its progress by passing it the <code>--progress</code> option. Without this option, the clone step for large projects may appear to make the build stall, since nothing will be logged until the clone operation finishes. While this option can be used to provide progress to prevent the appearance of the build having stalled, it may also make the build overly noisy if lots of external projects are used.</p>
 <dt><code>GIT_CONFIG &lt;option1&gt; [&lt;option2&gt;&#8230;]</code></dt>
 <dd>New in version 3.8. </dd>
-<p> Specify a list of config options to pass to <code>git clone</code>. Each option listed will be transformed into its own <code>&#8211;config &lt;option&gt;</code> on the <code>git clone</code> command line, with each option required to be in the form <code>key=value</code>.</p>
+<p> Specify a list of config options to pass to <code>git clone</code>. Each option listed will be transformed into its own <code>--config &lt;option&gt;</code> on the <code>git clone</code> command line, with each option required to be in the form <code>key=value</code>.</p>
 <dt><code>GIT_REMOTE_UPDATE_STRATEGY &lt;strategy&gt;</code></dt>
 <dd>New in version 3.18. </dd>
 <p> When <code>GIT_TAG</code> refers to a remote branch, this option can be used to specify how the update step behaves. The <code>&lt;strategy&gt;</code> must be one of the following:</p>
@@ -2134,8 +2122,7 @@ LOG_DIR = &lt;STAMP_DIR&gt;</pre>
 <dd>Same as <code>REBASE</code> except if the rebase fails, an annotated tag will be created at the original <code>HEAD</code> position from before the rebase and then checkout <code>GIT_TAG</code> just like the <code>CHECKOUT</code> strategy. The message stored on the annotated tag will give information about what was attempted and the tag name will include a timestamp so that each failed run will add a new tag. This strategy ensures no changes will be lost, but updates should always succeed if <code>GIT_TAG</code> refers to a valid ref unless there are uncommitted changes that cannot be popped successfully. </dd>
 <p> The variable <code>CMAKE_EP_GIT_REMOTE_UPDATE_STRATEGY</code> can be set to override the default strategy. This variable should not be set by a project, it is intended for the user to set. It is primarily intended for use in continuous integration scripts to ensure that when history is rewritten on a remote branch, the build doesn&#8217;t end up with unintended changes or failed builds resulting from conflicts during rebase operations.</p>
 <dt><i>Subversion</i></dt>
-<dd>
-</dd><dt><code>SVN_REPOSITORY &lt;url&gt;</code></dt>
+<dt><code>SVN_REPOSITORY &lt;url&gt;</code></dt>
 <dd>URL of the Subversion repository.</dd>
 <dt><code>SVN_REVISION -r&lt;rev&gt;</code></dt>
 <dd>Revision to checkout from the Subversion repository.</dd>
@@ -2144,16 +2131,14 @@ LOG_DIR = &lt;STAMP_DIR&gt;</pre>
 <dt><code>SVN_PASSWORD &lt;password&gt;</code></dt>
 <dd>Password for the Subversion checkout and update.</dd>
 <dt><code>SVN_TRUST_CERT &lt;bool&gt;</code></dt>
-<dd>Specifies whether to trust the Subversion server site certificate. If enabled, the <code>&#8211;trust-server-cert</code> option is passed to the <code>svn</code> checkout and update commands.</dd>
+<dd>Specifies whether to trust the Subversion server site certificate. If enabled, the <code>--trust-server-cert</code> option is passed to the <code>svn</code> checkout and update commands.</dd>
 <dt><i>Mercurial</i></dt>
-<dd>
-</dd><dt><code>HG_REPOSITORY &lt;url&gt;</code></dt>
+<dt><code>HG_REPOSITORY &lt;url&gt;</code></dt>
 <dd>URL of the mercurial repository.</dd>
 <dt><code>HG_TAG &lt;tag&gt;</code></dt>
 <dd>Mercurial branch name, tag or commit id.</dd>
 <dt><i>CVS</i></dt>
-<dd>
-</dd><dt><code>CVS_REPOSITORY &lt;cvsroot&gt;</code></dt>
+<dt><code>CVS_REPOSITORY &lt;cvsroot&gt;</code></dt>
 <dd>CVSROOT of the CVS repository.</dd>
 <dt><code>CVS_MODULE &lt;mod&gt;</code></dt>
 <dd>Module to checkout from the CVS repository.</dd>
@@ -2208,7 +2193,7 @@ LOG_DIR = &lt;STAMP_DIR&gt;</pre>
 <dd>If the configure step assumed the external project uses CMake as its build system, the build step will also. Otherwise, the build step will assume a Makefile-based build and simply run <code>make</code> with no arguments as the default build step. This can be overridden with custom build commands if required. </dd>
 <p> If both the main project and the external project use make as their build tool, the build step of the external project is invoked as a recursive make using <code>$(MAKE)</code>. This will communicate some build tool settings from the main project to the external project. If either the main project or external project is not using make, no build tool settings will be passed to the external project other than those established by the configure step (i.e. running <code>ninja -v</code> in the main project will not pass <code>-v</code> to the external project&#8217;s build step, even if it also uses <code>ninja</code> as its build tool).</p>
 <dt><code>BUILD_COMMAND &lt;cmd&gt;&#8230;</code></dt>
-<dd>Overrides the default build command (<code>generator expressions</code> are supported). If this option is not given, the default build command will be chosen to integrate with the main build in the most appropriate way (e.g. using recursive <code>make</code> for Makefile generators or <code>cmake &#8211;build</code> if the project uses a CMake build). This option can be specified with an empty string as the command to make the build step do nothing.</dd>
+<dd>Overrides the default build command (<code>generator expressions</code> are supported). If this option is not given, the default build command will be chosen to integrate with the main build in the most appropriate way (e.g. using recursive <code>make</code> for Makefile generators or <code>cmake --build</code> if the project uses a CMake build). This option can be specified with an empty string as the command to make the build step do nothing.</dd>
 <dt><code>BUILD_IN_SOURCE &lt;bool&gt;</code></dt>
 <dd>When this option is enabled, the build will be done directly within the external project&#8217;s source tree. This should generally be avoided, the use of a separate build directory is usually preferred, but it can be useful when the external project assumes an in-source build. The <code>BINARY_DIR</code> option should not be specified if building in-source.</dd>
 <dt><code>BUILD_ALWAYS &lt;bool&gt;</code></dt>
@@ -2276,8 +2261,7 @@ LOG_DIR = &lt;STAMP_DIR&gt;</pre>
 <dt><code>USES_TERMINAL_TEST &lt;bool&gt;</code></dt>
 <dd>Give the test step access to the terminal.</dd>
 <dt><code>Target Options:</code></dt>
-<dd>
-</dd><dt><code>DEPENDS &lt;targets&gt;&#8230;</code></dt>
+<dt><code>DEPENDS &lt;targets&gt;&#8230;</code></dt>
 <dd>Specify other targets on which the external project depends. The other targets will be brought up to date before any of the external project&#8217;s steps are executed. Because the external project uses additional custom targets internally for each step, the <code>DEPENDS</code> option is the most convenient way to ensure all of those steps depend on the other targets. Simply doing <code>add_dependencies(&lt;name&gt; &lt;targets&gt;)</code> will not make any of the steps dependent on <code>&lt;targets&gt;</code>.</dd>
 <dt><code>EXCLUDE_FROM_ALL &lt;bool&gt;</code></dt>
 <dd>When enabled, this option excludes the external project from the default ALL target of the main build.</dd>
@@ -2287,8 +2271,7 @@ LOG_DIR = &lt;STAMP_DIR&gt;</pre>
 <dd>Deprecated since version 3.19: This is allowed only if policy <code>CMP0114</code> is not set to <code>NEW</code>. </dd>
 <p> Generates custom targets for the specified steps and prevent these targets from having the usual dependencies applied to them. If this option is not specified, the default value is taken from the <code>EP_INDEPENDENT_STEP_TARGETS</code> directory property. This option is mostly useful for allowing individual steps to be driven independently, such as for a CDash setup where each step should be initiated and reported individually rather than as one whole build. See <i>ExternalProject_Add_StepTargets()</i> below for further discussion of the effects of this option.</p>
 <dt><code>Miscellaneous Options:</code></dt>
-<dd>
-</dd><dt><code>LIST_SEPARATOR &lt;sep&gt;</code></dt>
+<dt><code>LIST_SEPARATOR &lt;sep&gt;</code></dt>
 <dd>For any of the various <code>&#8230;_COMMAND</code> options, replace <code>;</code> with <code>&lt;sep&gt;</code> in the specified command lines. This can be useful where list variables may be given in commands where they should end up as space-separated arguments (<code>&lt;sep&gt;</code> would be a single space character string in this case).</dd>
 <dt><code>COMMAND &lt;cmd&gt;&#8230;</code></dt>
 <dd>Any of the other <code>&#8230;_COMMAND</code> options can have additional commands appended to them by following them with as many <code>COMMAND &#8230;</code> options as needed (<code>generator expressions</code> are supported). For example: </dd>
@@ -3328,7 +3311,7 @@ gtest_add_tests(FooTest &quot;${FooTestArgs}&quot; AUTO)</pre>
  [DISCOVERY_MODE &lt;POST_BUILD|PRE_TEST&gt;]
 )</pre>
 <p>New in version 3.10. </p>
-<p> <code>gtest_discover_tests()</code> sets up a post-build command on the test executable that generates the list of tests by parsing the output from running the test with the <code>&#8211;gtest_list_tests</code> argument. Compared to the source parsing approach of <i>gtest_add_tests()</i>, this ensures that the full list of tests, including instantiations of parameterized tests, is obtained. Since test discovery occurs at build time, it is not necessary to re-run CMake when the list of tests changes. However, it requires that <code>CROSSCOMPILING_EMULATOR</code> is properly set in order to function in a cross-compiling environment. </p>
+<p> <code>gtest_discover_tests()</code> sets up a post-build command on the test executable that generates the list of tests by parsing the output from running the test with the <code>--gtest_list_tests</code> argument. Compared to the source parsing approach of <i>gtest_add_tests()</i>, this ensures that the full list of tests, including instantiations of parameterized tests, is obtained. Since test discovery occurs at build time, it is not necessary to re-run CMake when the list of tests changes. However, it requires that <code>CROSSCOMPILING_EMULATOR</code> is properly set in order to function in a cross-compiling environment. </p>
 <p> Additionally, setting properties on tests is somewhat less convenient, since the tests are not available at CMake time. Additional test properties may be assigned to the set of tests as a whole using the <code>PROPERTIES</code> option. If more fine-grained test control is needed, custom content may be provided through an external CTest script using the <code>TEST_INCLUDE_FILES</code> directory property. The set of discovered tests is made accessible to such a script via the <code>&lt;target&gt;_TESTS</code> variable. </p>
 <p> The options are:</p>
 <dt><code>target</code></dt>
@@ -3343,7 +3326,7 @@ gtest_add_tests(FooTest &quot;${FooTestArgs}&quot; AUTO)</pre>
 <dd>Similar to <code>TEST_PREFIX</code> except the <code>suffix</code> is appended to the name of every discovered test case. Both <code>TEST_PREFIX</code> and <code>TEST_SUFFIX</code> may be specified.</dd>
 <dt><code>TEST_FILTER expr</code></dt>
 <dd>New in version 3.22. </dd>
-<p> Filter expression to pass as a <code>&#8211;gtest_filter</code> argument during test discovery. Note that the expression is a wildcard-based format that matches against the original test names as used by gtest. For type or value-parameterized tests, these names may be different to the potentially pretty-printed test names that <code>ctest</code> uses.</p>
+<p> Filter expression to pass as a <code>--gtest_filter</code> argument during test discovery. Note that the expression is a wildcard-based format that matches against the original test names as used by gtest. For type or value-parameterized tests, these names may be different to the potentially pretty-printed test names that <code>ctest</code> uses.</p>
 <dt><code>NO_PRETTY_TYPES</code></dt>
 <dd>By default, the type index of type-parameterized tests is replaced by the actual type name in the CTest test name. If this behavior is undesirable (e.g. because the type names are unwieldy), this option will suppress this behavior.</dd>
 <dt><code>NO_PRETTY_VALUES</code></dt>
@@ -3358,7 +3341,7 @@ gtest_add_tests(FooTest &quot;${FooTestArgs}&quot; AUTO)</pre>
 <p> <code>NOTE:</code> In CMake versions 3.10.1 and 3.10.2, this option was called <code>TIMEOUT</code>. This clashed with the <code>TIMEOUT</code> test property, which is one of the common properties that would be set with the <code>PROPERTIES</code> keyword, usually leading to legal but unintended behavior. The keyword was changed to <code>DISCOVERY_TIMEOUT</code> in CMake 3.10.3 to address this problem. The ambiguous behavior of the <code>TIMEOUT</code> keyword in 3.10.1 and 3.10.2 has not been preserved.</p>
 <dt><code>XML_OUTPUT_DIR dir</code></dt>
 <dd>New in version 3.18. </dd>
-<p> If specified, the parameter is passed along with <code>&#8211;gtest_output=xml:</code> to test executable. The actual file name is the same as the test target, including prefix and suffix. This should be used instead of <code>EXTRA_ARGS &#8211;gtest_output=xml</code> to avoid race conditions writing the XML result output when using parallel test execution.</p>
+<p> If specified, the parameter is passed along with <code>--gtest_output=xml:</code> to test executable. The actual file name is the same as the test target, including prefix and suffix. This should be used instead of <code>EXTRA_ARGS --gtest_output=xml</code> to avoid race conditions writing the XML result output when using parallel test execution.</p>
 <dt><code>DISCOVERY_MODE</code></dt>
 <dd>New in version 3.18. </dd>
 <p> Provides greater control over when <code>gtest_discover_tests()</code> performs test discovery. By default, <code>POST_BUILD</code> sets up a post-build command to perform test discovery at build time. In certain scenarios, like cross-compiling, this <code>POST_BUILD</code> behavior is not desirable. By contrast, <code>PRE_TEST</code> delays test discovery until just prior to test execution. This way test discovery occurs in the target environment where the test has a better chance at finding appropriate runtime dependencies. </p>
@@ -4687,7 +4670,7 @@ COIN3D_LIBRARIES - Link to this to use Coin3D</pre>
 <dt><code>CUDAToolkit_FOUND</code></dt>
 <dd>A boolean specifying whether or not the CUDA Toolkit was found.</dd>
 <dt><code>CUDAToolkit_VERSION</code></dt>
-<dd>The exact version of the CUDA Toolkit found (as reported by <code>nvcc &#8211;version</code> or <code>version.txt</code>).</dd>
+<dd>The exact version of the CUDA Toolkit found (as reported by <code>nvcc --version</code> or <code>version.txt</code>).</dd>
 <dt><code>CUDAToolkit_VERSION_MAJOR</code></dt>
 <dd>The major version of the CUDA Toolkit.</dd>
 <dt><code>CUDAToolkit_VERSION_MINOR</code></dt>
@@ -5057,7 +5040,7 @@ find_package(Doxygen
 <dt><code>DOXYGEN_FOUND</code></dt>
 <dd>True if the <code>doxygen</code> executable was found.</dd>
 <dt><code>DOXYGEN_VERSION</code></dt>
-<dd>The version reported by <code>doxygen &#8211;version</code>. </dd>
+<dd>The version reported by <code>doxygen --version</code>. </dd>
 <p> New in version 3.9: The module defines <code>IMPORTED</code> targets for Doxygen and each component found. These can be used as part of custom commands, etc. and should be preferred over old-style (and now deprecated) variables like <code>DOXYGEN_EXECUTABLE</code>. The following import targets are defined if their corresponding executable could be found (the component import targets will only be defined if that component was requested): </p>
 <pre>Doxygen::doxygen
 Doxygen::dot
@@ -5557,7 +5540,7 @@ It creates a custom target &quot;pofiles&quot;.</pre>
 <dt><code>GIF_LIBRARY</code></dt>
 <dd>where to find the GIF library.</dd></dl>
 <h3>Hints</h3>
-<p><code>GIF_DIR</code> is an environment variable that would correspond to the <code>./configure &#8211;prefix=$GIF_DIR</code>.</p>
+<p><code>GIF_DIR</code> is an environment variable that would correspond to the <code>./configure --prefix=$GIF_DIR</code>.</p>
 <h3>FindGit</h3>
 <p>The module defines the following variables:</p>
 <dl>
@@ -6751,7 +6734,7 @@ LibArchive_VERSION - libarchive 3-component version number</pre>
 <dl>
 <dt><code>Symbol clash in a MEX target</code></dt>
 <dd>By default, every symbols inside a MEX file defined with the command <i>matlab_add_mex()</i> have hidden visibility, except for the entry point. This is the default behavior of the MEX compiler, which lowers the risk of symbol collision between the libraries shipped with Matlab, and the libraries to which the MEX file is linking to. This is also the default on Windows platforms. </dd>
-<p> However, this is not sufficient in certain case, where for instance your MEX file is linking against libraries that are already loaded by Matlab, even if those libraries have different SONAMES. A possible solution is to hide the symbols of the libraries to which the MEX target is linking to. This can be achieved in GNU GCC compilers with the linker option <code>-Wl,&#8211;exclude-libs,ALL</code>.</p>
+<p> However, this is not sufficient in certain case, where for instance your MEX file is linking against libraries that are already loaded by Matlab, even if those libraries have different SONAMES. A possible solution is to hide the symbols of the libraries to which the MEX target is linking to. This can be achieved in GNU GCC compilers with the linker option <code>-Wl,--exclude-libs,ALL</code>.</p>
 <dt><code>Tests using GPU resources</code></dt>
 <dd>in case your MEX file is using the GPU and in order to be able to run unit tests on this MEX file, the GPU resources should be properly released by Matlab. A possible solution is to make Matlab aware of the use of the GPU resources in the session, which can be performed by a command such as <code>D = gpuDevice()</code> at the beginning of the test script (or via a fixture).</dd></dl>
 <h3>Reference</h3>
@@ -7315,10 +7298,8 @@ OpenCL_LIBRARY - the path to the OpenCL library</pre>
 <dt><code>&lt;MODULE&gt;_DIR</code></dt>
 <dd>(where <code>MODULE</code> is of the form &quot;OSGVOLUME&quot; and there is a <code>FindosgVolume</code>.cmake` file)</dd>
 <dt><code>OSG_DIR</code></dt>
-<dd>
-</dd><dt><code>OSGDIR</code></dt>
-<dd>
-</dd><dt><code>OSG_ROOT</code></dt>
+<dt><code>OSGDIR</code></dt>
+<dt><code>OSG_ROOT</code></dt>
 <dd>[CMake 2.8.10]: The CMake variable <code>OSG_DIR</code> can now be used as well to influence detection, instead of needing to specify an environment variable. </dd>
 <p> This module defines the following output variables: </p>
 <pre>OPENSCENEGRAPH_FOUND - Was the OSG and all of the specified components found?</pre>
@@ -7627,7 +7608,7 @@ PIKE_EXECUTABLE = full path to the pike binary</pre>
 <dd><code>foo&gt;=3.1</code> matches any version from 3.1 or later.</dd>
 <dt>&bull;</dt>
 <dd><code>foo=1.2.3</code> requires that foo must be exactly version 1.2.3. </dd>
-<p> The following variables may be set upon return. Two sets of values exist: One for the common case (<code>&lt;XXX&gt; = &lt;prefix&gt;</code>) and another for the information <code>pkg-config</code> provides when called with the <code>&#8211;static</code> option (<code>&lt;XXX&gt; = &lt;prefix&gt;_STATIC</code>).</p>
+<p> The following variables may be set upon return. Two sets of values exist: One for the common case (<code>&lt;XXX&gt; = &lt;prefix&gt;</code>) and another for the information <code>pkg-config</code> provides when called with the <code>--static</code> option (<code>&lt;XXX&gt; = &lt;prefix&gt;_STATIC</code>).</p>
 <dt><code>&lt;XXX&gt;_FOUND</code></dt>
 <dd>set to 1 if module(s) exist</dd>
 <dt><code>&lt;XXX&gt;_LIBRARIES</code></dt>
@@ -7900,10 +7881,8 @@ target_link_libraries(bar ${Protobuf_LIBRARIES})</pre>
 <dt><code>Python_EXECUTABLE</code></dt>
 <dd>Path to the Python interpreter.</dd>
 <dt><code>Python_INTERPRETER_ID</code></dt>
-<dd>
-</dd><dt><code>A short string unique to the interpreter. Possible values include:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>A short string unique to the interpreter. Possible values include:</code></dt>
+<dt>&bull;</dt>
 <dd>Python</dd>
 <dt>&bull;</dt>
 <dd>ActivePython</dd>
@@ -7930,16 +7909,14 @@ target_link_libraries(bar ${Protobuf_LIBRARIES})</pre>
 <dt><code>Python_SOABI</code></dt>
 <dd>New in version 3.17. </dd>
 <p> Extension suffix for modules. </p>
-<p> Information returned by <code>distutils.sysconfig.get_config_var(&#8216;SOABI&#8217;)</code> or computed from <code>distutils.sysconfig.get_config_var(&#8216;EXT_SUFFIX&#8217;)</code> or <code>python-config &#8211;extension-suffix</code>. If package <code>distutils.sysconfig</code> is not available, <code>sysconfig.get_config_var(&#8216;SOABI&#8217;)</code> or <code>sysconfig.get_config_var(&#8216;EXT_SUFFIX&#8217;)</code> are used.</p>
+<p> Information returned by <code>distutils.sysconfig.get_config_var(&#8216;SOABI&#8217;)</code> or computed from <code>distutils.sysconfig.get_config_var(&#8216;EXT_SUFFIX&#8217;)</code> or <code>python-config --extension-suffix</code>. If package <code>distutils.sysconfig</code> is not available, <code>sysconfig.get_config_var(&#8216;SOABI&#8217;)</code> or <code>sysconfig.get_config_var(&#8216;EXT_SUFFIX&#8217;)</code> are used.</p>
 <dt><code>Python_Compiler_FOUND</code></dt>
 <dd>System has the Python compiler.</dd>
 <dt><code>Python_COMPILER</code></dt>
 <dd>Path to the Python compiler. Only offered by IronPython.</dd>
 <dt><code>Python_COMPILER_ID</code></dt>
-<dd>
-</dd><dt><code>A short string unique to the compiler. Possible values include:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>A short string unique to the compiler. Possible values include:</code></dt>
+<dt>&bull;</dt>
 <dd>IronPython</dd>
 <dt><code>Python_DOTNET_LAUNCHER</code></dt>
 <dd>New in version 3.18. </dd>
@@ -7987,8 +7964,7 @@ target_link_libraries(bar ${Protobuf_LIBRARIES})</pre>
 <dt><code>Python_ROOT_DIR</code></dt>
 <dd>Define the root directory of a Python installation.</dd>
 <dt><code>Python_USE_STATIC_LIBS</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd>If not defined, search for shared libraries and static libraries in that order.</dd>
 <dt>&bull;</dt>
 <dd>If set to TRUE, search <code>only</code> for static libraries.</dd>
@@ -8159,10 +8135,8 @@ target_link_libraries(bar ${Protobuf_LIBRARIES})</pre>
 <dt><code>Python2_EXECUTABLE</code></dt>
 <dd>Path to the Python 2 interpreter.</dd>
 <dt><code>Python2_INTERPRETER_ID</code></dt>
-<dd>
-</dd><dt><code>A short string unique to the interpreter. Possible values include:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>A short string unique to the interpreter. Possible values include:</code></dt>
+<dt>&bull;</dt>
 <dd>Python</dd>
 <dt>&bull;</dt>
 <dd>ActivePython</dd>
@@ -8191,10 +8165,8 @@ target_link_libraries(bar ${Protobuf_LIBRARIES})</pre>
 <dt><code>Python2_COMPILER</code></dt>
 <dd>Path to the Python 2 compiler. Only offered by IronPython.</dd>
 <dt><code>Python2_COMPILER_ID</code></dt>
-<dd>
-</dd><dt><code>A short string unique to the compiler. Possible values include:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>A short string unique to the compiler. Possible values include:</code></dt>
+<dt>&bull;</dt>
 <dd>IronPython</dd>
 <dt><code>Python2_DOTNET_LAUNCHER</code></dt>
 <dd>New in version 3.18. </dd>
@@ -8243,8 +8215,7 @@ target_link_libraries(bar ${Protobuf_LIBRARIES})</pre>
 <dt><code>Python2_ROOT_DIR</code></dt>
 <dd>Define the root directory of a Python 2 installation.</dd>
 <dt><code>Python2_USE_STATIC_LIBS</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd>If not defined, search for shared libraries and static libraries in that order.</dd>
 <dt>&bull;</dt>
 <dd>If set to TRUE, search <code>only</code> for static libraries.</dd>
@@ -8394,10 +8365,8 @@ target_link_libraries(bar ${Protobuf_LIBRARIES})</pre>
 <dt><code>Python3_EXECUTABLE</code></dt>
 <dd>Path to the Python 3 interpreter.</dd>
 <dt><code>Python3_INTERPRETER_ID</code></dt>
-<dd>
-</dd><dt><code>A short string unique to the interpreter. Possible values include:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>A short string unique to the interpreter. Possible values include:</code></dt>
+<dt>&bull;</dt>
 <dd>Python</dd>
 <dt>&bull;</dt>
 <dd>ActivePython</dd>
@@ -8424,16 +8393,14 @@ target_link_libraries(bar ${Protobuf_LIBRARIES})</pre>
 <dt><code>Python3_SOABI</code></dt>
 <dd>New in version 3.17. </dd>
 <p> Extension suffix for modules. </p>
-<p> Information returned by <code>distutils.sysconfig.get_config_var(&#8216;SOABI&#8217;)</code> or computed from <code>distutils.sysconfig.get_config_var(&#8216;EXT_SUFFIX&#8217;)</code> or <code>python3-config &#8211;extension-suffix</code>. If package <code>distutils.sysconfig</code> is not available, <code>sysconfig.get_config_var(&#8216;SOABI&#8217;)</code> or <code>sysconfig.get_config_var(&#8216;EXT_SUFFIX&#8217;)</code> are used.</p>
+<p> Information returned by <code>distutils.sysconfig.get_config_var(&#8216;SOABI&#8217;)</code> or computed from <code>distutils.sysconfig.get_config_var(&#8216;EXT_SUFFIX&#8217;)</code> or <code>python3-config --extension-suffix</code>. If package <code>distutils.sysconfig</code> is not available, <code>sysconfig.get_config_var(&#8216;SOABI&#8217;)</code> or <code>sysconfig.get_config_var(&#8216;EXT_SUFFIX&#8217;)</code> are used.</p>
 <dt><code>Python3_Compiler_FOUND</code></dt>
 <dd>System has the Python 3 compiler.</dd>
 <dt><code>Python3_COMPILER</code></dt>
 <dd>Path to the Python 3 compiler. Only offered by IronPython.</dd>
 <dt><code>Python3_COMPILER_ID</code></dt>
-<dd>
-</dd><dt><code>A short string unique to the compiler. Possible values include:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>A short string unique to the compiler. Possible values include:</code></dt>
+<dt>&bull;</dt>
 <dd>IronPython</dd>
 <dt><code>Python3_DOTNET_LAUNCHER</code></dt>
 <dd>New in version 3.18. </dd>
@@ -8480,8 +8447,7 @@ target_link_libraries(bar ${Protobuf_LIBRARIES})</pre>
 <dt><code>Python3_ROOT_DIR</code></dt>
 <dd>Define the root directory of a Python 3 installation.</dd>
 <dt><code>Python3_USE_STATIC_LIBS</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd>If not defined, search for shared libraries and static libraries in that order.</dd>
 <dt>&bull;</dt>
 <dd>If set to TRUE, search <code>only</code> for static libraries.</dd>
@@ -10054,10 +10020,10 @@ target_compile_features(foo_impl PRIVATE cxx_constexpr)</pre>
 <dt><code>CUDA_HOST_COMPILATION_CPP</code> (Default: <code>ON</code>)</dt>
 <dd>Set to <code>OFF</code> for C compilation of host code.</dd>
 <dt><code>CUDA_HOST_COMPILER</code> (Default: <code>CMAKE_C_COMPILER</code>)</dt>
-<dd>Set the host compiler to be used by nvcc. Ignored if <code>-ccbin</code> or <code>&#8211;compiler-bindir</code> is already present in the <code>CUDA_NVCC_FLAGS</code> or <code>CUDA_NVCC_FLAGS_&lt;CONFIG&gt;</code> variables. For Visual Studio targets, the host compiler is constructed with one or more visual studio macros such as <code>$(VCInstallDir)</code>, that expands out to the path when the command is run from within VS. </dd>
+<dd>Set the host compiler to be used by nvcc. Ignored if <code>-ccbin</code> or <code>--compiler-bindir</code> is already present in the <code>CUDA_NVCC_FLAGS</code> or <code>CUDA_NVCC_FLAGS_&lt;CONFIG&gt;</code> variables. For Visual Studio targets, the host compiler is constructed with one or more visual studio macros such as <code>$(VCInstallDir)</code>, that expands out to the path when the command is run from within VS. </dd>
 <p> New in version 3.13: If the <code>CUDAHOSTCXX</code> environment variable is set it will be used as the default. </p>
 <dt><code>CUDA_NVCC_FLAGS</code>, <code>CUDA_NVCC_FLAGS_&lt;CONFIG&gt;</code></dt>
-<dd>Additional NVCC command line arguments. NOTE: multiple arguments must be semi-colon delimited (e.g. <code>&#8211;compiler-options;-Wall</code>) </dd>
+<dd>Additional NVCC command line arguments. NOTE: multiple arguments must be semi-colon delimited (e.g. <code>--compiler-options;-Wall</code>) </dd>
 <p> New in version 3.6: Contents of these variables may use <code>generator expressions</code>. </p>
 <dt><code>CUDA_PROPAGATE_HOST_FLAGS</code> (Default: <code>ON</code>)</dt>
 <dd>Set to <code>ON</code> to propagate <code>CMAKE_{C,CXX}_FLAGS</code> and their configuration dependent counterparts (e.g. <code>CMAKE_C_FLAGS_DEBUG</code>) automatically to the host compiler through nvcc&#8217;s <code>-Xcompiler</code> flag. This helps make the generated host code match the rest of the system better. Sometimes certain flags give nvcc problems, and this will help you turn the flag propagation off. This does not affect the flags supplied directly to nvcc via <code>CUDA_NVCC_FLAGS</code> or through the <code>OPTION</code> flags specified through <code>cuda_add_library()</code>, <code>cuda_add_executable()</code>, or <code>cuda_wrap_srcs()</code>. Flags used for shared library compilation are not affected by this flag.</dd>

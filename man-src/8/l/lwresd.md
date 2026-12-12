@@ -10,7 +10,7 @@ description: "lwresd – lightweight resolver daemon"
 <p>lwresd &#8211; lightweight resolver daemon</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>lwresd</code> [<code>-c&nbsp;<wbr></code><i>config-file</i>] [<code>-C&nbsp;<wbr></code><i>config-file</i>] [<code>-d&nbsp;<wbr></code><i>debug-level</i>] [<code>-f</code>] [<code>-g</code>] [<code>-i&nbsp;<wbr></code><i>pid-file</i>] [<code>-m&nbsp;<wbr></code><i>flag</i>] [<code>-n&nbsp;<wbr></code><i>#cpus</i>] [<code>-P&nbsp;<wbr></code><i>port</i>] [<code>-p&nbsp;<wbr></code><i>port</i>] [<code>-s</code>] [<code>-t&nbsp;<wbr></code><i>directory</i>] [<code>-u&nbsp;<wbr></code><i>user</i>] [<code>-v</code>] [<code>-4</code>] [<code>-6</code>]</dt></dl>
+<dt> <code>lwresd</code> [<code>-c&nbsp;</code><i>config-file</i>] [<code>-C&nbsp;</code><i>config-file</i>] [<code>-d&nbsp;</code><i>debug-level</i>] [<code>-f</code>] [<code>-g</code>] [<code>-i&nbsp;</code><i>pid-file</i>] [<code>-m&nbsp;</code><i>flag</i>] [<code>-n&nbsp;</code><i>#cpus</i>] [<code>-P&nbsp;</code><i>port</i>] [<code>-p&nbsp;</code><i>port</i>] [<code>-s</code>] [<code>-t&nbsp;</code><i>directory</i>] [<code>-u&nbsp;</code><i>user</i>] [<code>-v</code>] [<code>-4</code>] [<code>-6</code>]</dt></dl>
 <h2>Description</h2>
 <p><code>lwresd</code></p>
 <dd>is the daemon providing name lookup services to clients that use the BIND 9 lightweight resolver library. It is essentially a stripped-down, caching-only name server that answers queries using the BIND 9 lightweight resolver protocol rather than the DNS protocol. </dd>

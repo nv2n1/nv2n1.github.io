@@ -120,7 +120,7 @@ description: "eqn – format equations for troff or MathML"
 <dd> <p> This yields an equation component that contains~<i>e</i> but that has type~<i>t</i>, where <i>t</i> is one of the types mentioned above. For example, <code>times</code> is defined as </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>type &quot;binary&quot; \(mu</code> </p>
  </dd></dl>
@@ -131,7 +131,7 @@ description: "eqn – format equations for troff or MathML"
 <dd> <p> Unquoted groups of characters are split up into individual characters, and the type of each character is looked up; this changes the type that is stored for each character; it says that the characters in <i>text</i> from now on have type~<i>t</i>. For example, </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>chartype &quot;punctuation&quot; .,;:</code> </p>
  </dd></dl>
@@ -144,7 +144,7 @@ description: "eqn – format equations for troff or MathML"
 <dd> <p> Enlarges the expression it modifies; intended to have semantics like CSS &#8216;large&#8217;. In troff output, the point size is increased by~5; in MathML output, the expression uses </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> &lt;mstyle mathsize=&#8216;big&#8217;&gt; </p>
  </dd></dl>
@@ -156,7 +156,7 @@ description: "eqn – format equations for troff or MathML"
 <dd> <p> This vertically centers <i>e</i> about the math axis. The math axis is the vertical position about which characters such as &#8216;+&#8216; and &#8216;-&#8216; are centered; also it is the vertical position used for the bar of fractions. For example, <code>sum</code> is defined as </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>{ type &quot;operator&quot; vcenter size +5 \(*S }</code> </p>
  </dd></dl>
@@ -167,7 +167,7 @@ description: "eqn – format equations for troff or MathML"
 <dd> <p> This sets <i>e2</i> as an accent over <i>e1</i>. <i>e2</i> is assumed to be at the correct height for a lowercase letter; <i>e2</i> is moved down according to whether <i>e1</i> is taller or shorter than a lowercase letter. For example, <code>hat</code> is defined as </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>accent { &quot;^&quot; }</code> </p>
  </dd></dl>
@@ -181,7 +181,7 @@ description: "eqn – format equations for troff or MathML"
 <dd> <p> This has the same effect as simply </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <i>text</i> </p>
  </dd></dl>
@@ -192,7 +192,7 @@ description: "eqn – format equations for troff or MathML"
 <dd> <p> This has the same effect as </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>&quot;</code><i>text</i><code>&quot;</code> </p>
  </dd></dl>
@@ -208,14 +208,14 @@ description: "eqn – format equations for troff or MathML"
 <dd> <p> For example, suppose you wanted a construct that &#8216;cancels&#8217; an expression by drawing a diagonal line through it. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code> <br/>
  .EQ <br/>
  define cancel &#8216;special Ca&#8217; <br/>
  .EN <br/>
  .de Ca <br/>
- .&nbsp;<wbr>&nbsp;ds 0s \ <br/>
+ .&nbsp;&nbsp;ds 0s \ <br/>
  \Z&#8217;\\*(0s&#8217;\ <br/>
  \v&#8217;\\n(0du&#8217;\ <br/>
  \D&#8217;l \\n(0wu -\\n(0hu-\\n(0du&#8217;\ <br/>
@@ -228,13 +228,13 @@ description: "eqn – format equations for troff or MathML"
 <dd> <p> Here&#8217;s a more complicated construct that draws a box round an expression: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code> .EQ <br/>
  define box &#8216;special Bx&#8217; <br/>
  .EN <br/>
  .de Bx <br/>
- .&nbsp;<wbr>&nbsp;ds 0s \ <br/>
+ .&nbsp;&nbsp;ds 0s \ <br/>
  \Z&#8217;\h&#8217;1n&#8217;\\*(0s&#8217;\ <br/>
  \Z&#8217;\ <br/>
  \v&#8217;\\n(0du+1n&#8217;\ <br/>
@@ -244,9 +244,9 @@ description: "eqn – format equations for troff or MathML"
  \D&#8217;l 0 \\n(0hu+\\n(0du+2n&#8217;\ <br/>
  &#8216;\ <br/>
  \h&#8217;\\n(0wu+2n&#8217; <br/>
- .&nbsp;<wbr>&nbsp;nr 0w +2n <br/>
- .&nbsp;<wbr>&nbsp;nr 0d +1n <br/>
- .&nbsp;<wbr>&nbsp;nr 0h +1n <br/>
+ .&nbsp;&nbsp;nr 0w +2n <br/>
+ .&nbsp;&nbsp;nr 0d +1n <br/>
+ .&nbsp;&nbsp;nr 0h +1n <br/>
  .. </code> </p>
  </dd></dl>
 </dl>
@@ -267,7 +267,7 @@ description: "eqn – format equations for troff or MathML"
 <dd> <p> This sets parameter~<i>p</i> to value~<i>n</i>; <i>n</i>~is an integer. For example, </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>set x_height 45</code> </p>
  </dd></dl>
@@ -285,7 +285,7 @@ description: "eqn – format equations for troff or MathML"
 <dd> <p> The <code>fat</code> primitive emboldens an equation by overprinting two copies of the equation horizontally offset by this amount. This parameter is not used in MathML mode; instead, fat text uses </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> &lt;mstyle mathvariant=&#8216;double-struck&#8217;&gt; </p>
  </dd></dl>

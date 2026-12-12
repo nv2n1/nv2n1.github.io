@@ -20,7 +20,7 @@ description: "gnutls_transport_set_errno_function – API function"
 <dd> a callback function similar to <code>write()</code></dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This is the function where you set a function to retrieve errno after a failed push or pull operation. </p>
-<p>&nbsp;<wbr><i>errno_func</i>&nbsp;<wbr>is of the form, int (*gnutls_errno_func)(gnutls_transport_ptr_t); and should return the errno.</p>
+<p>&nbsp;<i>errno_func</i>&nbsp;is of the form, int (*gnutls_errno_func)(gnutls_transport_ptr_t); and should return the errno.</p>
 <h2>SINCE</h2>
 <p> 2.12.0</p>
 <h2>REPORTING BUGS</h2>

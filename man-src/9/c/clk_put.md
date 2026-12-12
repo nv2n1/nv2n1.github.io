@@ -4,6 +4,7 @@ name: "clk_put"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-clk_put/"
+description: "clk_put - \"free\" the clock source"
 ---
 
 clk_put - &quot;free&quot; the clock source
@@ -15,7 +16,7 @@ clk_put - &quot;free&quot; the clock source
 <h2>Arguments</h2>
 
 <i>clk</i>
-<dl><dd></dd><dd>clock source</dd></dl>
+<dl><dd>clock source</dd></dl>
 
 <h2>Note</h2>
 

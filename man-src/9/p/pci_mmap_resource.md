@@ -4,6 +4,7 @@ name: "pci_mmap_resource"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_mmap_resource/"
+description: "pci_mmap_resource - map a PCI resource into user memory space"
 ---
 
 pci_mmap_resource - map a PCI resource into user memory space
@@ -15,7 +16,7 @@ pci_mmap_resource - map a PCI resource into user memory space
 <h2>Arguments</h2>
 
 <i>kobj</i>
-<dl><dd></dd><dd>kobject for mapping</dd></dl>
+<dl><dd>kobject for mapping</dd></dl>
  
 
  <i>attr</i>

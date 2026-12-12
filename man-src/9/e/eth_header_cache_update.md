@@ -4,6 +4,7 @@ name: "eth_header_cache_update"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-eth_header_cache_update/"
+description: "eth_header_cache_update - update cache entry"
 ---
 
 eth_header_cache_update - update cache entry
@@ -15,7 +16,7 @@ eth_header_cache_update - update cache entry
 <h2>Arguments</h2>
 
 <i>hh</i>
-<dl><dd></dd><dd>destination cache entry</dd></dl>
+<dl><dd>destination cache entry</dd></dl>
  
 
  <i>dev</i>

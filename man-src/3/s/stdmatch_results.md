@@ -4,6 +4,7 @@ name: "stdmatch_results"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmatch_results/"
+description: "std::match_results<BidirIt,Alloc>::~match_results - std::match_results<BidirIt,Alloc>::~match_results"
 ---
 
 std::match_results&lt;BidirIt,Alloc&gt;::~match_results - std::match_results&lt;BidirIt,Alloc&gt;::~match_results

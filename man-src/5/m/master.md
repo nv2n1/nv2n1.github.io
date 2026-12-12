@@ -30,8 +30,7 @@ description: "master – Postfix master process configuration file format"
 <dt><code>Service type</code></dt>
 <dd>Specify one of the following service types:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>inet</code></dt>
 <dd>The service listens on a TCP/IP socket and is accessible via the network. </dd>
 <p> The service name is specified as <i>host:port</i>, denoting the host and port on which new connections should be accepted. The host part (and colon) may be omitted. Either host or port may be given in symbolic form (see <code><a href="/docs/linux/man/5-hosts/">hosts</a></code>(5) or <code><a href="/docs/linux/man/5-services/">services</a></code>(5)) or in numeric form (IP address or port number). Host information may be enclosed inside &quot;[]&quot;; this form is necessary only with IPv6 addresses. </p>
@@ -74,13 +73,11 @@ description: "master – Postfix master process configuration file format"
 <p> The command argument syntax for specific commands is specified in the respective daemon manual page. </p>
 <p> The following command-line options have the same effect for all daemon programs:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-D</code></dt>
 <dd>Run the daemon under control by the command specified with the <code>debugger_command</code> variable in the main.cf configuration file. See DEBUG_README for hints and tips.</dd>
 <dt><code>-o { </code><i>name</i> = <i>value</i><code> }</code> (long form, Postfix &gt;= 3.0)</dt>
-<dd>
-</dd><dt><code>-o </code><i>name</i>=<i>value</i> (short form)</dt>
+<dt><code>-o </code><i>name</i>=<i>value</i> (short form)</dt>
 <dd>Override the named main.cf configuration parameter. The parameter value can refer to other parameters as <i>$name</i> etc., just like in main.cf. See <code><a href="/docs/linux/man/5-postconf/">postconf</a></code>(5) for syntax. </dd>
 <p> NOTE 1: With the &quot;long form&quot; shown above, whitespace after &quot;{&quot;, around &quot;=&quot;, and before &quot;}&quot; is ignored, and whitespace within the parameter value is preserved. </p>
 <p> NOTE 2: with the &quot;short form&quot; shown above, do not specify whitespace around the &quot;=&quot; or in parameter values. To specify a parameter value that contains whitespace, use the long form described above, or use commas instead of spaces, or specify the value in main.cf. Example: </p>

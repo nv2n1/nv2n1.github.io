@@ -13,8 +13,7 @@ description: "scsi_device_lookup – find a device given the host"
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI host pointer</dd></dl>
+<dd>SCSI host pointer</dd></dl>
 <p> <i>channel</i></p>
 <dl>
 <dd>SCSI channel (zero if only one channel)</dd></dl>

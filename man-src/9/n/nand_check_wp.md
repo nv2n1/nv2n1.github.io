@@ -13,8 +13,7 @@ description: "nand_check_wp – [GENERIC] check if the chip is write protected"
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <h2>Description</h2>
 <p>Check, if the device is write protected. The function expects, that the device is already selected.</p>
 <h2>Author</h2>

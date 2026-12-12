@@ -16,28 +16,28 @@ description: "pdns_control – Control the PowerDNS nameserver"
 <h2>OPTIONS</h2>
 <p> A summary of options is included below.</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>
  Show summary of options.</dd>
-<dt><code>&#8211;chroot=&#8230;</code></dt>
+<dt><code>--chroot=&#8230;</code></dt>
 <dd>
  Where PowerDNS is chrooted</dd>
-<dt><code>&#8211;config-dir=&#8230;</code></dt>
+<dt><code>--config-dir=&#8230;</code></dt>
 <dd>
  Location of configuration directory (pdns.conf)</dd>
-<dt><code>&#8211;config-name=&#8230;</code></dt>
+<dt><code>--config-name=&#8230;</code></dt>
 <dd>
  Name of this virtual configuration &#8211; will rename the binary image</dd>
-<dt><code>&#8211;remote-address=&#8230;</code></dt>
+<dt><code>--remote-address=&#8230;</code></dt>
 <dd>
  Remote address to query</dd>
-<dt><code>&#8211;remote-port=&#8230;</code></dt>
+<dt><code>--remote-port=&#8230;</code></dt>
 <dd>
  Remote port to query</dd>
-<dt><code>&#8211;secret=&#8230;</code></dt>
+<dt><code>--secret=&#8230;</code></dt>
 <dd>
  Secret needed to connect to remote PowerDNS</dd>
-<dt><code>&#8211;socket-dir=&#8230;</code></dt>
+<dt><code>--socket-dir=&#8230;</code></dt>
 <dd> Where the controlsocket will live</dd></dl>
 <h2>COMMANDS</h2>
 <dl>

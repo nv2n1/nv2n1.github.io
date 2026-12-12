@@ -9,30 +9,30 @@ description: "gencmn – generate an ICU memory-mappable data file"
 
 <p><code>gencmn</code> &#8211; generate an ICU memory-mappable data file</p>
 <h2>Synopsis</h2>
-<p><code>gencmn</code> [ <code>-h</code>, <code>-?</code>, <code>&#8211;help</code> ] [ <code>-v</code>, <code>&#8211;verbose</code> ] [ <code>-c</code>, <code>&#8211;copyright</code> | <code>-C</code>, <code>&#8211;comment</code><i> comment</i> ] [ <code>-d</code>, <code>&#8211;destdir</code><i> destination</i> ] [ <code>-n</code>, <code>&#8211;name</code><i> name</i> ] [ <code>-t</code>, <code>&#8211;type</code><i> fileext</i> ] [ <code>-S</code>, <code>&#8211;source</code> ] [ <code>-e</code>, <code>&#8211;entrypoint</code><i> name</i> ] <i>maxsize</i> [ <i>listfilename</i> ]</p>
+<p><code>gencmn</code> [ <code>-h</code>, <code>-?</code>, <code>--help</code> ] [ <code>-v</code>, <code>--verbose</code> ] [ <code>-c</code>, <code>--copyright</code> | <code>-C</code>, <code>--comment</code><i> comment</i> ] [ <code>-d</code>, <code>--destdir</code><i> destination</i> ] [ <code>-n</code>, <code>--name</code><i> name</i> ] [ <code>-t</code>, <code>--type</code><i> fileext</i> ] [ <code>-S</code>, <code>--source</code> ] [ <code>-e</code>, <code>--entrypoint</code><i> name</i> ] <i>maxsize</i> [ <i>listfilename</i> ]</p>
 <h2>Description</h2>
 <p><code>gencmn</code> takes a set of files and packages them as an ICU memory-mappable data file. The resulting data file can then be used directly by ICU. </p>
 <p> <code>gencmn</code> reads a list of files to be packaged from either the supplied <i>listfilename</i> file, or from its standard output. It packages all the files from the list that are not bigger than <i>maxsize</i> bytes, except if <i>maxsize</i> is 0, which indicates that there is no size limit on files.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h</code>, <code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>-?</code>, <code>--help</code></dt>
 <dd>Print help about usage and exit.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Display extra informative messages during execution.</dd>
-<dt><code>-c</code>,<code>&#8211;copyright</code></dt>
+<dt><code>-c</code>,<code>--copyright</code></dt>
 <dd>Include the ICU copyright notice in the resulting data.</dd>
-<dt><code>-C</code>, <code>&#8211;comment</code><i> comment</i></dt>
+<dt><code>-C</code>, <code>--comment</code><i> comment</i></dt>
 <dd>Include the specified <i>comment</i> in the resulting data instead of the ICU copyright notice.</dd>
-<dt><code>-d</code>, <code>&#8211;destdir</code><i> destination</i></dt>
+<dt><code>-d</code>, <code>--destdir</code><i> destination</i></dt>
 <dd>Set the destination directory to <i>destination</i>. The default destination directory is specified by the environment variable <code>ICU_DATA</code>.</dd>
-<dt><code>-n</code>, <code>&#8211;name</code><i> name</i></dt>
+<dt><code>-n</code>, <code>--name</code><i> name</i></dt>
 <dd>Set the data name to <i>name</i> instead of the default. This name is also used as the base name of the output. The default name is made of the <i>icudt</i> prefix, followed by a two-digit version number corresponding to the current version of the ICU release, and a single letter indicating the endianness of the data (the letter <i>b</i> indicated big endian data, and the letter <i>l</i> indicates little endian ones).</dd>
-<dt><code>-t</code>, <code>&#8211;type</code><i> type</i></dt>
+<dt><code>-t</code>, <code>--type</code><i> type</i></dt>
 <dd>Use <i>type</i> as the type of the data. This type is also used as the extension of the generated data file. The default type ie <i>dat</i>.</dd>
-<dt><code>-S</code>, <code>&#8211;source</code></dt>
+<dt><code>-S</code>, <code>--source</code></dt>
 <dd>Write a C source file with the table of contents of the data.</dd>
-<dt><code>-e</code>, <code>&#8211;entrypoint</code><i> name</i></dt>
-<dd>Set the data entry point (used for linking against the data in a shared library form) to <i>name</i>. The default entry point name is made of the data (set by the <code>-n</code>, <code>&#8211;name</code> option) followed by an underscore and the type of the data (set by the <code>-t</code>, <code>&#8211;type</code> option).</dd></dl>
+<dt><code>-e</code>, <code>--entrypoint</code><i> name</i></dt>
+<dd>Set the data entry point (used for linking against the data in a shared library form) to <i>name</i>. The default entry point name is made of the data (set by the <code>-n</code>, <code>--name</code> option) followed by an underscore and the type of the data (set by the <code>-t</code>, <code>--type</code> option).</dd></dl>
 <h2>Environment</h2>
 <dl>
 <dt><code>ICU_DATA</code></dt>

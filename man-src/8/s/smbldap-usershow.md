@@ -4,6 +4,7 @@ name: "smbldap-usershow"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-smbldap-usershow/"
+description: "smbldap-usershow - Show a user account informations"
 ---
 
 smbldap-usershow - Show a user account informations

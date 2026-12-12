@@ -15,8 +15,7 @@ description: "dnsget – DNS lookup utility"
 <p> <code>dnsget</code> is a simple command-line to perform DNS lookups, similar to <code><a href="/docs/linux/man/1-host/">host</a></code>(1) and <code><a href="/docs/linux/man/1-dig/">dig</a></code>(1). It is useable for both interactive/debugging scenarious and in scripts. The program is implemented using <code><a href="/docs/linux/man/3-udns/">udns</a></code>(3) library. </p>
 <p> By default, <code>dnsget</code> produces a human-readable output, similar to</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 alias.example.com. CNAME <a rel="nofollow" href="http://www.example.com">www.example.com</a>.
 <a rel="nofollow" href="http://www.example.com">www.example.com</a>. A 192.168.1.1

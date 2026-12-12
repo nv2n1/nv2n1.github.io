@@ -19,16 +19,13 @@ description: "XEmptyRegion, XEqualRegion, XPointInRegion, XRectInRegion – dete
 <dt><i>r</i></dt>
 <dd>Specifies the region.</dd>
 <dt><i>r1</i></dt>
-<dd>
-</dd><dt><i>r2</i></dt>
+<dt><i>r2</i></dt>
 <dd>Specify the two regions.</dd>
 <dt><i>width</i></dt>
-<dd>
-</dd><dt><i>height</i></dt>
+<dt><i>height</i></dt>
 <dd>Specify the width and height, which define the rectangle.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the x and y coordinates, which define the point or the coordinates of the upper-left corner of the rectangle.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XEmptyRegion</code> function returns <code>True</code> if the region is empty. </p>

@@ -17,15 +17,12 @@ description: "report – uploads FILEs to specified ticket on TARGET."
 <h2>OPTIONS</h2>
 <p> -T, &#8211;target</p>
 <dl>
-<dt>
-</dt><dd> &quot;strata&quot; or &quot;bugzilla&quot;</dd></dl>
+<dd> &quot;strata&quot; or &quot;bugzilla&quot;</dd></dl>
 <p> -t, &#8211;ticket ID</p>
 <dl>
-<dt>
-</dt><dd> Ticket/case ID</dd></dl>
+<dd> Ticket/case ID</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-reporter-bugzilla/">reporter-bugzilla</a></code>(1), <code><a href="/docs/linux/man/1-reporter-rhtsupport/">reporter-rhtsupport</a></code>(1)</p>
 <h2>AUTHORS</h2>
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

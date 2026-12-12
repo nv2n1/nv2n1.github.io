@@ -5,6 +5,7 @@ name: "random"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-random/"
+description: "random - generate random number Synopsis random [SEED] Description The random command is used to generate a random number in the interval 0<=N<32767. If an..."
 ---
 
 random - generate random number
@@ -31,4 +32,4 @@ end
 </pre> 
 
  
-&nbsp;<wbr>
+&nbsp;

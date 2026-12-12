@@ -10,7 +10,7 @@ description: "papstatus – get the status of an AppleTalk-connected printer"
 <p>papstatus &#8211; get the status of an AppleTalk-connected printer</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>/usr/sbin/papstatus</code> [-d] [-p&nbsp;<wbr><i>printer</i>] [<i>retrytime</i>]</dt></dl>
+<dt> <code>/usr/sbin/papstatus</code> [-d] [-p&nbsp;<i>printer</i>] [<i>retrytime</i>]</dt></dl>
 <h2>Description</h2>
 <p><code>papstatus</code></p>
 <dd>is used to obtain the current status message from an AppleTalk connected printer. It uses the Printer Access Protocol (PAP) to obtain the status information. </dd>

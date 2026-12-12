@@ -4,6 +4,7 @@ name: "rpc_force_rebind"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_force_rebind/"
+description: "rpc_force_rebind - force transport to check that remote port is unchanged"
 ---
 
 rpc_force_rebind - force transport to check that remote port is unchanged
@@ -15,7 +16,7 @@ rpc_force_rebind - force transport to check that remote port is unchanged
 <h2>Arguments</h2>
 
 <i>clnt</i>
-<dl><dd></dd><dd>client to rebind</dd></dl>
+<dl><dd>client to rebind</dd></dl>
 
 <h2>Copyright</h2>
 

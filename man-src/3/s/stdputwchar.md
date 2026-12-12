@@ -4,6 +4,7 @@ name: "stdputwchar"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdputwchar/"
+description: "std::putwchar - std::putwchar"
 ---
 
 std::putwchar - std::putwchar
@@ -24,8 +25,8 @@ ch on success, WEOF on failure.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes a character to stdout 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes a character to stdout 
 putchar <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes a wide character to a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes a wide character to a file stream 
 fputwc <i>(function)</i> 
 putwc 

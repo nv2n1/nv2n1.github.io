@@ -4,6 +4,7 @@ name: "stdexperimentalatomic_shared_ptrstore"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalatomic_shared_ptrstore/"
+description: "std::experimental::atomic_shared_ptr<T>::store - std::experimental::atomic_shared_ptr<T>::store"
 ---
 
 std::experimental::atomic_shared_ptr&lt;T&gt;::store - std::experimental::atomic_shared_ptr&lt;T&gt;::store

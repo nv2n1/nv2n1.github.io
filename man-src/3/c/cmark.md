@@ -33,8 +33,7 @@ description: "cmark – CommonMark parsing, manipulating, and rendering"
 <h3>Iterator</h3>
 <p> An iterator will walk through a tree of nodes, starting from a root node, returning one node at a time, together with information about whether the node is being entered or exited. The iterator will first descend to a child node, if there is one. When there is no child, the iterator will go to the next sibling. When there is no next sibling, the iterator will return to the parent (but with a cmark_event_type of CMARK_EVENT_EXIT). The iterator will return CMARK_EVENT_DONE when it reaches the root node again. One natural application is an HTML renderer, where an ENTER event outputs an open tag and an EXIT event outputs a close tag. An iterator might also be used to transform an AST in some systematic way, for example, turning all level-3 headings into regular paragraphs.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 void usage_example(cmark_node *root)
 {
@@ -158,8 +157,7 @@ void usage_example(cmark_node *root)
 <h3>Parsing</h3>
 <p> Simple interface:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 cmark_node *document = cmark_parse_document(&quot;Hello *world*&quot;, 13,
                                             CMARK_OPT_DEFAULT);
@@ -167,8 +165,7 @@ cmark_node *document = cmark_parse_document(&quot;Hello *world*&quot;, 13,
 </dd></dl>
 <p> Streaming interface:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 cmark_parser *parser = cmark_parser_new(CMARK_OPT_DEFAULT);<br/>
 FILE *fp = fopen(&#8220;myfile.md&#8221;, &#8220;r&#8221;);<br/>
 while ((bytes = fread(buffer, 1, sizeof(buffer), fp)) &gt; 0) {<br/>

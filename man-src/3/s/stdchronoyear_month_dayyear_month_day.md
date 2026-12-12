@@ -4,6 +4,7 @@ name: "stdchronoyear_month_dayyear_month_day"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoyear_month_dayyear_month_day/"
+description: "std::chrono::year_month_day::year_month_day - std::chrono::year_month_day::year_month_day"
 ---
 
 std::chrono::year_month_day::year_month_day - std::chrono::year_month_day::year_month_day
@@ -37,5 +38,5 @@ A year_month_day can also be created by combining one of the partial-date types 
 <h2>See also</h2>
 
 operator/ conventional syntax for Gregorian calendar date creation 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 (C++20) 

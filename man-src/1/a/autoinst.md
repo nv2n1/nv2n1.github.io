@@ -204,7 +204,7 @@ description: "autoinst – wrapper around the LCDF TypeTools, for installing and
 <dd> <p> Control the creation of fonts with superior characters. The default is <code>-superiors</code>. </p>
  </dd>
 <dt><code>-inferiors</code> [ = <code>none</code> | <code>auto</code> | <code>subs</code> | <code>sinf</code> | <code>dnom</code> ]</dt>
-<dd>  </dd>
+
 <dt><code>-noinferiors</code></dt>
 <dd> <p> The OpenType standard defines several kinds of digits that might be used as inferiors or subscripts: ``Subscripts&#8217;&#8216; (OpenType feature <code>&quot;subs&quot;</code>), ``Scientific Inferiors&#8217;&#8216; (<code>&quot;sinf&quot;</code>), and ``Denominators&#8217;&#8216; (<code>&quot;dnom&quot;</code>). This option allows the user to determine which of these styles <code>autoinst</code> should use for the inferior characters. Alternatively, the value ``auto&#8217;&#8216; tells <code>autoinst</code> to use the first value in <code>&quot;sinf&quot;</code>, <code>&quot;subs&quot;</code> or <code>&quot;dnom&quot;</code> that is supported by the font. Saying just <code>-inferiors</code> is equivalent to <code>-inferiors=auto</code>; otherwise the default is <code>-noinferiors</code>. </p>
 <p> <i>If you specify a style of inferiors that isn&#8217;t present in the font, </i>autoinst <i> will fall back to its default behaviour of not creating fonts with inferiors at all; it won&#8217;t try to substitute one of the other styles.</i> </p>
@@ -241,7 +241,7 @@ description: "autoinst – wrapper around the LCDF TypeTools, for installing and
 <p> By default, <code>autoinst</code> searches the <code>$TEXMFLOCAL</code> and <code>$TEXMFHOME</code> trees and installs all files into the first user-writable TEXMF tree it finds. If <code>autoinst</code> cannot find such a user-writable directory (which shouldn&#8217;t happen, since <code>$TEXMFHOME</code> is supposed to be user-writable) it will print a warning message and put all files into the subdirectory <code>&quot;autoinst_output/&quot;</code> of the current directory. It&#8217;s then up to the user to move the generated files to a better location and update all relevant databases (usually by calling <i>texhash</i> and <i>updmap</i>). </p>
  </dd>
 <dt><code>-vendor</code>=<i></i><i>VENDOR</i><i></i></dt>
-<dd>  </dd>
+
 <dt><code>-typeface</code>=<i></i><i>TYPEFACE</i><i></i></dt>
 <dd> <p> These options are equivalent to <i>otftotfm</i>&#8216;s <i> --vendor</i> and <i> --typeface</i> options: they change the ``vendor&#8217;&#8216; and ``typeface&#8217;&#8216; parts of the names of the subdirectories in the TEXMF tree where generated files will be stored. The default values are ``lcdftools&#8217;&#8216; and the font&#8217;s FontFamily name. These options change <i>only</i> directory names, not the names of any generated files. </p>
  </dd>
@@ -251,13 +251,13 @@ description: "autoinst – wrapper around the LCDF TypeTools, for installing and
 <h3>Specialist options</h3>
 <dl>
 <dt><code>-defaultlining</code>/<code>-defaultoldstyle</code></dt>
-<dd>  </dd>
+
 <dt><code>-defaulttabular</code>/<code>-defaultproportional</code></dt>
 <dd> <p> Tell <code>autoinst</code> which figure style is the current font family&#8217;s default (i.e., which figures you get when you don&#8217;t specify any OpenType features). </p>
 <p> <i>Don&#8217;t use these options unless you are certain you need them!</i> They are only needed for fonts that don&#8217;t provide OpenType features for their default figure style; and even in that case, <code>autoinst</code>&#8216;s default values (<code>-defaultlining</code> and <code>-defaulttabular</code>) are usually correct. </p>
  </dd>
 <dt><code>-nfssweight</code>=<i>code</i>=<i>weight</i></dt>
-<dd>  </dd>
+
 <dt><code>-nfsswidth</code>=<i>code</i>=<i>width</i></dt>
 <dd> <p> Map the NFSS code <i>code</i> to the given weight or width, overriding the built-in tables. Each of these options may be given multiple times, to override more than one NFSS code. Example: to map the <code>&quot;ul&quot;</code> code to the ``Thin&#8217;&#8216; weight, use <code>&quot;-nfssweight=ul=thin&quot;</code>. To inhibit the use of the <code>&quot;ul&quot;</code> code completely, use <code>&quot;-nfssweight=ul=&quot;</code>. </p>
  </dd>
@@ -293,7 +293,7 @@ description: "autoinst – wrapper around the LCDF TypeTools, for installing and
 <dd> <p> Bugfixes: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>-</dt>
 <dd> <p> Yet another problem with argument quoting on Windows. </p>
@@ -306,7 +306,7 @@ description: "autoinst – wrapper around the LCDF TypeTools, for installing and
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt><i>2021-04-01</i></dt>
 <dd> <p> The <i>-encoding</i> option now also accepts filenames of encoding files in directories other than the current directory. Directory names containing spaces do (or at least should) also work. </p>
  </dd>

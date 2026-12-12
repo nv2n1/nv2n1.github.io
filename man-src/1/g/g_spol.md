@@ -16,40 +16,40 @@ description: "g_spol – analyzes solvent dipole orientation and polarization ar
 <p> g_spol analyzes dipoles around a solute; it is especially useful for polarizable water. A group of reference atoms, or a center of mass reference (option <code> -com</code>) and a group of solvent atoms is required. The program splits the group of solvent atoms into molecules. For each solvent molecule the distance to the closest atom in reference group or to the COM is determined. A cumulative distribution of these distances is plotted. For each distance between <code> -rmin</code> and <code> -rmax</code> the inner product of the distance vector and the dipole of the solvent molecule is determined. The average of these dipole components is printed. The same is done for the polarization, where the average dipole is subtracted from the instantaneous dipole. The magnitude of the average dipole is set with the option <code> -dip</code>, the direction is defined by the vector from the first atom in the selected solvent group to the midpoint between the second and the third atom.</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> traj.xtc</i> <code>Input</code><br/>
-&nbsp;<wbr>Trajectory: xtc trr trj gro g96 pdb cpt&nbsp;<wbr> </p>
+&nbsp;Trajectory: xtc trr trj gro g96 pdb cpt&nbsp; </p>
 <p> <code>-s</code><i> topol.tpr</i> <code>Input</code><br/>
-&nbsp;<wbr>Run input file: tpr tpb tpa&nbsp;<wbr> </p>
+&nbsp;Run input file: tpr tpb tpa&nbsp; </p>
 <p> <code>-n</code><i> index.ndx</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Index file&nbsp;<wbr> </p>
+&nbsp;Index file&nbsp; </p>
 <p> <code>-o</code><i> scdist.xvg</i> <code>Output</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-b</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>First frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;First frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-e</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Last frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;Last frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-dt</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Only use frame when t MOD dt&nbsp;<wbr>=&nbsp;<wbr>first time&nbsp;<wbr>(ps) </p>
+&nbsp;Only use frame when t MOD dt&nbsp;=&nbsp;first time&nbsp;(ps) </p>
 <p> <code>-[no]w</code><i>no </i><br/>
-&nbsp;<wbr>View output xvg, xpm, eps and pdb files </p>
+&nbsp;View output xvg, xpm, eps and pdb files </p>
 <p> <code>-[no]xvgr</code><i>yes </i><br/>
-&nbsp;<wbr>Add specific codes&nbsp;<wbr>(legends etc.)&nbsp;<wbr>in the output xvg files for the xmgrace program </p>
+&nbsp;Add specific codes&nbsp;(legends etc.)&nbsp;in the output xvg files for the xmgrace program </p>
 <p> <code>-[no]com</code><i>no </i><br/>
-&nbsp;<wbr>Use the center of mass as the reference postion </p>
+&nbsp;Use the center of mass as the reference postion </p>
 <p> <code>-refat</code><i> int</i><code> 1</code><br/>
-&nbsp;<wbr>The reference atom of the solvent molecule </p>
+&nbsp;The reference atom of the solvent molecule </p>
 <p> <code>-rmin</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Maximum distance&nbsp;<wbr>(nm) </p>
+&nbsp;Maximum distance&nbsp;(nm) </p>
 <p> <code>-rmax</code><i> real</i><code> 0.32 </code><br/>
-&nbsp;<wbr>Maximum distance&nbsp;<wbr>(nm) </p>
+&nbsp;Maximum distance&nbsp;(nm) </p>
 <p> <code>-dip</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>The average dipole&nbsp;<wbr>(D) </p>
+&nbsp;The average dipole&nbsp;(D) </p>
 <p> <code>-bw</code><i> real</i><code> 0.01 </code><br/>
-&nbsp;<wbr>The bin width </p>
+&nbsp;The bin width </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

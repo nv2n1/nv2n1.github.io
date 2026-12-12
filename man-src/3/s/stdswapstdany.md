@@ -4,6 +4,7 @@ name: "stdswapstdany"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswapstdany/"
+description: "std::swap(std::any) - std::swap(std::any)"
 ---
 
 std::swap(std::any) - std::swap(std::any)
@@ -24,5 +25,5 @@ lhs, rhs - objects to swap
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps two any objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps two any objects 
 swap <i>(public member function)</i> 

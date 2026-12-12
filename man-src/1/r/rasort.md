@@ -136,8 +136,7 @@ description: "rasort – sort argus(8) data file."
 <p> A sample invocation of <code><a href="/docs/linux/man/1-rasort/">rasort</a>(1)</code>. This call reads <code><a href="/docs/linux/man/8-argus/">argus</a>(8)</code> data from <code>inputfile</code> and sorts the IP protocol based <code><a href="/docs/linux/man/8-argus/">argus</a>(8)</code> data, first by the destination IP address, then by the service (destination) port number and then by the source IP address, and writes the results to stdout. For most services, this arranges <code><a href="/docs/linux/man/8-argus/">argus</a>(8)</code> formatted data by server, service, and then by client.</p>
 <dl>
 <dt><code>rasort</code> -r inputfile -m daddr dport saddr &#8211; ip</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright (c) 2000-2016 QoSient. All rights reserved.</p>
 <h2>SEE ALSO</h2>

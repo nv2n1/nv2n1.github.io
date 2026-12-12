@@ -13,7 +13,7 @@ description: "Plank – Stupidly simple."
 <p> plank [<i>options</i>]</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d</code> <code>&#8211;debug</code></dt>
+<dt><code>-d</code> <code>--debug</code></dt>
 <dd> Enable debug level logging</dd></dl>
 <h2>HOMEPAGE</h2>
 <p> For more information, please visit <a rel="nofollow" href="http://launchpad.net/plank/">http://launchpad.net/plank/</a></p>

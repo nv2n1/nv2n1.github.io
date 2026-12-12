@@ -5,6 +5,7 @@ name: "nvme-create-ns"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-create-ns/"
+description: "nvme-create-ns - Send NVMe Namespace management command to create namespace, returns results."
 ---
 
 nvme-create-ns - Send NVMe Namespace management command to create namespace, returns results. 
@@ -35,32 +36,27 @@ nvme create - ns&lt;device&gt;[--nsze = &lt;nsze&gt; | -s&lt;nsze&gt;]
 
  -s, --nsze
 <dl>
-<dt>
-</dt><dd> The namespace size.</dd></dl>
+<dd> The namespace size.</dd></dl>
  
 
  -c, --ncap
 <dl>
-<dt>
-</dt><dd> The namespace capacity.</dd></dl>
+<dd> The namespace capacity.</dd></dl>
  
 
  -f, --flbas
 <dl>
-<dt>
-</dt><dd> The namespace formatted logical block size setting.</dd></dl>
+<dd> The namespace formatted logical block size setting.</dd></dl>
  
 
  -d, --dps
 <dl>
-<dt>
-</dt><dd> The data protection settings.</dd></dl>
+<dd> The data protection settings.</dd></dl>
  
 
  -m, --nmic
 <dl>
-<dt>
-</dt><dd> Namespace multipath and sharing capabilities.</dd></dl>
+<dd> Namespace multipath and sharing capabilities.</dd></dl>
 
 <h2>EXAMPLES</h2>
 

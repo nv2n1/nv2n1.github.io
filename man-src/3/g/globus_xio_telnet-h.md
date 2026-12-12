@@ -4,6 +4,7 @@ name: "globus_xio_telnet-h"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_xio_telnet-h/"
+description: "builtins/telnet/globus_xio_telnet.h - XIO Telnet Driver."
 ---
 
 builtins/telnet/globus_xio_telnet.h - 

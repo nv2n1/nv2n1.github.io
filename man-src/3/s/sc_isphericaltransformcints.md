@@ -4,6 +4,7 @@ name: "sc_isphericaltransformcints"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_isphericaltransformcints/"
+description: "sc::ISphericalTransformCints -"
 ---
 
 sc::ISphericalTransformCints -

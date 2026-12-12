@@ -29,45 +29,35 @@ description: "globus_ftp_extensions – GridFTP: Protocol Extensions to FTP for 
 <p> The following new feature names are to be included in the FTP server&#8217;s response to FEAT if it implements the following sets of functionality </p>
 <p> <code>PARALLEL</code></p>
 <dl>
-<dt>
-</dt><dd> The server supports the SPOR, SPAS, the RETR options mentioned above, and extended block mode.</dd></dl>
+<dd> The server supports the SPOR, SPAS, the RETR options mentioned above, and extended block mode.</dd></dl>
 <p> <code>ESTO</code></p>
 <dl>
-<dt>
-</dt><dd> The server implements the ESTO command as described in this document.</dd></dl>
+<dd> The server implements the ESTO command as described in this document.</dd></dl>
 <p> <code>ERET</code></p>
 <dl>
-<dt>
-</dt><dd> The server implements the ERET command as described in this document.</dd></dl>
+<dd> The server implements the ERET command as described in this document.</dd></dl>
 <p> <code>SBUF</code></p>
 <dl>
-<dt>
-</dt><dd> The server implements the SBUF command as described in this document.</dd></dl>
+<dd> The server implements the SBUF command as described in this document.</dd></dl>
 <p> <code>DCAU</code></p>
 <dl>
-<dt>
-</dt><dd> The server implements the DCAU command as described in this document, including the requirement that data channels are authenticated by default, if <code>RFC 2228</code> authentication is used to establish the control channel.</dd></dl>
+<dd> The server implements the DCAU command as described in this document, including the requirement that data channels are authenticated by default, if <code>RFC 2228</code> authentication is used to establish the control channel.</dd></dl>
 <h2>Terminology</h2>
 <p> <code>Parallel transfer</code></p>
 <dl>
-<dt>
-</dt><dd> From a single data server, splitting file data for transfer over multiple data connections.</dd></dl>
+<dd> From a single data server, splitting file data for transfer over multiple data connections.</dd></dl>
 <p> <code>Striped transfer</code></p>
 <dl>
-<dt>
-</dt><dd> Distributing a file&#8217;s data over multiple independent data nodes, and transerring over multiple data connections.</dd></dl>
+<dd> Distributing a file&#8217;s data over multiple independent data nodes, and transerring over multiple data connections.</dd></dl>
 <p> <code>Data Node</code></p>
 <dl>
-<dt>
-</dt><dd> In a striped data transfer, a data node is one of the stripe destinations returned in the SPAS command, or one of the stripe destinations sent in the SPOR command.</dd></dl>
+<dd> In a striped data transfer, a data node is one of the stripe destinations returned in the SPAS command, or one of the stripe destinations sent in the SPOR command.</dd></dl>
 <p> <code>DTP</code></p>
 <dl>
-<dt>
-</dt><dd> The data transfer process establishes and manages the data connection. The DTP can be passive or active.</dd></dl>
+<dd> The data transfer process establishes and manages the data connection. The DTP can be passive or active.</dd></dl>
 <p> <code>PI</code></p>
 <dl>
-<dt>
-</dt><dd> The protocol interpreter. The user and server sides of the protocol have distinct roles implemented in a user-PI and a server-PI.</dd></dl>
+<dd> The protocol interpreter. The user and server sides of the protocol have distinct roles implemented in a user-PI and a server-PI.</dd></dl>
 <h2>FTP Standards Used</h2>
 <dl>
 <dt>&bull;</dt>
@@ -251,8 +241,7 @@ size ::= 64 bit integer
 </dl>
 <p> <code>Partial Retrieve Mode (P)</code></p>
 <dl>
-<dt>
-</dt><dd> A section of the file will be retrieved from the data server. The section is defined by the starting <code>offset</code> and extent <code>size</code> parameters. When used with extended block mode, the extended block headers sent along with data will send the data with offset of 0 meaning the beginning of the section of the file which was requested.</dd></dl>
+<dd> A section of the file will be retrieved from the data server. The section is defined by the starting <code>offset</code> and extent <code>size</code> parameters. When used with extended block mode, the extended block headers sent along with data will send the data with offset of 0 meaning the beginning of the section of the file which was requested.</dd></dl>
 <h2>Extended Store (ESTO)</h2>
 <p> The extended store extension is used to request that a store be done with some additional processing on the server. Arbitrary data processing algorithms may be added by defining additional ESTO store-modes. Similar to the ERET, the ESTO command expects data sent to satisfy the request to be sent as if it were a new file with data block offset 0 being beginning the beginning of the new file. </p>
 <p> The format of the ESTO command is </p>
@@ -266,8 +255,7 @@ store-mode ::= A &lt;SP&gt; &lt;offset&gt;
 </dl>
 <p> <code>Adjusted store (A)</code></p>
 <dl>
-<dt>
-</dt><dd> The data in the file is to stored with <code>offset</code> added to the file pointer before storing the blocks of the file. In extended block mode, this value is added to the offset in the extended block header by the server when writing to disk. Extended block headers should therefore send the beginning of the byte range on the data channel with offset of zero. In stream mode, the offset is added to the implicit offset of 0 for the beginning of the data before writing. If a stream mode restart marker is used in conjunction with this ESTO mode, the restart marker&#8217;s offset is added to the offset passed as the parameter to the adjusted store.</dd></dl>
+<dd> The data in the file is to stored with <code>offset</code> added to the file pointer before storing the blocks of the file. In extended block mode, this value is added to the offset in the extended block header by the server when writing to disk. Extended block headers should therefore send the beginning of the byte range on the data channel with offset of zero. In stream mode, the offset is added to the implicit offset of 0 for the beginning of the data before writing. If a stream mode restart marker is used in conjunction with this ESTO mode, the restart marker&#8217;s offset is added to the offset passed as the parameter to the adjusted store.</dd></dl>
 <h2>Set Buffer Size (SBUF)</h2>
 <p> This extension adds the capability of a client to set the TCP buffer size for subsequent data connections to a value. This replaces the server-specific commands SITE RBUFSIZE, SITE RETRBUFSIZE, SITE RBUFSZ, SITE SBUFSIZE, SITE SBUFSZ, and SITE BUFSIZE. Clients may wish to consider supporting these other commands to ensure wider compatibility. </p>
 <p> <code>Syntax</code></p>
@@ -285,8 +273,7 @@ buffer-size ::= &lt;number&gt;
 <p> If the server-PI is able to set the buffer size state to the requested <code>buffer-size</code>, then it will return a 200 reply. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Even if the SBUF is accepted by the server, an error may occur later when the data connections are actually created, depending on how the server or client operating systems&#8217; TCP implementations.</dd></dl>
+<dd> Even if the SBUF is accepted by the server, an error may occur later when the data connections are actually created, depending on how the server or client operating systems&#8217; TCP implementations.</dd></dl>
 <h2>Data Channel Authentication (DCAU)</h2>
 <p> This extension provides a method for specifying the type of authentication to be performed on FTP data channels. This extension may only be used when the control connection was authenticated using RFC 2228 Security extensions. </p>
 <p> The format of the DCAU command is </p>
@@ -305,13 +292,13 @@ subject-name ::= string
 <dl>
 <dt>&bull;</dt>
 <dd> No authentication (<code>N</code>) </dd>
-<p>&nbsp;<wbr>No authentication handshake will be done upon data connection establishment.</p>
+<p>&nbsp;No authentication handshake will be done upon data connection establishment.</p>
 <dt>&bull;</dt>
 <dd> Self authentication (<code>A</code>) </dd>
-<p>&nbsp;<wbr>A security-protocol specific authentication will be used on the data channel. The identity of the remote data connection will be the same as the identity of the user which authenticated to the control connection.</p>
+<p>&nbsp;A security-protocol specific authentication will be used on the data channel. The identity of the remote data connection will be the same as the identity of the user which authenticated to the control connection.</p>
 <dt>&bull;</dt>
 <dd> Subject-name authentication (<code>S</code>) </dd>
-<p>&nbsp;<wbr>A security-protocol specific authentication will be used on the data channel. The identity of the remote data connection MUST match the supplied&nbsp;<wbr><code>subject-name</code>&nbsp;<wbr>string.</dl>
+<p>&nbsp;A security-protocol specific authentication will be used on the data channel. The identity of the remote data connection MUST match the supplied&nbsp;<code>subject-name</code>&nbsp;string.</dl>
 </dl>
 <p> The default data channel authentication mode is <code>A</code> for FTP sessions which are RFC 2228 authenticated&#8212;the client must explicitly send a DCAU N message to disable it if it does not implement data channel authentication. </p>
 <p> If the security handshake fails, the server should return the error response 432 (Data channel authentication failed).</p>
@@ -416,7 +403,7 @@ extended-perf-response  = &quot;112-Perf Marker&quot; CRLF
                           &quot;112 End&quot; CRLF
 timestamp               = &lt;number&gt; [ &quot;.&quot; &lt;digit&gt; ]
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> &lt;timestamp&gt; is seconds since the epoch </p>
 <p> The performance marker can contain these or any other perf-line facts which provide useful information about the current performance. </p>
 <p> All perf-line facts represent an instantaneous state of the transfer at the given timestamp. The meaning of the facts are </p>
@@ -452,12 +439,10 @@ retr - opts = "OPTS" &lt; SP &gt; "RETR"[&lt;SP&gt; option - list] CRLF
 <p> The layout option is used by the source data node to send sections of the data file to the appropriate destination stripe. The various StripeLayout parameters are to be implemented as follows: </p>
 <p> <code>Partitioned</code></p>
 <dl>
-<dt>
-</dt><dd> A partitioned data layout is one where the data is distributed evenly on the destination data nodes. Only one contiguous section of data is stored on each data node. A data node is defined here a single host-port mentioned in the SPOR command</dd></dl>
+<dd> A partitioned data layout is one where the data is distributed evenly on the destination data nodes. Only one contiguous section of data is stored on each data node. A data node is defined here a single host-port mentioned in the SPOR command</dd></dl>
 <p> <code>Blocked</code></p>
 <dl>
-<dt>
-</dt><dd> A blocked data layout is one where the data is distributed in round-robin fashion over the destination data nodes. The data distribution is ordered by the order of the host-port specifications in the SPOR command. The <code>block-size</code> defines the size of blocks to be distributed.</dd></dl>
+<dd> A blocked data layout is one where the data is distributed in round-robin fashion over the destination data nodes. The data distribution is ordered by the order of the host-port specifications in the SPOR command. The <code>block-size</code> defines the size of blocks to be distributed.</dd></dl>
 <p> <code>PLVL Parallelism Options</code></p>
 <dl>
 </dl>

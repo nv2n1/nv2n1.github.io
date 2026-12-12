@@ -4,6 +4,7 @@ name: "snd_pcm_lib_ioctl"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_lib_ioctl/"
+description: "snd_pcm_lib_ioctl - a generic PCM ioctl callback"
 ---
 
 snd_pcm_lib_ioctl - a generic PCM ioctl callback
@@ -15,7 +16,7 @@ snd_pcm_lib_ioctl - a generic PCM ioctl callback
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>the pcm substream instance</dd></dl>
+<dl><dd>the pcm substream instance</dd></dl>
  
 
  <i>cmd</i>

@@ -4,6 +4,7 @@ name: "stdpmrunsynchronized_pool_resourceunsynchronized_pool_resource"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpmrunsynchronized_pool_resourceunsynchronized_pool_resource/"
+description: "std::pmr::unsynchronized_pool_resource::~unsynchronized_pool_resource - std::pmr::unsynchronized_pool_resource::~unsynchronized_pool_resource"
 ---
 
 std::pmr::unsynchronized_pool_resource::~unsynchronized_pool_resource - std::pmr::unsynchronized_pool_resource::~unsynchronized_pool_resource
@@ -16,5 +17,5 @@ Deallocates all memory owned by this resource by calling this-&gt;release().
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Release all allocated memory 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Release all allocated memory 
 release <i>(public member function)</i> 

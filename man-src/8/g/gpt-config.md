@@ -38,30 +38,19 @@ description: "gpt-config – Configure the current installation of GPT"
 <dt><i>-builddir</i></dt>
 <dd>Specifies the where the source tar files should be untarred and the code is built.</dd>
 <dt><i>-location</i></dt>
-<dd>
-</dd><dt><i>-perl</i></dt>
-<dd>
-</dd><dt><i>-gtar</i></dt>
-<dd>
-</dd><dt><i>-gunzip</i></dt>
-<dd>
-</dd><dt><i>-gmake</i></dt>
-<dd>
-</dd><dt><i>-rpm</i></dt>
-<dd>
-</dd><dt><i>-rpmbuild</i></dt>
+<dt><i>-perl</i></dt>
+<dt><i>-gtar</i></dt>
+<dt><i>-gunzip</i></dt>
+<dt><i>-gmake</i></dt>
+<dt><i>-rpm</i></dt>
+<dt><i>-rpmbuild</i></dt>
 <dd>Location of various programs that GPT uses. These switches will override any searching done by the -probe switch..</dd>
 <dt><i>-license</i></dt>
-<dd>
-</dd><dt><i>-vendor</i></dt>
-<dd>
-</dd><dt><i>-ftpsite</i></dt>
-<dd>
-</dd><dt><i>-url</i></dt>
-<dd>
-</dd><dt><i>-packager</i></dt>
-<dd>
-</dd><dt><i>-prefix</i></dt>
+<dt><i>-vendor</i></dt>
+<dt><i>-ftpsite</i></dt>
+<dt><i>-url</i></dt>
+<dt><i>-packager</i></dt>
+<dt><i>-prefix</i></dt>
 <dd>Values that are used by GPT when generating RPM packages. These values are not configured when the platform does not support RPM.</dd>
 <dt><i>-list</i></dt>
 <dd>List the current configuration.</dd>

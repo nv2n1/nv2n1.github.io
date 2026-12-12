@@ -13,8 +13,7 @@ description: "snd_ctl_new1 – create a control instance from the template"
 <h2>Arguments</h2>
 <p><i>ncontrol</i></p>
 <dl>
-<dd>
-</dd><dd>the initialization record</dd></dl>
+<dd>the initialization record</dd></dl>
 <p> <i>private_data</i></p>
 <dl>
 <dd>the private data to set</dd></dl>

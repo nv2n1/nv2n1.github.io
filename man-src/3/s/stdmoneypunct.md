@@ -4,6 +4,7 @@ name: "stdmoneypunct"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmoneypunct/"
+description: "std::moneypunct<CharT,International>::~moneypunct - std::moneypunct<CharT,International>::~moneypunct"
 ---
 
 std::moneypunct&lt;CharT,International&gt;::~moneypunct - std::moneypunct&lt;CharT,International&gt;::~moneypunct

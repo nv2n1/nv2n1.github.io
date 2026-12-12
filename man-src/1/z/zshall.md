@@ -13,37 +13,22 @@ description: "zshall – the Z shell meta-man page"
 <p> Because zsh contains many features, the zsh manual has been split into a number of sections. This manual page includes all the separate manual pages in the following order: </p>
 <dl>
 <dt><i>zsh</i> Zsh overview</dt>
-<dd>
-</dd><dt><i>zshroadmap</i> Informal introduction to the manual</dt>
-<dd>
-</dd><dt><i>zshmisc</i> Anything not fitting into the other sections</dt>
-<dd>
-</dd><dt><i>zshexpn</i> Zsh command and parameter expansion</dt>
-<dd>
-</dd><dt><i>zshparam</i> Zsh parameters</dt>
-<dd>
-</dd><dt><i>zshoptions</i> Zsh options</dt>
-<dd>
-</dd><dt><i>zshbuiltins</i> Zsh built-in functions</dt>
-<dd>
-</dd><dt><i>zshzle</i> Zsh command line editing</dt>
-<dd>
-</dd><dt><i>zshcompwid</i> Zsh completion widgets</dt>
-<dd>
-</dd><dt><i>zshcompsys</i> Zsh completion system</dt>
-<dd>
-</dd><dt><i>zshcompctl</i> Zsh completion control</dt>
-<dd>
-</dd><dt><i>zshmodules</i> Zsh loadable modules</dt>
-<dd>
-</dd><dt><i>zshcalsys</i> Zsh built-in calendar functions</dt>
-<dd>
-</dd><dt><i>zshtcpsys</i> Zsh built-in TCP functions</dt>
-<dd>
-</dd><dt><i>zshzftpsys</i> Zsh built-in FTP client</dt>
-<dd>
-</dd><dt><i>zshcontrib</i> Additional zsh functions and utilities</dt>
-<dd></dd></dl>
+<dt><i>zshroadmap</i> Informal introduction to the manual</dt>
+<dt><i>zshmisc</i> Anything not fitting into the other sections</dt>
+<dt><i>zshexpn</i> Zsh command and parameter expansion</dt>
+<dt><i>zshparam</i> Zsh parameters</dt>
+<dt><i>zshoptions</i> Zsh options</dt>
+<dt><i>zshbuiltins</i> Zsh built-in functions</dt>
+<dt><i>zshzle</i> Zsh command line editing</dt>
+<dt><i>zshcompwid</i> Zsh completion widgets</dt>
+<dt><i>zshcompsys</i> Zsh completion system</dt>
+<dt><i>zshcompctl</i> Zsh completion control</dt>
+<dt><i>zshmodules</i> Zsh loadable modules</dt>
+<dt><i>zshcalsys</i> Zsh built-in calendar functions</dt>
+<dt><i>zshtcpsys</i> Zsh built-in TCP functions</dt>
+<dt><i>zshzftpsys</i> Zsh built-in FTP client</dt>
+<dt><i>zshcontrib</i> Additional zsh functions and utilities</dt>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> Zsh is a UNIX command interpreter (shell) usable as an interactive login shell and as a shell script command processor. Of the standard shells, zsh most closely resembles <code>ksh</code> but includes many enhancements. It does not provide compatibility with POSIX or other shells in its default operating mode: see the section Compatibility below. </p>
 <p> Zsh has command line editing, builtin spelling correction, programmable command completion, shell functions (with autoloading), a history mechanism, and a host of other features.</p>
@@ -60,8 +45,7 @@ description: "zshall – the Z shell meta-man page"
 <h2>MAILING LISTS</h2>
 <p> Zsh has 3 mailing lists: </p>
 <dl>
-<dt>
-</dt><dd> <code>&lt;zsh-announce [at] zsh.org&gt;</code> Announcements about releases, major changes in the shell and the monthly posting of the Zsh FAQ. (moderated)</dd>
+<dd> <code>&lt;zsh-announce [at] zsh.org&gt;</code> Announcements about releases, major changes in the shell and the monthly posting of the Zsh FAQ. (moderated)</dd>
 <dt><code>&lt;zsh-users [at] zsh.org&gt;</code></dt>
 <dd> User discussions.</dd>
 <dt><code>&lt;zsh-workers [at] zsh.org&gt;</code></dt>
@@ -69,18 +53,14 @@ description: "zshall – the Z shell meta-man page"
 <p> To subscribe or unsubscribe, send mail to the associated administrative address for the mailing list. </p>
 <dl>
 <dt><code>&lt;zsh-announce-subscribe [at] zsh.org&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;zsh-users-subscribe [at] zsh.org&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;zsh-workers-subscribe [at] zsh.org&gt;</code></dt>
-<dd></dd></dl>
+<dt><code>&lt;zsh-users-subscribe [at] zsh.org&gt;</code></dt>
+<dt><code>&lt;zsh-workers-subscribe [at] zsh.org&gt;</code></dt>
+</dl>
 <dl>
 <dt><code>&lt;zsh-announce-unsubscribe [at] zsh.org&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;zsh-users-unsubscribe [at] zsh.org&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;zsh-workers-unsubscribe [at] zsh.org&gt;</code></dt>
-<dd></dd></dl>
+<dt><code>&lt;zsh-users-unsubscribe [at] zsh.org&gt;</code></dt>
+<dt><code>&lt;zsh-workers-unsubscribe [at] zsh.org&gt;</code></dt>
+</dl>
 <p> YOU ONLY NEED TO JOIN ONE OF THE MAILING LISTS AS THEY ARE NESTED. All submissions to <code>zsh-announce</code> are automatically forwarded to <code>zsh-users</code>. All submissions to <code>zsh-users</code> are automatically forwarded to <code>zsh-workers</code>. </p>
 <p> If you have problems subscribing/unsubscribing to any of the mailing lists, send mail to <code>&lt;listmaster [at] zsh.org&gt;</code>. The mailing lists are maintained by Karsten Thygesen <code>&lt;karthy [at] kom.auc.dk&gt;</code>. </p>
 <p> The mailing lists are archived; the archives can be accessed via the administrative addresses listed above. There is also a hypertext archive, maintained by Geoff Wing <code>&lt;gcw [at] zsh.org&gt;</code>, available at <code><a rel="nofollow" href="https://www.zsh.org/mla/">https://www.zsh.org/mla/</a></code>.</p>
@@ -93,8 +73,7 @@ description: "zshall – the Z shell meta-man page"
 <h2>INVOCATION</h2>
 <p> The following flags are interpreted by the shell when invoked to determine where the shell will read commands from: </p>
 <dl>
-<dt>
-</dt><dd> <code>-c</code> Take the first argument as a command to execute, rather than reading commands from a script or standard input. If any further arguments are given, the first one is assigned to <code>$0</code>, rather than being used as a positional parameter.</dd>
+<dd> <code>-c</code> Take the first argument as a command to execute, rather than reading commands from a script or standard input. If any further arguments are given, the first one is assigned to <code>$0</code>, rather than being used as a positional parameter.</dd>
 <dt><code>-i</code></dt>
 <dd> Force shell to be interactive. It is still possible to specify a script to execute.</dd>
 <dt><code>-s</code></dt>
@@ -102,20 +81,19 @@ description: "zshall – the Z shell meta-man page"
 <p> If there are any remaining arguments after option processing, and neither of the options <code>-c</code> or <code>-s</code> was supplied, the first argument is taken as the file name of a script containing shell commands to be executed. If the option <code>PATH_SCRIPT</code> is set, and the file name does not contain a directory path (i.e. there is no `<code>/</code>&#8216; in the name), first the current directory and then the command path given by the variable <code>PATH</code> are searched for the script. If the option is not set or the file name contains a `<code>/</code>&#8216; it is used directly. </p>
 <p> After the first one or two arguments have been appropriated as described above, the remaining arguments are assigned to the positional parameters. </p>
 <p> For further options, which are common to invocation and the <code>set</code> builtin, see <i><a href="/docs/linux/man/1-zshoptions/">zshoptions</a></i>(1). </p>
-<p> The long option `<code>&#8211;</code><code>-emulate</code>&#8216; followed (in a separate word) by an emulation mode may be passed to the shell. The emulation modes are those described for the <code>emulate</code> builtin, see <i><a href="/docs/linux/man/1-zshbuiltins/">zshbuiltins</a></i>(1). The `<code>&#8211;</code><code>-emulate</code>&#8216; option must precede any other options (which might otherwise be overridden), but following options are honoured, so may be used to modify the requested emulation mode. Note that certain extra steps are taken to ensure a smooth emulation when this option is used compared with the <code>emulate</code> command within the shell: for example, variables that conflict with POSIX usage such as <code>path</code> are not defined within the shell. </p>
+<p> The long option `<code>--</code><code>-emulate</code>&#8216; followed (in a separate word) by an emulation mode may be passed to the shell. The emulation modes are those described for the <code>emulate</code> builtin, see <i><a href="/docs/linux/man/1-zshbuiltins/">zshbuiltins</a></i>(1). The `<code>--</code><code>-emulate</code>&#8216; option must precede any other options (which might otherwise be overridden), but following options are honoured, so may be used to modify the requested emulation mode. Note that certain extra steps are taken to ensure a smooth emulation when this option is used compared with the <code>emulate</code> command within the shell: for example, variables that conflict with POSIX usage such as <code>path</code> are not defined within the shell. </p>
 <p> Options may be specified by name using the <code>-o</code> option. <code>-o</code> acts like a single-letter option, but takes a following string as the option name. For example, </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zsh -x -o shwordsplit scr</code>
 </pre>
 </dd></dl>
 <p> runs the script <code>scr</code>, setting the <code>XTRACE</code> option by the corresponding letter `<code>-x</code>&#8216; and the <code>SH_WORD_SPLIT</code> option by name. Options may be turned <i>off</i> by name by using <code>+o</code> instead of <code>-o</code>. <code>-o</code> can be stacked up with preceding single-letter options, so for example `<code>-xo shwordsplit</code>&#8216; or `<code>-xoshwordsplit</code>&#8216; is equivalent to `<code>-x -o shwordsplit</code>&#8216;. </p>
-<p> Options may also be specified by name in GNU long option style, `<code>&#8211;</code><code>&#8211;</code><i>option-name</i>&#8216;. When this is done, `<code>&#8211;</code>&#8216; characters in the option name are permitted: they are translated into `<code>_</code>&#8216;, and thus ignored. So, for example, `<code>zsh &#8211;</code><code>-sh-word-split</code>&#8216; invokes zsh with the <code>SH_WORD_SPLIT</code> option turned on. Like other option syntaxes, options can be turned off by replacing the initial `<code>&#8211;</code>&#8216; with a `<code>+</code>&#8216;; thus `<code>+-sh-word-split</code>&#8216; is equivalent to `<code>&#8211;</code><code>-no-sh-word-split</code>&#8216;. Unlike other option syntaxes, GNU-style long options cannot be stacked with any other options, so for example `<code>-x-shwordsplit</code>&#8216; is an error, rather than being treated like `<code>-x &#8211;</code><code>-shwordsplit</code>&#8216;. </p>
-<p> The special GNU-style option `<code>&#8211;</code><code>-version</code>&#8216; is handled; it sends to standard output the shell&#8217;s version information, then exits successfully. `<code>&#8211;</code><code>-help</code>&#8216; is also handled; it sends to standard output a list of options that can be used when invoking the shell, then exits successfully. </p>
-<p> Option processing may be finished, allowing following arguments that start with `<code>&#8211;</code>&#8216; or `<code>+</code>&#8216; to be treated as normal arguments, in two ways. Firstly, a lone `<code>&#8211;</code>&#8216; (or `<code>+</code>&#8216;) as an argument by itself ends option processing. Secondly, a special option `<code>&#8211;</code><code>&#8211;</code>&#8216; (or `<code>+-</code>&#8216;), which may be specified on its own (which is the standard POSIX usage) or may be stacked with preceding options (so `<code>-x-</code>&#8216; is equivalent to `<code>-x &#8211;</code><code>&#8211;</code>&#8216;). Options are not permitted to be stacked after `<code>&#8211;</code><code>&#8211;</code>&#8216; (so `<code>-x-f</code>&#8216; is an error), but note the GNU-style option form discussed above, where `<code>&#8211;</code><code>-shwordsplit</code>&#8216; is permitted and does not end option processing. </p>
-<p> Except when the <code>sh</code>/<code>ksh</code> emulation single-letter options are in effect, the option `<code>-b</code>&#8216; (or `<code>+b</code>&#8216;) ends option processing. `<code>-b</code>&#8216; is like `<code>&#8211;</code><code>&#8211;</code>&#8216;, except that further single-letter options can be stacked after the `<code>-b</code>&#8216; and will take effect as normal. </p>
+<p> Options may also be specified by name in GNU long option style, `<code>--</code><code>--</code><i>option-name</i>&#8216;. When this is done, `<code>--</code>&#8216; characters in the option name are permitted: they are translated into `<code>_</code>&#8216;, and thus ignored. So, for example, `<code>zsh --</code><code>-sh-word-split</code>&#8216; invokes zsh with the <code>SH_WORD_SPLIT</code> option turned on. Like other option syntaxes, options can be turned off by replacing the initial `<code>--</code>&#8216; with a `<code>+</code>&#8216;; thus `<code>+-sh-word-split</code>&#8216; is equivalent to `<code>--</code><code>-no-sh-word-split</code>&#8216;. Unlike other option syntaxes, GNU-style long options cannot be stacked with any other options, so for example `<code>-x-shwordsplit</code>&#8216; is an error, rather than being treated like `<code>-x --</code><code>-shwordsplit</code>&#8216;. </p>
+<p> The special GNU-style option `<code>--</code><code>-version</code>&#8216; is handled; it sends to standard output the shell&#8217;s version information, then exits successfully. `<code>--</code><code>-help</code>&#8216; is also handled; it sends to standard output a list of options that can be used when invoking the shell, then exits successfully. </p>
+<p> Option processing may be finished, allowing following arguments that start with `<code>--</code>&#8216; or `<code>+</code>&#8216; to be treated as normal arguments, in two ways. Firstly, a lone `<code>--</code>&#8216; (or `<code>+</code>&#8216;) as an argument by itself ends option processing. Secondly, a special option `<code>--</code><code>--</code>&#8216; (or `<code>+-</code>&#8216;), which may be specified on its own (which is the standard POSIX usage) or may be stacked with preceding options (so `<code>-x-</code>&#8216; is equivalent to `<code>-x --</code><code>--</code>&#8216;). Options are not permitted to be stacked after `<code>--</code><code>--</code>&#8216; (so `<code>-x-f</code>&#8216; is an error), but note the GNU-style option form discussed above, where `<code>--</code><code>-shwordsplit</code>&#8216; is permitted and does not end option processing. </p>
+<p> Except when the <code>sh</code>/<code>ksh</code> emulation single-letter options are in effect, the option `<code>-b</code>&#8216; (or `<code>+b</code>&#8216;) ends option processing. `<code>-b</code>&#8216; is like `<code>--</code><code>--</code>&#8216;, except that further single-letter options can be stacked after the `<code>-b</code>&#8216; and will take effect as normal. </p>
 <h2>COMPATIBILITY</h2>
 <p> Zsh tries to emulate <code>sh</code> or <code>ksh</code> when it is invoked as <code>sh</code> or <code>ksh</code> respectively; more precisely, it looks at the first letter of the name by which it was invoked, excluding any initial `<code>r</code>&#8216; (assumed to stand for `restricted&#8217;), and if that is `<code>b</code>&#8216;, `<code>s</code>&#8216; or `<code>k</code>&#8216; it will emulate <code>sh</code> or <code>ksh</code>. Furthermore, if invoked as <code>su</code> (which happens on certain systems when the shell is executed by the <code>su</code> command), the shell will try to find an alternative name from the <code>SHELL</code> environment variable and perform emulation based on that. </p>
 <p> In <code>sh</code> and <code>ksh</code> compatibility modes the following parameters are not special and not initialized by the shell: <code>ARGC</code>, <code>argv</code>, <code>cdpath</code>, <code>fignore</code>, <code>fpath</code>, <code>HISTCHARS</code>, <code>mailpath</code>, <code>MANPATH</code>, <code>manpath</code>, <code>path</code>, <code>prompt</code>, <code>PROMPT</code>, <code>PROMPT2</code>, <code>PROMPT3</code>, <code>PROMPT4</code>, <code>psvar</code>, <code>status</code>, <code>watch</code>. </p>
@@ -124,8 +102,7 @@ description: "zshall – the Z shell meta-man page"
 <h2>RESTRICTED SHELL</h2>
 <p> When the basename of the command used to invoke zsh starts with the letter `<code>r</code>&#8216; or the `<code>-r</code>&#8216; command line option is supplied at invocation, the shell becomes restricted. Emulation mode is determined after stripping the letter `<code>r</code>&#8216; from the invocation name. The following are disabled in restricted mode: </p>
 <dl>
-<dt>
-</dt><dd> &bull; changing directories with the <code>cd</code> builtin</dd>
+<dd> &bull; changing directories with the <code>cd</code> builtin</dd>
 <dt>&bull;</dt>
 <dd> changing or unsetting the <code>EGID</code>, <code>EUID</code>, <code>GID</code>, <code>HISTFILE</code>, <code>HISTSIZE</code>, <code>IFS</code>, <code>LD_AOUT_LIBRARY_PATH</code>, <code>LD_AOUT_PRELOAD</code>, <code>LD_LIBRARY_PATH</code>, <code>LD_PRELOAD</code>, <code>MODULE_PATH</code>, <code>module_path</code>, <code>PATH</code>, <code>path</code>, <code>SHELL</code>, <code>UID</code> and <code>USERNAME</code> parameters</dd>
 <dt>&bull;</dt>
@@ -163,27 +140,17 @@ description: "zshall – the Z shell meta-man page"
 <h2>FILES</h2>
 <dl>
 <dt><code>$ZDOTDIR/.zshenv</code></dt>
-<dd>
-</dd><dt><code>$ZDOTDIR/.zprofile</code></dt>
-<dd>
-</dd><dt><code>$ZDOTDIR/.zshrc</code></dt>
-<dd>
-</dd><dt><code>$ZDOTDIR/.zlogin</code></dt>
-<dd>
-</dd><dt><code>$ZDOTDIR/.zlogout</code></dt>
-<dd>
-</dd><dt><code>${TMPPREFIX}*</code> (default is /tmp/zsh*)</dt>
-<dd>
-</dd><dt><code>/etc/zsh/zshenv</code></dt>
-<dd>
-</dd><dt><code>/etc/zsh/zprofile</code></dt>
-<dd>
-</dd><dt><code>/etc/zsh/zshrc</code></dt>
-<dd>
-</dd><dt><code>/etc/zsh/zlogin</code></dt>
-<dd>
-</dd><dt><code>/etc/zsh/zlogout</code> (installation-specific &#8211; <code>/etc</code> is the default)</dt>
-<dd></dd></dl>
+<dt><code>$ZDOTDIR/.zprofile</code></dt>
+<dt><code>$ZDOTDIR/.zshrc</code></dt>
+<dt><code>$ZDOTDIR/.zlogin</code></dt>
+<dt><code>$ZDOTDIR/.zlogout</code></dt>
+<dt><code>${TMPPREFIX}*</code> (default is /tmp/zsh*)</dt>
+<dt><code>/etc/zsh/zshenv</code></dt>
+<dt><code>/etc/zsh/zprofile</code></dt>
+<dt><code>/etc/zsh/zshrc</code></dt>
+<dt><code>/etc/zsh/zlogin</code></dt>
+<dt><code>/etc/zsh/zlogout</code> (installation-specific &#8211; <code>/etc</code> is the default)</dt>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/1-sh/">sh</a></i>(1), <i><a href="/docs/linux/man/1-csh/">csh</a></i>(1), <i><a href="/docs/linux/man/1-tcsh/">tcsh</a></i>(1), <i><a href="/docs/linux/man/1-rc/">rc</a></i>(1), <i><a href="/docs/linux/man/1-bash/">bash</a></i>(1), <i>ksh</i>(1) </p>
-<p> <code>IEEE Standard for information Technology &#8211; Portable Operating System Interface (POSIX) &#8211; Part 2: Shell and Utilities</code>, IEEE Inc, 1993, ISBN 1-55937-255-9. </p>
+<p> <code>IEEE Standard for information Technology -- Portable Operating System Interface (POSIX) -- Part 2: Shell and Utilities</code>, IEEE Inc, 1993, ISBN 1-55937-255-9. </p>

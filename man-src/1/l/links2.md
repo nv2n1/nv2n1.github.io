@@ -132,15 +132,15 @@ description: "links – lynx-like alternative character mode WWW browser"
 <dd> Fake user agent value. </dd>
 <dt><code>-http.extra-header </code><i>&lt;string&gt;</i></dt>
 <dd> Extra string added to HTTP header. </dd>
-<dt><code>&#8211;<a href="ftp://ftp.anonymous-password">ftp.anonymous-password</a> </code><i>&lt;string&gt;</i></dt>
+<dt><code>--<a href="ftp://ftp.anonymous-password">ftp.anonymous-password</a> </code><i>&lt;string&gt;</i></dt>
 <dd> Password for anonymous ftp access. </dd>
-<dt><code>&#8211;<a href="ftp://ftp.use-passive">ftp.use-passive</a> </code><i>&lt;0&gt;/&lt;1&gt;</i></dt>
+<dt><code>--<a href="ftp://ftp.use-passive">ftp.use-passive</a> </code><i>&lt;0&gt;/&lt;1&gt;</i></dt>
 <dd> Use ftp PASV command to bypass firewalls. </dd>
-<dt><code>&#8211;<a href="ftp://ftp.use-erpt-epsv">ftp.use-erpt-epsv</a> </code><i>&lt;0&gt;/&lt;1&gt;</i></dt>
+<dt><code>--<a href="ftp://ftp.use-erpt-epsv">ftp.use-erpt-epsv</a> </code><i>&lt;0&gt;/&lt;1&gt;</i></dt>
 <dd> Use EPRT and EPSV commands instead of PORT and PASV. </dd>
-<dt><code>&#8211;<a href="ftp://ftp.fast">ftp.fast</a> </code><i>&lt;0&gt;/&lt;1&gt;</i></dt>
+<dt><code>--<a href="ftp://ftp.fast">ftp.fast</a> </code><i>&lt;0&gt;/&lt;1&gt;</i></dt>
 <dd> Send more ftp commands simultaneously. Faster response when browsing ftp directories, but it is incompatible with RFC and some servers don&#8217;t like it. </dd>
-<dt><code>&#8211;<a href="ftp://ftp.set-iptos">ftp.set-iptos</a> </code><i>&lt;0&gt;/&lt;1&gt;</i></dt>
+<dt><code>--<a href="ftp://ftp.set-iptos">ftp.set-iptos</a> </code><i>&lt;0&gt;/&lt;1&gt;</i></dt>
 <dd> Set IP Type-of-service to high throughput on ftp connections. </dd>
 <dt><code>-smb.allow-hyperlinks-to-smb </code><i>&lt;0&gt;/&lt;1&gt;</i></dt>
 <dd> Allow hyperlinks to SMB protocol. Disabling this improves security, because internet sites cannot exploit possible bugs in the SMB client. </dd>
@@ -348,10 +348,8 @@ description: "links – lynx-like alternative character mode WWW browser"
 </dl>
 <h2>FILES</h2>
 <dl>
-<dt>
-</dt><dt>~/.links/links.cfg</dt>
-<dd>
-</dd><dd> Per-user configfile, automatically created by <code>links.</code></dd></dl>
+<dt>~/.links/links.cfg</dt>
+<dd> Per-user configfile, automatically created by <code>links.</code></dd></dl>
 <h2>PLATFORMS</h2>
 <p> <code>links</code> is known to work on Linux, FreeBSD, Solaris, IRIX, HPUX, Digital Unix, AIX, OS/2, BeOS and Win32.</p>
 <h2>BUGS</h2>

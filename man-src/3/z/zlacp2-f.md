@@ -20,7 +20,7 @@ description: "zlacp2.f –"
 <dd>
 <pre> ZLACP2 copies all or part of a real two-dimensional matrix A to a
  complex matrix B.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -49,7 +49,7 @@ description: "zlacp2.f –"
 <p><i>LDB</i> </p>
 <pre> LDB is INTEGER
  The leading dimension of the array B. LDB &gt;= max(1,M).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

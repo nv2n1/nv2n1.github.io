@@ -34,29 +34,29 @@ description: "globus_url_t –"
 <pre>
         The list of attributes which should be returned
 </pre>
-<p>&nbsp;<wbr>from an LDAP search.&nbsp;<wbr>[ldap]&nbsp;<wbr></p>
+<p>&nbsp;from an LDAP search.&nbsp;[ldap]&nbsp;</p>
 <h3>char* globus_url_t::dn</h3>
 <pre>
     The distinguished name for the base of an LDAP
 </pre>
-<p>&nbsp;<wbr>search.&nbsp;<wbr>[ldap]&nbsp;<wbr></p>
+<p>&nbsp;search.&nbsp;[ldap]&nbsp;</p>
 <h3>char* globus_url_t::filter</h3>
 <pre>
     The filter to be applied to an LDAP search
 </pre>
-<p>&nbsp;<wbr>[ldap]&nbsp;<wbr></p>
+<p>&nbsp;[ldap]&nbsp;</p>
 <h3>char* globus_url_t::host</h3>
 <pre>
     The host name or IP address of the URL.
 </pre>
-<p>&nbsp;<wbr>[ftp, gsiftp, http, https, ldap, x-nexus&nbsp;<wbr></p>
+<p>&nbsp;[ftp, gsiftp, http, https, ldap, x-nexus&nbsp;</p>
 <h3>char* globus_url_t::password</h3>
 <p> The user&#8217;s password from the URL. [ftp, gsiftp]</p>
 <h3>unsigned short globus_url_t::port</h3>
 <pre>
         The TCP port number of the service providing the
 </pre>
-<p>&nbsp;<wbr>URL&nbsp;<wbr>[ftp, gsiftp, http, https, ldap, x-nexus]&nbsp;<wbr></p>
+<p>&nbsp;URL&nbsp;[ftp, gsiftp, http, https, ldap, x-nexus]&nbsp;</p>
 <h3>char* globus_url_t::scheme</h3>
 <p> A string containing the URL&#8217;s scheme (http, ftp, etc)</p>
 <h3><code>globus_url_scheme_t</code> globus_url_t::scheme_type</h3>
@@ -67,7 +67,7 @@ description: "globus_url_t –"
 <pre>
     The path name of the resource on the service
 </pre>
-<p>&nbsp;<wbr>providing the URL.&nbsp;<wbr>[ftp, gsiftp, http, https]&nbsp;<wbr></p>
+<p>&nbsp;providing the URL.&nbsp;[ftp, gsiftp, http, https]&nbsp;</p>
 <h3>char* globus_url_t::url_specific_part</h3>
 <p> An unparsed string containing the remaining text after the optional host and port of an unknown URL, or the contents of a x-gass-cache URL [x-gass-cache, unknown]</p>
 <h3>char* globus_url_t::user</h3>

@@ -18,33 +18,24 @@ description: "euwatch-put-data – add data points to a CloudWatch metric"
 <p> Metric data consist of one or more of the attributes below. These attributes may be specified using dedicated options that apply to all data in a given invocation of <code>,</code> or for individual data as part of an input to &#8211;<code>s</code> A metric name is required for all metric data.</p>
 <dl>
 <dt><code>Name Ta </code><code>Option Ta </code><code>Aliases</code></dt>
-<dd>
-</dd><dt><code>MetricName Ta </code>&#8211;<code>m Ta </code>metric</dt>
-<dd>
-</dd><dt><code>Dimensions Ta </code>&#8211;<code>d Ta </code>dim</dt>
-<dd>
-</dd><dt><code>Timestamp Ta </code>&#8211;<code>t Ta </code>ts</dt>
-<dd>
-</dd><dt><code>Unit Ta </code>&#8211;<code>u Ta </code>unit</dt>
-<dd></dd></dl>
+<dt><code>MetricName Ta </code>&#8211;<code>m Ta </code>metric</dt>
+<dt><code>Dimensions Ta </code>&#8211;<code>d Ta </code>dim</dt>
+<dt><code>Timestamp Ta </code>&#8211;<code>t Ta </code>ts</dt>
+<dt><code>Unit Ta </code>&#8211;<code>u Ta </code>unit</dt>
+</dl>
 <p> Simple metric data have one additional attribute for their values.</p>
 <dl>
 <dt><code>Name Ta </code><code>Option Ta </code><code>Aliases</code></dt>
-<dd>
-</dd><dt><code>Value Ta </code>&#8211;<code>v Ta </code>val</dt>
-<dd></dd></dl>
+<dt><code>Value Ta </code>&#8211;<code>v Ta </code>val</dt>
+</dl>
 <p> Statistical metric data have four additional attributes. These attributes cannot be specified using separate command line options.</p>
 <dl>
 <dt><code>Name Ta </code><code>Aliases</code></dt>
-<dd>
-</dd><dt><code>Maximum Ta </code>max</dt>
-<dd>
-</dd><dt><code>Minimum Ta </code>min</dt>
-<dd>
-</dd><dt><code>SampleCount Ta </code>count</dt>
-<dd>
-</dd><dt><code>Sum Ta </code>sum</dt>
-<dd></dd></dl>
+<dt><code>Maximum Ta </code>max</dt>
+<dt><code>Minimum Ta </code>min</dt>
+<dt><code>SampleCount Ta </code>count</dt>
+<dt><code>Sum Ta </code>sum</dt>
+</dl>
 <h3>Optional arguments:</h3>
 <dl>
 <dt><code>-n </code><i>NAMESPACE, &#8211;</i><code>-namespace </code><i>NAMESPACE</i></dt>
@@ -68,60 +59,34 @@ description: "euwatch-put-data – add data points to a CloudWatch metric"
 <dd> The unit, such as &#8220;Bytes&#8221; in which to report the new metric data. Examples of valid units include the following: </dd>
 <dl>
 <dt><code>Seconds</code></dt>
-<dd>
-</dd><dt><code>Microseconds</code></dt>
-<dd>
-</dd><dt><code>Milliseconds</code></dt>
-<dd>
-</dd><dt><code>Bytes</code></dt>
-<dd>
-</dd><dt><code>Kilobytes</code></dt>
-<dd>
-</dd><dt><code>Megabytes</code></dt>
-<dd>
-</dd><dt><code>Gigabytes</code></dt>
-<dd>
-</dd><dt><code>Terabytes</code></dt>
-<dd>
-</dd><dt><code>Bits</code></dt>
-<dd>
-</dd><dt><code>Kilobits</code></dt>
-<dd>
-</dd><dt><code>Megabits</code></dt>
-<dd>
-</dd><dt><code>Gigabits</code></dt>
-<dd>
-</dd><dt><code>Terabits</code></dt>
-<dd>
-</dd><dt><code>Percent</code></dt>
-<dd>
-</dd><dt><code>Count</code></dt>
-<dd>
-</dd><dt><code>Bytes/Second</code></dt>
-<dd>
-</dd><dt><code>Kilobytes/Second</code></dt>
-<dd>
-</dd><dt><code>Megabytes/Second</code></dt>
-<dd>
-</dd><dt><code>Gigabytes/Second</code></dt>
-<dd>
-</dd><dt><code>Terabytes/Second</code></dt>
-<dd>
-</dd><dt><code>Bits/Second</code></dt>
-<dd>
-</dd><dt><code>Kilobits/Second</code></dt>
-<dd>
-</dd><dt><code>Megabits/Second</code></dt>
-<dd>
-</dd><dt><code>Gigabits/Second</code></dt>
-<dd>
-</dd><dt><code>Terabits/Second</code></dt>
-<dd>
-</dd><dt><code>Count/Second</code></dt>
-<dd>
-</dd><dt><code>None</code></dt>
-<dd></dd></dl>
-<dt><code>-h , &#8211;help</code></dt>
+<dt><code>Microseconds</code></dt>
+<dt><code>Milliseconds</code></dt>
+<dt><code>Bytes</code></dt>
+<dt><code>Kilobytes</code></dt>
+<dt><code>Megabytes</code></dt>
+<dt><code>Gigabytes</code></dt>
+<dt><code>Terabytes</code></dt>
+<dt><code>Bits</code></dt>
+<dt><code>Kilobits</code></dt>
+<dt><code>Megabits</code></dt>
+<dt><code>Gigabits</code></dt>
+<dt><code>Terabits</code></dt>
+<dt><code>Percent</code></dt>
+<dt><code>Count</code></dt>
+<dt><code>Bytes/Second</code></dt>
+<dt><code>Kilobytes/Second</code></dt>
+<dt><code>Megabytes/Second</code></dt>
+<dt><code>Gigabytes/Second</code></dt>
+<dt><code>Terabytes/Second</code></dt>
+<dt><code>Bits/Second</code></dt>
+<dt><code>Kilobits/Second</code></dt>
+<dt><code>Megabits/Second</code></dt>
+<dt><code>Gigabits/Second</code></dt>
+<dt><code>Terabits/Second</code></dt>
+<dt><code>Count/Second</code></dt>
+<dt><code>None</code></dt>
+</dl>
+<dt><code>-h , --help</code></dt>
 <dd> Show a help message and exit without doing anything.</dd>
 <dt><code>-U </code><i>URL , &#8211;</i><code>-url </code><i>URL</i></dt>
 <dd> The URL of the service to contact.</dd>
@@ -129,15 +94,15 @@ description: "euwatch-put-data – add data points to a CloudWatch metric"
 <dd> The access key ID to use to authenticate requests.</dd>
 <dt><code>-S </code><i>KEY . &#8211;</i><code>-secret-key </code><i>KEY</i></dt>
 <dd> The secret key to use to authenticate requests.</dd>
-<dt><code>&#8211;security-token </code><i>TOKEN</i></dt>
+<dt><code>--security-token </code><i>TOKEN</i></dt>
 <dd> The STS security token to use to authenticate requests.</dd>
-<dt><code>&#8211;region </code><i>USER [at] REGION</i></dt>
+<dt><code>--region </code><i>USER [at] REGION</i></dt>
 <dd> The user and/or region name to use when looking up configuration file data.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Show debugging output when running.</dd>
-<dt><code>&#8211;debugger</code></dt>
+<dt><code>--debugger</code></dt>
 <dd> Launch an interactive epdb or pdb debugger after encountering an error.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the program&#8217;s version and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Report that instance i-12345678 is using 747 megabytes of memory using metric &#8220;MemoryUtilization&#8221; in namespace &#8220;MyNamespace&#8221; </p>

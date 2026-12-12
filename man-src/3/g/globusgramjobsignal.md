@@ -4,6 +4,7 @@ name: "globusgramjobsignal"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globusgramjobsignal/"
+description: "Globus::GRAM::JobSignal - GRAM Protocol JobSignal Constants"
 ---
 
 Globus::GRAM::JobSignal - GRAM Protocol JobSignal Constants 

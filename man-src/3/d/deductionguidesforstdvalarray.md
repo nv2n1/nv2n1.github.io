@@ -4,6 +4,7 @@ name: "deductionguidesforstdvalarray"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-deductionguidesforstdvalarray/"
+description: "deductionguidesforstd::valarray - deductionguidesforstd::valarray"
 ---
 
 deductionguidesforstd::valarray - deductionguidesforstd::valarray
@@ -17,8 +18,8 @@ This deduction_guide is provided for std::valarray to allow deduction from array
 <h2>Example</h2>// Run this code 
 
  
-&nbsp;<wbr>&nbsp;#include &lt;valarray&gt; 
-&nbsp;<wbr>&nbsp;int main() { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int a[] = {1, 2, 3}; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::valarray va(a, 3); // uses explicit deduction guide 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;#include &lt;valarray&gt; 
+&nbsp;&nbsp;int main() { 
+&nbsp;&nbsp;&nbsp;&nbsp;int a[] = {1, 2, 3}; 
+&nbsp;&nbsp;&nbsp;&nbsp;std::valarray va(a, 3); // uses explicit deduction guide 
+&nbsp;&nbsp;}

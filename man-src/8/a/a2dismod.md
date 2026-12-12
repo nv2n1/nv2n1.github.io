@@ -17,13 +17,13 @@ description: "a2enmod, a2dismod – enable or disable an apache2 module"
 <p> Note that many modules have, in addition to a .load file, an associated .conf file. Enabling the module puts the configuration directives in the .conf file as directives into the main server context of <code>apache2.</code></p>
 <h2>Options</h2>
 <dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd>Don&#8217;t show informative messages.</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd>When disabling a module, also cascade disables all modules that depends on it.</dd>
-<dt><code>-m, &#8211;maintmode</code></dt>
+<dt><code>-m, --maintmode</code></dt>
 <dd>Enables the maintainer mode, that is the program invocation is effectuated automatically by a maintainer script. This switch should not be used by end users.</dd>
-<dt><code>-p, &#8211;purge</code></dt>
+<dt><code>-p, --purge</code></dt>
 <dd>When disabling a module, purge all traces of the module in the internal state data base.</dd></dl>
 <h2>Exit Status</h2>
 <p><code>a2enmod</code> and <code>a2dismod</code> exit with status 0 if all <i>module</i>s are processed successfully, 1 if errors occur, 2 if an invalid option was used.</p>

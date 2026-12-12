@@ -13,8 +13,7 @@ description: "ccwgroup_probe_ccwdev – probe function for slave devices"
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>ccw device to be probed</dd></dl>
+<dd>ccw device to be probed</dd></dl>
 <h2>Description</h2>
 <p>This is a dummy probe function for ccw devices that are slave devices in a ccw group device.</p>
 <h2>Return</h2>

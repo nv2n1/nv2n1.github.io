@@ -88,10 +88,10 @@ description: "alsamixer – soundcard mixer for ALSA soundcard driver, with ncur
 </dd><dt><code>bind</code> <i>key_definition</i> <i>command</i></dt>
 <dd>
 <p> A <i>key_definition</i> may be:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8211; a single character<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8211; a combination with control: C-a<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8211; a combination with alt: M-a<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8211; a special keyname: Enter, Escape, PageUp, PageDown, Left, Down, Right, Up, Home, End, Backspace, F1 .. F12 </p>
+&nbsp;&nbsp;&nbsp;&#8211; a single character<br/>
+&nbsp;&nbsp;&nbsp;&#8211; a combination with control: C-a<br/>
+&nbsp;&nbsp;&nbsp;&#8211; a combination with alt: M-a<br/>
+&nbsp;&nbsp;&nbsp;&#8211; a special keyname: Enter, Escape, PageUp, PageDown, Left, Down, Right, Up, Home, End, Backspace, F1 .. F12 </p>
 <p> See section <code>COMMANDS</code> for a list of <i>commands</i>. </p>
 </dd></dl>
 <h3>COMMANDS</h3>
@@ -146,50 +146,28 @@ description: "alsamixer – soundcard mixer for ALSA soundcard driver, with ncur
 <h3>THEME ELEMENTS</h3>
 <dl>
 <dt><i>mixer_frame</i> Color of the box around the mixer</dt>
-<dd>
-</dd><dt><i>mixer_text</i> Color of text at the top of the mixer</dt>
-<dd>
-</dd><dt><i>mixer_active</i> Color of <i>AlsaMixer</i> heading</dt>
-<dd>
-</dd><dt><i>ctl_frame</i> Color of the frame around the mixer controls</dt>
-<dd>
-</dd><dt><i>ctl_mute</i> Color indicating the mute state (<i>MM</i>)</dt>
-<dd>
-</dd><dt><i>ctl_nomute</i> Color indicating the unmute state (<i>00</i>)</dt>
-<dd>
-</dd><dt><i>ctl_capture</i> Color of <i>CAPTURE</i> text</dt>
-<dd>
-</dd><dt><i>ctl_nocapture</i> Colof of disabled capture label</dt>
-<dd>
-</dd><dt><i>ctl_label</i> Color of label underneath mixer controls</dt>
-<dd>
-</dd><dt><i>ctl_label_focus</i> Color of label underneath focused mixer control</dt>
-<dd>
-</dd><dt><i>ctl_mark_focus</i> Color of <i>&lt;&gt;</i> marks beside focused mixer label</dt>
-<dd>
-</dd><dt><i>ctl_bar_lo</i> Color of lower volume bar</dt>
-<dd>
-</dd><dt><i>ctl_bar_mi</i> Color of middle volume bar</dt>
-<dd>
-</dd><dt><i>ctl_bar_hi</i> Color of top volume bar</dt>
-<dd>
-</dd><dt><i>ctl_inactive</i> Color for inactive control</dt>
-<dd>
-</dd><dt><i>ctl_label_inactive</i> Color for inactive label</dt>
-<dd>
-</dd><dt><i>errormsg</i> Color used for error message</dt>
-<dd>
-</dd><dt><i>infomsg</i> Color used for information message</dt>
-<dd>
-</dd><dt><i>textbox</i> Color used for textbox (user input)</dt>
-<dd>
-</dd><dt><i>textfield</i> Color used for textbox</dt>
-<dd>
-</dd><dt><i>menu</i> Color used for menu</dt>
-<dd>
-</dd><dt><i>menu_selected</i> Color used for selected entry in menu</dt>
-<dd>
-</dd></dl>
+<dt><i>mixer_text</i> Color of text at the top of the mixer</dt>
+<dt><i>mixer_active</i> Color of <i>AlsaMixer</i> heading</dt>
+<dt><i>ctl_frame</i> Color of the frame around the mixer controls</dt>
+<dt><i>ctl_mute</i> Color indicating the mute state (<i>MM</i>)</dt>
+<dt><i>ctl_nomute</i> Color indicating the unmute state (<i>00</i>)</dt>
+<dt><i>ctl_capture</i> Color of <i>CAPTURE</i> text</dt>
+<dt><i>ctl_nocapture</i> Colof of disabled capture label</dt>
+<dt><i>ctl_label</i> Color of label underneath mixer controls</dt>
+<dt><i>ctl_label_focus</i> Color of label underneath focused mixer control</dt>
+<dt><i>ctl_mark_focus</i> Color of <i>&lt;&gt;</i> marks beside focused mixer label</dt>
+<dt><i>ctl_bar_lo</i> Color of lower volume bar</dt>
+<dt><i>ctl_bar_mi</i> Color of middle volume bar</dt>
+<dt><i>ctl_bar_hi</i> Color of top volume bar</dt>
+<dt><i>ctl_inactive</i> Color for inactive control</dt>
+<dt><i>ctl_label_inactive</i> Color for inactive label</dt>
+<dt><i>errormsg</i> Color used for error message</dt>
+<dt><i>infomsg</i> Color used for information message</dt>
+<dt><i>textbox</i> Color used for textbox (user input)</dt>
+<dt><i>textfield</i> Color used for textbox</dt>
+<dt><i>menu</i> Color used for menu</dt>
+<dt><i>menu_selected</i> Color used for selected entry in menu</dt>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <code> <a href="/docs/linux/man/1-amixer/">amixer</a>(1), <a href="/docs/linux/man/1-aplay/">aplay</a>(1), <a href="/docs/linux/man/1-arecord/">arecord</a>(1) </code> </p>
 <h2>AUTHOR</h2>

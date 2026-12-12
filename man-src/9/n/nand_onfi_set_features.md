@@ -13,8 +13,7 @@ description: "nand_onfi_set_features – [REPLACEABLE] set features for ONFI nan
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>chip</i></p>
 <dl>
 <dd>nand chip info structure</dd></dl>

@@ -41,7 +41,7 @@ description: "XMLTV::Grab_XML – Perl extension to fetch raw XMLTV data from a 
 <p> Note that while this method fetches a page, <tt>&quot;xml_from_data()&quot;</tt> does any further processing of the result to turn it into XML.</p>
 <dt>XMLTV::Grab_XML-&gt;<i>go()</i></dt>
 <dd>The main program. Parse command line options, fetch and write data. </dd>
-<p> Most of the options are fairly self-explanatory but this routine also calls the XMLTV::Memoize module to look for a <code>&#8211;cache</code> argument. The functions memoized are those given by the <tt>&quot;cachables()&quot;</tt> method.</p>
+<p> Most of the options are fairly self-explanatory but this routine also calls the XMLTV::Memoize module to look for a <code>--cache</code> argument. The functions memoized are those given by the <tt>&quot;cachables()&quot;</tt> method.</p>
 <dt>XMLTV::Grab_XML-&gt;<i>cachables()</i></dt>
 <dd>Returns a list of names of functions which could reasonably be memoized between runs. This will normally be whatever function fetches the web pages &#8211; you memoize that to save on repeated downloads. A subclass might want to add things to this list if it has its own way of fetching web pages.</dd>
 <dt>XMLTV::Grab_XML-&gt;<i>remove_early_stop_times()</i></dt>

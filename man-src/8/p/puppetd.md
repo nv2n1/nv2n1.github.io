@@ -12,7 +12,7 @@ description: "Synopsis –"
 <p> Currently must be run out periodically, using cron or something similar.</p>
 <h2>Usage</h2>
 <dl>
-<dt><code>puppetd [-D|&#8211;daemonize|&#8211;no-daemonize] [-d|&#8211;debug] [&#8211;disable] [&#8211;enable]</code></dt>
+<dt><code>puppetd [-D|--daemonize|--no-daemonize] [-d|--debug] [--disable] [--enable]</code></dt>
 <dd>[-h|&#8211;help] [&#8211;fqdn &lt;host name&gt;] [-l|&#8211;logdest syslog|&lt;file&gt;|console] [-o|&#8211;onetime] [&#8211;serve &lt;handler&gt;] [-t|&#8211;test] [&#8211;noop] [-V|&#8211;version] [-v|&#8211;verbose] [-w|&#8211;waitforcert &lt;seconds&gt;]</dd></dl>
 <h2>Description</h2>
 <p>This is the main puppet client. Its job is to retrieve the local machineaqs configuration from a remote server and apply it. In order to successfully communicate with the remote server, the client must have a certificate signed by a certificate authority that the server trusts; the recommended method for this, at the moment, is to run a certificate authority as part of the puppet server (which is the default). The client will connect and request a signed certificate, and will continue connecting until it receives one. </p>

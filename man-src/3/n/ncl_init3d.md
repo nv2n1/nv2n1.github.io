@@ -4,6 +4,7 @@ name: "ncl_init3d"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_init3d/"
+description: "INIT3D - Draws an isosurface when used in conjunction with entry DANDR."
 ---
 
 INIT3D - Draws an isosurface when used in conjunction with entry DANDR. 

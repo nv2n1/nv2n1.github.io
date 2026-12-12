@@ -4,6 +4,7 @@ name: "snd_soc_codec_set_sysclk"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_codec_set_sysclk/"
+description: "snd_soc_codec_set_sysclk - configure CODEC system or master clock."
 ---
 
 snd_soc_codec_set_sysclk - configure CODEC system or master clock.
@@ -15,7 +16,7 @@ snd_soc_codec_set_sysclk - configure CODEC system or master clock.
 <h2>Arguments</h2>
 
 <i>codec</i>
-<dl><dd></dd><dd>CODEC</dd></dl>
+<dl><dd>CODEC</dd></dl>
  
 
  <i>clk_id</i>

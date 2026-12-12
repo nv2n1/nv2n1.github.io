@@ -268,7 +268,7 @@ description: "vdr_files – the Video Disk Recorder Files"
 <p> If a channel has both <code>NID</code> and <code>TID</code> set to 0, the <code>channel ID</code> will use the <code>Frequency</code> instead of the <code>TID</code>. For satellite channels an additional offset of 100000, 200000, 300000 or 400000 is added to that number, depending on the <code>Polarization</code> (<code>H</code>, <code>V</code>, <code>L</code> or <code>R</code>, respectively). This is necessary because on some satellites the same frequency is used for two different transponders, with opposite polarization.</p>
 <h3>Timers</h3>
 <p>The file <i>timers.conf</i> contains the timer setup. Each line contains one timer definition, with individual fields separated by &#8216;:&#8217; characters. Example: </p>
-<p> <code>1:10:-T&#8212;&#8211;:2058:2150:50:5:Quarks &amp; Co:</code> </p>
+<p> <code>1:10:-T&#8212;--:2058:2150:50:5:Quarks &amp; Co:</code> </p>
 <p> The fields in a timer definition have the following meaning (from left to right):</p>
 <dl>
 <dt><code>Flags</code></dt>
@@ -304,10 +304,10 @@ description: "vdr_files – the Video Disk Recorder Files"
 <p> <code>2005-03-19</code> </p>
 <p> For compatibility with earlier versions of VDR this may also be just the day of month on which this timer shall record (must be in the range <code>1&#8230;31</code>). </p>
 <p> In case of a `repeating&#8217; timer this is a string consisting of exactly seven characters, where each character position corresponds to one day of the week (with Monday being the first day). The character &#8216;-&#8216; at a certain position means that the timer shall not record on that day. Any other character will cause the timer to record on that day. Example: </p>
-<p> <code>MTWTF&#8211;</code> </p>
-<p> will define a timer that records on Monday through Friday and does not record on weekends. Note that only letters may be used here, no digits. For compatibility with timers created with earlier versions of VDR, the same result could be achieved with <code>ABCDE&#8211;</code> (which was used to allow setting the days with language specific characters). Since version 1.5.3 VDR can use UTF-8 characters to present data to the user, but the weekday encoding in the <i>timers.conf</i> file always uses single byte characters. </p>
+<p> <code>MTWTF--</code> </p>
+<p> will define a timer that records on Monday through Friday and does not record on weekends. Note that only letters may be used here, no digits. For compatibility with timers created with earlier versions of VDR, the same result could be achieved with <code>ABCDE--</code> (which was used to allow setting the days with language specific characters). Since version 1.5.3 VDR can use UTF-8 characters to present data to the user, but the weekday encoding in the <i>timers.conf</i> file always uses single byte characters. </p>
 <p> The day definition of a `repeating&#8217; timer may be followed by the date when that timer shall hit for the first time. The format for this is <code>@YYYY-MM-DD</code>, so a complete definition could look like this: </p>
-<p> <code>MTWTF&#8211; [at] 2002-02-18</code> </p>
+<p> <code>MTWTF-- [at] 2002-02-18</code> </p>
 <p> which would implement a timer that records Monday through Friday, and will hit for the first time on or after February 18, 2002. This <code>first day</code> feature can be used to disable a repeating timer for a couple of days, or for instance to define a new Mon&#8230;Fri timer on Wednesday, which actually starts &quot;Monday next week&quot;. The <code>first day</code> date given need not be that of a day when the timer would actually hit.</p>
 <dt><code>Start</code></dt>
 <dd>A four digit integer defining when this timer shall <code>start</code> recording. The format is <code>hhmm</code>, so <code>1430</code> would mean &quot;half past two&quot; in the afternoon.</dd>
@@ -443,17 +443,17 @@ description: "vdr_files – the Video Disk Recorder Files"
 <p>The file <i>folders.conf</i> contains the definitions of folders that can be used in the &quot;Edit timer&quot; menu. Each line contains one folder definition. Leading whitespace and everything after and including a &#8216;#&#8217; is ignored. A line ending with &#8216;{&#8216; defines a sub folder (i.e. a folder that contains other folders), and a line consisting of only &#8216;}&#8217; ends the definition of a sub folder. </p>
 <p> Example: </p>
 <p> Daily { </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>News </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Soaps </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>}<br/>
+<p>&nbsp;&nbsp;News </p>
+<p>&nbsp;&nbsp;Soaps </p>
+<p>&nbsp;&nbsp;}<br/>
  Archive { </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Movies </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Sports </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Sci-Fi&nbsp;<wbr>{ </p>
-<p>&nbsp;<wbr>Star Trek </p>
-<p>&nbsp;<wbr>U.F.O. </p>
-<p>&nbsp;<wbr>} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>}<br/>
+<p>&nbsp;&nbsp;Movies </p>
+<p>&nbsp;&nbsp;Sports </p>
+<p>&nbsp;&nbsp;Sci-Fi&nbsp;{ </p>
+<p>&nbsp;Star Trek </p>
+<p>&nbsp;U.F.O. </p>
+<p>&nbsp;} </p>
+<p>&nbsp;&nbsp;}<br/>
  Comedy<br/>
  Science </p>
 <p> Note that these folder definitions are only used to set the file name under which a timer will store its recording. Changing these definitions in any way has no effect on existing timers or recordings.</p>
@@ -464,15 +464,15 @@ description: "vdr_files – the Video Disk Recorder Files"
 <p> Everything following (and including) a &#8216;#&#8217; character is considered to be comment. </p>
 <p> You can have nested layers of command menus by surrounding a sequence of commands with &#8216;{&#8216;&#8230;&#8217;}&#8217; and giving it a title, as in </p>
 <p> My Commands { </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>First list&nbsp;<wbr>{<br/>
-&nbsp;<wbr>Do something: some command<br/>
-&nbsp;<wbr>Do something else: another command<br/>
-&nbsp;<wbr>}<br/>
-&nbsp;<wbr>&nbsp;<wbr>Second list&nbsp;<wbr>{<br/>
-&nbsp;<wbr>Even more: yet another command<br/>
-&nbsp;<wbr>So much more: and yet another one<br/>
-&nbsp;<wbr>} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>} </p>
+<p>&nbsp;&nbsp;First list&nbsp;{<br/>
+&nbsp;Do something: some command<br/>
+&nbsp;Do something else: another command<br/>
+&nbsp;}<br/>
+&nbsp;&nbsp;Second list&nbsp;{<br/>
+&nbsp;Even more: yet another command<br/>
+&nbsp;So much more: and yet another one<br/>
+&nbsp;} </p>
+<p>&nbsp;&nbsp;} </p>
 <p> Command lists can be nested to any depth. </p>
 <p> By default the menu entries in the &quot;Commands&quot; menu will be numbered &#8216;1&#8217;&#8230;&#8217;9&#8242; to make them selectable by pressing the corresponding number key. If you want to use your own numbering scheme (maybe to skip certain numbers), just precede the <code>title</code>s with the numbers of your choice. <code>vdr</code> will suppress its automatic numbering if the first entry in <i>commands.conf</i> starts with a digit in the range &#8216;1&#8217;&#8230;&#8217;9&#8242;, followed by a blank. </p>
 <p> In order to avoid error messages to the console, every command should have <i>stderr</i> redirected to <i>stdout</i>. Everything the command prints to <i>stdout</i> will be displayed in a result window, with <code>title</code> as its title. </p>

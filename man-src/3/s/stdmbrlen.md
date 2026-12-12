@@ -52,14 +52,14 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;The first 1 byte of 水 is an incomplete multibyte char (mbrlen returns -2)<br/>
-&nbsp;<wbr>&nbsp;The remaining 2 bytes of 水 hold 2 bytes of the multibyte character<br/>
-&nbsp;<wbr>&nbsp;Attempting to call mbrlen() in the middle of 水 while in initial shift state returns -1</p>
+<p>&nbsp;&nbsp;The first 1 byte of 水 is an incomplete multibyte char (mbrlen returns -2)<br/>
+&nbsp;&nbsp;The remaining 2 bytes of 水 hold 2 bytes of the multibyte character<br/>
+&nbsp;&nbsp;Attempting to call mbrlen() in the middle of 水 while in initial shift state returns -1</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts the next multibyte character to wide character, given state<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts the next multibyte character to wide character, given state<br/>
 mbrtowc <i>(function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the number of bytes in the next multibyte character<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the number of bytes in the next multibyte character<br/>
 mblen <i>(function)</i><br/>
 do_length calculates the length of the externT string that would be consumed by conversion into given internT buffer<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::codecvt&lt;InternT,ExternT,State&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::codecvt&lt;InternT,ExternT,State&gt;)</i><br/>
 <code>[virtual]</code> </p>

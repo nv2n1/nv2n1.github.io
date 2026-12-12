@@ -15,7 +15,7 @@ description: "crypttab – static information about encrypted filesystems"
 <p> The third field, <i>key file</i>, describes the file to use as a key for decrypting the data of the <i>source device</i>. In case of a <i>keyscript</i>, the value of this field is given as argument to the keyscript. Values with spaces and special characters need to be escaped using octal sequences, like for <code><a href="/docs/linux/man/5-fstab/">fstab</a></code>(5). Note that the <i>entire</i> key file will be used as the passphrase; the passphrase must <i>not</i> be followed by a newline character. </p>
 <p> It can also be a device name (e.g. /dev/urandom), note however that LUKS requires a persistent key and therefore does <i>not</i> support random data keys. </p>
 <p> If the <i>key file</i> is the string <i>none</i>, a passphrase will be read interactively from the console. In this case, the options check, checkargs and tries may be useful. </p>
-<p> The fourth field, <i>options</i>, describes the cryptsetup options associated with the encryption process. At minimum, the field should contain either the string <i>luks</i> respectively <i>tcrypt</i> or the <i>cipher</i>, <i>hash</i> and <i>size</i> options. Some options can be changed on active devices using <code>cryptsetup refresh [&lt;options&gt;] &lt;name&gt;</code>. Moreover some options can be permanently written to the metada of LUKS2 headers using the <code>&#8211;persistent</code> option flag. </p>
+<p> The fourth field, <i>options</i>, describes the cryptsetup options associated with the encryption process. At minimum, the field should contain either the string <i>luks</i> respectively <i>tcrypt</i> or the <i>cipher</i>, <i>hash</i> and <i>size</i> options. Some options can be changed on active devices using <code>cryptsetup refresh [&lt;options&gt;] &lt;name&gt;</code>. Moreover some options can be permanently written to the metada of LUKS2 headers using the <code>--persistent</code> option flag. </p>
 <p> Options are in the format: <i>key</i>=<i>value</i> [,<i>key</i>=<i>value</i> &#8230;]. The supported options are described below. </p>
 <p> Note that all four fields are mandatory and that a missing field will lead to unspecified behaviour.</p>
 <h2>On Different Crypttab Formats</h2>
@@ -44,13 +44,13 @@ description: "crypttab – static information about encrypted filesystems"
 <dd>Specifies the number of bytes to skip at the start of the key file.</dd></dl>
 <p> <i>keyfile-size</i>=&lt;keyfile-size&gt;</p>
 <dl>
-<dd>Specifies the maximum number of bytes to read from the key file. The default is to read the whole file up to the compiled-in maximum, that can be queried with <code>cryptsetup &#8211;help</code>. This option is ignored for plain dm-crypt devices, as the key file size is then given by the encryption key size (option <i>size</i>).</dd></dl>
+<dd>Specifies the maximum number of bytes to read from the key file. The default is to read the whole file up to the compiled-in maximum, that can be queried with <code>cryptsetup --help</code>. This option is ignored for plain dm-crypt devices, as the key file size is then given by the encryption key size (option <i>size</i>).</dd></dl>
 <p> <i>keyslot</i>=&lt;slot&gt;, <i>key-slot</i>=&lt;slot&gt;</p>
 <dl>
 <dd>Key slot (ignored for non-LUKS devices). See <code>cryptsetup -S</code>.</dd></dl>
 <p> <i>header</i>=&lt;path&gt;</p>
 <dl>
-<dd>Detached header file (ignored for plain dm-crypt devices). See <code>cryptsetup &#8211;header</code>.</dd></dl>
+<dd>Detached header file (ignored for plain dm-crypt devices). See <code>cryptsetup --header</code>.</dd></dl>
 <p> <i>verify</i></p>
 <dl>
 <dd>Verify password. Uses <code>cryptsetup -y</code>.</dd></dl>

@@ -21,7 +21,7 @@ description: "dla_wwaddw.f –"
 <pre> DLA_WWADDW adds a vector W into a doubled-single vector (X, Y).
  This works for all extant IBM's hex and binary floating point
  arithmetics, but not for decimal.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>N</i> </dd>
@@ -36,7 +36,7 @@ description: "dla_wwaddw.f –"
 <p><i>W</i> </p>
 <pre> W is DOUBLE PRECISION array, dimension (N)
  The vector to be added.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

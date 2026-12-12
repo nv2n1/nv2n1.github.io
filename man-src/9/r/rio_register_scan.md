@@ -13,8 +13,7 @@ description: "rio_register_scan – enumeration/discovery method registration in
 <h2>Arguments</h2>
 <p><i>mport_id</i></p>
 <dl>
-<dd>
-</dd><dd>mport device ID for which fabric scan routine has to be set (RIO_MPORT_ANY = set for all available mports)</dd></dl>
+<dd>mport device ID for which fabric scan routine has to be set (RIO_MPORT_ANY = set for all available mports)</dd></dl>
 <p> <i>scan_ops</i></p>
 <dl>
 <dd>enumeration/discovery operations structure</dd></dl>

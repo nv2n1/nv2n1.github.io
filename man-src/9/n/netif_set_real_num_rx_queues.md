@@ -4,6 +4,7 @@ name: "netif_set_real_num_rx_queues"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netif_set_real_num_rx_queues/"
+description: "netif_set_real_num_rx_queues - set actual number of RX queues used"
 ---
 
 netif_set_real_num_rx_queues - set actual number of RX queues used
@@ -15,7 +16,7 @@ netif_set_real_num_rx_queues - set actual number of RX queues used
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>Network device</dd></dl>
+<dl><dd>Network device</dd></dl>
  
 
  <i>rxq</i>

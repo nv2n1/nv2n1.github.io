@@ -4,6 +4,7 @@ name: "stdexperimentalis_detectedstdexperimentaldetected_t"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalis_detectedstdexperimentaldetected_t/"
+description: "std::experimental::is_detected,std::experimental::detected_t, - std::experimental::is_detected,std::experimental::detected_t,"
 ---
 
 std::experimental::is_detected,std::experimental::detected_t, - std::experimental::is_detected,std::experimental::detected_t,
@@ -20,19 +21,19 @@ class... Args &gt;                                         (library fundamentals
 using detected_or = /* see below */;</code></pre> 
 The alias template detected_or is an alias for an unspecified class type with two 
 public member typedefs value_t and type, which are defined as follows: 
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>If the template-id Op&lt;Args...&gt;&nbsp;<wbr>denotes a valid type, then value_t is an alias 
-&nbsp;<wbr>for std::true_type, and type is an alias for Op&lt;Args...&gt;; 
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Otherwise, value_t is an alias for std::false_type and type is an alias for 
-&nbsp;<wbr>Default. 
+&nbsp;&nbsp;*&nbsp;If the template-id Op&lt;Args...&gt;&nbsp;denotes a valid type, then value_t is an alias 
+&nbsp;for std::true_type, and type is an alias for Op&lt;Args...&gt;; 
+&nbsp;&nbsp;*&nbsp;Otherwise, value_t is an alias for std::false_type and type is an alias for 
+&nbsp;Default. 
 The alias template is_detected is equivalent to typename 
 detected_or&lt;std::experimental::nonesuch, Op, Args...&gt;::value_t. It is an alias for 
-std::true_type if the template-id Op&lt;Args...&gt;&nbsp;<wbr>denotes a valid type;&nbsp;<wbr>otherwise it is 
+std::true_type if the template-id Op&lt;Args...&gt;&nbsp;denotes a valid type;&nbsp;otherwise it is 
 an alias for std::false_type. 
 The alias template detected_t is equivalent to typename 
 detected_or&lt;std::experimental::nonesuch, Op, Args...&gt;::type. It is an alias for 
-Op&lt;Args...&gt;&nbsp;<wbr>if that template-id denotes a valid type;&nbsp;<wbr>otherwise it is an alias for 
+Op&lt;Args...&gt;&nbsp;if that template-id denotes a valid type;&nbsp;otherwise it is an alias for 
 the class std::experimental::nonesuch. 
-&nbsp;<wbr>&nbsp;<wbr>Additional utilities template&lt; template&lt;class...&gt; class Op, class... Args &gt;      (library fundamentals TS
+&nbsp;&nbsp;Additional utilities template&lt; template&lt;class...&gt; class Op, class... Args &gt;      (library fundamentals TS
 
 constexpr bool is_detected_v = is_detected&lt;Op,              v2)
 
@@ -77,43 +78,43 @@ Args&gt;                                                       (library fundamen
 constexpr bool is_detected_convertible_v =                  v2)
 
 is_detected_convertible&lt;To, Op, Args...&gt;::value; 
-The alias template is_detected_exact checks whether detected_t&lt;Op, Args...&gt;&nbsp;<wbr>is 
+The alias template is_detected_exact checks whether detected_t&lt;Op, Args...&gt;&nbsp;is 
 Expected. 
-The alias template is_detected_convertible checks whether detected_t&lt;Op, Args...&gt;&nbsp;<wbr>is 
+The alias template is_detected_convertible checks whether detected_t&lt;Op, Args...&gt;&nbsp;is 
 convertible to To. 
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>namespace detail&nbsp;<wbr>{ 
-&nbsp;<wbr>template&nbsp;<wbr>&lt;class Default, class AlwaysVoid, 
-&nbsp;<wbr>&nbsp;<wbr>template&lt;class...&gt;&nbsp;<wbr>class Op, class... Args&gt; 
-&nbsp;<wbr>struct detector&nbsp;<wbr>{ 
-using value_t&nbsp;<wbr>=&nbsp;<wbr>std::false_type; 
-using type&nbsp;<wbr>=&nbsp;<wbr>Default; 
-&nbsp;<wbr>}; 
+&nbsp;namespace detail&nbsp;{ 
+&nbsp;template&nbsp;&lt;class Default, class AlwaysVoid, 
+&nbsp;&nbsp;template&lt;class...&gt;&nbsp;class Op, class... Args&gt; 
+&nbsp;struct detector&nbsp;{ 
+using value_t&nbsp;=&nbsp;std::false_type; 
+using type&nbsp;=&nbsp;Default; 
+&nbsp;}; 
 
  
-&nbsp;<wbr>template&nbsp;<wbr>&lt;class Default, template&lt;class...&gt;&nbsp;<wbr>class Op, class... Args&gt; 
-&nbsp;<wbr>struct detector&lt;Default, std::void_t&lt;Op&lt;Args...&gt;&gt;, Op, Args...&gt;&nbsp;<wbr>{ 
-//&nbsp;<wbr>Note that std::void_t is a C++17 feature 
-using value_t&nbsp;<wbr>=&nbsp;<wbr>std::true_type; 
-using type&nbsp;<wbr>=&nbsp;<wbr>Op&lt;Args...&gt;; 
-&nbsp;<wbr>}; 
+&nbsp;template&nbsp;&lt;class Default, template&lt;class...&gt;&nbsp;class Op, class... Args&gt; 
+&nbsp;struct detector&lt;Default, std::void_t&lt;Op&lt;Args...&gt;&gt;, Op, Args...&gt;&nbsp;{ 
+//&nbsp;Note that std::void_t is a C++17 feature 
+using value_t&nbsp;=&nbsp;std::true_type; 
+using type&nbsp;=&nbsp;Op&lt;Args...&gt;; 
+&nbsp;}; 
 
  
-&nbsp;<wbr>}&nbsp;<wbr>//&nbsp;<wbr>namespace detail 
+&nbsp;}&nbsp;//&nbsp;namespace detail 
 
  
-&nbsp;<wbr>template&nbsp;<wbr>&lt;template&lt;class...&gt;&nbsp;<wbr>class Op, class... Args&gt; 
-&nbsp;<wbr>using is_detected&nbsp;<wbr>=&nbsp;<wbr>typename detail::detector&lt;nonesuch, void, Op, Args...&gt;::value_t; 
+&nbsp;template&nbsp;&lt;template&lt;class...&gt;&nbsp;class Op, class... Args&gt; 
+&nbsp;using is_detected&nbsp;=&nbsp;typename detail::detector&lt;nonesuch, void, Op, Args...&gt;::value_t; 
 
  
-&nbsp;<wbr>template&nbsp;<wbr>&lt;template&lt;class...&gt;&nbsp;<wbr>class Op, class... Args&gt; 
-&nbsp;<wbr>using detected_t&nbsp;<wbr>=&nbsp;<wbr>typename detail::detector&lt;nonesuch, void, Op, Args...&gt;::type; 
+&nbsp;template&nbsp;&lt;template&lt;class...&gt;&nbsp;class Op, class... Args&gt; 
+&nbsp;using detected_t&nbsp;=&nbsp;typename detail::detector&lt;nonesuch, void, Op, Args...&gt;::type; 
 
  
-&nbsp;<wbr>template&nbsp;<wbr>&lt;class Default, template&lt;class...&gt;&nbsp;<wbr>class Op, class... Args&gt; 
-&nbsp;<wbr>using detected_or&nbsp;<wbr>=&nbsp;<wbr>detail::detector&lt;Default, void, Op, Args...&gt;;
+&nbsp;template&nbsp;&lt;class Default, template&lt;class...&gt;&nbsp;class Op, class... Args&gt; 
+&nbsp;using detected_or&nbsp;=&nbsp;detail::detector&lt;Default, void, Op, Args...&gt;;
 
 <h2>Example</h2>
 

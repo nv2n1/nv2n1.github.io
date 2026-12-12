@@ -14,21 +14,19 @@ description: "gjots2docbook – Convert a gjotsfile to DOCBOOK (on stdout)"
 <h2>DESCRIPTION</h2>
 <p> <code>gjots2docbook</code> converts a gjotsfile into DOCBOOK XML. <code>gjots2docbook</code> uses <code><a href="/docs/linux/man/1-awk/">awk</a></code>(1) to perform the conversion. <code>gjots2docbook</code> does not create them so the first element in the file should contain any &lt;bookinfo&gt; or &lt;artheader&gt; element. Similarly, &lt;bibliographic&gt; elements are not created. In fact the output is very simplistic with item titles in the <code>gjotsfile</code> being converted to chapter or section headings in DOCBOOK. There is no reason why your gjotsfile should not contain valid DOCBOOK XML &#8211; and that is why the -e and -p options are provided. If the file does not start with &lt;?xml &#8230;&gt; then appropriate lines will be added as follows:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
-<br>
+<br/>
 &lt;!DOCTYPE doc_type PUBLIC &quot;-//OASIS//DTD DocBook XML V4.1.2//EN&quot;&gt;
 </pre>
 </dd></dl>
 <p> If properly installed, the docbook utilities can then be used to create HTML, man, ps, pdf etc files eg:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 gjots2docbook -b ~/.gjotsfile &gt;gjotsfile.xml
-<br>
+<br/>
 docbook2pdf gjotsfile.xml
 </pre>
 </dd></dl>

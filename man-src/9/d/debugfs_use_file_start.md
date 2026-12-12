@@ -13,8 +13,7 @@ description: "debugfs_use_file_start – mark the beginning of file data access"
 <h2>Arguments</h2>
 <p><i>dentry</i></p>
 <dl>
-<dd>
-</dd><dd>the dentry object whose data is being accessed.</dd></dl>
+<dd>the dentry object whose data is being accessed.</dd></dl>
 <p> <i>srcu_idx</i></p>
 <dl>
 <dd>a pointer to some memory to store a SRCU index in.</dd></dl>

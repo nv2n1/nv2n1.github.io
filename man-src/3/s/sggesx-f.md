@@ -46,7 +46,7 @@ description: "sggesx.f –"
  [ 0 b ]
  and the pair of corresponding 2-by-2 blocks in S and T will have a
  complex conjugate pair of generalized eigenvalues.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOBVSL</i> </dd>
@@ -211,7 +211,7 @@ description: "sggesx.f –"
  longer satisfy SELCTG=.TRUE. This could also
  be caused due to scaling.
  =N+3: reordering failed in STGSEN.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -231,7 +231,7 @@ description: "sggesx.f –"
  the computed deflating subspaces is
  EPS * norm((A, B)) / RCONDV( 2 ).
  See LAPACK User's Guide, section 4.11 for more information.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 363 of file sggesx.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

@@ -4,6 +4,7 @@ name: "kmem_cache_free"
 section: "9"
 letter: "k"
 url: "/docs/linux/man/9-kmem_cache_free/"
+description: "kmem_cache_free - Deallocate an object"
 ---
 
 kmem_cache_free - Deallocate an object
@@ -15,7 +16,7 @@ kmem_cache_free - Deallocate an object
 <h2>Arguments</h2>
 
 <i>cachep</i>
-<dl><dd></dd><dd>The cache the allocation was from.</dd></dl>
+<dl><dd>The cache the allocation was from.</dd></dl>
  
 
  <i>objp</i>

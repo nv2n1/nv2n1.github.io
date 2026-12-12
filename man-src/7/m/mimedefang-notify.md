@@ -38,9 +38,9 @@ description: "mimedefang-notify – Conventions used by"
 </dl>
 <h2>Expressing Interest</h2>
 <p>A listener does not receive any messages until it has <i>expressed interest</i> in various message types. To express interest, the listener should send a question mark (&quot;?&quot;) followed by the types of messages it is interested in, followed by a newline over the socket. For example, a listener interested in the R and F messages would send this line: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>?RF</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>?RF</p>
 <p> A listener interested in every possible message type should send: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>?*</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>?*</p>
 <p> Once a listener has expressed interest, it may receive messages at any time, and should monitor the socket for messages. </p>
 <p> Note that a listener <i>always</i> receives the special messages &quot;*OK&quot; and &quot;*ERR&quot;, even if it has not expressed interest in them.</p>
 <h2>Example</h2>

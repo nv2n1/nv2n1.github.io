@@ -4,6 +4,7 @@ name: "mcs"
 section: "8"
 letter: "m"
 url: "/docs/linux/man/8-mcs/"
+description: "mcs - Multi-Category System"
 ---
 
 mcs - Multi-Category System

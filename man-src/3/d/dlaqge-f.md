@@ -20,7 +20,7 @@ description: "dlaqge.f –"
 <dd>
 <pre> DLAQGE equilibrates a general M by N matrix A using the row and
  column scaling factors in the vectors R and C.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>M</i> </dd>
@@ -62,7 +62,7 @@ description: "dlaqge.f –"
  by diag(C).
  = 'B': Both row and column equilibration, i.e., A has been
  replaced by diag(R) * A * diag(C).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl COMPACT>
 <dd>
@@ -73,7 +73,7 @@ description: "dlaqge.f –"
  LARGE and SMALL are threshold values used to decide if row scaling
  should be done based on the absolute size of the largest matrix
  element. If AMAX &gt; LARGE or AMAX &lt; SMALL, row scaling is done.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

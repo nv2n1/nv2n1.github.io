@@ -36,7 +36,7 @@ description: "dlansf.f –"
  normI denotes the infinity norm of a matrix (maximum row sum) and
  normF denotes the Frobenius norm of a matrix (square root of sum of
  squares). Note that max(abs(A(i,j))) is not a matrix norm.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>NORM</i> </dd>
@@ -69,7 +69,7 @@ description: "dlansf.f –"
 <pre> WORK is DOUBLE PRECISION array, dimension (MAX(1,LWORK)),
  where LWORK &gt;= N when NORM = 'I' or '1' or 'O'; otherwise,
  WORK is not referenced.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -141,7 +141,7 @@ description: "dlansf.f –"
  02 12 22 00 01 00 10 20 30 40 50
  03 13 23 33 11 33 11 21 31 41 51
  04 14 24 34 44 43 44 22 32 42 52</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 210 of file dlansf.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

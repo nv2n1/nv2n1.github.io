@@ -14,25 +14,25 @@ description: "spacewalk-channel – Subscribe to or unsubscribe system from chan
 <p>spacewalk-channel allows you to subscribe to and unsubscribe from specified channels via the command line. A visit to the &quot;<code>Red Hat Satellite</code>&quot; website isn&#8217;t required. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-l, &#8211;list</code></dt>
+<dt><code>-l, --list</code></dt>
 <dd>Print a list of channel(s) that you are currently subscribed to. </dd>
-<dt><code>-b, &#8211;base</code></dt>
+<dt><code>-b, --base</code></dt>
 <dd>Print a base channel that you are currently subscribed to. </dd>
-<dt><code>-L, &#8211;available-channels</code></dt>
+<dt><code>-L, --available-channels</code></dt>
 <dd>Print a list of all available child channels. </dd>
-<dt><code>-a, &#8211;add</code></dt>
+<dt><code>-a, --add</code></dt>
 <dd>You are subscribing system to given channel(s). You have to specify &#8211;user and &#8211;password. </dd>
-<dt><code>-r, &#8211;remove</code></dt>
+<dt><code>-r, --remove</code></dt>
 <dd>You are unsubscribing system to given channel(s). You have to specify &#8211;user and &#8211;password. </dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd>Your username used to register the system with and for Red Hat Satellite. If you do not enter this option and it is required, you will be prompted. </dd>
-<dt><code>-p, &#8211;password</code></dt>
-<dd>The password associated with the username specified with the <code>&#8211;user</code> option. This is an unencrypted password. If you do not enter this option and it is required, you will be prompted. </dd>
-<dt><code>-c, &#8211;channel</code></dt>
+<dt><code>-p, --password</code></dt>
+<dd>The password associated with the username specified with the <code>--user</code> option. This is an unencrypted password. If you do not enter this option and it is required, you will be prompted. </dd>
+<dt><code>-c, --channel</code></dt>
 <dd>Label of channel you want to subscribe to or unsubscribe from. Can be specified multiple times. </dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Print out successfull action. </dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show a help message and exit. </dd>
 </dl>
 <h2>Note</h2>

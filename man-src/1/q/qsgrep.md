@@ -5,6 +5,7 @@ name: "qsgrep"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-qsgrep/"
+description: "qsgrep - prints matching patterns within a file."
 ---
 
 qsgrep - prints matching patterns within a file. 
@@ -33,7 +34,7 @@ qsgrep - prints matching patterns within a file.
  Shows the IP addresses of clients causing mod_qos(031) messages): 
 
  
-&nbsp;<wbr>&nbsp;<wbr>qsgrep -e&nbsp;<wbr>'mod_qos\(031\).*, c=([a-zA-Z0-9:.]*)'&nbsp;<wbr>-o&nbsp;<wbr>'ip=$1'&nbsp;<wbr>error_log 
+&nbsp;&nbsp;qsgrep -e&nbsp;'mod_qos\(031\).*, c=([a-zA-Z0-9:.]*)'&nbsp;-o&nbsp;'ip=$1'&nbsp;error_log 
 
 <h2>SEE ALSO</h2>
 

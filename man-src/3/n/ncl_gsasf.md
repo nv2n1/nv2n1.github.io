@@ -4,6 +4,7 @@ name: "ncl_gsasf"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gsasf/"
+description: "GSASF - (Set aspect source flags) - Sets the aspect source flags that determine whether primitive attributes are to be selected from individual settings or..."
 ---
 
 GSASF - (Set aspect source flags) - Sets the aspect source flags that determine whether primitive attributes are to be selected from individual settings or from &quot;bundle tables&quot;.
@@ -13,7 +14,7 @@ GSASF - (Set aspect source flags) - Sets the aspect source flags that determine 
  void gset_asfs(const Gasfs *list_asf);
 <h2>Description</h2><dl COMPACT><dt>LASF
 </dt><dd>(Integer array, input) - An array of settings for the thirteen attributes:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt> 1
+</dd><dl COMPACT><dl COMPACT><dt> 1
 </dt><dd>Linetype
 </dd><dt> 2
 </dt><dd>Linewidth scale factor

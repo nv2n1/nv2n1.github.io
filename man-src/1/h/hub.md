@@ -10,7 +10,7 @@ description: "hub – git + hub = github"
 
 <p> <code>hub</code> &#8211; git + hub = github</p>
 <h2>SYNOPSIS</h2>
-<p> <code>hub</code> [<code>&#8211;noop</code>] <i>COMMAND</i> <i>OPTIONS</i><br/>
+<p> <code>hub</code> [<code>--noop</code>] <i>COMMAND</i> <i>OPTIONS</i><br/>
  <code>hub alias</code> [<code>-s</code>] [<i>SHELL</i>]</p>
 <h3>Expanded git commands:</h3>
 <p> <code>git init -g</code> <i>OPTIONS</i><br/>
@@ -29,13 +29,13 @@ description: "hub – git + hub = github"
 <p> <code>git create</code> [<i>NAME</i>] [<code>-p</code>] [<code>-d</code> <i>DESCRIPTION</i>] [<code>-h</code> <i>HOMEPAGE</i>]<br/>
  <code>git browse</code> [<code>-u</code>] [[<i>USER</i><code>/</code>]<i>REPOSITORY</i>] [SUBPAGE]<br/>
  <code>git compare</code> [<code>-u</code>] [<i>USER</i>] [[<i>START</i>&#8230;]<i>END</i>]<br/>
- <code>git fork</code> [<code>&#8211;no-remote</code>]<br/>
- <code>git pull-request</code> [<code>-o</code>|<code>&#8211;browse</code>] [<code>-f</code>] [<code>-m</code> <i>MESSAGE</i>|<code>-F</code> <i>FILE</i>|<code>-i</code> <i>ISSUE</i>|<i>ISSUE-URL</i>] [<code>-b</code> <i>BASE</i>] [<code>-h</code> <i>HEAD</i>]<br/>
+ <code>git fork</code> [<code>--no-remote</code>]<br/>
+ <code>git pull-request</code> [<code>-o</code>|<code>--browse</code>] [<code>-f</code>] [<code>-m</code> <i>MESSAGE</i>|<code>-F</code> <i>FILE</i>|<code>-i</code> <i>ISSUE</i>|<i>ISSUE-URL</i>] [<code>-b</code> <i>BASE</i>] [<code>-h</code> <i>HEAD</i>]<br/>
  <code>git ci-status</code> [<code>-v</code>] [<i>COMMIT</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> hub enhances various git commands to ease most common workflows with GitHub.</p>
 <dl>
-<dt><code>hub &#8211;noop</code> <i>COMMAND</i></dt>
+<dt><code>hub --noop</code> <i>COMMAND</i></dt>
 <dd> Shows which command(s) would be run as a result of the current command. Doesn&#8217;t perform anything.</dd>
 <dt><code>hub alias</code> [<code>-s</code>] [<i>SHELL</i>]</dt>
 <dd> Shows shell instructions for wrapping git. If given, <i>SHELL</i> specifies the type of shell; otherwise defaults to the value of SHELL environment variable. With <code>-s</code>, outputs shell script suitable for <code>eval</code>.</dd>
@@ -43,8 +43,7 @@ description: "hub – git + hub = github"
 <dd> Create a git repository as with <a href="/docs/linux/man/1-git-init/">git-init</a>(1) and add remote <code>origin</code> at &quot;git [at] github.com:<i>USER</i>/<i>REPOSITORY</i>.git&quot;; <i>USER</i> is your GitHub username and <i>REPOSITORY</i> is the current working directory&#8217;s basename.</dd>
 <dt><code>git clone</code> [<code>-p</code>] <i>OPTIONS</i> [<i>USER</i><code>/</code>]<i>REPOSITORY</i> <i>DIRECTORY</i></dt>
 <dd> Clone repository &quot;<a href="git://github.com/">git://github.com/</a><i>USER</i>/<i>REPOSITORY</i>.git&quot; into <i>DIRECTORY</i> as with <a href="/docs/linux/man/1-git-clone/">git-clone</a>(1). When <i>USER</i>/ is omitted, assumes your GitHub login.</dd>
-<dt>
-</dt><dd> If the repository is private or the current user has push access to the repository, hub will use the ssh protocol for cloning. Use <code>-p</code> to select the ssh protocol unconditionally. HTTPS protocol can be used instead by setting &quot;hub.protocol&quot; (see <i>CONFIGURATION</i>).</dd>
+<dd> If the repository is private or the current user has push access to the repository, hub will use the ssh protocol for cloning. Use <code>-p</code> to select the ssh protocol unconditionally. HTTPS protocol can be used instead by setting &quot;hub.protocol&quot; (see <i>CONFIGURATION</i>).</dd>
 <dt><code>git remote add</code> [<code>-p</code>] <i>OPTIONS</i> <i>USER</i>[<code>/</code><i>REPOSITORY</i>]</dt>
 <dd> Add remote &quot;<a href="git://github.com/">git://github.com/</a><i>USER</i>/<i>REPOSITORY</i>.git&quot; as with <a href="/docs/linux/man/1-git-remote/">git-remote</a>(1). When /<i>REPOSITORY</i> is omitted, the basename of the current working directory is used. With <code>-p</code>, use private remote &quot;git [at] github.com:<i>USER</i>/<i>REPOSITORY</i>.git&quot;. If <i>USER</i> is &quot;origin&quot; then uses your GitHub login.</dd>
 <dt><code>git remote set-url</code> [<code>-p</code>] <i>OPTIONS</i> <i>REMOTE-NAME</i> <i>USER</i>[/<i>REPOSITORY</i>]</dt>
@@ -73,28 +72,23 @@ description: "hub – git + hub = github"
 <dd> Open repository&#8217;s GitHub page in the system&#8217;s default web browser using <code><a href="/docs/linux/man/1-open/">open</a>(1)</code> or the <code>BROWSER</code> env variable. If the repository isn&#8217;t specified, <code>browse</code> opens the page of the repository found in the current directory. If SUBPAGE is specified, the browser will open on the specified subpage: one of &quot;wiki&quot;, &quot;commits&quot;, &quot;issues&quot; or other (the default is &quot;tree&quot;). With <code>-u</code>, outputs the URL rather than opening the browser.</dd>
 <dt><code>git compare</code> [<code>-u</code>] [<i>USER</i>] [[<i>START</i>&#8230;]<i>END</i>]</dt>
 <dd> Open a GitHub compare view page in the system&#8217;s default web browser. <i>START</i> to <i>END</i> are branch names, tag names, or commit SHA1s specifying the range of history to compare. If a range with two dots (<code>a..b</code>) is given, it will be transformed into one with three dots. If <i>START</i> is omitted, GitHub will compare against the base branch (the default is &quot;master&quot;). If <i>END</i> is omitted, GitHub compare view is opened for the current branch. With <code>-u</code>, outputs the URL rather than opening the browser.</dd>
-<dt><code>git fork</code> [<code>&#8211;no-remote</code>]</dt>
+<dt><code>git fork</code> [<code>--no-remote</code>]</dt>
 <dd> Forks the original project (referenced by &quot;origin&quot; remote) on GitHub and adds a new remote for it under your username.</dd>
-<dt><code>git pull-request</code> [<code>-o</code>|<code>&#8211;browse</code>] [<code>-f</code>] [<code>-m</code> <i>MESSAGE</i>|<code>-F</code> <i>FILE</i>|<code>-i</code> <i>ISSUE</i>|<i>ISSUE-URL</i>] [<code>-b</code> <i>BASE</i>] [<code>-h</code> <i>HEAD</i>]</dt>
+<dt><code>git pull-request</code> [<code>-o</code>|<code>--browse</code>] [<code>-f</code>] [<code>-m</code> <i>MESSAGE</i>|<code>-F</code> <i>FILE</i>|<code>-i</code> <i>ISSUE</i>|<i>ISSUE-URL</i>] [<code>-b</code> <i>BASE</i>] [<code>-h</code> <i>HEAD</i>]</dt>
 <dd> Opens a pull request on GitHub for the project that the &quot;origin&quot; remote points to. The default head of the pull request is the current branch. Both base and head of the pull request can be explicitly given in one of the following formats: &quot;branch&quot;, &quot;owner:branch&quot;, &quot;owner/repo:branch&quot;. This command will abort operation if it detects that the current topic branch has local commits that are not yet pushed to its upstream branch on the remote. To skip this check, use <code>-f</code>.</dd>
-<dt>
-</dt><dd> Without <i>MESSAGE</i> or <i>FILE</i>, a text editor will open in which title and body of the pull request can be entered in the same manner as git commit message. Pull request message can also be passed via stdin with <code>-F &#8211;</code>.</dd>
-<dt>
-</dt><dd> With <code>-o</code> or <code>&#8211;browse</code>, the new pull request will open in the web browser.</dd>
-<dt>
-</dt><dd> Issue to pull request conversion via <code>-i &lt;ISSUE&gt;</code> or <i>ISSUE-URL</i> arguments is deprecated and will likely be removed from the future versions of both hub and GitHub API.</dd>
+<dd> Without <i>MESSAGE</i> or <i>FILE</i>, a text editor will open in which title and body of the pull request can be entered in the same manner as git commit message. Pull request message can also be passed via stdin with <code>-F --</code>.</dd>
+<dd> With <code>-o</code> or <code>--browse</code>, the new pull request will open in the web browser.</dd>
+<dd> Issue to pull request conversion via <code>-i &lt;ISSUE&gt;</code> or <i>ISSUE-URL</i> arguments is deprecated and will likely be removed from the future versions of both hub and GitHub API.</dd>
 <dt><code>git ci-status</code> [<code>-v</code>] [<i>COMMIT</i>]</dt>
 <dd> Looks up the SHA for <i>COMMIT</i> in GitHub Status API and displays the latest status. Exits with one of:<br/>
  success (0), error (1), failure (1), pending (2), no status (3)</dd>
-<dt>
-</dt><dd> If <code>-v</code> is given, additionally print the URL to CI build results.</dd></dl>
+<dd> If <code>-v</code> is given, additionally print the URL to CI build results.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> Hub will prompt for GitHub username &amp; password the first time it needs to access the API and exchange it for an OAuth token, which it saves in &quot;~/.config/hub&quot;. </p>
 <p> To avoid being prompted, use <i>GITHUB_USER</i> and <i>GITHUB_PASSWORD</i> environment variables. </p>
 <p> If you prefer the HTTPS protocol for GitHub repositories, you can set &quot;hub.protocol&quot; to &quot;https&quot;. This will affect <code>clone</code>, <code>fork</code>, <code>remote add</code> and other operations that expand references to GitHub repositories as full URLs that otherwise use git and ssh protocols.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git config --global hub.protocol https
 </pre>
@@ -102,16 +96,14 @@ $ git config --global hub.protocol https
 <h3>GitHub Enterprise</h3>
 <p> By default, hub will only work with repositories that have remotes which point to github.com. GitHub Enterprise hosts need to be whitelisted to configure hub to treat such remotes same as github.com:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git config --global --add hub.host my.git.org
 </pre>
 </dd></dl>
 <p> The default host for commands like <code>init</code> and <code>clone</code> is still github.com, but this can be affected with the <i>GITHUB_HOST</i> environment variable:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ GITHUB_HOST=my.git.org git clone myproject
 </pre>

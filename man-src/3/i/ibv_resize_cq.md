@@ -5,6 +5,7 @@ name: "ibv_resize_cq"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_resize_cq/"
+description: "ibv_resize_cq - resize a completion queue (CQ)"
 ---
 
 ibv_resize_cq - resize a completion queue (CQ) 
@@ -12,8 +13,7 @@ ibv_resize_cq - resize a completion queue (CQ)
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 int ibv_resize_cq(struct ibv_cq *cq, int cqe);
 </code></pre></dd></dl>

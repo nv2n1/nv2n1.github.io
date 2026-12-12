@@ -13,8 +13,7 @@ description: "nand_block_bad – [DEFAULT] Read bad block marker from the chip"
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>ofs</i></p>
 <dl>
 <dd>offset from device start</dd></dl>

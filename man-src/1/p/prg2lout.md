@@ -15,8 +15,7 @@ description: "prg2lout – convert computer program text into Lout"
 <p> Reformat computer program text for input to the Lout document formatting system, taking care of comments, character strings, tab characters, etc. </p>
 <p> <code>prg2lout</code> reads the named program source files and produces output suitable for input to <code>lout -s</code>. Thus, </p>
 <dl>
-<dt>
-</dt><dd> <code>prg2lout -l C foo.c | lout -s | lpr</code></dd></dl>
+<dd> <code>prg2lout -l C foo.c | lout -s | lpr</code></dd></dl>
 <p> will print the C program <code>foo.c</code> on a PostScript printer. Each file will start on a new page, preceded by its name in bold.</p>
 <h2>OPTIONS</h2>
 <dl>
@@ -57,8 +56,7 @@ description: "prg2lout – convert computer program text into Lout"
 <h3>Raw Mode</h3>
 <p> There is a &#8220;raw mode&#8221; usage of <code>prg2lout</code> invoked by a <code>-r</code> flag (must be the first argument). This converts one program file into Lout-readable source without any heading or trailing information. Synopsis: </p>
 <dl>
-<dt>
-</dt><dd> <code>prg2lout</code> <code>-r</code> <code>-i</code><i>&nbsp;<wbr>infile</i> <code>-o</code><i>&nbsp;<wbr>out</i> <code>-e</code><i>&nbsp;<wbr>err</i> <code>-t</code><i>&nbsp;<wbr>num</i> <code>-T</code><i>&nbsp;<wbr>width</i></dd></dl>
+<dd> <code>prg2lout</code> <code>-r</code> <code>-i</code><i>&nbsp;infile</i> <code>-o</code><i>&nbsp;out</i> <code>-e</code><i>&nbsp;err</i> <code>-t</code><i>&nbsp;num</i> <code>-T</code><i>&nbsp;width</i></dd></dl>
 <p> Users should never need this mode; it is invoked automatically from within Lout by symbols supplied with the standard configuration (see reference).</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-lout/">lout</a></code>(1), <code><a href="/docs/linux/man/1-lpr/">lpr</a></code>(1), <code>ghostview</code>(1).</p>

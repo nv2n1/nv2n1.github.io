@@ -34,5 +34,4 @@ struct ibv_modify_cq_attr {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Yonatan Cohen &lt;yonatanc [at] mellanox.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

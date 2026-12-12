@@ -4,6 +4,7 @@ name: "ncl_natgrids"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_natgrids/"
+description: "NATGRIDS - primary single precision Fortran entry for natural neighbor gridding"
 ---
 
 <pre><code>NATGRIDS - primary single precision Fortran entry for natural neighbor gridding</code></pre>

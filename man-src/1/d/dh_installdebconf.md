@@ -28,7 +28,7 @@ description: "dh_installdebconf – install files used by debconf in package bui
 <p> For this to work, your package should build-depend on <i>po-debconf</i>.</dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-n</code>, <code>&#8211;no-scripts</code></dt>
+<dt><code>-n</code>, <code>--no-scripts</code></dt>
 <dd> Do not modify <i>postrm</i> script.</dd>
 <dt><code>&#8212;</code> <i>params</i></dt>
 <dd> Pass the params to <code>po2debconf</code>.</dd></dl>

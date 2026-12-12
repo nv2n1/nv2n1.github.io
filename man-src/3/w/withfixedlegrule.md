@@ -4,6 +4,7 @@ name: "withfixedlegrule"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-withfixedlegrule/"
+description: "QuantLib::MakeVanillaSwap - helper class"
 ---
 
 QuantLib::MakeVanillaSwap - helper class 

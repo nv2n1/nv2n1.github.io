@@ -457,7 +457,7 @@ description: "perl5240delta – what is new for perl v5.24.0"
 <dd> <p> A number of cleanups have been made to perlcall, including: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> use <code>&quot;EXTEND(SP, n)&quot;</code> and <code>&quot;PUSHs()&quot;</code> instead of <code>&quot;XPUSHs()&quot;</code> where applicable and update prose to match </p>
@@ -476,7 +476,7 @@ description: "perl5240delta – what is new for perl v5.24.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <p> <i>perlfunc</i> </p>
 <dl>
@@ -675,31 +675,31 @@ description: "perl5240delta – what is new for perl v5.24.0"
 <h3>Platform-Specific Notes</h3>
 <dl>
 <dt>AmigaOS</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> The AmigaOS port has been reintegrated into the main tree, based off of Perl 5.22.1. </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>Cygwin</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Tests are more robust against unusual cygdrive prefixes. [perl #126834] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=126834">https://rt.perl.org/Ticket/Display.html?id=126834</a>&gt; </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>EBCDIC</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>UTF-EBCDIC extended</dt>
 <dd> <p> UTF-EBCDIC is like UTF-8, but for EBCDIC platforms. It now has been extended so that it can represent code points up to 2 ** 64 - 1 on platforms with 64-bit words. This brings it into parity with UTF-8. This enhancement requires an incompatible change to the representation of code points in the range 2 ** 30 to 2 ** 31 -1 (the latter was the previous maximum representable code point). This means that a file that contains one of these code points, written out with previous versions of perl cannot be read in, without conversion, by a perl containing this change. We do not believe any such files are in existence, but if you do have one, submit a ticket at perlbug [at] perl.org &lt;mailto:perlbug [at] perl.org&gt;, and we will write a conversion script for you. </p>
@@ -713,22 +713,22 @@ description: "perl5240delta – what is new for perl v5.24.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>FreeBSD</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Use the <code>&quot;fdclose()&quot;</code> function from FreeBSD if it is available. [perl #126847] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=126847">https://rt.perl.org/Ticket/Display.html?id=126847</a>&gt; </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>IRIX</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Under some circumstances IRIX stdio <code>&quot;fgetc()&quot;</code> and <code>&quot;fread()&quot;</code> set the errno to <code>&quot;ENOENT&quot;</code>, which made no sense according to either IRIX or POSIX docs. Errno is now cleared in such cases. [perl #123977] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=123977">https://rt.perl.org/Ticket/Display.html?id=123977</a>&gt; </p>
@@ -738,11 +738,11 @@ description: "perl5240delta – what is new for perl v5.24.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>MacOS X</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Until now OS X builds of perl have specified a link target of 10.3 (Panther, 2003) but have not specified a compiler target. From now on, builds of perl on OS X 10.6 or later (Snow Leopard, 2008) by default capture the current OS X version and specify that as the explicit build target in both compiler and linker flags, thus preserving binary compatibility for extensions built later regardless of changes in OS X, SDK, or compiler and linker versions. To override the default value used in the build and preserved in the flags, specify <code>&quot;export MACOSX_DEPLOYMENT_TARGET=10.N&quot;</code> before configuring and building perl, where 10.N is the version of OS X you wish to target. In OS X 10.5 or earlier there is no change to the behavior present when those systems were current; the link target is still OS X 10.3 and there is no explicit compiler target. </p>
@@ -753,11 +753,11 @@ description: "perl5240delta – what is new for perl v5.24.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>Solaris</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> All Solaris variants now build a shared libperl </p>
@@ -765,22 +765,22 @@ description: "perl5240delta – what is new for perl v5.24.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>Tru64</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Workaround where Tru64 balks when prototypes are listed as <code>&quot;PERL_STATIC_INLINE&quot;</code>, but where the test is build with <code>&quot;-DPERL_NO_INLINE_FUNCTIONS&quot;</code>. </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>VMS</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> On VMS, the math function prototypes in <code>&quot;math.h&quot;</code> are now visible under C++. Now building the POSIX extension with C++ will no longer crash. </p>
@@ -805,11 +805,11 @@ description: "perl5240delta – what is new for perl v5.24.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>Win32</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> A new build option <code>&quot;USE_NO_REGISTRY&quot;</code> has been added to the makefiles. This option is off by default, meaning the default is to do Windows registry lookups. This option stops Perl from looking inside the registry for anything. For what values are looked up in the registry see perlwin32. Internally, in C, the name of this option is <code>&quot;WIN32_NO_REGISTRY&quot;</code>. </p>
@@ -849,18 +849,18 @@ description: "perl5240delta – what is new for perl v5.24.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>ppc64el</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>floating point</dt>
 <dd> <p> The floating point format of ppc64el (Debian naming for little-endian PowerPC) is now detected correctly. </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>Internal Changes</h2>
 <dl>
@@ -868,7 +868,7 @@ description: "perl5240delta – what is new for perl v5.24.0"
 <dd> <p> The implementation of perl&#8217;s context stack system, and its internal API, have been heavily reworked. Note that no significant changes have been made to any external APIs, but XS code which relies on such internal details may need to be fixed. The main changes are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> The <code>&quot;PUSHBLOCK()&quot;</code>, <code>&quot;POPSUB()&quot;</code> etc. macros have been replaced with static inline functions such as <code>&quot;cx_pushblock()&quot;</code>, <code>&quot;cx_popsub()&quot;</code> etc. These use function args rather than implicitly relying on local vars such as <code>&quot;gimme&quot;</code> and <code>&quot;newsp&quot;</code> being available. Also their functionality has changed: in particular, <code>&quot;cx_popblock()&quot;</code> no longer decrements <code>&quot;cxstack_ix&quot;</code>. The ordering of the steps in the <code>&quot;pp_leave*&quot;</code> functions involving <code>&quot;cx_popblock()&quot;</code>, <code>&quot;cx_popsub()&quot;</code> etc. has changed. See the new documentation, ``Dynamic Scope and the Context Stack&#8217;&#8216; in perlguts, for details on how to use them. </p>
@@ -916,7 +916,7 @@ description: "perl5240delta – what is new for perl v5.24.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> The obscure <code>&quot;PL_timesbuf&quot;</code> variable, effectively a vestige of Perl 1, has been removed. It was documented as deprecated in Perl 5.20, with a statement that it would be removed early in the 5.21.x series; that has now finally happened. [perl #121351] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=121351">https://rt.perl.org/Ticket/Display.html?id=121351</a>&gt; </p>
  </dd>

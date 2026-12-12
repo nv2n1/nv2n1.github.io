@@ -4,6 +4,7 @@ name: "remctl_command"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-remctl_command/"
+description: "remctl_command, remctl_commandv - Send a command to a remctl server"
 ---
 
 remctl_command, remctl_commandv - Send a command to a remctl server

@@ -4,6 +4,7 @@ name: "stdrecursive_mutexrecursive_mutex"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrecursive_mutexrecursive_mutex/"
+description: "std::recursive_mutex::~recursive_mutex - std::recursive_mutex::~recursive_mutex"
 ---
 
 std::recursive_mutex::~recursive_mutex - std::recursive_mutex::~recursive_mutex

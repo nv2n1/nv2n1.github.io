@@ -10,7 +10,7 @@ description: "funit-exit – exit with specified status, or terminate with the s
 <p>funit-exit &#8211; exit with specified status, or terminate with the specified signal</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>funit-exit</code> [<code>&#8211;</code><i>signal</i>] [<i>status</i>]</dt></dl>
+<dt> <code>funit-exit</code> [<code>--</code><i>signal</i>] [<i>status</i>]</dt></dl>
 <h2>Description</h2>
 <p><code>funit-exit</code></p>
 <dd>exits with the specified <i>status</i> or terminates with the specified <i>signal</i>. </dd>

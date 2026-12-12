@@ -5,6 +5,7 @@ name: "perlhpux"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlhpux/"
+description: "perlhpux - Perl version 5 on Hewlett-Packard Unix (HP-UX) systems"
 ---
 
 perlhpux - Perl version 5 on Hewlett-Packard Unix (HP-UX) systems 
@@ -333,14 +334,14 @@ HP - UX version Kernel Architecture End - of - factory support-- -- -- -- -- -- 
  There are some drawbacks to this approach. One is that any extension which calls any file-manipulating C function will need to be recompiled (just follow the usual ``perl Makefile.PL; make; make test; make install'' procedure). 
 
  The list of functions that will need to recompiled is: 
-&nbsp;<wbr>&nbsp;creat,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fgetpos,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fopen, 
-&nbsp;<wbr>&nbsp;freopen,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fsetpos,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fstat, 
-&nbsp;<wbr>&nbsp;fstatvfs,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fstatvfsdev,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ftruncate, 
-&nbsp;<wbr>&nbsp;ftw,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;lockf,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;lseek, 
-&nbsp;<wbr>&nbsp;lstat,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mmap,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nftw, 
-&nbsp;<wbr>&nbsp;open,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;prealloc,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;stat, 
-&nbsp;<wbr>&nbsp;statvfs,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;statvfsdev,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tmpfile, 
-&nbsp;<wbr>&nbsp;truncate,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;getrlimit,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;setrlimit 
+&nbsp;&nbsp;creat,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fgetpos,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fopen, 
+&nbsp;&nbsp;freopen,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fsetpos,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fstat, 
+&nbsp;&nbsp;fstatvfs,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fstatvfsdev,&nbsp;&nbsp;&nbsp;&nbsp;ftruncate, 
+&nbsp;&nbsp;ftw,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lockf,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lseek, 
+&nbsp;&nbsp;lstat,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mmap,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nftw, 
+&nbsp;&nbsp;open,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prealloc,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stat, 
+&nbsp;&nbsp;statvfs,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;statvfsdev,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tmpfile, 
+&nbsp;&nbsp;truncate,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;getrlimit,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setrlimit 
 
  Another drawback is only valid for Perl versions before 5.6.0. This drawback is that the seek and tell functions (both the builtin version and POSIX module version) will not perform correctly. 
 
@@ -508,12 +509,8 @@ HP - UX version Kernel Architecture End - of - factory support-- -- -- -- -- -- 
 
 
 <dt><a HREF="#lbAZ">nss_delete core dump from op/pwent or op/grent</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBA">error: pasting ) and l does not give a valid preprocessing token</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBB">Redeclaration of sendpath with a different storage class specifier</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBC">Miscellaneous</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBD">AUTHOR</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbBA">error: pasting ) and l does not give a valid preprocessing token</a>
+</dt><dt><a HREF="#lbBB">Redeclaration of sendpath with a different storage class specifier</a>
+</dt><dt><a HREF="#lbBC">Miscellaneous</a>
+</dt><dt><a HREF="#lbBD">AUTHOR</a>
+</dt></dl>

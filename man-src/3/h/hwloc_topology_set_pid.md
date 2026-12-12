@@ -64,8 +64,7 @@ description: "hwlocality_configuration – Topology Detection Configuration and 
 <p> Get OR&#8217;ed flags of a topology. Get the OR&#8217;ed set of <code>hwloc_topology_flags_e</code> of a topology. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> the flags previously set with <code>hwloc_topology_set_flags()</code>.</dd></dl>
+<dd> the flags previously set with <code>hwloc_topology_set_flags()</code>.</dd></dl>
 <h3>const struct <code>hwloc_topology_support</code>* hwloc_topology_get_support (<code>hwloc_topology_t</code> restrict topology)</h3>
 <p> Retrieve the topology support.</p>
 <h3>void* hwloc_topology_get_userdata (<code>hwloc_topology_t</code> topology)</h3>
@@ -80,15 +79,13 @@ description: "hwlocality_configuration – Topology Detection Configuration and 
 <p> Does the topology context come from this system? </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> 1 if this topology context was built using the system running this program. </dd>
+<dd> 1 if this topology context was built using the system running this program. </dd>
 <p> 0 instead (for instance if using another file-system root, a XML topology file, or a synthetic topology).</dl>
 <h3>int hwloc_topology_set_custom (<code>hwloc_topology_t</code> topology)</h3>
 <p> Prepare the topology for custom assembly. The topology then contains a single root object. It must then be built by inserting other topologies with <code>hwloc_custom_insert_topology()</code> or single objects with <code>hwloc_custom_insert_group_object_by_parent()</code>. <code>hwloc_topology_load()</code> must be called to finalize the new topology as usual. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> If nothing is inserted in the topology, <code>hwloc_topology_load()</code> will fail with errno set to EINVAL. </dd>
+<dd> If nothing is inserted in the topology, <code>hwloc_topology_load()</code> will fail with errno set to EINVAL. </dd>
 <p> The cpuset and nodeset of the root object are NULL because these sets are meaningless when assembling multiple topologies. </p>
 <p> On success, the custom component replaces the previously enabled component (if any), but the topology is not actually modified until <code>hwloc_topology_load()</code>.</dl>
 <h3>int hwloc_topology_set_distance_matrix (<code>hwloc_topology_t</code> restrict topology, <code>hwloc_obj_type_t</code> type, unsigned nbobjs, unsigned * os_index, float * distances)</h3>
@@ -96,8 +93,7 @@ description: "hwlocality_configuration – Topology Detection Configuration and 
 <p> A single latency matrix may be defined for each type. If another distance matrix already exists for the given type, either because the user specified it or because the OS offers it, it will be replaced by the given one. If nbobjs is 0, os_index is NULL and distances is NULL, the existing distance matrix for the given type is removed. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Distance matrices are ignored in multi-node topologies.</dd></dl>
+<dd> Distance matrices are ignored in multi-node topologies.</dd></dl>
 <h3>int hwloc_topology_set_flags (<code>hwloc_topology_t</code> topology, unsigned long flags)</h3>
 <p> Set OR&#8217;ed flags to non-yet-loaded topology. Set a OR&#8217;ed set of <code>hwloc_topology_flags_e</code> onto a topology that was not yet loaded. </p>
 <p> If this function is called multiple times, the last invokation will erase and replace the set of flags that was previously set. </p>
@@ -107,20 +103,17 @@ description: "hwlocality_configuration – Topology Detection Configuration and 
 <p> Note that this function does not actually load topology information; it just tells hwloc where to load it from. You&#8217;ll still need to invoke <code>hwloc_topology_load()</code> to actually load the topology information. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> -1 with errno set to ENOSYS on non-Linux and on Linux systems that do not support it. </dd>
+<dd> -1 with errno set to ENOSYS on non-Linux and on Linux systems that do not support it. </dd>
 <p> -1 with the appropriate errno if fsroot_path cannot be used.</dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> For convenience, this backend provides empty binding hooks which just return success. To have hwloc still actually call OS-specific hooks, the <code>HWLOC_TOPOLOGY_FLAG_IS_THISSYSTEM</code> has to be set to assert that the loaded file is really the underlying system. </dd>
+<dd> For convenience, this backend provides empty binding hooks which just return success. To have hwloc still actually call OS-specific hooks, the <code>HWLOC_TOPOLOGY_FLAG_IS_THISSYSTEM</code> has to be set to assert that the loaded file is really the underlying system. </dd>
 <p> On success, the Linux component replaces the previously enabled component (if any), but the topology is not actually modified until <code>hwloc_topology_load()</code>.</dl>
 <h3>int hwloc_topology_set_pid (<code>hwloc_topology_t</code> restrict topology, hwloc_pid_t pid)</h3>
 <p> Change which process the topology is viewed from. On some systems, processes may have different views of the machine, for instance the set of allowed CPUs. By default, hwloc exposes the view from the current process. Calling <code>hwloc_topology_set_pid()</code> permits to make it expose the topology of the machine from the point of view of another process. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> hwloc_pid_t is pid_t on Unix platforms, and HANDLE on native Windows platforms. </dd>
+<dd> hwloc_pid_t is pid_t on Unix platforms, and HANDLE on native Windows platforms. </dd>
 <p> -1 is returned and errno is set to ENOSYS on platforms that do not support this feature.</dl>
 <h3>int hwloc_topology_set_synthetic (<code>hwloc_topology_t</code> restrict topology, const char *restrict description)</h3>
 <p> Enable synthetic topology. Gather topology information from the given description, a space-separated string of numbers describing the arity of each level. Each number may be prefixed with a type and a colon to enforce the type of a level. If only some level types are enforced, hwloc will try to choose the other types according to usual topologies, but it may fail and you may have to specify more level types manually. See also the <code>Synthetic topologies</code>. </p>
@@ -128,8 +121,7 @@ description: "hwlocality_configuration – Topology Detection Configuration and 
 <p> Note that this function does not actually load topology information; it just tells hwloc where to load it from. You&#8217;ll still need to invoke <code>hwloc_topology_load()</code> to actually load the topology information. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> For convenience, this backend provides empty binding hooks which just return success. </dd>
+<dd> For convenience, this backend provides empty binding hooks which just return success. </dd>
 <p> On success, the synthetic component replaces the previously enabled component (if any), but the topology is not actually modified until <code>hwloc_topology_load()</code>.</dl>
 <h3>void hwloc_topology_set_userdata (<code>hwloc_topology_t</code> topology, const void * userdata)</h3>
 <p> Set the topology-specific userdata pointer. Each topology may store one application-given private data pointer. It is initialized to NULL. hwloc will never modify it. </p>
@@ -140,12 +132,10 @@ description: "hwlocality_configuration – Topology Detection Configuration and 
 <p> Note that this function does not actually load topology information; it just tells hwloc where to load it from. You&#8217;ll still need to invoke <code>hwloc_topology_load()</code> to actually load the topology information. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> -1 with errno set to EINVAL on failure to read the XML file.</dd></dl>
+<dd> -1 with errno set to EINVAL on failure to read the XML file.</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> See also <code>hwloc_topology_set_userdata_import_callback()</code> for importing application-specific object userdata. </dd>
+<dd> See also <code>hwloc_topology_set_userdata_import_callback()</code> for importing application-specific object userdata. </dd>
 <p> For convenience, this backend provides empty binding hooks which just return success. To have hwloc still actually call OS-specific hooks, the <code>HWLOC_TOPOLOGY_FLAG_IS_THISSYSTEM</code> has to be set to assert that the loaded file is really the underlying system. </p>
 <p> On success, the XML component replaces the previously enabled component (if any), but the topology is not actually modified until <code>hwloc_topology_load()</code>.</dl>
 <h3>int hwloc_topology_set_xmlbuffer (<code>hwloc_topology_t</code> restrict topology, const char *restrict buffer, int size)</h3>
@@ -153,12 +143,10 @@ description: "hwlocality_configuration – Topology Detection Configuration and 
 <p> Note that this function does not actually load topology information; it just tells hwloc where to load it from. You&#8217;ll still need to invoke <code>hwloc_topology_load()</code> to actually load the topology information. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> -1 with errno set to EINVAL on failure to read the XML buffer.</dd></dl>
+<dd> -1 with errno set to EINVAL on failure to read the XML buffer.</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> See also <code>hwloc_topology_set_userdata_import_callback()</code> for importing application-specific object userdata. </dd>
+<dd> See also <code>hwloc_topology_set_userdata_import_callback()</code> for importing application-specific object userdata. </dd>
 <p> For convenience, this backend provides empty binding hooks which just return success. To have hwloc still actually call OS-specific hooks, the <code>HWLOC_TOPOLOGY_FLAG_IS_THISSYSTEM</code> has to be set to assert that the loaded file is really the underlying system. </p>
 <p> On success, the XML component replaces the previously enabled component (if any), but the topology is not actually modified until <code>hwloc_topology_load()</code>.</dl>
 <h2>Author</h2>

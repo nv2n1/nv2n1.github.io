@@ -13,8 +13,7 @@ description: "snd_malloc_pages – allocate pages with the given size"
 <h2>Arguments</h2>
 <p><i>size</i></p>
 <dl>
-<dd>
-</dd><dd>the size to allocate in bytes</dd></dl>
+<dd>the size to allocate in bytes</dd></dl>
 <p> <i>gfp_flags</i></p>
 <dl>
 <dd>the allocation conditions, GFP_XXX</dd></dl>

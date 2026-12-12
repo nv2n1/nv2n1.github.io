@@ -31,8 +31,7 @@ description: "QuantLib::MultiCubicSpline – N-dimensional cubic spline interpol
 <dd>interpolated values are checked against the original function.</dd></dl>
 <p> <code>Possible enhancements</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>allow extrapolation as for the other interpolations</dd>
 <dt>*</dt>

@@ -5,6 +5,7 @@ name: "ibv_get_srq_num"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_get_srq_num/"
+description: "ibv_get_srq_num - return srq number associated with the given shared receive queue (SRQ)"
 ---
 
 ibv_get_srq_num - return srq number associated with the given shared receive queue (SRQ) 
@@ -12,8 +13,7 @@ ibv_get_srq_num - return srq number associated with the given shared receive que
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 int ibv_get_srq_num(struct ibv_srq *srq, uint32_t *srq_num);
 </code></pre></dd></dl>

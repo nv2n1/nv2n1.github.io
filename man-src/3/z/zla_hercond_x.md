@@ -20,7 +20,7 @@ description: "zla_hercond_x.f –"
 <dd>
 <pre> ZLA_HERCOND_X computes the infinity norm condition number of
  op(A) * diag(X) where X is a COMPLEX*16 vector.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -61,7 +61,7 @@ description: "zla_hercond_x.f –"
 <p><i>RWORK</i> </p>
 <pre> RWORK is DOUBLE PRECISION array, dimension (N).
  Workspace.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

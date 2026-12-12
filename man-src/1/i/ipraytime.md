@@ -10,104 +10,103 @@ description: "ipraytime – An Islamic Prayer Times Calculator"
 
 <p> ipraytime &#8211; An Islamic Prayer Times Calculator</p>
 <h2>SYNOPSIS</h2>
-<p> <code>ipraytime</code> [<code>&#8211;date</code> yyyymmdd<i>]</i> [<code>&#8211;latitude</code> real_num<i>]</i> [<code>&#8211;longitude</code> real_num<i>]</i> [<code>&#8211;utcdiff</code> real_num<i>]</i> [<code>&#8211;method</code> int_num<i>]</i> [<code>&#8211;ishaangle</code> real_num<i>]</i> [<code>&#8211;fajrangle</code> real_num<i>]</i> [<code>&#8211;dst</code> int_num<i>]</i> [<code>&#8211;dst-start</code> yyyymmdd<i>]</i> [<code>&#8211;dst-end</code> yyyymmdd<i>]</i> [<code>&#8211;round</code> int_num<i>]</i> [<code>&#8211;extreme</code> int_num<i>]</i> [<code>&#8211;sea-level</code> int_num<i>]</i> [<code>&#8211;month</code> [int_num]<i>]</i> [<code>&#8211;year</code> [int_num]<i>]</i> [<code>&#8211;file</code> pref_file<i>]</i> [<code>&#8211;end</code>] [<code>&#8211;brief</code>] [<code>&#8211;help</code>]</p>
+<p> <code>ipraytime</code> [<code>--date</code> yyyymmdd<i>]</i> [<code>--latitude</code> real_num<i>]</i> [<code>--longitude</code> real_num<i>]</i> [<code>--utcdiff</code> real_num<i>]</i> [<code>--method</code> int_num<i>]</i> [<code>--ishaangle</code> real_num<i>]</i> [<code>--fajrangle</code> real_num<i>]</i> [<code>--dst</code> int_num<i>]</i> [<code>--dst-start</code> yyyymmdd<i>]</i> [<code>--dst-end</code> yyyymmdd<i>]</i> [<code>--round</code> int_num<i>]</i> [<code>--extreme</code> int_num<i>]</i> [<code>--sea-level</code> int_num<i>]</i> [<code>--month</code> [int_num]<i>]</i> [<code>--year</code> [int_num]<i>]</i> [<code>--file</code> pref_file<i>]</i> [<code>--end</code>] [<code>--brief</code>] [<code>--help</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>ipraytime</code> program is a generator of Islamic prayer time schedules for any given location. <code>ipraytime</code> also calculates the appropriate Qibla direction (heading towards the Kabaa) based on the given location. <code>ipraytime</code> in its single day format is also capable of calculating Imsaak times (ie. the times when one is to start fasting). <code>ipraytime</code> is also capable of generating a schedule for an entire month or year based on command-line arguments. The program is also able to print the schedules for the rest of the current month so as to skip days that have already passed. <code>ipraytime</code> also has a minimalistic option to simply show a one liner of the prayer times in its single day format. </p>
 <p> <code>ipraytime</code> has multiple ways of conveying info and settings to it. The order of precedence (from highest to lowest) is, the command-line followed by the environment variable setting (IPT_DATA) to the data being presented in <code>ipraytime</code>&#8216;s RC file (<i>~/.iprayrc</i>) in one&#8217;s home directory. If none of the above is found, <code>ipraytime</code> defaults to using Makkah&#8217;s location with the host machine&#8217;s current date settings.</p>
 <h2>OPTIONS</h2>
 <p> <code>ipraytime</code> follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of all options is noted below:</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options</dd>
-<dt><code>-d, &#8211;date </code><i>yyyymmdd</i></dt>
+<dt><code>-d, --date </code><i>yyyymmdd</i></dt>
 <dd> Specify the Gregorian date to use where `y&#8217; stands for year, `m&#8217; for month and `d&#8217; for day</dd>
-<dt><code>-lat, &#8211;latitude </code><i>real_num</i></dt>
+<dt><code>-lat, --latitude </code><i>real_num</i></dt>
 <dd> Specify the latitude setting to use during calculations. The value could be any real number</dd>
-<dt><code>-lon, &#8211;longitude </code><i>real_num</i></dt>
+<dt><code>-lon, --longitude </code><i>real_num</i></dt>
 <dd> Specify the longitude setting to use during calculations. The value could be any real number</dd>
-<dt><code>-sea, &#8211;sea-level </code><i>real_num</i></dt>
+<dt><code>-sea, --sea-level </code><i>real_num</i></dt>
 <dd> Specify height above Sea level (in meters)</dd>
-<dt><code>-u, &#8211;utcdiff </code><i>real_num</i></dt>
+<dt><code>-u, --utcdiff </code><i>real_num</i></dt>
 <dd> Specify the difference between the specified timezone and that of GMT/UTC. The value could be any real number</dd>
-<dt><code>-a, &#8211;anglemethod </code><i>[int_num]</i></dt>
+<dt><code>-a, --anglemethod </code><i>[int_num]</i></dt>
 <dd> Specify which angle method calculation to use. The angle methods that are currently supported by <i>ipraytime</i> are,</dd>
 <dl>
 <dl>
 <dt><code>1</code></dt>
 <dd> Egyptian General Authority of Survey<br/>
-&nbsp;<wbr>&nbsp;<wbr>Fajr/Isha Angle&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: 20/18<br/>
-&nbsp;<wbr>&nbsp;<wbr>Used in&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: Africa, Indonesia, Iraq,&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Jordan, Lebanon, Malaysia,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Singapore, Syria,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Parts of the USA</dd>
+&nbsp;&nbsp;Fajr/Isha Angle&nbsp;&nbsp;&nbsp;: 20/18<br/>
+&nbsp;&nbsp;Used in&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Africa, Indonesia, Iraq,&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Jordan, Lebanon, Malaysia,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Singapore, Syria,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Parts of the USA</dd>
 <dt><code>2</code></dt>
 <dd> University of Islamic Sciences, Karachi (Shaf&#8217;i)<br/>
-&nbsp;<wbr>&nbsp;<wbr>Fajr/Isha Angle&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: 18/18<br/>
-&nbsp;<wbr>&nbsp;<wbr>Used in&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: Iran, Kuwait,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Parts of Europe</dd>
+&nbsp;&nbsp;Fajr/Isha Angle&nbsp;&nbsp;&nbsp;: 18/18<br/>
+&nbsp;&nbsp;Used in&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Iran, Kuwait,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Parts of Europe</dd>
 <dt><code>3</code></dt>
 <dd> University of Islamic Sciences, Karachi (Hanafi)<br/>
-&nbsp;<wbr>&nbsp;<wbr>Fajr/Isha Angle&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: 18/18<br/>
-&nbsp;<wbr>&nbsp;<wbr>Used in&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: Afghanistan, Bangladesh,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>India</dd>
+&nbsp;&nbsp;Fajr/Isha Angle&nbsp;&nbsp;&nbsp;: 18/18<br/>
+&nbsp;&nbsp;Used in&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Afghanistan, Bangladesh,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;India</dd>
 <dt><code>4</code></dt>
 <dd> Islamic Society of North America<br/>
-&nbsp;<wbr>&nbsp;<wbr>Fajr/Isha&nbsp;<wbr>&nbsp;<wbr>Angle&nbsp;<wbr>&nbsp;<wbr>: 15/15<br/>
-&nbsp;<wbr>&nbsp;<wbr>Used in&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: Canada, Parts of UK,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Parts of USA</dd>
+&nbsp;&nbsp;Fajr/Isha&nbsp;&nbsp;Angle&nbsp;&nbsp;: 15/15<br/>
+&nbsp;&nbsp;Used in&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Canada, Parts of UK,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Parts of USA</dd>
 <dt><code>5</code></dt>
 <dd> Muslim World League (MWL)<br/>
-&nbsp;<wbr>&nbsp;<wbr>Fajr/Isha&nbsp;<wbr>&nbsp;<wbr>Angle&nbsp;<wbr>&nbsp;<wbr>: 18/17<br/>
-&nbsp;<wbr>&nbsp;<wbr>Used in&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: Parts of Europe,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Far East, Parts of USA</dd>
+&nbsp;&nbsp;Fajr/Isha&nbsp;&nbsp;Angle&nbsp;&nbsp;: 18/17<br/>
+&nbsp;&nbsp;Used in&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Parts of Europe,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Far East, Parts of USA</dd>
 <dt><code>6</code></dt>
 <dd> Umm Al-Qurra University<br/>
-&nbsp;<wbr>&nbsp;<wbr>Fajr/Isha Angl e&nbsp;<wbr>&nbsp;<wbr>: 19/0<br/>
-&nbsp;<wbr>&nbsp;<wbr>Isha Interval&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: 90 minutes from Al-Maghrib<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>prayer but set to 120<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>during Ramadan.<br/>
-&nbsp;<wbr>&nbsp;<wbr>Used in&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: Saudi Arabia</dd>
+&nbsp;&nbsp;Fajr/Isha Angl e&nbsp;&nbsp;: 19/0<br/>
+&nbsp;&nbsp;Isha Interval&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 90 minutes from Al-Maghrib<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prayer but set to 120<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;during Ramadan.<br/>
+&nbsp;&nbsp;Used in&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Saudi Arabia</dd>
 <dt><code>7</code></dt>
 <dd> Fixed Isha Angle Interval (always 90)<br/>
-&nbsp;<wbr>&nbsp;<wbr>Fajr/Isha Angle&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: 19.5/0<br/>
-&nbsp;<wbr>&nbsp;<wbr>Isha Interval&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: 90 minutes from Al-Maghrib<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>prayer<br/>
-&nbsp;<wbr>&nbsp;<wbr>Used in&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: Bahrain, Oman, Qatar, UAE</dd>
+&nbsp;&nbsp;Fajr/Isha Angle&nbsp;&nbsp;&nbsp;: 19.5/0<br/>
+&nbsp;&nbsp;Isha Interval&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 90 minutes from Al-Maghrib<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prayer<br/>
+&nbsp;&nbsp;Used in&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Bahrain, Oman, Qatar, UAE</dd>
 <dt><code>8</code></dt>
 <dd> Egyptian General Authority of Survey (Egypt)<br/>
-&nbsp;<wbr>&nbsp;<wbr>Fajr/Isha Angle&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: 19.5/17.5<br/>
-&nbsp;<wbr>&nbsp;<wbr>Used in&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: Egypt</dd></dl>
+&nbsp;&nbsp;Fajr/Isha Angle&nbsp;&nbsp;&nbsp;: 19.5/17.5<br/>
+&nbsp;&nbsp;Used in&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Egypt</dd></dl>
 </dl>
-<dt><code>-fa, &#8211;fajrangle </code><i>[real_num]</i></dt>
+<dt><code>-fa, --fajrangle </code><i>[real_num]</i></dt>
 <dd> Specify which angle to use for Fajr. Will override the one set by the &#8211;anglemethod.</dd>
-<dt><code>-ia, &#8211;ishaangle </code><i>[real_num]</i></dt>
+<dt><code>-ia, --ishaangle </code><i>[real_num]</i></dt>
 <dd> Specify which angle to use for Isha. Will override the one set by the &#8211;anglemethod.</dd>
-<dt><code>-s, &#8211;dst </code><i>[int_num]</i></dt>
+<dt><code>-s, --dst </code><i>[int_num]</i></dt>
 <dd> By default, <code>ipraytime</code> uses the host&#8217;s machine timezone information to determine whether daylight saving time is in effect or not. If this information is unavailable or not accurate, this option provides the means to explicitly set the DST status. Set this to 0 to completely disable daylight saving time. Set it to 1 to always add one hour to the computed prayer times.</dd></dl>
-<p> <code>-ss, &#8211;dst-start </code><i>yyyymmdd</i><br/>
- <code>-se, &#8211;dst-end </code><i>yyyymmdd</i> </p>
+<p> <code>-ss, --dst-start </code><i>yyyymmdd</i><br/>
+ <code>-se, --dst-end </code><i>yyyymmdd</i> </p>
 <dl>
-<dt>
-</dt><dd> Specify a range of dates where day light saving time is in effect for your location. For example:</dd></dl>
+<dd> Specify a range of dates where day light saving time is in effect for your location. For example:</dd></dl>
 <dl>
 <dl>
 <dt>ipraytime &#8211;dst-start 20040328 &#8211;dst-end 20041029</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
-<dt><code>-m, &#8211;month </code><i>[int_num]</i></dt>
+<dt><code>-m, --month </code><i>[int_num]</i></dt>
 <dd> Specify to print either current month&#8217;s schedule or the passed-in value&#8217;s month schedule.</dd>
-<dt><code>-y, &#8211;year </code><i>[int_num]</i></dt>
+<dt><code>-y, --year </code><i>[int_num]</i></dt>
 <dd> Specify to print either current year&#8217;s schedule or the passed-in value&#8217;s year schedule.</dd>
-<dt><code>-f, &#8211;file </code><i>pref_file</i></dt>
+<dt><code>-f, --file </code><i>pref_file</i></dt>
 <dd> Specify filename to load which contains user&#8217;s settings and preferences.</dd>
-<dt><code>-e, &#8211;end</code></dt>
+<dt><code>-e, --end</code></dt>
 <dd> Specify to continue with schedule printing until the end of specified month.</dd>
-<dt><code>-b, &#8211;brief</code></dt>
+<dt><code>-b, --brief</code></dt>
 <dd> Specify to print a brief one-liner output for single day mode.</dd>
-<dt><code>-h12, &#8211;regular-hour</code></dt>
+<dt><code>-h12, --regular-hour</code></dt>
 <dd> Display the prayer times in regular time instead of military time.</dd>
-<dt><code>-r, &#8211;round </code><i>[int_num]</i></dt>
+<dt><code>-r, --round </code><i>[int_num]</i></dt>
 <dd> Specify a method for rounding seconds. The supported methods are,</dd>
 <dl>
 <dl>
@@ -120,11 +119,10 @@ description: "ipraytime – An Islamic Prayer Times Calculator"
 <dt><code>3</code></dt>
 <dd> Aggressive Rounding. Similar to Special Rounding but we add 1 minute if the seconds value are equal to 1 second or more.</dd></dl>
 </dl>
-<dt><code>-x, &#8211;extreme </code><i>[int_num]</i></dt>
+<dt><code>-x, --extreme </code><i>[int_num]</i></dt>
 <dd> Specify a method for prayer times calculations at high (49+) or extreme (66+) latitudes. Prayer times calculations relies heavily on astronomical events. At these latitudes some of those events do not occur at all, or are impossible to precisely calculate using conventional means. For example, at certain locations the sun never moves below the horizon to the position of the amount of Fajr angle degrees specified, therefore there will be no real Fajr time at that location. The supported extreme methods are:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>Note:</code> Methods that have the <code>If Invalid</code> keyword are applied only when <code>ipraytime</code> is unable to calculate these times. Methods that have the <code>Always</code> keyword are applied always.</p>
 </dd><dl>
 <dt><code>0</code></dt>

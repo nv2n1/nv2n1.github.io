@@ -21,22 +21,22 @@ description: "katalyzer – analyzes Kate streams and displays various informati
 <dd> Show version information.</dd>
 <dt><code>-l</code> types</dt>
 <dd> Select the types of information to log, from the list below. These characters may be concatenated in a single -l option, as, eg, <code>ls</code> does (eg, <code>katalyzer</code> -l Ttv). Refer to the <code>katalyzer</code> command line help for a fully up to date list of types.<br/>
-&nbsp;<wbr>e: errors<br/>
-&nbsp;<wbr>p: packet<br/>
-&nbsp;<wbr>c: container specific information<br/>
-&nbsp;<wbr>T: Timing<br/>
-&nbsp;<wbr>t: text<br/>
-&nbsp;<wbr>v: event<br/>
-&nbsp;<wbr>d: dump page and packets<br/>
-&nbsp;<wbr>S: statistics<br/>
-&nbsp;<wbr>-: miscellaneous information that doesn&#8217;t belong in any other type </dd>
+&nbsp;e: errors<br/>
+&nbsp;p: packet<br/>
+&nbsp;c: container specific information<br/>
+&nbsp;T: Timing<br/>
+&nbsp;t: text<br/>
+&nbsp;v: event<br/>
+&nbsp;d: dump page and packets<br/>
+&nbsp;S: statistics<br/>
+&nbsp;-: miscellaneous information that doesn&#8217;t belong in any other type </dd>
 <dt><code>-l!</code></dt>
 <dd> Shorthand to select all information to log. </dd>
 </dl>
 <h2>EXAMPLES</h2>
 <p> Analyzes any Kate stream in an Ogg file: </p>
-<p>&nbsp;<wbr>katalyzer input.ogg </p>
+<p>&nbsp;katalyzer input.ogg </p>
 <p> Analyzes any Kate stream in an Ogg file, displaying only errors: </p>
-<p>&nbsp;<wbr>katalyzer -l e input.ogg </p>
+<p>&nbsp;katalyzer -l e input.ogg </p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-katedec/">katedec</a></code>(1), <code><a href="/docs/linux/man/1-kateenc/">kateenc</a></code>(1) </p>

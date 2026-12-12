@@ -14,10 +14,8 @@ description: "callback – call a user back, presenting a login prompt"
 <p>Call the given phone number (if none is given on the command line, ask user for one), and if a CONNECT is established, hand over control to <a href="/docs/linux/man/8-mgetty/">mgetty</a>(8) to present user with a login name prompt. <i>callback</i> is used for various purposes: * security: make sure your users are who they pretend to be by calling a well-known phone number. * cost savings: make your company call you back. <i>callback</i> can be called directly from the command line (but you must be &quot;root&quot; to do this, otherwise callback can&#8217;t signal mgetty), or from mgetty&#8217;s &quot;login.config&quot;. See the login.config file shipped with mgetty for an example. </p>
 <h2>Options</h2>
 <dl>
-<dt>
-</dt><dt><code>-x &lt;debug level&gt;</code></dt>
-<dd>
-</dd><dd>Use the given level of verbosity for logging &#8211; 0 means no logging, 5 is really noisy.</dd>
+<dt><code>-x &lt;debug level&gt;</code></dt>
+<dd>Use the given level of verbosity for logging &#8211; 0 means no logging, 5 is really noisy.</dd>
 <dt><code>-V</code></dt>
 <dd>Print version number and quit.</dd>
 <dt><code>-d</code></dt>

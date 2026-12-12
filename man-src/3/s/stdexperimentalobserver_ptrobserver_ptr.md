@@ -4,6 +4,7 @@ name: "stdexperimentalobserver_ptrobserver_ptr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalobserver_ptrobserver_ptr/"
+description: "std::experimental::observer_ptr<W>::observer_ptr - std::experimental::observer_ptr<W>::observer_ptr"
 ---
 
 std::experimental::observer_ptr&lt;W&gt;::observer_ptr - std::experimental::observer_ptr&lt;W&gt;::observer_ptr

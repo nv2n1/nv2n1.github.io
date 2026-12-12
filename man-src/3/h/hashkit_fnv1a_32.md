@@ -13,25 +13,16 @@ description: "hashkit_fnv1a_32 – libhashkit Documentation"
 <h2>SYNOPSIS</h2>
 <p> #include &lt;libhashkit/hashkit.h&gt;</p>
 <dl>
-<dt><code>uint32_t hashkit_default(const char</code><i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>)</dt>
-<dd>
-</dd><dt><code>uint32_t hashkit_fnv1_64(const char</code><i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>)</dt>
-<dd>
-</dd><dt><code>uint32_t hashkit_fnv1a_64(const char</code><i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>)</dt>
-<dd>
-</dd><dt><code>uint32_t hashkit_fnv1_32(const char</code><i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>)</dt>
-<dd>
-</dd><dt><code>uint32_t hashkit_fnv1a_32(const char</code><i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>)</dt>
-<dd>
-</dd><dt><code>uint32_t hashkit_crc32(const char</code><i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>)</dt>
-<dd>
-</dd><dt><code>uint32_t hashkit_hsieh(const char</code><i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>)</dt>
-<dd>
-</dd><dt><code>uint32_t hashkit_murmur(const char</code><i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>)</dt>
-<dd>
-</dd><dt><code>uint32_t hashkit_jenkins(const char</code><i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>)</dt>
-<dd>
-</dd><dt><code>uint32_t hashkit_md5(const char</code><i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>)</dt>
+<dt><code>uint32_t hashkit_default(const char</code><i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>)</dt>
+<dt><code>uint32_t hashkit_fnv1_64(const char</code><i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>)</dt>
+<dt><code>uint32_t hashkit_fnv1a_64(const char</code><i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>)</dt>
+<dt><code>uint32_t hashkit_fnv1_32(const char</code><i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>)</dt>
+<dt><code>uint32_t hashkit_fnv1a_32(const char</code><i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>)</dt>
+<dt><code>uint32_t hashkit_crc32(const char</code><i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>)</dt>
+<dt><code>uint32_t hashkit_hsieh(const char</code><i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>)</dt>
+<dt><code>uint32_t hashkit_murmur(const char</code><i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>)</dt>
+<dt><code>uint32_t hashkit_jenkins(const char</code><i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>)</dt>
+<dt><code>uint32_t hashkit_md5(const char</code><i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>)</dt>
 <dd>
 <p> Compile and link with -lhashkit</dd></dl>
 <h2>DESCRIPTION</h2>

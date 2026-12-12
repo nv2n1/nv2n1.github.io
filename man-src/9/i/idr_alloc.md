@@ -13,8 +13,7 @@ description: "idr_alloc – allocate new idr entry"
 <h2>Arguments</h2>
 <p><i>idr</i></p>
 <dl>
-<dd>
-</dd><dd>the (initialized) idr</dd></dl>
+<dd>the (initialized) idr</dd></dl>
 <p> <i>ptr</i></p>
 <dl>
 <dd>pointer to be associated with the new id</dd></dl>

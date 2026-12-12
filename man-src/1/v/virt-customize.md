@@ -24,18 +24,16 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 <p> Related tools include: <i><a href="/docs/linux/man/1-virt-sysprep/">virt-sysprep</a></i>(1) and <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display brief help.</dd>
 <dt><code>-a</code> file</dt>
-<dd>
-</dd><dt><code>&#8211;add</code> file</dt>
+<dt><code>--add</code> file</dt>
 <dd> Add <i>file</i> which should be a disk image from a virtual machine. </dd>
 <p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format</i> option.</p>
 <dt><code>-a</code> URI</dt>
-<dd>
-</dd><dt><code>&#8211;add</code> URI</dt>
+<dt><code>--add</code> URI</dt>
 <dd> Add a remote disk. The URI format is compatible with guestfish. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
-<dt><code>&#8211;attach</code> ISOFILE</dt>
+<dt><code>--attach</code> ISOFILE</dt>
 <dd> The given disk is attached to the libguestfs appliance. This is used to provide extra software repositories or other data for customization. </dd>
 <p> You probably want to ensure the volume(s) or filesystems in the attached disks are labelled (or use an ISO volume name) so that you can mount them by label in your run-scripts: </p>
 <pre>
@@ -43,28 +41,23 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
  mount LABEL=EXTRA /tmp/mount
 </pre>
 <p> You can have multiple <i>&#8211;attach</i> options, and the format can be any disk format (not just an ISO).</p>
-<dt><code>&#8211;attach-format</code> FORMAT</dt>
+<dt><code>--attach-format</code> FORMAT</dt>
 <dd> Specify the disk format for the next <i>&#8211;attach</i> option. The <tt>&quot;FORMAT&quot;</tt> is usually <tt>&quot;raw&quot;</tt> or <tt>&quot;qcow2&quot;</tt>. Use <tt>&quot;raw&quot;</tt> for ISOs.</dd>
-<dt><code>&#8211;colors</code></dt>
-<dd>
-</dd><dt><code>&#8211;colours</code></dt>
+<dt><code>--colors</code></dt>
+<dt><code>--colours</code></dt>
 <dd> Use ANSI colour sequences to colourize messages. This is the default when the output is a tty. If the output of the program is redirected to a file, ANSI colour sequences are disabled unless you use this option.</dd>
 <dt><code>-c</code> URI</dt>
-<dd>
-</dd><dt><code>&#8211;connect</code> URI</dt>
+<dt><code>--connect</code> URI</dt>
 <dd> If using libvirt, connect to the given <i></i><i>URI</i><i></i>. If omitted, then we connect to the default libvirt hypervisor. </dd>
 <p> If you specify guest block devices directly (<i>-a</i>), then libvirt is not used at all.</p>
 <dt><code>-d</code> guest</dt>
-<dd>
-</dd><dt><code>&#8211;domain</code> guest</dt>
+<dt><code>--domain</code> guest</dt>
 <dd> Add all the disks from the named libvirt guest. Domain UUIDs can be used instead of names.</dd>
 <dt><code>-n</code></dt>
-<dd>
-</dd><dt><code>&#8211;dry-run</code></dt>
+<dt><code>--dry-run</code></dt>
 <dd> Perform a read-only &#8220;dry run&#8221; on the guest. This runs the sysprep operation, but throws away any changes to the disk at the end.</dd>
-<dt><code>&#8211;format</code> raw|qcow2|..</dt>
-<dd>
-</dd><dt><code>&#8211;format</code> auto</dt>
+<dt><code>--format</code> raw|qcow2|..</dt>
+<dt><code>--format</code> auto</dt>
 <dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>&#8211;format auto</i> switches back to auto-detection for subsequent <i>-a</i> options. </dd>
 <p> For example: </p>
 <pre>
@@ -77,16 +70,14 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 <p> forces raw format (no auto-detection) for <i>disk.img</i> and reverts to auto-detection for <i>another.img</i>. </p>
 <p> If you have untrusted raw-format guest disk images, you should use this option to specify the disk format. This avoids a possible security problem with malicious guests (CVE-2010-3851).</p>
 <dt><code>-m</code> MB</dt>
-<dd>
-</dd><dt><code>&#8211;memsize</code> MB</dt>
+<dt><code>--memsize</code> MB</dt>
 <dd> Change the amount of memory allocated to <i>&#8211;run</i> scripts. Increase this if you find that <i>&#8211;run</i> scripts or the <i>&#8211;install</i> option are running out of memory. </dd>
 <p> The default can be found with this command: </p>
 <pre>
  guestfish get-memsize
 </pre>
-<dt><code>&#8211;network</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-network</code></dt>
+<dt><code>--network</code></dt>
+<dt><code>--no-network</code></dt>
 <dd> Enable or disable network access from the guest during the installation. </dd>
 <p> Enabled is the default. Use <i>&#8211;no-network</i> to disable access. </p>
 <p> The network only allows outgoing connections and has other minor limitations. See &#8220;NETWORK&#8221; in <i><a href="/docs/linux/man/1-virt-rescue/">virt-rescue</a></i>(1). </p>
@@ -107,28 +98,25 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 <dl>
 </dl>
 <dt><code>-q</code></dt>
-<dd>
-</dd><dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Don&#8217;t print log messages. </dd>
 <p> To enable detailed logging of individual file operations, use <i>-x</i>.</p>
-<dt><code>&#8211;smp</code> N</dt>
+<dt><code>--smp</code> N</dt>
 <dd> Enable N ≥ 2 virtual CPUs for <i>&#8211;run</i> scripts to use.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enable verbose messages for debugging.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version number and exit.</dd>
 <dt><code>-x</code></dt>
 <dd> Enable tracing of libguestfs API calls.</dd></dl>
 <h3>Customization options</h3>
 <dl>
-<dt><code>&#8211;chmod</code> PERMISSIONS:FILE</dt>
+<dt><code>--chmod</code> PERMISSIONS:FILE</dt>
 <dd> Change the permissions of <tt>&quot;FILE&quot;</tt> to <tt>&quot;PERMISSIONS&quot;</tt>. </dd>
 <p> <i>Note</i>: <tt>&quot;PERMISSIONS&quot;</tt> by default would be decimal, unless you prefix it with <tt>0</tt> to get octal, ie. use <tt>0700</tt> not <tt>700</tt>.</p>
-<dt><code>&#8211;commands-from-file</code> FILENAME</dt>
+<dt><code>--commands-from-file</code> FILENAME</dt>
 <dd> Read the customize commands from a file, one (and its arguments) each line. </dd>
 <p> Each line contains a single customization command and its arguments, for example: </p>
 <pre>
@@ -142,81 +130,81 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
    s/^OPT=.*/OPT=ok/
 </pre>
 <p> The commands are handled in the same order as they are in the file, as if they were specified as <i>&#8211;delete /some/file</i> on the command line.</p>
-<dt><code>&#8211;copy</code> SOURCE:DEST</dt>
+<dt><code>--copy</code> SOURCE:DEST</dt>
 <dd> Copy files or directories recursively inside the guest. </dd>
 <p> Wildcards cannot be used.</p>
-<dt><code>&#8211;copy-in</code> LOCALPATH:REMOTEDIR</dt>
+<dt><code>--copy-in</code> LOCALPATH:REMOTEDIR</dt>
 <dd> Copy local files or directories recursively into the disk image, placing them in the directory <tt>&quot;REMOTEDIR&quot;</tt> (which must exist). </dd>
 <p> Wildcards cannot be used.</p>
-<dt><code>&#8211;delete</code> PATH</dt>
+<dt><code>--delete</code> PATH</dt>
 <dd> Delete a file from the guest. Or delete a directory (and all its contents, recursively). </dd>
 <p> You can use shell glob characters in the specified path. Be careful to escape glob characters from the host shell, if that is required. For example: </p>
 <pre>
  virt-customize --delete '/var/log/*.log'.
 </pre>
 <p> See also: <i>&#8211;upload</i>, <i>&#8211;scrub</i>.</p>
-<dt><code>&#8211;edit</code> FILE:EXPR</dt>
+<dt><code>--edit</code> FILE:EXPR</dt>
 <dd> Edit <tt>&quot;FILE&quot;</tt> using the Perl expression <tt>&quot;EXPR&quot;</tt>. </dd>
 <p> Be careful to properly quote the expression to prevent it from being altered by the shell. </p>
 <p> Note that this option is only available when Perl 5 is installed. </p>
 <p> See &#8220;NON-INTERACTIVE EDITING&#8221; in <i><a href="/docs/linux/man/1-virt-edit/">virt-edit</a></i>(1).</p>
-<dt><code>&#8211;firstboot</code> SCRIPT</dt>
+<dt><code>--firstboot</code> SCRIPT</dt>
 <dd> Install <tt>&quot;SCRIPT&quot;</tt> inside the guest, so that when the guest first boots up, the script runs (as root, late in the boot process). </dd>
 <p> The script is automatically chmod +x after installation in the guest. </p>
 <p> The alternative version <i>&#8211;firstboot-command</i> is the same, but it conveniently wraps the command up in a single line script for you. </p>
 <p> You can have multiple <i>&#8211;firstboot</i> options. They run in the same order that they appear on the command line. </p>
 <p> Please take a look at &#8220;FIRST BOOT SCRIPTS&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for more information and caveats about the first boot scripts. </p>
 <p> See also <i>&#8211;run</i>.</p>
-<dt><code>&#8211;firstboot-command</code> &#8216;CMD+ARGS&#8216;</dt>
+<dt><code>--firstboot-command</code> &#8216;CMD+ARGS&#8216;</dt>
 <dd> Run command (and arguments) inside the guest when the guest first boots up (as root, late in the boot process). </dd>
 <p> You can have multiple <i>&#8211;firstboot</i> options. They run in the same order that they appear on the command line. </p>
 <p> Please take a look at &#8220;FIRST BOOT SCRIPTS&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for more information and caveats about the first boot scripts. </p>
 <p> See also <i>&#8211;run</i>.</p>
-<dt><code>&#8211;firstboot-install</code> PKG,PKG..</dt>
+<dt><code>--firstboot-install</code> PKG,PKG..</dt>
 <dd> Install the named packages (a comma-separated list). These are installed when the guest first boots using the guest&#8217;s package manager (eg. apt, yum, etc.) and the guest&#8217;s network connection. </dd>
 <p> For an overview on the different ways to install packages, see &#8220;INSTALLING PACKAGES&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1).</p>
-<dt><code>&#8211;hostname</code> HOSTNAME</dt>
+<dt><code>--hostname</code> HOSTNAME</dt>
 <dd> Set the hostname of the guest to <tt>&quot;HOSTNAME&quot;</tt>. You can use a dotted hostname.domainname (FQDN) if you want.</dd>
-<dt><code>&#8211;install</code> PKG,PKG..</dt>
+<dt><code>--install</code> PKG,PKG..</dt>
 <dd> Install the named packages (a comma-separated list). These are installed during the image build using the guest&#8217;s package manager (eg. apt, yum, etc.) and the host&#8217;s network connection. </dd>
 <p> For an overview on the different ways to install packages, see &#8220;INSTALLING PACKAGES&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1). </p>
 <p> See also <i>&#8211;update</i>, <i>&#8211;uninstall</i>.</p>
-<dt><code>&#8211;link</code> TARGET:LINK[:LINK..]</dt>
+<dt><code>--link</code> TARGET:LINK[:LINK..]</dt>
 <dd> Create symbolic link(s) in the guest, starting at <tt>&quot;LINK&quot;</tt> and pointing at <tt>&quot;TARGET&quot;</tt>.</dd>
-<dt><code>&#8211;mkdir</code> DIR</dt>
+<dt><code>--mkdir</code> DIR</dt>
 <dd> Create a directory in the guest. </dd>
 <p> This uses <tt>&quot;mkdir -p&quot;</tt> so any intermediate directories are created, and it also works if the directory already exists.</p>
-<dt><code>&#8211;move</code> SOURCE:DEST</dt>
+<dt><code>--move</code> SOURCE:DEST</dt>
 <dd> Move files or directories inside the guest. </dd>
 <p> Wildcards cannot be used.</p>
-<dt><code>&#8211;no-logfile</code></dt>
+<dt><code>--no-logfile</code></dt>
 <dd> Scrub <tt>&quot;builder.log&quot;</tt> (log file from build commands) from the image after building is complete. If you don&#8217;t want to reveal precisely how the image was built, use this option. </dd>
 <p> See also: &#8220;LOG FILE&#8221;.</p>
-<dt><code>&#8211;password</code> USER:SELECTOR</dt>
+<dt><code>--password</code> USER:SELECTOR</dt>
 <dd> Set the password for <tt>&quot;USER&quot;</tt>. (Note this option does <i>not</i> create the user account). </dd>
 <p> See &#8220;USERS AND PASSWORDS&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for the format of the <tt>&quot;SELECTOR&quot;</tt> field, and also how to set up user accounts.</p>
-<dt><code>&#8211;password-crypto</code> md5|sha256|sha512</dt>
+<dt><code>--password-crypto</code> md5|sha256|sha512</dt>
 <dd> When the virt tools change or set a password in the guest, this option sets the password encryption of that password to <tt>&quot;md5&quot;</tt>, <tt>&quot;sha256&quot;</tt> or <tt>&quot;sha512&quot;</tt>. </dd>
 <p> <tt>&quot;sha256&quot;</tt> and <tt>&quot;sha512&quot;</tt> require glibc ≥ 2.7 (check <i><a href="/docs/linux/man/3-crypt/">crypt</a></i>(3) inside the guest). </p>
 <p> <tt>&quot;md5&quot;</tt> will work with relatively old Linux guests (eg. RHEL 3), but is not secure against modern attacks. </p>
 <p> The default is <tt>&quot;sha512&quot;</tt> unless libguestfs detects an old guest that didn&#8217;t have support for SHA-512, in which case it will use <tt>&quot;md5&quot;</tt>. You can override libguestfs by specifying this option. </p>
 <p> Note this does not change the default password encryption used by the guest when you create new user accounts inside the guest. If you want to do that, then you should use the <i>&#8211;edit</i> option to modify <tt>&quot;/etc/sysconfig/authconfig&quot;</tt> (Fedora, RHEL) or <tt>&quot;/etc/pam.d/common-password&quot;</tt> (Debian, Ubuntu).</p>
-<dt><code>&#8211;root-password</code> SELECTOR</dt>
+<dt><code>--root-password</code> SELECTOR</dt>
 <dd> Set the root password. </dd>
 <p> See &#8220;USERS AND PASSWORDS&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for the format of the <tt>&quot;SELECTOR&quot;</tt> field, and also how to set up user accounts. </p>
 <p> Note: In virt-builder, if you <i>don&#8217;t</i> set <i>&#8211;root-password</i> then the guest is given a <i>random</i> root password.</p>
-<dt><code>&#8211;run</code> SCRIPT</dt>
+<dt><code>--run</code> SCRIPT</dt>
 <dd> Run the shell script (or any program) called <tt>&quot;SCRIPT&quot;</tt> on the disk image. The script runs virtualized inside a small appliance, chrooted into the guest filesystem. </dd>
 <p> The script is automatically chmod +x. </p>
 <p> If libguestfs supports it then a limited network connection is available but it only allows outgoing network connections. You can also attach data disks (eg. ISO files) as another way to provide data (eg. software packages) to the script without needing a network connection (<i>&#8211;attach</i>). You can also upload data files (<i>&#8211;upload</i>). </p>
 <p> You can have multiple <i>&#8211;run</i> options. They run in the same order that they appear on the command line. </p>
 <p> See also: <i>&#8211;firstboot</i>, <i>&#8211;attach</i>, <i>&#8211;upload</i>.</p>
-<dt><code>&#8211;run-command</code> &#8216;CMD+ARGS&#8216;</dt>
+<dt><code>--run-command</code> &#8216;CMD+ARGS&#8216;</dt>
 <dd> Run the command and arguments on the disk image. The command runs virtualized inside a small appliance, chrooted into the guest filesystem. </dd>
 <p> If libguestfs supports it then a limited network connection is available but it only allows outgoing network connections. You can also attach data disks (eg. ISO files) as another way to provide data (eg. software packages) to the script without needing a network connection (<i>&#8211;attach</i>). You can also upload data files (<i>&#8211;upload</i>). </p>
 <p> You can have multiple <i>&#8211;run-command</i> options. They run in the same order that they appear on the command line. </p>
 <p> See also: <i>&#8211;firstboot</i>, <i>&#8211;attach</i>, <i>&#8211;upload</i>.</p>
-<dt><code>&#8211;scrub</code> FILE</dt>
+<dt><code>--scrub</code> FILE</dt>
 <dd> Scrub a file from the guest. This is like <i>&#8211;delete</i> except that:</dd>
 <dl>
 <dl>
@@ -227,47 +215,47 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;selinux-relabel</code></dt>
+<dt><code>--selinux-relabel</code></dt>
 <dd> Relabel files in the guest so that they have the correct SELinux label. </dd>
 <p> This will attempt to relabel files immediately, but if the operation fails this will instead touch <i>/.autorelabel</i> on the image to schedule a relabel operation for the next time the image boots. </p>
 <p> You should only use this option for guests which support SELinux.</p>
-<dt><code>&#8211;sm-attach</code> SELECTOR</dt>
+<dt><code>--sm-attach</code> SELECTOR</dt>
 <dd> Attach to a pool using <tt>&quot;subscription-manager&quot;</tt>. </dd>
 <p> See &#8220;SUBSCRIPTION-MANAGER&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for the format of the <tt>&quot;SELECTOR&quot;</tt> field.</p>
-<dt><code>&#8211;sm-credentials</code> SELECTOR</dt>
+<dt><code>--sm-credentials</code> SELECTOR</dt>
 <dd> Set the credentials for <tt>&quot;subscription-manager&quot;</tt>. </dd>
 <p> See &#8220;SUBSCRIPTION-MANAGER&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for the format of the <tt>&quot;SELECTOR&quot;</tt> field.</p>
-<dt><code>&#8211;sm-register</code></dt>
+<dt><code>--sm-register</code></dt>
 <dd> Register the guest using <tt>&quot;subscription-manager&quot;</tt>. </dd>
 <p> This requires credentials being set using <i>&#8211;sm-credentials</i>.</p>
-<dt><code>&#8211;sm-remove</code></dt>
+<dt><code>--sm-remove</code></dt>
 <dd> Remove all the subscriptions from the guest using <tt>&quot;subscription-manager&quot;</tt>.</dd>
-<dt><code>&#8211;sm-unregister</code></dt>
+<dt><code>--sm-unregister</code></dt>
 <dd> Unregister the guest using <tt>&quot;subscription-manager&quot;</tt>.</dd>
-<dt><code>&#8211;ssh-inject</code> USER[:SELECTOR]</dt>
+<dt><code>--ssh-inject</code> USER[:SELECTOR]</dt>
 <dd> Inject an ssh key so the given <tt>&quot;USER&quot;</tt> will be able to log in over ssh without supplying a password. The <tt>&quot;USER&quot;</tt> must exist already in the guest. </dd>
 <p> See &#8220;SSH KEYS&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for the format of the <tt>&quot;SELECTOR&quot;</tt> field. </p>
 <p> You can have multiple <i>&#8211;ssh-inject</i> options, for different users and also for more keys for each user.</p>
-<dt><code>&#8211;timezone</code> TIMEZONE</dt>
+<dt><code>--timezone</code> TIMEZONE</dt>
 <dd> Set the default timezone of the guest to <tt>&quot;TIMEZONE&quot;</tt>. Use a location string like <tt>&quot;Europe/London&quot;</tt></dd>
-<dt><code>&#8211;touch</code> FILE</dt>
+<dt><code>--touch</code> FILE</dt>
 <dd> This command performs a <i><a href="/docs/linux/man/1-touch/">touch</a></i>(1)-like operation on <tt>&quot;FILE&quot;</tt>.</dd>
-<dt><code>&#8211;truncate</code> FILE</dt>
+<dt><code>--truncate</code> FILE</dt>
 <dd> This command truncates <tt>&quot;FILE&quot;</tt> to a zero-length file. The file must exist already.</dd>
-<dt><code>&#8211;truncate-recursive</code> PATH</dt>
+<dt><code>--truncate-recursive</code> PATH</dt>
 <dd> This command recursively truncates all files under <tt>&quot;PATH&quot;</tt> to zero-length.</dd>
-<dt><code>&#8211;uninstall</code> PKG,PKG..</dt>
+<dt><code>--uninstall</code> PKG,PKG..</dt>
 <dd> Uninstall the named packages (a comma-separated list). These are removed during the image build using the guest&#8217;s package manager (eg. apt, yum, etc.). Dependent packages may also need to be uninstalled to satisfy the request. </dd>
 <p> See also <i>&#8211;install</i>, <i>&#8211;update</i>.</p>
-<dt><code>&#8211;update</code></dt>
+<dt><code>--update</code></dt>
 <dd> Do the equivalent of <tt>&quot;yum update&quot;</tt>, <tt>&quot;apt-get upgrade&quot;</tt>, or whatever command is required to update the packages already installed in the template to their latest versions. </dd>
 <p> See also <i>&#8211;install</i>, <i>&#8211;uninstall</i>.</p>
-<dt><code>&#8211;upload</code> FILE:DEST</dt>
+<dt><code>--upload</code> FILE:DEST</dt>
 <dd> Upload local file <tt>&quot;FILE&quot;</tt> to destination <tt>&quot;DEST&quot;</tt> in the disk image. File owner and permissions from the original are preserved, so you should set them to what you want them to be in the disk image. </dd>
 <p> <tt>&quot;DEST&quot;</tt> could be the final filename. This can be used to rename the file on upload. </p>
 <p> If <tt>&quot;DEST&quot;</tt> is a directory name (which must already exist in the guest) then the file is uploaded into that directory, and it keeps the same name as on the local filesystem. </p>
 <p> See also: <i>&#8211;mkdir</i>, <i>&#8211;delete</i>, <i>&#8211;scrub</i>.</p>
-<dt><code>&#8211;write</code> FILE:CONTENT</dt>
+<dt><code>--write</code> FILE:CONTENT</dt>
 <dd> Write <tt>&quot;CONTENT&quot;</tt> to <tt>&quot;FILE&quot;</tt>.</dd></dl>
 <h2>SELINUX</h2>
 <p> For guests which make use of SELinux, special handling for them might be needed when using operations which create new files or alter existing ones. </p>

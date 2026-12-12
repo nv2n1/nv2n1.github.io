@@ -13,8 +13,7 @@ description: "piix_pata_prereset – prereset for PATA host controller"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>Target link</dd></dl>
+<dd>Target link</dd></dl>
 <p> <i>deadline</i></p>
 <dl>
 <dd>deadline jiffies for the operation</dd></dl>

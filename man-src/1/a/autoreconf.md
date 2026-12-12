@@ -10,31 +10,31 @@ description: "autoreconf – Update generated configuration files"
 
 <p> autoreconf &#8211; Update generated configuration files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>autoreconf</code> [<i>,OPTION/</i>]&#8230; [<i>,DIRECTORY/</i>]&#8230;</p>
+<p> <code>autoreconf</code> [<i>OPTION</i>]&#8230; [<i>DIRECTORY</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Run &#8216;autoconf&#8217; and, when needed, &#8216;aclocal&#8217;, &#8216;autoheader&#8217;, &#8216;automake&#8217;, &#8216;autopoint&#8217; (formerly &#8216;gettextize&#8217;), &#8216;libtoolize&#8217;, &#8216;intltoolize&#8217;, and &#8216;gtkdocize&#8217; to regenerate the GNU Build System files in specified DIRECTORIES and their subdirectories (defaulting to &#8216;.&#8217;). </p>
 <p> By default, it only remakes those files that are older than their sources. If you install new versions of the GNU Build System, you can make &#8216;autoreconf&#8217; remake all of the files by giving it the &#8216;&#8211;force&#8217; option.</p>
 <h3>Operation modes:</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> print this help, then exit</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> print version number, then exit</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> verbosely report processing</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> don&#8217;t remove temporary files</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd> consider all generated and standard files obsolete</dd>
-<dt><code>-i</code>, <code>&#8211;install</code></dt>
+<dt><code>-i</code>, <code>--install</code></dt>
 <dd> copy missing standard auxiliary files</dd>
-<dt><code>&#8211;no-recursive</code></dt>
+<dt><code>--no-recursive</code></dt>
 <dd> don&#8217;t rebuild sub-packages</dd>
-<dt><code>-s</code>, <code>&#8211;symlink</code></dt>
+<dt><code>-s</code>, <code>--symlink</code></dt>
 <dd> with <code>-i</code>, install symbolic links instead of copies</dd>
-<dt><code>-m</code>, <code>&#8211;make</code></dt>
+<dt><code>-m</code>, <code>--make</code></dt>
 <dd> when applicable, re-run ./configure &amp;&amp; make</dd>
-<dt><code>-W</code>, <code>&#8211;warnings</code>=<i>,CATEGORY/</i></dt>
+<dt><code>-W</code>, <code>--warnings</code>=<i>CATEGORY</i></dt>
 <dd> report the warnings falling in CATEGORY [syntax]</dd></dl>
 <h3>Warning categories include:</h3>
 <dl>
@@ -67,9 +67,9 @@ description: "autoreconf – Update generated configuration files"
 <p> The environment variable &#8216;WARNINGS&#8217; is honored. Some subtools might support other warning types, using &#8216;all&#8217; is encouraged.</p>
 <h3>Library directories:</h3>
 <dl>
-<dt><code>-B</code>, <code>&#8211;prepend-include</code>=<i>,DIR/</i></dt>
+<dt><code>-B</code>, <code>--prepend-include</code>=<i>DIR</i></dt>
 <dd> prepend directory DIR to search path</dd>
-<dt><code>-I</code>, <code>&#8211;include</code>=<i>,DIR/</i></dt>
+<dt><code>-I</code>, <code>--include</code>=<i>DIR</i></dt>
 <dd> append directory DIR to search path</dd></dl>
 <p> The environment variables AUTOCONF, ACLOCAL, AUTOHEADER, AUTOM4TE, AUTOMAKE, AUTOPOINT, GTKDOCIZE, INTLTOOLIZE, LIBTOOLIZE, M4, and MAKE are honored.</p>
 <h2>AUTHOR</h2>
@@ -85,6 +85,5 @@ description: "autoreconf – Update generated configuration files"
 <p> <code><a href="/docs/linux/man/1-autoconf/">autoconf</a></code>(1), <code><a href="/docs/linux/man/1-automake/">automake</a></code>(1), <code><a href="/docs/linux/man/1-autoreconf/">autoreconf</a></code>(1), <code><a href="/docs/linux/man/1-autoupdate/">autoupdate</a></code>(1), <code><a href="/docs/linux/man/1-autoheader/">autoheader</a></code>(1), <code><a href="/docs/linux/man/1-autoscan/">autoscan</a></code>(1), <code><a href="/docs/linux/man/1-config-guess/">config.guess</a></code>(1), <code><a href="/docs/linux/man/1-config-sub/">config.sub</a></code>(1), <code><a href="/docs/linux/man/1-ifnames/">ifnames</a></code>(1), <code><a href="/docs/linux/man/1-libtool/">libtool</a></code>(1). </p>
 <p> The full documentation for <code>autoreconf</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>autoreconf</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info autoreconf</code></dd></dl>
+<dd> <code>info autoreconf</code></dd></dl>
 <p> should give you access to the complete manual. </p>

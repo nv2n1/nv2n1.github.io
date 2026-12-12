@@ -4,6 +4,7 @@ name: "sock_alloc"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sock_alloc/"
+description: "sock_alloc - allocate a socket"
 ---
 
 sock_alloc - allocate a socket
@@ -15,7 +16,7 @@ sock_alloc - allocate a socket
 <h2>Arguments</h2>
 
 <i>void</i>
-<dl><dd></dd><dd>no arguments</dd></dl>
+<dl><dd>no arguments</dd></dl>
 
 <h2>Description</h2>
 

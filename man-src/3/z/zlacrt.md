@@ -22,7 +22,7 @@ description: "zlacrt.f –"
  ( c s )( x ) ==&gt; ( x )
  ( -s c )( y ) ( y )
  where c and s are complex and the vectors x and y are complex.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -49,7 +49,7 @@ description: "zlacrt.f –"
  C and S define the matrix
  [ C S ].
  [ -S C ]</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

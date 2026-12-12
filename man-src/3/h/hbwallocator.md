@@ -36,13 +36,13 @@ Link with - lmemkind
  hbw::allocator&lt;T&gt;::pointer hbw::allocator&lt;T&gt;::allocate(hbw::allocator&lt;T&gt;::size_type n, const void * = 0) allocates high bandwidth memory using <i>hbw_malloc().</i> Throw <i>std::bad_alloc</i> when:<br/>
  <i>n</i> = 0,<br/>
  <i>n</i> &gt; max_size()<i>,</i><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>or there is not enough memory to satisfy the request.</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>or there is not enough memory to satisfy the request.</p>
 <p> void hbw::allocator&lt;T&gt;::deallocate(hbw::allocator&lt;T&gt;::pointer p, hbw::allocator&lt;T&gt;::size_type n) deallocates memory associated with pointer returned by <i>allocate()</i> using <i>hbw_free().</i> </p>
 <p> To find out more about <i>hbw_malloc()</i> and <i>hbw_free()</i> read <a href="/docs/linux/man/3-hbwmalloc/">hbwmalloc</a>(3) man page. </p>
 <h2>ERRORS</h2>
 <dl>
 <dt>The same as described in ERRORS section of <a href="/docs/linux/man/3-hbwmalloc/">hbwmalloc</a>(3) man page.</dt>
-<dd></dd></dl>
+</dl>
 <h2>NOTES</h2>
 <p> The <i>hbw::allocator&lt;T&gt;</i> behavior depends on hbwmalloc heap management policy. To get and set the policy please use <i>hbw_get_policy()</i> and <i>hbw_set_policy()</i> respectively.</p>
 <h2>COPYRIGHT</h2>

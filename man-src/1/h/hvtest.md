@@ -21,8 +21,7 @@ description: "hvtest – test cases for QDBM Hovel"
 <dd> Retrieve records of the database above.</dd></dl>
 <p> Options feature the following. </p>
 <dl>
-<dt>
-</dt><dd> <code>-qdbm</code> : use `gdbm_open2&#8242; and open the handle as Curia.<br/>
+<dd> <code>-qdbm</code> : use `gdbm_open2&#8242; and open the handle as Curia.<br/>
  <code>-s</code> : make the file sparse.</dd></dl>
 <p> This command returns 0 on success, another on failure. </p>
 <h2>SEE ALSO</h2>

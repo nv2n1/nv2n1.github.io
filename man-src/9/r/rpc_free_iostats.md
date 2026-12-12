@@ -4,6 +4,7 @@ name: "rpc_free_iostats"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_free_iostats/"
+description: "rpc_free_iostats - release an rpc_iostats structure"
 ---
 
 rpc_free_iostats - release an rpc_iostats structure
@@ -15,7 +16,7 @@ rpc_free_iostats - release an rpc_iostats structure
 <h2>Arguments</h2>
 
 <i>stats</i>
-<dl><dd></dd><dd>doomed rpc_iostats structure</dd></dl>
+<dl><dd>doomed rpc_iostats structure</dd></dl>
 
 <h2>Copyright</h2>
 

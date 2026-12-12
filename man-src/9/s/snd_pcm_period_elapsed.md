@@ -4,6 +4,7 @@ name: "snd_pcm_period_elapsed"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_period_elapsed/"
+description: "snd_pcm_period_elapsed - update the pcm status for the next period"
 ---
 
 snd_pcm_period_elapsed - update the pcm status for the next period
@@ -15,7 +16,7 @@ snd_pcm_period_elapsed - update the pcm status for the next period
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>the pcm substream instance</dd></dl>
+<dl><dd>the pcm substream instance</dd></dl>
 
 <h2>Description</h2>
 

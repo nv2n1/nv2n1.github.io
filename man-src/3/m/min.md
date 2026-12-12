@@ -85,7 +85,6 @@ description: "QuantLib::GeneralStatistics – Statistics tool."
 <p> adds a datum to the set, possibly with a weight </p>
 <p> <code>Precondition:</code></p>
 <dl>
-<dt>
-</dt><dd> weights must be positive or null</dd></dl>
+<dd> weights must be positive or null</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for QuantLib from the source code. </p>

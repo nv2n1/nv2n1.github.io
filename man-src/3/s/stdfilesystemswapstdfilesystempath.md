@@ -4,6 +4,7 @@ name: "stdfilesystemswapstdfilesystempath"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemswapstdfilesystempath/"
+description: "std::filesystem::swap(std::filesystem::path) - std::filesystem::swap(std::filesystem::path)"
 ---
 
 std::filesystem::swap(std::filesystem::path) - std::filesystem::swap(std::filesystem::path)
@@ -24,5 +25,5 @@ lhs, rhs - paths whose states to swap
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps two paths 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps two paths 
 swap <i>(public member function)</i> 

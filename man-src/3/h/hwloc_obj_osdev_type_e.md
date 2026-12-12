@@ -73,8 +73,7 @@ description: "hwlocality_object_types – Object Types"
 <p> Type of topology object. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Do not rely on the ordering or completeness of the values as new ones may be defined in the future! If you need to compare types, use <code>hwloc_compare_types()</code> instead.</dd></dl>
+<dd> Do not rely on the ordering or completeness of the values as new ones may be defined in the future! If you need to compare types, use <code>hwloc_compare_types()</code> instead.</dd></dl>
 <p> <code>Enumerator</code></p>
 <dl>
 <dt><i>HWLOC_OBJ_SYSTEM </i></dt>
@@ -108,8 +107,7 @@ description: "hwlocality_object_types – Object Types"
 <p> Compare the depth of two object types. Types shouldn&#8217;t be compared as they are, since newer ones may be added in the future. This function returns less than, equal to, or greater than zero respectively if type1 objects usually include type2 objects, are the same as type2 objects, or are included in type2 objects. If the types can not be compared (because neither is usually contained in the other), <code>HWLOC_TYPE_UNORDERED</code> is returned. Object types containing CPUs can always be compared (usually, a system contains machines which contain nodes which contain packages which contain caches, which contain cores, which contain processors). </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>HWLOC_OBJ_PU</code> will always be the deepest. </dd>
+<dd> <code>HWLOC_OBJ_PU</code> will always be the deepest. </dd>
 <p> This does not mean that the actual topology will respect that order: e.g. as of today cores may also contain caches, and packages may also contain nodes. This is thus just to be seen as a fallback comparison method.</dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for Hardware Locality (hwloc) from the source code. </p>

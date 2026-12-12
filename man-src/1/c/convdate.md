@@ -12,7 +12,7 @@ description: "convdate – Convert to/from RFC 5322 dates and seconds since epoc
 <h2>SYNOPSIS</h2>
 <p> <code>convdate</code> [<code>-dhl</code>] [<code>-c</code> | <code>-n</code> | <code>-s</code>] [<i>date</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
-<p> <code>convdate</code> translates the date/time strings given on the command line, outputting the results one to a line. The input can either be a date in RFC&nbsp;<wbr>5322 format (accepting the variations on that format that <i><a href="/docs/linux/man/8-innd/">innd</a></i>(8) is willing to accept), or the number of seconds since epoch (if <code>-c</code> is given). The output is either <i><a href="/docs/linux/man/3-ctime/">ctime</a></i>(3) results, the number of seconds since epoch, or a Usenet Date: header, depending on the options given. </p>
+<p> <code>convdate</code> translates the date/time strings given on the command line, outputting the results one to a line. The input can either be a date in RFC&nbsp;5322 format (accepting the variations on that format that <i><a href="/docs/linux/man/8-innd/">innd</a></i>(8) is willing to accept), or the number of seconds since epoch (if <code>-c</code> is given). The output is either <i><a href="/docs/linux/man/3-ctime/">ctime</a></i>(3) results, the number of seconds since epoch, or a Usenet Date: header, depending on the options given. </p>
 <p> If <i>date</i> is not given, <code>convdate</code> outputs the current date.</p>
 <h2>OPTIONS</h2>
 <dl>
@@ -27,7 +27,7 @@ description: "convdate – Convert to/from RFC 5322 dates and seconds since epoc
 <dt><code>-n</code></dt>
 <dd> Rather than outputting the results of <i><a href="/docs/linux/man/3-ctime/">ctime</a></i>(3) or a Date: header, output each date given as the number of seconds since epoch (a time_t). This option doesn&#8217;t make sense in combination with <code>-d</code>.</dd>
 <dt><code>-s</code></dt>
-<dd> Pass each given date to the RFC&nbsp;<wbr>5322 date parser and print the results of <i><a href="/docs/linux/man/3-ctime/">ctime</a></i>(3) (or a Date: header if <code>-d</code> is given). This is the default behavior.</dd></dl>
+<dd> Pass each given date to the RFC&nbsp;5322 date parser and print the results of <i><a href="/docs/linux/man/3-ctime/">ctime</a></i>(3) (or a Date: header if <code>-d</code> is given). This is the default behavior.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Most of these examples are taken, with modifications from the original man page dating from 1991 and were run in the EST/EDT time zone. </p>
 <pre>

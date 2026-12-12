@@ -13,16 +13,16 @@ description: "pmdarsyslog – rsyslog (reliable and extended syslog) PMDA"
 <p> <code>pmdarsyslog</code> is a Performance Metrics Domain Agent (PMDA) which exports metric values from the <code><a href="/docs/linux/man/8-rsyslogd/">rsyslogd</a></code>(8) server. Further details about rsyslog can be found at <a rel="nofollow" href="http://www.rsyslog.com/.">http://www.rsyslog.com/.</a></p>
 <h2>INSTALLATION</h2>
 <p> If you want access to the names and values for the rsyslog performance metrics, do the following as root: </p>
-<p>#&nbsp;<wbr>cd&nbsp;<wbr>$PCP_PMDAS_DIR/rsyslog </p>
-<p>#&nbsp;<wbr>./Install </p>
+<p>#&nbsp;cd&nbsp;$PCP_PMDAS_DIR/rsyslog </p>
+<p>#&nbsp;./Install </p>
 <p> To uninstall, do the following as root: </p>
-<p>#&nbsp;<wbr>cd&nbsp;<wbr>$PCP_PMDAS_DIR/rsyslog </p>
-<p>#&nbsp;<wbr>./Remove </p>
+<p>#&nbsp;cd&nbsp;$PCP_PMDAS_DIR/rsyslog </p>
+<p>#&nbsp;./Remove </p>
 <p> <code>pmdarsyslog</code> is launched by <code><a href="/docs/linux/man/1-pmcd/">pmcd</a></code>(1) and should never be executed directly. The Install and Remove scripts notify <code><a href="/docs/linux/man/1-pmcd/">pmcd</a></code>(1) when the agent is installed or removed. </p>
 <p> In order to use this agent, rsyslog stats gathering must be enabled. This is done by adding the lines: </p>
 <p>$ModLoad impstats </p>
-<p>$PStatsInterval 5&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>log every 5 seconds </p>
-<p>syslog.info&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|/var/log/pcp/rsyslog/stats </p>
+<p>$PStatsInterval 5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;log every 5 seconds </p>
+<p>syslog.info&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|/var/log/pcp/rsyslog/stats </p>
 <p> to your <i><a href="/docs/linux/man/5-rsyslog-conf/">rsyslog.conf</a></i>(5) configuration file after installing the PMDA. Take care to ensure the syslog.info messages do not get logged in any other file, as this could unexpectedly fill your filesystem. Syntax useful for this is syslog.!=info for explicitly excluding these.</p>
 <h2>FILES</h2>
 <dl>

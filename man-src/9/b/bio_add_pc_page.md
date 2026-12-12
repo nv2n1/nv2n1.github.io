@@ -4,6 +4,7 @@ name: "bio_add_pc_page"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bio_add_pc_page/"
+description: "bio_add_pc_page - attempt to add page to bio"
 ---
 
 bio_add_pc_page - attempt to add page to bio
@@ -15,7 +16,7 @@ bio_add_pc_page - attempt to add page to bio
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>the target queue</dd></dl>
+<dl><dd>the target queue</dd></dl>
  
 
  <i>bio</i>

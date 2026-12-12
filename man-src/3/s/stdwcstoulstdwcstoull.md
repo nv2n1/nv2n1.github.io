@@ -56,15 +56,15 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;Parsing L&#8217;10 200000000000000000000000000000 30 40&#8242;:<br/>
-&nbsp;<wbr>&nbsp;&#8217;10&#8217; -&gt; 10<br/>
-&nbsp;<wbr>&nbsp;&#8216; 200000000000000000000000000000&#8217; -&gt; range error, got 18446744073709551615<br/>
-&nbsp;<wbr>&nbsp;&#8216; 30&#8217; -&gt; 30<br/>
-&nbsp;<wbr>&nbsp;&#8216; 40&#8217; -&gt; 40</p>
+<p>&nbsp;&nbsp;Parsing L&#8217;10 200000000000000000000000000000 30 40&#8242;:<br/>
+&nbsp;&nbsp;&#8217;10&#8217; -&gt; 10<br/>
+&nbsp;&nbsp;&#8216; 200000000000000000000000000000&#8217; -&gt; range error, got 18446744073709551615<br/>
+&nbsp;&nbsp;&#8216; 30&#8217; -&gt; 30<br/>
+&nbsp;&nbsp;&#8216; 40&#8217; -&gt; 40</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a byte string to an unsigned integer value<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a byte string to an unsigned integer value<br/>
 strtoul <i>(function)</i><br/>
 strtoull<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a wide string to an integer value<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a wide string to an integer value<br/>
 wcstol <i>(function)</i><br/>
 wcstoll </p>

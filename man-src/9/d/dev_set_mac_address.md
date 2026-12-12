@@ -4,6 +4,7 @@ name: "dev_set_mac_address"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_set_mac_address/"
+description: "dev_set_mac_address - Change Media Access Control Address"
 ---
 
 dev_set_mac_address - Change Media Access Control Address
@@ -15,7 +16,7 @@ dev_set_mac_address - Change Media Access Control Address
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
  
 
  <i>sa</i>

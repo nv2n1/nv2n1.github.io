@@ -4,6 +4,7 @@ name: "skb_get_timestamp"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_get_timestamp/"
+description: "skb_get_timestamp - get timestamp from a skb"
 ---
 
 skb_get_timestamp - get timestamp from a skb
@@ -15,7 +16,7 @@ skb_get_timestamp - get timestamp from a skb
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>skb to get stamp from</dd></dl>
+<dl><dd>skb to get stamp from</dd></dl>
  
 
  <i>stamp</i>

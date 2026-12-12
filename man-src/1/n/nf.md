@@ -15,8 +15,7 @@ description: "fmt-ptrn – A simple template system"
 <p> New is a template system, especially useful in conjunction with a simple text editor such as vi. The user maintains templates which may contain format strings. At run time, nf replaces the format strings in a template with appropriate values to create a new file. </p>
 <p> For example, given the following template: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 //   FILE: %%(FILE)
 // AUTHOR: %%(FULLNAME)
@@ -27,8 +26,7 @@ description: "fmt-ptrn – A simple template system"
 </dd></dl>
 <p> nf will create: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 //   FILE: foo.cpp
 // AUTHOR: W. Michael Petullo

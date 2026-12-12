@@ -12,29 +12,29 @@ description: "knoptm – Daemon in charge to remove firewall rules."
 <p><code>knoptm</code> is a daemon that removes rule entries from the iptables or ipfw policies to which fwknop has added access rules for legitimate fwknop PK/SPA clients. This daemon runs in all authentication modes supported by fwknopd (both port knocking and SPA), and enforces rule timeouts that defined by the <i>/etc/fwknop/access.conf</i> file. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-c</code>, <code>&#8211;config&nbsp;<wbr>&lt;config-file&gt;</code></dt>
-<dd>When run as a daemon <code>knoptm</code> references the file <code>/etc/fwknop/fwknop.conf</code> for various run-time configuration variables. The path to this file can be changed through the use of the <code>&#8211;config</code> command line option.</dd>
-<dt><code>-i</code>, <code>&#8211;interface</code></dt>
+<dt><code>-c</code>, <code>--config&nbsp;&lt;config-file&gt;</code></dt>
+<dd>When run as a daemon <code>knoptm</code> references the file <code>/etc/fwknop/fwknop.conf</code> for various run-time configuration variables. The path to this file can be changed through the use of the <code>--config</code> command line option.</dd>
+<dt><code>-i</code>, <code>--interface</code></dt>
 <dd>Specify the interface that <code>fwknopd</code> sniffs to acquire packet data. This is used for running interface checks, such as checking whether the interface has been deleted and recreated (e.g. ppp restart for a VPN connection). The <code>fwknopd</code> daemon passes this argument on the <code>knoptm</code> command line.</dd>
-<dt><code>&#8211;Debug-to-file&nbsp;<wbr>&lt;file&gt;</code></dt>
+<dt><code>--Debug-to-file&nbsp;&lt;file&gt;</code></dt>
 <dd>Allow the user to collect outputs from the knoptm daemon by writing debug informations to a specific file.</dd>
-<dt><code>&#8211;firewall-type&nbsp;<wbr>&lt;firewall&gt;</code></dt>
+<dt><code>--firewall-type&nbsp;&lt;firewall&gt;</code></dt>
 <dd>Manually specify the firewall type from the command line.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Display usage information and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;Version</code></dt>
+<dt><code>-V</code>, <code>--Version</code></dt>
 <dd>Display version information and exit.</dd>
-<dt><code>&#8211;Lib-dir&nbsp;<wbr>&lt;directory&gt;</code></dt>
+<dt><code>--Lib-dir&nbsp;&lt;directory&gt;</code></dt>
 <dd>Path to the perl modules directory (not usually necessary).</dd>
-<dt><code>-l</code>, <code> &#8211;locale&nbsp;<wbr>&lt;locale&gt;</code></dt>
+<dt><code>-l</code>, <code> --locale&nbsp;&lt;locale&gt;</code></dt>
 <dd>Provide a locale setting other than the default &quot;C&quot; locale.</dd>
-<dt><code>&#8211;no-locale</code></dt>
+<dt><code>--no-locale</code></dt>
 <dd>Do not set the locale at all so that the default system locale will apply.</dd>
-<dt><code>&#8211;no-logs</code></dt>
+<dt><code>--no-logs</code></dt>
 <dd>Do not generate any log output or emails (fwknop_test.pl uses this).</dd>
-<dt><code>&#8211;no-voluntary-exits</code></dt>
+<dt><code>--no-voluntary-exits</code></dt>
 <dd>Disregard ENABLE_VOLUNTARY_EXITS setting. This way fwknopd/knoptm is not allowed to be restarted periodically according to EXIT_INTERVAL.</dd>
-<dt><code>-O</code>, <code>&#8211;Override-config&nbsp;<wbr>&lt;file&gt;</code></dt>
+<dt><code>-O</code>, <code>--Override-config&nbsp;&lt;file&gt;</code></dt>
 <dd>Override config variable values that are normally read from the /etc/fwknop/fwknop.conf file with values from the specified file. Multiple override config files can be given as a comma separated list. </dd>
 </dl>
 <h2>Diagnostics</h2>

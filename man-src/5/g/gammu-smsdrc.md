@@ -49,7 +49,7 @@ description: "gammu-smsdrc – gammu-smsd(1) configuration file"
  <code>no</code> &#8211; no delivery reports Default is &#8216;no&#8217;.</dd>
 <dt><code>DeliveryReportDelay</code></dt>
 <dd>Delay in seconds how long is still delivery report considered valid. This depends on brokeness of your network (delivery report should have same timestamp as sent message). Increase this if delivery reports are not paired with sent messages.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> Default is 600 (10 minutes).</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Default is 600 (10 minutes).</dd>
 <dt><code>PhoneID</code></dt>
 <dd>String with info about phone used for sending/receiving. This can be useful if you want to run several SMS daemons. When you set PhoneID, all messages (including injected ones) will be marked by this string and it allow more SMS daemons to share single database. This option has actually no effect of FILES backend service.</dd>
 <dt><code>RunOnReceive</code></dt>
@@ -128,9 +128,9 @@ number1 = 666</pre>
 <h2>Reporting Bugs</h2>
 <p>Please report bugs to &lt;<a rel="nofollow" href="http://bugs.cihar.com">http://bugs.cihar.com</a>&gt;. </p>
 <p> Before reporting a bug, please enable verbose logging in SMSD configuration: </p>
-<p>&nbsp;<wbr>[gammu]<br/>
-&nbsp;<wbr>logformat&nbsp;<wbr>=&nbsp;<wbr>textall </p>
-<p>&nbsp;<wbr>[smsd]<br/>
-&nbsp;<wbr>debuglevel&nbsp;<wbr>=&nbsp;<wbr>255<br/>
-&nbsp;<wbr>logfile&nbsp;<wbr>=&nbsp;<wbr>smsd.log </p>
+<p>&nbsp;[gammu]<br/>
+&nbsp;logformat&nbsp;=&nbsp;textall </p>
+<p>&nbsp;[smsd]<br/>
+&nbsp;debuglevel&nbsp;=&nbsp;255<br/>
+&nbsp;logfile&nbsp;=&nbsp;smsd.log </p>
 <p> and include this verbose log within bug report.</p>

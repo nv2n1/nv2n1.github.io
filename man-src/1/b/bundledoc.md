@@ -10,7 +10,7 @@ description: "bundledoc – bundle all the files needed by a LaTeX document"
 
 <p> bundledoc &#8211; bundle all the files needed by a LaTeX document </p>
 <h2>SYNOPSIS</h2>
-<p> bundledoc [<code>&#8211;version</code>] [<code>&#8211;help</code>] [<code>&#8212;</code>[<code>no</code>]<code>verbose</code>] [<code>&#8211;texfile</code>=<i>file.tex</i>] [<code>&#8211;directory</code>=<i>directory</i>] [<code>&#8212;</code>[<code>no</code>]<code>localonly</code>] [<code>&#8211;exclude</code>=<i>string</i>] [<code>&#8211;include</code>=<i>filespec</i>] [<code>&#8211;manifest</code>=<i>file</i>] [<code>&#8212;</code><code>listdeps</code>=[yes|no|only|rel]&#8230;] [<code>&#8212;</code>[<code>no</code>]<code>keepdirs</code>] [<code>&#8211;config</code>=<i>file.cfg</i>] <i>file.dep</i></p>
+<p> bundledoc [<code>--version</code>] [<code>--help</code>] [<code>&#8212;</code>[<code>no</code>]<code>verbose</code>] [<code>--texfile</code>=<i>file.tex</i>] [<code>--directory</code>=<i>directory</i>] [<code>&#8212;</code>[<code>no</code>]<code>localonly</code>] [<code>--exclude</code>=<i>string</i>] [<code>--include</code>=<i>filespec</i>] [<code>--manifest</code>=<i>file</i>] [<code>&#8212;</code><code>listdeps</code>=[yes|no|only|rel]&#8230;] [<code>&#8212;</code>[<code>no</code>]<code>keepdirs</code>] [<code>--config</code>=<i>file.cfg</i>] <i>file.dep</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>bundledoc</code> is a post-processor for the <code>snapshot</code> package that bundles together all the classes, packages, and files needed to build a given LaTeX document. It reads the <i>.dep</i> file that <code>snapshot</code> produces, finds each of the files mentioned therein, and packages them into a single archive file (e.g., a <i>.tar.gz</i> file), suitable for moving across systems, transmitting to a colleague, etc. </p>
 <p> As the simplest example possible, consider a LaTeX file called, say, <i>hello.tex</i>: </p>
@@ -31,25 +31,25 @@ description: "bundledoc – bundle all the files needed by a LaTeX document"
 <p> In the following descriptions, <i>somefile</i> refers to the name of your main LaTeX document (no extension). </p>
 <p> <code>bundledoc</code> requires the name of the dependency file produced by <code>snapshot</code>, normally <i>somefile</i><i>.dep</i>). (For convenience, the file can be specified without its <i>.dep</i> extension.) The following options may also be given:</p>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Output the <code>bundledoc</code> script&#8217;s version number. This overrides all of the remaining options.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Give a brief usage message. This overrides all of the remaining options.</dd>
 <dt><code>&#8212;</code>[<code>no</code>]<code>verbose</code> (default: &quot;noverbose&quot;)</dt>
 <dd> <code>bundledoc</code> normally does not output anything except error messages. With <tt>&quot;--verbose&quot;</tt>, it outputs copious status messages.</dd>
-<dt><code>&#8211;texfile</code>=<i>main .tex file</i> (default: <i>somefile</i><i>.tex</i>)</dt>
+<dt><code>--texfile</code>=<i>main .tex file</i> (default: <i>somefile</i><i>.tex</i>)</dt>
 <dd> <code>snapshot</code>&#8216;s dependency file does not list the main LaTeX file (the one that gets passed to <code>latex</code>). In order for <code>bundledoc</code> to find and bundle that file, <code>bundledoc</code> assumes it has the same name as the <code>snapshot</code> dependency file but with a <i>.tex</i> extension. If this is not the case, then use <tt>&quot;--texfile&quot;</tt> to specify the correct filename.</dd>
-<dt><code>&#8211;directory</code>=<i>archive directory</i> (default: <i>somefile</i>)</dt>
+<dt><code>--directory</code>=<i>archive directory</i> (default: <i>somefile</i>)</dt>
 <dd> When <code>bundledoc</code> creates an archive (e.g., a <i>.tar</i> or <i>.zip</i> file) containing the document&#8217;s files, it puts all of them in a directory to avoid cluttering the current directory with files. If the given dependency file is called <i>somefile</i><i>.dep</i> then the resulting archive will, by default, store all the dependent files in a <i>somefile</i> directory. To change the directory name use the <tt>&quot;--directory&quot;</tt> option.</dd>
 <dt><code>&#8212;</code>[<code>no</code>]<code>localonly</code> (default: &quot;nolocalonly&quot;)</dt>
 <dd> Although <code>bundledoc</code> normally archives all of the files named in the <i>.dep</i> file, the <tt>&quot;--localonly&quot;</tt> option tells <code>bundledoc</code> to exclude all files located in a directory other than the <i>.tex</i> file&#8217;s directory or one of its subdirectories.</dd>
-<dt><code>&#8211;exclude</code>=<i>string</i> (default: <i>none</i>)</dt>
+<dt><code>--exclude</code>=<i>string</i> (default: <i>none</i>)</dt>
 <dd> While <tt>&quot;--localonly&quot;</tt> causes files outside of the <i>.tex</i> file&#8217;s directory tree to be omitted from the archive, <tt>&quot;--exclude&quot;</tt> provides finer-grained control over files to omit from the archive. The <tt>&quot;--exclude&quot;</tt> option, which can be specified repeatedly on the command line, causes all files whose name contains <i>string</i> to be omitted from the archive.</dd>
-<dt><code>&#8211;include</code>=<i>filespec</i> (default: <i>none</i>)</dt>
+<dt><code>--include</code>=<i>filespec</i> (default: <i>none</i>)</dt>
 <dd> The <tt>&quot;--include&quot;</tt> option, which can be specified repeatedly on the command line, instructs <code>bundledoc</code> to include in the archive all of the files matching <i>filespec</i>, even if they&#8217;re not referenced in the <i>.dep</i> file.</dd>
-<dt><code>&#8211;manifest</code>=<i>manifest file</i> (default: <i></i><i>MANIFEST</i><i></i>)</dt>
+<dt><code>--manifest</code>=<i>manifest file</i> (default: <i></i><i>MANIFEST</i><i></i>)</dt>
 <dd> In addition to the dependent files, <code>bundledoc</code> includes in the archive file one extra file called, by default, &#8220;<i></i><i>MANIFEST</i><i></i>&#8221;. <i></i><i>MANIFEST</i><i></i> is a text file that lists the original filenames of all the dependencies. To change the filename from &#8220;<i></i><i>MANIFEST</i><i></i>&#8221; to something else, use the <tt>&quot;--manifest&quot;</tt> option. As a special case, <tt>&quot;--manifest=&quot;&quot;&quot;</tt> tells <code>bundledoc</code> not to include a manifest file at all.</dd>
-<dt><code>&#8211;listdeps</code>=[yes|no|only|rel]&#8230;] (default: &quot;no&quot;)</dt>
+<dt><code>--listdeps</code>=[yes|no|only|rel]&#8230;] (default: &quot;no&quot;)</dt>
 <dd> <tt>&quot;--listdeps&quot;</tt> accepts one or more of <tt>&quot;yes&quot;</tt>, <tt>&quot;no&quot;</tt>, <tt>&quot;only&quot;</tt>, or <tt>&quot;rel&quot;</tt> as a comma-separated list. As long as <tt>&quot;no&quot;</tt> does not appear in this list, <code>bundledoc</code> outputs all of the main LaTeX file&#8217;s dependencies. If the list contains <tt>&quot;rel&quot;</tt>, then <code>bundledoc</code> outputs the list of dependencies with relative pathnames. If the list contains <tt>&quot;only&quot;</tt>, then <code>bundledoc</code> exits after displaying the list, without producing an archive.</dd>
 <dt><code>&#8212;</code>[<code>no</code>]<code>keepdirs</code> (default: &quot;nokeepdirs&quot;)</dt>
 <dd> Normally, the archive file that <code>bundledoc</code> produces contains a single directory &#8212; and subdirectories, if the document refers explicitly to them &#8212; in which all the dependent files lie. If <tt>&quot;--keepdirs&quot;</tt> is specified, all the dependent files are stored with their original pathnames. For example, if <i>somefile.tex</i> depends on <i>figures/somefigure.eps</i>, <i>article.cls</i>, and <i>snapshot.sty</i>, then the <i>somefile</i> archive will normally contain the following files:</dd>
@@ -67,8 +67,7 @@ description: "bundledoc – bundle all the files needed by a LaTeX document"
 <dd> <i>somefile/MANIFEST</i></dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> However, <tt>&quot;--keepdirs&quot;</tt> will cause the <i>somefile</i> archive to contain the following sorts of filenames instead:</p>
 </dd><dl>
 <dt>&bull;</dt>
@@ -81,10 +80,9 @@ description: "bundledoc – bundle all the files needed by a LaTeX document"
 <dd> <i>usr/share/texmf/tex/latex/snapshot/snapshot.sty</i></dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <tt>&quot;--directory&quot;</tt> is not used when <tt>&quot;--keepdirs&quot;</tt> is in effect. In addition, no manifest file is written to the archive file as it contains redundant information.</dd></dl>
-<dt><code>&#8211;config</code>=<i>configuration file</i> (default: &lt;none&gt;)</dt>
+<dt><code>--config</code>=<i>configuration file</i> (default: &lt;none&gt;)</dt>
 <dd> The <tt>&quot;--config&quot;</tt> option is used to point <code>bundledoc</code> to the appropriate configuration (<i>.cfg</i>) file for your TeX distribution and operating system. <code>bundledoc</code> comes with a few configuration files and it&#8217;s easy to write more. See &#8220;CONFIGURATION FILES&#8221; (below) for a description of the configuration file format. For convenience, the file can be specified without its <i>.cfg</i> extension.</dd></dl>
 <h2>CONFIGURATION FILES</h2>
 <h3>Format</h3>

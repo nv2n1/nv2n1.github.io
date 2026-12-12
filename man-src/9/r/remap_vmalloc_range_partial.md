@@ -13,8 +13,7 @@ description: "remap_vmalloc_range_partial – map vmalloc pages to userspace"
 <h2>Arguments</h2>
 <p><i>vma</i></p>
 <dl>
-<dd>
-</dd><dd>vma to cover</dd></dl>
+<dd>vma to cover</dd></dl>
 <p> <i>uaddr</i></p>
 <dl>
 <dd>target user address to start at</dd></dl>

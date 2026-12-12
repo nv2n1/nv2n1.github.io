@@ -18,7 +18,7 @@ description: "ldmtool – A tool to manage Microsoft Windows dynamic disks"
 <dt> <code>ldmtool</code> [options] {create | remove} all</dt>
 <dt> <code>ldmtool</code> [options] {create | remove} volume {<i>disk group GUID</i>} {<i>volume name</i>}</dt></dl>
 <h2>OPTIONS</h2>
-<p> <code>-d|&#8211;device</code> <i>device</i></p>
+<p> <code>-d|--device</code> <i>device</i></p>
 <dl>
 <dd>Automatically scan <i>device</i>.</dd></dl>
 <h2>DESCRIPTION</h2>
@@ -43,102 +43,80 @@ description: "ldmtool – A tool to manage Microsoft Windows dynamic disks"
 <p> <code>Returns:</code> </p>
 <p> name</p>
 <dl>
-<dt>
-</dt><dd> The human-readable name of the disk group</dd></dl>
+<dd> The human-readable name of the disk group</dd></dl>
 <p> guid</p>
 <dl>
-<dt>
-</dt><dd> The Windows-assigned GUID of the disk group</dd></dl>
+<dd> The Windows-assigned GUID of the disk group</dd></dl>
 <p> volumes</p>
 <dl>
-<dt>
-</dt><dd> A list of the names of all volumes in the disk group</dd></dl>
+<dd> A list of the names of all volumes in the disk group</dd></dl>
 <p> disks</p>
 <dl>
-<dt>
-</dt><dd> A list of the name of all disks in the disk group</dd></dl>
+<dd> A list of the name of all disks in the disk group</dd></dl>
 <h3>show volume {<i>disk group GUID</i>} {<i>volume name</i>}</h3>
 <p> Return detailed information about a volume. </p>
 <p> <code>Returns:</code> </p>
 <p> name</p>
 <dl>
-<dt>
-</dt><dd> The name of the volume</dd></dl>
+<dd> The name of the volume</dd></dl>
 <p> type</p>
 <dl>
-<dt>
-</dt><dd> The volume type. One of: simple , spanned , striped , mirrored , raid5</dd></dl>
+<dd> The volume type. One of: simple , spanned , striped , mirrored , raid5</dd></dl>
 <p> size</p>
 <dl>
-<dt>
-</dt><dd> The size of the volume in sectors</dd></dl>
+<dd> The size of the volume in sectors</dd></dl>
 <p> chunk-size</p>
 <dl>
-<dt>
-</dt><dd> The chunk size, in sectors, used by striped and raid5 volumes. For other volume types it will be 0.</dd></dl>
+<dd> The chunk size, in sectors, used by striped and raid5 volumes. For other volume types it will be 0.</dd></dl>
 <p> hint</p>
 <dl>
-<dt>
-</dt><dd> The volume mounting hint. This value specifies how Windows expects the volume to be mounted. For a volume with an assigned drive letter, it might be &#8216;E:&#8217;.</dd></dl>
+<dd> The volume mounting hint. This value specifies how Windows expects the volume to be mounted. For a volume with an assigned drive letter, it might be &#8216;E:&#8217;.</dd></dl>
 <p> partitions</p>
 <dl>
-<dt>
-</dt><dd> A list of the names of the partitions which constitute this volume.</dd></dl>
+<dd> A list of the names of the partitions which constitute this volume.</dd></dl>
 <h3>show partition {<i>disk group GUID</i>} {<i>partition name</i>}</h3>
 <p> Return detailed information about a partition. </p>
 <p> <code>Returns:</code> </p>
 <p> name</p>
 <dl>
-<dt>
-</dt><dd> The name of the partition</dd></dl>
+<dd> The name of the partition</dd></dl>
 <p> start</p>
 <dl>
-<dt>
-</dt><dd> The offset, in sectors, of the start of the partition from the beginning of the disk</dd></dl>
+<dd> The offset, in sectors, of the start of the partition from the beginning of the disk</dd></dl>
 <p> size</p>
 <dl>
-<dt>
-</dt><dd> The size of the partition in sectors</dd></dl>
+<dd> The size of the partition in sectors</dd></dl>
 <p> disk</p>
 <dl>
-<dt>
-</dt><dd> The name of the disk the partition is on</dd></dl>
+<dd> The name of the disk the partition is on</dd></dl>
 <h3>show disk {<i>disk group GUID</i>} {<i>disk name</i>}</h3>
 <p> Return detailed information about a disk. </p>
 <p> <code>Returns:</code> </p>
 <p> name</p>
 <dl>
-<dt>
-</dt><dd> The human-readable name of the disk</dd></dl>
+<dd> The human-readable name of the disk</dd></dl>
 <p> guid</p>
 <dl>
-<dt>
-</dt><dd> The GUID of the disk</dd></dl>
+<dd> The GUID of the disk</dd></dl>
 <p> present</p>
 <dl>
-<dt>
-</dt><dd> Whether the disk has been discovered during scanning: true or false</dd></dl>
+<dd> Whether the disk has been discovered during scanning: true or false</dd></dl>
 <p> <code>If the disk is present, additionally returns:</code> </p>
 <p> device</p>
 <dl>
-<dt>
-</dt><dd> The name of the host device (e.g. /dev/sda)</dd></dl>
+<dd> The name of the host device (e.g. /dev/sda)</dd></dl>
 <p> data-start</p>
 <dl>
-<dt>
-</dt><dd> The start sector of the data portion of the disk</dd></dl>
+<dd> The start sector of the data portion of the disk</dd></dl>
 <p> data-size</p>
 <dl>
-<dt>
-</dt><dd> The size, in sectors, of the data portion of the disk</dd></dl>
+<dd> The size, in sectors, of the data portion of the disk</dd></dl>
 <p> metadata-start</p>
 <dl>
-<dt>
-</dt><dd> The start sector of the metadata portion of the disk</dd></dl>
+<dd> The start sector of the metadata portion of the disk</dd></dl>
 <p> metadata-size</p>
 <dl>
-<dt>
-</dt><dd> The size, in sectors, of the metadata portion of the disk</dd></dl>
+<dd> The size, in sectors, of the metadata portion of the disk</dd></dl>
 <h3>create {volume&nbsp;{&nbsp;<i>disk group GUID</i>&nbsp;}&nbsp;{&nbsp;<i>volume name</i>&nbsp;} | all}</h3>
 <p> Create a device-mapper device for either the specified volume or all volumes in all detected disk groups. </p>
 <p> Returns a list of the device-mapper device names which were created by this action. Note that if a device already existed for a volume it will not be returned in this list.</p>
@@ -149,8 +127,7 @@ description: "ldmtool – A tool to manage Microsoft Windows dynamic disks"
 <p> The following examples form a sequence from a single session of ldmtool running in shell mode. </p>
 <p> Scan all loop devices for LDM metadata: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 ldm &gt; scan / dev / loop[0 - 9] *
           [
@@ -162,8 +139,7 @@ ldm &gt; scan / dev / loop[0 - 9] *
 <p> Two disk groups were detected. The list contains their GUIDs. </p>
 <p> Show detailed information about one of the disk groups: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 ldm &gt; show diskgroup 06495a84 &#8211; fbfd &#8211; 11e1 &#8211; 8cf9 &#8211; 52540061f5db<br/>
 {<br/>
     &#8220;name&#8221; : &#8220;WIN-ERRDJSBDAVF-Dg0&#8221;,<br/>
@@ -190,8 +166,7 @@ ldm &gt; show diskgroup 06495a84 &#8211; fbfd &#8211; 11e1 &#8211; 8cf9 &#8211; 
 </dd></dl>
 <p> Show detailed information about one of the volumes in the disk group: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 ldm &gt; show volume 06495a84 - fbfd - 11e1 - 8cf9 - 52540061f5db Volume1
 {
@@ -209,8 +184,7 @@ ldm &gt; show volume 06495a84 - fbfd - 11e1 - 8cf9 - 52540061f5db Volume1
 </dd></dl>
 <p> Show detailed information about one of the partitions in the volume: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ldm&gt; show partition 06495a84-fbfd-11e1-8cf9-52540061f5db Disk1-01
 {
@@ -223,8 +197,7 @@ ldm&gt; show partition 06495a84-fbfd-11e1-8cf9-52540061f5db Disk1-01
 </dd></dl>
 <p> Show detailed information about the disk containing the partition: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ldm&gt; show disk 06495a84-fbfd-11e1-8cf9-52540061f5db Disk1
 {
@@ -241,8 +214,7 @@ ldm&gt; show disk 06495a84-fbfd-11e1-8cf9-52540061f5db Disk1
 </dd></dl>
 <p> Create a device-mapper device for a volume: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ldm&gt; create volume 06495a84-fbfd-11e1-8cf9-52540061f5db Volume1
 [
@@ -253,8 +225,7 @@ ldm&gt; create volume 06495a84-fbfd-11e1-8cf9-52540061f5db Volume1
 <p> A new device-mapper device has been created, called ldm_vol_WIN-ERRDJSBDAVF-Dg0_Volume1. Depending on how udev is configured, it will probably now be available as /dev/mapper/ldm_vol_WIN-ERRDJSBDAVF-Dg0_Volume1. </p>
 <p> Create device-mapper devices for all volumes in both disk groups: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ldm&gt; create all
 [
@@ -274,8 +245,7 @@ ldm&gt; create all
 <p> Note that ldm_vol_WIN-ERRDJSBDAVF-Dg0_Volume1 is not in the list of devices which were created as it already existed. </p>
 <p> Remove the device-mapper device for a single volume: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ldm&gt; remove volume 06495a84-fbfd-11e1-8cf9-52540061f5db Volume2
 [
@@ -284,8 +254,7 @@ ldm&gt; remove volume 06495a84-fbfd-11e1-8cf9-52540061f5db Volume2
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ldm&gt; remove all
 [

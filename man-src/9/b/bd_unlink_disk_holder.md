@@ -13,8 +13,7 @@ description: "bd_unlink_disk_holder – destroy symlinks created by bd_link_disk
 <h2>Arguments</h2>
 <p><i>bdev</i></p>
 <dl>
-<dd>
-</dd><dd>the calimed slave bdev</dd></dl>
+<dd>the calimed slave bdev</dd></dl>
 <p> <i>disk</i></p>
 <dl>
 <dd>the holding disk</dd></dl>

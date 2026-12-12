@@ -4,6 +4,7 @@ name: "stdgamma_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdgamma_distributionreset/"
+description: "std::gamma_distribution<RealType>::reset - std::gamma_distribution<RealType>::reset"
 ---
 
 std::gamma_distribution&lt;RealType&gt;::reset - std::gamma_distribution&lt;RealType&gt;::reset

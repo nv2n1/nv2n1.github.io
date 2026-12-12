@@ -5,6 +5,7 @@ name: "ufraw"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-ufraw/"
+description: "UFRaw - Convert camera RAW images to standard image files."
 ---
 
 UFRaw - Convert camera RAW images to standard image files. 
@@ -13,9 +14,8 @@ UFRaw - Convert camera RAW images to standard image files.
 
 <dl>
 <dt>ufraw [OPTIONS] &lt;rawfile(s)&gt;
-</dt><dd>
-</dd><dt>ufraw-batch [OPTIONS] &lt;rawfile(s)&gt;
-</dt><dd></dd></dl>
+</dt><dt>ufraw-batch [OPTIONS] &lt;rawfile(s)&gt;
+</dt></dl>
 
 <h2>DESCRIPTION</h2>
 
@@ -139,15 +139,11 @@ UFRaw - Convert camera RAW images to standard image files.
  Conversion settings are applied in the following priority order:
 <dl>
 <dt>1. Command-line options
-</dt><dd>
-</dd><dt>2. Settings from the configuration file specified with --conf=&lt;ID-file&gt; (ignoring any filenames in the ID-file).
-</dt><dd>
-</dd><dt>3. Settings from an ID-file supplied as an input-file.
-</dt><dd>
-</dd><dt>4. Settings from $HOME/.ufrawrc
-</dt><dd>
-</dd><dt>5. UFRaw's default settings.
-</dt><dd></dd></dl>
+</dt><dt>2. Settings from the configuration file specified with --conf=&lt;ID-file&gt; (ignoring any filenames in the ID-file).
+</dt><dt>3. Settings from an ID-file supplied as an input-file.
+</dt><dt>4. Settings from $HOME/.ufrawrc
+</dt><dt>5. UFRaw's default settings.
+</dt></dl>
  
 
  This means that an option supplied on the command-line always takes precedence over all other options. 
@@ -164,13 +160,11 @@ UFRaw - Convert camera RAW images to standard image files.
 
 <dl>
 <dt>UFRaw homepage: &lt;<a rel="nofollow" HREF="http://ufraw.sourceforge.net">http://ufraw.sourceforge.net</a>&gt;
-</dt><dd>
-</dd><dt>DCRaw homepage: &lt;<a rel="nofollow" HREF="http://www.cybercom.net/~dcoffin/dcraw">http://www.cybercom.net/~dcoffin/dcraw</a>&gt;
-</dt><dd></dd></dl>
+</dt><dt>DCRaw homepage: &lt;<a rel="nofollow" HREF="http://www.cybercom.net/~dcoffin/dcraw">http://www.cybercom.net/~dcoffin/dcraw</a>&gt;
+</dt></dl>
 
 <h2>SEE ALSO</h2>
 
 <dl>
 <dt>The GIMP homepage: &lt;<a rel="nofollow" HREF="http://www.gimp.org">http://www.gimp.org</a>&gt;
-</dt><dd> 
-</dd></dl>
+</dt></dl>

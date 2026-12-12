@@ -16,9 +16,9 @@ description: "lighttpd – a fast, secure and flexible web server"
 <h2>Options</h2>
 <p>The following options are supported:</p>
 <dl>
-<dt><code>-f&nbsp;<wbr></code> <i>configfile</i></dt>
+<dt><code>-f&nbsp;</code> <i>configfile</i></dt>
 <dd>Load configuration file <i>configfile</i>.</dd>
-<dt><code>-m&nbsp;<wbr></code> <i>moduledir</i></dt>
+<dt><code>-m&nbsp;</code> <i>moduledir</i></dt>
 <dd>Use <i>moduledir</i> as the directory that contains modules, instead of the default.</dd>
 <dt><code>-p</code></dt>
 <dd>Print the parsed configuration file in its internal form and exit.</dd>

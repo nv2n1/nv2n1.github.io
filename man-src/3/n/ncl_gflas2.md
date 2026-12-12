@@ -4,6 +4,7 @@ name: "ncl_gflas2"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gflas2/"
+description: "GFLAS2 - Terminates putting plotting instructions to disk and resumes putting plotting instructions to the the output stream. A call to GFLAS2 can only be..."
 ---
 
 GFLAS2 - Terminates putting plotting instructions to disk and resumes putting plotting instructions to the the output stream. A call to GFLAS2 can only be made after a previous call to GFLAS1. 

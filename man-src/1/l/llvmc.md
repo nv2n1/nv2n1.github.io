@@ -22,24 +22,24 @@ description: "llvmc – The LLVM Compiler Driver (WIP)"
 <dt><code>-x</code> <i>language</i></dt>
 <dd> Specify the language of the following input files until the next <code>-x</code> option.</dd>
 <dt><code>-load</code> <i>plugin_name</i></dt>
-<dd> Load the specified plugin DLL. Example: -load&nbsp;<wbr><tt>$LLVM_DIR</tt>/Release/lib/LLVMCSimple.so.</dd>
-<dt><code>-v</code> or <code>&#8211;verbose</code></dt>
+<dd> Load the specified plugin DLL. Example: -load&nbsp;<tt>$LLVM_DIR</tt>/Release/lib/LLVMCSimple.so.</dd>
+<dt><code>-v</code> or <code>--verbose</code></dt>
 <dd> Enable verbose mode, i.e. print out all executed commands.</dd>
-<dt><code>&#8211;check-graph</code></dt>
+<dt><code>--check-graph</code></dt>
 <dd> Check the compilation for common errors like mismatched output/input language names, multiple default edges and cycles. Because of plugins, these checks can&#8217;t be performed at compile-time. Exit with code zero if no errors were found, and return the number of found errors otherwise. Hidden option, useful for debugging LLVMC plugins.</dd>
-<dt><code>&#8211;view-graph</code></dt>
+<dt><code>--view-graph</code></dt>
 <dd> Show a graphical representation of the compilation graph and exit. Requires that you have <i>dot</i> and <i>gv</i> programs installed. Hidden option, useful for debugging LLVMC plugins.</dd>
-<dt><code>&#8211;write-graph</code></dt>
-<dd> Write a <i>compilation-graph.dot</i> file in the current directory with the compilation graph description in Graphviz format (identical to the file used by the <code>&#8211;view-graph</code> option). The <code>-o</code> option can be used to set the output file name. Hidden option, useful for debugging LLVMC plugins.</dd>
-<dt><code>&#8211;save-temps</code></dt>
+<dt><code>--write-graph</code></dt>
+<dd> Write a <i>compilation-graph.dot</i> file in the current directory with the compilation graph description in Graphviz format (identical to the file used by the <code>--view-graph</code> option). The <code>-o</code> option can be used to set the output file name. Hidden option, useful for debugging LLVMC plugins.</dd>
+<dt><code>--save-temps</code></dt>
 <dd> Write temporary files to the current directory and do not delete them on exit. This option can also take an argument: the <i>&#8211;save-temps=obj</i> switch will write files into the directory specified with the <i>-o</i> option. The <i>&#8211;save-temps=cwd</i> and <i>&#8211;save-temps</i> switches are both synonyms for the default behaviour.</dd>
-<dt><code>&#8211;temp-dir</code> <i>directory</i></dt>
+<dt><code>--temp-dir</code> <i>directory</i></dt>
 <dd> Store temporary files in the given directory. This directory is deleted on exit unless <i>&#8211;save-temps</i> is specified. If <i>&#8211;save-temps=obj</i> is also specified, <i>&#8211;temp-dir</i> is given the precedence.</dd>
 <dt><code>-help</code></dt>
 <dd> Print a summary of command-line options and exit.</dd>
 <dt><code>-help-hidden</code></dt>
 <dd> Print a summary of command-line options and exit. Print help even for options intended for developers.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version information and exit.</dd>
 <dt><code>@</code><i>file</i></dt>
 <dd> Read command-line options from <i>file</i>. The options read are inserted in place of the original @<i>file</i> option. If <i>file</i> does not exist, or cannot be read, then the option will be treated literally, and not removed. </dd>

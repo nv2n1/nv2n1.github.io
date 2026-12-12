@@ -12,13 +12,13 @@ description: "CMCICLientFT.enumClassNames() – Enumerate class names"
 <pre><code>#include &lt;cmci.h&gt;</code>
 <code>CMPIEnumeration</code><i>*</i>
 <code>CMCIClientFT.enumClassNames</code><i>(CMCIClient*</i><code>cl,</code>
-<br>
+<br/>
 <code>CMPIObjectPath*</code><i>op,</i>
-<br>
+<br/>
 <code>CMPIFlags</code><i>flags,</i>
-<br>
+<br/>
 <code>CMPIStatus*</code><i>rc);</i>
-<br></pre>
+<br/></pre>
 <h2>Description</h2>
 <p>Get Class using <i>op</i> as reference. The content of the returned class structure can be controled using the <i>flags</i> parameter. </p>
 <p> Arguments are the client object pointer <i>cl</i>, ObjectPath object pointer <i>op</i> that contains namespace and classname components, <i>flags</i> to affect the returned class structure content, and <i>rc</i> the CMPI return status (suppressed when NULL). </p>

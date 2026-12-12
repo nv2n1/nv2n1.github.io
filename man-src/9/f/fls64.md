@@ -4,6 +4,7 @@ name: "fls64"
 section: "9"
 letter: "f"
 url: "/docs/linux/man/9-fls64/"
+description: "fls64 - find last set bit in a 64-bit word"
 ---
 
 fls64 - find last set bit in a 64-bit word
@@ -15,7 +16,7 @@ fls64 - find last set bit in a 64-bit word
 <h2>Arguments</h2>
 
 <i>x</i>
-<dl><dd></dd><dd>the word to search</dd></dl>
+<dl><dd>the word to search</dd></dl>
 
 <h2>Description</h2>
 

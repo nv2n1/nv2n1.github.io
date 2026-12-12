@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-funinfoget/"
 description: "FunInfoGet – get information from Funtools struct"
 ---
 
-<p> <code>FunInfoGet &#8211; get information from Funtools struct</code></p>
+<p> <code>FunInfoGet -- get information from Funtools struct</code></p>
 <h2>SYNOPSIS</h2>
 <pre><code>
 #include &lt;funtools.h&gt;

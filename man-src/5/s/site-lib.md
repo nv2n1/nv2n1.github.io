@@ -10,46 +10,46 @@ description: "site-lib – [Location of package directories]"
 <p>site-lib &#8211; [Location of package directories]</p>
 <h2>Standard Layout</h2>
 <pre>...somewhere in the filesystem hierarchy...
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>\&nbsp;<wbr>
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>site-lib
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+-&nbsp;<wbr>(optional)&nbsp;<wbr>stublibs
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+-&nbsp;<wbr>(optional)&nbsp;<wbr>postinstall
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+-&nbsp;<wbr>(optional)&nbsp;<wbr>postremove
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+-&nbsp;<wbr><i>package1</i><code>
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>|
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>+- META
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>+-&nbsp;<wbr></code><i>archive files</i><code>
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>+-&nbsp;<wbr></code><i>interface definitions</i><code>
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+-&nbsp;<wbr></code><i>package2</i><code>
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>\
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><i>packageN</i></pre>
+<br/>
+&nbsp;&nbsp;&nbsp;|
+<br/>
+&nbsp;&nbsp;&nbsp;\&nbsp;
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;site-lib
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+-&nbsp;(optional)&nbsp;stublibs
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+-&nbsp;(optional)&nbsp;postinstall
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+-&nbsp;(optional)&nbsp;postremove
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+-&nbsp;<i>package1</i><code>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;|
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;+- META
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;+-&nbsp;</code><i>archive files</i><code>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;+-&nbsp;</code><i>interface definitions</i><code>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+-&nbsp;</code><i>package2</i><code>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><i>packageN</i></pre>
 <h2>Description</h2>
 <p>Every installation of &quot;findlib&quot; has a default location for package directories, which is normally a directory called &quot;site-lib&quot;. The location can be set by the configuration variables path (used to look up packages), and destdir (used to install new packages); see findlib.conf.</p>
 <p> The name of a package is the name of the package directory. For example, if destdir=/usr/local/lib/ocaml/site-lib, the package p will be installed in the subdirectory /usr/local/lib/ocaml/site-lib/p. This subdirectory must contain the META file and all other files belonging to the package. Package names must not contain the &#8216;.&#8217; character.</p>
@@ -60,64 +60,64 @@ description: "site-lib – [Location of package directories]"
 <p> For special needs, a postinstall and/or a postremove script may be installed in the site-lib directory. These scripts are invoked after installation or removal of a package, respectively.</p>
 <h2>Alternate Layout</h2>
 <pre>...somewhere in the filesystem hierarchy...
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>\&nbsp;<wbr>
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>site-lib
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+-&nbsp;<wbr>(optional)&nbsp;<wbr>stublibs
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+-&nbsp;<wbr>(optional)&nbsp;<wbr>postinstall
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+-&nbsp;<wbr>(optional)&nbsp;<wbr>postremove
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+-&nbsp;<wbr><i>package1</i><code>
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>|
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>+-&nbsp;<wbr></code><i>archive files</i><code>
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>+-&nbsp;<wbr></code><i>interface definitions</i><code>
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+-&nbsp;<wbr></code><i>package2</i><code>
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>\
-<br>
-&nbsp;<wbr>&nbsp;<wbr>:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><i>packageN</i><code>
-<br>
-&nbsp;<wbr>&nbsp;<wbr>|
-<br>
-&nbsp;<wbr>&nbsp;<wbr>\
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>metaregistry
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+- META.package1
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+- META.package2
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>\
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>META.packageN</code></pre>
+<br/>
+&nbsp;&nbsp;&nbsp;|
+<br/>
+&nbsp;&nbsp;&nbsp;\&nbsp;
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;site-lib
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+-&nbsp;(optional)&nbsp;stublibs
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+-&nbsp;(optional)&nbsp;postinstall
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+-&nbsp;(optional)&nbsp;postremove
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+-&nbsp;<i>package1</i><code>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;|
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;+-&nbsp;</code><i>archive files</i><code>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;+-&nbsp;</code><i>interface definitions</i><code>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+-&nbsp;</code><i>package2</i><code>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\
+<br/>
+&nbsp;&nbsp;:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><i>packageN</i><code>
+<br/>
+&nbsp;&nbsp;|
+<br/>
+&nbsp;&nbsp;\
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;metaregistry
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;|
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;+- META.package1
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;+- META.package2
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;+
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;:
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;\
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;META.packageN</code></pre>
 <p>This is an alternate directory layout collecting all META files in one directory. You can configure this layout by setting path to the absolute location of metaregistry. Findlib recognizes that there are META files in this directory and uses them; it is not necessary to include site-lib into the path.</p>
 <p> In order to work, the META files must contain a directory directive pointing to the corresponding package directory that resides below site-lib.</p>
 <p> The command ocamlfind install copes with this layout, too. The variable destdir must contain the absolute location of site-lib, and the variable metadir must contain the absolute location of metaregistry. Note that ocamlfind install automatically adds a directory directive to the META file, so you need not do it manually.</p>

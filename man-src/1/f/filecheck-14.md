@@ -18,31 +18,31 @@ description: "FileCheck – Flexible pattern matching file verifier"
 <dl>
 <dt><code>-help</code></dt>
 <dd>Print a summary of command line options.</dd>
-<dt><code>&#8211;check-prefix prefix</code></dt>
+<dt><code>--check-prefix prefix</code></dt>
 <dd>FileCheck searches the contents of <code>match-filename</code> for patterns to match. By default, these patterns are prefixed with "<code>CHECK:</code>". If you'd like to use a different prefix (e.g. because the same input file is checking multiple different tool or options), the <i>&#8211;check-prefix</i> argument allows you to specify (without the trailing "<code>:</code>") one or more prefixes to match. Multiple prefixes are useful for tests which might change for different run options, but most lines remain the same. </dd>
 <p> FileCheck does not permit duplicate prefixes, even if one is a check prefix and one is a comment prefix (see <i>&#8211;comment-prefixes</i> below).</p>
-<dt><code>&#8211;check-prefixes prefix1,prefix2,&#8230;</code></dt>
+<dt><code>--check-prefixes prefix1,prefix2,&#8230;</code></dt>
 <dd>An alias of <i>&#8211;check-prefix</i> that allows multiple prefixes to be specified as a comma separated list.</dd>
-<dt><code>&#8211;comment-prefixes prefix1,prefix2,&#8230;</code></dt>
+<dt><code>--comment-prefixes prefix1,prefix2,&#8230;</code></dt>
 <dd>By default, FileCheck ignores any occurrence in <code>match-filename</code> of any check prefix if it is preceded on the same line by "<code>COM:</code>" or "<code>RUN:</code>". See the section <i>The "COM:" directive</i> for usage details. </dd>
 <p> These default comment prefixes can be overridden by <i>&#8211;comment-prefixes</i> if they are not appropriate for your testing environment. However, doing so is not recommended in LLVM's LIT-based test suites, which should be easier to maintain if they all follow a consistent comment style. In that case, consider proposing a change to the default comment prefixes instead.</p>
-<dt><code>&#8211;allow-unused-prefixes</code></dt>
+<dt><code>--allow-unused-prefixes</code></dt>
 <dd>This option controls the behavior when using more than one prefix as specified by <i>&#8211;check-prefix</i> or <i>&#8211;check-prefixes</i>, and some of these prefixes are missing in the test file. If true, this is allowed, if false, FileCheck will report an error, listing the missing prefixes. </dd>
 <p> It is currently, temporarily, true by default, and will be subsequently switched to false.</p>
-<dt><code>&#8211;input-file filename</code></dt>
+<dt><code>--input-file filename</code></dt>
 <dd>File to check (defaults to stdin).</dd>
-<dt><code>&#8211;match-full-lines</code></dt>
+<dt><code>--match-full-lines</code></dt>
 <dd>By default, FileCheck allows matches of anywhere on a line. This option will require all positive matches to cover an entire line. Leading and trailing whitespace is ignored, unless <i>&#8211;strict-whitespace</i> is also specified. (Note: negative matches from <code>CHECK-NOT</code> are not affected by this option!) </dd>
 <p> Passing this option is equivalent to inserting <code>&#123;&#123;^ *}}</code> or <code>&#123;&#123;^}}</code> before, and <code>&#123;&#123; *$}}</code> or <code>&#123;&#123;$}}</code> after every positive check pattern.</p>
-<dt><code>&#8211;strict-whitespace</code></dt>
+<dt><code>--strict-whitespace</code></dt>
 <dd>By default, FileCheck canonicalizes input horizontal whitespace (spaces and tabs) which causes it to ignore these differences (a space will match a tab). The <i>&#8211;strict-whitespace</i> argument disables this behavior. End-of-line sequences are canonicalized to UNIX-style <code>
 </code> in all modes.</dd>
-<dt><code>&#8211;ignore-case</code></dt>
+<dt><code>--ignore-case</code></dt>
 <dd>By default, FileCheck uses case-sensitive matching. This option causes FileCheck to use case-insensitive matching.</dd>
-<dt><code>&#8211;implicit-check-not check-pattern</code></dt>
+<dt><code>--implicit-check-not check-pattern</code></dt>
 <dd>Adds implicit negative checks for the specified patterns between positive checks. The option allows writing stricter tests without stuffing them with <code>CHECK-NOT</code>s. </dd>
-<p> For example, "<code>&#8211;implicit-check-not warning:</code>" can be useful when testing diagnostic messages from tools that don't have an option similar to <code>clang -verify</code>. With this option FileCheck will verify that input does not contain warnings not covered by any <code>CHECK:</code> patterns.</p>
-<dt><code>&#8211;dump-input &lt;value&gt;</code></dt>
+<p> For example, "<code>--implicit-check-not warning:</code>" can be useful when testing diagnostic messages from tools that don't have an option similar to <code>clang -verify</code>. With this option FileCheck will verify that input does not contain warnings not covered by any <code>CHECK:</code> patterns.</p>
+<dt><code>--dump-input &lt;value&gt;</code></dt>
 <dd>Dump input to stderr, adding annotations representing currently enabled diagnostics. When there are multiple occurrences of this option, the <code>&lt;value&gt;</code> that appears earliest in the list below has precedence. The default is <code>fail</code>.</dd>
 <dt>&bull;</dt>
 <dd><code>help</code> &#8211; Explain input dump and quit</dd>
@@ -52,10 +52,10 @@ description: "FileCheck – Flexible pattern matching file verifier"
 <dd><code>fail</code> &#8211; Dump input on failure</dd>
 <dt>&bull;</dt>
 <dd><code>never</code> &#8211; Never dump input</dd>
-<dt><code>&#8211;dump-input-context &lt;N&gt;</code></dt>
-<dd>In the dump requested by <code>&#8211;dump-input</code>, print <code>&lt;N&gt;</code> input lines before and <code>&lt;N&gt;</code> input lines after any lines specified by <code>&#8211;dump-input-filter</code>. When there are multiple occurrences of this option, the largest specified <code>&lt;N&gt;</code> has precedence. The default is 5.</dd>
-<dt><code>&#8211;dump-input-filter &lt;value&gt;</code></dt>
-<dd>In the dump requested by <code>&#8211;dump-input</code>, print only input lines of kind <code>&lt;value&gt;</code> plus any context specified by <code>&#8211;dump-input-context</code>. When there are multiple occurrences of this option, the <code>&lt;value&gt;</code> that appears earliest in the list below has precedence. The default is <code>error</code> when <code>&#8211;dump-input=fail</code>, and it's <code>all</code> when <code>&#8211;dump-input=always</code>.</dd>
+<dt><code>--dump-input-context &lt;N&gt;</code></dt>
+<dd>In the dump requested by <code>--dump-input</code>, print <code>&lt;N&gt;</code> input lines before and <code>&lt;N&gt;</code> input lines after any lines specified by <code>--dump-input-filter</code>. When there are multiple occurrences of this option, the largest specified <code>&lt;N&gt;</code> has precedence. The default is 5.</dd>
+<dt><code>--dump-input-filter &lt;value&gt;</code></dt>
+<dd>In the dump requested by <code>--dump-input</code>, print only input lines of kind <code>&lt;value&gt;</code> plus any context specified by <code>--dump-input-context</code>. When there are multiple occurrences of this option, the <code>&lt;value&gt;</code> that appears earliest in the list below has precedence. The default is <code>error</code> when <code>--dump-input=fail</code>, and it's <code>all</code> when <code>--dump-input=always</code>.</dd>
 <dt>&bull;</dt>
 <dd><code>all</code> &#8211; All input lines</dd>
 <dt>&bull;</dt>
@@ -64,7 +64,7 @@ description: "FileCheck – Flexible pattern matching file verifier"
 <dd><code>annotation</code> &#8211; Input lines with starting points of annotations</dd>
 <dt>&bull;</dt>
 <dd><code>error</code> &#8211; Input lines with starting points of error annotations</dd>
-<dt><code>&#8211;enable-var-scope</code></dt>
+<dt><code>--enable-var-scope</code></dt>
 <dd>Enables scope for regex variables. </dd>
 <p> Variables with names that start with <code>$</code> are considered global and remain set throughout the file. </p>
 <p> All other variables get undefined after each encountered <code>CHECK-LABEL</code>.</p>
@@ -78,11 +78,11 @@ description: "FileCheck – Flexible pattern matching file verifier"
 <dd>Print good directive pattern matches. However, if <code>-dump-input=fail</code> or <code>-dump-input=always</code>, add those matches as input annotations instead.</dd>
 <dt><code>-vv</code></dt>
 <dd>Print information helpful in diagnosing internal FileCheck issues, such as discarded overlapping <code>CHECK-DAG:</code> matches, implicit EOF pattern matches, and <code>CHECK-NOT:</code> patterns that do not have matches. Implies <code>-v</code>. However, if <code>-dump-input=fail</code> or <code>-dump-input=always</code>, just add that information as input annotations instead.</dd>
-<dt><code>&#8211;allow-deprecated-dag-overlap</code></dt>
+<dt><code>--allow-deprecated-dag-overlap</code></dt>
 <dd>Enable overlapping among matches in a group of consecutive <code>CHECK-DAG:</code> directives. This option is deprecated and is only provided for convenience as old tests are migrated to the new non-overlapping <code>CHECK-DAG:</code> implementation.</dd>
-<dt><code>&#8211;allow-empty</code></dt>
+<dt><code>--allow-empty</code></dt>
 <dd>Allow checking empty input. By default, empty input is rejected.</dd>
-<dt><code>&#8211;color</code></dt>
+<dt><code>--color</code></dt>
 <dd>Use colors in output (autodetected by default).</dd></dl>
 <h2>Exit Status</h2>
 <p>If <code>FileCheck</code> verifies that the file matches the expected contents, it exits with 0. Otherwise, if not, or if an error occurs, it will exit with a non-zero value.</p>
@@ -266,7 +266,7 @@ vmov.32 d0[0]</pre>
 <p>The second pair of directives is guaranteed not to match the same log entries as the first pair even though the patterns are identical and even if the text of the log entries is identical because the thread ID manages to be reused.</p>
 <h3>The "CHECK-LABEL:" directive</h3>
 <p>Sometimes in a file containing multiple tests divided into logical blocks, one or more <code>CHECK:</code> directives may inadvertently succeed by matching lines in a later block. While an error will usually eventually be generated, the check flagged as causing the error may not actually bear any relationship to the actual source of the problem. </p>
-<p> In order to produce better error messages in these cases, the "<code>CHECK-LABEL:</code>" directive can be used. It is treated identically to a normal <code>CHECK</code> directive except that FileCheck makes an additional assumption that a line matched by the directive cannot also be matched by any other check present in <code>match-filename</code>; this is intended to be used for lines containing labels or other unique identifiers. Conceptually, the presence of <code>CHECK-LABEL</code> divides the input stream into separate blocks, each of which is processed independently, preventing a <code>CHECK:</code> directive in one block matching a line in another block. If <code>&#8211;enable-var-scope</code> is in effect, all local variables are cleared at the beginning of the block. </p>
+<p> In order to produce better error messages in these cases, the "<code>CHECK-LABEL:</code>" directive can be used. It is treated identically to a normal <code>CHECK</code> directive except that FileCheck makes an additional assumption that a line matched by the directive cannot also be matched by any other check present in <code>match-filename</code>; this is intended to be used for lines containing labels or other unique identifiers. Conceptually, the presence of <code>CHECK-LABEL</code> divides the input stream into separate blocks, each of which is processed independently, preventing a <code>CHECK:</code> directive in one block matching a line in another block. If <code>--enable-var-scope</code> is in effect, all local variables are cleared at the beginning of the block. </p>
 <p> For example, </p>
 <pre>define %struct.C* @C_ctor_base(%struct.C* %this, i32 %x) {
 entry:
@@ -309,7 +309,7 @@ Output %r10: [[30, 40]]
 <p> <code>FileCheck</code> variables can be defined multiple times, and substitutions always get the latest value. Variables can also be substituted later on the same line they were defined on. For example: </p>
 <pre>; CHECK: op [[REG:r[0-9]+]], [[REG]]</pre>
 <p>Can be useful if you want the operands of <code>op</code> to be the same register, and don't care exactly which register it is. </p>
-<p> If <code>&#8211;enable-var-scope</code> is in effect, variables with names that start with <code>$</code> are considered to be global. All others variables are local. All local variables get undefined at the beginning of each CHECK-LABEL block. Global variables are not affected by CHECK-LABEL. This makes it easier to ensure that individual tests are not affected by variables set in preceding tests.</p>
+<p> If <code>--enable-var-scope</code> is in effect, variables with names that start with <code>$</code> are considered to be global. All others variables are local. All local variables get undefined at the beginning of each CHECK-LABEL block. Global variables are not affected by CHECK-LABEL. This makes it easier to ensure that individual tests are not affected by variables set in preceding tests.</p>
 <h3>FileCheck Numeric Substitution Blocks</h3>
 <p><code>FileCheck</code> also supports numeric substitution blocks that allow defining numeric variables and checking for numeric values that satisfy a numeric expression constraint based on those variables via a numeric substitution. This allows <code>CHECK:</code> directives to verify a numeric relation between two numbers, such as the need for consecutive registers to be used. </p>
 <p> The syntax to capture a numeric value is <code>[[#%&lt;fmtspec&gt;,&lt;NUMVAR&gt;:]]</code> where:</p>
@@ -347,7 +347,7 @@ Output %r10: [[30, 40]]
 <dt>&bull;</dt>
 <dd><code>+</code> &#8211; Returns the sum of its two operands.</dd>
 <dt>&bull;</dt>
-<dd><code>&#8211;</code> &#8211; Returns the difference of its two operands. </dd>
+<dd><code>--</code> &#8211; Returns the difference of its two operands. </dd>
 <p> The syntax of a function call is <code>&lt;name&gt;(&lt;arguments&gt;)</code> where:</p>
 <dt>&bull;</dt>
 <dd><code>name</code> is a predefined string literal. Accepted values are:</dd>
@@ -385,7 +385,7 @@ Loading from 0xa0463440 to 0xa0463443</pre>
 <p>which would match: </p>
 <pre>mov r4, 0xC
 load r6, [r5, r4]</pre>
-<p>The <code>&#8211;enable-var-scope</code> option has the same effect on numeric variables as on string variables. </p>
+<p>The <code>--enable-var-scope</code> option has the same effect on numeric variables as on string variables. </p>
 <p> Important note: In its current implementation, an expression cannot use a numeric variable defined earlier in the same CHECK directive.</dl>
 <h3>FileCheck Pseudo Numeric Variables</h3>
 <p>Sometimes there's a need to verify output that contains line numbers of the match file, e.g. when testing compiler diagnostics. This introduces a certain fragility of the match file structure, as "<code>CHECK:</code>" lines contain absolute line numbers in the same file, which have to be updated whenever line numbers change due to text addition or deletion. </p>

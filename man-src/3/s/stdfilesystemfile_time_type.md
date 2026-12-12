@@ -4,6 +4,7 @@ name: "stdfilesystemfile_time_type"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemfile_time_type/"
+description: "std::filesystem::file_time_type - std::filesystem::file_time_type"
 ---
 
 std::filesystem::file_time_type - std::filesystem::file_time_type
@@ -45,13 +46,13 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;File write time is Tue Mar 31 19:47:04 2015 
+&nbsp;&nbsp;File write time is Tue Mar 31 19:47:04 2015 
 
  
-&nbsp;<wbr>&nbsp;File write time is Tue Mar 31 20:47:04 2015
+&nbsp;&nbsp;File write time is Tue Mar 31 20:47:04 2015
 
 <h2>See also</h2>
 
 last_write_time gets or sets the time of the last data modification 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 

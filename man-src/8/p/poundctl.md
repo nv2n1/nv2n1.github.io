@@ -11,7 +11,7 @@ description: "poundctl – control the pound(8) daemon"
 <h2>Synopsis</h2>
 <dl>
 <dt><code>poundctl </code><i>-c /path/to/socket</i> [<i>-L/-l</i>] [<i>-S/-s</i>] [<i>-B/-b</i>] [<i>-N/-n</i>] [<i>-H</i>] [<i>-X</i>]</dt>
-<dd></dd></dl>
+</dl>
 <h2>Description</h2>
 <p><code>Poundctl</code> controls various aspects of the operation of the <i><a href="/docs/linux/man/8-pound/">pound</a>(8)</i> program.</p>
 <h2>Options</h2>

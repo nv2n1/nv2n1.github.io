@@ -26,96 +26,80 @@ description: "opachassisadmin"
 <dt>-a <i>action</i></dt>
 <dd>Action for supplied file. The default is push.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>For chassis upgrade: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>push Ensures firmware is in primary or alternate. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>select Ensures firmware is in primary. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>run Ensures firmware is in primary and running. </dd>
 </dl>
 </dl>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>For chassis fmconfig : </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>push Ensures the configuration file is in chassis. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>run After push, restarts FM on master, stops on secondary. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>runall After push, restarts FM on all management modules. </dd>
 </dl>
 </dl>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>For chassis fmcontrol : </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>stop Stops FM on all management modules. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>run Ensures FM running on master, stopped on secondary. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>runall Ensures FM running on all management modules. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>restart Restarts FM on master, stops on secondary. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>restartall Restarts FM on all MM. </dd>
 </dl>
 </dl>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>For chassis fmsecurityfiles : </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>push Ensures FM security files are in chassis. </dd>
 </dl>
 </dl>
@@ -124,20 +108,17 @@ description: "opachassisadmin"
 <dt>-I <i>fm_bootstate</i></dt>
 <dd>fmconfig and fmcontrol install options.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>disable Disables FM start at chassis boot. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>enable Enables FM start on master at chassis boot. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>enableall Enables FM start on all MM at chassis boot. </dd>
 </dl>
 </dl>
@@ -149,59 +130,50 @@ description: "opachassisadmin"
 <dd>Security files to install. Default is *.pem. For Chassis <i>fmsecurityfiles</i>, filenames/directories of security files to install. For directories specified, all security files in directory tree are used. Shell wildcards may also be used within quotes. </dd>
 <dd>For Chassis <i>fmgetsecurityfiles</i>, filename to upload to. Default is *.pem</dd>
 <dt>
-&nbsp;<wbr><i>operation</i>&nbsp;<wbr></dt>
+&nbsp;<i>operation</i>&nbsp;</dt>
 <dd>Operation to perform. Can be one or more of:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>reboot Reboots chassis, ensures they go down and come back. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>configure Runs wizard to perform chassis configuration. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>upgrade Upgrades install of all chassis. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>getconfig Gets basic configuration of chassis. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>fmconfig FM configuration operation on all chassis. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>fmgetconfig Fetches FM configuration from all chassis. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>fmcontrol Controls FM on all chassis. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>fmsecurityfiles FM security files operation on all chassis. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>fmgetsecurityfiles Fetches FM security files from all chassis. </dd>
 </dl>
 </dl>
@@ -241,8 +213,7 @@ description: "opachassisadmin"
 <dt>configure</dt>
 <dd>Runs the chassis setup wizard, which asks a series of questions. Once the wizard has finished prompting for configuration information, all the selected chassis are configured through the CLI interface according to the responses. The following options may be configured for all chassis: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>syslog server IP address, TCP/UDP port number, syslog facility code, and the chassis LogMode. </dd>
 <dt>&bull;</dt>

@@ -10,7 +10,7 @@ description: "pkgdata – package data for use by ICU"
 
 <p> <code>pkgdata</code> &#8211; package data for use by ICU </p>
 <h2>SYNOPSIS</h2>
-<p> <code>pkgdata</code> [ <code>-h</code>, <code>-?</code>, <code>&#8211;help</code> ] [ <code>-v</code>, <code>&#8211;verbose</code> ] [ <code>-c</code>, <code>&#8211;copyright</code> | <code>-C</code>, <code>&#8211;comment</code><i> comment</i> ] [ <code>-m</code>, <code>&#8211;mode</code><i> mode</i> ] <code>-p</code>, <code>&#8211;name</code><i> name</i> <code>-O</code>, <code>&#8211;bldopt</code><i> options</i> [ <code>-e</code>, <code>&#8211;entrypoint</code><i> name</i> ] [ <code>-r</code>, <code>&#8211;revision</code><i> version</i> ] [ <code>-F</code>, <code>&#8211;rebuild</code> ] [ <code>-I</code>, <code>&#8211;install</code> ] [ <code>-s</code>, <code>&#8211;sourcedir</code><i> source</i> ] [ <code>-d</code>, <code>&#8211;destdir</code><i> destination</i> ] [ <code>-T</code>, <code>&#8211;tempdir</code><i> directory</i> ] [ <i>file</i> &#8230; ]</p>
+<p> <code>pkgdata</code> [ <code>-h</code>, <code>-?</code>, <code>--help</code> ] [ <code>-v</code>, <code>--verbose</code> ] [ <code>-c</code>, <code>--copyright</code> | <code>-C</code>, <code>--comment</code><i> comment</i> ] [ <code>-m</code>, <code>--mode</code><i> mode</i> ] <code>-p</code>, <code>--name</code><i> name</i> <code>-O</code>, <code>--bldopt</code><i> options</i> [ <code>-e</code>, <code>--entrypoint</code><i> name</i> ] [ <code>-r</code>, <code>--revision</code><i> version</i> ] [ <code>-F</code>, <code>--rebuild</code> ] [ <code>-I</code>, <code>--install</code> ] [ <code>-s</code>, <code>--sourcedir</code><i> source</i> ] [ <code>-d</code>, <code>--destdir</code><i> destination</i> ] [ <code>-T</code>, <code>--tempdir</code><i> directory</i> ] [ <i>file</i> &#8230; ]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>pkgdata</code> takes a set of data files and packages them for use by ICU or applications that use ICU. The typical reason to package files using <code>pkgdata</code> is to make their distribution easier and their loading by ICU faster and less consuming of limited system resources such as file descriptors. Packaged data also allow applications to be distributed with fewer resource files, or even with none at all if they link against the packaged data directly. </p>
 <p> <code>pkgdata</code> supports a few different methods of packaging data that serve different purposes. </p>
@@ -21,34 +21,34 @@ description: "pkgdata – package data for use by ICU"
 <p> <code>pkgdata</code> builds, packages, installs, or cleans the appropriate data based on the options given without the need to call GNU <code>make</code> anymore.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>-?</code>, <code>--help</code></dt>
 <dd> Print help about usage and exit.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Display extra informative messages during execution.</dd>
-<dt><code>-c</code>, <code>&#8211;copyright</code></dt>
+<dt><code>-c</code>, <code>--copyright</code></dt>
 <dd> Include a copyright notice in the binary data.</dd>
-<dt><code>-C</code>, <code>&#8211;comment</code><i> comment</i></dt>
+<dt><code>-C</code>, <code>--comment</code><i> comment</i></dt>
 <dd> Includes the specified <i>comment</i> in the resulting data instead of the ICU copyright notice.</dd>
-<dt><code>-m</code>, <code>&#8211;mode</code><i> mode</i></dt>
+<dt><code>-m</code>, <code>--mode</code><i> mode</i></dt>
 <dd> Set the packaging <i>mode</i> to be used by <code>pkgdata</code>. The different modes and their meaning are explained in the <code>DESCRIPTION</code> section above. The valid mode names are <code>common</code> (or <code>archive</code>), <code>dll</code> (or <code>library</code>), and <code>files</code>.</dd>
-<dt><code>-O</code>, <code>&#8211;bldopt</code><i> options</i></dt>
+<dt><code>-O</code>, <code>--bldopt</code><i> options</i></dt>
 <dd> Specify options for the builder. The builder is used internally by <code>pkgdata</code> to generate the correct packaged file. Such options include, but are not limited to, setting variables used by <code><a href="/docs/linux/man/1-make/">make</a></code>(1) during the build of the packaged file. Note: If <code>icu-config</code> is available, then this option is not needed.</dd>
-<dt><code>-p</code>, <code>&#8211;name</code><i> name</i></dt>
+<dt><code>-p</code>, <code>--name</code><i> name</i></dt>
 <dd> Set the packaged file name to <i>name</i>. This name is also used as the default entry point name after having been turned into a valid C identifier.</dd>
-<dt><code>-e</code>, <code>&#8211;entrypoint</code><i> name</i></dt>
-<dd> Set the data entry point (used for linking against the data in a shared library form) to <i>name</i>. The default entry point name is the name set by the <code>-n</code>, <code>&#8211;name</code> option.</dd>
-<dt><code>-r</code>, <code>&#8211;revision</code><i> version</i></dt>
+<dt><code>-e</code>, <code>--entrypoint</code><i> name</i></dt>
+<dd> Set the data entry point (used for linking against the data in a shared library form) to <i>name</i>. The default entry point name is the name set by the <code>-n</code>, <code>--name</code> option.</dd>
+<dt><code>-r</code>, <code>--revision</code><i> version</i></dt>
 <dd> Enable versioning of the shared library produced in <code>dll</code>, or <code>library</code>, mode. The version number has the format <i>major</i>.<i>minor</i>.<i>patchlevel</i> and all parts except for <i>major</i> are optional. If only <i>major</i> is supplied then the version is assumed to be <i>major</i>.0 for versioning purposes.</dd>
-<dt><code>-F</code>, <code>&#8211;rebuild</code></dt>
+<dt><code>-F</code>, <code>--rebuild</code></dt>
 <dd> Force the rebuilding of all data and their repackaging.</dd>
-<dt><code>-I</code>, <code>&#8211;install</code></dt>
+<dt><code>-I</code>, <code>--install</code></dt>
 <dd> Install the packaged file (or all the files in the <code>files</code> mode). If the variable <code>DESTDIR</code> is set it will be used for installation.</dd>
-<dt><code>-s</code>, <code>&#8211;sourcedir</code><i> source</i></dt>
+<dt><code>-s</code>, <code>--sourcedir</code><i> source</i></dt>
 <dd> Set the source directory to <i>source</i>. The default source directory is the current directory.</dd>
-<dt><code>-d</code>, <code>&#8211;destdir</code><i> destination</i></dt>
+<dt><code>-d</code>, <code>--destdir</code><i> destination</i></dt>
 <dd> Set the destination directory to <i>destination</i>. The default destination directory is the current directory.</dd>
-<dt><code>-T</code>, <code>&#8211;tempdir</code><i> directory</i></dt>
-<dd> Set the directory used to generate temporary files to <i>directory</i>. The default temporary directory is the same as the destination directory as set by the <code>-d</code>, <code>&#8211;destdir</code> option.</dd></dl>
+<dt><code>-T</code>, <code>--tempdir</code><i> directory</i></dt>
+<dd> Set the directory used to generate temporary files to <i>directory</i>. The default temporary directory is the same as the destination directory as set by the <code>-d</code>, <code>--destdir</code> option.</dd></dl>
 <h2>AUTHORS</h2>
 <p> Steven Loomis<br/>
  Yves Arrouye</p>

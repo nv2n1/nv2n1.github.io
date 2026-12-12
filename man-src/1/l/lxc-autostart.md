@@ -16,19 +16,19 @@ description: "lxc-autostart – start/stop/kill auto-started containers"
 <p> The [-r], [-s] and [-k] options specify the action to perform. If none is specified, then the containers will be started. [-a] and [-g] are used to specify which containers will be affected. By default only containers without a lxc.group set will be affected. [-t TIMEOUT] specifies the maximum amount of time to wait for the container to complete the shutdown or reboot.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-r,&#8211;reboot </code></dt>
+<dt><code>-r,--reboot </code></dt>
 <dd> Request a reboot of the container.</dd>
-<dt><code>-s,&#8211;shutdown </code></dt>
+<dt><code>-s,--shutdown </code></dt>
 <dd> Request a clean shutdown. If a [-t timeout] greater than 0 is given and the container has not shut down within this period, it will be killed as with the [-k kill] option.</dd>
-<dt><code>-k,&#8211;kill </code></dt>
+<dt><code>-k,--kill </code></dt>
 <dd> Rather than requesting a clean shutdown of the container, explicitly kill all tasks in the container.</dd>
-<dt><code>-L,&#8211;list </code></dt>
+<dt><code>-L,--list </code></dt>
 <dd> Rather than performing the action, just print the container name and wait delays until starting the next container.</dd>
-<dt><code>-t,&#8211;timeout </code><i>TIMEOUT</i></dt>
+<dt><code>-t,--timeout </code><i>TIMEOUT</i></dt>
 <dd> Wait TIMEOUT seconds before hard-stopping the container.</dd>
-<dt><code>-g,&#8211;group </code><i>GROUP</i></dt>
+<dt><code>-g,--group </code><i>GROUP</i></dt>
 <dd> Comma separated list of groups to select (defaults to those without a lxc.group &#8211; the NULL group). This option may be specified multiple times and the arguments concatenated. The NULL or empty group may be specified as a leading comma, trailing comma, embedded double comma, or empty argument where the NULL group should be processed. Groups are processed in the order specified on the command line. Multiple invocations of the -g option may be freely intermixed with the comma separated lists and will be combined in specified order.</dd>
-<dt><code>-a,&#8211;all</code></dt>
+<dt><code>-a,--all</code></dt>
 <dd> Ignore lxc.group and select all auto-started containers.</dd></dl>
 <h2>AUTOSTART AND SYSTEM BOOT</h2>
 <p> The <code>lxc-autostart</code> command is used as part of the LXC system service, when enabled to run on host system at bootup and at shutdown. It&#8217;s used to select which containers to start in what order and how much to delay between each startup when the host system boots. </p>

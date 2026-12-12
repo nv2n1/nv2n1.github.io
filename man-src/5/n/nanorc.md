@@ -9,7 +9,7 @@ description: "nanorc – GNU nano's configuration file"
 
 <p>nanorc &#8211; GNU nano&#8217;s configuration file</p>
 <h2>Description</h2>
-<p>The <i>nanorc</i> files contain the default settings for <code>nano</code>, a small and friendly editor. During startup, if <code>&#8211;rcfile</code> is not given, <code>nano</code> will read two files: first the system-wide settings, from <i>/etc/nanorc</i> (the exact path might be different on your system), and then the user-specific settings, either from <i>~/.nanorc</i> or from <i>$XDG_CONFIG_HOME/nano/nanorc</i> or from <i>~/.config/nano/nanorc</i>, whichever is encountered first. If <code>&#8211;rcfile</code> is given, <code>nano</code> will read just the specified settings file. </p>
+<p>The <i>nanorc</i> files contain the default settings for <code>nano</code>, a small and friendly editor. During startup, if <code>--rcfile</code> is not given, <code>nano</code> will read two files: first the system-wide settings, from <i>/etc/nanorc</i> (the exact path might be different on your system), and then the user-specific settings, either from <i>~/.nanorc</i> or from <i>$XDG_CONFIG_HOME/nano/nanorc</i> or from <i>~/.config/nano/nanorc</i>, whichever is encountered first. If <code>--rcfile</code> is given, <code>nano</code> will read just the specified settings file. </p>
 <h2>Notice</h2>
 <p>Since version 4.0, <code>nano</code> by default: </p>
 <dl>
@@ -34,7 +34,7 @@ description: "nanorc – GNU nano's configuration file"
 <dt><code>set backup</code></dt>
 <dd>When saving a file, create a backup file by adding a tilde (<code>~</code>) to the file&#8217;s name.</dd>
 <dt><code>set backupdir </code><i>directory</i></dt>
-<dd>Make and keep not just one backup file, but make and keep a uniquely numbered one every time a file is saved &#8212; when backups are enabled with <code>set backup</code> or <code>&#8211;backup</code> or <code>-B</code>. The uniquely numbered files are stored in the specified <i>directory</i>.</dd>
+<dd>Make and keep not just one backup file, but make and keep a uniquely numbered one every time a file is saved &#8212; when backups are enabled with <code>set backup</code> or <code>--backup</code> or <code>-B</code>. The uniquely numbered files are stored in the specified <i>directory</i>.</dd>
 <dt><code>set boldtext</code></dt>
 <dd>Use bold instead of reverse video for the title bar, status bar, key combos, function tags, line numbers, and selected text. This can be overridden by setting the options <code>titlecolor</code>, <code>statuscolor</code>, <code>keycolor</code>, <code>functioncolor</code>, <code>numbercolor</code>, and <code>selectedcolor</code>.</dd>
 <dt><code>set bookstyle</code></dt>
@@ -166,7 +166,7 @@ description: "nanorc – GNU nano's configuration file"
 <dl>
 <dt><code>syntax</code><i> name </i>[<code>&quot;</code><i>fileregex</i><code>&quot; </code><i></i>&#8230;]</dt>
 <dd>Start the definition of a syntax with this <i>name</i>. All subsequent <code>color</code> and other such commands will be added to this syntax, until a new <code>syntax</code> command is encountered. </dd>
-<p> When <code>nano</code> is run, this syntax will be automatically activated if the current filename matches the extended regular expression <i>fileregex</i>. Or the syntax can be explicitly activated by using the <code>-Y</code> or <code>&#8211;syntax</code> command-line option followed by the <i>name</i>. </p>
+<p> When <code>nano</code> is run, this syntax will be automatically activated if the current filename matches the extended regular expression <i>fileregex</i>. Or the syntax can be explicitly activated by using the <code>-Y</code> or <code>--syntax</code> command-line option followed by the <i>name</i>. </p>
 <p> The syntax <code>default</code> is special: it takes no <i>fileregex</i>, and applies to files that don&#8217;t match any syntax&#8217;s regexes. The syntax <code>none</code> is reserved; specifying it on the command line is the same as not having a syntax at all.</p>
 <dt><code>header &quot;</code><i>regex</i><code>&quot; </code>&#8230;</dt>
 <dd>If from all defined syntaxes no <i>fileregex</i> matched, then compare this <i>regex</i> (or regexes) against the first line of the current file, to determine whether this syntax should be used for it.</dd>
@@ -198,8 +198,7 @@ description: "nanorc – GNU nano's configuration file"
 <h2>Rebinding Keys</h2>
 <p>Key bindings can be changed via the following three commands:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>bind</code><i> key function menu</i></dt>
 <dd>Rebinds the given <i>key</i> to the given <i>function</i> in the given <i>menu</i> (or in all menus where the function exists when <code>all</code> is used).</dd>
 <dt><code>bind</code><i> key </i><code>&quot;</code><i>string</i><code>&quot;</code><i> menu</i></dt>
@@ -209,10 +208,8 @@ description: "nanorc – GNU nano's configuration file"
 </dl>
 <dl>
 <dt>The format of <i>key</i> should be one of:</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>^</code><i>X</i></dt>
 <dd>where <i>X</i> is a Latin letter, or one of several ASCII characters (@, ], \, ^, _), or the word &quot;Space&quot;. Example: ^C.</dd>
 <dt><code>M-</code><i>X</i></dt>
@@ -222,14 +219,12 @@ description: "nanorc – GNU nano's configuration file"
 <dt><code>F</code><i>N</i></dt>
 <dd>where <i>N</i> is a numeric value from 1 to 24. Example: F10. (Often, <code>F13</code> to <code>F24</code> can be typed as <code>F1</code> to <code>F12</code> with Shift.)</dd>
 <dt><code>Ins</code> or <code>Del</code>.</dt>
-<dd></dd></dl>
 </dl>
-<p> Rebinding <code>^M</code> (Enter) or <code>^I</code> (Tab) is probably not a good idea. Rebinding <code>^[</code> (Esc) is not possible, because its keycode is the starter byte of Meta keystrokes and escape sequences. Rebinding any of the dedicated cursor-moving keys (the arrows, Home, End, PageUp and PageDown) is not possible. On some terminals it&#8217;s not possible to rebind <code>^H</code> (unless <code>&#8211;raw</code> is used) because its keycode is identical to that of the Backspace key. </p>
+</dl>
+<p> Rebinding <code>^M</code> (Enter) or <code>^I</code> (Tab) is probably not a good idea. Rebinding <code>^[</code> (Esc) is not possible, because its keycode is the starter byte of Meta keystrokes and escape sequences. Rebinding any of the dedicated cursor-moving keys (the arrows, Home, End, PageUp and PageDown) is not possible. On some terminals it&#8217;s not possible to rebind <code>^H</code> (unless <code>--raw</code> is used) because its keycode is identical to that of the Backspace key. </p>
 <dt>Valid <i>function</i> names to be bound are:</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>help</code></dt>
 <dd>Invokes the help viewer.</dd>
 <dt><code>cancel</code></dt>
@@ -275,7 +270,7 @@ description: "nanorc – GNU nano's configuration file"
 <dt><code>execute</code></dt>
 <dd>Prompts for a program to execute. The program&#8217;s output will be inserted into the current buffer (or into a new buffer when <code>M-F</code> is toggled).</dd>
 <dt><code>speller</code></dt>
-<dd>Invokes a spell-checking program, either the default <code><a href="/docs/linux/man/1-hunspell/">hunspell</a></code>(1) or GNU <code>spell</code>(1), or the one defined by <code>&#8211;speller</code> or <code>set speller</code>.</dd>
+<dd>Invokes a spell-checking program, either the default <code><a href="/docs/linux/man/1-hunspell/">hunspell</a></code>(1) or GNU <code>spell</code>(1), or the one defined by <code>--speller</code> or <code>set speller</code>.</dd>
 <dt><code>formatter</code></dt>
 <dd>Invokes a full-buffer-processing program (if the active syntax defines one).</dd>
 <dt><code>linter</code></dt>
@@ -399,7 +394,7 @@ description: "nanorc – GNU nano's configuration file"
 <dt><code>backup</code></dt>
 <dd>When writing a file, creates a backup of the current file.</dd>
 <dt><code>discardbuffer</code></dt>
-<dd>When about to write a file, discard the current buffer without saving. (This function is bound by default only when option <code>&#8211;saveonexit</code> is in effect.)</dd>
+<dd>When about to write a file, discard the current buffer without saving. (This function is bound by default only when option <code>--saveonexit</code> is in effect.)</dd>
 <dt><code>browser</code></dt>
 <dd>Starts the file browser (in the Read File and Write Out menus), allowing to select a file from a list.</dd>
 <dt><code>gotodir</code></dt>
@@ -436,10 +431,8 @@ description: "nanorc – GNU nano's configuration file"
 <dd>Toggles mouse support.</dd></dl>
 </dl>
 <dt>Valid <i>menu</i> sections are:</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>main</code></dt>
 <dd>The main editor window where text is entered and edited.</dd>
 <dt><code>help</code></dt>

@@ -12,61 +12,61 @@ description: "vcf – Variant Call Format"
 <p>The Variant Call Format (VCF) is a TAB-delimited format with each data line consisting of the following fields: </p>
 <table>
 <tr VALIGN=top>
-<td ALIGN=right>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>1&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>CHROM</code></td>
 <td>CHROMosome name
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>2&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>POS</code></td>
 <td>the left-most POSition of the variant
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>3&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>3&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>ID</code></td>
 <td>unique variant IDentifier
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>REF</code></td>
 <td>the REFerence allele
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>5&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>5&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>ALT</code></td>
 <td>the ALTernate allele(s) (comma-separated)
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>6&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>6&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>QUAL</code></td>
 <td>variant/reference QUALity
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>7&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>7&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>FILTER</code></td>
 <td>FILTERs applied
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>INFO</code></td>
 <td>INFOrmation related to the variant (semicolon-separated)
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>9&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>9&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>FORMAT</code></td>
 <td>FORMAT of the genotype fields (optional; colon-separated)
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>10+&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td ALIGN=right>10+&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>SAMPLE</code></td>
 <td>SAMPLE genotypes and per-sample information (optional)
 </td>

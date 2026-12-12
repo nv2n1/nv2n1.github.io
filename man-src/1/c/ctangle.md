@@ -5,6 +5,7 @@ name: "ctangle"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-ctangle/"
+description: "ctangle, cweave - translate CWEB to C/C++ and/or TeX"
 ---
 
 ctangle, cweave - translate CWEB to C/C++ and/or TeX 

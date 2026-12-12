@@ -4,6 +4,7 @@ name: "sysfs_create_link"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sysfs_create_link/"
+description: "sysfs_create_link - create symlink between two objects."
 ---
 
 sysfs_create_link - create symlink between two objects.
@@ -15,7 +16,7 @@ sysfs_create_link - create symlink between two objects.
 <h2>Arguments</h2>
 
 <i>kobj</i>
-<dl><dd></dd><dd>object whose directory we're creating the link in.</dd></dl>
+<dl><dd>object whose directory we're creating the link in.</dd></dl>
  
 
  <i>target</i>

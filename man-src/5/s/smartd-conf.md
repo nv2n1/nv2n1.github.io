@@ -115,47 +115,47 @@ description: "smartd.conf – SMART Disk Monitoring Daemon Configuration File"
 # 9, 194, and 231, and shows continued lines:
 #
 /dev/sdd -l error&nbsp;\
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-l selftest&nbsp;\
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-t&nbsp;\&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# Attributes not tracked:
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-I 194&nbsp;\&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# temperature
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-I 231&nbsp;\&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# also temperature
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-I 9&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# power-on hours
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-l selftest&nbsp;\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-t&nbsp;\&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Attributes not tracked:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-I 194&nbsp;\&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# temperature
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-I 231&nbsp;\&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# also temperature
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-I 9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# power-on hours
 #
 ################################################</pre>
 <p><code>If a cciss controller is used</code> then the corresponding block device (/dev/sd?) must be listed, along with the &#8216;-d cciss,N&#8217; Directive (see below).</p>
 <dl>
-<dt></dt></dl>
+</dl>
 <h2>Devicescan</h2>
 <dd>If a non-comment entry in the configuration file is the text string <code>DEVICESCAN</code> in capital letters, then <code>smartd</code> will ignore any remaining lines in the configuration file, and will scan for devices. If <code>DEVICESCAN</code> is not followed by any Directives, then &#8216;-a&#8217; will apply to all devices. </dd>
 <p> <code>DEVICESCAN</code> may optionally be followed by Directives that will apply to all devices that are found in the scan. For example </p>
-<pre>&nbsp;<wbr>&nbsp;DEVICESCAN -m root [at] example.com</pre>
+<pre>&nbsp;&nbsp;DEVICESCAN -m root [at] example.com</pre>
 <p>will scan for all devices, and then monitor them. It will send one email warning per device for any problems that are found. </p>
-<pre>&nbsp;<wbr>&nbsp;DEVICESCAN -H -m root [at] example.com</pre>
+<pre>&nbsp;&nbsp;DEVICESCAN -H -m root [at] example.com</pre>
 <p>will do the same, but only monitors the SMART health status of the devices, rather than the default &#8216;-a&#8217;. </p>
 <p> Multiple &#8216;-d TYPE&#8217; options may be specified with DEVICESCAN to combine the scan results of more than one TYPE. </p>
 <p> Configuration entries for specific devices may precede the <code>DEVICESCAN</code> entry. For example </p>
-<pre>&nbsp;<wbr>&nbsp;DEFAULT -m root [at] example.com
-&nbsp;<wbr>&nbsp;/dev/sda -s S/../.././02
-&nbsp;<wbr>&nbsp;/dev/sdc -d ignore
-&nbsp;<wbr>&nbsp;DEVICESCAN -s L/../.././02</pre>
+<pre>&nbsp;&nbsp;DEFAULT -m root [at] example.com
+&nbsp;&nbsp;/dev/sda -s S/../.././02
+&nbsp;&nbsp;/dev/sdc -d ignore
+&nbsp;&nbsp;DEVICESCAN -s L/../.././02</pre>
 <p>will scan for all devices except /dev/sda and /dev/sdc, monitor them, and run a long test between 2-3 am every morning. Device /dev/sda will also be monitored, but only a short test will be run. Device /dev/sdc will be ignored. Warning emails will be sent for all monitored devices. </p>
 <p> A device is ignored by DEVICESCAN if a configuration line with the same device name exists. A device name is also ignored if another device with same identify information (vendor, model, firmware version, serial number, WWN) already exists.</p>
 <h2>Default Settings</h2>
 <p>If an entry in the configuration file starts with <code>DEFAULT</code> instead of a device name, then all directives in this entry are set as defaults for the next device entries. </p>
 <p> This configuration: </p>
-<pre>&nbsp;<wbr>&nbsp;DEFAULT -a -R5! -W 2,40,45 -I 194 -s L/../../7/00 -m admin [at] example.com
-&nbsp;<wbr>&nbsp;/dev/sda
-&nbsp;<wbr>&nbsp;/dev/sdb
-&nbsp;<wbr>&nbsp;/dev/sdc
-&nbsp;<wbr>&nbsp;DEFAULT -H -m admin [at] example.com
-&nbsp;<wbr>&nbsp;/dev/sdd
-&nbsp;<wbr>&nbsp;/dev/sde -d removable</pre>
+<pre>&nbsp;&nbsp;DEFAULT -a -R5! -W 2,40,45 -I 194 -s L/../../7/00 -m admin [at] example.com
+&nbsp;&nbsp;/dev/sda
+&nbsp;&nbsp;/dev/sdb
+&nbsp;&nbsp;/dev/sdc
+&nbsp;&nbsp;DEFAULT -H -m admin [at] example.com
+&nbsp;&nbsp;/dev/sdd
+&nbsp;&nbsp;/dev/sde -d removable</pre>
 <p>has the same effect as: </p>
-<pre>&nbsp;<wbr>&nbsp;/dev/sda -a -R5! -W 2,40,45 -I 194 -s L/../../7/00 -m admin [at] example.com
-&nbsp;<wbr>&nbsp;/dev/sdb -a -R5! -W 2,40,45 -I 194 -s L/../../7/00 -m admin [at] example.com
-&nbsp;<wbr>&nbsp;/dev/sdc -a -R5! -W 2,40,45 -I 194 -s L/../../7/00 -m admin [at] example.com
-&nbsp;<wbr>&nbsp;/dev/sdd -H -m admin [at] example.com
-&nbsp;<wbr>&nbsp;/dev/sde -d removable -H -m admin [at] example.com</pre>
+<pre>&nbsp;&nbsp;/dev/sda -a -R5! -W 2,40,45 -I 194 -s L/../../7/00 -m admin [at] example.com
+&nbsp;&nbsp;/dev/sdb -a -R5! -W 2,40,45 -I 194 -s L/../../7/00 -m admin [at] example.com
+&nbsp;&nbsp;/dev/sdc -a -R5! -W 2,40,45 -I 194 -s L/../../7/00 -m admin [at] example.com
+&nbsp;&nbsp;/dev/sdd -H -m admin [at] example.com
+&nbsp;&nbsp;/dev/sde -d removable -H -m admin [at] example.com</pre>
 <h2>Configuration File Directives</h2>
 <p>The following are the Directives that may appear following the device name or <code>DEVICESCAN</code> or <code>DEFAULT</code> on any line of the <code>/etc/smartd.conf</code> configuration file. Note that <code>these are NOT command-line options for</code> <code>smartd</code>. The Directives below may appear in any order, following the device name. </p>
 <p> <code>For an ATA device,</code> if no Directives appear, then the device will be monitored as if the &#8216;-a&#8217; Directive (monitor all SMART properties) had been given. </p>
@@ -230,7 +230,7 @@ description: "smartd.conf – SMART Disk Monitoring Daemon Configuration File"
 <p> <i>selfteststs[,ns]</i> &#8211; [ATA only] report if the Self-Test execution status has changed since the last check. The report will be logged as LOG_CRIT if the new status indicates an error. Appending &#8216;,ns&#8217; (no standby) to this directive is not implemented on Linux. </p>
 <p> <i>scterc,READTIME,WRITETIME</i> &#8211; [ATA only] sets the SCT Error Recovery Control settings to the specified values (deciseconds) when <code>smartd</code> starts up and has no further effect. Values of 0 disable the feature, other values less than 65 are probably not supported. For RAID configurations, this is typically set to 70,70 deciseconds. [Please see the <code>smartctl -l scterc</code> command-line option.]</p>
 <dt><code>-e NAME[,VALUE]</code></dt>
-<dd>Sets non-SMART device settings when <code>smartd</code> starts up and has no further effect. [Please see the <code>smartctl &#8211;set</code> command-line option.] Valid arguments are: </dd>
+<dd>Sets non-SMART device settings when <code>smartd</code> starts up and has no further effect. [Please see the <code>smartctl --set</code> command-line option.] Valid arguments are: </dd>
 <p> <i>aam,[N|off]</i> &#8211; [ATA only] Sets the Automatic Acoustic Management (AAM) feature. </p>
 <p> <i>apm,[N|off]</i> &#8211; [ATA only] Sets the Advanced Power Management (APM) feature. </p>
 <p> <i>lookahead,[on|off]</i> &#8211; [ATA only] Sets the read look-ahead feature. </p>
@@ -241,8 +241,7 @@ description: "smartd.conf – SMART Disk Monitoring Daemon Configuration File"
 <dt><code>-s REGEXP</code></dt>
 <dd>Run Self-Tests or Offline Immediate Tests, at scheduled times. A Self- or Offline Immediate Test will be run at the end of periodic device polling, if all 12 characters of the string <code>T/MM/DD/d/HH</code> match the extended regular expression <code>REGEXP</code>. Here:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>T</code></dt>
 <dd>is the type of the test. The values that <code>smartd</code> will try to match (in turn) are: &#8216;L&#8217; for a <code>L</code>ong Self-Test, &#8216;S&#8217; for a <code>S</code>hort Self-Test, &#8216;C&#8217; for a <code>C</code>onveyance Self-Test (ATA only), and &#8216;O&#8217; for an <code>O</code>ffline Immediate Test (ATA only). As soon as a match is found, the test will be started and no additional matches will be sought for that device and that polling cycle. </dd>
 <p> To run scheduled Selective Self-Tests, use &#8216;n&#8217; for <code>n</code>ext span, &#8216;r&#8217; to <code>r</code>edo last span, or &#8216;c&#8217; to <code>c</code>ontinue with next span or redo last span based on status of last test. The LBA range is based on the first span from the last test. See the <code>smartctl -t select,[next|redo|cont]</code> options for further info. </p>
@@ -301,8 +300,7 @@ description: "smartd.conf – SMART Disk Monitoring Daemon Configuration File"
 <p> The exit status of the executable is recorded by <code>smartd</code> in SYSLOG. The executable is not expected to write to STDOUT or STDERR. If it does, then this is interpreted as indicating that something is going wrong with your executable, and a fragment of this output is logged to SYSLOG to help you to understand the problem. Normally, if you wish to leave some record behind, the executable should send mail or write to a file or device. </p>
 <p> Before running the executable, <code>smartd</code> sets a number of environment variables. These environment variables may be used to control the executable&#8217;s behavior. The environment variables exported by <code>smartd</code> are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>SMARTD_MAILER</code></dt>
 <dd>is set to the argument of -M exec, if present or else to &#8216;mail&#8217; (examples: /usr/local/bin/mail, mail).</dd>
 <dt><code>SMARTD_DEVICE</code></dt>
@@ -345,13 +343,13 @@ description: "smartd.conf – SMART Disk Monitoring Daemon Configuration File"
 <dd>is an integer specifying the number of days until the next message will be sent. It it set to empty on &#8216;-M once&#8217; and set to &#8216;1&#8217; on &#8216;-M daily&#8217;.</dd></dl>
 </dl>
 <dd>If the &#8216;-m ADD&#8217; Directive is given with a normal address argument, then the executable pointed to by PATH will be run in a shell with STDIN receiving the body of the email message, and with the same command-line arguments: </dd>
-<pre>&nbsp;<wbr>&nbsp;-s &quot;$SMARTD_SUBJECT&quot; $SMARTD_ADDRESS</pre>
+<pre>&nbsp;&nbsp;-s &quot;$SMARTD_SUBJECT&quot; $SMARTD_ADDRESS</pre>
 <p>that would normally be provided to &#8216;mail&#8217;. Examples include:<br/>
  <code>-m user [at] home -M exec /usr/bin/mail</code><br/>
  <code>-m admin [at] work -M exec /usr/local/bin/mailto</code><br/>
  <code>-m root -M exec /Example_1/shell/script/below</code> </p>
 <p> If the &#8216;-m ADD&#8217; Directive is given with the special address argument <code>&lt;nomailer&gt;</code> then the executable pointed to by PATH is run in a shell with <code>no</code> STDIN and <code>no</code> command-line arguments, for example: </p>
-<pre>&nbsp;<wbr>&nbsp;-m &lt;nomailer&gt; -M exec /Example_2/shell/script/below</pre>
+<pre>&nbsp;&nbsp;-m &lt;nomailer&gt; -M exec /Example_2/shell/script/below</pre>
 <p>If the executable produces any STDERR/STDOUT output, then <code>smartd</code> assumes that something is going wrong, and a snippet of that output will be copied to SYSLOG. The remainder of the output is then discarded. </p>
 <p> Some EXAMPLES of scripts that can be used with the &#8216;-M exec&#8217; Directive are given below. Some sample scripts are also included in /usr/share/doc/smartmontools/examples//. </p>
 <p> The executable is run by the script /usr/share/smartmontools/smartd_warning.sh. This script formats subject and full message based on SMARTD_MESSAGE and other environment variables set by <code>smartd</code>. The environment variables SMARTD_SUBJECT and SMARTD_FULLMESSAGE are set by the script before running the executable.</p>

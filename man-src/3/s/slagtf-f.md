@@ -30,7 +30,7 @@ description: "slagtf.f –"
  The parameter LAMBDA is included in the routine so that SLAGTF may
  be used, in conjunction with SLAGTS, to obtain eigenvectors of T by
  inverse iteration.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -86,7 +86,7 @@ description: "slagtf.f –"
 <pre> INFO is INTEGER
  = 0 : successful exit
  .lt. 0: if INFO = -k, the kth argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

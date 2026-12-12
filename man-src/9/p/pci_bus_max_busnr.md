@@ -4,6 +4,7 @@ name: "pci_bus_max_busnr"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_bus_max_busnr/"
+description: "pci_bus_max_busnr - returns maximum PCI bus number of given bus' children"
 ---
 
 pci_bus_max_busnr - returns maximum PCI bus number of given bus' children
@@ -15,7 +16,7 @@ pci_bus_max_busnr - returns maximum PCI bus number of given bus' children
 <h2>Arguments</h2>
 
 <i>bus</i>
-<dl><dd></dd><dd>pointer to PCI bus structure to search</dd></dl>
+<dl><dd>pointer to PCI bus structure to search</dd></dl>
 
 <h2>Description</h2>
 

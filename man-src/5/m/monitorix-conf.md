@@ -176,9 +176,9 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <dl>
 <dd>This is a comma delimited set of IP addresses which are not permitted to access Monitorix graphs. There is the special keyword called <i>all</i> that can be used to deny all IP addresses. </dd>
 <p> The access control uses the same approach as in the TCP-Wrappers; the search stops at the first match: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&#8211; Access will be granted when an IP address matches an entry in the <code>hosts_allow</code> list.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&#8211; Otherwise, access will be denied when an IP address matches an entry in the <code>hosts_deny</code> list.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&#8211; Otherwise, access will be granted.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&#8211; Access will be granted when an IP address matches an entry in the <code>hosts_allow</code> list.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&#8211; Otherwise, access will be denied when an IP address matches an entry in the <code>hosts_deny</code> list.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&#8211; Otherwise, access will be granted.</p>
 <p> Default value:</dl>
 <p> <code>hosts_allow</code></p>
 <dl>
@@ -347,15 +347,15 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> The following is a configuration example of selected IDs: </p>
 <p> # hplog -t<br/>
  ID TYPE LOCATION STATUS CURRENT THRESHOLD </p>
-<p>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>Basic Sensor Ambient&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Normal&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>75F/&nbsp;<wbr>24C 107F/&nbsp;<wbr>42C&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>Basic Sensor CPU&nbsp;<wbr>(1)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Normal&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>104F/&nbsp;<wbr>40C 179F/&nbsp;<wbr>82C&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>3&nbsp;<wbr>&nbsp;<wbr>Basic Sensor CPU&nbsp;<wbr>(2)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Normal&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8212;F/&#8212;C 179F/&nbsp;<wbr>82C&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>4&nbsp;<wbr>&nbsp;<wbr>Basic Sensor Memory Board&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Normal&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8212;F/&#8212;C 188F/&nbsp;<wbr>87C&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>5&nbsp;<wbr>&nbsp;<wbr>Basic Sensor Memory Board&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Normal&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>82F/&nbsp;<wbr>28C 188F/&nbsp;<wbr>87C&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>6&nbsp;<wbr>&nbsp;<wbr>Basic Sensor Memory Board&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Normal&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8212;F/&#8212;C 188F/&nbsp;<wbr>87C&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>7&nbsp;<wbr>&nbsp;<wbr>Basic Sensor System Board&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Normal&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>89F/&nbsp;<wbr>32C 192F/&nbsp;<wbr>89C&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>8&nbsp;<wbr>&nbsp;<wbr>Basic Sensor System Board&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Normal&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8212;F/&#8212;C 192F/&nbsp;<wbr>89C&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>9&nbsp;<wbr>&nbsp;<wbr>Basic Sensor System Board&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Normal&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>84F/&nbsp;<wbr>29C 192F/&nbsp;<wbr>89C&nbsp;<wbr><br/>
+<p>&nbsp;1&nbsp;&nbsp;Basic Sensor Ambient&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Normal&nbsp;&nbsp;&nbsp;&nbsp;75F/&nbsp;24C 107F/&nbsp;42C&nbsp; </p>
+<p>&nbsp;2&nbsp;&nbsp;Basic Sensor CPU&nbsp;(1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Normal&nbsp;&nbsp;&nbsp;104F/&nbsp;40C 179F/&nbsp;82C&nbsp; </p>
+<p>&nbsp;3&nbsp;&nbsp;Basic Sensor CPU&nbsp;(2)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Normal&nbsp;&nbsp;&nbsp;&#8212;F/&#8212;C 179F/&nbsp;82C&nbsp; </p>
+<p>&nbsp;4&nbsp;&nbsp;Basic Sensor Memory Board&nbsp;&nbsp;&nbsp;&nbsp;Normal&nbsp;&nbsp;&nbsp;&#8212;F/&#8212;C 188F/&nbsp;87C&nbsp; </p>
+<p>&nbsp;5&nbsp;&nbsp;Basic Sensor Memory Board&nbsp;&nbsp;&nbsp;&nbsp;Normal&nbsp;&nbsp;&nbsp;&nbsp;82F/&nbsp;28C 188F/&nbsp;87C&nbsp; </p>
+<p>&nbsp;6&nbsp;&nbsp;Basic Sensor Memory Board&nbsp;&nbsp;&nbsp;&nbsp;Normal&nbsp;&nbsp;&nbsp;&#8212;F/&#8212;C 188F/&nbsp;87C&nbsp; </p>
+<p>&nbsp;7&nbsp;&nbsp;Basic Sensor System Board&nbsp;&nbsp;&nbsp;&nbsp;Normal&nbsp;&nbsp;&nbsp;&nbsp;89F/&nbsp;32C 192F/&nbsp;89C&nbsp; </p>
+<p>&nbsp;8&nbsp;&nbsp;Basic Sensor System Board&nbsp;&nbsp;&nbsp;&nbsp;Normal&nbsp;&nbsp;&nbsp;&#8212;F/&#8212;C 192F/&nbsp;89C&nbsp; </p>
+<p>&nbsp;9&nbsp;&nbsp;Basic Sensor System Board&nbsp;&nbsp;&nbsp;&nbsp;Normal&nbsp;&nbsp;&nbsp;&nbsp;84F/&nbsp;29C 192F/&nbsp;89C&nbsp;<br/>
  10 Basic Sensor System Board Normal 118F/ 48C 230F/110C<br/>
  11 Basic Sensor System Board Normal 96F/ 36C 192F/ 89C<br/>
  12 Basic Sensor System Board Normal 84F/ 29C 154F/ 68C<br/>
@@ -367,9 +367,9 @@ description: "monitorix.conf – Configuration file for Monitorix."
  18 Basic Sensor SCSI Backplane Normal 32F/ 0C 140F/ 60C </p>
 <dl>
 <dd>&lt;list&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>graph_0 = 2, 3</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>graph_1 = 1, 5, 18</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>graph_2 = 7, 9, 10, 11, 12, 13</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>graph_0 = 2, 3</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>graph_1 = 1, 5, 18</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>graph_2 = 7, 9, 10, 11, 12, 13</p>
 <p> &lt;/list&gt;</dl>
 </dl>
 <h3>LM-Sensors and GPU temperatures (lmsens.rrd)</h3>
@@ -404,24 +404,24 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> Then you may want to configure that <code>list</code> as: </p>
 <dl>
 <dd>&lt;list&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>core0 = Core 0</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>core1 = Core 1</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>mb0 = M/B Temp</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>cpu0 = CPU Temp</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>fan0 = CPU</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>fan1 = System</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>fan2 = Power</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>fan3 = Aux</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>volt0 = 3.3V</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>volt1 = VCore</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>volt2 = Vdimm</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>volt3 = Vchip</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>volt4 = \+5V</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>volt5 = 12V</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>volt6 = 5VSB</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>volt7 = 3VSB</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>volt8 = Battery</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>gpu0 = nvidia</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>core0 = Core 0</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>core1 = Core 1</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>mb0 = M/B Temp</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>cpu0 = CPU Temp</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fan0 = CPU</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fan1 = System</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fan2 = Power</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fan3 = Aux</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>volt0 = 3.3V</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>volt1 = VCore</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>volt2 = Vdimm</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>volt3 = Vchip</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>volt4 = \+5V</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>volt5 = 12V</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>volt6 = 5VSB</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>volt7 = 3VSB</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>volt8 = Battery</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>gpu0 = nvidia</p>
 <p> &lt;/list&gt;</dl>
 <p> Note that you need to escape the plus and minus signs in the voltage labels. It also recommended to enclose the values using double quotes. </p>
 <p> The last one, <i>gpu0</i>, is set here just in case you have a supported graphics card and want to monitor its temperature. Currently only NVIDIA and ATI graphic cards are supported; with the values <i>nvidia</i> and <i>ati</i> respectively. It requires the official NVIDIA or ATI drivers. </p>
@@ -439,9 +439,9 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <dd>This list complements the <code>list</code> option only for the graphs: MB and CPU temperatures, Fans speeds and GPU temperatures. It basically allows you to change the name that will appear in the graph, hiding the real name of the sensor. If no association is defined, then Monitorix will display the name of the key (left side) in the <code>desc</code> option (in uppercase). </dd>
 <dl>
 <dd>&lt;desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>mb0 = M/B</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>fan0 = CPUFan</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>gpu0 = ATI</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>mb0 = M/B</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fan0 = CPUFan</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>gpu0 = ATI</p>
 <p> &lt;/desc&gt;</dl>
 <p> Please note that in the default graph all names are limited to 5 characters in order to fit up to 9 different values. In the zoomed graphs the limit is 8 characters.</dl>
 <h3>Generic sensors statistics (gensens.rrd)</h3>
@@ -452,8 +452,8 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> An example would be: </p>
 <dl>
 <dd>&lt;list&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = temp0, temp1</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = cpu0, cpu1, cpu2, cpu3</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = temp0, temp1</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = cpu0, cpu1, cpu2, cpu3</p>
 <p> &lt;/list&gt;</dl>
 </dl>
 <p> <code>desc</code></p>
@@ -461,12 +461,12 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <dd>In this option you must associate the complete pathname of the file from where to get the value of each entry defined in the <i>Blist</i>. Following the settings in the example above: </dd>
 <dl>
 <dd>&lt;desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>temp0 = /sys/devices/virtual/thermal/thermal_zone0/temp</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>temp1 = /sys/devices/virtual/thermal/thermal_zone1/temp</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>cpu0 = /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>cpu1 = /sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>cpu2 = /sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>cpu3 = /sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>temp0 = /sys/devices/virtual/thermal/thermal_zone0/temp</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>temp1 = /sys/devices/virtual/thermal/thermal_zone1/temp</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>cpu0 = /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>cpu1 = /sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>cpu2 = /sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>cpu3 = /sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq</p>
 <p> &lt;/desc&gt;</dl>
 </dl>
 <p> <code>unit</code></p>
@@ -474,12 +474,12 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <dd>With this option you can define the order of magnitude associated to a specific value. This is used in both temperatures and CPU frequencies, since this kind of temperature sensors tend to give the value in 1000ths of degrees Celsius. In the case of CPU frequencies the values come in Mhz which means that they need to be converted to Hz by multiplying them by 1000. Therefore you can define something like this: </dd>
 <dl>
 <dd>&lt;unit&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>temp0 = 1000</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>temp1 = 1000</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>cpu0 = 0.001</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>cpu1 = 0.001</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>cpu2 = 0.001</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>cpu3 = 0.001</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>temp0 = 1000</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>temp1 = 1000</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>cpu0 = 0.001</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>cpu1 = 0.001</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>cpu2 = 0.001</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>cpu3 = 0.001</p>
 <p> &lt;/unit&gt;</dl>
 </dl>
 <p> <code>map</code></p>
@@ -487,12 +487,12 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <dd>With this option you can optionally rename any of the sensor names defined in the <code>list</code> option. Following the above example: </dd>
 <dl>
 <dd>&lt;map&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>temp0 = Temperature Zone 0</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>temp1 = Temperature Zone 1</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>cpu0 = CPU0 frequency</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>cpu1 = CPU1 frequency</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>cpu2 = CPU2 frequency</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>cpu3 = CPU3 frequency</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>temp0 = Temperature Zone 0</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>temp1 = Temperature Zone 1</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>cpu0 = CPU0 frequency</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>cpu1 = CPU1 frequency</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>cpu2 = CPU2 frequency</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>cpu3 = CPU3 frequency</p>
 <p> &lt;/map&gt;</dl>
 <p> All the names are limited to 20 characters.</dl>
 <h3>NVIDIA temperatures and usage (nvidia.rrd)</h3>
@@ -517,7 +517,7 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> If you see good results as above, you can add it to the group 0 like this: </p>
 <dl>
 <dd>&lt;list&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = /dev/sda, /dev/sdb</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = /dev/sda, /dev/sdb</dd>
 <p> &lt;/list&gt;</dl>
 <p> The maximum number of disk device names allowed per group is 8.</dl>
 <p> <code>realloc_enabled</code></p>
@@ -578,7 +578,7 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> Take special care to use the same name as appears in the output of the <i><a href="/docs/linux/man/1-df/">df</a></i>(1) command (the <i>swap</i> device is a special case). An example would be: </p>
 <dl>
 <dd>&lt;list&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = /, swap, boot, home, /mnt/backup</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = /, swap, boot, home, /mnt/backup</dd>
 <p> &lt;/list&gt;</dl>
 <p> The maximum number of filesystems allowed per group is 8.</dl>
 <p> <code>desc</code></p>
@@ -586,9 +586,9 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <dd>This list complements the <code>list</code> option. It basically allows you to change the name that will appear in the graph, hiding the real name of the mount point. If no association is defined, then Monitorix will display the name specified in the <code>list</code> option. </dd>
 <dl>
 <dd>&lt;desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/ = Root FS</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/home = My Home</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/mnt/backup = Backups</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/ = Root FS</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/home = My Home</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/mnt/backup = Backups</p>
 <p> &lt;/desc&gt;</dl>
 <p> You can define as much entries as you want.</dl>
 <p> <code>devmap</code></p>
@@ -617,8 +617,8 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> Just an example:</p>
 <dl>
 <dd>&lt;devmap&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/mnt/home = dm-1</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/mnt/backup = cciss/c0d2p6</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/mnt/home = dm-1</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/mnt/backup = cciss/c0d2p6</p>
 <p> &lt;/devmap&gt;</dl>
 <p> You can define as much entries as you want.</dl>
 <p> <code>alerts</code></p>
@@ -632,7 +632,7 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> The following is an example of an alert defined for the root filesystem: </p>
 <dl>
 <dd>&lt;alerts&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/ = 3600, 98, /path/to/script</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/ = 3600, 98, /path/to/script</dd>
 <p> &lt;/alerts&gt; </p>
 </dl>
 <p> Such alert means that if the percentage of disk space used in the root filesystem reaches or exceeds 98 (more than 98) during at least one hour (3600 seconds) the script in <i>/path/to/script</i> will be executed. </p>
@@ -666,8 +666,8 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <dl>
 <dd>This is a list of directories per group defined. </dd>
 <p> &lt;desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = /var/spool/mail, /var/spool/mqueue, /etc, /var/ftp, /tmp</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = /home/ace, /home/gene, /home/paul, /home/peter</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = /var/spool/mail, /var/spool/mqueue, /etc, /var/ftp, /tmp</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = /home/ace, /home/gene, /home/paul, /home/peter</p>
 <p> &lt;/desc&gt; </p>
 <p> The maximum number of directories allowed for each group is 9.</dl>
 <p> <code>dirmap</code></p>
@@ -697,8 +697,8 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> Put one description for each interface listed. An example would be: </p>
 <dl>
 <dd>&lt;desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>eth0 = FastEthernet LAN, 0, 1000</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>eth1 = ADSL 10Mbs Internet, 0, 1000</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>eth0 = FastEthernet LAN, 0, 1000</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>eth1 = ADSL 10Mbs Internet, 0, 1000</p>
 <p> &lt;/desc&gt;</dl>
 <p> The maximum number of entries allowed is 10.</dl>
 <p> <code>gateway</code></p>
@@ -722,8 +722,8 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> An example would be: </p>
 <dl>
 <dd>&lt;desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>eth0 = cbq 1, sfq 10, sfq 20, sfq 30, ingress ffff</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>eth1 = htb 1, pfifo 20, pfifo 21, pfifo 22</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>eth0 = cbq 1, sfq 10, sfq 20, sfq 30, ingress ffff</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>eth1 = htb 1, pfifo 20, pfifo 21, pfifo 22</p>
 <p> &lt;/desc&gt;</dl>
 <p> The maximum number of qdiscs allowed is 9.</dl>
 <p> <code>map</code></p>
@@ -733,13 +733,13 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> An example would be: </p>
 <dl>
 <dd>&lt;map&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;eth0&gt;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = Class Based Queueing</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = Stochastic Fairness Queueing 10</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;/eth0&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;eth1&gt;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = Hierarchical Token Bucket</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;/eth1&gt;</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;eth0&gt;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = Class Based Queueing</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = Stochastic Fairness Queueing 10</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;/eth0&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;eth1&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = Hierarchical Token Bucket</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;/eth1&gt;</p>
 <p> &lt;/map&gt;</dl>
 </dl>
 <h3>Libvirt statistics (libvirt.rrd)</h3>
@@ -759,7 +759,7 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> An example would be: </p>
 <dl>
 <dd>&lt;list&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = centos6, winxp</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = centos6, winxp</dd>
 <p> &lt;/list&gt;</dl>
 <p> The maximum number of virtual machines allowed per group is 8.</dl>
 <p> <code>desc</code></p>
@@ -767,17 +767,17 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <dd>This list complements the <code>list</code> option and is mandatory for every virtual machine listed. You must define the virtual block device and the MAC address of the virtual network device that you want to monitor for every virtual machine. Just like this: </dd>
 <dl>
 <dd>&lt;desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>centos6 = CentOS 6, vda, 52:54:00:45:d0:e7</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>winxp = MS Windows XP, hda, 52:54:00:97:1c:e5</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>centos6 = CentOS 6, vda, 52:54:00:45:d0:e7</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>winxp = MS Windows XP, hda, 52:54:00:97:1c:e5</p>
 <p> &lt;/desc&gt;</dl>
 <p> You might also define this list using sections for each virtual machine, this way you&#8217;ll be able to define multiple disks and multiple network interfaces for each virtual machine. Just like this: </p>
 <dl>
 <dd>&lt;desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;centos6&gt;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>desc = &quot;CentOS 6&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>disk = vda, vdb, vdc</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>net = 52:54:00:45:d0:e7, 52:54:00:45:d0:e8</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;/centos6&gt;</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;centos6&gt;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>desc = &quot;CentOS 6&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>disk = vda, vdb, vdc</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>net = 52:54:00:45:d0:e7, 52:54:00:45:d0:e8</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;/centos6&gt;</p>
 <p> &lt;/desc&gt;</dl>
 <p> To obtain all these values you might want to use the following commands: </p>
 <p> # virsh domblklist centos6<br/>
@@ -804,7 +804,7 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> An example of this option would be: </p>
 <dl>
 <dd>&lt;list&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = httpd, sshd, ntpd, mysqld, proftpd, clamd, imap, sendmail, named, bash</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = httpd, sshd, ntpd, mysqld, proftpd, clamd, imap, sendmail, named, bash</dd>
 <p> &lt;/list&gt;</dl>
 <p> The maximum number of processes allowed per group is 10.</dl>
 <p> <code>desc</code></p>
@@ -812,9 +812,9 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <dd>This list complements the <code>list</code> option. It basically allows you to change the name that will appear in the graph, hiding the real name of the process. If no association is defined, then Monitorix will display the name specified in the <code>list</code> option. </dd>
 <dl>
 <dd>&lt;desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>httpd = Apache</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>imap = Dovecot</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>named = Bind</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>httpd = Apache</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>imap = Dovecot</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>named = Bind</p>
 <p> &lt;/desc&gt;</dl>
 <p> You can define as much entries as you want.</dl>
 <h3>System services demand (serv.rrd)</h3>
@@ -911,10 +911,10 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <dl>
 <dd>list = 25, 25ip6, 80, 53<br/>
  &lt;desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>25 = SMTP, tcp, in/out, 0, 1000</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>25ip6 = SMTP, tcp6, in/out, 0, 1000</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>80 = HTTP, tcp, in, 0, 1000</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>53 = DNS, udp, in, 0, 1000</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>25 = SMTP, tcp, in/out, 0, 1000</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>25ip6 = SMTP, tcp6, in/out, 0, 1000</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>80 = HTTP, tcp, in, 0, 1000</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>53 = DNS, udp, in, 0, 1000</p>
 <p> &lt;/desc&gt;</dl>
 <p> As you can see, you cannot use the same port number twice. Instead, you must distinguish it with some suffix.</dl>
 <p> <code>graphs_per_row</code></p>
@@ -960,7 +960,7 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> The following is an example of an alert defined for the local Apache: </p>
 <dl>
 <dd>&lt;alerts&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><a rel="nofollow" href="http://localhost/server-status?auto">http://localhost/server-status?auto</a> = 3600, 5, /path/to/script</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a rel="nofollow" href="http://localhost/server-status?auto">http://localhost/server-status?auto</a> = 3600, 5, /path/to/script</dd>
 <p> &lt;/alerts&gt; </p>
 </dl>
 <p> Such alert means that if the remaining free slots reaches or exceeds 5 (less than 5) during at least one hour (3600 seconds) the script in <i>/path/to/script</i> will be executed. </p>
@@ -1020,12 +1020,12 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> An example using the <i>host</i> type would be:</p>
 <dl>
 <dd>&lt;desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>localhost = 3306, user, secret</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>localhost = 3306, user, secret</dd>
 <p> &lt;/desc&gt;</dl>
 <p> When using the <i>socket</i> type the network port is, of course, irrelevant but its field is still mandatory. This means that you must respect the three comma-separated values. </p>
 <p> Some of the values shown in the graphs are the result of a calculation of two values from either <i>SHOW [GLOBAL] STATUS</i> or <i>SHOW VARIABLES</i>. The following is an explanation of them: </p>
 <p> <code>Thread Cache Hit Rate</code><br/>
- <code>(1 &#8211; (Threads_created / Connections)) * 100</code><br/>
+ <code>(1 -- (Threads_created / Connections)) * 100</code><br/>
  When an application connects to a MySQL database, the database has to create a thread to manage the connection and the queries that will be sent in that connection. The database instructs the kernel to create a new thread, and the kernel allocates resources and creates the thread, then returns it to the MySQL service. When the connection is terminated by the application, MySQL tells the kernel to destroy the thread and free the resources. This create/destroy mechanism causes considerable overhead if the MySQL server has many new connections per second.<br/>
  If MySQL doesn&#8217;t destroy the thread when the connection is terminated, but reuses it and assigns it to the next connection then this will decrease the kernel overhead. This is why a high <code>Thread Cache Hit Rate</code> improves MySQL performance and decreases the system&#8217;s CPU usage.<br/>
  Setting the parameter <i>thread_cache_size</i> in the <i>my.cnf</i> file accordingly will help to correctly balance between having a great thread cache and keeping MySQL memory consumption reasonable.<br/>
@@ -1037,7 +1037,7 @@ description: "monitorix.conf – Configuration file for Monitorix."
  This value should grow proportionally with the number of executed queries as long as the query cache is performing well. Please also have a look at the <code>Query cache usage</code> percentage to know if your query_cache configuration is appropriate. </p>
 <p> For more information please refer to <a rel="nofollow" href="http://www.databasejournal.com/features/mysql/article.php/3808841/Optimizing-the-MySQL-Query-Cache.htm">http://www.databasejournal.com/features/mysql/article.php/3808841/Optimizing-the-MySQL-Query-Cache.htm</a> </p>
 <p> <code>Query Cache Usage</code><br/>
- <code>(1 &#8211; (Qcache_free_memory / query_cache_size)) * 100</code><br/>
+ <code>(1 -- (Qcache_free_memory / query_cache_size)) * 100</code><br/>
  This value should be reasonably far from 100%, otherwise consider incrementing the <i>query_cache_size</i> parameter in <i>my.cnf</i>. </p>
 <p> <code>Connections Usage</code><br/>
  <code>(Max_used_connections / max_connections) * 100</code><br/>
@@ -1046,7 +1046,7 @@ description: "monitorix.conf – Configuration file for Monitorix."
  <code>(Key_blocks_used / (Key_blocks_used + Key_blocks_unused)) * 100</code><br/>
  This value should be reasonably far from 100%, otherwise consider incrementing the <i>key_buffer_size</i> parameter in <i>my.cnf</i>. </p>
 <p> <code>InnoDB Buffer Pool Usage</code><br/>
- <code>(1 &#8211; (Innodb_buffer_pool_pages_free / Innodb_buffer_pool_pages_total)) * 100</code><br/>
+ <code>(1 -- (Innodb_buffer_pool_pages_free / Innodb_buffer_pool_pages_total)) * 100</code><br/>
  This value should be reasonably far from 100%, otherwise consider incrementing the <i>innodb_buffer_pool_size</i> parameter in <i>my.cnf</i>. </p>
 <p> <code>Temp. Tables To Disk</code><br/>
  <code>(Created_temp_disk_tables / Created_temp_disk_tables + Created_temp_tables)) * 100</code><br/>
@@ -1121,7 +1121,7 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <h3>BIND statistics (bind.rrd)</h3>
 <p>This graph requires a BIND server with version 9.5 or higher, and in order to see all statistics provided by BIND you must configure the <i>statistics-channels</i> option like this: </p>
 <p> statistics-channels { </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>inet 127.0.0.1 port 8053;<br/>
+<p>&nbsp;&nbsp;inet 127.0.0.1 port 8053;<br/>
  }; </p>
 <p> This graph is able to monitor an unlimited number of BIND servers. </p>
 <p> <code>list</code></p>
@@ -1134,35 +1134,35 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <dd>This is a comma-separated list of RR (Resource Records) types for each BIND server specified in <code>list</code> option. The RR types defined here will appear in the Incoming Queries graph which shows the number of incoming queries for each RR type. </dd>
 <p> For a complete list of RR types check the BIND 9 Administrator Reference Manual at &lt;<a rel="nofollow" href="http://ftp.isc.org/www/bind/arm95/Bv9ARM.html">http://ftp.isc.org/www/bind/arm95/Bv9ARM.html</a>&gt;. </p>
 <p> &lt;in_queries_list&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><a rel="nofollow" href="http://localhost:8053/">http://localhost:8053/</a> = A, AAAA, ANY, DS, MX, NS, PTR, SOA, SRV, TXT, NAPTR, A6, CNAME, SPF, KEY, DNSKEY, HINFO, WKS, PX, NSAP</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a rel="nofollow" href="http://localhost:8053/">http://localhost:8053/</a> = A, AAAA, ANY, DS, MX, NS, PTR, SOA, SRV, TXT, NAPTR, A6, CNAME, SPF, KEY, DNSKEY, HINFO, WKS, PX, NSAP</p>
 <p> &lt;/in_queries_list&gt; </p>
 <p> The maximum number of RR types allowed for this graph is 20.</dl>
 <p> <code>out_queries_list</code></p>
 <dl>
 <dd>This is a comma-separated list of RR (Resource Records) types for each BIND server. The RR types defined here will appear in the Outgoing Queries graph (_default view) which shows the number of outgoing queries sent by the DNS server resolver for each RR type. </dd>
 <p> &lt;out_queries_list&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><a rel="nofollow" href="http://localhost:8053/">http://localhost:8053/</a> = A, AAAA, ANY, DS, MX, NS, PTR, SOA, SRV, TXT, NAPTR, A6, CNAME, SPF, KEY, DNSKEY, HINFO, WKS, PX, NSAP</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a rel="nofollow" href="http://localhost:8053/">http://localhost:8053/</a> = A, AAAA, ANY, DS, MX, NS, PTR, SOA, SRV, TXT, NAPTR, A6, CNAME, SPF, KEY, DNSKEY, HINFO, WKS, PX, NSAP</p>
 <p> &lt;/out_queries_list&gt; </p>
 <p> The maximum number of RR types allowed for this graph is 20.</dl>
 <p> <code>server_stats_list</code></p>
 <dl>
 <dd>This is a comma-separated list of counters about incoming request processing. The counters defined here will appear in the Server Statistics graph. </dd>
 <p> &lt;server_stats_list&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><a rel="nofollow" href="http://localhost:8053/">http://localhost:8053/</a> = Requestv4, Requestv6, ReqEdns0, ReqBadEDNSVer, ReqTSIG, ReqSIG0, ReqBadSIG, ReqTCP, Response, QrySuccess, QryAuthAns, QryNoauthAns, QryReferral, QryNxrrset, QrySERVFAIL, QryNXDOMAIN, QryRecursion, QryDuplicate, QryDropped, QryFailure</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a rel="nofollow" href="http://localhost:8053/">http://localhost:8053/</a> = Requestv4, Requestv6, ReqEdns0, ReqBadEDNSVer, ReqTSIG, ReqSIG0, ReqBadSIG, ReqTCP, Response, QrySuccess, QryAuthAns, QryNoauthAns, QryReferral, QryNxrrset, QrySERVFAIL, QryNXDOMAIN, QryRecursion, QryDuplicate, QryDropped, QryFailure</p>
 <p> &lt;/server_stats_list&gt; </p>
 <p> The maximum number of counters allowed for this graph is 20.</dl>
 <p> <code>resolver_stats_list</code></p>
 <dl>
 <dd>This is a comma-separated list of counters about name resolution performed in the internal resolver. The counters defined here will appear in the Resolver Statistics graph (_default view). </dd>
 <p> &lt;resolver_stats_list&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><a rel="nofollow" href="http://localhost:8053/">http://localhost:8053/</a> = Queryv4, Queryv6, Responsev4, Responsev6, NXDOMAIN, SERVFAIL, FORMERR, OtherError, EDNS0Fail, Truncated, Lame, Retry, QueryTimeout, GlueFetchv4, GlueFetchv6, GlueFetchv4Fail, GlueFetchv6Fail, ValAttempt, ValOk, ValNegOk</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a rel="nofollow" href="http://localhost:8053/">http://localhost:8053/</a> = Queryv4, Queryv6, Responsev4, Responsev6, NXDOMAIN, SERVFAIL, FORMERR, OtherError, EDNS0Fail, Truncated, Lame, Retry, QueryTimeout, GlueFetchv4, GlueFetchv6, GlueFetchv4Fail, GlueFetchv6Fail, ValAttempt, ValOk, ValNegOk</p>
 <p> &lt;/resolver_stats_list&gt; </p>
 <p> The maximum number of counters allowed for this graph is 20.</dl>
 <p> <code>cache_rrsets_list</code></p>
 <dl>
 <dd>This is a comma-separated list of RR (Resource Records) types for each BIND server. The RR types defined here will appear in the Cache DB RRsets graph (_default view) which shows the number of RRsets per RR type (positive or negative) and nonexistent names stored in the cache database. </dd>
 <p> &lt;cache_rrsets_list&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><a rel="nofollow" href="http://localhost:8053/">http://localhost:8053/</a> = A, !A, AAAA, !AAAA, DLV, !DLV, DS, !DS, MX, NS, CNAME, !CNAME, SOA, !SOA, !ANY, PTR, RRSIG, NSEC, DNSKEY, NXDOMAIN</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a rel="nofollow" href="http://localhost:8053/">http://localhost:8053/</a> = A, !A, AAAA, !AAAA, DLV, !DLV, DS, !DS, MX, NS, CNAME, !CNAME, SOA, !SOA, !ANY, PTR, RRSIG, NSEC, DNSKEY, NXDOMAIN</p>
 <p> &lt;/cache_rrsets_list&gt; </p>
 <p> The maximum number of RR types allowed for this graph is 20.</dl>
 <h3>NTP statistics (ntp.rrd)</h3>
@@ -1179,7 +1179,7 @@ description: "monitorix.conf – Configuration file for Monitorix."
  &lt;<a rel="nofollow" href="http://www.iana.org/assignments/ntp-parameters/ntp-parameters.xml">http://www.iana.org/assignments/ntp-parameters/ntp-parameters.xml</a>&gt;<br/>
  &lt;<a rel="nofollow" href="http://www.iana.org/go/rfc5905">http://www.iana.org/go/rfc5905</a>&gt; </p>
 <p> &lt;desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>localhost = AUTH, AUTO, CRYP, DENY, GPS, INIT, NKEY, RATE, RMOT, RSTR</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>localhost = AUTH, AUTO, CRYP, DENY, GPS, INIT, NKEY, RATE, RMOT, RSTR</p>
 <p> &lt;/desc&gt; </p>
 <p> The maximum number of codes allowed for each hostname is 10.</dl>
 <p> <code>extra_args</code></p>
@@ -1207,8 +1207,8 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <dl>
 <dd>This is a list of jails per group defined in your Fail2ban configuration. </dd>
 <p> &lt;desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = [apache], [apache-mod-security], [apache-overflows], [courierauth], [ssh], [pam-generic], [php-url-fopen], [vsftpd]</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = [apache-imdbphp], [apache-evasive], [apache-badbots], [apache-robots-txt], [communigate], [named-refused-udp], [named-refused-tcp], [trac-ticketspam]</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = [apache], [apache-mod-security], [apache-overflows], [courierauth], [ssh], [pam-generic], [php-url-fopen], [vsftpd]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = [apache-imdbphp], [apache-evasive], [apache-badbots], [apache-robots-txt], [communigate], [named-refused-udp], [named-refused-tcp], [trac-ticketspam]</p>
 <p> &lt;/desc&gt; </p>
 <p> The maximum number of jails allowed for each group is 9.</dl>
 <p> <code>graphs_per_row</code></p>
@@ -1226,7 +1226,7 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <dl>
 <dd>This is a comma-separated list of Mount Points configured for every URL specified in the <code>list</code> option. IMPORTANT: the Mount Points must be specified in the same order that appears in the Icecast Server Status page. </dd>
 <p> &lt;desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><a rel="nofollow" href="http://localhost:8000/status.xsl">http://localhost:8000/status.xsl</a> = stream1, stream2, stream3</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a rel="nofollow" href="http://localhost:8000/status.xsl">http://localhost:8000/status.xsl</a> = stream1, stream2, stream3</p>
 <p> &lt;/desc&gt; </p>
 <p> The maximum number of mountpoints allowed for each URL is 9.</dl>
 <p> <code>graph_mode</code></p>
@@ -1295,7 +1295,7 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <dl>
 <dd>This is a comma-separated list of applications configured for every URL specified in the <code>list</code> option. </dd>
 <p> &lt;desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><a rel="nofollow" href="http://localhost:8086/connectioncounts">http://localhost:8086/connectioncounts</a> = channel1, channel2, channel3</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a rel="nofollow" href="http://localhost:8086/connectioncounts">http://localhost:8086/connectioncounts</a> = channel1, channel2, channel3</p>
 <p> &lt;/desc&gt; </p>
 <p> The maximum number of applications allowed for each URL is 8.</dl>
 <h3>Devices interrupt activity (int.rrd)</h3>
@@ -1332,10 +1332,10 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> An example would be: </p>
 <dl>
 <dd>&lt;desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = 192.168.1.101/32, ace [at] example.com</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = 192.168.1.102/32, gene [at] example.com</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>2 = 192.168.1.103/32, paul [at] example.com</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>3 = 192.168.1.104/32, peter [at] example.com</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = 192.168.1.101/32, ace [at] example.com</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = 192.168.1.102/32, gene [at] example.com</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>2 = 192.168.1.103/32, paul [at] example.com</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>3 = 192.168.1.104/32, peter [at] example.com</p>
 <p> &lt;/desc</dl>
 </dl>
 <h3>Monthly reports of Internet traffic (traffacct.rrd)</h3>
@@ -1391,9 +1391,9 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> An example would be: </p>
 <dl>
 <dd>&lt;remotehost_desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = <a rel="nofollow" href="http://www.example.com,/monitorix,/monitorix-cgi">http://www.example.com,/monitorix,/monitorix-cgi</a></dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 = <a rel="nofollow" href="http://10.0.0.1,/monitorix,/monitorix-cgi">http://10.0.0.1,/monitorix,/monitorix-cgi</a></p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>2 = <a rel="nofollow" href="http://192.168.0.100:8080,/,/">http://192.168.0.100:8080,/,/</a></p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = <a rel="nofollow" href="http://www.example.com,/monitorix,/monitorix-cgi">http://www.example.com,/monitorix,/monitorix-cgi</a></dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 = <a rel="nofollow" href="http://10.0.0.1,/monitorix,/monitorix-cgi">http://10.0.0.1,/monitorix,/monitorix-cgi</a></p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>2 = <a rel="nofollow" href="http://192.168.0.100:8080,/,/">http://192.168.0.100:8080,/,/</a></p>
 <p> &lt;/remotehost_desc&gt;</dl>
 <p> As you can see all these three entries use URLs to designate the location of each remote server. This means that each server most also have been enabled the built-in HTTP server, or have been installed a CGI capable web server like Apache.</dl>
 <p> <code>groups</code></p>
@@ -1413,7 +1413,7 @@ description: "monitorix.conf – Configuration file for Monitorix."
 <p> An example would be: </p>
 <dl>
 <dd>&lt;remotegroup_desc&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 = server2, server 3</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 = server2, server 3</dd>
 <p> &lt;/remotegroup_desc&gt;</dl>
 </dl>
 <h3>Automatic email reports (emailreports)</h3>

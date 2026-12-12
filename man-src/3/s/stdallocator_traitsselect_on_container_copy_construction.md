@@ -4,6 +4,7 @@ name: "stdallocator_traitsselect_on_container_copy_construction"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdallocator_traitsselect_on_container_copy_construction/"
+description: "std::allocator_traits<Alloc>::select_on_container_copy_construction - std::allocator_traits<Alloc>::select_on_container_copy_construction"
 ---
 
 std::allocator_traits&lt;Alloc&gt;::select_on_container_copy_construction - std::allocator_traits&lt;Alloc&gt;::select_on_container_copy_construction
@@ -25,5 +26,5 @@ The allocator to use by the copy-constructed standard containers.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies the state of scoped_allocator_adaptor and all its allocators 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies the state of scoped_allocator_adaptor and all its allocators 
 select_on_container_copy_construction <i>(public member function of std::scoped_allocator_adaptor&lt;OuterAlloc,InnerAlloc...&gt;)</i> 

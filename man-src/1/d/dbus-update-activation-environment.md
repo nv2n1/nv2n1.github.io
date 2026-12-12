@@ -14,36 +14,30 @@ description: "dbus-update-activation-environment – update environment used for
 <dt> <code>dbus-update-activation-environment</code> [&#8211;systemd] [&#8211;verbose] &#8211;all | <i>VAR</i>&#8230; | <i>VAR</i>=<i>VAL</i>&#8230;</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>dbus-update-activation-environment</code></p>
-<dd>updates the list of environment variables used by <code>dbus-daemon &#8211;session</code> when it activates session services without using <code>systemd</code>. </dd>
-<p> With the <code>&#8211;systemd</code> option, if an instance of <code>systemd &#8211;user</code> is available on D-Bus, it also updates the list of environment variables used by <code>systemd &#8211;user</code> when it activates user services, including D-Bus session services for which <code>dbus-daemon</code> has been configured to delegate activation to <code>systemd</code>. This is very similar to the <code>import-environment</code> command provided by <code><a href="/docs/linux/man/1-systemctl/">systemctl</a></code>(1)). </p>
+<dd>updates the list of environment variables used by <code>dbus-daemon --session</code> when it activates session services without using <code>systemd</code>. </dd>
+<p> With the <code>--systemd</code> option, if an instance of <code>systemd --user</code> is available on D-Bus, it also updates the list of environment variables used by <code>systemd --user</code> when it activates user services, including D-Bus session services for which <code>dbus-daemon</code> has been configured to delegate activation to <code>systemd</code>. This is very similar to the <code>import-environment</code> command provided by <code><a href="/docs/linux/man/1-systemctl/">systemctl</a></code>(1)). </p>
 <p> Variables that are special to <code>dbus-daemon</code> or <code>systemd</code> may be set, but their values will be overridden when a service is started. For instance, it is not useful to add <code>DBUS_SESSION_BUS_ADDRESS</code> to <code>dbus-daemon</code>&#8216;s activation environment, although it might still be useful to add it to <code>systemd</code>&#8216;s activation environment.</p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;all</code></p>
+<p> <code>--all</code></p>
 <dl>
-<dt>
-</dt><dd> Set all environment variables present in the environment used by <code>dbus-update-activation-environment</code>.</dd></dl>
-<p> <code>&#8211;systemd</code></p>
+<dd> Set all environment variables present in the environment used by <code>dbus-update-activation-environment</code>.</dd></dl>
+<p> <code>--systemd</code></p>
 <dl>
-<dt>
-</dt><dd> Set environment variables for systemd user services as well as for traditional D-Bus session services.</dd></dl>
-<p> <code>&#8211;verbose</code></p>
+<dd> Set environment variables for systemd user services as well as for traditional D-Bus session services.</dd></dl>
+<p> <code>--verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Output messages to standard error explaining what dbus-update-activation-environment is doing.</dd></dl>
+<dd> Output messages to standard error explaining what dbus-update-activation-environment is doing.</dd></dl>
 <p> <i>VAR</i></p>
 <dl>
-<dt>
-</dt><dd> If <i>VAR</i> is present in the environment of <code>dbus-update-activation-environment</code>, set it to the same value for D-Bus services. Its value must be UTF-8 (if not, it is skipped with a warning). If <i>VAR</i> is not present in the environment, this argument is silently ignored.</dd></dl>
+<dd> If <i>VAR</i> is present in the environment of <code>dbus-update-activation-environment</code>, set it to the same value for D-Bus services. Its value must be UTF-8 (if not, it is skipped with a warning). If <i>VAR</i> is not present in the environment, this argument is silently ignored.</dd></dl>
 <p> <i>VAR</i>=<i>VAL</i></p>
 <dl>
-<dt>
-</dt><dd> Set <i>VAR</i> to <i>VAL</i>, which must be UTF-8.</dd></dl>
+<dd> Set <i>VAR</i> to <i>VAL</i>, which must be UTF-8.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> <code>dbus-update-activation-environment</code> is primarily designed to be used in Linux distributions&#8217; X11 session startup scripts, in conjunction with the &quot;user bus&quot; design. </p>
 <p> To propagate <code>DISPLAY</code> and <code>XAUTHORITY</code> to <code>dbus-daemon</code> and, if present, <code>systemd</code>, and propagate <code>DBUS_SESSION_BUS_ADDRESS</code> to <code>systemd</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         dbus-update-activation-environment --systemd \
             DBUS_SESSION_BUS_ADDRESS DISPLAY XAUTHORITY
@@ -51,8 +45,7 @@ description: "dbus-update-activation-environment – update environment used for
 </dd></dl>
 <p> To propagate all environment variables except <code>XDG_SEAT</code>, <code>XDG_SESSION_ID</code> and <code>XDG_VTNR</code> to <code>dbus-daemon</code> (and, if present, <code>systemd</code>) for compatibility with legacy X11 session startup scripts: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         # in a subshell so the variables remain set in the
         # parent script

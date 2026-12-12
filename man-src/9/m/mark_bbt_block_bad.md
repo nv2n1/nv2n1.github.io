@@ -13,8 +13,7 @@ description: "mark_bbt_block_bad – Mark one of the block reserved for BBT bad"
 <h2>Arguments</h2>
 <p><i>this</i></p>
 <dl>
-<dd>
-</dd><dd>the NAND device</dd></dl>
+<dd>the NAND device</dd></dl>
 <p> <i>td</i></p>
 <dl>
 <dd>the BBT description</dd></dl>

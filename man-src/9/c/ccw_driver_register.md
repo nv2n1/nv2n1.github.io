@@ -13,8 +13,7 @@ description: "ccw_driver_register – register a ccw driver"
 <h2>Arguments</h2>
 <p><i>cdriver</i></p>
 <dl>
-<dd>
-</dd><dd>driver to be registered</dd></dl>
+<dd>driver to be registered</dd></dl>
 <h2>Description</h2>
 <p>This function is mainly a wrapper around <code>driver_register</code>.</p>
 <h2>Return</h2>

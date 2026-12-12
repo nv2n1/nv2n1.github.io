@@ -13,8 +13,7 @@ description: "sas_phy_free – free a SAS PHY"
 <h2>Arguments</h2>
 <p><i>phy</i></p>
 <dl>
-<dd>
-</dd><dd>SAS PHY to free</dd></dl>
+<dd>SAS PHY to free</dd></dl>
 <h2>Description</h2>
 <p>Frees the specified SAS PHY.</p>
 <h2>Note</h2>

@@ -4,6 +4,7 @@ name: "stdexperimentalpmrmonotonic_buffer_resourceupstream_resource"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpmrmonotonic_buffer_resourceupstream_resource/"
+description: "std::experimental::pmr::monotonic_buffer_resource::upstream_resource - std::experimental::pmr::monotonic_buffer_resource::upstream_resource"
 ---
 
 std::experimental::pmr::monotonic_buffer_resource::upstream_resource - std::experimental::pmr::monotonic_buffer_resource::upstream_resource
@@ -15,5 +16,5 @@ Returns a pointer to the upstream memory resource. This is the same value as the
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Constructs a monotonic_buffer_resource 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Constructs a monotonic_buffer_resource 
 constructor <i>(public member function)</i> 

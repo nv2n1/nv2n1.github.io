@@ -4,6 +4,7 @@ name: "pci_scan_slot"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_scan_slot/"
+description: "pci_scan_slot - scan a PCI slot on a bus for devices."
 ---
 
 pci_scan_slot - scan a PCI slot on a bus for devices.
@@ -15,7 +16,7 @@ pci_scan_slot - scan a PCI slot on a bus for devices.
 <h2>Arguments</h2>
 
 <i>bus</i>
-<dl><dd></dd><dd>PCI bus to scan</dd></dl>
+<dl><dd>PCI bus to scan</dd></dl>
  
 
  <i>devfn</i>

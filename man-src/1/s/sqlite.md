@@ -94,9 +94,9 @@ sqlite &gt;.help
 <dd> Set output mode to &#8216;line&#8217;.</dd>
 <dt><code>-column</code></dt>
 <dd> Set output mode to &#8216;column&#8217;.</dd>
-<dt><code>-separator&nbsp;<wbr></code><i>separator</i></dt>
+<dt><code>-separator&nbsp;</code><i>separator</i></dt>
 <dd> Specify which output field separator for &#8216;list&#8217; mode to use. Default is &#8216;|&#8217;.</dd>
-<dt><code>-nullvalue&nbsp;<wbr></code><i>string</i></dt>
+<dt><code>-nullvalue&nbsp;</code><i>string</i></dt>
 <dd> When a null is encountered, print &#8216;string&#8217;. Default is no string.</dd>
 <dt><code>-[no]header</code></dt>
 <dd> Turn headers on or off. Default is off.</dd>

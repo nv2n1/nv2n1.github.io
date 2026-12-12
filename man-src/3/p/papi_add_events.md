@@ -4,6 +4,7 @@ name: "papi_add_events"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-papi_add_events/"
+description: "PAPI_add_events - add multiple PAPI presets or native hardware events to an event set"
 ---
 
 PAPI_add_events - 
@@ -47,7 +48,7 @@ supported native event on the underlying architecture.
  The PAPI preset is not available on the underlying hardware.
 @retval PAPI_EBUG 
  Internal error, please send mail to the developers. 
-@par Examples:</pre>&nbsp;<wbr> 
+@par Examples:</pre>&nbsp; 
 
  <pre>* int EventSet = PAPI_NULL;
 * unsigned int native = 0x0;

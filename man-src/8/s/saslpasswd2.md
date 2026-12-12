@@ -34,5 +34,4 @@ description: "saslpasswd2 – set a user's sasl password"
 <p><a href="/docs/linux/man/8-sasldblistusers2/">sasldblistusers2</a>(8)</p>
 <dl>
 <dt>rfc4422 &#8211; Simple Authentication and Security Layer (SASL)</dt>
-<dd>
-</dd></dl>
+</dl>

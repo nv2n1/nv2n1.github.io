@@ -25,7 +25,7 @@ xcb_xf86dri_open_connection_cookie_t xcb_xf86dri_open_connection(xcb_connection_
 } <code>xcb_xf86dri_open_connection_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_xf86dri_open_connection_reply_t *<code>xcb_xf86dri_open_connection_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_xf86dri_open_connection_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_xf86dri_open_connection_reply_t *<code>xcb_xf86dri_open_connection_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_xf86dri_open_connection_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>char *<code>xcb_xf86dri_open_connection_bus_id</code>(const xcb_xf86dri_open_connection_request_t *<i>reply</i>);</dd>

@@ -41,33 +41,30 @@ description: "sfcapd – sflow capture daemon"
 <dt><code>-S </code><i>&lt;num&gt;</i></dt>
 <dd> Allows to specify an additional directory sub hierarchy to store the data files. The default is 0, no sub hierarchy, which means the files go directly in the base directory (-l). The base directory (-l) is concatenated with the specified sub hierarchy format to form the final data directory. The following hierarchies are defined:</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>0 default&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>no hierarchy levels </dd>
-<p>&nbsp;<wbr>1&nbsp;<wbr>%Y/%m/%d&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>year/month/day </p>
-<p>&nbsp;<wbr>2&nbsp;<wbr>%Y/%m/%d/%H year/month/day/hour </p>
-<p>&nbsp;<wbr>3&nbsp;<wbr>%Y/%W/%u&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>year/week_of_year/day_of_week </p>
-<p>&nbsp;<wbr>4&nbsp;<wbr>%Y/%W/%u/%H year/week_of_year/day_of_week/hour </p>
-<p>&nbsp;<wbr>5&nbsp;<wbr>%Y/%W/%u&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>year/week_of_year/day_of_week </p>
-<p>&nbsp;<wbr>6&nbsp;<wbr>%Y/%W/%u/%H year/week_of_year/day_of_week/hour </p>
-<p>&nbsp;<wbr>7&nbsp;<wbr>%Y/%j&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>year/day-of-year </p>
-<p>&nbsp;<wbr>8&nbsp;<wbr>%Y/%j/%H&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>year/day-of-year/hour </p>
-<p>&nbsp;<wbr>9&nbsp;<wbr>%Y-%m-%d&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>year-month-day </p>
+<dd>
+&nbsp;0 default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no hierarchy levels </dd>
+<p>&nbsp;1&nbsp;%Y/%m/%d&nbsp;&nbsp;&nbsp;&nbsp;year/month/day </p>
+<p>&nbsp;2&nbsp;%Y/%m/%d/%H year/month/day/hour </p>
+<p>&nbsp;3&nbsp;%Y/%W/%u&nbsp;&nbsp;&nbsp;&nbsp;year/week_of_year/day_of_week </p>
+<p>&nbsp;4&nbsp;%Y/%W/%u/%H year/week_of_year/day_of_week/hour </p>
+<p>&nbsp;5&nbsp;%Y/%W/%u&nbsp;&nbsp;&nbsp;&nbsp;year/week_of_year/day_of_week </p>
+<p>&nbsp;6&nbsp;%Y/%W/%u/%H year/week_of_year/day_of_week/hour </p>
+<p>&nbsp;7&nbsp;%Y/%j&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;year/day-of-year </p>
+<p>&nbsp;8&nbsp;%Y/%j/%H&nbsp;&nbsp;&nbsp;&nbsp;year/day-of-year/hour </p>
+<p>&nbsp;9&nbsp;%Y-%m-%d&nbsp;&nbsp;&nbsp;&nbsp;year-month-day </p>
 <p> 10 %Y-%m-%d/%H year-month-day/hour</dl>
 <dt><code>-T </code><i>&lt;extension list&gt;</i></dt>
 <dd> Specifies the list of extensions, to be stored in the flow file. Regardless of the extension list, the following sflow data is stored per record: first, last, fwd status, tcp flags, proto, (src)tos, src port, dst port, src ipaddr, dst ipaddr, in(packets), in(bytes). In addition sfcapd recognises the extensions as described below.</dd>
 <dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Extensions:</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> sflow extensions: </dd>
-<p>&nbsp;<wbr>1 input/output interface SNMP numbers. </p>
-<p>&nbsp;<wbr>2 src/dst AS numbers. </p>
-<p>&nbsp;<wbr>3 src/dst mask,&nbsp;<wbr>(dst)TOS, direction,&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>4 Next hop IP addr </p>
-<p>&nbsp;<wbr>5 BGP next hop IP addr </p>
-<p>&nbsp;<wbr>6 src/dst vlan id labels </p>
+&nbsp;&nbsp;&nbsp;Extensions:</dt>
+<dl>
+<dd> sflow extensions: </dd>
+<p>&nbsp;1 input/output interface SNMP numbers. </p>
+<p>&nbsp;2 src/dst AS numbers. </p>
+<p>&nbsp;3 src/dst mask,&nbsp;(dst)TOS, direction,&nbsp; </p>
+<p>&nbsp;4 Next hop IP addr </p>
+<p>&nbsp;5 BGP next hop IP addr </p>
+<p>&nbsp;6 src/dst vlan id labels </p>
 <p> 10 in_src/out_dst MAC address </p>
 <p> By default extension 1 and 2 are selected, which provides compatibility with earlier nfdump version. Extensions can be added/deleted by specifying a &#8216;,&#8217; separated list of extension ids. Each id may be prepended by an optional sign +/- to add or remove a given id from the extension list. The string &#8216;all&#8217; means all extensions. Extensions 7-9 are not available for sfcapd. </p>
 <p> Examples: </p>
@@ -83,13 +80,12 @@ description: "sfcapd – sflow capture daemon"
 <dt><code>-x </code><i>cmd</i></dt>
 <dd> Run command <i>cmd</i> at the end of every interval, when a new file becomes available. The following command expansion is available:</dd>
 <dl>
-<dt>
-</dt><dd> %f<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Replaced by the file name e.g nfcapd.200407110845 inluding any</dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>sub hierarchy.&nbsp;<wbr>(&nbsp;<wbr>2004/07/11/nfcapd.200407110845&nbsp;<wbr>) </p>
-<p> %d<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Replaced by the directory where the file is located.</p>
-<p> %t<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Replaced by the time ISO format e.g. 200407110845.</p>
-<p> %u<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Replaced by the UNIX time format.</p>
-<p> %i<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Replaced ident string given by -I
+<dd> %f<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced by the file name e.g nfcapd.200407110845 inluding any</dd>
+<p>&nbsp;&nbsp;sub hierarchy.&nbsp;(&nbsp;2004/07/11/nfcapd.200407110845&nbsp;) </p>
+<p> %d<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced by the directory where the file is located.</p>
+<p> %t<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced by the time ISO format e.g. 200407110845.</p>
+<p> %u<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced by the UNIX time format.</p>
+<p> %i<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced ident string given by -I
 </dl>
 <dt><code>-e </code></dt>
 <dd> Auto expire files at every cycle. <i>max lifetime</i> and <i>max filesize</i> are defined using <a href="/docs/linux/man/1-nfexpire/">nfexpire</a>(1)</dd>
@@ -121,12 +117,10 @@ description: "sfcapd – sflow capture daemon"
 <h2>EXAMPLES</h2>
 <p> Compatible with old sfcapd 1.5.x:</p>
 <dl>
-<dt>
-</dt><dd> <code>sfcapd -w -D -l /data/spool/router1 -p 6343 -B 128000 -I router1 -x &#8216;/path/some_app -r %d/%f&#8217; -P /var/run/sfcapd/sfcapd.router1</code></dd></dl>
+<dd> <code>sfcapd -w -D -l /data/spool/router1 -p 6343 -B 128000 -I router1 -x &#8216;/path/some_app -r %d/%f&#8217; -P /var/run/sfcapd/sfcapd.router1</code></dd></dl>
 <p> Selectively enabled sender:</p>
 <dl>
-<dt>
-</dt><dd> <code>sfcapd -Tall -w -D -n router1,192.168.1.10,/data/spool/router1 -p 6343 -B 128000 -P /var/run/sfcapd/sfcapd.router1</code></dd></dl>
+<dd> <code>sfcapd -Tall -w -D -n router1,192.168.1.10,/data/spool/router1 -p 6343 -B 128000 -P /var/run/sfcapd/sfcapd.router1</code></dd></dl>
 <h2>NOTES</h2>
 <p> sfcapd automatically scales the packets and bytes according the sampling rate. </p>
 <p> Even with sflow version 4 and 5 support, not all available sflow elements are stored in the data files. As of this version, sfcpad supports the the same shared fields as extensions, as it&#8217;s netflow companion nfcapd for netflow version v9. See <a href="/docs/linux/man/1-nfcapd/">nfcapd</a>(1). More fields will be supported in future. </p>

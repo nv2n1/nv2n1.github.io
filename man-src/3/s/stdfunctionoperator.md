@@ -4,6 +4,7 @@ name: "stdfunctionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfunctionoperator/"
+description: "std::function<R(Args...)>::operator= - std::function<R(Args...)>::operator="
 ---
 
 std::function&lt;R(Args...)&gt;::operator= - std::function&lt;R(Args...)&gt;::operator=
@@ -64,5 +65,5 @@ Even before allocator support was removed from std::function in C++17, these ass
 <h2>See also</h2>
 
 assign assigns a new target 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i> 
 <i>(until C++17)</i> 

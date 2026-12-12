@@ -11,16 +11,15 @@ description: "bccmd – Utility for the CSR BCCMD interface"
 <h2>Synopsis</h2>
 <p><code>bccmd</code><br/>
  <code>bccmd [-t &lt;transport&gt;] [-d &lt;device&gt;] &lt;command&gt; [&lt;args&gt;]</code><br/>
- <code>bccmd [-h &#8211;help]</code></p>
+ <code>bccmd [-h --help]</code></p>
 <h2>Description</h2>
 <p><code>bccmd</code> issues BlueCore commands to <code>Cambridge Silicon Radio</code> devices. If run without the &lt;command&gt; argument, a short help page will be displayed.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-t&nbsp;<wbr>&lt;transport&gt;</code></dt>
+<dt><code>-t&nbsp;&lt;transport&gt;</code></dt>
 <dd>Specify the communication transport. Valid options are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>HCI</code></dt>
 <dd>Local device with Host Controller Interface (default).</dd>
 <dt><code>USB</code></dt>
@@ -34,14 +33,14 @@ description: "bccmd – Utility for the CSR BCCMD interface"
 </dl>
 </dl>
 <h2>
-<dt><code>-d&nbsp;<wbr>&lt;dev&gt;</code></dt>
+<dt><code>-d&nbsp;&lt;dev&gt;</code></dt>
 <dd></h2>
 <p>Specify a particular device to operate on. If not specified, default is the first available HCI device or /dev/ttyS0 for serial transports.</dd></dl>
 <h2>Commands</h2>
 <dl>
 <dt><code>builddef</code></dt>
 <dd>Get build definitions</dd>
-<dt><code>keylen&nbsp;<wbr>&lt;handle&gt;</code></dt>
+<dt><code>keylen&nbsp;&lt;handle&gt;</code></dt>
 <dd>Get current crypt key length</dd>
 <dt><code>clock</code></dt>
 <dd>Get local Bluetooth clock</dd>
@@ -63,29 +62,29 @@ description: "bccmd – Utility for the CSR BCCMD interface"
 <dd>Disable TX on the device</dd>
 <dt><code>enabletx</code></dt>
 <dd>Enable TX on the device</dd>
-<dt><code>singlechan&nbsp;<wbr>&lt;channel&gt;</code></dt>
+<dt><code>singlechan&nbsp;&lt;channel&gt;</code></dt>
 <dd>Lock radio on specific channel</dd>
 <dt><code>hoppingon</code></dt>
 <dd>Revert to channel hopping</dd>
-<dt><code>rttxdata1&nbsp;<wbr>&lt;decimal freq MHz&gt;&nbsp;<wbr>&lt;level&gt;</code></dt>
+<dt><code>rttxdata1&nbsp;&lt;decimal freq MHz&gt;&nbsp;&lt;level&gt;</code></dt>
 <dd>TXData1 radio test</dd>
-<dt><code>radiotest&nbsp;<wbr>&lt;decimal freq MHz&gt;&nbsp;<wbr>&lt;level&gt;&nbsp;<wbr>&lt;id&gt;</code></dt>
+<dt><code>radiotest&nbsp;&lt;decimal freq MHz&gt;&nbsp;&lt;level&gt;&nbsp;&lt;id&gt;</code></dt>
 <dd>Run radio tests, tests 4, 6 and 7 are transmit tests</dd>
 <dt><code>memtypes</code></dt>
 <dd>Get memory types</dd>
-<dt><code>psget&nbsp;<wbr>[-r]&nbsp;<wbr>[-s&nbsp;<wbr>&lt;stores&gt;]&nbsp;<wbr>&lt;key&gt;</code></dt>
+<dt><code>psget&nbsp;[-r]&nbsp;[-s&nbsp;&lt;stores&gt;]&nbsp;&lt;key&gt;</code></dt>
 <dd>Get value for PS key. -r sends a warm reset afterwards</dd>
-<dt><code>psset&nbsp;<wbr>[-r]&nbsp;<wbr>[-s&nbsp;<wbr>&lt;stores&gt;]&nbsp;<wbr>&lt;key&gt;&nbsp;<wbr>&lt;value&gt;</code></dt>
+<dt><code>psset&nbsp;[-r]&nbsp;[-s&nbsp;&lt;stores&gt;]&nbsp;&lt;key&gt;&nbsp;&lt;value&gt;</code></dt>
 <dd>Set value for PS key. -r sends a warm reset afterwards</dd>
-<dt><code>psclr&nbsp;<wbr>[-r]&nbsp;<wbr>[-s&nbsp;<wbr>&lt;stores&gt;]&nbsp;<wbr>&lt;key&gt;</code></dt>
+<dt><code>psclr&nbsp;[-r]&nbsp;[-s&nbsp;&lt;stores&gt;]&nbsp;&lt;key&gt;</code></dt>
 <dd>Clear value for PS key. -r sends a warm reset afterwards</dd>
-<dt><code>pslist&nbsp;<wbr>[-r]&nbsp;<wbr>[-s&nbsp;<wbr>&lt;stores&gt;]</code></dt>
+<dt><code>pslist&nbsp;[-r]&nbsp;[-s&nbsp;&lt;stores&gt;]</code></dt>
 <dd>List all PS keys. -r sends a warm reset afterwards</dd>
-<dt><code>psread&nbsp;<wbr>[-r]&nbsp;<wbr>[-s&nbsp;<wbr>&lt;stores&gt;]</code></dt>
+<dt><code>psread&nbsp;[-r]&nbsp;[-s&nbsp;&lt;stores&gt;]</code></dt>
 <dd>Read all PS keys. -r sends a warm reset afterwards</dd>
-<dt><code>psload&nbsp;<wbr>[-r]&nbsp;<wbr>[-s&nbsp;<wbr>&lt;stores&gt;]&nbsp;<wbr>&lt;file&gt;</code></dt>
+<dt><code>psload&nbsp;[-r]&nbsp;[-s&nbsp;&lt;stores&gt;]&nbsp;&lt;file&gt;</code></dt>
 <dd>Load all PS keys from PSR file. -r sends a warm reset afterwards</dd>
-<dt><code>pscheck&nbsp;<wbr>[-r]&nbsp;<wbr>[-s&nbsp;<wbr>&lt;stores&gt;]&nbsp;<wbr>&lt;file&gt;</code></dt>
+<dt><code>pscheck&nbsp;[-r]&nbsp;[-s&nbsp;&lt;stores&gt;]&nbsp;&lt;file&gt;</code></dt>
 <dd>Check syntax of PSR file. -r sends a warm reset afterwards</dd></dl>
 <h2>Keys</h2>
 <p>bdaddr country devclass keymin keymax features commands version remver hciextn mapsco baudrate hostintf anafreq anaftrim usbvid usbpid dfupid bootmode</p>

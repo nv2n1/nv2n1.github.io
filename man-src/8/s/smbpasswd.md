@@ -62,8 +62,7 @@ description: "smbpasswd – change a user's SMB password"
 <dd>This option allows the user of smbpasswd to determine what name resolution services to use when looking up the NetBIOS name of the host being connected to. </dd>
 <p> The options are :&quot;lmhosts&quot;, &quot;host&quot;, &quot;wins&quot; and &quot;bcast&quot;. They cause names to be resolved as follows:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <code>lmhosts</code>: Lookup an IP address in the Samba lmhosts file. If the line in lmhosts has no name type attached to the NetBIOS name (see the <code><a href="/docs/linux/man/5-lmhosts/">lmhosts</a></code>(5) for details) then any name type matches for lookup.</dd></dl>
 <dl>
 <dd>&bull; <code>host</code>: Do a standard host name to IP address resolution, using the system /etc/hosts, NIS, or DNS lookups. This method of name resolution is operating system depended for instance on IRIX or Solaris this may be controlled by the /etc/nsswitch.conf file). Note that this method is only used if the NetBIOS name type being queried is the 0x20 (server) name type, otherwise it is ignored.</dd></dl>

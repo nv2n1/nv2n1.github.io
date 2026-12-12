@@ -19,9 +19,9 @@ description: "libipq — iptables userspace packet queuing library."
 <p> For each supported protocol, a kernel module called a <i>queue handler</i> may register with Netfilter to perform the mechanics of passing packets to and from userspace. </p>
 <p> The standard queue handler for IPv4 is ip_queue. It is provided as an experimental module with 2.4 kernels, and uses a Netlink socket for kernel/userspace communication. </p>
 <p> Once ip_queue is loaded, IP packets may be selected with iptables and queued for userspace processing via the QUEUE target. For example, running the following commands: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt># modprobe iptable_filter</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt># modprobe ip_queue</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt># iptables -A OUTPUT -p icmp -j QUEUE</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt># modprobe iptable_filter</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt># modprobe ip_queue</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt># iptables -A OUTPUT -p icmp -j QUEUE</p>
 <p> will cause any locally generated ICMP packets (e.g. ping output) to be sent to the ip_queue module, which will then attempt to deliver the packets to a userspace application. If no userspace application is waiting, the packets will be dropped </p>
 <p> An application may receive and process these packets via libipq. </p>
 <h3>Libipq Overview</h3>
@@ -67,8 +67,7 @@ description: "libipq — iptables userspace packet queuing library."
 <h2>EXAMPLE</h2>
 <p> The following is an example of a simple application which receives packets and issues NF_ACCEPT verdicts on each packet.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 /*
  * This code is GPL.

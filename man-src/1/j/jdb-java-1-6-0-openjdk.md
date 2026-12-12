@@ -12,8 +12,7 @@ description: "jdb – The Java Debugger"
 <h2>Synopsis</h2>
 <pre><code>jdb</code> [ options ] [ class ] [ arguments ] </pre>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>options</dt>
 <dd>Command-line options, as specified below.</dd>
 <dt>class</dt>
@@ -38,8 +37,7 @@ description: "jdb – The Java Debugger"
 <h3>Basic jdb Commands</h3>
 <p>The following is a list of the basic <code>jdb</code> commands. The Java debugger supports other commands which you can list using <code>jdb</code>&#8216;s <i>help</i> command. </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>help, or ?</dt>
 <dd>The most important <code>jdb</code> command, <i>help</i> displays the list of recognized commands with a brief description.</dd>
 <dt>run</dt>
@@ -51,8 +49,7 @@ description: "jdb – The Java Debugger"
 <p> <i>NOTE: To display local variables, the containing class must have been compiled with the </i><i>javac</i><i> </i><i>-g</i> option. </p>
 <p> <i>print</i> supports many simple Java expressions including those with method invocations, for example:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd><i>print MyClass.myStaticField</i></dd>
 <dt>*</dt>
@@ -85,8 +82,7 @@ description: "jdb – The Java Debugger"
 <h3>Breakpoints</h3>
 <p>Breakpoints can be set in <code>jdb</code> at line numbers or at the first instruction of a method, for example: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd><i>stop at MyClass:22</i> <i>(sets a breakpoint at the first instruction for line 22 of the source file containing MyClass)</i></dd>
 <dt>*</dt>
@@ -146,4 +142,4 @@ description: "jdb – The Java Debugger"
 <dd>Non-standard target VM option</dd></dl>
 <h2>See Also</h2>
 <p>javac, java, javah, javap, javadoc. </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

@@ -14,6 +14,5 @@ description: "kfifo_avail – returns the number of unused elements in the fifo"
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>address of the fifo to be used</dd></dl>
+<dd>address of the fifo to be used</dd></dl>
 <h2>Copyright</h2>

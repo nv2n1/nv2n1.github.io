@@ -17,12 +17,12 @@ description: "latex-git-log – Generates the version history of a git project a
 </code></pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;width</code></dt>
+<dt><code>--width</code></dt>
 <dd> Set the width in cm of the commit message field in the LaTeX table. If this parameter is not set then the table is not vertically limited. That means that if you have a very long commit message then the table will probably not fit on the page and you will get a &#8220;Overfull&#8221; error message from TeX. </dd>
 <p> In this case you should specify the width of the column containing the commit messages. I normally use something like &#8211;width=14 for DIN A4 in landscape.</p>
-<dt><code>&#8211;git-c-add</code></dt>
+<dt><code>--git-c-add</code></dt>
 <dd> Set an base URL to link to a commit. This script will automatically try to use the base URL for github.</dd>
-<dt><code>&#8211;lang</code></dt>
+<dt><code>--lang</code></dt>
 <dd> Set the language of the legend and all strings in the output. Be default the language of your system is used but you can overwrite this with this parameter. </dd>
 <p> Currently this script only supports English and German. If you need a translation to another language then you can either create a .po file or I can register this project on one of those websites for online translation.</dl>
 <h2>Example</h2>

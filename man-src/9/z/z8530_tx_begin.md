@@ -13,8 +13,7 @@ description: "z8530_tx_begin – Begin packet transmission"
 <h2>Arguments</h2>
 <p><i>c</i></p>
 <dl>
-<dd>
-</dd><dd>The Z8530 channel to kick</dd></dl>
+<dd>The Z8530 channel to kick</dd></dl>
 <h2>Description</h2>
 <p>This is the speed sensitive side of transmission. If we are called and no buffer is being transmitted we commence the next buffer. If nothing is queued we idle the sync.</p>
 <h2>Note</h2>

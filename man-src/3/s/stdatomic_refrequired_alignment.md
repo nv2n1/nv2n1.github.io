@@ -4,6 +4,7 @@ name: "stdatomic_refrequired_alignment"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomic_refrequired_alignment/"
+description: "std::atomic_ref<T>::required_alignment - std::atomic_ref<T>::required_alignment"
 ---
 
 std::atomic_ref&lt;T&gt;::required_alignment - std::atomic_ref&lt;T&gt;::required_alignment

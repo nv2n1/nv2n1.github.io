@@ -12,19 +12,19 @@ description: "cgconfigparser – setup control group file system"
 <p><code>cgconfigparser</code> [<code>-h</code>] [<code>-l</code> <i>&lt;filename&gt;</i>] [<code>-L</code> <i>&lt;directory&gt;</i>] [&#8230;] </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Displays help.</dd>
-<dt><code>-l, &#8211;load=FILE</code></dt>
+<dt><code>-l, --load=FILE</code></dt>
 <dd>Parses the control groups configuration file Sets up the control group file system defined by the configuration file and mounts mount points defined by the configuration file. The format of the file is described in <code>cgconfig.conf</code>. This option can be used multiple times and can be mixed with <code>-L</code> option. </dd>
-<dt><code>-L, &#8211;load-directory=DIR</code></dt>
+<dt><code>-L, --load-directory=DIR</code></dt>
 <dd>Finds all files in given directory and parses them in alphabetical order like they were specified by <code>-l</code> option. This option can be used multiple times and can be mixed with <code>-l</code> option. </dd>
 <dt><code>-a &lt;agid&gt;:&lt;auid&gt;</code></dt>
 <dd>defines the default owner of the rest of the defined control group's files. These users are allowed to set subsystem parameters and create subgroups. The default value is the same as has the parent cgroup. </dd>
-<dt><code>-d, &#8211;dperm=mode</code></dt>
+<dt><code>-d, --dperm=mode</code></dt>
 <dd>sets the default permissions of a control groups directory. The permissions needs to be specified as octal numbers e.g. <code>-d 775</code>. </dd>
-<dt><code>-f, &#8211;fperm=mode</code></dt>
+<dt><code>-f, --fperm=mode</code></dt>
 <dd>sets the default permissions of the control group files. The permissions needs to be specified as octal numbers e.g. <code>-f 775</code>. The value is not used as given because the current owner&#8217;s permissions are used as an umask (so 777 will set group and others permissions to the owners permissions). </dd>
-<dt><code>-s, &#8211;tperm=mode</code></dt>
+<dt><code>-s, --tperm=mode</code></dt>
 <dd>sets the default permissions of the control group tasks files. The permissions needs to be specified as octal numbers e.g. <code>-f 775</code>. The value is not used as given because the current owner&#8217;s permissions are used as an umask (so 777 will set group and others permissions to the owners permissions). </dd>
 <dt><code>-t &lt;tuid&gt;:&lt;tgid&gt;</code></dt>
 <dd>defines the default owner of tasks file of the defined control group. I.e. this user and members of this group have write access to the file. </dd>

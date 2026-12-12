@@ -4,6 +4,7 @@ name: "stdregex_traitslength"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregex_traitslength/"
+description: "std::regex_traits<CharT>::length - std::regex_traits<CharT>::length"
 ---
 
 std::regex_traits&lt;CharT&gt;::length - std::regex_traits&lt;CharT&gt;::length
@@ -36,5 +37,5 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;10 
-&nbsp;<wbr>&nbsp;5
+&nbsp;&nbsp;10 
+&nbsp;&nbsp;5

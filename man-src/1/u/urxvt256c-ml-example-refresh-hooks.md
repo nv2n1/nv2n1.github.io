@@ -5,6 +5,7 @@ name: "urxvt256c-ml-example-refresh-hooks"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt256c-ml-example-refresh-hooks/"
+description: "example-refresh-hooks - example of how to use refresh hooks"
 ---
 
 example-refresh-hooks - example of how to use refresh hooks 

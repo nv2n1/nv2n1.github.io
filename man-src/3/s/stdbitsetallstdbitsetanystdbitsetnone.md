@@ -47,7 +47,7 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;bitset all any none<br/>
-&nbsp;<wbr>&nbsp;0000 0 0 1<br/>
-&nbsp;<wbr>&nbsp;0101 0 1 0<br/>
-&nbsp;<wbr>&nbsp;1111 1 1 0</p>
+<p>&nbsp;&nbsp;bitset all any none<br/>
+&nbsp;&nbsp;0000 0 0 1<br/>
+&nbsp;&nbsp;0101 0 1 0<br/>
+&nbsp;&nbsp;1111 1 1 0</p>

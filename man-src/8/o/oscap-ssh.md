@@ -4,6 +4,7 @@ name: "oscap-ssh"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-oscap-ssh/"
+description: "oscap-ssh - Tool for running oscap over SSH and collecting results."
 ---
 
 oscap-ssh - Tool for running oscap over SSH and collecting results.
@@ -21,48 +22,48 @@ $ oscap-ssh user [at] host 22 xccdf eval [options] INPUT_CONTENT
  Only source datastreams are supported as INPUT_CONTENT! 
 
  Supported options are: 
-&nbsp;<wbr>&nbsp;<wbr>--profile 
-&nbsp;<wbr>&nbsp;<wbr>--tailoring-file 
-&nbsp;<wbr>&nbsp;<wbr>--tailoring-id 
-&nbsp;<wbr>&nbsp;<wbr>--cpe 
-&nbsp;<wbr>&nbsp;<wbr>--results 
-&nbsp;<wbr>&nbsp;<wbr>--results-arf 
-&nbsp;<wbr>&nbsp;<wbr>--report 
-&nbsp;<wbr>&nbsp;<wbr>--skip-valid 
-&nbsp;<wbr>&nbsp;<wbr>--fetch-remote-resources 
-&nbsp;<wbr>&nbsp;<wbr>--progress 
-&nbsp;<wbr>&nbsp;<wbr>--datastream-id 
-&nbsp;<wbr>&nbsp;<wbr>--xccdf-id 
-&nbsp;<wbr>&nbsp;<wbr>--benchmark-id 
-&nbsp;<wbr>&nbsp;<wbr>--remediate
+&nbsp;&nbsp;--profile 
+&nbsp;&nbsp;--tailoring-file 
+&nbsp;&nbsp;--tailoring-id 
+&nbsp;&nbsp;--cpe 
+&nbsp;&nbsp;--results 
+&nbsp;&nbsp;--results-arf 
+&nbsp;&nbsp;--report 
+&nbsp;&nbsp;--skip-valid 
+&nbsp;&nbsp;--fetch-remote-resources 
+&nbsp;&nbsp;--progress 
+&nbsp;&nbsp;--datastream-id 
+&nbsp;&nbsp;--xccdf-id 
+&nbsp;&nbsp;--benchmark-id 
+&nbsp;&nbsp;--remediate
 
 <h3>Evaluation of OVAL content</h3>
 
 $ oscap-ssh user [at] host 22 oval eval [options] INPUT_CONTENT 
 
  Supported options are: 
-&nbsp;<wbr>&nbsp;<wbr>--id 
-&nbsp;<wbr>&nbsp;<wbr>--variables 
-&nbsp;<wbr>&nbsp;<wbr>--directives 
-&nbsp;<wbr>&nbsp;<wbr>--results 
-&nbsp;<wbr>&nbsp;<wbr>--report 
-&nbsp;<wbr>&nbsp;<wbr>--skip-valid 
-&nbsp;<wbr>&nbsp;<wbr>--datastream-id 
-&nbsp;<wbr>&nbsp;<wbr>--oval-id 
-&nbsp;<wbr>&nbsp;<wbr>--probe-root&nbsp;<wbr>(has to be remote path)
+&nbsp;&nbsp;--id 
+&nbsp;&nbsp;--variables 
+&nbsp;&nbsp;--directives 
+&nbsp;&nbsp;--results 
+&nbsp;&nbsp;--report 
+&nbsp;&nbsp;--skip-valid 
+&nbsp;&nbsp;--datastream-id 
+&nbsp;&nbsp;--oval-id 
+&nbsp;&nbsp;--probe-root&nbsp;(has to be remote path)
 
 <h3>Collection of OVAL System Characteristic</h3>
 
 $ oscap-ssh user [at] host 22 oval collect [options] INPUT_CONTENT 
 
  Supported options are: 
-&nbsp;<wbr>&nbsp;<wbr>--id 
-&nbsp;<wbr>&nbsp;<wbr>--syschar 
-&nbsp;<wbr>&nbsp;<wbr>--variables 
-&nbsp;<wbr>&nbsp;<wbr>--skip-valid 
+&nbsp;&nbsp;--id 
+&nbsp;&nbsp;--syschar 
+&nbsp;&nbsp;--variables 
+&nbsp;&nbsp;--skip-valid 
 
  Specific option for oscap-ssh (must be first argument): 
-&nbsp;<wbr>&nbsp;<wbr>--sudo
+&nbsp;&nbsp;--sudo
 
 <h2>Exemplary Usage</h2>
 
@@ -81,9 +82,9 @@ The following command uses a tailoring file and also copies back ARF and XCCDF r
 <h3>Running remotely as root</h3>
 
 Note that the openscap scanner is best run by the 'root' user as in the first example above. To do this, the &quot;PermitRootLogin&quot; directive must be enabled in /etc/ssh/sshd_config, which is itself a security violation. A safer approach is to enable a non-privileged user ('oscap-user' in the second example above) to run only the oscap binary as root (with the '--sudo' flag) by updating the remote machine's 'sudoers' file or adding a file like /etc/sudoers.d/99-oscap-user: 
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>allow oscap-user to run openscap scanner 
-&nbsp;<wbr>&nbsp;<wbr>Defaults!/usr/bin/oscap&nbsp;<wbr>!requiretty 
-&nbsp;<wbr>&nbsp;<wbr>oscap-user ALL=(root)&nbsp;<wbr>NOPASSWD:&nbsp;<wbr>/usr/bin/oscap
+&nbsp;&nbsp;#&nbsp;allow oscap-user to run openscap scanner 
+&nbsp;&nbsp;Defaults!/usr/bin/oscap&nbsp;!requiretty 
+&nbsp;&nbsp;oscap-user ALL=(root)&nbsp;NOPASSWD:&nbsp;/usr/bin/oscap
 
 <h2>Reporting Bugs</h2>
 

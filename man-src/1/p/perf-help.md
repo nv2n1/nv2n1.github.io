@@ -19,7 +19,6 @@ description: "perf-help – display help information about perf"
 <h2>OPTIONS</h2>
 <p> -a, &#8211;all</p>
 <dl>
-<dt>
-</dt><dd> Prints all the available commands on the standard output. This option supersedes any other option.</dd></dl>
+<dd> Prints all the available commands on the standard output. This option supersedes any other option.</dd></dl>
 <h2>PERF</h2>
 <p> Part of the <code><a href="/docs/linux/man/1-perf/">perf</a></code>(1) suite </p>

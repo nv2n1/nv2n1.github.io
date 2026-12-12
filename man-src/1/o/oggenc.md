@@ -10,7 +10,7 @@ description: "oggenc – encode audio into the Ogg Vorbis format"
 
 <p> oggenc &#8211; encode audio into the Ogg Vorbis format</p>
 <h2>SYNOPSIS</h2>
-<p> <code>oggenc</code> [ <code>-hrQ</code> ] [ <code>-B</code> <i>raw input sample size</i> ] [ <code>-C</code> <i>raw input number of channels</i> ] [ <code>-R</code> <i>raw input samplerate</i> ] [ <code>-b</code> <i>nominal bitrate</i> ] [ <code>-m</code> <i>minimum bitrate</i> ] [ <code>-M</code> <i>maximum bitrate</i> ] [ <code>-q</code> <i>quality</i> ] [ <code>&#8211;resample </code> <i>frequency</i> ] [ <code>&#8211;downmix </code> ] [ <code>&#8211;scale</code> ] [ <code>-s</code> <i>serial</i> ] [ <code>-o</code> <i>output_file</i> ] [ <code>-n</code> <i>pattern</i> ] [ <code>-c</code> <i>extra_comment</i> ] [ <code>-a</code> <i>artist</i> ] [ <code>-t</code> <i>title</i> ] [ <code>-l</code> <i>album</i> ] [ <code>-G</code> <i>genre</i> ] [ <code>-L</code> <i>lyrics file</i> ] [ <code>-Y</code> <i>language-string</i> ] <i>input_files </i>&#8230; </p>
+<p> <code>oggenc</code> [ <code>-hrQ</code> ] [ <code>-B</code> <i>raw input sample size</i> ] [ <code>-C</code> <i>raw input number of channels</i> ] [ <code>-R</code> <i>raw input samplerate</i> ] [ <code>-b</code> <i>nominal bitrate</i> ] [ <code>-m</code> <i>minimum bitrate</i> ] [ <code>-M</code> <i>maximum bitrate</i> ] [ <code>-q</code> <i>quality</i> ] [ <code>--resample </code> <i>frequency</i> ] [ <code>--downmix </code> ] [ <code>--scale</code> ] [ <code>-s</code> <i>serial</i> ] [ <code>-o</code> <i>output_file</i> ] [ <code>-n</code> <i>pattern</i> ] [ <code>-c</code> <i>extra_comment</i> ] [ <code>-a</code> <i>artist</i> ] [ <code>-t</code> <i>title</i> ] [ <code>-l</code> <i>album</i> ] [ <code>-G</code> <i>genre</i> ] [ <code>-L</code> <i>lyrics file</i> ] [ <code>-Y</code> <i>language-string</i> ] <i>input_files </i>&#8230; </p>
 <h2>DESCRIPTION</h2>
 <p> <code>oggenc</code> reads audio data in either raw, Wave, or AIFF format and encodes it into an Ogg Vorbis stream. <code>oggenc</code> may also read audio data from FLAC and Ogg FLAC files depending upon compile-time options. If the input file &quot;-&quot; is specified, audio data is read from <i>stdin</i> and the Vorbis stream is written to <i>stdout</i> unless the <code>-o</code> option is used to redirect the output. By default, disk files are output to Ogg Vorbis files of the same name, with the extension changed to &quot;.ogg&quot; or &quot;.oga&quot;. This naming convention can be overridden by the <code>-o</code> option (in the case of one file) or the <code>-n</code> option (in the case of several files). Finally, if none of these are available, the output filename will be the input filename with the extension (that part after the final dot) replaced with ogg, so file.wav will become file.ogg.<br/>
  Optionally, lyrics may be embedded in the Ogg file, if Kate support was compiled in.<br/>
@@ -31,7 +31,7 @@ description: "oggenc – encode audio into the Ogg Vorbis format"
 <dd> Sets raw mode input samplerate. Default is 44100.</dd>
 <dt>&#8211;raw-endianness n</dt>
 <dd> Sets raw mode endianness to big endian (1) or little endian (0). Default is little endian.</dd>
-<dt>&#8211;utf8 &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></dt>
+<dt>&#8211;utf8 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Informs oggenc that the Vorbis Comments are already encoded as UTF-8. Useful in situations where the shell is using some other encoding.</dd>
 <dt>-k, &#8211;skeleton</dt>
 <dd> Add a Skeleton bitstream. Important if the output Ogg is intended to carry multiplexed or chained streams. Output file uses .oga as file extension.</dd>
@@ -89,7 +89,7 @@ description: "oggenc – encode audio into the Ogg Vorbis format"
 <dd> Sets the language for the corresponding lyrics file to <i>language-string.</i> This should be an ISO 639-1 language code (eg, &quot;en&quot;), or a RFC 3066 language tag (eg, &quot;en_US&quot;), <code>not</code> a free form language name. Players will typically recognize this standard tag and display the language name in your own language. Note that the maximum length of this tag is 15 characters.</dd></dl>
 <p> Note that the <code>-a</code>, <code>-t</code>, <code>-l</code>, <code>-L</code>, and <code>-Y</code> options can be given multiple times. They will be applied, one to each file, in the order given. If there are fewer album, title, or artist comments given than there are input files, <code>oggenc</code> will reuse the final one for the remaining files, and issue a warning in the case of repeated titles. </p>
 <h2>ADVANCED ENCODER OPTIONS</h2>
-<p> Oggenc allows you to set a number of advanced encoder options using the <code>&#8211;advanced-encode-option</code> option. These are intended for very advanced users only, and should be approached with caution. They may significantly degrade audio quality if misused. Not all these options are currently documented. </p>
+<p> Oggenc allows you to set a number of advanced encoder options using the <code>--advanced-encode-option</code> option. These are intended for very advanced users only, and should be approached with caution. They may significantly degrade audio quality if misused. Not all these options are currently documented. </p>
 <dl>
 <dt>lowpass_frequency=N</dt>
 <dd> Set the lowpass frequency to N kHz. </dd>
@@ -114,44 +114,34 @@ description: "oggenc – encode audio into the Ogg Vorbis format"
 <h2>EXAMPLES</h2>
 <p> Simplest version. Produces output as somefile.ogg:</p>
 <dl>
-<dt>
-</dt><dd> oggenc somefile.wav</dd></dl>
+<dd> oggenc somefile.wav</dd></dl>
 <p> Specifying an output filename:</p>
 <dl>
-<dt>
-</dt><dd> oggenc somefile.wav -o out.ogg</dd></dl>
+<dd> oggenc somefile.wav -o out.ogg</dd></dl>
 <p> Specifying a high-quality encoding averaging 256 kbps (but still VBR):</p>
 <dl>
-<dt>
-</dt><dd> oggenc infile.wav -b 256 -o out.ogg</dd></dl>
+<dd> oggenc infile.wav -b 256 -o out.ogg</dd></dl>
 <p> Specifying a maximum and average bitrate, and enforcing these:</p>
 <dl>
-<dt>
-</dt><dd> oggenc infile.wav &#8211;managed -b 128 -M 160 -o out.ogg</dd></dl>
+<dd> oggenc infile.wav &#8211;managed -b 128 -M 160 -o out.ogg</dd></dl>
 <p> Specifying quality rather than bitrate (to a very high quality mode):</p>
 <dl>
-<dt>
-</dt><dd> oggenc infile.wav -q 6 -o out.ogg</dd></dl>
+<dd> oggenc infile.wav -q 6 -o out.ogg</dd></dl>
 <p> Downsampling and downmixing to 11 kHz mono before encoding:</p>
 <dl>
-<dt>
-</dt><dd> oggenc &#8211;resample 11025 &#8211;downmix infile.wav -q 1 -o out.ogg</dd></dl>
+<dd> oggenc &#8211;resample 11025 &#8211;downmix infile.wav -q 1 -o out.ogg</dd></dl>
 <p> Adding some info about the track:</p>
 <dl>
-<dt>
-</dt><dd> oggenc somefile.wav -t &quot;The track title&quot; -a &quot;artist who performed this&quot; -l &quot;name of album&quot; -c &quot;OTHERFIELD=contents of some other field not explicitly supported&quot;</dd></dl>
+<dd> oggenc somefile.wav -t &quot;The track title&quot; -a &quot;artist who performed this&quot; -l &quot;name of album&quot; -c &quot;OTHERFIELD=contents of some other field not explicitly supported&quot;</dd></dl>
 <p> Adding embedded lyrics:</p>
 <dl>
-<dt>
-</dt><dd> oggenc somefile.wav &#8211;lyrics lyrics.lrc &#8211;lyrics-language en -o out.oga</dd></dl>
+<dd> oggenc somefile.wav &#8211;lyrics lyrics.lrc &#8211;lyrics-language en -o out.oga</dd></dl>
 <p> This encodes the three files, each with the same artist/album tag, but with different title tags on each one. The string given as an argument to -n is used to generate filenames, as shown in the section above. This example gives filenames like &quot;The Tea Party &#8211; Touch.ogg&quot;:</p>
 <dl>
-<dt>
-</dt><dd> oggenc -b 192 -a &quot;The Tea Party&quot; -l &quot;Triptych&quot; -t &quot;Touch&quot; track01.wav -t &quot;Underground&quot; track02.wav -t &quot;Great Big Lie&quot; track03.wav -n &quot;%a &#8211; %t.ogg&quot;</dd></dl>
+<dd> oggenc -b 192 -a &quot;The Tea Party&quot; -l &quot;Triptych&quot; -t &quot;Touch&quot; track01.wav -t &quot;Underground&quot; track02.wav -t &quot;Great Big Lie&quot; track03.wav -n &quot;%a &#8211; %t.ogg&quot;</dd></dl>
 <p> Encoding from stdin, to stdout (you can also use the various tagging options, like -t, -a, -l, etc.):</p>
 <dl>
-<dt>
-</dt><dd> oggenc &#8211;</dd></dl>
+<dd> oggenc &#8211;</dd></dl>
 <h2>AUTHORS</h2>
 <dl>
 <dt>Program Author:</dt>

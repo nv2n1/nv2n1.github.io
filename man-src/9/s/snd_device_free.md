@@ -4,6 +4,7 @@ name: "snd_device_free"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_device_free/"
+description: "snd_device_free - release the device from the card"
 ---
 
 snd_device_free - release the device from the card
@@ -15,7 +16,7 @@ snd_device_free - release the device from the card
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>the card instance</dd></dl>
+<dl><dd>the card instance</dd></dl>
  
 
  <i>device_data</i>

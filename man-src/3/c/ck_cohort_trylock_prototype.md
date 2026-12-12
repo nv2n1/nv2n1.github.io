@@ -24,7 +24,7 @@ description: "CK_COHORT_TRYLOCK_PROTOTYPE – define cohort type with specified 
  Fa global_locked_method : This method should return true iff the global lock is acquired by a thread.<br/>
  Fa local_trylock_method : The method that should be called to try to acquire the local lock. It should not block and return true iff the lock was successfully acquired. </p>
 <p> Instances of the defined cohort type can be declared as: </p>
-<p>&nbsp;<wbr>CK_COHORT_INSTANCE(cohort_name)&nbsp;<wbr>cohort;</p>
+<p>&nbsp;CK_COHORT_INSTANCE(cohort_name)&nbsp;cohort;</p>
 <h2>See Also</h2>
 <p>ck_cohort3, CK_COHORT_PROTOTYPE3, CK_COHORT_INSTANCE3, CK_COHORT_INITIALIZER3, CK_COHORT_INIT3, CK_COHORT_LOCK3, CK_COHORT_UNLOCK3, CK_COHORT_LOCKED3, CK_COHORT_TRYLOCK3, </p>
 <p> Additional information available at <a rel="nofollow" href="http://concurrencykit.org/">http://concurrencykit.org/</a></p>

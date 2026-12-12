@@ -18,6 +18,5 @@ description: "gvfs-mount"
 <dt> 1.</dt>
 <dd> GIO commandline tool</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="https://developer.gnome.org/gio/stable/gio.html">https://developer.gnome.org/gio/stable/gio.html</a></dd></dl>
+<dd> <a rel="nofollow" href="https://developer.gnome.org/gio/stable/gio.html">https://developer.gnome.org/gio/stable/gio.html</a></dd></dl>
 </dl>

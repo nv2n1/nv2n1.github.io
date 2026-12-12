@@ -4,6 +4,7 @@ name: "skb_cow"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_cow/"
+description: "skb_cow - copy header of skb when it is required"
 ---
 
 skb_cow - copy header of skb when it is required
@@ -15,7 +16,7 @@ skb_cow - copy header of skb when it is required
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to cow</dd></dl>
+<dl><dd>buffer to cow</dd></dl>
  
 
  <i>headroom</i>

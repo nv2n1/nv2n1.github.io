@@ -4,6 +4,7 @@ name: "stdplaceholders"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdplaceholders/"
+description: "std::placeholders -"
 ---
 
 std::placeholders -

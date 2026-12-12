@@ -4,6 +4,7 @@ name: "papi_add_named_event"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-papi_add_named_event/"
+description: "PAPI_add_named_event - add PAPI preset or native hardware event by name to an EventSet"
 ---
 
 PAPI_add_named_event - 
@@ -42,7 +43,7 @@ utility in the PAPI distribution.
  The PAPI preset is not available on the underlying hardware.
 @retval PAPI_EBUG 
  Internal error, please send mail to the developers. 
-@par Examples:</pre>&nbsp;<wbr> 
+@par Examples:</pre>&nbsp; 
 
  <pre>* char EventName = &quot;PAPI_TOT_INS&quot;;
 * int EventSet = PAPI_NULL;

@@ -11,14 +11,13 @@ description: "npm-repo – Open package repository page in the browser"
 <p> <code>npm-repo</code> &#8211; Open package repository page in the browser </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm repo [&lt;pkg&gt;]
 </pre>
 </dd></dl>
 <h3>Description</h3>
-<p> This command tries to guess at the likely location of a package&#8217;s repository URL, and then tries to open it using the <code>&#8211;browser</code> config param. If no package name is provided, it will search for a <code>package.json</code> in the current folder and use the <code>name</code> property.</p>
+<p> This command tries to guess at the likely location of a package&#8217;s repository URL, and then tries to open it using the <code>--browser</code> config param. If no package name is provided, it will search for a <code>package.json</code> in the current folder and use the <code>name</code> property.</p>
 <h3>Configuration</h3>
 <h3>browser</h3>
 <dl>

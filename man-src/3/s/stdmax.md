@@ -4,6 +4,7 @@ name: "stdmax"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmax/"
+description: "std::max - std::max"
 ---
 
 std::max - std::max
@@ -48,13 +49,13 @@ The (1,3) versions use operator&lt; to compare the values, the (2,4) versions us
 
 a, b - the values to compare 
 ilist - initializer list with the values to compare 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;comparison function object (i.e. an object that satisfies the requirements of Compare) which returns true if a is less than b. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;The signature of the comparison function should be equivalent to the following: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool cmp(const Type1 &amp;a, const Type2 &amp;b); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;comparison function object (i.e. an object that satisfies the requirements of Compare) which returns true if a is less than b. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The signature of the comparison function should be equivalent to the following: 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bool cmp(const Type1 &amp;a, const Type2 &amp;b); 
 comp - While the signature does not need to have const &amp;, the function must not modify the objects passed to it and must be able to accept all values of type (possibly const) Type1 and Type2 regardless of value_category (thus, Type1 &amp; is not allowed 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;, nor is Type1 unless for Type1 a move is equivalent to a copy 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(since C++11)</i>). 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;The types Type1 and Type2 must be such that an object of type T can be implicitly converted to both of them.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;, nor is Type1 unless for Type1 a move is equivalent to a copy 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(since C++11)</i>). 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The types Type1 and Type2 must be such that an object of type T can be implicitly converted to both of them.
 
 <h2>Type requirements</h2>
 
@@ -77,39 +78,39 @@ T must meet the requirements of CopyConstructible in order to use overloads (3,4
 
 <h2>First version</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;class T&gt; 
-&nbsp;<wbr>&nbsp;const T&amp; max(const T&amp; a, const T&amp; b) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return (a &lt; b) ? b : a; 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt;class T&gt; 
+&nbsp;&nbsp;const T&amp; max(const T&amp; a, const T&amp; b) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return (a &lt; b) ? b : a; 
+&nbsp;&nbsp;}
 
 <h2>Second version</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;class T, class Compare&gt; 
-&nbsp;<wbr>&nbsp;const T&amp; max(const T&amp; a, const T&amp; b, Compare comp) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return (comp(a, b)) ? b : a; 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;template&lt;class T, class Compare&gt; 
+&nbsp;&nbsp;const T&amp; max(const T&amp; a, const T&amp; b, Compare comp) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return (comp(a, b)) ? b : a; 
+&nbsp;&nbsp;} 
 
  
 Third version 
 
  
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; 
-&nbsp;<wbr>&nbsp;T max( std::initializer_list&lt;T&gt; ilist) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return *std::max_element(ilist.begin(), ilist.end()); 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;template&lt; class T &gt; 
+&nbsp;&nbsp;T max( std::initializer_list&lt;T&gt; ilist) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return *std::max_element(ilist.begin(), ilist.end()); 
+&nbsp;&nbsp;} 
 
  
 Fourth version 
 
  
-&nbsp;<wbr>&nbsp;template&lt; class T, class Compare &gt; 
-&nbsp;<wbr>&nbsp;T max( std::initializer_list&lt;T&gt; ilist, Compare comp ) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return *std::max_element(ilist.begin(), ilist.end(), comp); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt; class T, class Compare &gt; 
+&nbsp;&nbsp;T max( std::initializer_list&lt;T&gt; ilist, Compare comp ) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return *std::max_element(ilist.begin(), ilist.end(), comp); 
+&nbsp;&nbsp;}
 
 <h2>Notes</h2>
 
@@ -138,16 +139,16 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;larger of 1 and 9999: 9999 
-&nbsp;<wbr>&nbsp;larger of 'a', and 'b': b 
-&nbsp;<wbr>&nbsp;longest of &quot;foo&quot;, &quot;bar&quot;, and &quot;hello&quot;: hello
+&nbsp;&nbsp;larger of 1 and 9999: 9999 
+&nbsp;&nbsp;larger of 'a', and 'b': b 
+&nbsp;&nbsp;longest of &quot;foo&quot;, &quot;bar&quot;, and &quot;hello&quot;: hello
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the smaller of the given values 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the smaller of the given values 
 min <i>(function template)</i> 
 minmax returns the smaller and larger of two elements 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the largest element in a range 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the largest element in a range 
 max_element <i>(function template)</i> 

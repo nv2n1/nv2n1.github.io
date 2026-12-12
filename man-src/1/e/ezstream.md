@@ -51,81 +51,81 @@ description: "ezstream – source client for Icecast with external de-/encoder s
 <p> In this section, each available element is listed and described. Note that for this purpose, elements are introduced in their short, i.e. empty form. In the configuration file, they need to be used as <i>start tag + content + end tag</i> like in the introductory example shown above.</p>
 <h3>Root element</h3>
 <dl>
-<dt><code>&lt;ezstream&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;ezstream&nbsp;/&gt;</code></dt>
 <dd> (Mandatory.) The configuration file&#8217;s root element. It contains all other configuration elements.</dd></dl>
 <h3>Global configuration elements</h3>
 <p> Each of the global configuration elements have the <code>&lt;ezstream/&gt;</code> element as their parent.</p>
 <dl>
-<dt><code>&lt;url&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;url&nbsp;/&gt;</code></dt>
 <dd> (Mandatory.) Specifies the location and mount point of the Icecast server, to which the stream will be sent. The content must be of the form <a rel="nofollow" href="http://server:port/mountpoint">http://server:port/mountpoint</a> For example: </dd>
 <blockquote><p><tt>&lt;url&gt;<a rel="nofollow" href="http://example.com:8000/stream.ogg">http://example.com:8000/stream.ogg</a>&lt;/url&gt;</tt></p></blockquote>
-<dt><code>&lt;sourceuser&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;sourceuser&nbsp;/&gt;</code></dt>
 <dd> (Optional.) Sets the source username for authentication with the Icecast server. The default user Po usually &#8220;<code>source</code> &#8221; Pc is used if this element is not provided.</dd>
-<dt><code>&lt;sourcepassword&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;sourcepassword&nbsp;/&gt;</code></dt>
 <dd> (Mandatory.) Sets the source password for authentication with the Icecast server.</dd>
-<dt><code>&lt;format&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;format&nbsp;/&gt;</code></dt>
 <dd> (Mandatory.) This element has two different meanings, depending on whether re-encoding is enabled or not. It specifies the <i>output format</i> of the stream if re-encoding is enabled. Otherwise, it specifies the <i>input format</i> of <code>all</code> input files. Recognized and supported values for output stream formats are <code>VORBIS</code> <code>MP3</code> and <code>THEORA</code> Other values will be ignored and cause to simply pass through the data, which may or may not work.</dd>
-<dt><code>&lt;filename&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;filename&nbsp;/&gt;</code></dt>
 <dd> (Mandatory.) Set the path and name of a single media file, a playlist, the name of an external program (see below) or the keyword stdin for streaming from standard input. Playlists are recognized by their filename extension and end with either <i>.m3u</i> or <i>.txt</i> </dd>
 <p> A playlist consists of filenames, one entry per line. Comments in playlists are introduced by a `<code>#</code> &#8216; sign at the beginning of a line and ignored by <code>.</code></p>
-<dt><code>&lt;playlist_program&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;playlist_program&nbsp;/&gt;</code></dt>
 <dd> (Optional.) Set to <code>1</code> (one) to indicate that the file in <code>&lt;filename/&gt;</code> is actually an executable program or script. If set to <code>0</code> (zero) <code>&lt;filename/&gt;</code> content is assumed to be a media file, playlist file or the keyword stdin (the default) </dd>
 <p> See the <code>SCRIPTING</code> section for details on how the playlist program must behave.</p>
-<dt><code>&lt;shuffle&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;shuffle&nbsp;/&gt;</code></dt>
 <dd> (Optional.) Set to <code>1</code> (one) to randomly shuffle the entries of the playlist specified in <code>&lt;filename/&gt;</code> Files are played sequentially if set to <code>0</code> (zero) or when the <code>&lt;shuffle/&gt;</code> element is absent. This option will be ignored if <code>&lt;playlist_program/&gt;</code> is set to 1 (one.)</dd>
-<dt><code>&lt;metadata_progname&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;metadata_progname&nbsp;/&gt;</code></dt>
 <dd> (Optional.) Set the path and name of an executable program or script that should be used by to set the metadata of the stream. The program is automatically queried when a new track is streamed, or whenever the <code>SIGUSR2</code> signal is received. </dd>
 <p> If the <code>&lt;metadata_progname/&gt;</code> element is present in the configuration, no attempts will be made to read metadata from files that are being streamed. If this behavior is not desired, it should be removed or commented out in the configuration file. </p>
 <p> See the <code>SCRIPTING</code> section for details on how the metadata program must behave.</p>
-<dt><code>&lt;metadata_format&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;metadata_format&nbsp;/&gt;</code></dt>
 <dd> (Optional.) Set the format of the string that should be used for the `<code>@M@</code> &#8216; placeholder when setting metadata with an external program or script via <code>&lt;metadata_progname/&gt;</code> </dd>
 <p> See the <code>METADATA</code> section for details on how metadata is handled by <code>.</code></p>
-<dt><code>&lt;metadata_refreshinterval&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;metadata_refreshinterval&nbsp;/&gt;</code></dt>
 <dd> (Optional.) Configures the time (in seconds) inbetween additional metadata updates via <code>&lt;metadata_progname/&gt;</code> A value of 0 (zero) triggers updates as fast as possible, while a value of -1 (minus one) or the absence of this configuration element disables this feature.</dd>
-<dt><code>&lt;stream_once&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;stream_once&nbsp;/&gt;</code></dt>
 <dd> Set to <code>1</code> (one) in order to stream the content of <code>&lt;filename/&gt;</code> only once, and to <code>0</code> (zero) for continuous streaming (the default)</dd>
-<dt><code>&lt;reconnect_tries&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;reconnect_tries&nbsp;/&gt;</code></dt>
 <dd> Set how many attempts should be made to reconnect to the Icecast server in case the connection is interrupted. The default is to try indefinitely, which is equal to setting this configuration option to <code>0</code> (zero)</dd>
-<dt><code>&lt;svrinfoname&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;svrinfoname&nbsp;/&gt;</code></dt>
 <dd> (Optional.) Set the name of the broadcast. Informational only.</dd>
-<dt><code>&lt;svrinfourl&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;svrinfourl&nbsp;/&gt;</code></dt>
 <dd> (Optional.) Set the URL of the web site associated with the broadcast. Informational only.</dd>
-<dt><code>&lt;svrinfogenre&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;svrinfogenre&nbsp;/&gt;</code></dt>
 <dd> (Optional.) Set the genre of the broadcast. Informational only, used for YP.</dd>
-<dt><code>&lt;svrinfodescription&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;svrinfodescription&nbsp;/&gt;</code></dt>
 <dd> (Optional.) Set the description of the broadcast. Informational only, used for YP.</dd>
-<dt><code>&lt;svrinfobitrate&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;svrinfobitrate&nbsp;/&gt;</code></dt>
 <dd> (Optional.) Set the bit rate of the broadcast. This setting is also purely informational and only used for YP. The value is set by the user and not <code>,</code> and should match the bit rate of the stream.</dd>
-<dt><code>&lt;svrinfoquality&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;svrinfoquality&nbsp;/&gt;</code></dt>
 <dd> (Optional.) Set the quality setting of an Ogg Vorbis broadcast. Informational only and needs to be set by the user, used for YP.</dd>
-<dt><code>&lt;svrinfochannels&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;svrinfochannels&nbsp;/&gt;</code></dt>
 <dd> (Optional.) Set the number of audio channels in the broadcast, e.g. <code>1</code> (one) for mono or <code>2</code> for stereo. Informational only and needs to be set by the user, used for YP.</dd>
-<dt><code>&lt;svrinfosamplerate&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;svrinfosamplerate&nbsp;/&gt;</code></dt>
 <dd> (Optional.) Set the sample rate of the broadcast. Informational only and needs to be set by the user, used for YP.</dd>
-<dt><code>&lt;svrinfopublic&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;svrinfopublic&nbsp;/&gt;</code></dt>
 <dd> (Optional.) Set to <code>1</code> (one) if the broadcast may be listed in a public YP directory. If set to <code>0</code> (zero) the Icecast server will not submit this stream to a YP directory, which is also the default if the <code>&lt;svrinfopublic/&gt;</code> element is absent.</dd>
-<dt><code>&lt;reencode&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;reencode&nbsp;/&gt;</code></dt>
 <dd> (Optional.) Element that contains child elements, which specify if and how re-encoding should be done.</dd></dl>
 <h3>Re-encoding settings</h3>
 <p> Each of the re-encoding configuration elements have the <code>&lt;reencode/&gt;</code> element as their parent.</p>
 <dl>
-<dt><code>&lt;enable&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;enable&nbsp;/&gt;</code></dt>
 <dd> Set to <code>1</code> (one) to enable re-encoding. If set to <code>0</code> (zero) no re-encoding will be done, which is also the default if the <code>&lt;enable/&gt;</code> element is absent.</dd>
-<dt><code>&lt;encdec&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;encdec&nbsp;/&gt;</code></dt>
 <dd> Element that contains child elements, which specify how to decode and encode a certain media file format for streaming. Each format is described by a separate <code>&lt;encdec/&gt;</code> element.</dd></dl>
 <h3>Decoder/Encoder settings</h3>
 <p> Each of the decoder/encoder configuration elements have the <code>&lt;encdec/&gt;</code> element as their parent.</p>
 <dl>
-<dt><code>&lt;format&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;format&nbsp;/&gt;</code></dt>
 <dd> This element is used by to find the appropriate encoder for the output stream format specified in the <code>&lt;format/&gt;</code> element inside the global configuration. For consistency reasons, it is recommended that this element is always supplied, even for currently unsupported output formats, with content such as <code>VORBIS</code> <code>MP3</code> <code>THEORA</code> <code>FLAC</code> et cetera.</dd>
-<dt><code>&lt;match&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;match&nbsp;/&gt;</code></dt>
 <dd> Set the filename extension used to identify a given media file format. This allows to find the appropriate decoder for a given file. Should be set to <i>.mp3</i> for MP3, <i>.flac</i> for FLAC, <i>.ogg</i> for Ogg Vorbis, and so on.</dd>
-<dt><code>&lt;decode&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;decode&nbsp;/&gt;</code></dt>
 <dd> Set the command to decode the specified media file format to raw data and send it to standard output. During runtime, the placeholder `<code>@T@</code> &#8216; is replaced with the name of the media file, as it is specified in the <code>&lt;filename/&gt;</code> element or contained in a playlist file. It should always be enclosed in quotes, to prevent problems with filenames that contain whitespaces. </dd>
 <p> Metadata placeholders can be used in the <code>&lt;decode/&gt;</code> element as well, for combined de-/encoder programs that produce data that can be streamed. See the <code>METADATA</code> section for details on how metadata is handled by <code>.</code> </p>
 <p> For example, to decode Ogg Vorbis files using the <code>oggdec</code> utility: </p>
 <blockquote><p><tt>&lt;decode&gt;oggdec -R -o - @T@&lt;/decode&gt;</tt></p></blockquote>
-<dt><code>&lt;encode&nbsp;<wbr>/&gt;</code></dt>
+<dt><code>&lt;encode&nbsp;/&gt;</code></dt>
 <dd> Set the command to encode raw data, received from standard input, to the specified stream format. </dd>
 <p> Metadata placeholders can be used in the <code>&lt;encode/&gt;</code> element. For details about using metadata in <code>,</code> see below in the <code>METADATA</code> section. </p>
 <p> For example, to encode an Ogg Vorbis stream using the quality setting 1.5 with the <code>oggenc</code> utility: </p>
@@ -136,16 +136,13 @@ description: "ezstream – source client for Icecast with external de-/encoder s
 <h3>Common Rules</h3>
 <dl>
 <dt><code>The program must be an executable file.</code></dt>
-<dd>
-</dd><dt><code>The program must write one line to standard output and exit.</code></dt>
-<dd>
-</dd><dt><code>The program must not require arbitrary command line options to function.</code></dt>
+<dt><code>The program must write one line to standard output and exit.</code></dt>
+<dt><code>The program must not require arbitrary command line options to function.</code></dt>
 <dd> A wrapper script must be used if there is no other way.</dd></dl>
 <h3>Playlist Programs</h3>
 <dl>
 <dt><code>The program must return only filenames, with one filename per execution.</code></dt>
-<dd>
-</dd><dt><code>The program should not return an empty line unless</code></dt>
+<dt><code>The program should not return an empty line unless</code></dt>
 <dd> is supposed to know that the end of the playlist has been reached. This is significant when the <code>&lt;stream_once/&gt;</code> option is enabled.</dd></dl>
 <h3>Metadata Programs</h3>
 <dl>
@@ -158,7 +155,7 @@ description: "ezstream – source client for Icecast with external de-/encoder s
 <dt><code>When called with the command line parameter</code></dt>
 <dd> Qq Li title , the program should return only the title information of the metadata. (Optional.)</dd>
 <dt><code>The supplied metadata must be encoded in UTF-8.</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>METADATA</h2>
 <p> The main tool for handling metadata with is placeholders in decoder and encoder commands that are replaced with real content during runtime. </p>
 <p> <i>Note:</i> To prevent malicious shell script in metadata (such as artist and title tags) from being executed, all metadata content is automatically enclosed in single quotes, with escaped single quote and backslash characters inbetween. To prevent this from causing unwanted side-effects (or introducting security risk) placeholders <i>must not</i> be quoted any further.</p>

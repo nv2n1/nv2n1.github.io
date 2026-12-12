@@ -14,10 +14,9 @@ description: "o2cb – Default cluster stack for the OCFS2 file system."
 <p>The cluster layout is specified in <code>/etc/ocfs2/cluster.conf</code>. While it is easier to populate and propagate this configuration file using <code><a href="/docs/linux/man/8-ocfs2console/">ocfs2console</a>(8)</code>, one can also do it by manually as long as care is taken to format the file correctly. </p>
 <p> While the console utility is intuitive to use, there are few points to keep in mind.</p>
 <dl>
-<dt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1. The node name needs to match the hostname. It does not need to include the domain name. For example, appserver.oracle.com can be appserver.</dt>
-<dd>
-</dd><dt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>2. The IP address need not be the one associated with that hostname. As in, any valid IP address on that node can be used. O2CB will not attempt to match the node name (hostname) with the specified IP address.</dt>
-<dd></dd></dl>
+<dt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1. The node name needs to match the hostname. It does not need to include the domain name. For example, appserver.oracle.com can be appserver.</dt>
+<dt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>2. The IP address need not be the one associated with that hostname. As in, any valid IP address on that node can be used. O2CB will not attempt to match the node name (hostname) with the specified IP address.</dt>
+</dl>
 <p> For best performance, use of a private interconnect (lower latency) is recommended.</p>
 <p> The cluster.conf file is in a stanza format with two types of stanzas, namely, cluster and node. A typical cluster.conf will have one cluster stanza and multiple node stanzas. </p>
 <p> The <i>cluster stanza</i> has two parameters:</p>
@@ -56,23 +55,23 @@ description: "o2cb – Default cluster stack for the OCFS2 file system."
 <dd>The Network Reconnect specifies the minimum delay in milliseconds between connection attempts. It defaults to 2000 ms.</dd></dl>
 <h2>Examples</h2>
 <p>A sample /etc/ocfs2/cluster.conf. cluster:<br/>
-&nbsp;<wbr>node_count&nbsp;<wbr>=&nbsp;<wbr>3<br/>
-&nbsp;<wbr>name&nbsp;<wbr>=&nbsp;<wbr>webcluster node:<br/>
-&nbsp;<wbr>ip_port&nbsp;<wbr>=&nbsp;<wbr>7777<br/>
-&nbsp;<wbr>ip_address&nbsp;<wbr>=&nbsp;<wbr>192.168.0.107<br/>
-&nbsp;<wbr>number&nbsp;<wbr>=&nbsp;<wbr>7<br/>
-&nbsp;<wbr>name&nbsp;<wbr>=&nbsp;<wbr>node7<br/>
-&nbsp;<wbr>cluster&nbsp;<wbr>=&nbsp;<wbr>webcluster node:<br/>
-&nbsp;<wbr>ip_port&nbsp;<wbr>=&nbsp;<wbr>7777<br/>
-&nbsp;<wbr>ip_address&nbsp;<wbr>=&nbsp;<wbr>192.168.0.106<br/>
-&nbsp;<wbr>number&nbsp;<wbr>=&nbsp;<wbr>6<br/>
-&nbsp;<wbr>name&nbsp;<wbr>=&nbsp;<wbr>node6<br/>
-&nbsp;<wbr>cluster&nbsp;<wbr>=&nbsp;<wbr>webcluster node:<br/>
-&nbsp;<wbr>ip_port&nbsp;<wbr>=&nbsp;<wbr>7777<br/>
-&nbsp;<wbr>ip_address&nbsp;<wbr>=&nbsp;<wbr>192.168.0.110<br/>
-&nbsp;<wbr>number&nbsp;<wbr>=&nbsp;<wbr>10<br/>
-&nbsp;<wbr>name&nbsp;<wbr>=&nbsp;<wbr>node10<br/>
-&nbsp;<wbr>cluster&nbsp;<wbr>=&nbsp;<wbr>webcluster </p>
+&nbsp;node_count&nbsp;=&nbsp;3<br/>
+&nbsp;name&nbsp;=&nbsp;webcluster node:<br/>
+&nbsp;ip_port&nbsp;=&nbsp;7777<br/>
+&nbsp;ip_address&nbsp;=&nbsp;192.168.0.107<br/>
+&nbsp;number&nbsp;=&nbsp;7<br/>
+&nbsp;name&nbsp;=&nbsp;node7<br/>
+&nbsp;cluster&nbsp;=&nbsp;webcluster node:<br/>
+&nbsp;ip_port&nbsp;=&nbsp;7777<br/>
+&nbsp;ip_address&nbsp;=&nbsp;192.168.0.106<br/>
+&nbsp;number&nbsp;=&nbsp;6<br/>
+&nbsp;name&nbsp;=&nbsp;node6<br/>
+&nbsp;cluster&nbsp;=&nbsp;webcluster node:<br/>
+&nbsp;ip_port&nbsp;=&nbsp;7777<br/>
+&nbsp;ip_address&nbsp;=&nbsp;192.168.0.110<br/>
+&nbsp;number&nbsp;=&nbsp;10<br/>
+&nbsp;name&nbsp;=&nbsp;node10<br/>
+&nbsp;cluster&nbsp;=&nbsp;webcluster </p>
 <h2>See Also</h2>
 <p><code>mkfs.ocfs2(8)</code> <code>fsck.ocfs2(8)</code> <code>tunefs.ocfs2(8)</code> <code>debugfs.ocfs2(8)</code> <code><a href="/docs/linux/man/8-ocfs2console/">ocfs2console</a>(8)</code> </p>
 <h2>Authors</h2>

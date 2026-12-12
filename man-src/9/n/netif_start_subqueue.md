@@ -4,6 +4,7 @@ name: "netif_start_subqueue"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netif_start_subqueue/"
+description: "netif_start_subqueue - allow sending packets on subqueue"
 ---
 
 netif_start_subqueue - allow sending packets on subqueue
@@ -15,7 +16,7 @@ netif_start_subqueue - allow sending packets on subqueue
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
  
 
  <i>queue_index</i>

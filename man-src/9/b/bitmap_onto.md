@@ -13,8 +13,7 @@ description: "bitmap_onto – translate one bitmap relative to another"
 <h2>Arguments</h2>
 <p><i>dst</i></p>
 <dl>
-<dd>
-</dd><dd>resulting translated bitmap</dd></dl>
+<dd>resulting translated bitmap</dd></dl>
 <p> <i>orig</i></p>
 <dl>
 <dd>original untranslated bitmap</dd></dl>

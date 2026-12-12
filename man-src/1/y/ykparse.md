@@ -16,17 +16,14 @@ description: "ykparse – decrypt and show information inside a YubiKey OTP"
 <h2>OPTIONS</h2>
 <p> <code>AESKEY</code></p>
 <dl>
-<dt>
-</dt><dd> The 16-character AES-128 key to use in hex.</dd></dl>
+<dd> The 16-character AES-128 key to use in hex.</dd></dl>
 <p> <code>TOKEN</code></p>
 <dl>
-<dt>
-</dt><dd> The modhex encoded One-Time Password (OTP).</dd></dl>
+<dd> The modhex encoded One-Time Password (OTP).</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Typical usage of the tool is as follows. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ykparse ecde18dbe76fbd0c33330f1c354871db dteffujedcflcindvdbrblehecuitvjkjevvehjd
 </pre>

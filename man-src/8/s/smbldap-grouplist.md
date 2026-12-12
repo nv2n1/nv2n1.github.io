@@ -4,6 +4,7 @@ name: "smbldap-grouplist"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-smbldap-grouplist/"
+description: "smbldap-grouplist - list groups"
 ---
 
 smbldap-grouplist - list groups

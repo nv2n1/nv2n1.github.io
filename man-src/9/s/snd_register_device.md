@@ -13,8 +13,7 @@ description: "snd_register_device – Register the ALSA device file for the card
 <h2>Arguments</h2>
 <p><i>type</i></p>
 <dl>
-<dd>
-</dd><dd>the device type, SNDRV_DEVICE_TYPE_XXX</dd></dl>
+<dd>the device type, SNDRV_DEVICE_TYPE_XXX</dd></dl>
 <p> <i>card</i></p>
 <dl>
 <dd>the card instance</dd></dl>

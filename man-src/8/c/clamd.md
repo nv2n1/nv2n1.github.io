@@ -52,21 +52,19 @@ description: "clamd – an anti-virus daemon"
 <p> This command can be used as an easy way to check for IDSESSION support for example.</dl>
 <dl>
 <dt><code>DEPRECATED COMMANDS</code></dt>
-<dd>
-</dd><dt><code>STREAM</code></dt>
+<dt><code>STREAM</code></dt>
 <dd>Scan stream &#8211; on this command clamd will return &quot;PORT number&quot; you should connect to and send data to scan. (<code>DEPRECATED</code>, use INSTREAM instead)</dd></dl>
 <dl>
 <dt><code>NOT SUPPORTED COMMANDS</code></dt>
-<dd>
-</dd><dt><code>SESSION, END</code></dt>
+<dt><code>SESSION, END</code></dt>
 <dd>Start/end a clamd session which will allow you to run multiple commands per TCP session. (use IDSESSION instead)</dd></dl>
 <h2>Options</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Output help information and exit.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd>Print the version number and exit.</dd>
-<dt><code>-c FILE, &#8211;config-file=FILE</code></dt>
+<dt><code>-c FILE, --config-file=FILE</code></dt>
 <dd>Read configuration from FILE.</dd></dl>
 <h2>Signals</h2>
 <p>Clamd recognizes the following signals:</p>

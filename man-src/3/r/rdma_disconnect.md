@@ -4,6 +4,7 @@ name: "rdma_disconnect"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_disconnect/"
+description: "rdma_disconnect - This function disconnects a connection."
 ---
 
 rdma_disconnect - This function disconnects a connection.

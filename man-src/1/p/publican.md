@@ -5,6 +5,7 @@ name: "publican"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-publican/"
+description: "publican - a DocBook XML publishing tool."
 ---
 
 publican - a DocBook XML publishing tool. 
@@ -66,7 +67,7 @@ add_revision Add an entry to the revision history
 <h2>INTERFACE</h2>
 
  add_revision 
-&nbsp;<wbr>Add an entry to the revision history 
+&nbsp;Add an entry to the revision history 
 
  
         Options:
@@ -87,7 +88,7 @@ add_revision Add an entry to the revision history
  
 
  build 
-&nbsp;<wbr>Transform&nbsp;<wbr>XML&nbsp;<wbr>to other formats&nbsp;<wbr>(pdf, html, html-single, drupal-book, etc) 
+&nbsp;Transform&nbsp;XML&nbsp;to other formats&nbsp;(pdf, html, html-single, drupal-book, etc) 
 
  
         Options:
@@ -110,63 +111,63 @@ add_revision Add an entry to the revision history
  
 
  clean 
-&nbsp;<wbr>Remove all temporary files and directories 
+&nbsp;Remove all temporary files and directories 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.--pub_dir = &lt;PUB_DIR&gt; Directory to publish files to.Defaults to publish.
  
 
  clean_ids 
-&nbsp;<wbr>Run clean ids for source&nbsp;<wbr>XML 
+&nbsp;Run clean ids for source&nbsp;XML 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.
  
 
  clean_set 
-&nbsp;<wbr>Remove local copies of remote set books 
+&nbsp;Remove local copies of remote set books 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.
  
 
  create 
-&nbsp;<wbr>Create a new book, set, or article 
+&nbsp;Create a new book, set, or article 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.--name = &lt;NAME&gt; The name of the book, article, set, or brand-- version = &lt;VERSION&gt; The version of the product-- edition = &lt;EDITION&gt; The edition of the book, article, or set-- product = &lt;PRODUCT&gt; The name of the product-- brand = &lt;BRAND&gt; The brand to use-- lang = &lt;LANG&gt; The language the XML will be written in-- type = &lt;TYPE&gt; The type(book, article, or set)
  
 
  create_brand 
-&nbsp;<wbr>Create a new brand 
+&nbsp;Create a new brand 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.--name = &lt;NAME&gt; The name of the book, article, set, or brand-- lang = &lt;LANG&gt; The language the XML will be written in
  
 
  create_site 
-&nbsp;<wbr>Create a new WebSite in the supplied location. 
+&nbsp;Create a new WebSite in the supplied location. 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.--site_config = &lt;SITE_CONFIG&gt; WebSite configuration file to use or create.--db_file = &lt;DB_FILE&gt; Override default database file.--toc_path = &lt;TOC_PATH&gt; Override the default TOC path.--tmpl_path = &lt;TMPL_PATH&gt; Override the default template path.--lang = &lt;LANG&gt; The language the XML will be written in
  
 
  help_config 
-&nbsp;<wbr>Display help text for the configuration file 
+&nbsp;Display help text for the configuration file 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.
  
 
  install_book 
-&nbsp;<wbr>Install a book in to a WebSite. 
+&nbsp;Install a book in to a WebSite. 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.--site_config = &lt;SITE_CONFIG&gt; WebSite configuration file to use or create.--lang = &lt;LANG&gt; The language the XML will be written in
  
 
  install_brand 
-&nbsp;<wbr>Install a brand to the supplied location 
+&nbsp;Install a brand to the supplied location 
 
  
         Options:
@@ -183,21 +184,21 @@ Options : --help Display help message-- config = s Use a nonstandard config file
  
 
  lang_stats 
-&nbsp;<wbr>report&nbsp;<wbr>PO&nbsp;<wbr>statistics 
+&nbsp;report&nbsp;PO&nbsp;statistics 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.--lang = &lt;LANG&gt; The language the XML will be written in
  
 
  migrate_site 
-&nbsp;<wbr>Migrate a website DataBase from Publican&nbsp;<wbr>&lt;&nbsp;<wbr>3 to Publican 3. 
+&nbsp;Migrate a website DataBase from Publican&nbsp;&lt;&nbsp;3 to Publican 3. 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.--site_config = &lt;SITE_CONFIG&gt; WebSite configuration file to use or create.
  
 
  package 
-&nbsp;<wbr>Package a language for shipping 
+&nbsp;Package a language for shipping 
 
  
         Options:
@@ -219,70 +220,70 @@ Options : --help Display help message-- config = s Use a nonstandard config file
  
 
  print_banned 
-&nbsp;<wbr>Print a list of banned DocBook tags 
+&nbsp;Print a list of banned DocBook tags 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.
  
 
  print_known 
-&nbsp;<wbr>Print a list of&nbsp;<wbr>QA'd DocBook tags 
+&nbsp;Print a list of&nbsp;QA'd DocBook tags 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.
  
 
  print_tree 
-&nbsp;<wbr>Print a tree of the xi:includes 
+&nbsp;Print a tree of the xi:includes 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.
  
 
  print_unused 
-&nbsp;<wbr>Print a list of unused&nbsp;<wbr>XML&nbsp;<wbr>files 
+&nbsp;Print a list of unused&nbsp;XML&nbsp;files 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.
  
 
  print_unused_images 
-&nbsp;<wbr>Print a list of unused Image files 
+&nbsp;Print a list of unused Image files 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.
  
 
  remove_book 
-&nbsp;<wbr>Remove a book from a WebSite. 
+&nbsp;Remove a book from a WebSite. 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.--site_config = &lt;SITE_CONFIG&gt; WebSite configuration file to use or create.--lang = &lt;LANG&gt; The language the XML will be written in
  
 
  rename 
-&nbsp;<wbr>Rename a publican book 
+&nbsp;Rename a publican book 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.--name = &lt;NAME&gt; The name of the book, article, set, or brand-- product = &lt;PRODUCT&gt; The name of the product-- version = &lt;VERSION&gt; The version of the product
  
 
  site_stats 
-&nbsp;<wbr>Report on the contents of a WebSite 
+&nbsp;Report on the contents of a WebSite 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.--site_config = &lt;SITE_CONFIG&gt; WebSite configuration file to use or create.
  
 
  trans_drop 
-&nbsp;<wbr>Snapshot the source language for use in translation. 
+&nbsp;Snapshot the source language for use in translation. 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.
  
 
  update_db 
-&nbsp;<wbr>Add or remove database entries. Used for processing pre-build books, such as when building packages. 
+&nbsp;Add or remove database entries. Used for processing pre-build books, such as when building packages. 
 
  
         Options:
@@ -310,7 +311,7 @@ Options : --help Display help message-- config = s Use a nonstandard config file
  
 
  update_po 
-&nbsp;<wbr>Update the&nbsp;<wbr>PO&nbsp;<wbr>files 
+&nbsp;Update the&nbsp;PO&nbsp;files 
 
  
         Options:
@@ -329,14 +330,14 @@ Options : --help Display help message-- config = s Use a nonstandard config file
  
 
  update_pot 
-&nbsp;<wbr>Update the&nbsp;<wbr>POT&nbsp;<wbr>files 
+&nbsp;Update the&nbsp;POT&nbsp;files 
 
  
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.
  
 
  update_site 
-&nbsp;<wbr>Update an existing sites templates. 
+&nbsp;Update an existing sites templates. 
 
  <pre><code>
 Options : --help Display help message-- config = s Use a nonstandard config file-- common_config = s Override path to Common_Config directory-- common_content = s Override path to Common_Content directory-- nocolours Disable ANSI colourisation of logging.--quiet Disable all logging.--brand_dir = s Directory to source brand files from.--site_config = &lt;SITE_CONFIG&gt; WebSite configuration file to use or create.

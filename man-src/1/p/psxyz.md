@@ -10,7 +10,7 @@ description: "psxyz – Plot lines, polygons, and symbols in 3-D"
 
 <p> psxyz &#8211; Plot lines, polygons, and symbols in 3-D</p>
 <h2>SYNOPSIS</h2>
-<p> <code>psxyz</code> [ <i>table</i> ] <i>parameters</i> <code>z</code>|<code>Z</code><i>parameters</i> <i>west</i>/<i>east</i>/<i>south</i>/<i>north</i>[/<i>zmin</i>/<i>zmax</i>][<code>r</code>] [ [<code>p</code>|<code>s</code>]<i>parameters</i> ] [ <i>dx</i>/<i>dy</i>[/<i>dz</i>] ] [ <i>fill</i> ] [ <i>intens</i> ] [ ] [ [<code>+b</code>|<code>d</code>|<code>D</code>][<code>+xl</code>|<code>r</code>|<i>x0</i>][<code>+yl</code>|<code>r</code>|<i>y0</i>][<code>+p</code><i>pen</i>] ] [ ] [ ] [ ] [ ] [ [<i>symbol</i>][<i>size</i>[<code>unit</code>]][/<i>size_y</i>] ] [ ] [ [<i>just</i>/<i>dx</i>/<i>dy</i>/][<code>c</code>|<i>label</i>] ] [ [<i>level</i>] ] [ [<code>&#8211;</code>|<code>+</code>][<i>pen</i>] ] [ <i>x_offset</i> ] [ <i>y_offset</i> ] [ <code>-a</code><i>&lt;flags&gt;</i> ] [ <code>-bi</code><i>&lt;binary&gt;</i> ] [ <code>-c</code><i>copies</i> ] [ <code>-di</code><i>&lt;nodata&gt;</i> ] [ <code>-f</code><i>&lt;flags&gt;</i> ] [ <code>-g</code><i>&lt;gaps&gt;</i> ] [ <code>-h</code><i>&lt;headers&gt;</i> ] [ <code>-i</code><i>&lt;flags&gt;</i> ] [ <code>-p</code><i>&lt;flags&gt;</i> ] [ <code>-t</code><i>&lt;transp&gt;</i> ] [ <code>-:</code>[<code>i</code>|<code>o</code>] ] </p>
+<p> <code>psxyz</code> [ <i>table</i> ] <i>parameters</i> <code>z</code>|<code>Z</code><i>parameters</i> <i>west</i>/<i>east</i>/<i>south</i>/<i>north</i>[/<i>zmin</i>/<i>zmax</i>][<code>r</code>] [ [<code>p</code>|<code>s</code>]<i>parameters</i> ] [ <i>dx</i>/<i>dy</i>[/<i>dz</i>] ] [ <i>fill</i> ] [ <i>intens</i> ] [ ] [ [<code>+b</code>|<code>d</code>|<code>D</code>][<code>+xl</code>|<code>r</code>|<i>x0</i>][<code>+yl</code>|<code>r</code>|<i>y0</i>][<code>+p</code><i>pen</i>] ] [ ] [ ] [ ] [ ] [ [<i>symbol</i>][<i>size</i>[<code>unit</code>]][/<i>size_y</i>] ] [ ] [ [<i>just</i>/<i>dx</i>/<i>dy</i>/][<code>c</code>|<i>label</i>] ] [ [<i>level</i>] ] [ [<code>--</code>|<code>+</code>][<i>pen</i>] ] [ <i>x_offset</i> ] [ <i>y_offset</i> ] [ <code>-a</code><i>&lt;flags&gt;</i> ] [ <code>-bi</code><i>&lt;binary&gt;</i> ] [ <code>-c</code><i>copies</i> ] [ <code>-di</code><i>&lt;nodata&gt;</i> ] [ <code>-f</code><i>&lt;flags&gt;</i> ] [ <code>-g</code><i>&lt;gaps&gt;</i> ] [ <code>-h</code><i>&lt;headers&gt;</i> ] [ <code>-i</code><i>&lt;flags&gt;</i> ] [ <code>-p</code><i>&lt;flags&gt;</i> ] [ <code>-t</code><i>&lt;transp&gt;</i> ] [ <code>-:</code>[<code>i</code>|<code>o</code>] ] </p>
 <p> <code>Note:</code> No space is allowed between the option flag and the associated arguments.</p>
 <h2>DESCRIPTION</h2>
 <p> <code>psxyz</code> reads (x,y,z) triplets from <i>files</i> [or standard input] and generates PostScript code that will plot lines, polygons, or symbols at those locations in 3-D. If a symbol is selected and no symbol size given, then <code>psxyz</code> will interpret the fourth column of the input data as symbol size. Symbols whose <i>size</i> is &lt;= 0 are skipped. If no symbols are specified then the symbol code (see <code>-S</code> below) must be present as last column in the input. If <code>-S</code> is not used, a line connecting the data points will be drawn instead. To explicitly close polygons, use <code>-L</code>. Select a fill with <code>-G</code>. If <code>-G</code> is set, <code>-W</code> will control whether the polygon outline is drawn or not. If a symbol is selected, <code>-G</code> and <code>-W</code> determines the fill and outline/no outline, respectively. The PostScript code is written to standard output.</p>
@@ -197,8 +197,8 @@ description: "psxyz – Plot lines, polygons, and symbols in 3-D"
 <dd> Draw GMT time stamp logo on plot.</dd>
 <dt><code>-V</code>[<i>level</i>] <i>(more &#8230;)</i></dt>
 <dd> Select verbosity level [c].</dd>
-<dt><code>-W</code>[<code>&#8211;</code>|<code>+</code>][<i>pen</i>] <i>(more &#8230;)</i></dt>
-<dd> Set pen attributes for lines or the outline of symbols [Defaults: width = default, color = black, style = solid]. A leading <code>+</code> will use the lookup color (via <code>-C</code>) for both symbol fill and outline pen color, while a leading <code>&#8211;</code> will set outline pen color and turn off symbol fill. </dd>
+<dt><code>-W</code>[<code>--</code>|<code>+</code>][<i>pen</i>] <i>(more &#8230;)</i></dt>
+<dd> Set pen attributes for lines or the outline of symbols [Defaults: width = default, color = black, style = solid]. A leading <code>+</code> will use the lookup color (via <code>-C</code>) for both symbol fill and outline pen color, while a leading <code>--</code> will set outline pen color and turn off symbol fill. </dd>
 <p> <code>-X</code>[<code>a</code>|<code>c</code>|<code>f</code>|<code>r</code>][<i>x-shift</i>[<code>u</code>]]</p>
 <dt><code>-Y</code>[<code>a</code>|<code>c</code>|<code>f</code>|<code>r</code>][<i>y-shift</i>[<code>u</code>]] <i>(more &#8230;)</i></dt>
 <dd> Shift plot origin.</dd>
@@ -224,15 +224,15 @@ description: "psxyz – Plot lines, polygons, and symbols in 3-D"
 <dd> Set PDF transparency level in percent.</dd>
 <dt><code>-:</code>[<code>i</code>|<code>o</code>] <i>(more &#8230;)</i></dt>
 <dd> Swap 1st and 2nd column on input and/or output.</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>VECTOR ATTRIBUTES</h2>
 <p> Several modifiers may be appended to the vector-producing options to specify the placement of vector heads, their shapes, and the justification of the vector. Below, left and right refers to the side of the vector line when viewed from the start point to the end point of the segment: <code>+a</code><i>angle</i> sets the angle of the vector head apex [30]. </p>

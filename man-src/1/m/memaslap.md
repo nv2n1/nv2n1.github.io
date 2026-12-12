@@ -12,10 +12,9 @@ description: "memaslap – libmemcached Documentation"
 <h2>SYNOPSIS</h2>
 <p> memaslap [options]</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
-<dd>
-</dd><dt><code>MEMCACHED_SERVERS</code></dt>
-<dd></dd></dl>
+<dt><code>--help</code></dt>
+<dt><code>MEMCACHED_SERVERS</code></dt>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> <code>memaslap</code> is a load generation and benchmark tool for memcached servers. It generates configurable workload such as threads, concurrencies, connections, run time, overwrite, miss rate, key size, value size, get/set proportion, expected throughput, and so on. Furthermore, it also testss data verification, expire-time verification, UDP, binary protocol, facebook test, replication test, multi-get and reconnection, etc. </p>
 <p> Memaslap manages network connections like memcached with libevent. Each thread of memaslap is bound with a CPU core, all the threads don&#8217;t communicate with each other, and there are several socket connections in each thread. Each connection keeps key size distribution, value size distribution, and command distribution by itself. </p>
@@ -333,51 +332,51 @@ Ops TPS(ops / s) Net(M / s) Get_miss Min(us) Max(us)<br/>
 <p> Net_rate The average rate of network</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-s, &#8211;servers=</code></dt>
+<dt><code>-s, --servers=</code></dt>
 <dd> List one or more servers to connect. Servers count must be less than threads count. e.g.: &#8211;servers=localhost:1234,localhost:11211</dd>
-<dt><code>-T, &#8211;threads=</code></dt>
+<dt><code>-T, --threads=</code></dt>
 <dd> Number of threads to startup, better equal to CPU numbers. Default 8.</dd>
-<dt><code>-c, &#8211;concurrency=</code></dt>
+<dt><code>-c, --concurrency=</code></dt>
 <dd> Number of concurrency to simulate with load. Default 128.</dd>
-<dt><code>-n, &#8211;conn_sock=</code></dt>
+<dt><code>-n, --conn_sock=</code></dt>
 <dd> Number of TCP socks per concurrency. Default 1.</dd>
-<dt><code>-x, &#8211;execute_number=</code></dt>
+<dt><code>-x, --execute_number=</code></dt>
 <dd> Number of operations(get and set) to execute for the given test. Default 1000000.</dd>
-<dt><code>-t, &#8211;time=</code></dt>
+<dt><code>-t, --time=</code></dt>
 <dd> How long the test to run, suffix: s-seconds, m-minutes, h-hours, d-days e.g.: &#8211;time=2h.</dd>
-<dt><code>-F, &#8211;cfg_cmd=</code></dt>
+<dt><code>-F, --cfg_cmd=</code></dt>
 <dd> Load the configure file to get command,key and value distribution list.</dd>
-<dt><code>-w, &#8211;win_size=</code></dt>
+<dt><code>-w, --win_size=</code></dt>
 <dd> Task window size of each concurrency, suffix: K, M e.g.: &#8211;win_size=10k. Default 10k.</dd>
-<dt><code>-X, &#8211;fixed_size=</code></dt>
+<dt><code>-X, --fixed_size=</code></dt>
 <dd> Fixed length of value.</dd>
-<dt><code>-v, &#8211;verify=</code></dt>
+<dt><code>-v, --verify=</code></dt>
 <dd> The proportion of date verification, e.g.: &#8211;verify=0.01</dd>
-<dt><code>-d, &#8211;division=</code></dt>
+<dt><code>-d, --division=</code></dt>
 <dd> Number of keys to multi-get once. Default 1, means single get.</dd>
-<dt><code>-S, &#8211;stat_freq=</code></dt>
+<dt><code>-S, --stat_freq=</code></dt>
 <dd> Frequency of dumping statistic information. suffix: s-seconds, m-minutes, e.g.: &#8211;resp_freq=10s.</dd>
-<dt><code>-e, &#8211;exp_verify=</code></dt>
+<dt><code>-e, --exp_verify=</code></dt>
 <dd> The proportion of objects with expire time, e.g.: &#8211;exp_verify=0.01. Default no object with expire time</dd>
-<dt><code>-o, &#8211;overwrite=</code></dt>
+<dt><code>-o, --overwrite=</code></dt>
 <dd> The proportion of objects need overwrite, e.g.: &#8211;overwrite=0.01. Default never overwrite object.</dd>
-<dt><code>-R, &#8211;reconnect</code></dt>
+<dt><code>-R, --reconnect</code></dt>
 <dd> Reconnect tests, when connection is closed it will be reconnected.</dd>
-<dt><code>-U, &#8211;udp</code></dt>
+<dt><code>-U, --udp</code></dt>
 <dd> UDP tests, default memaslap uses TCP, TCP port and UDP port of server must be same.</dd>
-<dt><code>-a, &#8211;facebook</code></dt>
+<dt><code>-a, --facebook</code></dt>
 <dd> Whether it enables facebook test feature, set with TCP and multi-get with UDP.</dd>
-<dt><code>-B, &#8211;binary</code></dt>
+<dt><code>-B, --binary</code></dt>
 <dd> Whether it enables binary protocol. Default with ASCII protocol.</dd>
-<dt><code>-P, &#8211;tps=</code></dt>
+<dt><code>-P, --tps=</code></dt>
 <dd> Expected throughput, suffix: K, e.g.: &#8211;tps=10k.</dd>
-<dt><code>-p, &#8211;rep_write=</code></dt>
+<dt><code>-p, --rep_write=</code></dt>
 <dd> The first nth servers can write data, e.g.: &#8211;rep_write=2.</dd>
-<dt><code>-b, &#8211;verbose</code></dt>
+<dt><code>-b, --verbose</code></dt>
 <dd> Whether it outputs detailed information when verification fails.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display this message and then exit.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Display the version of the application and then exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> memaslap -s 127.0.0.1:11211 -S 5s </p>

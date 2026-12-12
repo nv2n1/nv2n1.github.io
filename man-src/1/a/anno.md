@@ -18,8 +18,8 @@ description: "anno – annotate messages"
 <p> The messages are either the <i>msgs</i> in the named folder, or the draft if invoked with the <code>-draft</code> option. </p>
 <p> Usually, annotation is performed by the commands <code>dist</code>, <code>forw</code>, and <code>repl</code>, if they are given the <code>-anno</code> switch. This allows you to keep track of your distribution of, forwarding of, and replies to a message. </p>
 <p> By using <code>anno</code>, you can perform arbitrary annotations of your own. Each message selected will be annotated with the lines </p>
-<p>&nbsp;<wbr>field: date<br/>
-&nbsp;<wbr>field: body </p>
+<p>&nbsp;field: date<br/>
+&nbsp;field: body </p>
 <p> The <code>-nodate</code> switch inhibits the date annotation, leaving only the body annotation. </p>
 <p> By default, <code>anno</code> prepends the annotations to the message. Annotations are instead appended if the <code>-append</code> option is specified. </p>
 <p> If a <code>-component</code> <i>field</i> is not specified when <code>anno</code> is invoked, <code>anno</code> will prompt the user for the name of field for the annotation. </p>
@@ -47,8 +47,7 @@ description: "anno – annotate messages"
 <dt>msgs</dt>
 <dd> The current message.</dd>
 <dt>-inplace</dt>
-<dd>
-</dd><dt>-date</dt>
-<dd></dd></dl>
+<dt>-date</dt>
+</dl>
 <h2>CONTEXT</h2>
 <p> If a folder is given, it will become the current folder. The first message annotated will become the current message. </p>

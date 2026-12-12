@@ -33,35 +33,29 @@ description: "hwlocality_tinker – Modifying a loaded Topology"
 <p> cpuset and name will be copied to setup the new object attributes. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> the newly-created object. </dd>
+<dd> the newly-created object. </dd>
 <p> NULL if the insertion conflicts with the existing topology tree.</dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> If name contains some non-printable characters, they will be dropped when exporting to XML, see <code>hwloc_topology_export_xml()</code>.</dd></dl>
+<dd> If name contains some non-printable characters, they will be dropped when exporting to XML, see <code>hwloc_topology_export_xml()</code>.</dd></dl>
 <h3><code>hwloc_obj_t</code> hwloc_topology_insert_misc_object_by_parent (<code>hwloc_topology_t</code> topology, <code>hwloc_obj_t</code> parent, const char * name)</h3>
 <p> Add a MISC object as a leaf of the topology. A new MISC object will be created and inserted into the topology at the position given by parent. It is appended to the list of existing children, without ever adding any intermediate hierarchy level. This is useful for annotating the topology without actually changing the hierarchy. </p>
 <p> name will be copied to the setup the new object attributes. However, the new leaf object will not have any cpuset. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> the newly-created object</dd></dl>
+<dd> the newly-created object</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> If name contains some non-printable characters, they will be dropped when exporting to XML, see <code>hwloc_topology_export_xml()</code>.</dd></dl>
+<dd> If name contains some non-printable characters, they will be dropped when exporting to XML, see <code>hwloc_topology_export_xml()</code>.</dd></dl>
 <h3>int hwloc_topology_restrict (<code>hwloc_topology_t</code> restrict topology, <code>hwloc_const_cpuset_t</code> cpuset, unsigned long flags)</h3>
 <p> Restrict the topology to the given CPU set. Topology topology is modified so as to remove all objects that are not included (or partially included) in the CPU set cpuset. All objects CPU and node sets are restricted accordingly. </p>
 <p> flags is a OR&#8217;ed set of <code>hwloc_restrict_flags_e</code>. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> This call may not be reverted by restricting back to a larger cpuset. Once dropped during restriction, objects may not be brought back, except by loading another topology with <code>hwloc_topology_load()</code>.</dd></dl>
+<dd> This call may not be reverted by restricting back to a larger cpuset. Once dropped during restriction, objects may not be brought back, except by loading another topology with <code>hwloc_topology_load()</code>.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> 0 on success. </dd>
+<dd> 0 on success. </dd>
 <p> -1 with errno set to EINVAL if the input cpuset is invalid. The topology is not modified in this case. </p>
 <p> -1 with errno set to ENOMEM on failure to allocate internal data. The topology is reinitialized in this case. It should be either destroyed with <code>hwloc_topology_destroy()</code> or configured and loaded again.</dl>
 <h2>Author</h2>

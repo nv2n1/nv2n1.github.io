@@ -33,7 +33,7 @@ description: "hostname – show or set the system host name"
 <dd> Show the NIS/YP domain name.</dd>
 <dt><code>-? , -help</code></dt>
 <dd> Give this help list.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Give a short usage message.</dd>
 <dt><code>-V , -version</code></dt>
 <dd> Print program version.</dd></dl>

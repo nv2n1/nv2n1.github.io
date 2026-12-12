@@ -4,6 +4,7 @@ name: "stdnext"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnext/"
+description: "std::next - std::next"
 ---
 
 std::next - std::next
@@ -44,13 +45,13 @@ However, if InputIt or ForwardIt additionally meets the requirements of LegacyRa
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;class ForwardIt&gt; 
-&nbsp;<wbr>&nbsp;ForwardIt next(ForwardIt it, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typename std::iterator_traits&lt;ForwardIt&gt;::difference_type n = 1) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::advance(it, n); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return it; 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt;class ForwardIt&gt; 
+&nbsp;&nbsp;ForwardIt next(ForwardIt it, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typename std::iterator_traits&lt;ForwardIt&gt;::difference_type n = 1) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::advance(it, n); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return it; 
+&nbsp;&nbsp;}
 
 <h2>Notes</h2>
 
@@ -72,12 +73,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;3 4
+&nbsp;&nbsp;3 4
 
 <h2>See also</h2>
 
 prev decrement an iterator 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;advances an iterator by given distance 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;advances an iterator by given distance 
 advance <i>(function template)</i> 

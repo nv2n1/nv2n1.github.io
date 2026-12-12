@@ -4,6 +4,7 @@ name: "pci_bus_set_ops"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_bus_set_ops/"
+description: "pci_bus_set_ops - Set raw operations of pci bus"
 ---
 
 pci_bus_set_ops - Set raw operations of pci bus
@@ -15,7 +16,7 @@ pci_bus_set_ops - Set raw operations of pci bus
 <h2>Arguments</h2>
 
 <i>bus</i>
-<dl><dd></dd><dd>pci bus struct</dd></dl>
+<dl><dd>pci bus struct</dd></dl>
  
 
  <i>ops</i>

@@ -14,8 +14,7 @@ description: "atmdiag – show ATM device driver diagnostics"
 <p><code>atmdiag</code> shows statistic counters maintained by ATM device drivers. If one or more interface numbers are specified, the statistics of only these interfaces are shown. Otherwise, statistics of all interfaces are displayed. </p>
 <p> The following counters are shown for each AAL:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>TX_okay</code></dt>
 <dd>number of successfully sent PDUs.</dd>
 <dt><code>TX_err</code></dt>

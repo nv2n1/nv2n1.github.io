@@ -80,8 +80,7 @@ int code;
 <dd> be very liberal, include all options.</dd></dl>
 <p> The structures returned are as follows: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 typedef struct ldap_schema_extension_item {
     char *lsei_name;    /* Extension name */

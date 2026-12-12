@@ -20,7 +20,7 @@ description: "ssterf.f –"
 <dd>
 <pre> SSTERF computes all eigenvalues of a symmetric tridiagonal matrix
  using the Pal-Walker-Kahan variant of the QL or QR algorithm.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -42,7 +42,7 @@ description: "ssterf.f –"
  &gt; 0: the algorithm failed to find all of the eigenvalues in
  a total of 30*N iterations; if INFO = i, then i
  elements of E have not converged to zero.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

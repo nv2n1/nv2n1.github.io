@@ -13,7 +13,7 @@ description: "mpaste – command-line client for https://paste.mate-desktop.org"
 <p> <code>mpaste [&lt;OPTIONS&gt;] [&lt;INFILE&gt;]</code></p>
 <h2>DESCRIPTION</h2>
 <p> The <code>mpaste</code> program reads text from file or STDIN and sends it to </p>
-<p>&nbsp;<wbr><i><a rel="nofollow" href="https://paste.mate-desktop.org">https://paste.mate-desktop.org</a></i>,&nbsp;<wbr> </p>
+<p>&nbsp;<i><a rel="nofollow" href="https://paste.mate-desktop.org">https://paste.mate-desktop.org</a></i>,&nbsp; </p>
 <p> a pastebin site run by the MATE Desktop project. After pasting some text, <code>mpaste</code> returns the URL of the pasted text to the user. </p>
 <p> If <i>&lt;INFILE&gt;</i> is omitted, <code>mpaste</code> waits for incoming text on STDIN. </p>
 <h2>OPTIONS</h2>

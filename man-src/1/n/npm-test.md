@@ -11,8 +11,7 @@ description: "npm-test – Test a package"
 <p> <code>npm-test</code> &#8211; Test a package </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm test [-- &lt;args&gt;]
 aliases: t, tst

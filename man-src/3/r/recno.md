@@ -17,20 +17,19 @@ description: "recno – record number database access method"
 <p> The record number data structure is either variable or fixed-length records stored in a flat-file format, accessed by the logical record number. The existence of record number five implies the existence of records one through four, and the deletion of record number one causes record number five to be renumbered to record number four, as well as the cursor, if positioned after record number one, to shift down one record. </p>
 <p> The recno access-method-specific data structure provided to <code><a href="/docs/linux/man/3-dbopen/">dbopen</a></code>(3) is defined in the <i>&lt;db.h&gt;</i> include file as follows: </p>
 <p> typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned long flags;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;cachesize;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;psize;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;lorder;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;reclen;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char bval;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*bfname; } RECNOINFO; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned long flags;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;cachesize;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;psize;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lorder;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;size_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reclen;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char bval;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*bfname; } RECNOINFO; </p>
 <p> The elements of this structure are defined as follows:</p>
 <dl>
 <dt><i>flags</i></dt>
 <dd>The flag value is specified by ORing any of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>R_FIXEDLEN</code></dt>
 <dd>The records are fixed-length, not byte delimited. The structure element <i>reclen</i> specifies the length of the record, and the structure element <i>bval</i> is used as the pad character. Any records, inserted into the database, that are less than <i>reclen</i> bytes long are automatically padded.</dd>
 <dt><code>R_NOKEY</code></dt>

@@ -13,8 +13,7 @@ description: "rio_enum_mport – Start enumeration through a master port"
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>Master port to send transactions</dd></dl>
+<dd>Master port to send transactions</dd></dl>
 <p> <i>flags</i></p>
 <dl>
 <dd>Enumeration control flags</dd></dl>

@@ -21,9 +21,9 @@ OPTIONS := { --version | --debug }
 </code></pre>
 <h2>Options</h2>
 <dl>
-<dt><code> &#8211;version</code></dt>
+<dt><code> --version</code></dt>
 <dd>print version information and exit. </dd>
-<dt><code> &#8211;debug</code></dt>
+<dt><code> --debug</code></dt>
 <dd>enable netlink message debugging. </dd>
 </dl>
 <h2>Iw &#8211; Command Syntax</h2>

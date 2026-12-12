@@ -29,10 +29,10 @@ description: "termios, tcgetattr, tcsetattr, tcsendbreak, tcdrain, tcflush, tcfl
 </code></pre>
 <p>Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>cfsetspeed</code>(), <code>cfmakeraw</code>(): <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Since glibc 2.19: <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_DEFAULT_SOURCE <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Glibc 2.19 and earlier: <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_BSD_SOURCE  </p>
+&nbsp;&nbsp;&nbsp;&nbsp;Since glibc 2.19: <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_DEFAULT_SOURCE <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Glibc 2.19 and earlier: <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_BSD_SOURCE  </p>
 <h2>DESCRIPTION</h2>
 <p> The termios functions describe a general terminal interface that is provided to control asynchronous communications ports.  </p>
 <h3>The termios structure</h3>
@@ -328,7 +328,7 @@ description: "termios, tcgetattr, tcsetattr, tcsendbreak, tcdrain, tcflush, tcfl
 <dd> <p> TIME specifies the limit for a timer in tenths of a second. Once an initial byte of input becomes available, the timer is restarted after each further byte is received. <code><a href="/docs/linux/man/2-read/">read</a></code>(2) returns when any of the following conditions is met: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>*</dt>
 <dd> <p> MIN bytes have been received. </p>
@@ -346,7 +346,7 @@ description: "termios, tcgetattr, tcsetattr, tcsendbreak, tcdrain, tcflush, tcfl
 <h3>Raw mode</h3>
 <p> <code>cfmakeraw</code>() sets the terminal to something like the &quot;raw&quot; mode of the old Version 7 terminal driver: input is available character by character, echoing is disabled, and all special processing of terminal input and output characters is disabled. The terminal attributes are set as follows: </p>
 <p>termios_p-&gt;c_iflag &amp;= ~(IGNBRK | BRKINT | PARMRK | ISTRIP <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;| INLCR | IGNCR | ICRNL | IXON); termios_p-&gt;c_oflag &amp;= ~OPOST; termios_p-&gt;c_lflag &amp;= ~(ECHO | ECHONL | ICANON | ISIG | IEXTEN); termios_p-&gt;c_cflag &amp;= ~(CSIZE | PARENB); termios_p-&gt;c_cflag |= CS8;  </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| INLCR | IGNCR | ICRNL | IXON); termios_p-&gt;c_oflag &amp;= ~OPOST; termios_p-&gt;c_lflag &amp;= ~(ECHO | ECHONL | ICANON | ISIG | IEXTEN); termios_p-&gt;c_cflag &amp;= ~(CSIZE | PARENB); termios_p-&gt;c_cflag |= CS8;  </p>
 <h3>Line control</h3>
 <p> <code>tcsendbreak</code>() transmits a continuous stream of zero-valued bits for a specific duration, if the terminal is using asynchronous serial data transmission. If <i>duration</i> is zero, it transmits zero-valued bits for at least 0.25 seconds, and not more than 0.5 seconds. If <i>duration</i> is not zero, it sends zero-valued bits for some implementation-defined length of time. </p>
 <p>If the terminal is not using asynchronous serial data transmission, <code>tcsendbreak</code>() returns without taking any action. </p>

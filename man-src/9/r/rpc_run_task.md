@@ -4,6 +4,7 @@ name: "rpc_run_task"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_run_task/"
+description: "rpc_run_task - Allocate a new RPC task, then run rpc_execute against it"
 ---
 
 rpc_run_task - Allocate a new RPC task, then run rpc_execute against it
@@ -15,7 +16,7 @@ rpc_run_task - Allocate a new RPC task, then run rpc_execute against it
 <h2>Arguments</h2>
 
 <i>task_setup_data</i>
-<dl><dd></dd><dd>pointer to task initialisation data</dd></dl>
+<dl><dd>pointer to task initialisation data</dd></dl>
 
 <h2>Copyright</h2>
 

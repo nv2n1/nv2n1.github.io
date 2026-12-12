@@ -16,12 +16,10 @@ description: "gchemtable – periodic table of the elements"
 <h2>AUTHORS</h2>
 <p> <code>Jean Br&#8217;efort</code> &lt;jean.brefort [at] normalesup.org&gt; </p>
 <dl>
-<dt>
-</dt><dd> Program author.</dd></dl>
+<dd> Program author.</dd></dl>
 <p> <code>Daniel Leidert</code> &lt;daniel.leidert [at] wgdd.de&gt; </p>
 <dl>
-<dt>
-</dt><dd> Manpage author.</dd></dl>
+<dd> Manpage author.</dd></dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 2002-2007 Jean Br&#8217;efort<br/>
  Copyright &#169; 2004-2007 Daniel Leidert </p>

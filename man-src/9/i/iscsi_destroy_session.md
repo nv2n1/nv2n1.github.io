@@ -13,8 +13,7 @@ description: "iscsi_destroy_session – destroy iscsi session"
 <h2>Arguments</h2>
 <p><i>session</i></p>
 <dl>
-<dd>
-</dd><dd>iscsi_session</dd></dl>
+<dd>iscsi_session</dd></dl>
 <h2>Description</h2>
 <p>Can be called by a LLD or iscsi_transport. There must not be any running connections.</p>
 <h2>Authors</h2>

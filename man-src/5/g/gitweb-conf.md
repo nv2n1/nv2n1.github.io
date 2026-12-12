@@ -78,7 +78,7 @@ our $projectroot = &quot;/srv/git&quot;;
 <p> The default value of this variable is determined by the build-time configuration variable <code>GITWEB_PROJECT_MAXDEPTH</code>, which defaults to 2007.</dl>
 <p> $export_ok</p>
 <dl>
-<dd>Show repository only if this file exists (in repository). Only effective if this variable evaluates to true. Can be set when building gitweb by setting <code>GITWEB_EXPORT_OK</code>. This path is relative to <code>GIT_DIR</code>. git-daemon[1] uses <i>git-daemon-export-ok</i>, unless started with <code>&#8211;export-all</code>. By default this variable is not set, which means that this feature is turned off.</dd></dl>
+<dd>Show repository only if this file exists (in repository). Only effective if this variable evaluates to true. Can be set when building gitweb by setting <code>GITWEB_EXPORT_OK</code>. This path is relative to <code>GIT_DIR</code>. git-daemon[1] uses <i>git-daemon-export-ok</i>, unless started with <code>--export-all</code>. By default this variable is not set, which means that this feature is turned off.</dd></dl>
 <p> $export_auth_hook</p>
 <dl>
 <dd>Function used to determine which repositories should be shown. This subroutine should take one parameter, the full path to a project, and if it returns true, that project will be included in the projects list and can be accessed through gitweb as long as it fulfills the other requirements described by $export_ok, $projects_list, and $projects_maxdepth. Example: </dd>
@@ -107,7 +107,7 @@ our $projectroot = &quot;/srv/git&quot;;
 <p> $highlight_bin</p>
 <dl>
 <dd>Path to the highlight executable to use (it must be the one from m[blue]<code><a rel="nofollow" href="http://www.andre-simon.de">http://www.andre-simon.de</a></code>m[] due to assumptions about parameters and output). By default set to <i>highlight</i>; set it to full path to highlight executable if it is not installed on your web server&#8217;s PATH. Note that <i>highlight</i> feature must be set for gitweb to actually use syntax highlighting. </dd>
-<p> <code>NOTE</code>: for a file to be highlighted, its syntax type must be detected and that syntax must be supported by &quot;highlight&quot;. The default syntax detection is minimal, and there are many supported syntax types with no detection by default. There are three options for adding syntax detection. The first and second priority are <code>%highlight_basename</code> and <code>%highlight_ext</code>, which detect based on basename (the full filename, for example &quot;Makefile&quot;) and extension (for example &quot;sh&quot;). The keys of these hashes are the basename and extension, respectively, and the value for a given key is the name of the syntax to be passed via <code>&#8211;syntax &lt;syntax&gt;</code> to &quot;highlight&quot;. The last priority is the &quot;highlight&quot; configuration of <code>Shebang</code> regular expressions to detect the language based on the first line in the file, (for example, matching the line &quot;#!/bin/bash&quot;). See the highlight documentation and the default config at /etc/highlight/filetypes.conf for more details. </p>
+<p> <code>NOTE</code>: for a file to be highlighted, its syntax type must be detected and that syntax must be supported by &quot;highlight&quot;. The default syntax detection is minimal, and there are many supported syntax types with no detection by default. There are three options for adding syntax detection. The first and second priority are <code>%highlight_basename</code> and <code>%highlight_ext</code>, which detect based on basename (the full filename, for example &quot;Makefile&quot;) and extension (for example &quot;sh&quot;). The keys of these hashes are the basename and extension, respectively, and the value for a given key is the name of the syntax to be passed via <code>--syntax &lt;syntax&gt;</code> to &quot;highlight&quot;. The last priority is the &quot;highlight&quot; configuration of <code>Shebang</code> regular expressions to detect the language based on the first line in the file, (for example, matching the line &quot;#!/bin/bash&quot;). See the highlight documentation and the default config at /etc/highlight/filetypes.conf for more details. </p>
 <p> For example if repositories you are hosting use &quot;phtml&quot; extension for PHP files, and you want to have correct syntax-highlighting for those files, you can add the following to gitweb configuration: </p>
 <dl>
 <dd>
@@ -335,7 +335,7 @@ $highlight_ext{'phtml'} = 'php';</pre>
 <p> The remaining features cannot be overridden on a per project basis. </p>
 <p> search</p>
 <dl>
-<dd>Enable text search, which will list the commits which match author, committer or commit text to a given string; see the description of <code>&#8211;author</code>, <code>&#8211;committer</code> and <code>&#8211;grep</code> options in <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1) manpage. Enabled by default. </dd>
+<dd>Enable text search, which will list the commits which match author, committer or commit text to a given string; see the description of <code>--author</code>, <code>--committer</code> and <code>--grep</code> options in <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1) manpage. Enabled by default. </dd>
 <p> Project specific override is not supported.</dl>
 <p> forks</p>
 <dl>

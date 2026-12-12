@@ -13,8 +13,7 @@ description: "irq_set_chip – set the irq chip for an irq"
 <h2>Arguments</h2>
 <p><i>irq</i></p>
 <dl>
-<dd>
-</dd><dd>irq number</dd></dl>
+<dd>irq number</dd></dl>
 <p> <i>chip</i></p>
 <dl>
 <dd>pointer to irq chip description structure</dd></dl>

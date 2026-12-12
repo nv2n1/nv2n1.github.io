@@ -4,6 +4,7 @@ name: "stdsetfill"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdsetfill/"
+description: "std::setfill - std::setfill"
 ---
 
 std::setfill - std::setfill
@@ -44,15 +45,15 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;default fill: 42 
-&nbsp;<wbr>&nbsp;setfill('*'): ********42
+&nbsp;&nbsp;default fill: 42 
+&nbsp;&nbsp;setfill('*'): ********42
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;manages the fill character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;manages the fill character 
 fill <i>(public member function of std::basic_ios&lt;CharT,Traits&gt;)</i> 
 internal sets the placement of fill characters 
 left <i>(function)</i> 
 right 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;changes the width of the next input/output field 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;changes the width of the next input/output field 
 setw <i>(function)</i> 

@@ -4,6 +4,7 @@ name: "stdlock_guardlock_guard"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlock_guardlock_guard/"
+description: "std::lock_guard<Mutex>::~lock_guard - std::lock_guard<Mutex>::~lock_guard"
 ---
 
 std::lock_guard&lt;Mutex&gt;::~lock_guard - std::lock_guard&lt;Mutex&gt;::~lock_guard

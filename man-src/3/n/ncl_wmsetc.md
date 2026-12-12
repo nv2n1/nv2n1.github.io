@@ -4,6 +4,7 @@ name: "ncl_wmsetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_wmsetc/"
+description: "WMSETC - Sets the value of an internal parameter of type CHARACTER."
 ---
 
 WMSETC - Sets the value of an internal parameter of type CHARACTER.

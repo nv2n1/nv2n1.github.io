@@ -4,6 +4,7 @@ name: "xcb_allow_events"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xcb_allow_events/"
+description: "xcb_allow_events - release queued events"
 ---
 
 xcb_allow_events - release queued events
@@ -20,7 +21,7 @@ xcb_void_cookie_t xcb_allow_events(xcb_connection_t *conn, uint8_t mode, xcb_tim
 </dt><dd>The XCB connection to X11.
 </dd><dt><i>mode</i>
 </dt><dd>One of the following values:
-</dd><dl><dd></dd><dl><dt><i>XCB_ALLOW_ASYNC_POINTER</i>
+</dd><dl><dl><dt><i>XCB_ALLOW_ASYNC_POINTER</i>
 </dt><dd>For AsyncPointer, if the pointer is frozen by the client, pointer event processing continues normally. If the pointer is frozen twice by the client on behalf of two separate grabs, AsyncPointer thaws for both. AsyncPointer has no effect if the pointer is not frozen by the client, but the pointer need not be grabbed by the client. 
  TODO: rewrite this in more understandable terms.
 </dd><dt><i>XCB_ALLOW_SYNC_POINTER</i>
@@ -36,7 +37,7 @@ xcb_void_cookie_t xcb_allow_events(xcb_connection_t *conn, uint8_t mode, xcb_tim
 </dd><dt><i>XCB_ALLOW_ASYNC_BOTH</i>
 </dt><dd>For AsyncBoth, if the pointer and the keyboard are frozen by the client, event processing for both devices continues normally. If a device is frozen twice by the client on behalf of two separate grabs, AsyncBoth thaws for both. AsyncBoth has no effect unless both pointer and keyboard are frozen by the client.
 </dd><dt><i>XCB_ALLOW_SYNC_BOTH</i>
-</dt><dd>For SyncBoth, if both pointer and keyboard are frozen by the client, event processing (for both devices) continues normally until the next ButtonPress, ButtonRelease, KeyPress, or KeyRelease event is reported to the client for a grabbed device (button event for the pointer, key event for the keyboard), at which time the devices again appear to freeze. However, if the reported event causes the grab to be released, then the devices do not freeze (but if the other device is still grabbed, then a subsequent event for it will still cause both devices to freeze). SyncBoth has no effect unless both pointer and keyboard are frozen by the client. If the pointer or keyboard is frozen twice by the client on behalf of two separate grabs, SyncBoth thaws for both (but a subsequent freeze for SyncBoth will only freeze each device once).</dd></dl></dl><dl><dd></dd></dl><dt><i>time</i>
+</dt><dd>For SyncBoth, if both pointer and keyboard are frozen by the client, event processing (for both devices) continues normally until the next ButtonPress, ButtonRelease, KeyPress, or KeyRelease event is reported to the client for a grabbed device (button event for the pointer, key event for the keyboard), at which time the devices again appear to freeze. However, if the reported event causes the grab to be released, then the devices do not freeze (but if the other device is still grabbed, then a subsequent event for it will still cause both devices to freeze). SyncBoth has no effect unless both pointer and keyboard are frozen by the client. If the pointer or keyboard is frozen twice by the client on behalf of two separate grabs, SyncBoth thaws for both (but a subsequent freeze for SyncBoth will only freeze each device once).</dd></dl></dl><dl></dl><dt><i>time</i>
 </dt><dd>Timestamp to avoid race conditions when running X over the network. 
 
  The special value <i>XCB_CURRENT_TIME</i> will be replaced with the current server time.</dd></dl>

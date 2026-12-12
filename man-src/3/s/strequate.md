@@ -4,6 +4,7 @@ name: "strequate"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-strequate/"
+description: "strequate - map a list of characters to the same value"
 ---
 
 strequate - map a list of characters to the same value

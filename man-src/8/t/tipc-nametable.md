@@ -13,13 +13,12 @@ description: "tipc-nametable – show TIPC nametable"
 <h2>Options</h2>
 <p>Options (flags) that can be passed anywhere in the command chain.</p>
 <dl>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
-<dd>
-</dd><dt><code>-j,</code> -json</dt>
+<dt><code>-h</code>,<code> --help</code></dt>
+<dt><code>-j,</code> -json</dt>
 <dd>Output results in JavaScript Object Notation (JSON). </dd>
 <dt><code>-p,</code> -pretty</dt>
 <dd>The default JSON format is compact and more efficient to parse but hard for most users to read. This flag adds indentation for readability. </dd>
-<p> Show help about last valid command. For example <code>tipc nametable &#8211;help</code> will show nametable help and <code>tipc &#8211;help</code> will show general help. The position of the option in the string is irrelevant. </p>
+<p> Show help about last valid command. For example <code>tipc nametable --help</code> will show nametable help and <code>tipc --help</code> will show general help. The position of the option in the string is irrelevant. </p>
 </dl>
 <h2>Description</h2>
 <p>The nametable shows TIPC publication information.</p>

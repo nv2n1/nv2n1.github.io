@@ -4,6 +4,7 @@ name: "operatorstdweibull_distribution"
 section: "3"
 letter: "o"
 url: "/docs/linux/man/3-operatorstdweibull_distribution/"
+description: "operator==,!=(std::weibull_distribution) - operator==,!=(std::weibull_distribution)"
 ---
 
 operator==,!=(std::weibull_distribution) - operator==,!=(std::weibull_distribution)

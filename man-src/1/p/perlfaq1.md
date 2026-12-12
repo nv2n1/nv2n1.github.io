@@ -5,6 +5,7 @@ name: "perlfaq1"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlfaq1/"
+description: "perlfaq1 - General Questions About Perl"
 ---
 
 perlfaq1 - General Questions About Perl 
@@ -186,4 +187,4 @@ perlfaq1 - General Questions About Perl
 
 
 <dt><a HREF="#lbAS">AUTHOR AND COPYRIGHT</a>
-</dt><dd></dd></dl>
+</dt></dl>

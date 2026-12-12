@@ -13,8 +13,7 @@ description: "snd_lookup_minor_data – get user data of a registered device"
 <h2>Arguments</h2>
 <p><i>minor</i></p>
 <dl>
-<dd>
-</dd><dd>the minor number</dd></dl>
+<dd>the minor number</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>device type (SNDRV_DEVICE_TYPE_XXX)</dd></dl>

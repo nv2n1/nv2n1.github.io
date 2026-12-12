@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-ipythonx/"
 description: "ipythonx – Simple graphical frontend to IPython, using WxWidgets."
 ---
 
-<p> <code>ipythonx &#8211; Simple graphical frontend to IPython, using WxWidgets. </code></p>
+<p> <code>ipythonx -- Simple graphical frontend to IPython, using WxWidgets. </code></p>
 <h2>SYNOPSIS</h2>
 <pre>
 <code>ipengine</code> [<i>options</i>]
@@ -17,9 +17,9 @@ description: "ipythonx – Simple graphical frontend to IPython, using WxWidgets
 <p> ipythonx is a simple graphical frontend to IPython, using WxWidgets.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> show this help message and exit</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> Enable debug messages for the wx frontend. look for config files and profiles in this directory</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-ipython/">ipython</a>(1),</code><a href="/docs/linux/man/1-ipython-wx/">ipython-wx</a>(1) </p>

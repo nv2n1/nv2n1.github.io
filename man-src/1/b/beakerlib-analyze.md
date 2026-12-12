@@ -5,6 +5,7 @@ name: "beakerlib-analyze"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-beakerlib-analyze/"
+description: "BeakerLib - analyze - Analyzing test results"
 ---
 
 BeakerLib - analyze - Analyzing test results 

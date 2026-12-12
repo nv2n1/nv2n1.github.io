@@ -215,7 +215,7 @@ auth_header_name = MYSECRETNAME
 auth_header_value = mysecretkey</pre>
 </dd></dl>
 <h2>Authors</h2>
-<p><code>The SSSD upstream &#8211; <a rel="nofollow" href="https://pagure.io/SSSD/sssd/">https://pagure.io/SSSD/sssd/</a></code></p>
+<p><code>The SSSD upstream -- <a rel="nofollow" href="https://pagure.io/SSSD/sssd/">https://pagure.io/SSSD/sssd/</a></code></p>
 <h2>Notes</h2>
 <dl>
 <dt> 1.</dt>

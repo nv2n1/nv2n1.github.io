@@ -4,6 +4,7 @@ name: "blk_rq_count_integrity_sg"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_rq_count_integrity_sg/"
+description: "blk_rq_count_integrity_sg - Count number of integrity scatterlist elements"
 ---
 
 blk_rq_count_integrity_sg - Count number of integrity scatterlist elements
@@ -15,7 +16,7 @@ blk_rq_count_integrity_sg - Count number of integrity scatterlist elements
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>request queue</dd></dl>
+<dl><dd>request queue</dd></dl>
  
 
  <i>bio</i>

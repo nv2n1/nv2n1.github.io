@@ -15,25 +15,25 @@ description: "cache_writeback – writeback dirty blocks to the origin device."
 <p> This tool cannot be run on a live cache.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Print help and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Print version information and exit.</dd>
-<dt><code>&#8211;metadata-device</code> {device|file}</dt>
+<dt><code>--metadata-device</code> {device|file}</dt>
 <dd>Location of cache metadata.</dd>
-<dt><code>&#8211;origin-device</code> {device|file}</dt>
+<dt><code>--origin-device</code> {device|file}</dt>
 <dd>Slow device being cached.</dd>
-<dt><code>&#8211;fast-device</code> {device|file}</dt>
+<dt><code>--fast-device</code> {device|file}</dt>
 <dd>Fast device containing the data that needs to be written back.</dd>
-<dt><code>&#8211;no-metadata-update</code></dt>
+<dt><code>--no-metadata-update</code></dt>
 <dd>Do not update the metadata to clear the dirty flags.</dd></dl>
 <pre> You may want to use this flag if you're decommissioning the cache.</pre>
 <dl>
-<dt><code>&#8211;buffer-size-meg</code> {size}</dt>
+<dt><code>--buffer-size-meg</code> {size}</dt>
 <dd>Specify the size for the metadata cache.</dd></dl>
 <pre> Defaults to 16 Gig, a larger size may improve performance.</pre>
 <dl>
-<dt><code>&#8211;list-failed-blocks</code></dt>
+<dt><code>--list-failed-blocks</code></dt>
 <dd>List any blocks that failed the writeback process.</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-cache_dump/">cache_dump</a></code>(8), <code><a href="/docs/linux/man/8-cache_check/">cache_check</a></code>(8), <code><a href="/docs/linux/man/8-cache_repair/">cache_repair</a></code>(8), <code><a href="/docs/linux/man/8-cache_restore/">cache_restore</a></code>(8)</p>

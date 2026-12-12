@@ -17,8 +17,7 @@ description: "cpg_mcast_joined – Multicasts to all groups joined to a handle"
 <p> The argument <i>guarantee</i> requests a delivery guarantee for the message to be sent. The cpg_guarantee_t type is defined by:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 typedef enum {
     CPG_TYPE_UNORDERED, /* not implemented */
@@ -42,8 +41,7 @@ typedef enum {
 <p> The <i>iovec</i> argument describes the scatter/gather list which is used to transmit a message. This is a iovec described by:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 struct iovec {
     void *iov_base;       /* Pointer to data.  */

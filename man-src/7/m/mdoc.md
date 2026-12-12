@@ -96,27 +96,18 @@ description: "mdoc – quick reference guide for the -mdoc macro package"
 <p> Li .Ed End-display (matches .Bd). Li .Bl Begin-list. Create lists or columns. Options:</p>
 <dl>
 <dt><i>List-types</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-bullet Ta </code>Bullet Item List</dt>
-<dd>
-</dd><dt><code>-item Ta </code>Unlabeled List</dt>
-<dd>
-</dd><dt><code>-enum Ta </code>Enumerated List</dt>
-<dd>
-</dd><dt><code>-tag Ta </code>Tag Labeled List</dt>
-<dd>
-</dd><dt><code>-diag Ta </code>Diagnostic List</dt>
-<dd>
-</dd><dt><code>-hang Ta </code>Hanging Labeled List</dt>
-<dd>
-</dd><dt><code>-ohang Ta </code>Overhanging Labeled List</dt>
-<dd>
-</dd><dt><code>-inset Ta </code>Inset or Run-on Labeled List</dt>
-<dd></dd></dl>
+<dt><code>-item Ta </code>Unlabeled List</dt>
+<dt><code>-enum Ta </code>Enumerated List</dt>
+<dt><code>-tag Ta </code>Tag Labeled List</dt>
+<dt><code>-diag Ta </code>Diagnostic List</dt>
+<dt><code>-hang Ta </code>Hanging Labeled List</dt>
+<dt><code>-ohang Ta </code>Overhanging Labeled List</dt>
+<dt><code>-inset Ta </code>Inset or Run-on Labeled List</dt>
+</dl>
 <dt><code>List-parameters</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-offset</code></dt>
 <dd>(All lists.) See `. &#8216; begin-display above.</dd>
 <dt><code>-width</code></dt>
@@ -139,135 +130,74 @@ description: "mdoc – quick reference guide for the -mdoc macro package"
 <dd>Produces <i>file1 , file2 , file3 )</i></dd></dl>
 <h3>Manual Domain Macros</h3>
 <dl>
-<dt><i>Name<tt>&nbsp;<wbr>&nbsp;</tt>Parsed<tt>&nbsp;<wbr>&nbsp;</tt>Callable<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Description</i></dt>
-<dd>
-</dd><dt><i>Ta </i>Yes Ta Yes Ta Address. (This macro may be deprecated.)</dt>
-<dd>
-</dd><dt><code>An </code>Ta Yes Ta Yes Ta Author name.</dt>
-<dd>
-</dd><dt><i>Ta </i>Yes Ta Yes Ta Command-line argument.</dt>
-<dd>
-</dd><dt><code>Ta </code><code>Ta </code><code>Ta </code>Configuration declaration (section four only).</dt>
-<dd>
-</dd><dt><code>Ta </code>Yes Ta Yes Ta Command-line argument modifier.</dt>
-<dd>
-</dd><dt><code>Ta </code>Yes Ta Yes Ta Defined variable (source code).</dt>
-<dd>
-</dd><dt><code>Er </code>Ta Yes Ta Yes Ta Error number (source code).</dt>
-<dd>
-</dd><dt><code>Ta </code>Yes Ta Yes Ta Environment variable.</dt>
-<dd>
-</dd><dt><code>Fa </code>Ta Yes Ta Yes Ta Function argument.</dt>
-<dd>
-</dd><dt><code>Fd </code>Ta Yes Ta Yes Ta Function declaration.</dt>
-<dd>
-</dd><dt><code>Fn </code>Ta Yes Ta Yes Ta Function call (also .Fo and .Fc).</dt>
-<dd>
-</dd><dt><code>Ta </code>Yes Ta Yes Ta Interactive command.</dt>
-<dd>
-</dd><dt><code>Ta </code>Yes Ta Yes Ta Literal text.</dt>
-<dd>
-</dd><dt><code>Ta </code>Yes Ta Yes Ta Command name.</dt>
-<dd>
-</dd><dt>[Ta Yes Ta Yes Ta Option (also .[and .Oc). ]</dt>
-<dd>
-</dd><dt><code>Ot </code>Ta Yes Ta Yes Ta Old style function type (Fortran only).</dt>
-<dd>
-</dd><dt><code>Ta </code>Yes Ta Yes Ta Pathname or filename.</dt>
-<dd>
-</dd><dt><code>St </code>Ta Yes Ta Yes Ta Standards (-p1003.2, -p1003.1 or -ansiC)</dt>
-<dd>
-</dd><dt><i>Ta </i>Yes Ta Yes Ta Variable name.</dt>
-<dd>
-</dd><dt><code>Vt </code>Ta Yes Ta Yes Ta Variable type (Fortran only).</dt>
-<dd>
-</dd><dt><code>TaYesTaYesTaManualPageCrossReference. </code></dt>
-<dd></dd></dl>
+<dt><i>Name<tt>&nbsp;&nbsp;</tt>Parsed<tt>&nbsp;&nbsp;</tt>Callable<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Description</i></dt>
+<dt><i>Ta </i>Yes Ta Yes Ta Address. (This macro may be deprecated.)</dt>
+<dt><code>An </code>Ta Yes Ta Yes Ta Author name.</dt>
+<dt><i>Ta </i>Yes Ta Yes Ta Command-line argument.</dt>
+<dt><code>Ta </code><code>Ta </code><code>Ta </code>Configuration declaration (section four only).</dt>
+<dt><code>Ta </code>Yes Ta Yes Ta Command-line argument modifier.</dt>
+<dt><code>Ta </code>Yes Ta Yes Ta Defined variable (source code).</dt>
+<dt><code>Er </code>Ta Yes Ta Yes Ta Error number (source code).</dt>
+<dt><code>Ta </code>Yes Ta Yes Ta Environment variable.</dt>
+<dt><code>Fa </code>Ta Yes Ta Yes Ta Function argument.</dt>
+<dt><code>Fd </code>Ta Yes Ta Yes Ta Function declaration.</dt>
+<dt><code>Fn </code>Ta Yes Ta Yes Ta Function call (also .Fo and .Fc).</dt>
+<dt><code>Ta </code>Yes Ta Yes Ta Interactive command.</dt>
+<dt><code>Ta </code>Yes Ta Yes Ta Literal text.</dt>
+<dt><code>Ta </code>Yes Ta Yes Ta Command name.</dt>
+<dt>[Ta Yes Ta Yes Ta Option (also .[and .Oc). ]</dt>
+<dt><code>Ot </code>Ta Yes Ta Yes Ta Old style function type (Fortran only).</dt>
+<dt><code>Ta </code>Yes Ta Yes Ta Pathname or filename.</dt>
+<dt><code>St </code>Ta Yes Ta Yes Ta Standards (-p1003.2, -p1003.1 or -ansiC)</dt>
+<dt><i>Ta </i>Yes Ta Yes Ta Variable name.</dt>
+<dt><code>Vt </code>Ta Yes Ta Yes Ta Variable type (Fortran only).</dt>
+<dt><code>TaYesTaYesTaManualPageCrossReference. </code></dt>
+</dl>
 <h3>General Text Domain Macros</h3>
 <dl>
-<dt><i>Name<tt>&nbsp;<wbr>&nbsp;</tt>Parsed<tt>&nbsp;<wbr>&nbsp;</tt>Callable<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Description</i></dt>
-<dd>
-</dd><dt><code>%A Ta </code>Yes Ta <code>Ta </code>Reference author.</dt>
-<dd>
-</dd><dt><code>%B Ta </code>Yes Ta Yes Ta Reference book title.</dt>
-<dd>
-</dd><dt><code>%C Ta </code><code>Ta </code><code>Ta </code>Reference place of publishing (city).</dt>
-<dd>
-</dd><dt><code>%D Ta </code><code>Ta </code><code>Ta </code>Reference date.</dt>
-<dd>
-</dd><dt><code>%J Ta </code>Yes Ta Yes Ta Reference journal title.</dt>
-<dd>
-</dd><dt><code>%N Ta </code><code>Ta </code><code>Ta </code>Reference issue number.</dt>
-<dd>
-</dd><dt><code>%O Ta </code><code>Ta </code><code>Ta </code>Reference optional information.</dt>
-<dd>
-</dd><dt><code>%P Ta </code><code>Ta </code><code>Ta </code>Reference page number(s).</dt>
-<dd>
-</dd><dt><code>%R Ta </code><code>Ta </code><code>Ta </code>Reference report Name.</dt>
-<dd>
-</dd><dt><code>%T Ta </code>Yes Ta Yes Ta Reference article title.</dt>
-<dd>
-</dd><dt><code>%V Ta </code><code>Ta </code><code>Ta </code>Reference volume.</dt>
-<dd>
-</dd><dt><code>Ac </code>Ta Yes Ta Yes Ta Angle close quote.</dt>
-<dd>
-</dd><dt><code>Ao </code>Ta Yes Ta Yes Ta Angle open quote.</dt>
-<dd>
-</dd><dt><code>Ap </code>Ta Yes Ta Yes Ta Apostrophe.</dt>
-<dd>
-</dd><dt><code>Aq </code>Ta Yes Ta Yes Ta Angle quote.</dt>
-<dd>
-</dd><dt><code>AT&amp;T System Ta </code><code>Ta </code><code>Ta </code><code>AT&amp;T UNIX</code></dt>
-<dd>
-</dd><dt><code>Bc </code>Ta Yes Ta Yes Ta Bracket close quote.</dt>
-<dd>
-</dd><dt><code>Bf </code>Ta <code>Ta </code><code>Ta </code>Begin font mode.</dt>
-<dd>
-</dd><dt><code>Bo </code>Ta Yes Ta Yes Ta Bracket open quote.</dt>
-<dd>
-</dd><dt><code>Bq </code>Ta Yes Ta Yes Ta Bracket quote.</dt>
-<dd>
-</dd><dt><code>BSD Ta </code>Yes Ta Yes Ta BSD</dt>
-<dd>
-</dd><dt><code>Db </code>Ta <code>Ta </code><code>Ta </code>Debug (default is &quot;off&quot;)</dt>
-<dd>
-</dd><dt><code>Dc </code>Ta Yes Ta Yes Ta Double close quote.</dt>
-<dd>
-</dd><dt><code>Do </code>Ta Yes Ta Yes Ta Double open quote.</dt>
-<dd>
-</dd><dt><code>&#8220;Ta </code>Yes Ta Yes Ta Double quote. &#8221;</dt>
-<dd>
-</dd><dt><code>Ec </code>Ta Yes Ta Yes Ta Enclose string close quote.</dt>
-<dd>
-</dd><dt><code>Ef </code>Ta <code>Ta </code><code>Ta </code>End font mode.</dt>
-<dd>
-</dd><dt><i>Ta </i>Yes Ta Yes Ta Emphasis (traditional English).</dt>
-<dd>
-</dd><dt><code>Eo </code>Ta Yes Ta Yes Ta Enclose string open quote.</dt>
-<dd>
-</dd><dt><code>Fx </code>Ta <code>Ta </code><code>Ta </code><code>FreeBSD operating system</code></dt>
-<dd>
-</dd><dt><code>Ta </code>Yes Ta Yes Ta Normal text (no-op).</dt>
-<dd>
-</dd><dt><code>Ta </code>Yes Ta Yes Ta <code>space.</code></dt>
-<dd>
-</dd><dt><code>Pc </code>Ta Yes Ta Yes Ta Parenthesis close quote.</dt>
-<dd>
-</dd><dt><code>Ta </code>Yes Ta <code>Ta </code>Prefix string.</dt>
-<dd>
-</dd><dt><code>Po </code>Ta Yes Ta Yes Ta Parenthesis open quote.</dt>
-<dd>
-</dd><dt><code>(Ta </code>Yes Ta Yes Ta Parentheses quote. )</dt>
-<dd>
-</dd><dt><code>Qc </code>Ta Yes Ta Yes Ta Straight Double close quote.</dt>
-<dd>
-</dd><dt><code>`Ta </code>Yes &#8216;</dt>
+<dt><i>Name<tt>&nbsp;&nbsp;</tt>Parsed<tt>&nbsp;&nbsp;</tt>Callable<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Description</i></dt>
+<dt><code>%A Ta </code>Yes Ta <code>Ta </code>Reference author.</dt>
+<dt><code>%B Ta </code>Yes Ta Yes Ta Reference book title.</dt>
+<dt><code>%C Ta </code><code>Ta </code><code>Ta </code>Reference place of publishing (city).</dt>
+<dt><code>%D Ta </code><code>Ta </code><code>Ta </code>Reference date.</dt>
+<dt><code>%J Ta </code>Yes Ta Yes Ta Reference journal title.</dt>
+<dt><code>%N Ta </code><code>Ta </code><code>Ta </code>Reference issue number.</dt>
+<dt><code>%O Ta </code><code>Ta </code><code>Ta </code>Reference optional information.</dt>
+<dt><code>%P Ta </code><code>Ta </code><code>Ta </code>Reference page number(s).</dt>
+<dt><code>%R Ta </code><code>Ta </code><code>Ta </code>Reference report Name.</dt>
+<dt><code>%T Ta </code>Yes Ta Yes Ta Reference article title.</dt>
+<dt><code>%V Ta </code><code>Ta </code><code>Ta </code>Reference volume.</dt>
+<dt><code>Ac </code>Ta Yes Ta Yes Ta Angle close quote.</dt>
+<dt><code>Ao </code>Ta Yes Ta Yes Ta Angle open quote.</dt>
+<dt><code>Ap </code>Ta Yes Ta Yes Ta Apostrophe.</dt>
+<dt><code>Aq </code>Ta Yes Ta Yes Ta Angle quote.</dt>
+<dt><code>AT&amp;T System Ta </code><code>Ta </code><code>Ta </code><code>AT&amp;T UNIX</code></dt>
+<dt><code>Bc </code>Ta Yes Ta Yes Ta Bracket close quote.</dt>
+<dt><code>Bf </code>Ta <code>Ta </code><code>Ta </code>Begin font mode.</dt>
+<dt><code>Bo </code>Ta Yes Ta Yes Ta Bracket open quote.</dt>
+<dt><code>Bq </code>Ta Yes Ta Yes Ta Bracket quote.</dt>
+<dt><code>BSD Ta </code>Yes Ta Yes Ta BSD</dt>
+<dt><code>Db </code>Ta <code>Ta </code><code>Ta </code>Debug (default is &quot;off&quot;)</dt>
+<dt><code>Dc </code>Ta Yes Ta Yes Ta Double close quote.</dt>
+<dt><code>Do </code>Ta Yes Ta Yes Ta Double open quote.</dt>
+<dt><code>&#8220;Ta </code>Yes Ta Yes Ta Double quote. &#8221;</dt>
+<dt><code>Ec </code>Ta Yes Ta Yes Ta Enclose string close quote.</dt>
+<dt><code>Ef </code>Ta <code>Ta </code><code>Ta </code>End font mode.</dt>
+<dt><i>Ta </i>Yes Ta Yes Ta Emphasis (traditional English).</dt>
+<dt><code>Eo </code>Ta Yes Ta Yes Ta Enclose string open quote.</dt>
+<dt><code>Fx </code>Ta <code>Ta </code><code>Ta </code><code>FreeBSD operating system</code></dt>
+<dt><code>Ta </code>Yes Ta Yes Ta Normal text (no-op).</dt>
+<dt><code>Ta </code>Yes Ta Yes Ta <code>space.</code></dt>
+<dt><code>Pc </code>Ta Yes Ta Yes Ta Parenthesis close quote.</dt>
+<dt><code>Ta </code>Yes Ta <code>Ta </code>Prefix string.</dt>
+<dt><code>Po </code>Ta Yes Ta Yes Ta Parenthesis open quote.</dt>
+<dt><code>(Ta </code>Yes Ta Yes Ta Parentheses quote. )</dt>
+<dt><code>Qc </code>Ta Yes Ta Yes Ta Straight Double close quote.</dt>
+<dt><code>`Ta </code>Yes &#8216;</dt>
 <dd>Ta Yes Ta Quoted literal.</dd>
 <dt><code>Qo </code>Ta Yes Ta Yes Ta Straight Double open quote.</dt>
-<dd>
-</dd><dt><code>Qq </code>Ta Yes Ta Yes Ta Straight Double quote.</dt>
-<dd>
-</dd><dt><code></dt></dl>
+<dt><code>Qq </code>Ta Yes Ta Yes Ta Straight Double quote.</dt>
+<dt><code></dt></dl>
 </dl>
 <p> </code></p>
 <dd>Li Rs Ta No Ta No Ta &quot;Reference start.&quot; Li Rv Ta No Ta No Ta &quot;Return values (sections two and three only).&quot; Li Sc Ta Yes Ta Yes Ta &quot;Single close quote.&quot; Li So Ta Yes Ta Yes Ta &quot;Single open quote.&quot; Li Sq Ta Yes Ta Yes Ta &quot;Single quote.&quot; Li Sm Ta No Ta No Ta &quot;Space mode (default is \*qon\*q)&quot; Li Sx Ta Yes Ta Yes Ta &quot;Section Cross Reference.&quot; Li Sy Ta Yes Ta Yes Ta &quot;Symbolic (traditional English).&quot; Li Tn Ta Yes Ta Yes Ta &quot;Trade or type name (small Caps).&quot; Li Ux Ta Yes Ta Yes Ta Ux Li Xc Ta Yes Ta Yes Ta &quot;Extend argument list close.&quot; Li Xo Ta Yes Ta Yes Ta &quot;Extend argument list open.&quot; </dd>

@@ -4,6 +4,7 @@ name: "xprt_wake_pending_tasks"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xprt_wake_pending_tasks/"
+description: "xprt_wake_pending_tasks - wake all tasks on a transport's pending queue"
 ---
 
 xprt_wake_pending_tasks - wake all tasks on a transport's pending queue
@@ -15,7 +16,7 @@ xprt_wake_pending_tasks - wake all tasks on a transport's pending queue
 <h2>Arguments</h2>
 
 <i>xprt</i>
-<dl><dd></dd><dd>transport with waiting tasks</dd></dl>
+<dl><dd>transport with waiting tasks</dd></dl>
  
 
  <i>status</i>

@@ -5,6 +5,7 @@ name: "rstream"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rstream/"
+description: "rstream - streaming over RDMA ping-pong test."
 ---
 
 rstream - streaming over RDMA ping-pong test.

@@ -4,6 +4,7 @@ name: "sk_filter_trim_cap"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sk_filter_trim_cap/"
+description: "sk_filter_trim_cap - run a packet through a socket filter"
 ---
 
 sk_filter_trim_cap - run a packet through a socket filter
@@ -15,7 +16,7 @@ sk_filter_trim_cap - run a packet through a socket filter
 <h2>Arguments</h2>
 
 <i>sk</i>
-<dl><dd></dd><dd>sock associated with sk_buff</dd></dl>
+<dl><dd>sock associated with sk_buff</dd></dl>
  
 
  <i>skb</i>

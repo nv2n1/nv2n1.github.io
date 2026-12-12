@@ -5,6 +5,7 @@ name: "pman"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pman/"
+description: "pman - show a module's man page"
 ---
 
 pman - show a module's man page 

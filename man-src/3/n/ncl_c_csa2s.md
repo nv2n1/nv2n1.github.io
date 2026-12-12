@@ -4,6 +4,7 @@ name: "ncl_c_csa2s"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_csa2s/"
+description: "c_csa2s - cubic spline approximation, simple entry for two-dimensional input, gridded output"
 ---
 
 c_csa2s - cubic spline approximation, simple entry for two-dimensional input, gridded output

@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemu8path"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemu8path/"
+description: "std::experimental::filesystem::u8path - std::experimental::filesystem::u8path"
 ---
 
 std::experimental::filesystem::u8path - std::experimental::filesystem::u8path
@@ -80,11 +81,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;File contents 
-&nbsp;<wbr>&nbsp;File name in narrow multibyte encoding: 要らない.txt 
-&nbsp;<wbr>&nbsp;File name in wide encoding: 要らない.txt
+&nbsp;&nbsp;File contents 
+&nbsp;&nbsp;File name in narrow multibyte encoding: 要らない.txt 
+&nbsp;&nbsp;File name in wide encoding: 要らない.txt
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;represents a path 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;represents a path 
 path <i>(class)</i> 

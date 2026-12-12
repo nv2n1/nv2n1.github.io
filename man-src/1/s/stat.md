@@ -10,30 +10,30 @@ description: "stat – display file or file system status"
 
 <p> stat &#8211; display file or file system status </p>
 <h2>SYNOPSIS</h2>
-<p> <code>stat</code> [<i>,OPTION/</i>]&#8230; <i>,FILE/</i>&#8230;</p>
+<p> <code>stat</code> [<i>OPTION</i>]&#8230; <i>FILE</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Display file or file system status. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-L</code>, <code>&#8211;dereference</code></dt>
+<dt><code>-L</code>, <code>--dereference</code></dt>
 <dd> follow links</dd>
-<dt><code>-f</code>, <code>&#8211;file-system</code></dt>
+<dt><code>-f</code>, <code>--file-system</code></dt>
 <dd> display file system status instead of file status</dd>
-<dt><code>&#8211;cached</code>=<i>,MODE/</i></dt>
+<dt><code>--cached</code>=<i>MODE</i></dt>
 <dd> specify how to use cached attributes; useful on remote file systems. See MODE below</dd>
-<dt><code>-c</code> <code>&#8211;format</code>=<i>,FORMAT/</i></dt>
+<dt><code>-c</code> <code>--format</code>=<i>FORMAT</i></dt>
 <dd> use the specified FORMAT instead of the default; output a newline after each use of FORMAT</dd>
-<dt><code>&#8211;printf</code>=<i>,FORMAT/</i></dt>
-<dd> like <code>&#8211;format</code>, but interpret backslash escapes, and do not output a mandatory trailing newline; if you want a newline, include 
+<dt><code>--printf</code>=<i>FORMAT</i></dt>
+<dd> like <code>--format</code>, but interpret backslash escapes, and do not output a mandatory trailing newline; if you want a newline, include 
  in FORMAT</dd>
-<dt><code>-t</code>, <code>&#8211;terse</code></dt>
+<dt><code>-t</code>, <code>--terse</code></dt>
 <dd> print the information in terse form</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
-<p> The <code>&#8211;cached</code> MODE argument can be; always, never, or default. `always` will use cached attributes if available, while `never` will try to synchronize with the latest attributes, and `default` will leave it up to the underlying file system. </p>
-<p> The valid format sequences for files (without <code>&#8211;file-system</code>):</p>
+<p> The <code>--cached</code> MODE argument can be; always, never, or default. `always` will use cached attributes if available, while `never` will try to synchronize with the latest attributes, and `default` will leave it up to the underlying file system. </p>
+<p> The valid format sequences for files (without <code>--file-system</code>):</p>
 <dl>
 <dt>%a</dt>
 <dd> permission bits in octal (note &#8216;#&#8217; and &#8216;0&#8217; printf flags)</dd>
@@ -123,12 +123,10 @@ description: "stat – display file or file system status"
 <dd> file system type in human readable form</dd></dl>
 <h3>&#8211;terse is equivalent to the following FORMAT:</h3>
 <dl>
-<dt>
-</dt><dd> %n %s %b %f %u %g %D %i %h %t %T %X %Y %Z %W %o %C</dd></dl>
+<dd> %n %s %b %f %u %g %D %i %h %t %T %X %Y %Z %W %o %C</dd></dl>
 <h3>&#8211;terse &#8211;file-system is equivalent to the following FORMAT:</h3>
 <dl>
-<dt>
-</dt><dd> %n %i %l %t %s %S %b %f %a %c %d</dd></dl>
+<dd> %n %i %l %t %s %S %b %f %a %c %d</dd></dl>
 <p> NOTE: your shell may have its own version of stat, which usually supersedes the version described here. Please refer to your shell&#8217;s documentation for details about the options it supports.</p>
 <h2>AUTHOR</h2>
 <p> Written by Michael Meskes.</p>

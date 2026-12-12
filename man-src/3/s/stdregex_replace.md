@@ -4,6 +4,7 @@ name: "stdregex_replace"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregex_replace/"
+description: "std::regex_replace - std::regex_replace"
 ---
 
 std::regex_replace - std::regex_replace
@@ -60,12 +61,12 @@ regex_replace(const CharT *s,
                   std::regex_constants::match_default);</code></pre> 
 regex_replace uses a regular expression to perform substitution on a sequence of characters: 
 1) Copies characters in the range [first,last) to out, replacing any sequences that match re with characters formatted by fmt. In other words: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* Constructs a std::regex_iterator object i as if by std::regex_iterator&lt;BidirIt, CharT, traits&gt; i(first, last, re, flags), and uses it to step through every match of re within the sequence [first,last). 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* For each such match m, copies the non-matched subsequence (m.prefix()) into out as if by out = std::copy(m.prefix().first, m.prefix().second, out) and then replaces the matched subsequence with the formatted replacement string as if by calling out_=_m.format(out,_fmt,_flags). 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* When no more matches are found, copies the remaining non-matched characters to out as if by out = std::copy(last_m.suffix().first, last_m.suffix().second, out) where last_m is a copy of the last match found. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If there are no matches, copies the entire sequence into out as-is, by out = std::copy(first, last, out) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If flags contains std::regex_constants::format_no_copy, the non-matched subsequences are not copied into out. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If flags contains std::regex_constants::format_first_only, only the first match is replaced. 2) same as 1), but the formatted replacement is performed as if by calling out_=_m.format(out,_fmt,_fmt_+_char_traits&lt;charT&gt;::length(fmt),_flags)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Constructs a std::regex_iterator object i as if by std::regex_iterator&lt;BidirIt, CharT, traits&gt; i(first, last, re, flags), and uses it to step through every match of re within the sequence [first,last). 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* For each such match m, copies the non-matched subsequence (m.prefix()) into out as if by out = std::copy(m.prefix().first, m.prefix().second, out) and then replaces the matched subsequence with the formatted replacement string as if by calling out_=_m.format(out,_fmt,_flags). 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* When no more matches are found, copies the remaining non-matched characters to out as if by out = std::copy(last_m.suffix().first, last_m.suffix().second, out) where last_m is a copy of the last match found. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If there are no matches, copies the entire sequence into out as-is, by out = std::copy(first, last, out) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If flags contains std::regex_constants::format_no_copy, the non-matched subsequences are not copied into out. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If flags contains std::regex_constants::format_first_only, only the first match is replaced. 2) same as 1), but the formatted replacement is performed as if by calling out_=_m.format(out,_fmt,_fmt_+_char_traits&lt;charT&gt;::length(fmt),_flags)
 
 3-4) Constructs an empty string result of type std::basic_string&lt;CharT, ST, SA&gt; and calls std::regex_replace(std::back_inserter(result), s.begin(), s.end(), re, fmt, flags).
 
@@ -118,14 +119,14 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Q**ck br*wn f*x 
-&nbsp;<wbr>&nbsp;Q[u][i]ck br[o]wn f[o]x
+&nbsp;&nbsp;Q**ck br*wn f*x 
+&nbsp;&nbsp;Q[u][i]ck br[o]wn f[o]x
 
 <h2>See also</h2>
 
 regex_search attempts to match a regular expression to any part of a character sequence 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 match_flag_type options specific to matching 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(typedef)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(typedef)</i> 
 <i>(C++11)</i> 

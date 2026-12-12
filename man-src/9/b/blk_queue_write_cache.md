@@ -4,6 +4,7 @@ name: "blk_queue_write_cache"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_queue_write_cache/"
+description: "blk_queue_write_cache - configure queue's write cache"
 ---
 
 blk_queue_write_cache - configure queue's write cache
@@ -15,7 +16,7 @@ blk_queue_write_cache - configure queue's write cache
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>the request queue for the device</dd></dl>
+<dl><dd>the request queue for the device</dd></dl>
  
 
  <i>wc</i>

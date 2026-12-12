@@ -5,6 +5,7 @@ name: "abrt-action-generate-core-backtrace"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-action-generate-core-backtrace/"
+description: "abrt-action-generate-core-backtrace - Generates coredump-level backtrace"
 ---
 
 abrt-action-generate-core-backtrace - Generates coredump-level backtrace 
@@ -34,8 +35,7 @@ abrt-action-generate-core-backtrace - Generates coredump-level backtrace
  Example usage in report_event.conf: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 EVENT=analyze analyzer=CCpp
         abrt-action-generate-core-backtrace
 </pre></dd></dl>
@@ -46,25 +46,21 @@ EVENT=analyze analyzer=CCpp
 
  -d DIR
 <dl>
-<dt>
-</dt><dd> Path to problem directory.</dd></dl>
+<dd> Path to problem directory.</dd></dl>
  
 
  -r
 <dl>
-<dt>
-</dt><dd> Do not hash function fingerprints. Useful for debugging.</dd></dl>
+<dd> Do not hash function fingerprints. Useful for debugging.</dd></dl>
  
 
  -v
 <dl>
-<dt>
-</dt><dd> Be more verbose. Can be given multiple times.</dd></dl>
+<dd> Be more verbose. Can be given multiple times.</dd></dl>
 
 <h2>AUTHORS</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

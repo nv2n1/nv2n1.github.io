@@ -13,8 +13,7 @@ description: "irq_set_affinity_notifier – control notification of IRQ affinity
 <h2>Arguments</h2>
 <p><i>irq</i></p>
 <dl>
-<dd>
-</dd><dd>Interrupt for which to enable/disable notification</dd></dl>
+<dd>Interrupt for which to enable/disable notification</dd></dl>
 <p> <i>notify</i></p>
 <dl>
 <dd>Context for notification, or <code>NULL</code> to disable notification. Function pointers must be initialised; the other fields will be initialised by this function.</dd></dl>

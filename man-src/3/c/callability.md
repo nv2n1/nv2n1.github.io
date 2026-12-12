@@ -45,8 +45,7 @@ description: "QuantLib::CallableBond – Callable bond base class."
 <p> Base callable bond class for fixed and zero coupon bonds. Defines commonalities between fixed and zero coupon callable bonds. At present, only European and Bermudan put/call schedules supported (no American optionality), as defined by the <code>Callability</code> class. </p>
 <p> <code>Possible enhancements</code></p>
 <dl>
-<dt>
-</dt><dd> models/shortrate/calibrationHelpers </dd>
+<dd> models/shortrate/calibrationHelpers </dd>
 <p> OAS/OAD </p>
 <p> floating rate callable bonds ?</dl>
 <h2>Member Function Documentation</h2>

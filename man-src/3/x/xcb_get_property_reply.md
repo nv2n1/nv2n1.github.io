@@ -25,7 +25,7 @@ xcb_get_property_cookie_t xcb_get_property(xcb_connection_t *conn, uint8_t _dele
 } <code>xcb_get_property_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_get_property_reply_t *<code>xcb_get_property_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_get_property_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_get_property_reply_t *<code>xcb_get_property_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_get_property_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>void *<code>xcb_get_property_value</code>(const xcb_get_property_request_t *<i>reply</i>);</dd>

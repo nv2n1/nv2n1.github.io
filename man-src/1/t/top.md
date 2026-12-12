@@ -133,19 +133,19 @@ Private | Shared 1 | 2 Anonymous.stack |
 <p> <code>Note</code>: Even though program images and shared libraries are considered <i>private</i> to a process, they will be accounted for as <i>shared</i> (SHR) by the kernel. </p>
 <h2>1. COMMAND-LINE Options</h2>
 <p> The command-line syntax for top consists of: </p>
-<p>&nbsp;<wbr>&nbsp;&#8211;<code>hv</code>|-<code>bcEeHiOSs1</code> &#8211;<code>d</code> secs &#8211;<code>n</code> max &#8211;<code>u</code>|<code>U</code> user &#8211;<code>p</code> pids &#8211;<code>o</code> field &#8211;<code>w</code> [cols] </p>
+<p>&nbsp;&nbsp;&#8211;<code>hv</code>|-<code>bcEeHiOSs1</code> &#8211;<code>d</code> secs &#8211;<code>n</code> max &#8211;<code>u</code>|<code>U</code> user &#8211;<code>p</code> pids &#8211;<code>o</code> field &#8211;<code>w</code> [cols] </p>
 <p> The typically mandatory switch (`-&#8216;) and even whitespace are completely optional. </p>
 <dl>
-<dt>&#8211;<code>h</code> | &#8211;<code>v</code>&nbsp;<wbr>&nbsp;:<i>Help/Version </i></dt>
+<dt>&#8211;<code>h</code> | &#8211;<code>v</code>&nbsp;&nbsp;:<i>Help/Version </i></dt>
 <dd> Show library version and the usage prompt, then quit. </dd>
-<dt>&#8211;<code>b</code>&nbsp;<wbr>&nbsp;:<i>Batch-mode</i> operation</dt>
+<dt>&#8211;<code>b</code>&nbsp;&nbsp;:<i>Batch-mode</i> operation</dt>
 <dd> Starts top in Batch mode, which could be useful for sending output from top to other programs or to a file. In this mode, top will not accept input and runs until the iterations limit you&#8217;ve set with the `-n&#8217; command-line option or until killed. </dd>
-<dt>&#8211;<code>c</code>&nbsp;<wbr>&nbsp;:<i>Command-line/Program-name</i> toggle</dt>
+<dt>&#8211;<code>c</code>&nbsp;&nbsp;:<i>Command-line/Program-name</i> toggle</dt>
 <dd> Starts top with the last remembered `c&#8217; state reversed. Thus, if top was displaying command lines, now that field will show program names, and vice versa. See the `c&#8217; interactive command for additional information. </dd>
-<dt>&#8211;<code>d</code>&nbsp;<wbr>&nbsp;:<i>Delay-time</i> interval as:&nbsp;<wbr>&nbsp;<code>-d ss.t</code> (<i>secs</i>.<i>tenths</i>)</dt>
+<dt>&#8211;<code>d</code>&nbsp;&nbsp;:<i>Delay-time</i> interval as:&nbsp;&nbsp;<code>-d ss.t</code> (<i>secs</i>.<i>tenths</i>)</dt>
 <dd> Specifies the delay between screen updates, and overrides the corresponding value in one&#8217;s personal configuration file or the startup default. Later this can be changed with the `d&#8217; or `s&#8217; interactive commands. </dd>
 <p> Fractional seconds are honored, but a negative number is not allowed. In all cases, however, such changes are prohibited if top is running in Secure mode, except for root (unless the `s&#8217; command-line option was used). For additional information on Secure mode see topic 6d. SYSTEM Restrictions File. </p>
-<dt>&#8211;<code>e</code>&nbsp;<wbr>&nbsp;:<i>Enforce-Task-Memory-Scaling</i> as:&nbsp;<wbr>&nbsp;<code>-e k</code> | <code>m</code> | <code>g</code> | <code>t</code> | <code>p</code></dt>
+<dt>&#8211;<code>e</code>&nbsp;&nbsp;:<i>Enforce-Task-Memory-Scaling</i> as:&nbsp;&nbsp;<code>-e k</code> | <code>m</code> | <code>g</code> | <code>t</code> | <code>p</code></dt>
 <dd> Instructs top to force task area memory to be scaled as: </dd>
 <pre>
    k - kibibytes
@@ -155,7 +155,7 @@ Private | Shared 1 | 2 Anonymous.stack |
    p - pebibytes
 </pre>
 <p> Later this can be changed with the `e&#8217; command toggle. </p>
-<dt>&#8211;<code>E</code>&nbsp;<wbr>&nbsp;:<i>Enforce-Summary-Memory-Scaling</i> as:&nbsp;<wbr>&nbsp;<code>-E k</code> | <code>m</code> | <code>g</code> | <code>t</code> | <code>p</code> | <code>e</code></dt>
+<dt>&#8211;<code>E</code>&nbsp;&nbsp;:<i>Enforce-Summary-Memory-Scaling</i> as:&nbsp;&nbsp;<code>-E k</code> | <code>m</code> | <code>g</code> | <code>t</code> | <code>p</code> | <code>e</code></dt>
 <dd> Instructs top to force summary area memory to be scaled as: </dd>
 <pre>
    k - kibibytes
@@ -166,35 +166,35 @@ Private | Shared 1 | 2 Anonymous.stack |
    e - exbibytes
 </pre>
 <p> Later this can be changed with the `E&#8217; command toggle. </p>
-<dt>&#8211;<code>H</code>&nbsp;<wbr>&nbsp;:<i>Threads-mode</i> operation</dt>
+<dt>&#8211;<code>H</code>&nbsp;&nbsp;:<i>Threads-mode</i> operation</dt>
 <dd> Instructs top to display individual threads. Without this command-line option a summation of all threads in each process is shown. Later this can be changed with the `H&#8217; interactive command. </dd>
-<dt>&#8211;<code>i</code>&nbsp;<wbr>&nbsp;:<i>Idle-process</i> toggle</dt>
+<dt>&#8211;<code>i</code>&nbsp;&nbsp;:<i>Idle-process</i> toggle</dt>
 <dd> Starts top with the last remembered `i&#8217; state reversed. When this toggle is <i>Off</i>, tasks that have not used any CPU since the last update will not be displayed. For additional information regarding this toggle see topic 4c. TASK AREA Commands, SIZE. </dd>
-<dt>&#8211;<code>n</code>&nbsp;<wbr>&nbsp;:<i>Number-of-iterations</i> limit as:<code>&nbsp;<wbr>&nbsp;-n number </code></dt>
+<dt>&#8211;<code>n</code>&nbsp;&nbsp;:<i>Number-of-iterations</i> limit as:<code>&nbsp;&nbsp;-n number </code></dt>
 <dd> Specifies the maximum number of iterations, or frames, top should produce before ending. </dd>
-<dt>&#8211;<code>o</code>&nbsp;<wbr>&nbsp;:<i>Override-sort-field</i> as:<code>&nbsp;<wbr>&nbsp;-o fieldname </code></dt>
+<dt>&#8211;<code>o</code>&nbsp;&nbsp;:<i>Override-sort-field</i> as:<code>&nbsp;&nbsp;-o fieldname </code></dt>
 <dd> Specifies the name of the field on which tasks will be sorted, independent of what is reflected in the configuration file. You can prepend a `+&#8217; or `-&#8216; to the field name to also override the sort direction. A leading `+&#8217; will force sorting high to low, whereas a `-&#8216; will ensure a low to high ordering. </dd>
 <p> This option exists primarily to support automated/scripted batch mode operation. </p>
-<dt>&#8211;<code>O</code>&nbsp;<wbr>&nbsp;:<i>Output-field-names </i></dt>
+<dt>&#8211;<code>O</code>&nbsp;&nbsp;:<i>Output-field-names </i></dt>
 <dd> This option acts as a form of help for the above -o option. It will cause top to print each of the available field names on a separate line, then quit. Such names are subject to NLS (National Language Support) translation. </dd>
-<dt>&#8211;<code>p</code>&nbsp;<wbr>&nbsp;:<i>Monitor-PIDs</i> mode as:<code>&nbsp;<wbr>&nbsp;-pN1 -pN2 &#8230;</code>&nbsp;<wbr>&nbsp;or<code>&nbsp;<wbr>&nbsp;-pN1,N2,N3 &#8230; </code></dt>
+<dt>&#8211;<code>p</code>&nbsp;&nbsp;:<i>Monitor-PIDs</i> mode as:<code>&nbsp;&nbsp;-pN1 -pN2 &#8230;</code>&nbsp;&nbsp;or<code>&nbsp;&nbsp;-pN1,N2,N3 &#8230; </code></dt>
 <dd> Monitor only processes with specified process IDs. This option can be given up to 20 times, or you can provide a comma delimited list with up to 20 pids. Co-mingling both approaches is permitted. </dd>
 <p> A pid value of zero will be treated as the process id of the top program itself once it is running. </p>
 <p> This is a command-line option only and should you wish to return to normal operation, it is not necessary to quit and restart top &nbsp;&#8212;&nbsp; just issue any of these interactive commands: `=&#8217;, `u&#8217; or `U&#8217;. </p>
 <p> The `p&#8217;, `u&#8217; and `U&#8217; command-line options are mutually exclusive. </p>
-<dt>&#8211;<code>s</code>&nbsp;<wbr>&nbsp;:<i>Secure-mode</i> operation</dt>
+<dt>&#8211;<code>s</code>&nbsp;&nbsp;:<i>Secure-mode</i> operation</dt>
 <dd> Starts top with secure mode forced, even for root. This mode is far better controlled through a system configuration file (see topic 6. FILES). </dd>
-<dt>&#8211;<code>S</code>&nbsp;<wbr>&nbsp;:<i>Cumulative-time</i> toggle</dt>
+<dt>&#8211;<code>S</code>&nbsp;&nbsp;:<i>Cumulative-time</i> toggle</dt>
 <dd> Starts top with the last remembered `S&#8217; state reversed. When Cumulative time mode is <i>On</i>, each process is listed with the cpu time that it and its dead children have used. See the `S&#8217; interactive command for additional information regarding this mode. </dd>
-<dt>&#8211;<code>u</code> | &#8211;<code>U</code>&nbsp;<wbr>&nbsp;:<i>User-filter-mode</i> as:&nbsp;<wbr>&nbsp;<code>-u</code> | <code>-U number</code> or<code> name </code></dt>
+<dt>&#8211;<code>u</code> | &#8211;<code>U</code>&nbsp;&nbsp;:<i>User-filter-mode</i> as:&nbsp;&nbsp;<code>-u</code> | <code>-U number</code> or<code> name </code></dt>
 <dd> Display only processes with a user id or user name matching that given. The `-u&#8217; option matches on <i> effective</i> user whereas the `-U&#8217; option matches on<i> any</i> user (real, effective, saved, or filesystem). </dd>
 <p> Prepending an exclamation point (`!&#8217;) to the user id or name instructs top to display only processes with users not matching the one provided. </p>
 <p> The `p&#8217;, `u&#8217; and `U&#8217; command-line options are mutually exclusive. </p>
-<dt>&#8211;<code>w</code>&nbsp;<wbr>&nbsp;:<i>Output-width-override</i> as:&nbsp;<wbr>&nbsp;<code>-w</code> [<code> number</code> ]</dt>
+<dt>&#8211;<code>w</code>&nbsp;&nbsp;:<i>Output-width-override</i> as:&nbsp;&nbsp;<code>-w</code> [<code> number</code> ]</dt>
 <dd> In Batch mode, when used without an argument top will format output using the COLUMNS= and LINES= environment variables, if set. Otherwise, width will be fixed at the maximum 512 columns. With an argument, output width can be decreased or increased (up to 512) but the number of rows is considered unlimited. </dd>
 <p> In normal display mode, when used without an argument top will<i> attempt</i> to format output using the COLUMNS= and LINES= environment variables, if set. With an argument, output width can only be decreased, not increased. Whether using environment variables or an argument with -w, when<i> not</i> in Batch mode actual terminal dimensions can never be exceeded. </p>
 <p> <code>Note</code>: Without the use of this command-line option, output width is always based on the terminal at which top was invoked whether or not in Batch mode. </p>
-<dt>&#8211;<code>1</code>&nbsp;<wbr>&nbsp;:<i>Single/Separate-Cpu-States</i> toggle</dt>
+<dt>&#8211;<code>1</code>&nbsp;&nbsp;:<i>Single/Separate-Cpu-States</i> toggle</dt>
 <dd> Starts top with the last remembered Cpu States portion of the summary area reversed. Either all cpu information will be displayed in a single line or each cpu will be displayed separately, depending on the state of the NUMA Node command toggle (&#8216;2&#8242;). </dd>
 <p> See the `1&#8217; and &#8216;2&#8217; interactive commands for additional information. </p>
 </dl>
@@ -267,46 +267,46 @@ Private | Shared 1 | 2 Anonymous.stack |
 <p> The fields related to physical memory or virtual memory reference `(KiB)&#8217; which is the unsuffixed display mode. Such fields may, however, be scaled from KiB through PiB. That scaling is influenced via the `e&#8217; interactive command or established for startup through a build option. </p>
 <dl>
 <dt>
-&nbsp;1.<code>&nbsp;%CPU&nbsp;<wbr>&nbsp;&#8212;&nbsp;<wbr>&nbsp;CPU Usage&nbsp;</code></dt>
+&nbsp;1.<code>&nbsp;%CPU&nbsp;&nbsp;&#8212;&nbsp;&nbsp;CPU Usage&nbsp;</code></dt>
 <dd> The task&#8217;s share of the elapsed CPU time since the last screen update, expressed as a percentage of total CPU time. </dd>
 <p> In a true SMP environment, if a process is multi-threaded and top is <i>not</i> operating in Threads mode, amounts greater than 100% may be reported. You toggle Threads mode with the `H&#8217; interactive command. </p>
 <p> Also for multi-processor environments, if Irix mode is <i>Off</i>, top will operate in Solaris mode where a task&#8217;s cpu usage will be divided by the total number of CPUs. You toggle Irix/Solaris modes with the `I&#8217; interactive command. </p>
 <p> <code>Note</code>: When running in forest view mode (`V&#8217;) with children collapsed (`v&#8217;), this field will also include the CPU time of those unseen children. See topic 4c. TASK AREA Commands, CONTENT for more information regarding the `V&#8217; and `v&#8217; toggles. </p>
 <dt>
-&nbsp;2.<code>&nbsp;%MEM&nbsp;<wbr>&nbsp;&#8212;&nbsp;<wbr>&nbsp;Memory Usage&nbsp;(RES)&nbsp;</code></dt>
+&nbsp;2.<code>&nbsp;%MEM&nbsp;&nbsp;&#8212;&nbsp;&nbsp;Memory Usage&nbsp;(RES)&nbsp;</code></dt>
 <dd> A task&#8217;s currently resident share of available physical memory. </dd>
 <p> See `OVERVIEW, Linux Memory Types&#8217; for additional details. </p>
 <dt>
-&nbsp;3.<code>&nbsp;CGNAME&nbsp;<wbr>&nbsp;&#8212;&nbsp;<wbr>&nbsp;Control Group Name&nbsp;</code></dt>
+&nbsp;3.<code>&nbsp;CGNAME&nbsp;&nbsp;&#8212;&nbsp;&nbsp;Control Group Name&nbsp;</code></dt>
 <dd> The name of the control group to which a process belongs, or `-&#8216; if not applicable for that process. </dd>
 <p> This will typically be the last entry in the full list of control groups as shown under the next heading (CGROUPS). And as is true there, this field is also variable width. </p>
 <dt>
-&nbsp;4.<code>&nbsp;CGROUPS&nbsp;<wbr>&nbsp;&#8212;&nbsp;<wbr>&nbsp;Control Groups&nbsp;</code></dt>
+&nbsp;4.<code>&nbsp;CGROUPS&nbsp;&nbsp;&#8212;&nbsp;&nbsp;Control Groups&nbsp;</code></dt>
 <dd> The names of the control group(s) to which a process belongs, or `-&#8216; if not applicable for that process. </dd>
 <p> Control Groups provide for allocating resources (cpu, memory, network bandwidth, etc.) among installation-defined groups of processes. They enable fine-grained control over allocating, denying, prioritizing, managing and monitoring those resources. </p>
 <p> Many different hierarchies of cgroups can exist simultaneously on a system and each hierarchy is attached to one or more subsystems. A subsystem represents a single resource. </p>
 <p> <code>Note</code>: The CGROUPS field, unlike most columns, is not fixed-width. When displayed, it plus any other variable width columns will be allocated all remaining screen width (up to the maximum 512 characters). Even so, such variable width fields could still suffer truncation. See topic 5c. SCROLLING a Window for additional information on accessing any truncated data. </p>
 <dt>
-&nbsp;5.<code>&nbsp;CODE&nbsp;<wbr>&nbsp;&#8212;&nbsp;<wbr>&nbsp;Code Size&nbsp;(KiB)&nbsp;</code></dt>
+&nbsp;5.<code>&nbsp;CODE&nbsp;&nbsp;&#8212;&nbsp;&nbsp;Code Size&nbsp;(KiB)&nbsp;</code></dt>
 <dd> The amount of physical memory currently devoted to executable code, also known as the Text Resident Set size or TRS. </dd>
 <p> See `OVERVIEW, Linux Memory Types&#8217; for additional details. </p>
 <dt>
-&nbsp;6.<code>&nbsp;COMMAND&nbsp;<wbr>&nbsp;&#8212;&nbsp;<wbr>&nbsp;Command Name</code>&nbsp;or Command<code>&nbsp;Line&nbsp;</code></dt>
+&nbsp;6.<code>&nbsp;COMMAND&nbsp;&nbsp;&#8212;&nbsp;&nbsp;Command Name</code>&nbsp;or Command<code>&nbsp;Line&nbsp;</code></dt>
 <dd> Display the command line used to start a task or the name of the associated program. You toggle between command<i> line</i> and<i> name</i> with `c&#8217;, which is both a command-line option and an interactive command. </dd>
 <p> When you&#8217;ve chosen to display command lines, processes without a command line (like kernel threads) will be shown with only the program name in brackets, as in this example:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[kthreadd] </p>
+&nbsp;&nbsp;&nbsp;&nbsp;[kthreadd] </p>
 <p> This field may also be impacted by the forest view display mode. See the `V&#8217; interactive command for additional information regarding that mode. </p>
 <p> <code>Note</code>: The COMMAND field, unlike most columns, is not fixed-width. When displayed, it plus any other variable width columns will be allocated all remaining screen width (up to the maximum 512 characters). Even so, such variable width fields could still suffer truncation. This is especially true for this field when command lines are being displayed (the `c&#8217; interactive command.) See topic 5c. SCROLLING a Window for additional information on accessing any truncated data. </p>
 <dt>
-&nbsp;7.<code>&nbsp;DATA&nbsp;<wbr>&nbsp;&#8212;&nbsp;<wbr>&nbsp;Data&nbsp;+&nbsp;Stack Size&nbsp;(KiB)&nbsp;</code></dt>
+&nbsp;7.<code>&nbsp;DATA&nbsp;&nbsp;&#8212;&nbsp;&nbsp;Data&nbsp;+&nbsp;Stack Size&nbsp;(KiB)&nbsp;</code></dt>
 <dd> The amount of private memory <i>reserved</i> by a process. It is also known as the Data Resident Set or DRS. Such memory may not yet be mapped to physical memory (RES) but will always be included in the virtual memory (VIRT) amount. </dd>
 <p> See `OVERVIEW, Linux Memory Types&#8217; for additional details. </p>
 <dt>
-&nbsp;8.<code>&nbsp;ENVIRON&nbsp;<wbr>&nbsp;&#8212;&nbsp;<wbr>&nbsp;Environment variables&nbsp;</code></dt>
+&nbsp;8.<code>&nbsp;ENVIRON&nbsp;&nbsp;&#8212;&nbsp;&nbsp;Environment variables&nbsp;</code></dt>
 <dd> Display all of the environment variables, if any, as seen by the respective processes. These variables will be displayed in their raw native order, not the sorted order you are accustomed to seeing with an unqualified `set&#8217;. </dd>
 <p> <code>Note</code>: The ENVIRON field, unlike most columns, is not fixed-width. When displayed, it plus any other variable width columns will be allocated all remaining screen width (up to the maximum 512 characters). Even so, such variable width fields could still suffer truncation. This is especially true for this field. See topic 5c. SCROLLING a Window for additional information on accessing any truncated data. </p>
 <dt>
-&nbsp;9.<code>&nbsp;Flags&nbsp;<wbr>&nbsp;&#8212;&nbsp;<wbr>&nbsp;Task Flags&nbsp;</code></dt>
+&nbsp;9.<code>&nbsp;Flags&nbsp;&nbsp;&#8212;&nbsp;&nbsp;Task Flags&nbsp;</code></dt>
 <dd> This column represents the task&#8217;s current scheduling flags which are expressed in hexadecimal notation and with zeros suppressed. These flags are officially documented in &lt;linux/sched.h&gt;. </dd>
 <dt>10.<code> GID &nbsp;&#8212;&nbsp; Group Id </code></dt>
 <dd> The<i> effective</i> group ID. </dd>
@@ -354,13 +354,13 @@ Private | Shared 1 | 2 Anonymous.stack |
 <dd> The<i> real</i> user name. </dd>
 <dt>29.<code> S &nbsp;&#8212;&nbsp; Process Status </code></dt>
 <dd> The status of the task which can be one of:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>D</code>&nbsp;=&nbsp;uninterruptible sleep<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>I</code>&nbsp;=&nbsp;idle<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>R</code>&nbsp;=&nbsp;running<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>S</code>&nbsp;=&nbsp;sleeping<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>T</code>&nbsp;=&nbsp;stopped by job control signal<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>t</code>&nbsp;=&nbsp;stopped by debugger during trace<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>Z</code>&nbsp;=&nbsp;zombie </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>D</code>&nbsp;=&nbsp;uninterruptible sleep<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>I</code>&nbsp;=&nbsp;idle<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>R</code>&nbsp;=&nbsp;running<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>S</code>&nbsp;=&nbsp;sleeping<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>T</code>&nbsp;=&nbsp;stopped by job control signal<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>t</code>&nbsp;=&nbsp;stopped by debugger during trace<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>Z</code>&nbsp;=&nbsp;zombie </dd>
 <p> Tasks shown as running should be more properly thought of as ready to run &nbsp;&#8212;&nbsp; their task_struct is simply represented on the Linux run-queue. Even without a true SMP machine, you may see numerous tasks in this state depending on top&#8217;s delay interval and nice value. </p>
 <dt>30.<code> SHR &nbsp;&#8212;&nbsp; Shared Memory Size (KiB) </code></dt>
 <dd> A subset of resident memory (RES) that may be used by other processes. It will include shared anonymous pages and shared file-backed pages. It also includes private pages mapped to files representing program images and shared libraries. </dd>
@@ -471,39 +471,39 @@ Private | Shared 1 | 2 Anonymous.stack |
 <p> The global interactive commands are<code> always</code> available in both full-screen mode and alternate-display mode. However, some of these interactive commands are<code> not available</code> when running in Secure mode. </p>
 <p> If you wish to know in advance whether or not your top has been secured, simply ask for help and view the system summary on the second line. </p>
 <dl>
-<dt>&nbsp;<wbr>&nbsp;&lt;<code>Enter</code>&gt; or &lt;<code>Space</code>&gt;&nbsp;<wbr>&nbsp;:<i>Refresh-Display </i></dt>
+<dt>&nbsp;&nbsp;&lt;<code>Enter</code>&gt; or &lt;<code>Space</code>&gt;&nbsp;&nbsp;:<i>Refresh-Display </i></dt>
 <dd> These commands awaken top and following receipt of any input the entire display will be repainted. They also force an update of any hotplugged cpu or physical memory changes. </dd>
 <p> Use either of these keys if you have a large delay interval and wish to see current status, </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>?</code> | <code>h</code>&nbsp;<wbr>&nbsp;:<i>Help </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>?</code> | <code>h</code>&nbsp;&nbsp;:<i>Help </i></dt>
 <dd> There are two help levels available. The first will provide a reminder of all the basic interactive commands. If top is<i> secured</i>, that screen will be abbreviated. </dd>
 <p> Typing `h&#8217; or `?&#8217; on that help screen will take you to help for those interactive commands applicable to alternate-display mode. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>=</code>&nbsp;<wbr>&nbsp;:<i>Exit-Display-Limits </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>=</code>&nbsp;&nbsp;:<i>Exit-Display-Limits </i></dt>
 <dd> Removes restrictions on what is shown. This command will reverse any `i&#8217; (idle tasks), `n&#8217; (max tasks) and `v&#8217; (hide children) commands that might be active. It also provides for an exit from PID monitoring, User filtering, Other filtering, Locate processing and Combine Cpus mode. </dd>
 <p> Additionally, if the window has been scrolled it will be reset with this command. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>0</code>&nbsp;<wbr>&nbsp;:<i>Zero-Suppress</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>0</code>&nbsp;&nbsp;:<i>Zero-Suppress</i> toggle</dt>
 <dd> This command determines whether zeros are shown or suppressed for many of the fields in a task window. Fields like UID, GID, NI, PR or P are not affected by this toggle. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>A</code>&nbsp;<wbr>&nbsp;:<i>Alternate-Display-Mode</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>A</code>&nbsp;&nbsp;:<i>Alternate-Display-Mode</i> toggle</dt>
 <dd> This command will switch between full-screen mode and alternate-display mode. See topic 5. ALTERNATE-DISPLAY Provisions and the `g&#8217; interactive command for insight into `current&#8217; windows and field groups. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>B</code>&nbsp;<wbr>&nbsp;:<i>Bold-Disable/Enable</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>B</code>&nbsp;&nbsp;:<i>Bold-Disable/Enable</i> toggle</dt>
 <dd> This command will influence use of the bold terminfo capability and alters<code> both</code> the summary area and task area for the `current&#8217; window. While it is intended primarily for use with dumb terminals, it can be applied anytime. </dd>
 <p> <code>Note</code>: When this toggle is <i>On</i> and top is operating in monochrome mode, the<code> entire display</code> will appear as normal text. Thus, unless the `x&#8217; and/or `y&#8217; toggles are using reverse for emphasis, there will be no visual confirmation that they are even on. </p>
-<dt>*&nbsp;<wbr>&nbsp;<code>d</code> | <code>s</code>&nbsp;<wbr>&nbsp;:<i>Change-Delay-Time-interval </i></dt>
+<dt>*&nbsp;&nbsp;<code>d</code> | <code>s</code>&nbsp;&nbsp;:<i>Change-Delay-Time-interval </i></dt>
 <dd> You will be prompted to enter the delay time, in seconds, between display updates. </dd>
 <p> Fractional seconds are honored, but a negative number is not allowed. Entering 0 causes (nearly) continuous updates, with an unsatisfactory display as the system and tty driver try to keep up with top&#8217;s demands. The delay value is inversely proportional to system loading, so set it with care. </p>
 <p> If at any time you wish to know the current delay time, simply ask for help and view the system summary on the second line. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>E</code>&nbsp;<wbr>&nbsp;:<i>Enforce-Summary-Memory-Scale</i> in Summary Area</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>E</code>&nbsp;&nbsp;:<i>Enforce-Summary-Memory-Scale</i> in Summary Area</dt>
 <dd> With this command you can cycle through the available summary area memory scaling which ranges from KiB (kibibytes or 1,024 bytes) through EiB (exbibytes or 1,152,921,504,606,846,976 bytes). </dd>
 <p> If you see a `+&#8217; between a displayed number and the following label, it means that top was forced to truncate some portion of that number. By raising the scaling factor, such truncation can be avoided. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>e</code>&nbsp;<wbr>&nbsp;:<i>Enforce-Task-Memory-Scale</i> in Task Area</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>e</code>&nbsp;&nbsp;:<i>Enforce-Task-Memory-Scale</i> in Task Area</dt>
 <dd> With this command you can cycle through the available task area memory scaling which ranges from KiB (kibibytes or 1,024 bytes) through PiB (pebibytes or 1,125,899,906,842,624 bytes). </dd>
 <p> While top will try to honor the selected target range, additional scaling might still be necessary in order to accommodate current values. If you wish to see a more homogeneous result in the memory columns, raising the scaling range will usually accomplish that goal. Raising it too high, however, is likely to produce an all zero result which cannot be suppressed with the `0&#8242; interactive command. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>g</code>&nbsp;<wbr>&nbsp;:<i>Choose-Another-Window/Field-Group </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>g</code>&nbsp;&nbsp;:<i>Choose-Another-Window/Field-Group </i></dt>
 <dd> You will be prompted to enter a number between 1 and 4 designating the field group which should be made the `current&#8217; window. You will soon grow comfortable with these 4 windows, especially after experimenting with alternate-display mode. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>H</code>&nbsp;<wbr>&nbsp;:<i>Threads-mode</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>H</code>&nbsp;&nbsp;:<i>Threads-mode</i> toggle</dt>
 <dd> When this toggle is <i>On</i>, individual threads will be displayed for all processes in all visible task windows. Otherwise, top displays a summation of all threads in each process. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>I</code>&nbsp;<wbr>&nbsp;:<i>Irix/Solaris-Mode</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>I</code>&nbsp;&nbsp;:<i>Irix/Solaris-Mode</i> toggle</dt>
 <dd> When operating in Solaris mode (`I&#8217; toggled <i>Off</i>), a task&#8217;s cpu usage will be divided by the total number of CPUs. After issuing this command, you&#8217;ll be told the new state of this toggle. </dd>
-<dt>*&nbsp;<wbr>&nbsp;<code>k</code>&nbsp;<wbr>&nbsp;:<i>Kill-a-task </i></dt>
+<dt>*&nbsp;&nbsp;<code>k</code>&nbsp;&nbsp;:<i>Kill-a-task </i></dt>
 <dd> You will be prompted for a PID and then the signal to send. </dd>
 <p> Entering no PID or a negative number will be interpreted as the default shown in the prompt (the first task displayed). A PID value of zero means the top program itself. </p>
 <p> The default signal, as reflected in the prompt, is SIGTERM. However, you can send any signal, via number or name. </p>
@@ -513,9 +513,8 @@ Private | Shared 1 | 2 Anonymous.stack |
     2) at the signal prompt, type 0 (or any invalid signal)
     3) at any prompt, type &lt;Esc&gt;
 </pre>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>q</code>&nbsp;<wbr>&nbsp;:<i>Quit </i></dt>
-<dd>
-</dd><dt>*&nbsp;<wbr>&nbsp;<code>r</code>&nbsp;<wbr>&nbsp;:<i>Renice-a-Task </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>q</code>&nbsp;&nbsp;:<i>Quit </i></dt>
+<dt>*&nbsp;&nbsp;<code>r</code>&nbsp;&nbsp;:<i>Renice-a-Task </i></dt>
 <dd> You will be prompted for a PID and then the value to nice it to. </dd>
 <p> Entering no PID or a negative number will be interpreted as the default shown in the prompt (the first task displayed). A PID value of zero means the top program itself. </p>
 <p> A positive nice value will cause a process to lose priority. Conversely, a negative nice value will cause a process to be viewed more favorably by the kernel. As a general rule, ordinary users can only increase the nice value and are prevented from lowering it. </p>
@@ -525,9 +524,9 @@ Private | Shared 1 | 2 Anonymous.stack |
     2) at the nice prompt, type &lt;Enter&gt; with no input
     3) at any prompt, type &lt;Esc&gt;
 </pre>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>W</code>&nbsp;<wbr>&nbsp;:<i>Write-the-Configuration-File </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>W</code>&nbsp;&nbsp;:<i>Write-the-Configuration-File </i></dt>
 <dd> This will save all of your options and toggles plus the current display mode and delay time. By issuing this command just before quitting top, you will be able restart later in exactly that same state. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>X</code>&nbsp;<wbr>&nbsp;:<i>Extra-Fixed-Width </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>X</code>&nbsp;&nbsp;:<i>Extra-Fixed-Width </i></dt>
 <dd> Some fields are fixed width and not scalable. As such, they are subject to truncation which would be indicated by a `+&#8217; in the last position. </dd>
 <p> This interactive command can be used to alter the widths of the following fields: </p>
 <pre>
@@ -543,7 +542,7 @@ Private | Shared 1 | 2 Anonymous.stack |
 <p> You will be prompted for the amount to be added to the default widths shown above. Entering zero forces a return to those defaults. </p>
 <p> If you enter a negative number, top will automatically increase the column size as needed until there is no more truncated data. You can accelerate this process by reducing the delay interval or holding down the &lt;Space&gt; bar. </p>
 <p> <code>Note</code>: Whether explicitly or automatically increased, the widths for these fields are never decreased by top. To narrow them you must specify a smaller number or restore the defaults. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>Y</code>&nbsp;<wbr>&nbsp;:<i>Inspect-Other-Output </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>Y</code>&nbsp;&nbsp;:<i>Inspect-Other-Output </i></dt>
 <dd> After issuing the `Y&#8217; interactive command, you will be prompted for a target PID. Typing a value or accepting the default results in a separate screen. That screen can be used to view a variety of files or piped command output while the normal top iterative display is paused. </dd>
 <p> <code>Note</code>: This interactive command is only fully realized when supporting entries have been manually added to the end of the top configuration file. For details on creating those entries, see topic 6b. ADDING INSPECT Entries. </p>
 <p> Most of the keys used to navigate the Inspect feature are reflected in its header prologue. There are, however, additional keys available once you have selected a particular file or command. They are familiar to anyone who has used the pager `less&#8217; and are summarized here for future reference. </p>
@@ -557,7 +556,7 @@ Private | Shared 1 | 2 Anonymous.stack |
     g        first line, equivalent to &lt;Home&gt;
     G        last line, equivalent to &lt;End&gt;
 </pre>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>Z</code>&nbsp;<wbr>&nbsp;:<i>Change-Color-Mapping </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>Z</code>&nbsp;&nbsp;:<i>Change-Color-Mapping </i></dt>
 <dd> This key will take you to a separate screen where you can change the colors for the `current&#8217; window, or for all windows. For details regarding this interactive command see topic 4d. COLOR Mapping. </dd>
 <dt>*</dt>
 <dd> The commands shown with an asterisk (`*&#8217;) are not available in Secure mode, nor will they be shown on the level-1 help screen. </dd>
@@ -566,11 +565,11 @@ Private | Shared 1 | 2 Anonymous.stack |
 <p> The summary area interactive commands are<code> always available</code> in both full-screen mode and alternate-display mode. They affect the beginning lines of your display and will determine the position of messages and prompts. </p>
 <p> These commands always impact just the `current&#8217; window/field group. See topic 5. ALTERNATE-DISPLAY Provisions and the `g&#8217; interactive command for insight into `current&#8217; windows and field groups. </p>
 <dl>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>C</code>&nbsp;<wbr>&nbsp;:<i>Show-scroll-coordinates</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>C</code>&nbsp;&nbsp;:<i>Show-scroll-coordinates</i> toggle</dt>
 <dd> Toggle an informational message which is displayed whenever the message line is not otherwise being used. For additional information see topic 5c. SCROLLING a Window. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>l</code>&nbsp;<wbr>&nbsp;:<i>Load-Average/Uptime</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>l</code>&nbsp;&nbsp;:<i>Load-Average/Uptime</i> toggle</dt>
 <dd> This is also the line containing the program name (possibly an alias) when operating in full-screen mode or the `current&#8217; window name when operating in alternate-display mode. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>t</code>&nbsp;<wbr>&nbsp;:<i>Task/Cpu-States</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>t</code>&nbsp;&nbsp;:<i>Task/Cpu-States</i> toggle</dt>
 <dd> This command affects from 2 to many summary area lines, depending on the state of the `1&#8242;, `2&#8242; or `3&#8242; command toggles and whether or not top is running under true SMP. </dd>
 <p> This portion of the summary area is also influenced by the `H&#8217; interactive command toggle, as reflected in the total label which shows either Tasks or Threads. </p>
 <p> This command serves as a 4-way toggle, cycling through these modes: </p>
@@ -581,7 +580,7 @@ Private | Shared 1 | 2 Anonymous.stack |
     4. turn off task and cpu states display
 </pre>
 <p> When operating in either of the graphic modes, the display becomes much more meaningful when individual CPUs or NUMA nodes are also displayed. See the the `1&#8242;, `2&#8242; and `3&#8242; commands below for additional information. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>m</code>&nbsp;<wbr>&nbsp;:<i>Memory/Swap-Usage</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>m</code>&nbsp;&nbsp;:<i>Memory/Swap-Usage</i> toggle</dt>
 <dd> This command affects the two summary area lines dealing with physical and virtual memory. </dd>
 <p> This command serves as a 4-way toggle, cycling through these modes: </p>
 <pre>
@@ -590,17 +589,17 @@ Private | Shared 1 | 2 Anonymous.stack |
     3. abbreviated % used/total available + block graph
     4. turn off memory display
 </pre>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>1</code>&nbsp;<wbr>&nbsp;:<i>Single/Separate-Cpu-States</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>1</code>&nbsp;&nbsp;:<i>Single/Separate-Cpu-States</i> toggle</dt>
 <dd> This command affects how the `t&#8217; command&#8217;s Cpu States portion is shown. Although this toggle exists primarily to serve massively-parallel SMP machines, it is not restricted to solely SMP environments. </dd>
 <p> When you see `%Cpu(s):&#8217; in the summary area, the `1&#8242; toggle is <i>On</i> and all cpu information is gathered in a single line. Otherwise, each cpu is displayed separately as: `%Cpu0, %Cpu1, &#8230;&#8217; up to available screen height. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>2</code>&nbsp;<wbr>&nbsp;:<i>NUMA-Nodes/Cpu-Summary</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>2</code>&nbsp;&nbsp;:<i>NUMA-Nodes/Cpu-Summary</i> toggle</dt>
 <dd> This command toggles between the `1&#8242; command cpu summary display (only) or a summary display plus the cpu usage statistics for each NUMA Node. It is only available if a system has the requisite NUMA support. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>3</code>&nbsp;<wbr>&nbsp;:<i>Expand-NUMA-Node </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>3</code>&nbsp;&nbsp;:<i>Expand-NUMA-Node </i></dt>
 <dd> You will be invited to enter a number representing a NUMA Node. Thereafter, a node summary plus the statistics for each cpu in that node will be shown until the `1&#8242;, `2&#8242; or `4&#8242; command toggle is pressed. This interactive command is only available if a system has the requisite NUMA support. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>4</code>&nbsp;<wbr>&nbsp;:<i>Display-Cpus-Two-Abreast </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>4</code>&nbsp;&nbsp;:<i>Display-Cpus-Two-Abreast </i></dt>
 <dd> This command turns the `1&#8242; toggle <i>Off</i> for individual cpu display but prints the results two abreast. It requires a terminal with a minimum width of 80 columns. If a terminal&#8217;s width is decreased below the minimum while top is running, top reverts to the normal `1&#8242; toggle <i>Off</i> state. </dd>
 <p> To avoid truncation when displaying detailed cpu statistcs, as opposed to the graphic representations, a minimum width of 165 columns would be required. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>!</code>&nbsp;<wbr>&nbsp;:<i>Combine-Cpus-Mode </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>!</code>&nbsp;&nbsp;:<i>Combine-Cpus-Mode </i></dt>
 <dd> This command toggle is intended for massively parallel SMP environments where, even with the `4&#8242; command toggle, not all processors can be displayed. With each press of `!&#8217; the number of additional cpu&#8217;s combined is doubled thus reducing the total number of cpu lines displayed. </dd>
 <p> For example, with the first press of `!&#8217; one additional cpu will be combined and displayed as `0-1, 2-3, &#8230;&#8217; instead of the normal `%Cpu0, %Cpu1, %Cpu2, %Cpu3, &#8230;&#8217;. With a second `!&#8217; command toggle two additional cpus are combined and shown as `0-2, 3-5, &#8230;&#8217;. Then the third &#8216;!&#8217; press, combining four additional cpus, shows as `0-4, 5-9, &#8230;&#8217;, etc. </p>
 <p> Such progression continues until individual cpus are again displayed and impacts both the `1&#8242; and `4&#8242; toggles (one or two columns). Use the `=&#8217; command to exit <code>Combine Cpus</code> mode. </p>
@@ -611,67 +610,65 @@ Private | Shared 1 | 2 Anonymous.stack |
 <p> The task area interactive commands are<code> never available</code> in alternate-display mode<i> if</i> the `current&#8217; window&#8217;s task display has been toggled <i>Off</i> (see topic 5. ALTERNATE-DISPLAY Provisions). </p>
 <p> <code>APPEARANCE</code> of task window </p>
 <dl>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>J</code>&nbsp;<wbr>&nbsp;:<i>Justify-Numeric-Columns</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>J</code>&nbsp;&nbsp;:<i>Justify-Numeric-Columns</i> toggle</dt>
 <dd> Alternates between right-justified (the default) and left-justified numeric data. If the numeric data completely fills the available column, this command toggle may impact the column header only. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>j</code>&nbsp;<wbr>&nbsp;:<i>Justify-Character-Columns</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>j</code>&nbsp;&nbsp;:<i>Justify-Character-Columns</i> toggle</dt>
 <dd> Alternates between left-justified (the default) and right-justified character data. If the character data completely fills the available column, this command toggle may impact the column header only. </dd>
 </dl>
 <dl>
-<dt>
-</dt><dd> The following commands will also be influenced by the state of the global `B&#8217; (bold enable) toggle.</dd></dl>
+<dd> The following commands will also be influenced by the state of the global `B&#8217; (bold enable) toggle.</dd></dl>
 <dl>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>b</code>&nbsp;<wbr>&nbsp;:<i>Bold/Reverse</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>b</code>&nbsp;&nbsp;:<i>Bold/Reverse</i> toggle</dt>
 <dd> This command will impact how the `x&#8217; and `y&#8217; toggles are displayed. It may also impact the summary area when a bar graph has been selected for cpu states or memory usage via the `t&#8217; or `m&#8217; toggles. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>x</code>&nbsp;<wbr>&nbsp;:<i>Column-Highlight</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>x</code>&nbsp;&nbsp;:<i>Column-Highlight</i> toggle</dt>
 <dd> Changes highlighting for the current sort field. If you forget which field is being sorted this command can serve as a quick visual reminder, providing the sort field is being displayed. The sort field might<i> not</i> be visible because:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;1)&nbsp;there is insufficient<i>&nbsp;Screen Width&nbsp;</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;2)&nbsp;the&nbsp;`f&#8217;&nbsp;interactive command turned it&nbsp;<i>Off</i> </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;1)&nbsp;there is insufficient<i>&nbsp;Screen Width&nbsp;</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;2)&nbsp;the&nbsp;`f&#8217;&nbsp;interactive command turned it&nbsp;<i>Off</i> </dd>
 <p> <code>Note</code>: Whenever Searching and/or Other Filtering is active in a window, column highlighting is temporarily disabled. See the notes at the end of topics 5d. SEARCHING and 5e. FILTERING for an explanation why. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>y</code>&nbsp;<wbr>&nbsp;:<i>Row-Highlight</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>y</code>&nbsp;&nbsp;:<i>Row-Highlight</i> toggle</dt>
 <dd> Changes highlighting for &quot;running&quot; tasks. For additional insight into this task state, see topic 3a. DESCRIPTIONS of Fields, the `S&#8217; field (Process Status). </dd>
 <p> Use of this provision provides important insight into your system&#8217;s health. The only costs will be a few additional tty escape sequences. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>z</code>&nbsp;<wbr>&nbsp;:<i>Color/Monochrome</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>z</code>&nbsp;&nbsp;:<i>Color/Monochrome</i> toggle</dt>
 <dd> Switches the `current&#8217; window between your last used color scheme and the older form of black-on-white or white-on-black. This command will alter<code> both</code> the summary area and task area but does not affect the state of the `x&#8217;, `y&#8217; or `b&#8217; toggles. </dd>
 </dl>
 <p> <code>CONTENT</code> of task window </p>
 <dl>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>c</code>&nbsp;<wbr>&nbsp;:<i>Command-Line/Program-Name</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>c</code>&nbsp;&nbsp;:<i>Command-Line/Program-Name</i> toggle</dt>
 <dd> This command will be honored whether or not the COMMAND column is currently visible. Later, should that field come into view, the change you applied will be seen. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>f</code> | <code>F</code>&nbsp;<wbr>&nbsp;:<i>Fields-Management </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>f</code> | <code>F</code>&nbsp;&nbsp;:<i>Fields-Management </i></dt>
 <dd> These keys display a separate screen where you can change which fields are displayed, their order and also designate the sort field. For additional information on these interactive commands see topic 3b. MANAGING Fields. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>o</code> | <code>O</code>&nbsp;<wbr>&nbsp;:<i>Other-Filtering </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>o</code> | <code>O</code>&nbsp;&nbsp;:<i>Other-Filtering </i></dt>
 <dd> You will be prompted for the selection criteria which then determines which tasks will be shown in the `current&#8217; window. Your criteria can be made case sensitive or case can be ignored. And you determine if top should include or exclude matching tasks. </dd>
 <p> See topic 5e. FILTERING in a window for details on these and additional related interactive commands. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>S</code>&nbsp;<wbr>&nbsp;:<i>Cumulative-Time-Mode</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>S</code>&nbsp;&nbsp;:<i>Cumulative-Time-Mode</i> toggle</dt>
 <dd> When Cumulative mode is <i>On</i>, each process is listed with the cpu time that it and its dead children have used. </dd>
 <p> When <i>Off</i>, programs that fork into many separate tasks will appear less demanding. For programs like `init&#8217; or a shell this is appropriate but for others, like compilers, perhaps not. Experiment with two task windows sharing the same sort field but with different `S&#8217; states and see which representation you prefer. </p>
 <p> After issuing this command, you&#8217;ll be informed of the new state of this toggle. If you wish to know in advance whether or not Cumulative mode is in effect, simply ask for help and view the window summary on the second line. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>u</code> | <code>U</code>&nbsp;<wbr>&nbsp;:<i>Show-Specific-User-Only </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>u</code> | <code>U</code>&nbsp;&nbsp;:<i>Show-Specific-User-Only </i></dt>
 <dd> You will be prompted for the<code> uid</code> or<code> name</code> of the user to display. The -u option matches on <code> effective</code> user whereas the -U option matches on<code> any</code> user (real, effective, saved, or filesystem). </dd>
 <p> Thereafter, in that task window only matching users will be shown, or possibly no processes will be shown. Prepending an exclamation point (`!&#8217;) to the user id or name instructs top to display only processes with users not matching the one provided. </p>
 <p> Different task windows can be used to filter different users. Later, if you wish to monitor all users again in the `current&#8217; window, re-issue this command but just press &lt;Enter&gt; at the prompt. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>V</code>&nbsp;<wbr>&nbsp;:<i>Forest-View-Mode</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>V</code>&nbsp;&nbsp;:<i>Forest-View-Mode</i> toggle</dt>
 <dd> In this mode, processes are reordered according to their parents and the layout of the COMMAND column resembles that of a tree. In forest view mode it is still possible to toggle between program name and command line (see the `c&#8217; interactive command) or between processes and threads (see the `H&#8217; interactive command). </dd>
 <p> <code>Note</code>: Typing any key affecting the sort order will exit forest view mode in the `current&#8217; window. See topic 4c. TASK AREA Commands, SORTING for information on those keys. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>v</code>&nbsp;<wbr>&nbsp;:<i>Hide/Show-Children</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>v</code>&nbsp;&nbsp;:<i>Hide/Show-Children</i> toggle</dt>
 <dd> When in forest view mode, this key serves as a toggle to collapse or expand the children of a parent. </dd>
 <p> The toggle is applied against the first (topmost) process in the `current&#8217; window. See topic 5c. SCROLLING a Window for additional information regarding vertical scrolling. </p>
 <p> If the target process has not forked any children, this key has no effect. It also has no effect when not in forest view mode. </p>
 </dl>
 <p> <code>SIZE</code> of task window </p>
 <dl>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>i</code>&nbsp;<wbr>&nbsp;:<i>Idle-Process</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>i</code>&nbsp;&nbsp;:<i>Idle-Process</i> toggle</dt>
 <dd> Displays all tasks or just active tasks. When this toggle is <i>Off</i>, tasks that have not used any CPU since the last update will not be displayed. However, due to the granularity of the %CPU and TIME+ fields, some processes may still be displayed that<i> appear</i> to have used<i> no</i> CPU. </dd>
 <p> If this command is applied to the last task display when in alternate-display mode, then it will not affect the window&#8217;s size, as all prior task displays will have already been painted. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>n</code> | <code>#</code>&nbsp;<wbr>&nbsp;:<i>Set-Maximum-Tasks </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>n</code> | <code>#</code>&nbsp;&nbsp;:<i>Set-Maximum-Tasks </i></dt>
 <dd> You will be prompted to enter the number of tasks to display. The lessor of your number and available screen rows will be used. </dd>
 <p> When used in alternate-display mode, this is the command that gives you precise control over the size of each currently visible task display, except for the very last. It will not affect the last window&#8217;s size, as all prior task displays will have already been painted. </p>
 <p> <code>Note</code>: If you wish to increase the size of the last visible task display when in alternate-display mode, simply decrease the size of the task display(s) above it. </p>
 </dl>
 <p> <code>SORTING</code> of task window </p>
 <dl>
-<dt>
-</dt><dd> For compatibility, this top supports most of the former top sort keys. Since this is primarily a service to former top users, these commands do not appear on any help screen. </dd>
+<dd> For compatibility, this top supports most of the former top sort keys. Since this is primarily a service to former top users, these commands do not appear on any help screen. </dd>
 <pre>
      <i> command   sorted-field                  supported </i>
       A         start time (non-display)     <code> No </code>
@@ -682,19 +679,19 @@ Private | Shared 1 | 2 Anonymous.stack |
 </pre>
 <p> Before using any of the following sort provisions, top suggests that you temporarily turn on column highlighting using the `x&#8217; interactive command. That will help ensure that the actual sort environment matches your intent. </p>
 <p> The following interactive commands will<code> only</code> be honored when the current sort field is<code> visible</code>. The sort field might<i> not</i> be visible because:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;1)&nbsp;there is insufficient<i>&nbsp;Screen Width&nbsp;</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;2)&nbsp;the&nbsp;`f&#8217;&nbsp;interactive command turned it&nbsp;<i>Off</i> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1)&nbsp;there is insufficient<i>&nbsp;Screen Width&nbsp;</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2)&nbsp;the&nbsp;`f&#8217;&nbsp;interactive command turned it&nbsp;<i>Off</i> </p>
 <dl>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>&lt;</code>&nbsp;<wbr>&nbsp;:<i>Move-Sort-Field-Left </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>&lt;</code>&nbsp;&nbsp;:<i>Move-Sort-Field-Left </i></dt>
 <dd> Moves the sort column to the left unless the current sort field is the first field being displayed. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>&gt;</code>&nbsp;<wbr>&nbsp;:<i>Move-Sort-Field-Right </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>&gt;</code>&nbsp;&nbsp;:<i>Move-Sort-Field-Right </i></dt>
 <dd> Moves the sort column to the right unless the current sort field is the last field being displayed. </dd>
 </dl>
 <p> The following interactive commands will<code> always</code> be honored whether or not the current sort field is visible. </p>
 <dl>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>f</code> | <code>F</code>&nbsp;<wbr>&nbsp;:<i>Fields-Management </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>f</code> | <code>F</code>&nbsp;&nbsp;:<i>Fields-Management </i></dt>
 <dd> These keys display a separate screen where you can change which field is used as the sort column, among other functions. This can be a convenient way to simply verify the current sort field, when running top with column highlighting turned <i>Off</i>. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>R</code>&nbsp;<wbr>&nbsp;:<i>Reverse/Normal-Sort-Field</i> toggle</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>R</code>&nbsp;&nbsp;:<i>Reverse/Normal-Sort-Field</i> toggle</dt>
 <dd> Using this interactive command you can alternate between high-to-low and low-to-high sorts. </dd>
 </dl>
 <p> <code>Note</code>: Field sorting uses internal values, not those in column display. Thus, the TTY and WCHAN fields will violate strict ASCII collating sequence.</dl>
@@ -728,22 +725,22 @@ Private | Shared 1 | 2 Anonymous.stack |
 </dl>
 <h3>5b. COMMANDS for Windows</h3>
 <dl>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>&#8211;</code> | <code>_</code>&nbsp;<wbr>&nbsp;:<i>Show/Hide-Window(s)</i> toggles</dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>--</code> | <code>_</code>&nbsp;&nbsp;:<i>Show/Hide-Window(s)</i> toggles</dt>
 <dd> The `-&#8216; key turns the `current&#8217; window&#8217;s task display <i>On</i> and <i>Off</i>. When <i>On</i>, that task area will show a minimum of the columns header you&#8217;ve established with the `f&#8217; interactive command. It will also reflect any other task area options/toggles you&#8217;ve applied yielding zero or more tasks. </dd>
 <p> The `_&#8217; key does the same for all task displays. In other words, it switches between the currently visible task display(s) and any task display(s) you had toggled <i>Off</i>. If all 4 task displays are currently visible, this interactive command will leave the summary area as the only display element. </p>
-<dt>*&nbsp;<wbr>&nbsp;<code>=</code> | <code>+</code>&nbsp;<wbr>&nbsp;:<i>Equalize/Reset-Window(s) </i></dt>
+<dt>*&nbsp;&nbsp;<code>=</code> | <code>+</code>&nbsp;&nbsp;:<i>Equalize/Reset-Window(s) </i></dt>
 <dd> The `=&#8217; key forces the `current&#8217; window&#8217;s task display to be visible. It also reverses any active `i&#8217; (idle tasks), `n&#8217; (max tasks), `u/U&#8217; (user filter), `o/O&#8217; (other filter), `v&#8217; (hide children), `L&#8217; (locate) and `!&#8217; (combine cpus) commands. Also, if the window had been scrolled, it will be reset with this command. See topic 5c. SCROLLING a Window for additional information regarding vertical and horizontal scrolling. </dd>
 <p> The `+&#8217; key does the same for all windows. The four task displays will reappear, evenly balanced, while retaining any customizations previously applied beyond those noted for the `=&#8217; command toggle. </p>
-<dt>*&nbsp;<wbr>&nbsp;<code>A</code>&nbsp;<wbr>&nbsp;:<i>Alternate-Display-Mode</i> toggle</dt>
+<dt>*&nbsp;&nbsp;<code>A</code>&nbsp;&nbsp;:<i>Alternate-Display-Mode</i> toggle</dt>
 <dd> This command will switch between full-screen mode and alternate-display mode. </dd>
 <p> The first time you issue this command, all four task displays will be shown. Thereafter when you switch modes, you will see only the task display(s) you&#8217;ve chosen to make visible. </p>
-<dt>*&nbsp;<wbr>&nbsp;<code>a</code> | <code>w</code>&nbsp;<wbr>&nbsp;:<i>Next-Window-Forward/Backward </i></dt>
+<dt>*&nbsp;&nbsp;<code>a</code> | <code>w</code>&nbsp;&nbsp;:<i>Next-Window-Forward/Backward </i></dt>
 <dd> This will change the `current&#8217; window, which in turn changes the window to which commands are directed. These keys act in a circular fashion so you can reach any desired window using either key. </dd>
 <p> Assuming the window name is visible (you have not toggled `l&#8217; <i>Off</i>), whenever the `current&#8217; window name loses its emphasis/color, that&#8217;s a reminder the task display is <i>Off</i> and many commands will be restricted. </p>
-<dt>*&nbsp;<wbr>&nbsp;<code>g</code>&nbsp;<wbr>&nbsp;:<i>Choose-Another-Window/Field-Group </i></dt>
+<dt>*&nbsp;&nbsp;<code>g</code>&nbsp;&nbsp;:<i>Choose-Another-Window/Field-Group </i></dt>
 <dd> You will be prompted to enter a number between 1 and 4 designating the field group which should be made the `current&#8217; window. </dd>
 <p> In full-screen mode, this command is necessary to alter the `current&#8217; window. In alternate-display mode, it is simply a less convenient alternative to the `a&#8217; and `w&#8217; commands. </p>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>G</code>&nbsp;<wbr>&nbsp;:<i>Change-Window/Field-Group-Name </i></dt>
+<dt>&nbsp;&nbsp;&nbsp;<code>G</code>&nbsp;&nbsp;:<i>Change-Window/Field-Group-Name </i></dt>
 <dd> You will be prompted for a new name to be applied to the `current&#8217; window. It does not require that the window name be visible (the `l&#8217; toggle to be <i>On</i>). </dd>
 <dt>*</dt>
 <dd> The interactive commands shown with an asterisk (`*&#8217;) have use beyond alternate-display mode. </dd>
@@ -756,20 +753,20 @@ Private | Shared 1 | 2 Anonymous.stack |
 <h3>5c. SCROLLING a Window</h3>
 <p> Typically a task window is a partial view into a systems&#8217;s total tasks/threads which shows only some of the available fields/columns. With these scrolling keys, you can move that view vertically or horizontally to reveal any desired task or column. </p>
 <dl>
-<dt><code>Up</code>,<code>PgUp</code>&nbsp;<wbr>&nbsp;:<i>Scroll-Tasks </i></dt>
+<dt><code>Up</code>,<code>PgUp</code>&nbsp;&nbsp;:<i>Scroll-Tasks </i></dt>
 <dd> Move the view up toward the first task row, until the first task is displayed at the top of the `current&#8217; window. The <i>Up</i> arrow key moves a single line while <i>PgUp</i> scrolls the entire window. </dd>
-<dt><code>Down</code>,<code>PgDn</code>&nbsp;<wbr>&nbsp;:<i>Scroll-Tasks </i></dt>
+<dt><code>Down</code>,<code>PgDn</code>&nbsp;&nbsp;:<i>Scroll-Tasks </i></dt>
 <dd> Move the view down toward the last task row, until the last task is the only task displayed at the top of the `current&#8217; window. The <i>Down</i> arrow key moves a single line while <i>PgDn</i> scrolls the entire window. </dd>
-<dt><code>Left</code>,<code>Right</code>&nbsp;<wbr>&nbsp;:<i>Scroll-Columns </i></dt>
+<dt><code>Left</code>,<code>Right</code>&nbsp;&nbsp;:<i>Scroll-Columns </i></dt>
 <dd> Move the view of displayable fields horizontally one column at a time. </dd>
 <p> <code>Note</code>: As a reminder, some fields/columns are not fixed-width but allocated all remaining screen width when visible. When scrolling right or left, that feature may produce some unexpected results initially. </p>
 <p> Additionally, there are special provisions for any variable width field when positioned as the last displayed field. Once that field is reached via the right arrow key, and is thus the only column shown, you can continue scrolling horizontally within such a field. See the `C&#8217; interactive command below for additional information. </p>
-<dt><code>Home</code>&nbsp;<wbr>&nbsp;:<i>Jump-to-Home-Position </i></dt>
+<dt><code>Home</code>&nbsp;&nbsp;:<i>Jump-to-Home-Position </i></dt>
 <dd> Reposition the display to the un-scrolled coordinates. </dd>
-<dt><code>End</code>&nbsp;<wbr>&nbsp;:<i>Jump-to-End-Position </i></dt>
+<dt><code>End</code>&nbsp;&nbsp;:<i>Jump-to-End-Position </i></dt>
 <dd> Reposition the display so that the rightmost column reflects the last displayable field and the bottom task row represents the last task. </dd>
 <p> <code>Note</code>: From this position it is still possible to scroll<i> down</i> and<i> right</i> using the arrow keys. This is true until a single column and a single task is left as the only display element. </p>
-<dt><code>C</code>&nbsp;<wbr>&nbsp;:<i>Show-scroll-coordinates</i> toggle</dt>
+<dt><code>C</code>&nbsp;&nbsp;:<i>Show-scroll-coordinates</i> toggle</dt>
 <dd> Toggle an informational message which is displayed whenever the message line is not otherwise being used. That message will take one of two forms depending on whether or not a variable width column has also been scrolled. </dd>
 <pre>
   <code>scroll coordinates: y = n/n (tasks), x = n/n (fields)</code>
@@ -789,11 +786,11 @@ Private | Shared 1 | 2 Anonymous.stack |
 <h3>5d. SEARCHING in a Window</h3>
 <p> You can use these interactive commands to locate a task row containing a particular value. </p>
 <dl>
-<dt><code>L</code>&nbsp;<wbr>&nbsp;:<i>Locate-a-string</i></dt>
+<dt><code>L</code>&nbsp;&nbsp;:<i>Locate-a-string</i></dt>
 <dd> You will be prompted for the case-sensitive string to locate starting from the current window coordinates. There are no restrictions on search string content. </dd>
 <p> Searches are not limited to values from a single field or column. All of the values displayed in a task row are allowed in a search string. You may include spaces, numbers, symbols and even forest view artwork. </p>
 <p> Keying &lt;Enter&gt; with no input will effectively disable the `&amp;&#8217; key until a new search string is entered. </p>
-<dt><code>&amp;</code>&nbsp;<wbr>&nbsp;:<i>Locate-next</i></dt>
+<dt><code>&amp;</code>&nbsp;&nbsp;:<i>Locate-next</i></dt>
 <dd> Assuming a search string has been established, top will attempt to locate the next occurrence. </dd>
 </dl>
 <p> When a match is found, the current window is repositioned vertically so the task row containing that string is first. The scroll coordinates message can provide confirmation of such vertical repositioning (see the `C&#8217; interactive command). Horizontal scrolling, however, is never altered via searching. </p>
@@ -819,40 +816,31 @@ Private | Shared 1 | 2 Anonymous.stack |
 <dl>
 <dl>
 <dt>1. field names are case sensitive and spelled as in the header</dt>
-<dd>
-</dd><dt>2. selection values need not comprise the full displayed field</dt>
-<dd>
-</dd><dt>3. a selection is either case insensitive or sensitive to case</dt>
-<dd>
-</dd><dt>4. the default is inclusion, prepending `!&#8217; denotes exclusions</dt>
-<dd>
-</dd><dt>5. multiple selection criteria can be applied to a task window</dt>
-<dd>
-</dd><dt>6. inclusion and exclusion criteria can be used simultaneously</dt>
-<dd>
-</dd><dt>7. the 1 equality and 2 relational filters can be freely mixed</dt>
-<dd>
-</dd><dt>8. separate unique filters are maintained for each task window</dt>
-<dd>
-</dd></dl>
+<dt>2. selection values need not comprise the full displayed field</dt>
+<dt>3. a selection is either case insensitive or sensitive to case</dt>
+<dt>4. the default is inclusion, prepending `!&#8217; denotes exclusions</dt>
+<dt>5. multiple selection criteria can be applied to a task window</dt>
+<dt>6. inclusion and exclusion criteria can be used simultaneously</dt>
+<dt>7. the 1 equality and 2 relational filters can be freely mixed</dt>
+<dt>8. separate unique filters are maintained for each task window</dt>
+</dl>
 <p> If a field is not turned on or is not currently in view, then your selection criteria will not affect the display. Later, should a filtered field become visible, the selection criteria will then be applied.</dl>
 <p> <code>Keyboard Summary</code></p>
 <dl>
-<dt>&nbsp;<wbr>&nbsp;<code>o</code>&nbsp;<wbr>&nbsp;:<i>Other-Filter</i> (lower case)</dt>
+<dt>&nbsp;&nbsp;<code>o</code>&nbsp;&nbsp;:<i>Other-Filter</i> (lower case)</dt>
 <dd> You will be prompted to establish a filter that <code>ignores case</code> when matching. </dd>
-<dt>&nbsp;<wbr>&nbsp;<code>O</code>&nbsp;<wbr>&nbsp;:<i>Other-Filter</i> (upper case)</dt>
+<dt>&nbsp;&nbsp;<code>O</code>&nbsp;&nbsp;:<i>Other-Filter</i> (upper case)</dt>
 <dd> You will be prompted to establish a <code>case sensitive</code> filter. </dd>
-<dt>&nbsp;<code>^O</code>&nbsp;<wbr>&nbsp;:<i>Show-Active-Filters</i> (Ctrl key + `o&#8217;)</dt>
+<dt>&nbsp;<code>^O</code>&nbsp;&nbsp;:<i>Show-Active-Filters</i> (Ctrl key + `o&#8217;)</dt>
 <dd> This can serve as a reminder of which filters are active in the `current&#8217; window. A summary will be shown on the message line until you press the &lt;Enter&gt; key. </dd>
-<dt>&nbsp;<wbr>&nbsp;<code>=</code>&nbsp;<wbr>&nbsp;:<i>Reset-Filtering</i> in current window</dt>
+<dt>&nbsp;&nbsp;<code>=</code>&nbsp;&nbsp;:<i>Reset-Filtering</i> in current window</dt>
 <dd> This clears all of your selection criteria in the `current&#8217; window. It also has additional impact so please see topic 4a. GLOBAL Commands. </dd>
-<dt>&nbsp;<wbr>&nbsp;<code>+</code>&nbsp;<wbr>&nbsp;:<i>Reset-Filtering</i> in all windows</dt>
+<dt>&nbsp;&nbsp;<code>+</code>&nbsp;&nbsp;:<i>Reset-Filtering</i> in all windows</dt>
 <dd> This clears the selection criteria in all windows, assuming you are in alternate-display mode. As with the `=&#8217; interactive command, it too has additional consequences so you might wish to see topic 5b. COMMANDS for Windows. </dd>
 </dl>
 <p> <code>Input Requirements</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> When prompted for selection criteria, the data you provide must take one of two forms. There are 3 required pieces of information, with a 4th as optional. These examples use spaces for clarity but your input generally would not. </p>
 <pre>
         #1           <code>#2</code>  #3              ( required )
@@ -866,8 +854,7 @@ Private | Shared 1 | 2 Anonymous.stack |
 <p> If your filtered results appear suspect, simply altering justification or scaling may yet achieve the desired objective. See the `j&#8217;, `J&#8217; and `e&#8217; interactive commands for additional information.</dd></dl>
 <p> <code>Potential Problems</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> These <code>GROUP</code> filters could produce the exact same results or the second one might not display anything at all, just a blank task window. </p>
 <pre>
      GROUP=root        ( only the same results when )
@@ -885,8 +872,7 @@ Private | Shared 1 | 2 Anonymous.stack |
 </dd></dl>
 <p> <code>Potential Solutions</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> These examples illustrate how Other Filtering can be creatively applied to achieve almost any desired result. Single quotes are sometimes shown to delimit the spaces which are part of a filter or to represent a request for status (^O) accurately. But if you used them with if-values in real life, no matches would be found. </p>
 <p> Assuming field <code>nTH</code> is displayed, the first filter will result in only multi-threaded processes being shown. It also reminds us that a trailing space is part of every displayed field. The second filter achieves the exact same results with less typing. </p>
 <pre>
@@ -1036,7 +1022,7 @@ Private | Shared 1 | 2 Anonymous.stack |
 <dt>&bull;</dt>
 <dd> Display all 4 windows and make sure that 1:Def is the `current&#8217; window. Then, keep increasing window size with the `n&#8217; interactive command until all the other task displays are &quot;pushed out of the nest&quot;. </dd>
 <p> When they&#8217;ve all been displaced, toggle between all visible/invisible windows using the `_&#8217; command toggle. Then ponder this: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;is top fibbing or telling honestly your imposed truth? </p>
+<p>&nbsp;&nbsp;&nbsp;is top fibbing or telling honestly your imposed truth? </p>
 </dl>
 <h3>7d. The Ol&#8217; Switcheroo</h3>
 <p> This stupid trick works best without alternate-display mode, since justification is active on a per window basis. </p>
@@ -1046,8 +1032,8 @@ Private | Shared 1 | 2 Anonymous.stack |
 <p> Then use the up/down arrow keys to position the display so that some truncated command lines are shown (`+&#8217; in last position). You may have to resize your xterm to produce truncation. </p>
 <p> Lastly, use the `j&#8217; command toggle to make the COMMAND column right justified. </p>
 <p> Now use the right arrow key to reach the COMMAND column. Continuing with the right arrow key, watch closely the direction of travel for the command lines being shown. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;some lines travel left, while others travel right </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;eventually all lines will Switcheroo, and move right </p>
+<p>&nbsp;&nbsp;&nbsp;some lines travel left, while others travel right </p>
+<p>&nbsp;&nbsp;&nbsp;eventually all lines will Switcheroo, and move right </p>
 </dl>
 <h2>8. BUGS</h2>
 <p> Please send bug reports to </p>

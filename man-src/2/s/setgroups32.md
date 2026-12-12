@@ -17,10 +17,10 @@ description: "getgroups, setgroups – get/set list of supplementary group IDs"
 <p> <code>int setgroups(size_t </code><i>size</i><code>, const gid_t *</code><i>list</i><code>);</code> </p>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>setgroups</code>():<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Since glibc 2.19:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Glibc 2.19 and earlier:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_BSD_SOURCE</p>
+&nbsp;&nbsp;&nbsp;&nbsp;Since glibc 2.19:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Glibc 2.19 and earlier:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_BSD_SOURCE</p>
 <h2>DESCRIPTION</h2>
 <p> <code>getgroups</code>() returns the supplementary group IDs of the calling process in <i>list</i>. The argument <i>size</i> should be set to the maximum number of items that can be stored in the buffer pointed to by <i>list</i>. If the calling process is a member of more than <i>size</i> supplementary groups, then an error results. </p>
 <p> It is unspecified whether the effective group ID of the calling process is included in the returned list. (Thus, an application should also call <code><a href="/docs/linux/man/2-getegid/">getegid</a></code>(2) and add or remove the resulting value.) </p>

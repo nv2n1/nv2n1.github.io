@@ -10,7 +10,7 @@ description: "smokeping – Commandline tool for SmokePing"
 
 <p> smokeping &#8211; Commandline tool for SmokePing </p>
 <h2>SYNOPSIS</h2>
-<p> <code>smokeping</code> [ <code>&#8211;email</code> | <code>&#8211;makepod</code> | <code>&#8211;version</code> | <code>&#8211;restart</code> ] </p>
+<p> <code>smokeping</code> [ <code>--email</code> | <code>--makepod</code> | <code>--version</code> | <code>--restart</code> ] </p>
 <pre><code>
  Options:
  --man[=x]    Show the manpage for the program (or for probe x, if specified)
@@ -45,8 +45,8 @@ description: "smokeping – Commandline tool for SmokePing"
 </code></pre>
 <h2>DESCRIPTION</h2>
 <p> The <code>smokeping</code> tool is the commandline part of the SmokePing system. Its main function is to run as a daemon and send Pings to all the Targets you have specified in the Config file. When you call <code>smokeping</code> without arguments it will start as a daemon and do its work. </p>
-<p> If called with an argument, then further functions can be activated, as seen in the Synopsis above. The <code>&#8211;email</code> function is explained in the documentation on the config file. </p>
-<p> The <code>&#8211;filter</code> option allows you to run the daemon on a big config file, but have the config file filtered and only measure the entries that pass the filter. This is useful for remote measurement. Run Smokeping with two exclusive filters in two locations and rsync the rrds back to the webserver host where you run the cgi. Filters act on the section names in the config file. Multiple section names are concatenated with <code>/</code> like path names: </p>
+<p> If called with an argument, then further functions can be activated, as seen in the Synopsis above. The <code>--email</code> function is explained in the documentation on the config file. </p>
+<p> The <code>--filter</code> option allows you to run the daemon on a big config file, but have the config file filtered and only measure the entries that pass the filter. This is useful for remote measurement. Run Smokeping with two exclusive filters in two locations and rsync the rrds back to the webserver host where you run the cgi. Filters act on the section names in the config file. Multiple section names are concatenated with <code>/</code> like path names: </p>
 <pre>
  *** targets ***
  + A
@@ -67,7 +67,7 @@ description: "smokeping – Commandline tool for SmokePing"
 <pre>
  --filter=/A
 </pre>
-<p> Filters follow regular expression syntax. The are always anchored at the tip of the string. by adding a <code>!</code> to the front of the filter string you negate it. Matching entries will be excluded from monitoring. Multiple <code>&#8211;filter</code> arguments can be used to assemble complex filters: </p>
+<p> Filters follow regular expression syntax. The are always anchored at the tip of the string. by adding a <code>!</code> to the front of the filter string you negate it. Matching entries will be excluded from monitoring. Multiple <code>--filter</code> arguments can be used to assemble complex filters: </p>
 <pre>
   --filter=/A --filter=/B
 </pre>
@@ -76,7 +76,7 @@ description: "smokeping – Commandline tool for SmokePing"
   --filter=/A --filter=/B --filter=!/B/C
 </pre>
 <p> would include all but /B/C. </p>
-<p> The <code>&#8211;makepod</code> does get used internally to produce the documentation on the SmokePing configuration file. </p>
+<p> The <code>--makepod</code> does get used internally to produce the documentation on the SmokePing configuration file. </p>
 <p> Please refer to the installation document for detailed setup instructions.</p>
 <h2>SETUP</h2>
 <p> When installing SmokePing, this file has to be adjusted to fit your local system. Three paths have to be entered. </p>

@@ -4,6 +4,7 @@ name: "databaseintro"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-databaseintro/"
+description: "databaseintro(1) Linux manual page"
 ---
 
 <h2>Database management in GRASS GIS</h2>
@@ -20,10 +21,8 @@ url: "/docs/linux/man/1-databaseintro/"
 <p> Further conversion tools:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd> MDB Tools: Convert MS-Access data to SQL, DBF, etc.</dd>
-<dt>
-</dt><dd> Openoffice.org with SQL Databases</dd></dl>
+<dd> MDB Tools: Convert MS-Access data to SQL, DBF, etc.</dd>
+<dd> Openoffice.org with SQL Databases</dd></dl>
 </dl>
 <h3>SQL commands</h3>
 <p> GRASS supports to main SQL operations, execution of an SQL statement (db.execute) and selection of data from a table (db.select). See the SQL help page for examples.</p>
@@ -33,16 +32,11 @@ url: "/docs/linux/man/1-databaseintro/"
 <p> Specific commands are explained on the individual driver pages (these pages are only available if driver was compiled in this installation):</p>
 <dl>
 <dl>
-<dt>
-</dt><dd> DBF: see DBF page</dd>
-<dt>
-</dt><dd> SQLite: SQLite page</dd>
-<dt>
-</dt><dd> mySQL: meSQL pages</dd>
-<dt>
-</dt><dd> ODBC: ODBC page (connect to Oracle, etc.)</dd>
-<dt>
-</dt><dd> PostgreSQL: PostgreSQL and PostGIS page</dd></dl>
+<dd> DBF: see DBF page</dd>
+<dd> SQLite: SQLite page</dd>
+<dd> mySQL: meSQL pages</dd>
+<dd> ODBC: ODBC page (connect to Oracle, etc.)</dd>
+<dd> PostgreSQL: PostgreSQL and PostGIS page</dd></dl>
 </dl>
 <h3>Metadata</h3>
 <p> All columns for a given table are listed with db.columns. The command db.describe describes a table in detail. To list all available tables for a given database, run db.tables.</p>
@@ -54,10 +48,8 @@ url: "/docs/linux/man/1-databaseintro/"
 <h3>See also</h3>
 <dl>
 <dl>
-<dt>
-</dt><dd> Introduction to GRASS vector map processing</dd>
-<dt>
-</dt><dd> Introduction to GRASS raster map processing</dd></dl>
+<dd> Introduction to GRASS vector map processing</dd>
+<dd> Introduction to GRASS raster map processing</dd></dl>
 </dl>
 <p> Main index &#8211; database index &#8211; full index </p>
 <p> <i>Last changed: $Date: 2008-02-10 18:09:01 +0100 (Sun, 10 Feb 2008) $</i> </p>

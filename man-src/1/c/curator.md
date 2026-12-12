@@ -10,41 +10,41 @@ description: "curator – manual page for curator, version 3.0.3"
 
 <p> curator &#8211; manual page for curator, version 3.0.3</p>
 <h2>SYNOPSIS</h2>
-<p> <code>curator</code> [<i>,OPTIONS/</i>] <i>,COMMAND /</i>[<i>,ARGS/</i>]&#8230;</p>
+<p> <code>curator</code> [<i>OPTIONS</i>] <i>COMMAND </i>[<i>ARGS</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Curator for Elasticsearch indices.</p>
 <dl>
 <dt>See <a rel="nofollow" href="http://elastic.co/guide/en/elasticsearch/client/curator/current">http://elastic.co/guide/en/elasticsearch/client/curator/current</a></dt>
-<dd></dd></dl>
+</dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;host</code> TEXT</dt>
+<dt><code>--host</code> TEXT</dt>
 <dd> Elasticsearch host.</dd>
-<dt><code>&#8211;url_prefix</code> TEXT</dt>
+<dt><code>--url_prefix</code> TEXT</dt>
 <dd> Elasticsearch http url prefix.</dd>
-<dt><code>&#8211;port</code> INTEGER</dt>
+<dt><code>--port</code> INTEGER</dt>
 <dd> Elasticsearch port.</dd>
-<dt><code>&#8211;use_ssl</code></dt>
+<dt><code>--use_ssl</code></dt>
 <dd> Connect to Elasticsearch through SSL.</dd>
-<dt><code>&#8211;http_auth</code> TEXT</dt>
+<dt><code>--http_auth</code> TEXT</dt>
 <dd> Use Basic Authentication ex: user:pass</dd>
-<dt><code>&#8211;timeout</code> INTEGER</dt>
+<dt><code>--timeout</code> INTEGER</dt>
 <dd> Connection timeout in seconds.</dd>
-<dt><code>&#8211;master-only</code></dt>
+<dt><code>--master-only</code></dt>
 <dd> Only operate on elected master node.</dd>
-<dt><code>&#8211;dry-run</code></dt>
+<dt><code>--dry-run</code></dt>
 <dd> Do not perform any changes.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Debug mode</dd>
-<dt><code>&#8211;loglevel</code> TEXT</dt>
+<dt><code>--loglevel</code> TEXT</dt>
 <dd> Log level</dd>
-<dt><code>&#8211;logfile</code> TEXT</dt>
+<dt><code>--logfile</code> TEXT</dt>
 <dd> log file</dd>
-<dt><code>&#8211;logformat</code> TEXT</dt>
+<dt><code>--logformat</code> TEXT</dt>
 <dd> Log output format [default|logstash].</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version and exit.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show this message and exit.</dd></dl>
 <h2>COMMANDS</h2>
 <dl>

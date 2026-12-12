@@ -13,8 +13,7 @@ description: "relay_create_buf – allocate and initialize a channel buffer"
 <h2>Arguments</h2>
 <p><i>chan</i></p>
 <dl>
-<dd>
-</dd><dd>the relay channel</dd></dl>
+<dd>the relay channel</dd></dl>
 <h2>Description</h2>
 <p>Returns channel buffer if successful, <code>NULL</code> otherwise.</p>
 <h2>Copyright</h2>

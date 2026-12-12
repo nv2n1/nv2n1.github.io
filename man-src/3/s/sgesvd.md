@@ -18,8 +18,7 @@ description: "sgesvd.f –"
 <p> <code> SGESVD computes the singular value decomposition (SVD) for GE matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SGESVD computes the singular value decomposition (SVD) of a real
  M-by-N matrix A, optionally computing the left and/or right singular
@@ -33,11 +32,10 @@ description: "sgesvd.f –"
  U and V are the left and right singular vectors of A.
  Note that the routine returns V**T, not V.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOBU</i> </dd>
+<dd> <i>JOBU</i> </dd>
 <pre>
           JOBU is CHARACTER*1
           Specifies options for computing all or part of the matrix U:
@@ -157,18 +155,16 @@ if INFO<br/>
                 did not converge to zero. See the description of WORK
                 above for details.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> April 2012</dd></dl>
+<dd> April 2012</dd></dl>
 <p> Definition at line 211 of file sgesvd.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -4,6 +4,7 @@ name: "smokeping_sorters_stddev"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_sorters_stddev/"
+description: "Smokeping::sorters::StdDev - Order the target charts by StdDev"
 ---
 
 Smokeping::sorters::StdDev - Order the target charts by StdDev 

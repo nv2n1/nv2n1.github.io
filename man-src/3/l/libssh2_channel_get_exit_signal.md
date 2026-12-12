@@ -5,6 +5,7 @@ name: "libssh2_channel_get_exit_signal"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libssh2_channel_get_exit_signal/"
+description: "libssh2_channel_get_exit_signal - get the remote exit signal"
 ---
 
 libssh2_channel_get_exit_signal - get the remote exit signal

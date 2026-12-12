@@ -15,7 +15,7 @@ description: "mkoctfile – Compile dynamic-load modules for GNU Octave"
 <p> <code>mkoctfile</code> is used to compile C, C++, or Fortran source code in to a dynamically loadable <i>.oct</i> file for <code><a href="/docs/linux/man/1-octave/">octave</a></code>(1).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>-?</code>, <code>--help</code></dt>
 <dd> Print help message.</dd>
 <dt><code>-I</code><i>dir</i></dt>
 <dd> Add include directory <i>dir</i> to compile commands.</dd>
@@ -37,23 +37,22 @@ description: "mkoctfile – Compile dynamic-load modules for GNU Octave"
 <dd> Pass flags to the compiler such as <code>-Wa,</code><i>OPTION</i>.</dd>
 <dt><code>-Wl,&#8230;</code></dt>
 <dd> Pass flags to the linker such as <code>-Wl,-rpath=&#8230;</code></dd>
-<dt><code>-M</code>,<code> &#8211;depend</code></dt>
+<dt><code>-M</code>,<code> --depend</code></dt>
 <dd> Generate dependency files (.d) for C and C++ source files.</dd>
 <dt><code>-c</code></dt>
 <dd> Compile but do not link.</dd>
-<dt><code>&#8211;link-stand-alone</code></dt>
+<dt><code>--link-stand-alone</code></dt>
 <dd> Link a stand-alone executable file.</dd>
-<dt><code>-s</code>,<code> &#8211;strip</code></dt>
+<dt><code>-s</code>,<code> --strip</code></dt>
 <dd> Strip the output file.</dd>
-<dt><code>&#8211;mex</code></dt>
+<dt><code>--mex</code></dt>
 <dd> Create a MEX file. Set the default output extension to <code>.mex</code>.</dd>
-<dt><code>-o </code><i>file</i>,<code> &#8211;output </code><i>file</i></dt>
+<dt><code>-o </code><i>file</i>,<code> --output </code><i>file</i></dt>
 <dd> Output file name. Default extension is <code>.oct</code> (or <code>.mex</code> if &#8211;mex is specified) unless linking a stand-alone executable.</dd>
-<dt><code>-p </code><i>VAR</i>,<code> &#8211;print </code><i>VAR</i></dt>
+<dt><code>-p </code><i>VAR</i>,<code> --print </code><i>VAR</i></dt>
 <dd> Print configuration variable <i>VAR</i>. Recognized variables are:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     ALL_CFLAGS                FFTW3F_LDFLAGS
     ALL_CXXFLAGS              FFTW3F_LIBS
@@ -80,13 +79,12 @@ description: "mkoctfile – Compile dynamic-load modules for GNU Octave"
     FFTW3_LIBS
 </pre>
 </dd></dl>
-<dt><code>-v</code>,<code> &#8211;verbose</code></dt>
+<dt><code>-v</code>,<code> --verbose</code></dt>
 <dd> Echo commands as they are executed.</dd>
 <dt><code>file</code></dt>
 <dd> Compile or link file. Recognized file types are</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
    .c    C source
    .cc   C++ source

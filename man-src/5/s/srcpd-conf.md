@@ -9,7 +9,7 @@ description: "srcpd.conf – The configuration file for the srcpd deamon"
 
 <p>srcpd.conf &#8211; The configuration file for the srcpd deamon</p>
 <h2>Description</h2>
-<p>The file <i>/etc/srcpd.conf</i> is used by the <code> srcpd (8)</code>. This file contains the runtime configuration for the deamon and it&#8217;s connection(s) to model railroad system. See <code>srcpd&nbsp;<wbr>(8)</code> for instruction how to use the daemon. </p>
+<p>The file <i>/etc/srcpd.conf</i> is used by the <code> srcpd (8)</code>. This file contains the runtime configuration for the deamon and it&#8217;s connection(s) to model railroad system. See <code>srcpd&nbsp;(8)</code> for instruction how to use the daemon. </p>
 <h2>Default Configuration File</h2>
 <p>The default file is shipped as with the srcpd and contains both default settings and an example bus configuration. </p>
 <dl>
@@ -113,17 +113,17 @@ description: "srcpd.conf – The configuration file for the srcpd deamon"
 <h3>ddl</h3>
 <p>Digital Direct for Linux (DDL) via serial line (RS232). With this module the PC is enabled to generate a digital control voltage for Maerklin/Motorola (MM) and/or NMRA/DCC using the serial interface (RS232) hardware. Output lines TxD and GND are used by this feature and must be connected to booster inputs properly. </p>
 <p> This module exposes optimal signal performance if special user rights for the <i>srcpd</i> are applied. It is recommended especially for Maerklin/Motorola users to configure a system user <i>srcpd</i> and a group <i>srcpd</i> with these command lines: </p>
-<p>$&nbsp;<wbr>addgroup &#8211;system srcpd<br/>
-$&nbsp;<wbr>adduser &#8211;system &#8211;no-create-home &#8211;ingroup srcpd srcpd </p>
+<p>$&nbsp;addgroup &#8211;system srcpd<br/>
+$&nbsp;adduser &#8211;system &#8211;no-create-home &#8211;ingroup srcpd srcpd </p>
 <p> In order to increase the realtime priority for this user the system file <i>/etc/security/limits.conf</i> must be edited to add following line: </p>
-<p>&nbsp;<wbr>srcpd&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>rtprio&nbsp;<wbr>&nbsp;<wbr>99 </p>
+<p>&nbsp;srcpd&nbsp;&nbsp;&#8211;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rtprio&nbsp;&nbsp;99 </p>
 <p> According to these measures the configuration file must be adapted as follows: </p>
-<p>&nbsp;<wbr>&lt;server&gt;<br/>
+<p>&nbsp;&lt;server&gt;<br/>
 &#8230;<br/>
 &lt;username&gt;srcpd&lt;/username&gt;<br/>
 &lt;groupname&gt;srcpd&lt;/groupname&gt;<br/>
 &#8230;<br/>
-&nbsp;<wbr>&lt;/server&gt; </p>
+&nbsp;&lt;/server&gt; </p>
 <dl>
 <dt>number_ga</dt>
 <dd>Maximum usable decoder address number for generic accessory devices (GA). The default value is <i>324</i>. </dd>
@@ -422,6 +422,6 @@ $&nbsp;<wbr>adduser &#8211;system &#8211;no-create-home &#8211;ingroup srcpd src
 <h2>Files</h2>
 <p><i>/etc/srcpd.conf</i></p>
 <h2>See Also</h2>
-<p><code>srcpd&nbsp;<wbr>(8)</code> </p>
+<p><code>srcpd&nbsp;(8)</code> </p>
 <h2>Authors</h2>
 <p>This man page was written by Matthias Trute (mtrute [at] users.sourceforge.net), Frank Schimschke (schmischi [at] users.sourceforge.net) and Guido Scholz (gscholz [at] users.sourceforge.net).</p>

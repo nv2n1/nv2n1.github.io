@@ -5,6 +5,7 @@ name: "helpztags"
 section: "1"
 letter: "h"
 url: "/docs/linux/man/1-helpztags/"
+description: "helpztags - generate the help tags file for directory"
 ---
 
 helpztags - generate the help tags file for directory 

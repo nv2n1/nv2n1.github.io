@@ -21,7 +21,7 @@ description: "dtpmqrt.f –"
 <pre> DTPMQRT applies a real orthogonal matrix Q obtained from a 
  &quot;triangular-pentagonal&quot; real block reflector H to a general
  real matrix C, which consists of two blocks A and B.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>SIDE</i> </dd>
@@ -96,7 +96,7 @@ description: "dtpmqrt.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -126,7 +126,7 @@ description: "dtpmqrt.f –"
  If TRANS='T' and SIDE='L', C is on exit replaced with Q**T * C.
  If TRANS='N' and SIDE='R', C is on exit replaced with C * Q.
  If TRANS='T' and SIDE='R', C is on exit replaced with C * Q**T.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 216 of file dtpmqrt.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

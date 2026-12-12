@@ -4,6 +4,7 @@ name: "ovdb_monitor"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-ovdb_monitor/"
+description: "ovdb_monitor - Database maintenance"
 ---
 
 ovdb_monitor - Database maintenance

@@ -5,6 +5,7 @@ name: "perlhurd"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlhurd/"
+description: "perlhurd - Perl version 5 on Hurd"
 ---
 
 perlhurd - Perl version 5 on Hurd 

@@ -17,7 +17,7 @@ description: "proxytrack – proxy to serve content archived by httrack website 
 <dl>
 <dt><code>proxytrack proxy:8080 localhost:3130 /home/archives/example.com/hts-cache/new.zip</code></dt>
 <dd>
-&nbsp;<wbr>will launch the proxytrack proxy, listening to :8080, to deliver content archived in the&nbsp;<wbr>/home/archives/example.com/hts-cache/new.zip cache</dd></dl>
+&nbsp;will launch the proxytrack proxy, listening to :8080, to deliver content archived in the&nbsp;/home/archives/example.com/hts-cache/new.zip cache</dd></dl>
 <h2>ENVIRONMENT</h2>
 <h2>DIAGNOSTICS</h2>
 <p> Errors/Warnings are reported the console and standard error </p>

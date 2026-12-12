@@ -4,6 +4,7 @@ name: "stdchronosystem_clocknow"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronosystem_clocknow/"
+description: "std::chrono::system_clock::now - std::chrono::system_clock::now"
 ---
 
 std::chrono::system_clock::now - std::chrono::system_clock::now
@@ -47,8 +48,8 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Time to fill and iterate a vector of 1 ints : 2.43e-07 s 
-&nbsp;<wbr>&nbsp;Time to fill and iterate a vector of 100 ints : 4.1e-07 s 
-&nbsp;<wbr>&nbsp;Time to fill and iterate a vector of 10000 ints : 2.519e-05 s 
-&nbsp;<wbr>&nbsp;Time to fill and iterate a vector of 1000000 ints : 0.00207669 s 
-&nbsp;<wbr>&nbsp;Time to fill and iterate a vector of 100000000 ints : 0.423087 s
+&nbsp;&nbsp;Time to fill and iterate a vector of 1 ints : 2.43e-07 s 
+&nbsp;&nbsp;Time to fill and iterate a vector of 100 ints : 4.1e-07 s 
+&nbsp;&nbsp;Time to fill and iterate a vector of 10000 ints : 2.519e-05 s 
+&nbsp;&nbsp;Time to fill and iterate a vector of 1000000 ints : 0.00207669 s 
+&nbsp;&nbsp;Time to fill and iterate a vector of 100000000 ints : 0.423087 s

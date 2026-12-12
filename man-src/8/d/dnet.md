@@ -23,23 +23,17 @@ description: "dnet – dumb networking library test program"
 <h3>Packet encapsulation commands</h3>
 <dl>
 <dt> <code>eth</code> [<code>type </code><i>type </i> ] [<code>src </code><i>mac</i> ] [<code>dst </code><i>mac</i> ]</dt>
-<dd>
-</dd><dd>Prepend the data read from standard input with an Ethernet header on standard output. The Ethernet <i>type</i> may be specified as `arp&#8217; , `ip&#8217; , or as a hex, octal, or decimal number.</dd>
+<dd>Prepend the data read from standard input with an Ethernet header on standard output. The Ethernet <i>type</i> may be specified as `arp&#8217; , `ip&#8217; , or as a hex, octal, or decimal number.</dd>
 <dt> <code>arp</code> [<code>op </code><i>op</i> ] [<code>sha </code><i>mac</i> ] [<code>spa </code><i>host</i> ] [<code>tha </code><i>mac</i> ] [<code>tpa </code><i>host</i> ]</dt>
-<dd>
-</dd><dd>Prepend the data read from standard input with an ARP header on standard output. The ARP <i>op</i> may be specified as `req&#8217; , `rep&#8217; , `revreq&#8217; , `revrep&#8217; , or as a hex, octal, or decimal number.</dd>
+<dd>Prepend the data read from standard input with an ARP header on standard output. The ARP <i>op</i> may be specified as `req&#8217; , `rep&#8217; , `revreq&#8217; , `revrep&#8217; , or as a hex, octal, or decimal number.</dd>
 <dt> <code>ip</code> [<code>tos </code><i>num</i> ] [<code>id </code><i>num</i> ] [<code>off </code><i>offset</i> ] [<code>ttl </code><i>num</i> ] [<code>proto </code><i>protocol</i> ] [<code>src </code><i>host</i> ] -words [<code>dst </code><i>dst</i> ]</dt>
-<dd>
-</dd><dd>Prepend the data read from standard input with an IP header on standard output. The fragmentation <i>offset</i> may be specified as a decimal number (optionally concatenated with `+&#8217; to indicate more fragments) or as a hex number. The <i>protocol</i> may be specified by name, or as a hex, octal, or decimal number.</dd>
+<dd>Prepend the data read from standard input with an IP header on standard output. The fragmentation <i>offset</i> may be specified as a decimal number (optionally concatenated with `+&#8217; to indicate more fragments) or as a hex number. The <i>protocol</i> may be specified by name, or as a hex, octal, or decimal number.</dd>
 <dt> <code>icmp</code> [<code>type </code><i>num</i> ] [<code>code </code><i>num</i> ]</dt>
-<dd>
-</dd><dd>Prepend the data read from standard input with an ICMP header on standard output.</dd>
+<dd>Prepend the data read from standard input with an ICMP header on standard output.</dd>
 <dt> <code>tcp</code> [<code>sport </code><i>port</i> ] [<code>dport </code><i>port</i> ] [<code>flags </code><i>flags</i> ] [<code>seq </code><i>num</i> ] [<code>ack </code><i>num</i> ] [<code>win </code><i>num</i> ] [<code>urp </code><i>num</i> ]</dt>
-<dd>
-</dd><dd>Prepend the data read from standard input with a TCP header on standard output. A <i>port</i> may be specified by name or hex, octal, or decimal number. The TCP <i>flags</i> may be specified as some combination of the characters in the set `SAFRPU&#8217; or as a hex number.</dd>
+<dd>Prepend the data read from standard input with a TCP header on standard output. A <i>port</i> may be specified by name or hex, octal, or decimal number. The TCP <i>flags</i> may be specified as some combination of the characters in the set `SAFRPU&#8217; or as a hex number.</dd>
 <dt> <code>udp</code> [<code>sport </code><i>port</i> ] [<code>dport </code><i>port</i> ]</dt>
-<dd>
-</dd><dd>Prepend the data read from standard input with a UDP header on standard output. A <i>port</i> may be specified by name or hex, octal, or decimal number.</dd></dl>
+<dd>Prepend the data read from standard input with a UDP header on standard output. A <i>port</i> may be specified by name or hex, octal, or decimal number.</dd></dl>
 <h3>Packet transmission commands</h3>
 <dl>
 <dt><code>send </code>[<i>device</i> ]</dt>
@@ -57,15 +51,13 @@ description: "dnet – dumb networking library test program"
 <dt><code>fw show</code></dt>
 <dd>Display the kernel firewall ruleset.</dd>
 <dt> <code>fw add | delete</code> <i>action direction device </i> <i>protocol </i> <i>src </i>[: <i>port[-max]</i> ] <i>dst </i>[: <i>port[-max]</i> ] [<i>type </i>[/code] ]</dt>
-<dd>
-</dd><dd>Add a rule to or delete a rule from the active firewall ruleset. The <i>action</i> must be either `allow&#8217; or `block&#8217; The direction must be either `in&#8217; or `out&#8217; The <i>device</i> may specify an interface name, or `any&#8217; The <i>protocol</i> may be specified by name, or as a decimal number. For TCP and UDP protocols, a <i>port</i> (or range, if specified with a <i>max</i> value) may be specified in decimal and appended to the source and/or destination address. For ICMP, a <i>type</i> (and optional <i>code</i> may be specified in decimal.</dd>
+<dd>Add a rule to or delete a rule from the active firewall ruleset. The <i>action</i> must be either `allow&#8217; or `block&#8217; The direction must be either `in&#8217; or `out&#8217; The <i>device</i> may specify an interface name, or `any&#8217; The <i>protocol</i> may be specified by name, or as a decimal number. For TCP and UDP protocols, a <i>port</i> (or range, if specified with a <i>max</i> value) may be specified in decimal and appended to the source and/or destination address. For ICMP, a <i>type</i> (and optional <i>code</i> may be specified in decimal.</dd>
 <dt><code>intf show</code></dt>
 <dd>Display the configuration of all network interfaces.</dd>
 <dt><code>intf get </code><i>device</i></dt>
 <dd>Display the configuration for the interface specified by <i>device</i></dd>
 <dt> <code>intf set</code> <i>device</i> [<code>alias </code><i>host</i> ] [<code>dst </code><i>host</i> ] [<code>inet </code><i>host</i> ] [<code>link </code><i>mac</i> ] [<code>up | down</code> ] [<code>arp | noarp</code> ]</dt>
-<dd>
-</dd><dd>Configure the interface specified by <i>device</i></dd>
+<dd>Configure the interface specified by <i>device</i></dd>
 <dt><code>route show</code></dt>
 <dd>Display the kernel routing table.</dd>
 <dt><code>route get </code><i>dst</i></dt>

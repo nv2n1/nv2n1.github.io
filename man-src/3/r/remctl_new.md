@@ -4,6 +4,7 @@ name: "remctl_new"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-remctl_new/"
+description: "remctl_new - Create a new remctl client"
 ---
 
 remctl_new - Create a new remctl client

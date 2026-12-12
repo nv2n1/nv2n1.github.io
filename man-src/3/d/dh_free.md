@@ -26,7 +26,7 @@ description: "Diffie-Hellman functions –"
 <p> void <code>DH_set_default_method</code> (const DH_METHOD *meth) </p>
 <p> const DH_METHOD * <code>DH_get_default_method</code> (void) </p>
 <h2>Detailed Description</h2>
-<p>See the <code>DH &#8211; Diffie-Hellman key exchange</code> for description and examples.</p>
+<p>See the <code>DH -- Diffie-Hellman key exchange</code> for description and examples.</p>
 <h2>Function Documentation</h2>
 <h3>int DH_check_pubkey (const DH *dh, const BIGNUM *pub_key, int *codes)</h3>
 <p>Check that the public key is sane. </p>

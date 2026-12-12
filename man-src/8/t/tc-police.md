@@ -45,8 +45,7 @@ EXCEEDACT/NOTEXCEEDACT := {
 <dt><code>conform-exceed</code><i> EXCEEDACT</i>[<code>/</code><i>NOTEXCEEDACT</i>]</dt>
 <dd>Define how to handle packets which exceed or conform the configured bandwidth limit. Possible values are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>continue</dt>
 <dd>Don&#8217;t do anything, just continue with the next action in line.</dd>
 <dt>drop</dt>
@@ -66,8 +65,8 @@ EXCEEDACT/NOTEXCEEDACT := {
 <h2>Examples</h2>
 <p>A typical application of the police action is to enforce ingress traffic rate by dropping exceeding packets. Although better done on the sender&#8217;s side, especially in scenarios with lack of peer control (e.g. with dial-up providers) this is often the best one can do in order to keep latencies low under high load. The following establishes input bandwidth policing to 1mbit/s using the <code>ingress</code> qdisc and <code>u32</code> filter:</p>
 <dl>
-<dd># tc qdisc add dev eth0 handle ffff: ingress # tc filter add dev eth0 parent ffff: u32 \ <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>match u32 0 0 \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>police rate 1mbit burst 100k
+<dd># tc qdisc add dev eth0 handle ffff: ingress # tc filter add dev eth0 parent ffff: u32 \ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>match u32 0 0 \<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>police rate 1mbit burst 100k
 </dd></dl>
 <p> As an action can not live on it&#8217;s own, there always has to be a filter involved as link between qdisc and action. The example above uses <code>u32</code> for that, which is configured to effectively match any packet (passing it to the <code>police</code> action thereby). </p>
 <h2>See Also</h2>

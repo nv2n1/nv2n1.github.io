@@ -4,6 +4,7 @@ name: "basic_db_auth"
 section: "8"
 letter: "b"
 url: "/docs/linux/man/8-basic_db_auth/"
+description: "basic_db_auth - Database auth helper for Squid"
 ---
 
 <pre> basic_db_auth - Database auth helper for Squid</pre>
@@ -13,31 +14,31 @@ url: "/docs/linux/man/8-basic_db_auth/"
 <p>This program verifies username &amp; password to a database</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd>Write debug info to stderr.</dd>
-<dt><code>&#8211;dsn</code></dt>
+<dt><code>--dsn</code></dt>
 <dd>Database DSN. Default &#8220;DBI:mysql:database=squid&#8221;</dd>
-<dt><code>&#8211;user</code></dt>
+<dt><code>--user</code></dt>
 <dd>Database User</dd>
-<dt><code>&#8211;password</code></dt>
+<dt><code>--password</code></dt>
 <dd>Database password</dd>
-<dt><code>&#8211;table</code></dt>
+<dt><code>--table</code></dt>
 <dd>Database table. Default &#8220;passwd&#8221;.</dd>
-<dt><code>&#8211;usercol</code></dt>
+<dt><code>--usercol</code></dt>
 <dd>Username column. Default &#8220;user&#8221;.</dd>
-<dt><code>&#8211;passwdcol</code></dt>
+<dt><code>--passwdcol</code></dt>
 <dd>Password column. Default &#8220;password&#8221;.</dd>
-<dt><code>&#8211;cond</code></dt>
+<dt><code>--cond</code></dt>
 <dd>Condition, defaults to enabled=1. Specify 1 or &quot;&quot; for no condition If you use &#8211;joomla flag, this condition will be changed to block=0</dd>
-<dt><code>&#8211;plaintext</code></dt>
+<dt><code>--plaintext</code></dt>
 <dd>Database contains plain-text passwords</dd>
-<dt><code>&#8211;md5</code></dt>
+<dt><code>--md5</code></dt>
 <dd>Database contains unsalted md5 passwords</dd>
-<dt><code>&#8211;salt</code></dt>
+<dt><code>--salt</code></dt>
 <dd>Selects the correct salt to evaluate passwords</dd>
-<dt><code>&#8211;persist</code></dt>
+<dt><code>--persist</code></dt>
 <dd>Keep a persistent database connection open between queries.</dd>
-<dt><code>&#8211;joomla</code></dt>
+<dt><code>--joomla</code></dt>
 <dd>Tells helper that user database is Joomla DB.  So their unusual salt hashing is understood.</dd></dl>
 <h2>Author</h2>
 <p>This program was written by <i>Henrik Nordstrom &lt;henrik [at] henriknordstrom.net</i>&gt; and <i>Luis Daniel Lucio Quiroz &lt;dlucio [at] okay.com.mx</i>&gt; </p>

@@ -4,6 +4,7 @@ name: "ncl_cpback"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpback/"
+description: "CPBACK - Draws a background for a contour plot."
 ---
 
 CPBACK - Draws a background for a contour plot. 

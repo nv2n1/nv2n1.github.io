@@ -17,8 +17,7 @@ description: "get_entry_type — retrieve the type of a dirfile field"
 <dd>The <code>get_entry_type</code>() function queries a <a href="/docs/linux/man/5-dirfile/">dirfile</a>(5) database specified by <i>dirfile</i> and returns the field type of the field specified by <i>field_code</i>. If <i>field_code</i> contains a valid representation suffix, it will be ignored. </dd>
 <p> The <code>gd_entype_t</code> type is an enumerated type which may take any of the following values:</p>
 <dl>
-<dt>
-</dt><dd> <code>GD_BIT_ENTRY</code>,~<code>GD_CONST_ENTRY</code>,~<code>GD_INDEX_ENTRY</code>,~ <code>GD_LINCOM_ENTRY</code>,~<code>GD_LINTERP_ENTRY</code>,~<code>GD_MULTIPLY_ENTRY</code>,~ <code>GD_PHASE_ENTRY</code>,~<code>GD_POLYNOM_ENTRY</code>,~<code>GD_RAW_ENTRY</code>,~<code>GD_SBIT_ENTRY</code>,~ <code>GD_STRING_ENTRY</code>.</dd></dl>
+<dd> <code>GD_BIT_ENTRY</code>,~<code>GD_CONST_ENTRY</code>,~<code>GD_INDEX_ENTRY</code>,~ <code>GD_LINCOM_ENTRY</code>,~<code>GD_LINTERP_ENTRY</code>,~<code>GD_MULTIPLY_ENTRY</code>,~ <code>GD_PHASE_ENTRY</code>,~<code>GD_POLYNOM_ENTRY</code>,~<code>GD_RAW_ENTRY</code>,~<code>GD_SBIT_ENTRY</code>,~ <code>GD_STRING_ENTRY</code>.</dd></dl>
 <h2>RETURN VALUE</h2>
 <p> Upon successful completion, <code>get_entry_type</code>() returns the field type of the specified field. On error, <code>get_entry_type</code>() returns <code>GD_NO_ENTRY</code> and sets the dirfile error a non-zero error value. Possible error values are:</p>
 <dl>

@@ -4,6 +4,7 @@ name: "snd_soc_jack_add_zones"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_jack_add_zones/"
+description: "snd_soc_jack_add_zones - Associate voltage zones with jack"
 ---
 
 snd_soc_jack_add_zones - Associate voltage zones with jack
@@ -15,7 +16,7 @@ snd_soc_jack_add_zones - Associate voltage zones with jack
 <h2>Arguments</h2>
 
 <i>jack</i>
-<dl><dd></dd><dd>ASoC jack</dd></dl>
+<dl><dd>ASoC jack</dd></dl>
  
 
  <i>count</i>

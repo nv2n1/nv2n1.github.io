@@ -13,8 +13,7 @@ description: "iio_device_alloc – allocate an iio_dev from a driver"
 <h2>Arguments</h2>
 <p><i>sizeof_priv</i></p>
 <dl>
-<dd>
-</dd><dd>Space to allocate for private structure.</dd></dl>
+<dd>Space to allocate for private structure.</dd></dl>
 <h2>Author</h2>
 <p><code>Daniel Baluta</code> &lt;daniel.baluta [at] intel.com&gt;</p>
 <dl>

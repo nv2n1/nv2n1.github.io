@@ -4,6 +4,7 @@ name: "stdstrpbrk"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstrpbrk/"
+description: "std::strpbrk - std::strpbrk"
 ---
 
 std::strpbrk - std::strpbrk
@@ -51,19 +52,19 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;&quot; world, friend of mine!&quot; 
-&nbsp;<wbr>&nbsp;&quot;, friend of mine!&quot; 
-&nbsp;<wbr>&nbsp;&quot; of mine!&quot; 
-&nbsp;<wbr>&nbsp;&quot; mine!&quot; 
-&nbsp;<wbr>&nbsp;&quot;!&quot; 
-&nbsp;<wbr>&nbsp;There are 5 words
+&nbsp;&nbsp;&quot; world, friend of mine!&quot; 
+&nbsp;&nbsp;&quot;, friend of mine!&quot; 
+&nbsp;&nbsp;&quot; of mine!&quot; 
+&nbsp;&nbsp;&quot; mine!&quot; 
+&nbsp;&nbsp;&quot;!&quot; 
+&nbsp;&nbsp;There are 5 words
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the length of the maximum initial segment that consists 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the length of the maximum initial segment that consists 
 strcspn of only the characters not found in another byte string 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;finds the next token in a byte string 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finds the next token in a byte string 
 strtok <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;finds the first occurrence of a character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finds the first occurrence of a character 
 strchr <i>(function)</i> 

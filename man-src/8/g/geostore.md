@@ -44,7 +44,7 @@ have exactly two sites defined.</pre>
 <dl>
 <dd>Configuration to use. </dd>
 <p> Can be a full path to a configuration file, or a short name; in the latter case, the directory <i>/etc/booth</i> and suffix <i>.conf</i> are added. Per default <i>booth</i> is used, which results in the path <i>/etc/booth/booth.conf</i>.</dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Give a short usage output.</dd></dl>
 <h2>Commands</h2>

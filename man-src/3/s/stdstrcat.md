@@ -4,6 +4,7 @@ name: "stdstrcat"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstrcat/"
+description: "std::strcat - std::strcat"
 ---
 
 std::strcat - std::strcat
@@ -41,11 +42,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Hello World! Goodbye World!
+&nbsp;&nbsp;Hello World! Goodbye World!
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;concatenates a certain amount of characters of two strings 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;concatenates a certain amount of characters of two strings 
 strncat <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies one string to another 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies one string to another 
 strcpy <i>(function)</i> 

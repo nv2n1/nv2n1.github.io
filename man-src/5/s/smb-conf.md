@@ -54,8 +54,7 @@ description: "smb.conf – The configuration file for the Samba suite"
 <p> When the connection request is made, the existing sections are scanned. If a match is found, it is used. If no match is found, the requested section name is treated as a username and looked up in the local password file. If the name exists and the correct password has been given, a share is created by cloning the [homes] section. </p>
 <p> Some modifications are then made to the newly created share:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; The share name is changed from homes to the located username.</dd></dl>
 <dl>
 <dd>&bull; If no path was given, the path is set to the user&#8217;s home directory.</dd></dl>
@@ -82,8 +81,7 @@ m[blue]<code>read only = no</code>m[]</pre>
 <p> When a connection request is made, the existing sections are scanned. If a match is found, it is used. If no match is found, but a [homes] section exists, it is used as described above. Otherwise, the requested section name is treated as a printer name and the appropriate printcap file is scanned to see if the requested section name is a valid printer share name. If a match is found, a new printer share is created by cloning the [printers] section. </p>
 <p> A few modifications are then made to the newly created share:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; The share name is set to the located printer name</dd></dl>
 <dl>
 <dd>&bull; If no printer name was given, the printer name is set to the located printer name</dd></dl>
@@ -268,8 +266,7 @@ chmod 1770 /usr/local/samba/lib/usershares</pre>
 <h2>Registry-Based Configuration</h2>
 <p>Starting with Samba version 3.2.0, the capability to store Samba configuration in the registry is available. The configuration is stored in the registry key <i>HKLM\Software\Samba\smbconf</i>. There are two levels of registry configuration:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>1. Share definitions stored in registry are used. This is triggered by setting the global parameter <i>registry shares</i> to &#8220;yes&#8221; in <i>smb.conf</i>. </dd>
 <p> The registry shares are loaded not at startup but on demand at runtime by <i>smbd</i>. Shares defined in <i>smb.conf</i> take priority over shares of the same name defined in registry.</dl>
 <dl>
@@ -352,8 +349,7 @@ chmod 1770 /usr/local/samba/lib/usershares</pre>
 <dl>
 <dd>Samba 3.0.23 introduced support for adding printer ports remotely using the Windows &quot;Add Standard TCP/IP Port Wizard&quot;. This option defines an external program to be executed when smbd receives a request to add a new Port to the system. The script is passed two parameters:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>port name</i></dd></dl>
 <dl>
 <dd>&bull; <i>device URI</i></dd></dl>
@@ -367,8 +363,7 @@ chmod 1770 /usr/local/samba/lib/usershares</pre>
 <p> For a Samba host this means that the printer must be physically added to the underlying printing system. The <i>addprinter command</i> defines a script to be run which will perform the necessary operations for adding the printer to the print system and to add the appropriate service definition to the smb.conf file in order that it can be shared by <code><a href="/docs/linux/man/8-smbd/">smbd</a></code>(8). </p>
 <p> The <i>addprinter command</i> is automatically invoked with the following parameter (in order):</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>printer name</i></dd></dl>
 <dl>
 <dd>&bull; <i>share name</i></dd></dl>
@@ -392,8 +387,7 @@ chmod 1770 /usr/local/samba/lib/usershares</pre>
 <p> In order to successfully execute the <i>add share command</i>, smbd requires that the administrator connects using a root account (i.e. uid == 0) or has the SeDiskOperatorPrivilege. Scripts defined in the <i>add share command</i> parameter are executed as root. </p>
 <p> When executed, smbd will automatically invoke the <i>add share command</i> with five parameters.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>configFile</i> &#8211; the location of the global smb.conf file.</dd></dl>
 <dl>
 <dd>&bull; <i>shareName</i> &#8211; the name of the new share.</dd></dl>
@@ -620,8 +614,7 @@ chmod 1770 /usr/local/samba/lib/usershares</pre>
 <p> In order to successfully execute the <i>change share command</i>, smbd requires that the administrator connects using a root account (i.e. uid == 0) or has the SeDiskOperatorPrivilege. Scripts defined in the <i>change share command</i> parameter are executed as root. </p>
 <p> When executed, smbd will automatically invoke the <i>change share command</i> with six parameters.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>configFile</i> &#8211; the location of the global smb.conf file.</dd></dl>
 <dl>
 <dd>&bull; <i>shareName</i> &#8211; the name of the new share.</dd></dl>
@@ -648,8 +641,7 @@ chmod 1770 /usr/local/samba/lib/usershares</pre>
 <p> In Samba AD, this script will be run <i>AS ROOT</i> by <code><a href="/docs/linux/man/8-samba/">samba</a></code>(8) without any substitutions. </p>
 <p> Note that starting with Samba 4.11 the following environment variables are exported to the script:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; SAMBA_CPS_ACCOUNT_NAME is always present and contains the sAMAccountName of user, the is the same as the %u substitutions in the none AD DC case.</dd></dl>
 <dl>
 <dd>&bull; SAMBA_CPS_USER_PRINCIPAL_NAME is optional in the AD DC case if the userPrincipalName is present.</dd></dl>
@@ -707,8 +699,7 @@ chmod 1770 /usr/local/samba/lib/usershares</pre>
 <dd>The value of the parameter (a string) is the highest protocol level that will be supported by the client. </dd>
 <p> Possible values are :</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <code>CORE</code>: Earliest version. No concept of user names.</dd></dl>
 <dl>
 <dd>&bull; <code>COREPLUS</code>: Slight improvements on CORE for efficiency.</dd></dl>
@@ -721,8 +712,7 @@ chmod 1770 /usr/local/samba/lib/usershares</pre>
 <dl>
 <dd>&bull; <code>SMB2</code>: Re-implementation of the SMB protocol. Used by Windows Vista and later versions of Windows. SMB2 has sub protocols available.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <code>SMB2_02</code>: The earliest SMB2 version.</dd></dl>
 <dl>
 <dd>&bull; <code>SMB2_10</code>: Windows 7 SMB2 version.</dd></dl>
@@ -735,8 +725,7 @@ chmod 1770 /usr/local/samba/lib/usershares</pre>
 <dl>
 <dd>&bull; <code>SMB3</code>: The same as SMB2. Used by Windows 8. SMB3 has sub protocols available.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <code>SMB3_00</code>: Windows 8 SMB3 version. (mostly the same as SMB2_24)</dd></dl>
 <dl>
 <dd>&bull; <code>SMB3_02</code>: Windows 8.1 SMB3 version.</dd></dl>
@@ -1006,8 +995,7 @@ chmod 1770 /usr/local/samba/lib/usershares</pre>
 <p> In order to successfully execute the <i>delete share command</i>, smbd requires that the administrator connects using a root account (i.e. uid == 0) or has the SeDiskOperatorPrivilege. Scripts defined in the <i>delete share command</i> parameter are executed as root. </p>
 <p> When executed, smbd will automatically invoke the <i>delete share command</i> with two parameters.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>configFile</i> &#8211; the location of the global smb.conf file.</dd></dl>
 <dl>
 <dd>&bull; <i>shareName</i> &#8211; the name of the existing service.</dd></dl>
@@ -1196,8 +1184,7 @@ df &quot;$1&quot; | tail -1 | awk '{print $(NF-4),$(NF-2)}'</pre>
 <dl>
 <dd>This boolean parameter controls whether <code><a href="/docs/linux/man/8-smbd/">smbd</a></code>(8) will allow clients to attempt to access extended attributes on a share. In order to enable this parameter on a setup with default VFS modules:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; Samba must have been built with extended attributes support.</dd></dl>
 <dl>
 <dd>&bull; The underlying filesystem exposed by the share must support extended attributes (e.g. the <a href="/docs/linux/man/1-getfattr/">getfattr</a>(1) / <a href="/docs/linux/man/1-setfattr/">setfattr</a>(1) utilities must work).</dd></dl>
@@ -1340,8 +1327,7 @@ df &quot;$1&quot; | tail -1 | awk '{print $(NF-4),$(NF-2)}'</pre>
 <p> This parameter should specify the path to a script that queries the quota information for the specified user/group for the partition that the specified directory is on. </p>
 <p> Such a script is being given 3 arguments:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; directory</dd></dl>
 <dl>
 <dd>&bull; type of query</dd></dl>
@@ -1351,8 +1337,7 @@ df &quot;$1&quot; | tail -1 | awk '{print $(NF-4),$(NF-2)}'</pre>
 <p> The directory is actually mostly just &quot;.&quot; &#8211; It needs to be treated relatively to the current working directory that the script can also query. </p>
 <p> The type of query can be one of:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; 1 &#8211; user quotas</dd></dl>
 <dl>
 <dd>&bull; 2 &#8211; user default quotas (uid = -1)</dd></dl>
@@ -1363,8 +1348,7 @@ df &quot;$1&quot; | tail -1 | awk '{print $(NF-4),$(NF-2)}'</pre>
 </dl>
 <p> This script should print one line as output with spaces between the columns. The printed columns should be:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; 1 &#8211; quota flags (0 = no quotas, 1 = quotas enabled, 2 = quotas enabled and enforced)</dd></dl>
 <dl>
 <dd>&bull; 2 &#8211; number of currently used blocks</dd></dl>
@@ -1589,8 +1573,7 @@ df &quot;$1&quot; | tail -1 | awk '{print $(NF-4),$(NF-2)}'</pre>
 <dd>The ownership of new files and directories is normally governed by effective uid of the connected user. This option allows the Samba administrator to specify that the ownership for new files and directories should be controlled by the ownership of the parent directory. </dd>
 <p> Valid options are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <code>no</code> &#8211; Both the Windows (SID) owner and the UNIX (uid) owner of the file are governed by the identity of the user that created the file.</dd></dl>
 <dl>
 <dd>&bull; <code>windows and unix</code> &#8211; The Windows (SID) owner and the UNIX (uid) owner of new files and directories are set to the respective owner of the parent directory.</dd></dl>
@@ -1625,8 +1608,7 @@ df &quot;$1&quot; | tail -1 | awk '{print $(NF-4),$(NF-2)}'</pre>
 <dd>This option allows you to override the default network interfaces list that Samba will use for browsing, name registration and other NetBIOS over TCP/IP (NBT) traffic. By default Samba will query the kernel for the list of all active interfaces and use any interfaces except 127.0.0.1 that are broadcast capable. </dd>
 <p> The option takes a list of interface strings. Each string can be in any of the following forms:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; a network interface name (such as eth0). This may include shell-like wildcards so eth* will match any interface starting with the substring &quot;eth&quot;</dd></dl>
 <dl>
 <dd>&bull; an IP address. In this case the netmask is determined from the list of interfaces obtained from the kernel</dd></dl>
@@ -1678,8 +1660,7 @@ df &quot;$1&quot; | tail -1 | awk '{print $(NF-4),$(NF-2)}'</pre>
 <dd>Controls how kerberos tickets are verified. </dd>
 <p> Valid options are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; secrets only &#8211; use only the secrets.tdb for ticket verification (default)</dd></dl>
 <dl>
 <dd>&bull; system keytab &#8211; use only the system keytab for ticket verification</dd></dl>
@@ -1814,8 +1795,7 @@ df &quot;$1&quot; | tail -1 | awk '{print $(NF-4),$(NF-2)}'</pre>
 <dd>This option is used to define whether or not Samba should sync the LDAP password with the NT and LM hashes for normal accounts (NOT for workstation, server or domain trusts) on a password change via SAMBA. </dd>
 <p> The m[blue]<code>ldap passwd sync</code>m[] can be set to one of three values:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>Yes</i> = Try to update the LDAP, NT and LM passwords and update the pwdLastSet time.</dd></dl>
 <dl>
 <dd>&bull; <i>No</i> = Update NT and LM passwords and update the pwdLastSet time.</dd></dl>
@@ -1902,8 +1882,7 @@ df &quot;$1&quot; | tail -1 | awk '{print $(NF-4),$(NF-2)}'</pre>
 <p> LDAP connections should be secured where possible. This may be done setting <i>either</i> this parameter to <i>start tls</i> <i>or</i> by specifying <i>ldaps://</i> in the URL argument of m[blue]<code>passdb backend</code>m[]. </p>
 <p> The m[blue]<code>ldap ssl</code>m[] can be set to one of two values:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>Off</i> = Never use SSL when querying the directory.</dd></dl>
 <dl>
 <dd>&bull; <i>start tls</i> = Use the LDAPv3 StartTLS extended operation (RFC2830) for communicating with the directory server.</dd></dl>
@@ -1994,8 +1973,7 @@ df &quot;$1&quot; | tail -1 | awk '{print $(NF-4),$(NF-2)}'</pre>
 <p> When m[blue]<code>logging</code>m[] is set, it overrides the m[blue]<code>syslog</code>m[] and m[blue]<code>syslog only</code>m[] parameters. </p>
 <p> Some backends are only available when Samba has been compiled with the additional libraries. The overall list of logging backends:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>syslog</i></dd></dl>
 <dl>
 <dd>&bull; <i>file</i></dd></dl>
@@ -2019,8 +1997,7 @@ df &quot;$1&quot; | tail -1 | awk '{print $(NF-4),$(NF-2)}'</pre>
 <dd>The value of the parameter (a string) allows the debug level (logging level) to be specified in the smb.conf file. </dd>
 <p> This parameter has been extended since the 2.2.x series, now it allows one to specify the debug level for multiple debug classes and distinct logfiles for debug classes. This is to give greater flexibility in the configuration of the system. The following debug classes are currently implemented:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>all</i></dd></dl>
 <dl>
 <dd>&bull; <i>tdb</i></dd></dl>
@@ -2096,8 +2073,7 @@ df &quot;$1&quot; | tail -1 | awk '{print $(NF-4),$(NF-2)}'</pre>
 <p> Support is comprehensive for all authentication and authorisation of user accounts in the Samba Active Directory Domain Controller, as well as the implicit authentication in password changes. In the file server, NTLM authentication, SMB and RPC authorization is covered. </p>
 <p> Log levels for auth_audit and auth_audit_json are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; 2: Authentication Failure</dd></dl>
 <dl>
 <dd>&bull; 3: Authentication Success</dd></dl>

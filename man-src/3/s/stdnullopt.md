@@ -4,6 +4,7 @@ name: "stdnullopt"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnullopt/"
+description: "std::nullopt - std::nullopt"
 ---
 
 std::nullopt - std::nullopt
@@ -17,5 +18,5 @@ std::nullopt is a constant of type std::nullopt_t that is used to indicate optio
 <h2>See also</h2>
 
 nullopt_t indicator of optional type with uninitialized state 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 <i>(C++17)</i> 

@@ -5,22 +5,22 @@ name: "guards"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-guards/"
+description: "guards - select from a list of files guarded by conditions"
 ---
 
 guards - select from a list of files guarded by conditions 
 
 <h2>SYNOPSIS</h2>
 
- <i>guards</i> [--prefix=<i>dir</i>] [--path=<i>dir1:dir2:...</i>] [--default=&lt;0|1&gt;] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> [--check|--list] [--invert-match] [--with-guards] [--config=&lt;file&gt;]
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> <i>symbol</i> ...
+ <i>guards</i> [--prefix=<i>dir</i>] [--path=<i>dir1:dir2:...</i>] [--default=&lt;0|1&gt;] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> [--check|--list] [--invert-match] [--with-guards] [--config=&lt;file&gt;]
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> <i>symbol</i> ...
 
 <h2>DESCRIPTION</h2>
 
  The script reads a configuration file that may contain so-called guards, file names, and comments, and writes those file names that satisfy all guards to standard output. The script takes a list of symbols as its arguments. Each line in the configuration file is processed separately. Lines may start with a number of guards. The following guards are defined: 
 
 <dl>
-<dt>
-</dt><dd> +<i>xxx</i> Include the file(s) on this line if the symbol <i>xxx</i> is defined. 
+<dd> +<i>xxx</i> Include the file(s) on this line if the symbol <i>xxx</i> is defined. 
  -<i>xxx</i> Exclude the file(s) on this line if the symbol <i>xxx</i> is defined. 
  +!<i>xxx</i> Include the file(s) on this line if the symbol <i>xxx</i> is not defined. 
  -!<i>xxx</i> Exclude the file(s) on this line if the symbol <i>xxx</i> is not defined. 

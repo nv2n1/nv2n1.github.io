@@ -23,37 +23,29 @@ description: "pamflip – flip or rotate a PAM or PNM image"
 <p> <code>pamflip</code>&#8216;s predecessor (before Netpbm 10.7 &#8211; August 2002) <code>pnmflip</code> did not have the <code>-xform</code> option and instead allowed you to specify any number of the other options, including zero. It applied all the indicated transformations, in the order given, just like with <code>pamflip</code>&#8216;s <code>-xform</code> option. (Reason for the change: this kind of interpretation of options is inconsistent with the rest of Netpbm and most of the Unix world, and thus hard to understand and to implement). </p>
 <dl>
 <dt><code>-leftright</code></dt>
-<dd>
-</dd><dt><code>-lr</code></dt>
+<dt><code>-lr</code></dt>
 <dd> Flip left for right. </dd>
 <dt><code>-topbottom</code></dt>
-<dd>
-</dd><dt><code>-tb</code></dt>
+<dt><code>-tb</code></dt>
 <dd> Flip top for bottom. </dd>
 <dt><code>-transpose</code></dt>
-<dd>
-</dd><dt><code>-xy</code></dt>
+<dt><code>-xy</code></dt>
 <dd> Transpose horizontal for vertical. I.e. make the pixel at (x,y) be at (y,x). </dd>
 <dt><code>-rotate90</code></dt>
-<dd>
-</dd><dt><code>-r90</code></dt>
-<dd>
-</dd><dt><code>-ccw</code></dt>
+<dt><code>-r90</code></dt>
+<dt><code>-ccw</code></dt>
 <dd> Rotate counterclockwise 90 degrees. </dd>
 <dt><code>-rotate180</code></dt>
-<dd>
-</dd><dt><code>-r180</code></dt>
+<dt><code>-r180</code></dt>
 <dd> Rotate 180 degrees. </dd>
 <dt><code>-rotate270</code></dt>
-<dd>
-</dd><dt><code>-r270</code></dt>
-<dd>
-</dd><dt><code>-cw</code></dt>
+<dt><code>-r270</code></dt>
+<dt><code>-cw</code></dt>
 <dd> Rotate counterclockwise 270 degrees (clockwise 90 degrees) </dd>
 <dt><code>-null</code></dt>
 <dd> No change. (The purpose of this option is the convenience of programs that invoke <code>pamflip</code> after computing the kind of transformation desired, including none at all). </dd>
 <p> This option was new in Netpbm 10.13 (December 2002).<br/>
-&nbsp;<wbr>&nbsp;<wbr></p>
+&nbsp;&nbsp;</p>
 <dt><code>-xform=</code><i>xform1</i><code>,</code><i>xform2</i>&#8230;</dt>
 <dd> Apply all the transforms listed, in order. The valid values for the transforms are as follows and have the same meanings as the identically named options above. </dd>
 <dt>&bull;</dt>
@@ -78,7 +70,7 @@ description: "pamflip – flip or rotate a PAM or PNM image"
 <p> If you do not specify <code>-memsize</code>, <code>pamflip</code> assumes infinity. </p>
 <p> This option did not exist before Netpbm 10.7 (August 2002). </p>
 <p> Before Netpbm 10.42 (March 2008), this option applied only to real memory. <code>pamflip</code> would always keep the entire image in virtual memory and if it could not get enough virtual memory, it failed. <code>pamflip</code> accessed the pixels in an order designed to keep real memory use within the specified amount.<br/>
-&nbsp;<wbr>&nbsp;<wbr></p>
+&nbsp;&nbsp;</p>
 <dt><code>-pagesize=</code><i>bytes</i></dt>
 <dd> <i>bytes</i> is the size in bytes of a paging unit &#8212; the amount of memory that gets paged in or out as an indivisible unit &#8212; in your system. The default is 4KiB. </dd>
 <p> This option has no effect. </p>

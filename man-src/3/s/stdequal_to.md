@@ -4,6 +4,7 @@ name: "stdequal_to"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdequal_to/"
+description: "std::equal_to<void> - std::equal_to<void>"
 ---
 
 std::equal_to&lt;void&gt; - std::equal_to&lt;void&gt;
@@ -23,7 +24,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tests if the two arguments compare equal 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tests if the two arguments compare equal 
 operator() <i>(public member function)</i> 
 
  

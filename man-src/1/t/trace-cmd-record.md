@@ -17,15 +17,12 @@ description: "trace-cmd-record – record a trace from the Ftrace Linux internal
 <h2>OPTIONS</h2>
 <p> <code>-p</code> <i>plugin</i></p>
 <dl>
-<dt>
-</dt><dd> Specify a trace plugin. Plugins are special Ftrace tracers that usually do more than just trace an event. Common plugins are <code>function</code>, <code>function_graph</code>, <code>preemptirqsoff</code>, <code>irqsoff</code>, <code>preemptoff</code>, and <code>wakeup</code>. A plugin must be supported by the running kernel. To see a list of available plugins, see <a href="/docs/linux/man/1-trace-cmd-list/">trace-cmd-list</a>(1).</dd></dl>
+<dd> Specify a trace plugin. Plugins are special Ftrace tracers that usually do more than just trace an event. Common plugins are <code>function</code>, <code>function_graph</code>, <code>preemptirqsoff</code>, <code>irqsoff</code>, <code>preemptoff</code>, and <code>wakeup</code>. A plugin must be supported by the running kernel. To see a list of available plugins, see <a href="/docs/linux/man/1-trace-cmd-list/">trace-cmd-list</a>(1).</dd></dl>
 <p> <code>-e</code> <i>event</i></p>
 <dl>
-<dt>
-</dt><dd> Specify an event to trace. Various static trace points have been added to the Linux kernel. They are grouped by subsystem where you can enable all events of a given subsystem or specify specific events to be enabled. The <i>event</i> is of the format &quot;subsystem:event-name&quot;. You can also just specify the subsystem without the <i>:event-name</i> or the event-name without the &quot;subsystem:&quot;. Using &quot;-e sched_switch&quot; will enable the &quot;sched_switch&quot; event where as, &quot;-e sched&quot; will enable all events under the &quot;sched&quot; subsystem. </dd>
+<dd> Specify an event to trace. Various static trace points have been added to the Linux kernel. They are grouped by subsystem where you can enable all events of a given subsystem or specify specific events to be enabled. The <i>event</i> is of the format &quot;subsystem:event-name&quot;. You can also just specify the subsystem without the <i>:event-name</i> or the event-name without the &quot;subsystem:&quot;. Using &quot;-e sched_switch&quot; will enable the &quot;sched_switch&quot; event where as, &quot;-e sched&quot; will enable all events under the &quot;sched&quot; subsystem. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 The 'event' can also contain glob expressions. That is, &quot;*stat*&quot; will
 select all events (or subsystems) that have the characters &quot;stat&quot; in their
@@ -33,8 +30,7 @@ names.
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 The keyword 'all' can be used to enable all events.
 </pre>
@@ -42,15 +38,12 @@ The keyword 'all' can be used to enable all events.
 </dl>
 <p> <code>-a</code></p>
 <dl>
-<dt>
-</dt><dd> Every event that is being recorded has its output format file saved in the output file to be able to display it later. But if other events are enabled in the trace without trace-cmd&#8217;s knowledge, the formats of those events will not be recorded and trace-cmd report will not be able to display them. If this is the case, then specify the <code>-a</code> option and the format for all events in the system will be saved.</dd></dl>
+<dd> Every event that is being recorded has its output format file saved in the output file to be able to display it later. But if other events are enabled in the trace without trace-cmd&#8217;s knowledge, the formats of those events will not be recorded and trace-cmd report will not be able to display them. If this is the case, then specify the <code>-a</code> option and the format for all events in the system will be saved.</dd></dl>
 <p> <code>-T</code></p>
 <dl>
-<dt>
-</dt><dd> Enable a stacktrace on each event. For example: </dd>
+<dd> Enable a stacktrace on each event. For example: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
           &lt;idle&gt;-0     [003] 58549.289091: sched_switch:         kworker/0:1:0 [120] R ==&gt; trace-cmd:2603 [120]
           &lt;idle&gt;-0     [003] 58549.289092: kernel_stack:         &lt;stack trace&gt;
@@ -60,33 +53,27 @@ The keyword 'all' can be used to enable all events.
 </code></pre>
 </dd></dl>
 </dl>
-<p> <code>&#8211;func-stack</code></p>
+<p> <code>--func-stack</code></p>
 <dl>
-<dt>
-</dt><dd> Enable a stack trace on all functions. Note this is only applicable for the &quot;function&quot; plugin tracer, and will only take effect if the -l option is used and succeeds in limiting functions. If the function tracer is not filtered, and the stack trace is enabled, you can live lock the machine.</dd></dl>
+<dd> Enable a stack trace on all functions. Note this is only applicable for the &quot;function&quot; plugin tracer, and will only take effect if the -l option is used and succeeds in limiting functions. If the function tracer is not filtered, and the stack trace is enabled, you can live lock the machine.</dd></dl>
 <p> <code>-f</code> <i>filter</i></p>
 <dl>
-<dt>
-</dt><dd> Specify a filter for the previous event. This must come after a <code>-e</code>. This will filter what events get recorded based on the content of the event. Filtering is passed to the kernel directly so what filtering is allowed may depend on what version of the kernel you have. Basically, it will let you use C notation to check if an event should be processed or not.</dd></dl>
+<dd> Specify a filter for the previous event. This must come after a <code>-e</code>. This will filter what events get recorded based on the content of the event. Filtering is passed to the kernel directly so what filtering is allowed may depend on what version of the kernel you have. Basically, it will let you use C notation to check if an event should be processed or not.</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 ==, &gt;=, &lt;=, &gt;, &lt;, &amp;, |, &amp;&amp;and ||
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 The above are usually safe to use to compare fields.
 </pre>
 </dd></dl>
 <p> <code>-R</code> <i>trigger</i></p>
 <dl>
-<dt>
-</dt><dd> Specify a trigger for the previous event. This must come after a <code>-e</code>. This will add a given trigger to the given event. To only enable the trigger and not the event itself, then place the event after the <code>-v</code> option. </dd>
+<dd> Specify a trigger for the previous event. This must come after a <code>-e</code>. This will add a given trigger to the given event. To only enable the trigger and not the event itself, then place the event after the <code>-v</code> option. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 See Documentation/trace/events.txt in the Linux kernel source for more
 information on triggers.
@@ -95,11 +82,9 @@ information on triggers.
 </dl>
 <p> <code>-v</code></p>
 <dl>
-<dt>
-</dt><dd> This will cause all events specified after it on the command line to not be traced. This is useful for selecting a subsystem to be traced but to leave out various events. For Example: &quot;-e sched -v -e &quot;*stat\*&quot;&quot; will enable all events in the sched subsystem except those that have &quot;stat&quot; in their names. </dd>
+<dd> This will cause all events specified after it on the command line to not be traced. This is useful for selecting a subsystem to be traced but to leave out various events. For Example: &quot;-e sched -v -e &quot;*stat\*&quot;&quot; will enable all events in the sched subsystem except those that have &quot;stat&quot; in their names. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Note: the *-v* option was taken from the way <a href="//www.systutorials.com/docs/linux/man/1-grep/">grep</a>(1) inverts the following
 matches.
@@ -108,23 +93,18 @@ matches.
 </dl>
 <p> <code>-F</code></p>
 <dl>
-<dt>
-</dt><dd> This will filter only the executable that is given on the command line. If no command is given, then it will filter itself (pretty pointless). Using <code>-F</code> will let you trace only events that are caused by the given command.</dd></dl>
+<dd> This will filter only the executable that is given on the command line. If no command is given, then it will filter itself (pretty pointless). Using <code>-F</code> will let you trace only events that are caused by the given command.</dd></dl>
 <p> <code>-P</code> <i>pid</i></p>
 <dl>
-<dt>
-</dt><dd> Similar to <code>-F</code> but lets you specify a process ID to trace.</dd></dl>
+<dd> Similar to <code>-F</code> but lets you specify a process ID to trace.</dd></dl>
 <p> <code>-c</code></p>
 <dl>
-<dt>
-</dt><dd> Used with either <code>-F</code> to trace the process&#8217; children too.</dd></dl>
+<dd> Used with either <code>-F</code> to trace the process&#8217; children too.</dd></dl>
 <p> <code>-C</code> <i>clock</i></p>
 <dl>
-<dt>
-</dt><dd> Set the trace clock to &quot;clock&quot;. </dd>
+<dd> Set the trace clock to &quot;clock&quot;. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Use <a href="//www.systutorials.com/docs/linux/man/1-trace-cmd/">trace-cmd</a>(1) list -C to see what clocks are available.
 </pre>
@@ -132,31 +112,24 @@ Use <a href="//www.systutorials.com/docs/linux/man/1-trace-cmd/">trace-cmd</a>(1
 </dl>
 <p> <code>-o</code> <i>output-file</i></p>
 <dl>
-<dt>
-</dt><dd> By default, trace-cmd report will create a <i>trace.dat</i> file. You can specify a different file to write to with the <code>-o</code> option.</dd></dl>
+<dd> By default, trace-cmd report will create a <i>trace.dat</i> file. You can specify a different file to write to with the <code>-o</code> option.</dd></dl>
 <p> <code>-l</code> <i>function-name</i></p>
 <dl>
-<dt>
-</dt><dd> This will limit the <i>function</i> and <i>function_graph</i> tracers to only trace the given function name. More than one <code>-l</code> may be specified on the command line to trace more than one function. The limited use of glob expressions are also allowed. These are <i>match*</i> to only filter functions that start with <i>match</i>. <i>*match</i> to only filter functions that end with <i>match</i>. <i>*match\*</i> to only filter on functions that contain <i>match</i>.</dd></dl>
+<dd> This will limit the <i>function</i> and <i>function_graph</i> tracers to only trace the given function name. More than one <code>-l</code> may be specified on the command line to trace more than one function. The limited use of glob expressions are also allowed. These are <i>match*</i> to only filter functions that start with <i>match</i>. <i>*match</i> to only filter functions that end with <i>match</i>. <i>*match\*</i> to only filter on functions that contain <i>match</i>.</dd></dl>
 <p> <code>-g</code> <i>function-name</i></p>
 <dl>
-<dt>
-</dt><dd> This option is for the function_graph plugin. It will graph the given function. That is, it will only trace the function and all functions that it calls. You can have more than one <code>-g</code> on the command line.</dd></dl>
+<dd> This option is for the function_graph plugin. It will graph the given function. That is, it will only trace the function and all functions that it calls. You can have more than one <code>-g</code> on the command line.</dd></dl>
 <p> <code>-n</code> <i>function-name</i></p>
 <dl>
-<dt>
-</dt><dd> This has the opposite effect of <code>-l</code>. The function given with the <code>-n</code> option will not be traced. This takes precedence, that is, if you include the same function for both <code>-n</code> and <code>-l</code>, it will not be traced.</dd></dl>
+<dd> This has the opposite effect of <code>-l</code>. The function given with the <code>-n</code> option will not be traced. This takes precedence, that is, if you include the same function for both <code>-n</code> and <code>-l</code>, it will not be traced.</dd></dl>
 <p> <code>-d</code></p>
 <dl>
-<dt>
-</dt><dd> Some tracer plugins enable the function tracer by default. Like the latency tracers. This option prevents the function tracer from being enabled at start up.</dd></dl>
+<dd> Some tracer plugins enable the function tracer by default. Like the latency tracers. This option prevents the function tracer from being enabled at start up.</dd></dl>
 <p> <code>-D</code></p>
 <dl>
-<dt>
-</dt><dd> The option <code>-d</code> will try to use the function-trace option to disable the function tracer (if available), otherwise it defaults to the proc file: /proc/sys/kernel/ftrace_enabled, but will not touch it if the function-trace option is available. The <code>-D</code> option will disable both the ftrace_enabled proc file as well as the function-trace option if it exists. </dd>
+<dd> The option <code>-d</code> will try to use the function-trace option to disable the function tracer (if available), otherwise it defaults to the proc file: /proc/sys/kernel/ftrace_enabled, but will not touch it if the function-trace option is available. The <code>-D</code> option will disable both the ftrace_enabled proc file as well as the function-trace option if it exists. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Note, this disable function tracing for all users, which includes users
 outside of ftrace tracers (stack_tracer, perf, etc).
@@ -165,15 +138,12 @@ outside of ftrace tracers (stack_tracer, perf, etc).
 </dl>
 <p> <code>-O</code> <i>option</i></p>
 <dl>
-<dt>
-</dt><dd> Ftrace has various options that can be enabled or disabled. This allows you to set them. Appending the text <i>no</i> to an option disables it. For example: &quot;-O nograph-time&quot; will disable the &quot;graph-time&quot; Ftrace option.</dd></dl>
+<dd> Ftrace has various options that can be enabled or disabled. This allows you to set them. Appending the text <i>no</i> to an option disables it. For example: &quot;-O nograph-time&quot; will disable the &quot;graph-time&quot; Ftrace option.</dd></dl>
 <p> <code>-s</code> <i>interval</i></p>
 <dl>
-<dt>
-</dt><dd> The processes that trace-cmd creates to record from the ring buffer need to wake up to do the recording. Setting the <i>interval</i> to zero will cause the processes to wakeup every time new data is written into the buffer. But since Ftrace is recording kernel activity, the act of this processes going back to sleep may cause new events into the ring buffer which will wake the process back up. This will needlessly add extra data into the ring buffer. </dd>
+<dd> The processes that trace-cmd creates to record from the ring buffer need to wake up to do the recording. Setting the <i>interval</i> to zero will cause the processes to wakeup every time new data is written into the buffer. But since Ftrace is recording kernel activity, the act of this processes going back to sleep may cause new events into the ring buffer which will wake the process back up. This will needlessly add extra data into the ring buffer. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 The 'interval' metric is microseconds. The default is set to 1000 (1 ms).
 This is the time each recording process will sleep before waking up to
@@ -183,19 +153,15 @@ record any new data that was written to the ring buffer.
 </dl>
 <p> <code>-r</code> <i>priority</i></p>
 <dl>
-<dt>
-</dt><dd> The priority to run the capture threads at. In a busy system the trace capturing threads may be staved and events can be lost. This increases the priority of those threads to the real time (FIFO) priority. But use this option with care, it can also change the behaviour of the system being traced.</dd></dl>
+<dd> The priority to run the capture threads at. In a busy system the trace capturing threads may be staved and events can be lost. This increases the priority of those threads to the real time (FIFO) priority. But use this option with care, it can also change the behaviour of the system being traced.</dd></dl>
 <p> <code>-b</code> <i>size</i></p>
 <dl>
-<dt>
-</dt><dd> This sets the ring buffer size to <i>size</i> kilobytes. Because the Ftrace ring buffer is per CPU, this size is the size of each per CPU ring buffer inside the kernel. Using &quot;-b 10000&quot; on a machine with 4 CPUs will make Ftrace have a total buffer size of 40 Megs.</dd></dl>
+<dd> This sets the ring buffer size to <i>size</i> kilobytes. Because the Ftrace ring buffer is per CPU, this size is the size of each per CPU ring buffer inside the kernel. Using &quot;-b 10000&quot; on a machine with 4 CPUs will make Ftrace have a total buffer size of 40 Megs.</dd></dl>
 <p> <code>-B</code> <i>buffer-name</i></p>
 <dl>
-<dt>
-</dt><dd> If the kernel supports multiple buffers, this will add a buffer with the given name. If the buffer name already exists, that buffer is just reset and will not be deleted at the end of record execution. If the buffer is created, it will be removed at the end of execution (unless the <code>-k</code> is set, or <i>start</i> command was used). </dd>
+<dd> If the kernel supports multiple buffers, this will add a buffer with the given name. If the buffer name already exists, that buffer is just reset and will not be deleted at the end of record execution. If the buffer is created, it will be removed at the end of execution (unless the <code>-k</code> is set, or <i>start</i> command was used). </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 After a buffer name is stated, all events added after that will be
 associated with that buffer. If no buffer is specified, or an event
@@ -204,15 +170,13 @@ main (toplevel) buffer.
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 trace-cmd record -e sched -B block -e block -B time -e timer sleep 1
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 The above is will enable all sched events in the main buffer. It will
 then create a 'block' buffer instance and enable all block events within
@@ -223,11 +187,9 @@ will be enabled for that event.
 </dl>
 <p> <code>-m</code> <i>size</i></p>
 <dl>
-<dt>
-</dt><dd> The max size in kilobytes that a per cpu buffer should be. Note, due to rounding to page size, the number may not be totally correct. Also, this is performed by switching between two buffers that are half the given size thus the output may not be of the given size even if much more was written. </dd>
+<dd> The max size in kilobytes that a per cpu buffer should be. Note, due to rounding to page size, the number may not be totally correct. Also, this is performed by switching between two buffers that are half the given size thus the output may not be of the given size even if much more was written. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Use this to prevent running out of diskspace for long runs.
 </pre>
@@ -235,18 +197,15 @@ Use this to prevent running out of diskspace for long runs.
 </dl>
 <p> <code>-M</code> <i>cpumask</i></p>
 <dl>
-<dt>
-</dt><dd> Set the cpumask for to trace. It only affects the last buffer instance given. If supplied before any buffer instance, then it affects the main buffer. The value supplied must be a hex number. </dd>
+<dd> Set the cpumask for to trace. It only affects the last buffer instance given. If supplied before any buffer instance, then it affects the main buffer. The value supplied must be a hex number. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 trace-cmd record -p function -M c -B events13 -e all -M 5
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 If the -M is left out, then the mask stays the same. To enable all
 CPUs, pass in a value of '-1'.
@@ -255,11 +214,9 @@ CPUs, pass in a value of '-1'.
 </dl>
 <p> <code>-k</code></p>
 <dl>
-<dt>
-</dt><dd> By default, when trace-cmd is finished tracing, it will reset the buffers and disable all the tracing that it enabled. This option keeps trace-cmd from disabling the tracer and reseting the buffer. This option is useful for debugging trace-cmd. </dd>
+<dd> By default, when trace-cmd is finished tracing, it will reset the buffers and disable all the tracing that it enabled. This option keeps trace-cmd from disabling the tracer and reseting the buffer. This option is useful for debugging trace-cmd. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Note: usually trace-cmd will set the &quot;tracing_on&quot; file back to what it
 was before it was called. This option will leave that file set to zero.
@@ -268,15 +225,12 @@ was before it was called. This option will leave that file set to zero.
 </dl>
 <p> <code>-i</code></p>
 <dl>
-<dt>
-</dt><dd> By default, if an event is listed that trace-cmd does not find, it will exit with an error. This option will just ignore events that are listed on the command line but are not found on the system.</dd></dl>
+<dd> By default, if an event is listed that trace-cmd does not find, it will exit with an error. This option will just ignore events that are listed on the command line but are not found on the system.</dd></dl>
 <p> <code>-N</code> <i>host:port</i></p>
 <dl>
-<dt>
-</dt><dd> If another machine is running &quot;trace-cmd listen&quot;, this option is used to have the data sent to that machine with UDP packets. Instead of writing to an output file, the data is sent off to a remote box. This is ideal for embedded machines with little storage, or having a single machine that will keep all the data in a single repository. </dd>
+<dd> If another machine is running &quot;trace-cmd listen&quot;, this option is used to have the data sent to that machine with UDP packets. Instead of writing to an output file, the data is sent off to a remote box. This is ideal for embedded machines with little storage, or having a single machine that will keep all the data in a single repository. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Note: This option is not supported with latency tracer plugins:
   wakeup, wakeup_rt, irqsoff, preemptoff and preemptirqsoff
@@ -285,19 +239,15 @@ Note: This option is not supported with latency tracer plugins:
 </dl>
 <p> <code>-t</code></p>
 <dl>
-<dt>
-</dt><dd> This option is used with <code>-N</code>, when there&#8217;s a need to send the live data with TCP packets instead of UDP. Although TCP is not nearly as fast as sending the UDP packets, but it may be needed if the network is not that reliable, the amount of data is not that intensive, and a guarantee is needed that all traced information is transfered successfully.</dd></dl>
-<p> <code>&#8211;date</code></p>
+<dd> This option is used with <code>-N</code>, when there&#8217;s a need to send the live data with TCP packets instead of UDP. Although TCP is not nearly as fast as sending the UDP packets, but it may be needed if the network is not that reliable, the amount of data is not that intensive, and a guarantee is needed that all traced information is transfered successfully.</dd></dl>
+<p> <code>--date</code></p>
 <dl>
-<dt>
-</dt><dd> With the <code>&#8211;date</code> option, &quot;trace-cmd&quot; will write timestamps into the trace buffer after it has finished recording. It will then map the timestamp to gettimeofday which will allow wall time output from the timestamps reading the created <i>trace.dat</i> file.</dd></dl>
-<p> <code>&#8211;profile</code></p>
+<dd> With the <code>--date</code> option, &quot;trace-cmd&quot; will write timestamps into the trace buffer after it has finished recording. It will then map the timestamp to gettimeofday which will allow wall time output from the timestamps reading the created <i>trace.dat</i> file.</dd></dl>
+<p> <code>--profile</code></p>
 <dl>
-<dt>
-</dt><dd> With the <code>&#8211;profile</code> option, &quot;trace-cmd&quot; will enable tracing that can be used with <a href="/docs/linux/man/1-trace-cmd-report/">trace-cmd-report</a>(1) &#8211;profile option. If a tracer <code>-p</code> is not set, and function graph depth is supported by the kernel, then the function_graph tracer will be enabled with a depth of one (only show where userspace enters into the kernel). It will also enable various tracepoints with stack tracing such that the report can show where tasks have been blocked for the longest time. </dd>
+<dd> With the <code>--profile</code> option, &quot;trace-cmd&quot; will enable tracing that can be used with <a href="/docs/linux/man/1-trace-cmd-report/">trace-cmd-report</a>(1) &#8211;profile option. If a tracer <code>-p</code> is not set, and function graph depth is supported by the kernel, then the function_graph tracer will be enabled with a depth of one (only show where userspace enters into the kernel). It will also enable various tracepoints with stack tracing such that the report can show where tasks have been blocked for the longest time. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 See <a href="//www.systutorials.com/docs/linux/man/1-trace-cmd-profile/">trace-cmd-profile</a>(1) for more details and examples.
 </pre>
@@ -305,40 +255,34 @@ See <a href="//www.systutorials.com/docs/linux/man/1-trace-cmd-profile/">trace-c
 </dl>
 <p> <code>-H</code> <i>event-hooks</i></p>
 <dl>
-<dt>
-</dt><dd> Add custom event matching to connect any two events together. When not used with <code>&#8211;profile</code>, it will save the parameter and this will be used by trace-cmd report &#8211;profile, too. That is: </dd>
+<dd> Add custom event matching to connect any two events together. When not used with <code>--profile</code>, it will save the parameter and this will be used by trace-cmd report &#8211;profile, too. That is: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 trace-cmd record -H hrtimer_expire_entry,hrtimer/hrtimer_expire_exit,hrtimer,sp
 trace-cmd report --profile
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Will profile hrtimer_expire_entry and hrtimer_expire_ext times.
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 See <a href="//www.systutorials.com/docs/linux/man/1-trace-cmd-profile/">trace-cmd-profile</a>(1) for format.
 </pre>
 </dd></dl>
 </dl>
-<p> <code>&#8211;stderr</code></p>
+<p> <code>--stderr</code></p>
 <dl>
-<dt>
-</dt><dd> Have output go to stderr instead of stdout, but the output of the command executed will not be changed. This is useful if you want to monitor the output of the command being executed, but not see the output from trace-cmd.</dd></dl>
+<dd> Have output go to stderr instead of stdout, but the output of the command executed will not be changed. This is useful if you want to monitor the output of the command being executed, but not see the output from trace-cmd.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> The basic way to trace all events: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 #trace &#8211; cmd record &#8211; e all ls&gt; / dev / null<br/>
 #trace &#8211; cmd report<br/>
 trace &#8211; cmd &#8211; 13541 [003] 106260.693809 : filemap_fault : address = 0x128122 offset = 0xce trace &#8211; cmd &#8211; 13543 [001] 106260.693809 : kmalloc : call_site = 81128dd4 ptr = 0xffff88003dd83800 bytes_req = 768 bytes_alloc = 1024 gfp_flags = GFP_KERNEL | GFP_ZERO<br/>
@@ -347,8 +291,7 @@ trace &#8211; cmd &#8211; 13541 [003] 106260.693809 : filemap_fault : address = 
 </dd></dl>
 <p> To use the function tracer with sched switch tracing: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 #trace &#8211; cmd record &#8211; p function &#8211; e sched_switch ls&gt; / dev / null<br/>
 #trace &#8211; cmd report<br/>
 ls &#8211; 13587 [002] 106467.860310 : function : hrtick_start_fair&lt;&#8211;pick_next_task_fair<br/>
@@ -373,8 +316,7 @@ ls &#8211; 13587 [002] 106467.860310 : function : hrtick_start_fair&lt;&#8211;pi
 </dd></dl>
 <p> Here is a nice way to find what interrupts have the highest latency: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 #trace - cmd record - p function_graph - e irq_handler_entry - l do_IRQ sleep 10
 #trace - cmd report
@@ -401,8 +343,7 @@ ls &#8211; 13587 [002] 106467.860310 : function : hrtick_start_fair&lt;&#8211;pi
 </dd></dl>
 <p> An example of the profile: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  # trace-cmd record --profile sleep 1
  # trace-cmd report --profile --comm sleep
@@ -452,6 +393,5 @@ task: sleep-21611
 <dt> 1.</dt>
 <dd> rostedt [at] goodmis.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:rostedt [at] goodmis.org</dd></dl>
+<dd> mailto:rostedt [at] goodmis.org</dd></dl>
 </dl>

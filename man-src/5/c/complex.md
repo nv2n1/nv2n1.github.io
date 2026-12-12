@@ -17,7 +17,7 @@ description: "complex – xxQS_NAMExx complexes configuration file format"
 <pre>qconf -aattr exechost complex_values tmp_free=10T $(qconf -sel)</pre>
 <h3><code>Default queue resource attributes</code></h3>
 <p>By default there is a selection of parameters in the queue configuration as defined in The principal queue configuration parameters requestable for a job by the user are: </p>
-<pre><dl><dt></dt><dd>qname
+<pre><dl><dd>qname
 hostname
 notify
 calendar
@@ -39,7 +39,7 @@ h_rss
 </dd></dl></pre>
 <h3><code>Default host resource attributes</code></h3>
 <p>The standard set of host-related attributes consists of two categories. The first category is built by several queue configuration attributes which are particularly suitable to be managed on a host basis. These attributes are: </p>
-<pre><dl><dt></dt><dd>slots
+<pre><dl><dd>slots
 s_vmem
 h_vmem
 s_fsize
@@ -48,8 +48,8 @@ h_fsize
 <p>(Please refer to for details.) <code>Note:</code> Defining these attributes in the host complex is no contradiction to having them also in the queue configuration. It allows maintaining the corresponding resources on a host level, and at the same time on a queue level. Total virtual free memory (h_vmem) can be managed for a host, for example, and a subset of the total amount can be associated with a queue on that host. The second attribute category in the standard host complex is that of the default load values every periodically reports load to The reported load values are either the standard xxQS_NAMExx load values, such as the CPU load average (see <i><a href="/docs/linux/man/1-uptime/">uptime</a></i>(1)), or load values defined by the xxQS_NAMExx administration (see the <code>load_sensor</code> parameter in the cluster or host configuration (see for details). The definition of characteristics for the standard load values is part of the default host complex, while administrator-defined load values require extension of the host complex. Please refer to for detailed information on the standard set of load values.</p>
 <h3><code>Overriding attributes</code></h3>
 <p>An attribute can be assigned to the global object, host object, and queue object at the same time. On the host level it might get its value from the user-defined resource limit and a load sensor. If the attribute is a consumable, we have, in addition to the resource limit and its load report at host level, also the internal usage which the system keeps track of. The merge is done as follows: In general an attribute can be overridden on a lower level<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8211; global by hosts and queues<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8211; hosts by queues and load values or resource limits on the same level. We have one limitation for overriding attributes based on their relational operator: <code>!=</code> and <code>==</code> operators can only be overridden on the same level, not on a lower level. The user-defined value always overrides the load value. <code>&gt;=</code>, <code>&gt;</code>, <code>&lt;=</code>, and <code>&lt;</code> operators can only be overridden when the new value is more restrictive than the old one. In the case of a consumable at host level which has also a load sensor, the system checks for the current usage, and if the internal accounting is more restrictive than the load sensor report, the internal value is kept; if the load sensor report is more restrictive, that one is kept. </p>
+&nbsp;&nbsp;&nbsp;&#8211; global by hosts and queues<br/>
+&nbsp;&nbsp;&nbsp;&#8211; hosts by queues and load values or resource limits on the same level. We have one limitation for overriding attributes based on their relational operator: <code>!=</code> and <code>==</code> operators can only be overridden on the same level, not on a lower level. The user-defined value always overrides the load value. <code>&gt;=</code>, <code>&gt;</code>, <code>&lt;=</code>, and <code>&lt;</code> operators can only be overridden when the new value is more restrictive than the old one. In the case of a consumable at host level which has also a load sensor, the system checks for the current usage, and if the internal accounting is more restrictive than the load sensor report, the internal value is kept; if the load sensor report is more restrictive, that one is kept. </p>
 <h2>Format</h2>
 <p>The principal format of a <i>complex</i> configuration is that of a tabulated list. Each line starting with a &#8216;#&#8217; character is a comment line. Each non-comment line defines one element of the complex. Backslashes (\) be used to escape newline characters. The backslash and the newline are replaced with a space character before any interpretation. </p>
 <p> An element definition line consists of the following 8 column entries per line (in order of appearance):</p>
@@ -72,7 +72,7 @@ h_fsize
 <dd>With <code>BOOL</code> the strings TRUE and FALSE are allowed. When used in a load formula (refer to TRUE and FALSE get mapped into &#8216;1&#8217; and &#8216;0&#8217;.</dd>
 <dt>&bull;</dt>
 <dd>With <code>STRING</code> all strings are allowed and are used for wildcard regular boolean expression matching. Please see the man page for <code>expression</code> definition. </dd>
-<pre><dl><dt></dt><dd>Examples:
+<pre><dl><dd>Examples:
  -l arch=&quot;*x*|sol*&quot; :
  results in &quot;arch=lx-x86&quot; OR &quot;arch=lx-amd64&quot;
  OR &quot;arch=sol-amd64&quot; OR ...

@@ -17,8 +17,7 @@ description: "cpg_mcast_joined – Multicasts a zero copy buffer to all groups j
 <p> The argument <i>guarantee</i> requests a delivery guarantee for the message to be sent. The cpg_guarantee_t type is defined by:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 typedef enum {
     CPG_TYPE_UNORDERED, /* not implemented */

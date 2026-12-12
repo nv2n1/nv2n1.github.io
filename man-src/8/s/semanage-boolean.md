@@ -9,7 +9,7 @@ description: "semanage-boolean – SELinux Policy Management boolean tool"
 
 <p>semanage-boolean &#8211; SELinux Policy Management boolean tool</p>
 <h2>Synopsis</h2>
-<p><code>semanage boolean [-h] [-n] [-N] [-S STORE] [ &#8211;extract | &#8211;deleteall | &#8211;list [-C] | &#8211;modify ( &#8211;on | &#8211;off ) boolean ]</code> </p>
+<p><code>semanage boolean [-h] [-n] [-N] [-S STORE] [ --extract | --deleteall | --list [-C] | --modify ( --on | --off ) boolean ]</code> </p>
 <h2>Description</h2>
 <p>semanage is used to configure certain elements of SELinux policy without requiring modification to or recompilation from policy sources. semanage boolean command controls the settings of booleans in SELinux policy. booleans are if-then-else rules written in SELinux Policy. They can be used to customize the way that SELinux Policy rules effect a confined domain.</p>
 <h2>Options</h2>

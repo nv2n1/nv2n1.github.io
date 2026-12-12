@@ -4,6 +4,7 @@ name: "skb_clone_writable"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_clone_writable/"
+description: "skb_clone_writable - is the header of a clone writable"
 ---
 
 skb_clone_writable - is the header of a clone writable
@@ -15,7 +16,7 @@ skb_clone_writable - is the header of a clone writable
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to check</dd></dl>
+<dl><dd>buffer to check</dd></dl>
  
 
  <i>len</i>

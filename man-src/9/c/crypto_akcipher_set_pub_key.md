@@ -13,8 +13,7 @@ description: "crypto_akcipher_set_pub_key – Invoke set public key operation"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>tfm handle</dd></dl>
+<dd>tfm handle</dd></dl>
 <p> <i>key</i></p>
 <dl>
 <dd>BER encoded public key</dd></dl>

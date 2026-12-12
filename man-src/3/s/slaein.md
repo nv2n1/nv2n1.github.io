@@ -18,18 +18,16 @@ description: "slaein.f –"
 <p> <code>SLAEIN</code> computes a specified right or left eigenvector of an upper Hessenberg matrix by inverse iteration. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SLAEIN uses inverse iteration to find a right or left eigenvector
  corresponding to the eigenvalue (WR,WI) of a real upper Hessenberg
  matrix H.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>RIGHTV</i> </dd>
+<dd> <i>RIGHTV</i> </dd>
 <pre>
           RIGHTV is LOGICAL
           = .TRUE. : compute right eigenvector;
@@ -125,18 +123,16 @@ description: "slaein.f –"
           = 1:  inverse iteration did not converge; VR is set to the
                 last iterate, and so is VI if WI.ne.0.0.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 172 of file slaein.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

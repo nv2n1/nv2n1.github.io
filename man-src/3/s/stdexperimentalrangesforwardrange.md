@@ -4,6 +4,7 @@ name: "stdexperimentalrangesforwardrange"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesforwardrange/"
+description: "std::experimental::ranges::ForwardRange - std::experimental::ranges::ForwardRange"
 ---
 
 std::experimental::ranges::ForwardRange - std::experimental::ranges::ForwardRange

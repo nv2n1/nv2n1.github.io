@@ -14,13 +14,13 @@ description: "lou_translate – A Braille translator for large scale testing of 
 <h2>DESCRIPTION</h2>
 <p> Translate whatever is on standard input and print it on standard output. It is intended for large-scale testing of the accuracy of Braille translation and back-translation.</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> display version information and exit</dd>
-<dt><code>-f</code>, <code>&#8211;forward</code></dt>
+<dt><code>-f</code>, <code>--forward</code></dt>
 <dd> forward translation using the given table</dd>
-<dt><code>-b</code>, <code>&#8211;backward</code></dt>
+<dt><code>-b</code>, <code>--backward</code></dt>
 <dd> backward translation using the given table If neither <code>-f</code> nor <code>-b</code> are specified forward translation is assumed</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by John J. Boyer.</p>
@@ -32,6 +32,5 @@ description: "lou_translate – A Braille translator for large scale testing of 
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>lou_translate</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>lou_translate</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info liblouis</code></dd></dl>
+<dd> <code>info liblouis</code></dd></dl>
 <p> should give you access to the complete manual. </p>

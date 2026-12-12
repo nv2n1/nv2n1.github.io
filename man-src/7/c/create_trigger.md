@@ -25,16 +25,14 @@ description: "CREATE TRIGGER – define a new trigger"
 <dt><i>name</i></dt>
 <dd>The name to give the new trigger. This must be distinct from the name of any other trigger for the same table.</dd>
 <dt><code>BEFORE</code></dt>
-<dd>
-</dd><dt><code>AFTER</code></dt>
+<dt><code>AFTER</code></dt>
 <dd>Determines whether the function is called before or after the event.</dd>
 <dt><i>event</i></dt>
 <dd>One of <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, or <code>TRUNCATE</code>; this specifies the event that will fire the trigger. Multiple events can be specified using OR.</dd>
 <dt><i>table</i></dt>
 <dd>The name (optionally schema-qualified) of the table the trigger is for.</dd>
 <dt><code>FOR EACH ROW</code></dt>
-<dd>
-</dd><dt><code>FOR EACH STATEMENT</code></dt>
+<dt><code>FOR EACH STATEMENT</code></dt>
 <dd>This specifies whether the trigger procedure should be fired once for every row affected by the trigger event, or just once per SQL statement. If neither is specified, FOR EACH STATEMENT is the default.</dd>
 <dt><i>funcname</i></dt>
 <dd>A user-supplied function that is declared as taking no arguments and returning type trigger, which is executed when the trigger fires.</dd>

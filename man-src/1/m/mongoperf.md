@@ -26,10 +26,8 @@ description: "mongoperf – MongoDB Performance Utility"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>mongoperf</code></dt>
-<dd>
-</dd><dt><code>mongoperf</code></dt>
-<dd>
-</dd><dt><code>&#8211;help, -h</code></dt>
+<dt><code>mongoperf</code></dt>
+<dt><code>--help, -h</code></dt>
 <dd> Returns information on <code>mongoperf</code> options and usage.</dd>
 <dt><code>&lt;jsonconfig&gt;</code></dt>
 <dd> <code>mongoperf</code> accepts configuration options in the form of a file that holds a <i>JSON</i> document. You must stream the content of this file into <code>mongoperf</code>, as in the following operation: </dd>

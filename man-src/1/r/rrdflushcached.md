@@ -10,13 +10,13 @@ description: "rrdflushcached – Flush the values for a spcific RRD file from me
 
 <p> rrdflushcached &#8211; Flush the values for a spcific RRD file from memory. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>rrdtool</code> <code>flushcached</code> [<code>&#8211;daemon</code>&nbsp;<wbr><i>address</i>] <i>filename</i> [<i>filename</i> &#8230;]</p>
+<p> <code>rrdtool</code> <code>flushcached</code> [<code>--daemon</code>&nbsp;<i>address</i>] <i>filename</i> [<i>filename</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>flushcached</code> function connects to rrdcached, the RRD caching daemon, and issues a &#8220;flush&#8221; command for the given files. The daemon will put the files to the head of the update queue so they are written &#8220;soon&#8221;. The status will be returned only after the files&#8217; pending updates have been written to disk.</p>
 <dl>
 <dt><i>filename</i></dt>
 <dd> The name(s) of the <code>RRD</code> file(s) that are to be written to disk.</dd>
-<dt><code>&#8211;daemon</code> <i>address</i></dt>
+<dt><code>--daemon</code> <i>address</i></dt>
 <dd> Address of the rrdcached daemon. If not specified, the RRDCACHED_ADDRESS environment variable must be set (see below). For a list of accepted formats, see the <code>-l</code> option in the rrdcached manual. </dd>
 <pre>
  rrdtool flush --daemon unix:/var/run/rrdcached.sock /var/lib/rrd/foo.rrd

@@ -16,7 +16,7 @@ description: "htmlToXBel – a tool to convert bookmarks stored in the html form
 <dl>
 <dt><code>-o outFile</code></dt>
 <dd>Write the resulting XBEL to the file <code>outFile</code></dd>
-<dd></dd></dl>
+</dl>
 <h2>Bugs</h2>
 <p>Please report bugs to <i><a rel="nofollow" href="http://code.google.com/p/arora/issues/list">http://code.google.com/p/arora/issues/list</a></i>. </p>
 <h2>Author</h2>

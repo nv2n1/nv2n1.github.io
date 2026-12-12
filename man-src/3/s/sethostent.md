@@ -37,8 +37,7 @@ int gethostbyname2_r(const char *name, int af,
                      struct hostent **result, int *h_errnop);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>gethostbyname2</code>(), <code>gethostent_r</code>(), <code>gethostbyaddr_r</code>(), <code>gethostbyname_r</code>(), <code>gethostbyname2_r</code>():</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Since glibc 2.19:</dt>
 <dd>_DEFAULT_SOURCE</dd>
 <dt>Glibc versions up to and including 2.19:</dt>
@@ -46,8 +45,7 @@ int gethostbyname2_r(const char *name, int af,
 </dl>
 <p> <code>herror</code>(), <code>hstrerror</code>():</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Since glibc 2.19:</dt>
 <dd>_DEFAULT_SOURCE</dd>
 <dt>Glibc 2.8 to 2.19:</dt>
@@ -57,8 +55,7 @@ int gethostbyname2_r(const char *name, int af,
 </dl>
 <p> <code>h_errno</code>:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Since glibc 2.19</dt>
 <dd>_DEFAULT_SOURCE || _POSIX_C_SOURCE &lt; 200809L</dd>
 <dt>Glibc 2.12 to 2.19:</dt>

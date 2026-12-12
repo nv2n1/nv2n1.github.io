@@ -13,8 +13,7 @@ description: "ata_get_identity – Handler for HDIO_GET_IDENTITY ioctl"
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>target port</dd></dl>
+<dd>target port</dd></dl>
 <p> <i>sdev</i></p>
 <dl>
 <dd>SCSI device to get identify data for</dd></dl>

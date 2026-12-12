@@ -21,10 +21,8 @@ description: "Test::Lintian::Run — generic runner for all suites"
 <dt>runner(RUN_PATH)</dt>
 <dd>This routine provides the basic structure for all runners and runs the test located in RUN_PATH.</dd>
 <dt>check_literal</dt>
-<dd>
-</dd><dt>check_tags</dt>
-<dd>
-</dd><dt>check_result(DESC, EXPECTED, ACTUAL)</dt>
+<dt>check_tags</dt>
+<dt>check_result(DESC, EXPECTED, ACTUAL)</dt>
 <dd>This routine checks if the EXPECTED tags match the calibrated ACTUAL for the test described by DESC. For some additional checks, also need the ORIGINAL tags before calibration. Returns a list of errors, if there are any.</dd></dl>
 <h2>Author</h2>
 <p>Originally written by Felix Lechner &lt;felix.lechner [at] lease-up.com&gt; for Lintian.</p>

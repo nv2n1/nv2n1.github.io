@@ -23,4 +23,4 @@ description: "mlx5dv_get_clock_info – Get device clock information"
 <h2>Authors</h2>
 <dl COMPACT>
 <dt>Feras Daoud &lt;ferasda [at] mellanox.com&gt;</dt>
-<dd></dd></dl>
+</dl>

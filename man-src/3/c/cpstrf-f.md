@@ -27,7 +27,7 @@ description: "cpstrf.f –"
  P is stored as vector PIV.
  This algorithm does not attempt to check that A is positive
  semidefinite. This version of the algorithm calls level 3 BLAS.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -75,7 +75,7 @@ description: "cpstrf.f –"
  &gt; 0: the matrix A is either rank deficient with computed rank
  as returned in RANK, or is indefinite. See Section 7 of
  LAPACK Working Note #161 for further information.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

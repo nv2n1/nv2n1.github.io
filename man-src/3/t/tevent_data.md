@@ -4,6 +4,7 @@ name: "tevent_data"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tevent_data/"
+description: "tevent_data - Chapter 3: Accessing data"
 ---
 
 tevent_data - Chapter 3: Accessing data
@@ -94,4 +95,4 @@ int main (int argc, char **argv) {
 
  <pre>a-&gt;x: 10
 b-&gt;y: 9
-c-&gt;y: 9</pre>&nbsp;<wbr>
+c-&gt;y: 9</pre>&nbsp;

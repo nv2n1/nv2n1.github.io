@@ -4,6 +4,7 @@ name: "stdexperimentalrangesmovable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesmovable/"
+description: "std::experimental::ranges::Movable - std::experimental::ranges::Movable"
 ---
 
 std::experimental::ranges::Movable - std::experimental::ranges::Movable
@@ -22,5 +23,5 @@ There need not be any subsumption relationship between Movable&lt;T&gt; and std:
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;specifies that an object of a type can be copied, moved, and swapped 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specifies that an object of a type can be copied, moved, and swapped 
 Copyable (concept) 

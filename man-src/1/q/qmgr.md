@@ -72,7 +72,7 @@ description: "qmgr – pbs batch system manager"
 <p> with no intervening white space. The name of an object is declared when the object is first created. If the name is @server, then all the objects of specified type at the server will be effected.</p>
 <dt>attr</dt>
 <dd> specifies the name of an attribute of the object which is to be set or modified. If the attribute is one which consist of a set of resources, then the attribute is specified in the form:<br/>
- &nbsp;<wbr>&nbsp;<wbr>attribute_name.resource_name</code> </dd>
+ &nbsp;&nbsp;attribute_name.resource_name</code> </dd>
 <dt>OP</dt>
 <dd> operation to be performed with the attribute and its value:</dd>
 <dl>

@@ -4,6 +4,7 @@ name: "stdchronolast_spec"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronolast_spec/"
+description: "std::chrono::last_spec - std::chrono::last_spec"
 ---
 
 std::chrono::last_spec - std::chrono::last_spec

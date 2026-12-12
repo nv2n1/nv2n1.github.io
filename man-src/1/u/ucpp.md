@@ -17,8 +17,7 @@ description: "ucpp – C preprocessor"
 <p> There are several classes of options.</p>
 <dl>
 <dt><code>Language Options</code></dt>
-<dd>
-</dd><dt><code>-C</code></dt>
+<dt><code>-C</code></dt>
 <dd> keep comments in the output.</dd>
 <dt><code>-s</code></dt>
 <dd> if a rogue &#8216;#&#8217; is encountered, do not emit an error and keep it in the output.</dd>
@@ -43,8 +42,7 @@ description: "ucpp – C preprocessor"
 <dt><code>-t</code></dt>
 <dd> disable trigraph support; this seems to be required for some legacy code.</dd>
 <dt><code>Warning Options</code></dt>
-<dd>
-</dd><dt><code>-wt</code></dt>
+<dt><code>-wt</code></dt>
 <dd> emit a final warning when trigraphs are encountered.</dd>
 <dt><code>-wtt</code></dt>
 <dd> emit warnings for each trigraph encountered.</dd>
@@ -53,14 +51,11 @@ description: "ucpp – C preprocessor"
 <dt><code>-w0</code></dt>
 <dd> supress standard warnings.</dd>
 <dt><code>Directory Options</code></dt>
-<dd>
-</dd><dt><code>-I</code><i>directory</i></dt>
-<dd>
-</dd><dt><code>-I </code><i>directory</i></dt>
+<dt><code>-I</code><i>directory</i></dt>
+<dt><code>-I </code><i>directory</i></dt>
 <dd> add <i>directory</i> to the include path, before the standard include path.</dd>
 <dt><code>-J</code><i>directory</i></dt>
-<dd>
-</dd><dt><code>-J </code><i>directory</i></dt>
+<dt><code>-J </code><i>directory</i></dt>
 <dd> add <i>directory</i> to the include path, after the standard include path.</dd>
 <dt><code>-zI</code></dt>
 <dd> do not use the standard (compile-time) include path.</dd>
@@ -71,8 +66,7 @@ description: "ucpp – C preprocessor"
 <dt><code>-o </code><i>file</i></dt>
 <dd> direct the ouput to <i>file</i> instead of standard output.</dd>
 <dt><code>Macro Options</code></dt>
-<dd>
-</dd><dt><code>-D</code><i>macro</i></dt>
+<dt><code>-D</code><i>macro</i></dt>
 <dd> predefine <i>macro</i> with content <code>1.</code></dd>
 <dt><code>-D</code><i>macro=def</i></dt>
 <dd> predefine <i>macro</i> with the content <i>def.</i></dd>
@@ -91,8 +85,7 @@ description: "ucpp – C preprocessor"
 <dt><code>-e</code></dt>
 <dd> instead of normal output, emit &#8216;#assert&#8217; directives representing all assertions defined during processing.</dd>
 <dt><code>Miscellaneous Options</code></dt>
-<dd>
-</dd><dt><code>-v</code></dt>
+<dt><code>-v</code></dt>
 <dd> print version number, include path and (optionaly) defined assertions.</dd>
 <dt><code>-h</code></dt>
 <dd> print some help.</dd></dl>
@@ -104,5 +97,5 @@ description: "ucpp – C preprocessor"
 <p> <code>ucpp</code> is considered stable software. However improbable it is, please report bugs to the author (possibly with a file that exhibits the problem) if the latest version, available from this site:</p>
 <dl>
 <dt><a rel="nofollow" href="http://pornin.nerim.net/ucpp/">http://pornin.nerim.net/ucpp/</a></dt>
-<dd></dd></dl>
+</dl>
 <p> has the bug. </p>

@@ -4,6 +4,7 @@ name: "network_namespaces"
 section: "7"
 letter: "n"
 url: "/docs/linux/man/7-network_namespaces/"
+description: "network_namespaces - overview of Linux network namespaces"
 ---
 
 network_namespaces - overview of Linux network namespaces

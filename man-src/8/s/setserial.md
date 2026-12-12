@@ -111,14 +111,14 @@ description: "setserial – get/set Linux serial port information"
 <p>It is important to note that setserial merely tells the Linux kernel where it should expect to find the I/O port and IRQ lines of a particular serial port. It does *not* configure the hardware, the actual serial board, to use a particular I/O port. In order to do that, you will need to physically program the serial board, usually by setting some jumpers or by switching some DIP switches. </p>
 <p> This section will provide some pointers in helping you decide how you would like to configure your serial ports. </p>
 <p> The &quot;standard MS-DOS&quot; port associations are given below: </p>
-<pre><dl><dt></dt><dd>/dev/ttys0 (COM1), port 0x3f8, irq 4
+<pre><dl><dd>/dev/ttys0 (COM1), port 0x3f8, irq 4
 /dev/ttys1 (COM2), port 0x2f8, irq 3
 /dev/ttys2 (COM3), port 0x3e8, irq 4
 /dev/ttys3 (COM4), port 0x2e8, irq 3
 </dd></dl></pre>
 <p>Due to the limitations in the design of the AT/ISA bus architecture, normally an IRQ line may not be shared between two or more serial ports. If you attempt to do this, one or both serial ports will become unreliable if you try to use both simultaneously. This limitation can be overcome by special multi-port serial port boards, which are designed to share multiple serial ports over a single IRQ line. Multi-port serial cards supported by Linux include the AST FourPort, the Accent Async board, the Usenet Serial II board, the Bocaboard BB-1004, BB-1008, and BB-2016 boards, and the HUB-6 serial board. </p>
 <p> The selection of an alternative IRQ line is difficult, since most of them are already used. The following table lists the &quot;standard MS-DOS&quot; assignments of available IRQ lines: </p>
-<pre><dl><dt></dt><dd>IRQ 3: COM2
+<pre><dl><dd>IRQ 3: COM2
 IRQ 4: COM1
 IRQ 5: LPT2
 IRQ 7: LPT1
@@ -127,7 +127,7 @@ IRQ 7: LPT1
 <p> The only other available IRQ lines are 3, 4, and 7, and these are probably used by the other serial and parallel ports. (If your serial card has a 16bit card edge connector, and supports higher interrupt numbers, then IRQ 10, 11, 12, and 15 are also available.) </p>
 <p> On AT class machines, IRQ 2 is seen as IRQ 9, and Linux will interpret it in this manner. </p>
 <p> IRQ&#8217;s other than 2 (9), 3, 4, 5, 7, 10, 11, 12, and 15, should <i>not</i> be used, since they are assigned to other hardware and cannot, in general, be changed. Here are the &quot;standard&quot; assignments: </p>
-<pre><dl><dt></dt><dd>IRQ 0 Timer channel 0
+<pre><dl><dd>IRQ 0 Timer channel 0
 IRQ 1 Keyboard
 IRQ 2 Cascade for controller 2
 IRQ 3 Serial port 2
@@ -150,7 +150,7 @@ IRQ 15 Reserved
 <p> Up to four such port/mask/match combinations may be specified. The first such combinations should be specified by setting the parameters <code>port1</code>, <code>mask1</code>, and <code>match1</code>. The second such combination should be specified with <code>port2</code>, <code>mask2</code>, and <code>match2</code>, and so on. In order to disable this multiport checking, set <code>port1</code> to be zero. </p>
 <p> In order to view the current multiport settings, specify the parameter <code>get_multiport</code> on the command line. </p>
 <p> Here are some multiport settings for some common serial boards: </p>
-<pre><dl><dt></dt><dd>AST FourPort port1 0x1BF mask1 0xf match1 0xf
+<pre><dl><dd>AST FourPort port1 0x1BF mask1 0xf match1 0xf
 Boca BB-1004/8 port1 0x107 mask1 0xff match1 0
 Boca BB-2016 port1 0x107 mask1 0xff match1 0 
  port2 0x147 mask2 0xff match2 0

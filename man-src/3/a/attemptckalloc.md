@@ -27,10 +27,8 @@ attemptckrealloc(ptr, size)
 </code></pre>
 <h2>ARGUMENTS</h2>
 <dl>
-<dt>
-</dt><dd> unsigned int <i>size</i> (in) Size in bytes of the memory block to allocate.</dd>
-<dt>
-</dt><dd> char <i>*ptr</i> (in) Pointer to memory block to free or realloc. </dd>
+<dd> unsigned int <i>size</i> (in) Size in bytes of the memory block to allocate.</dd>
+<dd> char <i>*ptr</i> (in) Pointer to memory block to free or realloc. </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> These procedures provide a platform and compiler independent interface for memory allocation. Programs that need to transfer ownership of memory blocks between Tcl and other modules should use these routines rather than the native <code>malloc()</code> and <code>free()</code> routines provided by the C run-time library. </p>

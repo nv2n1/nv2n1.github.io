@@ -17,58 +17,58 @@ description: "kcbench – Kernel compile benchmark"
 <p> Compiles a Linux kernel to benchmark a system or test its stability</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;compiledir</code> &lt;path&gt;</dt>
-<dd></dd></dl>
+<dt><code>-d</code>, <code>--compiledir</code> &lt;path&gt;</dt>
+</dl>
 <pre>
    Use the subdirectory kcbench in &lt;path&gt;/ when compiling results -- passes
    'O=&lt;path&gt; /kcbench/' to make when calling it to compile a kernel; use a
    tempdir if not given
 </pre>
-<p> <code>-r</code>, <code>&#8211;detailedresults</code> </p>
+<p> <code>-r</code>, <code>--detailedresults</code> </p>
 <pre>
    Print more detailed results
 </pre>
-<p> <code>-a</code>, <code>&#8211;ignore-running-apps</code> </p>
+<p> <code>-a</code>, <code>--ignore-running-apps</code> </p>
 <pre>
    Do not warn if cron or other daemons run in the background; the results
    might not be stable when those run and call jobs that consume CPU time or
    do a lot of I/O
 </pre>
-<p> <code>-i</code>, <code>&#8211;infinite</code> </p>
+<p> <code>-i</code>, <code>--infinite</code> </p>
 <pre>
    run endlessly to test system stability
 </pre>
-<p> <code>-n</code>, <code>&#8211;iterations</code> &lt;int&gt; </p>
+<p> <code>-n</code>, <code>--iterations</code> &lt;int&gt; </p>
 <pre>
    Number or iterations per number of jobs (default: 3)
 </pre>
-<p> <code>-j</code>, <code>&#8211;jobs</code> &lt;int&gt; </p>
+<p> <code>-j</code>, <code>--jobs</code> &lt;int&gt; </p>
 <pre>
    Number of jobs to use ('make -j #'); option can be given multiple times
    (default: number of CPUs * 2)
 </pre>
-<p> <code>-c</code>, <code>&#8211;no-cachefill</code> </p>
+<p> <code>-c</code>, <code>--no-cachefill</code> </p>
 <pre>
    Omit the initial kernel compile to fill caches; saves time, but first
    result might be slightly lower then the following ones
 </pre>
-<p> <code>-v</code>, <code>&#8211;verbose</code> </p>
+<p> <code>-v</code>, <code>--verbose</code> </p>
 <pre>
    Increase verboselevel; option can be given multiple times
 </pre>
-<p> <code>-l</code>, <code>&#8211;savefailedlogs</code> &lt;path&gt; </p>
+<p> <code>-l</code>, <code>--savefailedlogs</code> &lt;path&gt; </p>
 <pre>
    Save log of failed compile runs in &lt;path&gt;
 </pre>
-<p> <code>-s</code>, <code>&#8211;src</code> (&lt;path&gt;|&lt;version&gt;) </p>
+<p> <code>-s</code>, <code>--src</code> (&lt;path&gt;|&lt;version&gt;) </p>
 <pre>
    Take sources in &lt;path&gt; or from /usr/share/kcdata/linux-&lt;version&gt;
 </pre>
-<p> <code>-h</code>, <code>&#8211;help</code> </p>
+<p> <code>-h</code>, <code>--help</code> </p>
 <pre>
    Show usage
 </pre>
-<p> <code>-V</code>, <code>&#8211;version</code> </p>
+<p> <code>-V</code>, <code>--version</code> </p>
 <pre>
    Output program version
 </pre>
@@ -90,7 +90,7 @@ description: "kcbench – Kernel compile benchmark"
 </pre>
 <p> Here it has taken 173.15 seconds real time (e) to compile the kernel; the CPU-Usage (P) was 192 percent; user time (U) spend was 296.49 and sys time (S) 69.42 and there we no major page faults (see the info or man pages for time for details about the notation). </p>
 <p> As most people prefer if higher numbers mean faster systems &#8212; to give them what they expect <code>kcbench</code> divides 1000000 by the real time spend, which results in 5775 <code>kcbench</code> points (1000000/173.15) in this example. </p>
-<p> When running with &quot;<code>-r</code>|<code>&#8211;detailedresults</code>&quot; you&#8217;ll get more detailed results: </p>
+<p> When running with &quot;<code>-r</code>|<code>--detailedresults</code>&quot; you&#8217;ll get more detailed results: </p>
 <pre>
       Run 1 (-j 4):       6662 (e:150.10 P:197% U:259.51 S:36.38 F:0)
         Elapsed Time(E): 2:30.10 (150.10 seconds)

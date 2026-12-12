@@ -4,6 +4,7 @@ name: "snd_pcm_rate_to_rate_bit"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_rate_to_rate_bit/"
+description: "snd_pcm_rate_to_rate_bit - converts sample rate to SNDRV_PCM_RATE_xxx bit"
 ---
 
 snd_pcm_rate_to_rate_bit - converts sample rate to SNDRV_PCM_RATE_xxx bit
@@ -15,7 +16,7 @@ snd_pcm_rate_to_rate_bit - converts sample rate to SNDRV_PCM_RATE_xxx bit
 <h2>Arguments</h2>
 
 <i>rate</i>
-<dl><dd></dd><dd>the sample rate to convert</dd></dl>
+<dl><dd>the sample rate to convert</dd></dl>
 
 <h2>Return</h2>
 

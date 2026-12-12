@@ -10,7 +10,7 @@ description: "tifftopnm – convert a TIFF file into a portable anymap"
 
 <p> tifftopnm &#8211; convert a TIFF file into a portable anymap</p>
 <h2>SYNOPSIS</h2>
-<p> <code>tifftopnm</code> [<code>-alphaout=</code>{<i>alpha-filename</i>,<code>&#8211;</code>}] [<code>-headerdump</code>] [<code>-respectfillorder</code>] [<i>tiff-filename</i>] </p>
+<p> <code>tifftopnm</code> [<code>-alphaout=</code>{<i>alpha-filename</i>,<code>--</code>}] [<code>-headerdump</code>] [<code>-respectfillorder</code>] [<i>tiff-filename</i>] </p>
 <p> You may abbreviate any option to its shortest unique prefix. You may use two hyphens instead of one in options. You may separate an option and its value either by an equals sign or white space. </p>
 <h2>DESCRIPTION</h2>
 <p> Reads a TIFF file as input. Produces a portable anymap as output. The type of the output file depends on the input file &#8211; if it&#8217;s black &amp; white, generates a <i>pbm</i> file; if it&#8217;s grayscale, generates a <i>pgm</i> file; otherwise, a <i>ppm</i> file. The program tells you which type it is writing. </p>
@@ -23,7 +23,7 @@ description: "tifftopnm – convert a TIFF file into a portable anymap"
 <dl>
 <dt><code>-alphaout=</code><i>alpha-filename</i></dt>
 <dd> <code>tifftopnm </code> creates a PGM (portable graymap) file containing the alpha channel values in the input image. If the input image doesn&#8217;t contain an alpha channel, the <i>alpha-filename</i> file contains all zero (transparent) alpha values. If you don&#8217;t specify <code>-alphaout</code>, <code>tifftopnm</code> does not generate an alpha file, and if the input image has an alpha channel, <code>tifftopnm</code> simply discards it. </dd>
-<p> If you specify <code>&#8211;</code> as the filename, <code>tifftopnm</code> writes the alpha output to Standard Output and discards the image. </p>
+<p> If you specify <code>--</code> as the filename, <code>tifftopnm</code> writes the alpha output to Standard Output and discards the image. </p>
 <p> See <code><a href="/docs/linux/man/1-pnmcomp/">pnmcomp</a></code>(1) for one way to use the alpha output file.</p>
 <dt><code>-respectfillorder</code></dt>
 <dd> By default, <code>tifftopnm </code> ignores the &quot;fillorder&quot; tag in the TIFF input, which means it may incorrectly interpret the image. To make it follow the spec, use this option. For a lengthy but engaging discussion of why <code>tifftopnm</code> works this way and how to use the <code>-respectfillorder</code> option, see the note on fillorder below. </dd>

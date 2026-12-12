@@ -4,6 +4,7 @@ name: "stdadd_cv"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdadd_cv/"
+description: "std::add_cv< _Tp > -"
 ---
 
 std::add_cv&lt; _Tp &gt; -

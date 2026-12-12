@@ -16,31 +16,31 @@ description: "rhythmbox – music player and library for tagged files using GStr
 <p> For performance reasons, the remote control abilities have been moved from the rhythmbox binary to a separate program. See <code>rhythmbox-client</code> and the corresponding man page for documentation.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> Enable debug output</dd>
-<dt><code>-D, &#8211;debug-match=match</code></dt>
+<dt><code>-D, --debug-match=match</code></dt>
 <dd> Enable debug output matching a specified string</dd>
-<dt><code>&#8211;no-update</code></dt>
+<dt><code>--no-update</code></dt>
 <dd> Do not update the library with file changes</dd>
-<dt><code>-n, &#8211;no-registration</code></dt>
+<dt><code>-n, --no-registration</code></dt>
 <dd> Do not register the shell</dd>
-<dt><code>&#8211;dry-run</code></dt>
+<dt><code>--dry-run</code></dt>
 <dd> Don&#8217;t save any data permanently (implies &#8211;no-registration)</dd>
-<dt><code>&#8211;rhythmdb-file=file</code></dt>
+<dt><code>--rhythmdb-file=file</code></dt>
 <dd> Path for database file to use</dd>
-<dt><code>&#8211;playlists-file=file</code></dt>
+<dt><code>--playlists-file=file</code></dt>
 <dd> Path for playlists file to use</dd>
-<dt><code>&#8211;display=DISPLAY</code></dt>
+<dt><code>--display=DISPLAY</code></dt>
 <dd> X display to use</dd>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd> Show help options</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Show all help options</dd>
-<dt><code>&#8211;help-gst</code></dt>
+<dt><code>--help-gst</code></dt>
 <dd> Show GStreamer Options</dd>
-<dt><code>&#8211;help-gtk</code></dt>
+<dt><code>--help-gtk</code></dt>
 <dd> Show GTK+ Options</dd>
-<dt><code>&#8211;help-sm-client</code></dt>
+<dt><code>--help-sm-client</code></dt>
 <dd> Show session management options</dd></dl>
 <h2>AUTHOR</h2>
 <p> This manual page was written by Sven Arvidsson &lt;sa [at] whiz.se&gt;, for the Debian system (but may be used by others).</p>

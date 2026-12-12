@@ -21,26 +21,22 @@ description: "opagenswitches"
 <dd>List of local HFI ports used to access fabrics for counter clear. Default is first active port. The first HFI in the system is 1. The first port on an HFI is 1. </dd>
 <dd>Uses the format hfi:port, for example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0:0 First active port in system. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0:y Port <i>y</i> within system. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>x:0 First active port on HFI <i>x</i>. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>x:y HFI <i>x</i>, port <i>y</i>. </dd>
 </dl>
 </dl>
@@ -60,28 +56,23 @@ description: "opagenswitches"
 <dt>-v <i>level</i></dt>
 <dd>Verbose level. Default = 0. Values include:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0 No output.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>1 Progress output.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>2 Reserved.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>4 Time stamps.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>8 Reserved.</dd></dl>
 </dl>
 <dt>-K</dt>

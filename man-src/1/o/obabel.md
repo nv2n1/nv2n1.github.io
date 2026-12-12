@@ -25,9 +25,9 @@ description: "babel , obabel – a converter for chemistry and molecular modelin
 <dd> should be enclosed in quotation marks. More than one can be used, and a molecule title can be included if enclosed in quotes.</dd>
 <dt><code>-a </code><i>options</i></dt>
 <dd> Format-specific input options. See &#8211;<code>H </code><i>format-ID </i> for options allowed by a particular format</dd>
-<dt><code>&#8211;addtotitle</code></dt>
+<dt><code>--addtotitle</code></dt>
 <dd> Append text to the current molecule title</dd>
-<dt><code>&#8211;addformula</code></dt>
+<dt><code>--addformula</code></dt>
 <dd> Append the molecular formula after the current molecule title</dd>
 <dt><code>-b</code></dt>
 <dd> Convert dative bonds: e.g., [N+]([O-])=O to N(=O)=O</dd>
@@ -41,11 +41,11 @@ description: "babel , obabel – a converter for chemistry and molecular modelin
 <dd> Delete Hydrogens</dd>
 <dt><code>&#8212;errorlevel </code><i>2</i></dt>
 <dd> Filter the level of errors and warnings displayed: </dd>
-<p>&nbsp;<wbr>1&nbsp;<wbr>=&nbsp;<wbr>critical errors only<br/>
-&nbsp;<wbr>2&nbsp;<wbr>=&nbsp;<wbr>include warnings too&nbsp;<wbr>(default)<br/>
-&nbsp;<wbr>3&nbsp;<wbr>=&nbsp;<wbr>include informational messages too<br/>
-&nbsp;<wbr>4&nbsp;<wbr>=&nbsp;<wbr>include&nbsp;<wbr>&quot;audit log&quot;&nbsp;<wbr>messages of changes to data<br/>
-&nbsp;<wbr>5&nbsp;<wbr>=&nbsp;<wbr>include debugging messages too</p>
+<p>&nbsp;1&nbsp;=&nbsp;critical errors only<br/>
+&nbsp;2&nbsp;=&nbsp;include warnings too&nbsp;(default)<br/>
+&nbsp;3&nbsp;=&nbsp;include informational messages too<br/>
+&nbsp;4&nbsp;=&nbsp;include&nbsp;&quot;audit log&quot;&nbsp;messages of changes to data<br/>
+&nbsp;5&nbsp;=&nbsp;include debugging messages too</p>
 <dt><code>-f </code><i>file &#8230;</i></dt>
 <dd> For multiple entry input, start import with molecule # as the first entry</dd>
 <dt><code>-F</code></dt>
@@ -61,17 +61,16 @@ description: "babel , obabel – a converter for chemistry and molecular modelin
 <dt><code>-i&lt;format-ID&gt;</code></dt>
 <dd> Specifies input format, see below for the available formats</dd>
 <dt><code>-j</code></dt>
-<dd>
-</dd><dt><code>&#8211;join</code></dt>
+<dt><code>--join</code></dt>
 <dd> Join all input molecules into a single output molecule entry</dd>
 <dt><code>-k</code></dt>
 <dd> Translate computational chemistry modeling keywords (e.g., GAMESS and Gaussian)</dd>
 <dt><code>-m</code></dt>
 <dd> Produce multiple output files, to allow:</dd>
 <dl>
-<dt><code>Splitting one input file &#8211; put each molecule into consecutively</code></dt>
+<dt><code>Splitting one input file -- put each molecule into consecutively</code></dt>
 <dd> numbered output files</dd>
-<dt><code>Batch conversion &#8211; convert each of multiple input files into a</code></dt>
+<dt><code>Batch conversion -- convert each of multiple input files into a</code></dt>
 <dd> specified output format</dd></dl>
 <dt><code>-l </code><i>file &#8230;</i></dt>
 <dd> For multiple entry input, stop import with molecule # as the last entry</dd>
@@ -81,15 +80,15 @@ description: "babel , obabel – a converter for chemistry and molecular modelin
 <dd> Specify the output file. This option applies to <code>obabel</code> only.</dd>
 <dt><code>-p</code></dt>
 <dd> Add Hydrogens appropriate for pH (use transforms in phmodel.txt)</dd>
-<dt><code>&#8211;property </code></dt>
+<dt><code>--property </code></dt>
 <dd> Add or replace a property (e.g., in an MDL SD file)</dd>
 <dt><code>-s </code><i>SMARTS</i></dt>
 <dd> Convert only molecules matching the SMARTS pattern specified</dd>
-<dt><code>&#8211;separate</code></dt>
+<dt><code>--separate</code></dt>
 <dd> Separate disconnected fragments into individual molecular records</dd>
 <dt><code>-t</code></dt>
 <dd> All input files describe a single molecule</dd>
-<dt><code>&#8211;title </code><i>title</i></dt>
+<dt><code>--title </code><i>title</i></dt>
 <dd> Add or replace molecular title</dd>
 <dt><code>-x </code><i>options</i></dt>
 <dd> Format-specific output options. See &#8211;<code>H </code><i>format-ID</i> for options allowed by a particular format</dd>
@@ -103,213 +102,113 @@ description: "babel , obabel – a converter for chemistry and molecular modelin
 <p> The following formats are currently supported by Open Babel:</p>
 <dl>
 <dt><code>acr &#8212; Carine ASCI Crystal</code></dt>
-<dd>
-</dd><dt><code>alc &#8212; Alchemy format</code></dt>
-<dd>
-</dd><dt><code>arc &#8212; Accelrys/MSI Biosym/Insight II CAR format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>bgf &#8212; MSI BGF format</code></dt>
-<dd>
-</dd><dt><code>box &#8212; Dock 3.5 Box format</code></dt>
-<dd>
-</dd><dt><code>bs &#8212; Ball and Stick format</code></dt>
-<dd>
-</dd><dt><code>c3d1 &#8212; Chem3D Cartesian 1 format</code></dt>
-<dd>
-</dd><dt><code>c3d2 &#8212; Chem3D Cartesian 2 format</code></dt>
-<dd>
-</dd><dt><code>caccrt &#8212; Cacao Cartesian format</code></dt>
-<dd>
-</dd><dt><code>cache &#8212; CAChe MolStruct format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>cacint &#8212; Cacao Internal format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>can &#8212; Canonical SMILES format</code></dt>
-<dd>
-</dd><dt><code>car &#8212; Accelrys/MSI Biosym/Insight II CAR format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>ccc &#8212; CCC format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>cdx &#8212; ChemDraw binary format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>cdxml &#8212; ChemDraw CDXML format</code></dt>
-<dd>
-</dd><dt><code>cht &#8212; Chemtool format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>cif &#8212; Crystallographic Information File</code></dt>
-<dd>
-</dd><dt><code>cml &#8212; Chemical Markup Language</code></dt>
-<dd>
-</dd><dt><code>cmlr &#8212; CML Reaction format</code></dt>
-<dd>
-</dd><dt><code>com &#8212; Gaussian 98/03 Cartesian Input [Write-only]</code></dt>
-<dd>
-</dd><dt><code>copy &#8212; Copies raw text [Write-only]</code></dt>
-<dd>
-</dd><dt><code>crk2d &#8212; Chemical Resource Kit 2D diagram format</code></dt>
-<dd>
-</dd><dt><code>crk3d &#8212; Chemical Resource Kit 3D format</code></dt>
-<dd>
-</dd><dt><code>csr &#8212; Accelrys/MSI Quanta CSR format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>cssr &#8212; CSD CSSR format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>ct &#8212; ChemDraw Connection Table format </code></dt>
-<dd>
-</dd><dt><code>dmol &#8212; DMol3 coordinates format</code></dt>
-<dd>
-</dd><dt><code>ent &#8212; Protein Data Bank format</code></dt>
-<dd>
-</dd><dt><code>fa &#8212; FASTA format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>fasta &#8212; FASTA format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>fch &#8212; Gaussian formatted checkpoint file format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>fchk &#8212; Gaussian formatted checkpoint file format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>fck &#8212; Gaussian formatted checkpoint file format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>feat &#8212; Feature format</code></dt>
-<dd>
-</dd><dt><code>fh &#8212; Fenske-Hall Z-Matrix format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>fix &#8212; SMILES FIX format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>fpt &#8212; Fingerprint format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>fract &#8212; Free Form Fractional format</code></dt>
-<dd>
-</dd><dt><code>fs &#8212; Open Babel FastSearching database</code></dt>
-<dd>
-</dd><dt><code>fsa &#8212; FASTA format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>g03 &#8212; Gaussian 98/03 Output [Read-only]</code></dt>
-<dd>
-</dd><dt><code>g98 &#8212; Gaussian 98/03 Output [Read-only]</code></dt>
-<dd>
-</dd><dt><code>gam &#8212; GAMESS Output [Read-only]</code></dt>
-<dd>
-</dd><dt><code>gamin &#8212; GAMESS Input [Write-only]</code></dt>
-<dd>
-</dd><dt><code>gamout &#8212; GAMESS Output [Read-only]</code></dt>
-<dd>
-</dd><dt><code>gau &#8212; Gaussian 98/03 Cartesian Input [Write-only]</code></dt>
-<dd>
-</dd><dt><code>gjc &#8212; Gaussian 98/03 Cartesian Input [Write-only]</code></dt>
-<dd>
-</dd><dt><code>gjf &#8212; Gaussian 98/03 Cartesian Input [Write-only]</code></dt>
-<dd>
-</dd><dt><code>gpr &#8212; Ghemical format</code></dt>
-<dd>
-</dd><dt><code>gr96 &#8212; GROMOS96 format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>hin &#8212; HyperChem HIN format</code></dt>
-<dd>
-</dd><dt><code>inchi &#8212; IUPAC InChI [Write-only]</code></dt>
-<dd>
-</dd><dt><code>inp &#8212; GAMESS Input [Write-only]</code></dt>
-<dd>
-</dd><dt><code>ins &#8212; ShelX format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>jin &#8212; Jaguar input format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>jout &#8212; Jaguar output format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>mdl &#8212; MDL MOL format</code></dt>
-<dd>
-</dd><dt><code>mmd &#8212; MacroModel format</code></dt>
-<dd>
-</dd><dt><code>mmod &#8212; MacroModel format</code></dt>
-<dd>
-</dd><dt><code>mol &#8212; MDL MOL format</code></dt>
-<dd>
-</dd><dt><code>mol2 &#8212; Sybyl Mol2 format</code></dt>
-<dd>
-</dd><dt><code>molreport &#8212; Open Babel molecule report [Write-only]</code></dt>
-<dd>
-</dd><dt><code>moo &#8212; MOPAC Output format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>mop &#8212; MOPAC Cartesian format</code></dt>
-<dd>
-</dd><dt><code>mopcrt &#8212; MOPAC Cartesian format</code></dt>
-<dd>
-</dd><dt><code>mopin &#8212; MOPAC Internal</code></dt>
-<dd>
-</dd><dt><code>mopout &#8212; MOPAC Output format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>mpc &#8212; MOPAC Cartesian format</code></dt>
-<dd>
-</dd><dt><code>mpd &#8212; Sybyl descriptor format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>mpqc &#8212; MPQC output format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>mpqcin &#8212; MPQC simplified input format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>nw &#8212; NWChem input format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>nwo &#8212; NWChem output format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>pc &#8212; PubChem format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>pcm &#8212; PCModel format</code></dt>
-<dd>
-</dd><dt><code>pdb &#8212; Protein Data Bank format</code></dt>
-<dd>
-</dd><dt><code>pov &#8212; POV-Ray input format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>pqs &#8212; Parallel Quantum Solutions format</code></dt>
-<dd>
-</dd><dt><code>prep &#8212; Amber Prep format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>qcin &#8212; Q-Chem input format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>qcout &#8212; Q-Chem output format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>report &#8212; Open Babel report format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>res &#8212; ShelX format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>rxn &#8212; MDL RXN format</code></dt>
-<dd>
-</dd><dt><code>sd &#8212; MDL MOL format</code></dt>
-<dd>
-</dd><dt><code>sdf &#8212; MDL MOL format</code></dt>
-<dd>
-</dd><dt><code>smi &#8212; SMILES format</code></dt>
-<dd>
-</dd><dt><code>sy2 &#8212; Sybyl Mol2 format</code></dt>
-<dd>
-</dd><dt><code>tdd &#8212; Thermo format</code></dt>
-<dd>
-</dd><dt><code>test &#8212; Test format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>therm &#8212; Thermo format</code></dt>
-<dd>
-</dd><dt><code>tmol &#8212; TurboMole Coordinate format</code></dt>
-<dd>
-</dd><dt><code>txyz &#8212; Tinker MM2 format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>unixyz &#8212; UniChem XYZ format</code></dt>
-<dd>
-</dd><dt><code>vmol &#8212; ViewMol format</code></dt>
-<dd>
-</dd><dt><code>xed &#8212; XED format [Write-only]</code></dt>
-<dd>
-</dd><dt><code>xml &#8212; General XML format [Read-only]</code></dt>
-<dd>
-</dd><dt><code>xyz &#8212; XYZ cartesian coordinates format</code></dt>
-<dd>
-</dd><dt><code>yob &#8212; YASARA.org YOB format</code></dt>
-<dd>
-</dd><dt><code>zin &#8212; ZINDO input format [Write-only]</code></dt>
-<dd></dd></dl>
+<dt><code>alc &#8212; Alchemy format</code></dt>
+<dt><code>arc &#8212; Accelrys/MSI Biosym/Insight II CAR format [Read-only]</code></dt>
+<dt><code>bgf &#8212; MSI BGF format</code></dt>
+<dt><code>box &#8212; Dock 3.5 Box format</code></dt>
+<dt><code>bs &#8212; Ball and Stick format</code></dt>
+<dt><code>c3d1 &#8212; Chem3D Cartesian 1 format</code></dt>
+<dt><code>c3d2 &#8212; Chem3D Cartesian 2 format</code></dt>
+<dt><code>caccrt &#8212; Cacao Cartesian format</code></dt>
+<dt><code>cache &#8212; CAChe MolStruct format [Write-only]</code></dt>
+<dt><code>cacint &#8212; Cacao Internal format [Write-only]</code></dt>
+<dt><code>can &#8212; Canonical SMILES format</code></dt>
+<dt><code>car &#8212; Accelrys/MSI Biosym/Insight II CAR format [Read-only]</code></dt>
+<dt><code>ccc &#8212; CCC format [Read-only]</code></dt>
+<dt><code>cdx &#8212; ChemDraw binary format [Read-only]</code></dt>
+<dt><code>cdxml &#8212; ChemDraw CDXML format</code></dt>
+<dt><code>cht &#8212; Chemtool format [Write-only]</code></dt>
+<dt><code>cif &#8212; Crystallographic Information File</code></dt>
+<dt><code>cml &#8212; Chemical Markup Language</code></dt>
+<dt><code>cmlr &#8212; CML Reaction format</code></dt>
+<dt><code>com &#8212; Gaussian 98/03 Cartesian Input [Write-only]</code></dt>
+<dt><code>copy &#8212; Copies raw text [Write-only]</code></dt>
+<dt><code>crk2d &#8212; Chemical Resource Kit 2D diagram format</code></dt>
+<dt><code>crk3d &#8212; Chemical Resource Kit 3D format</code></dt>
+<dt><code>csr &#8212; Accelrys/MSI Quanta CSR format [Write-only]</code></dt>
+<dt><code>cssr &#8212; CSD CSSR format [Write-only]</code></dt>
+<dt><code>ct &#8212; ChemDraw Connection Table format </code></dt>
+<dt><code>dmol &#8212; DMol3 coordinates format</code></dt>
+<dt><code>ent &#8212; Protein Data Bank format</code></dt>
+<dt><code>fa &#8212; FASTA format [Write-only]</code></dt>
+<dt><code>fasta &#8212; FASTA format [Write-only]</code></dt>
+<dt><code>fch &#8212; Gaussian formatted checkpoint file format [Read-only]</code></dt>
+<dt><code>fchk &#8212; Gaussian formatted checkpoint file format [Read-only]</code></dt>
+<dt><code>fck &#8212; Gaussian formatted checkpoint file format [Read-only]</code></dt>
+<dt><code>feat &#8212; Feature format</code></dt>
+<dt><code>fh &#8212; Fenske-Hall Z-Matrix format [Write-only]</code></dt>
+<dt><code>fix &#8212; SMILES FIX format [Write-only]</code></dt>
+<dt><code>fpt &#8212; Fingerprint format [Write-only]</code></dt>
+<dt><code>fract &#8212; Free Form Fractional format</code></dt>
+<dt><code>fs &#8212; Open Babel FastSearching database</code></dt>
+<dt><code>fsa &#8212; FASTA format [Write-only]</code></dt>
+<dt><code>g03 &#8212; Gaussian 98/03 Output [Read-only]</code></dt>
+<dt><code>g98 &#8212; Gaussian 98/03 Output [Read-only]</code></dt>
+<dt><code>gam &#8212; GAMESS Output [Read-only]</code></dt>
+<dt><code>gamin &#8212; GAMESS Input [Write-only]</code></dt>
+<dt><code>gamout &#8212; GAMESS Output [Read-only]</code></dt>
+<dt><code>gau &#8212; Gaussian 98/03 Cartesian Input [Write-only]</code></dt>
+<dt><code>gjc &#8212; Gaussian 98/03 Cartesian Input [Write-only]</code></dt>
+<dt><code>gjf &#8212; Gaussian 98/03 Cartesian Input [Write-only]</code></dt>
+<dt><code>gpr &#8212; Ghemical format</code></dt>
+<dt><code>gr96 &#8212; GROMOS96 format [Write-only]</code></dt>
+<dt><code>hin &#8212; HyperChem HIN format</code></dt>
+<dt><code>inchi &#8212; IUPAC InChI [Write-only]</code></dt>
+<dt><code>inp &#8212; GAMESS Input [Write-only]</code></dt>
+<dt><code>ins &#8212; ShelX format [Read-only]</code></dt>
+<dt><code>jin &#8212; Jaguar input format [Write-only]</code></dt>
+<dt><code>jout &#8212; Jaguar output format [Read-only]</code></dt>
+<dt><code>mdl &#8212; MDL MOL format</code></dt>
+<dt><code>mmd &#8212; MacroModel format</code></dt>
+<dt><code>mmod &#8212; MacroModel format</code></dt>
+<dt><code>mol &#8212; MDL MOL format</code></dt>
+<dt><code>mol2 &#8212; Sybyl Mol2 format</code></dt>
+<dt><code>molreport &#8212; Open Babel molecule report [Write-only]</code></dt>
+<dt><code>moo &#8212; MOPAC Output format [Read-only]</code></dt>
+<dt><code>mop &#8212; MOPAC Cartesian format</code></dt>
+<dt><code>mopcrt &#8212; MOPAC Cartesian format</code></dt>
+<dt><code>mopin &#8212; MOPAC Internal</code></dt>
+<dt><code>mopout &#8212; MOPAC Output format [Read-only]</code></dt>
+<dt><code>mpc &#8212; MOPAC Cartesian format</code></dt>
+<dt><code>mpd &#8212; Sybyl descriptor format [Write-only]</code></dt>
+<dt><code>mpqc &#8212; MPQC output format [Read-only]</code></dt>
+<dt><code>mpqcin &#8212; MPQC simplified input format [Write-only]</code></dt>
+<dt><code>nw &#8212; NWChem input format [Write-only]</code></dt>
+<dt><code>nwo &#8212; NWChem output format [Read-only]</code></dt>
+<dt><code>pc &#8212; PubChem format [Read-only]</code></dt>
+<dt><code>pcm &#8212; PCModel format</code></dt>
+<dt><code>pdb &#8212; Protein Data Bank format</code></dt>
+<dt><code>pov &#8212; POV-Ray input format [Write-only]</code></dt>
+<dt><code>pqs &#8212; Parallel Quantum Solutions format</code></dt>
+<dt><code>prep &#8212; Amber Prep format [Read-only]</code></dt>
+<dt><code>qcin &#8212; Q-Chem input format [Write-only]</code></dt>
+<dt><code>qcout &#8212; Q-Chem output format [Read-only]</code></dt>
+<dt><code>report &#8212; Open Babel report format [Write-only]</code></dt>
+<dt><code>res &#8212; ShelX format [Read-only]</code></dt>
+<dt><code>rxn &#8212; MDL RXN format</code></dt>
+<dt><code>sd &#8212; MDL MOL format</code></dt>
+<dt><code>sdf &#8212; MDL MOL format</code></dt>
+<dt><code>smi &#8212; SMILES format</code></dt>
+<dt><code>sy2 &#8212; Sybyl Mol2 format</code></dt>
+<dt><code>tdd &#8212; Thermo format</code></dt>
+<dt><code>test &#8212; Test format [Write-only]</code></dt>
+<dt><code>therm &#8212; Thermo format</code></dt>
+<dt><code>tmol &#8212; TurboMole Coordinate format</code></dt>
+<dt><code>txyz &#8212; Tinker MM2 format [Write-only]</code></dt>
+<dt><code>unixyz &#8212; UniChem XYZ format</code></dt>
+<dt><code>vmol &#8212; ViewMol format</code></dt>
+<dt><code>xed &#8212; XED format [Write-only]</code></dt>
+<dt><code>xml &#8212; General XML format [Read-only]</code></dt>
+<dt><code>xyz &#8212; XYZ cartesian coordinates format</code></dt>
+<dt><code>yob &#8212; YASARA.org YOB format</code></dt>
+<dt><code>zin &#8212; ZINDO input format [Write-only]</code></dt>
+</dl>
 <h2>FORMAT OPTIONS</h2>
 <p> Individual file formats may have additional formatting options. </p>
 <p> Input format options are preceded by &#8216;a&#8217;, e.g. -as </p>
 <p> Output format options are preceded by &#8216;x&#8217;, e.g. -xn </p>
 <p> For further specific information and options, use -H&lt;format-type&gt; </p>
-<p>&nbsp;<wbr>e.g., -Hcml</p>
+<p>&nbsp;e.g., -Hcml</p>
 <h2>EXAMPLES</h2>
 <p> Standard conversion: </p>
 <blockquote><p><tt>&quot;babel -ixyz ethanol.xyz -opdb ethanol.pdb&quot;</tt></p></blockquote>
@@ -324,5 +223,5 @@ description: "babel , obabel – a converter for chemistry and molecular modelin
 <h2>COPYRIGHT</h2>
 <p> Copyright (C) 1998-2001 by OpenEye Scientific Software, Inc.<br/>
  Some portions Copyright (C) 2001-2007 by Geoffrey R. Hutchison </p>
-<p>&nbsp;<wbr>This program is free software;&nbsp;<wbr>you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation version 2 of the License. </p>
-<p>&nbsp;<wbr>This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. </p>
+<p>&nbsp;This program is free software;&nbsp;you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation version 2 of the License. </p>
+<p>&nbsp;This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. </p>

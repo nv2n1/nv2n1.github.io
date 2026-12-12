@@ -17,15 +17,15 @@ description: "cargo-run – Run the current project"
 <p> All of the trailing arguments are passed to the binary to run. If you&#8217;re passing arguments to both Cargo and the binary, the ones after &#8212; go to the binary, the ones before go to Cargo.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print this message.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;bin </code>NAME</dt>
+<dt><code>--bin </code>NAME</dt>
 <dd> Name of the bin target to run.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;example </code>NAME</dt>
+<dt><code>--example </code>NAME</dt>
 <dd> Name of the example target to run.</dd>
 <dl>
 </dl>
@@ -33,39 +33,39 @@ description: "cargo-run – Run the current project"
 <dd> Number of parallel jobs, defaults to # of CPUs.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;release</code></dt>
+<dt><code>--release</code></dt>
 <dd> Build artifacts in release mode, with optimizations.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;features </code>FEATURES</dt>
+<dt><code>--features </code>FEATURES</dt>
 <dd> Space-separated list of features to also build.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;all-features</code></dt>
+<dt><code>--all-features</code></dt>
 <dd> Build all available features.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;no-default-features</code></dt>
+<dt><code>--no-default-features</code></dt>
 <dd> Do not build the default feature.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;target </code>TRIPLE</dt>
+<dt><code>--target </code>TRIPLE</dt>
 <dd> Build for the target triple.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;manifest-path </code>PATH</dt>
+<dt><code>--manifest-path </code>PATH</dt>
 <dd> Path to the manifest to compile.</dd>
 <dl>
 </dl>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Use verbose output.</dd>
 <dl>
 </dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> No output printed to stdout.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;color </code>WHEN</dt>
+<dt><code>--color </code>WHEN</dt>
 <dd> Coloring: auto, always, never.</dd>
 <dl>
 </dl>
@@ -73,10 +73,9 @@ description: "cargo-run – Run the current project"
 <h2>EXAMPLES</h2>
 <p> Run the main binary of the current package</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-$&nbsp;<wbr>cargo run
+$&nbsp;cargo run
 </pre>
 </dd></dl>
 <h2>SEE ALSO</h2>

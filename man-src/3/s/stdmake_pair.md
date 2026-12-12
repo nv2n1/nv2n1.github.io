@@ -4,6 +4,7 @@ name: "stdmake_pair"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmake_pair/"
+description: "std::make_pair - std::make_pair"
 ---
 
 std::make_pair - std::make_pair
@@ -51,5 +52,5 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;The value of p1 is (1, 2) 
-&nbsp;<wbr>&nbsp;The value of p2 is (7, 3)
+&nbsp;&nbsp;The value of p1 is (1, 2) 
+&nbsp;&nbsp;The value of p2 is (7, 3)

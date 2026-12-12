@@ -38,11 +38,9 @@ description: "Tspi_Context_GetCapability – provide the capabilites of a TSS Co
 <p><code>Tspi_Context_GetCapability</code> returns TSS_SUCCESS on success, otherwise one of the following values are returned:</p>
 <dl COMPACT>
 <dt>TSS_E_INVALID_HANDLE &#8211; <i>hContext</i> is an invalid handle.</dt>
-<dd>
-</dd><dt>TSS_E_BAD_PARAMETER &#8211; One of the parameters did not match. </dt>
-<dd>
-</dd><dt>TSS_E_INTERNAL_ERROR &#8211; An error occurred internal to the TSS.</dt>
-<dd></dd></dl>
+<dt>TSS_E_BAD_PARAMETER &#8211; One of the parameters did not match. </dt>
+<dt>TSS_E_INTERNAL_ERROR &#8211; An error occurred internal to the TSS.</dt>
+</dl>
 <h2>Conforming To</h2>
 <p><code>Tspi_Context_GetCapability</code> conforms to the Trusted Computing Group Software Specification version 1.1 Golden</p>
 <h2>See Also</h2>

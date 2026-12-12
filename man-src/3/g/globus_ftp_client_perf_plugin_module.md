@@ -41,8 +41,7 @@ description: "Performance Marker Plugin –"
  <i>restart</i> boolean indicating whether this callback is result of a restart</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>n/a</dd></dl>
 </dl>
@@ -56,8 +55,7 @@ description: "Performance Marker Plugin –"
  <i>success</i> indicates whether this transfer completed successfully or was interrupted (by error or abort)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>n/a</dd></dl>
 </dl>
@@ -74,8 +72,7 @@ description: "Performance Marker Plugin –"
  <i>nbytes</i> the total bytes transferred on this stripe</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>n/a</dd></dl>
 </dl>
@@ -87,8 +84,7 @@ description: "Performance Marker Plugin –"
 <dd><i>user_specific</i> this is user specific data either created by this copy method, or the value passed to init</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>a pointer to a user specific piece of data</dd>
 <dt>&bull;</dt>
@@ -102,8 +98,7 @@ description: "Performance Marker Plugin –"
 <dd><i>user_specific</i> this is user specific data created by the copy method</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>n/a</dd></dl>
 </dl>
@@ -116,8 +111,7 @@ description: "Performance Marker Plugin –"
 <dd><i>plugin</i> plugin previously initialized with init (above)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_SUCCESS</dd>
 <dt>&bull;</dt>
@@ -131,8 +125,7 @@ description: "Performance Marker Plugin –"
  <i>user_specific</i> pointer to storage for user_specific pointer</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_SUCCESS</dd>
 <dt>&bull;</dt>
@@ -152,8 +145,7 @@ description: "Performance Marker Plugin –"
  <i>complete_cb</i> the callback to be called to indicate transfer completion</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_SUCCESS</dd>
 <dt>&bull;</dt>
@@ -171,8 +163,7 @@ description: "Performance Marker Plugin –"
  <i>destroy_cb</i> func to be called when a copy is to be destroyed</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>Error on NULL arguments</dd>
 <dt>&bull;</dt>

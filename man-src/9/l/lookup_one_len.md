@@ -4,6 +4,7 @@ name: "lookup_one_len"
 section: "9"
 letter: "l"
 url: "/docs/linux/man/9-lookup_one_len/"
+description: "lookup_one_len - filesystem helper to lookup single pathname component"
 ---
 
 lookup_one_len - filesystem helper to lookup single pathname component
@@ -15,7 +16,7 @@ lookup_one_len - filesystem helper to lookup single pathname component
 <h2>Arguments</h2>
 
 <i>name</i>
-<dl><dd></dd><dd>pathname component to lookup</dd></dl>
+<dl><dd>pathname component to lookup</dd></dl>
  
 
  <i>base</i>

@@ -15,11 +15,11 @@ description: "baobab – A graphical disk usage analyzer for the GNOME desktop"
 <p> <code>baobab</code> (a.k.a. <code>Disk Usage Analyzer</code>) is able to scan either specific folders (local and remote) or devices, in order to give the user a tree representation including each directory size or percentage in the branch. It also auto-detects any mounted/unmounted device. A graphical representation is also provided for any selected folder. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a</code>, <code>&#8211;all-file-systems</code></dt>
+<dt><code>-a</code>, <code>--all-file-systems</code></dt>
 <dd> Do not skip directories on different file systems. Ignored if DIRECTORY is not specified.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show command line options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Output version information and exit. </dd>
 </dl>
 <h2>BUGS</h2>

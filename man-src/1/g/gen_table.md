@@ -17,49 +17,49 @@ description: "gen_table – generate tables for use by mdrun"
 <p> For Slater interactions four parameters must be passed: the 1/Width and the row number of the element. The interactions are computed analytically which may be slow due to the fact that arbitraray precision arithmetic is needed. If the width of one of the Slater is zero a Nucleus-Slater interaction will be generated.</p>
 <h2>FILES</h2>
 <p> <code>-o</code><i> table.xvg</i> <code>Output</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-b</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>First frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;First frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-e</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Last frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;Last frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-dt</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Only use frame when t MOD dt&nbsp;<wbr>=&nbsp;<wbr>first time&nbsp;<wbr>(ps) </p>
+&nbsp;Only use frame when t MOD dt&nbsp;=&nbsp;first time&nbsp;(ps) </p>
 <p> <code>-[no]w</code><i>no </i><br/>
-&nbsp;<wbr>View output xvg, xpm, eps and pdb files </p>
+&nbsp;View output xvg, xpm, eps and pdb files </p>
 <p> <code>-[no]xvgr</code><i>yes </i><br/>
-&nbsp;<wbr>Add specific codes&nbsp;<wbr>(legends etc.)&nbsp;<wbr>in the output xvg files for the xmgrace program </p>
+&nbsp;Add specific codes&nbsp;(legends etc.)&nbsp;in the output xvg files for the xmgrace program </p>
 <p> <code>-el</code><i> enum</i><code> cut</code><br/>
-&nbsp;<wbr>Electrostatics type: cut, rf or pme:&nbsp;<wbr> <code>cut</code> , <code>rf</code> or <code>pme</code> </p>
+&nbsp;Electrostatics type: cut, rf or pme:&nbsp; <code>cut</code> , <code>rf</code> or <code>pme</code> </p>
 <p> <code>-rc</code><i> real</i><code> 0.9 </code><br/>
-&nbsp;<wbr>Cut-off required for rf or pme </p>
+&nbsp;Cut-off required for rf or pme </p>
 <p> <code>-rtol</code><i> real</i><code> 1e-05 </code><br/>
-&nbsp;<wbr>Ewald tolerance required for pme </p>
+&nbsp;Ewald tolerance required for pme </p>
 <p> <code>-xi</code><i> real</i><code> 0.15 </code><br/>
-&nbsp;<wbr>Width of the Gaussian diffuse charge of the G&amp;G model </p>
+&nbsp;Width of the Gaussian diffuse charge of the G&amp;G model </p>
 <p> <code>-xir</code><i> real</i><code> 0.0615</code><br/>
-&nbsp;<wbr>Width of erfc(z)/z repulsion of the G&amp;G model&nbsp;<wbr>(z=0.5 rOO/xir) </p>
+&nbsp;Width of erfc(z)/z repulsion of the G&amp;G model&nbsp;(z=0.5 rOO/xir) </p>
 <p> <code>-z1</code><i> real</i><code> 20 </code><br/>
-&nbsp;<wbr>1/Width of the first Slater charge&nbsp;<wbr>(unit 1/nm) </p>
+&nbsp;1/Width of the first Slater charge&nbsp;(unit 1/nm) </p>
 <p> <code>-z2</code><i> real</i><code> 20 </code><br/>
-&nbsp;<wbr>1/Width of the second Slater charge&nbsp;<wbr>(unit 1/nm) </p>
+&nbsp;1/Width of the second Slater charge&nbsp;(unit 1/nm) </p>
 <p> <code>-nrow1</code><i> int</i><code> 1</code><br/>
-&nbsp;<wbr>Row number for the first Slater charge </p>
+&nbsp;Row number for the first Slater charge </p>
 <p> <code>-nrow2</code><i> int</i><code> 1</code><br/>
-&nbsp;<wbr>Row number for the first Slater charge </p>
+&nbsp;Row number for the first Slater charge </p>
 <p> <code>-m</code><i> enum</i><code> ljc</code><br/>
-&nbsp;<wbr>Model for the tables:&nbsp;<wbr> <code>ljc</code> , <code>gg</code> , <code>guillot2001a</code> or <code>slater</code> </p>
+&nbsp;Model for the tables:&nbsp; <code>ljc</code> , <code>gg</code> , <code>guillot2001a</code> or <code>slater</code> </p>
 <p> <code>-resol</code><i> int</i><code> 500</code><br/>
-&nbsp;<wbr>Resolution of the table&nbsp;<wbr>(points per nm) </p>
+&nbsp;Resolution of the table&nbsp;(points per nm) </p>
 <p> <code>-delta</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Displacement in the Coulomb functions&nbsp;<wbr>(nm), used as 1/(r+delta). Only for hard wall potential. </p>
+&nbsp;Displacement in the Coulomb functions&nbsp;(nm), used as 1/(r+delta). Only for hard wall potential. </p>
 <p> <code>-efac</code><i> real</i><code> 500 </code><br/>
-&nbsp;<wbr>Number indicating the steepness of the hardwall potential. </p>
+&nbsp;Number indicating the steepness of the hardwall potential. </p>
 <p> <code>-nrep</code><i> int</i><code> 12</code><br/>
-&nbsp;<wbr>Power for the repulsion potential&nbsp;<wbr>(with model AB1 or maaren) </p>
+&nbsp;Power for the repulsion potential&nbsp;(with model AB1 or maaren) </p>
 <p> <code>-ndisp</code><i> int</i><code> 6</code><br/>
-&nbsp;<wbr>Power for the dispersion potential&nbsp;<wbr>(with model AB1 or maaren) </p>
+&nbsp;Power for the dispersion potential&nbsp;(with model AB1 or maaren) </p>

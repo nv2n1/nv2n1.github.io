@@ -4,6 +4,7 @@ name: "stdpowstdcomplex"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpowstdcomplex/"
+description: "std::pow(std::complex) - std::pow(std::complex)"
 ---
 
 std::pow(std::complex) - std::pow(std::complex)
@@ -31,9 +32,9 @@ template &lt;class T, class U&gt;
     complex&lt;/*Promoted*/&gt; pow(const T &amp;x, const complex&lt;U&gt; &amp;y);</code></pre> 
 1-3) Computes complex x raised to a complex power y with a branch cut along the negative real axis for the first argument. 
 4-6) Additional overloads are provided for all arithmetic types, such that 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;1. If either argument is long double or std::complex&lt;long double&gt;, then both arguments are cast to std::complex&lt;long double&gt; <i>(since C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;2. Otherwise, if either argument is double, std::complex&lt;double&gt; or integer type, then both arguments are cast to std::complex&lt;double&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;3. Otherwise, if either argument is float or std::complex&lt;float&gt;, then both arguments are cast to std::complex&lt;float&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. If either argument is long double or std::complex&lt;long double&gt;, then both arguments are cast to std::complex&lt;long double&gt; <i>(since C++11)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. Otherwise, if either argument is double, std::complex&lt;double&gt; or integer type, then both arguments are cast to std::complex&lt;double&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3. Otherwise, if either argument is float or std::complex&lt;float&gt;, then both arguments are cast to std::complex&lt;float&gt; 
 
 <h2>Parameters</h2>
 
@@ -67,20 +68,20 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;(1,2)^2 = (-3.000000,4.000000) 
-&nbsp;<wbr>&nbsp;-1^0.5 = (0.000000,1.000000) 
-&nbsp;<wbr>&nbsp;(-1, -0)^0.5 = (0.000000,-1.000000) 
-&nbsp;<wbr>&nbsp;i^i = (0.207880,0.000000)
+&nbsp;&nbsp;(1,2)^2 = (-3.000000,4.000000) 
+&nbsp;&nbsp;-1^0.5 = (0.000000,1.000000) 
+&nbsp;&nbsp;(-1, -0)^0.5 = (0.000000,-1.000000) 
+&nbsp;&nbsp;i^i = (0.207880,0.000000)
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;complex square root in the range of the right half-plane 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;complex square root in the range of the right half-plane 
 sqrt(std::complex) <i>(function template)</i> 
 pow 
 powf 
 powl raises a number to the given power (xy) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;applies the function std::pow to two valarrays or a valarray and a value 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applies the function std::pow to two valarrays or a valarray and a value 
 pow(std::valarray) <i>(function template)</i> 

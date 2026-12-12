@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-funparamput/"
 description: "FunParamPut – put a Funtools param value"
 ---
 
-<p> <code>FunParamPut &#8211; put a Funtools param value</code></p>
+<p> <code>FunParamPut -- put a Funtools param value</code></p>
 <h2>SYNOPSIS</h2>
 <pre><code>
 #include &lt;funtools.h&gt;

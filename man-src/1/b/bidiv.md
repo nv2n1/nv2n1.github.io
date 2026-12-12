@@ -10,18 +10,16 @@ description: "bidiv – bidirectional text filter"
 
 <p> bidiv &#8211; bidirectional text filter</p>
 <h2>SYNOPSIS</h2>
-<p> <code>bidiv</code> [ <code>-plj</code> ] [ <code>-w&nbsp;<wbr></code><i>width</i> ] <code>[</code><i>file&#8230;</i><code>]</code></p>
+<p> <code>bidiv</code> [ <code>-plj</code> ] [ <code>-w&nbsp;</code><i>width</i> ] <code>[</code><i>file&#8230;</i><code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>bidiv</code> is a filter, or viewer, for birectional text stored in logical-order. It converts such text into visual-order text which can be viewed on terminals that do not handle bidirectionality. The output visual-order text is formatted assuming a fixed number of characters per line (automatically determined or given with the <code>-w</code> parameter). </p>
 <p> <code>bidiv</code> is oriented towards Hebrew, and assumes the input to be a Hebrew and ASCII text encoded in one of the two common logical-order encodings: ISO-8859-8-i or UTF-8. Actually, bidiv guesses the encoding of its input at a character by character basis, so the input might be a mix of ISO-8859-8-i and Hebrew UTF-8. <code>bidiv</code>&#8216;s output is visual-order text, in either the ISO-8859-8 or UTF-8 encoding, depending on your locale setting. </p>
 <p> <code>bidiv</code> reads each <i>file</i> in sequence, converts it into visual order and writes it on the standard output. Thus: </p>
 <dl>
-<dt>
-</dt><dd> <code>$ bidiv file</code></dd></dl>
+<dd> <code>$ bidiv file</code></dd></dl>
 <p> prints <code>file</code> on your terminal (assuming it has the appropriate fonts, but no bidirectionality support), and: </p>
 <dl>
-<dt>
-</dt><dd> <code>$ bidiv file1 file2 | less</code></dd></dl>
+<dd> <code>$ bidiv file1 file2 | less</code></dd></dl>
 <p> concatenates <code>file1</code> and <code>file2</code>, and shows the results using the pager <code>less</code>. </p>
 <p> If no input file is given, <code>bidiv</code> reads from the standard input file. </p>
 <p> For more ideas on how to use <code>bidiv</code>, see the <code>EXAMPLES</code> section below.</p>
@@ -35,7 +33,7 @@ description: "bidiv – bidirectional text filter"
 <dd> Line-based direction: This option choose an alternative method of choosing each output line&#8217;s base direction. When this option is enabled, the base direction of each output line is determined on its own (again, according to the first character on the line with a strong direction). This method may give wrong results in the case where a line starts with a word of the opposite direction. This case is rare, but does happen under random line-splitting circumstances, or when the text is defining words of a foreign language. </dd>
 <dt><code>-j</code></dt>
 <dd> Do not justify: By default, RTL lines are right-justified, i.e., they are padded with spaces on the left when shorter than the required line width (see the <code>-w</code> option). The <code>-j</code> option tells <code>bidiv</code> not to preform this justifications, and leave short lines unpadded.</dd>
-<dt><code>-w&nbsp;<wbr></code><i>width</i></dt>
+<dt><code>-w&nbsp;</code><i>width</i></dt>
 <dd> <code>bidiv</code> formats its output for lines of the given width. Lines are split when longer than this width, and RTL lines are right-justfied to fill that width unless the <code>-j</code> option is given. </dd>
 <p> When the <code>-w</code> option is not given, <code>bidiv</code> uses the value of the <code>COLUMNS</code> variable, which is usually automatically defined by the user&#8217;s shell. When that both the <code>-w</code> option and the <code>COLUMNS</code> variable are missing, the default of 80 columns is used.</dl>
 <h2>OPERANDS</h2>

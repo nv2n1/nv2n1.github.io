@@ -4,6 +4,7 @@ name: "synce"
 section: "7"
 letter: "s"
 url: "/docs/linux/man/7-synce/"
+description: "SynCE - A project for connecting to devices running Microsoft Windows Mobile."
 ---
 
 SynCE - A project for connecting to devices running Microsoft Windows Mobile. 

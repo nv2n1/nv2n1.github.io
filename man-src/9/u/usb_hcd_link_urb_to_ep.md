@@ -13,8 +13,7 @@ description: "usb_hcd_link_urb_to_ep – add an URB to its endpoint queue"
 <h2>Arguments</h2>
 <p><i>hcd</i></p>
 <dl>
-<dd>
-</dd><dd>host controller to which <i>urb</i> was submitted</dd></dl>
+<dd>host controller to which <i>urb</i> was submitted</dd></dl>
 <p> <i>urb</i></p>
 <dl>
 <dd>URB being submitted</dd></dl>

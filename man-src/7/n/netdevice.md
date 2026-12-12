@@ -213,12 +213,12 @@ description: "netdevice – low-level access to Linux network devices"
 <dt><code>SIOCGIFMAP</code>, <code>SIOCSIFMAP</code></dt>
 <dd>Get or set the interface&#8217;s hardware parameters using <i>ifr_map</i>. Setting the parameters is a privileged operation.</dd>
 <dd>struct ifmap {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned long&nbsp;<wbr>&nbsp;<wbr>&nbsp;mem_start;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned long&nbsp;<wbr>&nbsp;<wbr>&nbsp;mem_end;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short&nbsp;<wbr>&nbsp;base_addr;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char&nbsp;<wbr>&nbsp;<wbr>&nbsp;irq;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char&nbsp;<wbr>&nbsp;<wbr>&nbsp;dma;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char&nbsp;<wbr>&nbsp;<wbr>&nbsp;port; };</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned long&nbsp;&nbsp;&nbsp;mem_start;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned long&nbsp;&nbsp;&nbsp;mem_end;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned short&nbsp;&nbsp;base_addr;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char&nbsp;&nbsp;&nbsp;irq;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char&nbsp;&nbsp;&nbsp;dma;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char&nbsp;&nbsp;&nbsp;port; };</dd>
 <dd>The interpretation of the ifmap structure depends on the device driver and the architecture.</dd>
 <dt><code>SIOCADDMULTI</code>, <code>SIOCDELMULTI</code></dt>
 <dd>Add an address to or delete an address from the device&#8217;s link layer multicast filters using <i>ifr_hwaddr</i>. These are privileged operations. See also <code><a href="/docs/linux/man/7-packet/">packet</a></code>(7) for an alternative.</dd>
@@ -229,11 +229,11 @@ description: "netdevice – low-level access to Linux network devices"
 <dt><code>SIOCGIFCONF</code></dt>
 <dd>Return a list of interface (network layer) addresses. This currently means only addresses of the <code>AF_INET</code> (IPv4) family for compatibility. Unlike the others, this ioctl passes an <i>ifconf</i> structure:</dd>
 <dd>struct ifconf {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ifc_len;&nbsp;/*&nbsp;size of buffer&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;union&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*ifc_buf;&nbsp;/*&nbsp;buffer address&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct ifreq&nbsp;<wbr>&nbsp;<wbr>&nbsp;*ifc_req;&nbsp;/*&nbsp;array of structures&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}; };</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ifc_len;&nbsp;/*&nbsp;size of buffer&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;union&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*ifc_buf;&nbsp;/*&nbsp;buffer address&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct ifreq&nbsp;&nbsp;&nbsp;*ifc_req;&nbsp;/*&nbsp;array of structures&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}; };</dd>
 <dd>If <i>ifc_req</i> is NULL, <code>SIOCGIFCONF</code> returns the necessary buffer size in bytes for receiving all available addresses in <i>ifc_len</i>. Otherwise, <i>ifc_req</i> contains a pointer to an array of <i>ifreq</i> structures to be filled with all currently active L3 interface addresses. <i>ifc_len</i> contains the size of the array in bytes. Within each <i>ifreq</i> structure, <i>ifr_name</i> will receive the interface name, and <i>ifr_addr</i> the address. The actual number of bytes transferred is returned in <i>ifc_len</i>.</dd>
 <dd>If the size specified by <i>ifc_len</i> is insufficient to store all the addresses, the kernel will skip the exceeding ones and return success. There is no reliable way of detecting this condition once it has occurred. It is therefore recommended to either determine the necessary buffer size beforehand by calling <code>SIOCGIFCONF</code> with <i>ifc_req</i> set to NULL, or to retry the call with a bigger buffer whenever <i>ifc_len</i> upon return differs by less than <i>sizeof(struct ifreq)</i> from its original value.</dd>
 <dd>If an error occurs accessing the <i>ifconf</i> or <i>ifreq</i> structures, <code>EFAULT</code> will be returned.</dd></dl>

@@ -14,8 +14,7 @@ description: "fts-rest-transfer-submit"
 <h2>DESCRIPTION</h2>
 <p> This command can be used to submit new jobs to FTS3. It supports simple and bulk submissions. The bulk format is as follows:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 {
     &amp;nbsp;
@@ -52,143 +51,142 @@ description: "fts-rest-transfer-submit"
 </dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h/&#8211;help</code></dt>
+<dt><code>-h/--help</code></dt>
 <dd> Show this help message and exit</dd>
 <dl>
 </dl>
-<dt><code>-v/&#8211;verbose</code></dt>
+<dt><code>-v/--verbose</code></dt>
 <dd> Verbose output.</dd>
 <dl>
 </dl>
-<dt><code>-s/&#8211;endpoint</code></dt>
+<dt><code>-s/--endpoint</code></dt>
 <dd> Fts3 rest endpoint.</dd>
 <dl>
 </dl>
-<dt><code>-j/&#8211;json</code></dt>
+<dt><code>-j/--json</code></dt>
 <dd> Print the output in json format.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;key</code></dt>
+<dt><code>--key</code></dt>
 <dd> The user certificate private key.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;cert</code></dt>
+<dt><code>--cert</code></dt>
 <dd> The user certificate.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;capath</code></dt>
+<dt><code>--capath</code></dt>
 <dd> Use the specified directory to verify the peer</dd>
 <dl>
 </dl>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> Do not validate the server certificate</dd>
 <dl>
 </dl>
-<dt><code>&#8211;access-token</code></dt>
+<dt><code>--access-token</code></dt>
 <dd> Oauth2 access token (supported only by some endpoints, takes precedence)</dd>
 <dl>
 </dl>
-<dt><code>-b/&#8211;blocking</code></dt>
+<dt><code>-b/--blocking</code></dt>
 <dd> Blocking mode. Wait until the operation completes.</dd>
 <dl>
 </dl>
-<dt><code>-i/&#8211;interval</code></dt>
+<dt><code>-i/--interval</code></dt>
 <dd> Interval between two poll operations in blocking mode.</dd>
 <dl>
 </dl>
-<dt><code>-e/&#8211;expire</code></dt>
+<dt><code>-e/--expire</code></dt>
 <dd> Expiration time of the delegation in minutes.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;delegate-when-lifetime-lt</code></dt>
+<dt><code>--delegate-when-lifetime-lt</code></dt>
 <dd> Delegate the proxy when the remote lifetime is less than this value (in minutes)</dd>
 <dl>
 </dl>
-<dt><code>-o/&#8211;overwrite</code></dt>
+<dt><code>-o/--overwrite</code></dt>
 <dd> Overwrite files.</dd>
 <dl>
 </dl>
-<dt><code>-r/&#8211;reuse</code></dt>
+<dt><code>-r/--reuse</code></dt>
 <dd> Enable session reuse for the transfer job.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;job-metadata</code></dt>
+<dt><code>--job-metadata</code></dt>
 <dd> Transfer job metadata.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;file-metadata</code></dt>
+<dt><code>--file-metadata</code></dt>
 <dd> File metadata.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;file-size</code></dt>
+<dt><code>--file-size</code></dt>
 <dd> File size (in bytes)</dd>
 <dl>
 </dl>
-<dt><code>-g/&#8211;gparam</code></dt>
+<dt><code>-g/--gparam</code></dt>
 <dd> Gridftp parameters.</dd>
 <dl>
 </dl>
-<dt><code>-t/&#8211;dest-token</code></dt>
+<dt><code>-t/--dest-token</code></dt>
 <dd> The destination space token or its description.</dd>
 <dl>
 </dl>
-<dt><code>-S/&#8211;source-token</code></dt>
+<dt><code>-S/--source-token</code></dt>
 <dd> The source space token or its description.</dd>
 <dl>
 </dl>
-<dt><code>-K/&#8211;compare-checksum</code></dt>
+<dt><code>-K/--compare-checksum</code></dt>
 <dd> Compare checksums between source and destination.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;copy-pin-lifetime</code></dt>
+<dt><code>--copy-pin-lifetime</code></dt>
 <dd> Pin lifetime of the copy in seconds.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;bring-online</code></dt>
+<dt><code>--bring-online</code></dt>
 <dd> Bring online timeout in seconds.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;fail-nearline</code></dt>
+<dt><code>--fail-nearline</code></dt>
 <dd> Fail the transfer is the file is nearline.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;dry-run</code></dt>
+<dt><code>--dry-run</code></dt>
 <dd> Do not send anything, just print the json message.</dd>
 <dl>
 </dl>
-<dt><code>-f/&#8211;file</code></dt>
+<dt><code>-f/--file</code></dt>
 <dd> Name of configuration file</dd>
 <dl>
 </dl>
-<dt><code>&#8211;retry</code></dt>
+<dt><code>--retry</code></dt>
 <dd> Number of retries. If 0, the server default will be used. If negative, there will be no retries.</dd>
 <dl>
 </dl>
-<dt><code>-m/&#8211;multi-hop</code></dt>
+<dt><code>-m/--multi-hop</code></dt>
 <dd> Submit a multihop transfer.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;cloud-credentials</code></dt>
+<dt><code>--cloud-credentials</code></dt>
 <dd> Use cloud credentials for the job (i. E. Dropbox).</dd>
 <dl>
 </dl>
-<dt><code>&#8211;nostreams</code></dt>
+<dt><code>--nostreams</code></dt>
 <dd> Number of streams</dd>
 <dl>
 </dl>
-<dt><code>&#8211;ipv4</code></dt>
+<dt><code>--ipv4</code></dt>
 <dd> Force ipv4</dd>
 <dl>
 </dl>
-<dt><code>&#8211;ipv6</code></dt>
+<dt><code>--ipv6</code></dt>
 <dd> Force ipv6</dd>
 <dl>
 </dl>
 </dl>
 <h2>EXAMPLE</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ &amp;nbsp;
 fts - rest - transfer - submit - s &amp;nbsp;

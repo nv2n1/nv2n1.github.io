@@ -4,6 +4,7 @@ name: "dev_get_iflink"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_get_iflink/"
+description: "dev_get_iflink - get 'iflink' value of a interface"
 ---
 
 dev_get_iflink - get 'iflink' value of a interface
@@ -15,7 +16,7 @@ dev_get_iflink - get 'iflink' value of a interface
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>targeted interface</dd></dl>
+<dl><dd>targeted interface</dd></dl>
 
 <h2>Description</h2>
 

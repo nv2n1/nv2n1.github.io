@@ -4,6 +4,7 @@ name: "register_chrdev_region"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-register_chrdev_region/"
+description: "register_chrdev_region - register a range of device numbers"
 ---
 
 register_chrdev_region - register a range of device numbers
@@ -15,7 +16,7 @@ register_chrdev_region - register a range of device numbers
 <h2>Arguments</h2>
 
 <i>from</i>
-<dl><dd></dd><dd>the first in the desired range of device numbers; must include the major number.</dd></dl>
+<dl><dd>the first in the desired range of device numbers; must include the major number.</dd></dl>
  
 
  <i>count</i>

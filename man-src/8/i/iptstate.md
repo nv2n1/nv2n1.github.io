@@ -4,6 +4,7 @@ name: "iptstate"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-iptstate/"
+description: "iptstate - A top-like display of IP Tables state table entries"
 ---
 
 <b>iptstate</b> - A top-like display of IP Tables state table entries 
@@ -48,14 +49,14 @@ url: "/docs/linux/man/8-iptstate/"
 </dt><dd>Single run (no curses)
 </dd><dt><b>-b, --sort </b><i>column</i>
 </dt><dd>This determines what column to sort by. Options: 
- <b><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>S</b> Source Port
- <b><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>d</b> Destination IP (or Name)
- <b><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>D</b> Destination Port
- <b><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>p</b> Protocol
- <b><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>s</b> State
- <b><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>t</b> TTL
- <b><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>b</b> Bytes
- <b><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>P</b> Packets
+ <b><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>S</b> Source Port
+ <b><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>d</b> Destination IP (or Name)
+ <b><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>D</b> Destination Port
+ <b><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>p</b> Protocol
+ <b><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>s</b> State
+ <b><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>t</b> TTL
+ <b><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>b</b> Bytes
+ <b><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>P</b> Packets
  To sort by Source IP (or Name), don't use -b. Sorting by bytes/packets is only available for kernels that support it, and only when compiled against libnetfilter_conntrack (the default).
 </dd><dt><b>-s, --src-filter </b><i>IP</i>
 </dt><dd>Only show states with a source of <i>IP</i>. Note, that this must be an IP, hostname matching is not yet supported.
@@ -73,14 +74,14 @@ As of version 2.0, all command-line options are now available interactively usin
 
  Additionally, the following keys are used to navigate within <b>iptstate</b>:
 <dl><dt><b>Up</b> or <b>j</b> - Move up one line
-</dt><dd></dd><dt><b>Down</b> or <b>k</b> - Move down one line
-</dt><dd></dd><dt><b>Left</b> or <b>h</b> - Move left one column
-</dt><dd></dd><dt><b>Right</b> or <b>l</b> - Move right one column
-</dt><dd></dd><dt><b>PageUp</b> or <b>^u</b> - Move up one page
-</dt><dd></dd><dt><b>PageDown</b> or <b>^d</b> - Move down one page
-</dt><dd></dd><dt><b>Home</b> - Go to the top
-</dt><dd></dd><dt><b>End</b> - Go to the end
-</dt><dd></dd></dl>
+</dt><dt><b>Down</b> or <b>k</b> - Move down one line
+</dt><dt><b>Left</b> or <b>h</b> - Move left one column
+</dt><dt><b>Right</b> or <b>l</b> - Move right one column
+</dt><dt><b>PageUp</b> or <b>^u</b> - Move up one page
+</dt><dt><b>PageDown</b> or <b>^d</b> - Move down one page
+</dt><dt><b>Home</b> - Go to the top
+</dt><dt><b>End</b> - Go to the end
+</dt></dl>
  
 
  In many cases, <b>iptstate</b> needs to prompt you in order to change something. For example, if you want to set or change the source-ip filter, when you hit <b>s</b>, <b>iptstate</b> will pop up a prompt at the top of the window to ask you what you want to set it to. 
@@ -97,9 +98,9 @@ As of version 2.0, all command-line options are now available interactively usin
 
 For almost any user, there is no reason to turn off scrolling. The ability to turn this off - and especially the ability to toggle this interactively - is done more for theoretical completeness than anything else.
 <dl><dt>But, nonetheless, here are the details. Typically in a curses application you create a &quot;window.&quot; Windows don't scroll, however. They are, at most, the size of your terminal. Windows provide double-buffering to make refreshing as fast and seemless as possible. However, to enable scrolling, one has to use &quot;pads&quot; instead of windows. Pads can be bigger than the current terminal. Then all necessary data is written to the pad, and &quot;scrolling&quot; becomes a function of just showing the right part of that pad on the screen.
-</dt><dd></dd><dt>However, pads do not have the double-buffering feature that windows have. Thus, there _might_ be some case where for some user using some very strange machine, having scrolling enabled could cause poor refreshing. Given the nature of the way <b>iptstate</b> uses the screen though, I find this highly unlikely. In addition, the scrolling method uses a little more memory. However, <b>iptstate</b> is not a memory intensive application, so this shouldn't be a problem even on low-memory systems.
-</dt><dd></dd><dt>Nonetheless, if this does negatively affect you, the option to turn it off is there.
-</dt><dd></dd></dl>
+</dt><dt>However, pads do not have the double-buffering feature that windows have. Thus, there _might_ be some case where for some user using some very strange machine, having scrolling enabled could cause poor refreshing. Given the nature of the way <b>iptstate</b> uses the screen though, I find this highly unlikely. In addition, the scrolling method uses a little more memory. However, <b>iptstate</b> is not a memory intensive application, so this shouldn't be a problem even on low-memory systems.
+</dt><dt>Nonetheless, if this does negatively affect you, the option to turn it off is there.
+</dt></dl>
 
 <h2>Exit Status</h2>
 

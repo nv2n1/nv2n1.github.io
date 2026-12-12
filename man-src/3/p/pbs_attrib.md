@@ -4,6 +4,7 @@ name: "pbs_attrib"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-pbs_attrib/"
+description: "pbs_attrib -"
 ---
 
 pbs_attrib -

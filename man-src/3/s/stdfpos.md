@@ -4,6 +4,7 @@ name: "stdfpos"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfpos/"
+description: "std::fpos - std::fpos"
 ---
 
 std::fpos - std::fpos
@@ -33,7 +34,7 @@ State must meet the requirements of Destructible, CopyAssignable, CopyConstructi
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets/sets the value of the shift state 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets/sets the value of the shift state 
 state <i>(public member function)</i> 
 
  
@@ -67,9 +68,9 @@ In addition, member and non-member functions are provided to support the followi
  
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* p + o has type fpos&lt;State&gt; and stores an offset that is the result of adding o to the offset of p 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* o + p has a type convertible to fpos&lt;State&gt; and the result of the conversion is equal to p + o 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* p - o has type fpos&lt;State&gt; and stores an offset that is the result of subtracting o from the offset of p 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* p + o has type fpos&lt;State&gt; and stores an offset that is the result of adding o to the offset of p 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* o + p has a type convertible to fpos&lt;State&gt; and the result of the conversion is equal to p + o 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* p - o has type fpos&lt;State&gt; and stores an offset that is the result of subtracting o from the offset of p 
 
  
 
@@ -94,11 +95,11 @@ P1148R0 C++11 unclear what header defines u16streampos and u32streampos or what 
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;represents relative file/stream position (offset from fpos), sufficient to represent any file size 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;represents relative file/stream position (offset from fpos), sufficient to represent any file size 
 streamoff <i>(typedef)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the output position indicator 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the output position indicator 
 tellp <i>(public member function of std::basic_ostream&lt;CharT,Traits&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets the output position indicator 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets the output position indicator 
 seekp <i>(public member function of std::basic_ostream&lt;CharT,Traits&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets the file position indicator 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets the file position indicator 
 fgetpos <i>(function)</i> 

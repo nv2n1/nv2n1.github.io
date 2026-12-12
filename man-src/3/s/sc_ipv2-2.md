@@ -4,6 +4,7 @@ name: "sc_ipv2-2"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_ipv2-2/"
+description: "sc_ipv2-2(3) Linux manual page"
 ---
 
 sc::IPV2 -

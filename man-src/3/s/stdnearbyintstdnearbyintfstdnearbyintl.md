@@ -70,14 +70,14 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;rounding to nearest:<br/>
-&nbsp;<wbr>&nbsp;nearbyint(+2.3) = 2 nearbyint(+2.5) = 2 nearbyint(+3.5) = 4<br/>
-&nbsp;<wbr>&nbsp;nearbyint(-2.3) = -2 nearbyint(-2.5) = -2 nearbyint(-3.5) = -4<br/>
-&nbsp;<wbr>&nbsp;rounding down:<br/>
-&nbsp;<wbr>&nbsp;nearbyint(+2.3) = 2 nearbyint(+2.5) = 2 nearbyint(+3.5) = 3<br/>
-&nbsp;<wbr>&nbsp;nearbyint(-2.3) = -3 nearbyint(-2.5) = -3 nearbyint(-3.5) = -4<br/>
-&nbsp;<wbr>&nbsp;nearbyint(-0.0) = -0<br/>
-&nbsp;<wbr>&nbsp;nearbyint(-Inf) = -inf</p>
+<p>&nbsp;&nbsp;rounding to nearest:<br/>
+&nbsp;&nbsp;nearbyint(+2.3) = 2 nearbyint(+2.5) = 2 nearbyint(+3.5) = 4<br/>
+&nbsp;&nbsp;nearbyint(-2.3) = -2 nearbyint(-2.5) = -2 nearbyint(-3.5) = -4<br/>
+&nbsp;&nbsp;rounding down:<br/>
+&nbsp;&nbsp;nearbyint(+2.3) = 2 nearbyint(+2.5) = 2 nearbyint(+3.5) = 3<br/>
+&nbsp;&nbsp;nearbyint(-2.3) = -3 nearbyint(-2.5) = -3 nearbyint(-3.5) = -4<br/>
+&nbsp;&nbsp;nearbyint(-0.0) = -0<br/>
+&nbsp;&nbsp;nearbyint(-Inf) = -inf</p>
 <h2>See also</h2>
 <p>rint<br/>
 rintf<br/>
@@ -88,7 +88,7 @@ lrintl<br/>
 llrint<br/>
 llrintf nearest integer using current rounding mode with<br/>
 llrintl exception if the result differs<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
@@ -107,7 +107,7 @@ lroundl<br/>
 llround<br/>
 llroundf<br/>
 llroundl nearest integer, rounding away from zero in halfway cases<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
@@ -119,6 +119,6 @@ llroundl nearest integer, rounding away from zero in halfway cases<br/>
 <i>(C++11)</i><br/>
 fegetround<br/>
 fesetround gets or sets rounding direction<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

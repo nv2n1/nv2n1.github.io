@@ -4,11 +4,12 @@ name: "sd_listen_fds_start"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sd_listen_fds_start/"
+description: "sd_listen_fds, SD_LISTEN_FDS_START - Check for file descriptors passed by the system manager"
 ---
 
 sd_listen_fds, SD_LISTEN_FDS_START - Check for file descriptors passed by the system manager 
 
-<h2>Synopsis</h2><pre>#include &lt;systemd/sd-daemon.h&gt;</pre><pre>#define SD_LISTEN_FDS_START 3</pre><dl COMPACT><dt> <b>int sd_listen_fds(int&nbsp;<wbr></b><i>unset_environment</i><b>);</b></dt></dl><h2>Description</h2><b>sd_listen_fds()</b>
+<h2>Synopsis</h2><pre>#include &lt;systemd/sd-daemon.h&gt;</pre><pre>#define SD_LISTEN_FDS_START 3</pre><dl COMPACT><dt> <b>int sd_listen_fds(int&nbsp;</b><i>unset_environment</i><b>);</b></dt></dl><h2>Description</h2><b>sd_listen_fds()</b>
 <dd>shall be called by a daemon to check for file descriptors passed by the init system as part of the socket-based activation logic. 
 
  If the <i>unset_environment</i> parameter is non-zero, <b>sd_listen_fds()</b> will unset the <i>$LISTEN_FDS</i> and <i>$LISTEN_PID</i> environment variables before returning (regardless of whether the function call itself succeeded or not). Further calls to <b>sd_listen_fds()</b> will then fail, but the variables are no longer inherited by child processes. 
@@ -19,7 +20,7 @@ sd_listen_fds, SD_LISTEN_FDS_START - Check for file descriptors passed by the sy
 
  If multiple socket units activate the same service the order of the file descriptors passed to its main process is undefined. If additional file descriptors have been passed to the service manager using <b><a HREF="/docs/linux/man/3-sd_pid_notify_with_fds/">sd_pid_notify_with_fds</a></b>(3)'s &quot;FDSTORE=1&quot; messages, these file descriptors are passed last, in arbitrary order, and with duplicates removed.
 <h2>Return Value</h2>On failure, this call returns a negative errno-style error code. If <i>$LISTEN_FDS</i>/<i>$LISTEN_PID</i> was not set or was not correctly set for this daemon and hence no file descriptors were received, 0 is returned. Otherwise, the number of file descriptors passed is returned. The application may find them starting with file descriptor SD_LISTEN_FDS_START, i.e. file descriptor 3.
-<h2>Notes</h2>These APIs are implemented as a shared library, which can be compiled and linked to with the <b>libsystemd</b>&nbsp;<wbr><b><a HREF="/docs/linux/man/1-pkg-config/">pkg-config</a></b>(1) file. 
+<h2>Notes</h2>These APIs are implemented as a shared library, which can be compiled and linked to with the <b>libsystemd</b>&nbsp;<b><a HREF="/docs/linux/man/1-pkg-config/">pkg-config</a></b>(1) file. 
 
  Internally, this function checks whether the <i>$LISTEN_PID</i> environment variable equals the daemon PID. If not, it returns immediately. Otherwise, it parses the number passed in the <i>$LISTEN_FDS</i> environment variable, then sets the FD_CLOEXEC flag for the parsed number of file descriptors starting from SD_LISTEN_FDS_START. Finally, it returns the parsed number.
 <h2>Environment</h2><i>$LISTEN_PID</i>, <i>$LISTEN_FDS</i>

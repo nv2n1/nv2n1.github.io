@@ -17,7 +17,7 @@ description: "gajim-remote – a remote control utility for"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>Available commands</code></dt>
-<dd></dd></dl>
+</dl>
 <h3>account_info Aq account</h3>
 <p> Gets detailed info on a account</p>
 <h3>add_contact Ao jid Ac Bq account</h3>

@@ -20,8 +20,7 @@ description: "avc_cache_stats, avc_av_stats, avc_sid_stats – obtain userspace 
 <p> <code>avc_av_stats</code>() and <code>avc_sid_stats</code>() produce log messages indicating the status of the access decision and SID tables, respectively. The messages contain the number of entries in the table, number of hash buckets and number of buckets used, and maximum number of entries in a single bucket. </p>
 <p> <code>avc_cache_stats</code>() populates a structure whose fields reflect cache activity: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 struct avc_cache_stats {
     unsigned entry_lookups;

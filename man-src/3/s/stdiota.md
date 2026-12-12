@@ -4,6 +4,7 @@ name: "stdiota"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdiota/"
+description: "std::iota - std::iota"
 ---
 
 std::iota - std::iota
@@ -42,14 +43,14 @@ Exactly last - first increments and assignments.
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;class ForwardIt, class T&gt; 
-&nbsp;<wbr>&nbsp;void iota(ForwardIt first, ForwardIt last, T value) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;while(first != last) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*first++ = value; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;++value; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt;class ForwardIt, class T&gt; 
+&nbsp;&nbsp;void iota(ForwardIt first, ForwardIt last, T value) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while(first != last) { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*first++ = value; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;++value; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} 
+&nbsp;&nbsp;}
 
 <h2>Notes</h2>
 
@@ -84,12 +85,12 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Contents of the list: -4 -3 -2 -1 0 1 2 3 4 5 
-&nbsp;<wbr>&nbsp;Contents of the list, shuffled: 0 -1 3 4 -4 1 -2 -3 2 5
+&nbsp;&nbsp;Contents of the list: -4 -3 -2 -1 0 1 2 3 4 5 
+&nbsp;&nbsp;Contents of the list, shuffled: 0 -1 3 4 -4 1 -2 -3 2 5
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copy-assigns the given value to every element in a range 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copy-assigns the given value to every element in a range 
 fill <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;assigns the results of successive function calls to every element in a range 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assigns the results of successive function calls to every element in a range 
 generate <i>(function template)</i> 

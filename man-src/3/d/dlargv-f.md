@@ -22,7 +22,7 @@ description: "dlargv.f –"
  elements of the real vectors x and y. For i = 1,2,...,n
  ( c(i) s(i) ) ( x(i) ) = ( a(i) )
  ( -s(i) c(i) ) ( y(i) ) = ( 0 )</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>N</i> </dd>
@@ -50,7 +50,7 @@ description: "dlargv.f –"
 <p><i>INCC</i> </p>
 <pre> INCC is INTEGER
  The increment between elements of C. INCC &gt; 0.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

@@ -66,12 +66,10 @@ description: "gle – Graphics Layout Engine"
 <h2>FILES</h2>
 <p> <i>/usr/share/gle-graphics/4.2.1/glerc</i></p>
 <dl>
-<dt>
-</dt><dd> The system wide configuration file.</dd></dl>
+<dd> The system wide configuration file.</dd></dl>
 <p> <i>~/.glerc</i></p>
 <dl>
-<dt>
-</dt><dd> Per user configuration file.</dd></dl>
+<dd> Per user configuration file.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt>GLE_USRLIB</dt>

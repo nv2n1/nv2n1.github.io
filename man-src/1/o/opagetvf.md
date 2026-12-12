@@ -5,6 +5,7 @@ name: "opagetvf"
 section: "1"
 letter: "o"
 url: "/docs/linux/man/1-opagetvf/"
+description: "opagetvf Used for scripting application use of vFabrics, such as for mpirun parameters. You can query by VF Name, VF Index, Service ID, MGID, PKey, or SL...."
 ---
 
 opagetvf 

@@ -64,9 +64,9 @@ $ ls
 <dl>
 <dt><code>-o</code> opt,[opt&#8230;]</dt>
 <dd> mount options</dd>
-<dt><code>-h</code> <code>&#8211;help</code></dt>
+<dt><code>-h</code> <code>--help</code></dt>
 <dd> print help</dd>
-<dt><code>-V</code> <code>&#8211;version</code></dt>
+<dt><code>-V</code> <code>--version</code></dt>
 <dd> print version </dd>
 </dl>
 <h3>archivemount mount options</h3>
@@ -259,14 +259,12 @@ $ ls
 <h3>Module options</h3>
 <dl>
 <dt>[subdir]</dt>
-<dd>
-</dd><dt><code>-o</code> subdir=DIR</dt>
+<dt><code>-o</code> subdir=DIR</dt>
 <dd> prepend this directory to all paths (mandatory)</dd>
 <dt><code>-o</code> [no]rellinks</dt>
 <dd> transform absolute symlinks to relative</dd>
 <dt>[iconv]</dt>
-<dd>
-</dd><dt><code>-o</code> from_code=CHARSET</dt>
+<dt><code>-o</code> from_code=CHARSET</dt>
 <dd> original encoding of file names (default: UTF-8)</dd>
 <dt><code>-o</code> to_code=CHARSET</dt>
 <dd> new encoding of the file names (default: ISO-8859-2) </dd>

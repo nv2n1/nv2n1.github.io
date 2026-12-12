@@ -16,23 +16,23 @@ description: "cinnamon – desktop"
 <p> The desktop layout is similar to Gnome 2. The underlying technology is similar from Gnome Shell. The emphasis is put on making users feel at home and providing them with an easy to use and comfortable desktop experience. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;replace</code></dt>
+<dt><code>--replace</code></dt>
 <dd> Replace the running window manager </dd>
-<dt><code>&#8211;sm-disable</code></dt>
+<dt><code>--sm-disable</code></dt>
 <dd> Disable connection to the session manager </dd>
-<dt><code>&#8211;sm-client-id=ID</code></dt>
+<dt><code>--sm-client-id=ID</code></dt>
 <dd> Specify session management ID </dd>
-<dt><code>&#8211;sm-save-file=FILE</code></dt>
+<dt><code>--sm-save-file=FILE</code></dt>
 <dd> Initialize session from savefile </dd>
-<dt><code>&#8211;screen=SCREEN</code></dt>
+<dt><code>--screen=SCREEN</code></dt>
 <dd> X screen to use </dd>
-<dt><code>-d, &#8211;display=DISPLAY</code></dt>
+<dt><code>-d, --display=DISPLAY</code></dt>
 <dd> X display to use </dd>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd> Make X calls synchronous </dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version and exit </dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help and exit </dd>
 </dl>
 <h2>BUGS</h2>

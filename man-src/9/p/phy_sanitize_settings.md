@@ -4,6 +4,7 @@ name: "phy_sanitize_settings"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_sanitize_settings/"
+description: "phy_sanitize_settings - make sure the PHY is set to supported speed and duplex"
 ---
 
 phy_sanitize_settings - make sure the PHY is set to supported speed and duplex
@@ -15,7 +16,7 @@ phy_sanitize_settings - make sure the PHY is set to supported speed and duplex
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>the target phy_device struct</dd></dl>
+<dl><dd>the target phy_device struct</dd></dl>
 
 <h2>Description</h2>
 

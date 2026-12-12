@@ -18,8 +18,7 @@ description: "stgsja.f –"
 <p> <code>STGSJA</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 STGSJA computes the generalized singular value decomposition(GSVD)
 of two real upper triangular(or trapezoidal) matrices A and B.On entry, it is assumed that matrices A and B have the following forms, which may be obtained by the preprocessing subroutine SGGSVP from a general M - by - N matrix A and P - by - N matrix B : N - K - L K L A = K(0 A12 A13) if M - K - L &gt;= 0;
@@ -69,11 +68,10 @@ A23 is L - by - L upper triangular if M - K - L &gt;= 0,
                  may be postmultiplied into input matrices U1,
              V1, or Q1.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOBU</i> </dd>
+<dd> <i>JOBU</i> </dd>
 <pre>
           JOBU is CHARACTER*1
           = 'U':  U must contain an orthogonal matrix U1 on entry, and
@@ -257,7 +255,7 @@ V1 **T *B13 *Q1 = S1 * R1,
             where U1, V1 and Q1 are orthogonal matrix, and Z **T is the transpose of Z.C1 and S1 are diagonal matrices satisfying C1 ** 2 + S1 ** 2 = I,
             and R1 is an L - by - L nonsingular upper triangular matrix.
 </code></pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> Definition at line 377 of file stgsja.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

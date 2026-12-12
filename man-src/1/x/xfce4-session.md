@@ -19,11 +19,11 @@ description: "xfce4-session – Starts up the Xfce Desktop Environment"
 <h2>OPTIONS</h2>
 <p> <code>xfce4-session</code> takes the following command line options:</p>
 <dl>
-<dt><code>&#8211;disable-tcp</code></dt>
+<dt><code>--disable-tcp</code></dt>
 <dd> Disable binding to TCP ports in the ICE layer. This is not possible on every platform. If you use this option on a platform that does not support it, <code>xfce4-session</code> will print a warning message and ignore the setting.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print a help screen and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Output version information and exit. </dd>
 </dl>
 <h2>ENVIRONMENT</h2>

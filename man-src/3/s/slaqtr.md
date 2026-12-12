@@ -18,8 +18,7 @@ description: "slaqtr.f –"
 <p> <code>SLAQTR</code> solves a real quasi-triangular system of equations, or a complex quasi-triangular system of special form, in real arithmetic. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  SLAQTR solves the real quasi-triangular system
               op(T)*p = scale*c,               if LREAL = .TRUE.
@@ -40,11 +39,10 @@ description: "slaqtr.f –"
  This subroutine is designed for the condition number estimation
  in routine STRSNA.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>LTRAN</i> </dd>
+<dd> <i>LTRAN</i> </dd>
 <pre>
           LTRAN is LOGICAL
           On entry, LTRAN specifies the option of conjugate transpose:
@@ -115,18 +113,16 @@ description: "slaqtr.f –"
           NOTE: In the interests of speed, this routine does not
                 check the inputs for errors.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 165 of file slaqtr.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

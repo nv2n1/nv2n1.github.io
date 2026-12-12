@@ -4,6 +4,7 @@ name: "ncl_vvumxy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_vvumxy/"
+description: "VVUMXY - The user may modify this routine to define a custom mapping of vectors from a data coordinate system aligned with the natural boundaries of the..."
 ---
 
 VVUMXY - The user may modify this routine to define a custom mapping of vectors from a data coordinate system aligned with the natural boundaries of the vector field to the uniform normalized device coordinate (NDC) system suitable for generating a plot on an output device. It has same parameters as the internal Vectors routine, VVMPXY, used for the predefined mappings employed when the MAP parameter has a value between 0 and 2.

@@ -4,6 +4,7 @@ name: "rpc_clnt_add_xprt"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_clnt_add_xprt/"
+description: "rpc_clnt_add_xprt - Add a new transport to a rpc_clnt"
 ---
 
 rpc_clnt_add_xprt - Add a new transport to a rpc_clnt
@@ -15,7 +16,7 @@ rpc_clnt_add_xprt - Add a new transport to a rpc_clnt
 <h2>Arguments</h2>
 
 <i>clnt</i>
-<dl><dd></dd><dd>pointer to struct rpc_clnt</dd></dl>
+<dl><dd>pointer to struct rpc_clnt</dd></dl>
  
 
  <i>xprtargs</i>

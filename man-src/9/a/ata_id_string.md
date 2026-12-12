@@ -13,8 +13,7 @@ description: "ata_id_string – Convert IDENTIFY DEVICE page into string"
 <h2>Arguments</h2>
 <p><i>id</i></p>
 <dl>
-<dd>
-</dd><dd>IDENTIFY DEVICE results we will examine</dd></dl>
+<dd>IDENTIFY DEVICE results we will examine</dd></dl>
 <p> <i>s</i></p>
 <dl>
 <dd>string into which data is output</dd></dl>

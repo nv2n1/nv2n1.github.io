@@ -4,6 +4,7 @@ name: "ncl_hstopl"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_hstopl/"
+description: "HSTOPL - Turns options off and on for the Histogram utility."
 ---
 
 HSTOPL - Turns options off and on for the Histogram utility. 
@@ -14,20 +15,20 @@ HSTOPL - Turns options off and on for the Histogram utility.
  void c_hstopl (char *string)
 <h2>Description</h2><dl COMPACT><dt>STRING
 </dt><dd>Character, input -- Selects an internal parameter. The possibilities are: 
-'HOR=ON'&nbsp;<wbr>or&nbsp;<wbr>'HOR=OFF' 
-'PER=ON'&nbsp;<wbr>or&nbsp;<wbr>'PER=OFF' 
-'MID=ON'&nbsp;<wbr>or&nbsp;<wbr>'MID=OFF' 
-'SHA=ON'&nbsp;<wbr>or&nbsp;<wbr>'SHA=OFF' 
-'DRL=ON'&nbsp;<wbr>or&nbsp;<wbr>'DRL=OFF' 
-'MED=ON'&nbsp;<wbr>or&nbsp;<wbr>'MED=OFF' 
-'NMV=ON'&nbsp;<wbr>or&nbsp;<wbr>'NMV=OFF' 
-'PMV=ON'&nbsp;<wbr>or&nbsp;<wbr>'PMV=OFF' 
-'PRM=ON'&nbsp;<wbr>or&nbsp;<wbr>'PRM=OFF' 
-'FRA=ON'&nbsp;<wbr>or&nbsp;<wbr>'FRA=OFF' 
-'LIS=ON'&nbsp;<wbr>or&nbsp;<wbr>'LIS=OFF' 
-'DEF=ON'&nbsp;<wbr>or&nbsp;<wbr>'DEF=OFF' 
+'HOR=ON'&nbsp;or&nbsp;'HOR=OFF' 
+'PER=ON'&nbsp;or&nbsp;'PER=OFF' 
+'MID=ON'&nbsp;or&nbsp;'MID=OFF' 
+'SHA=ON'&nbsp;or&nbsp;'SHA=OFF' 
+'DRL=ON'&nbsp;or&nbsp;'DRL=OFF' 
+'MED=ON'&nbsp;or&nbsp;'MED=OFF' 
+'NMV=ON'&nbsp;or&nbsp;'NMV=OFF' 
+'PMV=ON'&nbsp;or&nbsp;'PMV=OFF' 
+'PRM=ON'&nbsp;or&nbsp;'PRM=OFF' 
+'FRA=ON'&nbsp;or&nbsp;'FRA=OFF' 
+'LIS=ON'&nbsp;or&nbsp;'LIS=OFF' 
+'DEF=ON'&nbsp;or&nbsp;'DEF=OFF' 
  The following options are defined by this subroutine:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>HOR
+</dd><dl COMPACT><dl COMPACT><dt>HOR
 </dt><dd>The histogram bars are drawn horizontally if 'HOR=ON', vertically if 'HOR=OFF'. The default is 'HOR=OFF'.
 </dd><dt>PER
 </dt><dd>If 'PER=ON', a labeled percent axis is drawn on the right side of the histogram (top if 'HOR=ON'.) If 'PER=OFF', no percent axis is drawn. The default is 'PER=ON'. 

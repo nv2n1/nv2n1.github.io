@@ -13,11 +13,11 @@ description: "kpasswdd – Kerberos 5 password changing server"
 <h2>Description</h2>
 <p>serves request for password changes. It listens on UDP port 464 (service kpasswd) and processes requests when they arrive. It changes the database directly and should thus only run on the master KDC. Supported options:</p>
 <dl>
-<dt><code>&#8211;addresses= </code><i>address</i></dt>
+<dt><code>--addresses= </code><i>address</i></dt>
 <dd>For each till the argument is given, add the address to what kpasswdd should listen too.</dd>
-<dt><code>&#8211;check-library= </code><i>library</i></dt>
+<dt><code>--check-library= </code><i>library</i></dt>
 <dd>If your system has support for dynamic loading of shared libraries, you can use an external function to check password quality. This option specifies which library to load.</dd>
-<dt><code>&#8211;check-function= </code><i>function</i></dt>
+<dt><code>--check-function= </code><i>function</i></dt>
 <dd>This is the function to call in the loaded library. The function should look like this: Ft const char * Fn passwd_check krb5_context context krb5_principal principal krb5_data *password Fa context is an initialized context; Fa principal is the one who tries to change passwords, and Fa password is the new password. Note that the password (in Fa password-&gt;data ) is not zero terminated.</dd>
 <dt><code>-k </code><i>kspec , &#8211;</i><code>-keytab= </code><i>kspec</i></dt>
 <dd>Keytab to get authentication key from.</dd>

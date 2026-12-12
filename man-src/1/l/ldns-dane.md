@@ -13,7 +13,7 @@ description: "ldns-dane – verify or create TLS authentication with DANE (RFC66
 <p> <code>ldns-dane</code> <i>[OPTIONS]</i> <i>verify</i> <i>name</i> <i>port</i> </p>
 <p> <code>ldns-dane</code> <i>[OPTIONS]</i> <i>-t</i> <i>tlsafile</i> <i>verify</i> </p>
 <p> <code>ldns-dane</code> <i>[OPTIONS]</i> <i>name</i> <i>port</i> <i>create</i> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[ <i>Certificate-usage</i> [ <i>Selector</i> [ <i>Matching-type</i> ] ] ] </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;[ <i>Certificate-usage</i> [ <i>Selector</i> [ <i>Matching-type</i> ] ] ] </p>
 <p> <code>ldns-dane</code> <i>-h</i> </p>
 <p> <code>ldns-dane</code> <i>-v</i> </p>
 <h2>DESCRIPTION</h2>

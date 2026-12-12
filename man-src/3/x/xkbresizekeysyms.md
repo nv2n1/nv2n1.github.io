@@ -11,12 +11,11 @@ description: "XkbResizeKeySyms – Change the number of symbols bound to a key"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>KeySym * XkbResizeKeySyms</code> <code>(XkbDescRec *</code><i>xkb</i><code>,</code> <code>int </code><i>key</i><code>,</code> <code>int </code><i>needed</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; xkb</i></dt>
-<dd>
-</dd><dd>keyboard description to be changed</dd>
+<dd>keyboard description to be changed</dd>
 <dt><i>&#8211; key</i></dt>
 <dd>keycode for key to modify</dd>
 <dt><i>&#8211; needed</i></dt>

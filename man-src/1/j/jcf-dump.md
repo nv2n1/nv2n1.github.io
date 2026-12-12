@@ -10,34 +10,31 @@ description: "jcf-dump – print information about Java class files"
 
 <p> jcf-dump &#8211; print information about Java class files </p>
 <h2>SYNOPSIS</h2>
-<p> jcf-dump [<code>-c</code>] [<code>&#8211;javap</code>]<br/>
-&nbsp;<wbr>[<code>&#8211;classpath</code>=<i>path</i>]&nbsp;<wbr>[<code>&#8211;CLASSPATH</code>=<i>path</i>]<br/>
-&nbsp;<wbr>[<code>-I</code><i>dir</i>&#8230;]&nbsp;<wbr>[<code>-o</code>&nbsp;<wbr><i>file</i>]<br/>
-&nbsp;<wbr>[<code>&#8211;version</code>]&nbsp;<wbr>[<code>&#8211;help</code>]&nbsp;<wbr>[<code>-v</code>]&nbsp;<wbr>[<code>&#8211;verbose</code>]<br/>
-&nbsp;<wbr><i>classname</i>&#8230;</p>
+<p> jcf-dump [<code>-c</code>] [<code>--javap</code>]<br/>
+&nbsp;[<code>--classpath</code>=<i>path</i>]&nbsp;[<code>--CLASSPATH</code>=<i>path</i>]<br/>
+&nbsp;[<code>-I</code><i>dir</i>&#8230;]&nbsp;[<code>-o</code>&nbsp;<i>file</i>]<br/>
+&nbsp;[<code>--version</code>]&nbsp;[<code>--help</code>]&nbsp;[<code>-v</code>]&nbsp;[<code>--verbose</code>]<br/>
+&nbsp;<i>classname</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> This is a class file examiner, similar to <tt>&quot;javap&quot;</tt>. It will print information about a number of classes, which are specified by class name or file name.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-c</code></dt>
 <dd> Disassemble method bodies. By default method bodies are not printed.</dd>
-<dt><code>&#8211;print-constants</code></dt>
+<dt><code>--print-constants</code></dt>
 <dd> Print the constant pool. When printing a reference to a constant also print its index in the constant pool.</dd>
-<dt><code>&#8211;javap</code></dt>
+<dt><code>--javap</code></dt>
 <dd> Generate output in <tt>&quot;javap&quot;</tt> format. The implementation of this feature is very incomplete.</dd>
-<dt><code>&#8211;classpath=</code><i>path</i></dt>
-<dd>
-</dd><dt><code>&#8211;CLASSPATH=</code><i>path</i></dt>
-<dd>
-</dd><dt><code>-I</code><i>directory</i></dt>
-<dd>
-</dd><dt><code>-o</code> <i>file</i></dt>
+<dt><code>--classpath=</code><i>path</i></dt>
+<dt><code>--CLASSPATH=</code><i>path</i></dt>
+<dt><code>-I</code><i>directory</i></dt>
+<dt><code>-o</code> <i>file</i></dt>
 <dd> These options as the same as the corresponding <code>gcj</code> options.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help, then exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version number, then exit.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Print extra information while running. Implies <tt>&quot;--print-constants&quot;</tt>.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/1-gcc/">gcc</a></i>(1), <i><a href="/docs/linux/man/1-gcj/">gcj</a></i>(1), <i><a href="/docs/linux/man/1-gcjh/">gcjh</a></i>(1), <i><a href="/docs/linux/man/1-gij/">gij</a></i>(1), <i><a href="/docs/linux/man/1-jcf-dump/">jcf-dump</a></i>(1), <i>gfdl</i>(7), and the Info entries for <i>gcj</i> and <i>gcc</i>.</p>

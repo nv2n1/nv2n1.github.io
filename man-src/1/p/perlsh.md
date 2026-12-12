@@ -5,9 +5,10 @@ name: "perlsh"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlsh/"
+description: "perlsh - one-line perl evaluator with line editing function and variable name completion function"
 ---
 
-perlsh - one-line perl evaluator with line editing function and <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> variable name completion function
+perlsh - one-line perl evaluator with line editing function and <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> variable name completion function
  
 
 <h2>SYNOPSIS</h2>
@@ -78,8 +79,7 @@ sub afterinit
 }
 </code></pre>
 </dd><dt><i>~/.perlsh_history</i>
-</dt><dd>
-</dd><dt><i>~/.inputrc</i>
+</dt><dt><i>~/.inputrc</i>
 </dt><dd> A initialization file for the GNU Readline Library. Refer its manual for details.</dd></dl>
 
 <h2>SEE ALSO</h2>

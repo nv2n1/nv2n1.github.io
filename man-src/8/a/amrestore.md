@@ -10,7 +10,7 @@ description: "amrestore – low-level data-extraction from Amanda volumes"
 <p>amrestore &#8211; low-level data-extraction from Amanda volumes</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amrestore</code> [&#8211;config&nbsp;<wbr><i>config</i>] [-r | -c | -C] [-b&nbsp;<wbr><i>blocksize</i>] [-f&nbsp;<wbr><i>filenum</i>] [-l&nbsp;<wbr><i>label</i>] [-p] [-h] [&#8211;exact-match] [<code>-o</code>&nbsp;<wbr><i>configoption</i>&#8230;] [{<i>changerspec</i>} | {[&#8211;holding]&nbsp;<wbr><i>holdingfile</i>}] [<i>hostname</i>&nbsp;<wbr>[&nbsp;<wbr><i>diskname</i>&nbsp;<wbr>[&nbsp;<wbr><i>datestamp</i>&nbsp;<wbr>[&nbsp;<wbr><i>hostname</i>&nbsp;<wbr>[&nbsp;<wbr><i>diskname</i>&nbsp;<wbr>[&nbsp;<wbr><i>datestamp</i>&nbsp;<wbr>&#8230;&nbsp;<wbr>]&nbsp;<wbr>]&nbsp;<wbr>]&nbsp;<wbr>]&nbsp;<wbr>]]</dt></dl>
+<dt> <code>amrestore</code> [&#8211;config&nbsp;<i>config</i>] [-r | -c | -C] [-b&nbsp;<i>blocksize</i>] [-f&nbsp;<i>filenum</i>] [-l&nbsp;<i>label</i>] [-p] [-h] [&#8211;exact-match] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] [{<i>changerspec</i>} | {[&#8211;holding]&nbsp;<i>holdingfile</i>}] [<i>hostname</i>&nbsp;[&nbsp;<i>diskname</i>&nbsp;[&nbsp;<i>datestamp</i>&nbsp;[&nbsp;<i>hostname</i>&nbsp;[&nbsp;<i>diskname</i>&nbsp;[&nbsp;<i>datestamp</i>&nbsp;&#8230;&nbsp;]&nbsp;]&nbsp;]&nbsp;]&nbsp;]]</dt></dl>
 <dd>Note that this is the only Amanda command which does not take a configuration name as its first argument.</dd>
 <h2>Description</h2>
 <p><i>Amrestore</i> is a very low-level tool for extracting data from Amanda volumes. It does not consult any catalog information or other metadata, basing its operations only on the headers found on the volume. This makes it an appropriate tool for bare-metal restores of an Amanda server, or other situations where the catalog is not available. </p>
@@ -41,7 +41,7 @@ description: "amrestore – low-level data-extraction from Amanda volumes"
 <p> <code>-r</code></p>
 <dl>
 <dd>Output raw files. This is similar to <code>-h</code>, but also disables any automatic decompression. Output file names will have a .RAW extension.</dd></dl>
-<p> <code>&#8211;exact-match</code></p>
+<p> <code>--exact-match</code></p>
 <dl>
 <dd>The host and disk are parsed as exact values</dd></dl>
 <p> <code>-o </code><i>configoption</i></p>

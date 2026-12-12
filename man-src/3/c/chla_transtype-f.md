@@ -24,7 +24,7 @@ description: "chla_transtype.f –"
  then input is not an integer indicating a transposition operator.
  Otherwise CHLA_TRANSTYPE returns the constant value corresponding to
  TRANS.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

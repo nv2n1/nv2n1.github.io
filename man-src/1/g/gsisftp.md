@@ -54,119 +54,63 @@ description: "sftp – secure file transfer program"
 <dd> Can be used to pass options to <code>ssh</code> in the format used in ssh_config5. This is useful for specifying options for which there is no separate <code>sftp</code> command-line flag. For example, to specify an alternate port use: <code>sftp -oPort=24</code> For full details of the options listed below, and their possible values, see ssh_config5. </dd>
 <dl>
 <dt><code>AddressFamily</code></dt>
-<dd>
-</dd><dt><code>BatchMode</code></dt>
-<dd>
-</dd><dt><code>BindAddress</code></dt>
-<dd>
-</dd><dt><code>CanonicalDomains</code></dt>
-<dd>
-</dd><dt><code>CanonicalizeFallbackLocal</code></dt>
-<dd>
-</dd><dt><code>CanonicalizeHostname</code></dt>
-<dd>
-</dd><dt><code>CanonicalizeMaxDots</code></dt>
-<dd>
-</dd><dt><code>CanonicalizePermittedCNAMEs </code></dt>
+<dt><code>BatchMode</code></dt>
+<dt><code>BindAddress</code></dt>
+<dt><code>CanonicalDomains</code></dt>
+<dt><code>CanonicalizeFallbackLocal</code></dt>
+<dt><code>CanonicalizeHostname</code></dt>
+<dt><code>CanonicalizeMaxDots</code></dt>
+<dt><code>CanonicalizePermittedCNAMEs </code></dt>
 <dt><code>ChallengeResponseAuthentication</code></dt>
-<dd>
-</dd><dd>
-</dd><dt><code>CheckHostIP</code></dt>
-<dd>
-</dd><dt><code>Cipher</code></dt>
-<dd>
-</dd><dt><code>Ciphers</code></dt>
-<dd>
-</dd><dt><code>Compression</code></dt>
-<dd>
-</dd><dt><code>CompressionLevel</code></dt>
-<dd>
-</dd><dt><code>ConnectionAttempts</code></dt>
-<dd>
-</dd><dt><code>ConnectTimeout</code></dt>
-<dd>
-</dd><dt><code>ControlMaster</code></dt>
-<dd>
-</dd><dt><code>ControlPath</code></dt>
-<dd>
-</dd><dt><code>ControlPersist</code></dt>
-<dd>
-</dd><dt><code>GlobalKnownHostsFile</code></dt>
-<dd>
-</dd><dt><code>GSSAPIAuthentication</code></dt>
-<dd>
-</dd><dt><code>GSSAPIDelegateCredentials</code></dt>
-<dd>
-</dd><dt><code>HashKnownHosts</code></dt>
-<dd>
-</dd><dt><code>Host</code></dt>
-<dd>
-</dd><dt><code>HostbasedAuthentication</code></dt>
-<dd>
-</dd><dt><code>HostKeyAlgorithms</code></dt>
-<dd>
-</dd><dt><code>HostKeyAlias</code></dt>
-<dd>
-</dd><dt><code>HostName</code></dt>
-<dd>
-</dd><dt><code>IdentityFile</code></dt>
-<dd>
-</dd><dt><code>IdentitiesOnly</code></dt>
-<dd>
-</dd><dt><code>IPQoS</code></dt>
-<dd>
-</dd><dt><code>KbdInteractiveAuthentication</code></dt>
-<dd>
-</dd><dt><code>KbdInteractiveDevices</code></dt>
-<dd>
-</dd><dt><code>KexAlgorithms</code></dt>
-<dd>
-</dd><dt><code>LogLevel</code></dt>
-<dd>
-</dd><dt><code>MACs </code></dt>
+<dt><code>CheckHostIP</code></dt>
+<dt><code>Cipher</code></dt>
+<dt><code>Ciphers</code></dt>
+<dt><code>Compression</code></dt>
+<dt><code>CompressionLevel</code></dt>
+<dt><code>ConnectionAttempts</code></dt>
+<dt><code>ConnectTimeout</code></dt>
+<dt><code>ControlMaster</code></dt>
+<dt><code>ControlPath</code></dt>
+<dt><code>ControlPersist</code></dt>
+<dt><code>GlobalKnownHostsFile</code></dt>
+<dt><code>GSSAPIAuthentication</code></dt>
+<dt><code>GSSAPIDelegateCredentials</code></dt>
+<dt><code>HashKnownHosts</code></dt>
+<dt><code>Host</code></dt>
+<dt><code>HostbasedAuthentication</code></dt>
+<dt><code>HostKeyAlgorithms</code></dt>
+<dt><code>HostKeyAlias</code></dt>
+<dt><code>HostName</code></dt>
+<dt><code>IdentityFile</code></dt>
+<dt><code>IdentitiesOnly</code></dt>
+<dt><code>IPQoS</code></dt>
+<dt><code>KbdInteractiveAuthentication</code></dt>
+<dt><code>KbdInteractiveDevices</code></dt>
+<dt><code>KexAlgorithms</code></dt>
+<dt><code>LogLevel</code></dt>
+<dt><code>MACs </code></dt>
 <dt><code>NoHostAuthenticationForLocalhost</code></dt>
-<dd>
-</dd><dd>
-</dd><dt><code>NumberOfPasswordPrompts</code></dt>
-<dd>
-</dd><dt><code>PasswordAuthentication</code></dt>
-<dd>
-</dd><dt><code>PKCS11Provider</code></dt>
-<dd>
-</dd><dt><code>Port</code></dt>
-<dd>
-</dd><dt><code>PreferredAuthentications</code></dt>
-<dd>
-</dd><dt><code>Protocol</code></dt>
-<dd>
-</dd><dt><code>ProxyCommand</code></dt>
-<dd>
-</dd><dt><code>PubkeyAuthentication</code></dt>
-<dd>
-</dd><dt><code>RekeyLimit</code></dt>
-<dd>
-</dd><dt><code>RhostsRSAAuthentication</code></dt>
-<dd>
-</dd><dt><code>RSAAuthentication</code></dt>
-<dd>
-</dd><dt><code>SendEnv</code></dt>
-<dd>
-</dd><dt><code>ServerAliveInterval</code></dt>
-<dd>
-</dd><dt><code>ServerAliveCountMax</code></dt>
-<dd>
-</dd><dt><code>StrictHostKeyChecking</code></dt>
-<dd>
-</dd><dt><code>TCPKeepAlive</code></dt>
-<dd>
-</dd><dt><code>UsePrivilegedPort</code></dt>
-<dd>
-</dd><dt><code>User</code></dt>
-<dd>
-</dd><dt><code>UserKnownHostsFile</code></dt>
-<dd>
-</dd><dt><code>VerifyHostKeyDNS</code></dt>
-<dd></dd></dl>
+<dt><code>NumberOfPasswordPrompts</code></dt>
+<dt><code>PasswordAuthentication</code></dt>
+<dt><code>PKCS11Provider</code></dt>
+<dt><code>Port</code></dt>
+<dt><code>PreferredAuthentications</code></dt>
+<dt><code>Protocol</code></dt>
+<dt><code>ProxyCommand</code></dt>
+<dt><code>PubkeyAuthentication</code></dt>
+<dt><code>RekeyLimit</code></dt>
+<dt><code>RhostsRSAAuthentication</code></dt>
+<dt><code>RSAAuthentication</code></dt>
+<dt><code>SendEnv</code></dt>
+<dt><code>ServerAliveInterval</code></dt>
+<dt><code>ServerAliveCountMax</code></dt>
+<dt><code>StrictHostKeyChecking</code></dt>
+<dt><code>TCPKeepAlive</code></dt>
+<dt><code>UsePrivilegedPort</code></dt>
+<dt><code>User</code></dt>
+<dt><code>UserKnownHostsFile</code></dt>
+<dt><code>VerifyHostKeyDNS</code></dt>
+</dl>
 <dt><code>-P </code><i>port</i></dt>
 <dd> Specifies the port to connect to on the remote host.</dd>
 <dt><code>-p</code></dt>
@@ -197,13 +141,11 @@ description: "sftp – secure file transfer program"
 <dt><code>chown </code><i>own path</i></dt>
 <dd> Change owner of file <i>path</i> to <i>own</i> <i>path</i> may contain <a href="/docs/linux/man/3-glob/">glob</a>(3) characters and may match multiple files. <i>own</i> must be a numeric UID.</dd>
 <dt><code> df</code> [-<code>hi</code> ] [<i>path</i> ]</dt>
-<dd>
-</dd><dd>Display usage information for the filesystem holding the current directory (or <i>path</i> if specified). If the &#8211;<code>h</code> flag is specified, the capacity information will be displayed using &quot;human-readable&quot; suffixes. The &#8211;<code>i</code> flag requests display of inode information in addition to capacity information. This command is only supported on servers that implement the &#8220;statvfs [at] openssh.com&#8221; extension.</dd>
+<dd>Display usage information for the filesystem holding the current directory (or <i>path</i> if specified). If the &#8211;<code>h</code> flag is specified, the capacity information will be displayed using &quot;human-readable&quot; suffixes. The &#8211;<code>i</code> flag requests display of inode information in addition to capacity information. This command is only supported on servers that implement the &#8220;statvfs [at] openssh.com&#8221; extension.</dd>
 <dt><code>exit</code></dt>
 <dd> Quit <code>sftp</code></dd>
 <dt><code> get</code> [-<code>afPpr</code> ] <i>remote-path</i> [<i>local-path</i> ]</dt>
-<dd>
-</dd><dd>Retrieve the <i>remote-path</i> and store it on the local machine. If the local path name is not specified, it is given the same name it has on the remote machine. <i>remote-path</i> may contain <a href="/docs/linux/man/3-glob/">glob</a>(3) characters and may match multiple files. If it does and <i>local-path</i> is specified, then <i>local-path</i> must specify a directory. </dd>
+<dd>Retrieve the <i>remote-path</i> and store it on the local machine. If the local path name is not specified, it is given the same name it has on the remote machine. <i>remote-path</i> may contain <a href="/docs/linux/man/3-glob/">glob</a>(3) characters and may match multiple files. If it does and <i>local-path</i> is specified, then <i>local-path</i> must specify a directory. </dd>
 <p> If the &#8211;<code>a</code> flag is specified, then attempt to resume partial transfers of existing files. Note that resumption assumes that any partial copy of the local file matches the remote copy. If the remote file contents differ from the partial local copy then the resultant file is likely to be corrupt. </p>
 <p> If the &#8211;<code>f</code> flag is specified, then <a href="/docs/linux/man/2-fsync/">fsync</a>(2) will be called after the file transfer has completed to flush the file to disk. </p>
 <p> If either the &#8211;<code>P</code> or &#8211;<code>p</code> flag is specified, then full file permissions and access times are copied too. </p>
@@ -217,13 +159,11 @@ description: "sftp – secure file transfer program"
 <dt><code>lmkdir </code><i>path</i></dt>
 <dd> Create local directory specified by <i>path</i></dd>
 <dt><code> ln</code> [-<code>s</code> ] <i>oldpath</i> <i>newpath</i></dt>
-<dd>
-</dd><dd>Create a link from <i>oldpath</i> to <i>newpath</i> If the &#8211;<code>s</code> flag is specified the created link is a symbolic link, otherwise it is a hard link.</dd>
+<dd>Create a link from <i>oldpath</i> to <i>newpath</i> If the &#8211;<code>s</code> flag is specified the created link is a symbolic link, otherwise it is a hard link.</dd>
 <dt><code>lpwd</code></dt>
 <dd> Print local working directory.</dd>
 <dt><code> ls</code> [-<code>1afhlnrSt </code>[<i>path</i> ] ]</dt>
-<dd>
-</dd><dd>Display a remote directory listing of either <i>path</i> or the current directory if <i>path</i> is not specified. <i>path</i> may contain <a href="/docs/linux/man/3-glob/">glob</a>(3) characters and may match multiple files. </dd>
+<dd>Display a remote directory listing of either <i>path</i> or the current directory if <i>path</i> is not specified. <i>path</i> may contain <a href="/docs/linux/man/3-glob/">glob</a>(3) characters and may match multiple files. </dd>
 <p> The following flags are recognized and alter the behaviour of <code>ls</code> accordingly:</p>
 <dl>
 <dt><code>-1</code></dt>
@@ -251,8 +191,7 @@ description: "sftp – secure file transfer program"
 <dt><code>progress</code></dt>
 <dd> Toggle display of progress meter.</dd>
 <dt><code> put</code> [-<code>fPpr</code> ] <i>local-path</i> [<i>remote-path</i> ]</dt>
-<dd>
-</dd><dd>Upload <i>local-path</i> and store it on the remote machine. If the remote path name is not specified, it is given the same name it has on the local machine. <i>local-path</i> may contain <a href="/docs/linux/man/3-glob/">glob</a>(3) characters and may match multiple files. If it does and <i>remote-path</i> is specified, then <i>remote-path</i> must specify a directory. </dd>
+<dd>Upload <i>local-path</i> and store it on the remote machine. If the remote path name is not specified, it is given the same name it has on the local machine. <i>local-path</i> may contain <a href="/docs/linux/man/3-glob/">glob</a>(3) characters and may match multiple files. If it does and <i>remote-path</i> is specified, then <i>remote-path</i> must specify a directory. </dd>
 <p> If the &#8211;<code>f</code> flag is specified, then a request will be sent to the server to call <a href="/docs/linux/man/2-fsync/">fsync</a>(2) after the file has been transferred. Note that this is only supported by servers that implement the &quot;fsync [at] openssh.com&quot; extension. </p>
 <p> If either the &#8211;<code>P</code> or &#8211;<code>p</code> flag is specified, then full file permissions and access times are copied too. </p>
 <p> If the &#8211;<code>r</code> flag is specified then directories will be copied recursively. Note that <code>sftp</code> does not follow symbolic links when performing recursive transfers.</p>
@@ -261,8 +200,7 @@ description: "sftp – secure file transfer program"
 <dt><code>quit</code></dt>
 <dd> Quit <code>sftp</code></dd>
 <dt><code> reget</code> [-<code>Ppr</code> ] <i>remote-path</i> [<i>local-path</i> ]</dt>
-<dd>
-</dd><dd>Resume download of <i>remote-path</i> Equivalent to <code>get</code> with the &#8211;<code>a</code> flag set.</dd>
+<dd>Resume download of <i>remote-path</i> Equivalent to <code>get</code> with the &#8211;<code>a</code> flag set.</dd>
 <dt><code>rename </code><i>oldpath newpath</i></dt>
 <dd> Rename remote file from <i>oldpath</i> to <i>newpath</i></dd>
 <dt><code>rm </code><i>path</i></dt>
@@ -282,5 +220,4 @@ description: "sftp – secure file transfer program"
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-ftp/">ftp</a>(1), <a href="/docs/linux/man/1-ls/">ls</a>(1), <a href="/docs/linux/man/1-scp/">scp</a>(1), <a href="/docs/linux/man/1-ssh/">ssh</a>(1), ssh-add1, ssh-keygen1, <a href="/docs/linux/man/3-glob/">glob</a>(3), ssh_config5, sftp-server8, <a href="/docs/linux/man/8-sshd/">sshd</a>(8)</p>
 <dl>
-<dt>
-</dt><dd> T. Ylonen S. Lehtinen <i>&quot;SSH File Transfer Protocol&quot;</i> draft-ietf-secsh-filexfer-00.txt January 2001 work in progress material</dd></dl>
+<dd> T. Ylonen S. Lehtinen <i>&quot;SSH File Transfer Protocol&quot;</i> draft-ietf-secsh-filexfer-00.txt January 2001 work in progress material</dd></dl>

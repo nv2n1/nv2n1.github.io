@@ -5,6 +5,7 @@ name: "gdal_calc"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gdal_calc/"
+description: "gdal_calc - gdal_calc.py Command line raster calculator with numpy syntax"
 ---
 
 gdal_calc - gdal_calc.py Command line raster calculator with numpy syntax 

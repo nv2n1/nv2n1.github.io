@@ -16,11 +16,11 @@ description: "modifyrepo – Modify a repomd (xml-rpm-metadata) repository"
 <h2>EXAMPLES</h2>
 <p> $ <code>modifyrepo</code> &#8211;mdtype=newmd metadata.xml /repository/repodata<br/>
  Wrote: /repository/repodata/metadata.xml.gz<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>type&nbsp;<wbr>=&nbsp;<wbr>newmd<br/>
-&nbsp;<wbr>location&nbsp;<wbr>=&nbsp;<wbr>repodata/metadata.xml.gz<br/>
-&nbsp;<wbr>checksum&nbsp;<wbr>=&nbsp;<wbr>1d7ee93db2964e7f85e07ec19b3204591da1050c<br/>
-timestamp&nbsp;<wbr>=&nbsp;<wbr>1196716296.0<br/>
-&nbsp;<wbr>&nbsp;<wbr>open-checksum&nbsp;<wbr>=&nbsp;<wbr>824d936dc7dfff029379797b311af0cc66af4115<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type&nbsp;=&nbsp;newmd<br/>
+&nbsp;location&nbsp;=&nbsp;repodata/metadata.xml.gz<br/>
+&nbsp;checksum&nbsp;=&nbsp;1d7ee93db2964e7f85e07ec19b3204591da1050c<br/>
+timestamp&nbsp;=&nbsp;1196716296.0<br/>
+&nbsp;&nbsp;open-checksum&nbsp;=&nbsp;824d936dc7dfff029379797b311af0cc66af4115<br/>
  Wrote: /repository/repodata/repomd.xml </p>
 <h2>SEE ALSO</h2>
 <p> <i>createrepo (8)</i> </p>

@@ -159,8 +159,7 @@ YYYYMMDD.HHMMSS range lat lon localtime
 <dt><code>-path_relative_to body</code></dt>
 <dd> Only used with -north path or -target path. The origin&#8217;s velocity vector is calculated relative to the specified body. By default, this is the Sun. </dd>
 <dt><code>-post_command command</code></dt>
-<dd>
-</dd><dt><code>-prev_command command</code></dt>
+<dt><code>-prev_command command</code></dt>
 <dd> Run command either before or after each time xplanet renders an image. On MS Windows, you may need to use unix-style paths. For example: </dd>
 <pre>
 xplanet.exe -prev_command ./prev.bat

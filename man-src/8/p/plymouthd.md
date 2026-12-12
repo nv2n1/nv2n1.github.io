@@ -16,31 +16,31 @@ description: "plymouthd – The plymouth daemon"
 <p> The <code>plymouth</code> is used to send commands to plymouthd that control its behaviour.</p>
 <h2>Options</h2>
 <p>The following options are understood: </p>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
 <dd>Show summary of options.</dd></dl>
-<p> <code>&#8211;attach-to-session</code></p>
+<p> <code>--attach-to-session</code></p>
 <dl>
 <dd>Redirect console messages from screen to log.</dd></dl>
-<p> <code>&#8211;no-daemon</code></p>
+<p> <code>--no-daemon</code></p>
 <dl>
 <dd>Do not daemonize.</dd></dl>
-<p> <code>&#8211;debug</code></p>
+<p> <code>--debug</code></p>
 <dl>
 <dd>Output debugging information.</dd></dl>
-<p> <code>&#8211;debug-file=STRING</code></p>
+<p> <code>--debug-file=STRING</code></p>
 <dl>
 <dd>File to write debugging information to.</dd></dl>
-<p> <code>&#8211;mode=MODE</code></p>
+<p> <code>--mode=MODE</code></p>
 <dl>
 <dd>Set mode to either boot or shutdown.</dd></dl>
-<p> <code>&#8211;pid-file=STRING</code></p>
+<p> <code>--pid-file=STRING</code></p>
 <dl>
 <dd>Write the PID of the daemon to a file.</dd></dl>
-<p> <code>&#8211;kernel-command-line=STRING</code></p>
+<p> <code>--kernel-command-line=STRING</code></p>
 <dl>
 <dd>Fake kernel commandline to use.</dd></dl>
-<p> <code>&#8211;tty=STRING</code></p>
+<p> <code>--tty=STRING</code></p>
 <dl>
 <dd>TTY to use instead of default.</dd></dl>
 <h2>See Also</h2>

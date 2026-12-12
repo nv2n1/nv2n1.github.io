@@ -14,6 +14,5 @@ description: "kfifo_recsize – returns the size of the record length field"
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>address of the fifo to be used</dd></dl>
+<dd>address of the fifo to be used</dd></dl>
 <h2>Copyright</h2>

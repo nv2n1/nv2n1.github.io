@@ -4,6 +4,7 @@ name: "ncl_tdgtrs"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdgtrs/"
+description: "TDGTRS - Get the values defining a selected rendering style, which affects the appearance of triangles drawn by a call to the routine TDDTRI."
 ---
 
 TDGTRS - Get the values defining a selected rendering style, which affects the appearance of triangles drawn by a call to the routine TDDTRI.

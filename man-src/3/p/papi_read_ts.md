@@ -14,7 +14,7 @@ description: "PAPI_read_ts –"
 <p><code>C Interface:</code></p>
 <dl COMPACT>
 <dd>#include &lt;<code>papi.h</code>&gt; </dd>
-<p>&nbsp;<wbr>int&nbsp;<wbr><code>PAPI_read_ts(int EventSet, long long&nbsp;<wbr>*values, long long&nbsp;<wbr>*cycles&nbsp;<wbr>)</code>;</dl>
+<p>&nbsp;int&nbsp;<code>PAPI_read_ts(int EventSet, long long&nbsp;*values, long long&nbsp;*cycles&nbsp;)</code>;</dl>
 <p> <code>PAPI_read_ts()</code> copies the counters of the indicated event set into the provided array. It also places a real-time cycle timestamp into the cycles array. </p>
 <p> The counters continue counting after the read. </p>
 <p> <code>PAPI_read_ts()</code> assumes an initialized PAPI library and a properly added event set. </p>

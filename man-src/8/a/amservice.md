@@ -10,7 +10,7 @@ description: "amservice – run an amanda service on a client"
 <p>amservice &#8211; run an amanda service on a client</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amservice</code> [-f&nbsp;<wbr><i>input_file</i>&nbsp;<wbr>[-s]] [<code>-o</code>&nbsp;<wbr><i>configoption</i>&#8230;] <i>hostname</i> <i>auth</i> <i>service</i></dt></dl>
+<dt> <code>amservice</code> [-f&nbsp;<i>input_file</i>&nbsp;[-s]] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>hostname</i> <i>auth</i> <i>service</i></dt></dl>
 <h2>Description</h2>
 <p><code>Amservice</code></p>
 <dd>execute an Amanda service on a client. It can be used without amanda server configuration (amanda.conf and disklist). It can be used to check communication between a server and a client. Amservice reads stdin to capture the REQ packet to send to the client. </dd>

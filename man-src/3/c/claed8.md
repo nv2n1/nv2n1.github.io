@@ -18,8 +18,7 @@ description: "claed8.f –"
 <p> <code>CLAED8</code> used by sstedc. Merges eigenvalues and deflates secular equation. Used when the original matrix is dense. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CLAED8 merges the two sets of eigenvalues together into a single
  sorted set.  Then it tries to deflate the size of the problem.
@@ -28,11 +27,10 @@ description: "claed8.f –"
  Z vector.  For each such occurrence the order of the related secular
  equation problem is reduced by one.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>K</i> </dd>
+<dd> <i>K</i> </dd>
 <pre>
           K is INTEGER
          Contains the number of non-deflated eigenvalues.
@@ -171,18 +169,16 @@ description: "claed8.f –"
           = 0:  successful exit.
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 227 of file claed8.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -22,10 +22,10 @@ description: "pgmminkowski – compute Minkowski integral"
 <dl>
 <dt>&bull;</dt>
 <dd>
-<p>&nbsp;<wbr>K. Michielsen and H. De Raedt,&nbsp;<wbr>&quot;Integral-Geometry Morphological Image Analysis&quot;, Phys. Rep. 347, 461-538&nbsp;<wbr>(2001). </p>
+<p>&nbsp;K. Michielsen and H. De Raedt,&nbsp;&quot;Integral-Geometry Morphological Image Analysis&quot;, Phys. Rep. 347, 461-538&nbsp;(2001). </p>
 </dd><dt>&bull;</dt>
 <dd>
-<p>&nbsp;<wbr>J.S. Kole, K. Michielsen, and H. De Raedt,&nbsp;<wbr>&quot;Morphological Image Analysis of Quantum Motion in Billiards&quot;, Phys. Rev. E 63, 016201-1 &#8211; 016201-7&nbsp;<wbr>(2001)&nbsp;<wbr> </p>
+<p>&nbsp;J.S. Kole, K. Michielsen, and H. De Raedt,&nbsp;&quot;Morphological Image Analysis of Quantum Motion in Billiards&quot;, Phys. Rev. E 63, 016201-1 &#8211; 016201-7&nbsp;(2001)&nbsp; </p>
 </dd></dl>
 <p> The output is suitable for direct use as a datafile in <code>gnuplot</code>. </p>
 <p> In addition to the three Minkowski integrals, <code>pgmminkowski</code> also lists the horizontal and vertical edge counts. </p>

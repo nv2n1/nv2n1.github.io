@@ -5,12 +5,12 @@ name: "efadv_create_driver_qp"
 section: "3"
 letter: "e"
 url: "/docs/linux/man/3-efadv_create_driver_qp/"
+description: "efadv_create_driver_qp - Create EFA specific Queue Pair # SYNOPSIS #include < infiniband / efadv.h > struct ibv_qp *efadv_create_driver_qp(struct ibv_pd..."
 ---
 
 efadv_create_driver_qp - Create EFA specific Queue Pair # SYNOPSIS
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;
 infiniband / efadv.h &gt;
     struct ibv_qp *efadv_create_driver_qp(struct ibv_pd *ibvpd,
@@ -29,8 +29,7 @@ infiniband / efadv.h &gt;
 <dt>driver_qp_type
 </dt><dd> The type of QP to be created:
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  EFADV_QP_DRIVER_TYPE_SRD: Create an SRD QP.</dd></dl>
 </dl>
 

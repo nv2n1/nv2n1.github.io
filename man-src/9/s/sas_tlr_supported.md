@@ -13,8 +13,7 @@ description: "sas_tlr_supported – checking TLR bit in vpd 0x90"
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>scsi device struct</dd></dl>
+<dd>scsi device struct</dd></dl>
 <h2>Description</h2>
 <p>Check Transport Layer Retries are supported or not. If vpd page 0x90 is present, TRL is supported.</p>
 <h2>Authors</h2>

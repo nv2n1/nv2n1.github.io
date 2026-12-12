@@ -32,10 +32,10 @@ int job_shared = 0;    // both threads can modify 'job_shared',
                        // mutex will protect this variable
 int job_exclusive = 0; // only one thread can modify 'job_exclusive'
                        // no protection needed</code></pre>
-<p>&nbsp;<wbr>&nbsp;// this thread can modify both &#8216;job_shared&#8217; and &#8216;job_exclusive&#8217;<br/>
-&nbsp;<wbr>&nbsp;void job_1()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::this_thread::sleep_for(interval); // let &#8216;job_2&#8217; take a lock </p>
+<p>&nbsp;&nbsp;// this thread can modify both &#8216;job_shared&#8217; and &#8216;job_exclusive&#8217;<br/>
+&nbsp;&nbsp;void job_1()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::this_thread::sleep_for(interval); // let &#8216;job_2&#8217; take a lock </p>
 <pre><code>while (true) {
     // try to lock mutex to modify 'job_shared'
     if (mutex.try_lock()) {
@@ -70,13 +70,13 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;job exclusive <code>(1)</code><br/>
-&nbsp;<wbr>&nbsp;job exclusive <code>(2)</code><br/>
-&nbsp;<wbr>&nbsp;job exclusive <code>(3)</code><br/>
-&nbsp;<wbr>&nbsp;job exclusive <code>(4)</code><br/>
-&nbsp;<wbr>&nbsp;job shared <code>(1)</code></p>
+<p>&nbsp;&nbsp;job exclusive <code>(1)</code><br/>
+&nbsp;&nbsp;job exclusive <code>(2)</code><br/>
+&nbsp;&nbsp;job exclusive <code>(3)</code><br/>
+&nbsp;&nbsp;job exclusive <code>(4)</code><br/>
+&nbsp;&nbsp;job shared <code>(1)</code></p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;locks the mutex, blocks if the mutex is not available<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;locks the mutex, blocks if the mutex is not available<br/>
 lock <i>(public member function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unlocks the mutex<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unlocks the mutex<br/>
 unlock <i>(public member function)</i> </p>

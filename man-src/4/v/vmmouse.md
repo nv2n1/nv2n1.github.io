@@ -12,7 +12,7 @@ description: "vmmouse – VMware Mouse input driver"
 <pre><code>Section &#34;InputDevice&#34;</code>
 <code> Identifier &#34;</code><i>idevname</i><code>&#34;</code>
 <code> Driver &#34;vmmouse&#34;</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>vmmouse</code> is an XFree86 input driver for mice. The driver supports most available mouse types and interfaces. USB mice are only supported on some OSs, and the level of support for PS/2 mice depends on the OS. </p>

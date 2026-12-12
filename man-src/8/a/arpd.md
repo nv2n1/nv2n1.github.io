@@ -38,11 +38,11 @@ description: "arpd – userspace arp daemon."
 <h2>Signals</h2>
 <dl>
 <dt>When arpd receives a SIGINT or SIGTERM signal, it exits gracefully, syncing the database and restoring adjusted sysctl parameters. On a SIGHUP it syncs the database to disk. With SIGUSR1 it sends some statistics to syslog. The effect of any other signals is undefined. In particular, they may corrupt the database and leave the sysctl parameters in an unpredictable state.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Note</h2>
 <dl>
 <dt>In order for arpd to be able to serve as ARP resolver, the kernel must be compiled with the option CONFIG_ARPD and, in the case when interface list in not given on command line, variable app_solicit on interfaces of interest should be in /proc/sys/net/ipv4/neigh/*. If this is not made arpd still collects gratuitous ARP information in its database.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Examples</h2>
 <dl>
 <dt>arpd -b /var/tmp/arpd.db</dt>

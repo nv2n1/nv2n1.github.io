@@ -13,8 +13,7 @@ description: "fixup_owner – Post lock pi_state and corner case management"
 <h2>Arguments</h2>
 <p><i>uaddr</i></p>
 <dl>
-<dd>
-</dd><dd>user address of the futex</dd></dl>
+<dd>user address of the futex</dd></dl>
 <p> <i>q</i></p>
 <dl>
 <dd>futex_q (contains pi_state and access to the rt_mutex)</dd></dl>

@@ -19,55 +19,55 @@ description: "myproxy-init – store a credential for later retrieval"
 <p> By default, <code>myproxy-init</code> will create a proxy credential from the user&#8217;s end-entity credentials at <i>~/.globus/usercert.pem</i> and <i>~/.globus/userkey.pem</i> to delegate to the <code><a href="/docs/linux/man/8-myproxy-server/">myproxy-server</a></code>(8). To specify an alternate location for the source certificate and key to delegate, use the <code>X509_USER_CERT</code> and <code>X509_USER_KEY</code> environment variables. To use a proxy credential as the source of the delegation, set both environment variables to the location of the proxy credential. To delegate a &quot;legacy globus proxy&quot;, set the <code>GT_PROXY_MODE</code> environment variable to &quot;old&quot;. To delegate an &quot;RFC 3820 compliant proxy&quot;, set the <code>GT_PROXY_MODE</code> environment variable to &quot;rfc&quot;.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Displays command usage text and exits.</dd>
-<dt><code>-u, &#8211;usage</code></dt>
+<dt><code>-u, --usage</code></dt>
 <dd> Displays command usage text and exits.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Enables verbose debugging output to the terminal.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Displays version information and exits.</dd>
-<dt><code>-s</code><i> hostname[:port], </i><code>&#8211;pshost</code><i> hostname[:port]</i></dt>
+<dt><code>-s</code><i> hostname[:port], </i><code>--pshost</code><i> hostname[:port]</i></dt>
 <dd> Specifies the hostname(s) of the myproxy-server(s). Multiple hostnames, each hostname optionally followed by a &#8216;:&#8217; and port number, may be specified in a comma-separated list. This option is required if the <code>MYPROXY_SERVER</code> environment variable is not defined. If specified, this option overrides the <code>MYPROXY_SERVER</code> environment variable. If a port number is specified with a hostname, it will override the -p option as well as the <code>MYPROXY_SERVER_PORT</code> environment variable for that host.</dd>
-<dt><code>-p</code><i> port, </i><code>&#8211;psport</code><i> port</i></dt>
+<dt><code>-p</code><i> port, </i><code>--psport</code><i> port</i></dt>
 <dd> Specifies the TCP port number of the <code><a href="/docs/linux/man/8-myproxy-server/">myproxy-server</a></code>(8). Default: 7512</dd>
-<dt><code>-l</code><i> username, </i><code>&#8211;username</code><i> username</i></dt>
+<dt><code>-l</code><i> username, </i><code>--username</code><i> username</i></dt>
 <dd> Specifies the MyProxy account under which the credential should be stored. By default, the command uses the value of the <code>LOGNAME</code> environment variable. Use this option to specify a different account username on the MyProxy server. The MyProxy username need not correspond to a real Unix username.</dd>
-<dt><code>-c</code><i> hours, </i><code>&#8211;cred_lifetime</code><i> hours</i></dt>
+<dt><code>-c</code><i> hours, </i><code>--cred_lifetime</code><i> hours</i></dt>
 <dd> Specifies the lifetime of the credential stored on the <code><a href="/docs/linux/man/8-myproxy-server/">myproxy-server</a></code>(8) in hours. Specify <i>0</i> for the maximum possible lifetime, i.e., the lifetime of the original credential. Default: 1 week (168 hours)</dd>
-<dt><code>-t</code><i> hours, </i><code>&#8211;proxy_lifetime</code><i> hours</i></dt>
+<dt><code>-t</code><i> hours, </i><code>--proxy_lifetime</code><i> hours</i></dt>
 <dd> Specifies the maximum lifetime of credentials retrieved from the <code><a href="/docs/linux/man/8-myproxy-server/">myproxy-server</a></code>(8) using the stored credential. Default: 12 hours</dd>
-<dt><code>-C</code><i> filename, </i><code>&#8211;certfile</code><i> filename</i></dt>
+<dt><code>-C</code><i> filename, </i><code>--certfile</code><i> filename</i></dt>
 <dd> Specifies the filename of the source certificate.</dd>
-<dt><code>-y</code><i> filename, </i><code>&#8211;keyfile</code><i> filename</i></dt>
+<dt><code>-y</code><i> filename, </i><code>--keyfile</code><i> filename</i></dt>
 <dd> Specifies the filename of the source private key.</dd>
-<dt><code>-d, &#8211;dn_as_username</code></dt>
+<dt><code>-d, --dn_as_username</code></dt>
 <dd> Use the certificate subject (DN) as the default username, instead of the <code>LOGNAME </code> environment variable.</dd>
-<dt><code>-a, &#8211;allow_anonymous_retrievers</code></dt>
+<dt><code>-a, --allow_anonymous_retrievers</code></dt>
 <dd> Allow credentials to be retrieved with just pass phrase authentication. By default, only entities with credentials that match the <code><a href="/docs/linux/man/5-myproxy-server-config/">myproxy-server.config</a></code>(5) default retriever policy may retrieve credentials. This option allows entities without existing credentials to retrieve a credential using pass phrase authentication by including &quot;anonymous&quot; in the set of allowed retrievers. The <code><a href="/docs/linux/man/5-myproxy-server-config/">myproxy-server.config</a></code>(5) server-wide policy must also allow &quot;anonymous&quot; clients for this option to have an effect.</dd>
-<dt><code>-A, &#8211;allow_anonymous_renewers</code></dt>
+<dt><code>-A, --allow_anonymous_renewers</code></dt>
 <dd> Allow credentials to be renewed by any client. Any client with a valid credential with a subject name that matches the stored credential may retrieve a new credential from the MyProxy repository if this option is given. Since this effectively defeats the purpose of proxy credential lifetimes, it is not recommended. It is included only for sake of completeness.</dd>
-<dt><code>-r</code><i> name, </i><code>&#8211;retrievable_by</code><i> name</i></dt>
+<dt><code>-r</code><i> name, </i><code>--retrievable_by</code><i> name</i></dt>
 <dd> Allow the specified entity to retrieve credentials. See <code>-x</code> and <code>-X</code> options for controlling name matching behavior.</dd>
-<dt><code>-R</code><i> name, </i><code>&#8211;renewable_by</code><i> name</i></dt>
+<dt><code>-R</code><i> name, </i><code>--renewable_by</code><i> name</i></dt>
 <dd> Allow the specified entity to renew credentials. See <code>-x</code> and <code>-X</code> options for controlling name matching behavior. This option implies <code>-n</code> since passphrase authentication is not used for credential renewal.</dd>
-<dt><code>-Z</code><i> name, </i><code>&#8211;retrievable_by_cert</code><i> name</i></dt>
+<dt><code>-Z</code><i> name, </i><code>--retrievable_by_cert</code><i> name</i></dt>
 <dd> Allow the specified entity to retrieve credentials without a passphrase. See <code>-x</code> and <code>-X</code> options for controlling name matching behavior. This option implies <code>-n</code>.</dd>
-<dt><code>-x, &#8211;regex_dn_match</code></dt>
+<dt><code>-x, --regex_dn_match</code></dt>
 <dd> Specifies that names used with following options <code>-r</code>, <code>-R</code>, and <code>-Z</code> will be matched against the full certificate subject distinguished name (DN) according to <code>REGULAR EXPRESSIONS</code> in <code><a href="/docs/linux/man/5-myproxy-server-config/">myproxy-server.config</a></code>(5).</dd>
-<dt><code>-X, &#8211;match_cn_only</code></dt>
+<dt><code>-X, --match_cn_only</code></dt>
 <dd> Specifies that names used with following options <code>-r</code>, <code>-R</code>, and <code>-Z</code> will be matched against the certificate subject common name (CN) according to <code>REGULAR EXPRESSIONS</code> in <code><a href="/docs/linux/man/5-myproxy-server-config/">myproxy-server.config</a></code>(5). For example, if an argument of <code>-r </code> &quot;Jim Basney&quot; is specified, then the resulting policy will be &quot;*/CN=Jim Basney&quot;. This is the default behavior.</dd>
-<dt><code>-k</code><i> name, </i><code>&#8211;credname</code><i> name</i></dt>
+<dt><code>-k</code><i> name, </i><code>--credname</code><i> name</i></dt>
 <dd> Specifies the credential name.</dd>
-<dt><code>-K</code><i> description, </i><code>&#8211;creddesc</code><i> description</i></dt>
+<dt><code>-K</code><i> description, </i><code>--creddesc</code><i> description</i></dt>
 <dd> Specifies credential description.</dd>
-<dt><code>-S, &#8211;stdin_pass</code></dt>
+<dt><code>-S, --stdin_pass</code></dt>
 <dd> By default, the command prompts for a passphrase and reads the passphrase from the active tty. When running the command non-interactively, there may be no associated tty. Specifying this option tells the command to read passphrases from standard input without prompts or confirmation.</dd>
-<dt><code>-L, &#8211;local_proxy</code></dt>
-<dd> In addition to storing a proxy credential on the <code><a href="/docs/linux/man/8-myproxy-server/">myproxy-server</a></code>(8) with lifetime set by <code>&#8211;cred_lifetime</code> (default 1 week), create a local proxy credential with lifetime set by <code>&#8211;proxy_lifetime</code> (default 12 hours).</dd>
-<dt><code>-n, &#8211;no_passphrase</code></dt>
+<dt><code>-L, --local_proxy</code></dt>
+<dd> In addition to storing a proxy credential on the <code><a href="/docs/linux/man/8-myproxy-server/">myproxy-server</a></code>(8) with lifetime set by <code>--cred_lifetime</code> (default 1 week), create a local proxy credential with lifetime set by <code>--proxy_lifetime</code> (default 12 hours).</dd>
+<dt><code>-n, --no_passphrase</code></dt>
 <dd> Don&#8217;t prompt for a credential passphrase. Store credentials without a credential passphrase, to be protected by other methods, such as PAM, SASL, or certificate-based authentication. This option is implied by <code>-R</code> since passphrase authentication is not used for credential renewal. Note that the <code><a href="/docs/linux/man/8-myproxy-server/">myproxy-server</a></code>(8) always requires some type of authentication for retrieving credentials, so if you store a credential with no passphrase and other authentication methods are not configured, the credential will not be accessible.</dd>
-<dt><code>-m</code><i> voms, </i><code>&#8211;voms</code><i> voms</i></dt>
+<dt><code>-m</code><i> voms, </i><code>--voms</code><i> voms</i></dt>
 <dd> Add VOMS attributes to the credential by running <code>voms-proxy-init</code> on the client-side before storing the credential on the <code><a href="/docs/linux/man/8-myproxy-server/">myproxy-server</a></code>(8). The VOMS VO name must be provided, as required by <code>voms-proxy-init -voms</code>. The <code>voms-proxy-init</code> command must be installed and configured to use this option. For example, the <code>VOMS_USERCONF</code> environment variable may need to be set for <code>voms-proxy-init</code> to run correctly.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> 0 on success, &gt;0 on error</p>

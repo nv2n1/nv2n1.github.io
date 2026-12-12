@@ -4,6 +4,7 @@ name: "xthooksofdisplay"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xthooksofdisplay/"
+description: "XtHooksOfDisplay - external agent access points"
 ---
 
 XtHooksOfDisplay - external agent access points 

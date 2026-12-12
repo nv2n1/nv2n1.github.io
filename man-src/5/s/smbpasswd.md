@@ -34,8 +34,7 @@ description: "smbpasswd – The Samba encrypted password file"
 <dl>
 <dd>This section contains flags that describe the attributes of the users account. This field is bracketed by &#8216;[&#8216; and &#8216;]&#8217; characters and is always 13 characters in length (including the &#8216;[&#8216; and &#8216;]&#8217; characters). The contents of this field may be any of the following characters:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>U</i> &#8211; This means this is a &quot;User&quot; account, i.e. an ordinary user.</dd></dl>
 <dl>
 <dd>&bull; <i>N</i> &#8211; This means the account has no password (the passwords in the fields LANMAN Password Hash and NT Password Hash are ignored). Note that this will only allow users to log on with no password if the <i> null passwords</i> parameter is set in the <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) config file.</dd></dl>

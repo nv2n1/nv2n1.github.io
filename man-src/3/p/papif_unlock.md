@@ -14,7 +14,7 @@ description: "PAPIF_unlock –"
 <p><code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_unlock(&nbsp;<wbr>C_INT lock&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_unlock(&nbsp;C_INT lock&nbsp;)</code></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_unlock</code></dd></dl>

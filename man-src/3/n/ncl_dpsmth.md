@@ -4,6 +4,7 @@ name: "ncl_dpsmth"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dpsmth/"
+description: "DPSMTH - Used to draw a curve when fractional coordinates are available and smoothing is to be done."
 ---
 
 DPSMTH - Used to draw a curve when fractional coordinates are available and smoothing is to be done. 

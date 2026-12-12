@@ -5,6 +5,7 @@ name: "gcov2perl"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gcov2perl/"
+description: "gcov2perl - convert gcov files to Devel::Cover databases"
 ---
 
 gcov2perl - convert gcov files to Devel::Cover databases 

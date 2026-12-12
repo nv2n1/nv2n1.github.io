@@ -9,7 +9,7 @@ description: "atmloop – get/set loopback mode of ATM interfaces"
 
 <p>atmloop &#8211; get/set loopback mode of ATM interfaces</p>
 <h2>Synopsis</h2>
-<p><code>atmloop</code> <code>-s</code> [<code>-l&nbsp;<wbr></code><i>level</i>] [<code>-r&nbsp;<wbr></code><i>level</i>] [<i>itf</i>]<br/>
+<p><code>atmloop</code> <code>-s</code> [<code>-l&nbsp;</code><i>level</i>] [<code>-r&nbsp;</code><i>level</i>] [<i>itf</i>]<br/>
  <code>atmloop</code> [<i>itf</i>]<br/>
  <code>atmloop</code> <code>-q</code> [<i>itf</i>]<br/>
  <code>atmloop</code> <code>-V</code></p>
@@ -30,11 +30,11 @@ description: "atmloop – get/set loopback mode of ATM interfaces"
 <dl>
 <dt><code>-s</code></dt>
 <dd>set loopback mode. Followed by either <code>-l</code> or <code>-r</code>, both options to set local and remote loopback at the same time (if supported by the driver), or none of them to turn off any loopback.</dd>
-<dt><code>-l&nbsp;<wbr></code><i>level</i></dt>
+<dt><code>-l&nbsp;</code><i>level</i></dt>
 <dd>enable local loopback.</dd>
-<dt><code>-r&nbsp;<wbr></code><i>level</i></dt>
+<dt><code>-r&nbsp;</code><i>level</i></dt>
 <dd>enable remote loopback.</dd>
-<dt><code>-q&nbsp;<wbr></code><i>level</i></dt>
+<dt><code>-q&nbsp;</code><i>level</i></dt>
 <dd>query loopback levels supported by the interface.</dd>
 <dt><code>-V</code></dt>
 <dd>print version number of <code>atmloop</code> on standard output and exit.</dd></dl>

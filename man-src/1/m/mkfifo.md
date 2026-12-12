@@ -10,20 +10,20 @@ description: "mkfifo – make FIFOs (named pipes)"
 
 <p> mkfifo &#8211; make FIFOs (named pipes) </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mkfifo</code> [<i>,OPTION/</i>]&#8230; <i>,NAME/</i>&#8230;</p>
+<p> <code>mkfifo</code> [<i>OPTION</i>]&#8230; <i>NAME</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Create named pipes (FIFOs) with the given NAMEs. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-m</code>, <code>&#8211;mode</code>=<i>,MODE/</i></dt>
+<dt><code>-m</code>, <code>--mode</code>=<i>MODE</i></dt>
 <dd> set file permission bits to MODE, not a=rw &#8211; umask</dd>
 <dt><code>-Z</code></dt>
 <dd> set the SELinux security context to default type</dd>
-<dt><code>&#8211;context</code>[=<i>,CTX/</i>]</dt>
+<dt><code>--context</code>[=<i>CTX</i>]</dt>
 <dd> like <code>-Z</code>, or if CTX is specified then set the SELinux or SMACK security context to CTX</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by David MacKenzie.</p>

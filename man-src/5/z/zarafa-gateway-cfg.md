@@ -188,7 +188,7 @@ description: "zarafa-gateway.cfg – The Zarafa gateway configuration file"
 <p>The following options are reloadable by sending the zarafa-gateway process a HUP signal: </p>
 <p> log_level</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Files</h2>
 <p>/etc/zarafa/gateway.cfg</p>
 <dl>

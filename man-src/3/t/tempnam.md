@@ -12,10 +12,10 @@ description: "tempnam – create a name for a temporary file"
 <pre><code>#include &lt;stdio.h&gt;
 char *tempnam(const char *dir, const char *pfx);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>tempnam</code>():<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Since glibc 2.19:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Glibc 2.19 and earlier:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</p>
+&nbsp;&nbsp;&nbsp;&nbsp;Since glibc 2.19:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Glibc 2.19 and earlier:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</p>
 <h2>Description</h2>
 <p><i>Never use this function.</i> Use <code><a href="/docs/linux/man/3-mkstemp/">mkstemp</a></code>(3) or <code><a href="/docs/linux/man/3-tmpfile/">tmpfile</a></code>(3) instead. </p>
 <p> The <code>tempnam</code>() function returns a pointer to a string that is a valid filename, and such that a file with this name did not exist when <code>tempnam</code>() checked. The filename suffix of the pathname generated will start with <i>pfx</i> in case <i>pfx</i> is a non-NULL string of at most five bytes. The directory prefix part of the pathname generated is required to be &quot;appropriate&quot; (often that at least implies writable). </p>

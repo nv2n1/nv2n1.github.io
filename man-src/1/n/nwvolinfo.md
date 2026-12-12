@@ -17,35 +17,27 @@ description: "nwvolinfo – Diplay info on NetWare Volumes"
 <h2>OPTIONS</h2>
 <p> <code>-h</code></p>
 <dl>
-<dt>
-</dt><dd> <code>-h</code> is used to print out a short help text.</dd></dl>
+<dd> <code>-h</code> is used to print out a short help text.</dd></dl>
 <p> <code>-S</code> <i>server</i></p>
 <dl>
-<dt>
-</dt><dd> <code>server</code> is the name of the server you want to use.</dd></dl>
+<dd> <code>server</code> is the name of the server you want to use.</dd></dl>
 <p> <code>-U</code> <i>user</i></p>
 <dl>
-<dt>
-</dt><dd> <code>user</code> is the user name to use for login.</dd></dl>
+<dd> <code>user</code> is the user name to use for login.</dd></dl>
 <p> <code>-P</code> <i>password</i></p>
 <dl>
-<dt>
-</dt><dd> <code>password</code> is the password to use for login. If neither <code>-n</code> nor <code>-P</code> are given, and the user has no open connection to the server, nwvolinfo prompts for a password.</dd></dl>
+<dd> <code>password</code> is the password to use for login. If neither <code>-n</code> nor <code>-P</code> are given, and the user has no open connection to the server, nwvolinfo prompts for a password.</dd></dl>
 <p> <code>-n</code></p>
 <dl>
-<dt>
-</dt><dd> <code>-n</code> should be given if no password is required for the login.</dd></dl>
+<dd> <code>-n</code> should be given if no password is required for the login.</dd></dl>
 <p> <code>-C</code></p>
 <dl>
-<dt>
-</dt><dd> By default, passwords are converted to uppercase before they are sent to the server, because most servers require this. You can turn off this conversion by <code>-C.</code></dd></dl>
+<dd> By default, passwords are converted to uppercase before they are sent to the server, because most servers require this. You can turn off this conversion by <code>-C.</code></dd></dl>
 <p> <code>-v</code> <i>volume</i></p>
 <dl>
-<dt>
-</dt><dd> The volume name to be used. Defaults to &#8216;SYS&#8217;.</dd></dl>
+<dd> The volume name to be used. Defaults to &#8216;SYS&#8217;.</dd></dl>
 <p> <code>-N</code></p>
 <dl>
-<dt>
-</dt><dd> Display the information in numeric-only format for use in a pipe.</dd></dl>
+<dd> Display the information in numeric-only format for use in a pipe.</dd></dl>
 <h2>AUTHORS</h2>
 <p> nwvolinfo was written by Jacek Stepniewski &lt;cunio [at] gazeta.pl&gt; based on utilities by Volker Lendecke.</p>

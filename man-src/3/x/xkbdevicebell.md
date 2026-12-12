@@ -11,12 +11,11 @@ description: "XkbDeviceBell – Rings the bell on an X input extension device or
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbDeviceBell</code> <code>(Display *</code><i>display</i><code>,</code> <code>Window </code><i>window</i><code>,</code> <code>unsigned int </code><i>device_spec</i><code>,</code> <code>unsigned int </code><i>bell_class</i><code>,</code> <code>unsigned int </code><i>bell_id</i><code>,</code> <code>int </code><i>percent</i><code>,</code> <code>Atom </code><i>name</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; display</i></dt>
-<dd>
-</dd><dd>connection to the X server</dd>
+<dd>connection to the X server</dd>
 <dt><i>&#8211; window</i></dt>
 <dd>window for which the bell is generated, or None</dd>
 <dt><i>&#8211; device_spec</i></dt>

@@ -4,6 +4,7 @@ name: "sk_eat_skb"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sk_eat_skb/"
+description: "sk_eat_skb - Release a skb if it is no longer needed"
 ---
 
 sk_eat_skb - Release a skb if it is no longer needed
@@ -15,7 +16,7 @@ sk_eat_skb - Release a skb if it is no longer needed
 <h2>Arguments</h2>
 
 <i>sk</i>
-<dl><dd></dd><dd>socket to eat this skb from</dd></dl>
+<dl><dd>socket to eat this skb from</dd></dl>
  
 
  <i>skb</i>

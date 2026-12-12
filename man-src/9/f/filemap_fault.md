@@ -13,8 +13,7 @@ description: "filemap_fault – read in file data for page fault handling"
 <h2>Arguments</h2>
 <p><i>vma</i></p>
 <dl>
-<dd>
-</dd><dd>vma in which the fault was taken</dd></dl>
+<dd>vma in which the fault was taken</dd></dl>
 <p> <i>vmf</i></p>
 <dl>
 <dd>struct vm_fault containing details of the fault</dd></dl>

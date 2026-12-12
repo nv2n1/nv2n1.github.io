@@ -16,21 +16,21 @@ description: "isatapd – ISATAP IPv6 Router and Prefix Discovery"
 <p> This program is also intended for use on hosts and routers that follow the specifications for Virtual Enterprise Traversal (VET) (draft-templin-autoconf-dhcp).</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h</code> or <code>&#8211;help</code></dt>
+<dt><code>-h</code> or <code>--help</code></dt>
 <dd>Display some help and exit. </dd>
-<dt><code>-d ifname</code> or <code>&#8211;dev ifname</code></dt>
+<dt><code>-d ifname</code> or <code>--dev ifname</code></dt>
 <dd>Supply the name of an ISATAP/VET netwok interface associated with the Potential Router List. By default, isatapd uses the name &quot;is0&quot;. </dd>
-<dt><code>-p prlname</code> or <code>&#8211;prl prlname</code></dt>
+<dt><code>-p prlname</code> or <code>--prl prlname</code></dt>
 <dd>Supply the Potential Router List (PRL) name for use on this ISATAP/VET interface (e.g., isatap.example.com). There is no default PRL name, and this option may be ommitted if IPv4 addresses are manually configured. </dd>
-<dt><code>-q</code> or <code>&#8211;quiet</code></dt>
+<dt><code>-q</code> or <code>--quiet</code></dt>
 <dd>Only display advertised IPv6 prefixes. Display nothing in case of failure. That is mostly useful when calling the program from a shell script. </dd>
-<dt><code>-r attempts</code> or <code>&#8211;retry attempts</code></dt>
+<dt><code>-r attempts</code> or <code>--retry attempts</code></dt>
 <dd>Send ICMPv6 Router Solicitations that many times until a Router Advertisement is received. (If no advertisement is received, isatapd will initiate the sending sequence again after delaying 120 seconds.) By default, isatapd will try 3 times (MAX_RTR_SOLICITATIONS from RFC2461) before delaying 120 seconds and trying again. </dd>
-<dt><code>-V</code> or <code>&#8211;version</code></dt>
+<dt><code>-V</code> or <code>--version</code></dt>
 <dd>Display program version and license and exit. </dd>
-<dt><code>-v</code> or <code>&#8211;verbose</code></dt>
+<dt><code>-v</code> or <code>--verbose</code></dt>
 <dd>Display verbose information. That is the default. </dd>
-<dt><code>-w wait_ms</code> or <code>&#8211;wait wait_ms</code></dt>
+<dt><code>-w wait_ms</code> or <code>--wait wait_ms</code></dt>
 <dd>Wait <i>wait_ms</i> milliseconds for a response before retrying. By default, isatapd waits 4 second between each attempts (RTR_SOLICITATION_INTERVAL from RFC2461). </dd>
 <dt><code>ADDRS</code></dt>
 <dd>A list of IPv4 addresses of ISATAP default routers. This list is in addition to any IPv4 addresses discovered through domain name resolution in the site name service. </dd>

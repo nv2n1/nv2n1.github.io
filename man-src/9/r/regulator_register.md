@@ -13,8 +13,7 @@ description: "regulator_register – register regulator"
 <h2>Arguments</h2>
 <p><i>regulator_desc</i></p>
 <dl>
-<dd>
-</dd><dd>regulator to register</dd></dl>
+<dd>regulator to register</dd></dl>
 <p> <i>cfg</i></p>
 <dl>
 <dd>runtime configuration for regulator</dd></dl>
@@ -26,7 +25,7 @@ description: "regulator_register – register regulator"
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

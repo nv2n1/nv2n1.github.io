@@ -4,6 +4,7 @@ name: "blk_rq_unprep_clone"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_rq_unprep_clone/"
+description: "blk_rq_unprep_clone - Helper function to free all bios in a cloned request"
 ---
 
 blk_rq_unprep_clone - Helper function to free all bios in a cloned request
@@ -15,7 +16,7 @@ blk_rq_unprep_clone - Helper function to free all bios in a cloned request
 <h2>Arguments</h2>
 
 <i>rq</i>
-<dl><dd></dd><dd>the clone request to be cleaned up</dd></dl>
+<dl><dd>the clone request to be cleaned up</dd></dl>
 
 <h2>Description</h2>
 

@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-lv2_simple_jack_host/"
 description: "lv2_simple_jack_host – Run an LV2 plugin as a JACK application (audio only)."
 ---
 
-<p> <code>lv2_simple_jack_host &#8211; Run an LV2 plugin as a JACK application (audio only).</code></p>
+<p> <code>lv2_simple_jack_host -- Run an LV2 plugin as a JACK application (audio only).</code></p>
 <h2>SYNOPSIS</h2>
 <p> <code>lv2_simple_jack_host PLUGIN_URI</code> </p>
 <h2>SEE ALSO</h2>

@@ -12,9 +12,9 @@ description: "ipsec_initsubnet, ipsec_addrtosubnet, ipsec_subnettypeof, ipsec_ma
 <h2>SYNOPSIS</h2>
 <p> <code>#include &lt;libreswan.h&gt;</code> </p>
 <p> <code>const char *initsubnet(const ip_address *addr,</code><br/>
- &nbsp;<wbr> <code>int maskbits, int clash, ip_subnet *dst);</code><br/>
+ &nbsp; <code>int maskbits, int clash, ip_subnet *dst);</code><br/>
  <code>const char *addrtosubnet(const ip_address *addr,</code><br/>
- &nbsp;<wbr> <code>ip_subnet *dst);</code> </p>
+ &nbsp; <code>ip_subnet *dst);</code> </p>
 <p> <code>int subnettypeof(const ip_subnet *src);</code><br/>
  <code>int masktocount(const ip_address *src);</code><br/>
  <code>void networkof(const ip_subnet *src, ip_address *dst);</code><br/>

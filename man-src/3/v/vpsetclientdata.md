@@ -14,8 +14,7 @@ description: "vpSetClientData – define a client data pointer"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpSetClientData(</code><i>vpc, client_data</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>void *<i>client_data;</i></dd></dl>
 <h2>Arguments</h2>
 <dl>

@@ -4,6 +4,7 @@ name: "pci_enable_msix"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_enable_msix/"
+description: "pci_enable_msix - configure device's MSI-X capability structure"
 ---
 
 pci_enable_msix - configure device's MSI-X capability structure
@@ -15,7 +16,7 @@ pci_enable_msix - configure device's MSI-X capability structure
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>pointer to the pci_dev data structure of MSI-X device function</dd></dl>
+<dl><dd>pointer to the pci_dev data structure of MSI-X device function</dd></dl>
  
 
  <i>entries</i>

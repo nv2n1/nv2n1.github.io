@@ -4,12 +4,13 @@ name: "ncl_c_ftkurvpd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftkurvpd/"
+description: "c_ftkurvpd - interpolation and derivative calculation for closed parametric curves"
 ---
 
 c_ftkurvpd - interpolation and derivative calculation for closed parametric curves
 <h2>Function Prototype</h2>int c_ftkurvpd (int, float [], float [], int, float [], 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>float&nbsp;<wbr>[], float&nbsp;<wbr>[], float&nbsp;<wbr>[], float&nbsp;<wbr>[],&nbsp;<wbr> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>float&nbsp;<wbr>[], float&nbsp;<wbr>[]);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float&nbsp;[], float&nbsp;[], float&nbsp;[], float&nbsp;[],&nbsp; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float&nbsp;[], float&nbsp;[]);
 <h2>Synopsis</h2>int c_ftkurvpd (n, xi, yi, m, t, xo, yo, xd, yd, xdd, ydd);
 <h2>Description</h2><dl COMPACT><dt>n
 </dt><dd>The number of input data points. (n &gt; 1)

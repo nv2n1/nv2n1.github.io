@@ -4,6 +4,7 @@ name: "stdexperimentalminmax"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalminmax/"
+description: "std::experimental::minmax - std::experimental::minmax"
 ---
 
 std::experimental::minmax - std::experimental::minmax

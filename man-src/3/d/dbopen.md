@@ -27,17 +27,17 @@ DB *dbopen(const char *file, int flags, int mode, DBTYPE type,
 <p> The <i>openinfo</i> argument is a pointer to an access-method-specific structure described in the access method&#8217;s manual page. If <i>openinfo</i> is NULL, each access method will use defaults appropriate for the system and the access method. </p>
 <p> <code>dbopen</code>() returns a pointer to a <i>DB</i> structure on success and NULL on error. The <i>DB</i> structure is defined in the <i>&lt;db.h&gt;</i> include file, and contains at least the following fields: </p>
 <p> typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;DBTYPE type;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;(*close)(const DB&nbsp;*db);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;(*del)(const DB&nbsp;*db, const DBT&nbsp;*key, unsigned int flags);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;(*fd)(const DB&nbsp;*db);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;(*get)(const DB&nbsp;*db, DBT&nbsp;*key, DBT&nbsp;*data,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int flags);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;(*put)(const DB&nbsp;*db, DBT&nbsp;*key, const DBT&nbsp;*data,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int flags);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;(*sync)(const DB&nbsp;*db, unsigned int flags);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;(*seq)(const DB&nbsp;*db, DBT&nbsp;*key, DBT&nbsp;*data,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int flags); } DB; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;DBTYPE type;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;(*close)(const DB&nbsp;*db);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;(*del)(const DB&nbsp;*db, const DBT&nbsp;*key, unsigned int flags);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;(*fd)(const DB&nbsp;*db);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;(*get)(const DB&nbsp;*db, DBT&nbsp;*key, DBT&nbsp;*data,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unsigned int flags);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;(*put)(const DB&nbsp;*db, DBT&nbsp;*key, const DBT&nbsp;*data,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unsigned int flags);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;(*sync)(const DB&nbsp;*db, unsigned int flags);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;(*seq)(const DB&nbsp;*db, DBT&nbsp;*key, DBT&nbsp;*data,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unsigned int flags); } DB; </p>
 <p> These elements describe a database type and a set of functions performing various actions. These functions take a pointer to a structure as returned by <code>dbopen</code>(), and sometimes one or more pointers to key/data structures and a flag value.</p>
 <dl>
 <dt><i>type</i></dt>
@@ -46,23 +46,20 @@ DB *dbopen(const char *file, int flags, int mode, DBTYPE type,
 <dd> A pointer to a routine to flush any cached information to disk, free any allocated resources, and close the underlying file(s). Since key/data pairs may be cached in memory, failing to sync the file with a <i>close</i> or <i>sync</i> function may result in inconsistent or lost information. <i>close</i> routines return -1 on error (setting <i>errno</i>) and 0 on success.</dd>
 <dt><i>del</i></dt>
 <dd> A pointer to a routine to remove key/data pairs from the database.</dd>
-<dt>
-</dt><dd> The argument <i>flag</i> may be set to the following value:</dd>
+<dd> The argument <i>flag</i> may be set to the following value:</dd>
 <dl>
 <dl>
 <dt><code>R_CURSOR</code></dt>
 <dd> Delete the record referenced by the cursor. The cursor must have previously been initialized.</dd></dl>
 </dl>
-<dt>
-</dt><dd> <i>delete</i> routines return -1 on error (setting <i>errno</i>), 0 on success, and 1 if the specified <i>key</i> was not in the file.</dd>
+<dd> <i>delete</i> routines return -1 on error (setting <i>errno</i>), 0 on success, and 1 if the specified <i>key</i> was not in the file.</dd>
 <dt><i>fd</i></dt>
 <dd> A pointer to a routine which returns a file descriptor representative of the underlying database. A file descriptor referencing the same file will be returned to all processes which call <code>dbopen</code>() with the same <i>file</i> name. This file descriptor may be safely used as an argument to the <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2) and <code><a href="/docs/linux/man/2-flock/">flock</a></code>(2) locking functions. The file descriptor is not necessarily associated with any of the underlying files used by the access method. No file descriptor is available for in memory databases. <i>fd</i> routines return -1 on error (setting <i>errno</i>), and the file descriptor on success.</dd>
 <dt><i>get</i></dt>
 <dd> A pointer to a routine which is the interface for keyed retrieval from the database. The address and length of the data associated with the specified <i>key</i> are returned in the structure referenced by <i>data</i>. <i>get</i> routines return -1 on error (setting <i>errno</i>), 0 on success, and 1 if the <i>key</i> was not in the file.</dd>
 <dt><i>put</i></dt>
 <dd> A pointer to a routine to store key/data pairs in the database.</dd>
-<dt>
-</dt><dd> The argument <i>flag</i> may be set to one of the following values:</dd>
+<dd> The argument <i>flag</i> may be set to one of the following values:</dd>
 <dl>
 <dl>
 <dt><code>R_CURSOR</code></dt>
@@ -76,20 +73,14 @@ DB *dbopen(const char *file, int flags, int mode, DBTYPE type,
 <dt><code>R_SETCURSOR</code></dt>
 <dd> Store the key/data pair, setting or initializing the position of the cursor to reference it. (Applicable only to the <code>DB_BTREE</code> and <code>DB_RECNO</code> access methods.)</dd></dl>
 </dl>
-<dt>
-</dt><dd> <code>R_SETCURSOR</code> is available only for the <code>DB_BTREE</code> and <code>DB_RECNO</code> access methods because it implies that the keys have an inherent order which does not change.</dd>
-<dt>
-</dt><dd> <code>R_IAFTER</code> and <code>R_IBEFORE</code> are available only for the <code>DB_RECNO</code> access method because they each imply that the access method is able to create new keys. This is true only if the keys are ordered and independent, record numbers for example.</dd>
-<dt>
-</dt><dd> The default behavior of the <i>put</i> routines is to enter the new key/data pair, replacing any previously existing key.</dd>
-<dt>
-</dt><dd> <i>put</i> routines return -1 on error (setting <i>errno</i>), 0 on success, and 1 if the <code>R_NOOVERWRITE</code> <i>flag</i> was set and the key already exists in the file.</dd>
+<dd> <code>R_SETCURSOR</code> is available only for the <code>DB_BTREE</code> and <code>DB_RECNO</code> access methods because it implies that the keys have an inherent order which does not change.</dd>
+<dd> <code>R_IAFTER</code> and <code>R_IBEFORE</code> are available only for the <code>DB_RECNO</code> access method because they each imply that the access method is able to create new keys. This is true only if the keys are ordered and independent, record numbers for example.</dd>
+<dd> The default behavior of the <i>put</i> routines is to enter the new key/data pair, replacing any previously existing key.</dd>
+<dd> <i>put</i> routines return -1 on error (setting <i>errno</i>), 0 on success, and 1 if the <code>R_NOOVERWRITE</code> <i>flag</i> was set and the key already exists in the file.</dd>
 <dt><i>seq</i></dt>
 <dd> A pointer to a routine which is the interface for sequential retrieval from the database. The address and length of the key are returned in the structure referenced by <i>key</i>, and the address and length of the data are returned in the structure referenced by <i>data</i>.</dd>
-<dt>
-</dt><dd> Sequential key/data pair retrieval may begin at any time, and the position of the &quot;cursor&quot; is not affected by calls to the <i>del</i>, <i>get</i>, <i>put</i>, or <i>sync</i> routines. Modifications to the database during a sequential scan will be reflected in the scan, that is, records inserted behind the cursor will not be returned while records inserted in front of the cursor will be returned.</dd>
-<dt>
-</dt><dd> The flag value <code>must</code> be set to one of the following values:</dd>
+<dd> Sequential key/data pair retrieval may begin at any time, and the position of the &quot;cursor&quot; is not affected by calls to the <i>del</i>, <i>get</i>, <i>put</i>, or <i>sync</i> routines. Modifications to the database during a sequential scan will be reflected in the scan, that is, records inserted behind the cursor will not be returned while records inserted in front of the cursor will be returned.</dd>
+<dd> The flag value <code>must</code> be set to one of the following values:</dd>
 <dl>
 <dl>
 <dt><code>R_CURSOR</code></dt>
@@ -103,26 +94,22 @@ DB *dbopen(const char *file, int flags, int mode, DBTYPE type,
 <dt><code>R_PREV</code></dt>
 <dd> Retrieve the key/data pair immediately before the cursor. If the cursor is not yet set, this is the same as the <code>R_LAST</code> flag. (Applicable only to the <code>DB_BTREE</code> and <code>DB_RECNO</code> access methods.)</dd></dl>
 </dl>
-<dt>
-</dt><dd> <code>R_LAST</code> and <code>R_PREV</code> are available only for the <code>DB_BTREE</code> and <code>DB_RECNO</code> access methods because they each imply that the keys have an inherent order which does not change.</dd>
-<dt>
-</dt><dd> <i>seq</i> routines return -1 on error (setting <i>errno</i>), 0 on success and 1 if there are no key/data pairs less than or greater than the specified or current key. If the <code>DB_RECNO</code> access method is being used, and if the database file is a character special file and no complete key/data pairs are currently available, the <i>seq</i> routines return 2.</dd>
+<dd> <code>R_LAST</code> and <code>R_PREV</code> are available only for the <code>DB_BTREE</code> and <code>DB_RECNO</code> access methods because they each imply that the keys have an inherent order which does not change.</dd>
+<dd> <i>seq</i> routines return -1 on error (setting <i>errno</i>), 0 on success and 1 if there are no key/data pairs less than or greater than the specified or current key. If the <code>DB_RECNO</code> access method is being used, and if the database file is a character special file and no complete key/data pairs are currently available, the <i>seq</i> routines return 2.</dd>
 <dt><i>sync</i></dt>
 <dd> A pointer to a routine to flush any cached information to disk. If the database is in memory only, the <i>sync</i> routine has no effect and will always succeed.</dd>
-<dt>
-</dt><dd> The flag value may be set to the following value:</dd>
+<dd> The flag value may be set to the following value:</dd>
 <dl>
 <dl>
 <dt><code>R_RECNOSYNC</code></dt>
 <dd> If the <code>DB_RECNO</code> access method is being used, this flag causes the sync routine to apply to the btree file which underlies the recno file, not the recno file itself. (See the <i>bfname</i> field of the <code><a href="/docs/linux/man/3-recno/">recno</a></code>(3) manual page for more information.)</dd></dl>
 </dl>
-<dt>
-</dt><dd> <i>sync</i> routines return -1 on error (setting <i>errno</i>) and 0 on success.</dd></dl>
+<dd> <i>sync</i> routines return -1 on error (setting <i>errno</i>) and 0 on success.</dd></dl>
 <h3>Key/data pairs</h3>
 <p> Access to all file types is based on key/data pairs. Both keys and data are represented by the following data structure: </p>
 <p> typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void&nbsp;<wbr>&nbsp;*data;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size_t size; } DBT; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;&nbsp;*data;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;size_t size; } DBT; </p>
 <p> The elements of the <i>DBT</i> structure are defined as follows:</p>
 <dl>
 <dt><i>data</i></dt>

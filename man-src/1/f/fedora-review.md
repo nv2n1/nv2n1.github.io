@@ -19,78 +19,72 @@ description: "fedora-review – Customized review template for Fedora packages"
 <h2>USAGE</h2>
 <p> Basic usage:</p>
 <dl>
-<dt>
-</dt><dd> $ fedora-review -b &lt;bug number&gt;<br/>
+<dd> $ fedora-review -b &lt;bug number&gt;<br/>
  $ fedora-review -u &lt;url&gt;</dd></dl>
 <p> Will download the SPEC &amp; SRPM files from the Bugzilla report, build them in mock, run a number of tests and generate a template. </p>
 <p> Not all bugzillas support the -b option. The -u option is available for these. See &#8211;url usage notes below.</p>
 <dl>
-<dt>
-</dt><dd> $ fedora-review -n &lt;package name&gt;</dd></dl>
+<dd> $ fedora-review -n &lt;package name&gt;</dd></dl>
 <p> This alternative usage expects &lt;package name&gt;.spec and source rpm in current directory. By adding the -p switch, fedora-review uses already built rpms in current directory instead of building using mock.</p>
 <dl>
-<dt>
-</dt><dd> $ fedora-review &#8211;rpm-spec -n &lt;srpm path&gt;</dd></dl>
+<dd> $ fedora-review &#8211;rpm-spec -n &lt;srpm path&gt;</dd></dl>
 <p> This form accepts a single path to a source rpm. It uses the specfile bundled in the srpm package. </p>
 <p> You will need to have mock installed and be member of the mock group for the build to work. Run as root:</p>
 <dl>
-<dt>
-</dt><dd> # usermod -a -G mock [your user name]</dd></dl>
+<dd> # usermod -a -G mock [your user name]</dd></dl>
 <p> After this, you will need to logout and login again (or use <a href="/docs/linux/man/1-newgrp/">newgrp</a>(1)) &#8211; the changes in user&#8217;s group list is not read until a new login.</p>
 <h2>MODE OPTIONS &#8211; one is required</h2>
 <dl>
-<dt><code>-b, &#8211;bug &lt;bug nr&gt;</code></dt>
+<dt><code>-b, --bug &lt;bug nr&gt;</code></dt>
 <dd> Run against Fedora bugzilla at bugzilla.redhat.com, using the bugzilla bug number</dd>
-<dt><code>-n, &#8211;name &lt;name&gt;</code></dt>
+<dt><code>-n, --name &lt;name&gt;</code></dt>
 <dd> Runs the checks against the named spec and source rpm located in the current working directory. The files are expected to have the names &lt;name&gt;.spec and &lt;name&gt;*.src.rpm. When used together with &#8211;rpm-spec/-r, name can also be a complete path to a source rpm.</dd>
-<dt><code>-u url, &#8211;url &lt;url&gt;</code></dt>
+<dt><code>-u url, --url &lt;url&gt;</code></dt>
 <dd> Fetch data from given url, typically another bugzilla instance such as rpmfusion. Before using this, first try the more convenient &#8211;bug &lt;bug nr&gt; &#8211;other-bz &lt;url&gt;. The option tries to retrieve the URL:s by scanning the page. See URL Limitations for how the url must look to be found.</dd>
-<dt><code>-d, &#8211;display-checks</code></dt>
+<dt><code>-d, --display-checks</code></dt>
 <dd> List all available checks, usable as arguments to &#8211;exclude and &#8211;single</dd>
-<dt><code>-f, &#8211;display-flags</code></dt>
+<dt><code>-f, --display-flags</code></dt>
 <dd> List all available flags, usable as arguments to &#8211;define or -D.</dd>
-<dt><code>-g, &#8211;display-plugins</code></dt>
+<dt><code>-g, --display-plugins</code></dt>
 <dd> List all plugins which can be enabled/disabled using &#8211;plugins.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show version info</dd></dl>
 <h2>GENERAL OPTIONS</h2>
 <dl>
-<dt><code>-B, &#8211;no-colors</code></dt>
+<dt><code>-B, --no-colors</code></dt>
 <dd> Disable use of ansi colors in console output.</dd>
-<dt><code>-c, &#8211;cache</code></dt>
+<dt><code>-c, --cache</code></dt>
 <dd> Do not redownload the files from bugzilla or upstream, use the local ones from previous run instead.</dd>
-<dt><code>-D, &#8211;define &lt;flag[=value]&gt;</code></dt>
+<dt><code>-D, --define &lt;flag[=value]&gt;</code></dt>
 <dd> Define a flag e. g., EPEL5. A flag can either just be activated using flag or set to a value using flag=value. &#8211;display-flags shows available flags.</dd>
-<dt><code>-k, &#8211;checksum &lt;md5|sha1|sha224|sha256|sha384|sha512&gt;</code></dt>
+<dt><code>-k, --checksum &lt;md5|sha1|sha224|sha256|sha384|sha512&gt;</code></dt>
 <dd> Algorithm used for checksum.</dd>
-<dt><code>-L, &#8211;local-repo &lt;rpm directory&gt;</code></dt>
+<dt><code>-L, --local-repo &lt;rpm directory&gt;</code></dt>
 <dd> Directory with rpms to install together with reviewed package during build and install phases.</dd>
-<dt><code>-m, &#8211;mock-config &lt;configuration&gt;</code></dt>
+<dt><code>-m, --mock-config &lt;configuration&gt;</code></dt>
 <dd> Specify which mock config to use, one of the files in /etc/mock, with the .cfg suffix stripped. Defaults to the root defined in /etc/mock/default.cfg</dd>
-<dt><code>-o, &#8211;mock-options options&#8230;</code></dt>
+<dt><code>-o, --mock-options options&#8230;</code></dt>
 <dd> Mock options for the build. Defaults to &#8211;no-cleanup-after, you might want this along with other options you provide.</dd>
-<dt><code>&#8211;no-report</code></dt>
+<dt><code>--no-report</code></dt>
 <dd> Do not generate the review template.</dd>
-<dt><code>&#8211;no-build</code></dt>
+<dt><code>--no-build</code></dt>
 <dd> Do not rebuild or install the source rpm, instead use the last installed package available in mock. Implies &#8211;cache.</dd>
-<dt><code>&#8211;other_bz</code></dt>
+<dt><code>--other_bz</code></dt>
 <dd> Url of alternative bugzilla, instead of using default <a rel="nofollow" href="https://bugzilla.redhat.com">https://bugzilla.redhat.com</a></dd>
-<dt><code>-p, &#8211;prebuilt</code></dt>
+<dt><code>-p, --prebuilt</code></dt>
 <dd> When using -n &lt;name&gt;, use prebuilt rpms in current directory instead of building new ones in mock</dd>
-<dt><code>-P, &#8211;plugins</code></dt>
+<dt><code>-P, --plugins</code></dt>
 <dd> Normally, the right plugin(s) to run are autodetected. Using &#8211;plugins overrides the decision to run a plugin or not. The argument is a comma-separated list of plugins, each possibly with a :off suffix e. g.,</dd>
-<dt>
-</dt><dd> &#8211;plugins Java:off,C/C++</dd></dl>
+<dd> &#8211;plugins Java:off,C/C++</dd></dl>
 <dl>
-<dt>
-</dt><dd> Use &#8211;display-plugins to see available plugins. Enabling plugins has no well-defined semantics: some tests might leave no trace in the report even though they are actually run.</dd>
-<dt><code>-r, &#8211;rpm-spec</code></dt>
+<dd> Use &#8211;display-plugins to see available plugins. Enabling plugins has no well-defined semantics: some tests might leave no trace in the report even though they are actually run.</dd>
+<dt><code>-r, --rpm-spec</code></dt>
 <dd> Instead of using a spec file URL, use the spec file bundled in the srpm file.</dd>
-<dt><code>-s test, &#8211;single test</code></dt>
+<dt><code>-s test, --single test</code></dt>
 <dd> Run a single test, as listed by &#8211;display-checks. Does not run dependencies, only the given test.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Provides a more detailed output of what&#8217;s going on.</dd>
-<dt><code>-x test1, test2, &#8230;, &#8211;exclude test1, test2, &#8230;</code></dt>
+<dt><code>-x test1, test2, &#8230;, --exclude test1, test2, &#8230;</code></dt>
 <dd> Comma-separated list of test(s) to exclude, as listed by &#8211;display-checks. A test which depends on an excluded test, will run.</dd></dl>
 <h2>THE REVIEW DIRECTORY</h2>
 <p> The review directory is created with a name corresponding to the command line options. The package name is always part of the name, sometime also the bug number. Here is:</p>
@@ -122,16 +116,13 @@ description: "fedora-review – Customized review template for Fedora packages"
 <dl>
 <dt>&bull;</dt>
 <dd> Invoke koji, note the task number:</dd>
-<dt>
-</dt><dd> koji build &#8211;scratch my-package.src.rpm</dd>
+<dd> koji build &#8211;scratch my-package.src.rpm</dd>
 <dt>&bull;</dt>
 <dd> Download the results:</dd>
-<dt>
-</dt><dd> koji-download-scratch &lt;task number&gt;</dd>
+<dd> koji-download-scratch &lt;task number&gt;</dd>
 <dt>&bull;</dt>
 <dd> Invoke fedora-review using &#8211;prebuilt, &#8211;name options and &#8211;rpmspec:</dd>
-<dt>
-</dt><dd> fedora-review &#8211;rpm-spec &#8211;prebuilt &#8211;name my-package </dd>
+<dd> fedora-review &#8211;rpm-spec &#8211;prebuilt &#8211;name my-package </dd>
 </dl>
 <h2>URL limitations</h2>
 <p> fedora-review handles two types of URL: the spec and srpm url found in e. g. the bugzilla page, and the source url(s) found in the spec file. </p>
@@ -146,42 +137,35 @@ description: "fedora-review – Customized review template for Fedora packages"
 <h2>EXAMPLES</h2>
 <p> Make a report template for Fedora bug 817271:</p>
 <dl>
-<dt>
-</dt><dd> $ fedora-review -b 817271</dd></dl>
+<dd> $ fedora-review -b 817271</dd></dl>
 <p> fetches spec and srpm file from bugzilla.redhat.com and makes a report. To instead handle a bug at rpmfusion use something like</p>
 <dl>
-<dt>
-</dt><dd> $ fedora-review &#8211;url \<br/>
+<dd> $ fedora-review &#8211;url \<br/>
  <a rel="nofollow" href="https://bugzilla.rpmfusion.org/show_bug.cgi?id=2150">https://bugzilla.rpmfusion.org/show_bug.cgi?id=2150</a> \<br/>
  &#8211;mock-config fedora-16-i386-rpmfusion_free</dd></dl>
 <p> Occasionally, fedora-review isn&#8217;t able to pick up the links e. g., when the links does not end in .spec and/or .src.rpm. In these case you need to download files manually. Using &#8211;rpm-spec only the srpm is needed: </p>
 <pre>
 <dl>
-<dt></dt><dd>$ wget <a rel="nofollow" href="http://somewhere.com/bad-srpmlink">http://somewhere.com/bad-srpmlink</a> -O my-package-1.2-1.fc16.src.rpm
+<dd>$ wget <a rel="nofollow" href="http://somewhere.com/bad-srpmlink">http://somewhere.com/bad-srpmlink</a> -O my-package-1.2-1.fc16.src.rpm
 $ fedora-review --rpm-spec -n my-package-1.2-1.fc16.src.rpm
 </pre>
 </dd></dl>
 <h2>FILES</h2>
 <p> <i>~/.cache/fedora-review.log</i></p>
 <dl>
-<dt>
-</dt><dd> Debug logging from last session.</dd></dl>
+<dd> Debug logging from last session.</dd></dl>
 <p> <i>/usr/share/fedora-review/plugins</i></p>
 <dl>
-<dt>
-</dt><dd> System-wide python plugins directory</dd></dl>
+<dd> System-wide python plugins directory</dd></dl>
 <p> <i>/usr/share/fedora-review/scripts</i></p>
 <dl>
-<dt>
-</dt><dd> System-wide scripts directory</dd></dl>
+<dd> System-wide scripts directory</dd></dl>
 <p> <i>~/.local/share/fedora-review/plugins/</i></p>
 <dl>
-<dt>
-</dt><dd> User supplied directory for python plugins</dd></dl>
+<dd> User supplied directory for python plugins</dd></dl>
 <p> <i>~/.local/share/fedora-review/scripts/</i></p>
 <dl>
-<dt>
-</dt><dd> User supplied directory with shell-based plugins </dd>
+<dd> User supplied directory with shell-based plugins </dd>
 </dl>
 <h2>ENVIRONMENT</h2>
 <dl>
@@ -197,9 +181,9 @@ $ fedora-review --rpm-spec -n my-package-1.2-1.fc16.src.rpm
 <h2>AUTHORS</h2>
 <p> Original author: Tim Lauridsen &lt;tim.lauridsen [at] gmail.com&gt; </p>
 <p> Developers:<br/>
-&nbsp;<wbr>Pierre-Yves Chibon&nbsp;<wbr>&lt;pingou [at] pingoured.fr&gt;<br/>
-&nbsp;<wbr>Alec Leamas&nbsp;<wbr>&lt;leamas.alec [at] maybe.gmail&gt;<br/>
-&nbsp;<wbr>Stanislav Ochotnicky&nbsp;<wbr>&lt;sochotnicky [at] redhat.com&gt; </p>
+&nbsp;Pierre-Yves Chibon&nbsp;&lt;pingou [at] pingoured.fr&gt;<br/>
+&nbsp;Alec Leamas&nbsp;&lt;leamas.alec [at] maybe.gmail&gt;<br/>
+&nbsp;Stanislav Ochotnicky&nbsp;&lt;sochotnicky [at] redhat.com&gt; </p>
 <p> For a list of all contributors see AUTHORS file </p>
 <h2>SEE ALSO</h2>
 <dl>

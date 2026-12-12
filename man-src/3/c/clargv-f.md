@@ -28,7 +28,7 @@ description: "clargv.f –"
  but differ from the BLAS1 routine CROTG):
  If y(i)=0, then c(i)=1 and s(i)=0.
  If x(i)=0, then c(i)=0 and s(i) is chosen so that r(i) is real.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>N</i> </dd>
@@ -54,7 +54,7 @@ description: "clargv.f –"
 <p><i>INCC</i> </p>
 <pre> INCC is INTEGER
  The increment between elements of C. INCC &gt; 0.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -70,7 +70,7 @@ description: "clargv.f –"
 <pre> 6-6-96 - Modified with a new algorithm by W. Kahan and J. Demmel
  This version has a few statements commented out for thread safety
  (machine parameters are computed on each entry). 10 feb 03, SJH.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 123 of file clargv.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

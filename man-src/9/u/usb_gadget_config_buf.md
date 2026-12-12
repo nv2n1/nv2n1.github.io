@@ -13,8 +13,7 @@ description: "usb_gadget_config_buf – builts a complete configuration descript
 <h2>Arguments</h2>
 <p><i>config</i></p>
 <dl>
-<dd>
-</dd><dd>Header for the descriptor, including characteristics such as power requirements and number of interfaces.</dd></dl>
+<dd>Header for the descriptor, including characteristics such as power requirements and number of interfaces.</dd></dl>
 <p> <i>buf</i></p>
 <dl>
 <dd>Buffer for the resulting configuration descriptor.</dd></dl>

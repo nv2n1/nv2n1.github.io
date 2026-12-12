@@ -4,6 +4,7 @@ name: "rdma_reg_read"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_reg_read/"
+description: "rdma_reg_read - register data buffer(s) for remote RDMA read access."
 ---
 
 rdma_reg_read - register data buffer(s) for remote RDMA read access.

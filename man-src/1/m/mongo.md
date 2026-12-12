@@ -15,32 +15,31 @@ description: "mongo – MongoDB Shell"
 <h3>Core Options</h3>
 <dl>
 <dt><code>mongo</code></dt>
-<dd>
-</dd><dt><code>&#8211;shell</code></dt>
+<dt><code>--shell</code></dt>
 <dd> Enables the shell interface. If you invoke the <code>mongo</code> command and specify a JavaScript file as an argument, or use <i>&#8211;eval</i> to specify JavaScript on the command line, the <i>&#8211;shell</i> option provides the user with a shell prompt after the file finishes executing.</dd>
-<dt><code>&#8211;nodb</code></dt>
+<dt><code>--nodb</code></dt>
 <dd> Prevents the shell from connecting to any database instances. Later, to connect to a database within the shell, see <i>mongo-shell-new-connections</i>.</dd>
-<dt><code>&#8211;norc</code></dt>
+<dt><code>--norc</code></dt>
 <dd> Prevents the shell from sourcing and evaluating <code>~/.mongorc.js</code> on start up.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Silences output from the shell during the connection process.</dd>
-<dt><code>&#8211;port &lt;port&gt;</code></dt>
+<dt><code>--port &lt;port&gt;</code></dt>
 <dd> Specifies the port where the <code>mongod</code> or <code>mongos</code> instance is listening. If <i>&#8211;port</i> is not specified, <code>mongo</code> attempts to connect to port <code>27017</code>.</dd>
-<dt><code>&#8211;host &lt;hostname&gt;</code></dt>
+<dt><code>--host &lt;hostname&gt;</code></dt>
 <dd> Specifies the name of the host machine where the <code>mongod</code> or <code>mongos</code> is running. If this is not specified, <code>mongo</code> attempts to connect to a MongoDB process running on the localhost.</dd>
-<dt><code>&#8211;eval &lt;javascript&gt;</code></dt>
+<dt><code>--eval &lt;javascript&gt;</code></dt>
 <dd> Evaluates a JavaScript expression that is specified as an argument. <code>mongo</code> does not load its own environment when evaluating code. As a result many options of the shell environment are not available.</dd>
-<dt><code>&#8211;username &lt;username&gt;, -u</code></dt>
-<dd> Specifies a username with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>&#8211;password</code> and <code>&#8211;authenticationDatabase</code> options.</dd>
-<dt><code>&#8211;password &lt;password&gt;, -p</code></dt>
-<dd> Specifies a password with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>&#8211;username</code> and <code>&#8211;authenticationDatabase</code> options.</dd>
-<dt><code>&#8211;help, -h</code></dt>
+<dt><code>--username &lt;username&gt;, -u</code></dt>
+<dd> Specifies a username with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>--password</code> and <code>--authenticationDatabase</code> options.</dd>
+<dt><code>--password &lt;password&gt;, -p</code></dt>
+<dd> Specifies a password with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>--username</code> and <code>--authenticationDatabase</code> options.</dd>
+<dt><code>--help, -h</code></dt>
 <dd> Returns information on <code>mongo</code> options and usage.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Returns the <code>mongo</code> release number.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Increases the verbosity of the output of the shell during the connection process.</dd>
-<dt><code>&#8211;ipv6</code></dt>
+<dt><code>--ipv6</code></dt>
 <dd> Enables IPv6 support, which allows <code>mongo</code> to connect to the MongoDB instance using an IPv6 network. All MongoDB programs and processes, including <code>mongo</code>, disable IPv6 support by default.</dd>
 <dt><code>&lt;db address&gt;</code></dt>
 <dd> Specifies the &quot;database address&quot; of the database to connect to. For example: </dd>
@@ -63,41 +62,41 @@ mongo file.js --username username --password
 <p> Use the <i>&#8211;shell</i> option to return to a shell after the file finishes running.</p>
 <h3>Authentication Options</h3>
 <dl>
-<dt><code>&#8211;authenticationDatabase &lt;dbname&gt;</code></dt>
+<dt><code>--authenticationDatabase &lt;dbname&gt;</code></dt>
 <dd> New in version 2.4. </dd>
 <p> Specifies the database that holds the user&#8217;s credentials. If you do not specify an authentication database, <code>mongo</code> assumes that the database specified as the argument to the <i>&#8211;db</i> option holds the user&#8217;s credentials.</p>
-<dt><code>&#8211;authenticationMechanism &lt;name&gt;</code></dt>
+<dt><code>--authenticationMechanism &lt;name&gt;</code></dt>
 <dd> New in version 2.4. </dd>
 <p> Specifies the authentication mechanism. By default, the authentication mechanism is <code>MONGODB-CR</code>, which is the MongoDB challenge/response authentication mechanism. In MongoDB Enterprise, <code>mongo</code> also includes support for <code>GSSAPI</code> to handle Kerberos authentication. See <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication">http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication</a> for more information about Kerberos authentication.</dl>
 <h3>SSL Options</h3>
 <dl>
-<dt><code>&#8211;ssl</code></dt>
+<dt><code>--ssl</code></dt>
 <dd> New in version 2.6. </dd>
 <p> Enables connection to a <code>mongod</code> or <code>mongos</code> that has SSL support enabled. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
-<dt><code>&#8211;sslPEMKeyFile &lt;filename&gt;</code></dt>
+<dt><code>--sslPEMKeyFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
 <p> Specifies the <code>.pem</code> file that contains both the SSL certificate and key. Specify the file name of the <code>.pem</code> file using relative or absolute paths. </p>
 <p> This option is required when using the <i>&#8211;ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
-<dt><code>&#8211;sslPEMKeyPassword &lt;value&gt;</code></dt>
+<dt><code>--sslPEMKeyPassword &lt;value&gt;</code></dt>
 <dd> New in version 2.6. </dd>
 <p> Specifies the password to de-crypt the certificate-key file (i.e. <i>&#8211;sslPEMKeyFile</i>). Use <i>&#8211;sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongo</code> will redact the password from all logging and reporting output. </p>
 <p> If the private key in the PEM file is encrypted and you do not specify <i>&#8211;sslPEMKeyPassword</i>, <code>mongo</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
-<dt><code>&#8211;sslCAFile &lt;filename&gt;</code></dt>
+<dt><code>--sslCAFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
 <p> Specifies the <code>.pem</code> file that contains the root certificate chain from the Certificate Authority. Specify the file name of the <code>.pem</code> file using relative or absolute paths. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
-<dt><code>&#8211;sslCRLFile &lt;filename&gt;</code></dt>
+<dt><code>--sslCRLFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
 <p> Specifies the <code>.pem</code> file that contains the Certificate Revocation List. Specify the file name of the <code>.pem</code> file using relative or absolute paths. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
-<dt><code>&#8211;sslFIPSMode</code></dt>
+<dt><code>--sslFIPSMode</code></dt>
 <dd> New in version 2.6. </dd>
 <p> Directs <code>mongo</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>&#8211;sslFIPSMode</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
-<dt><code>&#8211;sslAllowInvalidCertificates</code></dt>
+<dt><code>--sslAllowInvalidCertificates</code></dt>
 <dd> New in version 2.6. </dd>
 <p> Bypasses the validation checks for server certificates and allows the use of invalid certificates. When using the <code>sslAllowInvalidCertificates</code> setting, MongoDB logs as a warning the use of the invalid certificate. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></dl>

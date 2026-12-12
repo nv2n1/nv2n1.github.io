@@ -4,6 +4,7 @@ name: "ncl_conran_family_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_conran_family_params/"
+description: "Conran_family_params - Includes a brief description of all Conran_family internal parameters."
 ---
 
 Conran_family_params - Includes a brief description of all Conran_family internal parameters. 
@@ -17,12 +18,12 @@ Conran_family_params - Includes a brief description of all Conran_family interna
  CONOP1 parameters (Switches) [16] 
 
  
-DEF&nbsp;<wbr>(all options begin with defaults) 
-EXT=OFF&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>MES=ON&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>REP=OFF 
-GRI=OFF&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PDV=OFF&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SCA=ON 
-ITP=C1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PER=ON&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>TFR=ON 
-LAB=ON&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PMM=OFF&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>TOP=OFF 
-LOT=OFF&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PSL=OFF&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>TRI=OFF 
+DEF&nbsp;(all options begin with defaults) 
+EXT=OFF&nbsp;&nbsp;&nbsp;MES=ON&nbsp;&nbsp;&nbsp;&nbsp;REP=OFF 
+GRI=OFF&nbsp;&nbsp;&nbsp;PDV=OFF&nbsp;&nbsp;&nbsp;SCA=ON 
+ITP=C1&nbsp;&nbsp;&nbsp;&nbsp;PER=ON&nbsp;&nbsp;&nbsp;&nbsp;TFR=ON 
+LAB=ON&nbsp;&nbsp;&nbsp;&nbsp;PMM=OFF&nbsp;&nbsp;&nbsp;TOP=OFF 
+LOT=OFF&nbsp;&nbsp;&nbsp;PSL=OFF&nbsp;&nbsp;&nbsp;TRI=OFF 
 
  CONOP2 parameters (Switches &amp; Integer args) [7] 
 

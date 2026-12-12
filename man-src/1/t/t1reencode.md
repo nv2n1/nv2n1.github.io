@@ -12,10 +12,10 @@ description: "t1reencode – re-encode a PostScript Type 1 font"
 <h2>SYNOPSIS</h2>
 <p> <code>t1reencode</code> -e ENCODING [OPTIONS&#8230;] <i>font</i> [<i>outputfile</i>]</p>
 <h2>DESCRIPTION</h2>
-<p> <code>T1reencode</code> changes a PostScript Type~1 font&#8217;s embedded encoding. The re-encoded font is written to the standard output (but see the <code>&#8211;output</code> option). If no input font file is supplied, <code>t1reencode</code> reads a PFA or PFB font from the standard input.</p>
+<p> <code>T1reencode</code> changes a PostScript Type~1 font&#8217;s embedded encoding. The re-encoded font is written to the standard output (but see the <code>--output</code> option). If no input font file is supplied, <code>t1reencode</code> reads a PFA or PFB font from the standard input.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;encoding</code>=<i>file</i>, <code>-e</code> <i>file</i></dt>
+<dt><code>--encoding</code>=<i>file</i>, <code>-e</code> <i>file</i></dt>
 <dd> Read the encoding from <i>file</i>, which must contain an encoding in format. Alternatively, <i>file</i> can be one of the following special names, in which case the corresponding standard encoding is used. </dd>
 <dl>
 <dl>
@@ -56,21 +56,21 @@ description: "t1reencode – re-encode a PostScript Type 1 font"
 <dt>KOI8REncoding</dt>
 <dd> &#8211;</dd></dl>
 </dl>
-<dt><code>&#8211;encoding-text</code>=<i>text</i>, <code>-E</code> <i>text</i></dt>
-<dd> Use the encoding in the <i>text</i> argument, which must be formatted as a encoding. One of <code>&#8211;encoding</code> and <code>&#8211;encoding-text</code> must be supplied. </dd>
-<dt><code>&#8211;name</code>=<i>name</i>, <code>-n</code> <i>name</i></dt>
+<dt><code>--encoding-text</code>=<i>text</i>, <code>-E</code> <i>text</i></dt>
+<dd> Use the encoding in the <i>text</i> argument, which must be formatted as a encoding. One of <code>--encoding</code> and <code>--encoding-text</code> must be supplied. </dd>
+<dt><code>--name</code>=<i>name</i>, <code>-n</code> <i>name</i></dt>
 <dd> Set the output font&#8217;s PostScript name to <i>name</i>. The default is the input font name followed by the encoding&#8217;s name. </dd>
-<dt><code>&#8211;full-name</code>=<i>name</i>, <code>-N</code> <i>name</i></dt>
+<dt><code>--full-name</code>=<i>name</i>, <code>-N</code> <i>name</i></dt>
 <dd> Set the output font&#8217;s FullName to <i>name</i>. The default is the input FullName followed by the encoding&#8217;s name. </dd>
-<dt><code>&#8211;output</code>=<i>file</i>, <code>-o</code> <i>file</i></dt>
+<dt><code>--output</code>=<i>file</i>, <code>-o</code> <i>file</i></dt>
 <dd> Send output to <i>file</i> instead of standard output. </dd>
-<dt><code>&#8211;pfb</code>, <code>-b</code></dt>
+<dt><code>--pfb</code>, <code>-b</code></dt>
 <dd> Output a PFB font. This is the default. </dd>
-<dt><code>&#8211;pfa</code>, <code>-a</code></dt>
+<dt><code>--pfa</code>, <code>-a</code></dt>
 <dd> Output a PFA font. </dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print usage information and exit. </dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the version number and some short non-warranty information and exit.</dd></dl>
 <h2>RETURN VALUES</h2>
 <p> <code>T1reencode</code> exits with value 0 if a re-encoded font was successfully generated, and 1 otherwise.</p>

@@ -4,6 +4,7 @@ name: "stdunderlying_type"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdunderlying_type/"
+description: "std::underlying_type - std::underlying_type"
 ---
 
 std::underlying_type - std::underlying_type
@@ -58,5 +59,5 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;underlying type for 'e1' is unsigned 
-&nbsp;<wbr>&nbsp;underlying type for 'e2' is int
+&nbsp;&nbsp;underlying type for 'e1' is unsigned 
+&nbsp;&nbsp;underlying type for 'e2' is int

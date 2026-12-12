@@ -36,8 +36,7 @@ description: "QuantLib::CompoundForward – compound-forward structure"
 <p>compound-forward structure </p>
 <p> <code>Tests</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>the correctness of the curve is tested by reproducing the input data.</dd>
 <dt>*</dt>

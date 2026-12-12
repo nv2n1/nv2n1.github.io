@@ -4,6 +4,7 @@ name: "pci_num_vf"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_num_vf/"
+description: "pci_num_vf - return number of VFs associated with a PF device_release_driver"
 ---
 
 pci_num_vf - return number of VFs associated with a PF device_release_driver
@@ -15,7 +16,7 @@ pci_num_vf - return number of VFs associated with a PF device_release_driver
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the PCI device</dd></dl>
+<dl><dd>the PCI device</dd></dl>
 
 <h2>Description</h2>
 

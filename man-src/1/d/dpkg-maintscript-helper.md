@@ -14,15 +14,11 @@ description: "dpkg-maintscript-helper – works around known dpkg limitations in
 <h2>COMMANDS AND PARAMETERS</h2>
 <dl>
 <dt><code>supports</code> <i>command</i></dt>
-<dd>
-</dd><dt><code>rm_conffile</code> <i>conffile</i> [<i>prior-version</i> [<i>package</i>]]</dt>
-<dd>
-</dd><dt><code>mv_conffile</code> <i>old-conffile</i> <i>new-conffile</i> [<i>prior-version</i> [<i>package</i>]]</dt>
-<dd>
-</dd><dt><code>symlink_to_dir</code> <i>pathname</i> <i>old-target</i> [<i>prior-version</i> [<i>package</i>]]</dt>
-<dd>
-</dd><dt><code>dir_to_symlink</code> <i>pathname</i> <i>new-target</i> [<i>prior-version</i> [<i>package</i>]]</dt>
-<dd></dd></dl>
+<dt><code>rm_conffile</code> <i>conffile</i> [<i>prior-version</i> [<i>package</i>]]</dt>
+<dt><code>mv_conffile</code> <i>old-conffile</i> <i>new-conffile</i> [<i>prior-version</i> [<i>package</i>]]</dt>
+<dt><code>symlink_to_dir</code> <i>pathname</i> <i>old-target</i> [<i>prior-version</i> [<i>package</i>]]</dt>
+<dt><code>dir_to_symlink</code> <i>pathname</i> <i>new-target</i> [<i>prior-version</i> [<i>package</i>]]</dt>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> This program is designed to be run within maintainer scripts to achieve some tasks that <code>dpkg</code> can&#8217;t (yet) handle natively either because of design decisions or due to current limitations. </p>
 <p> Many of those tasks require coordinated actions from several maintainer scripts (<code>preinst</code>, <code>postinst</code>, <code>prerm</code>, <code>postrm</code>). To avoid mistakes the same call simply needs to be put in all scripts and the program will automatically adapt its behaviour based on the environment variable <code>DPKG_MAINTSCRIPT_NAME</code> and on the maintainer scripts arguments that you have to forward after a double hyphen.</p>
@@ -44,20 +40,18 @@ description: "dpkg-maintscript-helper – works around known dpkg limitations in
 <p> If a conffile is completely removed, it should be removed from disk, unless the user has modified it. If there are local modifications, they should be preserved. If the package upgrades aborts, the newly obsolete conffile should not disappear. </p>
 <p> All of this is implemented by putting the following shell snippet in the <code>preinst</code>, <code>postinst</code> and <code>postrm</code> maintainer scripts: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p>&nbsp;dpkg-maintscript-helper rm_conffile&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>conffile</i>&nbsp;<i>prior-version</i>&nbsp;<i>package</i>&nbsp;&#8212;&nbsp;&#8220;$@&#8221;</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;<i>conffile</i>&nbsp;<i>prior-version</i>&nbsp;<i>package</i>&nbsp;&#8212;&nbsp;&#8220;$@&#8221;</dd></dl>
 <p> <i>conffile</i> is the filename of the conffile to remove. </p>
 <p> Current implementation: in the <code>preinst</code>, it checks if the conffile was modified and renames it either to <i>conffile</i><code>.dpkg-remove</code> (if not modified) or to <i>conffile</i><code>.dpkg-backup</code> (if modified). In the <code>postinst</code>, the latter file is renamed to <i>conffile</i><code>.dpkg-bak</code> and kept for reference as it contains user modifications but the former will be removed. If the package upgrade aborts, the <code>postrm</code> reinstalls the original conffile. During purge, the <code>postrm</code> will also delete the <code>.dpkg-bak</code> file kept up to now.</p>
 <h3>Renaming a conffile</h3>
 <p> If a conffile is moved from one location to another, you need to make sure you move across any changes the user has made. This may seem a simple change to the <code>preinst</code> script at first, however that will result in the user being prompted by <code>dpkg</code> to approve the conffile edits even though they are not responsible of them. </p>
 <p> Graceful renaming can be implemented by putting the following shell snippet in the <code>preinst</code>, <code>postinst</code> and <code>postrm</code> maintainer scripts: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p>&nbsp;dpkg-maintscript-helper mv_conffile&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>old-conffile</i>&nbsp;<i>new-conffile</i>&nbsp;<i>prior-version</i>&nbsp;<i>package</i>&nbsp;&#8212;&nbsp;&#8220;$@&#8221;</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;<i>old-conffile</i>&nbsp;<i>new-conffile</i>&nbsp;<i>prior-version</i>&nbsp;<i>package</i>&nbsp;&#8212;&nbsp;&#8220;$@&#8221;</dd></dl>
 <p> <i>old-conffile</i> and <i>new-conffile</i> are the old and new name of the conffile to rename. </p>
 <p> Current implementation: the <code>preinst</code> checks if the conffile has been modified, if yes it&#8217;s left on place otherwise it&#8217;s renamed to <i>old-conffile</i><code>.dpkg-remove</code>. On configuration, the <code>postinst</code> removes <i>old-conffile</i><code>.dpkg-remove</code> and renames <i>old-conffile</i> to <i>new-conffile</i> if <i>old-conffile</i> is still available. On abort-upgrade/abort-install, the <code>postrm</code> renames <i>old-conffile</i><code>.dpkg-remove</code> back to <i>old-conffile</i> if required.</p>
 <h2>SYMLINK AND DIRECTORY SWITCHES</h2>
@@ -66,20 +60,18 @@ description: "dpkg-maintscript-helper – works around known dpkg limitations in
 <p> If a symlink is switched to a real directory, you need to make sure before unpacking that the symlink is removed. This may seem a simple change to the <code>preinst</code> script at first, however that will result in some problems in case of admin local customization of the symlink or when downgrading the package. </p>
 <p> Graceful renaming can be implemented by putting the following shell snippet in the <code>preinst</code>, <code>postinst</code> and <code>postrm</code> maintainer scripts: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p>&nbsp;dpkg-maintscript-helper symlink_to_dir&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>pathname</i>&nbsp;<i>old-target</i>&nbsp;<i>prior-version</i>&nbsp;<i>package</i>&nbsp;&#8212;&nbsp;&#8220;$@&#8221;</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;<i>pathname</i>&nbsp;<i>old-target</i>&nbsp;<i>prior-version</i>&nbsp;<i>package</i>&nbsp;&#8212;&nbsp;&#8220;$@&#8221;</dd></dl>
 <p> <i>pathname</i> is the absolute name of the old symlink (the path will be a directory at the end of the installation) and <i>old-target</i> is the target name of the former symlink at <i>pathname</i>. It can either be absolute or relative to the directory containing <i>pathname</i>. </p>
 <p> Current implementation: the <code>preinst</code> checks if the symlink exists and points to <i>old-target</i>, if not then it&#8217;s left in place, otherwise it&#8217;s renamed to <i>pathname</i><code>.dpkg-backup</code>. On configuration, the <code>postinst</code> removes <i>pathname</i><code>.dpkg-backup</code> if <i>pathname</i><code>.dpkg-backup</code> is still a symlink. On abort-upgrade/abort-install, the <code>postrm</code> renames <i>pathname</i><code>.dpkg-backup</code> back to <i>pathname</i> if required.</p>
 <h3>Switching a directory to symlink</h3>
 <p> If a real directory is switched to a symlink, you need to make sure before unpacking that the directory is removed. This may seem a simple change to the <code>preinst</code> script at first, however that will result in some problems in case the directory contains conffiles, pathnames owned by other packages, locally created pathnames, or when downgrading the package. </p>
 <p> Graceful switching can be implemented by putting the following shell snippet in the <code>preinst</code>, <code>postinst</code> and <code>postrm</code> maintainer scripts: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p>&nbsp;dpkg-maintscript-helper dir_to_symlink&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>pathname</i>&nbsp;<i>new-target</i>&nbsp;<i>prior-version</i>&nbsp;<i>package</i>&nbsp;&#8212;&nbsp;&#8220;$@&#8221;</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;<i>pathname</i>&nbsp;<i>new-target</i>&nbsp;<i>prior-version</i>&nbsp;<i>package</i>&nbsp;&#8212;&nbsp;&#8220;$@&#8221;</dd></dl>
 <p> <i>pathname</i> is the absolute name of the old directory (the path will be a symlink at the end of the installation) and <i>new-target</i> is the target of the new symlink at <i>pathname</i>. It can either be absolute or relative to the directory containing <i>pathname</i>. </p>
 <p> Current implementation: the <code>preinst</code> checks if the directory exists, does not contain conffiles, pathnames owned by other packages, or locally created pathnames, if not then it&#8217;s left in place, otherwise it&#8217;s renamed to <i>pathname</i><code>.dpkg-backup</code>, and an empty staging directory named <i>pathname</i> is created, marked with a file so that dpkg can track it. On configuration, the <code>postinst</code> finishes the switch if <i>pathname</i><code>.dpkg-backup</code> is still a directory and <i>pathname</i> is the staging directory; it removes the staging directory mark file, moves the newly created files inside the staging directory to the symlink target <i>new-target</i>/, replaces the now empty staging directory <i>pathname</i> with a symlink to <i>new-target</i>, and removes <i>pathname</i><code>.dpkg-backup</code>. On abort-upgrade/abort-install, the <code>postrm</code> renames <i>pathname</i><code>.dpkg-backup</code> back to <i>pathname</i> if required.</p>
 <h2>INTEGRATION IN PACKAGES</h2>
@@ -90,10 +82,9 @@ description: "dpkg-maintscript-helper – works around known dpkg limitations in
 </pre>
 <p> But in many cases the operation done by the program is not critical for the package, and instead of using a pre-dependency we can call the program only if we know that the required command is supported by the currently installed <code>dpkg</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p>&nbsp;if dpkg-maintscript-helper supports&nbsp;<i>command</i>;&nbsp;then<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;dpkg-maintscript-helper&nbsp;<i>command</i>&nbsp;&#8230;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;dpkg-maintscript-helper&nbsp;<i>command</i>&nbsp;&#8230;<br/>
 &nbsp;fi</dd></dl>
 <p> The command <code>supports</code> will return 0 on success, 1 otherwise. The <code>supports</code> command will check if the environment variables as set by dpkg and required by the script are present, and will consider it a failure in case the environment is not sufficient.</p>
 <h2>ENVIRONMENT</h2>

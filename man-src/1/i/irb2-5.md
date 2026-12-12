@@ -11,16 +11,15 @@ description: "irb – Interactive Ruby Shell"
 <h2>Name</h2>
 <p><code>irb</code> &#8211; Interactive Ruby Shell </p>
 <h2>Synopsis</h2>
-<p>[-<code>-version</code> ] [-<code>dfm</code> ] [-<code>I </code><i>directory</i> ] [-<code>r </code><i>library</i> ] [-<code>&#8211; </code>[no <code>inspect</code> ] ] [-<code>&#8211; </code>[no <code>readline</code> ] ] [-<code>-prompt </code><i>mode</i> ] [-<code>-prompt-mode </code><i>mode</i> ] [-<code>-inf-ruby-mode</code> ] [-<code>-simple-prompt</code> ] [-<code>-noprompt</code> ] [-<code>-tracer</code> ] [-<code>-back-trace-limit </code><i>n</i> ] [-<code>-irb_debug </code><i>n</i> ] [- ] [program_file] [argument &#8230;] </p>
+<p>[-<code>-version</code> ] [-<code>dfm</code> ] [-<code>I </code><i>directory</i> ] [-<code>r </code><i>library</i> ] [-<code>-- </code>[no <code>inspect</code> ] ] [-<code>-- </code>[no <code>readline</code> ] ] [-<code>-prompt </code><i>mode</i> ] [-<code>-prompt-mode </code><i>mode</i> ] [-<code>-inf-ruby-mode</code> ] [-<code>-simple-prompt</code> ] [-<code>-noprompt</code> ] [-<code>-tracer</code> ] [-<code>-back-trace-limit </code><i>n</i> ] [-<code>-irb_debug </code><i>n</i> ] [- ] [program_file] [argument &#8230;] </p>
 <h2>Description</h2>
 <p>is the REPL(read-eval-print loop) environment for Ruby programs. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Prints the version of <code>.</code> </dd>
 <dt><code>-E </code><i>external </i>[: <i>internal</i> ]</dt>
-<dd>
-</dd><dt><code>&#8211;encoding </code><i>external </i>[: <i>internal</i> ]</dt>
+<dt><code>--encoding </code><i>external </i>[: <i>internal</i> ]</dt>
 <dd>Same as `ruby -E&#8217; . Specifies the default value(s) for external encodings and internal encoding. Values should be separated with colon (:). </dd>
 <p> You can omit the one for internal encodings, then the value ( <code>Encoding.default_internal ) will be nil.</code> </p>
 <dt><code>-I </code><i>path</i></dt>
@@ -32,40 +31,38 @@ description: "irb – Interactive Ruby Shell"
 <dt><code>-f</code></dt>
 <dd>Suppresses read of ~/.irbrc </dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Prints a summary of the options. </dd>
 <dt><code>-r </code><i>library</i></dt>
 <dd>Same as `ruby -r&#8217;. Causes irb to load the library using require. </dd>
-<dt><code>&#8211;inspect</code></dt>
+<dt><code>--inspect</code></dt>
 <dd>Uses `inspect&#8217; for output (default except for bc mode) </dd>
-<dt><code>&#8211;noinspect</code></dt>
+<dt><code>--noinspect</code></dt>
 <dd>Doesn&#8217;t use inspect for output </dd>
-<dt><code>&#8211;readline</code></dt>
+<dt><code>--readline</code></dt>
 <dd>Uses Readline extension module. </dd>
-<dt><code>&#8211;noreadline</code></dt>
+<dt><code>--noreadline</code></dt>
 <dd>Doesn&#8217;t use Readline extension module. </dd>
-<dt><code>&#8211;prompt </code><i>mode</i></dt>
-<dd>
-</dd><dt><code>&#8211;prompt-mode </code><i>mode</i></dt>
+<dt><code>--prompt </code><i>mode</i></dt>
+<dt><code>--prompt-mode </code><i>mode</i></dt>
 <dd>Switch prompt mode. Pre-defined prompt modes are `default&#8217;, `simple&#8217;, `xmp&#8217; and `inf-ruby&#8217;. </dd>
-<dt><code>&#8211;inf-ruby-mode</code></dt>
+<dt><code>--inf-ruby-mode</code></dt>
 <dd>Uses prompt appropriate for inf-ruby-mode on emacs. Suppresses &#8211;readline. </dd>
-<dt><code>&#8211;simple-prompt</code></dt>
+<dt><code>--simple-prompt</code></dt>
 <dd>Makes prompts simple. </dd>
-<dt><code>&#8211;noprompt</code></dt>
+<dt><code>--noprompt</code></dt>
 <dd>No prompt mode. </dd>
-<dt><code>&#8211;tracer</code></dt>
+<dt><code>--tracer</code></dt>
 <dd>Displays trace for each execution of commands. </dd>
-<dt><code>&#8211;back-trace-limit </code><i>n</i></dt>
+<dt><code>--back-trace-limit </code><i>n</i></dt>
 <dd>Displays backtrace top <i>n</i> and tail <i>n </i> The default value is 16. </dd>
-<dt><code>&#8211;irb_debug </code><i>n</i></dt>
+<dt><code>--irb_debug </code><i>n</i></dt>
 <dd>Sets internal debug level to n (not for popular use) </dd>
 </dl>
 <h2>Environment</h2>
 <dl>
 <dt><code>IRBRC</code></dt>
-<dd></dd></dl>
+</dl>
 <p> Also depends on same variables as <a href="/docs/linux/man/1-ruby/">ruby</a>(1). </p>
 <h2>Files</h2>
 <dl>

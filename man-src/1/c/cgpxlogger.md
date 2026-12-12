@@ -11,12 +11,12 @@ description: "gps, xgps, xgpsspeed, cgps, lcdgps, cgpxlogger – test clients fo
 <p> gps, xgps, xgpsspeed, cgps, lcdgps, cgpxlogger &#8211; test clients for gpsd </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>xgps</code> [<i>X-options</i>] [-h] [-V] [-j] [-speedunits&nbsp;<wbr>{[mph]&nbsp;<wbr>|&nbsp;<wbr>[kph]&nbsp;<wbr>|&nbsp;<wbr>[knots]}] [-altunits&nbsp;<wbr>{[feet]&nbsp;<wbr>|&nbsp;<wbr>[meters]}] [-l&nbsp;<wbr>[[d]&nbsp;<wbr>|&nbsp;<wbr>[m]&nbsp;<wbr>|&nbsp;<wbr>[s]]] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
-<dt> <code>xgpsspeed</code> [-rv] [<i>X-options</i>] [-h] [-V] [-nc&nbsp;<wbr><i>X-color</i>] [-speedunits&nbsp;<wbr>{[mph]&nbsp;<wbr>|&nbsp;<wbr>[kph]&nbsp;<wbr>|&nbsp;<wbr>[knots]}] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
-<dt> <code>cgps</code> [-h] [-V] [-j] [-speedunits&nbsp;<wbr>{[mph]&nbsp;<wbr>|&nbsp;<wbr>[kph]&nbsp;<wbr>|&nbsp;<wbr>[knots]}] [-altunits&nbsp;<wbr>{[feet]&nbsp;<wbr>|&nbsp;<wbr>[meters]}] [-l&nbsp;<wbr>[[d]&nbsp;<wbr>|&nbsp;<wbr>[m]&nbsp;<wbr>|&nbsp;<wbr>[s]]] [-m] [-s] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
-<dt> <code>lcdgps</code> [-h] [-V] [-j] [-l&nbsp;<wbr>[[d]&nbsp;<wbr>|&nbsp;<wbr>[m]&nbsp;<wbr>|&nbsp;<wbr>[s]]] [-u&nbsp;<wbr>[[i]&nbsp;<wbr>|&nbsp;<wbr>[n]&nbsp;<wbr>|&nbsp;<wbr>[m]]] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
+<dt> <code>xgps</code> [<i>X-options</i>] [-h] [-V] [-j] [-speedunits&nbsp;{[mph]&nbsp;|&nbsp;[kph]&nbsp;|&nbsp;[knots]}] [-altunits&nbsp;{[feet]&nbsp;|&nbsp;[meters]}] [-l&nbsp;[[d]&nbsp;|&nbsp;[m]&nbsp;|&nbsp;[s]]] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
+<dt> <code>xgpsspeed</code> [-rv] [<i>X-options</i>] [-h] [-V] [-nc&nbsp;<i>X-color</i>] [-speedunits&nbsp;{[mph]&nbsp;|&nbsp;[kph]&nbsp;|&nbsp;[knots]}] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
+<dt> <code>cgps</code> [-h] [-V] [-j] [-speedunits&nbsp;{[mph]&nbsp;|&nbsp;[kph]&nbsp;|&nbsp;[knots]}] [-altunits&nbsp;{[feet]&nbsp;|&nbsp;[meters]}] [-l&nbsp;[[d]&nbsp;|&nbsp;[m]&nbsp;|&nbsp;[s]]] [-m] [-s] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
+<dt> <code>lcdgps</code> [-h] [-V] [-j] [-l&nbsp;[[d]&nbsp;|&nbsp;[m]&nbsp;|&nbsp;[s]]] [-u&nbsp;[[i]&nbsp;|&nbsp;[n]&nbsp;|&nbsp;[m]]] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
 <dt> <code>gpxlogger</code></dt>
-<dt> <code>gpxlogger</code> [-h] [-V] [-j] [-i&nbsp;<wbr><i>track timeout</i>] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt></dl>
+<dt> <code>gpxlogger</code> [-h] [-V] [-j] [-i&nbsp;<i>track timeout</i>] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>These are the demonstration clients shipped with gpsd. They have some common options: </dd>
 <p> The <code>-h</code> option causes each client to emit a summary of its options and then exit. </p>
@@ -40,8 +40,7 @@ description: "gps, xgps, xgpsspeed, cgps, lcdgps, cgpxlogger – test clients fo
 <p> The <code>-m</code> option will display your magnetic heading (as opposed to your true heading). This is a calculated value, not a measured value, and is subject to a potential error of up to two degrees in the areas for which the calculation is valid (currently Western Europe, Alaska, and Lower 48 in the USA). The formulas used are those found in the Aviation Formulary v1.43. </p>
 <p> Rather than use X resources to determine which units to use, cgps looks at variables in its environment. Here are the variables and values it checks: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 GPSD_UNITS one of : imperial = miles / feet
                                            nautical = knots / feet
@@ -77,6 +76,5 @@ GPSD_UNITS one of : imperial = miles / feet
 <dt> 1.</dt>
 <dd> berlios.de</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://gpsd.berlios.de/">http://gpsd.berlios.de/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://gpsd.berlios.de/">http://gpsd.berlios.de/</a></dd></dl>
 </dl>

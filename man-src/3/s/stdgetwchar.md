@@ -4,6 +4,7 @@ name: "stdgetwchar"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdgetwchar/"
+description: "std::getwchar - std::getwchar"
 ---
 
 std::getwchar - std::getwchar
@@ -24,8 +25,8 @@ The obtained wide character or WEOF if an error has occurred or the end of file 
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;reads a character from stdin 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reads a character from stdin 
 getchar <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets a wide character from a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets a wide character from a file stream 
 fgetwc <i>(function)</i> 
 getwc 

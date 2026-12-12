@@ -4,6 +4,7 @@ name: "ncl_error_handling"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_error_handling/"
+description: "Error_handling - A set of routines for error handling in NCAR Graphics."
 ---
 
 Error_handling - A set of routines for error handling in NCAR Graphics. 

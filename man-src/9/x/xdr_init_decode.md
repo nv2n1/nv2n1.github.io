@@ -4,6 +4,7 @@ name: "xdr_init_decode"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xdr_init_decode/"
+description: "xdr_init_decode - Initialize an xdr_stream for decoding data."
 ---
 
 xdr_init_decode - Initialize an xdr_stream for decoding data.
@@ -15,7 +16,7 @@ xdr_init_decode - Initialize an xdr_stream for decoding data.
 <h2>Arguments</h2>
 
 <i>xdr</i>
-<dl><dd></dd><dd>pointer to xdr_stream struct</dd></dl>
+<dl><dd>pointer to xdr_stream struct</dd></dl>
  
 
  <i>buf</i>

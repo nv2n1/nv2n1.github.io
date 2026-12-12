@@ -5,6 +5,7 @@ name: "globus_thread_key_t"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_thread_key_t/"
+description: "globus_thread_key_t - Thread-specific data key."
 ---
 
 globus_thread_key_t - 

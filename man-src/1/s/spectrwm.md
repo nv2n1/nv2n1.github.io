@@ -87,37 +87,22 @@ bar_font = -*-profont-medium-*-*-*-11-*-*-*-*-*-*-*,-*-terminus-medium-*-*-*-14-
 <dd> Set the bar format string, overriding <code>clock_format</code> and all of the <code>enabled</code> options. The format is passed through <a href="/docs/linux/man/3-strftime/">strftime</a>(3) before being used. It may contain the following character sequences:</dd>
 <dl>
 <dt><code>Character sequence Ta </code><code>Replaced with</code></dt>
-<dd>
-</dd><dt><code>+&lt; Ta </code>Pad with a space</dt>
-<dd>
-</dd><dt><code>+A Ta </code>Output of the external script</dt>
-<dd>
-</dd><dt><code>+C Ta </code>Window class (from WM_CLASS)</dt>
-<dd>
-</dd><dt><code>+D Ta </code>Workspace name</dt>
-<dd>
-</dd><dt><code>+F Ta </code>Floating indicator</dt>
-<dd>
-</dd><dt><code>+I Ta </code>Workspace index</dt>
-<dd>
-</dd><dt><code>+M Ta </code>Number of iconic (minimized) windows in workspace</dt>
-<dd>
-</dd><dt><code>+N Ta </code>Screen number</dt>
-<dd>
-</dd><dt><code>+P Ta </code>Window class and instance separated by a colon</dt>
-<dd>
-</dd><dt><code>+S Ta </code>Stacking algorithm</dt>
-<dd>
-</dd><dt><code>+T Ta </code>Window instance (from WM_CLASS)</dt>
-<dd>
-</dd><dt><code>+U Ta </code>Urgency hint</dt>
-<dd>
-</dd><dt><code>+V Ta </code>Program version</dt>
-<dd>
-</dd><dt><code>+W Ta </code>Window name (from _NET_WM_NAME/WM_NAME)</dt>
-<dd>
-</dd><dt><code>++ Ta </code>A literal `+&#8217;</dt>
-<dd></dd></dl>
+<dt><code>+&lt; Ta </code>Pad with a space</dt>
+<dt><code>+A Ta </code>Output of the external script</dt>
+<dt><code>+C Ta </code>Window class (from WM_CLASS)</dt>
+<dt><code>+D Ta </code>Workspace name</dt>
+<dt><code>+F Ta </code>Floating indicator</dt>
+<dt><code>+I Ta </code>Workspace index</dt>
+<dt><code>+M Ta </code>Number of iconic (minimized) windows in workspace</dt>
+<dt><code>+N Ta </code>Screen number</dt>
+<dt><code>+P Ta </code>Window class and instance separated by a colon</dt>
+<dt><code>+S Ta </code>Stacking algorithm</dt>
+<dt><code>+T Ta </code>Window instance (from WM_CLASS)</dt>
+<dt><code>+U Ta </code>Urgency hint</dt>
+<dt><code>+V Ta </code>Program version</dt>
+<dt><code>+W Ta </code>Window name (from _NET_WM_NAME/WM_NAME)</dt>
+<dt><code>++ Ta </code>A literal `+&#8217;</dt>
+</dl>
 <p> All character sequences may limit its output to a specific length, for example +64A. Any characters that don&#8217;t match the specification are copied as-is.</p>
 <dt><code>bar_justify</code></dt>
 <dd> Justify the status bar text. Possible values are <i>left</i> <i>center</i> and <i>right</i> </dd>
@@ -219,23 +204,16 @@ xterm.bellIsUrgent: true
 <p> The following argument variables will be substituted for values at the time the program is spawned: </p>
 <dl>
 <dt><code>$bar_border</code></dt>
-<dd>
-</dd><dt><code>$bar_color</code></dt>
-<dd>
-</dd><dt><code>$bar_font</code></dt>
-<dd>
-</dd><dt><code>$bar_font_color</code></dt>
-<dd>
-</dd><dt><code>$color_focus</code></dt>
-<dd>
-</dd><dt><code>$color_unfocus</code></dt>
-<dd>
-</dd><dt><code>$dmenu_bottom</code></dt>
+<dt><code>$bar_color</code></dt>
+<dt><code>$bar_font</code></dt>
+<dt><code>$bar_font_color</code></dt>
+<dt><code>$color_focus</code></dt>
+<dt><code>$color_unfocus</code></dt>
+<dt><code>$dmenu_bottom</code></dt>
 <dd> -b if <code>bar_at_bottom</code> is enabled.</dd>
 <dt><code>$region_index</code></dt>
-<dd>
-</dd><dt><code>$workspace_index</code></dt>
-<dd></dd></dl>
+<dt><code>$workspace_index</code></dt>
+</dl>
 <p> Example: </p>
 <blockquote>
 <pre><code>
@@ -319,11 +297,9 @@ bind[] = MOD+Shift+Delete
 <dt><code>M- Aq </code><code>Return</code></dt>
 <dd> swap_main</dd>
 <dt> <code>M-j</code> <code>M- Aq </code><code>TAB</code></dt>
-<dd>
-</dd><dd>focus_next</dd>
+<dd>focus_next</dd>
 <dt> <code>M-k</code> <code>M-S- Aq </code><code>TAB</code></dt>
-<dd>
-</dd><dd>focus_prev</dd>
+<dd>focus_prev</dd>
 <dt><code>M-m</code></dt>
 <dd> focus_main</dd>
 <dt><code>M-u</code></dt>
@@ -353,16 +329,14 @@ bind[] = MOD+Shift+Delete
 <dt><code>M- Aq </code><code>Left</code></dt>
 <dd> ws_prev</dd>
 <dt><code>M- Aq </code><code>Up </code>ws_next_all</dt>
-<dd>
-</dd><dt><code>M- Aq </code><code>Down</code></dt>
+<dt><code>M- Aq </code><code>Down</code></dt>
 <dd> ws_prev_all</dd>
 <dt><code>M-a</code></dt>
 <dd> ws_next_move</dd>
 <dt><code>M-S- Aq </code><code>Left</code></dt>
 <dd> ws_prev_move</dd>
 <dt><code>M-S- Aq </code><code>Up </code>ws_prior</dt>
-<dd>
-</dd><dt><code>M-S- Aq </code><code>Right</code></dt>
+<dt><code>M-S- Aq </code><code>Right</code></dt>
 <dd> rg_next</dd>
 <dt><code>M-S- Aq </code><code>Left</code></dt>
 <dd> rg_prev</dd>
@@ -388,11 +362,11 @@ bind[] = MOD+Shift+Delete
 <dd> always_raise</dd>
 <dt><code>M-v</code></dt>
 <dd> button2</dd>
-<dt><code>M&#8211;</code></dt>
+<dt><code>M--</code></dt>
 <dd> width_shrink</dd>
 <dt><code>M-=</code></dt>
 <dd> width_grow</dd>
-<dt><code>M-S&#8211;</code></dt>
+<dt><code>M-S--</code></dt>
 <dd> height_shrink</dd>
 <dt><code>M-S-=</code></dt>
 <dd> height_grow</dd>
@@ -724,22 +698,13 @@ $ wmctrl -i -r 0x4a0000b -e 0,100,50,640,480
 <p> An -nosplit <code>spectrwm</code> was written by: </p>
 <dl>
 <dt><code>Marco Peereboom Aq </code>marco [at] peereboom.us</dt>
-<dd>
-</dd><dt><code>Ryan Thomas McBride Aq </code>mcbride [at] countersiege.com</dt>
-<dd>
-</dd><dt><code>Darrin Chandler Aq </code>dwchandler [at] stilyagin.com</dt>
-<dd>
-</dd><dt><code>Pierre-Yves Ritschard Aq </code>pyr [at] spootnik.org</dt>
-<dd>
-</dd><dt><code>Tuukka Kataja Aq </code>stuge [at] xor.fi</dt>
-<dd>
-</dd><dt><code>Jason L. Wright Aq </code>jason [at] thought.net</dt>
-<dd>
-</dd><dt><code>Reginald Kennedy Aq </code>rk [at] rejii.com</dt>
-<dd>
-</dd><dt><code>Lawrence Teo Aq </code>lteo [at] lteo.net</dt>
-<dd>
-</dd><dt><code>Tiago Cunha Aq </code>tcunha [at] gmx.com</dt>
-<dd>
-</dd><dt><code>David Hill Aq </code>dhill [at] mindcry.org</dt>
-<dd></dd></dl>
+<dt><code>Ryan Thomas McBride Aq </code>mcbride [at] countersiege.com</dt>
+<dt><code>Darrin Chandler Aq </code>dwchandler [at] stilyagin.com</dt>
+<dt><code>Pierre-Yves Ritschard Aq </code>pyr [at] spootnik.org</dt>
+<dt><code>Tuukka Kataja Aq </code>stuge [at] xor.fi</dt>
+<dt><code>Jason L. Wright Aq </code>jason [at] thought.net</dt>
+<dt><code>Reginald Kennedy Aq </code>rk [at] rejii.com</dt>
+<dt><code>Lawrence Teo Aq </code>lteo [at] lteo.net</dt>
+<dt><code>Tiago Cunha Aq </code>tcunha [at] gmx.com</dt>
+<dt><code>David Hill Aq </code>dhill [at] mindcry.org</dt>
+</dl>

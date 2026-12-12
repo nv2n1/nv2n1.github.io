@@ -5,6 +5,7 @@ name: "feh"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-feh/"
+description: "feh - image viewer and cataloguer feh [options] file(s)"
 ---
 
 <p> feh - image viewer and cataloguer  </p>
@@ -136,11 +137,11 @@ url: "/docs/linux/man/1-feh/"
 <dd> <p> Same as Index mode, but the thumbnails are clickable image launchers. </p>
  </dd>
 <dt><code>--bg-tile FILE</code></dt>
-<dd>  </dd>
+
 <dt><code>--bg-center FILE</code></dt>
-<dd>  </dd>
+
 <dt><code>--bg-scale FILE</code></dt>
-<dd>  </dd>
+
 <dt><code>--bg-seamless FILE</code></dt>
 <dd> <p> Set your desktop background to FILE. Feh can use enlightenment IPC if you are running it, or will fall back to X methods. Feh stores the commandline necessary to restore the background you chose in ~/.fehbg. So to have feh-set backgrounds restored when you restart X, add the line &quot;`cat $HOME/.fehbg`&quot; to your X startup script (e.g. ~/.xsession). Note that you only need to do this for non E window managers. </p>
  </dd>

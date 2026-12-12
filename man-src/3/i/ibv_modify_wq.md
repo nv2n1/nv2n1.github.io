@@ -34,5 +34,4 @@ struct ibv_wq_attr {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Yishai Hadas &lt;yishaih [at] mellanox.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

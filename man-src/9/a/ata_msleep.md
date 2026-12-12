@@ -13,8 +13,7 @@ description: "ata_msleep – ATA EH owner aware msleep"
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>ATA port to attribute the sleep to</dd></dl>
+<dd>ATA port to attribute the sleep to</dd></dl>
 <p> <i>msecs</i></p>
 <dl>
 <dd>duration to sleep in milliseconds</dd></dl>

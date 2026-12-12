@@ -5,6 +5,7 @@ name: "esd"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-esd/"
+description: "esd - The Enlightened Sound Daemon"
 ---
 
 esd - The Enlightened Sound Daemon 
@@ -36,7 +37,7 @@ esd - The Enlightened Sound Daemon
   -v --version  print version information
 </code></pre> Possible devices are: /dev/dsp, /dev/dsp2, etc.
 
-<h2>FILES /etc/esd.conf<tt>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>daemon configuration file</h2>
+<h2>FILES /etc/esd.conf<tt>&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>daemon configuration file</h2>
 
 <h2>SEE ALSO</h2>
 

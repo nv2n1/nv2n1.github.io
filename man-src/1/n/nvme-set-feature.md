@@ -5,6 +5,7 @@ name: "nvme-set-feature"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-set-feature/"
+description: "nvme-set-feature - Sets an NVMe feature, returns applicable results"
 ---
 
 nvme-set-feature - Sets an NVMe feature, returns applicable results 
@@ -37,87 +38,72 @@ nvme set - feature&lt;device&gt;[--namespace - id = &lt;nsid&gt; | -n&lt;nsid&gt
 
  -n &lt;nsid&gt;, --namespace-id=&lt;nsid&gt;
 <dl>
-<dt>
-</dt><dd> Retrieve the feature for the given nsid. This is optional and most features do not use this value.</dd></dl>
+<dd> Retrieve the feature for the given nsid. This is optional and most features do not use this value.</dd></dl>
  
 
  -f &lt;fid&gt;, --feature-id=&lt;fid&gt;
 <dl>
-<dt>
-</dt><dd> The feature id to send with the command. Value provided should be in hex.</dd></dl>
+<dd> The feature id to send with the command. Value provided should be in hex.</dd></dl>
  
 
  -l &lt;data-len&gt;, --data-len=&lt;data-len&gt;
 <dl>
-<dt>
-</dt><dd> The data length for the buffer submitted for this feature. Most known features do not use this value. The exceptions are LBA Range Type and host identifier.</dd></dl>
+<dd> The data length for the buffer submitted for this feature. Most known features do not use this value. The exceptions are LBA Range Type and host identifier.</dd></dl>
  
 
  -d &lt;data-file&gt;, --data=&lt;data-file&gt;
 <dl>
-<dt>
-</dt><dd> The data file for the buffer submitted for this feature. Most known features do not use this value. The exceptions is LBA Range Type and host identifier. This defaults to STDIN so files and echo can be piped.</dd></dl>
+<dd> The data file for the buffer submitted for this feature. Most known features do not use this value. The exceptions is LBA Range Type and host identifier. This defaults to STDIN so files and echo can be piped.</dd></dl>
  
 
  --value=&lt;value&gt;
 <dl>
-<dt>
-</dt><dd> The value for command dword 11, the value you want to set the feature to.</dd></dl>
+<dd> The value for command dword 11, the value you want to set the feature to.</dd></dl>
 
 <h2>EXAMPLES</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Retrieves the feature for Number of Queues, or feature id 7: 
+<dd> &bull; Retrieves the feature for Number of Queues, or feature id 7: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme set-feature /dev/nvme0 -f 7
 </pre></dd></dl>
 </dl>
  
 
 <dl>
-<dt>
-</dt><dd> &bull; The following retrieves the feature for the LBA Range Type, which implicitly requires a buffer and will be printed to the screen in human readable format: 
+<dd> &bull; The following retrieves the feature for the LBA Range Type, which implicitly requires a buffer and will be printed to the screen in human readable format: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme set-feature /dev/nvme0 -f 3
 </pre></dd></dl>
 </dl>
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Retrieves the feature for the some vendor specific feature and specifically requesting a buffer be allocate for this feature, which will be displayed to the user in as a hex dump: 
+<dd> &bull; Retrieves the feature for the some vendor specific feature and specifically requesting a buffer be allocate for this feature, which will be displayed to the user in as a hex dump: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme set-feature /dev/nvme0 -f 0xc0 -l 512
 </pre></dd></dl>
 </dl>
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Sets the host id to the ascii string. 
+<dd> &bull; Sets the host id to the ascii string. 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # echo &quot;abcdefgh&quot; | nvme set-feature /dev/nvme0 -f 0x81 -l 8
 </pre></dd></dl>
 </dl>
  
 
 <dl>
-<dt>
-</dt><dd> &bull; The following retrieves the feature for the LBA Range Type, which implicitly requires a buffer and will be saved to a file in its raw format: 
+<dd> &bull; The following retrieves the feature for the LBA Range Type, which implicitly requires a buffer and will be saved to a file in its raw format: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme set-feature /dev/nvme0 -f 3 --raw-binary &gt; lba_range.raw
 </pre></dd></dl>
  

@@ -18,8 +18,7 @@ description: "sgegv.f –"
 <p> <code> SGEEVX computes the eigenvalues and, optionally, the left and/or right eigenvectors for GE matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  This routine is deprecated and has been replaced by routine SGGEV.
  SGEGV computes the eigenvalues and, optionally, the left and/or right
@@ -43,11 +42,10 @@ description: "sgegv.f –"
  are left eigenvectors of (A,B).
  Note: this routine performs &quot;full balancing&quot; on A and B
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOBVL</i> </dd>
+<dd> <i>JOBVL</i> </dd>
 <pre>
           JOBVL is CHARACTER*1
           = 'N':  do not compute the left generalized eigenvectors;
@@ -207,22 +205,19 @@ description: "sgegv.f –"
                 =N+8: error return from SGGBAK (computing VL)<br/>
                 =N+9: error return from SGGBAK (computing VR)<br/>
                 =N+10: error return from SLASCL (various calls)</p>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
   Balancing
   ---------
@@ -246,7 +241,7 @@ description: "sgegv.f –"
   [*] See SHGEQZ, SGEGS, or read the book "Matrix Computations",
       by Golub &amp; van Loan, pub. by Johns Hopkins U. Press.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 306 of file sgegv.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

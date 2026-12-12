@@ -16,7 +16,7 @@ snd_ctl_activate_id - activate/inactivate the control of the given id
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>the card instance</dd></dl>
+<dl><dd>the card instance</dd></dl>
  
 
  <i>id</i>

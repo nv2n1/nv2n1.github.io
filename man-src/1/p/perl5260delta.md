@@ -1036,7 +1036,7 @@ use &#8220;Foo::Bar&#8221;;<br/>
 <dd> <p> The <code>&quot;dtrace&quot;</code> build process has further changes [perl #130108] &lt;<a rel="nofollow" href="https://rt.perl.org/Public/Bug/Display.html?id=130108">https://rt.perl.org/Public/Bug/Display.html?id=130108</a>&gt;: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> If the <code>&quot;-xnolibs&quot;</code> is available, use that so a <i>dtrace</i> perl can be built within a FreeBSD jail. </p>
@@ -1052,7 +1052,7 @@ use &#8220;Foo::Bar&#8221;;<br/>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> You can now disable perl&#8217;s use of the <code>&quot;PERL_HASH_SEED&quot;</code> and <code>&quot;PERL_PERTURB_KEYS&quot;</code> environment variables by configuring perl with <code>&quot;-Accflags=NO_PERL_HASH_ENV&quot;</code>. </p>
  </dd>
@@ -1176,7 +1176,7 @@ use &#8220;Foo::Bar&#8221;;<br/>
 <dd> <p> Perl now compiles under NetBSD on VAX machines. However, it&#8217;s not possible for that platform to implement floating-point infinities and NaNs compatible with most modern systems, which implement the IEEE-754 floating point standard. The hexadecimal floating point (<code>&quot;0x...p[+-]n&quot;</code> literals, <code>&quot;printf %a&quot;</code>) is not implemented, either. The <code>&quot;make test&quot;</code> passes 98% of tests. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Test fixes and minor updates. </p>
@@ -1186,14 +1186,14 @@ use &#8220;Foo::Bar&#8221;;<br/>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h3>Platform-Specific Notes</h3>
 <dl>
 <dt>Darwin</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Don&#8217;t treat <code>&quot;-Dprefix=/usr&quot;</code> as special: instead require an extra option <code>&quot;-Ddarwin_distribution&quot;</code> to produce the same results. </p>
@@ -1206,7 +1206,7 @@ use &#8220;Foo::Bar&#8221;;<br/>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>EBCDIC</dt>
 <dd> <p> Several tests have been updated to work (or be skipped) on EBCDIC platforms. </p>
  </dd>
@@ -1220,9 +1220,9 @@ use &#8220;Foo::Bar&#8221;;<br/>
 <dd> <p> VAX floating point formats are now supported on NetBSD. </p>
  </dd>
 <dt>VMS</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> The path separator for the <code>&quot;PERL5LIB&quot;</code> and <code>&quot;PERLLIB&quot;</code> environment entries is now a colon (<code>&quot;:&quot;</code>) when running under a Unix shell. There is no change when running under DCL (it&#8217;s still <code>&quot;|&quot;</code>). </p>
@@ -1232,11 +1232,11 @@ use &#8220;Foo::Bar&#8221;;<br/>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>Windows</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Support for compiling perl on Windows using Microsoft Visual Studio 2015 (containing Visual C++ 14.0) has been added. </p>
@@ -1249,7 +1249,7 @@ use &#8220;Foo::Bar&#8221;;<br/>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>Linux</dt>
 <dd> <p> Drop support for Linux <i>a.out</i> executable format. Linux has used ELF for over twenty years. </p>
  </dd>
@@ -1274,7 +1274,7 @@ use &#8220;Foo::Bar&#8221;;<br/>
 <dd> <p> Several new macros and functions for dealing with Unicode and UTF-8-encoded strings have been added to the API, as well as some changes in the functionality of existing functions (see ``Unicode Support&#8217;&#8216; in perlapi for more details): </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> New versions of the API macros like <code>&quot;isALPHA_utf8&quot;</code> and <code>&quot;toLOWER_utf8&quot;</code> have been added, each with the suffix <code>&quot;_safe&quot;</code>, like <code>&quot;isSPACE_utf8_safe&quot;</code>. These take an extra parameter, giving an upper limit of how far into the string it is safe to read. Using the old versions could cause attempts to read beyond the end of the input buffer if the UTF-8 is not well-formed, and their use now raises a deprecation warning. Details are at ``Character classification&#8217;&#8216; in perlapi. </p>
@@ -1320,7 +1320,7 @@ use &#8220;Foo::Bar&#8221;;<br/>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> Perl is now built with the <code>&quot;PERL_OP_PARENT&quot;</code> compiler define enabled by default. To disable it, use the <code>&quot;PERL_NO_OP_PARENT&quot;</code> compiler define. This flag alters how the <code>&quot;op_sibling&quot;</code> field is used in <code>&quot;OP&quot;</code> structures, and has been available optionally since perl 5.22. </p>
 <p> See ``Internal Changes&#8217;&#8216; in perl5220delta for more details of what this build option does. </p>

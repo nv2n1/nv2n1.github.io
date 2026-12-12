@@ -37,9 +37,9 @@ description: "ilasm, ilasm2 – Mono IL assembler"
 <dd> Strongname (sign) the output assembly using the key pair present in the specified strong name key file (snk). A full key pair is required (i.e. delay signing is done using a .publickey directive in the sources).</dd>
 <dt><code>//key:@CONTAINER</code></dt>
 <dd> Strongname (sign) the output assembly using the key pair present in the specified container.</dd>
-<dt><code>&#8211;about</code></dt>
+<dt><code>--about</code></dt>
 <dd> Display information about ilasm</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display ilasm version</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-mono/">mono</a>(1),</code><a href="/docs/linux/man/1-mcs/">mcs</a>(1)</p>

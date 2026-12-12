@@ -14,7 +14,7 @@ description: "PAPIF_num_cmp_hwctrs –"
 <p><code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_num_cmp_hwctrs(&nbsp;<wbr>C_INT cidx, C_INT num&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_num_cmp_hwctrs(&nbsp;C_INT cidx, C_INT num&nbsp;)</code></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_num_hwctrs</code> </dd>

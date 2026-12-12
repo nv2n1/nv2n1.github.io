@@ -10,12 +10,11 @@ description: "skb_needs_linearize – check if we need to linearize a given skb 
 <p>skb_needs_linearize &#8211; check if we need to linearize a given skb depending on the given device features.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool skb_needs_linearize(struct sk_buff&nbsp;<wbr>*&nbsp;<wbr></code><i>skb</i><code>, netdev_features_t&nbsp;<wbr></code><i>features</i><code>);</code></dt></dl>
+<dt> <code>bool skb_needs_linearize(struct sk_buff&nbsp;*&nbsp;</code><i>skb</i><code>, netdev_features_t&nbsp;</code><i>features</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>skb</i></p>
 <dl>
-<dd>
-</dd><dd>socket buffer to check</dd></dl>
+<dd>socket buffer to check</dd></dl>
 <p> <i>features</i></p>
 <dl>
 <dd>net device features</dd></dl>

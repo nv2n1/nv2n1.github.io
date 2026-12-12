@@ -17,45 +17,45 @@ description: "ipv6logstats – Takes http log data from stdin and print a statis
 <h2>Options</h2>
 <p>General options:</p>
 <dl>
-<dt><code>[-d|&#8211;debug </code><i>DEBUGVALUE</i><code>]</code></dt>
+<dt><code>[-d|--debug </code><i>DEBUGVALUE</i><code>]</code></dt>
 <dd>debug value (bitwise like) can also be set by IPV6CALC_DEBUG environment value</dd>
-<dt><code>[-v|&#8211;version [-v [-v]]]</code></dt>
+<dt><code>[-v|--version [-v [-v]]]</code></dt>
 <dd>version information (2 optional detail levels)</dd>
-<dt><code>[-v|&#8211;version -h]</code></dt>
+<dt><code>[-v|--version -h]</code></dt>
 <dd>explanation of feature tokens</dd>
-<dt><code>[-V|&#8211;verbose]</code></dt>
+<dt><code>[-V|--verbose]</code></dt>
 <dd>be more verbose</dd>
-<dt><code>[-h|&#8211;help|-?]</code></dt>
+<dt><code>[-h|--help|-?]</code></dt>
 <dd>this online help</dd>
-<dt><code>[-q|&#8211;quiet]</code></dt>
+<dt><code>[-q|--quiet]</code></dt>
 <dd>be more quiet</dd></dl>
 <p> External database options (depending on compiled-in suppport):</p>
 <dl>
-<dt><code>[&#8211;db-ip2location-disable]</code></dt>
+<dt><code>[--db-ip2location-disable]</code></dt>
 <dd>IP2Location support disabled</dd>
-<dt><code>[&#8211;db-ip2location-dir</code> <i>DIRECTORY</i><code>]</code></dt>
+<dt><code>[--db-ip2location-dir</code> <i>DIRECTORY</i><code>]</code></dt>
 <dd>IP2Location database directory (default: /usr/share/IP2Location)</dd>
-<dt><code>[&#8211;db-geoip-disable]</code></dt>
+<dt><code>[--db-geoip-disable]</code></dt>
 <dd>GeoIP support disabled</dd>
-<dt><code>[&#8211;db-geoip-dir</code> <i>DIRECTORY</i><code>]</code></dt>
+<dt><code>[--db-geoip-dir</code> <i>DIRECTORY</i><code>]</code></dt>
 <dd>GeoIP database directory (default: /usr/share/GeoIP)</dd></dl>
 <p> Special options:</p>
 <dl>
-<dt><code>[-u|&#8211;unknown]</code></dt>
+<dt><code>[-u|--unknown]</code></dt>
 <dd>print unknown IP addresses to stderr</dd>
-<dt><code>[-c|&#8211;columns]</code></dt>
+<dt><code>[-c|--columns]</code></dt>
 <dd>print statistics in columns (1)</dd>
-<dt><code>[-N|&#8211;column-numbers]</code></dt>
+<dt><code>[-N|--column-numbers]</code></dt>
 <dd>print column numbers</dd>
-<dt><code>[-n|&#8211;noheader]</code></dt>
+<dt><code>[-n|--noheader]</code></dt>
 <dd>don&#8217;t print header in columns mode (1)</dd>
-<dt><code>[-o|&#8211;onlyheader]</code></dt>
+<dt><code>[-o|--onlyheader]</code></dt>
 <dd>print only header in columns mode (1)</dd>
-<dt><code>[-p|&#8211;prefix</code> <i>TOKEN</i><code>]</code></dt>
+<dt><code>[-p|--prefix</code> <i>TOKEN</i><code>]</code></dt>
 <dd>print token as prefix (1)</dd>
-<dt><code>[-s|&#8211;simple]</code></dt>
+<dt><code>[-s|--simple]</code></dt>
 <dd>disable extended statistic (CountryCode/ASN)<br/>
-&nbsp;<wbr>(1)&nbsp;<wbr>unsupported for CountryCode&nbsp;<wbr>&amp;&nbsp;<wbr>ASN statistics </dd>
+&nbsp;(1)&nbsp;unsupported for CountryCode&nbsp;&amp;&nbsp;ASN statistics </dd>
 </dl>
 <h2>Examples</h2>
 <p>Column mode: </p>

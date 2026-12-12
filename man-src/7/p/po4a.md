@@ -18,25 +18,18 @@ description: "po4a – framework to translate documentation and other materials"
 <dt>2 How to use po4a?</dt>
 <dd>This chapter is a sort of reference manual, trying to answer the users&#8217; questions and to give you a better understanding of the whole process. This introduces how to do things with po4a and serve as an introduction to the documentation of the specific tools.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>HOWTO begin a new translation?</dt>
-<dd>
-</dd><dt>HOWTO change the translation back to a documentation file?</dt>
-<dd>
-</dd><dt>HOWTO update a po4a translation?</dt>
-<dd>
-</dd><dt>HOWTO convert a pre-existing translation to po4a?</dt>
-<dd>
-</dd><dt>HOWTO add extra text to translations (like translator&#8217;s name)?</dt>
-<dd>
-</dd><dt>HOWTO do all this in one program invocation?</dt>
-<dd>
-</dd><dt>HOWTO customize po4a?</dt>
-<dd></dd></dl>
+<dt>HOWTO change the translation back to a documentation file?</dt>
+<dt>HOWTO update a po4a translation?</dt>
+<dt>HOWTO convert a pre-existing translation to po4a?</dt>
+<dt>HOWTO add extra text to translations (like translator&#8217;s name)?</dt>
+<dt>HOWTO do all this in one program invocation?</dt>
+<dt>HOWTO customize po4a?</dt>
+</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>3 How does it work?</dt>
 <dd>This chapter gives you a brief overview of the po4a internals, so that you may feel more confident to help us maintaining and improving it. It may also help you understanding why it does not do what you expected, and how to solve your problems.</dd>
 <dt>4 FAQ</dt>
@@ -200,8 +193,7 @@ description: "po4a – framework to translate documentation and other materials"
 <p> Since we want the new section to be placed below the one we are matching, we have: </p>
 <pre> mode=after</pre>
 <dt><code>beginboundary</code> (used only when <code>mode=after</code>, and mandatory in that case)</dt>
-<dd>
-</dd><dt><code>endboundary</code> (idem)</dt>
+<dt><code>endboundary</code> (idem)</dt>
 <dd>regexp matching the end of the section after which the addendum goes. </dd>
 <p> When <code>mode=after</code>, the <i>insertion point</i> is after the <i>position point</i>, but not directly after! It is placed at the end of the section beginning at the <i>position point</i>, i.e., after or before the line matched by the <i>???</i><code>boundary</code> argument, depending on whether you used <code>beginboundary</code> or <code>endboundary</code>. </p>
 <p> In our case, we can choose to indicate the end of the section we match by adding: </p>

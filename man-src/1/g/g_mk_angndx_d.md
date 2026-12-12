@@ -16,18 +16,18 @@ description: "mk_angndx – generates index files for g_angle"
 <p> mk_angndx makes an index file for calculation of angle distributions etc. It uses a run input file (<code> .tpx</code>) for the definitions of the angles, dihedrals etc.</p>
 <h2>FILES</h2>
 <p> <code>-s</code><i> topol.tpr</i> <code>Input</code><br/>
-&nbsp;<wbr>Run input file: tpr tpb tpa&nbsp;<wbr> </p>
+&nbsp;Run input file: tpr tpb tpa&nbsp; </p>
 <p> <code>-n</code><i> angle.ndx</i> <code>Output</code><br/>
-&nbsp;<wbr>Index file&nbsp;<wbr> </p>
+&nbsp;Index file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-type</code><i> enum</i><code> angle</code><br/>
-&nbsp;<wbr>Type of angle:&nbsp;<wbr><code>&nbsp;<wbr>angle</code>,&nbsp;<wbr><code>&nbsp;<wbr>dihedral</code>,&nbsp;<wbr><code>&nbsp;<wbr>improper</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>ryckaert-bellemans</code> </p>
+&nbsp;Type of angle:&nbsp;<code>&nbsp;angle</code>,&nbsp;<code>&nbsp;dihedral</code>,&nbsp;<code>&nbsp;improper</code>&nbsp;or&nbsp;<code>&nbsp;ryckaert-bellemans</code> </p>
 <p> <code>-[no]hyd</code><i>yes </i><br/>
-&nbsp;<wbr>Include angles with atoms with mass&nbsp;<wbr>&nbsp;<wbr>1.5 </p>
+&nbsp;Include angles with atoms with mass&nbsp;&nbsp;1.5 </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

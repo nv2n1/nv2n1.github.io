@@ -25,7 +25,7 @@ description: "pw-inspector – A tool to reduce the password list"
 <dd> maximum length of a valid password</dd>
 <dt><code>-c MINSETS </code></dt>
 <dd> the minimum number of sets required (default: all given)</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options.</dd></dl>
 <h2>SETS</h2>
 <dl>
@@ -37,7 +37,7 @@ description: "pw-inspector – A tool to reduce the password list"
 <dd> numbers (1,2,3,4, etc.)</dd>
 <dt><code>-p </code></dt>
 <dd> printable characters (which are not -l/-n/-p, e.g. $,!,/,(,*, etc.)</dd>
-<dt><code>&nbsp;<wbr>-s</code></dt>
+<dt><code>&nbsp;-s</code></dt>
 <dd> special characters &#8211; all others not withint the sets above</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-hydra/">hydra</a></code>(1), <code><a href="/docs/linux/man/1-xhydra/">xhydra</a></code>(1). </p>

@@ -13,8 +13,7 @@ description: "rio_init_mbox_res – Initialize a RIO mailbox resource"
 <h2>Arguments</h2>
 <p><i>res</i></p>
 <dl>
-<dd>
-</dd><dd>resource struct</dd></dl>
+<dd>resource struct</dd></dl>
 <p> <i>start</i></p>
 <dl>
 <dd>start of mailbox range</dd></dl>

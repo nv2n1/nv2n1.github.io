@@ -4,6 +4,7 @@ name: "vfs_link"
 section: "9"
 letter: "v"
 url: "/docs/linux/man/9-vfs_link/"
+description: "vfs_link - create a new link"
 ---
 
 vfs_link - create a new link
@@ -15,7 +16,7 @@ vfs_link - create a new link
 <h2>Arguments</h2>
 
 <i>old_dentry</i>
-<dl><dd></dd><dd>object to be linked</dd></dl>
+<dl><dd>object to be linked</dd></dl>
  
 
  <i>dir</i>

@@ -19,8 +19,7 @@ long keyctl_get_security_alloc(key_serial_t key, char **_buffer);
 <h2>DESCRIPTION</h2>
 <p> <code>keyctl_get_security</code>() retrieves the security context of a key as a NUL-terminated string. This will be rendered in a form appropriate to the LSM in force &#8211; for instance, with SELinux, it may look like</p>
 <dl>
-<dt>
-</dt><dd> <code>unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023</code></dd></dl>
+<dd> <code>unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023</code></dd></dl>
 <p> The caller must have <code>view</code> permission on a key to be able to get its security context. </p>
 <p> <i>buffer</i> and <i>buflen</i> specify the buffer into which the string will be placed. If the buffer is too small, the full size of the string will be returned, and no copy will take place. </p>
 <p> <code>keyctl_get_security_alloc</code>() is similar to <code>keyctl_get_security</code>() except that it allocates a buffer big enough to hold the string and copies the string into it. If successful, A pointer to the buffer is placed in <i>*_buffer</i>. The caller must free the buffer.</p>

@@ -4,6 +4,7 @@ name: "stdswapstdpackaged_task"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswapstdpackaged_task/"
+description: "std::swap(std::packaged_task) - std::swap(std::packaged_task)"
 ---
 
 std::swap(std::packaged_task) - std::swap(std::packaged_task)
@@ -30,5 +31,5 @@ lhs, rhs - packaged tasks whose states to swap
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps two task objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps two task objects 
 swap <i>(public member function)</i> 

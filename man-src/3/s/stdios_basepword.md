@@ -67,13 +67,13 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;cout, narrow-character test<br/>
-&nbsp;<wbr>&nbsp;myout, narrow-character test [special handling for mystream]<br/>
-&nbsp;<wbr>&nbsp;wcout, wide-character test<br/>
-&nbsp;<wbr>&nbsp;mywout, wide-character test [special handling for mystream]</p>
+<p>&nbsp;&nbsp;cout, narrow-character test<br/>
+&nbsp;&nbsp;myout, narrow-character test [special handling for mystream]<br/>
+&nbsp;&nbsp;wcout, wide-character test<br/>
+&nbsp;&nbsp;mywout, wide-character test [special handling for mystream]</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;resizes the private storage if necessary and access to the long element at the given index<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resizes the private storage if necessary and access to the long element at the given index<br/>
 iword <i>(public member function)</i><br/>
 xalloc returns a program-wide unique integer that is safe to use as index to pword() and iword()<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member function)</i><br/>
 <code>[static]</code> </p>

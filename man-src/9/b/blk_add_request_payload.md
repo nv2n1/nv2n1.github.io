@@ -4,6 +4,7 @@ name: "blk_add_request_payload"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_add_request_payload/"
+description: "blk_add_request_payload - add a payload to a request"
 ---
 
 blk_add_request_payload - add a payload to a request
@@ -15,7 +16,7 @@ blk_add_request_payload - add a payload to a request
 <h2>Arguments</h2>
 
 <i>rq</i>
-<dl><dd></dd><dd>request to update</dd></dl>
+<dl><dd>request to update</dd></dl>
  
 
  <i>page</i>

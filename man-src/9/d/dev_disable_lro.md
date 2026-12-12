@@ -4,6 +4,7 @@ name: "dev_disable_lro"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_disable_lro/"
+description: "dev_disable_lro - disable Large Receive Offload on a device"
 ---
 
 dev_disable_lro - disable Large Receive Offload on a device
@@ -15,7 +16,7 @@ dev_disable_lro - disable Large Receive Offload on a device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
 
 <h2>Description</h2>
 

@@ -47,7 +47,7 @@ description: "virt-win-reg – Export and merge Windows Registry entries from a 
 <dd> <p> Enable debugging messages. </p>
  </dd>
 <dt><code>-c </code><code>URI</code></dt>
-<dd>  </dd>
+
 <dt><code>--connect </code><code>URI</code></dt>
 <dd> <p> If using libvirt, connect to the given <i></i><i>URI</i><i></i>. If omitted, then we connect to the default libvirt hypervisor. </p>
 <p> If you specify guest block devices directly, then libvirt is not used at all. </p>
@@ -70,7 +70,7 @@ description: "virt-win-reg – Export and merge Windows Registry entries from a 
 <p> This is unsafe and does not preserve the fidelity of strings in the original Registry for various reasons: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Assumes the original encoding is UTF-16LE. ASCII strings and strings in other encodings will be corrupted by this transformation. </p>
@@ -92,15 +92,15 @@ description: "virt-win-reg – Export and merge Windows Registry entries from a 
 <p> The following Registry keys are supported: </p>
 <dl>
 <dt>&quot;HKEY_LOCAL_MACHINE\SAM&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;HKEY_LOCAL_MACHINE\SECURITY&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;HKEY_LOCAL_MACHINE\SOFTWARE&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;HKEY_LOCAL_MACHINE\SYSTEM&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;HKEY_USERS\.DEFAULT&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;HKEY_USERS\SID <code>&quot;</dt>
 <dd> <p> where </code><i></i><i>SID</i><i></i> is a Windows User SID (eg. <code>&quot;S-1-5-18&quot;</code>). </p>
  </dd>

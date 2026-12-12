@@ -19,29 +19,29 @@ description: "fcoemon – Open-FCoE service daemon"
 <p> During runtime, <code>fcoemon</code> will monitor network and <code>lldpad</code> events for the relevant Ethernet interfaces and perform appropriate actions (create, destroy, enable, disable) on the FCoE instances. <code>fcoemon</code> also provides a client interface via which the <code>fcoeadm</code> utility is able to issue commands. </p>
 <p> Installation of the <i>fcoe-utils</i> package will set up an <i>fcoe</i> service which will control the execution of the <code>fcoemon</code> daemon.</p>
 <h2>Options</h2>
-<p><code>-f</code>, <code>&#8211;foreground</code></p>
+<p><code>-f</code>, <code>--foreground</code></p>
 <dl>
 <dd>Run <code>fcoemon</code> in the foreground.</dd></dl>
-<p> <code>-d</code>, <code>&#8211;debug</code></p>
+<p> <code>-d</code>, <code>--debug</code></p>
 <dl>
 <dd>Enable debugging messages.</dd></dl>
-<p> <code>-l</code>, <code>&#8211;legacy</code></p>
+<p> <code>-l</code>, <code>--legacy</code></p>
 <dl>
 <dd>Force fcoemon to use the legacy /sys/module/libfcoe/parameters/ interface. The default is to use the newer /sys/bus/fcoe/ interfaces if they are available.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;syslog</code></p>
+<p> <code>-s</code>, <code>--syslog</code></p>
 <dl>
 <dd>Use syslogd for logging. The default behavior is to log to stdout and stderr.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Show help message with basic usage instructions</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
 <dd>Show the version of the <code>fcoemon</code> command.</dd></dl>
 <h2>Terminology</h2>
 <p><i>DCB</i></p>
 <dl>
 <dd>Data Center Bridging A set of Ethernet enhancement standards developed by the IEEE 802.1 Working Group.</dd></dl>
-<p> &nbsp;<wbr></p>
+<p> &nbsp;</p>
 <dl>
 <dd>See <a rel="nofollow" href="http://www.ieee802.org/1/pages/dcbridges.html">http://www.ieee802.org/1/pages/dcbridges.html</a> for more information.</dd></dl>
 <p> <i>DCBX</i></p>
@@ -101,9 +101,9 @@ dcbtool sc ethX app:fcoe e:1 &lt;-- enable App:FCoE on the interface</pre>
 <p> Once these configuration steps have been performed, use <code>fcoeadm</code> to query the status of the FCoE instances.</p>
 <h2>Files</h2>
 <h3>/etc/fcoe/config</h3>
-<p>This is the primary configuration file for the <code>fcoe</code> system service. The default options in this file are: <code>DEBUG=&quot;no&quot;</code> and <code>USE_SYSLOG=&quot;yes&quot;</code>. The former is used to enable debugging messages from the fcoe service script and <code>fcoemon</code> (via the <code>&#8211;debug</code> option). The latter is to indicate if the log messages are to be output to the system log (via the <code>&#8211;syslog</code> option). <code>SUPPORTED_DRIVERS</code> is the list of drivers to automatically load during fcoe service start. Any changes to this file will require a restart of the <code>fcoe</code> service.</p>
+<p>This is the primary configuration file for the <code>fcoe</code> system service. The default options in this file are: <code>DEBUG=&quot;no&quot;</code> and <code>USE_SYSLOG=&quot;yes&quot;</code>. The former is used to enable debugging messages from the fcoe service script and <code>fcoemon</code> (via the <code>--debug</code> option). The latter is to indicate if the log messages are to be output to the system log (via the <code>--syslog</code> option). <code>SUPPORTED_DRIVERS</code> is the list of drivers to automatically load during fcoe service start. Any changes to this file will require a restart of the <code>fcoe</code> service.</p>
 <h3>/etc/sysconfig/fcoe</h3>
-<p>On systemd-enabled systems, this is the primary configuration file used for the <code>fcoe</code> system service. Add <code>&#8211;debug</code> to <code>FCOEMON_OPTS</code> to enable debug log messages. Any changes to this file will require a restart of the <code>fcoe</code> service.</p>
+<p>On systemd-enabled systems, this is the primary configuration file used for the <code>fcoe</code> system service. Add <code>--debug</code> to <code>FCOEMON_OPTS</code> to enable debug log messages. Any changes to this file will require a restart of the <code>fcoe</code> service.</p>
 <h3>/etc/fcoe/cfg-&lt;ifname&gt;</h3>
 <p>These files are read by <code>fcoemon</code> on initialization. They are used to indicate which Ethernet or VLAN interfaces should have FCoE instances created. The option values in this file normally are: <code>FCOE_ENABLE=&quot;yes&quot;</code>, <code>DCB_REQUIRED=&quot;yes&quot;</code>, and <code>AUTO_VLAN=&quot;yes&quot;</code>, though if the variable values are omitted, they default to &quot;no&quot;. </p>
 <p> <i>FCOE_ENABLE</i></p>

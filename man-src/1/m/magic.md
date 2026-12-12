@@ -10,7 +10,7 @@ description: "magic – VLSI layout editor"
 
 <p> magic &#8211; VLSI layout editor </p>
 <h2>SYNOPSIS</h2>
-<p> <code>magic</code> [ <code>-T&nbsp;<wbr></code> <i>technology</i> ] [ <code>-d&nbsp;<wbr></code> <i>device_type</i> ] [ <code>-g&nbsp;<wbr></code> <i>graphics_port</i> ] [ <code>-m&nbsp;<wbr></code> <i>monitor_type</i> ] [ <code>-D</code> ] [ <i>file</i> ] </p>
+<p> <code>magic</code> [ <code>-T&nbsp;</code> <i>technology</i> ] [ <code>-d&nbsp;</code> <i>device_type</i> ] [ <code>-g&nbsp;</code> <i>graphics_port</i> ] [ <code>-m&nbsp;</code> <i>monitor_type</i> ] [ <code>-D</code> ] [ <i>file</i> ] </p>
 <h2>DESCRIPTION</h2>
 <p> Magic is an interactive editor for VLSI layouts that runs under all variants of UNIX, including Mac OS-X and Cygwin. This man page is a reference manual; if you are a first-time user, you should use the Magic tutorials to get acquainted with the system (see the online resources links below). </p>
 <p> Magic uses two windows: one for text and a separate window for displaying layouts. Magic runs under the window system X11 (use under Cygwin requires the presence of an X11 server in Windows; the server that comes packaged with Cygwin works well). The command line switch &quot;-d&quot; can be used to tell Magic which kind of display you are running. Specifically, this is useful to tell magic to use OpenGL graphics instead of plain X11 (&quot;-d OGL&quot;), or to use 24 bit plane graphics instead of 8 bit planes (&quot;-d 24BITS&quot;) if both are available on a video card with overlay support. </p>
@@ -28,8 +28,7 @@ description: "magic – VLSI layout editor"
 <dd> X-windows, version 11. The is the preferred interface. Magic acts as a client to the X window server and interfaces to all graphics terminals supported by the X server.</dd>
 <dt><code>OGL</code></dt>
 <dd> OpenGL graphics running under X11. This is the preferred interface on systems having hardware-accelerated 3D graphics video cards and drivers.</dd>
-<dt>
-</dt><dd> Addition information on Magic&#8217;s X11 driver, including options for .Xdefaults files, may be found in &#8220;Magic Maintainer&#8217;s Manual #4: Using Magic Under X Windows&#8221;.</dd>
+<dd> Addition information on Magic&#8217;s X11 driver, including options for .Xdefaults files, may be found in &#8220;Magic Maintainer&#8217;s Manual #4: Using Magic Under X Windows&#8221;.</dd>
 <dt><code>XWIND</code></dt>
 <dd> Simply another name for the X11 driver.</dd></dl>
 </dl>
@@ -105,8 +104,7 @@ description: "magic – VLSI layout editor"
 <dt><i>direction</i> [<i>distance</i>]</dt>
 <dd> Move the box <i>distance</i> units in <i>direction</i>, which may be one of <code>left</code>, <code>right</code>, <code>up</code>, or <code>down</code>. <i>Distance</i> defaults to the width of the box if <i>direction</i> is <code>right</code> or <code>left</code>, and to the height of the box if <i>direction</i> is <code>up</code> or <code>down</code>.</dd>
 <dt><code>width [</code><i>size</i>]</dt>
-<dd>
-</dd><dt><code>height [</code><i>size</i>]</dt>
+<dt><code>height [</code><i>size</i>]</dt>
 <dd> Set the box to the width or height indicated. If <i>size</i> is not specified the width or height is reported.</dd>
 <dt><i>x1 y1 x2 y2</i></dt>
 <dd> Move the box to the coordinates specified (these are in edit cell coordinates if the edit cell is in the window under the cursor; otherwise these are in the root coordinates of the window). <i>x1</i> and <i>y1</i> are the coordinates of the lower left corner of the box, while <i>x2</i> and <i>y2</i> are the upper right corner. The coordinates must all be integers.</dd></dl>
@@ -162,9 +160,8 @@ description: "magic – VLSI layout editor"
 <dt><code>clockwise </code>[<i>degrees</i>]</dt>
 <dd> Rotate the selection by <code>90</code>, <code>180</code> or <code>270</code> degrees. After the rotation, the lower-left corner of the selection&#8217;s bounding box will be in the same place as the lower-left corner of the bounding box before the rotation. <i>Degrees</i> defaults to <code>90</code>. If the box is in the same window as the selection, it is rotated too. Only material in the edit cell is affected.</dd>
 <dt><code>copy </code>[<i>direction </i>[<i>amount</i>]]</dt>
-<dd>
-</dd><dt><code>copy to </code><i>x y</i></dt>
-<dd> If no arguments are given, a copy of the selection is picking up at the point lying underneath the box lower-left corner, and placed so that this point lies at the cursor position. If <i>direction</i> is given, it must be a Manhattan direction (e.g. <code>north</code>, see the &#8220;DIRECTIONS&#8221; section below). The copy of the selection is moved in that direction by <i>amount</i>. If the box is in the same window as the selection, it is moved too. <i>Amount</i> defaults to <code>1</code>. The second form of the command behaves as though the cursor were pointing to (<i>x, y</i>) in the edit cell; a copy of the selection is picked up by the point beneath the lower-left corner of the box and placed so that this point lies at (<i>x</i>,<i>&nbsp;<wbr>y</i>).</dd>
+<dt><code>copy to </code><i>x y</i></dt>
+<dd> If no arguments are given, a copy of the selection is picking up at the point lying underneath the box lower-left corner, and placed so that this point lies at the cursor position. If <i>direction</i> is given, it must be a Manhattan direction (e.g. <code>north</code>, see the &#8220;DIRECTIONS&#8221; section below). The copy of the selection is moved in that direction by <i>amount</i>. If the box is in the same window as the selection, it is moved too. <i>Amount</i> defaults to <code>1</code>. The second form of the command behaves as though the cursor were pointing to (<i>x, y</i>) in the edit cell; a copy of the selection is picked up by the point beneath the lower-left corner of the box and placed so that this point lies at (<i>x</i>,<i>&nbsp;y</i>).</dd>
 <dt><code>corner </code><i>direction1 direction2 </i>[layers]</dt>
 <dd> This command is similar to <code>fill</code>, except that it generates L-shaped wires that travel across the box first in <i>direction1</i> and then in <i>direction2</i>. For example, <code>corner north east</code> finds all paint under the bottom edge of the box and extends it up to the top of the box and then across to the right side of the box, generating neat corners at the top of the box. The box should be at least as tall as it is wide for this command to work correctly. <i>Direction1</i> and <i>direction2</i> must be Manhattan directions (see the section DIRECTIONS below) and must be orthogonal to each other. If <i>layers</i> is specified then only those layers are used; otherwise all layers are considered.</dd>
 <dt><code>delete</code></dt>
@@ -197,7 +194,7 @@ description: "magic – VLSI layout editor"
 <dd> Recheck the area underneath the box and print out the reason for each violation found. Since this command causes a recheck, the box should normally be placed around a small area (such as an error area).</dd></dl>
 </dl>
 <dt><code>dump </code><i>cellName </i>[<code>child</code><i> refPointC</i>] [<code>parent</code><i> refPointP</i>]</dt>
-<dd> Copy the contents of cell <i>cellName</i> into the edit cell so that <i>refPointC</i> in the child is positioned at point <i>refPointP</i> in the edit cell. The reference points can either be the name of a label, in which case the lower-left corner of the label&#8217;s box is used as the reference point, or as a pair of numbers giving the (<i>x</i>,&nbsp;<wbr><i>y</i>) coordinates of a point explicitly. If <i>refPointC</i> is not specified, the lower-left corner of <i>cellName</i> cell is used. If <i>refPointP</i> is not specified, the lower-left corner of the box tool is used (the box must be in a window on the edit cell). After this command completes, the new information is selected.</dd>
+<dd> Copy the contents of cell <i>cellName</i> into the edit cell so that <i>refPointC</i> in the child is positioned at point <i>refPointP</i> in the edit cell. The reference points can either be the name of a label, in which case the lower-left corner of the label&#8217;s box is used as the reference point, or as a pair of numbers giving the (<i>x</i>,&nbsp;<i>y</i>) coordinates of a point explicitly. If <i>refPointC</i> is not specified, the lower-left corner of <i>cellName</i> cell is used. If <i>refPointP</i> is not specified, the lower-left corner of the box tool is used (the box must be in a window on the edit cell). After this command completes, the new information is selected.</dd>
 <dt><code>edit</code></dt>
 <dd> Make the selected cell the edit cell, and edit it in context. The edit cell is normally displayed in brighter colors than other cells (see the <code>see</code> command to change this). If more than one cell is selected, or if the selected cell is an array, the cursor position is used to select one of those cells as the new edit cell. Generally, Magic commands modify only the current edit cell.</dd>
 <dt><code>erase </code>[<i>layers</i>]</dt>
@@ -213,8 +210,7 @@ description: "magic – VLSI layout editor"
 <dt><code>extract cell </code><i>name</i></dt>
 <dd> Extract only the currently selected cell, placing the output in the file <i>name</i>. If more than one cell is selected, this command uses the upper-leftmost one.</dd>
 <dt><code>extract do </code>[ <i>option</i> ]</dt>
-<dd>
-</dd><dt><code>extract no </code><i>option</i></dt>
+<dt><code>extract no </code><i>option</i></dt>
 <dd> Enable or disable various options governing how the extractor will work. Use <code>:extract do</code> with no arguments to print a list of available options and their current settings. When the <code>adjust</code> option is enabled, the extractor will compute compensating capacitance and resistance whenever cells overlap or abut; if disabled, the extractor will not compute these adjustments but will run faster. If <code>capacitance</code> is enabled, node capacitances to substrate (perimeter and area) are computed; otherwise, all node capacitances are set to zero. Similarly, <code>resistance</code> governs whether or not node resistances are computed. The <code>coupling</code> option controls whether coupling capacitances are computed or not; if disabled, flat extraction is significantly faster than if coupling capacitance computation is enabled. Finally, the <code>length</code> option determines whether or not pathlengths in the root cell are computed (see <code>extract length</code> below).</dd>
 <dt><code>extract help</code></dt>
 <dd> Prints a short synopsis of all the <code>extract</code> command options.</dd>
@@ -232,7 +228,7 @@ description: "magic – VLSI layout editor"
 <dd> The extractor always reports fatal errors. This command controls the types of warnings that are reported. <i>Option</i> may be one of the following: <code>dup</code>, to warn about two or more unconnected nodes in the same cell that have the same name, <code>fets</code>, to warn about transistors with fewer than the minimum number of terminals, and <code>labels</code>, to warn when nodes are not labeled in the area of cell overlap. In addition, <code>all</code> may be used to refer to all warnings. If a warning is preceded by <code>no</code>, it is disabled. To disable all warnings, use &#8220;<code>extract warn no all</code>&#8221;. To see which warning options are in effect, use &#8220;<code>extract warn</code>&#8221;.</dd></dl>
 </dl>
 <dt><code>extresist [</code><i>cell</i> [<i>threshold</i>] ]</dt>
-<dd> Postprocessor for improving on the resistance calculation performed by the circuit extractor. To use this command, you first have to extract the design rooted at <i>cell</i> with <code>:extract&nbsp;<wbr></code><i>cell</i>, and then flatten the design using <i><a href="/docs/linux/man/1-ext2sim/">ext2sim</a></i>(1), producing the files <i>cell</i><code>.sim</code> and <i>cell</i><code>.nodes</code>. Then run <code>:extresist</code><i>&nbsp;<wbr>cell</i> to produce a file, <i>cell</i><code>.res.ext</code>, containing differences between the network described by the <code>.ext</code> files produced the first time around, and a new network that incorporates explicit two-point resistors where appropriate (see below). This file may be appended to <i>cell</i><code>.ext</code>, and then <i>ext2sim</i>run for a second time, to produce a new network with explicit resistors. The <i>threshold</i> parameter is used to control which nodes are turned into resistor networks: any node whose total resistance exceeds <i>threshold</i> times the smallest on-resistance of any transistor connected to that node will be approximated as a resistor network.</dd>
+<dd> Postprocessor for improving on the resistance calculation performed by the circuit extractor. To use this command, you first have to extract the design rooted at <i>cell</i> with <code>:extract&nbsp;</code><i>cell</i>, and then flatten the design using <i><a href="/docs/linux/man/1-ext2sim/">ext2sim</a></i>(1), producing the files <i>cell</i><code>.sim</code> and <i>cell</i><code>.nodes</code>. Then run <code>:extresist</code><i>&nbsp;cell</i> to produce a file, <i>cell</i><code>.res.ext</code>, containing differences between the network described by the <code>.ext</code> files produced the first time around, and a new network that incorporates explicit two-point resistors where appropriate (see below). This file may be appended to <i>cell</i><code>.ext</code>, and then <i>ext2sim</i>run for a second time, to produce a new network with explicit resistors. The <i>threshold</i> parameter is used to control which nodes are turned into resistor networks: any node whose total resistance exceeds <i>threshold</i> times the smallest on-resistance of any transistor connected to that node will be approximated as a resistor network.</dd>
 <dt><code>feedback </code><i>option</i> [<i>args</i>]</dt>
 <dd> Examine feedback information that is created by several of the Magic commands to report problems or highlight certain things for users. <i>Option</i> and <i>args</i> are used in the following ways:</dd>
 <dl>
@@ -263,8 +259,7 @@ description: "magic – VLSI layout editor"
 <dl>
 <dl>
 <dt><code>garoute channel </code>[<i>type</i>]</dt>
-<dd>
-</dd><dt><code>garoute channel </code><i>xlo ylo xhi yhi </i>[<i>type]</i></dt>
+<dt><code>garoute channel </code><i>xlo ylo xhi yhi </i>[<i>type]</i></dt>
 <dd> Define a channel. If <i>xlo</i>, <i>ylo</i>, <i>xhi</i>, and <i>yhi</i> are provided, they are interpreted as the coordinates of the lower-left and upper-right of the bounding box for the channel respectively. Otherwise, the coordinates of the box are used. The boundary of each channel is adjusted inward to lie halfway between routing grid lines if it does not lie there already; if the channel is adjusted, a warning message is printed. The channel defined is an ordinary routing channel if <i>type</i> is not specified; such channels are identical to those used by the router of the <code>route</code> command. If <i>type</i> is given, it must be either <code>h</code> or <code>v</code>. The channel thereby created will be a <i>river-routing</i> channel inside which only left-to-right routes are possible (&#8220;<code>h</code>&#8221;) or top-to-bottom (&#8220;<code>v</code>&#8221;). Unlike a normal channel, a river-routing channel may contain terminals in its interior.</dd>
 <dt><code>garoute generate</code><i> type </i>[<i>file</i>]</dt>
 <dd> Provides a primitive form of channel decomposition for regular structures such as gate-array or standard-cell layouts. Generates a collection of <code>garoute channel</code> commands, either to the standard output, or to <i>file</i> if the latter is specified. The <i>type</i> parameter must be either <code>h</code> or <code>v</code>. The entire area contained within the box is turned into routing channels. Each cell inside this area has its bounding box computed for purposes of routing by looking only at those layers considered to be &#8220;obstacles&#8221; to routing (see &#8220;Tutorial #7: Netlists and Routing&#8221; for details). The bounding box just computed is then extended all the way to the sides of the area of the box tool, vertically if <i>type</i> is <code>h</code> or horizontally if <i>type</i> is <code>v</code>. This extended area is then marked as belonging to a river-routing channel of type <i>type</i>; adjacent channels of this type are merged into a single channel. After all cells are processed, the areas not marked as being river-routing channels are output as normal channels.</dd>
@@ -280,14 +275,12 @@ description: "magic – VLSI layout editor"
 <dd> The opposite of <code>garoute nowarn</code>, this command instructs the router to leave feedback if it is not possible to route to all of the places where a terminal appears when a terminal has more than one location, even if not all of those locations are actually selected for routing by the global router.</dd></dl>
 </dl>
 <dt><code>getcell </code><i>cellName </i>[<code>child</code><i> refPointC</i>] [<code>parent</code><i> refPointP</i>]</dt>
-<dd> This command adds a child cell instance to the edit cell. The instance refers to the cell <i>cellName</i>; it is positioned so that <i>refPointC</i> in the child is at point <i>refPointP</i> in the edit cell. The reference points can either be the name of a label, in which case the lower-left corner of the label&#8217;s box is used as the reference point, or as a pair of numbers giving the (<i>x</i>,&nbsp;<wbr><i>y</i>) coordinates of a point explicitly. If <i>refPointC</i> is not specified, the lower-left corner of <i>cellName</i> cell is used. If <i>refPointP</i> is not specified, the lower-left corner of the box tool is used (the box must be in a window on the edit cell). The new subcell is selected. The difference between this command and <code>dump</code> is that <code>dump</code> copies the contents of the cell, while <code>getcell</code> simply makes a reference to the original cell. <i>Cellname</i> must not be the edit cell or one of its ancestors.</dd>
+<dd> This command adds a child cell instance to the edit cell. The instance refers to the cell <i>cellName</i>; it is positioned so that <i>refPointC</i> in the child is at point <i>refPointP</i> in the edit cell. The reference points can either be the name of a label, in which case the lower-left corner of the label&#8217;s box is used as the reference point, or as a pair of numbers giving the (<i>x</i>,&nbsp;<i>y</i>) coordinates of a point explicitly. If <i>refPointC</i> is not specified, the lower-left corner of <i>cellName</i> cell is used. If <i>refPointP</i> is not specified, the lower-left corner of the box tool is used (the box must be in a window on the edit cell). The new subcell is selected. The difference between this command and <code>dump</code> is that <code>dump</code> copies the contents of the cell, while <code>getcell</code> simply makes a reference to the original cell. <i>Cellname</i> must not be the edit cell or one of its ancestors.</dd>
 <dt><code>getnode </code>[<code>alias on</code> | <code>alias off</code>]</dt>
-<dd>
-</dd><dt><code>getnode </code>[<code>abort </code>[<i>str</i>]]</dt>
+<dt><code>getnode </code>[<code>abort </code>[<i>str</i>]]</dt>
 <dd> Getnode prints out the node names (used by the extractor) for all selected paint. If aliasing turned on, getnode prints all the names it finds for a given node. It may not print every name that exists, however. When turned off, it just prints one name. The abort option allows the user to tell getnode that it is not important to completely search nodes that have certain names. For example, <code>getnode abort Vdd</code> will tell getnode not to continue searching the node if it determines that one of its names is Vdd. A <code>getnode abort</code>, without a string argument, will erase the list of names previously created by calling <code>getnode abort</code> with string arguments. Getnode can be safely aborted at any time by typing the interrupt character, usually ^C. See <i>Tutorial #11: Using IRSIM and RSIM with Magic</i> for more information on this command.</dd>
 <dt><code>grid </code>[<i>xSpacing</i> [<i>ySpacing </i>[<i>xOrigin yOrigin</i>]]]</dt>
-<dd>
-</dd><dt><code>grid off</code></dt>
+<dt><code>grid off</code></dt>
 <dd> If no arguments are given, a one-unit grid is toggled on or off in the window underneath the cursor. <code>Grid off</code> always turns the grid off, regardless of whether it was on or off previously. If numerical arguments are given, the arguments determine the grid spacing and origin for the window under the cursor. In its most general form, <code>grid</code> takes four integer arguments. <code>XOrigin</code> and <code>yOrigin</code> specify an origin for the grid: horizontal and vertical grid lines will pass through this point. <code>XSpacing</code> and <code>ySpacing</code> determine the number of units between adjacent grid lines. If <code>xOrigin</code> and <code>yOrigin</code> are omitted, they default to 0. If <code>ySpacing</code> is also omitted, the xSpacing value is used for both spacings. Grid parameters will be retained for a window until explicitly changed by another <i>grid</i> command. When the grid is displayed, a solid box is drawn to show the origin of the edit cell.</dd>
 <dt><code>identify </code><i>instance_id</i></dt>
 <dd> Set the instance identifier of the selected cell use to <i>instance_id</i>. <i>Instance_id</i> must be unique among all instance identifiers in the parent of the selected cell. Initially, Magic guarantees uniqueness of identifiers by giving each cell an initial identifier consisting of the cell definition name followed by an underscore and a small integer.</dd>
@@ -341,9 +334,8 @@ description: "magic – VLSI layout editor"
 <dt><code>load </code>[<i>file</i>]</dt>
 <dd> Load the cell hierarchy rooted at <i>file</i><code>.mag</code> into the window underneath the cursor. If no <i>file</i> is supplied, a new unnamed cell is created. The root cell of the hierarchy is made the edit cell unless there is already an edit cell in a different window.</dd>
 <dt><code>move </code>[<i>direction </i>[<i>amount</i>]]</dt>
-<dd>
-</dd><dt><code>move to </code><i>x y</i></dt>
-<dd> If no arguments are given, the selection is picked up by the point underneath the lower-left corner of the box and moved so that this point lies at the cursor location. If <i>direction</i> is given, it must be a Manhattan direction (e.g. <code>north</code>). The selection is moved in that direction by <i>amount</i>. If the box is in the same window as the selection, it is moved too. <i>Amount</i> defaults to 1. Selected material that is not in the edit cell, is not affected. The second form of the command is as though the cursor were pointing to (<i>x, y</i>) in the edit cell; the selection is picked up by the point beneath the lower-left corner of the box and moved so that this point lies at (<i>x</i>,<i>&nbsp;<wbr>y</i>).</dd>
+<dt><code>move to </code><i>x y</i></dt>
+<dd> If no arguments are given, the selection is picked up by the point underneath the lower-left corner of the box and moved so that this point lies at the cursor location. If <i>direction</i> is given, it must be a Manhattan direction (e.g. <code>north</code>). The selection is moved in that direction by <i>amount</i>. If the box is in the same window as the selection, it is moved too. <i>Amount</i> defaults to 1. Selected material that is not in the edit cell, is not affected. The second form of the command is as though the cursor were pointing to (<i>x, y</i>) in the edit cell; the selection is picked up by the point beneath the lower-left corner of the box and moved so that this point lies at (<i>x</i>,<i>&nbsp;y</i>).</dd>
 <dt><code>paint </code><i>layers</i></dt>
 <dd> The area underneath the box is painted in <i>layers</i>.</dd>
 <dt><code>path </code>[<i>searchpath</i>]</dt>
@@ -387,8 +379,7 @@ description: "magic – VLSI layout editor"
 <dd> Generate a raster file describing all the the information underneath the box in a format suitable for printing on Versatec black-and-white or color printers, and spool the file for printing. See the plot parameters above for information about the parameters that are used to control Versatec plotting. <i>Size</i> is used to scale the plot: a scalefactor is chosen so that the area of the box is <i>size</i> inches across on the printed page. <i>Size</i> defaults to the width of the printer. <i>Layers</i> selects which layers (including labels and subcells) to plot; it defaults to everything visible on the screen.</dd></dl>
 </dl>
 <dt><code>plow </code><i>direction</i> [<i>layers</i>]</dt>
-<dd>
-</dd><dt><code>plow </code><i>option</i> [<i>args</i>]</dt>
+<dt><code>plow </code><i>option</i> [<i>args</i>]</dt>
 <dd> The first form of this command invokes the plowing operation to stretch and/or compact a cell. <i>Direction</i> is a Manhattan direction. <i>Layers</i> is an optional collection of mask layers, which defaults to <code>*</code>. One of the edges of the box is treated as a plow and dragged to the opposite edge of the box (e.g. the left edge is used as the plow when <code>plow right</code> is invoked). All edges on <i>layers</i> that lie in the plow&#8217;s path are pushed ahead of it, and they push other edges ahead of them to maintain design rules, connectivity, and transistor and contact sizes. Subcells are moved in their entirety without being modified internally. Any mask information overlapping a subcell moved by plowing is also moved by the same amount. <i>Option</i> and <i>args</i> are used in the following ways:</dd>
 <dl>
 <dl>
@@ -396,9 +387,8 @@ description: "magic – VLSI layout editor"
 <dd> The box specifies the area that may be modified by plowing. This area is highlighted with a pale stipple outline. Subsequent plows are not allowed to modify any area outside that specified by the box; if they do, the distance the plow moves is reduced by an amount sufficient to insure that no geometry outside the boundary gets affected.</dd>
 <dt><code>plow help</code></dt>
 <dd> Prints a short synopsis of all the <code>plow</code> command options.</dd>
-<dt><code>plow horizon</code><i>&nbsp;<wbr>n</i></dt>
-<dd>
-</dd><dt><code>plow horizon</code></dt>
+<dt><code>plow horizon</code><i>&nbsp;n</i></dt>
+<dt><code>plow horizon</code></dt>
 <dd> The first form sets the plowing jog horizon to <i>n</i> units. The second form simply prints the value of the jog horizon. Every time plowing considers introducing a jog in a piece of material, it looks up and down that piece of material for a distance equal to the jog horizon. If it finds an existing jog within this distance, it uses it. Only if no jog is found within the jog horizon does plowing introduce one of its own. A jog horizon of zero means that plowing will always introduce new jogs where needed. A jog horizon of infinity (<code>plow nojogs</code>) means that plowing will not introduce any new jogs of its own.</dd>
 <dt><code>plow jogs</code></dt>
 <dd> Re-enable jog insertion with a horizon of 0. This command is equivalent to <code>plow horizon 0</code>.</dd>
@@ -446,8 +436,7 @@ description: "magic – VLSI layout editor"
 </dl>
 <dt><code>rsim </code>[<i>options</i>] [<i>filename</i>]</dt>
 <dd> Runs rsim under Magic. See <i>Tutorial #11: Using IRSIM and RSIM with Magic</i> for more information on what options and files are required by rsim. Normally, IRSIM requires a parameter file for the technology and a <code>.sim</code> file describing the circuit.</dd>
-<dt>
-</dt><dd> The <code>rsim</code> command without any options can be used to interact with a previously-started rsim. Type <code>rsim</code> and you will see the rsim prompt. To get back to magic, type <code>q</code>.</dd>
+<dd> The <code>rsim</code> command without any options can be used to interact with a previously-started rsim. Type <code>rsim</code> and you will see the rsim prompt. To get back to magic, type <code>q</code>.</dd>
 <dt><code>save </code>[<i>name</i>]</dt>
 <dd> Save the edit cell on disk. If the edit cell is currently the &#8220;(UNNAMED)&#8221; cell, <i>name</i> must be specified; in this case the edit cell is renamed to <i>name</i> as well as being saved in the file <i>name</i>.<code>mag</code>. Otherwise, <i>name</i> is optional. If specified, the edit cell is saved in the file <i>name</i>.<code>mag</code>; otherwise, it is saved in the file from which it was originally read.</dd>
 <dt><code>see </code><i>option</i></dt>
@@ -495,8 +484,7 @@ description: "magic – VLSI layout editor"
 <dt><code>simcmd </code><i>cmd</i></dt>
 <dd> Sends the command <i>cmd</i> to rsim for execution. See <i>Tutorial #11: Using IRSIM and RSIM with Magic</i> for more information.</dd>
 <dt><code>snap </code>[<code>on</code>]</dt>
-<dd>
-</dd><dt><code>snap </code>[<code>off</code>]</dt>
+<dt><code>snap </code>[<code>off</code>]</dt>
 <dd> Control whether the box and point are snapped to the grid selected for the windows in which they appear (the grid was set by the <code>grid</code> command), or to the standard 1&#215;1 grid. The default is for snapping to be <code>off</code>, i.e., snapping to a 1&#215;1 grid. With no arguments, <code>snap</code> prints whether snapping is enabled or not.</dd>
 <dt><code>startrsim </code>[<i>options</i>] [<i>filename</i>]</dt>
 <dd> Similar to the <code>rsim</code> command, except it returns to Magic as soon as rsim is started. See <i>Tutorial #11: Using IRSIM and RSIM with Magic</i> for more information.</dd>
@@ -561,8 +549,7 @@ description: "magic – VLSI layout editor"
 <dd> Send a <i>command</i> to the window client named by <i>type</i>. The result is just as if <i>command</i> had been typed in a window of type <i>type</i>. See <code>specialopen</code>, below, for the allowable types of windows.</dd>
 <dt><code>setpoint [</code><i>x y</i> [<i>windowID</i>]]</dt>
 <dd> Fakes the location of the cursor up until after the next interactive command. Without arguments, just prints out the current point location. This command is normally invoked only from command scripts.</dd>
-<dt>
-</dt><dd> If <i>windowID</i> is given, then the point is assumed to be in that window&#8217;s screen coordinate system rather than absolute screen coordinates.</dd>
+<dd> If <i>windowID</i> is given, then the point is assumed to be in that window&#8217;s screen coordinate system rather than absolute screen coordinates.</dd>
 <dt><code>sleep </code><i>n</i></dt>
 <dd> Causes Magic to go to sleep for <i>n</i> seconds.</dd>
 <dt><code>source </code><i>filename</i></dt>
@@ -666,7 +653,7 @@ description: "magic – VLSI layout editor"
 <dd> Label layer.</dd>
 <dt><code>subcell</code></dt>
 <dd> Subcell layer.</dd></dl>
-<p> Layer masks may be formed by constructing comma-separated lists of individual layer names. The individual layer names may be abbreviated, as long as the abbreviations are unique. For example, to indicate polysilicon and n-diffusion, use <code>poly,ndiff</code> or <code>ndiff,poly</code>. The special character <code>&#8211;</code> causes all subsequent layers to be subtracted from the layer mask. For example, <code>*-p</code> means &#8220;all layers but polysilicon&#8221;. The special character <code>+</code> reverses the effect of a previous <code>&#8211;</code>; all subsequent layers are once again added to the layer mask. </p>
+<p> Layer masks may be formed by constructing comma-separated lists of individual layer names. The individual layer names may be abbreviated, as long as the abbreviations are unique. For example, to indicate polysilicon and n-diffusion, use <code>poly,ndiff</code> or <code>ndiff,poly</code>. The special character <code>--</code> causes all subsequent layers to be subtracted from the layer mask. For example, <code>*-p</code> means &#8220;all layers but polysilicon&#8221;. The special character <code>+</code> reverses the effect of a previous <code>--</code>; all subsequent layers are once again added to the layer mask. </p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-ext2sim/">ext2sim</a>(1), <a href="/docs/linux/man/1-ext2spice/">ext2spice</a>(1), <a href="/docs/linux/man/5-cmap/">cmap</a>(5), <a href="/docs/linux/man/5-dstyle/">dstyle</a>(5), <a href="/docs/linux/man/5-ext/">ext</a>(5), <a href="/docs/linux/man/5-sim/">sim</a>(5), <a href="/docs/linux/man/5-glyphs/">glyphs</a>(5), <a href="/docs/linux/man/5-magic/">magic</a>(5), <a href="/docs/linux/man/5-displays/">displays</a>(5), <a href="/docs/linux/man/5-net/">net</a>(5) </p>
 <p> Online documentation can be found at the following URLs:<br/>

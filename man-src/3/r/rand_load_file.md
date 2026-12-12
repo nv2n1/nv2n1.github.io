@@ -22,7 +22,7 @@ description: "RAND crypto functions –"
 <p> int <code>RAND_write_file</code> (const char *filename) </p>
 <p> const char * <code>RAND_file_name</code> (char *filename, size_t size) </p>
 <h2>Detailed Description</h2>
-<p>See the <code>RAND &#8211; random number</code> for description and examples.</p>
+<p>See the <code>RAND -- random number</code> for description and examples.</p>
 <h2>Function Documentation</h2>
 <h3>void RAND_add (const void *indata, size_tsize, doubleentropi)</h3>
 <p>Seed that random number generator. Secret material can securely be feed into the function, they will never be returned. </p>

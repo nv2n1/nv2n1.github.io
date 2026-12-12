@@ -4,6 +4,7 @@ name: "withfloatinglegfirstdate"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-withfloatinglegfirstdate/"
+description: "QuantLib::MakeCms - helper class for instantiating CMS"
 ---
 
 QuantLib::MakeCms - helper class for instantiating CMS 

@@ -16,23 +16,23 @@ description: "pinfo – curses based lynx-style info browser"
 <p> When the search for info pages fails, man is called with the infopage argument, and it&#8217;s output is parsed by pinfo. This means that when you don&#8217;t have the appropriate info page, but have a man page instead; the man page will be viewed. </p>
 <p> When no <i>infopage</i> is specified, the default `dir&#8217; page is shown. </p>
 <p> Supported options are </p>
-<p> <code>-h,</code> <code>&#8211;help</code> &#8211; print help information and exit. </p>
-<p> <code>-v,</code> <code>&#8211;version</code> &#8211; print version information and exit. </p>
-<p> <code>-m,</code> <code>&#8211;manual</code> &#8211; uses manual page instead of info by default. (pinfo -m could be used as a manual pager). <code>Warning</code>: Everything what follows this option is passed to the `<i>man</i>&#8216; program. Don&#8217;t be confused if pinfo options, which followed `<code>-m</code>&#8216; don&#8217;t work. When using this option, pinfo does not parse the info options as usual! It invokes the man part of program. </p>
+<p> <code>-h,</code> <code>--help</code> &#8211; print help information and exit. </p>
+<p> <code>-v,</code> <code>--version</code> &#8211; print version information and exit. </p>
+<p> <code>-m,</code> <code>--manual</code> &#8211; uses manual page instead of info by default. (pinfo -m could be used as a manual pager). <code>Warning</code>: Everything what follows this option is passed to the `<i>man</i>&#8216; program. Don&#8217;t be confused if pinfo options, which followed `<code>-m</code>&#8216; don&#8217;t work. When using this option, pinfo does not parse the info options as usual! It invokes the man part of program. </p>
 <p> You can also call the man function of pinfo in another way. When pinfo is called with an argv[0] (the program file name), which contains the word &#8216;man&#8217; in it&#8217;s name, the man functions are enabled automatically. </p>
 <p> Previously there was a symlink to pinfo, called pman, but I had to remove it from the distribution, since it&#8217;s name was in conflict with some other utility. Anyway, you can feel free to create such a link if you wish. </p>
-<p> <code>-r,</code> <code>&#8211;raw-filename</code> &#8211; uses a raw filename first (i.e. the name which you specified as <i>infopage</i> is considered to be a real file in the specified location). </p>
-<p> <code>-f,</code> <code>&#8211;file</code> synonym for -r. </p>
-<p> <code>-a,</code> <code>&#8211;apropos</code> &#8211; if this is set, apropos is called when no man or info page could be found. </p>
-<p> <code>-p,</code> <code>&#8211;plain-apropos</code> &#8211; if this is set, call only apropos. </p>
-<p> <code>-c,</code> <code>&#8211;cut-man-headers</code> &#8211; if this is set, man parsing code will try to cut out the repeated man headers. Use with care. ;) </p>
-<p> <code>-s,</code> <code>&#8211;squeeze-lines</code>&#8211; cut empty lines from manual pages. This option enables auto cutting of every repeated newline in a manual page. </p>
-<p> <code>-d,</code> <code>&#8211;dont-handle-without-tag-table</code> &#8211; don&#8217;t display texinfo pages without tag table. </p>
-<p> <code>-t,</code> <code>&#8211;force-manual-tag-table</code>&#8211; forces manual detection of tag table. This allows you to view info pages, which may be corrupted. (as i.e. version of jed&#8217;s pages, shipped with RH5.0). The tag table corruption usually appears in that the info links, which you follow, move you to quite unexpected nodes. </p>
-<p> <code>&#8211;node=</code><i>nodename</i><code>,</code> <code>&#8211;node </code><i>nodename</i>&#8211; Go to the node `<i>nodename</i>&#8216; of info file. Since 0.6.7 it is also possible to specify nodes as in standalone info via file names, like `(gcc)Introduction&#8217;. </p>
-<p> <code>&#8211;rcfile=</code><i>filename</i><code>,</code> <code>&#8211;rcfile </code><i>filename</i>&#8211; Use alternate configuration file. </p>
-<p> <code>&#8211;long-manual-links,</code> <code>-l</code>&#8211; Use long link names in manuals. On some systems the manual hierarchy is divided into subsections like `3ncurses&#8217;, etc, while on other systems all belongs to section `3&#8242;. If this option is what your system is like, feel free to use it. </p>
-<p> <code>&#8211;clear-at-exit,</code> <code>-x</code>&#8211; Clear screen at exit. </p>
+<p> <code>-r,</code> <code>--raw-filename</code> &#8211; uses a raw filename first (i.e. the name which you specified as <i>infopage</i> is considered to be a real file in the specified location). </p>
+<p> <code>-f,</code> <code>--file</code> synonym for -r. </p>
+<p> <code>-a,</code> <code>--apropos</code> &#8211; if this is set, apropos is called when no man or info page could be found. </p>
+<p> <code>-p,</code> <code>--plain-apropos</code> &#8211; if this is set, call only apropos. </p>
+<p> <code>-c,</code> <code>--cut-man-headers</code> &#8211; if this is set, man parsing code will try to cut out the repeated man headers. Use with care. ;) </p>
+<p> <code>-s,</code> <code>--squeeze-lines</code>&#8211; cut empty lines from manual pages. This option enables auto cutting of every repeated newline in a manual page. </p>
+<p> <code>-d,</code> <code>--dont-handle-without-tag-table</code> &#8211; don&#8217;t display texinfo pages without tag table. </p>
+<p> <code>-t,</code> <code>--force-manual-tag-table</code>&#8211; forces manual detection of tag table. This allows you to view info pages, which may be corrupted. (as i.e. version of jed&#8217;s pages, shipped with RH5.0). The tag table corruption usually appears in that the info links, which you follow, move you to quite unexpected nodes. </p>
+<p> <code>--node=</code><i>nodename</i><code>,</code> <code>--node </code><i>nodename</i>&#8211; Go to the node `<i>nodename</i>&#8216; of info file. Since 0.6.7 it is also possible to specify nodes as in standalone info via file names, like `(gcc)Introduction&#8217;. </p>
+<p> <code>--rcfile=</code><i>filename</i><code>,</code> <code>--rcfile </code><i>filename</i>&#8211; Use alternate configuration file. </p>
+<p> <code>--long-manual-links,</code> <code>-l</code>&#8211; Use long link names in manuals. On some systems the manual hierarchy is divided into subsections like `3ncurses&#8217;, etc, while on other systems all belongs to section `3&#8242;. If this option is what your system is like, feel free to use it. </p>
+<p> <code>--clear-at-exit,</code> <code>-x</code>&#8211; Clear screen at exit. </p>
 <p> The options are handled by GNU getopt, so you can here (as in other programs) abbreviate the option names to the minimal number of characters by which the options differ. </p>
 <p> Warning! If you do not have getopt, these options will not work! </p>
 <h2>DEFAULT KEYS WHEN BROWSING INFO FILE</h2>
@@ -231,30 +231,18 @@ SAFE-GROUP=nobody
 <dl>
 <dl>
 <dt><code>KEY_BREAK</code></dt>
-<dd>
-</dd><dt><code>KEY_DOWN</code></dt>
-<dd>
-</dd><dt><code>KEY_UP</code></dt>
-<dd>
-</dd><dt><code>KEY_LEFT</code></dt>
-<dd>
-</dd><dt><code>KEY_RIGHT</code></dt>
-<dd>
-</dd><dt><code>KEY_DOWN</code></dt>
-<dd>
-</dd><dt><code>KEY_HOME</code></dt>
-<dd>
-</dd><dt><code>KEY_BACKSPACE</code></dt>
-<dd>
-</dd><dt><code>KEY_NPAGE</code></dt>
-<dd>
-</dd><dt><code>KEY_PPAGE</code></dt>
-<dd>
-</dd><dt><code>KEY_END</code> [Note: this works probably <code>ONLY</code> with Linux ncurses]</dt>
-<dd>
-</dd><dt><code>KEY_F(x)</code></dt>
-<dd>
-</dd><dt><code>KEY_CTRL(&#8216;c&#8217;)</code></dt>
+<dt><code>KEY_DOWN</code></dt>
+<dt><code>KEY_UP</code></dt>
+<dt><code>KEY_LEFT</code></dt>
+<dt><code>KEY_RIGHT</code></dt>
+<dt><code>KEY_DOWN</code></dt>
+<dt><code>KEY_HOME</code></dt>
+<dt><code>KEY_BACKSPACE</code></dt>
+<dt><code>KEY_NPAGE</code></dt>
+<dt><code>KEY_PPAGE</code></dt>
+<dt><code>KEY_END</code> [Note: this works probably <code>ONLY</code> with Linux ncurses]</dt>
+<dt><code>KEY_F(x)</code></dt>
+<dt><code>KEY_CTRL(&#8216;c&#8217;)</code></dt>
 <dd> &#8211; this assigns the key value to a <i>ctrl+c</i> combination. <i>c</i> may be any letter you wish.</dd>
 <dt><code>KEY_ALT(&#8216;c&#8217;)</code></dt>
 <dd> &#8211; this assigns the key value to a <i>alt+c</i> combination. <i>c</i> may be any letter you wish. If <i>alt</i> key won&#8217;t work, you may use <i>ESC+key</i> combination.</dd>

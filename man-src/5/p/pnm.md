@@ -4,6 +4,7 @@ name: "pnm"
 section: "5"
 letter: "p"
 url: "/docs/linux/man/5-pnm/"
+description: "pnm - portable anymap file format"
 ---
 
 pnm - portable anymap file format

@@ -4,6 +4,7 @@ name: "stdchronotzdb_listendstdchronotzdb_listcend"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronotzdb_listendstdchronotzdb_listcend/"
+description: "std::chrono::tzdb_list::end,std::chrono::tzdb_list::cend - std::chrono::tzdb_list::end,std::chrono::tzdb_list::cend"
 ---
 
 std::chrono::tzdb_list::end,std::chrono::tzdb_list::cend - std::chrono::tzdb_list::end,std::chrono::tzdb_list::cend

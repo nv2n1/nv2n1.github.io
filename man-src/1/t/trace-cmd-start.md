@@ -28,6 +28,5 @@ description: "trace-cmd-start – start the Ftrace Linux kernel tracer without r
 <dt> 1.</dt>
 <dd> rostedt [at] goodmis.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:rostedt [at] goodmis.org</dd></dl>
+<dd> mailto:rostedt [at] goodmis.org</dd></dl>
 </dl>

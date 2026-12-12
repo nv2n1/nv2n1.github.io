@@ -4,6 +4,7 @@ name: "withnexttolastdate"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-withnexttolastdate/"
+description: "QuantLib::MakeCapFloor - helper class"
 ---
 
 QuantLib::MakeCapFloor - helper class 

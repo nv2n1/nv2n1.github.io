@@ -20,7 +20,7 @@ Returns the distribution parameters with which the distribution was constructed.
 <p>1) The value of the a parameter.<br/>
 2) The value of the b parameter. </p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets or sets the distribution parameter object<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets or sets the distribution parameter object<br/>
 param <i>(public member function)</i> </p>
 <h2>External links</h2>
 <p>* Scale_parameter. From Wikipedia.<br/>

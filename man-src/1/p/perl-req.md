@@ -9,19 +9,18 @@ description: "perl.req – list requirements for Perl scripts and libraries"
 
 <p>perl.req &#8211; list requirements for Perl scripts and libraries </p>
 <h2>Synopsis</h2>
-<p><code>perl.req</code> [<code>-h</code>|<code>&#8211;help</code>] [<code>-v</code>|<code>&#8211;verbose</code>] [<code>-m</code>|<code>&#8211;method</code>=<i>strict</i>|<i>normal</i>|<i>relaxed</i>] [<i></i><i>FILE</i><i></i>&#8230;]</p>
+<p><code>perl.req</code> [<code>-h</code>|<code>--help</code>] [<code>-v</code>|<code>--verbose</code>] [<code>-m</code>|<code>--method</code>=<i>strict</i>|<i>normal</i>|<i>relaxed</i>] [<i></i><i>FILE</i><i></i>&#8230;]</p>
 <h2>Description</h2>
 <p><code>perl.req</code> calculates prerequisites for each Perl source <i>file</i> specified on a command line; alternatively, a list of files is obtained from standard input, one file per line. <tt>&quot;use&quot;</tt>, <tt>&quot;require&quot;</tt> and <tt>&quot;do&quot;</tt> statements are processed. The output of perl.req is suitable for automatic dependency tracking (e.g. for RPM packaging). </p>
 <p> For example, <i>/usr/lib/perl5/File/Temp.pm</i> requires, in particular, <tt>&quot;perl(Fcntl.pm) &gt;= 1.030&quot;</tt> (as of perl-5.8.6). </p>
 <p> <code>perl.req</code> is basically a wrapper for B::PerlReq Perl compiler backend.</p>
 <h2>Options</h2>
 <dl COMPACT>
-<dt><code>-m</code>, <code>&#8211;method</code>=<i>method</i></dt>
+<dt><code>-m</code>, <code>--method</code>=<i>method</i></dt>
 <dd>Use particular <i>method</i> for dependency tracking. Alternatively, RPM_PERL_REQ_METHOD environement variable can be used to set the method. </dd>
 <p> The following methods are available:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>strict</code></dt>
 <dd>Search thoroughly and list all requirements. In particular, list platform-specific (non-UNIX) requirements and requirements found inside <tt>&quot;eval&quot;</tt> blocks.</dd>
 <dt><code>normal</code> (default)</dt>
@@ -30,8 +29,8 @@ description: "perl.req – list requirements for Perl scripts and libraries"
 <dd>Enable relaxed mode. That is, tolerate B::PerlReq failures; in addition to normal method, skip conditional requirements (e.g. <tt>&quot;require&quot;</tt> statements inside subroutines); skip <tt>&quot;do FILE&quot;</tt> statements; list only essential dependencies.</dd></dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+</dl>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Increase verbosity.</dd></dl>
 <h2>Author</h2>
 <p>Written by Alexey Tourbin &lt;at [at] altlinux.org&gt;, based on an earlier version by Ken Estes &lt;kestes [at] staff.mail.com&gt;, with contributions from Mikhail Zabaluev &lt;mhz [at] altlinux.org&gt;.</p>

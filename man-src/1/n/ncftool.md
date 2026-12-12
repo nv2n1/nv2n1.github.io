@@ -14,24 +14,20 @@ description: "ncftool – Network configuration tool"
 <h2>DESCRIPTION</h2>
 <p> ncftool is a command line utility to configure networking. It can be invoked with no arguments to bring up the interactive ncftool shell. Alternatively a command and optional arguments can be specified to have ncftool execute the command non-interactively.</p>
 <h2>COMMANDS</h2>
-<h3><code>list [&#8211;macs] [&#8211;all] [&#8211;inactive]</code></h3>
+<h3><code>list [--macs] [--all] [--inactive]</code></h3>
 <p> List the currently configured toplevel network interfaces</p>
 <dl>
-<dt><code>[&#8211;macs]</code> &#8211; show MAC addresses</dt>
-<dd>
-</dd><dt><code>[&#8211;all]</code> &#8211; show all (up &amp; down) interfaces</dt>
-<dd>
-</dd><dt><code>[&#8211;inactive]</code> &#8211; show only inactive (down) interfaces</dt>
-<dd></dd></dl>
-<h3><code>dumpxml [&#8211;mac] [&#8211;live] name</code></h3>
+<dt><code>[--macs]</code> &#8211; show MAC addresses</dt>
+<dt><code>[--all]</code> &#8211; show all (up &amp; down) interfaces</dt>
+<dt><code>[--inactive]</code> &#8211; show only inactive (down) interfaces</dt>
+</dl>
+<h3><code>dumpxml [--mac] [--live] name</code></h3>
 <p> Dump the XML description of an interface</p>
 <dl>
-<dt><code>[&#8211;mac]</code> &#8211; interpret the name as MAC address</dt>
-<dd>
-</dd><dt><code>[&#8211;live]</code> &#8211; include information about the live interface</dt>
-<dd>
-</dd><dt><code>name</code> &#8211; the name of the interface</dt>
-<dd></dd></dl>
+<dt><code>[--mac]</code> &#8211; interpret the name as MAC address</dt>
+<dt><code>[--live]</code> &#8211; include information about the live interface</dt>
+<dt><code>name</code> &#8211; the name of the interface</dt>
+</dl>
 <h3><code>define xmlfile</code></h3>
 <p> Define an interface from the specified XML file.</p>
 <h3><code>undefine iface</code></h3>

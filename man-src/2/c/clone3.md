@@ -5,6 +5,7 @@ name: "clone3"
 section: "2"
 letter: "c"
 url: "/docs/linux/man/2-clone3/"
+description: "clone, __clone2, clone3 - create a child process"
 ---
 
 clone, __clone2, clone3 - create a child process 
@@ -60,24 +61,24 @@ long clone3(struct clone_args *cl_args, size_t size);
  The <i>cl_args</i> argument of <b>clone3</b>() is a structure of the following form: 
 
  struct clone_args { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 flags;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Flags bit mask&nbsp;*/ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 pidfd;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Where to store PID file descriptor 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(<i>pid_t&nbsp;*</i>)&nbsp;*/ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 child_tid;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Where to store child TID, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;in child's memory&nbsp;(<i>pid_t&nbsp;*</i>)&nbsp;*/ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 parent_tid;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Where to store child TID, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;in parent's memory&nbsp;(<i>int&nbsp;*</i>)&nbsp;*/ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 exit_signal;&nbsp;<wbr>&nbsp;/*&nbsp;Signal to deliver to parent on 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;child termination&nbsp;*/ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 stack;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Pointer to lowest byte of stack&nbsp;*/ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 stack_size;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Size of stack&nbsp;*/ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 tls;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Location of new TLS&nbsp;*/ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 set_tid;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Pointer to a&nbsp;<i>pid_t</i>&nbsp;array 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 5.5)&nbsp;*/ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 set_tid_size;&nbsp;/*&nbsp;Number of elements in&nbsp;<i>set_tid</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 5.5)&nbsp;*/ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 cgroup;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;File descriptor for target cgroup 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;of child&nbsp;(since Linux 5.7)&nbsp;*/ }; 
+&nbsp;&nbsp;&nbsp;&nbsp;u64 flags;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Flags bit mask&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;u64 pidfd;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Where to store PID file descriptor 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<i>pid_t&nbsp;*</i>)&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;u64 child_tid;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Where to store child TID, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in child's memory&nbsp;(<i>pid_t&nbsp;*</i>)&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;u64 parent_tid;&nbsp;&nbsp;&nbsp;/*&nbsp;Where to store child TID, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in parent's memory&nbsp;(<i>int&nbsp;*</i>)&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;u64 exit_signal;&nbsp;&nbsp;/*&nbsp;Signal to deliver to parent on 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;child termination&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;u64 stack;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Pointer to lowest byte of stack&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;u64 stack_size;&nbsp;&nbsp;&nbsp;/*&nbsp;Size of stack&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;u64 tls;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Location of new TLS&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;u64 set_tid;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Pointer to a&nbsp;<i>pid_t</i>&nbsp;array 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 5.5)&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;u64 set_tid_size;&nbsp;/*&nbsp;Number of elements in&nbsp;<i>set_tid</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 5.5)&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;u64 cgroup;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;File descriptor for target cgroup 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of child&nbsp;(since Linux 5.7)&nbsp;*/ }; 
 
  The <i>size</i> argument that is supplied to <b>clone3</b>() should be initialized to the size of this structure. (The existence of the <i>size</i> argument permits future extensions to the <i>clone_args</i> structure.) 
 
@@ -91,8 +92,7 @@ long clone3(struct clone_args *cl_args, size_t size);
 
  The following table shows the equivalence between the arguments of <b>clone</b>() and the fields in the <i>clone_args</i> argument supplied to <b>clone3</b>():
 <dl>
-<dt>
-</dt><dd> <table> <tr VALIGN=top><td><b>clone()</b></td><td><b>clone3()</b></td><td><b>Notes</b>
+<dd> <table> <tr VALIGN=top><td><b>clone()</b></td><td><b>clone3()</b></td><td><b>Notes</b>
 </td></tr> <tr VALIGN=top><td></td><td><i>cl_args</i> field</td><td>
 </td></tr> <tr VALIGN=top><td><i>flags &amp; ~0xff</i></td><td><i>flags</i></td><td>For most flags; details below
 </td></tr> <tr VALIGN=top><td><i>parent_tid</i></td><td><i>pidfd</i></td><td>See CLONE_PIDFD
@@ -119,8 +119,7 @@ long clone3(struct clone_args *cl_args, size_t size);
 
  To create a process with the following PIDs in a PID namespace hierarchy:
 <dl>
-<dt>
-</dt><dd> <table> <tr VALIGN=top><td><b>PID NS level</b></td><td><b>Requested PID</b></td><td><b>Notes</b>
+<dd> <table> <tr VALIGN=top><td><b>PID NS level</b></td><td><b>Requested PID</b></td><td><b>Notes</b>
 </td></tr> <tr VALIGN=top><td>0</td><td>31496</td><td>Outermost PID namespace
 </td></tr> <tr VALIGN=top><td>1</td><td>42</td><td>
 </td></tr> <tr VALIGN=top><td>2</td><td>7</td><td>Innermost PID namespace
@@ -153,26 +152,20 @@ long clone3(struct clone_args *cl_args, size_t size);
 </dt><dd> Store the child thread ID at the location pointed to by <i>child_tid</i> (<b>clone</b>()) or <i>cl_args.child_tid</i> (<b>clone3</b>()) in the child's memory. The store operation completes before the clone call returns control to user space in the child process. (Note that the store operation may not have completed before the clone call returns in the parent process, which will be relevant if the <b>CLONE_VM</b> flag is also employed.)
 </dd><dt><b>CLONE_CLEAR_SIGHAND</b> (since Linux 5.5)
 </dt><dd> By default, signal dispositions in the child thread are the same as in the parent. If this flag is specified, then all signals that are handled in the parent are reset to their default dispositions (<b>SIG_DFL</b>) in the child.
-</dd><dt>
-</dt><dd> Specifying this flag together with <b>CLONE_SIGHAND</b> is nonsensical and disallowed.
+</dd><dd> Specifying this flag together with <b>CLONE_SIGHAND</b> is nonsensical and disallowed.
 </dd><dt><b>CLONE_DETACHED</b> (historical)
 </dt><dd> For a while (during the Linux 2.5 development series) there was a <b>CLONE_DETACHED</b> flag, which caused the parent not to receive a signal when the child terminated. Ultimately, the effect of this flag was subsumed under the <b>CLONE_THREAD</b> flag and by the time Linux 2.6.0 was released, this flag had no effect. Starting in Linux 2.6.2, the need to give this flag together with <b>CLONE_THREAD</b> disappeared.
-</dd><dt>
-</dt><dd> This flag is still defined, but it is usually ignored when calling <b>clone</b>(). However, see the description of <b>CLONE_PIDFD</b> for some exceptions.
+</dd><dd> This flag is still defined, but it is usually ignored when calling <b>clone</b>(). However, see the description of <b>CLONE_PIDFD</b> for some exceptions.
 </dd><dt><b>CLONE_FILES</b> (since Linux 2.0)
 </dt><dd> If <b>CLONE_FILES</b> is set, the calling process and the child process share the same file descriptor table. Any file descriptor created by the calling process or by the child process is also valid in the other process. Similarly, if one of the processes closes a file descriptor, or changes its associated flags (using the <b><a HREF="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) <b>F_SETFD</b> operation), the other process is also affected. If a process sharing a file descriptor table calls <b><a HREF="/docs/linux/man/2-execve/">execve</a></b>(2), its file descriptor table is duplicated (unshared).
-</dd><dt>
-</dt><dd> If <b>CLONE_FILES</b> is not set, the child process inherits a copy of all file descriptors opened in the calling process at the time of the clone call. Subsequent operations that open or close file descriptors, or change file descriptor flags, performed by either the calling process or the child process do not affect the other process. Note, however, that the duplicated file descriptors in the child refer to the same open file descriptions as the corresponding file descriptors in the calling process, and thus share file offsets and file status flags (see <b><a HREF="/docs/linux/man/2-open/">open</a></b>(2)).
+</dd><dd> If <b>CLONE_FILES</b> is not set, the child process inherits a copy of all file descriptors opened in the calling process at the time of the clone call. Subsequent operations that open or close file descriptors, or change file descriptor flags, performed by either the calling process or the child process do not affect the other process. Note, however, that the duplicated file descriptors in the child refer to the same open file descriptions as the corresponding file descriptors in the calling process, and thus share file offsets and file status flags (see <b><a HREF="/docs/linux/man/2-open/">open</a></b>(2)).
 </dd><dt><b>CLONE_FS</b> (since Linux 2.0)
 </dt><dd> If <b>CLONE_FS</b> is set, the caller and the child process share the same filesystem information. This includes the root of the filesystem, the current working directory, and the umask. Any call to <b><a HREF="/docs/linux/man/2-chroot/">chroot</a></b>(2), <b><a HREF="/docs/linux/man/2-chdir/">chdir</a></b>(2), or <b><a HREF="/docs/linux/man/2-umask/">umask</a></b>(2) performed by the calling process or the child process also affects the other process.
-</dd><dt>
-</dt><dd> If <b>CLONE_FS</b> is not set, the child process works on a copy of the filesystem information of the calling process at the time of the clone call. Calls to <b><a HREF="/docs/linux/man/2-chroot/">chroot</a></b>(2), <b><a HREF="/docs/linux/man/2-chdir/">chdir</a></b>(2), or <b><a HREF="/docs/linux/man/2-umask/">umask</a></b>(2) performed later by one of the processes do not affect the other process.
+</dd><dd> If <b>CLONE_FS</b> is not set, the child process works on a copy of the filesystem information of the calling process at the time of the clone call. Calls to <b><a HREF="/docs/linux/man/2-chroot/">chroot</a></b>(2), <b><a HREF="/docs/linux/man/2-chdir/">chdir</a></b>(2), or <b><a HREF="/docs/linux/man/2-umask/">umask</a></b>(2) performed later by one of the processes do not affect the other process.
 </dd><dt><b>CLONE_INTO_CGROUP</b> (since Linux 5.7)
 </dt><dd> By default, a child process is placed in the same version 2 cgroup as its parent. The <b>CLONE_INTO_CGROUP</b> flag allows the child process to be created in a different version 2 cgroup. (Note that <b>CLONE_INTO_CGROUP</b> has effect only for version 2 cgroups.)
-</dd><dt>
-</dt><dd> In order to place the child process in a different cgroup, the caller specifies <b>CLONE_INTO_CGROUP</b> in <i>cl_args.flags</i> and passes a file descriptor that refers to a version 2 cgroup in the <i>cl_args.cgroup</i> field. (This file descriptor can be obtained by opening a cgroup v2 directory using either the <b>O_RDONLY</b> or the <b>O_PATH</b> flag.) Note that all of the usual restrictions (described in <b><a HREF="/docs/linux/man/7-cgroups/">cgroups</a></b>(7)) on placing a process into a version 2 cgroup apply.
-</dd><dt>
-</dt><dd> Among the possible use cases for <b>CLONE_INTO_CGROUP</b> are the following:
+</dd><dd> In order to place the child process in a different cgroup, the caller specifies <b>CLONE_INTO_CGROUP</b> in <i>cl_args.flags</i> and passes a file descriptor that refers to a version 2 cgroup in the <i>cl_args.cgroup</i> field. (This file descriptor can be obtained by opening a cgroup v2 directory using either the <b>O_RDONLY</b> or the <b>O_PATH</b> flag.) Note that all of the usual restrictions (described in <b><a HREF="/docs/linux/man/7-cgroups/">cgroups</a></b>(7)) on placing a process into a version 2 cgroup apply.
+</dd><dd> Among the possible use cases for <b>CLONE_INTO_CGROUP</b> are the following:
 </dd><dl>
 <dl>
 <dt>*
@@ -185,66 +178,44 @@ long clone3(struct clone_args *cl_args, size_t size);
 
 <dt><b>CLONE_IO</b> (since Linux 2.6.25)
 </dt><dd> If <b>CLONE_IO</b> is set, then the new process shares an I/O context with the calling process. If this flag is not set, then (as with <b><a HREF="/docs/linux/man/2-fork/">fork</a></b>(2)) the new process has its own I/O context.
-</dd><dt>
-</dt><dd> The I/O context is the I/O scope of the disk scheduler (i.e., what the I/O scheduler uses to model scheduling of a process's I/O). If processes share the same I/O context, they are treated as one by the I/O scheduler. As a consequence, they get to share disk time. For some I/O schedulers, if two processes share an I/O context, they will be allowed to interleave their disk access. If several threads are doing I/O on behalf of the same process (<b><a HREF="/docs/linux/man/3-aio_read/">aio_read</a></b>(3), for instance), they should employ <b>CLONE_IO</b> to get better I/O performance.
-</dd><dt>
-</dt><dd> If the kernel is not configured with the <b>CONFIG_BLOCK</b> option, this flag is a no-op.
+</dd><dd> The I/O context is the I/O scope of the disk scheduler (i.e., what the I/O scheduler uses to model scheduling of a process's I/O). If processes share the same I/O context, they are treated as one by the I/O scheduler. As a consequence, they get to share disk time. For some I/O schedulers, if two processes share an I/O context, they will be allowed to interleave their disk access. If several threads are doing I/O on behalf of the same process (<b><a HREF="/docs/linux/man/3-aio_read/">aio_read</a></b>(3), for instance), they should employ <b>CLONE_IO</b> to get better I/O performance.
+</dd><dd> If the kernel is not configured with the <b>CONFIG_BLOCK</b> option, this flag is a no-op.
 </dd><dt><b>CLONE_NEWCGROUP</b> (since Linux 4.6)
 </dt><dd> Create the process in a new cgroup namespace. If this flag is not set, then (as with <b><a HREF="/docs/linux/man/2-fork/">fork</a></b>(2)) the process is created in the same cgroup namespaces as the calling process.
-</dd><dt>
-</dt><dd> For further information on cgroup namespaces, see <b><a HREF="/docs/linux/man/7-cgroup_namespaces/">cgroup_namespaces</a></b>(7).
-</dd><dt>
-</dt><dd> Only a privileged process (<b>CAP_SYS_ADMIN</b>) can employ <b>CLONE_NEWCGROUP</b>.
+</dd><dd> For further information on cgroup namespaces, see <b><a HREF="/docs/linux/man/7-cgroup_namespaces/">cgroup_namespaces</a></b>(7).
+</dd><dd> Only a privileged process (<b>CAP_SYS_ADMIN</b>) can employ <b>CLONE_NEWCGROUP</b>.
 </dd><dt><b>CLONE_NEWIPC</b> (since Linux 2.6.19)
 </dt><dd> If <b>CLONE_NEWIPC</b> is set, then create the process in a new IPC namespace. If this flag is not set, then (as with <b><a HREF="/docs/linux/man/2-fork/">fork</a></b>(2)), the process is created in the same IPC namespace as the calling process.
-</dd><dt>
-</dt><dd> For further information on IPC namespaces, see <b><a HREF="/docs/linux/man/7-ipc_namespaces/">ipc_namespaces</a></b>(7).
-</dd><dt>
-</dt><dd> Only a privileged process (<b>CAP_SYS_ADMIN</b>) can employ <b>CLONE_NEWIPC</b>. This flag can't be specified in conjunction with <b>CLONE_SYSVSEM</b>.
+</dd><dd> For further information on IPC namespaces, see <b><a HREF="/docs/linux/man/7-ipc_namespaces/">ipc_namespaces</a></b>(7).
+</dd><dd> Only a privileged process (<b>CAP_SYS_ADMIN</b>) can employ <b>CLONE_NEWIPC</b>. This flag can't be specified in conjunction with <b>CLONE_SYSVSEM</b>.
 </dd><dt><b>CLONE_NEWNET</b> (since Linux 2.6.24)
 </dt><dd> (The implementation of this flag was completed only by about kernel version 2.6.29.)
-</dd><dt>
-</dt><dd> If <b>CLONE_NEWNET</b> is set, then create the process in a new network namespace. If this flag is not set, then (as with <b><a HREF="/docs/linux/man/2-fork/">fork</a></b>(2)) the process is created in the same network namespace as the calling process.
-</dd><dt>
-</dt><dd> For further information on network namespaces, see <b><a HREF="/docs/linux/man/7-network_namespaces/">network_namespaces</a></b>(7).
-</dd><dt>
-</dt><dd> Only a privileged process (<b>CAP_SYS_ADMIN</b>) can employ <b>CLONE_NEWNET</b>.
+</dd><dd> If <b>CLONE_NEWNET</b> is set, then create the process in a new network namespace. If this flag is not set, then (as with <b><a HREF="/docs/linux/man/2-fork/">fork</a></b>(2)) the process is created in the same network namespace as the calling process.
+</dd><dd> For further information on network namespaces, see <b><a HREF="/docs/linux/man/7-network_namespaces/">network_namespaces</a></b>(7).
+</dd><dd> Only a privileged process (<b>CAP_SYS_ADMIN</b>) can employ <b>CLONE_NEWNET</b>.
 </dd><dt><b>CLONE_NEWNS</b> (since Linux 2.4.19)
 </dt><dd> If <b>CLONE_NEWNS</b> is set, the cloned child is started in a new mount namespace, initialized with a copy of the namespace of the parent. If <b>CLONE_NEWNS</b> is not set, the child lives in the same mount namespace as the parent.
-</dd><dt>
-</dt><dd> For further information on mount namespaces, see <b><a HREF="/docs/linux/man/7-namespaces/">namespaces</a></b>(7) and <b><a HREF="/docs/linux/man/7-mount_namespaces/">mount_namespaces</a></b>(7).
-</dd><dt>
-</dt><dd> Only a privileged process (<b>CAP_SYS_ADMIN</b>) can employ <b>CLONE_NEWNS</b>. It is not permitted to specify both <b>CLONE_NEWNS</b> and <b>CLONE_FS</b> in the same clone call.
+</dd><dd> For further information on mount namespaces, see <b><a HREF="/docs/linux/man/7-namespaces/">namespaces</a></b>(7) and <b><a HREF="/docs/linux/man/7-mount_namespaces/">mount_namespaces</a></b>(7).
+</dd><dd> Only a privileged process (<b>CAP_SYS_ADMIN</b>) can employ <b>CLONE_NEWNS</b>. It is not permitted to specify both <b>CLONE_NEWNS</b> and <b>CLONE_FS</b> in the same clone call.
 </dd><dt><b>CLONE_NEWPID</b> (since Linux 2.6.24)
 </dt><dd> If <b>CLONE_NEWPID</b> is set, then create the process in a new PID namespace. If this flag is not set, then (as with <b><a HREF="/docs/linux/man/2-fork/">fork</a></b>(2)) the process is created in the same PID namespace as the calling process.
-</dd><dt>
-</dt><dd> For further information on PID namespaces, see <b><a HREF="/docs/linux/man/7-namespaces/">namespaces</a></b>(7) and <b><a HREF="/docs/linux/man/7-pid_namespaces/">pid_namespaces</a></b>(7).
-</dd><dt>
-</dt><dd> Only a privileged process (<b>CAP_SYS_ADMIN</b>) can employ <b>CLONE_NEWPID</b>. This flag can't be specified in conjunction with <b>CLONE_THREAD</b> or <b>CLONE_PARENT</b>.
+</dd><dd> For further information on PID namespaces, see <b><a HREF="/docs/linux/man/7-namespaces/">namespaces</a></b>(7) and <b><a HREF="/docs/linux/man/7-pid_namespaces/">pid_namespaces</a></b>(7).
+</dd><dd> Only a privileged process (<b>CAP_SYS_ADMIN</b>) can employ <b>CLONE_NEWPID</b>. This flag can't be specified in conjunction with <b>CLONE_THREAD</b> or <b>CLONE_PARENT</b>.
 </dd><dt><b>CLONE_NEWUSER</b>
 </dt><dd> (This flag first became meaningful for <b>clone</b>() in Linux 2.6.23, the current <b>clone</b>() semantics were merged in Linux 3.5, and the final pieces to make the user namespaces completely usable were merged in Linux 3.8.)
-</dd><dt>
-</dt><dd> If <b>CLONE_NEWUSER</b> is set, then create the process in a new user namespace. If this flag is not set, then (as with <b><a HREF="/docs/linux/man/2-fork/">fork</a></b>(2)) the process is created in the same user namespace as the calling process.
-</dd><dt>
-</dt><dd> For further information on user namespaces, see <b><a HREF="/docs/linux/man/7-namespaces/">namespaces</a></b>(7) and <b><a HREF="/docs/linux/man/7-user_namespaces/">user_namespaces</a></b>(7).
-</dd><dt>
-</dt><dd> Before Linux 3.8, use of <b>CLONE_NEWUSER</b> required that the caller have three capabilities: <b>CAP_SYS_ADMIN</b>, <b>CAP_SETUID</b>, and <b>CAP_SETGID</b>. Starting with Linux 3.8, no privileges are needed to create a user namespace.
-</dd><dt>
-</dt><dd> This flag can't be specified in conjunction with <b>CLONE_THREAD</b> or <b>CLONE_PARENT</b>. For security reasons, <b>CLONE_NEWUSER</b> cannot be specified in conjunction with <b>CLONE_FS</b>.
+</dd><dd> If <b>CLONE_NEWUSER</b> is set, then create the process in a new user namespace. If this flag is not set, then (as with <b><a HREF="/docs/linux/man/2-fork/">fork</a></b>(2)) the process is created in the same user namespace as the calling process.
+</dd><dd> For further information on user namespaces, see <b><a HREF="/docs/linux/man/7-namespaces/">namespaces</a></b>(7) and <b><a HREF="/docs/linux/man/7-user_namespaces/">user_namespaces</a></b>(7).
+</dd><dd> Before Linux 3.8, use of <b>CLONE_NEWUSER</b> required that the caller have three capabilities: <b>CAP_SYS_ADMIN</b>, <b>CAP_SETUID</b>, and <b>CAP_SETGID</b>. Starting with Linux 3.8, no privileges are needed to create a user namespace.
+</dd><dd> This flag can't be specified in conjunction with <b>CLONE_THREAD</b> or <b>CLONE_PARENT</b>. For security reasons, <b>CLONE_NEWUSER</b> cannot be specified in conjunction with <b>CLONE_FS</b>.
 </dd><dt><b>CLONE_NEWUTS</b> (since Linux 2.6.19)
 </dt><dd> If <b>CLONE_NEWUTS</b> is set, then create the process in a new UTS namespace, whose identifiers are initialized by duplicating the identifiers from the UTS namespace of the calling process. If this flag is not set, then (as with <b><a HREF="/docs/linux/man/2-fork/">fork</a></b>(2)) the process is created in the same UTS namespace as the calling process.
-</dd><dt>
-</dt><dd> For further information on UTS namespaces, see <b><a HREF="/docs/linux/man/7-uts_namespaces/">uts_namespaces</a></b>(7).
-</dd><dt>
-</dt><dd> Only a privileged process (<b>CAP_SYS_ADMIN</b>) can employ <b>CLONE_NEWUTS</b>.
+</dd><dd> For further information on UTS namespaces, see <b><a HREF="/docs/linux/man/7-uts_namespaces/">uts_namespaces</a></b>(7).
+</dd><dd> Only a privileged process (<b>CAP_SYS_ADMIN</b>) can employ <b>CLONE_NEWUTS</b>.
 </dd><dt><b>CLONE_PARENT</b> (since Linux 2.3.12)
 </dt><dd> If <b>CLONE_PARENT</b> is set, then the parent of the new child (as returned by <b><a HREF="/docs/linux/man/2-getppid/">getppid</a></b>(2)) will be the same as that of the calling process.
-</dd><dt>
-</dt><dd> If <b>CLONE_PARENT</b> is not set, then (as with <b><a HREF="/docs/linux/man/2-fork/">fork</a></b>(2)) the child's parent is the calling process.
-</dd><dt>
-</dt><dd> Note that it is the parent process, as returned by <b><a HREF="/docs/linux/man/2-getppid/">getppid</a></b>(2), which is signaled when the child terminates, so that if <b>CLONE_PARENT</b> is set, then the parent of the calling process, rather than the calling process itself, will be signaled.
-</dd><dt>
-</dt><dd> The <b>CLONE_PARENT</b> flag can't be used in clone calls by the global init process (PID 1 in the initial PID namespace) and init processes in other PID namespaces. This restriction prevents the creation of multi-rooted process trees as well as the creation of unreapable zombies in the initial PID namespace.
+</dd><dd> If <b>CLONE_PARENT</b> is not set, then (as with <b><a HREF="/docs/linux/man/2-fork/">fork</a></b>(2)) the child's parent is the calling process.
+</dd><dd> Note that it is the parent process, as returned by <b><a HREF="/docs/linux/man/2-getppid/">getppid</a></b>(2), which is signaled when the child terminates, so that if <b>CLONE_PARENT</b> is set, then the parent of the calling process, rather than the calling process itself, will be signaled.
+</dd><dd> The <b>CLONE_PARENT</b> flag can't be used in clone calls by the global init process (PID 1 in the initial PID namespace) and init processes in other PID namespaces. This restriction prevents the creation of multi-rooted process trees as well as the creation of unreapable zombies in the initial PID namespace.
 </dd><dt><b>CLONE_PARENT_SETTID</b> (since Linux 2.5.49)
 </dt><dd> Store the child thread ID at the location pointed to by <i>parent_tid</i> (<b>clone</b>()) or <i>cl_args.parent_tid</i> (<b>clone3</b>()) in the parent's memory. (In Linux 2.5.32-2.5.48 there was a flag <b>CLONE_SETTID</b> that did this.) The store operation completes before the clone call returns control to user space.
 </dd><dt><b>CLONE_PID</b> (Linux 2.0 to 2.5.15)
@@ -259,70 +230,47 @@ long clone3(struct clone_args *cl_args, size_t size);
 </dt><dd> When using <b>clone</b>(), the PID file descriptor is placed at the location pointed to by <i>parent_tid</i>. Since the <i>parent_tid</i> argument is used to return the PID file descriptor, <b>CLONE_PIDFD</b> cannot be used with <b>CLONE_PARENT_SETTID</b> when calling <b>clone</b>().</dd></dl>
 </dl>
 
-<dt>
-</dt><dd> It is currently not possible to use this flag together with <b>CLONE_THREAD.</b> This means that the process identified by the PID file descriptor will always be a thread group leader.
-</dd><dt>
-</dt><dd> If the obsolete <b>CLONE_DETACHED</b> flag is specified alongside <b>CLONE_PIDFD</b> when calling <b>clone</b>(), an error is returned. An error also results if <b>CLONE_DETACHED</b> is specified when calling <b>clone3</b>(). This error behavior ensures that the bit corresponding to <b>CLONE_DETACHED</b> can be reused for further PID file descriptor features in the future.
+<dd> It is currently not possible to use this flag together with <b>CLONE_THREAD.</b> This means that the process identified by the PID file descriptor will always be a thread group leader.
+</dd><dd> If the obsolete <b>CLONE_DETACHED</b> flag is specified alongside <b>CLONE_PIDFD</b> when calling <b>clone</b>(), an error is returned. An error also results if <b>CLONE_DETACHED</b> is specified when calling <b>clone3</b>(). This error behavior ensures that the bit corresponding to <b>CLONE_DETACHED</b> can be reused for further PID file descriptor features in the future.
 </dd><dt><b>CLONE_PTRACE</b> (since Linux 2.2)
 </dt><dd> If <b>CLONE_PTRACE</b> is specified, and the calling process is being traced, then trace the child also (see <b><a HREF="/docs/linux/man/2-ptrace/">ptrace</a></b>(2)).
 </dd><dt><b>CLONE_SETTLS</b> (since Linux 2.5.32)
 </dt><dd> The TLS (Thread Local Storage) descriptor is set to <i>tls</i>.
-</dd><dt>
-</dt><dd> The interpretation of <i>tls</i> and the resulting effect is architecture dependent. On x86, <i>tls</i> is interpreted as a <i>struct user_desc&nbsp;*</i> (see <b><a HREF="/docs/linux/man/2-set_thread_area/">set_thread_area</a></b>(2)). On x86-64 it is the new value to be set for the %fs base register (see the <b>ARCH_SET_FS</b> argument to <b><a HREF="/docs/linux/man/2-arch_prctl/">arch_prctl</a></b>(2)). On architectures with a dedicated TLS register, it is the new value of that register.
-</dd><dt>
-</dt><dd> Use of this flag requires detailed knowledge and generally it should not be used except in libraries implementing threading.
+</dd><dd> The interpretation of <i>tls</i> and the resulting effect is architecture dependent. On x86, <i>tls</i> is interpreted as a <i>struct user_desc&nbsp;*</i> (see <b><a HREF="/docs/linux/man/2-set_thread_area/">set_thread_area</a></b>(2)). On x86-64 it is the new value to be set for the %fs base register (see the <b>ARCH_SET_FS</b> argument to <b><a HREF="/docs/linux/man/2-arch_prctl/">arch_prctl</a></b>(2)). On architectures with a dedicated TLS register, it is the new value of that register.
+</dd><dd> Use of this flag requires detailed knowledge and generally it should not be used except in libraries implementing threading.
 </dd><dt><b>CLONE_SIGHAND</b> (since Linux 2.0)
 </dt><dd> If <b>CLONE_SIGHAND</b> is set, the calling process and the child process share the same table of signal handlers. If the calling process or child process calls <b><a HREF="/docs/linux/man/2-sigaction/">sigaction</a></b>(2) to change the behavior associated with a signal, the behavior is changed in the other process as well. However, the calling process and child processes still have distinct signal masks and sets of pending signals. So, one of them may block or unblock signals using <b><a HREF="/docs/linux/man/2-sigprocmask/">sigprocmask</a></b>(2) without affecting the other process.
-</dd><dt>
-</dt><dd> If <b>CLONE_SIGHAND</b> is not set, the child process inherits a copy of the signal handlers of the calling process at the time of the clone call. Calls to <b><a HREF="/docs/linux/man/2-sigaction/">sigaction</a></b>(2) performed later by one of the processes have no effect on the other process.
-</dd><dt>
-</dt><dd> Since Linux 2.6.0, the <i>flags</i> mask must also include <b>CLONE_VM</b> if <b>CLONE_SIGHAND</b> is specified
+</dd><dd> If <b>CLONE_SIGHAND</b> is not set, the child process inherits a copy of the signal handlers of the calling process at the time of the clone call. Calls to <b><a HREF="/docs/linux/man/2-sigaction/">sigaction</a></b>(2) performed later by one of the processes have no effect on the other process.
+</dd><dd> Since Linux 2.6.0, the <i>flags</i> mask must also include <b>CLONE_VM</b> if <b>CLONE_SIGHAND</b> is specified
 </dd><dt><b>CLONE_STOPPED</b> (since Linux 2.6.0)
 </dt><dd> If <b>CLONE_STOPPED</b> is set, then the child is initially stopped (as though it was sent a <b>SIGSTOP</b> signal), and must be resumed by sending it a <b>SIGCONT</b> signal.
-</dd><dt>
-</dt><dd> This flag was <i>deprecated</i> from Linux 2.6.25 onward, and was <i>removed</i> altogether in Linux 2.6.38. Since then, the kernel silently ignores it without error. Starting with Linux 4.6, the same bit was reused for the <b>CLONE_NEWCGROUP</b> flag.
+</dd><dd> This flag was <i>deprecated</i> from Linux 2.6.25 onward, and was <i>removed</i> altogether in Linux 2.6.38. Since then, the kernel silently ignores it without error. Starting with Linux 4.6, the same bit was reused for the <b>CLONE_NEWCGROUP</b> flag.
 </dd><dt><b>CLONE_SYSVSEM</b> (since Linux 2.5.10)
 </dt><dd> If <b>CLONE_SYSVSEM</b> is set, then the child and the calling process share a single list of System V semaphore adjustment (<i>semadj</i>) values (see <b><a HREF="/docs/linux/man/2-semop/">semop</a></b>(2)). In this case, the shared list accumulates <i>semadj</i> values across all processes sharing the list, and semaphore adjustments are performed only when the last process that is sharing the list terminates (or ceases sharing the list using <b><a HREF="/docs/linux/man/2-unshare/">unshare</a></b>(2)). If this flag is not set, then the child has a separate <i>semadj</i> list that is initially empty.
 </dd><dt><b>CLONE_THREAD</b> (since Linux 2.4.0)
 </dt><dd> If <b>CLONE_THREAD</b> is set, the child is placed in the same thread group as the calling process. To make the remainder of the discussion of <b>CLONE_THREAD</b> more readable, the term &quot;thread&quot; is used to refer to the processes within a thread group.
-</dd><dt>
-</dt><dd> Thread groups were a feature added in Linux 2.4 to support the POSIX threads notion of a set of threads that share a single PID. Internally, this shared PID is the so-called thread group identifier (TGID) for the thread group. Since Linux 2.4, calls to <b><a HREF="/docs/linux/man/2-getpid/">getpid</a></b>(2) return the TGID of the caller.
-</dd><dt>
-</dt><dd> The threads within a group can be distinguished by their (system-wide) unique thread IDs (TID). A new thread's TID is available as the function result returned to the caller, and a thread can obtain its own TID using <b><a HREF="/docs/linux/man/2-gettid/">gettid</a></b>(2).
-</dd><dt>
-</dt><dd> When a clone call is made without specifying <b>CLONE_THREAD</b>, then the resulting thread is placed in a new thread group whose TGID is the same as the thread's TID. This thread is the <i>leader</i> of the new thread group.
-</dd><dt>
-</dt><dd> A new thread created with <b>CLONE_THREAD</b> has the same parent process as the process that made the clone call (i.e., like <b>CLONE_PARENT</b>), so that calls to <b><a HREF="/docs/linux/man/2-getppid/">getppid</a></b>(2) return the same value for all of the threads in a thread group. When a <b>CLONE_THREAD</b> thread terminates, the thread that created it is not sent a <b>SIGCHLD</b> (or other termination) signal; nor can the status of such a thread be obtained using <b><a HREF="/docs/linux/man/2-wait/">wait</a></b>(2). (The thread is said to be <i>detached</i>.)
-</dd><dt>
-</dt><dd> After all of the threads in a thread group terminate the parent process of the thread group is sent a <b>SIGCHLD</b> (or other termination) signal.
-</dd><dt>
-</dt><dd> If any of the threads in a thread group performs an <b><a HREF="/docs/linux/man/2-execve/">execve</a></b>(2), then all threads other than the thread group leader are terminated, and the new program is executed in the thread group leader.
-</dd><dt>
-</dt><dd> If one of the threads in a thread group creates a child using <b><a HREF="/docs/linux/man/2-fork/">fork</a></b>(2), then any thread in the group can <b><a HREF="/docs/linux/man/2-wait/">wait</a></b>(2) for that child.
-</dd><dt>
-</dt><dd> Since Linux 2.5.35, the <i>flags</i> mask must also include <b>CLONE_SIGHAND</b> if <b>CLONE_THREAD</b> is specified (and note that, since Linux 2.6.0, <b>CLONE_SIGHAND</b> also requires <b>CLONE_VM</b> to be included).
-</dd><dt>
-</dt><dd> Signal dispositions and actions are process-wide: if an unhandled signal is delivered to a thread, then it will affect (terminate, stop, continue, be ignored in) all members of the thread group.
-</dd><dt>
-</dt><dd> Each thread has its own signal mask, as set by <b><a HREF="/docs/linux/man/2-sigprocmask/">sigprocmask</a></b>(2).
-</dd><dt>
-</dt><dd> A signal may be process-directed or thread-directed. A process-directed signal is targeted at a thread group (i.e., a TGID), and is delivered to an arbitrarily selected thread from among those that are not blocking the signal. A signal may be process-directed because it was generated by the kernel for reasons other than a hardware exception, or because it was sent using <b><a HREF="/docs/linux/man/2-kill/">kill</a></b>(2) or <b><a HREF="/docs/linux/man/3-sigqueue/">sigqueue</a></b>(3). A thread-directed signal is targeted at (i.e., delivered to) a specific thread. A signal may be thread directed because it was sent using <b><a HREF="/docs/linux/man/2-tgkill/">tgkill</a></b>(2) or <b><a HREF="/docs/linux/man/3-pthread_sigqueue/">pthread_sigqueue</a></b>(3), or because the thread executed a machine language instruction that triggered a hardware exception (e.g., invalid memory access triggering <b>SIGSEGV</b> or a floating-point exception triggering <b>SIGFPE</b>).
-</dd><dt>
-</dt><dd> A call to <b><a HREF="/docs/linux/man/2-sigpending/">sigpending</a></b>(2) returns a signal set that is the union of the pending process-directed signals and the signals that are pending for the calling thread.
-</dd><dt>
-</dt><dd> If a process-directed signal is delivered to a thread group, and the thread group has installed a handler for the signal, then the handler will be invoked in exactly one, arbitrarily selected member of the thread group that has not blocked the signal. If multiple threads in a group are waiting to accept the same signal using <b><a HREF="/docs/linux/man/2-sigwaitinfo/">sigwaitinfo</a></b>(2), the kernel will arbitrarily select one of these threads to receive the signal.
+</dd><dd> Thread groups were a feature added in Linux 2.4 to support the POSIX threads notion of a set of threads that share a single PID. Internally, this shared PID is the so-called thread group identifier (TGID) for the thread group. Since Linux 2.4, calls to <b><a HREF="/docs/linux/man/2-getpid/">getpid</a></b>(2) return the TGID of the caller.
+</dd><dd> The threads within a group can be distinguished by their (system-wide) unique thread IDs (TID). A new thread's TID is available as the function result returned to the caller, and a thread can obtain its own TID using <b><a HREF="/docs/linux/man/2-gettid/">gettid</a></b>(2).
+</dd><dd> When a clone call is made without specifying <b>CLONE_THREAD</b>, then the resulting thread is placed in a new thread group whose TGID is the same as the thread's TID. This thread is the <i>leader</i> of the new thread group.
+</dd><dd> A new thread created with <b>CLONE_THREAD</b> has the same parent process as the process that made the clone call (i.e., like <b>CLONE_PARENT</b>), so that calls to <b><a HREF="/docs/linux/man/2-getppid/">getppid</a></b>(2) return the same value for all of the threads in a thread group. When a <b>CLONE_THREAD</b> thread terminates, the thread that created it is not sent a <b>SIGCHLD</b> (or other termination) signal; nor can the status of such a thread be obtained using <b><a HREF="/docs/linux/man/2-wait/">wait</a></b>(2). (The thread is said to be <i>detached</i>.)
+</dd><dd> After all of the threads in a thread group terminate the parent process of the thread group is sent a <b>SIGCHLD</b> (or other termination) signal.
+</dd><dd> If any of the threads in a thread group performs an <b><a HREF="/docs/linux/man/2-execve/">execve</a></b>(2), then all threads other than the thread group leader are terminated, and the new program is executed in the thread group leader.
+</dd><dd> If one of the threads in a thread group creates a child using <b><a HREF="/docs/linux/man/2-fork/">fork</a></b>(2), then any thread in the group can <b><a HREF="/docs/linux/man/2-wait/">wait</a></b>(2) for that child.
+</dd><dd> Since Linux 2.5.35, the <i>flags</i> mask must also include <b>CLONE_SIGHAND</b> if <b>CLONE_THREAD</b> is specified (and note that, since Linux 2.6.0, <b>CLONE_SIGHAND</b> also requires <b>CLONE_VM</b> to be included).
+</dd><dd> Signal dispositions and actions are process-wide: if an unhandled signal is delivered to a thread, then it will affect (terminate, stop, continue, be ignored in) all members of the thread group.
+</dd><dd> Each thread has its own signal mask, as set by <b><a HREF="/docs/linux/man/2-sigprocmask/">sigprocmask</a></b>(2).
+</dd><dd> A signal may be process-directed or thread-directed. A process-directed signal is targeted at a thread group (i.e., a TGID), and is delivered to an arbitrarily selected thread from among those that are not blocking the signal. A signal may be process-directed because it was generated by the kernel for reasons other than a hardware exception, or because it was sent using <b><a HREF="/docs/linux/man/2-kill/">kill</a></b>(2) or <b><a HREF="/docs/linux/man/3-sigqueue/">sigqueue</a></b>(3). A thread-directed signal is targeted at (i.e., delivered to) a specific thread. A signal may be thread directed because it was sent using <b><a HREF="/docs/linux/man/2-tgkill/">tgkill</a></b>(2) or <b><a HREF="/docs/linux/man/3-pthread_sigqueue/">pthread_sigqueue</a></b>(3), or because the thread executed a machine language instruction that triggered a hardware exception (e.g., invalid memory access triggering <b>SIGSEGV</b> or a floating-point exception triggering <b>SIGFPE</b>).
+</dd><dd> A call to <b><a HREF="/docs/linux/man/2-sigpending/">sigpending</a></b>(2) returns a signal set that is the union of the pending process-directed signals and the signals that are pending for the calling thread.
+</dd><dd> If a process-directed signal is delivered to a thread group, and the thread group has installed a handler for the signal, then the handler will be invoked in exactly one, arbitrarily selected member of the thread group that has not blocked the signal. If multiple threads in a group are waiting to accept the same signal using <b><a HREF="/docs/linux/man/2-sigwaitinfo/">sigwaitinfo</a></b>(2), the kernel will arbitrarily select one of these threads to receive the signal.
 </dd><dt><b>CLONE_UNTRACED</b> (since Linux 2.5.46)
 </dt><dd> If <b>CLONE_UNTRACED</b> is specified, then a tracing process cannot force <b>CLONE_PTRACE</b> on this child process.
 </dd><dt><b>CLONE_VFORK</b> (since Linux 2.2)
 </dt><dd> If <b>CLONE_VFORK</b> is set, the execution of the calling process is suspended until the child releases its virtual memory resources via a call to <b><a HREF="/docs/linux/man/2-execve/">execve</a></b>(2) or <b>_exit</b>(2) (as with <b><a HREF="/docs/linux/man/2-vfork/">vfork</a></b>(2)).
-</dd><dt>
-</dt><dd> If <b>CLONE_VFORK</b> is not set, then both the calling process and the child are schedulable after the call, and an application should not rely on execution occurring in any particular order.
+</dd><dd> If <b>CLONE_VFORK</b> is not set, then both the calling process and the child are schedulable after the call, and an application should not rely on execution occurring in any particular order.
 </dd><dt><b>CLONE_VM</b> (since Linux 2.0)
 </dt><dd> If <b>CLONE_VM</b> is set, the calling process and the child process run in the same memory space. In particular, memory writes performed by the calling process or by the child process are also visible in the other process. Moreover, any memory mapping or unmapping performed with <b><a HREF="/docs/linux/man/2-mmap/">mmap</a></b>(2) or <b><a HREF="/docs/linux/man/2-munmap/">munmap</a></b>(2) by the child or calling process also affects the other process.
-</dd><dt>
-</dt><dd> If <b>CLONE_VM</b> is not set, the child process runs in a separate copy of the memory space of the calling process at the time of the clone call. Memory writes or file mappings/unmappings performed by one of the processes do not affect the other, as with <b><a HREF="/docs/linux/man/2-fork/">fork</a></b>(2).
-</dd><dt>
-</dt><dd> If the <b>CLONE_VM</b> flag is specified and the <b>CLONE_VM</b> flag is not specified, then any alternate signal stack that was established by <b><a HREF="/docs/linux/man/2-sigaltstack/">sigaltstack</a></b>(2) is cleared in the child process.</dd></dl>
+</dd><dd> If <b>CLONE_VM</b> is not set, the child process runs in a separate copy of the memory space of the calling process at the time of the clone call. Memory writes or file mappings/unmappings performed by one of the processes do not affect the other, as with <b><a HREF="/docs/linux/man/2-fork/">fork</a></b>(2).
+</dd><dd> If the <b>CLONE_VM</b> flag is specified and the <b>CLONE_VM</b> flag is not specified, then any alternate signal stack that was established by <b><a HREF="/docs/linux/man/2-sigaltstack/">sigaltstack</a></b>(2) is cleared in the child process.</dd></dl>
 
 <h2>RETURN VALUE</h2>
 
@@ -389,8 +337,7 @@ long clone3(struct clone_args *cl_args, size_t size);
 </dt><dd> <b>CLONE_NEWPID</b> was specified in the <i>flags</i> mask, but the limit on the nesting depth of PID namespaces would have been exceeded; see <b><a HREF="/docs/linux/man/7-pid_namespaces/">pid_namespaces</a></b>(7).
 </dd><dt><b>ENOSPC</b> (since Linux 4.9; beforehand <b>EUSERS</b>)
 </dt><dd> <b>CLONE_NEWUSER</b> was specified in the <i>flags</i> mask, and the call would cause the limit on the number of nested user namespaces to be exceeded. See <b><a HREF="/docs/linux/man/7-user_namespaces/">user_namespaces</a></b>(7).
-</dd><dt>
-</dt><dd> From Linux 3.11 to Linux 4.8, the error diagnosed in this case was <b>EUSERS</b>.
+</dd><dd> From Linux 3.11 to Linux 4.8, the error diagnosed in this case was <b>EUSERS</b>.
 </dd><dt><b>ENOSPC</b> (since Linux 4.9)
 </dt><dd> One of the values in the <i>flags</i> mask specified the creation of a new user namespace, but doing so would have caused the limit defined by the corresponding file in <i>/proc/sys/user</i> to be exceeded. For further details, see <b><a HREF="/docs/linux/man/7-namespaces/">namespaces</a></b>(7).
 </dd><dt><b>EOPNOTSUPP</b> (<b>clone3</b>() only)
@@ -506,95 +453,95 @@ long clone3(struct clone_args *cl_args, size_t size);
  #define _GNU_SOURCE #include &lt;sys/wait.h&gt; #include &lt;sys/utsname.h&gt; #include &lt;sched.h&gt; #include &lt;string.h&gt; #include &lt;stdint.h&gt; #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;unistd.h&gt; #include &lt;sys/mman.h&gt; 
 
  #define errExit(msg) do { perror(msg); exit(EXIT_FAILURE); \ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;while&nbsp;(0) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;while&nbsp;(0) 
 
  static int /* Start function for cloned child */ childFunc(void *arg) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct utsname uts; 
+&nbsp;&nbsp;&nbsp;&nbsp;struct utsname uts; 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Change hostname in UTS namespace of child&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Change hostname in UTS namespace of child&nbsp;*/ 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(sethostname(arg, strlen(arg))&nbsp;==&nbsp;-1) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;sethostname&quot;); 
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(sethostname(arg, strlen(arg))&nbsp;==&nbsp;-1) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;sethostname&quot;); 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Retrieve and display hostname&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Retrieve and display hostname&nbsp;*/ 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(uname(&amp;uts)&nbsp;==&nbsp;-1) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;uname&quot;); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;uts.nodename in child:&nbsp;<wbr>&nbsp;%s\n&quot;, uts.nodename); 
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(uname(&amp;uts)&nbsp;==&nbsp;-1) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;uname&quot;); 
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;uts.nodename in child:&nbsp;&nbsp;%s\n&quot;, uts.nodename); 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Keep the namespace open for a while, by sleeping. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;This allows some experimentation--for example, another 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;process might join the namespace.&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Keep the namespace open for a while, by sleeping. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This allows some experimentation--for example, another 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;process might join the namespace.&nbsp;*/ 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sleep(200); 
+&nbsp;&nbsp;&nbsp;&nbsp;sleep(200); 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return 0;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Child terminates now&nbsp;*/ } 
+&nbsp;&nbsp;&nbsp;&nbsp;return 0;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Child terminates now&nbsp;*/ } 
 
  #define STACK_SIZE (1024 * 1024) /* Stack size for cloned child */ 
 
  int main(int argc, char *argv[]) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;*stack;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Start of stack buffer&nbsp;*/ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;*stackTop;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;End of stack buffer&nbsp;*/ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid_t pid; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct utsname uts; 
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*stack;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Start of stack buffer&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*stackTop;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;End of stack buffer&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;pid_t pid; 
+&nbsp;&nbsp;&nbsp;&nbsp;struct utsname uts; 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(argc&nbsp;&lt;&nbsp;2)&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;&lt;child-hostname&gt;\n&quot;, argv[0]); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;&lt;&nbsp;2)&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;&lt;child-hostname&gt;\n&quot;, argv[0]); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); 
+&nbsp;&nbsp;&nbsp;&nbsp;} 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Allocate memory to be used for the stack of the child&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Allocate memory to be used for the stack of the child&nbsp;*/ 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;stack&nbsp;=&nbsp;mmap(NULL, STACK_SIZE, PROT_READ | PROT_WRITE, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;MAP_PRIVATE | MAP_ANONYMOUS | MAP_STACK, -1, 0); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(stack&nbsp;==&nbsp;MAP_FAILED) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;mmap&quot;); 
+&nbsp;&nbsp;&nbsp;&nbsp;stack&nbsp;=&nbsp;mmap(NULL, STACK_SIZE, PROT_READ | PROT_WRITE, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MAP_PRIVATE | MAP_ANONYMOUS | MAP_STACK, -1, 0); 
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(stack&nbsp;==&nbsp;MAP_FAILED) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;mmap&quot;); 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;stackTop&nbsp;=&nbsp;stack&nbsp;+&nbsp;STACK_SIZE;&nbsp;<wbr>&nbsp;/*&nbsp;Assume stack grows downward&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;stackTop&nbsp;=&nbsp;stack&nbsp;+&nbsp;STACK_SIZE;&nbsp;&nbsp;/*&nbsp;Assume stack grows downward&nbsp;*/ 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Create child that has its own UTS namespace; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;child commences execution in childFunc()&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Create child that has its own UTS namespace; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;child commences execution in childFunc()&nbsp;*/ 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid&nbsp;=&nbsp;clone(childFunc, stackTop, CLONE_NEWUTS | SIGCHLD, argv[1]); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(pid&nbsp;==&nbsp;-1) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;clone&quot;); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;clone()&nbsp;returned&nbsp;%jd\n&quot;,&nbsp;(intmax_t)&nbsp;pid); 
+&nbsp;&nbsp;&nbsp;&nbsp;pid&nbsp;=&nbsp;clone(childFunc, stackTop, CLONE_NEWUTS | SIGCHLD, argv[1]); 
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(pid&nbsp;==&nbsp;-1) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;clone&quot;); 
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;clone()&nbsp;returned&nbsp;%jd\n&quot;,&nbsp;(intmax_t)&nbsp;pid); 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Parent falls through to here&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Parent falls through to here&nbsp;*/ 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<a HREF="/docs/linux/man/1-sleep/">sleep</a>(1);&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Give child time to change its hostname&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;<a HREF="/docs/linux/man/1-sleep/">sleep</a>(1);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Give child time to change its hostname&nbsp;*/ 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Display hostname in parent's UTS namespace. This will be 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;different from hostname in child's UTS namespace.&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Display hostname in parent's UTS namespace. This will be 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;different from hostname in child's UTS namespace.&nbsp;*/ 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(uname(&amp;uts)&nbsp;==&nbsp;-1) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;uname&quot;); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;uts.nodename in parent:&nbsp;%s\n&quot;, uts.nodename); 
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(uname(&amp;uts)&nbsp;==&nbsp;-1) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;uname&quot;); 
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;uts.nodename in parent:&nbsp;%s\n&quot;, uts.nodename); 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(waitpid(pid, NULL, 0)&nbsp;==&nbsp;-1)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Wait for child&nbsp;*/ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;waitpid&quot;); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;child has terminated\n&quot;); 
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(waitpid(pid, NULL, 0)&nbsp;==&nbsp;-1)&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Wait for child&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;waitpid&quot;); 
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;child has terminated\n&quot;); 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }
 
 <h2>SEE ALSO</h2>
 

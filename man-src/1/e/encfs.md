@@ -10,35 +10,35 @@ description: "encfs – mounts or creates an encrypted virtual filesystem"
 
 <p> encfs &#8211; mounts or creates an encrypted virtual filesystem </p>
 <h2>SYNOPSIS</h2>
-<p> <code>encfs</code> [<code>&#8211;version</code>] [<code>-v</code>|<code>&#8211;verbose</code>] [<code>-c</code>|<code>&#8211;config</code>] [<code>-t</code>|<code>&#8211;syslogtag</code>] [<code>-s</code>] [<code>-f</code>] [<code>&#8211;annotate</code>] [<code>&#8211;standard</code>] [<code>&#8211;paranoia</code>] [<code>&#8211;insecure</code>] [<code>&#8211;reverse</code>] [<code>&#8211;reversewrite</code>] [<code>&#8211;extpass=program</code>] [<code>-S</code>|<code>&#8211;stdinpass</code>] [<code>&#8211;anykey</code>] [<code>&#8211;forcedecode</code>] [<code>-require-macs</code>] [<code>-i </code><code>MINUTES</code>|<code>&#8211;idle=MINUTES</code>] [<code>-m</code>|<code>&#8211;ondemand</code>] [<code>&#8211;delaymount</code>] [<code>-u</code>|<code>&#8211;unmount</code>] [<code>&#8211;public</code>] [<code>&#8211;nocache</code>] [<code>&#8211;noattrcache</code>] [<code>&#8211;nodatacache</code>] [<code>&#8211;no-default-flags</code>] [<code>-o </code><code>FUSE_OPTION</code>] [<code>-d</code>|<code>&#8211;fuse-debug</code>] [<code>-H</code>|<code>&#8211;fuse-help</code>] <i>rootdir</i> <i>mountPoint</i> [<code>&#8212;</code> [<i>Fuse Mount Options</i>]]</p>
+<p> <code>encfs</code> [<code>--version</code>] [<code>-v</code>|<code>--verbose</code>] [<code>-c</code>|<code>--config</code>] [<code>-t</code>|<code>--syslogtag</code>] [<code>-s</code>] [<code>-f</code>] [<code>--annotate</code>] [<code>--standard</code>] [<code>--paranoia</code>] [<code>--insecure</code>] [<code>--reverse</code>] [<code>--reversewrite</code>] [<code>--extpass=program</code>] [<code>-S</code>|<code>--stdinpass</code>] [<code>--anykey</code>] [<code>--forcedecode</code>] [<code>-require-macs</code>] [<code>-i </code><code>MINUTES</code>|<code>--idle=MINUTES</code>] [<code>-m</code>|<code>--ondemand</code>] [<code>--delaymount</code>] [<code>-u</code>|<code>--unmount</code>] [<code>--public</code>] [<code>--nocache</code>] [<code>--noattrcache</code>] [<code>--nodatacache</code>] [<code>--no-default-flags</code>] [<code>-o </code><code>FUSE_OPTION</code>] [<code>-d</code>|<code>--fuse-debug</code>] [<code>-H</code>|<code>--fuse-help</code>] <i>rootdir</i> <i>mountPoint</i> [<code>&#8212;</code> [<i>Fuse Mount Options</i>]]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>EncFS</code> creates a virtual encrypted filesystem which stores encrypted data in the <i>rootdir</i> directory and makes the unencrypted data visible at the <i>mountPoint</i> directory. The user must supply a password which is used to (indirectly) encrypt both filenames and file contents. </p>
 <p> If <code>EncFS</code> is unable to find a supported filesystem at the specified <i>rootdir</i>, then the user will be asked if they wish to create a new encrypted filesystem at the specified location. Options will be presented to the user allowing some control over the algorithms to use. As <code>EncFS</code> matures, there may be an increasing number of choices.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
-<dd> Shows <code>EncFS</code> version. Using <code>&#8211;verbose</code> before <code>&#8211;version</code> may display additional information.</dd>
-<dt><code>-c</code>, <code>&#8211;config</code></dt>
+<dt><code>--version</code></dt>
+<dd> Shows <code>EncFS</code> version. Using <code>--verbose</code> before <code>--version</code> may display additional information.</dd>
+<dt><code>-c</code>, <code>--config</code></dt>
 <dd> Causes <code>EncFS</code> to use the supplied file as the configuration file.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Causes <code>EncFS</code> to enable logging of various debug channels within <code>EncFS</code>. Normally these logging messages are disabled and have no effect. It is recommended that you run in foreground (<code>-f</code>) mode when running with verbose enabled.</dd>
-<dt><code>-t</code>, <code>&#8211;syslogtag</code></dt>
+<dt><code>-t</code>, <code>--syslogtag</code></dt>
 <dd> This option allows to set the syslog tag which will be used when messages are logged via syslog. By default the syslog tag is set to <code>encfs</code>.</dd>
 <dt><code>-s</code></dt>
 <dd> The <code>-s</code> (<i>single threaded</i>) option causes <code>EncFS</code> to run in single threaded mode. By default, <code>EncFS</code> runs in multi-threaded mode. This option is used during <code>EncFS</code> development in order to simplify debugging and allow it to run under memory checking tools.</dd>
 <dt><code>-f</code></dt>
 <dd> The <code>-f</code> (<i>foreground</i>) option causes <code>EncFS</code> to run in the foreground. Normally <code>EncFS</code> spawns off as a daemon and runs in the background, returning control to the spawning shell. With the <code>-f</code> option, it will run in the foreground and any warning/debug log messages will be displayed on standard error. In the default (background) mode, all log messages are logged via syslog.</dd>
-<dt><code>&#8211;annotate</code></dt>
+<dt><code>--annotate</code></dt>
 <dd> Print annotation lines to stderr during configuration.</dd>
-<dt><code>&#8211;standard</code></dt>
+<dt><code>--standard</code></dt>
 <dd> If creating a new filesystem, this automatically selects standard configuration options, to help with automatic filesystem creation. This is the set of options that should be used unless you know what you&#8217;re doing and have read the documentation. </dd>
 <p> When not creating a filesystem, this flag does nothing.</p>
-<dt><code>&#8211;paranoia</code></dt>
-<dd> Same as <code>&#8211;standard</code>, but for <code>paranoia</code> mode.</dd>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--paranoia</code></dt>
+<dd> Same as <code>--standard</code>, but for <code>paranoia</code> mode.</dd>
+<dt><code>--insecure</code></dt>
 <dd> Allows you to disable data encoding, thus to pass plain data as is. Fully discouraged of course!</dd>
-<dt><code>&#8211;reverse</code></dt>
-<dd> Normally <code>EncFS</code> provides a plaintext view of data on demand: it stores enciphered data and displays plaintext data. With <code>&#8211;reverse</code> it takes as source plaintext data and produces enciphered data on-demand. This can be useful for creating remote encrypted backups, where you do not wish to keep the local files unencrypted. </dd>
+<dt><code>--reverse</code></dt>
+<dd> Normally <code>EncFS</code> provides a plaintext view of data on demand: it stores enciphered data and displays plaintext data. With <code>--reverse</code> it takes as source plaintext data and produces enciphered data on-demand. This can be useful for creating remote encrypted backups, where you do not wish to keep the local files unencrypted. </dd>
 <p> For example, the following would create an encrypted view in /tmp/crypt-view. </p>
 <pre>
     encfs --reverse /home/me /tmp/crypt-view
@@ -48,46 +48,46 @@ description: "encfs – mounts or creates an encrypted virtual filesystem"
     ENCFS6_CONFIG=/home/me/.encfs6.xml encfs /tmp/crypt-view /tmp/plain-view
 </pre>
 <p> Now /tmp/plain-view contains the same data as /home/me </p>
-<p> Note that <code>&#8211;reverse</code> mode only works with limited configuration options, so many settings may be disabled when used. Incompatible options as for now : Filename Initialization Vector Chaining and External IV Chaining.</p>
-<dt><code>&#8211;reversewrite</code></dt>
-<dd> Same as <code>&#8211;reverse</code> but will allow writes, if possible (configuration must have UniqueIV disabled). Incompatible option : Per-File Initialization Vectors.</dd>
-<dt><code>&#8211;extpass=program</code></dt>
+<p> Note that <code>--reverse</code> mode only works with limited configuration options, so many settings may be disabled when used. Incompatible options as for now : Filename Initialization Vector Chaining and External IV Chaining.</p>
+<dt><code>--reversewrite</code></dt>
+<dd> Same as <code>--reverse</code> but will allow writes, if possible (configuration must have UniqueIV disabled). Incompatible option : Per-File Initialization Vectors.</dd>
+<dt><code>--extpass=program</code></dt>
 <dd> Specify an external program to use for getting the user password. When the external program is spawned, the environment variable &#8220;RootDir&#8221; will be set to contain the path to the root directory. The program should print the password to standard output. </dd>
 <p> <code>EncFS</code> takes everything returned from the program to be the password, except for a trailing newline (
 ) which will be removed. </p>
-<p> For example, specifying <code>&#8211;extpass</code>=<i>/usr/lib/ssh/ssh-askpass</i> will cause <code>EncFS</code> to use ssh&#8217;s password prompt program. </p>
+<p> For example, specifying <code>--extpass</code>=<i>/usr/lib/ssh/ssh-askpass</i> will cause <code>EncFS</code> to use ssh&#8217;s password prompt program. </p>
 <p> <code>Note</code>: <code>EncFS</code> reads at most 2k of data from the password program, and it removes any trailing newline. Versions before 1.4.x accepted only 64 bytes of text.</p>
-<dt><code>-S</code>, <code>&#8211;stdinpass</code></dt>
+<dt><code>-S</code>, <code>--stdinpass</code></dt>
 <dd> Read password from standard input, without prompting. This may be useful for scripting encfs mounts. </dd>
 <p> Note that you should make sure the filesystem and mount points exist first. Otherwise encfs will prompt for the filesystem creation options, which may interfere with your script.</p>
-<dt><code>&#8211;anykey</code></dt>
+<dt><code>--anykey</code></dt>
 <dd> Turn off key validation checking. This allows <code>EncFS</code> to be used with secondary passwords. This could be used to store a separate set of files in an encrypted filesystem. <code>EncFS</code> ignores files which do not decode properly, so files created with separate passwords will only be visible when the filesystem is mounted with their associated password. </dd>
 <p> Note that if the primary password is changed (using <code>encfsctl</code>), the other passwords will not be usable unless the primary password is set back to what it was, as the other passwords rely on an invalid decoding of the volume key, which will not remain the same if the primary password is changed. </p>
 <p> <code>Warning</code>: Use this option at your own risk.</p>
-<dt><code>&#8211;forcedecode</code></dt>
-<dd> This option only has an effect on filesystems which use MAC block headers. By default, if a block is decoded and the stored MAC doesn&#8217;t match what is calculated, then an IO error is returned to the application and the block is not returned. However, by specifying <code>&#8211;forcedecode</code>, only an error will be logged and the data will still be returned to the application. This may be useful for attempting to read corrupted files.</dd>
-<dt><code>&#8211;require-macs</code></dt>
+<dt><code>--forcedecode</code></dt>
+<dd> This option only has an effect on filesystems which use MAC block headers. By default, if a block is decoded and the stored MAC doesn&#8217;t match what is calculated, then an IO error is returned to the application and the block is not returned. However, by specifying <code>--forcedecode</code>, only an error will be logged and the data will still be returned to the application. This may be useful for attempting to read corrupted files.</dd>
+<dt><code>--require-macs</code></dt>
 <dd> If creating a new filesystem, this forces block authentication code headers to be enabled. When mounting an existing filesystem, this causes encfs to exit if block authentication code headers are not enabled. </dd>
 <p> This can be used to improve security in case the ciphertext is vulnerable to tampering, by preventing an attacker from disabling MACs in the config file.</p>
-<dt><code>-i</code>, <code>&#8211;idle=MINUTES</code></dt>
+<dt><code>-i</code>, <code>--idle=MINUTES</code></dt>
 <dd> Enable automatic unmount of the filesystem after a period of inactivity. The period is specified in minutes, so the shortest timeout period that can be requested is one minute. <code>EncFS</code> will not automatically unmount if there are files open within the filesystem, even if they are open in read-only mode. However simply having files open does not count as activity.</dd>
-<dt><code>-m</code>, <code>&#8211;ondemand</code></dt>
-<dd> Mount the filesystem on-demand. This currently only makes sense in combination with <code>&#8211;idle</code> and <code>&#8211;extpass</code> options. When the filesystem becomes idle, instead of exiting, <code>EncFS</code> stops allowing access to the filesystem by internally dropping its reference to it. If someone attempts to access the filesystem again, the extpass program is used to prompt the user for the password. If this succeeds, then the filesystem becomes available again.</dd>
-<dt><code>&#8211;delaymount</code></dt>
-<dd> Do not mount the filesystem when encfs starts; instead, delay mounting until first use. This option only makes sense with <code>&#8211;ondemand</code>.</dd>
-<dt><code>-u</code>, <code>&#8211;unmount</code></dt>
+<dt><code>-m</code>, <code>--ondemand</code></dt>
+<dd> Mount the filesystem on-demand. This currently only makes sense in combination with <code>--idle</code> and <code>--extpass</code> options. When the filesystem becomes idle, instead of exiting, <code>EncFS</code> stops allowing access to the filesystem by internally dropping its reference to it. If someone attempts to access the filesystem again, the extpass program is used to prompt the user for the password. If this succeeds, then the filesystem becomes available again.</dd>
+<dt><code>--delaymount</code></dt>
+<dd> Do not mount the filesystem when encfs starts; instead, delay mounting until first use. This option only makes sense with <code>--ondemand</code>.</dd>
+<dt><code>-u</code>, <code>--unmount</code></dt>
 <dd> Unmounts the specified <i>mountPoint</i>.</dd>
-<dt><code>&#8211;public</code></dt>
-<dd> Attempt to make encfs behave as a typical multi-user filesystem. By default, all FUSE based filesystems are visible only to the user who mounted them. No other users (including root) can view the filesystem contents. The <code>&#8211;public</code> option does two things. It adds the FUSE flags &#8220;allow_other&#8221; and &#8220;default_permission&#8221; when mounting the filesystem, which tells FUSE to allow other users to access the filesystem, and to use the ownership permissions provided by the filesystem. Secondly, the <code>&#8211;public</code> flag changes how encfs&#8217;s node creation functions work &#8211; as they will try and set ownership of new nodes based on the caller identification. </dd>
-<p> <code>Warning</code>: In order for this to work, encfs must be run as root &#8212; otherwise it will not have the ability to change ownership of files. I recommend that you instead investigate if the fuse allow_other option can be used to do what you want before considering the use of <code>&#8211;public</code>.</p>
-<dt><code>&#8211;nocache</code></dt>
-<dd> Disable the kernel&#8217;s cache of file attributes. Setting this option makes EncFS pass &#8220;attr_timeout=0&#8221; and &#8220;entry_timeout=0&#8221; to FUSE. This makes sure that modifications to the backing file attributes that occour outside EncFS show up immediately in the EncFS mount. The internal EncFS data cache is also disabled. The main use case for <code>&#8211;nocache</code> is reverse mode.</dd>
-<dt><code>&#8211;noattrcache</code></dt>
-<dd> Same as <code>&#8211;nocache</code> but for attributes only.</dd>
-<dt><code>&#8211;nodatacache</code></dt>
-<dd> Same as <code>&#8211;nocache</code> but for data only.</dd>
-<dt><code>&#8211;no-default-flags</code></dt>
-<dd> <code>Encfs</code> adds the FUSE flags &#8220;use_ino&#8221; and &#8220;default_permissions&#8221; by default, as of version 1.2.2, because that improves compatibility with some programs. If for some reason you need to disable one or both of these flags, use the option <code>&#8211;no-default-flags</code>. </dd>
+<dt><code>--public</code></dt>
+<dd> Attempt to make encfs behave as a typical multi-user filesystem. By default, all FUSE based filesystems are visible only to the user who mounted them. No other users (including root) can view the filesystem contents. The <code>--public</code> option does two things. It adds the FUSE flags &#8220;allow_other&#8221; and &#8220;default_permission&#8221; when mounting the filesystem, which tells FUSE to allow other users to access the filesystem, and to use the ownership permissions provided by the filesystem. Secondly, the <code>--public</code> flag changes how encfs&#8217;s node creation functions work &#8211; as they will try and set ownership of new nodes based on the caller identification. </dd>
+<p> <code>Warning</code>: In order for this to work, encfs must be run as root &#8212; otherwise it will not have the ability to change ownership of files. I recommend that you instead investigate if the fuse allow_other option can be used to do what you want before considering the use of <code>--public</code>.</p>
+<dt><code>--nocache</code></dt>
+<dd> Disable the kernel&#8217;s cache of file attributes. Setting this option makes EncFS pass &#8220;attr_timeout=0&#8221; and &#8220;entry_timeout=0&#8221; to FUSE. This makes sure that modifications to the backing file attributes that occour outside EncFS show up immediately in the EncFS mount. The internal EncFS data cache is also disabled. The main use case for <code>--nocache</code> is reverse mode.</dd>
+<dt><code>--noattrcache</code></dt>
+<dd> Same as <code>--nocache</code> but for attributes only.</dd>
+<dt><code>--nodatacache</code></dt>
+<dd> Same as <code>--nocache</code> but for data only.</dd>
+<dt><code>--no-default-flags</code></dt>
+<dd> <code>Encfs</code> adds the FUSE flags &#8220;use_ino&#8221; and &#8220;default_permissions&#8221; by default, as of version 1.2.2, because that improves compatibility with some programs. If for some reason you need to disable one or both of these flags, use the option <code>--no-default-flags</code>. </dd>
 <p> The following command lines produce the same result: </p>
 <pre>
     encfs raw crypt
@@ -107,9 +107,9 @@ description: "encfs – mounts or creates an encrypted virtual filesystem"
 <pre>
     mount encfs-reverse#/home/me /home/me-crypt -t fuse
 </pre>
-<dt><code>-d</code>, <code>&#8211;fuse-debug</code></dt>
+<dt><code>-d</code>, <code>--fuse-debug</code></dt>
 <dd> Enables debugging within the <code>FUSE</code> library. This should only be used if you suspect a problem within <code>FUSE</code> itself (not <code>EncFS</code>), as it generates a lot of low-level data and is not likely to be very helpful in general problem tracking. Try <i>verbose</i> mode (<code>-v</code>) first, which gives a higher level view of what is happening within <code>EncFS</code>.</dd>
-<dt><code>-H</code>, <code>&#8211;fuse-help</code></dt>
+<dt><code>-H</code>, <code>--fuse-help</code></dt>
 <dd> Shows <code>FUSE</code> help.</dd>
 <dt><code>&#8212;</code></dt>
 <dd> The <code>&#8212;</code> option tells <code>EncFS</code> to send any remaining arguments directly to <code>FUSE</code>. In turn, <code>FUSE</code> passes the arguments to <code>fusermount</code>. See the <code>fusermount</code> help page for information on available commands.</dd></dl>
@@ -157,23 +157,23 @@ description: "encfs – mounts or creates an encrypted virtual filesystem"
 <p> Multiple instances of encfs can be run at the same time, including different versions of encfs, as long as they are compatible with the current FUSE module on your system. </p>
 <p> A choice is provided for two pre-configured settings (&#8216;standard&#8217; and &#8216;paranoia&#8217;), along with an expert configuration mode. </p>
 <p> <i>Standard</i> mode uses the following settings:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Cipher:&nbsp;AES<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Key Size: 192 bits<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;PBKDF2&nbsp;with 1/2 second runtime, 160 bit salt<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Filesystem Block Size: 1024 bytes<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Filename Encoding: Block encoding with&nbsp;IV&nbsp;chaining<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Unique initialization vector file headers<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;File holes passed through </p>
+&nbsp;&nbsp;&nbsp;&nbsp;Cipher:&nbsp;AES<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Key Size: 192 bits<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;PBKDF2&nbsp;with 1/2 second runtime, 160 bit salt<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Filesystem Block Size: 1024 bytes<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Filename Encoding: Block encoding with&nbsp;IV&nbsp;chaining<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Unique initialization vector file headers<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;File holes passed through </p>
 <p> <i>Paranoia</i> mode uses the following settings:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Cipher:&nbsp;AES<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Key Size: 256 bits<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;PBKDF2&nbsp;with 3 second runtime, 160 bit salt<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Filesystem Block Size: 1024 bytes<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Filename Encoding: Block encoding with&nbsp;IV&nbsp;chaining<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Unique initialization vector file headers<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Message Authentication Code block headers<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;External&nbsp;IV&nbsp;Chaining<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;File holes passed through </p>
+&nbsp;&nbsp;&nbsp;&nbsp;Cipher:&nbsp;AES<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Key Size: 256 bits<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;PBKDF2&nbsp;with 3 second runtime, 160 bit salt<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Filesystem Block Size: 1024 bytes<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Filename Encoding: Block encoding with&nbsp;IV&nbsp;chaining<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Unique initialization vector file headers<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Message Authentication Code block headers<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;External&nbsp;IV&nbsp;Chaining<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;File holes passed through </p>
 <p> In the expert / manual configuration mode, each of the above options is configurable. Here is a list of current options with some notes about what they mean:</p>
 <h2>Key Derivation Function</h2>
 <p> As of version 1.5, <code>EncFS</code> now uses PBKDF2 as the default key derivation function. The number of iterations in the keying function is selected based on wall clock time to generate the key. In standard mode, a target time of 0.5 seconds is used, and in paranoia mode a target of 3.0 seconds is used. </p>

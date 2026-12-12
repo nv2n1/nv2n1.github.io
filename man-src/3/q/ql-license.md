@@ -4,6 +4,7 @@ name: "ql-license"
 section: "3"
 letter: "q"
 url: "/docs/linux/man/3-ql-license/"
+description: "license - QuantLib License QuantLib is Copyright (C) 2000, 2001, 2002, 2003 RiskMap srl Copyright (C) 2001, 2002, 2003 Nicolas Di CÃ©sarÃ© Copyright (C)..."
 ---
 
 license - QuantLib License <pre>QuantLib is
@@ -96,12 +97,12 @@ QuantLib is Non-Copylefted Free Software [1] released under the modified BSD Lic
 
  [1] <a rel="nofollow" HREF="http://www.gnu.org/philosophy/categories.html#Non-CopyleftedFreeSoftware">http://www.gnu.org/philosophy/categories.html#Non-CopyleftedFreeSoftware</a> 
  
-&nbsp;<wbr>[2]&nbsp;<wbr><a rel="nofollow" HREF="http://www.opensource.org/licenses/bsd-license.html">http://www.opensource.org/licenses/bsd-license.html</a> 
+&nbsp;[2]&nbsp;<a rel="nofollow" HREF="http://www.opensource.org/licenses/bsd-license.html">http://www.opensource.org/licenses/bsd-license.html</a> 
  
-&nbsp;<wbr>[3]&nbsp;<wbr><a rel="nofollow" HREF="http://www.opensource.org/docs/definition.html">http://www.opensource.org/docs/definition.html</a> 
+&nbsp;[3]&nbsp;<a rel="nofollow" HREF="http://www.opensource.org/docs/definition.html">http://www.opensource.org/docs/definition.html</a> 
  
-&nbsp;<wbr>[4]&nbsp;<wbr><a rel="nofollow" HREF="http://www.opensource.org/docs/certification_mark.html">http://www.opensource.org/docs/certification_mark.html</a> 
+&nbsp;[4]&nbsp;<a rel="nofollow" HREF="http://www.opensource.org/docs/certification_mark.html">http://www.opensource.org/docs/certification_mark.html</a> 
  
-&nbsp;<wbr>[5]&nbsp;<wbr><a rel="nofollow" HREF="http://www.opensource.org">http://www.opensource.org</a> 
+&nbsp;[5]&nbsp;<a rel="nofollow" HREF="http://www.opensource.org">http://www.opensource.org</a> 
  
-&nbsp;<wbr>[6]&nbsp;<wbr><a rel="nofollow" HREF="http://www.gnu.org/philosophy/bsd.html">http://www.gnu.org/philosophy/bsd.html</a>&nbsp;<wbr>
+&nbsp;[6]&nbsp;<a rel="nofollow" HREF="http://www.gnu.org/philosophy/bsd.html">http://www.gnu.org/philosophy/bsd.html</a>&nbsp;

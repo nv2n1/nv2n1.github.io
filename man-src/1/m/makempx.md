@@ -20,13 +20,13 @@ description: "makempx – typeset labels in MetaPost pictures with TeX or Troff"
 <h2>OPTIONS</h2>
 <p> <code>makempx</code> accepts the following options:</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help message and exit.</dd>
-<dt><code>&#8211;tex</code></dt>
+<dt><code>--tex</code></dt>
 <dd> Assume input file contains TeX commands.</dd>
-<dt><code>&#8211;troff</code></dt>
+<dt><code>--troff</code></dt>
 <dd> Assume input file contains Troff commands.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version information and exit.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-mpost/">mpost</a></code>(1), <code><a href="/docs/linux/man/1-mpto/">mpto</a></code>(1). </p>

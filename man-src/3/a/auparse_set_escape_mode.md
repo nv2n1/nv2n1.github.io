@@ -23,7 +23,7 @@ description: "auparse_set_escape_mode – choose escape method"
 <dt><code>AUPARSE_ESC_SHELL</code></dt>
 <dd> Besides escaping control characters, this will escape some characters that can cause problems when used with shell scripting. Any escaped control characters are displayed as octal numbers. Other escaped characters are proceeded with a backslash. The additional characters it escapes are: &quot; &#8216; ` $ \</dd>
 <dt><code>AUPARSE_ESC_SHELL_QUOTE</code></dt>
-<dd> Similar to <i>AUPARSE_ESC_SHELL</i> but expands the character set to include shell operators. Any escaped control characters are displayed as octal numbers. Other escaped characters are proceeded with a backslash. The additional characters it escapes include: ; &#8216; &nbsp;<wbr>&quot; ` # $ &amp; * ? [ ] &lt; &gt; { } \</dd></dl>
+<dd> Similar to <i>AUPARSE_ESC_SHELL</i> but expands the character set to include shell operators. Any escaped control characters are displayed as octal numbers. Other escaped characters are proceeded with a backslash. The additional characters it escapes include: ; &#8216; &nbsp;&quot; ` # $ &amp; * ? [ ] &lt; &gt; { } \</dd></dl>
 </dl>
 <h2>RETURN VALUE</h2>
 <p> None </p>

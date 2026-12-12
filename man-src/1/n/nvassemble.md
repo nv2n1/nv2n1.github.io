@@ -5,6 +5,7 @@ name: "nvassemble"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvassemble/"
+description: "NVIDIA - manual page for NVIDIA Texture Tools - Copyright NVIDIA Corporation 2007"
 ---
 
 NVIDIA - manual page for NVIDIA Texture Tools - Copyright NVIDIA Corporation 2007

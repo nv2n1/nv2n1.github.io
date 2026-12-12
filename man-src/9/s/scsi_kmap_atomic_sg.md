@@ -13,8 +13,7 @@ description: "scsi_kmap_atomic_sg – find and atomically map an sg-elemnt"
 <h2>Arguments</h2>
 <p><i>sgl</i></p>
 <dl>
-<dd>
-</dd><dd>scatter-gather list</dd></dl>
+<dd>scatter-gather list</dd></dl>
 <p> <i>sg_count</i></p>
 <dl>
 <dd>number of segments in sg</dd></dl>

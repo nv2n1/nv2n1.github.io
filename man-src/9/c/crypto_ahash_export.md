@@ -13,8 +13,7 @@ description: "crypto_ahash_export – extract current message digest state"
 <h2>Arguments</h2>
 <p><i>req</i></p>
 <dl>
-<dd>
-</dd><dd>reference to the ahash_request handle whose state is exported</dd></dl>
+<dd>reference to the ahash_request handle whose state is exported</dd></dl>
 <p> <i>out</i></p>
 <dl>
 <dd>output buffer of sufficient size that can hold the hash state</dd></dl>

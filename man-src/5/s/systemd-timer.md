@@ -98,7 +98,7 @@ description: "systemd.timer – Timer unit configuration"
 <p> <i>Persistent=</i></p>
 <dl>
 <dd>Takes a boolean argument. If true, the time when the service unit was last triggered is stored on disk. When the timer is activated, the service unit is triggered immediately if it would have been triggered at least once during the time when the timer was inactive. Such triggering is nonetheless subject to the delay imposed by <i>RandomizedDelaySec=</i>. This is useful to catch up on missed runs of the service when the system was powered down. Note that this setting only has an effect on timers configured with <i>OnCalendar=</i>. Defaults to <code>false</code>. </dd>
-<p> Use <code>systemctl clean &#8211;what=state &#8230;</code> on the timer unit to remove the timestamp file maintained by this option from disk. In particular, use this command before uninstalling a timer unit. See <code><a href="/docs/linux/man/1-systemctl/">systemctl</a></code>(1) for details.</dl>
+<p> Use <code>systemctl clean --what=state &#8230;</code> on the timer unit to remove the timestamp file maintained by this option from disk. In particular, use this command before uninstalling a timer unit. See <code><a href="/docs/linux/man/1-systemctl/">systemctl</a></code>(1) for details.</dl>
 <p> <i>WakeSystem=</i></p>
 <dl>
 <dd>Takes a boolean argument. If true, an elapsing timer will cause the system to resume from suspend, should it be suspended and if the system supports this. Note that this option will only make sure the system resumes on the appropriate times, it will not take care of suspending it again after any work that is to be done is finished. Defaults to <code>false</code>. </dd>

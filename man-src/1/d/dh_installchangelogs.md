@@ -19,20 +19,17 @@ description: "dh_installchangelogs – install changelogs into package build dir
 <h2>FILES</h2>
 <dl>
 <dt><i>debian/changelog</i></dt>
-<dd>
-</dd><dt><i>debian/NEWS</i></dt>
-<dd>
-</dd><dt>debian/<i>package</i>.changelog</dt>
-<dd>
-</dd><dt>debian/<i>package</i>.NEWS</dt>
+<dt><i>debian/NEWS</i></dt>
+<dt>debian/<i>package</i>.changelog</dt>
+<dt>debian/<i>package</i>.NEWS</dt>
 <dd> Automatically installed into usr/share/doc/<i>package</i>/ in the package build directory. </dd>
 <p> Use the package specific name if <i>package</i> needs a different <i></i><i>NEWS</i><i></i> or <i>changelog</i> file. </p>
 <p> The <i>changelog</i> file is installed with a name of changelog for native packages, and <i>changelog.Debian</i> for non-native packages. The <i></i><i>NEWS</i><i></i> file is always installed with a name of <i></i><i>NEWS</i><i>.Debian</i>.</dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-k</code>, <code>&#8211;keep</code></dt>
+<dt><code>-k</code>, <code>--keep</code></dt>
 <dd> Keep the original name of the upstream changelog. This will be accomplished by installing the upstream changelog as <i>changelog</i>, and making a symlink from that to the original name of the <i>changelog</i> file. This can be useful if the upstream changelog has an unusual name, or if other documentation in the package refers to the <i>changelog</i> file.</dd>
-<dt><code>-X</code><i>item</i>, <code>&#8211;exclude=</code><i>item</i></dt>
+<dt><code>-X</code><i>item</i>, <code>--exclude=</code><i>item</i></dt>
 <dd> Exclude upstream <i>changelog</i> files that contain <i>item</i> anywhere in their filename from being installed.</dd>
 <dt><i>upstream</i></dt>
 <dd> Install this file as the upstream changelog.</dd></dl>

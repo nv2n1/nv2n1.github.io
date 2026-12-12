@@ -21,31 +21,31 @@ description: "bundle-gem – Generate a project skeleton for creating a rubygem"
 <dd><code>gem.mit</code></dd>
 <dt>&bull;</dt>
 <dd><code>gem.test</code></dd>
-<dd></dd></dl>
+</dl>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;exe</code> or <code>-b</code> or <code>&#8211;bin</code></dt>
+<dt><code>--exe</code> or <code>-b</code> or <code>--bin</code></dt>
 <dd>Specify that Bundler should create a binary executable (as <code>exe/GEM_NAME</code>) in the generated rubygem project. This binary will also be added to the <code>GEM_NAME.gemspec</code> manifest. This behavior is disabled by default.</dd>
-<dt><code>&#8211;no-exe</code></dt>
-<dd>Do not create a binary (overrides <code>&#8211;exe</code> specified in the global config).</dd>
-<dt><code>&#8211;coc</code></dt>
+<dt><code>--no-exe</code></dt>
+<dd>Do not create a binary (overrides <code>--exe</code> specified in the global config).</dd>
+<dt><code>--coc</code></dt>
 <dd>Add a <code>CODE_OF_CONDUCT.md</code> file to the root of the generated project. If this option is unspecified, an interactive prompt will be displayed and the answer will be saved in Bundler&#8217;s global config for future <code>bundle gem</code> use.</dd>
-<dt><code>&#8211;no-coc</code></dt>
-<dd>Do not create a <code>CODE_OF_CONDUCT.md</code> (overrides <code>&#8211;coc</code> specified in the global config).</dd>
-<dt><code>&#8211;ext</code></dt>
+<dt><code>--no-coc</code></dt>
+<dd>Do not create a <code>CODE_OF_CONDUCT.md</code> (overrides <code>--coc</code> specified in the global config).</dd>
+<dt><code>--ext</code></dt>
 <dd>Add boilerplate for C extension code to the generated project. This behavior is disabled by default.</dd>
-<dt><code>&#8211;no-ext</code></dt>
-<dd>Do not add C extension code (overrides <code>&#8211;ext</code> specified in the global config).</dd>
-<dt><code>&#8211;mit</code></dt>
+<dt><code>--no-ext</code></dt>
+<dd>Do not add C extension code (overrides <code>--ext</code> specified in the global config).</dd>
+<dt><code>--mit</code></dt>
 <dd>Add an MIT license to a <code>LICENSE.txt</code> file in the root of the generated project. Your name from the global git config is used for the copyright statement. If this option is unspecified, an interactive prompt will be displayed and the answer will be saved in Bundler&#8217;s global config for future <code>bundle gem</code> use.</dd>
-<dt><code>&#8211;no-mit</code></dt>
-<dd>Do not create a <code>LICENSE.txt</code> (overrides <code>&#8211;mit</code> specified in the global config).</dd>
-<dt><code>-t</code>, <code>&#8211;test=minitest</code>, <code>&#8211;test=rspec</code></dt>
+<dt><code>--no-mit</code></dt>
+<dd>Do not create a <code>LICENSE.txt</code> (overrides <code>--mit</code> specified in the global config).</dd>
+<dt><code>-t</code>, <code>--test=minitest</code>, <code>--test=rspec</code></dt>
 <dd>Specify the test framework that Bundler should use when generating the project. Acceptable values are <code>minitest</code> and <code>rspec</code>. The <code>GEM_NAME.gemspec</code> will be configured and a skeleton test/spec directory will be created based on this option. If this option is unspecified, an interactive prompt will be displayed and the answer will be saved in Bundler&#8217;s global config for future <code>bundle gem</code> use. If no option is specified, the default testing framework is RSpec.</dd>
-<dt><code>-e</code>, <code>&#8211;edit[=EDITOR]</code></dt>
+<dt><code>-e</code>, <code>--edit[=EDITOR]</code></dt>
 <dd>Open the resulting GEM_NAME.gemspec in EDITOR, or the default editor if not specified. The default is <code>$BUNDLER_EDITOR</code>, <code>$VISUAL</code>, or <code>$EDITOR</code>.</dd></dl>
 <h2>See Also</h2>
 <dl>
 <dt>&bull;</dt>
 <dd>bundle config(1) <i>bundle-config.1.html</i></dd>
-<dd></dd></dl>
+</dl>

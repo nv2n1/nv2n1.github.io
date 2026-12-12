@@ -201,7 +201,7 @@ Run command on foo0-eth0,foo1-eth0,foo2-eth0,foo3-eth0
    pdsh -w foo[0-3]-eth0 command
 </pre>
 <p> As a reminder to the reader, some shells will interpret brackets (&#8216;[&#8216; and &#8216;]&#8217;) for pattern matching. Depending on your shell, it may be necessary to enclose ranged lists within quotes. For example, in tcsh, the first example above should be executed as: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>pdsh -w &quot;foo[01-05]&quot; command</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>pdsh -w &quot;foo[01-05]&quot; command</p>
 <h2>ORIGIN</h2>
 <p> Originally a rewrite of IBM dsh(1) by Jim Garlick &lt;garlick [at] llnl.gov&gt; on LLNL&#8217;s ASCI Blue-Pacific IBM SP system. It is now used on Linux clusters at LLNL. </p>
 <h2>LIMITATIONS</h2>

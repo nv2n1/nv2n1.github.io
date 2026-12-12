@@ -4,6 +4,7 @@ name: "stdexceptionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexceptionoperator/"
+description: "std::exception::operator= - std::exception::operator="
 ---
 
 std::exception::operator= - std::exception::operator=

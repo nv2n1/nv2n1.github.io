@@ -10,7 +10,7 @@ description: "rrdgraph_examples – Examples for rrdtool graph"
 
 <p> rrdgraph_examples &#8211; Examples for rrdtool graph </p>
 <h2>SYNOPSIS</h2>
-<p> <code>rrdtool graph /home/httpd/html/test.png &#8211;img-format </code><code>PNG</code> </p>
+<p> <code>rrdtool graph /home/httpd/html/test.png --img-format </code><code>PNG</code> </p>
 <p> followed by any of the examples below</p>
 <h2>DESCRIPTION</h2>
 <p> For your convenience some of the commands are explained here by using detailed examples. They are not always cut-and-paste ready because comments are intermixed with the examples.</p>
@@ -96,10 +96,10 @@ description: "rrdgraph_examples – Examples for rrdtool graph"
 <dl>
 <dt>&bull;</dt>
 <dd> default style: &#8211; &#8211; &#8211; &#8211; &#8211;<br/>
-&nbsp;<wbr>LINE1:data#FF0000:&#8220;dashed line&#8221;:dashes</dd>
+&nbsp;LINE1:data#FF0000:&#8220;dashed line&#8221;:dashes</dd>
 <dt>&bull;</dt>
 <dd> more fancy style with offset: &#8211; &#8211; &#8212; &#8211; &#8212; &#8211;<br/>
-&nbsp;<wbr>LINE1:data#FF0000:&#8220;another dashed line&#8221;:dashes=15,5,5,10:dash-offset=10</dd></dl>
+&nbsp;LINE1:data#FF0000:&#8220;another dashed line&#8221;:dashes=15,5,5,10:dash-offset=10</dd></dl>
 <h3>Time ranges</h3>
 <pre><code>
 Last four weeks : --start end - 4w --end 00 : 00 January 2001 : --start 20010101 --end start + 31d January 2001 : --start 20010101 --end 20010201 Last hour : --start end - 1h Last 24 hours : &lt;nothing at all&gt; Yesterday : --end 00 : 00

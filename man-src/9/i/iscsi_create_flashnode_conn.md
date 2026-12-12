@@ -13,8 +13,7 @@ description: "iscsi_create_flashnode_conn – Add flashnode conn entry in sysfs"
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to host data</dd></dl>
+<dd>pointer to host data</dd></dl>
 <p> <i>fnode_sess</i></p>
 <dl>
 <dd>pointer to the parent flashnode session entry</dd></dl>

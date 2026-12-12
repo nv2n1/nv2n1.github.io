@@ -13,8 +13,7 @@ description: "seq_release – free the structures associated with sequential fil
 <h2>Arguments</h2>
 <p><i>inode</i></p>
 <dl>
-<dd>
-</dd><dd>its inode</dd></dl>
+<dd>its inode</dd></dl>
 <p> <i>file</i></p>
 <dl>
 <dd>file in question</dd></dl>

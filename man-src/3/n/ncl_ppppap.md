@@ -4,6 +4,7 @@ name: "ncl_ppppap"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ppppap/"
+description: "PPPPAP - can be called to preprocess a polygon in such a way as to remove certain peculiarities that can cause minor cosmetic errors in the output from the..."
 ---
 
 PPPPAP - can be called to preprocess a polygon in such a way as to remove certain peculiarities that can cause minor cosmetic errors in the output from the routines that return trapezoids.

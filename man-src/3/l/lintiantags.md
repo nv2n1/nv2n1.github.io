@@ -4,6 +4,7 @@ name: "lintiantags"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintiantags/"
+description: "Lintian::Tags - Manipulate and output Lintian tags"
 ---
 
 Lintian::Tags - Manipulate and output Lintian tags 

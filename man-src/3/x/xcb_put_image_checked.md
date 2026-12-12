@@ -20,8 +20,7 @@ Request function
 <dt><i>format</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_IMAGE_FORMAT_XY_BITMAP</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_IMAGE_FORMAT_XY_PIXMAP</i></dt>

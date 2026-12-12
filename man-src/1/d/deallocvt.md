@@ -10,7 +10,7 @@ description: "deallocvt – deallocate unused virtual consoles"
 
 <p> deallocvt &#8211; deallocate unused virtual consoles </p>
 <h2>SYNOPSIS</h2>
-<p> <code>deallocvt</code> [<i>,option/</i>&#8230;] [<i>N</i> &#8230;]</p>
+<p> <code>deallocvt</code> [<i>option</i>&#8230;] [<i>N</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> The command <code>deallocvt</code> deallocates kernel memory and data structures for all unused virtual consoles. If one or more arguments <i>N</i> &#8230; are given, only the corresponding consoles <i>/dev/ttyN</i> are deallocated. </p>
 <p> A virtual console is unused if it is not the foreground console, and no process has it open for reading or writing, and no text has been selected on its screen.</p>

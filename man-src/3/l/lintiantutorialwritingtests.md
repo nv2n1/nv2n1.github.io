@@ -158,15 +158,14 @@ description: "Lintian::Tutorial::WritingTests — Short tutorial on writing test
 <dt>1.</dt>
 <dd>Find or compute the test artifact as the following:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&#8211;</dt>
 <dd>If <i>&lt;test-dir&gt;/&lt;test-name&gt;.changes</i> exists, it is used as the artifact.</dd>
 <dt>&#8211;</dt>
 <dd>Otherwise, copy <i>&lt;test-dir&gt;/&lt;test-name&gt;.changes.in</i> into the build dir and use it as a template to create <i>&lt;build-dir&gt;/&lt;test-name&gt;.changes</i>. The result is then used as the artifact to test.</dd></dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt>2.</dt>
 <dd>Run lintian run on the artifact</dd>
 <dt>3.</dt>
@@ -211,8 +210,7 @@ description: "Lintian::Tutorial::WritingTests — Short tutorial on writing test
 <p> Their common use case is to create files in the tarballs that cannot (or preferably should not) be included in the revision control system. Common cases include &#8220;binary&#8221;, &#8220;minimized&#8221; files or files with &#8220;weird&#8221; names such as backslashes or non UTF-8 characters. </p>
 <p> Both scripts receive a directory as first argument, which is the directory they should work on. For:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&#8211;</dt>
 <dd>pre_upstream </dd>
 <p> The script will be run before the upstream tarball is compiled. The first argument is the directory that will be included in the upstream tarball.</p>
@@ -221,15 +219,14 @@ description: "Lintian::Tutorial::WritingTests — Short tutorial on writing test
 <p> The script will be run before dpkg-buildpackage is invoked. The first argument is the directory of the unpacked debian source package.</dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt>&#8211;</dt>
 <dd>test_calibration (optional, special case usage) </dd>
 <p> If present and executable, this script will be invoked <code>after</code> lintian <i>and</i> post_test (if present) have been run. The script can then modify the expected output <i>and</i> the actual output. </p>
 <p> This is useful for those extremely rare cases where post_test is insufficient to handle the requirements. So far, this has only been needed for the hardening checks, where the output differs between architectures. </p>
 <p> The script will be passed 3 arguments:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&#8211;</dt>
 <dd>Path to the &#8220;expected output&#8221; file (read-only) </dd>
 <p> This is the &#8220;tags&#8221; file from the test suite and <code>must not</code> be modified.</p>
@@ -241,7 +238,7 @@ description: "Lintian::Tutorial::WritingTests — Short tutorial on writing test
 <p> This file does not exist and should be created by the script, if it wishes to change the &#8220;expected output&#8221;. If this file exists when the script terminates, this file will be used instead of the original &#8220;expected output&#8221; file.</dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>See Also</h2>
 <p>The READMEs in the suites: <i>t/tests/README</i>, <i>t/changes/README</i>, <i>t/debs/README</i> and <i>t/source/README</i>. </p>

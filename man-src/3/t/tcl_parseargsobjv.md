@@ -44,7 +44,7 @@ int
  ClientData <i>clientData</i>;
 } <code>Tcl_ArgvInfo</code>;</pre>
 </dd></dl>
-<p> The <i>keyStr</i> field contains the name of the option; by convention, this will normally begin with a &#8220;<code>&#8211;</code>&#8221; character. The <i>type</i>, <i>srcPtr</i>, <i>dstPtr</i> and <i>clientData</i> fields describe the interpretation of the value of the argument, as described below. The <i>helpStr</i> field gives some text that is used to provide help to users when they request it. </p>
+<p> The <i>keyStr</i> field contains the name of the option; by convention, this will normally begin with a &#8220;<code>--</code>&#8221; character. The <i>type</i>, <i>srcPtr</i>, <i>dstPtr</i> and <i>clientData</i> fields describe the interpretation of the value of the argument, as described below. The <i>helpStr</i> field gives some text that is used to provide help to users when they request it. </p>
 <p> As noted above, the <i>type</i> field is used to describe the interpretation of the argument&#8217;s value. The following values are acceptable values for <i>type</i>:</p>
 <dl COMPACT>
 <dt><code>TCL_ARGV_CONSTANT</code></dt>
@@ -56,8 +56,7 @@ int
 <dt><code>TCL_ARGV_FUNC</code></dt>
 <dd>This argument optionally takes a following value argument; it is up to the handler callback function passed in <i>srcPtr</i> to decide. That function will have the following signature:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dd>
 <pre>typedef int (<code>Tcl_ArgvFuncProc</code>)(
  ClientData <i>clientData</i>,
@@ -68,8 +67,7 @@ int
 <dt><code>TCL_ARGV_GENFUNC</code></dt>
 <dd>This argument takes zero or more following arguments; the handler callback function passed in <i>srcPtr</i> returns how many (or a negative number to signal an error, in which case it should also set the interpreter result). The function will have the following signature:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dd>
 <pre>typedef int (<code>Tcl_ArgvGenFuncProc</code>)(
  ClientData <i>clientData</i>,

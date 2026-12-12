@@ -4,6 +4,7 @@ name: "stdfilesystemtemp_directory_path"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemtemp_directory_path/"
+description: "std::filesystem::temp_directory_path - std::filesystem::temp_directory_path"
 ---
 
 std::filesystem::temp_directory_path - std::filesystem::temp_directory_path
@@ -45,9 +46,9 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Temp directory is &quot;C:\Windows\TEMP\&quot;
+&nbsp;&nbsp;Temp directory is &quot;C:\Windows\TEMP\&quot;
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates and opens a temporary, auto-removing file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates and opens a temporary, auto-removing file 
 tmpfile <i>(function)</i> 

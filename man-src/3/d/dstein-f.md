@@ -23,7 +23,7 @@ description: "dstein.f –"
  iteration.
  The maximum number of iterations allowed for each eigenvector is
  specified by an internal parameter MAXITS (currently set to 5).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>N</i> </dd>
@@ -86,7 +86,7 @@ description: "dstein.f –"
  &gt; 0: if INFO = i, then i eigenvectors failed to converge
  in MAXITS iterations. Their indices are stored in
  array IFAIL.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl COMPACT>
 <dd>
@@ -95,7 +95,7 @@ description: "dstein.f –"
  EXTRA INTEGER, default = 2
  The number of iterations performed after norm growth
  criterion is satisfied, should be at least 1.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

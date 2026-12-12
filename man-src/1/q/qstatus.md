@@ -39,8 +39,7 @@ description: "qstatus – xxQS_NAMExx qstatus script"
 <dt><code>-s </code><i>SORT_FIELD_LIST</i></dt>
 <dd> Sort the output according to the given columns. The <i>SORT_FIELD_LIST</i> has the format <i>SORT_FIELD_LIST</i>=<i>SORT_FIELD</i>[,<i>SORT_FIELD</i>]* where <i>SORT_FIELD</i> can be one of <code>job</code>, <code>name</code>, <code>none</code>, <code>owner</code>, <code>running</code>, <code>slots</code>, <code>time</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The option <code>none</code> will supersede any other column names and set the complete sort order to none. </p>
 <p> The column <code>owner</code> can only be used if the owner of the job is displayed at all. Otherwise it will be ignored. </p>
 <p> The sort by <code>running</code> will only be used for the running jobs, not for the waiting ones. </p>

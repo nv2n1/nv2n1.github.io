@@ -25,20 +25,19 @@ description: "jar-The Java Archive Tool"
 <dd><tt>jar i</tt> <i>jarfile</i> <i>[-J</i><i>option</i><i>]</i></dd></dl>
 <p> where: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>cuxtiv0Mmfe</dt>
 <dd>Options that control the <i>jar</i> command.</dd>
 <dt>
-&nbsp;<wbr>jarfile&nbsp;<wbr></dt>
+&nbsp;jarfile&nbsp;</dt>
 <dd>Jar file to be created (<i>c</i>), updated (<i>u</i>), extracted (<i>x</i>), or have its table of contents viewed (<i>t</i>). The <i>-f</i> option and filename <i>jarfile</i> are a pair &#8212; if either is present, they must both appear. Note that omitting <i>f</i> and <i>jarfile</i> accepts a &quot;jar file&quot; from standard input (for x and t) or sends the &quot;jar file&quot; to standard output (for c and u).</dd>
 <dd>inputfiles Files or directories, separated by spaces, to be combined into <i>jarfile</i> (for c and u), or to be extracted (for x) or listed (for t) from <i>jarfile</i>. All directories are processed recursively. The files are compressed unless option <i>0</i> (zero) is used.</dd>
 <dt>
-&nbsp;<wbr>manifest&nbsp;<wbr></dt>
+&nbsp;manifest&nbsp;</dt>
 <dd>Pre-existing manifest file whose <i>name</i><i>:</i> <i>value</i> pairs are to be included in MANIFEST.MF in the jar file. The <i>-m</i> option and filename <i>manifest</i> are a pair &#8212; if either is present, they must both appear. The letters <code>m</code>, <code>f</code> and <code>e</code> must appear in the same order that <i>manifest</i>, <i>jarfile</i>, <i>entrypoint</i> appear.</dd>
 <dd>entrypoint The name of the class that set as the application entry point for stand-alone applications bundled into executable jar file. The <i>-e</i> option and entrypoint are a pair &#8212; if either is present, they must both appear. The letters <code>m</code>, <code>f</code> and <code>e</code> must appear in the same order that <i>manifest</i>, <i>jarfile</i>, <i>entrypoint</i> appear.</dd>
 <dt>-C dir</dt>
-<dd>Temporarily changes directories to <i>dir</i> while processing the following <i>inputfiles</i> argument. Multiple <i>-C&nbsp;<wbr></i><i>dir</i> <i>inputfiles</i> sets are allowed.</dd>
+<dd>Temporarily changes directories to <i>dir</i> while processing the following <i>inputfiles</i> argument. Multiple <i>-C&nbsp;</i><i>dir</i> <i>inputfiles</i> sets are allowed.</dd>
 <dt>-Joption</dt>
 <dd>Option to be passed into the Java runtime environment. (There must be no space between <i>-J</i> and <i>option</i>).</dd></dl>
 </dl>
@@ -55,8 +54,8 @@ description: "jar-The Java Archive Tool"
 <dd>
 <pre><code>% jar cmf myManifestFile myFile.jar *.class</code></pre>
 </dd></dl>
-<p> An existing manifest file must end with a new line character.&nbsp;<wbr> <code>jar</code> does not parse the last line of a manifest file if it does not end with a new line character. </p>
-<p> <code>Note:&nbsp;<wbr></code> A jar command that specifies <i>cfm</i> on the command line instead of <i>cmf</i> (the order of the m and -f options are reversed), the <code>jar</code> command line must specify the name of the jar archive first, followed by the name of the manifest file:</p>
+<p> An existing manifest file must end with a new line character.&nbsp; <code>jar</code> does not parse the last line of a manifest file if it does not end with a new line character. </p>
+<p> <code>Note:&nbsp;</code> A jar command that specifies <i>cfm</i> on the command line instead of <i>cmf</i> (the order of the m and -f options are reversed), the <code>jar</code> command line must specify the name of the jar archive first, followed by the name of the manifest file:</p>
 <dl>
 <dd>
 <pre><code>% jar cfm myFile.jar myManifestFile *.class</code></pre>
@@ -72,13 +71,13 @@ description: "jar-The Java Archive Tool"
 <dd>
 <pre><code>% jar xf myFile.jar foo bar</code></pre>
 </dd></dl>
-<p> Beginning with version 1.3 of the Java 2 SDK, the <i>jar</i> utility supports <i>JarIndex</i> @ <a rel="nofollow" href="http://ccc.sfbay/guide/jar/jar.html#JAR%20Index,">http://ccc.sfbay/guide/jar/jar.html#JAR%20Index,</a> which allows application class loaders to load classes more efficiently from jar files. If an application or applet is bundled into multiple jar files,&nbsp;<wbr> only the necessary jar files will be downloaded and opened to load classes. This performance optimization is enabled by running <i>jar</i> with the <i>-i</i>option. It will generate package location information for the specified main jar file and all the jar files it depends on, which need to be specified in the <i>Class-Path</i> attribute of the main jar file&#8217;s manifest. </p>
+<p> Beginning with version 1.3 of the Java 2 SDK, the <i>jar</i> utility supports <i>JarIndex</i> @ <a rel="nofollow" href="http://ccc.sfbay/guide/jar/jar.html#JAR%20Index,">http://ccc.sfbay/guide/jar/jar.html#JAR%20Index,</a> which allows application class loaders to load classes more efficiently from jar files. If an application or applet is bundled into multiple jar files,&nbsp; only the necessary jar files will be downloaded and opened to load classes. This performance optimization is enabled by running <i>jar</i> with the <i>-i</i>option. It will generate package location information for the specified main jar file and all the jar files it depends on, which need to be specified in the <i>Class-Path</i> attribute of the main jar file&#8217;s manifest. </p>
 <dl>
 <dd>
 <pre><code>% jar i main.jar</code></pre>
 </dd></dl>
 <p> In this example, an <i>INDEX.LIST</i> file is inserted into the <i>META-INF</i> directory of <i>main.jar</i>. </p>
-<p> The application class loader uses the information stored in this file for efficient class loading.&nbsp;<wbr> For details about how location information is stored in the index file, refer to the <i>JarIndex</i> specification. </p>
+<p> The application class loader uses the information stored in this file for efficient class loading.&nbsp; For details about how location information is stored in the index file, refer to the <i>JarIndex</i> specification. </p>
 <p> To copy directories, first compress files in <i>dir1</i> to <i>stdout</i>, then extract from <i>stdin</i> to <i>dir2</i> (omitting the <i>-f</i> option from both <i>jar</i> commands): </p>
 <dl>
 <dd>
@@ -154,10 +153,10 @@ description: "jar-The Java Archive Tool"
 <dd>
 <pre><code>jar -cfe Main.jar foo.Main foo/Main.class</code></pre>
 </dd></dl>
-<p> <code>Note:&nbsp;<wbr></code> specifying both <i>-m</i> and <i>-e</i> options together when the given manifest also contains the <i>Main-Class</i> attribute results in an ambigous <i>Main.class</i> specification, leading to an error and the jar creation or update operation is aborted. </p>
+<p> <code>Note:&nbsp;</code> specifying both <i>-m</i> and <i>-e</i> options together when the given manifest also contains the <i>Main-Class</i> attribute results in an ambigous <i>Main.class</i> specification, leading to an error and the jar creation or update operation is aborted. </p>
 <dl>
-<dt>-C &nbsp;<wbr>dir</dt>
-<dd>Temporarily changes directories (<i>cd</i>&nbsp;<wbr><i>dir</i>) during execution of the <i>jar</i> command while processing the following <i>inputfiles</i> argument. Its operation is intended to be similar to the <i>-C</i> option of the UNIX <i>tar</i> utility. </dd>
+<dt>-C &nbsp;dir</dt>
+<dd>Temporarily changes directories (<i>cd</i>&nbsp;<i>dir</i>) during execution of the <i>jar</i> command while processing the following <i>inputfiles</i> argument. Its operation is intended to be similar to the <i>-C</i> option of the UNIX <i>tar</i> utility. </dd>
 <p> For example, this command changes to the <i>classes</i> directory and adds the <i>bar.class</i> from that directory to <i>foo.jar</i>:</p>
 <dl>
 <dd>
@@ -270,5 +269,5 @@ images/at_work.gif</code></pre>
 <p> <i>The JarIndex Spec</i> @ <a rel="nofollow" href="http://ccc.sfbay/guide/jar/jar.html#JAR%20Index">http://ccc.sfbay/guide/jar/jar.html#JAR%20Index</a> </p>
 <p> <i>Jar Tutorial</i> @ <a rel="nofollow" href="http://java.sun.com/docs/books/tutorial/jar">http://java.sun.com/docs/books/tutorial/jar</a> on the Java Software web site. </p>
 <p> <i>pack200 Reference Page</i> @ <a rel="nofollow" href="http://ccc.sfbay/4291383/share/pack200.html">http://ccc.sfbay/4291383/share/pack200.html</a> </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 </p>

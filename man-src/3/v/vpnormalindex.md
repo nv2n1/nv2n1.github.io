@@ -17,8 +17,7 @@ double nx, ny, nz;
 <p> vpResult</p>
 <dl>
 <dt> <code>vpNormal(</code><i>n, nx_ptr, ny_ptr, nz_ptr</i><code>)</code></dt>
-<dd>
-</dd><dd>int <i>n;</i></dd>
+<dd>int <i>n;</i></dd>
 <dd>double *<i>nx_ptr,</i> *<i>ny_ptr,</i> *<i>nz_ptr;</i></dd></dl>
 <h2>Arguments</h2>
 <dl>

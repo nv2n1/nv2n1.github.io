@@ -27,41 +27,36 @@ description: "opaportconfig"
 <dt>-K <i>mkey</i></dt>
 <dd> SM management key to access remote ports. </dd>
 <dt>
-&nbsp;<wbr><i>sub command</i>&nbsp;<wbr></dt>
+&nbsp;<i>sub command</i>&nbsp;</dt>
 <dd> One of the following choices: </dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> enable Enables port. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> disable Disables port. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> bounce Bounces port. </p>
 </dd></dl>
 <p> <code>NOTE:</code> Bouncing remote ports may cause timeouts. </p>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> ledon Turns port LED on. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> ledoff Turns port LED off. </p>
 </dd></dl>
 </dl>
@@ -74,36 +69,31 @@ description: "opaportconfig"
 <dd> New state. Default is 0. </dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 0 No-op. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 1 Down. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 2 Initiate. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 3 Armed. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 4 Active. </p>
 </dd></dl>
 </dl>
@@ -113,29 +103,25 @@ description: "opaportconfig"
 <p> <code>NOTE:</code> All transitions are valid. </p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 0 No-op. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 2 Polling. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 3 Disabled. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 11 Phy-Test. Current physstate must be disabled. </p>
 </dd></dl>
 </dl>
@@ -144,15 +130,13 @@ description: "opaportconfig"
 <dd> New link speeds enabled. Default is 0. To enable multiple speeds, use the sum of the desired speeds. </dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 0 No-op. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 2 0x0002 &#8211; 25 Gb/s. </p>
 </dd></dl>
 </dl>
@@ -160,36 +144,31 @@ description: "opaportconfig"
 <dd> New link widths enabled. Default is 0. To enable multiple widths, use sum of desired widths. </dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 0 No-op. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 1 0x01 &#8211; 1x. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 2 0x02 &#8211; 2x. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 4 0x04 &#8211; 3x. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 8 0x08 &#8211; 4x. </p>
 </dd></dl>
 </dl>
@@ -197,35 +176,30 @@ description: "opaportconfig"
 <dd> New LTP CRCs enabled. Default is 0. To enable multiple LTP CRCs, use sum of desired LTP CRCs. </dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 0 No-op. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 1 0x1 &#8211; 14-bit LTP CRC mode. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 2 0x2 &#8211; 16-bit LTP CRC mode. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 4 0x4 &#8211; 48-bit LTP CRC mode.</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 8 0x8 &#8211; 12/16 bits per lane LTP CRC mode. </p>
 </dd></dl>
 </dl>

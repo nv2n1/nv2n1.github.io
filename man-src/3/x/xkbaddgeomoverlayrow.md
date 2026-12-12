@@ -11,12 +11,11 @@ description: "XkbAddGeomOverlayRow – Add a row to an existing overlay"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>XkbOverlayRowPtr XkbAddGeomOverlayRow</code> <code>(XkbOverlayPtr </code><i>overlay</i><code>,</code> <code>XkbRowPtr </code><i>row_under</i><code>,</code> <code>int </code><i>sz_keys</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; overlay</i></dt>
-<dd>
-</dd><dd>overlay to be updated</dd>
+<dd>overlay to be updated</dd>
 <dt><i>&#8211; row_under</i></dt>
 <dd>row to be overlayed in the section overlay overlays</dd>
 <dt><i>&#8211; sz_keys</i></dt>

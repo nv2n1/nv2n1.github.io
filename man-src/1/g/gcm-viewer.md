@@ -10,7 +10,7 @@ description: "gcm-viewer – GNOME Color Manager Profile Viewer Tool"
 
 <p> gcm-viewer &#8211; GNOME Color Manager Profile Viewer Tool </p>
 <h2>SYNOPSIS</h2>
-<p> <code>gcm-viewer</code> [ <code>&#8211;verbose</code> ] </p>
+<p> <code>gcm-viewer</code> [ <code>--verbose</code> ] </p>
 <h2>DESCRIPTION</h2>
 <p> This manual page documents briefly the <code>gcm-viewer</code> command. </p>
 <p> <code>gcm-viewer</code> allows you to view properties of ICC files.</p>

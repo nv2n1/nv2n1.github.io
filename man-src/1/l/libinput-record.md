@@ -18,19 +18,18 @@ description: "libinput-record – record kernel events"
 <h2>OPTIONS</h2>
 <p> If one or more device nodes are given, this tool opens those device nodes. Otherwise, a list of devices is presented and the user can select the device to record. If unsure, run without any arguments.</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help</dd>
-<dt><code>&#8211;all</code></dt>
-<dd> Record all <i>/dev/input/event*</i> devices available on the system. This option should be used in exceptional cases only, the output file is almost always too noisy and replaying the recording may not be possible. This option requires <code>&#8211;output-file</code> and no device nodes may be provided on the commandline.</dd>
-<dt><code>&#8211;autorestart=s</code></dt>
-<dd> Terminate the current recording after <i>s</i> seconds of device inactivity. This option requires that a <code>&#8211;output-file</code> is specified. The output filename is used as prefix, suffixed with the date and time of the recording. The timeout must be greater than 0.</dd>
+<dt><code>--all</code></dt>
+<dd> Record all <i>/dev/input/event*</i> devices available on the system. This option should be used in exceptional cases only, the output file is almost always too noisy and replaying the recording may not be possible. This option requires <code>--output-file</code> and no device nodes may be provided on the commandline.</dd>
+<dt><code>--autorestart=s</code></dt>
+<dd> Terminate the current recording after <i>s</i> seconds of device inactivity. This option requires that a <code>--output-file</code> is specified. The output filename is used as prefix, suffixed with the date and time of the recording. The timeout must be greater than 0.</dd>
 <dt><code>-o filename.yml</code></dt>
-<dd>
-</dd><dt><code>&#8211;output-file=filename.yml</code></dt>
-<dd> Specifies the output file to use. If <code>&#8211;autorestart</code> is given, the filename is used as prefix only.</dd>
-<dt><code>&#8211;show-keycodes</code></dt>
+<dt><code>--output-file=filename.yml</code></dt>
+<dd> Specifies the output file to use. If <code>--autorestart</code> is given, the filename is used as prefix only.</dd>
+<dt><code>--show-keycodes</code></dt>
 <dd> Show keycodes as-is in the recording. By default, common keys are obfuscated and printed as <code>KEY_A</code> to avoid information leaks.</dd>
-<dt><code>&#8211;with-libinput</code></dt>
+<dt><code>--with-libinput</code></dt>
 <dd> Record libinput events alongside device events. <code>THIS FEATURE IS EXPERIMENTAL.</code> See section <code>RECORDING LIBINPUT EVENTS</code> for more details. </dd>
 </dl>
 <h2>RECORDING MULTIPLE DEVICES</h2>
@@ -40,7 +39,7 @@ description: "libinput-record – record kernel events"
 <p> <code>libinput record -o tap-bug /dev/input/event3 /dev/input/event7</code> </p>
 <p> Note that when recording multiple devices, only the first device is printed immediately, all other devices and their events are printed on exit. </p>
 <h2>RECORDING LIBINPUT EVENTS</h2>
-<p> When the <code>&#8211;with-libinput</code> switch is provided, <code>libinput-record</code> initializes a libinput context for the devices being recorded. Events from these contexts are printed alongside the evdev events. <code>THIS FEATURE IS EXPERIMENTAL.</code> </p>
+<p> When the <code>--with-libinput</code> switch is provided, <code>libinput-record</code> initializes a libinput context for the devices being recorded. Events from these contexts are printed alongside the evdev events. <code>THIS FEATURE IS EXPERIMENTAL.</code> </p>
 <p> The primary purpose of this feature is debugging and event analysis, no caller may rely on any specific format of the events. </p>
 <p> Note that while libinput and <code>libinput-record</code> see the same events from the device nodes, no guarantee can be given about the correct order of events. libinput events may come in earlier or later than the events from the device nodes and for some devices, libinput may internally alter the event stream before processing. </p>
 <p> Note that the libinput context created by <code>libinput-record</code> does not affect the running desktop session and does not (can not!) copy any configuration options from that session. </p>
@@ -66,7 +65,7 @@ version : 1 ndevices : 2 libinput : version : 1.10.0 system : os : "fedora:26" k
 <dt><code>version: int</code></dt>
 <dd> The file format version. This version is only increased for backwards-incompatible changes. A parser must ignore unknown keys to be forwards-compatible.</dd>
 <dt><code>ndevices: int</code></dt>
-<dd> The number of device recordings in this file. Always 1 unless recorded with <code>&#8211;multiple</code></dd>
+<dd> The number of device recordings in this file. Always 1 unless recorded with <code>--multiple</code></dd>
 <dt><code>libinput: {&#8230;}</code></dt>
 <dd> A dictionary with libinput-specific information.</dd>
 <dt><code>system: {&#8230;}</code></dt>

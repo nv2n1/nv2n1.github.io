@@ -28,7 +28,7 @@ description: "doveadm-log – Locate, test or reopen Dovecot's log files"
 <p> <code>doveadm log errors</code> [<code>-s</code> <i>min_timestamp</i>] </p>
 <p> The <code>log errors</code> command is used to show the last &#8211; up to 1,000 &#8211; errors and warnings. If no output is generated, no errors have occurred since the last start. </p>
 <dl>
-<dt><code>-s</code><i>&nbsp;<wbr>min_timestamp</i></dt>
+<dt><code>-s</code><i>&nbsp;min_timestamp</i></dt>
 <dd> An integer value, representing seconds since the epoch &#8211; also known as Unix timestamp. When a min_timestamp was given, <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will only show errors occurred since that point in time.</dd></dl>
 <h3>log find</h3>
 <p> <code>doveadm log find</code> [<i>directory</i>] </p>

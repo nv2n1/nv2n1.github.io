@@ -4,6 +4,7 @@ name: "list_move"
 section: "9"
 letter: "l"
 url: "/docs/linux/man/9-list_move/"
+description: "list_move - delete from one list and add as another's head"
 ---
 
 list_move - delete from one list and add as another's head
@@ -15,7 +16,7 @@ list_move - delete from one list and add as another's head
 <h2>Arguments</h2>
 
 <i>list</i>
-<dl><dd></dd><dd>the entry to move</dd></dl>
+<dl><dd>the entry to move</dd></dl>
  
 
  <i>head</i>

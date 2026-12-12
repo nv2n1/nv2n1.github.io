@@ -13,8 +13,7 @@ description: "scsi_device_quiesce – Block user issued commands."
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>scsi device to quiesce.</dd></dl>
+<dd>scsi device to quiesce.</dd></dl>
 <h2>Description</h2>
 <p>This works by trying to transition to the SDEV_QUIESCE state (which must be a legal transition). When the device is in this state, only special requests will be accepted, all others will be deferred. Since special requests may also be requeued requests, a successful return doesn&#8217;t guarantee the device will be totally quiescent. </p>
 <p> Must be called with user context, may sleep. </p>

@@ -43,7 +43,7 @@ description: "sgelsx.f –"
  X = P * Z**T [ inv(T11)*Q1**T*B ]
  [ 0 ]
  where Q1 consists of the first RANK columns of Q.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>M</i> </dd>
@@ -102,7 +102,7 @@ description: "sgelsx.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -10,7 +10,7 @@ description: "amtape – Control Amanda changers"
 <p>amtape &#8211; Control Amanda changers</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amtape</code> [<code>-o</code>&nbsp;<wbr><i>configoption</i>&#8230;] <i>config</i> <i>subcommand</i> [<i>subcommand_options</i>&#8230;]</dt></dl>
+<dt> <code>amtape</code> [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i> <i>subcommand</i> [<i>subcommand_options</i>&#8230;]</dt></dl>
 <h2>Description</h2>
 <p><code>Amtape</code></p>
 <dd>is the command-line interface to Amanda&#8217;s tape changers (<code><a href="/docs/linux/man/7-amanda-changers/">amanda-changers</a></code>(7)) and to the taperscan algorithm (<code><a href="/docs/linux/man/7-amanda-taperscan/">amanda-taperscan</a></code>(7)). </dd>

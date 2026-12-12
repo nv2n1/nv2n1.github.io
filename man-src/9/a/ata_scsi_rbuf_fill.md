@@ -13,8 +13,7 @@ description: "ata_scsi_rbuf_fill – wrapper for SCSI command simulators"
 <h2>Arguments</h2>
 <p><i>args</i></p>
 <dl>
-<dd>
-</dd><dd>device IDENTIFY data / SCSI command of interest.</dd></dl>
+<dd>device IDENTIFY data / SCSI command of interest.</dd></dl>
 <p> <i>actor</i></p>
 <dl>
 <dd>Callback hook for desired SCSI command simulator</dd></dl>

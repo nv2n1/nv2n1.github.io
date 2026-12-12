@@ -12,21 +12,21 @@ description: "texlinks – maintain symbolic links from format to engine"
 <h2>SYNOPSIS</h2>
 <p> <code>texlinks</code> [ <i>OPTIONS</i>&#8230; ] <i>DIRECTORIES</i>&#8230; </p>
 <h2>DESCRIPTION</h2>
-<p> <code>texlinks</code> is used to create or recreate symbolic links from formats to engines according to the information in <i>fmtutil.cnf</i> or a file specified with <code>&#8211;cnffile</code>. </p>
-<p> <i>DIRECTORIES</i> is an optional list of directories in which to operate. If no directories are specified the list of directories depends on the <code>&#8211;multiplatform</code> option. </p>
+<p> <code>texlinks</code> is used to create or recreate symbolic links from formats to engines according to the information in <i>fmtutil.cnf</i> or a file specified with <code>--cnffile</code>. </p>
+<p> <i>DIRECTORIES</i> is an optional list of directories in which to operate. If no directories are specified the list of directories depends on the <code>--multiplatform</code> option. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;cnffile</code> <i>FILE</i> or <code>-f</code> <i>FILE</i></dt>
+<dt><code>--cnffile</code> <i>FILE</i> or <code>-f</code> <i>FILE</i></dt>
 <dd> use file as configuration file (default: <i>fmtutil.cnf</i>)</dd>
-<dt><code>&#8211;help</code> or <code>-h</code></dt>
+<dt><code>--help</code> or <code>-h</code></dt>
 <dd> show some help text</dd>
-<dt><code>&#8211;multiplatform</code> or <code>-m</code></dt>
+<dt><code>--multiplatform</code> or <code>-m</code></dt>
 <dd> operate in all platform-specific directories (default: operate only in the directory for this platform)</dd>
-<dt><code>&#8211;silent</code> or <code>-s</code></dt>
+<dt><code>--silent</code> or <code>-s</code></dt>
 <dd> silently skip over existing scripts/binaries instead of printing a warning</dd>
-<dt><code>&#8211;unlink</code> or <code>-u</code></dt>
+<dt><code>--unlink</code> or <code>-u</code></dt>
 <dd> Unlink previously created symlinks</dd>
-<dt><code>&#8211;verbose</code> or <code>-v</code></dt>
+<dt><code>--verbose</code> or <code>-v</code></dt>
 <dd> +set verbose mode on (default: off)</dd></dl>
 <h2>FILES</h2>
 <dl>

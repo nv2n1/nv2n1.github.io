@@ -4,6 +4,7 @@ name: "rdma_cm"
 section: "7"
 letter: "r"
 url: "/docs/linux/man/7-rdma_cm/"
+description: "rdma_cm - RDMA communication manager."
 ---
 
 rdma_cm - RDMA communication manager.

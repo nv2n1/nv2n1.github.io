@@ -15,8 +15,7 @@ description: "pdfoutline – add outlines (aka bookmarks) to PDF files"
 <p> <code>pdfoutline</code> reads input file given as first argument, adds outlines from text file given as second argument, and saves result to file with name given as third argument. </p>
 <p> File with outlines information should consist of lines in the following format: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>&lt;level&gt;</i> <i>&lt;page&gt;</i> Outline text
 </pre>
@@ -28,8 +27,7 @@ description: "pdfoutline – add outlines (aka bookmarks) to PDF files"
 <h2>EXAMPLES</h2>
 <p> Here is example of outlines data file: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 0 1 Document title
 1 1 Chapter 1
@@ -40,8 +38,7 @@ description: "pdfoutline – add outlines (aka bookmarks) to PDF files"
 </dd></dl>
 <p> Using this file will result in outlines like the following: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Document title
 +-Chapter 1

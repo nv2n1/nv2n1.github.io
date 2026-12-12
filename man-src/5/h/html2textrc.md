@@ -45,7 +45,7 @@ description: "html2textrc – formatting properties file for"
 <dd>Specifies the default list type (i.e. the bullet style), if the HTML list tag does not specify an explicit type. Legal values are <code>NO_BULLET</code>, <code>DISC</code>, <code>SQUARE</code>, <code>CIRCLE</code>, <code>CUSTOM1</code>, <code>CUSTOM2</code> and <code>CUSTOM3</code>. If more than one value is specified, then the values apply for the respective list nesting levels (see <code>indents</code>). (Option.)</dd>
 <dt><code>MENU.default_types = NO_BULLET</code></dt>
 <dd>Same for &lt;MENU&gt;, but here the default is <code>NO_BULLET</code>. (Option.)</dd>
-<dt><code>LI.{disc square circle custom1 custom2 custom3}_bullet = {* # o + &#8211; ~}</code></dt>
+<dt><code>LI.{disc square circle custom1 custom2 custom3}_bullet = {* # o + -- ~}</code></dt>
 <dd>Specifies the strings used as list item bullets. (String.)</dd>
 <dt><code>{DT DD}.{vspace.{before after} indent.{left right}} = 0</code></dt>
 <dd>Specifies how many blank lines are inserted before and after, and how many blank columns are inserted to the left and to the right of each &lt;DT&gt; or &lt;DD&gt; element. (Numeric.)</dd>

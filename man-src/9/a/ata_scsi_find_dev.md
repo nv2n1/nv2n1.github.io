@@ -13,8 +13,7 @@ description: "ata_scsi_find_dev – lookup ata_device from scsi_cmnd"
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>ATA port to which the device is attached</dd></dl>
+<dd>ATA port to which the device is attached</dd></dl>
 <p> <i>scsidev</i></p>
 <dl>
 <dd>SCSI device from which we derive the ATA device</dd></dl>

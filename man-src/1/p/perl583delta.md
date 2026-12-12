@@ -25,36 +25,23 @@ description: "perl583delta – what is new for perl v5.8.3"
 <h2>Modules and Pragmata</h2>
 <dl>
 <dt>CGI</dt>
-<dd>
-</dd><dt>Cwd</dt>
-<dd>
-</dd><dt>Digest</dt>
-<dd>
-</dd><dt>Digest::MD5</dt>
-<dd>
-</dd><dt>Encode</dt>
-<dd>
-</dd><dt>File::Spec</dt>
-<dd>
-</dd><dt>FindBin</dt>
+<dt>Cwd</dt>
+<dt>Digest</dt>
+<dt>Digest::MD5</dt>
+<dt>Encode</dt>
+<dt>File::Spec</dt>
+<dt>FindBin</dt>
 <dd> A function <tt>&quot;again&quot;</tt> is provided to resolve problems where modules in different directories wish to use FindBin.</dd>
 <dt>List::Util</dt>
 <dd> You can now weaken references to read only values.</dd>
 <dt>Math::BigInt</dt>
-<dd>
-</dd><dt>PodParser</dt>
-<dd>
-</dd><dt>Pod::Perldoc</dt>
-<dd>
-</dd><dt>POSIX</dt>
-<dd>
-</dd><dt>Unicode::Collate</dt>
-<dd>
-</dd><dt>Unicode::Normalize</dt>
-<dd>
-</dd><dt>Test::Harness</dt>
-<dd>
-</dd><dt>threads::shared</dt>
+<dt>PodParser</dt>
+<dt>Pod::Perldoc</dt>
+<dt>POSIX</dt>
+<dt>Unicode::Collate</dt>
+<dt>Unicode::Normalize</dt>
+<dt>Test::Harness</dt>
+<dt>threads::shared</dt>
 <dd> <tt>&quot;cond_wait&quot;</tt> has a new two argument form. <tt>&quot;cond_timedwait&quot;</tt> has been added.</dd></dl>
 <h2>Utility Changes</h2>
 <p> <tt>&quot;find2perl&quot;</tt> now assumes <tt>&quot;-print&quot;</tt> as a default action. Previously, it needed to be specified explicitly. </p>

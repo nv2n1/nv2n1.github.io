@@ -17,7 +17,6 @@ description: "gtk3-icon-browser – List themed icons"
 <dd>is a utility to explore the icons in the current icon theme. It shows icons in various sizes, their symbolic variants where available, as well as a description of the icon and its context.</dd>
 <h2>OPTIONS</h2>
 <p> The following options are understood: </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show help options</dd></dl>
+<dd> Show help options</dd></dl>

@@ -4,6 +4,7 @@ name: "globusgramjobstate"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globusgramjobstate/"
+description: "Globus::GRAM::JobState - GRAM Protocol JobState Constants"
 ---
 
 Globus::GRAM::JobState - GRAM Protocol JobState Constants 

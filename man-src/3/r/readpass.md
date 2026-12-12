@@ -23,6 +23,6 @@ char *readpass(const char *prompt, char display, size_t len);</code></pre>
 <h2>Bugs</h2>
 <p>If you encounter any problems/bugs in working of readpass(), please send an email to &lt;pj.pandit AT yahoo.co.in&gt; mentioning about problem/bug; while doing so, do include &#8216;readpass()&#8217; string in the subject line.</p>
 <h2>See Also</h2>
-<p><a href="/docs/linux/man/1-tlock/">tlock</a>(1) <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><a href="/docs/linux/man/3-free/">free</a>(3) <a href="/docs/linux/man/3-crypt/">crypt</a>(3)</p>
+<p><a href="/docs/linux/man/1-tlock/">tlock</a>(1) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a href="/docs/linux/man/3-free/">free</a>(3) <a href="/docs/linux/man/3-crypt/">crypt</a>(3)</p>
 <h2>Author</h2>
 <p>Prasad J Pandit &lt;<i>pj.pandit AT yahoo.co.in</i>&gt;</p>

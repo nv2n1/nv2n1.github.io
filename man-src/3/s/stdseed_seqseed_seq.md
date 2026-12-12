@@ -4,6 +4,7 @@ name: "stdseed_seqseed_seq"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdseed_seqseed_seq/"
+description: "std::seed_seq::seed_seq - std::seed_seq::seed_seq"
 ---
 
 std::seed_seq::seed_seq - std::seed_seq::seed_seq

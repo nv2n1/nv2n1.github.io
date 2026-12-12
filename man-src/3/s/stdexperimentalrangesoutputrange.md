@@ -4,6 +4,7 @@ name: "stdexperimentalrangesoutputrange"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesoutputrange/"
+description: "std::experimental::ranges::OutputRange - std::experimental::ranges::OutputRange"
 ---
 
 std::experimental::ranges::OutputRange - std::experimental::ranges::OutputRange

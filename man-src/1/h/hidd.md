@@ -13,30 +13,29 @@ description: "hidd – Bluetooth HID daemon"
 <p> hidd &#8211; Bluetooth HID daemon</p>
 <h3>Usage:</h3>
 <dl>
-<dt>
-</dt><dd> hidd [options] [commands]</dd></dl>
+<dd> hidd [options] [commands]</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-i</code> &lt;hciX|bdaddr&gt;</dt>
 <dd> Local HCI device or BD Address</dd>
 <dt><code>-t</code> &lt;timeout&gt;</dt>
 <dd> Set idle timeout (in minutes)</dd>
-<dt><code>-n</code>, <code>&#8211;nodaemon</code></dt>
+<dt><code>-n</code>, <code>--nodaemon</code></dt>
 <dd> Don&#8217;t fork daemon to background</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display help</dd></dl>
 <h3>Commands:</h3>
 <dl>
-<dt><code>&#8211;server</code></dt>
+<dt><code>--server</code></dt>
 <dd> Start HID server</dd>
-<dt><code>&#8211;search</code></dt>
+<dt><code>--search</code></dt>
 <dd> Search for HID devices</dd>
-<dt><code>&#8211;connect</code> &lt;bdaddr&gt;</dt>
+<dt><code>--connect</code> &lt;bdaddr&gt;</dt>
 <dd> Connect remote HID device</dd>
-<dt><code>&#8211;kill</code> &lt;bdaddr&gt;</dt>
+<dt><code>--kill</code> &lt;bdaddr&gt;</dt>
 <dd> Terminate HID connection</dd>
-<dt><code>&#8211;killall</code></dt>
+<dt><code>--killall</code></dt>
 <dd> Terminate all connections</dd>
-<dt><code>&#8211;show</code></dt>
+<dt><code>--show</code></dt>
 <dd> List current HID connections </dd>
 </dl>

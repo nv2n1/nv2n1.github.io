@@ -4,6 +4,7 @@ name: "stdchronotzdb_listerase_after"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronotzdb_listerase_after/"
+description: "std::chrono::tzdb_list::erase_after - std::chrono::tzdb_list::erase_after"
 ---
 
 std::chrono::tzdb_list::erase_after - std::chrono::tzdb_list::erase_after

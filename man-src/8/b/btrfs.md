@@ -105,7 +105,7 @@ description: "btrfs – a toolbox to manage btrfs filesystems"
 <p> <code>btrfs-zero-log</code></p>
 <dl>
 <dd>moved to <code>btrfs rescue zero-log</code>, standalone removed.</dd></dl>
-<p> For space-constrained environments, it&#8217;s possible to build a single binary with functionality of several standalone tools. This is following the concept of busybox where the file name selects the functionality. This works for symlinks or hardlinks. The full list can be obtained by <code>btrfs help &#8211;box</code>.</p>
+<p> For space-constrained environments, it&#8217;s possible to build a single binary with functionality of several standalone tools. This is following the concept of busybox where the file name selects the functionality. This works for symlinks or hardlinks. The full list can be obtained by <code>btrfs help --box</code>.</p>
 <h2>Exit Status</h2>
 <p><code>btrfs</code> returns a zero exit status if it succeeds. Non zero is returned in case of failure.</p>
 <h2>Availability</h2>

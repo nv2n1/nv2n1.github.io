@@ -13,8 +13,7 @@ description: "get_phy_id – reads the specified addr for its ID."
 <h2>Arguments</h2>
 <p><i>bus</i></p>
 <dl>
-<dd>
-</dd><dd>the target MII bus</dd></dl>
+<dd>the target MII bus</dd></dl>
 <p> <i>addr</i></p>
 <dl>
 <dd>PHY address on the MII bus</dd></dl>

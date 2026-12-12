@@ -4,6 +4,7 @@ name: "stdbernoulli_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbernoulli_distributionoperator/"
+description: "std::bernoulli_distribution::operator() - std::bernoulli_distribution::operator()"
 ---
 
 std::bernoulli_distribution::operator() - std::bernoulli_distribution::operator()

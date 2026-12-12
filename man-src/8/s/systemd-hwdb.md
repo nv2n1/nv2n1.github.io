@@ -16,16 +16,16 @@ description: "systemd-hwdb – hardware database management tool"
 <p><code>systemd-hwdb</code></p>
 <dd>expects a command and command specific arguments. It manages the binary hardware database.</dd>
 <h2>Options</h2>
-<p><code>&#8211;usr</code></p>
+<p><code>--usr</code></p>
 <dl>
 <dd>Generate in /lib/udev instead of /etc/udev.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;root=</code><i>PATH</i></p>
+<p> <code>-r</code>, <code>--root=</code><i>PATH</i></p>
 <dl>
 <dd>Alternate root path in the filesystem.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;strict</code></p>
+<p> <code>-s</code>, <code>--strict</code></p>
 <dl>
 <dd>When updating, return non-zero exit value on any parsing error.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Print a short help text and exit.</dd></dl>
 <h3>systemd-hwdb [<i>options</i>] update</h3>

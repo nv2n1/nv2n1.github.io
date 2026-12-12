@@ -4,6 +4,7 @@ name: "snd_soc_dai_set_tristate"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_dai_set_tristate/"
+description: "snd_soc_dai_set_tristate - configure DAI system or master clock."
 ---
 
 snd_soc_dai_set_tristate - configure DAI system or master clock.
@@ -15,7 +16,7 @@ snd_soc_dai_set_tristate - configure DAI system or master clock.
 <h2>Arguments</h2>
 
 <i>dai</i>
-<dl><dd></dd><dd>DAI</dd></dl>
+<dl><dd>DAI</dd></dl>
  
 
  <i>tristate</i>

@@ -16,34 +16,27 @@ description: "retrace-server-interact – use Retrace server's chroot for intera
 <h2>ACTIONS</h2>
 <p> shell</p>
 <dl>
-<dt>
-</dt><dd> Jump to a shell. Not available if mock chroot is not used. This is the case of vmcores from the same architecture as host system.</dd></dl>
+<dd> Jump to a shell. Not available if mock chroot is not used. This is the case of vmcores from the same architecture as host system.</dd></dl>
 <p> gdb</p>
 <dl>
-<dt>
-</dt><dd> Run GDB, load executable and coredump and jump to prompt. Only available for binary crashes (coredumps).</dd></dl>
+<dd> Run GDB, load executable and coredump and jump to prompt. Only available for binary crashes (coredumps).</dd></dl>
 <p> crash</p>
 <dl>
-<dt>
-</dt><dd> Run Crash, load vmcore and vmlinux and jump to prompt. Only available for kernel crashes (vmcores).</dd></dl>
+<dd> Run Crash, load vmcore and vmlinux and jump to prompt. Only available for kernel crashes (vmcores).</dd></dl>
 <h2>OPTIONS</h2>
 <p> -h</p>
 <dl>
-<dt>
-</dt><dd> Display help and exit.</dd></dl>
+<dd> Display help and exit.</dd></dl>
 <p> &#8211;priv</p>
 <dl>
-<dt>
-</dt><dd> Use the chroot as privileged user.</dd></dl>
+<dd> Use the chroot as privileged user.</dd></dl>
 <h2>AUTHORS</h2>
 <dl>
-<dt>
-</dt><dd> &bull; Michal Toman &lt;m[blue]<code>_mtoman [at] redhat.com_</code>m[][1]&gt;</dd></dl>
+<dd> &bull; Michal Toman &lt;m[blue]<code>_mtoman [at] redhat.com_</code>m[][1]&gt;</dd></dl>
 <h2>NOTES</h2>
 <dl>
 <dt> 1.</dt>
 <dd> _mtoman [at] redhat.com_</dd>
 <dl>
-<dt>
-</dt><dd> mailto:_mtoman [at] redhat.com_</dd></dl>
+<dd> mailto:_mtoman [at] redhat.com_</dd></dl>
 </dl>

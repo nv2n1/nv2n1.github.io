@@ -5,6 +5,7 @@ name: "urifind"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urifind/"
+description: "urifind - find URIs in a document and dump them to STDOUT."
 ---
 
 urifind - find URIs in a document and dump them to STDOUT. 

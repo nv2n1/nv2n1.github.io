@@ -4,6 +4,7 @@ name: "gen_kill_estimator"
 section: "9"
 letter: "g"
 url: "/docs/linux/man/9-gen_kill_estimator/"
+description: "gen_kill_estimator - remove a rate estimator"
 ---
 
 gen_kill_estimator - remove a rate estimator
@@ -15,7 +16,7 @@ gen_kill_estimator - remove a rate estimator
 <h2>Arguments</h2>
 
 <i>bstats</i>
-<dl><dd></dd><dd>basic statistics</dd></dl>
+<dl><dd>basic statistics</dd></dl>
  
 
  <i>rate_est</i>

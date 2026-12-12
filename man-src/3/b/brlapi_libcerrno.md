@@ -119,8 +119,7 @@ description: "Error handling –"
 <p> Types of exception handlers which are to be given to <code>brlapi_setExceptionHandler()</code> and <code>brlapi__setExceptionHandler()</code>. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> is the handle corresponding to the guilty connection;<br/>
+<dd> <i>handle</i> is the handle corresponding to the guilty connection;<br/>
  <i>error</i> is a BRLAPI_ERROR_ error code;<br/>
  <i>type</i> is the type of the guilty packet;<br/>
  <i>packet</i> points to the content of the guilty packet (might be a little bit truncated);<br/>
@@ -155,8 +154,7 @@ description: "Error handling –"
 <p> The beginning of the guilty packet is dumped as a sequence of hex bytes. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> the size of the text describing the exception, following snprintf()&#8217;s semantics.</dd></dl>
+<dd> the size of the text describing the exception, following snprintf()&#8217;s semantics.</dd></dl>
 <h2>Variable Documentation</h2>
 <h3>const char* brlapi_errfun</h3>
 <p> Shorthand for brlapi_error.errfun</p>

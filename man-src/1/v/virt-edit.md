@@ -42,20 +42,17 @@ virt - edit[--options] - d domname file[file...] virt - edit[--options] - a disk
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display brief help.</dd>
 <dt><code>-a</code> file</dt>
-<dd>
-</dd><dt><code>&#8211;add</code> file</dt>
+<dt><code>--add</code> file</dt>
 <dd> Add <i>file</i> which should be a disk image from a virtual machine. If the virtual machine has multiple block devices, you must supply all of them with separate <i>-a</i> options. </dd>
 <p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format=..</i> option.</p>
 <dt><code>-a </code><code>URI</code></dt>
-<dd>
-</dd><dt><code>&#8211;add </code><code>URI</code></dt>
+<dt><code>--add </code><code>URI</code></dt>
 <dd> Add a remote disk. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
 <dt><code>-b</code> extension</dt>
-<dd>
-</dd><dt><code>&#8211;backup</code> extension</dt>
+<dt><code>--backup</code> extension</dt>
 <dd> Create a backup of the original file <i>in the guest disk image</i>. The backup has the original filename with <tt>&quot;extension&quot;</tt> added. </dd>
 <p> Usually the first character of <tt>&quot;extension&quot;</tt> would be a dot <tt>&quot;.&quot;</tt> so you would write: </p>
 <pre>
@@ -63,27 +60,22 @@ virt - edit[--options] - d domname file[file...] virt - edit[--options] - a disk
 </pre>
 <p> By default, no backup file is made.</p>
 <dt><code>-c </code><code>URI</code></dt>
-<dd>
-</dd><dt><code>&#8211;connect </code><code>URI</code></dt>
+<dt><code>--connect </code><code>URI</code></dt>
 <dd> If using libvirt, connect to the given <i></i><i>URI</i><i></i>. If omitted, then we connect to the default libvirt hypervisor. </dd>
 <p> If you specify guest block devices directly, then libvirt is not used at all.</p>
 <dt><code>-d</code> guest</dt>
-<dd>
-</dd><dt><code>&#8211;domain</code> guest</dt>
+<dt><code>--domain</code> guest</dt>
 <dd> Add all the disks from the named libvirt guest. Domain UUIDs can be used instead of names.</dd>
-<dt><code>&#8211;echo-keys</code></dt>
+<dt><code>--echo-keys</code></dt>
 <dd> When prompting for keys and passphrases, virt-edit normally turns echoing off so you cannot see what you are typing. If you are not worried about Tempest attacks and there is no one else in the room you can specify this flag to see what you are typing.</dd>
 <dt><code>-e</code> EXPR</dt>
-<dd>
-</dd><dt><code>&#8211;edit</code> EXPR</dt>
-<dd>
-</dd><dt><code>&#8211;expr</code> EXPR</dt>
+<dt><code>--edit</code> EXPR</dt>
+<dt><code>--expr</code> EXPR</dt>
 <dd> Instead of launching the external editor, non-interactively apply the Perl expression <tt>&quot;EXPR&quot;</tt> to each line in the file. See &#8220;NON-INTERACTIVE EDITING&#8221; below. </dd>
 <p> Be careful to properly quote the expression to prevent it from being altered by the shell. </p>
 <p> Note that this option is only available when Perl 5 is installed.</p>
-<dt><code>&#8211;format=raw|qcow2|..</code></dt>
-<dd>
-</dd><dt><code>&#8211;format</code></dt>
+<dt><code>--format=raw|qcow2|..</code></dt>
+<dt><code>--format</code></dt>
 <dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>&#8211;format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
 <p> For example: </p>
 <pre>
@@ -95,11 +87,10 @@ virt - edit[--options] - d domname file[file...] virt - edit[--options] - a disk
 </pre>
 <p> forces raw format (no auto-detection) for <i>disk.img</i> and reverts to auto-detection for <i>another.img</i>. </p>
 <p> If you have untrusted raw-format guest disk images, you should use this option to specify the disk format. This avoids a possible security problem with malicious guests (CVE-2010-3851).</p>
-<dt><code>&#8211;keys-from-stdin</code></dt>
+<dt><code>--keys-from-stdin</code></dt>
 <dd> Read key or passphrase parameters from stdin. The default is to try to read passphrases from the user by opening <i>/dev/tty</i>.</dd>
 <dt><code>-m dev[:mountpoint[:options[:fstype]]]</code></dt>
-<dd>
-</dd><dt><code>&#8211;mount dev[:mountpoint[:options[:fstype]]]</code></dt>
+<dt><code>--mount dev[:mountpoint[:options[:fstype]]]</code></dt>
 <dd> Mount the named partition or logical volume on the given mountpoint. </dd>
 <p> If the mountpoint is omitted, it defaults to <i>/</i>. </p>
 <p> Specifying any mountpoint disables the inspection of the guest and the mount of its root and all of its mountpoints, so make sure to mount all the mountpoints needed to work with the filenames given as arguments. </p>
@@ -111,12 +102,10 @@ virt - edit[--options] - d domname file[file...] virt - edit[--options] - a disk
 <p> Using this flag is equivalent to using the <tt>&quot;mount-options&quot;</tt> command. </p>
 <p> The fourth part of the parameter is the filesystem driver to use, such as <tt>&quot;ext3&quot;</tt> or <tt>&quot;ntfs&quot;</tt>. This is rarely needed, but can be useful if multiple drivers are valid for a filesystem (eg: <tt>&quot;ext2&quot;</tt> and <tt>&quot;ext3&quot;</tt>), or if libguestfs misidentifies a filesystem.</p>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enable verbose messages for debugging.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version number and exit.</dd>
 <dt><code>-x</code></dt>
 <dd> Enable tracing of libguestfs API calls.</dd></dl>

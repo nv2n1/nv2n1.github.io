@@ -25,44 +25,44 @@ description: "fcoeadm – The Open-FCoE Administration Tool"
 <p>The <code>fcoeadm</code> utility is the Fibre Channel over Ethernet (FCoE) management tool for the <i>Open-FCoE</i> project. <code>fcoeadm</code> may be used to create, destroy, and reset an FCoE instance on a given network interface. For these operations <code>fcoeadm</code> sends a command to a running <code>fcoemon</code> process, via a socket interface. <code>fcoemon</code> will then perform the requested operation. </p>
 <p> <code>fcoeadm</code> also provides operations to query information about FCoE instances, including interface information, target information, LUN information, and port statistics. For much of this information, <code>fcoeadm</code> relies on the <i>libhbalinux</i> implementation of the <i>HBA API</i>. Only one operation may be given on a command.</p>
 <h2>Options</h2>
-<p><code>-m</code>, <code>&#8211;mode</code> fabric|vn2vn</p>
+<p><code>-m</code>, <code>--mode</code> fabric|vn2vn</p>
 <dl>
 <dd>Used together with the create option to control the FCoE mode of operation. The mode defaults to fabric but this option allows the selection of vn2vn mode.</dd></dl>
 <h2>Operations</h2>
-<p><code>-c</code>, <code>&#8211;create</code> <i>ethX</i></p>
+<p><code>-c</code>, <code>--create</code> <i>ethX</i></p>
 <dl>
 <dd>Creates an FCoE instance based on the specified network interface. Note that if there is not an fcoemon configuration file for the interface (/etc/fcoe/cfg-ethX, see <code>fcoemon</code>), then the created FCoE instance will not require DCB.</dd></dl>
-<p> <code>-d</code>, <code>&#8211;destroy</code> <i>ethX</i></p>
+<p> <code>-d</code>, <code>--destroy</code> <i>ethX</i></p>
 <dl>
 <dd>Destroys the FCoE instance on the specified network interface. This will not destroy FCoE instances created by fipvlan.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;reset</code> <i>ethX</i></p>
+<p> <code>-r</code>, <code>--reset</code> <i>ethX</i></p>
 <dl>
 <dd>Resets the FCoE instance on the specified network interface. This will not reset FCoE instances created by fipvlan.</dd></dl>
-<p> <code>-S</code>, <code>&#8211;Scan</code> <i>ethX</i></p>
+<p> <code>-S</code>, <code>--Scan</code> <i>ethX</i></p>
 <dl>
 <dd>Rescan for new targets and LUNs on the provided instance. This command will not rescan any NPIV instances created on the same port. This will not rescan any FCoE instance created by fipvlan.</dd></dl>
-<p> <code>-i</code>, <code>&#8211;interface</code> [<i>ethX</i>]</p>
+<p> <code>-i</code>, <code>--interface</code> [<i>ethX</i>]</p>
 <dl>
 <dd>Show information about the FCoE instance on the specified network interface, or all FCoE instances if no network interface is specified.</dd></dl>
-<p> <code>-f</code>, <code>&#8211;fcf</code> [<i>ethX</i>]</p>
+<p> <code>-f</code>, <code>--fcf</code> [<i>ethX</i>]</p>
 <dl>
 <dd>Show information about the discovered Fibre Channel Forwarders (FCFs) on the specified network interface, or all discovered FCFs if no network interface is specified.</dd></dl>
-<p> <code>-t</code>, <code>&#8211;target</code> [<i>ethX</i>]</p>
+<p> <code>-t</code>, <code>--target</code> [<i>ethX</i>]</p>
 <dl>
 <dd>Show information about the discovered targets associated with the FCoE instance on the specified network interface. If no network interface is specified, information about discovered targets from all FCoE instances will be shown.</dd></dl>
-<p> <code>-l</code>, <code>&#8211;lun</code> [<i>ethX</i>]</p>
+<p> <code>-l</code>, <code>--lun</code> [<i>ethX</i>]</p>
 <dl>
 <dd>Show detailed information about the discovered SCSI LUNs associated with the FCoE instance on the specified network interface. If no network interface is specified, information about SCSI LUNs from all FCoE instances will be shown.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;stats</code> <i>ethX</i> [<i>interval</i>]</p>
+<p> <code>-s</code>, <code>--stats</code> <i>ethX</i> [<i>interval</i>]</p>
 <dl>
 <dd>Show the statistics (including FC4 statistics) of the FCoE connection on the specified network interface. The information will be displayed repeatedly until the user cancels the command. The statistics will be printed every specified <i>interval</i> (in seconds). <i>interval</i> should be specified as a whole number greater than 0. If <i>interval</i> is not specified, a default interval of one second is used.</dd></dl>
-<p> <code>-b</code>, <code>&#8211;lesb</code> <i>ethX</i> [<i>interval</i>]</p>
+<p> <code>-b</code>, <code>--lesb</code> <i>ethX</i> [<i>interval</i>]</p>
 <dl>
 <dd>Show the Link Error Statistics Block (LESB) of the FCoE connection on the specified network interface. The information will be displayed repeatedly until the user cancels the command. The LESB statistics will be printed every specified <i>interval</i> (in seconds). <i>interval</i> should be specified in whole integers greater than 0. If the <i>interval</i> is not specified, a default interval of one second is used.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Displays the usage message of the <code>fcoeadm</code> command.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
 <dd>Displays the version of the <code>fcoeadm</code> command.</dd></dl>
 <h2>Interface Names</h2>

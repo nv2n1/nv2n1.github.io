@@ -10,15 +10,14 @@ description: "refer – preprocess bibliographic references for groff"
 
 <p> refer &#8211; preprocess bibliographic references for groff </p>
 <h2>SYNOPSIS</h2>
-<p> [ <code>-benCPRS</code> ] [ <code>-a </code><i>n</i> ] [ <code>-c </code><i>fields</i> ] [ <code>-f </code><i>n</i> ] [ <code>-i </code><i>fields</i> ] [ <code>-k </code><i>field</i> ] [ <code>-l </code><i>m,n</i> ] [ <code>-p </code><i>filename</i> ] [ <code>-s </code><i>fields</i> ] [ <code>-t </code><i>n</i> ] <code>-B </code><i>field</i><code>.</code><i>macro</i> [<i>file</i> &#8230;] <code>&#8211;help</code> <code>-v</code> <code>&#8211;version</code></p>
+<p> [ <code>-benCPRS</code> ] [ <code>-a </code><i>n</i> ] [ <code>-c </code><i>fields</i> ] [ <code>-f </code><i>n</i> ] [ <code>-i </code><i>fields</i> ] [ <code>-k </code><i>field</i> ] [ <code>-l </code><i>m,n</i> ] [ <code>-p </code><i>filename</i> ] [ <code>-s </code><i>fields</i> ] [ <code>-t </code><i>n</i> ] <code>-B </code><i>field</i><code>.</code><i>macro</i> [<i>file</i> &#8230;] <code>--help</code> <code>-v</code> <code>--version</code></p>
 <h2>DESCRIPTION</h2>
 <p> This file documents the GNU version of <code>refer</code>, which is part of the groff document formatting system. <code>refer</code> copies the contents of <i>filename</i>&#8230; to the standard output, except that lines between <code>.[</code> and <code>.]</code> are interpreted as citations, and lines between <code>.R1</code> and <code>.R2</code> are interpreted as commands about how citations are to be processed. </p>
 <p> Each citation specifies a reference. The citation can specify a reference that is contained in a bibliographic database by giving a set of keywords that only that reference contains. Alternatively it can specify a reference by supplying a database record in the citation. A combination of these alternatives is also possible. </p>
 <p> For each citation, <code>refer</code> can produce a mark in the text. This mark consists of some label which can be separated from the text and from other labels in various ways. For each reference it also outputs <code>groff</code> commands that can be used by a macro package to produce a formatted reference for each citation. The output of <code>refer</code> must therefore be processed using a suitable macro package. The <code>-ms</code> and <code>-me</code> macros are both suitable. The commands to format a citation&#8217;s reference can be output immediately after the citation, or the references may be accumulated, and the commands output at some later point. If the references are accumulated, then multiple citations of the same reference will produce a single formatted reference. </p>
 <p> The interpretation of lines between <code>.R1</code> and <code>.R2</code> as commands is a new feature of GNU <code>refer</code>. Documents making use of this feature can still be processed by Unix refer just by adding the lines</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>.de R1
 .ig R2
@@ -110,7 +109,7 @@ description: "refer – preprocess bibliographic references for groff"
 <dt><code>%O</code></dt>
 <dd> Other information. This is usually printed at the end of the reference.</dd>
 <dt><code>%P</code></dt>
-<dd> Page number. A range of pages can be specified as <i>m</i><code>&#8211;</code><i>n</i>.</dd>
+<dd> Page number. A range of pages can be specified as <i>m</i><code>--</code><i>n</i>.</dd>
 <dt><code>%Q</code></dt>
 <dd> The name of the author, if the author is not a person. This will only be used if there are no <code>%A</code> fields. There can only be one <code>%Q</code> field.</dd>
 <dt><code>%R</code></dt>
@@ -128,8 +127,7 @@ description: "refer – preprocess bibliographic references for groff"
 <h3>Citations</h3>
 <p> The format of a citation is</p>
 <dl>
-<dt>
-</dt><dd> <code>.[</code><i>opening-text</i><br/>
+<dd> <code>.[</code><i>opening-text</i><br/>
  <i>flags keywords</i><br/>
  <i>fields</i><br/>
  <code>.]</code><i>closing-text</i></dd></dl>
@@ -157,13 +155,12 @@ description: "refer – preprocess bibliographic references for groff"
 <dt><code>abbreviate*&nbsp;</code><i>fields string1 string2 string3 string4</i></dt>
 <dd> Abbreviate the first names of <i>fields</i>. An initial letter will be separated from another initial letter by <i>string1</i>, from the last name by <i>string2</i>, and from anything else (such as a <code>von</code> or <code>de</code>) by <i>string3</i>. These default to a period followed by a space. In a hyphenated first name, the initial of the first part of the name will be separated from the hyphen by <i>string4</i>; this defaults to a period. No attempt is made to handle any ambiguities that might result from abbreviation. Names are abbreviated before sorting and before label construction.</dd>
 <dt><code>abbreviate-label-ranges*&nbsp;</code><i>string</i></dt>
-<dd> Three or more adjacent labels that refer to consecutive references will be abbreviated to a label consisting of the first label, followed by <i>string</i> followed by the last label. This is mainly useful with numeric labels. If <i>string</i> is omitted it defaults to <code>&#8211;</code>.</dd>
+<dd> Three or more adjacent labels that refer to consecutive references will be abbreviated to a label consisting of the first label, followed by <i>string</i> followed by the last label. This is mainly useful with numeric labels. If <i>string</i> is omitted it defaults to <code>--</code>.</dd>
 <dt><code>accumulate*</code></dt>
 <dd> Accumulate references instead of writing out each reference as it is encountered. Accumulated references will be written out whenever a reference of the form</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>.[</code><br/>
+<dd> <code>.[</code><br/>
  <code>$LIST$</code><br/>
  <code>.]</code></dd></dl>
 <p> is encountered, after all input files have been processed, and whenever <code>.R1</code> line is recognized.</dl>
@@ -171,8 +168,7 @@ description: "refer – preprocess bibliographic references for groff"
 <dd> <i>field</i> is an annotation; print it at the end of the reference as a paragraph preceded by the line</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>.</code><i>string</i></dd></dl>
+<dd> <code>.</code><i>string</i></dd></dl>
 <p> If <i>string</i> is omitted it will default to <code>AP</code>; if <i>field</i> is also omitted it will default to <code>X</code>. Only one field can be an annotation.</dl>
 <dt><code>articles&nbsp;</code><i>string</i>&#8230;</dt>
 <dd> <i>string</i>&#8230; are definite or indefinite articles, and should be ignored at the beginning of <code>T</code> fields when sorting. Initially, <code>the</code>, <code>a</code> and <code>an</code> are recognized as articles.</dd>
@@ -182,8 +178,7 @@ description: "refer – preprocess bibliographic references for groff"
 <dd> In the text, bracket each label with <i>string1</i> and <i>string2</i>. An occurrence of <i>string2</i> immediately followed by <i>string1</i> will be turned into <i>string3</i>. The default behaviour is</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>bracket-label \*([. \*(.] &quot;, &quot;</code></dd></dl>
+<dd> <code>bracket-label \*([. \*(.] &quot;, &quot;</code></dd></dl>
 </dl>
 <dt><code>capitalize&nbsp;</code><i>fields</i></dt>
 <dd> Convert <i>fields</i> to caps and small caps.</dd>
@@ -195,8 +190,7 @@ description: "refer – preprocess bibliographic references for groff"
 <dd> <i>string</i> is a label expression that specifies a string with which to replace the <code>D</code> field after constructing the label. See subsection &#8220;Label expressions&#8221; below for a description of label expressions. This command is useful if you do not want explicit labels in the reference list, but instead want to handle any necessary disambiguation by qualifying the date in some way. The label used in the text would typically be some combination of the author and date. In most cases you should also use the <code>no-label-in-reference</code> command. For example,</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>date-as-label D.+yD.y%a*D.-y</code></dd></dl>
+<dd> <code>date-as-label D.+yD.y%a*D.-y</code></dd></dl>
 <p> would attach a disambiguating letter to the year part of the <code>D</code> field in the reference.</dl>
 <dt><code>default-database*</code></dt>
 <dd> The default database should be searched. This is the default behaviour, so the negative version of this command is more useful. <code>refer</code> determines whether the default database should be searched on the first occasion that it needs to do a search. Thus a <code>no-default-database</code> command must be given before then, in order to be effective.</dd>
@@ -206,8 +200,7 @@ description: "refer – preprocess bibliographic references for groff"
 <dd> Control use of <code>et al</code> in the evaluation of <code>@</code> expressions in label expressions. If the number of authors needed to make the author sequence unambiguous is <i>u</i> and the total number of authors is <i>t</i> then the last <i>t</i>&#8211;<i>u</i> authors will be replaced by <i>string</i> provided that <i>t</i>&#8211;<i>u</i> is not less than <i>m</i> and <i>t</i> is not less than <i>n</i>. The default behaviour is</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>et-al &quot; et al&quot; 2 3</code></dd></dl>
+<dd> <code>et-al &quot; et al&quot; 2 3</code></dd></dl>
 </dl>
 <dt><code>include&nbsp;</code><i>filename</i></dt>
 <dd> Include <i>filename</i> and interpret the contents as commands.</dd>
@@ -215,8 +208,7 @@ description: "refer – preprocess bibliographic references for groff"
 <dd> This says how authors should be joined together. When there are exactly two authors, they will be joined with <i>string1</i>. When there are more than two authors, all but the last two will be joined with <i>string2</i>, and the last two authors will be joined with <i>string3</i>. If <i>string3</i> is omitted, it will default to <i>string1</i>; if <i>string2</i> is also omitted it will also default to <i>string1</i>. For example,</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>join-authors &quot; and &quot; &quot;, &quot; &quot;, and &quot;</code></dd></dl>
+<dd> <code>join-authors &quot; and &quot; &quot;, &quot; &quot;, and &quot;</code></dd></dl>
 <p> will restore the default method for joining authors.</dl>
 <dt><code>label-in-reference*</code></dt>
 <dd> When outputting the reference, define the string <code>[F</code> to be the reference&#8217;s label. This is the default behaviour; so the negative version of this command is more useful.</dd>
@@ -254,7 +246,7 @@ description: "refer – preprocess bibliographic references for groff"
 <dt><i>expr</i><code>*</code></dt>
 <dd> If there is another reference with the same tentative label as this reference, then <i>expr</i>, otherwise an empty string. It tentatively evaluates to an empty string.</dd>
 <dt><i>expr</i><code>+</code><i>n</i></dt>
-<dd> <i>expr</i><code>&#8211;</code><i>n</i> The first (<code>+</code>) or last (<code>&#8211;</code>) <i>n</i> upper or lower case letters or digits of <i>expr</i>. Troff special characters (such as <code>\(&#8216;a</code>) count as a single letter. Accent strings are retained but do not count towards the total.</dd>
+<dd> <i>expr</i><code>--</code><i>n</i> The first (<code>+</code>) or last (<code>--</code>) <i>n</i> upper or lower case letters or digits of <i>expr</i>. Troff special characters (such as <code>\(&#8216;a</code>) count as a single letter. Accent strings are retained but do not count towards the total.</dd>
 <dt><i>expr</i><code>.l</code></dt>
 <dd> <i>expr</i> converted to lowercase.</dd>
 <dt><i>expr</i><code>.u</code></dt>
@@ -274,7 +266,7 @@ description: "refer – preprocess bibliographic references for groff"
 <dt><i>expr</i><code>.n</code></dt>
 <dd> The last name part of <i>expr</i>.</dd>
 <dt><i>expr1</i><code>~</code><i>expr2</i></dt>
-<dd> <i>expr1</i> except that if the last character of <i>expr1</i> is <code>&#8211;</code> then it will be replaced by <i>expr2</i>.</dd>
+<dd> <i>expr1</i> except that if the last character of <i>expr1</i> is <code>--</code> then it will be replaced by <i>expr2</i>.</dd>
 <dt><i>expr1 expr2</i></dt>
 <dd> The concatenation of <i>expr1</i> and <i>expr2</i>.</dd>
 <dt><i>expr1</i><code>|</code><i>expr2</i></dt>

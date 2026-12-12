@@ -18,8 +18,7 @@ description: "slaed3.f –"
 <p> <code>SLAED3</code> used by sstedc. Finds the roots of the secular equation and updates the eigenvectors. Used when the original matrix is tridiagonal. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SLAED3 finds the roots of the secular equation, as defined by the
  values in D, W, and RHO, between 1 and K.  It makes the
@@ -34,11 +33,10 @@ description: "slaed3.f –"
  It could conceivably fail on hexadecimal or decimal machines
  without guard digits, but we know of none.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>K</i> </dd>
+<dd> <i>K</i> </dd>
 <pre>
           K is INTEGER
           The number of terms in the rational function to be solved by
@@ -131,23 +129,20 @@ description: "slaed3.f –"
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value.
           &gt; 0:  if INFO = 1, an eigenvalue did not converge
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Jeff Rutter, Computer Science Division, University of California at Berkeley, USA </dd>
-<p>&nbsp;<wbr>Modified by Francoise Tisseur, University of Tennessee&nbsp;<wbr></dl>
+<dd> Jeff Rutter, Computer Science Division, University of California at Berkeley, USA </dd>
+<p>&nbsp;Modified by Francoise Tisseur, University of Tennessee&nbsp;</dl>
 <p> Definition at line 185 of file slaed3.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

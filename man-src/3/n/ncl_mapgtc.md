@@ -4,6 +4,7 @@ name: "ncl_mapgtc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapgtc/"
+description: "MAPGTC - Gets the current value of a specified EZMAP parameter of type CHARACTER. MPGETC is an alternate name for the routine MAPGTC."
 ---
 
 MAPGTC - Gets the current value of a specified EZMAP parameter of type CHARACTER. 

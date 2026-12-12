@@ -14,14 +14,14 @@ description: "idevicescreenshot – Gets a screenshot from the connected device.
 <h2>DESCRIPTION</h2>
 <p> Gets a screenshot from the connected device. </p>
 <p> NOTE: A mounted developer disk image is required on the device, otherwise<br/>
-&nbsp;<wbr>the screenshotr service is not available. </p>
+&nbsp;the screenshotr service is not available. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> enable communication debugging.</dd>
-<dt><code>-u, &#8211;udid UDID</code></dt>
+<dt><code>-u, --udid UDID</code></dt>
 <dd> target specific device by its 40-digit device UDID.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> prints usage information </dd>
 </dl>
 <h2>AUTHOR</h2>

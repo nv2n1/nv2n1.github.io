@@ -4,6 +4,7 @@ name: "sgbsv"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sgbsv/"
+description: "sgbsv(3) Linux manual page"
 ---
 
 sgbsv.f -
@@ -31,7 +32,7 @@ SGBSV computes the solution to system of linear equations A * X = B for GB matri
  used to factor A as A = L * U, where L is a product of permutation
  and unit lower triangular matrices with KL subdiagonals, and U is
  upper triangular with KL+KU superdiagonals. The factored form of A
- is then used to solve the system of equations A * X = B.</pre>&nbsp;<wbr></dd></dl>
+ is then used to solve the system of equations A * X = B.</pre>&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
@@ -72,7 +73,7 @@ SGBSV computes the solution to system of linear equations A * X = B for GB matri
  &lt; 0: if INFO = -i, the i-th argument had an illegal value
  &gt; 0: if INFO = i, U(i,i) is exactly zero. The factorization
  has been completed, but the factor U is exactly
- singular, and the solution has not been computed.</pre>&nbsp;<wbr></dd></dl>
+ singular, and the solution has not been computed.</pre>&nbsp;</dd></dl>
  
 
  <b>Author:</b>
@@ -98,7 +99,7 @@ SGBSV computes the solution to system of linear equations A * X = B for GB matri
  a31 a42 a53 a64 * * m31 m42 m53 m64 * *
  Array elements marked * are not used by the routine; elements marked
  + need not be set on entry, but are required by the routine to store
- elements of U because of fill-in resulting from the row interchanges.</pre>&nbsp;<wbr></dd></dl>
+ elements of U because of fill-in resulting from the row interchanges.</pre>&nbsp;</dd></dl>
  
 
  

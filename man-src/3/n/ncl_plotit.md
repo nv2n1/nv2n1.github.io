@@ -4,6 +4,7 @@ name: "ncl_plotit"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_plotit/"
+description: "PLOTIT - A line-drawing routine, described in terms of \"pen moves\". Most calls to PLOTIT specify whether the \"pen\" should be up (not drawing) or down..."
 ---
 
 PLOTIT - A line-drawing routine, described in terms of &quot;pen moves&quot;. Most calls to PLOTIT specify whether the &quot;pen&quot; should be up (not drawing) or down (drawing) and then move it to a designated position in the metacode coordinate system. The polylines resulting from the pen moves are buffered; some calls to PLOTIT just cause the SPPS polyline buffer to be flushed.

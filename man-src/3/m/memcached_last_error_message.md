@@ -12,7 +12,7 @@ description: "memcached_last_error_message – libmemcached Documentation"
 <h2>SYNOPSIS</h2>
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
-<dt><code>const char *memcached_last_error_message(memcached_st</code><i>&nbsp;<wbr>*</i>)</dt>
+<dt><code>const char *memcached_last_error_message(memcached_st</code><i>&nbsp;*</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

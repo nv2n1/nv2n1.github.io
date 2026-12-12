@@ -17,17 +17,17 @@ description: "gajim – a Jabber/XMPP client"
 <p> XMPP is the Extensible Messaging and Presence Protocol, a set of open technologies for instant messaging, presence, multi-party chat, voice and video calls, collaboration, lightweight middleware, content syndication, and generalized routing of XML data. For more information on the XMPP protocol see &lt;<a rel="nofollow" href="https://xmpp.org/about-xmpp/">https://xmpp.org/about-xmpp/</a>&gt;.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h &#8211;help</code></dt>
+<dt><code>-h --help</code></dt>
 <dd> Show help options</dd>
-<dt><code>-q &#8211;quiet</code></dt>
+<dt><code>-q --quiet</code></dt>
 <dd> Show only critical errors</dd>
-<dt><code>-v &#8211;verbose</code></dt>
+<dt><code>-v --verbose</code></dt>
 <dd> Print xml stanzas and other debug information</dd>
-<dt><code>-l &#8211;loglevel </code><i>subsystem=level Bq </i>, <i>subsystem=level Bq </i><i>&#8230;</i></dt>
+<dt><code>-l --loglevel </code><i>subsystem=level Bq </i>, <i>subsystem=level Bq </i><i>&#8230;</i></dt>
 <dd> Configure logging system. Subsystem can be <i>gajim.interface</i> <i>gajim.c.connection</i> <i>.nbxmpp.client_nb</i> etc. Level can be <i>DEBUG</i> <i>INFO</i> <i>WARNING</i> <i>ERROR</i> or <i>CRITICAL</i></dd>
-<dt><code>-p &#8211;profile </code><i>name</i></dt>
+<dt><code>-p --profile </code><i>name</i></dt>
 <dd> Run using config.name in configuration directory</dd>
-<dt><code>-c &#8211;config-path </code><i>directory</i></dt>
+<dt><code>-c --config-path </code><i>directory</i></dt>
 <dd> Where to look for configuration files</dd></dl>
 <h2>FILES</h2>
 <dl>

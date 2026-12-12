@@ -21,7 +21,6 @@ description: "lxinput – a light-weight program to configure keyboard and mouse
 <h2>AUTHOR</h2>
 <p> <code>Ying-Chun Liu</code></p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>
 <h2>COPYRIGHT</h2>
 <p> CopyrightCopyright &#169; 2008 paulliu </p>

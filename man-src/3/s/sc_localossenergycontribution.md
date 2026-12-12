@@ -4,6 +4,7 @@ name: "sc_localossenergycontribution"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_localossenergycontribution/"
+description: "sc::LocalOSSEnergyContribution -"
 ---
 
 sc::LocalOSSEnergyContribution -

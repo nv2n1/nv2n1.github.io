@@ -4,6 +4,7 @@ name: "stdfflush"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfflush/"
+description: "std::fflush - std::fflush"
 ---
 
 std::fflush - std::fflush
@@ -31,7 +32,7 @@ Microsoft also extends the specification of fflush by defining its effects on an
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;opens a file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;opens a file 
 fopen <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;closes a file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;closes a file 
 fclose <i>(function)</i> 

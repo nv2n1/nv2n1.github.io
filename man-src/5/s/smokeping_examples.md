@@ -4,6 +4,7 @@ name: "smokeping_examples"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-smokeping_examples/"
+description: "smokeping_examples - Examples of Smokeping configuration"
 ---
 
 smokeping_examples - Examples of Smokeping configuration

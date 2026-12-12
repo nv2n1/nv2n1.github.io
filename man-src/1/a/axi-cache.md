@@ -15,8 +15,7 @@ description: "axi-cache – query the Apt Xapian Index"
 <p> Query the Apt Xapian index.</p>
 <h3>Commands:</h3>
 <dl>
-<dt>
-</dt><dd> search commands:</dd>
+<dd> search commands:</dd>
 <dt>axi-cache again [query]</dt>
 <dd> repeat the last search, possibly adding query terms</dd>
 <dt>axi-cache help</dt>
@@ -31,8 +30,7 @@ description: "axi-cache – query the Apt Xapian Index"
 <dd> show details of reverse relationships for the given packages</dd>
 <dt>axi-cache search [terms]</dt>
 <dd> start a new search</dd>
-<dt>
-</dt><dd> apt-cache front-ends:</dd>
+<dd> apt-cache front-ends:</dd>
 <dt>axi-cache depends pkgname[s]</dt>
 <dd> run apt-cache depends pkgname[s]</dd>
 <dt>axi-cache madison pkgname[s]</dt>
@@ -49,18 +47,18 @@ description: "axi-cache – query the Apt Xapian Index"
 <dd> run apt-cache showsrc pkgname[s]</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show program&#8217;s version number and exit</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> show this help message and exit</dd>
-<dt><code>-s</code> SORT, <code>&#8211;sort</code>=<i>SORT</i></dt>
+<dt><code>-s</code> SORT, <code>--sort</code>=<i>SORT</i></dt>
 <dd> sort by the given value, as listed in <i>/var/lib/apt-xapian-index/values</i>. Add a &#8216;-&#8216; to reverse sort order</dd>
-<dt><code>&#8211;tags</code></dt>
+<dt><code>--tags</code></dt>
 <dd> show matching tags, rather than packages</dd>
-<dt><code>&#8211;tabcomplete</code>=<i>TYPE</i></dt>
+<dt><code>--tabcomplete</code>=<i>TYPE</i></dt>
 <dd> suggest words for tab completion of the current command line (type is &#8216;plain&#8217; or &#8216;partial&#8217;)</dd>
-<dt><code>&#8211;last</code></dt>
-<dd> use &#8216;show <code>&#8211;last</code>&#8216; to limit tab completion to only the packages from the last search results</dd>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--last</code></dt>
+<dd> use &#8216;show <code>--last</code>&#8216; to limit tab completion to only the packages from the last search results</dd>
+<dt><code>--all</code></dt>
 <dd> disable pagination and always show all results. Note that search results are normally sorted by relevance, so you may find meaningless results at the end of the output </dd>
 </dl>

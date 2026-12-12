@@ -5,6 +5,7 @@ name: "and"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-and/"
+description: "and - conditionally execute a command Synopsis COMMAND1; and COMMAND2 Description The and builtin is used to execute a command if the current exit status..."
 ---
 
 and - conditionally execute a command
@@ -32,4 +33,4 @@ make; and make install; or make clean
 </pre> 
 
  
-&nbsp;<wbr>
+&nbsp;

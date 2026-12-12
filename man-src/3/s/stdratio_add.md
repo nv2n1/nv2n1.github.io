@@ -4,6 +4,7 @@ name: "stdratio_add"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdratio_add/"
+description: "std::ratio_add - std::ratio_add"
 ---
 
 std::ratio_add - std::ratio_add
@@ -36,4 +37,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;2/3 + 1/6 = 5/6
+&nbsp;&nbsp;2/3 + 1/6 = 5/6

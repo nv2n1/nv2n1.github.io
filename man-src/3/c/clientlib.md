@@ -5,6 +5,7 @@ name: "clientlib"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-clientlib/"
+description: "clientlib - NNTP clientlib part of InterNetNews library"
 ---
 
 clientlib - NNTP clientlib part of InterNetNews library

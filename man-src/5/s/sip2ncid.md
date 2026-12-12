@@ -25,11 +25,11 @@ description: "sip2ncid.conf – sip2ncid configuration file"
 <h2>Examples</h2>
 <p>Set the verbose level to 3</p>
 <dl>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>set verbose = 3
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>set verbose = 3
 </dd></dl>
 <p> Set the SIP port to 5061</p>
 <dl>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>set sipport = 5061
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>set sipport = 5061
 </dd></dl>
 <h2>See Also</h2>
 <p>sip2ncid.8, ncidd.8, ncidd.conf.5 </p>

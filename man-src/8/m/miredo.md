@@ -18,17 +18,17 @@ description: "miredo – Teredo IPv6 tunneling for Unix"
 <p> A Teredo server is a special Teredo relay which is required for Teredo clients to setup their IPv6 connectivity through Teredo. A Teredo server must have to global static subsequent IPv4 addresses. It receives packets from Teredo clients and Teredo relays on UDP port 3544.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-c config_file</code> or <code>&#8211;config config_file</code></dt>
+<dt><code>-c config_file</code> or <code>--config config_file</code></dt>
 <dd>Specify an alternate configuration file for Miredo instead of the default, <i>/etc/miredo/miredo.conf</i>. </dd>
-<dt><code>-f</code> or <code>&#8211;foreground</code></dt>
+<dt><code>-f</code> or <code>--foreground</code></dt>
 <dd>Do not detach from the console. Run the program in the foreground. </dd>
-<dt><code>-h</code> or <code>&#8211;help</code></dt>
+<dt><code>-h</code> or <code>--help</code></dt>
 <dd>Display some help and exit. </dd>
-<dt><code>-t</code> or <code>&#8211;chrootdir</code></dt>
+<dt><code>-t</code> or <code>--chrootdir</code></dt>
 <dd>Specify a directory to use as a root after initialization is completed. When used as a Teredo client, the hostname resolver library files must be present in the chroot. The directory can safely be left empty for a Teredo relay. </dd>
-<dt><code>-u username</code> or <code>&#8211;user username</code></dt>
+<dt><code>-u username</code> or <code>--user username</code></dt>
 <dd>Override the user that the program will run as. By default, it runs as <code>nobody</code>. </dd>
-<dt><code>-V</code> or <code>&#8211;version</code></dt>
+<dt><code>-V</code> or <code>--version</code></dt>
 <dd>Display program version and license and exit. </dd>
 <dt><code>server_name</code></dt>
 <dd>This optional command argument specifies a Teredo server to use. It will override any ServerAddress directive found in the configuration file. It is ignored if RelayType is not set to &quot;client&quot; (see miredo.conf). </dd>

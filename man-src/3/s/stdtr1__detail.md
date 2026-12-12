@@ -4,6 +4,7 @@ name: "stdtr1__detail"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtr1__detail/"
+description: "std::tr1::__detail -"
 ---
 
 std::tr1::__detail -

@@ -4,6 +4,7 @@ name: "disk_replace_part_tbl"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-disk_replace_part_tbl/"
+description: "disk_replace_part_tbl - replace disk->part_tbl in RCU-safe way"
 ---
 
 disk_replace_part_tbl - replace disk-&gt;part_tbl in RCU-safe way
@@ -15,7 +16,7 @@ disk_replace_part_tbl - replace disk-&gt;part_tbl in RCU-safe way
 <h2>Arguments</h2>
 
 <i>disk</i>
-<dl><dd></dd><dd>disk to replace part_tbl for</dd></dl>
+<dl><dd>disk to replace part_tbl for</dd></dl>
  
 
  <i>new_ptbl</i>

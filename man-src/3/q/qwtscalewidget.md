@@ -181,8 +181,7 @@ description: "QwtScaleWidget –"
  <i>end</i> Return parameter for the border width at the end of the scale</dd></dl>
 <p> <code>Warning:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>The minimum border distance depends on the font.</dd></dl>
 </dl>

@@ -27,7 +27,7 @@ description: "zla_gerfsx_extended.f –"
  and ERRS_C for details of the error bounds. Note that this
  subroutine is only resonsible for setting the second fields of
  ERRS_N and ERRS_C.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>PREC_TYPE</i> </dd>
@@ -247,7 +247,7 @@ description: "zla_gerfsx_extended.f –"
  = 0: Successful exit.
  &lt; 0: if INFO = -i, the ith argument to ZGETRS had an illegal
  value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

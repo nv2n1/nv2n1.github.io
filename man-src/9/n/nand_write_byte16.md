@@ -13,8 +13,7 @@ description: "nand_write_byte16 – [DEFAULT] write single byte to a chip with w
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>byte</i></p>
 <dl>
 <dd>value to write</dd></dl>

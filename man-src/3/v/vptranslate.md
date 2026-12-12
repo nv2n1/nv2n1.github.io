@@ -14,8 +14,7 @@ description: "vpTranslate – multiply the current transformation matrix by a tr
 <p> vpResult</p>
 <dl>
 <dt> <code>vpTranslate(</code><i>vpc, tx, ty, tz</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext <i>*vpc;</i></dd>
+<dd>vpContext <i>*vpc;</i></dd>
 <dd>double *<i>tx,</i> *<i>ty,</i> *<i>tz;</i></dd></dl>
 <h2>Arguments</h2>
 <dl>
@@ -30,10 +29,10 @@ description: "vpTranslate – multiply the current transformation matrix by a tr
 <h2>Description</h2>
 <p><code>vpTranslate</code> is used to multiply the current transformation matrix by a 4-by-4 translation matrix. The translation matrix is:</p>
 <dl>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr></tt>1<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>tx</dd>
-<p> <tt>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ty</p>
-<p> <tt>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>tz</p>
-<p> <tt>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1
+<dd><tt>&nbsp;&nbsp;</tt>1<tt>&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>tx</dd>
+<p> <tt>&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>1<tt>&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>ty</p>
+<p> <tt>&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>1<tt>&nbsp;&nbsp;&nbsp;</tt>tz</p>
+<p> <tt>&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>1
 </dl>
 <p> Use <code>vpCurrentMatrix</code> to set the current transformation matrix. By default, the transformation matrix is post-multiplied (M = M*T where M is the current matrix and T is the translation matrix). The VP_CONCAT_MODE option to <code>vpSeti</code> can be used to select pre-multiplication.</p>
 <h2>State Variables</h2>

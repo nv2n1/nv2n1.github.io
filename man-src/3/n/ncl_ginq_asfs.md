@@ -18,8 +18,7 @@ description: "ginq_asfs – (Inquire aspect source flags) – Inquires the value
 <dt>list_asf</dt>
 <dd>(Output) &#8211; A structure of settings for the thirteen attributes:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>list_asfs.linetype</dt>
 <dd>Linetype</dd>
 <dt>list_asfs.linewidth</dt>

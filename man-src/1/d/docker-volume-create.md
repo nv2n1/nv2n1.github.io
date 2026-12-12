@@ -14,8 +14,7 @@ description: "docker-volume-create – Create a volume"
 <h2>DESCRIPTION</h2>
 <p> Creates a new volume that containers can consume and store data in. If a name is not specified, Docker generates a random name. You create a volume and then configure the container to use it, for example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker volume create hello
 hello
@@ -27,8 +26,7 @@ $ docker run -d -v hello:/world busybox ls /world
 <h2>Driver specific options</h2>
 <p> Some volume drivers may take options to customize the volume creation. Use the -o or &#8211;opt flags to pass driver options: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker volume create --driver fake --opt tardis=blue --opt timey=wimey
 </pre>
@@ -37,24 +35,22 @@ $ docker volume create --driver fake --opt tardis=blue --opt timey=wimey
 <p> The built-in local driver on Windows does not support any options. </p>
 <p> The built-in local driver on Linux accepts options similar to the linux mount command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ docker volume create-- driver local-- opt type = tmpfs-- opt device = tmpfs-- opt o = size = 100m, uid = 1000
 </code></pre>
 </dd></dl>
 <p> Another example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker volume create --driver local --opt type=btrfs --opt device=/dev/sda2
 </pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> <code>-d</code>, <code>&#8211;driver</code>=&quot;local&quot; <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Specify volume driver name</p>
-<p> <code>-h</code>, <code>&#8211;help</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>help for create</p>
-<p> <code>&#8211;label</code>= <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Set metadata for a volume</p>
-<p> <code>-o</code>, <code>&#8211;opt</code>=map[] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Set driver specific options</p>
+<p> <code>-d</code>, <code>--driver</code>=&quot;local&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Specify volume driver name</p>
+<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for create</p>
+<p> <code>--label</code>= <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Set metadata for a volume</p>
+<p> <code>-o</code>, <code>--opt</code>=map[] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Set driver specific options</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker-volume/">docker-volume</a>(1)</code> </p>

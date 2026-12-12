@@ -5,6 +5,7 @@ name: "hivex"
 section: "3"
 letter: "h"
 url: "/docs/linux/man/3-hivex/"
+description: "hivex - Windows Registry \"hive\" extraction library"
 ---
 
 hivex - Windows Registry &quot;hive&quot; extraction library 
@@ -666,18 +667,10 @@ int hivex_visit_node(hive_h *h, hive_node_h node, const struct hivex_visitor *vi
 
 
 <dt><a HREF="#lbBP">VISITING ALL NODES</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBQ">THE STRUCTURE OF THE WINDOWS REGISTRY</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBS">NOTE ON THE USE OF ERRNO</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBT">ENVIRONMENT VARIABLES</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBU">SEE ALSO</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBV">AUTHORS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBW">COPYRIGHT</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbBQ">THE STRUCTURE OF THE WINDOWS REGISTRY</a>
+</dt><dt><a HREF="#lbBS">NOTE ON THE USE OF ERRNO</a>
+</dt><dt><a HREF="#lbBT">ENVIRONMENT VARIABLES</a>
+</dt><dt><a HREF="#lbBU">SEE ALSO</a>
+</dt><dt><a HREF="#lbBV">AUTHORS</a>
+</dt><dt><a HREF="#lbBW">COPYRIGHT</a>
+</dt></dl>

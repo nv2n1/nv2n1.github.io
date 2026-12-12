@@ -4,6 +4,7 @@ name: "stdthreaddetach"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdthreaddetach/"
+description: "std::thread::detach - std::thread::detach"
 ---
 
 std::thread::detach - std::thread::detach
@@ -59,10 +60,10 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Starting thread caller. 
-&nbsp;<wbr>&nbsp;Starting concurrent thread. 
-&nbsp;<wbr>&nbsp;Exiting thread caller. 
-&nbsp;<wbr>&nbsp;Exiting concurrent thread.
+&nbsp;&nbsp;Starting thread caller. 
+&nbsp;&nbsp;Starting concurrent thread. 
+&nbsp;&nbsp;Exiting thread caller. 
+&nbsp;&nbsp;Exiting concurrent thread.
 
 <h2>References</h2>
 
@@ -73,11 +74,11 @@ int main()
  
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* 30.3.1.5 thread members [thread.thread.member]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* 30.3.1.5 thread members [thread.thread.member]
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;waits for a thread to finish its execution 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;waits for a thread to finish its execution 
 join <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the thread is joinable, i.e. potentially running in parallel context 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the thread is joinable, i.e. potentially running in parallel context 
 joinable <i>(public member function)</i> 

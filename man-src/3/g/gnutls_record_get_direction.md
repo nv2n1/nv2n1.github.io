@@ -19,7 +19,7 @@ description: "gnutls_record_get_direction – API function"
 <h2>DESCRIPTION</h2>
 <p> This function provides information about the internals of the record protocol and is only useful if a prior gnutls function call (e.g. <code>gnutls_handshake()</code>) was interrupted for some reason, that is, if a function returned <code>GNUTLS_E_INTERRUPTED</code> or <code>GNUTLS_E_AGAIN</code>. In such a case, you might want to call <code>select()</code> or <code>poll()</code> before calling the interrupted gnutls function again. To tell you whether a file descriptor should be selected for either reading or writing, <code>gnutls_record_get_direction()</code> returns 0 if the interrupted function was trying to read data, and 1 if it was trying to write data. </p>
 <p> This function&#8217;s output is unreliable if you are using the<br/>
-&nbsp;<wbr><i>session</i>&nbsp;<wbr>in different threads, for sending and receiving.</p>
+&nbsp;<i>session</i>&nbsp;in different threads, for sending and receiving.</p>
 <h2>RETURNS</h2>
 <p> 0 if trying to read data, 1 if trying to write data.</p>
 <h2>REPORTING BUGS</h2>

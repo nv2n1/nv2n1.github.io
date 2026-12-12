@@ -17,9 +17,9 @@ description: "KVIrc – an Internet Relay Chat client."
 <h2>OPTIONS</h2>
 <p> <i>KVIrc</i> accepts the following options:</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display a list of all commandline options and exit.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Output the version info.</dd>
 <dt><code>-c </code><i>&lt;file&gt;</i></dt>
 <dd> Use <i>&lt;file&gt;</i> as configuration file instead of ~/.kvirc.rc . Defaults to $HOME/.kvirc.rc if <i>&lt;file&gt;</i> doesn&#8217;t exists</dd>
@@ -35,7 +35,7 @@ description: "KVIrc – an Internet Relay Chat client."
 <dd> If a KVIrc session is already running, execute the <i>&lt;commands&gt;</i> in that session, otherwise start up normally (do not execute). <i>&lt;commands&gt;</i> must be a single shell token. You can eventually use this switch more than once.</dd>
 <dt><code>-m</code></dt>
 <dd> If a KVIrc session is already running, show an informational popup dialog instead of writing to the console. This is useful when starting KVIrc from a graphical taskbar button.</dd>
-<dt><code>&#8211;nosplash</code></dt>
+<dt><code>--nosplash</code></dt>
 <dd> Do not show the splash screen at startup</dd>
 <dt><code>[server]</code></dt>
 <dd> Connect to this server after startup.</dd>
@@ -43,7 +43,7 @@ description: "KVIrc – an Internet Relay Chat client."
 <dd> Use this port for connection. This option requires also a server name.</dd>
 <dt><code>[ircurl]</code></dt>
 <dd> An url in the following form: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>irc[6]://&lt;server&gt;[:&lt;port&gt;][/&lt;channel&gt;[?&lt;pass&gt;]] </p>
+<p>&nbsp;&nbsp;irc[6]://&lt;server&gt;[:&lt;port&gt;][/&lt;channel&gt;[?&lt;pass&gt;]] </p>
 <p> For each url on the commandline create a new irc-context and attempt to connect to &lt;server&gt; on the specified &lt;port&gt;. The optional &lt;channel&gt; is joined just after the connection has been estabilished. </p>
 </dl>
 <h2>ENVIRONMENT</h2>

@@ -31,7 +31,7 @@ description: "gt5 – a diff-capable 'du-browser'"
 <dt>&#8211;no-diffs</dt>
 <dd> Use this if you are not interested in the history of the directories processed, for example in /tmp.</dd>
 <dt>&#8211;save-as file</dt>
-<dd> DEPRECATED, use <code>du -akx</code> or <code>du -ak</code> (see <code>&#8211;with-mounts</code>), save the output to a file and run gt5 against one (ore two) of these files later.</dd>
+<dd> DEPRECATED, use <code>du -akx</code> or <code>du -ak</code> (see <code>--with-mounts</code>), save the output to a file and run gt5 against one (ore two) of these files later.</dd>
 <dt>&#8211;save-state</dt>
 <dd> Force saving current state, overwriting a previous <i>&#8211;discard</i>. (Some people seem to have gt5 aliased to <i>&#8216;gt5 &#8211;discard&#8217;</i>.)</dd>
 <dt>&#8211;with-mounts</dt>
@@ -64,12 +64,10 @@ description: "gt5 – a diff-capable 'du-browser'"
 <h2>FILES</h2>
 <p> <i>~/.gt5.html</i></p>
 <dl>
-<dt>
-</dt><dd> contains a copy of the last run</dd></dl>
+<dd> contains a copy of the last run</dd></dl>
 <p> <i>~/.gt5-diffs/</i></p>
 <dl>
-<dt>
-</dt><dd> compressed du-logs are stored here</dd></dl>
+<dd> compressed du-logs are stored here</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt>GT5_BROWSER</dt>

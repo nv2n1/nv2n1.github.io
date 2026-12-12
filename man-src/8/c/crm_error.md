@@ -14,15 +14,15 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <p>crm_error &#8211; Tool for displaying the textual name or description of a reported error code</p>
 <h2>Options</h2>
 <dl>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd>This text</dd>
-<dt>-$, <code>&#8211;version</code></dt>
+<dt>-$, <code>--version</code></dt>
 <dd>Version information</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd>Increase debug output</dd>
-<dt><code>-n</code>, <code>&#8211;name</code></dt>
+<dt><code>-n</code>, <code>--name</code></dt>
 <dd>Show the error&#8217;s name rather than the description. Useful for looking for sources of the error in source code</dd>
-<dt><code>-l</code>, <code>&#8211;list</code></dt>
+<dt><code>-l</code>, <code>--list</code></dt>
 <dd>Show all known errors.</dd></dl>
 <h2>Author</h2>
 <p>Written by Andrew Beekhof</p>

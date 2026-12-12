@@ -4,6 +4,7 @@ name: "make_bad_inode"
 section: "9"
 letter: "m"
 url: "/docs/linux/man/9-make_bad_inode/"
+description: "make_bad_inode - mark an inode bad due to an I/O error"
 ---
 
 make_bad_inode - mark an inode bad due to an I/O error
@@ -15,7 +16,7 @@ make_bad_inode - mark an inode bad due to an I/O error
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>Inode to mark bad</dd></dl>
+<dl><dd>Inode to mark bad</dd></dl>
 
 <h2>Description</h2>
 

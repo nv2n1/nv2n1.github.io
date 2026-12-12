@@ -14,13 +14,13 @@ description: "vboxgetty – isdn voice box (getty)"
 <p>Vboxgetty is the heart of vbox: it watches the isdn system and waits for incoming voice calls, </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-f, &#8211;file FILE</code></dt>
+<dt><code>-f, --file FILE</code></dt>
 <dd>Config file to use. Default is the file &#8216;/etc/isdn/vboxgetty.conf&#8217;. </dd>
-<dt><code>-d, &#8211;device TTY</code></dt>
+<dt><code>-d, --device TTY</code></dt>
 <dd>ISDNdevice to use. You must use this option! </dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show summary of options. </dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd>Show version of program. </dd>
 </dl>
 <h2>Configuring Vbox</h2>

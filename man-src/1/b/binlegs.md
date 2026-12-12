@@ -23,10 +23,8 @@ description: "binlegs – Maintain the GMT index files for mgg supplement"
 <dd> Replace the current information if a leg already is in the system. [Default is append].</dd>
 <dt><code>-D</code></dt>
 <dd> Delete information for these legs from the system index files.</dd>
-<dt>
-</dt><dt><code>-V</code></dt>
-<dd>
-</dd><dd> Selects verbose mode, which will send progress reports to stderr [Default runs &quot;silently&quot;].</dd></dl>
+<dt><code>-V</code></dt>
+<dd> Selects verbose mode, which will send progress reports to stderr [Default runs &quot;silently&quot;].</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To add new cruises to the system: </p>
 <p> <code>binlegs</code> <i>newlegs.lis</i> <code>-V</code> <code>-P</code><i>/usr/lib/gmt</i> </p>

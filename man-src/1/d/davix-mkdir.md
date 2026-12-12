@@ -10,7 +10,7 @@ description: "davix-mkdir – Directory creation tool based on libdavix."
 
 <p> davix-mkdir &#8211; Directory creation tool based on libdavix.</p>
 <h2>SYNOPSIS</h2>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> davix-mkdir [options]&#8230; url</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> davix-mkdir [options]&#8230; url</p>
 <h2>DESCRIPTION</h2>
 <p> <code>davix-mkdir</code> is a tool to creat directories or collections with HTTP, Webdav or REST compatible services.<br/>
  The command supports the protocol Http (http(s)://), WebDav (dav(s)://) and S3 (s3(s)://). </p>
@@ -18,174 +18,120 @@ description: "davix-mkdir – Directory creation tool based on libdavix."
 <h2>OPTIONS</h2>
 <p> <code>Common Options:</code> </p>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;debug</code></dd></dl>
+<dd> <code>--debug</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Debug mode</dd></dl>
+<dd> Debug mode</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;header, -H</code></dd></dl>
+<dd> <code>--header, -H</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Add a header field to the request (eg: -H &quot;Depth: 1&quot; )</dd></dl>
+<dd> Add a header field to the request (eg: -H &quot;Depth: 1&quot; )</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;help, -h</code></dd></dl>
+<dd> <code>--help, -h</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Display this help message</dd></dl>
+<dd> Display this help message</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;metalink OPT </code></dd></dl>
+<dd> <code>--metalink OPT </code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Metalink support. (OPT=failover[default]|no)</dd></dl>
+<dd> Metalink support. (OPT=failover[default]|no)</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;module, -P PLUGIN_NAME</code></dd></dl>
+<dd> <code>--module, -P PLUGIN_NAME</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Load a plugin or profile by name</dd></dl>
+<dd> Load a plugin or profile by name</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;redirection OPT </code></dd></dl>
+<dd> <code>--redirection OPT </code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Transparent redirection support. (OPT=yes[default]|no)</dd></dl>
+<dd> Transparent redirection support. (OPT=yes[default]|no)</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;proxy, -x URL</code></dd></dl>
+<dd> <code>--proxy, -x URL</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> SOCKS5 proxy server URL. (ex: socks5://login:pass [at] socks.example.org)</dd></dl>
+<dd> SOCKS5 proxy server URL. (ex: socks5://login:pass [at] socks.example.org)</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;trace</code></dd></dl>
+<dd> <code>--trace</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Traces specific scope(s), options include:</dd></dl>
+<dd> Traces specific scope(s), options include:</dd></dl>
 <dl>
-<dt>
-</dt><dd> file &#8211; Davix file interface</dd></dl>
+<dd> file &#8211; Davix file interface</dd></dl>
 <dl>
-<dt>
-</dt><dd> posix &#8211; Davix POSIX interface</dd></dl>
+<dd> posix &#8211; Davix POSIX interface</dd></dl>
 <dl>
-<dt>
-</dt><dd> xml &#8211; XML parser output</dd></dl>
+<dd> xml &#8211; XML parser output</dd></dl>
 <dl>
-<dt>
-</dt><dd> ssl &#8211; SSL and certs details</dd></dl>
+<dd> ssl &#8211; SSL and certs details</dd></dl>
 <dl>
-<dt>
-</dt><dd> header &#8211; HTTP queries headers</dd></dl>
+<dd> header &#8211; HTTP queries headers</dd></dl>
 <dl>
-<dt>
-</dt><dd> body &#8211; HTTP bodies</dd></dl>
+<dd> body &#8211; HTTP bodies</dd></dl>
 <dl>
-<dt>
-</dt><dd> chain &#8211; IO chains info</dd></dl>
+<dd> chain &#8211; IO chains info</dd></dl>
 <dl>
-<dt>
-</dt><dd> core &#8211; Config and misc info</dd></dl>
+<dd> core &#8211; Config and misc info</dd></dl>
 <dl>
-<dt>
-</dt><dd> grid &#8211; Misc info from 3rd parties</dd></dl>
+<dd> grid &#8211; Misc info from 3rd parties</dd></dl>
 <dl>
-<dt>
-</dt><dd> socket &#8211; Socket info</dd></dl>
+<dd> socket &#8211; Socket info</dd></dl>
 <dl>
-<dt>
-</dt><dd> locks &#8211; WebDAV locking info</dd></dl>
+<dd> locks &#8211; WebDAV locking info</dd></dl>
 <dl>
-<dt>
-</dt><dd> all &#8211; Traces everything</dd></dl>
+<dd> all &#8211; Traces everything</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;version</code></dd></dl>
+<dd> <code>--version</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Display version</dd></dl>
+<dd> Display version</dd></dl>
 <p> <code>Security Options:</code> </p>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;capath CA_path</code></dd></dl>
+<dd> <code>--capath CA_path</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Add an additional certificate authority directory</dd></dl>
+<dd> Add an additional certificate authority directory</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;cert, -E cred_path</code></dd></dl>
+<dd> <code>--cert, -E cred_path</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Client Certificate in PEM format</dd></dl>
+<dd> Client Certificate in PEM format</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;key priv_path</code></dd></dl>
+<dd> <code>--key priv_path</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Private key in PEM format</dd></dl>
+<dd> Private key in PEM format</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;insecure, -k</code></dd></dl>
+<dd> <code>--insecure, -k</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Disable SSL credential checks</dd></dl>
+<dd> Disable SSL credential checks</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;userlogin</code></dd></dl>
+<dd> <code>--userlogin</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> User login for login/password authentication</dd></dl>
+<dd> User login for login/password authentication</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;userpass</code></dd></dl>
+<dd> <code>--userpass</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> User password for login/password authentication</dd></dl>
+<dd> User password for login/password authentication</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;s3secretkey</code></dd></dl>
+<dd> <code>--s3secretkey</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> AWS S3 authentication: secret key</dd></dl>
+<dd> AWS S3 authentication: secret key</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;s3accesskey</code></dd></dl>
+<dd> <code>--s3accesskey</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> AWS S3 authentication: access key</dd></dl>
+<dd> AWS S3 authentication: access key</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;s3region</code></dd></dl>
+<dd> <code>--s3region</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> AWS S3 authentication: region</dd></dl>
+<dd> AWS S3 authentication: region</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;s3token</code></dd></dl>
+<dd> <code>--s3token</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> AWS S3 security token &#8211; used along with STS temporary credentials</dd></dl>
+<dd> AWS S3 security token &#8211; used along with STS temporary credentials</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;s3alternate</code></dd></dl>
+<dd> <code>--s3alternate</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Specify this flag if you need to use a path-based S3 URL</dd></dl>
+<dd> Specify this flag if you need to use a path-based S3 URL</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;azurekey</code></dd></dl>
+<dd> <code>--azurekey</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Azure authentication key</dd></dl>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> </p>
+<dd> Azure authentication key</dd></dl>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> </p>
 <h2>EXAMPLES</h2>
 <p> <code>Creat a directory over WebDav<br/>
-&nbsp;<wbr>&nbsp;<wbr>davix-mkdir&nbsp;<wbr><a href="dav://webdav.example.org/dir/directory_to_create">dav://webdav.example.org/dir/directory_to_create</a> </p>
+&nbsp;&nbsp;davix-mkdir&nbsp;<a href="dav://webdav.example.org/dir/directory_to_create">dav://webdav.example.org/dir/directory_to_create</a> </p>
 <p> Creat a directory on a Grid Storage with VOMS authentication<br/>
-&nbsp;<wbr>&nbsp;<wbr>davix-mkdir -P grid&nbsp;<wbr><a href="davs://grid-storage.example.org/dir1/directory_to_create">davs://grid-storage.example.org/dir1/directory_to_create</a> </p>
+&nbsp;&nbsp;davix-mkdir -P grid&nbsp;<a href="davs://grid-storage.example.org/dir1/directory_to_create">davs://grid-storage.example.org/dir1/directory_to_create</a> </p>
 <p> </code></p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-libdavix/">libdavix</a>(3),</code><a href="/docs/linux/man/1-davix-rm/">davix-rm</a>(1),<code><a href="/docs/linux/man/1-davix-put/">davix-put</a>(1),</code> </p>

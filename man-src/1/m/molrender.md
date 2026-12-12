@@ -5,6 +5,7 @@ name: "molrender"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-molrender/"
+description: "molrender - The molrender program reads a molecule from an input file and can render it in a variety of ways. The output is an OOGL file that the Geomview..."
 ---
 
 molrender - The molrender program reads a molecule from an input file and can render it in a variety of ways. 

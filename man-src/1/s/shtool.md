@@ -18,13 +18,13 @@ description: "GNU shtool – The GNU Portable Shell Tool"
 <h2>GLOBAL OPTIONS</h2>
 <p> The following <i>global options</i> are available for <code>shtool</code>. Any <i>command</i>s are ignored if one of them is present on the <code>shtool</code> command line.</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Displays a short help page describing the usage of <code>shtool</code> and it&#8217;s ingredient <i>command</i>s in a compact way.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Displays the version number of <code>shtool</code>.</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Displays shell trace messages for debugging purposes.</dd>
-<dt><code>-r</code>, <code>&#8211;recreate</code></dt>
+<dt><code>-r</code>, <code>--recreate</code></dt>
 <dd> Recreate the <code>shtool</code> script with its own individual <i><a href="/docs/linux/man/1-shtoolize/">shtoolize</a></i>(1) call.</dd></dl>
 <h2>COMMANDS</h2>
 <p> The following <i>command</i>s are provided by <code>shtool</code>. They are all called via &quot;<tt>&quot;shtool&quot;</tt> <i>command</i>&quot;. Any command options <i>command_opts</i> and arguments <i>command_args</i> are specific to the particular <i>command</i> and are described in the corresponding manual page <code>shtool_</code><i><a href="/docs/linux/man/1-command/">command</a></i>(1). The commands are listed here sorted by topic, i.e., related commands are listed side-by-side.</p>

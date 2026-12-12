@@ -13,8 +13,7 @@ description: "usb_hcd_unlink_urb_from_ep – remove an URB from its endpoint que
 <h2>Arguments</h2>
 <p><i>hcd</i></p>
 <dl>
-<dd>
-</dd><dd>host controller to which <i>urb</i> was submitted</dd></dl>
+<dd>host controller to which <i>urb</i> was submitted</dd></dl>
 <p> <i>urb</i></p>
 <dl>
 <dd>URB being unlinked</dd></dl>

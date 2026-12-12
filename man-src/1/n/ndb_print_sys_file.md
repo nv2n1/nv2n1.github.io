@@ -17,8 +17,7 @@ description: "ndb_print_sys_file – print NDB system file contents"
 <dd>obtains diagnostic information from a MySQL Cluster system file. </dd>
 <p> <code>Usage</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ndb_print_sys_file <i>file_name</i>
 </pre>
@@ -36,8 +35,7 @@ ndb_print_sys_file <i>file_name</i>
 <dt> 1.</dt>
 <dd> Cluster Data Node FileSystemDir Files</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://dev.mysql.com/doc/ndbapi/en/ndb-internals-ndbd-filesystemdir-files.html">http://dev.mysql.com/doc/ndbapi/en/ndb-internals-ndbd-filesystemdir-files.html</a></dd></dl>
+<dd> <a rel="nofollow" href="http://dev.mysql.com/doc/ndbapi/en/ndb-internals-ndbd-filesystemdir-files.html">http://dev.mysql.com/doc/ndbapi/en/ndb-internals-ndbd-filesystemdir-files.html</a></dd></dl>
 </dl>
 <h2>SEE ALSO</h2>
 <p> For more information, please refer to the MySQL Reference Manual, which may already be installed locally and which is also available online at <a rel="nofollow" href="http://dev.mysql.com/doc/.">http://dev.mysql.com/doc/.</a></p>

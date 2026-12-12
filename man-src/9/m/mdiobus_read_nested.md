@@ -13,8 +13,7 @@ description: "mdiobus_read_nested – Nested version of the mdiobus_read functio
 <h2>Arguments</h2>
 <p><i>bus</i></p>
 <dl>
-<dd>
-</dd><dd>the mii_bus struct</dd></dl>
+<dd>the mii_bus struct</dd></dl>
 <p> <i>addr</i></p>
 <dl>
 <dd>the phy address</dd></dl>

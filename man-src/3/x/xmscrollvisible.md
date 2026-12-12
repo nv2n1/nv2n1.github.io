@@ -8,7 +8,7 @@ description: "XmScrollVisible — A ScrolledWindow function that makes an invisi
 ---
 
 <p><code>XmScrollVisible</code> &#8212; A ScrolledWindow function that makes an invisible<br/>
-&nbsp;<wbr>descendant of a ScrolledWindow work area visible</p>
+&nbsp;descendant of a ScrolledWindow work area visible</p>
 <h2>Synopsis</h2>
 <pre>#include &lt;Xm/ScrolledW.h&gt;
 <code>void XmScrollVisible</code>(

@@ -4,6 +4,7 @@ name: "ipc_lock"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ipc_lock/"
+description: "ipc_lock - lock an ipc structure without rwsem held"
 ---
 
 ipc_lock - lock an ipc structure without rwsem held
@@ -15,7 +16,7 @@ ipc_lock - lock an ipc structure without rwsem held
 <h2>Arguments</h2>
 
 <i>ids</i>
-<dl><dd></dd><dd>ipc identifier set</dd></dl>
+<dl><dd>ipc identifier set</dd></dl>
  
 
  <i>id</i>

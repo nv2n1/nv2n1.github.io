@@ -12,8 +12,8 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <p><code>ip6tables</code> [<code>-m</code> <i>name</i> [<i>module-options</i>&#8230;]] [<code>-j</code> <i>target-name</i> [<i>target-options</i>&#8230;] </p>
 <p> <code>iptables</code> [<code>-m</code> <i>name</i> [<i>module-options</i>&#8230;]] [<code>-j</code> <i>target-name</i> [<i>target-options</i>&#8230;]</p>
 <h2>Match Extensions</h2>
-<p>iptables can use extended packet matching modules with the <code>-m</code> or <code>&#8211;match</code> options, followed by the matching module name; after these, various extra command line options become available, depending on the specific module. You can specify multiple extended match modules in one line, and you can use the <code>-h</code> or <code>&#8211;help</code> options after the module has been specified to receive help specific to that module. The extended match modules are evaluated in the order they are specified in the rule. </p>
-<p> If the <code>-p</code> or <code>&#8211;protocol</code> was specified and if and only if an unknown option is encountered, iptables will try load a match module of the same name as the protocol, to try making the option available.</p>
+<p>iptables can use extended packet matching modules with the <code>-m</code> or <code>--match</code> options, followed by the matching module name; after these, various extra command line options become available, depending on the specific module. You can specify multiple extended match modules in one line, and you can use the <code>-h</code> or <code>--help</code> options after the module has been specified to receive help specific to that module. The extended match modules are evaluated in the order they are specified in the rule. </p>
+<p> If the <code>-p</code> or <code>--protocol</code> was specified and if and only if an unknown option is encountered, iptables will try load a match module of the same name as the protocol, to try making the option available.</p>
 <h3>addrtype</h3>
 <p>This module matches packets based on their <code>address type.</code> Address types are used within the kernel networking stack and categorize addresses into various groups. The exact definition of that group depends on the specific layer three protocol. </p>
 <p> The following address types are possible:</p>
@@ -41,33 +41,32 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <dt><code>NAT</code></dt>
 <dd>FIXME</dd>
 <dt><code>XRESOLVE</code></dt>
-<dd>
-</dd><dt>[<code>!</code>] <code>&#8211;src-type</code> <i>type</i></dt>
+<dt>[<code>!</code>] <code>--src-type</code> <i>type</i></dt>
 <dd>Matches if the source address is of given type</dd>
-<dt>[<code>!</code>] <code>&#8211;dst-type</code> <i>type</i></dt>
+<dt>[<code>!</code>] <code>--dst-type</code> <i>type</i></dt>
 <dd>Matches if the destination address is of given type</dd>
-<dt><code>&#8211;limit-iface-in</code></dt>
-<dd>The address type checking can be limited to the interface the packet is coming in. This option is only valid in the <code>PREROUTING</code>, <code>INPUT</code> and <code>FORWARD</code> chains. It cannot be specified with the <code>&#8211;limit-iface-out</code> option.</dd>
-<dt><code>&#8211;limit-iface-out</code></dt>
-<dd>The address type checking can be limited to the interface the packet is going out. This option is only valid in the <code>POSTROUTING</code>, <code>OUTPUT</code> and <code>FORWARD</code> chains. It cannot be specified with the <code>&#8211;limit-iface-in</code> option.</dd></dl>
+<dt><code>--limit-iface-in</code></dt>
+<dd>The address type checking can be limited to the interface the packet is coming in. This option is only valid in the <code>PREROUTING</code>, <code>INPUT</code> and <code>FORWARD</code> chains. It cannot be specified with the <code>--limit-iface-out</code> option.</dd>
+<dt><code>--limit-iface-out</code></dt>
+<dd>The address type checking can be limited to the interface the packet is going out. This option is only valid in the <code>POSTROUTING</code>, <code>OUTPUT</code> and <code>FORWARD</code> chains. It cannot be specified with the <code>--limit-iface-in</code> option.</dd></dl>
 <h3>ah (IPv6-specific)</h3>
 <p>This module matches the parameters in Authentication header of IPsec packets.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;ahspi</code> <i>spi</i>[<code>:</code><i>spi</i>]</dt>
+<dt>[<code>!</code>] <code>--ahspi</code> <i>spi</i>[<code>:</code><i>spi</i>]</dt>
 <dd>Matches SPI.</dd>
-<dt>[<code>!</code>] <code>&#8211;ahlen</code> <i>length</i></dt>
+<dt>[<code>!</code>] <code>--ahlen</code> <i>length</i></dt>
 <dd>Total length of this header in octets.</dd>
-<dt><code>&#8211;ahres</code></dt>
+<dt><code>--ahres</code></dt>
 <dd>Matches if the reserved field is filled with zero.</dd></dl>
 <h3>ah (IPv4-specific)</h3>
 <p>This module matches the SPIs in Authentication header of IPsec packets.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;ahspi</code> <i>spi</i>[<code>:</code><i>spi</i>]</dt>
-<dd></dd></dl>
+<dt>[<code>!</code>] <code>--ahspi</code> <i>spi</i>[<code>:</code><i>spi</i>]</dt>
+</dl>
 <h3>bpf</h3>
 <p>Match using Linux Socket Filter. Expects a path to an eBPF object or a cBPF program in decimal format.</p>
 <dl>
-<dt><code>&#8211;object-pinned</code> <i>path</i></dt>
+<dt><code>--object-pinned</code> <i>path</i></dt>
 <dd>Pass a path to a pinned eBPF object.</dd></dl>
 <p> Applications load eBPF programs into the kernel with the bpf() system call and BPF_PROG_LOAD command and can pin them in a virtual filesystem with BPF_OBJ_PIN. To use a pinned object in iptables, mount the bpf filesystem using</p>
 <dl>
@@ -75,7 +74,7 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <p> then insert the filter in iptables by path:</p>
 <dl>
 <dd>iptables -A OUTPUT -m bpf &#8211;object-pinned ${BPF_MOUNT}/{PINNED_PATH} -j ACCEPT</dd>
-<dt><code>&#8211;bytecode</code> <i>code</i></dt>
+<dt><code>--bytecode</code> <i>code</i></dt>
 <dd>Pass the BPF byte code format as generated by the <code>nfbpf_compile</code> utility.</dd></dl>
 <p> The code format is similar to the output of the tcpdump -ddd command: one line that stores the number of instructions, followed by one line for each instruction. Instruction lines follow the pattern &#8216;u16 u8 u8 u32&#8217; in decimal notation. Fields encode the operation, jump offset if true, jump offset if false and generic multiuse field &#8216;K&#8217;. Comments are not supported. </p>
 <p> For example, to read only packets matching &#8216;ip proto 6&#8217;, insert the following, without the comments or trailing whitespace:</p>
@@ -100,10 +99,10 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <p> You may want to learn more about BPF from FreeBSD&#8217;s bpf(4) manpage.</p>
 <h3>cgroup</h3>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;path</code> <i>path</i></dt>
+<dt>[<code>!</code>] <code>--path</code> <i>path</i></dt>
 <dd>Match cgroup2 membership. </dd>
 <p> Each socket is associated with the v2 cgroup of the creating process. This matches packets coming from or going to all sockets in the sub-hierarchy of the specified path. The path should be relative to the root of the cgroup2 hierarchy.</p>
-<dt>[<code>!</code>] <code>&#8211;cgroup</code> <i>classid</i></dt>
+<dt>[<code>!</code>] <code>--cgroup</code> <i>classid</i></dt>
 <dd>Match cgroup net_cls classid. </dd>
 <p> classid is the marker set through the cgroup net_cls controller. This option and &#8211;path can&#8217;t be used together.</dl>
 <p> Example:</p>
@@ -116,13 +115,13 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <p>Allows you to deploy gateway and back-end load-sharing clusters without the need of load-balancers. </p>
 <p> This match requires that all the nodes see the same packets. Thus, the cluster match decides if this node has to handle a packet given the following options:</p>
 <dl>
-<dt><code>&#8211;cluster-total-nodes</code> <i>num</i></dt>
+<dt><code>--cluster-total-nodes</code> <i>num</i></dt>
 <dd>Set number of total nodes in cluster.</dd>
-<dt>[<code>!</code>] <code>&#8211;cluster-local-node</code> <i>num</i></dt>
+<dt>[<code>!</code>] <code>--cluster-local-node</code> <i>num</i></dt>
 <dd>Set the local node number ID.</dd>
-<dt>[<code>!</code>] <code>&#8211;cluster-local-nodemask</code> <i>mask</i></dt>
-<dd>Set the local node number ID mask. You can use this option instead of <code>&#8211;cluster-local-node</code>.</dd>
-<dt><code>&#8211;cluster-hash-seed</code> <i>value</i></dt>
+<dt>[<code>!</code>] <code>--cluster-local-nodemask</code> <i>mask</i></dt>
+<dd>Set the local node number ID mask. You can use this option instead of <code>--cluster-local-node</code>.</dd>
+<dt><code>--cluster-hash-seed</code> <i>value</i></dt>
 <dd>Set seed value of the Jenkins hash.</dd></dl>
 <p> Example:</p>
 <dl>
@@ -145,9 +144,8 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>comment</h3>
 <p>Allows you to add comments (up to 256 characters) to any rule.</p>
 <dl>
-<dt><code>&#8211;comment</code> <i>comment</i></dt>
-<dd>
-</dd><dt>Example:</dt>
+<dt><code>--comment</code> <i>comment</i></dt>
+<dt>Example:</dt>
 <dd>iptables -A INPUT -i eth1 -m comment &#8211;comment &quot;my local LAN&quot;</dd></dl>
 <h3>connbytes</h3>
 <p>Match by how many bytes or packets a connection (or one of the two flows constituting the connection) has transferred so far, or by average bytes per packet. </p>
@@ -156,21 +154,21 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <p> The transferred bytes per connection can also be viewed through `conntrack -L` and accessed via ctnetlink. </p>
 <p> NOTE that for connections which have no accounting information, the match will always return false. The &quot;net.netfilter.nf_conntrack_acct&quot; sysctl flag controls whether <code>new</code> connections will be byte/packet counted. Existing connection flows will not be gaining/losing a/the accounting structure when be sysctl flag is flipped.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;connbytes</code> <i>from</i>[<code>:</code><i>to</i>]</dt>
+<dt>[<code>!</code>] <code>--connbytes</code> <i>from</i>[<code>:</code><i>to</i>]</dt>
 <dd>match packets from a connection whose packets/bytes/average packet size is more than FROM and less than TO bytes/packets. if TO is omitted only FROM check is done. &quot;!&quot; is used to match packets not falling in the range.</dd>
-<dt><code>&#8211;connbytes-dir</code> {<code>original</code>|<code>reply</code>|<code>both</code>}</dt>
+<dt><code>--connbytes-dir</code> {<code>original</code>|<code>reply</code>|<code>both</code>}</dt>
 <dd>which packets to consider</dd>
-<dt><code>&#8211;connbytes-mode</code> {<code>packets</code>|<code>bytes</code>|<code>avgpkt</code>}</dt>
+<dt><code>--connbytes-mode</code> {<code>packets</code>|<code>bytes</code>|<code>avgpkt</code>}</dt>
 <dd>whether to check the amount of packets, number of bytes transferred or the average size (in bytes) of all packets received so far. Note that when &quot;both&quot; is used together with &quot;avgpkt&quot;, and data is going (mainly) only in one direction (for example HTTP), the average packet size will be about half of the actual data packets.</dd>
 <dt>Example:</dt>
 <dd>iptables .. -m connbytes &#8211;connbytes 10000:100000 &#8211;connbytes-dir both &#8211;connbytes-mode bytes &#8230;</dd></dl>
 <h3>connlabel</h3>
 <p>Module matches or adds connlabels to a connection. connlabels are similar to connmarks, except labels are bit-based; i.e. all labels may be attached to a flow at the same time. Up to 128 unique labels are currently supported.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;label</code> <code>name</code></dt>
+<dt>[<code>!</code>] <code>--label</code> <code>name</code></dt>
 <dd>matches if label <code>name</code> has been set on a connection. Instead of a name (which will be translated to a number, see EXAMPLE below), a number may be used instead. Using a number always overrides connlabel.conf.</dd>
-<dt><code>&#8211;set</code></dt>
-<dd>if the label has not been set on the connection, set it. Note that setting a label can fail. This is because the kernel allocates the conntrack label storage area when the connection is created, and it only reserves the amount of memory required by the ruleset that exists at the time the connection is created. In this case, the match will fail (or succeed, in case <code>&#8211;label</code> option was negated).</dd></dl>
+<dt><code>--set</code></dt>
+<dd>if the label has not been set on the connection, set it. Note that setting a label can fail. This is because the kernel allocates the conntrack label storage area when the connection is created, and it only reserves the amount of memory required by the ruleset that exists at the time the connection is created. In this case, the match will fail (or succeed, in case <code>--label</code> option was negated).</dd></dl>
 <p> This match depends on libnetfilter_conntrack 1.0.4 or later. Label translation is done via the <code>/etc/xtables/connlabel.conf</code> configuration file. </p>
 <p> Example:</p>
 <dl>
@@ -185,15 +183,15 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>connlimit</h3>
 <p>Allows you to restrict the number of parallel connections to a server per client IP address (or client address block).</p>
 <dl>
-<dt><code>&#8211;connlimit-upto</code> <i>n</i></dt>
+<dt><code>--connlimit-upto</code> <i>n</i></dt>
 <dd>Match if the number of existing connections is below or equal <i>n</i>.</dd>
-<dt><code>&#8211;connlimit-above</code> <i>n</i></dt>
+<dt><code>--connlimit-above</code> <i>n</i></dt>
 <dd>Match if the number of existing connections is above <i>n</i>.</dd>
-<dt><code>&#8211;connlimit-mask</code> <i>prefix_length</i></dt>
+<dt><code>--connlimit-mask</code> <i>prefix_length</i></dt>
 <dd>Group hosts using the prefix length. For IPv4, this must be a number between (including) 0 and 32. For IPv6, between 0 and 128. If not specified, the maximum prefix length for the applicable protocol is used.</dd>
-<dt><code>&#8211;connlimit-saddr</code></dt>
+<dt><code>--connlimit-saddr</code></dt>
 <dd>Apply the limit onto the source group. This is the default if &#8211;connlimit-daddr is not specified.</dd>
-<dt><code>&#8211;connlimit-daddr</code></dt>
+<dt><code>--connlimit-daddr</code></dt>
 <dd>Apply the limit onto the destination group.</dd></dl>
 <p> Examples:</p>
 <dl>
@@ -210,38 +208,32 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>connmark</h3>
 <p>This module matches the netfilter mark field associated with a connection (which can be set using the <code>CONNMARK</code> target below).</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;mark</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
+<dt>[<code>!</code>] <code>--mark</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
 <dd>Matches packets in connections with the given mark value (if a mask is specified, this is logically ANDed with the mark before the comparison).</dd></dl>
 <h3>conntrack</h3>
 <p>This module, when combined with connection tracking, allows access to the connection tracking state for this packet/connection.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;ctstate</code> <i>statelist</i></dt>
+<dt>[<code>!</code>] <code>--ctstate</code> <i>statelist</i></dt>
 <dd><i>statelist</i> is a comma separated list of the connection states to match. Possible states are listed below.</dd>
-<dt>[<code>!</code>] <code>&#8211;ctproto</code> <i>l4proto</i></dt>
+<dt>[<code>!</code>] <code>--ctproto</code> <i>l4proto</i></dt>
 <dd>Layer-4 protocol to match (by number or name)</dd>
-<dt>[<code>!</code>] <code>&#8211;ctorigsrc</code> <i>address</i>[<code>/</code><i>mask</i>]</dt>
-<dd>
-</dd><dt>[<code>!</code>] <code>&#8211;ctorigdst</code> <i>address</i>[<code>/</code><i>mask</i>]</dt>
-<dd>
-</dd><dt>[<code>!</code>] <code>&#8211;ctreplsrc</code> <i>address</i>[<code>/</code><i>mask</i>]</dt>
-<dd>
-</dd><dt>[<code>!</code>] <code>&#8211;ctrepldst</code> <i>address</i>[<code>/</code><i>mask</i>]</dt>
+<dt>[<code>!</code>] <code>--ctorigsrc</code> <i>address</i>[<code>/</code><i>mask</i>]</dt>
+<dt>[<code>!</code>] <code>--ctorigdst</code> <i>address</i>[<code>/</code><i>mask</i>]</dt>
+<dt>[<code>!</code>] <code>--ctreplsrc</code> <i>address</i>[<code>/</code><i>mask</i>]</dt>
+<dt>[<code>!</code>] <code>--ctrepldst</code> <i>address</i>[<code>/</code><i>mask</i>]</dt>
 <dd>Match against original/reply source/destination address</dd>
-<dt>[<code>!</code>] <code>&#8211;ctorigsrcport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
-<dd>
-</dd><dt>[<code>!</code>] <code>&#8211;ctorigdstport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
-<dd>
-</dd><dt>[<code>!</code>] <code>&#8211;ctreplsrcport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
-<dd>
-</dd><dt>[<code>!</code>] <code>&#8211;ctrepldstport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
+<dt>[<code>!</code>] <code>--ctorigsrcport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
+<dt>[<code>!</code>] <code>--ctorigdstport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
+<dt>[<code>!</code>] <code>--ctreplsrcport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
+<dt>[<code>!</code>] <code>--ctrepldstport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
 <dd>Match against original/reply source/destination port (TCP/UDP/etc.) or GRE key. Matching against port ranges is only supported in kernel versions above 2.6.38.</dd>
-<dt>[<code>!</code>] <code>&#8211;ctstatus</code> <i>statelist</i></dt>
+<dt>[<code>!</code>] <code>--ctstatus</code> <i>statelist</i></dt>
 <dd><i>statuslist</i> is a comma separated list of the connection statuses to match. Possible statuses are listed below.</dd>
-<dt>[<code>!</code>] <code>&#8211;ctexpire</code> <i>time</i>[<code>:</code><i>time</i>]</dt>
+<dt>[<code>!</code>] <code>--ctexpire</code> <i>time</i>[<code>:</code><i>time</i>]</dt>
 <dd>Match remaining lifetime in seconds against given value or range of values (inclusive)</dd>
-<dt><code>&#8211;ctdir</code> {<code>ORIGINAL</code>|<code>REPLY</code>}</dt>
+<dt><code>--ctdir</code> {<code>ORIGINAL</code>|<code>REPLY</code>}</dt>
 <dd>Match packets that are flowing in the specified direction. If this flag is not specified at all, matches packets in both directions.</dd></dl>
-<p> States for <code>&#8211;ctstate</code>:</p>
+<p> States for <code>--ctstate</code>:</p>
 <dl>
 <dt><code>INVALID</code></dt>
 <dd>The packet is associated with no known connection.</dd>
@@ -257,7 +249,7 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <dd>A virtual state, matching if the original source address differs from the reply destination.</dd>
 <dt><code>DNAT</code></dt>
 <dd>A virtual state, matching if the original destination differs from the reply source.</dd></dl>
-<p> Statuses for <code>&#8211;ctstatus</code>:</p>
+<p> Statuses for <code>--ctstatus</code>:</p>
 <dl>
 <dt><code>NONE</code></dt>
 <dd>None of the below.</dd>
@@ -271,7 +263,7 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <dd>Connection is confirmed: originating packet has left box.</dd></dl>
 <h3>cpu</h3>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;cpu</code> <i>number</i></dt>
+<dt>[<code>!</code>] <code>--cpu</code> <i>number</i></dt>
 <dd>Match cpu handling this packet. cpus are numbered from 0 to NR_CPUS-1 Can be used in combination with RPS (Remote Packet Steering) or multiqueue NICs to spread network traffic on different queues.</dd></dl>
 <p> Example: </p>
 <p> iptables -t nat -A PREROUTING -p tcp &#8211;dport 80 -m cpu &#8211;cpu 0 -j REDIRECT &#8211;to-port 8080 </p>
@@ -279,95 +271,93 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <p> Available since Linux 2.6.36.</p>
 <h3>dccp</h3>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;source-port</code>,<code>&#8211;sport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
-<dd>
-</dd><dt>[<code>!</code>] <code>&#8211;destination-port</code>,<code>&#8211;dport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
-<dd>
-</dd><dt>[<code>!</code>] <code>&#8211;dccp-types</code> <i>mask</i></dt>
+<dt>[<code>!</code>] <code>--source-port</code>,<code>--sport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
+<dt>[<code>!</code>] <code>--destination-port</code>,<code>--dport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
+<dt>[<code>!</code>] <code>--dccp-types</code> <i>mask</i></dt>
 <dd>Match when the DCCP packet type is one of &#8216;mask&#8217;. &#8216;mask&#8217; is a comma-separated list of packet types. Packet types are: <code>REQUEST RESPONSE DATA ACK DATAACK CLOSEREQ CLOSE RESET SYNC SYNCACK INVALID</code>.</dd>
-<dt>[<code>!</code>] <code>&#8211;dccp-option</code> <i>number</i></dt>
+<dt>[<code>!</code>] <code>--dccp-option</code> <i>number</i></dt>
 <dd>Match if DCCP option set.</dd></dl>
 <h3>devgroup</h3>
 <p>Match device group of a packets incoming/outgoing interface.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;src-group</code> <i>name</i></dt>
+<dt>[<code>!</code>] <code>--src-group</code> <i>name</i></dt>
 <dd>Match device group of incoming device</dd>
-<dt>[<code>!</code>] <code>&#8211;dst-group</code> <i>name</i></dt>
+<dt>[<code>!</code>] <code>--dst-group</code> <i>name</i></dt>
 <dd>Match device group of outgoing device</dd></dl>
 <h3>dscp</h3>
 <p>This module matches the 6 bit DSCP field within the TOS field in the IP header. DSCP has superseded TOS within the IETF.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;dscp</code> <i>value</i></dt>
+<dt>[<code>!</code>] <code>--dscp</code> <i>value</i></dt>
 <dd>Match against a numeric (decimal or hex) value [0-63].</dd>
-<dt>[<code>!</code>] <code>&#8211;dscp-class</code> <i>class</i></dt>
+<dt>[<code>!</code>] <code>--dscp-class</code> <i>class</i></dt>
 <dd>Match the DiffServ class. This value may be any of the BE, EF, AFxx or CSx classes. It will then be converted into its according numeric value.</dd></dl>
 <h3>dst (IPv6-specific)</h3>
 <p>This module matches the parameters in Destination Options header</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;dst-len</code> <i>length</i></dt>
+<dt>[<code>!</code>] <code>--dst-len</code> <i>length</i></dt>
 <dd>Total length of this header in octets.</dd>
-<dt><code>&#8211;dst-opts</code> <i>type</i>[<code>:</code><i>length</i>][<code>,</code><i>type</i>[<code>:</code><i>length</i>]&#8230;]</dt>
+<dt><code>--dst-opts</code> <i>type</i>[<code>:</code><i>length</i>][<code>,</code><i>type</i>[<code>:</code><i>length</i>]&#8230;]</dt>
 <dd>numeric type of option and the length of the option data in octets.</dd></dl>
 <h3>ecn</h3>
 <p>This allows you to match the ECN bits of the IPv4/IPv6 and TCP header. ECN is the Explicit Congestion Notification mechanism as specified in RFC3168</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;ecn-tcp-cwr</code></dt>
+<dt>[<code>!</code>] <code>--ecn-tcp-cwr</code></dt>
 <dd>This matches if the TCP ECN CWR (Congestion Window Received) bit is set.</dd>
-<dt>[<code>!</code>] <code>&#8211;ecn-tcp-ece</code></dt>
+<dt>[<code>!</code>] <code>--ecn-tcp-ece</code></dt>
 <dd>This matches if the TCP ECN ECE (ECN Echo) bit is set.</dd>
-<dt>[<code>!</code>] <code>&#8211;ecn-ip-ect</code> <i>num</i></dt>
+<dt>[<code>!</code>] <code>--ecn-ip-ect</code> <i>num</i></dt>
 <dd>This matches a particular IPv4/IPv6 ECT (ECN-Capable Transport). You have to specify a number between `0&#8242; and `3&#8242;.</dd></dl>
 <h3>esp</h3>
 <p>This module matches the SPIs in ESP header of IPsec packets.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;espspi</code> <i>spi</i>[<code>:</code><i>spi</i>]</dt>
-<dd></dd></dl>
+<dt>[<code>!</code>] <code>--espspi</code> <i>spi</i>[<code>:</code><i>spi</i>]</dt>
+</dl>
 <h3>eui64 (IPv6-specific)</h3>
 <p>This module matches the EUI-64 part of a stateless autoconfigured IPv6 address. It compares the EUI-64 derived from the source MAC address in Ethernet frame with the lower 64 bits of the IPv6 source address. But &quot;Universal/Local&quot; bit is not compared. This module doesn&#8217;t match other link layer frame, and is only valid in the <code>PREROUTING</code>, <code>INPUT</code> and <code>FORWARD</code> chains.</p>
 <h3>frag (IPv6-specific)</h3>
 <p>This module matches the parameters in Fragment header.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;fragid</code> <i>id</i>[<code>:</code><i>id</i>]</dt>
+<dt>[<code>!</code>] <code>--fragid</code> <i>id</i>[<code>:</code><i>id</i>]</dt>
 <dd>Matches the given Identification or range of it.</dd>
-<dt>[<code>!</code>] <code>&#8211;fraglen</code> <i>length</i></dt>
+<dt>[<code>!</code>] <code>--fraglen</code> <i>length</i></dt>
 <dd>This option cannot be used with kernel version 2.6.10 or later. The length of Fragment header is static and this option doesn&#8217;t make sense.</dd>
-<dt><code>&#8211;fragres</code></dt>
+<dt><code>--fragres</code></dt>
 <dd>Matches if the reserved fields are filled with zero.</dd>
-<dt><code>&#8211;fragfirst</code></dt>
+<dt><code>--fragfirst</code></dt>
 <dd>Matches on the first fragment.</dd>
-<dt><code>&#8211;fragmore</code></dt>
+<dt><code>--fragmore</code></dt>
 <dd>Matches if there are more fragments.</dd>
-<dt><code>&#8211;fraglast</code></dt>
+<dt><code>--fraglast</code></dt>
 <dd>Matches if this is the last fragment.</dd></dl>
 <h3>hashlimit</h3>
 <p><code>hashlimit</code> uses hash buckets to express a rate limiting match (like the <code>limit</code> match) for a group of connections using a <code>single</code> iptables rule. Grouping can be done per-hostgroup (source and/or destination address) and/or per-port. It gives you the ability to express &quot;<i>N</i> packets per time quantum per group&quot; or &quot;<i>N</i> bytes per seconds&quot; (see below for some examples). </p>
-<p> A hash limit option (<code>&#8211;hashlimit-upto</code>, <code>&#8211;hashlimit-above</code>) and <code>&#8211;hashlimit-name</code> are required.</p>
+<p> A hash limit option (<code>--hashlimit-upto</code>, <code>--hashlimit-above</code>) and <code>--hashlimit-name</code> are required.</p>
 <dl>
-<dt><code>&#8211;hashlimit-upto</code> <i>amount</i>[<code>/second</code>|<code>/minute</code>|<code>/hour</code>|<code>/day</code>]</dt>
+<dt><code>--hashlimit-upto</code> <i>amount</i>[<code>/second</code>|<code>/minute</code>|<code>/hour</code>|<code>/day</code>]</dt>
 <dd>Match if the rate is below or equal to <i>amount</i>/quantum. It is specified either as a number, with an optional time quantum suffix (the default is 3/hour), or as <i>amount</i>b/second (number of bytes per second).</dd>
-<dt><code>&#8211;hashlimit-above</code> <i>amount</i>[<code>/second</code>|<code>/minute</code>|<code>/hour</code>|<code>/day</code>]</dt>
+<dt><code>--hashlimit-above</code> <i>amount</i>[<code>/second</code>|<code>/minute</code>|<code>/hour</code>|<code>/day</code>]</dt>
 <dd>Match if the rate is above <i>amount</i>/quantum.</dd>
-<dt><code>&#8211;hashlimit-burst</code> <i>amount</i></dt>
+<dt><code>--hashlimit-burst</code> <i>amount</i></dt>
 <dd>Maximum initial number of packets to match: this number gets recharged by one every time the limit specified above is not reached, up to this number; the default is 5. When byte-based rate matching is requested, this option specifies the amount of bytes that can exceed the given rate. This option should be used with caution &#8212; if the entry expires, the burst value is reset too.</dd>
-<dt><code>&#8211;hashlimit-mode</code> {<code>srcip</code>|<code>srcport</code>|<code>dstip</code>|<code>dstport</code>}<code>,</code>&#8230;</dt>
+<dt><code>--hashlimit-mode</code> {<code>srcip</code>|<code>srcport</code>|<code>dstip</code>|<code>dstport</code>}<code>,</code>&#8230;</dt>
 <dd>A comma-separated list of objects to take into consideration. If no &#8211;hashlimit-mode option is given, hashlimit acts like limit, but at the expensive of doing the hash housekeeping.</dd>
-<dt><code>&#8211;hashlimit-srcmask</code> <i>prefix</i></dt>
+<dt><code>--hashlimit-srcmask</code> <i>prefix</i></dt>
 <dd>When &#8211;hashlimit-mode srcip is used, all source addresses encountered will be grouped according to the given prefix length and the so-created subnet will be subject to hashlimit. <i>prefix</i> must be between (inclusive) 0 and 32. Note that &#8211;hashlimit-srcmask 0 is basically doing the same thing as not specifying srcip for &#8211;hashlimit-mode, but is technically more expensive.</dd>
-<dt><code>&#8211;hashlimit-dstmask</code> <i>prefix</i></dt>
+<dt><code>--hashlimit-dstmask</code> <i>prefix</i></dt>
 <dd>Like &#8211;hashlimit-srcmask, but for destination addresses.</dd>
-<dt><code>&#8211;hashlimit-name</code> <i>foo</i></dt>
+<dt><code>--hashlimit-name</code> <i>foo</i></dt>
 <dd>The name for the /proc/net/ipt_hashlimit/foo entry.</dd>
-<dt><code>&#8211;hashlimit-htable-size</code> <i>buckets</i></dt>
+<dt><code>--hashlimit-htable-size</code> <i>buckets</i></dt>
 <dd>The number of buckets of the hash table</dd>
-<dt><code>&#8211;hashlimit-htable-max</code> <i>entries</i></dt>
+<dt><code>--hashlimit-htable-max</code> <i>entries</i></dt>
 <dd>Maximum entries in the hash.</dd>
-<dt><code>&#8211;hashlimit-htable-expire</code> <i>msec</i></dt>
+<dt><code>--hashlimit-htable-expire</code> <i>msec</i></dt>
 <dd>After how many milliseconds do hash entries expire.</dd>
-<dt><code>&#8211;hashlimit-htable-gcinterval</code> <i>msec</i></dt>
+<dt><code>--hashlimit-htable-gcinterval</code> <i>msec</i></dt>
 <dd>How many milliseconds between garbage collection intervals.</dd>
-<dt><code>&#8211;hashlimit-rate-match</code></dt>
+<dt><code>--hashlimit-rate-match</code></dt>
 <dd>Classify the flow instead of rate-limiting it. This acts like a true/false match on whether the rate is above/below a certain number</dd>
-<dt><code>&#8211;hashlimit-rate-interval</code> <i>sec</i></dt>
+<dt><code>--hashlimit-rate-interval</code> <i>sec</i></dt>
 <dd>Can be used with &#8211;hashlimit-rate-match to specify the interval at which the rate should be sampled</dd></dl>
 <p> Examples:</p>
 <dl>
@@ -384,14 +374,14 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>hbh (IPv6-specific)</h3>
 <p>This module matches the parameters in Hop-by-Hop Options header</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;hbh-len</code> <i>length</i></dt>
+<dt>[<code>!</code>] <code>--hbh-len</code> <i>length</i></dt>
 <dd>Total length of this header in octets.</dd>
-<dt><code>&#8211;hbh-opts</code> <i>type</i>[<code>:</code><i>length</i>][<code>,</code><i>type</i>[<code>:</code><i>length</i>]&#8230;]</dt>
+<dt><code>--hbh-opts</code> <i>type</i>[<code>:</code><i>length</i>][<code>,</code><i>type</i>[<code>:</code><i>length</i>]&#8230;]</dt>
 <dd>numeric type of option and the length of the option data in octets.</dd></dl>
 <h3>helper</h3>
 <p>This module matches packets related to a specific conntrack-helper.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;helper</code> <i>string</i></dt>
+<dt>[<code>!</code>] <code>--helper</code> <i>string</i></dt>
 <dd>Matches packets related to the specified conntrack-helper.</dd>
 <dl>
 <dd>string can be &quot;ftp&quot; for packets related to a ftp-session on default port. For other ports append -portnr to the value, ie. &quot;ftp-2121&quot;. </dd>
@@ -400,39 +390,39 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>hl (IPv6-specific)</h3>
 <p>This module matches the Hop Limit field in the IPv6 header.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;hl-eq</code> <i>value</i></dt>
+<dt>[<code>!</code>] <code>--hl-eq</code> <i>value</i></dt>
 <dd>Matches if Hop Limit equals <i>value</i>.</dd>
-<dt><code>&#8211;hl-lt</code> <i>value</i></dt>
+<dt><code>--hl-lt</code> <i>value</i></dt>
 <dd>Matches if Hop Limit is less than <i>value</i>.</dd>
-<dt><code>&#8211;hl-gt</code> <i>value</i></dt>
+<dt><code>--hl-gt</code> <i>value</i></dt>
 <dd>Matches if Hop Limit is greater than <i>value</i>.</dd></dl>
 <h3>icmp (IPv4-specific)</h3>
 <p>This extension can be used if `&#8211;protocol icmp&#8217; is specified. It provides the following option:</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;icmp-type</code> {<i>type</i>[<code>/</code><i>code</i>]|<i>typename</i>}</dt>
+<dt>[<code>!</code>] <code>--icmp-type</code> {<i>type</i>[<code>/</code><i>code</i>]|<i>typename</i>}</dt>
 <dd>This allows specification of the ICMP type, which can be a numeric ICMP type, type/code pair, or one of the ICMP type names shown by the command </dd>
 <pre> iptables -p icmp -h</pre>
 </dl>
 <h3>icmp6 (IPv6-specific)</h3>
 <p>This extension can be used if `&#8211;protocol ipv6-icmp&#8217; or `&#8211;protocol icmpv6&#8242; is specified. It provides the following option:</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;icmpv6-type</code> <i>type</i>[<code>/</code><i>code</i>]|<i>typename</i></dt>
+<dt>[<code>!</code>] <code>--icmpv6-type</code> <i>type</i>[<code>/</code><i>code</i>]|<i>typename</i></dt>
 <dd>This allows specification of the ICMPv6 type, which can be a numeric ICMPv6 <i>type</i>, <i>type</i> and <i>code</i>, or one of the ICMPv6 type names shown by the command </dd>
 <pre> ip6tables -p ipv6-icmp -h</pre>
 </dl>
 <h3>iprange</h3>
 <p>This matches on a given arbitrary range of IP addresses.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;src-range</code> <i>from</i>[<code>&#8211;</code><i>to</i>]</dt>
+<dt>[<code>!</code>] <code>--src-range</code> <i>from</i>[<code>--</code><i>to</i>]</dt>
 <dd>Match source IP in the specified range.</dd>
-<dt>[<code>!</code>] <code>&#8211;dst-range</code> <i>from</i>[<code>&#8211;</code><i>to</i>]</dt>
+<dt>[<code>!</code>] <code>--dst-range</code> <i>from</i>[<code>--</code><i>to</i>]</dt>
 <dd>Match destination IP in the specified range.</dd></dl>
 <h3>ipv6header (IPv6-specific)</h3>
 <p>This module matches IPv6 extension headers and/or upper layer header.</p>
 <dl>
-<dt><code>&#8211;soft</code></dt>
-<dd>Matches if the packet includes <code>any</code> of the headers specified with <code>&#8211;header</code>.</dd>
-<dt>[<code>!</code>] <code>&#8211;header</code> <i>header</i>[<code>,</code><i>header</i>&#8230;]</dt>
+<dt><code>--soft</code></dt>
+<dd>Matches if the packet includes <code>any</code> of the headers specified with <code>--header</code>.</dd>
+<dt>[<code>!</code>] <code>--header</code> <i>header</i>[<code>,</code><i>header</i>&#8230;]</dt>
 <dd>Matches the packet which EXACTLY includes all specified headers. The headers encapsulated with ESP header are out of scope. Possible <i>header</i> types can be:</dd>
 <dt><code>hop</code>|<code>hop-by-hop</code></dt>
 <dd>Hop-by-Hop Options header</dd>
@@ -453,65 +443,64 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>ipvs</h3>
 <p>Match IPVS connection properties.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;ipvs</code></dt>
+<dt>[<code>!</code>] <code>--ipvs</code></dt>
 <dd>packet belongs to an IPVS connection</dd>
 <dt>Any of the following options implies &#8211;ipvs (even negated)</dt>
-<dd>
-</dd><dt>[<code>!</code>] <code>&#8211;vproto</code> <i>protocol</i></dt>
+<dt>[<code>!</code>] <code>--vproto</code> <i>protocol</i></dt>
 <dd>VIP protocol to match; by number or name, e.g. &quot;tcp&quot;</dd>
-<dt>[<code>!</code>] <code>&#8211;vaddr</code> <i>address</i>[<code>/</code><i>mask</i>]</dt>
+<dt>[<code>!</code>] <code>--vaddr</code> <i>address</i>[<code>/</code><i>mask</i>]</dt>
 <dd>VIP address to match</dd>
-<dt>[<code>!</code>] <code>&#8211;vport</code> <i>port</i></dt>
+<dt>[<code>!</code>] <code>--vport</code> <i>port</i></dt>
 <dd>VIP port to match; by number or name, e.g. &quot;http&quot;</dd>
-<dt><code>&#8211;vdir</code> {<code>ORIGINAL</code>|<code>REPLY</code>}</dt>
+<dt><code>--vdir</code> {<code>ORIGINAL</code>|<code>REPLY</code>}</dt>
 <dd>flow direction of packet</dd>
-<dt>[<code>!</code>] <code>&#8211;vmethod</code> {<code>GATE</code>|<code>IPIP</code>|<code>MASQ</code>}</dt>
+<dt>[<code>!</code>] <code>--vmethod</code> {<code>GATE</code>|<code>IPIP</code>|<code>MASQ</code>}</dt>
 <dd>IPVS forwarding method used</dd>
-<dt>[<code>!</code>] <code>&#8211;vportctl</code> <i>port</i></dt>
+<dt>[<code>!</code>] <code>--vportctl</code> <i>port</i></dt>
 <dd>VIP port of the controlling connection to match, e.g. 21 for FTP</dd></dl>
 <h3>length</h3>
 <p>This module matches the length of the layer-3 payload (e.g. layer-4 packet) of a packet against a specific value or range of values.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;length</code> <i>length</i>[<code>:</code><i>length</i>]</dt>
-<dd></dd></dl>
+<dt>[<code>!</code>] <code>--length</code> <i>length</i>[<code>:</code><i>length</i>]</dt>
+</dl>
 <h3>limit</h3>
 <p>This module matches at a limited rate using a token bucket filter. A rule using this extension will match until this limit is reached. It can be used in combination with the <code>LOG</code> target to give limited logging, for example. </p>
 <p> xt_limit has no negation support &#8211; you will have to use -m hashlimit ! &#8211;hashlimit <i>rate</i> in this case whilst omitting &#8211;hashlimit-mode.</p>
 <dl>
-<dt><code>&#8211;limit</code> <i>rate</i>[<code>/second</code>|<code>/minute</code>|<code>/hour</code>|<code>/day</code>]</dt>
+<dt><code>--limit</code> <i>rate</i>[<code>/second</code>|<code>/minute</code>|<code>/hour</code>|<code>/day</code>]</dt>
 <dd>Maximum average matching rate: specified as a number, with an optional `/second&#8217;, `/minute&#8217;, `/hour&#8217;, or `/day&#8217; suffix; the default is 3/hour.</dd>
-<dt><code>&#8211;limit-burst</code> <i>number</i></dt>
+<dt><code>--limit-burst</code> <i>number</i></dt>
 <dd>Maximum initial number of packets to match: this number gets recharged by one every time the limit specified above is not reached, up to this number; the default is 5.</dd></dl>
 <h3>mac</h3>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;mac-source</code> <i>address</i></dt>
+<dt>[<code>!</code>] <code>--mac-source</code> <i>address</i></dt>
 <dd>Match source MAC address. It must be of the form XX:XX:XX:XX:XX:XX. Note that this only makes sense for packets coming from an Ethernet device and entering the <code>PREROUTING</code>, <code>FORWARD</code> or <code>INPUT</code> chains.</dd></dl>
 <h3>mark</h3>
 <p>This module matches the netfilter mark field associated with a packet (which can be set using the <code>MARK</code> target below).</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;mark</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
+<dt>[<code>!</code>] <code>--mark</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
 <dd>Matches packets with the given unsigned mark value (if a <i>mask</i> is specified, this is logically ANDed with the <i>mask</i> before the comparison).</dd></dl>
 <h3>mh (IPv6-specific)</h3>
 <p>This extension is loaded if `&#8211;protocol ipv6-mh&#8217; or `&#8211;protocol mh&#8217; is specified. It provides the following option:</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;mh-type</code> <i>type</i>[<code>:</code><i>type</i>]</dt>
+<dt>[<code>!</code>] <code>--mh-type</code> <i>type</i>[<code>:</code><i>type</i>]</dt>
 <dd>This allows specification of the Mobility Header(MH) type, which can be a numeric MH <i>type</i>, <i>type</i> or one of the MH type names shown by the command </dd>
 <pre> ip6tables -p mh -h</pre>
 </dl>
 <h3>multiport</h3>
 <p>This module matches a set of source or destination ports. Up to 15 ports can be specified. A port range (port:port) counts as two ports. It can only be used in conjunction with one of the following protocols: <code>tcp</code>, <code>udp</code>, <code>udplite</code>, <code>dccp</code> and <code>sctp</code>.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;source-ports</code>,<code>&#8211;sports</code> <i>port</i>[<code>,</code><i>port</i>|<code>,</code><i>port</i><code>:</code><i>port</i>]&#8230;</dt>
-<dd>Match if the source port is one of the given ports. The flag <code>&#8211;sports</code> is a convenient alias for this option. Multiple ports or port ranges are separated using a comma, and a port range is specified using a colon. <code>53,1024:65535</code> would therefore match ports 53 and all from 1024 through 65535.</dd>
-<dt>[<code>!</code>] <code>&#8211;destination-ports</code>,<code>&#8211;dports</code> <i>port</i>[<code>,</code><i>port</i>|<code>,</code><i>port</i><code>:</code><i>port</i>]&#8230;</dt>
-<dd>Match if the destination port is one of the given ports. The flag <code>&#8211;dports</code> is a convenient alias for this option.</dd>
-<dt>[<code>!</code>] <code>&#8211;ports</code> <i>port</i>[<code>,</code><i>port</i>|<code>,</code><i>port</i><code>:</code><i>port</i>]&#8230;</dt>
+<dt>[<code>!</code>] <code>--source-ports</code>,<code>--sports</code> <i>port</i>[<code>,</code><i>port</i>|<code>,</code><i>port</i><code>:</code><i>port</i>]&#8230;</dt>
+<dd>Match if the source port is one of the given ports. The flag <code>--sports</code> is a convenient alias for this option. Multiple ports or port ranges are separated using a comma, and a port range is specified using a colon. <code>53,1024:65535</code> would therefore match ports 53 and all from 1024 through 65535.</dd>
+<dt>[<code>!</code>] <code>--destination-ports</code>,<code>--dports</code> <i>port</i>[<code>,</code><i>port</i>|<code>,</code><i>port</i><code>:</code><i>port</i>]&#8230;</dt>
+<dd>Match if the destination port is one of the given ports. The flag <code>--dports</code> is a convenient alias for this option.</dd>
+<dt>[<code>!</code>] <code>--ports</code> <i>port</i>[<code>,</code><i>port</i>|<code>,</code><i>port</i><code>:</code><i>port</i>]&#8230;</dt>
 <dd>Match if either the source or destination ports are equal to one of the given ports.</dd></dl>
 <h3>nfacct</h3>
 <p>The nfacct match provides the extended accounting infrastructure for iptables. You have to use this match together with the standalone user-space utility <code>nfacct(8)</code> </p>
 <p> The only option available for this match is the following:</p>
 <dl>
-<dt><code>&#8211;nfacct-name</code> <i>name</i></dt>
+<dt><code>--nfacct-name</code> <i>name</i></dt>
 <dd>This allows you to specify the existing object name that will be use for accounting the traffic that this rule-set is matching.</dd></dl>
 <p> To use this extension, you have to create an accounting object:</p>
 <dl>
@@ -528,9 +517,9 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>osf</h3>
 <p>The osf module does passive operating system fingerprinting. This module compares some data (Window Size, MSS, options and their order, TTL, DF, and others) from packets with the SYN bit set.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;genre</code> <i>string</i></dt>
+<dt>[<code>!</code>] <code>--genre</code> <i>string</i></dt>
 <dd>Match an operating system genre by using a passive fingerprinting.</dd>
-<dt><code>&#8211;ttl</code> <i>level</i></dt>
+<dt><code>--ttl</code> <i>level</i></dt>
 <dd>Do additional TTL checks on the packet to determine the operating system. <i>level</i> can be one of the following values:</dd>
 <dt>&bull;</dt>
 <dd>0 &#8211; True IP address and fingerprint TTL comparison. This generally works for LANs.</dd>
@@ -538,7 +527,7 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <dd>1 &#8211; Check if the IP header&#8217;s TTL is less than the fingerprint one. Works for globally-routable addresses.</dd>
 <dt>&bull;</dt>
 <dd>2 &#8211; Do not compare the TTL at all.</dd>
-<dt><code>&#8211;log</code> <i>level</i></dt>
+<dt><code>--log</code> <i>level</i></dt>
 <dd>Log determined genres into dmesg even if they do not match the desired one. <i>level</i> can be one of the following values:</dd>
 <dt>&bull;</dt>
 <dd>0 &#8211; Log all matched or unknown signatures</dd>
@@ -556,65 +545,63 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>owner</h3>
 <p>This module attempts to match various characteristics of the packet creator, for locally generated packets. This match is only valid in the OUTPUT and POSTROUTING chains. Forwarded packets do not have any socket associated with them. Packets from kernel threads do have a socket, but usually no owner.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;uid-owner</code> <i>username</i></dt>
-<dd>
-</dd><dt>[<code>!</code>] <code>&#8211;uid-owner</code> <i>userid</i>[<code>&#8211;</code><i>userid</i>]</dt>
+<dt>[<code>!</code>] <code>--uid-owner</code> <i>username</i></dt>
+<dt>[<code>!</code>] <code>--uid-owner</code> <i>userid</i>[<code>--</code><i>userid</i>]</dt>
 <dd>Matches if the packet socket&#8217;s file structure (if it has one) is owned by the given user. You may also specify a numerical UID, or an UID range.</dd>
-<dt>[<code>!</code>] <code>&#8211;gid-owner</code> <i>groupname</i></dt>
-<dd>
-</dd><dt>[<code>!</code>] <code>&#8211;gid-owner</code> <i>groupid</i>[<code>&#8211;</code><i>groupid</i>]</dt>
+<dt>[<code>!</code>] <code>--gid-owner</code> <i>groupname</i></dt>
+<dt>[<code>!</code>] <code>--gid-owner</code> <i>groupid</i>[<code>--</code><i>groupid</i>]</dt>
 <dd>Matches if the packet socket&#8217;s file structure is owned by the given group. You may also specify a numerical GID, or a GID range.</dd>
-<dt><code>&#8211;suppl-groups</code></dt>
-<dd>Causes group(s) specified with <code>&#8211;gid-owner</code> to be also checked in the supplementary groups of a process.</dd>
-<dt>[<code>!</code>] <code>&#8211;socket-exists</code></dt>
+<dt><code>--suppl-groups</code></dt>
+<dd>Causes group(s) specified with <code>--gid-owner</code> to be also checked in the supplementary groups of a process.</dd>
+<dt>[<code>!</code>] <code>--socket-exists</code></dt>
 <dd>Matches if the packet is associated with a socket.</dd></dl>
 <h3>physdev</h3>
 <p>This module matches on the bridge port input and output devices enslaved to a bridge device. This module is a part of the infrastructure that enables a transparent bridging IP firewall and is only useful for kernel versions above version 2.5.44.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;physdev-in</code> <i>name</i></dt>
+<dt>[<code>!</code>] <code>--physdev-in</code> <i>name</i></dt>
 <dd>Name of a bridge port via which a packet is received (only for packets entering the <code>INPUT</code>, <code>FORWARD</code> and <code>PREROUTING</code> chains). If the interface name ends in a &quot;+&quot;, then any interface which begins with this name will match. If the packet didn&#8217;t arrive through a bridge device, this packet won&#8217;t match this option, unless &#8216;!&#8217; is used.</dd>
-<dt>[<code>!</code>] <code>&#8211;physdev-out</code> <i>name</i></dt>
+<dt>[<code>!</code>] <code>--physdev-out</code> <i>name</i></dt>
 <dd>Name of a bridge port via which a packet is going to be sent (for bridged packets entering the <code>FORWARD</code> and <code>POSTROUTING</code> chains). If the interface name ends in a &quot;+&quot;, then any interface which begins with this name will match.</dd>
-<dt>[<code>!</code>] <code>&#8211;physdev-is-in</code></dt>
+<dt>[<code>!</code>] <code>--physdev-is-in</code></dt>
 <dd>Matches if the packet has entered through a bridge interface.</dd>
-<dt>[<code>!</code>] <code>&#8211;physdev-is-out</code></dt>
+<dt>[<code>!</code>] <code>--physdev-is-out</code></dt>
 <dd>Matches if the packet will leave through a bridge interface.</dd>
-<dt>[<code>!</code>] <code>&#8211;physdev-is-bridged</code></dt>
+<dt>[<code>!</code>] <code>--physdev-is-bridged</code></dt>
 <dd>Matches if the packet is being bridged and therefore is not being routed. This is only useful in the FORWARD and POSTROUTING chains.</dd></dl>
 <h3>pkttype</h3>
 <p>This module matches the link-layer packet type.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;pkt-type</code> {<code>unicast</code>|<code>broadcast</code>|<code>multicast</code>}</dt>
-<dd></dd></dl>
+<dt>[<code>!</code>] <code>--pkt-type</code> {<code>unicast</code>|<code>broadcast</code>|<code>multicast</code>}</dt>
+</dl>
 <h3>policy</h3>
 <p>This module matches the policy used by IPsec for handling a packet.</p>
 <dl>
-<dt><code>&#8211;dir</code> {<code>in</code>|<code>out</code>}</dt>
+<dt><code>--dir</code> {<code>in</code>|<code>out</code>}</dt>
 <dd>Used to select whether to match the policy used for decapsulation or the policy that will be used for encapsulation. <code>in</code> is valid in the <code>PREROUTING, INPUT and FORWARD</code> chains, <code>out</code> is valid in the <code>POSTROUTING, OUTPUT and FORWARD</code> chains.</dd>
-<dt><code>&#8211;pol</code> {<code>none</code>|<code>ipsec</code>}</dt>
-<dd>Matches if the packet is subject to IPsec processing. <code>&#8211;pol none</code> cannot be combined with <code>&#8211;strict</code>.</dd>
-<dt><code>&#8211;strict</code></dt>
+<dt><code>--pol</code> {<code>none</code>|<code>ipsec</code>}</dt>
+<dd>Matches if the packet is subject to IPsec processing. <code>--pol none</code> cannot be combined with <code>--strict</code>.</dd>
+<dt><code>--strict</code></dt>
 <dd>Selects whether to match the exact policy or match if any rule of the policy matches the given policy.</dd></dl>
-<p> For each policy element that is to be described, one can use one or more of the following options. When <code>&#8211;strict</code> is in effect, at least one must be used per element.</p>
+<p> For each policy element that is to be described, one can use one or more of the following options. When <code>--strict</code> is in effect, at least one must be used per element.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;reqid</code> <i>id</i></dt>
+<dt>[<code>!</code>] <code>--reqid</code> <i>id</i></dt>
 <dd>Matches the reqid of the policy rule. The reqid can be specified with <code><a href="/docs/linux/man/8-setkey/">setkey</a>(8)</code> using <code>unique:id</code> as level.</dd>
-<dt>[<code>!</code>] <code>&#8211;spi</code> <i>spi</i></dt>
+<dt>[<code>!</code>] <code>--spi</code> <i>spi</i></dt>
 <dd>Matches the SPI of the SA.</dd>
-<dt>[<code>!</code>] <code>&#8211;proto</code> {<code>ah</code>|<code>esp</code>|<code>ipcomp</code>}</dt>
+<dt>[<code>!</code>] <code>--proto</code> {<code>ah</code>|<code>esp</code>|<code>ipcomp</code>}</dt>
 <dd>Matches the encapsulation protocol.</dd>
-<dt>[<code>!</code>] <code>&#8211;mode</code> {<code>tunnel</code>|<code>transport</code>}</dt>
+<dt>[<code>!</code>] <code>--mode</code> {<code>tunnel</code>|<code>transport</code>}</dt>
 <dd>Matches the encapsulation mode.</dd>
-<dt>[<code>!</code>] <code>&#8211;tunnel-src</code> <i>addr</i>[<code>/</code><i>mask</i>]</dt>
-<dd>Matches the source end-point address of a tunnel mode SA. Only valid with <code>&#8211;mode tunnel</code>.</dd>
-<dt>[<code>!</code>] <code>&#8211;tunnel-dst</code> <i>addr</i>[<code>/</code><i>mask</i>]</dt>
-<dd>Matches the destination end-point address of a tunnel mode SA. Only valid with <code>&#8211;mode tunnel</code>.</dd>
-<dt><code>&#8211;next</code></dt>
-<dd>Start the next element in the policy specification. Can only be used with <code>&#8211;strict</code>.</dd></dl>
+<dt>[<code>!</code>] <code>--tunnel-src</code> <i>addr</i>[<code>/</code><i>mask</i>]</dt>
+<dd>Matches the source end-point address of a tunnel mode SA. Only valid with <code>--mode tunnel</code>.</dd>
+<dt>[<code>!</code>] <code>--tunnel-dst</code> <i>addr</i>[<code>/</code><i>mask</i>]</dt>
+<dd>Matches the destination end-point address of a tunnel mode SA. Only valid with <code>--mode tunnel</code>.</dd>
+<dt><code>--next</code></dt>
+<dd>Start the next element in the policy specification. Can only be used with <code>--strict</code>.</dd></dl>
 <h3>quota</h3>
 <p>Implements network quotas by decrementing a byte counter with each packet. The condition matches until the byte counter reaches zero. Behavior is reversed with negation (i.e. the condition does not match until the byte counter reaches zero).</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;quota</code> <i>bytes</i></dt>
+<dt>[<code>!</code>] <code>--quota</code> <i>bytes</i></dt>
 <dd>The quota in bytes.</dd></dl>
 <h3>rateest</h3>
 <p>The rate estimator can match on estimated rates as collected by the RATEEST target. It supports matching on absolute bps/pps values, comparing two rate estimators and matching on the difference between two rate estimators. </p>
@@ -636,33 +623,27 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <dd>(<code>rateest1</code> minus <code>rateest-bps1</code>) <i>operator</i> (<code>rateest2</code> minus <code>rateest-bps2</code>)</dd>
 <dt>&bull;</dt>
 <dd>(<code>rateest1</code> minus <code>rateest-pps1</code>) <i>operator</i> (<code>rateest2</code> minus <code>rateest-pps2</code>)</dd>
-<dt><code>&#8211;rateest-delta</code></dt>
+<dt><code>--rateest-delta</code></dt>
 <dd>For each estimator (either absolute or relative mode), calculate the difference between the estimator-determined flow rate and the static value chosen with the BPS/PPS options. If the flow rate is higher than the specified BPS/PPS, 0 will be used instead of a negative value. In other words, &quot;max(0, rateest#_rate &#8211; rateest#_bps)&quot; is used.</dd>
-<dt>[<code>!</code>] <code>&#8211;rateest-lt</code></dt>
+<dt>[<code>!</code>] <code>--rateest-lt</code></dt>
 <dd>Match if rate is less than given rate/estimator.</dd>
-<dt>[<code>!</code>] <code>&#8211;rateest-gt</code></dt>
+<dt>[<code>!</code>] <code>--rateest-gt</code></dt>
 <dd>Match if rate is greater than given rate/estimator.</dd>
-<dt>[<code>!</code>] <code>&#8211;rateest-eq</code></dt>
+<dt>[<code>!</code>] <code>--rateest-eq</code></dt>
 <dd>Match if rate is equal to given rate/estimator.</dd></dl>
 <p> In the so-called &quot;absolute mode&quot;, only one rate estimator is used and compared against a static value, while in &quot;relative mode&quot;, two rate estimators are compared against another.</p>
 <dl>
-<dt><code>&#8211;rateest</code> <i>name</i></dt>
+<dt><code>--rateest</code> <i>name</i></dt>
 <dd>Name of the one rate estimator for absolute mode.</dd>
-<dt><code>&#8211;rateest1</code> <i>name</i></dt>
-<dd>
-</dd><dt><code>&#8211;rateest2</code> <i>name</i></dt>
+<dt><code>--rateest1</code> <i>name</i></dt>
+<dt><code>--rateest2</code> <i>name</i></dt>
 <dd>The names of the two rate estimators for relative mode.</dd>
-<dt><code>&#8211;rateest-bps</code> [<i>value</i>]</dt>
-<dd>
-</dd><dt><code>&#8211;rateest-pps</code> [<i>value</i>]</dt>
-<dd>
-</dd><dt><code>&#8211;rateest-bps1</code> [<i>value</i>]</dt>
-<dd>
-</dd><dt><code>&#8211;rateest-bps2</code> [<i>value</i>]</dt>
-<dd>
-</dd><dt><code>&#8211;rateest-pps1</code> [<i>value</i>]</dt>
-<dd>
-</dd><dt><code>&#8211;rateest-pps2</code> [<i>value</i>]</dt>
+<dt><code>--rateest-bps</code> [<i>value</i>]</dt>
+<dt><code>--rateest-pps</code> [<i>value</i>]</dt>
+<dt><code>--rateest-bps1</code> [<i>value</i>]</dt>
+<dt><code>--rateest-bps2</code> [<i>value</i>]</dt>
+<dt><code>--rateest-pps1</code> [<i>value</i>]</dt>
+<dt><code>--rateest-pps2</code> [<i>value</i>]</dt>
 <dd>Compare the estimator(s) by bytes or packets per second, and compare against the chosen value. See the above bullet list for which option is to be used in which case. A unit suffix may be used &#8211; available ones are: bit, [kmgt]bit, [KMGT]ibit, Bps, [KMGT]Bps, [KMGT]iBps.</dd></dl>
 <p> Example: This is what can be used to route outgoing data connections from an FTP server over two lines based on the available bandwidth at the time the data connection was started: </p>
 <p> # Estimate outgoing rates </p>
@@ -675,37 +656,37 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>realm (IPv4-specific)</h3>
 <p>This matches the routing realm. Routing realms are used in complex routing setups involving dynamic routing protocols like BGP.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;realm</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
+<dt>[<code>!</code>] <code>--realm</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
 <dd>Matches a given realm number (and optionally mask). If not a number, value can be a named realm from /etc/iproute2/rt_realms (mask can not be used in that case). Both value and mask are four byte unsigned integers and may be specified in decimal, hex (by prefixing with &quot;0x&quot;) or octal (if a leading zero is given).</dd></dl>
 <h3>recent</h3>
 <p>Allows you to dynamically create a list of IP addresses and then match against that list in a few different ways. </p>
 <p> For example, you can create a &quot;badguy&quot; list out of people attempting to connect to port 139 on your firewall and then DROP all future packets from them without considering them. </p>
-<p> <code>&#8211;set</code>, <code>&#8211;rcheck</code>, <code>&#8211;update</code> and <code>&#8211;remove</code> are mutually exclusive.</p>
+<p> <code>--set</code>, <code>--rcheck</code>, <code>--update</code> and <code>--remove</code> are mutually exclusive.</p>
 <dl>
-<dt><code>&#8211;name</code> <i>name</i></dt>
+<dt><code>--name</code> <i>name</i></dt>
 <dd>Specify the list to use for the commands. If no name is given then <code>DEFAULT</code> will be used.</dd>
-<dt>[<code>!</code>] <code>&#8211;set</code></dt>
+<dt>[<code>!</code>] <code>--set</code></dt>
 <dd>This will add the source address of the packet to the list. If the source address is already in the list, this will update the existing entry. This will always return success (or failure if <code>!</code> is passed in).</dd>
-<dt><code>&#8211;rsource</code></dt>
+<dt><code>--rsource</code></dt>
 <dd>Match/save the source address of each packet in the recent list table. This is the default.</dd>
-<dt><code>&#8211;rdest</code></dt>
+<dt><code>--rdest</code></dt>
 <dd>Match/save the destination address of each packet in the recent list table.</dd>
-<dt><code>&#8211;mask</code> <i>netmask</i></dt>
+<dt><code>--mask</code> <i>netmask</i></dt>
 <dd>Netmask that will be applied to this recent list.</dd>
-<dt>[<code>!</code>] <code>&#8211;rcheck</code></dt>
+<dt>[<code>!</code>] <code>--rcheck</code></dt>
 <dd>Check if the source address of the packet is currently in the list.</dd>
-<dt>[<code>!</code>] <code>&#8211;update</code></dt>
-<dd>Like <code>&#8211;rcheck</code>, except it will update the &quot;last seen&quot; timestamp if it matches.</dd>
-<dt>[<code>!</code>] <code>&#8211;remove</code></dt>
+<dt>[<code>!</code>] <code>--update</code></dt>
+<dd>Like <code>--rcheck</code>, except it will update the &quot;last seen&quot; timestamp if it matches.</dd>
+<dt>[<code>!</code>] <code>--remove</code></dt>
 <dd>Check if the source address of the packet is currently in the list and if so that address will be removed from the list and the rule will return true. If the address is not found, false is returned.</dd>
-<dt><code>&#8211;seconds</code> <i>seconds</i></dt>
-<dd>This option must be used in conjunction with one of <code>&#8211;rcheck</code> or <code>&#8211;update</code>. When used, this will narrow the match to only happen when the address is in the list and was seen within the last given number of seconds.</dd>
-<dt><code>&#8211;reap</code></dt>
-<dd>This option can only be used in conjunction with <code>&#8211;seconds</code>. When used, this will cause entries older than the last given number of seconds to be purged.</dd>
-<dt><code>&#8211;hitcount</code> <i>hits</i></dt>
-<dd>This option must be used in conjunction with one of <code>&#8211;rcheck</code> or <code>&#8211;update</code>. When used, this will narrow the match to only happen when the address is in the list and packets had been received greater than or equal to the given value. This option may be used along with <code>&#8211;seconds</code> to create an even narrower match requiring a certain number of hits within a specific time frame. The maximum value for the hitcount parameter is given by the &quot;ip_pkt_list_tot&quot; parameter of the xt_recent kernel module. Exceeding this value on the command line will cause the rule to be rejected.</dd>
-<dt><code>&#8211;rttl</code></dt>
-<dd>This option may only be used in conjunction with one of <code>&#8211;rcheck</code> or <code>&#8211;update</code>. When used, this will narrow the match to only happen when the address is in the list and the TTL of the current packet matches that of the packet which hit the <code>&#8211;set</code> rule. This may be useful if you have problems with people faking their source address in order to DoS you via this module by disallowing others access to your site by sending bogus packets to you.</dd></dl>
+<dt><code>--seconds</code> <i>seconds</i></dt>
+<dd>This option must be used in conjunction with one of <code>--rcheck</code> or <code>--update</code>. When used, this will narrow the match to only happen when the address is in the list and was seen within the last given number of seconds.</dd>
+<dt><code>--reap</code></dt>
+<dd>This option can only be used in conjunction with <code>--seconds</code>. When used, this will cause entries older than the last given number of seconds to be purged.</dd>
+<dt><code>--hitcount</code> <i>hits</i></dt>
+<dd>This option must be used in conjunction with one of <code>--rcheck</code> or <code>--update</code>. When used, this will narrow the match to only happen when the address is in the list and packets had been received greater than or equal to the given value. This option may be used along with <code>--seconds</code> to create an even narrower match requiring a certain number of hits within a specific time frame. The maximum value for the hitcount parameter is given by the &quot;ip_pkt_list_tot&quot; parameter of the xt_recent kernel module. Exceeding this value on the command line will cause the rule to be rejected.</dd>
+<dt><code>--rttl</code></dt>
+<dd>This option may only be used in conjunction with one of <code>--rcheck</code> or <code>--update</code>. When used, this will narrow the match to only happen when the address is in the list and the TTL of the current packet matches that of the packet which hit the <code>--set</code> rule. This may be useful if you have problems with people faking their source address in order to DoS you via this module by disallowing others access to your site by sending bogus packets to you.</dd></dl>
 <p> Examples:</p>
 <dl>
 <dd>iptables -A FORWARD -m recent &#8211;name badguy &#8211;rcheck &#8211;seconds 60 -j DROP</dd>
@@ -715,7 +696,7 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <dl>
 <dt><code>echo +</code><i>addr</i><code> &gt;/proc/net/xt_recent/DEFAULT</code></dt>
 <dd>to add <i>addr</i> to the DEFAULT list</dd>
-<dt><code>echo &#8211;</code><i>addr</i><code> &gt;/proc/net/xt_recent/DEFAULT</code></dt>
+<dt><code>echo --</code><i>addr</i><code> &gt;/proc/net/xt_recent/DEFAULT</code></dt>
 <dd>to remove <i>addr</i> from the DEFAULT list</dd>
 <dt><code>echo / &gt;/proc/net/xt_recent/DEFAULT</code></dt>
 <dd>to flush the DEFAULT list (remove all entries).</dd></dl>
@@ -736,13 +717,13 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>rpfilter</h3>
 <p>Performs a reverse path filter test on a packet. If a reply to the packet would be sent via the same interface that the packet arrived on, the packet will match. Note that, unlike the in-kernel rp_filter, packets protected by IPSec are not treated specially. Combine this match with the policy match if you want this. Also, packets arriving via the loopback interface are always permitted. This match can only be used in the PREROUTING chain of the raw or mangle table.</p>
 <dl>
-<dt><code>&#8211;loose</code></dt>
+<dt><code>--loose</code></dt>
 <dd>Used to specify that the reverse path filter test should match even if the selected output device is not the expected one.</dd>
-<dt><code>&#8211;validmark</code></dt>
+<dt><code>--validmark</code></dt>
 <dd>Also use the packets&#8217; nfmark value when performing the reverse path route lookup.</dd>
-<dt><code>&#8211;accept-local</code></dt>
+<dt><code>--accept-local</code></dt>
 <dd>This will permit packets arriving from the network with a source address that is also assigned to the local machine.</dd>
-<dt><code>&#8211;invert</code></dt>
+<dt><code>--invert</code></dt>
 <dd>This will invert the sense of the match. Instead of matching packets that passed the reverse path filter test, match those that have failed it.</dd></dl>
 <p> Example to log and drop packets failing the reverse path filter test: </p>
 <p> iptables -t raw -N RPFILTER </p>
@@ -755,26 +736,24 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>rt (IPv6-specific)</h3>
 <p>Match on IPv6 routing header</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;rt-type</code> <i>type</i></dt>
+<dt>[<code>!</code>] <code>--rt-type</code> <i>type</i></dt>
 <dd>Match the type (numeric).</dd>
-<dt>[<code>!</code>] <code>&#8211;rt-segsleft</code> <i>num</i>[<code>:</code><i>num</i>]</dt>
+<dt>[<code>!</code>] <code>--rt-segsleft</code> <i>num</i>[<code>:</code><i>num</i>]</dt>
 <dd>Match the `segments left&#8217; field (range).</dd>
-<dt>[<code>!</code>] <code>&#8211;rt-len</code> <i>length</i></dt>
+<dt>[<code>!</code>] <code>--rt-len</code> <i>length</i></dt>
 <dd>Match the length of this header.</dd>
-<dt><code>&#8211;rt-0-res</code></dt>
+<dt><code>--rt-0-res</code></dt>
 <dd>Match the reserved field, too (type=0)</dd>
-<dt><code>&#8211;rt-0-addrs</code> <i>addr</i>[<code>,</code><i>addr</i>&#8230;]</dt>
+<dt><code>--rt-0-addrs</code> <i>addr</i>[<code>,</code><i>addr</i>&#8230;]</dt>
 <dd>Match type=0 addresses (list).</dd>
-<dt><code>&#8211;rt-0-not-strict</code></dt>
+<dt><code>--rt-0-not-strict</code></dt>
 <dd>List of type=0 addresses is not a strict list.</dd></dl>
 <h3>sctp</h3>
 <p>This module matches Stream Control Transmission Protocol headers.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;source-port</code>,<code>&#8211;sport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
-<dd>
-</dd><dt>[<code>!</code>] <code>&#8211;destination-port</code>,<code>&#8211;dport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
-<dd>
-</dd><dt>[<code>!</code>] <code>&#8211;chunk-types</code> {<code>all</code>|<code>any</code>|<code>only</code>} <i>chunktype</i>[<code>:</code><i>flags</i>] [&#8230;]</dt>
+<dt>[<code>!</code>] <code>--source-port</code>,<code>--sport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
+<dt>[<code>!</code>] <code>--destination-port</code>,<code>--dport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
+<dt>[<code>!</code>] <code>--chunk-types</code> {<code>all</code>|<code>any</code>|<code>only</code>} <i>chunktype</i>[<code>:</code><i>flags</i>] [&#8230;]</dt>
 <dd>The flag letter in upper case indicates that the flag is to match if set, in the lower case indicates to match if unset. </dd>
 <p> Chunk types: DATA INIT INIT_ACK SACK HEARTBEAT HEARTBEAT_ACK ABORT SHUTDOWN SHUTDOWN_ACK ERROR COOKIE_ECHO COOKIE_ACK ECN_ECNE ECN_CWR SHUTDOWN_COMPLETE ASCONF ASCONF_ACK FORWARD_TSN </p>
 <p> chunk type available flags<br/>
@@ -789,43 +768,43 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>set</h3>
 <p>This module matches IP sets which can be defined by <a href="/docs/linux/man/8-ipset/">ipset</a>(8).</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;match-set</code> <i>setname</i> <i>flag</i>[<code>,</code><i>flag</i>]&#8230;</dt>
+<dt>[<code>!</code>] <code>--match-set</code> <i>setname</i> <i>flag</i>[<code>,</code><i>flag</i>]&#8230;</dt>
 <dd>where flags are the comma separated list of <code>src</code> and/or <code>dst</code> specifications and there can be no more than six of them. Hence the command</dd>
 <dd>&nbsp;iptables -A FORWARD -m set &#8211;match-set test src,dst</dd>
 <dd>will match packets, for which (if the set type is ipportmap) the source address and destination port pair can be found in the specified set. If the set type of the specified set is single dimension (for example ipmap), then the command will match packets for which the source address can be found in the specified set.</dd>
-<dt><code>&#8211;return-nomatch</code></dt>
-<dd>If the <code>&#8211;return-nomatch</code> option is specified and the set type supports the <code>nomatch</code> flag, then the matching is reversed: a match with an element flagged with <code>nomatch</code> returns <code>true</code>, while a match with a plain element returns <code>false</code>.</dd>
-<dt><code>!</code> <code>&#8211;update-counters</code></dt>
-<dd>If the <code>&#8211;update-counters</code> flag is negated, then the packet and byte counters of the matching element in the set won&#8217;t be updated. Default the packet and byte counters are updated.</dd>
-<dt><code>!</code> <code>&#8211;update-subcounters</code></dt>
-<dd>If the <code>&#8211;update-subcounters</code> flag is negated, then the packet and byte counters of the matching element in the member set of a list type of set won&#8217;t be updated. Default the packet and byte counters are updated.</dd>
-<dt>[<code>!</code>] <code>&#8211;packets-eq</code> <i>value</i></dt>
+<dt><code>--return-nomatch</code></dt>
+<dd>If the <code>--return-nomatch</code> option is specified and the set type supports the <code>nomatch</code> flag, then the matching is reversed: a match with an element flagged with <code>nomatch</code> returns <code>true</code>, while a match with a plain element returns <code>false</code>.</dd>
+<dt><code>!</code> <code>--update-counters</code></dt>
+<dd>If the <code>--update-counters</code> flag is negated, then the packet and byte counters of the matching element in the set won&#8217;t be updated. Default the packet and byte counters are updated.</dd>
+<dt><code>!</code> <code>--update-subcounters</code></dt>
+<dd>If the <code>--update-subcounters</code> flag is negated, then the packet and byte counters of the matching element in the member set of a list type of set won&#8217;t be updated. Default the packet and byte counters are updated.</dd>
+<dt>[<code>!</code>] <code>--packets-eq</code> <i>value</i></dt>
 <dd>If the packet is matched an element in the set, match only if the packet counter of the element matches the given value too.</dd>
-<dt><code>&#8211;packets-lt</code> <i>value</i></dt>
+<dt><code>--packets-lt</code> <i>value</i></dt>
 <dd>If the packet is matched an element in the set, match only if the packet counter of the element is less than the given value as well.</dd>
-<dt><code>&#8211;packets-gt</code> <i>value</i></dt>
+<dt><code>--packets-gt</code> <i>value</i></dt>
 <dd>If the packet is matched an element in the set, match only if the packet counter of the element is greater than the given value as well.</dd>
-<dt>[<code>!</code>] <code>&#8211;bytes-eq</code> <i>value</i></dt>
+<dt>[<code>!</code>] <code>--bytes-eq</code> <i>value</i></dt>
 <dd>If the packet is matched an element in the set, match only if the byte counter of the element matches the given value too.</dd>
-<dt><code>&#8211;bytes-lt</code> <i>value</i></dt>
+<dt><code>--bytes-lt</code> <i>value</i></dt>
 <dd>If the packet is matched an element in the set, match only if the byte counter of the element is less than the given value as well.</dd>
-<dt><code>&#8211;bytes-gt</code> <i>value</i></dt>
+<dt><code>--bytes-gt</code> <i>value</i></dt>
 <dd>If the packet is matched an element in the set, match only if the byte counter of the element is greater than the given value as well.</dd></dl>
 <p> The packet and byte counters related options and flags are ignored when the set was defined without counter support. </p>
-<p> The option <code>&#8211;match-set</code> can be replaced by <code>&#8211;set</code> if that does not clash with an option of other extensions. </p>
+<p> The option <code>--match-set</code> can be replaced by <code>--set</code> if that does not clash with an option of other extensions. </p>
 <p> Use of -m set requires that ipset kernel support is provided, which, for standard kernels, is the case since Linux 2.6.39.</p>
 <h3>socket</h3>
 <p>This matches if an open TCP/UDP socket can be found by doing a socket lookup on the packet. It matches if there is an established or non-zero bound listening socket (possibly with a non-local address). The lookup is performed using the <code>packet</code> tuple of TCP/UDP packets, or the original TCP/UDP header <code>embedded</code> in an ICMP/ICPMv6 error packet.</p>
 <dl>
-<dt><code>&#8211;transparent</code></dt>
+<dt><code>--transparent</code></dt>
 <dd>Ignore non-transparent sockets.</dd>
-<dt><code>&#8211;nowildcard</code></dt>
+<dt><code>--nowildcard</code></dt>
 <dd>Do not ignore sockets bound to &#8216;any&#8217; address. The socket match won&#8217;t accept zero-bound listeners by default, since then local services could intercept traffic that would otherwise be forwarded. This option therefore has security implications when used to match traffic being forwarded to redirect such packets to local machine with policy routing. When using the socket match to implement fully transparent proxies bound to non-local addresses it is recommended to use the &#8211;transparent option instead.</dd></dl>
 <p> Example (assuming packets with mark 1 are delivered locally):</p>
 <dl>
 <dd>-t mangle -A PREROUTING -m socket &#8211;transparent -j MARK &#8211;set-mark 1</dd>
-<dt><code>&#8211;restore-skmark</code></dt>
-<dd>Set the packet mark to the matching socket&#8217;s mark. Can be combined with the <code>&#8211;transparent</code> and <code>&#8211;nowildcard</code> options to restrict the sockets to be matched when restoring the packet mark.</dd></dl>
+<dt><code>--restore-skmark</code></dt>
+<dd>Set the packet mark to the matching socket&#8217;s mark. Can be combined with the <code>--transparent</code> and <code>--nowildcard</code> options to restrict the sockets to be matched when restoring the packet mark.</dd></dl>
 <p> Example: An application opens 2 transparent (<code>IP_TRANSPARENT</code>) sockets and sets a mark on them with <code>SO_MARK</code> socket option. We can filter matching packets:</p>
 <dl>
 <dd>-t mangle -I PREROUTING -m socket &#8211;transparent &#8211;restore-skmark -j action</dd>
@@ -834,84 +813,81 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>state</h3>
 <p>The &quot;state&quot; extension is a subset of the &quot;conntrack&quot; module. &quot;state&quot; allows access to the connection tracking state for this packet.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;state</code> <i>state</i></dt>
+<dt>[<code>!</code>] <code>--state</code> <i>state</i></dt>
 <dd>Where state is a comma separated list of the connection states to match. Only a subset of the states unterstood by &quot;conntrack&quot; are recognized: <code>INVALID</code>, <code>ESTABLISHED</code>, <code>NEW</code>, <code>RELATED</code> or <code>UNTRACKED</code>. For their description, see the &quot;conntrack&quot; heading in this manpage.</dd></dl>
 <h3>statistic</h3>
-<p>This module matches packets based on some statistic condition. It supports two distinct modes settable with the <code>&#8211;mode</code> option. </p>
+<p>This module matches packets based on some statistic condition. It supports two distinct modes settable with the <code>--mode</code> option. </p>
 <p> Supported options:</p>
 <dl>
-<dt><code>&#8211;mode</code> <i>mode</i></dt>
+<dt><code>--mode</code> <i>mode</i></dt>
 <dd>Set the matching mode of the matching rule, supported modes are <code>random</code> and <code>nth. </code></dd>
-<dt>[<code>!</code>] <code>&#8211;probability</code> <i>p</i></dt>
+<dt>[<code>!</code>] <code>--probability</code> <i>p</i></dt>
 <dd>Set the probability for a packet to be randomly matched. It only works with the <code>random</code> mode. <i>p</i> must be within 0.0 and 1.0. The supported granularity is in 1/2147483648th increments.</dd>
-<dt>[<code>!</code>] <code>&#8211;every</code> <i>n</i></dt>
-<dd>Match one packet every nth packet. It works only with the <code>nth</code> mode (see also the <code>&#8211;packet</code> option).</dd>
-<dt><code>&#8211;packet</code> <i>p</i></dt>
+<dt>[<code>!</code>] <code>--every</code> <i>n</i></dt>
+<dd>Match one packet every nth packet. It works only with the <code>nth</code> mode (see also the <code>--packet</code> option).</dd>
+<dt><code>--packet</code> <i>p</i></dt>
 <dd>Set the initial counter value (0 &lt;= p &lt;= n-1, default 0) for the <code>nth </code> mode.</dd></dl>
 <h3>string</h3>
 <p>This module matches a given string by using some pattern matching strategy. It requires a linux kernel &gt;= 2.6.14.</p>
 <dl>
-<dt><code>&#8211;algo</code> {<code>bm</code>|<code>kmp</code>}</dt>
+<dt><code>--algo</code> {<code>bm</code>|<code>kmp</code>}</dt>
 <dd>Select the pattern matching strategy. (bm = Boyer-Moore, kmp = Knuth-Pratt-Morris)</dd>
-<dt><code>&#8211;from</code> <i>offset</i></dt>
+<dt><code>--from</code> <i>offset</i></dt>
 <dd>Set the offset from which it starts looking for any matching. If not passed, default is 0.</dd>
-<dt><code>&#8211;to</code> <i>offset</i></dt>
+<dt><code>--to</code> <i>offset</i></dt>
 <dd>Set the offset up to which should be scanned. That is, byte <i>offset</i>-1 (counting from 0) is the last one that is scanned. If not passed, default is the packet size.</dd>
-<dt>[<code>!</code>] <code>&#8211;string</code> <i>pattern</i></dt>
+<dt>[<code>!</code>] <code>--string</code> <i>pattern</i></dt>
 <dd>Matches the given pattern.</dd>
-<dt>[<code>!</code>] <code>&#8211;hex-string</code> <i>pattern</i></dt>
+<dt>[<code>!</code>] <code>--hex-string</code> <i>pattern</i></dt>
 <dd>Matches the given pattern in hex notation.</dd>
-<dt><code>&#8211;icase</code></dt>
+<dt><code>--icase</code></dt>
 <dd>Ignore case when searching.</dd>
 <dt>Examples:</dt>
-<dd>
-</dd><dd># The string pattern can be used for simple text characters.<br/>
+<dd># The string pattern can be used for simple text characters.<br/>
  iptables -A INPUT -p tcp &#8211;dport 80 -m string &#8211;algo bm &#8211;string &#8216;GET /index.html&#8217; -j LOG</dd>
 <dd># The hex string pattern can be used for non-printable characters, like |0D 0A| or |0D0A|.<br/>
  iptables -p udp &#8211;dport 53 -m string &#8211;algo bm &#8211;from 40 &#8211;to 57 &#8211;hex-string &#8216;|03|www|09|netfilter|03|org|00|&#8217;</dd></dl>
 <h3>tcp</h3>
 <p>These extensions can be used if `&#8211;protocol tcp&#8217; is specified. It provides the following options:</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;source-port</code>,<code>&#8211;sport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
-<dd>Source port or port range specification. This can either be a service name or a port number. An inclusive range can also be specified, using the format <i>first</i><code>:</code><i>last</i>. If the first port is omitted, &quot;0&quot; is assumed; if the last is omitted, &quot;65535&quot; is assumed. The flag <code>&#8211;sport</code> is a convenient alias for this option.</dd>
-<dt>[<code>!</code>] <code>&#8211;destination-port</code>,<code>&#8211;dport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
-<dd>Destination port or port range specification. The flag <code>&#8211;dport</code> is a convenient alias for this option.</dd>
-<dt>[<code>!</code>] <code>&#8211;tcp-flags</code> <i>mask</i> <i>comp</i></dt>
+<dt>[<code>!</code>] <code>--source-port</code>,<code>--sport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
+<dd>Source port or port range specification. This can either be a service name or a port number. An inclusive range can also be specified, using the format <i>first</i><code>:</code><i>last</i>. If the first port is omitted, &quot;0&quot; is assumed; if the last is omitted, &quot;65535&quot; is assumed. The flag <code>--sport</code> is a convenient alias for this option.</dd>
+<dt>[<code>!</code>] <code>--destination-port</code>,<code>--dport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
+<dd>Destination port or port range specification. The flag <code>--dport</code> is a convenient alias for this option.</dd>
+<dt>[<code>!</code>] <code>--tcp-flags</code> <i>mask</i> <i>comp</i></dt>
 <dd>Match when the TCP flags are as specified. The first argument <i>mask</i> is the flags which we should examine, written as a comma-separated list, and the second argument <i>comp</i> is a comma-separated list of flags which must be set. Flags are: <code>SYN ACK FIN RST URG PSH ALL NONE</code>. Hence the command </dd>
 <pre> iptables -A FORWARD -p tcp --tcp-flags SYN,ACK,FIN,RST SYN</pre>
 <p>will only match packets with the SYN flag set, and the ACK, FIN and RST flags unset.</p>
-<dt>[<code>!</code>] <code>&#8211;syn</code></dt>
-<dd>Only match TCP packets with the SYN bit set and the ACK,RST and FIN bits cleared. Such packets are used to request TCP connection initiation; for example, blocking such packets coming in an interface will prevent incoming TCP connections, but outgoing TCP connections will be unaffected. It is equivalent to <code>&#8211;tcp-flags SYN,RST,ACK,FIN SYN</code>. If the &quot;!&quot; flag precedes the &quot;&#8211;syn&quot;, the sense of the option is inverted.</dd>
-<dt>[<code>!</code>] <code>&#8211;tcp-option</code> <i>number</i></dt>
+<dt>[<code>!</code>] <code>--syn</code></dt>
+<dd>Only match TCP packets with the SYN bit set and the ACK,RST and FIN bits cleared. Such packets are used to request TCP connection initiation; for example, blocking such packets coming in an interface will prevent incoming TCP connections, but outgoing TCP connections will be unaffected. It is equivalent to <code>--tcp-flags SYN,RST,ACK,FIN SYN</code>. If the &quot;!&quot; flag precedes the &quot;&#8211;syn&quot;, the sense of the option is inverted.</dd>
+<dt>[<code>!</code>] <code>--tcp-option</code> <i>number</i></dt>
 <dd>Match if TCP option set.</dd></dl>
 <h3>tcpmss</h3>
 <p>This matches the TCP MSS (maximum segment size) field of the TCP header. You can only use this on TCP SYN or SYN/ACK packets, since the MSS is only negotiated during the TCP handshake at connection startup time.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;mss</code> <i>value</i>[<code>:</code><i>value</i>]</dt>
+<dt>[<code>!</code>] <code>--mss</code> <i>value</i>[<code>:</code><i>value</i>]</dt>
 <dd>Match a given TCP MSS value or range. If a range is given, the second <i>value</i> must be greater than or equal to the first <i>value</i>.</dd></dl>
 <h3>time</h3>
 <p>This matches if the packet arrival time/date is within a given range. All options are optional, but are ANDed when specified. All times are interpreted as UTC by default.</p>
 <dl>
-<dt><code>&#8211;datestart</code> <i>YYYY</i>[<code>&#8211;</code><i>MM</i>[<code>&#8211;</code><i>DD</i>[<code>T</code><i>hh</i>[<code>:</code><i>mm</i>[<code>:</code><i>ss</i>]]]]]</dt>
-<dd>
-</dd><dt><code>&#8211;datestop</code> <i>YYYY</i>[<code>&#8211;</code><i>MM</i>[<code>&#8211;</code><i>DD</i>[<code>T</code><i>hh</i>[<code>:</code><i>mm</i>[<code>:</code><i>ss</i>]]]]]</dt>
+<dt><code>--datestart</code> <i>YYYY</i>[<code>--</code><i>MM</i>[<code>--</code><i>DD</i>[<code>T</code><i>hh</i>[<code>:</code><i>mm</i>[<code>:</code><i>ss</i>]]]]]</dt>
+<dt><code>--datestop</code> <i>YYYY</i>[<code>--</code><i>MM</i>[<code>--</code><i>DD</i>[<code>T</code><i>hh</i>[<code>:</code><i>mm</i>[<code>:</code><i>ss</i>]]]]]</dt>
 <dd>Only match during the given time, which must be in ISO 8601 &quot;T&quot; notation. The possible time range is 1970-01-01T00:00:00 to 2038-01-19T04:17:07.</dd>
 <dd>If &#8211;datestart or &#8211;datestop are not specified, it will default to 1970-01-01 and 2038-01-19, respectively.</dd>
-<dt><code>&#8211;timestart</code> <i>hh</i><code>:</code><i>mm</i>[<code>:</code><i>ss</i>]</dt>
-<dd>
-</dd><dt><code>&#8211;timestop</code> <i>hh</i><code>:</code><i>mm</i>[<code>:</code><i>ss</i>]</dt>
+<dt><code>--timestart</code> <i>hh</i><code>:</code><i>mm</i>[<code>:</code><i>ss</i>]</dt>
+<dt><code>--timestop</code> <i>hh</i><code>:</code><i>mm</i>[<code>:</code><i>ss</i>]</dt>
 <dd>Only match during the given daytime. The possible time range is 00:00:00 to 23:59:59. Leading zeroes are allowed (e.g. &quot;06:03&quot;) and correctly interpreted as base-10.</dd>
-<dt>[<code>!</code>] <code>&#8211;monthdays</code> <i>day</i>[<code>,</code><i>day</i>&#8230;]</dt>
+<dt>[<code>!</code>] <code>--monthdays</code> <i>day</i>[<code>,</code><i>day</i>&#8230;]</dt>
 <dd>Only match on the given days of the month. Possible values are <code>1</code> to <code>31</code>. Note that specifying <code>31</code> will of course not match on months which do not have a 31st day; the same goes for 28- or 29-day February.</dd>
-<dt>[<code>!</code>] <code>&#8211;weekdays</code> <i>day</i>[<code>,</code><i>day</i>&#8230;]</dt>
+<dt>[<code>!</code>] <code>--weekdays</code> <i>day</i>[<code>,</code><i>day</i>&#8230;]</dt>
 <dd>Only match on the given weekdays. Possible values are <code>Mon</code>, <code>Tue</code>, <code>Wed</code>, <code>Thu</code>, <code>Fri</code>, <code>Sat</code>, <code>Sun</code>, or values from <code>1</code> to <code>7</code>, respectively. You may also use two-character variants (<code>Mo</code>, <code>Tu</code>, etc.).</dd>
-<dt><code>&#8211;contiguous</code></dt>
-<dd>When <code>&#8211;timestop</code> is smaller than <code>&#8211;timestart</code> value, match this as a single time period instead distinct intervals. See EXAMPLES.</dd>
-<dt><code>&#8211;kerneltz</code></dt>
+<dt><code>--contiguous</code></dt>
+<dd>When <code>--timestop</code> is smaller than <code>--timestart</code> value, match this as a single time period instead distinct intervals. See EXAMPLES.</dd>
+<dt><code>--kerneltz</code></dt>
 <dd>Use the kernel timezone instead of UTC to determine whether a packet meets the time regulations.</dd></dl>
 <p> About kernel timezones: Linux keeps the system time in UTC, and always does so. On boot, system time is initialized from a referential time source. Where this time source has no timezone information, such as the x86 CMOS RTC, UTC will be assumed. If the time source is however not in UTC, userspace should provide the correct system time and timezone to the kernel once it has the information. </p>
 <p> Local time is a feature on top of the (timezone independent) system time. Each process has its own idea of local time, specified via the TZ environment variable. The kernel also has its own timezone offset variable. The TZ userspace environment variable specifies how the UTC-based system time is displayed, e.g. when you run <a href="/docs/linux/man/1-date/">date</a>(1), or what you see on your desktop clock. The TZ string may resolve to different offsets at different dates, which is what enables the automatic time-jumping in userspace. when DST changes. The kernel&#8217;s timezone offset variable is used when it has to convert between non-UTC sources, such as FAT filesystems, to UTC (since the latter is what the rest of the system uses). </p>
-<p> The caveat with the kernel timezone is that Linux distributions may ignore to set the kernel timezone, and instead only set the system time. Even if a particular distribution does set the timezone at boot, it is usually does not keep the kernel timezone offset &#8211; which is what changes on DST &#8211; up to date. ntpd will not touch the kernel timezone, so running it will not resolve the issue. As such, one may encounter a timezone that is always +0000, or one that is wrong half of the time of the year. As such, <code>using &#8211;kerneltz is highly discouraged.</code> </p>
+<p> The caveat with the kernel timezone is that Linux distributions may ignore to set the kernel timezone, and instead only set the system time. Even if a particular distribution does set the timezone at boot, it is usually does not keep the kernel timezone offset &#8211; which is what changes on DST &#8211; up to date. ntpd will not touch the kernel timezone, so running it will not resolve the issue. As such, one may encounter a timezone that is always +0000, or one that is wrong half of the time of the year. As such, <code>using --kerneltz is highly discouraged.</code> </p>
 <p> EXAMPLES. To match on weekends, use:</p>
 <dl>
 <dd>-m time &#8211;weekdays Sa,Su</dd></dl>
@@ -934,23 +910,23 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>tos</h3>
 <p>This module matches the 8-bit Type of Service field in the IPv4 header (i.e. including the &quot;Precedence&quot; bits) or the (also 8-bit) Priority field in the IPv6 header.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;tos</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
+<dt>[<code>!</code>] <code>--tos</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
 <dd>Matches packets with the given TOS mark value. If a mask is specified, it is logically ANDed with the TOS mark before the comparison.</dd>
-<dt>[<code>!</code>] <code>&#8211;tos</code> <i>symbol</i></dt>
+<dt>[<code>!</code>] <code>--tos</code> <i>symbol</i></dt>
 <dd>You can specify a symbolic name when using the tos match for IPv4. The list of recognized TOS names can be obtained by calling iptables with <code>-m tos -h</code>. Note that this implies a mask of 0x3F, i.e. all but the ECN bits.</dd></dl>
 <h3>ttl (IPv4-specific)</h3>
 <p>This module matches the time to live field in the IP header.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;ttl-eq</code> <i>ttl</i></dt>
+<dt>[<code>!</code>] <code>--ttl-eq</code> <i>ttl</i></dt>
 <dd>Matches the given TTL value.</dd>
-<dt><code>&#8211;ttl-gt</code> <i>ttl</i></dt>
+<dt><code>--ttl-gt</code> <i>ttl</i></dt>
 <dd>Matches if TTL is greater than the given TTL value.</dd>
-<dt><code>&#8211;ttl-lt</code> <i>ttl</i></dt>
+<dt><code>--ttl-lt</code> <i>ttl</i></dt>
 <dd>Matches if TTL is less than the given TTL value.</dd></dl>
 <h3>u32</h3>
 <p>U32 tests whether quantities of up to 4 bytes extracted from a packet have specified values. The specification of what to extract is general enough to find data at given offsets from tcp headers or payloads.</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;u32</code> <i>tests</i></dt>
+<dt>[<code>!</code>] <code>--u32</code> <i>tests</i></dt>
 <dd>The argument amounts to a program in a small language described below.</dd>
 <dd>tests := location &quot;=&quot; value | tests &quot;&amp;&amp;&quot; location &quot;=&quot; value</dd>
 <dd>value := range | value &quot;,&quot; range</dd>
@@ -1015,16 +991,16 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>udp</h3>
 <p>These extensions can be used if `&#8211;protocol udp&#8217; is specified. It provides the following options:</p>
 <dl>
-<dt>[<code>!</code>] <code>&#8211;source-port</code>,<code>&#8211;sport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
-<dd>Source port or port range specification. See the description of the <code>&#8211;source-port</code> option of the TCP extension for details.</dd>
-<dt>[<code>!</code>] <code>&#8211;destination-port</code>,<code>&#8211;dport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
-<dd>Destination port or port range specification. See the description of the <code>&#8211;destination-port</code> option of the TCP extension for details.</dd></dl>
+<dt>[<code>!</code>] <code>--source-port</code>,<code>--sport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
+<dd>Source port or port range specification. See the description of the <code>--source-port</code> option of the TCP extension for details.</dd>
+<dt>[<code>!</code>] <code>--destination-port</code>,<code>--dport</code> <i>port</i>[<code>:</code><i>port</i>]</dt>
+<dd>Destination port or port range specification. See the description of the <code>--destination-port</code> option of the TCP extension for details.</dd></dl>
 <h2>Target Extensions</h2>
 <p>iptables can use extended target modules: the following are included in the standard distribution.</p>
 <h3>Audit</h3>
 <p>This target creates audit records for packets hitting the target. It can be used to record accepted, dropped, and rejected packets. See <a href="/docs/linux/man/8-auditd/">auditd</a>(8) for additional details.</p>
 <dl>
-<dt><code>&#8211;type</code> {<code>accept</code>|<code>drop</code>|<code>reject</code>}</dt>
+<dt><code>--type</code> {<code>accept</code>|<code>drop</code>|<code>reject</code>}</dt>
 <dd>Set type of audit record. Starting with linux-4.12, this option has no effect on generated audit messages anymore. It is still accepted by iptables for compatibility reasons, but ignored.</dd></dl>
 <p> Example:</p>
 <dl>
@@ -1034,102 +1010,102 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>Checksum</h3>
 <p>This target selectively works around broken/old applications. It can only be used in the mangle table.</p>
 <dl>
-<dt><code>&#8211;checksum-fill</code></dt>
+<dt><code>--checksum-fill</code></dt>
 <dd>Compute and fill in the checksum in a packet that lacks a checksum. This is particularly useful, if you need to work around old applications such as dhcp clients, that do not work well with checksum offloads, but don&#8217;t want to disable checksum offload in your device.</dd></dl>
 <h3>Classify</h3>
 <p>This module allows you to set the skb-&gt;priority value (and thus classify the packet into a specific CBQ class).</p>
 <dl>
-<dt><code>&#8211;set-class</code> <i>major</i><code>:</code><i>minor</i></dt>
+<dt><code>--set-class</code> <i>major</i><code>:</code><i>minor</i></dt>
 <dd>Set the major and minor class value. The values are always interpreted as hexadecimal even if no 0x prefix is given.</dd></dl>
 <h3>CLUSTERIP (IPv4-specific)</h3>
 <p>This module allows you to configure a simple cluster of nodes that share a certain IP and MAC address without an explicit load balancer in front of them. Connections are statically distributed between the nodes in this cluster. </p>
 <p> Please note that CLUSTERIP target is considered deprecated in favour of cluster match which is more flexible and not limited to IPv4.</p>
 <dl>
-<dt><code>&#8211;new</code></dt>
+<dt><code>--new</code></dt>
 <dd>Create a new ClusterIP. You always have to set this on the first rule for a given ClusterIP.</dd>
-<dt><code>&#8211;hashmode</code> <i>mode</i></dt>
+<dt><code>--hashmode</code> <i>mode</i></dt>
 <dd>Specify the hashing mode. Has to be one of <code>sourceip</code>, <code>sourceip-sourceport</code>, <code>sourceip-sourceport-destport</code>.</dd>
-<dt><code>&#8211;clustermac</code> <i>mac</i></dt>
+<dt><code>--clustermac</code> <i>mac</i></dt>
 <dd>Specify the ClusterIP MAC address. Has to be a link-layer multicast address</dd>
-<dt><code>&#8211;total-nodes</code> <i>num</i></dt>
+<dt><code>--total-nodes</code> <i>num</i></dt>
 <dd>Number of total nodes within this cluster.</dd>
-<dt><code>&#8211;local-node</code> <i>num</i></dt>
+<dt><code>--local-node</code> <i>num</i></dt>
 <dd>Local node number within this cluster.</dd>
-<dt><code>&#8211;hash-init</code> <i>rnd</i></dt>
+<dt><code>--hash-init</code> <i>rnd</i></dt>
 <dd>Specify the random seed used for hash initialization.</dd></dl>
 <h3>Connmark</h3>
 <p>This module sets the netfilter mark value associated with a connection. The mark is 32 bits wide.</p>
 <dl>
-<dt><code>&#8211;set-xmark</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
+<dt><code>--set-xmark</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
 <dd>Zero out the bits given by <i>mask</i> and XOR <i>value</i> into the ctmark.</dd>
-<dt><code>&#8211;save-mark</code> [<code>&#8211;nfmask</code> <i>nfmask</i>] [<code>&#8211;ctmask</code> <i>ctmask</i>]</dt>
+<dt><code>--save-mark</code> [<code>--nfmask</code> <i>nfmask</i>] [<code>--ctmask</code> <i>ctmask</i>]</dt>
 <dd>Copy the packet mark (nfmark) to the connection mark (ctmark) using the given masks. The new nfmark value is determined as follows:</dd>
 <dd>ctmark = (ctmark &amp; ~ctmask) ^ (nfmark &amp; nfmask)</dd>
 <dd>i.e. <i>ctmask</i> defines what bits to clear and <i>nfmask</i> what bits of the nfmark to XOR into the ctmark. <i>ctmask</i> and <i>nfmask</i> default to 0xFFFFFFFF.</dd>
-<dt><code>&#8211;restore-mark</code> [<code>&#8211;nfmask</code> <i>nfmask</i>] [<code>&#8211;ctmask</code> <i>ctmask</i>]</dt>
+<dt><code>--restore-mark</code> [<code>--nfmask</code> <i>nfmask</i>] [<code>--ctmask</code> <i>ctmask</i>]</dt>
 <dd>Copy the connection mark (ctmark) to the packet mark (nfmark) using the given masks. The new ctmark value is determined as follows:</dd>
 <dd>nfmark = (nfmark &amp; ~<i>nfmask</i>) ^ (ctmark &amp; <i>ctmask</i>);</dd>
 <dd>i.e. <i>nfmask</i> defines what bits to clear and <i>ctmask</i> what bits of the ctmark to XOR into the nfmark. <i>ctmask</i> and <i>nfmask</i> default to 0xFFFFFFFF.</dd>
-<dd><code>&#8211;restore-mark</code> is only valid in the <code>mangle</code> table.</dd></dl>
-<p> The following mnemonics are available for <code>&#8211;set-xmark</code>:</p>
+<dd><code>--restore-mark</code> is only valid in the <code>mangle</code> table.</dd></dl>
+<p> The following mnemonics are available for <code>--set-xmark</code>:</p>
 <dl>
-<dt><code>&#8211;and-mark</code> <i>bits</i></dt>
-<dd>Binary AND the ctmark with <i>bits</i>. (Mnemonic for <code>&#8211;set-xmark 0/</code><i>invbits</i>, where <i>invbits</i> is the binary negation of <i>bits</i>.)</dd>
-<dt><code>&#8211;or-mark</code> <i>bits</i></dt>
-<dd>Binary OR the ctmark with <i>bits</i>. (Mnemonic for <code>&#8211;set-xmark</code> <i>bits</i><code>/</code><i>bits</i>.)</dd>
-<dt><code>&#8211;xor-mark</code> <i>bits</i></dt>
-<dd>Binary XOR the ctmark with <i>bits</i>. (Mnemonic for <code>&#8211;set-xmark</code> <i>bits</i><code>/0</code>.)</dd>
-<dt><code>&#8211;set-mark</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
+<dt><code>--and-mark</code> <i>bits</i></dt>
+<dd>Binary AND the ctmark with <i>bits</i>. (Mnemonic for <code>--set-xmark 0/</code><i>invbits</i>, where <i>invbits</i> is the binary negation of <i>bits</i>.)</dd>
+<dt><code>--or-mark</code> <i>bits</i></dt>
+<dd>Binary OR the ctmark with <i>bits</i>. (Mnemonic for <code>--set-xmark</code> <i>bits</i><code>/</code><i>bits</i>.)</dd>
+<dt><code>--xor-mark</code> <i>bits</i></dt>
+<dd>Binary XOR the ctmark with <i>bits</i>. (Mnemonic for <code>--set-xmark</code> <i>bits</i><code>/0</code>.)</dd>
+<dt><code>--set-mark</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
 <dd>Set the connection mark. If a mask is specified then only those bits set in the mask are modified.</dd>
-<dt><code>&#8211;save-mark</code> [<code>&#8211;mask</code> <i>mask</i>]</dt>
+<dt><code>--save-mark</code> [<code>--mask</code> <i>mask</i>]</dt>
 <dd>Copy the nfmark to the ctmark. If a mask is specified, only those bits are copied.</dd>
-<dt><code>&#8211;restore-mark</code> [<code>&#8211;mask</code> <i>mask</i>]</dt>
+<dt><code>--restore-mark</code> [<code>--mask</code> <i>mask</i>]</dt>
 <dd>Copy the ctmark to the nfmark. If a mask is specified, only those bits are copied. This is only valid in the <code>mangle</code> table.</dd></dl>
 <h3>Connsecmark</h3>
 <p>This module copies security markings from packets to connections (if unlabeled), and from connections back to packets (also only if unlabeled). Typically used in conjunction with SECMARK, it is valid in the <code>security</code> table (for backwards compatibility with older kernels, it is also valid in the <code>mangle</code> table).</p>
 <dl>
-<dt><code>&#8211;save</code></dt>
+<dt><code>--save</code></dt>
 <dd>If the packet has a security marking, copy it to the connection if the connection is not marked.</dd>
-<dt><code>&#8211;restore</code></dt>
+<dt><code>--restore</code></dt>
 <dd>If the packet does not have a security marking, and the connection does, copy the security marking from the connection to the packet. </dd>
 </dl>
 <h3>Ct</h3>
 <p>The CT target sets parameters for a packet or its associated connection. The target attaches a &quot;template&quot; connection tracking entry to the packet, which is then used by the conntrack core when initializing a new ct entry. This target is thus only valid in the &quot;raw&quot; table.</p>
 <dl>
-<dt><code>&#8211;notrack</code></dt>
+<dt><code>--notrack</code></dt>
 <dd>Disables connection tracking for this packet.</dd>
-<dt><code>&#8211;helper</code> <i>name</i></dt>
+<dt><code>--helper</code> <i>name</i></dt>
 <dd>Use the helper identified by <i>name</i> for the connection. This is more flexible than loading the conntrack helper modules with preset ports.</dd>
-<dt><code>&#8211;ctevents</code> <i>event</i>[<code>,</code>&#8230;]</dt>
+<dt><code>--ctevents</code> <i>event</i>[<code>,</code>&#8230;]</dt>
 <dd>Only generate the specified conntrack events for this connection. Possible event types are: <code>new</code>, <code>related</code>, <code>destroy</code>, <code>reply</code>, <code>assured</code>, <code>protoinfo</code>, <code>helper</code>, <code>mark</code> (this refers to the ctmark, not nfmark), <code>natseqinfo</code>, <code>secmark</code> (ctsecmark).</dd>
-<dt><code>&#8211;expevents</code> <i>event</i>[<code>,</code>&#8230;]</dt>
+<dt><code>--expevents</code> <i>event</i>[<code>,</code>&#8230;]</dt>
 <dd>Only generate the specified expectation events for this connection. Possible event types are: <code>new</code>.</dd>
-<dt><code>&#8211;zone-orig</code> {<i>id</i>|<code>mark</code>}</dt>
+<dt><code>--zone-orig</code> {<i>id</i>|<code>mark</code>}</dt>
 <dd>For traffic coming from ORIGINAL direction, assign this packet to zone <i>id</i> and only have lookups done in that zone. If <code>mark</code> is used instead of <i>id</i>, the zone is derived from the packet nfmark.</dd>
-<dt><code>&#8211;zone-reply</code> {<i>id</i>|<code>mark</code>}</dt>
+<dt><code>--zone-reply</code> {<i>id</i>|<code>mark</code>}</dt>
 <dd>For traffic coming from REPLY direction, assign this packet to zone <i>id</i> and only have lookups done in that zone. If <code>mark</code> is used instead of <i>id</i>, the zone is derived from the packet nfmark.</dd>
-<dt><code>&#8211;zone</code> {<i>id</i>|<code>mark</code>}</dt>
+<dt><code>--zone</code> {<i>id</i>|<code>mark</code>}</dt>
 <dd>Assign this packet to zone <i>id</i> and only have lookups done in that zone. If <code>mark</code> is used instead of <i>id</i>, the zone is derived from the packet nfmark. By default, packets have zone 0. This option applies to both directions.</dd>
-<dt><code>&#8211;timeout</code> <i>name</i></dt>
+<dt><code>--timeout</code> <i>name</i></dt>
 <dd>Use the timeout policy identified by <i>name</i> for the connection. This is provides more flexible timeout policy definition than global timeout values available at /proc/sys/net/netfilter/nf_conntrack_*_timeout_*.</dd></dl>
 <h3>Dnat</h3>
 <p>This target is only valid in the <code>nat</code> table, in the <code>PREROUTING</code> and <code>OUTPUT</code> chains, and user-defined chains which are only called from those chains. It specifies that the destination address of the packet should be modified (and all future packets in this connection will also be mangled), and rules should cease being examined. It takes the following options:</p>
 <dl>
-<dt><code>&#8211;to-destination</code> [<i>ipaddr</i>[<code>&#8211;</code><i>ipaddr</i>]][<code>:</code><i>port</i>[<code>&#8211;</code><i>port</i>]]</dt>
+<dt><code>--to-destination</code> [<i>ipaddr</i>[<code>--</code><i>ipaddr</i>]][<code>:</code><i>port</i>[<code>--</code><i>port</i>]]</dt>
 <dd>which can specify a single new destination IP address, an inclusive range of IP addresses. Optionally a port range, if the rule also specifies one of the following protocols: <code>tcp</code>, <code>udp</code>, <code>dccp</code> or <code>sctp</code>. If no port range is specified, then the destination port will never be modified. If no IP address is specified then only the destination port will be modified. In Kernels up to 2.6.10 you can add several &#8211;to-destination options. For those kernels, if you specify more than one destination address, either via an address range or multiple &#8211;to-destination options, a simple round-robin (one after another in cycle) load balancing takes place between these addresses. Later Kernels (&gt;= 2.6.11-rc1) don&#8217;t have the ability to NAT to multiple ranges anymore.</dd>
-<dt><code>&#8211;random</code></dt>
-<dd>If option <code>&#8211;random</code> is used then port mapping will be randomized (kernel &gt;= 2.6.22).</dd>
-<dt><code>&#8211;persistent</code></dt>
+<dt><code>--random</code></dt>
+<dd>If option <code>--random</code> is used then port mapping will be randomized (kernel &gt;= 2.6.22).</dd>
+<dt><code>--persistent</code></dt>
 <dd>Gives a client the same source-/destination-address for each connection. This supersedes the SAME target. Support for persistent mappings is available from 2.6.29-rc2.</dd>
 <dt>IPv6 support available since Linux kernels &gt;= 3.7.</dt>
-<dd></dd></dl>
+</dl>
 <h3>DNPT (IPv6-specific)</h3>
 <p>Provides stateless destination IPv6-to-IPv6 Network Prefix Translation (as described by RFC 6296). </p>
 <p> You have to use this target in the <code>mangle</code> table, not in the <code>nat</code> table. It takes the following options:</p>
 <dl>
-<dt><code>&#8211;src-pfx</code> [<i>prefix/</i><i>length]</dt>
+<dt><code>--src-pfx</code> [<i>prefix/</i><i>length]</dt>
 <dd>Set source prefix that you want to translate and length</dd>
-<dt></i><code>&#8211;dst-pfx</code> [<i>prefix/</i><i>length]</dt>
+<dt></i><code>--dst-pfx</code> [<i>prefix/</i><i>length]</dt>
 <dd>Set destination prefix that you want to use in the translation and length</dd></dl>
 <p> You have to use the SNPT target to undo the translation. Example:</p>
 <dl>
@@ -1142,50 +1118,50 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>Dscp</h3>
 <p>This target alters the value of the DSCP bits within the TOS header of the IPv4 packet. As this manipulates a packet, it can only be used in the mangle table.</p>
 <dl>
-<dt><code>&#8211;set-dscp</code> <i>value</i></dt>
+<dt><code>--set-dscp</code> <i>value</i></dt>
 <dd>Set the DSCP field to a numerical value (can be decimal or hex)</dd>
-<dt><code>&#8211;set-dscp-class</code> <i>class</i></dt>
+<dt><code>--set-dscp-class</code> <i>class</i></dt>
 <dd>Set the DSCP field to a DiffServ class.</dd></dl>
 <h3>ECN (IPv4-specific)</h3>
 <p>This target selectively works around known ECN blackholes. It can only be used in the mangle table.</p>
 <dl>
-<dt><code>&#8211;ecn-tcp-remove</code></dt>
+<dt><code>--ecn-tcp-remove</code></dt>
 <dd>Remove all ECN bits from the TCP header. Of course, it can only be used in conjunction with <code>-p tcp</code>.</dd></dl>
 <h3>HL (IPv6-specific)</h3>
 <p>This is used to modify the Hop Limit field in IPv6 header. The Hop Limit field is similar to what is known as TTL value in IPv4. Setting or incrementing the Hop Limit field can potentially be very dangerous, so it should be avoided at any cost. This target is only valid in <code>mangle</code> table. </p>
 <p> <code>Don&#8217;t ever set or increment the value on packets that leave your local network!</code></p>
 <dl>
-<dt><code>&#8211;hl-set</code> <i>value</i></dt>
+<dt><code>--hl-set</code> <i>value</i></dt>
 <dd>Set the Hop Limit to `value&#8217;.</dd>
-<dt><code>&#8211;hl-dec</code> <i>value</i></dt>
+<dt><code>--hl-dec</code> <i>value</i></dt>
 <dd>Decrement the Hop Limit `value&#8217; times.</dd>
-<dt><code>&#8211;hl-inc</code> <i>value</i></dt>
+<dt><code>--hl-inc</code> <i>value</i></dt>
 <dd>Increment the Hop Limit `value&#8217; times.</dd></dl>
 <h3>Hmark</h3>
 <p>Like MARK, i.e. set the fwmark, but the mark is calculated from hashing packet selector at choice. You have also to specify the mark range and, optionally, the offset to start from. ICMP error messages are inspected and used to calculate the hashing. </p>
 <p> Existing options are:</p>
 <dl>
-<dt><code>&#8211;hmark-tuple</code> tuple<i></i></dt>
+<dt><code>--hmark-tuple</code> tuple<i></i></dt>
 <dd>Possible tuple members are: <code>src</code> meaning source address (IPv4, IPv6 address), <code>dst</code> meaning destination address (IPv4, IPv6 address), <code>sport</code> meaning source port (TCP, UDP, UDPlite, SCTP, DCCP), <code>dport</code> meaning destination port (TCP, UDP, UDPlite, SCTP, DCCP), <code>spi</code> meaning Security Parameter Index (AH, ESP), and <code>ct</code> meaning the usage of the conntrack tuple instead of the packet selectors.</dd>
-<dt><code>&#8211;hmark-mod</code> <i>value (must be &gt; 0)</i></dt>
+<dt><code>--hmark-mod</code> <i>value (must be &gt; 0)</i></dt>
 <dd>Modulus for hash calculation (to limit the range of possible marks)</dd>
-<dt><code>&#8211;hmark-offset</code> <i>value</i></dt>
+<dt><code>--hmark-offset</code> <i>value</i></dt>
 <dd>Offset to start marks from.</dd>
 <dt>For advanced usage, instead of using &#8211;hmark-tuple, you can specify custom</dt>
 <dd>prefixes and masks:</dd>
-<dt><code>&#8211;hmark-src-prefix</code> <i>cidr</i></dt>
+<dt><code>--hmark-src-prefix</code> <i>cidr</i></dt>
 <dd>The source address mask in CIDR notation.</dd>
-<dt><code>&#8211;hmark-dst-prefix</code> <i>cidr</i></dt>
+<dt><code>--hmark-dst-prefix</code> <i>cidr</i></dt>
 <dd>The destination address mask in CIDR notation.</dd>
-<dt><code>&#8211;hmark-sport-mask</code> <i>value</i></dt>
+<dt><code>--hmark-sport-mask</code> <i>value</i></dt>
 <dd>A 16 bit source port mask in hexadecimal.</dd>
-<dt><code>&#8211;hmark-dport-mask</code> <i>value</i></dt>
+<dt><code>--hmark-dport-mask</code> <i>value</i></dt>
 <dd>A 16 bit destination port mask in hexadecimal.</dd>
-<dt><code>&#8211;hmark-spi-mask</code> <i>value</i></dt>
+<dt><code>--hmark-spi-mask</code> <i>value</i></dt>
 <dd>A 32 bit field with spi mask.</dd>
-<dt><code>&#8211;hmark-proto-mask</code> <i>value</i></dt>
+<dt><code>--hmark-proto-mask</code> <i>value</i></dt>
 <dd>An 8 bit field with layer 4 protocol number.</dd>
-<dt><code>&#8211;hmark-rnd</code> <i>value</i></dt>
+<dt><code>--hmark-rnd</code> <i>value</i></dt>
 <dd>A 32 bit random custom value to feed hash calculation.</dd></dl>
 <p> <i>Examples:</i> </p>
 <p> iptables -t mangle -A PREROUTING -m conntrack &#8211;ctstate NEW<br/>
@@ -1196,22 +1172,21 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <p> /sys/class/xt_idletimer/timers/&lt;label&gt; </p>
 <p> When the timer expires, the target module sends a sysfs notification to the userspace, which can then decide what to do (eg. disconnect to save power).</p>
 <dl>
-<dt><code>&#8211;timeout</code> <i>amount</i></dt>
+<dt><code>--timeout</code> <i>amount</i></dt>
 <dd>This is the time in seconds that will trigger the notification.</dd>
-<dt><code>&#8211;label</code> <i>string</i></dt>
+<dt><code>--label</code> <i>string</i></dt>
 <dd>This is a unique identifier for the timer. The maximum length for the label string is 27 characters.</dd></dl>
 <h3>Led</h3>
 <p>This creates an LED-trigger that can then be attached to system indicator lights, to blink or illuminate them when certain packets pass through the system. One example might be to light up an LED for a few minutes every time an SSH connection is made to the local machine. The following options control the trigger behavior:</p>
 <dl>
-<dt><code>&#8211;led-trigger-id</code> <i>name</i></dt>
+<dt><code>--led-trigger-id</code> <i>name</i></dt>
 <dd>This is the name given to the LED trigger. The actual name of the trigger will be prefixed with &quot;netfilter-&quot;.</dd>
-<dt><code>&#8211;led-delay</code> <i>ms</i></dt>
+<dt><code>--led-delay</code> <i>ms</i></dt>
 <dd>This indicates how long (in milliseconds) the LED should be left illuminated when a packet arrives before being switched off again. The default is 0 (blink as fast as possible.) The special value <i>inf</i> can be given to leave the LED on permanently once activated. (In this case the trigger will need to be manually detached and reattached to the LED device to switch it off again.)</dd>
-<dt><code>&#8211;led-always-blink</code></dt>
+<dt><code>--led-always-blink</code></dt>
 <dd>Always make the LED blink on packet arrival, even if the LED is already on. This allows notification of new packets even with long delay values (which otherwise would result in a silent prolonging of the delay time.)</dd>
 <dt>Example:</dt>
-<dd>
-</dd><dt>Create an LED trigger for incoming SSH traffic:</dt>
+<dt>Create an LED trigger for incoming SSH traffic:</dt>
 <dd>iptables -A INPUT -p tcp &#8211;dport 22 -j LED &#8211;led-trigger-id ssh</dd>
 <dt>Then attach the new trigger to an LED:</dt>
 <dd>echo netfilter-ssh &gt;/sys/class/leds/<i>ledname</i>/trigger</dd></dl>
@@ -1219,102 +1194,102 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <p>Turn on kernel logging of matching packets. When this option is set for a rule, the Linux kernel will print some information on all matching packets (like most IP/IPv6 header fields) via the kernel log (where it can be read with <i><a href="/docs/linux/man/1-dmesg/">dmesg</a>(1)</i> or read in the syslog). </p>
 <p> This is a &quot;non-terminating target&quot;, i.e. rule traversal continues at the next rule. So if you want to LOG the packets you refuse, use two separate rules with the same matching criteria, first using target LOG then DROP (or REJECT).</p>
 <dl>
-<dt><code>&#8211;log-level</code> <i>level</i></dt>
+<dt><code>--log-level</code> <i>level</i></dt>
 <dd>Level of logging, which can be (system-specific) numeric or a mnemonic. Possible values are (in decreasing order of priority): <code>emerg</code>, <code>alert</code>, <code>crit</code>, <code>error</code>, <code>warning</code>, <code>notice</code>, <code>info</code> or <code>debug</code>.</dd>
-<dt><code>&#8211;log-prefix</code> <i>prefix</i></dt>
+<dt><code>--log-prefix</code> <i>prefix</i></dt>
 <dd>Prefix log messages with the specified prefix; up to 29 letters long, and useful for distinguishing messages in the logs.</dd>
-<dt><code>&#8211;log-tcp-sequence</code></dt>
+<dt><code>--log-tcp-sequence</code></dt>
 <dd>Log TCP sequence numbers. This is a security risk if the log is readable by users.</dd>
-<dt><code>&#8211;log-tcp-options</code></dt>
+<dt><code>--log-tcp-options</code></dt>
 <dd>Log options from the TCP packet header.</dd>
-<dt><code>&#8211;log-ip-options</code></dt>
+<dt><code>--log-ip-options</code></dt>
 <dd>Log options from the IP/IPv6 packet header.</dd>
-<dt><code>&#8211;log-uid</code></dt>
+<dt><code>--log-uid</code></dt>
 <dd>Log the userid of the process which generated the packet.</dd></dl>
 <h3>Mark</h3>
 <p>This target is used to set the Netfilter mark value associated with the packet. It can, for example, be used in conjunction with routing based on fwmark (needs iproute2). If you plan on doing so, note that the mark needs to be set in either the PREROUTING or the OUTPUT chain of the mangle table to affect routing. The mark field is 32 bits wide.</p>
 <dl>
-<dt><code>&#8211;set-xmark</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
+<dt><code>--set-xmark</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
 <dd>Zeroes out the bits given by <i>mask</i> and XORs <i>value</i> into the packet mark (&quot;nfmark&quot;). If <i>mask</i> is omitted, 0xFFFFFFFF is assumed.</dd>
-<dt><code>&#8211;set-mark</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
+<dt><code>--set-mark</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
 <dd>Zeroes out the bits given by <i>mask</i> and ORs <i>value</i> into the packet mark. If <i>mask</i> is omitted, 0xFFFFFFFF is assumed.</dd></dl>
 <p> The following mnemonics are available:</p>
 <dl>
-<dt><code>&#8211;and-mark</code> <i>bits</i></dt>
-<dd>Binary AND the nfmark with <i>bits</i>. (Mnemonic for <code>&#8211;set-xmark 0/</code><i>invbits</i>, where <i>invbits</i> is the binary negation of <i>bits</i>.)</dd>
-<dt><code>&#8211;or-mark</code> <i>bits</i></dt>
-<dd>Binary OR the nfmark with <i>bits</i>. (Mnemonic for <code>&#8211;set-xmark</code> <i>bits</i><code>/</code><i>bits</i>.)</dd>
-<dt><code>&#8211;xor-mark</code> <i>bits</i></dt>
-<dd>Binary XOR the nfmark with <i>bits</i>. (Mnemonic for <code>&#8211;set-xmark</code> <i>bits</i><code>/0</code>.)</dd></dl>
+<dt><code>--and-mark</code> <i>bits</i></dt>
+<dd>Binary AND the nfmark with <i>bits</i>. (Mnemonic for <code>--set-xmark 0/</code><i>invbits</i>, where <i>invbits</i> is the binary negation of <i>bits</i>.)</dd>
+<dt><code>--or-mark</code> <i>bits</i></dt>
+<dd>Binary OR the nfmark with <i>bits</i>. (Mnemonic for <code>--set-xmark</code> <i>bits</i><code>/</code><i>bits</i>.)</dd>
+<dt><code>--xor-mark</code> <i>bits</i></dt>
+<dd>Binary XOR the nfmark with <i>bits</i>. (Mnemonic for <code>--set-xmark</code> <i>bits</i><code>/0</code>.)</dd></dl>
 <h3>Masquerade</h3>
 <p>This target is only valid in the <code>nat</code> table, in the <code>POSTROUTING</code> chain. It should only be used with dynamically assigned IP (dialup) connections: if you have a static IP address, you should use the SNAT target. Masquerading is equivalent to specifying a mapping to the IP address of the interface the packet is going out, but also has the effect that connections are <i>forgotten</i> when the interface goes down. This is the correct behavior when the next dialup is unlikely to have the same interface address (and hence any established connections are lost anyway).</p>
 <dl>
-<dt><code>&#8211;to-ports</code> <i>port</i>[<code>&#8211;</code><i>port</i>]</dt>
+<dt><code>--to-ports</code> <i>port</i>[<code>--</code><i>port</i>]</dt>
 <dd>This specifies a range of source ports to use, overriding the default <code>SNAT</code> source port-selection heuristics (see above). This is only valid if the rule also specifies one of the following protocols: <code>tcp</code>, <code>udp</code>, <code>dccp</code> or <code>sctp</code>.</dd>
-<dt><code>&#8211;random</code></dt>
-<dd>Randomize source port mapping If option <code>&#8211;random</code> is used then port mapping will be randomized (kernel &gt;= 2.6.21). Since kernel 5.0, <code>&#8211;random</code> is identical to <code>&#8211;random-fully</code>.</dd>
-<dt><code>&#8211;random-fully</code></dt>
-<dd>Full randomize source port mapping If option <code>&#8211;random-fully</code> is used then port mapping will be fully randomized (kernel &gt;= 3.13).</dd>
+<dt><code>--random</code></dt>
+<dd>Randomize source port mapping If option <code>--random</code> is used then port mapping will be randomized (kernel &gt;= 2.6.21). Since kernel 5.0, <code>--random</code> is identical to <code>--random-fully</code>.</dd>
+<dt><code>--random-fully</code></dt>
+<dd>Full randomize source port mapping If option <code>--random-fully</code> is used then port mapping will be fully randomized (kernel &gt;= 3.13).</dd>
 <dt>IPv6 support available since Linux kernels &gt;= 3.7.</dt>
-<dd></dd></dl>
+</dl>
 <h3>Netmap</h3>
 <p>This target allows you to statically map a whole network of addresses onto another network of addresses. It can only be used from rules in the <code>nat</code> table.</p>
 <dl>
-<dt><code>&#8211;to</code> <i>address</i>[<code>/</code><i>mask</i>]</dt>
+<dt><code>--to</code> <i>address</i>[<code>/</code><i>mask</i>]</dt>
 <dd>Network address to map to. The resulting address will be constructed in the following way: All &#8216;one&#8217; bits in the mask are filled in from the new `address&#8217;. All bits that are zero in the mask are filled in from the original address.</dd>
 <dt>IPv6 support available since Linux kernels &gt;= 3.7.</dt>
-<dd></dd></dl>
+</dl>
 <h3>Nflog</h3>
 <p>This target provides logging of matching packets. When this target is set for a rule, the Linux kernel will pass the packet to the loaded logging backend to log the packet. This is usually used in combination with nfnetlink_log as logging backend, which will multicast the packet through a <i>netlink</i> socket to the specified multicast group. One or more userspace processes may subscribe to the group to receive the packets. Like LOG, this is a non-terminating target, i.e. rule traversal continues at the next rule.</p>
 <dl>
-<dt><code>&#8211;nflog-group</code> <i>nlgroup</i></dt>
+<dt><code>--nflog-group</code> <i>nlgroup</i></dt>
 <dd>The netlink group (0 &#8211; 2^16-1) to which packets are (only applicable for nfnetlink_log). The default value is 0.</dd>
-<dt><code>&#8211;nflog-prefix</code> <i>prefix</i></dt>
+<dt><code>--nflog-prefix</code> <i>prefix</i></dt>
 <dd>A prefix string to include in the log message, up to 64 characters long, useful for distinguishing messages in the logs.</dd>
-<dt><code>&#8211;nflog-range</code> <i>size</i></dt>
+<dt><code>--nflog-range</code> <i>size</i></dt>
 <dd>This option has never worked, use &#8211;nflog-size instead</dd>
-<dt><code>&#8211;nflog-size</code> <i>size</i></dt>
+<dt><code>--nflog-size</code> <i>size</i></dt>
 <dd>The number of bytes to be copied to userspace (only applicable for nfnetlink_log). nfnetlink_log instances may specify their own range, this option overrides it.</dd>
-<dt><code>&#8211;nflog-threshold</code> <i>size</i></dt>
+<dt><code>--nflog-threshold</code> <i>size</i></dt>
 <dd>Number of packets to queue inside the kernel before sending them to userspace (only applicable for nfnetlink_log). Higher values result in less overhead per packet, but increase delay until the packets reach userspace. The default value is 1.</dd></dl>
 <h3>Nfqueue</h3>
 <p>This target passes the packet to userspace using the <code>nfnetlink_queue</code> handler. The packet is put into the queue identified by its 16-bit queue number. Userspace can inspect and modify the packet if desired. Userspace must then drop or reinject the packet into the kernel. Please see libnetfilter_queue for details. <code>nfnetlink_queue</code> was added in Linux 2.6.14. The <code>queue-balance</code> option was added in Linux 2.6.31, <code>queue-bypass</code> in 2.6.39.</p>
 <dl>
-<dt><code>&#8211;queue-num</code> <i>value</i></dt>
+<dt><code>--queue-num</code> <i>value</i></dt>
 <dd>This specifies the QUEUE number to use. Valid queue numbers are 0 to 65535. The default value is 0.</dd></dl>
 <dl>
-<dt><code>&#8211;queue-balance</code> <i>value</i><code>:</code><i>value</i></dt>
+<dt><code>--queue-balance</code> <i>value</i><code>:</code><i>value</i></dt>
 <dd>This specifies a range of queues to use. Packets are then balanced across the given queues. This is useful for multicore systems: start multiple instances of the userspace program on queues x, x+1, .. x+n and use &quot;&#8211;queue-balance <i>x</i><code>:</code><i>x+n</i>&quot;. Packets belonging to the same connection are put into the same nfqueue.</dd></dl>
 <dl>
-<dt><code>&#8211;queue-bypass</code></dt>
+<dt><code>--queue-bypass</code></dt>
 <dd>By default, if no userspace program is listening on an NFQUEUE, then all packets that are to be queued are dropped. When this option is used, the NFQUEUE rule behaves like ACCEPT instead, and the packet will move on to the next table.</dd></dl>
 <dl>
-<dt><code>&#8211;queue-cpu-fanout</code></dt>
-<dd>Available starting Linux kernel 3.10. When used together with <code>&#8211;queue-balance</code> this will use the CPU ID as an index to map packets to the queues. The idea is that you can improve performance if there&#8217;s a queue per CPU. This requires <code>&#8211;queue-balance</code> to be specified.</dd></dl>
+<dt><code>--queue-cpu-fanout</code></dt>
+<dd>Available starting Linux kernel 3.10. When used together with <code>--queue-balance</code> this will use the CPU ID as an index to map packets to the queues. The idea is that you can improve performance if there&#8217;s a queue per CPU. This requires <code>--queue-balance</code> to be specified.</dd></dl>
 <h3>Notrack</h3>
 <p>This extension disables connection tracking for all packets matching that rule. It is equivalent with -j CT &#8211;notrack. Like CT, NOTRACK can only be used in the <code>raw</code> table.</p>
 <h3>Rateest</h3>
 <p>The RATEEST target collects statistics, performs rate estimation calculation and saves the results for later evaluation using the <code>rateest</code> match.</p>
 <dl>
-<dt><code>&#8211;rateest-name</code> <i>name</i></dt>
+<dt><code>--rateest-name</code> <i>name</i></dt>
 <dd>Count matched packets into the pool referred to by <i>name</i>, which is freely choosable.</dd>
-<dt><code>&#8211;rateest-interval</code> <i>amount</i>{<code>s</code>|<code>ms</code>|<code>us</code>}</dt>
+<dt><code>--rateest-interval</code> <i>amount</i>{<code>s</code>|<code>ms</code>|<code>us</code>}</dt>
 <dd>Rate measurement interval, in seconds, milliseconds or microseconds.</dd>
-<dt><code>&#8211;rateest-ewmalog</code> <i>value</i></dt>
+<dt><code>--rateest-ewmalog</code> <i>value</i></dt>
 <dd>Rate measurement averaging time constant.</dd></dl>
 <h3>Redirect</h3>
 <p>This target is only valid in the <code>nat</code> table, in the <code>PREROUTING</code> and <code>OUTPUT</code> chains, and user-defined chains which are only called from those chains. It redirects the packet to the machine itself by changing the destination IP to the primary address of the incoming interface (locally-generated packets are mapped to the localhost address, 127.0.0.1 for IPv4 and ::1 for IPv6, and packets arriving on interfaces that don&#8217;t have an IP address configured are dropped).</p>
 <dl>
-<dt><code>&#8211;to-ports</code> <i>port</i>[<code>&#8211;</code><i>port</i>]</dt>
+<dt><code>--to-ports</code> <i>port</i>[<code>--</code><i>port</i>]</dt>
 <dd>This specifies a destination port or range of ports to use: without this, the destination port is never altered. This is only valid if the rule also specifies one of the following protocols: <code>tcp</code>, <code>udp</code>, <code>dccp</code> or <code>sctp</code>.</dd>
-<dt><code>&#8211;random</code></dt>
-<dd>If option <code>&#8211;random</code> is used then port mapping will be randomized (kernel &gt;= 2.6.22).</dd>
+<dt><code>--random</code></dt>
+<dd>If option <code>--random</code> is used then port mapping will be randomized (kernel &gt;= 2.6.22).</dd>
 <dt>IPv6 support available starting Linux kernels &gt;= 3.7.</dt>
-<dd></dd></dl>
+</dl>
 <h3>REJECT (IPv6-specific)</h3>
 <p>This is used to send back an error packet in response to the matched packet: otherwise it is equivalent to <code>DROP</code> so it is a terminating TARGET, ending rule traversal. This target is only valid in the <code>INPUT</code>, <code>FORWARD</code> and <code>OUTPUT</code> chains, and user-defined chains which are only called from those chains. The following option controls the nature of the error packet returned:</p>
 <dl>
-<dt><code>&#8211;reject-with</code> <i>type</i></dt>
+<dt><code>--reject-with</code> <i>type</i></dt>
 <dd>The type given can be <code>icmp6-no-route</code>, <code>no-route</code>, <code>icmp6-adm-prohibited</code>, <code>adm-prohibited</code>, <code>icmp6-addr-unreachable</code>, <code>addr-unreach</code>, or <code>icmp6-port-unreachable</code>, which return the appropriate ICMPv6 error message (<code>icmp6-port-unreachable</code> is the default). Finally, the option <code>tcp-reset</code> can be used on rules which only match the TCP protocol: this causes a TCP RST packet to be sent back. This is mainly useful for blocking <i>ident</i> (113/tcp) probes which frequently occur when sending mail to broken mail hosts (which won&#8217;t accept your mail otherwise). <code>tcp-reset</code> can only be used with kernel versions 2.6.14 or later.</dd></dl>
 <p> <i>Warning:</i> You should not indiscriminately apply the REJECT target to packets whose connection state is classified as INVALID; instead, you should only DROP these. </p>
 <p> Consider a source host transmitting a packet P, with P experiencing so much delay along its path that the source host issues a retransmission, P_2, with P_2 being successful in reaching its destination and advancing the connection state normally. It is conceivable that the late-arriving P may be considered not to be associated with any connection tracking entry. Generating a reject response for a packet so classed would then terminate the healthy connection. </p>
@@ -1325,7 +1300,7 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>REJECT (IPv4-specific)</h3>
 <p>This is used to send back an error packet in response to the matched packet: otherwise it is equivalent to <code>DROP</code> so it is a terminating TARGET, ending rule traversal. This target is only valid in the <code>INPUT</code>, <code>FORWARD</code> and <code>OUTPUT</code> chains, and user-defined chains which are only called from those chains. The following option controls the nature of the error packet returned:</p>
 <dl>
-<dt><code>&#8211;reject-with</code> <i>type</i></dt>
+<dt><code>--reject-with</code> <i>type</i></dt>
 <dd>The type given can be <code>icmp-net-unreachable</code>, <code>icmp-host-unreachable</code>, <code>icmp-port-unreachable</code>, <code>icmp-proto-unreachable</code>, <code>icmp-net-prohibited</code>, <code>icmp-host-prohibited</code>, or <code>icmp-admin-prohibited</code> (*), which return the appropriate ICMP error message (<code>icmp-port-unreachable</code> is the default). The option <code>tcp-reset</code> can be used on rules which only match the TCP protocol: this causes a TCP RST packet to be sent back. This is mainly useful for blocking <i>ident</i> (113/tcp) probes which frequently occur when sending mail to broken mail hosts (which won&#8217;t accept your mail otherwise).</dd>
 <dd>(*) Using icmp-admin-prohibited with kernels that do not support it will result in a plain DROP instead of REJECT</dd></dl>
 <p> <i>Warning:</i> You should not indiscriminately apply the REJECT target to packets whose connection state is classified as INVALID; instead, you should only DROP these. </p>
@@ -1337,48 +1312,48 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>Secmark</h3>
 <p>This is used to set the security mark value associated with the packet for use by security subsystems such as SELinux. It is valid in the <code>security</code> table (for backwards compatibility with older kernels, it is also valid in the <code>mangle</code> table). The mark is 32 bits wide.</p>
 <dl>
-<dt><code>&#8211;selctx</code> <i>security_context</i></dt>
-<dd></dd></dl>
+<dt><code>--selctx</code> <i>security_context</i></dt>
+</dl>
 <h3>Set</h3>
 <p>This module adds and/or deletes entries from IP sets which can be defined by <a href="/docs/linux/man/8-ipset/">ipset</a>(8).</p>
 <dl>
-<dt><code>&#8211;add-set</code> <i>setname</i> <i>flag</i>[<code>,</code><i>flag</i>&#8230;]</dt>
+<dt><code>--add-set</code> <i>setname</i> <i>flag</i>[<code>,</code><i>flag</i>&#8230;]</dt>
 <dd>add the address(es)/port(s) of the packet to the set</dd>
-<dt><code>&#8211;del-set</code> <i>setname</i> <i>flag</i>[<code>,</code><i>flag</i>&#8230;]</dt>
+<dt><code>--del-set</code> <i>setname</i> <i>flag</i>[<code>,</code><i>flag</i>&#8230;]</dt>
 <dd>delete the address(es)/port(s) of the packet from the set</dd>
-<dt><code>&#8211;map-set</code> <i>setname</i> <i>flag</i>[<code>,</code><i>flag</i>&#8230;]</dt>
+<dt><code>--map-set</code> <i>setname</i> <i>flag</i>[<code>,</code><i>flag</i>&#8230;]</dt>
 <dd>[&#8211;map-mark] [&#8211;map-prio] [&#8211;map-queue] map packet properties (firewall mark, tc priority, hardware queue)</dd>
 <dd>where <i>flag</i>(s) are <code>src</code> and/or <code>dst</code> specifications and there can be no more than six of them.</dd>
-<dt><code>&#8211;timeout</code> <i>value</i></dt>
+<dt><code>--timeout</code> <i>value</i></dt>
 <dd>when adding an entry, the timeout value to use instead of the default one from the set definition</dd>
-<dt><code>&#8211;exist</code></dt>
+<dt><code>--exist</code></dt>
 <dd>when adding an entry if it already exists, reset the timeout value to the specified one or to the default from the set definition</dd>
-<dt><code>&#8211;map-set</code> <i>set-name</i></dt>
-<dd>the set-name should be created with &#8211;skbinfo option <code>&#8211;map-mark</code> map firewall mark to packet by lookup of value in the set <code>&#8211;map-prio</code> map traffic control priority to packet by lookup of value in the set <code>&#8211;map-queue</code> map hardware NIC queue to packet by lookup of value in the set</dd>
-<dd>The <code>&#8211;map-set</code> option can be used from the mangle table only. The <code>&#8211;map-prio</code> and <code>&#8211;map-queue</code> flags can be used in the OUTPUT, FORWARD and POSTROUTING chains.</dd></dl>
+<dt><code>--map-set</code> <i>set-name</i></dt>
+<dd>the set-name should be created with &#8211;skbinfo option <code>--map-mark</code> map firewall mark to packet by lookup of value in the set <code>--map-prio</code> map traffic control priority to packet by lookup of value in the set <code>--map-queue</code> map hardware NIC queue to packet by lookup of value in the set</dd>
+<dd>The <code>--map-set</code> option can be used from the mangle table only. The <code>--map-prio</code> and <code>--map-queue</code> flags can be used in the OUTPUT, FORWARD and POSTROUTING chains.</dd></dl>
 <p> Use of -j SET requires that ipset kernel support is provided, which, for standard kernels, is the case since Linux 2.6.39.</p>
 <h3>Snat</h3>
 <p>This target is only valid in the <code>nat</code> table, in the <code>POSTROUTING</code> and <code>INPUT</code> chains, and user-defined chains which are only called from those chains. It specifies that the source address of the packet should be modified (and all future packets in this connection will also be mangled), and rules should cease being examined. It takes the following options:</p>
 <dl>
-<dt><code>&#8211;to-source</code> [<i>ipaddr</i>[<code>&#8211;</code><i>ipaddr</i>]][<code>:</code><i>port</i>[<code>&#8211;</code><i>port</i>]]</dt>
+<dt><code>--to-source</code> [<i>ipaddr</i>[<code>--</code><i>ipaddr</i>]][<code>:</code><i>port</i>[<code>--</code><i>port</i>]]</dt>
 <dd>which can specify a single new source IP address, an inclusive range of IP addresses. Optionally a port range, if the rule also specifies one of the following protocols: <code>tcp</code>, <code>udp</code>, <code>dccp</code> or <code>sctp</code>. If no port range is specified, then source ports below 512 will be mapped to other ports below 512: those between 512 and 1023 inclusive will be mapped to ports below 1024, and other ports will be mapped to 1024 or above. Where possible, no port alteration will occur. In Kernels up to 2.6.10, you can add several &#8211;to-source options. For those kernels, if you specify more than one source address, either via an address range or multiple &#8211;to-source options, a simple round-robin (one after another in cycle) takes place between these addresses. Later Kernels (&gt;= 2.6.11-rc1) don&#8217;t have the ability to NAT to multiple ranges anymore.</dd>
-<dt><code>&#8211;random</code></dt>
-<dd>If option <code>&#8211;random</code> is used then port mapping will be randomized through a hash-based algorithm (kernel &gt;= 2.6.21).</dd>
-<dt><code>&#8211;random-fully</code></dt>
-<dd>If option <code>&#8211;random-fully</code> is used then port mapping will be fully randomized through a PRNG (kernel &gt;= 3.14).</dd>
-<dt><code>&#8211;persistent</code></dt>
+<dt><code>--random</code></dt>
+<dd>If option <code>--random</code> is used then port mapping will be randomized through a hash-based algorithm (kernel &gt;= 2.6.21).</dd>
+<dt><code>--random-fully</code></dt>
+<dd>If option <code>--random-fully</code> is used then port mapping will be fully randomized through a PRNG (kernel &gt;= 3.14).</dd>
+<dt><code>--persistent</code></dt>
 <dd>Gives a client the same source-/destination-address for each connection. This supersedes the SAME target. Support for persistent mappings is available from 2.6.29-rc2.</dd></dl>
 <p> Kernels prior to 2.6.36-rc1 don&#8217;t have the ability to <code>SNAT</code> in the <code>INPUT</code> chain.</p>
 <dl>
 <dt>IPv6 support available since Linux kernels &gt;= 3.7.</dt>
-<dd></dd></dl>
+</dl>
 <h3>SNPT (IPv6-specific)</h3>
 <p>Provides stateless source IPv6-to-IPv6 Network Prefix Translation (as described by RFC 6296). </p>
 <p> You have to use this target in the <code>mangle</code> table, not in the <code>nat</code> table. It takes the following options:</p>
 <dl>
-<dt><code>&#8211;src-pfx</code> [<i>prefix/</i><i>length]</dt>
+<dt><code>--src-pfx</code> [<i>prefix/</i><i>length]</dt>
 <dd>Set source prefix that you want to translate and length</dd>
-<dt></i><code>&#8211;dst-pfx</code> [<i>prefix/</i><i>length]</dt>
+<dt></i><code>--dst-pfx</code> [<i>prefix/</i><i>length]</dt>
 <dd>Set destination prefix that you want to use in the translation and length</dd></dl>
 <p> You have to use the DNPT target to undo the translation. Example:</p>
 <dl>
@@ -1391,38 +1366,38 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <h3>Synproxy</h3>
 <p>This target will process TCP three-way-handshake parallel in netfilter context to protect either local or backend system. This target requires connection tracking because sequence numbers need to be translated. The kernels ability to absorb SYNFLOOD was greatly improved starting with Linux 4.4, so this target should not be needed anymore to protect Linux servers.</p>
 <dl>
-<dt><code>&#8211;mss</code> <i>maximum segment size</i></dt>
+<dt><code>--mss</code> <i>maximum segment size</i></dt>
 <dd>Maximum segment size announced to clients. This must match the backend.</dd>
-<dt><code>&#8211;wscale</code> <i>window scale</i></dt>
+<dt><code>--wscale</code> <i>window scale</i></dt>
 <dd>Window scale announced to clients. This must match the backend.</dd>
-<dt><code>&#8211;sack-perm</code></dt>
+<dt><code>--sack-perm</code></dt>
 <dd>Pass client selective acknowledgement option to backend (will be disabled if not present).</dd>
-<dt><code>&#8211;timestamps</code></dt>
+<dt><code>--timestamps</code></dt>
 <dd>Pass client timestamp option to backend (will be disabled if not present, also needed for selective acknowledgement and window scaling).</dd></dl>
 <p> Example: </p>
 <p> Determine tcp options used by backend, from an external system</p>
 <dl>
 <dd>tcpdump -pni eth0 -c 1 &#8216;tcp[tcpflags] == (tcp-syn|tcp-ack)&#8217; </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;port 80&nbsp;&amp;<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;port 80&nbsp;&amp;<br/>
  telnet 192.0.2.42 80<br/>
  18:57:24.693307 IP 192.0.2.42.80 &gt; 192.0.2.43.48757: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Flags&nbsp;[S.], seq 360414582, ack 788841994, win 14480, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;options&nbsp;[mss 1460,sackOK, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;TS val 1409056151 ecr 9690221, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nop,wscale 9], </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;length 0</dl>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;Flags&nbsp;[S.], seq 360414582, ack 788841994, win 14480, </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;options&nbsp;[mss 1460,sackOK, </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;TS val 1409056151 ecr 9690221, </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;nop,wscale 9], </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;length 0</dl>
 <p> Switch tcp_loose mode off, so conntrack will mark out-of-flow packets as state INVALID.</p>
 <dl>
 <dd>echo 0 &gt; /proc/sys/net/netfilter/nf_conntrack_tcp_loose</dd></dl>
 <p> Make SYN packets untracked</p>
 <dl>
 <dd>iptables -t raw -A PREROUTING -i eth0 -p tcp &#8211;dport 80<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8211;syn -j CT &#8211;notrack</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&#8211;syn -j CT &#8211;notrack</dd></dl>
 <p> Catch UNTRACKED (SYN packets) and INVALID (3WHS ACK packets) states and send them to SYNPROXY. This rule will respond to SYN packets with SYN+ACK syncookies, create ESTABLISHED for valid client response (3WHS ACK packets) and drop incorrect cookies. Flags combinations not expected during 3WHS will not match and continue (e.g. SYN+FIN, SYN+ACK).</p>
 <dl>
 <dd>iptables -A INPUT -i eth0 -p tcp &#8211;dport 80<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-m state &#8211;state UNTRACKED,INVALID -j SYNPROXY<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8211;sack-perm &#8211;timestamp &#8211;mss 1460 &#8211;wscale 9</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;-m state &#8211;state UNTRACKED,INVALID -j SYNPROXY<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&#8211;sack-perm &#8211;timestamp &#8211;mss 1460 &#8211;wscale 9</dd></dl>
 <p> Drop invalid packets, this will be out-of-flow packets that were not matched by SYNPROXY.</p>
 <dl>
 <dd>iptables -A INPUT -i eth0 -p tcp &#8211;dport 80 -m state &#8211;state INVALID -j DROP</dd></dl>
@@ -1439,73 +1414,73 @@ description: "iptables-extensions — list of extensions in the standard iptable
 <p> Workaround: activate this option and add a rule to your firewall configuration like:</p>
 <dl>
 <dd>&nbsp;iptables -t mangle -A FORWARD -p tcp &#8211;tcp-flags SYN,RST SYN<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-j TCPMSS &#8211;clamp-mss-to-pmtu</dd>
-<dt><code>&#8211;set-mss</code> <i>value</i></dt>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-j TCPMSS &#8211;clamp-mss-to-pmtu</dd>
+<dt><code>--set-mss</code> <i>value</i></dt>
 <dd>Explicitly sets MSS option to specified value. If the MSS of the packet is already lower than <i>value</i>, it will <code>not</code> be increased (from Linux 2.6.25 onwards) to avoid more problems with hosts relying on a proper MSS.</dd>
-<dt><code>&#8211;clamp-mss-to-pmtu</code></dt>
+<dt><code>--clamp-mss-to-pmtu</code></dt>
 <dd>Automatically clamp MSS value to (path_MTU &#8211; 40 for IPv4; -60 for IPv6). This may not function as desired where asymmetric routes with differing path MTU exist &#8212; the kernel uses the path MTU which it would use to send packets from itself to the source and destination IP addresses. Prior to Linux 2.6.25, only the path MTU to the destination IP address was considered by this option; subsequent kernels also consider the path MTU to the source IP address.</dd></dl>
 <p> These options are mutually exclusive.</p>
 <h3>Tcpoptstrip</h3>
 <p>This target will strip TCP options off a TCP packet. (It will actually replace them by NO-OPs.) As such, you will need to add the <code>-p tcp</code> parameters.</p>
 <dl>
-<dt><code>&#8211;strip-options</code> <i>option</i>[<code>,</code><i>option</i>&#8230;]</dt>
+<dt><code>--strip-options</code> <i>option</i>[<code>,</code><i>option</i>&#8230;]</dt>
 <dd>Strip the given option(s). The options may be specified by TCP option number or by symbolic name. The list of recognized options can be obtained by calling iptables with <code>-j TCPOPTSTRIP -h</code>.</dd></dl>
 <h3>Tee</h3>
 <p>The <code>TEE</code> target will clone a packet and redirect this clone to another machine on the <code>local</code> network segment. In other words, the nexthop must be the target, or you will have to configure the nexthop to forward it further if so desired.</p>
 <dl>
-<dt><code>&#8211;gateway</code> <i>ipaddr</i></dt>
+<dt><code>--gateway</code> <i>ipaddr</i></dt>
 <dd>Send the cloned packet to the host reachable at the given IP address. Use of 0.0.0.0 (for IPv4 packets) or :: (IPv6) is invalid.</dd></dl>
 <p> To forward all incoming traffic on eth0 to an Network Layer logging box: </p>
 <p> -t mangle -A PREROUTING -i eth0 -j TEE &#8211;gateway 2001:db8::1</p>
 <h3>Tos</h3>
 <p>This module sets the Type of Service field in the IPv4 header (including the &quot;precedence&quot; bits) or the Priority field in the IPv6 header. Note that TOS shares the same bits as DSCP and ECN. The TOS target is only valid in the <code>mangle</code> table.</p>
 <dl>
-<dt><code>&#8211;set-tos</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
+<dt><code>--set-tos</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
 <dd>Zeroes out the bits given by <i>mask</i> (see NOTE below) and XORs <i>value</i> into the TOS/Priority field. If <i>mask</i> is omitted, 0xFF is assumed.</dd>
-<dt><code>&#8211;set-tos</code> <i>symbol</i></dt>
+<dt><code>--set-tos</code> <i>symbol</i></dt>
 <dd>You can specify a symbolic name when using the TOS target for IPv4. It implies a mask of 0xFF (see NOTE below). The list of recognized TOS names can be obtained by calling iptables with <code>-j TOS -h</code>.</dd></dl>
 <p> The following mnemonics are available:</p>
 <dl>
-<dt><code>&#8211;and-tos</code> <i>bits</i></dt>
-<dd>Binary AND the TOS value with <i>bits</i>. (Mnemonic for <code>&#8211;set-tos 0/</code><i>invbits</i>, where <i>invbits</i> is the binary negation of <i>bits</i>. See NOTE below.)</dd>
-<dt><code>&#8211;or-tos</code> <i>bits</i></dt>
-<dd>Binary OR the TOS value with <i>bits</i>. (Mnemonic for <code>&#8211;set-tos</code> <i>bits</i><code>/</code><i>bits</i>. See NOTE below.)</dd>
-<dt><code>&#8211;xor-tos</code> <i>bits</i></dt>
-<dd>Binary XOR the TOS value with <i>bits</i>. (Mnemonic for <code>&#8211;set-tos</code> <i>bits</i><code>/0</code>. See NOTE below.)</dd></dl>
+<dt><code>--and-tos</code> <i>bits</i></dt>
+<dd>Binary AND the TOS value with <i>bits</i>. (Mnemonic for <code>--set-tos 0/</code><i>invbits</i>, where <i>invbits</i> is the binary negation of <i>bits</i>. See NOTE below.)</dd>
+<dt><code>--or-tos</code> <i>bits</i></dt>
+<dd>Binary OR the TOS value with <i>bits</i>. (Mnemonic for <code>--set-tos</code> <i>bits</i><code>/</code><i>bits</i>. See NOTE below.)</dd>
+<dt><code>--xor-tos</code> <i>bits</i></dt>
+<dd>Binary XOR the TOS value with <i>bits</i>. (Mnemonic for <code>--set-tos</code> <i>bits</i><code>/0</code>. See NOTE below.)</dd></dl>
 <p> NOTE: In Linux kernels up to and including 2.6.38, with the exception of longterm releases 2.6.32 (&gt;=.42), 2.6.33 (&gt;=.15), and 2.6.35 (&gt;=.14), there is a bug whereby IPv6 TOS mangling does not behave as documented and differs from the IPv4 version. The TOS mask indicates the bits one wants to zero out, so it needs to be inverted before applying it to the original TOS field. However, the aformentioned kernels forgo the inversion which breaks &#8211;set-tos and its mnemonics.</p>
 <h3>Tproxy</h3>
 <p>This target is only valid in the <code>mangle</code> table, in the <code>PREROUTING</code> chain and user-defined chains which are only called from this chain. It redirects the packet to a local socket without changing the packet header in any way. It can also change the mark value which can then be used in advanced routing rules. It takes three options:</p>
 <dl>
-<dt><code>&#8211;on-port</code> <i>port</i></dt>
+<dt><code>--on-port</code> <i>port</i></dt>
 <dd>This specifies a destination port to use. It is a required option, 0 means the new destination port is the same as the original. This is only valid if the rule also specifies <code>-p tcp</code> or <code>-p udp</code>.</dd>
-<dt><code>&#8211;on-ip</code> <i>address</i></dt>
+<dt><code>--on-ip</code> <i>address</i></dt>
 <dd>This specifies a destination address to use. By default the address is the IP address of the incoming interface. This is only valid if the rule also specifies <code>-p tcp</code> or <code>-p udp</code>.</dd>
-<dt><code>&#8211;tproxy-mark</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
+<dt><code>--tproxy-mark</code> <i>value</i>[<code>/</code><i>mask</i>]</dt>
 <dd>Marks packets with the given value/mask. The fwmark value set here can be used by advanced routing. (Required for transparent proxying to work: otherwise these packets will get forwarded, which is probably not what you want.)</dd></dl>
 <h3>Trace</h3>
 <p>This target marks packets so that the kernel will log every rule which match the packets as those traverse the tables, chains, rules. It can only be used in the <code>raw</code> table. </p>
 <p> With iptables-legacy, a logging backend, such as ip(6)t_LOG or nfnetlink_log, must be loaded for this to be visible. The packets are logged with the string prefix: &quot;TRACE: tablename:chainname:type:rulenum &quot; where type can be &quot;rule&quot; for plain rule, &quot;return&quot; for implicit rule at the end of a user defined chain and &quot;policy&quot; for the policy of the built in chains. </p>
-<p> With iptables-nft, the target is translated into nftables&#8217; <code>meta nftrace</code> expression. Hence the kernel sends trace events via netlink to userspace where they may be displayed using <code>xtables-monitor &#8211;trace</code> command. For details, refer to <code><a href="/docs/linux/man/8-xtables-monitor/">xtables-monitor</a></code>(8).</p>
+<p> With iptables-nft, the target is translated into nftables&#8217; <code>meta nftrace</code> expression. Hence the kernel sends trace events via netlink to userspace where they may be displayed using <code>xtables-monitor --trace</code> command. For details, refer to <code><a href="/docs/linux/man/8-xtables-monitor/">xtables-monitor</a></code>(8).</p>
 <h3>TTL (IPv4-specific)</h3>
 <p>This is used to modify the IPv4 TTL header field. The TTL field determines how many hops (routers) a packet can traverse until it&#8217;s time to live is exceeded. </p>
 <p> Setting or incrementing the TTL field can potentially be very dangerous, so it should be avoided at any cost. This target is only valid in <code>mangle</code> table. </p>
 <p> <code>Don&#8217;t ever set or increment the value on packets that leave your local network!</code></p>
 <dl>
-<dt><code>&#8211;ttl-set</code> <i>value</i></dt>
+<dt><code>--ttl-set</code> <i>value</i></dt>
 <dd>Set the TTL value to `value&#8217;.</dd>
-<dt><code>&#8211;ttl-dec</code> <i>value</i></dt>
+<dt><code>--ttl-dec</code> <i>value</i></dt>
 <dd>Decrement the TTL value `value&#8217; times.</dd>
-<dt><code>&#8211;ttl-inc</code> <i>value</i></dt>
+<dt><code>--ttl-inc</code> <i>value</i></dt>
 <dd>Increment the TTL value `value&#8217; times.</dd></dl>
 <h3>ULOG (IPv4-specific)</h3>
 <p>This is the deprecated ipv4-only predecessor of the NFLOG target. It provides userspace logging of matching packets. When this target is set for a rule, the Linux kernel will multicast this packet through a <i>netlink</i> socket. One or more userspace processes may then subscribe to various multicast groups and receive the packets. Like LOG, this is a &quot;non-terminating target&quot;, i.e. rule traversal continues at the next rule.</p>
 <dl>
-<dt><code>&#8211;ulog-nlgroup</code> <i>nlgroup</i></dt>
+<dt><code>--ulog-nlgroup</code> <i>nlgroup</i></dt>
 <dd>This specifies the netlink group (1-32) to which the packet is sent. Default value is 1.</dd>
-<dt><code>&#8211;ulog-prefix</code> <i>prefix</i></dt>
+<dt><code>--ulog-prefix</code> <i>prefix</i></dt>
 <dd>Prefix log messages with the specified prefix; up to 32 characters long, and useful for distinguishing messages in the logs.</dd>
-<dt><code>&#8211;ulog-cprange</code> <i>size</i></dt>
+<dt><code>--ulog-cprange</code> <i>size</i></dt>
 <dd>Number of bytes to be copied to userspace. A value of 0 always copies the entire packet, regardless of its size. Default is 0.</dd>
-<dt><code>&#8211;ulog-qthreshold</code> <i>size</i></dt>
+<dt><code>--ulog-qthreshold</code> <i>size</i></dt>
 <dd>Number of packet to queue inside kernel. Setting this value to, e.g. 10 accumulates ten packets inside the kernel and transmits them as one netlink multipart message to userspace. Default is 1 (for backwards compatibility). </dd>
 </dl>

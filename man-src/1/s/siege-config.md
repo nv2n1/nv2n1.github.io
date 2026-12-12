@@ -4,6 +4,7 @@ name: "siege-config"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-siege-config/"
+description: "NAME siege .config - builds a siege.conf template in the user's home directory. INTRODUCTION siege 's default settings are stored in $HOME..."
 ---
 
 <h3>NAME</h3><tt>siege</tt>.config - builds a siege.conf template in the user's home directory.

@@ -4,6 +4,7 @@ name: "ncl_c_dsseti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_dsseti/"
+description: "c_dsseti - set int valued parameters"
 ---
 
 c_dsseti - set int valued parameters

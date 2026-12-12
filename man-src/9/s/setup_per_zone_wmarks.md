@@ -4,6 +4,7 @@ name: "setup_per_zone_wmarks"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-setup_per_zone_wmarks/"
+description: "setup_per_zone_wmarks - called when min_free_kbytes changes or when memory is hot-{added|removed}"
 ---
 
 setup_per_zone_wmarks - called when min_free_kbytes changes or when memory is hot-{added|removed}
@@ -15,7 +16,7 @@ setup_per_zone_wmarks - called when min_free_kbytes changes or when memory is ho
 <h2>Arguments</h2>
 
 <i>void</i>
-<dl><dd></dd><dd>no arguments</dd></dl>
+<dl><dd>no arguments</dd></dl>
 
 <h2>Description</h2>
 

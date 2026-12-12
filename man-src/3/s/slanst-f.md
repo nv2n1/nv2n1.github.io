@@ -36,7 +36,7 @@ description: "slanst.f –"
  normI denotes the infinity norm of a matrix (maximum row sum) and
  normF denotes the Frobenius norm of a matrix (square root of sum of
  squares). Note that max(abs(A(i,j))) is not a consistent matrix norm.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>NORM</i> </dd>
@@ -53,7 +53,7 @@ description: "slanst.f –"
 <p><i>E</i> </p>
 <pre> E is REAL array, dimension (N-1)
  The (n-1) sub-diagonal or super-diagonal elements of A.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

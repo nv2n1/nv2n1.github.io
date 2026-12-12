@@ -14,19 +14,19 @@ description: "~/.config/terminator/config – the config file for Terminator ter
 <p>Normally the config file will be ~/.config/terminator/config, but it may be overridden with $XDG_CONFIG_HOME (in which case it will be $XDG_CONFIG_HOME/terminator/config)</p>
 <h2>File Format</h2>
 <p>This is what a Terminator config file should look like: </p>
-<p>&nbsp;<wbr>&nbsp;#&nbsp;This is a comment<br/>
-&nbsp;<wbr>&nbsp;[global_config]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;focus&nbsp;=&nbsp;system </p>
-<p>&nbsp;<wbr>&nbsp;[keybindings]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;full_screen&nbsp;=&nbsp;&lt;Ctrl&gt;&lt;Shift&gt;F11 </p>
-<p>&nbsp;<wbr>&nbsp;[profiles]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[[default]]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;font&nbsp;=&nbsp;Fixed 10<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;background_color&nbsp;=&nbsp;&quot;#000000&quot;&nbsp;#&nbsp;A comment<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;foreground_color&nbsp;=&nbsp;&quot;#FFFFFF&quot;&nbsp;#&nbsp;Note that hex colour values must be quoted<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;scrollback_lines&nbsp;=&nbsp;&#8216;500&#8217;&nbsp;#More comment. Single quotes are valid too<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cursor_blink&nbsp;=&nbsp;True<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;custom_command&nbsp;=&nbsp;&quot;echo&nbsp;\&quot;foo#bar\&quot;&quot;&nbsp;#Final comment &#8211; this will work as expected. </p>
+<p>&nbsp;&nbsp;#&nbsp;This is a comment<br/>
+&nbsp;&nbsp;[global_config]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;focus&nbsp;=&nbsp;system </p>
+<p>&nbsp;&nbsp;[keybindings]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;full_screen&nbsp;=&nbsp;&lt;Ctrl&gt;&lt;Shift&gt;F11 </p>
+<p>&nbsp;&nbsp;[profiles]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[default]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;font&nbsp;=&nbsp;Fixed 10<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background_color&nbsp;=&nbsp;&quot;#000000&quot;&nbsp;#&nbsp;A comment<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;foreground_color&nbsp;=&nbsp;&quot;#FFFFFF&quot;&nbsp;#&nbsp;Note that hex colour values must be quoted<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scrollback_lines&nbsp;=&nbsp;&#8216;500&#8217;&nbsp;#More comment. Single quotes are valid too<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cursor_blink&nbsp;=&nbsp;True<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;custom_command&nbsp;=&nbsp;&quot;echo&nbsp;\&quot;foo#bar\&quot;&quot;&nbsp;#Final comment &#8211; this will work as expected. </p>
 <p> Below are the individual sections that can exist in the config file:</p>
 <h2>global_config</h2>
 <p>These are the options Terminator currently supports in the global_config section:</p>
@@ -153,7 +153,7 @@ description: "~/.config/terminator/config – the config file for Terminator ter
 <dd>Move to the next tab. Default value: <code>&lt;Ctrl&gt;Page_Down</code></dd>
 <dt><code>prev_tab</code></dt>
 <dd>Move to the previous tab. Default value: <code>&lt;Ctrl&gt;Page_Up</code></dd>
-<dt><code>switch_to_tab_1 &#8211; switch_to_tab_10</code></dt>
+<dt><code>switch_to_tab_1 -- switch_to_tab_10</code></dt>
 <dd>Keys to switch directly to the numbered tab. Note that &lt;Alt&gt;&lt;Shift&gt;1 may need to be provided as &lt;Alt&gt;! or similar, depending on your keyboard layout. Default value: <code>Unbound</code></dd>
 <dt><code>edit_window_title</code></dt>
 <dd>Edit the current active window&#8217;s title Default value: <code>&lt;Ctrl&gt;&lt;Alt&gt;W</code></dd>
@@ -262,22 +262,21 @@ description: "~/.config/terminator/config – the config file for Terminator ter
 <dd>Character set to use for the terminal. Default value: <code>UTF-8</code></dd>
 <dt><code>copy_on_selection </code>(boolean)</dt>
 <dd>If set to True, text selections will be automatically copied to the clipboard, in addition to being made the Primary selection. Default value: <code>False</code></dd>
-<dd></dd></dl>
+</dl>
 <h2>layouts</h2>
 <p>This describes the layouts section of the config file. Like with the profiles, each layout should be defined as a sub-section with a name formatted like: <code>[[name]]</code>. </p>
 <p> Each object in a layout is a named sub-sub-section with various properties: </p>
 <p> [layouts]<br/>
-&nbsp;<wbr>&nbsp;[[default]]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[[window0]]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;type&nbsp;=&nbsp;Window<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[[child1]]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;type&nbsp;=&nbsp;Terminal<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;parent&nbsp;=&nbsp;window0 </p>
+&nbsp;&nbsp;[[default]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[window0]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type&nbsp;=&nbsp;Window<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[child1]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type&nbsp;=&nbsp;Terminal<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;parent&nbsp;=&nbsp;window0 </p>
 <p> Window objects may not have a parent attribute. <code>Every</code> other object must specify a parent. This is how the structure of the window is determined.</p>
 <h2>plugins</h2>
 <p>Terminator plugins can add their own configuration to the config file, and will appear as a sub-section. Please refer to the documentation of individual plugins for more information.</p>
 <h2>See Also</h2>
 <dl>
 <dt><code><a href="/docs/linux/man/1-terminator/">terminator</a></code>(1), <a rel="nofollow" href="http://www.voidspace.org.uk/python/configobj.html">http://www.voidspace.org.uk/python/configobj.html</a></dt>
-<dd>
-</dd></dl>
+</dl>

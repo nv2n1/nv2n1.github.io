@@ -5,6 +5,7 @@ name: "pmfunc"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pmfunc/"
+description: "pmfunc - cat out a function from a module"
 ---
 
 pmfunc - cat out a function from a module 

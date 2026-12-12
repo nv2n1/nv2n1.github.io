@@ -4,6 +4,7 @@ name: "checkdigits-pl"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-checkdigits-pl/"
+description: "checkdigits - check or generate check digits"
 ---
 
 checkdigits - check or generate check digits 

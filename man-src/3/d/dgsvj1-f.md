@@ -17,8 +17,7 @@ description: "dgsvj1.f –"
 <p> <code>DGSVJ1</code> pre-processor for the routine sgesvj, applies Jacobi rotations targeting only particular pivots. </p>
 <p> <code>Purpose: </code></p>
 <dl COMPACT>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DGSVJ1 is called from SGESVJ as a pre-processor and that is its main
  purpose. It applies Jacobi rotations in the same way as SGESVJ does, but
@@ -45,11 +44,10 @@ description: "dgsvj1.f –"
  The number of sweeps is given in NSWEEP and the orthogonality threshold
  is given in TOL.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> <i>JOBV</i> </dd>
+<dd> <i>JOBV</i> </dd>
 <pre>
           JOBV is CHARACTER*1
           Specifies whether the output from this procedure is used
@@ -177,22 +175,19 @@ description: "dgsvj1.f –"
           = 0 : successful exit.
           &lt; 0 : if INFO = -i, then the i-th argument had an illegal value
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> Zlatko Drmac (Zagreb, Croatia) and Kresimir Veselic (Hagen, Germany)</dd></dl>
+<dd> Zlatko Drmac (Zagreb, Croatia) and Kresimir Veselic (Hagen, Germany)</dd></dl>
 <p> Definition at line 236 of file dgsvj1.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code.</p>

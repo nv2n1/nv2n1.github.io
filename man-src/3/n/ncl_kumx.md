@@ -4,6 +4,7 @@ name: "ncl_kumx"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_kumx/"
+description: "KUMX - Converts from user coordinates to metacode coordinates."
 ---
 
 KUMX - Converts from user coordinates to metacode coordinates.

@@ -9,13 +9,13 @@ description: "TQSL – digitally sign amateur radio contact logs"
 
 <p>TQSL &#8211; digitally sign amateur radio contact logs</p>
 <h2>Synopsis</h2>
-<p><code>tqsl</code> -i&nbsp;<wbr>[<i>certificate-file</i>]<i></i>&#8230; </p>
+<p><code>tqsl</code> -i&nbsp;[<i>certificate-file</i>]<i></i>&#8230; </p>
 <p> <code>tqsl</code> [<i>OPTIONS</i>] [<i>log-file</i>]<i></i>&#8230;</p>
 <h2>Description</h2>
 <p><code>TrustedQSL</code> is a file format and set of procedures that is used to send digitally signed QSL information (logs of contacts between amateur radio operators). One notable service that makes use of TrustedQSL is ARRL&#8217;s <i>Logbook of the World.</i> </p>
 <p> The <code>tqsl</code> program is used to digitally sign contact log files using a digital certificate. It is also used to generate requests for digital certificates and to store the resulting received digital certificates. (Certificates used to be handled by a separate program, <code>tqslcert</code>, but all functions are now handled by tqsl). </p>
 <p> This manual page briefly documents the <code>tqsl</code> program. Complete documentation is also available: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>tqsl</code>: file:///usr/share/TrustedQSL/help/tqslapp/main.htm</p>
+<p>&nbsp;&nbsp;<code>tqsl</code>: file:///usr/share/TrustedQSL/help/tqslapp/main.htm</p>
 <h2>Options</h2>
 <p><code>tqsl</code> accepts these command line options: </p>
 <dl>

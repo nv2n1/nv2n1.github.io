@@ -4,6 +4,7 @@ name: "zzip_rewind"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_rewind/"
+description: "zzip_rewind - ..."
 ---
 
 zzip_rewind - ...

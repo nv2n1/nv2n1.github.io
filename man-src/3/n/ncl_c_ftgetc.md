@@ -4,6 +4,7 @@ name: "ncl_c_ftgetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftgetc/"
+description: "c_ftgetc - retrieve a string valued parameter"
 ---
 
 c_ftgetc - retrieve a string valued parameter

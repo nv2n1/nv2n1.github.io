@@ -105,13 +105,13 @@ are:
 <dt><code>-n</code></dt>
 <dd> Modify number to name converstion. This flag supports 4 states, specified by the modulus of the number of -n flags set. By default ra* programs do not provide hostname lookups, but they do lookup port and protocol names. The first <code>-n</code> will suppress port number to service conversion, <code>-nn</code> will suppress translation of protocol numbers to names (no lookups). <code>-nnn</code> will return you to full conversion, translating hostnames, port and protocol names, and <code>-nnnn</code> will return you to the default behavior. Because this indicator can be set in the .rarc file, multiple <code>-n</code> flags progress through the cycle.</dd>
 <dt><code>-N [io]&lt;num&gt;, [io]&lt;start-end&gt;, [io]&lt;start+num&gt;</code></dt>
-<dd> Process the first <code>&lt;num&gt;</code> records, the inclusive range <code>&lt;start &#8211; end&gt;</code>, or process &lt;num + 1&gt; records starting at index number <code>&lt;start&gt;</code>. The optional 1st character indicates whether the specification is applied to the input or the output stream of records, the default is input. If applied to the input, these are the range of records that match the input filter.</dd>
+<dd> Process the first <code>&lt;num&gt;</code> records, the inclusive range <code>&lt;start -- end&gt;</code>, or process &lt;num + 1&gt; records starting at index number <code>&lt;start&gt;</code>. The optional 1st character indicates whether the specification is applied to the input or the output stream of records, the default is input. If applied to the input, these are the range of records that match the input filter.</dd>
 <dt><code>-p &lt;digits&gt;</code></dt>
 <dd> Print <code>&lt;digits&gt;</code> number of units of precision for floating point values.</dd>
 <dt><code>-q</code></dt>
 <dd> Run in quiet mode. Configure Ra to not print out the contents of records. This can be used for a number of maintenance tasks, where you would be interested in the outcome of a program, or its progress, say with the -D option, without printing each input record.</dd>
 <dt><code>-r [- | &lt;[type:]file[::soffset[:eoffset]] &#8230;&gt;]</code></dt>
-<dd> Read <code>&lt;type&gt;</code> data from <code>&lt;files&gt;</code> in the order presented on the commandline. &#8216;<code>&#8211;</code>&#8216; denotes stdin. Ra supports reading <code>argus</code> type data (default), <code>cisco</code> and <code>ft</code>, flow-tools type data. If you want to read a set of files and then, when done, read stdin, use multiple occurences of the <i>-r</i> option. Ra can read <code><a href="/docs/linux/man/1-gzip/">gzip</a>(1)</code>, <code><a href="/docs/linux/man/1-bzip2/">bzip2</a>(1)</code>, <code><a href="/docs/linux/man/1-xz/">xz</a>(1)</code> and <code><a href="/docs/linux/man/1-compress/">compress</a>(1)</code> compressed data files. Byte offset values allow the specification of a range of records within an uncompressed file. Byte offsets must be aligned to record boundaries. Valid record offsets can be obtained using +offset as an output field even from compressed files. </dd>
+<dd> Read <code>&lt;type&gt;</code> data from <code>&lt;files&gt;</code> in the order presented on the commandline. &#8216;<code>--</code>&#8216; denotes stdin. Ra supports reading <code>argus</code> type data (default), <code>cisco</code> and <code>ft</code>, flow-tools type data. If you want to read a set of files and then, when done, read stdin, use multiple occurences of the <i>-r</i> option. Ra can read <code><a href="/docs/linux/man/1-gzip/">gzip</a>(1)</code>, <code><a href="/docs/linux/man/1-bzip2/">bzip2</a>(1)</code>, <code><a href="/docs/linux/man/1-xz/">xz</a>(1)</code> and <code><a href="/docs/linux/man/1-compress/">compress</a>(1)</code> compressed data files. Byte offset values allow the specification of a range of records within an uncompressed file. Byte offsets must be aligned to record boundaries. Valid record offsets can be obtained using +offset as an output field even from compressed files. </dd>
 <p> Examples are: </p>
 <pre>
    -r file1 file2              read argus records from file1, then file2.
@@ -592,14 +592,10 @@ Any of the above host expressions can be prepended with the keywords
 <p> For some primitives, a direction qualifier is appropriate. These are <i>frag</i>, <i>reset</i>, <i>retrans</i>, <i>outoforder</i> and <i>winshut</i> </p>
 <p> Primitives may be combined using:</p>
 <dl>
-<dt>
-</dt><dd> A parenthesized group of primitives and operators (parentheses are special to the Shell and must be escaped).</dd>
-<dt>
-</dt><dd> Negation (`<code>!</code>&#8216; or `<code>not</code>&#8216;).</dd>
-<dt>
-</dt><dd> Concatenation (`<code>and</code>&#8216;).</dd>
-<dt>
-</dt><dd> Alternation (`<code>or</code>&#8216;).</dd></dl>
+<dd> A parenthesized group of primitives and operators (parentheses are special to the Shell and must be escaped).</dd>
+<dd> Negation (`<code>!</code>&#8216; or `<code>not</code>&#8216;).</dd>
+<dd> Concatenation (`<code>and</code>&#8216;).</dd>
+<dd> Alternation (`<code>or</code>&#8216;).</dd></dl>
 <p> Negation has highest precedence. Alternation and concatenation have equal precedence and associate left to right. Note that explicit <code>and</code> tokens, not juxtaposition, are now required for concatenation. </p>
 <p> If an identifier is given without a keyword, the most recent keyword is assumed. For example, </p>
 <pre>
@@ -621,40 +617,35 @@ Any of the above host expressions can be prepended with the keywords
 <h2>EXAMPLES</h2>
 <p> To report all TCP transactions from and to host &#8216;narly.wave.com&#8217;, reading transaction data from <i>argus-file</i> argus.data:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>ra -r argus.data - tcp and host narly.wave.com</code>
 </pre>
 </dd></dl>
 <p> To report all UDP based DNS traffic, reading transaction data from the remote <i>argus.server</i>:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>ra -S argus.server - udp port domain
 </code></pre>
 </dd></dl>
 <p> To report all UDP transactions seen by the remote <i>argus.server</i> on the port range 53-256, but not sending the filter to the remote argus process:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>ra -S argus.server - local udp port 53-256
 </code></pre>
 </dd></dl>
 <p> Create the <i>argus-file</i> icmp.log with all ICMP events involving the host nimrod, using data from <i>argus-file</i>, but reading the transaction data from <i>stdin</i>:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>cat </code><i>argus-file</i> | ra -r - -w icmp.log - icmp and host nimrod
 </pre>
 </dd></dl>
 <p> Read an <i>argus-file</i> at twice normal speed.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>ra -r argus.file -M rtime:2
 </code></pre>
@@ -662,8 +653,7 @@ Any of the above host expressions can be prepended with the keywords
 <h2>OUTPUT FORMAT</h2>
 <p> The following is a brief description of the default output of .B ra. While this is by no means the &#8216;preferred&#8217; set of data that one should generate, it represents a starting point for using flow data in general. This also looks pretty good on 80 column terminals. The format is:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>  time  flgs proto  shost  dir  daddr metrics state</i>
 </pre>
@@ -737,8 +727,7 @@ Any of the above host expressions can be prepended with the keywords
 <dt><code>dir</code></dt>
 <dd> The <i>dir</i> field will have the direction of the transaction, as can be best determined from the datum, and is used to indicate which hosts are transmitting. For TCP, the dir field indicates the actual source of the TCP connection, and the center character indicating the state of the transaction.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
      -  - transaction was NORMAL
      |  - transaction was RESET
@@ -752,16 +741,11 @@ Any of the above host expressions can be prepended with the keywords
 <dd> <i>metrics</i> represent the general sets of fields that reflect the activity of the flow. In the default output, there are 4 fields. The first 2 are the packet counts and the last 2 are the byte counts for the specific transaction. The fields are paired with the previous host fields, and represent the packets transmitted by the respective host.</dd>
 <dt><code>state</code></dt>
 <dd> The <i>state</i> field indicates the principle state for the transaction report, and is protocol dependent. For all the protocols, except ICMP, this field reports on the basic state of a transaction.</dd>
-<dt>
-</dt><dd> <code>REQ|INT (requested|initial)</code> This indicates that this is the <i>initial</i> state report for a transaction and is seen only when the <i>argus-server</i> is in DETAIL mode. For TCP connections this is <code>REQ</code>, indicating that a connection is being requested. For the connectionless protocols, such as UDP, this is <code>INT</code>.</dd>
-<dt>
-</dt><dd> <code>ACC (accepted)</code> This indicates that a request/response condition has occurred, and that a transaction has been detected between two hosts. For TCP, this indicates that a connection request has been answered, and the connection will be accepted. This is only seen when the <i>argus-server</i> is in DETAIL mode. For the connectionless protocols, this state indicates that there has been a single packet exchange between two hosts, and could qualify as a request/response transaction.</dd>
-<dt>
-</dt><dd> <code>EST|CON (established|connected)</code> This record type indicates that the reported transaction is active, and has been established or is continuing. This should be interpreted as a state report of a currently active transaction. For TCP, the EST state is only seen in DETAIL mode, and indicates that the three way handshake has been completed for a connection.</dd>
-<dt>
-</dt><dd> <code>CLO (closed) </code> TCP specific, this record type indicates that the TCP connection has closed normally.</dd>
-<dt>
-</dt><dd> <code>TIM (timeout)</code> Activity was not seen relating to this transaction, during the <code>argus</code> server&#8217;s timeout period for this protocol. This state is seen only when there were packets recorded since the last report for this transaction. </dd>
+<dd> <code>REQ|INT (requested|initial)</code> This indicates that this is the <i>initial</i> state report for a transaction and is seen only when the <i>argus-server</i> is in DETAIL mode. For TCP connections this is <code>REQ</code>, indicating that a connection is being requested. For the connectionless protocols, such as UDP, this is <code>INT</code>.</dd>
+<dd> <code>ACC (accepted)</code> This indicates that a request/response condition has occurred, and that a transaction has been detected between two hosts. For TCP, this indicates that a connection request has been answered, and the connection will be accepted. This is only seen when the <i>argus-server</i> is in DETAIL mode. For the connectionless protocols, this state indicates that there has been a single packet exchange between two hosts, and could qualify as a request/response transaction.</dd>
+<dd> <code>EST|CON (established|connected)</code> This record type indicates that the reported transaction is active, and has been established or is continuing. This should be interpreted as a state report of a currently active transaction. For TCP, the EST state is only seen in DETAIL mode, and indicates that the three way handshake has been completed for a connection.</dd>
+<dd> <code>CLO (closed) </code> TCP specific, this record type indicates that the TCP connection has closed normally.</dd>
+<dd> <code>TIM (timeout)</code> Activity was not seen relating to this transaction, during the <code>argus</code> server&#8217;s timeout period for this protocol. This state is seen only when there were packets recorded since the last report for this transaction. </dd>
 </dl>
 <p> For the ICMP and ICMPv6 protocols, the <i>state</i> field displays specific aspects of the ICMP type. ICMP state can have the values: </p>
 <pre>

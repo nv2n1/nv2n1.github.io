@@ -71,4 +71,4 @@ if (str == NULL) {
 /* talloc abort: ../src/main.c:25: Type mismatch:
    name[talloc_new: ../src/main.c:24] expected[char] */
 </code></pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

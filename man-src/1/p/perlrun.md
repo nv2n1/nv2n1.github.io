@@ -10,16 +10,16 @@ description: "perlrun – how to execute the Perl interpreter"
 
 <p> perlrun &#8211; how to execute the Perl interpreter </p>
 <h2>SYNOPSIS</h2>
-<p> <code>perl</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[ <code>-sTtuUWX</code> ]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[ <code>-hv</code> ] [ <code>-V</code>[:<i>configvar</i>] ]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[ <code>-cw</code> ] [ <code>-d</code>[<code>t</code>][:<i>debugger</i>] ] [ <code>-D</code>[<i>number/list</i>] ]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[ <code>-pna</code> ] [ <code>-F</code><i>pattern</i> ] [ <code>-l</code>[<i>octal</i>] ] [ <code>-0</code>[<i>octal/hexadecimal</i>] ]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[ <code>-I</code><i>dir</i> ] [ <code>-m</code>[<code>&#8211;</code>]<i>module</i> ] [ <code>-M</code>[<code>&#8211;</code>]<i>&#8216;module&#8230;&#8217;</i> ] [ <code>-f</code> ]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[ <code>-C [</code>number/list<code>] </code>]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[ <code>-S</code> ]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[ <code>-x</code>[<i>dir</i>] ]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[ <code>-i</code>[<i>extension</i>] ]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[ [<code>-e</code>|<code>-E</code>] <i>&#8216;command&#8217;</i> ] [ <code>&#8212;</code> ] [ <i>programfile</i> ] [ <i>argument</i> ]&#8230;</p>
+<p> <code>perl</code><tt>&nbsp;&nbsp;&nbsp;</tt>[ <code>-sTtuUWX</code> ]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[ <code>-hv</code> ] [ <code>-V</code>[:<i>configvar</i>] ]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[ <code>-cw</code> ] [ <code>-d</code>[<code>t</code>][:<i>debugger</i>] ] [ <code>-D</code>[<i>number/list</i>] ]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[ <code>-pna</code> ] [ <code>-F</code><i>pattern</i> ] [ <code>-l</code>[<i>octal</i>] ] [ <code>-0</code>[<i>octal/hexadecimal</i>] ]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[ <code>-I</code><i>dir</i> ] [ <code>-m</code>[<code>--</code>]<i>module</i> ] [ <code>-M</code>[<code>--</code>]<i>&#8216;module&#8230;&#8217;</i> ] [ <code>-f</code> ]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[ <code>-C [</code>number/list<code>] </code>]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[ <code>-S</code> ]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[ <code>-x</code>[<i>dir</i>] ]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[ <code>-i</code>[<i>extension</i>] ]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[ [<code>-e</code>|<code>-E</code>] <i>&#8216;command&#8217;</i> ] [ <code>&#8212;</code> ] [ <i>programfile</i> ] [ <i>argument</i> ]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> The normal way to run a Perl program is by making it directly executable, or else by passing the name of the source file as an argument on the command line. (An interactive Perl environment is also possible&#8212;see perldebug for details on how to do that.) Upon startup, Perl looks for your program in one of the following places:</p>
 <dl>
@@ -152,17 +152,17 @@ description: "perlrun – how to execute the Perl interpreter"
 <dd> <p> causes Perl to check the syntax of the program and then exit without executing it. Actually, it <i>will</i> execute any <code>&quot;BEGIN&quot;</code>, <code>&quot;UNITCHECK&quot;</code>, or <code>&quot;CHECK&quot;</code> blocks and any <code>&quot;use&quot;</code> statements: these are considered as occurring outside the execution of your program. <code>&quot;INIT&quot;</code> and <code>&quot;END&quot;</code> blocks, however, will be skipped. </p>
  </dd>
 <dt><code>-d</code></dt>
-<dd>  </dd>
+
 <dt><code>-dt</code></dt>
 <dd> <p> runs the program under the Perl debugger. See perldebug. If <code>t</code> is specified, it indicates to the debugger that threads will be used in the code being debugged. </p>
  </dd>
 <dt><code>-d:</code><i>MOD[=bar,baz]</i></dt>
-<dd>  </dd>
+
 <dt><code>-dt:</code><i>MOD[=bar,baz]</i></dt>
 <dd> <p> runs the program under the control of a debugging, profiling, or tracing module installed as <code>&quot;Devel::</code>MOD <code>&quot;</code>. E.g., <code>-d:DProf</code> executes the program using the <code>&quot;Devel::DProf&quot;</code> profiler. As with the <code>-M</code> flag, options may be passed to the <code>&quot;Devel::</code>MOD <code>&quot;</code> package where they will be received and interpreted by the <code>&quot;Devel::</code>MOD <code>::import&quot;</code> routine. Again, like <code>-M</code>, use -<code>-d:-</code>MOD to call <code>&quot;Devel::</code>MOD <code>::unimport&quot;</code> instead of import. The comma-separated list of options must follow a <code>&quot;=&quot;</code> character. If <code>t</code> is specified, it indicates to the debugger that threads will be used in the code being debugged. See perldebug. </p>
  </dd>
 <dt><code>-D</code><i>letters</i></dt>
-<dd>  </dd>
+
 <dt><code>-D</code><i>number</i></dt>
 <dd> <p> sets debugging flags. This switch is enabled only if your perl binary has been built with debugging enabled: normal production perls won&#8217;t have been. </p>
 <p> For example, to watch how perl executes your program, use <code>-Dtls</code>. Another nice value is <code>-Dx</code>, which lists your compiled syntax tree, and <code>-Dr</code> displays compiled regular expressions; the format of the output is explained in perldebguts. </p>
@@ -322,11 +322,11 @@ or
 <p> This sets <code>&quot;$\&quot;</code> to newline and then sets <code>$/</code> to the null character. </p>
  </dd>
 <dt><code>-m</code>[<code>-</code>]<i>module</i></dt>
-<dd>  </dd>
+
 <dt><code>-M</code>[<code>-</code>]<i>module</i></dt>
-<dd>  </dd>
+
 <dt><code>-M</code>[<code>-</code>]<i>&#8216;module ...&#8216;</i></dt>
-<dd>  </dd>
+
 <dt><code>-[mM]</code>[<code>-</code>]<i>module=arg[,arg]...</i></dt>
 <dd> <p> <code>-m</code><i>module</i> executes <code>&quot;use&quot;</code> <i>module</i> <code>&quot;();&quot;</code> before executing your program. This loads the module, but does not call its <code>&quot;import&quot;</code> method, so does not import subroutines and does not give effect to a pragma. </p>
 <p> <code>-M</code><i>module</i> executes <code>&quot;use&quot;</code> <i>module</i> <code>&quot;;&quot;</code> before executing your program. This loads the module and calls its <code>&quot;import&quot;</code> method, causing the module to have its default effect, typically importing subroutines or giving effect to a pragma. You can use quotes to add extra code after the module name, e.g., <code>&#8216;-M</code>MODULE <code> qw(foo bar)&#8216;</code>. </p>
@@ -443,7 +443,7 @@ or
 <dd> <p> Disables all warnings regardless of <code>&quot;use warnings&quot;</code> or <code>$^W</code>. See warnings. </p>
  </dd>
 <dt><code>-x</code></dt>
-<dd>  </dd>
+
 <dt><code>-x</code><i>directory</i></dt>
 <dd> <p> tells Perl that the program is embedded in a larger chunk of unrelated text, such as in a mail message. Leading garbage will be discarded until the first line that starts with <code>&quot;#!&quot;</code> and contains the string ``perl&#8217;&#8216;. Any meaningful switches on that line will be applied. </p>
 <p> All references to line numbers by the program (warnings, errors, ...) will treat the <code>&quot;#!&quot;</code> line as the first line. Thus a warning on the 2nd line of the program, which is on the 100th line in the file will be reported as line 2, not as line 100. This can be overridden by using the <code>&quot;#line&quot;</code> directive. (See ``Plain Old Comments (Not!)&#8216;&#8216; in perlsyn) </p>
@@ -479,7 +479,7 @@ or
 <p> Layers it makes sense to include in the PERLIO environment variable are briefly summarized below. For more details see PerlIO. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>:bytes</dt>
 <dd> <p> A pseudolayer that turns the <code>&quot;:utf8&quot;</code> flag <i>off</i> for the layer below; unlikely to be useful on its own in the global PERLIO environment variable. You perhaps were thinking of <code>&quot;:crlf:bytes&quot;</code> or <code>&quot;:perlio:bytes&quot;</code>. </p>

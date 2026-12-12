@@ -76,16 +76,11 @@ description: "ssh-add – adds private key identities to the OpenSSH authenticat
 <h2>FILES</h2>
 <dl>
 <dt><code>~/.ssh/id_dsa </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ecdsa </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ecdsa_sk </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ed25519 </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ed25519_sk </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_rsa </code></dt>
+<dt><code>~/.ssh/id_ecdsa </code></dt>
+<dt><code>~/.ssh/id_ecdsa_sk </code></dt>
+<dt><code>~/.ssh/id_ed25519 </code></dt>
+<dt><code>~/.ssh/id_ed25519_sk </code></dt>
+<dt><code>~/.ssh/id_rsa </code></dt>
 <dd> Contains the DSA, ECDSA, authenticator-hosted ECDSA, Ed25519, authenticator-hosted Ed25519 or RSA authentication identity of the user.</dd></dl>
 <p> Identity files should not be readable by anyone but the user. Note that <code>ssh-add</code> ignores identity files if they are accessible by others.</p>
 <h2>EXIT STATUS</h2>

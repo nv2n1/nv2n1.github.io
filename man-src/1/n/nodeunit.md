@@ -28,21 +28,21 @@ nodeunit[options]&lt;file - or -directory&gt;[ &lt; file - or -directory &gt; ..
 <dd> Allows the use of mocks and stubs</dd>
 </dl>
 <h2>OPTIONS</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>&#8211;config FILE</code>: </p>
+<p>&nbsp;&nbsp;<code>--config FILE</code>: </p>
 <p>Load config options from a JSON file, allows the customisation<br/>
 of color schemes for the default test reporter etc.<br/>
 See bin/nodeunit.json for current available options. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>&#8211;reporter FILE</code>: </p>
+<p>&nbsp;&nbsp;<code>--reporter FILE</code>: </p>
 <p>You can set the test reporter to a custom module or on of the modules<br/>
 in nodeunit/lib/reporters, when omitted, the default test runner is used. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>&#8211;list-reporters</code>: </p>
+<p>&nbsp;&nbsp;<code>--list-reporters</code>: </p>
 <p>List available build-in reporters. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>-h</code>,&nbsp;<wbr><code>&#8211;help</code>: </p>
+<p>&nbsp;&nbsp;<code>-h</code>,&nbsp;<code>--help</code>: </p>
 <p>Display the help and exit. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>-v</code>,&nbsp;<wbr><code>&#8211;version</code>: </p>
+<p>&nbsp;&nbsp;<code>-v</code>,&nbsp;<code>--version</code>: </p>
 <p>Output version information and exit. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>&lt;file-or-directory&gt;</code>:<br/>
-You can run nodeunit on specific files or on all&nbsp;<wbr><i>*.js</i>&nbsp;<wbr>files inside </p>
+<p>&nbsp;&nbsp;<code>&lt;file-or-directory&gt;</code>:<br/>
+You can run nodeunit on specific files or on all&nbsp;<i>*.js</i>&nbsp;files inside </p>
 <p>a directory.</p>
 <h2>AUTHORS</h2>
 <p> Written by Caolan McMahon and other nodeunit contributors.<br/>

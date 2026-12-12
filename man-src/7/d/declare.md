@@ -24,12 +24,10 @@ description: "DECLARE – define a cursor"
 <dt><code>INSENSITIVE</code></dt>
 <dd>Indicates that data retrieved from the cursor should be unaffected by updates to the table(s) underlying the cursor that occur after the cursor is created. In PostgreSQL, this is the default behavior; so this key word has no effect and is only accepted for compatibility with the SQL standard.</dd>
 <dt><code>SCROLL</code></dt>
-<dd>
-</dd><dt><code>NO SCROLL</code></dt>
+<dt><code>NO SCROLL</code></dt>
 <dd>SCROLL specifies that the cursor can be used to retrieve rows in a nonsequential fashion (e.g., backward). Depending upon the complexity of the query&#8217;s execution plan, specifying SCROLL might impose a performance penalty on the query&#8217;s execution time. NO SCROLL specifies that the cursor cannot be used to retrieve rows in a nonsequential fashion. The default is to allow scrolling in some cases; this is not the same as specifying SCROLL. See Notes [<code><a href="/docs/linux/man/7-declare/">declare</a></code>(7)] for details.</dd>
 <dt><code>WITH HOLD</code></dt>
-<dd>
-</dd><dt><code>WITHOUT HOLD</code></dt>
+<dt><code>WITHOUT HOLD</code></dt>
 <dd>WITH HOLD specifies that the cursor can continue to be used after the transaction that created it successfully commits. WITHOUT HOLD specifies that the cursor cannot be used outside of the transaction that created it. If neither WITHOUT HOLD nor WITH HOLD is specified, WITHOUT HOLD is the default.</dd>
 <dt><i>query</i></dt>
 <dd>A SELECT [<code><a href="/docs/linux/man/7-select/">select</a></code>(7)] or VALUES [<code><a href="/docs/linux/man/7-values/">values</a></code>(7)] command which will provide the rows to be returned by the cursor.</dd></dl>

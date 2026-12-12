@@ -17,8 +17,7 @@ description: "dsdot.f –"
 <h3>DOUBLE PRECISION function dsdot (integerN, real, dimension(*)SX, integerINCX, real, dimension(*)SY, integerINCY)</h3>
 <p> <code>DSDOT</code> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  Compute the inner product of two vectors with extended
  precision accumulation and result.
@@ -27,11 +26,10 @@ description: "dsdot.f –"
  where LX = 1 if INCX .GE. 0, else LX = 1+(1-N)*INCX, and LY is
  defined in a similar way using INCY.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
          number of elements in input vector(s)
@@ -59,33 +57,28 @@ description: "dsdot.f –"
 </dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> DSDOT </dd>
+<dd> DSDOT </dd>
 <pre>
           DSDOT is DOUBLE PRECISION
          DSDOT  double precision dot product (zero if N.LE.0)
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
-<p>&nbsp;<wbr></dd></dl>
+<dd>
+<p>&nbsp;</dd></dl>
 <p> <code>References: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   C. L. Lawson, R. J. Hanson, D. R. Kincaid and F. T.
   Krogh, Basic linear algebra subprograms for Fortran
@@ -100,7 +93,7 @@ description: "dsdot.f –"
   920501  Reformatted the REFERENCES section.  (WRB)
   070118  Reformat to LAPACK style (JL)
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 120 of file dsdot.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

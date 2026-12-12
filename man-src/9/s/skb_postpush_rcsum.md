@@ -4,6 +4,7 @@ name: "skb_postpush_rcsum"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_postpush_rcsum/"
+description: "skb_postpush_rcsum - update checksum for received skb after push"
 ---
 
 skb_postpush_rcsum - update checksum for received skb after push
@@ -15,7 +16,7 @@ skb_postpush_rcsum - update checksum for received skb after push
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to update</dd></dl>
+<dl><dd>buffer to update</dd></dl>
  
 
  <i>start</i>

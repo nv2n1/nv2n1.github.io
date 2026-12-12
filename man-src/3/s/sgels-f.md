@@ -36,7 +36,7 @@ description: "sgels.f –"
  handled in a single call; they are stored as the columns of the
  M-by-NRHS right hand side matrix B and the N-by-NRHS solution 
  matrix X.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>TRANS</i> </dd>
@@ -108,7 +108,7 @@ description: "sgels.f –"
  triangular factor of A is zero, so that A does not have
  full rank; the least squares solution could not be
  computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

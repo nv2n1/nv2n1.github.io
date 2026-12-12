@@ -13,11 +13,11 @@ description: "SSHFS – filesystem client based on ssh"
 <h3>mounting</h3>
 <dl>
 <dt><code>sshfs</code> [<i>user</i>@]<code>host</code>:[<i>dir</i>] <code>mountpoint</code> [<i>options</i>]</dt>
-<dd></dd></dl>
+</dl>
 <h3>unmounting</h3>
 <dl>
 <dt><code> mountpoint</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> SSHFS (Secure SHell FileSystem) is a file system for Linux (and other operating systems with a FUSE implementation, such as Mac OS X or FreeBSD) capable of operating on files on a remote computer using just a secure shell login on the remote computer. On the local computer where the SSHFS is mounted, the implementation makes use of the FUSE (Filesystem in Userspace) kernel module. The practical effect of this is that the end user can seamlessly interact with remote files being securely served over SSH just as if they were local files on his/her computer. On the remote computer the SFTP subsystem of SSH is used. </p>
 <p> If <i>host</i> is a numeric IPv6 address, it needs to be enclosed in square brackets.</p>
@@ -26,9 +26,9 @@ description: "SSHFS – filesystem client based on ssh"
 <dl>
 <dt><code>-o</code> opt,[opt&#8230;]</dt>
 <dd> mount options</dd>
-<dt><code>-h</code> <code>&#8211;help</code></dt>
+<dt><code>-h</code> <code>--help</code></dt>
 <dd> print help</dd>
-<dt><code>-V</code> <code>&#8211;version</code></dt>
+<dt><code>-V</code> <code>--version</code></dt>
 <dd> print version</dd></dl>
 <h3>SSHFS options:</h3>
 <dl>
@@ -188,14 +188,12 @@ description: "SSHFS – filesystem client based on ssh"
 <h3>Module options:</h3>
 <dl>
 <dt>[subdir]</dt>
-<dd>
-</dd><dt><code>-o</code> subdir=DIR</dt>
+<dt><code>-o</code> subdir=DIR</dt>
 <dd> prepend this directory to all paths (mandatory)</dd>
 <dt><code>-o</code> [no]rellinks</dt>
 <dd> transform absolute symlinks to relative</dd>
 <dt>[iconv]</dt>
-<dd>
-</dd><dt><code>-o</code> from_code=CHARSET</dt>
+<dt><code>-o</code> from_code=CHARSET</dt>
 <dd> original encoding of file names (default: UTF-8)</dd>
 <dt><code>-o</code> to_code=CHARSET</dt>
 <dd> new encoding of the file names (default: ISO-8859-2)</dd></dl>

@@ -93,13 +93,13 @@ print $f &#8220;Hello World!
 <p> The following tables list the ASCII and Latin 1 ordered sets including the subsets: C0 controls (0..31), ASCII graphics (32..7e), delete (7f), C1 controls (80..9f), and Latin-1 (a.k.a. ISO 8859-1) (a0..ff). In the table names of the Latin 1 extensions to ASCII have been labelled with character names roughly corresponding to <i>The Unicode Standard, Version 6.1</i> albeit with substitutions such as <tt>&quot;s/LATIN//&quot;</tt> and <tt>&quot;s/VULGAR//&quot;</tt> in all cases; <tt>&quot;s/CAPITAL LETTER//&quot;</tt> in some cases; and <tt>&quot;s/SMALL LETTER ([A-Z])/\l$1/&quot;</tt> in some other cases. Controls are listed using their Unicode 6.2 abbreviations. The differences between the 0037 and 1047 sets are flagged with <tt>&quot;**&quot;</tt>. The differences between the 1047 and POSIX-BC sets are flagged with <tt>&quot;##.&quot;</tt> All <tt>&quot;ord()&quot;</tt> numbers listed are decimal. If you would rather see this table listing octal values, then run the table (that is, the pod source text of this document, since this recipe may not work with a pod2_other_format translation) through:</p>
 <dl>
 <dt>recipe 0</dt>
-<dd></dd></dl>
+</dl>
 <p>perl &#8211; ne &#8216;if(/(.{29})(\d+)\s+(\d+)\s+(\d+)\s+(\d+)/)&#8217; &#8211; e &#8216;{printf(&#8220;%s%-5.03o%-5.03o%-5.03o%.03o
 &#8221;,$1,$2,$3,$4,$5)}&#8217; perlebcdic.pod</p>
 <p> If you want to retain the UTF-x code points then in script form you might want to write:</p>
 <dl>
 <dt>recipe 1</dt>
-<dd></dd></dl>
+</dl>
 <p>open(FH, &#8220;&lt;perlebcdic.pod&#8221;) or die &#8220;Could not open perlebcdic.pod: $!&#8221;;<br/>
 while (&lt;FH&gt;) {<br/>
      if (/(.{29})(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\.?(\d*)<br/>
@@ -128,13 +128,13 @@ while (&lt;FH&gt;) {<br/>
 <p> If you would rather see this table listing hexadecimal values then run the table through:</p>
 <dl>
 <dt>recipe 2</dt>
-<dd></dd></dl>
+</dl>
 <p>perl &#8211; ne &#8216;if(/(.{29})(\d+)\s+(\d+)\s+(\d+)\s+(\d+)/)&#8217; &#8211; e &#8216;{printf(&#8220;%s%-5.02X%-5.02X%-5.02X%.02X
 &#8221;,$1,$2,$3,$4,$5)}&#8217; perlebcdic.pod</p>
 <p> Or, in order to retain the UTF-x code points in hexadecimal:</p>
 <dl>
 <dt>recipe 3</dt>
-<dd></dd></dl>
+</dl>
 <p>open(FH, &#8220;&lt;perlebcdic.pod&#8221;) or die &#8220;Could not open perlebcdic.pod: $!&#8221;;<br/>
 while (&lt;FH&gt;) {<br/>
      if (/(.{29})(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\.?(\d*)<br/>
@@ -183,17 +183,17 @@ ISO 8859 &#8211; 1 POS &#8211; CCSID CCSID CCSID CCSID IX &#8211; 1047 chr 0819 
 <p> If you would rather see the above table in CCSID 0037 order rather than ASCII + Latin-1 order then run the table through:</p>
 <dl>
 <dt>recipe 4</dt>
-<dd></dd></dl>
+</dl>
 <p>perl &#8211; ne &#8216;if(/.{29}\d{1,3}\s{2,4}\d{1,3}\s{2,4}\d{1,3}\s{2,4}\d{1,3}/)&#8217; &#8211; e &#8216;{push(@l,$_)}&#8217; &#8211; e &#8216;END{print map{$_-&gt;[0]}&#8217; &#8211; e &#8216;          sort{$a-&gt;[1] &lt;=&gt; $b-&gt;[1]}&#8217; &#8211; e &#8216;          map{[$_,substr($_,34,3)]}@l;}&#8217; perlebcdic.pod</p>
 <p> If you would rather see it in CCSID 1047 order then change the number 34 in the last line to 39, like this:</p>
 <dl>
 <dt>recipe 5</dt>
-<dd></dd></dl>
+</dl>
 <p>perl &#8211; ne &#8216;if(/.{29}\d{1,3}\s{2,4}\d{1,3}\s{2,4}\d{1,3}\s{2,4}\d{1,3}/)&#8217; &#8211; e &#8216;{push(@l,$_)}&#8217; &#8211; e &#8216;END{print map{$_-&gt;[0]}&#8217; &#8211; e &#8216;          sort{$a-&gt;[1] &lt;=&gt; $b-&gt;[1]}&#8217; &#8211; e &#8216;          map{[$_,substr($_,39,3)]}@l;}&#8217; perlebcdic.pod</p>
 <p> If you would rather see it in POSIX-BC order then change the number 34 in the last line to 44, like this:</p>
 <dl>
 <dt>recipe 6</dt>
-<dd></dd></dl>
+</dl>
 <p>perl &#8211; ne &#8216;if(/.{29}\d{1,3}\s{2,4}\d{1,3}\s{2,4}\d{1,3}\s{2,4}\d{1,3}/)&#8217; &#8211; e &#8216;{push(@l,$_)}&#8217; &#8211; e &#8216;END{print map{$_-&gt;[0]}&#8217; &#8211; e &#8216;          sort{$a-&gt;[1] &lt;=&gt; $b-&gt;[1]}&#8217; &#8211; e &#8216;          map{[$_,substr($_,44,3)]}@l;}&#8217; perlebcdic.pod</p>
 <h3>Table in hex, sorted in 1047 order</h3>
 <p> Since this document was first written, the convention has become more and more to use hexadecimal notation for code points. To do this with the recipes and to also sort is a multi-step process, so here, for convenience, is the table from above, re-sorted to be in Code Page 1047 order, and using hex notation. </p>
@@ -746,10 +746,10 @@ $is_ebcdic = $Config{&#8216;ebcdic&#8217;} eq &#8216;define&#8217;;</p>
 <p> &lt;<a rel="nofollow" href="http://www.unicode.org/unicode/reports/tr16/">http://www.unicode.org/unicode/reports/tr16/</a>&gt; </p>
 <p> &lt;<a rel="nofollow" href="http://www.wps.com/projects/codes/">http://www.wps.com/projects/codes/</a>&gt; <code>ASCII:</code><code> American Standard Code for Information Infiltration</code> Tom Jennings, September 1999. </p>
 <p> <code>The Unicode Standard, Version 3.0</code> The Unicode Consortium, Lisa Moore ed., ISBN 0-201-61633-5, Addison Wesley Developers Press, February 2000. </p>
-<p> <code>CDRA: IBM</code><code> &#8211; Character Data Representation Architecture &#8211; Reference and Registry</code>, IBM SC09-2190-00, December 1996. </p>
+<p> <code>CDRA: IBM</code><code> -- Character Data Representation Architecture -- Reference and Registry</code>, IBM SC09-2190-00, December 1996. </p>
 <p> ``Demystifying Character Sets&#8217;&#8216;, Andrea Vine, Multilingual Computing &amp; Technology, <code>#26 Vol. 10 Issue 4</code>, August/September 1999; ISSN 1523-0309; Multilingual Computing Inc. Sandpoint ID, USA. </p>
 <p> <code>Codes, Ciphers, and Other Cryptic and Clandestine Communication</code> Fred B. Wrixon, ISBN 1-57912-040-7, Black Dog &amp; Leventhal Publishers, 1998. </p>
-<p> &lt;<a rel="nofollow" href="http://www.bobbemer.com/P-BIT.HTM">http://www.bobbemer.com/P-BIT.HTM</a>&gt; <code>IBM</code><code> &#8211; </code><code>EBCDIC</code><code> and the P-bit; The biggest Computer Goof Ever</code> Robert Bemer.  </p>
+<p> &lt;<a rel="nofollow" href="http://www.bobbemer.com/P-BIT.HTM">http://www.bobbemer.com/P-BIT.HTM</a>&gt; <code>IBM</code><code> -- </code><code>EBCDIC</code><code> and the P-bit; The biggest Computer Goof Ever</code> Robert Bemer.  </p>
 <h2>HISTORY</h2>
 <p> 15 April 2001: added UTF-8 and UTF-EBCDIC to main table, pvhp.  </p>
 <h2>AUTHOR</h2>

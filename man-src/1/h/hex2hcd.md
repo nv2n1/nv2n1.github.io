@@ -12,12 +12,11 @@ description: "hex2hcd – Broadcom Bluetooth firmware converter"
 <h2>DESCRIPTION</h2>
 <p> Broadcom Bluetooth firmware converter Usage:</p>
 <dl>
-<dt>
-</dt><dd> hex2hcd [options] &lt;file&gt;</dd></dl>
+<dd> hex2hcd [options] &lt;file&gt;</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-o</code>, <code>&#8211;output</code> &lt;file&gt;</dt>
+<dt><code>-o</code>, <code>--output</code> &lt;file&gt;</dt>
 <dd> Provide firmware output file</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show help options </dd>
 </dl>

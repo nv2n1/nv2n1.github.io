@@ -4,6 +4,7 @@ name: "smbldap-groupmod"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-smbldap-groupmod/"
+description: "smbldap-groupmod - Modify a group"
 ---
 
 smbldap-groupmod - Modify a group
@@ -28,18 +29,18 @@ The members to be added to the group in comma-delimeted form.
 The members to be removed from the group in comma-delimted form. 
 
  -a 
-add an automatic Security&nbsp;<wbr>ID&nbsp;<wbr>for the group&nbsp;<wbr>(SID). 
+add an automatic Security&nbsp;ID&nbsp;for the group&nbsp;(SID). 
 
  -s sid 
-set the group&nbsp;<wbr>SID. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>The&nbsp;<wbr>SID&nbsp;<wbr>must be unique and defined with the domain Security&nbsp;<wbr>ID&nbsp;<wbr>($SID)&nbsp;<wbr>like sid=$SID-rid where rid is the group rid. 
+set the group&nbsp;SID. 
+&nbsp;&nbsp;&nbsp;The&nbsp;SID&nbsp;must be unique and defined with the domain Security&nbsp;ID&nbsp;($SID)&nbsp;like sid=$SID-rid where rid is the group rid. 
 
  -r rid 
 set the group rid. 
-The&nbsp;<wbr>SID&nbsp;<wbr>is then calculated as sid=$SID-rid where&nbsp;<wbr><tt>$SID</tt>&nbsp;<wbr>is the domain Security&nbsp;<wbr>ID. 
+The&nbsp;SID&nbsp;is then calculated as sid=$SID-rid where&nbsp;<tt>$SID</tt>&nbsp;is the domain Security&nbsp;ID. 
 
  -t group type 
-set the&nbsp;<wbr>NT&nbsp;<wbr>Group type for the new group. Available values are 2&nbsp;<wbr>(domain group), 4&nbsp;<wbr>(local group)&nbsp;<wbr>and 5&nbsp;<wbr>(builtin group). The default group type is 2.
+set the&nbsp;NT&nbsp;Group type for the new group. Available values are 2&nbsp;(domain group), 4&nbsp;(local group)&nbsp;and 5&nbsp;(builtin group). The default group type is 2.
 
 <h2>Examples</h2>
 

@@ -17,7 +17,7 @@ description: "gmttrack – A shiptrack plotting program"
 <dt><i>leg-ids</i></dt>
 <dd> Can be one or more gmtleg-names, like c2104 v3206 etc.</dd>
 <dt><code>-J</code></dt>
-<dd> Selects the map projection. Scale is UNIT/degree, 1:xxxxx, or width in UNIT (upper case modifier). UNIT is cm, inch, or m, depending on the <code>MEASURE_UNIT</code> setting in .gmtdefaults4, but this can be overridden on the command line by appending <code>c</code>, <code>i</code>, or <code>m</code> to the scale/width value. When central meridian is optional, default is center of longitude range on <code>-R</code> option. Default standard parallel is the equator. For map height, max dimension, or min dimension, append <code>h</code>, <code>+</code>, or <code>&#8211;</code> to the width, respectively.<br/>
+<dd> Selects the map projection. Scale is UNIT/degree, 1:xxxxx, or width in UNIT (upper case modifier). UNIT is cm, inch, or m, depending on the <code>MEASURE_UNIT</code> setting in .gmtdefaults4, but this can be overridden on the command line by appending <code>c</code>, <code>i</code>, or <code>m</code> to the scale/width value. When central meridian is optional, default is center of longitude range on <code>-R</code> option. Default standard parallel is the equator. For map height, max dimension, or min dimension, append <code>h</code>, <code>+</code>, or <code>--</code> to the width, respectively.<br/>
  More details can be found in the <code>psbasemap</code> man pages. </dd>
 <p> <code>CYLINDRICAL PROJECTIONS:</code> </p>
 <p> <code>-Jc</code><i>lon0/lat0/scale</i> (Cassini)<br/>

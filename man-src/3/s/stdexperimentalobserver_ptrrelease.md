@@ -4,6 +4,7 @@ name: "stdexperimentalobserver_ptrrelease"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalobserver_ptrrelease/"
+description: "std::experimental::observer_ptr<W>::release - std::experimental::observer_ptr<W>::release"
 ---
 
 std::experimental::observer_ptr&lt;W&gt;::release - std::experimental::observer_ptr&lt;W&gt;::release
@@ -28,7 +29,7 @@ A pointer to the previously watched object, or nullptr if there was no watched o
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns a pointer to the watched object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns a pointer to the watched object 
 get <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;replaces the watched object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;replaces the watched object 
 reset <i>(public member function)</i> 

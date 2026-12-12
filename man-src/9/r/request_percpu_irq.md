@@ -13,8 +13,7 @@ description: "request_percpu_irq – allocate a percpu interrupt line"
 <h2>Arguments</h2>
 <p><i>irq</i></p>
 <dl>
-<dd>
-</dd><dd>Interrupt line to allocate</dd></dl>
+<dd>Interrupt line to allocate</dd></dl>
 <p> <i>handler</i></p>
 <dl>
 <dd>Function to be called when the IRQ occurs.</dd></dl>

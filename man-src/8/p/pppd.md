@@ -487,7 +487,7 @@ description: "pppd – Point-to-Point Protocol Daemon"
 <dd>pppd proxyarp</dd></dl>
 <p> To allow a user to use the PPP facilities, you need to allocate an IP address for that user&#8217;s machine and create an entry in /etc/ppp/pap-secrets, /etc/ppp/chap-secrets, or /etc/ppp/srp-secrets (depending on which authentication method the PPP implementation on the user&#8217;s machine supports), so that the user&#8217;s machine can authenticate itself. For example, if Joe has a machine called &quot;joespc&quot; that is to be allowed to dial in to the machine called &quot;server&quot; and use the IP address joespc.my.net, you would add an entry like this to /etc/ppp/pap-secrets or /etc/ppp/chap-secrets:</p>
 <dl>
-<dd>joespc<tt>&nbsp;</tt>server<tt>&nbsp;<wbr>&nbsp;</tt>&quot;joe&#8217;s secret&quot;<tt>&nbsp;<wbr>&nbsp;</tt>joespc.my.net
+<dd>joespc<tt>&nbsp;</tt>server<tt>&nbsp;&nbsp;</tt>&quot;joe&#8217;s secret&quot;<tt>&nbsp;&nbsp;</tt>joespc.my.net
 </dd></dl>
 <p> (See srp-entry(8) for a means to generate the server&#8217;s entry when SRP-SHA1 is in use.) Alternatively, you can create a username called (for example) &quot;ppp&quot;, whose login shell is pppd and whose home directory is /etc/ppp. Options to be used when pppd is run this way can be put in /etc/ppp/.ppprc. </p>
 <p> If your serial connection is any more complicated than a piece of wire, you may need to arrange for some control characters to be escaped. In particular, it is often useful to escape XON (^Q) and XOFF (^S), using <i>asyncmap a0000</i>. If the path includes a telnet, you probably should escape ^] as well (<i>asyncmap 200a0000</i>). If the path includes an rlogin, you will need to use the <i>escape ff</i> option on the end which is running the rlogin client, since many rlogin implementations are not transparent; they will remove the sequence [0xff, 0xff, 0x73, 0x73, followed by any 8 bytes] from the stream.</p>
@@ -677,34 +677,34 @@ description: "pppd – Point-to-Point Protocol Daemon"
 <p> The copyright notices contain the following statements. </p>
 <p> Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met: </p>
 <p> 1. Redistributions of source code must retain the above copyright<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;notice, this list of conditions and the following disclaimer. </p>
+&nbsp;&nbsp;&nbsp;notice, this list of conditions and the following disclaimer. </p>
 <p> 2. Redistributions in binary form must reproduce the above copyright<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;notice, this list of conditions and the following disclaimer in<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;the documentation and/or other materials provided with the<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;distribution. </p>
+&nbsp;&nbsp;&nbsp;notice, this list of conditions and the following disclaimer in<br/>
+&nbsp;&nbsp;&nbsp;the documentation and/or other materials provided with the<br/>
+&nbsp;&nbsp;&nbsp;distribution. </p>
 <p> 3. The name &quot;Carnegie Mellon University&quot; must not be used to<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;endorse or promote products derived from this software without<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;prior written permission. For permission or any legal<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;details, please contact </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Office of Technology Transfer </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Carnegie Mellon University </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;5000 Forbes Avenue </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Pittsburgh, PA&nbsp;<wbr>&nbsp;15213-3890 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(412)&nbsp;268-4387, fax:&nbsp;(412)&nbsp;268-7395 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tech-transfer [at] andrew.cmu.edu </p>
+&nbsp;&nbsp;&nbsp;endorse or promote products derived from this software without<br/>
+&nbsp;&nbsp;&nbsp;prior written permission. For permission or any legal<br/>
+&nbsp;&nbsp;&nbsp;details, please contact </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Office of Technology Transfer </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Carnegie Mellon University </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5000 Forbes Avenue </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pittsburgh, PA&nbsp;&nbsp;15213-3890 </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(412)&nbsp;268-4387, fax:&nbsp;(412)&nbsp;268-7395 </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tech-transfer [at] andrew.cmu.edu </p>
 <p> 3b. The name(s) of the authors of this software must not be used to<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;endorse or promote products derived from this software without<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;prior written permission. </p>
+&nbsp;&nbsp;&nbsp;endorse or promote products derived from this software without<br/>
+&nbsp;&nbsp;&nbsp;prior written permission. </p>
 <p> 4. Redistributions of any form whatsoever must retain the following<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;acknowledgements: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;This product includes software developed by Computing Services<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;at Carnegie Mellon University&nbsp;(<a rel="nofollow" href="http://www.cmu.edu/computing/">http://www.cmu.edu/computing/</a>).&quot; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;This product includes software developed by Paul Mackerras<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&lt;paulus [at] samba.org&gt;&quot;. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;This product includes software developed by Pedro Roque Marques<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&lt;pedro_m [at] yahoo.com&gt;&quot;. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;This product includes software developed by Tommi Komulainen<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&lt;Tommi.Komulainen [at] iki.fi&gt;&quot;. </p>
+&nbsp;&nbsp;&nbsp;acknowledgements: </p>
+<p>&nbsp;&nbsp;&nbsp;&quot;This product includes software developed by Computing Services<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;at Carnegie Mellon University&nbsp;(<a rel="nofollow" href="http://www.cmu.edu/computing/">http://www.cmu.edu/computing/</a>).&quot; </p>
+<p>&nbsp;&nbsp;&nbsp;&quot;This product includes software developed by Paul Mackerras<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;paulus [at] samba.org&gt;&quot;. </p>
+<p>&nbsp;&nbsp;&nbsp;&quot;This product includes software developed by Pedro Roque Marques<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;pedro_m [at] yahoo.com&gt;&quot;. </p>
+<p>&nbsp;&nbsp;&nbsp;&quot;This product includes software developed by Tommi Komulainen<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Tommi.Komulainen [at] iki.fi&gt;&quot;. </p>
 <p> CARNEGIE MELLON UNIVERSITY DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY BE LIABLE FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. </p>
 <p> THE AUTHORS OF THIS SOFTWARE DISCLAIM ALL WARRANTIES WITH REGARD TO THIS SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</p>
 </dl>

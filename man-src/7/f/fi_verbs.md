@@ -4,6 +4,7 @@ name: "fi_verbs"
 section: "7"
 letter: "f"
 url: "/docs/linux/man/7-fi_verbs/"
+description: "fi_verbs - The Verbs Fabric Provider"
 ---
 
 fi_verbs - The Verbs Fabric Provider

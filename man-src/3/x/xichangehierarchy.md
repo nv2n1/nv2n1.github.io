@@ -4,6 +4,7 @@ name: "xichangehierarchy"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xichangehierarchy/"
+description: "XIChangeHierarchy - change the device hierarchy."
 ---
 
 XIChangeHierarchy - change the device hierarchy. 

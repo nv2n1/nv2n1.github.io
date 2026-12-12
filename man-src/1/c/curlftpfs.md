@@ -16,11 +16,11 @@ description: "curlftpfs – mount a ftp host as a local directory"
 <p> curlftpfs is powered by libcurl for all transfer-related features. See <code><a href="/docs/linux/man/3-libcurl/">libcurl</a></code>(3) for details. The filesystem part is implemented on top of FUSE. See <code><a rel="nofollow" href="http://fuse.sourceforge.net/">http://fuse.sourceforge.net/</a></code> for details.</p>
 <h2>FTP OPTIONS</h2>
 <dl>
-<dt><code>-h/&#8211;help</code></dt>
+<dt><code>-h/--help</code></dt>
 <dd> Print help options.</dd>
-<dt><code>-v/&#8211;verbose</code></dt>
+<dt><code>-v/--verbose</code></dt>
 <dd> Make libcurl print verbose debug output.</dd>
-<dt><code>-V/&#8211;version</code></dt>
+<dt><code>-V/--version</code></dt>
 <dd> Print curlftpfs, libcurl and fuse versions.</dd>
 <dt><code>-o</code></dt>
 <dd> Options are specified with a <code>-o</code> flag followed by a comma separated string of options.</dd>
@@ -52,7 +52,7 @@ description: "curlftpfs – mount a ftp host as a local directory"
 <dd> Tell curlftpfs to enable the use of the EPSV command when doing passive FTP transfers. Curlftpfs will first attempt to use EPSV before PASV.</dd>
 <dt><code>engine=&lt;name&gt;</code></dt>
 <dd> Select the OpenSSL crypto engine to use for cipher operations. Use:<br/>
- <code>curl &#8211;engine list</code><br/>
+ <code>curl --engine list</code><br/>
  to print a list of build-time supported engines. Note that not all (or none) of the engines may be available at run-time.</dd>
 <dt><code>ftpfs_debug</code></dt>
 <dd> Make curlftpfs print lots of debug information. Useful only in conjunction with the <code>-d</code> option.</dd>
@@ -79,8 +79,7 @@ description: "curlftpfs – mount a ftp host as a local directory"
 <dd> make curlftpfs pick the same IP address that is already used for the control connection</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Disable the attempt to use the EPRT command instead of PORT by using <i>disable_eprt</i>. EPRT is really PORT++.</dd></dl>
 <dt><code>httpproxy</code></dt>
 <dd> Set the proxy type to HTTP. This is the default type.</dd>

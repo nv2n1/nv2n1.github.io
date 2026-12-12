@@ -26,9 +26,9 @@ A steady clock is used to measure the duration. This function may block for long
 <h2>Parameters</h2>
 <p>lock &#8211; an object of type Lock that meets the BasicLockable requirements, which must be locked by the current thread<br/>
 rel_time &#8211; an object of type std::chrono::duration representing the maximum time to spend waiting. Note that rel_time must be small enough not to overflow when added to std::chrono::steady_clock::now().<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;predicate which returns false if the waiting should be continued.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;predicate which returns false if the waiting should be continued.<br/>
 pred &#8211; The signature of the predicate function should be equivalent to the following:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool pred();</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bool pred();</p>
 <h2>Return value</h2>
 <p>1) std::cv_status::timeout if the relative timeout specified by rel_time expired, std::cv_status::no_timeout otherwise.<br/>
 2) false if the predicate pred still evaluates to false after the rel_time timeout expired, otherwise true. </p>
@@ -86,13 +86,13 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;Thread 1 timed out. i == 0<br/>
-&nbsp;<wbr>&nbsp;Notifying&#8230;<br/>
-&nbsp;<wbr>&nbsp;Thread 2 timed out. i == 0<br/>
-&nbsp;<wbr>&nbsp;Notifying again&#8230;<br/>
-&nbsp;<wbr>&nbsp;Thread 3 finished waiting. i == 1</p>
+<p>&nbsp;&nbsp;Thread 1 timed out. i == 0<br/>
+&nbsp;&nbsp;Notifying&#8230;<br/>
+&nbsp;&nbsp;Thread 2 timed out. i == 0<br/>
+&nbsp;&nbsp;Notifying again&#8230;<br/>
+&nbsp;&nbsp;Thread 3 finished waiting. i == 1</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;blocks the current thread until the condition variable is woken up<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blocks the current thread until the condition variable is woken up<br/>
 wait <i>(public member function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;blocks the current thread until the condition variable is woken up or until specified time point has been reached<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blocks the current thread until the condition variable is woken up or until specified time point has been reached<br/>
 wait_until <i>(public member function)</i> </p>

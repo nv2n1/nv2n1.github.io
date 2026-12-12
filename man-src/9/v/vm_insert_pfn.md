@@ -4,6 +4,7 @@ name: "vm_insert_pfn"
 section: "9"
 letter: "v"
 url: "/docs/linux/man/9-vm_insert_pfn/"
+description: "vm_insert_pfn - insert single pfn into user vma"
 ---
 
 vm_insert_pfn - insert single pfn into user vma
@@ -15,7 +16,7 @@ vm_insert_pfn - insert single pfn into user vma
 <h2>Arguments</h2>
 
 <i>vma</i>
-<dl><dd></dd><dd>user vma to map to</dd></dl>
+<dl><dd>user vma to map to</dd></dl>
  
 
  <i>addr</i>

@@ -13,8 +13,7 @@ description: "crypto_ahash_import – import message digest state"
 <h2>Arguments</h2>
 <p><i>req</i></p>
 <dl>
-<dd>
-</dd><dd>reference to ahash_request handle the state is imported into</dd></dl>
+<dd>reference to ahash_request handle the state is imported into</dd></dl>
 <p> <i>in</i></p>
 <dl>
 <dd>buffer holding the state</dd></dl>

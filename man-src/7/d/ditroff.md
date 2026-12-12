@@ -4,6 +4,7 @@ name: "ditroff"
 section: "7"
 letter: "d"
 url: "/docs/linux/man/7-ditroff/"
+description: "ditroff - classical device-independent roff"
 ---
 
 ditroff - classical device-independent roff

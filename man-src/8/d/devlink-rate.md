@@ -37,8 +37,7 @@ OPTIONS := {
 <dt><i>VALUE</i></dt>
 <dd>These parameter accept a floating point number, possibly followed by either a unit (both SI and IEC units supported).</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>bit or a bare number</dt>
 <dd>Bits per second</dd>
 <dt>kbit</dt>
@@ -94,12 +93,12 @@ OPTIONS := {
 <dl>
 <dd># devlink -jp port function rate show pci/0000:03:00.0/2<br/>
  { </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;rate&quot;:&nbsp;{ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;pci/0000:03:00.0/2&quot;:&nbsp;{ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;type&quot;:&nbsp;&quot;leaf&quot;, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;tx_share&quot;: 1500000 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&quot;rate&quot;:&nbsp;{ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pci/0000:03:00.0/2&quot;:&nbsp;{ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;:&nbsp;&quot;leaf&quot;, </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;tx_share&quot;: 1500000 </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
  }</dl>
 <p> <code>*</code> Create node rate object with name &quot;1st_group&quot; on pci/0000:03:00.0 device:</p>
 <dl>
@@ -107,12 +106,12 @@ OPTIONS := {
 <p> <code>*</code> Create node rate object with specified parameters:</p>
 <dl>
 <dd># devlink port function rate add pci/0000:03:00.0/2nd_group \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>tx_share 10Mbit tx_max 30Mbit parent 1st_group
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>tx_share 10Mbit tx_max 30Mbit parent 1st_group
 </dd></dl>
 <p> <code>*</code> Set parameters to the specified leaf rate object:</p>
 <dl>
 <dd># devlink port function rate set pci/0000:03:00.0/1 \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>tx_share 2Mbit tx_max 10Mbit
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>tx_share 2Mbit tx_max 10Mbit
 </dd></dl>
 <p> <code>*</code> Set leaf&#8217;s parent to &quot;1st_group&quot;:</p>
 <dl>

@@ -494,8 +494,7 @@ description: "XmManager — The Manager widget class"
 <dt><code>XmNinitialFocus</code></dt>
 <dd>Specifies the ID of a widget descendant of the manager. The widget must meet these conditions:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The widget must be either a tab group or a non-tab-group widget that can receive keyboard focus. For the definition of a tab group, see the description of the Manager, Primitive, and Gadget <code>XmNnavigationType</code> resources. In general a widget can receive keyboard focus when it is a primitive, a gadget, or a manager (such as a DrawingArea with no traversable children) that acts as a primitive.</dd>
 <dt> &bull;</dt>
@@ -506,8 +505,7 @@ description: "XmManager — The Manager widget class"
 <dd>If the widget does not meet these conditions, <code>XmNinitialFocus</code> is treated as if the value were NULL.</dd>
 <dd>This resource is meaningful only when the nearest shell ancestor&#8217;s <code>XmNkeyboardFocusPolicy</code> is <code>XmEXPLICIT</code>. It is used to determine which widget receives focus in these situations:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>When the manager is the child of a shell and the shell hierarchy receives focus for the first time</dd>
 <dt> &bull;</dt>
@@ -515,8 +513,7 @@ description: "XmManager — The Manager widget class"
 </dl>
 <dd>Focus is then determined as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>If <code>XmNinitialFocus</code> is a traversable non-tab-group widget, that widget receives focus.</dd>
 <dt> &bull;</dt>
@@ -533,8 +530,7 @@ description: "XmManager — The Manager widget class"
 <dt><code>XmNnavigationType</code></dt>
 <dd>Determines whether the widget is a tab group.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmNONE</code></dt>
 <dd>Indicates that the widget is not a tab group.</dd>
 <dt><code>XmTAB_GROUP</code></dt>
@@ -549,8 +545,7 @@ description: "XmManager — The Manager widget class"
 <dt><code>XmNpopupHandlerCallback</code></dt>
 <dd>Allows the application to control which popup menu will be automatically posted. The reason can either be <code>XmCR_POST</code> or <code>XmCR_REPOST:</code></dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCR_POST</code></dt>
 <dd>Indicates that this is a regular posting request.</dd>
 <dt><code>XmCR_REPOST</code></dt>
@@ -574,8 +569,7 @@ description: "XmManager — The Manager widget class"
 <dl COMPACT>
 <dd>where:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>unit</i></dt>
 <dd>is &lt;&quot; &quot;, pixels, inches, centimeters, millimeters, points, font units&gt;</dd>
 <dt><i>pixels</i></dt>
@@ -600,8 +594,7 @@ description: "XmManager — The Manager widget class"
 <dl COMPACT>
 <dd><code>XmNunitType</code> can have the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmPIXELS</code></dt>
 <dd>All values provided to the widget are treated as normal pixel values.</dd>
 <dt><code>XmMILLIMETERS</code></dt>

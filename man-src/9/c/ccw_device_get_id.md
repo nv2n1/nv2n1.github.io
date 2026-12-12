@@ -13,8 +13,7 @@ description: "ccw_device_get_id – obtain a ccw device id"
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>device to obtain the id for</dd></dl>
+<dd>device to obtain the id for</dd></dl>
 <p> <i>dev_id</i></p>
 <dl>
 <dd>where to fill in the values</dd></dl>

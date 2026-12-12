@@ -13,8 +13,7 @@ description: "rpc_find_or_alloc_pipe_dir_object –"
 <h2>Arguments</h2>
 <p><i>net</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to struct net</dd></dl>
+<dd>pointer to struct net</dd></dl>
 <p> <i>pdh</i></p>
 <dl>
 <dd>pointer to struct rpc_pipe_dir_head</dd></dl>

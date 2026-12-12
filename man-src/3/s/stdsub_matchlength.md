@@ -4,6 +4,7 @@ name: "stdsub_matchlength"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdsub_matchlength/"
+description: "std::sub_match<BidirIt>::length - std::sub_match<BidirIt>::length"
 ---
 
 std::sub_match&lt;BidirIt&gt;::length - std::sub_match&lt;BidirIt&gt;::length

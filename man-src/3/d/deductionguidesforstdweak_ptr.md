@@ -4,6 +4,7 @@ name: "deductionguidesforstdweak_ptr"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-deductionguidesforstdweak_ptr/"
+description: "deductionguidesforstd::weak_ptr - deductionguidesforstd::weak_ptr"
 ---
 
 deductionguidesforstd::weak_ptr - deductionguidesforstd::weak_ptr
@@ -17,11 +18,11 @@ One deduction_guide is provided for std::weak_ptr to account for the edge case m
 <h2>Example</h2>// Run this code 
 
  
-&nbsp;<wbr>&nbsp;#include &lt;memory&gt; 
+&nbsp;&nbsp;#include &lt;memory&gt; 
 
  
-&nbsp;<wbr>&nbsp;int main() 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;auto p = std::make_shared&lt;int&gt;(42); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::weak_ptr w{p}; // explicit deduction guide is used in this case 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;int main() 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auto p = std::make_shared&lt;int&gt;(42); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::weak_ptr w{p}; // explicit deduction guide is used in this case 
+&nbsp;&nbsp;}

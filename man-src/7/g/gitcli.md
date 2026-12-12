@@ -20,7 +20,7 @@ description: "gitcli – Git command-line interface and conventions"
 <dl>
 <dd>&bull; Without disambiguating <code>&#8212;</code>, Git makes a reasonable guess, but errors out and asking you to disambiguate when ambiguous. E.g. if you have a file called HEAD in your work tree, <code>git diff HEAD</code> is ambiguous, and you have to say either <code>git diff HEAD &#8212;</code> or <code>git diff &#8212; HEAD</code> to disambiguate.</dd></dl>
 <dl>
-<dd>&bull; Because <code>&#8212;</code> disambiguates revisions and paths in some commands, it cannot be used for those commands to separate options and revisions. You can use <code>&#8211;end-of-options</code> for this (it also works for commands that do not distinguish between revisions in paths, in which case it is simply an alias for <code>&#8212;</code>). </dd>
+<dd>&bull; Because <code>&#8212;</code> disambiguates revisions and paths in some commands, it cannot be used for those commands to separate options and revisions. You can use <code>--end-of-options</code> for this (it also works for commands that do not distinguish between revisions in paths, in which case it is simply an alias for <code>&#8212;</code>). </dd>
 <p> When writing a script that is expected to handle random user-input, it is a good practice to make it explicit which arguments are which by placing disambiguating <code>&#8212;</code> at appropriate places.</dl>
 <dl>
 <dd>&bull; Many commands allow wildcards in paths, but you need to protect them from getting globbed by the shell. These two mean different things: </dd>
@@ -38,11 +38,11 @@ $ git restore \*.c</pre>
 <dl>
 <dd>&bull; splitting short options to separate words (prefer <code>git foo -a -b</code> to <code>git foo -ab</code>, the latter may not even work).</dd></dl>
 <dl>
-<dd>&bull; when a command-line option takes an argument, use the <i>stuck</i> form. In other words, write <code>git foo -oArg</code> instead of <code>git foo -o Arg</code> for short options, and <code>git foo &#8211;long-opt=Arg</code> instead of <code>git foo &#8211;long-opt Arg</code> for long options. An option that takes optional option-argument must be written in the <i>stuck</i> form.</dd></dl>
+<dd>&bull; when a command-line option takes an argument, use the <i>stuck</i> form. In other words, write <code>git foo -oArg</code> instead of <code>git foo -o Arg</code> for short options, and <code>git foo --long-opt=Arg</code> instead of <code>git foo --long-opt Arg</code> for long options. An option that takes optional option-argument must be written in the <i>stuck</i> form.</dd></dl>
 <dl>
 <dd>&bull; when you give a revision parameter to a command, make sure the parameter is not ambiguous with a name of a file in the work tree. E.g. do not write <code>git log -1 HEAD</code> but write <code>git log -1 HEAD &#8212;</code>; the former will not work if you happen to have a file called <code>HEAD</code> in the work tree.</dd></dl>
 <dl>
-<dd>&bull; many commands allow a long option <code>&#8211;option</code> to be abbreviated only to their unique prefix (e.g. if there is no other option whose name begins with <code>opt</code>, you may be able to spell <code>&#8211;opt</code> to invoke the <code>&#8211;option</code> flag), but you should fully spell them out when writing your scripts; later versions of Git may introduce a new option whose name shares the same prefix, e.g. <code>&#8211;optimize</code>, to make a short prefix that used to be unique no longer unique.</dd></dl>
+<dd>&bull; many commands allow a long option <code>--option</code> to be abbreviated only to their unique prefix (e.g. if there is no other option whose name begins with <code>opt</code>, you may be able to spell <code>--opt</code> to invoke the <code>--option</code> flag), but you should fully spell them out when writing your scripts; later versions of Git may introduce a new option whose name shares the same prefix, e.g. <code>--optimize</code>, to make a short prefix that used to be unique no longer unique.</dd></dl>
 <h2>Enhanced Option Parser</h2>
 <p>From the Git 1.5.4 series and further, many Git commands (not all of them at the time of the writing though) come with an enhanced option parser. </p>
 <p> Here is a list of the facilities provided by this option parser.</p>
@@ -68,11 +68,11 @@ usage: git describe [&lt;options&gt;] &lt;commit-ish&gt;*
 <dl>
 <dd>Some Git commands take options that are only used for plumbing or that are deprecated, and such options are hidden from the default usage. This option gives the full list of options.</dd></dl>
 <h3>Negating options</h3>
-<p>Options with long option names can be negated by prefixing <code>&#8211;no-</code>. For example, <code>git branch</code> has the option <code>&#8211;track</code> which is <i>on</i> by default. You can use <code>&#8211;no-track</code> to override that behaviour. The same goes for <code>&#8211;color</code> and <code>&#8211;no-color</code>.</p>
+<p>Options with long option names can be negated by prefixing <code>--no-</code>. For example, <code>git branch</code> has the option <code>--track</code> which is <i>on</i> by default. You can use <code>--no-track</code> to override that behaviour. The same goes for <code>--color</code> and <code>--no-color</code>.</p>
 <h3>Aggregating short options</h3>
 <p>Commands that support the enhanced option parser allow you to aggregate short options. This means that you can for example use <code>git rm -rf</code> or <code>git clean -fdx</code>.</p>
 <h3>Abbreviating long options</h3>
-<p>Commands that support the enhanced option parser accepts unique prefix of a long option as if it is fully spelled out, but use this with a caution. For example, <code>git commit &#8211;amen</code> behaves as if you typed <code>git commit &#8211;amend</code>, but that is true only until a later version of Git introduces another option that shares the same prefix, e.g. <code>git commit &#8211;amenity</code> option.</p>
+<p>Commands that support the enhanced option parser accepts unique prefix of a long option as if it is fully spelled out, but use this with a caution. For example, <code>git commit --amen</code> behaves as if you typed <code>git commit --amend</code>, but that is true only until a later version of Git introduces another option that shares the same prefix, e.g. <code>git commit --amenity</code> option.</p>
 <h3>Separating argument from the option</h3>
 <p>You can write the mandatory option parameter to an option as a separate word on the command line. That means that all the following uses work: </p>
 <dl>
@@ -90,18 +90,18 @@ $ git describe --abbrev=10 HEAD # correct
 $ git describe --abbrev 10 HEAD # NOT WHAT YOU MEANT</pre>
 </dd></dl>
 <h2>Notes On Frequently Confused Options</h2>
-<p>Many commands that can work on files in the working tree and/or in the index can take <code>&#8211;cached</code> and/or <code>&#8211;index</code> options. Sometimes people incorrectly think that, because the index was originally called cache, these two are synonyms. They are <code>not</code> &#8212; these two options mean very different things. </p>
+<p>Many commands that can work on files in the working tree and/or in the index can take <code>--cached</code> and/or <code>--index</code> options. Sometimes people incorrectly think that, because the index was originally called cache, these two are synonyms. They are <code>not</code> &#8212; these two options mean very different things. </p>
 <dl>
-<dd>&bull; The <code>&#8211;cached</code> option is used to ask a command that usually works on files in the working tree to <code>only</code> work with the index. For example, <code>git grep</code>, when used without a commit to specify from which commit to look for strings in, usually works on files in the working tree, but with the <code>&#8211;cached</code> option, it looks for strings in the index.</dd></dl>
+<dd>&bull; The <code>--cached</code> option is used to ask a command that usually works on files in the working tree to <code>only</code> work with the index. For example, <code>git grep</code>, when used without a commit to specify from which commit to look for strings in, usually works on files in the working tree, but with the <code>--cached</code> option, it looks for strings in the index.</dd></dl>
 <dl>
-<dd>&bull; The <code>&#8211;index</code> option is used to ask a command that usually works on files in the working tree to <code>also</code> affect the index. For example, <code>git stash apply</code> usually merges changes recorded in a stash entry to the working tree, but with the <code>&#8211;index</code> option, it also merges changes to the index as well.</dd></dl>
-<p> <code>git apply</code> command can be used with <code>&#8211;cached</code> and <code>&#8211;index</code> (but not at the same time). Usually the command only affects the files in the working tree, but with <code>&#8211;index</code>, it patches both the files and their index entries, and with <code>&#8211;cached</code>, it modifies only the index entries. </p>
+<dd>&bull; The <code>--index</code> option is used to ask a command that usually works on files in the working tree to <code>also</code> affect the index. For example, <code>git stash apply</code> usually merges changes recorded in a stash entry to the working tree, but with the <code>--index</code> option, it also merges changes to the index as well.</dd></dl>
+<p> <code>git apply</code> command can be used with <code>--cached</code> and <code>--index</code> (but not at the same time). Usually the command only affects the files in the working tree, but with <code>--index</code>, it patches both the files and their index entries, and with <code>--cached</code>, it modifies only the index entries. </p>
 <p> See also m[blue]<code><a rel="nofollow" href="https://lore.kernel.org/git/7v64clg5u9.fsf@assigned-by-dhcp.cox.net/">https://lore.kernel.org/git/7v64clg5u9.fsf@assigned-by-dhcp.cox.net/</a></code>m[] and m[blue]<code><a rel="nofollow" href="https://lore.kernel.org/git/7vy7ej9g38.fsf@gitster.siamese.dyndns.org/">https://lore.kernel.org/git/7vy7ej9g38.fsf@gitster.siamese.dyndns.org/</a></code>m[] for further information. </p>
-<p> Some other commands that also work on files in the working tree and/or in the index can take <code>&#8211;staged</code> and/or <code>&#8211;worktree</code>. </p>
+<p> Some other commands that also work on files in the working tree and/or in the index can take <code>--staged</code> and/or <code>--worktree</code>. </p>
 <dl>
-<dd>&bull; <code>&#8211;staged</code> is exactly like <code>&#8211;cached</code>, which is used to ask a command to only work on the index, not the working tree.</dd></dl>
+<dd>&bull; <code>--staged</code> is exactly like <code>--cached</code>, which is used to ask a command to only work on the index, not the working tree.</dd></dl>
 <dl>
-<dd>&bull; <code>&#8211;worktree</code> is the opposite, to ask a command to work on the working tree only, not the index.</dd></dl>
+<dd>&bull; <code>--worktree</code> is the opposite, to ask a command to work on the working tree only, not the index.</dd></dl>
 <dl>
 <dd>&bull; The two options can be specified together to ask a command to work on both the index and the working tree.</dd></dl>
 <h2>Git</h2>

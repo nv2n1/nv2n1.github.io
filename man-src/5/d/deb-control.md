@@ -24,8 +24,7 @@ description: "deb-control – Debian binary packages' master control file format
 <dt><code>Maintainer:</code> <i>fullname-email</i> (recommended)</dt>
 <dd>Should be in the format &#8220;Joe Bloggs &lt;jbloggs [at] foo.com&gt;&#8221;, and is typically the person who created the package, as opposed to the author of the software that was packaged.</dd>
 <dt><code>Description:</code> <i>short-description</i> (recommended)</dt>
-<dd>
-</dd><dt> <i>long-description</i></dt>
+<dt> <i>long-description</i></dt>
 <dd>The format for the package description is a short brief summary on the first line (after the <code>Description</code> field). The following lines should be used as a longer, more detailed description. Each line of the long description must be preceded by a space, and blank lines in the long description must contain a single &#8216;<code>.</code>&#8216; following the preceding space.</dd>
 <dt><code>Section:</code> <i>section</i></dt>
 <dd>This is a general field that gives the package a category based on the software that it installs. Some common sections are <code>utils</code>, <code>net</code>, <code>mail</code>, <code>text</code>, <code>x11</code>, etc.</dd>
@@ -55,8 +54,7 @@ description: "deb-control – Debian binary packages' master control file format
 <dt><code>Multi-Arch:</code> <code>no</code>|<code>same</code>|<code>foreign</code>|<code>allowed</code></dt>
 <dd>This field is used to indicate how this package should behave on a multi-arch installations.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>no</code></dt>
 <dd>This value is the default when the field is omitted, in which case adding the field with an explicit <code>no</code> value is generally not needed.</dd>
 <dt><code>same</code></dt>
@@ -67,14 +65,12 @@ description: "deb-control – Debian binary packages' master control file format
 <dd>This allows reverse-dependencies to indicate in their <code>Depends</code> field that they accept this package from a foreign architecture by qualifying the package name with <code>:any</code>, but has no effect otherwise.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>Source:</code> <i>source-name</i> [<code>(</code><i>source-version</i><code>)</code>]</dt>
 <dd>The name of the source package that this binary package came from, if it is different than the name of the package itself. If the source version differs from the binary version, then the <i>source-name</i> will be followed by a <i>source-version</i> in parenthesis. This can happen for example on a binary-only non-maintainer upload, or when setting a different binary version via &laquo;<code>dpkg-gencontrol -v</code>&raquo;.</dd>
 <dt><code>Subarchitecture:</code> <i>value</i></dt>
-<dd>
-</dd><dt><code>Kernel-Version:</code> <i>value</i></dt>
-<dd>
-</dd><dt><code>Installer-Menu-Item:</code> <i>value</i></dt>
+<dt><code>Kernel-Version:</code> <i>value</i></dt>
+<dt><code>Installer-Menu-Item:</code> <i>value</i></dt>
 <dd>These fields are used by the debian-installer and are usually not needed. See /usr/share/doc/debian-installer/devel/modules.txt from the <code>debian-installer</code> package for more details about them.</dd>
 <dt><code>Depends:</code> <i>package-list</i></dt>
 <dd>List of packages that are required for this package to provide a non-trivial amount of functionality. The package maintenance software will not allow a package to be installed if the packages listed in its <code>Depends</code> field aren&#8217;t installed (at least not without using the force options). In an installation, the postinst scripts of packages listed in <code>Depends</code> fields are run before those of the packages which depend on them. On the opposite, in a removal, the prerm script of a package is run before those of the packages listed in its <code>Depends</code> field.</dd>

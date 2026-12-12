@@ -10,7 +10,7 @@ description: "atomic-pull – fetch an image locally"
 
 <p> atomic-pull &#8211; fetch an image locally </p>
 <h2>SYNOPSIS</h2>
-<p> <code>atomic pull</code> [<code>-h|&#8211;help</code>] [<code>&#8211;storage=[ostree|docker]</code>] [<code>-t</code>|<code>&#8211;type</code> atomic] IMAGE </p>
+<p> <code>atomic pull</code> [<code>-h|--help</code>] [<code>--storage=[ostree|docker]</code>] [<code>-t</code>|<code>--type</code> atomic] IMAGE </p>
 <h2>DESCRIPTION</h2>
 <p> <code>atomic pull</code>, will fetch a remote image and store it locally. </p>
 <p> You can pull an image from a docker registry (like docker.io) to your local docker daemon with atomic pull. </p>
@@ -35,8 +35,8 @@ description: "atomic-pull – fetch an image locally"
 <p> If you use the &#8211;type atomic switch to interact with an atomic registry, Atomic will still use the policy to determine if verification is needed. The signature itself will be obtained from the atomic registry. An example of pulling from an atomic registry could be: </p>
 <p> atomic pull &#8211;type atomic my-atomic-registry:images/foobar </p>
 <h2>OPTIONS:</h2>
-<p> <code>-h</code> <code>&#8211;help</code> Print usage statement </p>
-<p> <code>&#8211;storage=[ostree|docker]</code> Define the destination storage for the pulled image. </p>
-<p> <code>-t</code> <code>&#8211;type atomic</code> Define an alternate registry type. The only valid option is <code>atomic</code> for when you want to take advantage of advanced atomic registry options. </p>
+<p> <code>-h</code> <code>--help</code> Print usage statement </p>
+<p> <code>--storage=[ostree|docker]</code> Define the destination storage for the pulled image. </p>
+<p> <code>-t</code> <code>--type atomic</code> Define an alternate registry type. The only valid option is <code>atomic</code> for when you want to take advantage of advanced atomic registry options. </p>
 <h2>HISTORY</h2>
 <p> April 2016, Originally compiled by Giuseppe Scrivano (gscrivan at redhat dot com) </p>

@@ -4,6 +4,7 @@ name: "upload-conf"
 section: "5"
 letter: "u"
 url: "/docs/linux/man/5-upload-conf/"
+description: "upload.conf - configuration file for libreport."
 ---
 
 upload.conf - configuration file for libreport.

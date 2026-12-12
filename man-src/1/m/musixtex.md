@@ -14,8 +14,7 @@ description: "musixtex – processes MusiXTeX files, using pre-processors prepmx
 <h2>DESCRIPTION</h2>
 <dl>
 <dt>If a jobname argument has a .tex extension, the default effect is to process the file using</dt>
-<dd>
-</dd><dt><code><a href="/docs/linux/man/1-etex/">etex</a></code>(1)</dt>
+<dt><code><a href="/docs/linux/man/1-etex/">etex</a></code>(1)</dt>
 <dd> (first pass)</dd>
 <dt><code><a href="/docs/linux/man/1-musixflx/">musixflx</a></code>(1)</dt>
 <dd> (second pass)</dd>
@@ -26,7 +25,7 @@ description: "musixtex – processes MusiXTeX files, using pre-processors prepmx
 <dt><code><a href="/docs/linux/man/1-ps2pdf/">ps2pdf</a></code>(1)</dt>
 <dd> (Postscript to Portable Document Format)</dd>
 <dt>normally followed by removal of intermediate and log files. A log musixtex.log is generated, even if other log files are removed.</dt>
-<dd></dd></dl>
+</dl>
 <p> If a jobname argument has a .pmx extension, the file is first preprocessed using <code><a href="/docs/linux/man/1-pmxab/">pmxab</a></code>(1) and the resulting .tex file is processed as above. </p>
 <p> If a jobname argument has a .xml extension, the file is first preprocessed using <code><a href="/docs/linux/man/1-xml2pmx/">xml2pmx</a></code>(1) and the resulting .pmx file is processed as above. </p>
 <p> If a jobname argument has a .mtx extension, the file is first preprocessed using <code><a href="/docs/linux/man/1-prepmx/">prepmx</a></code>(1) and the resulting .pmx file is processed as above. </p>
@@ -35,9 +34,9 @@ description: "musixtex – processes MusiXTeX files, using pre-processors prepmx
 <p> If a jobname argument has none of these extensions, the script will look for a file <i>jobname</i>.xml or <i>jobname</i>.mtx or <i>jobname</i>.pmx or <i>jobname</i>.aspc or <i>jobname</i>.tex or <i>jobname</i>.ltx<i>,</i> in that order, and process it as above.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-v, -version, &#8211;version</code></dt>
+<dt><code>-v, -version, --version</code></dt>
 <dd> output program name and version number, and quit</dd>
-<dt><code>-h, -help, &#8211;help</code></dt>
+<dt><code>-h, -help, --help</code></dt>
 <dd> output usage summary and quit</dd>
 <dt><code>-l </code></dt>
 <dd> assume LaTeX source; implied if the file has .ltx extension</dd>
@@ -83,17 +82,17 @@ description: "musixtex – processes MusiXTeX files, using pre-processors prepmx
 <dd>
 <p> Note that four TeX engines are available via the -l and -p options:</p>
 </dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;etex&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;default</dt>
+&nbsp;&nbsp;&nbsp;&nbsp;etex&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;default</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;latex&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-l<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pdfetex&nbsp;<wbr>&nbsp;<wbr>&nbsp;-p<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pdflatex&nbsp;<wbr>&nbsp;-l -p</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;latex&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-l<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;pdfetex&nbsp;&nbsp;&nbsp;-p<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;pdflatex&nbsp;&nbsp;-l -p</dd>
 <dt>If the -F option is used, options -l and -p need to be set if the engine name does not contain &quot;latex&quot; and &quot;pdf&quot; respectively. For example, the above four engines can be replaced by:</dt>
 <dd>
-&nbsp;<wbr>&nbsp;-F&nbsp;&quot;luatex &#8211;output-format=dvi&quot;&nbsp;<br/>
-&nbsp;<wbr>&nbsp;-F&nbsp;&quot;lualatex &#8211;output-format=dvi&quot;<br/>
-&nbsp;<wbr>&nbsp;-F&nbsp;&quot;luatex&quot;&nbsp;-p<br/>
-&nbsp;<wbr>&nbsp;-F&nbsp;&quot;lualatex&quot;&nbsp;-p </dd>
+&nbsp;&nbsp;-F&nbsp;&quot;luatex &#8211;output-format=dvi&quot;&nbsp;<br/>
+&nbsp;&nbsp;-F&nbsp;&quot;lualatex &#8211;output-format=dvi&quot;<br/>
+&nbsp;&nbsp;-F&nbsp;&quot;luatex&quot;&nbsp;-p<br/>
+&nbsp;&nbsp;-F&nbsp;&quot;lualatex&quot;&nbsp;-p </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-autosp/">autosp</a></code>(1), <code><a href="/docs/linux/man/1-etex/">etex</a></code>(1), <code><a href="/docs/linux/man/1-latex/">latex</a></code>(1), <code><a href="/docs/linux/man/1-pdfetex/">pdfetex</a></code>(1), <code><a href="/docs/linux/man/1-pdflatex/">pdflatex</a></code>(1), <code><a href="/docs/linux/man/1-makeindex/">makeindex</a></code>(1), <code><a href="/docs/linux/man/1-musixflx/">musixflx</a></code>(1), <code><a href="/docs/linux/man/1-dvipdfm/">dvipdfm</a></code>(1), <code><a href="/docs/linux/man/1-dvips/">dvips</a></code>(1), <code><a href="/docs/linux/man/1-pmxab/">pmxab</a></code>(1), <code><a href="/docs/linux/man/1-pmxchords/">pmxchords</a></code>(1), <code><a href="/docs/linux/man/1-prepmx/">prepmx</a></code>(1), <code><a href="/docs/linux/man/1-ps2pdf/">ps2pdf</a></code>(1), <code><a href="/docs/linux/man/1-xml2pmx/">xml2pmx</a></code>(1) and musixdoc.pdf.</p>

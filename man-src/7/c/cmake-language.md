@@ -164,7 +164,7 @@ message(&quot;First Argument
 <h3>Command Definitions</h3>
 <p>The <code>macro()</code>/<code>endmacro()</code>, and <code>function()</code>/<code>endfunction()</code> commands delimit code blocks to be recorded for later invocation as commands.</p>
 <h2>Variables</h2>
-<p>Variables are the basic unit of storage in the CMake Language. Their values are always of string type, though some commands may interpret the strings as values of other types. The <code>set()</code> and <code>unset()</code> commands explicitly set or unset a variable, but other commands have semantics that modify variables as well. Variable names are case-sensitive and may consist of almost any text, but we recommend sticking to names consisting only of alphanumeric characters plus <code>_</code> and <code>&#8211;</code>. </p>
+<p>Variables are the basic unit of storage in the CMake Language. Their values are always of string type, though some commands may interpret the strings as values of other types. The <code>set()</code> and <code>unset()</code> commands explicitly set or unset a variable, but other commands have semantics that modify variables as well. Variable names are case-sensitive and may consist of almost any text, but we recommend sticking to names consisting only of alphanumeric characters plus <code>_</code> and <code>--</code>. </p>
 <p> Variables have dynamic scope. Each variable &quot;set&quot; or &quot;unset&quot; creates a binding in the current scope:</p>
 <dl>
 <dt><code>Function Scope</code></dt>

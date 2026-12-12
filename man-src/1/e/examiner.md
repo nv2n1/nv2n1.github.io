@@ -13,17 +13,14 @@ description: "examiner – A ELF binary executable analyzer"
 <p> <code>examiner</code> [ <code>-hvVsHRLq</code> ] [ <code>-d directory</code> ] [ <code>-C coroner.conf</code> ] [ <code>-o outfile</code> ] [ <code>-c &#8216;comment char&#8217;</code> ] -x executable</p>
 <h2>DESCRIPTION</h2>
 <p> The <i>examiner</i> is a program used to analyze and comment on ELF executables. Its purpose is mainly intended for forensic analysis but can be used for general reverse engineering. The goal is to take a foreign executable and analyze it without running it. The <i>examiner</i> relies on objdump to do its disassembly and then it parses the assembly output and attempts to put human readable comments to help facilitate analysis of the binary. </p>
-<p> The commented file will be created with the name of the target binary with the extension of .commented. By default the Examiner creates <i></i>$HOME<i>/examiner-data</i> directory to store its output. This can be overridden with the <code>-d</code> option. Also if The Coroners Toolkit (TCT) is installed the <i>examiner</i> will use the directory specified by TCT.  See below for more information for using the Examiner with TCT.  You may use the <code>-o</code> option to specify a seperate file for the commented source. If you use <code>-o &#8211;</code> Then Examiner will print the commented source to STDOUT. </p>
+<p> The commented file will be created with the name of the target binary with the extension of .commented. By default the Examiner creates <i></i>$HOME<i>/examiner-data</i> directory to store its output. This can be overridden with the <code>-d</code> option. Also if The Coroners Toolkit (TCT) is installed the <i>examiner</i> will use the directory specified by TCT.  See below for more information for using the Examiner with TCT.  You may use the <code>-o</code> option to specify a seperate file for the commented source. If you use <code>-o --</code> Then Examiner will print the commented source to STDOUT. </p>
 <p> The <i>examiner</i> requires that you use the <code>-x</code> option to specify an executable to analyze. By default the <i>examiner</i> only reports what Phase of analysis it is currently working on. The <i>examiner</i> analyzes binaries in four phases.</p>
 <dl>
 <dt>PHASE 1 &#8211; Initial analysis and parsing</dt>
-<dd>
-</dd><dt>PHASE 2 &#8211; Passes over the information and collects info</dt>
-<dd>
-</dd><dt>PHASE 3 &#8211; Manipulates collected data to draw conclusions</dt>
-<dd>
-</dd><dt>PHASE 4 &#8211; Generate the commented output</dt>
-<dd></dd></dl>
+<dt>PHASE 2 &#8211; Passes over the information and collects info</dt>
+<dt>PHASE 3 &#8211; Manipulates collected data to draw conclusions</dt>
+<dt>PHASE 4 &#8211; Generate the commented output</dt>
+</dl>
 <p> If the <code>-v</code> option is used then the program will report on each step within the phase as well. You can also have a brief summary reported that will give you some information about the total number of functions found, etc. If you don&#8217;t want any output you can use the <code>-q</code> option. </p>
 <p> The <i>examiner</i> will attempt to read ASCII strings from the .rodata section headers. It will then cross references this information in its output. It attempts to only print the printable characters and display hex or C style representations for special characters such as &#8216;
 &#8217;. In the commented output the <i>examiner</i> will restrict the length of the string. This feature can be overridden with the <code>-L</code> option. This is really not recommended. </p>
@@ -36,9 +33,8 @@ description: "examiner – A ELF binary executable analyzer"
 <h2>FILES</h2>
 <dl>
 <dt><i>coroner.conf</i> &#8211; (optional conf file)</dt>
-<dd>
-</dd><dt><i>examiner_hashes.pl</i> &#8211; (optional) If present won&#8217;t parse header files</dt>
-<dd></dd></dl>
+<dt><i>examiner_hashes.pl</i> &#8211; (optional) If present won&#8217;t parse header files</dt>
+</dl>
 <h2>LICENSE</h2>
 <p> The program is copyrighted by Craig Smith under the terms of the GPL</p>
 <h2>AUTHOR(s)</h2>

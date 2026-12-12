@@ -4,6 +4,7 @@ name: "stdfilesystempathformat"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystempathformat/"
+description: "std::filesystem::path::format - std::filesystem::path::format"
 ---
 
 std::filesystem::path::format - std::filesystem::path::format
@@ -31,5 +32,5 @@ On POSIX systems, there is no difference between native and generic format.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a path 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a path 
 constructor <i>(public member function)</i> 

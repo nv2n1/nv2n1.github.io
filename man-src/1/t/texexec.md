@@ -15,37 +15,37 @@ description: "texexec – TeXExec"
 <p> <code>TeXExec</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;make</code></dt>
+<dt><code>--make</code></dt>
 <dd> make formats</dd>
-<dt><code>&#8211;check</code></dt>
+<dt><code>--check</code></dt>
 <dd> check versions</dd>
-<dt><code>&#8211;process</code></dt>
+<dt><code>--process</code></dt>
 <dd> process file</dd>
-<dt><code>&#8211;mptex</code></dt>
+<dt><code>--mptex</code></dt>
 <dd> process mp file</dd>
-<dt><code>&#8211;mpxtex</code></dt>
+<dt><code>--mpxtex</code></dt>
 <dd> process mpx file</dd>
-<dt><code>&#8211;mpgraphic</code></dt>
+<dt><code>--mpgraphic</code></dt>
 <dd> process mp file to stand-alone graphics</dd>
-<dt><code>&#8211;mpstatic</code></dt>
+<dt><code>--mpstatic</code></dt>
 <dd> process mp/ctx file to stand-alone graphics</dd>
-<dt><code>&#8211;listing</code></dt>
+<dt><code>--listing</code></dt>
 <dd> list of file content</dd>
-<dt><code>&#8211;figures</code></dt>
+<dt><code>--figures</code></dt>
 <dd> generate overview of figures</dd>
-<dt><code>&#8211;modules</code></dt>
+<dt><code>--modules</code></dt>
 <dd> generate module documentation</dd>
-<dt><code>&#8211;pdfarrange</code></dt>
+<dt><code>--pdfarrange</code></dt>
 <dd> impose pages (booklets)</dd>
-<dt><code>&#8211;pdfselect</code></dt>
+<dt><code>--pdfselect</code></dt>
 <dd> select pages from file(s)</dd>
-<dt><code>&#8211;pdfcopy</code></dt>
+<dt><code>--pdfcopy</code></dt>
 <dd> copy pages from file(s)</dd>
-<dt><code>&#8211;pdftrim</code></dt>
+<dt><code>--pdftrim</code></dt>
 <dd> trim pages from file(s)</dd>
-<dt><code>&#8211;pdfcombine</code></dt>
+<dt><code>--pdfcombine</code></dt>
 <dd> combine multiple pages</dd>
-<dt><code>&#8211;pdfsplit</code></dt>
+<dt><code>--pdfsplit</code></dt>
 <dd> split file in pages</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

@@ -19,7 +19,7 @@ description: "dsecnd_EXT_ETIME.f –"
 <dd>
 <pre> DSECND returns the user time for a process in seconds.
  This version gets the time from the EXTERNAL system function ETIME.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

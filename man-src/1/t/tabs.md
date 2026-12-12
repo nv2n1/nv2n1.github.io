@@ -50,7 +50,7 @@ tabs -8
 &nbsp;.in&nbsp;+4 </p>
 <pre>
 tabs 1,6,11,16,21
-<br>
+<br/>
 tabs 1 6 11 16 21
 </pre>
 <p>&nbsp;.in -4 </p>
@@ -98,12 +98,10 @@ tabs 1,+5,+5,+5,+5
 <dt><code>+m</code><i>&nbsp;margin</i></dt>
 <dd> The effect depends on whether the terminal has the margin capabilities:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 If the terminal provides the capability for setting the left margin, tabs uses this, and adjusts the available width for tab-stops.<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 If the terminal does not provide the margin capabilities, tabs imitates the effect, putting the tab stops at the appropriate place on each line. The terminal&#8217;s left-margin is not modified.</dd></dl>
-<dt>
-</dt><dd> If the <i>margin</i> parameter is omitted, the default is 10. Use <code>+m0</code> to reset the left margin, i.e., to the left edge of the terminal&#8217;s display. Before setting a left-margin, tabs resets the margin to reduce problems which might arise on moving the cursor before the current left-margin.</dd></dl>
+<dd> If the <i>margin</i> parameter is omitted, the default is 10. Use <code>+m0</code> to reset the left margin, i.e., to the left edge of the terminal&#8217;s display. Before setting a left-margin, tabs resets the margin to reduce problems which might arise on moving the cursor before the current left-margin.</dd></dl>
 <p> When setting or resetting the left-margin, tabs may reset the right-margin.</p>
 <h2>PORTABILITY</h2>
 <p> <i>IEEE Std 1003.1/The Open Group Base Specifications Issue 7</i> (POSIX.1-2008) describes a <code>tabs</code> utility. However<br/>
@@ -117,8 +115,7 @@ tabs 1,+5,+5,+5,+5
 <p> POSIX documents no limits on the number of tab stops. Documentation for other implementations states that there is a limit on the number of tab stops (e.g., 20 in PWB/Unix&#8217;s <code>tabs</code> utility). While some terminals may not accept an arbitrary number of tab stops, this implementation will attempt to set tab stops up to the right margin of the screen, if the given list happens to be that long. </p>
 <p> The <i>Rationale</i> section of the POSIX documentation goes into some detail about the ways the committee considered redesigning the <code>tabs</code> and <code>tput</code> utilities, without proposing an improved solution. It comments that</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> no known historical version of tabs supports the capability of setting arbitrary tab stops.</dd></dl>
 <p> However, the <i>Explicit Lists</i> described in this manual page were implemented in PWB/Unix. Those provide the capability of setting abitrary tab stops.</p>
 <h2>SEE ALSO</h2>

@@ -57,7 +57,7 @@ description: "staprun – systemtap runtime"
 <dl>
 <dd>/lib/modules/VERSION/systemtap</dd></dl>
 <p> Any additional arguments on the command line are passed to the module. One use of these additional module arguments is to set the value of global variables declared within the module. </p>
-<p> $ stap -p4 -m mod1 -e&nbsp;<wbr>&#8216;global var1=&quot;foo&quot;; probe begin{printf(&quot;%s
+<p> $ stap -p4 -m mod1 -e&nbsp;&#8216;global var1=&quot;foo&quot;; probe begin{printf(&quot;%s
 &quot;, var1); exit()}&#8217; </p>
 <p> Running this with an additional module argument: </p>
 <p> $ staprun mod1.ko var1=&quot;HelloWorld&quot;<br/>

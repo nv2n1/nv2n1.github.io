@@ -4,6 +4,7 @@ name: "stdchronoabsstdchronoduration"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoabsstdchronoduration/"
+description: "std::chrono::abs(std::chrono::duration) - std::chrono::abs(std::chrono::duration)"
 ---
 
 std::chrono::abs(std::chrono::duration) - std::chrono::abs(std::chrono::duration)
@@ -26,12 +27,12 @@ Absolute value of d
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template &lt;class Rep, class Period, class = std::enable_if_t&lt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::chrono::duration&lt;Rep, Period&gt;::min() &lt; std::chrono::duration&lt;Rep, Period&gt;::zero()&gt;&gt; 
-&nbsp;<wbr>&nbsp;constexpr std::chrono::duration&lt;Rep, Period&gt; abs(duration&lt;Rep, Period&gt; d) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return d &gt;= d.zero() ? d : -d; 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template &lt;class Rep, class Period, class = std::enable_if_t&lt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::chrono::duration&lt;Rep, Period&gt;::min() &lt; std::chrono::duration&lt;Rep, Period&gt;::zero()&gt;&gt; 
+&nbsp;&nbsp;constexpr std::chrono::duration&lt;Rep, Period&gt; abs(duration&lt;Rep, Period&gt; d) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return d &gt;= d.zero() ? d : -d; 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -40,11 +41,11 @@ Absolute value of d
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;implements unary + and unary - 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;implements unary + and unary - 
 operator+ <i>(public member function)</i> 
 operator- 
 abs(int) 
 labs 
 llabs computes absolute value of an integral value (|x|) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 

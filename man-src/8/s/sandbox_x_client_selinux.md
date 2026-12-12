@@ -5,6 +5,7 @@ name: "sandbox_x_client_selinux"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-sandbox_x_client_selinux/"
+description: "sandbox_x_client_selinux - Security Enhanced Linux Policy for the sandbox_x_client processes Security-Enhanced Linux secures the sandbox_x_client processes..."
 ---
 
 <p> sandbox_x_client_selinux - Security Enhanced Linux Policy for the sandbox_x_client processes  </p>
@@ -57,7 +58,7 @@ url: "/docs/linux/man/8-sandbox_x_client_selinux/"
  <code>cifs_t</code> </p>
 <p> <br/>
  <code>fusefs_t</code> </p>
-<p> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/var/run/user/[^/]*/gvfs<br/>
+<p> <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/var/run/user/[^/]*/gvfs<br/>
  <br/>
  </p>
 <p> <br/>
@@ -70,7 +71,7 @@ url: "/docs/linux/man/8-sandbox_x_client_selinux/"
  <code>sandbox_x_client_tmpfs_t</code> </p>
 <p> <br/>
  <code>security_t</code> </p>
-<p> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>/selinux<br/>
+<p> <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>/selinux<br/>
  <br/>
  </p>
 <h2>COMMANDS</h2>

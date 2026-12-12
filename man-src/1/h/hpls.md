@@ -32,7 +32,7 @@ description: "hpls — list the contents of a directory on an HFS+ volume"
 <dd> Show the catalogue ID for each entry. Every file and directory on an HFS+ volume has a unique catalogue ID.<br/>
 &nbsp;</dd>
 <dt><code>-l</code></dt>
-<dd> Display entries in long format. This format shows the entry type (&quot;d&quot; for directory, &quot;f&quot; for file, &quot;F&quot; for locked file), flags (&quot;i&quot; for invisible), type and creator (four-character strings) for files only, size (number of items in a directory or resource and data bytes of a file, respectively), date of last modification (or creation if the <code>-c</code> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt> flag is given), and name. </dd>
+<dd> Display entries in long format. This format shows the entry type (&quot;d&quot; for directory, &quot;f&quot; for file, &quot;F&quot; for locked file), flags (&quot;i&quot; for invisible), type and creator (four-character strings) for files only, size (number of items in a directory or resource and data bytes of a file, respectively), date of last modification (or creation if the <code>-c</code> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> flag is given), and name. </dd>
 <p>&nbsp;</p>
 <dt><code>-m</code></dt>
 <dd> Display entries in a continuous format separated by commas.<br/>

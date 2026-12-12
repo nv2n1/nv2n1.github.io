@@ -4,6 +4,7 @@ name: "antlr3commontreenewfromtree"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-antlr3commontreenewfromtree/"
+description: "include/antlr3defs.h - Basic type and constant definitions for ANTLR3 Runtime."
 ---
 
 include/antlr3defs.h - 
@@ -343,7 +344,7 @@ include/antlr3defs.h -
  
 
  <b>Returns:</b>
-<dl COMPACT><dd></dd><dl COMPACT><dt>*
+<dl COMPACT><dl COMPACT><dt>*
 </dt><dd>Pointer to new input stream context upon success
 </dd><dt>*
 </dt><dd>One of the ANTLR3_ERR_ defines on error.</dd></dl></dl>
@@ -541,14 +542,14 @@ include/antlr3defs.h -
  
 
  <b>Returns:</b>
-<dl COMPACT><dd></dd><dl COMPACT><dt>*
+<dl COMPACT><dl COMPACT><dt>*
 </dt><dd>Pointer to new input stream context upon success
 </dd><dt>*
 </dt><dd>One of the ANTLR3_ERR_ defines on error.</dd></dl></dl>
  
 
  <b>Remarks:</b>
-<dl COMPACT><dd></dd><dl COMPACT><dt>*
+<dl COMPACT><dl COMPACT><dt>*
 </dt><dd>ANTLR does not alter the input string in any way.
 </dd><dt>*
 </dt><dd>String is slightly incorrect in that the passed in pointer can be to any memory in C version of ANTLR3 of course.</dd></dl></dl>
@@ -568,14 +569,14 @@ include/antlr3defs.h -
  
 
  <b>Returns:</b>
-<dl COMPACT><dd></dd><dl COMPACT><dt>*
+<dl COMPACT><dl COMPACT><dt>*
 </dt><dd>Pointer to new input stream context upon success
 </dd><dt>*
 </dt><dd>One of the ANTLR3_ERR_ defines on error.</dd></dl></dl>
  
 
  <b>Remarks:</b>
-<dl COMPACT><dd></dd><dl COMPACT><dt>*
+<dl COMPACT><dl COMPACT><dt>*
 </dt><dd>ANTLR does not alter the input string in any way.
 </dd><dt>*
 </dt><dd>String is slightly incorrect in that the passed in pointer can be to any memory in C version of ANTLR3 of course.</dd></dl></dl>
@@ -595,14 +596,14 @@ include/antlr3defs.h -
  
 
  <b>Returns:</b>
-<dl COMPACT><dd></dd><dl COMPACT><dt>*
+<dl COMPACT><dl COMPACT><dt>*
 </dt><dd>Pointer to new input stream context upon success
 </dd><dt>*
 </dt><dd>One of the ANTLR3_ERR_ defines on error.</dd></dl></dl>
  
 
  <b>Remarks:</b>
-<dl COMPACT><dd></dd><dl COMPACT><dt>*
+<dl COMPACT><dl COMPACT><dt>*
 </dt><dd>ANTLR does not alter the input string in any way.
 </dd><dt>*
 </dt><dd>String is slightly incorrect in that the passed in pointer can be to any memory in C version of ANTLR3 of course.</dd></dl></dl>

@@ -28,8 +28,7 @@ description: "git-effort – Show effort statistics on file(s)"
 <p> Note: Output will first appear unsorted, then the screen is cleared and the sorted list is output. The initial unsorted list is not shown in the examples for brevity. </p>
 <p> Displays &quot;effort&quot; statistics:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ git effort-- above 5 file commits active days
         git -
@@ -45,8 +44,7 @@ $ git effort-- above 5 file commits active days
 </dd></dl>
 <p> Showing statistics on directories is also possible:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git effort bin man -- --after=&quot;one year ago&quot;
   file                                          commits    active days
@@ -57,8 +55,7 @@ $ git effort bin man -- --after=&quot;one year ago&quot;
 <p> Only count commits in the specified revision range: </p>
 <p> $ git effort &#8212; master..feature</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   file                                          commits    active days
   bin/git-effort............................... 3          2

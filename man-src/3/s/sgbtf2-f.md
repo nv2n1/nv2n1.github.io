@@ -21,7 +21,7 @@ description: "sgbtf2.f –"
 <pre> SGBTF2 computes an LU factorization of a real m-by-n band matrix A
  using partial pivoting with row interchanges.
  This is the unblocked version of the algorithm, calling Level 2 BLAS.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>M</i> </dd>
@@ -63,7 +63,7 @@ description: "sgbtf2.f –"
  has been completed, but the factor U is exactly
  singular, and division by zero will occur if it is used
  to solve a system of equations.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -89,7 +89,7 @@ description: "sgbtf2.f –"
  + need not be set on entry, but are required by the routine to store
  elements of U, because of fill-in resulting from the row
  interchanges.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 146 of file sgbtf2.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

@@ -14,23 +14,23 @@ description: "myproxy-server – store credentials in an online repository"
 <p>The <code>myproxy-server</code> is a server that runs on a trusted, secure host and manages a database of security credentials for use from remote sites. The <code><a href="/docs/linux/man/1-myproxy-init/">myproxy-init</a></code>(1) program stores credentials with associated policies that specify credential lifetimes and who is authorized to retrieve credentials. The <code><a href="/docs/linux/man/5-myproxy-server-config/">myproxy-server.config</a></code>(5) file sets server-wide policies that are used in conjunction with the policies set by <code><a href="/docs/linux/man/1-myproxy-init/">myproxy-init</a></code>(1) to control who is authorized to store and retrieve credentials.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Displays command usage text and exits.</dd>
-<dt><code>-u, &#8211;usage</code></dt>
+<dt><code>-u, --usage</code></dt>
 <dd>Displays command usage text and exits.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Enables verbose debugging output to the terminal.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd>Displays version information and exits.</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd>Run the server in debug mode. In this mode, the server will run in the foreground, will accept one connection, write log messages to the terminal while processing the incoming request, and exit after completing one request.</dd>
-<dt><code>-l</code><i> hostname/ipaddr, </i><code>&#8211;listen</code><i> hostname/ipaddr</i></dt>
+<dt><code>-l</code><i> hostname/ipaddr, </i><code>--listen</code><i> hostname/ipaddr</i></dt>
 <dd>Specifies the hostname or IP address that the <code>myproxy-server</code> should listen (bind) to. Default: all interfaces on the localhost</dd>
-<dt><code>-p</code><i> port, </i><code>&#8211;port</code><i> port</i></dt>
+<dt><code>-p</code><i> port, </i><code>--port</code><i> port</i></dt>
 <dd>Specifies the TCP port number that the <code>myproxy-server</code> should listen on. Default: 7512</dd>
-<dt><code>-c</code><i> file, </i><code>&#8211;config</code><i> file</i></dt>
+<dt><code>-c</code><i> file, </i><code>--config</code><i> file</i></dt>
 <dd>Specifies the location of the <code>myproxy-server</code> configuration file. Default: /etc/myproxy-server.config or $GLOBUS_LOCATION/etc/myproxy-server.config</dd>
-<dt><code>-s</code><i> dir, </i><code>&#8211;storage</code><i> dir</i></dt>
+<dt><code>-s</code><i> dir, </i><code>--storage</code><i> dir</i></dt>
 <dd>Specifies the location of the credential storage directory. The directory must be accessible only by the user running the <code>myproxy-server</code> process for security reasons. Default: /var/lib/myproxy or /var/myproxy or $GLOBUS_LOCATION/var/myproxy</dd></dl>
 <h2>Files</h2>
 <dl>

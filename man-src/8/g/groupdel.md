@@ -15,13 +15,13 @@ description: "groupdel – delete a group"
 <dd>The <code>groupdel</code> command modifies the system account files, deleting all entries that refer to <i>GROUP</i>. The named group must exist.</dd>
 <h2>Options</h2>
 <p>The options which apply to the <code>groupdel</code> command are: </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help message and exit.</dd></dl>
-<p> <code>-R</code>, <code>&#8211;root</code>&nbsp;<i>CHROOT_DIR</i></p>
+<p> <code>-R</code>, <code>--root</code>&nbsp;<i>CHROOT_DIR</i></p>
 <dl>
 <dd>Apply changes in the <i>CHROOT_DIR</i> directory and use the configuration files from the <i>CHROOT_DIR</i> directory.</dd></dl>
-<p> <code>-P</code>, <code>&#8211;prefix</code>&nbsp;<i>PREFIX_DIR</i></p>
+<p> <code>-P</code>, <code>--prefix</code>&nbsp;<i>PREFIX_DIR</i></p>
 <dl>
 <dd>Apply changes in the <i>PREFIX_DIR</i> directory and use the configuration files from the <i>PREFIX_DIR</i> directory. This option does not chroot and is intended for preparing a cross-compilation target. Some limitations: NIS and LDAP users/groups are not verified. PAM authentication is using the host files. No SELINUX support.</dd></dl>
 <h2>Caveats</h2>

@@ -4,6 +4,7 @@ name: "dlasq5-f"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dlasq5-f/"
+description: "dlasq5-f(3) Linux manual page"
 ---
 
 dlasq5.f - 
@@ -14,7 +15,7 @@ dlasq5.f -
 
  <b>Purpose: </b>
 <dl COMPACT><dd><pre> DLASQ5 computes one dqds transform in ping-pong form, one
- version for IEEE machines another for non IEEE machines.</pre>&nbsp;<wbr></dd></dl>
+ version for IEEE machines another for non IEEE machines.</pre>&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
@@ -45,10 +46,10 @@ dlasq5.f -
  <pre> DNM2 is DOUBLE PRECISION
  d(N0-2).</pre><i>IEEE</i> 
  <pre> IEEE is LOGICAL
- Flag for IEEE or non IEEE arithmetic.</pre>&nbsp;<wbr> 
+ Flag for IEEE or non IEEE arithmetic.</pre>&nbsp; 
  <i>EPS</i> 
  <pre> EPS is DOUBLE PRECISION
- This is the value of epsilon used.</pre>&nbsp;<wbr></dd></dl>
+ This is the value of epsilon used.</pre>&nbsp;</dd></dl>
  
 
  <b>Author:</b>

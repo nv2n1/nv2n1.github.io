@@ -4,6 +4,7 @@ name: "stdexperimentalrangessame"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangessame/"
+description: "std::experimental::ranges::Same - std::experimental::ranges::Same"
 ---
 
 std::experimental::ranges::Same - std::experimental::ranges::Same
@@ -24,5 +25,5 @@ The additional requirement on constraint checking differentiates Same from std::
 <h2>See also</h2>
 
 is_same checks if two types are the same 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

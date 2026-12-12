@@ -4,6 +4,7 @@ name: "d_instantiate"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-d_instantiate/"
+description: "d_instantiate - fill in inode information for a dentry"
 ---
 
 d_instantiate - fill in inode information for a dentry
@@ -15,7 +16,7 @@ d_instantiate - fill in inode information for a dentry
 <h2>Arguments</h2>
 
 <i>entry</i>
-<dl><dd></dd><dd>dentry to complete</dd></dl>
+<dl><dd>dentry to complete</dd></dl>
  
 
  <i>inode</i>

@@ -48,15 +48,11 @@ listen_address = *:30344(tls)</pre>
 <dt><code>tls_ciphers_v13 = string</code></dt>
 <dd>A list of ciphers to use for connections secured by TLS version 1.3 only, separated by a colon `:&#8217; Supported cipher suites depend on the version of OpenSSL used, but should include the following: </dd>
 <dt><code>TLS_AES_128_GCM_SHA256</code></dt>
-<dd>
-</dd><dt><code>TLS_AES_256_GCM_SHA384</code></dt>
-<dd>
-</dd><dt><code>TLS_CHACHA20_POLY1305_SHA256</code></dt>
-<dd>
-</dd><dt><code>TLS_AES_128_CCM_SHA256</code></dt>
-<dd>
-</dd><dt><code>TLS_AES_128_CCM_8_SHA256</code></dt>
-<dd></dd></dl>
+<dt><code>TLS_AES_256_GCM_SHA384</code></dt>
+<dt><code>TLS_CHACHA20_POLY1305_SHA256</code></dt>
+<dt><code>TLS_AES_128_CCM_SHA256</code></dt>
+<dt><code>TLS_AES_128_CCM_8_SHA256</code></dt>
+</dl>
 <p> The default cipher suite is TLS_AES_256_GCM_SHA384.</p>
 <dt><code>tls_dhparams = path</code></dt>
 <dd>The path to a file containing custom Diffie-Hellman parameters in PEM format. This file can be created with the following command: </dd>

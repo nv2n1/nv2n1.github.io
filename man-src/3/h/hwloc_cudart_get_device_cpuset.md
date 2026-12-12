@@ -27,8 +27,7 @@ description: "hwlocality_cudart – Interoperability with the CUDA Runtime API"
 <p> The topology topology does not necessarily have to match the current machine. For instance the topology may be an XML import of a remote host. I/O devices detection and the CUDA component must be enabled in the topology. If not, the locality of the object may still be found using <code>hwloc_cudart_get_device_cpuset()</code>. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The corresponding PCI device object can be obtained by looking at the OS device parent object. </dd>
+<dd> The corresponding PCI device object can be obtained by looking at the OS device parent object. </dd>
 <p> This function is identical to <code>hwloc_cuda_get_device_osdev_by_index()</code>.</dl>
 <h3>static int hwloc_cudart_get_device_pci_ids (<code>hwloc_topology_t</code> topology, int idx, int * domain, int * bus, int * dev) [inline], [static]</h3>
 <p> Return the domain, bus and device IDs of the CUDA device whose index is idx. Device index idx must match the local machine.</p>

@@ -17,11 +17,11 @@ description: "gtags-cscope – pseudo cscope which implements the line-oriented 
 <h2>OPTIONS</h2>
 <p> The following options are available:</p>
 <dl>
-<dt><code>-C</code>, <code>&#8211;ignore-case</code></dt>
+<dt><code>-C</code>, <code>--ignore-case</code></dt>
 <dd> Ignore letter case when searching.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Quiet mode.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Verbose mode.</dd></dl>
 <h2>EXAMPLES</h2>
 <pre><code>

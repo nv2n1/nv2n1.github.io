@@ -15,19 +15,19 @@ description: "arcrm – delete files"
 <p> <code>arcrm [options] url [url &#8230;]</code> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd> remove logical file name registration even if not all physical instances were removed</dd>
-<dt><code>-P</code>, <code>&#8211;listplugins</code></dt>
+<dt><code>-P</code>, <code>--listplugins</code></dt>
 <dd> list the available plugins (protocols supported)</dd>
-<dt><code>-t</code>, <code>&#8211;timeout</code>=<i>seconds</i></dt>
+<dt><code>-t</code>, <code>--timeout</code>=<i>seconds</i></dt>
 <dd> timeout in seconds (default 20)</dd>
-<dt><code>-z</code>, <code>&#8211;conffile</code>=<i>filename</i></dt>
+<dt><code>-z</code>, <code>--conffile</code>=<i>filename</i></dt>
 <dd> configuration file (default ~/.arc/client.conf)</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code>=<i>debuglevel</i></dt>
+<dt><code>-d</code>, <code>--debug</code>=<i>debuglevel</i></dt>
 <dd> FATAL, ERROR, WARNING, INFO, VERBOSE or DEBUG</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> print version information</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> print help </dd>
 </dl>
 <h2>ARGUMENTS</h2>
@@ -41,7 +41,7 @@ description: "arcrm – delete files"
 <h2>FILES</h2>
 <dl>
 <dt><code>~/.arc/client.conf</code></dt>
-<dd> Some options can be given default values by specifying them in the ARC client configuration file. By using the <code>&#8211;conffile</code> option a different configuration file can be used than the default. </dd>
+<dd> Some options can be given default values by specifying them in the ARC client configuration file. By using the <code>--conffile</code> option a different configuration file can be used than the default. </dd>
 </dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>

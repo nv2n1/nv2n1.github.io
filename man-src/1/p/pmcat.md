@@ -5,6 +5,7 @@ name: "pmcat"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pmcat/"
+description: "pmcat - page through a module file"
 ---
 
 pmcat - page through a module file 

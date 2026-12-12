@@ -16,8 +16,7 @@ description: "b43-fwcutter – Utility for extracting Broadcom 43xx firmware"
 <p> Currently b43-fwcutter supports Apple MacOS X, Microsoft Windows and Linux drivers, but keep in mind that b43-fwcutter doesn&#8217;t support all driver versions. </p>
 <p> Example:</p>
 <dl>
-<dt>
-</dt><dd> b43-fwcutter bcmwl5.sys</dd></dl>
+<dd> b43-fwcutter bcmwl5.sys</dd></dl>
 <p> to cut the firmware out of bcmwl5.sys</p>
 <h2>OPTIONS</h2>
 <dl>

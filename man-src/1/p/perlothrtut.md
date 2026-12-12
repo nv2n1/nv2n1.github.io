@@ -5,6 +5,7 @@ name: "perlothrtut"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlothrtut/"
+description: "perlothrtut - old tutorial on threads in Perl"
 ---
 
 perlothrtut - old tutorial on threads in Perl 

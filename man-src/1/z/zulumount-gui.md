@@ -4,6 +4,7 @@ name: "zulumount-gui"
 section: "1"
 letter: "z"
 url: "/docs/linux/man/1-zulumount-gui/"
+description: "zuluMount-gui - Graphical front end for zuluCrypt-cli"
 ---
 
 zuluMount-gui - Graphical front end for zuluCrypt-cli 

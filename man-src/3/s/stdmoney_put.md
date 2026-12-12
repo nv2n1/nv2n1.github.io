@@ -4,6 +4,7 @@ name: "stdmoney_put"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmoney_put/"
+description: "std::money_put<CharT,OutputIt>::~money_put - std::money_put<CharT,OutputIt>::~money_put"
 ---
 
 std::money_put&lt;CharT,OutputIt&gt;::~money_put - std::money_put&lt;CharT,OutputIt&gt;::~money_put

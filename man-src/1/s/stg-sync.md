@@ -18,15 +18,12 @@ stg sync[options][--][&lt;patch1&gt;][&lt;patch2&gt;][&lt;patch3&gt;..&lt;patch4
 <h2>OPTIONS</h2>
 <p> -a, &#8211;all</p>
 <dl>
-<dt>
-</dt><dd> Synchronise all the applied patches.</dd></dl>
+<dd> Synchronise all the applied patches.</dd></dl>
 <p> -B REF-BRANCH, &#8211;ref-branch REF-BRANCH</p>
 <dl>
-<dt>
-</dt><dd> Syncronise patches with BRANCH.</dd></dl>
+<dd> Syncronise patches with BRANCH.</dd></dl>
 <p> -s SERIES, &#8211;series SERIES</p>
 <dl>
-<dt>
-</dt><dd> Syncronise patches with SERIES.</dd></dl>
+<dd> Syncronise patches with SERIES.</dd></dl>
 <h2>STGIT</h2>
 <p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>

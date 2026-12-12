@@ -4,6 +4,7 @@ name: "enum_sndrv_compress_encoder"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-enum_sndrv_compress_encoder/"
+description: "enum_sndrv_compress_encoder -"
 ---
 
 enum_sndrv_compress_encoder -

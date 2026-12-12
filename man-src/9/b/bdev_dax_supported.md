@@ -4,6 +4,7 @@ name: "bdev_dax_supported"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bdev_dax_supported/"
+description: "bdev_dax_supported - Check if the device supports dax for filesystem"
 ---
 
 bdev_dax_supported - Check if the device supports dax for filesystem
@@ -15,7 +16,7 @@ bdev_dax_supported - Check if the device supports dax for filesystem
 <h2>Arguments</h2>
 
 <i>sb</i>
-<dl><dd></dd><dd>The superblock of the device</dd></dl>
+<dl><dd>The superblock of the device</dd></dl>
  
 
  <i>blocksize</i>

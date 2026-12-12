@@ -4,6 +4,7 @@ name: "snd_pcm_lib_preallocate_free_for_all"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_lib_preallocate_free_for_all/"
+description: "snd_pcm_lib_preallocate_free_for_all - release all pre-allocated buffers on the pcm"
 ---
 
 snd_pcm_lib_preallocate_free_for_all - release all pre-allocated buffers on the pcm
@@ -15,7 +16,7 @@ snd_pcm_lib_preallocate_free_for_all - release all pre-allocated buffers on the 
 <h2>Arguments</h2>
 
 <i>pcm</i>
-<dl><dd></dd><dd>the pcm instance</dd></dl>
+<dl><dd>the pcm instance</dd></dl>
 
 <h2>Description</h2>
 

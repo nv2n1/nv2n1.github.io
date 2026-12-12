@@ -13,8 +13,7 @@ description: "fsl_local_config_read – Generate a MPC85xx local config space re
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>RapidIO master port info</dd></dl>
+<dd>RapidIO master port info</dd></dl>
 <p> <i>index</i></p>
 <dl>
 <dd>ID of RapdiIO interface</dd></dl>

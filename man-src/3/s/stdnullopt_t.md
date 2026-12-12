@@ -4,6 +4,7 @@ name: "stdnullopt_t"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnullopt_t/"
+description: "std::nullopt_t - std::nullopt_t"
 ---
 
 std::nullopt_t - std::nullopt_t
@@ -29,5 +30,5 @@ A possible implementation of this class is <pre><code>struct nullopt_t {
 <h2>See also</h2>
 
 nullopt an object of type nullopt_t 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(constant) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(constant) 
 <i>(C++17)</i> 

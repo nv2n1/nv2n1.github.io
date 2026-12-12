@@ -13,8 +13,7 @@ description: "wimax_msg – Send a message to user space"
 <h2>Arguments</h2>
 <p><i>wimax_dev</i></p>
 <dl>
-<dd>
-</dd><dd>WiMAX device descriptor (properly referenced)</dd></dl>
+<dd>WiMAX device descriptor (properly referenced)</dd></dl>
 <p> <i>pipe_name</i></p>
 <dl>
 <dd>&quot;named pipe&quot; the message will be sent to</dd></dl>

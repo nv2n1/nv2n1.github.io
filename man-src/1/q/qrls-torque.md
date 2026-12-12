@@ -24,15 +24,14 @@ description: "qrls – release hold on pbs batch jobs"
 <dl>
 <dt>u &#8211;</dt>
 <dd> <code></dd>
-<dt>o &#8211;</dt>
+<dt>o --</dt>
 <dd> </code><code></dd>
-<dt>s &#8211;</dt>
+<dt>s --</dt>
 <dd> </code><code></dd></dl>
 </dl>
 <dt>-t array_range</dt>
 <dd> The array_range argument is an integer id or a range of integers. Multiple ids or id ranges can be combined in a comma delimted list. Examples: -t 1-100 or -t 1,10,50-100</dd>
-<dt>
-</dt><dd> If an array range isn&#8217;t specified, the command tries to operate on the entire array. The command acts on the array (or specified range of the array) just as it would on an individual job.</dd></dl>
+<dd> If an array range isn&#8217;t specified, the command tries to operate on the entire array. The command acts on the array (or specified range of the array) just as it would on an individual job.</dd></dl>
 <p> </code></p>
 <h2>OPERANDS</h2>
 <p> The qrls command accepts one or more <i> operands of the form:<br/>

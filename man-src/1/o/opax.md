@@ -141,12 +141,12 @@ description: "opax – read and write file archives and copy directory hierarchi
 <dd> <p> The System V release 4 cpio with file crc checksums. The default blocksize for this format is 5120 bytes. Inode and device information about a file (used for detecting file hard links by this format) which may be truncated by this format is detected by and is repaired. </p>
  </dd>
 <dt><i>tar</i></dt>
-<dd> <p> The old BSD tar format as found in BSD4.3. The default blocksize for this format is 10240 bytes. Pathnames stored by this format must be 100 characters or less in length (including the trailing &nbsp;<wbr> character, which means that filenames can have a maximum length of 99 characters). Only <i>regular</i> files, <i>hard links , soft links</i> and <i>directories</i> will be archived (other file system types are not supported). For backwards compatibility with even older tar formats, a -<code>o</code> option can be used when writing an archive to omit the storage of directories. This option takes the form: </p>
+<dd> <p> The old BSD tar format as found in BSD4.3. The default blocksize for this format is 10240 bytes. Pathnames stored by this format must be 100 characters or less in length (including the trailing &nbsp; character, which means that filenames can have a maximum length of 99 characters). Only <i>regular</i> files, <i>hard links , soft links</i> and <i>directories</i> will be archived (other file system types are not supported). For backwards compatibility with even older tar formats, a -<code>o</code> option can be used when writing an archive to omit the storage of directories. This option takes the form: </p>
 <blockquote><p> <code>-</code><code>o write_opt=nodir</code> </p>
 </blockquote>
  </dd>
 <dt><i>ustar</i></dt>
-<dd> <p> The extended tar interchange format specified in the St -p1003.2 standard. The default blocksize for this format is 10240 bytes. Filenames stored by this format must be 100 characters or less in length (including the trailing &nbsp;<wbr> character, which means that filenames can have a maximum length of 99 characters). Pathnames (directorynames + filenames) stored by this format must be 250 characters or less in length. </p>
+<dd> <p> The extended tar interchange format specified in the St -p1003.2 standard. The default blocksize for this format is 10240 bytes. Filenames stored by this format must be 100 characters or less in length (including the trailing &nbsp; character, which means that filenames can have a maximum length of 99 characters). Pathnames (directorynames + filenames) stored by this format must be 250 characters or less in length. </p>
  </dd></dl>
 <p> will detect and report any file that it is unable to store or extract as the result of any specific archive format restrictions. The individual archive formats may impose additional restrictions on use. Typical archive format restrictions include (but are not limited to): file pathname length, file size, link pathname length, and the type of the file. </p>
 <dt><code>-z</code></dt>
@@ -185,7 +185,7 @@ description: "opax – read and write file archives and copy directory hierarchi
 <blockquote><p> <code>[[[[[cc]yy]mm]dd]HH]MM[.SS]</code> </p>
 </blockquote>
 <p> Where <code>cc</code> is the first two digits of the year (the century), <code>yy</code> is the last two digits of the year, the first <code>mm</code> is the month (from 01 to 12), <code>dd</code> is the day of the month (from 01 to 31), <code>HH</code> is the hour of the day (from 00 to 23), <code>MM</code> is the minute (from 00 to 59), and <code>SS</code> is the seconds (from 00 to 59). The minute field <code>MM</code> is required, while the other fields are optional and must be added in the following order: <br/>
- <code><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>HH , dd , mm</code> <br/>
+ <code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>HH , dd , mm</code> <br/>
  <code>yy , cc</code> <br/>
  The <code>SS</code> field may be added independently of the other fields. Time ranges are relative to the current time, so </p>
 <blockquote><p> <code>-</code><code>T </code><i>1234/cm</i> </p>

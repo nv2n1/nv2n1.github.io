@@ -4,6 +4,7 @@ name: "stdexperimentalatomic_weak_ptroperatorweak_ptr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalatomic_weak_ptroperatorweak_ptr/"
+description: "std::experimental::atomic_weak_ptr<T>::operatorweak_ptr<T> - std::experimental::atomic_weak_ptr<T>::operatorweak_ptr<T>"
 ---
 
 std::experimental::atomic_weak_ptr&lt;T&gt;::operatorweak_ptr&lt;T&gt; - std::experimental::atomic_weak_ptr&lt;T&gt;::operatorweak_ptr&lt;T&gt;
@@ -25,5 +26,5 @@ All associated use_count increments are guaranteed to be performed as part of th
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;atomically obtains the value of the atomic object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;atomically obtains the value of the atomic object 
 load <i>(public member function)</i> 

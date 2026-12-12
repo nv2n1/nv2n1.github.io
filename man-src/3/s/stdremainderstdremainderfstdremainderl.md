@@ -72,30 +72,30 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;remainder(+5.1, +3.0) = -0.9<br/>
-&nbsp;<wbr>&nbsp;remainder(-5.1, +3.0) = 0.9<br/>
-&nbsp;<wbr>&nbsp;remainder(+5.1, -3.0) = -0.9<br/>
-&nbsp;<wbr>&nbsp;remainder(-5.1, -3.0) = 0.9<br/>
-&nbsp;<wbr>&nbsp;remainder(-0.0, 1.0) = -0<br/>
-&nbsp;<wbr>&nbsp;remainder(5.1, Inf) = 5.1<br/>
-&nbsp;<wbr>&nbsp;remainder(+5.1, 0) = -nan<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FE_INVALID raised</p>
+<p>&nbsp;&nbsp;remainder(+5.1, +3.0) = -0.9<br/>
+&nbsp;&nbsp;remainder(-5.1, +3.0) = 0.9<br/>
+&nbsp;&nbsp;remainder(+5.1, -3.0) = -0.9<br/>
+&nbsp;&nbsp;remainder(-5.1, -3.0) = 0.9<br/>
+&nbsp;&nbsp;remainder(-0.0, 1.0) = -0<br/>
+&nbsp;&nbsp;remainder(5.1, Inf) = 5.1<br/>
+&nbsp;&nbsp;remainder(+5.1, 0) = -nan<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FE_INVALID raised</p>
 <h2>See also</h2>
 <p>div(int)<br/>
 ldiv<br/>
 lldiv computes quotient and remainder of integer division<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 fmod<br/>
 fmodf<br/>
 fmodl remainder of the floating point division operation<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 remquo<br/>
 remquof<br/>
 remquol signed remainder as well as the three last bits of the division operation<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

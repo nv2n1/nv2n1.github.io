@@ -52,28 +52,28 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;cbrt(729) = 9<br/>
-&nbsp;<wbr>&nbsp;cbrt(-0.125) = -0.5<br/>
-&nbsp;<wbr>&nbsp;cbrt(-0) = -0<br/>
-&nbsp;<wbr>&nbsp;cbrt(+inf) = inf</p>
+<p>&nbsp;&nbsp;cbrt(729) = 9<br/>
+&nbsp;&nbsp;cbrt(-0.125) = -0.5<br/>
+&nbsp;&nbsp;cbrt(-0) = -0<br/>
+&nbsp;&nbsp;cbrt(+inf) = inf</p>
 <h2>See also</h2>
 <p>pow<br/>
 powf<br/>
 powl raises a number to the given power (xy)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 sqrt<br/>
 sqrtf computes square root (<br/>
 sqrtl √<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;x)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 hypot computes square root of the sum of the squares of two given numbers (<br/>
 hypotf √<br/>
 hypotl x2<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;+y2<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+y2<br/>
 <i>(C++11)</i> )<br/>
 <i>(C++11)</i> <i>(function)</i><br/>
 <i>(C++11)</i> </p>

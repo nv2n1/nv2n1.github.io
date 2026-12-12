@@ -182,15 +182,12 @@ that&#8221; is uncertain. (Perl core uses it <i>only</i> when &#8220;dumping&#82
 <dl>
 <dl>
 <dt>&#8216;&lt;&#8216; read</dt>
-<dd>
-</dd><dt>&#8216;&gt;&#8217; write</dt>
-<dd>
-</dd><dt>&#8216;+&#8217; read/write</dt>
-<dd></dd></dl>
+<dt>&#8216;&gt;&#8217; write</dt>
+<dt>&#8216;+&#8217; read/write</dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>imode</code> is <tt>&quot;O_BINARY&quot;</tt> or <tt>&quot;O_TEXT&quot;</tt>. </p>
 <p> <code>layers</code> is a string of layers to apply, only &#8220;:crlf&#8221; makes sense in the non USE_PERLIO case. (As of perl5.8 &#8220;:raw&#8221; is deprecated in favour of passing NULL.) </p>
 <p> Portable cases are: </p>

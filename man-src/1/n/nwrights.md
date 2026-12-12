@@ -17,11 +17,9 @@ description: "nwrights – Show effective rights for file or directory"
 <h2>OPTIONS</h2>
 <p> <code>-h</code></p>
 <dl>
-<dt>
-</dt><dd> <code>-h</code> is used to print out a short help text.</dd></dl>
+<dd> <code>-h</code> is used to print out a short help text.</dd></dl>
 <p> <code>file/directory</code></p>
 <dl>
-<dt>
-</dt><dd> You can specify the file or directory you want information about. The default is the current working directory.</dd></dl>
+<dd> You can specify the file or directory you want information about. The default is the current working directory.</dd></dl>
 <h2>AUTHORS</h2>
 <p> nwrights was written by Volker Lendecke with the corresponding NetWare utility in mind. See the Changes file of ncpfs for other contributors. </p>

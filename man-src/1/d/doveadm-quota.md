@@ -11,8 +11,8 @@ description: "doveadm-quota – Initialize/recalculate or show current quota usa
 <p> doveadm-quota &#8211; Initialize/recalculate or show current quota usage</p>
 <h2>SYNOPSIS</h2>
 <p> <code>doveadm</code> [<code>-Dv</code>] [<code>-f</code> <i>formatter</i>] <code>quota</code> [<code>-S</code> <i>socket_path</i>] <i>command</i><br/>
- <code>doveadm</code> [<code>-Dv</code>] [<code>-f</code> <i>formatter</i>] <code>quota</code> [<code>-S</code> <i>socket_path</i>] <i>command&nbsp;<wbr></i><code>-A</code><br/>
- <code>doveadm</code> [<code>-Dv</code>] [<code>-f</code> <i>formatter</i>] <code>quota</code> [<code>-S</code> <i>socket_path</i>] <i>command&nbsp;<wbr></i><code>-u</code><i>&nbsp;<wbr>user</i></p>
+ <code>doveadm</code> [<code>-Dv</code>] [<code>-f</code> <i>formatter</i>] <code>quota</code> [<code>-S</code> <i>socket_path</i>] <i>command&nbsp;</i><code>-A</code><br/>
+ <code>doveadm</code> [<code>-Dv</code>] [<code>-f</code> <i>formatter</i>] <code>quota</code> [<code>-S</code> <i>socket_path</i>] <i>command&nbsp;</i><code>-u</code><i>&nbsp;user</i></p>
 <h2>DESCRIPTION</h2>
 <p> In the first form, <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will execute the <i>command</i> for the currently logged in user. </p>
 <p> In the second form, the <i>command</i> will be performed for all users. </p>
@@ -25,14 +25,14 @@ description: "doveadm-quota – Initialize/recalculate or show current quota usa
 <dl>
 <dt><code>-D</code></dt>
 <dd> Enables verbosity and debug messages.</dd>
-<dt><code>-f&nbsp;<wbr></code><i>formatter</i></dt>
+<dt><code>-f&nbsp;</code><i>formatter</i></dt>
 <dd> Specifies the <i>formatter</i> for formatting the output. Supported formatters are:</dd>
 <dl>
 <dl>
 <dt><code>flow</code></dt>
 <dd> prints each line with <i>key</i><code>=</code><i>value</i> pairs.</dd>
 <dt><code>pager</code></dt>
-<dd> prints each <i>key</i>:&nbsp;<wbr><i>value</i> pair on its own line and separates records with form feed character (<code>^L</code>).</dd>
+<dd> prints each <i>key</i>:&nbsp;<i>value</i> pair on its own line and separates records with form feed character (<code>^L</code>).</dd>
 <dt><code>tab</code></dt>
 <dd> prints a table header followed by tab separated value lines.</dd>
 <dt><code>table</code></dt>
@@ -45,12 +45,12 @@ description: "doveadm-quota – Initialize/recalculate or show current quota usa
 <dt><code>-A</code></dt>
 <dd> If the <code>-A</code> option is present, the <i>command</i> will be performed for all users. Using this option in combination with system users from <code>userdb { driver = passwd }</code> is not recommended, because it contains also users with a lower UID than the one configured with the <i>first_valid_uid</i> setting. </dd>
 <p> When the SQL userdb module is used make sure that the <i>iterate_query</i> setting in <i>/etc/dovecot/dovecot-sql.conf.ext</i> matches your database layout. When using the LDAP userdb module, make sure that the <i>iterate_attrs</i> and <i>iterate_filter</i> settings in <i>/etc/dovecot/dovecot-ldap.conf.ext</i> match your LDAP schema. Otherwise <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will be unable to iterate over all users.</p>
-<dt><code>-S&nbsp;<wbr></code><i>socket_path</i></dt>
+<dt><code>-S&nbsp;</code><i>socket_path</i></dt>
 <dd> The option&#8217;s argument is either an absolute path to a local UNIX domain socket, or a hostname and port (<i>hostname</i>:<i>port</i>), in order to connect a remote host via a TCP socket. </dd>
 <p> This allows an administrator to execute <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) mail commands through the given socket.</p>
-<dt><code>-u&nbsp;<wbr></code><i>user/mask</i></dt>
+<dt><code>-u&nbsp;</code><i>user/mask</i></dt>
 <dd> Run the <i>command</i> only for the given <i>user</i>. It&#8217;s also possible to use &#8216;<code>*</code>&#8216; and &#8216;<code>?</code>&#8216; wildcards (e.g. -u *@example.org).<br/>
- When neither the <code>-A</code> option nor <code>-u&nbsp;<wbr></code><i>user</i> was specified, the <i>command</i> will be executed with the environment of the currently logged in user.</dd></dl>
+ When neither the <code>-A</code> option nor <code>-u&nbsp;</code><i>user</i> was specified, the <i>command</i> will be executed with the environment of the currently logged in user.</dd></dl>
 <h2>COMMANDS</h2>
 <h3>quota get</h3>
 <p> <code>doveadm</code> [<code>-f</code> <i>formatter</i>] <code>quota get</code> [<code>-A</code>|<code>-u</code> <i>user</i>] </p>

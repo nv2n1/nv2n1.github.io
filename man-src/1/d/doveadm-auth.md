@@ -22,16 +22,16 @@ description: "doveadm-auth – Test authentication for a user"
 <dd> Enables verbosity, including progress counter.</dd></dl>
 <p> Command specific <i>options</i>:</p>
 <dl>
-<dt><code>-a&nbsp;<wbr></code><i>auth_socket_path</i></dt>
+<dt><code>-a&nbsp;</code><i>auth_socket_path</i></dt>
 <dd> This option is used to specify an absolute path to an alternative UNIX domain socket. </dd>
 <p> By default <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will use the socket <i>/var/run/dovecot/auth-client</i>. The socket may be located in another directory, when the default <i>base_dir</i> setting was overridden in <i>/etc/dovecot/dovecot.conf</i>.</p>
-<dt><code>-x&nbsp;<wbr></code><i>auth_info</i></dt>
+<dt><code>-x&nbsp;</code><i>auth_info</i></dt>
 <dd> <i>auth_info</i> specifies additional conditions for the <code>auth</code> command. The <i>auth_info</i> option string has to be given as <i>name</i><code>=</code><i>value</i> pair. For multiple conditions the <code>-x</code> option could be supplied multiple times.<br/>
  Possible names for the <i>auth_info</i> are:</dd>
 <dl>
 <dl>
 <dt><code>service</code></dt>
-<dd> The service for which the authentication lookup should be tested. The value may be the name of a service, commonly used with Dovecot. For example: <code>imap</code>, <code>pop3&nbsp;<wbr></code>or <code>smtp</code>.</dd>
+<dd> The service for which the authentication lookup should be tested. The value may be the name of a service, commonly used with Dovecot. For example: <code>imap</code>, <code>pop3&nbsp;</code>or <code>smtp</code>.</dd>
 <dt><code>lip</code></dt>
 <dd> The local IP address (server) for the test.</dd>
 <dt><code>rip</code></dt>

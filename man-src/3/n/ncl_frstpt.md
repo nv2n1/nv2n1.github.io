@@ -4,6 +4,7 @@ name: "ncl_frstpt"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_frstpt/"
+description: "FRSTPT - generates a \"pen-up\" move to a specified point in the user coordinate system. FRSTPT is used in conjunction with the routine VECTOR to draw lines."
 ---
 
 FRSTPT - generates a &quot;pen-up&quot; move to a specified point in the user coordinate system. FRSTPT is used in conjunction with the routine VECTOR to draw lines. 

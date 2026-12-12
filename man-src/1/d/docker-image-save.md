@@ -17,8 +17,7 @@ description: "docker-image-save – Save one or more images to a tar archive (st
 <h2>EXAMPLES</h2>
 <p> Save all fedora repository images to a fedora-all.tar and save the latest fedora image to a fedora-latest.tar: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker image save fedora &gt; fedora-all.tar
 $ docker image save --output=fedora-latest.tar fedora:latest
@@ -31,7 +30,7 @@ $ ls -sh fedora-latest.tar
 <h2>See also</h2>
 <p> <code><a href="/docs/linux/man/1-docker-image-load/">docker-image-load</a>(1)</code> to load an image from a tar archive on STDIN. </p>
 <h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>&#8211;help</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>help for save</p>
-<p> <code>-o</code>, <code>&#8211;output</code>=&quot;&quot; <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Write to a file, instead of STDOUT</p>
+<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for save</p>
+<p> <code>-o</code>, <code>--output</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Write to a file, instead of STDOUT</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker-image/">docker-image</a>(1)</code> </p>

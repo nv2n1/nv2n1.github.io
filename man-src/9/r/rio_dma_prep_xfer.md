@@ -13,8 +13,7 @@ description: "rio_dma_prep_xfer – RapidIO specific wrapper for device_prep_sla
 <h2>Arguments</h2>
 <p><i>dchan</i></p>
 <dl>
-<dd>
-</dd><dd>DMA channel to configure</dd></dl>
+<dd>DMA channel to configure</dd></dl>
 <p> <i>destid</i></p>
 <dl>
 <dd>target RapidIO device destination ID</dd></dl>

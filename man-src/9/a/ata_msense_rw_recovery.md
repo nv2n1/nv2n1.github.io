@@ -13,8 +13,7 @@ description: "ata_msense_rw_recovery – Simulate MODE SENSE r/w error recovery 
 <h2>Arguments</h2>
 <p><i>buf</i></p>
 <dl>
-<dd>
-</dd><dd>output buffer</dd></dl>
+<dd>output buffer</dd></dl>
 <p> <i>changeable</i></p>
 <dl>
 <dd>whether changeable parameters are requested</dd></dl>

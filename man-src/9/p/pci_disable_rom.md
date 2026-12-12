@@ -4,6 +4,7 @@ name: "pci_disable_rom"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_disable_rom/"
+description: "pci_disable_rom - disable ROM decoding for a PCI device"
 ---
 
 pci_disable_rom - disable ROM decoding for a PCI device
@@ -15,7 +16,7 @@ pci_disable_rom - disable ROM decoding for a PCI device
 <h2>Arguments</h2>
 
 <i>pdev</i>
-<dl><dd></dd><dd>PCI device to disable</dd></dl>
+<dl><dd>PCI device to disable</dd></dl>
 
 <h2>Description</h2>
 

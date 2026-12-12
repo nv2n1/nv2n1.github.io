@@ -4,6 +4,7 @@ name: "inode_init_always"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-inode_init_always/"
+description: "inode_init_always - perform inode structure intialisation"
 ---
 
 inode_init_always - perform inode structure intialisation
@@ -15,7 +16,7 @@ inode_init_always - perform inode structure intialisation
 <h2>Arguments</h2>
 
 <i>sb</i>
-<dl><dd></dd><dd>superblock inode belongs to</dd></dl>
+<dl><dd>superblock inode belongs to</dd></dl>
  
 
  <i>inode</i>

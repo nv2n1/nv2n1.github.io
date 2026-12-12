@@ -4,6 +4,7 @@ name: "testlintiantemplates"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-testlintiantemplates/"
+description: "Test::Lintian::Templates -- Helper routines dealing with templates"
 ---
 
 Test::Lintian::Templates -- Helper routines dealing with templates 

@@ -10,7 +10,7 @@ description: "pmExtractValue – extract a performance metric value from a pmRes
 <p><code>pmExtractValue</code> &#8211; extract a performance metric value from a pmResult structure</p>
 <h2>C Synopsis</h2>
 <p><code> #include &lt;pcp/pmapi.h&gt; </p>
-<p> int pmExtractValue(int </code><i>valfmt</i>, const pmValue *<i>ival</i>, int&nbsp;<wbr><i>itype</i>, pmAtomValue&nbsp;<wbr>*<i>oval</i>, int&nbsp;<wbr><i>otype</i>); </p>
+<p> int pmExtractValue(int </code><i>valfmt</i>, const pmValue *<i>ival</i>, int&nbsp;<i>itype</i>, pmAtomValue&nbsp;*<i>oval</i>, int&nbsp;<i>otype</i>); </p>
 <p> cc &#8230; -lpcp</p>
 <h2>Description</h2>
 <p>The <i>pmValue</i> structure is embedded within the <i>pmResult</i> structure that is used to return one or more performance metrics; see <code><a href="/docs/linux/man/3-pmfetch/">pmFetch</a></code>(3). </p>

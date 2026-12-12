@@ -4,6 +4,7 @@ name: "stdregex_traitstranslate_nocase"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregex_traitstranslate_nocase/"
+description: "std::regex_traits<CharT>::translate_nocase - std::regex_traits<CharT>::translate_nocase"
 ---
 
 std::regex_traits&lt;CharT&gt;::translate_nocase - std::regex_traits&lt;CharT&gt;::translate_nocase

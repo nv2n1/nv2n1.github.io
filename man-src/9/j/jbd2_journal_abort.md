@@ -13,8 +13,7 @@ description: "jbd2_journal_abort – Shutdown the journal immediately."
 <h2>Arguments</h2>
 <p><i>journal</i></p>
 <dl>
-<dd>
-</dd><dd>the journal to shutdown.</dd></dl>
+<dd>the journal to shutdown.</dd></dl>
 <p> <i>errno</i></p>
 <dl>
 <dd>an error number to record in the journal indicating the reason for the shutdown.</dd></dl>

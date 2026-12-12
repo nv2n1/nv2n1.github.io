@@ -4,6 +4,7 @@ name: "snd_rawmidi_receive"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_rawmidi_receive/"
+description: "snd_rawmidi_receive - receive the input data from the device"
 ---
 
 snd_rawmidi_receive - receive the input data from the device
@@ -15,7 +16,7 @@ snd_rawmidi_receive - receive the input data from the device
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>the rawmidi substream</dd></dl>
+<dl><dd>the rawmidi substream</dd></dl>
  
 
  <i>buffer</i>

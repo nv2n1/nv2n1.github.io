@@ -4,6 +4,7 @@ name: "rdma_set_option"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_set_option/"
+description: "rdma_set_option - Set communication options for an rdma_cm_id."
 ---
 
 rdma_set_option - Set communication options for an rdma_cm_id.

@@ -10,7 +10,7 @@ description: "cssh, crsh, ctel, ccon – Cluster administration tool"
 
 <p> cssh, crsh, ctel, ccon &#8211; Cluster administration tool </p>
 <h2>SYNOPSIS</h2>
-<p> cssh&nbsp;<wbr>[options]&nbsp;<wbr>[[user@]&lt;server&gt;[:port]|&lt;tag&gt;]&nbsp;<wbr>[&#8230;] crsh&nbsp;<wbr>[options]&nbsp;<wbr>[[user@]&lt;server&gt;[:port]|&lt;tag&gt;]&nbsp;<wbr>[&#8230;] ctel&nbsp;<wbr>[options]&nbsp;<wbr>[&lt;server&gt;[:port]|&lt;tag&gt;]&nbsp;<wbr>[&#8230;] ccon&nbsp;<wbr>[options]&nbsp;<wbr>[[user@]&lt;server&gt;[:port]|&lt;tag&gt;]&nbsp;<wbr>[&#8230;]</p>
+<p> cssh&nbsp;[options]&nbsp;[[user@]&lt;server&gt;[:port]|&lt;tag&gt;]&nbsp;[&#8230;] crsh&nbsp;[options]&nbsp;[[user@]&lt;server&gt;[:port]|&lt;tag&gt;]&nbsp;[&#8230;] ctel&nbsp;[options]&nbsp;[&lt;server&gt;[:port]|&lt;tag&gt;]&nbsp;[&#8230;] ccon&nbsp;[options]&nbsp;[[user@]&lt;server&gt;[:port]|&lt;tag&gt;]&nbsp;[&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> The command opens an administration console and an xterm to all specified hosts. Any text typed into the administration console is replicated to all windows. All windows may also be typed into directly. </p>
 <p> This tool is intended for (but not limited to) cluster administration where the same configuration or commands must be run on each node within the cluster. Performing these commands all at once via this tool ensures all nodes are kept in sync. </p>
@@ -71,8 +71,7 @@ description: "cssh, crsh, ctel, ccon – Cluster administration tool"
 <dt>&#8211;master,-M &lt;master&gt;</dt>
 <dd> The console client program polls master as the primary server, rather than the default set at compile time (typically &#8220;console&#8221;).</dd>
 <dt>&#8211;options,-o &quot;-x -o ConnectTimeout=10&quot; &#8211; for ssh connections</dt>
-<dd>
-</dd><dt>&#8211;options,-o &quot;&quot; &#8211; for rsh connections</dt>
+<dt>&#8211;options,-o &quot;&quot; &#8211; for rsh connections</dt>
 <dd> Specify arguments to be passed to ssh or rsh when making the connection. </dd>
 <p> <code>NOTE:</code> any &#8220;generic&#8221; change to the method (i.e. specifying the ssh port to use) should be done in the medium&#8217;s own config file (see <tt>&quot;ssh_config&quot;</tt> and <i></i>$HOME<i>/.ssh/config</i>).</p>
 <dt>&#8211;output-config,-u</dt>
@@ -121,24 +120,24 @@ description: "cssh, crsh, ctel, ccon – Cluster administration tool"
 <h2>EXAMPLES</h2>
 <dl>
 <dt>Open up a session to 3 servers</dt>
-<dd> $&nbsp;<wbr>cssh server1 server2 server3</dd>
+<dd> $&nbsp;cssh server1 server2 server3</dd>
 <dt>Open up a session to a cluster of servers identified by the tag &#8216;farm1&#8217; and give the controlling window a specific title, where the cluster is defined in one of the default configuration files</dt>
-<dd> $&nbsp;<wbr>cssh -T&nbsp;<wbr>&#8216;Web Farm Cluster 1&#8217;&nbsp;<wbr>farm1</dd>
+<dd> $&nbsp;cssh -T&nbsp;&#8216;Web Farm Cluster 1&#8217;&nbsp;farm1</dd>
 <dt>Connect to different servers using different login names. NOTE: this can also be achieved by setting up appropriate options in the <i>.ssh/config</i> file. Do not close cssh when last terminal exits.</dt>
-<dd> $&nbsp;<wbr>cssh -Q user1 [at] server1 admin [at] server2</dd>
+<dd> $&nbsp;cssh -Q user1 [at] server1 admin [at] server2</dd>
 <dt>Open up a cluster defined in a non-default configuration file</dt>
-<dd> $&nbsp;<wbr>cssh -c&nbsp;<wbr><tt>$HOME</tt>/cssh.config db_cluster</dd>
+<dd> $&nbsp;cssh -c&nbsp;<tt>$HOME</tt>/cssh.config db_cluster</dd>
 <dt>Use telnet on port 2022 instead of ssh</dt>
-<dd> $&nbsp;<wbr>ctel -p 2022 server1 server2</dd>
+<dd> $&nbsp;ctel -p 2022 server1 server2</dd>
 <dt>Use rsh instead of ssh</dt>
-<dd> $&nbsp;<wbr>crsh server1 server2</dd>
+<dd> $&nbsp;crsh server1 server2</dd>
 <dt>Use console with master as the primary server instead of ssh</dt>
-<dd> $&nbsp;<wbr>ccon -M master server1 server2</dd></dl>
+<dd> $&nbsp;ccon -M master server1 server2</dd></dl>
 <h2>FILES</h2>
 <dl>
 <dt><i>/etc/clusters</i>, <i>$HOME/.clusterssh/clusters</i></dt>
 <dd> These files contain a list of tags to server names mappings. When any name is used on the command line it is checked to see if it is a tag. If it is a tag, then the tag is replaced with the list of servers. The formated is as follows: </dd>
-<p> &lt;tag&gt;&nbsp;<wbr>[user@]&lt;server&gt;&nbsp;<wbr>[user@]&lt;server&gt;&nbsp;<wbr>[&#8230;] </p>
+<p> &lt;tag&gt;&nbsp;[user@]&lt;server&gt;&nbsp;[user@]&lt;server&gt;&nbsp;[&#8230;] </p>
 <pre><code>
 i.e.
 #List of servers in live
@@ -150,7 +149,7 @@ i.e.
 <p> NOTE: there is a special cluster tag called <tt>&quot;default&quot;</tt> &#8211; any tags or hosts included within this tag will be automatically opened if no other tags are specified on the command line.</p>
 <dt><i>/etc/tags</i>, <i>$HOME/.clusterssh/tags</i></dt>
 <dd> Very similar to <i>cluster</i> files but the definition is reversed. The format is: </dd>
-<p> &lt;host&gt;&nbsp;<wbr>&lt;tag&gt;&nbsp;<wbr>[&#8230;] </p>
+<p> &lt;host&gt;&nbsp;&lt;tag&gt;&nbsp;[&#8230;] </p>
 <p> This allows one host to be specified as a member of a number of tags. This format can be clearer than using <i>clusters</i> files. </p>
 <p> Extra tag files may be spcieid either an an option (see <tt>&quot;tag-file&quot;</tt>) or within the users <i></i>$HOME<i>/.clusterssh/config</i> file (see <tt>&quot;extra_tag_file&quot;</tt> configuration option). </p>
 <p> NOTE: All tags are added together</p>
@@ -206,14 +205,10 @@ clusters = &lt;tag1&gt;&lt;tag2&gt;&lt;tag3&gt;
 <dt>key_username = Alt-u</dt>
 <dd> Default key sequence to send username to client. See below notes on shortcuts.</dd>
 <dt>macro_servername = %s</dt>
-<dd>
-</dd><dt>macro_hostname = %h</dt>
-<dd>
-</dd><dt>macro_username = %u</dt>
-<dd>
-</dd><dt>macro_newline = %n</dt>
-<dd>
-</dd><dt>macro_version = %v</dt>
+<dt>macro_hostname = %h</dt>
+<dt>macro_username = %u</dt>
+<dt>macro_newline = %n</dt>
+<dt>macro_version = %v</dt>
 <dd> Change the replacement macro used when either using a &#8216;Send&#8217; menu item, or when pasting text into the main console.</dd>
 <dt>macros_enabled = yes</dt>
 <dd> Enable or disable macro replacement. Note: this affects pasting into the main console, items on the &#8216;Send&#8217; menu and key_clientname, key_localname, key_servername and key_username.</dd>
@@ -222,36 +217,27 @@ clusters = &lt;tag1&gt;&lt;tag2&gt;&lt;tag3&gt;
 <dt>max_host_menu_items = 30</dt>
 <dd> Maximum number of hosts to put into the host menu before starting a new column</dd>
 <dt>menu_host_autotearoff = 0</dt>
-<dd>
-</dd><dt>menu_send_autotearoff = 0</dt>
+<dt>menu_send_autotearoff = 0</dt>
 <dd> When set to non-0 will automatically tear-off the host or send menu at program start</dd>
 <dt>mouse_paste = Button-2 (middle mouse button)</dt>
 <dd> Default key sequence to paste text into the console window using the mouse. See below notes on shortcuts.</dd>
 <dt>rsh = rsh</dt>
-<dd>
-</dd><dt>ssh = ssh</dt>
-<dd>
-</dd><dt>telnet = telnet</dt>
+<dt>ssh = ssh</dt>
+<dt>telnet = telnet</dt>
 <dd> Set the path to the specific binary to use for the communication method, else uses the first match found in <tt>$PATH</tt></dd>
 <dt>rsh_args = &lt;blank&gt;</dt>
-<dd>
-</dd><dt>ssh_args = &quot;-x -o ConnectTimeout=10&quot;</dt>
-<dd>
-</dd><dt>telnet_args = &lt;blank&gt;</dt>
+<dt>ssh_args = &quot;-x -o ConnectTimeout=10&quot;</dt>
+<dt>telnet_args = &lt;blank&gt;</dt>
 <dd> Sets any arguments to be used with the communication method (defaults to ssh arguments). </dd>
 <p> <code>NOTE:</code> The given defaults are based on OpenSSH, not commercial ssh software. </p>
 <p> <code>NOTE:</code> Any &#8220;generic&#8221; change to the method (i.e. specifying the ssh port to use) should be done in the medium&#8217;s own config file (see <tt>&quot;ssh_config&quot;</tt> and <i></i>$HOME<i>/.ssh/config</i>).</p>
 <dt>screen_reserve_top = 0</dt>
-<dd>
-</dd><dt>screen_reserve_bottom = 60</dt>
-<dd>
-</dd><dt>screen_reserve_left = 0</dt>
-<dd>
-</dd><dt>screen_reserve_right = 0</dt>
+<dt>screen_reserve_bottom = 60</dt>
+<dt>screen_reserve_left = 0</dt>
+<dt>screen_reserve_right = 0</dt>
 <dd> Number of pixels from the screen side to reserve when calculating screen geometry for tiling. Setting this to something like 50 will help keep cssh from positioning windows over your window manager&#8217;s menu bar if it draws one at that side of the screen.</dd>
 <dt>rsh = /path/to/rsh</dt>
-<dd>
-</dd><dt>ssh = /path/to/ssh</dt>
+<dt>ssh = /path/to/ssh</dt>
 <dd> Depending on the value of comms, set the path of the communication binary.</dd>
 <dt>terminal = /path/to/terminal</dt>
 <dd> Path to the x-windows terminal used for the client.</dd>
@@ -260,12 +246,9 @@ clusters = &lt;tag1&gt;&lt;tag2&gt;&lt;tag3&gt;
 <dt>terminal_font = 6&#215;13</dt>
 <dd> Font to use in the terminal windows. Use standard X font notation.</dd>
 <dt>terminal_reserve_top = 5</dt>
-<dd>
-</dd><dt>terminal_reserve_bottom = 0</dt>
-<dd>
-</dd><dt>terminal_reserve_left = 5</dt>
-<dd>
-</dd><dt>terminal_reserve_right = 0</dt>
+<dt>terminal_reserve_bottom = 0</dt>
+<dt>terminal_reserve_left = 5</dt>
+<dt>terminal_reserve_right = 0</dt>
 <dd> Number of pixels from the terminal side to reserve when calculating screen geometry for tiling. Setting these will help keep cssh from positioning windows over your scroll and title bars or otherwise overlapping the windows too much.</dd>
 <dt>terminal_colorize = 1</dt>
 <dd> If set to 1 (the default), then &#8220;-bg&#8221; and &#8220;-fg&#8221; arguments will be added to the terminal invocation command-line. The terminal will be colored in a pseudo-random way based on the host name; while the color of a terminal is not easily predicted, it will always be the same color for a given host name. After a while, you will recognize hosts by their characteristic terminal color.</dd>
@@ -293,8 +276,7 @@ clusters = &lt;tag1&gt;&lt;tag2&gt;&lt;tag3&gt;
 <dd> Direction to tile windows, where &#8220;right&#8221; means starting top left and moving right and then down, and anything else means starting bottom right and moving left and then up</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>NOTE:</code> The key shortcut modifiers must be in the form &#8220;Control&#8221;, &#8220;Alt&#8221;, or &#8220;Shift&#8221;, i.e. with the first letter capitalised and the rest lower case. Keys may also be disabled individually by setting to the word &#8220;null&#8221;.</dd></dl>
 <dt><i>$HOME/.csshrc_send_menu</i></dt>
 <dd> This (optional) file contains items to populate the send menu. The default entry could be written as: </dd>
@@ -337,15 +319,12 @@ clusters = &lt;tag1&gt;&lt;tag2&gt;&lt;tag3&gt;
 <dl>
 <dl>
 <dt>There is currently no strict format checking of this file.</dt>
-<dd>
-</dd><dt>The format of the file may change in the future</dt>
-<dd>
-</dd><dt>If the file exists the default entry (Hostname) is not added</dt>
-<dd></dd></dl>
+<dt>The format of the file may change in the future</dt>
+<dt>If the file exists the default entry (Hostname) is not added</dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The following replacement macros are available (note: these can be changed in the configuration file):</p>
 </dd><dl>
 <dt>%s</dt>
@@ -358,8 +337,7 @@ clusters = &lt;tag1&gt;&lt;tag2&gt;&lt;tag3&gt;
 <dd> &lt;RETURN&gt; code</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>NOTE:</code> requires XML::Simple to be installed</dd></dl>
 </dl>
 <h2>KNOWN BUGS</h2>
@@ -375,8 +353,8 @@ clusters = &lt;tag1&gt;&lt;tag2&gt;&lt;tag3&gt;
 <dl>
 <dt>a.</dt>
 <dd> Use square brackets around the IPv6 address, i.e.<br/>
-&nbsp;<wbr>[2001:db8::1428]:2323 or<br/>
-&nbsp;<wbr>[2001:db8::1428:2323] as appropriate so there is no ambiguity</dd>
+&nbsp;[2001:db8::1428]:2323 or<br/>
+&nbsp;[2001:db8::1428:2323] as appropriate so there is no ambiguity</dd>
 <dt>b.</dt>
 <dd> Use the full IPv6 address if also using a port number &#8211; the 8th colon is assumed to be the port seperator.</dd>
 <dt>c.</dt>

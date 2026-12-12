@@ -4,6 +4,7 @@ name: "ncl_scrolled_title"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_scrolled_title/"
+description: "Scrolled_title - Creates movie titles. The titles can be scrolled, faded in, and/or faded out. Foreground and background colors can be specified."
 ---
 
 Scrolled_title - Creates movie titles. The titles can be scrolled, faded in, and/or faded out. Foreground and background colors can be specified.
@@ -13,7 +14,7 @@ Scrolled_title - Creates movie titles. The titles can be scrolled, faded in, and
 The package Scrolled_title has eight user entry points, as follows: FTITLE, STITLE, SLGETI, SLGETR, SLOGAP, SLSETI, SLSETR, and SLRSET.
 <dl><dt>FTITLE
 </dt><dd>stands for &quot;fixed titles&quot; and is used when the following conditions are met:
-</dd><dl><dd></dd><dl><dt>&bull;
+</dd><dl><dl><dt>&bull;
 </dt><dd>Each group of text lines is to fit on one frame (no scrolling).
 </dd><dt>&bull;
 </dt><dd>All test lines in a group are to be written in the same color.

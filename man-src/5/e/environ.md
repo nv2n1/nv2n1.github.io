@@ -10,7 +10,7 @@ description: "environ – user environment"
 <p>environ &#8211; user environment</p>
 <h2>Synopsis</h2>
 <pre><code>extern char **</code><i>environ</i><code>;</code>
-<br></pre>
+<br/></pre>
 <h2>Description</h2>
 <p>The variable <i>environ</i> points to an array of pointers to strings called the &quot;environment&quot;. The last pointer in this array has the value NULL. (This variable must be declared in the user program, but is declared in the header file <i>&lt;unistd.h&gt;</i> in case the header files came from libc4 or libc5, and in case they came from glibc and <code>_GNU_SOURCE</code> was defined.) This array of strings is made available to the process by the <code><a href="/docs/linux/man/3-exec/">exec</a></code>(3) call that started the process. </p>
 <p> By convention the strings in <i>environ</i> have the form &quot;<i>name</i><code>=</code><i>value</i>&quot;. Common examples are:</p>

@@ -298,8 +298,7 @@ description: "include/antlr3defs.h –"
 <dd><i>fileName</i> Name of operating system file to read.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>Pointer to new input stream context upon success</dd>
 <dt>*</dt>
@@ -461,8 +460,7 @@ description: "include/antlr3defs.h –"
  <i>name</i> NAme to attach the input stream (can be NULL pointer)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>Pointer to new input stream context upon success</dd>
 <dt>*</dt>
@@ -470,8 +468,7 @@ description: "include/antlr3defs.h –"
 </dl>
 <p> <code>Remarks:</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>ANTLR does not alter the input string in any way.</dd>
 <dt>*</dt>
@@ -487,8 +484,7 @@ description: "include/antlr3defs.h –"
  <i>name</i> NAme to attach the input stream (can be NULL pointer)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>Pointer to new input stream context upon success</dd>
 <dt>*</dt>
@@ -496,8 +492,7 @@ description: "include/antlr3defs.h –"
 </dl>
 <p> <code>Remarks:</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>ANTLR does not alter the input string in any way.</dd>
 <dt>*</dt>
@@ -513,8 +508,7 @@ description: "include/antlr3defs.h –"
  <i>name</i> Name to attach the input stream (can be NULL pointer)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>Pointer to new input stream context upon success</dd>
 <dt>*</dt>
@@ -522,8 +516,7 @@ description: "include/antlr3defs.h –"
 </dl>
 <p> <code>Remarks:</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>ANTLR does not alter the input string in any way.</dd>
 <dt>*</dt>

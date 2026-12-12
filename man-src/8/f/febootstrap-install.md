@@ -4,6 +4,7 @@ name: "febootstrap-install"
 section: "8"
 letter: "f"
 url: "/docs/linux/man/8-febootstrap-install/"
+description: "febootstrap-install - Install a file in an febootstrap root filesystem"
 ---
 
 febootstrap-install - Install a file in an febootstrap root filesystem

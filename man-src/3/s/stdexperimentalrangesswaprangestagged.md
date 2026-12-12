@@ -4,6 +4,7 @@ name: "stdexperimentalrangesswaprangestagged"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesswaprangestagged/"
+description: "std::experimental::ranges::swap(ranges::tagged) - std::experimental::ranges::swap(ranges::tagged)"
 ---
 
 std::experimental::ranges::swap(ranges::tagged) - std::experimental::ranges::swap(ranges::tagged)
@@ -21,5 +22,5 @@ Unlike most non-member swaps in the standard library, this swap is a hidden frie
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps the contents of two tagged objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps the contents of two tagged objects 
 swap <i>(public member function)</i> 

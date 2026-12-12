@@ -36,29 +36,29 @@ description: "NILFS – the new implementation of a log-structured file system"
 <dd>mounts the NILFS2 file system on a mount point `/nilfs&#8217; like an ordinary POSIX file system. This will invoke a cleaner process <code><a href="/docs/linux/man/8-nilfs_cleanerd/">nilfs_cleanerd</a></code>(8) through an external mount program (i.e. <code>mount.nilfs2</code>(8)).</dd>
 <dt><code>lscp</code></dt>
 <dd>lists checkpoints created in the file system as follows:</dd></dl>
-<p>&nbsp;<wbr>&nbsp;<wbr>CNO&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>DATE&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>TIME&nbsp;<wbr>&nbsp;<wbr>MODE&nbsp;<wbr>&nbsp;<wbr>FLG&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>NBLKINC&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ICNT<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>2008-05-08 14:45:49&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>cp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>11&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>3<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>2008-05-08 14:50:22&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>cp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>200523&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>81<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>3&nbsp;<wbr>&nbsp;<wbr>2008-05-08 20:40:34&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>cp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>136&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>61<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>4&nbsp;<wbr>&nbsp;<wbr>2008-05-08 20:41:20&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>cp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>187666&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1604<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>5&nbsp;<wbr>&nbsp;<wbr>2008-05-08 20:41:42&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>cp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>51&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1634<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8230;</p>
+<p>&nbsp;&nbsp;CNO&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DATE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TIME&nbsp;&nbsp;MODE&nbsp;&nbsp;FLG&nbsp;&nbsp;&nbsp;NBLKINC&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ICNT<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;2008-05-08 14:45:49&nbsp;&nbsp;&nbsp;cp&nbsp;&nbsp;&nbsp;&nbsp;&#8211;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;11&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;2008-05-08 14:50:22&nbsp;&nbsp;&nbsp;cp&nbsp;&nbsp;&nbsp;&nbsp;&#8211;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;200523&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;81<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;2008-05-08 20:40:34&nbsp;&nbsp;&nbsp;cp&nbsp;&nbsp;&nbsp;&nbsp;&#8211;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;136&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;61<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;2008-05-08 20:41:20&nbsp;&nbsp;&nbsp;cp&nbsp;&nbsp;&nbsp;&nbsp;&#8211;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;187666&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1604<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;2008-05-08 20:41:42&nbsp;&nbsp;&nbsp;cp&nbsp;&nbsp;&nbsp;&nbsp;&#8211;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;51&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1634<br/>
+&nbsp;&nbsp;&#8230;</p>
 <dl>
 <dt><code>chcp ss </code>2</dt>
 <dd>changes the checkpoint whose <i>checkpoint-number</i> is two to a snapshot. Then the checkpoint list will become as follows:</dd></dl>
-<p>&nbsp;<wbr>&nbsp;<wbr>CNO&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>DATE&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>TIME&nbsp;<wbr>&nbsp;<wbr>MODE&nbsp;<wbr>&nbsp;<wbr>FLG&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>NBLKINC&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ICNT<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>2008-05-08 14:45:49&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>cp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>11&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>3<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>2008-05-08 14:50:22&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ss&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>200523&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>81<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>3&nbsp;<wbr>&nbsp;<wbr>2008-05-08 20:40:34&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>cp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>136&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>61<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>4&nbsp;<wbr>&nbsp;<wbr>2008-05-08 20:41:20&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>cp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>187666&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1604<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>5&nbsp;<wbr>&nbsp;<wbr>2008-05-08 20:41:42&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>cp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>51&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1634<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8230;</p>
+<p>&nbsp;&nbsp;CNO&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DATE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TIME&nbsp;&nbsp;MODE&nbsp;&nbsp;FLG&nbsp;&nbsp;&nbsp;NBLKINC&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ICNT<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;2008-05-08 14:45:49&nbsp;&nbsp;&nbsp;cp&nbsp;&nbsp;&nbsp;&nbsp;&#8211;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;11&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;2008-05-08 14:50:22&nbsp;&nbsp;&nbsp;ss&nbsp;&nbsp;&nbsp;&nbsp;&#8211;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;200523&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;81<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;2008-05-08 20:40:34&nbsp;&nbsp;&nbsp;cp&nbsp;&nbsp;&nbsp;&nbsp;&#8211;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;136&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;61<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;2008-05-08 20:41:20&nbsp;&nbsp;&nbsp;cp&nbsp;&nbsp;&nbsp;&nbsp;&#8211;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;187666&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1604<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;2008-05-08 20:41:42&nbsp;&nbsp;&nbsp;cp&nbsp;&nbsp;&nbsp;&nbsp;&#8211;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;51&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1634<br/>
+&nbsp;&nbsp;&#8230;</p>
 <dl>
 <dt><code>mount -t nilfs2 -r -o cp=2 </code>/dev/sdb1 /snapshot</dt>
 <dd>mounts the snapshot on another directory `/snapshot&#8217; as a read-only file system. Here the snapshot mount requires at least two options, a read-only option (<code>-r</code> or <code>-o ro</code>) and the <code>cp</code> option (<code>-o cp=</code><i>checkpoint-number</i>). Note that a read/write mount and one or more snapshots are mountable independently, so the online backup is possible through the snapshot mounts.</dd></dl>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>mount -t nilfs2<br/>
-&nbsp;<wbr>&nbsp;<wbr>/dev/sdb1 on&nbsp;<wbr>/nilfs type nilfs2&nbsp;<wbr>(rw,gcpid=13296)<br/>
-&nbsp;<wbr>&nbsp;<wbr>/dev/sdb1 on&nbsp;<wbr>/snapshot type nilfs2&nbsp;<wbr>(ro,cp=2)</p>
+<p>&nbsp;&nbsp;#&nbsp;mount -t nilfs2<br/>
+&nbsp;&nbsp;/dev/sdb1 on&nbsp;/nilfs type nilfs2&nbsp;(rw,gcpid=13296)<br/>
+&nbsp;&nbsp;/dev/sdb1 on&nbsp;/snapshot type nilfs2&nbsp;(ro,cp=2)</p>
 <dl>
 <dt><code>umount </code>/nilfs</dt>
 <dd>unmounts the NILFS2 file system mounted on `/nilfs&#8217; and will shutdown the <code><a href="/docs/linux/man/8-nilfs_cleanerd/">nilfs_cleanerd</a></code>(8) through an external umount program (<code>umount.nilfs2</code>(8)) for the read/write mount.</dd></dl>

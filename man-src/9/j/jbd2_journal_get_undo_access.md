@@ -13,8 +13,7 @@ description: "jbd2_journal_get_undo_access – Notify intent to modify metadata 
 <h2>Arguments</h2>
 <p><i>handle</i></p>
 <dl>
-<dd>
-</dd><dd>transaction</dd></dl>
+<dd>transaction</dd></dl>
 <p> <i>bh</i></p>
 <dl>
 <dd>buffer to undo</dd></dl>

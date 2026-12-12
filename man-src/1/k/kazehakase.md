@@ -17,12 +17,11 @@ description: "kazehakase – Gecko based web browser using GTK"
 <p> <code>kazehakase</code> is a web browser using the Mozilla rendering and networking engines. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a </code><i>ACTION</i>, <code>&#8211;action </code><i>ACTION</i></dt>
-<dd>
-</dd><dd>Invoke the action in kazehakase. </dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-a </code><i>ACTION</i>, <code>--action </code><i>ACTION</i></dt>
+<dd>Invoke the action in kazehakase. </dd>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Show the version. </dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show this help. </dd>
 </dl>
 <h2>EXAMPLES</h2>

@@ -4,6 +4,7 @@ name: "fi_direct"
 section: "7"
 letter: "f"
 url: "/docs/linux/man/7-fi_direct/"
+description: "fi_direct - Direct fabric provider access"
 ---
 
 fi_direct - Direct fabric provider access

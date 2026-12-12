@@ -4,6 +4,7 @@ name: "stdexperimentalrangescopyable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangescopyable/"
+description: "std::experimental::ranges::Copyable - std::experimental::ranges::Copyable"
 ---
 
 std::experimental::ranges::Copyable - std::experimental::ranges::Copyable
@@ -24,5 +25,5 @@ It is intended that Copyable&lt;T&gt; also requires Assignable&lt;T&amp;, const 
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;specifies that an object of a type can be moved and swapped 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specifies that an object of a type can be moved and swapped 
 Movable (concept) 

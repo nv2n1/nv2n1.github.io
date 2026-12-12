@@ -13,11 +13,11 @@ description: "sd_journal_seek_head, sd_journal_seek_tail, sd_journal_seek_monoto
 #include &lt;systemd/sd-journal.h&gt;
 </pre>
 <dl COMPACT>
-<dt> <code>int sd_journal_seek_head(sd_journal&nbsp;<wbr>*</code><i>j</i><code>);</code></dt>
-<dt> <code>int sd_journal_seek_tail(sd_journal&nbsp;<wbr>*</code><i>j</i><code>);</code></dt>
-<dt> <code>int sd_journal_seek_monotonic_usec(sd_journal&nbsp;<wbr>*</code><i>j</i><code>, sd_id128_t&nbsp;<wbr></code><i>boot_id</i><code>, uint64_t&nbsp;<wbr></code><i>usec</i><code>);</code></dt>
-<dt> <code>int sd_journal_seek_realtime_usec(sd_journal&nbsp;<wbr>*</code><i>j</i><code>, uint64_t&nbsp;<wbr></code><i>usec</i><code>);</code></dt>
-<dt> <code>int sd_journal_seek_cursor(sd_journal&nbsp;<wbr>*</code><i>j</i><code>, const char&nbsp;<wbr>*</code><i>cursor</i><code>);</code></dt></dl>
+<dt> <code>int sd_journal_seek_head(sd_journal&nbsp;*</code><i>j</i><code>);</code></dt>
+<dt> <code>int sd_journal_seek_tail(sd_journal&nbsp;*</code><i>j</i><code>);</code></dt>
+<dt> <code>int sd_journal_seek_monotonic_usec(sd_journal&nbsp;*</code><i>j</i><code>, sd_id128_t&nbsp;</code><i>boot_id</i><code>, uint64_t&nbsp;</code><i>usec</i><code>);</code></dt>
+<dt> <code>int sd_journal_seek_realtime_usec(sd_journal&nbsp;*</code><i>j</i><code>, uint64_t&nbsp;</code><i>usec</i><code>);</code></dt>
+<dt> <code>int sd_journal_seek_cursor(sd_journal&nbsp;*</code><i>j</i><code>, const char&nbsp;*</code><i>cursor</i><code>);</code></dt></dl>
 <h2>Description</h2>
 <p> <code>sd_journal_seek_head()</code></p>
 <dd>seeks to the beginning of the journal, i.e. the oldest available entry. </dd>
@@ -29,6 +29,6 @@ description: "sd_journal_seek_head, sd_journal_seek_tail, sd_journal_seek_monoto
 <h2>Return Value</h2>
 <p> The functions return 0 on success or a negative errno-style error code.</p>
 <h2>Notes</h2>
-<p> The <code>sd_journal_seek_head()</code>, <code>sd_journal_seek_tail()</code>, <code>sd_journal_seek_monotonic_usec()</code>, <code>sd_journal_seek_realtime_usec()</code>, and <code>sd_journal_seek_cursor()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
+<p> The <code>sd_journal_seek_head()</code>, <code>sd_journal_seek_tail()</code>, <code>sd_journal_seek_monotonic_usec()</code>, <code>sd_journal_seek_realtime_usec()</code>, and <code>sd_journal_seek_cursor()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
 <h2>See Also</h2>
 <p> <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1), <code><a href="/docs/linux/man/3-sd-journal/">sd-journal</a></code>(3), <code><a href="/docs/linux/man/3-sd_journal_open/">sd_journal_open</a></code>(3), <code><a href="/docs/linux/man/3-sd_journal_next/">sd_journal_next</a></code>(3), <code><a href="/docs/linux/man/3-sd_journal_get_data/">sd_journal_get_data</a></code>(3), <code><a href="/docs/linux/man/3-sd_journal_get_cursor/">sd_journal_get_cursor</a></code>(3), <code><a href="/docs/linux/man/3-sd_journal_get_realtime_usec/">sd_journal_get_realtime_usec</a></code>(3)</p>

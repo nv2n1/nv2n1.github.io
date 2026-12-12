@@ -45,52 +45,52 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;true true<br/>
-&nbsp;<wbr>&nbsp;true false<br/>
-&nbsp;<wbr>&nbsp;false false </p>
+<p>&nbsp;&nbsp;true true<br/>
+&nbsp;&nbsp;true false<br/>
+&nbsp;&nbsp;false false </p>
 <p>demonstraits a custom regex_traits implementation of lookup_classname/isctype<br/>
  // Run this code </p>
-<p>&nbsp;<wbr>&nbsp;#include &lt;iostream&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;locale&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;regex&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;cwctype&gt; </p>
-<p>&nbsp;<wbr>&nbsp;// This custom regex traits uses wctype/iswctype to implement lookup_classname/isctype<br/>
-&nbsp;<wbr>&nbsp;struct wctype_traits : std::regex_traits&lt;wchar_t&gt;<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using char_class_type = std::wctype_t;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt;class It&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char_class_type lookup_classname(It first, It last, bool=false) const {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::wctype(std::string(first, last).c_str());<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool isctype(wchar_t c, char_class_type f) const {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::iswctype(c, f);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;}; </p>
-<p>&nbsp;<wbr>&nbsp;int main()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::locale::global(std::locale(&quot;ja_JP.utf8&quot;));<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::wcout.sync_with_stdio(false);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::wcout.imbue(std::locale()); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::wsmatch m;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::wstring in = L&quot;風の谷のナウシカ&quot;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// matches all characters (they are classified as alnum)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::regex_search(in, m, std::wregex(L&quot;([[:alnum:]]+)&quot;));<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::wcout &lt;&lt; &quot;alnums: &quot; &lt;&lt; m[1] &lt;&lt; &#8216;
+<p>&nbsp;&nbsp;#include &lt;iostream&gt;<br/>
+&nbsp;&nbsp;#include &lt;locale&gt;<br/>
+&nbsp;&nbsp;#include &lt;regex&gt;<br/>
+&nbsp;&nbsp;#include &lt;cwctype&gt; </p>
+<p>&nbsp;&nbsp;// This custom regex traits uses wctype/iswctype to implement lookup_classname/isctype<br/>
+&nbsp;&nbsp;struct wctype_traits : std::regex_traits&lt;wchar_t&gt;<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;using char_class_type = std::wctype_t;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template&lt;class It&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;char_class_type lookup_classname(It first, It last, bool=false) const {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::wctype(std::string(first, last).c_str());<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bool isctype(wchar_t c, char_class_type f) const {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::iswctype(c, f);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;}; </p>
+<p>&nbsp;&nbsp;int main()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::locale::global(std::locale(&quot;ja_JP.utf8&quot;));<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::wcout.sync_with_stdio(false);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::wcout.imbue(std::locale()); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::wsmatch m;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::wstring in = L&quot;風の谷のナウシカ&quot;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// matches all characters (they are classified as alnum)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::regex_search(in, m, std::wregex(L&quot;([[:alnum:]]+)&quot;));<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::wcout &lt;&lt; &quot;alnums: &quot; &lt;&lt; m[1] &lt;&lt; &#8216;
 &#8217;; // prints &quot;風の谷のナウシカ&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// matches only the katakana<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::regex_search(in, m,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::basic_regex&lt;wchar_t, wctype_traits&gt;(L&quot;([[:jkata:]]+)&quot;));<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::wcout &lt;&lt; &quot;katakana: &quot; &lt;&lt; m[1] &lt;&lt; &#8216;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// matches only the katakana<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::regex_search(in, m,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::basic_regex&lt;wchar_t, wctype_traits&gt;(L&quot;([[:jkata:]]+)&quot;));<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::wcout &lt;&lt; &quot;katakana: &quot; &lt;&lt; m[1] &lt;&lt; &#8216;
 &#8217;; // prints &quot;ナウシカ&quot;<br/>
-&nbsp;<wbr>&nbsp;}</p>
+&nbsp;&nbsp;}</p>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;alnums: 風の谷のナウシカ<br/>
-&nbsp;<wbr>&nbsp;katakana: ナウシカ</p>
+<p>&nbsp;&nbsp;alnums: 風の谷のナウシカ<br/>
+&nbsp;&nbsp;katakana: ナウシカ</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets a character class by name<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets a character class by name<br/>
 lookup_classname <i>(public member function)</i><br/>
 do_is classifies a character or a character sequence<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::ctype&lt;CharT&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::ctype&lt;CharT&gt;)</i><br/>
 <code>[virtual]</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;classifies a wide character according to the specified LC_CTYPE category<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;classifies a wide character according to the specified LC_CTYPE category<br/>
 iswctype <i>(function)</i> </p>

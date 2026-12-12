@@ -4,6 +4,7 @@ name: "usb_wait_anchor_empty_timeout"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_wait_anchor_empty_timeout/"
+description: "usb_wait_anchor_empty_timeout - wait for an anchor to be unused"
 ---
 
 usb_wait_anchor_empty_timeout - wait for an anchor to be unused
@@ -15,7 +16,7 @@ usb_wait_anchor_empty_timeout - wait for an anchor to be unused
 <h2>Arguments</h2>
 
 <i>anchor</i>
-<dl><dd></dd><dd>the anchor you want to become unused</dd></dl>
+<dl><dd>the anchor you want to become unused</dd></dl>
  
 
  <i>timeout</i>

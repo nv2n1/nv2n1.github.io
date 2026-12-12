@@ -24,7 +24,7 @@ description: "pamfix – repair a Netpbm image with various corruptions"
 <p> The most common way for a Netpbm file to be small is that something interrupted the program that generated it before it was finished writing the file. For example, the program ran out of its own input or encountered a bug or ran out of space in which to write the output. </p>
 <p> Another problem <code>pamfix</code> deals with is where the file isn&#8217;t actually too small, but because of a system error, a byte in the middle of it cannot be read (think of a disk storage failure). <code>pamfix</code> reads the input sequentially until it can&#8217;t read any further, for any reason. So it treats such an image as a truncated one, ignoring all data after the unreadable byte. </p>
 <p> But be aware that an image file is sometimes too small because of a bug in the program that generated it, and in that case it is not simply a matter of the bottom of the image missing, so <code>pamfix</code> simply creates a valid Netpbm image containing a garbage picture. </p>
-<p> If you want to test an image file to see if it is corrupted by being too small, use <code>pamfile &#8211;allimages</code> . It fails with an error message if the file is too small. </p>
+<p> If you want to test an image file to see if it is corrupted by being too small, use <code>pamfile --allimages</code> . It fails with an error message if the file is too small. </p>
 <p> If you want to cut the bottom off a valid Netpbm image, use <code>pamcut</code>. </p>
 <h3>Excessive Sample Value</h3>
 <p> This is a stream that contains a purported sample value that is higher than the maxval of the image. </p>

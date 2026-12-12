@@ -13,8 +13,7 @@ description: "wcsnlen – determine the length of a fixed-size wide-character st
 size_t wcsnlen(const wchar_t *s, size_t maxlen);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>wcsnlen</code>():</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Since glibc 2.10:</dt>
 <dd>_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L</dd>
 <dt>Before glibc 2.10:</dt>

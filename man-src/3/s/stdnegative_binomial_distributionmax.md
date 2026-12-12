@@ -4,6 +4,7 @@ name: "stdnegative_binomial_distributionmax"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnegative_binomial_distributionmax/"
+description: "std::negative_binomial_distribution<IntType>::max - std::negative_binomial_distribution<IntType>::max"
 ---
 
 std::negative_binomial_distribution&lt;IntType&gt;::max - std::negative_binomial_distribution&lt;IntType&gt;::max
@@ -27,5 +28,5 @@ Constant.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the minimum potentially generated value 
+&nbsp;&nbsp;&nbsp;&nbsp;returns the minimum potentially generated value 
 min <i>(public member function)</i> 

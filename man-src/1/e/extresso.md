@@ -19,7 +19,7 @@ description: "extresso – wrapper for wrestool and icotool"
 <dl>
 <dt><code>-o,</code>&#8211;output=DIR</dt>
 <dd> Where to place extracted files (default `.&#8217;).</dd>
-<dt><code>&#8211;format=FORMAT</code></dt>
+<dt><code>--format=FORMAT</code></dt>
 <dd> Extraction format of icon resources, passed to icotool.</dd>
 <dt><code>-b,</code>&#8211;base=DIR</dt>
 <dd> Base directory of local files in scripts. (This will be appended to &#8220;file&#8221; lines in the scripts.)</dd>
@@ -27,16 +27,16 @@ description: "extresso – wrapper for wrestool and icotool"
 <dd> Prompt before extraction.</dd>
 <dt><code>-v,</code>&#8211;verbose</dt>
 <dd> Explain what is being done.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display a help message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Output version information and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Extract all resources from shell32.dll using the resource script &#8220;win98_shell32&#8221;, assuming it is available in &#8220;/windows/windows/system/shell32.dll&#8221;, and placing output in &#8220;out/&#8221;: </p>
-<p>&nbsp;<wbr>&nbsp;$&nbsp;extresso ../data/resscripts/win98_shell32 &#8211;base=/windows/windows &#8211;output=out/<br/>
-&nbsp;<wbr>&nbsp;$&nbsp;find out/&nbsp;-type f | wc -l<br/>
-&nbsp;<wbr>&nbsp;339<br/>
-&nbsp;<wbr>&nbsp;$</p>
+<p>&nbsp;&nbsp;$&nbsp;extresso ../data/resscripts/win98_shell32 &#8211;base=/windows/windows &#8211;output=out/<br/>
+&nbsp;&nbsp;$&nbsp;find out/&nbsp;-type f | wc -l<br/>
+&nbsp;&nbsp;339<br/>
+&nbsp;&nbsp;$</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-genresscript/">genresscript</a></code>(1), <code><a href="/docs/linux/man/1-icotool/">icotool</a></code>(1), <code><a href="/docs/linux/man/1-wrestool/">wrestool</a></code>(1).</p>
 <h2>AUTHOR</h2>

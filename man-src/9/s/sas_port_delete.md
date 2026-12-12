@@ -13,8 +13,7 @@ description: "sas_port_delete – remove SAS PORT"
 <h2>Arguments</h2>
 <p><i>port</i></p>
 <dl>
-<dd>
-</dd><dd>SAS PORT to remove</dd></dl>
+<dd>SAS PORT to remove</dd></dl>
 <h2>Description</h2>
 <p>Removes the specified SAS PORT. If the SAS PORT has an associated phys, unlink them from the port as well.</p>
 <h2>Authors</h2>

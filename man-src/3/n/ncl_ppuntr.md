@@ -4,6 +4,7 @@ name: "ncl_ppuntr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ppuntr/"
+description: "PPUNTR - generates and returns a set of trapezoids representing the interior of the \"union\" polygon, which consists of all points that are inside either or..."
 ---
 
 PPUNTR - generates and returns a set of trapezoids representing the interior of the &quot;union&quot; polygon, which consists of all points that are inside either or both of the clip polygon and the subject polygon.

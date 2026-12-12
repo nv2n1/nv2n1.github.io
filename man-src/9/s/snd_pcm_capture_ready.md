@@ -4,6 +4,7 @@ name: "snd_pcm_capture_ready"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_capture_ready/"
+description: "snd_pcm_capture_ready - check whether the capture buffer is available"
 ---
 
 snd_pcm_capture_ready - check whether the capture buffer is available
@@ -15,7 +16,7 @@ snd_pcm_capture_ready - check whether the capture buffer is available
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>the pcm substream instance</dd></dl>
+<dl><dd>the pcm substream instance</dd></dl>
 
 <h2>Description</h2>
 

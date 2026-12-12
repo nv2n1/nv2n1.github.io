@@ -18,8 +18,7 @@ description: "dgghrd.f –"
 <p> <code>DGGHRD</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DGGHRD reduces a pair of real matrices (A,B) to generalized upper
  Hessenberg form using orthogonal transformations, where A is a
@@ -45,11 +44,10 @@ description: "dgghrd.f –"
  original equation A*x = lambda*B*x, then DGGHRD reduces the original
  problem to generalized Hessenberg form.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>COMPQ</i> </dd>
+<dd> <i>COMPQ</i> </dd>
 <pre>
           COMPQ is CHARACTER*1
           = 'N': do not compute Q;
@@ -137,28 +135,25 @@ LDZ &gt;= 1 otherwise.
           = 0:  successful exit.
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   This routine reduces A to Hessenberg and B to triangular form by
   an unblocked reduction, as described in _Matrix_Computations_,
   by Golub and Van Loan (Johns Hopkins Press.)
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 207 of file dgghrd.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

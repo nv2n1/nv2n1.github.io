@@ -10,12 +10,11 @@ description: "ata_tf_read_block – Read block address from ATA taskfile"
 <p>ata_tf_read_block &#8211; Read block address from ATA taskfile</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>u64 ata_tf_read_block(const struct ata_taskfile&nbsp;<wbr>*&nbsp;<wbr></code><i>tf</i><code>, struct ata_device&nbsp;<wbr>*&nbsp;<wbr></code><i>dev</i><code>);</code></dt></dl>
+<dt> <code>u64 ata_tf_read_block(const struct ata_taskfile&nbsp;*&nbsp;</code><i>tf</i><code>, struct ata_device&nbsp;*&nbsp;</code><i>dev</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>tf</i></p>
 <dl>
-<dd>
-</dd><dd>ATA taskfile of interest</dd></dl>
+<dd>ATA taskfile of interest</dd></dl>
 <p> <i>dev</i></p>
 <dl>
 <dd>ATA device <i>tf</i> belongs to</dd></dl>

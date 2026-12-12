@@ -4,6 +4,7 @@ name: "stdcomplexcomplex"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcomplexcomplex/"
+description: "std::complex<T>::complex - std::complex<T>::complex"
 ---
 
 std::complex&lt;T&gt;::complex - std::complex&lt;T&gt;::complex

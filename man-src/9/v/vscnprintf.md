@@ -11,12 +11,12 @@ description: "vscnprintf – Format a string and place it in a buffer"
 <p>vscnprintf &#8211; Format a string and place it in a buffer </p>
 
 <dl>
-<dt><code>int vscnprintf(char&nbsp;<wbr>*&nbsp;<wbr></code><i>buf</i><code>, size_t&nbsp;<wbr></code><i>size</i><code>, const char&nbsp;<wbr>*&nbsp;<wbr></code><i>fmt</i><code>, va_list&nbsp;<wbr></code><i>args</i><code>);</code></dt>
+<dt><code>int vscnprintf(char&nbsp;*&nbsp;</code><i>buf</i><code>, size_t&nbsp;</code><i>size</i><code>, const char&nbsp;*&nbsp;</code><i>fmt</i><code>, va_list&nbsp;</code><i>args</i><code>);</code></dt>
 </dl>
 <h2>ARGUMENTS</h2>
 <p> <i>buf</i> </p>
 <dl>
-<dd>  </dd>
+
 <dd> <p> The buffer to place the result into </p>
  </dd></dl>
 <p> <i>size</i> </p>

@@ -38,7 +38,7 @@ description: "tblgen – Description to C++ Code"
 <dt><code>-null-backend</code></dt>
 <dd> Parse the source files and build the records, but do not run any backend. This is useful for timing the frontend.</dd>
 <dt><code>-o filename</code></dt>
-<dd> Specify the output file name. If <code>filename</code> is <code>&#8211;</code>, then <code>*-tblgen</code> sends its output to standard output.</dd>
+<dd> Specify the output file name. If <code>filename</code> is <code>--</code>, then <code>*-tblgen</code> sends its output to standard output.</dd>
 <dt><code>-print-records</code></dt>
 <dd> Print all classes and records to standard output (default backend option).</dd>
 <dt><code>-print-detailed-records</code></dt>

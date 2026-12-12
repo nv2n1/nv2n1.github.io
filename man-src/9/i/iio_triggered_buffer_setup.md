@@ -13,8 +13,7 @@ description: "iio_triggered_buffer_setup – Setup triggered buffer and pollfunc
 <h2>Arguments</h2>
 <p><i>indio_dev</i></p>
 <dl>
-<dd>
-</dd><dd>IIO device structure</dd></dl>
+<dd>IIO device structure</dd></dl>
 <p> <i>h</i></p>
 <dl>
 <dd>Function which will be used as pollfunc top half</dd></dl>

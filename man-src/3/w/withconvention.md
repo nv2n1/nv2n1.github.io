@@ -4,6 +4,7 @@ name: "withconvention"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-withconvention/"
+description: "QuantLib::MakeCapFloor - helper class"
 ---
 
 QuantLib::MakeCapFloor - helper class 

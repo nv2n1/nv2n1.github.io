@@ -4,6 +4,7 @@ name: "compare_ether_header"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-compare_ether_header/"
+description: "compare_ether_header - Compare two Ethernet headers"
 ---
 
 compare_ether_header - Compare two Ethernet headers
@@ -15,7 +16,7 @@ compare_ether_header - Compare two Ethernet headers
 <h2>Arguments</h2>
 
 <i>a</i>
-<dl><dd></dd><dd>Pointer to Ethernet header</dd></dl>
+<dl><dd>Pointer to Ethernet header</dd></dl>
  
 
  <i>b</i>

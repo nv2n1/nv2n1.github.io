@@ -27,14 +27,10 @@ Fn unparse_time_approx int seconds char *buf size_t len</code></pre>
 <p> The possible units include:</p>
 <dl>
 <dt><code>second , s</code></dt>
-<dd>
-</dd><dt><code>minute , m</code></dt>
-<dd>
-</dd><dt><code>hour , h</code></dt>
-<dd>
-</dd><dt><code>day</code></dt>
-<dd>
-</dd><dt><code>week</code></dt>
+<dt><code>minute , m</code></dt>
+<dt><code>hour , h</code></dt>
+<dt><code>day</code></dt>
+<dt><code>week</code></dt>
 <dd>seven days</dd>
 <dt><code>month</code></dt>
 <dd>30 days</dd>

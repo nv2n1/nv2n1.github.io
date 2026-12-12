@@ -15,9 +15,9 @@ description: "recode-sr-latin – convert Serbian text from Cyrillic to Latin sc
 <p> Recode Serbian text from Cyrillic to Latin script. The input text is read from standard input. The converted text is output to standard output.</p>
 <h3>Informative output:</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Danilo Segan and Bruno Haible.</p>
@@ -29,6 +29,5 @@ description: "recode-sr-latin – convert Serbian text from Cyrillic to Latin sc
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>recode-sr-latin</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>recode-sr-latin</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info recode-sr-latin</code></dd></dl>
+<dd> <code>info recode-sr-latin</code></dd></dl>
 <p> should give you access to the complete manual. </p>

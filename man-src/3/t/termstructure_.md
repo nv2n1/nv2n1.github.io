@@ -4,6 +4,7 @@ name: "termstructure_"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-termstructure_/"
+description: "QuantLib::BMAIndex - Bond Market Association index."
 ---
 
 QuantLib::BMAIndex - <b>Bond</b> Market Association index. 

@@ -14,8 +14,8 @@ description: "mpd.conf – Music Player Daemon configuration file"
 <p> parameter &quot;value&quot; </p>
 <p> The exception to this rule is the audio_output parameter, which is of the form: </p>
 <p> audio_output { </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>parameter1&nbsp;<wbr>&quot;value&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>parameter2&nbsp;<wbr>&quot;value&quot;<br/>
+<p>&nbsp;&nbsp;parameter1&nbsp;&quot;value&quot;<br/>
+&nbsp;&nbsp;parameter2&nbsp;&quot;value&quot;<br/>
  } </p>
 <p> Parameters that take a file or directory as an argument should use absolute paths. </p>
 <p> See <code>docs/mpdconf.example</code> in the source tarball for an example configuration file. </p>
@@ -84,10 +84,9 @@ description: "mpd.conf – Music Player Daemon configuration file"
 <dd>This specifies the whether to support automatic update of music database when files are changed in music_directory. The default is to disable autoupdate of database.</dd>
 <dt><code>auto_update_depth &lt;N&gt;</code></dt>
 <dd>Limit the depth of the directories being watched, 0 means only watch the music directory itself. There is no limit by default.</dd>
-<dt></dt></dl>
+</dl>
 <h2>Required Audio Output Parameters</h2>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>type &lt;type&gt;</code></dt>
 <dd>This specifies the audio output type. See the list of supported outputs in mpd &#8211;version for possible values.</dd>
 <dt><code>name &lt;name&gt;</code></dt>

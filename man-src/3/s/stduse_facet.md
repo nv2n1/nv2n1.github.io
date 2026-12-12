@@ -4,6 +4,7 @@ name: "stduse_facet"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stduse_facet/"
+description: "std::use_facet - std::use_facet"
 ---
 
 std::use_facet - std::use_facet
@@ -42,11 +43,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Your currency string is USD
+&nbsp;&nbsp;Your currency string is USD
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;set of polymorphic facets that encapsulate cultural differences 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set of polymorphic facets that encapsulate cultural differences 
 locale <i>(class)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if a locale implements a specific facet 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if a locale implements a specific facet 
 has_facet <i>(function template)</i> 

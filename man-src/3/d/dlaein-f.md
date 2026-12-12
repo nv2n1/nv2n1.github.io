@@ -21,7 +21,7 @@ description: "dlaein.f –"
 <pre> DLAEIN uses inverse iteration to find a right or left eigenvector
  corresponding to the eigenvalue (WR,WI) of a real upper Hessenberg
  matrix H.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>RIGHTV</i> </dd>
@@ -87,7 +87,7 @@ description: "dlaein.f –"
  = 0: successful exit
  = 1: inverse iteration did not converge; VR is set to the
  last iterate, and so is VI if WI.ne.0.0.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

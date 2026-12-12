@@ -9,25 +9,25 @@ description: "grub-probe – probe device information for GRUB"
 
 <p>grub-probe &#8211; probe device information for GRUB</p>
 <h2>Synopsis</h2>
-<p><code>grub-probe</code> [<i>,OPTION/</i>&#8230;] [<i>,OPTION/</i>]&#8230; [<i>,PATH|DEVICE/</i>]</p>
+<p><code>grub-probe</code> [<i>OPTION</i>&#8230;] [<i>OPTION</i>]&#8230; [<i>PATH|DEVICE</i>]</p>
 <h2>Description</h2>
 <p>Probe device information for a given path (or device, if the <code>-d</code> option is given).</p>
 <dl>
 <dt><code>-0</code></dt>
 <dd>separate items in output using ASCII NUL characters</dd>
-<dt><code>-d</code>, <code>&#8211;device</code></dt>
+<dt><code>-d</code>, <code>--device</code></dt>
 <dd>given argument is a system device, not a path</dd>
-<dt><code>-m</code>, <code>&#8211;device-map</code>=<i>,FILE/</i></dt>
+<dt><code>-m</code>, <code>--device-map</code>=<i>FILE</i></dt>
 <dd>use FILE as the device map [default=/boot/grub/device.map]</dd>
-<dt><code>-t</code>, <code>&#8211;target</code>=<i>,TARGET/</i></dt>
+<dt><code>-t</code>, <code>--target</code>=<i>TARGET</i></dt>
 <dd>print TARGET available targets: abstraction, arc_hints, baremetal_hints, bios_hints, compatibility_hint, cryptodisk_uuid, device, disk, drive, efi_hints, fs, fs_label, fs_uuid, gpt_parttype, hints_string, ieee1275_hints, msdos_parttype, partmap, partuuid, zero_check [default=fs]</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>print verbose messages.</dd>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd>give this help list</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd>give a short usage message</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print program version</dd></dl>
 <p> Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options.</p>
 <h2>Reporting Bugs</h2>

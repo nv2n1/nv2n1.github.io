@@ -4,6 +4,7 @@ name: "ncl_gqcntn"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqcntn/"
+description: "GQCNTN (Inquire current normalization transformation number) - retrieves the number of the current normalization transformation."
 ---
 
 GQCNTN (Inquire current normalization transformation number) - retrieves the number of the current normalization transformation.

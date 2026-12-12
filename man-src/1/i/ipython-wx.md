@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-ipython-wx/"
 description: "ipython-wx – Graphical frontend that embeds a multithreaded IPython Shell"
 ---
 
-<p> <code>ipython-wx &#8211; Graphical frontend that embeds a multithreaded IPython Shell </code></p>
+<p> <code>ipython-wx -- Graphical frontend that embeds a multithreaded IPython Shell </code></p>
 <h2>SYNOPSIS</h2>
 <pre>
 <code>ipython-wx</code>
@@ -18,7 +18,7 @@ description: "ipython-wx – Graphical frontend that embeds a multithreaded IPyt
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>ipython-wx does not accept any command line options.</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-ipython/">ipython</a>(1),</code><a href="/docs/linux/man/1-ipythonx/">ipythonx</a>(1) </p>
 <h2>AUTHOR</h2>

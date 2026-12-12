@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-sordi/"
 description: "sordi – Load and re-serialise RDF data"
 ---
 
-<p> <code>sordi &#8211; Load and re-serialise RDF data</code></p>
+<p> <code>sordi -- Load and re-serialise RDF data</code></p>
 <h2>SYNOPSIS</h2>
 <p> sordi [OPTION]&#8230; INPUT BASE_URI </p>
 <h2>OPTIONS</h2>

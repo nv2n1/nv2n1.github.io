@@ -4,6 +4,7 @@ name: "list_move_tail"
 section: "9"
 letter: "l"
 url: "/docs/linux/man/9-list_move_tail/"
+description: "list_move_tail - delete from one list and add as another's tail"
 ---
 
 list_move_tail - delete from one list and add as another's tail
@@ -15,7 +16,7 @@ list_move_tail - delete from one list and add as another's tail
 <h2>Arguments</h2>
 
 <i>list</i>
-<dl><dd></dd><dd>the entry to move</dd></dl>
+<dl><dd>the entry to move</dd></dl>
  
 
  <i>head</i>

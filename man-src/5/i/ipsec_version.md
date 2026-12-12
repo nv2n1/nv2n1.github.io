@@ -18,7 +18,7 @@ description: "ipsec_version – lists KLIPS version information"
 <h2>Examples</h2>
 <p><code>FreeS/WAN version: 1.4</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> shows that the currently loaded <code>KLIPS</code> is from <code>FreeS/WAN 1.4.</code></p>
 <h2>Files</h2>
 <p>/proc/net/ipsec_version</p>

@@ -87,8 +87,7 @@ int main(void)<br/>
 <dt>ev_sleep (ev_tstamp interval)</dt>
 <dd> Sleep for the given interval: The current thread will be blocked until either it is interrupted or the given time interval has passed. Basically this is a sub-second-resolution <tt>&quot;sleep ()&quot;</tt>.</dd>
 <dt>int ev_version_major ()</dt>
-<dd>
-</dd><dt>int ev_version_minor ()</dt>
+<dt>int ev_version_minor ()</dt>
 <dd> You can find out the major and minor ABI version numbers of the library you linked against by calling the functions <tt>&quot;ev_version_major&quot;</tt> and <tt>&quot;ev_version_minor&quot;</tt>. If you want, you can compare against the global symbols <tt>&quot;EV_VERSION_MAJOR&quot;</tt> and <tt>&quot;EV_VERSION_MINOR&quot;</tt>, which specify the version of the library your program was compiled against. </dd>
 <p> These version numbers refer to the ABI version of the library, not the release version. </p>
 <p> Usually, it&#8217;s a good idea to terminate if the major versions mismatch, as this indicates an incompatible change. Minor versions are usually compatible to older versions, so a larger minor version alone is usually not a problem. </p>
@@ -196,8 +195,7 @@ fatal_error(const char *msg)<br/>
 <p> It is definitely not recommended to use this flag.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If one or more of the backend flags are or&#8217;ed into the flags value, then only these backends will be tried (in the reverse order as listed here). If none are specified, all backends in <tt>&quot;ev_recommended_backends ()&quot;</tt> will be tried. </p>
 <p> Example: This is the most typical usage. </p>
 <p>if (!ev_default_loop(0))<br/>
@@ -251,8 +249,7 @@ if (!epoller)<br/>
 <p> This function is rarely useful, but when some event callback runs for a very long time without entering the event loop, updating libev&#8217;s idea of the current time is a good idea. </p>
 <p> See also &#8220;The special problem of time updates&#8221; in the <tt>&quot;ev_timer&quot;</tt> section.</p>
 <dt>ev_suspend (loop)</dt>
-<dd>
-</dd><dt>ev_resume (loop)</dt>
+<dt>ev_resume (loop)</dt>
 <dd> These two functions suspend and resume a loop, for use when the loop is not used for a while and timeouts should not be processed. </dd>
 <p> A typical use case would be an interactive program such as a game: When the user presses <tt>&quot;^Z&quot;</tt> to suspend the game and resumes it an hour later it would be best to handle timeouts as if no time had actually passed while the program was suspended. This can be achieved by calling <tt>&quot;ev_suspend&quot;</tt> in your <tt>&quot;SIGTSTP&quot;</tt> handler, sending yourself a <tt>&quot;SIGSTOP&quot;</tt> and calling <tt>&quot;ev_resume&quot;</tt> directly afterwards to resume timer processing. </p>
 <p> Effectively, all <tt>&quot;ev_timer&quot;</tt> watchers will be delayed by the time spend between <tt>&quot;ev_suspend&quot;</tt> and <tt>&quot;ev_resume&quot;</tt>, and all <tt>&quot;ev_periodic&quot;</tt> watchers will be rescheduled (that is, they will lose any events that would have occured while suspended). </p>
@@ -300,8 +297,7 @@ if (!epoller)<br/>
 <p> This &#8220;unloop state&#8221; will be cleared when entering <tt>&quot;ev_loop&quot;</tt> again. </p>
 <p> It is safe to call <tt>&quot;ev_unloop&quot;</tt> from otuside any <tt>&quot;ev_loop&quot;</tt> calls.</p>
 <dt>ev_ref (loop)</dt>
-<dd>
-</dd><dt>ev_unref (loop)</dt>
+<dt>ev_unref (loop)</dt>
 <dd> Ref/unref can be used to add or remove a reference count on the event loop: Every watcher keeps one reference, and as long as the reference count is nonzero, <tt>&quot;ev_loop&quot;</tt> will not return on its own. </dd>
 <p> If you have a watcher you never unregister that should not keep <tt>&quot;ev_loop&quot;</tt> from returning, call <i>ev_unref()</i> after starting, and <i>ev_ref()</i> before stopping it. </p>
 <p> As an example, libev itself uses this for its internal signal pipe: It is not visible to the libev user and should not keep <tt>&quot;ev_loop&quot;</tt> from exiting if no event watchers registered by it are active. It is also an excellent way to do this for generic recurring timers or from within third-party libraries. Just remember to <i>unref after start</i> and <i>ref before stop</i> (but only if the watcher wasn&#8217;t active before, or was active before, respectively. Note also that libev might stop watchers itself (e.g. non-repeating timers) in which case you have to <tt>&quot;ev_ref&quot;</tt> in the callback). </p>
@@ -314,8 +310,7 @@ evf_unref(loop);</p>
 <p>ev_ref(loop);<br/>
 ev_signal_stop(loop, &amp;exitsig);</p>
 <dt>ev_set_io_collect_interval (loop, ev_tstamp interval)</dt>
-<dd>
-</dd><dt>ev_set_timeout_collect_interval (loop, ev_tstamp interval)</dt>
+<dt>ev_set_timeout_collect_interval (loop, ev_tstamp interval)</dt>
 <dd> These advanced functions influence the time that libev will spend waiting for events. Both time intervals are by default <tt>0</tt>, meaning that libev will try to invoke timer/periodic callbacks and I/O callbacks with minimum latency. </dd>
 <p> Setting these to a higher value (the <tt>&quot;interval&quot;</tt> <i>must</i> be &gt;= <tt>0</tt>) allows libev to delay invocation of I/O and timer/periodic callbacks to increase efficiency of loop iterations (or to increase power-saving opportunities). </p>
 <p> The idea is that sometimes your program runs just fast enough to handle one (or very few) event(s) per loop iteration. While this makes the program responsive, it also wastes a lot of CPU time to poll for new events, especially with backends like <tt>&quot;select ()&quot;</tt> which have a high overhead for the actual polling but can deliver many events at once. </p>
@@ -342,8 +337,7 @@ ev_set_io_collect_interval(EV_DEFAULT_UC_ 0.01);</p>
 <p> In theory, threads executing <tt>&quot;ev_loop&quot;</tt> will be async-cancel safe between invocations of <tt>&quot;release&quot;</tt> and <tt>&quot;acquire&quot;</tt>. </p>
 <p> See also the locking example in the <tt>&quot;THREADS&quot;</tt> section later in this document.</p>
 <dt>ev_set_userdata (loop, void *data)</dt>
-<dd>
-</dd><dt>ev_userdata (loop)</dt>
+<dt>ev_userdata (loop)</dt>
 <dd> Set and retrieve a single <tt>&quot;void *&quot;</tt> associated with a loop. When <tt>&quot;ev_set_userdata&quot;</tt> has never been called, then <tt>&quot;ev_userdata&quot;</tt> returns <tt>0.</tt> </dd>
 <p> These two functions can be used to associate arbitrary data with a loop, and are intended solely for the <tt>&quot;invoke_pending_cb&quot;</tt>, <tt>&quot;release&quot;</tt> and <tt>&quot;acquire&quot;</tt> callbacks described above, but of course can be (ab-)used for any other purpose as well.</p>
 <dt>ev_loop_verify (loop)</dt>
@@ -373,8 +367,7 @@ ev_loop(loop, 0);</p>
 <p> The received events usually include a single bit per event type received (you can receive multiple events at the same time). The possible bit masks are:</p>
 <dl>
 <dt>EV_READ</dt>
-<dd>
-</dd><dt>EV_WRITE</dt>
+<dt>EV_WRITE</dt>
 <dd> The file descriptor in the <tt>&quot;ev_io&quot;</tt> watcher has become readable and/or writable.</dd>
 <dt>EV_TIMEOUT</dt>
 <dd> The <tt>&quot;ev_timer&quot;</tt> watcher has timed out.</dd>
@@ -389,8 +382,7 @@ ev_loop(loop, 0);</p>
 <dt>EV_IDLE</dt>
 <dd> The <tt>&quot;ev_idle&quot;</tt> watcher has determined that you have nothing better to do.</dd>
 <dt>EV_PREPARE</dt>
-<dd>
-</dd><dt>EV_CHECK</dt>
+<dt>EV_CHECK</dt>
 <dd> All <tt>&quot;ev_prepare&quot;</tt> watchers are invoked just <i>before</i> <tt>&quot;ev_loop&quot;</tt> starts to gather new events, and all <tt>&quot;ev_check&quot;</tt> watchers are invoked just after <tt>&quot;ev_loop&quot;</tt> has gathered them, but before it invokes any callbacks for any received events. Callbacks of both watcher types can start and stop as many watchers as they want, and all of them will be taken into account (for example, a <tt>&quot;ev_prepare&quot;</tt> watcher might start an idle watcher to keep <tt>&quot;ev_loop&quot;</tt> from blocking).</dd>
 <dt>EV_EMBED</dt>
 <dd> The embedded event loop specified in the <tt>&quot;ev_embed&quot;</tt> watcher needs attention.</dd>
@@ -442,8 +434,7 @@ ev_io_set(&amp;w, STDIN_FILENO, EV_READ);</p>
 <dt>ev_cb_set (ev_TYPE *watcher, callback)</dt>
 <dd> Change the callback. You can change the callback at virtually any time (modulo threads).</dd>
 <dt>ev_set_priority (ev_TYPE *watcher, priority)</dt>
-<dd>
-</dd><dt>int ev_priority (ev_TYPE *watcher)</dt>
+<dt>int ev_priority (ev_TYPE *watcher)</dt>
 <dd> Set and query the priority of the watcher. The priority is a small integer between <tt>&quot;EV_MAXPRI&quot;</tt> (default: <tt>2</tt>) and <tt>&quot;EV_MINPRI&quot;</tt> (default: <tt>&quot;-2&quot;</tt>). Pending watchers with higher priority will be invoked before watchers with lower priority, but priority will not keep watchers from being executed (except for <tt>&quot;ev_idle&quot;</tt> watchers). </dd>
 <p> If you need to suppress invocation when higher priority events are pending you need to look at <tt>&quot;ev_idle&quot;</tt> watchers, which provide this functionality. </p>
 <p> You <i>must not</i> change the priority of a watcher as long as it is active or pending. </p>
@@ -556,8 +547,7 @@ ev_io_start(EV_DEFAULT_ &amp;io);</p>
 <p> <i>Watcher-Specific Functions</i></p>
 <dl>
 <dt>ev_io_init (ev_io *, callback, int fd, int events)</dt>
-<dd>
-</dd><dt>ev_io_set (ev_io *, int fd, int events)</dt>
+<dt>ev_io_set (ev_io *, int fd, int events)</dt>
 <dd> Configures an <tt>&quot;ev_io&quot;</tt> watcher. The <tt>&quot;fd&quot;</tt> is the file descriptor to receive events for and <tt>&quot;events&quot;</tt> is either <tt>&quot;EV_READ&quot;</tt>, <tt>&quot;EV_WRITE&quot;</tt> or <tt>&quot;EV_READ | EV_WRITE&quot;</tt>, to express the desire to receive the given events.</dd>
 <dt>int fd [read-only]</dt>
 <dd> The file descriptor being watched.</dd>
@@ -669,8 +659,7 @@ callback(loop, timer, EV_TIMEOUT);</p>
 <p> <i>Watcher-Specific Functions and Data Members</i></p>
 <dl>
 <dt>ev_timer_init (ev_timer *, callback, ev_tstamp after, ev_tstamp repeat)</dt>
-<dd>
-</dd><dt>ev_timer_set (ev_timer *, ev_tstamp after, ev_tstamp repeat)</dt>
+<dt>ev_timer_set (ev_timer *, ev_tstamp after, ev_tstamp repeat)</dt>
 <dd> Configure the timer to trigger after <tt>&quot;after&quot;</tt> seconds. If <tt>&quot;repeat&quot;</tt> is <tt>0.</tt>, then it will automatically be stopped once the timeout is reached. If it is positive, then the timer will automatically be configured to trigger again <tt>&quot;repeat&quot;</tt> seconds later, again, and again, until stopped manually. </dd>
 <p> The timer itself will do a best-effort at avoiding drift, that is, if you configure a timer to trigger every 10 seconds, then it will normally trigger at exactly 10 second intervals. If, however, your program cannot keep up with the timer (because it takes longer than those 10 seconds to do stuff) the timer will not fire more than once per event loop iteration.</p>
 <dt>ev_timer_again (loop, ev_timer *)</dt>
@@ -710,8 +699,7 @@ ev_timer_again(&amp;mytimer);</p>
 <p> <i>Watcher-Specific Functions and Data Members</i></p>
 <dl>
 <dt>ev_periodic_init (ev_periodic *, callback, ev_tstamp offset, ev_tstamp interval, reschedule_cb)</dt>
-<dd>
-</dd><dt>ev_periodic_set (ev_periodic *, ev_tstamp offset, ev_tstamp interval, reschedule_cb)</dt>
+<dt>ev_periodic_set (ev_periodic *, ev_tstamp offset, ev_tstamp interval, reschedule_cb)</dt>
 <dd> Lots of arguments, let&#8217;s sort it out&#8230; There are basically three modes of operation, and we will explain them from simplest to most complex:</dd>
 <dl>
 <dl>
@@ -787,8 +775,7 @@ ev_periodic_start(loop, &amp;hourly_tick);</p>
 <p> <i>Watcher-Specific Functions and Data Members</i></p>
 <dl>
 <dt>ev_signal_init (ev_signal *, callback, int signum)</dt>
-<dd>
-</dd><dt>ev_signal_set (ev_signal *, int signum)</dt>
+<dt>ev_signal_set (ev_signal *, int signum)</dt>
 <dd> Configures the watcher to trigger on the given signal number (usually one of the <tt>&quot;SIGxxx&quot;</tt> constants).</dd>
 <dt>int signum [read-only]</dt>
 <dd> The signal the watcher watches out for.</dd></dl>
@@ -815,8 +802,7 @@ ev_signal_start(loop, &amp;signal_watcher);</p>
 <p> <i>Watcher-Specific Functions and Data Members</i></p>
 <dl>
 <dt>ev_child_init (ev_child *, callback, int pid, int trace)</dt>
-<dd>
-</dd><dt>ev_child_set (ev_child *, int pid, int trace)</dt>
+<dt>ev_child_set (ev_child *, int pid, int trace)</dt>
 <dd> Configures the watcher to wait for status changes of process <tt>&quot;pid&quot;</tt> (or <i>any</i> process if <tt>&quot;pid&quot;</tt> is specified as <tt>0</tt>). The callback can look at the <tt>&quot;rstatus&quot;</tt> member of the <tt>&quot;ev_child&quot;</tt> watcher structure to see the status word (use the macros from <tt>&quot;sys/wait.h&quot;</tt> and see your systems <tt>&quot;waitpid&quot;</tt> documentation). The <tt>&quot;rpid&quot;</tt> member contains the pid of the process causing the status change. <tt>&quot;trace&quot;</tt> must be either <tt>0</tt> (only activate the watcher when the process terminates) or <tt>1</tt> (additionally activate the watcher when the process is stopped or continued).</dd>
 <dt>int pid [read-only]</dt>
 <dd> The process id this watcher watches out for, or <tt>0</tt>, meaning any process id.</dd>
@@ -873,8 +859,7 @@ else {<br/>
 <p> <i>Watcher-Specific Functions and Data Members</i></p>
 <dl>
 <dt>ev_stat_init (ev_stat *, callback, const char *path, ev_tstamp interval)</dt>
-<dd>
-</dd><dt>ev_stat_set (ev_stat *, const char *path, ev_tstamp interval)</dt>
+<dt>ev_stat_set (ev_stat *, const char *path, ev_tstamp interval)</dt>
 <dd> Configures the watcher to wait for status changes of the given <tt>&quot;path&quot;</tt>. The <tt>&quot;interval&quot;</tt> is a hint on how quickly a change is expected to be detected and should normally be specified as <tt>0</tt> to let libev choose a suitable value. The memory pointed to by <tt>&quot;path&quot;</tt> must point to the same path for as long as the watcher is active. </dd>
 <p> The callback will receive an <tt>&quot;EV_STAT&quot;</tt> event when a change was detected, relative to the attributes at the time the watcher was started (or the last change was detected).</p>
 <dt>ev_stat_stat (loop, ev_stat *)</dt>
@@ -959,8 +944,7 @@ ev_idle_start(loop, idle_watcher);</p>
 <p> <i>Watcher-Specific Functions and Data Members</i></p>
 <dl>
 <dt>ev_prepare_init (ev_prepare *, callback)</dt>
-<dd>
-</dd><dt>ev_check_init (ev_check *, callback)</dt>
+<dt>ev_check_init (ev_check *, callback)</dt>
 <dd> Initialises and configures the prepare or check watcher &#8211; they have no parameters of any kind. There are <tt>&quot;ev_prepare_set&quot;</tt> and <tt>&quot;ev_check_set&quot;</tt> macros, but using them is utterly, utterly, utterly and completely pointless.</dd></dl>
 <p> <i>Examples</i> </p>
 <p> There are a number of principal ways to embed other event loops or modules into libev. Here are some ideas on how to include libadns into libev (there is a Perl module named <tt>&quot;EV::ADNS&quot;</tt> that does this, which you could use as a working example. Another Perl module named <tt>&quot;EV::Glib&quot;</tt> embeds a Glib main context into libev, and finally, <tt>&quot;Glib::EV&quot;</tt> embeds EV into the Glib event loop). </p>
@@ -1063,8 +1047,7 @@ event_poll_func(GPollFD *fds, guint nfds, gint timeout)<br/>
 <p> <i>Watcher-Specific Functions and Data Members</i></p>
 <dl>
 <dt>ev_embed_init (ev_embed *, callback, struct ev_loop *embedded_loop)</dt>
-<dd>
-</dd><dt>ev_embed_set (ev_embed *, callback, struct ev_loop *embedded_loop)</dt>
+<dt>ev_embed_set (ev_embed *, callback, struct ev_loop *embedded_loop)</dt>
 <dd> Configures the watcher to embed the given loop, which must be embeddable. If the callback is <tt>0</tt>, then <tt>&quot;ev_embed_sweep&quot;</tt> will be invoked automatically, otherwise it is the responsibility of the callback to invoke it (it will continue to be called until the sweep has been done, if you do not want that, you need to temporarily stop the embed watcher).</dd>
 <dt>ev_embed_sweep (loop, ev_embed *)</dt>
 <dd> Make a single, non-blocking sweep over the embedded loop. This works similarly to <tt>&quot;ev_loop (embedded_loop, EVLOOP_NONBLOCK)&quot;</tt>, but in the most appropriate way for embedded loops.</dd>
@@ -1239,10 +1222,8 @@ ev_once(STDIN_FILENO, EV_READ, 10., stdin_ready, 0);</p>
 <dl>
 <dl>
 <dt>ev::TYPE::TYPE ()</dt>
-<dd>
-</dd><dt>ev::TYPE::TYPE (struct ev_loop *)</dt>
-<dd>
-</dd><dt>ev::TYPE::~TYPE</dt>
+<dt>ev::TYPE::TYPE (struct ev_loop *)</dt>
+<dt>ev::TYPE::~TYPE</dt>
 <dd> The constructor (optionally) takes an event loop to associate the watcher with. If it is omitted, it will use <tt>&quot;EV_DEFAULT&quot;</tt>. </dd>
 <p> The constructor calls <tt>&quot;ev_init&quot;</tt> for you, which means you have to call the <tt>&quot;set&quot;</tt> method before starting it. </p>
 <p> It will not set a callback, however: You have to call the templated <tt>&quot;set&quot;</tt> method to set a callback before you can start the watcher. </p>
@@ -1460,8 +1441,7 @@ ev_loop(EV_DEFAULT_ 0);</p>
 <dt>EV_MULTIPLICITY</dt>
 <dd> If undefined or defined to <tt>1</tt>, then all event-loop-specific functions will have the <tt>&quot;struct ev_loop *&quot;</tt> as first argument, and you can create additional independent event loops. Otherwise there will be no support for multiple event loops and there is no first event loop pointer argument. Instead, all functions act on the single default loop.</dd>
 <dt>EV_MINPRI</dt>
-<dd>
-</dd><dt>EV_MAXPRI</dt>
+<dt>EV_MAXPRI</dt>
 <dd> The range of allowed priorities. <tt>&quot;EV_MINPRI&quot;</tt> must be smaller or equal to <tt>&quot;EV_MAXPRI&quot;</tt>, but otherwise there are no non-obvious limitations. You can provide for more priorities by overriding those symbols (usually defined to be <tt>&quot;-2&quot;</tt> and <tt>2</tt>, respectively). </dd>
 <p> When doing priority-based operations, libev usually has to linearly search all the priorities, so having many of them (hundreds) uses a lot of space and time, so using the defaults of five priorities (-2 .. +2) is usually fine. </p>
 <p> If your embedding application does not need any priorities, defining these both to <tt>0</tt> will save some memory and CPU.</p>
@@ -1503,10 +1483,8 @@ ev_loop(EV_DEFAULT_ 0);</p>
     SV *self;      /* contains this struct */ \<br/>
     SV *cb_sv, *fh /* note no trailing &#8220;;&#8221; */</p>
 <dt>EV_CB_DECLARE (type)</dt>
-<dd>
-</dd><dt>EV_CB_INVOKE (watcher, revents)</dt>
-<dd>
-</dd><dt>ev_set_cb (ev, cb)</dt>
+<dt>EV_CB_INVOKE (watcher, revents)</dt>
+<dt>ev_set_cb (ev, cb)</dt>
 <dd> Can be used to change the callback member declaration in each watcher, and the way callbacks are invoked and set. Must expand to a struct member definition and a statement, respectively. See the <i>ev.h</i> header file for their default definitions. One possible use for overriding these is to avoid the <tt>&quot;struct ev_loop *&quot;</tt> as first argument in all cases, or to use method calls instead of plain function calls in C++.</dd></dl>
 <h3>EXPORTED API SYMBOLS</h3>
 <p> If you need to re-export the API (e.g. via a DLL) and you need a list of exported symbols, you can use the provided <i>Symbol.*</i> files which list all public symbols, one per line: </p>
@@ -1717,22 +1695,18 @@ pthread_mutex_unlock(&amp;u-&gt;lock);</p>
 <dt>Starting io/check/prepare/idle/signal/child/fork/async watchers: O(1)</dt>
 <dd> These just add the watcher into an array or at the head of a list.</dd>
 <dt>Stopping check/prepare/idle/fork/async watchers: O(1)</dt>
-<dd>
-</dd><dt>Stopping an io/signal/child watcher: O(number_of_watchers_for_this_(fd/signal/pid % EV_PID_HASHSIZE))</dt>
+<dt>Stopping an io/signal/child watcher: O(number_of_watchers_for_this_(fd/signal/pid % EV_PID_HASHSIZE))</dt>
 <dd> These watchers are stored in lists, so they need to be walked to find the correct watcher to remove. The lists are usually short (you don&#8217;t usually have many watchers waiting for the same fd or signal: one is typical, two is rare).</dd>
 <dt>Finding the next timer in each loop iteration: O(1)</dt>
 <dd> By virtue of using a binary or 4-heap, the next timer is always found at a fixed position in the storage array.</dd>
 <dt>Each change on a file descriptor per loop iteration: O(number_of_watchers_for_this_fd)</dt>
 <dd> A change means an I/O watcher gets started or stopped, which requires libev to recalculate its status (and possibly tell the kernel, depending on backend and whether <tt>&quot;ev_io_set&quot;</tt> was used).</dd>
 <dt>Activating one watcher (putting it into the pending state): O(1)</dt>
-<dd>
-</dd><dt>Priority handling: O(number_of_priorities)</dt>
+<dt>Priority handling: O(number_of_priorities)</dt>
 <dd> Priorities are implemented by allocating some space for each priority. When doing priority-based operations, libev usually has to linearly search all the priorities, but starting/stopping and activating watchers becomes O(1) with respect to priority handling.</dd>
 <dt>Sending an ev_async: O(1)</dt>
-<dd>
-</dd><dt>Processing ev_async_send: O(number_of_async_watchers)</dt>
-<dd>
-</dd><dt>Processing signals: O(max_signal_number)</dt>
+<dt>Processing ev_async_send: O(number_of_async_watchers)</dt>
+<dt>Processing signals: O(max_signal_number)</dt>
 <dd> Sending involves a system call <i>iff</i> there were no other <tt>&quot;ev_async_send&quot;</tt> calls in the current loop iteration. Checking for async and signal events involves iterating over all running async watchers or all signal numbers.</dd></dl>
 <h2>GLOSSARY</h2>
 <dl>

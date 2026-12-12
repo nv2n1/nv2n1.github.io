@@ -10,12 +10,11 @@ description: "sysfs_streq – return true if strings are equal, modulo trailing 
 <p>sysfs_streq &#8211; return true if strings are equal, modulo trailing newline</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool sysfs_streq(const char&nbsp;<wbr>*&nbsp;<wbr></code><i>s1</i><code>, const char&nbsp;<wbr>*&nbsp;<wbr></code><i>s2</i><code>);</code></dt></dl>
+<dt> <code>bool sysfs_streq(const char&nbsp;*&nbsp;</code><i>s1</i><code>, const char&nbsp;*&nbsp;</code><i>s2</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>s1</i></p>
 <dl>
-<dd>
-</dd><dd>one string</dd></dl>
+<dd>one string</dd></dl>
 <p> <i>s2</i></p>
 <dl>
 <dd>another string</dd></dl>

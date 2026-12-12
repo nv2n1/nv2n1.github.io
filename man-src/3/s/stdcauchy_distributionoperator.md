@@ -4,6 +4,7 @@ name: "stdcauchy_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcauchy_distributionoperator/"
+description: "std::cauchy_distribution<RealType>::operator() - std::cauchy_distribution<RealType>::operator()"
 ---
 
 std::cauchy_distribution&lt;RealType&gt;::operator() - std::cauchy_distribution&lt;RealType&gt;::operator()

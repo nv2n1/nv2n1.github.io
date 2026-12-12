@@ -21,23 +21,23 @@ ipa[options][-c FILE][-e KEY = VAL] COMMAND[parameters]
 <dl>
 <dt><code>-c</code> <i>FILE</i></dt>
 <dd> Load configuration from <i>FILE</i>.</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Produce full debugging output.</dd>
-<dt><code>&#8211;delegate</code></dt>
+<dt><code>--delegate</code></dt>
 <dd> Delegate the user&#8217;s TGT to the IPA server</dd>
 <dt><code>-e</code> <i>KEY=VAL</i></dt>
 <dd> Set environmental variable <i>KEY</i> to the value <i>VAL</i>. This option overrides configuration files.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display a help message with a list of options.</dd>
-<dt><code>-n</code>, <code>&#8211;no-prompt</code></dt>
+<dt><code>-n</code>, <code>--no-prompt</code></dt>
 <dd> Don&#8217;t prompt for any parameters of <code>COMMAND</code>, even if they are required.</dd>
-<dt><code>-a</code>, <code>&#8211;prompt-all</code></dt>
+<dt><code>-a</code>, <code>--prompt-all</code></dt>
 <dd> Prompt for all parameters of <i>COMMAND</i>, even if they are optional.</dd>
-<dt><code>-f</code>, <code>&#8211;no-fallback</code></dt>
+<dt><code>-f</code>, <code>--no-fallback</code></dt>
 <dd> Don&#8217;t fall back to other IPA servers if the default doesn&#8217;t work.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Produce verbose output. A second -v pretty-prints the JSON request and response. A third -v displays the HTTP request and response.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display the IPA version and API version.</dd></dl>
 <h2>COMMANDS</h2>
 <p> The principal function of the CLI is to execute administrative commands specified by the <i>COMMAND</i> argument. The majority of commands are executed remotely over XML-RPC on a IPA server listed in the configuration file (see FILES section of this manual page). </p>
@@ -75,12 +75,12 @@ ipa[options][-c FILE][-e KEY = VAL] COMMAND[parameters]
 <p> For some types of objects, these commands might need to take more than one primary key. This applies to IPA objects organized in hierarchies where the parent object needs to be identified first. Parent primary keys are always aligned to the left (higher in the hierarchy = more to the left). For example the automount IPA plugin enables users to manage automount maps per location, as a result all automount commands take an automountlocation primary key as their first positional argument. </p>
 <p> All commands that display objects have three special options for controlling output:</p>
 <dl>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> Display all attributes. Without this option only the most relevant attributes are displayed.</dd>
-<dt><code>&#8211;raw</code></dt>
+<dt><code>--raw</code></dt>
 <dd> Display objects as they are stored in the backing store. Disables formatting and attribute labels.</dd>
-<dt><code>&#8211;rights</code></dt>
-<dd> Display effective rights on all attributes of the entry. You also have to specify <code>&#8211;all</code> for this to work. User rights are returned as Python dictionary where index is the name of an attribute and value is a unicode string composed (hence the u&#8217;xxxx&#8217; format) of letters specified below. Note that user rights are primarily used for internal purposes of CLI and WebUI. </dd>
+<dt><code>--rights</code></dt>
+<dd> Display effective rights on all attributes of the entry. You also have to specify <code>--all</code> for this to work. User rights are returned as Python dictionary where index is the name of an attribute and value is a unicode string composed (hence the u&#8217;xxxx&#8217; format) of letters specified below. Note that user rights are primarily used for internal purposes of CLI and WebUI. </dd>
 <p> r &#8211; read<br/>
  s &#8211; search<br/>
  w &#8211; write<br/>
@@ -95,25 +95,25 @@ ipa[options][-c FILE][-e KEY = VAL] COMMAND[parameters]
 <dd> Display a list of available commands <code>ipa help topics</code> Display a high-level list of help topics <code>ipa help user</code> Display documentation and list of commands in the &quot;user&quot; topic.</dd>
 <dt><code>ipa env</code></dt>
 <dd> List IPA environmental variables and their values.</dd>
-<dt><code>ipa user-add foo &#8211;first foo &#8211;last bar</code></dt>
+<dt><code>ipa user-add foo --first foo --last bar</code></dt>
 <dd> Create a new user with username &quot;foo&quot;, first name &quot;foo&quot; and last name &quot;bar&quot;.</dd>
-<dt><code>ipa group-add bar &#8211;desc &quot;this is an example group&quot;</dt>
+<dt><code>ipa group-add bar --desc &quot;this is an example group&quot;</dt>
 <dd> Create a new group with name &quot;bar&quot; and description &quot;this is an example group&quot;.</dd>
-<dt>ipa group-add-member bar &#8211;users=foo</code></dt>
+<dt>ipa group-add-member bar --users=foo</code></dt>
 <dd> Add user &quot;foo&quot; to the group &quot;bar&quot;.</dd>
-<dt><code>ipa group-add-member bar &#8211;users={admin,foo}</code></dt>
+<dt><code>ipa group-add-member bar --users={admin,foo}</code></dt>
 <dd> Add users &quot;admin&quot; and &quot;foo&quot; to the group &quot;bar&quot;. This approach depends on shell expansion feature.</dd>
-<dt><code>ipa user-show foo &#8211;raw</code></dt>
+<dt><code>ipa user-show foo --raw</code></dt>
 <dd> Display user &quot;foo&quot; as (s)he is stored on the server.</dd>
-<dt><code>ipa group-show bar &#8211;all</code></dt>
+<dt><code>ipa group-show bar --all</code></dt>
 <dd> Display group &quot;bar&quot; and all of its attributes.</dd>
-<dt><code>ipa config-mod &#8211;maxusername 20</code></dt>
+<dt><code>ipa config-mod --maxusername 20</code></dt>
 <dd> Set maximum user name length to 20 characters.</dd>
 <dt><code>ipa user-find foo</code></dt>
 <dd> Search for all users with &quot;foo&quot; in either uid, first name, last name, full name, etc. A user with uid &quot;foobar&quot; would match the search criteria.</dd>
-<dt><code>ipa user-find foo &#8211;first bar</code></dt>
+<dt><code>ipa user-find foo --first bar</code></dt>
 <dd> Same as the previous example, except this time the users first name has to be exactly &quot;bar&quot;. A user with uid &quot;foobar&quot; and first name &quot;bar&quot; would match the search criteria.</dd>
-<dt><code>ipa user-find foo &#8211;first bar &#8211;last foo</code></dt>
+<dt><code>ipa user-find foo --first bar --last foo</code></dt>
 <dd> A user with uid &quot;foobar&quot;, first name &quot;bar&quot; and last name &quot;foo&quot; would match the search criteria.</dd>
 <dt><code>ipa user-find</code></dt>
 <dd> All users would match the search criteria (as there are none).</dd></dl>
@@ -121,11 +121,9 @@ ipa[options][-c FILE][-e KEY = VAL] COMMAND[parameters]
 <p> The ipa client will determine which server to connect to in this order: </p>
 <dl>
 <dt>1. The server configured in <code>/etc/ipa/default.conf</code> in the <i>xmlrpc_uri</i> directive.</dt>
-<dd>
-</dd><dt>2. An unordered list of servers from the ldap DNS SRV records.</dt>
-<dd>
-</dd><dt>If a kerberos error is raised by any of the requests then it will stop processing and display the error message.</dt>
-<dd></dd></dl>
+<dt>2. An unordered list of servers from the ldap DNS SRV records.</dt>
+<dt>If a kerberos error is raised by any of the requests then it will stop processing and display the error message.</dt>
+</dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>
 <dt><code>IPA_CONFDIR</code></dt>

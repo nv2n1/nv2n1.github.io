@@ -4,6 +4,7 @@ name: "idmap_autorid"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-idmap_autorid/"
+description: "idmap_autorid - Samba's idmap_autorid Backend for Winbind"
 ---
 
 idmap_autorid - Samba's idmap_autorid Backend for Winbind

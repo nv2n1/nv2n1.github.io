@@ -4,6 +4,7 @@ name: "stdweak_ptrowner_before"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdweak_ptrowner_before/"
+description: "std::weak_ptr<T>::owner_before - std::weak_ptr<T>::owner_before"
 ---
 
 std::weak_ptr&lt;T&gt;::owner_before - std::weak_ptr&lt;T&gt;::owner_before
@@ -71,15 +72,15 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;p2 &lt; p3 true 
-&nbsp;<wbr>&nbsp;p3 &lt; p2 false 
-&nbsp;<wbr>&nbsp;p2.owner_before(p3) false 
-&nbsp;<wbr>&nbsp;p3.owner_before(p2) false 
-&nbsp;<wbr>&nbsp;w2.owner_before(w3) false 
-&nbsp;<wbr>&nbsp;w3.owner_before(w2) false
+&nbsp;&nbsp;p2 &lt; p3 true 
+&nbsp;&nbsp;p3 &lt; p2 false 
+&nbsp;&nbsp;p2.owner_before(p3) false 
+&nbsp;&nbsp;p3.owner_before(p2) false 
+&nbsp;&nbsp;w2.owner_before(w3) false 
+&nbsp;&nbsp;w3.owner_before(w2) false
 
 <h2>See also</h2>
 
 owner_less provides mixed-type owner-based ordering of shared and weak pointers 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

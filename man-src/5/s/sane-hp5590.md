@@ -30,7 +30,7 @@ description: "sane-hp5590 – SANE backend for Hewlett-Packard 4500C/4570C/5500C
 <dd>
 <pre>scanimage --help -d hp5590:interface:device</pre>
 </dd></dl>
-<p> where interface and device specify the device in question, as in the configuration file. Add <code>&#8211;all-options</code> to also list the hardware read-out options. The <code>-d</code> parameter and its argument can be omitted to obtain information on the first scanner identified. </p>
+<p> where interface and device specify the device in question, as in the configuration file. Add <code>--all-options</code> to also list the hardware read-out options. The <code>-d</code> parameter and its argument can be omitted to obtain information on the first scanner identified. </p>
 <p> Use the command:</p>
 <dl>
 <dd>
@@ -49,11 +49,10 @@ description: "sane-hp5590 – SANE backend for Hewlett-Packard 4500C/4570C/5500C
 <dd>Y height of scan-area in mm. Allowed range: 0 .. 297.699.</dd></dl>
 <p> By default, the maximum size will be scanned.</p>
 <dl>
-<dt><code>&#8211;mode </code>mode</dt>
+<dt><code>--mode </code>mode</dt>
 <dd>Select color mode. mode must be one of: &#8220;Color&#8221;, &#8220;Color (48 bits)&#8221;, &#8220;Gray&#8221;, &#8220;Lineart&#8221;.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>&#8220;Color&#8221; &#8211; Scanning is done with 3 * 8 bit RGB color values per pixel.</dd>
 <dt>&bull;</dt>
@@ -63,11 +62,10 @@ description: "sane-hp5590 – SANE backend for Hewlett-Packard 4500C/4570C/5500C
 <dt>&bull;</dt>
 <dd>&#8220;Lineart&#8221; &#8211; Scanning is done with 1 bit black and white value per pixel.</dd></dl>
 </dl>
-<dt><code>&#8211;source </code>source</dt>
+<dt><code>--source </code>source</dt>
 <dd>Select the source for scanning. source must be one of: &#8220;Flatbed&#8221;, &#8220;ADF&#8221;, &#8220;ADF Duplex&#8221;, &#8220;TMA Slides&#8221;, &#8220;TMA Negatives&#8221;.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>&#8220;Flatbed&#8221; &#8211; Scan document on the flat document glass.</dd>
 <dt>&bull;</dt>
@@ -79,24 +77,23 @@ description: "sane-hp5590 – SANE backend for Hewlett-Packard 4500C/4570C/5500C
 <dt>&bull;</dt>
 <dd>&#8220;TMA Negatives&#8221; &#8211; Negative film scanning with transparent media adapter. (Not fully supported by hp5590 backend).</dd></dl>
 </dl>
-<dt><code>&#8211;resolution </code>res</dt>
+<dt><code>--resolution </code>res</dt>
 <dd>Set the resolution of the scanned image in dpi. res must be one of: 100, 200, 300, 600, 1200, 2400.</dd></dl>
 <p> Default settings: Lineart, Flatbed, 100dpi.</p>
 <dl>
-<dt><code>&#8211;extend-lamp-timeout[=yes|no]</code></dt>
+<dt><code>--extend-lamp-timeout[=yes|no]</code></dt>
 <dd>Extend lamp timeout period. no = 15 minutes, yes = 1 hour. (Default: no)</dd>
-<dt><code>&#8211;wait-for-button[=yes|no]</code></dt>
+<dt><code>--wait-for-button[=yes|no]</code></dt>
 <dd>Wait for button press before scanning starts. (Default: no)</dd>
-<dt><code>&#8211;preview[=yes|no]</code></dt>
+<dt><code>--preview[=yes|no]</code></dt>
 <dd>Request a preview-quality scan. (Default: no)</dd>
-<dt><code>&#8211;hide-eop-pixel[=yes|no]</code></dt>
+<dt><code>--hide-eop-pixel[=yes|no]</code></dt>
 <dd>Hide end-of-page indicator pixels and overwrite with color of next neighbor pixels. (Default: yes)<br/>
  The scanner uses the last pixel in every scan line for storing the end-of-page status. This is needed to detect the end of the document sheet when the automatic document feeder (ADF) is used. Unfortunately the end-of-page pixels are also generated in flatbed scans. It is recommended to hide these pixels.</dd>
-<dt><code>&#8211;trailing-lines-mode </code>mode</dt>
+<dt><code>--trailing-lines-mode </code>mode</dt>
 <dd>Filling mode of trailing lines after end of page when automatic document feeder (ADF) is used. mode must be one of: &#8220;last&#8221;, &#8220;raw&#8221;, &#8220;raster&#8221;, &#8220;white&#8221;, &#8220;black&#8221;, &#8220;color&#8221;. (Default: &#8220;last&#8221;)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>&#8220;last&#8221; = repeat the last scan line (recommended),</dd>
 <dt>&bull;</dt>
@@ -110,20 +107,20 @@ description: "sane-hp5590 – SANE backend for Hewlett-Packard 4500C/4570C/5500C
 <dt>&bull;</dt>
 <dd>&#8220;color&#8221; = RGB or gray colored pixels (see next option).</dd></dl>
 </dl>
-<dt><code>&#8211;trailing-lines-color </code>n</dt>
+<dt><code>--trailing-lines-color </code>n</dt>
 <dd>Set color value for filling trailing scan lines in trailing lines mode &#8220;color&#8221; (see previous option). (Default color: violet)<br/>
  The RGB color value must be specified and calculated as 65536 * r + 256 * g + b, with r, g, b being values in the range of 0 .. 255.</dd></dl>
 <h2>Read Out Options</h2>
 <p>The following options allow reading out the button state, counter value, color setting, and the state of document in ADF. This can be used to programmatically control corresponding scanner options like switching between flatbed and ADF mode, or triggering post processing tasks after scanning.</p>
 <dl>
-<dt><code>&#8211;button-pressed</code></dt>
+<dt><code>--button-pressed</code></dt>
 <dd>Get the id of the last button pressed. Id is one of &#8220;none&#8221;, &#8220;power&#8221;, &#8220;scan&#8221;, &#8220;collect&#8221;, &#8220;file&#8221;, &#8220;email&#8221;, &#8220;copy&#8221;, &#8220;up&#8221;, &#8220;down&#8221;, &#8220;mode&#8221;, &#8220;cancel&#8221;.<br/>
  The scanner stores the id of the last button pressed until it is read. After read out, the state is reset and subsequent readings will return &#8220;none&#8221;. </dd>
-<dt><code>&#8211;color-led</code></dt>
+<dt><code>--color-led</code></dt>
 <dd>Get the state of the color LED indicators. The state is either &#8220;color&#8221; or &#8220;black_white&#8221;. </dd>
-<dt><code>&#8211;counter-value</code></dt>
+<dt><code>--counter-value</code></dt>
 <dd>Get the counter value as shown on LCD. The value is in the range of 1 .. 99. </dd>
-<dt><code>&#8211;doc-in-adf</code></dt>
+<dt><code>--doc-in-adf</code></dt>
 <dd>Get the state of the document-available indicator of the automatic document feeder (ADF). The state is either &#8220;yes&#8221; or &#8220;no&#8221;. </dd>
 </dl>
 <h2>Hints For Users Of Scanbd</h2>

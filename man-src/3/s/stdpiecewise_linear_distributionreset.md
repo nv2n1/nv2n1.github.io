@@ -4,6 +4,7 @@ name: "stdpiecewise_linear_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpiecewise_linear_distributionreset/"
+description: "std::piecewise_linear_distribution<RealType>::reset - std::piecewise_linear_distribution<RealType>::reset"
 ---
 
 std::piecewise_linear_distribution&lt;RealType&gt;::reset - std::piecewise_linear_distribution&lt;RealType&gt;::reset

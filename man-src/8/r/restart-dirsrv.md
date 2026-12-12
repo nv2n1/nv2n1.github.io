@@ -21,7 +21,7 @@ description: "restart-dirsrv – restart script for Directory Server"
 <p>Sample usage:</p>
 <dl>
 <dt><code>restart-dirsrv example</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p>restart-dirsrv was written by the 389 Project.</p>
 <h2>Reporting Bugs</h2>

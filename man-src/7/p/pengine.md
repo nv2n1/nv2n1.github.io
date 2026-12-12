@@ -22,7 +22,7 @@ description: "pengine – Policy Engine Options"
 <dd>All resources can run anywhere by default</dd></dl>
 <p> <code>default-resource-stickiness</code> = integer [0]</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>is-managed-default</code> = boolean [true]</p>
 <dl>
 <dd>Should the cluster start/stop resources as required</dd></dl>

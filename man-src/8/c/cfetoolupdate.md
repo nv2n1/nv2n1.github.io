@@ -9,31 +9,31 @@ description: "cfetool update – Update the database with a new value"
 
 <p>cfetool update &#8211; Update the database with a new value</p>
 <h2>Synopsis</h2>
-<p><code>cfetool</code> <code>update</code> <i>name</i> <code>&#8211;value</code>|<code>-V</code>&nbsp;<wbr><i>value</i> [<code>&#8211;path</code>|<code>-p</code>&nbsp;<wbr><i>directory name</i>] [<code>&#8211;time</code>|<code>-t</code>&nbsp;<wbr><i>seconds</i>] [<code>&#8211;daily</code>|<code>-d</code>] [<code>&#8211;weekly</code>|<code>-w</code>] [<code>&#8211;yearly</code>|<code>-y</code>] [<code>&#8211;cfenvd</code>|<code>-c</code>] [<code>&#8211;histograms</code>|<code>-H</code>] [<code>&#8211;verbose</code>|<code>-v</code>] [<code>&#8211;help</code>|<code>-h</code>]</p>
+<p><code>cfetool</code> <code>update</code> <i>name</i> <code>--value</code>|<code>-V</code>&nbsp;<i>value</i> [<code>--path</code>|<code>-p</code>&nbsp;<i>directory name</i>] [<code>--time</code>|<code>-t</code>&nbsp;<i>seconds</i>] [<code>--daily</code>|<code>-d</code>] [<code>--weekly</code>|<code>-w</code>] [<code>--yearly</code>|<code>-y</code>] [<code>--cfenvd</code>|<code>-c</code>] [<code>--histograms</code>|<code>-H</code>] [<code>--verbose</code>|<code>-v</code>] [<code>--help</code>|<code>-h</code>]</p>
 <h2>Description</h2>
-<p>Takes a new value and uses it to update the database specified by <i>name</i>, located at the path specified by the <code>-p</code> argument, or the current working directory if the <code>-p</code> argument is ommitted. The value will be associated with the current time, unless the <code>-t</code> option is given. In order for cfetool to function properly, this command should be issued at least once during each interval specified by the <code>&#8211;step</code> option of <tt>&quot;cfetool create&quot;</tt>. </p>
+<p>Takes a new value and uses it to update the database specified by <i>name</i>, located at the path specified by the <code>-p</code> argument, or the current working directory if the <code>-p</code> argument is ommitted. The value will be associated with the current time, unless the <code>-t</code> option is given. In order for cfetool to function properly, this command should be issued at least once during each interval specified by the <code>--step</code> option of <tt>&quot;cfetool create&quot;</tt>. </p>
 <p> The <code>-d</code>, <code>-w</code> and <code>-y</code> options specify the databases to update. If all three options are omitted, only the weekly database will be updated.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;value</code>|<code>-v</code> <i>value</i></dt>
+<dt><code>--value</code>|<code>-v</code> <i>value</i></dt>
 <dd>Specifies a new value to update the database with.</dd>
-<dt><code>&#8211;path</code>|<code>-p</code> <i>directory name</i></dt>
+<dt><code>--path</code>|<code>-p</code> <i>directory name</i></dt>
 <dd>The directory in which the database specified by <i>name</i> can be found.</dd>
-<dt><code>&#8211;time</code>|<code>-t</code></dt>
+<dt><code>--time</code>|<code>-t</code></dt>
 <dd>The time the value was collected, in seconds since epoch (January 1st, 1970). If this argument is omitted, the current time will be used.</dd>
-<dt><code>&#8211;daily</code>|<code>-d</code></dt>
+<dt><code>--daily</code>|<code>-d</code></dt>
 <dd>Update the daily averages database.</dd>
-<dt><code>&#8211;weekly</code>|<code>-w</code></dt>
+<dt><code>--weekly</code>|<code>-w</code></dt>
 <dd>Update the weekly averages database.</dd>
-<dt><code>&#8211;yearly</code>|<code>-y</code></dt>
+<dt><code>--yearly</code>|<code>-y</code></dt>
 <dd>Update the yearly averages database.</dd>
-<dt><code>&#8211;cfenvd</code>|<code>-c</code></dt>
+<dt><code>--cfenvd</code>|<code>-c</code></dt>
 <dd>Communicate with cfengine. If this option is specified, cfetool will define classes understandable by cfagent. For more information, refer to the documentation for <code>cfenvd</code>.</dd>
-<dt><code>&#8211;histograms</code>|<code>-H</code></dt>
+<dt><code>--histograms</code>|<code>-H</code></dt>
 <dd>Collect histogram information about the probability distribiution of fluctuations about the mean value over all times of day. Cfetool won&#8217;t write anything to this file for the first four weeks, as it has to have reliable mean values in order to accurately calculate it.</dd>
-<dt><code>&#8211;verbose</code>|<code>-v</code></dt>
+<dt><code>--verbose</code>|<code>-v</code></dt>
 <dd>Print details of the command&#8217;s execution to the standard output stream.</dd>
-<dt><code>&#8211;help</code>|<code>-h</code></dt>
+<dt><code>--help</code>|<code>-h</code></dt>
 <dd>Print a short help message and then exit.</dd></dl>
 <h2>Output</h2>
 <p>Before exiting, <tt>&quot;cfetool update&quot;</tt> will print one line to the standard output stream in the following format: </p>
@@ -76,9 +76,8 @@ description: "cfetool update – Update the database with a new value"
 <p>The code and documentation were contributed by Stanford Linear Accelerator Center, a department of Stanford University. This documentation was written by</p>
 <dl>
 <dt>Elizabeth Cassell &lt;e_a_c [at] mailsnare.net&gt; and</dt>
-<dd>
-</dd><dt>Alf Wachsmann &lt;alfw [at] slac.stanford.edu&gt;</dt>
-<dd></dd></dl>
+<dt>Alf Wachsmann &lt;alfw [at] slac.stanford.edu&gt;</dt>
+</dl>
 <h2>Copyright And Disclaimer</h2>
 <pre> Copyright 2004 Alf Wachsmann &lt;alfw [at] slac.stanford.edu&gt; and
  Elizabeth Cassell &lt;e_a_c [at] mailsnare.net&gt;

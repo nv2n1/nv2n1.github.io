@@ -8,7 +8,7 @@ description: "ntp_clock – Reference Clock Options"
 ---
 
 <p>ntp_clock &#8211; Reference Clock Options</p>
-<h2>&nbsp;<wbr></h2>
+<h2>&nbsp;</h2>
 <h2>Reference Clock Support</h2>
 <p>The NTP Version 4 daemon supports some three dozen different radio, satellite and modem reference clocks plus a special pseudo-clock used for backup or when no other clock source is available. Detailed descriptions of individual device drivers and options can be found in the Reference Clock Drivers page. Additional information can be found in the pages linked there, including the Debugging Hints for Reference Clock Drivers and How To Write a Reference Clock Driver pages. In addition, support for a PPS signal is available as described in Pulse-per-second (PPS) Signal Interfacing page. </p>
 <p> A reference clock will generally (though not always) be a radio timecode receiver which is synchronized to a source of standard time such as the services offered by the NRC in Canada and NIST and USNO in the US. The interface between the computer and the timecode receiver is device dependent, but is usually a serial port. A device driver specific to each reference clock must be selected and compiled in the distribution; however, most common radio, satellite and modem clocks are included by default. Note that an attempt to configure a reference clock when the driver has not been compiled or the hardware port has not been appropriately configured results in a scalding remark to the system log file, but is otherwise non hazardous. </p>
@@ -18,27 +18,23 @@ description: "ntp_clock – Reference Clock Options"
 <p> The stratum number of a reference clock is by default zero. Since the <code>ntpd</code> daemon adds one to the stratum of each peer, a primary server ordinarily displays an external stratum of one. In order to provide engineered backups, it is often useful to specify the reference clock stratum as greater than zero. The <code>stratum</code> option is used for this purpose. Also, in cases involving both a reference clock and a pulse-per-second (PPS) discipline signal, it is useful to specify the reference clock identifier as other than the default, depending on the driver. The <code>refid</code> option is used for this purpose. Except where noted, these options apply to all clock drivers.</p>
 <h2>Reference Clock Commands</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>server 127.127.</code><i>t.u</i><code> [prefer] [mode </code><i>int</i><code>] [minpoll </code><i>int</i><code>] [maxpoll </code><i>int</i><code>]</code></dt>
 <dd>This command can be used to configure reference clocks in special ways. The options are interpreted as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>prefer</code></dt>
 <dd>Marks the reference clock as preferred. All other things being equal, this host will be chosen for synchronization among a set of correctly operating hosts. See the Mitigation Rules and the <code>prefer</code> Keyword page for further information.</dd>
 <dt><code>mode </code><i>int</i></dt>
 <dd>Specifies a mode number which is interpreted in a device-specific fashion. For instance, it selects a dialing protocol in the ACTS driver and a device subtype in the <code>parse</code> drivers.</dd>
 <dt><code>minpoll </code><i>int</i></dt>
-<dd>
-</dd><dt><code>maxpoll </code><i>int</i></dt>
+<dt><code>maxpoll </code><i>int</i></dt>
 <dd>These options specify the minimum and maximum polling interval for reference clock messages in seconds, interpreted as dual logarithms (2 ^ x). For most directly connected reference clocks, both <code>minpoll</code> and <code>maxpoll</code> default to 6 (2^16 = 64 s). For modem reference clocks, <code>minpoll</code> defaults to 10 (2^10 = 1024 s = 17.1 m) and <code>maxpoll</code> defaults to 14 (2^14 = 16384 s = 4.5 h). The allowable range is 4 (16 s) to 17 (36.4 h) inclusive.</dd></dl>
 </dl>
 <dt><code>fudge 127.127.</code><i>t.u</i><code> [time1 </code><i>sec</i><code>] [time2 </code><i>sec</i><code>] [stratum </code><i>int</i><code>] [refid </code><i>string</i><code>] [flag1 0|1] [flag2 0|1] [flag3 0|1] [flag4 0|1]</code></dt>
 <dd>This command can be used to configure reference clocks in special ways. It must immediately follow the <code>server</code> command which configures the driver. Note that the same capability is possible at run time using the <code>ntpdc</code> program. The options are interpreted as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>time1 </code><i>sec</i></dt>
 <dd>Specifies a constant to be added to the time offset produced by the driver, a fixed-point decimal number in seconds. This is used as a calibration constant to adjust the nominal time offset of a particular clock to agree with an external standard, such as a precision PPS signal. It also provides a way to correct a systematic error or bias due to serial port or operating system latencies, different cable lengths or receiver internal delay. The specified offset is in addition to the propagation delay provided by other means, such as internal DIPswitches. Where a calibration for an individual system and driver is available, an approximate correction is noted in the driver documentation pages. Note: in order to facilitate calibration when more than one radio clock or PPS signal is supported, a special calibration feature is available. It takes the form of an argument to the <code>enable</code> command described in the Miscellaneous Options page and operates as described in the Reference Clock Drivers page.</dd>
 <dt><code>time2 </code><i>secs</i></dt>

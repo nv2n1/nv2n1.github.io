@@ -4,6 +4,7 @@ name: "stdexperimentalrangesindirectunarypredicate"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesindirectunarypredicate/"
+description: "std::experimental::ranges::IndirectUnaryPredicate - std::experimental::ranges::IndirectUnaryPredicate"
 ---
 
 std::experimental::ranges::IndirectUnaryPredicate - std::experimental::ranges::IndirectUnaryPredicate

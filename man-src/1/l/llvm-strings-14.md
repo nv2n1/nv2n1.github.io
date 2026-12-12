@@ -13,7 +13,7 @@ description: "llvm-strings – print strings"
 <p> <code>llvm-strings</code> [<i>options</i>] [<i>input...</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>llvm-strings</code> is a tool intended as a drop-in replacement for GNU's <code>strings</code>, which looks for printable strings in files and writes them to the standard output stream. A printable string is any sequence of four (by default) or more printable ASCII characters. The end of the file, or any other byte, terminates the current sequence. </p>
-<p> <code>llvm-strings</code> looks for strings in each <code>input</code> file specified. Unlike GNU <code>strings</code> it looks in the entire input file, regardless of file format, rather than restricting the search to certain sections of object files. If "<code>&#8211;</code>" is specified as an <code>input</code>, or no <code>input</code> is specified, the program reads from the standard input stream.</p>
+<p> <code>llvm-strings</code> looks for strings in each <code>input</code> file specified. Unlike GNU <code>strings</code> it looks in the entire input file, regardless of file format, rather than restricting the search to certain sections of object files. If "<code>--</code>" is specified as an <code>input</code>, or no <code>input</code> is specified, the program reads from the standard input stream.</p>
 <h2>EXAMPLE</h2>
 <pre>
 $ cat input.txt
@@ -26,13 +26,13 @@ wibble blob
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;all, -a</code></dt>
+<dt><code>--all, -a</code></dt>
 <dd> Silently ignored. Present for GNU <code>strings</code> compatibility.</dd>
-<dt><code>&#8211;bytes=&lt;length&gt;, -n</code></dt>
+<dt><code>--bytes=&lt;length&gt;, -n</code></dt>
 <dd> Set the minimum number of printable ASCII characters required for a sequence of bytes to be considered a string. The default value is 4.</dd>
-<dt><code>&#8211;help, -h</code></dt>
+<dt><code>--help, -h</code></dt>
 <dd> Display a summary of command line options.</dd>
-<dt><code>&#8211;print-file-name, -f</code></dt>
+<dt><code>--print-file-name, -f</code></dt>
 <dd> Display the name of the containing file before each string. </dd>
 <p> Example: </p>
 <pre>
@@ -47,7 +47,7 @@ test.elf: _Z5hellov
 test.elf: main
 test.elf: some_bss
 </pre>
-<dt><code>&#8211;radix=&lt;radix&gt;, -t</code></dt>
+<dt><code>--radix=&lt;radix&gt;, -t</code></dt>
 <dd> Display the offset within the file of each string, before the string and using the specified radix. Valid <code>&lt;radix&gt;</code> values are <code>o</code>, <code>d</code> and <code>x</code> for octal, decimal and hexadecimal respectively. </dd>
 <p> Example: </p>
 <pre>
@@ -76,7 +76,7 @@ $ llvm-strings -t x test.o
     258 test.cpp
     261 main
 </pre>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display the version of the <code>llvm-strings</code> executable.</dd>
 <dt><code>@&lt;FILE&gt;</code></dt>
 <dd> Read command-line options from response file <code>&lt;FILE&gt;</code>.</dd></dl>

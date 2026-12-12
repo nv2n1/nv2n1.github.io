@@ -37,10 +37,8 @@ description: "wicd-manager-settings.conf – contains settings that control Wicd
  2 = kdesu<br/>
  3 = ktsuss</dd>
 <dt><code>wired_interface = </code><i>&lt;interface_name|None&gt;</i></dt>
-<dd>
-</dd><dt><code>always_show_wired_interface = </code><i>&lt;True|False&gt;</i></dt>
-<dd>
-</dd><dt><code>wired_connect_mode = </code><i>&lt;1|2|3&gt;</i></dt>
+<dt><code>always_show_wired_interface = </code><i>&lt;True|False&gt;</i></dt>
+<dt><code>wired_connect_mode = </code><i>&lt;1|2|3&gt;</i></dt>
 <dd>1 = default profile<br/>
  2 = show list<br/>
  3 = last used profile</dd>
@@ -48,8 +46,7 @@ description: "wicd-manager-settings.conf – contains settings that control Wicd
 <dd>True = Switch to wired interface if a link is detected, even if already connected to wireless<br/>
  False = Do not switch to wired interface automatically</dd>
 <dt><code>wireless_interface = </code><i>&lt;name_of_wireless_interface|None&gt;</i></dt>
-<dd>
-</dd><dt><code>wpa_driver = </code><i>&lt;wext|madwifi|ndiswrapper|hostap|hermes|atmel|broadcom|ipw|ralink</i><code>legacy|none&gt;</code></dt>
+<dt><code>wpa_driver = </code><i>&lt;wext|madwifi|ndiswrapper|hostap|hermes|atmel|broadcom|ipw|ralink</i><code>legacy|none&gt;</code></dt>
 <dd>The default (and best supported) is wext. It should work properly in most cases. The <code>none</code> special value makes WICD pass no <i>-D</i> parameter to wpa_supplicant, which might be useful in some cases.</dd>
 <dt><code>auto_reconnect = </code><i>&lt;True|False&gt;</i></dt>
 <dd>This settings determines whether Wicd will attempt to reconnect on connection loss.</dd>
@@ -58,12 +55,9 @@ description: "wicd-manager-settings.conf – contains settings that control Wicd
 <dt><code>global_dns_dom = </code><i>&lt;plaintext_domain_name&gt;</i></dt>
 <dd>This specifies the default search domain to be used by the resolver.</dd>
 <dt><code>global_dns_1 = </code><i>&lt;ip_address&gt;</i></dt>
-<dd>
-</dd><dt><code>global_dns_2 = </code><i>&lt;ip_address&gt;</i></dt>
-<dd>
-</dd><dt><code>global_dns_3 = </code><i>&lt;ip_address&gt;</i></dt>
-<dd>
-</dd><dt><code>debug_mode = </code><i>&lt;integer_value&gt;</i></dt>
+<dt><code>global_dns_2 = </code><i>&lt;ip_address&gt;</i></dt>
+<dt><code>global_dns_3 = </code><i>&lt;ip_address&gt;</i></dt>
+<dt><code>debug_mode = </code><i>&lt;integer_value&gt;</i></dt>
 <dd>0 = disabled<br/>
  1 = enabled </dd>
 </dl>

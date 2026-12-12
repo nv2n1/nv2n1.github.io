@@ -16,12 +16,10 @@ ndctl[--version][--help][OPTIONS] COMMAND[ARGS]
 <h2>OPTIONS</h2>
 <p> -v, &#8211;version</p>
 <dl>
-<dt>
-</dt><dd> Display ndctl version.</dd></dl>
+<dd> Display ndctl version.</dd></dl>
 <p> -h, &#8211;help</p>
 <dl>
-<dt>
-</dt><dd> Run ndctl help command.</dd></dl>
+<dd> Run ndctl help command.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> ndctl is utility for managing the &quot;libnvdimm&quot; kernel subsystem. The &quot;libnvdimm&quot; subsystem defines a kernel device model and control message interface for platform NVDIMM resources like those defined by the ACPI 6.0 NFIT (NVDIMM Firmware Interface Table). Operations supported by the tool include, provisioning capacity (namespaces), as well as enumerating/enabling/disabling the devices (dimms, regions, namspaces) associated with an NVDIMM bus.</p>
 <h2>SEE ALSO</h2>
@@ -31,11 +29,9 @@ ndctl[--version][--help][OPTIONS] COMMAND[ARGS]
 <dt> 1.</dt>
 <dd> LIBNVDIMM Overview</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="https://www.kernel.org/doc/Documentation/nvdimm/nvdimm.txt">https://www.kernel.org/doc/Documentation/nvdimm/nvdimm.txt</a></dd></dl>
+<dd> <a rel="nofollow" href="https://www.kernel.org/doc/Documentation/nvdimm/nvdimm.txt">https://www.kernel.org/doc/Documentation/nvdimm/nvdimm.txt</a></dd></dl>
 <dt> 2.</dt>
 <dd> NVDIMM Driver Writer&#8217;s Guide</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://pmem.io/documents/NVDIMM_Driver_Writers_Guide.pdf">http://pmem.io/documents/NVDIMM_Driver_Writers_Guide.pdf</a></dd></dl>
+<dd> <a rel="nofollow" href="http://pmem.io/documents/NVDIMM_Driver_Writers_Guide.pdf">http://pmem.io/documents/NVDIMM_Driver_Writers_Guide.pdf</a></dd></dl>
 </dl>

@@ -5,6 +5,7 @@ name: "hx509_ca_tbs_add_eku"
 section: "3"
 letter: "h"
 url: "/docs/linux/man/3-hx509_ca_tbs_add_eku/"
+description: "hx509 CA functions - Functions int hx509_ca_tbs_init (hx509_context context, hx509_ca_tbs *tbs) void hx509_ca_tbs_free (hx509_ca_tbs *tbs) int..."
 ---
 
 hx509 CA functions - 
@@ -98,8 +99,7 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>signer</i> the CA certificate object to sign with (need private key). 
  <i>certificate</i> return cerificate, free with <b>hx509_cert_free()</b>.</dd></dl>
@@ -107,8 +107,7 @@ hx509 CA functions -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -119,8 +118,7 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>signer</i> private key to sign with. 
  <i>certificate</i> return cerificate, free with <b>hx509_cert_free()</b>.</dd></dl>
@@ -128,8 +126,7 @@ hx509 CA functions -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -140,8 +137,7 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>uri</i> uri to the CRL. 
  <i>issuername</i> name of the issuer.</dd></dl>
@@ -149,8 +145,7 @@ hx509 CA functions -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  issuername not supported
@@ -161,16 +156,14 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>oid</i> extended key usage to add.</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -183,16 +176,14 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>dnsname</i> a hostame.</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -203,16 +194,14 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>jid</i> string of an a jabber id in UTF8.</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -223,16 +212,14 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>principal</i> Microsoft UPN string.</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -243,8 +230,7 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>oid</i> the oid of the OtherName. 
  <i>os</i> data in the other name.</dd></dl>
@@ -252,8 +238,7 @@ hx509 CA functions -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -264,16 +249,14 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>principal</i> Kerberos principal to add to the certificate.</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -284,16 +267,14 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>rfc822Name</i> a string to a email address.</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -304,8 +285,7 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>tbs</i> object to free.</dd></dl>
+<dd> <i>tbs</i> object to free.</dd></dl>
  
 
  
@@ -316,15 +296,13 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> returned to-be-signed certicate object, free with <b>hx509_ca_tbs_free()</b>.</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -335,16 +313,14 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>pathLenConstraint</i> path length constraint, negative, no constraint.</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -355,15 +331,13 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed.</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -374,16 +348,14 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>t</i> time when the certificate will expire</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -394,16 +366,14 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>delta</i> seconds to the certificate is going to expire.</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -414,16 +384,14 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>t</i> time the certificated will start to be valid</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -434,16 +402,14 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>pathLenConstraint</i> path length constraint, negative, no constraint.</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -454,16 +420,14 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>serialNumber</i> serial number to use for the to-be-signed certificate object.</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -474,16 +438,14 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>sigalg</i> signature algorithm to use</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -494,16 +456,14 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>spki</i> subject public key info to use for the to-be-signed certificate object.</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -514,16 +474,14 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>subject</i> the name to set a subject.</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -534,8 +492,7 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>flags</i> bit field selecting what to copy from the template certifiate. 
  <i>cert</i> template certificate.</dd></dl>
@@ -543,8 +500,7 @@ hx509 CA functions -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -557,8 +513,7 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>issuerUniqueID</i> to be set 
  <i>subjectUniqueID</i> to be set</dd></dl>
@@ -566,8 +521,7 @@ hx509 CA functions -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -578,16 +532,14 @@ hx509 CA functions -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context. 
+<dd> <i>context</i> A hx509 context. 
  <i>tbs</i> object to be signed. 
  <i>env</i> enviroment variable to expand variables in the subject name, see hx509_env_init().</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
+<dd> An hx509 error code, see <b>hx509_get_error_string()</b>.</dd></dl>
  
 
  
@@ -598,8 +550,7 @@ hx509 CA functions -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> an units structure.</dd></dl>
+<dd> an units structure.</dd></dl>
  
 
  

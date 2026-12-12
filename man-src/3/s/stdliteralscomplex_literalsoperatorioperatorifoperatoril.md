@@ -4,6 +4,7 @@ name: "stdliteralscomplex_literalsoperatorioperatorifoperatoril"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdliteralscomplex_literalsoperatorioperatorifoperatoril/"
+description: "std::literals::complex_literals::operator\"\"i,operator\"\"if,operator\"\"il - std::literals::complex_literals::operator\"\"i,operator\"\"if,operator\"\"il"
 ---
 
 std::literals::complex_literals::operator&quot;&quot;i,operator&quot;&quot;if,operator&quot;&quot;il - std::literals::complex_literals::operator&quot;&quot;i,operator&quot;&quot;if,operator&quot;&quot;il
@@ -45,38 +46,38 @@ Even though if is a keyword in C++, it is a ud-suffix of the literal_operator of
 
 <h2>First version</h2>
 
-&nbsp;<wbr>&nbsp;constexpr std::complex&lt;double&gt; operator&quot;&quot;i(unsigned long long d) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::complex&lt;double&gt;{0.0, static_cast&lt;double&gt;(d)}; 
-&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;constexpr std::complex&lt;double&gt; operator&quot;&quot;i(long double d) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::complex&lt;double&gt;{0.0, static_cast&lt;double&gt;(d)}; 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;constexpr std::complex&lt;double&gt; operator&quot;&quot;i(unsigned long long d) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::complex&lt;double&gt;{0.0, static_cast&lt;double&gt;(d)}; 
+&nbsp;&nbsp;} 
+&nbsp;&nbsp;constexpr std::complex&lt;double&gt; operator&quot;&quot;i(long double d) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::complex&lt;double&gt;{0.0, static_cast&lt;double&gt;(d)}; 
+&nbsp;&nbsp;}
 
 <h2>Second version</h2>
 
-&nbsp;<wbr>&nbsp;constexpr std::complex&lt;float&gt; operator&quot;&quot;if(unsigned long long d) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::complex&lt;float&gt;{0.0f, static_cast&lt;float&gt;(d)}; 
-&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;constexpr std::complex&lt;float&gt; operator&quot;&quot;if(long double d) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::complex&lt;float&gt;{0.0f, static_cast&lt;float&gt;(d)}; 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;constexpr std::complex&lt;float&gt; operator&quot;&quot;if(unsigned long long d) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::complex&lt;float&gt;{0.0f, static_cast&lt;float&gt;(d)}; 
+&nbsp;&nbsp;} 
+&nbsp;&nbsp;constexpr std::complex&lt;float&gt; operator&quot;&quot;if(long double d) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::complex&lt;float&gt;{0.0f, static_cast&lt;float&gt;(d)}; 
+&nbsp;&nbsp;} 
 
  
 Third version 
 
  
-&nbsp;<wbr>&nbsp;constexpr std::complex&lt;long double&gt; operator&quot;&quot;il(unsigned long long d) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::complex&lt;long double&gt;{0.0L, static_cast&lt;long double&gt;(d)}; 
-&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;constexpr std::complex&lt;long double&gt; operator&quot;&quot;il(long double d) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::complex&lt;long double&gt;{0.0L, d}; 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;constexpr std::complex&lt;long double&gt; operator&quot;&quot;il(unsigned long long d) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::complex&lt;long double&gt;{0.0L, static_cast&lt;long double&gt;(d)}; 
+&nbsp;&nbsp;} 
+&nbsp;&nbsp;constexpr std::complex&lt;long double&gt; operator&quot;&quot;il(long double d) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::complex&lt;long double&gt;{0.0L, d}; 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -94,7 +95,7 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;abs(1,1) = 1.41421
+&nbsp;&nbsp;abs(1,1) = 1.41421
 
 <h2>See also</h2>
 

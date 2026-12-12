@@ -4,6 +4,7 @@ name: "read_cache_pages"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-read_cache_pages/"
+description: "read_cache_pages - populate an address space with some pages & start reads against them"
 ---
 
 read_cache_pages - populate an address space with some pages &amp; start reads against them
@@ -15,7 +16,7 @@ read_cache_pages - populate an address space with some pages &amp; start reads a
 <h2>Arguments</h2>
 
 <i>mapping</i>
-<dl><dd></dd><dd>the address_space</dd></dl>
+<dl><dd>the address_space</dd></dl>
  
 
  <i>pages</i>

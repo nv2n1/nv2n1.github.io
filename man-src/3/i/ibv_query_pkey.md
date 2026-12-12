@@ -5,6 +5,7 @@ name: "ibv_query_pkey"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_query_pkey/"
+description: "ibv_query_pkey - query an InfiniBand port's P_Key table"
 ---
 
 ibv_query_pkey - query an InfiniBand port's P_Key table 
@@ -12,8 +13,7 @@ ibv_query_pkey - query an InfiniBand port's P_Key table
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 int ibv_query_pkey(struct ibv_context *context,
                    uint8_t port_num,

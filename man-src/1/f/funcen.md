@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-funcen/"
 description: "funcen – find centroid (for binary tables)"
 ---
 
-<p> <code>funcen &#8211; find centroid (for binary tables)</code></p>
+<p> <code>funcen -- find centroid (for binary tables)</code></p>
 <h2>SYNOPSIS</h2>
 <p> funcen [-i] [-n iter] [-t tol] [-v lev] &lt;iname&gt; &lt;region&gt;</p>
 <h2>OPTIONS</h2>
@@ -54,7 +54,7 @@ description: "funcen – find centroid (for binary tables)"
 </pre>
 <p> Level 2 outputs results from intermediate calculations as well. </p>
 <p> Ordinarily, region filtering is performed using analytic (event) filtering, i.e. that same style of filtering as is performed by <code>fundisp</code> and <code>funtable</code>. Use the <code>-i</code> switch to specify image filtering, i.e. the same style filtering as is performed by <code>funcnts</code>. Thus, you can perform a quick calculation of counts in regions, using either the analytic or image filtering method, by specifying the<br/>
-&nbsp;<wbr><code>-n 0</code>&nbsp;<wbr>and optional&nbsp;<wbr><code>-i</code>&nbsp;<wbr>switches. These two method often give different results because of how boundary events are processed: </p>
+&nbsp;<code>-n 0</code>&nbsp;and optional&nbsp;<code>-i</code>&nbsp;switches. These two method often give different results because of how boundary events are processed: </p>
 <pre>
   [sh] funcen  snr.ev &quot;cir 505 508 5&quot;
   915 505.00 508.00 345.284038 58.870920 j2000

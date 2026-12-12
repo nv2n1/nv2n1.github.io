@@ -13,8 +13,7 @@ description: "locks_mandatory_area – Check for a conflicting lock"
 <h2>Arguments</h2>
 <p><i>inode</i></p>
 <dl>
-<dd>
-</dd><dd>the file to check</dd></dl>
+<dd>the file to check</dd></dl>
 <p> <i>filp</i></p>
 <dl>
 <dd>how the file was opened (if it was)</dd></dl>

@@ -233,7 +233,7 @@ Free a talloc chunk and NULL out the pointer.
 <p>Create a new top level talloc context. This function creates a zero length named talloc context as a top level context. It is equivalent to: </p>
 <pre>* talloc_named(NULL, 0, fmt, ...);
 * </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>fmt</i> Format string for the name.<br/>
@@ -364,7 +364,7 @@ Free a talloc chunk and NULL out the pointer.
 <p> Example: </p>
 <pre>* unsigned int *a = talloc_ptrtype(NULL, a);
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>void talloc_set_destructor (const void *ptr, int(*)(void *)destructor)</h3>
 <p>Assign a destructor function to be called when a chunk is freed. The function <code>talloc_set_destructor()</code> sets the &#8216;destructor&#8217; for the pointer &#8216;ptr&#8217;. A destructor is a function that is called when the memory used by a pointer is about to be released. The destructor receives the pointer as an argument, and should return 0 for success and -1 for failure. </p>
 <p> The destructor can do anything it wants to, including freeing other pieces of memory. A common use for destructors is to clean up operating system resources (such as open file descriptors) contained in the structure the destructor is placed on. </p>
@@ -443,7 +443,7 @@ Free a talloc chunk and NULL out the pointer.
 <p> Example: </p>
 <pre>* void *mem = talloc_size(NULL, 100);
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>void* talloc_steal (const void *new_ctx, const void *ptr)</h3>
 <p>Change a talloc chunk&#8217;s parent. The <code>talloc_steal()</code> function changes the parent context of a talloc pointer. It is typically used when the context that the pointer is currently a child of is going to be freed and you wish to keep the memory for a longer time. </p>
 <p> To make the changed hierarchy less error-prone, you might consider to use <code>talloc_move()</code>. </p>

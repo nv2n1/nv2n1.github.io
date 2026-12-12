@@ -29,7 +29,7 @@ about the current program.
 @retval PAPI_EINVAL 
  One or more of the arguments is invalid. 
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>* const PAPI_exe_info_t *prginfo = NULL;
 * if ( ( prginfo = PAPI_get_executable_info( ) ) == NULL )
 * exit( 1 );

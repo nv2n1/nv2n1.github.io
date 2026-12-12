@@ -14,8 +14,7 @@ description: "list_entry – get the struct for this entry"
 <h2>Arguments</h2>
 <p><i>ptr</i></p>
 <dl>
-<dd>
-</dd><dd>the struct list_head pointer.</dd></dl>
+<dd>the struct list_head pointer.</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>the type of the struct this is embedded in.</dd></dl>

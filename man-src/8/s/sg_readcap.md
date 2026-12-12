@@ -4,6 +4,7 @@ name: "sg_readcap"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-sg_readcap/"
+description: "sg_readcap - send SCSI READ CAPACITY command"
 ---
 
 sg_readcap - send SCSI READ CAPACITY command
@@ -31,9 +32,8 @@ The normal action of the SCSI READ CAPACITY command is to fetch the number of bl
 <h2>Options</h2>
 
 Arguments to long options are mandatory for short options as well.
-<dl><dt>
-</dt><dt><b>--16</b>
-</dt><dd></dd><dd>Use the 16 byte cdb variant of the READ CAPACITY command. See the '--long' option. <b>-b</b>, <b>--brief</b> outputs two hex numbers (prefixed with '0x' and space separated) to stdout. The first number is the maximum number of blocks on the device (which is one plus the lba of the last accessible block). The second number is the size in bytes of each block. If the operation fails then &quot;0x0 0x0&quot; is written to stdout.
+<dl><dt><b>--16</b>
+</dt><dd>Use the 16 byte cdb variant of the READ CAPACITY command. See the '--long' option. <b>-b</b>, <b>--brief</b> outputs two hex numbers (prefixed with '0x' and space separated) to stdout. The first number is the maximum number of blocks on the device (which is one plus the lba of the last accessible block). The second number is the size in bytes of each block. If the operation fails then &quot;0x0 0x0&quot; is written to stdout.
 </dd><dt><b>-h</b>, <b>--help</b>
 </dt><dd>print out the usage message then exit.
 </dd><dt><b>-H</b>, <b>--hex</b>

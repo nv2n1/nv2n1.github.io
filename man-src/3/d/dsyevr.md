@@ -18,8 +18,7 @@ description: "dsyevr.f –"
 <p> <code> DSYEVR computes the eigenvalues and, optionally, the left and/or right eigenvectors for SY matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  DSYEVR computes selected eigenvalues and, optionally, eigenvectors
  of a real symmetric matrix A.  Eigenvalues and eigenvectors can be
@@ -69,11 +68,10 @@ description: "dsyevr.f –"
  which do not handle NaNs and infinities in the ieee standard default
  manner.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOBZ</i> </dd>
+<dd> <i>JOBZ</i> </dd>
 <pre>
           JOBZ is CHARACTER*1
           = 'N':  Compute eigenvalues only;
@@ -244,26 +242,23 @@ IL = 1 and IU = 0 if N = 0. Not referenced if RANGE = &#8216;A&#8217; or &#8216;
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value
           &gt; 0:  Internal error
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Inderjit Dhillon, IBM Almaden, USA </dd>
-<p>&nbsp;<wbr>Osni Marques, LBNL/NERSC, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Ken Stanley, Computer Science Division, University of California at Berkeley, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Jason Riedy, Computer Science Division, University of California at Berkeley, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr></dl>
+<dd> Inderjit Dhillon, IBM Almaden, USA </dd>
+<p>&nbsp;Osni Marques, LBNL/NERSC, USA&nbsp; </p>
+<p>&nbsp;Ken Stanley, Computer Science Division, University of California at Berkeley, USA&nbsp; </p>
+<p>&nbsp;Jason Riedy, Computer Science Division, University of California at Berkeley, USA&nbsp; </p>
+<p>&nbsp;</dl>
 <p> Definition at line 324 of file dsyevr.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

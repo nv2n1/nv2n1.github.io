@@ -21,7 +21,7 @@ Applications that make no use of multiplexing do not need to call
 <p><code>C Interface:</code></p>
 <dl COMPACT>
 <dd>#include &lt;<code>papi.h</code>&gt; </dd>
-<p>&nbsp;<wbr>int&nbsp;<wbr><code>PAPI_multiplex_init</code>&nbsp;<wbr>(void);</dl>
+<p>&nbsp;int&nbsp;<code>PAPI_multiplex_init</code>&nbsp;(void);</dl>
 <p> <code>Examples</code></p>
 <dl COMPACT>
 <dd>

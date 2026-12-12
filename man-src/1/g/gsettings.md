@@ -34,57 +34,43 @@ description: "gsettings – GSettings configuration tool"
 <h2>COMMANDS</h2>
 <p> <code>get</code></p>
 <dl>
-<dt>
-</dt><dd> Gets the value of <i>KEY</i>. The value is printed out as a serialized <code>GVariant</code>.</dd></dl>
+<dd> Gets the value of <i>KEY</i>. The value is printed out as a serialized <code>GVariant</code>.</dd></dl>
 <p> <code>monitor</code></p>
 <dl>
-<dt>
-</dt><dd> Monitors <i>KEY</i> for changes and prints the changed values. If no <i>KEY</i> is specified, all keys in the schema are monitored. Monitoring will continue until the process is terminated.</dd></dl>
+<dd> Monitors <i>KEY</i> for changes and prints the changed values. If no <i>KEY</i> is specified, all keys in the schema are monitored. Monitoring will continue until the process is terminated.</dd></dl>
 <p> <code>writable</code></p>
 <dl>
-<dt>
-</dt><dd> Finds out whether <i>KEY</i> is writable.</dd></dl>
+<dd> Finds out whether <i>KEY</i> is writable.</dd></dl>
 <p> <code>range</code></p>
 <dl>
-<dt>
-</dt><dd> Queries the range of valid values for <i>KEY</i>.</dd></dl>
+<dd> Queries the range of valid values for <i>KEY</i>.</dd></dl>
 <p> <code>describe</code></p>
 <dl>
-<dt>
-</dt><dd> Queries the description of valid values for <i>KEY</i>.</dd></dl>
+<dd> Queries the description of valid values for <i>KEY</i>.</dd></dl>
 <p> <code>set</code></p>
 <dl>
-<dt>
-</dt><dd> Sets the value of <i>KEY</i> to <i>VALUE</i>. The value is specified as a serialized <code>GVariant</code>.</dd></dl>
+<dd> Sets the value of <i>KEY</i> to <i>VALUE</i>. The value is specified as a serialized <code>GVariant</code>.</dd></dl>
 <p> <code>reset</code></p>
 <dl>
-<dt>
-</dt><dd> Resets <i>KEY</i> to its default value.</dd></dl>
+<dd> Resets <i>KEY</i> to its default value.</dd></dl>
 <p> <code>reset-recursively</code></p>
 <dl>
-<dt>
-</dt><dd> Reset all keys under the given <i>SCHEMA</i>.</dd></dl>
+<dd> Reset all keys under the given <i>SCHEMA</i>.</dd></dl>
 <p> <code>list-schemas</code></p>
 <dl>
-<dt>
-</dt><dd> Lists the installed, non-relocatable schemas. See <code>list-relocatable-schemas</code> if you are interested in relocatable schemas. If [<code>&#8211;print-paths</code>] is given, the path where each schema is mapped is also printed.</dd></dl>
+<dd> Lists the installed, non-relocatable schemas. See <code>list-relocatable-schemas</code> if you are interested in relocatable schemas. If [<code>--print-paths</code>] is given, the path where each schema is mapped is also printed.</dd></dl>
 <p> <code>list-relocatable-schemas</code></p>
 <dl>
-<dt>
-</dt><dd> Lists the installed, relocatable schemas. See <code>list-schemas</code> if you are interested in non-relocatable schemas.</dd></dl>
+<dd> Lists the installed, relocatable schemas. See <code>list-schemas</code> if you are interested in non-relocatable schemas.</dd></dl>
 <p> <code>list-keys</code></p>
 <dl>
-<dt>
-</dt><dd> Lists the keys in <i>SCHEMA</i>.</dd></dl>
+<dd> Lists the keys in <i>SCHEMA</i>.</dd></dl>
 <p> <code>list-children</code></p>
 <dl>
-<dt>
-</dt><dd> Lists the children of <i>SCHEMA</i>.</dd></dl>
+<dd> Lists the children of <i>SCHEMA</i>.</dd></dl>
 <p> <code>list-recursively</code></p>
 <dl>
-<dt>
-</dt><dd> Lists keys and values, recursively. If no <i>SCHEMA</i> is given, list keys in all schemas.</dd></dl>
+<dd> Lists keys and values, recursively. If no <i>SCHEMA</i> is given, list keys in all schemas.</dd></dl>
 <p> <code>help</code></p>
 <dl>
-<dt>
-</dt><dd> Prints help and exits.</dd></dl>
+<dd> Prints help and exits.</dd></dl>

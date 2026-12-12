@@ -4,6 +4,7 @@ name: "dpkgvendordefault"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgvendordefault/"
+description: "Dpkg::Vendor::Default - default vendor object"
 ---
 
 Dpkg::Vendor::Default - default vendor object 
@@ -15,7 +16,7 @@ Dpkg::Vendor::Default - default vendor object
 </dt><dd>Creates the default vendor object. Can be inherited by all vendor objects if they don't need any specific initialization at object creation time.
 </dd><dt>$vendor_obj-&gt;run_hook($id, @params)
 </dt><dd>Run the corresponding hook. The parameters are hook-specific. The supported hooks are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>before-source-build ($srcpkg)
+</dd><dl COMPACT><dl COMPACT><dt>before-source-build ($srcpkg)
 </dt><dd>The first parameter is a Dpkg::Source::Package object. The hook is called just before the execution of <tt>$srcpkg</tt>-&gt;<i>build()</i>.
 </dd><dt>keyrings ()
 </dt><dd>The hook is called when dpkg-source is checking a signature on a source package. It takes no parameters, but returns a (possibly empty) list of vendor-specific keyrings.
@@ -25,4 +26,4 @@ Dpkg::Vendor::Default - default vendor object
 </dd><dt>post-process-changelog-entry ($fields)
 </dt><dd>The hook is called in Dpkg::Changelog to post-process a Dpkg::Changelog::Entry after it has been created and filled with the appropriate values.
 </dd><dt>update-buildflags ($flags)
-</dt><dd>The hook is called in Dpkg::BuildFlags to allow the vendor to override the default values set for the various build flags. <tt>$flags</tt> is a Dpkg::BuildFlags object.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h2>Changes</h2><h3>Version 0.xx</h3>This is a private module.
+</dt><dd>The hook is called in Dpkg::BuildFlags to allow the vendor to override the default values set for the various build flags. <tt>$flags</tt> is a Dpkg::BuildFlags object.</dd></dl></dl><dl COMPACT></dl></dl><h2>Changes</h2><h3>Version 0.xx</h3>This is a private module.

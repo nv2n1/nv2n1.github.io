@@ -4,6 +4,7 @@ name: "stdgeometric_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdgeometric_distributionreset/"
+description: "std::geometric_distribution<IntType>::reset - std::geometric_distribution<IntType>::reset"
 ---
 
 std::geometric_distribution&lt;IntType&gt;::reset - std::geometric_distribution&lt;IntType&gt;::reset

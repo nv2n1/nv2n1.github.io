@@ -11,31 +11,31 @@ description: "feynmf – Process LaTeX files using FeynMF"
 <p> feynmf &#8211; Process LaTeX files using FeynMF </p>
 <h2>SYNOPSIS</h2>
 <p> <code>feynmf</code> [<code>-hvqncfT</code>] [<code>-t</code> <i>tfm</i> [<code>-t</code> <i>tfm</i> &#8230;]] [<code>-m</code> <i>mode</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>file</i>&nbsp;[<i>file</i>&nbsp;&#8230;] </p>
-<p> <code>feynmf</code> [<code>&#8211;help</code>] [<code>&#8211;version</code>] [<code>&#8211;quiet</code>] [<code>&#8211;noexec</code>] [<code>&#8211;clean</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>&#8211;force</code>]&nbsp;[<code>&#8211;notfm</code>]&nbsp;[<code>&#8211;tfm</code>&nbsp;<i>tfm</i>&nbsp;[<code>&#8211;tfm</code>&nbsp;<i>tfm</i>&nbsp;&#8230;]]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>&#8211;mode</code>&nbsp;<i>mode</i>]&nbsp;<i>file</i>&nbsp;[<i>file</i>&nbsp;&#8230;]</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>file</i>&nbsp;[<i>file</i>&nbsp;&#8230;] </p>
+<p> <code>feynmf</code> [<code>--help</code>] [<code>--version</code>] [<code>--quiet</code>] [<code>--noexec</code>] [<code>--clean</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--force</code>]&nbsp;[<code>--notfm</code>]&nbsp;[<code>--tfm</code>&nbsp;<i>tfm</i>&nbsp;[<code>--tfm</code>&nbsp;<i>tfm</i>&nbsp;&#8230;]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--mode</code>&nbsp;<i>mode</i>]&nbsp;<i>file</i>&nbsp;[<i>file</i>&nbsp;&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> The most complicated part of using the <code>FeynMF</code> style appears to be the proper invocation of <code>Metafont</code>. The <code>feynmf</code> script provides a convenient front end and will automagically invoke <code>Metafont</code> with the proper mode and magnification. It will also avoid cluttering system font directories and offers an option to clean them.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print a short help text.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Print the version of <code>feynmf</code>.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Don&#8217;t echo the commands being executed.</dd>
-<dt><code>-n</code>, <code>&#8211;noexec</code></dt>
+<dt><code>-n</code>, <code>--noexec</code></dt>
 <dd> Don&#8217;t execute <code>LaTeX</code> or <code>Metafont</code>.</dd>
-<dt><code>-c</code>, <code>&#8211;clean</code></dt>
+<dt><code>-c</code>, <code>--clean</code></dt>
 <dd> Offer to delete font files that have accidentally been placed in a system directory by the <code>MakeTeXTFM</code> and <code>MakeTeXPK</code> scripts (these scripts are run by <code>tex</code> (and <code>latex</code>) in the background). This option has only been tested with recent versions of UNIX TeX.</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd> Don&#8217;t ask any questions.</dd>
-<dt><code>-T</code>, <code>&#8211;notfm</code></dt>
+<dt><code>-T</code>, <code>--notfm</code></dt>
 <dd> Don&#8217;t try to prepare fake <tt>&quot;.tfm&quot;</tt> files for the first run.</dd>
-<dt><code>-t</code>, <code>&#8211;tfm</code> <i>tfm</i></dt>
+<dt><code>-t</code>, <code>--tfm</code> <i>tfm</i></dt>
 <dd> Don&#8217;t try guess the names of the <tt>&quot;.tfm&quot;</tt> files to fake for the first run and use the given name(s) instead. This option can be useful if our incomplete parsing of the LaTeX input files fails.</dd>
-<dt>&#8211;<code>m</code> <i>mode</i>, <code>&#8211;mode</code> <i>mode</i></dt>
+<dt>&#8211;<code>m</code> <i>mode</i>, <code>--mode</code> <i>mode</i></dt>
 <dd> Select the METAFONT mode <i>mode</i>. The default is guessed or <tt>&quot;localfont&quot;</tt> if the guess fails.</dd>
 <dt><i>file</i></dt>
 <dd> Main <code>LaTeX</code> input files.</dd>

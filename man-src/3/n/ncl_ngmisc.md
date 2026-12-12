@@ -4,6 +4,7 @@ name: "ncl_ngmisc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ngmisc/"
+description: "Ngmisc - A collection of miscellaneous NCAR Graphics routines."
 ---
 
 Ngmisc - A collection of miscellaneous NCAR Graphics routines.

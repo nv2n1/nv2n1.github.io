@@ -38,8 +38,7 @@ description: "gethostname, gethostbyname, gethostbyaddr, getservbyname – get l
 <h2>EXAMPLES</h2>
 <p> The following example shows how to get the port number of the FTP service: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 &gt;/opt/sge/default/lx-amd64/getservbyname -number ftp
 21
@@ -51,8 +50,7 @@ description: "gethostname, gethostbyname, gethostbyaddr, getservbyname – get l
 <p> To setup an alias name, edit your /etc/hosts file or modify your NIS setup to provide the alias for the NIS clients. </p>
 <p> The host alias file must be readable from each host (use e.g. NFS shared file location). </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 &gt;/opt/sge/default/lx-amd64/gethostname -all
 Hostname: extern_name.mydomain

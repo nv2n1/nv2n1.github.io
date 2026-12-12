@@ -5,6 +5,7 @@ name: "sc-libtool"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sc-libtool/"
+description: "sc-libtool - The sc-libtool program is used to link and build MPQC executables and libraries."
 ---
 
 sc-libtool - The sc-libtool program is used to link and build MPQC executables and libraries.

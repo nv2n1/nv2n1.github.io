@@ -23,7 +23,7 @@ if ((tid = PAPI_thread_id()) == (unsigned long int)-1 )
  <a href="//www.systutorials.com/docs/linux/man/1-exit/">exit</a>(1);
 printf(&quot;Initial thread id is: %lu, tid );
  * </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_thread_init</code></dd></dl>

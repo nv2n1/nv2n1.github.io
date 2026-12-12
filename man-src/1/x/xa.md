@@ -30,7 +30,7 @@ description: "xa – 6502/R65C02/65816 cross-assembler"
 <dt><code>-c</code></dt>
 <dd> Produce o65 object files instead of executable files (no linking performed); files may contain undefined references.</dd>
 <dt><code>-o filename</code></dt>
-<dd> Set output filename. The default is <code>a.o65</code>; use the special filename <code>&#8211;</code> to output to standard output.</dd>
+<dd> Set output filename. The default is <code>a.o65</code>; use the special filename <code>--</code> to output to standard output.</dd>
 <dt><code>-e filename</code></dt>
 <dd> Set errorlog filename, default is none.</dd>
 <dt><code>-l filename</code></dt>
@@ -57,9 +57,9 @@ description: "xa – 6502/R65C02/65816 cross-assembler"
 <dd> Define the output charset for character strings. Currently supported are ASCII (default), PETSCII (Commodore ASCII), PETSCREEN (Commodore screen codes) and HIGH (set high bit on all characters).</dd>
 <dt><code>-p?</code></dt>
 <dd> Set the alternative preprocessor character to <code>?</code>. This is useful when you wish to use <code><a href="/docs/linux/man/1-cpp/">cpp</a></code>(1) and the built-in preprocessor at the same time (see <code>PREPROCESSOR</code>). Characters may need to be quoted for your shell (example: <code>-p&#8217;~&#8217;</code> ).</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version of program. </dd>
 </dl>
 <h2>ASSEMBLER SYNTAX</h2>
@@ -80,20 +80,16 @@ description: "xa – 6502/R65C02/65816 cross-assembler"
 <p> The ASCII value of any quoted character is inserted directly into the program text (example: <code>A</code> inserts the byte &quot;A&quot; into the output stream); see also the <code>PSEUDO-OPS</code> section. This is affected by the currently selected character set, if any. </p>
 <p> <code>Labels</code> define locations within the program text, just as in other multi-pass assemblers. A label is defined by anything that is not an opcode; for example, a line such as</p>
 <dl>
-<dt>
-</dt><dd> <code>label1 lda #0</code></dd></dl>
+<dd> <code>label1 lda #0</code></dd></dl>
 <p> defines <code>label1</code> to be the current location of the program counter (thus the address of the <code>LDA</code> opcode). A label can be explicitly defined by assigning it the value of an expression, such as</p>
 <dl>
-<dt>
-</dt><dd> <code>label2 = $d000</code></dd></dl>
+<dd> <code>label2 = $d000</code></dd></dl>
 <p> which defines <code>label2</code> to be the address $d000, namely, the start of the VIC-II register block on Commodore 64 computers. The program counter <code>*</code> is considered to be a special kind of label, and can be assigned to with statements such as</p>
 <dl>
-<dt>
-</dt><dd> <code>* = $c000</code></dd></dl>
+<dd> <code>* = $c000</code></dd></dl>
 <p> which sets the program counter to decimal location 49152. With the exception of the program counter, labels cannot be assigned multiple times. To explicitly declare redefinition of a label, place a &#8211; (dash) before it, e.g.,</p>
 <dl>
-<dt>
-</dt><dd> <code>-label2 = $d020</code></dd></dl>
+<dd> <code>-label2 = $d020</code></dd></dl>
 <p> which sets <code>label2</code> to the Commodore 64 border colour register. The scope of a label is affected by the block it resides within (see <code>PSEUDO-OPS</code> for block instructions). A label may also be hard-specified with the <code>-L</code> command line option. </p>
 <p> For those instructions where the accumulator is the implied argument (such as <code>asl </code> and <code>lsr</code>; <code>inc</code> and <code>dec</code> on R65C02; etc.), the idiom of explicitly specifying the accumulator with <code>a</code> is unnecessary as the proper form will be selected if there is no explicit argument. In fact, for consistency with label handing, if there is a label named <code>a</code>, this will actually generate code referencing that label as a memory location and not the accumulator. Otherwise, the assembler will complain. </p>
 <p> Labels and opcodes may take <code>expressions</code> as their arguments to allow computed values, and may themselves reference other labels and/or the program counter. An expression such as <code>lab1+1</code> (which operates on the current value of label <code>lab1</code> and increments it by one) may use the following operands, given from highest to lowest priority:</p>
@@ -104,7 +100,7 @@ description: "xa – 6502/R65C02/65816 cross-assembler"
 <dd> integer division (priority 10)</dd>
 <dt><code>+</code></dt>
 <dd> addition (priority 9)</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> subtraction (9)</dd>
 <dt><code>&lt;&lt;</code></dt>
 <dd> shift left (8)</dd>
@@ -134,8 +130,7 @@ description: "xa – 6502/R65C02/65816 cross-assembler"
 <dd> logical OR (1)</dd></dl>
 <p> Parentheses are valid. When redefining a label, combining arithmetic or bitwise operators with the = (equals) operator such as <code>+=</code> and so on are valid, e.g.,</p>
 <dl>
-<dt>
-</dt><dd> <code>-redeflabel += (label12/4)</code></dd></dl>
+<dd> <code>-redeflabel += (label12/4)</code></dd></dl>
 <p> Normally, <code>xa</code> attempts to ascertain the value of the operand and (when referring to a memory location) use zero page, 16-bit or (for 65816) 24-bit addressing where appropriate and where supported by the particular opcode. This generates smaller and faster code, and is almost always preferable. </p>
 <p> Nevertheless, you can use these prefix operators to force a particular rendering of the operand. Those that generate an eight bit result can also be used in 8-bit addressing modes, such as immediate and zero page.</p>
 <dl>
@@ -151,30 +146,24 @@ description: "xa – 6502/R65C02/65816 cross-assembler"
 <dd> force further optimization, even if the length of the instruction cannot be reliably determined (see <code>NOTES&#8217;N&#8217;BUGS</code>)</dd></dl>
 <p> Expressions can occur as arguments to opcodes or within the preprocessor (see <code>PREPROCESSOR</code> for syntax). For example,</p>
 <dl>
-<dt>
-</dt><dd> <code>lda label2+1</code></dd></dl>
+<dd> <code>lda label2+1</code></dd></dl>
 <p> takes the value at <code>label2+1</code> (using our previous label&#8217;s value, this would be $d021), and will be assembled as <code>$ad $21 $d0</code> to disk. Similarly,</p>
 <dl>
-<dt>
-</dt><dd> <code>lda #&lt;label2 </code></dd></dl>
+<dd> <code>lda #&lt;label2 </code></dd></dl>
 <p> will take the lowest 8 bits of <code>label2</code> (i.e., $20), and assign them to the accumulator (assembling the instruction as <code>$a9 $20</code> to disk). </p>
 <p> Comments are specified with a semicolon (;), such as</p>
 <dl>
-<dt>
-</dt><dd> <code>;this is a comment</code></dd></dl>
+<dd> <code>;this is a comment</code></dd></dl>
 <p> They can also be specified in the C language style, using <code>/* */</code> and <code>//</code> which are understood at the <code>PREPROCESSOR</code> level (q.v.). </p>
 <p> Normally, the colon (:) separates statements, such as</p>
 <dl>
-<dt>
-</dt><dd> <code>label4 lda #0:sta $d020</code></dd></dl>
+<dd> <code>label4 lda #0:sta $d020</code></dd></dl>
 <p> or</p>
 <dl>
-<dt>
-</dt><dd> <code>label2: lda #2</code></dd></dl>
+<dd> <code>label2: lda #2</code></dd></dl>
 <p> (note the use of a colon for specifying a label, similar to some other assemblers, which <code>xa</code> also understands with or without the colon). This also applies to semicolon comments, such that</p>
 <dl>
-<dt>
-</dt><dd> <code>; a comment:lda #0</code></dd></dl>
+<dd> <code>; a comment:lda #0</code></dd></dl>
 <p> is understood as a comment followed by an opcode. To defeat this, use the <code>-M</code> command line option to allow colons within comments. This does not apply to <code>/* */</code> and <code>//</code> comments, which are dealt with at the preprocessor level (q.v.). </p>
 <h2>PSEUDO-OPS</h2>
 <p> <code>Pseudo-ops</code> are false opcodes used by the assembler to denote meta- or inlined commands. Like most assemblers, <code>xa</code> has a rich set.</p>
@@ -212,8 +201,7 @@ description: "xa – 6502/R65C02/65816 cross-assembler"
 <p> <code>xa</code> implements a preprocessor very similar to that of the C-language preprocessor <code><a href="/docs/linux/man/1-cpp/">cpp</a></code>(1) and many oddiments apply to both. For example, as in C, the use of <code>/* */</code> for comment delimiters is also supported in <code>xa</code>, and so are comments using the double slash <code>//</code>. The preprocessor also supports continuation lines, i.e., lines ending with a backslash (\); the following line is then appended to it as if there were no dividing newline. This too is handled at the preprocessor level. </p>
 <p> For reasons of memory and complexity, the full breadth of the <code><a href="/docs/linux/man/1-cpp/">cpp</a></code>(1) syntax is not fully supported. In particular, macro definitions may not be forward-defined (i.e., a macro definition can only reference a previously defined macro definition), except for macro functions, where recursive evaluation is supported; e.g., to <code>#define WW AA</code> , <code>AA</code> must have already been defined. Certain other directives are not supported, nor are most standard pre-defined macros, and there are other limits on evaluation and line length. Because the maintainers of <code>xa</code> recognize that some files will require more complicated preparsing than the built-in preprocessor can supply, the preprocessor will accept <code><a href="/docs/linux/man/1-cpp/">cpp</a></code>(1)-style line/filename/flags output. When these lines are seen in the input file, <code>xa</code> will treat them as <code>cc</code> would, except that flags are ignored. <code>xa</code> does not accept files on standard input for parsing reasons, so you should dump your <code><a href="/docs/linux/man/1-cpp/">cpp</a></code>(1) output to an intermediate temporary file, such as</p>
 <dl>
-<dt>
-</dt><dd> <code>cc -E test.s &gt; test.xa</code><br/>
+<dd> <code>cc -E test.s &gt; test.xa</code><br/>
  <code>xa test.xa</code></dd></dl>
 <p> No special arguments need to be passed to <code>xa</code>; the presence of <code><a href="/docs/linux/man/1-cpp/">cpp</a></code>(1) output is detected automatically. </p>
 <p> Note that passing your file through <code><a href="/docs/linux/man/1-cpp/">cpp</a></code>(1) may interfere with <code>xa</code>&#8216;s own preprocessor directives. In this case, to mask directives from <code><a href="/docs/linux/man/1-cpp/">cpp</a></code>(1), use the <code>-p</code> option to specify an alternative character instead of <code>#</code>, such as the tilde (e.g., <code>-p&#8217;~&#8217;</code> ). With this option and argument specified, then instead of <code>#include</code>, for example, you can also use <code>~include</code>, in addition to <code>#include </code> (which will also still be accepted by the <code>xa</code> preprocessor, assuming any survive <code><a href="/docs/linux/man/1-cpp/">cpp</a></code>(1)). Any character can be used, although frankly pathologic choices may lead to amusing and frustrating glitches during parsing. You can also use this option to defer preprocessor directives that <code><a href="/docs/linux/man/1-cpp/">cpp</a></code>(1) may interpret too early until the file actually gets to <code>xa</code> itself for processing. </p>
@@ -246,8 +234,7 @@ description: "xa – 6502/R65C02/65816 cross-assembler"
 <p> Unclosed conditional blocks at the end of included files generate warnings; unclosed conditional blocks at the end of assembly generate an error. </p>
 <p> <code>#iflused</code> and <code>#ifldef</code> are useful for building up a library based on labels. For example, you might use something like this in your library&#8217;s code:</p>
 <dl>
-<dt>
-</dt><dd> <code>#iflused label</code><br/>
+<dd> <code>#iflused label</code><br/>
  <code>#ifldef label</code><br/>
  <code>#echo label already defined, library function label cannot be inserted</code><br/>
  <code>#else</code><br/>

@@ -4,6 +4,7 @@ name: "ncl_pwrity"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_pwrity/"
+description: "PWRITY - draws text and other characters using polylines."
 ---
 
 PWRITY - draws text and other characters using polylines.

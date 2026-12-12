@@ -5,6 +5,7 @@ name: "apt-mirror"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-apt-mirror/"
+description: "apt-mirror - apt sources mirroring tool"
 ---
 
 apt-mirror - apt sources mirroring tool 
@@ -18,14 +19,14 @@ apt-mirror - apt sources mirroring tool
  A small and efficient tool that lets you mirror a part of or the whole Debian GNU/Linux distribution or any other apt sources. 
 
  Main features: 
-&nbsp;<wbr>*&nbsp;<wbr>It uses a config similar to apts&nbsp;<wbr><i>sources.list</i> 
-&nbsp;<wbr>*&nbsp;<wbr>It's fully pool comply 
-&nbsp;<wbr>*&nbsp;<wbr>It supports multithreaded downloading 
-&nbsp;<wbr>*&nbsp;<wbr>It supports multiple architectures at the same time 
-&nbsp;<wbr>*&nbsp;<wbr>It can automatically remove unneeded files 
-&nbsp;<wbr>*&nbsp;<wbr>It works well on overloaded channel to internet 
-&nbsp;<wbr>*&nbsp;<wbr>It never produces an inconsistent mirror including while mirroring 
-&nbsp;<wbr>*&nbsp;<wbr>It works on all&nbsp;<wbr>POSIX&nbsp;<wbr>complied systems with perl and wget
+&nbsp;*&nbsp;It uses a config similar to apts&nbsp;<i>sources.list</i> 
+&nbsp;*&nbsp;It's fully pool comply 
+&nbsp;*&nbsp;It supports multithreaded downloading 
+&nbsp;*&nbsp;It supports multiple architectures at the same time 
+&nbsp;*&nbsp;It can automatically remove unneeded files 
+&nbsp;*&nbsp;It works well on overloaded channel to internet 
+&nbsp;*&nbsp;It never produces an inconsistent mirror including while mirroring 
+&nbsp;*&nbsp;It works on all&nbsp;POSIX&nbsp;complied systems with perl and wget
 
 <h2>COMMENTS</h2>
 
@@ -42,19 +43,19 @@ apt-mirror - apt sources mirroring tool
 <h2>FILES</h2>
 
  <i>/etc/apt-mirror.list</i> 
-&nbsp;<wbr>&nbsp;<wbr>Main configuration file 
+&nbsp;&nbsp;Main configuration file 
 
  <i>/etc/cron.d/apt-mirror</i> 
-&nbsp;<wbr>&nbsp;<wbr>Cron configuration template 
+&nbsp;&nbsp;Cron configuration template 
 
  <i>/var/spool/apt-mirror/mirror</i> 
-&nbsp;<wbr>&nbsp;<wbr>Mirror places here 
+&nbsp;&nbsp;Mirror places here 
 
  <i>/var/spool/apt-mirror/skel</i> 
-&nbsp;<wbr>&nbsp;<wbr>Place for temporarily downloaded indexes 
+&nbsp;&nbsp;Place for temporarily downloaded indexes 
 
  <i>/var/spool/apt-mirror/var</i> 
-&nbsp;<wbr>&nbsp;<wbr>Log files placed here. URLs and&nbsp;<wbr>MD5&nbsp;<wbr>summs also here.
+&nbsp;&nbsp;Log files placed here. URLs and&nbsp;MD5&nbsp;summs also here.
 
 <h2>KNOWN BUGS</h2>
 

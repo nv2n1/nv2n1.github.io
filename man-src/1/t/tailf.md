@@ -16,11 +16,11 @@ description: "tailf – follow the growth of a log file"
 <p> <code>tailf</code> is extremely useful for monitoring log files on a laptop when logging is infrequent and the user desires that the hard disk spin down to conserve battery life. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-n</code>, <code>&#8211;lines</code>=<i>N</i>, <code>-N</code></dt>
+<dt><code>-n</code>, <code>--lines</code>=<i>N</i>, <code>-N</code></dt>
 <dd> output the last <i>N</i> lines, instead of the last 10.</dd>
-<dt><code>-V</code>, <code>&#8211;version</dt>
+<dt><code>-V</code>, <code>--version</dt>
 <dd> Output version information and exit.</dd>
-<dt>-h</code>, <code>&#8211;help</dt>
+<dt>-h</code>, <code>--help</dt>
 <dd> Display help and exit. </dd>
 </dl>
 <p> </code></p>

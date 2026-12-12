@@ -14,21 +14,21 @@ description: "beagle-dump-index"
 <p><code>beagle-dump-index</code> is a low-level tool for examining data indexed by the Beagle search system. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;uris</code></dt>
+<dt><code>--uris</code></dt>
 <dd>Dump all Uris (default)</dd>
-<dt><code>&#8211;properties</code></dt>
+<dt><code>--properties</code></dt>
 <dd>Dump all properties</dd>
-<dt><code>&#8211;term-frequencies</code></dt>
+<dt><code>--term-frequencies</code></dt>
 <dd>Dump term frequencies</dd>
-<dt><code>&#8211;fields</code></dt>
+<dt><code>--fields</code></dt>
 <dd>Dump all fields</dd>
-<dt><code>&#8211;show-counts</code></dt>
+<dt><code>--show-counts</code></dt>
 <dd>Show index count totals (default)</dd>
-<dt><code>&#8211;hide-counts</code></dt>
+<dt><code>--hide-counts</code></dt>
 <dd>Hide index count totals</dd>
-<dt><code>&#8211;index=&lt;index name&gt;</code></dt>
+<dt><code>--index=&lt;index name&gt;</code></dt>
 <dd>Limit results to an index by name. May be used multiple times.</dd>
-<dt><code>&#8211;indexdir=&lt;directory&gt;</code></dt>
+<dt><code>--indexdir=&lt;directory&gt;</code></dt>
 <dd>Limit results to an index specified by absolute path. May be used multiple times. Example path /home/user/.beagle/Indexes/FileSystemIndex</dd>
 <dt><code>file or URI to match</code></dt>
 <dd>Get information in index about one or more files or URIs. Note this doesn&#8217;t make sense with and will cause an error.</dd></dl>

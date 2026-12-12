@@ -4,6 +4,7 @@ name: "ncl_cssetd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cssetd/"
+description: "CSSETD - Sets the value of an internal parameter of type DOUBLE PRECISION for the Cssgrid package."
 ---
 
 CSSETD - Sets the value of an internal parameter of type DOUBLE PRECISION for the Cssgrid package. 

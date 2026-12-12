@@ -5,6 +5,7 @@ name: "lrunzip"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lrunzip/"
+description: "lrunzip - Uncompress LRZ files"
 ---
 
 lrunzip - Uncompress LRZ files 

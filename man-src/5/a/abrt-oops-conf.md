@@ -4,6 +4,7 @@ name: "abrt-oops-conf"
 section: "5"
 letter: "a"
 url: "/docs/linux/man/5-abrt-oops-conf/"
+description: "abrt-oops.conf - Configuration file for ABRT's Kernel Oops extractor"
 ---
 
 abrt-oops.conf - Configuration file for ABRT's Kernel Oops extractor

@@ -13,8 +13,7 @@ description: "iscsi_create_conn – create iscsi class connection"
 <h2>Arguments</h2>
 <p><i>session</i></p>
 <dl>
-<dd>
-</dd><dd>iscsi cls session</dd></dl>
+<dd>iscsi cls session</dd></dl>
 <p> <i>dd_size</i></p>
 <dl>
 <dd>private driver data size</dd></dl>

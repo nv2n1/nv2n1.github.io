@@ -15,20 +15,20 @@ description: "systemd-journal-gatewayd.service, systemd-journal-gatewayd.socket,
 <dt> <code>/usr/lib/systemd/systemd-journal-gatewayd</code> [OPTIONS&#8230;]</dt></dl>
 <h2>Description</h2>
 <p><code>systemd-journal-gatewayd</code></p>
-<dd>serves journal events over the network. Clients must connect using HTTP. The server listens on port 19531 by default. If <code>&#8211;cert=</code> is specified, the server expects HTTPS connections. </dd>
+<dd>serves journal events over the network. Clients must connect using HTTP. The server listens on port 19531 by default. If <code>--cert=</code> is specified, the server expects HTTPS connections. </dd>
 <p> The program is started by <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1) and expects to receive a single socket. Use <code>systemctl start systemd-journal-gatewayd.socket</code> to start the service, and <code>systemctl enable systemd-journal-gatewayd.socket</code> to have it started on boot.</p>
 <h2>Options</h2>
 <p>The following options are understood: </p>
-<p> <code>&#8211;cert=</code></p>
+<p> <code>--cert=</code></p>
 <dl>
-<dd>Specify the path to a file containing a server certificate in PEM format. This option switches <code>systemd-journal-gatewayd</code> into HTTPS mode and must be used together with <code>&#8211;key=</code>.</dd></dl>
-<p> <code>&#8211;key=</code></p>
+<dd>Specify the path to a file containing a server certificate in PEM format. This option switches <code>systemd-journal-gatewayd</code> into HTTPS mode and must be used together with <code>--key=</code>.</dd></dl>
+<p> <code>--key=</code></p>
 <dl>
-<dd>Specify the path to a file containing a server key in PEM format corresponding to the certificate specified with <code>&#8211;cert=</code>.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd>Specify the path to a file containing a server key in PEM format corresponding to the certificate specified with <code>--cert=</code>.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Print a short help text and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Print a short version string and exit.</dd></dl>
 <h2>Supported Urls</h2>
@@ -64,16 +64,16 @@ description: "systemd-journal-gatewayd.service, systemd-journal-gatewayd.socket,
 <p> Recognized formats: </p>
 <p> <code>text/plain</code></p>
 <dl>
-<dd>The default. Plaintext syslog-like output, one line per journal entry (like <code>journalctl &#8211;output short</code>).</dd></dl>
+<dd>The default. Plaintext syslog-like output, one line per journal entry (like <code>journalctl --output short</code>).</dd></dl>
 <p> <code>application/json</code></p>
 <dl>
-<dd>Entries are formatted as JSON data structures, one per line (like <code>journalctl &#8211;output json</code>). See m[blue]<code>Journal JSON Format</code>m[][1] for more information.</dd></dl>
+<dd>Entries are formatted as JSON data structures, one per line (like <code>journalctl --output json</code>). See m[blue]<code>Journal JSON Format</code>m[][1] for more information.</dd></dl>
 <p> <code>application/event-stream</code></p>
 <dl>
-<dd>Entries are formatted as JSON data structures, wrapped in a format suitable for m[blue]<code>Server-Sent Events</code>m[][2] (like <code>journalctl &#8211;output json-sse</code>).</dd></dl>
+<dd>Entries are formatted as JSON data structures, wrapped in a format suitable for m[blue]<code>Server-Sent Events</code>m[][2] (like <code>journalctl --output json-sse</code>).</dd></dl>
 <p> <code>application/vnd.fdo.journal</code></p>
 <dl>
-<dd>Entries are serialized into a binary (but mostly text-based) stream suitable for backups and network transfer (like <code>journalctl &#8211;output export</code>). See m[blue]<code>Journal Export Format</code>m[][3] for more information.</dd></dl>
+<dd>Entries are serialized into a binary (but mostly text-based) stream suitable for backups and network transfer (like <code>journalctl --output export</code>). See m[blue]<code>Journal Export Format</code>m[][3] for more information.</dd></dl>
 <h2>Range Header</h2>
 <p><code>Range: entries=</code><i>cursor</i><code>[[:</code><i>num_skip</i><code>]:</code><i>num_entries</i><code>]</code> </p>
 <p> where <code>cursor</code> is a cursor string, <code>num_skip</code> is an integer, <code>num_entries</code> is an unsigned integer. </p>
@@ -82,13 +82,13 @@ description: "systemd-journal-gatewayd.service, systemd-journal-gatewayd.socket,
 <p>Following parameters can be used as part of the URL: </p>
 <p> follow</p>
 <dl>
-<dd>wait for new events (like <code>journalctl &#8211;follow</code>, except that the number of events returned is not limited).</dd></dl>
+<dd>wait for new events (like <code>journalctl --follow</code>, except that the number of events returned is not limited).</dd></dl>
 <p> discrete</p>
 <dl>
 <dd>Test that the specified cursor refers to an entry in the journal. Returns just this entry.</dd></dl>
 <p> boot</p>
 <dl>
-<dd>Limit events to the current boot of the system (like <code>journalctl &#8211;this&#8211;boot</code>).</dd></dl>
+<dd>Limit events to the current boot of the system (like <code>journalctl --this--boot</code>).</dd></dl>
 <p> <i>KEY</i>=<i>match</i></p>
 <dl>
 <dd>Match journal fields. See <code><a href="/docs/linux/man/7-systemd-journal-fields/">systemd.journal-fields</a></code>(7).</dd></dl>

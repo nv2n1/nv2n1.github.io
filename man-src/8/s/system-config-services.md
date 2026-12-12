@@ -4,6 +4,7 @@ name: "system-config-services"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-system-config-services/"
+description: "system-config-services - Service Configuration Utility"
 ---
 
 system-config-services - Service Configuration Utility

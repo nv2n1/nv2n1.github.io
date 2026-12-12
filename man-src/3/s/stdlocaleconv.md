@@ -4,6 +4,7 @@ name: "stdlocaleconv"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlocaleconv/"
+description: "std::localeconv - std::localeconv"
 ---
 
 std::localeconv - std::localeconv
@@ -42,11 +43,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Japanese currency symbol: ￥(JPY )
+&nbsp;&nbsp;Japanese currency symbol: ￥(JPY )
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets and sets the current C locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets and sets the current C locale 
 setlocale <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;formatting details, returned by std::localeconv 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;formatting details, returned by std::localeconv 
 lconv <i>(class)</i> 

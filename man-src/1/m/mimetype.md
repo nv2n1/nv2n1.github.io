@@ -17,39 +17,38 @@ description: "mimetype – Determine file type"
 <p> For naming switches I followed the manpage of <i><a href="/docs/linux/man/1-file/">file</a></i>(1) version 4.02 when possible. They seem to differ completely from the spec in the &#8216;utilities&#8217; chapter of IEEE Std 1003.1-2001 (POSIX).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
+<dt><code>-a</code>, <code>--all</code></dt>
 <dd> Show output of all rules that match the file. </dd>
 <p> TODO: this method now just returns one match for each method (globs, magic, etc.).</p>
-<dt><code>-b</code>, <code>&#8211;brief</code></dt>
+<dt><code>-b</code>, <code>--brief</code></dt>
 <dd> Do not prepend filenames to output lines (brief mode).</dd>
-<dt><code>&#8211;database</code>=<i>mimedir</i>:<i>mimedir</i>:&#8230;</dt>
+<dt><code>--database</code>=<i>mimedir</i>:<i>mimedir</i>:&#8230;</dt>
 <dd> Force the program to look in these directories for the shared mime-info database. The directories specified by the basedir specification are ignored.</dd>
-<dt><code>-d</code>, <code>&#8211;describe</code></dt>
+<dt><code>-d</code>, <code>--describe</code></dt>
 <dd> Print file descriptions instead of mime types, this is the default when using &#8220;&#8211;file-compat&#8221;.</dd>
-<dt><code>-D</code>, <code>&#8211;debug</code></dt>
+<dt><code>-D</code>, <code>--debug</code></dt>
 <dd> Print debug information about how the mimetype was determined.</dd>
-<dt><code>-f</code> <i>namefile</i>, <code>&#8211;namefile</code>=<i>namefile</i></dt>
+<dt><code>-f</code> <i>namefile</i>, <code>--namefile</code>=<i>namefile</i></dt>
 <dd> Read the names of the files to be examined from the file &#8216;namefile&#8217; (one per line) before the argument list.</dd>
-<dt><code>&#8211;file-compat</code></dt>
+<dt><code>--file-compat</code></dt>
 <dd> Make mimetype behave a little more <i><a href="/docs/linux/man/1-file/">file</a></i>(1) compatible. This is turned on automatically when you call mimetype by a link called &#8216;file&#8217;. </dd>
 <p> A single &#8216;-&#8216; won&#8217;t be considered a separator between options and filenames anymore, but becomes identical to &#8220;&#8211;stdin&#8221;. ( You can still use &#8216;&#8211;&#8216; as separator, but that is not backward compatible with the original file command. ) Also the default becomes to print descriptions instead of mimetypes.</p>
-<dt><code>-F</code> <i>string</i>, <code>&#8211;separator</code>=<i>string</i></dt>
+<dt><code>-F</code> <i>string</i>, <code>--separator</code>=<i>string</i></dt>
 <dd> Use string as custom separator between the file name and its mimetype or description, defaults to &#8216;:&#8217; .</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
-<dd>
-</dd><dt><code>-u</code>, <code>&#8211;usage</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
+<dt><code>-u</code>, <code>--usage</code></dt>
 <dd> Print a help message and exits.</dd>
-<dt><code>-i</code>, <code>&#8211;mimetype</code></dt>
+<dt><code>-i</code>, <code>--mimetype</code></dt>
 <dd> Use mime types, opposite to &#8220;&#8211;describe&#8221;, this is the default when _not_ using &#8220;&#8211;file-compat&#8221;.</dd>
-<dt><code>-L</code>, <code>&#8211;dereference</code></dt>
+<dt><code>-L</code>, <code>--dereference</code></dt>
 <dd> Follow symbolic links.</dd>
-<dt><code>-l</code> <i>code</i>, <code>&#8211;language</code>=<i>code</i></dt>
+<dt><code>-l</code> <i>code</i>, <code>--language</code>=<i>code</i></dt>
 <dd> The language attribute specifies a two letter language code, this makes descriptions being outputted in the specified language.</dd>
-<dt><code>-M</code>, <code>&#8211;magic-only</code></dt>
+<dt><code>-M</code>, <code>--magic-only</code></dt>
 <dd> Do not check for extensions, globs or inode type, only look at the content of the file. This is particularly useful if for some reason you don&#8217;t trust the name or the extension a file has.</dd>
-<dt><code>-N</code>, <code>&#8211;noalign</code></dt>
+<dt><code>-N</code>, <code>--noalign</code></dt>
 <dd> Do not align output fields.</dd>
-<dt><code>&#8211;output-format</code></dt>
+<dt><code>--output-format</code></dt>
 <dd> If you want an alternative output format, you can specify a format string containing the following escapes: </dd>
 <pre>
         %f for the filename
@@ -57,16 +56,15 @@ description: "mimetype – Determine file type"
         %m mime type
 </pre>
 <p> Alignment is not available when using this, you need to post-process the output to do that.</p>
-<dt><code>&#8211;stdin</code></dt>
+<dt><code>--stdin</code></dt>
 <dd> Determine type of content from STDIN, less powerful then normal file checking because it only uses magic typing. This will happen also if the STDIN filehandle is a pipe. </dd>
 <p> To use this option IO::Scalar needs to be installed.</p>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Print the version of the program and exit.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt>XDG_DATA_HOME</dt>
-<dd>
-</dd><dt>XDG_DATA_DIRS</dt>
+<dt>XDG_DATA_DIRS</dt>
 <dd> These variables can list base directories to search for data files. The shared mime-info will be expected in the &#8220;mime&#8221; sub directory of one of these directories. If these are not set, there will be searched for the following directories: </dd>
 <pre>
         $HOME/.local/share/mime

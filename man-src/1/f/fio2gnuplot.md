@@ -43,8 +43,7 @@ fio2gnuplot[-ghbiodvk][-t title][-o outputfile]
 <dt><code>Grouped 3D graph</code></dt>
 <dd> All files are plotted into a single 3D graph. The 3D plotting generates a &#8216;surface&#8217; to estimate how close were the performance. A flat surface means a good coherency between traces. A rugged surface means a lack of coherency between traces</dd>
 <dt><code>Mathemical Plotting</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>Average graph</code></dt>
 <dd> A bar graph to show the average performance of each file. A green line is added to show the global average performance. This green line helps at understanding how far from the average is every individual file.</dd>
@@ -58,31 +57,31 @@ fio2gnuplot[-ghbiodvk][-t title][-o outputfile]
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code> or <code>&#8211;help</code></dt>
+<dt><code>-h</code> or <code>--help</code></dt>
 <dd> The option <code>-h</code> displays help</dd>
 <dt><code>-p</code> &#8216;<i>pattern</i>&#8216; or &#8212;<i>pattern</i> &#8216;<i>pattern</i>&#8216;</dt>
 <dd> A <i>pattern</i> in regexp to select fio input files. Don&#8217;t forget the simple quotes to avoid shell&#8217;s interactions</dd>
-<dt><code>-b</code> or <code>&#8211;bandwidth</code></dt>
+<dt><code>-b</code> or <code>--bandwidth</code></dt>
 <dd> A predefined <i>pattern</i> for selecting *_bw.log files</dd>
-<dt><code>-i</code> or <code>&#8211;iops</code></dt>
+<dt><code>-i</code> or <code>--iops</code></dt>
 <dd> A predefined <i>pattern</i> for selecting *_iops.log files</dd>
-<dt><code>-g</code> or <code>&#8211;gnuplot</code></dt>
+<dt><code>-g</code> or <code>--gnuplot</code></dt>
 <dd> Render gnuplot traces before exiting</dd>
 <dt><code>-o</code> file or &#8212;<i>outputfile</i> file</dt>
 <dd> The basename for gnuplot traces (set with the <i>pattern</i> if defined)</dd>
-<dt><code>-d</code> dir or <code>&#8211;outputdir</code> dir</dt>
+<dt><code>-d</code> dir or <code>--outputdir</code> dir</dt>
 <dd> The directory where gnuplot shall render files.</dd>
 <dt><code>-t</code> <i>title</i> or &#8212;<i>title</i> <i>title</i></dt>
 <dd> The <i>title</i> of the gnuplot traces. Title is set with the block size detected in fio trace</dd>
-<dt><code>-G</code> <i>type</i> or <code>&#8211;Global</code> <i>type</i></dt>
+<dt><code>-G</code> <i>type</i> or <code>--Global</code> <i>type</i></dt>
 <dd> Search for &#8216;<i>type</i>&#8216; in .global files match by a <i>pattern</i>. Available types are : min, max, avg, stddev. The .global extension is added automatically to the <i>pattern</i></dd>
 <dt><code>-m</code> time or &#8212;<i>min_time</i> time</dt>
 <dd> Only consider data starting from &#8216;time&#8217; seconds. Default is 0</dd>
 <dt><code>-M</code> time or &#8212;<i>max_time</i> time</dt>
 <dd> Only consider data ending before &#8216;time&#8217; seconds. Default is <code>-1</code> aka nolimit</dd>
-<dt><code>-v</code> or <code>&#8211;verbose</code></dt>
+<dt><code>-v</code> or <code>--verbose</code></dt>
 <dd> Increasing verbosity</dd>
-<dt><code>-k</code> or <code>&#8211;keep</code></dt>
+<dt><code>-k</code> or <code>--keep</code></dt>
 <dd> Keep all temporary files from gnuplot&#8217;s output dir</dd></dl>
 <h2>EXAMPLE</h2>
 <dl>

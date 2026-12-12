@@ -12,7 +12,7 @@ description: "resolvconf – manage nameserver information"
 <p>cat <i>FILE</i> | <code>resolvconf</code> <code>-a</code> <i>IFACE.PROG</i> </p>
 <p> <code>resolvconf</code> <code>-d</code> <i>IFACE.PROG</i> </p>
 <p> <code>resolvconf</code> <code>-u</code> </p>
-<p> <code>resolvconf</code> <code>&#8211;enable-updates</code> | <code>&#8211;disable-updates</code> | <code>&#8211;updates-are-enabled</code></p>
+<p> <code>resolvconf</code> <code>--enable-updates</code> | <code>--disable-updates</code> | <code>--updates-are-enabled</code></p>
 <h2>Description</h2>
 <p>The resolvconf package comprises a simple database for run-time nameserver information and a simple framework for notifying applications of changes in that information. Resolvconf thus sets itself up as the intermediary between programs that supply nameserver information and applications that use that information. </p>
 <p> Information is added to or removed from the database using the <code>resolvconf</code> program. See the <code>OPTIONS</code> section below for a discussion of the available options.</p>
@@ -23,20 +23,20 @@ description: "resolvconf – manage nameserver information"
 <h3>ifup</h3>
 <p>The <code>ifup</code> program can be used to configure network interfaces according to settings in <i>/etc/network/interfaces</i>. To make <code>ifup</code> push nameserver information to <code>resolvconf</code> when it configures an interface the administrator must add <code>dns-</code> option lines to the relevant <code>iface</code> stanza in <i><a href="/docs/linux/man/5-interfaces/">interfaces</a></i>(5). The following option names are accepted: <code>dns-nameserver</code>, <code>dns-search</code>, and <code>dns-sortlist</code>. </p>
 <p> To add a nameserver IP address, add an option line consisting of <code>dns-nameserver </code> and the address. To add multiple nameserver addresses, include multiple such <code>dns-nameserver </code> lines. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;dns-nameserver 192.168.1.254<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;dns-nameserver 8.8.8.8 </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;dns-nameserver 192.168.1.254<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;dns-nameserver 8.8.8.8 </p>
 <p> To add search domain names, add a line beginning with <code>dns-search</code>. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;dns-search foo.org bar.com </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;dns-search foo.org bar.com </p>
 <p> The <code>dns-nameservers </code> option is also accepted and, unlike <code>dns-nameserver</code>, can be given multiple arguments, separated by spaces. </p>
 <p> The <code>dns-domain</code> option is deprecated in favor of <code>dns-search</code>. </p>
 <p> The resulting stanza might look like the following example. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;iface eth0 inet static<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;address 192.168.1.3<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;netmask 255.255.255.0<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gateway 192.168.1.1<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;dns-nameserver 192.168.1.254<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;dns-nameserver 8.8.8.8<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;dns-search foo.org bar.com </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;iface eth0 inet static<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;address 192.168.1.3<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;netmask 255.255.255.0<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gateway 192.168.1.1<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dns-nameserver 192.168.1.254<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dns-nameserver 8.8.8.8<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dns-search foo.org bar.com </p>
 <p> N.B.: On a machine where resolvconf has just been or is about to be installed and which previously relied on a static <i>/etc/resolv.conf</i> file,</p>
 <dl>
 <dt>&bull;</dt>
@@ -72,11 +72,11 @@ description: "resolvconf – manage nameserver information"
 <dd>Just run the update scripts (if updating is enabled).</dd>
 <dt>With <code>-a</code>, <code>-d</code> or <code>-u</code>:</dt>
 <dd>if updating is not enabled, schedule a delayed update. The delayed update will be carried out when updates are enabled.</dd>
-<dt><code>&#8211;enable-updates</code></dt>
+<dt><code>--enable-updates</code></dt>
 <dd>Set the flag indicating that <code>resolvconf</code> should run update scripts when invoked in the future with <code>-a</code>, <code>-d</code> or <code>-u</code>. If a delayed update was scheduled then run update scripts.</dd>
-<dt><code>&#8211;disable-updates</code></dt>
+<dt><code>--disable-updates</code></dt>
 <dd>Clear the flag.</dd>
-<dt><code>&#8211;updates-are-enabled</code></dt>
+<dt><code>--updates-are-enabled</code></dt>
 <dd>Return 0 if the flag is set, otherwise return 1.</dd></dl>
 <h2>Environment Variables</h2>
 <p>The following variables can be set in the configuration file <i>/etc/default/resolvconf</i>. If the file does not exist you will have to create it.</p>
@@ -99,7 +99,7 @@ description: "resolvconf – manage nameserver information"
 <dd>File to be prepended to the dynamically generated resolver configuration file. Normally this is just a comment line.</dd>
 <dt><i>/etc/resolvconf/resolv.conf.d/tail</i></dt>
 <dd>File to be appended to the dynamically generated resolver configuration file. To append nothing, make this an empty file. This file is a good place to put a resolver <code>options</code> line if one is needed, e.g., </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;options inet6</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;options inet6</p>
 <dt><i>/etc/resolvconf/resolv.conf.d/original</i></dt>
 <dd>Copy of the <i>/etc/resolv.conf</i> file before the resolvconf package was installed. This file has no effect on the functioning of resolvconf; it is retained so that <i>/etc/resolv.conf</i> can be restored to its original state if the resolvconf package is removed. </dd>
 <p> Note also that a copy of this file is included in the database until the first reboot after installation of the resolvconf package; this ensures that nameservers reachable before installation of resolvconf are still reachable after installation of resolvconf even though at that point not all suppliers of nameserver information may have supplied their information to <code><a href="/docs/linux/man/8-resolvconf/">resolvconf</a></code>(8). </p>

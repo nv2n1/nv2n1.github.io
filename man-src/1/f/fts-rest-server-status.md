@@ -15,47 +15,47 @@ description: "fts-rest-server-status"
 <p> Use this command to check on the service status.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h/&#8211;help</code></dt>
+<dt><code>-h/--help</code></dt>
 <dd> Show this help message and exit</dd>
 <dl>
 </dl>
-<dt><code>-v/&#8211;verbose</code></dt>
+<dt><code>-v/--verbose</code></dt>
 <dd> Verbose output.</dd>
 <dl>
 </dl>
-<dt><code>-s/&#8211;endpoint</code></dt>
+<dt><code>-s/--endpoint</code></dt>
 <dd> Fts3 rest endpoint.</dd>
 <dl>
 </dl>
-<dt><code>-j/&#8211;json</code></dt>
+<dt><code>-j/--json</code></dt>
 <dd> Print the output in json format.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;key</code></dt>
+<dt><code>--key</code></dt>
 <dd> The user certificate private key.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;cert</code></dt>
+<dt><code>--cert</code></dt>
 <dd> The user certificate.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;capath</code></dt>
+<dt><code>--capath</code></dt>
 <dd> Use the specified directory to verify the peer</dd>
 <dl>
 </dl>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> Do not validate the server certificate</dd>
 <dl>
 </dl>
-<dt><code>&#8211;access-token</code></dt>
+<dt><code>--access-token</code></dt>
 <dd> Oauth2 access token (supported only by some endpoints, takes precedence)</dd>
 <dl>
 </dl>
-<dt><code>-H/&#8211;host</code></dt>
+<dt><code>-H/--host</code></dt>
 <dd> Limit the output to a given host</dd>
 <dl>
 </dl>
-<dt><code>&#8211;is-active</code></dt>
+<dt><code>--is-active</code></dt>
 <dd> The tool will return &lt; 0 on error, 0 if nothing is active, 1 if there are active transfers, 2 if there are active staging, 3 if there are both</dd>
 <dl>
 </dl>

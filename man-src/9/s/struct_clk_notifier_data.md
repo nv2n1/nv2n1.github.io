@@ -4,6 +4,7 @@ name: "struct_clk_notifier_data"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_clk_notifier_data/"
+description: "struct_clk_notifier_data - rate data to pass to the notifier callback"
 ---
 
 struct_clk_notifier_data - rate data to pass to the notifier callback

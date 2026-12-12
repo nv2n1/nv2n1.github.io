@@ -49,25 +49,25 @@ description: "terminal-colors.d – Configure output colorization for various ut
 <table>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>0</td>
+&nbsp;0</td>
 <td>to restore default color
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>1</td>
+&nbsp;1</td>
 <td>for brighter colors
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>4</td>
+&nbsp;4</td>
 <td>for underlined text
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>5</td>
+&nbsp;5</td>
 <td>for flashing text
 </td>
 </tr>

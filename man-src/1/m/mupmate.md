@@ -5,6 +5,7 @@ name: "mupmate"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mupmate/"
+description: "mupmate - user interface for Mup music publisher"
 ---
 
 mupmate - user interface for Mup music publisher

@@ -19,8 +19,7 @@ xcb_void_cookie_t xcb_allow_events(xcb_connection_t *conn, uint8_t mode, xcb_tim
 <dt><i>mode</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_ALLOW_ASYNC_POINTER</i></dt>
 <dd>For AsyncPointer, if the pointer is frozen by the client, pointer event processing continues normally. If the pointer is frozen twice by the client on behalf of two separate grabs, AsyncPointer thaws for both. AsyncPointer has no effect if the pointer is not frozen by the client, but the pointer need not be grabbed by the client. </dd>
 <p> TODO: rewrite this in more understandable terms.</p>
@@ -40,7 +39,7 @@ xcb_void_cookie_t xcb_allow_events(xcb_connection_t *conn, uint8_t mode, xcb_tim
 <dd>For SyncBoth, if both pointer and keyboard are frozen by the client, event processing (for both devices) continues normally until the next ButtonPress, ButtonRelease, KeyPress, or KeyRelease event is reported to the client for a grabbed device (button event for the pointer, key event for the keyboard), at which time the devices again appear to freeze. However, if the reported event causes the grab to be released, then the devices do not freeze (but if the other device is still grabbed, then a subsequent event for it will still cause both devices to freeze). SyncBoth has no effect unless both pointer and keyboard are frozen by the client. If the pointer or keyboard is frozen twice by the client on behalf of two separate grabs, SyncBoth thaws for both (but a subsequent freeze for SyncBoth will only freeze each device once).</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>time</i></dt>
 <dd>Timestamp to avoid race conditions when running X over the network. </dd>
 <p> The special value <i>XCB_CURRENT_TIME</i> will be replaced with the current server time.</dl>

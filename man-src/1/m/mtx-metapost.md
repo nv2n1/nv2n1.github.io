@@ -10,20 +10,20 @@ description: "mtx-metapost – MetaPost to PDF processor"
 
 <p>&nbsp;mtx-metapost &#8211; MetaPost to PDF processor </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script metapost [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script metapost [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>MetaPost to PDF processor</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;rawmp</code></dt>
+<dt><code>--rawmp</code></dt>
 <dd> raw metapost run</dd>
-<dt><code>&#8211;metafun</code></dt>
+<dt><code>--metafun</code></dt>
 <dd> use metafun instead of plain</dd>
-<dt><code>&#8211;latex</code></dt>
+<dt><code>--latex</code></dt>
 <dd> force &#8211;tex=latex</dd>
-<dt><code>&#8211;texexec</code></dt>
+<dt><code>--texexec</code></dt>
 <dd> force texexec usage (mkii)</dd>
-<dt><code>&#8211;split</code></dt>
+<dt><code>--split</code></dt>
 <dd> split single result file into pages</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

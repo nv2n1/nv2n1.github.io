@@ -57,12 +57,12 @@ int gdbm_fdesc(GDBM_FILE dbf);
 <h2>DESCRIPTION</h2>
 <p> <code>GNU dbm</code> is a library of routines that manages data files that contain key/data pairs. The access provided is that of storing, retrieval, and deletion by key and a non-sorted traversal of all keys. A process is allowed to use multiple data files at the same time. </p>
 <p> This manpage is a short description of the <code>GDBM</code> library. For a detailed discussion, including examples of the configuration and usage recommendations, refer to the <code>GDBM Manual</code> available in Texinfo format. To access it, run: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>info gdbm</code> </p>
+<p>&nbsp;&nbsp;<code>info gdbm</code> </p>
 <p> Should any discrepancies occur between this manpage and the <code>GDBM Manual</code>, the later shall be considered the authoritative source. </p>
 <p> A process that opens a gdbm file is designated as a &quot;reader&quot; or a &quot;writer&quot;. Only one writer may open a gdbm file and many readers may open the file. Readers and writers can not open the gdbm file at the same time. The procedure for opening a gdbm file is: </p>
 <p> <code>GDBM_FILE gdbm_open (const char *</code><i>name</i><code>, int </code><i>block_size</i><code>, </code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> <code>int </code><i>flags</i><code>, int </code><i>mode</i><code>, </code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> <code>void (*</code><i>fatal_func</i><code>)(const char *));</code> </p>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>int </code><i>flags</i><code>, int </code><i>mode</i><code>, </code><br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>void (*</code><i>fatal_func</i><code>)(const char *));</code> </p>
 <p> <i>Name</i> is the name of the file (the complete name, gdbm does not append any characters to this name). <i>Block_size</i> is the size of a single transfer from disk to memory. This parameter is ignored unless the file is a new file. The minimum size is 512. If it is less than 512, dbm will use the stat block size for the file system. <i>Read_write</i> can have one of the following values:</p>
 <dl>
 <dt><code>GDBM_READER</code></dt>
@@ -125,7 +125,7 @@ while (key.dptr) {<br/>
     key = nextkey;<br/>
 }</p>
 <p> The following routine should be used very infrequently.<br/>
-&nbsp;<wbr>&nbsp;<wbr> <code>int gdbm_reorganize (GDBM_FILE </code><i>dbf</i><code>);</code> </p>
+&nbsp;&nbsp; <code>int gdbm_reorganize (GDBM_FILE </code><i>dbf</i><code>);</code> </p>
 <p> If you have had a lot of deletions and would like to shrink the space used by the <code>gdbm</code> file, this routine will reorganize the database. <code>Gdbm</code> will not shorten the length of a <code>gdbm</code> file except by using this reorganization. (Deleted file space will be reused.) </p>
 <p> Unless your database was opened with the <code>GDBM_SYNC</code> flag, <code>gdbm</code> does not wait for writes to be flushed to the disk before continuing. The following routine can be used to guarantee that the database is physically written to the disk file. </p>
 <p> <code>void gdbm_sync (GDBM_FILE </code><i>dbf</i><code>);</code> </p>
@@ -140,7 +140,7 @@ while (key.dptr) {<br/>
 <dd> Set the size of the internal bucket cache. This option may only be set once on each <i>GDBM_FILE</i> descriptor, and is set automatically to 100 upon the first access to the database.</dd>
 <dt><code>GDBM_FASTMODE</code></dt>
 <dd>
-&nbsp;<wbr>Set&nbsp;<wbr><code>fast mode</code>&nbsp;<wbr>to either on or off.&nbsp;<wbr>&nbsp;<wbr>This allows&nbsp;<wbr><code>fast mode</code>&nbsp;<wbr>to be toggled on an already open and active database. <i>value</i> (see below) should be set to either TRUE or FALSE. <i>This option is now obsolete.</i></dd>
+&nbsp;Set&nbsp;<code>fast mode</code>&nbsp;to either on or off.&nbsp;&nbsp;This allows&nbsp;<code>fast mode</code>&nbsp;to be toggled on an already open and active database. <i>value</i> (see below) should be set to either TRUE or FALSE. <i>This option is now obsolete.</i></dd>
 <dt><code>GDBM_SYNCMODE</code></dt>
 <dd> Turn on or off file system synchronization operations. This setting defaults to off; <i>value</i> (see below) should be set to either TRUE or FALSE.</dd>
 <dt><code>GDBM_CENTFREE</code></dt>
@@ -183,12 +183,12 @@ gcc -o prog proc.c -lgdbm -lgdbm_compat
 <p> You should have received a copy of the GNU General Public License along with GDBM. If not, see &lt;<a rel="nofollow" href="http://gnu.org/licenses/gpl.html">http://gnu.org/licenses/gpl.html</a>&gt;</p>
 <h2>CONTACTS</h2>
 <p> You may contact the original author by: </p>
-<p>e-mail:&nbsp;<wbr>&nbsp;<wbr>phil [at] cs.wwu.edu </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>us-mail:&nbsp;<wbr>&nbsp;<wbr>Philip A. Nelson<br/>
+<p>e-mail:&nbsp;&nbsp;phil [at] cs.wwu.edu </p>
+<p>&nbsp;&nbsp;us-mail:&nbsp;&nbsp;Philip A. Nelson<br/>
  Computer Science Department<br/>
  Western Washington University<br/>
  Bellingham, WA 98226 </p>
 <p> You may contact the current maintainers by: </p>
-<p>e-mail:&nbsp;<wbr>&nbsp;<wbr>downsj [at] downsj.com<br/>
+<p>e-mail:&nbsp;&nbsp;downsj [at] downsj.com<br/>
  and<br/>
-e-mail:&nbsp;<wbr>&nbsp;<wbr>gray [at] gnu.org </p>
+e-mail:&nbsp;&nbsp;gray [at] gnu.org </p>

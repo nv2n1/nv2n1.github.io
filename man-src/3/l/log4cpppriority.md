@@ -34,25 +34,16 @@ description: "log4cpp::Priority –"
 <p> <code>Enumerator</code></p>
 <dl COMPACT>
 <dt><i>EMERG </i></dt>
-<dd>
-</dd><dt><i>FATAL </i></dt>
-<dd>
-</dd><dt><i>ALERT </i></dt>
-<dd>
-</dd><dt><i>CRIT </i></dt>
-<dd>
-</dd><dt><i>ERROR </i></dt>
-<dd>
-</dd><dt><i>WARN </i></dt>
-<dd>
-</dd><dt><i>NOTICE </i></dt>
-<dd>
-</dd><dt><i>INFO </i></dt>
-<dd>
-</dd><dt><i>DEBUG </i></dt>
-<dd>
-</dd><dt><i>NOTSET </i></dt>
-<dd></dd></dl>
+<dt><i>FATAL </i></dt>
+<dt><i>ALERT </i></dt>
+<dt><i>CRIT </i></dt>
+<dt><i>ERROR </i></dt>
+<dt><i>WARN </i></dt>
+<dt><i>NOTICE </i></dt>
+<dt><i>INFO </i></dt>
+<dt><i>DEBUG </i></dt>
+<dt><i>NOTSET </i></dt>
+</dl>
 <h2>Member Function Documentation</h2>
 <h3>const std::string &amp; log4cpp::Priority::getPriorityName (intpriority) [static]</h3>
 <p>Returns the name of the given priority value. Currently, if the value is not one of the PriorityLevel values, the method returns the name of the largest priority smaller the given value. </p>

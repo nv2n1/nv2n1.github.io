@@ -4,6 +4,7 @@ name: "vfs_path_lookup"
 section: "9"
 letter: "v"
 url: "/docs/linux/man/9-vfs_path_lookup/"
+description: "vfs_path_lookup - lookup a file path relative to a dentry-vfsmount pair"
 ---
 
 vfs_path_lookup - lookup a file path relative to a dentry-vfsmount pair
@@ -15,7 +16,7 @@ vfs_path_lookup - lookup a file path relative to a dentry-vfsmount pair
 <h2>Arguments</h2>
 
 <i>dentry</i>
-<dl><dd></dd><dd>pointer to dentry of the base directory</dd></dl>
+<dl><dd>pointer to dentry of the base directory</dd></dl>
  
 
  <i>mnt</i>

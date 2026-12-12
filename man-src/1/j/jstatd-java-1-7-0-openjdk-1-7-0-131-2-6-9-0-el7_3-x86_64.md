@@ -10,11 +10,10 @@ description: "jstatd – Virtual Machine jstat Daemon"
 <p>jstatd &#8211; Virtual Machine jstat Daemon </p>
 <h2>Synopsis</h2>
 <pre><code>jstatd [ </code><tt>options</tt><code> ]</code>
-<br></pre>
+<br/></pre>
 <h2>Parameters</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>options</dt>
 <dd>Command-line options. The options may be in any order. If there are redundant or contradictory options, the last option specified will take precedence.</dd></dl>
 </dl>
@@ -25,13 +24,12 @@ description: "jstatd – Virtual Machine jstat Daemon"
 <h2>Options</h2>
 <p>The <code>jstatd</code> command supports the following options: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>-nr</dt>
 <dd>Do not attempt to create an internal RMI registry within the <i>jstatd</i> process when an existing RMI registry is not found.</dd>
-<dt>-p&nbsp;<wbr> port</dt>
+<dt>-p&nbsp; port</dt>
 <dd>Port number where the RMI registry is expected to be found, or, if not found, created if <i>-nr</i> is not specified.</dd>
-<dt>-n&nbsp;<wbr> rminame</dt>
+<dt>-n&nbsp; rminame</dt>
 <dd>Name to which the remote RMI object is bound in the RMI registry. The default name is <i>JStatRemoteHost</i>. If multiple <code>jstatd</code> servers are started on the same host, the name of the exported RMI object for each server can be made unique by specifying this option. However, doing so will require that the unique server name be included in the monitoring client&#8217;s <i>hostid</i> and <i>vmid</i> strings.</dd>
 <dt>-Joption</dt>
 <dd>Pass <i>option</i> to the <code>java</code> launcher called by <code>javac</code>. For example, <code>-J-Xms48m</code> sets the startup memory to 48 megabytes. It is a common convention for <code>-J</code> to pass options to the underlying VM executing applications written in Java.</dd></dl>
@@ -42,16 +40,16 @@ description: "jstatd – Virtual Machine jstat Daemon"
 <p> The <code>jstatd</code> server installs an instance of RMISecurityPolicy if no other security manager has been installed and therefore requires a security policy file to be specified. The policy file must conform to the default policy implementation&#8217;s <i>Policy File Syntax</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/security/PolicyFiles.html.">http://docs.oracle.com/javase/7/docs/technotes/guides/security/PolicyFiles.html.</a> </p>
 <p> The following policy file will allow the <code>jstatd</code> server to run without any security exceptions. This policy is less liberal then granting all permissions to all codebases, but is more liberal than a policy that grants the minimal permissions to run the <code>jstatd</code> server. </p>
 <pre><code>grant codebase &quot;file:${java.home}/../lib/tools.jar&quot; {</code>
-<br>
+<br/>
 <code>
  permission java.security.AllPermission;</code>
-<br>
+<br/>
 <code>
 };</code>
-<br></pre>
+<br/></pre>
 <p>To use this policy, copy the text into a file called <i>jstatd.all.policy</i> and run the <code>jstatd</code> server as follows: </p>
 <pre><code>jstatd -J-Djava.security.policy=jstatd.all.policy</code>
-<br></pre>
+<br/></pre>
 <p>For sites with more restrictive security practices, it is possible to use a custom policy file to limit access to specific trusted hosts or networks, though such techniques are subject to IP addreess spoofing attacks. If your security concerns cannot be addressed with a customized policy file, then the safest action is to not run the <code>jstatd</code> server and use the <code>jstat</code> and <code>jps</code> tools locally. </p>
 <h2>Remote Interface</h2>
 <p>The interface exported by the <code>jstatd</code> process is proprietary and is guaranteed to change. Users and developers are discouraged from writing to this interface. </p>
@@ -78,8 +76,7 @@ jstatd -J-Djava.security.policy=all.policy -p 2020 -n AlternateJstatdServerName<
 <pre><code>jstatd -J-Djava.security.policy=all.policy -J-Djava.rmi.server.logCalls=true</code></pre>
 <h2>See Also</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd><a href="/docs/linux/man/1-java/">java</a>(1) &#8211; the Java Application Launcher</dd>
 <dt>o</dt>
@@ -89,4 +86,4 @@ jstatd -J-Djava.security.policy=all.policy -p 2020 -n AlternateJstatdServerName<
 <dt>o</dt>
 <dd><i>rmiregistry</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/tools/index.html#rmi">http://docs.oracle.com/javase/7/docs/technotes/tools/index.html#rmi</a> &#8211; the Java Remote Object Registry</dd></dl>
 </dl>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

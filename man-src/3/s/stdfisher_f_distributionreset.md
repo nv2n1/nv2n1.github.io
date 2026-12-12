@@ -4,6 +4,7 @@ name: "stdfisher_f_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfisher_f_distributionreset/"
+description: "std::fisher_f_distribution<RealType>::reset - std::fisher_f_distribution<RealType>::reset"
 ---
 
 std::fisher_f_distribution&lt;RealType&gt;::reset - std::fisher_f_distribution&lt;RealType&gt;::reset

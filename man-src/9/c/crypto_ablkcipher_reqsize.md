@@ -13,8 +13,7 @@ description: "crypto_ablkcipher_reqsize – obtain size of the request data stru
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>cipher handle</dd></dl>
+<dd>cipher handle</dd></dl>
 <h2>Return</h2>
 <p>number of bytes</p>
 <h2>Authors</h2>

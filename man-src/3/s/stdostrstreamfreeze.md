@@ -4,6 +4,7 @@ name: "stdostrstreamfreeze"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdostrstreamfreeze/"
+description: "std::ostrstream::freeze - std::ostrstream::freeze"
 ---
 
 std::ostrstream::freeze - std::ostrstream::freeze
@@ -53,12 +54,12 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;The output stream contains &quot;Test: 1.23&quot; 
-&nbsp;<wbr>&nbsp;The output stream contains &quot;Test: 1.23 More &quot; 
-&nbsp;<wbr>&nbsp;The output stream contains &quot;Test: 1.23&quot; 
-&nbsp;<wbr>&nbsp;The output stream contains &quot;Test: 1.23 More text&quot;
+&nbsp;&nbsp;The output stream contains &quot;Test: 1.23&quot; 
+&nbsp;&nbsp;The output stream contains &quot;Test: 1.23 More &quot; 
+&nbsp;&nbsp;The output stream contains &quot;Test: 1.23&quot; 
+&nbsp;&nbsp;The output stream contains &quot;Test: 1.23 More text&quot;
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets/clears the frozen state of the buffer 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets/clears the frozen state of the buffer 
 freeze <i>(public member function of std::strstreambuf)</i> 

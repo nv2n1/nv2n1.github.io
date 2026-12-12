@@ -4,6 +4,7 @@ name: "list_splice_tail"
 section: "9"
 letter: "l"
 url: "/docs/linux/man/9-list_splice_tail/"
+description: "list_splice_tail - join two lists, each list being a queue"
 ---
 
 list_splice_tail - join two lists, each list being a queue
@@ -15,7 +16,7 @@ list_splice_tail - join two lists, each list being a queue
 <h2>Arguments</h2>
 
 <i>list</i>
-<dl><dd></dd><dd>the new list to add.</dd></dl>
+<dl><dd>the new list to add.</dd></dl>
  
 
  <i>head</i>

@@ -82,7 +82,7 @@ description: "Object Callback Functions – Functions that add and remove callba
  fprintf(stderr, 'ERROR: Callback registering failed! Abort!);
  exit(-1);
  }</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>EAPI void* evas_object_event_callback_del (<code>Evas_Object</code> * obj, <code>Evas_Callback_Type</code> type, void(*)(void *data, <code>Evas</code> *e, <code>Evas_Object</code> *obj, void *event_info) func)</h3>
 <p>Delete a callback function from an object. </p>
 <p> <code>Parameters:</code></p>
@@ -99,7 +99,7 @@ description: "Object Callback Functions – Functions that add and remove callba
  void *my_data;
  void up_callback(void *data, Evas *e, Evas_Object *obj, void *event_info);
  my_data = evas_object_event_callback_del(object, EVAS_CALLBACK_MOUSE_UP, up_callback);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>EAPI void* evas_object_event_callback_del_full (<code>Evas_Object</code> * obj, <code>Evas_Callback_Type</code> type, void(*)(void *data, <code>Evas</code> *e, <code>Evas_Object</code> *obj, void *event_info) func, const void * data)</h3>
 <p>Delete a callback function from an object. </p>
 <p> <code>Parameters:</code></p>
@@ -117,6 +117,6 @@ description: "Object Callback Functions – Functions that add and remove callba
  void *my_data;
  void up_callback(void *data, Evas *e, Evas_Object *obj, void *event_info);
  my_data = evas_object_event_callback_del_full(object, EVAS_CALLBACK_MOUSE_UP, up_callback, data);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for Evas from the source code.</p>

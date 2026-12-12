@@ -4,6 +4,7 @@ name: "xmlgeneratordom"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmlgeneratordom/"
+description: "XML::Generator::DOM - XML::Generator subclass for producing DOM trees instead of strings."
 ---
 
 XML::Generator::DOM - XML::Generator subclass for producing DOM trees instead of strings. 

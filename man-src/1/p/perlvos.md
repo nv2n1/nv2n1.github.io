@@ -5,6 +5,7 @@ name: "perlvos"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlvos/"
+description: "perlvos - Perl for Stratus OpenVOS"
 ---
 
 perlvos - Perl for Stratus OpenVOS 

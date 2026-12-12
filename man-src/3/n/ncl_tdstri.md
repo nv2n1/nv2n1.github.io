@@ -4,6 +4,7 @@ name: "ncl_tdstri"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdstri/"
+description: "TDSTRI - Add triangles defining a simple surface to the triangles in a triangle list."
 ---
 
 TDSTRI - Add triangles defining a simple surface to the triangles in a triangle list.

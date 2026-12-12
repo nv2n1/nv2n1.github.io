@@ -4,6 +4,7 @@ name: "smbldap-passwd"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-smbldap-passwd/"
+description: "smbldap-passwd - change user password"
 ---
 
 smbldap-passwd - change user password

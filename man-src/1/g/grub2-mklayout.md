@@ -12,8 +12,7 @@ description: "grub-mklayout — Generate a GRUB keyboard layout file."
 <h2>SYNOPSIS</h2>
 <p> <code>grub-mklayout</code> [-i | &#8211;input=<i>FILE</i>] [-o | &#8211;output=<i>FILE</i>]</p>
 <dl>
-<dt>
-</dt><dd> [-v | &#8211;verbose] </dd>
+<dd> [-v | &#8211;verbose] </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>grub-mklayout</code> generates a GRUB keyboard layout description which corresponds with the Linux console layout description given as input. </p>

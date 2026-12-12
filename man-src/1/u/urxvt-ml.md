@@ -295,7 +295,7 @@ description: "rxvt-unicode (ouR XVT, unicode) – (a VT102 emulator for the X wi
 <p> Colours 16-79 form a standard 4x4x4 colour cube (the same as xterm with 88 colour support). Colours 80-87 are evenly spaces grey steps. </p>
  </dd>
 <dt><code>colorBD:</code><i>colour</i></dt>
-<dd>  </dd>
+
 <dt><code>colorIT:</code><i>colour</i></dt>
 <dd> <p> Use the specified colour to display bold or italic characters when the foreground colour is the default. If font styles are not available (Compile <i>styles</i>) and this option is unset, reverse video is used instead. </p>
  </dd>
@@ -363,9 +363,9 @@ description: "rxvt-unicode (ouR XVT, unicode) – (a VT102 emulator for the X wi
 <p> The last font is a useful catch-all font that supplies most of the remaining unicode characters. </p>
  </dd>
 <dt><code>boldFont:</code><i>fontlist</i></dt>
-<dd>  </dd>
+
 <dt><code>italicFont:</code><i>fontlist</i></dt>
-<dd>  </dd>
+
 <dt><code>boldItalicFont:</code><i>fontlist</i></dt>
 <dd> <p> The font list to use for displaying <code>bold</code>, <i>italic</i> or bold italic characters, respectively. </p>
 <p> If specified and non-empty, then the syntax is the same as for the <code>font</code>-resource, and the given font list will be used as is, which makes it possible to substitute completely different font styles for bold and italic. </p>
@@ -547,7 +547,7 @@ description: "rxvt-unicode (ouR XVT, unicode) – (a VT102 emulator for the X wi
 <p> The following action prefixes are known - extensions can provide additional prefixes: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>string:STRING</dt>
 <dd> <p> If the <i>action</i> starts with <code>&quot;string:&quot;</code> (or otherwise contains no colons), then the remaining <code>&quot;STRING&quot;</code> will be passed to the program running in the terminal. For example, you could replace whatever Shift-Tab outputs by the string <code>&quot;echo rm -rf /&quot;</code> followed by a newline: </p>
@@ -610,9 +610,9 @@ description: "rxvt-unicode (ouR XVT, unicode) – (a VT102 emulator for the X wi
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt><code>perl-ext-common</code>: <i>string</i></dt>
-<dd>  </dd>
+
 <dt><code>perl-ext</code>: <i>string</i></dt>
 <dd> <p> Comma-separated list(s) of perl extension scripts (default: <code>&quot;default&quot;</code>) to use in this terminal instance; option <code>-pe</code>. </p>
 <p> Extension names can be prefixed with a <code>&quot;-&quot;</code> sign to prohibit using them. This can be useful to selectively disable some extensions loaded by default, or specified via the <code>&quot;perl-ext-common&quot;</code> resource. For example, <code>&quot;default,-selection&quot;</code> will use all the default extensions except <code>&quot;selection&quot;</code>. </p>
@@ -657,12 +657,12 @@ description: "rxvt-unicode (ouR XVT, unicode) – (a VT102 emulator for the X wi
 <h2>BACKGROUND IMAGE OPTIONS AND RESOURCES</h2>
 <dl>
 <dt><code>-pixmap</code><i>file[;oplist]</i></dt>
-<dd>  </dd>
+
 <dt><code>backgroundPixmap:</code><i>file[;oplist]</i></dt>
 <dd> <p> Compile <i>pixbuf</i>: Use the specified image file as the window&#8217;s background and also optionally specify a colon separated list of operations to modify it. Note that you may need to quote the <code>&quot;;&quot;</code> character when using the command line option, as <code>&quot;;&quot;</code> is usually a metacharacter in shells. Supported operations are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>WxH+X+Y</code></dt>
 <dd> <p> sets scale and position. <code>``W&#8217;&#8216; / ``H&#8217;&#8216;</code> specify the horizontal/vertical scale (percent), and <code>``X&#8217;&#8216; / ``Y&#8217;&#8216;</code> locate the image centre (percent). A scale of 0 disables scaling. </p>
@@ -702,23 +702,23 @@ description: "rxvt-unicode (ouR XVT, unicode) – (a VT102 emulator for the X wi
 <p> If used in conjunction with pseudo-transparency, the specified pixmap will be blended over the transparent background using alpha-blending. </p>
  </dd></dl>
 <dt><code>-tr</code>|<code>+tr</code></dt>
-<dd>  </dd>
+
 <dt><code>transparent:</code><i>boolean</i></dt>
 <dd> <p> Turn on/off pseudo-transparency by using the root pixmap as background. </p>
 <p> <code>-ip</code> (<code>inheritPixmap</code>) is still accepted as an obsolete alias but will be removed in future versions. </p>
  </dd>
 <dt><code>-tint</code><i>colour</i></dt>
-<dd>  </dd>
+
 <dt><code>tintColor:</code><i>colour</i></dt>
 <dd> <p> Tint the transparent background with the given colour. Note that a black tint yields a completely black image while a white tint yields the image unchanged. </p>
  </dd>
 <dt><code>-sh</code><i>number</i></dt>
-<dd>  </dd>
+
 <dt><code>shading:</code><i>number</i></dt>
 <dd> <p> Darken (0 .. 99) or lighten (101 .. 200) the transparent background. A value of 100 means no shading. </p>
  </dd>
 <dt><code>-blr</code><i>HxV</i></dt>
-<dd>  </dd>
+
 <dt><code>blurRadius:</code><i>HxV</i></dt>
 <dd> <p> Apply gaussian blur with the specified radius to the transparent background. If a single number is specified, the vertical and horizontal radii are considered to be the same. Setting one of the radii to 1 and the other to a large number creates interesting effects on some backgrounds. The maximum radius value is 128. An horizontal or vertical radius of 0 disables blurring. </p>
  </dd>

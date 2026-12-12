@@ -23,7 +23,7 @@ description: "dh_bugfiles – install bug reporting customization files into pac
 <dd> The contents of this file are displayed to the user by the bug reporting tool before allowing the user to write a bug report on the package to the Debian Bug Tracking System. This file is installed as <i>usr/share/bug/package/presubj</i> in the package build directory.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-A</code>, <code>&#8211;all</code></dt>
+<dt><code>-A</code>, <code>--all</code></dt>
 <dd> Install <i>debian/bug-*</i> files to ALL packages acted on when respective <i>debian/package.bug-*</i> files do not exist. Normally, <i>debian/bug-*</i> will be installed to the first package only.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i>/usr/share/doc/reportbug/README.developers.gz</i> </p>

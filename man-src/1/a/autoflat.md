@@ -26,22 +26,21 @@ description: "autoflat – CCD flat-frame composition"
 <dd> Optional parameter file. Default is <i>autoflat.ini</i>.</dd>
 <dt><code>out=</code><i>file</i>, <code>-o</code><i>file</i></dt>
 <dd> Name of the output file. Default is <i>autoflat.fts</i>.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Prints short help.</dd>
-<dt><code>&#8211;license</code></dt>
+<dt><code>--license</code></dt>
 <dd> Prints the license.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Prints the program name and its version.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Quiet mode &#8212; inhibits the screen printouts.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Debug mode &#8212; extends the screen printouts. </dd>
 </dl>
 <h2>EXAMPLES</h2>
 <p> The following command computes median of frames: &#8216;test1.fts&#8217;, &#8216;test2.fts&#8217; a &#8216;test3.fts&#8217;; than the resulting frame normalizes to level of 10000 and stores the output frame to &#8216;autoflat.fts&#8217;.</p>
 <dl>
-<dt>
-</dt><dd> <code>autoflat test1.fts test2.fts test3.fts</code> </dd>
+<dd> <code>autoflat test1.fts test2.fts test3.fts</code> </dd>
 </dl>
 <h2>EXIT STATUS</h2>
 <p> autoflat returns a zero exist status if it succeeds to convert all specified file. Otherwise, it will stop immediately when the error occurs and returns nonzero code. </p>

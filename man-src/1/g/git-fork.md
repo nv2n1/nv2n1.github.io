@@ -34,24 +34,21 @@ description: "git-fork – Fork a repo on github"
 <h2>EXAMPLE</h2>
 <p> Fork expect.js:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git fork <a rel="nofollow" href="https://github.com/LearnBoost/expect.js">https://github.com/LearnBoost/expect.js</a>
 </pre>
 </dd></dl>
 <p> or just:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git fork LearnBoost/expect.js
 </pre>
 </dd></dl>
 <p> Then:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $..&lt;forks into your github profile and clones repo locally to expect.js dir&gt;... $ cd expect.js &amp;&amp;git remote - v
                                                                                                                       origin git[at] github.com : &lt;user&gt; /
@@ -64,8 +61,7 @@ $..&lt;forks into your github profile and clones repo locally to expect.js dir&g
 </dd></dl>
 <p> If the current dir is a clone of expect.js, this has the same effect:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git fork
 </pre>

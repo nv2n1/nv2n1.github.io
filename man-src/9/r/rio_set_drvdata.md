@@ -13,8 +13,7 @@ description: "rio_set_drvdata – Set RIO driver specific data"
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device</dd></dl>
+<dd>RIO device</dd></dl>
 <p> <i>data</i></p>
 <dl>
 <dd>Pointer to driver specific data</dd></dl>

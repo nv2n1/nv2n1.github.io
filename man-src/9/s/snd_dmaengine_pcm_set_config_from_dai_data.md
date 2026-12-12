@@ -4,6 +4,7 @@ name: "snd_dmaengine_pcm_set_config_from_dai_data"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_dmaengine_pcm_set_config_from_dai_data/"
+description: "snd_dmaengine_pcm_set_config_from_dai_data - Initializes a dma slave config using DAI DMA data."
 ---
 
 snd_dmaengine_pcm_set_config_from_dai_data - Initializes a dma slave config using DAI DMA data.
@@ -15,7 +16,7 @@ snd_dmaengine_pcm_set_config_from_dai_data - Initializes a dma slave config usin
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>PCM substream</dd></dl>
+<dl><dd>PCM substream</dd></dl>
  
 
  <i>dma_data</i>

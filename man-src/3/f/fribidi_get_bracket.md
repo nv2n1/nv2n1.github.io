@@ -5,6 +5,7 @@ name: "fribidi_get_bracket"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fribidi_get_bracket/"
+description: "fribidi_get_bracket - get bracketed character"
 ---
 
 fribidi_get_bracket - get bracketed character 

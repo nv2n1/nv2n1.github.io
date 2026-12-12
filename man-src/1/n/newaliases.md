@@ -32,8 +32,7 @@ sendmail[option...][recipient...] mailq
 <dt><code>!</code></dt>
 <dd> The message is in the <code>hold</code> queue, i.e. no further delivery attempt will be made until the mail is taken off hold.</dd></dl>
 </dl>
-<dt>
-</dt><dd> This mode of operation is implemented by executing the <code><a href="/docs/linux/man/1-postqueue/">postqueue</a></code>(1) command.</dd>
+<dd> This mode of operation is implemented by executing the <code><a href="/docs/linux/man/1-postqueue/">postqueue</a></code>(1) command.</dd>
 <dt><code>newaliases</code></dt>
 <dd> Initialize the alias database. If no input file is specified (with the <code>-oA</code> option, see below), the program processes the file(s) specified with the <code>alias_database</code> configuration parameter. If no alias database type is specified, the program uses the type specified with the <code>default_database_type</code> configuration parameter. This mode of operation is implemented by running the <code><a href="/docs/linux/man/1-postalias/">postalias</a></code>(1) command. </dd>
 <p> Note: it may take a minute or so before an alias database update becomes visible. Use the &quot;<code>postfix reload</code>&quot; command to eliminate this delay.</dl>
@@ -41,16 +40,14 @@ sendmail[option...][recipient...] mailq
 <p> The following options are recognized:</p>
 <dl>
 <dt><code>-Am</code> (ignored)</dt>
-<dd>
-</dd><dt><code>-Ac</code> (ignored)</dt>
+<dt><code>-Ac</code> (ignored)</dt>
 <dd> Postfix sendmail uses the same configuration file regardless of whether or not a message is an initial submission.</dd>
 <dt><code>-B </code><i>body_type</i></dt>
 <dd> The message body MIME type: <code>7BIT</code> or <code>8BITMIME</code>.</dd>
 <dt><code>-bd</code></dt>
 <dd> Go into daemon mode. This mode of operation is implemented by executing the &quot;<code>postfix start</code>&quot; command.</dd>
 <dt><code>-bh</code> (ignored)</dt>
-<dd>
-</dd><dt><code>-bH</code> (ignored)</dt>
+<dt><code>-bH</code> (ignored)</dt>
 <dd> Postfix has no persistent host status database.</dd>
 <dt><code>-bi</code></dt>
 <dd> Initialize alias database. See the <code>newaliases</code> command above.</dd>
@@ -67,8 +64,7 @@ sendmail[option...][recipient...] mailq
 <dd> Do not collect or deliver a message. Instead, send an email report after verifying each recipient address. This is useful for testing address rewriting and routing configurations. </dd>
 <p> This feature is available in Postfix version 2.1 and later.</p>
 <dt><code>-C </code><i>config_file</i></dt>
-<dd>
-</dd><dt><code>-C </code><i>config_dir</i></dt>
+<dt><code>-C </code><i>config_dir</i></dt>
 <dd> The path name of the Postfix <code>main.cf</code> file, or of its parent directory. This information is ignored with Postfix versions before 2.3. </dd>
 <p> With Postfix version 3.2 and later, a non-default directory must be authorized in the default <code>main.cf</code> file, through the alternate_config_directories or multi_instance_directories parameters. </p>
 <p> With all Postfix versions, you can specify a directory pathname with the MAIL_CONFIG environment variable to override the location of configuration files.</p>
@@ -99,8 +95,7 @@ sendmail[option...][recipient...] mailq
 <dt><code>-O </code><i>option=value</i> (ignored)</dt>
 <dd> Set the named <i>option</i> to <i>value</i>. Use the equivalent configuration parameter in <code>main.cf</code> instead.</dd>
 <dt><code>-o7</code> (ignored)</dt>
-<dd>
-</dd><dt><code>-o8</code> (ignored)</dt>
+<dt><code>-o8</code> (ignored)</dt>
 <dd> To send 8-bit or binary content, use an appropriate MIME encapsulation and specify the appropriate <code>-B</code> command-line option.</dd>
 <dt><code>-oi</code></dt>
 <dd> When reading a message from standard input, don&#8217;t treat a line with only a <code>.</code> character as the end of input.</dd>

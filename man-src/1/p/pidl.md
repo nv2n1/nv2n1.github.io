@@ -5,6 +5,7 @@ name: "pidl"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pidl/"
+description: "pidl - An IDL compiler written in Perl"
 ---
 
 pidl - An IDL compiler written in Perl 
@@ -175,7 +176,7 @@ typedef struct {
 
  Fixed arrays are an extension added to support some of the strange embedded structures in security descriptors and spoolss. 
 
- This section is by no means complete. See the OpenGroup and MSDN <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>documentation for additional information.
+ This section is by no means complete. See the OpenGroup and MSDN <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>documentation for additional information.
 
 <h2>COMPATIBILITY WITH MIDL</h2>
 
@@ -255,14 +256,8 @@ $./ pidl-- ws - parser-- atsvc.idl
 
 
 <dt><a HREF="#lbAJ">COMPATIBILITY WITH MIDL</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAO">EXAMPLES</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAP">SEE ALSO</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAQ">LICENSE</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAR">AUTHOR</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAO">EXAMPLES</a>
+</dt><dt><a HREF="#lbAP">SEE ALSO</a>
+</dt><dt><a HREF="#lbAQ">LICENSE</a>
+</dt><dt><a HREF="#lbAR">AUTHOR</a>
+</dt></dl>

@@ -21,7 +21,7 @@ description: "zsytrs.f –"
 <pre> ZSYTRS solves a system of linear equations A*X = B with a complex
  symmetric matrix A using the factorization A = U*D*U**T or
  A = L*D*L**T computed by ZSYTRF.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -59,7 +59,7 @@ description: "zsytrs.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -33,8 +33,7 @@ void
 <dd>create the command <code>pkgconfig</code> in that namespace and link it to the provided information so that the keys from _configuration_ and their associated values can be retrieved through calls to <code>pkgconfig</code>.</dd></dl>
 <p> The command <code>pkgconfig</code> will provide two subcommands, <code>list</code> and <code>get</code>:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>::<i>pkgName</i>::<code>pkgconfig</code> list</dt>
 <dd>Returns a list containing the names of all defined keys.</dd>
 <dt>::<i>pkgName</i>::<code>pkgconfig</code> get <i>key</i></dt>

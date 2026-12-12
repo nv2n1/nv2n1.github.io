@@ -16,8 +16,7 @@ description: "lmhosts – The Samba NetBIOS hosts file"
 <h2>File Format</h2>
 <p>It is an ASCII file containing one line for NetBIOS name. The two fields on each line are separated from each other by white space. Any entry beginning with &#8216;#&#8217; is ignored. Each line in the lmhosts file contains the following information:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; IP Address &#8211; in dotted decimal format.</dd></dl>
 <dl>
 <dd>&bull; NetBIOS Name &#8211; This name format is a maximum fifteen character host name, with an optional trailing &#8216;#&#8217; character followed by the NetBIOS name type as two hexadecimal digits. </dd>

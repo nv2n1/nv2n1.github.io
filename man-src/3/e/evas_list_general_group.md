@@ -33,7 +33,7 @@ description: "Linked List General Functions – Miscellaneous functions that wor
  fprintf(stderr, 'ERROR: Memory is low. List allocation failed.);
  exit(-1);
  }</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>EAPI int evas_list_count (const <code>Evas_List</code> * list)</h3>
 <p>Get the count of the number of items in a list. </p>
 <p> <code>Parameters:</code></p>
@@ -47,7 +47,7 @@ description: "Linked List General Functions – Miscellaneous functions that wor
 <p> Example: </p>
 <pre> extern Evas_List *list;
  printf('The list has %i members, evas_list_count(list));</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::accounting.</p>
 <h3>EAPI void* evas_list_data (const <code>Evas_List</code> * list)</h3>
 <p>Get the list node data member. </p>
@@ -66,7 +66,7 @@ description: "Linked List General Functions – Miscellaneous functions that wor
  {
  printf('%p, evas_list_data(l));
  }</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::data.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for Evas from the source code.</p>

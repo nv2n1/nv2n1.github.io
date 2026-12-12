@@ -18,17 +18,15 @@ description: "cla_gercond_x.f –"
 <p> <code>CLA_GERCOND_X</code> computes the infinity norm condition number of op(A)*diag(x) for general matrices. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     CLA_GERCOND_X computes the infinity norm condition number of
     op(A) * diag(X) where X is a COMPLEX vector.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>TRANS</i> </dd>
+<dd> <i>TRANS</i> </dd>
 <pre>
           TRANS is CHARACTER*1
      Specifies the form of the system of equations:
@@ -91,18 +89,16 @@ description: "cla_gercond_x.f –"
           RWORK is REAL array, dimension (N).
      Workspace.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 135 of file cla_gercond_x.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -50,14 +50,10 @@ double x_d_coef</code></pre>
 <dd>This can be B88 to give the Becke88 exchange functional; PW91, to give results similar to the PW91 exchange functional; or mPW91, to give the new functional developed by Adamo and Barone.</dd></dl>
 <dl>
 <dt>b</dt>
-<dd>
-</dd><dt>beta</dt>
-<dd>
-</dd><dt>c</dt>
-<dd>
-</dd><dt>d</dt>
-<dd>
-</dd><dt>x_d_coef</dt>
+<dt>beta</dt>
+<dt>c</dt>
+<dt>d</dt>
+<dt>x_d_coef</dt>
 <dd>The coefficient of $x^d$, where $x$ is the reduced gradient.</dd></dl>
 <h2>Member Function Documentation</h2>
 <h3>void sc::mPW91XFunctional::save_data_state (<code>StateOut</code> &amp;) [virtual]</h3>

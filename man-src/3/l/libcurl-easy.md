@@ -5,6 +5,7 @@ name: "libcurl-easy"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libcurl-easy/"
+description: "libcurl-easy - easy interface overview"
 ---
 
 libcurl-easy - easy interface overview

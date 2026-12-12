@@ -13,8 +13,7 @@ description: "usb_match_id – find first usb_device_id matching device or inter
 <h2>Arguments</h2>
 <p><i>interface</i></p>
 <dl>
-<dd>
-</dd><dd>the interface of interest</dd></dl>
+<dd>the interface of interest</dd></dl>
 <p> <i>id</i></p>
 <dl>
 <dd>array of usb_device_id structures, terminated by zero entry</dd></dl>

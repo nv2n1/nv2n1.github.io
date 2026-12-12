@@ -13,8 +13,7 @@ description: "ata_format_dsm_trim_descr – SATL Write Same to DSM Trim"
 <h2>Arguments</h2>
 <p><i>cmd</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI command being translated</dd></dl>
+<dd>SCSI command being translated</dd></dl>
 <p> <i>trmax</i></p>
 <dl>
 <dd>Maximum number of entries that will fit in sector_size bytes.</dd></dl>

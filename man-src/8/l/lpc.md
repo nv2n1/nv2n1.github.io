@@ -19,8 +19,7 @@ description: "lpc – line printer control program (deprecated)"
 <dt><code>exit</code></dt>
 <dd>Exits the command interpreter.</dd>
 <dt><code>help </code>[<i>command</i>]</dt>
-<dd>
-</dd><dt><code>? </code>[<i>command</i>]</dt>
+<dt><code>? </code>[<i>command</i>]</dt>
 <dd>Displays a short help message.</dd>
 <dt><code>quit</code></dt>
 <dd>Exits the command interpreter.</dd>

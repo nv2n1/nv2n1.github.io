@@ -4,6 +4,7 @@ name: "ncl_perim3"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_perim3/"
+description: "PERIM3 - Draws the projection of a rectangular perimeter in a plane parallel to one of the three coordinate planes, with inward-pointing tick marks at..."
 ---
 
 PERIM3 - Draws the projection of a rectangular perimeter in a plane parallel to one of the three coordinate planes, with inward-pointing tick marks at specified intervals.
@@ -31,7 +32,7 @@ CALL PERIM3 (MAJOR1,MINOR1,MAJOR2,MINOR2,IAXIS,VALUE)
 </dt><dd>(an input expression of type INTEGER) specifies the number of minor divisions per major division along those sides of the perimeter parallel to direction 2. (Directions 1 and 2 are defined by the value of IAXIS.) Minor divisions are indicated by tick marks that, by default, are smaller than the tick marks indicating major divisions.
 </dd><dt>IAXIS
 </dt><dd>(an input expression of type INTEGER) specifies which of the three axes the perimeter is to be perpendicular to and identifies directions 1 and 2:
-</dd><dl><dd></dd><dl><dt>1
+</dd><dl><dl><dt>1
 </dt><dd>The perimeter is to be perpendicular to the U axis. Direction 1 is parallel to the V axis and direction 2 is parallel to the W axis.
 </dd><dt>2
 </dt><dd>The perimeter is to be perpendicular to the V axis. Direction 1 is parallel to the U axis and direction 2 is parallel to the W axis.

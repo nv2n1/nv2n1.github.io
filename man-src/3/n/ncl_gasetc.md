@@ -4,6 +4,7 @@ name: "ncl_gasetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gasetc/"
+description: "GASETC - Gives a new value to a specified internal parameter of type CHARACTER."
 ---
 
 GASETC - Gives a new value to a specified internal parameter of type CHARACTER. 

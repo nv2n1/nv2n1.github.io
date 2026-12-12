@@ -12,7 +12,7 @@ description: "nv – NVIDIA video driver"
 <pre><code>Section N'34'DeviceN'34'</code>
 <code> Identifier N'34'</code><i>devname</i><code>N'34'</code>
 <code> Driver N'34'nvN'34'</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>nv </code> is an Xorg driver for NVIDIA video cards. The driver supports 2D acceleration and provides support for the following framebuffer depths: 8, 15, 16 (except Riva128) and 24. All visual types are supported for depth 8, TrueColor and DirectColor visuals are supported for the other depths with the exception of the Riva128 which only supports TrueColor in the higher depths. </p>
@@ -67,8 +67,7 @@ description: "nv – NVIDIA video driver"
 <dt><code>Option N&#8217;34&#8217;FPScaleN&#8217;34&#8217; N&#8217;34&#8217;</code><i>boolean</i><code>N&#8217;34&#8217;</code></dt>
 <dd>Supported only on GeForce4 and newer chips, this option tells to the driver to scale lower resolutions up to the flat panel&#8217;s native resolution. Default: on.</dd>
 <dt><code>Option N&#8217;34&#8217;RotateN&#8217;34&#8217; N&#8217;34&#8217;CWN&#8217;34&#8217;</code></dt>
-<dd>
-</dd><dt><code>Option N&#8217;34&#8217;RotateN&#8217;34&#8217; N&#8217;34&#8217;CCWN&#8217;34&#8217;</code></dt>
+<dt><code>Option N&#8217;34&#8217;RotateN&#8217;34&#8217; N&#8217;34&#8217;CCWN&#8217;34&#8217;</code></dt>
 <dd>Rotate the display clockwise or counterclockwise. This mode is unaccelerated. Default: no rotation. </dd>
 <p> Note: The Resize and Rotate extension will be disabled if the Rotate &quot;CW&quot; or Rotate &quot;CCW&quot; options are used.</p>
 <dt><code>Option N&#8217;34&#8217;RotateN&#8217;34&#8217; N&#8217;34&#8217;RandRN&#8217;34&#8217;</code></dt>

@@ -562,7 +562,7 @@ my_path = <a rel="nofollow" href="http://example.com/path">http://example.com/pa
 <dt><code>cacerts</code></dt>
 <dd>Path to file containing a list of PEM encoded certificate authority certificates. Environment variables and <code>~user</code> constructs are expanded in the filename. If specified on the client, then it will verify the identity of remote HTTPS servers with these certificates. </dd>
 <p> This feature is only supported when using Python 2.6 or later. If you wish to use it with earlier versions of Python, install the backported version of the ssl library that is available from <code><a rel="nofollow" href="http://pypi.python.org">http://pypi.python.org</a></code>. </p>
-<p> To disable SSL verification temporarily, specify <code>&#8211;insecure</code> from command line. </p>
+<p> To disable SSL verification temporarily, specify <code>--insecure</code> from command line. </p>
 <p> You can use OpenSSL&#8217;s CA certificate file if your platform has one. On most Linux systems this will be <code>/etc/ssl/certs/ca-certificates.crt</code>. Otherwise you will have to generate this file manually. The form must be as follows: </p>
 <pre>-----BEGIN CERTIFICATE-----
 ... (certificate in base64 PEM encoding) ...

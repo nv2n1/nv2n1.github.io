@@ -18,8 +18,7 @@ description: "sggglm.f –"
 <p> <code> SGGEVX computes the eigenvalues and, optionally, the left and/or right eigenvectors for GE matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 SGGGLM solves a general Gauss - Markov linear model(GLM) problem : minimize || y || _2 subject to d = A * x + B * y x where A is an N - by - M matrix, B is an N - by - P matrix, and d is a given N - vector.It is assumed that M &lt;= N &lt;= M + P, and rank(A) = M and rank(A B) = N.Under these assumptions, the constrained equation is always consistent, and there is a unique solution x and a minimal 2 - norm solution y, which is obtained using a generalized QR factorization of the matrices(A, B)
 given by
@@ -27,11 +26,10 @@ given by
     B = Q * T * Z.(0)In particular, if matrix B is square nonsingular, then the problem GLM is equivalent to the following weighted linear least squares problem minimize || inv(B) * (d - A * x) || _2 x where inv(B)
 denotes the inverse of B.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
           The number of rows of the matrices A and B.  N &gt;= 0.
@@ -120,18 +118,16 @@ is singular, so that
                  rank(A B) &lt; N;
 the least squares solution could not be computed.
 </code></pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 185 of file sggglm.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

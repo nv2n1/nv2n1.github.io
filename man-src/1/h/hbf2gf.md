@@ -13,7 +13,7 @@ description: "hbf2gf – convert a CJK bitmap font into subfonts usable by TeX a
 <p> <code>hbf2gf</code> [<code>-q</code>] <i>configuration-file</i>[<i>.cfg</i>]<br/>
  <code>hbf2gf</code> [<code>-q</code>] [<code>-p</code>] [<code>-g</code>] [<code>-n</code>] <i>subfont-name x-resolution</i> [<i>y-scale</i>&nbsp;|<i>&nbsp;y-resolution</i>]<br/>
  <code>hbf2gf</code> <code>-t</code> [<code>-q</code>] <i>subfont-name</i><br/>
- <code>hbf2gf &#8211;version</code> | <code>&#8211;help</code></p>
+ <code>hbf2gf --version</code> | <code>--help</code></p>
 <h2>DESCRIPTION</h2>
 <p> CJK bitmap fonts can&#8217;t be directly used with TeX because the number of characters in such fonts exceeds 256, the limit of a TeX font. Thus it is necessary to split these fonts into subfonts, and this is exactly what <code>hbf2gf</code> does. </p>
 <p> As the name says, <code>hbf2gf</code> uses CJK fonts in a certain format which is called <code>Hanzi Bitmap Font</code> (<code>HBF</code>) format. It simply consists of the CJK bitmap file(s) and a text file in a format very similar to the BDF format of the X Window System which describes the bitmap font files: the encoding, the size, etc. The produced files can then be converted with <code>gftopk</code> into standard files. </p>
@@ -27,7 +27,7 @@ description: "hbf2gf – convert a CJK bitmap font into subfonts usable by TeX a
 <p> <code>hbf2gf</code> <code>-t</code> [<code>-q</code>] <i>subfont-name</i> </p>
 <p> This mode is intended for use with scripts like <code>mktexpk</code>; it tests whether the specified subfont name leads to an <code>hbf2gf</code> configuration file. It returns 0 on success and prints out the name of that configuration file (provided the <code>-q</code> switch isn&#8217;t set). This test isn&#8217;t a thorough one; it only removes the last two characters and checks whether a configuration file with that name exists. </p>
 <p> See the next section for more details about configuration files. </p>
-<p> Specifying the option <code>&#8211;version</code> returns the current version of <code>hbf2gf</code> and the used file search library (e.g.&nbsp;<code>kpathsea</code>). Usage information is shown with the <code>&#8211;help</code> parameter.</p>
+<p> Specifying the option <code>--version</code> returns the current version of <code>hbf2gf</code> and the used file search library (e.g.&nbsp;<code>kpathsea</code>). Usage information is shown with the <code>--help</code> parameter.</p>
 <h2>CONFIGURATION FILE</h2>
 <p> Here a sample configuration file ( for a 56&#215;56 Chinese font in GB encoding; note that all information about the font is in the file. See the <code>FILE SEARCHING</code> section how HBF fonts and <code>hbf2gf</code> configuration files are found. See the <code>AVAILABILITY</code> section where to get CJK fonts together with its files: </p>
 <pre>
@@ -68,8 +68,7 @@ description: "hbf2gf – convert a CJK bitmap font into subfonts usable by TeX a
 <dt><code>rotation</code></dt>
 <dd> If set to &#8216;yes&#8217;, all glyphs will be rotated 90 degrees counter-clockwise. The default offsets as given in the HBF header will be ignored (and set to 0). Default is &#8216;no&#8217;.</dd>
 <dt><code>mag_x</code></dt>
-<dd>
-</dd><dt> <code>mag_y</code></dt>
+<dt> <code>mag_y</code></dt>
 <dd>Scaling values of the characters to reach design size. If only one magnification is given, x and y values are assumed to be equal. Default is <code>mag_x</code>&nbsp;=&nbsp;<code>mag_y</code>&nbsp;=&nbsp;1.0.</dd></dl>
 <dl>
 <dt><code>threshold</code></dt>
@@ -86,8 +85,7 @@ description: "hbf2gf – convert a CJK bitmap font into subfonts usable by TeX a
 <dd> The minimum value of the encoding. You should set this value to get correct subfile offsets if it is not identical to the lowest character code in the HBF file.</dd></dl>
 <dl>
 <dt><code>dpi_x</code></dt>
-<dd>
-</dd><dt> <code>dpi_y</code></dt>
+<dt> <code>dpi_y</code></dt>
 <dd>The horizontal and vertical resolution (in dpi) of the printer. If only one resolution is given, x and y values are assumed to be equal. Default is 300.</dd>
 <dt><code>checksum</code></dt>
 <dd> A checksum to identify the files with the appropriate files. The default value of this unsigned 32bit integer is 0.</dd>
@@ -115,7 +113,7 @@ description: "hbf2gf – convert a CJK bitmap font into subfonts usable by TeX a
 <h2>FILE SEARCHING</h2>
 <p> <code>hbf2gf</code> uses either the <code>kpathsea</code>, <code>emtexdir</code>, or <code>MiKTeX</code> library for searching files (<code>emtexdir</code> will work only on operating systems which have an MS-DOSish background, i.e., MS-DOS, OS/2, Windows; <code>MiKTeX</code> is for Win32 systems).</p>
 <h3>kpathsea</h3>
-<p> The actual version of kpathsea is displayed on screen if you call <code>hbf2gf</code> <code>&#8211;version</code>. </p>
+<p> The actual version of kpathsea is displayed on screen if you call <code>hbf2gf</code> <code>--version</code>. </p>
 <p> Here is a table of the file type and the corresponding <code>kpathsea</code> variables. </p>
 <p> Please consult the info files of <code>kpathsea</code> for details on these variables. The decision which naming scheme to use for variables will be done during compilation. </p>
 <p> You should set the variable to the directory where your configuration file resides. </p>
@@ -139,10 +137,8 @@ description: "hbf2gf – convert a CJK bitmap font into subfonts usable by TeX a
 <p> the Omega documentation available at and the CTAN hosts and mirrors.</p>
 <h2>FILES</h2>
 <dl>
-<dt>
-</dt><dd> The <code>hbf2gf</code> configuration scripts.</dd>
-<dt>
-</dt><dd> HBF header files which describe fixed-width bitmap fonts. Note that the bitmap font name(s) themselves as specified in the header files are irrelevant for <code>hbf2gf</code>.</dd></dl>
+<dd> The <code>hbf2gf</code> configuration scripts.</dd>
+<dd> HBF header files which describe fixed-width bitmap fonts. Note that the bitmap font name(s) themselves as specified in the header files are irrelevant for <code>hbf2gf</code>.</dd></dl>
 <h2>AVAILABILITY</h2>
 <p> <code>hbf2gf</code> is part of the CJK macro package for LaTeX 2e available at the CTAN hosts and its mirrors. </p>
 <p> CJK fonts together with HBF header files can be found at and its mirrors.</p>

@@ -29,8 +29,7 @@ description: "rmt – remote magnetic tape server"
 <dd>Opens the <i>device</i> with given <i>flags</i>. If a device had already been opened, it is closed before opening the new one. </dd>
 <p> <code>Arguments</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>device</i></dt>
 <dd>The name of the device to open.</dd>
 <dt><i>flags</i></dt>
@@ -48,8 +47,7 @@ description: "rmt – remote magnetic tape server"
 </code></dt>
 <dd>Close the currently open device.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Arguments</code></dt>
 <dd>Any arguments are silently ignored.</dd>
 <dt><code>Reply</code></dt>
@@ -59,15 +57,12 @@ description: "rmt – remote magnetic tape server"
 <dt><code>L</code><i>whence</i><code>
 </code><i>offset</i><code>
 </code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Performs an <code><a href="/docs/linux/man/2-lseek/">lseek</a></code>(2) on the currently open device with the specified parameters.</dd>
 <dl>
 <dt><code>Arguments</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>whence</i></dt>
 <dd>Where to measure offset from. Valid values are: </dd>
 <pre> 0, SET, SEEK_SET seek from the file beginning
@@ -85,13 +80,10 @@ description: "rmt – remote magnetic tape server"
 </code></dt>
 <dd>Read <i>count</i> bytes of data from the current device.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Arguments</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>count</i></dt>
 <dd>number of bytes to read.</dd></dl>
 </dl>
@@ -105,13 +97,10 @@ description: "rmt – remote magnetic tape server"
 </code></dt>
 <dd>Writes data onto the current device. The command is followed by <i>count</i> bytes of input data.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Arguments</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>count</i></dt>
 <dd>Number of bytes to write.</dd></dl>
 </dl>
@@ -124,13 +113,10 @@ description: "rmt – remote magnetic tape server"
 </code></dt>
 <dd>Perform a <code>MTIOCOP</code> <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) command with the specified paramedters.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Arguments</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>opcode</i></dt>
 <dd><code>MTIOCOP</code> operation code.</dd>
 <dt><i>count</i></dt>
@@ -144,8 +130,7 @@ description: "rmt – remote magnetic tape server"
 </code></dt>
 <dd>Returns the status of the currently open device, as obtained from a <code>MTIOCGET</code> <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) call.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Arguments</code></dt>
 <dd>None</dd>
 <dt><code>Reply</code></dt>

@@ -11,7 +11,7 @@ description: "BACKUPNINJA – A lightweight, extensible meta-backup system \"a s
 <p> BACKUPNINJA &#8211; A lightweight, extensible meta-backup system<br/>
  <i>&quot;a silent flower blossom death strike to lost data.&quot;</i> </p>
 <h2>SYNOPSIS</h2>
-<p> <code>backupninja [ -h ] [ -d ] [ -n ] [ -t ] [ -f filename ] [ &#8211;run filename ]</code> </p>
+<p> <code>backupninja [ -h ] [ -d ] [ -n ] [ -t ] [ -f filename ] [ --run filename ]</code> </p>
 <h2>DESCRIPTION</h2>
 <p> <code>Backupninja </code> allows you to coordinate system backups by dropping a few simple configuration files into /etc/backup.d/. Most programs you might use for making backups don&#8217;t have their own configuration file format. Backupninja provides a centralized way to configure and coordinate many different backup utilities. </p>
 <h2>FEATURES</h2>
@@ -42,21 +42,21 @@ description: "BACKUPNINJA – A lightweight, extensible meta-backup system \"a s
 <dt>&#8211;</dt>
 <dd> safe backup of MySQL, PostgreSQL, OpenLDAP, and subversion databases.</dd>
 <dt>&#8211;</dt>
-<dd> burn CD/DVDs or create ISOs. <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> </dd>
+<dd> burn CD/DVDs or create ISOs. <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> </dd>
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help </code></dt>
+<dt><code>-h, --help </code></dt>
 <dd> Show summary of options</dd>
-<dt><code>-d, &#8211;debug </code></dt>
+<dt><code>-d, --debug </code></dt>
 <dd> Run in debug mode, where all log messages are output to the current shell.</dd>
-<dt><code>-f, &#8211;conffile CONF_FILE </code></dt>
+<dt><code>-f, --conffile CONF_FILE </code></dt>
 <dd> Use CONF_FILE for the main configuration instead of /etc/backupninja.conf</dd>
-<dt><code>-t, &#8211;test </code></dt>
+<dt><code>-t, --test </code></dt>
 <dd> Run in test mode, no actions are actually taken.</dd>
-<dt><code>-n, &#8211;now </code></dt>
+<dt><code>-n, --now </code></dt>
 <dd> Perform actions now, instead of when they might be scheduled.</dd>
-<dt><code>&#8211;run ACTION_FILE</code></dt>
+<dt><code>--run ACTION_FILE</code></dt>
 <dd> Runs the action configuration ACTION_FILE and exits. </dd>
 </dl>
 <h2>CONFIGURATION</h2>
@@ -65,18 +65,14 @@ description: "BACKUPNINJA – A lightweight, extensible meta-backup system \"a s
 <h2>EXAMPLE USAGE</h2>
 <dl>
 <dt>Backupninja can be used to implement whatever backup strategy you choose. It is intended, however, to be used like so:</dt>
-<dd>
-</dd><dt>First, databases are safely copied or exported to /var/backups. Often, you cannot make a file backup of a database while it is in use, hence the need to use special tools to make a safe copy or export into /var/backups.</dt>
-<dd>
-</dd><dt>Then, vital parts of the file system, including /var/backups, are nightly pushed to a remote, off-site, hard disk (using rdiff-backup). The local user is root, but the remote user is not privileged. Hopefully, the remote filesystem is encrypted.</dt>
-<dd>
-</dd><dt>In order for this to work (ie for diff-backup to run unattended), you must create ssh keys on the source server and copy the public key to the remote user&#8217;s authorized keys file. For example:</dt>
+<dt>First, databases are safely copied or exported to /var/backups. Often, you cannot make a file backup of a database while it is in use, hence the need to use special tools to make a safe copy or export into /var/backups.</dt>
+<dt>Then, vital parts of the file system, including /var/backups, are nightly pushed to a remote, off-site, hard disk (using rdiff-backup). The local user is root, but the remote user is not privileged. Hopefully, the remote filesystem is encrypted.</dt>
+<dt>In order for this to work (ie for diff-backup to run unattended), you must create ssh keys on the source server and copy the public key to the remote user&#8217;s authorized keys file. For example:</dt>
 <dd>
  root [at] srchost# ssh-keygen -t rsa -b 4096<br/>
  root [at] srchost# ssh-copy-id -i /root/.ssh/id_dsa.pub backup [at] desthost</dd>
 <dt>Now, you should be able to ssh from user &#8216;root&#8217; on srchost to user &#8216;backup&#8217; on desthost without specifying a password. When prompted for a password by ssh-keygen, just leave it blank by hitting return. The &quot;wizard&quot; <code><a href="/docs/linux/man/1-ninjahelper/">ninjahelper</a>(1)</code> will walk you through these steps.</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>FILES</h2>
 <p> <code>/usr/sbin/backupninja</code> main script<br/>
  <code>/etc/backupninja.conf</code> main configuration file; general options<br/>

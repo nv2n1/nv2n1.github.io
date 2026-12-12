@@ -14,7 +14,7 @@ description: "PAPI_stop –"
 <p><code>C Interface:</code></p>
 <dl COMPACT>
 <dd>#include &lt;<code>papi.h</code>&gt; </dd>
-<p>&nbsp;<wbr>int&nbsp;<wbr><code>PAPI_stop(&nbsp;<wbr>int&nbsp;<wbr>&nbsp;<wbr>EventSet, long long&nbsp;<wbr>*&nbsp;<wbr>values&nbsp;<wbr>)</code>;</dl>
+<p>&nbsp;int&nbsp;<code>PAPI_stop(&nbsp;int&nbsp;&nbsp;EventSet, long long&nbsp;*&nbsp;values&nbsp;)</code>;</dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>EventSet</i> &#8212; an integer handle for a PAPI event set as created by <code>PAPI_create_eventset</code><br/>

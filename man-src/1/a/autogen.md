@@ -10,7 +10,7 @@ description: "autogen – The Automated Program Generator"
 
 <p> autogen &#8211; The Automated Program Generator </p>
 <h2>SYNOPSIS</h2>
-<p> <code>autogen</code> [<code>&#8211;</code><i>flag</i> [<i>value</i>]]&#8230; [<code>&#8212;</code><i>opt-name</i>[[=| ]<i>value</i>]]&#8230;[ &lt;def-file&gt; ] </p>
+<p> <code>autogen</code> [<code>--</code><i>flag</i> [<i>value</i>]]&#8230; [<code>&#8212;</code><i>opt-name</i>[[=| ]<i>value</i>]]&#8230;[ &lt;def-file&gt; ] </p>
 <p> AutoGen creates text files from templates using external definitions.</p>
 <h2>DESCRIPTION</h2>
 <p> <code>AutoGen</code> is designed for generating program files that contain repetitive text with varied substitutions. The goal is to simplify the maintenance of programs that contain large amounts of repetitious text. This is especially valuable if there are several blocks of such text that must be kept synchronized. </p>
@@ -19,64 +19,64 @@ description: "autogen – The Automated Program Generator"
 <h2>OPTIONS</h2>
 <h3>The following options select definitions, templates and scheme functions to use</h3>
 <dl>
-<dt><code>-L</code> <i>dir</i>, <code>&#8211;templ-dirs</code>=<i>dir</i></dt>
+<dt><code>-L</code> <i>dir</i>, <code>--templ-dirs</code>=<i>dir</i></dt>
 <dd> Search for templates in <i>DIR</i>. This option may appear an unlimited number of times. </dd>
 <p> Add a directory to the list of directories <code>autogen</code> searches when opening a template, either as the primary template or an included one. The last entry has the highest priority in the search list. That is to say, they are searched in reverse order.</p>
-<dt><code>-T</code> <i>tpl-file</i>, <code>&#8211;override-tpl</code>=<i>tpl-file</i></dt>
+<dt><code>-T</code> <i>tpl-file</i>, <code>--override-tpl</code>=<i>tpl-file</i></dt>
 <dd> Use <i>TPL-FILE</i> for the template. This option may not be preset with environment variables or in initialization (rc) files. </dd>
 <p> Definition files specify the standard template that is to be expanded. This option will override that name and expand a different template.</p>
-<dt><code>-l</code> <i>tpl-file</i>, <code>&#8211;lib-template</code>=<i>tpl-file</i></dt>
+<dt><code>-l</code> <i>tpl-file</i>, <code>--lib-template</code>=<i>tpl-file</i></dt>
 <dd> Load AutoGen macros from <i>TPL-FILE</i>. This option may appear an unlimited number of times. </dd>
 <p> DEFINE macros are saved from this template file for use in processing the main macro file. Template text aside from the DEFINE macros is is ignored. </p>
 <p> Do not use this. Instead, use the INCLUDE macro in your template. </p>
 <p> <code>NOTE: THIS OPTION IS DEPRECATED</code></p>
-<dt><code>&#8211;definitions</code>=<i>file</i>,<code> &#8211;no-definitions</code></dt>
+<dt><code>--definitions</code>=<i>file</i>,<code> --no-definitions</code></dt>
 <dd> Read definitions from <i>FILE</i>. The <i>no-definitions</i> form will disable the option. This option is enabled by default. This option may not be preset with environment variables or in initialization (rc) files. </dd>
-<p> Use this argument to specify the input definitions file with a command line option. If you do not specify this option, then there must be a command line argument that specifies the file, even if only to specify stdin with a hyphen (<code>&#8211;</code>). Specify, <code>&#8211;no-definitions</code> when you wish to process a template without any active AutoGen definitions.</p>
-<dt><code>&#8211;shell</code>=<i>shell</i></dt>
+<p> Use this argument to specify the input definitions file with a command line option. If you do not specify this option, then there must be a command line argument that specifies the file, even if only to specify stdin with a hyphen (<code>--</code>). Specify, <code>--no-definitions</code> when you wish to process a template without any active AutoGen definitions.</p>
+<dt><code>--shell</code>=<i>shell</i></dt>
 <dd> name or path name of shell to use. </dd>
 <p> By default, when AutoGen is built, the configuration is probed for a reasonable Bourne-like shell to use for shell script processing. If a particular template needs an alternate shell, it must be specified with this option on the command line, with an environment variable (<code>SHELL</code>) or in the configuration/initialization file.</p>
-<dt><code>-m</code>, <code>&#8211;no-fmemopen</code></dt>
+<dt><code>-m</code>, <code>--no-fmemopen</code></dt>
 <dd> Do not use in-mem streams. </dd>
 <p> If the local C library supports &quot;<code>fopencookie(3GNU)</code>&quot;, or &quot;<code>funopen(3BSD)</code>&quot; then AutoGen prefers to use in-memory stream buffer opens instead of anonymous files. This may lead to problems if there is a shortage of virtual memory. If, for a particular application, you run out of memory, then specify this option. This is unlikely in a modern 64-bit virtual memory environment. </p>
 <p> On platforms without these functions, the option is accepted but ignored. <code>fmemopen(POSIX)</code> is not adequate because its string buffer is not reallocatable. <code>open_memstream(POSIX)</code> is <i>also</i> not adequate because the stream is only opened for output. AutoGen needs a reallocatable buffer available for both reading and writing.</p>
-<dt><code>&#8211;equate</code>=<i>char-list</i></dt>
+<dt><code>--equate</code>=<i>char-list</i></dt>
 <dd> characters considered equivalent. The default <i>char-list</i> for this option is:<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>_-^ </dd>
+ &nbsp;&nbsp;&nbsp;&nbsp;<br/>
+&nbsp;_-^ </dd>
 <p> This option will alter the list of characters considered equivalent. The default are the three characters, &quot;_-^&quot;. (The last is conventional on a Tandem/HP-NonStop, and I used to do a lot of work on Tandems.)</dl>
 <h3>The following options modify how output is handled</h3>
 <dl>
-<dt><code>-b</code> <i>name</i>, <code>&#8211;base-name</code>=<i>name</i></dt>
+<dt><code>-b</code> <i>name</i>, <code>--base-name</code>=<i>name</i></dt>
 <dd> Specify <code>NAME</code> as the base name for output. This option may not be preset with environment variables or in initialization (rc) files. </dd>
 <p> A template may specify the exact name of the output file. Normally, it does not. Instead, the name is composed of the base name of the definitions file with suffixes appended. This option will override the base name derived from the definitions file name. This is required if there is no definitions file and advisable if definitions are being read from stdin. If the definitions are being read from standard in, the base name defaults to <i>stdin</i>. Any leading directory components in the name will be silently removed. If you wish the output file to appear in a particular directory, it is recommended that you &quot;cd&quot; into that directory first, or use directory names in the format specification for the output suffix lists, see: pseudo macro.</p>
-<dt><code>&#8211;source-time,</code> <code>&#8211;no-source-time</code></dt>
+<dt><code>--source-time,</code> <code>--no-source-time</code></dt>
 <dd> set mod times to latest source. The <i>no-source-time</i> form will disable the option. </dd>
 <p> If you stamp your output files with the <code>DNE</code> macro output, then your output files will always be different, even if the content has not really changed. If you use this option, then the modification time of the output files will change only if the input files change. This will help reduce unneeded builds.</p>
-<dt><code>&#8211;writable,</code> <code>&#8211;not-writable</code></dt>
+<dt><code>--writable,</code> <code>--not-writable</code></dt>
 <dd> Allow output files to be writable. The <i>not-writable</i> form will disable the option. </dd>
 <p> This option will leave output files writable. Normally, output files are read-only.</dl>
 <h3>The following options are often useful while debugging new templates</h3>
 <p> They specify limits that prevent the template from taking overly long or producing more output than expected.</p>
 <dl>
-<dt><code>&#8211;loop-limit</code>=<i>lim</i></dt>
+<dt><code>--loop-limit</code>=<i>lim</i></dt>
 <dd> Limit on increment loops. This option takes an integer number as its argument. The value of <i>lim</i> is constrained to being: </dd>
 <pre>
 exactly -1, or
 in the range  1 through 0x1000000
 </pre>
 <p> The default <i>lim</i> for this option is:<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>256 </p>
+ &nbsp;&nbsp;&nbsp;&nbsp;<br/>
+&nbsp;256 </p>
 <p> This option prevents runaway loops. For example, if you accidentally specify, &quot;FOR x (for-from 1) (for-to -1) (for-by 1)&quot;, it will take a long time to finish. If you do have more than 256 entries in tables, you will need to specify a new limit with this option.</p>
-<dt><code>-t</code> <i>seconds</i>, <code>&#8211;timeout</code>=<i>seconds</i></dt>
+<dt><code>-t</code> <i>seconds</i>, <code>--timeout</code>=<i>seconds</i></dt>
 <dd> Limit server shell operations to <code>SECONDS</code>. This option takes an integer number as its argument. The value of <i>seconds</i> is constrained to being: </dd>
 <pre>
 in the range  0 through 3600
 </pre>
 <p> AutoGen works with a shell server process. Most normal commands will complete in less than 10 seconds. If, however, your commands need more time than this, use this option. </p>
 <p> The valid range is 0 to 3600 seconds (1 hour). Zero will disable the server time limit.</p>
-<dt><code>&#8211;trace</code>=<i>level</i></dt>
+<dt><code>--trace</code>=<i>level</i></dt>
 <dd> tracing level of detail. This option takes a keyword as its argument. The argument sets an enumeration value that can be tested by comparing them against the option value macro. The available keywords are: </dd>
 <pre>
 nothing       debug-message server-shell
@@ -85,8 +85,8 @@ everything
 </pre>
 <p> or their numeric equivalent. </p>
 <p> The default <i>level</i> for this option is:<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>nothing </p>
+ &nbsp;&nbsp;&nbsp;&nbsp;<br/>
+&nbsp;nothing </p>
 <p> This option will cause AutoGen to display a trace of its template processing. There are six levels, each level including messages from the previous levels: </p>
 <p> <i>nothing</i> Does no tracing at all (default) </p>
 <p> <i>debug-message</i> Print messages from the &quot;DEBUG&quot; AutoGen macro (see: DEBUG). </p>
@@ -101,28 +101,28 @@ everything
     make CFLAGS='-g -DDEBUG_ENABLED=1'
 </pre>
 <p> Be aware that you cannot rebuild this source in this way without first having installed the <code>autogen</code> executable in your search path. Because of this, &quot;expr.ini&quot; is in the distributed source list, and not in the dependencies. </p>
-<dt><code>&#8211;trace-out</code>=<i>file</i></dt>
+<dt><code>--trace-out</code>=<i>file</i></dt>
 <dd> tracing output file or filter. </dd>
-<p> The output specified may be a file name, a file that is appended to, or, if the option argument begins with the <code>pipe</code> operator (<code>|</code>), a command that will receive the tracing output as standard in. For example, <code>&#8211;traceout=&#8217;| less&#8217;</code> will run the trace output through the <code>less</code> program. Appending to a file is specified by preceeding the file name with two greater-than characters (<code>&gt;&gt;</code>).</p>
-<dt><code>&#8211;show-defs</code></dt>
+<p> The output specified may be a file name, a file that is appended to, or, if the option argument begins with the <code>pipe</code> operator (<code>|</code>), a command that will receive the tracing output as standard in. For example, <code>--traceout=&#8217;| less&#8217;</code> will run the trace output through the <code>less</code> program. Appending to a file is specified by preceeding the file name with two greater-than characters (<code>&gt;&gt;</code>).</p>
+<dt><code>--show-defs</code></dt>
 <dd> Show the definition tree. This option may not be preset with environment variables or in initialization (rc) files. </dd>
 <p> This will print out the complete definition tree before processing the template.</p>
-<dt><code>&#8211;used-defines</code></dt>
+<dt><code>--used-defines</code></dt>
 <dd> Show the definitions used. This option may not be preset with environment variables or in initialization (rc) files. </dd>
 <p> This will print out the names of definition values searched for during the processing of the template, whether actually found or not. There may be other referenced definitions in a template in portions of the template not evaluated. Some of the names listed may be computed names and others AutoGen macro arguments. This is not a means for producing a definitive, all-encompassing list of all and only the values used from a definition file. This is intended as an aid to template documentation only.</p>
-<dt><code>-C</code>, <code>&#8211;core</code></dt>
+<dt><code>-C</code>, <code>--core</code></dt>
 <dd> Leave a core dump on a failure exit. </dd>
 <p> Many systems default to a zero sized core limit. If the system has the sys/resource.h header and if this option is supplied, then in the failure exit path, autogen will attempt to set the soft core limit to whatever the hard core limit is. If that does not work, then an administrator must raise the hard core size limit.</dl>
 <h3>These options can be used to control what gets processed</h3>
 <p> in the definitions files and template files&quot; They specify which outputs and parts of outputs to produce.</p>
 <dl>
-<dt><code>-s</code> <i>suffix</i>, <code>&#8211;skip-suffix</code>=<i>suffix</i></dt>
+<dt><code>-s</code> <i>suffix</i>, <code>--skip-suffix</code>=<i>suffix</i></dt>
 <dd> Skip the file with this <i>SUFFIX</i>. This option may appear an unlimited number of times. This option may not be preset with environment variables or in initialization (rc) files. This option must not appear in combination with any of the following options: select-suffix. </dd>
-<p> Occasionally, it may not be desirable to produce all of the output files specified in the template. (For example, only the <i>.h</i> header file, but not the <i>.c</i> program text.) To do this specify <code>&#8211;skip-suffix=c</code> on the command line.</p>
-<dt><code>-o</code> <i>suffix</i>, <code>&#8211;select-suffix</code>=<i>suffix</i></dt>
+<p> Occasionally, it may not be desirable to produce all of the output files specified in the template. (For example, only the <i>.h</i> header file, but not the <i>.c</i> program text.) To do this specify <code>--skip-suffix=c</code> on the command line.</p>
+<dt><code>-o</code> <i>suffix</i>, <code>--select-suffix</code>=<i>suffix</i></dt>
 <dd> specify this output suffix. This option may appear an unlimited number of times. This option may not be preset with environment variables or in initialization (rc) files. </dd>
 <p> If you wish to override the suffix specifications in the template, you can use one or more copies of this option. See the suffix specification in the @ref{pseudo macro} section of the info doc.</p>
-<dt><code>-D</code> <i>value</i>, <code>&#8211;define</code>=<i>value</i></dt>
+<dt><code>-D</code> <i>value</i>, <code>--define</code>=<i>value</i></dt>
 <dd> name to add to definition list. This option may appear an unlimited number of times. </dd>
 <p> The AutoGen define names are used for the following purposes: </p>
 <p> Sections of the AutoGen definitions may be enabled or disabled by using C-style #ifdef and #ifndef directives. </p>
@@ -131,12 +131,12 @@ everything
 <p> When AutoGen is finished loading the definitions, the defined values are exported to the environment with, <code><a href="/docs/linux/man/3-putenv/">putenv</a>(3)</code>. These values can then be used in shell scripts with <code>${NAME@</code>} references and in templates with <code>(getenv &quot;NAME&quot;)</code>. </p>
 <p> While processing a template, you may specify an index to retrieve a specific value. That index may also be a define-d value. </p>
 <p> It is entirely equivalent to place this name in the exported environment. Internally, that is what AutoGen actually does with this option.</p>
-<dt><code>-U</code> <i>name-pat</i>, <code>&#8211;undefine</code>=<i>name-pat</i></dt>
+<dt><code>-U</code> <i>name-pat</i>, <code>--undefine</code>=<i>name-pat</i></dt>
 <dd> definition list removal pattern. This option may appear an unlimited number of times. This option may not be preset with environment variables or in initialization (rc) files. </dd>
 <p> Similar to &#8216;C&#8217;, AutoGen uses <code>#ifdef/#ifndef</code> preprocessing directives. This option will cause the matching names to be removed from the list of defined values.</dl>
 <h3>This option is used to automate dependency tracking</h3>
 <dl>
-<dt><code>-M</code> <i>type</i>, <code>&#8211;make-dep</code>[<code>=</code><i>type</i>]</dt>
+<dt><code>-M</code> <i>type</i>, <code>--make-dep</code>[<code>=</code><i>type</i>]</dt>
 <dd> emit make dependency file. This option may appear an unlimited number of times. This option may not be preset with environment variables or in initialization (rc) files. </dd>
 <p> This option behaves fairly closely to the way the <code>-M</code> series of options work with the gcc compiler, except that instead of just emitting the predecessor dependencies, this also emits the successor dependencies (output target files). By default, the output dependency information will be placed in <code>&lt;base-name&gt;.d</code>, but may also be specified with <code>-MF&lt;file&gt;</code>. The time stamp on this file will be manipulated so that it will be one second older than the oldest primary output file. </p>
 <p> The target in this dependency file will normally be the dependency file name, but may also be overridden with <code>-MT&lt;targ-name&gt;</code>. AutoGen will not alter the contents of that file, but it may create it and it will adjust the modification time to match the start time. </p>
@@ -161,15 +161,15 @@ everything
 <p> All of this may also be specified using the <code>DEPENDENCIES_OUTPUT</code> or <code>AUTOGEN_MAKE_DEP</code> environment variables. If defined, dependency information will be output. If defined with white space free text that is something other than <code>true</code>, <code>false</code>, <code>yes</code>, <code>no</code>, <code>0</code> or <code>1</code>, then the string is taken to be an output file name. If it contains a string of white space characters, the first token is as above and the second token is taken to be the target (sentinel) file as <code>-MT</code> in the paragraphs above. <code>DEPENDENCIES_OUTPUT</code> will be ignored if there are multiple sequences of white space characters or if its contents are, specifically, <code>false</code>, <code>no</code> or <code>0</code>.</dl>
 <h3>help, version and option handling</h3>
 <dl>
-<dt><code>-?</code>,<code> &#8211;help</code></dt>
+<dt><code>-?</code>,<code> --help</code></dt>
 <dd> Display usage information and exit.</dd>
-<dt><code>-!</code>,<code> &#8211;more-help</code></dt>
+<dt><code>-!</code>,<code> --more-help</code></dt>
 <dd> Pass the extended usage information through a pager.</dd>
-<dt><code>-&gt;</code> [<i>cfgfile</i>],<code> &#8211;save-opts</code>[=<i>cfgfile</i>]</dt>
+<dt><code>-&gt;</code> [<i>cfgfile</i>],<code> --save-opts</code>[=<i>cfgfile</i>]</dt>
 <dd> Save the option state to <i>cfgfile</i>. The default is the <i>last</i> configuration file listed in the <code>OPTION PRESETS</code> section, below. The command will exit after updating the config file.</dd>
-<dt><code>-&lt;</code> <i>cfgfile</i>,<code> &#8211;load-opts</code>=<i>cfgfile</i>,<code> &#8211;no-load-opts</code></dt>
+<dt><code>-&lt;</code> <i>cfgfile</i>,<code> --load-opts</code>=<i>cfgfile</i>,<code> --no-load-opts</code></dt>
 <dd> Load options from <i>cfgfile</i>. The <i>no-load-opts</i> form will disable the loading of earlier config/rc/ini files. <i>&#8211;no-load-opts</i> is handled early, out of order.</dd>
-<dt><code>-v</code> [{<i>v|c|n</i>}],<code> &#8211;version</code>[={<i>v|c|n</i>}]</dt>
+<dt><code>-v</code> [{<i>v|c|n</i>}],<code> --version</code>[={<i>v|c|n</i>}]</dt>
 <dd> Output version of program and exit. The default mode is `v&#8217;, a simple version. The `c&#8217; mode will print copyright information and `n&#8217; will print the full copyright notice.</dd></dl>
 <h2>OPTION PRESETS</h2>
 <p> Any option that is not marked as <i>not presettable</i> may be preset by loading values from configuration (&quot;RC&quot; or &quot;.INI&quot;) file(s) and values from environment variables named: </p>

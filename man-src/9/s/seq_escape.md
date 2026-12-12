@@ -13,8 +13,7 @@ description: "seq_escape – print string into buffer, escaping some characters"
 <h2>Arguments</h2>
 <p><i>m</i></p>
 <dl>
-<dd>
-</dd><dd>target buffer</dd></dl>
+<dd>target buffer</dd></dl>
 <p> <i>s</i></p>
 <dl>
 <dd>string</dd></dl>

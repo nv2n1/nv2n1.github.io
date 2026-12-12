@@ -4,6 +4,7 @@ name: "stdfwide"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfwide/"
+description: "std::fwide - std::fwide"
 ---
 
 std::fwide - std::fwide
@@ -26,5 +27,5 @@ An integer greater than zero if the stream is wide-oriented after this call, les
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;opens a file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;opens a file 
 fopen <i>(function)</i> 

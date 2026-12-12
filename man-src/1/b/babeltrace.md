@@ -19,38 +19,37 @@ babeltrace [OPTIONS] FILE...
 <dl>
 <dt><code>FILE</code></dt>
 <dd> Input trace FILE(s) or directory(ies)</dd>
-<dt><code>-w, &#8211;output OUTPUT</code></dt>
+<dt><code>-w, --output OUTPUT</code></dt>
 <dd> Output trace path (default: stdout)</dd>
-<dt><code>-i, &#8211;input-format FORMAT</code></dt>
+<dt><code>-i, --input-format FORMAT</code></dt>
 <dd> Input trace format (default: ctf). CTF is currently the only supported input format.</dd>
-<dt><code>-o, &#8211;output-format FORMAT</code></dt>
+<dt><code>-o, --output-format FORMAT</code></dt>
 <dd> Output trace format (default: text)</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> This help message</dd>
-<dt><code>-l, &#8211;list</code></dt>
+<dt><code>-l, --list</code></dt>
 <dd> List available formats</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Verbose mode (or set BABELTRACE_VERBOSE environment variable)</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> Debug mode (or set BABELTRACE_DEBUG environment variable)</dd>
-<dt><code>&#8211;no-delta</code></dt>
+<dt><code>--no-delta</code></dt>
 <dd> Do not print time delta between consecutive events</dd>
-<dt><code>-n, &#8211;names name1&lt;,name2,&#8230;&gt;</code></dt>
+<dt><code>-n, --names name1&lt;,name2,&#8230;&gt;</code></dt>
 <dd> Print field names: (payload OR args OR arg), none, all, scope, header, (context OR ctx), (default: payload,context).</dd>
-<dt><code>-f, &#8211;fields name1&lt;,name2,&#8230;&gt;</code></dt>
+<dt><code>-f, --fields name1&lt;,name2,&#8230;&gt;</code></dt>
 <dd> Print additional fields: all, trace, trace:hostname, trace:domain, trace:procname, trace:vpid, loglevel.</dd>
-<dt><code>&#8211;clock-raw</code></dt>
+<dt><code>--clock-raw</code></dt>
 <dd> Disregard internal clock offset (use raw value)</dd>
-<dt><code>&#8211;clock-offset seconds</code></dt>
+<dt><code>--clock-offset seconds</code></dt>
 <dd> Clock offset in seconds</dd>
-<dt><code>&#8211;clock-seconds</code></dt>
+<dt><code>--clock-seconds</code></dt>
 <dd> Print the timestamps as [sec.ns] (default is: [hh:mm:ss.ns])</dd>
-<dt><code>&#8211;clock-date</code></dt>
+<dt><code>--clock-date</code></dt>
 <dd> Print clock date</dd>
-<dt><code>&#8211;clock-gmt</code></dt>
+<dt><code>--clock-gmt</code></dt>
 <dd> Print clock in GMT time zone (default: local time zone)</dd>
-<dt>
-</dt><dd> Formats available: ctf, dummy, text. </dd>
+<dd> Formats available: ctf, dummy, text. </dd>
 </dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> Note that all command line options will override environmenal variables. </p>

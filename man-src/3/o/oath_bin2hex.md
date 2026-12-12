@@ -4,6 +4,7 @@ name: "oath_bin2hex"
 section: "3"
 letter: "o"
 url: "/docs/linux/man/3-oath_bin2hex/"
+description: "oath_bin2hex - API function"
 ---
 
 oath_bin2hex - API function

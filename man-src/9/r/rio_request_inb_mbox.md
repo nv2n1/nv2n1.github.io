@@ -13,8 +13,7 @@ description: "rio_request_inb_mbox – request inbound mailbox service"
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>RIO master port from which to allocate the mailbox resource</dd></dl>
+<dd>RIO master port from which to allocate the mailbox resource</dd></dl>
 <p> <i>dev_id</i></p>
 <dl>
 <dd>Device specific pointer to pass on event</dd></dl>

@@ -93,8 +93,7 @@ Override original method to return "" when the positional argument or named argu
 <dd> String to convert</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Examples:</dd></dl>
 <h3>out = num_units(1MB) # out = 1048576</h3>
 <h3>str_units(value, precision=2)</h3>

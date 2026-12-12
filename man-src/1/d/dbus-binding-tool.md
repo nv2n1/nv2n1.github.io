@@ -80,19 +80,19 @@ description: "dbus-binding-tool – C language GLib bindings generation utility.
 </pre>
 <h2>OPTIONS</h2>
 <p> The following options are supported: </p>
-<p> <code>&#8211;force</code> </p>
+<p> <code>--force</code> </p>
 <p> Overwrite the output file if it already exists with a newer timestamp than the source files. </p>
-<p> <code>&#8211;help</code> </p>
+<p> <code>--help</code> </p>
 <p> Display usage information. </p>
-<p> <code>&#8211;ignore-unsupported</code> </p>
+<p> <code>--ignore-unsupported</code> </p>
 <p> If set, then unsupported signatures for &lt;method&gt; parameters are ignored. </p>
-<p> <code>&#8211;mode=</code><i>pretty|glib-client|glib-server</i> </p>
+<p> <code>--mode=</code><i>pretty|glib-client|glib-server</i> </p>
 <p> If the value is &quot;glib-client&quot;, then client bindings are generated. If the value is &quot;glib-server&quot;, then server bindings are generated. If the value is &quot;pretty&quot;, then the output is in a more human readable format. </p>
-<p> <code>&#8211;output=</code><i>file</i> </p>
+<p> <code>--output=</code><i>file</i> </p>
 <p> Specify the output <i>file</i>. </p>
-<p> <code>&#8211;prefix=</code><i>symbol-prefix</i> </p>
+<p> <code>--prefix=</code><i>symbol-prefix</i> </p>
 <p> Functions in the generated output are prefixed with the <i>symbol-prefix</i> value. </p>
-<p> <code>&#8211;version</code> </p>
+<p> <code>--version</code> </p>
 <p> Display the version number of the <code>dbus-binding-tool</code> command. </p>
 <h2>OPERANDS</h2>
 <p> The following operands are supported: </p>

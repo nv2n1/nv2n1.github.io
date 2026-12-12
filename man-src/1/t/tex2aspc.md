@@ -11,7 +11,7 @@ description: "tex2aspc – converts conventional MusiXTeX scores to .aspc format
 <p> tex2aspc &#8211; converts conventional MusiXTeX scores to .aspc format for processing by <code></p>
 <p> <a href="/docs/linux/man/1-autosp/">autosp</a></code>(1). </p>
 <h2>SYNOPSIS</h2>
-<p> <code>tex2aspc </code> [<code>-v | &#8211;version | -h | &#8211;help</code>] </p>
+<p> <code>tex2aspc </code> [<code>-v | --version | -h | --help</code>] </p>
 <p> <code>tex2aspc</code> <i>infile</i>[.tex] [<i>outfile</i>[<i></i>.aspc]] </p>
 <h2>DESCRIPTION</h2>
 <p> This program re-factors (sequences of) conventional note-spacing commands (

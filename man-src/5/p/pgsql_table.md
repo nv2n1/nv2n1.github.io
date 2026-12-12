@@ -51,8 +51,7 @@ description: "pgsql_table – Postfix PostgreSQL client configuration"
 <pre> query = SELECT replacement FROM aliases WHERE mailbox = '%s'</pre>
 <p>This parameter supports the following &#8216;%&#8217; expansions:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>%%</code></dt>
 <dd>This is replaced by a literal &#8216;%&#8217; character. (Postfix 2.2 and later)</dd>
 <dt><code>%s</code></dt>
@@ -75,8 +74,7 @@ description: "pgsql_table – Postfix PostgreSQL client configuration"
 <dt><code>result_format (default: %s</code>)</dt>
 <dd>Format template applied to result attributes. Most commonly used to append (or prepend) text to the result. This parameter supports the following &#8216;%&#8217; expansions:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>%%</code></dt>
 <dd>This is replaced by a literal &#8216;%&#8217; character.</dd>
 <dt><code>%s</code></dt>

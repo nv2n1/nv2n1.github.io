@@ -25,7 +25,7 @@ description: "slasd0.f –"
  B = U * S * VT. The singular values S are overwritten on D.
  A related subroutine, SLASDA, computes only the singular values,
  and optionally, the singular vectors in compact form.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -71,7 +71,7 @@ description: "slasd0.f –"
  = 0: successful exit.
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.
  &gt; 0: if INFO = 1, a singular value did not converge</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

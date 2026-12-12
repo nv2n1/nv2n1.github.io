@@ -10,7 +10,7 @@ description: "amtapetype – generate a tapetype definition by testing the devic
 <p>amtapetype &#8211; generate a tapetype definition by testing the device directly</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amtapetype</code> [-h] [-c] [-f] [-p] [-b&nbsp;<wbr><i>blocksize</i>] [-t&nbsp;<wbr><i>typename</i>] [-l&nbsp;<wbr><i>label</i>] [<code>-o</code>&nbsp;<wbr><i>configoption</i>&#8230;] [<i>config</i>] [<i>device</i>]</dt></dl>
+<dt> <code>amtapetype</code> [-h] [-c] [-f] [-p] [-b&nbsp;<i>blocksize</i>] [-t&nbsp;<i>typename</i>] [-l&nbsp;<i>label</i>] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] [<i>config</i>] [<i>device</i>]</dt></dl>
 <h2>Description</h2>
 <p><code>amtapetype</code></p>
 <dd>generates a tapetype entry for Amanda by testing the device directly.</dd>

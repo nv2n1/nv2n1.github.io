@@ -9,14 +9,14 @@ description: "GeoidEval — look up geoid heights"
 
 <p>GeoidEval &#8212; look up geoid heights </p>
 <h2>Synopsis</h2>
-<p><code>GeoidEval</code> [ <code>-n</code> <i>name</i> ] [ <code>-d</code> <i>dir</i> ] [ <code>-l</code> ] [ <code>-a</code> | <code>-c</code> <i>south</i> <i>west</i> <i>north</i> <i>east</i> ] [ <code>-g</code> ] [ <code>-z</code> <i>zone</i> ] [ <code>&#8211;msltohae</code> ] [ <code>&#8211;haetomsl</code> ] [ <code>-v</code> ] [ <code>&#8211;comment-delimiter</code> <i>commentdelim</i> ] [ <code>&#8211;version</code> | <code>-h</code> | <code>&#8211;help</code> ] [ <code>&#8211;input-file</code> <i>infile</i> | <code>&#8211;input-string</code> <i>instring</i> ] [ <code>&#8211;line-separator</code> <i>linesep</i> ] [ <code>&#8211;output-file</code> <i>outfile</i> ]</p>
+<p><code>GeoidEval</code> [ <code>-n</code> <i>name</i> ] [ <code>-d</code> <i>dir</i> ] [ <code>-l</code> ] [ <code>-a</code> | <code>-c</code> <i>south</i> <i>west</i> <i>north</i> <i>east</i> ] [ <code>-g</code> ] [ <code>-z</code> <i>zone</i> ] [ <code>--msltohae</code> ] [ <code>--haetomsl</code> ] [ <code>-v</code> ] [ <code>--comment-delimiter</code> <i>commentdelim</i> ] [ <code>--version</code> | <code>-h</code> | <code>--help</code> ] [ <code>--input-file</code> <i>infile</i> | <code>--input-string</code> <i>instring</i> ] [ <code>--line-separator</code> <i>linesep</i> ] [ <code>--output-file</code> <i>outfile</i> ]</p>
 <h2>Description</h2>
 <p><code>GeoidEval</code> reads in positions on standard input and prints out the corresponding heights of the geoid above the WGS84 ellipsoid on standard output. </p>
 <p> Positions are given as latitude and longitude, UTM/UPS, or MGRS, in any of the formats accepted by <i><a href="/docs/linux/man/1-geoconvert/">GeoConvert</a></i>(1). (MGRS coordinates signify the <i>center</i> of the corresponding MGRS square.) If the <code>-z</code> option is specified then the specified zone is prepended to each line of input (which must be in UTM/UPS coordinates). This allows a file with UTM eastings and northings in a single zone to be used as standard input. </p>
 <p> More accurate results for the geoid height are provided by <i><a href="/docs/linux/man/1-gravity/">Gravity</a></i>(1). This utility can also compute the direction of gravity accurately. </p>
 <p> The height of the geoid above the ellipsoid, <i>N</i>, is sometimes called the geoid undulation. It can be used to convert a height above the ellipsoid, <i>h</i>, to the corresponding height above the geoid (the orthometric height, roughly the height above mean sea level), <i>H</i>, using the relations </p>
 <dl>
-<dd><i>h</i> = <i>N</i> + <i>H</i>, &nbsp;<wbr>&nbsp;<wbr><i>H</i> = &#8211;<i>N</i> + <i>h</i>.</dd></dl>
+<dd><i>h</i> = <i>N</i> + <i>H</i>, &nbsp;&nbsp;<i>H</i> = &#8211;<i>N</i> + <i>h</i>.</dd></dl>
 <h2>Options</h2>
 <dl>
 <dt><code>-n</code></dt>
@@ -33,27 +33,27 @@ description: "GeoidEval — look up geoid heights"
 <dd>print the northerly and easterly gradients after the geoid height (i.e., the rate at which the geoid height changes per unit distance along the WGS84 ellipsoid in the specified directions). As a result of the way that the geoid data is stored, the calculation of gradients can result in large quantization errors. This is particularly acute at high latitudes and for the easterly gradient. For this reason, the use of this option is <code>DEPRECATED</code>.</dd>
 <dt><code>-z</code></dt>
 <dd>prefix each line of input by <i>zone</i>, e.g., <tt>&quot;38n&quot;</tt>. This should be used when the input consists of UTM/UPS eastings and northings.</dd>
-<dt><code>&#8211;msltohae</code></dt>
+<dt><code>--msltohae</code></dt>
 <dd>standard input should include a final token on each line which is treated as a height (in meters) above the geoid and the output echoes the input line with the height converted to height above ellipsoid (HAE). If <code>-z</code> <i>zone</i> is specified then the <i>third</i> token is treated as the height; this makes it possible to convert LIDAR data where each line consists of: easting northing height intensity.</dd>
-<dt><code>&#8211;haetomsl</code></dt>
-<dd>this is similar to <code>&#8211;msltohae</code> except that the height token is treated as a height (in meters) above the ellipsoid and the output echoes the input line with the height converted to height above the geoid (MSL).</dd>
+<dt><code>--haetomsl</code></dt>
+<dd>this is similar to <code>--msltohae</code> except that the height token is treated as a height (in meters) above the ellipsoid and the output echoes the input line with the height converted to height above the geoid (MSL).</dd>
 <dt><code>-v</code></dt>
 <dd>print information about the geoid on standard error before processing the input.</dd>
-<dt><code>&#8211;comment-delimiter</code></dt>
+<dt><code>--comment-delimiter</code></dt>
 <dd>set the comment delimiter to <i>commentdelim</i> (e.g., &#8220;#&#8221; or &#8220;//&#8221;). If set, the input lines will be scanned for this delimiter and, if found, the delimiter and the rest of the line will be removed prior to processing and subsequently appended to the output line (separated by a space).</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>print version and exit.</dd>
 <dt><code>-h</code></dt>
 <dd>print usage, the default geoid path and name, and exit.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>print full documentation and exit.</dd>
-<dt><code>&#8211;input-file</code></dt>
+<dt><code>--input-file</code></dt>
 <dd>read input from the file <i>infile</i> instead of from standard input; a file name of &#8220;-&#8221; stands for standard input.</dd>
-<dt><code>&#8211;input-string</code></dt>
+<dt><code>--input-string</code></dt>
 <dd>read input from the string <i>instring</i> instead of from standard input. All occurrences of the line separator character (default is a semicolon) in <i>instring</i> are converted to newlines before the reading begins.</dd>
-<dt><code>&#8211;line-separator</code></dt>
+<dt><code>--line-separator</code></dt>
 <dd>set the line separator character to <i>linesep</i>. By default this is a semicolon.</dd>
-<dt><code>&#8211;output-file</code></dt>
+<dt><code>--output-file</code></dt>
 <dd>write output to the file <i>outfile</i> instead of to standard output; a file name of &#8220;-&#8221; stands for standard output.</dd></dl>
 <h2>Geoids</h2>
 <p><code>GeoidEval</code> computes geoid heights by interpolating on the data in a regularly spaced table (see &#8220;INTERPOLATION&#8221;). The following geoid tables are available (however, some may not be installed): </p>

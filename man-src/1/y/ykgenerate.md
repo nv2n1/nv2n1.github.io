@@ -16,33 +16,26 @@ description: "ykgenerate – construct and encrypt an OTP from given data"
 <h2>OPTIONS</h2>
 <p> <code>AESKEY</code></p>
 <dl>
-<dt>
-</dt><dd> The 16-character AES-128 key to use in hex.</dd></dl>
+<dd> The 16-character AES-128 key to use in hex.</dd></dl>
 <p> <code>YK_INTERNALNAME</code></p>
 <dl>
-<dt>
-</dt><dd> Hex encoded internal identity (48 bit).</dd></dl>
+<dd> Hex encoded internal identity (48 bit).</dd></dl>
 <p> <code>YK_COUNTER</code></p>
 <dl>
-<dt>
-</dt><dd> Hex encoded counter (16 bit).</dd></dl>
+<dd> Hex encoded counter (16 bit).</dd></dl>
 <p> <code>YK_LOW</code></p>
 <dl>
-<dt>
-</dt><dd> Hex encoded timestamp low (16 bit).</dd></dl>
+<dd> Hex encoded timestamp low (16 bit).</dd></dl>
 <p> <code>YK_HIGH</code></p>
 <dl>
-<dt>
-</dt><dd> Hex encoded timestamp high (8bit).</dd></dl>
+<dd> Hex encoded timestamp high (8bit).</dd></dl>
 <p> <code>YK_USE</code></p>
 <dl>
-<dt>
-</dt><dd> Hex encoded use (8 bit).</dd></dl>
+<dd> Hex encoded use (8 bit).</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Typical usage of the tool is as follows. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ykgenerate ecde18dbe76fbd0c33330f1c354871db 8792ebfe26cc 0013 c0a8 00 10
 </pre>

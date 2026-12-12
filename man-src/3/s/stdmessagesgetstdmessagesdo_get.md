@@ -4,6 +4,7 @@ name: "stdmessagesgetstdmessagesdo_get"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmessagesgetstdmessagesdo_get/"
+description: "std::messages<CharT>::get,std::messages<CharT>::do_get - std::messages<CharT>::get,std::messages<CharT>::do_get"
 ---
 
 std::messages&lt;CharT&gt;::get,std::messages&lt;CharT&gt;::do_get - std::messages&lt;CharT&gt;::get,std::messages&lt;CharT&gt;::do_get
@@ -58,8 +59,8 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;&quot;No match&quot; in German: Keine Übereinstimmung 
-&nbsp;<wbr>&nbsp;&quot;Memory exhausted&quot; in German: Speicher erschöpft
+&nbsp;&nbsp;&quot;No match&quot; in German: Keine Übereinstimmung 
+&nbsp;&nbsp;&quot;Memory exhausted&quot; in German: Speicher erschöpft
 
 <h2>See also</h2>
 

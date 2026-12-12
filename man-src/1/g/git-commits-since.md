@@ -19,8 +19,7 @@ description: "git-commits-since – Show commit logs since some date"
 <h2>EXAMPLES</h2>
 <p> It is really flexible and these are only 3 of the options, go ahead give it a try:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git commits-since yesterday
 ... commits since yesterday

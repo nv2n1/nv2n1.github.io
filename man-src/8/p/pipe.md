@@ -37,8 +37,7 @@ description: "pipe – Postfix delivery to external command"
 <dt><code>flags=BDFORXhqu.&gt;</code> (optional)</dt>
 <dd>Optional message processing flags. By default, a message is copied unchanged.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>B</code></dt>
 <dd>Append a blank line at the end of each message. This is required by some mail user agents that recognize &quot;<code>From </code>&quot; lines only when preceded by a blank line.</dd>
 <dt><code>D</code></dt>
@@ -80,16 +79,14 @@ description: "pipe – Postfix delivery to external command"
 <dt><code>size</code>=<i>size_limit</i> (optional)</dt>
 <dd>Don&#8217;t deliver messages that exceed this size limit (in bytes); return them to the sender instead.</dd>
 <dt><code>user</code>=<i>username</i> (required)</dt>
-<dd>
-</dd><dt><code>user</code>=<i>username</i>:<i>groupname</i></dt>
+<dt><code>user</code>=<i>username</i>:<i>groupname</i></dt>
 <dd>Execute the external command with the user ID and group ID of the specified <i>username</i>. The software refuses to execute commands with root privileges, or with the privileges of the mail system owner. If <i>groupname</i> is specified, the corresponding group ID is used instead of the group ID of <i>username</i>.</dd>
 <dt><code>argv</code>=<i>command</i>&#8230; (required)</dt>
 <dd>The command to be executed. This must be specified as the last command attribute. The command is executed directly, i.e. without interpretation of shell meta characters by a shell command interpreter. </dd>
 <p> In the command argument vector, the following macros are recognized and replaced with corresponding information from the Postfix queue manager delivery request. </p>
 <p> In addition to the form ${<i>name</i>}, the forms $<i>name</i> and $(<i>name</i>) are also recognized. Specify <code>$$</code> where a single <code>$</code> is wanted.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>${client_address</code>}</dt>
 <dd>This macro expands to the remote client network address. </dd>
 <p> This feature is available as of Postfix 2.2.</p>

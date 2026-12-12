@@ -13,70 +13,70 @@ description: "lvmraid — LVM RAID"
  <a rel="nofollow" href="http://www.snia.org">www.snia.org</a>/sites/default/files/SNIA_DDF_Technical_Position_v2.0.pdf LVM RAID uses both Device Mapper (DM) and Multiple Device (MD) drivers from the Linux kernel. DM is used to create and manage visible LVM devices, and MD is used to place data on physical devices. LVM creates hidden LVs (dm devices) layered between the visible LV and physical devices. LVs in the middle layers are called sub LVs. For LVM raid, a sub LV pair to store data and metadata (raid superblock and write intent bitmap) is created per raid image/leg (see lvs command examples below). </p>
 <h2>Create a RAID LV</h2>
 <p>To create a RAID LV, use lvcreate and specify an LV type. The LV type corresponds to a RAID level. The basic RAID levels that can be used are: <code>raid0, raid1, raid4, raid5, raid6, raid10.</code> </p>
-<p> <code>lvcreate &#8211;type</code> <i>RaidLevel</i> [<i>OPTIONS</i>] <code>&#8211;name</code> <i>Name</i> <code>&#8211;size</code> <i>Size</i> <i>VG</i> [<i>PVs</i>] </p>
+<p> <code>lvcreate --type</code> <i>RaidLevel</i> [<i>OPTIONS</i>] <code>--name</code> <i>Name</i> <code>--size</code> <i>Size</i> <i>VG</i> [<i>PVs</i>] </p>
 <p> To display the LV type of an existing LV, run: </p>
 <p> <code>lvs -o name,segtype</code> <i>LV</i> </p>
 <p> (The LV type is also referred to as &quot;segment type&quot; or &quot;segtype&quot;.) </p>
 <p> LVs can be created with the following types:</p>
 <h3>raid0</h3>
 <p>Also called striping, raid0 spreads LV data across multiple devices in units of stripe size. This is used to increase performance. LV data will be lost if any of the devices fail. </p>
-<p> <code>lvcreate &#8211;type raid0</code> [<code>&#8211;stripes</code> <i>Number</i> <code>&#8211;stripesize</code> <i>Size</i>] <i>VG</i> [<i>PVs</i>] </p>
+<p> <code>lvcreate --type raid0</code> [<code>--stripes</code> <i>Number</i> <code>--stripesize</code> <i>Size</i>] <i>VG</i> [<i>PVs</i>] </p>
 <dl>
-<dt> <code>&#8211;stripes</code></dt>
+<dt> <code>--stripes</code></dt>
 <dd>specifies the number of devices to spread the LV across. </dd>
-<dt> <code>&#8211;stripesize</code></dt>
+<dt> <code>--stripesize</code></dt>
 <dd>specifies the size of each stripe in kilobytes. This is the amount of data that is written to one device before moving to the next.</dd></dl>
 <p> <i>PVs</i> specifies the devices to use. If not specified, lvm will choose <i>Number</i> devices, one for each stripe based on the number of PVs available or supplied.</p>
 <h3>raid1</h3>
 <p>Also called mirroring, raid1 uses multiple devices to duplicate LV data. The LV data remains available if all but one of the devices fail. The minimum number of devices (i.e. sub LV pairs) required is 2. </p>
-<p> <code>lvcreate &#8211;type raid1</code> [<code>&#8211;mirrors</code> <i>Number</i>] <i>VG</i> [<i>PVs</i>] </p>
+<p> <code>lvcreate --type raid1</code> [<code>--mirrors</code> <i>Number</i>] <i>VG</i> [<i>PVs</i>] </p>
 <dl>
-<dt> <code>&#8211;mirrors</code></dt>
+<dt> <code>--mirrors</code></dt>
 <dd>specifies the number of mirror images in addition to the original LV image, e.g. &#8211;mirrors 1 means there are two images of the data, the original and one mirror image.</dd></dl>
 <p> <i>PVs</i> specifies the devices to use. If not specified, lvm will choose <i>Number</i> devices, one for each image.</p>
 <h3>raid4</h3>
 <p>raid4 is a form of striping that uses an extra, first device dedicated to storing parity blocks. The LV data remains available if one device fails. The parity is used to recalculate data that is lost from a single device. The minimum number of devices required is 3. </p>
-<p> <code>lvcreate &#8211;type raid4</code> [<code>&#8211;stripes</code> <i>Number</i> <code>&#8211;stripesize</code> <i>Size</i>] <i>VG</i> [<i>PVs</i>] </p>
+<p> <code>lvcreate --type raid4</code> [<code>--stripes</code> <i>Number</i> <code>--stripesize</code> <i>Size</i>] <i>VG</i> [<i>PVs</i>] </p>
 <dl>
-<dt> <code>&#8211;stripes</code></dt>
+<dt> <code>--stripes</code></dt>
 <dd>specifies the number of devices to use for LV data. This does not include the extra device lvm adds for storing parity blocks. A raid4 LV with <i>Number</i> stripes requires <i>Number</i>+1 devices. <i>Number</i> must be 2 or more. </dd>
-<dt> <code>&#8211;stripesize</code></dt>
+<dt> <code>--stripesize</code></dt>
 <dd>specifies the size of each stripe in kilobytes. This is the amount of data that is written to one device before moving to the next.</dd></dl>
 <p> <i>PVs</i> specifies the devices to use. If not specified, lvm will choose <i>Number</i>+1 separate devices. </p>
 <p> raid4 is called non-rotating parity because the parity blocks are always stored on the same device.</p>
 <h3>raid5</h3>
 <p>raid5 is a form of striping that uses an extra device for storing parity blocks. LV data and parity blocks are stored on each device, typically in a rotating pattern for performance reasons. The LV data remains available if one device fails. The parity is used to recalculate data that is lost from a single device. The minimum number of devices required is 3 (unless converting from 2 legged raid1 to reshape to more stripes; see reshaping). </p>
-<p> <code>lvcreate &#8211;type raid5</code> [<code>&#8211;stripes</code> <i>Number</i> <code>&#8211;stripesize</code> <i>Size</i>] <i>VG</i> [<i>PVs</i>] </p>
+<p> <code>lvcreate --type raid5</code> [<code>--stripes</code> <i>Number</i> <code>--stripesize</code> <i>Size</i>] <i>VG</i> [<i>PVs</i>] </p>
 <dl>
-<dt> <code>&#8211;stripes</code></dt>
+<dt> <code>--stripes</code></dt>
 <dd>specifies the number of devices to use for LV data. This does not include the extra device lvm adds for storing parity blocks. A raid5 LV with <i>Number</i> stripes requires <i>Number</i>+1 devices. <i>Number</i> must be 2 or more. </dd>
-<dt> <code>&#8211;stripesize</code></dt>
+<dt> <code>--stripesize</code></dt>
 <dd>specifies the size of each stripe in kilobytes. This is the amount of data that is written to one device before moving to the next.</dd></dl>
 <p> <i>PVs</i> specifies the devices to use. If not specified, lvm will choose <i>Number</i>+1 separate devices. </p>
 <p> raid5 is called rotating parity because the parity blocks are placed on different devices in a round-robin sequence. There are variations of raid5 with different algorithms for placing the parity blocks. The default variant is raid5_ls (raid5 left symmetric, which is a rotating parity 0 with data restart.) See <code>RAID5 variants</code> below.</p>
 <h3>raid6</h3>
 <p>raid6 is a form of striping like raid5, but uses two extra devices for parity blocks. LV data and parity blocks are stored on each device, typically in a rotating pattern for perfomramce reasons. The LV data remains available if up to two devices fail. The parity is used to recalculate data that is lost from one or two devices. The minimum number of devices required is 5. </p>
-<p> <code>lvcreate &#8211;type raid6</code> [<code>&#8211;stripes</code> <i>Number</i> <code>&#8211;stripesize</code> <i>Size</i>] <i>VG</i> [<i>PVs</i>] </p>
+<p> <code>lvcreate --type raid6</code> [<code>--stripes</code> <i>Number</i> <code>--stripesize</code> <i>Size</i>] <i>VG</i> [<i>PVs</i>] </p>
 <dl>
-<dt> <code>&#8211;stripes</code></dt>
+<dt> <code>--stripes</code></dt>
 <dd>specifies the number of devices to use for LV data. This does not include the extra two devices lvm adds for storing parity blocks. A raid6 LV with <i>Number</i> stripes requires <i>Number</i>+2 devices. <i>Number</i> must be 3 or more. </dd>
-<dt> <code>&#8211;stripesize</code></dt>
+<dt> <code>--stripesize</code></dt>
 <dd>specifies the size of each stripe in kilobytes. This is the amount of data that is written to one device before moving to the next.</dd></dl>
 <p> <i>PVs</i> specifies the devices to use. If not specified, lvm will choose <i>Number</i>+2 separate devices. </p>
 <p> Like raid5, there are variations of raid6 with different algorithms for placing the parity blocks. The default variant is raid6_zr (raid6 zero restart, aka left symmetric, which is a rotating parity 0 with data restart.) See <code>RAID6 variants</code> below.</p>
 <h3>raid10</h3>
 <p>raid10 is a combination of raid1 and raid0, striping data across mirrored devices. LV data remains available if one or more devices remains in each mirror set. The minimum number of devices required is 4. </p>
-<p> <code>lvcreate &#8211;type raid10</code></p>
+<p> <code>lvcreate --type raid10</code></p>
 <dl>
-<dd>[<code>&#8211;mirrors</code> <i>NumberMirrors</i>]<br/>
- [<code>&#8211;stripes</code> <i>NumberStripes</i> <code>&#8211;stripesize</code> <i>Size</i>]<br/>
+<dd>[<code>--mirrors</code> <i>NumberMirrors</i>]<br/>
+ [<code>--stripes</code> <i>NumberStripes</i> <code>--stripesize</code> <i>Size</i>]<br/>
  <i>VG</i> [<i>PVs</i>]</dd></dl>
 <dl>
-<dt> <code>&#8211;mirrors</code></dt>
+<dt> <code>--mirrors</code></dt>
 <dd>specifies the number of mirror images within each stripe. e.g. &#8211;mirrors 1 means there are two images of the data, the original and one mirror image. </dd>
-<dt> <code>&#8211;stripes</code></dt>
+<dt> <code>--stripes</code></dt>
 <dd>specifies the total number of devices to use in all raid1 images (not the number of raid1 devices to spread the LV across, even though that is the effective result). The number of devices in each raid1 mirror will be NumberStripes/(NumberMirrors+1), e.g. mirrors 1 and stripes 4 will stripe data across two raid1 mirrors, where each mirror is devices. </dd>
-<dt> <code>&#8211;stripesize</code></dt>
+<dt> <code>--stripesize</code></dt>
 <dd>specifies the size of each stripe in kilobytes. This is the amount of data that is written to one device before moving to the next.</dd></dl>
 <p> <i>PVs</i> specifies the devices to use. If not specified, lvm will choose the necessary devices. Devices are used to create mirrors in the order listed, e.g. for mirrors 1, stripes 2, listing PV1 PV2 PV3 PV4 results in mirrors PV1/PV2 and PV3/PV4. </p>
 <p> RAID10 is not mirroring on top of stripes, which would be RAID01, which is less tolerant of device failures.</p>
@@ -92,7 +92,7 @@ description: "lvmraid — LVM RAID"
 <p>Scrubbing is a full scan of the RAID LV requested by a user. Scrubbing can find problems that are missed by partial synchronization. </p>
 <p> Scrubbing assumes that RAID metadata and bitmaps may be inaccurate, so it verifies all RAID metadata, LV data, and parity blocks. Scrubbing can find inconsistencies caused by hardware errors or degradation. These kinds of problems may be undetected by automatic synchronization which excludes areas outside of the RAID write-intent bitmap. </p>
 <p> The command to scrub a RAID LV can operate in two different modes: </p>
-<p> <code>lvchange &#8211;syncaction</code> <code>check</code>|<code>repair</code> <i>LV</i> </p>
+<p> <code>lvchange --syncaction</code> <code>check</code>|<code>repair</code> <i>LV</i> </p>
 <dl>
 <dt> <code>check</code></dt>
 <dd>Check mode is read-only and only detects inconsistent areas in the RAID LV, it does not correct them. </dd>
@@ -101,12 +101,10 @@ description: "lvmraid — LVM RAID"
 </dl>
 <p> Scrubbing can consume a lot of bandwidth and slow down application I/O on the RAID LV. To control the I/O rate used for scrubbing, use: </p>
 <dl>
-<dt> <code>&#8211;maxrecoveryrate</code> <i>Size</i>[k|UNIT]</dt>
-<dd>
-</dd><dd>Sets the maximum recovery rate for a RAID LV. <i>Size</i> is specified as an amount per second for each device in the array. If no suffix is given, then KiB/sec/device is used. Setting the recovery rate to <code>0</code> means it will be unbounded. </dd>
-<dt> <code>&#8211;minrecoveryrate</code> <i>Size</i>[k|UNIT]</dt>
-<dd>
-</dd><dd>Sets the minimum recovery rate for a RAID LV. <i>Size</i> is specified as an amount per second for each device in the array. If no suffix is given, then KiB/sec/device is used. Setting the recovery rate to <code>0</code> means it will be unbounded. </dd>
+<dt> <code>--maxrecoveryrate</code> <i>Size</i>[k|UNIT]</dt>
+<dd>Sets the maximum recovery rate for a RAID LV. <i>Size</i> is specified as an amount per second for each device in the array. If no suffix is given, then KiB/sec/device is used. Setting the recovery rate to <code>0</code> means it will be unbounded. </dd>
+<dt> <code>--minrecoveryrate</code> <i>Size</i>[k|UNIT]</dt>
+<dd>Sets the minimum recovery rate for a RAID LV. <i>Size</i> is specified as an amount per second for each device in the array. If no suffix is given, then KiB/sec/device is used. Setting the recovery rate to <code>0</code> means it will be unbounded. </dd>
 </dl>
 <p> To display the current scrubbing in progress on an LV, including the syncaction mode and percent complete, run: </p>
 <p> <code>lvs -a -o name,raid_sync_action,sync_percent</code> </p>
@@ -240,10 +238,10 @@ description: "lvmraid — LVM RAID"
  See <code>Scrubbing</code>. </p>
 <p> Most commands will also print a warning if a device is missing, e.g. </p>
 <pre>WARNING: Device for PV uItL3Z-wBME-DQy0-... not found or rejected ...</pre>
-<p>This warning will go away if the device returns or is removed from the VG (see <code>vgreduce &#8211;removemissing</code>).</p>
+<p>This warning will go away if the device returns or is removed from the VG (see <code>vgreduce --removemissing</code>).</p>
 <h3>Activating an LV with missing devices</h3>
 <p>A RAID LV that is missing devices may be activated or not, depending on the &quot;activation mode&quot; used in lvchange: </p>
-<p> <code>lvchange -ay &#8211;activationmode</code> <code>complete</code>|<code>degraded</code>|<code>partial</code> <i>LV</i> </p>
+<p> <code>lvchange -ay --activationmode</code> <code>complete</code>|<code>degraded</code>|<code>partial</code> <i>LV</i> </p>
 <p> <code>complete</code><br/>
  The LV is only activated if all devices are present. </p>
 <p> <code>degraded</code><br/>
@@ -256,13 +254,13 @@ description: "lvmraid — LVM RAID"
 <pre>lvmconfig --type default activation/activation_mode</pre>
 <h3>Replacing Devices</h3>
 <p>Devices in a RAID LV can be replaced by other devices in the VG. When replacing devices that are no longer visible on the system, use lvconvert &#8211;repair. When replacing devices that are still visible, use lvconvert &#8211;replace. The repair command will attempt to restore the same number of data LVs that were previously in the LV. The replace option can be repeated to replace multiple PVs. Replacement devices can be optionally listed with either option. </p>
-<p> <code>lvconvert &#8211;repair</code> <i>LV</i> [<i>NewPVs</i>] </p>
-<p> <code>lvconvert &#8211;replace</code> <i>OldPV</i> <i>LV</i> [<i>NewPV</i>] </p>
-<p> <code>lvconvert</code> <code>&#8211;replace</code> <i>OldPV1</i> <code>&#8211;replace</code> <i>OldPV2</i> <i>LV</i> [<i>NewPVs</i>] </p>
+<p> <code>lvconvert --repair</code> <i>LV</i> [<i>NewPVs</i>] </p>
+<p> <code>lvconvert --replace</code> <i>OldPV</i> <i>LV</i> [<i>NewPV</i>] </p>
+<p> <code>lvconvert</code> <code>--replace</code> <i>OldPV1</i> <code>--replace</code> <i>OldPV2</i> <i>LV</i> [<i>NewPVs</i>] </p>
 <p> New devices require synchronization with existing devices, see <code>Synchronization</code>.</p>
 <h3>Refreshing an LV</h3>
 <p>Refreshing a RAID LV clears any transient device failures (device was temporarily disconnected) and returns the LV to its fully redundant mode. Restoring a device will usually require at least partial synchronization (see <code>Synchronization</code>). Failure to clear a transient failure results in the RAID LV operating in degraded mode until it is reactivated. Use the lvchange command to refresh an LV: </p>
-<p> <code>lvchange &#8211;refresh</code> <i>LV</i> </p>
+<p> <code>lvchange --refresh</code> <i>LV</i> </p>
 <pre># lvs -o name,vgname,segtype,attr,size vg
  LV VG Type Attr LSize
  lv vg raid1 Rwi-a-r-r- 100.00g
@@ -279,23 +277,23 @@ description: "lvmraid — LVM RAID"
 <p> <code>allocate</code><br/>
  dmeventd automatically attempts to repair the LV using spare devices in the VG. Note that even a transient failure is treated as a permanent failure under this setting. A new device is allocated and full synchronization is started. </p>
 <p> The specific command run by dmeventd to warn or repair is:<br/>
- <code>lvconvert &#8211;repair &#8211;use-policies</code> <i>LV</i></p>
+ <code>lvconvert --repair --use-policies</code> <i>LV</i></p>
 <h3>Corrupted Data</h3>
 <p>Data on a device can be corrupted due to hardware errors without the device ever being disconnected or there being any fault in the software. This should be rare, and can be detected (see <code>Scrubbing</code>).</p>
 <h3>Rebuild specific PVs</h3>
 <p>If specific PVs in a RAID LV are known to have corrupt data, the data on those PVs can be reconstructed with: </p>
-<p> <code>lvchange &#8211;rebuild</code> <i>PV</i> <i>LV</i> </p>
+<p> <code>lvchange --rebuild</code> <i>PV</i> <i>LV</i> </p>
 <p> The rebuild option can be repeated with different PVs to replace the data on multiple PVs.</p>
 <h2>Monitoring</h2>
 <p>When a RAID LV is activated the <code><a href="/docs/linux/man/8-dmeventd/">dmeventd</a></code>(8) process is started to monitor the health of the LV. Various events detected in the kernel can cause a notification to be sent from device-mapper to the monitoring process, including device failures and synchronization completion (e.g. for initialization or scrubbing). </p>
 <p> The LVM configuration file contains options that affect how the monitoring process will respond to failure events (e.g. raid_fault_policy). It is possible to turn on and off monitoring with lvchange, but it is not recommended to turn this off unless you have a thorough knowledge of the consequences.</p>
 <h2>Configuration Options</h2>
 <p>There are a number of options in the LVM configuration file that affect the behavior of RAID LVs. The tunable options are listed below. A detailed description of each can be found in the LVM configuration file itself. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mirror_segtype_default </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;raid10_segtype_default </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;raid_region_size </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;raid_fault_policy </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;activation_mode</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mirror_segtype_default </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raid10_segtype_default </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raid_region_size </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raid_fault_policy </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;activation_mode</p>
 <h2>RAID1 Tuning</h2>
 <p>A RAID1 LV can be tuned so that certain devices are avoided for reading while all devices are still written to. </p>
 <p> <code>lvchange</code> <code>&#8212;</code>[<code>raid</code>]<code>writemostly</code> <i>PV</i>[<code>:y</code>|<code>n</code>|<code>t</code>] <i>LV</i> </p>
@@ -311,19 +309,17 @@ description: "lvmraid — LVM RAID"
 <p> When write behind is not configured, or set to 0, all LV writes are synchronous.</p>
 <h2>RAID Takeover</h2>
 <p>RAID takeover is converting a RAID LV from one RAID level to another, e.g. raid5 to raid6. Changing the RAID level is usually done to increase or decrease resilience to device failures or to restripe LVs. This is done using lvconvert and specifying the new RAID level as the LV type: </p>
-<p> <code>lvconvert &#8211;type</code> <i>RaidLevel</i> <i>LV</i> [<i>PVs</i>] </p>
+<p> <code>lvconvert --type</code> <i>RaidLevel</i> <i>LV</i> [<i>PVs</i>] </p>
 <p> The most common and recommended RAID takeover conversions are: </p>
 <dl>
 <dt> <code>linear</code> to <code>raid1</code></dt>
-<dd>
-</dd><dd>Linear is a single image of LV data, and converting it to raid1 adds a mirror image which is a direct copy of the original linear image. </dd>
+<dd>Linear is a single image of LV data, and converting it to raid1 adds a mirror image which is a direct copy of the original linear image. </dd>
 <dt> <code>striped</code>/<code>raid0</code> to <code>raid4/5/6</code></dt>
-<dd>
-</dd><dd>Adding parity devices to a striped volume results in raid4/5/6. </dd>
+<dd>Adding parity devices to a striped volume results in raid4/5/6. </dd>
 </dl>
 <p> Unnatural conversions that are not recommended include converting between striped and non-striped types. This is because file systems often optimize I/O patterns based on device striping values. If those values change, it can decrease performance. </p>
 <p> Converting to a higher RAID level requires allocating new SubLVs to hold RAID metadata, and new SubLVs to hold parity blocks for LV data. Converting to a lower RAID level removes the SubLVs that are no longer needed. </p>
-<p> Conversion often requires full synchronization of the RAID LV (see <code>Synchronization</code>). Converting to RAID1 requires copying all LV data blocks to N new images on new devices. Converting to a parity RAID level requires reading all LV data blocks, calculating parity, and writing the new parity blocks. Synchronization can take a long time depending on the throughpout of the devices used and the size of the RaidLV. It can degrade performance (rate controls also apply to conversion; see <code>&#8211;minrecoveryrate</code> and <code>&#8211;maxrecoveryrate</code>.) </p>
+<p> Conversion often requires full synchronization of the RAID LV (see <code>Synchronization</code>). Converting to RAID1 requires copying all LV data blocks to N new images on new devices. Converting to a parity RAID level requires reading all LV data blocks, calculating parity, and writing the new parity blocks. Synchronization can take a long time depending on the throughpout of the devices used and the size of the RaidLV. It can degrade performance (rate controls also apply to conversion; see <code>--minrecoveryrate</code> and <code>--maxrecoveryrate</code>.) </p>
 <p> Warning: though it is possible to create <code>striped</code> LVs with up to 128 stripes, a maximum of 64 stripes can be converted to <code>raid0</code>, 63 to <code>raid4/5</code> and 62 to <code>raid6</code> because of the added parity SubLVs. A <code>striped</code> LV with a maximum of 32 stripes can be converted to <code>raid10</code>. </p>
 <p> The following takeover conversions are currently possible: </p>
 <dl>
@@ -804,7 +800,7 @@ Are you sure you want to convert raid6_nr LV vg/lv? [y/n]: y
  /dev/sdhu(1)</pre>
 <p>Reversing these steps will convert a given striped LV to linear. </p>
 <p> Mind the facts that stripes are removed thus the capacity of the RaidLV will shrink and that changing the RaidLV layout will influence its performance. </p>
-<p> &quot;lvconvert &#8211;stripes 1 vg/lv&quot; for converting to 1 stripe will inform upfront about the reduced size to allow for resizing the content or growing the RaidLV before actually converting to 1 stripe. The <code>&#8211;force</code> option is needed to allow stripe removing conversions to prevent data loss. </p>
+<p> &quot;lvconvert &#8211;stripes 1 vg/lv&quot; for converting to 1 stripe will inform upfront about the reduced size to allow for resizing the content or growing the RaidLV before actually converting to 1 stripe. The <code>--force</code> option is needed to allow stripe removing conversions to prevent data loss. </p>
 <p> Of course any interim step can be the intended last one (e.g. striped-&gt; raid1).</p>
 <h2>RAID5 Variants</h2>
 <p>raid5_ls<br/>

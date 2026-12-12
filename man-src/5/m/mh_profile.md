@@ -42,7 +42,7 @@ description: "mh-profile – user profile customization for nmh message handler"
 <p> <code>mh-sequences</code>: .mh_sequences</p>
 <dl>
 <dd>The name of the file in each folder which defines public sequences. To disable the use of public sequences, leave the value portion of this entry blank. (profile, default: .mh_sequences)</dd></dl>
-<p> <code>atr-</code><i>seq</i><code>&#8211;</code><i>folder</i><code>:</code> 172 178-181 212</p>
+<p> <code>atr-</code><i>seq</i><code>--</code><i>folder</i><code>:</code> 172 178-181 212</p>
 <dl>
 <dd>Keeps track of the private sequence called &#8220;seq&#8221; in the specified folder. Private sequences are generally used for read-only folders. See the <i><a href="/docs/linux/man/5-mh-sequence/">mh-sequence</a></i>(5) man page for details about private sequences. (context, no default)</dd></dl>
 <p> <code>Editor</code>: vi</p>

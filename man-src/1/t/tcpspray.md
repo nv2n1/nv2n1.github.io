@@ -17,25 +17,25 @@ description: "tcpspray – TCP/IP bandwidth measurement tool (Discard and Echo c
 <p> The name or address of the server node must be specified. tcpspray will automatically try to use IPv6 when available. If not, or if it fails, it will fallback to IPv4. However, tcpspray4 resp. tcpspray6 only try to use IPv4 resp. IPv6. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-4</code> or <code>&#8211;ipv4</code></dt>
+<dt><code>-4</code> or <code>--ipv4</code></dt>
 <dd> Force usage of TCP over IPv4. </dd>
-<dt><code>-6</code> or <code>&#8211;ipv6</code></dt>
+<dt><code>-6</code> or <code>--ipv6</code></dt>
 <dd> Force usage of TCP over IPv6. </dd>
-<dt><code>-b block_size</code> or <code>&#8211;bsize block_size</code></dt>
+<dt><code>-b block_size</code> or <code>--bsize block_size</code></dt>
 <dd> Send block of the specified byte size (default: 1024). </dd>
-<dt><code>-d wait_81s</code> or <code>&#8211;delay wait_81s</code></dt>
+<dt><code>-d wait_81s</code> or <code>--delay wait_81s</code></dt>
 <dd> Waits for the given amount of microseconds after any given was sent before attempting to send the next one. There is no delay by default. </dd>
-<dt><code>-e</code> or <code>&#8211;echo</code></dt>
+<dt><code>-e</code> or <code>--echo</code></dt>
 <dd> Use the Echo protocol instead of Discard. tcpspray will measure the time required to send data and receive it back, instead of simply sending it. </dd>
-<dt><code>-f filename</code> or <code>&#8211;fill filename</code></dt>
+<dt><code>-f filename</code> or <code>--fill filename</code></dt>
 <dd> Read data from the specified file to fill sent blocks with. If the file is smaller than the size of blocks, or if no file were specified, the remaining trailing bytes are all set to zero. </dd>
-<dt><code>-h</code> or <code>&#8211;help</code></dt>
+<dt><code>-h</code> or <code>--help</code></dt>
 <dd> Display some help and exit. </dd>
-<dt><code>-n block_count</code> or <code>&#8211;count block_count</code></dt>
+<dt><code>-n block_count</code> or <code>--count block_count</code></dt>
 <dd> Send the specified amount of data blocks for the measurements (default: 100). </dd>
-<dt><code>-V</code> or <code>&#8211;version</code></dt>
+<dt><code>-V</code> or <code>--version</code></dt>
 <dd> Display program version and license and exit. </dd>
-<dt><code>-v</code> or <code>&#8211;verbose</code></dt>
+<dt><code>-v</code> or <code>--verbose</code></dt>
 <dd> Display more verbose informations. In particular, tcpspray will print a dot each time a block is sent. If the Echo protocol is used (option -e), dots will be erased as data is received back. </dd>
 </dl>
 <h2>DIAGNOSTICS</h2>

@@ -4,6 +4,7 @@ name: "sdl_wasinit"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_wasinit/"
+description: "SDL_WasInit - Check which subsystems are initialized"
 ---
 
 SDL_WasInit - Check which subsystems are initialized

@@ -5,6 +5,7 @@ name: "pmload"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pmload/"
+description: "pmload - show what files a given module loads at compile time"
 ---
 
 pmload - show what files a given module loads at compile time 

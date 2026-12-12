@@ -5,6 +5,7 @@ name: "dm_date"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dm_date/"
+description: "dm_date - print out the system date and time"
 ---
 
 dm_date - print out the system date and time 

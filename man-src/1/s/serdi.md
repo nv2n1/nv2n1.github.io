@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-serdi/"
 description: "serdi – Read and write RDF syntax"
 ---
 
-<p> <code>serdi &#8211; Read and write RDF syntax</code></p>
+<p> <code>serdi -- Read and write RDF syntax</code></p>
 <h2>SYNOPSIS</h2>
 <p> serdi [OPTION]&#8230; INPUT BASE_URI </p>
 <h2>OPTIONS</h2>

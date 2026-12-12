@@ -14,8 +14,7 @@ description: "DECLARE_KFIFO – macro to declare a fifo object"
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>name of the declared fifo</dd></dl>
+<dd>name of the declared fifo</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>type of the fifo elements</dd></dl>

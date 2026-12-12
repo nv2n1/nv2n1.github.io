@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-bson_utf8_validate/"
 description: "bson_utf8_validate() – Validates that the content within utf8 is valid UTF-8. If allow_null is true, then embedded NULL bytes are allowed ( )."
 ---
 
-<p> bson_utf8_validate() - Validates that the content within utf8 is valid UTF-8. If allow_null is true, then embedded NULL bytes are allowed (&nbsp;<wbr>).  </p>
+<p> bson_utf8_validate() - Validates that the content within utf8 is valid UTF-8. If allow_null is true, then embedded NULL bytes are allowed (&nbsp;).  </p>
 <h2>SYNOPSIS</h2>
 <pre><code>bool
 bson_utf8_validate (const char *utf8,

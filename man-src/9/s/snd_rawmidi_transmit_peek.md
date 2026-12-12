@@ -13,8 +13,7 @@ description: "snd_rawmidi_transmit_peek – copy data from the internal buffer"
 <h2>Arguments</h2>
 <p><i>substream</i></p>
 <dl>
-<dd>
-</dd><dd>the rawmidi substream</dd></dl>
+<dd>the rawmidi substream</dd></dl>
 <p> <i>buffer</i></p>
 <dl>
 <dd>the buffer pointer</dd></dl>

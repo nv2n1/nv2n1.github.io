@@ -4,6 +4,7 @@ name: "stdwmemcmp"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdwmemcmp/"
+description: "std::wmemcmp - std::wmemcmp"
 ---
 
 std::wmemcmp - std::wmemcmp
@@ -65,15 +66,15 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;αβγ precedes αβδ in lexicographical order 
-&nbsp;<wbr>&nbsp;αβδ follows αβγ in lexicographical order 
-&nbsp;<wbr>&nbsp;αβγ compares equal to αβγ in lexicographical order
+&nbsp;&nbsp;αβγ precedes αβδ in lexicographical order 
+&nbsp;&nbsp;αβδ follows αβγ in lexicographical order 
+&nbsp;&nbsp;αβγ compares equal to αβγ in lexicographical order
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares two wide strings 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares two wide strings 
 wcscmp <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares two buffers 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares two buffers 
 memcmp <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares a certain amount of characters from two wide strings 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares a certain amount of characters from two wide strings 
 wcsncmp <i>(function)</i> 

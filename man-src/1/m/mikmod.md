@@ -18,137 +18,115 @@ description: "mikmod – play soundtracker etc. modules on a Unix machine."
 <h2>OUTPUT OPTIONS</h2>
 <dl>
 <dt><code>-d </code><i>n</i></dt>
-<dd>
-</dd><dt><code>&#8211;driver </code><i>n</i></dt>
+<dt><code>--driver </code><i>n</i></dt>
 <dd> Use the specified device driver for output, 0 is autodetect. The default is 0. If your installed libmikmod engine is recent enough (&gt;=3.1.7), you can also specify the driver with an alias, as well as driver options separated by commas. The list and driver aliases and recognized options can be found in libmikmod&#8217;s documentation.</dd>
 <dt><code>-o[utput] </code><i>8m</i>|<i>8s</i>|<i>16m</i>|<i>16s</i></dt>
 <dd> Output settings, 8 or 16 bit in stereo or mono. The default is &quot;16s&quot;.</dd>
 <dt><code>-f </code><i>freq</i></dt>
-<dd>
-</dd><dt><code>&#8211;frequency </code><i>freq</i></dt>
+<dt><code>--frequency </code><i>freq</i></dt>
 <dd> Set mixing frequency in hertz. The default is 44100.</dd>
 <dt><code>-i</code></dt>
-<dd>
-</dd><dt><code>&#8211;interpolate</code></dt>
+<dt><code>--interpolate</code></dt>
 <dd> Use interpolated mixing. This will generally improve audio quality, at the expense of a bit more CPU usage. Note that this option alters the behaviour of software drivers only ; hardware drivers are not affected (default).</dd>
-<dt><code>&#8211;nointerpolate</code></dt>
+<dt><code>--nointerpolate</code></dt>
 <dd> Do not use interpolated mixing.</dd>
 <dt><code>-hq</code></dt>
-<dd>
-</dd><dt><code>&#8211;hqmixer</code></dt>
+<dt><code>--hqmixer</code></dt>
 <dd> Use high quality software mixer. This improves audio quality, but requires a lot more CPU power. Note that this option alters the behaviour of software drivers only ; hardware drivers are not affected.</dd>
-<dt><code>&#8211;nohqmixer</dt>
+<dt><code>--nohqmixer</dt>
 <dd> Do not use high quality software mixer (default).</dd>
 <dt>-s</code></dt>
-<dd>
-</dd><dt><code>&#8211;surround</code></dt>
+<dt><code>--surround</code></dt>
 <dd> Use surround mixing.</dd>
-<dt><code>&#8211;nosurround</code></dt>
+<dt><code>--nosurround</code></dt>
 <dd> Do not use surround mixing (default).</dd>
 <dt><code>-r </code><i>n</i></dt>
-<dd>
-</dd><dt><code>&#8211;reverb </code><i>n</i></dt>
+<dt><code>--reverb </code><i>n</i></dt>
 <dd> Sets reverb amount from 0 (no reverb) to 15 (max reverb). The default is 0 (no reverb). </dd>
 </dl>
 <h2>PLAYBACK OPTIONS</h2>
 <dl>
 <dt><code>-v </code><i>volume</i></dt>
-<dd>
-</dd><dt><code>&#8211;volume </code><i>volume</i></dt>
+<dt><code>--volume </code><i>volume</i></dt>
 <dd> Set volume from 0% (silence) to 100%. The default is 100%.</dd>
 <dt><code>-F</code></dt>
-<dd>
-</dd><dt><code>&#8211;fadeout</code></dt>
+<dt><code>--fadeout</code></dt>
 <dd> Fade out the volume during the last pattern of each module.</dd>
-<dt><code>&#8211;nofadeout</code></dt>
+<dt><code>--nofadeout</code></dt>
 <dd> Do not fade out the volume during the last pattern of each module (default).</dd>
 <dt><code>-l</code></dt>
-<dd>
-</dd><dt><code>&#8211;loops</code></dt>
+<dt><code>--loops</code></dt>
 <dd> Enable in-module backwards loops.</dd>
-<dt><code>&#8211;noloops</code></dt>
+<dt><code>--noloops</code></dt>
 <dd> Disable in-module backwards loops (default).</dd>
 <dt><code>-a</code></dt>
-<dd>
-</dd><dt><code>&#8211;panning</code></dt>
+<dt><code>--panning</code></dt>
 <dd> Process panning effects (default). This should be disabled (using &#8211;nopanning) for very old demo modules which use the panning effects for synchronization purposes.</dd>
-<dt><code>&#8211;nopanning</code></dt>
+<dt><code>--nopanning</code></dt>
 <dd> Do not process panning effects.</dd>
 <dt><code>-x</code></dt>
-<dd>
-</dd><dt><code>&#8211;protracker</code></dt>
+<dt><code>--protracker</code></dt>
 <dd> Enable protracker extended speed effect (default). This should be disabled (using &#8211;noprotracker) for very old demo modules which use the extended speed effect for synchronization purposes.</dd>
-<dt><code>&#8211;noprotracker</code></dt>
+<dt><code>--noprotracker</code></dt>
 <dd> Disable protracker extended speed effect. </dd>
 </dl>
 <h2>LOADING OPTIONS</h2>
 <dl>
 <dt><code>-y </code><i>dir</i></dt>
-<dd>
-</dd><dt><code>&#8211;directory </code><i>dir</i></dt>
+<dt><code>--directory </code><i>dir</i></dt>
 <dd> Scan directory recursively for modules.</dd>
 <dt><code>-c</code></dt>
-<dd>
-</dd><dt><code>&#8211;curious</code></dt>
+<dt><code>--curious</code></dt>
 <dd> Look for hidden patterns in module. Most modules don&#8217;t have hidden patterns, but you can find &quot;bonus&quot; patterns (or just silence) in some modules.</dd>
-<dt><code>&#8211;nocurious</code></dt>
+<dt><code>--nocurious</code></dt>
 <dd> Do not look for hidden patterns in module (default).</dd>
 <dt><code>-p </code><i>n</i></dt>
-<dd>
-</dd><dt><code>&#8211;playmode </code><i>n</i></dt>
+<dt><code>--playmode </code><i>n</i></dt>
 <dd> Playlist mode. The allowed values here are 1, to loop the current module; 2, to play the whole playlist repeatedly; 4, to shuffle the list before playing, and 8, to play the whole list randomly. The default is 2.</dd>
 <dt><code>-t</code></dt>
-<dd>
-</dd><dt><code>&#8211;tolerant</code></dt>
+<dt><code>--tolerant</code></dt>
 <dd> Don&#8217;t halt MikMod if a module cannot be read or is an unknown format (default).</dd>
-<dt><code>&#8211;notolerant</code></dt>
+<dt><code>--notolerant</code></dt>
 <dd> Halt MikMod if a module cannot be read or is an unknown format. </dd>
 </dl>
 <h2>SCHEDULING OPTIONS</h2>
 <p> The following options need root privileges (or a setuid root binary), and don&#8217;t work under all systems.</p>
 <dl>
 <dt><code>-s</code></dt>
-<dd>
-</dd><dt><code>&#8211;renice</code></dt>
+<dt><code>--renice</code></dt>
 <dd> Renice to -20 if possible to gain more CPU priority. This option is only available under FreeBSD, Linux, NetBSD, OpenBSD and OS/2.</dd>
-<dt><code>&#8211;norenice</code></dt>
+<dt><code>--norenice</code></dt>
 <dd> Do not renice to -20 (default).</dd>
 <dt><code>-S</code></dt>
-<dd>
-</dd><dt><code>&#8211;realtime</code></dt>
+<dt><code>--realtime</code></dt>
 <dd> Reschedule mikmod to gain real-time priority (and thus more CPU time). <code>DANGEROUS! USE WITH CAUTION!</code> This option is only available under FreeBSD, Linux and OS/2.</dd>
-<dt><code>&#8211;norealtime</code></dt>
+<dt><code>--norealtime</code></dt>
 <dd> Do not reschedule MikMod to gain real-time priority (default). </dd>
 </dl>
 <h2>DISPLAY OPTIONS</h2>
 <dl>
 <dt><code>-q</code></dt>
-<dd>
-</dd><dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Quiet mode. Disables interactive commands and displays only errors. </dd>
 </dl>
 <h2>INFORMATION OPTIONS</h2>
 <dl>
 <dt><code>-n</code></dt>
-<dd>
-</dd><dt><code>&#8211;information</code></dt>
+<dt><code>--information</code></dt>
 <dd> Display the list of the known drivers and module loaders.</dd>
 <dt><code>-N </code><i>n</i></dt>
-<dd>
-</dd><dt><code>&#8211;drvinfo </code><i>n</i></dt>
+<dt><code>--drvinfo </code><i>n</i></dt>
 <dd> Display information about a specific driver.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display MikMod version.</dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display a summary of the options. </dd>
 </dl>
 <h2>CONFIGURATION OPTION</h2>
 <dl>
-<dt><code>&#8211;norc</code></dt>
+<dt><code>--norc</code></dt>
 <dd> Do not parse the $HOME/.mikmodrc configuration file. This file contains your default settings, so that you don&#8217;t have to specify them each time you run MikMod. The file is read when you run MikMod and updated on exit. Using this option prevents MikMod from accessing this file. </dd>
 </dl>
 <h2>RUNTIME COMMANDS</h2>
@@ -174,7 +152,7 @@ description: "mikmod – play soundtracker etc. modules on a Unix machine."
 <dd> Decrease volume.</dd>
 <dt><code>&gt;</code></dt>
 <dd> Increase volume.</dd>
-<dt><code>&#8211;</code>, <code>Left</code></dt>
+<dt><code>--</code>, <code>Left</code></dt>
 <dd> Restart current pattern / skip to previous pattern.</dd>
 <dt><code>+</code>, <code>Right</code></dt>
 <dd> Skip to next pattern in current module.</dd>
@@ -322,4 +300,4 @@ description: "mikmod – play soundtracker etc. modules on a Unix machine."
 <p> <i>MikMod</i> is the result of the work of many people, including: Jean-Paul Mikkers, Jake Stine, Miodrag Vallat, Frank Loemker, Andrew Zabolotny, Raphael Assenat, Steve McIntyre, Peter Amstutz, &quot;MenTaLguY&quot;, Dimitri Boldyrev, Shlomi Fish, Stefan Tibus, Tinic Urou. A full list of people having worked on libmikmod and MikMod is displayed when MikMod starts. </p>
 <h2>LOCATING NEWER VERSIONS&#8230;</h2>
 <p> The official MikMod and libmikmod home page is located on<br/>
-&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://mikmod.raphnet.net">http://mikmod.raphnet.net</a> </p>
+&nbsp;&nbsp;<a rel="nofollow" href="http://mikmod.raphnet.net">http://mikmod.raphnet.net</a> </p>

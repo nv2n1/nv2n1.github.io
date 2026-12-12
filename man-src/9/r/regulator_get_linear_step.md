@@ -13,8 +13,7 @@ description: "regulator_get_linear_step – return the voltage step size between
 <h2>Arguments</h2>
 <p><i>regulator</i></p>
 <dl>
-<dd>
-</dd><dd>regulator source</dd></dl>
+<dd>regulator source</dd></dl>
 <h2>Description</h2>
 <p>Returns the voltage step size between VSEL values for linear regulators, or return 0 if the regulator isn&#8217;t a linear regulator.</p>
 <h2>Authors</h2>
@@ -23,7 +22,7 @@ description: "regulator_get_linear_step – return the voltage step size between
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

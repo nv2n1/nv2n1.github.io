@@ -24,7 +24,7 @@ description: "ilaprec.f –"
  ILAPREC returns an INTEGER. If ILAPREC &lt; 0, then the input is not a
  character indicating a supported intermediate precision. Otherwise
  ILAPREC returns the constant value corresponding to PREC.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

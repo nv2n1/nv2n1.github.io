@@ -147,7 +147,7 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <dt>&quot;keep-alive: boolean&quot; (optional)</dt>
 <dd>enable keep-alive when connecting to this socket. Not supported for passive sockets. (Since 4.2)</dd>
 <dt>The members of &quot;InetSocketAddressBase&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 1.3 <code>UnixSocketAddress</code> (Object) Captures a socket address in the local (&#8220;Unix socket&#8221;) namespace. <code>Members:</code></p>
 <dl>
 <dt>&quot;path: string&quot;</dt>
@@ -163,13 +163,10 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <dt>&quot;type&quot;</dt>
 <dd>One of &#8220;inet&#8221;, &#8220;unix&#8221;, &#8220;vsock&#8221;, &#8220;fd&#8221;</dd>
 <dt>&quot;data: InetSocketAddress&quot; when &quot;type&quot; is &quot;inet&quot;</dt>
-<dd>
-</dd><dt>&quot;data: UnixSocketAddress&quot; when &quot;type&quot; is &quot;unix&quot;</dt>
-<dd>
-</dd><dt>&quot;data: VsockSocketAddress&quot; when &quot;type&quot; is &quot;vsock&quot;</dt>
-<dd>
-</dd><dt>&quot;data: String&quot; when &quot;type&quot; is &quot;fd&quot;</dt>
-<dd></dd></dl>
+<dt>&quot;data: UnixSocketAddress&quot; when &quot;type&quot; is &quot;unix&quot;</dt>
+<dt>&quot;data: VsockSocketAddress&quot; when &quot;type&quot; is &quot;vsock&quot;</dt>
+<dt>&quot;data: String&quot; when &quot;type&quot; is &quot;fd&quot;</dt>
+</dl>
 <p> <code>Note:</code> This type is deprecated in favor of SocketAddress. The difference between SocketAddressLegacy and SocketAddress is that the latter is a flat union rather than a simple union. Flat is nicer because it avoids nesting on the wire, i.e. that form has fewer {}. <code>Since:</code> 1.3 <code>SocketAddressType</code> (Enum) Available SocketAddress types <code>Values:</code></p>
 <dl>
 <dt>&quot;inet&quot;</dt>
@@ -185,13 +182,10 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <dt>&quot;type: SocketAddressType&quot;</dt>
 <dd>Transport type</dd>
 <dt>The members of &quot;InetSocketAddress&quot; when &quot;type&quot; is &quot;inet&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;UnixSocketAddress&quot; when &quot;type&quot; is &quot;unix&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;VsockSocketAddress&quot; when &quot;type&quot; is &quot;vsock&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;String&quot; when &quot;type&quot; is &quot;fd&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;UnixSocketAddress&quot; when &quot;type&quot; is &quot;unix&quot;</dt>
+<dt>The members of &quot;VsockSocketAddress&quot; when &quot;type&quot; is &quot;vsock&quot;</dt>
+<dt>The members of &quot;String&quot; when &quot;type&quot; is &quot;fd&quot;</dt>
+</dl>
 <p> <code>Since:</code> 2.9</p>
 <h3>VM run state</h3>
 <p><code>RunState</code> (Enum) An enumeration of VM run states. <code>Values:</code></p>
@@ -360,9 +354,8 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <dt>&quot;type: GuestPanicInformationType&quot;</dt>
 <dd>Crash type that defines the hypervisor specific information</dd>
 <dt>The members of &quot;GuestPanicInformationHyperV&quot; when &quot;type&quot; is &quot;hyper-v&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;GuestPanicInformationS390&quot; when &quot;type&quot; is &quot;s390&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;GuestPanicInformationS390&quot; when &quot;type&quot; is &quot;s390&quot;</dt>
+</dl>
 <p> <code>Since:</code> 2.9 <code>GuestPanicInformationHyperV</code> (Object) Hyper-V specific guest panic information (HV crash MSRs) <code>Members:</code></p>
 <dl>
 <dt>&quot;arg1: int&quot;</dt>
@@ -504,23 +497,19 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <dt>&quot;iter-time: int&quot; (optional)</dt>
 <dd>number of milliseconds to spend in PBKDF passphrase processing. Currently defaults to 2000. (since 2.8)</dd>
 <dt>The members of &quot;QCryptoBlockOptionsLUKS&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.6 <code>QCryptoBlockOpenOptions</code> (Object) The options that are available for all encryption formats when opening an existing volume <code>Members:</code></p>
 <dl>
 <dt>The members of &quot;QCryptoBlockOptionsBase&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;QCryptoBlockOptionsQCow&quot; when &quot;format&quot; is &quot;qcow&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;QCryptoBlockOptionsLUKS&quot; when &quot;format&quot; is &quot;luks&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;QCryptoBlockOptionsQCow&quot; when &quot;format&quot; is &quot;qcow&quot;</dt>
+<dt>The members of &quot;QCryptoBlockOptionsLUKS&quot; when &quot;format&quot; is &quot;luks&quot;</dt>
+</dl>
 <p> <code>Since:</code> 2.6 <code>QCryptoBlockCreateOptions</code> (Object) The options that are available for all encryption formats when initializing a new volume <code>Members:</code></p>
 <dl>
 <dt>The members of &quot;QCryptoBlockOptionsBase&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;QCryptoBlockOptionsQCow&quot; when &quot;format&quot; is &quot;qcow&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;QCryptoBlockCreateOptionsLUKS&quot; when &quot;format&quot; is &quot;luks&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;QCryptoBlockOptionsQCow&quot; when &quot;format&quot; is &quot;qcow&quot;</dt>
+<dt>The members of &quot;QCryptoBlockCreateOptionsLUKS&quot; when &quot;format&quot; is &quot;luks&quot;</dt>
+</dl>
 <p> <code>Since:</code> 2.6 <code>QCryptoBlockInfoBase</code> (Object) The common information that applies to all full disk encryption formats <code>Members:</code></p>
 <dl>
 <dt>&quot;format: QCryptoBlockFormat&quot;</dt>
@@ -558,9 +547,8 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <p> <code>Since:</code> 2.7 <code>QCryptoBlockInfo</code> (Object) Information about the block encryption options <code>Members:</code></p>
 <dl>
 <dt>The members of &quot;QCryptoBlockInfoBase&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;QCryptoBlockInfoLUKS&quot; when &quot;format&quot; is &quot;luks&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;QCryptoBlockInfoLUKS&quot; when &quot;format&quot; is &quot;luks&quot;</dt>
+</dl>
 <p> <code>Since:</code> 2.7</p>
 <h3>Block devices</h3>
 <p><i>Block core (</i><i>VM</i><i> unrelated)</i> <i>Background jobs</i> <code>JobType</code> (Enum) Type of a background job. <code>Values:</code></p>
@@ -682,9 +670,8 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <p> <code>Since:</code> 2.10 <code>ImageInfoSpecificQCow2Encryption</code> (Object) <code>Members:</code></p>
 <dl>
 <dt>The members of &quot;ImageInfoSpecificQCow2EncryptionBase&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;QCryptoBlockInfoLUKS&quot; when &quot;format&quot; is &quot;luks&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;QCryptoBlockInfoLUKS&quot; when &quot;format&quot; is &quot;luks&quot;</dt>
+</dl>
 <p> <code>Since:</code> 2.10 <code>ImageInfoSpecificQCow2</code> (Object) <code>Members:</code></p>
 <dl>
 <dt>&quot;compat: string&quot;</dt>
@@ -718,11 +705,9 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <dt>&quot;type&quot;</dt>
 <dd>One of &#8220;qcow2&#8221;, &#8220;vmdk&#8221;, &#8220;luks&#8221;</dd>
 <dt>&quot;data: ImageInfoSpecificQCow2&quot; when &quot;type&quot; is &quot;qcow2&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ImageInfoSpecificVmdk&quot; when &quot;type&quot; is &quot;vmdk&quot;</dt>
-<dd>
-</dd><dt>&quot;data: QCryptoBlockInfoLUKS&quot; when &quot;type&quot; is &quot;luks&quot;</dt>
-<dd></dd></dl>
+<dt>&quot;data: ImageInfoSpecificVmdk&quot; when &quot;type&quot; is &quot;vmdk&quot;</dt>
+<dt>&quot;data: QCryptoBlockInfoLUKS&quot; when &quot;type&quot; is &quot;luks&quot;</dt>
+</dl>
 <p> <code>Since:</code> 1.7 <code>ImageInfo</code> (Object) Information about a QEMU image file <code>Members:</code></p>
 <dl>
 <dt>&quot;filename: string&quot;</dt>
@@ -1197,9 +1182,8 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <dt>&quot;driver: BlockdevDriver&quot;</dt>
 <dd>Not documented</dd>
 <dt>The members of &quot;BlockStatsSpecificFile&quot; when &quot;driver&quot; is &quot;file&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;BlockStatsSpecificFile&quot; when &quot;driver&quot; is &quot;host_device&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;BlockStatsSpecificFile&quot; when &quot;driver&quot; is &quot;host_device&quot;</dt>
+</dl>
 <p> <code>Since:</code> 4.2 <code>BlockStats</code> (Object) Statistics of a virtual block device or a block backing device. <code>Members:</code></p>
 <dl>
 <dt>&quot;device: string&quot; (optional)</dt>
@@ -1451,13 +1435,13 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <dt>&quot;mode: NewImageMode&quot; (optional)</dt>
 <dd>whether and how QEMU should create a new image, default is &#8216;absolute-paths&#8217;.</dd>
 <dt>The members of &quot;BackupCommon&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 1.6 <code>BlockdevBackup</code> (Object) <code>Members:</code></p>
 <dl>
 <dt>&quot;target: string&quot;</dt>
 <dd>the device name or node-name of the backup target node.</dd>
 <dt>The members of &quot;BackupCommon&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.3 <code>blockdev-snapshot-sync</code> (Command) Takes a synchronous snapshot of a block device. For the arguments, see the documentation of BlockdevSnapshotSync. <code>Returns:</code> nothing on success If <tt>&quot;device&quot;</tt> is not a valid block device, DeviceNotFound <code>Since:</code> 0.14.0 <code>Example:</code> -&gt;{&quot;execute&quot; : &quot;blockdev-snapshot-sync&quot;,<br/>
    &quot;arguments&quot; : {&quot;device&quot; : &quot;ide-hd0&quot;,<br/>
                   &quot;snapshot-file&quot; :<br/>
@@ -2135,13 +2119,13 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <dt>&quot;key-secret: string&quot; (optional)</dt>
 <dd>the ID of a QCryptoSecret object providing the decryption key (since 2.6). Mandatory except when doing a metadata-only probe of the image.</dd>
 <dt>The members of &quot;BlockdevOptionsGenericFormat&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.9 <code>BlockdevOptionsGenericCOWFormat</code> (Object) Driver specific block device options for image format that have no option besides their data source and an optional backing file. <code>Members:</code></p>
 <dl>
 <dt>&quot;backing: BlockdevRefOrNull&quot; (optional)</dt>
 <dd>reference to or definition of the backing file block device, null disables the backing file entirely. Defaults to the backing file stored the image file.</dd>
 <dt>The members of &quot;BlockdevOptionsGenericFormat&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.9 <code>Qcow2OverlapCheckMode</code> (Enum) General overlap check modes. <code>Values:</code></p>
 <dl>
 <dt>&quot;none&quot;</dt>
@@ -2189,13 +2173,13 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <dt>&quot;format: BlockdevQcowEncryptionFormat&quot;</dt>
 <dd>Not documented</dd>
 <dt>The members of &quot;QCryptoBlockOptionsQCow&quot; when &quot;format&quot; is &quot;aes&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.10 <code>BlockdevOptionsQcow</code> (Object) Driver specific block device options for qcow. <code>Members:</code></p>
 <dl>
 <dt>&quot;encrypt: BlockdevQcowEncryption&quot; (optional)</dt>
 <dd>Image decryption options. Mandatory for encrypted images, except when doing a metadata-only probe of the image.</dd>
 <dt>The members of &quot;BlockdevOptionsGenericCOWFormat&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.10 <code>BlockdevQcow2EncryptionFormat</code> (Enum) <code>Values:</code></p>
 <dl>
 <dt>&quot;aes&quot;</dt>
@@ -2207,9 +2191,8 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <dt>&quot;format: BlockdevQcow2EncryptionFormat&quot;</dt>
 <dd>Not documented</dd>
 <dt>The members of &quot;QCryptoBlockOptionsQCow&quot; when &quot;format&quot; is &quot;aes&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;QCryptoBlockOptionsLUKS&quot; when &quot;format&quot; is &quot;luks&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;QCryptoBlockOptionsLUKS&quot; when &quot;format&quot; is &quot;luks&quot;</dt>
+</dl>
 <p> <code>Since:</code> 2.10 <code>BlockdevOptionsQcow2</code> (Object) Driver specific block device options for qcow2. <code>Members:</code></p>
 <dl>
 <dt>&quot;lazy-refcounts: boolean&quot; (optional)</dt>
@@ -2237,7 +2220,7 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <dt>&quot;data-file: BlockdevRef&quot; (optional)</dt>
 <dd>reference to or definition of the external data file. This may only be specified for images that require an external data file. If it is not specified for such an image, the data file name is loaded from the image file. (since 4.0)</dd>
 <dt>The members of &quot;BlockdevOptionsGenericCOWFormat&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.9 <code>SshHostKeyCheckMode</code> (Enum) <tt>&quot;none&quot;</tt> Don&#8217;t check the host key at all <tt>&quot;hash&quot;</tt> Compare the host key with a given hash <tt>&quot;known_hosts&quot;</tt> Check the host key against the known_hosts file <code>Values:</code></p>
 <dl>
 <dt>&quot;none&quot;</dt>
@@ -2263,7 +2246,7 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <dt>&quot;mode: SshHostKeyCheckMode&quot;</dt>
 <dd>Not documented</dd>
 <dt>The members of &quot;SshHostKeyHash&quot; when &quot;mode&quot; is &quot;hash&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.12 <code>BlockdevOptionsSsh</code> (Object) <code>Members:</code></p>
 <dl>
 <dt>&quot;server: InetSocketAddress&quot;</dt>
@@ -2567,7 +2550,7 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <dt>&quot;top-id: string&quot; (optional)</dt>
 <dd>In secondary mode, node name or device ID of the root node who owns the replication node chain. Must not be given in primary mode.</dd>
 <dt>The members of &quot;BlockdevOptionsGenericFormat&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.9 <code>If:</code> <tt>&quot;defined(CONFIG_REPLICATION)&quot;</tt> <code>NFSTransport</code> (Enum) An enumeration of NFS transport types <code>Values:</code></p>
 <dl>
 <dt>&quot;inet&quot;</dt>
@@ -2638,13 +2621,13 @@ secure way. See &quot;cookie&quot; for the format. (since 2.10)<br/>
 The members of &quot;BlockdevOptionsCurlBase&quot; <code>Since:</code> 2.9 <code>BlockdevOptionsCurlFtp</code> (Object) Driver specific block device options for FTP connections over the curl backend. URLs must start with &#8220;<a href="ftp://''.">ftp://&#8221;.</a> <code>Members:</code></p>
 <dl>
 <dt>The members of &quot;BlockdevOptionsCurlBase&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.9 <code>BlockdevOptionsCurlFtps</code> (Object) Driver specific block device options for FTPS connections over the curl backend. URLs must start with &#8220;<a href="ftps://''.">ftps://&#8221;.</a> <code>Members:</code></p>
 <dl>
 <dt>&quot;sslverify: boolean&quot; (optional)</dt>
 <dd>Whether to verify the SSL certificate&#8217;s validity (defaults to true)</dd>
 <dt>The members of &quot;BlockdevOptionsCurlBase&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.9 <code>BlockdevOptionsNbd</code> (Object) Driver specific block device options for NBD. <code>Members:</code></p>
 <dl>
 <dt>&quot;server: SocketAddress&quot;</dt>
@@ -2664,7 +2647,7 @@ The members of &quot;BlockdevOptionsCurlBase&quot; <code>Since:</code> 2.9 <code
 <dt>&quot;size: int&quot; (optional)</dt>
 <dd>the assumed size of the device</dd>
 <dt>The members of &quot;BlockdevOptionsGenericFormat&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.9 <code>BlockdevOptionsVxHS</code> (Object) Driver specific block device options for VxHS <code>Members:</code></p>
 <dl>
 <dt>&quot;vdisk-id: string&quot;</dt>
@@ -2856,7 +2839,7 @@ The members of &quot;BlockdevOptionsBlkdebug&quot; when &quot;driver&quot; is &q
 <dt>&quot;preallocation: PreallocMode&quot; (optional)</dt>
 <dd>Not documented</dd>
 <dt>The members of &quot;QCryptoBlockCreateOptionsLUKS&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.12 <code>BlockdevCreateOptionsNfs</code> (Object) Driver specific image creation options for NFS. <tt>&quot;location&quot;</tt> Where to store the new image file <tt>&quot;size&quot;</tt> Size of the virtual disk in bytes <code>Members:</code></p>
 <dl>
 <dt>&quot;location: BlockdevOptionsNfs&quot;</dt>
@@ -2996,9 +2979,8 @@ The members of &quot;BlockdevOptionsBlkdebug&quot; when &quot;driver&quot; is &q
 <dt>&quot;type: SheepdogRedundancyType&quot;</dt>
 <dd>Not documented</dd>
 <dt>The members of &quot;SheepdogRedundancyFull&quot; when &quot;type&quot; is &quot;full&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;SheepdogRedundancyErasureCoded&quot; when &quot;type&quot; is &quot;erasure-coded&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;SheepdogRedundancyErasureCoded&quot; when &quot;type&quot; is &quot;erasure-coded&quot;</dt>
+</dl>
 <p> <code>Since:</code> 2.12 <code>BlockdevCreateOptionsSheepdog</code> (Object) Driver specific image creation options for Sheepdog. <tt>&quot;location&quot;</tt> Where to store the new image file <tt>&quot;size&quot;</tt> Size of the virtual disk in bytes <tt>&quot;backing-file&quot;</tt> File name of a base image <tt>&quot;preallocation&quot;</tt> Preallocation mode for the new image (default: off; allowed values: off, full) <tt>&quot;redundancy&quot;</tt> Redundancy of the image <tt>&quot;object-size&quot;</tt> Object size of the image <code>Members:</code></p>
 <dl>
 <dt>&quot;location: BlockdevOptionsSheepdog&quot;</dt>
@@ -3068,35 +3050,21 @@ The members of &quot;BlockdevOptionsBlkdebug&quot; when &quot;driver&quot; is &q
 <dt>&quot;driver: BlockdevDriver&quot;</dt>
 <dd>Not documented</dd>
 <dt>The members of &quot;BlockdevCreateOptionsFile&quot; when &quot;driver&quot; is &quot;file&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;BlockdevCreateOptionsGluster&quot; when &quot;driver&quot; is &quot;gluster&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;BlockdevCreateOptionsLUKS&quot; when &quot;driver&quot; is &quot;luks&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;BlockdevCreateOptionsNfs&quot; when &quot;driver&quot; is &quot;nfs&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;BlockdevCreateOptionsParallels&quot; when &quot;driver&quot; is &quot;parallels&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;BlockdevCreateOptionsQcow&quot; when &quot;driver&quot; is &quot;qcow&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;BlockdevCreateOptionsQcow2&quot; when &quot;driver&quot; is &quot;qcow2&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;BlockdevCreateOptionsQed&quot; when &quot;driver&quot; is &quot;qed&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;BlockdevCreateOptionsRbd&quot; when &quot;driver&quot; is &quot;rbd&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;BlockdevCreateOptionsSheepdog&quot; when &quot;driver&quot; is &quot;sheepdog&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;BlockdevCreateOptionsSsh&quot; when &quot;driver&quot; is &quot;ssh&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;BlockdevCreateOptionsVdi&quot; when &quot;driver&quot; is &quot;vdi&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;BlockdevCreateOptionsVhdx&quot; when &quot;driver&quot; is &quot;vhdx&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;BlockdevCreateOptionsVmdk&quot; when &quot;driver&quot; is &quot;vmdk&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;BlockdevCreateOptionsVpc&quot; when &quot;driver&quot; is &quot;vpc&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;BlockdevCreateOptionsGluster&quot; when &quot;driver&quot; is &quot;gluster&quot;</dt>
+<dt>The members of &quot;BlockdevCreateOptionsLUKS&quot; when &quot;driver&quot; is &quot;luks&quot;</dt>
+<dt>The members of &quot;BlockdevCreateOptionsNfs&quot; when &quot;driver&quot; is &quot;nfs&quot;</dt>
+<dt>The members of &quot;BlockdevCreateOptionsParallels&quot; when &quot;driver&quot; is &quot;parallels&quot;</dt>
+<dt>The members of &quot;BlockdevCreateOptionsQcow&quot; when &quot;driver&quot; is &quot;qcow&quot;</dt>
+<dt>The members of &quot;BlockdevCreateOptionsQcow2&quot; when &quot;driver&quot; is &quot;qcow2&quot;</dt>
+<dt>The members of &quot;BlockdevCreateOptionsQed&quot; when &quot;driver&quot; is &quot;qed&quot;</dt>
+<dt>The members of &quot;BlockdevCreateOptionsRbd&quot; when &quot;driver&quot; is &quot;rbd&quot;</dt>
+<dt>The members of &quot;BlockdevCreateOptionsSheepdog&quot; when &quot;driver&quot; is &quot;sheepdog&quot;</dt>
+<dt>The members of &quot;BlockdevCreateOptionsSsh&quot; when &quot;driver&quot; is &quot;ssh&quot;</dt>
+<dt>The members of &quot;BlockdevCreateOptionsVdi&quot; when &quot;driver&quot; is &quot;vdi&quot;</dt>
+<dt>The members of &quot;BlockdevCreateOptionsVhdx&quot; when &quot;driver&quot; is &quot;vhdx&quot;</dt>
+<dt>The members of &quot;BlockdevCreateOptionsVmdk&quot; when &quot;driver&quot; is &quot;vmdk&quot;</dt>
+<dt>The members of &quot;BlockdevCreateOptionsVpc&quot; when &quot;driver&quot; is &quot;vpc&quot;</dt>
+</dl>
 <p> <code>Since:</code> 2.12 <code>blockdev-create</code> (Command) Starts a job to create an image format on a given node. The job is automatically finalized, but a manual job-dismiss is required. <code>Arguments:</code></p>
 <dl>
 <dt>&quot;job-id: string&quot;</dt>
@@ -3736,8 +3704,7 @@ The members of &quot;BlockdevOptionsBlkdebug&quot; when &quot;driver&quot; is &q
 <dt>&quot;format: DataFormat&quot; (optional)</dt>
 <dd>data encoding (default &#8216;utf8&#8217;).</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>base64: data must be base64 encoded text. Its binary decoding gets written.</dd>
 <dt>&#8211;</dt>
@@ -3746,7 +3713,7 @@ The members of &quot;BlockdevOptionsBlkdebug&quot; when &quot;driver&quot; is &q
 <dd>data itself is always Unicode regardless of format, like any other string.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> <code>Returns:</code> Nothing on success <code>Since:</code> 1.4 <code>Example:</code> -&gt;{&quot;execute&quot; : &quot;ringbuf-write&quot;,<br/>
    &quot;arguments&quot; : {&quot;device&quot; : &quot;foo&quot;,<br/>
@@ -3765,8 +3732,7 @@ The members of &quot;BlockdevOptionsBlkdebug&quot; when &quot;driver&quot; is &q
 <dt>&quot;format: DataFormat&quot; (optional)</dt>
 <dd>data encoding (default &#8216;utf8&#8217;).</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>base64: the data read is returned in base64 encoding.</dd>
 <dt>&#8211;</dt>
@@ -3775,7 +3741,7 @@ The members of &quot;BlockdevOptionsBlkdebug&quot; when &quot;driver&quot; is &q
 <dd>The return value is always Unicode regardless of format, like any other string.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> <code>Returns:</code> data read from the device <code>Since:</code> 1.4 <code>Example:</code> -&gt;{&quot;execute&quot; : &quot;ringbuf-read&quot;,<br/>
    &quot;arguments&quot; : {&quot;device&quot; : &quot;foo&quot;,<br/>
@@ -3798,13 +3764,13 @@ The members of &quot;BlockdevOptionsBlkdebug&quot; when &quot;driver&quot; is &q
 <dt>&quot;append: boolean&quot; (optional)</dt>
 <dd>Open the file in append mode (default false to truncate) (Since 2.6)</dd>
 <dt>The members of &quot;ChardevCommon&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 1.4 <code>ChardevHostdev</code> (Object) Configuration info for device and pipe chardevs. <code>Members:</code></p>
 <dl>
 <dt>&quot;device: string&quot;</dt>
 <dd>The name of the special file for the device, i.e. /dev/ttyS0 on Unix or COM1: on Windows</dd>
 <dt>The members of &quot;ChardevCommon&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 1.4 <code>ChardevSocket</code> (Object) Configuration info for (stream) socket chardevs. Members:</p>
 <p>&quot;addr: SocketAddressLegacy&quot;</p>
 <p>socket address to listen on (server=true)<br/>
@@ -3845,31 +3811,31 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;local: SocketAddressLegacy&quot; (optional)</dt>
 <dd>local address</dd>
 <dt>The members of &quot;ChardevCommon&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 1.5 <code>ChardevMux</code> (Object) Configuration info for mux chardevs. <code>Members:</code></p>
 <dl>
 <dt>&quot;chardev: string&quot;</dt>
 <dd>name of the base chardev.</dd>
 <dt>The members of &quot;ChardevCommon&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 1.5 <code>ChardevStdio</code> (Object) Configuration info for stdio chardevs. <code>Members:</code></p>
 <dl>
 <dt>&quot;signal: boolean&quot; (optional)</dt>
 <dd>Allow signals (such as SIGINT triggered by ^C) be delivered to qemu. Default: true in -nographic mode, false otherwise.</dd>
 <dt>The members of &quot;ChardevCommon&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 1.5 <code>ChardevSpiceChannel</code> (Object) Configuration info for spice vm channel chardevs. <code>Members:</code></p>
 <dl>
 <dt>&quot;type: string&quot;</dt>
 <dd>kind of channel (for example vdagent).</dd>
 <dt>The members of &quot;ChardevCommon&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 1.5 <code>If:</code> <tt>&quot;defined(CONFIG_SPICE)&quot;</tt> <code>ChardevSpicePort</code> (Object) Configuration info for spice port chardevs. <code>Members:</code></p>
 <dl>
 <dt>&quot;fqdn: string&quot;</dt>
 <dd>name of the channel (see docs/spice-port-fqdn.txt)</dd>
 <dt>The members of &quot;ChardevCommon&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 1.5 <code>If:</code> <tt>&quot;defined(CONFIG_SPICE)&quot;</tt> <code>ChardevVC</code> (Object) Configuration info for virtual console chardevs. <code>Members:</code></p>
 <dl>
 <dt>&quot;width: int&quot; (optional)</dt>
@@ -3881,57 +3847,38 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;rows: int&quot; (optional)</dt>
 <dd>console height, in chars</dd>
 <dt>The members of &quot;ChardevCommon&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 1.5 <code>ChardevRingbuf</code> (Object) Configuration info for ring buffer chardevs. <code>Members:</code></p>
 <dl>
 <dt>&quot;size: int&quot; (optional)</dt>
 <dd>ring buffer size, must be power of two, default is 65536</dd>
 <dt>The members of &quot;ChardevCommon&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 1.5 <code>ChardevBackend</code> (Object) Configuration info for the new chardev backend. <code>Members:</code></p>
 <dl>
 <dt>&quot;type&quot;</dt>
 <dd>One of &#8220;file&#8221;, &#8220;serial&#8221;, &#8220;parallel&#8221;, &#8220;pipe&#8221;, &#8220;socket&#8221;, &#8220;udp&#8221;, &#8220;pty&#8221;, &#8220;null&#8221;, &#8220;mux&#8221;, &#8220;msmouse&#8221;, &#8220;wctablet&#8221;, &#8220;braille&#8221;, &#8220;testdev&#8221;, &#8220;stdio&#8221;, &#8220;console&#8221;, &#8220;spicevmc&#8221;, &#8220;spiceport&#8221;, &#8220;vc&#8221;, &#8220;ringbuf&#8221;, &#8220;memory&#8221;</dd>
 <dt>&quot;data: ChardevFile&quot; when &quot;type&quot; is &quot;file&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevHostdev&quot; when &quot;type&quot; is &quot;serial&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevHostdev&quot; when &quot;type&quot; is &quot;parallel&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevHostdev&quot; when &quot;type&quot; is &quot;pipe&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevSocket&quot; when &quot;type&quot; is &quot;socket&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevUdp&quot; when &quot;type&quot; is &quot;udp&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevCommon&quot; when &quot;type&quot; is &quot;pty&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevCommon&quot; when &quot;type&quot; is &quot;null&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevMux&quot; when &quot;type&quot; is &quot;mux&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevCommon&quot; when &quot;type&quot; is &quot;msmouse&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevCommon&quot; when &quot;type&quot; is &quot;wctablet&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevCommon&quot; when &quot;type&quot; is &quot;braille&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevCommon&quot; when &quot;type&quot; is &quot;testdev&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevStdio&quot; when &quot;type&quot; is &quot;stdio&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevCommon&quot; when &quot;type&quot; is &quot;console&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevSpiceChannel&quot; when &quot;type&quot; is &quot;spicevmc&quot; (<code>If:</code> &quot;defined(CONFIG_SPICE)&quot;)</dt>
-<dd>
-</dd><dt>&quot;data: ChardevSpicePort&quot; when &quot;type&quot; is &quot;spiceport&quot; (<code>If:</code> &quot;defined(CONFIG_SPICE)&quot;)</dt>
-<dd>
-</dd><dt>&quot;data: ChardevVC&quot; when &quot;type&quot; is &quot;vc&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevRingbuf&quot; when &quot;type&quot; is &quot;ringbuf&quot;</dt>
-<dd>
-</dd><dt>&quot;data: ChardevRingbuf&quot; when &quot;type&quot; is &quot;memory&quot;</dt>
-<dd></dd></dl>
+<dt>&quot;data: ChardevHostdev&quot; when &quot;type&quot; is &quot;serial&quot;</dt>
+<dt>&quot;data: ChardevHostdev&quot; when &quot;type&quot; is &quot;parallel&quot;</dt>
+<dt>&quot;data: ChardevHostdev&quot; when &quot;type&quot; is &quot;pipe&quot;</dt>
+<dt>&quot;data: ChardevSocket&quot; when &quot;type&quot; is &quot;socket&quot;</dt>
+<dt>&quot;data: ChardevUdp&quot; when &quot;type&quot; is &quot;udp&quot;</dt>
+<dt>&quot;data: ChardevCommon&quot; when &quot;type&quot; is &quot;pty&quot;</dt>
+<dt>&quot;data: ChardevCommon&quot; when &quot;type&quot; is &quot;null&quot;</dt>
+<dt>&quot;data: ChardevMux&quot; when &quot;type&quot; is &quot;mux&quot;</dt>
+<dt>&quot;data: ChardevCommon&quot; when &quot;type&quot; is &quot;msmouse&quot;</dt>
+<dt>&quot;data: ChardevCommon&quot; when &quot;type&quot; is &quot;wctablet&quot;</dt>
+<dt>&quot;data: ChardevCommon&quot; when &quot;type&quot; is &quot;braille&quot;</dt>
+<dt>&quot;data: ChardevCommon&quot; when &quot;type&quot; is &quot;testdev&quot;</dt>
+<dt>&quot;data: ChardevStdio&quot; when &quot;type&quot; is &quot;stdio&quot;</dt>
+<dt>&quot;data: ChardevCommon&quot; when &quot;type&quot; is &quot;console&quot;</dt>
+<dt>&quot;data: ChardevSpiceChannel&quot; when &quot;type&quot; is &quot;spicevmc&quot; (<code>If:</code> &quot;defined(CONFIG_SPICE)&quot;)</dt>
+<dt>&quot;data: ChardevSpicePort&quot; when &quot;type&quot; is &quot;spiceport&quot; (<code>If:</code> &quot;defined(CONFIG_SPICE)&quot;)</dt>
+<dt>&quot;data: ChardevVC&quot; when &quot;type&quot; is &quot;vc&quot;</dt>
+<dt>&quot;data: ChardevRingbuf&quot; when &quot;type&quot; is &quot;ringbuf&quot;</dt>
+<dt>&quot;data: ChardevRingbuf&quot; when &quot;type&quot; is &quot;memory&quot;</dt>
+</dl>
 <p> <code>Since:</code> 1.4 (testdev since 2.2, wctablet since 2.9) <code>ChardevReturn</code> (Object) Return info about the chardev backend just created. <code>Members:</code></p>
 <dl>
 <dt>&quot;pty: string&quot; (optional)</dt>
@@ -4049,8 +3996,7 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;paging: boolean&quot;</dt>
 <dd>if true, do paging to get guest&#8217;s memory mapping. This allows using gdb to process the core file. IMPORTANT: this option can make QEMU allocate several gigabytes of RAM. This can happen for a large guest, or a malicious guest pretending to be large. Also, paging=true has the following limitations:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>The guest may be in a catastrophic state or can have corrupted memory, which cannot be trusted</dd>
 <dt>2.</dt>
@@ -4059,19 +4005,18 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dd>Currently only supported on i386 and x86_64.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>&quot;protocol: string&quot;</dt>
 <dd>the filename or file descriptor of the vmcore. The supported protocols are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>file: the protocol starts with &#8220;file:&#8221;, and the following string is the file&#8217;s path.</dd>
 <dt>2.</dt>
 <dd>fd: the protocol starts with &#8220;fd:&#8221;, and the following string is the fd&#8217;s name.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>&quot;detach: boolean&quot; (optional)</dt>
 <dd>if true, QMP will return immediately rather than waiting for the dump to finish. The user can track progress using &#8220;query-dump&#8221;. (since 2.6).</dd>
 <dt>&quot;begin: int&quot; (optional)</dt>
@@ -4361,25 +4306,16 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;type: NetClientDriver&quot;</dt>
 <dd>Specify the driver used for interpreting remaining arguments.</dd>
 <dt>The members of &quot;NetLegacyNicOptions&quot; when &quot;type&quot; is &quot;nic&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevUserOptions&quot; when &quot;type&quot; is &quot;user&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevTapOptions&quot; when &quot;type&quot; is &quot;tap&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevL2TPv3Options&quot; when &quot;type&quot; is &quot;l2tpv3&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevSocketOptions&quot; when &quot;type&quot; is &quot;socket&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevVdeOptions&quot; when &quot;type&quot; is &quot;vde&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevBridgeOptions&quot; when &quot;type&quot; is &quot;bridge&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevHubPortOptions&quot; when &quot;type&quot; is &quot;hubport&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevNetmapOptions&quot; when &quot;type&quot; is &quot;netmap&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevVhostUserOptions&quot; when &quot;type&quot; is &quot;vhost-user&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;NetdevUserOptions&quot; when &quot;type&quot; is &quot;user&quot;</dt>
+<dt>The members of &quot;NetdevTapOptions&quot; when &quot;type&quot; is &quot;tap&quot;</dt>
+<dt>The members of &quot;NetdevL2TPv3Options&quot; when &quot;type&quot; is &quot;l2tpv3&quot;</dt>
+<dt>The members of &quot;NetdevSocketOptions&quot; when &quot;type&quot; is &quot;socket&quot;</dt>
+<dt>The members of &quot;NetdevVdeOptions&quot; when &quot;type&quot; is &quot;vde&quot;</dt>
+<dt>The members of &quot;NetdevBridgeOptions&quot; when &quot;type&quot; is &quot;bridge&quot;</dt>
+<dt>The members of &quot;NetdevHubPortOptions&quot; when &quot;type&quot; is &quot;hubport&quot;</dt>
+<dt>The members of &quot;NetdevNetmapOptions&quot; when &quot;type&quot; is &quot;netmap&quot;</dt>
+<dt>The members of &quot;NetdevVhostUserOptions&quot; when &quot;type&quot; is &quot;vhost-user&quot;</dt>
+</dl>
 <p> <code>Since:</code> 1.2 &#8216;l2tpv3&#8217; &#8211; since 2.1 <code>NetLegacy</code> (Object) Captures the configuration of a network device; legacy. <code>Members:</code></p>
 <dl>
 <dt>&quot;id: string&quot; (optional)</dt>
@@ -4415,23 +4351,15 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;type: NetLegacyOptionsType&quot;</dt>
 <dd>Not documented</dd>
 <dt>The members of &quot;NetLegacyNicOptions&quot; when &quot;type&quot; is &quot;nic&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevUserOptions&quot; when &quot;type&quot; is &quot;user&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevTapOptions&quot; when &quot;type&quot; is &quot;tap&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevL2TPv3Options&quot; when &quot;type&quot; is &quot;l2tpv3&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevSocketOptions&quot; when &quot;type&quot; is &quot;socket&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevVdeOptions&quot; when &quot;type&quot; is &quot;vde&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevBridgeOptions&quot; when &quot;type&quot; is &quot;bridge&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevNetmapOptions&quot; when &quot;type&quot; is &quot;netmap&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NetdevVhostUserOptions&quot; when &quot;type&quot; is &quot;vhost-user&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;NetdevUserOptions&quot; when &quot;type&quot; is &quot;user&quot;</dt>
+<dt>The members of &quot;NetdevTapOptions&quot; when &quot;type&quot; is &quot;tap&quot;</dt>
+<dt>The members of &quot;NetdevL2TPv3Options&quot; when &quot;type&quot; is &quot;l2tpv3&quot;</dt>
+<dt>The members of &quot;NetdevSocketOptions&quot; when &quot;type&quot; is &quot;socket&quot;</dt>
+<dt>The members of &quot;NetdevVdeOptions&quot; when &quot;type&quot; is &quot;vde&quot;</dt>
+<dt>The members of &quot;NetdevBridgeOptions&quot; when &quot;type&quot; is &quot;bridge&quot;</dt>
+<dt>The members of &quot;NetdevNetmapOptions&quot; when &quot;type&quot; is &quot;netmap&quot;</dt>
+<dt>The members of &quot;NetdevVhostUserOptions&quot; when &quot;type&quot; is &quot;vhost-user&quot;</dt>
+</dl>
 <p> <code>Since:</code> 1.2 <code>NetFilterDirection</code> (Enum) Indicates whether a netfilter is attached to a netdev&#8217;s transmit queue or receive queue or both. <code>Values:</code></p>
 <dl>
 <dt>&quot;all&quot;</dt>
@@ -4789,9 +4717,8 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;type&quot;</dt>
 <dd>&#8216;passthrough&#8217; The configuration options for the TPM passthrough type &#8217;emulator&#8217; The configuration options for TPM emulator backend type</dd>
 <dt>&quot;data: TPMPassthroughOptions&quot; when &quot;type&quot; is &quot;passthrough&quot;</dt>
-<dd>
-</dd><dt>&quot;data: TPMEmulatorOptions&quot; when &quot;type&quot; is &quot;emulator&quot;</dt>
-<dd></dd></dl>
+<dt>&quot;data: TPMEmulatorOptions&quot; when &quot;type&quot; is &quot;emulator&quot;</dt>
+</dl>
 <p> <code>Since:</code> 1.5 <code>TPMInfo</code> (Object) Information about the TPM <code>Members:</code></p>
 <dl>
 <dt>&quot;id: string&quot;</dt>
@@ -4870,7 +4797,7 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;auth: string&quot; (optional)</dt>
 <dd>authentication method</dd>
 <dt>The members of &quot;SpiceBasicInfo&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.1 <code>If:</code> <tt>&quot;defined(CONFIG_SPICE)&quot;</tt> <code>SpiceChannel</code> (Object) Information about a SPICE client channel. <code>Members:</code></p>
 <dl>
 <dt>&quot;connection-id: int&quot;</dt>
@@ -4882,7 +4809,7 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;tls: boolean&quot;</dt>
 <dd>true if the channel is encrypted, false otherwise.</dd>
 <dt>The members of &quot;SpiceBasicInfo&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 0.14.0 <code>If:</code> <tt>&quot;defined(CONFIG_SPICE)&quot;</tt> <code>SpiceQueryMouseMode</code> (Enum) An enumeration of Spice mouse states. <code>Values:</code></p>
 <dl>
 <dt>&quot;client&quot;</dt>
@@ -5001,7 +4928,7 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;auth: string&quot; (optional)</dt>
 <dd>authentication method used for the plain (non-websocket) VNC server</dd>
 <dt>The members of &quot;VncBasicInfo&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.1 <code>If:</code> <tt>&quot;defined(CONFIG_VNC)&quot;</tt> <code>VncClientInfo</code> (Object) Information about a connected VNC client. <code>Members:</code></p>
 <dl>
 <dt>&quot;x509_dname: string&quot; (optional)</dt>
@@ -5009,7 +4936,7 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;sasl_username: string&quot; (optional)</dt>
 <dd>If SASL authentication is in use, the SASL username used for authentication.</dd>
 <dt>The members of &quot;VncBasicInfo&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 0.14.0 <code>If:</code> <tt>&quot;defined(CONFIG_VNC)&quot;</tt> <code>VncInfo</code> (Object) Information about the VNC session. <code>Members:</code></p>
 <dl>
 <dt>&quot;enabled: boolean&quot;</dt>
@@ -5071,7 +4998,7 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;vencrypt: VncVencryptSubAuth&quot; (optional)</dt>
 <dd>The vencrypt sub authentication type used by the servers, only specified in case auth == vencrypt.</dd>
 <dt>The members of &quot;VncBasicInfo&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.9 <code>If:</code> <tt>&quot;defined(CONFIG_VNC)&quot;</tt> <code>VncInfo2</code> (Object) Information about a vnc server <code>Members:</code></p>
 <dl>
 <dt>&quot;id: string&quot;</dt>
@@ -5480,9 +5407,8 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;type&quot;</dt>
 <dd>One of &#8220;number&#8221;, &#8220;qcode&#8221;</dd>
 <dt>&quot;data: int&quot; when &quot;type&quot; is &quot;number&quot;</dt>
-<dd>
-</dd><dt>&quot;data: QKeyCode&quot; when &quot;type&quot; is &quot;qcode&quot;</dt>
-<dd></dd></dl>
+<dt>&quot;data: QKeyCode&quot; when &quot;type&quot; is &quot;qcode&quot;</dt>
+</dl>
 <p> <code>Since:</code> 1.3.0 <code>send-key</code> (Command) Send keys to guest. <code>Arguments:</code></p>
 <dl>
 <dt>&quot;keys: array of KeyValue&quot;</dt>
@@ -5542,8 +5468,7 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;type&quot;</dt>
 <dd>the input type, one of:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>&#8216;key&#8217;: Input event of Keyboard</dd>
 <dt>&#8211;</dt>
@@ -5554,15 +5479,12 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dd>&#8216;abs&#8217;: Input event of absolute pointer motion</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>&quot;data: InputKeyEvent&quot; when &quot;type&quot; is &quot;key&quot;</dt>
-<dd>
-</dd><dt>&quot;data: InputBtnEvent&quot; when &quot;type&quot; is &quot;btn&quot;</dt>
-<dd>
-</dd><dt>&quot;data: InputMoveEvent&quot; when &quot;type&quot; is &quot;rel&quot;</dt>
-<dd>
-</dd><dt>&quot;data: InputMoveEvent&quot; when &quot;type&quot; is &quot;abs&quot;</dt>
-<dd></dd></dl>
+<dt>&quot;data: InputBtnEvent&quot; when &quot;type&quot; is &quot;btn&quot;</dt>
+<dt>&quot;data: InputMoveEvent&quot; when &quot;type&quot; is &quot;rel&quot;</dt>
+<dt>&quot;data: InputMoveEvent&quot; when &quot;type&quot; is &quot;abs&quot;</dt>
+</dl>
 <p> <code>Since:</code> 2.0 <code>input-send-event</code> (Command) Send input event(s) to guest. <code>Arguments:</code></p>
 <dl>
 <dt>&quot;device: string&quot; (optional)</dt>
@@ -5683,11 +5605,9 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;gl: DisplayGLMode&quot; (optional)</dt>
 <dd>Enable OpenGL support (default: off).</dd>
 <dt>The members of &quot;DisplayGTK&quot; when &quot;type&quot; is &quot;gtk&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;DisplayCurses&quot; when &quot;type&quot; is &quot;curses&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;DisplayEGLHeadless&quot; when &quot;type&quot; is &quot;egl-headless&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;DisplayCurses&quot; when &quot;type&quot; is &quot;curses&quot;</dt>
+<dt>The members of &quot;DisplayEGLHeadless&quot; when &quot;type&quot; is &quot;egl-headless&quot;</dt>
+</dl>
 <p> <code>Since:</code> 2.12 <code>query-display-options</code> (Command) Returns information about display configuration <code>Returns:</code> <tt>&quot;DisplayOptions&quot;</tt> <code>Since:</code> 3.1 <code>QAuthZListPolicy</code> (Enum) The authorization policy result <code>Values:</code></p>
 <dl>
 <dt>&quot;deny&quot;</dt>
@@ -6453,29 +6373,18 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;type&quot;</dt>
 <dd>One of &#8220;abort&#8221;, &#8220;block-dirty-bitmap-add&#8221;, &#8220;block-dirty-bitmap-remove&#8221;, &#8220;block-dirty-bitmap-clear&#8221;, &#8220;block-dirty-bitmap-enable&#8221;, &#8220;block-dirty-bitmap-disable&#8221;, &#8220;block-dirty-bitmap-merge&#8221;, &#8220;blockdev-backup&#8221;, &#8220;blockdev-snapshot&#8221;, &#8220;blockdev-snapshot-internal-sync&#8221;, &#8220;blockdev-snapshot-sync&#8221;, &#8220;drive-backup&#8221;</dd>
 <dt>&quot;data: Abort&quot; when &quot;type&quot; is &quot;abort&quot;</dt>
-<dd>
-</dd><dt>&quot;data: BlockDirtyBitmapAdd&quot; when &quot;type&quot; is &quot;block-dirty-bitmap-add&quot;</dt>
-<dd>
-</dd><dt>&quot;data: BlockDirtyBitmap&quot; when &quot;type&quot; is &quot;block-dirty-bitmap-remove&quot;</dt>
-<dd>
-</dd><dt>&quot;data: BlockDirtyBitmap&quot; when &quot;type&quot; is &quot;block-dirty-bitmap-clear&quot;</dt>
-<dd>
-</dd><dt>&quot;data: BlockDirtyBitmap&quot; when &quot;type&quot; is &quot;block-dirty-bitmap-enable&quot;</dt>
-<dd>
-</dd><dt>&quot;data: BlockDirtyBitmap&quot; when &quot;type&quot; is &quot;block-dirty-bitmap-disable&quot;</dt>
-<dd>
-</dd><dt>&quot;data: BlockDirtyBitmapMerge&quot; when &quot;type&quot; is &quot;block-dirty-bitmap-merge&quot;</dt>
-<dd>
-</dd><dt>&quot;data: BlockdevBackup&quot; when &quot;type&quot; is &quot;blockdev-backup&quot;</dt>
-<dd>
-</dd><dt>&quot;data: BlockdevSnapshot&quot; when &quot;type&quot; is &quot;blockdev-snapshot&quot;</dt>
-<dd>
-</dd><dt>&quot;data: BlockdevSnapshotInternal&quot; when &quot;type&quot; is &quot;blockdev-snapshot-internal-sync&quot;</dt>
-<dd>
-</dd><dt>&quot;data: BlockdevSnapshotSync&quot; when &quot;type&quot; is &quot;blockdev-snapshot-sync&quot;</dt>
-<dd>
-</dd><dt>&quot;data: DriveBackup&quot; when &quot;type&quot; is &quot;drive-backup&quot;</dt>
-<dd></dd></dl>
+<dt>&quot;data: BlockDirtyBitmapAdd&quot; when &quot;type&quot; is &quot;block-dirty-bitmap-add&quot;</dt>
+<dt>&quot;data: BlockDirtyBitmap&quot; when &quot;type&quot; is &quot;block-dirty-bitmap-remove&quot;</dt>
+<dt>&quot;data: BlockDirtyBitmap&quot; when &quot;type&quot; is &quot;block-dirty-bitmap-clear&quot;</dt>
+<dt>&quot;data: BlockDirtyBitmap&quot; when &quot;type&quot; is &quot;block-dirty-bitmap-enable&quot;</dt>
+<dt>&quot;data: BlockDirtyBitmap&quot; when &quot;type&quot; is &quot;block-dirty-bitmap-disable&quot;</dt>
+<dt>&quot;data: BlockDirtyBitmapMerge&quot; when &quot;type&quot; is &quot;block-dirty-bitmap-merge&quot;</dt>
+<dt>&quot;data: BlockdevBackup&quot; when &quot;type&quot; is &quot;blockdev-backup&quot;</dt>
+<dt>&quot;data: BlockdevSnapshot&quot; when &quot;type&quot; is &quot;blockdev-snapshot&quot;</dt>
+<dt>&quot;data: BlockdevSnapshotInternal&quot; when &quot;type&quot; is &quot;blockdev-snapshot-internal-sync&quot;</dt>
+<dt>&quot;data: BlockdevSnapshotSync&quot; when &quot;type&quot; is &quot;blockdev-snapshot-sync&quot;</dt>
+<dt>&quot;data: DriveBackup&quot; when &quot;type&quot; is &quot;drive-backup&quot;</dt>
+</dl>
 <p> <code>Since:</code> 1.1 <code>TransactionProperties</code> (Object) Optional arguments to modify the behavior of a Transaction. <code>Members:</code></p>
 <dl>
 <dt>&quot;completion-mode: ActionCompletionMode&quot; (optional)</dt>
@@ -6582,19 +6491,13 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;meta-type: SchemaMetaType&quot;</dt>
 <dd>the entity&#8217;s meta type, inherited from <tt>&quot;base&quot;</tt>.</dd>
 <dt>The members of &quot;SchemaInfoBuiltin&quot; when &quot;meta-type&quot; is &quot;builtin&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;SchemaInfoEnum&quot; when &quot;meta-type&quot; is &quot;enum&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;SchemaInfoArray&quot; when &quot;meta-type&quot; is &quot;array&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;SchemaInfoObject&quot; when &quot;meta-type&quot; is &quot;object&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;SchemaInfoAlternate&quot; when &quot;meta-type&quot; is &quot;alternate&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;SchemaInfoCommand&quot; when &quot;meta-type&quot; is &quot;command&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;SchemaInfoEvent&quot; when &quot;meta-type&quot; is &quot;event&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;SchemaInfoEnum&quot; when &quot;meta-type&quot; is &quot;enum&quot;</dt>
+<dt>The members of &quot;SchemaInfoArray&quot; when &quot;meta-type&quot; is &quot;array&quot;</dt>
+<dt>The members of &quot;SchemaInfoObject&quot; when &quot;meta-type&quot; is &quot;object&quot;</dt>
+<dt>The members of &quot;SchemaInfoAlternate&quot; when &quot;meta-type&quot; is &quot;alternate&quot;</dt>
+<dt>The members of &quot;SchemaInfoCommand&quot; when &quot;meta-type&quot; is &quot;command&quot;</dt>
+<dt>The members of &quot;SchemaInfoEvent&quot; when &quot;meta-type&quot; is &quot;event&quot;</dt>
+</dl>
 <p> Additional members depend on the value of <tt>&quot;meta-type&quot;</tt>. <code>Since:</code> 2.5 <code>SchemaInfoBuiltin</code> (Object) Additional SchemaInfo members for meta-type &#8216;builtin&#8217;. <code>Members:</code></p>
 <dl>
 <dt>&quot;json-type: JSONType&quot;</dt>
@@ -6919,19 +6822,13 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;arch: CpuInfoArch&quot;</dt>
 <dd>architecture of the cpu, which determines which additional fields will be listed (since 2.6)</dd>
 <dt>The members of &quot;CpuInfoX86&quot; when &quot;arch&quot; is &quot;x86&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;CpuInfoSPARC&quot; when &quot;arch&quot; is &quot;sparc&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;CpuInfoPPC&quot; when &quot;arch&quot; is &quot;ppc&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;CpuInfoMIPS&quot; when &quot;arch&quot; is &quot;mips&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;CpuInfoTricore&quot; when &quot;arch&quot; is &quot;tricore&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;CpuInfoS390&quot; when &quot;arch&quot; is &quot;s390&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;CpuInfoRISCV&quot; when &quot;arch&quot; is &quot;riscv&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;CpuInfoSPARC&quot; when &quot;arch&quot; is &quot;sparc&quot;</dt>
+<dt>The members of &quot;CpuInfoPPC&quot; when &quot;arch&quot; is &quot;ppc&quot;</dt>
+<dt>The members of &quot;CpuInfoMIPS&quot; when &quot;arch&quot; is &quot;mips&quot;</dt>
+<dt>The members of &quot;CpuInfoTricore&quot; when &quot;arch&quot; is &quot;tricore&quot;</dt>
+<dt>The members of &quot;CpuInfoS390&quot; when &quot;arch&quot; is &quot;s390&quot;</dt>
+<dt>The members of &quot;CpuInfoRISCV&quot; when &quot;arch&quot; is &quot;riscv&quot;</dt>
+</dl>
 <p> <code>Since:</code> 0.14.0 <code>Notes:</code> <tt>&quot;halted&quot;</tt> is a transient state that changes frequently. By the time the data is sent to the client, the guest may no longer be halted. <code>CpuInfoX86</code> (Object) Additional information about a virtual i386 or x86_64 CPU <code>Members:</code></p>
 <dl>
 <dt>&quot;pc: int&quot;</dt>
@@ -7011,7 +6908,7 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;target: SysEmuTarget&quot;</dt>
 <dd>the QEMU system emulation target, which determines which additional fields will be listed (since 3.0)</dd>
 <dt>The members of &quot;CpuInfoS390&quot; when &quot;target&quot; is &quot;s390x&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.12 <code>query-cpus-fast</code> (Command) Returns information about all virtual CPUs. This command does not incur a performance penalty and should be used in production instead of query-cpus. <code>Returns:</code> list of <tt>&quot;CpuInfoFast&quot;</tt> <code>Since:</code> 2.12 <code>Example:</code> -&gt;{&quot;execute&quot; : &quot;query-cpus-fast&quot;} &lt; &#8211;<br/>
 {<br/>
     &quot;return&quot; : [<br/>
@@ -7088,11 +6985,9 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;type: NumaOptionsType&quot;</dt>
 <dd>Not documented</dd>
 <dt>The members of &quot;NumaNodeOptions&quot; when &quot;type&quot; is &quot;node&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NumaDistOptions&quot; when &quot;type&quot; is &quot;dist&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;NumaCpuOptions&quot; when &quot;type&quot; is &quot;cpu&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;NumaDistOptions&quot; when &quot;type&quot; is &quot;dist&quot;</dt>
+<dt>The members of &quot;NumaCpuOptions&quot; when &quot;type&quot; is &quot;cpu&quot;</dt>
+</dl>
 <p> <code>Since:</code> 2.1 <code>NumaNodeOptions</code> (Object) Create a guest NUMA node. (for OptsVisitor) <code>Members:</code></p>
 <dl>
 <dt>&quot;nodeid: int&quot; (optional)</dt>
@@ -7146,7 +7041,7 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <p> <code>Since:</code> 2.5 <code>NumaCpuOptions</code> (Object) Option &#8220;-numa cpu&#8221; overrides default cpu to node mapping. It accepts the same set of cpu properties as returned by query-hotpluggable-cpus[].props, where node-id could be used to override default node mapping. <code>Members:</code></p>
 <dl>
 <dt>The members of &quot;CpuInstanceProperties&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 2.10 <code>HostMemPolicy</code> (Enum) Host memory policy types <code>Values:</code></p>
 <dl>
 <dt>&quot;default&quot;</dt>
@@ -8063,11 +7958,9 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;type&quot;</dt>
 <dd>One of &#8220;dimm&#8221;, &#8220;nvdimm&#8221;, &#8220;virtio-pmem&#8221;</dd>
 <dt>&quot;data: PCDIMMDeviceInfo&quot; when &quot;type&quot; is &quot;dimm&quot;</dt>
-<dd>
-</dd><dt>&quot;data: PCDIMMDeviceInfo&quot; when &quot;type&quot; is &quot;nvdimm&quot;</dt>
-<dd>
-</dd><dt>&quot;data: VirtioPMEMDeviceInfo&quot; when &quot;type&quot; is &quot;virtio-pmem&quot;</dt>
-<dd></dd></dl>
+<dt>&quot;data: PCDIMMDeviceInfo&quot; when &quot;type&quot; is &quot;nvdimm&quot;</dt>
+<dt>&quot;data: VirtioPMEMDeviceInfo&quot; when &quot;type&quot; is &quot;virtio-pmem&quot;</dt>
+</dl>
 <p> <code>Since:</code> 2.1 <code>query-memory-devices</code> (Command) Lists available memory devices and their state <code>Since:</code> 2.1 <code>Example:</code> -&gt;{&quot;execute&quot; : &quot;query-memory-devices&quot;} &lt; &#8211;<br/>
 {<br/>
     &quot;return&quot; : [ {&quot;data&quot; :<br/>
@@ -8276,7 +8169,7 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;try-poll: boolean&quot; (optional)</dt>
 <dd>attempt to use poll mode, falling back to non-polling access on failure (default true)</dd>
 <dt>The members of &quot;AudiodevPerDirectionOptions&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 4.0 <code>AudiodevAlsaOptions</code> (Object) Options of the ALSA audio backend. <code>Members:</code></p>
 <dl>
 <dt>&quot;in: AudiodevAlsaPerDirectionOptions&quot; (optional)</dt>
@@ -8290,7 +8183,7 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;buffer-count: int&quot; (optional)</dt>
 <dd>number of buffers</dd>
 <dt>The members of &quot;AudiodevPerDirectionOptions&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 4.0 <code>AudiodevCoreaudioOptions</code> (Object) Options of the coreaudio audio backend. <code>Members:</code></p>
 <dl>
 <dt>&quot;in: AudiodevCoreaudioPerDirectionOptions&quot; (optional)</dt>
@@ -8314,7 +8207,7 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;try-poll: boolean&quot; (optional)</dt>
 <dd>attempt to use poll mode, falling back to non-polling access on failure (default true)</dd>
 <dt>The members of &quot;AudiodevPerDirectionOptions&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 4.0 <code>AudiodevOssOptions</code> (Object) Options of the OSS audio backend. <code>Members:</code></p>
 <dl>
 <dt>&quot;in: AudiodevOssPerDirectionOptions&quot; (optional)</dt>
@@ -8336,7 +8229,7 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;latency: int&quot; (optional)</dt>
 <dd>latency you want PulseAudio to achieve in microseconds (default 15000)</dd>
 <dt>The members of &quot;AudiodevPerDirectionOptions&quot;</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>Since:</code> 4.0 <code>AudiodevPaOptions</code> (Object) Options of the PulseAudio audio backend. <code>Members:</code></p>
 <dl>
 <dt>&quot;in: AudiodevPaPerDirectionOptions&quot; (optional)</dt>
@@ -8396,21 +8289,13 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
 <dt>&quot;timer-period: int&quot; (optional)</dt>
 <dd>timer period (in microseconds, 0: use lowest possible)</dd>
 <dt>The members of &quot;AudiodevGenericOptions&quot; when &quot;driver&quot; is &quot;none&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;AudiodevAlsaOptions&quot; when &quot;driver&quot; is &quot;alsa&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;AudiodevCoreaudioOptions&quot; when &quot;driver&quot; is &quot;coreaudio&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;AudiodevDsoundOptions&quot; when &quot;driver&quot; is &quot;dsound&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;AudiodevOssOptions&quot; when &quot;driver&quot; is &quot;oss&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;AudiodevPaOptions&quot; when &quot;driver&quot; is &quot;pa&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;AudiodevGenericOptions&quot; when &quot;driver&quot; is &quot;sdl&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;AudiodevGenericOptions&quot; when &quot;driver&quot; is &quot;spice&quot;</dt>
-<dd>
-</dd><dt>The members of &quot;AudiodevWavOptions&quot; when &quot;driver&quot; is &quot;wav&quot;</dt>
-<dd></dd></dl>
+<dt>The members of &quot;AudiodevAlsaOptions&quot; when &quot;driver&quot; is &quot;alsa&quot;</dt>
+<dt>The members of &quot;AudiodevCoreaudioOptions&quot; when &quot;driver&quot; is &quot;coreaudio&quot;</dt>
+<dt>The members of &quot;AudiodevDsoundOptions&quot; when &quot;driver&quot; is &quot;dsound&quot;</dt>
+<dt>The members of &quot;AudiodevOssOptions&quot; when &quot;driver&quot; is &quot;oss&quot;</dt>
+<dt>The members of &quot;AudiodevPaOptions&quot; when &quot;driver&quot; is &quot;pa&quot;</dt>
+<dt>The members of &quot;AudiodevGenericOptions&quot; when &quot;driver&quot; is &quot;sdl&quot;</dt>
+<dt>The members of &quot;AudiodevGenericOptions&quot; when &quot;driver&quot; is &quot;spice&quot;</dt>
+<dt>The members of &quot;AudiodevWavOptions&quot; when &quot;driver&quot; is &quot;wav&quot;</dt>
+</dl>
 <p> <code>Since:</code> 4.0 </p>

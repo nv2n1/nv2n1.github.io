@@ -16,27 +16,27 @@ description: "cargo-uninstall – Remove a Rust binary"
 <p> The argument SPEC is a package id specification (see cargo help pkgid) to specify which crate should be uninstalled. By default all binaries are uninstalled for a crate but the &#8211;bin and &#8211;example flags can be used to only uninstall particular binaries.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print this message.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;root </code>DIR</dt>
+<dt><code>--root </code>DIR</dt>
 <dd> Directory to uninstall packages from.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;bin </code>NAME</dt>
+<dt><code>--bin </code>NAME</dt>
 <dd> Only uninstall the binary NAME.</dd>
 <dl>
 </dl>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Use verbose output.</dd>
 <dl>
 </dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> No output printed to stdout.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;color </code>WHEN</dt>
+<dt><code>--color </code>WHEN</dt>
 <dd> Coloring: auto, always, never.</dd>
 <dl>
 </dl>

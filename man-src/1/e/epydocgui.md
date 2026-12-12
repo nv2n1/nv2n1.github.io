@@ -22,16 +22,16 @@ description: "epydocgui – graphical interface to epydoc"
 <dd> The name of a project file that was saved with <code>epydocgui</code>. Project files record a list of related modules, and the options that should be used to generate the documentation for those modules.</dd>
 <dt><i>modules</i>&#8230;</dt>
 <dd> The list of the modules that should be documented. Modules can be specified using module names (such as <code>os.path</code>), filenames (such as <code>epydoc/epytext.py</code>), or directory names (such as <code>epydoc/</code>). Directory names specify packages, and are expanded to include all sub-modules and sub-packages.</dd>
-<dt><code>-h, &#8211;help, &#8211;usage, -?</code></dt>
+<dt><code>-h, --help, --usage, -?</code></dt>
 <dd> Display a usage message.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Print the version of Epydoc.</dd></dl>
 <h2>HTML FILES</h2>
 <p> The API documentation produced by <code>epydoc</code> consists of the following files:</p>
 <dl>
 <dl>
 <dt><code>index.html</code></dt>
-<dd> The standard entry point for the documentation. Normally, <code>index.html</code> is a frame index file, which defines three frames: two frames on the left side of the browser contain a table of contents, and the main frame on the right side of the window contains documentation pages. But if the <code>&#8211;no-frames</code> option is used, then <code>index.html</code> will redirect the user to the project&#8217;s top page.</dd>
+<dd> The standard entry point for the documentation. Normally, <code>index.html</code> is a frame index file, which defines three frames: two frames on the left side of the browser contain a table of contents, and the main frame on the right side of the window contains documentation pages. But if the <code>--no-frames</code> option is used, then <code>index.html</code> will redirect the user to the project&#8217;s top page.</dd>
 <dt><code>m-</code><i>module</i><code>.html</code></dt>
 <dd> The API documentation for a module. <i>module</i> is the complete dotted name of the module, such as <code>sys</code> or <code>epydoc.epytext</code>.</dd>
 <dt><code>c-</code><i>class</i><code>.html</code></dt>
@@ -43,15 +43,15 @@ description: "epydocgui – graphical interface to epydoc"
 <dt><code>help.html</code></dt>
 <dd> The help page for the project. This page explains how to use and navigate the webpage produced by epydoc.</dd>
 <dt><code>toc.html</code></dt>
-<dd> The top-level table of contents page. This page is displayed in the upper-left frame, and provides links to <code>toc-everything.html</code> and the <code>toc-m-</code><i>module</i><code>.html</code> files. <code>toc.html</code> is not generated if the <code>&#8211;no-frames</code> option is used.</dd>
+<dd> The top-level table of contents page. This page is displayed in the upper-left frame, and provides links to <code>toc-everything.html</code> and the <code>toc-m-</code><i>module</i><code>.html</code> files. <code>toc.html</code> is not generated if the <code>--no-frames</code> option is used.</dd>
 <dt><code>toc-everything.html</code></dt>
-<dd> The table of contents for the entire project. This page is displayed in the lower-left frame, and provides links to every class, type, exception, function, and variable defined by the project. <code>toc-everything.html</code> is not generated if the <code>&#8211;no-frames</code> option is used.</dd>
+<dd> The table of contents for the entire project. This page is displayed in the lower-left frame, and provides links to every class, type, exception, function, and variable defined by the project. <code>toc-everything.html</code> is not generated if the <code>--no-frames</code> option is used.</dd>
 <dt><code>toc-m-</code><i>module</i><code>.html</code></dt>
-<dd> The table of contents for a module. This page is displayed in the lower-left frame, and provides links to every class, type, exception, function, and variable defined by the module. <i>module</i> is the complete dotted name of the module, such as <code>sys</code> or <code>epydoc.epytext</code>. <code>toc-m-</code><i>module</i><code>.html</code> is not generated if the <code>&#8211;no-frames</code> option is used.</dd>
+<dd> The table of contents for a module. This page is displayed in the lower-left frame, and provides links to every class, type, exception, function, and variable defined by the module. <i>module</i> is the complete dotted name of the module, such as <code>sys</code> or <code>epydoc.epytext</code>. <code>toc-m-</code><i>module</i><code>.html</code> is not generated if the <code>--no-frames</code> option is used.</dd>
 <dt><code>epydoc.css</code></dt>
 <dd> The CSS stylesheet used to display all HTML pages.</dd></dl>
 </dl>
-<p> By default, <code>epydoc</code> creates two subdirectories in the output directory: <code>public</code> and <code>private</code>. Each directory contains all of the files specified above. But if the <code>&#8211;no-private</code> option is used, then no subdirectories are created, and the public documentation is written directly to the output directory. ivided into five categories: import errors; epytext errors; epytext warnings; field warnings; and inspection errors. Whenver epydoc encounters an error, it issues a warning message that describes the error, and attempts to continue generating documentation. </p>
+<p> By default, <code>epydoc</code> creates two subdirectories in the output directory: <code>public</code> and <code>private</code>. Each directory contains all of the files specified above. But if the <code>--no-private</code> option is used, then no subdirectories are created, and the public documentation is written directly to the output directory. ivided into five categories: import errors; epytext errors; epytext warnings; field warnings; and inspection errors. Whenver epydoc encounters an error, it issues a warning message that describes the error, and attempts to continue generating documentation. </p>
 <p> Import errors indicate that epydoc was unable to import a module. Import errors typically prevent epydoc from generating documentation for the module in question. Epydoc can generate the following import errors:</p>
 <dl>
 <dl>

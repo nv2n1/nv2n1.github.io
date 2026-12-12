@@ -10,7 +10,7 @@ description: "xml2odf – Create ODF package from OpenDocument in XML form"
 <p>xml2odf &#8211; Create ODF package from OpenDocument in XML form</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>xml2odf</code> [-o&nbsp;<wbr><i>outputfile</i>] [-s] [<i>inputfile</i>]</dt></dl>
+<dt> <code>xml2odf</code> [-o&nbsp;<i>outputfile</i>] [-s] [<i>inputfile</i>]</dt></dl>
 <h2>Description</h2>
 <dd>OpenDocument can be a complete office document in a single XML file. The script will take such a document and create a package. This is mainly useful as a postprocesser of a program producing XML, such as a stylesheet. </dd>
 <p> &#8220;Inputfile&#8221; is assumed to be an OpenDocument file in XML form. If there is no inputfile, the program will read from standard input. The flag -s adds correct suffix to the filename according to what mime type is found in the XML file, in cause you don&#8217;t know already what document type you are packaging. </p>
@@ -19,8 +19,7 @@ description: "xml2odf – Create ODF package from OpenDocument in XML form"
 <p> One could assume that the inverse operation would be easier, but OpenOffice.org is quite happy to use the same names for two different automatic styles. For instance, a style used inside &lt;style:footer&gt; can have the same name as one used inside &lt;office:text&gt; but be a different paragraph style. This is reported as bug #90494 (<a rel="nofollow" href="http://www.openoffice.org/issues/show_bug.cgi?id=90494)">http://www.openoffice.org/issues/show_bug.cgi?id=90494)</a></p>
 <h2>Example</h2>
 <dl>
-<dt>
-</dt><dd>  </dd>
+
 <pre>
 xml2odf -o testdocument -s xml-file
 </pre>
@@ -34,5 +33,4 @@ xml2odf -o testdocument -s xml-file
 <h2>Author</h2>
 <p> <code>S&oslash;ren Roug</code></p>
 <dl>
-<dt>
-</dt><dd> Original author</dd></dl>
+<dd> Original author</dd></dl>

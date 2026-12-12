@@ -13,8 +13,7 @@ description: "scsi_prep_async_scan – prepare for an async scan"
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>the host which will be scanned</dd></dl>
+<dd>the host which will be scanned</dd></dl>
 <h2>Return</h2>
 <p>a cookie to be passed to <code>scsi_finish_async_scan</code> </p>
 <p> Tells the midlayer this host is going to do an asynchronous scan. It reserves the host&#8217;s position in the scanning list and ensures that other asynchronous scans started after this one won&#8217;t affect the ordering of the discovered devices.</p>

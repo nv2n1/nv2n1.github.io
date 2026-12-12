@@ -134,8 +134,7 @@ const Matrix &amp; operator/= (Real)</code></pre>
 <dd>Higham algorithm only works for correlation matrices.</dd></dl>
 <p> <code>Tests</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>the correctness of the results is tested by reproducing known good data.</dd>
 <dt>*</dt>

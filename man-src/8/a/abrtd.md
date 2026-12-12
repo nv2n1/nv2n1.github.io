@@ -4,6 +4,7 @@ name: "abrtd"
 section: "8"
 letter: "a"
 url: "/docs/linux/man/8-abrtd/"
+description: "abrtd - automated bug reporting tool's daemon."
 ---
 
 abrtd - automated bug reporting tool's daemon.

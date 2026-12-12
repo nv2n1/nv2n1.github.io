@@ -4,6 +4,7 @@ name: "ncl_mpfnme"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mpfnme/"
+description: "MPFNME - Given the area identifier of one of the areas defined by whatever database was last read by one of the EZMAPB routines MPLNAM, MPLNDM, MPLNDR, and..."
 ---
 
 MPFNME - Given the area identifier of one of the areas defined by whatever database was last read by one of the EZMAPB routines MPLNAM, MPLNDM, MPLNDR, and MPLNRI, this function returns the full name of the area, including the prepended names of all containing (parent) areas, up to and including a specified level. 

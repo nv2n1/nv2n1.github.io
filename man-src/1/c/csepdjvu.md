@@ -19,8 +19,7 @@ description: "csepdjvu – DjVu encoder for separated data files."
 <dt><code>-d </code><i>n</i></dt>
 <dd> Specify the resolution information encoded into the output file expressed in dots per inch. The resolution information encoded in DjVu files determine how the decoder scales the image on a particular display. Meaningful resolutions range from 25 to 6000. The default value is 300 dpi.</dd>
 <dt><code>-q </code><i>n</i><code>,&#8230;,</code><i>n</i></dt>
-<dd>
-</dd><dt><code>-q </code><i>n</i><code>+&#8230;+</code><i>n</i></dt>
+<dt><code>-q </code><i>n</i><code>+&#8230;+</code><i>n</i></dt>
 <dd> Specify the encoding quality of the IW44 encoded background layer. The option argument contain several integers (one per chunk) separated by either commas or pluses. This option is similar to option <code>-slice</code> of program <code>c44</code>. Please refer to the <code><a href="/docs/linux/man/1-c44/">c44</a></code>(1) man page for additional details. The default quality specification is <code>-q 72,83,93,103</code>. </dd>
 <p> This option does not apply to uniformly white background that were not specified by the separated data but are called for by the DjVu specification. Such background images always come at the lowest possible resolution and with a standard quality setting that ensures the color uniformity.</p>
 <dt><code>-t</code></dt>

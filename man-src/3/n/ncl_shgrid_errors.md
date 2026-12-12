@@ -4,6 +4,7 @@ name: "ncl_shgrid_errors"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_shgrid_errors/"
+description: "shgrid_errors - This document briefly describes all the errors reported from Shgrid."
 ---
 
 shgrid_errors - This document briefly describes all the errors reported from Shgrid.

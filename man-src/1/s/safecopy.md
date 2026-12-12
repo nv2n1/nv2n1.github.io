@@ -31,133 +31,102 @@ description: "safecopy – rescue data from a source that causes IO errors"
 <p> This textual specification of behaviour of safecopy can be found in the file specification.txt shipped with safecopy. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;stage1</code></dt>
+<dt><code>--stage1</code></dt>
 <dd> Preset to rescue most of the data fast, using no retries and avoiding bad areas.</dd>
-<dt>
-</dt><dd> <code>Presets</code>: -f 10% -r 10% -R 1 -Z 0 -L 2 -M BaDbLoCk -o stage1.badblocks</dd>
-<dt><code>&#8211;stage2</code></dt>
+<dd> <code>Presets</code>: -f 10% -r 10% -R 1 -Z 0 -L 2 -M BaDbLoCk -o stage1.badblocks</dd>
+<dt><code>--stage2</code></dt>
 <dd> Preset to rescue more data, using no retries but searching for exact ends of bad areas.</dd>
-<dt>
-</dt><dd> <code>Presets</code>: -f 128* -r 1* -R 1 -Z 0 -L 2 -I stage1.badblocks -o stage2.badblocks</dd>
-<dt><code>&#8211;stage3</code></dt>
+<dd> <code>Presets</code>: -f 128* -r 1* -R 1 -Z 0 -L 2 -I stage1.badblocks -o stage2.badblocks</dd>
+<dt><code>--stage3</code></dt>
 <dd> Preset to rescue everything that can be rescued using maximum retries, head realignment tricks and low level access.</dd>
-<dt>
-</dt><dd> <code>Presets</code>: -f 1* -r 1* -R 4 -Z 1 -L 2 -I stage2.badblocks -o stage3.badblocks</dd></dl>
+<dd> <code>Presets</code>: -f 1* -r 1* -R 4 -Z 1 -L 2 -I stage2.badblocks -o stage3.badblocks</dd></dl>
 <p> All stage presets can be overridden by individual options.</p>
 <dl>
 <dt><code>-b</code> &lt;<i>size</i>&gt;</dt>
 <dd> Blocksize for default read operations. Set this to the physical sectorsize of your media.</dd>
-<dt>
-</dt><dd> <code>Default</code>: 1*<br/>
+<dd> <code>Default</code>: 1*<br/>
  Hardware block size if reported by OS, otherwise 4096</dd>
 <dt><code>-f</code> &lt;<i>size</i>&gt;</dt>
 <dd> Blocksize in bytes when skipping over badblocks. Higher settings put less strain on your hardware, but you might miss good areas in between two bad ones.</dd>
-<dt>
-</dt><dd> <code>Default</code>: 16*</dd>
+<dd> <code>Default</code>: 16*</dd>
 <dt><code>-r</code> &lt;<i>size</i>&gt;</dt>
 <dd> Resolution in bytes when searching for the exact beginning or end of a bad area. If you read data directly from a device there is no need to set this lower than the hardware blocksize. On mounted filesystems however, read blocks and physical blocks could be misaligned. Smaller values lead to very thorough attempts to read data at the edge of damaged areas, but increase the strain on the damaged media.</dd>
-<dt>
-</dt><dd> <code>Default</code>: 1*</dd>
+<dd> <code>Default</code>: 1*</dd>
 <dt><code>-R</code> &lt;<i>number</i>&gt;</dt>
 <dd> At least that many read attempts are made on the first bad block of a damaged area with minimum resolution. More retries can sometimes recover a weak sector, but at the cost of additional strain.</dd>
-<dt>
-</dt><dd> <code>Default</code>: 3</dd>
+<dd> <code>Default</code>: 3</dd>
 <dt><code>-Z</code> &lt;<i>number</i>&gt;</dt>
 <dd> On each error, force seek the read head from start to end of the source device as often as specified. That takes time, creates additional strain and might not be supported by all devices or drivers.</dd>
-<dt>
-</dt><dd> <code>Default</code>: 1</dd>
+<dd> <code>Default</code>: 1</dd>
 <dt><code>-L</code> &lt;<i>mode</i>&gt;</dt>
 <dd> Use low level device calls as specified:</dd>
-<dt>
-</dt><dd> 0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Do not use low level device calls</dd>
-<p> 1<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Attempt low level device calls<br/>
+<dd> 0<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Do not use low level device calls</dd>
+<p> 1<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Attempt low level device calls<br/>
  for error recovery only<br/>
- 2<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Always use low level device calls<br/>
+ 2<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Always use low level device calls<br/>
  if available</p>
-<dt>
-</dt><dd> Supported low level features in this version are:</dd>
-<dt>
-</dt><dd> SYSTEM DEVICE TYPE FEATURE<br/>
+<dd> Supported low level features in this version are:</dd>
+<dd> SYSTEM DEVICE TYPE FEATURE<br/>
  Linux cdrom/dvd bus/device reset<br/>
  Linux cdrom read sector in raw mode<br/>
  Linux floppy controller reset, twaddle</dd>
-<dt>
-</dt><dd> <code>Default</code>: 1</dd>
-<dt><code>&#8211;sync</code></dt>
+<dd> <code>Default</code>: 1</dd>
+<dt><code>--sync</code></dt>
 <dd> Use synchronized read calls (disable driver buffering). Safecopy will use O_DIRECT if supported by the OS and O_SYNC otherwise.</dd>
-<dt>
-</dt><dd> <code>Default</code>: Asynchronous read buffering by the OS is allowed</dd>
-<dt><code>&#8211;forceopen</code></dt>
+<dd> <code>Default</code>: Asynchronous read buffering by the OS is allowed</dd>
+<dt><code>--forceopen</code></dt>
 <dd> Keep trying to reopen the source after a read errer useful for USB drives that go away temporarily.</dd>
-<dt>
-</dt><dd> <code>Warning</code>: This can cause safecopy to hang until aborted manually!</dd>
-<dt>
-</dt><dd> <code>Default</code>: Abort on fopen() error</dd>
+<dd> <code>Warning</code>: This can cause safecopy to hang until aborted manually!</dd>
+<dd> <code>Default</code>: Abort on fopen() error</dd>
 <dt><code>-s</code> &lt;<i>blocks</i>&gt;</dt>
 <dd> Start position where to start reading. Will correspond to position 0 in the destination file.</dd>
-<dt>
-</dt><dd> <code>Default</code>: block 0</dd>
+<dd> <code>Default</code>: block 0</dd>
 <dt><code>-l</code> &lt;<i>blocks</i>&gt;</dt>
 <dd> Maximum length of data to be read.</dd>
-<dt>
-</dt><dd> <code>Default</code>: Entire size of input file</dd>
+<dd> <code>Default</code>: Entire size of input file</dd>
 <dt><code>-I</code> &lt;<i>badblockfile</i>&gt;</dt>
 <dd> Incremental mode. Assume the target file already exists and has holes specified in the badblockfile. It will be attempted to retrieve more data from the listed blocks or from beyond the file size of the target file only.</dd>
-<dt>
-</dt><dd> <code>Warning</code>: Without this option, the destination file will be emptied prior to writing. Use -I /dev/null if you want to continue a previous run of safecopy without a badblock list.</dd>
-<dt>
-</dt><dd> <code>Implies</code>: -c 0 if -c is not specified</dd>
-<dt>
-</dt><dd> <code>Default</code>: none ( /dev/null if -c is given )</dd>
+<dd> <code>Warning</code>: Without this option, the destination file will be emptied prior to writing. Use -I /dev/null if you want to continue a previous run of safecopy without a badblock list.</dd>
+<dd> <code>Implies</code>: -c 0 if -c is not specified</dd>
+<dd> <code>Default</code>: none ( /dev/null if -c is given )</dd>
 <dt><code>-i</code> &lt;<i>bytes</i>&gt;</dt>
 <dd> Blocksize to interpret the badblockfile given with -I.</dd>
-<dt>
-</dt><dd> <code>Default</code>: Blocksize as specified by -b</dd>
+<dd> <code>Default</code>: Blocksize as specified by -b</dd>
 <dt><code>-c</code> &lt;<i>blocks</i>&gt;</dt>
 <dd> Continue copying at this position. This allows continuing if the output is a block device with a fixed size as opposed to a growable file, where safecopy cannot determine how far it already got. The blocksize used is the same as for the -I option.<br/>
  -c 0 will continue at the current destination size.</dd>
-<dt>
-</dt><dd> <code>Implies</code>: -I /dev/null if -I is not specified</dd>
-<dt>
-</dt><dd> <code>Default</code>: none ( 0 if -I is given )</dd>
+<dd> <code>Implies</code>: -I /dev/null if -I is not specified</dd>
+<dd> <code>Default</code>: none ( 0 if -I is given )</dd>
 <dt><code>-X</code> &lt;<i>badblockfile</i>&gt;</dt>
 <dd> Exclusion mode. If used together with -I, excluded blocks override included blocks. Safecopy will not read or write any data from areas covered by exclude blocks.</dd>
-<dt>
-</dt><dd> <code>Default</code>: none</dd>
+<dd> <code>Default</code>: none</dd>
 <dt><code>-x</code> &lt;<i>bytes</i>&gt;</dt>
 <dd> Blocksize to interpret the badblockfile given with -X.</dd>
-<dt>
-</dt><dd> <code>Default</code>: Blocksize as specified by -b</dd>
+<dd> <code>Default</code>: Blocksize as specified by -b</dd>
 <dt><code>-o</code> &lt;<i>badblockfile</i>&gt;</dt>
 <dd> Write a badblocks/e2fsck compatible bad block file.</dd>
-<dt>
-</dt><dd> <code>Default</code>: none</dd>
+<dd> <code>Default</code>: none</dd>
 <dt><code>-S</code> &lt;<i>seekscript</i>&gt;</dt>
 <dd> Use external script for seeking in input file. (Might be useful for tape devices and similar). Seekscript must be an executable that takes the number of blocks to be skipped as argv1 (1-64) the blocksize in bytes as argv2 and the current position (in bytes) as argv3. Return value needs to be the number of blocks successfully skipped, or 0 to indicate seek failure. The external seekscript will only be used if lseek() fails and we need to skip over data.</dd>
-<dt>
-</dt><dd> <code>Default</code>: none</dd>
+<dd> <code>Default</code>: none</dd>
 <dt><code>-M</code> &lt;<i>string</i>&gt;</dt>
 <dd> Mark unrecovered data with this string instead of skipping it. This helps in later finding corrupted files on rescued file system images. The default is to zero unreadable data on creation of output files, and leaving the data as it is on any later run.</dd>
-<dt>
-</dt><dd> <code>Warning</code>: When used in combination with incremental mode (-I) this may overwrite data in any block that occurs in the -I file. Blocks not in the -I file, or covered by the file specified with -X are save from being overwritten.</dd>
-<dt>
-</dt><dd> <code>Default</code>: none</dd>
-<dt><code>&#8211;debug</code> &lt;<i>level</i>&gt;</dt>
+<dd> <code>Warning</code>: When used in combination with incremental mode (-I) this may overwrite data in any block that occurs in the -I file. Blocks not in the -I file, or covered by the file specified with -X are save from being overwritten.</dd>
+<dd> <code>Default</code>: none</dd>
+<dt><code>--debug</code> &lt;<i>level</i>&gt;</dt>
 <dd> Enable debug output. Level is a bit field, add values together for more information:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>program flow: <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>IO control: <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>2</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>badblock marking:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>4</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>seeking: <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>8</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>incremental mode:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>16</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>exclude mode: <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>32</p>
-<p> or for all debug output:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>255</p>
-<dt>
-</dt><dd> <code>Default</code>: 0</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>program flow: <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>IO control: <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>2</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>badblock marking:<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>4</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>seeking: <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>8</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>incremental mode:<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>16</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>exclude mode: <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>32</p>
+<p> or for all debug output:<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>255</p>
+<dd> <code>Default</code>: 0</dd>
 <dt><code>-T</code> &lt;<i>timingfile</i>&gt;</dt>
 <dd> Write sector read timing information into this file for later analysis.</dd>
-<dt>
-</dt><dd> <code>Default</code>: none</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dd> <code>Default</code>: none</dd>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show the program help text. </dd>
 </dl>
 <h2>PARAMETERS</h2>
@@ -202,31 +171,20 @@ description: "safecopy – rescue data from a source that causes IO errors"
 <dt>&#8211; create an filesystem image of a damaged disk/cdrom:</dt>
 <dd> <code>safecopy</code> /dev/device ~/diskimage</dd>
 <dt>&#8211; resurrect data as thoroughly as possible?</dt>
-<dd>
-</dd><dt>
-</dt><dd> <code>safecopy</code> source dest -f 1* -R 8 -Z 2<br/>
+<dd> <code>safecopy</code> source dest -f 1* -R 8 -Z 2<br/>
  (assuming logical misalignment of blocks to sectors)</dd>
-<dt>
-</dt><dd> <code>safecopy</code> source dest -f 1* -r 1 -R 8 -Z 2</dd>
+<dd> <code>safecopy</code> source dest -f 1* -r 1 -R 8 -Z 2</dd>
 <dt>&#8211; resurrect data as fast as possible, or</dt>
-<dd>
-</dd><dt>&#8211; resurrect data with low risk of damaging the media further:</dt>
+<dt>&#8211; resurrect data with low risk of damaging the media further:</dt>
 <dd> (you can use even higher values for -f and -r)</dd>
-<dt>
-</dt><dd> <code>safecopy</code> source dest -f 10% -R 0 -Z 0</dd>
+<dd> <code>safecopy</code> source dest -f 10% -R 0 -Z 0</dd>
 <dt>&#8211; resurrect some data fast, then read more data thoroughly later:</dt>
-<dd>
-</dd><dt>
-</dt><dd> <code>safecopy</code> source dest -f 10% -R 0 -Z 0 -o badblockfile<br/>
+<dd> <code>safecopy</code> source dest -f 10% -R 0 -Z 0 -o badblockfile<br/>
  <code>safecopy</code> source dest -f 1* -R 8 -Z 2 -I badblockfile</dd>
-<dt>
-</dt><dd> <i>Alternate approach using the new preset features:</i></dd>
-<dt>
-</dt><dd> <code>safecopy</code> source dest &#8211;stage1</dd>
-<dt>
-</dt><dd> <code>safecopy</code> source dest &#8211;stage2</dd>
-<dt>
-</dt><dd> <code>safecopy</code> source dest &#8211;stage3</dd>
+<dd> <i>Alternate approach using the new preset features:</i></dd>
+<dd> <code>safecopy</code> source dest &#8211;stage1</dd>
+<dd> <code>safecopy</code> source dest &#8211;stage2</dd>
+<dd> <code>safecopy</code> source dest &#8211;stage3</dd>
 <dt>&#8211; utilize some friends CD-ROM drives to complete the data from my damaged CD:</dt>
 <dd> <code>safecopy</code> /dev/mydrive imagefile &lt;someoptions&gt; -b &lt;myblocksize&gt; -o myblockfile<br/>
  <code>safecopy</code> /dev/otherdrive imagefile &lt;someoptions&gt; -b &lt;otherblocksize&gt; -I myblockfile -i &lt;myblocksize&gt; -o otherblockfile<br/>
@@ -250,7 +208,7 @@ description: "safecopy – rescue data from a source that causes IO errors"
  latest=$( tail -n 1 badblockfile2 )<br/>
  if [ -z $latest ]; then latest=-1; fi;<br/>
  cat badblockfile1 | while read block; do<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[ $block -gt $latest ] &amp;&amp; echo $block &gt;&gt;badblockfile2;</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[ $block -gt $latest ] &amp;&amp; echo $block &gt;&gt;badblockfile2;</dd>
 <p> done;<br/>
  <code>safecopy</code> source dest &lt;options&gt; -I badblockfile2 -o badblockfile3</p>
 <dt>&#8211; find the corrupted files on a partially successful rescued file system:</dt>
@@ -266,16 +224,13 @@ description: "safecopy – rescue data from a source that causes IO errors"
 <dd> <code>safecopy</code> /dev/filesystem -b &lt;bsize&gt; -s &lt;X/bsize&gt; -l &lt;Y/bsize&gt;</dd>
 <dt>&#8211; combine two partial images of rescued data without access to the actual (damaged) source data:</dt>
 <dd> (This is a bit tricky. You need to get badblocks lists for both files somehow to make safecopy know where the missing data is. If you used the -M (mark) feature you might be able to automatically compute these, however this feature is not provided by safecopy. Lets assume you have two badblocks files.</dd>
-<dt>
-</dt><dd> you have:<br/>
+<dd> you have:<br/>
  image1.dat<br/>
  image1.badblocks (blocksize1)<br/>
  image2.dat<br/>
  image2.badblocks (blocksize2)</dd>
-<dt>
-</dt><dd> The file size of image1 needs to be greater or equal to that of image2. (If not, swap them) )</dd>
-<dt>
-</dt><dd> <code>cp</code> image2.dat combined.dat<br/>
+<dd> The file size of image1 needs to be greater or equal to that of image2. (If not, swap them) )</dd>
+<dd> <code>cp</code> image2.dat combined.dat<br/>
  <code>safecopy</code> image1.dat combined.dat -I image2.badblocks -i blocksize2 -X image1.badblocks -x blocksize1<br/>
  (This gets you the combined data, but no output badblocklist. The resulting badblocks list would be the badblocks that are<br/>
  a: in both badblocks lists, or<br/>
@@ -299,8 +254,7 @@ description: "safecopy – rescue data from a source that causes IO errors"
 <dd> Whats my best chance to resurrect a CD that has become unreadable?</dd>
 <dt>A:</dt>
 <dd> Try making a backup image on many different computers and drives. The abilities to read from bad media vary extremely. I have a 6 year old Lite On CDRW drive, that even reads deeply and purposely scratched CDs (as in with my key, to make it unreadable) flawlessly. A CDRW drive of the same age at work doesn&#8217;t read any data from that part of the CD at all, while most DVD and combo drives have bad blocks every couple hundred bytes. Make full use of safecopys RAW access features if applicable. (-L 2 option)</dd>
-<dt>
-</dt><dd> As a general guideline: -CDRW drives usually do better than read-only CD drives.<br/>
+<dd> As a general guideline: -CDRW drives usually do better than read-only CD drives.<br/>
  -CD only drives sometimes do better on CDs than DVD drives.<br/>
  -PC drives are sometimes better than laptop ones.<br/>
  -A drive with a clean lens does better than a dirtball.<br/>
@@ -322,24 +276,15 @@ description: "safecopy – rescue data from a source that causes IO errors"
 <dd> My hard drive suddenly has many bad sectors, what should I do?</dd>
 <dt>A:</dt>
 <dd> Speed is an essential factor when rescuing data from a bad hard drive. Accesses to bad areas or even just time running can further damage the drive and make formerly readable areas unreadable, be it due to temperature rise, damaged heads scratching still good parts of the surface, bearings degrading due to vibration, etc. Its advisable to shut the system down and remove the hard drive from the computer as soon as errors occur and as fast as possible without causing further damage.</dd>
-<dt>
-</dt><dd> (Don&#8217;t pull the plug! Press reset to force reboot and then power down via power button/ACPI)</dd>
-<dt>
-</dt><dd> Set up a rescue system with enough disk space to store all the data from the damaged drive (and possibly multiple copies of it). If you have an external hard drive case that connects via USB SATA or SCSI, allowing a hot plug of the drive into a running system, use it. This allows you to prepare everything without the need for the drive to power up and possibly BIOS or operating system involuntarily accessing it. You also get easier access to the drive to check temperature or noise during operation.</dd>
-<dt>
-</dt><dd> When you rescue data, rescue good data first before attempting to access bad sectors. Safecopy allows you to skip known problem sectors using a badblock exclude file (-X) which you might be able to retrieve from system logs or from the drive internal logs, via smartmontools or similar software. Be aware that you might possibly need to convert physical sector numbers into logical block numbers depending on your source.</dd>
-<dt>
-</dt><dd> Also you should tell safecopy to jump out of any problematic areas ASAP and continue somewhere else. Parameters &quot;-f 10% -r 10% -R 0 -Z 0&quot; would do the trick by making safecopy skip 10% of the device content and continue there without backtracking. You can always attempt to get the data in between later, first get the supposedly good data on the rest of the drive. Depending on the method of data recovery you plan on using, it may make sense to mark the bad data with the &quot;-M&quot; option. This allows you to later find files affected by data corruption more easily. Use the &quot;-o&quot; option to make safecopy write a badblock list with all blocks skipped or unreadable.</dd>
-<dt>
-</dt><dd> When safecopy is done with this first run, you can attempt a second go trying to get more data. Using smaller values for &quot;-f&quot; and allowing safecopy to backtrack for the end of the affected area &quot;-r 1*&quot;. Be sure to use incremental mode &quot;-I&quot; to only read the blocks skipped in the first run.</dd>
-<dt>
-</dt><dd> It may make sense to let the drive cool down between runs. Once you got all the data from the &quot;good&quot; areas of the drive you can risk more &quot;thorough&quot; access to it. Increase the numbers of retries &quot;-R&quot; in case of bad blocks, maybe together with a head realignment &quot;-Z 1&quot;. &quot;-f 1*&quot; would make safecopy try to read on every single block, not skipping over bad areas at all.</dd>
-<dt>
-</dt><dd> If your drive stops responding, power it down, let it cool down for a while, then try again.</dd>
-<dt>
-</dt><dd> (I heard from people who brought dead drives back to live for a short time by cooling them to low temperatures with ice-packs.)</dd>
-<dt>
-</dt><dd> <code>!!!</code> If the data is really important, go to a professional data recovery specialist right away, before doing further damage to the drive. </dd>
+<dd> (Don&#8217;t pull the plug! Press reset to force reboot and then power down via power button/ACPI)</dd>
+<dd> Set up a rescue system with enough disk space to store all the data from the damaged drive (and possibly multiple copies of it). If you have an external hard drive case that connects via USB SATA or SCSI, allowing a hot plug of the drive into a running system, use it. This allows you to prepare everything without the need for the drive to power up and possibly BIOS or operating system involuntarily accessing it. You also get easier access to the drive to check temperature or noise during operation.</dd>
+<dd> When you rescue data, rescue good data first before attempting to access bad sectors. Safecopy allows you to skip known problem sectors using a badblock exclude file (-X) which you might be able to retrieve from system logs or from the drive internal logs, via smartmontools or similar software. Be aware that you might possibly need to convert physical sector numbers into logical block numbers depending on your source.</dd>
+<dd> Also you should tell safecopy to jump out of any problematic areas ASAP and continue somewhere else. Parameters &quot;-f 10% -r 10% -R 0 -Z 0&quot; would do the trick by making safecopy skip 10% of the device content and continue there without backtracking. You can always attempt to get the data in between later, first get the supposedly good data on the rest of the drive. Depending on the method of data recovery you plan on using, it may make sense to mark the bad data with the &quot;-M&quot; option. This allows you to later find files affected by data corruption more easily. Use the &quot;-o&quot; option to make safecopy write a badblock list with all blocks skipped or unreadable.</dd>
+<dd> When safecopy is done with this first run, you can attempt a second go trying to get more data. Using smaller values for &quot;-f&quot; and allowing safecopy to backtrack for the end of the affected area &quot;-r 1*&quot;. Be sure to use incremental mode &quot;-I&quot; to only read the blocks skipped in the first run.</dd>
+<dd> It may make sense to let the drive cool down between runs. Once you got all the data from the &quot;good&quot; areas of the drive you can risk more &quot;thorough&quot; access to it. Increase the numbers of retries &quot;-R&quot; in case of bad blocks, maybe together with a head realignment &quot;-Z 1&quot;. &quot;-f 1*&quot; would make safecopy try to read on every single block, not skipping over bad areas at all.</dd>
+<dd> If your drive stops responding, power it down, let it cool down for a while, then try again.</dd>
+<dd> (I heard from people who brought dead drives back to live for a short time by cooling them to low temperatures with ice-packs.)</dd>
+<dd> <code>!!!</code> If the data is really important, go to a professional data recovery specialist right away, before doing further damage to the drive. </dd>
 </dl>
 <h2>EXIT STATUS</h2>
 <p> safecopy returns 0 (zero) if there were no unrecoverable errors.<br/>
@@ -356,5 +301,4 @@ description: "safecopy – rescue data from a source that causes IO errors"
 <p> Programs with a similar scope are among others</p>
 <dl>
 <dt><i><a href="/docs/linux/man/1-ddrescue/">ddrescue</a></i>(1), <i>dd-rescue</i>(1), &#8230;</dt>
-<dd>
-</dd></dl>
+</dl>

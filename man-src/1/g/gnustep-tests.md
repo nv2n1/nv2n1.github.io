@@ -15,19 +15,19 @@ description: "gnustep-tests – script to run a GNUstep testsuite"
 <p> <code>gnustep-tests</code> runs the specified tests, or any tests found in the directory. If no arguments are given, the current directory and its subdirectories are scanned and processed accordingly.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;documentation</code></dt>
+<dt><code>--documentation</code></dt>
 <dd> prints full details about the testing framework </dd>
-<dt><code>&#8211;clean</code></dt>
+<dt><code>--clean</code></dt>
 <dd> deletes old logs and any leftover files </dd>
-<dt><code>&#8211;failfast</code></dt>
+<dt><code>--failfast</code></dt>
 <dd> stops after the first encountered test failure </dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> runs any failed tests in <code><a href="/docs/linux/man/1-gdb/">gdb</a></code>(1) </dd>
-<dt><code>&#8211;developer</code></dt>
+<dt><code>--developer</code></dt>
 <dd> treats any hopes as real tests </dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> detailed log output </dd>
-<dt><code>&#8211;sequential</code></dt>
+<dt><code>--sequential</code></dt>
 <dd> disables parallel building</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/7-gnustep/">GNUstep</a></code>(7)</p>

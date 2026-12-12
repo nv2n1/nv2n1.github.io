@@ -11,8 +11,7 @@ description: "npm-cache – Manipulates packages cache"
 <p> <code>npm-cache</code> &#8211; Manipulates packages cache </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm cache add &lt;tarball file&gt;
 npm cache add &lt;folder&gt;
@@ -37,7 +36,7 @@ npm cache verify
 </dl>
 <h3>Details</h3>
 <p> npm stores cache data in an opaque directory within the configured <code>cache</code>, named <code>_cacache</code>. This directory is a <code>cacache</code>-based content-addressable cache that stores all http request data as well as other package-related data. This directory is primarily accessed through <code>pacote</code>, the library responsible for all package fetching as of npm@5. </p>
-<p> All data that passes through the cache is fully verified for integrity on both insertion and extraction. Cache corruption will either trigger an error, or signal to <code>pacote</code> that the data must be refetched, which it will do automatically. For this reason, it should never be necessary to clear the cache for any reason other than reclaiming disk space, thus why <code>clean</code> now requires <code>&#8211;force</code> to run. </p>
+<p> All data that passes through the cache is fully verified for integrity on both insertion and extraction. Cache corruption will either trigger an error, or signal to <code>pacote</code> that the data must be refetched, which it will do automatically. For this reason, it should never be necessary to clear the cache for any reason other than reclaiming disk space, thus why <code>clean</code> now requires <code>--force</code> to run. </p>
 <p> There is currently no method exposed through npm to inspect or directly manage the contents of this cache. In order to access it, <code>cacache</code> must be used directly. </p>
 <p> npm will not remove data by itself: the cache will grow as new packages are installed.</p>
 <h3>A note about the cache&#8217;s design</h3>

@@ -22,7 +22,7 @@ description: "pkidestroy – Removes a subsystem from an instance of Certificate
 <dd>Specifies the username of the security domain of the subsystem. This is an <code>optional</code> parameter.</dd>
 <dt><code>-W &lt;security domain password file&gt; </code></dt>
 <dd>Specifies the file containing the password of the security domain of the subsystem. This is an <code>optional</code> parameter.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Prints additional help information.</dd>
 <dt><code>-v</code></dt>
 <dd>Displays verbose information about the installation. This flag can be provided multiple times to increase verbosity. See <code>pkidestroy -h </code> for details. </dd>

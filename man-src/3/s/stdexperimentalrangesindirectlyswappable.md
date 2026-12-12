@@ -4,6 +4,7 @@ name: "stdexperimentalrangesindirectlyswappable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesindirectlyswappable/"
+description: "std::experimental::ranges::IndirectlySwappable - std::experimental::ranges::IndirectlySwappable"
 ---
 
 std::experimental::ranges::IndirectlySwappable - std::experimental::ranges::IndirectlySwappable

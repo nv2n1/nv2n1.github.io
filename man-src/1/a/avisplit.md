@@ -46,18 +46,17 @@ description: "avisplit – split AVI-files into chunks of a maximum size"
 <p> will grab Minutes 10 to 11 and 13 to 14 from my_file.avi and merge it into out.avi</p>
 <h2>BAD SYNCH</h2>
 <p> When you split a file with <code>avisplit</code> and the A/V sync for the first file is OK but the sync on all successive files is bad then have a look at the output of <a href="/docs/linux/man/1-tcprobe/">tcprobe</a>(1) (shortend). </p>
-<p>&nbsp;<wbr>| V: 25.000 fps, codec=dvsd, frames=250, width=720, height=576 </p>
-<p>&nbsp;<wbr>| A: 48000 Hz, format=0x01, bits=16, channels=2, bitrate=1536 kbps, </p>
-<p>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>10</i>&nbsp;<wbr>chunks, 1920000 bytes </p>
+<p>&nbsp;| V: 25.000 fps, codec=dvsd, frames=250, width=720, height=576 </p>
+<p>&nbsp;| A: 48000 Hz, format=0x01, bits=16, channels=2, bitrate=1536 kbps, </p>
+<p>&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;<i>10</i>&nbsp;chunks, 1920000 bytes </p>
 <p> You&#8217;ll see the AVI file has only 10 Audio chunks but 250 video chunks. That means one audio chunk spans several video frames. avisplit can not cut a chunk in half, it only handles complete chunks. If you do, say, avisplit -s 20, it is possible that the first file will have 6 audio chunks and the second one only 4 meaning there is too much audio in the first AVI file. </p>
 <p> The solution is to remux the AVI file with</p>
 <dl>
-<dt>
-</dt><dd> <code>transcode -i in.avi -P1 -N 0x1 -y raw -o out.avi</code></dd></dl>
+<dd> <code>transcode -i in.avi -P1 -N 0x1 -y raw -o out.avi</code></dd></dl>
 <p> (of course -N 0x1 is not correct for all AVI files). Now look at tcprobe again </p>
-<p>&nbsp;<wbr>| V: 25.000 fps, codec=dvsd, frames=250, width=720, height=576 </p>
-<p>&nbsp;<wbr>| A: 48000 Hz, format=0x01, bits=16, channels=2, bitrate=1536 kbps, </p>
-<p>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>250</i>&nbsp;<wbr>chunks, 1920000 bytes </p>
+<p>&nbsp;| V: 25.000 fps, codec=dvsd, frames=250, width=720, height=576 </p>
+<p>&nbsp;| A: 48000 Hz, format=0x01, bits=16, channels=2, bitrate=1536 kbps, </p>
+<p>&nbsp;|&nbsp;&nbsp;&nbsp;<i>250</i>&nbsp;chunks, 1920000 bytes </p>
 <p> The data in this file is <i>exactly</i> the same (its bit-identical) as it was in in.avi; the AVI file was just written in a different way, we do now have 250 audio chunks which makes splitting much easier and more accurate for avisplit.</p>
 <h2>AUTHORS</h2>
 <p> <code>avisplit</code> was written by Thomas Oestreich<br/>

@@ -18,8 +18,7 @@ description: "extcheck – A utility to detect jar conflicts"
 <p> If the manifest of any jar file in the extensions directory has the same <i>Specification-title</i> and the same or a newer <i>Specification-version</i> number, a non-zero error code is returned. A non-zero error code is also returned if <i>targetfile.jar</i> does not have the <i>Specification-title</i> or <i>Specification-version</i> attributes in its manifest. </p>
 <h2>Options</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>-verbose</dt>
 <dd>Lists Jar files in the extension directory as they are checked. Additionally, manifest attributes of the target jar file and any conflicting jar files are also reported.</dd>
 <dt>-Joption</dt>
@@ -27,4 +26,4 @@ description: "extcheck – A utility to detect jar conflicts"
 </dl>
 <h2>See Also</h2>
 <p><a href="/docs/linux/man/1-jar/">jar</a>(1) </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

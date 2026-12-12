@@ -37,16 +37,13 @@ int klogctl(int type, char *bufp, int len);
 <dd> Read and clear all messages remaining in the ring buffer. The call does precisely the same as for a <i>type</i> of 3, but also executes the &quot;clear ring buffer&quot; command.</dd>
 <dt><code>SYSLOG_ACTION_CLEAR</code> (5)</dt>
 <dd> The call executes just the &quot;clear ring buffer&quot; command. The <i>bufp</i> and <i>len</i> arguments are ignored.</dd>
-<dt>
-</dt><dd> This command does not really clear the ring buffer. Rather, it sets a kernel bookkeeping variable that determines the results returned by commands 3 (<code>SYSLOG_ACTION_READ_ALL</code>) and 4 (<code>SYSLOG_ACTION_READ_CLEAR</code>). This command has no effect on commands 2 (<code>SYSLOG_ACTION_READ</code>) and 9 (<code>SYSLOG_ACTION_SIZE_UNREAD</code>).</dd>
+<dd> This command does not really clear the ring buffer. Rather, it sets a kernel bookkeeping variable that determines the results returned by commands 3 (<code>SYSLOG_ACTION_READ_ALL</code>) and 4 (<code>SYSLOG_ACTION_READ_CLEAR</code>). This command has no effect on commands 2 (<code>SYSLOG_ACTION_READ</code>) and 9 (<code>SYSLOG_ACTION_SIZE_UNREAD</code>).</dd>
 <dt><code>SYSLOG_ACTION_CONSOLE_OFF</code> (6)</dt>
 <dd> The command saves the current value of <i>console_loglevel</i> and then sets <i>console_loglevel</i> to <i>minimum_console_loglevel</i>, so that no messages are printed to the console. Before Linux 2.6.32, the command simply sets <i>console_loglevel</i> to <i>minimum_console_loglevel</i>. See the discussion of <i>/proc/sys/kernel/printk</i>, below.</dd>
-<dt>
-</dt><dd> The <i>bufp</i> and <i>len</i> arguments are ignored.</dd>
+<dd> The <i>bufp</i> and <i>len</i> arguments are ignored.</dd>
 <dt><code>SYSLOG_ACTION_CONSOLE_ON</code> (7)</dt>
 <dd> If a previous <code>SYSLOG_ACTION_CONSOLE_OFF</code> command has been performed, this command restores <i>console_loglevel</i> to the value that was saved by that command. Before Linux 2.6.32, this command simply sets <i>console_loglevel</i> to <i>default_console_loglevel</i>. See the discussion of <i>/proc/sys/kernel/printk</i>, below.</dd>
-<dt>
-</dt><dd> The <i>bufp</i> and <i>len</i> arguments are ignored.</dd>
+<dd> The <i>bufp</i> and <i>len</i> arguments are ignored.</dd>
 <dt><code>SYSLOG_ACTION_CONSOLE_LEVEL</code> (8)</dt>
 <dd> The call sets <i>console_loglevel</i> to the value given in <i>len</i>, which must be an integer between 1 and 8 (inclusive). The kernel silently enforces a minimum value of <i>minimum_console_loglevel</i> for <i>len</i>. See the <i>log level</i> section for details. The <i>bufp</i> argument is ignored.</dd>
 <dt><code>SYSLOG_ACTION_SIZE_UNREAD</code> (9) (since Linux 2.4.10)</dt>

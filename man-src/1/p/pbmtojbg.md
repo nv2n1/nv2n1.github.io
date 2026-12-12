@@ -17,7 +17,7 @@ description: "pbmtojbg – portable bitmap to JBIG1 file converter"
 <p> A <i>JBIG1</i> encoded image can be stored in several resolutions (progressive mode). These resolution layers can be stored all in one single BIE or they can be stored in several separate BIE files. All resolution layers except the lowest one are stored merely as differences to the next lower resolution layer, because this requires less space than encoding the full image completely every time. Each resolution layer has twice the number of horizontal and vertical pixels than the next lower layer. <i>JBIG1</i> files can also store several bits per pixel as separate bitmap planes, and <i>pbmtojbg</i> can read a PGM file and transform it into a multi-bitplane BIE. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> A single hyphen instead of an input file name will cause <i>pbmtojbg</i> to read the data from standard input instead from a file.</dd>
 <dt><code>-q</code></dt>
 <dd> Encode the image in one single resolution layer (sequential mode). This is usually the most efficient compression method. By default, the number of resolution layers is chosen automatically such that the lowest layer image is not larger than 640 &#215; 480 pixels. This is a shortcut for <code>-d 0</code>.</dd>
@@ -42,19 +42,19 @@ description: "pbmtojbg – portable bitmap to JBIG1 file converter"
 <dt><code>-o</code><i> number</i></dt>
 <dd> <i>JBIG1</i> separates an image into several horizontal stripes, resolution layers and planes, were each plane contains one bit per pixel. One single stripe in one plane and layer is encoded as a data unit called stripe data entity (SDE) inside the BIE. There are 12 different possible orders in which the SDEs can be stored inside the BIE and <i>number</i> selects which one shall be used. The order of the SDEs is only relevant for applications that want to decode a <i>JBIG1</i> file which has not yet completely arrived from e.g. a slow network connection. For instance some applications prefer that the outermost of the three loops (stripes, layers, planes) is over all layers so that all data of the lowest resolution layer is transmitted first.<br/>
  The following values for <i>number</i> select these loop arrangements for writing the SDEs (outermost loop first): </dd>
-<p>0&nbsp;<wbr>&nbsp;<wbr><tt>&nbsp;<wbr>&nbsp;<wbr></tt>planes, layers, stripes</p>
-<p>2&nbsp;<wbr>&nbsp;<wbr><tt>&nbsp;<wbr>&nbsp;<wbr></tt>layers, planes, stripes</p>
-<p>3&nbsp;<wbr>&nbsp;<wbr><tt>&nbsp;<wbr>&nbsp;<wbr></tt>layers, stripes, planes</p>
-<p>4&nbsp;<wbr>&nbsp;<wbr><tt>&nbsp;<wbr>&nbsp;<wbr></tt>stripes, planes, layers</p>
-<p>5&nbsp;<wbr>&nbsp;<wbr><tt>&nbsp;<wbr>&nbsp;<wbr></tt>planes, stripes, layers</p>
-<p>6&nbsp;<wbr>&nbsp;<wbr><tt>&nbsp;<wbr>&nbsp;<wbr></tt>stripes, layers, planes</p>
+<p>0&nbsp;&nbsp;<tt>&nbsp;&nbsp;</tt>planes, layers, stripes</p>
+<p>2&nbsp;&nbsp;<tt>&nbsp;&nbsp;</tt>layers, planes, stripes</p>
+<p>3&nbsp;&nbsp;<tt>&nbsp;&nbsp;</tt>layers, stripes, planes</p>
+<p>4&nbsp;&nbsp;<tt>&nbsp;&nbsp;</tt>stripes, planes, layers</p>
+<p>5&nbsp;&nbsp;<tt>&nbsp;&nbsp;</tt>planes, stripes, layers</p>
+<p>6&nbsp;&nbsp;<tt>&nbsp;&nbsp;</tt>stripes, layers, planes</p>
 <p> All loops count starting with zero, however by adding 8 to the above order code, the layer loop can be reversed so that it counts down to zero and then higher resolution layers will be stored before lower layers. Default order is 3 which writes at first all planes of the first stripe and then completes layer 0 before continuing with the next layer and so on.</p>
 <dt><code>-p</code><i> number</i></dt>
 <dd> This option allows to activate or deactivate various optional algorithms defined in the <i>JBIG1</i> standard. Just add the numbers of the following options which you want to activate in order to get the <i>number</i> value: </dd>
-<p>4&nbsp;<wbr><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>deterministic prediction&nbsp;<wbr>(DPON)</p>
-<p>8&nbsp;<wbr><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>layer 0 typical prediction&nbsp;<wbr>(TPBON)</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>16&nbsp;<wbr><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>diff. layer typ. pred.&nbsp;<wbr>(TPDON)</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>64&nbsp;<wbr><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>layer 0 two-line template&nbsp;<wbr>(LRLTWO)</p>
+<p>4&nbsp;<tt>&nbsp;&nbsp;&nbsp;</tt>deterministic prediction&nbsp;(DPON)</p>
+<p>8&nbsp;<tt>&nbsp;&nbsp;&nbsp;</tt>layer 0 typical prediction&nbsp;(TPBON)</p>
+<p>&nbsp;&nbsp;16&nbsp;<tt>&nbsp;&nbsp;&nbsp;</tt>diff. layer typ. pred.&nbsp;(TPDON)</p>
+<p>&nbsp;&nbsp;64&nbsp;<tt>&nbsp;&nbsp;&nbsp;</tt>layer 0 two-line template&nbsp;(LRLTWO)</p>
 <p> Except for special applications (like communication with <i>JBIG1</i> subset implementations) and for debugging purposes you will normally not want to change anything here. The default is 28, which provides the best compression result.</p>
 <dt><code>-C</code><i> string</i></dt>
 <dd> Add the <i>string</i> in a comment marker segment to the produced data stream. (There is no support at present for adding comments that contain the zero byte.)</dd>

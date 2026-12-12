@@ -13,8 +13,7 @@ description: "iscsi_create_flashnode_sess – Add flashnode session entry in sys
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to host data</dd></dl>
+<dd>pointer to host data</dd></dl>
 <p> <i>index</i></p>
 <dl>
 <dd>index of flashnode to add in sysfs</dd></dl>

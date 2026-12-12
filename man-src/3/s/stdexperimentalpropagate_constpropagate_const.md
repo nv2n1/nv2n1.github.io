@@ -4,6 +4,7 @@ name: "stdexperimentalpropagate_constpropagate_const"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpropagate_constpropagate_const/"
+description: "std::experimental::propagate_const<T>::propagate_const - std::experimental::propagate_const<T>::propagate_const"
 ---
 
 std::experimental::propagate_const&lt;T&gt;::propagate_const - std::experimental::propagate_const&lt;T&gt;::propagate_const

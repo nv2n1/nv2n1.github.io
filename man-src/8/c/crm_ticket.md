@@ -14,59 +14,59 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <p>crm_ticket &#8211; Perform tasks related to cluster tickets. Allows ticket attributes to be queried, modified and deleted.</p>
 <h2>Options</h2>
 <dl>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd>This text</dd>
-<dt>-$, <code>&#8211;version</code></dt>
+<dt>-$, <code>--version</code></dt>
 <dd>Version information</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd>Increase debug output</dd>
-<dt><code>-Q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-Q</code>, <code>--quiet</code></dt>
 <dd>Print only the value on stdout</dd>
-<dt><code>-t</code>, <code>&#8211;ticket</code>=<i>value</i></dt>
+<dt><code>-t</code>, <code>--ticket</code>=<i>value</i></dt>
 <dd>Ticket ID</dd></dl>
 <h3>Queries:</h3>
 <dl>
-<dt><code>-l</code>, <code>&#8211;info</code></dt>
+<dt><code>-l</code>, <code>--info</code></dt>
 <dd>Display the information of ticket(s)</dd>
-<dt><code>-L</code>, <code>&#8211;details</code></dt>
+<dt><code>-L</code>, <code>--details</code></dt>
 <dd>Display the details of ticket(s)</dd>
-<dt><code>-w</code>, <code>&#8211;raw</code></dt>
+<dt><code>-w</code>, <code>--raw</code></dt>
 <dd>Display the IDs of ticket(s)</dd>
-<dt><code>-q</code>, <code>&#8211;query-xml</code></dt>
+<dt><code>-q</code>, <code>--query-xml</code></dt>
 <dd>Query the XML of ticket(s)</dd>
-<dt><code>-c</code>, <code>&#8211;constraints</code></dt>
+<dt><code>-c</code>, <code>--constraints</code></dt>
 <dd>Display the rsc_ticket constraints that apply to ticket(s)</dd></dl>
 <h3>Commands:</h3>
 <dl>
-<dt><code>-g</code>, <code>&#8211;grant</code></dt>
+<dt><code>-g</code>, <code>--grant</code></dt>
 <dd>Grant a ticket to this cluster site</dd>
-<dt><code>-r</code>, <code>&#8211;revoke</code></dt>
+<dt><code>-r</code>, <code>--revoke</code></dt>
 <dd>Revoke a ticket from this cluster site</dd>
-<dt><code>-s</code>, <code>&#8211;standby</code></dt>
+<dt><code>-s</code>, <code>--standby</code></dt>
 <dd>Tell this cluster site this ticket is standby</dd>
-<dt><code>-a</code>, <code>&#8211;activate</code></dt>
+<dt><code>-a</code>, <code>--activate</code></dt>
 <dd>Tell this cluster site this ticket is active</dd></dl>
 <h3>Advanced Commands:</h3>
 <dl>
-<dt><code>-G</code>, <code>&#8211;get-attr</code>=<i>value</i></dt>
+<dt><code>-G</code>, <code>--get-attr</code>=<i>value</i></dt>
 <dd>Display the named attribute for a ticket</dd>
-<dt><code>-S</code>, <code>&#8211;set-attr</code>=<i>value</i></dt>
+<dt><code>-S</code>, <code>--set-attr</code>=<i>value</i></dt>
 <dd>Set the named attribtue for a ticket</dd>
-<dt><code>-D</code>, <code>&#8211;delete-attr</code>=<i>value</i></dt>
+<dt><code>-D</code>, <code>--delete-attr</code>=<i>value</i></dt>
 <dd>Delete the named attribute for a ticket</dd>
-<dt><code>-C</code>, <code>&#8211;cleanup</code></dt>
+<dt><code>-C</code>, <code>--cleanup</code></dt>
 <dd>Delete all state of a ticket at this cluster site</dd></dl>
 <h3>Additional Options:</h3>
 <dl>
-<dt><code>-v</code>, <code>&#8211;attr-value</code>=<i>value</i></dt>
+<dt><code>-v</code>, <code>--attr-value</code>=<i>value</i></dt>
 <dd>Attribute value to use with <code>-S</code></dd>
-<dt><code>-d</code>, <code>&#8211;default</code>=<i>value</i></dt>
+<dt><code>-d</code>, <code>--default</code>=<i>value</i></dt>
 <dd>(Advanced) The default attribute value to display if none is found. For use with <code>-G</code></dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd>(Advanced) Force the action to be performed</dd>
-<dt><code>-n</code>, <code>&#8211;set-name</code>=<i>value</i></dt>
+<dt><code>-n</code>, <code>--set-name</code>=<i>value</i></dt>
 <dd>(Advanced) ID of the instance_attributes object to change</dd>
-<dt><code>-i</code>, <code>&#8211;nvpair</code>=<i>value</i></dt>
+<dt><code>-i</code>, <code>--nvpair</code>=<i>value</i></dt>
 <dd>(Advanced) ID of the nvpair object to change/delete</dd></dl>
 <h2>Examples</h2>
 <p>Display the info of tickets:</p>

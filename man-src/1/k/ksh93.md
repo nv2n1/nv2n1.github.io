@@ -92,7 +92,7 @@ description: "ksh, rksh, pfksh – KornShell, a standard/restricted command and 
 <dd> <p> No space is permitted between <i>varname</i> and the <code>=</code>. The variable <i>varname</i> is unset before the assignment. An <i>assign_list</i> can be one of the following: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>word</i> ...</dt>
 <dd> <p> Indexed array assignment. </p>
@@ -120,44 +120,44 @@ description: "ksh, rksh, pfksh – KornShell, a standard/restricted command and 
 <p> <i>Aliasing</i> is performed when scripts are read, not while they are executed. Therefore, for an alias to take effect, the <code>alias</code> definition command has to be executed before the command which references the alias is read. </p>
 <p> The following aliases are compiled into the shell but can be unset or redefined: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>autoload=&#180;typeset -fu&#180;</code></dt>
-<dd>  </dd>
+
 <dt><code>command=&#180;command &#180;</code></dt>
-<dd>  </dd>
+
 <dt><code>compound=&#180;typeset -C&#180;</code></dt>
-<dd>  </dd>
+
 <dt><code>fc=hist</code></dt>
-<dd>  </dd>
+
 <dt><code>float=&#180;typeset -lE&#180;</code></dt>
-<dd>  </dd>
+
 <dt><code>functions=&#180;typeset -f&#180;</code></dt>
-<dd>  </dd>
+
 <dt><code>hash=&#180;alias -t --&#180;</code></dt>
-<dd>  </dd>
+
 <dt><code>history=&#180;hist -l&#180;</code></dt>
-<dd>  </dd>
+
 <dt><code>integer=&#180;typeset -li&#180;</code></dt>
-<dd>  </dd>
+
 <dt><code>nameref=&#180;typeset -n&#180;</code></dt>
-<dd>  </dd>
+
 <dt><code>nohup=&#180;nohup &#180;</code></dt>
-<dd>  </dd>
+
 <dt><code>r=&#180;hist -s&#180;</code></dt>
-<dd>  </dd>
+
 <dt><code>redirect=&#180;command exec&#180;</code></dt>
-<dd>  </dd>
+
 <dt><code>source=&#180;command </code><code>.</code><code>&#180;</code></dt>
-<dd>  </dd>
+
 <dt><code>stop=&#180;kill -s </code><code>STOP</code><code>&#180;</code></dt>
-<dd>  </dd>
+
 <dt><code>suspend=&#180;kill -s </code><code>STOP</code><code> $$&#180;</code></dt>
-<dd>  </dd>
+
 <dt><code>times=&#180;{ { time;} 2&gt;&amp;1;}&#180;</code></dt>
-<dd>  </dd>
+
 <dt><code>type=&#180;whence -v&#180;</code></dt>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h3>Tilde Substitution.</h3>
 <p> After alias substitution is performed, each word is checked to see if it begins with an unquoted <code>&asymp;</code>. For tilde substitution, <i>word</i> also refers to the <i>word</i> portion of parameter expansion (see <i>Parameter Expansion</i> below). If it does, then the word up to a <code>/</code> is checked to see if it matches a user name in the password database (See <i>getpwname</i>(3).) If a match is found, the <code>&asymp;</code> and the matched login name are replaced by the login directory of the matched user. If no match is found, the original text is left unchanged. A <code>&asymp;</code> by itself, or in front of a <code>/</code>, is replaced by <code>$HOME</code>.  A <code>&asymp;</code> followed by a <code>+</code> or <code>-</code> is replaced by the value of <code>$PWD</code> and <code>$OLDPWD</code> respectively. </p>
@@ -254,15 +254,15 @@ description: "ksh, rksh, pfksh – KornShell, a standard/restricted command and 
 <dd> <p> <code>${</code><i>parameter</i><code>/</code><i>pattern</i><code>/</code><i>string</i><code>}</code> </p>
  </dd>
 <dt><code>${</code><i>parameter</i><code>//</code><i>pattern</i><code>/</code><i>string</i><code>}</code></dt>
-<dd>  </dd>
+
 <dt><code>${</code><i>parameter</i><code>/#</code><i>pattern</i><code>/</code><i>string</i><code>}</code></dt>
-<dd>  </dd>
+
 <dt><code>${</code><i>parameter</i><code>/%</code><i>pattern</i><code>/</code><i>string</i><code>}</code></dt>
 <dd> <p> Expands <i>parameter</i> and replaces the longest match of <i>pattern</i> with the given <i>string.</i> Each occurrence of <code>\</code><i>n</i> in <i>string</i> is replaced by the portion of <i>parameter</i> that matches the <i>n</i>-th sub-pattern. In the first form, only the first occurrence of <i>pattern</i> is replaced. In the second form, each match for <i>pattern</i> is replaced by the given <i>string.</i> The third form restricts the pattern match to the beginning of the string while the fourth form restricts the pattern match to the end of the string. When <i>string</i> is null, the <i>pattern</i> will be deleted and the <code>/</code> in front of <i>string</i> may be omitted. When <i>parameter</i> is <code>@</code>, <code>*</code>, or an array variable with subscript <code>@</code> or <code>*</code>, the substitution operation is applied to each element in turn. In this case, the <i>string</i> portion of <i>word</i> will be re-evaluated for each element. </p>
  </dd></dl>
 <p> The following parameters are automatically set by the shell: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>#</code></dt>
 <dd> <p> The number of positional parameters in decimal. </p>
@@ -366,7 +366,7 @@ description: "ksh, rksh, pfksh – KornShell, a standard/restricted command and 
 </dl>
 <p> The following variables are used by the shell: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>CDPATH</code></dt>
 <dd> <p> The search path for the <code>cd</code> command. </p>
@@ -459,7 +459,7 @@ description: "ksh, rksh, pfksh – KornShell, a standard/restricted command and 
 <dd> <p> The value of this parameter is used as a format string specifying how the timing information for pipelines prefixed with the <code>time</code> reserved word should be displayed. The <code>%</code> character introduces a format sequence that is expanded to a time value or other information. The format sequences and their meanings are as follows. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>%%</code></dt>
 <dd> <p> A literal <code>%</code>. </p>
@@ -500,7 +500,7 @@ description: "ksh, rksh, pfksh – KornShell, a standard/restricted command and 
 <h3>File Name Generation.</h3>
 <p> Following splitting, each field is scanned for the characters <code>*</code>, <code>?</code>, <code>(</code>, and unless the <code>-f</code> option has been set. If one of these characters appears, then the word is regarded as a <i>pattern</i>. Each file name component that contains any pattern character is replaced with a lexicographically sorted set of names that matches the pattern from that directory. If no file name is found that matches the pattern, then that component of the filename is left unchanged unless the pattern is prefixed with <code>&asymp;(N)</code> in which case it is removed as described below. If <code>FIGNORE</code>  is set, then each file name component that matches the pattern defined by the value of <code>FIGNORE</code>  is ignored when generating the matching filenames. The names <code>.</code> and <code>..</code> are also ignored. If <code>FIGNORE</code>  is not set, the character <code>.</code> at the start of each file name component will be ignored unless the first character of the pattern corresponding to this component is the character <code>.</code> itself. Note, that for other uses of pattern matching the <code>/</code> and <code>.</code> are not treated specially. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>*</code></dt>
 <dd> <p> Matches any string, including the null string. When used for filename expansion, if the <code>globstar</code> option is on, two adjacent <code>*</code>&#8216;s by itself will match all files and zero or more directories and subdirectories. If followed by a <code>/</code> then only directories and subdirectories will match. </p>
@@ -517,7 +517,7 @@ description: "ksh, rksh, pfksh – KornShell, a standard/restricted command and 
 </dl>
 <p> A <i>pattern-list</i> is a list of one or more patterns separated from each other with a <code>&amp;</code> or <code>|</code>. A <code>&amp;</code> signifies that all patterns must be matched whereas <code>|</code> requires that only one pattern be matched. Composite patterns can be formed with one or more of the following sub-patterns: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>?(</code><i>pattern-list</i><code>)</code></dt>
 <dd> <p> Optionally matches any one of the given patterns. </p>
@@ -545,7 +545,7 @@ description: "ksh, rksh, pfksh – KornShell, a standard/restricted command and 
 <p> By default, each pattern, or sub-pattern will match the longest string possible consistent with generating the longest overall match. If more than one match is possible, the one starting closest to the beginning of the string will be chosen. However, for each of the above compound patterns a <code>-</code> can be inserted in front of the <code>(</code> to cause the shortest match to the specified <i>pattern-list</i> to be used. </p>
 <p> When <i>pattern-list</i> is contained within parentheses, the backslash character <code>\</code> is treated specially even when inside a character class. All ANSI-C character escapes are recognized and match the specified character. In addition the following escape sequences are recognized: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>\d</code></dt>
 <dd> <p> Matches any character in the <code>digit</code> class. </p>
@@ -568,7 +568,7 @@ description: "ksh, rksh, pfksh – KornShell, a standard/restricted command and 
 </dl>
 <p> A pattern of the form <code>%(</code><i>pattern-pair</i>(s)<code>)</code> is a sub-pattern that can be used to match nested character expressions. Each <i>pattern-pair</i> is a two character sequence which cannot contain <code>&amp;</code> or <code>|</code>. The first <i>pattern-pair</i> specifies the starting and ending characters for the match. Each subsequent <i>pattern-pair</i> represents the beginning and ending characters of a nested group that will be skipped over when counting starting and ending character matches. The behavior is unspecified when the first character of a <i>pattern-pair</i> is alpha-numeric except for the following: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>D</code></dt>
 <dd> <p> Causes the ending character to terminate the search for this pattern without finding a match. </p>
@@ -587,7 +587,7 @@ description: "ksh, rksh, pfksh – KornShell, a standard/restricted command and 
 <p> Each sub-pattern in a composite pattern is numbered, starting at 1, by the location of the <code>(</code> within the pattern. The sequence <code>\</code><i>n</i>, where <i>n</i> is a single digit and <code>\</code><i>n</i> comes after the <i>n</i>-th. sub-pattern, matches the same string as the sub-pattern itself. </p>
 <p> Finally a pattern can contain sub-patterns of the form <code>&asymp;(</code><i>options</i><code>:</code><i>pattern-list</i><code>)</code>, where either <i>options</i> or <code>:</code><i>pattern-list</i> can be omitted. Unlike the other compound patterns, these sub-patterns are not counted in the numbered sub-patterns. <code>:</code><i>pattern-list</i> must be omitted for options <code>F</code>, <code>G</code>, <code>N ,</code> and <code>V</code> below. If <i>options</i> is present, it can consist of one or more of the following: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>+</code></dt>
 <dd> <p> Enable the following options. This is the default. </p>
@@ -893,7 +893,7 @@ description: "ksh, rksh, pfksh – KornShell, a standard/restricted command and 
 <p> The <i>environment</i> (see <i><a href="/docs/linux/man/7-environ/">environ</a></i>(7)) is a list of name-value pairs that is passed to an executed program in the same way as a normal argument list. The names must be <i>identifiers</i> and the values are character strings. The shell interacts with the environment in several ways. On invocation, the shell scans the environment and creates a variable for each name found, giving it the corresponding value and attributes and marking it <i>export</i>. Executed commands inherit the environment. If the user modifies the values of these variables or creates new ones, using the <code>export</code> or <code>typeset -x</code> commands, they become part of the environment. The environment seen by any executed command is thus composed of any name-value pairs originally inherited by the shell, whose values may be modified by the current shell, plus any additions which must be noted in <code>export</code> or <code>typeset -x</code> commands. </p>
 <p> The environment for any <i>simple-command</i> or function may be augmented by prefixing it with one or more variable assignments. A variable assignment argument is a word of the form <i>identifier=value</i>. Thus: </p>
 <dl>
-<dd> <p> <code>TERM</code><code>=450 cmd args</code><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>and<br/>
+<dd> <p> <code>TERM</code><code>=450 cmd args</code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>and<br/>
  <br/>
  <code>(export </code><code>TERM</code><code>; </code><code>TERM</code><code>=450; cmd args)</code> </p>
  </dd></dl>
@@ -932,7 +932,7 @@ echo a=b c
 <p> The <code>typeset</code> command with the <code>-T</code> and no option argument or operands will write all the type definitions to standard output in a form that that can be read in to create all they types.  </p>
 <h3>Jobs.</h3>
 <p> If the <code>monitor</code> option of the <code>set</code> command is turned on, an interactive shell associates a <i>job</i> with each pipeline. It keeps a table of current jobs, printed by the <code>jobs</code> command, and assigns them small integer numbers. When a job is started asynchronously with <code>&amp;</code>, the shell prints a line which looks like: </p>
-<p> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>[1] 1234<br/>
+<p> <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>[1] 1234<br/>
  </p>
 <p> indicating that the job which was started asynchronously was job number 1 and had one (top-level) process, whose process id was 1234. </p>
 <p> This paragraph and the next require features that are not in all versions of UNIX and may not apply. If you are running a job and wish to do something else you may hit the key <code>^Z</code> (control-Z) which sends a STOP signal to the current job. The shell will then normally indicate that the job has been `Stopped&#8217;, and print another prompt. You can then manipulate the state of this job, putting it in the background with the <code>bg</code> command, or run some other commands and then eventually bring the job back into the foreground with the foreground command <code>fg</code>. A <code>^Z</code> takes effect immediately and is like an interrupt in that pending output and unread input are discarded when it is typed. </p>
@@ -979,7 +979,7 @@ echo a=b c
 <p> The text of the last <code>HISTSIZE</code> (default 512) commands entered from a terminal device is saved in a <i>history</i> file. The file <code>$HOME</code><code>/.sh_history</code> is used if the <code>HISTFILE</code> variable is not set or if the file it names is not writable. A shell can access the commands of all <i>interactive</i> shells which use the same named <code>HISTFILE</code>.  The built-in command <code>hist</code> is used to list or edit a portion of this file. The portion of the file to be edited or listed can be selected by number or by giving the first character or characters of the command. A single command or range of commands can be specified. If you do not specify an editor program as an argument to <code>hist</code> then the value of the variable <code>HISTEDIT</code>  is used. If <code>HISTEDIT</code>  is unset, the obsolete variable <code>FCEDIT</code>  is used. If <code>FCEDIT</code>  is not defined, then <code>/bin/ed</code> is used. The edited command(s) is printed and re-executed upon leaving the editor unless you quit without writing. The <code>-s</code> option (and in obsolete versions, the editor name <code>-</code>) is used to skip the editing phase and to re-execute the command. In this case a substitution parameter of the form <i>old</i><code>=</code><i>new</i> can be used to modify the command before execution. For example, with the preset alias <code>r</code>, which is aliased to <code>&#180;hist -s&#180;</code>, typing `<code>r bad=good c</code>&#8216; will re-execute the most recent command which starts with the letter <code>c</code>, replacing the first occurrence of the string <code>bad</code> with the string <code>good</code>.  </p>
 <h3>In-line Editing Options.</h3>
 <p> Normally, each command line entered from a terminal device is simply typed followed by a <code>new-line</code> (`RETURN&#8217; or `LINE FEED&#8217;). If either the <code>emacs</code>, <code>gmacs</code>, or <code>vi</code> option is active, the user can edit the command line. To be in either of these edit modes <code>set</code> the corresponding option. An editing option is automatically selected each time the <code>VISUAL</code>  or <code>EDITOR</code>  variable is assigned a value ending in either of these option names. </p>
-<p> The editing features require that the user&#8217;s terminal accept `RETURN&#8217; as carriage return without line feed and that a space (`&nbsp;<wbr>&#8216;) must overwrite the current character on the screen. </p>
+<p> The editing features require that the user&#8217;s terminal accept `RETURN&#8217; as carriage return without line feed and that a space (`&nbsp;&#8216;) must overwrite the current character on the screen. </p>
 <p> Unless the <code>multiline</code> option is on, the editing modes implement a concept where the user is looking through a window at the current line. The window width is the value of <code>COLUMNS</code>  if it is defined, otherwise 80. If the window width is too small to display the prompt and leave at least 8 columns to enter input, the prompt is truncated from the left. If the line is longer than the window width minus two, a mark is displayed at the end of the window to notify the user. As the cursor moves and reaches the window boundaries the window will be centered about the cursor. The mark is a <code>&gt;</code> (&lt;<code>,</code> <code>*</code>) if the line extends on the right (left, both) side(s) of the window. </p>
 <p> The search commands in each edit mode provide access to the history file. Only strings are matched, not patterns, although a leading <code>^</code> in the string restricts the match to begin at the first character in the line. </p>
 <p> Each of the edit modes has an operation to list the files or commands that match a partially entered word. When applied to the first word on the line, or the first word after a <code>;</code>, <code>|</code>, <code>&amp;</code>, or <code>(</code>, and the word does not begin with <code>&asymp;</code> or contain a <code>/</code>, the list of aliases, functions, and executable commands defined by the <code>PATH</code> variable that could match the partial word is displayed. Otherwise, the list of files that match the given word is displayed. If the partially entered word does not contain any file expansion characters, a <code>*</code> is appended before generating these lists. After displaying the generated list, the input line is redrawn. These operations are called command name listing and file name listing, respectively. There are additional operations, referred to as command name completion and file name completion, which compute the list of matching commands or files, but instead of printing the list, replace the current word with a complete or partial match. For file name completion, if the match is unique, a <code>/</code> is appended if the file is a directory and a space is appended if the file is not a directory. Otherwise, the longest common prefix for all the matching files replaces the word. For command name completion, only the portion of the file names after the last <code>/</code> are used to find the longest command prefix. If only a single name matches this prefix, then the word is replaced with the command name followed by a space. When using a <i>tab</i> for completion that does not yield a unique match, a subsequent <i>tab</i> will provide a numbered list of matching alternatives. A specific selection can be made by entering the selection number followed by a <i>tab</i>.  </p>
@@ -1223,7 +1223,7 @@ echo a=b c
 <p> There are two typing modes. Initially, when you enter a command you are in the <i>input</i> mode. To edit, the user enters <i>control</i> mode by typing ESC (<code>033</code>) and moves the cursor to the point needing correction and then inserts or deletes characters or words as needed. Most control commands accept an optional repeat <i>count</i> prior to the command. </p>
 <p> When in <code>vi</code> mode on most systems, canonical processing is initially enabled and the command will be echoed again if the speed is 1200 baud or greater and it contains any control characters or less than one second has elapsed since the prompt was printed. The ESC character terminates canonical processing for the remainder of the command and the user can then modify the command line. This scheme has the advantages of canonical processing with the type-ahead echoing of raw mode. </p>
 <p> If the option <code>viraw</code> is also set, the terminal will always have canonical processing disabled. This mode is implicit for systems that do not support two alternate end of line delimiters, and may be helpful for certain terminals.  </p>
-<wbr><wbr><wbr><wbr><wbr><h3>Input Edit Commands</h3>
+<h3>Input Edit Commands</h3>
 <dl>
 <dd> <p> By default the editor is in input mode. </p>
  </dd>
@@ -1247,7 +1247,7 @@ echo a=b c
 <dd> <p> Attempts command or file name completion as described above and returns to input mode. If a partial completion occurs, repeating this will behave as if <code>=</code> were entered from control mode. If no match is found or entered after <i>space</i>, a <i>tab</i> is inserted. </p>
  </dd></dl>
 </dl>
-<wbr><wbr><wbr><wbr><wbr><h3>Motion Edit Commands</h3>
+<h3>Motion Edit Commands</h3>
 <dl>
 <dd> <p> These commands will move the cursor. </p>
  </dd>
@@ -1322,7 +1322,7 @@ echo a=b c
 <dd> <p> Moves to balancing <code>(</code>, <code>)</code>, <code>{</code>, <code>}</code>, <code>[</code>, or <code>]</code>. If cursor is not on one of the above characters, the remainder of the line is searched for the first occurrence of one of the above characters first. </p>
  </dd></dl>
 </dl>
-<wbr><wbr><wbr><wbr><wbr><h3>Search Edit Commands</h3>
+<h3>Search Edit Commands</h3>
 <dl>
 <dd> <p> These commands access your command history. </p>
  </dd>
@@ -1361,7 +1361,7 @@ echo a=b c
 <dd> <p> Search for next match of the last pattern to <code>/</code> or <code>?</code>, but in reverse direction. </p>
  </dd></dl>
 </dl>
-<wbr><wbr><wbr><wbr><wbr><h3>Text Modification Edit Commands</h3>
+<h3>Text Modification Edit Commands</h3>
 <dl>
 <dd> <p> These commands will modify the line. </p>
  </dd>
@@ -1373,7 +1373,7 @@ echo a=b c
 <dd> <p> Append text to the end of the line. Equivalent to <code>$a</code>. </p>
  </dd>
 <dt>[<i>count</i>]<code>c</code><i>motion</i></dt>
-<dd>  </dd>
+
 <dt><code>c</code>[<i>count</i>]<i>motion</i></dt>
 <dd> <p> Delete current character through the character that <i>motion</i> would move the cursor to and enter input mode. If <i>motion</i> is <code>c</code>, the entire line will be deleted and input mode entered. </p>
  </dd>
@@ -1390,7 +1390,7 @@ echo a=b c
 <dd> <p> Delete the current character through the end of line. Equivalent to <code>d$</code>. </p>
  </dd>
 <dt>[<i>count</i>]<code>d</code><i>motion</i></dt>
-<dd>  </dd>
+
 <dt><code>d</code>[<i>count</i>]<i>motion</i></dt>
 <dd> <p> Delete current character through the character that <i>motion</i> would move to. If <i>motion</i> is <code>d ,</code> the entire line will be deleted. </p>
  </dd>
@@ -1434,13 +1434,13 @@ echo a=b c
 <dd> <p> Command or file name completion as described above. </p>
  </dd></dl>
 </dl>
-<wbr><wbr><wbr><wbr><wbr><h3>Other Edit Commands</h3>
+<h3>Other Edit Commands</h3>
 <dl>
 <dd> <p> Miscellaneous commands. </p>
  </dd>
 <dl>
 <dt>[<i>count</i>]<code>y</code><i>motion</i></dt>
-<dd>  </dd>
+
 <dt><code>y</code>[<i>count</i>]<i>motion</i></dt>
 <dd> <p> Yank current character through character that <i>motion</i> would move the cursor to and puts them into the delete buffer. The text and cursor are unchanged. </p>
  </dd>
@@ -1565,13 +1565,13 @@ echo a=b c
 <dt><code>getconf</code><i>name</i><i>pathname</i> ] ]</dt>
 <dd> <p> Prints the current value of the configuration parameter given by <i>name</i>. The configuration parameters are defined by the IEEE POSIX 1003.1 and IEEE POSIX 1003.2 standards. (See <i>pathconf</i>(2) and <i>sysconf</i>(2).) The <i>pathname</i> argument is required for parameters whose value depends on the location in the file system. If no arguments are given, <code>getconf</code> prints the names and values of the current configuration parameters. The pathname <code>/</code> is used for each of the parameters that requires <i>pathname</i>. </p>
  </dd>
-<dt><code>getopts</code><code>&nbsp;<wbr>-a</code><i>name</i> ] <i>optstring vname</i><i>arg</i> ... ]</dt>
+<dt><code>getopts</code><code>&nbsp;-a</code><i>name</i> ] <i>optstring vname</i><i>arg</i> ... ]</dt>
 <dd> <p> Checks <i>arg</i> for legal options. If <i>arg</i> is omitted, the positional parameters are used. An option argument begins with a <code>+</code> or a <code>-</code>. An option not beginning with <code>+</code> or <code>-</code> or the argument <code>--</code> ends the options. Options beginning with <code>+</code> are only recognized when <i>optstring</i> begins with a <code>+</code>. <i>optstring</i> contains the letters that <code>getopts</code> recognizes. If a letter is followed by a <code>:</code>, that option is expected to have an argument. The options can be separated from the argument by blanks. The option <code>-?</code> causes <code>getopts</code> to generate a usage message on standard error. The <code>-a</code> argument can be used to specify the name to use for the usage message, which defaults to <code>$0</code>. </p>
 <p> <code>getopts</code> places the next option letter it finds inside variable <i>vname</i> each time it is invoked. The option letter will be prepended with a <code>+</code> when <i>arg</i> begins with a <code>+</code>. The index of the next <i>arg</i> is stored in <code>OPTIND</code>.  The option argument, if any, gets stored in <code>OPTARG</code>.  </p>
 <p> A leading <code>:</code> in <i>optstring</i> causes <code>getopts</code> to store the letter of an invalid option in <code>OPTARG</code>,  and to set <i>vname</i> to <code>?</code> for an unknown option and to <code>:</code> when a required option argument is missing. Otherwise, <code>getopts</code> prints an error message. The exit status is non-zero when there are no more options. </p>
 <p> There is no way to specify any of the options <code>:</code>, <code>+</code>, <code>-</code>, <code>?</code>, <code>[</code>, and <code>]</code>. The option <code>#</code> can only be specified as the first option. </p>
  </dd>
-<dd> <p> <code>hist</code> <code>-e</code> <i>ename</i> &nbsp;<wbr>] <code>-nlr</code> ] <i>first</i> <i>last</i> ] ] </p>
+<dd> <p> <code>hist</code> <code>-e</code> <i>ename</i> &nbsp;] <code>-nlr</code> ] <i>first</i> <i>last</i> ] ] </p>
  </dd>
 <dt><code>hist -s </code><i>old</i><code>=</code><i>new</i> ] <i>command</i> ]</dt>
 <dd> <p> In the first form, a range of commands from <i>first</i> to <i>last</i> is selected from the last <code>HISTSIZE</code>  commands that were typed at the terminal. The arguments <i>first</i> and <i>last</i> may be specified as a number or as a string. A string is used to locate the most recent command starting with the given string. A negative number is used as an offset to the current command number. If the <code>-l</code> option is selected, the commands are listed on standard output. Otherwise, the editor program <i>ename</i> is invoked on a file containing these keyboard commands. If <i>ename</i> is not supplied, then the value of the variable <code>HISTEDIT</code>  is used. If <code>HISTEDIT</code>  is not set, then <code>FCEDIT</code>  (default <code>/bin/ed</code>) is used as the editor. When editing is complete, the edited command(s) is executed if the changes have been saved. If <i>last</i> is not specified, then it will be set to <i>first</i>. If <i>first</i> is not specified, the default is the previous command for editing and -16 for listing. The option <code>-r</code> reverses the order of the commands and the option <code>-n</code> suppresses command numbers when listing. In the second form, <i>command</i> is interpreted as <i>first</i> described above and defaults to the last command executed. The resulting command is executed after the optional substitution <i>old</i><code>=</code><i>new</i> is performed. </p>
@@ -1597,7 +1597,7 @@ echo a=b c
 <dd> <p> With no options or with option <code>-</code> or <code>--</code>, each <i>arg</i> is printed on standard output. The <code>-f</code> option causes the arguments to be printed as described by <code>printf</code>. In this case, any <code>e</code>, <code>n</code>, <code>r</code>, <code>R</code> options are ignored. Otherwise, unless the <code>-C</code>, <code>-R</code>, <code>-r</code>, or <code>-v</code> are specified, the following escape conventions will be applied: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>\a</code></dt>
 <dd> <p> The alert character (ascii <code>07</code>). </p>
@@ -1638,7 +1638,7 @@ echo a=b c
 <dd> <p> The arguments <i>arg</i> are printed on standard output in accordance with the ANSI-C formatting rules associated with the format string <i>format</i>. If the number of arguments exceeds the number of format specifications, the <code>format</code> string is reused to format remaining arguments. The following extensions can also be used: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>%b</code></dt>
 <dd> <p> A <code>%b</code> format can be used instead of <code>%s</code> to cause escape sequences in the corresponding <i>arg</i> to be expanded as described in <code>print.</code> </p>
@@ -1695,7 +1695,7 @@ echo a=b c
 <dd> <p> The options for this command have meaning as follows: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-A</code></dt>
 <dd> <p> Array assignment. Unset the variable <i>vname</i> and assign values sequentially from the <i>arg</i> list. If <code>+A</code> is used, the variable <i>vname</i> is not unset first. </p>
@@ -1740,7 +1740,7 @@ echo a=b c
 <dd> <p> The following argument can be one of the following option names: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>allexport</code></dt>
 <dd> <p> Same as <code>-a</code>. </p>
@@ -1870,7 +1870,7 @@ echo a=b c
 <dd> <p> Sets attributes and values for shell variables and functions. When invoked inside a function defined with the <code>function</code> <i>name</i> syntax, a new instance of the variable <i>vname</i> is created, and the variable&#8217;s value and type are restored when the function completes. The following list of attributes may be specified: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-A</code></dt>
 <dd> <p> Declares <i>vname</i> to be an associative array. Subscripts are strings rather than arithmetic expressions. </p>
@@ -1954,7 +1954,7 @@ echo a=b c
 <dd> <p> Set or display a resource limit. The available resource limits are listed below. Many systems do not support one or more of these limits. The limit for a specified resource is set when <i>limit</i> is specified. The value of <i>limit</i> can be a number in the unit specified below with each resource, or the value <code>unlimited</code>. The <code>-H</code> and <code>-S</code> options specify whether the hard limit or the soft limit for the given resource is set. A hard limit cannot be increased once it is set. A soft limit can be increased up to the value of the hard limit. If neither the <code>H</code> nor <code>S</code> option is specified, the limit applies to both. The current resource limit is printed when <i>limit</i> is omitted. In this case, the soft limit is printed unless <code>H</code> is specified. When more than one resource is specified, then the limit name and unit is printed before the value. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-a</code></dt>
 <dd> <p> Lists all of the current resource limits. </p>

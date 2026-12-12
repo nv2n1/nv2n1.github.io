@@ -4,6 +4,7 @@ name: "deductionguidesforstdscoped_allocator_adaptor"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-deductionguidesforstdscoped_allocator_adaptor/"
+description: "deductionguidesforstd::scoped_allocator_adaptor - deductionguidesforstd::scoped_allocator_adaptor"
 ---
 
 deductionguidesforstd::scoped_allocator_adaptor - deductionguidesforstd::scoped_allocator_adaptor

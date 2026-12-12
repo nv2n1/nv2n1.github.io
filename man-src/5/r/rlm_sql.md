@@ -12,21 +12,21 @@ description: "rlm_sql – FreeRADIUS Module"
 <p>The <i>rlm_sql</i> module provides an SQL interface to retrieve authorization information and store accounting information. It can be used in conjunction with, or in lieu of the files and detail modules. The SQL module has drivers to support the following SQL databases: </p>
 <dl>
 <dd>
-<pre><br>
+<pre><br/>
  db2
-<br>
+<br/>
  iodbc
-<br>
+<br/>
  mysql
-<br>
+<br/>
  oracle
-<br>
+<br/>
  postgresql
-<br>
+<br/>
  sybase
-<br>
+<br/>
  unixodbc
-<br></pre>
+<br/></pre>
 </dd></dl>
 <p> Due to the size of the configuration variables, the sql module is usually configured in a separate file, which is included in the main radiusd.conf via an include directive. </p>
 <p> The main configuration items to be aware of are:</p>
@@ -34,26 +34,21 @@ description: "rlm_sql – FreeRADIUS Module"
 <dt>driver</dt>
 <dd>This variable specifies the driver to be loaded.</dd>
 <dt>server</dt>
-<dd>
-</dd><dt>login</dt>
-<dd>
-</dd><dt>password</dt>
+<dt>login</dt>
+<dt>password</dt>
 <dd>These specify the servername, username, and password the module will use to connect to the database.</dd>
 <dt>radius_db</dt>
 <dd>The name of the database where the radius tables are stored.</dd>
 <dt>acct_table1</dt>
-<dd>
-</dd><dt>acct_table2</dt>
+<dt>acct_table2</dt>
 <dd>These specify the tables names for accounting records. acct_table1 specifies the table where Start records are stored. acct_table2 specifies the table where Stop records are stored. In most cases, this should be the same table.</dd>
 <dt>postauth_table</dt>
 <dd>The name of the table to store post-authentication data.</dd>
 <dt>authcheck_table</dt>
-<dd>
-</dd><dt>authreply_table</dt>
+<dt>authreply_table</dt>
 <dd>The tables where individual Check-Items and Reply-Items are stored.</dd>
 <dt>groupcheck_table</dt>
-<dd>
-</dd><dt>groupreply_table</dt>
+<dt>groupreply_table</dt>
 <dd>The tables where group Check-Items and Reply-Items are stored.</dd>
 <dt>usergroup_table</dt>
 <dd>The table where username to group relationships are stored.</dd>
@@ -72,26 +67,21 @@ description: "rlm_sql – FreeRADIUS Module"
 <dt>query_on_not_found</dt>
 <dd>This option is set to &#8216;yes&#8217; or &#8216;no&#8217;. If set to yes, then the default user profile is returned if no specific match was found for the user.</dd>
 <dt>authorize_check_query</dt>
-<dd>
-</dd><dt>authorize_reply_query</dt>
+<dt>authorize_reply_query</dt>
 <dd>These queries are run during the authorization stage to extract the user authorization information from the ${authcheck_table} and ${authreply_table}.</dd>
 <dt>authorize_group_check_query</dt>
-<dd>
-</dd><dt>authorize_group_reply_query</dt>
+<dt>authorize_group_reply_query</dt>
 <dd>These queries are run during the authorization stage to extract the group authorization information from the ${groupcheck_table} and ${groupreply_table}.</dd>
 <dt>accounting_onoff_query</dt>
 <dd>The query to be run when receiving an Accounting On or Accounting Off packet.</dd>
 <dt>accounting_update_query</dt>
-<dd>
-</dd><dt>accounting_update_query_alt</dt>
+<dt>accounting_update_query_alt</dt>
 <dd>The query to be run when receiving an Accounting Update packet. If the primary query fails, the alt query is run.</dd>
 <dt>accounting_start_query</dt>
-<dd>
-</dd><dt>accounting_start_query_alt</dt>
+<dt>accounting_start_query_alt</dt>
 <dd>The query to be run when receiving an Accounting Start packet. If the primary query fails, the alt query is run.</dd>
 <dt>accounting_stop_query</dt>
-<dd>
-</dd><dt>accounting_stop_query_alt</dt>
+<dt>accounting_stop_query_alt</dt>
 <dd>The query to be run when receiving an Accounting Stop packet. If the primary query fails, the alt query is run.</dd>
 <dt>simul_count_query</dt>
 <dd>The query to be run to return the number simultaneous sessions for the purposes of limiting Simultaneous Use.</dd>

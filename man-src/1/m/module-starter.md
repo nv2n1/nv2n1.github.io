@@ -5,6 +5,7 @@ name: "module-starter"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-module-starter/"
+description: "module-starter - creates a skeleton module distribution"
 ---
 
 module-starter - creates a skeleton module distribution 
@@ -20,7 +21,7 @@ module-starter - creates a skeleton module distribution
 </code></pre> 
 
  Available Licenses: 
-&nbsp;<wbr>perl, bsd, gpl, lgpl, mit 
+&nbsp;perl, bsd, gpl, lgpl, mit 
 
  Example: 
 

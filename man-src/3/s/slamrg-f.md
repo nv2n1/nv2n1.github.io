@@ -21,7 +21,7 @@ description: "slamrg.f –"
 <pre> SLAMRG will create a permutation list which will merge the elements
  of A (which is composed of two independently sorted sets) into a
  single set which is sorted in ascending order.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N1</i> </dd>
@@ -48,7 +48,7 @@ description: "slamrg.f –"
  On exit this array will contain a permutation such that
  if B( I ) = A( INDEX( I ) ) for I=1,N1+N2, then B will be
  sorted in ascending order.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

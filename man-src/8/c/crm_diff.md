@@ -15,31 +15,31 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <p> The tool produces a custom (diff-like) output which it can also apply like a patch</p>
 <h2>Options</h2>
 <dl>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd>This text</dd>
-<dt>-$, <code>&#8211;version</code></dt>
+<dt>-$, <code>--version</code></dt>
 <dd>Version information</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd>Increase debug output</dd></dl>
 <h3>Original XML:</h3>
 <dl>
-<dt><code>-o</code>, <code>&#8211;original</code>=<i>value</i></dt>
+<dt><code>-o</code>, <code>--original</code>=<i>value</i></dt>
 <dd>XML is contained in the named file</dd>
-<dt><code>-O</code>, <code>&#8211;original-string</code>=<i>value</i></dt>
+<dt><code>-O</code>, <code>--original-string</code>=<i>value</i></dt>
 <dd>XML is contained in the supplied string</dd></dl>
 <h3>Operation:</h3>
 <dl>
-<dt><code>-n</code>, <code>&#8211;new</code>=<i>value</i></dt>
+<dt><code>-n</code>, <code>--new</code>=<i>value</i></dt>
 <dd>Compare the original XML to the contents of the named file</dd>
-<dt><code>-N</code>, <code>&#8211;new-string</code>=<i>value</i></dt>
+<dt><code>-N</code>, <code>--new-string</code>=<i>value</i></dt>
 <dd>Compare the original XML to the contents of the supplied string</dd>
-<dt><code>-p</code>, <code>&#8211;patch</code>=<i>value</i></dt>
+<dt><code>-p</code>, <code>--patch</code>=<i>value</i></dt>
 <dd>Patch the original XML with the contents of the named file</dd></dl>
 <h3>Additional Options:</h3>
 <dl>
-<dt><code>-c</code>, <code>&#8211;cib</code></dt>
+<dt><code>-c</code>, <code>--cib</code></dt>
 <dd>Compare/patch the inputs as a CIB (includes versions details)</dd>
-<dt><code>-u</code>, <code>&#8211;no-version</code></dt>
+<dt><code>-u</code>, <code>--no-version</code></dt>
 <dd>Generate the difference without versions details</dd></dl>
 <h2>Examples</h2>
 <p>Obtain the two different configuration files by running cibadmin on the two cluster setups to compare:</p>

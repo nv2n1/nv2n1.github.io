@@ -13,8 +13,7 @@ description: "gnet_stats_start_copy_compat – start dumping procedure in compat
 <h2>Arguments</h2>
 <p><i>skb</i></p>
 <dl>
-<dd>
-</dd><dd>socket buffer to put statistics TLVs into</dd></dl>
+<dd>socket buffer to put statistics TLVs into</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>TLV type for top level statistic TLV</dd></dl>

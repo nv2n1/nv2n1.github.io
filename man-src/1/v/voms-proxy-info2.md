@@ -32,8 +32,8 @@ description: "voms-proxy-info – prints informations about a proxy with VOMS ex
 <p> <code>-timeleft</code> Prints how much time is left (in seconds) instead of the end time of the proxy. This option implies -valid </p>
 <p> <code>-all</code> Prints everything. </p>
 <p> <code>-fqan</code> Prints the VOMS attributes in the FQAN format. Default </p>
-<p>&nbsp;<wbr><code>-exists</code>&nbsp;<wbr>&nbsp;<wbr><i>-bits N</i>&nbsp;<wbr>&nbsp;<wbr><i>-hours H</i>&nbsp;<wbr>Verifies if the proxy is valid for at least other H hours and has a key of at least N bits. </p>
-<p>&nbsp;<wbr><code>-acexists</code>&nbsp;<wbr>&nbsp;<wbr><i>voname</i>&nbsp;<wbr>Verifies if an AC for the VO specified is present in the proxy. </p>
+<p>&nbsp;<code>-exists</code>&nbsp;&nbsp;<i>-bits N</i>&nbsp;&nbsp;<i>-hours H</i>&nbsp;Verifies if the proxy is valid for at least other H hours and has a key of at least N bits. </p>
+<p>&nbsp;<code>-acexists</code>&nbsp;&nbsp;<i>voname</i>&nbsp;Verifies if an AC for the VO specified is present in the proxy. </p>
 <p> <code>-conf</code> <i>file</i> Read options from file. </p>
 <p> <code>-text</code> Prints the certificate to standard output. </p>
 <p> <code>-path</code> Prints the full path name of the proxy file. </p>

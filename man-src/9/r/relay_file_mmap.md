@@ -13,8 +13,7 @@ description: "relay_file_mmap – mmap file op for relay files"
 <h2>Arguments</h2>
 <p><i>filp</i></p>
 <dl>
-<dd>
-</dd><dd>the file</dd></dl>
+<dd>the file</dd></dl>
 <p> <i>vma</i></p>
 <dl>
 <dd>the vma describing what to map</dd></dl>

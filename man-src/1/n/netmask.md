@@ -15,27 +15,27 @@ description: "netmask – a netmask generation and conversion program"
 <p> This program accepts and produces a variety of common network address and netmask formats. Not only can it convert address and netmask notations, but it will optimize the masks to generate the smallest list of rules. This is very handy if you&#8217;ve ever configured a firewall or router and some nasty network administrator before you decided that base 10 numbers were good places to start and end groups of machines.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print a summary of the options</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Print the version number</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Print status/progress information</dd>
-<dt><code>-s</code>, <code>&#8211;standard</code></dt>
+<dt><code>-s</code>, <code>--standard</code></dt>
 <dd> Output address/netmask pairs</dd>
-<dt><code>-c</code>, <code>&#8211;cidr</code></dt>
+<dt><code>-c</code>, <code>--cidr</code></dt>
 <dd> Output CIDR format address lists</dd>
-<dt><code>-i</code>, <code>&#8211;cisco</code></dt>
+<dt><code>-i</code>, <code>--cisco</code></dt>
 <dd> Output Cisco style address lists</dd>
-<dt><code>-r</code>, <code>&#8211;range</code></dt>
+<dt><code>-r</code>, <code>--range</code></dt>
 <dd> Output ip address ranges</dd>
-<dt><code>-x</code>, <code>&#8211;hex</code></dt>
+<dt><code>-x</code>, <code>--hex</code></dt>
 <dd> Output address/netmask pairs in hex</dd>
-<dt><code>-o</code>, <code>&#8211;octal</code></dt>
+<dt><code>-o</code>, <code>--octal</code></dt>
 <dd> Output address/netmask pairs in octal</dd>
-<dt><code>-b</code>, <code>&#8211;binary</code></dt>
+<dt><code>-b</code>, <code>--binary</code></dt>
 <dd> Output address/netmask pairs in binary</dd>
-<dt><code>-n</code>, <code>&#8211;nodns</code></dt>
+<dt><code>-n</code>, <code>--nodns</code></dt>
 <dd> Disable DNS lookups for addresses</dd></dl>
 <h2>DEFINITIONS</h2>
 <p> A <i>spec</i> is an address specification, it can look like:</p>

@@ -5,6 +5,7 @@ name: "mlx5dv_devx_get_event"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_devx_get_event/"
+description: "mlx5dv_devx_get_event - Get an asynchronous event."
 ---
 
 mlx5dv_devx_get_event - Get an asynchronous event. 
@@ -12,8 +13,7 @@ mlx5dv_devx_get_event - Get an asynchronous event.
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 struct mlx5dv_devx_async_event_hdr {
     uint64_t cookie;
@@ -38,8 +38,6 @@ ssize_t mlx5dv_devx_get_event(struct mlx5dv_devx_event_channel *event_channel,
 
 <dl>
 <dt>event_channel
-</dt><dd>
-</dd><dt>
 </dt><dd> <pre>
 The channel to get the event over.
 </pre>

@@ -259,7 +259,7 @@ int VOMS_LoadCredentials (X509 *cert, EVP_PKEY *pkey, STACK_OF(X509)*chain, stru
 <h3>struct <code>voms</code>* VOMS_Copy (struct <code>voms</code> *v, int *error)</h3>
 <pre> Copies a voms structure.
  N.B: This is the ONLY way to correctly initialize a voms structure as a</pre>
-<p>&nbsp;<wbr>copy of another voms structure.&nbsp;<wbr> </p>
+<p>&nbsp;copy of another voms structure.&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>v</i> The structure to copy.<br/>
@@ -270,7 +270,7 @@ int VOMS_LoadCredentials (X509 *cert, EVP_PKEY *pkey, STACK_OF(X509)*chain, stru
 <h3>struct <code>vomsdata</code>* VOMS_CopyAll (struct <code>vomsdata</code> *vd, int *error)</h3>
 <pre> Copies a vomsdata structure.
  N.B: This is the ONLY way to correctly initialize a vomsdata structure as a</pre>
-<p>&nbsp;<wbr>copy of another vomsdata structure.&nbsp;<wbr> </p>
+<p>&nbsp;copy of another vomsdata structure.&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>vd</i> The structure to copy.<br/>
@@ -305,7 +305,7 @@ int VOMS_LoadCredentials (X509 *cert, EVP_PKEY *pkey, STACK_OF(X509)*chain, stru
 <h3>struct <code>vomsdata</code>* VOMS_Duplicate (struct <code>vomsdata</code> *vd)</h3>
 <h3>char* VOMS_ErrorMessage (struct <code>vomsdata</code> *vd, interror, char *buffer, intlen)</h3>
 <pre> Gets a textual description of the error.</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>vd</i> The vomsdata structure to analyze<br/>
@@ -317,7 +317,7 @@ int VOMS_LoadCredentials (X509 *cert, EVP_PKEY *pkey, STACK_OF(X509)*chain, stru
 <dd>A pointer to the error message.</dd></dl>
 <h3>int VOMS_Export (char **buffer, int *buflen, struct <code>vomsdata</code> *vd, int *error)</h3>
 <pre> Converts data into a test format</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>buffer</i> OUTPUT PARAMETER contains the converted data<br/>
@@ -413,22 +413,22 @@ int VOMS_LoadCredentials (X509 *cert, EVP_PKEY *pkey, STACK_OF(X509)*chain, stru
 <p>Extracts the VOMS extension from an X.509 certificate. </p>
 <pre> The function doesn't check the validity of the certificates, 
  but it does check the content of the user data.
- <br>
+ <br/>
 aram cert The certificate with the VOMS extensions
- <br>
+ <br/>
 aram chain The chain of the validation certificates 
  (only the intermediate ones)
- <br>
+ <br/>
 aram how Recursion type
- <br>
+ <br/>
 aram vd RETURN PARAMETER: contains the data returned by the connection
- <br>
+ <br/>
 aram error RETURN PARAMETER: Qualifies the error message
  eturn failure (0) or success (&lt;&gt;0)</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>int VOMS_RetrieveEXT (X509_EXTENSION *ext, struct <code>vomsdata</code> *vd, int *error)</h3>
 <pre> Gets VOMS information from the given extension</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>ext</i> The extension to parse.<br/>
@@ -439,7 +439,7 @@ aram error RETURN PARAMETER: Qualifies the error message
 <dd>failure (0) or success (&lt;&gt;0)</dd></dl>
 <h3>int VOMS_RetrieveFromAC (AC *ac, struct <code>vomsdata</code> *vd, int *error)</h3>
 <pre> Gets VOMS information from an existing globus proxy</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>ac</i> AC from which to get the credentials<br/>
@@ -450,7 +450,7 @@ aram error RETURN PARAMETER: Qualifies the error message
 <dd>failure (0) or success (&lt;&gt;0)</dd></dl>
 <h3>int VOMS_RetrieveFromCred (<code>gss_cred_id_t</code>cred, inthow, struct <code>vomsdata</code> *vd, int *error)</h3>
 <pre> Gets VOMS information from the given globus credential</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>cred</i> The credential from which to retrieve the certificate.<br/>
@@ -462,7 +462,7 @@ aram error RETURN PARAMETER: Qualifies the error message
 <dd>failure (0) or success (&lt;&gt;0)</dd></dl>
 <h3>int VOMS_RetrieveFromCtx (<code>gss_ctx_id_t</code>ctx, inthow, struct <code>vomsdata</code> *vd, int *error)</h3>
 <pre> Gets VOMS information from the given globus context</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>ctx</i> The context from which to retrieve the certificate.<br/>
@@ -474,7 +474,7 @@ aram error RETURN PARAMETER: Qualifies the error message
 <dd>failure (0) or success (&lt;&gt;0)</dd></dl>
 <h3>int VOMS_RetrieveFromFile (FILE *file, inthow, struct <code>vomsdata</code> *vd, int *error)</h3>
 <pre> Gets VOMS information from the given globus credential</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>file</i> The file from which to retrieve the certificate.<br/>
@@ -486,7 +486,7 @@ aram error RETURN PARAMETER: Qualifies the error message
 <dd>failure (0) or success (&lt;&gt;0)</dd></dl>
 <h3>int VOMS_RetrieveFromProxy (inthow, struct <code>vomsdata</code> *vd, int *error)</h3>
 <pre> Gets VOMS information from an existing globus proxy</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>how</i> Recursion type<br/>

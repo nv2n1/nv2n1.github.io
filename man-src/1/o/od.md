@@ -10,36 +10,36 @@ description: "od – dump files in octal and other formats"
 
 <p> od &#8211; dump files in octal and other formats </p>
 <h2>SYNOPSIS</h2>
-<p> <code>od</code> [<i>,OPTION/</i>]&#8230; [<i>,FILE/</i>]&#8230;<br/>
- <code>od</code> [<i>,-abcdfilosx/</i>]&#8230; [<i>,FILE/</i>] [[<i>,+/</i>]<i>,OFFSET/</i>[<i>,./</i>][<i>,b/</i>]]<br/>
- <code>od</code> <i>,&#8211;traditional /</i>[<i>,OPTION/</i>]&#8230; [<i>,FILE/</i>] [[<i>,+/</i>]<i>,OFFSET/</i>[<i>,./</i>][<i>,b/</i>] [<i>,+/</i>][<i>,LABEL/</i>][<i>,./</i>][<i>,b/</i>]]</p>
+<p> <code>od</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]&#8230;<br/>
+ <code>od</code> [<i>-abcdfilosx</i>]&#8230; [<i>FILE</i>] [[<i>+</i>]<i>OFFSET</i>[<i>.</i>][<i>b</i>]]<br/>
+ <code>od</code> <i>&#8211;traditional </i>[<i>OPTION</i>]&#8230; [<i>FILE</i>] [[<i>+</i>]<i>OFFSET</i>[<i>.</i>][<i>b</i>] [<i>+</i>][<i>LABEL</i>][<i>.</i>][<i>b</i>]]</p>
 <h2>DESCRIPTION</h2>
 <p> Write an unambiguous representation, octal bytes by default, of FILE to standard output. With more than one FILE argument, concatenate them in the listed order to form the input. </p>
 <p> With no FILE, or when FILE is -, read standard input. </p>
 <p> If first and second call formats both apply, the second format is assumed if the last operand begins with + or (if there are 2 operands) a digit. An OFFSET operand means <code>-j</code> OFFSET. LABEL is the pseudo-address at first byte printed, incremented when dump is progressing. For OFFSET and LABEL, a 0x or 0X prefix indicates hexadecimal; suffixes may be . for octal and b for multiply by 512. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-A</code>, <code>&#8211;address-radix</code>=<i>,RADIX/</i></dt>
+<dt><code>-A</code>, <code>--address-radix</code>=<i>RADIX</i></dt>
 <dd> output format for file offsets; RADIX is one of [doxn], for Decimal, Octal, Hex or None</dd>
-<dt><code>&#8211;endian=</code>{big|little}</dt>
+<dt><code>--endian=</code>{big|little}</dt>
 <dd> swap input bytes according the specified order</dd>
-<dt><code>-j</code>, <code>&#8211;skip-bytes</code>=<i>,BYTES/</i></dt>
+<dt><code>-j</code>, <code>--skip-bytes</code>=<i>BYTES</i></dt>
 <dd> skip BYTES input bytes first</dd>
-<dt><code>-N</code>, <code>&#8211;read-bytes</code>=<i>,BYTES/</i></dt>
+<dt><code>-N</code>, <code>--read-bytes</code>=<i>BYTES</i></dt>
 <dd> limit dump to BYTES input bytes</dd>
-<dt><code>-S</code> BYTES, <code>&#8211;strings</code>[=<i>,BYTES/</i>]</dt>
+<dt><code>-S</code> BYTES, <code>--strings</code>[=<i>BYTES</i>]</dt>
 <dd> output strings of at least BYTES graphic chars; 3 is implied when BYTES is not specified</dd>
-<dt><code>-t</code>, <code>&#8211;format</code>=<i>,TYPE/</i></dt>
+<dt><code>-t</code>, <code>--format</code>=<i>TYPE</i></dt>
 <dd> select output format or formats</dd>
-<dt><code>-v</code>, <code>&#8211;output-duplicates</code></dt>
+<dt><code>-v</code>, <code>--output-duplicates</code></dt>
 <dd> do not use * to mark line suppression</dd>
-<dt><code>-w[BYTES]</code>, <code>&#8211;width</code>[=<i>,BYTES/</i>]</dt>
+<dt><code>-w[BYTES]</code>, <code>--width</code>[=<i>BYTES</i>]</dt>
 <dd> output BYTES bytes per output line; 32 is implied when BYTES is not specified</dd>
-<dt><code>&#8211;traditional</code></dt>
+<dt><code>--traditional</code></dt>
 <dd> accept arguments in third form above</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h3>Traditional format specifications may be intermixed; they accumulate:</h3>
 <dl>

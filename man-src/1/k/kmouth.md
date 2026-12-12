@@ -11,7 +11,7 @@ description: "kmouth – A type-and-say front end for speech synthesizers"
 <p> kmouth &#8211; A type-and-say front end for speech synthesizers</p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>kmouth</code> [<i>filename</i>] [KDE Generic Options] [Qt&#x2122;&nbsp;<wbr>Generic Options] </dt>
+<dt> <code>kmouth</code> [<i>filename</i>] [KDE Generic Options] [Qt&#x2122;&nbsp;Generic Options] </dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <dd>KMouth is an application that enables persons that cannot speak to let their computers speak.It includes a history of spoken sentences from which the user can select sentences to be re-spoken. </dd>

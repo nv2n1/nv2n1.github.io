@@ -11,9 +11,9 @@ description: "pbs_sigjob – send a signal to a pbs batch job"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre><code>int pbs_sigjob(int connect, char&nbsp;<wbr>*job_id, char&nbsp;<wbr>*signal, char&nbsp;<wbr>*extend)
-int pbs_sigjobasync(int connect, char&nbsp;<wbr>*job_id, char&nbsp;<wbr>*signal, 
-char&nbsp;<wbr>*extend)
+<pre><code>int pbs_sigjob(int connect, char&nbsp;*job_id, char&nbsp;*signal, char&nbsp;*extend)
+int pbs_sigjobasync(int connect, char&nbsp;*job_id, char&nbsp;*signal, 
+char&nbsp;*extend)
 </code></pre>
 <h2>Description</h2>
 <p>Issue a batch request to send a signal to a batch job. </p>

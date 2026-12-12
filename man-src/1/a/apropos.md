@@ -18,36 +18,36 @@ description: "apropos – search the manual page names and descriptions"
 <p> The database searched by <code>apropos</code> is updated by the <code>mandb</code> program. Depending on your installation, this may be run by a periodic cron job, or may need to be run manually after new manual pages have been installed.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Print debugging information.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Print verbose warning messages.</dd>
-<dt><code>-r</code>, <code>&#8211;regex</code></dt>
+<dt><code>-r</code>, <code>--regex</code></dt>
 <dd> Interpret each keyword as a regular expression. This is the default behaviour. Each keyword will be matched against the page names and the descriptions independently. It can match any part of either. The match is not limited to word boundaries.</dd>
-<dt><code>-w</code>, <code>&#8211;wildcard</code></dt>
-<dd> Interpret each keyword as a pattern containing shell style wildcards. Each keyword will be matched against the page names and the descriptions independently. If <code>&#8211;exact</code> is also used, a match will only be found if an expanded keyword matches an entire description or page name. Otherwise the keyword is also allowed to match on word boundaries in the description.</dd>
-<dt><code>-e</code>, <code>&#8211;exact</code></dt>
+<dt><code>-w</code>, <code>--wildcard</code></dt>
+<dd> Interpret each keyword as a pattern containing shell style wildcards. Each keyword will be matched against the page names and the descriptions independently. If <code>--exact</code> is also used, a match will only be found if an expanded keyword matches an entire description or page name. Otherwise the keyword is also allowed to match on word boundaries in the description.</dd>
+<dt><code>-e</code>, <code>--exact</code></dt>
 <dd> Each keyword will be exactly matched against the page names and the descriptions.</dd>
-<dt><code>-a</code>, <code>&#8211;and</code></dt>
+<dt><code>-a</code>, <code>--and</code></dt>
 <dd> Only display items that match all the supplied keywords. The default is to display items that match any keyword.</dd>
-<dt><code>-l</code>, <code>&#8211;long</code></dt>
+<dt><code>-l</code>, <code>--long</code></dt>
 <dd> Do not trim output to the terminal width. Normally, output will be truncated to the terminal width to avoid ugly results from poorly-written <code>NAME</code> sections.</dd>
-<dt><code>-s</code> <i>list/</i>, <code>&#8211;sections=</code><i>list/</i>, <code>&#8211;section=</code><i>list</i></dt>
+<dt><code>-s</code> <i>list/</i>, <code>--sections=</code><i>list/</i>, <code>--section=</code><i>list</i></dt>
 <dd> Search only the given manual sections. <i>list</i> is a colon- or comma-separated list of sections. If an entry in <i>list</i> is a simple section, for example &quot;3&quot;, then the displayed list of descriptions will include pages in sections &quot;3&quot;, &quot;3perl&quot;, &quot;3x&quot;, and so on; while if an entry in <i>list</i> has an extension, for example &quot;3perl&quot;, then the list will only include pages in that exact part of the manual section.</dd>
-<dt><code>-m</code> <i>system</i>[,&#8230;], <code>&#8211;systems=</code><i>system</i>[,&#8230;]</dt>
+<dt><code>-m</code> <i>system</i>[,&#8230;], <code>--systems=</code><i>system</i>[,&#8230;]</dt>
 <dd> If this system has access to other operating systems&#8217; manual page descriptions, they can be searched using this option. To search NewOS&#8217;s manual page descriptions, use the option <code>-m</code> <code>NewOS</code>. </dd>
 <p> The <i>system</i> specified can be a combination of comma-delimited operating system names. To include a search of the native operating system&#8217;s <code>whatis</code> descriptions, include the system name <code>man</code> in the argument string. This option will override the $<code>SYSTEM</code> environment variable.</p>
-<dt><code>-M&nbsp;</code><i>path</i>,&nbsp;<code>&#8211;manpath=</code><i>path</i></dt>
+<dt><code>-M&nbsp;</code><i>path</i>,&nbsp;<code>--manpath=</code><i>path</i></dt>
 <dd> Specify an alternate set of colon-delimited manual page hierarchies to search. By default, <code>apropos</code> uses the $<code>MANPATH</code> environment variable, unless it is empty or unset, in which case it will determine an appropriate manpath based on your $<code>PATH</code> environment variable. This option overrides the contents of $<code>MANPATH</code>.</dd>
-<dt><code>-L&nbsp;</code><i>locale</i>,&nbsp;<code>&#8211;locale=</code><i>locale</i></dt>
+<dt><code>-L&nbsp;</code><i>locale</i>,&nbsp;<code>--locale=</code><i>locale</i></dt>
 <dd> <code>apropos</code> will normally determine your current locale by a call to the C function <code><a href="/docs/linux/man/3-setlocale/">setlocale</a></code>(3) which interrogates various environment variables, possibly including $<code>LC_MESSAGES</code> and $<code>LANG</code>. To temporarily override the determined value, use this option to supply a <i>locale</i> string directly to <code>apropos</code>. Note that it will not take effect until the search for pages actually begins. Output such as the help message will always be displayed in the initially determined locale.</dd>
-<dt><code>-C&nbsp;</code><i>file</i>,&nbsp;<code>&#8211;config-file=</code><i>file</i></dt>
+<dt><code>-C&nbsp;</code><i>file</i>,&nbsp;<code>--config-file=</code><i>file</i></dt>
 <dd> Use this user configuration file rather than the default of <i>~/.manpath</i>.</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Print a help message and exit.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Print a short usage message and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Display version information.</dd></dl>
 <h2>EXIT STATUS</h2>
 <dl>
@@ -67,7 +67,7 @@ description: "apropos – search the manual page names and descriptions"
 <dd> If $<code>MANPATH</code> is set, its value is interpreted as the colon-delimited manual page hierarchy search path to use. </dd>
 <p> See the <code>SEARCH PATH</code> section of <code><a href="/docs/linux/man/5-manpath/">manpath</a></code>(5) for the default behaviour and details of how this environment variable is handled.</p>
 <dt><code>MANWIDTH</code></dt>
-<dd> If $<code>MANWIDTH</code> is set, its value is used as the terminal width (see the <code>&#8211;long</code> option). If it is not set, the terminal width will be calculated using the value of $<code>COLUMNS</code>, and <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) if available, or falling back to 80 characters if all else fails.</dd>
+<dd> If $<code>MANWIDTH</code> is set, its value is used as the terminal width (see the <code>--long</code> option). If it is not set, the terminal width will be calculated using the value of $<code>COLUMNS</code>, and <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) if available, or falling back to 80 characters if all else fails.</dd>
 <dt><code>POSIXLY_CORRECT</code></dt>
 <dd> If $<code>POSIXLY_CORRECT</code> is set, even to a null value, the default <code>apropos</code> search will be as an extended regex (<code>-r</code>). Nowadays, this is the default behaviour anyway.</dd></dl>
 <h2>FILES</h2>

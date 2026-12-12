@@ -23,17 +23,17 @@ description: "bpluginfo – Bacula Plugin information utility"
 <dd>Display short information from plugin header only. This is a default option. Option incompatible with <code>-f</code> option.</dd>
 <dt><code>-f</code></dt>
 <dd>Display information about implemented API functions.</dd>
-<dt><code>-a&nbsp;<wbr>&lt;api&gt;</code></dt>
+<dt><code>-a&nbsp;&lt;api&gt;</code></dt>
 <dd>You can supply the plugin initialization function with a particular Bacula API number. Without this option a default API number is &#8216;1&#8217;. Option require a numeric argument.</dd></dl>
 <h2>Return Code</h2>
 <p><code>bpluginfo</code> returns 0 on success, and non-zero on error.</p>
 <dl>
 <dt>You can check return code to find what was a cause of the error.</dt>
-<dd>&nbsp;<wbr>*&nbsp;<wbr>0 &#8211; success<br/>
-&nbsp;<wbr>*&nbsp;<wbr>1 &#8211; cannot load a plugin<br/>
-&nbsp;<wbr>*&nbsp;<wbr>2 &#8211; cannot find a loadPlugin function<br/>
-&nbsp;<wbr>*&nbsp;<wbr>3 &#8211; cannot find an unloadPlugin function<br/>
-&nbsp;<wbr>*&nbsp;<wbr>10 &#8211; not enough memory</dd></dl>
+<dd>&nbsp;*&nbsp;0 &#8211; success<br/>
+&nbsp;*&nbsp;1 &#8211; cannot load a plugin<br/>
+&nbsp;*&nbsp;2 &#8211; cannot find a loadPlugin function<br/>
+&nbsp;*&nbsp;3 &#8211; cannot find an unloadPlugin function<br/>
+&nbsp;*&nbsp;10 &#8211; not enough memory</dd></dl>
 <h2>Example Usage</h2>
 <p>This is an example of bplufinfo usage with verbose option (-v) and default plugin. </p>
 <dl>

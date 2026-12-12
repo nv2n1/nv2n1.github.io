@@ -26,8 +26,7 @@ description: "sfcbinst2mof – Dump static instances to mof"
 <dd> [REQUIRED] &#8211; actual class name instrumented &#8211; not a parent class</dd>
 <dt> <code>-g</code> &lt;sfcb cfg file&gt; (default=/etc/sfcb/sfcb.cfg)</dt>
 <dt><code>-o</code> &lt;output file&gt;</dt>
-<dd>
-</dd><dd>full path to output file. Path must exist, with write rights. (default = stdout)</dd>
+<dd>full path to output file. Path must exist, with write rights. (default = stdout)</dd>
 <dt><code>-t</code></dt>
 <dd> truncate output file before writing to it (default = append)</dd>
 <dt><code>-m</code></dt>

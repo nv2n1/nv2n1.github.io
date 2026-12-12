@@ -19,8 +19,7 @@ description: "lpc – line printer control program"
 <dt>exit</dt>
 <dd>Exits the command interpreter.</dd>
 <dt>help [command]</dt>
-<dd>
-</dd><dt>? [command]</dt>
+<dt>? [command]</dt>
 <dd>Displays a short help message.</dd>
 <dt>quit</dt>
 <dd>Exits the command interpreter.</dd>

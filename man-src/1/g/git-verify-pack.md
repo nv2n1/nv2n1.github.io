@@ -18,33 +18,27 @@ git verify - pack[-v | --verbose][-s | --stat - only][--]&lt;pack&gt;.idx...
 <h2>OPTIONS</h2>
 <p> &lt;pack&gt;.idx &#8230;</p>
 <dl>
-<dt>
-</dt><dd> The idx files to verify.</dd></dl>
+<dd> The idx files to verify.</dd></dl>
 <p> -v, &#8211;verbose</p>
 <dl>
-<dt>
-</dt><dd> After verifying the pack, show list of objects contained in the pack and a histogram of delta chain length.</dd></dl>
+<dd> After verifying the pack, show list of objects contained in the pack and a histogram of delta chain length.</dd></dl>
 <p> -s, &#8211;stat-only</p>
 <dl>
-<dt>
-</dt><dd> Do not verify the pack contents; only show the histogram of delta chain length. With <code>&#8211;verbose</code>, list of objects is also shown.</dd></dl>
+<dd> Do not verify the pack contents; only show the histogram of delta chain length. With <code>--verbose</code>, list of objects is also shown.</dd></dl>
 <p> &#8212;</p>
 <dl>
-<dt>
-</dt><dd> Do not interpret any more arguments as options.</dd></dl>
+<dd> Do not interpret any more arguments as options.</dd></dl>
 <h2>OUTPUT FORMAT</h2>
 <p> When specifying the -v option the format used is: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 SHA-1 type size size-in-packfile offset-in-packfile
 </pre>
 </dd></dl>
 <p> for objects that are not deltified in the pack, and </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 SHA-1 type size size-in-packfile offset-in-packfile depth base-SHA-1
 </pre>

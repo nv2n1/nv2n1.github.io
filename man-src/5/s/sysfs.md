@@ -21,8 +21,7 @@ description: "sysfs – a filesystem for exporting kernel objects"
 <dt><i>/sys/bus</i></dt>
 <dd>This directory contains one subdirectory for each of the bus types in the kernel. Inside each of these directories are two subdirectories:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>devices</i></dt>
 <dd>This subdirectory contains symbolic links to entries in <i>/sys/devices</i> that correspond to the devices discovered on this bus.</dd>
 <dt><i>drivers</i></dt>
@@ -61,8 +60,7 @@ description: "sysfs – a filesystem for exporting kernel objects"
 <dt><i>/sys/module</i></dt>
 <dd>This subdirectory contains one subdirectory for each module that is loaded into the kernel. The name of each directory is the name of the module. In each of the subdirectories, there may be following files:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>coresize</i></dt>
 <dd>[to be documented]</dd>
 <dt><i>initsize</i></dt>
@@ -82,8 +80,7 @@ description: "sysfs – a filesystem for exporting kernel objects"
 </dl>
 <dd>In each of the subdirectories, there may be following subdirectories:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>drivers</i></dt>
 <dd>[To be documented]</dd>
 <dt><i>holders</i></dt>
@@ -95,7 +92,7 @@ description: "sysfs – a filesystem for exporting kernel objects"
 <dt><i>sections</i></dt>
 <dd>This subdirectories contains files with information about module sections. This information is mainly used for debugging.</dd>
 <dt><i>[To be documented]</i></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt><i>/sys/power</i></dt>
 <dd>[To be documented]</dd></dl>

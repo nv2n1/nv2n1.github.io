@@ -11,8 +11,7 @@ description: "npm-shrinkwrap – Lock down dependency versions for publication"
 <p> <code>npm-shrinkwrap</code> &#8211; Lock down dependency versions for publication </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm shrinkwrap
 </pre>

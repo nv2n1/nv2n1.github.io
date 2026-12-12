@@ -4,6 +4,7 @@ name: "snd_dmaengine_pcm_request_channel"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_dmaengine_pcm_request_channel/"
+description: "snd_dmaengine_pcm_request_channel - Request channel for the dmaengine PCM"
 ---
 
 snd_dmaengine_pcm_request_channel - Request channel for the dmaengine PCM
@@ -15,7 +16,7 @@ snd_dmaengine_pcm_request_channel - Request channel for the dmaengine PCM
 <h2>Arguments</h2>
 
 <i>filter_fn</i>
-<dl><dd></dd><dd>Filter function used to request the DMA channel</dd></dl>
+<dl><dd>Filter function used to request the DMA channel</dd></dl>
  
 
  <i>filter_data</i>

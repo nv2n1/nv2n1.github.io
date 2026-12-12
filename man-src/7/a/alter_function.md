@@ -47,28 +47,22 @@ where <i>action</i> is one of:
 <dt><i>new_schema</i></dt>
 <dd>The new schema for the function.</dd>
 <dt><code>CALLED ON NULL INPUT</code></dt>
-<dd>
-</dd><dt><code>RETURNS NULL ON NULL INPUT</code></dt>
-<dd>
-</dd><dt><code>STRICT</code></dt>
+<dt><code>RETURNS NULL ON NULL INPUT</code></dt>
+<dt><code>STRICT</code></dt>
 <dd>CALLED ON NULL INPUT changes the function so that it will be invoked when some or all of its arguments are null. RETURNS NULL ON NULL INPUT or STRICT changes the function so that it is not invoked if any of its arguments are null; instead, a null result is assumed automatically. See CREATE FUNCTION [<code><a href="/docs/linux/man/7-create_function/">create_function</a></code>(7)] for more information.</dd>
 <dt><code>IMMUTABLE</code></dt>
-<dd>
-</dd><dt><code>STABLE</code></dt>
-<dd>
-</dd><dt><code>VOLATILE</code></dt>
+<dt><code>STABLE</code></dt>
+<dt><code>VOLATILE</code></dt>
 <dd>Change the volatility of the function to the specified setting. See CREATE FUNCTION [<code><a href="/docs/linux/man/7-create_function/">create_function</a></code>(7)] for details.</dd>
 <dt><code>[ EXTERNAL ] SECURITY INVOKER</code></dt>
-<dd>
-</dd><dt><code>[ EXTERNAL ] SECURITY DEFINER</code></dt>
+<dt><code>[ EXTERNAL ] SECURITY DEFINER</code></dt>
 <dd>Change whether the function is a security definer or not. The key word EXTERNAL is ignored for SQL conformance. See CREATE FUNCTION [<code><a href="/docs/linux/man/7-create_function/">create_function</a></code>(7)] for more information about this capability.</dd>
 <dt><code>COST </code><i>execution_cost</i></dt>
 <dd>Change the estimated execution cost of the function. See CREATE FUNCTION [<code><a href="/docs/linux/man/7-create_function/">create_function</a></code>(7)] for more information.</dd>
 <dt><code>ROWS </code><i>result_rows</i></dt>
 <dd>Change the estimated number of rows returned by a set-returning function. See CREATE FUNCTION [<code><a href="/docs/linux/man/7-create_function/">create_function</a></code>(7)] for more information.</dd>
 <dt><i>configuration_parameter</i></dt>
-<dd>
-</dd><dt><i>value</i></dt>
+<dt><i>value</i></dt>
 <dd>Add or change the assignment to be made to a configuration parameter when the function is called. If <i>value</i> is DEFAULT or, equivalently, RESET is used, the function-local setting is removed, so that the function executes with the value present in its environment. Use RESET ALL to clear all function-local settings. SET FROM CURRENT saves the session&#8217;s current value of the parameter as the value to be applied when the function is entered. </dd>
 <p> See SET [<code><a href="/docs/linux/man/7-set/">set</a></code>(7)] and in the documentation for more information about allowed parameter names and values.</p>
 <dt><code>RESTRICT</code></dt>

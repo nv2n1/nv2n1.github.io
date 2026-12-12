@@ -13,8 +13,7 @@ description: "usb_string_ids_tab – allocate unused string IDs in batch"
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>the device whose string descriptor IDs are being allocated</dd></dl>
+<dd>the device whose string descriptor IDs are being allocated</dd></dl>
 <p> <i>str</i></p>
 <dl>
 <dd>an array of usb_string objects to assign numbers to</dd></dl>

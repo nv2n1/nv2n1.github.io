@@ -4,6 +4,7 @@ name: "pci_bus_add_device"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_bus_add_device/"
+description: "pci_bus_add_device - start driver for a single device"
 ---
 
 pci_bus_add_device - start driver for a single device
@@ -15,7 +16,7 @@ pci_bus_add_device - start driver for a single device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device to add</dd></dl>
+<dl><dd>device to add</dd></dl>
 
 <h2>Description</h2>
 

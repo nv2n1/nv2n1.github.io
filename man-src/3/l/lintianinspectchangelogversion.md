@@ -23,33 +23,20 @@ description: "Lintian::Inspect::Changelog::Version — Parse a literal version s
 <dt>set (LITERAL, NATIVE)</dt>
 <dd>Set the various members in the Lintian::Inspect::Changelog::Version object using the LITERAL version string and the NATIVE boolean selector.</dd>
 <dt>literal</dt>
-<dd>
-</dd><dt>epoch</dt>
-<dd>
-</dd><dt>no_epoch</dt>
-<dd>
-</dd><dt>upstream</dt>
-<dd>
-</dd><dt>maintainer_revision</dt>
-<dd>
-</dd><dt>debian_source</dt>
-<dd>
-</dd><dt>debian_no_epoch</dt>
-<dd>
-</dd><dt>source_nmu</dt>
-<dd>
-</dd><dt>binary_nmu</dt>
-<dd>
-</dd><dt>without_source_nmu</dt>
-<dd>
-</dd><dt>debian_without_backport</dt>
-<dd>
-</dd><dt>backport_release</dt>
-<dd>
-</dd><dt>backport_revision</dt>
-<dd>
-</dd><dt>without_backport</dt>
-<dd></dd></dl>
+<dt>epoch</dt>
+<dt>no_epoch</dt>
+<dt>upstream</dt>
+<dt>maintainer_revision</dt>
+<dt>debian_source</dt>
+<dt>debian_no_epoch</dt>
+<dt>source_nmu</dt>
+<dt>binary_nmu</dt>
+<dt>without_source_nmu</dt>
+<dt>debian_without_backport</dt>
+<dt>backport_release</dt>
+<dt>backport_revision</dt>
+<dt>without_backport</dt>
+</dl>
 <h2>Author</h2>
 <p>Originally written by Felix Lechner &lt;felix.lechner [at] lease-up.com&gt; for Lintian.</p>
 <h2>See Also</h2>

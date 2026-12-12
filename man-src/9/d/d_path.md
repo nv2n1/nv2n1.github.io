@@ -4,6 +4,7 @@ name: "d_path"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-d_path/"
+description: "d_path - return the path of a dentry"
 ---
 
 d_path - return the path of a dentry
@@ -15,7 +16,7 @@ d_path - return the path of a dentry
 <h2>Arguments</h2>
 
 <i>path</i>
-<dl><dd></dd><dd>path to report</dd></dl>
+<dl><dd>path to report</dd></dl>
  
 
  <i>buf</i>

@@ -16,7 +16,7 @@ description: "ratop – display and update sorted network flow data"
 <p> Flow data is aggregated as its read, (see <code>racluster.1</code>), resulting in a single line for each network transaction encountered in the data stream. The default sorting key is total packets per flow, but other keys can be used instead. Flow records that have been idle for more than the default 60s are removed. Various output options, such as the specific columns of data to display, the entry idle timeout value, the screen refresh rate, etc &#8230; are all configurable. </p>
 <p> <code>ratop</code> uses <code>ncurses</code> and <code>readline.3</code>, when available, to provide a <code>vi.1</code> look and feel for displaying, navigating and modifying network flow data. </p>
 <p> While running <code>ratop</code> a lot of help can be obtained from the on-line help system, using the &quot;:h&quot; command.<br/>
-&nbsp;<wbr></p>
+&nbsp;</p>
 <h2>OPTIONS</h2>
 <p> Command line option specifications are processed from left to right. Options can be specified more than once. If conflicting options are specified, later specifications override earlier ones. This makes it viable to create a shell alias for <code>ratop</code> with preferred defaults specified, then override those preferred defaults as desired on the command line. </p>
 <p> <code>ratop</code>, like all ra based clients, supports a number of <code>ra options</code> including filtering of input argus records through a terminating filter expression, and the ability to specify the output style, format and contents for printing data. See <code><a href="/docs/linux/man/1-ra/">ra</a>(1)</code> for a complete description of <code>ra options</code>. <code><a href="/docs/linux/man/1-ratop/">ratop</a>(1)</code> specific options are: </p>
@@ -81,10 +81,9 @@ description: "ratop – display and update sorted network flow data"
 <dd> destination node origin AS number, if available.</dd>
 <dt><code>ias</code></dt>
 <dd> intermediate node origin AS number, if available. </dd>
-<dt></dt></dl>
 </dl>
-<dd>
-</dd><dl>
+</dl>
+<dl>
 <dt><code>-M</code><i> modes</i></dt>
 <dd> Supported modes are:</dd></dl>
 <dl>

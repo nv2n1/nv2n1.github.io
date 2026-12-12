@@ -21,8 +21,7 @@ description: "mod_gridsite – Grid extensions to Apache httpd"
 <dt>GridSiteHtmlFormat on|off</dt>
 <dd>Determines where HTML pages receive additional formatting before being sent to the client. This includes the &quot;Last modified&quot;, &quot;View page history&quot;, &quot;Switch to HTTP(S)&quot;, &quot;Print View&quot; and &quot;Built with GridSite&quot; footer elements. If header and footer files are found, they will be used too. (Default: GridSiteHtmlFormat off) </dd>
 <dt>GridSiteHeadFile file</dt>
-<dd>
-</dd><dt>GridSiteFootFile file</dt>
+<dt>GridSiteFootFile file</dt>
 <dd>Set the filenames to be used for as standard headers and footers for HTML pages. If the file name begins with &quot;/&quot; then this is used as the absolute path to that file to be used. Otherwise, for each HTML page, the directory of that page is tried first, and then parent directories in ascending order until a header / footer file is found. Header files are inserted in place of HTML &lt;body[ &#8230;]&gt; tags; footer files in place of &lt;/body&gt;. (These standard files should each include the appropriate body tag as a replacement.) (Defaults: GridSiteHeadFile gridsitehead.txt, GridSiteFootFile gridsitefoot.txt) </dd>
 <dt>GridSiteAuth on|off</dt>
 <dd>Enables GridSite access control features, using GACL files. The files are named .gacl and are per-directory. The current directory is tried and then parent directories in ascending order until a .gacl file is found. (Default: GridSiteAuth off) </dd>

@@ -4,6 +4,7 @@ name: "snd_soc_info_volsw_range"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_info_volsw_range/"
+description: "snd_soc_info_volsw_range - single mixer info callback with range."
 ---
 
 snd_soc_info_volsw_range - single mixer info callback with range.
@@ -15,7 +16,7 @@ snd_soc_info_volsw_range - single mixer info callback with range.
 <h2>Arguments</h2>
 
 <i>kcontrol</i>
-<dl><dd></dd><dd>mixer control</dd></dl>
+<dl><dd>mixer control</dd></dl>
  
 
  <i>uinfo</i>

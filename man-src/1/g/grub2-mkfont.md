@@ -12,20 +12,15 @@ description: "grub-mkfont — Convert common font file formats into the PF2 form
 <h2>SYNOPSIS</h2>
 <p> <code>grub-mkfont</code> [&#8211;ascii-bitmaps] [-a | &#8211;force-autohint]</p>
 <dl>
-<dt>
-</dt><dd> [-b | &#8211;bold] [-c | &#8211;asce=<i>NUM</i>] [-d | &#8211;desc=<i>NUM</i>]</dd></dl>
+<dd> [-b | &#8211;bold] [-c | &#8211;asce=<i>NUM</i>] [-d | &#8211;desc=<i>NUM</i>]</dd></dl>
 <dl>
-<dt>
-</dt><dd> [-i | &#8211;index=<i>NUM</i>] [-n | &#8211;name=<i>NAME</i>] [&#8211;no-bitmap]</dd></dl>
+<dd> [-i | &#8211;index=<i>NUM</i>] [-n | &#8211;name=<i>NAME</i>] [&#8211;no-bitmap]</dd></dl>
 <dl>
-<dt>
-</dt><dd> [&#8211;no-hinting] &lt;-o | &#8211;output=<i>FILE</i>&gt;</dd></dl>
+<dd> [&#8211;no-hinting] &lt;-o | &#8211;output=<i>FILE</i>&gt;</dd></dl>
 <dl>
-<dt>
-</dt><dd> [-r | &#8211;range=<i>FROM-TO</i>[<i>,FROM-TO</i>]] [-s | &#8211;size=<i>SIZE</i>]</dd></dl>
+<dd> [-r | &#8211;range=<i>FROM-TO</i>[<i>,FROM-TO</i>]] [-s | &#8211;size=<i>SIZE</i>]</dd></dl>
 <dl>
-<dt>
-</dt><dd> [-v | &#8211;verbose] [&#8211;width-spec] <i>FONT_FILES</i> </dd>
+<dd> [-v | &#8211;verbose] [&#8211;width-spec] <i>FONT_FILES</i> </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>grub-mkfont</code> converts font files from common formats into the PF2 format used by GRUB. </p>

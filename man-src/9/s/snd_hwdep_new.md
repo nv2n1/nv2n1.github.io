@@ -4,6 +4,7 @@ name: "snd_hwdep_new"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_hwdep_new/"
+description: "snd_hwdep_new - create a new hwdep instance"
 ---
 
 snd_hwdep_new - create a new hwdep instance
@@ -15,7 +16,7 @@ snd_hwdep_new - create a new hwdep instance
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>the card instance</dd></dl>
+<dl><dd>the card instance</dd></dl>
  
 
  <i>id</i>

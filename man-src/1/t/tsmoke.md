@@ -9,7 +9,7 @@ description: "tSmoke – Commandline tool for sending SmokePing information"
 
 <p>tSmoke &#8211; Commandline tool for sending SmokePing information </p>
 <h2>Synopsis</h2>
-<p><code>tSmoke</code> [ <code>&#8211;testmail</code> | <code>&#8211;morning</code> | <code>&#8211;weekly</code> | <code>&#8211;version</code> | <code>&#8211;help</code> | <code>&#8211;man</code>] </p>
+<p><code>tSmoke</code> [ <code>--testmail</code> | <code>--morning</code> | <code>--weekly</code> | <code>--version</code> | <code>--help</code> | <code>--man</code>] </p>
 <pre> Options:
  --man Show the manpage
  --help Help :-)
@@ -33,11 +33,9 @@ description: "tSmoke – Commandline tool for sending SmokePing information"
 <p> We need to use the following <code>libraries</code>:</p>
 <dl COMPACT>
 <dt>Smokeping</dt>
-<dd>
-</dd><dt>RRDTool Perl bindings</dt>
-<dd>
-</dd><dt>Getopt::Long</dt>
-<dd></dd></dl>
+<dt>RRDTool Perl bindings</dt>
+<dt>Getopt::Long</dt>
+</dl>
 <p> Set up your libraries: </p>
 <pre> use lib &quot;/usr/local/smokeping/lib&quot;;
  use lib &quot;/usr/local/rrdtool-1.0.39/lib/perl&quot;;</pre>

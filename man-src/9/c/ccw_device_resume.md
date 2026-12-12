@@ -13,8 +13,7 @@ description: "ccw_device_resume – resume channel program execution"
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>target ccw device</dd></dl>
+<dd>target ccw device</dd></dl>
 <h2>Description</h2>
 <p><code>ccw_device_resume</code> calls rsch on <i>cdev</i>&#8216;s subchannel.</p>
 <h2>Return</h2>

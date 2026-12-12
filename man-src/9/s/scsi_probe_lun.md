@@ -13,8 +13,7 @@ description: "scsi_probe_lun – probe a single LUN using a SCSI INQUIRY"
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>scsi_device to probe</dd></dl>
+<dd>scsi_device to probe</dd></dl>
 <p> <i>inq_result</i></p>
 <dl>
 <dd>area to store the INQUIRY result</dd></dl>

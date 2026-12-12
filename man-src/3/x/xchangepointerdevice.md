@@ -4,6 +4,7 @@ name: "xchangepointerdevice"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xchangepointerdevice/"
+description: "XChangePointerDevice - change which device is the X pointer"
 ---
 
 XChangePointerDevice - change which device is the X pointer 

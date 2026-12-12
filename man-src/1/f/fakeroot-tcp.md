@@ -10,7 +10,7 @@ description: "fakeroot – run a command in an environment faking root privilege
 
 <p> fakeroot &#8211; run a command in an environment faking root privileges for file manipulation </p>
 <h2>SYNOPSIS</h2>
-<p> <code>fakeroot </code> <code>[-l|&#8211;lib</code> <i>library]</i> <code>[&#8211;faked</code> <i>faked-binary</i><code>]</code> <code>[-i</code> <i>load-file</i><code>]</code> <code>[-s</code> <i>save-file</i><code>]</code> <code>[-u|&#8211;unknown-is-real ]</code> <code>[-b|&#8211;fd-base ]</code> <code>[-h|&#8211;help ]</code> <code>[-v|&#8211;version ]</code> <code>[&#8211;]</code> <code>[command]</code></p>
+<p> <code>fakeroot </code> <code>[-l|--lib</code> <i>library]</i> <code>[--faked</code> <i>faked-binary</i><code>]</code> <code>[-i</code> <i>load-file</i><code>]</code> <code>[-s</code> <i>save-file</i><code>]</code> <code>[-u|--unknown-is-real ]</code> <code>[-b|--fd-base ]</code> <code>[-h|--help ]</code> <code>[-v|--version ]</code> <code>[--]</code> <code>[command]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>fakeroot</code> runs a command in an environment wherein it appears to have root privileges for file manipulation. This is useful for allowing users to create archives (tar, ar, .deb etc.) with files in them with root permissions/ownership. Without <code>fakeroot</code> one would need to have root privileges to create the constituent files of the archives with the correct permissions and ownership, and then pack them up, or one would have to construct the archives directly, without using the archiver. </p>
 <p> <code>fakeroot</code> works by replacing the file manipulation library functions (<a href="/docs/linux/man/2-chmod/">chmod</a>(2), <a href="/docs/linux/man/2-stat/">stat</a>(2) etc.) by ones that simulate the effect the real library functions would have had, had the user really been root. These wrapper functions are in a shared library <code>/usr/lib/*/libfakeroot-*.so</code> or similar location on your platform. The shared object is loaded through the <code>LD_PRELOAD</code> mechanism of the dynamic loader. (See <code><a href="/docs/linux/man/8-ld-so/">ld.so</a></code>(8)) </p>
@@ -18,17 +18,17 @@ description: "fakeroot – run a command in an environment faking root privilege
 <p> Also, note that it&#8217;s best not to do the building of the binaries themselves under fakeroot. Especially configure and friends don&#8217;t like it when the system suddenly behaves differently from what they expect. (or, they randomly unset some environment variables, some of which fakeroot needs). </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-l</code> <i>library</i>, <code>&#8211;lib</code> <i>library</i></dt>
+<dt><code>-l</code> <i>library</i>, <code>--lib</code> <i>library</i></dt>
 <dd> Specify an alternative wrapper library.</dd>
-<dt><code>&#8211;faked</code><i>&nbsp;binary</i></dt>
+<dt><code>--faked</code><i>&nbsp;binary</i></dt>
 <dd> Specify an alternative binary to use as faked.</dd>
-<dt><code>[&#8211;]</code><i>&nbsp;command</i></dt>
+<dt><code>[--]</code><i>&nbsp;command</i></dt>
 <dd> Any command you want to be ran as fakeroot. Use &#8216;&#8211;&#8216; if in the command you have other options that may confuse fakeroot&#8217;s option parsing.</dd>
 <dt><code>-s</code><i>&nbsp;save-file</i></dt>
 <dd> Save the fakeroot environment to save-file on exit. This file can be used to restore the environment later using -i. However, this file will leak and fakeroot will behave in odd ways unless you leave the files touched inside the fakeroot alone when outside the environment. Still, this can be useful. For example, it can be used with <a href="/docs/linux/man/1-rsync/">rsync</a>(1) to back up and restore whole directory trees complete with user, group and device information without needing to be root. See <i>/usr/share/doc/fakeroot/README.saving</i> for more details.</dd>
 <dt><code>-i</code><i>&nbsp;load-file</i></dt>
 <dd> Load a fakeroot environment previously saved using -s from load-file. Note that this does not implicitly save the file, use -s as well for that behaviour. Using the same file for both -i and -s in a single <code>fakeroot</code> invocation is safe.</dd>
-<dt><code>-u</code>, <code>&#8211;unknown-is-real</code></dt>
+<dt><code>-u</code>, <code>--unknown-is-real</code></dt>
 <dd> Use the real ownership of files previously unknown to fakeroot instead of pretending they are owned by root:root.</dd>
 <dt><code>-b</code><i>&nbsp;fd</i></dt>
 <dd> Specify fd base (TCP mode only). fd is the minimum file descriptor number to use for TCP connections; this may be important to avoid conflicts with the file descriptors used by the programs being run under fakeroot.</dd>
@@ -119,7 +119,7 @@ ls -al foo
 <dt>Clint Adams</dt>
 <dd> &lt;<i>clint [at] debian.org</i>&gt;</dd>
 <dt>Timo Savola</dt>
-<dd></dd></dl>
+</dl>
 <h2>MANUAL PAGE</h2>
 <p> mostly by J.H.M. Dassen &lt;jdassen [at] debian.org&gt; Rather a lot mods/additions by joost and Clint.</p>
 <h2>SEE ALSO</h2>

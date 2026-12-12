@@ -25,7 +25,7 @@ description: "slasd2.f –"
  Z vector. For each such occurrence the order of the related secular
  equation problem is reduced by one.
  SLASD2 is called from SLASD1.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>NL</i> </dd>
@@ -150,7 +150,7 @@ description: "slasd2.f –"
 <pre> INFO is INTEGER
  = 0: successful exit.
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

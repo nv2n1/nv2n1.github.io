@@ -39,8 +39,7 @@ description: "nsswitch.conf – Name Service Switch configuration file"
 <dd>Shadow user passwords, used by <code><a href="/docs/linux/man/3-getspnam/">getspnam</a></code>(3) and related functions.</dd></dl>
 <p> Here is an example <i>/etc/nsswitch.conf</i> file:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>passwd:</dt>
 <dd>compat</dd>
 <dt>group:</dt>
@@ -86,8 +85,7 @@ return
 continue</code></pre>
 <p> The ! negates the test, matching all possible results except the one specified. The case of the keywords is not significant. The <i>STATUS</i> value is matched against the result of the lookup function called by the preceding service specification, and can be one of:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>success</code></dt>
 <dd>No error occurred and the requested entry is returned. The default action for this condition is &quot;return&quot;.</dd>
 <dt><code>notfound</code></dt>
@@ -99,8 +97,7 @@ continue</code></pre>
 </dl>
 <p> The <i>ACTION</i> value can be one of:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>return</code></dt>
 <dd>Return a result now. Do not call any further lookup functions. However, for compatibility reasons, if this is the selected action for the <code>group</code> database and the <code>notfound</code> status, and the configuration file does not contain the <code>initgroups</code> line, the next lookup function is always called, without affecting the search result.</dd>
 <dt><code>continue</code></dt>
@@ -109,13 +106,12 @@ continue</code></pre>
 <h3>Compatibility mode (compat)</h3>
 <p>The NSS &quot;compat&quot; service is similar to &quot;files&quot; except that it additionally permits special entries in <i>/etc/passwd</i> for granting users or members of netgroups access to the system. The following entries are valid in this mode:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>+</code><i>user</i></dt>
 <dd>Include the specified <i>user</i> from the NIS passwd map.</dd>
 <dt><code>+@</code><i>netgroup</i></dt>
 <dd>Include all users in the given <i>netgroup</i>.</dd>
-<dt><code>&#8211;</code><i>user</i></dt>
+<dt><code>--</code><i>user</i></dt>
 <dd>Exclude the specified <i>user</i> from the NIS passwd map.</dd>
 <dt><code>-@</code><i>netgroup</i></dt>
 <dd>Exclude all users in the given <i>netgroup</i>.</dd>
@@ -126,8 +122,7 @@ continue</code></pre>
 <h2>Files</h2>
 <p>A service named <i>SERVICE</i> is implemented by a shared object library named <i>libnss_SERVICE.so.</i><code>X</code> that resides in <i>/lib</i>.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><i>/etc/nsswitch.conf</i> NSS configuration file.</dd>
 <dt><i>/lib/libnss_compat.so.</i><code>X</code></dt>
 <dd>implements &quot;compat&quot; source.</dd>

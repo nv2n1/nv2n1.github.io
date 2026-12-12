@@ -18,13 +18,13 @@ description: "ausearch_add_interpreted_item – build up search rule"
 <dl>
 <dt><i>exists</i></dt>
 <dd>
-&nbsp;<wbr>just check that a field name exists</dd>
+&nbsp;just check that a field name exists</dd>
 <dt><i>=</i></dt>
 <dd>
-&nbsp;<wbr>locate the field name and check that the value associated with it is equal to the value given in this rule.</dd>
+&nbsp;locate the field name and check that the value associated with it is equal to the value given in this rule.</dd>
 <dt><i>!=</i></dt>
 <dd>
-&nbsp;<wbr>locate the field name and check that the value associated with it is NOT equal to the value given in this rule.</dd></dl>
+&nbsp;locate the field name and check that the value associated with it is NOT equal to the value given in this rule.</dd></dl>
 </dl>
 <p> The value parameter is compared to the interpreted field value (the value that would be returned by <code><a href="/docs/linux/man/3-auparse_interpret_field/">auparse_interpret_field</a></code>(3)). </p>
 <p> The how value determines how this search condition will affect the existing search expression if one is already defined. The possible values are:</p>

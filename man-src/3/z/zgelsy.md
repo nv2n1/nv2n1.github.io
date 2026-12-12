@@ -50,7 +50,7 @@ description: "zgelsy.f –"
  the call to the subroutine xGEQP3. This subroutine is a Blas-3
  version of the QR factorization with column pivoting.
  o Matrix B (the right hand side) is updated with Blas-3.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>M</i> </dd>
@@ -119,7 +119,7 @@ description: "zgelsy.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -132,9 +132,9 @@ description: "zgelsy.f –"
 <p> <code>Contributors: </code></p>
 <dl>
 <dd>A. Petitet, Computer Science Dept., Univ. of Tenn., Knoxville, USA </dd>
-<p>&nbsp;<wbr>E. Quintana-Orti, Depto. de Informatica, Universidad Jaime I, Spain&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>G. Quintana-Orti, Depto. de Informatica, Universidad Jaime I, Spain&nbsp;<wbr> </p>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;E. Quintana-Orti, Depto. de Informatica, Universidad Jaime I, Spain&nbsp; </p>
+<p>&nbsp;G. Quintana-Orti, Depto. de Informatica, Universidad Jaime I, Spain&nbsp; </p>
+<p>&nbsp;</dl>
 <p> Definition at line 210 of file zgelsy.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

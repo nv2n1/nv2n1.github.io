@@ -77,39 +77,39 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;std::cout: 23.43<br/>
-&nbsp;<wbr>&nbsp;to_string: 23.430000 </p>
-<p>&nbsp;<wbr>&nbsp;std::cout: 1e-09<br/>
-&nbsp;<wbr>&nbsp;to_string: 0.000000 </p>
-<p>&nbsp;<wbr>&nbsp;std::cout: 1e+40<br/>
-&nbsp;<wbr>&nbsp;to_string: 10000000000000000303786028427003666890752.000000 </p>
-<p>&nbsp;<wbr>&nbsp;std::cout: 1e-40<br/>
-&nbsp;<wbr>&nbsp;to_string: 0.000000 </p>
-<p>&nbsp;<wbr>&nbsp;std::cout: 1.23457e+08<br/>
-&nbsp;<wbr>&nbsp;to_string: 123456789.000000</p>
+<p>&nbsp;&nbsp;std::cout: 23.43<br/>
+&nbsp;&nbsp;to_string: 23.430000 </p>
+<p>&nbsp;&nbsp;std::cout: 1e-09<br/>
+&nbsp;&nbsp;to_string: 0.000000 </p>
+<p>&nbsp;&nbsp;std::cout: 1e+40<br/>
+&nbsp;&nbsp;to_string: 10000000000000000303786028427003666890752.000000 </p>
+<p>&nbsp;&nbsp;std::cout: 1e-40<br/>
+&nbsp;&nbsp;to_string: 0.000000 </p>
+<p>&nbsp;&nbsp;std::cout: 1.23457e+08<br/>
+&nbsp;&nbsp;to_string: 123456789.000000</p>
 <h2>See also</h2>
 <p>to_wstring converts an integral or floating point value to wstring<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 stoul<br/>
 stoull converts a string to an unsigned integer<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 stoi<br/>
 stol<br/>
 stoll converts a string to a signed integer<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 stof<br/>
 stod<br/>
 stold converts a string to a floating point value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 to_chars converts an integer or floating-point value to a character sequence<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i> </p>

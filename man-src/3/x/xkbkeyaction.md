@@ -11,12 +11,11 @@ description: "XkbKeyAction – Returns the key action"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>XkbAction XkbKeyAction</code> <code>(XkbDescPtr </code><i>xkb</i><code>,</code> <code>KeyCode </code><i>keycode</i><code>,</code> <code>int </code><i>idx</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; xkb</i></dt>
-<dd>
-</dd><dd>Xkb description of interest</dd>
+<dd>Xkb description of interest</dd>
 <dt><i>&#8211; keycode</i></dt>
 <dd>keycode of interest</dd>
 <dt><i>&#8211; idx</i></dt>

@@ -5,6 +5,7 @@ name: "nvme-get-ns-id"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-get-ns-id/"
+description: "nvme-get-ns-id - Retrieves the namespace ID for an NVMe block device"
 ---
 
 nvme-get-ns-id - Retrieves the namespace ID for an NVMe block device 
@@ -34,11 +35,9 @@ nvme-get-ns-id - Retrieves the namespace ID for an NVMe block device
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Shows the namespace id for the given block device: 
+<dd> &bull; Shows the namespace id for the given block device: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme get-ns-id /dev/nvme0n1
 </pre></dd></dl>
 </dl>

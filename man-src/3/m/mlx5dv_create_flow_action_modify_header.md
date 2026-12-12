@@ -5,6 +5,7 @@ name: "mlx5dv_create_flow_action_modify_header"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_create_flow_action_modify_header/"
+description: "mlx5dv_create_flow_action_modify_header - Flow action modify header for mlx5 provider"
 ---
 
 mlx5dv_create_flow_action_modify_header - Flow action modify header for mlx5 provider 
@@ -12,8 +13,7 @@ mlx5dv_create_flow_action_modify_header - Flow action modify header for mlx5 pro
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 struct ibv_flow_action *
 mlx5dv_create_flow_action_modify_header(struct ibv_context *ctx,
@@ -40,8 +40,7 @@ mlx5dv_create_flow_action_modify_header(struct ibv_context *ctx,
 </dd><dt>ft_type
 </dt><dd> Defines the flow table type to which the modify header action will be attached.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  MLX5DV_FLOW_TABLE_TYPE_NIC_RX: RX FLOW TABLE 
  MLX5DV_FLOW_TABLE_TYPE_NIC_TX: TX FLOW TABLE</dd></dl>
 </dl>

@@ -15,16 +15,16 @@ description: "pmdaEventNewArray, pmdaEventResetArray, pmdaEventReleaseArray, pmd
 <p>int pmdaEventNewArray(void); </p>
 <p> int pmdaEventResetArray(int <i>idx</i>); </p>
 <p> int pmdaEventReleaseArray(int <i>idx</i>); </p>
-<p> int pmdaEventAddRecord(int <i>idx</i>, struct timeval *<i>tp</i>, int&nbsp;<wbr><i>flags</i>); </p>
-<p> int pmdaEventAddMissedRecord(int <i>idx</i>, struct timeval *<i>tp</i>, int&nbsp;<wbr><i>nmissed</i>); </p>
-<p> int pmdaEventAddParam(int <i>idx</i>, pmID <i>pmid</i>, int <i>type</i>, pmAtomValue&nbsp;<wbr>*<i>avp</i>); </p>
+<p> int pmdaEventAddRecord(int <i>idx</i>, struct timeval *<i>tp</i>, int&nbsp;<i>flags</i>); </p>
+<p> int pmdaEventAddMissedRecord(int <i>idx</i>, struct timeval *<i>tp</i>, int&nbsp;<i>nmissed</i>); </p>
+<p> int pmdaEventAddParam(int <i>idx</i>, pmID <i>pmid</i>, int <i>type</i>, pmAtomValue&nbsp;*<i>avp</i>); </p>
 <p> pmEventArray *pmdaEventGetAddr(int <i>idx</i>); </p>
 <p> int pmdaEventNewHighResArray(void); </p>
 <p> int pmdaEventResetHighResArray(int <i>idx</i>); </p>
 <p> int pmdaEventReleaseHighResArray(int <i>idx</i>); </p>
-<p> int pmdaEventAddHighResRecord(int <i>idx</i>, struct timespec *<i>ts</i>, int&nbsp;<wbr><i>flags</i>); </p>
-<p> int pmdaEventAddHighResMissedRecord(int <i>idx</i>, struct timespec *<i>ts</i>, int&nbsp;<wbr><i>nmissed</i>); </p>
-<p> int pmdaEventHighResAddParam(int <i>idx</i>, pmID <i>pmid</i>, int <i>type</i>, pmAtomValue&nbsp;<wbr>*<i>avp</i>); </p>
+<p> int pmdaEventAddHighResRecord(int <i>idx</i>, struct timespec *<i>ts</i>, int&nbsp;<i>flags</i>); </p>
+<p> int pmdaEventAddHighResMissedRecord(int <i>idx</i>, struct timespec *<i>ts</i>, int&nbsp;<i>nmissed</i>); </p>
+<p> int pmdaEventHighResAddParam(int <i>idx</i>, pmID <i>pmid</i>, int <i>type</i>, pmAtomValue&nbsp;*<i>avp</i>); </p>
 <p> pmHighResEventArray *pmdaEventHighResGetAddr(int <i>idx</i>); </p>
 <p> cc &#8230; -lpcp</p>
 <h2>Description</h2>

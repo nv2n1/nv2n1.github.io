@@ -75,39 +75,39 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;log2(65536) = 16<br/>
-&nbsp;<wbr>&nbsp;log2(0.125) = -3<br/>
-&nbsp;<wbr>&nbsp;log2(0x020f) = 9.04166 (highest set bit is in position 9)<br/>
-&nbsp;<wbr>&nbsp;base-5 logarithm of 125 = 3<br/>
-&nbsp;<wbr>&nbsp;log2<code>(1)</code> = 0<br/>
-&nbsp;<wbr>&nbsp;log2(+Inf) = inf<br/>
-&nbsp;<wbr>&nbsp;log2<code>(0)</code> = -inf<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errno == ERANGE: Numerical result out of range<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FE_DIVBYZERO raised</p>
+<p>&nbsp;&nbsp;log2(65536) = 16<br/>
+&nbsp;&nbsp;log2(0.125) = -3<br/>
+&nbsp;&nbsp;log2(0x020f) = 9.04166 (highest set bit is in position 9)<br/>
+&nbsp;&nbsp;base-5 logarithm of 125 = 3<br/>
+&nbsp;&nbsp;log2<code>(1)</code> = 0<br/>
+&nbsp;&nbsp;log2(+Inf) = inf<br/>
+&nbsp;&nbsp;log2<code>(0)</code> = -inf<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errno == ERANGE: Numerical result out of range<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FE_DIVBYZERO raised</p>
 <h2>See also</h2>
 <p>log<br/>
 logf<br/>
 logl computes natural (base e) logarithm (ln(x))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 log10<br/>
 log10f<br/>
 log10l computes common (base 10) logarithm (log10(x))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 log1p<br/>
 log1pf<br/>
 log1pl natural logarithm (to base e) of 1 plus the given number (ln(1+x))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 exp2<br/>
 exp2f<br/>
 exp2l returns 2 raised to the given power (2x)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

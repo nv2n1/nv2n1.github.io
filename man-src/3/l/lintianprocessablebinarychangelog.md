@@ -15,7 +15,7 @@ description: "Lintian::Processable::Binary::Changelog – collect changelog info
 <h2>Instance Methods</h2>
 <dl COMPACT>
 <dt>add_changelog</dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p>Originally written by Richard Braakman &lt;dark [at] xs4all.nl&gt; for Lintian.</p>
 <h2>See Also</h2>

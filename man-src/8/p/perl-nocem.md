@@ -20,7 +20,7 @@ description: "perl-nocem – A NoCeM-on-spool implementation for INN 2.x"
 <pre> gpg --no-default-keyring --primary-keyring &lt;pathetc&gt;/pgp/ncmring.gpg --import &lt;key-file&gt;
  chmod 644 &lt;pathetc&gt;/pgp/ncmring.gpg</pre>
 <p>where &lt;pathetc&gt; is the value of the <i>pathetc</i> parameter set in <i>inn.conf</i> and &lt;key-file&gt; the file containing the key(s) to import. The keyring must be located in &lt;pathetc&gt;/pgp/ncmring.gpg; you only have to create the directory &lt;pathetc&gt;/pgp before using <code>gpg</code> (it will automatically generate the <i>ncmring.gpg</i> file) and make sure the news user can read this file, once generated. </p>
-<p> For old PGP-generated keys, you may have to use <code>&#8211;allow-non-selfsigned-uid</code> if they are not properly self-signed, but anyone creating a key really should self-sign the key. Current PGP implementations do this automatically. </p>
+<p> For old PGP-generated keys, you may have to use <code>--allow-non-selfsigned-uid</code> if they are not properly self-signed, but anyone creating a key really should self-sign the key. Current PGP implementations do this automatically. </p>
 <p> The keys of NoCeM issuers can be found in the web site of <i>The NoCeM Registry</i>: &lt;<a rel="nofollow" href="http://rosalind.home.xs4all.nl/nocemreg/nocemreg.html">http://rosalind.home.xs4all.nl/nocemreg/nocemreg.html</a>&gt;. You can even download there a unique file which contains all the keys.</p>
 <dt>2.</dt>
 <dd>Create a <i>nocem.ctl</i> config file in <i>pathetc</i> indicating the NoCeM issuers and notices you want to follow. This permission file contains lines like: </dd>

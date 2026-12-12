@@ -13,8 +13,7 @@ description: "crypto_shash_init – (re)initialize message digest"
 <h2>Arguments</h2>
 <p><i>desc</i></p>
 <dl>
-<dd>
-</dd><dd>operational state handle that is already filled</dd></dl>
+<dd>operational state handle that is already filled</dd></dl>
 <h2>Description</h2>
 <p>The call (re-)initializes the message digest referenced by the operational state handle. Any potentially existing state created by previous operations is discarded.</p>
 <h2>Return</h2>

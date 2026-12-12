@@ -14,16 +14,16 @@ description: "qwtinstall – Installing Qwt"
 <dl>
 <dt>&bull;</dt>
 <dd>qwt-6.1.1.zip </dd>
-<p>&nbsp;<wbr>Zip file with the Qwt sources and the html documentation for Windows</p>
+<p>&nbsp;Zip file with the Qwt sources and the html documentation for Windows</p>
 <dt>&bull;</dt>
 <dd>qwt-6.1.1.tar.bz2 </dd>
-<p>&nbsp;<wbr>Compressed tar file with the Qwt sources and the html documentation for UNIX systems&nbsp;<wbr>(&nbsp;<wbr>Linux, Mac, &#8230;&nbsp;<wbr>)</p>
+<p>&nbsp;Compressed tar file with the Qwt sources and the html documentation for UNIX systems&nbsp;(&nbsp;Linux, Mac, &#8230;&nbsp;)</p>
 <dt>&bull;</dt>
 <dd>qwt-6.1.1.pdf </dd>
-<p>&nbsp;<wbr>Qwt documentation as PDF document.</p>
+<p>&nbsp;Qwt documentation as PDF document.</p>
 <dt>&bull;</dt>
 <dd>qwt-6.1.1.qch </dd>
-<p>&nbsp;<wbr>Qwt documentation as Qt Compressed Help document, that can be loaded into the Qt Assistant or Creator. In the Qt Creator context sensitive help will be available like for Qt classes.</dl>
+<p>&nbsp;Qwt documentation as Qt Compressed Help document, that can be loaded into the Qt Assistant or Creator. In the Qt Creator context sensitive help will be available like for Qt classes.</dl>
 <p> Precompiled Qwt Designer plugins, that are compatible with some binary packages of the Qt Creator: </p>
 <dl>
 <dt>&bull;</dt>
@@ -34,33 +34,33 @@ description: "qwtinstall – Installing Qwt"
 <dl>
 <dt>&bull;</dt>
 <dd>Windows </dd>
-<p>&nbsp;<wbr>C:\Qwt-6.1.1</p>
+<p>&nbsp;C:\Qwt-6.1.1</p>
 <dt>&bull;</dt>
 <dd>Unix like systems </dd>
-<p>&nbsp;<wbr>/usr/local/qwt-6.1.1</dl>
+<p>&nbsp;/usr/local/qwt-6.1.1</dl>
 <p> For the rest of the document this install path will be written as <i>${QWT_ROOT}</i> and needs to be replaced by the real path in all commands below. </p>
 <p> It is not unlikely, to have more than one installation of Qwt on the same system. F.e for using the Qwt Designer plugin in the Qt Creator a version of Qwt is necessary with the same Qt and compiler combination, that had been used for building the Qt Creator ( see &#8216;Help-&gt;About Qt Creator &#8230;&#8217; ). </p>
 <p> Installing Qwt is done in 3 steps, that are quite common on UNIX systems. </p>
 <dl>
 <dt>1.</dt>
 <dd>Configuration </dd>
-<p>&nbsp;<wbr>In the configuration step all parameters are set to control how to build and install Qwt</p>
+<p>&nbsp;In the configuration step all parameters are set to control how to build and install Qwt</p>
 <dt>2.</dt>
 <dd>Build </dd>
-<p>&nbsp;<wbr>In the build step binaries are built from the source files.</p>
+<p>&nbsp;In the build step binaries are built from the source files.</p>
 <dt>3.</dt>
 <dd>Installation </dd>
-<p>&nbsp;<wbr>The installation copies and rearranges all files that are necessary to build Qwt applications to a target directory.</dl>
+<p>&nbsp;The installation copies and rearranges all files that are necessary to build Qwt applications to a target directory.</dl>
 <p> The installation doesn&#8217;t modify the system beside copying files to a directory in a proper way. After removing build and installation directories the system is in the same state as it was before.</p>
 <h3>Configuration</h3>
 <p>Configuring Qwt has to be done by editing the Project files used for building: </p>
 <dl>
 <dt>&bull;</dt>
 <dd>qwtbuild.pri </dd>
-<p>&nbsp;<wbr>qwtbuild.pri contains settings for how to build Qwt. All settings of this file are only for building Qwt itself and doesn&#8217;t have an impact on how an application using Qwt is built. Usually its default settings doesn&#8217;t need to be modified.</p>
+<p>&nbsp;qwtbuild.pri contains settings for how to build Qwt. All settings of this file are only for building Qwt itself and doesn&#8217;t have an impact on how an application using Qwt is built. Usually its default settings doesn&#8217;t need to be modified.</p>
 <dt>&bull;</dt>
 <dd>qwtconfig.pri </dd>
-<p>&nbsp;<wbr>qwtconfig.pri defines what modules of Qwt will be built and where to install them. qwtconfig.pri gets installed together with the Qwt features file qwt.prf and all its settings are known to project files for building Qwt applications.</dl>
+<p>&nbsp;qwtconfig.pri defines what modules of Qwt will be built and where to install them. qwtconfig.pri gets installed together with the Qwt features file qwt.prf and all its settings are known to project files for building Qwt applications.</dl>
 <p> In qwtconfig.pri the meaning of each option is explained in detail &#8211; it&#8217;s worth reading it before running into problems later.</p>
 <h3>Build and installation</h3>
 <p>The Qt Creator is a graphical frontend for calling qmake/make and &#8211; technically &#8211; it could be used for building and installing Qwt. But as this way requires a lot more understanding of details the following step by step instructions are for the easier way using the command line.</p>
@@ -71,10 +71,10 @@ description: "qwtinstall – Installing Qwt"
 /usr/local/Qt-5.0.1/bin/qmake qwt.pro</pre>
 <p>The generated Makefile includes all paths related to the chosen Qt version and the next step is: </p>
 <pre>make</pre>
-<p>&nbsp;<wbr>(&nbsp;<wbr>On multicore systems you can speed up building the Qwt libraries with running several jobs simultaneously: f.e.&nbsp;<wbr>&#8216;make -j4&#8217;&nbsp;<wbr>on a dual core.&nbsp;<wbr>) </p>
+<p>&nbsp;(&nbsp;On multicore systems you can speed up building the Qwt libraries with running several jobs simultaneously: f.e.&nbsp;&#8216;make -j4&#8217;&nbsp;on a dual core.&nbsp;) </p>
 <p> Finally you have to install everything below the directories you have specified in qwtconfig.pri. Usually this is one of the system directories ( /usr/local, /opt, &#8230; ) where you don&#8217;t have write permission and then the installation needs to be done as root: </p>
 <pre>sudo make install</pre>
-<p>&nbsp;<wbr>(&nbsp;<wbr>On systems where sudo is not supported you can do the same with: su -c&nbsp;<wbr>&#8216;make install&#8217;&nbsp;<wbr>)</p>
+<p>&nbsp;(&nbsp;On systems where sudo is not supported you can do the same with: su -c&nbsp;&#8216;make install&#8217;&nbsp;)</p>
 <h3>Windows</h3>
 <p>Qt packages offer a command line interface, that can be found in the Qt application menu: f.e &#8216;All Programs -&gt; Qt -&gt; Command Prompt&#8217;. It is not mandatory to use it, but probably the easiest way as it offers an environment, where everything is initialized for a version of Qt ( f.e qmake is in the PATH ). </p>
 <p> Creating a makefile usually means something like: </p>
@@ -84,7 +84,7 @@ qmake qwt.pro</pre>
 <h3>MinGW</h3>
 <p>For MinGW builds the name of the make tool is &#8216;mingw32-make&#8217; </p>
 <pre>mingw32-make</pre>
-<p>&nbsp;<wbr>(&nbsp;<wbr>On multicore systems you can speed up building the Qwt libraries with running several jobs simultaneously:&nbsp;<wbr>&#8216;mingw32-make -j&#8217;&nbsp;<wbr>) </p>
+<p>&nbsp;(&nbsp;On multicore systems you can speed up building the Qwt libraries with running several jobs simultaneously:&nbsp;&#8216;mingw32-make -j&#8217;&nbsp;) </p>
 <p> Finally you have to install everything below the directories you have specified in qwtconfig.pri. </p>
 <pre>mingw32-make install</pre>
 <h3>Msvc</h3>
@@ -131,19 +131,19 @@ export QT_PLUGIN_PATH</pre>
 <dl>
 <dt>&bull;</dt>
 <dd>Adding Qwt as qmake feature </dd>
-<p>&nbsp;<wbr>When using the qmake feature mechanism you can bind a special version of qmake to a special installation of Qwt without having to add this dependency to the application project. How to add Qwt as feature is documented in the qmake docs.</dl>
+<p>&nbsp;When using the qmake feature mechanism you can bind a special version of qmake to a special installation of Qwt without having to add this dependency to the application project. How to add Qwt as feature is documented in the qmake docs.</dl>
 <p> After adding Qwt as a feature f.e on Linux as a persistent property &#8230;. </p>
 <pre>qmake -set QMAKEFEATURES ${QWT_ROOT}/features</pre>
-<p>&nbsp;<wbr>.. the following line can be added to the application project file:&nbsp;<wbr> </p>
+<p>&nbsp;.. the following line can be added to the application project file:&nbsp; </p>
 <pre>CONFIG += qwt</pre>
 <dl>
 <dt>&bull;</dt>
 <dd>Including qwt.prf in the application project file </dd>
-<p>&nbsp;<wbr>Instead of using qwt.prf as qmake feature it can be included from the application project file: </p>
+<p>&nbsp;Instead of using qwt.prf as qmake feature it can be included from the application project file: </p>
 </dl>
 <pre>include ( ${QWT_ROOT}/features/qwt.prf )</pre>
-<p>&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>The advantage of using a direct include is, that all settings of qwt.prf are known to the application project file&nbsp;<wbr>(&nbsp;<wbr>qmake features are included after the application project file has been parsed&nbsp;<wbr>)&nbsp;<wbr>and it can be implemented depending on &#8211; f.e. settings made in qwtconfig.pri. </p>
+<p>&nbsp; </p>
+<p>&nbsp;The advantage of using a direct include is, that all settings of qwt.prf are known to the application project file&nbsp;(&nbsp;qmake features are included after the application project file has been parsed&nbsp;)&nbsp;and it can be implemented depending on &#8211; f.e. settings made in qwtconfig.pri. </p>
 <p> On Unix platforms it is possible to link a runtime path into the executable, so that the location of the Qwt libraries can be found without having to configure a runtime environment:</p>
 <dl>
 <dt>&bull;</dt>

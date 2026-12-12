@@ -12,17 +12,17 @@ description: "CMCIClientFT.invokeMethod() – Invoke a named method of an instan
 <pre><code>#include &lt;cmci.h&gt;</code>
 <code>CMPIEnumeration</code><i>*</i>
 <code>CMCIClientFT.invokeMethod</code><i>(CMCIClient*</i><code>cl,</code>
-<br>
+<br/>
 <code>CMPIObjectPath*</code><i>op,</i>
-<br>
+<br/>
 <code>const</code><i>char*</i><code>method,</code>
-<br>
+<br/>
 <code>CMPIArgs*</code><i>in,</i>
-<br>
+<br/>
 <code>CMPIArgs*</code><i>out,</i>
-<br>
+<br/>
 <code>CMPIStatus*</code><i>rc);</i>
-<br></pre>
+<br/></pre>
 <h2>Description</h2>
 <p>Invoke a named method of an instance defined by the <i>op</i> reference. </p>
 <p> Arguments are the client object pointer <i>cl</i>, an ObjectPath object pointer <i>op</i> with the reference that contains namespace and classname components, <i>method</i> pointer to string that identifies the class method, <i>in</i> pointer to the input arguments, <i>out</i> pointer to the output parameters, and <i>rc</i> which returns the operation status (suppressed when NULL).</p>

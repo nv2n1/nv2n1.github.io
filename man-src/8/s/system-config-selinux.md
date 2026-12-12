@@ -21,7 +21,7 @@ description: "system-config-selinux – SELinux Management tool"
 <h2>See Also</h2>
 <dl>
 <dt>selinux(1), <a href="/docs/linux/man/8-semanage/">semanage</a>(8)</dt>
-<dd></dd></dl>
+</dl>
 <h2>Reporting Bugs</h2>
 <p>Report bugs to &lt;<a rel="nofollow" href="http://bugzilla.redhat.com">http://bugzilla.redhat.com</a>&gt;.</p>
 <h2>License And Authors</h2>

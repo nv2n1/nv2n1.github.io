@@ -13,9 +13,8 @@ description: "memcached_dump – libmemcached Documentation"
 <h2>SYNOPSIS</h2>
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
-<dt><code>memcached_return_t memcached_dump(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, <i>memcached_dump_fn</i><i>&nbsp;<wbr>*function</i>, void<i>&nbsp;<wbr>*context</i>, uint32_t<i>&nbsp;<wbr>number_of_callbacks</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t (*memcached_dump_fn)(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, void<i>&nbsp;<wbr>*context</i>)</dt>
+<dt><code>memcached_return_t memcached_dump(memcached_st</code><i>&nbsp;*ptr</i>, <i>memcached_dump_fn</i><i>&nbsp;*function</i>, void<i>&nbsp;*context</i>, uint32_t<i>&nbsp;number_of_callbacks</i>)</dt>
+<dt><code>memcached_return_t (*memcached_dump_fn)(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, void<i>&nbsp;*context</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

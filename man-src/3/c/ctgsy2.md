@@ -18,8 +18,7 @@ description: "ctgsy2.f –"
 <p> <code>CTGSY2</code> solves the generalized Sylvester equation (unblocked algorithm). </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  CTGSY2 solves the generalized Sylvester equation
              A * R - L * B = scale *  C               (1)
@@ -47,11 +46,10 @@ description: "ctgsy2.f –"
  the input (A, D), (B, E) are sub-pencils of two matrix pairs in
  CTGSYL.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>TRANS</i> </dd>
+<dd> <i>TRANS</i> </dd>
 <pre>
           TRANS is CHARACTER*1
           = 'N', solve the generalized Sylvester equation (1).
@@ -189,22 +187,19 @@ description: "ctgsy2.f –"
             &gt;0: The matrix pairs (A, D) and (B, E) have common or very
                 close eigenvalues.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Bo Kagstrom and Peter Poromaa, Department of Computing Science, Umea University, S-901 87 Umea, Sweden.</dd></dl>
+<dd> Bo Kagstrom and Peter Poromaa, Department of Computing Science, Umea University, S-901 87 Umea, Sweden.</dd></dl>
 <p> Definition at line 258 of file ctgsy2.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

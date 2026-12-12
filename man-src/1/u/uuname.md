@@ -15,15 +15,15 @@ description: "uuname – List the names of the known remote UUCP sites."
 <p> <i>Uuname</i> is a program that lists the names of the known remote UUCP sites.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a</code>, <code>&#8211;aliases</code></dt>
+<dt><code>-a</code>, <code>--aliases</code></dt>
 <dd> Display aliases.</dd>
-<dt><code>-l</code>, <code>&#8211;local</code></dt>
+<dt><code>-l</code>, <code>--local</code></dt>
 <dd> Print the local name.</dd>
-<dt><code>-I</code>, <code>&#8211;config</code> <i>file</i></dt>
+<dt><code>-I</code>, <code>--config</code> <i>file</i></dt>
 <dd> Set the configuration file to use.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Print the software version and exit.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print a help screen and exit.</dd></dl>
 <h2>BUGS</h2>
 <p> None apparent.</p>

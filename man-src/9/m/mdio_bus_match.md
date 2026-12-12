@@ -4,6 +4,7 @@ name: "mdio_bus_match"
 section: "9"
 letter: "m"
 url: "/docs/linux/man/9-mdio_bus_match/"
+description: "mdio_bus_match - determine if given MDIO driver supports the given MDIO device"
 ---
 
 mdio_bus_match - determine if given MDIO driver supports the given MDIO device
@@ -15,7 +16,7 @@ mdio_bus_match - determine if given MDIO driver supports the given MDIO device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>target MDIO device</dd></dl>
+<dl><dd>target MDIO device</dd></dl>
  
 
  <i>drv</i>

@@ -13,8 +13,7 @@ description: "rio_dev_put – Release a use of the RIO device structure"
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device being disconnected</dd></dl>
+<dd>RIO device being disconnected</dd></dl>
 <h2>Description</h2>
 <p>Must be called when a user of a device is finished with it. When the last user of the device calls this function, the memory of the device is freed.</p>
 <h2>Author</h2>

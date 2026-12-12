@@ -30,13 +30,13 @@ OPTIONS := {
 <dd>Read commands from provided file or standard input and invoke them. First failure will cause termination of rdma. </dd>
 <dt><code>-force</code></dt>
 <dd>Don&#8217;t terminate rdma on errors in batch mode. If there were any errors during execution of the commands, the application return code will be non zero. </dd>
-<dt><code>-d</code>,<code> &#8211;details</code></dt>
+<dt><code>-d</code>,<code> --details</code></dt>
 <dd>Output detailed information. Adding a second -d includes driver-specific details. </dd>
-<dt><code>-r</code>,<code> &#8211;raw</code></dt>
+<dt><code>-r</code>,<code> --raw</code></dt>
 <dd>Output includes driver-specific details in raw format. </dd>
-<dt><code>-p</code>,<code> &#8211;pretty</code></dt>
+<dt><code>-p</code>,<code> --pretty</code></dt>
 <dd>When combined with -j generate a pretty JSON output. </dd>
-<dt><code>-j</code>,<code> &#8211;json</code></dt>
+<dt><code>-j</code>,<code> --json</code></dt>
 <dd>Generate JSON output. </dd>
 </dl>
 <h3><i>OBJECT</i></h3>

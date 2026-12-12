@@ -4,6 +4,7 @@ name: "ncl_wmstnm"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_wmstnm/"
+description: "WMSTNM - plots station model data as per WMO guidelines."
 ---
 
 WMSTNM - plots station model data as per WMO guidelines.

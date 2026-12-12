@@ -4,6 +4,7 @@ name: "stdchronotime_zoneto_sys"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronotime_zoneto_sys/"
+description: "std::chrono::time_zone::to_sys - std::chrono::time_zone::to_sys"
 ---
 
 std::chrono::time_zone::to_sys - std::chrono::time_zone::to_sys

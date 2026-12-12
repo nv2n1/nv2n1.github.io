@@ -52,7 +52,7 @@ description: "apt.conf – Configuration file for APT"
 <dd>System Architecture; sets the architecture to use when fetching files and parsing package lists. The internal default is the architecture apt was compiled for.</dd></dl>
 <p> <code>Architectures</code></p>
 <dl>
-<dd>All Architectures the system supports. For instance, CPUs implementing the amd64 (also called x86-64) instruction set are also able to execute binaries compiled for the i386 (x86) instruction set. This list is used when fetching files and parsing package lists. The initial default is always the system&#8217;s native architecture (APT::Architecture), and foreign architectures are added to the default list when they are registered via <code>dpkg &#8211;add-architecture</code>.</dd></dl>
+<dd>All Architectures the system supports. For instance, CPUs implementing the amd64 (also called x86-64) instruction set are also able to execute binaries compiled for the i386 (x86) instruction set. This list is used when fetching files and parsing package lists. The initial default is always the system&#8217;s native architecture (APT::Architecture), and foreign architectures are added to the default list when they are registered via <code>dpkg --add-architecture</code>.</dd></dl>
 <p> <code>Compressor</code></p>
 <dl>
 <dd>This scope defines which compression formats are supported, how compression and decompression can be performed if support for this format isn&#8217;t built into apt directly and a cost-value indicating how costly it is to compress something in this format. As an example the following configuration stanza would allow apt to download and uncompress as well as create and store files with the low-cost .reversed file extension which it will pass to the command <code>rev</code> without additional commandline parameters for compression and uncompression: </dd>
@@ -275,7 +275,7 @@ description: "apt.conf – Configuration file for APT"
 <dd>These options are passed to <code><a href="/docs/linux/man/1-dpkg-buildpackage/">dpkg-buildpackage</a></code>(1) when compiling packages; the default is to disable signing and produce all binaries.</dd></dl>
 <p> <code>DPkg::ConfigurePending</code></p>
 <dl>
-<dd>If this option is set APT will call <code>dpkg &#8211;configure &#8211;pending</code> to let <code><a href="/docs/linux/man/1-dpkg/">dpkg</a></code>(1) handle all required configurations and triggers. This option is activated by default, but deactivating it could be useful if you want to run APT multiple times in a row &#8211; e.g. in an installer. In this scenario you could deactivate this option in all but the last run.</dd></dl>
+<dd>If this option is set APT will call <code>dpkg --configure --pending</code> to let <code><a href="/docs/linux/man/1-dpkg/">dpkg</a></code>(1) handle all required configurations and triggers. This option is activated by default, but deactivating it could be useful if you want to run APT multiple times in a row &#8211; e.g. in an installer. In this scenario you could deactivate this option in all but the last run.</dd></dl>
 <h2>Periodic And Archives Options</h2>
 <p>APT::Periodic and APT::Archives groups of options configure behavior of apt periodic updates, which is done by the /usr/lib/apt/apt.systemd.daily script. See the top of this script for the brief documentation of these options.</p>
 <h2>Debug Options</h2>
@@ -386,10 +386,10 @@ description: "apt.conf – Configuration file for APT"
 <h2>Authors</h2>
 <p><code>Jason Gunthorpe</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>APT team</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>Daniel Burrows</code> &lt;dburrows [at] debian.org&gt;</p>
 <dl>
 <dd>Initial documentation of Debug::*.</dd></dl>

@@ -4,6 +4,7 @@ name: "ncl_mpgeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mpgeti/"
+description: "MAPGTI - Gets the current value of a specified EZMAP parameter of type INTEGER. MPGETI is an alternate name for the routine MAPGTI."
 ---
 
 MAPGTI - Gets the current value of a specified EZMAP parameter of type INTEGER. <pre><code>MPGETI is an alternate name for the routine MAPGTI.</code></pre>

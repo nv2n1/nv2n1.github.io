@@ -4,6 +4,7 @@ name: "xmltvsummarize"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmltvsummarize/"
+description: "XMLTV::Summarize - Perl extension to summarize XMLTV data"
 ---
 
 XMLTV::Summarize - Perl extension to summarize XMLTV data 

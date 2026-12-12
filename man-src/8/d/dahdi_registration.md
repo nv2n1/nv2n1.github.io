@@ -4,6 +4,7 @@ name: "dahdi_registration"
 section: "8"
 letter: "d"
 url: "/docs/linux/man/8-dahdi_registration/"
+description: "dahdi_registration - Handle registration of Xorcom XPD modules in dahdi."
 ---
 
 dahdi_registration - Handle registration of Xorcom XPD modules in dahdi.

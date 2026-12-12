@@ -154,7 +154,7 @@ description: "org.freedesktop.resolve1 – The D-Bus interface of systemd-resolv
 <dl>
 <dd>The four methods above accept and return a 64-bit flags value. In most cases passing 0 is sufficient and recommended. However, the following flags are defined to alter the look-up: </dd>
 <dl>
-<dd></dd>
+
 <pre>#define SD_RESOLVED_DNS (UINT64_C(1) &lt;&lt; 0)
 #define SD_RESOLVED_LLMNR_IPV4 (UINT64_C(1) &lt;&lt; 1)
 #define SD_RESOLVED_LLMNR_IPV6 (UINT64_C(1) &lt;&lt; 2)

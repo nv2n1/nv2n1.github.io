@@ -5,6 +5,7 @@ name: "file_driver_envs"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-file_driver_envs/"
+description: "Env Variables - The file driver uses the following environment variables * GLOBUS_XIO_FILE_DEBUG Available if using a debug build. The file driver uses the..."
 ---
 
 Env Variables - 
@@ -16,7 +17,7 @@ Env Variables -
  
 
  
-&nbsp;<wbr> The file driver uses the following environment variables
+&nbsp; The file driver uses the following environment variables
 <dl>
 <dt>*
 </dt><dd> GLOBUS_XIO_FILE_DEBUG Available if using a debug build.</dd></dl>

@@ -9,7 +9,7 @@ description: "preparetips5 – extract text from tips file"
 ---
 
 <p> preparetips5<br/>
-&nbsp;<wbr>&#8211; extract text from tips file </p>
+&nbsp;&#8211; extract text from tips file </p>
 <h2>SYNOPSIS</h2>
 <dl>
 <dt> <code>preparetips5</code></dt></dl>
@@ -24,13 +24,11 @@ description: "preparetips5 – extract text from tips file"
 <h2>AUTHOR</h2>
 <p> <code>Matthias Kiefer</code> &lt;matthias.kiefer [at] gmx.de&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>
 <h2>NOTES</h2>
 <dl>
 <dt> 1.</dt>
 <dd> bugs.kde.org</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://bugs.kde.org">http://bugs.kde.org</a></dd></dl>
+<dd> <a rel="nofollow" href="http://bugs.kde.org">http://bugs.kde.org</a></dd></dl>
 </dl>

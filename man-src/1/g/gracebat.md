@@ -132,7 +132,7 @@ description: "grace – command line interface xmgrace – full-featured GUI mod
 </dl>
 <h2>FILES</h2>
 <p> In many cases, when Grace needs to access a file given with a relative <i> pathname</i> , it searches for the file along the following path: <i><br/>
-&nbsp;<wbr>./pathname:./.grace/pathname:~/.grace/pathname:$GRACE_HOME/pathname </i> </p>
+&nbsp;./pathname:./.grace/pathname:~/.grace/pathname:$GRACE_HOME/pathname </i> </p>
 <p> The following files are of a special importance: </p>
 <p> <code>gracerc</code> &#8211; init file loaded upon start up. </p>
 <p> <code>templates/Default.agr</code> &#8211; the default template, loaded whenever a new project is started. </p>

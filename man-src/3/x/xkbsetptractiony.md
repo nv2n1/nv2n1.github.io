@@ -11,12 +11,11 @@ description: "XkbSetPtrActionY – Sets the high_YYY and low_YYY fields of act f
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>void XkbSetPtrActionY</code> <code>(XkbPtrAction </code><i>act</i><code>,</code> <code>int </code><i>y</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; act</i></dt>
-<dd>
-</dd><dd>action in which to set Y</dd>
+<dd>action in which to set Y</dd>
 <dt><i>&#8211; y</i></dt>
 <dd>new value to set</dd></dl>
 <h2>Description</h2>

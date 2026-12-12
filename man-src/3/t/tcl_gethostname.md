@@ -12,7 +12,7 @@ description: "Tcl_GetHostName – get the name of the local host"
 <pre><code>#include &lt;tcl.h&gt;</code>
 const char *
 <code>Tcl_GetHostName</code>()
-<br>
+<br/>
 <hr></pre>
 <h2>Description</h2>
 <p><code>Tcl_GetHostName</code> is a utility procedure used by some of the Tcl commands. It returns a pointer to a string containing the name for the current machine, or an empty string if the name cannot be determined. The string is statically allocated, and the caller must not modify of free it. </p>

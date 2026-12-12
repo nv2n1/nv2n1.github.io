@@ -45,7 +45,7 @@ description: "dvihp – convert a TeX DVI file to Hewlett-Packard PCL"
 <dd> verbose operation.</dd>
 <dt><code>-x</code> <i>n</i></dt>
 <dd> set magnification to <i>n</i>.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> write usage summary.</dd></dl>
 <p> Other options are passed to the dvilj program.</p>
 <h2>BUGS</h2>

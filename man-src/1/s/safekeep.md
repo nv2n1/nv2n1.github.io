@@ -28,103 +28,80 @@ description: "safekeep – Client/server backup script"
 <h2>OPERATION MODE</h2>
 <p> &#8211;server</p>
 <dl>
-<dt>
-</dt><dd> Selects the server mode</dd></dl>
+<dd> Selects the server mode</dd></dl>
 <p> &#8211;client</p>
 <dl>
-<dt>
-</dt><dd> Selects the client mode. This should never be invoked manually, the clients are started automatically by the server on the client machines using SSH.</dd></dl>
+<dd> Selects the client mode. This should never be invoked manually, the clients are started automatically by the server on the client machines using SSH.</dd></dl>
 <p> &#8211;keys</p>
 <dl>
-<dt>
-</dt><dd> Selects the SSH key management mode</dd></dl>
+<dd> Selects the SSH key management mode</dd></dl>
 <p> &#8211;list</p>
 <dl>
-<dt>
-</dt><dd> Selects the list mode</dd></dl>
+<dd> Selects the list mode</dd></dl>
 <p> Please note that you must always specify an operation mode. Earlier versions used do default to &#8211;server mode, but that proved to work out poorly in practice.</p>
 <h2>GENERAL OPTIONS</h2>
 <p> -c, &#8211;conf=FILE</p>
 <dl>
-<dt>
-</dt><dd> Specifies the configuration file location. If not specified at all, SafeKeep will default to /etc/safekeep/safekeep.conf, or optionally in ~/.safekeep/safekeep.conf for non-root users, if it exists. Simply using this default is the recommended usage.</dd></dl>
+<dd> Specifies the configuration file location. If not specified at all, SafeKeep will default to /etc/safekeep/safekeep.conf, or optionally in ~/.safekeep/safekeep.conf for non-root users, if it exists. Simply using this default is the recommended usage.</dd></dl>
 <p> -h, &#8211;help</p>
 <dl>
-<dt>
-</dt><dd> Selects the help mode, in which safekeep prints out the online help and exits.</dd></dl>
+<dd> Selects the help mode, in which safekeep prints out the online help and exits.</dd></dl>
 <p> -V, &#8211;version</p>
 <dl>
-<dt>
-</dt><dd> Selects the version mode, in which safekeep prints out the version number and exits.</dd></dl>
+<dd> Selects the version mode, in which safekeep prints out the version number and exits.</dd></dl>
 <p> -q, &#8211;quiet</p>
 <dl>
-<dt>
-</dt><dd> Decreases the verbosity level. Can be specified more than once.</dd></dl>
+<dd> Decreases the verbosity level. Can be specified more than once.</dd></dl>
 <p> -v, &#8211;verbose</p>
 <dl>
-<dt>
-</dt><dd> Increases the verbosity level. Can be specified more than once.</dd></dl>
+<dd> Increases the verbosity level. Can be specified more than once.</dd></dl>
 <p> &#8211;noemail</p>
 <dl>
-<dt>
-</dt><dd> Disables the sending of email, no matter what the settings within the configuration file.</dd></dl>
+<dd> Disables the sending of email, no matter what the settings within the configuration file.</dd></dl>
 <h2>SERVER OPTIONS</h2>
 <p> &#8211;force</p>
 <dl>
-<dt>
-</dt><dd> Pass the &#8211;force option to rdiff-backup, allowing it to overwrite the backup directory metadata. This option is potentially dangerous, and should only be used if the backup directory becomes corrupt, and rdiff-backup error logs tells you to use this option.</dd></dl>
+<dd> Pass the &#8211;force option to rdiff-backup, allowing it to overwrite the backup directory metadata. This option is potentially dangerous, and should only be used if the backup directory becomes corrupt, and rdiff-backup error logs tells you to use this option.</dd></dl>
 <p> &#8211;cleanup</p>
 <dl>
-<dt>
-</dt><dd> Remove LVM snapshots and mounts left by Safekeep after a crash or other failure. This will run also run the standard cleanup processes, such as the removal of an DB dumps, and forces a consistency check of the rdiff-backup destination directory. This is the prefered cleanup procedure and can be run with no danger of corrupting the system if there is nothing to cleanup.</dd></dl>
+<dd> Remove LVM snapshots and mounts left by Safekeep after a crash or other failure. This will run also run the standard cleanup processes, such as the removal of an DB dumps, and forces a consistency check of the rdiff-backup destination directory. This is the prefered cleanup procedure and can be run with no danger of corrupting the system if there is nothing to cleanup.</dd></dl>
 <h2>CLIENT OPTIONS</h2>
 <p> &#8211;cleanup</p>
 <dl>
-<dt>
-</dt><dd> Remove LVM snapshots and mounts left after a crash or other failure from the local system. Unlike the equivalent &#8211;server option, it does not do any other of the standard cleanups. This option should only be used when it is not possible to refer to the server, for example, when the network connection to the server is no longer available.</dd></dl>
+<dd> Remove LVM snapshots and mounts left after a crash or other failure from the local system. Unlike the equivalent &#8211;server option, it does not do any other of the standard cleanups. This option should only be used when it is not possible to refer to the server, for example, when the network connection to the server is no longer available.</dd></dl>
 <h2>KEYS OPTIONS</h2>
 <p> -i FILE</p>
 <dl>
-<dt>
-</dt><dd> Forces <a href="/docs/linux/man/1-ssh/">ssh</a>(1) to use FILE for the identity (private key) in RSA/DSA authentication. If not specified, <a href="/docs/linux/man/1-ssh/">ssh</a>(1) will use its default identity files.</dd></dl>
+<dd> Forces <a href="/docs/linux/man/1-ssh/">ssh</a>(1) to use FILE for the identity (private key) in RSA/DSA authentication. If not specified, <a href="/docs/linux/man/1-ssh/">ssh</a>(1) will use its default identity files.</dd></dl>
 <p> &#8211;status</p>
 <dl>
-<dt>
-</dt><dd> Display the key status for the clients. It is implied if no other option is specified. In effect this option prints the steps that will be taken when the keys are deployed to the client.</dd></dl>
+<dd> Display the key status for the clients. It is implied if no other option is specified. In effect this option prints the steps that will be taken when the keys are deployed to the client.</dd></dl>
 <p> &#8211;print</p>
 <dl>
-<dt>
-</dt><dd> Display the authorization keys for the clients. This is useful in case you want to manually copy it into the client&#8217;s ~/.ssh/authorized_keys file. This option is seldom useful.</dd></dl>
+<dd> Display the authorization keys for the clients. This is useful in case you want to manually copy it into the client&#8217;s ~/.ssh/authorized_keys file. This option is seldom useful.</dd></dl>
 <p> &#8211;deploy</p>
 <dl>
-<dt>
-</dt><dd> Deploy the authorization keys on the clients.</dd></dl>
+<dd> Deploy the authorization keys on the clients.</dd></dl>
 <h2>LIST OPTIONS</h2>
 <p> &#8211;increments</p>
 <dl>
-<dt>
-</dt><dd> Pass the &#8211;list-increments option to rdiff-backup, to list the number and date of partial incremental backups for the given or all clients. This is the default list option.</dd></dl>
+<dd> Pass the &#8211;list-increments option to rdiff-backup, to list the number and date of partial incremental backups for the given or all clients. This is the default list option.</dd></dl>
 <p> &#8211;parseable-output</p>
 <dl>
-<dt>
-</dt><dd> Pass the &#8211;parsable-output option to rdiff-backup to generate output in a format that is easily parsed by other programs. This currently only works with the &#8211;increments.</dd></dl>
+<dd> Pass the &#8211;parsable-output option to rdiff-backup to generate output in a format that is easily parsed by other programs. This currently only works with the &#8211;increments.</dd></dl>
 <p> &#8211;sizes</p>
 <dl>
-<dt>
-</dt><dd> Pass the &#8211;list-increment-sizes option to rdiff-backup, to list the total size of all increment and mirror files by time for the given or all clients. Note, this may take some time.</dd></dl>
+<dd> Pass the &#8211;list-increment-sizes option to rdiff-backup, to list the total size of all increment and mirror files by time for the given or all clients. Note, this may take some time.</dd></dl>
 <p> &#8211;changed=TIME</p>
 <dl>
-<dt>
-</dt><dd> Pass the &#8211;list-changed-since option for TIME to rdiff-backup, to list the files changed since TIME for the given clients. TIME is passed directly to rdiff-backup. Note, this may take some time and generate considerable output. Also, unlike rdiff-backup the is no option to select sub-directories.</dd></dl>
+<dd> Pass the &#8211;list-changed-since option for TIME to rdiff-backup, to list the files changed since TIME for the given clients. TIME is passed directly to rdiff-backup. Note, this may take some time and generate considerable output. Also, unlike rdiff-backup the is no option to select sub-directories.</dd></dl>
 <p> &#8211;at-time=TIME</p>
 <dl>
-<dt>
-</dt><dd> Pass the &#8211;list-at-time option for TIME to rdiff-backup, to list the files in the archive that were present at the given time for the given clients. Note, this may take some time and generate considerable output. Also, unlike rdiff-backup the is no option to select sub-directories.</dd></dl>
+<dd> Pass the &#8211;list-at-time option for TIME to rdiff-backup, to list the files in the archive that were present at the given time for the given clients. Note, this may take some time and generate considerable output. Also, unlike rdiff-backup the is no option to select sub-directories.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> Normally the configuration files are placed in the /etc/safekeep/backup.d/ directory, or optionally in ~/.safekeep/backup.d/ for non-root users, from where they will get picked up automatically by SafeKeep. Each backup client is described by a configuration file in XML format. The minimum configuration file is: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 &lt;backup&gt;
   &lt;host name=&quot;my_workstation&quot; /&gt;
@@ -134,8 +111,7 @@ description: "safekeep – Client/server backup script"
 <p> This will simply backup all relevant files (excluding temporary files, caches, etc) from the client with the address my_workstation. </p>
 <p> A more realistic example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 &lt;backup&gt;
   &lt;host name="my_workstation" /&gt;
@@ -175,8 +151,7 @@ description: "safekeep – Client/server backup script"
 <p> The <a href="/docs/linux/man/1-safekeep/">safekeep</a>(1) server needs to access the clients in order to conduct the backup. To that end, it establishes two <a href="/docs/linux/man/1-ssh/">ssh</a>(1) pipes: one for control, and one for data. To simplify the deployment of the keys, <a href="/docs/linux/man/1-safekeep/">safekeep</a>(1) has a key deploy mode. </p>
 <p> When deploying keys using the built-in key management functionality, <a href="/docs/linux/man/1-safekeep/">safekeep</a>(1) needs to be invoked as the user under which it will function as a server. By default, that user is <i>safekeep</i>. For extra security, you can not login into that account, so you have to invoke <a href="/docs/linux/man/1-safekeep/">safekeep</a>(1) as <i>root</i>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 [root[at] yourbox ~] #safekeep-- keys-- deploy
 </code></pre>
@@ -186,8 +161,7 @@ description: "safekeep – Client/server backup script"
 <p> To do so, you just need to know the directory where the data is actually stored. In a typical installation, for a box configured via the file /etc/safekeep/backup.d/mybox.backup, the data will be stored under /var/lib/safekeep/mybox/. Please refer to <a href="/docs/linux/man/5-safekeep-backup/">safekeep.backup</a>(5) for more information on this matter. </p>
 <p> Once you have determined where the data will be stored (we&#8217;ll continue the example above), all you have to do is run rdiff-backup: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         # rdiff-backup -r 1s /var/lib/safekeep/mybox my-restore-dir
 </pre>
@@ -196,8 +170,7 @@ description: "safekeep – Client/server backup script"
 <h2>FILE SELECTION</h2>
 <p> It is important to note that the include/exclude directives that control file selection are matched in the order they appear in the configuration file, and the first one that matches dictates whether the file will be included or excluded. As a result, you have to add the more specific ones first, or the more generic specifications will always win. For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ...
     &lt;include path=&quot;/home&quot;/&gt;
@@ -207,8 +180,7 @@ description: "safekeep – Client/server backup script"
 </dd></dl>
 <p> will NOT do what you expect, because the /home will match before /home/joe, and thus all files under /home will be included. The correct way is to flip the two around </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ...
     &lt;exclude path=&quot;/home/joe&quot;/&gt;
@@ -226,11 +198,9 @@ description: "safekeep – Client/server backup script"
 <dt> 1.</dt>
 <dd> dimi [at] lattica.com</dd>
 <dl>
-<dt>
-</dt><dd> mailto:dimi [at] lattica.com</dd></dl>
+<dd> mailto:dimi [at] lattica.com</dd></dl>
 <dt> 2.</dt>
 <dd> stelian [at] lattica.com</dd>
 <dl>
-<dt>
-</dt><dd> mailto:stelian [at] lattica.com</dd></dl>
+<dd> mailto:stelian [at] lattica.com</dd></dl>
 </dl>

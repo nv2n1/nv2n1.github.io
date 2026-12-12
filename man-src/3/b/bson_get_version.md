@@ -5,6 +5,7 @@ name: "bson_get_version"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_get_version/"
+description: "bson_get_version() - A string representation of Libbson's version, formatted something like \"1.2.3\" or \"1.2.3-dev\"."
 ---
 
 bson_get_version() - A string representation of Libbson's version, formatted something like &quot;1.2.3&quot; or &quot;1.2.3-dev&quot;.

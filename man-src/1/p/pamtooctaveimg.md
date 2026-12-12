@@ -25,10 +25,10 @@ description: "pamtooctaveimg – convert a Netpbm image to a GNU Octave image"
 </dl>
 <p> An Octave data file is an ASCII text file that you use to import data to Octave. </p>
 <p> See the<br/>
-&nbsp;<wbr>Image Processing chapter of the GNU Octave manual for details. </p>
+&nbsp;Image Processing chapter of the GNU Octave manual for details. </p>
 <p> <code>pamtooctaveimg</code> writes the output Octave image to Standard Output. </p>
 <h2>Arguments</h2>
-<p> <i>netpbmfile</i> is the name of the file containing the input PNM or PAM image, or <code>&#8211;</code> to indicate Standard Input. If you don&#8217;t specify <i>netpbmfile</i>, the input is from Standard Input. <code>pamtooctaveimg</code> converts only the first image in the input stream. </p>
+<p> <i>netpbmfile</i> is the name of the file containing the input PNM or PAM image, or <code>--</code> to indicate Standard Input. If you don&#8217;t specify <i>netpbmfile</i>, the input is from Standard Input. <code>pamtooctaveimg</code> converts only the first image in the input stream. </p>
 <h2>Examples</h2>
 <pre><code>
 % pamtooctaveimg myimage.ppm &gt; myimage.img % octave &gt; [ img, map ] = loadimage("myimage.img");

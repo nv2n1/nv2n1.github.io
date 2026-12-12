@@ -5,6 +5,7 @@ name: "nvme-security-recv"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-security-recv/"
+description: "nvme-security-recv - Security Recv command"
 ---
 
 nvme-security-recv - Security Recv command 
@@ -39,44 +40,37 @@ nvme security - recv[&lt;device&gt;][--size = &lt;size&gt; | -x&lt;size&gt;]
 
  -n &lt;nsid&gt;, --namespace-id=&lt;nsid&gt;
 <dl>
-<dt>
-</dt><dd> Target a specific namespace for this security command.</dd></dl>
+<dd> Target a specific namespace for this security command.</dd></dl>
  
 
  -N &lt;nssf&gt;, --nssf=&lt;nssf&gt;
 <dl>
-<dt>
-</dt><dd> NVMe Security Specific field. If using security protocol EAh assigned for NVMe use, the NVMe security specific field indicates which reply memory buffer target.</dd></dl>
+<dd> NVMe Security Specific field. If using security protocol EAh assigned for NVMe use, the NVMe security specific field indicates which reply memory buffer target.</dd></dl>
  
 
  -x &lt;size&gt;, --size=&lt;size&gt;
 <dl>
-<dt>
-</dt><dd> Size of buffer to allocate. One success it will be printed to STDOUT.</dd></dl>
+<dd> Size of buffer to allocate. One success it will be printed to STDOUT.</dd></dl>
  
 
  -p &lt;security-protocol&gt;, --secp=&lt;security-protocol&gt;
 <dl>
-<dt>
-</dt><dd> Security Protocol: This field specifies the security protocol as defined in SPC-4. The controller shall fail the command with Invalid Parameter indicated if a reserved value of the Security Protocol is specified.</dd></dl>
+<dd> Security Protocol: This field specifies the security protocol as defined in SPC-4. The controller shall fail the command with Invalid Parameter indicated if a reserved value of the Security Protocol is specified.</dd></dl>
  
 
  -s &lt;security-protocol-specific&gt;, --spsp=&lt;security-protocol-specific&gt;
 <dl>
-<dt>
-</dt><dd> SP Specific: The value of this field is specific to the Security Protocol as defined in SPC-4.</dd></dl>
+<dd> SP Specific: The value of this field is specific to the Security Protocol as defined in SPC-4.</dd></dl>
  
 
  -a &lt;allocation-length&gt;, --al=&lt;allocation-length&gt;
 <dl>
-<dt>
-</dt><dd> Allocation Length: The value of this field is specific to the Security Protocol as defined in SPC-4.</dd></dl>
+<dd> Allocation Length: The value of this field is specific to the Security Protocol as defined in SPC-4.</dd></dl>
  
 
  -b, --raw-binary
 <dl>
-<dt>
-</dt><dd> Print the raw buffer to stdout. Defaults to print in hex.</dd></dl>
+<dd> Print the raw buffer to stdout. Defaults to print in hex.</dd></dl>
 
 <h2>EXAMPLES</h2>
 

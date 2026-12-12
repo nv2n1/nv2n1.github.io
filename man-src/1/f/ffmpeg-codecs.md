@@ -84,8 +84,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>frame_number</code> <i>integer</i></dt>
 <dd> Set the frame number.</dd>
 <dt><code>delay</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>qcomp</code> <i>float</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
+<dt><code>qcomp</code> <i>float</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set video quantizer scale compression (VBR). It is used as a constant in the ratecontrol equation. Recommended range for default rc_eq: 0.0-1.0.</dd>
 <dt><code>qblur</code> <i>float</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set video quantizer scale blur (VBR).</dd>
@@ -106,55 +105,39 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>ps</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set RTP payload size in bytes.</dd>
 <dt><code>mv_bits</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>header_bits</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>i_tex_bits</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>p_tex_bits</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>i_count</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>p_count</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>skip_count</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>misc_bits</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>frame_bits</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>codec_tag</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>bug</code> <i>flags</i> <code>(</code><i>decoding,video</i><code>)</code></dt>
+<dt><code>header_bits</code> <i>integer</i></dt>
+<dt><code>i_tex_bits</code> <i>integer</i></dt>
+<dt><code>p_tex_bits</code> <i>integer</i></dt>
+<dt><code>i_count</code> <i>integer</i></dt>
+<dt><code>p_count</code> <i>integer</i></dt>
+<dt><code>skip_count</code> <i>integer</i></dt>
+<dt><code>misc_bits</code> <i>integer</i></dt>
+<dt><code>frame_bits</code> <i>integer</i></dt>
+<dt><code>codec_tag</code> <i>integer</i></dt>
+<dt><code>bug</code> <i>flags</i> <code>(</code><i>decoding,video</i><code>)</code></dt>
 <dd> Workaround not auto detected encoder bugs. </dd>
 <p> Possible values:</p>
 <dl>
 <dl>
 <dt><code>autodetect</code></dt>
-<dd>
-</dd><dt><code>xvid_ilace</code></dt>
+<dt><code>xvid_ilace</code></dt>
 <dd> Xvid interlacing bug (autodetected if fourcc==XVIX)</dd>
 <dt><code>ump4</code></dt>
 <dd> (autodetected if fourcc==UMP4)</dd>
 <dt><code>no_padding</code></dt>
 <dd> padding bug (autodetected)</dd>
 <dt><code>amv</code></dt>
-<dd>
-</dd><dt><code>qpel_chroma</code></dt>
-<dd>
-</dd><dt><code>std_qpel</code></dt>
+<dt><code>qpel_chroma</code></dt>
+<dt><code>std_qpel</code></dt>
 <dd> old standard qpel (autodetected per fourcc/version)</dd>
 <dt><code>qpel_chroma2</code></dt>
-<dd>
-</dd><dt><code>direct_blocksize</code></dt>
+<dt><code>direct_blocksize</code></dt>
 <dd> direct-qpel-blocksize bug (autodetected per fourcc/version)</dd>
 <dt><code>edge</code></dt>
 <dd> edge padding bug (autodetected per fourcc/version)</dd>
 <dt><code>hpel_chroma</code></dt>
-<dd>
-</dd><dt><code>dc_clip</code></dt>
-<dd>
-</dd><dt><code>ms</code></dt>
+<dt><code>dc_clip</code></dt>
+<dt><code>ms</code></dt>
 <dd> Workaround various bugs in microsoft broken decoders.</dd>
 <dt><code>trunc</code></dt>
 <dd> trancated frames</dd></dl>
@@ -171,8 +154,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>strict</code></dt>
 <dd> strictly conform to all the things in the spec no matter what consequences</dd>
 <dt><code>normal</code></dt>
-<dd>
-</dd><dt><code>unofficial</code></dt>
+<dt><code>unofficial</code></dt>
 <dd> allow unofficial extensions</dd>
 <dt><code>experimental</code></dt>
 <dd> allow non standardized experimental things, experimental (unfinished/work in progress/not well tested) decoders and encoders. Note: experimental decoders can pose a security risk, do not use this for decoding untrusted input.</dd></dl>
@@ -206,14 +188,11 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 </dl>
 <dt><code>has_b_frames</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>block_align</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>mpeg_quant</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
+<dt><code>block_align</code> <i>integer</i></dt>
+<dt><code>mpeg_quant</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Use MPEG quantizers instead of H.263.</dd>
 <dt><code>rc_override_count</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>maxrate</code> <i>integer</i> <code>(</code><i>encoding,audio,video</i><code>)</code></dt>
+<dt><code>maxrate</code> <i>integer</i> <code>(</code><i>encoding,audio,video</i><code>)</code></dt>
 <dd> Set max bitrate tolerance (in bits/s). Requires bufsize to be set.</dd>
 <dt><code>minrate</code> <i>integer</i> <code>(</code><i>encoding,audio,video</i><code>)</code></dt>
 <dd> Set min bitrate tolerance (in bits/s). Most useful in setting up a CBR encode. It is of little use elsewise.</dd>
@@ -235,10 +214,8 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>int</code></dt>
 <dd> accurate integer</dd>
 <dt><code>mmx</code></dt>
-<dd>
-</dd><dt><code>altivec</code></dt>
-<dd>
-</dd><dt><code>faan</code></dt>
+<dt><code>altivec</code></dt>
+<dt><code>faan</code></dt>
 <dd> floating point AAN DCT</dd></dl>
 </dl>
 <dl>
@@ -259,39 +236,26 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>auto</code></dt>
-<dd>
-</dd><dt><code>int</code></dt>
-<dd>
-</dd><dt><code>simple</code></dt>
-<dd>
-</dd><dt><code>simplemmx</code></dt>
-<dd>
-</dd><dt><code>simpleauto</code></dt>
+<dt><code>int</code></dt>
+<dt><code>simple</code></dt>
+<dt><code>simplemmx</code></dt>
+<dt><code>simpleauto</code></dt>
 <dd> Automatically pick a IDCT compatible with the simple one</dd>
 <dt><code>arm</code></dt>
-<dd>
-</dd><dt><code>altivec</code></dt>
-<dd>
-</dd><dt><code>sh4</code></dt>
-<dd>
-</dd><dt><code>simplearm</code></dt>
-<dd>
-</dd><dt><code>simplearmv5te</code></dt>
-<dd>
-</dd><dt><code>simplearmv6</code></dt>
-<dd>
-</dd><dt><code>simpleneon</code></dt>
-<dd>
-</dd><dt><code>xvid</code></dt>
-<dd>
-</dd><dt><code>faani</code></dt>
+<dt><code>altivec</code></dt>
+<dt><code>sh4</code></dt>
+<dt><code>simplearm</code></dt>
+<dt><code>simplearmv5te</code></dt>
+<dt><code>simplearmv6</code></dt>
+<dt><code>simpleneon</code></dt>
+<dt><code>xvid</code></dt>
+<dt><code>faani</code></dt>
 <dd> floating point AAN IDCT</dd></dl>
 </dl>
 <dl>
 </dl>
 <dt><code>slice_count</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>ec</code> <i>flags</i> <code>(</code><i>decoding,video</i><code>)</code></dt>
+<dt><code>ec</code> <i>flags</i> <code>(</code><i>decoding,video</i><code>)</code></dt>
 <dd> Set error concealment strategy. </dd>
 <p> Possible values:</p>
 <dl>
@@ -306,18 +270,15 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 </dl>
 <dt><code>bits_per_coded_sample</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>pred</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
+<dt><code>pred</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set prediction method. </dd>
 <p> Possible values:</p>
 <dl>
 <dl>
 <dt><code>left</code></dt>
-<dd>
-</dd><dt><code>plane</code></dt>
-<dd>
-</dd><dt><code>median</code></dt>
-<dd></dd></dl>
+<dt><code>plane</code></dt>
+<dt><code>median</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -335,26 +296,21 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>rc</code></dt>
 <dd> rate control</dd>
 <dt><code>bitstream</code></dt>
-<dd>
-</dd><dt><code>mb_type</code></dt>
+<dt><code>mb_type</code></dt>
 <dd> macroblock (MB) type</dd>
 <dt><code>qp</code></dt>
 <dd> per-block quantization parameter (QP)</dd>
 <dt><code>dct_coeff</code></dt>
-<dd>
-</dd><dt><code>green_metadata</code></dt>
+<dt><code>green_metadata</code></dt>
 <dd> display complexity metadata for the upcoming frame, GoP or for a given duration.</dd>
 <dt><code>skip</code></dt>
-<dd>
-</dd><dt><code>startcode</code></dt>
-<dd>
-</dd><dt><code>er</code></dt>
+<dt><code>startcode</code></dt>
+<dt><code>er</code></dt>
 <dd> error recognition</dd>
 <dt><code>mmco</code></dt>
 <dd> memory management control operations (H.264)</dd>
 <dt><code>bugs</code></dt>
-<dd>
-</dd><dt><code>buffers</code></dt>
+<dt><code>buffers</code></dt>
 <dd> picture buffer allocations</dd>
 <dt><code>thread_ops</code></dt>
 <dd> threading operations</dd>
@@ -395,9 +351,8 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>w97</code></dt>
 <dd> 9/7 wavelet, only used in snow</dd>
 <dt><code>dctmax</code></dt>
-<dd>
-</dd><dt><code>chroma</code></dt>
-<dd></dd></dl>
+<dt><code>chroma</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -433,9 +388,8 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>w97</code></dt>
 <dd> 9/7 wavelet, only used in snow</dd>
 <dt><code>dctmax</code></dt>
-<dd>
-</dd><dt><code>chroma</code></dt>
-<dd></dd></dl>
+<dt><code>chroma</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -471,9 +425,8 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>w97</code></dt>
 <dd> 9/7 wavelet, only used in snow</dd>
 <dt><code>dctmax</code></dt>
-<dd>
-</dd><dt><code>chroma</code></dt>
-<dd></dd></dl>
+<dt><code>chroma</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -509,9 +462,8 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>w97</code></dt>
 <dd> 9/7 wavelet, only used in snow</dd>
 <dt><code>dctmax</code></dt>
-<dd>
-</dd><dt><code>chroma</code></dt>
-<dd></dd></dl>
+<dt><code>chroma</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -574,9 +526,8 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>w97</code></dt>
 <dd> 9/7 wavelet, only used in snow</dd>
 <dt><code>dctmax</code></dt>
-<dd>
-</dd><dt><code>chroma</code></dt>
-<dd></dd></dl>
+<dt><code>chroma</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -587,8 +538,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>me_range</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set limit motion vectors range (1023 for DivX player).</dd>
 <dt><code>global_quality</code> <i>integer</i> <code>(</code><i>encoding,audio,video</i><code>)</code></dt>
-<dd>
-</dd><dt><code>coder</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
+<dt><code>coder</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Possible values:</dd>
 <dl>
 <dl>
@@ -606,8 +556,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>context</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set context model.</dd>
 <dt><code>slice_flags</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>mbd</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
+<dt><code>mbd</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set macroblock decision algorithm (high quality mode). </dd>
 <p> Possible values:</p>
 <dl>
@@ -676,8 +625,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dd> automatically select the number of threads to set</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>auto</code>.</dd></dl>
 <dt><code>dc</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set intra_dc_precision.</dd>
@@ -694,7 +642,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>unknown</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -738,9 +686,8 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>w97</code></dt>
 <dd> 9/7 wavelet, only used in snow</dd>
 <dt><code>dctmax</code></dt>
-<dd>
-</dd><dt><code>chroma</code></dt>
-<dd></dd></dl>
+<dt><code>chroma</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -751,10 +698,8 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>mepc</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set motion estimation bitrate penalty compensation (1.0 = 256).</dd>
 <dt><code>skip_loop_filter</code> <i>integer</i> <code>(</code><i>decoding,video</i><code>)</code></dt>
-<dd>
-</dd><dt><code>skip_idct</code> <i>integer</i> <code>(</code><i>decoding,video</i><code>)</code></dt>
-<dd>
-</dd><dt><code>skip_frame</code> <i>integer</i> <code>(</code><i>decoding,video</i><code>)</code></dt>
+<dt><code>skip_idct</code> <i>integer</i> <code>(</code><i>decoding,video</i><code>)</code></dt>
+<dt><code>skip_frame</code> <i>integer</i> <code>(</code><i>decoding,video</i><code>)</code></dt>
 <dd> Make decoder discard processing depending on the frame type selected by the option value. </dd>
 <p> <code>skip_loop_filter</code> skips frame loop filtering, <code>skip_idct</code> skips frame IDCT/dequantization, <code>skip_frame</code> skips decoding. </p>
 <p> Possible values:</p>
@@ -776,8 +721,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dd> Discard all frames.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>default</code>.</dd></dl>
 <dt><code>bidir_refine</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Refine the two motion vectors used in bidirectional macroblocks.</dd>
@@ -792,30 +736,22 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>trellis</code> <i>integer</i> <code>(</code><i>encoding,audio,video</i><code>)</code></dt>
 <dd> Set rate-distortion optimal quantization.</dd>
 <dt><code>mv0_threshold</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
-<dd>
-</dd><dt><code>b_sensitivity</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
+<dt><code>b_sensitivity</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Adjust sensitivity of b_frame_strategy 1.</dd>
 <dt><code>compression_level</code> <i>integer</i> <code>(</code><i>encoding,audio,video</i><code>)</code></dt>
-<dd>
-</dd><dt><code>min_prediction_order</code> <i>integer</i> <code>(</code><i>encoding,audio</i><code>)</code></dt>
-<dd>
-</dd><dt><code>max_prediction_order</code> <i>integer</i> <code>(</code><i>encoding,audio</i><code>)</code></dt>
-<dd>
-</dd><dt><code>timecode_frame_start</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
+<dt><code>min_prediction_order</code> <i>integer</i> <code>(</code><i>encoding,audio</i><code>)</code></dt>
+<dt><code>max_prediction_order</code> <i>integer</i> <code>(</code><i>encoding,audio</i><code>)</code></dt>
+<dt><code>timecode_frame_start</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set GOP timecode frame start number, in non drop frame format.</dd>
 <dt><code>bits_per_raw_sample</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>channel_layout</code> <i>integer</i> <code>(</code><i>decoding/encoding,audio</i><code>)</code></dt>
+<dt><code>channel_layout</code> <i>integer</i> <code>(</code><i>decoding/encoding,audio</i><code>)</code></dt>
 <dd> Possible values:</dd>
 <dt><code>request_channel_layout</code> <i>integer</i> <code>(</code><i>decoding,audio</i><code>)</code></dt>
 <dd> Possible values:</dd>
 <dt><code>rc_max_vbv_use</code> <i>float</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
-<dd>
-</dd><dt><code>rc_min_vbv_use</code> <i>float</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
-<dd>
-</dd><dt><code>ticks_per_frame</code> <i>integer</i> <code>(</code><i>decoding/encoding,audio,video</i><code>)</code></dt>
-<dd>
-</dd><dt><code>color_primaries</code> <i>integer</i> <code>(</code><i>decoding/encoding,video</i><code>)</code></dt>
+<dt><code>rc_min_vbv_use</code> <i>float</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
+<dt><code>ticks_per_frame</code> <i>integer</i> <code>(</code><i>decoding/encoding,audio,video</i><code>)</code></dt>
+<dt><code>color_primaries</code> <i>integer</i> <code>(</code><i>decoding/encoding,video</i><code>)</code></dt>
 <dd> Possible values:</dd>
 <dl>
 <dl>
@@ -834,8 +770,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>bt2020</code></dt>
 <dd> BT.2020</dd>
 <dt><code>smpte428</code></dt>
-<dd>
-</dd><dt><code>smpte428_1</code></dt>
+<dt><code>smpte428_1</code></dt>
 <dd> SMPTE ST 428-1</dd>
 <dt><code>smpte431</code></dt>
 <dd> SMPTE 431-2</dd>
@@ -863,38 +798,30 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>linear</code></dt>
 <dd> Linear</dd>
 <dt><code>log</code></dt>
-<dd>
-</dd><dt><code>log100</code></dt>
+<dt><code>log100</code></dt>
 <dd> Log</dd>
 <dt><code>log_sqrt</code></dt>
-<dd>
-</dd><dt><code>log316</code></dt>
+<dt><code>log316</code></dt>
 <dd> Log square root</dd>
 <dt><code>iec61966_2_4</code></dt>
-<dd>
-</dd><dt><code>iec61966-2-4</code></dt>
+<dt><code>iec61966-2-4</code></dt>
 <dd> IEC 61966-2-4</dd>
 <dt><code>bt1361</code></dt>
-<dd>
-</dd><dt><code>bt1361e</code></dt>
+<dt><code>bt1361e</code></dt>
 <dd> BT.1361</dd>
 <dt><code>iec61966_2_1</code></dt>
-<dd>
-</dd><dt><code>iec61966-2-1</code></dt>
+<dt><code>iec61966-2-1</code></dt>
 <dd> IEC 61966-2-1</dd>
 <dt><code>bt2020_10</code></dt>
-<dd>
-</dd><dt><code>bt2020_10bit</code></dt>
+<dt><code>bt2020_10bit</code></dt>
 <dd> BT.2020 &#8211; 10 bit</dd>
 <dt><code>bt2020_12</code></dt>
-<dd>
-</dd><dt><code>bt2020_12bit</code></dt>
+<dt><code>bt2020_12bit</code></dt>
 <dd> BT.2020 &#8211; 12 bit</dd>
 <dt><code>smpte2084</code></dt>
 <dd> SMPTE ST 2084</dd>
 <dt><code>smpte428</code></dt>
-<dd>
-</dd><dt><code>smpte428_1</code></dt>
+<dt><code>smpte428_1</code></dt>
 <dd> SMPTE ST 428-1</dd>
 <dt><code>arib-std-b67</code></dt>
 <dd> ARIB STD-B67</dd></dl>
@@ -920,12 +847,10 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>ycocg</code></dt>
 <dd> YCOCG</dd>
 <dt><code>bt2020nc</code></dt>
-<dd>
-</dd><dt><code>bt2020_ncl</code></dt>
+<dt><code>bt2020_ncl</code></dt>
 <dd> BT.2020 NCL</dd>
 <dt><code>bt2020c</code></dt>
-<dd>
-</dd><dt><code>bt2020_cl</code></dt>
+<dt><code>bt2020_cl</code></dt>
 <dd> BT.2020 CL</dd>
 <dt><code>smpte2085</code></dt>
 <dd> SMPTE 2085</dd>
@@ -943,12 +868,10 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>tv</code></dt>
-<dd>
-</dd><dt><code>mpeg</code></dt>
+<dt><code>mpeg</code></dt>
 <dd> MPEG (219*2^(n-8))</dd>
 <dt><code>pc</code></dt>
-<dd>
-</dd><dt><code>jpeg</code></dt>
+<dt><code>jpeg</code></dt>
 <dd> JPEG (2^n-1)</dd></dl>
 </dl>
 <dl>
@@ -958,17 +881,12 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>left</code></dt>
-<dd>
-</dd><dt><code>center</code></dt>
-<dd>
-</dd><dt><code>topleft</code></dt>
-<dd>
-</dd><dt><code>top</code></dt>
-<dd>
-</dd><dt><code>bottomleft</code></dt>
-<dd>
-</dd><dt><code>bottom</code></dt>
-<dd></dd></dl>
+<dt><code>center</code></dt>
+<dt><code>topleft</code></dt>
+<dt><code>top</code></dt>
+<dt><code>bottomleft</code></dt>
+<dt><code>bottom</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -989,8 +907,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dd> Decode more than one frame at once.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>slice+frame</code>.</dd></dl>
 <dt><code>audio_service_type</code> <i>integer</i> <code>(</code><i>encoding,audio</i><code>)</code></dt>
 <dd> Set audio service type. </dd>
@@ -1021,8 +938,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>request_sample_fmt</code> <i>sample_fmt</i> <code>(</code><i>decoding,audio</i><code>)</code></dt>
 <dd> Set sample format audio decoders should prefer. Default value is <tt>&quot;none&quot;</tt>.</dd>
 <dt><code>pkt_timebase</code> <i>rational number</i></dt>
-<dd>
-</dd><dt><code>sub_charenc</code> <i>encoding</i> <code>(</code><i>decoding,subtitles</i><code>)</code></dt>
+<dt><code>sub_charenc</code> <i>encoding</i> <code>(</code><i>decoding,subtitles</i><code>)</code></dt>
 <dd> Set the input subtitles character encoding.</dd>
 <dt><code>field_order</code> <i>field_order</i> <code>(</code><i>video</i><code>)</code></dt>
 <dd> Set/override the field order of the video. Possible values:</dd>
@@ -1188,8 +1104,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <p> <i>Options</i></p>
 <dl>
 <dt><code>compute_clut</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>-1</code></dt>
 <dd> Compute clut if no matching CLUT is in the stream.</dd>
@@ -1308,8 +1223,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dd> Main-type prediction profile, is enabled by and will enable the <code>aac_pred</code> option. Introduced in MPEG2.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If this option is unspecified it is set to <code>aac_low</code>.</dd></dl>
 </dl>
 <h3>ac3 and ac3_fixed</h3>
@@ -1321,13 +1235,10 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <p> These parameters are described in detail in several publicly-available documents.</p>
 <dl>
 <dt>*&lt;&lt;<code><a rel="nofollow" href="http://www.atsc.org/cms/standards/a_52-2010.pdf">http://www.atsc.org/cms/standards/a_52-2010.pdf</a></code>&gt;&gt;</dt>
-<dd>
-</dd><dt>*&lt;&lt;<code><a rel="nofollow" href="http://www.atsc.org/cms/standards/a_54a_with_corr_1.pdf">http://www.atsc.org/cms/standards/a_54a_with_corr_1.pdf</a></code>&gt;&gt;</dt>
-<dd>
-</dd><dt>*&lt;&lt;<code><a rel="nofollow" href="http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/18_Metadata.Guide.pdf">http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/18_Metadata.Guide.pdf</a></code>&gt;&gt;</dt>
-<dd>
-</dd><dt>*&lt;&lt;<code><a rel="nofollow" href="http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/46_DDEncodingGuidelines.pdf">http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/46_DDEncodingGuidelines.pdf</a></code>&gt;&gt;</dt>
-<dd></dd></dl>
+<dt>*&lt;&lt;<code><a rel="nofollow" href="http://www.atsc.org/cms/standards/a_54a_with_corr_1.pdf">http://www.atsc.org/cms/standards/a_54a_with_corr_1.pdf</a></code>&gt;&gt;</dt>
+<dt>*&lt;&lt;<code><a rel="nofollow" href="http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/18_Metadata.Guide.pdf">http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/18_Metadata.Guide.pdf</a></code>&gt;&gt;</dt>
+<dt>*&lt;&lt;<code><a rel="nofollow" href="http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/46_DDEncodingGuidelines.pdf">http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/46_DDEncodingGuidelines.pdf</a></code>&gt;&gt;</dt>
+</dl>
 <p> Metadata Control Options</p>
 <dl>
 <dt><code>-per_frame_metadata</code> <i>boolean</i></dt>
@@ -1381,16 +1292,13 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>0</code></dt>
-<dd>
-</dd><dt><code>notindicated</code></dt>
+<dt><code>notindicated</code></dt>
 <dd> Not Indicated (default)</dd>
 <dt><code>1</code></dt>
-<dd>
-</dd><dt><code>large</code></dt>
+<dt><code>large</code></dt>
 <dd> Large Room</dd>
 <dt><code>2</code></dt>
-<dd>
-</dd><dt><code>small</code></dt>
+<dt><code>small</code></dt>
 <dd> Small Room</dd></dl>
 </dl>
 <dl>
@@ -1403,12 +1311,10 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>0</code></dt>
-<dd>
-</dd><dt><code>off</code></dt>
+<dt><code>off</code></dt>
 <dd> No Copyright Exists (default)</dd>
 <dt><code>1</code></dt>
-<dd>
-</dd><dt><code>on</code></dt>
+<dt><code>on</code></dt>
 <dd> Copyright Exists</dd></dl>
 </dl>
 <dl>
@@ -1420,16 +1326,13 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>0</code></dt>
-<dd>
-</dd><dt><code>notindicated</code></dt>
+<dt><code>notindicated</code></dt>
 <dd> Not Indicated (default)</dd>
 <dt><code>1</code></dt>
-<dd>
-</dd><dt><code>off</code></dt>
+<dt><code>off</code></dt>
 <dd> Not Dolby Surround Encoded</dd>
 <dt><code>2</code></dt>
-<dd>
-</dd><dt><code>on</code></dt>
+<dt><code>on</code></dt>
 <dd> Dolby Surround Encoded</dd></dl>
 </dl>
 <dl>
@@ -1439,12 +1342,10 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>0</code></dt>
-<dd>
-</dd><dt><code>off</code></dt>
+<dt><code>off</code></dt>
 <dd> Not Original Source</dd>
 <dt><code>1</code></dt>
-<dd>
-</dd><dt><code>on</code></dt>
+<dt><code>on</code></dt>
 <dd> Original Source (default)</dd></dl>
 </dl>
 <dl>
@@ -1459,16 +1360,13 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>0</code></dt>
-<dd>
-</dd><dt><code>notindicated</code></dt>
+<dt><code>notindicated</code></dt>
 <dd> Not Indicated (default)</dd>
 <dt><code>1</code></dt>
-<dd>
-</dd><dt><code>ltrt</code></dt>
+<dt><code>ltrt</code></dt>
 <dd> Lt/Rt Downmix Preferred</dd>
 <dt><code>2</code></dt>
-<dd>
-</dd><dt><code>loro</code></dt>
+<dt><code>loro</code></dt>
 <dd> Lo/Ro Downmix Preferred</dd></dl>
 </dl>
 <dl>
@@ -1561,16 +1459,13 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>0</code></dt>
-<dd>
-</dd><dt><code>notindicated</code></dt>
+<dt><code>notindicated</code></dt>
 <dd> Not Indicated (default)</dd>
 <dt><code>1</code></dt>
-<dd>
-</dd><dt><code>on</code></dt>
+<dt><code>on</code></dt>
 <dd> Dolby Surround EX Off</dd>
 <dt><code>2</code></dt>
-<dd>
-</dd><dt><code>off</code></dt>
+<dt><code>off</code></dt>
 <dd> Dolby Surround EX On</dd></dl>
 </dl>
 <dl>
@@ -1580,16 +1475,13 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>0</code></dt>
-<dd>
-</dd><dt><code>notindicated</code></dt>
+<dt><code>notindicated</code></dt>
 <dd> Not Indicated (default)</dd>
 <dt><code>1</code></dt>
-<dd>
-</dd><dt><code>on</code></dt>
+<dt><code>on</code></dt>
 <dd> Dolby Headphone Off</dd>
 <dt><code>2</code></dt>
-<dd>
-</dd><dt><code>off</code></dt>
+<dt><code>off</code></dt>
 <dd> Dolby Headphone On</dd></dl>
 </dl>
 <dl>
@@ -1599,12 +1491,10 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>0</code></dt>
-<dd>
-</dd><dt><code>standard</code></dt>
+<dt><code>standard</code></dt>
 <dd> Standard A/D Converter (default)</dd>
 <dt><code>1</code></dt>
-<dd>
-</dd><dt><code>hdcd</code></dt>
+<dt><code>hdcd</code></dt>
 <dd> HDCD A/D Converter</dd></dl>
 </dl>
 <dl>
@@ -1624,16 +1514,13 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>-1</code></dt>
-<dd>
-</dd><dt><code>auto</code></dt>
+<dt><code>auto</code></dt>
 <dd> Selected by Encoder (default)</dd>
 <dt><code>0</code></dt>
-<dd>
-</dd><dt><code>off</code></dt>
+<dt><code>off</code></dt>
 <dd> Disable Channel Coupling</dd>
 <dt><code>1</code></dt>
-<dd>
-</dd><dt><code>on</code></dt>
+<dt><code>on</code></dt>
 <dd> Enable Channel Coupling</dd></dl>
 </dl>
 <dl>
@@ -1643,8 +1530,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>-1</code></dt>
-<dd>
-</dd><dt><code>auto</code></dt>
+<dt><code>auto</code></dt>
 <dd> Selected by Encoder (default)</dd></dl>
 </dl>
 <dl>
@@ -1670,9 +1556,8 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>fixed</code></dt>
 <dd> fixed LPC coefficients</dd>
 <dt><code>levinson</code></dt>
-<dd>
-</dd><dt><code>cholesky</code></dt>
-<dd></dd></dl>
+<dt><code>cholesky</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -1683,21 +1568,16 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>max_partition_order</code></dt>
 <dd> The maximum partition order</dd>
 <dt><code>prediction_order_method</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>estimation</code></dt>
-<dd>
-</dd><dt><code>2level</code></dt>
-<dd>
-</dd><dt><code>4level</code></dt>
-<dd>
-</dd><dt><code>8level</code></dt>
-<dd>
-</dd><dt><code>search</code></dt>
+<dt><code>2level</code></dt>
+<dt><code>4level</code></dt>
+<dt><code>8level</code></dt>
+<dt><code>search</code></dt>
 <dd> Bruteforce search</dd>
 <dt><code>log</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -1710,11 +1590,9 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>indep</code></dt>
 <dd> Channels are independently coded</dd>
 <dt><code>left_side</code></dt>
-<dd>
-</dd><dt><code>right_side</code></dt>
-<dd>
-</dd><dt><code>mid_side</code></dt>
-<dd></dd></dl>
+<dt><code>right_side</code></dt>
+<dt><code>mid_side</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -1770,8 +1648,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dd> Enhanced Low Delay AAC (ELD)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If not specified it is set to <code>aac_low</code>.</dd></dl>
 </dl>
 <p> The following are private options of the libfdk_aac encoder.</p>
@@ -1801,8 +1678,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dd> explicit hierarchical signaling</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>default</code>.</dd></dl>
 <dt><code>latm</code></dt>
 <dd> Output LATM/LOAS encapsulated data if set to 1, disabled if set to 0. </dd>
@@ -1829,8 +1705,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dd> about 80-96 kbps/channel</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is 0.</dd></dl>
 </dl>
 <p> <i>Examples</i></p>
@@ -1862,11 +1737,11 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>cutoff (</code><i>&#8211;lowpass</i><code>)</code></dt>
 <dd> Set lowpass cutoff frequency. If unspecified, the encoder dynamically adjusts the cutoff.</dd>
 <dt><code>reservoir</code></dt>
-<dd> Enable use of bit reservoir when set to 1. Default value is 1. LAME has this enabled by default, but can be overridden by use <code>&#8211;nores</code> option.</dd>
+<dd> Enable use of bit reservoir when set to 1. Default value is 1. LAME has this enabled by default, but can be overridden by use <code>--nores</code> option.</dd>
 <dt><code>joint_stereo (</code><i>-m j</i><code>)</code></dt>
 <dd> Enable the encoder to use (on a frame by frame basis) either L/R stereo or mid/side stereo. Default value is 1.</dd>
 <dt><code>abr (</code><i>&#8211;abr</i><code>)</code></dt>
-<dd> Enable the encoder to use ABR when set to 1. The <code>lame</code> <code>&#8211;abr</code> sets the target bitrate, while this options only tells FFmpeg to use ABR still relies on <code>b</code> to set bitrate.</dd></dl>
+<dd> Enable the encoder to use ABR when set to 1. The <code>lame</code> <code>--abr</code> sets the target bitrate, while this options only tells FFmpeg to use ABR still relies on <code>b</code> to set bitrate.</dd></dl>
 <h3>libopencore-amrnb</h3>
 <p> OpenCORE Adaptive Multi-Rate Narrowband encoder. </p>
 <p> Requires the presence of the libopencore-amrnb headers and library during configuration. You need to explicitly configure the build with <tt>&quot;--enable-libopencore-amrnb --enable-version3&quot;</tt>. </p>
@@ -1878,21 +1753,14 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>4750</code></dt>
-<dd>
-</dd><dt><code>5150</code></dt>
-<dd>
-</dd><dt><code>5900</code></dt>
-<dd>
-</dd><dt><code>6700</code></dt>
-<dd>
-</dd><dt><code>7400</code></dt>
-<dd>
-</dd><dt><code>7950</code></dt>
-<dd>
-</dd><dt><code>10200</code></dt>
-<dd>
-</dd><dt><code>12200</code></dt>
-<dd></dd></dl>
+<dt><code>5150</code></dt>
+<dt><code>5900</code></dt>
+<dt><code>6700</code></dt>
+<dt><code>7400</code></dt>
+<dt><code>7950</code></dt>
+<dt><code>10200</code></dt>
+<dt><code>12200</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -2007,23 +1875,15 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>6600</code></dt>
-<dd>
-</dd><dt><code>8850</code></dt>
-<dd>
-</dd><dt><code>12650</code></dt>
-<dd>
-</dd><dt><code>14250</code></dt>
-<dd>
-</dd><dt><code>15850</code></dt>
-<dd>
-</dd><dt><code>18250</code></dt>
-<dd>
-</dd><dt><code>19850</code></dt>
-<dd>
-</dd><dt><code>23050</code></dt>
-<dd>
-</dd><dt><code>23850</code></dt>
-<dd></dd></dl>
+<dt><code>8850</code></dt>
+<dt><code>12650</code></dt>
+<dt><code>14250</code></dt>
+<dt><code>15850</code></dt>
+<dt><code>18250</code></dt>
+<dt><code>19850</code></dt>
+<dt><code>23050</code></dt>
+<dt><code>23850</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -2076,7 +1936,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dd> For this encoder, the range for this option is between 128 and 131072. Default is automatically decided based on sample rate and number of channel. </dd>
 <p> For the complete formula of calculating default, see <i>libavcodec/wavpackenc.c</i>.</p>
 <dt><code>compression_level (</code><i>-f</i><code>,</code> <i>-h</i><code>,</code> <i>-hh</i><code>, and</code> <i>-x</i><code>)</code></dt>
-<dd></dd></dl>
+</dl>
 <p> Private options</p>
 <dl>
 <dt><code>joint_stereo (</code><i>-j</i><code>)</code></dt>
@@ -2139,15 +1999,12 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>hap</code></dt>
-<dd>
-</dd><dt><code>hap_alpha</code></dt>
-<dd>
-</dd><dt><code>hap_q</code></dt>
-<dd></dd></dl>
+<dt><code>hap_alpha</code></dt>
+<dt><code>hap_q</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>hap</code>.</dd></dl>
 <dt><code>chunks</code> <i>integer</i></dt>
 <dd> Specifies the number of chunks to split frames into, between 1 and 64. This permits multithreaded decoding of large frames, potentially at the cost of data-rate. The encoder may modify this value to divide frames evenly. </dd>
@@ -2157,13 +2014,11 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>none</code></dt>
-<dd>
-</dd><dt><code>snappy</code></dt>
-<dd></dd></dl>
+<dt><code>snappy</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>snappy</code>.</dd></dl>
 </dl>
 <h3>jpeg2000</h3>
@@ -2181,13 +2036,11 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>dwt97int (Lossy)</code></dt>
-<dd>
-</dd><dt><code>dwt53 (Lossless)</code></dt>
-<dd></dd></dl>
+<dt><code>dwt53 (Lossless)</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;dwt97int&quot;</tt></dd></dl>
 <dt><code>sop</code> <i>boolean</i></dt>
 <dd> Enable this to add SOP marker at the start of each packet. Disabled by default.</dd>
@@ -2198,19 +2051,14 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>lrcp</code></dt>
-<dd>
-</dd><dt><code>rlcp</code></dt>
-<dd>
-</dd><dt><code>rpcl</code></dt>
-<dd>
-</dd><dt><code>pcrl</code></dt>
-<dd>
-</dd><dt><code>cprl</code></dt>
-<dd></dd></dl>
+<dt><code>rlcp</code></dt>
+<dt><code>rpcl</code></dt>
+<dt><code>pcrl</code></dt>
+<dt><code>cprl</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Set to <tt>&quot;lrcp&quot;</tt> by default.</dd></dl>
 <dt><code>layer_rates</code> <i>string</i></dt>
 <dd> By default, when this option is not used, compression is done using the quality metric. This option allows for compression using compression ratio. The compression ratio for each level could be specified. The compression ratio of a layer <tt>&quot;l&quot;</tt> species the what ratio of total file size is contained in the first <tt>&quot;l&quot;</tt> layers. </dd>
@@ -2239,7 +2087,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>tile-columns</code></dt>
 <dd> Selects how many columns of tiles to encode with.</dd>
 <dt><code>rav1e-params</code></dt>
-<dd> Set rav1e options using a list of <i>key</i>=<i>value</i> pairs separated by &#8220;:&#8221;. See <code>rav1e &#8211;help</code> for a list of options. </dd>
+<dd> Set rav1e options using a list of <i>key</i>=<i>value</i> pairs separated by &#8220;:&#8221;. See <code>rav1e --help</code> for a list of options. </dd>
 <p> For example to specify librav1e encoding options with <code>-rav1e-params</code>: </p>
 <pre>
         ffmpeg -i input -c:v librav1e -b:v 500K -rav1e-params speed=5:low_latency=true output.mp4
@@ -2293,9 +2141,8 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>psnr (</code><i>0</i><code>)</code></dt>
-<dd>
-</dd><dt><code>ssim (</code><i>1</i><code>)</code></dt>
-<dd></dd></dl>
+<dt><code>ssim (</code><i>1</i><code>)</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -2309,8 +2156,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dd> Improve resilience against losses of whole frames.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Not enabled by default.</dd></dl>
 <dt><code>crf</code></dt>
 <dd> Set the quality/size tradeoff for constant-quality (no bitrate target) and constrained-quality (with maximum bitrate target) modes. Valid range is 0 to 63, higher numbers indicating lower quality and smaller output size. Only used if set; by default only the bitrate target is used.</dd>
@@ -2403,7 +2249,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>enable-smooth-interintra (</code><i>boolean</i><code>) (Requires libaom &gt;= v2.0.0)</code></dt>
 <dd> Enable smooth interintra mode. Default is true.</dd>
 <dt><code>aom-params</code></dt>
-<dd> Set libaom options using a list of <i>key</i>=<i>value</i> pairs separated by &#8220;:&#8221;. For a list of supported options, see <code>aomenc &#8211;help</code> under the section &#8220;AV1 Specific Options&#8221;. </dd>
+<dd> Set libaom options using a list of <i>key</i>=<i>value</i> pairs separated by &#8220;:&#8221;. For a list of supported options, see <code>aomenc --help</code> under the section &#8220;AV1 Specific Options&#8221;. </dd>
 <p> For example to specify libaom encoding options with <code>-aom-params</code>: </p>
 <pre>
         ffmpeg -i input -c:v libaom-av1 -b:v 500K -aom-params tune=psnr:enable-tpl-model=1 output.mp4
@@ -2452,7 +2298,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dd> Set log2 of the number of columns of tiles to use (0-4).</dd></dl>
 <h3>libkvazaar</h3>
 <p> Kvazaar H.265/HEVC encoder. </p>
-<p> Requires the presence of the libkvazaar headers and library during configuration. You need to explicitly configure the build with <code>&#8211;enable-libkvazaar</code>. </p>
+<p> Requires the presence of the libkvazaar headers and library during configuration. You need to explicitly configure the build with <code>--enable-libkvazaar</code>. </p>
 <p> <i>Options</i></p>
 <dl>
 <dt><code>b</code></dt>
@@ -2490,8 +2336,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dd> dynamic slicing</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>auto</code>.</dd></dl>
 <dt><code>loopfilter</code></dt>
 <dd> Enable loop filter, if set to 1 (automatically enabled). To disable set a value of 0.</dd>
@@ -2540,19 +2385,15 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <p> <i>Options</i> </p>
 <p> The following options are supported by the libvpx wrapper. The <code>vpxenc</code>-equivalent options or values are listed in parentheses for easy migration. </p>
 <p> To reduce the duplication of documentation, only the private options and some others requiring special attention are documented here. For the documentation of the undocumented generic options, see <code>the Codec Options chapter</code>. </p>
-<p> To get more documentation of the libvpx options, invoke the command <code>ffmpeg -h encoder=libvpx</code>, <code>ffmpeg -h encoder=libvpx-vp9</code> or <code>vpxenc &#8211;help</code>. Further information is available in the libvpx API documentation.</p>
+<p> To get more documentation of the libvpx options, invoke the command <code>ffmpeg -h encoder=libvpx</code>, <code>ffmpeg -h encoder=libvpx-vp9</code> or <code>vpxenc --help</code>. Further information is available in the libvpx API documentation.</p>
 <dl>
 <dt><code>b (</code><i>target-bitrate</i><code>)</code></dt>
 <dd> Set bitrate in bits/s. Note that FFmpeg&#8217;s <code>b</code> option is expressed in bits/s, while <code>vpxenc</code>&#8216;s <code>target-bitrate</code> is in kilobits/s.</dd>
 <dt><code>g (</code><i>kf-max-dist</i><code>)</code></dt>
-<dd>
-</dd><dt><code>keyint_min (</code><i>kf-min-dist</i><code>)</code></dt>
-<dd>
-</dd><dt><code>qmin (</code><i>min-q</i><code>)</code></dt>
-<dd>
-</dd><dt><code>qmax (</code><i>max-q</i><code>)</code></dt>
-<dd>
-</dd><dt><code>bufsize (</code><i>buf-sz</i><code>,</code> <i>buf-optimal-sz</i><code>)</code></dt>
+<dt><code>keyint_min (</code><i>kf-min-dist</i><code>)</code></dt>
+<dt><code>qmin (</code><i>min-q</i><code>)</code></dt>
+<dt><code>qmax (</code><i>max-q</i><code>)</code></dt>
+<dt><code>bufsize (</code><i>buf-sz</i><code>,</code> <i>buf-optimal-sz</i><code>)</code></dt>
 <dd> Set ratecontrol buffer size (in bits). Note <code>vpxenc</code>&#8216;s options are specified in milliseconds, the libvpx wrapper converts this value as follows: <tt>&quot;buf-sz = bufsize * 1000 / bitrate&quot;</tt>, <tt>&quot;buf-optimal-sz = bufsize * 1000 / bitrate * 5 / 6&quot;</tt>.</dd>
 <dt><code>rc_init_occupancy (</code><i>buf-initial-sz</i><code>)</code></dt>
 <dd> Set number of bits which should be loaded into the rc buffer before decoding starts. Note <code>vpxenc</code>&#8216;s option is specified in milliseconds, the libvpx wrapper converts this value as follows: <tt>&quot;rc_init_occupancy * 1000 / bitrate&quot;</tt>.</dd>
@@ -2561,31 +2402,25 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>overshoot-pct</code></dt>
 <dd> Set datarate overshoot (max) percentage of the target bitrate.</dd>
 <dt><code>skip_threshold (</code><i>drop-frame</i><code>)</code></dt>
-<dd>
-</dd><dt><code>qcomp (</code><i>bias-pct</i><code>)</code></dt>
-<dd>
-</dd><dt><code>maxrate (</code><i>maxsection-pct</i><code>)</code></dt>
+<dt><code>qcomp (</code><i>bias-pct</i><code>)</code></dt>
+<dt><code>maxrate (</code><i>maxsection-pct</i><code>)</code></dt>
 <dd> Set GOP max bitrate in bits/s. Note <code>vpxenc</code>&#8216;s option is specified as a percentage of the target bitrate, the libvpx wrapper converts this value as follows: <tt>&quot;(maxrate * 100 / bitrate)&quot;</tt>.</dd>
 <dt><code>minrate (</code><i>minsection-pct</i><code>)</code></dt>
 <dd> Set GOP min bitrate in bits/s. Note <code>vpxenc</code>&#8216;s option is specified as a percentage of the target bitrate, the libvpx wrapper converts this value as follows: <tt>&quot;(minrate * 100 / bitrate)&quot;</tt>.</dd>
 <dt><code>minrate, maxrate, b</code> <i>end-usage=cbr</i></dt>
 <dd> <tt>&quot;(minrate == maxrate == bitrate)&quot;</tt>.</dd>
 <dt><code>crf (</code><i>end-usage=cq</i><code>,</code> <i>cq-level</i><code>)</code></dt>
-<dd>
-</dd><dt><code>tune (</code><i>tune</i><code>)</code></dt>
-<dd>
-</dd><dl>
+<dt><code>tune (</code><i>tune</i><code>)</code></dt>
+<dl>
 <dl>
 <dt><code>psnr (</code><i>psnr</i><code>)</code></dt>
-<dd>
-</dd><dt><code>ssim (</code><i>ssim</i><code>)</code></dt>
-<dd></dd></dl>
+<dt><code>ssim (</code><i>ssim</i><code>)</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>quality, deadline (</code><i>deadline</i><code>)</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>best</code></dt>
 <dd> Use best quality deadline. Poorly named and quite slow, this option should be avoided as it may give worse quality output than good.</dd>
@@ -2599,8 +2434,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>speed, cpu-used (</code><i>cpu-used</i><code>)</code></dt>
 <dd> Set quality/speed ratio modifier. Higher values speed up the encode at the cost of quality.</dd>
 <dt><code>nr (</code><i>noise-sensitivity</i><code>)</code></dt>
-<dd>
-</dd><dt><code>static-thresh</code></dt>
+<dt><code>static-thresh</code></dt>
 <dd> Set a change threshold on blocks below which they will be skipped by the encoder.</dd>
 <dt><code>slices (</code><i>token-parts</i><code>)</code></dt>
 <dd> Note that FFmpeg&#8217;s <code>slices</code> option gives the total number of partitions, while <code>vpxenc</code>&#8216;s <code>token-parts</code> is given as <tt>&quot;log2(partitions)&quot;</tt>.</dd>
@@ -2609,8 +2443,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>force_key_frames</code></dt>
 <dd> <tt>&quot;VPX_EFLAG_FORCE_KF&quot;</tt></dd>
 <dt><code>Alternate reference frame related</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>auto-alt-ref</code></dt>
 <dd> Enable use of alternate reference frames (2-pass only). Values greater than 1 enable multi-layer alternate reference frames (VP9 only).</dd>
@@ -2678,8 +2511,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 </dl>
 <dt><code>VP9-specific options</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>lossless</code></dt>
 <dd> Enable lossless mode.</dd>
@@ -2696,19 +2528,13 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>rgb </code>sRGB</dt>
-<dd>
-</dd><dt><code>bt709 </code>bt709</dt>
-<dd>
-</dd><dt><code>unspecified </code>unknown</dt>
-<dd>
-</dd><dt><code>bt470bg </code>bt601</dt>
-<dd>
-</dd><dt><code>smpte170m </code>smpte170</dt>
-<dd>
-</dd><dt><code>smpte240m </code>smpte240</dt>
-<dd>
-</dd><dt><code>bt2020_ncl </code>bt2020</dt>
-<dd></dd></dl>
+<dt><code>bt709 </code>bt709</dt>
+<dt><code>unspecified </code>unknown</dt>
+<dt><code>bt470bg </code>bt601</dt>
+<dt><code>smpte170m </code>smpte170</dt>
+<dt><code>smpte240m </code>smpte240</dt>
+<dt><code>bt2020_ncl </code>bt2020</dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -2807,15 +2633,13 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <p> <i>Options</i> </p>
 <p> The following options are supported by the libx264 wrapper. The <code>x264</code>-equivalent options or values are listed in parentheses for easy migration. </p>
 <p> To reduce the duplication of documentation, only the private options and some others requiring special attention are documented here. For the documentation of the undocumented generic options, see <code>the Codec Options chapter</code>. </p>
-<p> To get a more accurate and extensive documentation of the libx264 options, invoke the command <code>x264 &#8211;fullhelp</code> or consult the libx264 documentation.</p>
+<p> To get a more accurate and extensive documentation of the libx264 options, invoke the command <code>x264 --fullhelp</code> or consult the libx264 documentation.</p>
 <dl>
 <dt><code>b (</code><i>bitrate</i><code>)</code></dt>
 <dd> Set bitrate in bits/s. Note that FFmpeg&#8217;s <code>b</code> option is expressed in bits/s, while <code>x264</code>&#8216;s <code>bitrate</code> is in kilobits/s.</dd>
 <dt><code>bf (</code><i>bframes</i><code>)</code></dt>
-<dd>
-</dd><dt><code>g (</code><i>keyint</i><code>)</code></dt>
-<dd>
-</dd><dt><code>qmin (</code><i>qpmin</i><code>)</code></dt>
+<dt><code>g (</code><i>keyint</i><code>)</code></dt>
+<dt><code>qmin (</code><i>qpmin</i><code>)</code></dt>
 <dd> Minimum quantizer scale.</dd>
 <dt><code>qmax (</code><i>qpmax</i><code>)</code></dt>
 <dd> Maximum quantizer scale.</dd>
@@ -2832,16 +2656,14 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>trellis (</code><i>trellis</i><code>)</code></dt>
 <dd> Performs Trellis quantization to increase efficiency. Enabled by default.</dd>
 <dt><code>nr (</code><i>nr</i><code>)</code></dt>
-<dd>
-</dd><dt><code>me_range (</code><i>merange</i><code>)</code></dt>
+<dt><code>me_range (</code><i>merange</i><code>)</code></dt>
 <dd> Maximum range of the motion search in pixels.</dd>
 <dt><code>me_method (</code><i>me</i><code>)</code></dt>
 <dd> Set motion estimation method. Possible values in the decreasing order of speed:</dd>
 <dl>
 <dl>
 <dt><code>dia (</code><i>dia</i><code>)</code></dt>
-<dd>
-</dd><dt><code>epzs (</code><i>dia</i><code>)</code></dt>
+<dt><code>epzs (</code><i>dia</i><code>)</code></dt>
 <dd> Diamond search with radius 1 (fastest). <code>epzs</code> is an alias for <code>dia</code>.</dd>
 <dt><code>hex (</code><i>hex</i><code>)</code></dt>
 <dd> Hexagonal search with radius 2.</dd>
@@ -2869,7 +2691,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>ac</code></dt>
 <dd> Enable CABAC.</dd>
 <dt><code>vlc</code></dt>
-<dd> Enable CAVLC and disable CABAC. It generates the same effect as <code>x264</code>&#8216;s <code>&#8211;no-cabac</code> option.</dd></dl>
+<dd> Enable CAVLC and disable CABAC. It generates the same effect as <code>x264</code>&#8216;s <code>--no-cabac</code> option.</dd></dl>
 </dl>
 <dl>
 </dl>
@@ -2880,7 +2702,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>chroma</code></dt>
 <dd> Enable chroma in motion estimation.</dd>
 <dt><code>sad</code></dt>
-<dd> Ignore chroma in motion estimation. It generates the same effect as <code>x264</code>&#8216;s <code>&#8211;no-chroma-me</code> option.</dd></dl>
+<dd> Ignore chroma in motion estimation. It generates the same effect as <code>x264</code>&#8216;s <code>--no-chroma-me</code> option.</dd></dl>
 </dl>
 <dl>
 </dl>
@@ -2891,24 +2713,23 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>slice</code></dt>
-<dd> Slice-based multithreading. It generates the same effect as <code>x264</code>&#8216;s <code>&#8211;sliced-threads</code> option.</dd>
+<dd> Slice-based multithreading. It generates the same effect as <code>x264</code>&#8216;s <code>--sliced-threads</code> option.</dd>
 <dt><code>frame</code></dt>
 <dd> Frame-based multithreading.</dd></dl>
 </dl>
 <dl>
 </dl>
 <dt><code>flags</code></dt>
-<dd> Set encoding flags. It can be used to disable closed GOP and enable open GOP by setting it to <tt>&quot;-cgop&quot;</tt>. The result is similar to the behavior of <code>x264</code>&#8216;s <code>&#8211;open-gop</code> option.</dd>
+<dd> Set encoding flags. It can be used to disable closed GOP and enable open GOP by setting it to <tt>&quot;-cgop&quot;</tt>. The result is similar to the behavior of <code>x264</code>&#8216;s <code>--open-gop</code> option.</dd>
 <dt><code>rc_init_occupancy (</code><i>vbv-init</i><code>)</code></dt>
-<dd>
-</dd><dt><code>preset (</code><i>preset</i><code>)</code></dt>
+<dt><code>preset (</code><i>preset</i><code>)</code></dt>
 <dd> Set the encoding preset.</dd>
 <dt><code>tune (</code><i>tune</i><code>)</code></dt>
 <dd> Set tuning of the encoding params.</dd>
 <dt><code>profile (</code><i>profile</i><code>)</code></dt>
 <dd> Set profile restrictions.</dd>
 <dt><code>fastfirstpass</code></dt>
-<dd> Enable fast settings when encoding first pass, when set to 1. When set to 0, it has the same effect of <code>x264</code>&#8216;s <code>&#8211;slow-firstpass</code> option.</dd>
+<dd> Enable fast settings when encoding first pass, when set to 1. When set to 0, it has the same effect of <code>x264</code>&#8216;s <code>--slow-firstpass</code> option.</dd>
 <dt><code>crf (</code><i>crf</i><code>)</code></dt>
 <dd> Set the quality for constant quality mode.</dd>
 <dt><code>crf_max (</code><i>crf-max</i><code>)</code></dt>
@@ -2931,13 +2752,13 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>aq-strength (</code><i>aq-strength</i><code>)</code></dt>
 <dd> Set AQ strength, reduce blocking and blurring in flat and textured areas.</dd>
 <dt><code>psy</code></dt>
-<dd> Use psychovisual optimizations when set to 1. When set to 0, it has the same effect as <code>x264</code>&#8216;s <code>&#8211;no-psy</code> option.</dd>
+<dd> Use psychovisual optimizations when set to 1. When set to 0, it has the same effect as <code>x264</code>&#8216;s <code>--no-psy</code> option.</dd>
 <dt><code>psy-rd (</code><i>psy-rd</i><code>)</code></dt>
 <dd> Set strength of psychovisual optimization, in <i>psy-rd</i>:<i>psy-trellis</i> format.</dd>
 <dt><code>rc-lookahead (</code><i>rc-lookahead</i><code>)</code></dt>
 <dd> Set number of frames to look ahead for frametype and ratecontrol.</dd>
 <dt><code>weightb</code></dt>
-<dd> Enable weighted prediction for B-frames when set to 1. When set to 0, it has the same effect as <code>x264</code>&#8216;s <code>&#8211;no-weightb</code> option.</dd>
+<dd> Enable weighted prediction for B-frames when set to 1. When set to 0, it has the same effect as <code>x264</code>&#8216;s <code>--no-weightb</code> option.</dd>
 <dt><code>weightp (</code><i>weightp</i><code>)</code></dt>
 <dd> Set weighted prediction method for P-frames. Possible values:</dd>
 <dl>
@@ -2975,15 +2796,15 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 </dl>
 <dt><code>mixed-refs</code></dt>
-<dd> Enable the use of one reference per partition, as opposed to one reference per macroblock when set to 1. When set to 0, it has the same effect as <code>x264</code>&#8216;s <code>&#8211;no-mixed-refs</code> option.</dd>
+<dd> Enable the use of one reference per partition, as opposed to one reference per macroblock when set to 1. When set to 0, it has the same effect as <code>x264</code>&#8216;s <code>--no-mixed-refs</code> option.</dd>
 <dt><code>8x8dct</code></dt>
-<dd> Enable adaptive spatial transform (high profile 8&#215;8 transform) when set to 1. When set to 0, it has the same effect as <code>x264</code>&#8216;s <code>&#8211;no-8x8dct</code> option.</dd>
+<dd> Enable adaptive spatial transform (high profile 8&#215;8 transform) when set to 1. When set to 0, it has the same effect as <code>x264</code>&#8216;s <code>--no-8x8dct</code> option.</dd>
 <dt><code>fast-pskip</code></dt>
-<dd> Enable early SKIP detection on P-frames when set to 1. When set to 0, it has the same effect as <code>x264</code>&#8216;s <code>&#8211;no-fast-pskip</code> option.</dd>
+<dd> Enable early SKIP detection on P-frames when set to 1. When set to 0, it has the same effect as <code>x264</code>&#8216;s <code>--no-fast-pskip</code> option.</dd>
 <dt><code>aud (</code><i>aud</i><code>)</code></dt>
 <dd> Enable use of access unit delimiters when set to 1.</dd>
 <dt><code>mbtree</code></dt>
-<dd> Enable use macroblock tree ratecontrol when set to 1. When set to 0, it has the same effect as <code>x264</code>&#8216;s <code>&#8211;no-mbtree</code> option.</dd>
+<dd> Enable use macroblock tree ratecontrol when set to 1. When set to 0, it has the same effect as <code>x264</code>&#8216;s <code>--no-mbtree</code> option.</dd>
 <dt><code>deblock (</code><i>deblock</i><code>)</code></dt>
 <dd> Set loop filter parameters, in <i>alpha</i>:<i>beta</i> form.</dd>
 <dt><code>cplxblur (</code><i>cplxblur</i><code>)</code></dt>
@@ -3042,7 +2863,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 </dl>
 <dt><code>x264opts (N.A.)</code></dt>
-<dd> Set any x264 option, see <code>x264 &#8211;fullhelp</code> for a list. </dd>
+<dd> Set any x264 option, see <code>x264 --fullhelp</code> for a list. </dd>
 <p> Argument is a list of <i>key</i>=<i>value</i> couples separated by &#8220;:&#8221;. In <i>filter</i> and <i>psy-rd</i> options that use &#8220;:&#8221; as a separator themselves, use &#8220;,&#8221; instead. They accept it as well since long ago but this is kept undocumented for some reason. </p>
 <p> For example to specify libx264 encoding options with <code>ffmpeg</code>: </p>
 <pre>
@@ -3063,14 +2884,13 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <p> Encoding ffpresets for common usages are provided so they can be used with the general presets system (e.g. passing the <code>pre</code> option).</p>
 <h3>libx265</h3>
 <p> x265 H.265/HEVC encoder wrapper. </p>
-<p> This encoder requires the presence of the libx265 headers and library during configuration. You need to explicitly configure the build with <code>&#8211;enable-libx265</code>. </p>
+<p> This encoder requires the presence of the libx265 headers and library during configuration. You need to explicitly configure the build with <code>--enable-libx265</code>. </p>
 <p> <i>Options</i></p>
 <dl>
 <dt><code>b</code></dt>
 <dd> Sets target video bitrate.</dd>
 <dt><code>bf</code></dt>
-<dd>
-</dd><dt><code>g</code></dt>
+<dt><code>g</code></dt>
 <dd> Set the GOP size.</dd>
 <dt><code>keyint_min</code></dt>
 <dd> Minimum GOP size.</dd>
@@ -3097,13 +2917,11 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>qcomp</code></dt>
 <dd> Quantizer curve compression factor</dd>
 <dt><code>i_qfactor</code></dt>
-<dd>
-</dd><dt><code>b_qfactor</code></dt>
-<dd>
-</dd><dt><code>forced-idr</code></dt>
+<dt><code>b_qfactor</code></dt>
+<dt><code>forced-idr</code></dt>
 <dd> Normally, when forcing a I-frame type, the encoder can select any type of I-frame. This option forces it to choose an IDR-frame.</dd>
 <dt><code>x265-params</code></dt>
-<dd> Set x265 options using a list of <i>key</i>=<i>value</i> couples separated by &#8220;:&#8221;. See <code>x265 &#8211;help</code> for a list of options. </dd>
+<dd> Set x265 options using a list of <i>key</i>=<i>value</i> couples separated by &#8220;:&#8221;. See <code>x265 --help</code> for a list of options. </dd>
 <p> For example to specify libx265 encoding options with <code>-x265-params</code>: </p>
 <pre>
         ffmpeg -i input -c:v libx265 -x265-params crf=26:psy-rd=1 output.mp4
@@ -3111,7 +2929,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 </dl>
 <h3>libxavs2</h3>
 <p> xavs2 AVS2-P2/IEEE1857.4 encoder wrapper. </p>
-<p> This encoder requires the presence of the libxavs2 headers and library during configuration. You need to explicitly configure the build with <code>&#8211;enable-libxavs2</code>. </p>
+<p> This encoder requires the presence of the libxavs2 headers and library during configuration. You need to explicitly configure the build with <code>--enable-libxavs2</code>. </p>
 <p> The following standard libavcodec options are used:</p>
 <dl>
 <dt>&bull;</dt>
@@ -3152,24 +2970,15 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <p> The following options are supported by the libxvid wrapper. Some of the following options are listed but are not documented, and correspond to shared codec options. See <code>the Codec Options chapter</code> for their documentation. The other shared options which are not listed have no effect for the libxvid encoder.</p>
 <dl>
 <dt><code>b</code></dt>
-<dd>
-</dd><dt><code>g</code></dt>
-<dd>
-</dd><dt><code>qmin</code></dt>
-<dd>
-</dd><dt><code>qmax</code></dt>
-<dd>
-</dd><dt><code>mpeg_quant</code></dt>
-<dd>
-</dd><dt><code>threads</code></dt>
-<dd>
-</dd><dt><code>bf</code></dt>
-<dd>
-</dd><dt><code>b_qfactor</code></dt>
-<dd>
-</dd><dt><code>b_qoffset</code></dt>
-<dd>
-</dd><dt><code>flags</code></dt>
+<dt><code>g</code></dt>
+<dt><code>qmin</code></dt>
+<dt><code>qmax</code></dt>
+<dt><code>mpeg_quant</code></dt>
+<dt><code>threads</code></dt>
+<dt><code>bf</code></dt>
+<dt><code>b_qfactor</code></dt>
+<dt><code>b_qoffset</code></dt>
+<dt><code>flags</code></dt>
 <dd> Set specific encoding flags. Possible values:</dd>
 <dl>
 <dl>
@@ -3191,18 +3000,15 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 </dl>
 <dt><code>trellis</code></dt>
-<dd>
-</dd><dt><code>me_method</code></dt>
+<dt><code>me_method</code></dt>
 <dd> Set motion estimation method. Possible values in decreasing order of speed and increasing order of quality:</dd>
 <dl>
 <dl>
 <dt><code>zero</code></dt>
 <dd> Use no motion estimation (default).</dd>
 <dt><code>phods</code></dt>
-<dd>
-</dd><dt><code>x1</code></dt>
-<dd>
-</dd><dt><code>log</code></dt>
+<dt><code>x1</code></dt>
+<dt><code>log</code></dt>
 <dd> Enable advanced diamond zonal search for 16&#215;16 blocks and half-pixel refinement for 16&#215;16 blocks. <code>x1</code> and <code>log</code> are aliases for <code>phods</code>.</dd>
 <dt><code>epzs</code></dt>
 <dd> Enable all of the things described above, plus advanced diamond zonal search for 8&#215;8 blocks, half-pixel refinement for 8&#215;8 blocks, and motion estimation on chroma planes.</dd>
@@ -3263,17 +3069,14 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>422</code></dt>
-<dd>
-</dd><dt><code>high</code></dt>
-<dd>
-</dd><dt><code>ss</code></dt>
+<dt><code>high</code></dt>
+<dt><code>ss</code></dt>
 <dd> Spatially Scalable</dd>
 <dt><code>snr</code></dt>
 <dd> SNR Scalable</dd>
 <dt><code>main</code></dt>
-<dd>
-</dd><dt><code>simple</code></dt>
-<dd></dd></dl>
+<dt><code>simple</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -3282,13 +3085,10 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>high</code></dt>
-<dd>
-</dd><dt><code>high1440</code></dt>
-<dd>
-</dd><dt><code>main</code></dt>
-<dd>
-</dd><dt><code>low</code></dt>
-<dd></dd></dl>
+<dt><code>high1440</code></dt>
+<dt><code>main</code></dt>
+<dt><code>low</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -3297,16 +3097,13 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>-1</code></dt>
-<dd>
-</dd><dt><code>auto</code></dt>
+<dt><code>auto</code></dt>
 <dd> Decide automatically to write it or not (this is the default) by checking if the data to be written is different from the default or unspecified values.</dd>
 <dt><code>0</code></dt>
-<dd>
-</dd><dt><code>never</code></dt>
+<dt><code>never</code></dt>
 <dd> Never write it.</dd>
 <dt><code>1</code></dt>
-<dd>
-</dd><dt><code>always</code></dt>
+<dt><code>always</code></dt>
 <dd> Always write it.</dd></dl>
 </dl>
 <dl>
@@ -3333,17 +3130,12 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>proxy</code></dt>
-<dd>
-</dd><dt><code>lt</code></dt>
-<dd>
-</dd><dt><code>standard</code></dt>
-<dd>
-</dd><dt><code>hq</code></dt>
-<dd>
-</dd><dt><code>4444</code></dt>
-<dd>
-</dd><dt><code>4444xq</code></dt>
-<dd></dd></dl>
+<dt><code>lt</code></dt>
+<dt><code>standard</code></dt>
+<dt><code>hq</code></dt>
+<dt><code>4444</code></dt>
+<dt><code>4444xq</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -3352,21 +3144,15 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>auto</code></dt>
-<dd>
-</dd><dt><code>default</code></dt>
-<dd>
-</dd><dt><code>proxy</code></dt>
-<dd>
-</dd><dt><code>lt</code></dt>
-<dd>
-</dd><dt><code>standard</code></dt>
-<dd>
-</dd><dt><code>hq</code></dt>
-<dd></dd></dl>
+<dt><code>default</code></dt>
+<dt><code>proxy</code></dt>
+<dt><code>lt</code></dt>
+<dt><code>standard</code></dt>
+<dt><code>hq</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If set to <i>auto</i>, the matrix matching the profile will be picked. If not set, the matrix providing the highest quality, <i>default</i>, will be picked.</dd></dl>
 <dt><code>bits_per_mb</code> <i>integer</i></dt>
 <dd> How many bits to allot for coding one macroblock. Different profiles use between 200 and 2400 bits per macroblock, the maximum is 8000.</dd>
@@ -3525,12 +3311,10 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>ac</code></dt>
-<dd>
-</dd><dt><code>cabac</code></dt>
+<dt><code>cabac</code></dt>
 <dd> Use CABAC.</dd>
 <dt><code>vlc</code></dt>
-<dd>
-</dd><dt><code>cavlc</code></dt>
+<dt><code>cavlc</code></dt>
 <dd> Use CAVLC.</dd></dl>
 </dl>
 <dl>
@@ -3596,8 +3380,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>loop_filter_level</code></dt>
-<dd>
-</dd><dt><code>loop_filter_sharpness</code></dt>
+<dt><code>loop_filter_sharpness</code></dt>
 <dd> Manually set the loop filter parameters.</dd></dl>
 </dl>
 <dl>
@@ -3607,13 +3390,11 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dl>
 <dl>
 <dt><code>loop_filter_level</code></dt>
-<dd>
-</dd><dt><code>loop_filter_sharpness</code></dt>
+<dt><code>loop_filter_sharpness</code></dt>
 <dd> Manually set the loop filter parameters.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> B-frames are supported, but the output stream is always in encode order rather than display order. If B-frames are enabled, it may be necessary to use the <code>vp9_raw_reorder</code> bitstream filter to modify the output stream to display frames in the correct order. </p>
 <p> Only normal frames are produced &#8211; the <code>vp9_superframe</code> bitstream filter may be required to produce a stream usable with all decoders.</dd></dl>
 </dl>
@@ -3630,8 +3411,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>wavelet_type</code></dt>
 <dd> Sets the transform type. Currently only <i>5_3</i> (LeGall) and <i>9_7</i> (Deslauriers-Dubuc) are implemented, with 9_7 being the one with better compression and thus is the default.</dd>
 <dt><code>slice_width</code></dt>
-<dd>
-</dd><dt><code>slice_height</code></dt>
+<dt><code>slice_height</code></dt>
 <dd> Sets the slice size for each slice. Larger values result in better compression. For compatibility with other more limited decoders use <code>slice_width</code> of 32 and <code>slice_height</code> of 8.</dd>
 <dt><code>tolerance</code></dt>
 <dd> Sets the undershoot tolerance of the rate control system in percent. This is to prevent an expensive search from being run.</dd>

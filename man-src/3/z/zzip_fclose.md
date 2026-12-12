@@ -4,6 +4,7 @@ name: "zzip_fclose"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_fclose/"
+description: "zzip_fclose, zzip_close - ..."
 ---
 
 zzip_fclose, zzip_close - ...

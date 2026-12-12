@@ -7,29 +7,27 @@ url: "/docs/linux/man/8-etterfilter/"
 description: "etterfilter NG-0.7.3 – Filter compiler for ettercap content filtering engine"
 ---
 
-<p><code>etterfilter NG-0.7.3 &#8211; Filter compiler for ettercap content filtering engine</code> </p>
+<p><code>etterfilter NG-0.7.3 -- Filter compiler for ettercap content filtering engine</code> </p>
 <h2>Synopsis</h2>
 <p><code>etterfilter</code> [<i>OPTIONS</i>] <i>FILE</i> </p>
 <h2>Description</h2>
 <p>The etterfilter utility is used to compile source filter files into binary filter files that can be interpreted by the JIT interpreter in the <a href="/docs/linux/man/8-ettercap/">ettercap</a>(8) filter engine. You have to compile your filter scripts in order to use them in ettercap. All syntax/parse errors will be checked at compile time, so you will be sure to produce a correct binary filter for ettercap.</p>
 <dl>
 <dt><code>GENERAL OPTIONS</code></dt>
-<dd>
-</dd><dt><code>-o</code>, <code>&#8211;output &lt;FILE&gt;</code></dt>
+<dt><code>-o</code>, <code>--output &lt;FILE&gt;</code></dt>
 <dd>you can specify the output file for a source filter file. By default the output is filter.ef.</dd>
-<dt><code>-t</code>, <code>&#8211;test &lt;FILE&gt;</code></dt>
+<dt><code>-t</code>, <code>--test &lt;FILE&gt;</code></dt>
 <dd>you can analyze a compiled filter file with this option. etterfilter will print in a human readable form all the instructions contained in it. It is a sort of &quot;disassembler&quot; for binary filter files.</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd>prints some debug messages during the compilation. Use it more than once to increase the debug level ( etterfilter -ddd &#8230; ).<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></dd>
-<dt><code>-w</code>, <code>&#8211;suppress-warnings</code></dt>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dd>
+<dt><code>-w</code>, <code>--suppress-warnings</code></dt>
 <dd>Don&#8217;t exit on warnings. With this option the compiler will compile the script even if it contains warnings.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dd>
 <dt><code>STANDARD OPTIONS</code></dt>
-<dd>
-</dd><dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd>Print the version and exit.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>prints the help screen with a short summary of the available options.</dd>
 <dt><code>SCRIPTS SYNTAX</code></dt>
 <dd>A script is a compound of instructions. It is executed sequentially and you can make branches with the &#8216;if&#8217; statements. &#8216;if&#8217; and &#8216;if/else&#8217; statements are the only supported. No loops are implemented. The syntax is almost like C code except that you have to put &#8216;if&#8217; blocks into graph parentheses &#8216;{&#8216; &#8216;}&#8217;, even if they contain only one instruction. NOTE: you have to put a space between the &#8216;if&#8217; and the &#8216;(&#8216;. You must not put the space between the function name and the &#8216;(&#8216;.  The conditions for an &#8216;if&#8217; statement can be either functions or comparisons. Two or more conditions can be linked together with logical operators like OR &#8216;||&#8217; and AND &#8216;&amp;&amp;&#8217;. </dd>
@@ -45,8 +43,7 @@ ip.ttl += 5;
 <dt><code>OFFSET DEFINITION</code></dt>
 <dd>An offset is identified by a virtual pointer. In short words, an offset is a pointer to the packet buffer. The virtual pointer is a tuple &lt;L, O, S&gt;, where L is the iso/osi level, O is the offset in that level and S is the size of the virtual pointer. You can make algebraic operations on a virtual pointer and the result is still an offset. Specifying &#8216;vp + n&#8217; will result in a new virtual pointer &lt;L, O+n, S&gt;. And this is perfectly legal, we have changed the internal offset of that level. Virtual pointers are in the form &#8216;name.field.subfield&#8217;. For example &#8216;ip.ttl&#8217; is the virtual pointer for the Time To Live field in the IP header of a packet. It will be translated as &lt;L=3, O=9, S=1&gt;. Indeed it is the 9th byte of level 3 and its size is 1 byte. &#8216;ip.ttl + 1&#8217; is the same as &#8216;ip.proto&#8217; since the 10th byte of the IP header is the protocol encapsulated in the IP packet. The list of all supported virtual pointers is in the file etterfilter.tbl. You can add your own virtual pointers by adding a new table or modifying the existing ones. Refer to the comments at the beginning of the file for the syntax of etterfilter.tbl file.</dd>
 <dt><code>SCRIPTS FUNCTIONS</code></dt>
-<dd>
-</dd><dt><code>search(</code><i>where</i>, <i>what</i>)</dt>
+<dt><code>search(</code><i>where</i>, <i>what</i>)</dt>
 <dd>this function searches the string &#8216;what&#8217; in the buffer &#8216;where&#8217;. The buffer can be either DATA.data or DECODED.data. The former is the payload at layer DATA (ontop TCP or UDP) as it is transmitted on the wire, the latter is the payload decoded/decrypted by dissectors.<br/>
  So, if you want to search in an SSH connection, it is better to use &#8216;DECODED.data&#8217; since &#8216;data&#8217; will be encrypted.<br/>
  The string &#8216;what&#8217; can be binary. You have to escape it. example:<br/>

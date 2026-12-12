@@ -33,8 +33,7 @@ description: "hciattach – attach serial devices via UART HCI to BlueZ stack"
 <dt><i>type</i>|<i>id</i></dt>
 <dd>The <i>type</i> or <i>id</i> of the Bluetooth device that is to be attached, i.e. vendor or other device specific identifier. Currently supported types are</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>type</code></dt>
 <dd><code>description</code></dd>
 <dt><code>any</code></dt>
@@ -60,8 +59,7 @@ description: "hciattach – attach serial devices via UART HCI to BlueZ stack"
 </dl>
 <p> Supported IDs are (manufacturer id, product id)</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0x0105, 0x080a</code></dt>
 <dd>Xircom PCMCIA cards: Credit Card Adapter and Real Port Adapter</dd>
 <dt><code>0x0160, 0x0002</code></dt>

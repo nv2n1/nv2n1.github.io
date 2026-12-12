@@ -23,10 +23,10 @@ description: "g.version – Displays version and copyright information."
 <dt><code>-b</code></dt>
 <dd>
  Print the GRASS build information</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>
  Verbose module output</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd>
  Quiet module output</dd></dl>
 <h2>DESCRIPTION</h2>

@@ -4,6 +4,7 @@ name: "stderror_codeclear"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stderror_codeclear/"
+description: "std::error_code::clear - std::error_code::clear"
 ---
 
 std::error_code::clear - std::error_code::clear

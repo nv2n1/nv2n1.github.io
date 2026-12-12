@@ -145,7 +145,7 @@ $job_id = (grep(/ is submitted /,<br/>
 <pre>
 JOB_STATE =&gt; Globus::GRAM::JobState::FAILED
 </pre>
-<p>&nbsp;<wbr>and&nbsp;<wbr> </p>
+<p>&nbsp;and&nbsp; </p>
 <pre>
 ERROR =&gt; Globus::GRAM::Error::&lt;ERROR_TYPE&gt;-&gt;value
 </pre>

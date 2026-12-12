@@ -4,6 +4,7 @@ name: "ffz"
 section: "9"
 letter: "f"
 url: "/docs/linux/man/9-ffz/"
+description: "ffz - find first zero bit in word"
 ---
 
 ffz - find first zero bit in word
@@ -15,7 +16,7 @@ ffz - find first zero bit in word
 <h2>Arguments</h2>
 
 <i>word</i>
-<dl><dd></dd><dd>The word to search</dd></dl>
+<dl><dd>The word to search</dd></dl>
 
 <h2>Description</h2>
 

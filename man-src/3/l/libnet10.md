@@ -269,21 +269,21 @@ u_char *libnet_build_asn1_bitstring(u_char *data, int *datalen,
 <p> <code>libnet_build_ip()</code> builds an IP (Internet Protocol) packet. Supplied is the packet length (not including the IP header), the IP tos bits, the IP ID, the fragmentation flags and offset, the packet TTL, the transport protocol, the source and destination IP addresses (in network-byte order), a pointer to an optional data payload, the payload length, and a pointer to a pre-allocated block of memory for the packet. To just build an IP header with no data payload, only IP_H bytes need to be allocated. The payload and payload size arguments should not be used to build any of the supported transport protocol-type packets; for these transports, the relevant functions should be used. The payload arguments should only be used to build an arbitrary IP packet with a payload. </p>
 <h2>OSPF PACKET CREATION ROUTINES</h2>
 <p> <code>libnet_build_ospf()</code> builds a OSPF (Open Shortest Path First) packet. You pass the packet length (not including the OSPF header), the packet type, 32-bit router ID, 32-bit area ID, the authentication type, a pointer to an optional data payload, the payload length, and a pointer to a pre-allocated block of memory for the packet. The payload should not be used to build the Hello, LSA, LSU, LSR, or DBD packets. The following variables are to be used for the OSPF packet type: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>OSPF_UMD&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>UMd monitoring packet </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>OSPF_AUTH_NULL&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>NULL password </p>
+<p>&nbsp;&nbsp;OSPF_UMD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UMd monitoring packet </p>
+<p>&nbsp;&nbsp;OSPF_AUTH_NULL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NULL password </p>
 <p> The following is the structure used for the 64 bit field when using MD5: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>struct auth&nbsp;<wbr>{ </p>
+<p>&nbsp;&nbsp;struct auth&nbsp;{ </p>
 <p> netmask for the interface, the number of seconds since the last packet was sent, possible options, the router&#8217;s priority (if 0, it can&#8217;t be a backup router), the time (in seconds) until a router is deemed down, the networks designated router, the networks backup router, a neighbor, a pointer to an optional data payload, the payload length, and a pointer to a pre-allocated block of memory used for the packet. If there are more than one neighbors that are to be included in the packet, just allocate enough space for the packet buf, and pass the neighbors as the &quot;optional data payload.&quot; </p>
 <p> <code>libnet_build_ospf_dbd()</code> builds an OSPF DataBase Description (DBD) packet. You pass the maximum length of an IP packet the interface can use, packet options, the type of exchange occuring, a sequence number, a pointer to an optional data payload, the payload length, and a pointer to a pre-allocated block of memory for the packet. The following can be used for the type variable: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>DBD_IBIT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Init bit </p>
+<p>&nbsp;&nbsp;DBD_IBIT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Init bit </p>
 <p> <code>libnet_build_ospf_lsr()</code> builds an OSPF Link State Request (LSR) packet. You pass the type of link state packet being requested, the link state ID, the advertising router, a pointer to an optional data payload, the payload length, and a pointer to a pre-allocated block of memory for the packet. See the <code>libnet_build_ospf_lsa()</code> section for more information regarding variables. </p>
 <p> <code>libnet_build_ospf_lsu()</code> builds an OSPF Link State Update (LSU) packet. You pass the number of Link State Acknowledgment (LSA) packets that will be in the packet, a pointer to an optional data payload, the payload length, and a pointer to a pre-allocated block of memory for the packet. </p>
 <p> <code>libnet_build_ospf_lsa()</code> builds an OSPF Link State Acknowledgement (LSA) packet. You pass the link state age, packet options, type of LSA, the link state ID, the advertising router, the packet&#8217;s sequence number, the length of the packet (_not_ including the LSA header length), a pointer to an optional data payload, the payload length, and a pointer to a pre-allocated block of memory for the packet. The following variables can be used for the type of LSA: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>LS_TYPE_RTR&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Router LSA </p>
+<p>&nbsp;&nbsp;LS_TYPE_RTR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Router LSA </p>
 <p> <code>libnet_build_ospf_lsa_rtr()</code> builds an OSPF Link State Router packet. You pass the optional packet flags, the number of links within that packet, the link ID (helps describe the next variable), the info for the specified link ID, the type of router link, the number of TOS metrics for this link, the metric (the cost of using the link), a pointer to an optional data payload, the payload length, and a pointer to a pre-allocated block of memory for the packet. The possible flags (not including 0x00) are as follows: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>RTR_FLAGS_W&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>W bit </p>
+<p>&nbsp;&nbsp;RTR_FLAGS_W&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;W bit </p>
 <p> The possible values for the router type are as follows: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>RTR_TYPE_PTP&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Point-to-point </p>
+<p>&nbsp;&nbsp;RTR_TYPE_PTP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Point-to-point </p>
 <p> You pass the interface&#8217;s netmask, the router ID, a pointer to an optional data payload, the payload length, and a pointer to a pre-allocated block of memory for the packet. </p>
 <p> <code>libnet_build_ospf_lsa_sum()</code> builds an OSPF Link State Summary packet. You pass the interface&#8217;s netmask, the cost of using the link (metric), the TOS and metric, which is passed as a unsigned integer but the first 8 bits are the TOS and the last 24 bits are the TOS metric, a pointer to an optional data payload, the payload length, and a pointer to a pre-allocated block of memory for the packet. </p>
 <p> <code>libnet_buils_ospf_lsa_as()</code> builds an OSPF Link State AS External packet. You pass the interface&#8217;s netmask, the cost of using the link (metric), the forwarding address, the external route tag, a pointer to an optional data payload, the payload length, and a pointer to a pre-allocated block of memory for the packet. In reality, the metric only uses the last 24 bits of the unsigned int. The first 8bits are reserved for a possible bit to be set (the E bit, see above for more info). The variable AS_E_BIT_ON can be used logically to set the E bit on. </p>
@@ -291,9 +291,9 @@ u_char *libnet_build_asn1_bitstring(u_char *data, int *datalen,
 <p> <code>LIBNET_OSPF_AUTHCPY()</code> simply copies, byte for byte, your authentication buf to the pre-allocated block of memory for your packet. </p>
 <h2>OSPF FUNCTION VARIABLES</h2>
 <p> Random variables: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>IPPROTO_OSPF&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>89 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>OSPF_H&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>OSPF header </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>OPT_EBIT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>AS-external-LSAs are flooded </p>
+<p>&nbsp;&nbsp;IPPROTO_OSPF&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;89 </p>
+<p>&nbsp;&nbsp;OSPF_H&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OSPF header </p>
+<p>&nbsp;&nbsp;OPT_EBIT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AS-external-LSAs are flooded </p>
 <p> <code>libnet_build_rip()</code> constructs a RIP (Routing Information Protocol) packet. The values supplied depend on the version of the RIP packet you desire to build. The following table applies: </p>
 <p> Passing Order Datatype RIP v1 RIPv2 </p>
 <p> The command should be one of the following: RIPCMD_REQUEST, RIPCMD_RESPONSE, RIPCMD_TRACEON, RIPCMD_TRACEOFF, RIPCMD_POLL, RIPCMD_POLLENTRY, or RIPCMD_MAX. The version should be RIPVER_1 or RIPVER_2. </p>
@@ -332,7 +332,7 @@ u_char *libnet_build_asn1_bitstring(u_char *data, int *datalen,
 <p> TCP control bits: </p>
 <h2>COMPLIATION USING THE CONFIGURE SCRIPT</h2>
 <p> To properly compile your applications under libnet, you should use the `libnet-config` script. This script is created during the GNU configure process will ensure that future compilations linked against libnet contain the correct CPP and CFLAG options as well as additional libraries for the targeted architecture. To invoke it simply: </p>
-<p>&nbsp;<wbr>gcc&nbsp;<wbr>`libnet-config &#8211;defines &#8211;cflags`&nbsp;<wbr>foo.c -o foo&nbsp;<wbr>`libnet-config &#8211;libs` </p>
+<p>&nbsp;gcc&nbsp;`libnet-config &#8211;defines &#8211;cflags`&nbsp;foo.c -o foo&nbsp;`libnet-config &#8211;libs` </p>
 <p> The script handles all libnet dependencies and concessions for the architecture it was compiled on. </p>
 <h2>SEE ALSO</h2>
 <p> pcap(3), bpf(4), dlpi(7P)</p>
@@ -340,8 +340,7 @@ u_char *libnet_build_asn1_bitstring(u_char *data, int *datalen,
 <p> Mike D. Schiffman &lt;mike [at] infonexus.com&gt; See the online web reference manual for additional contributers. </p>
 <p> The current version is always available: </p>
 <dl>
-<dt>
-</dt><dd> <i><a rel="nofollow" href="http://www.packetfactory.net/libnet">http://www.packetfactory.net/libnet</a></i></dd></dl>
+<dd> <i><a rel="nofollow" href="http://www.packetfactory.net/libnet">http://www.packetfactory.net/libnet</a></i></dd></dl>
 <h2>BUGS</h2>
 <p> Solaris raw sockets are cooked. They do not allow one to set the ip_len, ip_frag or the ip_id (including IP options at the raw socket layer doesn&#8217;t work either). To work around this, use the link-layer API instead of raw socket functions. </p>
 <p> The Berkeley Packet Filter alone does not allow for the arbitrary specification of source ethernet addresses. This is not so much a bug as an oversight in the protocol. Included with the distribution is lkm code to work around this (FreeBSD has support for an ioctl that works around this). </p>

@@ -4,6 +4,7 @@ name: "snd_soc_dapm_new_controls"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_dapm_new_controls/"
+description: "snd_soc_dapm_new_controls - create new dapm controls"
 ---
 
 snd_soc_dapm_new_controls - create new dapm controls
@@ -15,7 +16,7 @@ snd_soc_dapm_new_controls - create new dapm controls
 <h2>Arguments</h2>
 
 <i>dapm</i>
-<dl><dd></dd><dd>DAPM context</dd></dl>
+<dl><dd>DAPM context</dd></dl>
  
 
  <i>widget</i>

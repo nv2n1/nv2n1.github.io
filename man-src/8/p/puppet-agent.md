@@ -52,7 +52,7 @@ description: "puppet-agent – The puppet agent daemon"
 <dt>&#8211;logdest</dt>
 <dd>Where to send messages. Choose between syslog, the console, and a log file. Defaults to sending messages to syslog, or the console if debugging or verbosity is enabled.</dd>
 <dt>&#8211;no-client</dt>
-<dd>Do not create a config client. This will cause the daemon to start but not check configuration unless it is triggered with <code>puppet kick</code>. This only makes sense when puppet agent is being run with listen = true in puppet.conf or was started with the <code>&#8211;listen</code> option.</dd>
+<dd>Do not create a config client. This will cause the daemon to start but not check configuration unless it is triggered with <code>puppet kick</code>. This only makes sense when puppet agent is being run with listen = true in puppet.conf or was started with the <code>--listen</code> option.</dd>
 <dt>&#8211;noop</dt>
 <dd>Use &#8216;noop&#8217; mode where the daemon runs in a no-op or dry-run mode. This is useful for seeing what changes Puppet will make without actually executing the changes.</dd>
 <dt>&#8211;onetime</dt>

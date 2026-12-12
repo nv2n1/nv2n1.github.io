@@ -12,14 +12,14 @@ description: "PAPI_get_real_cyc –"
 <h2>Synopsis</h2>
 <h2>Detailed Description</h2>
 <pre>@par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre> s = PAPI_get_real_cyc();
  your_slow_code();
  e = PAPI_get_real_cyc();
  printf(&quot;Wallclock cycles: %lld
 &quot;,e-s);
 * </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd>PAPIF PAPI <code>PAPI_get_virt_usec</code> <code>PAPI_get_virt_cyc</code> <code>PAPI_library_init</code></dd></dl>

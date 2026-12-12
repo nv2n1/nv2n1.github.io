@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-funparamget/"
 description: "FunParamGet – get a Funtools param value"
 ---
 
-<p> <code>FunParamGet &#8211; get a Funtools param value</code></p>
+<p> <code>FunParamGet -- get a Funtools param value</code></p>
 <h2>SYNOPSIS</h2>
 <pre><code>
 #include &lt;funtools.h&gt;

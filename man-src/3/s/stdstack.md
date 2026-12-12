@@ -4,6 +4,7 @@ name: "stdstack"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstack/"
+description: "std::stack<T,Container>::~stack - std::stack<T,Container>::~stack"
 ---
 
 std::stack&lt;T,Container&gt;::~stack - std::stack&lt;T,Container&gt;::~stack

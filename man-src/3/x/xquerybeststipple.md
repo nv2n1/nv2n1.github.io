@@ -20,14 +20,12 @@ description: "XQueryBestSize, XQueryBestTile, XQueryBestStipple – determine ef
 <dt><i>display</i></dt>
 <dd>Specifies the connection to the X server.</dd>
 <dt><i>width</i></dt>
-<dd>
-</dd><dt><i>height</i></dt>
+<dt><i>height</i></dt>
 <dd>Specify the width and height.</dd>
 <dt><i>which_screen</i></dt>
 <dd>Specifies any drawable on the screen.</dd>
 <dt><i>width_return</i></dt>
-<dd>
-</dd><dt><i>height_return</i></dt>
+<dt><i>height_return</i></dt>
 <dd>Return the width and height of the object best supported by the display hardware.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XQueryBestSize</code> function returns the best or closest size to the specified size. For <code>CursorShape</code>, this is the largest size that can be fully displayed on the screen specified by which_screen. For <code>TileShape</code>, this is the size that can be tiled fastest. For <code>StippleShape</code>, this is the size that can be stippled fastest. For <code>CursorShape</code>, the drawable indicates the desired screen. For <code>TileShape</code> and <code>StippleShape</code>, the drawable indicates the screen and possibly the window class and depth. An <code>InputOnly</code> window cannot be used as the drawable for <code>TileShape</code> or <code>StippleShape</code>, or a <code>BadMatch</code> error results. </p>

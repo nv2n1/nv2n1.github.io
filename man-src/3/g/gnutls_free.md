@@ -15,7 +15,7 @@ description: "gnutls_free – Returns a free() like function"
 <h2>ARGUMENTS</h2>
 <dl>
 <dt>void * ptr</dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> This function will free data pointed by ptr. </p>
 <p> The deallocation function used is the one set by <code>gnutls_global_set_mem_functions()</code>.</p>
@@ -27,6 +27,5 @@ description: "gnutls_free – Returns a free() like function"
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>gnutls</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>gnutls</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info gnutls</code></dd></dl>
+<dd> <code>info gnutls</code></dd></dl>
 <p> should give you access to the complete manual. </p>

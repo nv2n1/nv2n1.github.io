@@ -16,7 +16,7 @@ description: "grab_gray_image – grab an image using libdc1394"
 <h2>OPTIONS</h2>
 <dl>
 <dt>none</dt>
-<dd></dd></dl>
+</dl>
 <h2>BUGS</h2>
 <p> The filename should be a commandline argument</p>
 <h2>AUTHOR</h2>

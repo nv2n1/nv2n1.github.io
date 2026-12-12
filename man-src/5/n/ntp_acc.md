@@ -8,7 +8,7 @@ description: "ntp_acc – Access Control Options"
 ---
 
 <p>ntp_acc &#8211; Access Control Options</p>
-<h2>&nbsp;<wbr></h2>
+<h2>&nbsp;</h2>
 <h2>Access Control Support</h2>
 <p>The <code>ntpd</code> daemon implements a general purpose access control list (ACL) containing address/match entries sorted first by increasing address values and then by increasing mask values. A match occurs when the bitwise AND of the mask and the packet source address is equal to the bitwise AND of the mask and address in the list. The list is searched in order with the last match found defining the restriction flags associated with the entry. </p>
 <p> An example may clarify how it works. Our campus has two class-B networks, 128.4 for the ECE and CIS departments and 128.175 for the rest of campus. Let&#8217;s assume (not true!) that subnet 128.4.1 homes critical services like class rosters and spread sheets. A suitable ACL might be </p>
@@ -20,13 +20,11 @@ restrict time.nist.gov # allow access</pre>
 <p>While this facility may be useful for keeping unwanted, broken or malicious clients from congesting innocent servers, it should not be considered an alternative to the NTP authentication facilities. Source address based restrictions are easily circumvented by a determined cracker.</p>
 <h2>Access Control Commands</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>discard [ average </code><i>avg</i><code> ][ minimum </code><i>min</i><code> ] [ monitor </code><i>prob</i><code> ]</code></dt>
 <dd>Set the parameters of the rate control facility which protects the server from client abuse. If the <code>limited</code> flag is present in the ACL, packets that violate these limits are discarded. If in addition the <code>kod</code> restriction is present, a kiss-o&#8217;-death packet is returned. </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>average </code><i>avg</i></dt>
 <dd>Specify the minimum average interpacket spacing (minimum average headway time) in log2 s with default 3.</dd>
 <dt><code>minimum </code><i>min</i></dt>
@@ -37,8 +35,7 @@ restrict time.nist.gov # allow access</pre>
 <dt><code>restrict </code><i>address</i><code> [mask </code><i>mask</i><code>] [</code><i>flag</i><code>][&#8230;]</code></dt>
 <dd>The <i>address</i> argument expressed in dotted-quad form is the address of a host or network. Alternatively, the <i>address</i> argument can be a valid host DNS name, but it must be resolvable at the time when <code>ntpd</code> is started and if it&#8217;s resolved to multiple addresses, only the first address will be added to the list. The <i>mask</i> argument expressed in dotted-quad form defaults to 255.255.255.255, meaning that the <i>address</i> is treated as the address of an individual host. A default entry (address 0.0.0.0, mask 0.0.0.0) is always included and is always the first entry in the list. Note that the text string <code>default</code>, with no mask option, may be used to indicate the default entry. Some flags have the effect to deny service, some have the effect to enable service and some are conditioned by other flags. The flags. are not orthogonal, in that more restrictive flags will often make less restrictive ones redundant. The flags that deny service are classed in two categories, those that restrict time service and those that restrict informational queries and attempts to do run-time reconfiguration of the server. One or more of the following flags may be specified: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>flake</code></dt>
 <dd>Discard received NTP packets with probability 0.1; that is, on average drop one packet in ten. This is for testing and amusement. The name comes from Bob Braden&#8217;s <i>flakeway</i>, which once did a similar thing for early Internet testing.</dd>
 <dt><code>ignore</code></dt>
@@ -64,8 +61,7 @@ restrict time.nist.gov # allow access</pre>
 <dt><code>notrust</code></dt>
 <dd>Deny packets that are not cryptographically authenticated. Note carefully how this flag interacts with the <code>auth</code> option of the <code>enable</code> and <code>disable</code> commands. If <code>auth</code> is enabled, which is the default, authentication is required for all packets that might mobilize an association. If <code>auth</code> is disabled, but the <code>notrust</code> flag is not present, an association can be mobilized whether or not authenticated. If <code>auth</code> is disabled, but the <code>notrust</code> flag is present, authentication is required only for the specified address/mask range.</dd>
 <dt><code>ntpport</code></dt>
-<dd>
-</dd><dt><code>non-ntpport</code></dt>
+<dt><code>non-ntpport</code></dt>
 <dd>This is actually a match algorithm modifier, rather than a restriction flag. Its presence causes the restriction entry to be matched only if the source port in the packet is the standard NTP UDP port (123). Both <code>ntpport</code> and <code>non-ntpport</code> may be specified. The <code>ntpport</code> is considered more specific and is sorted later in the list.</dd>
 <dt><code>version</code></dt>
 <dd>Deny packets that do not match the current NTP version.</dd></dl>

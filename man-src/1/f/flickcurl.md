@@ -22,15 +22,15 @@ description: "flickcurl – call Flickr API"
 <dd> Authenticate with a <i>FROB</i> and update the authentication file. The program will exit after updating the file.</dd>
 <dt><code>-d </code><i>DELAY</i>, &#8211;delay <i>DELAY</i></dt>
 <dd> Set delay between requests to <i>DELAY</i> milliseconds.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options and exit.</dd>
 <dt><code>-o </code><i>FILE</i>, &#8211;output <i>FILE</i></dt>
 <dd> Write the results of format feed API calls to <i>FILE</i></dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Display less information while the program runs.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Display the version of the program and exit.</dd>
-<dt><code>-V, &#8211;verbose</code></dt>
+<dt><code>-V, --verbose</code></dt>
 <dd> Display more information while the program runs.</dd></dl>
 <h2>COMMANDS</h2>
 <p> In the following list of commands:<br/>

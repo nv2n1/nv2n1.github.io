@@ -4,6 +4,7 @@ name: "ncl_stitle"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_stitle/"
+description: "STITLE - Creates scrolled movie or video titles. It receives all input through the argument list."
 ---
 
 STITLE - Creates scrolled movie or video titles. It receives all input through the argument list.
@@ -14,7 +15,7 @@ This routine is part of the Scrolled_title utility in NCAR Graphics. To see the 
 
 <h2>Synopsis</h2>
 
-&nbsp;<wbr>CALL STITLE&nbsp;<wbr>(CRDS,NCDS,IYST,IYND,TMST,TMMV,TMND,MTST)
+&nbsp;CALL STITLE&nbsp;(CRDS,NCDS,IYST,IYND,TMST,TMMV,TMND,MTST)
 
 <h2>C-Binding Synopsis</h2>
 
@@ -27,7 +28,7 @@ This routine is part of the Scrolled_title utility in NCAR Graphics. To see the 
 
 <dl><dt>CRDS
 </dt><dd>(an input array, dimensioned NCDS, of type CHARACTER*n, where &quot;n&quot; is greater than or equal to 21) is the &quot;card input buffer&quot;. This array must be filled, prior to calling STITLE, either by internal manipulations or by reading n-character &quot;cards&quot;. Each element of the array CRDS represents one line on the scroll (or, sometimes, a continuation of a previous line) and contains the following:
-</dd><dl><dd></dd><dl><dt>&bull;
+</dd><dl><dl><dt>&bull;
 </dt><dd>Columns 1-5: MX, the X coordinate of the line of text on the scroll. This is normally a value between 1 and 1024, inclusive. Exactly how the line of text is positioned relative to the specified X coordinate depends on the value of ICNT (in columns 14-15). 
  If the value -9999 is used for MX, it indicates a continuation line: characters from columns 21 through &quot;n&quot; are just appended to the characters from the previous card to form the line of text. Any number of continuation cards may be used, but the total number of characters in a line of text must not be greater than 512. 
  Trailing blanks are omitted from each card, including those that are followed by a continuation card; thus, if there are to be blanks between the characters from one card and the characters from a continuation card, those blanks must be placed in columns 21 and following of the continuation card. 
@@ -38,7 +39,7 @@ This routine is part of the Scrolled_title utility in NCAR Graphics. To see the 
 </dt><dd>Columns 11-13: ICLR, the index of the color to be used for the line of text. If this field is blank, the default foreground color specified by the value of the internal parameter 'FGC' will be used.
 </dd><dt>&bull;
 </dt><dd>Columns 14-15: ICNT, the centering option:
-</dd><dl><dd></dd><dl><dt>0
+</dd><dl><dl><dt>0
 </dt><dd>means &quot;start the text at MX&quot;.
 </dd><dt>1
 </dt><dd>means &quot;center the text about MX&quot;.
@@ -60,7 +61,7 @@ This routine is part of the Scrolled_title utility in NCAR Graphics. To see the 
 </dt><dd>(an input expression of type REAL) is the time that the scroll will be stationary at IYND. One second is recommended.
 </dd><dt>MTST
 </dt><dd>(an input expression of type INTEGER) is a switch to indicate whether this is a &quot;real&quot; run or a &quot;practice&quot; run.
-</dd><dl><dd></dd><dl><dt>0
+</dd><dl><dl><dt>0
 </dt><dd>means &quot;real run&quot;.
 </dd><dt>1
 </dt><dd>means &quot;practice run&quot;.</dd></dl></dl><dd>During real runs, frames are created for the fade-in sequence (if the user has turned on fade-in by setting the internal parameter 'FIN' non-zero), the stationary sequence at the start (if TMST is non-zero), the scrolling time (if TMMV is non-zero), the stationary sequence at the end (if TMND is non-zero), and the fade-out sequence (if the user has turned on fade-out by setting the internal parameter 'FOU' non-zero). 

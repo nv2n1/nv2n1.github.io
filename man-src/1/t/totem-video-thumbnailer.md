@@ -24,9 +24,9 @@ description: "totem-video-thumbnailer – video thumbnailer for the GNOME deskto
 <dd> Options to be passed to the backend (i.e. <code>gstreamer</code>).</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-j</code> <code>&#8211;jpeg</code></dt>
+<dt><code>-j</code> <code>--jpeg</code></dt>
 <dd> Switch the output format to JPEG. The default is PNG.</dd>
-<dt><code>-l</code> <code>&#8211;no-limit</code></dt>
+<dt><code>-l</code> <code>--no-limit</code></dt>
 <dd> Don&#8217;t limit the thumbnailing time to 30 seconds. For debugging purposes.</dd>
 <dt><code>-s size</code></dt>
 <dd> The size of the thumbnail. Example: &#8220;64&#215;64&#8221;. The default is &#8220;128&#215;96&#8221;.</dd></dl>
@@ -36,5 +36,4 @@ description: "totem-video-thumbnailer – video thumbnailer for the GNOME deskto
 <h2>SEE ALSO</h2>
 <dl>
 <dt><code>totem</code>, <code>nautilus</code></dt>
-<dd>
-</dd></dl>
+</dl>

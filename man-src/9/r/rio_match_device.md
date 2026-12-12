@@ -13,8 +13,7 @@ description: "rio_match_device – Tell if a RIO device has a matching RIO devic
 <h2>Arguments</h2>
 <p><i>id</i></p>
 <dl>
-<dd>
-</dd><dd>the RIO device id structure to match against</dd></dl>
+<dd>the RIO device id structure to match against</dd></dl>
 <p> <i>rdev</i></p>
 <dl>
 <dd>the RIO device structure to match against</dd></dl>

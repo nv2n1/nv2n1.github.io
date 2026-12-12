@@ -65,9 +65,9 @@ File name in narrow multibyte encoding: &quot;
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;File contents<br/>
-&nbsp;<wbr>&nbsp;File name in narrow multibyte encoding: 要らない.txt<br/>
-&nbsp;<wbr>&nbsp;File name in wide encoding: 要らない.txt</p>
+<p>&nbsp;&nbsp;File contents<br/>
+&nbsp;&nbsp;File name in narrow multibyte encoding: 要らない.txt<br/>
+&nbsp;&nbsp;File name in wide encoding: 要らない.txt</p>
 <h2>See also</h2>
 <p>string<br/>
 wstring returns the path in native pathname format converted to a string<br/>

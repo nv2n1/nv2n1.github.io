@@ -82,8 +82,7 @@ description: "QuantLib::Bond – Base bond class."
 <dd>Most methods assume that the cash flows are stored sorted by date, the redemption(s) being after any cash flow at the same date. In particular, if there&#8217;s one single redemption, it must be the last cash flow,</dd></dl>
 <p> <code>Tests</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>price/yield calculations are cross-checked for consistency.</dd>
 <dt>*</dt>

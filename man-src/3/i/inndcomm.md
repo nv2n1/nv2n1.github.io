@@ -5,6 +5,7 @@ name: "inndcomm"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-inndcomm/"
+description: "inndcomm - INND communication part of InterNetNews library"
 ---
 
 inndcomm - INND communication part of InterNetNews library

@@ -14,17 +14,17 @@ description: "glutVideoPan – Undocumented, unimplemented."
 <p>In openglut.h Ft void Fn glutVideoPan int x int y int w int h</p>
 <h2>Parameters</h2>
 <p>Bf Em<br/>
-&nbsp;<wbr>x Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>A horizontal position. </p>
+&nbsp;x Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;A horizontal position. </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>y Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>A vertical position. </p>
+&nbsp;y Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;A vertical position. </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>w Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>A width. </p>
+&nbsp;w Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;A width. </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>h Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>A height.</p>
+&nbsp;h Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;A height.</p>
 <h2>Description</h2>
 <p>This function is undocumented. This function is unimplemeneted (presently). </p>
 <p> Appears to be for moving the video display about (panning) in a much larger graphic area than will fit on the screen at current resolution. </p>

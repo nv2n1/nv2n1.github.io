@@ -19,8 +19,7 @@ char *get_current_dir_name(void);
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>get_current_dir_name</code>():</p>
 <dl>
-<dt>
-</dt><dd> _GNU_SOURCE</dd></dl>
+<dd> _GNU_SOURCE</dd></dl>
 <p> <code>getwd</code>():</p>
 <dl>
 <dl>

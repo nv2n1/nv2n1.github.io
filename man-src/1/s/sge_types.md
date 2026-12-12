@@ -80,8 +80,7 @@ expression = ["!"]["("] valExp[")"][AND_OR expression] *valExp = pattern | expre
 <p> The expression itself should be put inside quotes (&#8216;&quot;&#8217;) to ensure that clients receive the complete expression. </p>
 <p> e.g.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 &quot;(lx*|sol*)&amp;*64*&quot; any string beginning with either &quot;lx&quot; or
                   &quot;sol&quot; and containing &quot;64&quot;
@@ -114,7 +113,7 @@ it is interpreted literally.For more details please see
 <p> A wildcard host specification (<i>wc_host</i>) is a wildcard expression which might match one or more hosts used in the cluster. The first character of that string never begins with an at-character (&#8216;@&#8217;), even if the expression begins with a wildcard character. </p>
 <pre>
 e.g.
-<dl><dt></dt><dd>
+<dl><dd>
 *            all hosts
 a*           all host beginning with an 'a'
 </pre>
@@ -124,7 +123,7 @@ a*           all host beginning with an 'a'
 <p> More information concerning hostgroups can be found in </p>
 <pre>
 e.g.
-<dl><dt></dt><dd>
+<dl><dd>
 @*           all hostgroups in the cluster
 @solaris     the @solaris hostgroup
 </pre>
@@ -140,7 +139,7 @@ e.g.
 <p> wc_job_list := wc_job [ , wc_job , &#8230;] </p>
 <h3><code>wc_job_range_list</code></h3>
 <p> The wildcard job range list (<i>wc_job_range_list</i>) is specified by one of the following forms: </p>
-<p>&nbsp;<wbr><i>wc_job[&nbsp;<wbr>-t range][{,&nbsp;<wbr>}wc_job[&nbsp;<wbr>-t range]{,&nbsp;<wbr>}&#8230;]</i> </p>
+<p>&nbsp;<i>wc_job[&nbsp;-t range][{,&nbsp;}wc_job[&nbsp;-t range]{,&nbsp;}&#8230;]</i> </p>
 <p> If present, the <i>task_range</i> restricts the effect of the <i>qmod</i> operation to the array job task range specified as suffix to the job id (see the <code>-t</code> option to for further details on array jobs). </p>
 <h3><code>wc_qdomain</code></h3>
 <p> <i>wc_qdomain</i> := <i>wc_cqueue</i> &quot;@&quot; <i>wc_hostgroup</i> </p>
@@ -148,7 +147,7 @@ e.g.
 <p> <i>wc_qdomain</i> are used to address a group of queue instances. All queue instances residing on a hosts which is part of matching hostgroups will be addressed. Please note, that <i>wc_hostgroup</i> always begins with an at-character. </p>
 <pre>
 e.g.
-<dl><dt></dt><dd>
+<dl><dd>
 *@@*         all queue instances whose underlying
              host is part of at least one hostgroup
 a*@@e*       all queue instances begins with a whose underlying
@@ -161,7 +160,7 @@ a*@@e*       all queue instances begins with a whose underlying
 <p> A wildcard expression cluster queue specification (<i>wc_cqueue</i>) is a wildcard expression which might match one or more cluster queues used in the cluster. That string never contains an at-character (&#8216;@&#8217;), even if the expression begins with a wildcard character. </p>
 <pre>
 e.g.
-<dl><dt></dt><dd>
+<dl><dd>
 *            all cluster queues
 a*           all cluster queues beginning with an 'a'
 a*&amp;!adam     all cluster queues beginning with an 'a',but not adam
@@ -173,7 +172,7 @@ a*&amp;!adam     all cluster queues beginning with an 'a',but not adam
 <p> <i>wc_qinstance</i> expressions are used to address a group of queue instances whose underlying hostname matches the given expression. Please note that the first character of <i>wc_host</i> does never match the at-character &#8216;@&#8217;. </p>
 <pre>
 e.g.
-<dl><dt></dt><dd>
+<dl><dd>
 *@*          all queue instances in the cluster
 *@b*         all queue instances whose 
              hostname begins with a 'b'
@@ -186,7 +185,7 @@ e.g.
 <p> A wildcard queue expression (<i>wc_queue</i>) might either be a wildcard expression cluster queue specification (<i>wc_cqueue</i>) or a wildcard expression queue domain specification (<i>wc_qdomain</i>) or a wildcard expression queue instance specification (<i>wc_qinstance</i>). </p>
 <pre>
 e.g.
-<dl><dt></dt><dd>
+<dl><dd>
 big_*1           cluster queues which begin with 
                  &quot;big_&quot; and end with &quot;1&quot; 
 big_*&amp;!*1        cluster queues which begin with 
@@ -200,8 +199,7 @@ big_*&amp;!*1        cluster queues which begin with
 <p> Comma separated list of wc_queue elements. </p>
 <p> e.g.</p>
 <dl>
-<dt>
-</dt><dd> big, medium_*@@sol*, *@fangorn.sun.com </dd>
+<dd> big, medium_*@@sol*, *@fangorn.sun.com </dd>
 </dl>
 <h3><code>wc_user</code></h3>
 <p> A wildcard user name pattern is either a wildcard user name specification or a full user name. </p>
@@ -215,7 +213,7 @@ big_*&amp;!*1        cluster queues which begin with
 <h3><code>wc_pe_name</code></h3>
 <p> A wildcard parallel environment name pattern is either a wildcard pe name specification or a full pe name. </p>
 <p> wc_pe_name := pe_name | pattern </p>
-<h3><code>parallel_env</code> <code>n</code>[<code>&#8211;</code>[<code>m</code>]]|[<code>&#8211;</code>]<code>m</code>,&#8230;</h3>
+<h3><code>parallel_env</code> <code>n</code>[<code>--</code>[<code>m</code>]]|[<code>--</code>]<code>m</code>,&#8230;</h3>
 <p> Parallel programming environment (PE) to select for an AR. The range descriptor behind the PE name specifies the number of parallel processes to be run. Grid Engine will allocate the appropriate resources as available. The manual page contains information about the definition of PEs and about how to obtain a list of currently valid PEs. </p>
 <p> You can specify a PE name which uses the wildcard character, &quot;*&quot;. Thus the request &quot;pvm*&quot; will match any parallel environment with a name starting with the string &quot;pvm&quot;. In the case of multiple parallel environments whose names match the name string, the parallel environment with the most available slots is chosen. </p>
 <p> The range specification is a list of range expressions of the form &quot;n-m&quot;, where n and m are positive, non-zero integers. The form &quot;n&quot; is equivalent to &quot;n-n&quot;. The form &quot;-m&quot; is equivalent to &quot;1-m&quot;. The form &quot;n-&quot; is equivalent to &quot;n-infinity&quot;. The range specification is processed as follows: The largest number of queues requested is checked first. If enough queues meeting the specified attribute list are available, all are reserved. If not, the next smaller number of queues is checked, and so forth. </p>
@@ -223,7 +221,7 @@ big_*&amp;!*1        cluster queues which begin with
 <p> The <code>date_time</code> value must conform to [[CC]]YY]MMDDhhmm[.SS], where: </p>
 <pre>
 e.g.
-<dl><dt></dt><dd>
+<dl><dd>
 CC           denotes the century in 2 digits.
 YY           denotes the year in 2 digits.
 MM           denotes the month in 2 digits.
@@ -237,7 +235,7 @@ ss           denotes the seconds in 2 digits (default 00).
 <p> The <code>time</code> value must conform to hh:mm:ss, or seconds where: </p>
 <pre>
 e.g.
-<dl><dt></dt><dd>
+<dl><dd>
 hh denotes the hour in 2 digits.
 mm denotes the minute in 2 digits.
 ss denotes the seconds in 2 digits (default 00).

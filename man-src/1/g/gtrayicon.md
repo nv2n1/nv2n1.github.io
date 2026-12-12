@@ -13,19 +13,19 @@ description: "gtrayicon – Generic tray icon for GNOME"
 <p> Generic tray icon for GNOME is a small utility which allows to add a icon to the system tray that can be used to trigger customized enable/disable actions. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;tooltip=string</code></dt>
+<dt><code>--tooltip=string</code></dt>
 <dd> string to appear as tooltip</dd>
-<dt><code>&#8211;activate=cmd</code></dt>
+<dt><code>--activate=cmd</code></dt>
 <dd> activate command</dd>
-<dt><code>&#8211;deactivate=cmd</code></dt>
+<dt><code>--deactivate=cmd</code></dt>
 <dd> deactivate command</dd>
-<dt><code>&#8211;activate-icon=icon-path</code></dt>
+<dt><code>--activate-icon=icon-path</code></dt>
 <dd> icon to show for &#8216;activate&#8217; action</dd>
-<dt><code>&#8211;deactivate-icon=icon-path</code></dt>
+<dt><code>--deactivate-icon=icon-path</code></dt>
 <dd> icon to show for &#8216;deactivate&#8217;</dd>
-<dt><code>&#8211;menu-file=menu-path</code></dt>
+<dt><code>--menu-file=menu-path</code></dt>
 <dd> custom menu to display for right button</dd>
-<dt><code>&#8211;activated</code></dt>
+<dt><code>--activated</code></dt>
 <dd> start in &#8216;activated&#8217; state (default: &#8216;deactivated&#8217; state) </dd>
 </dl>
 <h2>EXAMPLE</h2>
@@ -34,8 +34,8 @@ description: "gtrayicon – Generic tray icon for GNOME"
 <dl>
 <dt>gtrayicon \</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&#8211;activate=&quot;/usr/bin/webfsd -k&nbsp;<wbr>/tmp/pid.file -r&nbsp;<wbr>/var/www&quot;&nbsp;<wbr>\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211;deactivate=&quot;cat&nbsp;<wbr>/tmp/pid.file | xargs -ipid kill -TERM pid&quot; </dd>
+&nbsp;&nbsp;&#8211;activate=&quot;/usr/bin/webfsd -k&nbsp;/tmp/pid.file -r&nbsp;/var/www&quot;&nbsp;\<br/>
+&nbsp;&nbsp;&#8211;deactivate=&quot;cat&nbsp;/tmp/pid.file | xargs -ipid kill -TERM pid&quot; </dd>
 </dl>
 <h2>MENU</h2>
 <p> For an example on how to write a menu file,see<br/>

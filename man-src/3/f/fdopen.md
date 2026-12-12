@@ -42,8 +42,7 @@ FILE *freopen(const char *pathname, const char *mode, FILE *stream);
 <p> fseek(stream, 0, SEEK_END); </p>
 <p> The file descriptor associated with the stream is opened as if by a call to <code><a href="/docs/linux/man/2-open/">open</a></code>(2) with the following flags:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table BORDER>
 <tr VALIGN=top>
 <td><code>fopen() mode</code></td>
@@ -88,8 +87,7 @@ FILE *freopen(const char *pathname, const char *mode, FILE *stream);
 <p> The <code>freopen</code>() function opens the file whose name is the string pointed to by <i>pathname</i> and associates the stream pointed to by <i>stream</i> with it. The original stream (if it exists) is closed. The <i>mode</i> argument is used just as in the <code>fopen</code>() function. </p>
 <p> If the <i>pathname</i> argument is a null pointer, <code>freopen</code>() changes the mode of the stream to that specified in <i>mode</i>; that is, <code>freopen</code>() reopens the pathname that is associated with the stream. The specification for this behavior was added in the C99 standard, which says: </p>
 <dl>
-<dt>
-</dt><dd> In this case, the file descriptor associated with the stream need not be closed if the call to <code>freopen</code>() succeeds. It is implementation-defined which changes of mode are permitted (if any), and under what circumstances.</dd></dl>
+<dd> In this case, the file descriptor associated with the stream need not be closed if the call to <code>freopen</code>() succeeds. It is implementation-defined which changes of mode are permitted (if any), and under what circumstances.</dd></dl>
 <p> The primary use of the <code>freopen</code>() function is to change the file associated with a standard text stream (<i>stderr</i>, <i>stdin</i>, or <i>stdout</i>).</p>
 <h2>RETURN VALUE</h2>
 <p> Upon successful completion <code>fopen</code>(), <code>fdopen</code>(), and <code>freopen</code>() return a <i>FILE</i> pointer. Otherwise, NULL is returned and <i>errno</i> is set to indicate the error.</p>

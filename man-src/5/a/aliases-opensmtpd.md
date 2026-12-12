@@ -13,8 +13,7 @@ description: "aliases – aliases file for smtpd"
 <p> Within the file, Ql # is a comment delimiter; anything placed after it is discarded. The file consists of key/value mappings of the form: -filled -offset indent key: value1, value2, value3, &#8230; </p>
 <p> <i>key</i> is always folded to lowercase before alias lookups to ensure that there can be no ambiguity. The key is expanded to the corresponding values, which consist of one or more of the following:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>user</i></dt>
 <dd>A user on the host machine. The user must have a valid entry in the <code><a href="/docs/linux/man/5-passwd/">passwd</a></code>(5) database file.</dd>
 <dt><i>/path/to/file</i></dt>
@@ -32,8 +31,7 @@ description: "aliases – aliases file for smtpd"
 </dl>
 <h2>Files</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>/etc/opensmtpd/aliases</code></dt>
 <dd>Default <code>aliases</code> file.</dd></dl>
 </dl>

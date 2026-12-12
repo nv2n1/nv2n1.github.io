@@ -15,25 +15,25 @@ description: "saned – SANE network daemon"
 <h2>Options</h2>
 <p><code>saned</code> recognises the following options: </p>
 <dl>
-<dt><code>-a</code><i> [username]</i>, <code>&#8211;alone</code>[=<i>username]</i></dt>
+<dt><code>-a</code><i> [username]</i>, <code>--alone</code>[=<i>username]</i></dt>
 <dd>is equivalent to the combination of <code>-l -D -u</code> <i>username</i> options. However, <i>username</i> is optional and running user will only be set when specified. </dd>
-<dt><code>-u</code><i> username</i>, <code>&#8211;user</code>=<i>username</i></dt>
+<dt><code>-u</code><i> username</i>, <code>--user</code>=<i>username</i></dt>
 <dd>requests that <code>saned</code> drop root privileges and run as the user (and group) associated with <i>username</i> after binding. </dd>
-<dt><code>-b</code><i> address</i>, <code>&#8211;bind</code>=<i>address</i></dt>
+<dt><code>-b</code><i> address</i>, <code>--bind</code>=<i>address</i></dt>
 <dd>tells <code>saned</code> to bind to the <i>address</i> given. </dd>
-<dt><code>-p</code><i> port</i>, <code>&#8211;port=</code><i>port</i></dt>
+<dt><code>-p</code><i> port</i>, <code>--port=</code><i>port</i></dt>
 <dd>tells <code>saned</code> to listen on the <i>port</i> given. A value of 0 tells <code>saned</code> to pick an unused port. The default is the <code>sane-port (6566).</code> </dd>
-<dt><code>-l</code>, <code>&#8211;listen</code></dt>
+<dt><code>-l</code>, <code>--listen</code></dt>
 <dd>requests that <code>saned</code> run in standalone daemon mode. In this mode, <code>saned</code> will listen for incoming client connections; <code>inetd</code>(8) is not required for <code>saned</code> operations in this mode. </dd>
-<dt><code>-D</code>, <code>&#8211;daemonize</code></dt>
+<dt><code>-D</code>, <code>--daemonize</code></dt>
 <dd>will request <code>saned</code> to detach from the console and run in the background. </dd>
-<dt><code>-o</code>, <code>&#8211;once</code></dt>
+<dt><code>-o</code>, <code>--once</code></dt>
 <dd>requests that <code>saned</code> exits after the first client disconnects. This is useful for debugging. </dd>
-<dt><code>-d</code><i> n</i>, <code>&#8211;debug</code>=<i>n</i></dt>
+<dt><code>-d</code><i> n</i>, <code>--debug</code>=<i>n</i></dt>
 <dd>sets the level of <code>saned</code> debug output to <i>n</i>. When compiled with debugging enabled, this flag may be followed by a number to request more or less debug info. The larger the number, the more verbose the debug output. E.g., <code>-d128</code> will request output of all debug info. A level of 0 produces no output at all. The default value is 2. </dd>
-<dt><code>-e</code>, <code>&#8211;stderr</code></dt>
+<dt><code>-e</code>, <code>--stderr</code></dt>
 <dd>will divert <code>saned</code> debug output to stderr instead of the syslog default. </dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>displays a short help message.</dd></dl>
 <p> If <code>saned</code> is run from other programs such as <code>inetd</code>(8), <code><a href="/docs/linux/man/8-xinetd/">xinetd</a></code>(8) and <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1), check that program&#8217;s documentation on how to pass command-line options.</p>
 <h2>Configuration</h2>

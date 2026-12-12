@@ -4,6 +4,7 @@ name: "stdchi_squared_distributionn"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchi_squared_distributionn/"
+description: "std::chi_squared_distribution<RealType>::n - std::chi_squared_distribution<RealType>::n"
 ---
 
 std::chi_squared_distribution&lt;RealType&gt;::n - std::chi_squared_distribution&lt;RealType&gt;::n
@@ -23,5 +24,5 @@ The n distribution parameter.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets or sets the distribution parameter object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets or sets the distribution parameter object 
 param <i>(public member function)</i> 

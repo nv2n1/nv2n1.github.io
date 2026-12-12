@@ -33,7 +33,7 @@ description: "cggev.f –"
  generalized eigenvalues lambda(j) of (A,B) satisfies
  u(j)**H * A = lambda(j) * u(j)**H * B
  where u(j)**H is the conjugate-transpose of u(j).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>JOBVL</i> </dd>
@@ -120,7 +120,7 @@ description: "cggev.f –"
  correct for j=INFO+1,...,N.
  &gt; N: =N+1: other then QZ iteration failed in SHGEQZ,
  =N+2: error return from STGEVC.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

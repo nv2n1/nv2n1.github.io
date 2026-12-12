@@ -14,10 +14,10 @@ description: "sk98lin – Marvell/SysKonnect Gigabit Ethernet driver v6.21"
 <p><code>Note</code>: This obsolete driver was removed from the kernel in version 2.6.26. <code>sk98lin</code> is the Gigabit Ethernet driver for Marvell and SysKonnect network adapter cards. It supports SysKonnect SK-98xx/SK-95xx compliant Gigabit Ethernet Adapter and any Yukon compliant chipset. When loading the driver using insmod, parameters for the network adapter cards might be stated as a sequence of comma separated commands. If for instance two network adapters are installed and AutoNegotiation on Port A of the first adapter should be ON, but on the Port A of the second adapter switched OFF, one must enter: </p>
 <pre><code>insmod sk98lin.o AutoNeg_A=On,Off</code></pre>
 <p> After <code>sk98lin</code> is bound to one or more adapter cards and the <i>/proc</i> file system is mounted on your system, a dedicated statistics file will be created in folder <i>/proc/net/sk98lin</i> for all ports of the installed network adapter cards. Those files are named <i>eth[x]</i> whereas <i>x</i> is the number of the interface that has been assigned to a dedicated port by the system. If loading is finished, any desired IP address can be assigned to the respective <i>eth[x]</i> interface using the <code><a href="/docs/linux/man/8-ifconfig/">ifconfig</a></code>(8) command. This causes the adapter to connect to the Ethernet and to display a status message on the console saying &quot;ethx: network connection up using port y&quot; followed by the configured or detected connection parameters. The <code>sk98lin</code> also supports large frames (also called jumbo frames). Using jumbo frames can improve throughput tremendously when transferring large amounts of data. To enable large frames, the MTU (maximum transfer unit) size for an interface is to be set to a high value. The default MTU size is 1500 and can be changed up to 9000 (bytes). Setting the MTU size can be done when assigning the IP address to the interface or later by using the <code><a href="/docs/linux/man/8-ifconfig/">ifconfig</a></code>(8) command with the mtu parameter. If for instance eth0 needs an IP address and a large frame MTU size, the following two commands might be used:<br/>
-&nbsp;<wbr>ifconfig eth0 10.1.1.1<br/>
-&nbsp;<wbr>ifconfig eth0 mtu 9000 Those two commands might even be combined into one:<br/>
-&nbsp;<wbr>ifconfig eth0 10.1.1.1 mtu 9000 Note that large frames can be used only if permitted by your network infrastructure. This means, that any switch being used in your Ethernet must also support large frames. Quite some switches support large frames, but need to be configured to do so. Most of the times, their default setting is to support only standard frames with an MTU size of 1500 (bytes). In addition to the switches inside the network, all network adapters that are to be used must also be enabled regarding jumbo frames. If an adapter is not set to receive large frames it will simply drop them. Switching back to the standard Ethernet frame size can be done by using the <code><a href="/docs/linux/man/8-ifconfig/">ifconfig</a></code>(8) command again:<br/>
-&nbsp;<wbr>ifconfig eth0 mtu 1500 The Marvell/SysKonnect Gigabit Ethernet driver for Linux is able to support VLAN and Link Aggregation according to IEEE standards 802.1, 802.1q, and 802.3ad. Those features are available only after installation of open source modules which can be found on the Internet: <i>VLAN</i>:<br/>
+&nbsp;ifconfig eth0 10.1.1.1<br/>
+&nbsp;ifconfig eth0 mtu 9000 Those two commands might even be combined into one:<br/>
+&nbsp;ifconfig eth0 10.1.1.1 mtu 9000 Note that large frames can be used only if permitted by your network infrastructure. This means, that any switch being used in your Ethernet must also support large frames. Quite some switches support large frames, but need to be configured to do so. Most of the times, their default setting is to support only standard frames with an MTU size of 1500 (bytes). In addition to the switches inside the network, all network adapters that are to be used must also be enabled regarding jumbo frames. If an adapter is not set to receive large frames it will simply drop them. Switching back to the standard Ethernet frame size can be done by using the <code><a href="/docs/linux/man/8-ifconfig/">ifconfig</a></code>(8) command again:<br/>
+&nbsp;ifconfig eth0 mtu 1500 The Marvell/SysKonnect Gigabit Ethernet driver for Linux is able to support VLAN and Link Aggregation according to IEEE standards 802.1, 802.1q, and 802.3ad. Those features are available only after installation of open source modules which can be found on the Internet: <i>VLAN</i>:<br/>
  <i>Link</i> <i>Aggregation</i>:<br/>
  Note that Marvell/SysKonnect does not offer any support for these open source modules and does not take the responsibility for any kind of failures or problems arising when using these modules.</p>
 <h3>Parameters</h3>
@@ -51,13 +51,13 @@ no link partner is allowed to send PAUSE frames</code></pre>
 <p> Note that this parameter is ignored if AutoNeg_A is set to <i>Off</i>.</p>
 <dt><code>FlowCtrl_B=</code><i>i,j,&#8230;</i></dt>
 <dd>This parameter can be used to set the flow control capabilities the port reports during auto-negotiation. Possible values are: <i>Sym</i>, <i>SymOrRem</i>, <i>LocSend</i> or <i>None</i> whereas <i>SymOrRem</i> is the default. The different modes have the following meaning: <i>Sym</i> = Symmetric<br/>
-&nbsp;<wbr>both link partners are allowed to send PAUSE frames<br/>
+&nbsp;both link partners are allowed to send PAUSE frames<br/>
  <i>SymOrRem</i> = SymmetricOrRemote<br/>
-&nbsp;<wbr>both or only remote partner are allowed to send PAUSE frames<br/>
+&nbsp;both or only remote partner are allowed to send PAUSE frames<br/>
  <i>LocSend</i> = LocalSend<br/>
-&nbsp;<wbr>only local link partner is allowed to send PAUSE frames<br/>
+&nbsp;only local link partner is allowed to send PAUSE frames<br/>
  <i>None</i> = None<br/>
-&nbsp;<wbr>no link partner is allowed to send PAUSE frames<br/>
+&nbsp;no link partner is allowed to send PAUSE frames<br/>
  Note that this parameter is ignored if AutoNeg_B is set to <i>Off</i>.</dd>
 <dt><code>Role_A=</code><i>i,j,&#8230;</i></dt>
 <dd>This parameter is valid only for 1000Base-T adapter cards. For two 1000Base-T ports to communicate, one must take the role of the master (providing timing information), while the other must be the slave. Possible values are: <i>Auto</i>, <i>Master</i> or <i>Slave</i> whereas <i>Auto</i> is the default. Usually, the role of a port is negotiated between two ports during link establishment, but if that fails the port A of an adapter card can be forced to a specific setting with this parameter.</dd>
@@ -68,13 +68,13 @@ no link partner is allowed to send PAUSE frames</code></pre>
 <pre>ConType | DupCap AutoNeg FlowCtrl Role Speed
 --------+-------------------------------------------
 <i>Auto</i> | Both On SymOrRem Auto Auto
-<br>
+<br/>
 <i>100FD</i> | Full Off None Auto 100
-<br>
+<br/>
 <i>100HD</i> | Half Off None Auto 100
-<br>
+<br/>
 <i>10FD</i> | Full Off None Auto 10
-<br>
+<br/>
 <i>10HD</i> | Half Off None Auto 10</pre>
 <p>Stating any other port parameter together with this <i>ConType</i> parameter will result in a merged configuration of those settings. This is due to the fact, that the per-port parameters (e.g., <i>Speed_A</i>) have a higher priority than the combined variable <i>ConType</i>.</p>
 <dt><code>Moderation=</code><i>i,j,&#8230;</i></dt>

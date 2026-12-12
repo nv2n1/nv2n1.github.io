@@ -17,7 +17,7 @@ description: "npm-registry – The JavaScript Package Registry"
 <p>Yes! </p>
 <p> The easiest way is to replicate the couch database, and use the same (or similar) design doc to implement the APIs. </p>
 <p> If you set up continuous replication from the official CouchDB, and then set your internal CouchDB as the registry config, then you&#8217;ll be able to read any published packages, in addition to your private ones, and by default will only publish internally. </p>
-<p> If you then want to publish a package for the whole world to see, you can simply override the <code>&#8211;registry</code> option for that <code>publish</code> command.</p>
+<p> If you then want to publish a package for the whole world to see, you can simply override the <code>--registry</code> option for that <code>publish</code> command.</p>
 <h2>I don&#8217;t want my package published in the official registry. It&#8217;s private.</h2>
 <p>Set <code>&quot;private&quot;: true</code> in your package.json to prevent it from being published at all, or <code>&quot;publishConfig&quot;:{&quot;registry&quot;:&quot;<a rel="nofollow" href="http://my-internal-registry.local">http://my-internal-registry.local</a>&quot;}</code> to force it to be published only to your internal registry. </p>
 <p> See npm help 5 <code>package.json</code> for more info on what goes in the package.json file.</p>
@@ -39,5 +39,4 @@ description: "npm-registry – The JavaScript Package Registry"
 <dd>npm help 7 developers</dd>
 <dt>&bull;</dt>
 <dd>npm help 7 disputes</dd>
-<dd>
-</dd></dl>
+</dl>

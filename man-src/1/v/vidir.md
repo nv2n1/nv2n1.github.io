@@ -10,7 +10,7 @@ description: "vidir – edit directories and filenames"
 
 <p> vidir &#8211; edit directories and filenames </p>
 <h2>SYNOPSIS</h2>
-<p> <code>vidir</code> [<code>&#8211;verbose</code>] [<i>directory</i>|<i>file</i>|<code>&#8211;</code>]&#8230;</p>
+<p> <code>vidir</code> [<code>--verbose</code>] [<i>directory</i>|<i>file</i>|<code>--</code>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> <code>vidir</code> allows editing of directories and filenames in a text editor. If no <i>directory</i> is specified, the filenames of the current directory are edited. </p>
 <p> When editing a directory, each item in the directory will appear on its own numbered line. These numbers are how vidir keeps track of what items are changed. Delete lines to remove files from the directory, or edit filenames to rename files. You can also switch pairs of numbers to swap filenames. </p>
@@ -22,8 +22,7 @@ description: "vidir – edit directories and filenames"
 <h2>EXAMPLES</h2>
 <dl>
 <dt>vidir</dt>
-<dd>
-</dd><dt>vidir *.jpeg</dt>
+<dt>vidir *.jpeg</dt>
 <dd> Typical uses.</dd>
 <dt>find | vidir &#8211;</dt>
 <dd> Edit subdirectory contents too. To delete subdirectories, delete all their contents and the subdirectory itself in the editor.</dd>

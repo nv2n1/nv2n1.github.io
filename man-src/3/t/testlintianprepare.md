@@ -19,9 +19,8 @@ description: "Test::Lintian::Prepare — routines to prepare the work directorie
 <dt>filleval(SPEC_PATH, EVAL_PATH, TEST_SET, REBUILD)</dt>
 <dd>Populates a evaluation directory EVAL_PATH with data from the test located in SPEC_PATH. The optional parameter REBUILD forces a rebuild if true.</dd>
 <dt>combine_fields</dt>
-<dd>
-</dd><dt>fill_hash_from_hash</dt>
-<dd></dd></dl>
+<dt>fill_hash_from_hash</dt>
+</dl>
 <h2>Author</h2>
 <p>Originally written by Felix Lechner &lt;felix.lechner [at] lease-up.com&gt; for Lintian.</p>
 <h2>See Also</h2>

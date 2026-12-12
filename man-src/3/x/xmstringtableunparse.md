@@ -39,8 +39,7 @@ description: "XmStringTableUnparse — A convenience function that converts a ta
 <dt><i>parse_model</i></dt>
 <dd>Specifies which non-text components to be considered in matching in <i>parse_table</i>. Possible values are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmOUTPUT_ALL</code></dt>
 <dd>Puts out all matching components.</dd>
 <dt><code>XmOUTPUT_BETWEEN</code></dt>

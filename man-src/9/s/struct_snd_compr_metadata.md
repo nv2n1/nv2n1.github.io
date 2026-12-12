@@ -4,6 +4,7 @@ name: "struct_snd_compr_metadata"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_snd_compr_metadata/"
+description: "struct_snd_compr_metadata - compressed stream metadata"
 ---
 
 struct_snd_compr_metadata - compressed stream metadata

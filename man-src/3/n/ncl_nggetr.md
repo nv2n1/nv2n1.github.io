@@ -4,6 +4,7 @@ name: "ncl_nggetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nggetr/"
+description: "NGGETR - Gets the current real value of an internal parameter of Ngmisc of type REAL. See the ngmisc_params man page for a complete list of all the Ngmisc..."
 ---
 
 <pre><code>NGGETR -

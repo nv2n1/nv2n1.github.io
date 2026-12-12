@@ -4,6 +4,7 @@ name: "ncl_stream"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_stream/"
+description: "STREAM - Plots a streamline representation of field flow data, based on conditions established by STINIT and the current values of a set of user-modifiable..."
 ---
 
 STREAM - Plots a streamline representation of field flow data, based on conditions established by STINIT and the current values of a set of user-modifiable internal parameters associated with the Streamlines utility.
@@ -18,11 +19,11 @@ CALL STREAM (U,V,P,IAM,STUMSL,WRK)
 
  void c_stream(float *u, float *v, float *p, int *iam, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int&nbsp;<wbr>(*stumsl_)(&nbsp;<wbr>float&nbsp;<wbr>*xcs, float&nbsp;<wbr>*ycs,&nbsp;<wbr> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;(*stumsl_)(&nbsp;float&nbsp;*xcs, float&nbsp;*ycs,&nbsp; 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int&nbsp;<wbr>*ncs, int&nbsp;<wbr>*iai, int&nbsp;<wbr>*iag, int&nbsp;<wbr>*nai),&nbsp;<wbr> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;*ncs, int&nbsp;*iai, int&nbsp;*iag, int&nbsp;*nai),&nbsp; 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>float&nbsp;<wbr>*wrk)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float&nbsp;*wrk)
 
 <h2>Description</h2>
 

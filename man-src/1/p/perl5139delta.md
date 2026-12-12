@@ -5,6 +5,7 @@ name: "perl5139delta"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perl5139delta/"
+description: "perl5139delta - what is new for perl v5.13.9"
 ---
 
 perl5139delta - what is new for perl v5.13.9 
@@ -210,8 +211,7 @@ perl5139delta - what is new for perl v5.13.9
 
 <dl>
 <dt>Cygwin
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt>&bull;
 </dt><dd> Updated MakeMaker to build man pages on cygwin.

@@ -38,7 +38,7 @@ description: "rmic – The Java RMI Compiler"
 <code>% rmic -d /java/classes foo.MyClass</code>
 </pre>
 <p> would place the stub and skeleton classes derived from <i>MyClass</i> into the directory <i>/java/classes/foo</i>. If the <i>-d</i> option is not specified, the default behavior is as if <i>&quot;-d .&quot;</i> were specified: the package hierarchy of the target class is created in the current directory, and stub/tie/skeleton files are placed within it. (Note that in some previous versions of <code>rmic</code>, if <i>-d</i> was not specified, then the package hierarchy was <i>not</i> created, and all of the output files were placed directly in the current directory.)<br/>
- &nbsp;<wbr></p>
+ &nbsp;</p>
 <dt>-extdirs path</dt>
 <dd> Overrides location of installed extensions</dd>
 <dt>-g</dt>
@@ -52,10 +52,10 @@ description: "rmic – The Java RMI Compiler"
 <dd> Forces re-generation even when existing stubs/ties/IDL are newer than the input class.</dd>
 <dt>-factory</dt>
 <dd> Uses factory keyword in generated IDL.</dd>
-<dt>-idlModule&nbsp;<wbr> fromJavaPackage[.class]&nbsp;<wbr> toIDLModule</dt>
-<dd> Specifies IDLEntity package mapping. For example:&nbsp;<wbr> <i>-idlModule foo.bar my::real::idlmod</i>.</dd>
-<dt>-idlFile&nbsp;<wbr> fromJavaPackage[.class]&nbsp;<wbr> toIDLFile</dt>
-<dd> Specifies IDLEntity file mapping. For example:&nbsp;<wbr> <i>-idlFile test.pkg.X TEST16.idl</i>.&nbsp;<wbr></dd></dl>
+<dt>-idlModule&nbsp; fromJavaPackage[.class]&nbsp; toIDLModule</dt>
+<dd> Specifies IDLEntity package mapping. For example:&nbsp; <i>-idlModule foo.bar my::real::idlmod</i>.</dd>
+<dt>-idlFile&nbsp; fromJavaPackage[.class]&nbsp; toIDLFile</dt>
+<dd> Specifies IDLEntity file mapping. For example:&nbsp; <i>-idlFile test.pkg.X TEST16.idl</i>.&nbsp;</dd></dl>
 </dl>
 <dt>-iiop</dt>
 <dd> Causes <i>rmic</i> to generate IIOP stub and tie classes, rather than JRMP stub and skeleton classes. A stub class is a local proxy for a remote object and is used by clients to send calls to a server. Each remote interface requires a stub class, which implements that remote interface. A client&#8217;s reference to a remote object is actually a reference to a stub. Tie classes are used on the server side to process incoming calls, and dispatch the calls to the proper implementation class. Each implementation class requires a tie class. </dd>
@@ -101,4 +101,4 @@ _&lt;interfaceName&gt;_tie.class</code>
 </dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-java/">java</a>(1), <a href="/docs/linux/man/1-javac/">javac</a>(1), <i>CLASSPATH</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/tools/index.html#classpath">http://docs.oracle.com/javase/7/docs/technotes/tools/index.html#classpath</a> </p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

@@ -4,6 +4,7 @@ name: "stdptr_fun"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdptr_fun/"
+description: "std::ptr_fun - std::ptr_fun"
 ---
 
 std::ptr_fun - std::ptr_fun
@@ -57,4 +58,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Hll, wrld!
+&nbsp;&nbsp;Hll, wrld!

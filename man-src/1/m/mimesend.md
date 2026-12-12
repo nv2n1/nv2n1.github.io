@@ -5,6 +5,7 @@ name: "mimesend"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mimesend/"
+description: "mimesend - send files via MIME mail, from the command line"
 ---
 
 mimesend - send files via MIME mail, from the command line 

@@ -18,65 +18,65 @@ description: "obexftp – Mobile Equipment file transfer tool"
 <p> The ordering of options is important. Every command will use the most recent device set. Every file without command switch will apply to the command given most recent. See <code>EXAMPLES</code></p>
 <h3>TRANSPORT OPTIONS</h3>
 <dl>
-<dt><code>-i</code>, <code>&#8211;irda</code></dt>
+<dt><code>-i</code>, <code>--irda</code></dt>
 <dd> Connect using the IrDA protocol. This is the default.</dd>
-<dt><code>-b</code> <i>device</i>, <code>&#8211;bluetooth</code> <i>device</i></dt>
+<dt><code>-b</code> <i>device</i>, <code>--bluetooth</code> <i>device</i></dt>
 <dd> Connect to this bluetooth device. If the device is not given the first device found will be used.</dd>
-<dt><code>-B</code> <i>number</i>, <code>&#8211;channel</code> <i>number</i></dt>
+<dt><code>-B</code> <i>number</i>, <code>--channel</code> <i>number</i></dt>
 <dd> Use this bluetooth channel when connecting. The channel will be discoverd automatically if this option is not used.</dd>
-<dt><code>-d</code> <i>no/address</i>, <code>&#8211;hci</code> <i>no/address</i></dt>
+<dt><code>-d</code> <i>no/address</i>, <code>--hci</code> <i>no/address</i></dt>
 <dd> Use the bluetooth device referenced by number or address as source device for the connection.</dd>
-<dt><code>-u</code> <i>intf no</i>, <code>&#8211;usb</code> <i>intf no</i></dt>
+<dt><code>-u</code> <i>intf no</i>, <code>--usb</code> <i>intf no</i></dt>
 <dd> Connect to this usb interface or list all available usb interfaces.</dd>
-<dt><code>-t</code> <i>device</i>, <code>&#8211;tty</code> <i>device</i></dt>
+<dt><code>-t</code> <i>device</i>, <code>--tty</code> <i>device</i></dt>
 <dd> Connect to this tty device.</dd>
-<dt><code>-n</code> <i>host</i>, <code>&#8211;network</code> <i>host</i></dt>
+<dt><code>-n</code> <i>host</i>, <code>--network</code> <i>host</i></dt>
 <dd> Connect to this network host.</dd></dl>
 <h3>COMPATIBILITY OPTIONS</h3>
 <dl>
-<dt><code>-U</code> <i>uuid</i>, <code>&#8211;uuid</code> <i>uuid</i></dt>
+<dt><code>-U</code> <i>uuid</i>, <code>--uuid</code> <i>uuid</i></dt>
 <dd> Select the UUID to connect with. Recognized values are currently &quot;none&quot; needed by some Nokia mobile devices, &quot;FBS&quot; (default) for the normal file browsing service, &quot;IRMC&quot; for IRMC synchronisation and &quot;S45&quot; when connecting to a Siemens Mobile phone via cable or &quot;SHARP&quot; for PCSOFTWARE UUID with Sharp devices.</dd>
-<dt><code>-H</code>, <code>&#8211;noconn</code></dt>
+<dt><code>-H</code>, <code>--noconn</code></dt>
 <dd> Suppress connection IDs (i.e. send no connection header to the mobile).</dd>
-<dt><code>-S</code>, <code>&#8211;nopath</code></dt>
-<dd> Don&#8217;t use &quot;setpath&quot; commands (i.e. send the whole path as filename to the mobile). Can be used together with <code>&#8211;noconn</code> and <code>&#8211;uuid none</code> to send an OBEX-PUSH.</dd></dl>
+<dt><code>-S</code>, <code>--nopath</code></dt>
+<dd> Don&#8217;t use &quot;setpath&quot; commands (i.e. send the whole path as filename to the mobile). Can be used together with <code>--noconn</code> and <code>--uuid none</code> to send an OBEX-PUSH.</dd></dl>
 <h3>SETTING THE FILE PATH</h3>
 <dl>
-<dt><code>-c</code> <i>folder</i>, <code>&#8211;chdir</code> <i>folder</i></dt>
+<dt><code>-c</code> <i>folder</i>, <code>--chdir</code> <i>folder</i></dt>
 <dd> Set the mobiles current working directory.</dd>
-<dt><code>-C</code> <i>folder</i>, <code>&#8211;mkdir</code> <i>folder</i></dt>
+<dt><code>-C</code> <i>folder</i>, <code>--mkdir</code> <i>folder</i></dt>
 <dd> Set the mobiles current working directory. The folder will be created if it doesn&#8217;t exist.</dd>
-<dt><code>-l</code> <i>folder</i>, <code>&#8211;list</code> <i>folder</i></dt>
+<dt><code>-l</code> <i>folder</i>, <code>--list</code> <i>folder</i></dt>
 <dd> List a folder.</dd></dl>
 <h3>SENDING AND RETRIEVING FILES</h3>
 <dl>
-<dt><code>-o</code> <i>path</i>, <code>&#8211;output</code> <i>path</i></dt>
-<dd> Specify the target file name, overriding the implicit local name from <code>&#8211;get</code> or the implicit remote name from <code>&#8211;put</code></dd>
-<dt><code>-g</code> <i>source</i>, <code>&#8211;get</code> <i>source</i></dt>
+<dt><code>-o</code> <i>path</i>, <code>--output</code> <i>path</i></dt>
+<dd> Specify the target file name, overriding the implicit local name from <code>--get</code> or the implicit remote name from <code>--put</code></dd>
+<dt><code>-g</code> <i>source</i>, <code>--get</code> <i>source</i></dt>
 <dd> Retrieve files from mobile.</dd>
-<dt><code>-G</code> <i>source</i>, <code>&#8211;getdelete</code> <i>source</i></dt>
+<dt><code>-G</code> <i>source</i>, <code>--getdelete</code> <i>source</i></dt>
 <dd> Retrieve files from mobile and delete them on the mobile</dd>
-<dt><code>-p</code> <i>source</i>, <code>&#8211;put</code> <i>source</i></dt>
+<dt><code>-p</code> <i>source</i>, <code>--put</code> <i>source</i></dt>
 <dd> Send files to the mobile.</dd>
-<dt><code>-k</code> <i>source</i>, <code>&#8211;delete</code> <i>source</i></dt>
+<dt><code>-k</code> <i>source</i>, <code>--delete</code> <i>source</i></dt>
 <dd> Delete files from the mobile.</dd></dl>
 <h3>EXPERIMENTAL EXTRAS</h3>
 <dl>
-<dt><code>-X</code>, <code>&#8211;capability</code></dt>
+<dt><code>-X</code>, <code>--capability</code></dt>
 <dd> Retrieve the capability object from the mobile (if available).</dd>
-<dt><code>-Y</code>, <code>&#8211;probe</code></dt>
+<dt><code>-Y</code>, <code>--probe</code></dt>
 <dd> Probe and report device characteristics</dd>
-<dt><code>-x</code>, <code>&#8211;info</code></dt>
+<dt><code>-x</code>, <code>--info</code></dt>
 <dd> Retrieve misc infos from mobile. I.e. memory size and free memory. Siemens specific for now.</dd>
-<dt><code>-m</code> <i>src</i> <i>dest</i>, <code>&#8211;move</code> <i>src</i> <i>dest</i></dt>
+<dt><code>-m</code> <i>src</i> <i>dest</i>, <code>--move</code> <i>src</i> <i>dest</i></dt>
 <dd> Move (rename) files on the mobile. Siemens specific for now.</dd></dl>
 <h3>VERSION INFORMATION AND HELP</h3>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Be verbose and give some additional infos.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print version string and exit.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code>, <code>&#8211;usage</code></dt>
+<dt><code>-h</code>, <code>--help</code>, <code>--usage</code></dt>
 <dd> Print short usage instructions.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
@@ -91,7 +91,7 @@ description: "obexftp – Mobile Equipment file transfer tool"
 <dt>And also IrComm (serial port over IrDA)</dt>
 <dd> <code>obexftp -t /dev/ircomm0 -c foo -p bar</code></dd>
 <dt>To send the file bar using plain OBEX PUSH</dt>
-<dd> <code>obexftp &#8211;bluetooth &#8211;nopath &#8211;noconn &#8211;uuid none &#8211;put bar</code></dd></dl>
+<dd> <code>obexftp --bluetooth --nopath --noconn --uuid none --put bar</code></dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-obexftpd/">obexftpd</a>(1), openobex(3), obexftp(3), multicobex(3), libbfb(3).</p>
 <h2>BUGS</h2>

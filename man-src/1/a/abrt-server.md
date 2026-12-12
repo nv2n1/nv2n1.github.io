@@ -5,6 +5,7 @@ name: "abrt-server"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-server/"
+description: "abrt-server - Unix socket for ABRT."
 ---
 
 abrt-server - Unix socket for ABRT. 
@@ -27,26 +28,22 @@ abrt-server - Unix socket for ABRT.
 
  -u UID
 <dl>
-<dt>
-</dt><dd> Use UID as client uid</dd></dl>
+<dd> Use UID as client uid</dd></dl>
  
 
  -s
 <dl>
-<dt>
-</dt><dd> Log to system log.</dd></dl>
+<dd> Log to system log.</dd></dl>
  
 
  -p
 <dl>
-<dt>
-</dt><dd> Add program names to log.</dd></dl>
+<dd> Add program names to log.</dd></dl>
  
 
  -v
 <dl>
-<dt>
-</dt><dd> Log more detailed debugging information.</dd></dl>
+<dd> Log more detailed debugging information.</dd></dl>
 
 <h2>PROTOCOL</h2>
 
@@ -57,8 +54,7 @@ abrt-server - Unix socket for ABRT.
  Providing data (writting data to the socket): 
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 -&gt;"POST / HTTP/1.1\r\n"
     -&gt;"\r\n"
     -&gt;"type=string\0" string,
@@ -78,8 +74,7 @@ abrt-server - Unix socket for ABRT.
  Deleting problem directory: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 -&gt; &quot;DELETE &lt;directory_name&gt; HTTP/1.1\r\n&quot;
 -&gt; &quot;\r\n&quot;
 -&gt; (close writing half of the socket)
@@ -92,5 +87,4 @@ abrt-server - Unix socket for ABRT.
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

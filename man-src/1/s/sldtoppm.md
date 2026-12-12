@@ -46,8 +46,7 @@ description: "sldtoppm – convert an AutoCAD slide file into a portable pixmap"
 <p> AutoCAD Reference Manual: <i>Slide File Format</i>, <code><a href="/docs/linux/man/1-pnmscale/">pnmscale</a></code>(1), <code><a href="/docs/linux/man/5-ppm/">ppm</a></code>(5)</p>
 <h2>AUTHOR</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 John Walker
 Autodesk SA

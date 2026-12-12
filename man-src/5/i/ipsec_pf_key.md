@@ -85,7 +85,7 @@ description: "ipsec_pf_key – lists PF_KEY sockets registered with KLIPS"
 <h2>Examples</h2>
 <p><code>c3b8c140 3553 0 c0599818 c05997fc 0 0 0 0 1 0 15 0 2 0 0 0 65535 0.103232 00000000 00000003 01</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> shows that there is one pf_key socket set up that starts at <code>c3b8c140</code>, whose owning process has PID 3553, the socket is not dead, its wait queue is at <code>c0599818</code>, whose owning socket is at <code>c05997fc</code>, with no other sockets in the chain, no errors, no destructor, it is a reused socket which has not been zapped, from protocol family 15 (PF_KEY), local port number 0, protocol socket version 2, no memory allocated to transmit, receive or option queues, a send buffer of almost <code>64kB</code>, a timestamp of 0.103232, no flags set, type 3, in state 1.</p>
 <h2>Files</h2>
 <p>/proc/net/pf_key</p>

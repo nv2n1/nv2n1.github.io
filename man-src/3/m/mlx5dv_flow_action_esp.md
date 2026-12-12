@@ -4,6 +4,7 @@ name: "mlx5dv_flow_action_esp"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_flow_action_esp/"
+description: "mlx5dv_flow_action_esp - Flow action esp for mlx5 provider"
 ---
 
 mlx5dv_flow_action_esp - Flow action esp for mlx5 provider 

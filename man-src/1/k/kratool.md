@@ -135,15 +135,15 @@ createTimestamp: 20110122021010Z
 modifyTimestamp: 20110122021010Z
 nsUniqueId: b2891805-1dd111b2-a6d7e85f-2c2f0000
 If a field /fIshould/fP be edited — meaning, the tool can update the record ID number or rename the entry — then the value is set to true in the configuration file. For example, this configuration updates the CN, DN, ID number, last modified date, and associated entry notes for all CA enrollment requests:
-</dd><dl><dt></dt><dd>kratool.ldif.caEnrollmentRequest.cn=true
+</dd><dl><dd>kratool.ldif.caEnrollmentRequest.cn=true
 kratool.ldif.caEnrollmentRequest.dateOfModify=true
 kratool.ldif.caEnrollmentRequest.dn=true
 kratool.ldif.caEnrollmentRequest.extdata.keyRecord=true
 kratool.ldif.caEnrollmentRequest.extdata.requestNotes=true
 kratool.ldif.caEnrollmentRequest.requestId=true
-</dd><dl><dt></dt><dd>kratool.ldif.caEnrollmentRequest.dateOfModify=false
+</dd><dl><dd>kratool.ldif.caEnrollmentRequest.dateOfModify=false
 Key enrollments, records, and requests all have an optional notes attribute where administrators can enter notes about the process. When the KRATool runs, it appends a note to that attribute or adds the attribute with information about the tool running, what operations were performed, and a timestamp:
-</dd><dt></dt><dd>extdata-requestnotes: [20110701150056Z]: REWRAPPED the 'existing DES3 symmetric session key' with the '2048-bit RSA public key' obtained from the target storage certificate + APPENDED ID offset '100000000000' + RENAMED source KRA naming context 'alpha.example.com-pki-kra' to target KRA naming context 'omega.example.com-pki-kra' + PROCESSED requests and key records ONLY!
+</dd><dd>extdata-requestnotes: [20110701150056Z]: REWRAPPED the 'existing DES3 symmetric session key' with the '2048-bit RSA public key' obtained from the target storage certificate + APPENDED ID offset '100000000000' + RENAMED source KRA naming context 'alpha.example.com-pki-kra' to target KRA naming context 'omega.example.com-pki-kra' + PROCESSED requests and key records ONLY!
 This information is very useful for both audit and maintenance of the KRA, so it is beneficial to keep the extdata.requestNotes parameter for all of the key record types set to true.
 </dd><dt><code>IMPORTANT:</code></dt><dd>Every parameter line in the default <code>kratool.cfg</code> must be present in the <i>.cfg</i> file used when the tool is invoked. No line can be omitted and every line must have a valid value (true or false). If the file is not properly formatted, the KRATool will fail.
 </dd></dl>

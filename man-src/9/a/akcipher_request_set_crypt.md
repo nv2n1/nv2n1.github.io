@@ -13,8 +13,7 @@ description: "akcipher_request_set_crypt – Sets request parameters"
 <h2>Arguments</h2>
 <p><i>req</i></p>
 <dl>
-<dd>
-</dd><dd>public key request</dd></dl>
+<dd>public key request</dd></dl>
 <p> <i>src</i></p>
 <dl>
 <dd>ptr to input scatter list</dd></dl>

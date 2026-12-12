@@ -16,7 +16,7 @@ typedef struct {
  int <i>errorLine</i>;
 } Tcl_Interp;
 typedef void Tcl_FreeProc(char *<i>blockPtr</i>);
-<br>
+<br/>
 <hr></pre>
 <h2>Description</h2>
 <p>The <code>Tcl_CreateInterp</code> procedure returns a pointer to a Tcl_Interp structure. This pointer is then passed into other Tcl procedures to process commands in the interpreter and perform other operations on the interpreter. Interpreter structures contain many fields that are used by Tcl, but only three that may be accessed by clients: <i>result</i>, <i>freeProc</i>, and <i>errorLine</i>. </p>

@@ -16,83 +16,83 @@ description: "lstopo, lstopo-no-graphics, hwloc-ls – Show the topology of the 
 <p> Note that <a href="/docs/linux/man/7-hwloc/">hwloc</a>(7) provides a detailed explanation of the hwloc system; it should be read before reading this man page</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;of</code> &lt;format&gt;, <code>&#8211;output-format</code> &lt;format&gt;</dt>
+<dt><code>--of</code> &lt;format&gt;, <code>--output-format</code> &lt;format&gt;</dt>
 <dd> Enforce the output in the given format. See the OUTPUT FORMATS section below.</dd>
-<dt><code>-i</code> &lt;file&gt;, <code>&#8211;input</code> &lt;file&gt;</dt>
+<dt><code>-i</code> &lt;file&gt;, <code>--input</code> &lt;file&gt;</dt>
 <dd> Read topology from XML file &lt;file&gt; (instead of discovering the topology on the local machine). If &lt;file&gt; is &quot;-&quot;, the standard input is used. XML support must have been compiled in to hwloc for this option to be usable.</dd>
-<dt><code>-i</code> &lt;directory&gt;, <code>&#8211;input</code> &lt;directory&gt;</dt>
+<dt><code>-i</code> &lt;directory&gt;, <code>--input</code> &lt;directory&gt;</dt>
 <dd> Read topology from the chroot specified by &lt;directory&gt; (instead of discovering the topology on the local machine). This option is generally only available on Linux. The chroot was usually created by gathering another machine topology with hwloc-gather-topology.</dd>
-<dt><code>-i</code> &lt;specification&gt;, <code>&#8211;input</code> &lt;specification&gt;</dt>
+<dt><code>-i</code> &lt;specification&gt;, <code>--input</code> &lt;specification&gt;</dt>
 <dd> Simulate a fake hierarchy (instead of discovering the topology on the local machine). If &lt;specification&gt; is &quot;node:2 pu:3&quot;, the topology will contain two NUMA nodes with 3 processing units in each of them. The &lt;specification&gt; string must end with a number of PUs.</dd>
-<dt><code>&#8211;if</code> &lt;format&gt;, <code>&#8211;input-format</code> &lt;format&gt;</dt>
+<dt><code>--if</code> &lt;format&gt;, <code>--input-format</code> &lt;format&gt;</dt>
 <dd> Enforce the input in the given format, among <code>xml</code>, <code>fsroot</code> and <code>synthetic</code>.</dd>
-<dt><code>&#8211;export-synthetic-flags</code> &lt;flags&gt;</dt>
+<dt><code>--export-synthetic-flags</code> &lt;flags&gt;</dt>
 <dd> Enforce flags when exporting to the synthetic format. These flags are passed to <i>hwloc_topology_export_synthetic()</i>. A value of 2 reverts to the format of hwloc v1.9. A value of 3 reverts to the original minimalistic format (before v1.9).</dd>
-<dt><code>-v</code> <code>&#8211;verbose</code></dt>
+<dt><code>-v</code> <code>--verbose</code></dt>
 <dd> Include additional detail. The hwloc-info tool may be used to display even more information about specific objects.</dd>
-<dt><code>-s</code> <code>&#8211;silent</code></dt>
+<dt><code>-s</code> <code>--silent</code></dt>
 <dd> Reduce the amount of details to show.</dd>
-<dt><code>-f</code> <code>&#8211;force</code></dt>
+<dt><code>-f</code> <code>--force</code></dt>
 <dd> If the destination file already exists, overwrite it.</dd>
-<dt><code>-l</code> <code>&#8211;logical</code></dt>
+<dt><code>-l</code> <code>--logical</code></dt>
 <dd> Display hwloc logical indexes instead of physical/OS indexes (default for console output). These indexes are prefixed with &quot;L#&quot;. The physical indexes of some objects (PU and Node by default, all objects if verbose) will appear as object attribute &quot;P#&#8230;&quot;.</dd>
-<dt><code>-p</code> <code>&#8211;physical</code></dt>
+<dt><code>-p</code> <code>--physical</code></dt>
 <dd> Display OS/physical indexes instead of hwloc logical indexes (default for graphical output). These indexes are prefixed with &quot;P#&quot; instead of &quot;L#&quot; in the console output.</dd>
-<dt><code>-c</code> <code>&#8211;cpuset</code></dt>
+<dt><code>-c</code> <code>--cpuset</code></dt>
 <dd> Display the cpuset of each object.</dd>
-<dt><code>-C</code> <code>&#8211;cpuset-only</code></dt>
+<dt><code>-C</code> <code>--cpuset-only</code></dt>
 <dd> Only display the cpuset of each object; do not display anything else about the object.</dd>
-<dt><code>&#8211;taskset</code></dt>
-<dd> Show CPU set strings in the format recognized by the taskset command-line program instead of hwloc-specific CPU set string format. This option should be combined with <code>&#8211;cpuset</code> or <code>&#8211;cpuset-only</code>, otherwise it will imply <code>&#8211;cpuset</code>.</dd>
-<dt><code>&#8211;only</code> &lt;type&gt;</dt>
+<dt><code>--taskset</code></dt>
+<dd> Show CPU set strings in the format recognized by the taskset command-line program instead of hwloc-specific CPU set string format. This option should be combined with <code>--cpuset</code> or <code>--cpuset-only</code>, otherwise it will imply <code>--cpuset</code>.</dd>
+<dt><code>--only</code> &lt;type&gt;</dt>
 <dd> Only show objects of the given type in the textual output.</dd>
-<dt><code>&#8211;ignore</code> &lt;type&gt;</dt>
+<dt><code>--ignore</code> &lt;type&gt;</dt>
 <dd> Ignore all objects of type &lt;type&gt; in the topology. hwloc supports ignoring any type except PUs and I/O devices. However lstopo still offers PU ignoring by hiding PU objects in the graphical and textual outputs. Note that PU may not be ignored in the XML output. Note also that the top-level object type cannot be ignored (usually Machine or System).</dd>
-<dt><code>&#8211;no-caches</code></dt>
+<dt><code>--no-caches</code></dt>
 <dd> Do not show caches.</dd>
-<dt><code>&#8211;no-useless-caches</code></dt>
+<dt><code>--no-useless-caches</code></dt>
 <dd> Do not show caches which do not have a hierarchical impact. This calls hwloc_topology_ignore_type_keep_structure() for cache objects.</dd>
-<dt><code>&#8211;no-icaches</code></dt>
+<dt><code>--no-icaches</code></dt>
 <dd> Do not show Instruction caches, only Data and Unified caches are displayed.</dd>
-<dt><code>&#8211;whole-system</code></dt>
+<dt><code>--whole-system</code></dt>
 <dd> Do not consider administration limitations.</dd>
-<dt><code>&#8211;merge</code></dt>
+<dt><code>--merge</code></dt>
 <dd> Do not show levels that do not have a hierarchical impact. This calls hwloc_topology_ignore_all_keep_structure().</dd>
-<dt><code>&#8211;no-collapse</code></dt>
+<dt><code>--no-collapse</code></dt>
 <dd> Do not collapse identical PCI devices. By default, identical sibling PCI devices (such as many virtual functions inside a single physical device) are collapsed.</dd>
-<dt><code>&#8211;restrict</code> &lt;cpuset&gt;</dt>
+<dt><code>--restrict</code> &lt;cpuset&gt;</dt>
 <dd> Restrict the topology to the given cpuset.</dd>
-<dt><code>&#8211;restrict</code> binding</dt>
-<dd> Restrict the topology to the current process binding. This option requires the use of the actual current machine topology (or any other topology with <code>&#8211;thissystem</code> or with HWLOC_THISSYSTEM set to 1 in the environment).</dd>
-<dt><code>&#8211;restrict-flags</code> &lt;flags&gt;</dt>
+<dt><code>--restrict</code> binding</dt>
+<dd> Restrict the topology to the current process binding. This option requires the use of the actual current machine topology (or any other topology with <code>--thissystem</code> or with HWLOC_THISSYSTEM set to 1 in the environment).</dd>
+<dt><code>--restrict-flags</code> &lt;flags&gt;</dt>
 <dd> Enforce flags when restricting the topology. The default is <code>0</code>. These flags are passed to <i>hwloc_topology_restrict()</i>.</dd>
-<dt><code>&#8211;no-io</dt>
+<dt><code>--no-io</dt>
 <dd> Do not show any I/O device or bridge. By default, common devices (GPUs, NICs, block devices, &#8230;) and interesting bridges are shown.</dd>
-<dt>&#8211;no-bridges</dt>
+<dt>--no-bridges</dt>
 <dd> Do not show any I/O bridge except hostbridges. By default, common devices (GPUs, NICs, block devices, &#8230;) and interesting bridges are shown.</dd>
-<dt>&#8211;whole-io</dt>
+<dt>--whole-io</dt>
 <dd> Show all I/O devices and bridges. By default, only common devices (GPUs, NICs, block devices, &#8230;) and interesting bridges are shown.</dd>
-<dt>&#8211;thissystem</code></dt>
-<dd> Assume that the selected backend provides the topology for the system on which we are running. This is useful when using <code>&#8211;restrict</code> binding and loading a custom topology such as an XML file.</dd>
-<dt><code>&#8211;pid</code> &lt;pid&gt;</dt>
+<dt>--thissystem</code></dt>
+<dd> Assume that the selected backend provides the topology for the system on which we are running. This is useful when using <code>--restrict</code> binding and loading a custom topology such as an XML file.</dd>
+<dt><code>--pid</code> &lt;pid&gt;</dt>
 <dd> Detect topology as seen by process &lt;pid&gt;, i.e. as if process &lt;pid&gt; did the discovery itself. Note that this can for instance change the set of allowed processors. Also show this process current CPU binding by marking the corresponding PUs (in Green in the graphical output, see the COLORS section below, or by appending <i>(binding)</i> to the verbose text output). If 0 is given as pid, the current binding for the lstopo process will be shown.</dd>
-<dt><code>&#8211;ps</code> <code>&#8211;top</code></dt>
+<dt><code>--ps</code> <code>--top</code></dt>
 <dd> Show existing processes as misc objects in the output. To avoid uselessly cluttering the output, only processes that are restricted to some part of the machine are shown. On Linux, kernel threads are not shown. If many processes appear, the output may become hard to read anyway, making the hwloc-ps program more practical.</dd>
-<dt><code>&#8211;fontsize</code> &lt;size&gt;</dt>
+<dt><code>--fontsize</code> &lt;size&gt;</dt>
 <dd> Set size of text font.</dd>
-<dt><code>&#8211;gridsize</code> &lt;size&gt;</dt>
+<dt><code>--gridsize</code> &lt;size&gt;</dt>
 <dd> Set size of margin between elements.</dd>
-<dt><code>&#8211;horiz</code>, <code>&#8211;horiz</code>=&lt;type1,&#8230;&gt;</dt>
+<dt><code>--horiz</code>, <code>--horiz</code>=&lt;type1,&#8230;&gt;</dt>
 <dd> Horizontal graphical layout instead of nearly 4/3 ratio. If a comma-separated list of types is given, the layout only applies to the corresponding containers.</dd>
-<dt><code>&#8211;vert</code>, <code>&#8211;vert</code>=&lt;type1,&#8230;&gt;</dt>
+<dt><code>--vert</code>, <code>--vert</code>=&lt;type1,&#8230;&gt;</dt>
 <dd> Vertical graphical layout instead of nearly 4/3 ratio. If a comma-separated list of types is given, the layout only applies to the corresponding containers.</dd>
-<dt><code>&#8211;rect</code>, <code>&#8211;rect</code>=&lt;type1,&#8230;&gt;</dt>
+<dt><code>--rect</code>, <code>--rect</code>=&lt;type1,&#8230;&gt;</dt>
 <dd> Rectangular graphical layout with nearly 4/3 ratio, including when placing NUMA nodes. If a comma-separated list of types is given, the layout only applies to the corresponding containers.</dd>
-<dt><code>&#8211;no-legend</code></dt>
+<dt><code>--no-legend</code></dt>
 <dd> Remove the text legend at the bottom.</dd>
-<dt><code>&#8211;append-legend &lt;line&gt;</dt>
+<dt><code>--append-legend &lt;line&gt;</dt>
 <dd> Append the line of text to the bottom of the legend in graphical mode. If the line is too long, it will be truncated in the output. If adding multiple lines, each line should be given separately by passing this option multiple times.</dd>
-<dt>&#8211;version</code></dt>
+<dt>--version</code></dt>
 <dd> Report version and exit.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> lstopo and lstopo-no-graphics are capable of displaying a topological map of the system in a variety of different output formats. The only difference between lstopo and lstopo-no-graphics is that graphical outputs are only supported by lstopo, to reduce dependencies on external libraries. hwloc-ls is identical to lstopo-no-graphics. </p>
@@ -126,7 +126,7 @@ description: "lstopo, lstopo-no-graphics, hwloc-ls – Show the topology of the 
 </dl>
 <p> The following special names may be used:</p>
 <dl>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Send a text summary to stdout.</dd>
 <dt><code>/dev/stdout</code></dt>
 <dd> Send a text summary to stdout. It is effectively the same as specifying &quot;-&quot;.</dd>
@@ -138,9 +138,9 @@ description: "lstopo, lstopo-no-graphics, hwloc-ls – Show the topology of the 
 <p> Individual CPUs are colored in the graphical output formats to indicate different characteristics:</p>
 <dl>
 <dt>Green</dt>
-<dd> The topology is reported as seen by a specific process (see <code>&#8211;pid</code>), and the given CPU is in this process CPU binding mask.</dd>
+<dd> The topology is reported as seen by a specific process (see <code>--pid</code>), and the given CPU is in this process CPU binding mask.</dd>
 <dt>White</dt>
-<dd> The CPU is in the allowed set (see below). If the topology is reported as seen by a specific process (see <code>&#8211;pid</code>), the given CPU is also not in this process CPU binding mask.</dd>
+<dd> The CPU is in the allowed set (see below). If the topology is reported as seen by a specific process (see <code>--pid</code>), the given CPU is also not in this process CPU binding mask.</dd>
 <dt>Red</dt>
 <dd> The CPU is not in the allowed set (see below).</dd>
 <dt>Black</dt>
@@ -160,47 +160,47 @@ description: "lstopo, lstopo-no-graphics, hwloc-ls – Show the topology of the 
 <dt><code>Text2</dt>
 <dd> Sets the color of the additional text near the object, for instance the link speed behind a PCI bridge.</dd></dl>
 <p> The &quot;lstopoStyle&quot; info may be added to a temporarily-saved XML topologies with hwloc-annotate, or with hwloc_obj_add_info(). For instance, to display all core objects in blue (with white names): </p>
-<p>&nbsp;<wbr>lstopo save.xml<br/>
-&nbsp;<wbr>hwloc-annotate save.xml save.xml core:all info lstopoStyle&nbsp;<wbr>&quot;Background=#0000ff;Text=#ffffff&quot;<br/>
-&nbsp;<wbr>lstopo -i save.xml </code></p>
+<p>&nbsp;lstopo save.xml<br/>
+&nbsp;hwloc-annotate save.xml save.xml core:all info lstopoStyle&nbsp;&quot;Background=#0000ff;Text=#ffffff&quot;<br/>
+&nbsp;lstopo -i save.xml </code></p>
 <h2>LAYOUT</h2>
 <p> In its graphical output, lstopo uses simple rectangular heuristics to try to achieve a 4/3 ratio between width and height. However, in the particular case of NUMA nodes, the layout is always a flat rectangle, to avoid letting the user believe any particular NUMA topology (lstopo is not able to render that yet). The layout of a level may be changed with &#8211;vert, &#8211;horiz, and &#8211;rect.</p>
 <h2>EXAMPLES</h2>
 <p> To display the machine topology in textual mode: </p>
-<p>&nbsp;<wbr>lstopo-no-graphics </p>
+<p>&nbsp;lstopo-no-graphics </p>
 <p> To display the machine topology in ascii-art mode: </p>
-<p>&nbsp;<wbr>lstopo-no-graphics -.ascii </p>
+<p>&nbsp;lstopo-no-graphics -.ascii </p>
 <p> To display in graphical mode (assuming that the DISPLAY environment variable is set to a relevant value): </p>
-<p>&nbsp;<wbr>lstopo </p>
+<p>&nbsp;lstopo </p>
 <p> To export the topology to a PNG file: </p>
-<p>&nbsp;<wbr>lstopo file.png </p>
+<p>&nbsp;lstopo file.png </p>
 <p> To export an XML file on a machine and later display the corresponding graphical output on another machine: </p>
-<p>&nbsp;<wbr>machine1$&nbsp;<wbr>lstopo file.xml<br/>
-&nbsp;<wbr>&lt;transfer file.xml from machine1 to machine2&gt;<br/>
-&nbsp;<wbr>machine2$&nbsp;<wbr>lstopo &#8211;input file.xml </p>
+<p>&nbsp;machine1$&nbsp;lstopo file.xml<br/>
+&nbsp;&lt;transfer file.xml from machine1 to machine2&gt;<br/>
+&nbsp;machine2$&nbsp;lstopo &#8211;input file.xml </p>
 <p> To save the current machine topology to XML and later reload it faster while still considering it as the current machine: </p>
-<p>$&nbsp;<wbr>lstopo file.xml<br/>
+<p>$&nbsp;lstopo file.xml<br/>
 &lt;&#8230;&gt;<br/>
-$&nbsp;<wbr>lstopo &#8211;input file.xml &#8211;thissystem </p>
+$&nbsp;lstopo &#8211;input file.xml &#8211;thissystem </p>
 <p> To restrict an XML topology to only physical processors 0, 1, 4 and 5: </p>
-<p>&nbsp;<wbr>lstopo &#8211;input file.xml &#8211;restrict 0x33 newfile.xml </p>
+<p>&nbsp;lstopo &#8211;input file.xml &#8211;restrict 0x33 newfile.xml </p>
 <p> To restrict an XML topology to only numa node whose logical index is 1: </p>
-<p>&nbsp;<wbr>lstopo &#8211;input file.xml &#8211;restrict&nbsp;<wbr>$(hwloc-calc &#8211;input file.xml node:1)&nbsp;<wbr>newfile.xml </p>
+<p>&nbsp;lstopo &#8211;input file.xml &#8211;restrict&nbsp;$(hwloc-calc &#8211;input file.xml node:1)&nbsp;newfile.xml </p>
 <p> To display a summary of the topology: </p>
-<p>&nbsp;<wbr>lstopo -s </p>
+<p>&nbsp;lstopo -s </p>
 <p> To get more details about the topology: </p>
-<p>&nbsp;<wbr>lstopo -v </p>
+<p>&nbsp;lstopo -v </p>
 <p> To only show cores: </p>
-<p>&nbsp;<wbr>lstopo &#8211;only core </p>
+<p>&nbsp;lstopo &#8211;only core </p>
 <p> To show cpusets: </p>
-<p>&nbsp;<wbr>lstopo &#8211;cpuset </p>
+<p>&nbsp;lstopo &#8211;cpuset </p>
 <p> To only show the cpusets of package: </p>
-<p>&nbsp;<wbr>lstopo &#8211;only package &#8211;cpuset-only </p>
+<p>&nbsp;lstopo &#8211;only package &#8211;cpuset-only </p>
 <p> Simulate a fake hierarchy; this example shows with 2 NUMA nodes of 2 processor units: </p>
-<p>&nbsp;<wbr>lstopo &#8211;input&nbsp;<wbr>&quot;n:2 2&quot; </p>
+<p>&nbsp;lstopo &#8211;input&nbsp;&quot;n:2 2&quot; </p>
 <p> To count the number of logical processors in the system </p>
 <p>lstopo &#8211;only pu | wc -l </p>
 <p> To append the kernel release and version to the graphical legend: </p>
-<p>lstopo &#8211;append-legend&nbsp;<wbr>&quot;Kernel release:&nbsp;<wbr>$(uname -r)&quot;&nbsp;<wbr>&#8211;append-legend&nbsp;<wbr>&quot;Kernel version:&nbsp;<wbr>$(uname -v)&quot; </p>
+<p>lstopo &#8211;append-legend&nbsp;&quot;Kernel release:&nbsp;$(uname -r)&quot;&nbsp;&#8211;append-legend&nbsp;&quot;Kernel version:&nbsp;$(uname -v)&quot; </p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/7-hwloc/">hwloc</a>(7), <a href="/docs/linux/man/1-hwloc-info/">hwloc-info</a>(1), <a href="/docs/linux/man/1-hwloc-bind/">hwloc-bind</a>(1), <a href="/docs/linux/man/1-hwloc-annotate/">hwloc-annotate</a>(1), <a href="/docs/linux/man/1-hwloc-ps/">hwloc-ps</a>(1), <a href="/docs/linux/man/1-hwloc-gather-topology/">hwloc-gather-topology</a>(1) </p>

@@ -30,8 +30,7 @@ description: "XtRealizeWidget, XtIsRealized, XtUnrealizeWidget – realize and u
 <dt>&bull;</dt>
 <dd>If the widget is not a subclass of <code>compositeWidgetClass</code>, <code>XtRealizeWidget</code> returns; otherwise, it continues and performs the following:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&#8211;</dt>
 <dd>Descends recursively to each of the widget&#8217;s managed children and calls the realize procedures. Primitive widgets that instantiate children are responsible for realizing those children themselves.</dd>
 <dt>&#8211;</dt>

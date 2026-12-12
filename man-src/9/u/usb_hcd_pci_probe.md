@@ -13,8 +13,7 @@ description: "usb_hcd_pci_probe – initialize PCI-based HCDs"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>USB Host Controller being probed</dd></dl>
+<dd>USB Host Controller being probed</dd></dl>
 <p> <i>id</i></p>
 <dl>
 <dd>pci hotplug id connecting controller to HCD framework</dd></dl>

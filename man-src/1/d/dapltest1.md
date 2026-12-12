@@ -52,7 +52,7 @@ description: "dapltest – test for the Direct Access Programming Library (DAPL)
 <dd> &#8211; best effort Default: BE</dd></dl>
 </dl>
 </dl>
-<p> <code>Usage &#8211; Quit test client</code> </p>
+<p> <code>Usage -- Quit test client</code> </p>
 <pre><code>
     dapltest [Common_Args] [ -s server_name ]
     Quit testing (-T Q) connects to the server to ask it to clean up and
@@ -63,7 +63,7 @@ description: "dapltest – test for the Direct Access Programming Library (DAPL)
     -s server_name      Specifies the name of the server interface.
                         No default.
 </code></pre>
-<p> <code>Usage &#8211; Transaction test client</code> </p>
+<p> <code>Usage -- Transaction test client</code> </p>
 <p>    dapltest [Common_Args] [ -s server_name ]<br/>
              [ -t threads ] [ -w endpoints ] [ -i iterations ] [ -Q ]<br/>
              [ -V ] [ -P ] OPclient OPserver [ op3,<br/>
@@ -117,7 +117,7 @@ description: "dapltest – test for the Direct Access Programming Library (DAPL)
     transaction buffers are checked. These three appended operations satisfy<br/>
     the &#8220;one SR in each direction&#8221; requirement.<br/>
     The transaction OP list is printed out if -d is supplied.<br/>
- <code>Usage &#8211; Performance test client</code> </p>
+ <code>Usage -- Performance test client</code> </p>
 <pre><code>
     dapltest [Common_Args] -s server_name [ -m p|b ]
              [ -i iterations ] [ -p pipeline ] OP

@@ -15,36 +15,36 @@ description: "grig – graphical user interface for the Ham Radio Control Librar
 <p> Grig is a simple Ham Radio control (CAT) program based on the Ham Radio Control Libraries. It is intended to be highly generic presenting the user to the same graphical user interface regardless of which radio is being controlled. </p>
 <p> Grig does not store any radio configuration, instead it takes a number of command line options.</p>
 <dl>
-<dt><code>-m</code>, <code>&#8211;model</code>=<i>ID</i></dt>
-<dd> select radio model number; see <code>&#8211;list</code></dd>
-<dt><code>-r</code>, <code>&#8211;rig-file</code>=<i>DEVICE</i></dt>
+<dt><code>-m</code>, <code>--model</code>=<i>ID</i></dt>
+<dd> select radio model number; see <code>--list</code></dd>
+<dt><code>-r</code>, <code>--rig-file</code>=<i>DEVICE</i></dt>
 <dd> set device of the radio, eg. /dev/ttyS0</dd>
-<dt><code>-s</code>, <code>&#8211;speed</code>=<i>BAUD</i></dt>
+<dt><code>-s</code>, <code>--speed</code>=<i>BAUD</i></dt>
 <dd> set transfer rate (serial port only)</dd>
-<dt><code>-c</code>, <code>&#8211;civ-addr</code>=<i>ID</i></dt>
+<dt><code>-c</code>, <code>--civ-addr</code>=<i>ID</i></dt>
 <dd> set CI-V address (decimal, ICOM only)</dd>
-<dt><code>-C</code>, <code>&#8211;set-conf</code>=<i>par=val[,par2=val2]</i></dt>
+<dt><code>-C</code>, <code>--set-conf</code>=<i>par=val[,par2=val2]</i></dt>
 <dd> set additiional configuration parameters</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code>=<i>LEVEL</i></dt>
+<dt><code>-d</code>, <code>--debug</code>=<i>LEVEL</i></dt>
 <dd> set hamlib debug level (0..5)</dd>
-<dt><code>-D</code>, <code>&#8211;delay</code>=<i>VALUE</i></dt>
+<dt><code>-D</code>, <code>--delay</code>=<i>VALUE</i></dt>
 <dd> set delay between commands in msec (see below)</dd>
-<dt><code>-n</code>, <code>&#8211;nothread</code></dt>
+<dt><code>-n</code>, <code>--nothread</code></dt>
 <dd> use timeout calls instead of thread (see below)</dd>
-<dt><code>-l</code>, <code>&#8211;list</code></dt>
+<dt><code>-l</code>, <code>--list</code></dt>
 <dd> list supported radios and exit</dd>
-<dt><code>-p</code>, <code>&#8211;enable-ptt</code></dt>
+<dt><code>-p</code>, <code>--enable-ptt</code></dt>
 <dd> enable ptt control</dd>
-<dt><code>-P</code>, <code>&#8211;enable-pwr</code></dt>
+<dt><code>-P</code>, <code>--enable-pwr</code></dt>
 <dd> enable power status control</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> show a brief help message and exit</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> show version information and exit</dd></dl>
 <p> <code>Example:</code> Start grig using YAESU FT-990 connected to the first serial port, using 4800 baud and debug level set to warning: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>grig -m 116 -r&nbsp;<wbr>/dev/ttyS0 -s 4800 -d 3 </p>
+<p>&nbsp;&nbsp;grig -m 116 -r&nbsp;/dev/ttyS0 -s 4800 -d 3 </p>
 <p> or if you prefer the long options: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>grig &#8211;model=116 &#8211;rig-file=/dev/ttyS0 &#8211;speed=4800 &#8211;debug=3 </p>
+<p>&nbsp;&nbsp;grig &#8211;model=116 &#8211;rig-file=/dev/ttyS0 &#8211;speed=4800 &#8211;debug=3 </p>
 <p> It is usually enough to specify the model ID and the DEVICE. </p>
 <p> If you start grig without any options it will use the Dummy backend and set the debug level to 0 (RIG_DEBUG_NONE). If you do not specify the transfer rate for the serial port, the default serial speed will be used by the backend and even if you specify a value, it can be overridden by the backend. If you omit the radio device (port) grig will use <i>/dev/ttyS0</i> or <i>localhost</i> if the selected radio is RPC-rig. </p>
 <h2>DEBUG LEVELS</h2>
@@ -55,7 +55,7 @@ description: "grig – graphical user interface for the Ham Radio Control Librar
  4 Verbose information.<br/>
  5 Trace. </p>
 <p> Grig has its own debug message handler, which will manage messages from hamlib too. The messages are printed to STDERR by default but they can be redirected to a file. In bash shell you would write something like: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>grig&nbsp;<wbr>[options]&nbsp;<wbr>2&gt;&nbsp;<wbr>grig.log </p>
+<p>&nbsp;&nbsp;grig&nbsp;[options]&nbsp;2&gt;&nbsp;grig.log </p>
 <p> You can then use the Message Window in the View menu to view these messages. The debug messages printed by grig a formatted in a structured way with each line containing both time, source and level of the message. Each field is separated with ;; so you can also import the log file into a spread sheet for further analysis. </p>
 <h2>FEATURES</h2>
 <p> Grig 0.7.2 supports the most commonly used CAT command implemented by hamlib. These include frequency, mode, filter and various level settings. Please note that not all features have been thoroughly tested since I don&#8217;t have access to any modern high-end radios. Therefore, comments regarding success or failure in using grig will be highly appreciated. </p>
@@ -63,7 +63,7 @@ description: "grig – graphical user interface for the Ham Radio Control Librar
 <dl>
 <dt>Buffer Overflow in Radio</dt>
 <dd> By default, grig tries to execute rig commands as fast as possible in order to achieve an almost real-time remote control experience. This strategy has turned out to cause problems with some radios, probably because these radios acknowledge the reception of a command before executing them, whereby the next command will be sent before the previous one has terminated. To avoid any possible buffer overflow in these situations, one can try to experiment with the -D or &#8211;delay command line argument, which will put the specified delay in between each executed command. The default value is 10 milliseconds and the smallest possible value is 1 millisecond (if one specifies 0 millisecond on the command line, the default value will be<br/>
-&nbsp;<wbr>used). If you find a value which is better for your radio than the default value, please let us know about it.</dd>
+&nbsp;used). If you find a value which is better for your radio than the default value, please let us know about it.</dd>
 <dt>Daemon Never Starts on FreeBSD</dt>
 <dd> There have been reports on that the new, thread-based daemon process is never started on FreeBSD, while the old, timeout-based daemon worked fine. It is therefore possible to choose the two ways to run the daemon process. The default is the new thread based daemon, but if you use FreeBSD and nothing seems to work after start-up you can select the timout-based daemon with the -n or &#8211;nothread command line option.</dd>
 <dt>Connection Settings</dt>

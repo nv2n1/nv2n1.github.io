@@ -43,35 +43,35 @@ description: "Monit – utility for monitoring services on a Unix system"
 <p> <code>-c</code> <i>file</i><br/>
 Use this control file </p>
 <p> <code>-d</code> <i>n</i><br/>
-Run Monit as a daemon once per&nbsp;<wbr><i>n</i>&nbsp;<wbr>seconds. Or use&nbsp;<wbr><i>&#8220;set<br/>
-daemon&#8221;</i>&nbsp;<wbr>in monitrc. </p>
+Run Monit as a daemon once per&nbsp;<i>n</i>&nbsp;seconds. Or use&nbsp;<i>&#8220;set<br/>
+daemon&#8221;</i>&nbsp;in monitrc. </p>
 <p> <code>-g</code> <i>name</i><br/>
 Set group name for start, stop, restart, monitor, unmonitor,<br/>
 status and summary action. </p>
 <p> <code>-l</code> <i>logfile</i><br/>
-Print log information to this file. Or use&nbsp;<wbr><i>&#8220;set logfile&#8221;</i><br/>
-&nbsp;<wbr>in monitrc. </p>
+Print log information to this file. Or use&nbsp;<i>&#8220;set logfile&#8221;</i><br/>
+&nbsp;in monitrc. </p>
 <p> <code>-p</code> <i>pidfile</i><br/>
-Use this lock file in daemon mode. Or use&nbsp;<wbr><i>&#8220;set pidfile&#8221;</i><br/>
-&nbsp;<wbr>in monitrc. </p>
+Use this lock file in daemon mode. Or use&nbsp;<i>&#8220;set pidfile&#8221;</i><br/>
+&nbsp;in monitrc. </p>
 <p> <code>-s</code> <i>statefile</i><br/>
-Write state information to this file. Or use&nbsp;<wbr><i>&#8220;set<br/>
-statefile&#8221;</i>&nbsp;<wbr>in monitrc. </p>
+Write state information to this file. Or use&nbsp;<i>&#8220;set<br/>
+statefile&#8221;</i>&nbsp;in monitrc. </p>
 <p> <code>-I</code><br/>
-Do not run in background&nbsp;<wbr>(needed for run from init) </p>
+Do not run in background&nbsp;(needed for run from init) </p>
 <p> <code>-i</code><br/>
-Print Monit&#8217;s unique&nbsp;<wbr>ID </p>
+Print Monit&#8217;s unique&nbsp;ID </p>
 <p> <code>-r</code><br/>
-Reset Monit&#8217;s unique&nbsp;<wbr>ID.&nbsp;<wbr>Use with caution </p>
+Reset Monit&#8217;s unique&nbsp;ID.&nbsp;Use with caution </p>
 <p> <code>-t</code><br/>
 Run syntax check for the control file </p>
 <p> <code>-v</code><br/>
-Verbose mode, work noisy&nbsp;<wbr>(diagnostic output) </p>
+Verbose mode, work noisy&nbsp;(diagnostic output) </p>
 <p> <code>-vv</code><br/>
 Very verbose mode, same as -v plus log stack-trace on error </p>
 <p> <code>-H</code> <i>[filename]</i><br/>
-Print&nbsp;<wbr>MD5&nbsp;<wbr>and&nbsp;<wbr>SHA1&nbsp;<wbr>hashes of the file or of stdin if the<br/>
-filename is omitted;&nbsp;<wbr>Monit will exit afterwards </p>
+Print&nbsp;MD5&nbsp;and&nbsp;SHA1&nbsp;hashes of the file or of stdin if the<br/>
+filename is omitted;&nbsp;Monit will exit afterwards </p>
 <p> <code>-V</code><br/>
 Print version number and patch level </p>
 <p> <code>-h</code><br/>
@@ -1232,39 +1232,39 @@ from:<br/>
 <p>TCPSSL[SSLAUTO | SSLV2 | SSLV3 | TLSV1 | TLSV11 | TLSV12][CERTMD5 md5sum]</p>
 <p> The default mode is <i></i><i>SSLAUTO</i><i></i> and it will select the method automatically, but for security reasons only TLS is used, not SSL. If you need SSLv2 or SSLv3 you have to explicitly select that method using <i></i><i>SSLV2</i><i></i> or <i></i><i>SSLV3</i><i></i> option. </p>
 <p> <i>protocol: </i><i>PROTO</i><i>(</i><i>COL</i><i>) protocol</i>. Optionally specify the protocol Monit should speak when a connection is established. At the moment Monit knows how to speak:<br/>
-&nbsp;<wbr><i>APACHE-STATUS</i><br/>
-&nbsp;<wbr><i></i><i>DNS</i><i></i><br/>
-&nbsp;<wbr><i></i><i>DWP</i><i></i><br/>
-&nbsp;<wbr><i></i><i>FTP</i><i></i><br/>
-&nbsp;<wbr><i></i><i>GPS</i><i></i><br/>
-&nbsp;<wbr><i></i><i>HTTP</i><i></i><br/>
-&nbsp;<wbr><i></i><i>HTTPS</i><i></i><br/>
-&nbsp;<wbr><i></i><i>IMAP</i><i></i><br/>
-&nbsp;<wbr><i></i><i>IMAPS</i><i></i><br/>
-&nbsp;<wbr><i></i><i>CLAMAV</i><i></i><br/>
-&nbsp;<wbr><i></i><i>LDAP2</i><i></i><br/>
-&nbsp;<wbr><i></i><i>LDAP3</i><i></i><br/>
-&nbsp;<wbr><i></i><i>LMTP</i><i></i><br/>
-&nbsp;<wbr><i></i><i>MEMCACHE</i><i></i><br/>
-&nbsp;<wbr><i></i><i>MONGODB</i><i></i><br/>
-&nbsp;<wbr><i></i><i>MYSQL</i><i></i><br/>
-&nbsp;<wbr><i></i><i>NNTP</i><i></i><br/>
-&nbsp;<wbr><i></i><i>NTP3</i><i></i><br/>
-&nbsp;<wbr><i></i><i>PGSQL</i><i></i><br/>
-&nbsp;<wbr><i></i><i>POP</i><i></i><br/>
-&nbsp;<wbr><i></i><i>POPS</i><i></i><br/>
-&nbsp;<wbr><i>POSTFIX-POLICY</i><br/>
-&nbsp;<wbr><i></i><i>RADIUS</i><i></i><br/>
-&nbsp;<wbr><i></i><i>RDATE</i><i></i><br/>
-&nbsp;<wbr><i></i><i>REDIS</i><i></i><br/>
-&nbsp;<wbr><i></i><i>RSYNC</i><i></i><br/>
-&nbsp;<wbr><i></i><i>SIEVE</i><i></i><br/>
-&nbsp;<wbr><i></i><i>SIP</i><i></i><br/>
-&nbsp;<wbr><i></i><i>SMTP</i><i></i><br/>
-&nbsp;<wbr><i></i><i>SMTPS</i><i></i><br/>
-&nbsp;<wbr><i></i><i>SSH</i><i></i><br/>
-&nbsp;<wbr><i></i><i>TNS</i><i></i><br/>
-&nbsp;<wbr><i></i><i>WEBSOCKET</i><i></i> </p>
+&nbsp;<i>APACHE-STATUS</i><br/>
+&nbsp;<i></i><i>DNS</i><i></i><br/>
+&nbsp;<i></i><i>DWP</i><i></i><br/>
+&nbsp;<i></i><i>FTP</i><i></i><br/>
+&nbsp;<i></i><i>GPS</i><i></i><br/>
+&nbsp;<i></i><i>HTTP</i><i></i><br/>
+&nbsp;<i></i><i>HTTPS</i><i></i><br/>
+&nbsp;<i></i><i>IMAP</i><i></i><br/>
+&nbsp;<i></i><i>IMAPS</i><i></i><br/>
+&nbsp;<i></i><i>CLAMAV</i><i></i><br/>
+&nbsp;<i></i><i>LDAP2</i><i></i><br/>
+&nbsp;<i></i><i>LDAP3</i><i></i><br/>
+&nbsp;<i></i><i>LMTP</i><i></i><br/>
+&nbsp;<i></i><i>MEMCACHE</i><i></i><br/>
+&nbsp;<i></i><i>MONGODB</i><i></i><br/>
+&nbsp;<i></i><i>MYSQL</i><i></i><br/>
+&nbsp;<i></i><i>NNTP</i><i></i><br/>
+&nbsp;<i></i><i>NTP3</i><i></i><br/>
+&nbsp;<i></i><i>PGSQL</i><i></i><br/>
+&nbsp;<i></i><i>POP</i><i></i><br/>
+&nbsp;<i></i><i>POPS</i><i></i><br/>
+&nbsp;<i>POSTFIX-POLICY</i><br/>
+&nbsp;<i></i><i>RADIUS</i><i></i><br/>
+&nbsp;<i></i><i>RDATE</i><i></i><br/>
+&nbsp;<i></i><i>REDIS</i><i></i><br/>
+&nbsp;<i></i><i>RSYNC</i><i></i><br/>
+&nbsp;<i></i><i>SIEVE</i><i></i><br/>
+&nbsp;<i></i><i>SIP</i><i></i><br/>
+&nbsp;<i></i><i>SMTP</i><i></i><br/>
+&nbsp;<i></i><i>SMTPS</i><i></i><br/>
+&nbsp;<i></i><i>SSH</i><i></i><br/>
+&nbsp;<i></i><i>TNS</i><i></i><br/>
+&nbsp;<i></i><i>WEBSOCKET</i><i></i> </p>
 <p> If the target server&#8217;s protocol is not found in this list, simply do not specify the protocol and Monit will use a default connection test. </p>
 <p> <i>timeout: [</i><i>WITH</i><i>] </i><i>TIMEOUT</i><i> number </i><i>SECONDS</i><i></i>. Optionally specifies the connect and read timeout for the connection. If Monit cannot connect to the server within this time it will assume that the connection failed and execute the specified action. The default connect timeout is 5 seconds. </p>
 <p> <i>retry: </i><i>RETRY</i><i> number</i>. Optionally specifies the number of consecutive retries within the same testing cycle in the case that the connection failed. The default is fail on first error. </p>
@@ -1668,25 +1668,25 @@ from:<br/>
 Default run control file </p>
 <p> <i>/etc/monitrc</i> <br/>
 If the control file is not found in the default <br/>
-location and&nbsp;<wbr>/etc contains a&nbsp;<wbr><i>monitrc</i>&nbsp;<wbr>file, this <br/>
+location and&nbsp;/etc contains a&nbsp;<i>monitrc</i>&nbsp;file, this <br/>
 file will be used instead. </p>
 <p> <i>./monitrc</i> <br/>
 If the control file is not found in either of the <br/>
 previous two locations, and the current working <br/>
-directory contains a&nbsp;<wbr><i>monitrc</i>&nbsp;<wbr>file, this file is <br/>
+directory contains a&nbsp;<i>monitrc</i>&nbsp;file, this file is <br/>
 used instead. </p>
 <p> <i>~/.monit.pid</i> <br/>
-Lock file to help prevent concurrent runs&nbsp;<wbr>(non-root <br/>
+Lock file to help prevent concurrent runs&nbsp;(non-root <br/>
 mode). </p>
 <p> <i>/run/monit.pid</i> <br/>
-Lock file to help prevent concurrent runs&nbsp;<wbr>(root mode, <br/>
-Linux systems, if&nbsp;<wbr>/run directory is available). </p>
+Lock file to help prevent concurrent runs&nbsp;(root mode, <br/>
+Linux systems, if&nbsp;/run directory is available). </p>
 <p> <i>/var/run/monit.pid</i> <br/>
-Lock file to help prevent concurrent runs&nbsp;<wbr>(root mode, <br/>
+Lock file to help prevent concurrent runs&nbsp;(root mode, <br/>
 Linux systems). </p>
 <p> <i>/etc/monit.pid</i> <br/>
-Lock file to help prevent concurrent runs&nbsp;<wbr>(root mode, <br/>
-systems without&nbsp;<wbr>/var/run). </p>
+Lock file to help prevent concurrent runs&nbsp;(root mode, <br/>
+systems without&nbsp;/var/run). </p>
 <p> <i>~/.monit.state</i> <br/>
 Monit saves its state to this file and utilizes <br/>
 information found in this file to recover from <br/>
@@ -1695,7 +1695,7 @@ only of interest to monit. You may set the location <br/>
 of this file in the Monit control file or by using <br/>
 the -s switch when Monit is started. </p>
 <p> <i>~/.monit.id</i> <br/>
-&nbsp;<wbr>Monit save its unique id to this file.  </p>
+&nbsp;Monit save its unique id to this file.  </p>
 <h2>ENVIRONMENT</h2>
 <p> No environment variables are used by Monit. However, when Monit execute a script or a program Monit will set several environment variables which can be utilized by the executable. The following and <i>only</i> the following environment variables are available: </p>
 <dl>

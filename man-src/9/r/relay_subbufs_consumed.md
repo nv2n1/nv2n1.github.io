@@ -4,6 +4,7 @@ name: "relay_subbufs_consumed"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-relay_subbufs_consumed/"
+description: "relay_subbufs_consumed - update the buffer's sub-buffers-consumed count"
 ---
 
 relay_subbufs_consumed - update the buffer's sub-buffers-consumed count
@@ -15,7 +16,7 @@ relay_subbufs_consumed - update the buffer's sub-buffers-consumed count
 <h2>Arguments</h2>
 
 <i>chan</i>
-<dl><dd></dd><dd>the channel</dd></dl>
+<dl><dd>the channel</dd></dl>
  
 
  <i>cpu</i>

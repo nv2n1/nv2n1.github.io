@@ -15,27 +15,26 @@ description: "radvd – router advertisement daemon for IPv6"
 <h2>Options</h2>
 <p>For every one character option there is also a long option, which is listed right next to the &quot;short&quot; option name: </p>
 <dl>
-<dt><code>-v</code>,<code> &#8211;version</code></dt>
+<dt><code>-v</code>,<code> --version</code></dt>
 <dd>Displays the version of <i>radvd</i> and then aborts.</dd>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd>Displays a short usage description and then aborts.</dd>
-<dt><code>-s</code>,<code> &#8211;singleprocess</code></dt>
+<dt><code>-s</code>,<code> --singleprocess</code></dt>
 <dd>On Linux if <i>username</i> is specified, privilege separation is enabled and there will be two processes. This option disables privilege separation, and as a result, the non-privileged radvd process does not have permissions to change interface configuration.</dd>
-<dt><code>-n</code>,<code> &#8211;nodaemon</code></dt>
+<dt><code>-n</code>,<code> --nodaemon</code></dt>
 <dd>Prevent the daemonizing.</dd>
-<dt><code>-c</code>,<code> &#8211;configtest</code></dt>
+<dt><code>-c</code>,<code> --configtest</code></dt>
 <dd>Test configuration and do startup tests and then exit.</dd>
-<dt><code>-d </code>debuglevel,<code> &#8211;debug </code>debuglevel</dt>
+<dt><code>-d </code>debuglevel,<code> --debug </code>debuglevel</dt>
 <dd>With this option you turn on debugging information. The debugging level is an integer in the range from 1 to 5, from quiet to very verbose. A debugging level of 0 completely turns off debugging. If a debugging level greater than 0 is used, <i>radvd</i> doesn&#8217;t background itself on start. The default debugging level is 0.</dd>
-<dt><code>-C </code>configfile,<code> &#8211;config </code>configfile</dt>
+<dt><code>-C </code>configfile,<code> --config </code>configfile</dt>
 <dd>Specifies an alternate config file. Normally the compiled in default <i>/etc/radvd.conf</i> is used.</dd>
-<dt><code>-p </code>pidfile,<code> &#8211;pidfile </code>pidfile</dt>
+<dt><code>-p </code>pidfile,<code> --pidfile </code>pidfile</dt>
 <dd>Specifies an alternate pidfile. Normally the compiled in default <i>/var/run/radvd/radvd.pid</i> is used.</dd>
-<dt><code>-m </code>method,<code> &#8211;logmethod </code>method</dt>
+<dt><code>-m </code>method,<code> --logmethod </code>method</dt>
 <dd>Specifies the logging method to use. Possibly values are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>none</code></dt>
 <dd>Completely disables any logging.</dd>
 <dt><code>logfile</code></dt>
@@ -49,14 +48,14 @@ description: "radvd – router advertisement daemon for IPv6"
 </dl>
 </dl>
 <dl>
-<dt><code>-l </code>logfile,<code> &#8211;logfile </code>logfile</dt>
+<dt><code>-l </code>logfile,<code> --logfile </code>logfile</dt>
 <dd>Specifies the logfile to use when using the logging method <i>logfile</i>. The default logfile is <i>/var/log/radvd.log</i>.</dd>
-<dt><code>-f </code>facility,<code> &#8211;facility </code>facility</dt>
+<dt><code>-f </code>facility,<code> --facility </code>facility</dt>
 <dd>Specifies the facility (as an integer) when using syslog logging. Default is LOG_DAEMON.</dd>
-<dt><code>-t </code>chrootdir,<code> &#8211;chrootdir </code>chrootdir</dt>
+<dt><code>-t </code>chrootdir,<code> --chrootdir </code>chrootdir</dt>
 <dd>If specified, switches to <i>chrootdir</i> before doing anything else. This directory and its subdirectories must have been populated first. For security reasons, <i>-u </i> must always be used when using <i>chrootdir</i>. </dd>
 <p> Note that on Linux <i>radvd</i> requires access to the <i>/proc</i> filesystem, so it is more challenging to set up the chroot environment.</p>
-<dt><code>-u </code>username,<code> &#8211;username </code>username</dt>
+<dt><code>-u </code>username,<code> --username </code>username</dt>
 <dd>If specified, drops root privileges and changes user ID to <i>username</i> and group ID to the primary group of <i>username</i>. This is recommended for security reasons. You might also need to use <i>-p</i> to point to a file in a <i>username</i> -writable directory (e.g. /var/run/radvd/radvd.pid).</dd></dl>
 <h2>Files</h2>
 <pre>/usr/sbin/radvd

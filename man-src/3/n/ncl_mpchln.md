@@ -4,6 +4,7 @@ name: "ncl_mpchln"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mpchln/"
+description: "MPCHLN - This routine is called repeatedly as boundary lines are processed by MPLNAM, MPLNDM, and MPLNDR. The default version of the routine does nothing. A..."
 ---
 
 MPCHLN - This routine is called repeatedly as boundary lines are processed by MPLNAM, MPLNDM, and MPLNDR. The default version of the routine does nothing. A user-supplied version may take action to change various characteristics of the lines. 

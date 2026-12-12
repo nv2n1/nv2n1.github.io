@@ -28,8 +28,7 @@ description: "XmRenderTableAddRenditions — Creates a new render table"
 <dt><i>merge_mode</i></dt>
 <dd>Specifies what to do if the <code>XmNtag</code> of a rendition matches that of one that already exists in <i>oldtable</i>. The possible values are as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmMERGE_REPLACE</code></dt>
 <dd>Completely replaces the old rendition with the new one.</dd>
 <dt><code>XmMERGE_OLD</code></dt>

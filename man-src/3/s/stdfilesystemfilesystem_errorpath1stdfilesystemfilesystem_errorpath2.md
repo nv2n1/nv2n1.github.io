@@ -4,6 +4,7 @@ name: "stdfilesystemfilesystem_errorpath1stdfilesystemfilesystem_errorpath2"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemfilesystem_errorpath1stdfilesystemfilesystem_errorpath2/"
+description: "std::filesystem::filesystem_error::path1,std::filesystem::filesystem_error::path2 -..."
 ---
 
 std::filesystem::filesystem_error::path1,std::filesystem::filesystem_error::path2 - std::filesystem::filesystem_error::path1,std::filesystem::filesystem_error::path2

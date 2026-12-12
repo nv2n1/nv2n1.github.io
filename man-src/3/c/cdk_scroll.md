@@ -197,11 +197,10 @@ void setCDKScrollVerticalChar(
 <dt><i>RIGHT</i></dt>
 <dd> which puts the scroll bar on the right side of the list, and</dd>
 <dt><i>NONE</i> which does not add a scroll bar.</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt><code>height</code> and</dt>
-<dd>
-</dd><dt><code>width</code></dt>
+<dt><code>width</code></dt>
 <dd> control the height and width of the widget. If you provide a value of zero for either of the height or the width, the widget will be created with the full width and height of the screen. If you provide a negative value, the widget will be created the full height or width minus the value provided.</dd>
 <dt><code>title</code></dt>
 <dd> is the string which will be displayed at the top of the widget. The title can be more than one line; just provide a carriage return character at the line break.</dd>
@@ -218,8 +217,7 @@ void setCDKScrollVerticalChar(
 <dt><code>shadow</code></dt>
 <dd> is true to turn the shadow on around this widget.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
+<dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
 <dt><code>positionCDKScroll</code></dt>
 <dd> allows the user to move the widget around the screen via the cursor/keypad keys. See <code>cdk_position (3)</code> for key bindings.</dd>
 <dt><code>setCDKScroll</code></dt>

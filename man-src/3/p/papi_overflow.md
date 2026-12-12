@@ -17,8 +17,8 @@ description: "PAPI_overflow –"
 <p> <code>C Interface:</code></p>
 <dl COMPACT>
 <dd>#include &lt;<code>papi.h</code>&gt; </dd>
-<p>&nbsp;<wbr>int&nbsp;<wbr><code>PAPI_overflow</code>&nbsp;<wbr>(int EventSet, int EventCode, int threshold, int flags, PAPI_overflow_handler_t handler&nbsp;<wbr>);&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>(*PAPI_overflow_handler_t)&nbsp;<wbr>_papi_overflow_handler&nbsp;<wbr>(int EventSet, void&nbsp;<wbr>*address, long_long overflow_vector, void&nbsp;<wbr>*context&nbsp;<wbr>);</dl>
+<p>&nbsp;int&nbsp;<code>PAPI_overflow</code>&nbsp;(int EventSet, int EventCode, int threshold, int flags, PAPI_overflow_handler_t handler&nbsp;);&nbsp; </p>
+<p>&nbsp;(*PAPI_overflow_handler_t)&nbsp;_papi_overflow_handler&nbsp;(int EventSet, void&nbsp;*address, long_long overflow_vector, void&nbsp;*context&nbsp;);</dl>
 <p> <code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>Not implemented</dd></dl>

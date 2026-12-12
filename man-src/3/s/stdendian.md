@@ -4,6 +4,7 @@ name: "stdendian"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdendian/"
+description: "std::endian - std::endian"
 ---
 
 std::endian - std::endian
@@ -26,18 +27,18 @@ Corner case platforms are also supported:
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;enum class endian 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;#ifdef _WIN32 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;little = 0, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;big = 1, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;native = little 
-&nbsp;<wbr>&nbsp;#else 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;little = __ORDER_LITTLE_ENDIAN__, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;big = __ORDER_BIG_ENDIAN__, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;native = __BYTE_ORDER__ 
-&nbsp;<wbr>&nbsp;#endif 
-&nbsp;<wbr>&nbsp;};
+&nbsp;&nbsp;enum class endian 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;#ifdef _WIN32 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;little = 0, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;big = 1, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;native = little 
+&nbsp;&nbsp;#else 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;little = __ORDER_LITTLE_ENDIAN__, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;big = __ORDER_BIG_ENDIAN__, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;native = __BYTE_ORDER__ 
+&nbsp;&nbsp;#endif 
+&nbsp;&nbsp;};
 
 <h2>Example</h2>
 

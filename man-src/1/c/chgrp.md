@@ -10,28 +10,28 @@ description: "chgrp – change group ownership"
 
 <p> chgrp &#8211; change group ownership </p>
 <h2>SYNOPSIS</h2>
-<p> <code>chgrp</code> [<i>,OPTION/</i>]&#8230; <i>,GROUP FILE/</i>&#8230;<br/>
- <code>chgrp</code> [<i>,OPTION/</i>]&#8230; <i>,&#8211;reference=RFILE FILE/</i>&#8230;</p>
+<p> <code>chgrp</code> [<i>OPTION</i>]&#8230; <i>GROUP FILE</i>&#8230;<br/>
+ <code>chgrp</code> [<i>OPTION</i>]&#8230; <i>&#8211;reference=RFILE FILE</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
-<p> Change the group of each FILE to GROUP. With <code>&#8211;reference</code>, change the group of each FILE to that of RFILE.</p>
+<p> Change the group of each FILE to GROUP. With <code>--reference</code>, change the group of each FILE to that of RFILE.</p>
 <dl>
-<dt><code>-c</code>, <code>&#8211;changes</code></dt>
+<dt><code>-c</code>, <code>--changes</code></dt>
 <dd> like verbose but report only when a change is made</dd>
-<dt><code>-f</code>, <code>&#8211;silent</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-f</code>, <code>--silent</code>, <code>--quiet</code></dt>
 <dd> suppress most error messages</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> output a diagnostic for every file processed</dd>
-<dt><code>&#8211;dereference</code></dt>
+<dt><code>--dereference</code></dt>
 <dd> affect the referent of each symbolic link (this is the default), rather than the symbolic link itself</dd>
-<dt><code>-h</code>, <code>&#8211;no-dereference</code></dt>
+<dt><code>-h</code>, <code>--no-dereference</code></dt>
 <dd> affect symbolic links instead of any referenced file (useful only on systems that can change the ownership of a symlink)</dd>
-<dt><code>&#8211;no-preserve-root</code></dt>
+<dt><code>--no-preserve-root</code></dt>
 <dd> do not treat &#8216;/&#8217; specially (the default)</dd>
-<dt><code>&#8211;preserve-root</code></dt>
+<dt><code>--preserve-root</code></dt>
 <dd> fail to operate recursively on &#8216;/&#8217;</dd>
-<dt><code>&#8211;reference</code>=<i>,RFILE/</i></dt>
+<dt><code>--reference</code>=<i>RFILE</i></dt>
 <dd> use RFILE&#8217;s group rather than specifying a GROUP value</dd>
-<dt><code>-R</code>, <code>&#8211;recursive</code></dt>
+<dt><code>-R</code>, <code>--recursive</code></dt>
 <dd> operate on files and directories recursively</dd></dl>
 <p> The following options modify how a hierarchy is traversed when the <code>-R</code> option is also specified. If more than one is specified, only the final one takes effect.</p>
 <dl>
@@ -41,9 +41,9 @@ description: "chgrp – change group ownership"
 <dd> traverse every symbolic link to a directory encountered</dd>
 <dt><code>-P</code></dt>
 <dd> do not traverse any symbolic links (default)</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>

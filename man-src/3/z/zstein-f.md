@@ -27,7 +27,7 @@ description: "zstein.f –"
  array, which may be passed to ZUNMTR or ZUPMTR for back
  transformation to the eigenvectors of a complex Hermitian matrix
  which was reduced to tridiagonal form.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -91,7 +91,7 @@ description: "zstein.f –"
  &gt; 0: if INFO = i, then i eigenvectors failed to converge
  in MAXITS iterations. Their indices are stored in
  array IFAIL.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl>
 <dd>
@@ -100,7 +100,7 @@ description: "zstein.f –"
  EXTRA INTEGER, default = 2
  The number of iterations performed after norm growth
  criterion is satisfied, should be at least 1.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

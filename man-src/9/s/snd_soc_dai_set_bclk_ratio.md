@@ -4,6 +4,7 @@ name: "snd_soc_dai_set_bclk_ratio"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_dai_set_bclk_ratio/"
+description: "snd_soc_dai_set_bclk_ratio - configure BCLK to sample rate ratio."
 ---
 
 snd_soc_dai_set_bclk_ratio - configure BCLK to sample rate ratio.
@@ -15,7 +16,7 @@ snd_soc_dai_set_bclk_ratio - configure BCLK to sample rate ratio.
 <h2>Arguments</h2>
 
 <i>dai</i>
-<dl><dd></dd><dd>DAI</dd></dl>
+<dl><dd>DAI</dd></dl>
  
 
  <i>ratio</i>

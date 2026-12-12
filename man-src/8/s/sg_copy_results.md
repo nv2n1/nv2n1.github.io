@@ -24,47 +24,47 @@ description: "sg_copy_results – send SCSI RECEIVE COPY RESULTS command (XCOPY 
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
-<dt><code>-f</code>, <code>&#8211;failed</code></dt>
+<dt><code>-f</code>, <code>--failed</code></dt>
 <dd>sets the service action field to FAILED SEGMENT DETAILS [4].</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>output the usage message then exit.</dd>
-<dt><code>-H</code>, <code>&#8211;hex</code></dt>
+<dt><code>-H</code>, <code>--hex</code></dt>
 <dd>prints out the response buffer in hex.</dd>
-<dt><code>-l</code>, <code>&#8211;list_id</code>=<i>ID</i></dt>
+<dt><code>-l</code>, <code>--list_id</code>=<i>ID</i></dt>
 <dd>sets the list identifier field to <i>ID</i> (default: 0).</dd>
-<dt><code>-p</code>, <code>&#8211;params</code></dt>
+<dt><code>-p</code>, <code>--params</code></dt>
 <dd>sets the service action field to OPERATING PARAMETERS [3]. This is the default.</dd>
-<dt><code>-r</code>, <code>&#8211;receive</code></dt>
+<dt><code>-r</code>, <code>--receive</code></dt>
 <dd>sets the service action field to RECEIVE DATA [1].</dd>
-<dt><code>-s</code>, <code>&#8211;status</code></dt>
+<dt><code>-s</code>, <code>--status</code></dt>
 <dd>sets the service action field to COPY STATUS [0].</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase the level of verbosity, (i.e. debug output).</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print the version string and then exit.</dd>
-<dt><code>-x</code>, <code>&#8211;xfer_len</code>=<i>BTL</i></dt>
+<dt><code>-x</code>, <code>--xfer_len</code>=<i>BTL</i></dt>
 <dd>sets the allocation length field to <i>BTL</i>. It is the byte transfer length and is the maximum (byte) size of the response. <i>BTL</i> must be less than 10000 and defaults to 520.</dd></dl>
 <h2>Notes</h2>
 <p>Decoding of <i>RECEIVE DATA</i> service action is not implemented.</p>
 <h2>Examples</h2>
 <p>Query the operating parameters for a device: # sg_copy_results -p /dev/sdo<br/>
  Receive copy results (report operating parameters):<br/>
-&nbsp;<wbr>Supports no list identifier: no<br/>
-&nbsp;<wbr>Maximum target descriptor count: 2<br/>
-&nbsp;<wbr>Maximum segment descriptor count: 1<br/>
-&nbsp;<wbr>Maximum descriptor list length: 92 bytes<br/>
-&nbsp;<wbr>Maximum segment length: 33553920 bytes<br/>
-&nbsp;<wbr>Inline data not supported<br/>
-&nbsp;<wbr>Held data limit: 0 bytes<br/>
-&nbsp;<wbr>Maximum stream device transfer size: 0 bytes<br/>
-&nbsp;<wbr>Total concurrent copies: 0<br/>
-&nbsp;<wbr>Maximum concurrent copies: 255<br/>
-&nbsp;<wbr>Data segment granularity: 512 bytes<br/>
-&nbsp;<wbr>Inline data granularity: 1 bytes<br/>
-&nbsp;<wbr>Held data granularity: 1 bytes<br/>
-&nbsp;<wbr>Implemented descriptor list:<br/>
-&nbsp;<wbr>&nbsp;<wbr>Segment descriptor 0x02: Copy from block device to block device<br/>
-&nbsp;<wbr>&nbsp;<wbr>Target descriptor 0xe4: Identification descriptor </p>
+&nbsp;Supports no list identifier: no<br/>
+&nbsp;Maximum target descriptor count: 2<br/>
+&nbsp;Maximum segment descriptor count: 1<br/>
+&nbsp;Maximum descriptor list length: 92 bytes<br/>
+&nbsp;Maximum segment length: 33553920 bytes<br/>
+&nbsp;Inline data not supported<br/>
+&nbsp;Held data limit: 0 bytes<br/>
+&nbsp;Maximum stream device transfer size: 0 bytes<br/>
+&nbsp;Total concurrent copies: 0<br/>
+&nbsp;Maximum concurrent copies: 255<br/>
+&nbsp;Data segment granularity: 512 bytes<br/>
+&nbsp;Inline data granularity: 1 bytes<br/>
+&nbsp;Held data granularity: 1 bytes<br/>
+&nbsp;Implemented descriptor list:<br/>
+&nbsp;&nbsp;Segment descriptor 0x02: Copy from block device to block device<br/>
+&nbsp;&nbsp;Target descriptor 0xe4: Identification descriptor </p>
 <h2>Exit Status</h2>
 <p>The exit status of sg_copy_results is 0 when it is successful. Otherwise see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p>
 <h2>Authors</h2>

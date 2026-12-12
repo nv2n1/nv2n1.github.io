@@ -4,6 +4,7 @@ name: "rpc_create"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_create/"
+description: "rpc_create - create an RPC client and transport with one call"
 ---
 
 rpc_create - create an RPC client and transport with one call
@@ -15,7 +16,7 @@ rpc_create - create an RPC client and transport with one call
 <h2>Arguments</h2>
 
 <i>args</i>
-<dl><dd></dd><dd>rpc_clnt create argument structure</dd></dl>
+<dl><dd>rpc_clnt create argument structure</dd></dl>
 
 <h2>Description</h2>
 

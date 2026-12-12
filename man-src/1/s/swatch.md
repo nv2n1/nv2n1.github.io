@@ -10,54 +10,54 @@ description: "swatch – simple watcher"
 
 <p> swatch &#8211; simple watcher </p>
 <h2>SYNOPSIS</h2>
-<p> <code>swatch</code> [ <code>&#8211;awk-field-syntax</code> ] [ <code>&#8211;config-file|-c</code> <i>file</i> ] [ <code>&#8211;daemon</code> ] [ <code>&#8211;extra-include-dir|-I</code> <i>path</i> ] [ <code>&#8211;extra-module|-M</code> <i>module_name</i> ] [ <code>&#8211;help|-h</code> ] [ <code>&#8211;input-record-separator</code> <i>regex</i> ] [ <code>&#8211;old-style-config|-O</code> ] [ <code>&#8211;pid-file</code> <i>file</i> ] [ <code>&#8211;restart-time|-r</code> <i>time</i> ] [ <code>&#8211;script-dir</code> <i>path</i> ] [ <code>&#8211;tail-args</code> <i>arguments_for_tail_program</i> ] [ <code>&#8211;tail-program-name</code> <i>filename</i> ] [ <code>&#8211;version|-V</code> ] [ <code>&#8211;use-cpan-file-tail</code> ] [ [ <code>&#8211;examine|-f</code> <i>file_to_examine</i> ] | [ <code>&#8211;read-pipe|-p</code> <i>program_to_pipe_from</i> ] | [ <code>&#8211;tail-file|-t</code> <i>file_to_tail</i> ] ] [ <code>&#8211;debug</code> [ <i>level</i> ] ] [ <code>&#8211;dump-script</code> <i>filename</i> ]</p>
+<p> <code>swatch</code> [ <code>--awk-field-syntax</code> ] [ <code>--config-file|-c</code> <i>file</i> ] [ <code>--daemon</code> ] [ <code>--extra-include-dir|-I</code> <i>path</i> ] [ <code>--extra-module|-M</code> <i>module_name</i> ] [ <code>--help|-h</code> ] [ <code>--input-record-separator</code> <i>regex</i> ] [ <code>--old-style-config|-O</code> ] [ <code>--pid-file</code> <i>file</i> ] [ <code>--restart-time|-r</code> <i>time</i> ] [ <code>--script-dir</code> <i>path</i> ] [ <code>--tail-args</code> <i>arguments_for_tail_program</i> ] [ <code>--tail-program-name</code> <i>filename</i> ] [ <code>--version|-V</code> ] [ <code>--use-cpan-file-tail</code> ] [ [ <code>--examine|-f</code> <i>file_to_examine</i> ] | [ <code>--read-pipe|-p</code> <i>program_to_pipe_from</i> ] | [ <code>--tail-file|-t</code> <i>file_to_tail</i> ] ] [ <code>--debug</code> [ <i>level</i> ] ] [ <code>--dump-script</code> <i>filename</i> ]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>Swatch</code> is designed to monitor system activity. In order for <code>Swatch</code> to be useful, it requires a configuration file which contains <i>pattern(s)</i> to look for and <i>action(s)</i> to perform when each pattern is found.</p>
 <h2>COMMAND LINE OPTIONS</h2>
 <dl>
-<dt><code>&#8211;awk-field-syntax</code></dt>
+<dt><code>--awk-field-syntax</code></dt>
 <dd> Use this option only if you want to overide regular expression backreferencing in favor of <a href="/docs/linux/man/1-awk/">awk</a><code>(1)</code> style field referencing. Included for backward compatability.</dd>
-<dt><code>&#8211;config-file|-c</code> <i>filename</i></dt>
+<dt><code>--config-file|-c</code> <i>filename</i></dt>
 <dd> Tells <code>swatch</code> where to find its configuration file. The default is <i>${</i><i>HOME</i><i>}/.swatchrc</i>.</dd>
-<dt><code>&#8211;daemon</code></dt>
+<dt><code>--daemon</code></dt>
 <dd> This tells <code>swatch</code> to run in the background and disassociate itself from any terminal.</dd>
-<dt><code>&#8211;extra-include-dir|-I</code> <i>path</i></dt>
+<dt><code>--extra-include-dir|-I</code> <i>path</i></dt>
 <dd> This tells <code>swatch</code> where to look for custom <i>action</i> modules.</dd>
-<dt><code>&#8211;extra-module|-M</code> <i>module_name</i></dt>
+<dt><code>--extra-module|-M</code> <i>module_name</i></dt>
 <dd> This tells <code>swatch</code> what custom <i>action</i> modules to load in.</dd>
-<dt><code>&#8211;help|-h</code></dt>
+<dt><code>--help|-h</code></dt>
 <dd> Prints usage information and exits.</dd>
-<dt><code>&#8211;input-record-separator</code>=<i>regular_expression</i></dt>
+<dt><code>--input-record-separator</code>=<i>regular_expression</i></dt>
 <dd> Tells <code>swatch</code> to use <i>regular_expression</i> to delineate the boundary of each input record. The default is a carriage return.</dd>
-<dt><code>&#8211;old-style-config|-O</code></dt>
+<dt><code>--old-style-config|-O</code></dt>
 <dd> This tells <code>swatch</code> that your configuration file is written using the syntax that was abandoned back in the 1990&#8217;s.</dd>
-<dt><code>&#8211;pid-file</code> <i>file</i></dt>
+<dt><code>--pid-file</code> <i>file</i></dt>
 <dd> Writes the process ID to <i>file</i>. Useful when running in daemon mode.</dd>
-<dt><code>&#8211;restart-time</code>=<i>[+]hh:mm[am|pm]</i> or <code>-r</code> <i>[+]hh:mm[am|pm]</i></dt>
+<dt><code>--restart-time</code>=<i>[+]hh:mm[am|pm]</i> or <code>-r</code> <i>[+]hh:mm[am|pm]</i></dt>
 <dd> Restart at the specified time where <i>hh</i> is hours and <i>mm</i> is minutes. If the am/pm indicator is omitted, then a 24-hour clock is assumed. If the time is preceded by the &#8220;+&#8221; character, then the restart time will be set to the current time plus the specified time and the am/pm indicator will be ignored.</dd>
-<dt><code>&#8211;script-dir</code>=<i>/path/to/directory</i></dt>
+<dt><code>--script-dir</code>=<i>/path/to/directory</i></dt>
 <dd> This switch causes the temporary watcher script to be written to a file in the specified directory rather than the user&#8217;s home directory. It is highly advised that you do <code>NOT</code> use directories that are writable by others such as /tmp.</dd>
-<dt><code>&#8211;tail-args</code> <i>arguments_for_tail_program</i></dt>
+<dt><code>--tail-args</code> <i>arguments_for_tail_program</i></dt>
 <dd> Pass specific options to the <a href="/docs/linux/man/1-tail/">tail</a><code>(1)</code> program.</dd>
-<dt><code>&#8211;tail-program-name</code> <i>filename</i></dt>
+<dt><code>--tail-program-name</code> <i>filename</i></dt>
 <dd> Runs an alternate <a href="/docs/linux/man/1-tail/">tail</a><code>(1)</code> like program instead of the system default.</dd>
-<dt><code>&#8211;version</code> or <code>-V</code></dt>
+<dt><code>--version</code> or <code>-V</code></dt>
 <dd> Prints version information and exits.</dd>
-<dt><code>&#8211;use-cpan-file-tail</code></dt>
+<dt><code>--use-cpan-file-tail</code></dt>
 <dd> Use CPAN&#8216;s File::Tail module to read the log file instead of the <i><a href="/docs/linux/man/1-tail/">tail</a></i>(1) command.</dd></dl>
 <p> You may specify only one of the following options:</p>
 <dl>
-<dt><code>&#8211;tail-file</code>=<i>filename</i> or <code>-t</code> <i>filename</i></dt>
+<dt><code>--tail-file</code>=<i>filename</i> or <code>-t</code> <i>filename</i></dt>
 <dd> Examine lines of text as they are added to filename.</dd>
-<dt><code>&#8211;read-pipe</code>=<i>command</i> or <code>-p</code> <i>command</i></dt>
+<dt><code>--read-pipe</code>=<i>command</i> or <code>-p</code> <i>command</i></dt>
 <dd> Examine input piped in from the <i>command</i>.</dd>
-<dt><code>&#8211;examine</code>=<i>filename</i> or <code>-f</code> <i>filename</i></dt>
+<dt><code>--examine</code>=<i>filename</i> or <code>-f</code> <i>filename</i></dt>
 <dd> Use <i>filename</i> as the file to examine. <code>Swatch</code> will do a single pass through the named file.</dd></dl>
 <p> The following options are purely for debugging purposes, but are documented here for completeness:</p>
 <dl>
-<dt><code>&#8211;debug</code>[=<i>level</i>]</dt>
+<dt><code>--debug</code>[=<i>level</i>]</dt>
 <dd> Spew out various levels of debugging for swatch developers.</dd>
-<dt><code>&#8211;dump-script</code>[=<i>filename</i>]</dt>
+<dt><code>--dump-script</code>[=<i>filename</i>]</dt>
 <dd> Instead of running the watcher script after it is generated, it is written to <i>filename</i> or to STDOUT.</dd></dl>
 <p> If swatch is called with no options, it is the same as typing the command line </p>
 <pre>
@@ -89,16 +89,13 @@ description: "swatch – simple watcher"
 <dd> This action has been depreciated. Use <code>threshold</code> instead For example,</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> throttle 15:00,key=&#8220;foo&#8221;</dd></dl>
+<dd> throttle 15:00,key=&#8220;foo&#8221;</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> would look like this </p>
 </dd><dl>
-<dt>
-</dt><dd> threshold track_by=&#8220;foo&#8221;,type=limit,count=1,seconds=900</dd></dl>
+<dd> threshold track_by=&#8220;foo&#8221;,type=limit,count=1,seconds=900</dd></dl>
 </dl>
 <dl>
 </dl>
@@ -136,8 +133,7 @@ description: "swatch – simple watcher"
 <dd> Use this option to specify windows of time and days when the action can be performed. For example:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> mail=sysad-pager [at] somehost.somedomain,when=1-6:8-17</dd></dl>
+<dd> mail=sysad-pager [at] somehost.somedomain,when=1-6:8-17</dd></dl>
 </dl>
 <dl>
 </dl>
@@ -149,23 +145,20 @@ description: "swatch – simple watcher"
 <p> Its intended use is to permit variable substitution. For example:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd> perlcode <tt>$syslog</tt>=&#8220;^\w{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}.*&#8221;; </dd>
+<dd> perlcode <tt>$syslog</tt>=&#8220;^\w{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}.*&#8221;; </dd>
 <p> watchfor /$syslog hostname pppd/&gt;</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
-<p> but any valid Perl is permitted. Remember the semicolon, and make judicious use of the <code>&#8211;dump-script</code> option if you run into trouble.</dd></dl>
+<dd>
+<p> but any valid Perl is permitted. Remember the semicolon, and make judicious use of the <code>--dump-script</code> option if you run into trouble.</dd></dl>
 </dl>
 <h2>CONFIGURATION EXAMPLE</h2>
 <dl>
-<dt>
-</dt><dd> perlcode my <tt>$fsf_regex</tt> = &#8216;\d{2}:\d{2}:\d{2}\s+(.* file system full)&#8217;; </dd>
+<dd> perlcode my <tt>$fsf_regex</tt> = &#8216;\d{2}:\d{2}:\d{2}\s+(.* file system full)&#8217;; </dd>
 <p> watchfor /$fsf_regex/<br/>
-&nbsp;<wbr>threshold track_by=$1,type=limit,count=1,seconds=60<br/>
-&nbsp;<wbr>echo<br/>
-&nbsp;<wbr>bell</dl>
+&nbsp;threshold track_by=$1,type=limit,count=1,seconds=60<br/>
+&nbsp;echo<br/>
+&nbsp;bell</dl>
 <p> In this example, a line which contains the string &#8220;file system full&#8221; will be echoed and the screen bell will sound. Also, <code>threshold</code> will use what is matched within the parentheses as its key rather than trying to use the log message with its time stamp cut out. Multiple instances of the message will not be echoed if they appear within a minute of the first one. Instead the following message will be acted upon after the time interval has expired.</p>
 <h2>SEE ALSO</h2>
 <p> signal<code>(3)</code>, <a href="/docs/linux/man/1-perl/">perl</a><code>(1)</code>, <a href="/docs/linux/man/1-perlre/">perlre</a><code>(1)</code></p>

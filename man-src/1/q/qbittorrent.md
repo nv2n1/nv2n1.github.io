@@ -5,6 +5,7 @@ name: "qbittorrent"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-qbittorrent/"
+description: "qBittorrent - a Bittorrent client written in C++ / Qt"
 ---
 
 qBittorrent - a Bittorrent client written in C++ / Qt 

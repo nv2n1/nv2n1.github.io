@@ -15,55 +15,55 @@ description: "sed – stream editor for filtering and transforming text"
 <p> <i>Sed</i> is a stream editor. A stream editor is used to perform basic text transformations on an input stream (a file or input from a pipeline). While in some ways similar to an editor which permits scripted edits (such as <i>ed</i>), <i>sed</i> works by making only one pass over the input(s), and is consequently more efficient. But it is <i>sed</i>&#8216;s ability to filter text in a pipeline which particularly distinguishes it from other types of editors. </p>
 <dl>
 <dt><code>-n</code>, <code>--quiet</code>, <code>--silent</code></dt>
-<dd>  </dd>
+
 <dd> <p> suppress automatic printing of pattern space </p>
  </dd>
 <dt><code>--debug</code></dt>
-<dd>  </dd>
+
 <dd> <p> annotate program execution </p>
  </dd>
 <dt><code>-e</code> script, <code>--expression</code>=<i>script</i></dt>
-<dd>  </dd>
+
 <dd> <p> add the script to the commands to be executed </p>
  </dd>
 <dt><code>-f</code> script-file, <code>--file</code>=<i>script-file</i></dt>
-<dd>  </dd>
+
 <dd> <p> add the contents of script-file to the commands to be executed </p>
  </dd>
 <dt><code>--follow-symlinks</code></dt>
-<dd>  </dd>
+
 <dd> <p> follow symlinks when processing in place </p>
  </dd>
 <dt><code>-i[SUFFIX]</code>, <code>--in-place</code>[=<i>SUFFIX</i>] </dt>
-<dd>  </dd>
+
 <dd> <p> edit files in place (makes backup if SUFFIX supplied) </p>
  </dd>
 <dt><code>-l</code> N, <code>--line-length</code>=<i>N</i></dt>
-<dd>  </dd>
+
 <dd> <p> specify the desired line-wrap length for the `l&#8217; command </p>
  </dd>
 <dt><code>--posix</code></dt>
-<dd>  </dd>
+
 <dd> <p> disable all GNU extensions. </p>
  </dd>
 <dt><code>-E</code>, <code>-r</code>, <code>--regexp-extended</code></dt>
-<dd>  </dd>
+
 <dd> <p> use extended regular expressions in the script (for portability use POSIX <code>-E</code>). </p>
  </dd>
 <dt><code>-s</code>, <code>--separate</code></dt>
-<dd>  </dd>
+
 <dd> <p> consider files as separate rather than as a single, continuous long stream. </p>
  </dd>
 <dt><code>--sandbox</code></dt>
-<dd>  </dd>
+
 <dd> <p> operate in sandbox mode (disable e/r/w commands). </p>
  </dd>
 <dt><code>-u</code>, <code>--unbuffered</code></dt>
-<dd>  </dd>
+
 <dd> <p> load minimal amounts of data from the input files and flush the output buffers more often </p>
  </dd>
 <dt><code>-z</code>, <code>--null-data</code></dt>
-<dd>  </dd>
+
 <dd> <p> separate lines by NUL characters </p>
  </dd>
 <dt><code>--help</code></dt>
@@ -93,12 +93,12 @@ description: "sed – stream editor for filtering and transforming text"
 <dd> <p> Print the current line number. </p>
  </dd>
 <dt>a \</dt>
-<dd>  </dd>
+
 <dt><i>text</i></dt>
 <dd> <p> Append <i>text</i>, which has each embedded newline preceded by a backslash. </p>
  </dd>
 <dt>i \</dt>
-<dd>  </dd>
+
 <dt><i>text</i></dt>
 <dd> <p> Insert <i>text</i>, which has each embedded newline preceded by a backslash. </p>
  </dd>
@@ -123,7 +123,7 @@ description: "sed – stream editor for filtering and transforming text"
 <dd> <p> Branch to <i>label</i>; if <i>label</i> is omitted, branch to end of script. </p>
  </dd>
 <dt>c \</dt>
-<dd>  </dd>
+
 <dt><i>text</i></dt>
 <dd> <p> Replace the selected lines with <i>text</i>, which has each embedded newline preceded by a backslash. </p>
  </dd>

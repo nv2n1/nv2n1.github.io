@@ -945,8 +945,7 @@ void sub2(pMY_CXT)<br/>
 <dt>MY_CXT_CLONE</dt>
 <dd> By default, when a new interpreter is created as a copy of an existing one (eg via <tt>&quot;threads-&gt;create()&quot;</tt>), both interpreters share the same physical my_cxt_t structure. Calling <tt>&quot;MY_CXT_CLONE&quot;</tt> (typically via the package&#8217;s <tt>&quot;CLONE()&quot;</tt> function), causes a byte-for-byte copy of the structure to be taken, and any future dMY_CXT will cause the copy to be accessed instead.</dd>
 <dt>MY_CXT_INIT_INTERP(my_perl)</dt>
-<dd>
-</dd><dt>dMY_CXT_INTERP(my_perl)</dt>
+<dt>dMY_CXT_INTERP(my_perl)</dt>
 <dd> These are versions of the macros which take an explicit interpreter as an argument.</dd></dl>
 <p> Note that these macros will only work together within the <i>same</i> source file; that is, a dMY_CTX in one source file will access a different structure than a dMY_CTX in another source file.</p>
 <h3>Thread-aware system interfaces</h3>

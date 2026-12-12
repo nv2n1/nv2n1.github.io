@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-alink/"
 description: "alink – link (reloacatable) object files created by AS"
 ---
 
-<p> <code>alink &#8211; link (reloacatable) object files created by AS</code></p>
+<p> <code>alink -- link (reloacatable) object files created by AS</code></p>
 <h2>SYNTAX</h2>
 <p> <code>alink</code> &lt;source file(s)&gt; &lt;target file&gt; [options] </p>
 <h2>DESCRIPTION</h2>

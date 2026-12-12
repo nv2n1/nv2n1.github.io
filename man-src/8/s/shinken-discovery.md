@@ -19,31 +19,31 @@ description: "shinken-discovery – Shinken discovery command"
 <dt><code>&#8212; version</code></dt>
 <dd>Show the version and exit</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-c </code>CONFIGFILE, &#8211;cfg-input CONFIGGILE</dt>
 <dd>Discovery configuration file</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-o </code>OUTPUT_PATH, &#8211;dir-output OUTPUT_PATH</dt>
 <dd>Directory output for results</dd>
 <dl>
-<dd></dd></dl>
-<dt><code>-w, &#8211;overright</code></dt>
+</dl>
+<dt><code>-w, --overright</code></dt>
 <dd>Allow overwriting existing files (disabled by default)</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-r </code>RUNNERS</dt>
 <dd>Comma-separated list of discovery runner modules to use</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-m </code>MACROS</dt>
 <dd>List of macros to pass to discovery runner modules. Must be the last argument. Ex: NMAPTARGETS=192.168.0.0/24</dd>
 <dl>
-<dd></dd></dl>
-<dt><code>-h, &#8211;help</code></dt>
+</dl>
+<dt><code>-h, --help</code></dt>
 <dd>Print detailed help screen.</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>Authors</h2>
 <p>David Hannequin. Arthur Gautier. Michael Leinartas.</p>

@@ -4,6 +4,7 @@ name: "gammu-smsd-pgsql"
 section: "7"
 letter: "g"
 url: "/docs/linux/man/7-gammu-smsd-pgsql/"
+description: "gammu-smsd-pgsql - gammu-smsd (1) backend using PostgreSQL database server as a message storage"
 ---
 
 gammu-smsd-pgsql - <a HREF="/docs/linux/man/1-gammu-smsd/">gammu-smsd</a>(1) backend using PostgreSQL database server as a message storage 

@@ -28,7 +28,7 @@ description: "gnutls_server_name_get – API function"
 <p> This function will allow you to get the name indication (if any), a client has sent. The name indication may be any of the enumeration gnutls_server_name_type_t. </p>
 <p> If <i>type</i> is GNUTLS_NAME_DNS, then this function is to be used by servers that support virtual hosting, and the data will be a null terminated UTF-8 string. </p>
 <p> If <i>data</i> has not enough size to hold the server name GNUTLS_E_SHORT_MEMORY_BUFFER is returned, and <i>data_length</i> will hold the required size. </p>
-<p>&nbsp;<wbr><i>index</i>&nbsp;<wbr>is used to retrieve more than one server names&nbsp;<wbr>(if sent by the client). The first server name has an index of 0, the second 1 and so on. If no name with the given index exists GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE is returned.</p>
+<p>&nbsp;<i>index</i>&nbsp;is used to retrieve more than one server names&nbsp;(if sent by the client). The first server name has an index of 0, the second 1 and so on. If no name with the given index exists GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE is returned.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise a negative error code is returned.</p>
 <h2>REPORTING BUGS</h2>

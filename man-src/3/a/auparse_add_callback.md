@@ -24,7 +24,7 @@ void auparse_add_callback(auparse_state_t *au, auparse_callback_ptr callback,
 <dl>
 <dt><i>au</i></dt>
 <dd>
-&nbsp;<wbr>a pointer to the parse_state</dd>
+&nbsp;a pointer to the parse_state</dd>
 <dt><i>cb_event_type</i></dt>
 <dd> enumerated value indicating the reason why the callback was invoked</dd>
 <dt><i>user_data</i></dt>

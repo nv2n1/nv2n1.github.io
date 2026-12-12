@@ -18,8 +18,7 @@ description: "dlasv2.f –"
 <p> <code>DLASV2</code> computes the singular value decomposition of a 2-by-2 triangular matrix. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  DLASV2 computes the singular value decomposition of a 2-by-2
  triangular matrix
@@ -31,11 +30,10 @@ description: "dlasv2.f –"
     [ CSL  SNL ] [  F   G  ] [ CSR -SNR ]  =  [ SSMAX   0   ]
     [-SNL  CSL ] [  0   H  ] [ SNR  CSR ]     [  0    SSMIN ].
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>F</i> </dd>
+<dd> <i>F</i> </dd>
 <pre>
           F is DOUBLE PRECISION
           The (1,1) element of the 2-by-2 matrix.
@@ -80,22 +78,19 @@ description: "dlasv2.f –"
           The vector (CSR, SNR) is a unit right singular vector for the
           singular value abs(SSMAX).
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   Any input parameter may be aliased with any output parameter.
   Barring over/underflow and assuming a guard digit in subtraction, all
@@ -111,7 +106,7 @@ description: "dlasv2.f –"
   may correspond to a matrix modified by perturbations of size near
   the underflow threshold.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 139 of file dlasv2.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

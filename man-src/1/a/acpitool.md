@@ -20,23 +20,23 @@ description: "acpitool – a Linux ACPI client, allowing you to query or set ACP
 <p> If you have an <code>IBM Thinkpad</code> laptop, it can once again set the LCD brightness level, and also eject the ultrabay device. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a, &#8211;ac_adapter </code></dt>
+<dt><code>-a, --ac_adapter </code></dt>
 <dd> Show AC adapter presence</dd>
 <dt><code>-A </code></dt>
 <dd> Show supported Asus ACPI extensions (LCD brightness level, video out routing DSDT/acpi4asus info)</dd>
 <dt><code>-b</code></dt>
 <dd> Show battery status information, available batteries only.</dd>
-<dt><code>-B, &#8211;battery</code></dt>
+<dt><code>-B, --battery</code></dt>
 <dd> Show detailed battery status information, for all battery entries found.</dd>
-<dt><code>-c, &#8211;cpu</code></dt>
+<dt><code>-c, --cpu</code></dt>
 <dd> Show CPU information (type, speed, PM capabilities, throttling states, c-state usage, frequency scaling).</dd>
 <dt><code>-e</code></dt>
 <dd> Show just about everything : more info on the batteries, ACPI version, kernel version, CPU, . . .</dd>
-<dt><code>-f, &#8211;fan</code></dt>
+<dt><code>-f, --fan</code></dt>
 <dd> Show fan status (shows fan info specific to Toshiba or IBM Thinkpad, if applicable).</dd>
 <dt><code>-F x</code></dt>
 <dd> Force the fan on (x=1) or switch back to auto mode (x=0). Works only on Toshiba laptops. The fan is switched off ONLY if it was forced on first, not if it was switched on automatically. Requires write access to <i>/proc/acpi/toshiba/fan</i></dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show help text.</dd>
 <dt><code>-j</code></dt>
 <dd> Eject Thinkpad ultrabay device. Requires write acces to <i>/proc/acpi/ibm/bay</i></dd>
@@ -49,17 +49,17 @@ description: "acpitool – a Linux ACPI client, allowing you to query or set ACP
 <dd> Switch the wireless led on (x=1) or off (x=0). Works only on Asus laptops. Requires write access to <i>/proc/acpi/asus/wled</i> </dd>
 <dt><code>-o x</code></dt>
 <dd> Switch the LCD panel on (x=1) or off (x=0). Works only on Asus laptops. Requires write access to <i>/proc/acpi/asus/lcd</i> </dd>
-<dt><code>-s, &#8211;suspend to memory</code></dt>
+<dt><code>-s, --suspend to memory</code></dt>
 <dd> Put the machine into sleep state S3, if possible. Requires write access to <i>/proc/acpi/sleep </i> (kernel 2.4.x) or <i>/sys/power/state</i> (kernel 2.6.x)</dd>
-<dt><code>-S, &#8211;suspend to disk ?</code></dt>
+<dt><code>-S, --suspend to disk ?</code></dt>
 <dd> Put the machine into sleep state S4, if possible. Requires write access to <i>/proc/acpi/sleep </i> (kernel 2.4.x) or <i>/sys/power/state</i> (kernel 2.6.x)</dd>
-<dt><code>-t, &#8211;thermal</code></dt>
+<dt><code>-t, --thermal</code></dt>
 <dd> Show thermal zone(s) information, including trip_points.</dd>
-<dt><code>-T, &#8211;Toshiba</code></dt>
+<dt><code>-T, --Toshiba</code></dt>
 <dd> Show supported Toshiba ACPI extensions, currently being LCD brightness level, video out routing (what display is the video chip sending to) and fan status (on/off, forced or not).</dd>
 <dt><code>-v</code></dt>
 <dd> Show more verbose output when something is not found. Makes sense only when used together with other options.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show acpitool version number and release date, then exit.</dd>
 <dt><code>-w</code></dt>
 <dd> Show the wakeup capable devices. (Available since ACPI 20040715, check your version).</dd>

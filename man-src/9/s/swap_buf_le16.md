@@ -13,8 +13,7 @@ description: "swap_buf_le16 – swap halves of 16-bit words in place"
 <h2>Arguments</h2>
 <p><i>buf</i></p>
 <dl>
-<dd>
-</dd><dd>Buffer to swap</dd></dl>
+<dd>Buffer to swap</dd></dl>
 <p> <i>buf_words</i></p>
 <dl>
 <dd>Number of 16-bit words in buffer.</dd></dl>

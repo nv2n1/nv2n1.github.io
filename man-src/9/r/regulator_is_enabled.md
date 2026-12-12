@@ -13,8 +13,7 @@ description: "regulator_is_enabled – is the regulator output enabled"
 <h2>Arguments</h2>
 <p><i>regulator</i></p>
 <dl>
-<dd>
-</dd><dd>regulator source</dd></dl>
+<dd>regulator source</dd></dl>
 <h2>Description</h2>
 <p>Returns positive if the regulator driver backing the source/client has requested that the device be enabled, zero if it hasn&#8217;t, else a negative errno code. </p>
 <p> Note that the device backing this regulator handle can have multiple users, so it might be enabled even if <code>regulator_enable</code> was never called for this particular source.</p>
@@ -24,7 +23,7 @@ description: "regulator_is_enabled – is the regulator output enabled"
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

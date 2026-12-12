@@ -72,65 +72,65 @@ description: "mount_namespaces – overview of Linux mount namespaces"
 <p> If none of the above tags is present, then this is a private mount.</p>
 <h3>MS_SHARED and MS_PRIVATE example</h3>
 <p>Suppose that on a terminal in the initial mount namespace, we mark one mount point as shared and another as private, and then view the mounts in <i>/proc/self/mountinfo</i>: </p>
-<p> sh1# <code>mount &#8211;make-shared /mntS</code> sh1# <code>mount &#8211;make-private /mntP</code> sh1# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ &#8211; .*//&#8217;</code> 77 61 8:17 / /mntS rw,relatime shared:1 83 61 8:15 / /mntP rw,relatime </p>
+<p> sh1# <code>mount --make-shared /mntS</code> sh1# <code>mount --make-private /mntP</code> sh1# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 77 61 8:17 / /mntS rw,relatime shared:1 83 61 8:15 / /mntP rw,relatime </p>
 <p> From the <i>/proc/self/mountinfo</i> output, we see that <i>/mntS</i> is a shared mount in peer group 1, and that <i>/mntP</i> has no optional tags, indicating that it is a private mount. The first two fields in each record in this file are the unique ID for this mount, and the mount ID of the parent mount. We can further inspect this file to see that the parent mount point of <i>/mntS</i> and <i>/mntP</i> is the root directory, <i>/</i>, which is mounted as private: </p>
-<p> sh1# <code>cat /proc/self/mountinfo | awk &#8216;$1 == 61&#8217; | sed &#8216;s/ &#8211; .*//&#8217;</code> 61 0 8:2 / / rw,relatime </p>
+<p> sh1# <code>cat /proc/self/mountinfo | awk &#8216;$1 == 61&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 61 0 8:2 / / rw,relatime </p>
 <p> On a second terminal, we create a new mount namespace where we run a second shell and inspect the mounts: </p>
-<p> $ <code>PS1=&#8217;sh2# &#8216; sudo unshare -m &#8211;propagation unchanged sh</code> sh2# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ &#8211; .*//&#8217;</code> 222 145 8:17 / /mntS rw,relatime shared:1 225 145 8:15 / /mntP rw,relatime </p>
+<p> $ <code>PS1=&#8217;sh2# &#8216; sudo unshare -m --propagation unchanged sh</code> sh2# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 222 145 8:17 / /mntS rw,relatime shared:1 225 145 8:15 / /mntP rw,relatime </p>
 <p> The new mount namespace received a copy of the initial mount namespace&#8217;s mount points. These new mount points maintain the same propagation types, but have unique mount IDs. (The <i>&#8211;propagation unchanged</i> option prevents <code><a href="/docs/linux/man/1-unshare/">unshare</a></code>(1) from marking all mounts as private when creating a new mount namespace, which it does by default.) </p>
 <p> In the second terminal, we then create submounts under each of <i>/mntS</i> and <i>/mntP</i> and inspect the set-up: </p>
-<p> sh2# <code>mkdir /mntS/a</code> sh2# <code>mount /dev/sdb6 /mntS/a</code> sh2# <code>mkdir /mntP/b</code> sh2# <code>mount /dev/sdb7 /mntP/b</code> sh2# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ &#8211; .*//&#8217;</code> 222 145 8:17 / /mntS rw,relatime shared:1 225 145 8:15 / /mntP rw,relatime 178 222 8:22 / /mntS/a rw,relatime shared:2 230 225 8:23 / /mntP/b rw,relatime </p>
+<p> sh2# <code>mkdir /mntS/a</code> sh2# <code>mount /dev/sdb6 /mntS/a</code> sh2# <code>mkdir /mntP/b</code> sh2# <code>mount /dev/sdb7 /mntP/b</code> sh2# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 222 145 8:17 / /mntS rw,relatime shared:1 225 145 8:15 / /mntP rw,relatime 178 222 8:22 / /mntS/a rw,relatime shared:2 230 225 8:23 / /mntP/b rw,relatime </p>
 <p> From the above, it can be seen that <i>/mntS/a</i> was created as shared (inheriting this setting from its parent mount) and <i>/mntP/b</i> was created as a private mount. </p>
 <p> Returning to the first terminal and inspecting the set-up, we see that the new mount created under the shared mount point <i>/mntS</i> propagated to its peer mount (in the initial mount namespace), but the new mount created under the private mount point <i>/mntP</i> did not propagate: </p>
-<p> sh1# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ &#8211; .*//&#8217;</code> 77 61 8:17 / /mntS rw,relatime shared:1 83 61 8:15 / /mntP rw,relatime 179 77 8:22 / /mntS/a rw,relatime shared:2</p>
+<p> sh1# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 77 61 8:17 / /mntS rw,relatime shared:1 83 61 8:15 / /mntP rw,relatime 179 77 8:22 / /mntS/a rw,relatime shared:2</p>
 <h3>MS_SLAVE example</h3>
 <p>Making a mount point a slave allows it to receive propagated mount and unmount events from a master shared peer group, while preventing it from propagating events to that master. This is useful if we want to (say) receive a mount event when an optical disk is mounted in the master shared peer group (in another mount namespace), but want to prevent mount and unmount events under the slave mount from having side effects in other namespaces. </p>
 <p> We can demonstrate the effect of slaving by first marking two mount points as shared in the initial mount namespace: </p>
-<p> sh1# <code>mount &#8211;make-shared /mntX</code> sh1# <code>mount &#8211;make-shared /mntY</code> sh1# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ &#8211; .*//&#8217;</code> 132 83 8:23 / /mntX rw,relatime shared:1 133 83 8:22 / /mntY rw,relatime shared:2 </p>
+<p> sh1# <code>mount --make-shared /mntX</code> sh1# <code>mount --make-shared /mntY</code> sh1# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 132 83 8:23 / /mntX rw,relatime shared:1 133 83 8:22 / /mntY rw,relatime shared:2 </p>
 <p> On a second terminal, we create a new mount namespace and inspect the mount points: </p>
-<p> sh2# <code>unshare -m &#8211;propagation unchanged sh</code> sh2# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ &#8211; .*//&#8217;</code> 168 167 8:23 / /mntX rw,relatime shared:1 169 167 8:22 / /mntY rw,relatime shared:2 </p>
+<p> sh2# <code>unshare -m --propagation unchanged sh</code> sh2# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 168 167 8:23 / /mntX rw,relatime shared:1 169 167 8:22 / /mntY rw,relatime shared:2 </p>
 <p> In the new mount namespace, we then mark one of the mount points as a slave: </p>
-<p> sh2# <code>mount &#8211;make-slave /mntY</code> sh2# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ &#8211; .*//&#8217;</code> 168 167 8:23 / /mntX rw,relatime shared:1 169 167 8:22 / /mntY rw,relatime master:2 </p>
+<p> sh2# <code>mount --make-slave /mntY</code> sh2# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 168 167 8:23 / /mntX rw,relatime shared:1 169 167 8:22 / /mntY rw,relatime master:2 </p>
 <p> From the above output, we see that <i>/mntY</i> is now a slave mount that is receiving propagation events from the shared peer group with the ID 2. </p>
 <p> Continuing in the new namespace, we create submounts under each of <i>/mntX</i> and <i>/mntY</i>: </p>
 <p> sh2# <code>mkdir /mntX/a</code> sh2# <code>mount /dev/sda3 /mntX/a</code> sh2# <code>mkdir /mntY/b</code> sh2# <code>mount /dev/sda5 /mntY/b</code> </p>
 <p> When we inspect the state of the mount points in the new mount namespace, we see that <i>/mntX/a</i> was created as a new shared mount (inheriting the &quot;shared&quot; setting from its parent mount) and <i>/mntY/b</i> was created as a private mount: </p>
-<p> sh2# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ &#8211; .*//&#8217;</code> 168 167 8:23 / /mntX rw,relatime shared:1 169 167 8:22 / /mntY rw,relatime master:2 173 168 8:3 / /mntX/a rw,relatime shared:3 175 169 8:5 / /mntY/b rw,relatime </p>
+<p> sh2# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 168 167 8:23 / /mntX rw,relatime shared:1 169 167 8:22 / /mntY rw,relatime master:2 173 168 8:3 / /mntX/a rw,relatime shared:3 175 169 8:5 / /mntY/b rw,relatime </p>
 <p> Returning to the first terminal (in the initial mount namespace), we see that the mount <i>/mntX/a</i> propagated to the peer (the shared <i>/mntX</i>), but the mount <i>/mntY/b</i> was not propagated: </p>
-<p> sh1# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ &#8211; .*//&#8217;</code> 132 83 8:23 / /mntX rw,relatime shared:1 133 83 8:22 / /mntY rw,relatime shared:2 174 132 8:3 / /mntX/a rw,relatime shared:3 </p>
+<p> sh1# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 132 83 8:23 / /mntX rw,relatime shared:1 133 83 8:22 / /mntY rw,relatime shared:2 174 132 8:3 / /mntX/a rw,relatime shared:3 </p>
 <p> Now we create a new mount point under <i>/mntY</i> in the first shell: </p>
-<p> sh1# <code>mkdir /mntY/c</code> sh1# <code>mount /dev/sda1 /mntY/c</code> sh1# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ &#8211; .*//&#8217;</code> 132 83 8:23 / /mntX rw,relatime shared:1 133 83 8:22 / /mntY rw,relatime shared:2 174 132 8:3 / /mntX/a rw,relatime shared:3 178 133 8:1 / /mntY/c rw,relatime shared:4 </p>
+<p> sh1# <code>mkdir /mntY/c</code> sh1# <code>mount /dev/sda1 /mntY/c</code> sh1# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 132 83 8:23 / /mntX rw,relatime shared:1 133 83 8:22 / /mntY rw,relatime shared:2 174 132 8:3 / /mntX/a rw,relatime shared:3 178 133 8:1 / /mntY/c rw,relatime shared:4 </p>
 <p> When we examine the mount points in the second mount namespace, we see that in this case the new mount has been propagated to the slave mount point, and that the new mount is itself a slave mount (to peer group 4): </p>
-<p> sh2# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ &#8211; .*//&#8217;</code> 168 167 8:23 / /mntX rw,relatime shared:1 169 167 8:22 / /mntY rw,relatime master:2 173 168 8:3 / /mntX/a rw,relatime shared:3 175 169 8:5 / /mntY/b rw,relatime 179 169 8:1 / /mntY/c rw,relatime master:4</p>
+<p> sh2# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 168 167 8:23 / /mntX rw,relatime shared:1 169 167 8:22 / /mntY rw,relatime master:2 173 168 8:3 / /mntX/a rw,relatime shared:3 175 169 8:5 / /mntY/b rw,relatime 179 169 8:1 / /mntY/c rw,relatime master:4</p>
 <h3>MS_UNBINDABLE example</h3>
 <p>One of the primary purposes of unbindable mounts is to avoid the &quot;mount point explosion&quot; problem when repeatedly performing bind mounts of a higher-level subtree at a lower-level mount point. The problem is illustrated by the following shell session. </p>
 <p> Suppose we have a system with the following mount points: </p>
 <p> # <code>mount | awk &#8216;{print $1, $2, $3}&#8217;</code> /dev/sda1 on / /dev/sdb6 on /mntX /dev/sdb7 on /mntY </p>
 <p> Suppose furthermore that we wish to recursively bind mount the root directory under several users&#8217; home directories. We do this for the first user, and inspect the mount points: </p>
-<p> # <code>mount &#8211;rbind / /home/cecilia/</code> # <code>mount | awk &#8216;{print $1, $2, $3}&#8217;</code> /dev/sda1 on / /dev/sdb6 on /mntX /dev/sdb7 on /mntY /dev/sda1 on /home/cecilia /dev/sdb6 on /home/cecilia/mntX /dev/sdb7 on /home/cecilia/mntY </p>
+<p> # <code>mount --rbind / /home/cecilia/</code> # <code>mount | awk &#8216;{print $1, $2, $3}&#8217;</code> /dev/sda1 on / /dev/sdb6 on /mntX /dev/sdb7 on /mntY /dev/sda1 on /home/cecilia /dev/sdb6 on /home/cecilia/mntX /dev/sdb7 on /home/cecilia/mntY </p>
 <p> When we repeat this operation for the second user, we start to see the explosion problem: </p>
-<p> # <code>mount &#8211;rbind / /home/henry</code> # <code>mount | awk &#8216;{print $1, $2, $3}&#8217;</code> /dev/sda1 on / /dev/sdb6 on /mntX /dev/sdb7 on /mntY /dev/sda1 on /home/cecilia /dev/sdb6 on /home/cecilia/mntX /dev/sdb7 on /home/cecilia/mntY /dev/sda1 on /home/henry /dev/sdb6 on /home/henry/mntX /dev/sdb7 on /home/henry/mntY /dev/sda1 on /home/henry/home/cecilia /dev/sdb6 on /home/henry/home/cecilia/mntX /dev/sdb7 on /home/henry/home/cecilia/mntY </p>
+<p> # <code>mount --rbind / /home/henry</code> # <code>mount | awk &#8216;{print $1, $2, $3}&#8217;</code> /dev/sda1 on / /dev/sdb6 on /mntX /dev/sdb7 on /mntY /dev/sda1 on /home/cecilia /dev/sdb6 on /home/cecilia/mntX /dev/sdb7 on /home/cecilia/mntY /dev/sda1 on /home/henry /dev/sdb6 on /home/henry/mntX /dev/sdb7 on /home/henry/mntY /dev/sda1 on /home/henry/home/cecilia /dev/sdb6 on /home/henry/home/cecilia/mntX /dev/sdb7 on /home/henry/home/cecilia/mntY </p>
 <p> Under <i>/home/henry</i>, we have not only recursively added the <i>/mntX</i> and <i>/mntY</i> mounts, but also the recursive mounts of those directories under <i>/home/cecilia</i> that were created in the previous step. Upon repeating the step for a third user, it becomes obvious that the explosion is exponential in nature: </p>
-<p> # <code>mount &#8211;rbind / /home/otto</code> # <code>mount | awk &#8216;{print $1, $2, $3}&#8217;</code> /dev/sda1 on / /dev/sdb6 on /mntX /dev/sdb7 on /mntY /dev/sda1 on /home/cecilia /dev/sdb6 on /home/cecilia/mntX /dev/sdb7 on /home/cecilia/mntY /dev/sda1 on /home/henry /dev/sdb6 on /home/henry/mntX /dev/sdb7 on /home/henry/mntY /dev/sda1 on /home/henry/home/cecilia /dev/sdb6 on /home/henry/home/cecilia/mntX /dev/sdb7 on /home/henry/home/cecilia/mntY /dev/sda1 on /home/otto /dev/sdb6 on /home/otto/mntX /dev/sdb7 on /home/otto/mntY /dev/sda1 on /home/otto/home/cecilia /dev/sdb6 on /home/otto/home/cecilia/mntX /dev/sdb7 on /home/otto/home/cecilia/mntY /dev/sda1 on /home/otto/home/henry /dev/sdb6 on /home/otto/home/henry/mntX /dev/sdb7 on /home/otto/home/henry/mntY /dev/sda1 on /home/otto/home/henry/home/cecilia /dev/sdb6 on /home/otto/home/henry/home/cecilia/mntX /dev/sdb7 on /home/otto/home/henry/home/cecilia/mntY </p>
+<p> # <code>mount --rbind / /home/otto</code> # <code>mount | awk &#8216;{print $1, $2, $3}&#8217;</code> /dev/sda1 on / /dev/sdb6 on /mntX /dev/sdb7 on /mntY /dev/sda1 on /home/cecilia /dev/sdb6 on /home/cecilia/mntX /dev/sdb7 on /home/cecilia/mntY /dev/sda1 on /home/henry /dev/sdb6 on /home/henry/mntX /dev/sdb7 on /home/henry/mntY /dev/sda1 on /home/henry/home/cecilia /dev/sdb6 on /home/henry/home/cecilia/mntX /dev/sdb7 on /home/henry/home/cecilia/mntY /dev/sda1 on /home/otto /dev/sdb6 on /home/otto/mntX /dev/sdb7 on /home/otto/mntY /dev/sda1 on /home/otto/home/cecilia /dev/sdb6 on /home/otto/home/cecilia/mntX /dev/sdb7 on /home/otto/home/cecilia/mntY /dev/sda1 on /home/otto/home/henry /dev/sdb6 on /home/otto/home/henry/mntX /dev/sdb7 on /home/otto/home/henry/mntY /dev/sda1 on /home/otto/home/henry/home/cecilia /dev/sdb6 on /home/otto/home/henry/home/cecilia/mntX /dev/sdb7 on /home/otto/home/henry/home/cecilia/mntY </p>
 <p> The mount explosion problem in the above scenario can be avoided by making each of the new mounts unbindable. The effect of doing this is that recursive mounts of the root directory will not replicate the unbindable mounts. We make such a mount for the first user: </p>
-<p> # <code>mount &#8211;rbind &#8211;make-unbindable / /home/cecilia</code> </p>
+<p> # <code>mount --rbind --make-unbindable / /home/cecilia</code> </p>
 <p> Before going further, we show that unbindable mounts are indeed unbindable: </p>
-<p> # <code>mkdir /mntZ</code> # <code>mount &#8211;bind /home/cecilia /mntZ</code> mount: wrong fs type, bad option, bad superblock on /home/cecilia,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;missing codepage or helper program, or other error </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;In some cases useful info is found in syslog &#8211; try<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;dmesg | tail or so. </p>
+<p> # <code>mkdir /mntZ</code> # <code>mount --bind /home/cecilia /mntZ</code> mount: wrong fs type, bad option, bad superblock on /home/cecilia,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;missing codepage or helper program, or other error </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;In some cases useful info is found in syslog &#8211; try<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dmesg | tail or so. </p>
 <p> Now we create unbindable recursive bind mounts for the other two users: </p>
-<p> # <code>mount &#8211;rbind &#8211;make-unbindable / /home/henry</code> # <code>mount &#8211;rbind &#8211;make-unbindable / /home/otto</code> </p>
+<p> # <code>mount --rbind --make-unbindable / /home/henry</code> # <code>mount --rbind --make-unbindable / /home/otto</code> </p>
 <p> Upon examining the list of mount points, we see there has been no explosion of mount points, because the unbindable mounts were not replicated under each user&#8217;s directory: </p>
 <p> # <code>mount | awk &#8216;{print $1, $2, $3}&#8217;</code> /dev/sda1 on / /dev/sdb6 on /mntX /dev/sdb7 on /mntY /dev/sda1 on /home/cecilia /dev/sdb6 on /home/cecilia/mntX /dev/sdb7 on /home/cecilia/mntY /dev/sda1 on /home/henry /dev/sdb6 on /home/henry/mntX /dev/sdb7 on /home/henry/mntY /dev/sda1 on /home/otto /dev/sdb6 on /home/otto/mntX /dev/sdb7 on /home/otto/mntY</p>
 <h3>Propagation type transitions</h3>
 <p>The following table shows the effect that applying a new propagation type (i.e., <i>mount &#8211;make-xxxx)</i> has on the existing propagation type of a mount point. The rows correspond to existing propagation types, and the columns are the new propagation settings. For reasons of space, &quot;private&quot; is abbreviated as &quot;priv&quot; and &quot;unbindable&quot; as &quot;unbind&quot;. </p>
 <table>
 <tr VALIGN=top>
-<td><code>&nbsp;<wbr>&nbsp;</code></td>
-<td><code>make-shared&nbsp;<wbr>&nbsp;</code></td>
-<td><code>make-slave&nbsp;<wbr>&nbsp;</code></td>
-<td><code>make-priv&nbsp;<wbr>&nbsp;</code></td>
+<td><code>&nbsp;&nbsp;</code></td>
+<td><code>make-shared&nbsp;&nbsp;</code></td>
+<td><code>make-slave&nbsp;&nbsp;</code></td>
+<td><code>make-priv&nbsp;&nbsp;</code></td>
 <td><code>make-unbind&nbsp;</code>
 </td>
 </tr>
@@ -202,20 +202,20 @@ description: "mount_namespaces – overview of Linux mount namespaces"
 <p> Here, <i>A</i> is the source mount point, <i>B</i> is the destination mount point, <i>a</i> is a subdirectory path under the mount point <i>A</i>, and <i>b</i> is a subdirectory path under the mount point <i>B</i>. The propagation type of the resulting mount, <i>B/b</i>, depends on the propagation types of the mount points <i>A</i> and <i>B</i>, and is summarized in the following table. </p>
 <table>
 <tr VALIGN=top>
-<td><code>&nbsp;<wbr>&nbsp;</code></td>
+<td><code>&nbsp;&nbsp;</code></td>
 <td><code>&nbsp;</code></td>
-<td><code>&nbsp;<wbr>&nbsp;</code></td>
-<td><code>source(A)&nbsp;<wbr>&nbsp;</code></td>
-<td><code>&nbsp;<wbr>&nbsp;</code></td>
+<td><code>&nbsp;&nbsp;</code></td>
+<td><code>source(A)&nbsp;&nbsp;</code></td>
+<td><code>&nbsp;&nbsp;</code></td>
 <td>
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>&nbsp;<wbr>&nbsp;</code></td>
+<td><code>&nbsp;&nbsp;</code></td>
 <td><code>&nbsp;</code></td>
-<td><code>shared&nbsp;<wbr>&nbsp;</code></td>
-<td><code>private&nbsp;<wbr>&nbsp;</code></td>
-<td><code>slave&nbsp;<wbr>&nbsp;</code></td>
+<td><code>shared&nbsp;&nbsp;</code></td>
+<td><code>private&nbsp;&nbsp;</code></td>
+<td><code>slave&nbsp;&nbsp;</code></td>
 <td><code>unbind</code>
 </td>
 </tr>
@@ -255,20 +255,20 @@ description: "mount_namespaces – overview of Linux mount namespaces"
 <p> Here, <i>A</i> is the source mount point, <i>B</i> is the destination mount point, and <i>b</i> is a subdirectory path under the mount point <i>B</i>. The propagation type of the resulting mount, <i>B/b</i>, depends on the propagation types of the mount points <i>A</i> and <i>B</i>, and is summarized in the following table. </p>
 <table>
 <tr VALIGN=top>
-<td><code>&nbsp;<wbr>&nbsp;</code></td>
+<td><code>&nbsp;&nbsp;</code></td>
 <td><code>&nbsp;</code></td>
-<td><code>&nbsp;<wbr>&nbsp;</code></td>
-<td><code>source(A)&nbsp;<wbr>&nbsp;</code></td>
-<td><code>&nbsp;<wbr>&nbsp;</code></td>
+<td><code>&nbsp;&nbsp;</code></td>
+<td><code>source(A)&nbsp;&nbsp;</code></td>
+<td><code>&nbsp;&nbsp;</code></td>
 <td>
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>&nbsp;<wbr>&nbsp;</code></td>
+<td><code>&nbsp;&nbsp;</code></td>
 <td><code>&nbsp;</code></td>
-<td><code>shared&nbsp;<wbr>&nbsp;</code></td>
-<td><code>private&nbsp;<wbr>&nbsp;</code></td>
-<td><code>slave&nbsp;<wbr>&nbsp;</code></td>
+<td><code>shared&nbsp;&nbsp;</code></td>
+<td><code>private&nbsp;&nbsp;</code></td>
+<td><code>slave&nbsp;&nbsp;</code></td>
 <td><code>unbind</code>
 </td>
 </tr>
@@ -314,20 +314,20 @@ description: "mount_namespaces – overview of Linux mount namespaces"
 <p>The <i>propagate_from:X</i> tag is shown in the optional fields of a <i>/proc/[pid]/mountinfo</i> record in cases where a process can&#8217;t see a slave&#8217;s immediate master (i.e., the pathname of the master is not reachable from the filesystem root directory) and so cannot determine the chain of propagation between the mounts it can see. </p>
 <p> In the following example, we first create a two-link master-slave chain between the mounts <i>/mnt</i>, <i>/tmp/etc</i>, and <i>/mnt/tmp/etc</i>. Then the <code><a href="/docs/linux/man/1-chroot/">chroot</a></code>(1) command is used to make the <i>/tmp/etc</i> mount point unreachable from the root directory, creating a situation where the master of <i>/mnt/tmp/etc</i> is not reachable from the (new) root directory of the process. </p>
 <p> First, we bind mount the root directory onto <i>/mnt</i> and then bind mount <i>/proc</i> at <i>/mnt/proc</i> so that after the later <code><a href="/docs/linux/man/1-chroot/">chroot</a></code>(1) the <code><a href="/docs/linux/man/5-proc/">proc</a></code>(5) filesystem remains visible at the correct location in the chroot-ed environment. </p>
-<p> # <code>mkdir -p /mnt/proc</code> # <code>mount &#8211;bind / /mnt</code> # <code>mount &#8211;bind /proc /mnt/proc</code> </p>
+<p> # <code>mkdir -p /mnt/proc</code> # <code>mount --bind / /mnt</code> # <code>mount --bind /proc /mnt/proc</code> </p>
 <p> Next, we ensure that the <i>/mnt</i> mount is a shared mount in a new peer group (with no peers): </p>
-<p> # <code>mount &#8211;make-private /mnt</code> # Isolate from any previous peer group # <code>mount &#8211;make-shared /mnt</code> # <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ &#8211; .*//&#8217;</code> 239 61 8:2 / /mnt &#8230; shared:102 248 239 0:4 / /mnt/proc &#8230; shared:5 </p>
+<p> # <code>mount --make-private /mnt</code> # Isolate from any previous peer group # <code>mount --make-shared /mnt</code> # <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 239 61 8:2 / /mnt &#8230; shared:102 248 239 0:4 / /mnt/proc &#8230; shared:5 </p>
 <p> Next, we bind mount <i>/mnt/etc</i> onto <i>/tmp/etc</i>: </p>
-<p> # <code>mkdir -p /tmp/etc</code> # <code>mount &#8211;bind /mnt/etc /tmp/etc</code> # <code>cat /proc/self/mountinfo | egrep &#8216;/mnt|/tmp/&#8217; | sed &#8216;s/ &#8211; .*//&#8217;</code> 239 61 8:2 / /mnt &#8230; shared:102 248 239 0:4 / /mnt/proc &#8230; shared:5 267 40 8:2 /etc /tmp/etc &#8230; shared:102 </p>
+<p> # <code>mkdir -p /tmp/etc</code> # <code>mount --bind /mnt/etc /tmp/etc</code> # <code>cat /proc/self/mountinfo | egrep &#8216;/mnt|/tmp/&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 239 61 8:2 / /mnt &#8230; shared:102 248 239 0:4 / /mnt/proc &#8230; shared:5 267 40 8:2 /etc /tmp/etc &#8230; shared:102 </p>
 <p> Initially, these two mount points are in the same peer group, but we then make the <i>/tmp/etc</i> a slave of <i>/mnt/etc</i>, and then make <i>/tmp/etc</i> shared as well, so that it can propagate events to the next slave in the chain: </p>
-<p> # <code>mount &#8211;make-slave /tmp/etc</code> # <code>mount &#8211;make-shared /tmp/etc</code> # <code>cat /proc/self/mountinfo | egrep &#8216;/mnt|/tmp/&#8217; | sed &#8216;s/ &#8211; .*//&#8217;</code> 239 61 8:2 / /mnt &#8230; shared:102 248 239 0:4 / /mnt/proc &#8230; shared:5 267 40 8:2 /etc /tmp/etc &#8230; shared:105 master:102 </p>
+<p> # <code>mount --make-slave /tmp/etc</code> # <code>mount --make-shared /tmp/etc</code> # <code>cat /proc/self/mountinfo | egrep &#8216;/mnt|/tmp/&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 239 61 8:2 / /mnt &#8230; shared:102 248 239 0:4 / /mnt/proc &#8230; shared:5 267 40 8:2 /etc /tmp/etc &#8230; shared:105 master:102 </p>
 <p> Then we bind mount <i>/tmp/etc</i> onto <i>/mnt/tmp/etc</i>. Again, the two mount points are initially in the same peer group, but we then make <i>/mnt/tmp/etc</i> a slave of <i>/tmp/etc</i>: </p>
-<p> # <code>mkdir -p /mnt/tmp/etc</code> # <code>mount &#8211;bind /tmp/etc /mnt/tmp/etc</code> # <code>mount &#8211;make-slave /mnt/tmp/etc</code> # <code>cat /proc/self/mountinfo | egrep &#8216;/mnt|/tmp/&#8217; | sed &#8216;s/ &#8211; .*//&#8217;</code> 239 61 8:2 / /mnt &#8230; shared:102 248 239 0:4 / /mnt/proc &#8230; shared:5 267 40 8:2 /etc /tmp/etc &#8230; shared:105 master:102 273 239 8:2 /etc /mnt/tmp/etc &#8230; master:105 </p>
+<p> # <code>mkdir -p /mnt/tmp/etc</code> # <code>mount --bind /tmp/etc /mnt/tmp/etc</code> # <code>mount --make-slave /mnt/tmp/etc</code> # <code>cat /proc/self/mountinfo | egrep &#8216;/mnt|/tmp/&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 239 61 8:2 / /mnt &#8230; shared:102 248 239 0:4 / /mnt/proc &#8230; shared:5 267 40 8:2 /etc /tmp/etc &#8230; shared:105 master:102 273 239 8:2 /etc /mnt/tmp/etc &#8230; master:105 </p>
 <p> From the above, we see that <i>/mnt</i> is the master of the slave <i>/tmp/etc</i>, which in turn is the master of the slave <i>/mnt/tmp/etc</i>. </p>
 <p> We then <code><a href="/docs/linux/man/1-chroot/">chroot</a></code>(1) to the <i>/mnt</i> directory, which renders the mount with ID 267 unreachable from the (new) root directory: </p>
 <p> # <code>chroot /mnt</code> </p>
 <p> When we examine the state of the mounts inside the chroot-ed environment, we see the following: </p>
-<p> # <code>cat /proc/self/mountinfo | sed &#8216;s/ &#8211; .*//&#8217;</code> 239 61 8:2 / / &#8230; shared:102 248 239 0:4 / /proc &#8230; shared:5 273 239 8:2 /etc /tmp/etc &#8230; master:105 propagate_from:102 </p>
+<p> # <code>cat /proc/self/mountinfo | sed &#8216;s/ -- .*//&#8217;</code> 239 61 8:2 / / &#8230; shared:102 248 239 0:4 / /proc &#8230; shared:5 273 239 8:2 /etc /tmp/etc &#8230; master:105 propagate_from:102 </p>
 <p> Above, we see that the mount with ID 273 is a slave whose master is the peer group 105. The mount point for that master is unreachable, and so a <i>propagate_from</i> tag is displayed, indicating that the closest dominant peer group (i.e., the nearest reachable mount in the slave chain) is the peer group with the ID 102 (corresponding to the <i>/mnt</i> mount point before the <code><a href="/docs/linux/man/1-chroot/">chroot</a></code>(1) was performed.</p>
 <h2>Versions</h2>
 <p>Mount namespaces first appeared in Linux 2.4.19.</p>

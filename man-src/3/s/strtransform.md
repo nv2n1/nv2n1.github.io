@@ -4,6 +4,7 @@ name: "strtransform"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-strtransform/"
+description: "strtransform - convert a string into its mapped-to value"
 ---
 
 strtransform - convert a string into its mapped-to value

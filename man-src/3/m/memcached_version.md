@@ -13,8 +13,7 @@ description: "memcached_version – libmemcached Documentation"
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
 <dt><code>const char * memcached_lib_version(void)</code></dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_version(memcached_st</code><i>&nbsp;<wbr>*ptr</i>)</dt>
+<dt><code>memcached_return_t memcached_version(memcached_st</code><i>&nbsp;*ptr</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

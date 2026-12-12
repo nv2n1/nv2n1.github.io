@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-funcnts/"
 description: "funcnts – count photons in specified regions, with bkgd subtraction"
 ---
 
-<p> <code>funcnts &#8211; count photons in specified regions, with bkgd subtraction</code></p>
+<p> <code>funcnts -- count photons in specified regions, with bkgd subtraction</code></p>
 <h2>SYNOPSIS</h2>
 <p> funcnts [switches] &lt;source_file&gt; [source_region] [bkgd_file] [bkgd_region|bkgd_value]</p>
 <h2>OPTIONS</h2>

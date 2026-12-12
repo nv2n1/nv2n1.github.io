@@ -4,6 +4,7 @@ name: "stdmake_error_conditionstderrc"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmake_error_conditionstderrc/"
+description: "std::make_error_condition(std::errc) - std::make_error_condition(std::errc)"
 ---
 
 std::make_error_condition(std::errc) - std::make_error_condition(std::errc)
@@ -36,4 +37,4 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Invalid argument
+&nbsp;&nbsp;Invalid argument

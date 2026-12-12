@@ -29,16 +29,16 @@ description: "grpck – verify integrity of group files"
 <h2>Options</h2>
 <p>The <code>-r</code> and <code>-s</code> options cannot be combined. </p>
 <p> The options which apply to the <code>grpck</code> command are: </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help message and exit.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;read-only</code></p>
+<p> <code>-r</code>, <code>--read-only</code></p>
 <dl>
 <dd>Execute the <code>grpck</code> command in read-only mode. This causes all questions regarding changes to be answered <i>no</i> without user intervention.</dd></dl>
-<p> <code>-R</code>, <code>&#8211;root</code>&nbsp;<i>CHROOT_DIR</i></p>
+<p> <code>-R</code>, <code>--root</code>&nbsp;<i>CHROOT_DIR</i></p>
 <dl>
 <dd>Apply changes in the <i>CHROOT_DIR</i> directory and use the configuration files from the <i>CHROOT_DIR</i> directory.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;sort</code></p>
+<p> <code>-s</code>, <code>--sort</code></p>
 <dl>
 <dd>Sort entries in /etc/group and /etc/gshadow by GID.</dd></dl>
 <p> By default, <code>grpck</code> operates on /etc/group and /etc/gshadow. The user may select alternate files with the <i>group</i> and <i>shadow</i> parameters.</p>

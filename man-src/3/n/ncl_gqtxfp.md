@@ -4,6 +4,7 @@ name: "ncl_gqtxfp"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqtxfp/"
+description: "GQTXFP (Inquire text font and precision) - retrieves the current setting of the text font and precision values."
 ---
 
 GQTXFP (Inquire text font and precision) - retrieves the current setting of the text font and precision values.
@@ -17,7 +18,7 @@ GQTXFP (Inquire text font and precision) - retrieves the current setting of the 
 </dt><dd>(Integer, Output) - Gives the font number as set by default or by a call to GSTXFP. FONT number one is a simple default ASCII font. Values for FONT between -2 and -20 (inclusive) are Hershey fonts.
 </dd><dt>PREC
 </dt><dd>(Integer, Output) - Gives the text precision as set by default or by a call to GSTXFP.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>0
+</dd><dl COMPACT><dl COMPACT><dt>0
 </dt><dd>String precision (good)
 </dd><dt>1
 </dt><dd>Character precision (better)

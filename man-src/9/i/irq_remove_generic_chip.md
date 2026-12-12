@@ -13,8 +13,7 @@ description: "irq_remove_generic_chip – Remove a chip"
 <h2>Arguments</h2>
 <p><i>gc</i></p>
 <dl>
-<dd>
-</dd><dd>Generic irq chip holding all data</dd></dl>
+<dd>Generic irq chip holding all data</dd></dl>
 <p> <i>msk</i></p>
 <dl>
 <dd>Bitmask holding the irqs to initialize relative to gc-&gt;irq_base</dd></dl>

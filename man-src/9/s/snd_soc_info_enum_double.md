@@ -4,6 +4,7 @@ name: "snd_soc_info_enum_double"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_info_enum_double/"
+description: "snd_soc_info_enum_double - enumerated double mixer info callback"
 ---
 
 snd_soc_info_enum_double - enumerated double mixer info callback
@@ -15,7 +16,7 @@ snd_soc_info_enum_double - enumerated double mixer info callback
 <h2>Arguments</h2>
 
 <i>kcontrol</i>
-<dl><dd></dd><dd>mixer control</dd></dl>
+<dl><dd>mixer control</dd></dl>
  
 
  <i>uinfo</i>

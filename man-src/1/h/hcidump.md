@@ -29,28 +29,28 @@ description: "hcidump – Parse HCI data"
 <dt><code>-w</code><i> &lt;file&gt;</i>, &#8211;save-dump=<i>&lt;file&gt;</i></dt>
 <dd> Parse output is not printed to screen, instead data read from device is saved in file <i>file</i>. The saved dump file can be subsequently parsed with option <code>-r</code>.</dd>
 <dt><code>-r</code><i> &lt;file&gt;</i>, &#8211;read-dump=<i>&lt;file&gt;</i></dt>
-<dd> Data is not read from a Bluetooth device, but from file <i>file</i>. <i>file</i> is created with option <code>-t</code>, <code>&#8211;timestamp</code> Prepend a time stamp to every packet.</dd>
-<dt><code>-a</code>, <code>&#8211;ascii</code></dt>
+<dd> Data is not read from a Bluetooth device, but from file <i>file</i>. <i>file</i> is created with option <code>-t</code>, <code>--timestamp</code> Prepend a time stamp to every packet.</dd>
+<dt><code>-a</code>, <code>--ascii</code></dt>
 <dd> For every packet, not only is the packet type displayed, but also all data in ASCII.</dd>
-<dt><code>-x</code>, <code>&#8211;hex</code></dt>
+<dt><code>-x</code>, <code>--hex</code></dt>
 <dd> For every packet, not only is the packet type displayed, but also all data in hex.</dd>
-<dt><code>-X</code>, <code>&#8211;ext</code></dt>
+<dt><code>-X</code>, <code>--ext</code></dt>
 <dd> For every packet, not only is the packet type displayed, but also all data in hex and ASCII.</dd>
-<dt><code>-R</code>, <code>&#8211;raw</code></dt>
+<dt><code>-R</code>, <code>--raw</code></dt>
 <dd> For every packet, only the raw data is displayed.</dd>
-<dt><code>-C</code>, <code>&#8211;cmtp=</code>&lt;psm&gt;</dt>
+<dt><code>-C</code>, <code>--cmtp=</code>&lt;psm&gt;</dt>
 <dd> Sets the PSM value for the CAPI Message Transport Protocol.</dd>
-<dt><code>-H</code>, <code>&#8211;hcrp=</code>&lt;psm&gt;</dt>
+<dt><code>-H</code>, <code>--hcrp=</code>&lt;psm&gt;</dt>
 <dd> Sets the PSM value for the Hardcopy Control Channel.</dd>
-<dt><code>-O</code>, <code>&#8211;obex=</code>&lt;channel&gt;</dt>
+<dt><code>-O</code>, <code>--obex=</code>&lt;channel&gt;</dt>
 <dd> Sets the RFCOMM channel value for the Object Exchange Protocol.</dd>
-<dt><code>-P</code>, <code>&#8211;ppp=</code>&lt;channel&gt;</dt>
+<dt><code>-P</code>, <code>--ppp=</code>&lt;channel&gt;</dt>
 <dd> Sets the RFCOMM channel value for the Point-to-Point Protocol.</dd>
-<dt><code>-D</code>, <code>&#8211;pppdump=</code>&lt;file&gt;</dt>
+<dt><code>-D</code>, <code>--pppdump=</code>&lt;file&gt;</dt>
 <dd> Extract PPP traffic with pppdump format.</dd>
-<dt><code>-A</code>, <code>&#8211;audio=</code>&lt;file&gt;</dt>
+<dt><code>-A</code>, <code>--audio=</code>&lt;file&gt;</dt>
 <dd> Extract SCO audio data.</dd>
-<dt><code>-Y</code>, <code>&#8211;novendor</code></dt>
+<dt><code>-Y</code>, <code>--novendor</code></dt>
 <dd> Don&#8217;t display any vendor commands or events and don&#8217;t show any pin code or link key in plain text.</dd></dl>
 <h2>FILTERS</h2>
 <p> <code>filter</code> is a space-separated list of packet categories: available categories are <i>lmp</i>, <i>hci</i>, <i>sco</i>, <i>l2cap</i>, <i>rfcomm</i>, <i>sdp</i>, <i>bnep</i>, <i>cmtp</i>, <i>hidp</i>, <i>hcrp</i>, <i>avdtp</i>, <i>avctp</i>, <i>obex</i>, <i>capi</i> and <i>ppp</i>. If filters are used, only packets belonging to the specified categories are dumped. By default, all packets are dumped.</p>

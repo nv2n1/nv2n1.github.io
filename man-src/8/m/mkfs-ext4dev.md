@@ -29,8 +29,7 @@ description: "mke2fs – create an ext2/ext3/ext4 filesystem"
 <dt><code>-E</code><i> extended-options</i></dt>
 <dd>Set extended options for the filesystem. Extended options are comma separated, and may take an argument using the equals (&#8216;=&#8217;) sign. The <code>-E</code> option used to be <code>-R</code> in earlier versions of <code>mke2fs</code>. The <code>-R</code> option is still accepted for backwards compatibility, but is deprecated. The following extended options are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>mmp_update_interval=</code><i>interval</i></dt>
 <dd>Adjust the initial MMP update interval to <i>interval</i> seconds. Specifying an <i>interval</i> of 0 means to use the default interval. The specified interval must be less than 300 seconds. Requires that the <code>mmp</code> feature be enabled.</dd>
 <dt><code>stride=</code><i>stride-size</i></dt>
@@ -80,8 +79,7 @@ description: "mke2fs – create an ext2/ext3/ext4 filesystem"
 <dt><code>-J</code><i> journal-options</i></dt>
 <dd>Create the ext3 journal using options specified on the command-line. Journal options are comma separated, and may take an argument using the equals (&#8216;=&#8217;) sign. The following journal options are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>size=</code><i>journal-size</i></dt>
 <dd>Create an internal journal (i.e., stored inside the filesystem) of size <i>journal-size</i> megabytes. The size of the journal must be at least 1024 filesystem blocks (i.e., 1MB if using 1k blocks, 4MB if using 4k blocks, etc.) and may be no more than 10,240,000 filesystem blocks or half the total file system size (whichever is smaller)</dd>
 <dt><code>location</code><i>=journal-location</i></dt>

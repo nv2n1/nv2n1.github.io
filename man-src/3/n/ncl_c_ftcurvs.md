@@ -4,6 +4,7 @@ name: "ncl_c_ftcurvs"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftcurvs/"
+description: "c_ftcurvs - compute a smoothing spline"
 ---
 
 c_ftcurvs - compute a smoothing spline

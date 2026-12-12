@@ -14,18 +14,15 @@ description: "vpCreateMinMaxOctree, vpMinMaxOctreeThreshold, vpDestroyMinMaxOctr
 <p> vpResult</p>
 <dl>
 <dt> <code>vpCreateMinMaxOctree(</code><i>vpc, root_node_size, base_node_size</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>root_node_size, base_node_size;</i>  vpResult</dd>
 <dl>
 <dt> <code>vpMinMaxOctreeThreshold(</code><i>vpc, param_num, range</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>param_num, range;</i>  vpResult</dd>
 <dl>
 <dt> <code>vpDestroyMinMaxOctree(</code><i>vpc</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd></dl>
+<dd>vpContext *<i>vpc;</i></dd></dl>
 <h2>Arguments</h2>
 <dl>
 <dt><i>vpc</i></dt>

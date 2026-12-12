@@ -8,28 +8,28 @@ url: "/docs/linux/man/8-ctl_mboxlist/"
 description: "ctl_mboxlist – perform operations on the mailbox list database"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>ctl_mboxlist &#8211; perform operations on the mailbox list database</p>
 <h2>Synopsis</h2>
 <p><code>ctl_mboxlist</code> [ <code>-C</code> <i>config-file</i> ] <code>-d</code> [ <code>-x</code> ] [ <code>-p </code><i>partition</i> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[ <code>-f </code><i>filename</i> ]<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ <code>-f </code><i>filename</i> ]<br/>
  <code>ctl_mboxlist</code> [ <code>-C</code> <i>config-file</i> ] <code>-u</code> [ <code>-f </code><i>filename</i> ]<br/>
  <code>ctl_mboxlist</code> [ <code>-C</code> <i>config-file</i> ] <code>-m</code> [ <code>-a </code> ] [ <code>-w </code> ] [ <code>-i </code> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[ <code>-f </code><i>filename</i> ]<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ <code>-f </code><i>filename</i> ]<br/>
  <code>ctl_mboxlist</code> [ <code>-C</code> <i>config-file</i> ] <code>-v</code> [ <code>-f </code><i>filename</i> ]</p>
 <h2>Description</h2>
 <p><i>Ctl_mboxlist</i> is used to perform various administrative operations on the mailbox list database. </p>
 <p> <i>Ctl_mboxlist</i> reads its configuration options out of the <i><a href="/docs/linux/man/5-imapd-conf/">imapd.conf</a></i>(5) file unless specified otherwise by <code>-C</code>. The <i>configdirectory</i> option is used to determine the default location of the mailbox list database.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-C&nbsp;<wbr></code><i>config-file</i></dt>
+<dt><code>-C&nbsp;</code><i>config-file</i></dt>
 <dd>Read configuration options from <i>config-file</i>.</dd>
 <dt><code>-d</code></dt>
 <dd>Dump the contents of the database to standard output in a portable flat-text format. NOTE: In Cyrus versions 2.2.13 and earlier, the dump format did not include the mailbox type flags, breaking remote mailboxes (frontends, mupdate master, unified backends) when undumped.</dd>
 <dt><code>-x</code></dt>
 <dd>When performing a dump, remove the mailboxes dumped from the mailbox list (mostly useful when specified with -p)</dd>
-<dt><code>-p&nbsp;<wbr></code><i>partition</i></dt>
+<dt><code>-p&nbsp;</code><i>partition</i></dt>
 <dd>When performing a dump, dump only thise mailboxes that live on <i>partition</i></dd>
 <dt><code>-u</code></dt>
 <dd>Load the contents of the database from standard input. The input MUST be in the format output using the <code>-d</code> option. NOTE: Both the old and new formats can be loaded, but the old format will break remote mailboxes.</dd>
@@ -48,6 +48,6 @@ description: "ctl_mboxlist – perform operations on the mailbox list database"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-imapd-conf/">imapd.conf</a>(5)</code>, <code><a href="/docs/linux/man/8-cyrus-master/">cyrus-master</a>(8)</code> </p>

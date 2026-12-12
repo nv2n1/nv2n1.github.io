@@ -27,26 +27,24 @@ description: "wvdial – PPP dialer with built-in intelligence."
 <h2>OPTIONS</h2>
 <p> Several options are recognized by <code>wvdial</code>.</p>
 <dl>
-<dt><code>-c, &#8211;chat</code></dt>
+<dt><code>-c, --chat</code></dt>
 <dd> Run wvdial as a chat replacement from within pppd, instead of the more normal method of having wvdial negotiate the connection and then call pppd.</dd>
-<dt><code>-C, &#8211;config=CONFIGFILE</code></dt>
+<dt><code>-C, --config=CONFIGFILE</code></dt>
 <dd> Run wvdial with CONFIGFILE as the configuration file, instead of <i>/etc/wvdial.conf</i>. This is mainly useful only if you want to have per-user configurations, or you want to avoid having dial-up information (usernames, passwords, calling card numbers, etc.) in a system wide configuration file.</dd>
-<dt><code>&#8211;remotename</code></dt>
+<dt><code>--remotename</code></dt>
 <dd> Override the Remote Name setting in the dialer configuration section of the configuration file. This is mainly useful when you dial to multiple systems with the same user name and password, and you don&#8217;t want to use inheritance to override this setting (which is the recommended way to do it).</dd>
-<dt><code>-n, &#8211;no-syslog</code></dt>
+<dt><code>-n, --no-syslog</code></dt>
 <dd> Don&#8217;t output debug information to the syslog daemon (only useful together with &#8211;chat).</dd></dl>
 <p> <code>wvdial</code> is normally run without command line options, in which case it reads its configuration from the <i>[Dialer Defaults]</i> section of <i>/etc/wvdial.conf</i>. (The configuration file is described in more detail in <code><a href="/docs/linux/man/5-wvdial-conf/">wvdial.conf</a></code>(5) manual page.) </p>
 <p> One or more <i>SECTION</i>s of <i>/etc/wvdial.conf</i> may be specified on the command line. Settings in these sections will override settings in <i>[Dialer Defaults]</i>. </p>
 <p> For example, the command:</p>
 <dl>
-<dt>
-</dt><dd> <code>wvdial phone2</code></dd></dl>
+<dd> <code>wvdial phone2</code></dd></dl>
 <p> will read default options from the <i>[Dialer Defaults]</i> section, then override any or all of the options with those found in the <i>[Dialer phone2]</i> section. </p>
 <p> If more than one section is specified, they are processed in the order they are given. Each section will override all the sections that came before it. </p>
 <p> For example, the command:</p>
 <dl>
-<dt>
-</dt><dd> <code>wvdial phone2 pulse shh</code></dd></dl>
+<dd> <code>wvdial phone2 pulse shh</code></dd></dl>
 <p> will read default options from the <i>[Dialer Defaults]</i> section, then override any or all of the options with those found in the <i>[Dialer phone2]</i> section, followed by the <i>[Dialer pulse]</i> section, and lastly the <i>[Dialer shh]</i> section. </p>
 <p> Using this method, it is possible to easily configure <code>wvdial</code> to switch between different internet providers, modem init strings, account names, and so on without specifying the same configuration information over and over.</p>
 <h2>BUGS</h2>

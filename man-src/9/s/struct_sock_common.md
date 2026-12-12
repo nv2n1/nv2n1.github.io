@@ -4,6 +4,7 @@ name: "struct_sock_common"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_sock_common/"
+description: "struct_sock_common - minimal network layer representation of sockets"
 ---
 
 struct_sock_common - minimal network layer representation of sockets

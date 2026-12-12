@@ -20,7 +20,7 @@ description: "getdns_pretty_print_dict — return a string representation of a g
 <dl>
 <dt> <i>this_dict</i></dt>
 <dd>the dictionary to render as a string </dd>
-<dt></dt></dl>
+</dl>
 <h2>RETURN VALUES</h2>
 <dd>Returns a string that the calling function must free (it is allocated using the system allocator not the user defined allocator). Returns NULL if there is an error. </dd>
 <h2>EXAMPLES</h2>

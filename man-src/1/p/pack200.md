@@ -92,30 +92,30 @@ description: "pack200 – Packages a JAR file into a compressed pack200 file for
 <dt>
 <pre>
 </dt><dd>-C<i>attribute-name</i>=<i>layout</i> , --class-attribute=<i>attribute-name</i>=<i>action</i>
-<br>
+<br/>
 </pre>
 <p> See next option.</p>
 </dd><dt>
 <pre>
 </dt><dd>-F<i>attribute-name</i>=<i>layout</i> , --field-attribute=<i>attribute-name</i>=<i>action</i>
-<br>
+<br/>
 </pre>
 <p> See next option.</p>
 </dd><dt>
 <pre>
 </dt><dd>-M<i>attribute-name</i>=<i>layout</i> , --method-attribute=<i>attribute-name</i>=<i>action</i>
-<br>
+<br/>
 </pre>
 <p> See next option.</p>
 </dd><dt>
 <pre>
 </dt><dd>-D<i>attribute-name</i>=<i>layout</i> , --code-attribute=<i>attribute-name</i>=<i>action</i>
-<br>
+<br/>
 </pre>
 <p> With the previous four options, the attribute layout can be specified for a class entity, such as <code>class-attribute</code>, <code>field-attribute</code>, <code>method-attribute</code>, and <code>code-attribute</code>. The <i>attribute-name</i> is the name of the attribute for which the layout or action is being defined. The possible values for <i>action</i> are <code>some-layout-string</code>, <code>error</code>, <code>strip</code>, <code>pass</code>. </p>
-<p> <code>some-layout-string</code>: The layout language is defined in the JSR 200 specification, for example: <code>&#8211;class-attribute=SourceFile=RUH</code>. </p>
+<p> <code>some-layout-string</code>: The layout language is defined in the JSR 200 specification, for example: <code>--class-attribute=SourceFile=RUH</code>. </p>
 <p> If the value is <code>error</code>, then the <code>pack200</code> operation fails with an explanation. </p>
-<p> If the value is <code>strip</code>, then the attribute is removed from the output. Removing JVM-required attributes can cause class loader failures. For example, <code>&#8211;class-attribute=CompilationID=pass</code> causes the class file that contains this attribute to be passed through without further action by the packer. </p>
+<p> If the value is <code>strip</code>, then the attribute is removed from the output. Removing JVM-required attributes can cause class loader failures. For example, <code>--class-attribute=CompilationID=pass</code> causes the class file that contains this attribute to be passed through without further action by the packer. </p>
 <p> If the value is <code>pass</code>, then the entire class is transmitted as though it is a resource.</p>
 </dd><dt>-f <i>pack.properties</i> , &#8211;config-file=<i>pack.properties</i></dt>
 <dd>

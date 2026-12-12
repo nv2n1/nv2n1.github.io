@@ -10,7 +10,7 @@ description: "csharp, gsharp – Interactive C# Shell"
 
 <p> csharp, gsharp &#8211; Interactive C# Shell</p>
 <h2>SYNOPSIS</h2>
-<p> <code>csharp [&#8211;attach PID] [-e EXPRESSION] [file1 [file2]]</code> [options] </p>
+<p> <code>csharp [--attach PID] [-e EXPRESSION] [file1 [file2]]</code> [options] </p>
 <p> <code>gsharp [file1 [file2]]</code></p>
 <h2>DESCRIPTION</h2>
 <p> The <i>csharp</i> is an interactive C# shell that allows the user to enter and evaluate C# statements and expressions from the command line. The regular <i>mcs</i> command line options can be used in this version of the compiler. </p>

@@ -36,14 +36,14 @@ description: "dpkg-buildflags – returns build flags to use during package buil
 <p> The configuration files can contain comments on lines starting with a hash (#). Empty lines are also ignored.</p>
 <h2>COMMANDS</h2>
 <dl>
-<dt><code>&#8211;dump</code></dt>
+<dt><code>--dump</code></dt>
 <dd> Print to standard output all compilation flags and their values. It prints one flag per line separated from its value by an equal sign (&#8220;<i>flag</i>=<i>value</i>&#8220;). This is the default action.</dd>
-<dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd> Print the list of flags supported by the current vendor (one per line). See the <code>SUPPORTED FLAGS</code> section for more information about them.</dd>
-<dt><code>&#8211;status</code></dt>
+<dt><code>--status</code></dt>
 <dd> Display any information that can be useful to explain the behaviour of <code>dpkg-buildflags</code> (since dpkg 1.16.5): relevant environment variables, current vendor, state of all feature flags. Also print the resulting compiler flags with their origin. </dd>
 <p> This is intended to be run from <code>debian/rules</code>, so that the build log keeps a clear trace of the build flags used. This can be useful to diagnose problems related to them.</p>
-<dt><code>&#8211;export=</code><i>format</i></dt>
+<dt><code>--export=</code><i>format</i></dt>
 <dd> Print to standard output commands that can be used to export all the compilation flags for some particular tool. If the <i>format</i> value is not given, <code>sh</code> is assumed. Only compilation flags starting with an upper case character are included, others are assumed to not be suitable for the environment. Supported formats:</dd>
 <dl>
 <dl>
@@ -58,10 +58,10 @@ description: "dpkg-buildflags – returns build flags to use during package buil
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;get</code> <i>flag</i></dt>
+<dt><code>--get</code> <i>flag</i></dt>
 <dd> Print the value of the flag on standard output. Exits with 0 if the flag is known otherwise exits with 1.</dd>
-<dt><code>&#8211;origin</code> <i>flag</i></dt>
-<dd> Print the origin of the value that is returned by <code>&#8211;get</code>. Exits with 0 if the flag is known otherwise exits with 1. The origin can be one of the following values:</dd>
+<dt><code>--origin</code> <i>flag</i></dt>
+<dd> Print the origin of the value that is returned by <code>--get</code>. Exits with 0 if the flag is known otherwise exits with 1. The origin can be one of the following values:</dd>
 <dl>
 <dl>
 <dt><code>vendor</code></dt>
@@ -75,7 +75,7 @@ description: "dpkg-buildflags – returns build flags to use during package buil
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;query</code></dt>
+<dt><code>--query</code></dt>
 <dd> Print any information that can be useful to explain the behaviour of the program: current vendor, relevant environment variables, feature areas, state of all feature flags, and the compiler flags with their origin (since dpkg 1.19.0). </dd>
 <p> For example: </p>
 <pre>
@@ -96,7 +96,7 @@ description: "dpkg-buildflags – returns build flags to use during package buil
  Value: -D_FORTIFY_SOURCE=2
  Origin: vendor
 </pre>
-<dt><code>&#8211;query-features</code> <i>area</i></dt>
+<dt><code>--query-features</code> <i>area</i></dt>
 <dd> Print the features enabled for a given area (since dpkg 1.16.2). The only currently recognized areas on Debian and derivatives are <code>future</code>, <code>qa</code>, <code>reproducible</code>, <code>sanitize</code> and <code>hardening</code>, see the <code>FEATURE AREAS</code> section for more details. Exits with 0 if the area is known otherwise exits with 1. </dd>
 <p> The output is in RFC822 format, with one section per feature. For example: </p>
 <pre>
@@ -105,9 +105,9 @@ description: "dpkg-buildflags – returns build flags to use during package buil
  Feature: stackprotector
  Enabled: yes
 </pre>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show the usage message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version and exit.</dd></dl>
 <h2>SUPPORTED FLAGS</h2>
 <dl>
@@ -135,7 +135,7 @@ description: "dpkg-buildflags – returns build flags to use during package buil
 <dd> Options passed to the compiler when linking executables or shared objects (if the linker is called directly, then <code>-Wl</code> and <code>,</code> have to be stripped from these options). Default value: empty.</dd></dl>
 <p> New flags might be added in the future if the need arises (for example to support other languages).</p>
 <h2>FEATURE AREAS</h2>
-<p> Each area feature can be enabled and disabled in the <code>DEB_BUILD_OPTIONS</code> and <code>DEB_BUILD_MAINT_OPTIONS</code> environment variable&#8217;s area value with the &#8216;<code>+</code>&#8216; and &#8216;<code>&#8211;</code>&#8216; modifier. For example, to enable the <code>hardening</code> &#8220;pie&#8221; feature and disable the &#8220;fortify&#8221; feature you can do this in <code>debian/rules</code>: </p>
+<p> Each area feature can be enabled and disabled in the <code>DEB_BUILD_OPTIONS</code> and <code>DEB_BUILD_MAINT_OPTIONS</code> environment variable&#8217;s area value with the &#8216;<code>+</code>&#8216; and &#8216;<code>--</code>&#8216; modifier. For example, to enable the <code>hardening</code> &#8220;pie&#8221; feature and disable the &#8220;fortify&#8221; feature you can do this in <code>debian/rules</code>: </p>
 <pre>
     export DEB_BUILD_MAINT_OPTIONS=hardening=+pie,-fortify
 </pre>
@@ -185,7 +185,7 @@ description: "dpkg-buildflags – returns build flags to use during package buil
 <dd> This setting (enabled by default) adds <code>-D_FORTIFY_SOURCE=2</code> to <code>CPPFLAGS</code>. During code generation the compiler knows a great deal of information about buffer sizes (where possible), and attempts to replace insecure unlimited length buffer function calls with length-limited ones. This is especially useful for old, crufty code. Additionally, format strings in writable memory that contain &#8216;%n&#8217; are blocked. If an application depends on such a format string, it will need to be worked around. </dd>
 <p> Note that for this option to have any effect, the source must also be compiled with <code>-O1</code> or higher. If the environment variable <code>DEB_BUILD_OPTIONS</code> contains <i>noopt</i>, then <code>fortify</code> support will be disabled, due to new warnings being issued by glibc 2.16 and later.</p>
 <dt><code>stackprotector</code></dt>
-<dd> This setting (enabled by default if stackprotectorstrong is not in use) adds <code>-fstack-protector &#8211;param=ssp-buffer-size=4</code> to <code>CFLAGS</code>, <code>CXXFLAGS</code>, <code>OBJCFLAGS</code>, <code>OBJCXXFLAGS</code>, <code>GCJFLAGS</code>, <code>FFLAGS</code> and <code>FCFLAGS</code>. This adds safety checks against stack overwrites. This renders many potential code injection attacks into aborting situations. In the best case this turns code injection vulnerabilities into denial of service or into non-issues (depending on the application). </dd>
+<dd> This setting (enabled by default if stackprotectorstrong is not in use) adds <code>-fstack-protector --param=ssp-buffer-size=4</code> to <code>CFLAGS</code>, <code>CXXFLAGS</code>, <code>OBJCFLAGS</code>, <code>OBJCXXFLAGS</code>, <code>GCJFLAGS</code>, <code>FFLAGS</code> and <code>FCFLAGS</code>. This adds safety checks against stack overwrites. This renders many potential code injection attacks into aborting situations. In the best case this turns code injection vulnerabilities into denial of service or into non-issues (depending on the application). </dd>
 <p> This feature requires linking against glibc (or another provider of <code>__stack_chk_fail</code>), so needs to be disabled when building with <code>-nostdlib</code> or <code>-ffreestanding</code> or similar.</p>
 <dt><code>stackprotectorstrong</code></dt>
 <dd> This setting (enabled by default) adds <code>-fstack-protector-strong</code> to <code>CFLAGS</code>, <code>CXXFLAGS</code>, <code>OBJCFLAGS</code>, <code>OBJCXXFLAGS</code>, <code>GCJFLAGS</code>, <code>FFLAGS</code> and <code>FCFLAGS</code>. This is a stronger variant of <code>stackprotector</code>, but without significant performance penalties. </dd>
@@ -210,8 +210,7 @@ description: "dpkg-buildflags – returns build flags to use during package buil
 <dd> Can be linked into any program and shared library.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If there is a need to set these flags manually, bypassing the gcc specs injection, there are several things to take into account. Unconditionally and explicitly passing <code>-fPIE</code>, <code>-fpie</code> or <code>-pie</code> to a build-system using libtool is safe as these flags will get stripped when building shared libraries. Otherwise on projects that build both programs and shared libraries you might need to make sure that when building the shared libraries <code>-fPIC</code> is always passed last (so that it overrides any previous <code>-PIE</code>) to compilation flags such as <code>CFLAGS</code>, and <code>-shared</code> is passed last (so that it overrides any previous <code>-pie</code>) to linking flags such as <code>LDFLAGS</code>. <code>Note:</code> This should not be needed with the default gcc specs machinery. </p>
 <p> Additionally, since PIE is implemented via a general register, some register starved architectures (but not including i386 anymore since optimizations implemented in gcc &gt;= 5) can see performance losses of up to 15% in very text-segment-heavy application workloads; most workloads see less than 1%. Architectures with more general registers (e.g. amd64) do not see as high a worst-case penalty.</dd></dl>
 </dl>
@@ -229,24 +228,19 @@ description: "dpkg-buildflags – returns build flags to use during package buil
 <p> There are 2 sets of environment variables doing the same operations, the first one (DEB_<i>flag</i>_<i>op</i>) should never be used within <code>debian/rules</code>. It&#8217;s meant for any user that wants to rebuild the source package with different build flags. The second set (DEB_<i>flag</i>_MAINT_<i>op</i>) should only be used in <code>debian/rules</code> by package maintainers to change the resulting build flags.</p>
 <dl>
 <dt><code>DEB_</code><i>flag</i><code>_SET</code></dt>
-<dd>
-</dd><dt><code>DEB_</code><i>flag</i><code>_MAINT_SET</code></dt>
+<dt><code>DEB_</code><i>flag</i><code>_MAINT_SET</code></dt>
 <dd> This variable can be used to force the value returned for the given <i>flag</i>.</dd>
 <dt><code>DEB_</code><i>flag</i><code>_STRIP</code></dt>
-<dd>
-</dd><dt><code>DEB_</code><i>flag</i><code>_MAINT_STRIP</code></dt>
+<dt><code>DEB_</code><i>flag</i><code>_MAINT_STRIP</code></dt>
 <dd> This variable can be used to provide a space separated list of options that will be stripped from the set of flags returned for the given <i>flag</i>.</dd>
 <dt><code>DEB_</code><i>flag</i><code>_APPEND</code></dt>
-<dd>
-</dd><dt><code>DEB_</code><i>flag</i><code>_MAINT_APPEND</code></dt>
+<dt><code>DEB_</code><i>flag</i><code>_MAINT_APPEND</code></dt>
 <dd> This variable can be used to append supplementary options to the value returned for the given <i>flag</i>.</dd>
 <dt><code>DEB_</code><i>flag</i><code>_PREPEND</code></dt>
-<dd>
-</dd><dt><code>DEB_</code><i>flag</i><code>_MAINT_PREPEND</code></dt>
+<dt><code>DEB_</code><i>flag</i><code>_MAINT_PREPEND</code></dt>
 <dd> This variable can be used to prepend supplementary options to the value returned for the given <i>flag</i>.</dd>
 <dt><code>DEB_BUILD_OPTIONS</code></dt>
-<dd>
-</dd><dt><code>DEB_BUILD_MAINT_OPTIONS</code></dt>
+<dt><code>DEB_BUILD_MAINT_OPTIONS</code></dt>
 <dd> These variables can be used by a user or maintainer to disable/enable various area features that affect build flags. The <code>DEB_BUILD_MAINT_OPTIONS</code> variable overrides any setting in the <code>DEB_BUILD_OPTIONS</code> feature areas. See the <code>FEATURE AREAS</code> section for details.</dd>
 <dt><code>DEB_VENDOR</code></dt>
 <dd> This setting defines the current vendor. If not set, it will discover the current vendor by reading <code>/etc/dpkg/origins/default</code>.</dd>
@@ -262,8 +256,7 @@ description: "dpkg-buildflags – returns build flags to use during package buil
 <dt><code>/etc/dpkg/buildflags.conf</code></dt>
 <dd> System wide configuration file.</dd>
 <dt>$XDG_CONFIG_HOME<code>/dpkg/buildflags.conf</code> or</dt>
-<dd>
-</dd><dt>$HOME<code>/.config/dpkg/buildflags.conf</code></dt>
+<dt>$HOME<code>/.config/dpkg/buildflags.conf</code></dt>
 <dd> User configuration file.</dd></dl>
 <h3>Packaging support</h3>
 <dl>
@@ -290,7 +283,7 @@ description: "dpkg-buildflags – returns build flags to use during package buil
 <h3>Usage in debian/rules</h3>
 <p> You should call <code>dpkg-buildflags</code> or include <code>buildflags.mk</code> from the <code>debian/rules</code> file to obtain the needed build flags to pass to the build system. Note that older versions of <code>dpkg-buildpackage</code> (before dpkg 1.16.1) exported these flags automatically. However, you should not rely on this, since this breaks manual invocation of <code>debian/rules</code>. </p>
 <p> For packages with autoconf-like build systems, you can pass the relevant options to configure or <code><a href="/docs/linux/man/1-make/">make</a></code>(1) directly, as shown above. </p>
-<p> For other build systems, or when you need more fine-grained control about which flags are passed where, you can use <code>&#8211;get</code>. Or you can include <code>buildflags.mk</code> instead, which takes care of calling <code>dpkg-buildflags</code> and storing the build flags in make variables. </p>
+<p> For other build systems, or when you need more fine-grained control about which flags are passed where, you can use <code>--get</code>. Or you can include <code>buildflags.mk</code> instead, which takes care of calling <code>dpkg-buildflags</code> and storing the build flags in make variables. </p>
 <p> If you want to export all buildflags into the environment (where they can be picked up by your build system): </p>
 <pre>
  DPKG_EXPORT_BUILDFLAGS = 1

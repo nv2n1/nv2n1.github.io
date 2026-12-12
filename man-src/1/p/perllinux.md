@@ -5,6 +5,7 @@ name: "perllinux"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perllinux/"
+description: "perllinux - Perl version 5 on Linux systems"
 ---
 
 perllinux - Perl version 5 on Linux systems 
@@ -34,4 +35,4 @@ perllinux - Perl version 5 on Linux systems
 
 
 <dt><a HREF="#lbAE">AUTHOR</a>
-</dt><dd></dd></dl>
+</dt></dl>

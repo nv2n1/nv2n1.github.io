@@ -40,15 +40,11 @@ Variables</code></pre>
 <p><code>Enumerator</code></p>
 <dl>
 <dt><i>QB_IPC_SOCKET </i></dt>
-<dd>
-</dd><dt><i>QB_IPC_SHM </i></dt>
-<dd>
-</dd><dt><i>QB_IPC_POSIX_MQ </i></dt>
-<dd>
-</dd><dt><i>QB_IPC_SYSV_MQ </i></dt>
-<dd>
-</dd><dt><i>QB_IPC_NATIVE </i></dt>
-<dd></dd></dl>
+<dt><i>QB_IPC_SHM </i></dt>
+<dt><i>QB_IPC_POSIX_MQ </i></dt>
+<dt><i>QB_IPC_SYSV_MQ </i></dt>
+<dt><i>QB_IPC_NATIVE </i></dt>
+</dl>
 <h2>Function Documentation</h2>
 <h3>struct <code>qb_ipc_request_header</code> __attribute__ ((aligned(8)))</h3>
 <h2>Variable Documentation</h2>

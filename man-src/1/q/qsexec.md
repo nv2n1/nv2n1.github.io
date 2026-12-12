@@ -5,6 +5,7 @@ name: "qsexec"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-qsexec/"
+description: "qsexec - parses the data received via stdin and executes the defined command on a pattern match."
 ---
 
 qsexec - parses the data received via stdin and executes the defined command on a pattern match.
@@ -36,7 +37,7 @@ qsexec - parses the data received via stdin and executes the defined command on 
 <h2>EXAMPLE</h2>
 
  Executes the deny.sh script providing the IP address of the client causing a mod_qos(031) messages whenever the log message appears 10 times within at most one minute: 
-&nbsp;<wbr>&nbsp;<wbr>ErrorLog&nbsp;<wbr>&quot;|qsexec -e&nbsp;<wbr>\'mod_qos\(031\).*, c=([0-9a-zA-Z:.]*)\'&nbsp;<wbr>-t 10:60&nbsp;<wbr>\'/bin/deny.sh&nbsp;<wbr>$1\'&quot; 
+&nbsp;&nbsp;ErrorLog&nbsp;&quot;|qsexec -e&nbsp;\'mod_qos\(031\).*, c=([0-9a-zA-Z:.]*)\'&nbsp;-t 10:60&nbsp;\'/bin/deny.sh&nbsp;$1\'&quot; 
 
 <h2>SEE ALSO</h2>
 

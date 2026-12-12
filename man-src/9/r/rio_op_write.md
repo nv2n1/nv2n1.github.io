@@ -14,8 +14,7 @@ description: "RIO_OP_WRITE – Generate rio_mport_write_config_* functions"
 <h2>Arguments</h2>
 <p><i>size</i></p>
 <dl>
-<dd>
-</dd><dd>Size of configuration space write (8, 16, 32 bits)</dd></dl>
+<dd>Size of configuration space write (8, 16, 32 bits)</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>C type of value argument</dd></dl>

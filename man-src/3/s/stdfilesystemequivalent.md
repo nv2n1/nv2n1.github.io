@@ -4,6 +4,7 @@ name: "stdfilesystemequivalent"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemequivalent/"
+description: "std::filesystem::equivalent - std::filesystem::equivalent"
 ---
 
 std::filesystem::equivalent - std::filesystem::equivalent
@@ -65,13 +66,13 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;&quot;.&quot; is equivalent to &quot;/var/tmp/test&quot; 
-&nbsp;<wbr>&nbsp;&quot;/lib/libc.so.6&quot; is equivalent to &quot;/lib/libc-2.12.so&quot;
+&nbsp;&nbsp;&quot;.&quot; is equivalent to &quot;/var/tmp/test&quot; 
+&nbsp;&nbsp;&quot;/lib/libc.so.6&quot; is equivalent to &quot;/lib/libc-2.12.so&quot;
 
 <h2>See also</h2>
 
 status determines file attributes 
 symlink_status determines file attributes, checking the symlink target 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 
 <i>(C++17)</i> 

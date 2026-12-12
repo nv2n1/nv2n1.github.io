@@ -24,8 +24,7 @@ description: "deb-src-control – Debian source packages' master control file fo
 <dt><code>Standards-Version:</code> <i>version-string</i></dt>
 <dd>This documents the most recent version of the distribution policy standards this package complies with.</dd>
 <dt><code>Description</code> <i>short-description</i></dt>
-<dd>
-</dd><dt> <i>long-description</i></dt>
+<dt> <i>long-description</i></dt>
 <dd>The format for the source package description is a short brief summary on the first line (after the <code>Description</code> field). The following lines should be used as a longer, more detailed description. Each line of the long description must be preceded by a space, and blank lines in the long description must contain a single &#8216;<code>.</code>&#8216; following the preceding space.</dd>
 <dt><code>Homepage:</code> <i>url</i></dt>
 <dd>The upstream project home page URL.</dd>
@@ -34,8 +33,7 @@ description: "deb-src-control – Debian source packages' master control file fo
 <dt><code>Rules-Requires-Root:</code> <code>no</code>|<code>binary-targets</code>|<i>impl-keywords</i></dt>
 <dd>This field is used to indicate whether the <code>debian/rules</code> file requires (fake)root privileges to run some of its targets, and if so when.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>no</code></dt>
 <dd>The binary targets will not require (fake)root at all.</dd>
 <dt><code>binary-targets</code></dt>
@@ -47,26 +45,18 @@ description: "deb-src-control – Debian source packages' master control file fo
 <p> When the field is set to one of the <i>impl-keywords</i>, the builder will expose an interface that is used to run a command under (fake)root. (See &#8220;Gain Root API&#8221; in <i>rootless-builds.txt</i>.)</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>Testsuite:</code> <i>name-list</i></dt>
-<dd>
-</dd><dt><code>Testsuite-Triggers:</code> <i>package-list</i></dt>
+<dt><code>Testsuite-Triggers:</code> <i>package-list</i></dt>
 <dd>These fields are described in the <code><a href="/docs/linux/man/5-dsc/">dsc</a></code>(5) manual page, as they are generated from information inferred from <code>debian/tests/control</code> or copied literally to the source control file.</dd>
 <dt><code>Vcs-Arch:</code> <i>url</i></dt>
-<dd>
-</dd><dt><code>Vcs-Bzr:</code> <i>url</i></dt>
-<dd>
-</dd><dt><code>Vcs-Cvs:</code> <i>url</i></dt>
-<dd>
-</dd><dt><code>Vcs-Darcs:</code> <i>url</i></dt>
-<dd>
-</dd><dt><code>Vcs-Git:</code> <i>url</i></dt>
-<dd>
-</dd><dt><code>Vcs-Hg:</code> <i>url</i></dt>
-<dd>
-</dd><dt><code>Vcs-Mtn:</code> <i>url</i></dt>
-<dd>
-</dd><dt><code>Vcs-Svn:</code> <i>url</i></dt>
+<dt><code>Vcs-Bzr:</code> <i>url</i></dt>
+<dt><code>Vcs-Cvs:</code> <i>url</i></dt>
+<dt><code>Vcs-Darcs:</code> <i>url</i></dt>
+<dt><code>Vcs-Git:</code> <i>url</i></dt>
+<dt><code>Vcs-Hg:</code> <i>url</i></dt>
+<dt><code>Vcs-Mtn:</code> <i>url</i></dt>
+<dt><code>Vcs-Svn:</code> <i>url</i></dt>
 <dd>The <i>url</i> of the Version Control System repository used to maintain this package. Currently supported are <code>Arch</code>, <code>Bzr</code> (Bazaar), <code>Cvs</code>, <code>Darcs</code>, <code>Git</code>, <code>Hg</code> (Mercurial), <code>Mtn</code> (Monotone) and <code>Svn</code> (Subversion). Usually this field points to the latest version of the package, such as the main branch or the trunk.</dd>
 <dt><code>Vcs-Browser:</code> <i>url</i></dt>
 <dd>The <i>url</i> of a webinterface to browse the Version Control System repository.</dd>
@@ -110,42 +100,26 @@ description: "deb-src-control – Debian source packages' master control file fo
 <p> If a binary package paragraph does not contain this field, then it implicitly means that it builds with all build profiles (including none at all). </p>
 <p> In other words, if a binary package paragraph is annotated with a non-empty <code>Build-Profiles</code> field, then this binary package is generated if and only if the condition expressed by the conjunctive normal form expression evaluates to true.</p>
 <dt><code>Protected:</code> <code>Byes</code>|<code>no</code></dt>
-<dd>
-</dd><dt><code>Essential:</code> <code>yes</code>|<code>no</code></dt>
-<dd>
-</dd><dt><code>Build-Essential:</code> <code>yes</code>|<code>no</code></dt>
-<dd>
-</dd><dt><code>Multi-Arch:</code> <code>same</code>|<code>foreign</code>|<code>allowed</code>|<code>no</code></dt>
-<dd>
-</dd><dt><code>Tag:</code> <i>tag-list</i></dt>
-<dd>
-</dd><dt><code>Description:</code> <i>short-description</i> (recommended)</dt>
+<dt><code>Essential:</code> <code>yes</code>|<code>no</code></dt>
+<dt><code>Build-Essential:</code> <code>yes</code>|<code>no</code></dt>
+<dt><code>Multi-Arch:</code> <code>same</code>|<code>foreign</code>|<code>allowed</code>|<code>no</code></dt>
+<dt><code>Tag:</code> <i>tag-list</i></dt>
+<dt><code>Description:</code> <i>short-description</i> (recommended)</dt>
 <dd>These fields are described in the <code><a href="/docs/linux/man/5-deb-control/">deb-control</a></code>(5) manual page, as they are copied literally to the control file of the binary package.</dd>
 <dt><code>Depends:</code> <i>package-list</i></dt>
-<dd>
-</dd><dt><code>Pre-Depends:</code> <i>package-list</i></dt>
-<dd>
-</dd><dt><code>Recommends:</code> <i>package-list</i></dt>
-<dd>
-</dd><dt><code>Suggests:</code> <i>package-list</i></dt>
-<dd>
-</dd><dt><code>Breaks:</code> <i>package-list</i></dt>
-<dd>
-</dd><dt><code>Enhances:</code> <i>package-list</i></dt>
-<dd>
-</dd><dt><code>Replaces:</code> <i>package-list</i></dt>
-<dd>
-</dd><dt><code>Conflicts:</code> <i>package-list</i></dt>
-<dd>
-</dd><dt><code>Provides:</code> <i>package-list</i></dt>
-<dd>
-</dd><dt><code>Built-Using:</code> <i>package-list</i></dt>
+<dt><code>Pre-Depends:</code> <i>package-list</i></dt>
+<dt><code>Recommends:</code> <i>package-list</i></dt>
+<dt><code>Suggests:</code> <i>package-list</i></dt>
+<dt><code>Breaks:</code> <i>package-list</i></dt>
+<dt><code>Enhances:</code> <i>package-list</i></dt>
+<dt><code>Replaces:</code> <i>package-list</i></dt>
+<dt><code>Conflicts:</code> <i>package-list</i></dt>
+<dt><code>Provides:</code> <i>package-list</i></dt>
+<dt><code>Built-Using:</code> <i>package-list</i></dt>
 <dd>These fields declare relationships between packages. They are discussed in the <code><a href="/docs/linux/man/5-deb-control/">deb-control</a></code>(5) manpage. When these fields are found in <i>debian/control</i> they can also end with a trailing comma (since dpkg 1.10.14), have architecture specifications and restriction formulas which will all get reduced when generating the fields for <code><a href="/docs/linux/man/5-deb-control/">deb-control</a></code>(5).</dd>
 <dt><code>Subarchitecture:</code> <i>value</i></dt>
-<dd>
-</dd><dt><code>Kernel-Version:</code> <i>value</i></dt>
-<dd>
-</dd><dt><code>Installer-Menu-Item:</code> <i>value</i></dt>
+<dt><code>Kernel-Version:</code> <i>value</i></dt>
+<dt><code>Installer-Menu-Item:</code> <i>value</i></dt>
 <dd>These fields are used by the debian-installer in <code>udeb</code>s and are usually not needed. See /usr/share/doc/debian-installer/devel/modules.txt from the <code>debian-installer</code> package for more details about them.</dd></dl>
 <h2>User-Defined Fields</h2>
 <p>It is allowed to add additional user-defined fields to the control file. The tools will ignore these fields. If you want the fields to be copied over to the output files, such as the binary packages, you need to use a custom naming scheme: the fields should start with an <code>X</code>, followed by zero or more of the letters <code>SBC</code> and a hyphen.</p>
@@ -156,7 +130,7 @@ description: "deb-src-control – Debian source packages' master control file fo
 <dd>The field will appear in the control file in the binary package, see <code><a href="/docs/linux/man/5-deb-control/">deb-control</a></code>(5).</dd>
 <dt><code>C</code></dt>
 <dd>The field will appear in the upload control (.changes) file, see <code><a href="/docs/linux/man/5-deb-changes/">deb-changes</a></code>(5).</dd></dl>
-<p> Note that the <code>X</code>[<code>SBC</code>]<code>&#8211;</code> prefixes are stripped when the fields are copied over to the output files. A field <code>XC-Approved-By</code> will appear as <code>Approved-By</code> in the changes file and will not appear in the binary or source package control files. </p>
+<p> Note that the <code>X</code>[<code>SBC</code>]<code>--</code> prefixes are stripped when the fields are copied over to the output files. A field <code>XC-Approved-By</code> will appear as <code>Approved-By</code> in the changes file and will not appear in the binary or source package control files. </p>
 <p> Take into account that these user-defined fields will be using the global namespace, which might at some point in the future collide with officially recognized fields. To avoid such potential situation you can prefix those fields with <code>Private-</code>, such as <code>XB-Private-New-Field</code>.</p>
 <h2>Example</h2>
 <pre> # Comment

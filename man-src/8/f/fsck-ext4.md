@@ -38,8 +38,7 @@ description: "e2fsck – check a Linux ext2/ext3/ext4 file system"
 <dt><code>-E</code><i> extended_options</i></dt>
 <dd>Set e2fsck extended options. Extended options are comma separated, and may take an argument using the equals (&#8216;=&#8217;) sign. The following options are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ea_ver=</code><i>extended_attribute_version</i></dt>
 <dd>Set the version of the extended attribute blocks which <code>e2fsck</code> will require while checking the file system. The version number may be 1 or 2. The default extended attribute version format is 2.</dd>
 <dt><code>journal_only</code></dt>
@@ -104,7 +103,7 @@ description: "e2fsck – check a Linux ext2/ext3/ext4 file system"
  0 &#8211; No errors<br/>
  1 &#8211; File system errors corrected<br/>
  2 &#8211; File system errors corrected, system should<br/>
- &nbsp;<wbr>&nbsp;be rebooted<br/>
+ &nbsp;&nbsp;be rebooted<br/>
  4 &#8211; File system errors left uncorrected<br/>
  8 &#8211; Operational error<br/>
  16 &#8211; Usage or syntax error<br/>

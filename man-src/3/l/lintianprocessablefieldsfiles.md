@@ -45,7 +45,7 @@ description: "Lintian::Processable::Fields::Files – Lintian interface to .buil
 <dl COMPACT>
 </dl>
 <dt>saved_files</dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p> Originally written by Adam D. Barratt &lt;adsb [at] debian.org&gt; for Lintian.</p>
 <h2>See Also</h2>

@@ -10,8 +10,8 @@ description: "msxlint – detects incorrectly formatted notes lines in a MusiXTe
 
 <p> msxlint &#8211; detects incorrectly formatted notes lines in a MusiXTeX source file.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>msxlint</code> [<code>-v | &#8211;version | -h | &#8211;help</code>] </p>
-<p> <code>msxlint</code> [<code>-d&nbsp;</code>|<code>&nbsp;&#8211;debug</code>]&#8230; [<i>infile</i>[<i></i><code>.tex</code>]&#8230;] </p>
+<p> <code>msxlint</code> [<code>-v | --version | -h | --help</code>] </p>
+<p> <code>msxlint</code> [<code>-d&nbsp;</code>|<code>&nbsp;--debug</code>]&#8230; [<i>infile</i>[<i></i><code>.tex</code>]&#8230;] </p>
 <p> If no <i>infiles</i> are specifed, standard input is used. </p>
 <h2>USAGE</h2>
 <p> The format that notes commands are expected to match is determined by \instrumentnumber and \setstaffs commands, or uses of the \TransformNotes macro defined in musixtnt.tex (see musixdoc.pdf), or re-definitions of the notes macro. Output consists of messages about format errors, with listings of the ill-formatted lines. </p>

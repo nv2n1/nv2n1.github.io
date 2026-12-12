@@ -29,8 +29,7 @@ description: "QuantLib::MultiCubicSpline – N-dimensional cubic spline interpol
 <p> N-dimensional cubic spline interpolation between discrete points. </p>
 <p> <code>Tests</code></p>
 <dl>
-<dt>
-</dt><dd> interpolated values are checked against the original function.</dd></dl>
+<dd> interpolated values are checked against the original function.</dd></dl>
 <p> <code>Possible enhancements</code></p>
 <dl>
 <dl>
@@ -41,7 +40,6 @@ description: "QuantLib::MultiCubicSpline – N-dimensional cubic spline interpol
 </dl>
 <p> <code>Bug</code></p>
 <dl>
-<dt>
-</dt><dd> cannot interpolate at the grid points on the boundary surface of the N-dimensional region</dd></dl>
+<dd> cannot interpolate at the grid points on the boundary surface of the N-dimensional region</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for QuantLib from the source code. </p>

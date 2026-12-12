@@ -19,18 +19,14 @@ description: "adddebug – Modifies Makefile(s) to add debug info"
 <h2>OPTIONS</h2>
 <p> <code>-k</code></p>
 <dl>
-<dt>
-</dt><dd> Keep optimisations (do not remove <code>-O[1-9]?</code> flags which are removed by default).</dd></dl>
+<dd> Keep optimisations (do not remove <code>-O[1-9]?</code> flags which are removed by default).</dd></dl>
 <p> <code>-r</code></p>
 <dl>
-<dt>
-</dt><dd> Recursively search through all subdirectories of the current directory and operate on every Makefile that is found.</dd></dl>
+<dd> Recursively search through all subdirectories of the current directory and operate on every Makefile that is found.</dd></dl>
 <p> <code>-n</code></p>
 <dl>
-<dt>
-</dt><dd> compile without NDEBUG and NO_DEBUG being defined (makes <code>kDebug</code> calls work)</dd></dl>
+<dd> compile without NDEBUG and NO_DEBUG being defined (makes <code>kDebug</code> calls work)</dd></dl>
 <h2>AUTHOR</h2>
 <p> <code>Ben Burton</code> &lt;bab [at] debian.org&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>

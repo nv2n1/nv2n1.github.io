@@ -4,6 +4,7 @@ name: "idmap_rid"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-idmap_rid/"
+description: "idmap_rid - Samba's idmap_rid Backend for Winbind"
 ---
 
 idmap_rid - Samba's idmap_rid Backend for Winbind

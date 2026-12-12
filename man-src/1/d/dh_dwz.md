@@ -16,7 +16,7 @@ description: "dh_dwz – optimize DWARF debug information in ELF binaries via dw
 <p> <code>dh_dwz</code> is a debhelper program that will optimize the (uncompressed) size of the DWARF debug information in ELF binaries. It does so by running <i><a href="/docs/linux/man/1-dwz/">dwz</a></i>(1) on all the ELF binaries in the package.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-X</code><i>item</i>, <code>&#8211;exclude=</code><i>item</i></dt>
+<dt><code>-X</code><i>item</i>, <code>--exclude=</code><i>item</i></dt>
 <dd> Exclude files that contain <i>item</i> anywhere in their filename from being stripped. You may use this option multiple times to build up a list of things to exclude.</dd>
 <dt><code>&#8212;</code> <i>params</i></dt>
 <dd> Pass <i>params</i> to <i><a href="/docs/linux/man/1-dwz/">dwz</a></i>(1) when it processes ELF binaries. This is mostly useful for setting memory related parameters (e.g. -l and -L).</dd></dl>

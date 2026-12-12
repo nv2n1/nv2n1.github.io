@@ -4,6 +4,7 @@ name: "ncl_tdotri"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdotri/"
+description: "TDOTRI - Order the triangles defined by a triangle list."
 ---
 
 TDOTRI - Order the triangles defined by a triangle list.

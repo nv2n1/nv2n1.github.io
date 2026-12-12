@@ -4,6 +4,7 @@ name: "ncl_sfnorm"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_sfnorm/"
+description: "SFNORM - The subroutines SFWRLD and SFNORM are used to fill that portion of the plotter frame inside the area defined by a given polygonal boundary."
 ---
 
 SFNORM - The subroutines SFWRLD and SFNORM are used to fill that portion of the plotter frame inside the area defined by a given polygonal boundary.

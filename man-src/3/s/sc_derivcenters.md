@@ -15,7 +15,7 @@ description: "sc::DerivCenters –"
 Public Member Functions</code></pre>
 <p> <code>DerivCenters</code> ()<br/>
  <i>Construct a new, empty </i><code>DerivCenters</code> object. <code>Routines to Modify DerivCenters</code> </p>
-<p>&nbsp;<wbr><br/>
+<p>&nbsp;<br/>
  void <code>clear</code> ()<br/>
  <i>Clear the list of centers. </i><br/>
  void <code>add_center</code> (int center, const <code>Ref</code>&lt; <code>GaussianBasisSet</code> &gt; &amp;bs, int shell)<br/>
@@ -26,7 +26,7 @@ Public Member Functions</code></pre>
  <i>Add the omitted center using a basis set and the shell number. </i><br/>
  void <code>add_omitted</code> (int center, int atom)<br/>
  <i>Add the omitted center using the atom number. </i> <code>Routines to Query DerivCenters</code> </p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre><code>int n () const
 The number of centers for which derivatives have been computed.
 int center (int i) const

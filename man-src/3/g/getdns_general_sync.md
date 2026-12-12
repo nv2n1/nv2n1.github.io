@@ -16,8 +16,7 @@ description: "getdns_general, getdns_general_sync — do a getdns DNS lookup"
 <p> getdns_return_t<br/>
  <code>getdns_general</code> (getdns_context *context,</p>
 <dl>
-<dt>
-</dt><dd> const char *name,<br/>
+<dd> const char *name,<br/>
  uint16_t request_type<br/>
  getdns_dict *extensions,<br/>
  void *userarg,<br/>
@@ -26,8 +25,7 @@ description: "getdns_general, getdns_general_sync — do a getdns DNS lookup"
 <p> getdns_return_t<br/>
  <code>getdns_general_sync</code> (getdns_context *context,</p>
 <dl>
-<dt>
-</dt><dd> const char *name,<br/>
+<dd> const char *name,<br/>
  uint16_t request_type<br/>
  getdns_dict *extensions,<br/>
  getdns_dict **response)</dd></dl>
@@ -50,7 +48,7 @@ description: "getdns_general, getdns_general_sync — do a getdns DNS lookup"
 <dd>non-NULL pointer to a callback function defined by the application, typically used to process the response. Only the asynchronous signature accepts a callback function, the synchronous signature does not include a callback. See libgetdns (3) for a more detailed discussion of callback functions. </dd>
 <dt> <i>response</i></dt>
 <dd>A getdns_dict type is returned in response and always contains at least three names: replies_full (a list containing the DNS response as binary data), replies_tree (a list containing the parsed DNS response data) and status (an int). The storage associated with this must be freed by a call to getdns_free_sync_request_memory (3). </dd>
-<dt></dt></dl>
+</dl>
 <h2>RETURN VALUES</h2>
 <dd>Upon successful completion the functions return <code>GETDNS_RETURN_GOOD</code> , otherwise the following error values are returned: </dd>
 <p> <code>GETDNS_RETURN_BAD_CONTEXT </code> if the context pointer is invalid or the context has internal deficiencies </p>

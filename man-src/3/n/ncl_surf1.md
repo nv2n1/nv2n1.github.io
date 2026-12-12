@@ -4,6 +4,7 @@ name: "ncl_surf1"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_surf1/"
+description: "SURF1 - calculate values for SURF2 usage."
 ---
 
 SURF1 - calculate values for SURF2 usage.

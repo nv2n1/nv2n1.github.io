@@ -17,7 +17,7 @@ description: "annotate-output – annotate program output with time and stream"
 <dl>
 <dt><code>+FORMAT</code></dt>
 <dd> Controls the timestamp format, as per <code><a href="/docs/linux/man/1-date/">date</a></code>(1). Defaults to &quot;%H:%M:%S&quot;.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display a help message and exit successfully. </dd>
 </dl>
 <h2>EXAMPLE</h2>

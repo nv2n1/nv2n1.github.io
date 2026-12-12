@@ -4,6 +4,7 @@ name: "ncl_agchcu"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_agchcu/"
+description: "AGCHCU - Provides a way for the user to change the color, intensity, line style, etc., of curves drawn by Autograph."
 ---
 
 AGCHCU - Provides a way for the user to change the color, intensity, line style, etc., of curves drawn by Autograph. 
@@ -13,7 +14,7 @@ AGCHCU - Provides a way for the user to change the color, intensity, line style,
 </dt><dd>(an input expression of type INTEGER) is zero if a particular object is about to be drawn, non-zero if it has just been drawn.
 </dd><dt>KDSH
 </dt><dd>(an input expression of type INTEGER) is the value of AGCURV's last argument, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>AGCURV called by
+</dd><dl COMPACT><dl COMPACT><dt>AGCURV called by
 </dt><dd>Value of KDSH
 </dd><dt>EZY
 </dt><dd>1

@@ -19,14 +19,12 @@ description: "easytag – tag editor for MP3, Ogg Vorbis files and more"
 <h2>INVOCATION</h2>
 <p> <code>easytag</code> can take an <i>option</i> or a <i>path</i> as arguments.</p>
 <h3>Options</h3>
-<p> <code>&#8211;help</code>, <code>-h</code></p>
+<p> <code>--help</code>, <code>-h</code></p>
 <dl>
-<dt>
-</dt><dd> Print brief help and exit.</dd></dl>
-<p> <code>&#8211;version</code>, <code>-v</code></p>
+<dd> Print brief help and exit.</dd></dl>
+<p> <code>--version</code>, <code>-v</code></p>
 <dl>
-<dt>
-</dt><dd> Print the version and exit.</dd></dl>
+<dd> Print the version and exit.</dd></dl>
 <h3>Paths</h3>
 <p> Either an absolute or a relative <i>path</i> can be supplied, which will open the path in the browser on startup.</p>
 <h2>SEE ALSO</h2>

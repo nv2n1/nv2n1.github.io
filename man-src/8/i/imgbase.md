@@ -105,15 +105,15 @@ ovirt-node-ng-4.0.0-0.3.master.20160330132038.el7
 [INFO] You are on ovirt-node-ng-4.0.0-0.3.master.20160330132038.el7+1</pre>
 </dd></dl>
 <h2>Options</h2>
-<p><code>&#8211;debug</code></p>
+<p><code>--debug</code></p>
 <dl>
 <dd>Output debug informations</dd></dl>
-<p> <code>&#8211;dry</code></p>
+<p> <code>--dry</code></p>
 <dl>
 <dd>Do <i>not</i> run the commands, just output what would be run.</dd></dl>
 <dl>
 <dd> <code>Note</code>  </dd>
-<p> Combine this with <code>&#8211;debug</code> to see the commands This does not work with all commands. </p>
+<p> Combine this with <code>--debug</code> to see the commands This does not work with all commands. </p>
 </dl>
 <p> Example: </p>
 <dl>
@@ -125,13 +125,13 @@ at 0x22bf420&gt;],) {}
 DEBUG:imgbase:Calling: (['lvcreate', '--size', '1G', '--thin',
 'HostVG/ImagePool'],) {}</pre>
 </dd></dl>
-<p> <code>&#8211;vg=</code><i>VG</i></p>
+<p> <code>--vg=</code><i>VG</i></p>
 <dl>
 <dd>By default the volume group HostVG is used. Use this argument to use the volume group name <i>VG</i> instead.</dd></dl>
-<p> <code>&#8211;thinpool=</code><i>THINPOOL</i></p>
+<p> <code>--thinpool=</code><i>THINPOOL</i></p>
 <dl>
 <dd>By default the thinpool ImagePool is used. Use this argument to use the thinpool name <i>THINPOOL</i> instead.</dd></dl>
-<p> <code>&#8211;layerformat=</code><i>FMT</i></p>
+<p> <code>--layerformat=</code><i>FMT</i></p>
 <dl>
 <dd>By default the format Base-%d.%d is used to create and discover existing logical volumes. Use this argument to use the format <i>FMT</i> instead.</dd></dl>
 <h2>Availability</h2>

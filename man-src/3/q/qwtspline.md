@@ -44,8 +44,7 @@ description: "QwtSpline –"
 <p> The <code>QwtSpline</code> class is used for cubical spline interpolation. Two types of splines, natural and periodic, are supported. </p>
 <p> <code>Usage:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>1.</dt>
 <dd>First call <code>setPoints()</code> to determine the spline coefficients for a tabulated function y(x).</dd>
 <dt>2.</dt>
@@ -71,7 +70,7 @@ QPolygonF interpolate(const QPolygonF&amp; points, int numValues)
  }
  return interpolatedPoints;
 }</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <h2>Member Enumeration Documentation</h2>
 <h3>enum <code>QwtSpline::SplineType</code></h3>
 <p>Spline type. </p>

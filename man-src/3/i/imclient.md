@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-imclient/"
 description: "imclient library – authenticating callback interface to IMAP/IMSP servers"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p> imclient library &#8211; authenticating callback interface to IMAP/IMSP servers </p>
 <h2>SYNOPSIS</h2>
@@ -35,7 +35,7 @@ description: "imclient library – authenticating callback interface to IMAP/IMS
 <dd> Connects the client server to the host. If successful, it returns 0 and sets the imclient argument to a pointer to an imclient </code> struct. The <code>imclient </code> struct represents the current connection, flags, and callbacks. On failure, the current <code>errno</code> is returned if a system call failed, -1 is returned if the host name was not found, and -2 is returned if the service name was not found.</dd>
 <dt><code>imclient_close()</dt>
 <dd> Closes and frees the imclient </code> connection.</dd>
-<dt><code>&nbsp;<wbr>imclient_setflags()</dt>
+<dt><code>&nbsp;imclient_setflags()</dt>
 <dd> Sets the flags specified by the flags</code> argument on the <code>imclient</code> connection. Currently the only flag allowed is <code>IMCLIENT_CONN_NONSYNCLITERAL</code> (this flag indicates that the server supports non-synchronizing literals described by the LITERAL+ extension).</dd>
 <dt><code>imclient_clearflags()</dt>
 <dd> Clears the flags specified by the flags</code> argument on the <code>imclient</code> connection.</dd>
@@ -45,9 +45,9 @@ description: "imclient library – authenticating callback interface to IMAP/IMS
 <dd> Adds an untagged data callback to the imclient</code> connection. The function <code>imclient_addcallback</code> takes callbacks of the type <code>imclient_proc_t</code> which is defined to be: typedef void imclient_proc_t (struct imclient *imclient, void *rock, struct imclient_reply *reply); </dd>
 <p> and <code>struct imclient_reply *</code> is defined to be: </p>
 <p> struct imclient_reply {<br/>
-&nbsp;<wbr>char&nbsp;<wbr>*keyword;<br/>
-&nbsp;<wbr>long msgno;<br/>
-&nbsp;<wbr>char&nbsp;<wbr>*text; }; </p>
+&nbsp;char&nbsp;*keyword;<br/>
+&nbsp;long msgno;<br/>
+&nbsp;char&nbsp;*text; }; </p>
 <p> After the first argument <code>imclient,</code> there can be zero or more instances of the set of <code>keyword,</code> <code>flags,</code> <code>proc,</code> and <code>rock,</code> each adding or changing a single callback. Each instance adds or changes the callback for <code>keyword. </code> The argument, <code>flags,</code> specifies information about the parsing of the untagged data. <code>proc</code> and <code>rock</code> specify the callback function and rock to invoke when the untagged data is received. <code>proc</code> may be a null pointer, in which case no function is invoked. The callback function may not call the functions <code>imclient_close(), imclient_send(), imclient_eof(),</code> <code>imclient_processoneevent(),</code> or <code>imclient_authenticate()</code> on the connection. The callback function may over write the text of untagged data.</p>
 <dt><code>imclient_send()</dt>
 <dd> Sends a new command to the imclient</code> connection. <code>finishproc</code> and <code>finnishrock</code> are the function and rock called when the command completes. <code>functionproc</code> may be a null pointer, in which case no callback is made. The call back function may not call the functions <code>imclient_close(), imclient_send(), imclient_eof(), imclient_processoneevent(), </code> or <code>imclient_authenticate() </code> on the connection. The argument, <code>fmt</code> , is a print like specification of the command. It must not include the tag as the tag is automatically added by imclient_send(). The defined %-sequences are: </dd>

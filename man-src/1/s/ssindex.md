@@ -18,20 +18,20 @@ description: "ssindex – generate index data for spreadsheet files"
 <p> This program follows the usual GNU command line syntax, with single letter options starting with a single dash (`-&#8216;) and longer options starting with two dashes (`&#8211;&#8216;). </p>
 <h3>Main options</h3>
 <dl>
-<dt><code>-E, &#8211;import-encoding=</code><i>ENCODING</i></dt>
+<dt><code>-E, --import-encoding=</code><i>ENCODING</i></dt>
 <dd> Specify an encoding for imported content</dd>
-<dt><code>-i, &#8211;index</code></dt>
+<dt><code>-i, --index</code></dt>
 <dd> Index the given files</dd>
-<dt><code>-m, &#8211;list-mime-types</code></dt>
+<dt><code>-m, --list-mime-types</code></dt>
 <dd> List the MIME types which ssindex is able to read </dd>
 </dl>
 <h3>Help options</h3>
 <dl>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Display ssindex&#8217;s version</dd>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd> Display the supported options</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Display a brief usage message </dd>
 </dl>
 <h2>LICENSE</h2>

@@ -16,7 +16,7 @@ description: "ompi_info – Display information about the Open MPI installation"
 <p> 1. Checking local configuration and seeing how Open MPI was installed. </p>
 <p> 2. Submitting bug reports / help requests to the Open MPI community (see <i><a rel="nofollow" href="http://www.open-mpi.org/community/help/">http://www.open-mpi.org/community/help/</a></i>) </p>
 <p> 3. Seeing a list of installed Open MPI plugins and querying what MCA parameters they support. </p>
-<p> <code>NOTE:</code> <code>ompi_info</code> defaults to only showing a few MCA parameters by default (i.e., level 1 parameters). Use the <code>&#8211;level</code> option to enable showing more options (see the LEVELS section for more information).</p>
+<p> <code>NOTE:</code> <code>ompi_info</code> defaults to only showing a few MCA parameters by default (i.e., level 1 parameters). Use the <code>--level</code> option to enable showing more options (see the LEVELS section for more information).</p>
 <h2>OPTIONS</h2>
 <p> <code>ompi_info</code> accepts the following options:</p>
 <dl>
@@ -92,7 +92,7 @@ description: "ompi_info – Display information about the Open MPI installation"
 <dd> Detailed information for Open MPI implementors.</dd>
 <dt>9</dt>
 <dd> All remaining information for Open MPI implementors.</dd></dl>
-<p> By default, <code>ompi_info</code> only shows level 1 MCA parameters. To see more MCA parameters, use the <code>&#8211;level</code> command line option. </p>
+<p> By default, <code>ompi_info</code> only shows level 1 MCA parameters. To see more MCA parameters, use the <code>--level</code> command line option. </p>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>ompi_info</dt>

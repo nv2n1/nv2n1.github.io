@@ -12,35 +12,34 @@ description: "exo-desktop-item-edit – Edit freedesktop.org .desktop files"
 <h2>DESCRIPTION</h2>
 <h3>Usage:</h3>
 <dl>
-<dt>
-</dt><dd> exo-desktop-item-edit [OPTION?] [FILE|FOLDER]</dd></dl>
+<dd> exo-desktop-item-edit [OPTION?] [FILE|FOLDER]</dd></dl>
 <h3>Help Options:</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show help options</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Show all help options</dd>
-<dt><code>&#8211;help-gtk</code></dt>
+<dt><code>--help-gtk</code></dt>
 <dd> Show GTK+ Options</dd></dl>
 <h3>Application Options:</h3>
 <dl>
-<dt><code>-c</code>, <code>&#8211;create-new</code></dt>
+<dt><code>-c</code>, <code>--create-new</code></dt>
 <dd> Create a new desktop file in the given directory</dd>
-<dt><code>-t</code>, <code>&#8211;type</code></dt>
+<dt><code>-t</code>, <code>--type</code></dt>
 <dd> Type of desktop file to create (Application or Link)</dd>
-<dt><code>&#8211;name</code></dt>
+<dt><code>--name</code></dt>
 <dd> Preset name when creating a desktop file</dd>
-<dt><code>&#8211;comment</code></dt>
+<dt><code>--comment</code></dt>
 <dd> Preset comment when creating a desktop file</dd>
-<dt><code>&#8211;command</code></dt>
+<dt><code>--command</code></dt>
 <dd> Preset command when creating a launcher</dd>
-<dt><code>&#8211;url</code></dt>
+<dt><code>--url</code></dt>
 <dd> Preset URL when creating a link</dd>
-<dt><code>&#8211;icon</code></dt>
+<dt><code>--icon</code></dt>
 <dd> Preset icon when creating a desktop file</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print version information and exit</dd>
-<dt><code>&#8211;display</code>=<i>,DISPLAY/</i></dt>
+<dt><code>--display</code>=<i>DISPLAY</i></dt>
 <dd> X display to use</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Benedikt Meurer &lt;benny [at] xfce.org&gt;. </p>
@@ -49,6 +48,5 @@ description: "exo-desktop-item-edit – Edit freedesktop.org .desktop files"
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 2005-2007</p>
 <dl>
-<dt>
-</dt><dd> os-cillation e.K. All rights reserved. </dd>
+<dd> os-cillation e.K. All rights reserved. </dd>
 </dl>

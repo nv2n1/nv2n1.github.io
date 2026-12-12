@@ -15,7 +15,7 @@ description: "CK_RWCOHORT_PROTOTYPE – define reader-writer cohort-based lock u
 <h2>Description</h2>
 <p>The ck_rwcohort.h header file does not define any cohort types. Instead, the user must use the CK_RWCOHORT_PROTOTYPE macro to define any types they want to use. This macro takes a single argument which corresponds to the type of the cohort lock that the reader-writer lock should use. A cohort type must have already been defined with that name using the CK_COHORT_PROTOTYPE3 or CK_COHORT_TRYLOCK_PROTOTYPE3 macros. </p>
 <p> Instances of the defined lock type can be declared as: </p>
-<p>&nbsp;<wbr>CK_RWCOHORT_INSTANCE(cohort_name)&nbsp;<wbr>lock;</p>
+<p>&nbsp;CK_RWCOHORT_INSTANCE(cohort_name)&nbsp;lock;</p>
 <h2>See Also</h2>
 <p>ck_rwcohort3, CK_COHORT_PROTOTYPE3, CK_COHORT_TRYLOCK_PROTOTYPE3, CK_RWCOHORT_INSTANCE3, CK_RWCOHORT_INITIALIZER3, CK_RWCOHORT_INIT3, CK_RWCOHORT_READ_LOCK3, CK_RWCOHORT_READ_UNLOCK3, CK_RWCOHORT_WRITE_LOCK3, CK_RWCOHORT_WRITE_UNLOCK3, </p>
 <p> Additional information available at <a rel="nofollow" href="http://concurrencykit.org/">http://concurrencykit.org/</a></p>

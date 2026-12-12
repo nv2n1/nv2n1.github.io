@@ -13,8 +13,7 @@ description: "snprintf – Format a string and place it in a buffer"
 <h2>Arguments</h2>
 <p><i>buf</i></p>
 <dl>
-<dd>
-</dd><dd>The buffer to place the result into</dd></dl>
+<dd>The buffer to place the result into</dd></dl>
 <p> <i>size</i></p>
 <dl>
 <dd>The size of the buffer, including the trailing null space</dd></dl>

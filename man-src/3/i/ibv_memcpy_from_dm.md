@@ -66,5 +66,4 @@ flag.
 <h2>AUTHORS</h2>
 <dl>
 <dt>Ariel Levkovich &lt;lariel [at] mellanox.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

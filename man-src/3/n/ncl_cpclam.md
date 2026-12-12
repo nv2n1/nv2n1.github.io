@@ -4,6 +4,7 @@ name: "ncl_cpclam"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpclam/"
+description: "CPCLAM - Adds contour lines to an area map. This is part of the process of drawing a solid-fill contour plot."
 ---
 
 CPCLAM - Adds contour lines to an area map. This is part of the process of drawing a solid-fill contour plot. 

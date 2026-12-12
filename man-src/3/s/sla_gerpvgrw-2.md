@@ -24,7 +24,7 @@ description: "sla_gerpvgrw.f –"
  (equilibrated) matrix A could be poor. This also means that the
  solution X, estimated condition numbers, and error bounds could be
  unreliable.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -47,7 +47,7 @@ description: "sla_gerpvgrw.f –"
 <p><i>LDAF</i> </p>
 <pre> LDAF is INTEGER
  The leading dimension of the array AF. LDAF &gt;= max(1,N).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

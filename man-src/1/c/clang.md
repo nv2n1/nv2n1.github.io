@@ -207,8 +207,8 @@ description: "clang – the Clang C, C++, and Objective-C compiler"
 <dl>
 <dt><code>-target &lt;architecture&gt;</code></dt>
 <dd> Specify the architecture to build for.</dd>
-<dt><code>&#8211;print-supported-cpus</code></dt>
-<dd> Print out a list of supported processors for the given target (specified through <code>&#8211;target=&lt;architecture&gt;</code> or <code>-arch</code> <code>&lt;architecture&gt;</code>). If no target is specified, the system default target will be used.</dd>
+<dt><code>--print-supported-cpus</code></dt>
+<dd> Print out a list of supported processors for the given target (specified through <code>--target=&lt;architecture&gt;</code> or <code>-arch</code> <code>&lt;architecture&gt;</code>). If no target is specified, the system default target will be used.</dd>
 <dt><code>-mcpu=?, -mtune=?</code></dt>
 <dd> Acts as an alias for <i>&#8211;print-supported-cpus</i>.</dd>
 <dt><code>-march=&lt;cpu&gt;</code></dt>
@@ -254,7 +254,7 @@ description: "clang – the Clang C, C++, and Objective-C compiler"
 <dl>
 <dt><code>-###</code></dt>
 <dd> Print (but do not run) the commands to run for this compilation.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display available options.</dd>
 <dt><code>-Qunused-arguments</code></dt>
 <dd> Do not emit any warnings for unused driver arguments.</dd>

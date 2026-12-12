@@ -53,8 +53,7 @@ description: "gvgen – generate graphs"
 <dt><code>-t</code><i> h,n</i></dt>
 <dd> Generate a n-ary tree of height <i>h</i>.</dd>
 <dt><code>-T</code><i> x,y</i></dt>
-<dd>
-</dd><dt><code>-T</code><i> x,y,u,v</i></dt>
+<dt><code>-T</code><i> x,y,u,v</i></dt>
 <dd> Generate an <i>x</i> by <i>y</i> torus. This will have <i>x*y</i> vertices and <i>2*x*y</i> edges. If <i>u</i> and <i>v</i> are given, they specify twists of that amount in the horizontal and vertical directions, respectively.</dd>
 <dt><code>-w</code><i> n</i></dt>
 <dd> Generate a path on <i>n</i> vertices. This will have <i>n-1</i> edges.</dd>

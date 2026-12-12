@@ -4,10 +4,11 @@ name: "usage"
 section: "3"
 letter: "u"
 url: "/docs/linux/man/3-usage/"
+description: "usage - Usage To use QuantLib classes in your own code just add #include <ql/quantlib.hpp> at the beginning of your source/header files. Depending on the..."
 ---
 
 usage - Usage To use QuantLib classes in your own code just add <pre><code>#include &lt;ql/quantlib.hpp&gt;</code></pre> 
-&nbsp;<wbr>at the beginning of your source/header files. Depending on the number of your files in your project, this could cause a large increase in compilation time. If this were not acceptable, collective headers are also available for smaller parts of the library;&nbsp;<wbr>in particular, each subdirectory of the ql directory contains a file all.hpp which makes available all classes and function in the respective subdirectory. Under the Examples folder you can find examples of QuantLib usage, including input files for automake and makefiles for the Borland free compiler and Microsoft Visual C++. For the latter, project files are also available.
+&nbsp;at the beginning of your source/header files. Depending on the number of your files in your project, this could cause a large increase in compilation time. If this were not acceptable, collective headers are also available for smaller parts of the library;&nbsp;in particular, each subdirectory of the ql directory contains a file all.hpp which makes available all classes and function in the respective subdirectory. Under the Examples folder you can find examples of QuantLib usage, including input files for automake and makefiles for the Borland free compiler and Microsoft Visual C++. For the latter, project files are also available.
 
 <h2>Microsoft Visual C++</h2>
 

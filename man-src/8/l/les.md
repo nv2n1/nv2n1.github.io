@@ -9,8 +9,8 @@ description: "les, bus – ATM LAN Emulation service demons"
 
 <p>les, bus &#8211; ATM LAN Emulation service demons</p>
 <h2>Synopsis</h2>
-<p><code>les</code> [<code>-d&nbsp;<wbr></code><i>module</i>] [<code>-m&nbsp;<wbr></code><i>module</i>] [<code>-f&nbsp;<wbr></code><i>configuration_file</i>] </p>
-<p> <code>bus</code> [<code>-d&nbsp;<wbr></code><i>module</i>] [<code>-m&nbsp;<wbr></code><i>module</i>] [<code>-f&nbsp;<wbr></code><i>configuration_file</i>]</p>
+<p><code>les</code> [<code>-d&nbsp;</code><i>module</i>] [<code>-m&nbsp;</code><i>module</i>] [<code>-f&nbsp;</code><i>configuration_file</i>] </p>
+<p> <code>bus</code> [<code>-d&nbsp;</code><i>module</i>] [<code>-m&nbsp;</code><i>module</i>] [<code>-f&nbsp;</code><i>configuration_file</i>]</p>
 <h2>Description</h2>
 <p>LE Service consists of three components: LAN Emulation Configuration Server (<code><a href="/docs/linux/man/8-lecs/">lecs</a>(8)</code>), LAN Emulation Server (<code>les</code>) and Broadcast and Unknown Server (<code>bus</code>). </p>
 <p> <code>Les</code> performs the control coordination function for the emulated LAN. LE clients register MAC addresses and/or route descriptors they represent to <code>les</code>, and later query it when they want to resolve MAC addresses/route descriptors into ATM addresses. Other LE control messages which are to be distributed to every client in ELAN are also sent to <code>les</code>. <code>Les</code> forwards these messages using Control Distribute VCC which it has set up to every client in ELAN. </p>
@@ -52,13 +52,11 @@ ELANNAME= Name of the emulated LAN</pre>
 <p><code>SIGHUP</code> causes restart of the server. All resources are released and server is started. <code>SIGUSR1</code> causes the server to dump its internal state. <code>SIGUSR2</code> shuts down the server (hopefully) gracefully.</p>
 <h2>Options</h2>
 <dl>
-<dt>
-</dt><dt><code>-d&nbsp;<wbr></code><i>module</i></dt>
-<dd>
-</dd><dd>Set debugging messages on for a module. &quot;All&quot; sets debugging on for all modules.</dd>
-<dt><code>-m&nbsp;<wbr></code><i>module</i></dt>
+<dt><code>-d&nbsp;</code><i>module</i></dt>
+<dd>Set debugging messages on for a module. &quot;All&quot; sets debugging on for all modules.</dd>
+<dt><code>-m&nbsp;</code><i>module</i></dt>
 <dd>Set memory debugging messages on for a module. &quot;All&quot; sets debugging on for all modules.</dd>
-<dt><code>-f&nbsp;<wbr></code><i>configuration_file</i></dt>
+<dt><code>-f&nbsp;</code><i>configuration_file</i></dt>
 <dd>Use the specified configuration file instead of <code>.lanevars</code>.</dd></dl>
 <h2>Files</h2>
 <dl>

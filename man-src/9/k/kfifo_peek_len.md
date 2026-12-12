@@ -14,8 +14,7 @@ description: "kfifo_peek_len – gets the size of the next fifo record"
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>address of the fifo to be used</dd></dl>
+<dd>address of the fifo to be used</dd></dl>
 <h2>Description</h2>
 <p>This function returns the size of the next fifo record in number of bytes.</p>
 <h2>Copyright</h2>

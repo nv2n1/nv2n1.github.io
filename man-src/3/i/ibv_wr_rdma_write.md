@@ -5,6 +5,7 @@ name: "ibv_wr_rdma_write"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_wr_rdma_write/"
+description: "ibv_wr_abort, ibv_wr_complete, ibv_wr_start - Manage regions allowed to post work ibv_wr_atomic_cmp_swp, ibv_wr_atomic_fetch_add - Post remote atomic..."
 ---
 
 ibv_wr_abort, ibv_wr_complete, ibv_wr_start - Manage regions allowed to post work 
@@ -30,8 +31,7 @@ ibv_wr_abort, ibv_wr_complete, ibv_wr_start - Manage regions allowed to post wor
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 void ibv_wr_abort(struct ibv_qp_ex *qp);
 int ibv_wr_complete(struct ibv_qp_ex *qp);
@@ -95,8 +95,7 @@ void ibv_wr_set_xrc_srqn(struct ibv_qp_ex *qp, uint32_t remote_srqn);
 
  For example a simple send could be formed as follows:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 qpx-&gt;wr_id = 1;
 ibv_wr_send(qpx);
 ibv_wr_set_sge(qpx, lkey, &amp;data, sizeof(data));
@@ -157,8 +156,7 @@ ibv_wr_set_sge(qpx, lkey, &amp;data, sizeof(data));
 </dd><dt>ibv_wr_rdma_write(), ibv_wr_rdma_write_imm()
 </dt><dd> Write to the remote memory location specified rkey and remote_addr. The number of bytes to read, and the local location to get the data, is determined by the DATA buffers set after this call.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  The _imm version causes the remote side to get a IBV_WC_RECV_RDMA_WITH_IMM containing the 32 bits of immediate data.</dd></dl>
 </dl>
 
@@ -168,8 +166,7 @@ ibv_wr_set_sge(qpx, lkey, &amp;data, sizeof(data));
 <dt>ibv_wr_send(), ibv_wr_send_imm()
 </dt><dd> Send a message. The number of bytes to send, and the local location to get the data, is determined by the DATA buffers set after this call.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  The _imm version causes the remote side to get a IBV_WC_RECV_RDMA_WITH_IMM containing the 32 bits of immediate data.</dd></dl>
 
 <dt>ibv_wr_send_inv()
@@ -241,8 +238,7 @@ ibv_wr_set_sge(qpx, lkey, &amp;data, sizeof(data));
 <h2>EXAMPLE</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 /* create RC QP type and specify the required send opcodes */
 qp_init_attr_ex.qp_type = IBV_QPT_RC;
 qp_init_attr_ex.comp_mask |= IBV_QP_INIT_ATTR_SEND_OPS_FLAGS;

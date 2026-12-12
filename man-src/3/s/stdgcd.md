@@ -4,6 +4,7 @@ name: "stdgcd"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdgcd/"
+description: "std::gcd - std::gcd"
 ---
 
 std::gcd - std::gcd
@@ -33,5 +34,5 @@ Throws no exceptions.
 <h2>See also</h2>
 
 lcm constexpr function template returning the least common multiple of two integers 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++17)</i> 

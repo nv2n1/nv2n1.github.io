@@ -53,7 +53,7 @@ description: "argus – audit record generation and utilization system"
  -i en0 en1 ( equivalent '-i bond:en0,en1' )
  -i dup:[bond:en0,en1],en2/3 ( in this case 3 is the srcid )
  -i en0/&quot;en0&quot; -i en1/&quot;en1&quot; ( equivalent '-i ind:en0/srcid,en1/srcid' )</pre>
-<dt><code>-J&nbsp;<wbr></code></dt>
+<dt><code>-J&nbsp;</code></dt>
 <dd>Generate packet peformance data in each audit record.</dd>
 <dt><code>-M</code></dt>
 <dd>&lt;secs&gt; Specify the interval in &lt;secs&gt; of argus status records. These records are used to report the internal status of argus itself. The default is 300 seconds.</dd>
@@ -61,8 +61,8 @@ description: "argus – audit record generation and utilization system"
 <dd>Provide MAC addresses information in <code>argus</code> records.</dd>
 <dt><code>-N &lt;packet count&gt;|&lt;packet range&gt;</code></dt>
 <dd>Specify the number of packets to process. You can give an absolute number, or a range with the syntax &quot;start-stop&quot;. Examples are:<br/>
--N 27&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; read the first 27 packets.<br/>
--N 1034-1434&nbsp;<wbr>&nbsp;<wbr>&#8211; read 100 packets starting with 1034.</dd>
+-N 27&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; read the first 27 packets.<br/>
+-N 1034-1434&nbsp;&nbsp;&#8211; read 100 packets starting with 1034.</dd>
 <dt><code>-O</code></dt>
 <dd>Turn off Berkeley Packet Filter optimizer. No reason to do this unless you think the optimizer generates bad code.</dd>
 <dt><code>-p</code></dt>

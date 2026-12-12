@@ -9,9 +9,9 @@ description: "rpmsign – RPM Package Signing"
 
 <p>rpmsign &#8211; RPM Package Signing</p>
 <h2>Synopsis</h2>
-<p><code>rpm</code> <code>&#8211;addsign|&#8211;resign</code> <i>PACKAGE_FILE</i><i> &#8230;</i> <code>rpm</code> <code>&#8211;delsign</code> <i>PACKAGE_FILE</i><i> &#8230;</i> </p>
+<p><code>rpm</code> <code>--addsign|--resign</code> <i>PACKAGE_FILE</i><i> &#8230;</i> <code>rpm</code> <code>--delsign</code> <i>PACKAGE_FILE</i><i> &#8230;</i> </p>
 <h2>Description</h2>
-<p>Both of the <code>&#8211;addsign</code> and <code>&#8211;resign</code> options generate and insert new signatures for each package <i>PACKAGE_FILE</i> given, replacing any existing signatures. There are two options for historical reasons, there is no difference in behavior currently. <code>rpm</code> <code>&#8211;delsign</code> <i>PACKAGE_FILE</i><i> &#8230;</i> Delete all signatures from each package <i>PACKAGE_FILE</i> given.</p>
+<p>Both of the <code>--addsign</code> and <code>--resign</code> options generate and insert new signatures for each package <i>PACKAGE_FILE</i> given, replacing any existing signatures. There are two options for historical reasons, there is no difference in behavior currently. <code>rpm</code> <code>--delsign</code> <i>PACKAGE_FILE</i><i> &#8230;</i> Delete all signatures from each package <i>PACKAGE_FILE</i> given.</p>
 <h3>Using Gpg To Sign Packages</h3>
 <p>In order to sign packages using GPG, <code>rpm</code> must be configured to run GPG and be able to find a key ring with the appropriate keys. By default, <code>rpm</code> uses the same conventions as GPG to find key rings, namely the <code>$GNUPGHOME</code> environment variable. If your key rings are not located where GPG expects them to be, you will need to configure the macro <code>%_gpg_path</code> to be the location of the GPG key rings to use. If you want to be able to sign packages you create yourself, you also need to create your own public and secret key pair (see the GPG manual). You will also need to configure the <code>rpm</code> macros</p>
 <dl>
@@ -30,7 +30,7 @@ description: "rpmsign – RPM Package Signing"
 <code><a href="//www.systutorials.com/docs/linux/man/8-rpm2cpio/">rpm2cpio</a></code>(8),
 <code><a href="//www.systutorials.com/docs/linux/man/8-rpmbuild/">rpmbuild</a></code>(8),
 <code><a href="//www.systutorials.com/docs/linux/man/8-rpmspec/">rpmspec</a></code>(8),</pre>
-<p><code>rpmsign &#8211;help</code> &#8211; as rpm supports customizing the options via popt aliases it&#8217;s impossible to guarantee that what&#8217;s described in the manual matches what&#8217;s available. </p>
+<p><code>rpmsign --help</code> &#8211; as rpm supports customizing the options via popt aliases it&#8217;s impossible to guarantee that what&#8217;s described in the manual matches what&#8217;s available. </p>
 <p> <code><a rel="nofollow" href="http://www.rpm.org/">http://www.rpm.org/</a> &lt;URL:<a href="http://www.rpm.org/">http://www.rpm.org/</a>&gt; </code></p>
 <h2>Authors</h2>
 <pre>Marc Ewing &lt;marc [at] redhat.com&gt;

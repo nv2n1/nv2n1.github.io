@@ -17,7 +17,7 @@ description: "jmap – Memory Map"
 </code></pre>
 <h2>PARAMETERS</h2>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>option </dt>
 <dd> <p> Options are mutually exclusive. Option, if used, should follow immediately after the command name. </p>
@@ -54,7 +54,7 @@ description: "jmap – Memory Map"
  </p>
 <h2>OPTIONS</h2>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&lt;no option&gt; </dt>
 <dd> <p> When no option is used jmap prints shared object mappings. For each shared object loaded in the target VM, start address, the size of the mapping, and the full path of the shared object file are printed. This is similar to the Solaris <code>pmap</code> utility. <br/>
@@ -101,7 +101,7 @@ description: "jmap – Memory Map"
 </dl>
 <h2>SEE ALSO</h2>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> <a href="/docs/linux/man/1-pmap/">pmap</a>(1) </p>
@@ -117,4 +117,4 @@ description: "jmap – Memory Map"
  </dd></dl>
 </dl>
 <p> <br/>
-&nbsp;<wbr> </p>
+&nbsp; </p>

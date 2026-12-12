@@ -13,8 +13,7 @@ description: "ata_scsi_report_zones_complete – convert ATA output"
 <h2>Arguments</h2>
 <p><i>qc</i></p>
 <dl>
-<dd>
-</dd><dd>command structure returning the data</dd></dl>
+<dd>command structure returning the data</dd></dl>
 <h2>Description</h2>
 <p>Convert T-13 little-endian field representation into T-10 big-endian field representation. What a mess.</p>
 <h2>Author</h2>

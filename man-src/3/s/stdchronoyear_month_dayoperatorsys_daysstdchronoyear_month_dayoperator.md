@@ -4,6 +4,7 @@ name: "stdchronoyear_month_dayoperatorsys_daysstdchronoyear_month_dayoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoyear_month_dayoperatorsys_daysstdchronoyear_month_dayoperator/"
+description: "std::chrono::year_month_day::operatorsys_days,std::chrono::year_month_day::operator -..."
 ---
 
 std::chrono::year_month_day::operatorsys_days,std::chrono::year_month_day::operator - std::chrono::year_month_day::operatorsys_days,std::chrono::year_month_day::operator
@@ -15,7 +16,7 @@ std::chrono::year_month_day::operatorsys_days,std::chrono::year_month_day::opera
     explicit constexpr
     operator std::chrono::local_days() const(2)(since C++ 20)
         noexcept;</code></pre> 
-Converts&nbsp;<wbr>*this to a std::chrono::time_point representing the same date as this 
+Converts&nbsp;*this to a std::chrono::time_point representing the same date as this 
 year_month_day. 1) If ok() is true, the return value holds a count of days from the
 
 std::chrono::system_clock epoch (1970-01-01) to *this. The result is negative if
@@ -50,7 +51,7 @@ auto ymd = 2017y/January/0;
 ymd = sys_days{ymd};
 
 // ymd is now 2016y/December/31 
-Normalizing the year and month can be done by adding&nbsp;<wbr>(or subtracting)&nbsp;<wbr>zero 
+Normalizing the year and month can be done by adding&nbsp;(or subtracting)&nbsp;zero 
 std::chrono::months: <pre><code>using namespace std::chrono;
 constexpr year_month_day normalize(year_month_day ymd)
 {
@@ -62,5 +63,5 @@ static_assert(normalize(2017y / 33 / 59) == 2019y / 10 / 29);
 
 <h2>Example</h2>
 
-&nbsp;<wbr>This section is incomplete 
-&nbsp;<wbr>Reason: no example 
+&nbsp;This section is incomplete 
+&nbsp;Reason: no example 

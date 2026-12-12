@@ -231,7 +231,7 @@ if (err == EPROTO) {
  handle_error(code, interface, id);
 }
 ...</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>uint32_t wl_display_get_serial (struct <code>wl_display</code> * display)</h3>
 <p>Get the current serial number </p>
 <p> <code>Parameters:</code></p>

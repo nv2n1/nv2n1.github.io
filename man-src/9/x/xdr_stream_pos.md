@@ -4,6 +4,7 @@ name: "xdr_stream_pos"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xdr_stream_pos/"
+description: "xdr_stream_pos - Return the current offset from the start of the xdr_stream"
 ---
 
 xdr_stream_pos - Return the current offset from the start of the xdr_stream
@@ -15,7 +16,7 @@ xdr_stream_pos - Return the current offset from the start of the xdr_stream
 <h2>Arguments</h2>
 
 <i>xdr</i>
-<dl><dd></dd><dd>pointer to struct xdr_stream</dd></dl>
+<dl><dd>pointer to struct xdr_stream</dd></dl>
 
 <h2>Copyright</h2>
 

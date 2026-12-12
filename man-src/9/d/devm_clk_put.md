@@ -13,8 +13,7 @@ description: "devm_clk_put – \"free\" a managed clock source"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device used to acquire the clock</dd></dl>
+<dd>device used to acquire the clock</dd></dl>
 <p> <i>clk</i></p>
 <dl>
 <dd>clock source acquired with <code>devm_clk_get</code></dd></dl>

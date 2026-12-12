@@ -15,31 +15,31 @@ description: "GROK-MANIFEST – Create manifest for use with grokmirror"
 <p> Call grok-manifest from a git post-update or post-receive hook to create the latest repository manifest. This manifest file is downloaded by mirror slaves (if newer than what they already have) and used to only clone/pull the repositories that have changed since the mirror&#8217;s last run.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show program&#8217;s version number and exit</dd>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd> show this help message and exit</dd>
-<dt><code>-m</code><i>&nbsp;<wbr>MANIFILE</i>,<code>&nbsp;<wbr>&#8211;manifest=</code><i>MANIFILE</i></dt>
+<dt><code>-m</code><i>&nbsp;MANIFILE</i>,<code>&nbsp;--manifest=</code><i>MANIFILE</i></dt>
 <dd> Location of manifest.js or manifest.js.gz</dd>
-<dt><code>-t</code><i>&nbsp;<wbr>TOPLEVEL</i>,<code>&nbsp;<wbr>&#8211;toplevel=</code><i>TOPLEVEL</i></dt>
+<dt><code>-t</code><i>&nbsp;TOPLEVEL</i>,<code>&nbsp;--toplevel=</code><i>TOPLEVEL</i></dt>
 <dd> Top dir where all repositories reside</dd>
-<dt><code>-l</code><i>&nbsp;<wbr>LOGFILE</i>,<code>&nbsp;<wbr>&#8211;logfile=</code><i>LOGFILE</i></dt>
+<dt><code>-l</code><i>&nbsp;LOGFILE</i>,<code>&nbsp;--logfile=</code><i>LOGFILE</i></dt>
 <dd> When specified, will put debug logs in this location</dd>
-<dt><code>-c</code>,<code> &#8211;check-export-ok</code></dt>
+<dt><code>-c</code>,<code> --check-export-ok</code></dt>
 <dd> Honor the git-daemon-export-ok magic file and do not export repositories not marked as such</dd>
-<dt><code>-n</code>,<code> &#8211;use-now</code></dt>
+<dt><code>-n</code>,<code> --use-now</code></dt>
 <dd> Use current timestamp instead of parsing commits</dd>
-<dt><code>-p</code>,<code> &#8211;purge</code></dt>
+<dt><code>-p</code>,<code> --purge</code></dt>
 <dd> Purge deleted git repositories from manifest</dd>
-<dt><code>-x</code>,<code> &#8211;remove</code></dt>
+<dt><code>-x</code>,<code> --remove</code></dt>
 <dd> Remove repositories passed as arguments from the manifest file</dd>
-<dt><code>-y</code>,<code> &#8211;pretty</code></dt>
+<dt><code>-y</code>,<code> --pretty</code></dt>
 <dd> Pretty-print the generated manifest (sort repos and add indentation). This is much slower, so should be used with caution on large collections.</dd>
-<dt><code>-w</code>,<code> &#8211;wait-for-manifest</code></dt>
+<dt><code>-w</code>,<code> --wait-for-manifest</code></dt>
 <dd> When running with arguments, wait if manifest is not there (can be useful when multiple writers are writing to the manifest file via NFS)</dd>
-<dt><code>-i</code><i>&nbsp;<wbr>IGNORE</i>,<code>&nbsp;<wbr>&#8211;ignore-paths=</code><i>IGNORE</i></dt>
+<dt><code>-i</code><i>&nbsp;IGNORE</i>,<code>&nbsp;--ignore-paths=</code><i>IGNORE</i></dt>
 <dd> When finding git dirs, ignore these paths (can be used multiple times, accepts shell-style globbing)</dd>
-<dt><code>-v</code>,<code> &#8211;verbose</code></dt>
+<dt><code>-v</code>,<code> --verbose</code></dt>
 <dd> Be verbose and tell us what you are doing</dd></dl>
 <h2>EXAMPLES</h2>
 <p> The examples assume that the repositories are located in /repos. If your repositories are in <code>/var/lib/git</code>, adjust both <code>-m</code> and <code>-t</code> flags accordingly. </p>

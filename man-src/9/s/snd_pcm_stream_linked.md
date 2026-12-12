@@ -4,6 +4,7 @@ name: "snd_pcm_stream_linked"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_stream_linked/"
+description: "snd_pcm_stream_linked - Check whether the substream is linked with others"
 ---
 
 snd_pcm_stream_linked - Check whether the substream is linked with others
@@ -15,7 +16,7 @@ snd_pcm_stream_linked - Check whether the substream is linked with others
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>substream to check</dd></dl>
+<dl><dd>substream to check</dd></dl>
 
 <h2>Description</h2>
 

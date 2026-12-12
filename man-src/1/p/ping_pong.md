@@ -19,41 +19,34 @@ description: "ping_pong – measures the ping-pong byte range lock latency"
 <h2>OPTIONS</h2>
 <p> -r</p>
 <dl>
-<dt>
-</dt><dd> test read performance</dd></dl>
+<dd> test read performance</dd></dl>
 <p> -w</p>
 <dl>
-<dt>
-</dt><dd> test write performance</dd></dl>
+<dd> test write performance</dd></dl>
 <p> -m</p>
 <dl>
-<dt>
-</dt><dd> use mmap</dd></dl>
+<dd> use mmap</dd></dl>
 <p> -c</p>
 <dl>
-<dt>
-</dt><dd> validate the locks</dd></dl>
+<dd> validate the locks</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Testing lock coherence </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
       ping_pong test.dat N
 </pre>
 </dd></dl>
 <p> Testing lock coherence with lock validation </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
       ping_pong -c test.dat N
 </pre>
 </dd></dl>
 <p> Testing IO coherence </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
       ping_pong -rw test.dat N
 </pre>

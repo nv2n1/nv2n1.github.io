@@ -13,8 +13,7 @@ description: "rio_device_probe – Tell if a RIO device structure has a matching
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the RIO device structure to match against</dd></dl>
+<dd>the RIO device structure to match against</dd></dl>
 <h2>Description</h2>
 <p>return 0 and set rio_dev-&gt;driver when drv claims rio_dev, else error</p>
 <h2>Author</h2>

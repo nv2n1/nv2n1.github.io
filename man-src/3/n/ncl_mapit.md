@@ -4,6 +4,7 @@ name: "ncl_mapit"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapit/"
+description: "MAPIT - Draws lines on a map."
 ---
 
 MAPIT - Draws lines on a map. 

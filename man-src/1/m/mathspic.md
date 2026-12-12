@@ -41,15 +41,15 @@ description: "mathsPIC"
 <p>&nbsp;&#8212;&#8211;notes:<br/>
 &nbsp;Notes:&nbsp;(a)&nbsp;the&nbsp;()&nbsp;must be used in the definition even if no parameters are used,&nbsp;(b)&nbsp;the name can be any combination of upper and lower case characters and numbers,&nbsp;(c)&nbsp;when the macro is used in a command it is prefixed by a&nbsp;&amp;&nbsp;symbol,&nbsp;(d)&nbsp;it is a good idea to always place a&nbsp;%&nbsp;symbol at the end of the definition,&nbsp;(e)&nbsp;comments&nbsp;(prefixed by a&nbsp;%&nbsp;symbol)&nbsp;can be placed after the macro definition just as in TeX or LaTeX. </p>
 <p>&nbsp;&#8212;&#8211;examples:<br/>
-&nbsp;%def d2r()_pi_/180%&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%&nbsp;degrees2radians<br/>
-&nbsp;%def AreaOfRectangle(x,y)x*y%&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%&nbsp;width x, length y<br/>
-&nbsp;%undef d2r()&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%&nbsp;delete the macro </p>
+&nbsp;%def d2r()_pi_/180%&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%&nbsp;degrees2radians<br/>
+&nbsp;%def AreaOfRectangle(x,y)x*y%&nbsp;&nbsp;&nbsp;&nbsp;%&nbsp;width x, length y<br/>
+&nbsp;%undef d2r()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%&nbsp;delete the macro </p>
 <p>&nbsp;&#8212;&#8211;use:<br/>
 &nbsp;var j2=&nbsp;6*(&amp;d2r(45)&nbsp;+&nbsp;23)<br/>
 &nbsp;var a3&nbsp;=&nbsp;3*&amp;AreaOfRectangle(5,7)</p>
 <h2>GENERAL COMMANDS</h2>
 <p> <code>NUMERICAL EXPRESSIONS</code><br/>
-&nbsp;When dealing with commands we will refer frequently to the term&nbsp;`numerical expression&#8217;&nbsp;by which is meant either&nbsp;(a)&nbsp;a number&nbsp;(integer or decimal),&nbsp;(b)&nbsp;a numeric variable or constant&nbsp;(defined using the var or const command),&nbsp;(c)&nbsp;any mathsPIC function, macro, or mathematical expression which evaluates to a number, or&nbsp;(d)&nbsp;a pair of point names&nbsp;(e.g. AB)&nbsp;representing the Pythagorean distance between the two points. A leading zero must be used&nbsp;<wbr>&nbsp;with decimal fractions less than one. </p>
+&nbsp;When dealing with commands we will refer frequently to the term&nbsp;`numerical expression&#8217;&nbsp;by which is meant either&nbsp;(a)&nbsp;a number&nbsp;(integer or decimal),&nbsp;(b)&nbsp;a numeric variable or constant&nbsp;(defined using the var or const command),&nbsp;(c)&nbsp;any mathsPIC function, macro, or mathematical expression which evaluates to a number, or&nbsp;(d)&nbsp;a pair of point names&nbsp;(e.g. AB)&nbsp;representing the Pythagorean distance between the two points. A leading zero must be used&nbsp;&nbsp;with decimal fractions less than one. </p>
 <p>&nbsp;In general, if a command&#8217;s argument accepts a number then it will also accept a&nbsp;`numerical expression&#8217;&nbsp;(&lt;expr&gt;)&nbsp;as defined above. Sometimes a following&nbsp;&lt;unit&gt;&nbsp;is associated with the number or numerical expression, in which case the number or numerical expression can be delimited by a round bracket&nbsp;(or separated from the unit by a&nbsp;&lt;space&gt;), as shown in the following examples. </p>
 <p>&nbsp;&#8212;&#8211;examples:<br/>
 &nbsp;ArrowShape(3mm, 20,40)<br/>
@@ -57,12 +57,12 @@ description: "mathsPIC"
 &nbsp;ArrowShape(h mm, 20, 40)<br/>
 &nbsp;ArrowShape((2*h)mm,20,40) </p>
 <p> <code>BACKSLASH</code> \<br/>
-&nbsp;A leading backslash without a following space indicates that it is part of a PiCTeX, TeX or LaTeX command, in&nbsp;<wbr>&nbsp;which case mathsPIC simply copies the whole line verbatim into the output file. A leading backslash followed by one or more spaces makes mathsPIC copy the whole line verbatim into the output file but without the backslash. </p>
+&nbsp;A leading backslash without a following space indicates that it is part of a PiCTeX, TeX or LaTeX command, in&nbsp;&nbsp;which case mathsPIC simply copies the whole line verbatim into the output file. A leading backslash followed by one or more spaces makes mathsPIC copy the whole line verbatim into the output file but without the backslash. </p>
 <p> <code>USING THE COLOR PACKAGE</code><br/>
-&nbsp;The standard COLOR package can be used with mathsPIC, but note that it is important to load the COLOR package&nbsp;<wbr>&nbsp;after the mathsPIC package. </p>
-<p>&nbsp;<wbr>&nbsp;It is best to place a comment symbol&nbsp;%&nbsp;at the end of LaTeX and TeX commands to limit white space at the end. </p>
+&nbsp;The standard COLOR package can be used with mathsPIC, but note that it is important to load the COLOR package&nbsp;&nbsp;after the mathsPIC package. </p>
+<p>&nbsp;&nbsp;It is best to place a comment symbol&nbsp;%&nbsp;at the end of LaTeX and TeX commands to limit white space at the end. </p>
 <p>&nbsp;In the event of any colour-spill from a diagram into any following text&nbsp;(this used to be a problem in early TeX implementations)&nbsp;consider using the&nbsp;
-ormalcolor&nbsp;<wbr>&nbsp;command as a delimiter within the&nbsp;eginpicture&#8230;ndpicture environment. </p>
+ormalcolor&nbsp;&nbsp;command as a delimiter within the&nbsp;eginpicture&#8230;ndpicture environment. </p>
 <p> ============================== </p>
 <p> <code>ARROWSHAPE</code><br/>
 &nbsp;This command defines the shape of an arrowhead, and allows different arrowheads to be customised. </p>
@@ -91,7 +91,7 @@ ormalcolor&nbsp;<wbr>&nbsp;command as a delimiter within the&nbsp;eginpicture&#
 &nbsp;This is an&nbsp;`environment&#8217;&nbsp;within which commands are not actioned. It is useful in development for testing isolated commands and excluding other commands.&nbsp; </p>
 <p> ============================== </p>
 <p> <code>CONST</code><br/>
-&nbsp;The const command is used to define&nbsp;<wbr>&nbsp;scalar&nbsp;<wbr>&nbsp;constants. Note that a constant-name must begin with a single letter&nbsp;(either upper or lower case), and may have up to a maximum of three following digits. Note that constants, variables and points have the same name structure, and a constant could have the same name as a point&nbsp;(and so we suggest points have uppercase letters and variables and constants&nbsp;<wbr>&nbsp;have lowercase letters). The scalar argument can be&nbsp;<wbr>&nbsp;any numeric expression. New values cannot&nbsp;<wbr>&nbsp;be re-allocated to existing constant-names. If this occurs mathsPIC will issue an error message. </p>
+&nbsp;The const command is used to define&nbsp;&nbsp;scalar&nbsp;&nbsp;constants. Note that a constant-name must begin with a single letter&nbsp;(either upper or lower case), and may have up to a maximum of three following digits. Note that constants, variables and points have the same name structure, and a constant could have the same name as a point&nbsp;(and so we suggest points have uppercase letters and variables and constants&nbsp;&nbsp;have lowercase letters). The scalar argument can be&nbsp;&nbsp;any numeric expression. New values cannot&nbsp;&nbsp;be re-allocated to existing constant-names. If this occurs mathsPIC will issue an error message. </p>
 <p>&nbsp;&#8212;&#8211;syntax:<br/>
 &nbsp;const name&nbsp;=&nbsp;&lt;expr&gt; </p>
 <p>&nbsp;&#8212;&#8211;examples:<br/>
@@ -198,7 +198,7 @@ ormalcolor&nbsp;<wbr>&nbsp;command as a delimiter within the&nbsp;eginpicture&#
 &nbsp;drawPerpendicular(P,AB) </p>
 <p> ============================== </p>
 <p> <code>DrawPoint</code><br/>
-&nbsp;This command draws the point-symbol at the&nbsp;<wbr>&nbsp;point-location. Commas must not be used to separate point names. The default point-symbol is&nbsp;ullet, unless an optional point-symbol&nbsp;(or string of characters)&nbsp;is specified in the associated point command. </p>
+&nbsp;This command draws the point-symbol at the&nbsp;&nbsp;point-location. Commas must not be used to separate point names. The default point-symbol is&nbsp;ullet, unless an optional point-symbol&nbsp;(or string of characters)&nbsp;is specified in the associated point command. </p>
 <p>&nbsp;&#8212;&#8211;syntax:<br/>
 &nbsp;DrawPoint(&lt;point&gt;&nbsp;[&lt;point&gt;&nbsp;..]) </p>
 <p>&nbsp;&#8212;&#8211;examples:<br/>
@@ -271,10 +271,10 @@ ormalcolor&nbsp;<wbr>&nbsp;command as a delimiter within the&nbsp;eginpicture&#
 &nbsp;linethickness(default)<br/>
 &nbsp;var t&nbsp;=&nbsp;_linethickness_ </p>
 <p>&nbsp;&#8212;&#8211;caution:<br/>
-&nbsp;Note that there is a similar PiCTeX&nbsp;<wbr>&nbsp;command&nbsp;<wbr>&nbsp;with the same name&nbsp;(but with a different syntax). </p>
+&nbsp;Note that there is a similar PiCTeX&nbsp;&nbsp;command&nbsp;&nbsp;with the same name&nbsp;(but with a different syntax). </p>
 <p> ============================== </p>
 <p> <code>PAPER</code><br/>
-&nbsp;Defines the plotting area in terms of the options units(), xrange(), yrange(), axes(), and ticks(). The units()&nbsp;argument must contain a numeric value and a valid TeX length unit&nbsp;<wbr>&nbsp;mm, cm, pt, pc(pica), in(inch), bp(big point), dd(didot), cc(cicero), sp(scaled point). The X and Y axes can have different units&nbsp;(see second example below). The axes()&nbsp;arguments XYTBLR refer to the X and Y axes, and&nbsp;<wbr>&nbsp;the Top, Bottom, Left and Right axes. A&nbsp;*&nbsp;following one of the axes disables ticks on that axis. The X and Y axes pass through the zeros. </p>
+&nbsp;Defines the plotting area in terms of the options units(), xrange(), yrange(), axes(), and ticks(). The units()&nbsp;argument must contain a numeric value and a valid TeX length unit&nbsp;&nbsp;mm, cm, pt, pc(pica), in(inch), bp(big point), dd(didot), cc(cicero), sp(scaled point). The X and Y axes can have different units&nbsp;(see second example below). The axes()&nbsp;arguments XYTBLR refer to the X and Y axes, and&nbsp;&nbsp;the Top, Bottom, Left and Right axes. A&nbsp;*&nbsp;following one of the axes disables ticks on that axis. The X and Y axes pass through the zeros. </p>
 <p>&nbsp;&#8212;&#8211;examples:<br/>
 &nbsp;paper{units(1cm),xrange(0,10),yrange(0,10)}<br/>
 &nbsp;paper{units(2cm,1cm),xrange(0,10),yrange(0,10),axes(LB)}<br/>
@@ -291,7 +291,7 @@ ormalcolor&nbsp;<wbr>&nbsp;command as a delimiter within the&nbsp;eginpicture&#
 &nbsp;&lt;name&gt;&nbsp;one leading letter plus maximum of three trailing digits<br/>
 &nbsp;&lt;chars&gt;&nbsp;any TeX string allowed in an&nbsp;\hbox{}<br/>
 &nbsp;&lt;expr&gt;&nbsp;any numerical expression<br/>
-&nbsp;The polar(r,theta)&nbsp;option&nbsp;<wbr>&nbsp;defaults to radians for the angle theta. To work in degrees then must append&nbsp;&lt;deg&gt;&nbsp;eg: polar(r,theta deg). Can use&nbsp;<wbr>&nbsp;&lt;direction()&gt;&nbsp;and&nbsp;&lt;directiondeg()&gt;&nbsp;to replace theta. Note that the term&nbsp;<wbr>&nbsp;vector(AB)&nbsp;means use same&nbsp;(r, theta)&nbsp;as AB. </p>
+&nbsp;The polar(r,theta)&nbsp;option&nbsp;&nbsp;defaults to radians for the angle theta. To work in degrees then must append&nbsp;&lt;deg&gt;&nbsp;eg: polar(r,theta deg). Can use&nbsp;&nbsp;&lt;direction()&gt;&nbsp;and&nbsp;&lt;directiondeg()&gt;&nbsp;to replace theta. Note that the term&nbsp;&nbsp;vector(AB)&nbsp;means use same&nbsp;(r, theta)&nbsp;as AB. </p>
 <p>&nbsp;&#8212;&#8211;examples:<br/>
 &nbsp;point(A){5,5}<br/>
 &nbsp;point(B2){22,46}[symbol=$\odot$]<br/>
@@ -304,7 +304,7 @@ ormalcolor&nbsp;<wbr>&nbsp;command as a delimiter within the&nbsp;eginpicture&#
 &nbsp;point(D2){B2, shift(2*s,4*s)}<br/>
 &nbsp;point(D3){D2, polar(6,32 deg)}<br/>
 &nbsp;point(D4){D2, polar(6,1.2 rad)}<br/>
-&nbsp;point(D4){D2, polar(6, direction(AB))}&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%%&nbsp;radians by default<br/>
+&nbsp;point(D4){D2, polar(6, direction(AB))}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%%&nbsp;radians by default<br/>
 &nbsp;point(D4){D2, polar(6, directiondeg(AB)&nbsp;deg)}<br/>
 &nbsp;point(G2){Q, rotate(P, 23 deg)}<br/>
 &nbsp;point(G2){Q, vector(AB)}<br/>
@@ -320,7 +320,7 @@ ormalcolor&nbsp;<wbr>&nbsp;command as a delimiter within the&nbsp;eginpicture&#
 &nbsp;point*(P){xcoord(J),ycoord(K)} </p>
 <p> ============================== </p>
 <p> <code>PointSymbol</code><br/>
-&nbsp;This command allows the default point-symbol&nbsp;ullet&nbsp;(with zero line-free radius)&nbsp;to be changed. The PointSymbol command is particularly useful where a set of points uses the same point-symbol, for example, when drawing graphs. The point-symbol can be reset to the default&nbsp;ullet&nbsp;<wbr>&nbsp;using the command PointSymbol(default). </p>
+&nbsp;This command allows the default point-symbol&nbsp;ullet&nbsp;(with zero line-free radius)&nbsp;to be changed. The PointSymbol command is particularly useful where a set of points uses the same point-symbol, for example, when drawing graphs. The point-symbol can be reset to the default&nbsp;ullet&nbsp;&nbsp;using the command PointSymbol(default). </p>
 <p>&nbsp;&#8212;&#8211;syntax:<br/>
 &nbsp;PointSymbol(&lt;symbol&gt;,&nbsp;&lt;line-free-radius&gt;)<br/>
 &nbsp;PointSymbol(default) </p>
@@ -342,17 +342,17 @@ ormalcolor&nbsp;<wbr>&nbsp;command as a delimiter within the&nbsp;eginpicture&#
 &nbsp;system(&quot;perl myperlprogram.pl&quot;) </p>
 <p> ============================== </p>
 <p> <code>SHOW&#8230;.</code><br/>
-&nbsp;This command makes mathsPIC return the value of a calculation or specified parameter;&nbsp;for example, the value of a particular angle, or the length of a line. The result is shown in the output-file as a commented line. This allows mathsPIC commands to be adjusted in the light of&nbsp;<wbr>&nbsp;calculations. There are currently five such commands as follows. </p>
+&nbsp;This command makes mathsPIC return the value of a calculation or specified parameter;&nbsp;for example, the value of a particular angle, or the length of a line. The result is shown in the output-file as a commented line. This allows mathsPIC commands to be adjusted in the light of&nbsp;&nbsp;calculations. There are currently five such commands as follows. </p>
 <p>&nbsp;&#8212;&#8211;syntax:<br/>
 &nbsp;showLength(AB)<br/>
-&nbsp;showAngle(ABC)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%&nbsp;returns angle in radians<br/>
-&nbsp;showAngledeg(ABC)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%&nbsp;returns angle in degrees<br/>
+&nbsp;showAngle(ABC)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%&nbsp;returns angle in radians<br/>
+&nbsp;showAngledeg(ABC)&nbsp;&nbsp;&nbsp;&nbsp;%&nbsp;returns angle in degrees<br/>
 &nbsp;showArea(ABC)<br/>
 &nbsp;showPoints<br/>
 &nbsp;showVariables </p>
 <p> ============================== </p>
 <p> <code>TEXT</code><br/>
-&nbsp;This command places a text-string at a specific location. By default the text is centered vertically and horizontally at the specified point. Optionally, text can be placed relative to a point using appropriate combinations of the PiCTeX&nbsp;<wbr>&nbsp;`position&#8217;&nbsp;options l t r B b to align the&nbsp;(l)eft edge,&nbsp;(r)ight edge,&nbsp;(t)op edge,&nbsp;(B)aseline,&nbsp;(b)ottom edge respectively of the text box with the point-location. </p>
+&nbsp;This command places a text-string at a specific location. By default the text is centered vertically and horizontally at the specified point. Optionally, text can be placed relative to a point using appropriate combinations of the PiCTeX&nbsp;&nbsp;`position&#8217;&nbsp;options l t r B b to align the&nbsp;(l)eft edge,&nbsp;(r)ight edge,&nbsp;(t)op edge,&nbsp;(B)aseline,&nbsp;(b)ottom edge respectively of the text box with the point-location. </p>
 <p>&nbsp;Remember that the default units for the angle argument of the polar()&nbsp;expression is radians;&nbsp;hence you MUST append&nbsp;`deg&#8217;&nbsp;if you want to work in degrees </p>
 <p>&nbsp;&#8212;&#8211;syntax:<br/>
 &nbsp;text(&lt;string&gt;){&lt;location&gt;}[&lt;position options&gt;]<br/>
@@ -368,29 +368,29 @@ ormalcolor&nbsp;<wbr>&nbsp;command as a delimiter within the&nbsp;eginpicture&#
 <p> ============================== </p>
 <p> <code>VAR</code><br/>
 &nbsp;The var command is used to define scalar variables. It can be any numerical expression. A variable-name must begin with a single letter&nbsp;(either upper or lower case), and may have up to a maximum of four following digits. If a more detailed variable name is required, then a simple alternative is to use a mathsPIC macro&#8212;as any string can be allocated via macros&nbsp;(see the beginning of this chapter for details on macros). </p>
-<p>&nbsp;<wbr>&nbsp;Note that variables, constants and points have the same name structure, and a variable can have the same name as a point&nbsp;(and so we suggest points have uppercase letters and variables and constants have lowercase letters). New values can be re-allocated to existing variable-names;&nbsp;however, when this occurs then mathsPIC does not issue a warning message to hightlight this fact. </p>
+<p>&nbsp;&nbsp;Note that variables, constants and points have the same name structure, and a variable can have the same name as a point&nbsp;(and so we suggest points have uppercase letters and variables and constants have lowercase letters). New values can be re-allocated to existing variable-names;&nbsp;however, when this occurs then mathsPIC does not issue a warning message to hightlight this fact. </p>
 <p>&nbsp;If it is important to be warned if a potential variable is accidentally reallocated then one should consider using the const command instead&nbsp;(since mathsPIC does generate an error message if a constant is reallocated). </p>
 <p>&nbsp;&#8212;&#8211;syntax:<br/>
-&nbsp;var&nbsp;<wbr>&nbsp;&lt;name&gt;&nbsp;=&nbsp;&lt;expr&gt; </p>
+&nbsp;var&nbsp;&nbsp;&lt;name&gt;&nbsp;=&nbsp;&lt;expr&gt; </p>
 <p>&nbsp;&#8212;&#8211;notes:<br/>
 &nbsp;In addition to the mathematical functions mathsPIC functions which can be used with the var command are: </p>
-<p>&nbsp;angle(&lt;three-points&gt;)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%&nbsp;returns angle in radians<br/>
-&nbsp;angledeg(&lt;three-points&gt;)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%&nbsp;returns angle in degrees<br/>
+<p>&nbsp;angle(&lt;three-points&gt;)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%&nbsp;returns angle in radians<br/>
+&nbsp;angledeg(&lt;three-points&gt;)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%&nbsp;returns angle in degrees<br/>
 &nbsp;area(&lt;three-points&gt;)<br/>
 &nbsp;xcoord(&lt;point&gt;)<br/>
 &nbsp;ycoord(&lt;point&gt;)<br/>
-&nbsp;direction(&lt;two-points&gt;)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%&nbsp;returns angular direction in radians<br/>
-&nbsp;directiondeg(&lt;two-points&gt;)&nbsp;<wbr>&nbsp;%&nbsp;returns angular direction in degrees </p>
+&nbsp;direction(&lt;two-points&gt;)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%&nbsp;returns angular direction in radians<br/>
+&nbsp;directiondeg(&lt;two-points&gt;)&nbsp;&nbsp;%&nbsp;returns angular direction in degrees </p>
 <p>&nbsp;&#8212;&#8211;examples:<br/>
-&nbsp;var r&nbsp;=&nbsp;20, r4&nbsp;=&nbsp;r3*tan(0.3), j&nbsp;=&nbsp;(r*2e3)**2,&nbsp;<wbr>&nbsp;r5&nbsp;=&nbsp;AB<br/>
+&nbsp;var r&nbsp;=&nbsp;20, r4&nbsp;=&nbsp;r3*tan(0.3), j&nbsp;=&nbsp;(r*2e3)**2,&nbsp;&nbsp;r5&nbsp;=&nbsp;AB<br/>
 &nbsp;var e&nbsp;=&nbsp;_e_, p1&nbsp;=&nbsp;_Pi_<br/>
-&nbsp;var t&nbsp;=&nbsp;_linethickness_&nbsp;<wbr>&nbsp;%&nbsp;returns linethickness in current units<br/>
-&nbsp;var g137&nbsp;=&nbsp;angle(ABC)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%(default: returns in radians)<br/>
-&nbsp;var g&nbsp;=&nbsp;angledeg(ABC)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%&nbsp;angle in degrees<br/>
+&nbsp;var t&nbsp;=&nbsp;_linethickness_&nbsp;&nbsp;%&nbsp;returns linethickness in current units<br/>
+&nbsp;var g137&nbsp;=&nbsp;angle(ABC)&nbsp;&nbsp;&nbsp;&nbsp;%(default: returns in radians)<br/>
+&nbsp;var g&nbsp;=&nbsp;angledeg(ABC)&nbsp;&nbsp;&nbsp;&nbsp;%&nbsp;angle in degrees<br/>
 &nbsp;var h&nbsp;=&nbsp;area(ABC)<br/>
 &nbsp;var x2&nbsp;=&nbsp;xcoord(A), y2&nbsp;=&nbsp;ycoord(A)<br/>
-&nbsp;var m5&nbsp;=&nbsp;12 rem 3&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%&nbsp;remainder after dividing by 3<br/>
-&nbsp;var r1&nbsp;=&nbsp;direction(PQ)&nbsp;<wbr>&nbsp;<wbr>&nbsp;%&nbsp;in radians<br/>
+&nbsp;var m5&nbsp;=&nbsp;12 rem 3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%&nbsp;remainder after dividing by 3<br/>
+&nbsp;var r1&nbsp;=&nbsp;direction(PQ)&nbsp;&nbsp;&nbsp;%&nbsp;in radians<br/>
 &nbsp;var d1&nbsp;=&nbsp;directiondeg(PQ) </p>
 <p> ==============================</p>
 <h2>SEE ALSO</h2>

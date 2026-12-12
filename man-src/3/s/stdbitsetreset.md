@@ -39,11 +39,11 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;Bitset is 00101010<br/>
-&nbsp;<wbr>&nbsp;After b.reset<code>(1)</code>: 00101000<br/>
-&nbsp;<wbr>&nbsp;After b.reset(): 00000000</p>
+<p>&nbsp;&nbsp;Bitset is 00101010<br/>
+&nbsp;&nbsp;After b.reset<code>(1)</code>: 00101000<br/>
+&nbsp;&nbsp;After b.reset(): 00000000</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets bits to true or given value<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets bits to true or given value<br/>
 set <i>(public member function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;toggles the values of bits<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;toggles the values of bits<br/>
 flip <i>(public member function)</i> </p>

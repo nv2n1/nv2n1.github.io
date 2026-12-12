@@ -4,6 +4,7 @@ name: "stdmemcmp"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmemcmp/"
+description: "std::memcmp - std::memcmp"
 ---
 
 std::memcmp - std::memcmp
@@ -58,13 +59,13 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;abc precedes abd in lexicographical order 
-&nbsp;<wbr>&nbsp;abd follows abc in lexicographical order 
-&nbsp;<wbr>&nbsp;abc compares equal to abc in lexicographical order
+&nbsp;&nbsp;abc precedes abd in lexicographical order 
+&nbsp;&nbsp;abd follows abc in lexicographical order 
+&nbsp;&nbsp;abc compares equal to abc in lexicographical order
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares two strings 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares two strings 
 strcmp <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares a certain number of characters from two strings 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares a certain number of characters from two strings 
 strncmp <i>(function)</i> 

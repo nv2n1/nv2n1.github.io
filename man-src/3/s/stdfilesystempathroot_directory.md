@@ -4,6 +4,7 @@ name: "stdfilesystempathroot_directory"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystempathroot_directory/"
+description: "std::filesystem::path::root_directory - std::filesystem::path::root_directory"
 ---
 
 std::filesystem::path::root_directory - std::filesystem::path::root_directory
@@ -42,14 +43,14 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;The current path &quot;C:\Users\abcdef\Local Settings\temp&quot; decomposes into: 
-&nbsp;<wbr>&nbsp;root name &quot;C:&quot; 
-&nbsp;<wbr>&nbsp;root directory &quot;\&quot; 
-&nbsp;<wbr>&nbsp;relative path &quot;Users\abcdef\Local Settings\temp&quot;
+&nbsp;&nbsp;The current path &quot;C:\Users\abcdef\Local Settings\temp&quot; decomposes into: 
+&nbsp;&nbsp;root name &quot;C:&quot; 
+&nbsp;&nbsp;root directory &quot;\&quot; 
+&nbsp;&nbsp;relative path &quot;Users\abcdef\Local Settings\temp&quot;
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the root-name of the path, if present 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the root-name of the path, if present 
 root_name <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the root path of the path, if present 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the root path of the path, if present 
 root_path <i>(public member function)</i> 

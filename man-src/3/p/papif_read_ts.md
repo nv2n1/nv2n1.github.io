@@ -14,7 +14,7 @@ description: "PAPIF_read_ts –"
 <p><code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_read_ts</code>(C_INT EventSet, C_LONG_LONG(*)&nbsp;<wbr>values, C_LONG_LONG(*)&nbsp;<wbr>cycles, C_INT check)</dl>
+<p>&nbsp;<code>PAPIF_read_ts</code>(C_INT EventSet, C_LONG_LONG(*)&nbsp;values, C_LONG_LONG(*)&nbsp;cycles, C_INT check)</dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_read_ts</code></dd></dl>

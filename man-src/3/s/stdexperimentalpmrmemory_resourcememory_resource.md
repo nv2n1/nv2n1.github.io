@@ -4,6 +4,7 @@ name: "stdexperimentalpmrmemory_resourcememory_resource"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpmrmemory_resourcememory_resource/"
+description: "std::experimental::pmr::memory_resource::memory_resource - std::experimental::pmr::memory_resource::memory_resource"
 ---
 
 std::experimental::pmr::memory_resource::memory_resource - std::experimental::pmr::memory_resource::memory_resource

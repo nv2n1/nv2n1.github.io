@@ -15,17 +15,16 @@ void setbuffer(FILE *stream, char *buf, size_t size);
 void setlinebuf(FILE *stream);
 int setvbuf(FILE *stream, char *buf, int mode, size_t size);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>setbuffer</code>(), <code>setlinebuf</code>():<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Since glibc 2.19:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Glibc 2.19 and earlier:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_BSD_SOURCE</p>
+&nbsp;&nbsp;&nbsp;&nbsp;Since glibc 2.19:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Glibc 2.19 and earlier:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_BSD_SOURCE</p>
 <h2>Description</h2>
 <p>The three types of buffering available are unbuffered, block buffered, and line buffered. When an output stream is unbuffered, information appears on the destination file or terminal as soon as written; when it is block buffered many characters are saved up and written as a block; when it is line buffered characters are saved up until a newline is output or input is read from any stream attached to a terminal device (typically <i>stdin</i>). The function <code><a href="/docs/linux/man/3-fflush/">fflush</a></code>(3) may be used to force the block out early. (See <code><a href="/docs/linux/man/3-fclose/">fclose</a></code>(3).) </p>
 <p> Normally all files are block buffered. If a stream refers to a terminal (as <i>stdout</i> normally does), it is line buffered. The standard error stream <i>stderr</i> is always unbuffered by default. </p>
 <p> The <code>setvbuf</code>() function may be used on any open stream to change its buffer. The <i>mode</i> argument must be one of the following three macros:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>_IONBF</code></dt>
 <dd>unbuffered</dd>
 <dt><code>_IOLBF</code></dt>

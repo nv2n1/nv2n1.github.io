@@ -14,8 +14,7 @@ description: "guilt-status – Print the status of files since the last refresh"
 <h2>DESCRIPTION</h2>
 <p> Each file is printed with a prefix that describes itcqs status. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 A   added
 C   copied
@@ -30,40 +29,31 @@ U   unmerged
 <h2>OPTIONS</h2>
 <p> -n</p>
 <dl>
-<dt>
-</dt><dd> Hide status prefix in the output</dd></dl>
+<dd> Hide status prefix in the output</dd></dl>
 <p> -a, -A</p>
 <dl>
-<dt>
-</dt><dd> Display only added files</dd></dl>
+<dd> Display only added files</dd></dl>
 <p> -c, -C</p>
 <dl>
-<dt>
-</dt><dd> Display only copied files</dd></dl>
+<dd> Display only copied files</dd></dl>
 <p> -d, -D</p>
 <dl>
-<dt>
-</dt><dd> Display only deleted files</dd></dl>
+<dd> Display only deleted files</dd></dl>
 <p> -m, -M</p>
 <dl>
-<dt>
-</dt><dd> Display only modified files</dd></dl>
+<dd> Display only modified files</dd></dl>
 <p> -r, -R</p>
 <dl>
-<dt>
-</dt><dd> Display only renamed files</dd></dl>
+<dd> Display only renamed files</dd></dl>
 <p> -t, -T</p>
 <dl>
-<dt>
-</dt><dd> Display only files with a status change (e.g., mode)</dd></dl>
+<dd> Display only files with a status change (e.g., mode)</dd></dl>
 <p> -u, -U</p>
 <dl>
-<dt>
-</dt><dd> Display only unmerged files</dd></dl>
+<dd> Display only unmerged files</dd></dl>
 <p> -x, -X</p>
 <dl>
-<dt>
-</dt><dd> Display only unknown files</dd></dl>
+<dd> Display only unknown files</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
 <h2>DOCUMENTATION</h2>
@@ -75,11 +65,9 @@ U   unmerged
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 <dt> 2.</dt>
 <dd> brandon [at] ifup.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:brandon [at] ifup.org</dd></dl>
+<dd> mailto:brandon [at] ifup.org</dd></dl>
 </dl>

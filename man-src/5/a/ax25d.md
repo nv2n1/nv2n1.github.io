@@ -13,8 +13,8 @@ description: "ax25d.conf – ax25d configuration file."
 <dl>
 <dd>interface control<br/>
  callsign entry 1 </dd>
-<p>&nbsp;<wbr>. </p>
-<p>&nbsp;<wbr>.<br/>
+<p>&nbsp;. </p>
+<p>&nbsp;.<br/>
  callsign entry n</dl>
 <p> The <code>interface control</code> line determines which port and callsigns apply to the following <code>callsign entry</code> lines, until the next <code>interface control</code> is read. There are four different variants of the <code>interface control</code> line:</p>
 <dl>
@@ -27,8 +27,7 @@ description: "ax25d.conf – ax25d configuration file."
 <dd>peer window t1 t2 t3 idle n2 mode uid exec args&#8230;</dd></dl>
 <p> All values must be entered for all entries even when they are not used (ie window for NET/ROM, just enter a * instead), The meanings of each of the fields is given below. All timings apart from the idle value are given in seconds, the idle values is given in minutes.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>peer</code></dt>
 <dd>This specifies the callsign of the remote end of the connection that should have the following parameters and executable set up for them. The syntax of the peer argument is explained below.</dd>
 <dt><code>window</code></dt>
@@ -46,8 +45,7 @@ description: "ax25d.conf – ax25d configuration file."
 <dt><code>mode</code></dt>
 <dd>This is a set of flags that control the various properties associated with the incoming connection. The flags are single letters, may be in either upper or lower case, and there may not be any spaces between them. If no flags are to be specified either a 0, &#8211; or a * must be entered instead. The valid mode flag letters are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>D</code></dt>
 <dd>Do not allow connections that have passed via any digi-peaters. AX.25 only.</dd>
 <dt><code>L</code></dt>
@@ -66,8 +64,7 @@ description: "ax25d.conf – ax25d configuration file."
 <dt><code>args&#8230;</code></dt>
 <dd>These are the optional arguments that are passed to the executable. All of the arguments are passed literally apart from the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>%d</code></dt>
 <dd>The name of the port that the connection is on.</dd>
 <dt><code>%U</code></dt>
@@ -105,9 +102,9 @@ description: "ax25d.conf – ax25d configuration file."
  VC-reject-login|VC-wait-login|VC-login-ok<br/>
  VC-disc-on-linkfailure-msg, VC-send-failure-msg, VC-log-connections<br/>
  Recommended settings in ax25d.conf: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>parameters_extAX25 VC-wait-login VC-disc-on-linkfailure-msg VC-log-connections<br/>
+<p>&nbsp;&nbsp;parameters_extAX25 VC-wait-login VC-disc-on-linkfailure-msg VC-log-connections<br/>
  or </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>parameters_extAX25 VC-reject-login VC-send-failure-msg VC-log-connections </p>
+<p>&nbsp;&nbsp;parameters_extAX25 VC-reject-login VC-send-failure-msg VC-log-connections </p>
 <h2>Files</h2>
 <p>/etc/ax25/ax25d.conf</p>
 <h2>See Also</h2>

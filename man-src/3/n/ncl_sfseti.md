@@ -4,6 +4,7 @@ name: "ncl_sfseti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_sfseti/"
+description: "SFSETI - Used to set the current integer value of a specified internal parameter."
 ---
 
 SFSETI - Used to set the current integer value of a specified internal parameter.

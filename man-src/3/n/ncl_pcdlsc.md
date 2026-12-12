@@ -4,6 +4,7 @@ name: "ncl_pcdlsc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_pcdlsc/"
+description: "PCDLSC - Defines the default list of \"special colors\" used by PCHIQU in drawing certain characters from the filled fonts. Calling PCDLSC with the argument..."
 ---
 
 PCDLSC - Defines the default list of &quot;special colors&quot; used by PCHIQU in drawing certain characters from the filled fonts. Calling PCDLSC with the argument IFCI will define color indices IFCI, IFCI+1, IFCI+2, ..., IFCI+15 and it will set all elements of the internal parameter array 'CC' corresponding to indices 1 through 16. At the moment, although such a call does define a set of sixteen colors (ranging from blue to red) and set the elements of 'CC', it's a bit pointless, since there are no characters for which the special colors are used. In the future, there will be a few such (like the state highway symbol, which is normally drawn in a particular pair of colors); at that time, the routine will be of more use.

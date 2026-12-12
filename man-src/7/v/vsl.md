@@ -12,7 +12,7 @@ description: "VSL – Shared Memory Logging"
 <p>This document describes the format and content of all the Varnish shared memory logging tags. These tags are used by the <a href="/docs/linux/man/1-varnishlog/">varnishlog</a>(1), <a href="/docs/linux/man/1-varnishtop/">varnishtop</a>(1), etc. logging tools supplied with Varnish.</p>
 <h3>VSL tags</h3>
 <dl>
-<dt><code>Backend &#8211; Backend selected</code></dt>
+<dt><code>Backend -- Backend selected</code></dt>
 <dd>Logged when a connection is selected for handling a backend request. </dd>
 <p> The format is: </p>
 <pre>%d %s %s
@@ -20,7 +20,7 @@ description: "VSL – Shared Memory Logging"
 | | +- Backend display name
 | +---- VCL name
 +------- Connection file descriptor</pre>
-<dt><code>BackendClose &#8211; Backend connection closed</code></dt>
+<dt><code>BackendClose -- Backend connection closed</code></dt>
 <dd>Logged when a backend connection is closed. </dd>
 <p> The format is: </p>
 <pre>%d %s [ %s ]
@@ -28,7 +28,7 @@ description: "VSL – Shared Memory Logging"
 | | +- Optional reason
 | +------ Backend display name
 +--------- Connection file descriptor</pre>
-<dt><code>BackendOpen &#8211; Backend connection opened</code></dt>
+<dt><code>BackendOpen -- Backend connection opened</code></dt>
 <dd>Logged when a new backend connection is opened. </dd>
 <p> The format is: </p>
 <pre>%d %s %s %s
@@ -37,14 +37,14 @@ description: "VSL – Shared Memory Logging"
 | | +---- Remote address
 | +------- Backend display name
 +---------- Connection file descriptor</pre>
-<dt><code>BackendReuse &#8211; Backend connection put up for reuse</code></dt>
+<dt><code>BackendReuse -- Backend connection put up for reuse</code></dt>
 <dd>Logged when a backend connection is put up for reuse by a later connection. </dd>
 <p> The format is: </p>
 <pre>%d %s
 | |
 | +- Backend display name
 +---- Connection file descriptor</pre>
-<dt><code>Backend_health &#8211; Backend health check</code></dt>
+<dt><code>Backend_health -- Backend health check</code></dt>
 <dd>The result of a backend health probe. </dd>
 <p> The format is: </p>
 <pre>%s %s %s %u %u %u %f %f %s
@@ -58,7 +58,7 @@ description: "VSL – Shared Memory Logging"
 | | +------------------- Probe window bits
 | +---------------------- Status message
 +------------------------- Backend name</pre>
-<dt><code>Begin &#8211; Marks the start of a VXID</code></dt>
+<dt><code>Begin -- Marks the start of a VXID</code></dt>
 <dd>The first record of a VXID transaction. </dd>
 <p> The format is: </p>
 <pre>%s %d %s
@@ -66,7 +66,7 @@ description: "VSL – Shared Memory Logging"
 | | +- Reason
 | +---- Parent vxid
 +------- Type (&quot;sess&quot;, &quot;req&quot; or &quot;bereq&quot;)</pre>
-<dt><code>BereqAcct &#8211; Backend request accounting</code></dt>
+<dt><code>BereqAcct -- Backend request accounting</code></dt>
 <dd>Contains byte counters from backend request processing. </dd>
 <p> The format is: </p>
 <pre>%d %d %d %d %d %d
@@ -77,53 +77,53 @@ description: "VSL – Shared Memory Logging"
 | | +---------- Total bytes transmitted
 | +------------- Body bytes transmitted
 +---------------- Header bytes transmitted</pre>
-<dt><code>BereqHeader &#8211; Backend request header</code></dt>
+<dt><code>BereqHeader -- Backend request header</code></dt>
 <dd>HTTP header contents. </dd>
 <p> The format is: </p>
 <pre>%s: %s
 | |
 | +- Header value
 +----- Header name</pre>
-<dt><code>BereqMethod &#8211; Backend request method</code></dt>
+<dt><code>BereqMethod -- Backend request method</code></dt>
 <dd>The HTTP request method used.</dd>
-<dt><code>BereqProtocol &#8211; Backend request protocol</code></dt>
+<dt><code>BereqProtocol -- Backend request protocol</code></dt>
 <dd>The HTTP protocol version information.</dd>
-<dt><code>BereqURL &#8211; Backend request URL</code></dt>
+<dt><code>BereqURL -- Backend request URL</code></dt>
 <dd>The HTTP request URL.</dd>
-<dt><code>BerespHeader &#8211; Backend response header</code></dt>
+<dt><code>BerespHeader -- Backend response header</code></dt>
 <dd>HTTP header contents. </dd>
 <p> The format is: </p>
 <pre>%s: %s
 | |
 | +- Header value
 +----- Header name</pre>
-<dt><code>BerespProtocol &#8211; Backend response protocol</code></dt>
+<dt><code>BerespProtocol -- Backend response protocol</code></dt>
 <dd>The HTTP protocol version information.</dd>
-<dt><code>BerespReason &#8211; Backend response response</code></dt>
+<dt><code>BerespReason -- Backend response response</code></dt>
 <dd>The HTTP response string received.</dd>
-<dt><code>BerespStatus &#8211; Backend response status</code></dt>
+<dt><code>BerespStatus -- Backend response status</code></dt>
 <dd>The HTTP status code received.</dd>
-<dt><code>BogoHeader &#8211; Bogus HTTP received</code></dt>
+<dt><code>BogoHeader -- Bogus HTTP received</code></dt>
 <dd>Contains the first 20 characters of received HTTP headers we could not make sense of. Applies to both req.http and beresp.http.</dd>
-<dt><code>CLI &#8211; CLI communication</code></dt>
+<dt><code>CLI -- CLI communication</code></dt>
 <dd>CLI communication between varnishd master and child process.</dd>
-<dt><code>Debug &#8211; Debug messages</code></dt>
+<dt><code>Debug -- Debug messages</code></dt>
 <dd>Debug messages can normally be ignored, but are sometimes helpful during trouble-shooting. Most debug messages must be explicitly enabled with parameters.</dd>
-<dt><code>ESI_BodyBytes &#8211; ESI body fragment byte counter</code></dt>
+<dt><code>ESI_BodyBytes -- ESI body fragment byte counter</code></dt>
 <dd>Contains the body byte count for this ESI body fragment. This number does not include any transfer encoding overhead. </dd>
 <p> The format is: </p>
 <pre>%d
 |
 +- Body bytes</pre>
-<dt><code>ESI_xmlerror &#8211; ESI parser error or warning message</code></dt>
+<dt><code>ESI_xmlerror -- ESI parser error or warning message</code></dt>
 <dd>An error or warning was generated during parsing of an ESI object. The log record describes the problem encountered.</dd>
-<dt><code>End &#8211; Marks the end of a VXID</code></dt>
+<dt><code>End -- Marks the end of a VXID</code></dt>
 <dd>The last record of a VXID transaction.</dd>
-<dt><code>Error &#8211; Error messages</code></dt>
+<dt><code>Error -- Error messages</code></dt>
 <dd>Error messages are stuff you probably want to know.</dd>
-<dt><code>ExpBan &#8211; Object evicted due to ban</code></dt>
+<dt><code>ExpBan -- Object evicted due to ban</code></dt>
 <dd>Logs the VXID when an object is banned.</dd>
-<dt><code>ExpKill &#8211; Object expiry event</code></dt>
+<dt><code>ExpKill -- Object expiry event</code></dt>
 <dd>Logs events related to object expiry. The events are:</dd>
 <dt><code>EXP_Rearm</code></dt>
 <dd>Logged when the expiry time of an object changes.</dd>
@@ -158,9 +158,9 @@ E=%f Old expiry time (unix epoch)
 f=0x%x Objcore flags
 r=%d Objcore refcount
 x=%u Object VXID</pre>
-<dt><code>FetchError &#8211; Error while fetching object</code></dt>
+<dt><code>FetchError -- Error while fetching object</code></dt>
 <dd>Logs the error message of a failed fetch operation.</dd>
-<dt><code>Fetch_Body &#8211; Body fetched from backend</code></dt>
+<dt><code>Fetch_Body -- Body fetched from backend</code></dt>
 <dd>Ready to fetch body from backend. </dd>
 <p> The format is: </p>
 <pre>%d (%s) %s
@@ -168,7 +168,7 @@ x=%u Object VXID</pre>
 | | +---- 'stream' or '-'
 | +--------- Text description of body fetch mode
 +------------- Body fetch mode</pre>
-<dt><code>Gzip &#8211; G(un)zip performed on object</code></dt>
+<dt><code>Gzip -- G(un)zip performed on object</code></dt>
 <dd>A Gzip record is emitted for each instance of gzip or gunzip work performed. Worst case, an ESI transaction stored in gzip&#8217;ed objects but delivered gunziped, will run into many of these. </dd>
 <p> The format is: </p>
 <pre>%c %c %c %d %d %d %d %d
@@ -184,18 +184,18 @@ x=%u Object VXID</pre>
 <p>Examples: </p>
 <pre>U F E 182 159 80 80 1392
 G F E 159 173 80 1304 1314</pre>
-<dt><code>Hash &#8211; Value added to hash</code></dt>
+<dt><code>Hash -- Value added to hash</code></dt>
 <dd>This value was added to the object lookup hash. </dd>
 <p> NB: This log record is masked by default.</p>
-<dt><code>Hit &#8211; Hit object in cache</code></dt>
+<dt><code>Hit -- Hit object in cache</code></dt>
 <dd>Object looked up in cache. Shows the VXID of the object.</dd>
-<dt><code>HitPass &#8211; Hit for pass object in cache.</code></dt>
+<dt><code>HitPass -- Hit for pass object in cache.</code></dt>
 <dd>Hit-for-pass object looked up in cache. Shows the VXID of the hit-for-pass object.</dd>
-<dt><code>HttpGarbage &#8211; Unparseable HTTP request</code></dt>
+<dt><code>HttpGarbage -- Unparseable HTTP request</code></dt>
 <dd>Logs the content of unparseable HTTP requests.</dd>
-<dt><code>Length &#8211; Size of object body</code></dt>
+<dt><code>Length -- Size of object body</code></dt>
 <dd>Logs the size of a fetch object body.</dd>
-<dt><code>Link &#8211; Links to a child VXID</code></dt>
+<dt><code>Link -- Links to a child VXID</code></dt>
 <dd>Links this VXID to any child VXID it initiates. </dd>
 <p> The format is: </p>
 <pre>%s %d %s
@@ -203,22 +203,22 @@ G F E 159 173 80 1304 1314</pre>
 | | +- Reason
 | +---- Child vxid
 +------- Child type (&quot;req&quot; or &quot;bereq&quot;)</pre>
-<dt><code>LostHeader &#8211; Failed attempt to set HTTP header</code></dt>
+<dt><code>LostHeader -- Failed attempt to set HTTP header</code></dt>
 <dd>Logs the header name of a failed HTTP header operation due to resource exhaustion or configured limits.</dd>
-<dt><code>ObjHeader &#8211; Object header</code></dt>
+<dt><code>ObjHeader -- Object header</code></dt>
 <dd>HTTP header contents. </dd>
 <p> The format is: </p>
 <pre>%s: %s
 | |
 | +- Header value
 +----- Header name</pre>
-<dt><code>ObjProtocol &#8211; Object protocol</code></dt>
+<dt><code>ObjProtocol -- Object protocol</code></dt>
 <dd>The HTTP protocol version information.</dd>
-<dt><code>ObjReason &#8211; Object response</code></dt>
+<dt><code>ObjReason -- Object response</code></dt>
 <dd>The HTTP response string received.</dd>
-<dt><code>ObjStatus &#8211; Object status</code></dt>
+<dt><code>ObjStatus -- Object status</code></dt>
 <dd>The HTTP status code received.</dd>
-<dt><code>PipeAcct &#8211; Pipe byte counts</code></dt>
+<dt><code>PipeAcct -- Pipe byte counts</code></dt>
 <dd>Contains byte counters for pipe sessions. </dd>
 <p> The format is: </p>
 <pre>%d %d %d %d
@@ -227,7 +227,7 @@ G F E 159 173 80 1304 1314</pre>
 | | +---------- Piped bytes from client
 | +------------- Backend request headers
 +---------------- Client request headers</pre>
-<dt><code>ReqAcct &#8211; Request handling byte counts</code></dt>
+<dt><code>ReqAcct -- Request handling byte counts</code></dt>
 <dd>Contains byte counts for the request handling. This record is not logged for ESI sub-requests, but the sub-requests&#8217; response body count is added to the main request. </dd>
 <p> The format is: </p>
 <pre>%d %d %d %d %d %d
@@ -238,47 +238,47 @@ G F E 159 173 80 1304 1314</pre>
 | | +---------- Total bytes received
 | +------------- Body bytes received
 +---------------- Header bytes received</pre>
-<dt><code>ReqHeader &#8211; Client request header</code></dt>
+<dt><code>ReqHeader -- Client request header</code></dt>
 <dd>HTTP header contents. </dd>
 <p> The format is: </p>
 <pre>%s: %s
 | |
 | +- Header value
 +----- Header name</pre>
-<dt><code>ReqMethod &#8211; Client request method</code></dt>
+<dt><code>ReqMethod -- Client request method</code></dt>
 <dd>The HTTP request method used.</dd>
-<dt><code>ReqProtocol &#8211; Client request protocol</code></dt>
+<dt><code>ReqProtocol -- Client request protocol</code></dt>
 <dd>The HTTP protocol version information.</dd>
-<dt><code>ReqStart &#8211; Client request start</code></dt>
+<dt><code>ReqStart -- Client request start</code></dt>
 <dd>Start of request processing. Logs the client IP address and port number. </dd>
 <p> The format is: </p>
 <pre>%s %s
 | |
 | +- Port number
 +---- IP address</pre>
-<dt><code>ReqURL &#8211; Client request URL</code></dt>
+<dt><code>ReqURL -- Client request URL</code></dt>
 <dd>The HTTP request URL.</dd>
-<dt><code>RespHeader &#8211; Client response header</code></dt>
+<dt><code>RespHeader -- Client response header</code></dt>
 <dd>HTTP header contents. </dd>
 <p> The format is: </p>
 <pre>%s: %s
 | |
 | +- Header value
 +----- Header name</pre>
-<dt><code>RespProtocol &#8211; Client response protocol</code></dt>
+<dt><code>RespProtocol -- Client response protocol</code></dt>
 <dd>The HTTP protocol version information.</dd>
-<dt><code>RespReason &#8211; Client response response</code></dt>
+<dt><code>RespReason -- Client response response</code></dt>
 <dd>The HTTP response string received.</dd>
-<dt><code>RespStatus &#8211; Client response status</code></dt>
+<dt><code>RespStatus -- Client response status</code></dt>
 <dd>The HTTP status code received.</dd>
-<dt><code>SessClose &#8211; Client connection closed</code></dt>
+<dt><code>SessClose -- Client connection closed</code></dt>
 <dd>SessionClose is the last record for any client connection. </dd>
 <p> The format is: </p>
 <pre>%s %f
 | |
 | +- How long the session was open
 +---- Why the connection closed</pre>
-<dt><code>SessOpen &#8211; Client connection opened</code></dt>
+<dt><code>SessOpen -- Client connection opened</code></dt>
 <dd>The first record for a client connection, with the socket-endpoints of the connection. </dd>
 <p> The format is: </p>
 <pre>%s %d %s %s %s %d
@@ -289,14 +289,14 @@ G F E 159 173 80 1304 1314</pre>
 | | +---------- Listen socket
 | +------------- Client TCP socket
 +---------------- Client IPv4/6 address</pre>
-<dt><code>Storage &#8211; Where object is stored</code></dt>
+<dt><code>Storage -- Where object is stored</code></dt>
 <dd>Type and name of the storage backend the object is stored in. </dd>
 <p> The format is: </p>
 <pre>%s %s
 | |
 | +- Name of storage backend
 +---- Type (&quot;malloc&quot;, &quot;file&quot;, &quot;persistent&quot; etc.)</pre>
-<dt><code>TTL &#8211; TTL set on object</code></dt>
+<dt><code>TTL -- TTL set on object</code></dt>
 <dd>A TTL record is emitted whenever the ttl, grace or keep values for an object is set. </dd>
 <p> The format is: </p>
 <pre>%s %d %d %d %d [ %d %d %u %u ]
@@ -314,7 +314,7 @@ G F E 159 173 80 1304 1314</pre>
 <p> Examples: </p>
 <pre>RFC 60 -1 -1 1312966109 1312966109 1312966109 0 60
 VCL 120 10 0 1312966111</pre>
-<dt><code>Timestamp &#8211; Timing information</code></dt>
+<dt><code>Timestamp -- Timing information</code></dt>
 <dd>Contains timing information for the Varnish worker threads. </dd>
 <p> Time stamps are issued by Varnish on certain events, and show the absolute time of the event, the time spent since the start of the work unit, and the time spent since the last timestamp was logged. See <a href="/docs/linux/man/7-vsl/">vsl</a>(7) for information about the individual timestamps. </p>
 <p> The format is: </p>
@@ -324,17 +324,17 @@ VCL 120 10 0 1312966111</pre>
 | | +---- Time since start of work unit
 | +------- Absolute time of event
 +----------- Event label</pre>
-<dt><code>VCL_Error &#8211; VCL execution error message</code></dt>
+<dt><code>VCL_Error -- VCL execution error message</code></dt>
 <dd>Logs error messages generated during VCL execution.</dd>
-<dt><code>VCL_Log &#8211; Log statement from VCL</code></dt>
+<dt><code>VCL_Log -- Log statement from VCL</code></dt>
 <dd>User generated log messages insert from VCL through std.log()</dd>
-<dt><code>VCL_acl &#8211; VSL ACL check results</code></dt>
+<dt><code>VCL_acl -- VSL ACL check results</code></dt>
 <dd>Logs VCL ACL evaluation results.</dd>
-<dt><code>VCL_call &#8211; VCL method called</code></dt>
+<dt><code>VCL_call -- VCL method called</code></dt>
 <dd>Logs the VCL method name when a VCL method is called.</dd>
-<dt><code>VCL_return &#8211; VCL method return value</code></dt>
+<dt><code>VCL_return -- VCL method return value</code></dt>
 <dd>Logs the VCL method terminating statement.</dd>
-<dt><code>VCL_trace &#8211; VCL trace data</code></dt>
+<dt><code>VCL_trace -- VCL trace data</code></dt>
 <dd>Logs VCL execution trace data. </dd>
 <p> The format is: </p>
 <pre>%u %u.%u
@@ -343,9 +343,9 @@ VCL 120 10 0 1312966111</pre>
 | +---- VCL program line number
 +------- VCL trace point index</pre>
 <p>NB: This log record is masked by default.</p>
-<dt><code>VSL &#8211; VSL API warnings and error message</code></dt>
+<dt><code>VSL -- VSL API warnings and error message</code></dt>
 <dd>Warnings and error messages genererated by the VSL API while reading the shared memory log.</dd>
-<dt><code>WorkThread &#8211; Logs thread start/stop events</code></dt>
+<dt><code>WorkThread -- Logs thread start/stop events</code></dt>
 <dd>Logs worker thread creation and termination events. </dd>
 <p> The format is: </p>
 <pre>%p %s

@@ -4,6 +4,7 @@ name: "snd_card_register"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_card_register/"
+description: "snd_card_register - register the soundcard"
 ---
 
 snd_card_register - register the soundcard
@@ -15,7 +16,7 @@ snd_card_register - register the soundcard
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>soundcard structure</dd></dl>
+<dl><dd>soundcard structure</dd></dl>
 
 <h2>Description</h2>
 

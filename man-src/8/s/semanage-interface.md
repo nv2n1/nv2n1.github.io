@@ -7,9 +7,9 @@ url: "/docs/linux/man/8-semanage-interface/"
 description: "semanage-interface – SELinux Policy Management network interface tool"
 ---
 
-<p><code>semanage-interface &#8211; SELinux Policy Management network interface tool</code></p>
+<p><code>semanage-interface -- SELinux Policy Management network interface tool</code></p>
 <h2>Synopsis</h2>
-<p><code>semanage interface [-h] [-n] [-N] [-S STORE] [ &#8211;add -t TYPE -r RANGE interface | &#8211;delete interface | &#8211;deleteall | &#8211;extract | &#8211;list [-C] | &#8211;modify -t TYPE -r RANGE interface ]</code> </p>
+<p><code>semanage interface [-h] [-n] [-N] [-S STORE] [ --add -t TYPE -r RANGE interface | --delete interface | --deleteall | --extract | --list [-C] | --modify -t TYPE -r RANGE interface ]</code> </p>
 <h2>Description</h2>
 <p>semanage is used to configure certain elements of SELinux policy without requiring modification to or recompilation from policy sources. semanage interface controls the labels assigned to network interfaces. </p>
 <h2>Options</h2>

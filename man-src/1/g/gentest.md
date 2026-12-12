@@ -18,52 +18,40 @@ description: "gentest – Run random generic SMB operations against two SMB serv
 <h2>OPTIONS</h2>
 <p> -U user%pass</p>
 <dl>
-<dt>
-</dt><dd> Specify the user and password to use when logging on on the shares. This parameter is mandatory and has to be specified twice.</dd></dl>
+<dd> Specify the user and password to use when logging on on the shares. This parameter is mandatory and has to be specified twice.</dd></dl>
 <p> -s seed</p>
 <dl>
-<dt>
-</dt><dd> Seed the random number generator with the specified value.</dd></dl>
+<dd> Seed the random number generator with the specified value.</dd></dl>
 <p> -o numops</p>
 <dl>
-<dt>
-</dt><dd> Set the number of operations to perform.</dd></dl>
+<dd> Set the number of operations to perform.</dd></dl>
 <p> -a</p>
 <dl>
-<dt>
-</dt><dd> Print the operations that are performed.</dd></dl>
+<dd> Print the operations that are performed.</dd></dl>
 <p> -A</p>
 <dl>
-<dt>
-</dt><dd> Backtrack to find minimal number of operations required to make the response to a certain call differ.</dd></dl>
+<dd> Backtrack to find minimal number of operations required to make the response to a certain call differ.</dd></dl>
 <p> -i FILE</p>
 <dl>
-<dt>
-</dt><dd> Specify a file containing the names of fields that have to be ignored (such as time fields). See below for a description of the file format.</dd></dl>
+<dd> Specify a file containing the names of fields that have to be ignored (such as time fields). See below for a description of the file format.</dd></dl>
 <p> -O</p>
 <dl>
-<dt>
-</dt><dd> Enable oplocks.</dd></dl>
+<dd> Enable oplocks.</dd></dl>
 <p> -S FILE</p>
 <dl>
-<dt>
-</dt><dd> Set preset seeds file. The default is gentest_seeds.dat.</dd></dl>
+<dd> Set preset seeds file. The default is gentest_seeds.dat.</dd></dl>
 <p> -L</p>
 <dl>
-<dt>
-</dt><dd> Use preset seeds</dd></dl>
+<dd> Use preset seeds</dd></dl>
 <p> -F</p>
 <dl>
-<dt>
-</dt><dd> Fast reconnect (just close files)</dd></dl>
+<dd> Fast reconnect (just close files)</dd></dl>
 <p> -C</p>
 <dl>
-<dt>
-</dt><dd> Continuous analysis mode</dd></dl>
+<dd> Continuous analysis mode</dd></dl>
 <p> -X</p>
 <dl>
-<dt>
-</dt><dd> Analyse even when the test succeeded.</dd></dl>
+<dd> Analyse even when the test succeeded.</dd></dl>
 <h2>VERSION</h2>
 <p> This man page is correct for version 4.0 of the Samba suite.</p>
 <h2>SEE ALSO</h2>
@@ -77,11 +65,9 @@ description: "gentest – Run random generic SMB operations against two SMB serv
 <dt> 1.</dt>
 <dd> Samba</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.samba.org/">http://www.samba.org/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.samba.org/">http://www.samba.org/</a></dd></dl>
 <dt> 2.</dt>
 <dd> Samba Team</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.samba.org/samba/team/">http://www.samba.org/samba/team/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.samba.org/samba/team/">http://www.samba.org/samba/team/</a></dd></dl>
 </dl>

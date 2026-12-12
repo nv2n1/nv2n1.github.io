@@ -13,8 +13,7 @@ description: "w1_next_pullup – register for a strong pullup"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the master device</dd></dl>
+<dd>the master device</dd></dl>
 <p> <i>delay</i></p>
 <dl>
 <dd>time in milliseconds</dd></dl>

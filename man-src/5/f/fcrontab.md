@@ -79,8 +79,7 @@ description: "fcrontab – tables for driving fcron"
 <p> where option is either the name of an option or its abbreviation. The options are (default value in parentheses): &quot;VALID OPTIONS IN A FCRONTAB&quot;</p>
 <dl>
 <dt><code>bootrun</code></dt>
-<dd>
-</dd><dt><code>b</code></dt>
+<dt><code>b</code></dt>
 <dd><code>boolean</code>(false) Run a &amp;-line at <code>fcron</code>&#8216;s startup if it should have be run during system down time.</dd>
 <dt><code>dayand</code></dt>
 <dd><code>boolean</code>(true) Perform a logic AND between week and month day. <code>See also</code>: options dayor.</dd>
@@ -91,18 +90,15 @@ description: "fcrontab – tables for driving fcron"
 <dt><code>exesev</code></dt>
 <dd><code>boolean</code>(false) Can a job be executed several times simultaneously ? <code>See also</code>: options serialonce, lavgonce.</dd>
 <dt><code>first</code></dt>
-<dd>
-</dd><dt><code>f</code></dt>
+<dt><code>f</code></dt>
 <dd><code>time-value</code> Delay before first execution of a job based on system up time (&quot;@&quot;-lines). Useful in the following case: you have several jobs running, say, every hour. By setting different first value for each job, you can avoid them to run simultaneously everytime. You can also set it to 0, which is useful when used in conjunction with option volatile.</dd>
 <dt><code>forcemail</code></dt>
 <dd><code>boolean</code>(false) Mail output even if zero-length. <code>See also</code>: options mail, mailto, erroronlymail, nolog.</dd>
 <dt><code>lavg</code></dt>
 <dd><code>real</code>(0) <code>real</code>(0) <code>real</code>(0) Set the values of the 1, 5 and 15-minute (in this order) system load average values below which the job should run. The values have a maximum of 1 decimal (i.e. &quot;2.3&quot;): if there are more than 1 decimal, the value will be round off. Set a value to 0 to ignore the corresponding load average (or all of the values to run the job regardless of the load average). <code>See also</code>: options lavg1, lavg5, lavg15, until, lavgonce, lavgor, lavgand, strict, noticenotrun.</dd>
 <dt><code>lavg1</code></dt>
-<dd>
-</dd><dt><code>lavg5</code></dt>
-<dd>
-</dd><dt><code>lavg15</code></dt>
+<dt><code>lavg5</code></dt>
+<dt><code>lavg15</code></dt>
 <dd><code>real</code>(0) Set the threshold of, respectively, the 1, 5 or 15 minutes system load average value. Set one of them to 0 to ignore the corresponding load average. <code>See also</code>: options lavg.</dd>
 <dt><code>lavgand</code></dt>
 <dd><code>boolean</code>(true) Perform a logic AND between the 1, 5 and 15 minutes system load average values. <code>See also</code>: options lavg, lavgor.</dd>
@@ -111,14 +107,12 @@ description: "fcrontab – tables for driving fcron"
 <dt><code>lavgor</code></dt>
 <dd><code>boolean</code>(false) Perform a logic OR between the 1, 5 and 15 minutes system load average values. <code>See also</code>: options lavg, lavgand.</dd>
 <dt><code>mail</code></dt>
-<dd>
-</dd><dt><code>m</code></dt>
+<dt><code>m</code></dt>
 <dd><code>boolean</code>(true) Mail output (if any) or not. <code>See also</code>: options mailto, forcemail, erroronlymail, nolog.</dd>
 <dt><code>mailto</code></dt>
 <dd><code>email-address</code>(name of file&#8217;s owner) Mail output (if needed) to &quot;<i>email-address</i>&quot;. It can be either a single user-name or a fully qualified email address. A mailto declared and empty (string &quot;&quot;) is equivalent to &quot;mail(false)&quot;. <code>See also</code>: options mail, forcemail, erroronlymail, nolog.</dd>
 <dt><code>nice</code></dt>
-<dd>
-</dd><dt><code>n</code></dt>
+<dt><code>n</code></dt>
 <dd><code>nice-value</code> Change job priority. A <code>nice-value</code> is an integer from -20 (highest priority) to 19 (lowest) (only root is allowed to use a negative value with this option).</dd>
 <dt><code>nolog</code></dt>
 <dd><code>boolean</code>(false) If set to true, log only errors for the corresponding job(s). May be useful for jobs running very often, and/or to reduce disk access on a laptop. <code>See also</code>: options mail, mailto, erroronlymail, forcemail.</dd>
@@ -131,17 +125,15 @@ description: "fcrontab – tables for driving fcron"
 <dt><code>runas</code></dt>
 <dd><code>user-name</code> Run with &quot;<i>user-name</i>&quot; permissions and environment (only root is allowed to use this option).</dd>
 <dt><code>runfreq</code></dt>
-<dd>
-</dd><dt><code>r</code></dt>
+<dt><code>r</code></dt>
 <dd><code>integer</code> Run every &quot;<i>runfreq</i>&quot; matches of time and date. (this option is ignored for lines based on elapsed system up time).</dd>
 <dt><code>serial</code></dt>
-<dd>
-</dd><dt><code>s</code></dt>
+<dt><code>s</code></dt>
 <dd><code>boolean</code>(false) <code>Fcron</code> runs at most 1 serial jobs (ie. for which the option serial is set to true), and the same number of lavg serial jobs (ie. for which both option serial and lavg (or lavg1 or lavg5 or lavg15) are set to true) simultaneously. This value may be modified by <code>fcron</code>&#8216;s option <code>-m</code>. This option is especially useful when used with big jobs in order to limit the system overload. <code>See also</code>: options serialonce, lavg.</dd>
 <dt><code>serialonce</code></dt>
 <dd><code>boolean</code>(0) Can a job be queued several times in serial queue simultaneously? <code>See also</code>: options exesev, lavgonce.</dd>
 <dt><code>stdout</code></dt>
-<dd><code>boolean</code>(false) If fcron is running in the foreground, then also let jobs print to stderr/stdout instead of mailing or discarding it. <code>See also</code>: fcron&#8217;s option <code>&#8211;once</code> in <code><a href="/docs/linux/man/8-fcron/">fcron</a></code>(8).</dd>
+<dd><code>boolean</code>(false) If fcron is running in the foreground, then also let jobs print to stderr/stdout instead of mailing or discarding it. <code>See also</code>: fcron&#8217;s option <code>--once</code> in <code><a href="/docs/linux/man/8-fcron/">fcron</a></code>(8).</dd>
 <dt><code>strict</code></dt>
 <dd><code>boolean</code>(true) When a lavg %-job is at the end of a time interval of execution, should it be removed from the lavg queue (strict(true), so the job is not run) or be let there until the system load average allows its execution (strict(false))? <code>See also</code>: options lavg, noticenotrun.</dd>
 <dt><code>timezone</code></dt>
@@ -151,7 +143,7 @@ description: "fcrontab – tables for driving fcron"
 <dt><code>until</code></dt>
 <dd><code>time-value</code>(0) Set the timeout of the waiting of the wanted system load average values. If the timeout is exceeded, the job runs no matter the load average. Set until to 0 to remove the timeout. <code>See also</code>: options lavg.</dd>
 <dt><code>volatile</code></dt>
-<dd><code>boolean</code>(false) When set to true, the job is based on a &quot;volatile&quot; system up time, i.e. restart counting each time fcron is started, which is useful when fcron is started by a script running only, for instance, during a dialup connection: the &quot;volatile&quot; system up time then refers to the dialup connection time. You may also want to use option first if you use fcron that way. <code>See also</code>: options first, stdout, lines based on elapsed system up time, fcron&#8217;s option <code>&#8211;once</code> in <code><a href="/docs/linux/man/8-fcron/">fcron</a></code>(8).</dd></dl>
+<dd><code>boolean</code>(false) When set to true, the job is based on a &quot;volatile&quot; system up time, i.e. restart counting each time fcron is started, which is useful when fcron is started by a script running only, for instance, during a dialup connection: the &quot;volatile&quot; system up time then refers to the dialup connection time. You may also want to use option first if you use fcron that way. <code>See also</code>: options first, stdout, lines based on elapsed system up time, fcron&#8217;s option <code>--once</code> in <code><a href="/docs/linux/man/8-fcron/">fcron</a></code>(8).</dd></dl>
 <p> A <code>boolean</code> argument can be non-existent, in which case parentheses are not used and it means true; the string &quot;true&quot;, &quot;yes&quot; or 1 to mean true; and the string &quot;false&quot;, &quot;no&quot; or 0 to mean false. See above for explanations about time value (section &quot;entries based on elapsed system up time&quot;). Note that dayand and dayor are in fact the same option: a false value to dayand is equivalent to a true to dayor, and reciprocally a false value to dayor is equivalent a true value to dayand. It is the same for lavgand and lavgor. Note a special case to be handled: A job should be entered into the serial queue, *but* the previous entry for this job has not been completed yet, because of high system load or some external event. Option serialonce answers the question: should the new entry of the job be ignored? This way one can distinguish between jobs required to run a certain number of times, preferably at specified times, and tasks to be performed irrespective of their number (-&gt; serialonce(true)), which make the system respond faster. The same considerations apply for the load average queue, and can be expressed with option lavgonce. Moreover, if the serial or the lavg queue contains respectively more than 30 and 30 jobs, any new job is refused and not run to avoid an overwhelming of system resources. In this case, an error message is logged through syslog. Finally, if jobs remain in the lavg or serial queues when fcron stops, they will be put once in the corresponding queue on startup (their order may not be conserved).</p>
 <h3>An Example Of An Option Declaration:</h3>
 <pre>!reset,serial(true),dayor,bootrun(0),mailto(root),lavg(.5,2,1.5)</pre>

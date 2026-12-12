@@ -15,16 +15,16 @@ description: "ntfs-3g.probe – Probe an NTFS volume mountability"
 <h2>Options</h2>
 <p>Below is a summary of the options that <code>ntfs-3g.probe</code> accepts.</p>
 <dl>
-<dt><code>-r, &#8211;readonly</code></dt>
+<dt><code>-r, --readonly</code></dt>
 <dd>Test if the volume can be mounted read-only.</dd>
-<dt><code>-w, &#8211;readwrite</code></dt>
+<dt><code>-w, --readwrite</code></dt>
 <dd>Test if the volume can be mounted read-write.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Display help and exit.</dd></dl>
 <h2>Example</h2>
 <p>Test if /dev/sda1 can be mounted read-write:</p>
 <dl>
-<dd><code>ntfs-3g.probe &#8211;readwrite /dev/sda1</code> </dd>
+<dd><code>ntfs-3g.probe --readwrite /dev/sda1</code> </dd>
 <h2>Exit Codes</h2>
 <p>The exit codes are as follows:</p>
 <dl>

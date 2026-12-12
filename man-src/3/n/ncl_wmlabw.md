@@ -4,6 +4,7 @@ name: "ncl_wmlabw"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_wmlabw/"
+description: "WMLABW - plots weather map regional weather labels (like \"HOT\", \"BREEZY\", \"COLD\", etc."
 ---
 
 WMLABW - plots weather map regional weather labels (like &quot;HOT&quot;, &quot;BREEZY&quot;, &quot;COLD&quot;, etc.

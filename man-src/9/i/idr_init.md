@@ -4,6 +4,7 @@ name: "idr_init"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-idr_init/"
+description: "idr_init - initialize idr handle"
 ---
 
 idr_init - initialize idr handle
@@ -15,7 +16,7 @@ idr_init - initialize idr handle
 <h2>Arguments</h2>
 
 <i>idp</i>
-<dl><dd></dd><dd>idr handle</dd></dl>
+<dl><dd>idr handle</dd></dl>
 
 <h2>Description</h2>
 

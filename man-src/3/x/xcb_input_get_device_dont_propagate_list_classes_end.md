@@ -23,7 +23,7 @@ xcb_input_get_device_dont_propagate_list_cookie_t xcb_input_get_device_dont_prop
 } <code>xcb_input_get_device_dont_propagate_list_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_input_get_device_dont_propagate_list_reply_t *<code>xcb_input_get_device_dont_propagate_list_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_input_get_device_dont_propagate_list_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_input_get_device_dont_propagate_list_reply_t *<code>xcb_input_get_device_dont_propagate_list_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_input_get_device_dont_propagate_list_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>xcb_input_event_class_t *<code>xcb_input_get_device_dont_propagate_list_classes</code>(const xcb_input_get_device_dont_propagate_list_request_t *<i>reply</i>);</dd>

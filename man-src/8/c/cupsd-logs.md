@@ -35,8 +35,7 @@ description: "cupsd-logs – cupsd log files (access_log, error_log, and page_lo
 <p> The <i>version</i> field is the HTTP specification version used by the client. For CUPS clients this will always be &quot;HTTP/1.1&quot;. </p>
 <p> The <i>status</i> field contains the HTTP result status of the request, as follows:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>200</dt>
 <dd>Successful operation.</dd>
 <dt>201</dt>

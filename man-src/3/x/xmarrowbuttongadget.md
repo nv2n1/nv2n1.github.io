@@ -212,8 +212,7 @@ description: "XmArrowButtonGadget — The ArrowButtonGadget widget class"
 <dt><code>XmNarrowDirection</code></dt>
 <dd>Sets the arrow direction. The values for this resource are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmARROW_UP</code></dd>
 <dt> &bull;</dt>
@@ -1006,7 +1005,7 @@ description: "XmArrowButtonGadget — The ArrowButtonGadget widget class"
 <dl COMPACT>
 <dt><code>&lt;Btn1Down&gt;</code>:</dt>
 <dd>Draws the shadow in the selected state and calls the callbacks for <code>XmNarmCallback</code>.</dd>
-<dt><code>&lt;Btn1Down&gt;</code><code>&nbsp;<wbr>or&nbsp;<wbr></code><code>&lt;Btn1Up&gt;</code>:</dt>
+<dt><code>&lt;Btn1Down&gt;</code><code>&nbsp;or&nbsp;</code><code>&lt;Btn1Up&gt;</code>:</dt>
 <dd>Draws the shadow in the unselected state. If the pointer is within the ArrowButtonGadget, calls the callbacks for <code>XmNactivateCallback</code>. Calls the callbacks for <code>XmNdisarmCallback</code>.</dd>
 <dt><code>&lt;Btn1Down&gt;</code><code>(2+)</code>:</dt>
 <dd>If <code>XmNmultiClick</code> is <code>XmMULTICLICK_DISCARD</code>, this action does nothing. If <code>XmNmultiClick</code> is <code>XmMULTICLICK_KEEP</code>, this action draws the shadow in the selected state and calls the callbacks for <code>XmNarmCallback</code>.</dd>

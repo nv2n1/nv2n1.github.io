@@ -4,6 +4,7 @@ name: "skb_copy_and_csum_datagram_msg"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_copy_and_csum_datagram_msg/"
+description: "skb_copy_and_csum_datagram_msg - Copy and checksum skb to user iovec."
 ---
 
 skb_copy_and_csum_datagram_msg - Copy and checksum skb to user iovec.
@@ -15,7 +16,7 @@ skb_copy_and_csum_datagram_msg - Copy and checksum skb to user iovec.
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>skbuff</dd></dl>
+<dl><dd>skbuff</dd></dl>
  
 
  <i>hlen</i>

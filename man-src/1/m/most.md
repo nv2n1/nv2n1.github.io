@@ -24,15 +24,12 @@ description: "most – browse or page through a text file"
 <dd> VT100 mode. This is meaningful only on VMS systems. This option should be used if the terminal is strictly a VT100. This implies that the terminal does not have the ability to delete and insert multiple lines. VT102s and above have this ability.</dd>
 <dt><code>-b</code></dt>
 <dd> Binary mode. Use this switch when you want to view files containing 8 bit characters. <i>most</i> will display the file 16 bytes per line in hexadecimal notation. A typical line looks like:</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 01000000 40001575 9C23A020 4000168D     ....@..u.#. @...
 </pre>
-</dd><dt>
-</dt><dd> When used with the <code>-v</code> option, the same line looks like:</dd>
-<dt>
-</dt><dd>
+</dd><dd> When used with the <code>-v</code> option, the same line looks like:</dd>
+<dd>
 <pre>
 ^A^@^@^@  @^@^U u 9C #A0    @^@^V8D     ....@..u.#. @...
 </pre>
@@ -102,8 +99,7 @@ description: "most – browse or page through a text file"
 <dd> Search for the next <i>i</i> lines containing an occurrence of the last search string in the direction of the previous search.</dd></dl>
 <p> <code>m</code>, <code>SELECT</code>, <code>CTRL-@</code>, <code>CTRL-K M</code>, <code>PERIOD</code></p>
 <dl>
-<dt>
-</dt><dd> Set a mark on the current line for later reference.</dd>
+<dd> Set a mark on the current line for later reference.</dd>
 <dt><code>INSERT_HERE, CTRL-X CTRL-X, COMMA, CTRL-K RETURN, GOLD PERIOD</code></dt>
 <dd> Set a mark on the current line but return to previous mark. This allows the user to toggle back and forth between two positions in the file.</dd>
 <dt><code>l</code>, <code>L</code></dt>
@@ -128,10 +124,8 @@ description: "most – browse or page through a text file"
 <dd> Delete current file. This command is only meaningful with the <code>+d</code> switch.</dd>
 <dt><code>:o</code>, <code>:O</code></dt>
 <dd> Toggle various options. With this key sequence, <i>most</i> displays a prompt asking the user to hit one of: <code>bdtvw</code>. The `<code>b</code>&#8216;, `<code>t</code>&#8216;, `<code>v</code>&#8216;, and `<code>w</code>&#8216; options have the same meaning as the command line switches. For example, the `<code>w</code>&#8216; option will toggle wrapping on and off for the current window.</dd>
-<dt>
-</dt><dd> The `<code>d</code>&#8216; option must be used with a prefix integer <i>i</i>. All lines indented beyond <i>i</i> columns will not be displayed. For example, consider the fragment:</dd>
-<dt>
-</dt><dd>
+<dd> The `<code>d</code>&#8216; option must be used with a prefix integer <i>i</i>. All lines indented beyond <i>i</i> columns will not be displayed. For example, consider the fragment:</dd>
+<dd>
 <pre><code>
 int main(int argc, char **argv)
 {
@@ -143,14 +137,11 @@ int main(int argc, char **argv)
     return 0;
 }
 </code></pre>
-</dd><dt>
-</dt><dd> The key sequence `<code>1:od</code>&#8216; will cause <i>most</i> to display the file ignoring all lines indented beyond the first column. So for the example above, <i>most</i> would display:</dd>
-<dt>
-</dt><dd>
+</dd><dd> The key sequence `<code>1:od</code>&#8216; will cause <i>most</i> to display the file ignoring all lines indented beyond the first column. So for the example above, <i>most</i> would display:</dd>
+<dd>
 int main(int argc, char **argv)&#8230;<br/>
 }</dd>
-<dt>
-</dt><dd> where the `&#8230;&#8217; indicates lines follow are not displayed.</dd></dl>
+<dd> where the `&#8230;&#8217; indicates lines follow are not displayed.</dd></dl>
 <h2>HINTS</h2>
 <p> <code>CTRL-G</code> aborts the commands requiring the user to type something in at a prompt. The backquote key has a special meaning here. It is used to quote certain characters. This is useful when search for the occurrence of a string with a control character or a string at the beginning of a line. In the latter case, to find the occurrence of `The&#8217; at the beginning of a line, enter <code>`^JThe</code> where <code>`</code> quotes the <code>CTRL-J</code>.</p>
 <h2>ENVIRONMENT</h2>
@@ -158,8 +149,7 @@ int main(int argc, char **argv)&#8230;<br/>
 <dl>
 <dt><code>MOST_SWITCHES</code></dt>
 <dd> This variable sets commonly used switches. For example, some people prefer to use <i>most</i> with the <code>-s</code> option so that excess blank lines are not displayed. On VMS this is normally done done in the login.com through the line:</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ define MOST_SWITCHES &quot;-s&quot;
 </pre>
@@ -174,10 +164,10 @@ $ define MOST_SWITCHES &quot;-s&quot;
 <p> To bind a key to a particular function use the syntax: </p>
 <p> <code>setkey function-name key-sequence</code> </p>
 <p> The <i>setkey</i> command requires two arguments. The <i>function-name</i> argument specifies the function that is to be executed as a response to the keys specified by the <i>key-sequence </i> argument are pressed. For example, </p>
-<p>setkey&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;up&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;^P&quot; </p>
+<p>setkey&nbsp;&nbsp;&nbsp;&quot;up&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;^P&quot; </p>
 <p> indicates that when <i>Ctrl-P</i> is pressed then the function <i>up</i> is to be executed. </p>
 <p> Sometimes, it is necessary to first unbind a key-sequence before rebinding it in order via the <i>unsetkey</i> function: </p>
-<p>&nbsp;<wbr>unsetkey&nbsp;<wbr>&quot;^F&quot; </p>
+<p>&nbsp;unsetkey&nbsp;&quot;^F&quot; </p>
 <p> Colors may be defined through the use of the <i>color</i> keyword in the the configuration file using the syntax: </p>
 <p> <code>color OBJECT-NAME FOREGROUND-COLOR BACKGROUND-COLOR</code> </p>
 <p> Here, OBJECT-NAME can be any one of the following items: </p>

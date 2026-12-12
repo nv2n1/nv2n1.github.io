@@ -4,6 +4,7 @@ name: "auditsc_get_stamp"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-auditsc_get_stamp/"
+description: "auditsc_get_stamp - get local copies of audit_context values"
 ---
 
 auditsc_get_stamp - get local copies of audit_context values
@@ -15,7 +16,7 @@ auditsc_get_stamp - get local copies of audit_context values
 <h2>Arguments</h2>
 
 <i>ctx</i>
-<dl><dd></dd><dd>audit_context for the task</dd></dl>
+<dl><dd>audit_context for the task</dd></dl>
  
 
  <i>t</i>

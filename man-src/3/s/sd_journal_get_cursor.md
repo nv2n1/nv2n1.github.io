@@ -20,6 +20,6 @@ int sd_journal_test_cursor(sd_journal *j, const char *cursor);</code></pre>
 <h2>Return Value</h2>
 <p><code>sd_journal_get_cursor()</code> returns 0 on success or a negative errno-style error code. <code>sd_journal_test_cursor()</code> returns positive if the current entry matches the specified cursor, 0 if it does not match the specified cursor or a negative errno-style error code on failure.</p>
 <h2>Notes</h2>
-<p>The <code>sd_journal_get_cursor()</code> and <code>sd_journal_test_cursor()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
+<p>The <code>sd_journal_get_cursor()</code> and <code>sd_journal_test_cursor()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1), <code><a href="/docs/linux/man/3-sd-journal/">sd-journal</a></code>(3), <code><a href="/docs/linux/man/3-sd_journal_open/">sd_journal_open</a></code>(3), <code><a href="/docs/linux/man/3-sd_journal_seek_cursor/">sd_journal_seek_cursor</a></code>(3) </p>

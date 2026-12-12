@@ -4,6 +4,7 @@ name: "pci_set_vpd_size"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_set_vpd_size/"
+description: "pci_set_vpd_size - Set size of Vital Product Data space"
 ---
 
 pci_set_vpd_size - Set size of Vital Product Data space
@@ -15,7 +16,7 @@ pci_set_vpd_size - Set size of Vital Product Data space
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>pci device struct</dd></dl>
+<dl><dd>pci device struct</dd></dl>
  
 
  <i>len</i>

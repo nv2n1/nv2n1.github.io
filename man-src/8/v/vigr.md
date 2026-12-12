@@ -16,22 +16,22 @@ description: "vipw, vigr – edit the password, group, shadow-password or shadow
 <dd>The <code>vipw</code> and <code>vigr</code> commands edits the files /etc/passwd and /etc/group, respectively. With the <code>-s</code> flag, they will edit the shadow versions of those files, /etc/shadow and /etc/gshadow, respectively. The programs will set the appropriate locks to prevent file corruption. When looking for an editor, the programs will first try the environment variable <code>$VISUAL</code>, then the environment variable <code>$EDITOR</code>, and finally the default editor, <code><a href="/docs/linux/man/1-vi/">vi</a></code>(1).</dd>
 <h2>Options</h2>
 <p>The options which apply to the <code>vipw</code> and <code>vigr</code> commands are: </p>
-<p> <code>-g</code>, <code>&#8211;group</code></p>
+<p> <code>-g</code>, <code>--group</code></p>
 <dl>
 <dd>Edit group database.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help message and exit.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;passwd</code></p>
+<p> <code>-p</code>, <code>--passwd</code></p>
 <dl>
 <dd>Edit passwd database.</dd></dl>
-<p> <code>-q</code>, <code>&#8211;quiet</code></p>
+<p> <code>-q</code>, <code>--quiet</code></p>
 <dl>
 <dd>Quiet mode.</dd></dl>
-<p> <code>-R</code>, <code>&#8211;root</code>&nbsp;<i>CHROOT_DIR</i></p>
+<p> <code>-R</code>, <code>--root</code>&nbsp;<i>CHROOT_DIR</i></p>
 <dl>
 <dd>Apply changes in the <i>CHROOT_DIR</i> directory and use the configuration files from the <i>CHROOT_DIR</i> directory.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;shadow</code></p>
+<p> <code>-s</code>, <code>--shadow</code></p>
 <dl>
 <dd>Edit shadow or gshadow database.</dd></dl>
 <h2>Environment</h2>

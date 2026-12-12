@@ -4,6 +4,7 @@ name: "ncl_mpglty"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mpglty/"
+description: "MPGLTY - Retrieves the type of the line currently being drawn by MPLNDM."
 ---
 
 MPGLTY - Retrieves the type of the line currently being drawn by MPLNDM. 

@@ -45,7 +45,7 @@ description: "itweb-settings – view and modify settings for javaws and the bro
 <dd> Show the GUI editor</dd>
 <dt>itweb-settings -reset deployment.proxy.type</dt>
 <dd>
-&nbsp;<wbr>Resets the value of&nbsp;<wbr>`deployment.proxy.type`&nbsp;<wbr>setting. </dd>
+&nbsp;Resets the value of&nbsp;`deployment.proxy.type`&nbsp;setting. </dd>
 </dl>
 <p> <code>Known properties (key and default value):</code> </p>
 <dl>

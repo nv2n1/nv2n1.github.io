@@ -28,8 +28,7 @@ description: "pamtester – test pluggable authentication module (PAM) facility"
 <p> Note that some operations may eventually need additional privileges to fulfill the request depending on the service configuration. </p>
 <p> Any operation may also be followed by the option flags that are provided between the pair of parenthesis. Flags are all named and combinable or inversible with bitwise operators; &quot;|&quot; (OR), &quot;&amp;&quot; (AND), &quot;^&quot; (XOR) and &quot;~&quot; (NOT) are accepted.</p>
 <dl>
-<dt>
-</dt><dd> authenticate(PAM_SILENT | PAM_DISALLOW_NULL_AUTHTOK)</dd></dl>
+<dd> authenticate(PAM_SILENT | PAM_DISALLOW_NULL_AUTHTOK)</dd></dl>
 <p> The list of allowed options is shown below:</p>
 <dl>
 <dt>&#8211;</dt>
@@ -62,11 +61,11 @@ description: "pamtester – test pluggable authentication module (PAM) facility"
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Turn on verbose mode.</dd>
-<dt><code>-I</code> <i>item</i>=<i>value</i>, <code>&#8211;item</code> <i>item</i>=<i>value</i></dt>
+<dt><code>-I</code> <i>item</i>=<i>value</i>, <code>--item</code> <i>item</i>=<i>value</i></dt>
 <dd> Provide additional information to authentication module.</dd>
-<dt><code>-E</code> <i>var</i>=<i>value</i>, <code>&#8211;env</code> <i>var</i>=<i>value</i></dt>
+<dt><code>-E</code> <i>var</i>=<i>value</i>, <code>--env</code> <i>var</i>=<i>value</i></dt>
 <dd> Set environment variable <i>var</i> to <i>value</i></dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Moriyoshi Koizumi &lt;moriyoshi [at] users.sourceforge.net&gt;</p>

@@ -4,6 +4,7 @@ name: "sysfs_remove_file_ns"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sysfs_remove_file_ns/"
+description: "sysfs_remove_file_ns - remove an object attribute with a custom ns tag"
 ---
 
 sysfs_remove_file_ns - remove an object attribute with a custom ns tag
@@ -15,7 +16,7 @@ sysfs_remove_file_ns - remove an object attribute with a custom ns tag
 <h2>Arguments</h2>
 
 <i>kobj</i>
-<dl><dd></dd><dd>object we're acting for</dd></dl>
+<dl><dd>object we're acting for</dd></dl>
  
 
  <i>attr</i>

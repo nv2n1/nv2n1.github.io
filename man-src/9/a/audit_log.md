@@ -4,6 +4,7 @@ name: "audit_log"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-audit_log/"
+description: "audit_log - Log an audit record"
 ---
 
 audit_log - Log an audit record
@@ -15,7 +16,7 @@ audit_log - Log an audit record
 <h2>Arguments</h2>
 
 <i>ctx</i>
-<dl><dd></dd><dd>audit context</dd></dl>
+<dl><dd>audit context</dd></dl>
  
 
  <i>gfp_mask</i>

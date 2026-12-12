@@ -4,6 +4,7 @@ name: "ncl_surface_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_surface_params/"
+description: "Surface_params - This document briefly describes the Surface internal parameters."
 ---
 
 Surface_params - This document briefly describes the Surface internal parameters.
@@ -25,67 +26,67 @@ There are no parameter access routines available for the Surface utility. Theref
 3 CLO ,CINC ,ISPVAL</pre>Note that not all of the variables declared above are considered user-modifiable parameters. Definitions of only user-modifiable parameters follow: 
 
  <pre><dl><dt>IFR</dt><dd>-1 Call FRAME first.
-<br>
+<br/>
  0 Do not call FRAME.
-<br>
+<br/>
 +1 Call FRAME when done (default).
 </dd><dt>ISTP</dt><dd>-1 Draws alternating frames, slightly offset 
-<br>
+<br/>
  (For movies, IROTS = 0).
  0 Blank frame between for stereo slide (IROTS = 1)
-<br>
+<br/>
  (default).
-<br>
+<br/>
 +1 Both on same frame. (left picture to left 
-<br>
+<br/>
  side. IROTS = 0).
 </dd><dt>IROTS</dt><dd>0 +Z in vertical plotting direction (CINE mode)
-<br>
+<br/>
  (default).
-<br>
+<br/>
 +1 +Z in horizontal plotting direction (COMIC mode).
 </dd><dt>IDRX</dt><dd>+1 Draw lines of constant X (default).
-<br>
+<br/>
  0 Do not.
 </dd><dt>IDRY</dt><dd>+1 Draw lines of constant Y (default).
-<br>
+<br/>
  0 Do not.
 </dd><dt>IDRZ</dt><dd>+1 Draw lines of constant Z (contour lines).
-<br>
+<br/>
  0 Do not (default).
 </dd><dt>IUPPER</dt><dd>+1 Draw upper side of surface.
-<br>
+<br/>
  0 Draw both sides (default).
-<br>
+<br/>
 -1 Draw lower side.
 </dd><dt>ISKIRT</dt><dd>+1 Draw a skirt around the surface.
-<br>
+<br/>
  BOTTOM = HSKIRT.
-<br>
+<br/>
  0 Do not (default).
 </dd><dt>NCLA</dt><dd>Approximate number of levels of constant Z
-<br>
+<br/>
  that are drawn if levels are not specified.
-<br>
+<br/>
  40 is the maximum and 6 is the default.
 </dd><dt>THETA</dt><dd>The angle in radians between eyes for stereo pairs.
-<br>
+<br/>
  The default is .02.
 </dd><dt>HSKIRT</dt><dd>Height of skirt (if ISKIRT = 1). The default is 0.
 </dd><dt>CHI</dt><dd>Highest level of constant Z. The default is 0.
 </dd><dt>CLO</dt><dd>Lowest level of constant Z. The default is 0.
 </dd><dt>CINC</dt><dd>Increment between levels. The default is 0.
 </dd><dt>IOFFP</dt><dd>Flag to control the use of the special value feature. Do
-<br>
+<br/>
  not have both IOFFP=1 and ISKIRT=1.
-<br>
+<br/>
  0 Feature not in use (default).
-<br>
+<br/>
 +1 Feature in use. No lines are drawn to data points
-<br>
+<br/>
  that are equal to SPVAL.
 </dd><dt>SPVAL</dt><dd>Special value used to mark unknown data when 
-<br>
+<br/>
  IOFFP=1. The default is 0.</pre></dd></dl>
 
 <h2>See Also</h2>

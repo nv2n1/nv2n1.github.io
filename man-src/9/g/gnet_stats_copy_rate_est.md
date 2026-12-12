@@ -13,8 +13,7 @@ description: "gnet_stats_copy_rate_est – copy rate estimator statistics into s
 <h2>Arguments</h2>
 <p><i>d</i></p>
 <dl>
-<dd>
-</dd><dd>dumping handle</dd></dl>
+<dd>dumping handle</dd></dl>
 <p> <i>b</i></p>
 <dl>
 <dd>basic statistics</dd></dl>

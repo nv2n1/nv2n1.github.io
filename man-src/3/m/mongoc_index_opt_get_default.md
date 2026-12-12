@@ -4,6 +4,7 @@ name: "mongoc_index_opt_get_default"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_index_opt_get_default/"
+description: "mongoc_index_opt_get_default() - None"
 ---
 
 mongoc_index_opt_get_default() - None

@@ -15,7 +15,7 @@ description: "smoltGui – GUI for Smolt hardware profile submission"
 <h2>Options</h2>
 <dl COMPACT>
 <dt><code>smoltGui</code> has no command-line options.</dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-smoltsendprofile/">smoltSendProfile</a></code>(1), <code><a href="/docs/linux/man/1-smoltdeleteprofile/">smoltDeleteProfile</a></code>(1).</p>
 <h2>Author</h2>

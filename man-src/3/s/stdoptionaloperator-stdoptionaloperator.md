@@ -51,12 +51,12 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;opt1: 1<br/>
-&nbsp;<wbr>&nbsp;opt1: 2<br/>
-&nbsp;<wbr>&nbsp;opt2: abc size: 3<br/>
-&nbsp;<wbr>&nbsp;taken: abc opt2: size: 0</p>
+<p>&nbsp;&nbsp;opt1: 1<br/>
+&nbsp;&nbsp;opt1: 2<br/>
+&nbsp;&nbsp;opt2: abc size: 3<br/>
+&nbsp;&nbsp;taken: abc opt2: size: 0</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the contained value<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the contained value<br/>
 value <i>(public member function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the contained value if available, another value otherwise<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the contained value if available, another value otherwise<br/>
 value_or <i>(public member function)</i> </p>

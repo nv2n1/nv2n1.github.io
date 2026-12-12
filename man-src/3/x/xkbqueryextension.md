@@ -11,12 +11,11 @@ description: "XkbQueryExtension – Determines the compatibility of a library at
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbQueryExtension</code> <code>(Display *</code><i>dpy</i><code>,</code> <code>int *</code><i>opcode_rtrn</i><code>,</code> <code>int *</code><i>event_rtrn</i><code>,</code> <code>int *</code><i>error_rtrn</i><code>,</code> <code>int *</code><i>major_in_out</i><code>,</code> <code>int *</code><i>minor_in_out</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>dpy</i></dt>
-<dd>
-</dd><dd>connection to the X server</dd>
+<dd>connection to the X server</dd>
 <dt><i>opcode_rtrn</i></dt>
 <dd>backfilled with the major extension opcode</dd>
 <dt><i>event_rtrn</i></dt>

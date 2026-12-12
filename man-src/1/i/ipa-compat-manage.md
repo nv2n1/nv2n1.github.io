@@ -19,7 +19,7 @@ description: "ipa-compat-manage – Enables or disables the schema compatibility
 <p> Directory Server will need to be restarted after the schema compatibility plugin has been enabled. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Enable debug logging when more verbose output is needed</dd>
 <dt><code>-y</code> <i>file</i></dt>
 <dd> File containing the Directory Manager password</dd></dl>

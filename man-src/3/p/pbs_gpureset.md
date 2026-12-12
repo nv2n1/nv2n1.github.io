@@ -11,7 +11,7 @@ description: "pbs_ gpureset – reset GPU error counts"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre>int pbs_ gpureset(int connect, char&nbsp;<wbr>*mom_node, int gpu_id, int ecc_perm, int ecc_vol)</pre>
+<pre>int pbs_ gpureset(int connect, char&nbsp;*mom_node, int gpu_id, int ecc_perm, int ecc_vol)</pre>
 <h2>Description</h2>
 <p>Issue a batch request for the pbs_mom to reset the ECC counts on one of it&#8217;s Nvidia GPUs. The GPU&#8217;s error count is reset by sending a <i>GPU Control</i> batch request to the batch server. </p>
 <p> The argument, <i> specifies the host within the cluster on which the GPU is located. The argument is the name of a host that is a member of the cluster of hosts managed by the server. </p>

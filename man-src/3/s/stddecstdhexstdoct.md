@@ -45,14 +45,14 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;The number 42 in octal: 52<br/>
-&nbsp;<wbr>&nbsp;The number 42 in decimal: 42<br/>
-&nbsp;<wbr>&nbsp;The number 42 in hex: 2a<br/>
-&nbsp;<wbr>&nbsp;Parsing &quot;2A&quot; as hex gives 42<br/>
-&nbsp;<wbr>&nbsp;42 as hex gives 2a and 21 as hex gives 15</p>
+<p>&nbsp;&nbsp;The number 42 in octal: 52<br/>
+&nbsp;&nbsp;The number 42 in decimal: 42<br/>
+&nbsp;&nbsp;The number 42 in hex: 2a<br/>
+&nbsp;&nbsp;Parsing &quot;2A&quot; as hex gives 42<br/>
+&nbsp;&nbsp;42 as hex gives 2a and 21 as hex gives 15</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;changes the base used for integer I/O<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;changes the base used for integer I/O<br/>
 setbase <i>(function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;controls whether prefix is used to indicate numeric base<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controls whether prefix is used to indicate numeric base<br/>
 showbase <i>(function)</i><br/>
 noshowbase </p>

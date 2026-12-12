@@ -4,6 +4,7 @@ name: "dev_change_carrier"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_change_carrier/"
+description: "dev_change_carrier - Change device carrier"
 ---
 
 dev_change_carrier - Change device carrier
@@ -15,7 +16,7 @@ dev_change_carrier - Change device carrier
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
  
 
  <i>new_carrier</i>

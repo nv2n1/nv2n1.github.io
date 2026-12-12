@@ -18,8 +18,7 @@ description: "slasdq.f –"
 <p> <code>SLASDQ</code> computes the SVD of a real bidiagonal matrix with diagonal d and off-diagonal e. Used by sbdsdc. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 SLASDQ computes the singular value decomposition(SVD) of a real
  (upper or lower) bidiagonal matrix with diagonal D and offdiagonal
@@ -34,11 +33,10 @@ SLASDQ computes the singular value decomposition(SVD) of a real
  Guaranteed High Relative Accuracy," by J. Demmel and W. Kahan,
  LAPACK Working Note #3, for a detailed description of the algorithm.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>UPLO</i> </dd>
+<dd> <i>UPLO</i> </dd>
 <pre>
           UPLO is CHARACTER*1
         On entry, UPLO specifies whether the input bidiagonal matrix
@@ -155,22 +153,19 @@ SLASDQ computes the singular value decomposition(SVD) of a real
         If INFO &gt; 0, the algorithm did not converge, and INFO
         specifies how many superdiagonals did not converge.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Ming Gu and Huan Ren, Computer Science Division, University of California at Berkeley, USA</dd></dl>
+<dd> Ming Gu and Huan Ren, Computer Science Division, University of California at Berkeley, USA</dd></dl>
 <p> Definition at line 211 of file slasdq.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

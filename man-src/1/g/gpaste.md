@@ -70,10 +70,10 @@ description: "GPaste – A lightweight clipboard manager for the Gnome desktop"
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;oneline</code></dt>
+<dt><code>--oneline</code></dt>
 <dd> Display each item on one line, without new lines </dd>
-<dt><code>&#8211;raw</code></dt>
+<dt><code>--raw</code></dt>
 <dd> Display the item raw (without index) </dd>
-<dt><code>&#8211;zero</code></dt>
+<dt><code>--zero</code></dt>
 <dd> Use NUL character instead of new lines between each item </dd>
 </dl>

@@ -4,6 +4,7 @@ name: "ncl_arpram"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_arpram/"
+description: "ARPRAM - Preprocesses an area map that has been initialized by a call to ARINAM and to which edges have been added by calls to AREDAM."
 ---
 
 ARPRAM - Preprocesses an area map that has been initialized by a call to ARINAM and to which edges have been added by calls to AREDAM. 

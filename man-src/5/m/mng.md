@@ -4,6 +4,7 @@ name: "mng"
 section: "5"
 letter: "m"
 url: "/docs/linux/man/5-mng/"
+description: "mng - Multiple-image Network Graphics (MNG) format"
 ---
 
 mng - Multiple-image Network Graphics (MNG) format

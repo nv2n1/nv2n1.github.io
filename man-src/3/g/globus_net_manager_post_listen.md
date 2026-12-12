@@ -40,8 +40,7 @@ description: "Function Signatures –"
 <p> The globus_net_manager library aborts the closing of the listening port if this function returns a value other than GLOBUS_SUCCESS. In this case, the globus_net_manager will not call any other globus_net_manager_end_listen functions configured for this listener. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
+<dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
  <i>manager_attr_array</i> An array of attributes associated with the manager. The end of the array is indicated by an attribute containing a NULL scope.<br/>
  <i>task_id</i> An application-specific task ID associated with this network operation.<br/>
  <i>transport</i> The name of the transport associated with this listener.<br/>
@@ -53,8 +52,7 @@ description: "Function Signatures –"
 <p> The globus_net_manager library aborts the accept operation if this function returns a value other than GLOBUS_SUCCESS. In this case, the globus_net_manager will not call any other globus_net_manager_post_accept functions configured for this connection. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
+<dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
  <i>manager_attr_array</i> An array of attributes associated with the manager. The end of the array is indicated by an attribute containing a NULL scope.<br/>
  <i>task_id</i> An application-specific task ID associated with this network operation.<br/>
  <i>transport</i> The name of the transport associated with this listener.<br/>
@@ -68,8 +66,7 @@ description: "Function Signatures –"
 <p> The globus_net_manager library aborts the close operation if this function returns a value other than GLOBUS_SUCCESS. In this case, the globus_net_manager will not call any other globus_net_manager_pre_close functions configured for this connection. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
+<dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
  <i>manager_attr_array</i> An array of attributes associated with the manager. The end of the array is indicated by an attribute containing a NULL scope.<br/>
  <i>task_id</i> An application-specific task ID associated with this network operation.<br/>
  <i>transport</i> The name of the transport associated with this listener.<br/>
@@ -82,8 +79,7 @@ description: "Function Signatures –"
 <p> The globus_net_manager library aborts the connect operation if this function returns a value other than GLOBUS_SUCCESS. In this case, the globus_net_manager will not call any other globus_net_manager_post_connect functions configured for this connection. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
+<dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
  <i>manager_attr_array</i> An array of attributes associated with the manager. The end of the array is indicated by an attribute containing a NULL scope.<br/>
  <i>task_id</i> An application-specific task ID associated with this network operation.<br/>
  <i>transport</i> The name of the transport associated with this listener.<br/>
@@ -96,8 +92,7 @@ description: "Function Signatures –"
 <p> The globus_net_manager library aborts the listen operation if this function returns a value other than GLOBUS_SUCCESS. In this case, the globus_net_manager will not call any other globus_net_manager_post_listen functions configured for this listener. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
+<dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
  <i>manager_attr_array</i> An array of attributes associated with the manager. The end of the array is indicated by an attribute containing a NULL scope.<br/>
  <i>task_id</i> An application-specific task ID associated with this network operation.<br/>
  <i>transport</i> The name of the transport associated with this listener.<br/>
@@ -111,8 +106,7 @@ description: "Function Signatures –"
 <p> The globus_net_manager library aborts the accept operation if this function returns a value other than GLOBUS_SUCCESS. In this case, the globus_net_manager will not call any other globus_net_manager_pre_accept functions configured for this listener. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
+<dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
  <i>manager_attr_array</i> An array of attributes associated with the manager. The end of the array is indicated by an attribute containing a NULL scope.<br/>
  <i>task_id</i> An application-specific task ID associated with this network operation.<br/>
  <i>transport</i> The name of the transport associated with this listener.<br/>
@@ -125,8 +119,7 @@ description: "Function Signatures –"
 <p> The globus_net_manager library aborts the close operation if this function returns a value other than GLOBUS_SUCCESS. In this case, the globus_net_manager will not call any other globus_net_manager_pre_close functions configured for this connection. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
+<dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
  <i>manager_attr_array</i> An array of attributes associated with the manager. The end of the array is indicated by an attribute containing a NULL scope.<br/>
  <i>task_id</i> An application-specific task ID associated with this network operation.<br/>
  <i>transport</i> The name of the transport associated with this listener.<br/>
@@ -139,8 +132,7 @@ description: "Function Signatures –"
 <p> The globus_net_manager library aborts the connect operation if this function returns a value other than GLOBUS_SUCCESS. In this case, the globus_net_manager will not call any other globus_net_manager_pre_connect functions configured for this connection. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
+<dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
  <i>manager_attr_array</i> An array of attributes associated with the manager. The end of the array is indicated by an attribute containing a NULL scope.<br/>
  <i>task_id</i> An application-specific task ID associated with this network operation.<br/>
  <i>transport</i> The name of the transport associated with this listener.<br/>
@@ -154,8 +146,7 @@ description: "Function Signatures –"
 <p> The globus_net_manager library aborts the listen operation if this function returns a value other than GLOBUS_SUCCESS. In this case, the globus_net_manager will not call any other globus_net_manager_pre_listen functions configured for this listener. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
+<dd> <i>manager</i> Pointer to the network manager struct that is being invoked.<br/>
  <i>manager_attr_array</i> An array of attributes associated with the manager. The end of the array is indicated by an attribute containing a NULL scope.<br/>
  <i>task_id</i> An application-specific task ID associated with this network operation.<br/>
  <i>transport</i> The name of the transport associated with this listener.<br/>

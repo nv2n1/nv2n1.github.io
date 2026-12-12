@@ -5,6 +5,7 @@ name: "abrt-action-analyze-core"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-action-analyze-core/"
+description: "abrt-action-analyze-core - Extracts builds from a core dump"
 ---
 
 abrt-action-analyze-core - Extracts builds from a core dump 
@@ -27,31 +28,26 @@ abrt-action-analyze-core - Extracts builds from a core dump
 
  -c COREFILE
 <dl>
-<dt>
-</dt><dd> Path to a core dump.</dd></dl>
+<dd> Path to a core dump.</dd></dl>
  
 
  -v
 <dl>
-<dt>
-</dt><dd> Be more verbose. Can be given multiple times.</dd></dl>
+<dd> Be more verbose. Can be given multiple times.</dd></dl>
  
 
  -o OUTFILE
 <dl>
-<dt>
-</dt><dd> Output file</dd></dl>
+<dd> Output file</dd></dl>
  
 
  -h, --help
 <dl>
-<dt>
-</dt><dd> Prints help text</dd></dl>
+<dd> Prints help text</dd></dl>
 
 <h2>AUTHORS</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

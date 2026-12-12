@@ -27,10 +27,10 @@ description: "QwtDialSimpleNeedle –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>QPalette::Mid </dd>
-<p>&nbsp;<wbr>Pointer</p>
+<p>&nbsp;Pointer</p>
 <dt>&bull;</dt>
 <dd>QPalette::Base </dd>
-<p>&nbsp;<wbr>Knob</dl>
+<p>&nbsp;Knob</dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>QwtDial</code>, <code>QwtCompass</code></dd></dl>

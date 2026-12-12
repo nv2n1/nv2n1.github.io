@@ -4,6 +4,7 @@ name: "stdweak_ptrreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdweak_ptrreset/"
+description: "std::weak_ptr<T>::reset - std::weak_ptr<T>::reset"
 ---
 
 std::weak_ptr&lt;T&gt;::reset - std::weak_ptr&lt;T&gt;::reset

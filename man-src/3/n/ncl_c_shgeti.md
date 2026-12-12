@@ -4,6 +4,7 @@ name: "ncl_c_shgeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_shgeti/"
+description: "c_shgeti - Retrieves the value of an internal parameter of type int."
 ---
 
 c_shgeti - Retrieves the value of an internal parameter of type int. 

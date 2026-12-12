@@ -4,6 +4,7 @@ name: "skb_copy_bits"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_copy_bits/"
+description: "skb_copy_bits - copy bits from skb to kernel buffer"
 ---
 
 skb_copy_bits - copy bits from skb to kernel buffer
@@ -15,7 +16,7 @@ skb_copy_bits - copy bits from skb to kernel buffer
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>source skb</dd></dl>
+<dl><dd>source skb</dd></dl>
  
 
  <i>offset</i>

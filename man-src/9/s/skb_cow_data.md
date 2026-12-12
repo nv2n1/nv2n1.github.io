@@ -4,6 +4,7 @@ name: "skb_cow_data"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_cow_data/"
+description: "skb_cow_data - Check that a socket buffer's data buffers are writable"
 ---
 
 skb_cow_data - Check that a socket buffer's data buffers are writable
@@ -15,7 +16,7 @@ skb_cow_data - Check that a socket buffer's data buffers are writable
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>The socket buffer to check.</dd></dl>
+<dl><dd>The socket buffer to check.</dd></dl>
  
 
  <i>tailbits</i>

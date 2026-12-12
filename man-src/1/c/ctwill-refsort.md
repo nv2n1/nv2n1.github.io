@@ -5,6 +5,7 @@ name: "ctwill-refsort"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-ctwill-refsort/"
+description: "ctwill, ctwill-refsort, ctwill-twinx - translate CWEB to TeX with mini-indexes"
 ---
 
 ctwill, ctwill-refsort, ctwill-twinx - translate CWEB to TeX with mini-indexes 

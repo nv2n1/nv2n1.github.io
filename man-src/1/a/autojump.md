@@ -4,6 +4,7 @@ name: "autojump"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-autojump/"
+description: "NAME autojump - a faster way to navigate your filesystem DESCRIPTION autojump is a faster way to navigate your filesystem. It works by maintaining a..."
 ---
 
 <h3>NAME</h3>
@@ -30,8 +31,7 @@ url: "/docs/linux/man/1-autojump/"
 </dt><dd> Jump To A Directory That Contains foo:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 j foo
 </pre></dd></dl>
 </dl>
@@ -39,12 +39,10 @@ j foo
 <dt>&bull;
 </dt><dd> Jump To A Child Directory:
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  Sometimes it's convenient to jump to a child directory (sub-directory of current directory) rather than typing out the full name.
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 jc bar
 </pre></dd></dl>
 </dl>
@@ -52,20 +50,17 @@ jc bar
 <dt>&bull;
 </dt><dd> Open File Manager To Directories (instead of jumping):
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  Instead of jumping to a directory, you can open a file explorer window (Mac Finder, Windows Explorer, GNOME Nautilus, etc.) to the directory instead.
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 jo music
 </pre></dd></dl>
  
 
  Opening a file manager to a child directory is also supported:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 jco images
 </pre></dd></dl>
 </dl>
@@ -73,12 +68,10 @@ jco images
 <dt>&bull;
 </dt><dd> Using Multiple Arguments:
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  Let's assume the following database:
 </dd><dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 30 &amp; nbsp;
 &amp;nbsp;
 &amp;nbsp;
@@ -95,8 +88,7 @@ jco images
 
  For more options refer to help:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 autojump --help
 </pre></dd></dl>
 
@@ -109,16 +101,14 @@ autojump --help
 </dt><dd> For bash users, autojump keeps track of directories by modifying $PROMPT_COMMAND. Do not overwrite $PROMPT_COMMAND:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 export PROMPT_COMMAND=&quot;history -a&quot;
 </pre></dd></dl>
  
 
  Instead append to the end of the existing $PROMPT_COMMAND:
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 export PROMPT_COMMAND = "${PROMPT_COMMAND:+$PROMPT_COMMAND&amp;nbsp;;}&amp;nbsp;history -a"
 </code></pre></dd></dl>
 </dl>
@@ -130,8 +120,7 @@ export PROMPT_COMMAND = "${PROMPT_COMMAND:+$PROMPT_COMMAND&amp;nbsp;;}&amp;nbsp;
 
  For any questions or issues please visit:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 <a rel="nofollow" HREF="https://github.com/joelthelion/autojump/issues">https://github.com/joelthelion/autojump/issues</a>
 </pre></dd></dl>
 

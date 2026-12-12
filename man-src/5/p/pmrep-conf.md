@@ -127,8 +127,7 @@ description: "pmrep.conf – pmrep configuration file"
 <p> The verbose form of a metricspec starts with a declaration consisting of a mandatory <i>identifier</i> as the key and the actual performance metric name (a PMNS leaf node) as its value. This equals to the compact form of the metricspec defining the same performance metric without any of optional specifiers defined. The identifier is arbitrary and is not used otherwise except for binding the below specifiers and the metric together. </p>
 <p> The following specifiers are optional in the verbose form and can be used as keys in any order with an earlier declared identifier followed by a dot and the specifier (as in <i>identifier</i>.<i>specifier</i>):</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>label</i></dt>
 <dd>Defines a text label for the metric used by supporting output targets.</dd>
 <dt><i>formula</i></dt>

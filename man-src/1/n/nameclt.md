@@ -15,17 +15,17 @@ description: "nameclt – Naming Service client"
 <p> The nameclt command invokes operations on the Naming Service. The allowed operations are:</p>
 <dl>
 <dl>
-<dt>list&nbsp;<wbr>&lt;context-name&gt;</dt>
+<dt>list&nbsp;&lt;context-name&gt;</dt>
 <dd> lists contexts and objects bound in the context with the specified name.</dd>
-<dt>bind_new_context&nbsp;<wbr>&lt;context-name&gt;</dt>
+<dt>bind_new_context&nbsp;&lt;context-name&gt;</dt>
 <dd> binds name to a new context, and returns the stringified context IOR.</dd>
-<dt>remove_context&nbsp;<wbr>&lt;context-name&gt;</dt>
+<dt>remove_context&nbsp;&lt;context-name&gt;</dt>
 <dd> unbinds and destroys the named context, as long as it is empty.</dd>
-<dt>bind&nbsp;<wbr>&lt;object-name&gt;&nbsp;<wbr>&lt;stringified-IOR&gt;</dt>
+<dt>bind&nbsp;&lt;object-name&gt;&nbsp;&lt;stringified-IOR&gt;</dt>
 <dd> binds name to object.</dd>
-<dt>unbind&nbsp;<wbr>&lt;object-name&gt;</dt>
+<dt>unbind&nbsp;&lt;object-name&gt;</dt>
 <dd> unbinds name and object.</dd>
-<dt>resolve&nbsp;<wbr>&lt;object-name&gt;</dt>
+<dt>resolve&nbsp;&lt;object-name&gt;</dt>
 <dd> returns stringified IOR bound to specified name.</dd></dl>
 </dl>
 <h2>OPTIONS</h2>
@@ -36,11 +36,11 @@ description: "nameclt – Naming Service client"
 <dd> Allow advanced operations. These are operations which should not normally need to be used. They may however be useful for testing the naming service and also for cleaning up in the event of a client messing up the namespace. The operations are:</dd>
 <dl>
 <dl>
-<dt>bind_context&nbsp;<wbr>&lt;context-name&gt;&nbsp;<wbr>&lt;stringified-IOR&gt;</dt>
+<dt>bind_context&nbsp;&lt;context-name&gt;&nbsp;&lt;stringified-IOR&gt;</dt>
 <dd> binds name to context.</dd>
-<dt>rebind&nbsp;<wbr>&lt;object-name&gt;&nbsp;<wbr>&lt;stringified-IOR&gt;</dt>
+<dt>rebind&nbsp;&lt;object-name&gt;&nbsp;&lt;stringified-IOR&gt;</dt>
 <dd> binds name to object even if binding already exists.</dd>
-<dt>rebind_context&nbsp;<wbr>&lt;context-name&gt;&nbsp;<wbr>&lt;stringified-IOR&gt;</dt>
+<dt>rebind_context&nbsp;&lt;context-name&gt;&nbsp;&lt;stringified-IOR&gt;</dt>
 <dd> binds name to context even if binding already exists.</dd>
 <dt>new_context</dt>
 <dd> returns stringified IOR for a new context.</dd>

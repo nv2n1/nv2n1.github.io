@@ -40,23 +40,22 @@ int sched_getattr(pid_t pid, struct sched_attr *attr,
 <dd> a deadline scheduling policy; see <code><a href="/docs/linux/man/7-sched/">sched</a></code>(7) for details.</dd></dl>
 <p> The <i>attr</i> argument is a pointer to a structure that defines the new scheduling policy and attributes for the specified thread. This structure has the following form: </p>
 <p> struct sched_attr {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32 size;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Size of this structure&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32 sched_policy;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Policy&nbsp;(SCHED_*)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 sched_flags;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Flags&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;s32 sched_nice;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Nice value&nbsp;(SCHED_OTHER,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SCHED_BATCH)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32 sched_priority;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Static priority&nbsp;(SCHED_FIFO,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SCHED_RR)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Remaining fields are for SCHED_DEADLINE&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 sched_runtime;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 sched_deadline;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 sched_period; }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;u32 size;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Size of this structure&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32 sched_policy;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Policy&nbsp;(SCHED_*)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64 sched_flags;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Flags&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;s32 sched_nice;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Nice value&nbsp;(SCHED_OTHER,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SCHED_BATCH)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32 sched_priority;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Static priority&nbsp;(SCHED_FIFO,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SCHED_RR)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Remaining fields are for SCHED_DEADLINE&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64 sched_runtime;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64 sched_deadline;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u64 sched_period; }; </p>
 <p> The fields of the <i>sched_attr</i> structure are as follows:</p>
 <dl>
 <dt><code>size</code></dt>
 <dd> This field should be set to the size of the structure in bytes, as in <i>sizeof(struct sched_attr)</i>. If the provided structure is smaller than the kernel structure, any additional fields are assumed to be &#8216;0&#8217;. If the provided structure is larger than the kernel structure, the kernel verifies that all additional fields are 0; if they are not, <code>sched_setattr</code>() fails with the error <code>E2BIG</code> and updates <i>size</i> to contain the size of the kernel structure.</dd>
-<dt>
-</dt><dd> The above behavior when the size of the user-space <i>sched_attr</i> structure does not match the size of the kernel structure allows for future extensibility of the interface. Malformed applications that pass oversize structures won&#8217;t break in the future if the size of the kernel <i>sched_attr</i> structure is increased. In the future, it could also allow applications that know about a larger user-space <i>sched_attr</i> structure to determine whether they are running on an older kernel that does not support the larger structure.</dd>
+<dd> The above behavior when the size of the user-space <i>sched_attr</i> structure does not match the size of the kernel structure allows for future extensibility of the interface. Malformed applications that pass oversize structures won&#8217;t break in the future if the size of the kernel <i>sched_attr</i> structure is increased. In the future, it could also allow applications that know about a larger user-space <i>sched_attr</i> structure to determine whether they are running on an older kernel that does not support the larger structure.</dd>
 <dt><i>sched_policy</i></dt>
 <dd> This field specifies the scheduling policy, as one of the <code>SCHED_*</code> values listed above.</dd>
 <dt><i>sched_flags</i></dt>
@@ -69,8 +68,7 @@ int sched_getattr(pid_t pid, struct sched_attr *attr,
 <dd> This flag allows a <code>SCHED_DEADLINE</code> thread to reclaim bandwidth unused by other real-time threads.</dd>
 <dt><code>SCHED_FLAG_DL_OVERRUN</code> (since Linux 4.16)</dt>
 <dd> This flag allows an application to get informed about run-time overruns in <code>SCHED_DEADLINE</code> threads. Such overruns may be caused by (for example) coarse execution time accounting or incorrect parameter assignment. Notification takes the form of a <code>SIGXCPU</code> signal which is generated on each overrun.</dd>
-<dt>
-</dt><dd> This <code>SIGXCPU</code> signal is <i>process-directed</i> (see <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7)) rather than thread-directed. This is probably a bug. On the one hand, <code>sched_setattr</code>() is being used to set a per-thread attribute. On the other hand, if the process-directed signal is delivered to a thread inside the process other than the one that had a run-time overrun, the application has no way of knowing which thread overran.</dd></dl>
+<dd> This <code>SIGXCPU</code> signal is <i>process-directed</i> (see <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7)) rather than thread-directed. This is probably a bug. On the one hand, <code>sched_setattr</code>() is being used to set a per-thread attribute. On the other hand, if the process-directed signal is delivered to a thread inside the process other than the one that had a run-time overrun, the application has no way of knowing which thread overran.</dd></dl>
 </dl>
 <dt><i>sched_nice</i></dt>
 <dd> This field specifies the nice value to be set when specifying <i>sched_policy</i> as <code>SCHED_OTHER</code> or <code>SCHED_BATCH</code>. The nice value is a number in the range -20 (high priority) to +19 (low priority); see <code><a href="/docs/linux/man/7-sched/">sched</a></code>(7).</dd>

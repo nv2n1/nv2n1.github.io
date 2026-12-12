@@ -30,16 +30,11 @@ description: "vbetool – run real-mode video BIOS code to alter hardware state"
 <dd> <code>vbetool</code> will enable or disable the current video card. On most hardware, disabling will cause the hardware to stop responding until it is reenabled. You probably don&#8217;t want to do this if you&#8217;re using a framebuffer. </dd>
 <dt>vbefp</dt>
 <dd> <code>vbetool</code> will execute a VESA flat panel interface call.</dd>
-<dt>
-</dt><dd> panelid will provide information about the panel</dd>
-<dt>
-</dt><dd> panelsize will provide the size of the panel</dd>
-<dt>
-</dt><dd> getbrightness will provide the current screen brightness as an integer</dd>
-<dt>
-</dt><dd> setbrightness accepts an integer as an argument and will set the screen brightness to that</dd>
-<dt>
-</dt><dd> invert will invert the colours of the screen </dd>
+<dd> panelid will provide information about the panel</dd>
+<dd> panelsize will provide the size of the panel</dd>
+<dd> getbrightness will provide the current screen brightness as an integer</dd>
+<dd> setbrightness accepts an integer as an argument and will set the screen brightness to that</dd>
+<dd> invert will invert the colours of the screen </dd>
 </dl>
 <h2>BUGS</h2>
 <p> Switching dpms modes may interact badly with X on some systems. </p>

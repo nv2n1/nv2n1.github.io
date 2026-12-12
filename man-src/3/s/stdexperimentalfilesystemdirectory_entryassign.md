@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemdirectory_entryassign"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemdirectory_entryassign/"
+description: "std::experimental::filesystem::directory_entry::assign - std::experimental::filesystem::directory_entry::assign"
 ---
 
 std::experimental::filesystem::directory_entry::assign - std::experimental::filesystem::directory_entry::assign

@@ -4,6 +4,7 @@ name: "testlintianfilter"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-testlintianfilter/"
+description: "Test::Lintian::Filter -- Functions to select with tests to run"
 ---
 
 Test::Lintian::Filter -- Functions to select with tests to run 

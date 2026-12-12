@@ -4,6 +4,7 @@ name: "opaextractperf"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-opaextractperf/"
+description: "opaextractperf Provides a report of all performance counters in a CVS format suitable for importing into a spreadsheet or parsed by other scripts for..."
 ---
 
 opaextractperf 
@@ -23,8 +24,8 @@ opaextractperf [ <i>opareport options</i>]
 <dl><dt>--help
 </dt><dd>Produces full help text. 
 </dd><dt>
-&nbsp;<wbr><i>opareport options</i>&nbsp;<wbr>
-</dt><dd>&nbsp;<wbr><i>Options</i>&nbsp;<wbr>are passed to opareport. See <i>opareport</i> for the full set of options.</dd></dl>
+&nbsp;<i>opareport options</i>&nbsp;
+</dt><dd>&nbsp;<i>Options</i>&nbsp;are passed to opareport. See <i>opareport</i> for the full set of options.</dd></dl>
  
 
  The portion of the script that calls opareport and opaxmlextract follows: 

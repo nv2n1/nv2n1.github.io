@@ -16,8 +16,7 @@ description: "gset_text_font_prec (Set text font and precision) – sets the tex
 <dt>text_font_prec.font</dt>
 <dd>(Gint, Input) Specifies the text font to be used in subsequent calls to the gtext output primitive. Options are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> 1</dt>
 <dd>ASCII font (default)</dd>
 <dt> -2</dt>
@@ -63,8 +62,7 @@ description: "gset_text_font_prec (Set text font and precision) – sets the tex
 <dt>text_font_prec.prec</dt>
 <dd>(Input) Gives the precision used in subsequent calls to the gtext output primitive for font type text_font_prec.font. Options are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GPREC_STRING</dt>
 <dd>String precision (good). This is the GKS default.</dd>
 <dt>GPREC_CHAR</dt>

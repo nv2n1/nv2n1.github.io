@@ -10,7 +10,7 @@ description: "wireshark – Interactively dump and analyze network traffic"
 
 <p> wireshark &#8211; Interactively dump and analyze network traffic </p>
 <h2>SYNOPSIS</h2>
-<p> <code>wireshark</code> [&nbsp;<wbr><code>-a</code>&nbsp;<wbr>&lt;capture autostop condition&gt;&nbsp;<wbr>]&nbsp;<wbr>&#8230; [&nbsp;<wbr><code>-b</code>&nbsp;<wbr>&lt;capture ring buffer option&gt;&nbsp;<wbr>]&nbsp;<wbr>&#8230; [&nbsp;<wbr><code>-B</code>&nbsp;<wbr>&lt;capture buffer size&gt;&nbsp;<wbr>]&nbsp;<wbr> [&nbsp;<wbr><code>-c</code>&nbsp;<wbr>&lt;capture packet count&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-C</code>&nbsp;<wbr>&lt;configuration profile&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-D</code>&nbsp;<wbr>] [&nbsp;<wbr><code>&#8211;display=</code>&lt;X display to use&gt;&nbsp;<wbr>]&nbsp;<wbr> [&nbsp;<wbr><code>-f</code>&nbsp;<wbr>&lt;capture filter&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-g</code>&nbsp;<wbr>&lt;packet number&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-h</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-H</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-i</code>&nbsp;<wbr>&lt;capture interface&gt;|-&nbsp;<wbr>] [&nbsp;<wbr><code>-I</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-j</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-J</code>&nbsp;<wbr>&lt;jump filter&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-k</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-K</code>&nbsp;<wbr>&lt;keytab&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-l</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-L</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-m</code>&nbsp;<wbr>&lt;font&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-n</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-N</code>&nbsp;<wbr>&lt;name resolving flags&gt;&nbsp;<wbr>]&nbsp;<wbr> [&nbsp;<wbr><code>-o</code>&nbsp;<wbr>&lt;preference/recent setting&gt;&nbsp;<wbr>]&nbsp;<wbr>&#8230; [&nbsp;<wbr><code>-p</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-P</code>&nbsp;<wbr>&lt;path setting&gt;] [&nbsp;<wbr><code>-r</code>&nbsp;<wbr>&lt;infile&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-R</code>&nbsp;<wbr>&lt;read&nbsp;<wbr>(display)&nbsp;<wbr>filter&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-s</code>&nbsp;<wbr>&lt;capture snaplen&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-S</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-t</code>&nbsp;<wbr>a|ad|d|dd|e|r|u|ud&nbsp;<wbr>] [&nbsp;<wbr><code>-v</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-w</code>&nbsp;<wbr>&lt;outfile&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-X</code>&nbsp;<wbr>&lt;eXtension option&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-y</code>&nbsp;<wbr>&lt;capture link type&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-Y</code>&nbsp;<wbr>&lt;displaY filter&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-z</code>&nbsp;<wbr>&lt;statistics&gt;&nbsp;<wbr>] [&nbsp;<wbr>&lt;infile&gt;&nbsp;<wbr>]</p>
+<p> <code>wireshark</code> [&nbsp;<code>-a</code>&nbsp;&lt;capture autostop condition&gt;&nbsp;]&nbsp;&#8230; [&nbsp;<code>-b</code>&nbsp;&lt;capture ring buffer option&gt;&nbsp;]&nbsp;&#8230; [&nbsp;<code>-B</code>&nbsp;&lt;capture buffer size&gt;&nbsp;]&nbsp; [&nbsp;<code>-c</code>&nbsp;&lt;capture packet count&gt;&nbsp;] [&nbsp;<code>-C</code>&nbsp;&lt;configuration profile&gt;&nbsp;] [&nbsp;<code>-D</code>&nbsp;] [&nbsp;<code>--display=</code>&lt;X display to use&gt;&nbsp;]&nbsp; [&nbsp;<code>-f</code>&nbsp;&lt;capture filter&gt;&nbsp;] [&nbsp;<code>-g</code>&nbsp;&lt;packet number&gt;&nbsp;] [&nbsp;<code>-h</code>&nbsp;] [&nbsp;<code>-H</code>&nbsp;] [&nbsp;<code>-i</code>&nbsp;&lt;capture interface&gt;|-&nbsp;] [&nbsp;<code>-I</code>&nbsp;] [&nbsp;<code>-j</code>&nbsp;] [&nbsp;<code>-J</code>&nbsp;&lt;jump filter&gt;&nbsp;] [&nbsp;<code>-k</code>&nbsp;] [&nbsp;<code>-K</code>&nbsp;&lt;keytab&gt;&nbsp;] [&nbsp;<code>-l</code>&nbsp;] [&nbsp;<code>-L</code>&nbsp;] [&nbsp;<code>-m</code>&nbsp;&lt;font&gt;&nbsp;] [&nbsp;<code>-n</code>&nbsp;] [&nbsp;<code>-N</code>&nbsp;&lt;name resolving flags&gt;&nbsp;]&nbsp; [&nbsp;<code>-o</code>&nbsp;&lt;preference/recent setting&gt;&nbsp;]&nbsp;&#8230; [&nbsp;<code>-p</code>&nbsp;] [&nbsp;<code>-P</code>&nbsp;&lt;path setting&gt;] [&nbsp;<code>-r</code>&nbsp;&lt;infile&gt;&nbsp;] [&nbsp;<code>-R</code>&nbsp;&lt;read&nbsp;(display)&nbsp;filter&gt;&nbsp;] [&nbsp;<code>-s</code>&nbsp;&lt;capture snaplen&gt;&nbsp;] [&nbsp;<code>-S</code>&nbsp;] [&nbsp;<code>-t</code>&nbsp;a|ad|d|dd|e|r|u|ud&nbsp;] [&nbsp;<code>-v</code>&nbsp;] [&nbsp;<code>-w</code>&nbsp;&lt;outfile&gt;&nbsp;] [&nbsp;<code>-X</code>&nbsp;&lt;eXtension option&gt;&nbsp;] [&nbsp;<code>-y</code>&nbsp;&lt;capture link type&gt;&nbsp;] [&nbsp;<code>-Y</code>&nbsp;&lt;displaY filter&gt;&nbsp;] [&nbsp;<code>-z</code>&nbsp;&lt;statistics&gt;&nbsp;] [&nbsp;&lt;infile&gt;&nbsp;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>Wireshark</code> is a GUI network protocol analyzer. It lets you interactively browse packet data from a live network or from a previously saved capture file. <code>Wireshark</code>&#8216;s native capture file format is <code>pcap</code> format, which is also the format used by <code>tcpdump</code> and various other tools. </p>
 <p> <code>Wireshark</code> can read / import the following file formats:</p>
@@ -189,7 +189,7 @@ description: "wireshark – Interactively dump and analyze network traffic"
 <p> <code>persconf</code>:<i>path</i> path of personal configuration files, like the preferences files. </p>
 <p> <code>persdata</code>:<i>path</i> path of personal data files, it&#8217;s the folder initially opened. After the very first initialization, the recent file will keep the folder last used.</p>
 <dt>-r &lt;infile&gt;</dt>
-<dd> Read packet data from <i>infile</i>, can be any supported capture file format (including gzipped files). It&#8217;s not possible to use named pipes or stdin here! To capture from a pipe or from stdin use <code>-i &#8211;</code></dd>
+<dd> Read packet data from <i>infile</i>, can be any supported capture file format (including gzipped files). It&#8217;s not possible to use named pipes or stdin here! To capture from a pipe or from stdin use <code>-i --</code></dd>
 <dt>-R &lt;read (display) filter&gt;</dt>
 <dd> When reading a capture file specified with the <code>-r</code> flag, causes the specified filter (which uses the syntax of display filters, rather than that of capture filters) to be applied to all packets read from the capture file; packets not matching the filter are discarded.</dd>
 <dt>-s &lt;capture snaplen&gt;</dt>
@@ -215,7 +215,7 @@ description: "wireshark – Interactively dump and analyze network traffic"
 <dt>-X &lt;eXtension options&gt;</dt>
 <dd> Specify an option to be passed to an <code>Wireshark</code> module. The eXtension option is in the form <i>extension_key</i><code>:</code><i>value</i>, where <i>extension_key</i> can be: </dd>
 <p> <code>lua_script</code>:<i>lua_script_filename</i> tells <code>Wireshark</code> to load the given script in addition to the default Lua scripts. </p>
-<p> <code>stdin_descr</code>:<i>description</i> tells <code>Wireshark</code> to use the given description when capturing from standard input (<code>-i &#8211;</code>).</p>
+<p> <code>stdin_descr</code>:<i>description</i> tells <code>Wireshark</code> to use the given description when capturing from standard input (<code>-i --</code>).</p>
 <dt>-y &lt;capture link type&gt;</dt>
 <dd> If a capture is started from the command line with <code>-k</code>, set the data link type to use while capturing packets. The values reported by <code>-L</code> are the values that can be used. </dd>
 <p> This option can occur multiple times. If used before the first occurrence of the <code>-i</code> option, it sets the default capture link type. If used after an <code>-i</code> option, it sets the capture link type for the interface specified by the last <code>-i</code> option occurring before this option. If the capture link type is not set specifically, the default capture link type is used if provided.</p>
@@ -331,22 +331,18 @@ description: "wireshark – Interactively dump and analyze network traffic"
 <h3>MENU ITEMS</h3>
 <dl>
 <dt>File:Open</dt>
-<dd>
-</dd><dt>File:Open Recent</dt>
-<dd>
-</dd><dt>File:Merge</dt>
+<dt>File:Open Recent</dt>
+<dt>File:Merge</dt>
 <dd> Merge another capture file to the currently loaded one. The <i>File:Merge</i> dialog box allows the merge &#8220;Prepended&#8221;, &#8220;Chronologically&#8221; or &#8220;Appended&#8221;, relative to the already loaded one.</dd>
 <dt>File:Close</dt>
 <dd> Open or close a capture file. The <i>File:Open</i> dialog box allows a filter to be specified; when the capture file is read, the filter is applied to all packets read from the file, and packets not matching the filter are discarded. The <i>File:Open Recent</i> is a submenu and will show a list of previously opened files.</dd>
 <dt>File:Save</dt>
-<dd>
-</dd><dt>File:Save As</dt>
+<dt>File:Save As</dt>
 <dd> Save the current capture, or the packets currently displayed from that capture, to a file. Check boxes let you select whether to save all packets, or just those that have passed the current display filter and/or those that are currently marked, and an option menu lets you select (from a list of file formats in which at particular capture, or the packets currently displayed from that capture, can be saved), a file format in which to save it.</dd>
 <dt>File:File Set:List Files</dt>
 <dd> Show a dialog box that lists all files of the file set matching the currently loaded file. A file set is a compound of files resulting from a capture using the &#8220;multiple files&#8221; / &#8220;ringbuffer&#8221; mode, recognizable by the filename pattern, e.g.: Filename_00001_20050604101530.pcap.</dd>
 <dt>File:File Set:Next File</dt>
-<dd>
-</dd><dt>File:File Set:Previous File</dt>
+<dt>File:File Set:Previous File</dt>
 <dd> If the currently loaded file is part of a file set (see above), open the next / previous file in that set.</dd>
 <dt>File:Export</dt>
 <dd> Export captured data into an external format. Note: the data cannot be imported back into Wireshark, so be sure to keep the capture file.</dd>
@@ -369,42 +365,34 @@ description: "wireshark – Interactively dump and analyze network traffic"
 <p> When searching for a text string, you can search the packet data, or you can search the text in the Info column in the packet list pane or in the packet details pane. </p>
 <p> Hexadecimal digits can be separated by colons, periods, or dashes. Text string searches can be ASCII or Unicode (or both), and may be case insensitive.</p>
 <dt>Edit:Find Next</dt>
-<dd>
-</dd><dt>Edit:Find Previous</dt>
+<dt>Edit:Find Previous</dt>
 <dd> Search forward / backward for a packet matching the filter from the previous search, starting with the currently selected packet (or the most recently selected packet, if no packet is selected).</dd>
 <dt>Edit:Mark Packet (toggle)</dt>
 <dd> Mark (or unmark if currently marked) the selected packet. The field &#8220;frame.marked&#8221; is set for packets that are marked, so that, for example, a display filters can be used to display only marked packets, and so that the &#8220;Edit:Find Packet&#8221; dialog can be used to find the next or previous marked packet.</dd>
 <dt>Edit:Find Next Mark</dt>
-<dd>
-</dd><dt>Edit:Find Previous Mark</dt>
+<dt>Edit:Find Previous Mark</dt>
 <dd> Find next/previous marked packet.</dd>
 <dt>Edit:Mark All Packets</dt>
-<dd>
-</dd><dt>Edit:Unmark All Packets</dt>
+<dt>Edit:Unmark All Packets</dt>
 <dd> Mark / Unmark all packets that are currently displayed.</dd>
 <dt>Edit:Time Reference:Set Time Reference (toggle)</dt>
 <dd> Set (or unset if currently set) the selected packet as a Time Reference packet. When a packet is set as a Time Reference packet, the timestamps in the packet list pane will be replaced with the string &#8220;*REF*&#8221;. The relative time timestamp in later packets will then be calculated relative to the timestamp of this Time Reference packet and not the first packet in the capture. </dd>
 <p> Packets that have been selected as Time Reference packets will always be displayed in the packet list pane. Display filters will not affect or hide these packets. </p>
 <p> If there is a column displayed for &#8220;Cumulative Bytes&#8221; this counter will be reset at every Time Reference packet.</p>
 <dt>Edit:Time Reference:Find Next</dt>
-<dd>
-</dd><dt>Edit:Time Reference:Find Previous</dt>
+<dt>Edit:Time Reference:Find Previous</dt>
 <dd> Search forward / backward for a time referenced packet.</dd>
 <dt>Edit:Configuration Profiles</dt>
 <dd> Manage configuration profiles to be able to use more than one set of preferences and configurations.</dd>
 <dt>Edit:Preferences</dt>
 <dd> Set the GUI, capture, printing and protocol options (see &#8220;Preferences&#8221; dialog below).</dd>
 <dt>View:Main Toolbar</dt>
-<dd>
-</dd><dt>View:Filter Toolbar</dt>
-<dd>
-</dd><dt>View:Statusbar</dt>
+<dt>View:Filter Toolbar</dt>
+<dt>View:Statusbar</dt>
 <dd> Show or hide the main window controls.</dd>
 <dt>View:Packet List</dt>
-<dd>
-</dd><dt>View:Packet Details</dt>
-<dd>
-</dd><dt>View:Packet Bytes</dt>
+<dt>View:Packet Details</dt>
+<dt>View:Packet Bytes</dt>
 <dd> Show or hide the main window panes.</dd>
 <dt>View:Time Display Format</dt>
 <dd> Set the format of the packet timestamp displayed in the packet list window.</dd>
@@ -417,8 +405,7 @@ description: "wireshark – Interactively dump and analyze network traffic"
 <dt>View:Auto Scroll in Live Capture</dt>
 <dd> Enable or disable the automatic scrolling of the packet list while a live capture is in progress.</dd>
 <dt>View:Zoom In</dt>
-<dd>
-</dd><dt>View:Zoom Out</dt>
+<dt>View:Zoom Out</dt>
 <dd> Zoom into / out of the main window data (by changing the font size).</dd>
 <dt>View:Normal Size</dt>
 <dd> Reset the zoom factor of zoom in / zoom out back to normal font size.</dd>
@@ -427,8 +414,7 @@ description: "wireshark – Interactively dump and analyze network traffic"
 <dt>View:Expand Subtrees</dt>
 <dd> Expands the currently selected item and it&#8217;s subtrees in the packet details.</dd>
 <dt>View:Expand All</dt>
-<dd>
-</dd><dt>View:Collapse All</dt>
+<dt>View:Collapse All</dt>
 <dd> Expand / Collapse all branches of the packet details.</dd>
 <dt>View:Colorize Conversation</dt>
 <dd> Select color for a conversation.</dd>
@@ -449,8 +435,7 @@ description: "wireshark – Interactively dump and analyze network traffic"
 <dd> The global color filters file.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If neither of these exist then the packets will not be colored.</dd></dl>
 </dl>
 </dl>
@@ -469,16 +454,12 @@ description: "wireshark – Interactively dump and analyze network traffic"
 <dt>Go:Go To Corresponding Packet</dt>
 <dd> If a field in the packet details pane containing a packet number is selected, go to the packet number specified by that field. (This works only if the dissector that put that entry into the packet details put it into the details as a filterable field rather than just as text.) This can be used, for example, to go to the packet for the request corresponding to a reply, or the reply corresponding to a request, if that packet number has been put into the packet details.</dd>
 <dt>Go:Previous Packet</dt>
-<dd>
-</dd><dt>Go:Next Packet</dt>
-<dd>
-</dd><dt>Go:First Packet</dt>
-<dd>
-</dd><dt>Go:Last Packet</dt>
+<dt>Go:Next Packet</dt>
+<dt>Go:First Packet</dt>
+<dt>Go:Last Packet</dt>
 <dd> Go to the previous / next / first / last packet in the capture.</dd>
 <dt>Go:Previous Packet In Conversation</dt>
-<dd>
-</dd><dt>Go:Next Packet In Conversation</dt>
+<dt>Go:Next Packet In Conversation</dt>
 <dd> Go to the previous / next packet of the conversation (TCP, UDP or IP)</dd>
 <dt>Capture:Interfaces</dt>
 <dd> Shows a dialog box with all currently known interfaces and displaying the current network traffic amount. Capture sessions can be started from here. Beware: keeping this box open results in high system load!</dd>
@@ -521,20 +502,16 @@ description: "wireshark – Interactively dump and analyze network traffic"
 <dd> whether the data being displayed is to be treated as ASCII or EBCDIC text or as raw hex data;</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> and lets you print what&#8217;s currently being displayed, using the same print options that are used for the <i>File:Print Packet</i> menu item, or save it as text to a file.</dd></dl>
 <dt>Analyze:Follow UDP Stream</dt>
-<dd>
-</dd><dt>Analyze:Follow SSL Stream</dt>
+<dt>Analyze:Follow SSL Stream</dt>
 <dd> (Similar to Analyze:Follow TCP Stream)</dd>
 <dt>Analyze:Expert Info</dt>
-<dd>
-</dd><dt>Analyze:Expert Info Composite</dt>
+<dt>Analyze:Expert Info Composite</dt>
 <dd> (Kind of) a log of anomalies found by Wireshark in a capture file.</dd>
 <dt>Analyze:Conversation Filter</dt>
-<dd>
-</dd><dt>Statistics:Summary</dt>
+<dt>Statistics:Summary</dt>
 <dd> Show summary information about the capture, including elapsed time, packet counts, byte counts, and the like. If a display filter is in effect, summary information will be shown about the capture and about the packets currently being displayed.</dd>
 <dt>Statistics:Protocol Hierarchy</dt>
 <dd> Show the number of packets, and the number of bytes in those packets, for each protocol in the trace. It organizes the protocols in the same hierarchy in which they were found in the trace. Besides counting the packets in which the protocol exists, a count is also made for packets in which the protocol is the last protocol in the stack. These last-protocol counts show you how many packets (and the byte count associated with those packets) <code>ended</code> in a particular protocol. In the table, they are listed under &#8220;End Packets&#8221; and &#8220;End Bytes&#8221;.</dd>
@@ -605,8 +582,7 @@ description: "wireshark – Interactively dump and analyze network traffic"
 <p> By first selecting a conversation by clicking on it and then using the right mouse button (on those platforms that have a right mouse button) wireshark will display a popup menu offering several different filter operations to apply to the capture. </p>
 <p> These statistics windows can also be invoked from the Wireshark command line using the <code>-z conv</code> argument.</p>
 <dt>Statistics:Service Response Time</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&bull;</dt>
 <dd> AFP</dd>
@@ -659,8 +635,7 @@ description: "wireshark – Interactively dump and analyze network traffic"
 <dl>
 </dl>
 <dt>Statistics:BOOTP-DHCP</dt>
-<dd>
-</dd><dt>Statistics:Compare</dt>
+<dt>Statistics:Compare</dt>
 <dd> Compare two Capture Files</dd>
 <dt>Statistics:Flow Graph</dt>
 <dd> Flow Graph: General/TCP</dd>
@@ -688,8 +663,7 @@ description: "wireshark – Interactively dump and analyze network traffic"
 <p> This window opened will update in semi-real time to reflect changes when doing live captures or when reading new capture files into <code>Wireshark</code>. </p>
 <p> You can apply an optional filter string in a dialog box, before starting the counter. The statistics will only be calculated on those calls matching that filter.</p>
 <dt>Tools:Firewall ACL Rules</dt>
-<dd>
-</dd><dt>Help:Contents</dt>
+<dt>Help:Contents</dt>
 <dd> Some help texts.</dd>
 <dt>Help:Supported Protocols</dt>
 <dd> List of supported protocols and display filter protocol fields.</dd>
@@ -774,15 +748,12 @@ description: "wireshark – Interactively dump and analyze network traffic"
 <dt>Scrollbars</dt>
 <dd> The vertical scrollbars in the three panes can be set to be either on the left or the right.</dd>
 <dt>Alternating row colors</dt>
-<dd>
-</dd><dt>Hex Display</dt>
+<dt>Hex Display</dt>
 <dd> The highlight method in the hex dump display for the selected protocol item can be set to use either inverse video, or bold characters.</dd>
 <dt>Toolbar style</dt>
-<dd>
-</dd><dt>Filter toolbar placement</dt>
-<dd>
-</dd><dt>Custom window title</dt>
-<dd></dd></dl>
+<dt>Filter toolbar placement</dt>
+<dt>Custom window title</dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -829,16 +800,11 @@ description: "wireshark – Interactively dump and analyze network traffic"
 <dl>
 </dl>
 <dt>Edit Capture Filter List</dt>
-<dd>
-</dd><dt>Edit Display Filter List</dt>
-<dd>
-</dd><dt>Capture Filter</dt>
-<dd>
-</dd><dt>Display Filter</dt>
-<dd>
-</dd><dt>Read Filter</dt>
-<dd>
-</dd><dt>Search Filter</dt>
+<dt>Edit Display Filter List</dt>
+<dt>Capture Filter</dt>
+<dt>Display Filter</dt>
+<dt>Read Filter</dt>
+<dt>Search Filter</dt>
 <dd> The <i>Edit Capture Filter List</i> dialog lets you create, modify, and delete capture filters, and the <i>Edit Display Filter List</i> dialog lets you create, modify, and delete display filters. </dd>
 <p> The <i>Capture Filter</i> dialog lets you do all of the editing operations listed, and also lets you choose or construct a filter to be used when capturing packets. </p>
 <p> The <i>Display Filter</i> dialog lets you do all of the editing operations listed, and also lets you choose or construct a filter to be used to filter the current capture being viewed. </p>

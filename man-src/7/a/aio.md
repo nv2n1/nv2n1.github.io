@@ -30,7 +30,7 @@ description: "aio – POSIX asynchronous I/O overview"
 <p> The <i>aiocb</i> (&quot;asynchronous I/O control block&quot;) structure defines parameters that control an I/O operation. An argument of this type is employed with all of the functions listed above. This structure has the following form: </p>
 <pre><code>#include &lt;aiocb.h&gt;</code></pre>
 <p> struct aiocb {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;The order of these fields is implementation-dependent&nbsp;*/ int aio_fildes;               /* File descriptor */<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;The order of these fields is implementation-dependent&nbsp;*/ int aio_fildes;               /* File descriptor */<br/>
 off_t aio_offset;             /* File offset */<br/>
 volatile void *aio_buf;       /* Location of buffer */<br/>
 size_t aio_nbytes;            /* Length of transfer */<br/>
@@ -174,10 +174,10 @@ for (int j = 0; j &lt; numReqs; j++) {<br/>
 }<br/>
 exit(EXIT_SUCCESS);<br/>
 } int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sigaction sa;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int s;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int numReqs;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Total number of queued I/O requests&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int openReqs;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of I/O requests still in progress&nbsp;*/ if (argc &lt; 2) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sigaction sa;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int s;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int numReqs;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Total number of queued I/O requests&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int openReqs;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of I/O requests still in progress&nbsp;*/ if (argc &lt; 2) {<br/>
     fprintf(stderr, &quot;Usage: %s &lt;pathname&gt; &lt;pathname&gt;&#8230;
 &quot;,<br/>
             argv[0]);<br/>
@@ -201,8 +201,8 @@ sa.sa_flags = SA_RESTART | SA_SIGINFO;<br/>
 sa.sa_sigaction = aioSigHandler;<br/>
 if (sigaction(IO_SIGNAL, &amp;sa, NULL) == -1)<br/>
     errExit(&quot;sigaction&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Open each file specified on the command line, and queue<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;a read request on the resulting file descriptor&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Open each file specified on the command line, and queue<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a read request on the resulting file descriptor&nbsp;*/ </p>
 <pre><code>for (int j = 0; j &lt; numReqs; j++) {
     ioList[j].reqNum = j;
     ioList[j].status = EINPROGRESS;

@@ -4,6 +4,7 @@ name: "stddestroy_at"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddestroy_at/"
+description: "std::destroy_at - std::destroy_at"
 ---
 
 std::destroy_at - std::destroy_at
@@ -26,11 +27,11 @@ p - a pointer to the object to be destroyed
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;class T&gt; 
-&nbsp;<wbr>&nbsp;void destroy_at(T* p) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;p-&gt;~T(); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt;class T&gt; 
+&nbsp;&nbsp;void destroy_at(T* p) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;p-&gt;~T(); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -58,20 +59,20 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;0 destructed 
-&nbsp;<wbr>&nbsp;1 destructed 
-&nbsp;<wbr>&nbsp;2 destructed 
-&nbsp;<wbr>&nbsp;3 destructed 
-&nbsp;<wbr>&nbsp;4 destructed 
-&nbsp;<wbr>&nbsp;5 destructed 
-&nbsp;<wbr>&nbsp;6 destructed 
-&nbsp;<wbr>&nbsp;7 destructed
+&nbsp;&nbsp;0 destructed 
+&nbsp;&nbsp;1 destructed 
+&nbsp;&nbsp;2 destructed 
+&nbsp;&nbsp;3 destructed 
+&nbsp;&nbsp;4 destructed 
+&nbsp;&nbsp;5 destructed 
+&nbsp;&nbsp;6 destructed 
+&nbsp;&nbsp;7 destructed
 
 <h2>See also</h2>
 
 destroy destroys a range of objects 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++17)</i> 
 destroy_n destroys a number of objects in a range 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++17)</i> 

@@ -4,6 +4,7 @@ name: "kfree_skb"
 section: "9"
 letter: "k"
 url: "/docs/linux/man/9-kfree_skb/"
+description: "kfree_skb - free an sk_buff"
 ---
 
 kfree_skb - free an sk_buff
@@ -15,7 +16,7 @@ kfree_skb - free an sk_buff
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to free</dd></dl>
+<dl><dd>buffer to free</dd></dl>
 
 <h2>Description</h2>
 

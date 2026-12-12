@@ -11,12 +11,11 @@ description: "XkbFreeServerMap – Free memory used by the server member of an X
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>void XkbFreeServerMap</code> <code>(XkbDescPtr </code><i>xkb</i><code>,</code> <code>unsigned int </code><i>which</i><code>,</code> <code>Bool </code><i>free_all</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; xkb</i></dt>
-<dd>
-</dd><dd>keyboard description containing server map to free</dd>
+<dd>keyboard description containing server map to free</dd>
 <dt><i>&#8211; which</i></dt>
 <dd>mask identifying components of map to free</dd>
 <dt><i>&#8211; free_all</i></dt>

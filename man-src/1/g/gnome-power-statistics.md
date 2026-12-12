@@ -10,7 +10,7 @@ description: "gnome-power-statistics – gnome power statistics gui"
 
 <p> gnome-power-statistics &#8211; gnome power statistics gui </p>
 <h2>SYNOPSIS</h2>
-<p> <code>gnome-power-statistics</code> [ <code>&#8211;verbose</code> ] [ <code>&#8211;help</code> ] </p>
+<p> <code>gnome-power-statistics</code> [ <code>--verbose</code> ] [ <code>--help</code> ] </p>
 <h2>DESCRIPTION</h2>
 <p> This manual page documents briefly the <code>gnome-power-statistics</code> command. </p>
 <p> <code>gnome-power-statistics</code> is the gui program for the gnome power management infrastructure. </p>
@@ -18,9 +18,9 @@ description: "gnome-power-statistics – gnome power statistics gui"
 <h2>OPTIONS</h2>
 <p> This program follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code> &#8211;help </code></dt>
+<dt><code> --help </code></dt>
 <dd> Show summary of options.</dd>
-<dt><code> &#8211;verbose </code></dt>
+<dt><code> --verbose </code></dt>
 <dd> Show extra debugging.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> The programs are also documented on <a rel="nofollow" href="http://gnome.org/projects/gnome-power-manager/">http://gnome.org/projects/gnome-power-manager/</a> .</p>

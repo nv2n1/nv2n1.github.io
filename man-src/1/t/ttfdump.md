@@ -22,8 +22,7 @@ description: "ttfdump – Dumping the contents of a TrueType Font file"
 <dl>
 <dl>
 <dt><code>Required Tables</code></dt>
-<dd>
-</dd><dt><i>cmap</i></dt>
+<dt><i>cmap</i></dt>
 <dd> character to glyph mapping table</dd>
 <dt><i>glyf</i></dt>
 <dd> glyph data</dd>
@@ -44,8 +43,7 @@ description: "ttfdump – Dumping the contents of a TrueType Font file"
 <dt><i>OS/2</i></dt>
 <dd> OS/2 and windows specific metrics</dd>
 <dt><code>Optional Tables</code></dt>
-<dd>
-</dd><dt><i>cvt</i></dt>
+<dt><i>cvt</i></dt>
 <dd> control value table</dd>
 <dt><i>fpgm</i></dt>
 <dd> font program; <i>not implemented yet.</i></dd>
@@ -68,8 +66,7 @@ description: "ttfdump – Dumping the contents of a TrueType Font file"
 <dt><i>vmtx</i></dt>
 <dd> vertical metrics</dd>
 <dt><code>Additional OpenType Tables</code></dt>
-<dd>
-</dd><dt><i>GPOS</i></dt>
+<dt><i>GPOS</i></dt>
 <dd> glyph positioning table</dd>
 <dt><i>GSUB</i></dt>
 <dd> glyph substitution table</dd></dl>
@@ -85,16 +82,13 @@ description: "ttfdump – Dumping the contents of a TrueType Font file"
 <h2>EXAMPLE</h2>
 <p> To dump all information in the TrueType font file times.ttf:</p>
 <dl>
-<dt>
-</dt><dd> ttfdump times.ttf</dd></dl>
+<dd> ttfdump times.ttf</dd></dl>
 <p> To dump the required table <i>cmap</i> in the file:</p>
 <dl>
-<dt>
-</dt><dd> ttfdump -t cmap times.ttf</dd></dl>
+<dd> ttfdump -t cmap times.ttf</dd></dl>
 <p> To dump a single glyph with index 50:</p>
 <dl>
-<dt>
-</dt><dd> ttfdump -g 50 times.ttf</dd></dl>
+<dd> ttfdump -g 50 times.ttf</dd></dl>
 <h2>SEE ALSO</h2>
 <p> TrueType 1.0 Font Files, <i> Technical Specification Revision 1.66 November 1995</i></p>
 <h2>NOTE</h2>

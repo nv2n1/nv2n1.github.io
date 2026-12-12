@@ -35,32 +35,29 @@ description: "pam_krb5 – Kerberos 5 authentication"
 <dd>tells pam_krb5.so which directory to use for storing credential caches. The default setting is <i>/tmp</i>. </dd>
 <dt>ccname_template=<i>FILE:%d/krb5cc_%U_XXXXXX</i></dt>
 <dd>specifies the location in which to place the user&#8217;s session-specific credential cache. This value is treated as a template, and these sequences are substituted:<br/>
-&nbsp;<wbr>&nbsp;<wbr>%u<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>login name</dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>%U<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>login UID</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>%p<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>principal name</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>%r<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>principal&#8217;s realm name</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>%h<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>home directory</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>%d<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>the default ccache directory&nbsp;<wbr>(as set with&nbsp;<wbr><i>ccache_dir</i>)</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>%P<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>the current process ID</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>%%<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>literal&nbsp;<wbr>&#8216;%&#8217;</p>
+&nbsp;&nbsp;%u<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>login name</dd>
+<p>&nbsp;&nbsp;%U<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>login UID</p>
+<p>&nbsp;&nbsp;%p<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>principal name</p>
+<p>&nbsp;&nbsp;%r<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>principal&#8217;s realm name</p>
+<p>&nbsp;&nbsp;%h<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>home directory</p>
+<p>&nbsp;&nbsp;%d<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>the default ccache directory&nbsp;(as set with&nbsp;<i>ccache_dir</i>)</p>
+<p>&nbsp;&nbsp;%P<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>the current process ID</p>
+<p>&nbsp;&nbsp;%%<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>literal&nbsp;&#8216;%&#8217;</p>
 <p> If the resulting template does not end with &quot;XXXXXX&quot;, a suffix will be added to the configured value. If not set, the module attempts to read the default used by libkrb5 from <code><a href="/docs/linux/man/5-krb5-conf/">krb5.conf</a></code>(5), and if one is not found, the default is <i>FILE:%d/krb5cc_%U_XXXXXX</i>&quot;. </p>
 <dt>chpw_prompt</dt>
 <dd>tells pam_krb5.so to allow expired passwords to be changed during authentication attempts. While this is the traditional behavior exhibited by &quot;kinit&quot;, it is inconsistent with the behavior expected by PAM, which expects authentication to (appear to) succeed, only to have password expiration be flagged by a subsequent call to the account management function. Some applications which don&#8217;t handle password expiration correctly will fail unconditionally if the user&#8217;s password is expired, and this flag can be used to attempt to work around this bug in those applications. The default is <code>false</code>. </dd>
 <dt>cred_session</dt>
 <dd>specifies that pam_krb5 should create and destroy credential caches, as it does when the calling application opens and closes a PAM session, when the calling application establishes and deletes PAM credentials. This is done to compensate for applications which expect to create a credential cache but which don&#8217;t use PAM session management. It is usually a harmless redundancy in applications which don&#8217;t require it, so this option is enabled by default except for these services: &quot;<i>sshd</i>&quot;. </dd>
 <dt>external</dt>
-<dd>
-</dd><dt>external=<i>sshd</i></dt>
+<dt>external=<i>sshd</i></dt>
 <dd>tells pam_krb5.so to use Kerberos credentials provided by the calling application during session setup. This is most often useful for obtaining AFS tokens. </dd>
 <dt>ignore_afs=<i>true</i>|<i>false</i>|<i>service [&#8230;]</i></dt>
 <dd>tells pam_krb5.so to completely ignore the presence of AFS, preventing any attempts to obtain new tokens on behalf of the calling application. </dd>
 <dt>ignore_k5login</dt>
 <dd>specifies that pam_krb5 should skip checking the user&#8217;s .k5login file to verify that the principal name of the client being authenticated is authorized to access the user account. (Actually, the check is performed by a function offered by the Kerberos library, which controls which files it will consult.) The default is to perform the check. </dd>
 <dt>ignore_unknown_principals</dt>
-<dd>
-</dd><dt>ignore_unknown_spn</dt>
-<dd>
-</dd><dt>ignore_unknown_upn</dt>
+<dt>ignore_unknown_spn</dt>
+<dt>ignore_unknown_upn</dt>
 <dd>specifies that not pam_krb5 should return a PAM_IGNORE code to libpam instead of PAM_USER_UNKNOWN for users for whom the determined principal name is expired or does not exist. </dd>
 <dt>keytab=<i>FILE:/etc/krb5.keytab</i></dt>
 <dd>tells pam_krb5.so the location of a keytab to use when validating credentials obtained from KDCs. </dd>
@@ -75,29 +72,27 @@ description: "pam_krb5 – Kerberos 5 authentication"
 <dt>no_user_check</dt>
 <dd>tells pam_krb5.so to not check if a user exists on the local system, to skip authorization checks using the user&#8217;s .k5login file, and to create ccaches owned by the current process&#8217;s UID. This is useful for situations where a non-privileged server process needs to use Kerberized services on behalf of remote users who may not have local access. Note that such a server should have an encrypted connection with its client in order to avoid allowing the user&#8217;s password to be eavesdropped. </dd>
 <dt>no_validate</dt>
-<dd>
-</dd><dt>no_validate=<i>vlock</i></dt>
+<dt>no_validate=<i>vlock</i></dt>
 <dd>tells pam_krb5.so to not attempt to use the local keytab to verify that the TGT obtained from the realm&#8217;s servers has not been spoofed. The <code>libdefaults</code> <code>verify_ap_req_nofail</code> setting can affect whether or not errors reading the keytab which are encountered during validation will be suppressed. </dd>
 <dt>null_afs</dt>
 <dd>tells pam_krb5.so, when it attempts to set tokens, to try to get credentials for services with names which resemble afs@<i>REALM</i> before attempting to get credentials for services with names resembling afs/<i>cell</i>@<i>REALM</i>. The default is to assume that the cell&#8217;s name is the instance in the AFS service&#8217;s Kerberos principal name. </dd>
 <dt>preauth_options=[]</dt>
 <dd>controls the preauthentication options which pam_krb5 passes to libkrb5, if the system-defaults need to be overridden. The list is treated as a template, and these sequences are substituted: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>%u<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>login name</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>%U<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>login UID</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>%p<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>principal name</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>%r<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>principal&#8217;s realm name</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>%h<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>home directory</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>%d<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>the default ccache directory</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>%P<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>the current process ID</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>%%<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>literal&nbsp;<wbr>&#8216;%&#8217;</p>
+<p>&nbsp;&nbsp;%u<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>login name</p>
+<p>&nbsp;&nbsp;%U<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>login UID</p>
+<p>&nbsp;&nbsp;%p<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>principal name</p>
+<p>&nbsp;&nbsp;%r<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>principal&#8217;s realm name</p>
+<p>&nbsp;&nbsp;%h<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>home directory</p>
+<p>&nbsp;&nbsp;%d<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>the default ccache directory</p>
+<p>&nbsp;&nbsp;%P<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>the current process ID</p>
+<p>&nbsp;&nbsp;%%<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>literal&nbsp;&#8216;%&#8217;</p>
 <p> A list of recognized values should be listed in the <a href="/docs/linux/man/1-kinit/">kinit</a>(1) manual page as parameters for its -X option. </p>
 <dt>pwhelp=<i>filename</i></dt>
 <dd>specifies the name of a text file whose contents will be displayed to clients who attempt to change their passwords. There is no default. </dd>
 <dt>realm=<i>realm</i></dt>
 <dd>overrides the default realm set in <i>/etc/krb5.conf</i>, which pam_krb5.so will attempt to authenticate users to. </dd>
 <dt>tokens</dt>
-<dd>
-</dd><dt>tokens=<i>imap</i></dt>
+<dt>tokens=<i>imap</i></dt>
 <dd>signals that pam_krb5.so should create a new AFS PAG and obtain AFS tokens during authentication in addition to session setup. This is primarily useful in server applications which need to access a user&#8217;s files but which do not open PAM sessions before doing so. A properly-written server will not need this flag set in order to function correctly. </dd>
 <dt>trace</dt>
 <dd>turns on libkrb5&#8217;s library tracing. Trace messages are logged to <code><a href="/docs/linux/man/3-syslog/">syslog</a></code>(3) with priority <i>LOG_DEBUG</i>. </dd>
@@ -108,12 +103,10 @@ description: "pam_krb5 – Kerberos 5 authentication"
 <dt>use_authtok</dt>
 <dd>tells pam_krb5.so to never prompt for new passwords when changing passwords. This is useful if you are using <code>pam_cracklib</code> or <code>pam_passwdqc</code> to try to enforce use of less-easy-to-guess passwords. </dd>
 <dt>use_shmem</dt>
-<dd>
-</dd><dt>use_shmem=<i>sshd</i></dt>
+<dt>use_shmem=<i>sshd</i></dt>
 <dd>tells pam_krb5.so to pass credentials from the authentication service function to the session management service function using shared memory, or to do so for specific services. </dd>
 <dt>validate_user_user</dt>
-<dd>
-</dd><dt>validate_user_user=<i>gnome-screensaver</i></dt>
+<dt>validate_user_user=<i>gnome-screensaver</i></dt>
 <dd>specifies that, when attempting validation of the TGT, the module should attempt user-to-user authentication using a previously-obtainted TGT in the default ccache if validation can&#8217;t be performed using a keytab. </dd>
 </dl>
 <h2>Files</h2>

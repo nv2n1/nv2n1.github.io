@@ -4,6 +4,7 @@ name: "stdmessagesclosestdmessagesdo_close"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmessagesclosestdmessagesdo_close/"
+description: "std::messages<CharT>::close,std::messages<CharT>::do_close - std::messages<CharT>::close,std::messages<CharT>::do_close"
 ---
 
 std::messages&lt;CharT&gt;::close,std::messages&lt;CharT&gt;::do_close - std::messages&lt;CharT&gt;::close,std::messages&lt;CharT&gt;::do_close
@@ -55,8 +56,8 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;&quot;No match&quot; in German: Keine Übereinstimmung 
-&nbsp;<wbr>&nbsp;&quot;Memory exhausted&quot; in German: Speicher erschöpft
+&nbsp;&nbsp;&quot;No match&quot; in German: Keine Übereinstimmung 
+&nbsp;&nbsp;&quot;Memory exhausted&quot; in German: Speicher erschöpft
 
 <h2>See also</h2>
 

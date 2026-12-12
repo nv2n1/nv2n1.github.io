@@ -4,6 +4,7 @@ name: "stdextreme_value_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdextreme_value_distributionreset/"
+description: "std::extreme_value_distribution<RealType>::reset - std::extreme_value_distribution<RealType>::reset"
 ---
 
 std::extreme_value_distribution&lt;RealType&gt;::reset - std::extreme_value_distribution&lt;RealType&gt;::reset

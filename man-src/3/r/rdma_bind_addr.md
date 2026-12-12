@@ -4,6 +4,7 @@ name: "rdma_bind_addr"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_bind_addr/"
+description: "rdma_bind_addr - Bind an RDMA identifier to a source address."
 ---
 
 rdma_bind_addr - Bind an RDMA identifier to a source address.

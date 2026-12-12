@@ -56,18 +56,18 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;K<code>(0)</code> = 1.5708<br/>
-&nbsp;<wbr>&nbsp;π/2 = 1.5708<br/>
-&nbsp;<wbr>&nbsp;K(0.5) = 1.68575<br/>
-&nbsp;<wbr>&nbsp;F(0.5, π/2) = 1.68575<br/>
-&nbsp;<wbr>&nbsp;Period of a pendulum length 1 m at 90 degree initial angle is 2.15324 s</p>
+<p>&nbsp;&nbsp;K<code>(0)</code> = 1.5708<br/>
+&nbsp;&nbsp;π/2 = 1.5708<br/>
+&nbsp;&nbsp;K(0.5) = 1.68575<br/>
+&nbsp;&nbsp;F(0.5, π/2) = 1.68575<br/>
+&nbsp;&nbsp;Period of a pendulum length 1 m at 90 degree initial angle is 2.15324 s</p>
 <h2>External links</h2>
 <p>Weisstein,_Eric_W._&quot;Complete_Elliptic_Integral_of_the_First_Kind.&quot; From MathWorld&#8211;A Wolfram Web Resource.</p>
 <h2>See also</h2>
 <p>ellint_1<br/>
 ellint_1f<br/>
 ellint_1l (incomplete) elliptic integral of the first kind<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i> </p>

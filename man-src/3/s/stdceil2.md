@@ -4,6 +4,7 @@ name: "stdceil2"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdceil2/"
+description: "std::ceil2 - std::ceil2"
 ---
 
 std::ceil2 - std::ceil2

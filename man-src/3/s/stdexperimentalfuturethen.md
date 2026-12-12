@@ -4,6 +4,7 @@ name: "stdexperimentalfuturethen"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfuturethen/"
+description: "std::experimental::future<T>::then - std::experimental::future<T>::then"
 ---
 
 std::experimental::future&lt;T&gt;::then - std::experimental::future&lt;T&gt;::then

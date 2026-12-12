@@ -17,16 +17,16 @@ description: "rdrand-gen – Generate randomness by using RdRand on Intel's CPUs
  On each line is a hexadecimal string containing a key and a nonce. There can be 128 lines at max. Length of a single key is twice of the nonce, so if K stands for a key character and N for a nonce, a single line in the key file will look like the following.<br/>
  <i>KKKKNN</i> 24 bytes (48 characters) for a key and a nonce represents a 128bit key. This is also the only currently supported length of the key. See Examples for a simple way of generating the key file. </p>
 <h2>Options</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&#8211;help&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-h&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Print this help.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211;amount&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-n&nbsp;<wbr> <i>NUM </i> Generate given amount of bytes. Suffixes: K, M, G, T. Without the option or when 0, generate unlimited amount.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211;method&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-m&nbsp;<wbr> <i>NAME</i> Use method NAME (default is <code>get_bytes</code> , others are <code>reseed_skip</code> and <code>reseed_delay</code> ).<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211;output&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-o&nbsp;<wbr> <i>FILE</i> Save the generated data to the file.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211;threads&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-t&nbsp;<wbr> <i>NUM</i> Run the generator in NUM threads (default 2).<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211;aes-ctr&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-a Encrypt the output with AES-CTR.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211;aes-keys&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-k <i>FILE </i> Use given key file for the AES encryption </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>instead of random one. Works only when -a is set.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211;verbose&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-v Be verbose (will print on stderr).<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211;version&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-V Print version. </p>
+<p>&nbsp;&nbsp;&#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-h&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print this help.<br/>
+&nbsp;&nbsp;&#8211;amount&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-n&nbsp; <i>NUM </i> Generate given amount of bytes. Suffixes: K, M, G, T. Without the option or when 0, generate unlimited amount.<br/>
+&nbsp;&nbsp;&#8211;method&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-m&nbsp; <i>NAME</i> Use method NAME (default is <code>get_bytes</code> , others are <code>reseed_skip</code> and <code>reseed_delay</code> ).<br/>
+&nbsp;&nbsp;&#8211;output&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-o&nbsp; <i>FILE</i> Save the generated data to the file.<br/>
+&nbsp;&nbsp;&#8211;threads&nbsp;&nbsp;&nbsp;&nbsp;-t&nbsp; <i>NUM</i> Run the generator in NUM threads (default 2).<br/>
+&nbsp;&nbsp;&#8211;aes-ctr&nbsp;&nbsp;&nbsp;&nbsp;-a Encrypt the output with AES-CTR.<br/>
+&nbsp;&nbsp;&#8211;aes-keys&nbsp;&nbsp;&nbsp;-k <i>FILE </i> Use given key file for the AES encryption </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;instead of random one. Works only when -a is set.<br/>
+&nbsp;&nbsp;&#8211;verbose&nbsp;&nbsp;&nbsp;&nbsp;-v Be verbose (will print on stderr).<br/>
+&nbsp;&nbsp;&#8211;version&nbsp;&nbsp;&nbsp;&nbsp;-V Print version. </p>
 <p> AES keys in file for -k argument has to be 24 bytes long in hexadecimal form.</p>
 <h2>Examples</h2>
 <p><code>Write 10.5MB of random data to the file /tmp/random</code><br/>

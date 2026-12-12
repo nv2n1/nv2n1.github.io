@@ -16,23 +16,20 @@ description: "ibdmsh IB DATA MODEL – Extentended TCL shell"
 <p> <code>Node Types</code> </p>
 <p> The following constants are used by the node object type field </p>
 <dl>
-<dt>
-</dt><dd> [ Constant : int ] <tt>$IB_UNKNOWN_NODE_TYPE</tt> = IB_UNKNOWN_NODE_TYPE </dd>
+<dd> [ Constant : int ] <tt>$IB_UNKNOWN_NODE_TYPE</tt> = IB_UNKNOWN_NODE_TYPE </dd>
 <p> [ Constant : int ] <tt>$IB_SW_NODE</tt> = IB_SW_NODE </p>
 <p> [ Constant : int ] <tt>$IB_CA_NODE</tt> = IB_CA_NODE</dl>
 <p> <code>Log Verbosity Flags</code> </p>
 <p> The following constants are used as argument bits for the global variable <tt>$FabricUtilsVerboseLevel</tt> </p>
 <dl>
-<dt>
-</dt><dd> [ Constant : int ] <tt>$FABU_LOG_NONE</tt> = 0x0 </dd>
+<dd> [ Constant : int ] <tt>$FABU_LOG_NONE</tt> = 0x0 </dd>
 <p> [ Constant : int ] <tt>$FABU_LOG_ERROR</tt> = 0x1 </p>
 <p> [ Constant : int ] <tt>$FABU_LOG_INFO</tt> = 0x2 </p>
 <p> [ Constant : int ] <tt>$FABU_LOG_VERBOSE</tt> = 0x4</dl>
 <h2>IBDM Globals</h2>
 <p> Log level: set to FABU_LOG* values </p>
 <dl>
-<dt>
-</dt><dd> [ Global : int ] <tt>$FabricUtilsVerboseLevel</tt></dd></dl>
+<dd> [ Global : int ] <tt>$FabricUtilsVerboseLevel</tt></dd></dl>
 <h2>IBDM Objects</h2>
 <p> This section decribes the various object types exposed by IBDM. </p>
 <p> IBDM exposes some of its internal objects. The objects identifiers returned by the various function calls are formatted according to the following rules: </p>
@@ -43,16 +40,16 @@ description: "ibdmsh IB DATA MODEL – Extentended TCL shell"
 <p> Port: port:&lt;fab idx&gt;:&lt;node name&gt;/&lt;port num&gt; </p>
 <p> IBDM Objects are standard Swig-Tcl objects. As such they have two flavors for their usage: Variables, Objects. </p>
 <p> <code>Variables/Pointers:</code><br/>
-For each object attribute a&nbsp;<wbr>&#8220;get&#8221;&nbsp;<wbr>and&nbsp;<wbr>&#8220;set&#8221;&nbsp;<wbr>methods are provided.<br/>
-The format of the methods is:&nbsp;<wbr>&lt;class&gt;_&lt;attribute&gt;_&lt;get|set&gt;.<br/>
-The&nbsp;<wbr>&#8220;set&#8221;&nbsp;<wbr>method is only available for read/write attributes. </p>
+For each object attribute a&nbsp;&#8220;get&#8221;&nbsp;and&nbsp;&#8220;set&#8221;&nbsp;methods are provided.<br/>
+The format of the methods is:&nbsp;&lt;class&gt;_&lt;attribute&gt;_&lt;get|set&gt;.<br/>
+The&nbsp;&#8220;set&#8221;&nbsp;method is only available for read/write attributes. </p>
 <pre><code>
 Example : set nodes[ibdm_get_nodes] set node[lindex $nodes 0] IBNode_numPorts_get $node
 </code></pre>
 <p> <code>Objects:</code><br/>
-Given an object pointer one can convert it to a Tcl&nbsp;<wbr>&#8220;Object&#8221;<br/>
+Given an object pointer one can convert it to a Tcl&nbsp;&#8220;Object&#8221;<br/>
 using the following command:<br/>
-&lt;class&gt;&nbsp;<wbr>&lt;obj_name&gt;&nbsp;<wbr>-this&nbsp;<wbr>&lt;obj pointer&gt; </p>
+&lt;class&gt;&nbsp;&lt;obj_name&gt;&nbsp;-this&nbsp;&lt;obj pointer&gt; </p>
 <pre>
    Once declared the &lt;obj-name&gt; can be used in conjunction to
    with the standard &quot;configure&quot; and &quot;cget&quot; commands.

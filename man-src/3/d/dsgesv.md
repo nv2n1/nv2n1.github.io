@@ -18,8 +18,7 @@ description: "dsgesv.f –"
 <p> <code> DSGESV computes the solution to system of linear equations A * X = B for GE matrices</code> (mixed precision with iterative refinement) </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DSGESV computes the solution to a real system of linear equations
     A * X = B,
@@ -49,11 +48,10 @@ description: "dsgesv.f –"
  The value ITERMAX and BWDMAX are fixed to 30 and 1.0D+00
  respectively.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
           The number of linear equations, i.e., the order of the
@@ -142,18 +140,16 @@ row i of the matrix was interchanged with row IPIV(i).Corresponds either to the 
                 but the factor U is exactly singular, so the solution
                 could not be computed.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 195 of file dsgesv.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

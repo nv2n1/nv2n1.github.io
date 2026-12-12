@@ -4,6 +4,7 @@ name: "dev_add_offload"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_add_offload/"
+description: "dev_add_offload - register offload handlers"
 ---
 
 dev_add_offload - register offload handlers
@@ -15,7 +16,7 @@ dev_add_offload - register offload handlers
 <h2>Arguments</h2>
 
 <i>po</i>
-<dl><dd></dd><dd>protocol offload declaration</dd></dl>
+<dl><dd>protocol offload declaration</dd></dl>
 
 <h2>Description</h2>
 

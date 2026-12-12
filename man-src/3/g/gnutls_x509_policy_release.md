@@ -18,7 +18,7 @@ description: "gnutls_x509_policy_release – API function"
 <dd> a certificate policy</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This function will deinitialize all memory associated with the provided<br/>
-&nbsp;<wbr><i>policy</i>&nbsp;<wbr>. The policy is allocated using&nbsp;<wbr><code>gnutls_x509_crt_get_policy()</code>.</p>
+&nbsp;<i>policy</i>&nbsp;. The policy is allocated using&nbsp;<code>gnutls_x509_crt_get_policy()</code>.</p>
 <h2>SINCE</h2>
 <p> 3.1.5</p>
 <h2>REPORTING BUGS</h2>

@@ -16,8 +16,7 @@ description: "loose-envify – replace Node.js environment variables with plain 
 <h2>EXAMPLES</h2>
 <p> Running this source code: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 if (process.env.NODE_ENV == = "development") {
     console.log('development only')
@@ -26,16 +25,14 @@ if (process.env.NODE_ENV == = "development") {
 </dd></dl>
 <p> through loose-envify: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 loose-envify index.js &gt; bundle.js
 </pre>
 </dd></dl>
 <p> with NODE_ENV set to production results in: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 if (&#8220;production&#8221; == = &#8220;development&#8221;) {<br/>
     console.log(&#8216;development only&#8217;)<br/>
 }
@@ -43,8 +40,7 @@ if (&#8220;production&#8221; == = &#8220;development&#8221;) {<br/>
 <p> which, when run through a minifier, would be stripped out completely. </p>
 <p> However, if you run the same script through loose-envify with NODE_ENV set to development it gives: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 if ("development" == = "development") {
     console.log('development only')

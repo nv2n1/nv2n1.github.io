@@ -10,27 +10,27 @@ description: "ppmntsc – make a portable pixmap look like taken from an America
 
 <p> ppmntsc &#8211; make a portable pixmap look like taken from an American TV </p>
 <h2>SYNOPSIS</h2>
-<p> <code>ppmntsc</code> [ <code>&#8211;pal</code> ] [ <code>&#8211;legalonly</code> ] [ <code>&#8211;illegalonly</code> ] [ <code>&#8211;correctedonly</code> ] [ <code>&#8211;verbose</code> ] [ <code>&#8211;debug</code> ] [ <i>infile</i> ] </p>
+<p> <code>ppmntsc</code> [ <code>--pal</code> ] [ <code>--legalonly</code> ] [ <code>--illegalonly</code> ] [ <code>--correctedonly</code> ] [ <code>--verbose</code> ] [ <code>--debug</code> ] [ <i>infile</i> ] </p>
 <p> Minimum unique abbreviations of options are acceptable. </p>
 <h2>DESCRIPTION</h2>
 <p> This program makes colors legal in the NTSC (or PAL) color systems. Often, images generated on the computer are made for use in movies which ultimately end up on video tape. However, the range of colors (as specified by their RGB values) on a computer does not match the range of colors that can be represented using the NTSC (or PAL) systems. If an image with &quot;illegal&quot; colors is sent directly to an NTSC (or PAL) video system for recording, the &quot;illegal&quot; colors will be clipped. This may result in an undesirable looking picture. </p>
 <p> This utility tests each pixel in an image to see if it falls within the legal NTSC (or PAL) range. If not, it raises or lowers the pixel&#8217;s saturation in the output so that it does fall within legal limits. Pixels that are already OK just go unmodified into the output. </p>
-<p> Input is from the file named <i>input</i>. If <i>input </i> is <code>&#8211;</code>, input is from Standard Input. If you don&#8217;t specify <i>input</i>, input is from Standard Input. </p>
+<p> Input is from the file named <i>input</i>. If <i>input </i> is <code>--</code>, input is from Standard Input. If you don&#8217;t specify <i>input</i>, input is from Standard Input. </p>
 <p> Output is always to Standard Output. </p>
 <p> This program handles multi-image PPM input, producing multi-image PPM output. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;pal</code></dt>
+<dt><code>--pal</code></dt>
 <dd> Use the PAL transform instead of the default NTSC.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Print a grand total of the number of illegal pixels.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Produce a humongous listing of illegal colors and their legal counterparts. NOTE: This option may produce a great deal of output.</dd>
-<dt><code>&#8211;legalonly</code></dt>
+<dt><code>--legalonly</code></dt>
 <dd> Output only pixels that are already legal. Output black in place of pixels that are not.</dd>
-<dt><code>&#8211;illegalonly</code></dt>
+<dt><code>--illegalonly</code></dt>
 <dd> Output only pixels that are illegal (and output them uncorrected). Output black in place of pixels that are already legal.</dd>
-<dt><code>&#8211;correctedonly</code></dt>
+<dt><code>--correctedonly</code></dt>
 <dd> Output only pixels that are corrected versions of illegal pixels. Output black in place of pixels that are already legal. </dd>
 </dl>
 <h2>SEE ALSO</h2>

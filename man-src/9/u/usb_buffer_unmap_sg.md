@@ -13,8 +13,7 @@ description: "usb_buffer_unmap_sg – free DMA mapping(s) for a scatterlist"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device to which the scatterlist will be mapped</dd></dl>
+<dd>device to which the scatterlist will be mapped</dd></dl>
 <p> <i>is_in</i></p>
 <dl>
 <dd>mapping transfer direction</dd></dl>

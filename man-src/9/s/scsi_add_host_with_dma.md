@@ -13,8 +13,7 @@ description: "scsi_add_host_with_dma – add a scsi host with dma device"
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>scsi host pointer to add</dd></dl>
+<dd>scsi host pointer to add</dd></dl>
 <p> <i>dev</i></p>
 <dl>
 <dd>a struct device of type scsi class</dd></dl>

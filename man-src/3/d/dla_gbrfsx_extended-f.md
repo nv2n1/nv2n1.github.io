@@ -27,7 +27,7 @@ description: "dla_gbrfsx_extended.f –"
  and ERR_BNDS_COMP for details of the error bounds. Note that this
  subroutine is only resonsible for setting the second fields of
  ERR_BNDS_NORM and ERR_BNDS_COMP.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>PREC_TYPE</i> </dd>
@@ -254,7 +254,7 @@ description: "dla_gbrfsx_extended.f –"
  = 0: Successful exit.
  &lt; 0: if INFO = -i, the ith argument to DGBTRS had an illegal
  value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

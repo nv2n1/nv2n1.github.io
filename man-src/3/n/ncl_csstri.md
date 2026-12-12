@@ -4,6 +4,7 @@ name: "ncl_csstri"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_csstri/"
+description: "CSSTRI - calculates a Delaunay triangulation for data on a sphere"
 ---
 
 CSSTRI - calculates a Delaunay triangulation for data on a sphere

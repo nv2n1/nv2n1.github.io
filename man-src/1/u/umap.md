@@ -5,6 +5,7 @@ name: "umap"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-umap/"
+description: "umap - map between different character sets"
 ---
 
 umap - map between different character sets 

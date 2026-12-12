@@ -5,6 +5,7 @@ name: "fribidi_get_par_direction"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fribidi_get_par_direction/"
+description: "fribidi_get_par_direction - get base paragraph direction"
 ---
 
 fribidi_get_par_direction - get base paragraph direction 
@@ -15,9 +16,9 @@ fribidi_get_par_direction - get base paragraph direction
 
  extern FriBidiParType fribidi_get_par_direction 
  ( 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>const FriBidiCharType *bidi_types,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>const FriBidiCharType *bidi_types,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>const FriBidiStrIndex len
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>const FriBidiStrIndex len
  
  ); </b>
 

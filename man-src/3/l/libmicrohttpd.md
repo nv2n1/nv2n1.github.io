@@ -10,7 +10,7 @@ description: "GNU libmicrohttpd – library for embedding HTTP servers"
 
 <p> GNU libmicrohttpd &#8211; library for embedding HTTP servers</p>
 <h2>SYNOPSIS</h2>
-<p>&nbsp;<wbr><code>#include&nbsp;<wbr>&lt;microhttpd.h&gt; </p>
+<p>&nbsp;<code>#include&nbsp;&lt;microhttpd.h&gt; </p>
 <p> </code></p>
 <h2>DESCRIPTION</h2>
 <p> GNU libmicrohttpd (short MHD) allows applications to easily integrate the functionality of a simple HTTP server. MHD is a GNU package. </p>

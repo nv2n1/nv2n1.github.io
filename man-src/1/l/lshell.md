@@ -15,29 +15,27 @@ description: "lshell – Limited Shell"
 <p> <code>lshell</code> provides a limited shell configured per user. The configuration is done quite simply using a configuration file. Coupled with ssh&#8217;s <i>authorized_keys </i> or with <i>/etc/shells</i> and <i>/etc/passwd</i> , it becomes very easy to restrict user&#8217;s access to a limited set of command. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;config </code><i>&lt;FILE&gt;</i></dt>
+<dt><code>--config </code><i>&lt;FILE&gt;</i></dt>
 <dd> Specify config file</dd>
-<dt><code>&#8211;log </code><i>&lt;DIR&gt;</i></dt>
+<dt><code>--log </code><i>&lt;DIR&gt;</i></dt>
 <dd> Specify the log directory</dd>
-<dt><code>&#8211;&lt;param&gt; </code><i>&lt;value&gt;</i></dt>
+<dt><code>--&lt;param&gt; </code><i>&lt;value&gt;</i></dt>
 <dd> where &lt;param&gt; is *any* config file parameter</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show help message</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version </dd>
 </dl>
 <h2>CONFIGURATION</h2>
 <p> You can configure lshell through its configuration file:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 On Linux-&gt;/ etc / lshell.conf On * BSD-&gt;/ usr / {pkg, local} / etc / lshell.conf
 </code></pre>
 <p> <code>lshell</code> configuration has 4 types of sections:</p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 [global] -&gt; lshell system configuration(only 1)<br/>
              [default] -&gt; lshell default user configuration(only 1)<br/>
                               [foo]<br/>
@@ -46,8 +44,7 @@ On Linux-&gt;/ etc / lshell.conf On * BSD-&gt;/ usr / {pkg, local} / etc / lshel
                                   -&gt;UNIX groupname &#8220;bar&#8221; specific configuration<br/>
  Order of priority when loading preferences is the following:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 1- User configuration
 2- Group configuration
@@ -63,20 +60,15 @@ On Linux-&gt;/ etc / lshell.conf On * BSD-&gt;/ usr / {pkg, local} / etc / lshel
 <dt><i>logfilename</i></dt>
 <dd> &#8211; set to <code>syslog</code> in order to log to syslog</dd>
 <dl>
-<dt>
-</dt><dd> &#8211; set log file name, e.g. %u-%y%m%d (i.e foo-20091009.log): <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>%u</code> -&gt; username</dd></dl>
+<dd> &#8211; set log file name, e.g. %u-%y%m%d (i.e foo-20091009.log): <code>&nbsp;&nbsp;&nbsp;&nbsp;%u</code> -&gt; username</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>%d</code> -&gt; day [1..31]</dd></dl>
+<dd> <code>&nbsp;&nbsp;&nbsp;&nbsp;%d</code> -&gt; day [1..31]</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>%m</code> -&gt; month [1..12]</dd></dl>
+<dd> <code>&nbsp;&nbsp;&nbsp;&nbsp;%m</code> -&gt; month [1..12]</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>%y</code> -&gt; year [00..99]</dd></dl>
+<dd> <code>&nbsp;&nbsp;&nbsp;&nbsp;%y</code> -&gt; year [00..99]</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>%h</code> -&gt; time [00:00..23:59]</dd></dl>
+<dd> <code>&nbsp;&nbsp;&nbsp;&nbsp;%h</code> -&gt; time [00:00..23:59]</dd></dl>
 <dt><i>syslogname</i></dt>
 <dd> in case you are using syslog, set your logname (default: lshell)</dd>
 <dl>
@@ -84,10 +76,8 @@ On Linux-&gt;/ etc / lshell.conf On * BSD-&gt;/ usr / {pkg, local} / etc / lshel
 </dl>
 <h3>[default] and/or [username] and/or [grp:groupname]</h3>
 <dl>
-<dt>
-</dt><dt><i>aliases</i></dt>
-<dd>
-</dd><dd> command aliases list (similar to bash&#8217;s alias directive)</dd>
+<dt><i>aliases</i></dt>
+<dd> command aliases list (similar to bash&#8217;s alias directive)</dd>
 <dt><i>allowed</i></dt>
 <dd> a list of the allowed commands or set to &#8216;all&#8217; to allow all commands in user&#8217;s PATH</dd>
 <dt><i>allowed_cmd_path</i></dt>
@@ -101,15 +91,13 @@ On Linux-&gt;/ etc / lshell.conf On * BSD-&gt;/ usr / {pkg, local} / etc / lshel
 <dt><i>history_file</i></dt>
 <dd> set the history filename. A wildcard can be used:</dd>
 <dl>
-<dt>
-</dt><dd> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>%u</code> -&gt; username (e.g. &#8216;/home/%u/.lhistory&#8217;)</dd></dl>
+<dd> <code>&nbsp;&nbsp;&nbsp;&nbsp;%u</code> -&gt; username (e.g. &#8216;/home/%u/.lhistory&#8217;)</dd></dl>
 <dt><i>history_size</i></dt>
 <dd> set the maximum size (in lines) of the history file</dd>
 <dt><i>home_path (deprecated)</i></dt>
 <dd> set the home folder of your user. If not specified, the home directory is set to the $HOME environment variable. This variable will be removed in the next version of lshell, please use your system&#8217;s tools to set a user&#8217;s home directory. A wildcard can be used:</dd>
 <dl>
-<dt>
-</dt><dd> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>%u</code> -&gt; username (e.g. &#8216;/home/%u&#8217;)</dd></dl>
+<dd> <code>&nbsp;&nbsp;&nbsp;&nbsp;%u</code> -&gt; username (e.g. &#8216;/home/%u&#8217;)</dd></dl>
 <dt><i>intro</i></dt>
 <dd> set the introduction to print at login</dd>
 <dt><i>login_script</i></dt>
@@ -121,11 +109,9 @@ On Linux-&gt;/ etc / lshell.conf On * BSD-&gt;/ usr / {pkg, local} / etc / lshel
 <dt><i>prompt</i></dt>
 <dd> set the user&#8217;s prompt format (default: username)</dd>
 <dl>
-<dt>
-</dt><dd> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>%u</code> -&gt; username</dd></dl>
+<dd> <code>&nbsp;&nbsp;&nbsp;&nbsp;%u</code> -&gt; username</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>%h</code> -&gt; hostname</dd></dl>
+<dd> <code>&nbsp;&nbsp;&nbsp;&nbsp;%h</code> -&gt; hostname</dd></dl>
 <dt><i>prompt_short</i></dt>
 <dd> set sort prompt current directory update &#8211; set to 1 or 0 <i>overssh</i> list of command allowed to execute over ssh (e.g. rsync, rdiff-backup, scp, etc.)</dd>
 <dt><i>scp</i></dt>
@@ -164,40 +150,31 @@ On Linux-&gt;/ etc / lshell.conf On * BSD-&gt;/ usr / {pkg, local} / etc / lshel
 <h2>EXAMPLES</h2>
 <dl>
 <dt><code>$ lshell</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Tries to run lshell using default ${PREFIX}/etc/lshell.conf as configuration file. If it fails a warning is printed and lshell is interrupted. lshell options are loaded from the configuration file</dd></dl>
-<dt><code>$ lshell &#8211;config /path/to/myconf.file &#8211;log /path/to/mylog.log</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This will override the default options specified for configuration and/or log file</dd></dl>
+<dl>
+<dd> Tries to run lshell using default ${PREFIX}/etc/lshell.conf as configuration file. If it fails a warning is printed and lshell is interrupted. lshell options are loaded from the configuration file</dd></dl>
+<dt><code>$ lshell --config /path/to/myconf.file --log /path/to/mylog.log</code></dt>
+<dl>
+<dd> This will override the default options specified for configuration and/or log file</dd></dl>
 </dl>
 <h2>USE CASE</h2>
 <p> The primary goal of lshell, was to be able to create shell accounts with ssh access and restrict their environment to a couple a needed commands. In this example, User &#8216;foo&#8217; and user &#8216;bar&#8217; both belong to the &#8216;users&#8217; UNIX group:</p>
 <dl>
 <dt><code>User foo:</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&#8211; must be able to access&nbsp;<wbr>/usr and&nbsp;<wbr>/var but not&nbsp;<wbr>/usr/local<br/>
-&nbsp;<wbr>&#8211; user all command in his PATH but&nbsp;<wbr>&#8216;su&#8217;<br/>
-&nbsp;<wbr>&#8211; has a warning counter set to 5<br/>
-&nbsp;<wbr>&#8211; has his home path set to&nbsp;<wbr>&#8216;/home/users&#8217;</dd></dl>
+&nbsp;&#8211; must be able to access&nbsp;/usr and&nbsp;/var but not&nbsp;/usr/local<br/>
+&nbsp;&#8211; user all command in his PATH but&nbsp;&#8216;su&#8217;<br/>
+&nbsp;&#8211; has a warning counter set to 5<br/>
+&nbsp;&#8211; has his home path set to&nbsp;&#8216;/home/users&#8217;</dd></dl>
 <dt><code>User bar:</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&#8211; must be able to access&nbsp;<wbr>/etc and&nbsp;<wbr>/usr but not&nbsp;<wbr>/usr/local<br/>
-&nbsp;<wbr>&#8211; is allowed default commands plus&nbsp;<wbr>&#8216;ping&#8217;&nbsp;<wbr>minus&nbsp;<wbr>&#8216;ls&#8217;<br/>
-&nbsp;<wbr>&#8211; strictness is set to 1&nbsp;<wbr>(meaning he is not allowed to type an unknown command)</dd></dl>
+&nbsp;&#8211; must be able to access&nbsp;/etc and&nbsp;/usr but not&nbsp;/usr/local<br/>
+&nbsp;&#8211; is allowed default commands plus&nbsp;&#8216;ping&#8217;&nbsp;minus&nbsp;&#8216;ls&#8217;<br/>
+&nbsp;&#8211; strictness is set to 1&nbsp;(meaning he is not allowed to type an unknown command)</dd></dl>
 <p> In this case, my configuration file will look something like this:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 #CONFIURATION START
 [global] logpath : / var / log / lshell /
@@ -210,10 +187,8 @@ On Linux-&gt;/ etc / lshell.conf On * BSD-&gt;/ usr / {pkg, local} / etc / lshel
 <h2>NOTES</h2>
 <dl>
 <dt>In order to log a user&#8217;s warnings into the logging directory (default <i>/var/log/lshell/</i>) , you must firt create the folder (if it doesn&#8217;t exist yet) and chown it to lshell group:</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <pre>
 # addgroup --system lshell
 # mkdir /var/log/lshell
@@ -223,16 +198,14 @@ On Linux-&gt;/ etc / lshell.conf On * BSD-&gt;/ usr / {pkg, local} / etc / lshel
 </pre>
 <p> then add the user to the <i>lshell</i> group:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # usermod -aG lshell user_name
 </dd></dl>
 </pre>
 <p> In order to set lshell as default shell for a user:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 On Linux:
 # chsh -s /usr/bin/lshell user_name

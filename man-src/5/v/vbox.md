@@ -14,8 +14,7 @@ description: "vbox.conf – config file for vbox"
 <dt><code>[CALLERIDS]</code></dt>
 <dd>This section maps CALLERID to persons and what settings to use. On an incoming call the CALLERID of the caller is detected and compared with this section. The SECTION of the first match is used. <code>Format : PATTERN SECTION REALNAME</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>PATTERN</code></dt>
 <dd>UN*X Pattern of a CALLERID. You may not use whitespace.</dd>
 <dt><code>SECTION</code></dt>
@@ -23,13 +22,12 @@ description: "vbox.conf – config file for vbox"
 <dt><code>REALNAME</code></dt>
 <dd>Full name of the person that should be mapped to the CALLERID. Here you may use spaces.</dd></dl>
 </dl>
-<dt>&nbsp;<wbr></dt>
+<dt>&nbsp;</dt>
 <dd>At the end of the [CALLERIDS] Section, you should have the entry &quot;* &#8211; *** Unknown ***&quot;, so that also calls with no or unknown CALLERID can be processed.</dd>
 <dt><code>[RINGS]</code></dt>
 <dd>In this section you set when and after how many RINGs a call is taken. This section is the first to be examined when a call is incoming to determine if the call should be taken. The number of RINGs can be overruled in the user section. <code>Format : TIME DAYS RINGS</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>TIME</code></dt>
 <dd>time when the call should be taken. Read the isdntime(5) man page for details.</dd>
 <dt><code>DAYS</code></dt>
@@ -40,8 +38,7 @@ description: "vbox.conf – config file for vbox"
 <dt><code>user defined sections</code></dt>
 <dd>Here you can make individual settings for some people. The section name has the same format as the other sections. The names CALLERIDS and RINGS are reserved. <code>Format : TIME DAYS MESSAGE RECTIME [FLAG] [&#8230;]</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>TIME</code></dt>
 <dd>time when the call should be taken. Read the isdntime(5) man page for details.</dd>
 <dt><code>DAYS</code></dt>
@@ -53,8 +50,7 @@ description: "vbox.conf – config file for vbox"
 <dt><code>FLAGS</code></dt>
 <dd>You can additionally give these flags:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>NOANSWER</code></dt>
 <dd>Don&#8217;t answer this call. Default is to answer.</dd>
 <dt><code>NORECORD</code></dt>

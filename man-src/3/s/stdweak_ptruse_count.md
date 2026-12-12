@@ -4,6 +4,7 @@ name: "stdweak_ptruse_count"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdweak_ptruse_count/"
+description: "std::weak_ptr<T>::use_count - std::weak_ptr<T>::use_count"
 ---
 
 std::weak_ptr&lt;T&gt;::use_count - std::weak_ptr&lt;T&gt;::use_count
@@ -33,5 +34,5 @@ expired() may be faster than use_count(). This function is inherently racy, if t
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the referenced object was already deleted 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the referenced object was already deleted 
 expired <i>(public member function)</i> 

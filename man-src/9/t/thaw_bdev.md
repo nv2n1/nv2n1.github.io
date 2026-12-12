@@ -13,8 +13,7 @@ description: "thaw_bdev – – unlock filesystem"
 <h2>Arguments</h2>
 <p><i>bdev</i></p>
 <dl>
-<dd>
-</dd><dd>blockdevice to unlock</dd></dl>
+<dd>blockdevice to unlock</dd></dl>
 <p> <i>sb</i></p>
 <dl>
 <dd>associated superblock</dd></dl>

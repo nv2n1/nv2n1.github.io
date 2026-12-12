@@ -77,25 +77,25 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;tgamma<code>(10)</code> = 362880, 9! = 362880<br/>
-&nbsp;<wbr>&nbsp;tgamma(0.5) = 1.77245, sqrt(pi) = 1.77245<br/>
-&nbsp;<wbr>&nbsp;tgamma<code>(1)</code> = 1<br/>
-&nbsp;<wbr>&nbsp;tgamma(+Inf) = inf<br/>
-&nbsp;<wbr>&nbsp;tgamma(-1) = nan<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errno == EDOM: Numerical argument out of domain<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FE_INVALID raised</p>
+<p>&nbsp;&nbsp;tgamma<code>(10)</code> = 362880, 9! = 362880<br/>
+&nbsp;&nbsp;tgamma(0.5) = 1.77245, sqrt(pi) = 1.77245<br/>
+&nbsp;&nbsp;tgamma<code>(1)</code> = 1<br/>
+&nbsp;&nbsp;tgamma(+Inf) = inf<br/>
+&nbsp;&nbsp;tgamma(-1) = nan<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errno == EDOM: Numerical argument out of domain<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FE_INVALID raised</p>
 <h2>See also</h2>
 <p>lgamma<br/>
 lgammaf<br/>
 lgammal natural logarithm of the gamma function<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 beta<br/>
 betaf<br/>
 betal beta function<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i> </p>

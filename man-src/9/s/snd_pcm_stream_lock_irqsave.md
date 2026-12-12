@@ -14,8 +14,7 @@ description: "snd_pcm_stream_lock_irqsave – Lock the PCM stream"
 <h2>Arguments</h2>
 <p><i>substream</i></p>
 <dl>
-<dd>
-</dd><dd>PCM substream</dd></dl>
+<dd>PCM substream</dd></dl>
 <p> <i>flags</i></p>
 <dl>
 <dd>irq flags</dd></dl>

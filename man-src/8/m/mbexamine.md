@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-mbexamine/"
 description: "mbexamine – examine a cyrus-format mailbox"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>mbexamine &#8211; examine a cyrus-format mailbox</p>
 <h2>Synopsis</h2>

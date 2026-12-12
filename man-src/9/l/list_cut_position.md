@@ -4,6 +4,7 @@ name: "list_cut_position"
 section: "9"
 letter: "l"
 url: "/docs/linux/man/9-list_cut_position/"
+description: "list_cut_position - cut a list into two"
 ---
 
 list_cut_position - cut a list into two
@@ -15,7 +16,7 @@ list_cut_position - cut a list into two
 <h2>Arguments</h2>
 
 <i>list</i>
-<dl><dd></dd><dd>a new list to add all removed entries</dd></dl>
+<dl><dd>a new list to add all removed entries</dd></dl>
  
 
  <i>head</i>

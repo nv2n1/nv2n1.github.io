@@ -19,7 +19,7 @@ description: "sort-dctrl – sort Debian control files"
 <p> You can specify arbitrary number of keys for sorting, using the <code>-k</code> option. The keys are interpreted in a descending order of priority: the first key specified is primary, the second key specified is secondary, and so on. If two records compare equal under the primary key, then they are compared under the secondary key, and so on. If no keys are specified, a default key is assumed (the &quot;Package&quot; field with no modifiers).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-k </code><i>keyspec</i>, <code>&#8211;key-spec=</code><i>keyspec</dt>
+<dt><code>-k </code><i>keyspec</i>, <code>--key-spec=</code><i>keyspec</dt>
 <dd> Specify one or more keys for sorting. You may specify this option any number of times. The keyspec</i> argument consists of a comma-separated list of key specifications. Each key specification consists of the name of the field that serves as the key, optionally followed by a colon and key modifiers. The following key modifiers are supported:</dd>
 <dl>
 <dl>
@@ -30,15 +30,15 @@ description: "sort-dctrl – sort Debian control files"
 <dt><code>n</code></dt>
 <dd> Treat this field as numeric, which currently is synonymous with <code>v</code>.</dd></dl>
 </dl>
-<dt><code>-q</code>, <code>&#8211;quiet</code>, <code>&#8211;silent</dt>
+<dt><code>-q</code>, <code>--quiet</code>, <code>--silent</dt>
 <dd> Output nothing to the standard output stream. Instead, exit immediately after finding the first match.</dd>
-<dt>-l </code><i>level</i>, <code>&#8211;errorlevel=</code><i>level</dt>
+<dt>-l </code><i>level</i>, <code>--errorlevel=</code><i>level</dt>
 <dd> Set log level to level</i>. <i>level</i> is one of <code>fatal</code>, <code>important</code>, <code>informational</code> and <code>debug</code>, but the last may not be available, depending on the compile-time options. These categories are given here in order; every message that is emitted when <code>fatal</code> is in effect, will be emitted in the <code>important</code> error level, and so on. The default is <code>important</code>.</dd>
-<dt><code>-V</code>, <code>&#8211;version</dt>
+<dt><code>-V</code>, <code>--version</dt>
 <dd> Print out version information.</dd>
-<dt>-C</code>, <code>&#8211;copying</dt>
+<dt>-C</code>, <code>--copying</dt>
 <dd> Print out the copyright license. This produces much output; be sure to redirect or pipe it somewhere (such as your favourite pager).</dd>
-<dt>-h</code>, <code>&#8211;help</dt>
+<dt>-h</code>, <code>--help</dt>
 <dd> Print out a help summary.</dd></dl>
 <p> </code></p>
 <h2>EXAMPLES</h2>

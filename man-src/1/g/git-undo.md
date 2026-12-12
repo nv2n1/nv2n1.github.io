@@ -23,16 +23,14 @@ description: "git-undo – Remove latest commits"
 <h2>EXAMPLES</h2>
 <p> Removes the latest commit.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git undo
 </pre>
 </dd></dl>
 <p> Remove the latest 3 commits:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git undo 3
 </pre>

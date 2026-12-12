@@ -13,8 +13,7 @@ description: "rio_build_route_tables – Generate route tables from switch route
 <h2>Arguments</h2>
 <p><i>net</i></p>
 <dl>
-<dd>
-</dd><dd>RIO network to run route tables scan on</dd></dl>
+<dd>RIO network to run route tables scan on</dd></dl>
 <h2>Description</h2>
 <p>For each switch device, generate a route table by copying existing route entries from the switch.</p>
 <h2>Author</h2>

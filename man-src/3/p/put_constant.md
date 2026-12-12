@@ -17,8 +17,7 @@ int put_constant(DIRFILE *dirfile, const char *field_code,
 <p> The <i>dirfile</i> argument must point to a valid DIRFILE object previously created by a call to <code><a href="/docs/linux/man/3-dirfile_open/">dirfile_open</a></code>(3). </p>
 <p> The <i>data_type</i> argument should be one of the following symbols, which indicates the desired return type of the data:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>GD_UINT8</i></dt>
 <dd>unsigned 8-bit integer</dd>
 <dt><i>GD_INT8</i></dt>

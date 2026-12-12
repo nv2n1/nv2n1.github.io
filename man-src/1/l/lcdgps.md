@@ -11,12 +11,12 @@ description: "gps, xgps, xgpsspeed, cgps, lcdgps, gegps – test clients for gps
 <p> gps, xgps, xgpsspeed, cgps, lcdgps, gegps &#8211; test clients for gpsd </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>xgps</code> [-D&nbsp;<wbr><i>debug-level</i>] [-h] [-V] [-l&nbsp;<wbr>[[d]&nbsp;<wbr>|&nbsp;<wbr>[m]&nbsp;<wbr>|&nbsp;<wbr>[s]]] [-u&nbsp;<wbr>[[i]&nbsp;<wbr>|&nbsp;<wbr>[n]&nbsp;<wbr>|&nbsp;<wbr>[m]]] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
-<dt> <code>xgpsspeed</code> [-D&nbsp;<wbr><i>debug-level</i>] [-h] [-V] [&#8211;speedunits&nbsp;<wbr>{[mph]&nbsp;<wbr>|&nbsp;<wbr>[kph]&nbsp;<wbr>|&nbsp;<wbr>[knots]}] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
-<dt> <code>cgps</code> [-D&nbsp;<wbr><i>debug-level</i>] [-h] [-V] [-l&nbsp;<wbr>[[d]&nbsp;<wbr>|&nbsp;<wbr>[m]&nbsp;<wbr>|&nbsp;<wbr>[s]]] [-m] [-s] [-u&nbsp;<wbr>[[i]&nbsp;<wbr>|&nbsp;<wbr>[n]&nbsp;<wbr>|&nbsp;<wbr>[m]]] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
-<dt> <code>lcdgps</code> [-h] [-V] [-l&nbsp;<wbr>[[d]&nbsp;<wbr>|&nbsp;<wbr>[m]&nbsp;<wbr>|&nbsp;<wbr>[s]]] [-u&nbsp;<wbr>[[i]&nbsp;<wbr>|&nbsp;<wbr>[n]&nbsp;<wbr>|&nbsp;<wbr>[m]]] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
-<dt> <code>gpxlogger</code> [-D&nbsp;<wbr><i>debug-level</i>] [-d] [-e&nbsp;<wbr><i>export-method</i>] [-f&nbsp;<wbr><i>filename</i>] [-l] [-m&nbsp;<wbr><i>minmove</i>] [-h] [-V] [-i&nbsp;<wbr><i>track timeout</i>] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
-<dt> <code>gegps</code> [-d&nbsp;<wbr><i>directory</i>] [-i]</dt></dl>
+<dt> <code>xgps</code> [-D&nbsp;<i>debug-level</i>] [-h] [-V] [-l&nbsp;[[d]&nbsp;|&nbsp;[m]&nbsp;|&nbsp;[s]]] [-u&nbsp;[[i]&nbsp;|&nbsp;[n]&nbsp;|&nbsp;[m]]] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
+<dt> <code>xgpsspeed</code> [-D&nbsp;<i>debug-level</i>] [-h] [-V] [&#8211;speedunits&nbsp;{[mph]&nbsp;|&nbsp;[kph]&nbsp;|&nbsp;[knots]}] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
+<dt> <code>cgps</code> [-D&nbsp;<i>debug-level</i>] [-h] [-V] [-l&nbsp;[[d]&nbsp;|&nbsp;[m]&nbsp;|&nbsp;[s]]] [-m] [-s] [-u&nbsp;[[i]&nbsp;|&nbsp;[n]&nbsp;|&nbsp;[m]]] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
+<dt> <code>lcdgps</code> [-h] [-V] [-l&nbsp;[[d]&nbsp;|&nbsp;[m]&nbsp;|&nbsp;[s]]] [-u&nbsp;[[i]&nbsp;|&nbsp;[n]&nbsp;|&nbsp;[m]]] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
+<dt> <code>gpxlogger</code> [-D&nbsp;<i>debug-level</i>] [-d] [-e&nbsp;<i>export-method</i>] [-f&nbsp;<i>filename</i>] [-l] [-m&nbsp;<i>minmove</i>] [-h] [-V] [-i&nbsp;<i>track timeout</i>] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
+<dt> <code>gegps</code> [-d&nbsp;<i>directory</i>] [-i]</dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>These are the demonstration clients shipped with gpsd. They have some common options: </dd>
 <p> The <code>-h</code> option causes each client to emit a summary of its options and then exit. </p>
@@ -24,8 +24,7 @@ description: "gps, xgps, xgpsspeed, cgps, lcdgps, gegps – test clients for gps
 <p> The <code>-l</code> option, when present, sets the format of latitude and longitude reports. The value &#8216;d&#8217; produces decimal degrees and is the default. The value &#8216;m&#8217; produces degrees and decimal minutes. The value &#8216;s&#8217; produces degrees, minutes, and decimal seconds. </p>
 <p> xgps, cgps, and lcdgps look at variables in the environment to figure out what units they should default to using for display &#8212; imperial, nautical, or metric. Here are the variables and values they check: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 GPSD_UNITS one of : imperial = miles / feet
                                            nautical = knots / feet
@@ -48,20 +47,16 @@ GPSD_UNITS one of : imperial = miles / feet
 <p> By default, clients collect data from all compatible devices on localhost, using the default GPSD port 2947. An optional argument to any client may specify a server to get data from. A colon-separated suffix is taken as a port number. If there is a second colon-separated suffix, that is taken as a specific device name to be watched. However, if the server specification contains square brackets, the part inside them is taken as an IPv6 address and port/device suffixes are only parsed after the trailing bracket. Possible cases look like this: </p>
 <p> localhost:/dev/ttyS1</p>
 <dl>
-<dt>
-</dt><dd> Look at the default port of localhost, trying both IPv4 and IPv6 and watching output from serial device 1.</dd></dl>
+<dd> Look at the default port of localhost, trying both IPv4 and IPv6 and watching output from serial device 1.</dd></dl>
 <p> example.com:2317</p>
 <dl>
-<dt>
-</dt><dd> Look at port 2317 on example.com, trying both IPv4 and IPv6.</dd></dl>
+<dd> Look at port 2317 on example.com, trying both IPv4 and IPv6.</dd></dl>
 <p> 71.162.241.5:2317:/dev/ttyS3</p>
 <dl>
-<dt>
-</dt><dd> Look at port 2317 at the specified IPv4 address, collecting data from attached serial device 3.</dd></dl>
+<dd> Look at port 2317 at the specified IPv4 address, collecting data from attached serial device 3.</dd></dl>
 <p> [FEDC:BA98:7654:3210:FEDC:BA98:7654:3210]:2317:/dev/ttyS5</p>
 <dl>
-<dt>
-</dt><dd> Look at port 2317 at the specified IPv6 address, collecting data from attached serial device 5.</dd></dl>
+<dd> Look at port 2317 at the specified IPv6 address, collecting data from attached serial device 5.</dd></dl>
 <p> Not all clients shipped with GPSD are documented here. See also the separate manual pages for <code><a href="/docs/linux/man/1-gpspipe/">gpspipe</a></code>(1) and <code><a href="/docs/linux/man/1-gpsmon/">gpsmon</a></code>(1).</p>
 <h3>xgps</h3>
 <p> xgps is a simple test client for gpsd with an X interface. It displays current GPS position/time/velocity information and (for GPSes that support the feature) the locations of accessible satellites. </p>

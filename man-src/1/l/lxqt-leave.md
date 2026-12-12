@@ -15,13 +15,13 @@ description: "lxqt-leave – Dialog to easily select logout, reboot, shutdown, s
 <p> <code>lxqt-leave</code> is a graphical Qt tool for easily triggering leave session actions: logout, reboot, shutdown, hibernate, and lock screen. If run with an argument, the dialog is not shown and the action is executed directly.</p>
 <h2>OPTIONS</h2>
 <p> The options which apply to the <code>lxqt-leave</code> command are: </p>
-<p> <code>&#8211;logout</code> </p>
-<p> <code>&#8211;lockscreen</code> </p>
-<p> <code>&#8211;suspend</code> </p>
-<p> <code>&#8211;hibernate</code> </p>
-<p> <code>&#8211;shutdown</code> </p>
-<p> <code>&#8211;reboot</code> </p>
-<p> <code>&#8211;help</code></p>
+<p> <code>--logout</code> </p>
+<p> <code>--lockscreen</code> </p>
+<p> <code>--suspend</code> </p>
+<p> <code>--hibernate</code> </p>
+<p> <code>--shutdown</code> </p>
+<p> <code>--reboot</code> </p>
+<p> <code>--help</code></p>
 <h2>REPORTING BUGS</h2>
 <p> Report bugs to <a rel="nofollow" href="https://github.com/lxde/lxqt/issues">https://github.com/lxde/lxqt/issues</a></p>
 <h2>SEE ALSO</h2>

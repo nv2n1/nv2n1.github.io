@@ -31,7 +31,7 @@ description: "zla_geamv.f –"
  &quot;symbolically&quot; zero components are not perturbed. A zero
  entry is considered &quot;symbolic&quot; if all multiplications involved
  in computing that entry have at least one zero multiplicand.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>TRANS</i> </dd>
@@ -99,7 +99,7 @@ description: "zla_geamv.f –"
  Y. INCY must not be zero.
  Unchanged on exit.
  Level 2 Blas routine.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

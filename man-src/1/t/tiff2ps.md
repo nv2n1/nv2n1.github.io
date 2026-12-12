@@ -79,8 +79,7 @@ description: "tiff2ps – convert a TIFF image to PostScript"
 <h2>EXAMPLES</h2>
 <p> The following generates PostScript Level 2 for all pages of a facsimile:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 tiff2ps -a2 fax.tif | lpr
 </pre>
@@ -88,8 +87,7 @@ tiff2ps -a2 fax.tif | lpr
 <p> Note also that if you have version 2.6.1 or newer of Ghostscript then you can efficiently preview facsimile generated with the above command. </p>
 <p> To generate Encapsulated PostScript for a the image at directory 2 of an image use:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 tiff2ps -d 1 foo.tif
 </pre>
@@ -97,8 +95,7 @@ tiff2ps -d 1 foo.tif
 <p> (Notice that directories are numbered starting at zero.) </p>
 <p> If you have a long image, it may be split in several pages:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 tiff2ps -h11 -w8.5 -H14 -L.5 foo.tif &gt; foo.ps
 </pre>

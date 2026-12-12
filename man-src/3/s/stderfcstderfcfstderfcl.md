@@ -63,26 +63,26 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;normal cumulative distribution function:<br/>
-&nbsp;<wbr>&nbsp;normalCDF(0.00) 50.00%<br/>
-&nbsp;<wbr>&nbsp;normalCDF(0.10) 53.98%<br/>
-&nbsp;<wbr>&nbsp;normalCDF(0.20) 57.93%<br/>
-&nbsp;<wbr>&nbsp;normalCDF(0.30) 61.79%<br/>
-&nbsp;<wbr>&nbsp;normalCDF(0.40) 65.54%<br/>
-&nbsp;<wbr>&nbsp;normalCDF(0.50) 69.15%<br/>
-&nbsp;<wbr>&nbsp;normalCDF(0.60) 72.57%<br/>
-&nbsp;<wbr>&nbsp;normalCDF(0.70) 75.80%<br/>
-&nbsp;<wbr>&nbsp;normalCDF(0.80) 78.81%<br/>
-&nbsp;<wbr>&nbsp;normalCDF(0.90) 81.59%<br/>
-&nbsp;<wbr>&nbsp;normalCDF(1.00) 84.13%<br/>
-&nbsp;<wbr>&nbsp;special values:<br/>
-&nbsp;<wbr>&nbsp;erfc(-Inf) = 2.00<br/>
-&nbsp;<wbr>&nbsp;erfc(Inf) = 0.00</p>
+<p>&nbsp;&nbsp;normal cumulative distribution function:<br/>
+&nbsp;&nbsp;normalCDF(0.00) 50.00%<br/>
+&nbsp;&nbsp;normalCDF(0.10) 53.98%<br/>
+&nbsp;&nbsp;normalCDF(0.20) 57.93%<br/>
+&nbsp;&nbsp;normalCDF(0.30) 61.79%<br/>
+&nbsp;&nbsp;normalCDF(0.40) 65.54%<br/>
+&nbsp;&nbsp;normalCDF(0.50) 69.15%<br/>
+&nbsp;&nbsp;normalCDF(0.60) 72.57%<br/>
+&nbsp;&nbsp;normalCDF(0.70) 75.80%<br/>
+&nbsp;&nbsp;normalCDF(0.80) 78.81%<br/>
+&nbsp;&nbsp;normalCDF(0.90) 81.59%<br/>
+&nbsp;&nbsp;normalCDF(1.00) 84.13%<br/>
+&nbsp;&nbsp;special values:<br/>
+&nbsp;&nbsp;erfc(-Inf) = 2.00<br/>
+&nbsp;&nbsp;erfc(Inf) = 0.00</p>
 <h2>See also</h2>
 <p>erf<br/>
 erff<br/>
 erfl error function<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

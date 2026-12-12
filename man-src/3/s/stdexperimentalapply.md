@@ -4,6 +4,7 @@ name: "stdexperimentalapply"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalapply/"
+description: "std::experimental::apply - std::experimental::apply"
 ---
 
 std::experimental::apply - std::experimental::apply
@@ -26,22 +27,22 @@ What returned by f.
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;namespace detail { 
-&nbsp;<wbr>&nbsp;template &lt;class F, class Tuple, std::size_t... I&gt; 
-&nbsp;<wbr>&nbsp;constexpr decltype(auto) apply_impl( F&amp;&amp; f, Tuple&amp;&amp; t, std::index_sequence&lt;I...&gt; ) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::invoke(std::forward&lt;F&gt;(f), std::get&lt;I&gt;(std::forward&lt;Tuple&gt;(t))...); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// Note: std::invoke is a C++17 feature 
-&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;} // namespace detail 
+&nbsp;&nbsp;namespace detail { 
+&nbsp;&nbsp;template &lt;class F, class Tuple, std::size_t... I&gt; 
+&nbsp;&nbsp;constexpr decltype(auto) apply_impl( F&amp;&amp; f, Tuple&amp;&amp; t, std::index_sequence&lt;I...&gt; ) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;return std::invoke(std::forward&lt;F&gt;(f), std::get&lt;I&gt;(std::forward&lt;Tuple&gt;(t))...); 
+&nbsp;&nbsp;&nbsp;&nbsp;// Note: std::invoke is a C++17 feature 
+&nbsp;&nbsp;} 
+&nbsp;&nbsp;} // namespace detail 
 
  
-&nbsp;<wbr>&nbsp;template &lt;class F, class Tuple&gt; 
-&nbsp;<wbr>&nbsp;constexpr decltype(auto) apply(F&amp;&amp; f, Tuple&amp;&amp; t) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return detail::apply_impl(std::forward&lt;F&gt;(f), std::forward&lt;Tuple&gt;(t), 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::make_index_sequence&lt;std::tuple_size_v&lt;std::decay_t&lt;Tuple&gt;&gt;&gt;{}); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template &lt;class F, class Tuple&gt; 
+&nbsp;&nbsp;constexpr decltype(auto) apply(F&amp;&amp; f, Tuple&amp;&amp; t) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return detail::apply_impl(std::forward&lt;F&gt;(f), std::forward&lt;Tuple&gt;(t), 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::make_index_sequence&lt;std::tuple_size_v&lt;std::decay_t&lt;Tuple&gt;&gt;&gt;{}); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -64,12 +65,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;5 
-&nbsp;<wbr>&nbsp;a
+&nbsp;&nbsp;5 
+&nbsp;&nbsp;a
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a tuple object of the type defined by the argument types 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a tuple object of the type defined by the argument types 
 make_tuple <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a tuple of rvalue references 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a tuple of rvalue references 
 forward_as_tuple <i>(function template)</i> 

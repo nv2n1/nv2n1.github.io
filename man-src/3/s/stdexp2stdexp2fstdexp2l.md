@@ -67,32 +67,32 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;exp2<code>(4)</code> = 16<br/>
-&nbsp;<wbr>&nbsp;exp2(0.5) = 1.41421<br/>
-&nbsp;<wbr>&nbsp;exp2(-4) = 0.0625<br/>
-&nbsp;<wbr>&nbsp;exp2(-0) = 1<br/>
-&nbsp;<wbr>&nbsp;exp2(-Inf) = 0<br/>
-&nbsp;<wbr>&nbsp;exp2(1024) = inf<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errno == ERANGE: Numerical result out of range<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FE_OVERFLOW raised</p>
+<p>&nbsp;&nbsp;exp2<code>(4)</code> = 16<br/>
+&nbsp;&nbsp;exp2(0.5) = 1.41421<br/>
+&nbsp;&nbsp;exp2(-4) = 0.0625<br/>
+&nbsp;&nbsp;exp2(-0) = 1<br/>
+&nbsp;&nbsp;exp2(-Inf) = 0<br/>
+&nbsp;&nbsp;exp2(1024) = inf<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errno == ERANGE: Numerical result out of range<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FE_OVERFLOW raised</p>
 <h2>See also</h2>
 <p>exp<br/>
 expf<br/>
 expl returns e raised to the given power (ex)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 expm1<br/>
 expm1f<br/>
 expm1l returns e raised to the given power, minus one (ex-1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 log2<br/>
 log2f<br/>
 log2l base 2 logarithm of the given number (log2(x))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

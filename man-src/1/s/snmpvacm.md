@@ -26,41 +26,34 @@ description: "snmpvacm – creates and maintains SNMPv3 View-based Access Contro
 <p> Create an entry in the SNMPv3 security name to group table. This table allows a single access control entry to be applied to a number of users (or &#8216;principals&#8217;), and is indexed by the security model and security name values. </p>
 <p> MODEL</p>
 <dl>
-<dt>
-</dt><dd> An integer representing the security model, taking one of the following values:<br/>
+<dd> An integer representing the security model, taking one of the following values:<br/>
  1 &#8211; reserved for SNMPv1<br/>
  2 &#8211; reserved for SNMPv2c<br/>
  3 &#8211; User-based Security Model (USM) </dd>
 </dl>
 <p> SECURITYNAME</p>
 <dl>
-<dt>
-</dt><dd> A string representing the security name for a principal (represented in a security-model-independent format). For USM-based requests, the security name is the same as the username. </dd>
+<dd> A string representing the security name for a principal (represented in a security-model-independent format). For USM-based requests, the security name is the same as the username. </dd>
 </dl>
 <p> GROUPNAME</p>
 <dl>
-<dt>
-</dt><dd> A string identifying the group that this entry (i.e. security name/model pair) should belong to. This group name will then be referenced in the access table (see <code>createAccess</code> below).</dd></dl>
+<dd> A string identifying the group that this entry (i.e. security name/model pair) should belong to. This group name will then be referenced in the access table (see <code>createAccess</code> below).</dd></dl>
 <h3>deleteSec2Group MODEL SECURITYNAME</h3>
 <p> Delete an entry from the SNMPv3 security name to group table, thus removing access control settings for the given principal. The entry to be removed is indexed by the MODEL and SECURITYNAME values, which should match those used in the corresponding <code>createSec2Group</code> command (or equivalent). </p>
 <h3>createView [-Ce] NAME SUBTREE MASK</h3>
 <p> Create an entry in the SNMPv3 MIB view table. A MIB view consists of a family of view subtrees which may be individually included in or (occasionally) excluded from the view. Each view subtree is defined by a combination of an OID subtree together with a bit string mask. The view table is indexed by the view name and subtree OID values. </p>
 <p> [-Ce]</p>
 <dl>
-<dt>
-</dt><dd> An optional flag to indicate that this view subtree should be excluded from the named view. If not specified, the default is to include the subtree in the view. When constructing a view from a mixture of included and excluded subtrees, the excluded subtrees should be defined first &#8211; particularly if the named view is already referenced in one or more access entries.</dd></dl>
+<dd> An optional flag to indicate that this view subtree should be excluded from the named view. If not specified, the default is to include the subtree in the view. When constructing a view from a mixture of included and excluded subtrees, the excluded subtrees should be defined first &#8211; particularly if the named view is already referenced in one or more access entries.</dd></dl>
 <p> NAME</p>
 <dl>
-<dt>
-</dt><dd> A string identifying a particular MIB view, of which this OID subtree/mask forms part (possibly the only part).</dd></dl>
+<dd> A string identifying a particular MIB view, of which this OID subtree/mask forms part (possibly the only part).</dd></dl>
 <p> SUBTREE</p>
 <dl>
-<dt>
-</dt><dd> The OID defining the root of the subtree to add to (or exclude from) the named view.</dd></dl>
+<dd> The OID defining the root of the subtree to add to (or exclude from) the named view.</dd></dl>
 <p> MASK</p>
 <dl>
-<dt>
-</dt><dd> A bit mask indicating which sub-identifiers of the associated subtree OID should be regarded as significant. </dd>
+<dd> A bit mask indicating which sub-identifiers of the associated subtree OID should be regarded as significant. </dd>
 </dl>
 <h3>deleteView NAME SUBTREE</h3>
 <p> Delete an entry from the SNMPv3 view table, thus removing the subtree from the given MIB view. Removing the final (or only) subtree will result in the deletion of the view. The entry to be removed is indexed by the NAME and SUBTREE values, which should match those used in the corresponding <code>createView</code> command (or equivalent). </p>
@@ -69,54 +62,40 @@ description: "snmpvacm – creates and maintains SNMPv3 View-based Access Contro
 <p> Create an entry in the SNMPv3 access table, thus allowing a certain level of access to particular MIB views for the principals in the specified group (given suitable security model and levels in the request). The access table is indexed by the group name, context prefix, security model and security level values. </p>
 <p> GROUPNAME</p>
 <dl>
-<dt>
-</dt><dd> The name of the group that this access entry applies to (as set up by a <code>createSec2Group</code> command, or equivalent)</dd></dl>
+<dd> The name of the group that this access entry applies to (as set up by a <code>createSec2Group</code> command, or equivalent)</dd></dl>
 <p> CONTEXTPREFIX</p>
 <dl>
-<dt>
-</dt><dd> A string representing a context name (or collection of context names) which this access entry applies to. The interpretation of this string depends on the value of the CONTEXTMATCH field (see below).</dd>
-<dt>
-</dt><dd> If omitted, this will default to the null context &quot;&quot;.</dd></dl>
+<dd> A string representing a context name (or collection of context names) which this access entry applies to. The interpretation of this string depends on the value of the CONTEXTMATCH field (see below).</dd>
+<dd> If omitted, this will default to the null context &quot;&quot;.</dd></dl>
 <p> MODEL</p>
 <dl>
-<dt>
-</dt><dd> An integer representing the security model, taking one of the following values:<br/>
+<dd> An integer representing the security model, taking one of the following values:<br/>
  1 &#8211; reserved for SNMPv1<br/>
  2 &#8211; reserved for SNMPv2c<br/>
  3 &#8211; User-based Security Model (USM)</dd></dl>
 <p> LEVEL</p>
 <dl>
-<dt>
-</dt><dd> An integer representing the minimal security level, taking one of the following values:<br/>
+<dd> An integer representing the minimal security level, taking one of the following values:<br/>
  1 &#8211; noAuthNoPriv<br/>
  2 &#8211; authNoPriv<br/>
  3 &#8211; authPriv</dd>
-<dt>
-</dt><dd> This access entry will be applied to requests of this level or higher (where authPriv is higher than authNoPriv which is in turn higher than noAuthNoPriv).</dd></dl>
+<dd> This access entry will be applied to requests of this level or higher (where authPriv is higher than authNoPriv which is in turn higher than noAuthNoPriv).</dd></dl>
 <p> CONTEXTMATCH</p>
 <dl>
-<dt>
-</dt><dd> Indicates how to interpret the CONTEXTPREFIX value. If this field has the value &#8216;1&#8217; (representing &#8216;exact&#8217;) then the context name of a request must match the CONTEXTPREFIX value exactly for this access entry to be applicable to that request.</dd>
-<dt>
-</dt><dd> If this field has the value &#8216;2&#8217; (representing &#8216;prefix&#8217;) then the initial substring of the context name of a request must match the CONTEXTPREFIX value for this access entry to be applicable to that request. This provides a simple form of wildcarding.</dd></dl>
+<dd> Indicates how to interpret the CONTEXTPREFIX value. If this field has the value &#8216;1&#8217; (representing &#8216;exact&#8217;) then the context name of a request must match the CONTEXTPREFIX value exactly for this access entry to be applicable to that request.</dd>
+<dd> If this field has the value &#8216;2&#8217; (representing &#8216;prefix&#8217;) then the initial substring of the context name of a request must match the CONTEXTPREFIX value for this access entry to be applicable to that request. This provides a simple form of wildcarding.</dd></dl>
 <p> READVIEW</p>
 <dl>
-<dt>
-</dt><dd> The name of the MIB view (as set up by <code>createView</code> or equivalent) defining the MIB objects for which this request may request the current values.</dd>
-<dt>
-</dt><dd> If there is no view with this name, then read access is not granted.</dd></dl>
+<dd> The name of the MIB view (as set up by <code>createView</code> or equivalent) defining the MIB objects for which this request may request the current values.</dd>
+<dd> If there is no view with this name, then read access is not granted.</dd></dl>
 <p> WRITEVIEW</p>
 <dl>
-<dt>
-</dt><dd> The name of the MIB view (as set up by <code>createView</code> or equivalent) defining the MIB objects for which this request may potentially SET new values.</dd>
-<dt>
-</dt><dd> If there is no view with this name, then read access is not granted.</dd></dl>
+<dd> The name of the MIB view (as set up by <code>createView</code> or equivalent) defining the MIB objects for which this request may potentially SET new values.</dd>
+<dd> If there is no view with this name, then read access is not granted.</dd></dl>
 <p> NOTIFYVIEW</p>
 <dl>
-<dt>
-</dt><dd> The name of the MIB view (as set up by <code>createView</code> or equivalent) defining the MIB objects which may be included in notification request.</dd>
-<dt>
-</dt><dd> Note that this aspect of access control is not currently supported. </dd>
+<dd> The name of the MIB view (as set up by <code>createView</code> or equivalent) defining the MIB objects which may be included in notification request.</dd>
+<dd> Note that this aspect of access control is not currently supported. </dd>
 </dl>
 <h3>deleteAccess GROUPNAME [CONTEXTPREFIX] MODEL LEVEL</h3>
 <p> Delete an entry from the SNMPv3 access table, thus removing the specified access control settings. The entry to be removed is indexed by the group name, context prefix, security model and security level values, which should match those used in the corresponding <code>createAccess</code> command (or equivalent). </p>
@@ -124,12 +103,10 @@ description: "snmpvacm – creates and maintains SNMPv3 View-based Access Contro
 <p> Create an entry in the Net-SNMP extension to the standard access table, thus allowing a certain type of access to the MIB view for the principals in the specified group. The interpretation of GROUPNAME, CONTEXTPREFIX, MODEL, LEVEL and CONTEXTMATCH are the same as for the <code>createAccess</code> directive. The extension access table is indexed by the group name, context prefix, security model, security level and authtype values. </p>
 <p> AUTHTYPE</p>
 <dl>
-<dt>
-</dt><dd> The style of access that this entry should be applied to. See <i><a href="/docs/linux/man/5-snmpd-conf/">snmpd.conf</a>(5)</i> and <i><a href="/docs/linux/man/5-snmptrapd-conf/">snmptrapd.conf</a>(5)</i> for details of valid tokens.</dd></dl>
+<dd> The style of access that this entry should be applied to. See <i><a href="/docs/linux/man/5-snmpd-conf/">snmpd.conf</a>(5)</i> and <i><a href="/docs/linux/man/5-snmptrapd-conf/">snmptrapd.conf</a>(5)</i> for details of valid tokens.</dd></dl>
 <p> VIEW</p>
 <dl>
-<dt>
-</dt><dd> The name of the MIB view (as set up by <code>createView</code> or equivalent) defining the MIB objects for which this style of access is authorized. </dd>
+<dd> The name of the MIB view (as set up by <code>createView</code> or equivalent) defining the MIB objects for which this style of access is authorized. </dd>
 </dl>
 <h3>deleteAuth GROUPNAME [CONTEXTPREFIX] MODEL LEVEL AUTHTYPE</h3>
 <p> Delete an entry from the extension access table, thus removing the specified access control settings. The entry to be removed is indexed by the group name, context prefix, security model, security level and authtype values, which should match those used in the corresponding <code>createAuth</code> command (or equivalent). </p>
@@ -137,21 +114,15 @@ description: "snmpvacm – creates and maintains SNMPv3 View-based Access Contro
 <h2>EXAMPLES</h2>
 <p> Given a pre-existing user <i>dave</i> (which could be set up using the <i><a href="/docs/linux/man/1-snmpusm/">snmpusm</a>(1)</i> command), we could configure full read-write access to the whole OID tree using the commands: </p>
 <dl>
-<dt>
-</dt><dd> snmpvacm localhost createSec2Group 3 dave RWGroup</dd>
-<dt>
-</dt><dd> snmpvacm localhost createView all .1 80</dd>
-<dt>
-</dt><dd> snmpvacm localhost createAccess RWGroup 3 1 1 all all none</dd></dl>
+<dd> snmpvacm localhost createSec2Group 3 dave RWGroup</dd>
+<dd> snmpvacm localhost createView all .1 80</dd>
+<dd> snmpvacm localhost createAccess RWGroup 3 1 1 all all none</dd></dl>
 <p> This creates a new security group named &quot;RWGroup&quot; containing the SNMPv3 user &quot;dave&quot;, a new view &quot;all&quot; containing the full OID tree based on <i>.iso(1)</i> , and then allows those users in the group &quot;RWGroup&quot; (i.e. &quot;dave&quot;) both read- and write-access to the view &quot;all&quot; (i.e. the full OID tree) when using authenticated SNMPv3 requests. </p>
 <p> As a second example, we could set up read-only access to a portion of the OID tree using the commands: </p>
 <dl>
-<dt>
-</dt><dd> snmpvacm localhost createSec2Group 3 wes ROGroup</dd>
-<dt>
-</dt><dd> snmpvacm localhost createView sysView system fe</dd>
-<dt>
-</dt><dd> snmpvacm localhost createAccess ROGroup 3 0 1 sysView none none</dd></dl>
+<dd> snmpvacm localhost createSec2Group 3 wes ROGroup</dd>
+<dd> snmpvacm localhost createView sysView system fe</dd>
+<dd> snmpvacm localhost createAccess ROGroup 3 0 1 sysView none none</dd></dl>
 <p> This creates a new security group named &quot;ROGroup&quot; containing the (pre-existing) user &quot;wes&quot;, a new view &quot;sysView&quot; containing just the OID tree based on <i>.iso(1).org(3).dod(6).inet(1).mgmt(2).mib-2(1).system(1)</i> , and then allows those users in the group &quot;ROGroup&quot; (i.e. &quot;wes&quot;) read-access, but not write-access to the view &quot;sysView&quot; (i.e. the system group). </p>
 <h2>EXIT STATUS</h2>
 <p> The following exit values are returned: </p>

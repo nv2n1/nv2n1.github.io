@@ -31,8 +31,7 @@ description: "pipewire.conf – The PipeWire server configuration file"
 <dt>&bull;</dt>
 <dd><code>:</code> to delimit keys and values can be substuted by <code>=</code> or a space.</dd>
 <dt>&bull;</dt>
-<dd>
-</dd><dt> around keys and string can be omited as long as no special characters</dt>
+<dt> around keys and string can be omited as long as no special characters</dt>
 <dd>are used in the strings.</dd>
 <dt>&bull;</dt>
 <dd><code>,</code> to separate objects can be replaced with a whitespace character.</dd>

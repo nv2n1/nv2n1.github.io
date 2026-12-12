@@ -48,8 +48,7 @@ D::EVERYONE@:waxTC</pre>
 <dt><code>g</code></dt>
 <dd>group &#8211; indicates that <i>principal</i> represents a group instead of a user.</dd>
 <dt><code>INHERITANCE FLAGS</code> &#8211; can be used in any directory ACE</dt>
-<dd>
-</dd><dt><code>d</code></dt>
+<dt><code>d</code></dt>
 <dd>directory-inherit &#8211; newly-created subdirectories will inherit the ACE.</dd>
 <dt><code>f</code></dt>
 <dd>file-inherit &#8211; newly-created files will inherit the ACE, minus its inheritance <i>flags</i>. Newly-created subdirectories will inherit the ACE; if directory-inherit is not also specified in the parent ACE, inherit-only will be added to the inherited ACE.</dd>

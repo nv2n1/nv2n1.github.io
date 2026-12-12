@@ -4,6 +4,7 @@ name: "remctl_set_timeout"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-remctl_set_timeout/"
+description: "remctl_set_timeout - Set timeout for subsequent remctl client operations"
 ---
 
 remctl_set_timeout - Set timeout for subsequent remctl client operations

@@ -11,16 +11,16 @@ description: "k5start – Obtain and optionally keep active a Kerberos ticket"
 <p> k5start &#8211; Obtain and optionally keep active a Kerberos ticket </p>
 <h2>SYNOPSIS</h2>
 <p> <code>k5start</code> [<code>-bFhLnPqstvx</code>] [<code>-c</code> <i>child pid file</i>] [<code>-f</code> <i>keytab</i>]<br/>
-&nbsp;<wbr>[<code>-g</code>&nbsp;<wbr><i>group</i>]&nbsp;<wbr>[<code>-H</code>&nbsp;<wbr><i>minutes</i>]&nbsp;<wbr>[<code>-I</code>&nbsp;<wbr><i>service instance</i>]<br/>
-&nbsp;<wbr>[<code>-i</code>&nbsp;<wbr><i>client instance</i>]&nbsp;<wbr>[<code>-K</code>&nbsp;<wbr><i>minutes</i>]&nbsp;<wbr>[<code>-k</code>&nbsp;<wbr><i>ticket cache</i>]<br/>
-&nbsp;<wbr>[<code>-l</code>&nbsp;<wbr><i>time string</i>]&nbsp;<wbr>[<code>-m</code>&nbsp;<wbr><i>mode</i>]&nbsp;<wbr>[<code>-o</code>&nbsp;<wbr><i>owner</i>]<br/>
-&nbsp;<wbr>[<code>-p</code>&nbsp;<wbr><i>pid file</i>]&nbsp;<wbr>[<code>-r</code>&nbsp;<wbr><i>service realm</i>]&nbsp;<wbr>[<code>-S</code>&nbsp;<wbr><i>service name</i>]<br/>
-&nbsp;<wbr>[<code>-u</code>&nbsp;<wbr><i>client principal</i>]&nbsp;<wbr>[<i>username</i>&nbsp;<wbr>[<i>command</i>&nbsp;<wbr>&#8230;]] </p>
+&nbsp;[<code>-g</code>&nbsp;<i>group</i>]&nbsp;[<code>-H</code>&nbsp;<i>minutes</i>]&nbsp;[<code>-I</code>&nbsp;<i>service instance</i>]<br/>
+&nbsp;[<code>-i</code>&nbsp;<i>client instance</i>]&nbsp;[<code>-K</code>&nbsp;<i>minutes</i>]&nbsp;[<code>-k</code>&nbsp;<i>ticket cache</i>]<br/>
+&nbsp;[<code>-l</code>&nbsp;<i>time string</i>]&nbsp;[<code>-m</code>&nbsp;<i>mode</i>]&nbsp;[<code>-o</code>&nbsp;<i>owner</i>]<br/>
+&nbsp;[<code>-p</code>&nbsp;<i>pid file</i>]&nbsp;[<code>-r</code>&nbsp;<i>service realm</i>]&nbsp;[<code>-S</code>&nbsp;<i>service name</i>]<br/>
+&nbsp;[<code>-u</code>&nbsp;<i>client principal</i>]&nbsp;[<i>username</i>&nbsp;[<i>command</i>&nbsp;&#8230;]] </p>
 <p> <code>k5start</code> <code>-U</code> <code>-f</code> <i>keytab</i> [<code>-bFhLnPqstvx</code>] [<code>-c</code> <i>child pid file</i>]<br/>
-&nbsp;<wbr>[<code>-g</code>&nbsp;<wbr><i>group</i>]&nbsp;<wbr>[<code>-H</code>&nbsp;<wbr><i>minutes</i>]&nbsp;<wbr>[<code>-I</code>&nbsp;<wbr><i>service instance</i>]<br/>
-&nbsp;<wbr>[<code>-K</code>&nbsp;<wbr><i>minutes</i>]&nbsp;<wbr>[<code>-k</code>&nbsp;<wbr><i>ticket cache</i>]&nbsp;<wbr>[<code>-l</code>&nbsp;<wbr><i>time string</i>]<br/>
-&nbsp;<wbr>[<code>-m</code>&nbsp;<wbr><i>mode</i>]&nbsp;<wbr>[<code>-o</code>&nbsp;<wbr><i>owner</i>]&nbsp;<wbr>[<code>-p</code>&nbsp;<wbr><i>pid file</i>]<br/>
-&nbsp;<wbr>[<code>-r</code>&nbsp;<wbr><i>service realm</i>]&nbsp;<wbr>[<code>-S</code>&nbsp;<wbr><i>service name</i>]&nbsp;<wbr>[<i>command</i>&nbsp;<wbr>&#8230;]</p>
+&nbsp;[<code>-g</code>&nbsp;<i>group</i>]&nbsp;[<code>-H</code>&nbsp;<i>minutes</i>]&nbsp;[<code>-I</code>&nbsp;<i>service instance</i>]<br/>
+&nbsp;[<code>-K</code>&nbsp;<i>minutes</i>]&nbsp;[<code>-k</code>&nbsp;<i>ticket cache</i>]&nbsp;[<code>-l</code>&nbsp;<i>time string</i>]<br/>
+&nbsp;[<code>-m</code>&nbsp;<i>mode</i>]&nbsp;[<code>-o</code>&nbsp;<i>owner</i>]&nbsp;[<code>-p</code>&nbsp;<i>pid file</i>]<br/>
+&nbsp;[<code>-r</code>&nbsp;<i>service realm</i>]&nbsp;[<code>-S</code>&nbsp;<i>service name</i>]&nbsp;[<i>command</i>&nbsp;&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>k5start</code> obtains and caches an initial Kerberos ticket-granting ticket for a principal. <code>k5start</code> can be used as an alternative to <code>kinit</code>, but it is primarily intended to be used by programs that want to use a keytab to obtain Kerberos credentials, such as a web server that needs to authenticate to another service such as an LDAP server. </p>
 <p> Normally, the principal for which to give tickets should be specified as the first argument. <i>username</i> may be either just a principal name (including the optional instance) or a full principal and realm string. The <code>-u</code> and <code>-i</code> options can be used as an alternative mechanism for specifying the principal, but generally aren&#8217;t as convenient. If no username is given as either the first argument or the argument to the <code>-u</code> option, the client principal defaults to the Unix username of the user running <code>k5start</code> in the default local realm. </p>

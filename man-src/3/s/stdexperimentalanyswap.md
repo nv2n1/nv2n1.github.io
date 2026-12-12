@@ -4,6 +4,7 @@ name: "stdexperimentalanyswap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalanyswap/"
+description: "std::experimental::any::swap - std::experimental::any::swap"
 ---
 
 std::experimental::any::swap - std::experimental::any::swap

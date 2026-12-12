@@ -8,13 +8,13 @@ url: "/docs/linux/man/8-ipurge/"
 description: "ipurge – delete mail from IMAP mailbox or partition based on age or size"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>ipurge &#8211; delete mail from IMAP mailbox or partition based on age or size</p>
 <h2>Synopsis</h2>
 <p><code>ipurge</code> [ <code>-f</code> ] [ <code>-C</code> <i>config-file</i> ] [ <code>-x</code> ] [ <code>-X</code> ] [ <code>-i</code> ] [ <code>-s</code> ] [ <code>-o</code> ] </p>
-<p>&nbsp;<wbr>[ <code>-d</code><i> days</i> | <code>-b</code><i> bytes</i> | <code>-k</code><i> Kbytes</i> | <code>-m</code><i> Mbytes</i> ] </p>
-<p>&nbsp;<wbr>[ <i>mailbox-pattern</i>&#8230; ]</p>
+<p>&nbsp;[ <code>-d</code><i> days</i> | <code>-b</code><i> bytes</i> | <code>-k</code><i> Kbytes</i> | <code>-m</code><i> Mbytes</i> ] </p>
+<p>&nbsp;[ <i>mailbox-pattern</i>&#8230; ]</p>
 <h2>Description</h2>
 <p><i>Ipurge</i> deletes messages from the mailbox(es) specified by <i>mailbox-pattern</i> that are older or larger than specified by the <code>-d</code>, <code>-b</code>, <code>-k</code> or <code>-m</code> options. If no <i>mailbox-pattern</i> is given, <i>ipurge</i> works on all mailboxes. If the <code>-x</code> option is given, the message age and size MUST match exactly those specified by <code>-d</code>, <code>-b</code>, <code>-k</code> or <code>-m</code>. The are no default values, and at least one of <code>-d</code>, <code>-b</code>, <code>-k</code> or <code>-m</code> MUST be specified. </p>
 <p> <i>Ipurge</i> by default only deletes mail below shared folders, which means that mails in mailbox(es) below INBOX.* and user.* stay untouched. Use the option <code>-f</code> to also delete mail in mailbox(es) below these folders. </p>
@@ -46,4 +46,4 @@ description: "ipurge – delete mail from IMAP mailbox or partition based on age
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>

@@ -48,14 +48,11 @@ description: "timidity.cfg – configure file of TiMidity++"
 <dt><code>drumset </code><i>[MapID2] number</i></dt>
 <dd>Selects the drum set to modify. Patch mappings that follow will affect this drum set. You can indicate specific map as a target, by specifying any ofthe following to <i>MapID2</i>: <code>gm2drum</code>, <code>sc55drum</code>, <code>sc88drum</code>, <code>sc88prodrum</code>, <code>sc8850drum</code>, <code>xgdrum</code> and <code>xgsfx126</code>.</dd>
 <dt><code>number </code><i>file [options]</i></dt>
-<dd>
-</dd><dt><code>number %font </code><i>file bank prog [key] [options]</i></dt>
-<dd>
-</dd><dt><code>number %sample </code><i>file [options]</i></dt>
+<dt><code>number %font </code><i>file bank prog [key] [options]</i></dt>
+<dt><code>number %sample </code><i>file [options]</i></dt>
 <dd>Specifies that the MIDI program number in the current tone bank or drum set should be played using the patch file. If <i>file</i> is SoundFont, the specific instrument with <i>bank</i>, <i>prog</i>, and <i>key</i> is taken out by the format of <code>number %font</code>. If <i>file</i> is linear AIFF or WAV sample data, the MIDI program number is specified by the format of <code>number %sample</code>. Options may be any of the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>amp=</code><i>amplification</i></dt>
 <dd>Amplifies the instrument&#8217;s volume by <i>amplification</i> percent. If no value is specified, one will be automatically determined whenever the instrument is loaded.</dd>
 <dt><code>note=</code><i>note</i></dt>
@@ -87,8 +84,7 @@ description: "timidity.cfg – configure file of TiMidity++"
 <dt><code>comm=</code><i>comment</i></dt>
 <dd>Specifies the comment <i>comment</i>.</dd>
 <dt><code>modrate=</code><i>attack:decay:sustain:release1:release2:release3[,&#8230;]</i></dt>
-<dd>
-</dd><dt><code>modoffset=</code><i>attack:decay:sustain:release1:release2:release3[,&#8230;]</i></dt>
+<dt><code>modoffset=</code><i>attack:decay:sustain:release1:release2:release3[,&#8230;]</i></dt>
 <dd>Sets the instrument&#8217;s behavior of change of modulation envelope. The format and values are fundamentally same as volume envelope. Except for some SoundFonts, even if it specifies only the option, nothing happens.</dd>
 <dt><code>envkeyf=</code><i>attack:decay:sustain:release1:release2:release3[,&#8230;]</i></dt>
 <dd>Sets the instrument&#8217;s volume envelope key follow. Based on <code>note=60</code>, it changes envelope time according to note. The unit is +-cent/key. For example, <code>envkeyf=100</code> means that the attack time will double when it goes up by 1 octave. The format is similar to <code>rate=</code>. The parameter of <i>decay</i> and <i>sustain</i> may be preset in some SoundFont.</dd>
@@ -126,8 +122,7 @@ description: "timidity.cfg – configure file of TiMidity++"
 <dt><code>soundfont </code><i>file [options]</i></dt>
 <dd>Read the whole SoundFont. <i>options</i> may be any of the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>order=</code><i>number</i></dt>
 <dd>Sets the order of searching for instrument. When <code>order=0</code>, first read SoundFont, and then search for insufficient samples in GUS/patch. When <code>order=1</code>, after reading GUS/patch, search for SoundFont.</dd>
 <dt><code>amp=</code><i>amplification</i></dt>
@@ -182,10 +177,8 @@ description: "timidity.cfg – configure file of TiMidity++"
  drumset 0<br/>
  #extension playnote -37,39,44-46,55-60</p>
 <dt><code>#extension delaysend </code><i>progno level</i></dt>
-<dd>
-</dd><dt><code>#extension chorussend </code><i>progno level</i></dt>
-<dd>
-</dd><dt><code>#extension reverbsend </code><i>progno level</i></dt>
+<dt><code>#extension chorussend </code><i>progno level</i></dt>
+<dt><code>#extension reverbsend </code><i>progno level</i></dt>
 <dd>Sets the send level when drum part effect is enable. All initial value are <code>127</code>. If one of delay, chorus and reverb is at least set up, the effect which is not set as the tone will become the initial value <code>0</code>. <i>progno</i> can carry out package specification by `,&#8217; and/or [<i>start</i>]-[<i>end</i>]. If start and end are omitted, they are assumed to be <code>0</code> and <code>127</code> respectively.</dd>
 <dt><code>#extension rnddelay </code><i>progno msec</i></dt>
 <dd>For every pronunciation, it is random and less than a maximum of <i>msec</i> delay. The distribution of random value is pink noise (1/f fluctuation) rather than a white noise.</dd></dl>
@@ -199,9 +192,8 @@ description: "timidity.cfg – configure file of TiMidity++"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/timidity.cfg</code></dt>
-<dd>
-</dd><dt><code>/usr/local/share/timidity/timidity.cfg</code></dt>
-<dd></dd></dl>
+<dt><code>/usr/local/share/timidity/timidity.cfg</code></dt>
+</dl>
 <h2>See Also</h2>
 <p><a href="/docs/linux/man/1-timidity/">timidity</a>(1), lsmidiprog(1), mididump(1), patinfo(1), sf2text(1), wav2pat(1)</p>
 <h2>Copyright</h2>

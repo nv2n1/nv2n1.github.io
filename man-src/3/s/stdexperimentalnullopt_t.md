@@ -4,6 +4,7 @@ name: "stdexperimentalnullopt_t"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalnullopt_t/"
+description: "std::experimental::nullopt_t - std::experimental::nullopt_t"
 ---
 
 std::experimental::nullopt_t - std::experimental::nullopt_t
@@ -31,5 +32,5 @@ struct nullopt_t {
 <h2>See also</h2>
 
 nullopt an object of type nullopt_t 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(constant) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(constant) 
 <i>(C++17)</i> 

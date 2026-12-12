@@ -13,8 +13,7 @@ description: "pagecache_isize_extended – update pagecache after extension of i
 <h2>Arguments</h2>
 <p><i>inode</i></p>
 <dl>
-<dd>
-</dd><dd>inode for which i_size was extended</dd></dl>
+<dd>inode for which i_size was extended</dd></dl>
 <p> <i>from</i></p>
 <dl>
 <dd>original inode size</dd></dl>

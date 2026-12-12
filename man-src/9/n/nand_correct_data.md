@@ -13,8 +13,7 @@ description: "nand_correct_data – [NAND Interface] Detect and correct bit erro
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD block structure</dd></dl>
+<dd>MTD block structure</dd></dl>
 <p> <i>buf</i></p>
 <dl>
 <dd>raw data read from the chip</dd></dl>

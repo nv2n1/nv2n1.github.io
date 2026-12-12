@@ -32,5 +32,5 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;2019-10-08<br/>
-&nbsp;<wbr>&nbsp;2019-10-29</p>
+<p>&nbsp;&nbsp;2019-10-08<br/>
+&nbsp;&nbsp;2019-10-29</p>

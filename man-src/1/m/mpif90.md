@@ -5,6 +5,7 @@ name: "mpif90"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mpif90/"
+description: "mpif77, mpif90 -- Deprecated Open MPI Fortran wrapper compilers"
 ---
 
 mpif77, mpif90 -- Deprecated Open MPI Fortran wrapper compilers 

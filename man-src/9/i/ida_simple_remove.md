@@ -4,6 +4,7 @@ name: "ida_simple_remove"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ida_simple_remove/"
+description: "ida_simple_remove - remove an allocated id."
 ---
 
 ida_simple_remove - remove an allocated id.
@@ -15,7 +16,7 @@ ida_simple_remove - remove an allocated id.
 <h2>Arguments</h2>
 
 <i>ida</i>
-<dl><dd></dd><dd>the (initialized) ida.</dd></dl>
+<dl><dd>the (initialized) ida.</dd></dl>
  
 
  <i>id</i>

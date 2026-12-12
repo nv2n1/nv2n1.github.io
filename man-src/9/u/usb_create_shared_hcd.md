@@ -13,8 +13,7 @@ description: "usb_create_shared_hcd – create and initialize an HCD structure"
 <h2>Arguments</h2>
 <p><i>driver</i></p>
 <dl>
-<dd>
-</dd><dd>HC driver that will use this hcd</dd></dl>
+<dd>HC driver that will use this hcd</dd></dl>
 <p> <i>dev</i></p>
 <dl>
 <dd>device for this HC, stored in hcd-&gt;self.controller</dd></dl>

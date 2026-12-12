@@ -13,8 +13,7 @@ description: "ccw_device_is_pathgroup – determine if paths to this device are 
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>ccw device</dd></dl>
+<dd>ccw device</dd></dl>
 <h2>Description</h2>
 <p>Return non-zero if there is a path group, zero otherwise.</p>
 <h2>Author</h2>

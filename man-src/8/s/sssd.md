@@ -15,7 +15,7 @@ description: "sssd – System Security Services Daemon"
 <p><code>SSSD</code></p>
 <dd>provides a set of daemons to manage access to remote directories and authentication mechanisms. It provides an NSS and PAM interface toward the system and a pluggable backend system to connect to multiple different account sources as well as D-Bus interface. It is also the basis to provide client auditing and policy services for projects like FreeIPA. It provides a more robust database to store local users as well as extended user data.</dd>
 <h2>Options</h2>
-<p><code>-d</code>,<code>&#8211;debug-level</code> <i>LEVEL</i></p>
+<p><code>-d</code>,<code>--debug-level</code> <i>LEVEL</i></p>
 <dl>
 <dd>SSSD supports two representations for specifying the debug level. The simplest is to specify a decimal value from 0-9, which represents enabling that level and all lower-level debug messages. The more comprehensive option is to specify a hexadecimal bitmask to enable or disable specific levels (such as if you wish to suppress a level). </dd>
 <p> Please note that each SSSD service logs into its own log file. Also please note that enabling &#8220;debug_level&#8221; in the &#8220;[sssd]&#8221; section only enables debugging just for the sssd process itself, not for the responder or provider processes. The &#8220;debug_level&#8221; parameter should be added to all sections that you wish to produce debug logs from. </p>
@@ -36,32 +36,32 @@ description: "sssd – System Security Services Daemon"
 <p> <i>Example</i>: To log fatal failures, configuration settings, function data, trace messages for internal control functions use 0x1310. </p>
 <p> <i>Note</i>: The bitmask format of debug levels was introduced in 1.7.0. </p>
 <p> <i>Default</i>: 0</dl>
-<p> <code>&#8211;debug-timestamps=</code><i>mode</i></p>
+<p> <code>--debug-timestamps=</code><i>mode</i></p>
 <dl>
 <dd><i>1</i>: Add a timestamp to the debug messages </dd>
 <p> <i>0</i>: Disable timestamp in the debug messages </p>
 <p> Default: 1</dl>
-<p> <code>&#8211;debug-microseconds=</code><i>mode</i></p>
+<p> <code>--debug-microseconds=</code><i>mode</i></p>
 <dl>
 <dd><i>1</i>: Add microseconds to the timestamp in debug messages </dd>
 <p> <i>0</i>: Disable microseconds in timestamp </p>
 <p> Default: 0</dl>
-<p> <code>-f</code>,<code>&#8211;debug-to-files</code></p>
+<p> <code>-f</code>,<code>--debug-to-files</code></p>
 <dl>
 <dd>Send the debug output to files instead of stderr. By default, the log files are stored in /var/log/sssd and there are separate log files for every SSSD service and domain.</dd></dl>
-<p> <code>-D</code>,<code>&#8211;daemon</code></p>
+<p> <code>-D</code>,<code>--daemon</code></p>
 <dl>
 <dd>Become a daemon after starting up.</dd></dl>
-<p> <code>-i</code>,<code>&#8211;interactive</code></p>
+<p> <code>-i</code>,<code>--interactive</code></p>
 <dl>
 <dd>Run in the foreground, don&#8217;t become a daemon.</dd></dl>
-<p> <code>-c</code>,<code>&#8211;config</code></p>
+<p> <code>-c</code>,<code>--config</code></p>
 <dl>
 <dd>Specify a non-default config file. The default is /etc/sssd/sssd.conf. For reference on the config file syntax and options, consult the <code><a href="/docs/linux/man/5-sssd-conf/">sssd.conf</a></code>(5) manual page.</dd></dl>
-<p> <code>-?</code>,<code>&#8211;help</code></p>
+<p> <code>-?</code>,<code>--help</code></p>
 <dl>
 <dd>Display help message and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Print version number and exit.</dd></dl>
 <h2>Signals</h2>
@@ -82,4 +82,4 @@ description: "sssd – System Security Services Daemon"
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-sssd/">sssd</a></code>(8), <code><a href="/docs/linux/man/5-sssd-conf/">sssd.conf</a></code>(5), <code><a href="/docs/linux/man/5-sssd-ldap/">sssd-ldap</a></code>(5), <code><a href="/docs/linux/man/5-sssd-krb5/">sssd-krb5</a></code>(5), <code><a href="/docs/linux/man/5-sssd-simple/">sssd-simple</a></code>(5), <code><a href="/docs/linux/man/5-sssd-ipa/">sssd-ipa</a></code>(5), <code><a href="/docs/linux/man/5-sssd-ad/">sssd-ad</a></code>(5), <code><a href="/docs/linux/man/5-sssd-sudo/">sssd-sudo</a></code>(5),<code><a href="/docs/linux/man/5-sssd-secrets/">sssd-secrets</a></code>(5),<code><a href="/docs/linux/man/8-sss_cache/">sss_cache</a></code>(8), <code><a href="/docs/linux/man/8-sss_debuglevel/">sss_debuglevel</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupadd/">sss_groupadd</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupdel/">sss_groupdel</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupshow/">sss_groupshow</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupmod/">sss_groupmod</a></code>(8), <code><a href="/docs/linux/man/8-sss_useradd/">sss_useradd</a></code>(8), <code><a href="/docs/linux/man/8-sss_userdel/">sss_userdel</a></code>(8), <code><a href="/docs/linux/man/8-sss_usermod/">sss_usermod</a></code>(8), <code><a href="/docs/linux/man/8-sss_obfuscate/">sss_obfuscate</a></code>(8), <code><a href="/docs/linux/man/8-sss_seed/">sss_seed</a></code>(8), <code><a href="/docs/linux/man/8-sssd_krb5_locator_plugin/">sssd_krb5_locator_plugin</a></code>(8), <code>sss_ssh_authorizedkeys</code>(8), <code>sss_ssh_knownhostsproxy</code>(8),<code><a href="/docs/linux/man/5-sssd-ifp/">sssd-ifp</a></code>(5),<code><a href="/docs/linux/man/8-pam_sss/">pam_sss</a></code>(8). <code><a href="/docs/linux/man/5-sss_rpcidmapd/">sss_rpcidmapd</a></code>(5)</p>
 <h2>Authors</h2>
-<p><code>The SSSD upstream &#8211; <a rel="nofollow" href="https://pagure.io/SSSD/sssd/">https://pagure.io/SSSD/sssd/</a></code></p>
+<p><code>The SSSD upstream -- <a rel="nofollow" href="https://pagure.io/SSSD/sssd/">https://pagure.io/SSSD/sssd/</a></code></p>

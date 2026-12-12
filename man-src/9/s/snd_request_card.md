@@ -4,6 +4,7 @@ name: "snd_request_card"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_request_card/"
+description: "snd_request_card - try to load the card module"
 ---
 
 snd_request_card - try to load the card module
@@ -15,7 +16,7 @@ snd_request_card - try to load the card module
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>the card number</dd></dl>
+<dl><dd>the card number</dd></dl>
 
 <h2>Description</h2>
 

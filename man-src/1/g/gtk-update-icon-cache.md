@@ -20,29 +20,22 @@ description: "gtk-update-icon-cache – Icon theme caching utility"
 <h2>OPTIONS</h2>
 <p> &#8211;force, -f</p>
 <dl>
-<dt>
-</dt><dd> Overwrite an existing cache file even if it appears to be uptodate.</dd></dl>
+<dd> Overwrite an existing cache file even if it appears to be uptodate.</dd></dl>
 <p> &#8211;ignore-theme-index, -t</p>
 <dl>
-<dt>
-</dt><dd> Don&#8217;t check for the existence of index.theme in the icon theme directory. Without this option, <code>gtk-update-icon-cache</code> refuses to create an icon cache in a directory which does not appear to be the toplevel directory of an icon theme.</dd></dl>
+<dd> Don&#8217;t check for the existence of index.theme in the icon theme directory. Without this option, <code>gtk-update-icon-cache</code> refuses to create an icon cache in a directory which does not appear to be the toplevel directory of an icon theme.</dd></dl>
 <p> &#8211;index-only, -i</p>
 <dl>
-<dt>
-</dt><dd> Don&#8217;t include image data in the cache.</dd></dl>
+<dd> Don&#8217;t include image data in the cache.</dd></dl>
 <p> &#8211;include-image-data</p>
 <dl>
-<dt>
-</dt><dd> Include image data in the cache.</dd></dl>
+<dd> Include image data in the cache.</dd></dl>
 <p> &#8211;source, -c</p>
 <dl>
-<dt>
-</dt><dd> Output a C header file declaring a constant <i>NAME</i> with the contents of the icon cache.</dd></dl>
+<dd> Output a C header file declaring a constant <i>NAME</i> with the contents of the icon cache.</dd></dl>
 <p> &#8211;quiet, -q</p>
 <dl>
-<dt>
-</dt><dd> Turn off verbose output.</dd></dl>
+<dd> Turn off verbose output.</dd></dl>
 <p> &#8211;validate, -v</p>
 <dl>
-<dt>
-</dt><dd> Validate existing icon cache.</dd></dl>
+<dd> Validate existing icon cache.</dd></dl>

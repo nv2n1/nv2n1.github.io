@@ -10,33 +10,33 @@ description: "repl-monitor – Directory Server replication monitor"
 
 <p> repl-monitor &#8211; Directory Server replication monitor </p>
 <h2>SYNOPSIS</h2>
-<p> <code>repl-monitor</code> &nbsp;<wbr>[-f configuration-file] [<i>-h host</i>] [<i>-p port</i>] [<i>-r</i>] [<i>-c connection</i>] [<i>-a alias</i>] [<i>-k color</i>] [<i>-u refresh-url</i>] [<i>-s</i>] [<i>-t refresh-interval</i>] [<i>-v</i>] </p>
+<p> <code>repl-monitor</code> &nbsp;[-f configuration-file] [<i>-h host</i>] [<i>-p port</i>] [<i>-r</i>] [<i>-c connection</i>] [<i>-a alias</i>] [<i>-k color</i>] [<i>-u refresh-url</i>] [<i>-s</i>] [<i>-t refresh-interval</i>] [<i>-v</i>] </p>
 <h2>DESCRIPTION</h2>
 <p> Outputs the status of all of the configured Directory Servers participating in replication. The servers to query for status are specified in the configuration file. </p>
 <h2>OPTIONS</h2>
 <p> A summary of options is included below:</p>
 <dl>
-<dt><code>-h, &#8211;host</code> host</dt>
+<dt><code>-h, --host</code> host</dt>
 <dd> Hostname of DS server</dd>
-<dt><code>-p, &#8211;port</code> port</dt>
+<dt><code>-p, --port</code> port</dt>
 <dd> TCP port</dd>
-<dt><code>-f, &#8211;configfile</code> configuration-file</dt>
+<dt><code>-f, --configfile</code> configuration-file</dt>
 <dd> Configuration file</dd>
-<dt><code>-c, &#8211;conn</code> connection</dt>
+<dt><code>-c, --conn</code> connection</dt>
 <dd> Uses the same format as the configfile directive</dd>
-<dt><code>-a, &#8211;alias</code> alias</dt>
+<dt><code>-a, --alias</code> alias</dt>
 <dd> Uses the same format as the configfile directive</dd>
-<dt><code>-k, &#8211;color</code> color</dt>
+<dt><code>-k, --color</code> color</dt>
 <dd> Uses the same format as the configfile directive</dd>
-<dt><code>-r, &#8211;skip-header</code></dt>
+<dt><code>-r, --skip-header</code></dt>
 <dd> Removes extra HTML tags</dd>
-<dt><code>-u, &#8211;refreshurl</code> refresh url</dt>
+<dt><code>-u, --refreshurl</code> refresh url</dt>
 <dd> Refresh url</dd>
-<dt><code>-t, &#8211;interval</code> refresh interval</dt>
+<dt><code>-t, --interval</code> refresh interval</dt>
 <dd> Refresh interval</dd>
-<dt><code>-W, &#8211;prompt</code></dt>
+<dt><code>-W, --prompt</code></dt>
 <dd> Prompt for passwords</dd>
-<dt><code>-s, &#8211;text</code></dt>
+<dt><code>-s, --text</code></dt>
 <dd> Print plain text report </dd>
 </dl>
 <h2>CONFIGURATION FILE</h2>

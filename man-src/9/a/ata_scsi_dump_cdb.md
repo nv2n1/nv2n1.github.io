@@ -13,8 +13,7 @@ description: "ata_scsi_dump_cdb – dump SCSI command contents to dmesg"
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>ATA port to which the command was being sent</dd></dl>
+<dd>ATA port to which the command was being sent</dd></dl>
 <p> <i>cmd</i></p>
 <dl>
 <dd>SCSI command to dump</dd></dl>

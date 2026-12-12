@@ -17,8 +17,7 @@ description: "dtrsm.f –"
 <h3>subroutine dtrsm (characterSIDE, characterUPLO, characterTRANSA, characterDIAG, integerM, integerN, double precisionALPHA, double precision, dimension(lda,*)A, integerLDA, double precision, dimension(ldb,*)B, integerLDB)</h3>
 <p> <code>DTRSM</code> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DTRSM  solves one of the matrix equations
     op( A )*X = alpha*B,   or   X*op( A ) = alpha*B,
@@ -27,11 +26,10 @@ description: "dtrsm.f –"
     op( A ) = A   or   op( A ) = A**T.
  The matrix X is overwritten on B.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>SIDE</i> </dd>
+<dd> <i>SIDE</i> </dd>
 <pre>
           SIDE is CHARACTER*1
            On entry, SIDE specifies whether op( A ) appears on the left
@@ -122,22 +120,19 @@ description: "dtrsm.f –"
            in  the  calling  (sub)  program.   LDB  must  be  at  least
            max( 1, m ).
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   Level 3 Blas routine.
   -- Written on 8-February-1989.
@@ -146,7 +141,7 @@ description: "dtrsm.f –"
      Jeremy Du Croz, Numerical Algorithms Group Ltd.
      Sven Hammarling, Numerical Algorithms Group Ltd.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 182 of file dtrsm.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -30,21 +30,21 @@ description: "MultiTail – browse through several files at once"
 <dd> Read from stdin (can be used only once as there is only 1 stdin).</dd>
 <dt><code>-J</code></dt>
 <dd> Same as <code>-j</code> but add the output to the previous window (so the output is merged).</dd>
-<dt><code>&#8211;mergeall</code></dt>
+<dt><code>--mergeall</code></dt>
 <dd> Merge all of the following files into the same window (see &#8216;&#8211;no-mergeall&#8217;).</dd>
-<dt><code>&#8211;no-mergeall</code></dt>
+<dt><code>--no-mergeall</code></dt>
 <dd> Stop merging all files into one window (see &#8216;&#8211;mergeall&#8217;);</dd>
-<dt><code>&#8211;no-repeat</code></dt>
+<dt><code>--no-repeat</code></dt>
 <dd> When the same line is repeated, it will be suppressed while printing a &quot;Last message repeated x times&quot; message.</dd>
-<dt><code>&#8211;mark-interval x</code></dt>
+<dt><code>--mark-interval x</code></dt>
 <dd> Print every &#8216;x&#8217; seconds a mark-line when nothing else was printed.</dd>
 <dt><code>-q i path</code></dt>
 <dd> Check path for new files with interval &#8216;i&#8217;, all in new windows. One can enter paths here understood by the shell. E.g. &quot;/tmp/*&quot;. Note: do not forget to add quotes around the pathname to prevent the shell from parsing it!</dd>
 <dt><code>-Q i path</code></dt>
 <dd> Like -q: but merge them all in one window.</dd>
-<dt><code>&#8211;new-only</code></dt>
+<dt><code>--new-only</code></dt>
 <dd> For -q/-Q: only create windows for files created after MultiTail was started.</dd>
-<dt><code>&#8211;closeidle x</code></dt>
+<dt><code>--closeidle x</code></dt>
 <dd> Close windows when more then &#8216;x&#8217; seconds no new data was processed.</dd>
 <dt><code>-a x</code></dt>
 <dd> Write the output also to file &#8216;x&#8217; (like &#8216;tee&#8217;) AFTER it was filtered by MultiTail.</dd>
@@ -72,7 +72,7 @@ description: "MultiTail – browse through several files at once"
 <dd> The help.</dd>
 <dt><code>-f</code></dt>
 <dd> Follow the following filename, not the descriptor.</dd>
-<dt><code>&#8211;follow-all</code></dt>
+<dt><code>--follow-all</code></dt>
 <dd> For all files after this switch: follow the following filename, not the descriptor.</dd>
 <dt><code>-fr filter</code></dt>
 <dd> Use the predefined filter(s) from the configfile.</dd>
@@ -162,37 +162,37 @@ description: "MultiTail – browse through several files at once"
 <dd> Do not use colors.</dd>
 <dt><code>-b n</code></dt>
 <dd> Sets the TAB-width.</dd>
-<dt><code>&#8211;config filename</code></dt>
+<dt><code>--config filename</code></dt>
 <dd> Load the configuration from given filename.</dd>
 <dt><code>-x</code></dt>
 <dd> Set xterm-title: %f will be replaced with the last changed file, %h with the hostname, %l with the load of the system, %m with &quot;New mail!&quot; when the current user has new mail, %u with the current effective user, %t timestamp of last changed file, %% with a %</dd>
 <dt><code>-o configfile-item</code></dt>
 <dd> Proces a configurationfile item via the commandline in case you cannot edit the default configfile.</dd>
-<dt><code>&#8211;cont</code></dt>
+<dt><code>--cont</code></dt>
 <dd> Reconnect lines with a &#8221; at the end.</dd>
-<dt><code>&#8211;mark-interval interval</code></dt>
+<dt><code>--mark-interval interval</code></dt>
 <dd> When nothing comes in, print a &#8216;&#8212;mark&#8212;&#8216; line every &#8216;interval&#8217; seconds.</dd>
-<dt><code>&#8211;mark-change</code></dt>
+<dt><code>--mark-change</code></dt>
 <dd> When multiple files are merged an multitail switches between two windows, print a markerline with the filename.</dd>
-<dt><code>&#8211;no-mark-change</code></dt>
+<dt><code>--no-mark-change</code></dt>
 <dd> Do NOT print the markerline when the file changes (overrides the configfile).</dd>
-<dt><code>&#8211;label text</code></dt>
+<dt><code>--label text</code></dt>
 <dd> Put &quot;text&quot; in front of each line. Usefull when merging multiple files and/or commands.</dd>
-<dt><code>&#8211;retry</code></dt>
+<dt><code>--retry</code></dt>
 <dd> Keep trying to open the following file if it is inaccessible.</dd>
-<dt><code>&#8211;retry-all</code></dt>
+<dt><code>--retry-all</code></dt>
 <dd> Like &#8211;retry but for all following files.</dd>
 <dt><code>-cv x</code></dt>
 <dd> Use conversion scheme &#8216;x&#8217; (see multitail.conf).</dd>
-<dt><code>&#8211;basename</code></dt>
+<dt><code>--basename</code></dt>
 <dd> Only display the filename (and not the path) in the statusline.</dd>
 <dt><code>-F file</code></dt>
 <dd> Use &#8216;file&#8217; as configfile (instead of default configfile).</dd>
-<dt><code>&#8211;no-load-global-config</code></dt>
+<dt><code>--no-load-global-config</code></dt>
 <dd> Do NOT load the global configfile.</dd>
-<dt><code>&#8211;beep-interval x</code></dt>
+<dt><code>--beep-interval x</code></dt>
 <dd> Let the terminal beep for every x-th line processed. Press &#8216;i&#8217; in the main menu to see how many times it beeped.</dd>
-<dt><code>&#8211;bi x</code></dt>
+<dt><code>--bi x</code></dt>
 <dd> Like &#8216;&#8211;beep-interval&#8217; but only for current (sub-)window. Statistics on the number of beeps can be found in the statistics for this (sub-)window. Press &#8216;t&#8217; in the main menu.</dd>
 <dt><code>-H</code></dt>
 <dd> Show heartbeat (to keep your sessions alive).</dd>
@@ -214,7 +214,7 @@ description: "MultiTail – browse through several files at once"
 <dd> This creates <code>one</code> window with the contents of /var/log/apache/access_log <code>merged</code> with the contents of /var/log/apache/error_log.</dd>
 <dt><code>multitail -M 0 /var/log/apache/access_log -I /var/log/apache/error_log</code></dt>
 <dd> Same as previous example. This example will store all logged entries in a buffer so that you can later on browse through them (by pressing &#8216; <code>b</code><br/>
-&nbsp;<wbr>&#8216;). </dd>
+&nbsp;&#8216;). </dd>
 </dl>
 <h2>BUGS</h2>
 <p> As this program grew larger and larger over the time with new functionality sometimes added ad-hoc, some bugs may have been introduced. Please notify folkert [at] vanheusden.com if you find any. </p>

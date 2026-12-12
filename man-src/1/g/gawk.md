@@ -25,12 +25,12 @@ description: "gawk – pattern scanning and processing language"
 <p> <i>Gawk</i> accepts the following options. Standard options are listed first, followed by options for <i>gawk</i> extensions, listed alphabetically by short option. </p>
 <dl>
 <dt><code>-f</code><i> program-file</i></dt>
-<dd>  </dd>
+
 <dt><code>--file</code><i> program-file</i></dt>
 <dd> <p> Read the AWK program source from the file <i>program-file</i>, instead of from the first command line argument. Multiple <code>-f</code> (or <code>--file</code>) options may be used. Files read with <code>-f</code> are treated as if they begin with an implicit <code>@namespace &quot;awk&quot;</code> statement. </p>
  </dd>
 <dt><code>-F</code><i> fs</i></dt>
-<dd>  </dd>
+
 <dt><code>--field-separator</code><i> fs</i></dt>
 <dd> <p> Use <i>fs</i> for the input field separator (the value of the <code>FS</code> predefined variable). </p>
  </dd>
@@ -39,17 +39,17 @@ description: "gawk – pattern scanning and processing language"
 <dd> <p> <code>--assign </code><i>var</i><code>=</code><i>val</i> Assign the value <i>val</i> to the variable <i>var</i>, before execution of the program begins. Such variable values are available to the <code>BEGIN</code> rule of an AWK program. </p>
  </dd>
 <dt><code>-b</code></dt>
-<dd>  </dd>
+
 <dt><code>--characters-as-bytes</code></dt>
 <dd> <p> Treat all input data as single-byte characters. In other words, don&#8217;t pay any attention to the locale information when attempting to process strings as multibyte characters. The <code>--posix</code> option overrides this one. </p>
  </dd>
 <dt><code>-c</code></dt>
-<dd>  </dd>
+
 <dt><code>--traditional</code></dt>
 <dd> <p> Run in <i>compatibility</i> mode. In compatibility mode, <i>gawk</i> behaves identically to Brian Kernighan&#8217;s <i>awk</i>; none of the GNU-specific extensions are recognized. See <code>GNU EXTENSIONS</code>, below, for more information. </p>
  </dd>
 <dt><code>-C</code></dt>
-<dd>  </dd>
+
 <dt><code>--copyright</code></dt>
 <dd> <p> Print the short version of the GNU copyright information message on the standard output and exit successfully. </p>
  </dd>
@@ -63,52 +63,52 @@ description: "gawk – pattern scanning and processing language"
 <dd> <p> <code>--debug</code>[<code>=</code><i>file</i>] Enable debugging of AWK programs. By default, the debugger reads commands interactively from the keyboard (standard input). The optional <i>file</i> argument specifies a file with a list of commands for the debugger to execute non-interactively. </p>
  </dd>
 <dt><code>-e </code><i>program-text</i></dt>
-<dd>  </dd>
+
 <dt><code>--source</code><i> program-text</i></dt>
 <dd> <p> Use <i>program-text</i> as AWK program source code. This option allows the easy intermixing of library functions (used via the <code>-f</code> and <code>--include</code> options) with source code entered on the command line. It is intended primarily for medium to large AWK programs used in shell scripts. Each argument supplied via <code>-e</code> is treated as if it begins with an implicit <code>@namespace &quot;awk&quot;</code> statement. </p>
  </dd>
 <dt><code>-E </code><i>file</i></dt>
-<dd>  </dd>
+
 <dt><code>--exec</code><i> file</i></dt>
 <dd> <p> Similar to <code>-f</code>, however, this is option is the last one processed. This should be used with <code>#!</code> scripts, particularly for CGI applications, to avoid passing in options or source code (!) on the command line from a URL. This option disables command-line variable assignments. </p>
  </dd>
 <dt><code>-g</code></dt>
-<dd>  </dd>
+
 <dt><code>--gen-pot</code></dt>
 <dd> <p> Scan and parse the AWK program, and generate a GNU <code>.pot</code> (Portable Object Template) format file on standard output with entries for all localizable strings in the program. The program itself is not executed. See the GNU <i>gettext</i> distribution for more information on <code>.pot</code> files. </p>
  </dd>
 <dt><code>-h</code></dt>
-<dd>  </dd>
+
 <dt><code>--help</code></dt>
 <dd> <p> Print a relatively short summary of the available options on the standard output. (Per the <i>GNU Coding Standards</i>, these options cause an immediate, successful exit.) </p>
  </dd>
 <dt><code>-i </code><i>include-file</i></dt>
-<dd>  </dd>
+
 <dt><code>--include</code><i> include-file</i></dt>
 <dd> <p> Load an awk source library. This searches for the library using the <code>AWKPATH</code> environment variable. If the initial search fails, another attempt will be made after appending the <code>.awk</code> suffix. The file will be loaded only once (i.e., duplicates are eliminated), and the code does not constitute the main program source. Files read with <code>--include</code> are treated as if they begin with an implicit <code>@namespace &quot;awk&quot;</code> statement. </p>
  </dd>
 <dt><code>-l </code><i>lib</i></dt>
-<dd>  </dd>
+
 <dt><code>--load</code><i> lib</i></dt>
 <dd> <p> Load a <i>gawk</i> extension from the shared library <i>lib</i>. This searches for the library using the <code>AWKLIBPATH</code> environment variable. If the initial search fails, another attempt will be made after appending the default shared library suffix for the platform. The library initialization routine is expected to be named <code>dl_load()</code>. </p>
  </dd>
 <dt><code>-L </code>[<i>value</i>] </dt>
-<dd>  </dd>
+
 <dt><code>--lint</code>[<code>=</code><i>value</i>] </dt>
 <dd> <p> Provide warnings about constructs that are dubious or non-portable to other AWK implementations. With an optional argument of <code>fatal</code>, lint warnings become fatal errors. This may be drastic, but its use will certainly encourage the development of cleaner AWK programs. With an optional argument of <code>invalid</code>, only warnings about things that are actually invalid are issued. (This is not fully implemented yet.) With an optional argument of <code>no-ext</code>, warnings about <i>gawk</i> extensions are disabled. </p>
  </dd>
 <dt><code>-M</code></dt>
-<dd>  </dd>
+
 <dt><code>--bignum</code></dt>
 <dd> <p> Force arbitrary precision arithmetic on numbers. This option has no effect if <i>gawk</i> is not compiled to use the GNU MPFR and GMP libraries. (In such a case, <i>gawk</i> issues a warning.) </p>
  </dd>
 <dt><code>-n</code></dt>
-<dd>  </dd>
+
 <dt><code>--non-decimal-data</code></dt>
 <dd> <p> Recognize octal and hexadecimal values in input data. <i>Use this option with great caution!</i> </p>
  </dd>
 <dt><code>-N</code></dt>
-<dd>  </dd>
+
 <dt><code>--use-lc-numeric</code></dt>
 <dd> <p> Force <i>gawk</i> to use the locale&#8217;s decimal point character when parsing input data. Although the POSIX standard requires this behavior, and <i>gawk</i> does so when <code>--posix</code> is in effect, the default is to follow traditional behavior and use a period as the decimal point, even in locales where the period is not the decimal point character. This option overrides the default behavior, without the full draconian strictness of the <code>--posix</code> option. </p>
  </dd>
@@ -117,7 +117,7 @@ description: "gawk – pattern scanning and processing language"
 <dd> <p> <code>--pretty-print</code>[<code>=</code><i>file</i>] Output a pretty printed version of the program to <i>file</i>. If no <i>file</i> is provided, <i>gawk</i> uses a file named <code>awkprof.out</code> in the current directory. This option implies <code>--no-optimize</code>. </p>
  </dd>
 <dt><code>-O</code></dt>
-<dd>  </dd>
+
 <dt><code>--optimize</code></dt>
 <dd> <p> Enable <i>gawk</i>&#8216;s default optimizations upon the internal representation of the program. Currently, this just includes simple constant folding. This option is on by default. </p>
  </dd>
@@ -126,12 +126,12 @@ description: "gawk – pattern scanning and processing language"
 <dd> <p> <code>--profile</code>[<code>=</code><i>prof-file</i>] Start a profiling session, and send the profiling data to <i>prof-file</i>. The default is <code>awkprof.out</code>. The profile contains execution counts of each statement in the program in the left margin and function call counts for each user-defined function. This option implies <code>--no-optimize</code>. </p>
  </dd>
 <dt><code>-P</code></dt>
-<dd>  </dd>
+
 <dt><code>--posix</code></dt>
 <dd> <p> This turns on <i>compatibility</i> mode, with the following additional restrictions: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <code>\x</code> escape sequences are not recognized. </p>
@@ -147,27 +147,27 @@ description: "gawk – pattern scanning and processing language"
  </dd></dl>
 </dl>
 <dt><code>-r</code></dt>
-<dd>  </dd>
+
 <dt><code>--re-interval</code></dt>
 <dd> <p> Enable the use of <i>interval expressions</i> in regular expression matching (see <code>Regular Expressions</code>, below). Interval expressions were not traditionally available in the AWK language. The POSIX standard added them, to make <i>awk</i> and <i>egrep</i> consistent with each other. They are enabled by default, but this option remains for use together with <code>--traditional</code>. </p>
  </dd>
 <dt><code>-s</code></dt>
-<dd>  </dd>
+
 <dt><code>--no-optimize</code></dt>
 <dd> <p> Disable <i>gawk</i>&#8216;s default optimizations upon the internal representation of the program. </p>
  </dd>
 <dt><code>-S</code></dt>
-<dd>  </dd>
+
 <dt><code>--sandbox</code></dt>
 <dd> <p> Run <i>gawk</i> in sandbox mode, disabling the <code>system()</code> function, input redirection with <code>getline</code>, output redirection with <code>print</code> and <code>printf</code>, and loading dynamic extensions. Command execution (through pipelines) is also disabled. This effectively blocks a script from accessing local resources, except for the files specified on the command line. </p>
  </dd>
 <dt><code>-t</code></dt>
-<dd>  </dd>
+
 <dt><code>--lint-old</code></dt>
 <dd> <p> Provide warnings about constructs that are not portable to the original version of UNIX <i>awk</i>. </p>
  </dd>
 <dt><code>-V</code></dt>
-<dd>  </dd>
+
 <dt><code>--version</code></dt>
 <dd> <p> Print version information for this particular copy of <i>gawk</i> on the standard output. This is useful mainly for knowing if the current copy of <i>gawk</i> on your system is up to date with respect to whatever the Free Software Foundation is distributing. This is also useful when reporting bugs. (Per the <i>GNU Coding Standards</i>, these options cause an immediate, successful exit.) </p>
  </dd>
@@ -182,7 +182,7 @@ description: "gawk – pattern scanning and processing language"
 <dd> <p> <code>@include &quot;</code><i>filename</i><code>&quot; <br/>
  @load &quot;</code><i>filename</i><code>&quot; <br/>
  @namespace &quot;</code><i>name</i><code>&quot; <br/>
- </code><i>pattern</i><code><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code>{ </code><i>action statements</i><code> }</code><br/>
+ </code><i>pattern</i><code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>{ </code><i>action statements</i><code> }</code><br/>
  <br/>
  <code>function </code><i>name</i><code>(</code><i>parameter list</i><code>) { </code><i>statements</i><code> }</code> </p>
  </dd></dl>
@@ -289,7 +289,7 @@ description: "gawk – pattern scanning and processing language"
 <dd> <p> The elements of this array provide access to information about the running AWK program. On some systems, there may be elements in the array, <code>&quot;group1&quot;</code> through <code>&quot;group</code><i>n</i><code>&quot;</code> for some <i>n</i>, which is the number of supplementary groups that the process has. Use the <code>in</code> operator to test for these elements. The following elements are guaranteed to be available: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>PROCINFO[&quot;argv&quot;]</code></dt>
 <dd> <p> The command line arguments as received by <i>gawk</i> at the C-language level. The subscripts start from zero. </p>
@@ -313,7 +313,7 @@ description: "gawk – pattern scanning and processing language"
 <dd> <p> A subarray, indexed by the names of all identifiers used in the text of the AWK program. The values indicate what <i>gawk</i> knows about the identifiers after it has finished parsing the program; they are <i>not</i> updated while the program runs. For each identifier, the value of the element is one of the following: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>&quot;array&quot;</code></dt>
 <dd> <p> The identifier is an array. </p>
@@ -344,7 +344,7 @@ description: "gawk – pattern scanning and processing language"
 <dd> <p> A string indicating the platform for which <i>gawk</i> was compiled. It is one of: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>&quot;djgpp&quot;</code>, <code>&quot;mingw&quot;</code></dt>
 <dd> <p> Microsoft Windows, using either DJGPP, or MinGW, respectively. </p>
@@ -420,7 +420,7 @@ description: "gawk – pattern scanning and processing language"
 <dd> <p> The rounding mode to use for arbitrary precision arithmetic on numbers, by default <code>&quot;N&quot;</code> (IEEE-754 roundTiesToEven mode). The accepted values are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>&quot;A&quot;</code> or <code>&quot;a&quot;</code></dt>
 <dd> <p> for rounding away from zero. These are only available if your version of the GNU MPFR library supports rounding away from zero. </p>
@@ -961,16 +961,16 @@ case  value  |  regex   :  statement
 <p> The following special filenames may be used with the <code>|&amp;</code> coprocess operator for creating TCP/IP network connections: </p>
 <dl>
 <dt><code>/inet/tcp/</code><i>lport</i><code>/</code><i>rhost</i><code>/</code><i>rport</i></dt>
-<dd>  </dd>
+
 <dt><code>/inet4/tcp/</code><i>lport</i><code>/</code><i>rhost</i><code>/</code><i>rport</i></dt>
-<dd>  </dd>
+
 <dt><code>/inet6/tcp/</code><i>lport</i><code>/</code><i>rhost</i><code>/</code><i>rport</i></dt>
 <dd> <p> Files for a TCP/IP connection on local port <i>lport</i> to remote host <i>rhost</i> on remote port <i>rport</i>. Use a port of <code>0</code> to have the system pick a port. Use <code>/inet4</code> to force an IPv4 connection, and <code>/inet6</code> to force an IPv6 connection. Plain <code>/inet</code> uses the system default (most likely IPv4). Usable only with the <code>|&amp;</code> two-way I/O operator. </p>
  </dd>
 <dt><code>/inet/udp/</code><i>lport</i><code>/</code><i>rhost</i><code>/</code><i>rport</i></dt>
-<dd>  </dd>
+
 <dt><code>/inet4/udp/</code><i>lport</i><code>/</code><i>rhost</i><code>/</code><i>rport</i></dt>
-<dd>  </dd>
+
 <dt><code>/inet6/udp/</code><i>lport</i><code>/</code><i>rhost</i><code>/</code><i>rport</i></dt>
 <dd> <p> Similar, but use UDP/IP instead of TCP/IP. </p>
  </dd></dl>
@@ -1190,7 +1190,7 @@ case  value  |  regex   :  statement
 <h2>HISTORICAL FEATURES</h2>
 <p> There is one feature of historical AWK implementations that <i>gawk</i> supports: It is possible to call the <code>length()</code> built-in function not only with no argument, but even without parentheses! Thus, </p>
 <dl>
-<dd> <p> <code> a = length <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code># Holy Algol 60, Batman!<br/>
+<dd> <p> <code> a = length <code>&nbsp;&nbsp;&nbsp;&nbsp;</code># Holy Algol 60, Batman!<br/>
  </code> </p>
  </dd></dl>
 <p> is the same as either of </p>

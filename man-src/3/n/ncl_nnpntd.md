@@ -4,6 +4,7 @@ name: "ncl_nnpntd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nnpntd/"
+description: "NNPNTD- Interpolate at a single point in double precision"
 ---
 
 NNPNTD- Interpolate at a single point in double precision

@@ -13,8 +13,7 @@ description: "cdev_init – initialize a cdev structure"
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>the structure to initialize</dd></dl>
+<dd>the structure to initialize</dd></dl>
 <p> <i>fops</i></p>
 <dl>
 <dd>the file_operations for this device</dd></dl>

@@ -11,7 +11,7 @@ description: "fm – control frequency, volume, mute/unmute of FM radio card"
 <p> fm &#8211; control frequency, volume, mute/unmute of FM radio card</p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>fm</code> [ <code>-h</code> ] [ <code>-o</code> ] [ <code>-q</code> ] [ <code>-d</code> <i>device</i> ] [ <code>-t</code> <i>tuner</i> ] [ <code>-T</code> <code>none</code> | <code>forever</code> | <i>time</i> ] <code>on</code> | <code>off</code> | <code>+</code> | <code>&#8211;</code> | <code>freq</code> [ <i>volume</i> ]</dt></dl>
+<dt> <code>fm</code> [ <code>-h</code> ] [ <code>-o</code> ] [ <code>-q</code> ] [ <code>-d</code> <i>device</i> ] [ <code>-t</code> <i>tuner</i> ] [ <code>-T</code> <code>none</code> | <code>forever</code> | <i>time</i> ] <code>on</code> | <code>off</code> | <code>+</code> | <code>--</code> | <code>freq</code> [ <i>volume</i> ]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>fm</code></p>
 <dd>is a program to control the frequency, volume, and mute/unmute state of an FM radio card, using the video4linux interface introduced in 2.1.x series Linux kernels.</dd>
@@ -29,8 +29,7 @@ description: "fm – control frequency, volume, mute/unmute of FM radio card"
 <dd> Sets tuner</i> as the tuner on the selected device to adjust. The default is tuner 0. Most radio devices have only a single tuner.</dd>
 <dt><code>-T none </code>| <code>forever </code>| <i>time</dt>
 <dd> After tuning, sleep for the time specified or forever. Time is specified in seconds by default. A suffix of </i><code>m</code> indicates minutes, <code>h</code> indicates hours, or <code>d</code> indicates days.</dd>
-<dt>
-</dt><dd> The <code>-T</code> option is useful with radio card drivers that only maintain the tuner settings while the tuner&#8217;s file descriptor remains open. Try using this option if running <code>fm</code> ordinarily produces only a single &quot;pop&quot; from your speakers.</dd>
+<dd> The <code>-T</code> option is useful with radio card drivers that only maintain the tuner settings while the tuner&#8217;s file descriptor remains open. Try using this option if running <code>fm</code> ordinarily produces only a single &quot;pop&quot; from your speakers.</dd>
 <dt><code>freq</code></dt>
 <dd> Frequency to tune the radio to, in MHz. For instance, <code>88.9</code> specifies a frequency of 88.9 MHz. AM tuner values are also specified in MHz; for instance, 530 kHz would be specified as <code>.530</code>.</dd>
 <dt><code>on</code></dt>
@@ -41,15 +40,15 @@ description: "fm – control frequency, volume, mute/unmute of FM radio card"
 <dd> Specify the desired volume, in percent. Not all radio devices support volume control.</dd>
 <dt><code>+</code></dt>
 <dd> Increase the current volume.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Decrease the current volume.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> <code>fm</code> reads <i>$HOME</i><code>/.fmrc</code>, if it exists, to obtain default settings. Each line may take one of the following forms:</p>
 <dl>
-<dt><code>VOL</code>&nbsp;<wbr>percent</dt>
+<dt><code>VOL</code>&nbsp;percent</dt>
 <dd> Specifies default volume (default: 12.5%).</dd>
-<dt><code>INCR</code>&nbsp;<wbr>percent</dt>
-<dd> Volume increment used for <code>+</code> and <code>&#8211;</code> options (default: 10%).</dd>
+<dt><code>INCR</code>&nbsp;percent</dt>
+<dd> Volume increment used for <code>+</code> and <code>--</code> options (default: 10%).</dd>
 <dt><code>TIME</code></dt>
 <dd> Default sleep time (default: <code>none</code>).</dd></dl>
 <p> All other lines are ignored.</p>

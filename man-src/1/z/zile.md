@@ -16,15 +16,15 @@ description: "Zile – Zile Is Lossy Emacs"
 <p> Run Zile, the lightweight Emacs clone. </p>
 <p> Initialization options:</p>
 <dl>
-<dt><code>&#8211;no-init-file</code>, <code>-q</code></dt>
+<dt><code>--no-init-file</code>, <code>-q</code></dt>
 <dd> do not load ~/.zile</dd>
-<dt><code>&#8211;funcall</code>, <code>-f</code> FUNC</dt>
+<dt><code>--funcall</code>, <code>-f</code> FUNC</dt>
 <dd> call Zile Lisp function FUNC with no arguments</dd>
-<dt><code>&#8211;load</code>, <code>-l</code> FILE</dt>
+<dt><code>--load</code>, <code>-l</code> FILE</dt>
 <dd> load Zile Lisp FILE using the load function</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help message and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> display version information and exit</dd></dl>
 <p> Action options:</p>
 <dl>

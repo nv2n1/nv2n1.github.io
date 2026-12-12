@@ -4,6 +4,7 @@ name: "struct_snd_enc_real"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_snd_enc_real/"
+description: "struct_snd_enc_real -"
 ---
 
 struct_snd_enc_real -

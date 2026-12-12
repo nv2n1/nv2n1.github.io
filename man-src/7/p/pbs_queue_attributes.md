@@ -55,7 +55,7 @@ description: "pbs_queue_attributes – pbs queue attributes"
 <dd>The minimum amount of each resource which can be requested by a single job in this queue. Format: see resources_max, default value: zero usage. <i></dd>
 <dt>resources_default</i></dt>
 <dd>The list of default resource values which are set as limits for a job residing in this queue and for which the job did not specify a limit. Format: &quot;resources_default.resource_name=value&quot;, see qmgr(1B); default value: none; if not set, the default limit for a job is determined by the first of the following attributes which is set: server&#8217;s resources_default, queue&#8217;s resources_max, server&#8217;s resources_max. If none of these are set, the job will unlimited resource usage. <i></dd>
-<dt>started&nbsp;<wbr></i></dt>
+<dt>started&nbsp;</i></dt>
 <dd>Jobs may be scheduled for execution from this queue. When false, the queue is considered stopped. Advisory to the Scheduler, not enforced by the server. [default value: false, but depends on scheduler interpretation] Format: boolean (see acl_group_enable).</dd></dl>
 </dl>
 <p> The following attributes apply only to execution queues:</p>

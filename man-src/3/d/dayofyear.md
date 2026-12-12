@@ -39,9 +39,9 @@ description: "QuantLib::Date – Concrete date class."
  <i>1-day pre-increment </i><br/>
  <code>Date</code> <code>operator++</code> (int)<br/>
  <i>1-day post-increment </i><br/>
- <code>Date</code> &amp; <code>operator&#8211;</code> ()<br/>
+ <code>Date</code> &amp; <code>operator--</code> ()<br/>
  <i>1-day pre-decrement </i><br/>
- <code>Date</code> <code>operator&#8211;</code> (int)<br/>
+ <code>Date</code> <code>operator--</code> (int)<br/>
  <i>1-day post-decrement </i><br/>
  <code>Date</code> <code>operator+</code> (<code>BigInteger</code> days) const<br/>
  <i>returns a new date incremented by the given number of days </i><br/>

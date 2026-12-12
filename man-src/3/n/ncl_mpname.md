@@ -4,6 +4,7 @@ name: "ncl_mpname"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mpname/"
+description: "MPNAME - Given the area identifier of one of the areas defined by whatever database was last read by one of the EZMAPB routines MPLNAM, MPLNDM, MPLNDR, and..."
 ---
 
 MPNAME - Given the area identifier of one of the areas defined by whatever database was last read by one of the EZMAPB routines MPLNAM, MPLNDM, MPLNDR, and MPLNRI, this function returns the name of the area. 

@@ -4,6 +4,7 @@ name: "snd_soc_dapm_to_codec"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_dapm_to_codec/"
+description: "snd_soc_dapm_to_codec - Casts a DAPM context to the CODEC it is embedded in"
 ---
 
 snd_soc_dapm_to_codec - Casts a DAPM context to the CODEC it is embedded in
@@ -15,7 +16,7 @@ snd_soc_dapm_to_codec - Casts a DAPM context to the CODEC it is embedded in
 <h2>Arguments</h2>
 
 <i>dapm</i>
-<dl><dd></dd><dd>The DAPM context to cast to the CODEC</dd></dl>
+<dl><dd>The DAPM context to cast to the CODEC</dd></dl>
 
 <h2>Description</h2>
 

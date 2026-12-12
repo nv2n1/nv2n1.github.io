@@ -18,7 +18,7 @@ long ptrace(enum __ptrace_request request, pid_t pid,
 <h2>DESCRIPTION</h2>
 <p> The <code>ptrace</code>() system call provides a means by which one process (the &quot;tracer&quot;) may observe and control the execution of another process (the &quot;tracee&quot;), and examine and change the tracee&#8217;s memory and registers. It is primarily used to implement breakpoint debugging and system call tracing. </p>
 <p> A tracee first needs to be attached to the tracer. Attachment and subsequent commands are per thread: in a multithreaded process, every thread can be individually attached to a (potentially different) tracer, or left not attached and thus not debugged. Therefore, &quot;tracee&quot; always means &quot;(one) thread&quot;, never &quot;a (possibly multithreaded) process&quot;. Ptrace commands are always sent to a specific tracee using a call of the form </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ptrace(PTRACE_foo, pid, &#8230;) </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;ptrace(PTRACE_foo, pid, &#8230;) </p>
 <p> where <i>pid</i> is the thread ID of the corresponding Linux thread. </p>
 <p> (Note that in this page, a &quot;multithreaded process&quot; means a thread group consisting of threads created using the <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) <code>CLONE_THREAD</code> flag.) </p>
 <p> A process can initiate a trace by calling <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) and having the resulting child do a <code>PTRACE_TRACEME</code>, followed (typically) by an <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2). Alternatively, one process may commence tracing another process using <code>PTRACE_ATTACH</code> or <code>PTRACE_SEIZE</code>. </p>
@@ -29,8 +29,7 @@ long ptrace(enum __ptrace_request request, pid_t pid,
 <dl>
 <dt><code>PTRACE_TRACEME</code></dt>
 <dd> Indicate that this process is to be traced by its parent. A process probably shouldn&#8217;t make this request if its parent isn&#8217;t expecting to trace it. (<i>pid</i>, <i>addr</i>, and <i>data</i> are ignored.)</dd>
-<dt>
-</dt><dd> The <code>PTRACE_TRACEME</code> request is used only by the tracee; the remaining requests are used only by the tracer. In the following requests, <i>pid</i> specifies the thread ID of the tracee to be acted on. For requests other than <code>PTRACE_ATTACH</code>, <code>PTRACE_SEIZE</code>, <code>PTRACE_INTERRUPT</code>, and <code>PTRACE_KILL</code>, the tracee must be stopped.</dd>
+<dd> The <code>PTRACE_TRACEME</code> request is used only by the tracee; the remaining requests are used only by the tracer. In the following requests, <i>pid</i> specifies the thread ID of the tracee to be acted on. For requests other than <code>PTRACE_ATTACH</code>, <code>PTRACE_SEIZE</code>, <code>PTRACE_INTERRUPT</code>, and <code>PTRACE_KILL</code>, the tracee must be stopped.</dd>
 <dt><code>PTRACE_PEEKTEXT</code>, <code>PTRACE_PEEKDATA</code></dt>
 <dd> Read a word at the address <i>addr</i> in the tracee&#8217;s memory, returning the word as the result of the <code>ptrace</code>() call. Linux does not have separate text and data address spaces, so these two requests are currently equivalent. (<i>data</i> is ignored; but see NOTES.)</dd>
 <dt><code>PTRACE_PEEKUSER</code></dt>
@@ -54,13 +53,12 @@ long ptrace(enum __ptrace_request request, pid_t pid,
 <dt><code>PTRACE_PEEKSIGINFO</code> (since Linux 3.10)</dt>
 <dd> Retrieve <i>siginfo_t</i> structures without removing signals from a queue. <i>addr</i> points to a <i>ptrace_peeksiginfo_args</i> structure that specifies the ordinal position from which copying of signals should start, and the number of signals to copy. <i>siginfo_t</i> structures are copied into the buffer pointed to by <i>data</i>. The return value contains the number of copied signals (zero indicates that there is no signal corresponding to the specified ordinal position). Within the returned <i>siginfo</i> structures, the <i>si_code</i> field includes information (<code>__SI_CHLD</code>, <code>__SI_FAULT</code>, etc.) that are not otherwise exposed to user space.</dd></dl>
 <p> struct ptrace_peeksiginfo_args {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u64 off;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Ordinal position in queue at which<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;to start copying signals&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u32 flags;&nbsp;<wbr>&nbsp;/*&nbsp;PTRACE_PEEKSIGINFO_SHARED or 0&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;s32 nr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of signals to copy&nbsp;*/ };</p>
+&nbsp;&nbsp;&nbsp;&nbsp;u64 off;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Ordinal position in queue at which<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to start copying signals&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;u32 flags;&nbsp;&nbsp;/*&nbsp;PTRACE_PEEKSIGINFO_SHARED or 0&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;s32 nr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of signals to copy&nbsp;*/ };</p>
 <dl>
-<dt>
-</dt><dd> Currently, there is only one flag, <code>PTRACE_PEEKSIGINFO_SHARED</code>, for dumping signals from the process-wide signal queue. If this flag is not set, signals are read from the per-thread queue of the specified thread.</dd>
+<dd> Currently, there is only one flag, <code>PTRACE_PEEKSIGINFO_SHARED</code>, for dumping signals from the process-wide signal queue. If this flag is not set, signals are read from the per-thread queue of the specified thread.</dd>
 <dt><code>PTRACE_GETSIGMASK</code> (since Linux 3.11)</dt>
 <dd> Place a copy of the mask of blocked signals (see <code><a href="/docs/linux/man/2-sigprocmask/">sigprocmask</a></code>(2)) in the buffer pointed to by <i>data</i>, which should be a pointer to a buffer of type <i>sigset_t</i>. The <i>addr</i> argument contains the size of the buffer pointed to by <i>data</i> (i.e., <i>sizeof(sigset_t)</i>).</dd>
 <dt><code>PTRACE_SETSIGMASK</code> (since Linux 3.11)</dt>
@@ -73,73 +71,57 @@ long ptrace(enum __ptrace_request request, pid_t pid,
 <dd> Send a <code>SIGKILL</code> signal to the tracee if the tracer exits. This option is useful for ptrace jailers that want to ensure that tracees can never escape the tracer&#8217;s control.</dd>
 <dt><code>PTRACE_O_TRACECLONE</code> (since Linux 2.5.46)</dt>
 <dd> Stop the tracee at the next <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) and automatically start tracing the newly cloned process, which will start with a <code>SIGSTOP</code>, or <code>PTRACE_EVENT_STOP</code> if <code>PTRACE_SEIZE</code> was used. A <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) by the tracer will return a <i>status</i> value such that</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   status&gt;&gt;8 == (SIGTRAP | (PTRACE_EVENT_CLONE&lt;&lt;8))
 </pre>
-</dd><dt>
-</dt><dd> The PID of the new process can be retrieved with <code>PTRACE_GETEVENTMSG</code>.</dd>
-<dt>
-</dt><dd> This option may not catch <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) calls in all cases. If the tracee calls <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) with the <code>CLONE_VFORK</code> flag, <code>PTRACE_EVENT_VFORK</code> will be delivered instead if <code>PTRACE_O_TRACEVFORK</code> is set; otherwise if the tracee calls <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) with the exit signal set to <code>SIGCHLD</code>, <code>PTRACE_EVENT_FORK</code> will be delivered if <code>PTRACE_O_TRACEFORK</code> is set.</dd>
+</dd><dd> The PID of the new process can be retrieved with <code>PTRACE_GETEVENTMSG</code>.</dd>
+<dd> This option may not catch <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) calls in all cases. If the tracee calls <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) with the <code>CLONE_VFORK</code> flag, <code>PTRACE_EVENT_VFORK</code> will be delivered instead if <code>PTRACE_O_TRACEVFORK</code> is set; otherwise if the tracee calls <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) with the exit signal set to <code>SIGCHLD</code>, <code>PTRACE_EVENT_FORK</code> will be delivered if <code>PTRACE_O_TRACEFORK</code> is set.</dd>
 <dt><code>PTRACE_O_TRACEEXEC</code> (since Linux 2.5.46)</dt>
 <dd> Stop the tracee at the next <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2). A <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) by the tracer will return a <i>status</i> value such that</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   status&gt;&gt;8 == (SIGTRAP | (PTRACE_EVENT_EXEC&lt;&lt;8))
 </pre>
-</dd><dt>
-</dt><dd> If the execing thread is not a thread group leader, the thread ID is reset to thread group leader&#8217;s ID before this stop. Since Linux 3.0, the former thread ID can be retrieved with <code>PTRACE_GETEVENTMSG</code>.</dd>
+</dd><dd> If the execing thread is not a thread group leader, the thread ID is reset to thread group leader&#8217;s ID before this stop. Since Linux 3.0, the former thread ID can be retrieved with <code>PTRACE_GETEVENTMSG</code>.</dd>
 <dt><code>PTRACE_O_TRACEEXIT</code> (since Linux 2.5.60)</dt>
 <dd> Stop the tracee at exit. A <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) by the tracer will return a <i>status</i> value such that</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   status&gt;&gt;8 == (SIGTRAP | (PTRACE_EVENT_EXIT&lt;&lt;8))
 </pre>
-</dd><dt>
-</dt><dd> The tracee&#8217;s exit status can be retrieved with <code>PTRACE_GETEVENTMSG</code>.</dd>
-<dt>
-</dt><dd> The tracee is stopped early during process exit, when registers are still available, allowing the tracer to see where the exit occurred, whereas the normal exit notification is done after the process is finished exiting. Even though context is available, the tracer cannot prevent the exit from happening at this point.</dd>
+</dd><dd> The tracee&#8217;s exit status can be retrieved with <code>PTRACE_GETEVENTMSG</code>.</dd>
+<dd> The tracee is stopped early during process exit, when registers are still available, allowing the tracer to see where the exit occurred, whereas the normal exit notification is done after the process is finished exiting. Even though context is available, the tracer cannot prevent the exit from happening at this point.</dd>
 <dt><code>PTRACE_O_TRACEFORK</code> (since Linux 2.5.46)</dt>
 <dd> Stop the tracee at the next <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) and automatically start tracing the newly forked process, which will start with a <code>SIGSTOP</code>, or <code>PTRACE_EVENT_STOP</code> if <code>PTRACE_SEIZE</code> was used. A <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) by the tracer will return a <i>status</i> value such that</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   status&gt;&gt;8 == (SIGTRAP | (PTRACE_EVENT_FORK&lt;&lt;8))
 </pre>
-</dd><dt>
-</dt><dd> The PID of the new process can be retrieved with <code>PTRACE_GETEVENTMSG</code>.</dd>
+</dd><dd> The PID of the new process can be retrieved with <code>PTRACE_GETEVENTMSG</code>.</dd>
 <dt><code>PTRACE_O_TRACESYSGOOD</code> (since Linux 2.4.6)</dt>
 <dd> When delivering system call traps, set bit 7 in the signal number (i.e., deliver <i>SIGTRAP|0x80</i>). This makes it easy for the tracer to distinguish normal traps from those caused by a system call.</dd>
 <dt><code>PTRACE_O_TRACEVFORK</code> (since Linux 2.5.46)</dt>
 <dd> Stop the tracee at the next <code><a href="/docs/linux/man/2-vfork/">vfork</a></code>(2) and automatically start tracing the newly vforked process, which will start with a <code>SIGSTOP</code>, or <code>PTRACE_EVENT_STOP</code> if <code>PTRACE_SEIZE</code> was used. A <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) by the tracer will return a <i>status</i> value such that</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   status&gt;&gt;8 == (SIGTRAP | (PTRACE_EVENT_VFORK&lt;&lt;8))
 </pre>
-</dd><dt>
-</dt><dd> The PID of the new process can be retrieved with <code>PTRACE_GETEVENTMSG</code>.</dd>
+</dd><dd> The PID of the new process can be retrieved with <code>PTRACE_GETEVENTMSG</code>.</dd>
 <dt><code>PTRACE_O_TRACEVFORKDONE</code> (since Linux 2.5.60)</dt>
 <dd> Stop the tracee at the completion of the next <code><a href="/docs/linux/man/2-vfork/">vfork</a></code>(2). A <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) by the tracer will return a <i>status</i> value such that</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   status&gt;&gt;8 == (SIGTRAP | (PTRACE_EVENT_VFORK_DONE&lt;&lt;8))
 </pre>
-</dd><dt>
-</dt><dd> The PID of the new process can (since Linux 2.6.18) be retrieved with <code>PTRACE_GETEVENTMSG</code>.</dd>
+</dd><dd> The PID of the new process can (since Linux 2.6.18) be retrieved with <code>PTRACE_GETEVENTMSG</code>.</dd>
 <dt><code>PTRACE_O_TRACESECCOMP</code> (since Linux 3.5)</dt>
 <dd> Stop the tracee when a <code><a href="/docs/linux/man/2-seccomp/">seccomp</a></code>(2) <code>SECCOMP_RET_TRACE</code> rule is triggered. A <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) by the tracer will return a <i>status</i> value such that</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   status&gt;&gt;8 == (SIGTRAP | (PTRACE_EVENT_SECCOMP&lt;&lt;8))
 </pre>
-</dd><dt>
-</dt><dd> While this triggers a <code>PTRACE_EVENT</code> stop, it is similar to a syscall-enter-stop. For details, see the note on <code>PTRACE_EVENT_SECCOMP</code> below. The seccomp event message data (from the <code>SECCOMP_RET_DATA</code> portion of the seccomp filter rule) can be retrieved with <code>PTRACE_GETEVENTMSG</code>.</dd>
+</dd><dd> While this triggers a <code>PTRACE_EVENT</code> stop, it is similar to a syscall-enter-stop. For details, see the note on <code>PTRACE_EVENT_SECCOMP</code> below. The seccomp event message data (from the <code>SECCOMP_RET_DATA</code> portion of the seccomp filter rule) can be retrieved with <code>PTRACE_GETEVENTMSG</code>.</dd>
 <dt><code>PTRACE_O_SUSPEND_SECCOMP</code> (since Linux 4.3)</dt>
 <dd> Suspend the tracee&#8217;s seccomp protections. This applies regardless of mode, and can be used when the tracee has not yet installed seccomp filters. That is, a valid use case is to suspend a tracee&#8217;s seccomp protections before they are installed by the tracee, let the tracee install the filters, and then clear this flag when the filters should be resumed. Setting this option requires that the tracer have the <code>CAP_SYS_ADMIN</code> capability, not have any seccomp protections installed, and not have <code>PTRACE_O_SUSPEND_SECCOMP</code> set on itself.</dd></dl>
 </dl>
@@ -157,30 +139,22 @@ long ptrace(enum __ptrace_request request, pid_t pid,
 <dd> Restart the stopped tracee, but prevent it from executing. The resulting state of the tracee is similar to a process which has been stopped by a <code>SIGSTOP</code> (or other stopping signal). See the &quot;group-stop&quot; subsection for additional information. <code>PTRACE_LISTEN</code> works only on tracees attached by <code>PTRACE_SEIZE</code>.</dd>
 <dt><code>PTRACE_KILL</code></dt>
 <dd> Send the tracee a <code>SIGKILL</code> to terminate it. (<i>addr</i> and <i>data</i> are ignored.)</dd>
-<dt>
-</dt><dd> <i>This operation is deprecated; do not use it!</i> Instead, send a <code>SIGKILL</code> directly using <code><a href="/docs/linux/man/2-kill/">kill</a></code>(2) or <code><a href="/docs/linux/man/2-tgkill/">tgkill</a></code>(2). The problem with <code>PTRACE_KILL</code> is that it requires the tracee to be in signal-delivery-stop, otherwise it may not work (i.e., may complete successfully but won&#8217;t kill the tracee). By contrast, sending a <code>SIGKILL</code> directly has no such limitation.</dd>
+<dd> <i>This operation is deprecated; do not use it!</i> Instead, send a <code>SIGKILL</code> directly using <code><a href="/docs/linux/man/2-kill/">kill</a></code>(2) or <code><a href="/docs/linux/man/2-tgkill/">tgkill</a></code>(2). The problem with <code>PTRACE_KILL</code> is that it requires the tracee to be in signal-delivery-stop, otherwise it may not work (i.e., may complete successfully but won&#8217;t kill the tracee). By contrast, sending a <code>SIGKILL</code> directly has no such limitation.</dd>
 <dt><code>PTRACE_INTERRUPT</code> (since Linux 3.4)</dt>
 <dd> Stop a tracee. If the tracee is running or sleeping in kernel space and <code>PTRACE_SYSCALL</code> is in effect, the system call is interrupted and syscall-exit-stop is reported. (The interrupted system call is restarted when the tracee is restarted.) If the tracee was already stopped by a signal and <code>PTRACE_LISTEN</code> was sent to it, the tracee stops with <code>PTRACE_EVENT_STOP</code> and <i>WSTOPSIG(status)</i> returns the stop signal. If any other ptrace-stop is generated at the same time (for example, if a signal is sent to the tracee), this ptrace-stop happens. If none of the above applies (for example, if the tracee is running in user space), it stops with <code>PTRACE_EVENT_STOP</code> with <i>WSTOPSIG(status)</i> == <code>SIGTRAP</code>. <code>PTRACE_INTERRUPT</code> only works on tracees attached by <code>PTRACE_SEIZE</code>.</dd>
 <dt><code>PTRACE_ATTACH</code></dt>
 <dd> Attach to the process specified in <i>pid</i>, making it a tracee of the calling process. The tracee is sent a <code>SIGSTOP</code>, but will not necessarily have stopped by the completion of this call; use <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) to wait for the tracee to stop. See the &quot;Attaching and detaching&quot; subsection for additional information. (<i>addr</i> and <i>data</i> are ignored.)</dd>
-<dt>
-</dt><dd> Permission to perform a <code>PTRACE_ATTACH</code> is governed by a ptrace access mode <code>PTRACE_MODE_ATTACH_REALCREDS</code> check; see below.</dd>
+<dd> Permission to perform a <code>PTRACE_ATTACH</code> is governed by a ptrace access mode <code>PTRACE_MODE_ATTACH_REALCREDS</code> check; see below.</dd>
 <dt><code>PTRACE_SEIZE</code> (since Linux 3.4)</dt>
 <dd> Attach to the process specified in <i>pid</i>, making it a tracee of the calling process. Unlike <code>PTRACE_ATTACH</code>, <code>PTRACE_SEIZE</code> does not stop the process. Group-stops are reported as <code>PTRACE_EVENT_STOP</code> and <i>WSTOPSIG(status)</i> returns the stop signal. Automatically attached children stop with <code>PTRACE_EVENT_STOP</code> and <i>WSTOPSIG(status)</i> returns <code>SIGTRAP</code> instead of having <code>SIGSTOP</code> signal delivered to them. <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2) does not deliver an extra <code>SIGTRAP</code>. Only a <code>PTRACE_SEIZE</code>d process can accept <code>PTRACE_INTERRUPT</code> and <code>PTRACE_LISTEN</code> commands. The &quot;seized&quot; behavior just described is inherited by children that are automatically attached using <code>PTRACE_O_TRACEFORK</code>, <code>PTRACE_O_TRACEVFORK</code>, and <code>PTRACE_O_TRACECLONE</code>. <i>addr</i> must be zero. <i>data</i> contains a bit mask of ptrace options to activate immediately.</dd>
-<dt>
-</dt><dd> Permission to perform a <code>PTRACE_SEIZE</code> is governed by a ptrace access mode <code>PTRACE_MODE_ATTACH_REALCREDS</code> check; see below.</dd>
+<dd> Permission to perform a <code>PTRACE_SEIZE</code> is governed by a ptrace access mode <code>PTRACE_MODE_ATTACH_REALCREDS</code> check; see below.</dd>
 <dt><code>PTRACE_SECCOMP_GET_FILTER</code> (since Linux 4.4)</dt>
 <dd> This operation allows the tracer to dump the tracee&#8217;s classic BPF filters.</dd>
-<dt>
-</dt><dd> <i>addr</i> is an integer specifying the index of the filter to be dumped. The most recently installed filter has the index 0. If <i>addr</i> is greater than the number of installed filters, the operation fails with the error <code>ENOENT</code>.</dd>
-<dt>
-</dt><dd> <i>data</i> is either a pointer to a <i>struct sock_filter</i> array that is large enough to store the BPF program, or NULL if the program is not to be stored.</dd>
-<dt>
-</dt><dd> Upon success, the return value is the number of instructions in the BPF program. If <i>data</i> was NULL, then this return value can be used to correctly size the <i>struct sock_filter</i> array passed in a subsequent call.</dd>
-<dt>
-</dt><dd> This operation fails with the error <code>EACCES</code> if the caller does not have the <code>CAP_SYS_ADMIN</code> capability or if the caller is in strict or filter seccomp mode. If the filter referred to by <i>addr</i> is not a classic BPF filter, the operation fails with the error <code>EMEDIUMTYPE</code>.</dd>
-<dt>
-</dt><dd> This operation is available if the kernel was configured with both the <code>CONFIG_SECCOMP_FILTER</code> and the <code>CONFIG_CHECKPOINT_RESTORE</code> options.</dd>
+<dd> <i>addr</i> is an integer specifying the index of the filter to be dumped. The most recently installed filter has the index 0. If <i>addr</i> is greater than the number of installed filters, the operation fails with the error <code>ENOENT</code>.</dd>
+<dd> <i>data</i> is either a pointer to a <i>struct sock_filter</i> array that is large enough to store the BPF program, or NULL if the program is not to be stored.</dd>
+<dd> Upon success, the return value is the number of instructions in the BPF program. If <i>data</i> was NULL, then this return value can be used to correctly size the <i>struct sock_filter</i> array passed in a subsequent call.</dd>
+<dd> This operation fails with the error <code>EACCES</code> if the caller does not have the <code>CAP_SYS_ADMIN</code> capability or if the caller is in strict or filter seccomp mode. If the filter referred to by <i>addr</i> is not a classic BPF filter, the operation fails with the error <code>EMEDIUMTYPE</code>.</dd>
+<dd> This operation is available if the kernel was configured with both the <code>CONFIG_SECCOMP_FILTER</code> and the <code>CONFIG_CHECKPOINT_RESTORE</code> options.</dd>
 <dt><code>PTRACE_DETACH</code></dt>
 <dd> Restart the stopped tracee as for <code>PTRACE_CONT</code>, but first detach from it. Under Linux, a tracee can be detached in this way regardless of which method was used to initiate tracing. (<i>addr</i> is ignored.)</dd>
 <dt><code>PTRACE_GET_THREAD_AREA</code> (since Linux 2.6.0)</dt>
@@ -189,38 +163,34 @@ long ptrace(enum __ptrace_request request, pid_t pid,
 <dd> This operation performs a similar task to <code><a href="/docs/linux/man/2-set_thread_area/">set_thread_area</a></code>(2). It sets the TLS entry in the GDT whose index is given in <i>addr</i>, assigning it the data supplied in the <i>struct user_desc</i> pointed to by <i>data</i>. (By contrast with <code><a href="/docs/linux/man/2-set_thread_area/">set_thread_area</a></code>(2), the <i>entry_number</i> of the <i>struct user_desc</i> is ignored; in other words, this ptrace operation can&#8217;t be used to allocate a free TLS entry.)</dd>
 <dt><code>PTRACE_GET_SYSCALL_INFO</code> (since Linux 5.3)</dt>
 <dd> Retrieve information about the system call that caused the stop. The information is placed into the buffer pointed by the <i>data</i> argument, which should be a pointer to a buffer of type <i>struct ptrace_syscall_info</i>. The <i>addr</i> argument contains the size of the buffer pointed to by the <i>data</i> argument (i.e., <i>sizeof(struct ptrace_syscall_info)</i>). The return value contains the number of bytes available to be written by the kernel. If the size of the data to be written by the kernel exceeds the size specified by the <i>addr</i> argument, the output data is truncated.</dd>
-<dt>
-</dt><dd> The <i>ptrace_syscall_info</i> structure contains the following fields:</dd>
-<dt>
-</dt><dd> struct ptrace_syscal_info {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u8 op;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Type of system call stop&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 arch;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;AUDIT_ARCH_*&nbsp;value;&nbsp;see&nbsp;<a href="/docs/linux/man/2-seccomp/">seccomp</a>(2)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 instruction_pointer;&nbsp;/*&nbsp;CPU instruction pointer&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 stack_pointer;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;CPU stack pointer&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;union&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct&nbsp;{&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;op&nbsp;==&nbsp;PTRACE_SYSCALL_INFO_ENTRY&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 nr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;System call number&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 args[6];&nbsp;<wbr>&nbsp;/*&nbsp;System call arguments&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;entry;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct&nbsp;{&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;op&nbsp;==&nbsp;PTRACE_SYSCALL_INFO_EXIT&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__s64 rval;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;System call return value&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u8 is_error;&nbsp;<wbr>&nbsp;/*&nbsp;System call error flag;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Boolean: does rval contain<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;an error value&nbsp;(-ERRCODE)&nbsp;or<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;a nonerror return value?&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;exit;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct&nbsp;{&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;op&nbsp;==&nbsp;PTRACE_SYSCALL_INFO_SECCOMP&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 nr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;System call number&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u64 args[6];&nbsp;<wbr>&nbsp;/*&nbsp;System call arguments&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 ret_data;&nbsp;/*&nbsp;SECCOMP_RET_DATA portion<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;of SECCOMP_RET_TRACE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return value&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;seccomp;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}; };</dd>
-<dt>
-</dt><dd> The <i>op</i>, <i>arch</i>, <i>instruction_pointer</i>, and <i>stack_pointer</i> fields are defined for all kinds of ptrace system call stops. The rest of the structure is a union; one should read only those fields that are meaningful for the kind of system call stop specified by the <i>op</i> field.</dd>
-<dt>
-</dt><dd> The <i>op</i> field has one of the following values (defined in <i>&lt;linux/ptrace.h&gt;)</i> indicating what type of stop occurred and which part of the union is filled:</dd>
+<dd> The <i>ptrace_syscall_info</i> structure contains the following fields:</dd>
+<dd> struct ptrace_syscal_info {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u8 op;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Type of system call stop&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 arch;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;AUDIT_ARCH_*&nbsp;value;&nbsp;see&nbsp;<a href="/docs/linux/man/2-seccomp/">seccomp</a>(2)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 instruction_pointer;&nbsp;/*&nbsp;CPU instruction pointer&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u64 stack_pointer;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;CPU stack pointer&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;union&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;op&nbsp;==&nbsp;PTRACE_SYSCALL_INFO_ENTRY&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u64 nr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;System call number&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u64 args[6];&nbsp;&nbsp;/*&nbsp;System call arguments&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;entry;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;op&nbsp;==&nbsp;PTRACE_SYSCALL_INFO_EXIT&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__s64 rval;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;System call return value&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u8 is_error;&nbsp;&nbsp;/*&nbsp;System call error flag;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Boolean: does rval contain<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;an error value&nbsp;(-ERRCODE)&nbsp;or<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a nonerror return value?&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;exit;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;op&nbsp;==&nbsp;PTRACE_SYSCALL_INFO_SECCOMP&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u64 nr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;System call number&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u64 args[6];&nbsp;&nbsp;/*&nbsp;System call arguments&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__u32 ret_data;&nbsp;/*&nbsp;SECCOMP_RET_DATA portion<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of SECCOMP_RET_TRACE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return value&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;seccomp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}; };</dd>
+<dd> The <i>op</i>, <i>arch</i>, <i>instruction_pointer</i>, and <i>stack_pointer</i> fields are defined for all kinds of ptrace system call stops. The rest of the structure is a union; one should read only those fields that are meaningful for the kind of system call stop specified by the <i>op</i> field.</dd>
+<dd> The <i>op</i> field has one of the following values (defined in <i>&lt;linux/ptrace.h&gt;)</i> indicating what type of stop occurred and which part of the union is filled:</dd>
 <dl>
 <dl>
 <dt><code>PTRACE_SYSCALL_INFO_ENTRY</code></dt>
@@ -247,28 +217,28 @@ long ptrace(enum __ptrace_request request, pid_t pid,
 <p> There are many kinds of states when the tracee is stopped, and in ptrace discussions they are often conflated. Therefore, it is important to use precise terms. </p>
 <p> In this manual page, any stopped state in which the tracee is ready to accept ptrace commands from the tracer is called <i>ptrace-stop</i>. Ptrace-stops can be further subdivided into <i>signal-delivery-stop</i>, <i>group-stop</i>, <i>syscall-stop</i>, <i>PTRACE_EVENT stops</i>, and so on. These stopped states are described in detail below. </p>
 <p> When the running tracee enters ptrace-stop, it notifies its tracer using <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) (or one of the other &quot;wait&quot; system calls). Most of this manual page assumes that the tracer waits with: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid&nbsp;=&nbsp;waitpid(pid_or_minus_1,&nbsp;&amp;status,&nbsp;__WALL); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;pid&nbsp;=&nbsp;waitpid(pid_or_minus_1,&nbsp;&amp;status,&nbsp;__WALL); </p>
 <p> Ptrace-stopped tracees are reported as returns with <i>pid</i> greater than 0 and <i>WIFSTOPPED(status)</i> true. </p>
 <p> The <code>__WALL</code> flag does not include the <code>WSTOPPED</code> and <code>WEXITED</code> flags, but implies their functionality. </p>
 <p> Setting the <code>WCONTINUED</code> flag when calling <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) is not recommended: the &quot;continued&quot; state is per-process and consuming it can confuse the real parent of the tracee. </p>
 <p> Use of the <code>WNOHANG</code> flag may cause <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) to return 0 (&quot;no wait results available yet&quot;) even if the tracer knows there should be a notification. Example: </p>
 <p> errno = 0; ptrace(PTRACE_CONT, pid, 0L, 0L); if (errno == ESRCH) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;tracee is dead&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;r&nbsp;=&nbsp;waitpid(tracee,&nbsp;&amp;status,&nbsp;__WALL | WNOHANG);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;r can still be 0 here!&nbsp;*/ } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;tracee is dead&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;r&nbsp;=&nbsp;waitpid(tracee,&nbsp;&amp;status,&nbsp;__WALL | WNOHANG);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;r can still be 0 here!&nbsp;*/ } </p>
 <p> The following kinds of ptrace-stops exist: signal-delivery-stops, group-stops, <code>PTRACE_EVENT</code> stops, syscall-stops. They all are reported by <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) with <i>WIFSTOPPED(status)</i> true. They may be differentiated by examining the value <i>status&gt;&gt;8</i>, and if there is ambiguity in that value, by querying <code>PTRACE_GETSIGINFO</code>. (Note: the <i>WSTOPSIG(status)</i> macro can&#8217;t be used to perform this examination, because it returns the value <i>(status&gt;&gt;8)&nbsp;&amp;&nbsp;0xff</i>.)</p>
 <h3>Signal-delivery-stop</h3>
 <p> When a (possibly multithreaded) process receives any signal except <code>SIGKILL</code>, the kernel selects an arbitrary thread which handles the signal. (If the signal is generated with <code><a href="/docs/linux/man/2-tgkill/">tgkill</a></code>(2), the target thread can be explicitly selected by the caller.) If the selected thread is traced, it enters signal-delivery-stop. At this point, the signal is not yet delivered to the process, and can be suppressed by the tracer. If the tracer doesn&#8217;t suppress the signal, it passes the signal to the tracee in the next ptrace restart request. This second step of signal delivery is called <i>signal injection</i> in this manual page. Note that if the signal is blocked, signal-delivery-stop doesn&#8217;t happen until the signal is unblocked, with the usual exception that <code>SIGSTOP</code> can&#8217;t be blocked. </p>
 <p> Signal-delivery-stop is observed by the tracer as <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) returning with <i>WIFSTOPPED(status)</i> true, with the signal returned by <i>WSTOPSIG(status)</i>. If the signal is <code>SIGTRAP</code>, this may be a different kind of ptrace-stop; see the &quot;Syscall-stops&quot; and &quot;execve&quot; sections below for details. If <i>WSTOPSIG(status)</i> returns a stopping signal, this may be a group-stop; see below.</p>
 <h3>Signal injection and suppression</h3>
 <p> After signal-delivery-stop is observed by the tracer, the tracer should restart the tracee with the call </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ptrace(PTRACE_restart, pid, 0, sig) </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;ptrace(PTRACE_restart, pid, 0, sig) </p>
 <p> where <code>PTRACE_restart</code> is one of the restarting ptrace requests. If <i>sig</i> is 0, then a signal is not delivered. Otherwise, the signal <i>sig</i> is delivered. This operation is called <i>signal injection</i> in this manual page, to distinguish it from signal-delivery-stop. </p>
 <p> The <i>sig</i> value may be different from the <i>WSTOPSIG(status)</i> value: the tracer can cause a different signal to be injected. </p>
 <p> Note that a suppressed signal still causes system calls to return prematurely. In this case, system calls will be restarted: the tracer will observe the tracee to reexecute the interrupted system call (or <code><a href="/docs/linux/man/2-restart_syscall/">restart_syscall</a></code>(2) system call for a few system calls which use a different mechanism for restarting) if the tracer uses <code>PTRACE_SYSCALL</code>. Even system calls (such as <code><a href="/docs/linux/man/2-poll/">poll</a></code>(2)) which are not restartable after signal are restarted after signal is suppressed; however, kernel bugs exist which cause some system calls to fail with <code>EINTR</code> even though no observable signal is injected to the tracee. </p>
 <p> Restarting ptrace commands issued in ptrace-stops other than signal-delivery-stop are not guaranteed to inject a signal, even if <i>sig</i> is nonzero. No error is reported; a nonzero <i>sig</i> may simply be ignored. Ptrace users should not try to &quot;create a new signal&quot; this way: use <code><a href="/docs/linux/man/2-tgkill/">tgkill</a></code>(2) instead. </p>
 <p> The fact that signal injection requests may be ignored when restarting the tracee after ptrace stops that are not signal-delivery-stops is a cause of confusion among ptrace users. One typical scenario is that the tracer observes group-stop, mistakes it for signal-delivery-stop, restarts the tracee with </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ptrace(PTRACE_restart, pid, 0, stopsig) </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;ptrace(PTRACE_restart, pid, 0, stopsig) </p>
 <p> with the intention of injecting <i>stopsig</i>, but <i>stopsig</i> gets ignored and the tracee continues to run. </p>
 <p> The <code>SIGCONT</code> signal has a side effect of waking up (all threads of) a group-stopped process. This side effect happens before signal-delivery-stop. The tracer can&#8217;t suppress this side effect (it can only suppress signal injection, which only causes the <code>SIGCONT</code> handler to not be executed in the tracee, if such a handler is installed). In fact, waking up from group-stop may be followed by signal-delivery-stop for signal(s) <i>other than</i> <code>SIGCONT</code>, if they were pending when <code>SIGCONT</code> was delivered. In other words, <code>SIGCONT</code> may be not the first signal observed by the tracee after it was sent. </p>
 <p> Stopping signals cause (all threads of) a process to enter group-stop. This side effect happens after signal injection, and therefore can be suppressed by the tracer. </p>
@@ -277,7 +247,7 @@ long ptrace(enum __ptrace_request request, pid_t pid,
 <h3>Group-stop</h3>
 <p> When a (possibly multithreaded) process receives a stopping signal, all threads stop. If some threads are traced, they enter a group-stop. Note that the stopping signal will first cause signal-delivery-stop (on one tracee only), and only after it is injected by the tracer (or after it was dispatched to a thread which isn&#8217;t traced), will group-stop be initiated on <i>all</i> tracees within the multithreaded process. As usual, every tracee reports its group-stop separately to the corresponding tracer. </p>
 <p> Group-stop is observed by the tracer as <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) returning with <i>WIFSTOPPED(status)</i> true, with the stopping signal available via <i>WSTOPSIG(status)</i>. The same result is returned by some other classes of ptrace-stops, therefore the recommended practice is to perform the call </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ptrace(PTRACE_GETSIGINFO, pid, 0,&nbsp;&amp;siginfo) </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;ptrace(PTRACE_GETSIGINFO, pid, 0,&nbsp;&amp;siginfo) </p>
 <p> The call can be avoided if the signal is not <code>SIGSTOP</code>, <code>SIGTSTP</code>, <code>SIGTTIN</code>, or <code>SIGTTOU</code>; only these four signals are stopping signals. If the tracer sees something else, it can&#8217;t be a group-stop. Otherwise, the tracer needs to call <code>PTRACE_GETSIGINFO</code>. If <code>PTRACE_GETSIGINFO</code> fails with <code>EINVAL</code>, then it is definitely a group-stop. (Other failure codes are possible, such as <code>ESRCH</code> (&quot;no such process&quot;) if a <code>SIGKILL</code> killed the tracee.) </p>
 <p> If tracee was attached using <code>PTRACE_SEIZE</code>, group-stop is indicated by <code>PTRACE_EVENT_STOP</code>: <i>status&gt;&gt;16 == PTRACE_EVENT_STOP</i>. This allows detection of group-stops without requiring an extra <code>PTRACE_GETSIGINFO</code> call. </p>
 <p> As of Linux 2.6.38, after the tracer sees the tracee ptrace-stop and until it restarts or kills it, the tracee will not run, and will not send notifications (except <code>SIGKILL</code> death) to the tracer, even if the tracer enters into another <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) call. </p>
@@ -286,7 +256,7 @@ long ptrace(enum __ptrace_request request, pid_t pid,
 <h3>PTRACE_EVENT stops</h3>
 <p> If the tracer sets <code>PTRACE_O_TRACE_*</code> options, the tracee will enter ptrace-stops called <code>PTRACE_EVENT</code> stops. </p>
 <p> <code>PTRACE_EVENT</code> stops are observed by the tracer as <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) returning with <i>WIFSTOPPED(status)</i>, and <i>WSTOPSIG(status)</i> returns <code>SIGTRAP</code> (or for <code>PTRACE_EVENT_STOP</code>, returns the stopping signal if tracee is in a group-stop). An additional bit is set in the higher byte of the status word: the value <i>status&gt;&gt;8</i> will be </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;((PTRACE_EVENT_foo&lt;&lt;8)&nbsp;| SIGTRAP). </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;((PTRACE_EVENT_foo&lt;&lt;8)&nbsp;| SIGTRAP). </p>
 <p> The following events exist:</p>
 <dl>
 <dt><code>PTRACE_EVENT_VFORK</code></dt>
@@ -342,27 +312,27 @@ long ptrace(enum __ptrace_request request, pid_t pid,
 <p> ptrace(PTRACE_PEEKTEXT/PEEKDATA/PEEKUSER, pid, addr, 0); ptrace(PTRACE_POKETEXT/POKEDATA/POKEUSER, pid, addr, long_val); ptrace(PTRACE_GETREGS/GETFPREGS, pid, 0, &amp;struct); ptrace(PTRACE_SETREGS/SETFPREGS, pid, 0, &amp;struct); ptrace(PTRACE_GETREGSET, pid, NT_foo, &amp;iov); ptrace(PTRACE_SETREGSET, pid, NT_foo, &amp;iov); ptrace(PTRACE_GETSIGINFO, pid, 0, &amp;siginfo); ptrace(PTRACE_SETSIGINFO, pid, 0, &amp;siginfo); ptrace(PTRACE_GETEVENTMSG, pid, 0, &amp;long_var); ptrace(PTRACE_SETOPTIONS, pid, 0, PTRACE_O_flags); </p>
 <p> Note that some errors are not reported. For example, setting signal information (<i>siginfo</i>) may have no effect in some ptrace-stops, yet the call may succeed (return 0 and not set <i>errno</i>); querying <code>PTRACE_GETEVENTMSG</code> may succeed and return some random value if current ptrace-stop is not documented as returning a meaningful event message. </p>
 <p> The call </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ptrace(PTRACE_SETOPTIONS, pid, 0, PTRACE_O_flags); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;ptrace(PTRACE_SETOPTIONS, pid, 0, PTRACE_O_flags); </p>
 <p> affects one tracee. The tracee&#8217;s current flags are replaced. Flags are inherited by new tracees created and &quot;auto-attached&quot; via active <code>PTRACE_O_TRACEFORK</code>, <code>PTRACE_O_TRACEVFORK</code>, or <code>PTRACE_O_TRACECLONE</code> options. </p>
 <p> Another group of commands makes the ptrace-stopped tracee run. They have the form: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ptrace(cmd, pid, 0, sig); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;ptrace(cmd, pid, 0, sig); </p>
 <p> where <i>cmd</i> is <code>PTRACE_CONT</code>, <code>PTRACE_LISTEN</code>, <code>PTRACE_DETACH</code>, <code>PTRACE_SYSCALL</code>, <code>PTRACE_SINGLESTEP</code>, <code>PTRACE_SYSEMU</code>, or <code>PTRACE_SYSEMU_SINGLESTEP</code>. If the tracee is in signal-delivery-stop, <i>sig</i> is the signal to be injected (if it is nonzero). Otherwise, <i>sig</i> may be ignored. (When restarting a tracee from a ptrace-stop other than signal-delivery-stop, recommended practice is to always pass 0 in <i>sig</i>.)</p>
 <h3>Attaching and detaching</h3>
 <p> A thread can be attached to the tracer using the call </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ptrace(PTRACE_ATTACH, pid, 0, 0); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;ptrace(PTRACE_ATTACH, pid, 0, 0); </p>
 <p> or </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ptrace(PTRACE_SEIZE, pid, 0, PTRACE_O_flags); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;ptrace(PTRACE_SEIZE, pid, 0, PTRACE_O_flags); </p>
 <p> <code>PTRACE_ATTACH</code> sends <code>SIGSTOP</code> to this thread. If the tracer wants this <code>SIGSTOP</code> to have no effect, it needs to suppress it. Note that if other signals are concurrently sent to this thread during attach, the tracer may see the tracee enter signal-delivery-stop with other signal(s) first! The usual practice is to reinject these signals until <code>SIGSTOP</code> is seen, then suppress <code>SIGSTOP</code> injection. The design bug here is that a ptrace attach and a concurrently delivered <code>SIGSTOP</code> may race and the concurrent <code>SIGSTOP</code> may be lost. </p>
 <p> Since attaching sends <code>SIGSTOP</code> and the tracer usually suppresses it, this may cause a stray <code>EINTR</code> return from the currently executing system call in the tracee, as described in the &quot;Signal injection and suppression&quot; section. </p>
 <p> Since Linux 3.4, <code>PTRACE_SEIZE</code> can be used instead of <code>PTRACE_ATTACH</code>. <code>PTRACE_SEIZE</code> does not stop the attached process. If you need to stop it after attach (or at any other time) without sending it any signals, use <code>PTRACE_INTERRUPT</code> command. </p>
 <p> The request </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ptrace(PTRACE_TRACEME, 0, 0, 0); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;ptrace(PTRACE_TRACEME, 0, 0, 0); </p>
 <p> turns the calling thread into a tracee. The thread continues to run (doesn&#8217;t enter ptrace-stop). A common practice is to follow the <code>PTRACE_TRACEME</code> with </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;raise(SIGSTOP); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;raise(SIGSTOP); </p>
 <p> and allow the parent (which is our tracer now) to observe our signal-delivery-stop. </p>
 <p> If the <code>PTRACE_O_TRACEFORK</code>, <code>PTRACE_O_TRACEVFORK</code>, or <code>PTRACE_O_TRACECLONE</code> options are in effect, then children created by, respectively, <code><a href="/docs/linux/man/2-vfork/">vfork</a></code>(2) or <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) with the <code>CLONE_VFORK</code> flag, <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) or <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) with the exit signal set to <code>SIGCHLD</code>, and other kinds of <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2), are automatically attached to the same tracer which traced their parent. <code>SIGSTOP</code> is delivered to the children, causing them to enter signal-delivery-stop after they exit the system call which created them. </p>
 <p> Detaching of the tracee is performed by: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ptrace(PTRACE_DETACH, pid, 0, sig); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;ptrace(PTRACE_DETACH, pid, 0, sig); </p>
 <p> <code>PTRACE_DETACH</code> is a restarting operation; therefore it requires the tracee to be in ptrace-stop. If the tracee is in signal-delivery-stop, a signal can be injected. Otherwise, the <i>sig</i> parameter may be silently ignored. </p>
 <p> If the tracee is running when the tracer wants to detach it, the usual solution is to send <code>SIGSTOP</code> (using <code><a href="/docs/linux/man/2-tgkill/">tgkill</a></code>(2), to make sure it goes to the correct thread), wait for the tracee to stop in signal-delivery-stop for <code>SIGSTOP</code> and then detach it (suppressing <code>SIGSTOP</code> injection). A design bug is that this can race with concurrent <code>SIGSTOP</code>s. Another complication is that the tracee may enter other ptrace-stops and needs to be restarted and waited for again, until <code>SIGSTOP</code> is seen. Yet another complication is to be sure that the tracee is not already ptrace-stopped, because no signal delivery happens while it is&#8212;not even <code>SIGSTOP</code>. </p>
 <p> If the tracer dies, all tracees are automatically detached and restarted, unless they were in group-stop. Handling of restart from group-stop is currently buggy, but the &quot;as planned&quot; behavior is to leave tracee stopped and waiting for <code>SIGCONT</code>. If the tracee is restarted from signal-delivery-stop, the pending signal is injected.</p>
@@ -381,7 +351,7 @@ long ptrace(enum __ptrace_request request, pid_t pid,
 <p> The <code>PTRACE_O_TRACEEXEC</code> option is the recommended tool for dealing with this situation. First, it enables <code>PTRACE_EVENT_EXEC</code> stop, which occurs before <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2) returns. In this stop, the tracer can use <code>PTRACE_GETEVENTMSG</code> to retrieve the tracee&#8217;s former thread ID. (This feature was introduced in Linux 3.0.) Second, the <code>PTRACE_O_TRACEEXEC</code> option disables legacy <code>SIGTRAP</code> generation on <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2). </p>
 <p> When the tracer receives <code>PTRACE_EVENT_EXEC</code> stop notification, it is guaranteed that except this tracee and the thread group leader, no other threads from the process are alive. </p>
 <p> On receiving the <code>PTRACE_EVENT_EXEC</code> stop notification, the tracer should clean up all its internal data structures describing the threads of this process, and retain only one data structure&#8212;one which describes the single still running tracee, with </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;thread ID&nbsp;==&nbsp;thread group ID&nbsp;==&nbsp;process ID. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;thread ID&nbsp;==&nbsp;thread group ID&nbsp;==&nbsp;process ID. </p>
 <p> Example: two threads call <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2) at the same time: </p>
 <pre><code>
 *** we get syscall-enter-stop in thread 1: **
@@ -464,8 +434,7 @@ PID0 &lt;... execve resumed&gt; )             = 0
 <dd> If the calling thread and the target thread are in the same thread group, access is always allowed.</dd>
 <dt>2.</dt>
 <dd> If the access mode specifies <code>PTRACE_MODE_FSCREDS</code>, then, for the check in the next step, employ the caller&#8217;s filesystem UID and GID. (As noted in <code><a href="/docs/linux/man/7-credentials/">credentials</a></code>(7), the filesystem UID and GID almost always have the same values as the corresponding effective IDs.)</dd>
-<dt>
-</dt><dd> Otherwise, the access mode specifies <code>PTRACE_MODE_REALCREDS</code>, so use the caller&#8217;s real UID and GID for the checks in the next step. (Most APIs that check the caller&#8217;s UID and GID use the effective IDs. For historical reasons, the <code>PTRACE_MODE_REALCREDS</code> check uses the real IDs instead.)</dd>
+<dd> Otherwise, the access mode specifies <code>PTRACE_MODE_REALCREDS</code>, so use the caller&#8217;s real UID and GID for the checks in the next step. (Most APIs that check the caller&#8217;s UID and GID use the effective IDs. For historical reasons, the <code>PTRACE_MODE_REALCREDS</code> check uses the real IDs instead.)</dd>
 <dt>3.</dt>
 <dd> Deny access if <i>neither</i> of the following is true:</dd>
 <dl>
@@ -492,8 +461,7 @@ PID0 &lt;... execve resumed&gt; )             = 0
 <dt>&bull;</dt>
 <dd> The caller has the <code>CAP_SYS_PTRACE</code> capability in the target process&#8217;s user namespace.</dd></dl>
 </dl>
-<dt>
-</dt><dd> Note that the commoncap LSM does not distinguish between <code>PTRACE_MODE_READ</code> and <code>PTRACE_MODE_ATTACH</code>.</dd></dl>
+<dd> Note that the commoncap LSM does not distinguish between <code>PTRACE_MODE_READ</code> and <code>PTRACE_MODE_ATTACH</code>.</dd></dl>
 </dl>
 <dt>6.</dt>
 <dd> If access has not been denied by any of the preceding steps, then access is allowed.</dd></dl>
@@ -509,20 +477,16 @@ PID0 &lt;... execve resumed&gt; )             = 0
 <dl>
 <dt>0 (&quot;classic ptrace permissions&quot;)</dt>
 <dd> No additional restrictions on operations that perform <code>PTRACE_MODE_ATTACH</code> checks (beyond those imposed by the commoncap and other LSMs).</dd>
-<dt>
-</dt><dd> The use of <code>PTRACE_TRACEME</code> is unchanged.</dd>
+<dd> The use of <code>PTRACE_TRACEME</code> is unchanged.</dd>
 <dt>1 (&quot;restricted ptrace&quot;) [default value]</dt>
 <dd> When performing an operation that requires a <code>PTRACE_MODE_ATTACH</code> check, the calling process must either have the <code>CAP_SYS_PTRACE</code> capability in the user namespace of the target process or it must have a predefined relationship with the target process. By default, the predefined relationship is that the target process must be a descendant of the caller.</dd>
-<dt>
-</dt><dd> A target process can employ the <code><a href="/docs/linux/man/2-prctl/">prctl</a></code>(2) <code>PR_SET_PTRACER</code> operation to declare an additional PID that is allowed to perform <code>PTRACE_MODE_ATTACH</code> operations on the target. See the kernel source file <i>Documentation/admin-guide/LSM/Yama.rst</i> (or <i>Documentation/security/Yama.txt</i> before Linux 4.13) for further details.</dd>
-<dt>
-</dt><dd> The use of <code>PTRACE_TRACEME</code> is unchanged.</dd>
+<dd> A target process can employ the <code><a href="/docs/linux/man/2-prctl/">prctl</a></code>(2) <code>PR_SET_PTRACER</code> operation to declare an additional PID that is allowed to perform <code>PTRACE_MODE_ATTACH</code> operations on the target. See the kernel source file <i>Documentation/admin-guide/LSM/Yama.rst</i> (or <i>Documentation/security/Yama.txt</i> before Linux 4.13) for further details.</dd>
+<dd> The use of <code>PTRACE_TRACEME</code> is unchanged.</dd>
 <dt>2 (&quot;admin-only attach&quot;)</dt>
 <dd> Only processes with the <code>CAP_SYS_PTRACE</code> capability in the user namespace of the target process may perform <code>PTRACE_MODE_ATTACH</code> operations or trace children that employ <code>PTRACE_TRACEME</code>.</dd>
 <dt>3 (&quot;no attach&quot;)</dt>
 <dd> No process may perform <code>PTRACE_MODE_ATTACH</code> operations or trace children that employ <code>PTRACE_TRACEME</code>.</dd>
-<dt>
-</dt><dd> Once this value has been written to the file, it cannot be changed.</dd></dl>
+<dd> Once this value has been written to the file, it cannot be changed.</dd></dl>
 <p> With respect to values 1 and 2, note that creating a new user namespace effectively removes the protection offered by Yama. This is because a process in the parent user namespace whose effective UID matches the UID of the creator of a child namespace has all capabilities (including <code>CAP_SYS_PTRACE</code>) when performing operations within the child user namespace (and further-removed descendants of that namespace). Consequently, when a process tries to use user namespaces to sandbox itself, it inadvertently weakens the protections offered by the Yama LSM.</p>
 <h3>C library/kernel differences</h3>
 <p> At the system call level, the <code>PTRACE_PEEKTEXT</code>, <code>PTRACE_PEEKDATA</code>, and <code>PTRACE_PEEKUSER</code> requests have a different API: they store the result at the address specified by the <i>data</i> parameter, and the return value is the error flag. The glibc wrapper function provides the API given in DESCRIPTION above, with the result being returned via the function return value.</p>
@@ -538,8 +502,8 @@ PID0 &lt;... execve resumed&gt; )             = 0
 <p> or </p>
 <p> select(6, [5], NULL, [5], NULL_ </p>
 <p> (&#8216;_&#8217; denotes the cursor position), you observe more than one line. For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;clock_gettime(CLOCK_MONOTONIC,&nbsp;{15370, 690928118})&nbsp;=&nbsp;0<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;epoll_wait(4,_ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;clock_gettime(CLOCK_MONOTONIC,&nbsp;{15370, 690928118})&nbsp;=&nbsp;0<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;epoll_wait(4,_ </p>
 <p> What is not visible here is that the process was blocked in <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2) before <code><a href="/docs/linux/man/1-strace/">strace</a></code>(1) has attached to it. Attaching caused <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2) to return to user space with the error <code>EINTR</code>. In this particular case, the program reacted to <code>EINTR</code> by checking the current time, and then executing <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2) again. (Programs which do not expect such &quot;stray&quot; <code>EINTR</code> errors may behave in an unintended way upon an <code><a href="/docs/linux/man/1-strace/">strace</a></code>(1) attach.) </p>
 <p> Contrary to the normal rules, the glibc wrapper for <code>ptrace</code>() can set <i>errno</i> to zero.</p>
 <h2>SEE ALSO</h2>

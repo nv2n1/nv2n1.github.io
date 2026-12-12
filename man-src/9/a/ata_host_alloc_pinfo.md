@@ -13,8 +13,7 @@ description: "ata_host_alloc_pinfo – alloc host and init with port_info array"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>generic device this host is associated with</dd></dl>
+<dd>generic device this host is associated with</dd></dl>
 <p> <i>ppi</i></p>
 <dl>
 <dd>array of ATA port_info to initialize host with</dd></dl>

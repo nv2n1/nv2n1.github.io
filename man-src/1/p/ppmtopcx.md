@@ -27,8 +27,7 @@ description: "ppmtopcx – convert a portable pixmap into a PCX file"
 <dt><code>-packed</code></dt>
 <dd> Use &quot;packed pixel&quot; format for files with 16 colors or less: 1, 2, or 4 bits/pixel, 1 plane.</dd>
 <dt><code>-xpos=</code><i>cols</i></dt>
-<dd>
-</dd><dt><code>-ypos=</code><i>rows</i></dt>
+<dt><code>-ypos=</code><i>rows</i></dt>
 <dd> These options set the position of the image in some field (e.g. on a screen) in columns to the right of the left edge and rows below the top edge. The PCX format contains image position information. Don&#8217;t confuse this with the position of an area of interest within the image. For example, using <code>pnmpad</code> to add a 10 pixel left border to an image and then converting that image to PCX with xpos = 0 is not the same as converting the original image to PCX and setting xpos = 10. </dd>
 <p> The values may be from -32767 to 32768. </p>
 <p> The default for each is zero. </p>

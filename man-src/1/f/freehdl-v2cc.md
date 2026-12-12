@@ -30,9 +30,9 @@ description: "FreeHDL-V2CC – A VHDL to C++ converter."
 <dd> Emit CDFG code.</dd>
 <dt><code>-l</code> LIBNAME</dt>
 <dd> Use LIBNAME as the WORK library, default is the &quot;.&quot; library directory.</dd>
-<dt><code>&#8211;relaxed-component-visibility</code></dt>
+<dt><code>--relaxed-component-visibility</code></dt>
 <dd> Allows invisible default bindings from <i>WORK</i>.</dd>
-<dt><code>&#8211;depend</code> FILE</dt>
+<dt><code>--depend</code> FILE</dt>
 <dd> Write dependency information to FILE.</dd>
 <dt><code>-m</code> FILE</dt>
 <dd> Emit the main() file C++ code to FILE.</dd>

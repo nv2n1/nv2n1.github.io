@@ -4,6 +4,7 @@ name: "stdoptionaloperatorboolstdoptionalhas_value"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdoptionaloperatorboolstdoptionalhas_value/"
+description: "std::optional<T>::operatorbool,std::optional<T>::has_value - std::optional<T>::operatorbool,std::optional<T>::has_value"
 ---
 
 std::optional&lt;T&gt;::operatorbool,std::optional&lt;T&gt;::has_value - std::optional&lt;T&gt;::operatorbool,std::optional&lt;T&gt;::has_value

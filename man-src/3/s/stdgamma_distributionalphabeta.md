@@ -20,5 +20,5 @@ Returns the distribution parameters the distribution has been constructed with.<
 <p>1) Floating point value identifying the α parameter<br/>
 2) Floating point value identifying the β parameter </p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets or sets the distribution parameter object<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets or sets the distribution parameter object<br/>
 param <i>(public member function)</i> </p>

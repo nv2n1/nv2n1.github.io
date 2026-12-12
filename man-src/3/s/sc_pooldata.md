@@ -4,6 +4,7 @@ name: "sc_pooldata"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_pooldata/"
+description: "sc::PoolData -"
 ---
 
 sc::PoolData -

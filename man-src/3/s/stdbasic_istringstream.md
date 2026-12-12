@@ -47,9 +47,9 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;after reading the first int from &quot;1 2&quot;, the int is 1, str() = &quot;1 2&quot;<br/>
-&nbsp;<wbr>&nbsp;after writing the int &#8216;3&#8217; to output stream &quot;1 2&quot;, str() = &quot;3 2&quot;<br/>
-&nbsp;<wbr>&nbsp;after writing the int &#8216;3&#8217; to append stream &quot;1 2&quot;, str() = &quot;1 23&quot;</p>
+<p>&nbsp;&nbsp;after reading the first int from &quot;1 2&quot;, the int is 1, str() = &quot;1 2&quot;<br/>
+&nbsp;&nbsp;after writing the int &#8216;3&#8217; to output stream &quot;1 2&quot;, str() = &quot;3 2&quot;<br/>
+&nbsp;&nbsp;after writing the int &#8216;3&#8217; to append stream &quot;1 2&quot;, str() = &quot;1 23&quot;</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;replaces or obtains a copy of the associated character string<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;replaces or obtains a copy of the associated character string<br/>
 str <i>(public member function of std::basic_stringbuf&lt;CharT,Traits,Allocator&gt;)</i> </p>

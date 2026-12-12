@@ -5,6 +5,7 @@ name: "globus_gass_copy_handleattr_s"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_gass_copy_handleattr_s/"
+description: "globus_gass_copy_handleattr_s - Handle Attributes."
 ---
 
 globus_gass_copy_handleattr_s - 

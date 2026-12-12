@@ -21,7 +21,7 @@ description: "pto_template – Apply a template file"
 <dl>
 <dt><code>-o</code> | &#8211;output=file.pto</dt>
 <dd> Output Hugin PTO file. Default: &lt;filename&gt;_template.pto</dd>
-<dt><code>&#8211;template=template.pto</code></dt>
+<dt><code>--template=template.pto</code></dt>
 <dd> Apply the given template file.</dd>
 <dt><code>-h</code> | &#8211;help</dt>
 <dd> Shows this help</dd></dl>

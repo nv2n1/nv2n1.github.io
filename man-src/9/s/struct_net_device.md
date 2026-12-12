@@ -4,6 +4,7 @@ name: "struct_net_device"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_net_device/"
+description: "struct_net_device - The DEVICE structure. Actually, this whole structure is a big mistake. It mixes I/O data with strictly \"high-level\" data, and it has to..."
 ---
 
 struct_net_device - The DEVICE structure. Actually, this whole structure is a big mistake. It mixes I/O data with strictly "high-level" data, and it has to know about almost every data structure used in the INET module.

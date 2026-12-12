@@ -17,19 +17,19 @@ description: "sane-kodak – SANE backend for big Kodak flatbed and ADF scanners
 <p>Most of the recent Kodak consumer or workgroup level machines are based on other chipsets and are not supported by this backend. Some of these scanners may be supported by another backend.</p>
 <h2>Options</h2>
 <p>Effort has been made to expose the basic hardware options, including: </p>
-<p> <code>&#8211;source s</code></p>
+<p> <code>--source s</code></p>
 <dl>
 <dd>Selects the source for the scan. Options may include &quot;Flatbed&quot;, &quot;ADF Front&quot;, &quot;ADF Back&quot;, &quot;ADF Duplex&quot;.</dd></dl>
-<p> <code>&#8211;mode m</code></p>
+<p> <code>--mode m</code></p>
 <dl>
 <dd>Selects the mode for the scan. Options may include &quot;Lineart&quot;, &quot;Halftone&quot;, &quot;Gray&quot;, and &quot;Color&quot;.</dd></dl>
-<p> <code>&#8211;resolution</code></p>
+<p> <code>--resolution</code></p>
 <dl>
 <dd>Controls scan resolution. Available choices may be limited by mode.</dd></dl>
-<p> <code>&#8211;tl-x</code>, <code>&#8211;tl-y</code>, <code>&#8211;br-x</code>, <code>&#8211;br-y</code></p>
+<p> <code>--tl-x</code>, <code>--tl-y</code>, <code>--br-x</code>, <code>--br-y</code></p>
 <dl>
 <dd>Sets scan area upper left and lower right coordinates. These are renamed <code>-t</code>, <code>-l</code>, <code>-x</code>, <code>-y</code> by some frontends.</dd></dl>
-<p> <code>&#8211;page-width</code>, <code>&#8211;page-height</code></p>
+<p> <code>--page-width</code>, <code>--page-height</code></p>
 <dl>
 <dd>Sets paper size. Used by scanner to determine centering of scan coordinates when using the ADF (Automatic Document Feeder) and to detect double feed errors.</dd></dl>
 <p> Other options will be available based on the capabilities of the scanner. Use <i>scanimage &#8211;help</i> to get a list, but be aware that some options may be settable only when another option has been set, and that advanced options may be hidden by some frontend programs.</p>

@@ -15,11 +15,9 @@ description: "avahi-autoipd.action – avahi-autoipd action script"
 <h2>Parameters</h2>
 <dl>
 <dt><code>argv[1]</code> An event string: one of BIND, CONFLICT, UNBIND or STOP. If BIND is passed an IP address has been successfully acquired and the script shall add it to the network interface. If CONFLICT is passed avahi-autopid detected a IP address on the local network, the action script should remove the configured IP address. If UNBIND is passed the IP address should be removed from the interface, too, because a routable address has been configured to the interface by some other program. If STOP is passed the avahi-autoipd is being shutdown and the action script should remove the IP address. In short: on BIND the address should be added to the interface, on CONFLICT, UNBIND or STOP it should be removed.</dt>
-<dd>
-</dd><dt><code>argv[2]</code> The network interface name.</dt>
-<dd>
-</dd><dt><code>argv[3]</code> An IP address from the IPv4LL range.</dt>
-<dd></dd></dl>
+<dt><code>argv[2]</code> The network interface name.</dt>
+<dt><code>argv[3]</code> An IP address from the IPv4LL range.</dt>
+</dl>
 <h2>Authors</h2>
 <p>The Avahi Developers &lt;avahi (at) lists (dot) freedesktop (dot) org&gt;; Avahi is available from <code><a rel="nofollow" href="http://avahi.org/">http://avahi.org/</a></code></p>
 <h2>See Also</h2>

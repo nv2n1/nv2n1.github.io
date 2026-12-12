@@ -13,8 +13,7 @@ description: "bioset_create_nobvec – Create a bio_set without bio_vec mempool"
 <h2>Arguments</h2>
 <p><i>pool_size</i></p>
 <dl>
-<dd>
-</dd><dd>Number of bio to cache in the mempool</dd></dl>
+<dd>Number of bio to cache in the mempool</dd></dl>
 <p> <i>front_pad</i></p>
 <dl>
 <dd>Number of bytes to allocate in front of the returned bio</dd></dl>

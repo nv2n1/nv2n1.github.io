@@ -4,6 +4,7 @@ name: "shrink_dcache_sb"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-shrink_dcache_sb/"
+description: "shrink_dcache_sb - shrink dcache for a superblock"
 ---
 
 shrink_dcache_sb - shrink dcache for a superblock
@@ -15,7 +16,7 @@ shrink_dcache_sb - shrink dcache for a superblock
 <h2>Arguments</h2>
 
 <i>sb</i>
-<dl><dd></dd><dd>superblock</dd></dl>
+<dl><dd>superblock</dd></dl>
 
 <h2>Description</h2>
 

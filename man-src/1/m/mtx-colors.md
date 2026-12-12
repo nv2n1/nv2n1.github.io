@@ -10,12 +10,12 @@ description: "mtx-colors – ConTeXt Color Management"
 
 <p>&nbsp;mtx-colors &#8211; ConTeXt Color Management </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script colors [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script colors [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>ConTeXt Color Management</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;table</code></dt>
+<dt><code>--table</code></dt>
 <dd> show icc table</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

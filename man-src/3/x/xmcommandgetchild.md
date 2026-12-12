@@ -21,8 +21,7 @@ description: "XmCommandGetChild — A Command function that is used to access a 
 <dt><i>child</i></dt>
 <dd>Specifies a component within the Command. The following values are legal for this parameter:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmDIALOG_COMMAND_TEXT</code></dd>
 <dt> &bull;</dt>

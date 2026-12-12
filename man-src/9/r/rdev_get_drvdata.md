@@ -13,8 +13,7 @@ description: "rdev_get_drvdata – get rdev regulator driver data"
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>regulator</dd></dl>
+<dd>regulator</dd></dl>
 <h2>Description</h2>
 <p>Get rdev regulator driver private data. This call can be used in the regulator driver context.</p>
 <h2>Authors</h2>
@@ -23,7 +22,7 @@ description: "rdev_get_drvdata – get rdev regulator driver data"
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

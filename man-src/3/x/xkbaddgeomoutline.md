@@ -11,12 +11,11 @@ description: "XkbAddGeomOutline – Add one outline to an existing shape"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>XkbOutlinePtr XkbAddGeomOutline</code> <code>(XkbShapePtr </code><i>shape</i><code>,</code> <code>int </code><i>sz_points</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; shape</i></dt>
-<dd>
-</dd><dd>shape to be updated</dd>
+<dd>shape to be updated</dd>
 <dt><i>&#8211; sz_points</i></dt>
 <dd>number of points to be reserved</dd></dl>
 <h2>Description</h2>

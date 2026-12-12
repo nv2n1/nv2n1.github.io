@@ -4,6 +4,7 @@ name: "ncl_gpl"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gpl/"
+description: "GPL (Polyline) - This output primitive draws line segments connecting a sequence of user-specified coordinate pairs."
 ---
 
 GPL (Polyline) - This output primitive draws line segments connecting a sequence of user-specified coordinate pairs.

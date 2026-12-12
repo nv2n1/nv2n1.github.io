@@ -13,8 +13,7 @@ description: "devm_iio_trigger_free – Resource-managed iio_trigger_free"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Device this iio_dev belongs to</dd></dl>
+<dd>Device this iio_dev belongs to</dd></dl>
 <p> <i>iio_trig</i></p>
 <dl>
 <dd>the iio_trigger associated with the device</dd></dl>

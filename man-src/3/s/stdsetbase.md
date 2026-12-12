@@ -4,6 +4,7 @@ name: "stdsetbase"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdsetbase/"
+description: "std::setbase - std::setbase"
 ---
 
 std::setbase - std::setbase
@@ -55,16 +56,16 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Parsing string &quot;10 0x10 010&quot; 
-&nbsp;<wbr>&nbsp;hexadecimal parse: 16 16 16 
-&nbsp;<wbr>&nbsp;prefix-dependent parse: 10 16 8 
-&nbsp;<wbr>&nbsp;hex output: 0xa 0x10 0x8
+&nbsp;&nbsp;Parsing string &quot;10 0x10 010&quot; 
+&nbsp;&nbsp;hexadecimal parse: 16 16 16 
+&nbsp;&nbsp;prefix-dependent parse: 10 16 8 
+&nbsp;&nbsp;hex output: 0xa 0x10 0x8
 
 <h2>See also</h2>
 
 dec changes the base used for integer I/O 
 hex <i>(function)</i> 
 oct 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;controls whether prefix is used to indicate numeric base 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controls whether prefix is used to indicate numeric base 
 showbase <i>(function)</i> 
 noshowbase 

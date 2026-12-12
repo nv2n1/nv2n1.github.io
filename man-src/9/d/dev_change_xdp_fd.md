@@ -4,6 +4,7 @@ name: "dev_change_xdp_fd"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_change_xdp_fd/"
+description: "dev_change_xdp_fd - set or clear a bpf program for a device rx path"
 ---
 
 dev_change_xdp_fd - set or clear a bpf program for a device rx path
@@ -15,7 +16,7 @@ dev_change_xdp_fd - set or clear a bpf program for a device rx path
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
  
 
  <i>fd</i>

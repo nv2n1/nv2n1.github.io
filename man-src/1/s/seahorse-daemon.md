@@ -17,14 +17,14 @@ description: "seahorse-daemon – seahorse pass phrase caching agent"
 <h2>OPTIONS</h2>
 <h3>Help options</h3>
 <dl>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd> Show summary of all options and exit.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Display brief usage message and exit. </dd>
 </dl>
 <h3>Application options</h3>
 <dl>
-<dt><code>-d, &#8211;no-daemonize</code></dt>
+<dt><code>-d, --no-daemonize</code></dt>
 <dd> Do not daemonize seahorse-daemon. </dd>
 </dl>
 <h3>Additional options</h3>
@@ -33,7 +33,7 @@ description: "seahorse-daemon – seahorse pass phrase caching agent"
 <p> This man page describes <code>seahorse-daemon</code> version 0.9.x. </p>
 <h2>BUGS</h2>
 <p> If you find a bug, please report it at<br/>
-&nbsp;<wbr><i><a rel="nofollow" href="http://bugzilla.gnome.org/enter_bug.cgi?product=seahorse">http://bugzilla.gnome.org/enter_bug.cgi?product=seahorse</a></i>. </p>
+&nbsp;<i><a rel="nofollow" href="http://bugzilla.gnome.org/enter_bug.cgi?product=seahorse">http://bugzilla.gnome.org/enter_bug.cgi?product=seahorse</a></i>. </p>
 <h2>AUTHORS</h2>
 <p> Jacob Perkins &lt;jap1 [at] users.sourceforge.net&gt; </p>
 <p> Jose Carlos Garcia Sogo &lt;jsogo [at] users.sourceforge.net&gt; </p>

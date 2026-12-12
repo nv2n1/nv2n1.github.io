@@ -4,6 +4,7 @@ name: "stdshared_lockswap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_lockswap/"
+description: "std::shared_lock<Mutex>::swap - std::shared_lock<Mutex>::swap"
 ---
 
 std::shared_lock&lt;Mutex&gt;::swap - std::shared_lock&lt;Mutex&gt;::swap
@@ -30,5 +31,5 @@ other - the lock to swap the state with
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;specialization of std::swap for shared_lock 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specialization of std::swap for shared_lock 
 std::swap(std::shared_lock) <i>(function template)</i> 

@@ -4,6 +4,7 @@ name: "ncl_ardbpa"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ardbpa/"
+description: "ARDBPA - Produces a plot showing all of the edge segments in an area map that have a specified group identifier IGRP; if IGRP is less than or equal to zero,..."
 ---
 
 ARDBPA - Produces a plot showing all of the edge segments in an area map that have a specified group identifier IGRP; if IGRP is less than or equal to zero, all groups are included. Such plots allow one to debug problems with an area map. 

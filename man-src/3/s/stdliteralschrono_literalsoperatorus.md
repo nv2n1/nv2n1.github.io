@@ -4,6 +4,7 @@ name: "stdliteralschrono_literalsoperatorus"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdliteralschrono_literalsoperatorus/"
+description: "std::literals::chrono_literals::operator\"\"us - std::literals::chrono_literals::operator\"\"us"
 ---
 
 std::literals::chrono_literals::operator&quot;&quot;us - std::literals::chrono_literals::operator&quot;&quot;us
@@ -28,14 +29,14 @@ The std::chrono::duration literal.
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;constexpr std::chrono::microseconds operator &quot;&quot;us(unsigned long long us) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::chrono::microseconds(us); 
-&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;constexpr std::chrono::duration&lt;long double, std::micro&gt; operator &quot;&quot;us(long double us) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::chrono::duration&lt;long double, std::micro&gt;(us); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;constexpr std::chrono::microseconds operator &quot;&quot;us(unsigned long long us) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::chrono::microseconds(us); 
+&nbsp;&nbsp;} 
+&nbsp;&nbsp;constexpr std::chrono::duration&lt;long double, std::micro&gt; operator &quot;&quot;us(long double us) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::chrono::duration&lt;long double, std::micro&gt;(us); 
+&nbsp;&nbsp;}
 
 <h2>Notes</h2>
 
@@ -58,10 +59,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;250us = 250 microseconds 
-&nbsp;<wbr>&nbsp;1ms = 1000 microseconds
+&nbsp;&nbsp;250us = 250 microseconds 
+&nbsp;&nbsp;1ms = 1000 microseconds
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs new duration 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs new duration 
 constructor <i>(public member function of std::chrono::duration&lt;Rep,Period&gt;)</i> 

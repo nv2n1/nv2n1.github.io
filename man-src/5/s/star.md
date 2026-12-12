@@ -123,14 +123,14 @@ struct header {
  * This is the new (post Posix 1003.1-1988) xstar header
  * defined in 1994.
  *
- * t_prefix[130] is guaranteed to be '&nbsp;<wbr>' to prevent ustar
+ * t_prefix[130] is guaranteed to be '&nbsp;' to prevent ustar
  * compliant implementations from failing.
  * t_mfill &amp; t_xmagic need to be zero for a 100% ustar compliant
  * implementation, so setting t_xmagic to
  * &quot;tar&quot; should be avoided in the future.
  *
  * A different method to recognize this format is to verify that
- * t_prefix[130] is equal to '&nbsp;<wbr>' and
+ * t_prefix[130] is equal to '&nbsp;' and
  * t_atime[0]/t_ctime[0] is an octal number and
  * t_atime[11] is equal to ' ' and
  * t_ctime[11] is equal to ' '.
@@ -468,8 +468,8 @@ typedef union hblock {
 <p>Note that the POSIX 1003.1e draft has been withdrawn in 1997 but some operating systems still support it with some filesystems. </p>
 <p>To each named user <code>ACL</code> entry a fourth colon separated field field containing the <i>user identifier (UID)</i> of the associated user is appended. To each named group entry a fourth colon separated field containing the <i>group identifier (GID)</i> of the associated group is appended. (POSIX 1003.1e draft standard 17 allows to add fields to ACL entries.) </p>
 <p>This is an example of the format used for <code>SCHILY.acl.access</code> (a space has been inserted after the equal sign and lines are broken [marked with &#8216;\&#8216; ] for readability, additional fields in bold): </p>
-<pre><code>SCHILY.acl.access= user::rwx,user:lisa:r-x: 502 ,&nbsp;<wbr>\
-                   group::r-x,group:toolies:rwx: 102 ,&nbsp;<wbr>\
+<pre><code>SCHILY.acl.access= user::rwx,user:lisa:r-x: 502 ,&nbsp;\
+                   group::r-x,group:toolies:rwx: 102 ,&nbsp;\
                    mask::rwx,other::r--x
 </code></pre>
 <p>The numerical user and group identifiers are essential when restoring a system completely from a backup, as initially the name-to-identifier mappings may not be available, and then file ownership restoration would not work. </p>
@@ -478,7 +478,7 @@ typedef union hblock {
 <dt><code>SCHILY.acl.default</code></dt>
 <dd> <p> The default ACL for a file. See <code>SCHILY.acl.access</code> for more information. </p>
 <p>This is an example of the format used for <code>SCHILY.acl.default</code> (a space has been inserted after the equal sign and lines are broken [marked with &#8216;\&#8216; ] for readability, additional fields in bold): </p>
-<pre><code>SCHILY.acl.default= user::rwx,user:lisa:r-x: 502 ,&nbsp;<wbr>\
+<pre><code>SCHILY.acl.default= user::rwx,user:lisa:r-x: 502 ,&nbsp;\
                     group::r-x,mask::r-x,other::r-x
 </code></pre>
  </dd>
@@ -487,7 +487,7 @@ typedef union hblock {
 <p>The following ACL types are possible: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>POSIX draft</code></dt>
 <dd> <p> ACLs as defined in <code>POSIX 1003.1e draft standard 17</code>. </p>
@@ -521,7 +521,7 @@ typedef union hblock {
 <dd> <p> A list of filenames (the content) for the current directory. The names are coded in UTF-8. Each file name is prefixed by a single character that is used as a flag. Each file name is limited by a null character. The null character is directly followed by he flag character for the next file name in case the list is not terminated by the current file name. The flag character must not be a null character. By default, a ^A (octal 001) is used. The following flags are defined: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>\000</code></dt>
 <dd> <p> This is the list terminator character - the second null byte, see below. </p>
@@ -550,7 +550,7 @@ typedef union hblock {
 <p>The following flags are defined by star: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>arch</code></dt>
 <dd> <p> set the archived flag (super-user only). </p>
@@ -632,7 +632,7 @@ typedef union hblock {
 <dd> <p> A textual version of the real file type of the file. The following names are used: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>unallocated</code></dt>
 <dd> <p> An unknown file type that may be a result of a <code><a href="/docs/linux/man/2-unlink/">unlink</a></code>(2) operation. This should never happen. </p>
@@ -714,7 +714,7 @@ typedef union hblock {
 <dd> <p> The following additional file types are used in <code>SCHILY.tarfiletype</code>: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>hardlink</code></dt>
 <dd> <p> A hard link to any file type. </p>
@@ -741,7 +741,7 @@ typedef union hblock {
 <p>The following values may currently appear in a global extended header: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>xustar</code></dt>
 <dd> <p> &#8216;xstar&#8217; format without &quot;tar&quot; signature at header offset 508. </p>

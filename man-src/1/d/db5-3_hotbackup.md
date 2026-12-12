@@ -14,8 +14,7 @@ description: "db5.3_hotbackup – Create \"hot backup\" or \"hot failover\" snap
 <p>The db5.3_hotbackup utility creates &quot;hot backup&quot; or &quot;hot failover&quot; snapshots of Berkeley DB database environments. </p>
 <p> The db5.3_hotbackup utility performs the following steps:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>If the -c option is specified, checkpoint the source home database environment, and remove any unnecessary log files.</dd>
 <dt>2.</dt>

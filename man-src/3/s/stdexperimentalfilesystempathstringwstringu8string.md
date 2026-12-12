@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystempathstringwstringu8string"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystempathstringwstringu8string/"
+description: "std::experimental::filesystem::path::string,wstring,u8string,... - std::experimental::filesystem::path::string,wstring,u8string,..."
 ---
 
 std::experimental::filesystem::path::string,wstring,u8string,... - std::experimental::filesystem::path::string,wstring,u8string,...
@@ -71,9 +72,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;File contents 
-&nbsp;<wbr>&nbsp;File name in narrow multibyte encoding: 要らない.txt 
-&nbsp;<wbr>&nbsp;File name in wide encoding: 要らない.txt
+&nbsp;&nbsp;File contents 
+&nbsp;&nbsp;File name in narrow multibyte encoding: 要らない.txt 
+&nbsp;&nbsp;File name in wide encoding: 要らない.txt
 
 <h2>See also</h2>
 

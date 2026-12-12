@@ -4,6 +4,7 @@ name: "stdshared_ptruse_count"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_ptruse_count/"
+description: "std::shared_ptr<T>::use_count - std::shared_ptr<T>::use_count"
 ---
 
 std::shared_ptr&lt;T&gt;::use_count - std::shared_ptr&lt;T&gt;::use_count
@@ -46,11 +47,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;sp1.use_count() == 1 
-&nbsp;<wbr>&nbsp;fun: sp.use_count() == 2
+&nbsp;&nbsp;sp1.use_count() == 1 
+&nbsp;&nbsp;fun: sp.use_count() == 2
 
 <h2>See also</h2>
 
 unique checks whether the managed object is managed only by the current shared_ptr instance 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i> 
 <i>(until C++20)</i> 

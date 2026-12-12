@@ -4,6 +4,7 @@ name: "storeid_file_rewrite"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-storeid_file_rewrite/"
+description: "storeid_file_rewrite - File based Store-ID helper for Squid"
 ---
 
 <pre> storeid_file_rewrite - File based Store-ID helper for Squid</pre>
@@ -16,7 +17,7 @@ url: "/docs/linux/man/8-storeid_file_rewrite/"
 
 This program acts as a store_id helper program, rewriting URLs passed by Squid into storage-ids that can be used to achieve better caching for websites that use different URLs for the same content. 
 
- It takes a text file with two tab separated columns. Column 1: Regular expression to match against the URL Column 2: Rewrite rule to generate a Store-ID Eg: ^http:\/\/[^\.]+\.dl\.sourceforge\.net\/(.*)<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><a rel="nofollow" HREF="http://dl.sourceforge.net.squid.internal/$1">http://dl.sourceforge.net.squid.internal/$1</a>
+ It takes a text file with two tab separated columns. Column 1: Regular expression to match against the URL Column 2: Rewrite rule to generate a Store-ID Eg: ^http:\/\/[^\.]+\.dl\.sourceforge\.net\/(.*)<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt><a rel="nofollow" HREF="http://dl.sourceforge.net.squid.internal/$1">http://dl.sourceforge.net.squid.internal/$1</a>
  
 
  Rewrite rules are matched in the same order as they appear in the rules file. So for best performance, sort it in order of frequency of occurrence. 

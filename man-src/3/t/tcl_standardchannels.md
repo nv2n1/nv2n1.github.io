@@ -25,8 +25,7 @@ description: "Tcl_StandardChannels – How the Tcl library deals with the standa
 <dt>2)</dt>
 <dd>All uninitialized standard channels are initialized to platform-specific default values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>(a)</dt>
 <dd>when open channels are listed with <code>Tcl_GetChannelNames</code> (or the <code>file channels</code> script command), or</dd>
 <dt>(b)</dt>

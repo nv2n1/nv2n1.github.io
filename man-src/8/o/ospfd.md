@@ -15,25 +15,25 @@ description: "ospfd – an OSPFv2 routing engine for use with Quagga routing sof
 <h2>Options</h2>
 <p>Options available for the <code>ospfd</code> command:</p>
 <dl>
-<dt><code>-d</code>, <code>&#8211;daemon</code></dt>
+<dt><code>-d</code>, <code>--daemon</code></dt>
 <dd>Runs in daemon mode, forking and exiting from tty.</dd>
-<dt><code>-f</code>, <code>&#8211;config-file </code><i>config-file</i></dt>
+<dt><code>-f</code>, <code>--config-file </code><i>config-file</i></dt>
 <dd>Specifies the config file to use for startup. If not specified this option will likely default to <i>/usr/local/etc/ospfd.conf</i>.</dd>
-<dt><code>-g</code>, <code>&#8211;group </code><i>group</i></dt>
+<dt><code>-g</code>, <code>--group </code><i>group</i></dt>
 <dd>Specify the group to run as. Default is <i>quagga</i>.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>A brief message.</dd>
-<dt><code>-i</code>, <code>&#8211;pid_file </code><i>pid-file</i></dt>
+<dt><code>-i</code>, <code>--pid_file </code><i>pid-file</i></dt>
 <dd>When ospfd starts its process identifier is written to <i>pid-file</i>. The init system uses the recorded PID to stop or restart ospfd. The likely default is <i>/var/run/ospfd.pid</i>.</dd>
-<dt><code>-P</code>, <code>&#8211;vty_port </code><i>port-number</i></dt>
+<dt><code>-P</code>, <code>--vty_port </code><i>port-number</i></dt>
 <dd>Specify the port that the ospfd VTY will listen on. This defaults to 2604, as specified in <i>/etc/services</i>.</dd>
-<dt><code>-A</code>, <code>&#8211;vty_addr </code><i>vty-address</i></dt>
+<dt><code>-A</code>, <code>--vty_addr </code><i>vty-address</i></dt>
 <dd>Specify the address that the ospfd VTY will listen on. Default is all interfaces.</dd>
-<dt><code>-u</code>, <code>&#8211;user </code><i>user</i></dt>
+<dt><code>-u</code>, <code>--user </code><i>user</i></dt>
 <dd>Specify the user to run as. Default is <i>quagga</i>.</dd>
-<dt><code>-a</code>, <code>&#8211;apiserver </code></dt>
+<dt><code>-a</code>, <code>--apiserver </code></dt>
 <dd>Enable OSPF apiserver. Default is disabled.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd>Print the version and exit.</dd></dl>
 <h2>Files</h2>
 <dl>

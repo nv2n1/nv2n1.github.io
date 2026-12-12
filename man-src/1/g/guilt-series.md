@@ -16,16 +16,13 @@ description: "guilt-series – Print the stack of patches"
 <h2>OPTIONS</h2>
 <p> -e</p>
 <dl>
-<dt>
-</dt><dd> Edit the series file.</dd></dl>
+<dd> Edit the series file.</dd></dl>
 <p> -g</p>
 <dl>
-<dt>
-</dt><dd> Instead of outputting the series, start gitk and display the applied patches. Ignores the verbose flag.</dd></dl>
+<dd> Instead of outputting the series, start gitk and display the applied patches. Ignores the verbose flag.</dd></dl>
 <p> -v</p>
 <dl>
-<dt>
-</dt><dd> Verbose output; adds an = next to the top most applied patch, and a + to all other applied patches</dd></dl>
+<dd> Verbose output; adds an = next to the top most applied patch, and a + to all other applied patches</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
 <h2>DOCUMENTATION</h2>
@@ -37,6 +34,5 @@ description: "guilt-series – Print the stack of patches"
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 </dl>

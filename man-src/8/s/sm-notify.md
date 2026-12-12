@@ -45,7 +45,7 @@ description: "sm-notify – send reboot notifications to NFS peers"
 <dt><code>-p</code><i> port</i></dt>
 <dd>Specifies the source port number <code>sm-notify</code> should use when sending reboot notifications. If this option is not specified, a randomly chosen ephemeral port is used.</dd>
 <dd>This option can be used to traverse a firewall between client and server.</dd>
-<dt><code>-P, </code><i></i><code>&#8211;state-directory-path</code><i> pathname</i></dt>
+<dt><code>-P, </code><i></i><code>--state-directory-path</code><i> pathname</i></dt>
 <dd>Specifies the pathname of the parent directory where NSM state information resides. If this option is not specified, <code>sm-notify</code> uses <i>/var/lib/nfs/statd</i> by default.</dd>
 <dd>After starting, <code>sm-notify</code> attempts to set its effective UID and GID to the owner and group of this directory.</dd>
 <dt><code>-v</code><i> ipaddr </i><code>|</code><i> hostname</i></dt>

@@ -5,6 +5,7 @@ name: "ibv_create_flow_action"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_create_flow_action/"
+description: "ibv_flow_action_esp - Flow action esp for verbs"
 ---
 
 ibv_flow_action_esp - Flow action esp for verbs 
@@ -12,8 +13,7 @@ ibv_flow_action_esp - Flow action esp for verbs
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 struct ibv_flow_action *
 ibv_create_flow_action_esp(struct ibv_context *ctx,
@@ -46,8 +46,7 @@ int ibv_destroy_flow_action(struct ibv_flow_action *action);
 <h3>action Argument</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 struct ibv_flow_action_esp {
     struct ibv_flow_action_esp_attr *esp_attr;
     /* See Key Material */
@@ -67,8 +66,7 @@ struct ibv_flow_action_esp {
 </dd><dt>esn
 </dt><dd> The starting value of the ESP extended sequence number. Valid only if IBV_FLOW_ACTION_ESP_MASK_ESN is set in comp_mask.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  The 32 bits of esn will be used to compute the full 64 bit ESN required for the AAD construction. 
  When in IB_UVERBS_FLOW_ACTION_ESP_FLAGS_INLINE_CRYPTO mode, the implementation will automatically track rollover of the lower 32 bits of the ESN. However, an update of the window is required once every 2ha31 sequences. 
  When in IB_UVERBS_FLOW_ACTION_ESP_FLAGS_FULL_OFFLOAD mode this value is automatically incremended and it is also used for anti-replay checks.</dd></dl>
@@ -85,8 +83,7 @@ struct ibv_flow_action_esp {
 <h3>ESP attributes</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 struct ibv_flow_action_esp_attr {
     uint32_t spi;
     uint32_t seq;
@@ -101,8 +98,7 @@ struct ibv_flow_action_esp_attr {
 <dt>IB_UVERBS_FLOW_ACTION_ESP_FLAGS_DECRYPT, IB_UVERBS_FLOW_ACTION_ESP_FLAGS_ENCRYPT
 </dt><dd> The action will decrypt or encrypt a packet using the provided keying material.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  The implementation may require that encrypt is only used with an egress flow steering rule, and that decrypt is only used with an ingress flow steering rule.</dd></dl>
 </dl>
 </dl>
@@ -155,8 +151,7 @@ struct ibv_flow_action_esp_attr {
 
  We require a "modify" command once every 2ha31 packets. This modify command allows the implementation in HW to be stateless, as follows:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 ESN 1 ESN 2 ESN 3 | -- -- -- -- -- -- -*-- -- -- -- -- -- - | -- -- -- -- -- -- -*-- -- -- -- -- -- - | -- -- -- -- -- -- -*ha ha ha ha ha ha
 </dd></dl>
  
@@ -169,8 +164,7 @@ ESN 1 ESN 2 ESN 3 | -- -- -- -- -- -- -*-- -- -- -- -- -- - | -- -- -- -- -- -- 
 
  For decryption the implementation uses the following state machine to determine ESN:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 if (!overlap) {
     use esn // regardless of packet.seq
 } else {    // new_window
@@ -187,8 +181,7 @@ if (!overlap) {
 <dt>IB_UVERBS_FLOW_ACTION_ESP_FLAGS_ESN_NEW_WINDOW
 </dt><dd> This flag is only used to provide stateless ESN support for inline crypto. It is used only for IB_UVERBS_FLOW_ACTION_ESP_FLAGS_INLINE_CRYPTO and IBV_FLOW_ACTION_ESP_MASK_ESN.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  Setting this flag indicates that the bottom of the replay window is between 2ha31 - 2ha32.</dd></dl>
 </dl>
 
@@ -198,8 +191,7 @@ if (!overlap) {
 
  The AES GCM crypto algorithm as defined by RFC4106. This struct is to be provided in keymat_ptr when keymat_proto is set to IBV_ACTION_ESP_KEYMAT_AES_GCM.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 struct ibv_flow_action_esp_aes_keymat_aes_gcm {
     uint64_t iv;
     uint32_t iv_algo; /* Use enum ib_uverbs_flow_action_esp_aes_gcm_keymat_iv_algo */
@@ -211,15 +203,13 @@ struct ibv_flow_action_esp_aes_keymat_aes_gcm {
 </dd><dt>iv
 </dt><dd> The starting value for the initialization vector used only with IB_UVERBS_FLOW_ACTION_ESP_FLAGS_FULL_OFFLOAD encryption as defined in RFC4106. This field is ignored for IB_UVERBS_FLOW_ACTION_ESP_FLAGS_INLINE_CRYPTO.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  For a given key, the IV MUST NOT be reused.</dd></dl>
 
 <dt>iv_algo
 </dt><dd> The algorithm used to transform/generate new IVs with IB_UVERBS_FLOW_ACTION_ESP_FLAGS_FULL_OFFLOAD encryption.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  The only supported value is IB_UVERBS_FLOW_ACTION_IV_ALGO_SEQ to generate sequantial IVs.</dd></dl>
 
 <dt>salt
@@ -245,8 +235,7 @@ struct ibv_flow_action_esp_aes_keymat_aes_gcm {
 
  This setting is only used in IB_UVERBS_FLOW_ACTION_ESP_FLAGS_FULL_OFFLOAD mode.
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 struct ibv_flow_action_esp_encap {
     void *val; /* pointer to struct ibv_flow_xxxx_filter */
     struct ibv_flow_action_esp_encap *next_ptr;

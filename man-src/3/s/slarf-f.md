@@ -23,7 +23,7 @@ description: "slarf.f –"
  H = I - tau * v * v**T
  where tau is a real scalar and v is a real vector.
  If tau = 0, then H is taken to be the unit matrix.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>SIDE</i> </dd>
@@ -60,7 +60,7 @@ description: "slarf.f –"
 <pre> WORK is REAL array, dimension
  (N) if SIDE = 'L'
  or (M) if SIDE = 'R'</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

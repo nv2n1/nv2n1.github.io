@@ -37,8 +37,7 @@ description: "XmLabelGadget — The LabelGadget widget class"
 <dt><code>_MOTIF_CLIPBOARD_TARGETS</code></dt>
 <dd>The widget transfers, as type <code>ATOM</code>, a list of the targets it supports for the <code>CLIPBOARD</code> selection. When <code>XmNlabelType</code> is <code>XmSTRING</code> or <code>XmPIXMAP_AND_STRING</code>, these include the following targets:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>_MOTIF_COMPOUND_STRING</code></dd>
 <dt> &bull;</dt>
@@ -652,8 +651,7 @@ description: "XmLabelGadget — The LabelGadget widget class"
 <dt><code>XmNalignment</code></dt>
 <dd>Specifies the label alignment for text or pixmap.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmALIGNMENT_BEGINNING</code> (left alignment)</dt>
 <dd>Causes the left sides of the lines of text to be vertically aligned with the left edge of the gadget. For a pixmap, its left side is vertically aligned with the left edge of the gadget.</dd>
 <dt><code>XmALIGNMENT_CENTER</code> (center alignment)</dt>
@@ -674,8 +672,7 @@ description: "XmLabelGadget — The LabelGadget widget class"
 <dt><code>XmNlabelType</code></dt>
 <dd>Specifies the label type.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmSTRING</code></dt>
 <dd>Text displays <code>XmNlabelString</code></dd>
 <dt><code>XmPIXMAP</code></dt>

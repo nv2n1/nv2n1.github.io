@@ -13,8 +13,7 @@ description: "jbd2_journal_try_to_free_buffers – try to free page buffers."
 <h2>Arguments</h2>
 <p><i>journal</i></p>
 <dl>
-<dd>
-</dd><dd>journal for operation</dd></dl>
+<dd>journal for operation</dd></dl>
 <p> <i>page</i></p>
 <dl>
 <dd>to try and free</dd></dl>

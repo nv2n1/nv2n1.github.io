@@ -13,37 +13,37 @@ description: "grub – the grub shell"
 <h2>Description</h2>
 <p>Enter the GRand Unified Bootloader command shell.</p>
 <dl>
-<dt><code>&#8211;batch</code></dt>
+<dt><code>--batch</code></dt>
 <dd>turn on batch mode for non-interactive use</dd>
-<dt><code>&#8211;boot-drive</code>=<i>DRIVE</i></dt>
+<dt><code>--boot-drive</code>=<i>DRIVE</i></dt>
 <dd>specify stage2 boot_drive [default=0x0]</dd>
-<dt><code>&#8211;config-file</code>=<i>FILE</i></dt>
+<dt><code>--config-file</code>=<i>FILE</i></dt>
 <dd>specify stage2 config_file [default=/boot/grub/grub.conf]</dd>
-<dt><code>&#8211;device-map</code>=<i>FILE</i></dt>
+<dt><code>--device-map</code>=<i>FILE</i></dt>
 <dd>use the device map file FILE</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>display this message and exit</dd>
-<dt><code>&#8211;hold</code></dt>
+<dt><code>--hold</code></dt>
 <dd>wait until a debugger will attach</dd>
-<dt><code>&#8211;install-partition</code>=<i>PAR</i></dt>
+<dt><code>--install-partition</code>=<i>PAR</i></dt>
 <dd>specify stage2 install_partition [default=0x20000]</dd>
-<dt><code>&#8211;no-config-file</code></dt>
+<dt><code>--no-config-file</code></dt>
 <dd>do not use the config file</dd>
-<dt><code>&#8211;no-curses</code></dt>
+<dt><code>--no-curses</code></dt>
 <dd>do not use curses</dd>
-<dt><code>&#8211;no-floppy</code></dt>
+<dt><code>--no-floppy</code></dt>
 <dd>do not probe any floppy drive</dd>
-<dt><code>&#8211;no-pager</code></dt>
+<dt><code>--no-pager</code></dt>
 <dd>do not use internal pager</dd>
-<dt><code>&#8211;preset-menu</code></dt>
+<dt><code>--preset-menu</code></dt>
 <dd>use the preset menu</dd>
-<dt><code>&#8211;probe-second-floppy</code></dt>
+<dt><code>--probe-second-floppy</code></dt>
 <dd>probe the second floppy drive</dd>
-<dt><code>&#8211;read-only</code></dt>
+<dt><code>--read-only</code></dt>
 <dd>do not write anything to devices</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>print verbose messages</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>print version information and exit</dd></dl>
 <h2>Reporting Bugs</h2>
 <p>Report bugs to &lt;bug-grub [at] gnu.org&gt;.</p>

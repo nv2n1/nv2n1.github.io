@@ -4,6 +4,7 @@ name: "stdlaunch"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlaunch/"
+description: "std::launch - std::launch"
 ---
 
 std::launch - std::launch
@@ -28,5 +29,5 @@ In addition, implementations are allowed to:
 <h2>See also</h2>
 
 async runs a function asynchronously (potentially in a new thread) and returns a std::future that will hold the result 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

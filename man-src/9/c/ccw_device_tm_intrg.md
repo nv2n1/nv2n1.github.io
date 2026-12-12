@@ -13,8 +13,7 @@ description: "ccw_device_tm_intrg – perform interrogate function"
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>ccw device on which to perform the interrogate function</dd></dl>
+<dd>ccw device on which to perform the interrogate function</dd></dl>
 <h2>Description</h2>
 <p>Perform an interrogate function on the given ccw device. Return zero on success, non-zero otherwise.</p>
 <h2>Author</h2>

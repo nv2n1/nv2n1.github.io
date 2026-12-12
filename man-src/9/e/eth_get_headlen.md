@@ -10,12 +10,11 @@ description: "eth_get_headlen – determine the length of header for an ethernet
 <p>eth_get_headlen &#8211; determine the length of header for an ethernet frame</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>u32 eth_get_headlen(void&nbsp;<wbr>*&nbsp;<wbr></code><i>data</i><code>, unsigned int&nbsp;<wbr></code><i>len</i><code>);</code></dt></dl>
+<dt> <code>u32 eth_get_headlen(void&nbsp;*&nbsp;</code><i>data</i><code>, unsigned int&nbsp;</code><i>len</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>data</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to start of frame</dd></dl>
+<dd>pointer to start of frame</dd></dl>
 <p> <i>len</i></p>
 <dl>
 <dd>total length of frame</dd></dl>

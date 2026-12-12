@@ -54,8 +54,7 @@ description: "QuantLib::MixedScheme – Mixed (explicit/implicit) scheme for fin
 <dd>The differential operator must be linear for this evolver to work.</dd></dl>
 <p> <code>Possible enhancements</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>derive variable theta schemes</dd>
 <dt>*</dt>

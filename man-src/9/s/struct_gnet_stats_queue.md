@@ -4,6 +4,7 @@ name: "struct_gnet_stats_queue"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_gnet_stats_queue/"
+description: "struct_gnet_stats_queue - queuing statistics"
 ---
 
 struct_gnet_stats_queue - queuing statistics

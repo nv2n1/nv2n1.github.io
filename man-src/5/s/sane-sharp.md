@@ -36,25 +36,25 @@ Sharp JX-325</pre>
 <p> where <i>special</i> is the path-name for the special device that corresponds to a SCSI scanner. The special device name must be a generic SCSI device or a symlink to such a device. Under Linux, such a device name could be <i>/dev/sga</i> or <i>/dev/sge</i>, for example. See <code><a href="/docs/linux/man/5-sane-scsi/">sane-scsi</a></code>(5) for details.</p>
 <h2>Scan Options</h2>
 <dl>
-<dt><code>&#8211;mode</code></dt>
+<dt><code>--mode</code></dt>
 <dd>Scan Mode. Possible settings are: <i>Lineart</i> (1 bit black &amp; white scans), <i>Gray</i> (8 bit gray scale scans), <i>Lineart Color</i> (bi-level color scans), and <i>Color</i> (8 bit RGB scans). The default value is <i>Color.</i> </dd>
-<dt><code>&#8211;halftone-pattern</code></dt>
+<dt><code>--halftone-pattern</code></dt>
 <dd>Halftone Pattern. Available only for the JX-330 series scanners. Possible settings: <i>none</i>, <i>Dither Bayer</i>, <i>Dither Spiral</i>, <i>Dither Dispersed</i> and <i>Error Diffusion</i>. The default value is <i>none</i>. </dd>
-<dt><code>&#8211;source</code></dt>
+<dt><code>--source</code></dt>
 <dd>Paper Source. This option is only available if an automatic document feeder or a transparency adapter is installed. Possible settings are: <i>Flatbed</i>, <i>Automatic Document Feeder</i>, and <i>Transparency Adapter</i>. If an ADF or a transparency adapter is installed, using it is the default selection. </dd>
-<dt><code>&#8211;custom-gamma</code></dt>
+<dt><code>--custom-gamma</code></dt>
 <dd>Custom Gamma This option determines whether a builtin or a custom gamma table is used. Possible settings are: <i>yes</i> (enables custom gamma tables) or <i>no</i> (enables a built gamma table). </dd>
-<dt><code>&#8211;gamma</code></dt>
+<dt><code>--gamma</code></dt>
 <dd>Gamma. This option is only available if <code>Custom Gamma</code> is set to <i>no</i>. Possible values are: <i>1.0</i> or <i>2.2</i>. The default value is <i>2.2</i>. (The JX-250 and JX-350 have no built in gamma correction; for these scanners, a gamma table is downloaded to the scanner by the backend.) </dd>
-<dt><code>&#8211;gamma-table</code></dt>
+<dt><code>--gamma-table</code></dt>
 <dd>Gamma Table. Allowed values: 0..255; 256 numbers must be defined. The default values are 0, 1, 2, .. 255 (i.e., gamma == 1). This table is only used for gray scale scans. </dd>
-<dt><code>&#8211;red-gamma-table</code></dt>
+<dt><code>--red-gamma-table</code></dt>
 <dd>Red Gamma Table. Allowed values: 0..255; 256 numbers must be defined. The default values are 0, 1, 2, .. 255 (i.e., gamma == 1). </dd>
-<dt><code>&#8211;green-gamma-table</code></dt>
+<dt><code>--green-gamma-table</code></dt>
 <dd>Green Gamma Table. Allowed values: 0..255; 256 numbers must be defined. The default values are 0, 1, 2, .. 255 (i.e., gamma == 1). </dd>
-<dt><code>&#8211;blue-gamma-table</code></dt>
+<dt><code>--blue-gamma-table</code></dt>
 <dd>Blue Gamma Table. Allowed values: 0..255; 256 numbers must be defined. The default values are 0, 1, 2, .. 255 (i.e., gamma == 1). </dd>
-<dt><code>&#8211;resolution</code></dt>
+<dt><code>--resolution</code></dt>
 <dd>Selects the resolution of the scanned image. Allowed values: <i>30..600</i> (JX-330, JX-350 and JX-610) and <i>30..400</i> (JX-250). The default value is 150. </dd>
 <dt><code>-l</code>, <code>-t</code>, <code>-x</code>, <code>-y</code></dt>
 <dd>Scan Window. Top-left x position of scan area (<code>-l</code>), top-left y position of scan area (<code>-t</code>), bottom right x position of scan area (<code>-x</code>) and bottom right y position of scan area (<code>-y</code>). The possible settings depend on the scanner model and, for the JX-250 and the JX-350, also on the usage of the automatic document feeder resp. the transparency adapter. Please refer to the values allowed by <code>xscanimage</code>(1), or <code><a href="/docs/linux/man/1-xsane/">xsane</a></code>(1). With <code><a href="/docs/linux/man/1-scanimage/">scanimage</a></code>(1), enter one of the following commands in order to see the allowed parameter values for the scan window: </dd>
@@ -62,17 +62,17 @@ Sharp JX-325</pre>
 <dd>scanimage -d sharp &#8211;source &quot;Automatic Document Feeder&quot; &#8211;help </dd>
 <p> scanimage -d sharp &#8211;source Flatbed &#8211;help </p>
 <p> scanimage -d sharp &#8211;source &quot;Transparency Adapter&quot; &#8211;help</dl>
-<dt><code>&#8211;edge emphasis</code></dt>
+<dt><code>--edge emphasis</code></dt>
 <dd>Edge emphasis. This option is not available for the JX-250 and the JX-350. Possible settings: <i>None</i>, <i>Middle</i>, <i>Strong</i>, and <i>Blur</i>. The default value is <i>None</i>. </dd>
-<dt><code>&#8211;threshold</code></dt>
+<dt><code>--threshold</code></dt>
 <dd>Sets the threshold for black and white pixels in lineart mode. Possible values are 1..255. The default value is 128. This option is only available in scan mode <i>lineart</i>. </dd>
-<dt><code>&#8211;threshold-red</code></dt>
+<dt><code>--threshold-red</code></dt>
 <dd>Sets the threshold for the red component of a pixel in in lineart color scan mode. Possible values are 1..255. The default value is 128. This option is only available in scan mode color <i>lineart</i>. </dd>
-<dt><code>&#8211;threshold-green</code></dt>
+<dt><code>--threshold-green</code></dt>
 <dd>Sets the threshold for the green component of a pixel in in lineart color scan mode. Possible values are 1..255. The default value is 128. This option is only available in scan mode color <i>lineart .</i> </dd>
-<dt><code>&#8211;threshold-blue</code></dt>
+<dt><code>--threshold-blue</code></dt>
 <dd>Sets the threshold for the blue component of a pixel in in lineart color scan mode. Possible values are 1..255. The default value is 128. This option is only available in scan mode color <i>lineart</i>. </dd>
-<dt><code>&#8211;lightcolor</code></dt>
+<dt><code>--lightcolor</code></dt>
 <dd>Sets the color of the light source. Possible values are <i>white</i>, <i>red</i>, <i>green</i> and <i>blue</i>. The default value is <i>white</i>. This option is only available in scan modes <i>lineart color</i> and <i>color</i>. </dd>
 </dl>
 <h2>Adf Usage</h2>

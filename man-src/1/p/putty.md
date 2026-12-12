@@ -20,7 +20,7 @@ putty &amp;nbsp;
 <h2>OPTIONS</h2>
 <p> The command-line options supported by <code>putty</code> are:</p>
 <dl>
-<dt><code>&#8211;display</code> <i>display-name</i></dt>
+<dt><code>--display</code> <i>display-name</i></dt>
 <dd> Specify the X display on which to open <code>putty</code>. (Note this option has a double minus sign, even though none of the others do. This is because this option is supplied automatically by GTK. Sorry.)</dd>
 <dt><code>-fn</code> <i>font-name</i></dt>
 <dd> Specify the font to use for normal text displayed in the terminal.</dd>
@@ -57,14 +57,13 @@ putty &amp;nbsp;
 <dt><code>-cs</code> <i>charset</i></dt>
 <dd> This option specifies the character set in which <code>putty</code> should assume the session is operating. This character set will be used to interpret all the data received from the session, and all input you type or paste into <code>putty</code> will be converted into this character set before being sent to the session.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Any character set name which is valid in a MIME header (and supported by <code>putty</code>) should be valid here (examples are `<code>ISO-8859-1</code>&#8216;, `<code>windows-1252</code>&#8216; or `<code>UTF-8</code>&#8216;). Also, any character encoding which is valid in an X logical font description should be valid (`<code>ibm-cp437</code>&#8216;, for example). </p>
 <p> <code>putty</code>&#8216;s default behaviour is to use the same character encoding as its primary font. If you supply a Unicode (<code>iso10646-1</code>) font, it will default to the UTF-8 character set. </p>
 <p> Character set names are case-insensitive.</dd></dl>
 <dt><code>-nethack</code></dt>
 <dd> Tells <code>putty</code> to enable NetHack keypad mode, in which the numeric keypad generates the NetHack <code>hjklyubn</code> direction keys. This enables you to play NetHack with the numeric keypad without having to use the NetHack <code>number_pad</code> option (which requires you to press `<code>n</code>&#8216; before any repeat count). So you can move with the numeric keypad, and enter repeat counts with the normal number keys.</dd>
-<dt><code>-help</code>, <code>&#8211;help</code></dt>
+<dt><code>-help</code>, <code>--help</code></dt>
 <dd> Display a message summarizing the available options.</dd>
 <dt><code>-pgpfp</code></dt>
 <dd> Display the fingerprints of the PuTTY PGP Master Keys, to aid in verifying new files released by the PuTTY team.</dd>

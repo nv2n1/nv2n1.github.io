@@ -38,6 +38,6 @@ description: "SDL_Overlay – YUV video overlay"
 #define SDL_YUY2_OVERLAY 0x32595559 /* Packed mode: Y0+U0+Y1+V0 */
 #define SDL_UYVY_OVERLAY 0x59565955 /* Packed mode: U0+Y0+V0+Y1 */
 #define SDL_YVYU_OVERLAY 0x55595659 /* Packed mode: Y0+V0+Y1+U0 */</tt></pre>
-<p>&nbsp;<wbr>More information on YUV formats can be found at&nbsp;<wbr><i><a rel="nofollow" href="http://www.webartz.com/fourcc/indexyuv.htm">http://www.webartz.com/fourcc/indexyuv.htm</a>&nbsp;<wbr>(link to URL&nbsp;<wbr><a href="http://www.webartz.com/fourcc/indexyuv.htm)">http://www.webartz.com/fourcc/indexyuv.htm)</a>&nbsp;<wbr></i>.</p>
+<p>&nbsp;More information on YUV formats can be found at&nbsp;<i><a rel="nofollow" href="http://www.webartz.com/fourcc/indexyuv.htm">http://www.webartz.com/fourcc/indexyuv.htm</a>&nbsp;(link to URL&nbsp;<a href="http://www.webartz.com/fourcc/indexyuv.htm)">http://www.webartz.com/fourcc/indexyuv.htm)</a>&nbsp;</i>.</p>
 <h2>See Also</h2>
 <p><i></i><code>SDL_CreateYUVOverlay</code>, <i></i><code>SDL_LockYUVOverlay</code>, <i></i><code>SDL_UnlockYUVOverlay</code>, <i></i><code>SDL_FreeYUVOverlay</code></p>

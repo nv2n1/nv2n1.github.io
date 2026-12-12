@@ -19,11 +19,11 @@ description: "routestopped – The Shorewall file that governs what traffic flow
 <p> <code>INTERFACE</code> &#8211; <i>interface</i></p>
 <dl>
 <dd>Interface through which host(s) communicate with the firewall</dd></dl>
-<p> <code>HOST(S)</code> (Optional) &#8211; [<code>&#8211;</code>|<i>address</i>[,<i>address</i>]&#8230;]</p>
+<p> <code>HOST(S)</code> (Optional) &#8211; [<code>--</code>|<i>address</i>[,<i>address</i>]&#8230;]</p>
 <dl>
 <dd>Comma-separated list of IP/subnet addresses. If your kernel and iptables include iprange match support, IP address ranges are also allowed. </dd>
 <p> If left empty or supplied as &quot;-&quot;, 0.0.0.0/0 is assumed.</dl>
-<p> <code>OPTIONS</code> (Optional) &#8211; [<code>&#8211;</code>|<i>option</i>[<code>,</code><i>option</i>]&#8230;]</p>
+<p> <code>OPTIONS</code> (Optional) &#8211; [<code>--</code>|<i>option</i>[<code>,</code><i>option</i>]&#8230;]</p>
 <dl>
 <dd>A comma-separated list of options. The order of the options is not important but the list can contain no embedded whitespace. The currently-supported options are: </dd>
 <p> <code>routeback</code></p>
@@ -53,8 +53,7 @@ description: "routestopped – The Shorewall file that governs what traffic flow
 <h2>Example</h2>
 <p>Example 1:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre> #INTERFACE HOST(S) OPTIONS PROTO DEST SOURCE
  # PORT(S) PORT(S)

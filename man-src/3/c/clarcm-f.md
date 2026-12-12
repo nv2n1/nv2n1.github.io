@@ -22,7 +22,7 @@ description: "clarcm.f –"
  C := A * B,
  where A is M by M and real; B is M by N and complex;
  C is M by N and complex.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>M</i> </dd>
@@ -54,7 +54,7 @@ description: "clarcm.f –"
  The leading dimension of the array C. LDC &gt;=max(1,M).</pre>
 <p><i>RWORK</i> </p>
 <pre> RWORK is REAL array, dimension (2*M*N)</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

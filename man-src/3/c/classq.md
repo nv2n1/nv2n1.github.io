@@ -18,8 +18,7 @@ description: "classq.f –"
 <p> <code>CLASSQ</code> updates a sum of squares represented in scaled form. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CLASSQ returns the values scl and ssq such that
     ( scl**2 )*ssq = x( 1 )**2 +...+ x( n )**2 + ( scale**2 )*sumsq,
@@ -33,11 +32,10 @@ description: "classq.f –"
  SCALE and SUMSQ are overwritten by scl and ssq respectively.
  The routine makes only one pass through the vector X.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
           The number of elements to be used from the vector X.
@@ -66,18 +64,16 @@ description: "classq.f –"
           On entry, the value  sumsq  in the equation above.
           On exit, SUMSQ is overwritten with the value  ssq .
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 107 of file classq.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -4,11 +4,12 @@ name: "xmfontselector"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmfontselector/"
+description: "The Font Selector widget"
 ---
 
 The Font Selector widget
 <h2>Synopsis</h2>#include &lt;Xm/FontS.h&gt;
-<h2>Description</h2><table> <tr VALIGN=top></tr><tr VALIGN=top><td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td></tr> </table> 
+<h2>Description</h2><table> <tr VALIGN=top></tr><tr VALIGN=top><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr> </table> 
 
  The Font Selector widget allows users to easily choose a font by selecting the font family and size of the font. The bold and italic attributes may also be set for any font for which they are available. Any font may be passed to the font selector by the application as the initial value shown to the user. Advanced features greatly extend the widget's functionality. 
 
@@ -133,151 +134,151 @@ The Font Selector widget
  XiFontSelector&lt;named by application&gt;
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XiPanedtopPane
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XiPanedtopPane
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmComboBoxfamilies
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmComboBoxfamilies
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt; See XmComboBox for list of children &gt;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt; See XmComboBox for list of children &gt;
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmSeparatorseparator
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmSeparatorseparator
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XiComboBoxsizes
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XiComboBoxsizes
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt; See XmComboBox for list of children &gt;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt; See XmComboBox for list of children &gt;
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmSeparatorseparator
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmSeparatorseparator
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmButtonBoxboldItalicBox
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmButtonBoxboldItalicBox
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmToggleButtonboldButton
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmToggleButtonboldButton
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmToggleButtonitalicButton
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmToggleButtonitalicButton
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmSeparatorseparator
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmSeparatorseparator
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmToggleButtonoptionButton
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmToggleButtonoptionButton
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmSeparatorseparator
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmSeparatorseparator
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmPanedmiddlePane
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmPanedmiddlePane
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmPanedleftPane
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmPanedleftPane
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmButtonBoxchoiceBox
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmButtonBoxchoiceBox
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmToggleButtonxlfdButton
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmToggleButtonxlfdButton
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmToggleButtonotherButton
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmToggleButtonotherButton
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmSeparatorseparator
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmSeparatorseparator
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmButtonBoxresolutionBox
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmButtonBoxresolutionBox
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmToggleButtondpi75Button
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmToggleButtondpi75Button
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmToggleButtondpi100Button
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmToggleButtondpi100Button
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmToggleButtonanyButton
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmToggleButtonanyButton
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmSeparatorseparator
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmSeparatorseparator
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmSeparatorseparator
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmSeparatorseparator
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmButtonBoxspacingBox
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmButtonBoxspacingBox
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmToggleButtonproportionalButton
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmToggleButtonproportionalButton
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmToggleButtonmonoButton
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmToggleButtonmonoButton
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmToggleButtonbothButton
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmToggleButtonbothButton
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmSeparatorseparator
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmSeparatorseparator
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmButtonBoxotherChoiceBox
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmButtonBoxotherChoiceBox
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmToggleButtonscalingButton
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmToggleButtonscalingButton
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmToggleButtonisoButton
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmToggleButtonisoButton
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmToggleButtonshowNameButton
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmToggleButtonshowNameButton
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmRowColum encodingOptionMenu
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmRowColum encodingOptionMenu
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmLabelGadget OptionLabel 
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmLabelGadget OptionLabel 
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmCascadeButtonGadget OptionButton
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmCascadeButtonGadget OptionButton
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmMenuShell menuShell
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmMenuShell menuShell
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmRowColum pulldownMenu
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmRowColum pulldownMenu
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;dependent on XmNencoding&gt;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;dependent on XmNencoding&gt;
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmSeparatorseparator
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmSeparatorseparator
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmSeparatorseparator
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmSeparatorseparator
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmButtonBoxbox
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmButtonBoxbox
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmScrolledWindowtextSW
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmScrolledWindowtextSW
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmScrollBarvbar
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmScrollBarvbar
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmTexttext
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmTexttext
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmSeparatorseparator
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmSeparatorseparator
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmLabelnameLabel
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmLabelnameLabel
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmSeparatorseparator
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmSeparatorseparator
  
 
 <h2>Copyright</h2>Copyright (c) 1992 by Integrated Computer Solutions, Inc.

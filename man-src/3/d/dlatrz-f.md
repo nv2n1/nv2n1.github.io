@@ -22,7 +22,7 @@ description: "dlatrz.f –"
  [ A1 A2 ] = [ A(1:M,1:M) A(1:M,N-L+1:N) ] as ( R 0 ) * Z, by means
  of orthogonal transformations. Z is an (M+L)-by-(M+L) orthogonal
  matrix and, R and A1 are M-by-M upper triangular matrices.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>M</i> </dd>
@@ -51,7 +51,7 @@ description: "dlatrz.f –"
  The scalar factors of the elementary reflectors.</pre>
 <p><i>WORK</i> </p>
 <pre> WORK is DOUBLE PRECISION array, dimension (M)</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -84,7 +84,7 @@ description: "dlatrz.f –"
  the upper triangular part of A1.
  Z is given by
  Z = Z( 1 ) * Z( 2 ) * ... * Z( m ).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 141 of file dlatrz.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

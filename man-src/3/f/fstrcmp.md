@@ -5,6 +5,7 @@ name: "fstrcmp"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fstrcmp/"
+description: "fstrcmp - fuzzy comparison of two strings"
 ---
 
 fstrcmp - fuzzy comparison of two strings

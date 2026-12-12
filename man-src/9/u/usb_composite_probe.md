@@ -13,8 +13,7 @@ description: "usb_composite_probe – register a composite driver"
 <h2>Arguments</h2>
 <p><i>driver</i></p>
 <dl>
-<dd>
-</dd><dd>the driver to register</dd></dl>
+<dd>the driver to register</dd></dl>
 <h2>Context</h2>
 <p>single threaded during gadget setup</p>
 <h2>Description</h2>

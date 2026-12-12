@@ -4,6 +4,7 @@ name: "stdctypeisstdctypedo_is"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdctypeisstdctypedo_is/"
+description: "std::ctype<CharT>::is,std::ctype<CharT>::do_is - std::ctype<CharT>::is,std::ctype<CharT>::do_is"
 ---
 
 std::ctype&lt;CharT&gt;::is,std::ctype&lt;CharT&gt;::do_is - std::ctype&lt;CharT&gt;::is,std::ctype&lt;CharT&gt;::do_is
@@ -85,15 +86,15 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;'0' is a digit 
-&nbsp;<wbr>&nbsp;U+7a is: alnum 
-&nbsp;<wbr>&nbsp;U+df is: alnum 
-&nbsp;<wbr>&nbsp;U+6c34 is: alnum 
-&nbsp;<wbr>&nbsp;U+1d10b is: punct
+&nbsp;&nbsp;'0' is a digit 
+&nbsp;&nbsp;U+7a is: alnum 
+&nbsp;&nbsp;U+df is: alnum 
+&nbsp;&nbsp;U+6c34 is: alnum 
+&nbsp;&nbsp;U+1d10b is: punct
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;classifies a character or a character sequence, using the classification table 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;classifies a character or a character sequence, using the classification table 
 is <i>(public member function of std::ctype&lt;char&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;classifies a wide character according to the specified LC_CTYPE category 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;classifies a wide character according to the specified LC_CTYPE category 
 iswctype <i>(function)</i> 

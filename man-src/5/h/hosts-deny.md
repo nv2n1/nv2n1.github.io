@@ -31,7 +31,7 @@ description: "hosts_access – format of host access control files"
 <dd>Blank lines or lines that begin with a `#&#8217; character are ignored. This permits you to insert comments and whitespace so that the tables are easier to read.</dd>
 <dt>&bull;</dt>
 <dd>All other lines should satisfy the following format, things between [] being optional: </dd>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp; daemon_list : client_list [ : shell_command ]</dl>
+<p> &nbsp;&nbsp;&nbsp; daemon_list : client_list [ : shell_command ]</dl>
 <p> <i>daemon_list</i> is a list of one or more daemon process names (argv[0] values) or server port numbers or wildcards (see below). </p>
 <p> <i>client_list</i> is a list of one or more host names, host addresses, patterns or wildcards (see below) that will be matched against the client host name or address. </p>
 <p> The more complex forms <i>daemon [at] host</i> and <i>user [at] host</i> are explained in the sections on server endpoint patterns and on client username lookups, respectively. </p>
@@ -104,12 +104,12 @@ description: "hosts_access – format of host access control files"
 <p> Characters in % expansions that may confuse the shell are replaced by underscores.</p>
 <h2>Server Endpoint Patterns</h2>
 <p>In order to distinguish clients by the network address that they connect to, use patterns of the form: </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp; process_name [at] host_pattern : client_list &#8230; </p>
+<p> &nbsp;&nbsp;&nbsp; process_name [at] host_pattern : client_list &#8230; </p>
 <p> Patterns like these can be used when the machine has different internet addresses with different internet hostnames. Service providers can use this facility to offer FTP, GOPHER or WWW archives with internet names that may even belong to different organizations. See also the `twist&#8217; option in the <a href="/docs/linux/man/5-hosts_options/">hosts_options</a>(5) document. Some systems (Solaris, FreeBSD) can have more than one internet address on one physical interface; with other systems you may have to resort to SLIP or PPP pseudo interfaces that live in a dedicated network address space. </p>
 <p> The host_pattern obeys the same syntax rules as host names and addresses in client_list context. Usually, server endpoint information is available only with connection-oriented services.</p>
 <h2>Client Username Lookup</h2>
 <p>When the client host supports the RFC 931 protocol or one of its descendants (TAP, IDENT, RFC 1413) the wrapper programs can retrieve additional information about the owner of a connection. Client username information, when available, is logged together with the client host name, and can be used to match patterns like: </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp; daemon_list : &#8230; user_pattern [at] host_pattern &#8230; </p>
+<p> &nbsp;&nbsp;&nbsp; daemon_list : &#8230; user_pattern [at] host_pattern &#8230; </p>
 <p> The daemon wrappers can be configured at compile time to perform rule-driven username lookups (default) or to always interrogate the client host. In the case of rule-driven username lookups, the above rule would cause username lookup only when both the <i>daemon_list</i> and the <i>host_pattern</i> match. </p>
 <p> A user pattern has the same syntax as a daemon process pattern, so the same wildcards apply (netgroup membership is not supported). One should not get carried away with username lookups, though.</p>
 <dl>
@@ -122,7 +122,7 @@ description: "hosts_access – format of host access control files"
 <dt>&bull;</dt>
 <dd>Username lookups may cause noticeable delays for non-UNIX users. The default timeout for username lookups is 10 seconds: too short to cope with slow networks, but long enough to irritate PC users.</dd></dl>
 <p> Selective username lookups can alleviate the last problem. For example, a rule like: </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp; daemon_list : @pcnetgroup ALL@ALL </p>
+<p> &nbsp;&nbsp;&nbsp; daemon_list : @pcnetgroup ALL@ALL </p>
 <p> would match members of the pc netgroup without doing username lookups, but would perform username lookups with all other systems.</p>
 <h2>Detecting Address Spoofing Attacks</h2>
 <p>A flaw in the sequence number generator of many TCP/IP implementations allows intruders to easily impersonate trusted hosts and to break in via, for example, the remote shell service. The IDENT (RFC931 etc.) service can be used to detect such and other host address spoofing attacks. </p>

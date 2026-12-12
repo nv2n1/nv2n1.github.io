@@ -4,11 +4,12 @@ name: "ncl_idsfft"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_idsfft/"
+description: "IDSFFT - Performs smooth surface fitting when the projections of the data points in the X-Y plane are irregularly distributed in the plane."
 ---
 
 IDSFFT - Performs smooth surface fitting when the projections of the data points in the X-Y plane are irregularly distributed in the plane. 
 
-<h2>Synopsis</h2>&nbsp;<wbr>CALL IDSFFT&nbsp;<wbr>(MD, NDP, XD, YD, ZD, MREG, NREG, KREG, 
+<h2>Synopsis</h2>&nbsp;CALL IDSFFT&nbsp;(MD, NDP, XD, YD, ZD, MREG, NREG, KREG, 
  + XREG, YREG, ZREG, IWK, WK)
 <h2>C-Binding Synopsis</h2>#include &lt;ncarg/ncargC.h&gt; 
 
@@ -17,7 +18,7 @@ IDSFFT - Performs smooth surface fitting when the projections of the data points
  float *yreg, float *zreg, int *iwk, float *wk)
 <h2>Description</h2><dl COMPACT><dt>MD
 </dt><dd>(Integer, Input/output) - Mode of computation (must be 1, 2, or 3).
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>1
+</dd><dl COMPACT><dl COMPACT><dt>1
 </dt><dd>If this is the first call to this subroutine, or if the value of NDP has been changed from the previous call, or if the contents of the XD or YD arrays have been changed from the previous call.
 </dd><dt>2
 </dt><dd>If the values of NDP and the XD, YD arrays are unchanged from the previous call, but new values for XREG, YREG are being used. If MD=2 and NDP has been changed since the previous call to IDSFFT, an error return occurs.

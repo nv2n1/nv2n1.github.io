@@ -49,4 +49,4 @@ description: "BitlBee – IRC gateway to IM chat networks"
 <p> This program is distributed in the hope that it will be useful, but <code>WITHOUT ANY WARRANTY</code>; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. </p>
 <p> You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 59 Temple PLace, Suite 330, Boston, MA 02111-1307 USA</p>
 <h2>Authors</h2>
-<p>&nbsp;<wbr>Wilmer van der Gaast&nbsp;<wbr>&lt;wilmer [at] gaast.net&gt;</p>
+<p>&nbsp;Wilmer van der Gaast&nbsp;&lt;wilmer [at] gaast.net&gt;</p>

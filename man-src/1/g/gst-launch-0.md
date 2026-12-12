@@ -19,53 +19,53 @@ description: "gst-launch – build and run a GStreamer pipeline"
 <h2>OPTIONS</h2>
 <p> <i>gst-launch</i> accepts the following options:</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help synopsis and available FLAGS</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Output status information and property notifications</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Do not print any progress information</dd>
-<dt><code>-m, &#8211;messages</code></dt>
+<dt><code>-m, --messages</code></dt>
 <dd> Output messages posted on the pipeline&#8217;s bus</dd>
-<dt><code>-t, &#8211;tags</code></dt>
+<dt><code>-t, --tags</code></dt>
 <dd> Output tags (also known as metadata)</dd>
-<dt><code>-e, &#8211;eos-on-shutdown</code></dt>
+<dt><code>-e, --eos-on-shutdown</code></dt>
 <dd> Force an EOS event on sources before shutting the pipeline down. This is useful to make sure muxers create readable files when a muxing pipeline is shut down forcefully via Control-C.</dd>
-<dt><code>-i, &#8211;index</code></dt>
+<dt><code>-i, --index</code></dt>
 <dd> Gather and print index statistics. This is mostly useful for playback or recording pipelines.</dd>
-<dt><code>-o FILE, &#8211;output=FILE</code></dt>
+<dt><code>-o FILE, --output=FILE</code></dt>
 <dd> Save XML representation of pipeline to FILE and exit (DEPRECATED, DO NOT USE)</dd>
-<dt><code>-f, &#8211;no-fault</code></dt>
+<dt><code>-f, --no-fault</code></dt>
 <dd> Do not install a fault handler</dd>
-<dt><code>&#8211;no-sigusr-handler</code></dt>
+<dt><code>--no-sigusr-handler</code></dt>
 <dd> Do not install signal handlers for SIGUSR1 (play) and SIGUSR2 (stop)</dd>
-<dt><code>-T, &#8211;trace</code></dt>
+<dt><code>-T, --trace</code></dt>
 <dd> Print memory allocation traces. The feature must be enabled at compile time to work.</dd>
 </dl>
 <h2>GSTREAMER OPTIONS</h2>
 <p> <i>gst-launch</i> also accepts the following options that are common to all GStreamer applications:</p>
 <dl>
-<dt><code>&#8211;gst-version</code></dt>
+<dt><code>--gst-version</code></dt>
 <dd> Prints the version string of the <i>GStreamer</i> core library.</dd>
-<dt><code>&#8211;gst-fatal-warnings</code></dt>
+<dt><code>--gst-fatal-warnings</code></dt>
 <dd> Causes <i>GStreamer</i> to abort if a warning message occurs. This is equivalent to setting the environment variable G_DEBUG to &#8216;fatal_warnings&#8217; (see the section <i>environment variables</i> below for further information).</dd>
-<dt><code>&#8211;gst-debug=STRING</code></dt>
+<dt><code>--gst-debug=STRING</code></dt>
 <dd> A comma separated list of category_name:level pairs to specify debugging levels for each category. Level is in the range 0-5 where 0 will show no messages, and 5 will show all messages. The wildcard * can be used to match category names. </dd>
 <p> Use &#8211;gst-debug-help to show category names </p>
 <p> Example: GST_CAT:5,GST_ELEMENT_*:3,oggdemux:5 </p>
-<dt><code>&#8211;gst-debug-level=LEVEL</code></dt>
+<dt><code>--gst-debug-level=LEVEL</code></dt>
 <dd> Sets the threshold for printing debugging messages. A higher level will print more messages. The useful range is 0-5, with the default being 0.</dd>
-<dt><code>&#8211;gst-debug-no-color</code></dt>
+<dt><code>--gst-debug-no-color</code></dt>
 <dd> <i>GStreamer</i> normally prints debugging messages so that the messages are color-coded when printed to a terminal that handles ANSI escape sequences. Using this option causes <i>GStreamer</i> to print messages without color. Setting the <code>GST_DEBUG_NO_COLOR</code> environment variable will achieve the same thing.</dd>
-<dt><code>&#8211;gst-debug-disable</code></dt>
+<dt><code>--gst-debug-disable</code></dt>
 <dd> Disables debugging.</dd>
-<dt><code>&#8211;gst-debug-help</code></dt>
+<dt><code>--gst-debug-help</code></dt>
 <dd> Prints a list of available debug categories and their default debugging level.</dd>
-<dt><code>&#8211;gst-plugin-spew</code></dt>
+<dt><code>--gst-plugin-spew</code></dt>
 <dd> <i>GStreamer</i> info flags to set Enable printout of errors while loading <i>GStreamer</i> plugins</dd>
-<dt><code>&#8211;gst-plugin-path=PATH</code></dt>
+<dt><code>--gst-plugin-path=PATH</code></dt>
 <dd> Add directories separated with &#8216;:&#8217; to the plugin search path</dd>
-<dt><code>&#8211;gst-plugin-load=PLUGINS</code></dt>
+<dt><code>--gst-plugin-load=PLUGINS</code></dt>
 <dd> Preload plugins specified in a comma-separated list. Another way to specify plugins to preload is to use the environment variable GST_PLUGIN_PATH </dd>
 </dl>
 <h2>PIPELINE DESCRIPTION</h2>
@@ -109,102 +109,102 @@ description: "gst-launch – build and run a GStreamer pipeline"
 <p> The examples below assume that you have the correct plug-ins available. In general, &quot;osssink&quot; can be substituted with another audio output plug-in such as &quot;esdsink&quot;, &quot;alsasink&quot;, &quot;osxaudiosink&quot;, or &quot;artsdsink&quot;. Likewise, &quot;xvimagesink&quot; can be substituted with &quot;ximagesink&quot;, &quot;sdlvideosink&quot;, &quot;osxvideosink&quot;, or &quot;aasink&quot;. Keep in mind though that different sinks might accept different formats and even the same sink might accept different formats on different machines, so you might need to add converter elements like audioconvert and audioresample (for audio) or ffmpegcolorspace (for video) in front of the sink to make things work. </p>
 <p> <code>Audio playback</code> </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch filesrc location=music.mp3&nbsp;<wbr>!&nbsp;<wbr>mad&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>audioresample&nbsp;<wbr>!&nbsp;<wbr>osssink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch filesrc location=music.mp3&nbsp;!&nbsp;mad&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;audioresample&nbsp;!&nbsp;osssink</code><br/>
  Play the mp3 music file &quot;music.mp3&quot; using a libmad-based plug-in and output to an OSS device </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch filesrc location=music.ogg&nbsp;<wbr>!&nbsp;<wbr>oggdemux&nbsp;<wbr>!&nbsp;<wbr>vorbisdec&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>audioresample&nbsp;<wbr>!&nbsp;<wbr>osssink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch filesrc location=music.ogg&nbsp;!&nbsp;oggdemux&nbsp;!&nbsp;vorbisdec&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;audioresample&nbsp;!&nbsp;osssink</code><br/>
  Play an Ogg Vorbis format file </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch gnomevfssrc location=music.mp3&nbsp;<wbr>!&nbsp;<wbr>mad&nbsp;<wbr>!&nbsp;<wbr>osssink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch gnomevfssrc location=music.mp3&nbsp;!&nbsp;mad&nbsp;!&nbsp;osssink</code><br/>
  <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch gnomevfssrc location=<a rel="nofollow" href="http://domain.com/music.mp3">http://domain.com/music.mp3</a>&nbsp;<wbr>!&nbsp;<wbr>mad&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>audioresample&nbsp;<wbr>!&nbsp;<wbr>osssink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch gnomevfssrc location=<a rel="nofollow" href="http://domain.com/music.mp3">http://domain.com/music.mp3</a>&nbsp;!&nbsp;mad&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;audioresample&nbsp;!&nbsp;osssink</code><br/>
  Play an mp3 file or an http stream using GNOME-VFS </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch gnomevfssrc location=<a href="smb://computer/music.mp3">smb://computer/music.mp3</a>&nbsp;<wbr>!&nbsp;<wbr>mad&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>audioresample&nbsp;<wbr>!&nbsp;<wbr>osssink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch gnomevfssrc location=<a href="smb://computer/music.mp3">smb://computer/music.mp3</a>&nbsp;!&nbsp;mad&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;audioresample&nbsp;!&nbsp;osssink</code><br/>
  Use GNOME-VFS to play an mp3 file located on an SMB server </p>
 <p> <code>Format conversion</code> </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch filesrc location=music.mp3&nbsp;<wbr>!&nbsp;<wbr>mad&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>vorbisenc&nbsp;<wbr>!&nbsp;<wbr>oggmux&nbsp;<wbr>!&nbsp;<wbr>filesink location=music.ogg</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch filesrc location=music.mp3&nbsp;!&nbsp;mad&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;vorbisenc&nbsp;!&nbsp;oggmux&nbsp;!&nbsp;filesink location=music.ogg</code><br/>
  Convert an mp3 music file to an Ogg Vorbis file </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch filesrc location=music.mp3&nbsp;<wbr>!&nbsp;<wbr>mad&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>flacenc&nbsp;<wbr>!&nbsp;<wbr>filesink location=test.flac</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch filesrc location=music.mp3&nbsp;!&nbsp;mad&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;flacenc&nbsp;!&nbsp;filesink location=test.flac</code><br/>
  Convert to the FLAC format </p>
 <p> <code>Other</code> </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch filesrc location=music.wav&nbsp;<wbr>!&nbsp;<wbr>wavparse&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>audioresample&nbsp;<wbr>!&nbsp;<wbr>osssink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch filesrc location=music.wav&nbsp;!&nbsp;wavparse&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;audioresample&nbsp;!&nbsp;osssink</code><br/>
  Plays a .WAV file that contains raw audio data (PCM). </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch filesrc location=music.wav&nbsp;<wbr>!&nbsp;<wbr>wavparse&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>vorbisenc&nbsp;<wbr>!&nbsp;<wbr>oggmux&nbsp;<wbr>!&nbsp;<wbr>filesink location=music.ogg</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch filesrc location=music.wav&nbsp;!&nbsp;wavparse&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;vorbisenc&nbsp;!&nbsp;oggmux&nbsp;!&nbsp;filesink location=music.ogg</code><br/>
  <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch filesrc location=music.wav&nbsp;<wbr>!&nbsp;<wbr>wavparse&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>lame&nbsp;<wbr>!&nbsp;<wbr>filesink location=music.mp3</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch filesrc location=music.wav&nbsp;!&nbsp;wavparse&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;lame&nbsp;!&nbsp;filesink location=music.mp3</code><br/>
  Convert a .WAV file containing raw audio data into an Ogg Vorbis or mp3 file </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch cdparanoiasrc mode=continuous&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>lame&nbsp;<wbr>!&nbsp;<wbr>id3v2mux&nbsp;<wbr>!&nbsp;<wbr>filesink location=cd.mp3</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch cdparanoiasrc mode=continuous&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;lame&nbsp;!&nbsp;id3v2mux&nbsp;!&nbsp;filesink location=cd.mp3</code><br/>
  rips all tracks from compact disc and convert them into a single mp3 file </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch cdparanoiasrc track=5&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>lame&nbsp;<wbr>!&nbsp;<wbr>id3v2mux&nbsp;<wbr>!&nbsp;<wbr>filesink location=track5.mp3</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch cdparanoiasrc track=5&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;lame&nbsp;!&nbsp;id3v2mux&nbsp;!&nbsp;filesink location=track5.mp3</code><br/>
  rips track 5 from the CD and converts it into a single mp3 file </p>
 <p> Using <code>gst-inspect</code>(1), it is possible to discover settings like the above for cdparanoiasrc that will tell it to rip the entire cd or only tracks of it. Alternatively, you can use an URI and gst-launch-0.10 will find an element (such as cdparanoia) that supports that protocol for you, e.g.: <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch&nbsp;<wbr><a href="cdda://5">cdda://5</a>&nbsp;<wbr>!&nbsp;<wbr>lame vbr=new vbr-quality=6&nbsp;<wbr>!&nbsp;<wbr>filesink location=track5.mp3</code> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch&nbsp;<a href="cdda://5">cdda://5</a>&nbsp;!&nbsp;lame vbr=new vbr-quality=6&nbsp;!&nbsp;filesink location=track5.mp3</code> </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch osssrc&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>vorbisenc&nbsp;<wbr>!&nbsp;<wbr>oggmux&nbsp;<wbr>!&nbsp;<wbr>filesink location=input.ogg</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch osssrc&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;vorbisenc&nbsp;!&nbsp;oggmux&nbsp;!&nbsp;filesink location=input.ogg</code><br/>
  records sound from your audio input and encodes it into an ogg file </p>
 <p> <code>Video</code> </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch filesrc location=JB_FF9_TheGravityOfLove.mpg&nbsp;<wbr>!&nbsp;<wbr>dvddemux&nbsp;<wbr>!&nbsp;<wbr>mpeg2dec&nbsp;<wbr>!&nbsp;<wbr>xvimagesink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch filesrc location=JB_FF9_TheGravityOfLove.mpg&nbsp;!&nbsp;dvddemux&nbsp;!&nbsp;mpeg2dec&nbsp;!&nbsp;xvimagesink</code><br/>
  Display only the video portion of an MPEG-1 video file, outputting to an X display window </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch filesrc location=/flflfj.vob&nbsp;<wbr>!&nbsp;<wbr>dvddemux&nbsp;<wbr>!&nbsp;<wbr>mpeg2dec&nbsp;<wbr>!&nbsp;<wbr>sdlvideosink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch filesrc location=/flflfj.vob&nbsp;!&nbsp;dvddemux&nbsp;!&nbsp;mpeg2dec&nbsp;!&nbsp;sdlvideosink</code><br/>
  Display the video portion of a .vob file (used on DVDs), outputting to an SDL window </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch filesrc location=movie.mpg&nbsp;<wbr>!&nbsp;<wbr>dvddemux name=demuxer&nbsp;<wbr>&nbsp;<wbr>demuxer.&nbsp;<wbr>!&nbsp;<wbr>queue&nbsp;<wbr>!&nbsp;<wbr>mpeg2dec&nbsp;<wbr>!&nbsp;<wbr>sdlvideosink&nbsp;<wbr>&nbsp;<wbr>demuxer.&nbsp;<wbr>!&nbsp;<wbr>queue&nbsp;<wbr>!&nbsp;<wbr>mad&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>audioresample&nbsp;<wbr>!&nbsp;<wbr>osssink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch filesrc location=movie.mpg&nbsp;!&nbsp;dvddemux name=demuxer&nbsp;&nbsp;demuxer.&nbsp;!&nbsp;queue&nbsp;!&nbsp;mpeg2dec&nbsp;!&nbsp;sdlvideosink&nbsp;&nbsp;demuxer.&nbsp;!&nbsp;queue&nbsp;!&nbsp;mad&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;audioresample&nbsp;!&nbsp;osssink</code><br/>
  Play both video and audio portions of an MPEG movie </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch filesrc location=movie.mpg&nbsp;<wbr>!&nbsp;<wbr>mpegdemux name=demuxer&nbsp;<wbr>&nbsp;<wbr>demuxer.&nbsp;<wbr>!&nbsp;<wbr>queue&nbsp;<wbr>!&nbsp;<wbr>mpeg2dec&nbsp;<wbr>!&nbsp;<wbr>ffmpegcolorspace&nbsp;<wbr>!&nbsp;<wbr>sdlvideosink&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>demuxer.&nbsp;<wbr>!&nbsp;<wbr>queue&nbsp;<wbr>!&nbsp;<wbr>mad&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>audioresample&nbsp;<wbr>!&nbsp;<wbr>osssink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch filesrc location=movie.mpg&nbsp;!&nbsp;mpegdemux name=demuxer&nbsp;&nbsp;demuxer.&nbsp;!&nbsp;queue&nbsp;!&nbsp;mpeg2dec&nbsp;!&nbsp;ffmpegcolorspace&nbsp;!&nbsp;sdlvideosink&nbsp;&nbsp;&nbsp;demuxer.&nbsp;!&nbsp;queue&nbsp;!&nbsp;mad&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;audioresample&nbsp;!&nbsp;osssink</code><br/>
  Play an AVI movie with an external text subtitle stream </p>
 <p> This example also shows how to refer to specific pads by name if an element (here: textoverlay) has multiple sink or source pads. </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch textoverlay name=overlay&nbsp;<wbr>!&nbsp;<wbr>ffmpegcolorspace&nbsp;<wbr>!&nbsp;<wbr>videoscale&nbsp;<wbr>!&nbsp;<wbr>autovideosink&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>filesrc location=movie.avi&nbsp;<wbr>!&nbsp;<wbr>decodebin2&nbsp;<wbr>!&nbsp;<wbr>ffmpegcolorspace&nbsp;<wbr>!&nbsp;<wbr>overlay.video_sink&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>filesrc location=movie.srt&nbsp;<wbr>!&nbsp;<wbr>subparse&nbsp;<wbr>!&nbsp;<wbr>overlay.text_sink</code> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch textoverlay name=overlay&nbsp;!&nbsp;ffmpegcolorspace&nbsp;!&nbsp;videoscale&nbsp;!&nbsp;autovideosink&nbsp;&nbsp;&nbsp;filesrc location=movie.avi&nbsp;!&nbsp;decodebin2&nbsp;!&nbsp;ffmpegcolorspace&nbsp;!&nbsp;overlay.video_sink&nbsp;&nbsp;&nbsp;filesrc location=movie.srt&nbsp;!&nbsp;subparse&nbsp;!&nbsp;overlay.text_sink</code> </p>
 <p> Play an AVI movie with an external text subtitle stream using playbin2 </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch playbin2 uri=file:///path/to/movie.avi suburi=file:///path/to/movie.srt</code> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch playbin2 uri=file:///path/to/movie.avi suburi=file:///path/to/movie.srt</code> </p>
 <p> <code>Network streaming</code> </p>
 <p> Stream video using RTP and network elements. </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch v4l2src&nbsp;<wbr>!&nbsp;<wbr>video/x-raw-yuv,width=128,height=96,format='(fourcc)&#8217;UYVY&nbsp;<wbr>!&nbsp;<wbr>ffmpegcolorspace&nbsp;<wbr>!&nbsp;<wbr>ffenc_h263&nbsp;<wbr>!&nbsp;<wbr>video/x-h263&nbsp;<wbr>!&nbsp;<wbr>rtph263ppay pt=96&nbsp;<wbr>!&nbsp;<wbr>udpsink host=192.168.1.1 port=5000 sync=false</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch v4l2src&nbsp;!&nbsp;video/x-raw-yuv,width=128,height=96,format='(fourcc)&#8217;UYVY&nbsp;!&nbsp;ffmpegcolorspace&nbsp;!&nbsp;ffenc_h263&nbsp;!&nbsp;video/x-h263&nbsp;!&nbsp;rtph263ppay pt=96&nbsp;!&nbsp;udpsink host=192.168.1.1 port=5000 sync=false</code><br/>
  This command would be run on the transmitter </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch udpsrc port=5000&nbsp;<wbr>!&nbsp;<wbr>application/x-rtp, clock-rate=90000,payload=96&nbsp;<wbr>!&nbsp;<wbr>rtph263pdepay queue-delay=0&nbsp;<wbr>!&nbsp;<wbr>ffdec_h263&nbsp;<wbr>!&nbsp;<wbr>xvimagesink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch udpsrc port=5000&nbsp;!&nbsp;application/x-rtp, clock-rate=90000,payload=96&nbsp;!&nbsp;rtph263pdepay queue-delay=0&nbsp;!&nbsp;ffdec_h263&nbsp;!&nbsp;xvimagesink</code><br/>
  Use this command on the receiver </p>
 <p> <code>Diagnostic</code> </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch -v fakesrc num-buffers=16&nbsp;<wbr>!&nbsp;<wbr>fakesink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch -v fakesrc num-buffers=16&nbsp;!&nbsp;fakesink</code><br/>
  Generate a null stream and ignore it (and print out details). </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch audiotestsrc&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>audioresample&nbsp;<wbr>!&nbsp;<wbr>osssink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch audiotestsrc&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;audioresample&nbsp;!&nbsp;osssink</code><br/>
  Generate a pure sine tone to test the audio output </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch videotestsrc&nbsp;<wbr>!&nbsp;<wbr>xvimagesink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch videotestsrc&nbsp;!&nbsp;xvimagesink</code><br/>
  <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch videotestsrc&nbsp;<wbr>!&nbsp;<wbr>ximagesink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch videotestsrc&nbsp;!&nbsp;ximagesink</code><br/>
  Generate a familiar test pattern to test the video output </p>
 <p> <code>Automatic linking</code> </p>
 <p> You can use the decodebin element to automatically select the right elements to get a working pipeline. </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch filesrc location=musicfile&nbsp;<wbr>!&nbsp;<wbr>decodebin&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>audioresample&nbsp;<wbr>!&nbsp;<wbr>osssink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch filesrc location=musicfile&nbsp;!&nbsp;decodebin&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;audioresample&nbsp;!&nbsp;osssink</code><br/>
  Play any supported audio format </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch filesrc location=videofile&nbsp;<wbr>!&nbsp;<wbr>decodebin name=decoder&nbsp;<wbr>&nbsp;<wbr>decoder.&nbsp;<wbr>!&nbsp;<wbr>queue&nbsp;<wbr>!&nbsp;<wbr>audioconvert&nbsp;<wbr>!&nbsp;<wbr>audioresample&nbsp;<wbr>!&nbsp;<wbr>osssink&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>decoder.&nbsp;<wbr>!&nbsp;<wbr>ffmpegcolorspace&nbsp;<wbr>!&nbsp;<wbr>xvimagesink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch filesrc location=videofile&nbsp;!&nbsp;decodebin name=decoder&nbsp;&nbsp;decoder.&nbsp;!&nbsp;queue&nbsp;!&nbsp;audioconvert&nbsp;!&nbsp;audioresample&nbsp;!&nbsp;osssink&nbsp;&nbsp;&nbsp;decoder.&nbsp;!&nbsp;ffmpegcolorspace&nbsp;!&nbsp;xvimagesink</code><br/>
  Play any supported video format with video and audio output. Threads are used automatically. To make this even easier, you can use the playbin element: </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch playbin uri=file:///home/joe/foo.avi</code> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch playbin uri=file:///home/joe/foo.avi</code> </p>
 <p> <code>Filtered connections</code> </p>
 <p> These examples show you how to use filtered caps. </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch videotestsrc&nbsp;<wbr>!&nbsp;<wbr>&#8216;video/x-raw-yuv,format=(fourcc)YUY2;video/x-raw-yuv,format=(fourcc)YV12&#8217;&nbsp;<wbr>!&nbsp;<wbr>xvimagesink</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch videotestsrc&nbsp;!&nbsp;&#8216;video/x-raw-yuv,format=(fourcc)YUY2;video/x-raw-yuv,format=(fourcc)YV12&#8217;&nbsp;!&nbsp;xvimagesink</code><br/>
  Show a test image and use the YUY2 or YV12 video format for this. </p>
 <p> <code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gst-launch osssrc&nbsp;<wbr>!&nbsp;<wbr>&#8216;audio/x-raw-int,rate=[32000,64000],width=[16,32],depth={16,24,32},signed=(boolean)true&#8217;&nbsp;<wbr>!&nbsp;<wbr>wavenc&nbsp;<wbr>!&nbsp;<wbr>filesink location=recording.wav</code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gst-launch osssrc&nbsp;!&nbsp;&#8216;audio/x-raw-int,rate=[32000,64000],width=[16,32],depth={16,24,32},signed=(boolean)true&#8217;&nbsp;!&nbsp;wavenc&nbsp;!&nbsp;filesink location=recording.wav</code><br/>
  record audio and write it to a .wav file. Force usage of signed 16 to 32 bit samples and a sample rate between 32kHz and 64KHz. </p>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>

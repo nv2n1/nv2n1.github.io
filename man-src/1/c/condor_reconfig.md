@@ -19,58 +19,47 @@ description: "condor_reconfig Reconfigure HTCondor daemons"
 <h2>Options</h2>
 <p> <code>-help</code></p>
 <dl>
-<dt>
-</dt><dd> Display usage information</dd>
+<dd> Display usage information</dd>
 </dl>
 <p> <code>-version</code></p>
 <dl>
-<dt>
-</dt><dd> Display version information</dd>
+<dd> Display version information</dd>
 </dl>
 <p> <code>-debug</code></p>
 <dl>
-<dt>
-</dt><dd> Causes debugging information to be sent to stderr , based on the value of the configuration variable TOOL_DEBUG</dd>
+<dd> Causes debugging information to be sent to stderr , based on the value of the configuration variable TOOL_DEBUG</dd>
 </dl>
 <p> <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i></p>
 <dl>
-<dt>
-</dt><dd> Specify a pool by giving the central manager&#8217;s host name and an optional port number</dd>
+<dd> Specify a pool by giving the central manager&#8217;s host name and an optional port number</dd>
 </dl>
 <p> <code>-name </code> <i>hostname</i></p>
 <dl>
-<dt>
-</dt><dd> Send the command to a machine identified by <i>hostname</i></dd>
+<dd> Send the command to a machine identified by <i>hostname</i></dd>
 </dl>
 <p> <i>hostname</i></p>
 <dl>
-<dt>
-</dt><dd> Send the command to a machine identified by <i>hostname</i></dd>
+<dd> Send the command to a machine identified by <i>hostname</i></dd>
 </dl>
 <p> <code>-addr </code> <i>&lt;a.b.c.d:port&gt;</i></p>
 <dl>
-<dt>
-</dt><dd> Send the command to a machine&#8217;s master located at <i>&lt;a.b.c.d:port&gt;</i></dd>
+<dd> Send the command to a machine&#8217;s master located at <i>&lt;a.b.c.d:port&gt;</i></dd>
 </dl>
 <p> <i>&lt;a.b.c.d:port&gt;</i></p>
 <dl>
-<dt>
-</dt><dd> Send the command to a machine located at <i>&lt;a.b.c.d:port&gt;</i></dd>
+<dd> Send the command to a machine located at <i>&lt;a.b.c.d:port&gt;</i></dd>
 </dl>
 <p> <code>-constraint </code> <i>expression</i></p>
 <dl>
-<dt>
-</dt><dd> Apply this command only to machines matching the given ClassAd <i>expression</i></dd>
+<dd> Apply this command only to machines matching the given ClassAd <i>expression</i></dd>
 </dl>
 <p> <code>-all</code></p>
 <dl>
-<dt>
-</dt><dd> Send the command to all machines in the pool</dd>
+<dd> Send the command to all machines in the pool</dd>
 </dl>
 <p> <code>-daemon </code> <i>daemonname</i></p>
 <dl>
-<dt>
-</dt><dd> Send the command to the named daemon. Without this option, the command is sent to the <i>condor_master</i> daemon.</dd>
+<dd> Send the command to the named daemon. Without this option, the command is sent to the <i>condor_master</i> daemon.</dd>
 </dl>
 <h2>Exit Status</h2>
 <p> <i>condor_reconfig</i> will exit with a status value of 0 (zero) upon success, and it will exit with the value 1 (one) upon failure. </p>

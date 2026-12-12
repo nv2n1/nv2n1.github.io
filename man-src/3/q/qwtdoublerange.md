@@ -60,7 +60,7 @@ description: "QwtDoubleRange – A class which controls a value within an interv
 <dl COMPACT>
 <dd>The value is clipped when it lies outside the range. When the range is <code>QwtDoubleRange::periodic</code>, it will be mapped to a point in the interval such that </dd>
 <pre>new value := x + n * (max. value - min. value)</pre>
-<p>&nbsp;<wbr>with an integer number n.&nbsp;<wbr></dl>
+<p>&nbsp;with an integer number n.&nbsp;</dl>
 <p> Reimplemented in <code>QwtAbstractSlider</code>.</p>
 <h3>void QwtDoubleRange::incPages (int nPages) [virtual]</h3>
 <p>Increment the value by a specified number of pages. </p>
@@ -113,7 +113,7 @@ description: "QwtDoubleRange – A class which controls a value within an interv
 <pre>point = value + n * width .fi
 if the user tries to set a new value which is outside the range. If the range is nonperiodic (the default), values outside the range will be clipped.
 <code>Parameters:</code>
-<dl COMPACT><dt></dt><dd><i>tf</i> true for a periodic range 
+<dl COMPACT><dd><i>tf</i> true for a periodic range 
 </dd></dl></pre>
 <h3>void QwtDoubleRange::setRange (double vmin, double vmax, double vstep = 0.0, int pageSize = 1)</h3>
 <p>Specify range and step size. </p>
@@ -125,8 +125,7 @@ if the user tries to set a new value which is outside the range. If the range is
  <i>pageSize</i> page size in steps</dd></dl>
 <p> <code>Warning:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>A change of the range changes the value if it lies outside the new range. The current value will *not* be adjusted to the new step raster.</dd>
 <dt>*</dt>
@@ -157,7 +156,7 @@ if the user tries to set a new value which is outside the range. If the range is
 <dl COMPACT>
 <dd>The value is clipped when it lies outside the range. When the range is <code>QwtDoubleRange::periodic</code>, it will be mapped to a point in the interval such that </dd>
 <pre>new value := x + n * (max. value - min. value)</pre>
-<p>&nbsp;<wbr>with an integer number n.&nbsp;<wbr></dl>
+<p>&nbsp;with an integer number n.&nbsp;</dl>
 <p> Reimplemented in <code>QwtAbstractSlider</code>, and <code>QwtCounter</code>.</p>
 <h3>double QwtDoubleRange::step () const</h3>
 <p><code>Returns:</code></p>

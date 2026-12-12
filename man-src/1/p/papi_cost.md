@@ -5,6 +5,7 @@ name: "papi_cost"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-papi_cost/"
+description: "papi_cost - papi_cost utility. file cost.c"
 ---
 
 papi_cost - papi_cost utility. 

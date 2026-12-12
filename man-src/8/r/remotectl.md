@@ -17,17 +17,17 @@ description: "remotectl – Remote Access Configuration"
 <p><code>certificate</code></p>
 <dl>
 <dd>Manage Cockpit&#8217;s SSL certificate. If used without options will check if cockpit has a valid certificate without making any changes. </dd>
-<p> <code>&#8211;ensure</code> Ensure that a certificate exists and can be loaded. Certificate will be created if it does not already exist. </p>
-<p> <code>&#8211;user username</code> The unix user that should own the certificate. Only takes effect if used with <code>&#8211;ensure</code>. </p>
-<p> <code>&#8211;group groupname</code> The unix group that should read the certificate. Only takes effect if used with <code>&#8211;ensure</code>. </p>
+<p> <code>--ensure</code> Ensure that a certificate exists and can be loaded. Certificate will be created if it does not already exist. </p>
+<p> <code>--user username</code> The unix user that should own the certificate. Only takes effect if used with <code>--ensure</code>. </p>
+<p> <code>--group groupname</code> The unix group that should read the certificate. Only takes effect if used with <code>--ensure</code>. </p>
 <p> If any additional arguments are given, they are treated as files that should be combined to create a certificate file. If the combined files validate, they will be saved in the appropriate location using the name of the first file given with the extension changed to .cert. For example: </p>
 <p> <code>remotectl certificate server.pem chain.pem key.pem</code> </p>
 <p> will result in server.cert. If server.cert already exists it will be overwritten.</dl>
 <h2>Options</h2>
-<p><code>&#8211;help</code></p>
+<p><code>--help</code></p>
 <dl>
 <dd>Show help options.</dd></dl>
-<p> <code>&#8211;verbose</code></p>
+<p> <code>--verbose</code></p>
 <dl>
 <dd>Print verbose messages about the task</dd></dl>
 <h2>Bugs</h2>

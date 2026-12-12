@@ -4,6 +4,7 @@ name: "ncl_getset"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_getset/"
+description: "GETSET - returns a set of values which, if used as arguments in a call to SET, will cause normalization transformation 1, axis linear/log scaling (internal..."
 ---
 
 GETSET - returns a set of values which, if used as arguments in a call to SET, will cause normalization transformation 1, axis linear/log scaling (internal parameter 'LS'), and axis mirror imaging (internal parameter 'MI') to be defined in such a way as to duplicate the combined effects of the current normalization transformation, axis scaling, and axis mirror imaging. 
@@ -30,7 +31,7 @@ GETSET - returns a set of values which, if used as arguments in a call to SET, w
 </dt><dd>(an output variable of type REAL) defines the top margin of the window in user coordinates.
 </dd><dt>LS
 </dt><dd>(an output variable of type INTEGER) defines the linear/log nature of the mapping, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>1
+</dd><dl COMPACT><dl COMPACT><dt>1
 </dt><dd>linear X, linear Y
 </dd><dt>2
 </dt><dd>linear X, log Y

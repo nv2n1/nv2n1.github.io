@@ -16,23 +16,19 @@ description: "kjscmd – KDE KJSEmbed interpreter"
 <p> <code>kjscmd</code></p>
 <dd>is a tool for launching KJSEmbed scripts from the command line. It will run the scripts contained in the named <i>file</i> using KJSEmbed. It does not accept &#8211; (stdin) as a <i>file</i>.</dd>
 <h2>APPLICATION OPTIONS</h2>
-<p> <code>-e</code>,<code>&#8211;exec</code></p>
+<p> <code>-e</code>,<code>--exec</code></p>
 <dl>
-<dt>
-</dt><dd> execute script in <i>file</i> without gui support.</dd></dl>
-<p> <code>-i</code>,<code>&#8211;interactive</code></p>
+<dd> execute script in <i>file</i> without gui support.</dd></dl>
+<p> <code>-i</code>,<code>--interactive</code></p>
 <dl>
-<dt>
-</dt><dd> start interactive <code>kjs</code> interpreter.</dd></dl>
-<p> <code>-n</code>,<code>&#8211;no-kde</code></p>
+<dd> start interactive <code>kjs</code> interpreter.</dd></dl>
+<p> <code>-n</code>,<code>--no-kde</code></p>
 <dl>
-<dt>
-</dt><dd> start without KDE KApplication support.</dd></dl>
+<dd> start without KDE KApplication support.</dd></dl>
 <h2>USAGE</h2>
 <p> The most common way to run <code>kjscmd</code> is simply as </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>kjscmd</code><i>file</i>
 </pre>
@@ -45,13 +41,11 @@ description: "kjscmd – KDE KJSEmbed interpreter"
 <h2>AUTHOR</h2>
 <p> <code>Harri Porten</code> &lt;porten [at] kde.org&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>
 <h2>NOTES</h2>
 <dl>
 <dt> 1.</dt>
 <dd> bugs.kde.org</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://bugs.kde.org">http://bugs.kde.org</a></dd></dl>
+<dd> <a rel="nofollow" href="http://bugs.kde.org">http://bugs.kde.org</a></dd></dl>
 </dl>

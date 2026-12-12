@@ -34,8 +34,7 @@ description: "mkfs.gfs2 – create a gfs2 filesystem"
 <dt><code>-o</code></dt>
 <dd>Specify extended options. Multiple options can be separated by commas. Valid extended options are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>help</code></dt>
 <dd>Display an extended options help summary, then exit.</dd>
 <dt><code>sunit=</code><i>bytes</i></dt>
@@ -48,8 +47,7 @@ description: "mkfs.gfs2 – create a gfs2 filesystem"
 <dt><code>-p</code> <i>protocol</i></dt>
 <dd>Specify the locking protocol to use when no locking protocol is specified at mount time. Valid locking protocols are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>lock_dlm</code></dt>
 <dd>This is the default. It enables DLM-based locking for use in shared storage configurations.</dd>
 <dt><code>lock_nolock</code></dt>
@@ -66,7 +64,7 @@ description: "mkfs.gfs2 – create a gfs2 filesystem"
 <dt><i>block-count</i></dt>
 <dd>Use <i>block-count</i> as the size of the filesystem instead of using the whole device. <i>block-count</i> is specified as a number of filesystem blocks.</dd></dl>
 <h2>Example</h2>
-<pre><dl><dt></dt><dd># mkfs.gfs2 -t mycluster:mygfs2 -p lock_dlm -j 2 /dev/vg0/lv_gfs2
+<pre><dl><dd># mkfs.gfs2 -t mycluster:mygfs2 -p lock_dlm -j 2 /dev/vg0/lv_gfs2
 This will create a gfs2 filesystem on the block device /dev/vg0/lv_gfs2. It
 will belong to a cluster named &quot;mycluster&quot; and use the &quot;mygfs2&quot; lock space. It
 will use DLM for locking and create journals for a two-node cluster.

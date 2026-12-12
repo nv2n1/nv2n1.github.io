@@ -84,11 +84,9 @@ description: "dash – command interpreter (shell)"
 <p>Reserved words are words that have special meaning to the shell and are recognized at the beginning of a line and after a control operator. The following are reserved words:</p>
 <dl COMPACT>
 <dt><code>! Ta </code>elif Ta fi Ta while Ta case</dt>
-<dd>
-</dd><dt><code>else Ta </code>for Ta then Ta { Ta }</dt>
-<dd>
-</dd><dt><code>do Ta </code>done Ta until Ta if Ta esac</dt>
-<dd></dd></dl>
+<dt><code>else Ta </code>for Ta then Ta { Ta }</dt>
+<dt><code>do Ta </code>done Ta until Ta if Ta esac</dt>
+</dl>
 <p> Their meaning is discussed later.</p>
 <h3>Aliases</h3>
 <p>An alias is a name and corresponding value set using the <a href="/docs/linux/man/1-alias/">alias</a>(1) builtin command. Whenever a reserved word may occur (see above), and after checking for reserved words, the shell checks the word to see if it matches an alias. If it does, it replaces it in the input stream with its value. For example, if there is an alias called &#8220;lf&#8221; with the value &#8220;ls -F&#8221; then the input: </p>
@@ -257,7 +255,7 @@ esac</pre>
 <dd>Expands to the number of positional parameters.</dd>
 <dt><code>?</code></dt>
 <dd>Expands to the exit status of the most recent pipeline.</dd>
-<dt><code>&#8211; (Hyphen.)</code></dt>
+<dt><code>-- (Hyphen.)</code></dt>
 <dd>Expands to the current option flags (the single-letter option names concatenated into a string) as specified on invocation, by the set builtin command, or implicitly by the shell.</dd>
 <dt><code>$</code></dt>
 <dd>Expands to the process ID of the invoked shell. A subshell retains the same value of $ as its parent.</dd>
@@ -336,8 +334,7 @@ esac</pre>
 <p>This section lists the builtin commands which are builtin because they need to perform some operation that can&#8217;t be performed by a separate process. In addition to these, there are several other commands that may be builtin for efficiency (e.g. <a href="/docs/linux/man/1-printf/">printf</a>(1), <a href="/docs/linux/man/1-echo/">echo</a>(1), <a href="/docs/linux/man/1-test/">test</a>(1), etc).</p>
 <dl COMPACT>
 <dt><code>:</code></dt>
-<dd>
-</dd><dt><code>true</code></dt>
+<dt><code>true</code></dt>
 <dd>A null command that returns a 0 (true) exit value.</dd>
 <dt><code>. file</code></dt>
 <dd>The commands in the specified file are read and executed by the shell.</dd>
@@ -346,8 +343,7 @@ esac</pre>
 <dt><code>bg [ </code><i>job ] &#8230;</i></dt>
 <dd>Continue the specified jobs (or the current job if no jobs are given) in the background.</dd>
 <dt><code> command</code> [-<code>p</code> ] [-<code>v</code> ] [-<code>V</code> ] <i>command</i> [<i>arg &#8230;</i> ]</dt>
-<dd>
-</dd><dd>Execute the specified command but ignore shell functions when searching for it. (This is useful when you have a shell function with the same name as a builtin command.)</dd>
+<dd>Execute the specified command but ignore shell functions when searching for it. (This is useful when you have a shell function with the same name as a builtin command.)</dd>
 <dl COMPACT>
 <dt><code>-p</code></dt>
 <dd>search for command using a <code>PATH</code> that guarantees to find all the standard utilities.</dd>
@@ -356,13 +352,10 @@ esac</pre>
 <dt><code>-v</code></dt>
 <dd>Do not execute the command but search for the command and print the absolute pathname of utilities, the name for builtins or the expansion of aliases.</dd></dl>
 <dt><code>cd </code><i>file &#8230;</i></dt>
-<dd>
-</dd><dt><code> cd </code>[-<code>LP</code> ] [<i>directory</i> ]</dt>
-<dd>
-</dd><dd>Switch to the specified directory (default <code>HOME )</code> If an entry for <code>CDPATH</code> appears in the environment of the <code>cd</code> command or the shell variable <code>CDPATH</code> is set and the directory name does not begin with a slash, then the directories listed in <code>CDPATH</code> will be searched for the specified directory. The format of <code>CDPATH</code> is the same as that of <code>PATH</code> If a single dash is specified as the argument, it will be replaced by the value of <code>OLDPWD</code> The <code>cd</code> command will print out the name of the directory that it actually switched to if this is different from the name that the user gave. These may be different either because the <code>CDPATH</code> mechanism was used or because the argument is a single dash. The &#8211;<code>P</code> option causes the physical directory structure to be used, that is, all symbolic links are resolved to their respective values. The &#8211;<code>L</code> option turns off the effect of any preceding &#8211;<code>P</code> options.</dd>
+<dt><code> cd </code>[-<code>LP</code> ] [<i>directory</i> ]</dt>
+<dd>Switch to the specified directory (default <code>HOME )</code> If an entry for <code>CDPATH</code> appears in the environment of the <code>cd</code> command or the shell variable <code>CDPATH</code> is set and the directory name does not begin with a slash, then the directories listed in <code>CDPATH</code> will be searched for the specified directory. The format of <code>CDPATH</code> is the same as that of <code>PATH</code> If a single dash is specified as the argument, it will be replaced by the value of <code>OLDPWD</code> The <code>cd</code> command will print out the name of the directory that it actually switched to if this is different from the name that the user gave. These may be different either because the <code>CDPATH</code> mechanism was used or because the argument is a single dash. The &#8211;<code>P</code> option causes the physical directory structure to be used, that is, all symbolic links are resolved to their respective values. The &#8211;<code>L</code> option turns off the effect of any preceding &#8211;<code>P</code> options.</dd>
 <dt><code> echo </code>[-<code>n</code> ] <i>args&#8230; </i></dt>
-<dd>
-</dd><dd>Print the arguments on the standard output, separated by spaces. Unless the &#8211;<code>n</code> option is present, a newline is output following the arguments. </dd>
+<dd>Print the arguments on the standard output, separated by spaces. Unless the &#8211;<code>n</code> option is present, a newline is output following the arguments. </dd>
 <p> If any of the following sequences of characters is encountered during output, the sequence is not output. Instead, the specified action is performed:</p>
 <dl COMPACT>
 <dt><code></code></dt>

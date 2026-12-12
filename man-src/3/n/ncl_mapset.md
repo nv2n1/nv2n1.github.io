@@ -4,6 +4,7 @@ name: "ncl_mapset"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapset/"
+description: "MAPSET - Specifies the rectangular portion of the u/v plane to be drawn."
 ---
 
 MAPSET - Specifies the rectangular portion of the u/v plane to be drawn. 

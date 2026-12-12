@@ -4,6 +4,7 @@ name: "xfreedevicelist"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xfreedevicelist/"
+description: "XListInputDevices, XFreeDeviceList - list available input devices"
 ---
 
 XListInputDevices, XFreeDeviceList - list available input devices 

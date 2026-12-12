@@ -20,8 +20,7 @@ description: "XPutImage, XGetImage, XGetSubImage – transfer images"
 <dt><i>dest_image</i></dt>
 <dd>Specifies the destination image.</dd>
 <dt><i>dest_x</i></dt>
-<dd>
-</dd><dt><i>dest_y</i></dt>
+<dt><i>dest_y</i></dt>
 <dd>Specify the x and y coordinates, which are relative to the origin of the drawable and are the coordinates of the subimage or which are relative to the origin of the destination rectangle, specify its upper-left corner, and determine where the subimage is placed in the destination image.</dd>
 <dt><i>display</i></dt>
 <dd>Specifies the connection to the X server.</dd>
@@ -38,12 +37,10 @@ description: "XPutImage, XGetImage, XGetSubImage – transfer images"
 <dt><i>src_y</i></dt>
 <dd>Specifies the offset in Y from the top edge of the image defined by the <code>XImage</code> structure.</dd>
 <dt><i>width</i></dt>
-<dd>
-</dd><dt><i>height</i></dt>
+<dt><i>height</i></dt>
 <dd>Specify the width and height of the subimage, which define the dimensions of the rectangle.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the x and y coordinates, which are relative to the origin of the drawable and define the upper-left corner of the rectangle.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XPutImage</code> function combines an image with a rectangle of the specified drawable. The section of the image defined by the src_x, src_y, width, and height arguments is drawn on the specified part of the drawable. If <code>XYBitmap</code> format is used, the depth of the image must be one, or a <code>BadMatch</code> error results. The foreground pixel in the GC defines the source for the one bits in the image, and the background pixel defines the source for the zero bits. For <code>XYPixmap</code> and <code>ZPixmap</code>, the depth of the image must match the depth of the drawable, or a <code>BadMatch</code> error results. </p>

@@ -10,16 +10,16 @@ description: "mtx-chars – MkII Character Table Generators"
 
 <p>&nbsp;mtx-chars &#8211; MkII Character Table Generators </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script chars [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script chars [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>MkII Character Table Generators</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;xtx</code></dt>
+<dt><code>--xtx</code></dt>
 <dd> generate xetx-*.tex (used by xetex)</dd>
-<dt><code>&#8211;pdf</code></dt>
+<dt><code>--pdf</code></dt>
 <dd> generate pdfr-def.tex (used by pdftex)</dd>
-<dt><code>&#8211;entities</code></dt>
+<dt><code>--entities</code></dt>
 <dd> generate entities table</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

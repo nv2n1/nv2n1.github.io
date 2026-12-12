@@ -20,20 +20,16 @@ description: "parallel – run programs in parallel"
 <h2>OPTIONS</h2>
 <p> <code>-j maxjobs</code></p>
 <dl>
-<dt>
-</dt><dd> Use to limit the number of jobs that are run at the same time.</dd></dl>
+<dd> Use to limit the number of jobs that are run at the same time.</dd></dl>
 <p> <code>-l maxload</code></p>
 <dl>
-<dt>
-</dt><dd> Wait as needed to avoid starting new jobs when the system&#8217;s load average is not below the specified limit.</dd></dl>
+<dd> Wait as needed to avoid starting new jobs when the system&#8217;s load average is not below the specified limit.</dd></dl>
 <p> <code>-i</code></p>
 <dl>
-<dt>
-</dt><dd> Normally the command is passed the argument at the end of its command line. With this option, any instances of &quot;{}&quot; in the command are replaced with the argument.</dd></dl>
+<dd> Normally the command is passed the argument at the end of its command line. With this option, any instances of &quot;{}&quot; in the command are replaced with the argument.</dd></dl>
 <p> <code>-n</code></p>
 <dl>
-<dt>
-</dt><dd> Number of arguments to pass to a command at a time. Default is 1. Incompatible with -i</dd></dl>
+<dd> Number of arguments to pass to a command at a time. Default is 1. Incompatible with -i</dd></dl>
 <h2>EXAMPLE</h2>
 <p> <code>parallel sh -c &quot;echo hi; sleep 2; echo bye&quot; &#8212; 1 2 3</code> </p>
 <p> This runs three subshells that each print a message, delay, and print another message. If your system has multiple CPUs, parallel will run some of the jobs in parallel, which should be clear from the order the messages are output. </p>

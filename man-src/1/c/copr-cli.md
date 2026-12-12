@@ -5,6 +5,7 @@ name: "copr-cli"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-copr-cli/"
+description: "copr-cli - command line interface for the Copr service"
 ---
 
 copr-cli - command line interface for the Copr service 
@@ -29,20 +30,17 @@ copr-cli - command line interface for the Copr service
 
  -h, --help
 <dl>
-<dt>
-</dt><dd> show this help message and exit</dd></dl>
+<dd> show this help message and exit</dd></dl>
  
 
  --version
 <dl>
-<dt>
-</dt><dd> show the program's version number and exit</dd></dl>
+<dd> show the program's version number and exit</dd></dl>
  
 
  --config
 <dl>
-<dt>
-</dt><dd> path to an alternative configuration file (default is ~/.config/copr).</dd></dl>
+<dd> path to an alternative configuration file (default is ~/.config/copr).</dd></dl>
 
 <h2>ACTION LIST</h2>
 
@@ -50,104 +48,87 @@ copr-cli - command line interface for the Copr service
 
  list [username|@groupname]
 <dl>
-<dt>
-</dt><dd> List all the projects of the provided username. If no username is provided, then your projects are listed.</dd></dl>
+<dd> List all the projects of the provided username. If no username is provided, then your projects are listed.</dd></dl>
  
 
  create
 <dl>
-<dt>
-</dt><dd> Create a new project.</dd></dl>
+<dd> Create a new project.</dd></dl>
  
 
  delete
 <dl>
-<dt>
-</dt><dd> Delete an entire project.</dd></dl>
+<dd> Delete an entire project.</dd></dl>
  
 
  build
 <dl>
-<dt>
-</dt><dd> Build packages for a specified project.</dd></dl>
+<dd> Build packages for a specified project.</dd></dl>
  
 
  status
 <dl>
-<dt>
-</dt><dd> Get the status of the build.</dd></dl>
+<dd> Get the status of the build.</dd></dl>
  
 
  cancel
 <dl>
-<dt>
-</dt><dd> Cancel a build of given id.</dd></dl>
+<dd> Cancel a build of given id.</dd></dl>
  
 
  download-build
 <dl>
-<dt>
-</dt><dd> Download a build to local directory.</dd></dl>
+<dd> Download a build to local directory.</dd></dl>
  
 
  modify
 <dl>
-<dt>
-</dt><dd> Modify existing copr</dd></dl>
+<dd> Modify existing copr</dd></dl>
  
 
  add-package-*
 <dl>
-<dt>
-</dt><dd> Add a new package of the specified source type (e.g. add-package-tito)</dd></dl>
+<dd> Add a new package of the specified source type (e.g. add-package-tito)</dd></dl>
  
 
  edit-package-*
 <dl>
-<dt>
-</dt><dd> Edit source definition and type of an existing package (e.g. edit-package-tito)</dd></dl>
+<dd> Edit source definition and type of an existing package (e.g. edit-package-tito)</dd></dl>
  
 
  list-packages
 <dl>
-<dt>
-</dt><dd> List all packages from a copr in json format</dd></dl>
+<dd> List all packages from a copr in json format</dd></dl>
  
 
  list-package-names
 <dl>
-<dt>
-</dt><dd> Output just the package names from the given copr</dd></dl>
+<dd> Output just the package names from the given copr</dd></dl>
  
 
  get-package
 <dl>
-<dt>
-</dt><dd> Display details of a single package in json format</dd></dl>
+<dd> Display details of a single package in json format</dd></dl>
  
 
  delete-package
 <dl>
-<dt>
-</dt><dd> Remove package from a copr and all its builds as well</dd></dl>
+<dd> Remove package from a copr and all its builds as well</dd></dl>
  
 
  reset-package
 <dl>
-<dt>
-</dt><dd> Clear source definition of a package and its source type</dd></dl>
+<dd> Clear source definition of a package and its source type</dd></dl>
  
 
  build-package
 <dl>
-<dt>
-</dt><dd> Build package from its source definition</dd></dl>
+<dd> Build package from its source definition</dd></dl>
  
 
  mock-config
 <dl>
-<dt>
-</dt><dd> Get the mock profile (similar to koji mock-config)</dd></dl>
+<dd> Get the mock profile (similar to koji mock-config)</dd></dl>
 
 <h2>PROJECT ACTIONS</h2>
 
@@ -159,68 +140,57 @@ copr-cli - command line interface for the Copr service
 
  --chroot
 <dl>
-<dt>
-</dt><dd> Chroot to use for this project. Can be specified multiple times, but at least one must be present.</dd></dl>
+<dd> Chroot to use for this project. Can be specified multiple times, but at least one must be present.</dd></dl>
  
 
  --repo
 <dl>
-<dt>
-</dt><dd> Repository to add to this project. Can be specified multiple times.</dd></dl>
+<dd> Repository to add to this project. Can be specified multiple times.</dd></dl>
  
 
  --initial-pkgs
 <dl>
-<dt>
-</dt><dd> List of packages to build in this new project. Can be specified multiple times.</dd></dl>
+<dd> List of packages to build in this new project. Can be specified multiple times.</dd></dl>
  
 
  --description
 <dl>
-<dt>
-</dt><dd> Description of the project.</dd></dl>
+<dd> Description of the project.</dd></dl>
  
 
  --instructions
 <dl>
-<dt>
-</dt><dd> Instructions for the project.</dd></dl>
+<dd> Instructions for the project.</dd></dl>
  
 
  --disable_createrepo
 <dl>
-<dt>
-</dt><dd> Disables automatic repository metadata generation. Accepted values for DISABLE_CREATEREPO: true/false.</dd></dl>
+<dd> Disables automatic repository metadata generation. Accepted values for DISABLE_CREATEREPO: true/false.</dd></dl>
  
 
  --enable-net
 <dl>
-<dt>
-</dt><dd> If net should be enabled for builds in this project.</dd></dl>
+<dd> If net should be enabled for builds in this project.</dd></dl>
  
 
  --unlisted-on-hp
 <dl>
-<dt>
-</dt><dd> This project will not be listed on COPR home page.</dd></dl>
+<dd> This project will not be listed on COPR home page.</dd></dl>
  
 
  --persistent
 <dl>
-<dt>
-</dt><dd> Project and its builds will be undeletable. This option can only be specified by a COPR admin.</dd></dl>
+<dd> Project and its builds will be undeletable. This option can only be specified by a COPR admin.</dd></dl>
  
 
  --auto-prune
 <dl>
-<dt>
-</dt><dd> If backend auto-prunning script should be run for this project. This option can only be specified by a COPR admin.</dd></dl>
+<dd> If backend auto-prunning script should be run for this project. This option can only be specified by a COPR admin.</dd></dl>
  
 
  name
 <dl>
-<dt>
-</dt><dd> Can be just name of the project or in form username/projectname or @groupname/projectname.</dd></dl>
+<dd> Can be just name of the project or in form username/projectname or @groupname/projectname.</dd></dl>
 
 <h3>copr-cli modify [options]</h3>
 
@@ -232,50 +202,42 @@ copr-cli - command line interface for the Copr service
 
  --repo
 <dl>
-<dt>
-</dt><dd> Repository to add to this project. Can be specified multiple times.</dd></dl>
+<dd> Repository to add to this project. Can be specified multiple times.</dd></dl>
  
 
  --description
 <dl>
-<dt>
-</dt><dd> Description of the project.</dd></dl>
+<dd> Description of the project.</dd></dl>
  
 
  --instructions
 <dl>
-<dt>
-</dt><dd> Instructions for the project.</dd></dl>
+<dd> Instructions for the project.</dd></dl>
  
 
  --disable_createrepo
 <dl>
-<dt>
-</dt><dd> Disables automatic repository metadata generation. Accepted values for DISABLE_CREATEREPO: true/false.</dd></dl>
+<dd> Disables automatic repository metadata generation. Accepted values for DISABLE_CREATEREPO: true/false.</dd></dl>
  
 
  --enable-net
 <dl>
-<dt>
-</dt><dd> If net should be enabled for builds in this project.</dd></dl>
+<dd> If net should be enabled for builds in this project.</dd></dl>
  
 
  --unlisted-on-hp
 <dl>
-<dt>
-</dt><dd> This project will not be listed on COPR home page.</dd></dl>
+<dd> This project will not be listed on COPR home page.</dd></dl>
  
 
  --auto-prune
 <dl>
-<dt>
-</dt><dd> If backend auto-prunning script should be run for this project. This option can only be specified by a COPR admin.</dd></dl>
+<dd> If backend auto-prunning script should be run for this project. This option can only be specified by a COPR admin.</dd></dl>
  
 
  name
 <dl>
-<dt>
-</dt><dd> Can be just name of the project or in form username/projectname or @groupname/projectname.</dd></dl>
+<dd> Can be just name of the project or in form username/projectname or @groupname/projectname.</dd></dl>
 
 <h2>BUILD ACTIONS</h2>
 
@@ -287,44 +249,37 @@ copr-cli - command line interface for the Copr service
 
  -r, --chroot
 <dl>
-<dt>
-</dt><dd> If you don't need this build for all the project's chroots. You can use it several times for each chroot you need.</dd></dl>
+<dd> If you don't need this build for all the project's chroots. You can use it several times for each chroot you need.</dd></dl>
  
 
  --memory
 <dl>
-<dt>
-</dt><dd> Override memory for this build. This is actually not used and it have no effect.</dd></dl>
+<dd> Override memory for this build. This is actually not used and it have no effect.</dd></dl>
  
 
  --timeout
 <dl>
-<dt>
-</dt><dd> Override timeout for this build. This is actually not used and it have no effect.</dd></dl>
+<dd> Override timeout for this build. This is actually not used and it have no effect.</dd></dl>
  
 
  --nowait
 <dl>
-<dt>
-</dt><dd> Don't wait for build completion.</dd></dl>
+<dd> Don't wait for build completion.</dd></dl>
  
 
  --background
 <dl>
-<dt>
-</dt><dd> Run the build at a lower priority.</dd></dl>
+<dd> Run the build at a lower priority.</dd></dl>
  
 
  project
 <dl>
-<dt>
-</dt><dd> The project build the package in. This can be a simple name of some of your projects. Alternatively, you can specify it as username/project or @groupname/project. This way you can build into the project of another user or group, provided you have the permissions to do so.</dd></dl>
+<dd> The project build the package in. This can be a simple name of some of your projects. Alternatively, you can specify it as username/project or @groupname/project. This way you can build into the project of another user or group, provided you have the permissions to do so.</dd></dl>
  
 
  PKG
 <dl>
-<dt>
-</dt><dd> This can be either file on your local workstation or URL of the package to build. When URL is used, then the package must be placed on a public web or ftp server. Note that you cannot combine local file paths and URLs in one command line and local-file builds are limited to the first specified PKG. This limitation comes from the COPR API.</dd></dl>
+<dd> This can be either file on your local workstation or URL of the package to build. When URL is used, then the package must be placed on a public web or ftp server. Note that you cannot combine local file paths and URLs in one command line and local-file builds are limited to the first specified PKG. This limitation comes from the COPR API.</dd></dl>
 
 <h3>copr-cli buildpypi [options]</h3>
 
@@ -334,20 +289,17 @@ copr-cli - command line interface for the Copr service
 
  --pythonversions [VERSION [VERSION ...]]
 <dl>
-<dt>
-</dt><dd> For what Python versions to build (by default: 3 2)</dd></dl>
+<dd> For what Python versions to build (by default: 3 2)</dd></dl>
  
 
  --packageversion PYPIVERSION
 <dl>
-<dt>
-</dt><dd> Version of the PyPI package to be built (by default latest)</dd></dl>
+<dd> Version of the PyPI package to be built (by default latest)</dd></dl>
  
 
  --packagename PYPINAME
 <dl>
-<dt>
-</dt><dd> Name of the PyPI package to be built, required.</dd></dl>
+<dd> Name of the PyPI package to be built, required.</dd></dl>
  
 
  For the rest of the arguments, see copr-cli build command above.
@@ -360,26 +312,22 @@ copr-cli - command line interface for the Copr service
 
  --git-url URL
 <dl>
-<dt>
-</dt><dd> Url to a project managed by Tito, required.</dd></dl>
+<dd> Url to a project managed by Tito, required.</dd></dl>
  
 
  --git-dir DIRECTORY
 <dl>
-<dt>
-</dt><dd> Relative path from Git root to directory containing .spec file.</dd></dl>
+<dd> Relative path from Git root to directory containing .spec file.</dd></dl>
  
 
  --git-branch BRANCH
 <dl>
-<dt>
-</dt><dd> Checokut specific branch on the repository.</dd></dl>
+<dd> Checokut specific branch on the repository.</dd></dl>
  
 
  --test
 <dl>
-<dt>
-</dt><dd> To build from the last commit instead of the last release tag.</dd></dl>
+<dd> To build from the last commit instead of the last release tag.</dd></dl>
  
 
  For the rest of the arguments, see copr-cli build command above.
@@ -392,26 +340,22 @@ copr-cli - command line interface for the Copr service
 
  --scm-type TYPE
 <dl>
-<dt>
-</dt><dd> Specify versioning tool, default is <i>git</i>.</dd></dl>
+<dd> Specify versioning tool, default is <i>git</i>.</dd></dl>
  
 
  --scm-url URL
 <dl>
-<dt>
-</dt><dd> Url to a project versioned by Git or SVN, required.</dd></dl>
+<dd> Url to a project versioned by Git or SVN, required.</dd></dl>
  
 
  --scm-branch BRANCH
 <dl>
-<dt>
-</dt><dd> Checokut specific branch on the repository.</dd></dl>
+<dd> Checokut specific branch on the repository.</dd></dl>
  
 
  --spec FILE
 <dl>
-<dt>
-</dt><dd> Relative path from SCM root to .spec file, required.</dd></dl>
+<dd> Relative path from SCM root to .spec file, required.</dd></dl>
  
 
  For the rest of the arguments, see copr-cli build command above.
@@ -424,14 +368,12 @@ copr-cli - command line interface for the Copr service
 
  --clone-url URL
 <dl>
-<dt>
-</dt><dd> Specify clone url to the dist-git project on pkgs.fedoraproject.org.</dd></dl>
+<dd> Specify clone url to the dist-git project on pkgs.fedoraproject.org.</dd></dl>
  
 
  --branch BRANCH
 <dl>
-<dt>
-</dt><dd> Specify branch in the dist-git project to be be built from.</dd></dl>
+<dd> Specify branch in the dist-git project to be be built from.</dd></dl>
  
 
  For the rest of the arguments, see copr-cli build command above.
@@ -444,22 +386,19 @@ copr-cli - command line interface for the Copr service
 
  build_id
 <dl>
-<dt>
-</dt><dd> Download built packages for build identified by build_id.</dd></dl>
+<dd> Download built packages for build identified by build_id.</dd></dl>
  
 
  -d, --dest, -r, --chroot
 <dl>
-<dt>
-</dt><dd> Fetch only selected chroots. Can be specified multiple times.\</dd></dl>
+<dd> Fetch only selected chroots. Can be specified multiple times.\</dd></dl>
 
 <h2>EXAMPLES</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 copr-cli build myproject some.src.rpm
 copr-cli build someone_else/project some.src.rpm
 copr-cli build -r fedora-24-x86_64 -r fedora-24-i386 &quot;@somegroup/project&quot; some.src.rpm
@@ -477,32 +416,27 @@ copr-cli build -r fedora-24-x86_64 -r fedora-24-i386 &quot;@somegroup/project&qu
 
  coprchroot
 <dl>
-<dt>
-</dt><dd> Path to a project chroot as owner/project/chroot or project/chroot</dd></dl>
+<dd> Path to a project chroot as owner/project/chroot or project/chroot</dd></dl>
  
 
  --upload-comps FILEPATH
 <dl>
-<dt>
-</dt><dd> Filepath to the comps.xml file to be uploaded</dd></dl>
+<dd> Filepath to the comps.xml file to be uploaded</dd></dl>
  
 
  --delete-comps
 <dl>
-<dt>
-</dt><dd> Deletes already existing comps.xml for the chroot</dd></dl>
+<dd> Deletes already existing comps.xml for the chroot</dd></dl>
  
 
  --packages PACKAGES
 <dl>
-<dt>
-</dt><dd> space separated string of package names to be added to buildroot (e.g. &quot;gcc ghc&quot;)</dd></dl>
+<dd> space separated string of package names to be added to buildroot (e.g. &quot;gcc ghc&quot;)</dd></dl>
  
 
  --repos REPOS
 <dl>
-<dt>
-</dt><dd> space separated string of additional repo urls for chroot (e.g. &quot;<a rel="nofollow" HREF="http://foo">http://foo</a> <a rel="nofollow" HREF="http://bar">http://bar</a>&quot;)</dd></dl>
+<dd> space separated string of additional repo urls for chroot (e.g. &quot;<a rel="nofollow" HREF="http://foo">http://foo</a> <a rel="nofollow" HREF="http://bar">http://bar</a>&quot;)</dd></dl>
 
 <h3>copr-cli get-chroot coprchroot</h3>
 
@@ -514,8 +448,7 @@ copr-cli build -r fedora-24-x86_64 -r fedora-24-i386 &quot;@somegroup/project&qu
 
  coprchroot
 <dl>
-<dt>
-</dt><dd> Path to a project chroot as owner/project/chroot or project/chroot</dd></dl>
+<dd> Path to a project chroot as owner/project/chroot or project/chroot</dd></dl>
 
 <h2>PACKAGE ACTIONS</h2>
 
@@ -529,38 +462,32 @@ copr-cli build -r fedora-24-x86_64 -r fedora-24-i386 &quot;@somegroup/project&qu
 
  --git-url URL
 <dl>
-<dt>
-</dt><dd> URL to a project managed by Tito</dd></dl>
+<dd> URL to a project managed by Tito</dd></dl>
  
 
  --git-dir DIRECTORY
 <dl>
-<dt>
-</dt><dd> Relative path from Git root to directory containing .spec file</dd></dl>
+<dd> Relative path from Git root to directory containing .spec file</dd></dl>
  
 
  --git-branch BRANCH
 <dl>
-<dt>
-</dt><dd> Git branch that you want to build from</dd></dl>
+<dd> Git branch that you want to build from</dd></dl>
  
 
  --test {on,off}
 <dl>
-<dt>
-</dt><dd> Build the last commit instead of the last release tag</dd></dl>
+<dd> Build the last commit instead of the last release tag</dd></dl>
  
 
  --name PKGNAME
 <dl>
-<dt>
-</dt><dd> Name of the package to be edited or created</dd></dl>
+<dd> Name of the package to be edited or created</dd></dl>
  
 
  --webhook-rebuild {on,off}
 <dl>
-<dt>
-</dt><dd> Enable auto-rebuilding.</dd></dl>
+<dd> Enable auto-rebuilding.</dd></dl>
 
 <h3>copr-cli edit-package-tito [options]</h3>
 
@@ -580,32 +507,27 @@ copr-cli build -r fedora-24-x86_64 -r fedora-24-i386 &quot;@somegroup/project&qu
 
  --pythonversions [VERSION [VERSION ...]]
 <dl>
-<dt>
-</dt><dd> For what Python versions to build (by default: 3 2)</dd></dl>
+<dd> For what Python versions to build (by default: 3 2)</dd></dl>
  
 
  --packageversion PYPIVERSION
 <dl>
-<dt>
-</dt><dd> Version of the PyPI package to be built (by default latest)</dd></dl>
+<dd> Version of the PyPI package to be built (by default latest)</dd></dl>
  
 
  --packagename PYPINAME
 <dl>
-<dt>
-</dt><dd> Name of the PyPI package to be built, required</dd></dl>
+<dd> Name of the PyPI package to be built, required</dd></dl>
  
 
  --name PKGNAME
 <dl>
-<dt>
-</dt><dd> Name of the package to be edited or created</dd></dl>
+<dd> Name of the package to be edited or created</dd></dl>
  
 
  --webhook-rebuild {on,off}
 <dl>
-<dt>
-</dt><dd> Enable auto-rebuilding</dd></dl>
+<dd> Enable auto-rebuilding</dd></dl>
 
 <h3>copr-cli edit-package-pypi [options]</h3>
 
@@ -625,38 +547,32 @@ copr-cli build -r fedora-24-x86_64 -r fedora-24-i386 &quot;@somegroup/project&qu
 
  --scm-type TYPE
 <dl>
-<dt>
-</dt><dd> Specify versioning tool, default is <i>git</i></dd></dl>
+<dd> Specify versioning tool, default is <i>git</i></dd></dl>
  
 
  --scm-url URL
 <dl>
-<dt>
-</dt><dd> Url to a project versioned by Git or SVN, required</dd></dl>
+<dd> Url to a project versioned by Git or SVN, required</dd></dl>
  
 
  --scm-branch BRANCH
 <dl>
-<dt>
-</dt><dd> Branch in the target repository to build from</dd></dl>
+<dd> Branch in the target repository to build from</dd></dl>
  
 
  --spec FILE
 <dl>
-<dt>
-</dt><dd> Relative path from SCM root to .spec file, required</dd></dl>
+<dd> Relative path from SCM root to .spec file, required</dd></dl>
  
 
  --name PKGNAME
 <dl>
-<dt>
-</dt><dd> Name of the package to be edited or created</dd></dl>
+<dd> Name of the package to be edited or created</dd></dl>
  
 
  --webhook-rebuild {on,off}
 <dl>
-<dt>
-</dt><dd> Enable auto-rebuilding</dd></dl>
+<dd> Enable auto-rebuilding</dd></dl>
 
 <h3>copr-cli edit-package-mockscm [options]</h3>
 
@@ -676,20 +592,17 @@ copr-cli build -r fedora-24-x86_64 -r fedora-24-i386 &quot;@somegroup/project&qu
 
  --gem GEM
 <dl>
-<dt>
-</dt><dd> Specify gem name</dd></dl>
+<dd> Specify gem name</dd></dl>
  
 
  --name PKGNAME
 <dl>
-<dt>
-</dt><dd> Name of the package to be edited or created</dd></dl>
+<dd> Name of the package to be edited or created</dd></dl>
  
 
  --webhook-rebuild {on,off}
 <dl>
-<dt>
-</dt><dd> Enable auto-rebuilding</dd></dl>
+<dd> Enable auto-rebuilding</dd></dl>
 
 <h3>copr-cli edit-package-rubygems [options]</h3>
 
@@ -709,20 +622,17 @@ copr-cli build -r fedora-24-x86_64 -r fedora-24-i386 &quot;@somegroup/project&qu
 
  --with-latest-build
 <dl>
-<dt>
-</dt><dd> Also display data related to the latest build for each package.</dd></dl>
+<dd> Also display data related to the latest build for each package.</dd></dl>
  
 
  --with-latest-succeeded-build
 <dl>
-<dt>
-</dt><dd> Also display data related to the latest succeeded build for each package.</dd></dl>
+<dd> Also display data related to the latest succeeded build for each package.</dd></dl>
  
 
  --with-all-builds
 <dl>
-<dt>
-</dt><dd> Also display data related to the builds for each package.</dd></dl>
+<dd> Also display data related to the builds for each package.</dd></dl>
 
 <h3>copr-cli list-package-names [options]</h3>
 
@@ -766,8 +676,7 @@ copr-cli build -r fedora-24-x86_64 -r fedora-24-i386 &quot;@somegroup/project&qu
 
  --name PKGNAME
 <dl>
-<dt>
-</dt><dd> Name of a package to be built</dd></dl>
+<dd> Name of a package to be built</dd></dl>
  
 
  For the rest of the arguments, see copr-cli build command above.
@@ -785,36 +694,31 @@ copr-cli build -r fedora-24-x86_64 -r fedora-24-i386 &quot;@somegroup/project&qu
  
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 copr-cli add-package-tito myproject --name pkgname --git-url <a rel="nofollow" HREF="http://github.com/clime/example.git">http://github.com/clime/example.git</a> --test on
 </pre></dd></dl>
  
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 copr-cli get-package myproject --name pkgname
 </pre></dd></dl>
  
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 copr-cli build-package myproject --name pkgname --nowait --timeout 10000 -r fedora-23-x86_64
 </pre></dd></dl>
  
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 copr-cli delete-package myproject --name pkgname
 </pre></dd></dl>
  
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 copr-cli mock-config myproject fedora-rawhide-x86_64
 </pre></dd></dl>
 
@@ -831,8 +735,7 @@ copr-cli mock-config myproject fedora-rawhide-x86_64
  Visit the page <a rel="nofollow" HREF="https://copr.fedoraproject.org/api/">https://copr.fedoraproject.org/api/</a> to obtain an API token. This token must be saved in the file ~/.config/copr in the following format: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 [copr-cli]
 username = msuchy
 login = Y57wcg==##fkfaxbkjhuoiebfafadl
@@ -850,8 +753,7 @@ copr_url = <a rel="nofollow" HREF="https://copr.fedoraproject.org">https://copr.
  If you plan to run copr client against non-default Copr instance, the API token is available on the <a rel="nofollow" HREF="http://YOUR.COPR.URL/api/">http://YOUR.COPR.URL/api/</a> page. You can either replace your default ~/.config/copr configuration file, or rather use alternative file with a shell alias 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 alias your_copr='copr --config ~/.config/your-copr'
 </pre></dd></dl>
  

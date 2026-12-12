@@ -9,8 +9,8 @@ description: "ssm – System Storage Manager: a single tool to manage your stora
 
 <p>ssm &#8211; System Storage Manager: a single tool to manage your storage</p>
 <h2>Synopsis</h2>
-<p><code>ssm</code> [<code>-h</code>] [<code>&#8211;version</code>] [<code>-v</code>] [<code>-f</code>] [<code>-b</code> BACKEND] [<code>-n</code>] {check,resize,create,list,add,remove,snapshot,mount} &#8230; </p>
-<p> <code>ssm</code> <code>create</code> [<code>-h</code>] [<code>-s</code> SIZE] [<code>-n</code> NAME] [<code>&#8211;fstype</code> FSTYPE] [<code>-r</code> LEVEL] [<code>-I</code> STRIPESIZE] [<code>-i</code> STRIPES] [<code>-p</code> POOL] [<code>-e</code> [{luks,plain}]] [<code>-o</code> MNT_OPTIONS] [<code>-v</code> VIRTUAL_SIZE] [<code>device</code> [<code>device</code> &#8230;]] [mount] </p>
+<p><code>ssm</code> [<code>-h</code>] [<code>--version</code>] [<code>-v</code>] [<code>-f</code>] [<code>-b</code> BACKEND] [<code>-n</code>] {check,resize,create,list,add,remove,snapshot,mount} &#8230; </p>
+<p> <code>ssm</code> <code>create</code> [<code>-h</code>] [<code>-s</code> SIZE] [<code>-n</code> NAME] [<code>--fstype</code> FSTYPE] [<code>-r</code> LEVEL] [<code>-I</code> STRIPESIZE] [<code>-i</code> STRIPES] [<code>-p</code> POOL] [<code>-e</code> [{luks,plain}]] [<code>-o</code> MNT_OPTIONS] [<code>-v</code> VIRTUAL_SIZE] [<code>device</code> [<code>device</code> &#8230;]] [mount] </p>
 <p> <code>ssm</code> <code>list</code> [<code>-h</code>] [{volumes,vol,dev,devices,pool,pools,fs,filesystems,snap,snapshots}] </p>
 <p> <code>ssm</code> <code>remove</code> [<code>-h</code>] [<code>-a</code>] [<code>items</code> [<code>items</code> &#8230;]] </p>
 <p> <code>ssm</code> <code>resize</code> [<code>-h</code>] [<code>-s</code> SIZE] <code>volume</code> [<code>device</code> [<code>device</code> &#8230;]] </p>
@@ -24,52 +24,52 @@ description: "ssm – System Storage Manager: a single tool to manage your stora
 <p> The btrfs administration tools have shown us that storage management can be simplified, and we are working to bring that ease of use to Linux filesystems in general.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd>show this help message and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>show program&#8217;s version number and exit</dd>
-<dt><code>-v</code>,<code> &#8211;verbose</code></dt>
+<dt><code>-v</code>,<code> --verbose</code></dt>
 <dd>Show aditional information while executing.</dd>
-<dt><code>-f</code>,<code> &#8211;force</code></dt>
+<dt><code>-f</code>,<code> --force</code></dt>
 <dd>Force execution in the case where ssm has some doubts or questions.</dd>
-<dt><code>-b</code><i>&nbsp;<wbr>BACKEND</i>,<code>&nbsp;<wbr>&#8211;backend</code><i>&nbsp;<wbr>BACKEND</i></dt>
+<dt><code>-b</code><i>&nbsp;BACKEND</i>,<code>&nbsp;--backend</code><i>&nbsp;BACKEND</i></dt>
 <dd>Choose backend to use. Currently you can choose from (lvm,btrfs,crypt).</dd>
-<dt><code>-n</code>,<code> &#8211;dry-run</code></dt>
+<dt><code>-n</code>,<code> --dry-run</code></dt>
 <dd>Dry run. Do not do anything, just parse the command line options and gather system information if necessary. Note that with this option ssm will not perform all the check as some of them are done by the backends themselves. This option is mainly used for debugging purposes, but still requires root privileges.</dd></dl>
 <h2>System Storage Manager Commands</h2>
 <h3>Introduction</h3>
 <p>System Storage Manager has several commands that you can specify on the command line as a first argument to ssm. They all have a specific use and their own arguments, but global ssm arguments are propagated to all commands.</p>
 <h3>Create command</h3>
-<p><code>ssm</code> <code>create</code> [<code>-h</code>] [<code>-s</code> SIZE] [<code>-n</code> NAME] [<code>&#8211;fstype</code> FSTYPE] [<code>-r</code> LEVEL] [<code>-I</code> STRIPESIZE] [<code>-i</code> STRIPES] [<code>-p</code> POOL] [<code>-e</code> [{luks,plain}]] [<code>-o</code> MNT_OPTIONS] [<code>-v</code> VIRTUAL_SIZE] [<code>device</code> [<code>device</code> &#8230;]] [mount] </p>
+<p><code>ssm</code> <code>create</code> [<code>-h</code>] [<code>-s</code> SIZE] [<code>-n</code> NAME] [<code>--fstype</code> FSTYPE] [<code>-r</code> LEVEL] [<code>-I</code> STRIPESIZE] [<code>-i</code> STRIPES] [<code>-p</code> POOL] [<code>-e</code> [{luks,plain}]] [<code>-o</code> MNT_OPTIONS] [<code>-v</code> VIRTUAL_SIZE] [<code>device</code> [<code>device</code> &#8230;]] [mount] </p>
 <p> This command creates a new volume with defined parameters. If a <code>device</code> is provided it will be used to create the volume, hence it will be added into the <code>pool</code> prior to volume creation (See <i>Add command section</i>). More than one device can be used to create a volume. </p>
 <p> If the <code>device</code> is already being used in a different pool, then <code>ssm</code> will ask you whether you want to remove it from the original pool. If you decline, or the removal fails, then the <code>volume</code> creation fails if the <i>SIZE</i> was not provided. On the other hand, if the <i>SIZE</i> is provided and some devices can not be added to the <code>pool</code>, the volume creation might still succeed if there is enough space in the <code>pool</code>. </p>
-<p> In addition to specifying size of the volume directly, percentage can be specified as well. Specify <code>&#8211;size 70%</code> to indicate the volume size to be 70% of total pool size. Additionally, percentage of the used, or free pool space can be specified as well using keywords FREE, or USED respectively. </p>
-<p> The <i>POOL</i> name can be specified as well. If the pool exists, a new volume will be created from that pool (optionally adding <code>device</code> into the pool). However if the <i>POOL</i> does not exist, then <code>ssm</code> will attempt to create a new pool with the provided <code>device</code>, and then create a new volume from this pool. If the <code>&#8211;backend</code> argument is omitted, the default <code>ssm</code> backend will be used. The default backend is <i>lvm</i>. </p>
+<p> In addition to specifying size of the volume directly, percentage can be specified as well. Specify <code>--size 70%</code> to indicate the volume size to be 70% of total pool size. Additionally, percentage of the used, or free pool space can be specified as well using keywords FREE, or USED respectively. </p>
+<p> The <i>POOL</i> name can be specified as well. If the pool exists, a new volume will be created from that pool (optionally adding <code>device</code> into the pool). However if the <i>POOL</i> does not exist, then <code>ssm</code> will attempt to create a new pool with the provided <code>device</code>, and then create a new volume from this pool. If the <code>--backend</code> argument is omitted, the default <code>ssm</code> backend will be used. The default backend is <i>lvm</i>. </p>
 <p> <code>ssm</code> also supports creating a RAID configuration, however some back-ends might not support all RAID levels, or may not even support RAID at all. In this case, volume creation will fail. </p>
 <p> If a <code>mount</code> point is provided, <code>ssm</code> will attempt to mount the volume after it is created. However it will fail if mountable file system is not present on the volume. </p>
-<p> If the backend allows it (currently only supported with <code>lvm</code> backend), <code>ssm</code> can be used to create <code>thinly provisioned volumes</code> by specifying <code>&#8211;virtual-size</code> option. This will automatically create a <code>thin pool</code> of a given size provided with <code>&#8211;size</code> option and <code>thin volume</code> of a given size provided with <code>&#8211;virtual-size</code> option and name provided with <code>&#8211;name</code> option. Virtual size can be much bigger than available space in the <code>pool</code>.</p>
+<p> If the backend allows it (currently only supported with <code>lvm</code> backend), <code>ssm</code> can be used to create <code>thinly provisioned volumes</code> by specifying <code>--virtual-size</code> option. This will automatically create a <code>thin pool</code> of a given size provided with <code>--size</code> option and <code>thin volume</code> of a given size provided with <code>--virtual-size</code> option and name provided with <code>--name</code> option. Virtual size can be much bigger than available space in the <code>pool</code>.</p>
 <dl>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd>show this help message and exit</dd>
-<dt><code>-s</code><i>&nbsp;<wbr>SIZE</i>,<code>&nbsp;<wbr>&#8211;size</code><i>&nbsp;<wbr>SIZE</i></dt>
+<dt><code>-s</code><i>&nbsp;SIZE</i>,<code>&nbsp;--size</code><i>&nbsp;SIZE</i></dt>
 <dd>Gives the size to allocate for the new logical volume. A size suffix K|k, M|m, G|g, T|t, P|p, E|e can be used to define &#8216;power of two&#8217; units. If no unit is provided, it defaults to kilobytes. This is optional and if not given, maximum possible size will be used. Additionally the new size can be specified as a percentage of the total pool size (50%), as a percentage of free pool space (50%FREE), or as a percentage of used pool space (50%USED).</dd>
-<dt><code>-n</code><i>&nbsp;<wbr>NAME</i>,<code>&nbsp;<wbr>&#8211;name</code><i>&nbsp;<wbr>NAME</i></dt>
+<dt><code>-n</code><i>&nbsp;NAME</i>,<code>&nbsp;--name</code><i>&nbsp;NAME</i></dt>
 <dd>The name for the new logical volume. This is optional and if omitted, name will be generated by the corresponding backend.</dd>
-<dt><code>&#8211;fstype</code><i>&nbsp;<wbr>FSTYPE</i></dt>
+<dt><code>--fstype</code><i>&nbsp;FSTYPE</i></dt>
 <dd>Gives the file system type to create on the new logical volume. Supported file systems are (ext3, ext4, xfs, btrfs). This is optional and if not given file system will not be created.</dd>
-<dt><code>-r</code><i>&nbsp;<wbr>LEVEL</i>,<code>&nbsp;<wbr>&#8211;raid</code><i>&nbsp;<wbr>LEVEL</i></dt>
+<dt><code>-r</code><i>&nbsp;LEVEL</i>,<code>&nbsp;--raid</code><i>&nbsp;LEVEL</i></dt>
 <dd>Specify a RAID level you want to use when creating a new volume. Note that some backends might not implement all supported RAID levels. This is optional and if no specified, linear volume will be created. You can choose from the following list of supported levels (0,1,10).</dd>
-<dt><code>-I</code><i>&nbsp;<wbr>STRIPESIZE</i>,<code>&nbsp;<wbr>&#8211;stripesize</code><i>&nbsp;<wbr>STRIPESIZE</i></dt>
+<dt><code>-I</code><i>&nbsp;STRIPESIZE</i>,<code>&nbsp;--stripesize</code><i>&nbsp;STRIPESIZE</i></dt>
 <dd>Gives the number of kilobytes for the granularity of stripes. This is optional and if not given, backend default will be used. Note that you have to specify RAID level as well.</dd>
-<dt><code>-i</code><i>&nbsp;<wbr>STRIPES</i>,<code>&nbsp;<wbr>&#8211;stripes</code><i>&nbsp;<wbr>STRIPES</i></dt>
+<dt><code>-i</code><i>&nbsp;STRIPES</i>,<code>&nbsp;--stripes</code><i>&nbsp;STRIPES</i></dt>
 <dd>Gives the number of stripes. This is equal to the number of physical volumes to scatter the logical volume. This is optional and if stripesize is set and multiple devices are provided stripes is determined automatically from the number of devices. Note that you have to specify RAID level as well.</dd>
-<dt><code>-p</code><i>&nbsp;<wbr>POOL</i>,<code>&nbsp;<wbr>&#8211;pool</code><i>&nbsp;<wbr>POOL</i></dt>
+<dt><code>-p</code><i>&nbsp;POOL</i>,<code>&nbsp;--pool</code><i>&nbsp;POOL</i></dt>
 <dd>Pool to use to create the new volume.</dd>
-<dt><code>-e [{luks,plain}], &#8211;encrypt [{luks,plain}]</code></dt>
+<dt><code>-e [{luks,plain}], --encrypt [{luks,plain}]</code></dt>
 <dd>Create encrpted volume. Extension to use can be specified.</dd>
-<dt><code>-o</code><i>&nbsp;<wbr>MNT_OPTIONS</i>,<code>&nbsp;<wbr>&#8211;mnt-options</code><i>&nbsp;<wbr>MNT_OPTIONS</i></dt>
+<dt><code>-o</code><i>&nbsp;MNT_OPTIONS</i>,<code>&nbsp;--mnt-options</code><i>&nbsp;MNT_OPTIONS</i></dt>
 <dd>Mount options are specified with a -o flag followed by a comma separated string of options. This option is equivalent to the -o <a href="/docs/linux/man/8-mount/">mount</a>(8) option.</dd>
-<dt><code>-v</code><i>&nbsp;<wbr>VIRTUAL_SIZE</i>,<code>&nbsp;<wbr>&#8211;virtual-size</code><i>&nbsp;<wbr>VIRTUAL_SIZE</i></dt>
+<dt><code>-v</code><i>&nbsp;VIRTUAL_SIZE</i>,<code>&nbsp;--virtual-size</code><i>&nbsp;VIRTUAL_SIZE</i></dt>
 <dd>Gives the virtual size for the new thinly provisioned volume. A size suffix K|k, M|m, G|g, T|t, P|p, E|e can be used to define &#8216;power of two&#8217; units. If no unit is provided, it defaults to kilobytes.</dd></dl>
 <h3>List command</h3>
 <p><code>ssm</code> <code>list</code> [<code>-h</code>] [{volumes,vol,dev,devices,pool,pools,fs,filesystems,snap,snapshots}] </p>
@@ -86,7 +86,7 @@ description: "ssm – System Storage Manager: a single tool to manage your stora
 <dd>List information about all volumes containing <code>filesystems</code> found in the system.</dd>
 <dt><code>{snapshots | snap}</code></dt>
 <dd>List information about all <code>snapshots</code> found in the system. Note that some back-ends do not support snapshotting and some cannot distinguish snapshot from regular volumes. In this case, <code>ssm</code> will try to recognize the volume name in order to identify a <code>snapshot</code>, but if the <code>ssm</code> regular expression does not match the snapshot pattern, the problematic snapshot will not be recognized.</dd>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd>show this help message and exit</dd></dl>
 <h3>Remove command</h3>
 <p><code>ssm</code> <code>remove</code> [<code>-h</code>] [<code>-a</code>] [<code>items</code> [<code>items</code> &#8230;]] </p>
@@ -99,50 +99,50 @@ description: "ssm – System Storage Manager: a single tool to manage your stora
 <dd>Remove a <code>pool</code> from the system. This will also remove all volumes created from that pool.</dd>
 <dt><code>volume</code></dt>
 <dd>Remove a <code>volume</code> from the system. Note that this will fail if the <code>volume</code> is mounted and cannot be <i>forced</i> with <code>-f</code>.</dd>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd>show this help message and exit</dd>
-<dt><code>-a</code>,<code> &#8211;all</code></dt>
+<dt><code>-a</code>,<code> --all</code></dt>
 <dd>Remove all pools in the system.</dd></dl>
 <h3>Resize command</h3>
 <p><code>ssm</code> <code>resize</code> [<code>-h</code>] [<code>-s</code> SIZE] <code>volume</code> [<code>device</code> [<code>device</code> &#8230;]] </p>
 <p> Change size of the <code>volume</code> and file system. If there is no file system, only the <code>volume</code> itself will be resized. You can specify a <code>device</code> to add into the <code>volume</code> pool prior the resize. Note that the <code>device</code> will only be added into the pool if the <code>volume</code> size is going to grow. </p>
 <p> If the <code>device</code> is already used in a different pool, then <code>ssm</code> will ask you whether or not you want to remove it from the original pool. </p>
 <p> In some cases, the file system has to be mounted in order to resize. This will be handled by <code>ssm</code> automatically by mounting the <code>volume</code> temporarily. </p>
-<p> In addition to specifying new size of the volume directly, percentage can be specified as well. Specify <code>&#8211;size 70%</code> to resize the volume to 70% of it&#8217;s original size. Additionally, percentage of the used, or free pool space can be specified as well using keywords FREE, or USED respectively. </p>
+<p> In addition to specifying new size of the volume directly, percentage can be specified as well. Specify <code>--size 70%</code> to resize the volume to 70% of it&#8217;s original size. Additionally, percentage of the used, or free pool space can be specified as well using keywords FREE, or USED respectively. </p>
 <p> Note that resizing btrfs subvolume is not supported, only the whole file system can be resized.</p>
 <dl>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd>show this help message and exit</dd>
-<dt><code>-s</code><i>&nbsp;<wbr>SIZE</i>,<code>&nbsp;<wbr>&#8211;size</code><i>&nbsp;<wbr>SIZE</i></dt>
+<dt><code>-s</code><i>&nbsp;SIZE</i>,<code>&nbsp;--size</code><i>&nbsp;SIZE</i></dt>
 <dd>New size of the volume. With the + or &#8211; sign the value is added to or subtracted from the actual size of the volume and without it, the value will be set as the new volume size. A size suffix of [k|K] for kilobytes, [m|M] for megabytes, [g|G] for gigabytes, [t|T] for terabytes or [p|P] for petabytes is optional. If no unit is provided the default is kilobytes. Additionally the new size can be specified as a percentage of the original volume size ([+][-]50%), as a percentage of free pool space ([+][-]50%FREE), or as a percentage of used pool space ([+][-]50%USED).</dd></dl>
 <h3>Check command</h3>
 <p><code>ssm</code> <code>check</code> [<code>-h</code>] <code>device</code> [<code>device</code> &#8230;] </p>
 <p> Check the file system consistency on the <code>volume</code>. You can specify multiple volumes to check. If there is no file system on the <code>volume</code>, this <code>volume</code> will be skipped. </p>
 <p> In some cases the file system has to be mounted in order to check the file system. This will be handled by <code>ssm</code> automatically by mounting the <code>volume</code> temporarily.</p>
 <dl>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd>show this help message and exit</dd></dl>
 <h3>Snapshot command</h3>
 <p><code>ssm</code> <code>snapshot</code> [<code>-h</code>] [<code>-s</code> SIZE] [<code>-d</code> DEST | <code>-n</code> NAME] volume </p>
 <p> Take a snapshot of an existing <code>volume</code>. This operation will fail if the back-end to which the <code>volume</code> belongs to does not support snapshotting. Note that you cannot specify both <i>NAME</i> and <i>DEST</i> since those options are mutually exclusive. </p>
-<p> In addition to specifying new size of the volume directly, percentage can be specified as well. Specify <code>&#8211;size 70%</code> to indicate the new snapshot size to be 70% of the origin volume size. Additionally, percentage of the used, or free pool space can be specified as well using keywords FREE, or USED respectively. </p>
+<p> In addition to specifying new size of the volume directly, percentage can be specified as well. Specify <code>--size 70%</code> to indicate the new snapshot size to be 70% of the origin volume size. Additionally, percentage of the used, or free pool space can be specified as well using keywords FREE, or USED respectively. </p>
 <p> In some cases the file system has to be mounted in order to take a snapshot of the <code>volume</code>. This will be handled by <code>ssm</code> automatically by mounting the <code>volume</code> temporarily.</p>
 <dl>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd>show this help message and exit</dd>
-<dt><code>-s</code><i>&nbsp;<wbr>SIZE</i>,<code>&nbsp;<wbr>&#8211;size</code><i>&nbsp;<wbr>SIZE</i></dt>
+<dt><code>-s</code><i>&nbsp;SIZE</i>,<code>&nbsp;--size</code><i>&nbsp;SIZE</i></dt>
 <dd>Gives the size to allocate for the new snapshot volume. A size suffix K|k, M|m, G|g, T|t, P|p, E|e can be used to define &#8216;power of two&#8217; units. If no unit is provided, it defaults to kilobytes. This is optional and if not given, the size will be determined automatically. Additionally the new size can be specified as a percentage of the original volume size (50%), as a percentage of free pool space (50%FREE), or as a percentage of used pool space (50%USED).</dd>
-<dt><code>-d</code><i>&nbsp;<wbr>DEST</i>,<code>&nbsp;<wbr>&#8211;dest</code><i>&nbsp;<wbr>DEST</i></dt>
+<dt><code>-d</code><i>&nbsp;DEST</i>,<code>&nbsp;--dest</code><i>&nbsp;DEST</i></dt>
 <dd>Destination of the snapshot specified with absolute path to be used for the new snapshot. This is optional and if not specified default backend policy will be performed.</dd>
-<dt><code>-n</code><i>&nbsp;<wbr>NAME</i>,<code>&nbsp;<wbr>&#8211;name</code><i>&nbsp;<wbr>NAME</i></dt>
+<dt><code>-n</code><i>&nbsp;NAME</i>,<code>&nbsp;--name</code><i>&nbsp;NAME</i></dt>
 <dd>Name of the new snapshot. This is optional and if not specified default backend policy will be performed.</dd></dl>
 <h3>Add command</h3>
 <p><code>ssm</code> <code>add</code> [<code>-h</code>] [<code>-p</code> POOL] <code>device</code> [<code>device</code> &#8230;] </p>
 <p> This command adds a <code>device</code> into the pool. By default, the <code>device</code> will not be added if it&#8217;s already a part of a different pool, but the user will be asked whether or not to remove the device from its pool. When multiple devices are provided, all of them are added into the pool. If one of the devices cannot be added into the pool for any reason, the add command will fail. If no pool is specified, the default pool will be chosen. In the case of a non existing pool, it will be created using the provided devices.</p>
 <dl>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd>show this help message and exit</dd>
-<dt><code>-p</code><i>&nbsp;<wbr>POOL</i>,<code>&nbsp;<wbr>&#8211;pool</code><i>&nbsp;<wbr>POOL</i></dt>
+<dt><code>-p</code><i>&nbsp;POOL</i>,<code>&nbsp;--pool</code><i>&nbsp;POOL</i></dt>
 <dd>Pool to add device into. If not specified the default pool is used.</dd></dl>
 <h3>Mount command</h3>
 <p><code>ssm</code> <code>mount</code> [<code>-h</code>] [<code>-o</code> OPTIONS] <code>volume</code> directory </p>
@@ -150,9 +150,9 @@ description: "ssm – System Storage Manager: a single tool to manage your stora
 <p> For example, instead of finding out what the device and subvolume id of the btrfs subvolume &quot;btrfs_pool:vol001&quot; is in order to mount it, one can simply call <code>ssm mount btrfs_pool:vol001 /mnt/test</code>. </p>
 <p> One can also specify <i>OPTIONS</i> in the same way as with <code><a href="/docs/linux/man/8-mount/">mount</a>(8)</code>.</p>
 <dl>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd>show this help message and exit</dd>
-<dt><code>-o</code><i>&nbsp;<wbr>OPTIONS</i>,<code>&nbsp;<wbr>&#8211;options</code><i>&nbsp;<wbr>OPTIONS</i></dt>
+<dt><code>-o</code><i>&nbsp;OPTIONS</i>,<code>&nbsp;--options</code><i>&nbsp;OPTIONS</i></dt>
 <dd>Options are specified with a -o flag followed by a comma separated string of options. This option is equivalent to the same <a href="/docs/linux/man/8-mount/">mount</a>(8) option.</dd></dl>
 <h2>Back-Ends</h2>
 <h3>Introduction</h3>
@@ -183,7 +183,7 @@ description: "ssm – System Storage Manager: a single tool to manage your stora
 <dt><code>pool</code></dt>
 <dd>An lvm pool is just a <i>volume group</i> in lvm language. It means that it is grouping devices and new logical volumes can be created out of the lvm pool. The default lvm pool name is <code>lvm_pool</code>. </dd>
 <p> An lvm pool is created when the <code>create</code> or <code>add</code> commands are used with specified devices and a non existing pool name. </p>
-<p> Alternatively a <code>thin pool</code> can be created as a result of using <code>&#8211;virtual-size</code> option to create <code>thin volume</code>.</p>
+<p> Alternatively a <code>thin pool</code> can be created as a result of using <code>--virtual-size</code> option to create <code>thin volume</code>.</p>
 <dt><code>volume</code></dt>
 <dd>An lvm volume is just a <i>logical volume</i> in lvm language. An lvm volume can be created with the <code>create</code> command.</dd>
 <dt><code>snapshot</code></dt>
@@ -235,11 +235,11 @@ description: "ssm – System Storage Manager: a single tool to manage your stora
 <h2>Environment Variables</h2>
 <dl>
 <dt><code>SSM_DEFAULT_BACKEND</code></dt>
-<dd>Specify which backend will be used by default. This can be overridden by specifying the <code>-b</code> or <code>&#8211;backend</code> argument. Currently only <i>lvm</i> and <i>btrfs</i> are supported.</dd>
+<dd>Specify which backend will be used by default. This can be overridden by specifying the <code>-b</code> or <code>--backend</code> argument. Currently only <i>lvm</i> and <i>btrfs</i> are supported.</dd>
 <dt><code>SSM_LVM_DEFAULT_POOL</code></dt>
-<dd>Name of the default lvm pool to be used if the <code>-p</code> or <code>&#8211;pool</code> argument is omitted.</dd>
+<dd>Name of the default lvm pool to be used if the <code>-p</code> or <code>--pool</code> argument is omitted.</dd>
 <dt><code>SSM_BTRFS_DEFAULT_POOL</code></dt>
-<dd>Name of the default btrfs pool to be used if the <code>-p</code> or <code>&#8211;pool</code> argument is omitted.</dd>
+<dd>Name of the default btrfs pool to be used if the <code>-p</code> or <code>--pool</code> argument is omitted.</dd>
 <dt><code>SSM_PREFIX_FILTER</code></dt>
 <dd>When this is set, <code>ssm</code> will filter out all devices, volumes and pools whose name does not start with this prefix. It is used mainly in the <code>ssm</code> test suite to make sure that we do not scramble the local system configuration.</dd></dl>
 <h2>Licence</h2>

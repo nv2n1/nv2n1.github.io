@@ -18,15 +18,15 @@ description: "quotasync – synchronize in-kernel file system usage and limits t
 <p> This tool can be useful if you want to display accurate quotas by tools that parse quota files, like <code><a href="/docs/linux/man/8-repquota/">repquota</a></code>(8).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> Synchronize user usage and limits.</dd>
-<dt><code>-g, &#8211;group</code></dt>
+<dt><code>-g, --group</code></dt>
 <dd> Synchronize group usage and limits.</dd>
-<dt><code>-a, &#8211;all</code></dt>
+<dt><code>-a, --all</code></dt>
 <dd> Synchronize usage and limits on all file systems. You have to specify this option or to specify desired file systems.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show program version information and exit.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show program usage and exit.</dd></dl>
 <h2>DIAGNOSTICS</h2>
 <p> If requested synchronization fails, or invalid option is given, <code>quotasync</code> will terminate with non-zero exit code. Otherwise it will return zero.</p>

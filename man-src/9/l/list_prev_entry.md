@@ -14,8 +14,7 @@ description: "list_prev_entry – get the prev element in list"
 <h2>Arguments</h2>
 <p><i>pos</i></p>
 <dl>
-<dd>
-</dd><dd>the type * to cursor</dd></dl>
+<dd>the type * to cursor</dd></dl>
 <p> <i>member</i></p>
 <dl>
 <dd>the name of the list_head within the struct.</dd></dl>

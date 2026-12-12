@@ -16,7 +16,6 @@ description: "convertior – Utility for creating a new IOR from existing. chang
 <h2>OPTIONS</h2>
 <dl>
 <dt>None</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-genior/">genior</a>(1) <a href="/docs/linux/man/1-catior/">catior</a>(1) </p>

@@ -4,6 +4,7 @@ name: "lintiancollectgroup"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintiancollectgroup/"
+description: "Lintian::Collect::Group - Lintian interface to group data collection"
 ---
 
 Lintian::Collect::Group - Lintian interface to group data collection 

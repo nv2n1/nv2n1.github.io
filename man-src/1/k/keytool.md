@@ -18,13 +18,13 @@ description: "keytool – Manages a keystore (database) of cryptographic keys, X
 <dd> <p> See Commands. These commands are categorized by task as follows: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Create or Add Data to the Keystore </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> -gencert </p>
@@ -46,7 +46,7 @@ description: "keytool – Manages a keystore (database) of cryptographic keys, X
 <dd> <p> Import Contents From Another Keystore </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> -importkeystore </p>
@@ -56,7 +56,7 @@ description: "keytool – Manages a keystore (database) of cryptographic keys, X
 <dd> <p> Generate Certificate Request </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> -certreq </p>
@@ -66,7 +66,7 @@ description: "keytool – Manages a keystore (database) of cryptographic keys, X
 <dd> <p> Export Data </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> -exportcert </p>
@@ -76,7 +76,7 @@ description: "keytool – Manages a keystore (database) of cryptographic keys, X
 <dd> <p> Display Data </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> -list </p>
@@ -95,7 +95,7 @@ description: "keytool – Manages a keystore (database) of cryptographic keys, X
 <dd> <p> Manage the Keystore </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> -storepasswd </p>
@@ -114,7 +114,7 @@ description: "keytool – Manages a keystore (database) of cryptographic keys, X
 <dd> <p> Get Help </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> -help </p>
@@ -264,7 +264,7 @@ description: "keytool – Manages a keystore (database) of cryptographic keys, X
 <p> If the modifier <code>env</code> or <code>file</code> is not specified, then the password has the <code>value</code> argument, which must be at least 6 characters long. Otherwise, the password is retrieved as follows: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <code>env</code>: Retrieve the password from the environment variable named <code>argument</code>. </p>

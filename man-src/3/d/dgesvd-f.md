@@ -29,7 +29,7 @@ description: "dgesvd.f –"
  are returned in descending order. The first min(m,n) columns of
  U and V are the left and right singular vectors of A.
  Note that the routine returns V**T, not V.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>JOBU</i> </dd>
@@ -128,7 +128,7 @@ description: "dgesvd.f –"
  superdiagonals of an intermediate bidiagonal form B
  did not converge to zero. See the description of WORK
  above for details.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

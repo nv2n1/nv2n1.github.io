@@ -29,7 +29,7 @@ description: "dstedc.f –"
  which subtract like the Cray X-MP, Cray Y-MP, Cray C-90, or Cray-2.
  It could conceivably fail on hexadecimal or decimal machines
  without guard digits, but we know of none. See DLAED3 for details.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>COMPZ</i> </dd>
@@ -110,7 +110,7 @@ description: "dstedc.f –"
  &gt; 0: The algorithm failed to compute an eigenvalue while
  working on the submatrix lying in rows and columns
  INFO/(N+1) through mod(INFO,N+1).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -123,7 +123,7 @@ description: "dstedc.f –"
 <p> <code>Contributors: </code></p>
 <dl COMPACT>
 <dd>Jeff Rutter, Computer Science Division, University of California at Berkeley, USA </dd>
-<p>&nbsp;<wbr>Modified by Francoise Tisseur, University of Tennessee&nbsp;<wbr></dl>
+<p>&nbsp;Modified by Francoise Tisseur, University of Tennessee&nbsp;</dl>
 <p> Definition at line 189 of file dstedc.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

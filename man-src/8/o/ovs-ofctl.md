@@ -15,12 +15,10 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <h3>OpenFlow Switch Management Commands</h3>
 <p>These commands allow <code>ovs-ofctl</code> to monitor and administer an OpenFlow switch. It is able to show the current state of a switch, including features, configuration, and table entries. Most of these commands take an argument that specifies the method for connecting to an OpenFlow switch. The following connection methods are supported:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ssl:</code><i>ip</i>[<code>:</code><i>port</i>]</dt>
-<dd>
-</dd><dt><code>tcp:</code><i>ip</i>[<code>:</code><i>port</i>]</dt>
-<dd>The specified <i>port</i> on the host at the given <i>ip</i>, which must be expressed as an IP address (not a DNS name) in IPv4 or IPv6 address format. Wrap IPv6 addresses in square brackets, e.g. <code>tcp:[::1]:6653</code>. For <code>ssl</code>, the <code>&#8211;private-key</code>, <code>&#8211;certificate</code>, and <code>&#8211;ca-cert</code> options are mandatory.</dd>
+<dt><code>tcp:</code><i>ip</i>[<code>:</code><i>port</i>]</dt>
+<dd>The specified <i>port</i> on the host at the given <i>ip</i>, which must be expressed as an IP address (not a DNS name) in IPv4 or IPv6 address format. Wrap IPv6 addresses in square brackets, e.g. <code>tcp:[::1]:6653</code>. For <code>ssl</code>, the <code>--private-key</code>, <code>--certificate</code>, and <code>--ca-cert</code> options are mandatory.</dd>
 <dd>If <i>port</i> is not specified, it defaults to 6653.</dd>
 <dt><code>unix:</code><i>file</i></dt>
 <dd>On POSIX, a Unix domain server socket named <i>file</i>.</dd>
@@ -44,8 +42,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt><code>mod-table </code><i>switch</i> <i>table_id</i> <i>setting</i></dt>
 <dd>This command configures flow table settings for OpenFlow table <i>table_id</i> within <i>switch</i>. The available settings depend on the OpenFlow version in use. In OpenFlow 1.1 and 1.2 (which must be enabled with the <code>-O</code> option) only, <code>mod-table</code> configures behavior when no flow is found when a packet is looked up in a flow table. The following <i>setting</i> values are available:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>drop</code></dt>
 <dd>Drop the packet.</dd>
 <dt><code>continue</code></dt>
@@ -55,8 +52,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 </dl>
 <dd>In OpenFlow 1.4 and later (which must be enabled with the <code>-O</code> option) only, <code>mod-table</code> configures the behavior when a controller attempts to add a flow to a flow table that is full. The following <i>setting</i> values are available:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>evict</code></dt>
 <dd>Delete some existing flow from the flow table, according to the algorithm described for the <code>Flow_Table</code> table in <code><a href="/docs/linux/man/5-ovs-vswitchd-conf-db/">ovs-vswitchd.conf.db</a></code>(5).</dd>
 <dt><code>noevict</code></dt>
@@ -75,35 +71,26 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt><code>mod-port </code><i>switch</i> <i>port</i> <i>action</i></dt>
 <dd>Modify characteristics of port <code>port</code> in <i>switch</i>. <i>port</i> may be an OpenFlow port number or name or the keyword <code>LOCAL</code> (the preferred way to refer to the OpenFlow local port). The <i>action</i> may be any one of the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>up</code></dt>
-<dd>
-</dd><dt><code>down</code></dt>
+<dt><code>down</code></dt>
 <dd>Enable or disable the interface. This is equivalent to <code>ifconfig up</code> or <code>ifconfig down</code> on a Unix system.</dd>
 <dt><code>stp</code></dt>
-<dd>
-</dd><dt><code>no-stp</code></dt>
+<dt><code>no-stp</code></dt>
 <dd>Enable or disable 802.1D spanning tree protocol (STP) on the interface. OpenFlow implementations that don&#8217;t support STP will refuse to enable it.</dd>
 <dt><code>receive</code></dt>
-<dd>
-</dd><dt><code>no-receive</code></dt>
-<dd>
-</dd><dt><code>receive-stp</code></dt>
-<dd>
-</dd><dt><code>no-receive-stp</code></dt>
+<dt><code>no-receive</code></dt>
+<dt><code>receive-stp</code></dt>
+<dt><code>no-receive-stp</code></dt>
 <dd>Enable or disable OpenFlow processing of packets received on this interface. When packet processing is disabled, packets will be dropped instead of being processed through the OpenFlow table. The <code>receive</code> or <code>no-receive</code> setting applies to all packets except 802.1D spanning tree packets, which are separately controlled by <code>receive-stp</code> or <code>no-receive-stp</code>.</dd>
 <dt><code>forward</code></dt>
-<dd>
-</dd><dt><code>no-forward</code></dt>
+<dt><code>no-forward</code></dt>
 <dd>Allow or disallow forwarding of traffic to this interface. By default, forwarding is enabled.</dd>
 <dt><code>flood</code></dt>
-<dd>
-</dd><dt><code>no-flood</code></dt>
+<dt><code>no-flood</code></dt>
 <dd>Controls whether an OpenFlow <code>flood</code> action will send traffic out this interface. By default, flooding is enabled. Disabling flooding is primarily useful to prevent loops when a spanning tree protocol is not in use.</dd>
 <dt><code>packet-in</code></dt>
-<dd>
-</dd><dt><code>no-packet-in</code></dt>
+<dt><code>no-packet-in</code></dt>
 <dd>Controls whether packets received on this interface that do not match a flow table entry generate a &#8220;packet in&#8221; message to the OpenFlow controller. By default, &#8220;packet in&#8221; messages are enabled.</dd></dl>
 </dl>
 <dd>The <code>show</code> command displays (among other information) the configuration that <code>mod-port</code> changes.</dd>
@@ -113,8 +100,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt><code>set-frags </code><i>switch frag_mode</i></dt>
 <dd>Configures <i>switch</i>&#8216;s treatment of IPv4 and IPv6 fragments. The choices for <i>frag_mode</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>normal</code></dt>
 <dd>Fragments pass through the flow table like non-fragmented packets. The TCP ports, UDP ports, and ICMP type and code fields are always set to 0, even for fragments where that information would otherwise be available (fragments with offset 0). This is the default fragment handling mode for an OpenFlow switch.</dd>
 <dt><code>drop</code></dt>
@@ -127,7 +113,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>See the description of <code>ip_frag</code>, below, for a way to match on whether a packet is a fragment and on its fragment offset.</dd>
 <dt><code>dump-flows </code><i>switch </i>[<i>flows</i>]</dt>
 <dd>Prints to the console all flow entries in <i>switch</i>&#8216;s tables that match <i>flows</i>. If <i>flows</i> is omitted, all flows in the switch are retrieved. See <code>Flow Syntax</code>, below, for the syntax of <i>flows</i>. The output format is described in <code>Table Entry Output</code>.</dd>
-<dd>By default, <code>ovs-ofctl</code> prints flow entries in the same order that the switch sends them, which is unlikely to be intuitive or consistent. See the description of <code>&#8211;sort</code> and <code>&#8211;rsort</code>, under <code>OPTIONS</code> below, to influence the display order.</dd>
+<dd>By default, <code>ovs-ofctl</code> prints flow entries in the same order that the switch sends them, which is unlikely to be intuitive or consistent. See the description of <code>--sort</code> and <code>--rsort</code>, under <code>OPTIONS</code> below, to influence the display order.</dd>
 <dt><code>dump-aggregate </code><i>switch </i>[<i>flows</i>]</dt>
 <dd>Prints to the console aggregate statistics for flows in <i>switch</i>&#8216;s tables that match <i>flows</i>. If <i>flows</i> is omitted, the statistics are aggregated across all flows in the switch&#8217;s flow tables. See <code>Flow Syntax</code>, below, for the syntax of <i>flows</i>. The output format is described in <code>Table Entry Output</code>.</dd>
 <dt><code>queue-stats </code><i>switch </i>[<i>port </i>[<i>queue</i>]]</dt>
@@ -150,41 +136,34 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt><code>mod-meter </code><i>switch meter</i></dt>
 <dd>Modify an existing meter.</dd>
 <dt><code>del-meters </code><i>switch</i></dt>
-<dd>
-</dd><dt><code>del-meter </code><i>switch</i> [<i>meter</i>]</dt>
+<dt><code>del-meter </code><i>switch</i> [<i>meter</i>]</dt>
 <dd>Delete entries from <i>switch</i>&#8216;s meter table. <i>meter</i> can specify a single meter with syntax <code>meter=</code><i>id</i>, or all meters with syntax <code>meter=all</code>.</dd>
 <dt><code>dump-meters </code><i>switch</i></dt>
-<dd>
-</dd><dt><code>dump-meter </code><i>switch</i> [<i>meter</i>]</dt>
+<dt><code>dump-meter </code><i>switch</i> [<i>meter</i>]</dt>
 <dd>Print meter configuration. <i>meter</i> can specify a single meter with syntax <code>meter=</code><i>id</i>, or all meters with syntax <code>meter=all</code>.</dd>
 <dt><code>meter-stats </code><i>switch</i> [<i>meter</i>]</dt>
 <dd>Print meter statistics. <i>meter</i> can specify a single meter with syntax <code>meter=</code><i>id</i>, or all meters with syntax <code>meter=all</code>.</dd>
 <dt><code>meter-features </code><i>switch</i></dt>
 <dd>Print meter features.</dd></dl>
 <h3>OpenFlow Switch Flow Table Commands</h3>
-<p>These commands manage the flow table in an OpenFlow switch. In each case, <i>flow</i> specifies a flow entry in the format described in <code>Flow Syntax</code>, below, <i>file</i> is a text file that contains zero or more flows in the same syntax, one per line, and the optional <code>&#8211;bundle</code> option operates the command as a single atomic transation, see option <code>&#8211;bundle</code>, below.</p>
+<p>These commands manage the flow table in an OpenFlow switch. In each case, <i>flow</i> specifies a flow entry in the format described in <code>Flow Syntax</code>, below, <i>file</i> is a text file that contains zero or more flows in the same syntax, one per line, and the optional <code>--bundle</code> option operates the command as a single atomic transation, see option <code>--bundle</code>, below.</p>
 <dl>
-<dt>[<code>&#8211;bundle</code>] <code>add-flow </code><i>switch flow</i></dt>
-<dd>
-</dd><dt>[<code>&#8211;bundle</code>] <code>add-flow </code><i>switch </i><code>&#8211; &lt; </code><i>file</i></dt>
-<dd>
-</dd><dt>[<code>&#8211;bundle</code>] <code>add-flows </code><i>switch file</i></dt>
+<dt>[<code>--bundle</code>] <code>add-flow </code><i>switch flow</i></dt>
+<dt>[<code>--bundle</code>] <code>add-flow </code><i>switch </i><code>-- &lt; </code><i>file</i></dt>
+<dt>[<code>--bundle</code>] <code>add-flows </code><i>switch file</i></dt>
 <dd>Add each flow entry to <i>switch</i>&#8216;s tables. Each flow specification (e.g., each line in <i>file</i>) may start with <code>add</code>, <code>modify</code>, <code>delete</code>, <code>modify_strict</code>, or <code>delete_strict</code> keyword to specify whether a flow is to be added, modified, or deleted, and whether the modify or delete is strict or not. For backwards compatibility a flow specification without one of these keywords is treated as a flow add. All flow mods are executed in the order specified.</dd>
-<dt>[<code>&#8211;bundle</code>] [<code>&#8211;strict</code>] <code>mod-flows </code><i>switch flow</i></dt>
-<dd>
-</dd><dt>[<code>&#8211;bundle</code>] [<code>&#8211;strict</code>] <code>mod-flows </code><i>switch </i><code>&#8211; &lt; </code><i>file</i></dt>
-<dd>Modify the actions in entries from <i>switch</i>&#8216;s tables that match the specified flows. With <code>&#8211;strict</code>, wildcards are not treated as active for matching purposes.</dd>
-<dt>[<code>&#8211;bundle</code>] <code>del-flows </code><i>switch</i></dt>
-<dd>
-</dd><dt>[<code>&#8211;bundle</code>] [<code>&#8211;strict</code>] <code>del-flows </code><i>switch </i>[<i>flow</i>]</dt>
-<dd>
-</dd><dt>[<code>&#8211;bundle</code>] [<code>&#8211;strict</code>] <code>del-flows </code><i>switch </i><code>&#8211; &lt; </code><i>file</i></dt>
-<dd>Deletes entries from <i>switch</i>&#8216;s flow table. With only a <i>switch</i> argument, deletes all flows. Otherwise, deletes flow entries that match the specified flows. With <code>&#8211;strict</code>, wildcards are not treated as active for matching purposes.</dd>
-<dt>[<code>&#8211;bundle</code>] [<code>&#8211;readd</code>] <code>replace-flows </code><i>switch file</i></dt>
-<dd>Reads flow entries from <i>file</i> (or <code>stdin</code> if <i>file</i> is <code>&#8211;</code>) and queries the flow table from <i>switch</i>. Then it fixes up any differences, adding flows from <i>flow</i> that are missing on <i>switch</i>, deleting flows from <i>switch</i> that are not in <i>file</i>, and updating flows in <i>switch</i> whose actions, cookie, or timeouts differ in <i>file</i>.</dd>
-<dd>With <code>&#8211;readd</code>, <code>ovs-ofctl</code> adds all the flows from <i>file</i>, even those that exist with the same actions, cookie, and timeout in <i>switch</i>. This resets all the flow packet and byte counters to 0, which can be useful for debugging.</dd>
+<dt>[<code>--bundle</code>] [<code>--strict</code>] <code>mod-flows </code><i>switch flow</i></dt>
+<dt>[<code>--bundle</code>] [<code>--strict</code>] <code>mod-flows </code><i>switch </i><code>-- &lt; </code><i>file</i></dt>
+<dd>Modify the actions in entries from <i>switch</i>&#8216;s tables that match the specified flows. With <code>--strict</code>, wildcards are not treated as active for matching purposes.</dd>
+<dt>[<code>--bundle</code>] <code>del-flows </code><i>switch</i></dt>
+<dt>[<code>--bundle</code>] [<code>--strict</code>] <code>del-flows </code><i>switch </i>[<i>flow</i>]</dt>
+<dt>[<code>--bundle</code>] [<code>--strict</code>] <code>del-flows </code><i>switch </i><code>-- &lt; </code><i>file</i></dt>
+<dd>Deletes entries from <i>switch</i>&#8216;s flow table. With only a <i>switch</i> argument, deletes all flows. Otherwise, deletes flow entries that match the specified flows. With <code>--strict</code>, wildcards are not treated as active for matching purposes.</dd>
+<dt>[<code>--bundle</code>] [<code>--readd</code>] <code>replace-flows </code><i>switch file</i></dt>
+<dd>Reads flow entries from <i>file</i> (or <code>stdin</code> if <i>file</i> is <code>--</code>) and queries the flow table from <i>switch</i>. Then it fixes up any differences, adding flows from <i>flow</i> that are missing on <i>switch</i>, deleting flows from <i>switch</i> that are not in <i>file</i>, and updating flows in <i>switch</i> whose actions, cookie, or timeouts differ in <i>file</i>.</dd>
+<dd>With <code>--readd</code>, <code>ovs-ofctl</code> adds all the flows from <i>file</i>, even those that exist with the same actions, cookie, and timeout in <i>switch</i>. This resets all the flow packet and byte counters to 0, which can be useful for debugging.</dd>
 <dt><code>diff-flows </code><i>source1 source2</i></dt>
-<dd>Reads flow entries from <i>source1</i> and <i>source2</i> and prints the differences. A flow that is in <i>source1</i> but not in <i>source2</i> is printed preceded by a <code>&#8211;</code>, and a flow that is in <i>source2</i> but not in <i>source1</i> is printed preceded by a <code>+</code>. If a flow exists in both <i>source1</i> and <i>source2</i> with different actions, cookie, or timeouts, then both versions are printed preceded by <code>&#8211;</code> and <code>+</code>, respectively.</dd>
+<dd>Reads flow entries from <i>source1</i> and <i>source2</i> and prints the differences. A flow that is in <i>source1</i> but not in <i>source2</i> is printed preceded by a <code>--</code>, and a flow that is in <i>source2</i> but not in <i>source1</i> is printed preceded by a <code>+</code>. If a flow exists in both <i>source1</i> and <i>source2</i> with different actions, cookie, or timeouts, then both versions are printed preceded by <code>--</code> and <code>+</code>, respectively.</dd>
 <dd><i>source1</i> and <i>source2</i> may each name a file or a switch. If a name begins with <code>/</code> or <code>.</code>, then it is considered to be a file name. A name that contains <code>:</code> is considered to be a switch. Otherwise, it is a file if a file by that name exists, a switch if not.</dd>
 <dd>For this command, an exit status of 0 means that no differences were found, 1 means that an error occurred, and 2 means that some differences were found.</dd>
 <dt><code>packet-out </code><i>switch in_port actions packet</i>&#8230;</dt>
@@ -193,28 +172,21 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <p>These commands manage the group table in an OpenFlow switch. In each case, <i>group</i> specifies a group entry in the format described in <code>Group Syntax</code>, below, and <i>file</i> is a text file that contains zero or more groups in the same syntax, one per line.</p>
 <dl>
 <dt><code>add-group </code><i>switch group</i></dt>
-<dd>
-</dd><dt><code>add-group </code><i>switch </i><code>&#8211; &lt; </code><i>file</i></dt>
-<dd>
-</dd><dt><code>add-groups </code><i>switch file</i></dt>
+<dt><code>add-group </code><i>switch </i><code>-- &lt; </code><i>file</i></dt>
+<dt><code>add-groups </code><i>switch file</i></dt>
 <dd>Add each group entry to <i>switch</i>&#8216;s tables.</dd>
 <dt><code>mod-group </code><i>switch group</i></dt>
-<dd>
-</dd><dt><code>mod-group </code><i>switch </i><code>&#8211; &lt; </code><i>file</i></dt>
+<dt><code>mod-group </code><i>switch </i><code>-- &lt; </code><i>file</i></dt>
 <dd>Modify the action buckets in entries from <i>switch</i>&#8216;s tables for each group entry.</dd>
 <dt><code>del-groups </code><i>switch</i></dt>
-<dd>
-</dd><dt><code>del-groups </code><i>switch </i>[<i>group</i>]</dt>
-<dd>
-</dd><dt><code>del-groups </code><i>switch </i><code>&#8211; &lt; </code><i>file</i></dt>
+<dt><code>del-groups </code><i>switch </i>[<i>group</i>]</dt>
+<dt><code>del-groups </code><i>switch </i><code>-- &lt; </code><i>file</i></dt>
 <dd>Deletes entries from <i>switch</i>&#8216;s group table. With only a <i>switch</i> argument, deletes all groups. Otherwise, deletes the group for each group entry.</dd>
 <dt><code>insert-buckets </code><i>switch group</i></dt>
-<dd>
-</dd><dt><code>insert-buckets </code><i>switch </i><code>&#8211; &lt; </code><i>file</i></dt>
+<dt><code>insert-buckets </code><i>switch </i><code>-- &lt; </code><i>file</i></dt>
 <dd>Add buckets to an existing group present in the <i>switch</i>&#8216;s group table. If no <i>command_bucket_id</i> is present in the group specification then all buckets of the group are removed.</dd>
 <dt><code>remove-buckets </code><i>switch group</i></dt>
-<dd>
-</dd><dt><code>remove-buckets </code><i>switch </i><code>&#8211; &lt; </code><i>file</i></dt>
+<dt><code>remove-buckets </code><i>switch </i><code>-- &lt; </code><i>file</i></dt>
 <dd>Remove buckets to an existing group present in the <i>switch</i>&#8216;s group table. If no <i>command_bucket_id</i> is present in the group specification then all buckets of the group are removed.</dd></dl>
 <h3>OpenFlow Switch Tunnel TLV Table Commands</h3>
 <p>Open vSwitch maintains a mapping table between tunnel option TLVs (defined by &lt;class, type, length&gt;) and NXM fields <code>tun_metadata</code><i>n</i>, where <i>n</i> ranges from 0 to 63, that can be operated on for the purposes of matches, actions, etc. This TLV table can be used for Geneve option TLVs or other protocols with options in same TLV format as Geneve options. This mapping must be explicitly specified by the user through the following commands. A TLV mapping is specified with the syntax <code>{class=</code><i>class</i><code>,type=</code><i>type</i><code>,len=</code><i>length</i><code>}-&gt;tun_metadata</code><i>n</i>. When an option mapping exists for a given <code>tun_metadata</code><i>n</i>, matching on the defined field becomes possible, e.g.: </p>
@@ -240,8 +212,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>If <code>invalid_ttl</code> is passed, <code>ovs-ofctl</code> sends an OpenFlow &#8220;set configuration&#8221; message at connection setup time that requests <code>INVALID_TTL_TO_CONTROLLER</code>, so that <code>ovs-ofctl monitor</code> can receive &#8220;packet-in&#8221; messages when TTL reaches zero on <code>dec_ttl</code> action.</dd>
 <dd><code>watch:</code>[<i>spec</i>&#8230;] causes <code>ovs-ofctl</code> to send a &#8220;monitor request&#8221; Nicira extension message to the switch at connection setup time. This message causes the switch to send information about flow table changes as they occur. The following comma-separated <i>spec</i> syntax is available:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>!initial</code></dt>
 <dd>Do not report the switch&#8217;s initial flow table contents.</dd>
 <dt><code>!add</code></dt>
@@ -266,7 +237,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <p>The following commands, like those in the previous section, may be applied to OpenFlow switches, using any of the connection methods described in that section. Unlike those commands, these may also be applied to OpenFlow controllers.</p>
 <dl>
 <dt><code>probe </code><i>target</i></dt>
-<dd>Sends a single OpenFlow echo-request message to <i>target</i> and waits for the response. With the <code>-t</code> or <code>&#8211;timeout</code> option, this command can test whether an OpenFlow switch or controller is up and running.</dd>
+<dd>Sends a single OpenFlow echo-request message to <i>target</i> and waits for the response. With the <code>-t</code> or <code>--timeout</code> option, this command can test whether an OpenFlow switch or controller is up and running.</dd>
 <dt><code>ping </code><i>target </i>[<i>n</i>]</dt>
 <dd>Sends a series of 10 echo request packets to <i>target</i> and times each reply. The echo request packets consist of an OpenFlow header plus <i>n</i> bytes (default: 64) of randomly generated payload. This measures the latency of individual requests.</dd>
 <dt><code>benchmark </code><i>target n count</i></dt>
@@ -274,7 +245,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <h3>Other Commands</h3>
 <dl>
 <dt><code>ofp-parse</code> <i>file</i></dt>
-<dd>Reads <i>file</i> (or <code>stdin</code> if <i>file</i> is <code>&#8211;</code>) as a series of OpenFlow messages in the binary format used on an OpenFlow connection, and prints them to the console. This can be useful for printing OpenFlow messages captured from a TCP stream.</dd>
+<dd>Reads <i>file</i> (or <code>stdin</code> if <i>file</i> is <code>--</code>) as a series of OpenFlow messages in the binary format used on an OpenFlow connection, and prints them to the console. This can be useful for printing OpenFlow messages captured from a TCP stream.</dd>
 <dt><code>ofp-parse-pcap</code> <i>file</i> [<i>port</i>&#8230;]</dt>
 <dd>Reads <i>file</i>, which must be in the PCAP format used by network capture tools such as <code>tcpdump</code> or <code>wireshark</code>, extracts all the TCP streams for OpenFlow connections, and prints the OpenFlow messages in those connections in human-readable format on <code>stdout</code>.</dd>
 <dd>OpenFlow connections are distinguished by TCP port number. Non-OpenFlow packets are ignored. By default, data on TCP ports 6633 and 6653 are considered to be OpenFlow. Specify one or more <i>port</i> arguments to override the default.</dd>
@@ -290,16 +261,13 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt><code>dl_vlan_pcp=</code><i>priority</i></dt>
 <dd>Matches IEEE 802.1q Priority Code Point (PCP) <i>priority</i>, which is specified as a value between 0 and 7, inclusive. A higher value indicates a higher frame priority level.</dd>
 <dt><code>dl_src=</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i></dt>
-<dd>
-</dd><dt><code>dl_dst=</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i></dt>
+<dt><code>dl_dst=</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i></dt>
 <dd>Matches an Ethernet source (or destination) address specified as 6 pairs of hexadecimal digits delimited by colons (e.g. <code>00:0A:E4:25:6B:B0</code>).</dd>
 <dt><code>dl_src=</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>/</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i></dt>
-<dd>
-</dd><dt><code>dl_dst=</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>/</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i></dt>
+<dt><code>dl_dst=</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>/</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i></dt>
 <dd>Matches an Ethernet destination address specified as 6 pairs of hexadecimal digits delimited by colons (e.g. <code>00:0A:E4:25:6B:B0</code>), with a wildcard mask following the slash. Open vSwitch 1.8 and later support arbitrary masks for source and/or destination. Earlier versions only support masking the destination with the following masks:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>01:00:00:00:00:00</code></dt>
 <dd>Match only the multicast bit. Thus, <code>dl_dst=01:00:00:00:00:00/01:00:00:00:00:00</code> matches all multicast (including broadcast) Ethernet packets, and <code>dl_dst=00:00:00:00:00:00/01:00:00:00:00:00</code> matches all unicast Ethernet packets.</dd>
 <dt><code>fe:ff:ff:ff:ff:ff</code></dt>
@@ -312,15 +280,13 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt><code>dl_type=</code><i>ethertype</i></dt>
 <dd>Matches Ethernet protocol type <i>ethertype</i>, which is specified as an integer between 0 and 65535, inclusive, either in decimal or as a hexadecimal number prefixed by <code>0x</code> (e.g. <code>0x0806</code> to match ARP packets).</dd>
 <dt><code>nw_src=</code><i>ip</i>[<code>/</code><i>netmask</i>]</dt>
-<dd>
-</dd><dt><code>nw_dst=</code><i>ip</i>[<code>/</code><i>netmask</i>]</dt>
+<dt><code>nw_dst=</code><i>ip</i>[<code>/</code><i>netmask</i>]</dt>
 <dd>When <code>dl_type</code> is 0x0800 (possibly via shorthand, e.g. <code>ip</code> or <code>tcp</code>), matches IPv4 source (or destination) address <i>ip</i>, which may be specified as an IP address or host name (e.g. <code>192.168.1.1</code> or <code><a rel="nofollow" href="http://www.example.com">www.example.com</a></code>). The optional <i>netmask</i> allows restricting a match to an IPv4 address prefix. The netmask may be specified as a dotted quad (e.g. <code>192.168.1.0/255.255.255.0</code>) or as a CIDR block (e.g. <code>192.168.1.0/24</code>). Open vSwitch 1.8 and later support arbitrary dotted quad masks; earlier versions support only CIDR masks, that is, the dotted quads that are equivalent to some CIDR block.</dd>
 <dd>When <code>dl_type=0x0806</code> or <code>arp</code> is specified, matches the <code>ar_spa</code> or <code>ar_tpa</code> field, respectively, in ARP packets for IPv4 and Ethernet.</dd>
 <dd>When <code>dl_type=0x8035</code> or <code>rarp</code> is specified, matches the <code>ar_spa</code> or <code>ar_tpa</code> field, respectively, in RARP packets for IPv4 and Ethernet.</dd>
 <dd>When <code>dl_type</code> is wildcarded or set to a value other than 0x0800, 0x0806, or 0x8035, the values of <code>nw_src</code> and <code>nw_dst</code> are ignored (see <code>Flow Syntax</code> above).</dd>
 <dt><code>nw_proto=</code><i>proto</i></dt>
-<dd>
-</dd><dt><code>ip_proto=</code><i>proto</i></dt>
+<dt><code>ip_proto=</code><i>proto</i></dt>
 <dd>When <code>ip</code> or <code>dl_type=0x0800</code> is specified, matches IP protocol type <i>proto</i>, which is specified as a decimal number between 0 and 255, inclusive (e.g. 1 to match ICMP packets or 6 to match TCP packets).</dd>
 <dd>When <code>ipv6</code> or <code>dl_type=0x86dd</code> is specified, matches IPv6 header type <i>proto</i>, which is specified as a decimal number between 0 and 255, inclusive (e.g. 58 to match ICMPv6 packets or 6 to match TCP). The header type is the terminal header as described in the <code>DESIGN</code> document.</dd>
 <dd>When <code>arp</code> or <code>dl_type=0x0806</code> is specified, matches the lower 8 bits of the ARP opcode. ARP opcodes greater than 255 are treated as 0.</dd>
@@ -333,38 +299,26 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>Matches IP ToS/DSCP or IPv6 traffic class field <i>dscp</i>, which is specified as a decimal number between 0 and 63, inclusive.</dd>
 <dd>When <code>dl_type</code> is wildcarded or set to a value other than 0x0800 or 0x86dd, the value of <code>ip_dscp</code> is ignored (see <code>Flow Syntax</code> above).</dd>
 <dt><code>nw_ecn=</code><i>ecn</i></dt>
-<dd>
-</dd><dt><code>ip_ecn=</code><i>ecn</i></dt>
+<dt><code>ip_ecn=</code><i>ecn</i></dt>
 <dd>Matches <i>ecn</i> bits in IP ToS or IPv6 traffic class fields, which is specified as a decimal number between 0 and 3, inclusive.</dd>
 <dd>When <code>dl_type</code> is wildcarded or set to a value other than 0x0800 or 0x86dd, the value of <code>nw_ecn</code> is ignored (see <code>Flow Syntax</code> above).</dd>
 <dt><code>nw_ttl=</code><i>ttl</i></dt>
 <dd>Matches IP TTL or IPv6 hop limit value <i>ttl</i>, which is specified as a decimal number between 0 and 255, inclusive.</dd>
 <dd>When <code>dl_type</code> is wildcarded or set to a value other than 0x0800 or 0x86dd, the value of <code>nw_ttl</code> is ignored (see <code>Flow Syntax</code> above).</dd>
-<dd>
-</dd><dt><code>tcp_src=</code><i>port</i></dt>
-<dd>
-</dd><dt><code>tcp_dst=</code><i>port</i></dt>
-<dd>
-</dd><dt><code>udp_src=</code><i>port</i></dt>
-<dd>
-</dd><dt><code>udp_dst=</code><i>port</i></dt>
-<dd>
-</dd><dt><code>sctp_src=</code><i>port</i></dt>
-<dd>
-</dd><dt><code>sctp_dst=</code><i>port</i></dt>
+<dt><code>tcp_src=</code><i>port</i></dt>
+<dt><code>tcp_dst=</code><i>port</i></dt>
+<dt><code>udp_src=</code><i>port</i></dt>
+<dt><code>udp_dst=</code><i>port</i></dt>
+<dt><code>sctp_src=</code><i>port</i></dt>
+<dt><code>sctp_dst=</code><i>port</i></dt>
 <dd>Matches a TCP, UDP, or SCTP source or destination port <i>port</i>, which is specified as a decimal number between 0 and 65535, inclusive.</dd>
 <dd>When <code>dl_type</code> and <code>nw_proto</code> are wildcarded or set to values that do not indicate an appropriate protocol, the values of these settings are ignored (see <code>Flow Syntax</code> above).</dd>
 <dt><code>tcp_src=</code><i>port</i><code>/</code><i>mask</i></dt>
-<dd>
-</dd><dt><code>tcp_dst=</code><i>port</i><code>/</code><i>mask</i></dt>
-<dd>
-</dd><dt><code>udp_src=</code><i>port</i><code>/</code><i>mask</i></dt>
-<dd>
-</dd><dt><code>udp_dst=</code><i>port</i><code>/</code><i>mask</i></dt>
-<dd>
-</dd><dt><code>sctp_src=</code><i>port</i><code>/</code><i>mask</i></dt>
-<dd>
-</dd><dt><code>sctp_dst=</code><i>port</i><code>/</code><i>mask</i></dt>
+<dt><code>tcp_dst=</code><i>port</i><code>/</code><i>mask</i></dt>
+<dt><code>udp_src=</code><i>port</i><code>/</code><i>mask</i></dt>
+<dt><code>udp_dst=</code><i>port</i><code>/</code><i>mask</i></dt>
+<dt><code>sctp_src=</code><i>port</i><code>/</code><i>mask</i></dt>
+<dt><code>sctp_dst=</code><i>port</i><code>/</code><i>mask</i></dt>
 <dd>Bitwise match on TCP (or UDP or SCTP) source or destination port. The <i>port</i> and <i>mask</i> are 16-bit numbers written in decimal or in hexadecimal prefixed by <code>0x</code>. Each 1-bit in <i>mask</i> requires that the corresponding bit in <i>port</i> must match. Each 0-bit in <i>mask</i> causes the corresponding bit to be ignored.</dd>
 <dd>Bitwise matches on transport ports are rarely useful in isolation, but a group of them can be used to reduce the number of flows required to match on a range of transport ports. For example, suppose that the goal is to match TCP source ports 1000 to 1999, inclusive. One way is to insert 1000 flows, each of which matches on a single source port. Another way is to look at the binary representations of 1000 and 1999, as follows:<br/>
  <code>01111101000</code><br/>
@@ -388,18 +342,15 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>Only Open vSwitch 1.6 and later supports bitwise matching on transport ports.</dd>
 <dd>Like the exact-match forms described above, the bitwise match forms apply only when <code>dl_type</code> and <code>nw_proto</code> specify TCP or UDP or SCTP.</dd>
 <dt><code>tp_src=</code><i>port</i></dt>
-<dd>
-</dd><dt><code>tp_dst=</code><i>port</i></dt>
+<dt><code>tp_dst=</code><i>port</i></dt>
 <dd>These are deprecated generic forms of L4 port matches. In new code, please use the TCP-, UDP-, or SCTP-specific forms described above.</dd>
 <dt><code>tcp_flags=</code><i>flags</i><code>/</code><i>mask</i></dt>
-<dd>
-</dd><dt><code>tcp_flags=</code>[<code>+</code><i>flag</i>&#8230;][<code>&#8211;</code><i>flag</i>&#8230;]</dt>
+<dt><code>tcp_flags=</code>[<code>+</code><i>flag</i>&#8230;][<code>--</code><i>flag</i>&#8230;]</dt>
 <dd>Bitwise match on TCP flags. The <i>flags</i> and <i>mask</i> are 16-bit numbers written in decimal or in hexadecimal prefixed by <code>0x</code>. Each 1-bit in <i>mask</i> requires that the corresponding bit in <i>flags</i> must match. Each 0-bit in <i>mask</i> causes the corresponding bit to be ignored.</dd>
-<dd>Alternatively, the flags can be specified by their symbolic names (listed below), each preceded by either <code>+</code> for a flag that must be set, or <code>&#8211;</code> for a flag that must be unset, without any other delimiters between the flags. Flags not mentioned are wildcarded. For example, <code>tcp,tcp_flags=+syn-ack</code> matches TCP SYNs that are not ACKs.</dd>
+<dd>Alternatively, the flags can be specified by their symbolic names (listed below), each preceded by either <code>+</code> for a flag that must be set, or <code>--</code> for a flag that must be unset, without any other delimiters between the flags. Flags not mentioned are wildcarded. For example, <code>tcp,tcp_flags=+syn-ack</code> matches TCP SYNs that are not ACKs.</dd>
 <dd>TCP protocol currently defines 9 flag bits, and additional 3 bits are reserved (must be transmitted as zero), see RFCs 793, 3168, and 3540. The flag bits are, numbering from the least significant bit:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0: fin</code></dt>
 <dd>No more data from sender.</dd>
 <dt><code>1: syn</code></dt>
@@ -424,20 +375,18 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>Not matchable, must be zero.</dd></dl>
 </dl>
 <dt><code>icmp_type=</code><i>type</i></dt>
-<dd>
-</dd><dt><code>icmp_code=</code><i>code</i></dt>
+<dt><code>icmp_code=</code><i>code</i></dt>
 <dd>When <code>dl_type</code> and <code>nw_proto</code> specify ICMP or ICMPv6, <i>type</i> matches the ICMP type and <i>code</i> matches the ICMP code. Each is specified as a decimal number between 0 and 255, inclusive.</dd>
 <dd>When <code>dl_type</code> and <code>nw_proto</code> take other values, the values of these settings are ignored (see <code>Flow Syntax</code> above).</dd>
 <dt><code>table=</code><i>number</i></dt>
 <dd>For flow dump commands, limits the flows dumped to those in the table with the given <i>number</i> between 0 and 254. If not specified (or if 255 is specified as <i>number</i>), then flows in all tables are dumped.</dd>
 <dd>For flow table modification commands, behavior varies based on the OpenFlow version used to connect to the switch:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>OpenFlow 1.0</dt>
 <dd>OpenFlow 1.0 does not support <code>table</code> for modifying flows. <code>ovs-ofctl</code> will exit with an error if <code>table</code> (other than <code>table=255</code>) is specified for a switch that only supports OpenFlow 1.0.</dd>
 <dd>In OpenFlow 1.0, the switch chooses the table into which to insert a new flow. The Open vSwitch software switch always chooses table 0. Other Open vSwitch datapaths and other OpenFlow implementations may choose different tables.</dd>
-<dd>The OpenFlow 1.0 behavior in Open vSwitch for modifying or removing flows depends on whether <code>&#8211;strict</code> is used. Without <code>&#8211;strict</code>, the command applies to matching flows in all tables. With <code>&#8211;strict</code>, the command will operate on any single matching flow in any table; it will do nothing if there are matches in more than one table. (The distinction between these behaviors only matters if non-OpenFlow 1.0 commands were also used, because OpenFlow 1.0 alone cannot add flows with the same matching criteria to multiple tables.)</dd>
+<dd>The OpenFlow 1.0 behavior in Open vSwitch for modifying or removing flows depends on whether <code>--strict</code> is used. Without <code>--strict</code>, the command applies to matching flows in all tables. With <code>--strict</code>, the command will operate on any single matching flow in any table; it will do nothing if there are matches in more than one table. (The distinction between these behaviors only matters if non-OpenFlow 1.0 commands were also used, because OpenFlow 1.0 alone cannot add flows with the same matching criteria to multiple tables.)</dd>
 <dt>OpenFlow 1.0 with table_id extension</dt>
 <dd>Open vSwitch implements an OpenFlow extension that allows the controller to specify the table on which to operate. <code>ovs-ofctl</code> automatically enables the extension when <code>table</code> is specified and OpenFlow 1.0 is used. <code>ovs-ofctl</code> automatically detects whether the switch supports the extension. As of this writing, this extension is only known to be implemented by Open vSwitch.</dd>
 <dd>With this extension, <code>ovs-ofctl</code> operates on the requested table when <code>table</code> is specified, and acts as described for OpenFlow 1.0 above when no <code>table</code> is specified (or for <code>table=255</code>).</dd>
@@ -485,8 +434,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>The value that <code>vlan_tci</code> matches against is 0 for a packet that has no 802.1Q header. Otherwise, it is the TCI value from the 802.1Q header with the CFI bit (with value <code>0x1000</code>) forced to 1.</dd>
 <dd>Examples:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>vlan_tci=0</code></dt>
 <dd>Match only packets without an 802.1Q header.</dd>
 <dt><code>vlan_tci=0xf123</code></dt>
@@ -506,8 +454,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt><code>ip_frag=</code><i>frag_type</i></dt>
 <dd>When <code>dl_type</code> specifies IP or IPv6, <i>frag_type</i> specifies what kind of IP fragments or non-fragments to match. The following values of <i>frag_type</i> are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>no</code></dt>
 <dd>Matches only non-fragmented packets.</dd>
 <dt><code>yes</code></dt>
@@ -521,22 +468,18 @@ description: "ovs-ofctl – administer OpenFlow switches"
 </dl>
 <dd>The <code>ip_frag</code> match type is likely to be most useful in <code>nx-match</code> mode. See the description of the <code>set-frags</code> command, above, for more details.</dd>
 <dt><code>arp_spa=</code><i>ip</i>[<code>/</code><i>netmask</i>]</dt>
-<dd>
-</dd><dt><code>arp_tpa=</code><i>ip</i>[<code>/</code><i>netmask</i>]</dt>
+<dt><code>arp_tpa=</code><i>ip</i>[<code>/</code><i>netmask</i>]</dt>
 <dd>When <code>dl_type</code> specifies either ARP or RARP, <code>arp_spa</code> and <code>arp_tpa</code> match the source and target IPv4 address, respectively. An address may be specified as an IP address or host name (e.g. <code>192.168.1.1</code> or <code><a rel="nofollow" href="http://www.example.com">www.example.com</a></code>). The optional <i>netmask</i> allows restricting a match to an IPv4 address prefix. The netmask may be specified as a dotted quad (e.g. <code>192.168.1.0/255.255.255.0</code>) or as a CIDR block (e.g. <code>192.168.1.0/24</code>).</dd>
 <dt><code>arp_sha=</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i></dt>
-<dd>
-</dd><dt><code>arp_tha=</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i></dt>
+<dt><code>arp_tha=</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i></dt>
 <dd>When <code>dl_type</code> specifies either ARP or RARP, <code>arp_sha</code> and <code>arp_tha</code> match the source and target hardware address, respectively. An address is specified as 6 pairs of hexadecimal digits delimited by colons (e.g. <code>00:0A:E4:25:6B:B0</code>).</dd>
 <dt><code>arp_sha=</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>/</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i></dt>
-<dd>
-</dd><dt><code>arp_tha=</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>/</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i></dt>
+<dt><code>arp_tha=</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>/</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i><code>:</code><i>xx</i></dt>
 <dd>When <code>dl_type</code> specifies either ARP or RARP, <code>arp_sha</code> and <code>arp_tha</code> match the source and target hardware address, respectively. An address is specified as 6 pairs of hexadecimal digits delimited by colons (e.g. <code>00:0A:E4:25:6B:B0</code>), with a wildcard mask following the slash.</dd>
 <dt><code>arp_op=</code><i>opcode</i></dt>
 <dd>When <code>dl_type</code> specifies either ARP or RARP, <code>arp_op</code> matches the ARP opcode. Only ARP opcodes between 1 and 255 should be specified for matching.</dd>
 <dt><code>ipv6_src=</code><i>ipv6</i>[<code>/</code><i>netmask</i>]</dt>
-<dd>
-</dd><dt><code>ipv6_dst=</code><i>ipv6</i>[<code>/</code><i>netmask</i>]</dt>
+<dt><code>ipv6_dst=</code><i>ipv6</i>[<code>/</code><i>netmask</i>]</dt>
 <dd>When <code>dl_type</code> is 0x86dd (possibly via shorthand, e.g., <code>ipv6</code> or <code>tcp6</code>), matches IPv6 source (or destination) address <i>ipv6</i>, which may be specified as defined in RFC 2373. The preferred format is <i>x</i><code>:</code><i>x</i><code>:</code><i>x</i><code>:</code><i>x</i><code>:</code><i>x</i><code>:</code><i>x</i><code>:</code><i>x</i><code>:</code><i>x</i>, where <i>x</i> are the hexadecimal values of the eight 16-bit pieces of the address. A single instance of <code>::</code> may be used to indicate multiple groups of 16-bits of zeros. The optional <i>netmask</i> allows restricting a match to an IPv6 address prefix. A netmask is specified as an IPv6 address (e.g. <code>2001:db8:3c4d:1::/ffff:ffff:ffff:ffff::</code>) or a CIDR block (e.g. <code>2001:db8:3c4d:1::/64</code>). Open vSwitch 1.8 and later support arbitrary masks; earlier versions support only CIDR masks, that is, CIDR block and IPv6 addresses that are equivalent to CIDR blocks.</dd>
 <dt><code>ipv6_label=</code><i>label</i></dt>
 <dd>When <code>dl_type</code> is 0x86dd (possibly via shorthand, e.g., <code>ipv6</code> or <code>tcp6</code>), matches IPv6 flow label <i>label</i>.</dd>
@@ -554,23 +497,20 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt><code>mpls_tc=</code><i>tc</i></dt>
 <dd>When <code>dl_type</code> is 0x8847 or 0x8848 (possibly via shorthand e.g., <code>mpls</code> or <code>mplsm</code>), matches the traffic-class of the outer MPLS label stack entry. Valid values are between 0 (lowest) and 7 (highest).</dd>
 <dt><code>tun_id=</code><i>tunnel-id</i>[<code>/</code><i>mask</i>]</dt>
-<dd>
-</dd><dt><code>tunnel_id=</code><i>tunnel-id</i>[<code>/</code><i>mask</i>]</dt>
+<dt><code>tunnel_id=</code><i>tunnel-id</i>[<code>/</code><i>mask</i>]</dt>
 <dd>Matches tunnel identifier <i>tunnel-id</i>. Only packets that arrive over a tunnel that carries a key (e.g. GRE with the RFC 2890 key extension and a nonzero key value) will have a nonzero tunnel ID. If <i>mask</i> is omitted, <i>tunnel-id</i> is the exact tunnel ID to match; if <i>mask</i> is specified, then a 1-bit in <i>mask</i> indicates that the corresponding bit in <i>tunnel-id</i> must match exactly, and a 0-bit wildcards that bit.</dd>
 <dt><code>tun_flags=</code><i>flags</i></dt>
 <dd>Matches flags indicating various aspects of the tunnel encapsulation. Currently, there is only one flag defined:</dd>
 <dd><code>oam</code>: The tunnel protocol indicated that this is an OAM control packet.</dd>
-<dd>Flags can be prefixed by <code>+</code> or <code>&#8211;</code> to indicate that the flag should be matched as either present or not present, respectively. In addition, flags can be specified without a prefix and separated by <code>|</code> to indicate an exact match.</dd>
+<dd>Flags can be prefixed by <code>+</code> or <code>--</code> to indicate that the flag should be matched as either present or not present, respectively. In addition, flags can be specified without a prefix and separated by <code>|</code> to indicate an exact match.</dd>
 <dd>Note that it is possible for newer version of Open vSwitch to introduce additional flags with varying meaning. It is therefore not recommended to use an exact match on this field since the behavior of these new flags is unknown and should be ignored.</dd>
 <dd>For non-tunneled packets, the value is 0.</dd>
 <dd>This field was introduced in Open vSwitch 2.5.</dd>
 <dt><code>tun_src=</code><i>ip</i>[<code>/</code><i>netmask</i>]</dt>
-<dd>
-</dd><dt><code>tun_dst=</code><i>ip</i>[<code>/</code><i>netmask</i>]</dt>
+<dt><code>tun_dst=</code><i>ip</i>[<code>/</code><i>netmask</i>]</dt>
 <dd>Matches tunnel IPv4 source (or destination) address <i>ip</i>. Only packets that arrive over a tunnel will have nonzero tunnel addresses. The address may be specified as an IP address or host name (e.g. <code>192.168.1.1</code> or <code><a rel="nofollow" href="http://www.example.com">www.example.com</a></code>). The optional <i>netmask</i> allows restricting a match to a masked IPv4 address. The netmask may be specified as a dotted quad (e.g. <code>192.168.1.0/255.255.255.0</code>) or as a CIDR block (e.g. <code>192.168.1.0/24</code>).</dd>
 <dt><code>tun_gbp_id=</code><i>value</i>[<code>/</code><i>mask</i>]</dt>
-<dd>
-</dd><dt><code>tun_gbp_flags=</code><i>value</i>[<code>/</code><i>mask</i>]</dt>
+<dt><code>tun_gbp_flags=</code><i>value</i>[<code>/</code><i>mask</i>]</dt>
 <dd>Matches the group policy identifier and flags in the VXLAN header. Only packets that arrive over a VXLAN tunnel with the &quot;gbp&quot; extension enabled can have this field set. The fields may also be referred to by NXM_NX_TUN_GBP_ID[] (16 bits) and NXM_NX_TUN_GBP_FLAGS[] (8 bits) in the context of field manipulation actions. If these fields are set and the packet matched by the flow is encapsulated in a VXLAN-GBP tunnel, then the policy identifier and flags are transmitted to the destination VXLAN tunnel endpoint.</dd>
 <dd>The <code>tun_gbp_flags</code> field has the following format:</dd>
 <dd>+-+-+-+-+-+-+-+-+<br/>
@@ -596,18 +536,16 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>Matches the given 32-bit <i>value</i> against the conjunction ID. This is used only with the <code>conjunction</code> action (see below).</dd>
 <dd>This field was introduced in Open vSwitch 2.4.</dd>
 <dt><code>ct_state=</code><i>flags</i><code>/</code><i>mask</i></dt>
-<dd>
-</dd><dt><code>ct_state=</code>[<code>+</code><i>flag</i>&#8230;][<code>&#8211;</code><i>flag</i>&#8230;]</dt>
+<dt><code>ct_state=</code>[<code>+</code><i>flag</i>&#8230;][<code>--</code><i>flag</i>&#8230;]</dt>
 <dd>Bitwise match on connection state flags. This is used with the <code>ct</code> action (see below).</dd>
 <dd>The <code>ct_state</code> field provides information from a connection tracking module. It describes whether the packet has previously traversed the connection tracker (tracked, or trk) and, if it has been tracked, any additional information that the connection tracker was able to provide about the connection that the current packet belongs to.</dd>
 <dd>Individual packets may be in one of two states: Untracked or tracked. When the <code>ct</code> action is executed on a packet, it becomes tracked for the the remainder of OpenFlow pipeline processing. Once a packet has become tracked, the state of its corresponding connection may be determined. Note that the <code>ct_state</code> is only significant for the current <code>ct_zone</code>.</dd>
 <dd>Connections may be in one of two states: uncommitted or committed. Connections are uncommitted by default. To determine ongoing information about a connection, like whether the connection is established or not, the connection must be committed. When the <code>ct</code> action is executed on a packet with the <code>commit</code> parameter, the connection will become committed and will remain in this state until the end of the connection. Committed connections store state beyond the duration of packet processing.</dd>
 <dd>The <i>flags</i> and <i>mask</i> are 32-bit numbers written in decimal or in hexadecimal prefixed by <code>0x</code>. Each 1-bit in <i>mask</i> requires that the corresponding bit in <i>flags</i> must match. Each 0-bit in <i>mask</i> causes the corresponding bit to be ignored.</dd>
-<dd>Alternatively, the flags can be specified by their symbolic names (listed below), each preceded by either <code>+</code> for a flag that must be set, or <code>&#8211;</code> for a flag that must be unset, without any other delimiters between the flags. Flags not mentioned are wildcarded. For example, <code>tcp,ct_state=+trk-new</code> matches TCP packets that have been run through the connection tracker and do not establish a new connection.</dd>
+<dd>Alternatively, the flags can be specified by their symbolic names (listed below), each preceded by either <code>+</code> for a flag that must be set, or <code>--</code> for a flag that must be unset, without any other delimiters between the flags. Flags not mentioned are wildcarded. For example, <code>tcp,ct_state=+trk-new</code> matches TCP packets that have been run through the connection tracker and do not establish a new connection.</dd>
 <dd>The following flags describe the state of the tracking:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0x01: new</code></dt>
 <dd>This is the beginning of a new connection. This flag may only be present for uncommitted connections.</dd>
 <dt><code>0x02: est</code></dt>
@@ -649,11 +587,9 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt><code>actions=</code>[<i>action</i>][<code>,</code><i>action</i>&#8230;]</dt>
 <dd>Specifies a comma-separated list of actions to take on a packet when the flow entry matches. If no <i>action</i> is specified, then packets matching the flow are dropped. The following forms of <i>action</i> are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>port</i></dt>
-<dd>
-</dd><dt><code>output:</code><i>port</i></dt>
+<dt><code>output:</code><i>port</i></dt>
 <dd>Outputs the packet to OpenFlow port number <i>port</i>. If <i>port</i> is the packet&#8217;s input port, the packet is not output.</dd>
 <dt><code>output:</code><i>src</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</dt>
 <dd>Outputs the packet to the OpenFlow port number read from </code><i>src</i>, which must be an NXM field as described above. For example, <code>output:NXM_NX_REG0[16..31]</code> outputs to the OpenFlow port number written in the upper half of register 0. If the port number is the packet&#8217;s input port, the packet is not output.</dd>
@@ -673,8 +609,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt><code>controller(</code><i>key</i><code>=</code><i>value</i>&#8230;<code>)</dt>
 <dd>Sends the packet to the OpenFlow controller as a &#8220;packet in&#8221; message. The supported key-value pairs are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>max_len=</code><i>nbytes</i></dt>
 <dd>Limit to <i>nbytes</i> the number of bytes of the packet to send to the controller. By default the entire packet is sent.</dd>
 <dt><code>reason=</code><i>reason</i></dt>
@@ -684,8 +619,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 </dl>
 <dd>Any <i>reason</i> other than <code>action</code> and any nonzero <i>controller-id</i> uses a Nicira vendor extension that, as of this writing, is only known to be implemented by Open vSwitch (version 1.6 or later).</dd>
 <dt><code>controller</code></dt>
-<dd>
-</dd><dt><code>controller</code>[<code>:</code><i>nbytes</i>]</dt>
+<dt><code>controller</code>[<code>:</code><i>nbytes</i>]</dt>
 <dd>Shorthand for <code>controller()</code> or <code>controller(max_len=</code><i>nbytes</i><code>)</code>, respectively.</dd>
 <dt><code>enqueue(</code><i>port</i><code>,</code><i>queue</i><code>)</code></dt>
 <dd>Enqueues the packet on the specified <i>queue</i> within port <i>port</i>, which must be an OpenFlow port number or keyword (e.g. <code>LOCAL</code>). The number of supported queues depends on the switch; some OpenFlow implementations do not support queuing at all.</dd>
@@ -729,43 +663,35 @@ description: "ovs-ofctl – administer OpenFlow switches"
 </dl>
 <dd>The following actions are Nicira vendor extensions that, as of this writing, are only known to be implemented by Open vSwitch:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>resubmit:</code><i>port</i></dt>
-<dd>
-</dd><dt><code>resubmit(</code>[<i>port</i>]<code>,</code>[<i>table</i>]<code>)</dt>
+<dt><code>resubmit(</code>[<i>port</i>]<code>,</code>[<i>table</i>]<code>)</dt>
 <dd>Re-searches this OpenFlow flow table (or the table whose number is specified by </code><i>table</i>) with the <code>in_port</code> field replaced by <i>port</i> (if <i>port</i> is specified) and executes the actions found, if any, in addition to any other actions in this flow entry.</dd>
 <dd>Recursive <code>resubmit</code> actions are obeyed up to an implementation-defined maximum depth. Open vSwitch 1.0.1 and earlier did not support recursion; Open vSwitch before 1.2.90 did not support <i>table</i>.</dd>
 <dt><code>set_tunnel:</code><i>id</i></dt>
-<dd>
-</dd><dt><code>set_tunnel64:</code><i>id</i></dt>
+<dt><code>set_tunnel64:</code><i>id</i></dt>
 <dd>If outputting to a port that encapsulates the packet in a tunnel and supports an identifier (such as GRE), sets the identifier to <i>id</i>. If the <code>set_tunnel</code> form is used and <i>id</i> fits in 32 bits, then this uses an action extension that is supported by Open vSwitch 1.0 and later. Otherwise, if <i>id</i> is a 64-bit value, it requires Open vSwitch 1.1 or later.</dd>
 <dt><code>set_queue:</code><i>queue</i></dt>
 <dd>Sets the queue that should be used to <i>queue</i> when packets are output. The number of supported queues depends on the switch; some OpenFlow implementations do not support queuing at all.</dd>
 <dt><code>pop_queue</code></dt>
 <dd>Restores the queue to the value it was before any <code>set_queue</code> actions were applied.</dd>
 <dt><code>ct</code></dt>
-<dd>
-</dd><dt><code>ct(</code>[<i>argument</i>][<code>,</code><i>argument</i>&#8230;]<code>)</dt>
+<dt><code>ct(</code>[<i>argument</i>][<code>,</code><i>argument</i>&#8230;]<code>)</dt>
 <dd>Send the packet through the connection tracker. Refer to the ct_state</code> documentation above for possible packet and connection states. The following arguments are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>commit</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Commit the connection to the connection tracking module. Information about the connection will be stored beyond the lifetime of the packet in the pipeline. Some <code>ct_state</code> flags are only available for committed connections.</dd></dl>
 <dt><code>table=</code><i>number</i></dt>
 <dd>Fork pipeline processing in two. The original instance of the packet will continue processing the current actions list as an untracked packet. An additional instance of the packet will be sent to the connection tracker, which will be re-injected into the OpenFlow pipeline to resume processing in table <i>number</i>, with the <code>ct_state</code> and other ct match fields set. If the <code>table</code> is not specified, then the packet which is submitted to the connection tracker is not re-injected into the OpenFlow pipeline. It is strongly recommended to specify a table later than the current table to prevent loops.</dd>
 <dt><code>zone=</code><i>value</i></dt>
-<dd>
-</dd><dt><code>zone=</code><i>src</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</code></dt>
+<dt><code>zone=</code><i>src</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</code></dt>
 <dd>A 16-bit context id that can be used to isolate connections into separate domains, allowing overlapping network addresses in different zones. If a zone is not provided, then the default is to use zone zero. The <code>zone</code> may be specified either as an immediate 16-bit <i>value</i>, or may be provided from an NXM field <i>src</i>. The <i>start</i> and <i>end</i> pair are inclusive, and must specify a 16-bit range within the field. This value is copied to the <code>ct_zone</code> match field for packets which are re-injected into the pipeline using the <code>table</code> option.</dd>
 <dt><code>exec(</code>[<i>action</i>][<code>,</code><i>action</i>&#8230;]<code>)</code></dt>
 <dd>Perform actions within the context of connection tracking. This is a restricted set of actions which are in the same format as their specifications as part of a flow. Only actions which modify the <code>ct_mark</code> or <code>ct_label</code> fields are accepted within the <code>exec</code> action, and these fields may only be modified with this option. For example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>set_field:</code><i>value</i>-&gt;ct_mark</dt>
 <dd>Store a 32-bit metadata value with the connection. If the connection is committed, then subsequent lookups for packets in this connection will populate the <code>ct_mark</code> flow field when the packet is sent to the connection tracker with the <code>table</code> specified.</dd>
 <dt><code>set_field:</code><i>value</i>-&gt;ct_label</dt>
@@ -775,26 +701,24 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt><code>alg=</code><i>alg</i></dt>
 <dd>Specify application layer gateway <i>alg</i> to track specific connection types. Supported types include:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ftp</code></dt>
 <dd>Look for negotiation of FTP data connections. If a subsequent FTP data connection arrives which is related, the <code>ct</code> action will set the <code>rel</code> flag in the <code>ct_state</code> field for packets sent through <code>ct</code>.</dd></dl>
 </dl>
 <dd>When committing related connections, the <code>ct_mark</code> for that connection is inherited from the current <code>ct_mark</code> stored with the original connection (ie, the connection created by <code>ct(alg=&#8230;)</code>).</dd></dl>
 </dl>
 <dd>The <code>ct</code> action may be used as a primitive to construct stateful firewalls by selectively committing some traffic, then matching the <code>ct_state</code> to allow established connections while denying new connections. The following flows provide an example of how to implement a simple firewall that allows new connections from port 1 to port 2, and only allows established connections to send traffic from port 2 to port 1:<br/>
-&nbsp;<wbr><code>table=0,priority=1,action=drop<br/>
-&nbsp;<wbr>table=0,priority=10,arp,action=normal<br/>
-&nbsp;<wbr>table=0,priority=100,ip,ct_state=-trk,action=ct(table=1)<br/>
-&nbsp;<wbr>table=1,in_port=1,ip,ct_state=+trk+new,action=ct(commit),2<br/>
-&nbsp;<wbr>table=1,in_port=1,ip,ct_state=+trk+est,action=2<br/>
-&nbsp;<wbr>table=1,in_port=2,ip,ct_state=+trk+new,action=drop<br/>
-&nbsp;<wbr>table=1,in_port=2,ip,ct_state=+trk+est,action=1</code></dd>
+&nbsp;<code>table=0,priority=1,action=drop<br/>
+&nbsp;table=0,priority=10,arp,action=normal<br/>
+&nbsp;table=0,priority=100,ip,ct_state=-trk,action=ct(table=1)<br/>
+&nbsp;table=1,in_port=1,ip,ct_state=+trk+new,action=ct(commit),2<br/>
+&nbsp;table=1,in_port=1,ip,ct_state=+trk+est,action=2<br/>
+&nbsp;table=1,in_port=2,ip,ct_state=+trk+new,action=drop<br/>
+&nbsp;table=1,in_port=2,ip,ct_state=+trk+est,action=1</code></dd>
 <dd>If <code>ct</code> is executed on IP (or IPv6) fragments, then the message is implicitly reassembled before sending to the connection tracker and refragmented upon <code>output</code>, to the original maximum received fragment size. Reassembly occurs within the context of the <code>zone</code>, meaning that IP fragments in different zones are not assembled together. Pipeline processing for the initial fragments is halted; When the final fragment is received, the message is assembled and pipeline processing will continue for that flow. Because packet ordering is not guaranteed by IP protocols, it is not possible to determine which IP fragment will cause message reassembly (and therefore continue pipeline processing). As such, it is strongly recommended that multiple flows should not execute <code>ct</code> to reassemble fragments from the same IP message.</dd>
 <dd>Currently, connection tracking is only available on Linux kernels with the nf_conntrack module loaded. The <code>ct</code> action was introduced in Open vSwitch 2.5.</dd>
 <dt><code>dec_ttl</code></dt>
-<dd>
-</dd><dt><code>dec_ttl(</code><i>id1</i>[<code>,</code><i>id2</i>]&#8230;<code>)</code></dt>
+<dt><code>dec_ttl(</code><i>id1</i>[<code>,</code><i>id2</i>]&#8230;<code>)</code></dt>
 <dd>Decrement TTL of IPv4 packet or hop limit of IPv6 packet. If the TTL or hop limit is initially zero or decrementing would make it so, no decrement occurs, as packets reaching TTL zero must be rejected. Instead, a &#8220;packet-in&#8221; message with reason code <code>OFPR_INVALID_TTL</code> is sent to each connected controller that has enabled receiving them, if any. Processing the current set of actions then stops. However, if the current set of actions was reached through &#8220;resubmit&#8221; then remaining actions in outer levels resume processing.</dd>
 <dd>This action also optionally supports the ability to specify a list of valid controller ids. Each of the controllers in the list will receive the &#8220;packet_in&#8221; message only if they have registered to receive the invalid ttl packets. If controller ids are not specified, the &#8220;packet_in&#8221; message will be sent only to the controllers having controller id zero which have registered for the invalid ttl packets.</dd>
 <dt><code>set_mpls_label</code>:<i>label</i></dt>
@@ -812,8 +736,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>Examples: <code>move:NXM_NX_REG0[0..5]-&gt;NXM_NX_REG1[26..31]</code> copies the six bits numbered 0 through 5, inclusive, in register 0 into bits 26 through 31, inclusive; <code>move:NXM_NX_REG0[0..15]-&gt;NXM_OF_VLAN_TCI[]</code> copies the least significant 16 bits of register 0 into the VLAN TCI field.</dd>
 <dd>In OpenFlow 1.0 through 1.4, <code>move</code> ordinarily uses an Open vSwitch extension to OpenFlow. In OpenFlow 1.5, <code>move</code> uses the OpenFlow 1.5 standard <code>copy_field</code> action. The ONF has also made <code>copy_field</code> available as an extension to OpenFlow 1.3. Open vSwitch 2.4 and later understands this extension and uses it if a controller uses it, but for backward compatibility with older versions of Open vSwitch, <code>ovs-ofctl</code> does not use it.</dd>
 <dt><code>set_field:</code><i>value</i>[/<i>mask</i>]<code>-&gt;</code><i>dst</dt>
-<dd>
-</dd><dt></i><code>load:</code><i>value</i><code>-&gt;</code><i>dst</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</dt>
+<dt></i><code>load:</code><i>value</i><code>-&gt;</code><i>dst</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</dt>
 <dd>Loads a literal value into a field or part of a field. With set_field</code>, <code>value</code> and the optional <code>mask</code> are given in the customary syntax for field <i>dst</i>, which is expressed as a field name. For example, <code>set_field:00:11:22:33:44:55-&gt;eth_src</code> sets the Ethernet source address to 00:11:22:33:44:55. With <code>load</code>, <i>value</i> must be an integer value (in decimal or prefixed by <code>0x</code> for hexadecimal) and <i>dst</i> is the NXM or OXM name for the field. For example, <code>load:0x001122334455-&gt;OXM_OF_ETH_DST[]</code> has the same effect as the prior <code>set_field</code> example.</dd>
 <dd>The two forms exist for historical reasons. Open vSwitch 1.1 introduced <code>NXAST_REG_LOAD</code> as a Nicira extension to OpenFlow 1.0 and used <code>load</code> to express it. Later, OpenFlow 1.2 introduced a standard <code>OFPAT_SET_FIELD</code> action that was restricted to loading entire fields, so Open vSwitch added the form <code>set_field</code> with this restriction. OpenFlow 1.5 extended <code>OFPAT_SET_FIELD</code> to the point that it became a superset of <code>NXAST_REG_LOAD</code>. Open vSwitch translates either syntax as necessary for the OpenFlow version in use: in OpenFlow 1.0 and 1.1, <code>NXAST_REG_LOAD</code>; in OpenFlow 1.2, 1.3, and 1.4, <code>NXAST_REG_LOAD</code> for <code>load</code> or for loading a subfield, <code>OFPAT_SET_FIELD</code> otherwise; and OpenFlow 1.5 and later, <code>OFPAT_SET_FIELD</code>.</dd>
 <dt><code>push:</code><i>src</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</dt>
@@ -826,8 +749,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>Hashes <i>fields</i> using <i>basis</i> as a universal hash parameter, then the applies multipath link selection <i>algorithm</i> (with parameter <i>arg</i>) to choose one of <i>n_links</i> output links numbered 0 through <i>n_links</i> minus 1, and stores the link into <i>dst</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</code>, which must be an NXM field as described above.</dd>
 <dd><i>fields</i> must be one of the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>eth_src</code></dt>
 <dd>Hashes Ethernet source address only.</dd>
 <dt><code>symmetric_l4</code></dt>
@@ -849,23 +771,17 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>Example: <code>bundle_load(eth_src, 0, hrw, ofport, NXM_NX_REG0[], slaves:4, 8)</code> uses an Ethernet source hash with basis 0, to select between OpenFlow ports 4 and 8 using the Highest Random Weight algorithm, and writes the selection to <code>NXM_NX_REG0[]</code>.</dd>
 <dd>Refer to <code>nicira-ext.h</code> for more details.</dd>
 <dt><code>learn(</code><i>argument</i>[<code>,</code><i>argument</i>]&#8230;<code>)</code></dt>
-<dd>This action adds or modifies a flow in an OpenFlow table, similar to <code>ovs-ofctl &#8211;strict mod-flows</code>. The arguments specify the flow&#8217;s match fields, actions, and other properties, as follows. At least one match criterion and one action argument should ordinarily be specified.</dd>
+<dd>This action adds or modifies a flow in an OpenFlow table, similar to <code>ovs-ofctl --strict mod-flows</code>. The arguments specify the flow&#8217;s match fields, actions, and other properties, as follows. At least one match criterion and one action argument should ordinarily be specified.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>idle_timeout=</code><i>seconds</i></dt>
-<dd>
-</dd><dt><code>hard_timeout=</code><i>seconds</i></dt>
-<dd>
-</dd><dt><code>priority=</code><i>value</i></dt>
-<dd>
-</dd><dt><code>cookie=</code><i>value</i></dt>
-<dd>
-</dd><dt><code>send_flow_rem</code></dt>
+<dt><code>hard_timeout=</code><i>seconds</i></dt>
+<dt><code>priority=</code><i>value</i></dt>
+<dt><code>cookie=</code><i>value</i></dt>
+<dt><code>send_flow_rem</code></dt>
 <dd>These arguments have the same meaning as in the usual <code>ovs-ofctl</code> flow syntax.</dd>
 <dt><code>fin_idle_timeout=</code><i>seconds</i></dt>
-<dd>
-</dd><dt><code>fin_hard_timeout=</code><i>seconds</i></dt>
+<dt><code>fin_hard_timeout=</code><i>seconds</i></dt>
 <dd>Adds a <code>fin_timeout</code> action with the specified arguments to the new flow. This feature was added in Open vSwitch 1.5.90.</dd>
 <dt><code>table=</code><i>number</i></dt>
 <dd>The table in which the new flow should be inserted. Specify a decimal number between 0 and 254. The default, if <code>table</code> is unspecified, is table 1.</dd>
@@ -873,17 +789,14 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>This flag enables deletion of the learned flows when the flow with the <code>learn</code> action is removed. Specifically, when the last <code>learn</code> action with this flag and particular <code>table</code> and <code>cookie</code> values is removed, the switch deletes all of the flows in the specified table with the specified cookie.</dd>
 <dd>This flag was added in Open vSwitch 2.4.</dd>
 <dt><i>field</i><code>=</code><i>value</i></dt>
-<dd>
-</dd><dt><i>field</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]=</code><i>src</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</code></dt>
-<dd>
-</dd><dt><i>field</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</code></dt>
+<dt><i>field</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]=</code><i>src</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</code></dt>
+<dt><i>field</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</code></dt>
 <dd>Adds a match criterion to the new flow.</dd>
 <dd>The first form specifies that <i>field</i> must match the literal <i>value</i>, e.g. <code>dl_type=0x0800</code>. All of the fields and values for <code>ovs-ofctl</code> flow syntax are available with their usual meanings.</dd>
 <dd>The second form specifies that <i>field</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</code> in the new flow must match <i>src</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</code> taken from the flow currently being processed.</dd>
 <dd>The third form is a shorthand for the second form. It specifies that <i>field</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</code> in the new flow must match <i>field</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</code> taken from the flow currently being processed.</dd>
 <dt><code>load:</code><i>value</i><code>-&gt;</code><i>dst</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</dt>
-<dd>
-</dd><dt>load:</code><i>src</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]-&gt;</code><i>dst</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</dt>
+<dt>load:</code><i>src</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]-&gt;</code><i>dst</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</dt>
 <dd>Adds a load</code> action to the new flow.</dd>
 <dd>The first form loads the literal <i>value</i> into bits <i>start</i> through <i>end</i>, inclusive, in field <i>dst</i>. Its syntax is the same as the <code>load</code> action described earlier in this section.</dd>
 <dd>The second form loads <i>src</i><code>[</code><i>start</i><code>..</code><i>end</i><code>]</code>, a value from the flow currently being processed, into bits <i>start</i> through <i>end</i>, inclusive, in field <i>dst</i>.</dd>
@@ -893,16 +806,14 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>For best performance, segregate learned flows into a table (using <code>table=</code><i>number</i>) that is not used for any other flows except possibly for a lowest-priority &#8220;catch-all&#8221; flow, that is, a flow with no match criteria. (This is why the default <code>table</code> is 1, to keep the learned flows separate from the primary flow table 0.)</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>clear_actions</code></dt>
 <dd>Clears all the actions in the action set immediately.</dd>
 <dt><code>write_actions(</code>[<i>action</i>][<code>,</code><i>action</i>&#8230;]<code>)</dt>
 <dd>Add the specific actions to the action set. The syntax of </code><i>actions</i> is the same as in the <code>actions=</code> field. The action set is carried between flow tables and then executed at the end of the pipeline.</dd>
 <dd>The actions in the action set are applied in the following order, as required by the OpenFlow specification, regardless of the order in which they were added to the action set. Except as specified otherwise below, the action set only holds at most a single action of each type. When more than one action of a single type is written to the action set, the one written later replaces the earlier action:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd><code>strip_vlan</code> </dd>
 <dd><code>pop_mpls</code></dd>
@@ -950,8 +861,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>This action changes the idle timeout or hard timeout, or both, of this OpenFlow rule when the rule matches a TCP packet with the FIN or RST flag. When such a packet is observed, the action reduces the rule&#8217;s timeouts to those specified on the action. If the rule&#8217;s existing timeout is already shorter than the one that the action specifies, then that timeout is unaffected.</dd>
 <dd></code><i>argument</i> takes the following forms:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>idle_timeout=</code><i>seconds</i></dt>
 <dd>Causes the flow to expire after the given number of seconds of inactivity.</dd>
 <dt><code>hard_timeout=</code><i>seconds</i></dt>
@@ -962,8 +872,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>Samples packets and sends one sample for every sampled packet.</dd>
 <dd><i>argument</i> takes the following forms:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>probability=</code><i>packets</i></dt>
 <dd>The number of sampled packets out of 65535. Must be greater or equal to 1.</dd>
 <dt><code>collector_set_id=</code><i>id</i></dt>
@@ -1009,8 +918,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
  <code>ip,ip_dst=10.0.0.8 actions=conjunction(1234, 2/2)</code></dd></dl>
 <dd>Many subtleties exist:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>In the example above, every flow in a single dimension has the same form, that is, dimension 1 matches on <code>ip_src</code>, dimension 2 on <code>ip_dst</code>, but this is not a requirement. Different flows within a dimension may match on different bits within a field (e.g. IP network prefixes of different lengths, or TCP/UDP port ranges as bitwise matches), or even on entirely different fields (e.g. to match packets for TCP source port 80 or TCP destination port 80).</dd>
 <dt>&bull;</dt>
@@ -1035,7 +943,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt>&bull;</dt>
 <dd>The flows that constitute a conjunctive flow do not have useful statistics. They are never updated with byte or packet counts, and so on. (For such a flow, therefore, the idle and hard timeouts work much the same way.)</dd>
 <dt>&bull;</dt>
-<dd>Conjunctive flows can be a useful building block for negation, that is, inequality matches like <code>tcp_src</code> &ne; 80. To implement an inequality match, convert it to a pair of range matches, e.g. 0 &le; <code>tcp_src&nbsp;<wbr>&lt; 80 and 80 &lt; tcp_src</code> &le; 65535, then convert each of the range matches into a collection of bitwise matches as explained above in the description of <code>tcp_src</code>.</dd>
+<dd>Conjunctive flows can be a useful building block for negation, that is, inequality matches like <code>tcp_src</code> &ne; 80. To implement an inequality match, convert it to a pair of range matches, e.g. 0 &le; <code>tcp_src&nbsp;&lt; 80 and 80 &lt; tcp_src</code> &le; 65535, then convert each of the range matches into a collection of bitwise matches as explained above in the description of <code>tcp_src</code>.</dd>
 <dt>&bull;</dt>
 <dd>Sometimes there is a choice of which flows include a particular match. For example, suppose that we added an extra constraint to our example, to match on <code>ip_src</code> mo {<i>a</i>,<i>b</i>,<i>c</i>,<i>d</i>} and <code>ip_dst</code> mo {<i>e</i>,<i>f</i>,<i>g</i>,<i>h</i>} and <code>tcp_dst</code> = <i>i</i>. One way to implement this is to add the new constraint to the <code>conj_id</code> flow, like this:</dd>
 <dl>
@@ -1058,15 +966,14 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>When using NXM, the cookie can be used as a handle for querying, modifying, and deleting flows. <i>value</i> and <i>mask</i> may be supplied for the <code>del-flows</code>, <code>mod-flows</code>, <code>dump-flows</code>, and <code>dump-aggregate</code> commands to limit matching cookies. A 1-bit in <i>mask</i> indicates that the corresponding bit in <i>cookie</i> must match exactly, and a 0-bit wildcards that bit. A mask of -1 may be used to exactly match a cookie.</dd>
 <dd>The <code>mod-flows</code> command can update the cookies of flows that match a cookie by specifying the <i>cookie</i> field twice (once with a mask for matching and once without to indicate the new value):</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ovs-ofctl mod-flows br0 cookie=1,actions=normal</code></dt>
 <dd>Change all flows&#8217; cookies to 1 and change their actions to <code>normal</code>.</dd>
 <dt><code>ovs-ofctl mod-flows br0 cookie=1/-1,cookie=2,actions=normal</code></dt>
 <dd>Update cookies with a value of 1 to 2 and change their actions to <code>normal</code>.</dd></dl>
 </dl>
 <dd>The ability to match on cookies was added in Open vSwitch 1.5.0.</dd></dl>
-<p> The following additional field sets the priority for flows added by the <code>add-flow</code> and <code>add-flows</code> commands. For <code>mod-flows</code> and <code>del-flows</code> when <code>&#8211;strict</code> is specified, priority must match along with the rest of the flow specification. For <code>mod-flows</code> without <code>&#8211;strict</code>, priority is only significant if the command creates a new flow, that is, non-strict <code>mod-flows</code> does not match on priority and will not change the priority of existing flows. Other commands do not allow priority to be specified.</p>
+<p> The following additional field sets the priority for flows added by the <code>add-flow</code> and <code>add-flows</code> commands. For <code>mod-flows</code> and <code>del-flows</code> when <code>--strict</code> is specified, priority must match along with the rest of the flow specification. For <code>mod-flows</code> without <code>--strict</code>, priority is only significant if the command creates a new flow, that is, non-strict <code>mod-flows</code> does not match on priority and will not change the priority of existing flows. Other commands do not allow priority to be specified.</p>
 <dl>
 <dt><code>priority=</code><i>value</i></dt>
 <dd>The priority at which a wildcarded entry will match in comparison to others. <i>value</i> is a number between 0 and 65535, inclusive. A higher <i>value</i> will match before a lower one. An exact-match entry will always have priority over an entry containing wildcards, so it has an implicit priority value of 65535. When adding a flow, if the field is not specified, the flow&#8217;s priority will default to 32768.</dd>
@@ -1099,7 +1006,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>The number of packets that have matched the entry.</dd>
 <dt><code>n_bytes</code></dt>
 <dd>The total number of bytes from packets that have matched the entry.</dd></dl>
-<p> The following additional fields are included only if the switch is Open vSwitch 1.6 or later and the NXM flow format is used to dump the flow (see the description of the <code>&#8211;flow-format</code> option below). The values of these additional fields are approximations only and in particular <code>idle_age</code> will sometimes become nonzero even for busy flows.</p>
+<p> The following additional fields are included only if the switch is Open vSwitch 1.6 or later and the NXM flow format is used to dump the flow (see the description of the <code>--flow-format</code> option below). The values of these additional fields are approximations only and in particular <code>idle_age</code> will sometimes become nonzero even for busy flows.</p>
 <dl>
 <dt><code>hard_age=</code><i>secs</i></dt>
 <dd>The integer number of seconds since the flow was added or modified. <code>hard_age</code> is displayed only if it differs from the integer part of <code>duration</code>. (This is separate from <code>duration</code> because <code>mod-flows</code> restarts the <code>hard_timeout</code> timer without zeroing <code>duration</code>.)</dd>
@@ -1113,8 +1020,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt><code>type=</code><i>type</i></dt>
 <dd>The type of the group. The <code>add-group</code>, <code>add-groups</code> and <code>mod-groups</code> commands require this field. It is prohibited for other commands. The following keywords designated the allowed types:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>all</code></dt>
 <dd>Execute all buckets in the group.</dd>
 <dt><code>select</code></dt>
@@ -1122,15 +1028,13 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt><code>indirect</code></dt>
 <dd>Executes the one bucket in the group.</dd>
 <dt><code>ff</code></dt>
-<dd>
-</dd><dt><code>fast_failover</code></dt>
+<dt><code>fast_failover</code></dt>
 <dd>Executes the first live bucket in the group which is associated with a live port or group.</dd></dl>
 </dl>
 <dt><code>command_bucket_id=</code><i>id</i></dt>
 <dd>The bucket to operate on. The <code>insert-buckets</code> and <code>remove-buckets</code> commands require this field. It is prohibited for other commands. <i>id</i> may be an integer or one of the following keywords:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>all</code></dt>
 <dd>Operate on all buckets in the group. Only valid when used with the <code>remove-buckets</code> command in which case the effect is to remove all buckets from the group.</dd>
 <dt><code>first</code></dt>
@@ -1147,15 +1051,13 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>64-bit integer parameter to the selection method selected by the <code>selection_method</code> field. The parameter&#8217;s use is defined by the lower-layer that implements the <code>selection_method</code>. It is optional if the <code>selection_method</code> field is specified as a non-empty string. Prohibited otherwise. The default value is zero.</dd>
 <dd>This option will use a Netronome OpenFlow extension which is only supported when using Open vSwitch 2.4 and later with OpenFlow 1.5 and later.</dd>
 <dt><code>fields</code>=<i>field</i></dt>
-<dd>
-</dd><dt><code>fields(</code><i>field</i>[<code>=</code><i>mask</i>]&#8230;<code>)</code></dt>
+<dt><code>fields(</code><i>field</i>[<code>=</code><i>mask</i>]&#8230;<code>)</code></dt>
 <dd>The field parameters to selection method selected by the <code>selection_method</code> field. The syntax is described in <code>Flow Syntax</code> with the additional restrictions that if a value is provided it is treated as a wildcard mask and wildcard masks following a slash are prohibited. The pre-requisites of fields must be provided by any flows that output to the group. The use of the fields is defined by the lower-layer that implements the <code>selection_method</code>. They are optional if the <code>selection_method</code> field is specified as a non-empty string. Prohibited otherwise. The default is no fields.</dd>
 <dd>This option will use a Netronome OpenFlow extension which is only supported when using Open vSwitch 2.4 and later with OpenFlow 1.5 and later.</dd>
 <dt><code>bucket</code>=<i>bucket_parameters</i></dt>
 <dd>The <code>add-group</code>, <code>add-groups</code> and <code>mod-group</code> commands require at least one bucket field. Bucket fields must appear after all other fields. Multiple bucket fields to specify multiple buckets. The order in which buckets are specified corresponds to their order in the group. If the type of the group is &quot;indirect&quot; then only one group may be specified. <i>bucket_parameters</i> consists of a list of <i>field</i><code>=</code><i>value</i> assignments, separated by commas or white space followed by a comma-separated list of actions. The fields for <i>bucket_parameters</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>bucket_id=</code><i>id</i></dt>
 <dd>The 32-bit integer group id of the bucket. Values greater than 0xffffff00 are reserved. This field was added in Open vSwitch 2.4 to conform with the OpenFlow 1.5 specification. It is not supported when earlier versions of OpenFlow are used. Open vSwitch will automatically allocate bucket ids when they are not specified.</dd>
 <dt><code>actions=</code>[<i>action</i>][<code>,</code><i>action</i>&#8230;]</dt>
@@ -1174,8 +1076,7 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt><code>meter=</code><i>id</i></dt>
 <dd>The integer meter id of the meter. When this field is specified in <code>del-meter</code>, <code>dump-meter</code>, or <code>meter-stats</code>, the keyword &quot;all&quot; may be used to designate all meters. This field is required, exept for <code>meter-stats</code>, which dumps all stats when this field is not specified.</dd>
 <dt><code>kbps</code></dt>
-<dd>
-</dd><dt><code>pktps</code></dt>
+<dt><code>pktps</code></dt>
 <dd>The unit for the meter band rate parameters, either kilobits per second, or packets per second, respectively. One of these must be specified. The burst size unit corresponds to the rate unit by dropping the &quot;per second&quot;, i.e., burst is in units of kilobits or packets, respectively.</dd>
 <dt><code>burst</code></dt>
 <dd>Specify burst size for all bands, or none of them, if this flag is not given.</dd>
@@ -1184,19 +1085,16 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt><code>bands</code>=<i>band_parameters</i></dt>
 <dd>The <code>add-meter</code> and <code>mod-meter</code> commands require at least one band specification. Bands must appear after all other fields.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>type=</code><i>type</i></dt>
 <dd>The type of the meter band. This keyword starts a new band specification. Each band specifies a rate above which the band is to take some action. The action depends on the band type. If multiple bands&#8217; rate is exceeded, then the band with the highest rate among the exceeded bands is selected. The following keywords designate the allowed meter band types:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>drop</code></dt>
 <dd>Drop packets exceeding the band&#8217;s rate limit.</dd></dl>
 </dl>
 <dt>The other <i>band_parameters</i> are:</dt>
-<dd>
-</dd><dt><code>rate=</code><i>value</i></dt>
+<dt><code>rate=</code><i>value</i></dt>
 <dd>The relative rate limit for this band, in kilobits per second or packets per second, depending on the meter flags defined above.</dd>
 <dt><code>burst_size=</code><i>size</i></dt>
 <dd>The maximum burst allowed for the band. If <code>pktps</code> is specified, then <i>size</i> is a packet count, otherwise it is in kilobits. If unspecified, the switch is free to select some reasonable value depending on its configuration.</dd></dl>
@@ -1204,13 +1102,12 @@ description: "ovs-ofctl – administer OpenFlow switches"
 </dl>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;strict</code></dt>
+<dt><code>--strict</code></dt>
 <dd>Uses strict matching when running flow modification commands.</dd>
-<dt><code>&#8211;bundle</code></dt>
+<dt><code>--bundle</code></dt>
 <dd>Execute flow mods as an OpenFlow 1.4 atomic bundle transaction.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Within a bundle, all flow mods are processed in the order they appear and as a single atomic transaction, meaning that if one of them fails, the whole transaction fails and none of the changes are made to the <i>switch</i>&#8216;s flow table, and that each given datapath packet traversing the OpenFlow tables sees the flow tables either as before the transaction, or after all the flow mods in the bundle have been successfully applied.</dd>
 <dt>&bull;</dt>
@@ -1219,20 +1116,17 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>Bundles require OpenFlow 1.4 or higher. An explicit <code>-O OpenFlow14</code> option is not needed, but you may need to enable OpenFlow 1.4 support for OVS by setting the OVSDB <i>protocols</i> column in the <i>bridge</i> table.</dd></dl>
 </dl>
 <dt><code>-O </code>[<i>version</i>[<code>,</code><i>version</i>]&#8230;]</dt>
-<dd>
-</dd><dt><code>&#8211;protocols=</code>[<i>version</i>[<code>,</code><i>version</i>]&#8230;]</dt>
+<dt><code>--protocols=</code>[<i>version</i>[<code>,</code><i>version</i>]&#8230;]</dt>
 <dd>Sets the OpenFlow protocol versions that are allowed when establishing an OpenFlow session.</dd>
 <dd>The following versions are considered to be ready for general use. These protocol versions are enabled by default:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>OpenFlow10</code>, for OpenFlow 1.0.</dd></dl>
 </dl>
 <dd>Support for the following protocol versions is provided for testing and development purposes. They are not enabled by default:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>OpenFlow11</code>, for OpenFlow 1.1.</dd>
 <dt>&bull;</dt>
@@ -1241,12 +1135,10 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd><code>OpenFlow13</code>, for OpenFlow 1.3.</dd></dl>
 </dl>
 <dt><code>-F </code><i>format</i>[<code>,</code><i>format</i>&#8230;]</dt>
-<dd>
-</dd><dt><code>&#8211;flow-format=</code><i>format</i>[<code>,</code><i>format</i>&#8230;]</dt>
+<dt><code>--flow-format=</code><i>format</i>[<code>,</code><i>format</i>&#8230;]</dt>
 <dd><code>ovs-ofctl</code> supports the following individual flow formats, any number of which may be listed as <i>format</i>:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>OpenFlow10-table_id</code></dt>
 <dd>This is the standard OpenFlow 1.0 flow format. All OpenFlow switches and all versions of Open vSwitch support this flow format.</dd>
 <dt><code>OpenFlow10+table_id</code></dt>
@@ -1256,16 +1148,13 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dt><code>NXM+table_id</code> (Nicira Extended Match)</dt>
 <dd>This combines Nicira Extended match with the ability to place a flow in a specific table. Open vSwitch 1.2 and later supports this flow format.</dd>
 <dt><code>OXM-OpenFlow12</code></dt>
-<dd>
-</dd><dt><code>OXM-OpenFlow13</code></dt>
-<dd>
-</dd><dt><code>OXM-OpenFlow14</code></dt>
+<dt><code>OXM-OpenFlow13</code></dt>
+<dt><code>OXM-OpenFlow14</code></dt>
 <dd>These are the standard OXM (OpenFlow Extensible Match) flow format in OpenFlow 1.2, 1.3, and 1.4, respectively.</dd></dl>
 </dl>
 <dd><code>ovs-ofctl</code> also supports the following abbreviations for collections of flow formats:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>any</code></dt>
 <dd>Any supported flow format.</dd>
 <dt><code>OpenFlow10</code></dt>
@@ -1278,118 +1167,103 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd>For commands that modify the flow table, <code>ovs-ofctl</code> by default negotiates the most widely supported flow format that supports the flows being added. For commands that query the flow table, <code>ovs-ofctl</code> by default uses the most advanced format supported by the switch.</dd>
 <dd>This option, where <i>format</i> is a comma-separated list of one or more of the formats listed above, limits <code>ovs-ofctl</code>&#8216;s choice of flow format. If a command cannot work as requested using one of the specified flow formats, <code>ovs-ofctl</code> will report a fatal error.</dd>
 <dt><code>-P </code><i>format</i></dt>
-<dd>
-</dd><dt><code>&#8211;packet-in-format=</code><i>format</i></dt>
+<dt><code>--packet-in-format=</code><i>format</i></dt>
 <dd><code>ovs-ofctl</code> supports the following packet_in formats, in order of increasing capability:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>openflow10</code></dt>
 <dd>This is the standard OpenFlow 1.0 packet in format. It should be supported by all OpenFlow switches.</dd>
 <dt><code>nxm</code> (Nicira Extended Match)</dt>
 <dd>This packet_in format includes flow metadata encoded using the NXM format.</dd></dl>
 </dl>
 <dd>Usually, <code>ovs-ofctl</code> prefers the <code>nxm</code> packet_in format, but will allow the switch to choose its default if <code>nxm</code> is unsupported. When <i>format</i> is one of the formats listed in the above table, <code>ovs-ofctl</code> will insist on the selected format. If the switch does not support the requested format, <code>ovs-ofctl</code> will report a fatal error. This option only affects the <code>monitor</code> command.</dd>
-<dt><code>&#8211;timestamp</code></dt>
+<dt><code>--timestamp</code></dt>
 <dd>Print a timestamp before each received packet. This option only affects the <code>monitor</code>, <code>snoop</code>, and <code>ofp-parse-pcap</code> commands.</dd>
 <dt><code>-m</code></dt>
-<dd>
-</dd><dt><code>&#8211;more</code></dt>
+<dt><code>--more</code></dt>
 <dd>Increases the verbosity of OpenFlow messages printed and logged by <code>ovs-ofctl</code> commands. Specify this option more than once to increase verbosity further.</dd>
-<dt><code>&#8211;sort</code>[<code>=</code><i>field</i>]</dt>
-<dd>
-</dd><dt><code>&#8211;rsort</code>[<code>=</code><i>field</i>]</dt>
-<dd>Display output sorted by flow <i>field</i> in ascending (<code>&#8211;sort</code>) or descending (<code>&#8211;rsort</code>) order, where <i>field</i> is any of the fields that are allowed for matching or <code>priority</code> to sort by priority. When <i>field</i> is omitted, the output is sorted by priority. Specify these options multiple times to sort by multiple fields.</dd>
+<dt><code>--sort</code>[<code>=</code><i>field</i>]</dt>
+<dt><code>--rsort</code>[<code>=</code><i>field</i>]</dt>
+<dd>Display output sorted by flow <i>field</i> in ascending (<code>--sort</code>) or descending (<code>--rsort</code>) order, where <i>field</i> is any of the fields that are allowed for matching or <code>priority</code> to sort by priority. When <i>field</i> is omitted, the output is sorted by priority. Specify these options multiple times to sort by multiple fields.</dd>
 <dd>Any given flow will not necessarily specify a value for a given field. This requires special treatement:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
-<dd>A flow that does not specify any part of a field that is used for sorting is sorted after all the flows that do specify the field. For example, <code>&#8211;sort=tcp_src</code> will sort all the flows that specify a TCP source port in ascending order, followed by the flows that do not specify a TCP source port at all.</dd>
+<dd>A flow that does not specify any part of a field that is used for sorting is sorted after all the flows that do specify the field. For example, <code>--sort=tcp_src</code> will sort all the flows that specify a TCP source port in ascending order, followed by the flows that do not specify a TCP source port at all.</dd>
 <dt>&bull;</dt>
-<dd>A flow that only specifies some bits in a field is sorted as if the wildcarded bits were zero. For example, <code>&#8211;sort=nw_src</code> would sort a flow that specifies <code>nw_src=192.168.0.0/24</code> the same as <code>nw_src=192.168.0.0</code>.</dd></dl>
+<dd>A flow that only specifies some bits in a field is sorted as if the wildcarded bits were zero. For example, <code>--sort=nw_src</code> would sort a flow that specifies <code>nw_src=192.168.0.0/24</code> the same as <code>nw_src=192.168.0.0</code>.</dd></dl>
 </dl>
 <dd>These options currently affect only <code>dump-flows</code> output. The following options are valid on POSIX based platforms.</dd>
-<dt><code>&#8211;pidfile</code>[<code>=</code><i>pidfile</i>]</dt>
+<dt><code>--pidfile</code>[<code>=</code><i>pidfile</i>]</dt>
 <dd>Causes a file (by default, <code>ovs-ofctl.pid</code>) to be created indicating the PID of the running process. If the <i>pidfile</i> argument is not specified, or if it does not begin with <code>/</code>, then it is created in <code>/var/run/openvswitch</code>.</dd>
-<dd>If <code>&#8211;pidfile</code> is not specified, no pidfile is created.</dd>
-<dt><code>&#8211;overwrite-pidfile</code></dt>
-<dd>By default, when <code>&#8211;pidfile</code> is specified and the specified pidfile already exists and is locked by a running process, <code>ovs-ofctl</code> refuses to start. Specify <code>&#8211;overwrite-pidfile</code> to cause it to instead overwrite the pidfile.</dd>
-<dd>When <code>&#8211;pidfile</code> is not specified, this option has no effect.</dd>
-<dt><code>&#8211;detach</code></dt>
-<dd>Runs <code>ovs-ofctl</code> as a background process. The process forks, and in the child it starts a new session, closes the standard file descriptors (which has the side effect of disabling logging to the console), and changes its current directory to the root (unless <code>&#8211;no-chdir</code> is specified). After the child completes its initialization, the parent exits. <code>ovs-ofctl</code> detaches only when executing the <code>monitor</code> or <code>snoop</code> commands.</dd>
-<dt><code>&#8211;monitor</code></dt>
+<dd>If <code>--pidfile</code> is not specified, no pidfile is created.</dd>
+<dt><code>--overwrite-pidfile</code></dt>
+<dd>By default, when <code>--pidfile</code> is specified and the specified pidfile already exists and is locked by a running process, <code>ovs-ofctl</code> refuses to start. Specify <code>--overwrite-pidfile</code> to cause it to instead overwrite the pidfile.</dd>
+<dd>When <code>--pidfile</code> is not specified, this option has no effect.</dd>
+<dt><code>--detach</code></dt>
+<dd>Runs <code>ovs-ofctl</code> as a background process. The process forks, and in the child it starts a new session, closes the standard file descriptors (which has the side effect of disabling logging to the console), and changes its current directory to the root (unless <code>--no-chdir</code> is specified). After the child completes its initialization, the parent exits. <code>ovs-ofctl</code> detaches only when executing the <code>monitor</code> or <code>snoop</code> commands.</dd>
+<dt><code>--monitor</code></dt>
 <dd>Creates an additional process to monitor the <code>ovs-ofctl</code> daemon. If the daemon dies due to a signal that indicates a programming error (<code>SIGABRT</code>, <code>SIGALRM</code>, <code>SIGBUS</code>, <code>SIGFPE</code>, <code>SIGILL</code>, <code>SIGPIPE</code>, <code>SIGSEGV</code>, <code>SIGXCPU</code>, or <code>SIGXFSZ</code>) then the monitor process starts a new copy of it. If the daemon dies or exits for another reason, the monitor process exits.</dd>
-<dd>This option is normally used with <code>&#8211;detach</code>, but it also functions without it.</dd>
-<dt><code>&#8211;no-chdir</code></dt>
-<dd>By default, when <code>&#8211;detach</code> is specified, <code>ovs-ofctl</code> changes its current working directory to the root directory after it detaches. Otherwise, invoking <code>ovs-ofctl</code> from a carelessly chosen directory would prevent the administrator from unmounting the file system that holds that directory.</dd>
-<dd>Specifying <code>&#8211;no-chdir</code> suppresses this behavior, preventing <code>ovs-ofctl</code> from changing its current working directory. This may be useful for collecting core files, since it is common behavior to write core dumps into the current working directory and the root directory is not a good directory to use.</dd>
-<dd>This option has no effect when <code>&#8211;detach</code> is not specified.</dd>
-<dt><code>&#8211;user</code></dt>
+<dd>This option is normally used with <code>--detach</code>, but it also functions without it.</dd>
+<dt><code>--no-chdir</code></dt>
+<dd>By default, when <code>--detach</code> is specified, <code>ovs-ofctl</code> changes its current working directory to the root directory after it detaches. Otherwise, invoking <code>ovs-ofctl</code> from a carelessly chosen directory would prevent the administrator from unmounting the file system that holds that directory.</dd>
+<dd>Specifying <code>--no-chdir</code> suppresses this behavior, preventing <code>ovs-ofctl</code> from changing its current working directory. This may be useful for collecting core files, since it is common behavior to write core dumps into the current working directory and the root directory is not a good directory to use.</dd>
+<dd>This option has no effect when <code>--detach</code> is not specified.</dd>
+<dt><code>--user</code></dt>
 <dd>Causes <code>ovs-ofctl</code> to run as a different user specified in &quot;user:group&quot;, thus dropping most of the root privileges. Short forms &quot;user&quot; and &quot;:group&quot; are also allowed, with current user or group are assumed respectively. Only daemons started by the root user accepts this argument.</dd>
 <dd>On Linux, daemons will be granted CAP_IPC_LOCK and CAP_NET_BIND_SERVICES before dropping root privileges. Daemons interact with datapath, such as ovs-vswitchd, will be granted two additional capabilities, namely CAP_NET_ADMIN and CAP_NET_RAW. The capability change will apply even if new user is &quot;root&quot;.</dd>
 <dd>On Windows, this option is not currently supported. For security reasons, specifying this option will cause the daemon process not to start.</dd>
-<dt><code>&#8211;unixctl=</code><i>socket</i></dt>
-<dd>Sets the name of the control socket on which <code>ovs-ofctl</code> listens for runtime management commands (see <code>RUNTIME MANAGEMENT COMMANDS</code>, below). If <i>socket</i> does not begin with <code>/</code>, it is interpreted as relative to <code>/var/run/openvswitch</code>. If <code>&#8211;unixctl</code> is not used at all, the default socket is <code>/var/run/openvswitch/ovs-ofctl.</code><i>pid</i><code>.ctl</code>, where <i>pid</i> is <code>ovs-ofctl</code>&#8216;s process ID.</dd>
-<dd>On Windows, uses a kernel chosen TCP port on the localhost to listen for runtime management commands. The kernel chosen TCP port value is written in a file whose absolute path is pointed by <i>socket</i>. If <code>&#8211;unixctl</code> is not used at all, the file is created as <code>ovs-ofctl.ctl</code> in the configured <i>OVS_RUNDIR</i> directory.</dd>
+<dt><code>--unixctl=</code><i>socket</i></dt>
+<dd>Sets the name of the control socket on which <code>ovs-ofctl</code> listens for runtime management commands (see <code>RUNTIME MANAGEMENT COMMANDS</code>, below). If <i>socket</i> does not begin with <code>/</code>, it is interpreted as relative to <code>/var/run/openvswitch</code>. If <code>--unixctl</code> is not used at all, the default socket is <code>/var/run/openvswitch/ovs-ofctl.</code><i>pid</i><code>.ctl</code>, where <i>pid</i> is <code>ovs-ofctl</code>&#8216;s process ID.</dd>
+<dd>On Windows, uses a kernel chosen TCP port on the localhost to listen for runtime management commands. The kernel chosen TCP port value is written in a file whose absolute path is pointed by <i>socket</i>. If <code>--unixctl</code> is not used at all, the file is created as <code>ovs-ofctl.ctl</code> in the configured <i>OVS_RUNDIR</i> directory.</dd>
 <dd>Specifying <code>none</code> for <i>socket</i> disables the control socket feature.</dd></dl>
 <h3>Public Key Infrastructure Options</h3>
 <dl>
 <dt><code>-p</code> <i>privkey.pem</i></dt>
-<dd>
-</dd><dt><code>&#8211;private-key=</code><i>privkey.pem</i></dt>
+<dt><code>--private-key=</code><i>privkey.pem</i></dt>
 <dd>Specifies a PEM file containing the private key used as <code>ovs-ofctl</code>&#8216;s identity for outgoing SSL connections.</dd>
 <dt><code>-c</code> <i>cert.pem</i></dt>
-<dd>
-</dd><dt><code>&#8211;certificate=</code><i>cert.pem</i></dt>
-<dd>Specifies a PEM file containing a certificate that certifies the private key specified on <code>-p</code> or <code>&#8211;private-key</code> to be trustworthy. The certificate must be signed by the certificate authority (CA) that the peer in SSL connections will use to verify it.</dd>
+<dt><code>--certificate=</code><i>cert.pem</i></dt>
+<dd>Specifies a PEM file containing a certificate that certifies the private key specified on <code>-p</code> or <code>--private-key</code> to be trustworthy. The certificate must be signed by the certificate authority (CA) that the peer in SSL connections will use to verify it.</dd>
 <dt><code>-C</code> <i>cacert.pem</i></dt>
-<dd>
-</dd><dt><code>&#8211;ca-cert=</code><i>cacert.pem</i></dt>
-<dd>Specifies a PEM file containing the CA certificate that <code>ovs-ofctl</code> should use to verify certificates presented to it by SSL peers. (This may be the same certificate that SSL peers use to verify the certificate specified on <code>-c</code> or <code>&#8211;certificate</code>, or it may be a different one, depending on the PKI design in use.)</dd>
+<dt><code>--ca-cert=</code><i>cacert.pem</i></dt>
+<dd>Specifies a PEM file containing the CA certificate that <code>ovs-ofctl</code> should use to verify certificates presented to it by SSL peers. (This may be the same certificate that SSL peers use to verify the certificate specified on <code>-c</code> or <code>--certificate</code>, or it may be a different one, depending on the PKI design in use.)</dd>
 <dt><code>-C none</code></dt>
-<dd>
-</dd><dt><code>&#8211;ca-cert=none</code></dt>
+<dt><code>--ca-cert=none</code></dt>
 <dd>Disables verification of certificates presented by SSL peers. This introduces a security risk, because it means that certificates cannot be verified to be those of known trusted hosts.</dd>
 <dt><code>-v</code>[<i>spec</i>]</dt>
-<dd>
-</dd><dt><code>&#8211;verbose=</code>[<i>spec</i>]</dt>
+<dt><code>--verbose=</code>[<i>spec</i>]</dt>
 <dd>Sets logging levels. Without any <i>spec</i>, sets the log level for every module and destination to <code>dbg</code>. Otherwise, <i>spec</i> is a list of words separated by spaces or commas or colons, up to one from each category below:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>A valid module name, as displayed by the <code>vlog/list</code> command on <code><a href="/docs/linux/man/8-ovs-appctl/">ovs-appctl</a></code>(8), limits the log level change to the specified module.</dd>
 <dt>&bull;</dt>
-<dd><code>syslog</code>, <code>console</code>, or <code>file</code>, to limit the log level change to only to the system log, to the console, or to a file, respectively. (If <code>&#8211;detach</code> is specified, <code>ovs-ofctl</code> closes its standard file descriptors, so logging to the console will have no effect.)</dd>
-<dd>On Windows platform, <code>syslog</code> is accepted as a word and is only useful along with the <code>&#8211;syslog-target</code> option (the word has no effect otherwise).</dd>
+<dd><code>syslog</code>, <code>console</code>, or <code>file</code>, to limit the log level change to only to the system log, to the console, or to a file, respectively. (If <code>--detach</code> is specified, <code>ovs-ofctl</code> closes its standard file descriptors, so logging to the console will have no effect.)</dd>
+<dd>On Windows platform, <code>syslog</code> is accepted as a word and is only useful along with the <code>--syslog-target</code> option (the word has no effect otherwise).</dd>
 <dt>&bull;</dt>
 <dd><code>off</code>, <code>emer</code>, <code>err</code>, <code>warn</code>, <code>info</code>, or <code>dbg</code>, to control the log level. Messages of the given severity or higher will be logged, and messages of lower severity will be filtered out. <code>off</code> filters out all messages. See <code><a href="/docs/linux/man/8-ovs-appctl/">ovs-appctl</a></code>(8) for a definition of each log level.</dd></dl>
 </dl>
 <dd>Case is not significant within <i>spec</i>.</dd>
-<dd>Regardless of the log levels set for <code>file</code>, logging to a file will not take place unless <code>&#8211;log-file</code> is also specified (see below).</dd>
+<dd>Regardless of the log levels set for <code>file</code>, logging to a file will not take place unless <code>--log-file</code> is also specified (see below).</dd>
 <dd>For compatibility with older versions of OVS, <code>any</code> is accepted as a word but has no effect.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
-<dd>Sets the maximum logging verbosity level, equivalent to <code>&#8211;verbose=dbg</code>.</dd>
+<dt><code>--verbose</code></dt>
+<dd>Sets the maximum logging verbosity level, equivalent to <code>--verbose=dbg</code>.</dd>
 <dt><code>-vPATTERN:</code><i>destination</i><code>:</code><i>pattern</i></dt>
-<dd>
-</dd><dt><code>&#8211;verbose=PATTERN:</code><i>destination</i><code>:</code><i>pattern</i></dt>
+<dt><code>--verbose=PATTERN:</code><i>destination</i><code>:</code><i>pattern</i></dt>
 <dd>Sets the log pattern for <i>destination</i> to <i>pattern</i>. Refer to <code><a href="/docs/linux/man/8-ovs-appctl/">ovs-appctl</a></code>(8) for a description of the valid syntax for <i>pattern</i>.</dd>
 <dt><code>-vFACILITY:</code><i>facility</i></dt>
-<dd>
-</dd><dt><code>&#8211;verbose=FACILITY:</code><i>facility</i></dt>
-<dd>Sets the RFC5424 facility of the log message. <i>facility</i> can be one of <code>kern</code>, <code>user</code>, <code>mail</code>, <code>daemon</code>, <code>auth</code>, <code>syslog</code>, <code>lpr</code>, <code>news</code>, <code>uucp</code>, <code>clock</code>, <code>ftp</code>, <code>ntp</code>, <code>audit</code>, <code>alert</code>, <code>clock2</code>, <code>local0</code>, <code>local1</code>, <code>local2</code>, <code>local3</code>, <code>local4</code>, <code>local5</code>, <code>local6</code> or <code>local7</code>. If this option is not specified, <code>daemon</code> is used as the default for the local system syslog and <code>local0</code> is used while sending a message to the target provided via the <code>&#8211;syslog-target</code> option.</dd>
-<dt><code>&#8211;log-file</code>[<code>=</code><i>file</i>]</dt>
+<dt><code>--verbose=FACILITY:</code><i>facility</i></dt>
+<dd>Sets the RFC5424 facility of the log message. <i>facility</i> can be one of <code>kern</code>, <code>user</code>, <code>mail</code>, <code>daemon</code>, <code>auth</code>, <code>syslog</code>, <code>lpr</code>, <code>news</code>, <code>uucp</code>, <code>clock</code>, <code>ftp</code>, <code>ntp</code>, <code>audit</code>, <code>alert</code>, <code>clock2</code>, <code>local0</code>, <code>local1</code>, <code>local2</code>, <code>local3</code>, <code>local4</code>, <code>local5</code>, <code>local6</code> or <code>local7</code>. If this option is not specified, <code>daemon</code> is used as the default for the local system syslog and <code>local0</code> is used while sending a message to the target provided via the <code>--syslog-target</code> option.</dd>
+<dt><code>--log-file</code>[<code>=</code><i>file</i>]</dt>
 <dd>Enables logging to a file. If <i>file</i> is specified, then it is used as the exact name for the log file. The default log file name used if <i>file</i> is omitted is <code>/var/log/openvswitch/ovs-ofctl.log</code>.</dd>
-<dt><code>&#8211;syslog-target=</code><i>host</i><code>:</code><i>port</i></dt>
+<dt><code>--syslog-target=</code><i>host</i><code>:</code><i>port</i></dt>
 <dd>Send syslog messages to UDP <i>port</i> on <i>host</i>, in addition to the system syslog. The <i>host</i> must be a numerical IP address, not a hostname.</dd>
-<dt><code>&#8211;syslog-method=</code><i>method</i></dt>
+<dt><code>--syslog-method=</code><i>method</i></dt>
 <dd>Specify <i>method</i> how syslog messages should be sent to syslog daemon. Following forms are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>libc</code>, use libc <code>syslog()</code> function. This is the default behavior. Downside of using this options is that libc adds fixed prefix to every message before it is actually sent to the syslog daemon over <code>/dev/log</code> UNIX domain socket.</dd>
 <dt>&bull;</dt>
@@ -1398,12 +1272,10 @@ description: "ovs-ofctl – administer OpenFlow switches"
 <dd><code>udp:</code><i>ip</i>:<i>port</i>, use UDP socket. With this method it is possible to use arbitrary message format also with older <code>rsyslogd</code>. When sending syslog messages over UDP socket extra precaution needs to be taken into account, for example, syslog daemon needs to be configured to listen on the specified UDP port, accidental iptables rules could be interfering with local syslog traffic and there are some security considerations that apply to UDP sockets, but do not apply to UNIX domain sockets.</dd></dl>
 </dl>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Prints a brief help message to the console.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Prints version information to the console.</dd></dl>
 <h2>Runtime Management Commands</h2>
 <p><code><a href="/docs/linux/man/8-ovs-appctl/">ovs-appctl</a></code>(8) can send commands to a running <code>ovs-ofctl</code> process. The supported commands are listed below.</p>

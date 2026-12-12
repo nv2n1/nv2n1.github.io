@@ -35,8 +35,7 @@ description: "QuantLib::ExchangeRate – exchange rate between two currencies"
 <p> exchange rate between two currencies </p>
 <p> <code>Tests</code></p>
 <dl>
-<dt>
-</dt><dd> application of direct and derived exchange rate is tested against calculations.</dd></dl>
+<dd> application of direct and derived exchange rate is tested against calculations.</dd></dl>
 <h2>Member Enumeration Documentation</h2>
 <h3>enum <code>Type</code></h3>
 <p> <code>Enumerator: </code></p>

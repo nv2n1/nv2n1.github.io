@@ -13,8 +13,7 @@ description: "scsi_dev_info_list_find – find a matching dev_info list entry."
 <h2>Arguments</h2>
 <p><i>vendor</i></p>
 <dl>
-<dd>
-</dd><dd>vendor string</dd></dl>
+<dd>vendor string</dd></dl>
 <p> <i>model</i></p>
 <dl>
 <dd>model (product) string</dd></dl>

@@ -4,6 +4,7 @@ name: "stdswapstdunordered_multiset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswapstdunordered_multiset/"
+description: "std::swap(std::unordered_multiset) - std::swap(std::unordered_multiset)"
 ---
 
 std::swap(std::unordered_multiset) - std::swap(std::unordered_multiset)
@@ -38,5 +39,5 @@ noexcept(noexcept(lhs.swap(rhs)))
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps the contents 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps the contents 
 swap <i>(public member function)</i> 

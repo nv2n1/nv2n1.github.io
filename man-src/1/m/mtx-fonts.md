@@ -10,40 +10,40 @@ description: "mtx-fonts – ConTeXt Font Database Management"
 
 <p>&nbsp;mtx-fonts &#8211; ConTeXt Font Database Management </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script fonts [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script fonts [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>ConTeXt Font Database Management</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;convert</code></dt>
+<dt><code>--convert</code></dt>
 <dd> save open type font in raw table</dd>
-<dt><code>&#8211;unpack</code></dt>
+<dt><code>--unpack</code></dt>
 <dd> save a tma file in a more readable format</dd>
-<dt><code>&#8211;reload</code></dt>
+<dt><code>--reload</code></dt>
 <dd> generate new font database (use &#8211;force when in doubt)</dd>
-<dt><code>&#8211;reload</code></dt>
+<dt><code>--reload</code></dt>
 <dd> &#8211;simple:generate luatex-fonts-names.lua (not for context!)</dd>
-<dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd> &#8211;name: list installed fonts, filter by name [&#8211;pattern]</dd>
-<dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd> &#8211;spec: list installed fonts, filter by spec [&#8211;filter]</dd>
-<dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd> &#8211;file: list installed fonts, filter by file [&#8211;pattern]</dd>
-<dt><code>&#8211;pattern=str</code></dt>
+<dt><code>--pattern=str</code></dt>
 <dd> filter files using pattern</dd>
-<dt><code>&#8211;filter=list</code></dt>
+<dt><code>--filter=list</code></dt>
 <dd> key-value pairs</dd>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> show all found instances (combined with other flags)</dd>
-<dt><code>&#8211;info</code></dt>
+<dt><code>--info</code></dt>
 <dd> give more details</dd>
-<dt><code>&#8211;trackers=list</code></dt>
+<dt><code>--trackers=list</code></dt>
 <dd> enable trackers</dd>
-<dt><code>&#8211;statistics</code></dt>
+<dt><code>--statistics</code></dt>
 <dd> some info about the database</dd>
-<dt><code>&#8211;names</code></dt>
+<dt><code>--names</code></dt>
 <dd> use name instead of unicodes</dd>
-<dt><code>&#8211;cache=str</code></dt>
+<dt><code>--cache=str</code></dt>
 <dd> use specific cache (otl or otf)</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

@@ -13,8 +13,7 @@ description: "wbc_account_io – account IO issued during writeback"
 <h2>Arguments</h2>
 <p><i>wbc</i></p>
 <dl>
-<dd>
-</dd><dd>writeback_control of the writeback in progress</dd></dl>
+<dd>writeback_control of the writeback in progress</dd></dl>
 <p> <i>page</i></p>
 <dl>
 <dd>page being written out</dd></dl>

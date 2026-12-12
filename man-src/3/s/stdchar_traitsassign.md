@@ -4,6 +4,7 @@ name: "stdchar_traitsassign"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchar_traitsassign/"
+description: "std::char_traits<CharT>::assign - std::char_traits<CharT>::assign"
 ---
 
 std::char_traits&lt;CharT&gt;::assign - std::char_traits&lt;CharT&gt;::assign

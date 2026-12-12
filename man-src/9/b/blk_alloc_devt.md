@@ -4,6 +4,7 @@ name: "blk_alloc_devt"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_alloc_devt/"
+description: "blk_alloc_devt - allocate a dev_t for a partition"
 ---
 
 blk_alloc_devt - allocate a dev_t for a partition
@@ -15,7 +16,7 @@ blk_alloc_devt - allocate a dev_t for a partition
 <h2>Arguments</h2>
 
 <i>part</i>
-<dl><dd></dd><dd>partition to allocate dev_t for</dd></dl>
+<dl><dd>partition to allocate dev_t for</dd></dl>
  
 
  <i>devt</i>

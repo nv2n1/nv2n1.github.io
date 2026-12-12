@@ -4,6 +4,7 @@ name: "sd_id128_make"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sd_id128_make/"
+description: "sd-id128, sd_id128_t, SD_ID128_MAKE, SD_ID128_CONST_STR, SD_ID128_FORMAT_STR, SD_ID128_FORMAT_VAL, sd_id128_equal - APIs for processing 128-bit IDs"
 ---
 
 sd-id128, sd_id128_t, SD_ID128_MAKE, SD_ID128_CONST_STR, SD_ID128_FORMAT_STR, SD_ID128_FORMAT_VAL, sd_id128_equal - APIs for processing 128-bit IDs 
@@ -60,7 +61,7 @@ sd-id128, sd_id128_t, SD_ID128_MAKE, SD_ID128_CONST_STR, SD_ID128_FORMAT_STR, SD
  
 
  Note that new, randomized IDs may be generated with <b><a HREF="/docs/linux/man/1-journalctl/">journalctl</a></b>(1)'s <b>--new-id</b> option.
-<h2>Notes</h2>These APIs are implemented as a shared library, which can be compiled and linked to with the <b>libsystemd</b>&nbsp;<wbr><b><a HREF="/docs/linux/man/1-pkg-config/">pkg-config</a></b>(1) file.
+<h2>Notes</h2>These APIs are implemented as a shared library, which can be compiled and linked to with the <b>libsystemd</b>&nbsp;<b><a HREF="/docs/linux/man/1-pkg-config/">pkg-config</a></b>(1) file.
 <h2>See Also</h2><b><a HREF="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b><a HREF="/docs/linux/man/3-sd_id128_to_string/">sd_id128_to_string</a></b>(3), <b><a HREF="/docs/linux/man/3-sd_id128_randomize/">sd_id128_randomize</a></b>(3), <b><a HREF="/docs/linux/man/3-sd_id128_get_machine/">sd_id128_get_machine</a></b>(3), <b><a HREF="/docs/linux/man/3-printf/">printf</a></b>(3), <b><a HREF="/docs/linux/man/1-journalctl/">journalctl</a></b>(1), <b>sd-journal</b>(7), <b><a HREF="/docs/linux/man/1-pkg-config/">pkg-config</a></b>(1), <b><a HREF="/docs/linux/man/5-machine-id/">machine-id</a></b>(5)
 <h2>Notes</h2><dl COMPACT><dt> 1.
 </dt><dd>RFC 4122

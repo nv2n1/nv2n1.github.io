@@ -15,7 +15,7 @@ description: "regexp_table – format of Postfix regular expression tables"
 <p>The Postfix mail system uses optional tables for address rewriting, mail routing, or access control. These tables are usually in <code>dbm</code> or <code>db</code> format. </p>
 <p> Alternatively, lookup tables can be specified in POSIX regular expression form. In this case, each input is compared against a list of patterns. When a match is found, the corresponding result is returned and the search is terminated. </p>
 <p> To find out what types of lookup tables your Postfix system supports use the &quot;<code>postconf -m</code>&quot; command. </p>
-<p> To test lookup tables, use the &quot;<code>postmap -q</code>&quot; command as described in the SYNOPSIS above. Use &quot;<code>postmap -hmq &#8211;</code> &lt;<i>file</i>&quot; for <a href="/docs/linux/man/5-header_checks/">header_checks</a>(5) patterns, and &quot;<code>postmap -bmq &#8211;</code> &lt;<i>file</i>&quot; for <a href="/docs/linux/man/5-body_checks/">body_checks</a>(5) (Postfix 2.6 and later).</p>
+<p> To test lookup tables, use the &quot;<code>postmap -q</code>&quot; command as described in the SYNOPSIS above. Use &quot;<code>postmap -hmq --</code> &lt;<i>file</i>&quot; for <a href="/docs/linux/man/5-header_checks/">header_checks</a>(5) patterns, and &quot;<code>postmap -bmq --</code> &lt;<i>file</i>&quot; for <a href="/docs/linux/man/5-body_checks/">body_checks</a>(5) (Postfix 2.6 and later).</p>
 <h2>Compatibility</h2>
 <p>With Postfix version 2.2 and earlier specify &quot;<code>postmap -fq</code>&quot; to query a table that contains case sensitive patterns. Patterns are case insensitive by default.</p>
 <h2>Table Format</h2>
@@ -26,14 +26,12 @@ description: "regexp_table – format of Postfix regular expression tables"
 <dt><code>!/</code><i>pattern</i><code>/</code><i>flags result</i></dt>
 <dd>When <i>pattern</i> does <code>not</code> match the input string, use the corresponding <i>result</i> value.</dd>
 <dt><code>if /</code><i>pattern</i><code>/</code><i>flags</i></dt>
-<dd>
-</dd><dt><code>endif</code></dt>
+<dt><code>endif</code></dt>
 <dd>If the input string matches /<i>pattern</i>/, then match that input string against the patterns between <code>if</code> and <code>endif</code>. The <code>if</code>..<code>endif</code> can nest. </dd>
 <p> Note: do not prepend whitespace to patterns inside <code>if</code>..<code>endif</code>. </p>
 <p> This feature is available in Postfix 2.1 and later.</p>
 <dt><code>if !/</code><i>pattern</i><code>/</code><i>flags</i></dt>
-<dd>
-</dd><dt><code>endif</code></dt>
+<dt><code>endif</code></dt>
 <dd>If the input string does not match /<i>pattern</i>/, then match that input string against the patterns between <code>if</code> and <code>endif</code>. The <code>if</code>..<code>endif</code> can nest. </dd>
 <p> Note: do not prepend whitespace to patterns inside <code>if</code>..<code>endif</code>. </p>
 <p> This feature is available in Postfix 2.1 and later.</p>

@@ -4,6 +4,7 @@ name: "params_periods"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-params_periods/"
+description: "params_periods - Get the number of periods from the hw params"
 ---
 
 params_periods - Get the number of periods from the hw params
@@ -15,7 +16,7 @@ params_periods - Get the number of periods from the hw params
 <h2>Arguments</h2>
 
 <i>p</i>
-<dl><dd></dd><dd>hw params</dd></dl>
+<dl><dd>hw params</dd></dl>
 
 <h2>Copyright</h2>
 

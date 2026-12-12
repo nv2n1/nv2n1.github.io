@@ -45,8 +45,7 @@ int acct(const char *filename);</dl>
 <dt><code>_POSIX_C_SOURCE</code></dt>
 <dd>Defining this macro causes header files to expose definitions as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>The value 1 exposes definitions conforming to POSIX.1-1990 and ISO C (1990).</dd>
 <dt>&bull;</dt>
@@ -66,8 +65,7 @@ int acct(const char *filename);</dl>
 <dt><code>_XOPEN_SOURCE</code></dt>
 <dd>Defining this macro causes header files to expose definitions as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Defining with any value exposes definitions conforming to POSIX.1, POSIX.2, and XPG4.</dd>
 <dt>&bull;</dt>
@@ -79,15 +77,13 @@ int acct(const char *filename);</dl>
 </dl>
 <dd>If <code>__STRICT_ANSI__</code> is not defined, or <code>_XOPEN_SOURCE</code> is defined with a value greater than or equal to 500 <i>and</i> neither <code>_POSIX_SOURCE</code> nor <code>_POSIX_C_SOURCE</code> is explicitly defined, then the following macros are implicitly defined:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>_POSIX_SOURCE</code> is defined with the value 1.</dd>
 <dt>&bull;</dt>
 <dd><code>_POSIX_C_SOURCE</code> is defined, according to the value of <code>_XOPEN_SOURCE</code>:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>_XOPEN_SOURCE</code> &lt; 500</dt>
 <dd><code>_POSIX_C_SOURCE</code> is defined with the value 2.</dd>
 <dt>500 &lt;= <code>_XOPEN_SOURCE</code> &lt; 600</dt>
@@ -128,7 +124,7 @@ int acct(const char *filename);</dl>
 <dt><code>_DEFAULT_SOURCE</code> (since glibc 2.19)</dt>
 <dd>This macro can be defined to ensure that the &quot;default&quot; definitions are provided even when the defaults would otherwise be disabled, as happens when individual macros are explicitly defined, or the compiler is invoked in one of its &quot;standard&quot; modes (e.g., <i>cc -std=c99</i>). Defining <code>_DEFAULT_SOURCE</code> without defining other individual macros or invoking the compiler in one of its &quot;standard&quot; modes has no effect.</dd>
 <dd>The &quot;default&quot; definitions comprise those required by POSIX.1-2008 and ISO C99, as well as various definitions originally derived from BSD and System V. On glibc 2.19 and earlier, these defaults were approximately equivalent to explicitly defining the following:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cc -D_BSD_SOURCE -D_SVID_SOURCE -D_POSIX_C_SOURCE=200809</dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;cc -D_BSD_SOURCE -D_SVID_SOURCE -D_POSIX_C_SOURCE=200809</dd>
 <dt><code>_ATFILE_SOURCE</code> (since glibc 2.4)</dt>
 <dd>Defining this macro with any value causes header files to expose declarations of a range of functions with the suffix &quot;at&quot;; see <code><a href="/docs/linux/man/2-openat/">openat</a></code>(2). Since glibc 2.10, this macro is also implicitly defined if <code>_POSIX_C_SOURCE</code> is defined with a value greater than or equal to 200809L.</dd>
 <dt><code>_GNU_SOURCE</code></dt>
@@ -154,8 +150,7 @@ int acct(const char *filename);</dl>
 <dt>*</dt>
 <dd><code>_POSIX_C_SOURCE</code> is defined with one of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>2, if <code>_XOPEN_SOURCE</code> is defined with a value less than 500;</dd>
 <dt>&bull;</dt>
@@ -185,38 +180,38 @@ int acct(const char *filename);</dl>
 #include &lt;stdio.h&gt;<br/>
 #include &lt;unistd.h&gt;<br/>
 #include &lt;stdlib.h&gt; int main(int argc, char *argv[]) { #ifdef _POSIX_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;_POSIX_SOURCE defined
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_POSIX_SOURCE defined
 &quot;); #endif #ifdef _POSIX_C_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;_POSIX_C_SOURCE defined:&nbsp;%jdL
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_POSIX_C_SOURCE defined:&nbsp;%jdL
 &quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(intmax_t)&nbsp;_POSIX_C_SOURCE); #endif #ifdef _ISOC99_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;_ISOC99_SOURCE defined
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(intmax_t)&nbsp;_POSIX_C_SOURCE); #endif #ifdef _ISOC99_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_ISOC99_SOURCE defined
 &quot;); #endif #ifdef _ISOC11_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;_ISOC11_SOURCE defined
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_ISOC11_SOURCE defined
 &quot;); #endif #ifdef _XOPEN_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;_XOPEN_SOURCE defined:&nbsp;%d
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_XOPEN_SOURCE defined:&nbsp;%d
 &quot;,&nbsp;_XOPEN_SOURCE); #endif #ifdef _XOPEN_SOURCE_EXTENDED<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;_XOPEN_SOURCE_EXTENDED defined
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_XOPEN_SOURCE_EXTENDED defined
 &quot;); #endif #ifdef _LARGEFILE64_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;_LARGEFILE64_SOURCE defined
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_LARGEFILE64_SOURCE defined
 &quot;); #endif #ifdef _FILE_OFFSET_BITS<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;_FILE_OFFSET_BITS defined:&nbsp;%d
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_FILE_OFFSET_BITS defined:&nbsp;%d
 &quot;,&nbsp;_FILE_OFFSET_BITS); #endif #ifdef _BSD_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;_BSD_SOURCE defined
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_BSD_SOURCE defined
 &quot;); #endif #ifdef _SVID_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;_SVID_SOURCE defined
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_SVID_SOURCE defined
 &quot;); #endif #ifdef _DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;_DEFAULT_SOURCE defined
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_DEFAULT_SOURCE defined
 &quot;); #endif #ifdef _ATFILE_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;_ATFILE_SOURCE defined
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_ATFILE_SOURCE defined
 &quot;); #endif #ifdef _GNU_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;_GNU_SOURCE defined
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_GNU_SOURCE defined
 &quot;); #endif #ifdef _REENTRANT<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;_REENTRANT defined
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_REENTRANT defined
 &quot;); #endif #ifdef _THREAD_SAFE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;_THREAD_SAFE defined
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_THREAD_SAFE defined
 &quot;); #endif #ifdef _FORTIFY_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;_FORTIFY_SOURCE defined
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_FORTIFY_SOURCE defined
 &quot;); #endif </p>
 <pre><code>exit(EXIT_SUCCESS);
 }</code></pre>

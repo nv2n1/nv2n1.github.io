@@ -4,6 +4,7 @@ name: "stdmultimap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmultimap/"
+description: "std::multimap<Key,T,Compare,Allocator>::~multimap - std::multimap<Key,T,Compare,Allocator>::~multimap"
 ---
 
 std::multimap&lt;Key,T,Compare,Allocator&gt;::~multimap - std::multimap&lt;Key,T,Compare,Allocator&gt;::~multimap

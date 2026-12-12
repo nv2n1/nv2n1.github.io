@@ -31,11 +31,11 @@ description: "ipa-rmkeytab – Remove a kerberos principal from a keytab"
 <dd> Debug mode. Additional information is displayed.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Remove the NFS service principal on the host foo.example.com from /tmp/nfs.keytab. </p>
-<p>#&nbsp;<wbr>ipa-rmkeytab -p nfs/foo.example.com -k&nbsp;<wbr>/tmp/nfs.keytab </p>
+<p>#&nbsp;ipa-rmkeytab -p nfs/foo.example.com -k&nbsp;/tmp/nfs.keytab </p>
 <p> Remove the ldap service principal on the host foo.example.com from /etc/krb5.keytab. </p>
-<p>#&nbsp;<wbr>ipa-rmkeytab -p ldap/foo.example.com -k&nbsp;<wbr>/etc/krb5.keytab </p>
+<p>#&nbsp;ipa-rmkeytab -p ldap/foo.example.com -k&nbsp;/etc/krb5.keytab </p>
 <p> Remove all principals for the realm EXAMPLE.COM. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>ipa-rmkeytab -r EXAMPLE.COM -k&nbsp;<wbr>/etc/krb5.keytab</p>
+<p>&nbsp;&nbsp;#&nbsp;ipa-rmkeytab -r EXAMPLE.COM -k&nbsp;/etc/krb5.keytab</p>
 <h2>EXIT STATUS</h2>
 <p> The exit status is 0 on success, nonzero on error. </p>
 <p> 1 Kerberos initialization failed </p>

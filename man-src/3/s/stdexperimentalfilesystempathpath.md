@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystempathpath"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystempathpath/"
+description: "std::experimental::filesystem::path::~path - std::experimental::filesystem::path::~path"
 ---
 
 std::experimental::filesystem::path::~path - std::experimental::filesystem::path::~path

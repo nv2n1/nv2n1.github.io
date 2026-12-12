@@ -35,7 +35,7 @@ description: "cobbler – a provisioning and update server"
 <p> This first step towards configuring what you want to install is to add a distribution record to cobbler&#8217;s configuration. </p>
 <p> If there is an rsync mirror, DVD, NFS, or filesystem tree available that you would rather import instead, skip down to the documentation about the &#8220;import&#8221; command. It&#8217;s really a lot easier to follow the import workflow &#8212; it only requires waiting for the mirror content to be copied and/or scanned. Imported mirrors also save time during install since they don&#8217;t have to hit external install sources. </p>
 <p> If you want to be explicit with distribution definition, however, here&#8217;s how it works: </p>
-<p> <code>cobbler distro add &#8211;name=string &#8211;kernel=path &#8211;initrd=path [&#8211;kopts=string] [&#8211;kopts-post=string] [&#8211;ksmeta=string] [&#8211;arch=x86|x86_64|ia64] [&#8211;breed=redhat|debian|suse] [&#8211;template-files=string]</code></p>
+<p> <code>cobbler distro add --name=string --kernel=path --initrd=path [--kopts=string] [--kopts-post=string] [--ksmeta=string] [--arch=x86|x86_64|ia64] [--breed=redhat|debian|suse] [--template-files=string]</code></p>
 <dl>
 <dt>name</dt>
 <dd> a string identifying the distribution, this should be something like &#8220;rhel4&#8221;.</dd>
@@ -73,7 +73,7 @@ description: "cobbler – a provisioning and update server"
 <dd> If you&#8217;re using Red Hat Network, Red Hat Satellite Server, or Spacewalk, you can store your authentication keys here and Cobbler can add the neccessary authentication code to your kickstart where the snippet named &#8220;redhat_register&#8221; is included. Read more about setup in /etc/cobbler/settings.</dd></dl>
 <h3>PROFILES</h3>
 <p> A profile associates a distribution to additional specialized options, such as a kickstart automation file. Profiles are the core unit of provisioning and at least one profile must exist for every distribution to be provisioned. A profile might represent, for instance, a web server or desktop configuration. In this way, profiles define a role to be performed. </p>
-<p> <code>cobbler profile add &#8211;name=string &#8211;distro=string [&#8211;kickstart=path] [&#8211;kopts=string] [&#8211;ksmeta=string] [&#8211;virt-file-size=gigabytes] [&#8211;virt-ram=megabytes] [&#8211;virt-type=string] [&#8211;virt-cpus=integer] [&#8211;virt-path=string] [&#8211;virt-bridge=string] [&#8211;server] [&#8211;parent=profile]</code> </p>
+<p> <code>cobbler profile add --name=string --distro=string [--kickstart=path] [--kopts=string] [--ksmeta=string] [--virt-file-size=gigabytes] [--virt-ram=megabytes] [--virt-type=string] [--virt-cpus=integer] [--virt-path=string] [--virt-bridge=string] [--server] [--parent=profile]</code> </p>
 <p> Arguments are the same as listed for distributions, save for the removal of &#8220;arch&#8221; and &#8220;breed&#8221;, and with the additions listed below:</p>
 <dl>
 <dt>name</dt>
@@ -113,7 +113,7 @@ description: "cobbler – a provisioning and update server"
 <p> Note that if provisioning via koan and PXE menus alone, it is not required to create system records in cobbler, though they are useful when system specific customizations are required. One such customization would be defining the MAC address. If there is a specific role intended for a given machine, system records should be created for it. </p>
 <p> System commands have a wider variety of control offered over network details. In order to use these to the fullest possible extent, the kickstart template used by cobbler must contain certain kickstart snippets (sections of code specifically written for Cobbler to make these values become reality). Compare your kickstart templates with the stock ones in /var/lib/cobbler/kickstarts if you have upgraded, to make sure you can take advantage of all options to their fullest potential. If you are a new cobbler user, base your kickstarts off of these templates. Non-kickstart based distributions, while supported by Cobbler, may not be able to use all of these features. </p>
 <p> Read more about networking setup at: <a rel="nofollow" href="https://github.com/cobbler/cobbler/wiki/Advanced-networking">https://github.com/cobbler/cobbler/wiki/Advanced-networking</a> </p>
-<p> <code>cobbler system add &#8211;name=string &#8211;profile=string [&#8211;mac=macaddress] [&#8211;ip-address=ipaddress] [&#8211;hostname=hostname] [&#8211;kopts=string] [&#8211;ksmeta=string] [&#8211;kickstart=path] [&#8211;netboot-enabled=Y/N] [&#8211;server=string] [&#8211;gateway=string] [&#8211;dns-name=string] [&#8211;static-routes=string] [&#8211;power-address=string] [&#8211;power-type=string] [&#8211;power-user=string] [&#8211;power-pass=string] [&#8211;power-id=string]</code> </p>
+<p> <code>cobbler system add --name=string --profile=string [--mac=macaddress] [--ip-address=ipaddress] [--hostname=hostname] [--kopts=string] [--ksmeta=string] [--kickstart=path] [--netboot-enabled=Y/N] [--server=string] [--gateway=string] [--dns-name=string] [--static-routes=string] [--power-address=string] [--power-type=string] [--power-user=string] [--power-pass=string] [--power-id=string]</code> </p>
 <p> Adds a cobbler System to the configuration. Arguments are specified as per &#8220;profile add&#8221; with the following changes:</p>
 <dl>
 <dt>name</dt>
@@ -186,7 +186,7 @@ description: "cobbler – a provisioning and update server"
 <p> cobbler system report &#8211;name=foo</dl>
 <h3>REPOSITORIES</h3>
 <p> Repository mirroring allows cobbler to mirror not only install trees (&#8220;cobbler import&#8221; does this for you) but also optional packages, 3rd party content, and even updates. Mirroring all of this content locally on your network will result in faster, more up-to-date installations and faster updates. If you are only provisioning a home setup, this will probably be overkill, though it can be very useful for larger setups (labs, datacenters, etc). </p>
-<p> <code>cobbler repo add &#8211;mirror=url &#8211;name=string [&#8211;rpmlist=list] [&#8211;creatrepo-flags=string] [&#8211;keep-updated=Y/N] [&#8211;priority=number] [&#8211;arch=string] [&#8211;mirror-locally=Y/N] [&#8211;breed=yum|rsync|rhn]</code></p>
+<p> <code>cobbler repo add --mirror=url --name=string [--rpmlist=list] [--creatrepo-flags=string] [--keep-updated=Y/N] [--priority=number] [--arch=string] [--mirror-locally=Y/N] [--breed=yum|rsync|rhn]</code></p>
 <dl>
 <dt>mirror</dt>
 <dd> The address of the yum mirror. This can be an rsync:// URL, an ssh location, or a http:// or ftp:// mirror location. Filesystem paths also work. </dd>
@@ -220,11 +220,10 @@ description: "cobbler – a provisioning and update server"
 <p> Management classes allows cobbler to function as an configuration management system. Cobbler currently supports the following resource types:</p>
 <dl>
 <dt>1. Packages</dt>
-<dd>
-</dd><dt>2. Files</dt>
-<dd></dd></dl>
+<dt>2. Files</dt>
+</dl>
 <p> Resources are executed in the order listed above. </p>
-<p> <code>cobbler mgmtclass add &#8211;name=string &#8211;comment=string [&#8211;packages=list] [&#8211;files=list]</code></p>
+<p> <code>cobbler mgmtclass add --name=string --comment=string [--packages=list] [--files=list]</code></p>
 <dl>
 <dt>name</dt>
 <dd> The name of the mgmtclass. Use this name when adding a management class to a system, profile, or distro. To add a mgmtclass to an existing system use something like (cobbler system edit &#8211;name=&#8220;madhatter&#8221; &#8211;mgmt-classes=&#8220;http mysql&#8221;).</dd>
@@ -238,9 +237,8 @@ description: "cobbler – a provisioning and update server"
 <p> Resources are the lego blocks of configuration management. Resources are grouped together via Management Classes, which are then linked to a system. Cobbler supports two (2) resource types. Resources are configured in the order listed below.</p>
 <dl>
 <dt>1. Packages</dt>
-<dd>
-</dd><dt>2. Files</dt>
-<dd></dd></dl>
+<dt>2. Files</dt>
+</dl>
 <h3>PACKAGE RESOURCES</h3>
 <p> Package resources are managed using cobbler package add </p>
 <p> <i>Actions</i></p>
@@ -256,7 +254,7 @@ description: "cobbler – a provisioning and update server"
 <dt>version</dt>
 <dd> Which version of the package to install.</dd></dl>
 <p> <i>Examples</i> </p>
-<p> <code>cobbler package add &#8211;name=string &#8211;comment=string [&#8211;action=install|uninstall] &#8211;installer=string [&#8211;version=string]</code></p>
+<p> <code>cobbler package add --name=string --comment=string [--action=install|uninstall] --installer=string [--version=string]</code></p>
 <h3>FILE RESOURCES</h3>
 <p> <i>Actions</i></p>
 <dl>
@@ -277,37 +275,37 @@ description: "cobbler – a provisioning and update server"
 <dt>template</dt>
 <dd> The template for the file.</dd></dl>
 <p> <i>Examples</i> </p>
-<p> <code>cobbler file add &#8211;name=string &#8211;comment=string [&#8211;action=string] &#8211;mode=string &#8211;group=string &#8211;owner=string &#8211;path=string [&#8211;template=string]</code></p>
+<p> <code>cobbler file add --name=string --comment=string [--action=string] --mode=string --group=string --owner=string --path=string [--template=string]</code></p>
 <h3>DISPLAYING CONFIGURATION ENTRIES</h3>
 <p> The following commands are usable regardless of how you are using cobbler. &#8220;report&#8221; gives detailed configuration info. &#8220;list&#8221; just lists the names of items in the configuration. Run these commands to check how you have cobbler configured. </p>
 <p> <code>cobbler list</code> </p>
 <p> <code>cobbler distro|profile|system|repo|image|mgmtclass|package|file list</code> </p>
 <p> <code>cobbler report</code> </p>
-<p> <code>cobbler distro|profile|system|repo|image|mgmtclass|package|file report &#8211;name=[object-name]</code> </p>
+<p> <code>cobbler distro|profile|system|repo|image|mgmtclass|package|file report --name=[object-name]</code> </p>
 <p> Alternatively, you could look at the configuration files in /var/lib/cobbler to see the same information.</p>
 <h3>DELETING CONFIGURATION ENTRIES</h3>
 <p> If you want to remove a specific object, use the remove command with the name that was used to add it. </p>
-<p> <code>cobbler distro remove &#8211;name=string</code> </p>
-<p> <code>cobbler profile remove &#8211;name=string</code> </p>
-<p> <code>cobbler system remove &#8211;name=string</code> </p>
-<p> <code>cobbler repo remove &#8211;name=string</code> </p>
-<p> <code>cobbler image remove &#8211;name=string</code> </p>
-<p> <code>cobbler mgmtclass remove &#8211;name=string</code> </p>
-<p> <code>cobbler package remove &#8211;name=string</code> </p>
-<p> <code>cobbler file remove &#8211;name=string</code></p>
+<p> <code>cobbler distro remove --name=string</code> </p>
+<p> <code>cobbler profile remove --name=string</code> </p>
+<p> <code>cobbler system remove --name=string</code> </p>
+<p> <code>cobbler repo remove --name=string</code> </p>
+<p> <code>cobbler image remove --name=string</code> </p>
+<p> <code>cobbler mgmtclass remove --name=string</code> </p>
+<p> <code>cobbler package remove --name=string</code> </p>
+<p> <code>cobbler file remove --name=string</code></p>
 <h3>EDITING</h3>
 <p> If you want to change a particular setting without doing an &#8220;add&#8221; again, use the &#8220;edit&#8221; command, using the same name you gave when you added the item. Anything supplied in the parameter list will overwrite the settings in the existing object, preserving settings not mentioned. </p>
-<p> <code>cobbler distro|profile|system|repo|image|mgmtclass|package|file edit &#8211;name=string [parameterlist]</code></p>
+<p> <code>cobbler distro|profile|system|repo|image|mgmtclass|package|file edit --name=string [parameterlist]</code></p>
 <h3>COPYING</h3>
 <p> Objects can also be copied: </p>
-<p> <code>cobbler distro|profile|system|repo|image|mgmtclass|package|file copy &#8211;name=oldname &#8211;newname=newname</code></p>
+<p> <code>cobbler distro|profile|system|repo|image|mgmtclass|package|file copy --name=oldname --newname=newname</code></p>
 <h3>RENAMING</h3>
 <p> Objects can also be renamed, as long as other objects don&#8217;t reference them. </p>
-<p> <code>cobbler distro|profile|system|repo|image|mgmtclass|package|file rename &#8211;name=oldname &#8211;newname=newname</code></p>
+<p> <code>cobbler distro|profile|system|repo|image|mgmtclass|package|file rename --name=oldname --newname=newname</code></p>
 <h3>REPLICATING</h3>
 <p> Cobbler can replicate configurations from a master cobbler server. Each cobbler server is still expected to have a locally relevant /etc/cobbler/cobbler.conf and modules.conf, as these files are not synced. </p>
 <p> This feature is intended for load-balancing, disaster-recovery, backup, or multiple geography support. </p>
-<p> <code>cobbler replicate &#8211;master=cobbler.example.org [&#8211;distros=pattern] [&#8211;profiles=pattern] [&#8211;systems=pattern] [&#8211;repos-pattern] [&#8211;images=pattern] [&#8211;prune] [&#8211;omit-data]</code> </p>
+<p> <code>cobbler replicate --master=cobbler.example.org [--distros=pattern] [--profiles=pattern] [--systems=pattern] [--repos-pattern] [--images=pattern] [--prune] [--omit-data]</code> </p>
 <p> Cobbler can replicate data from a central server. </p>
 <p> Objects that need to be replicated should be specified with a pattern, such as &#8211;profiles=&#8220;webservers* dbservers*&#8221; or &#8211;systems=&#8220;*.example.org&#8221;. All objects matched by the pattern, and all dependencies of those objects matched by the pattern (recursively) will be transferred from the remote server to the central server. This is to say if you intend to transfer &#8220;*.example.org&#8221; and the definition of the systems have not changed, but a profile above them has changed, the changes to that profile will also be transferred. </p>
 <p> In the case where objects are more recent on the local server, those changes will not be overridden locally. </p>
@@ -326,41 +324,41 @@ description: "cobbler – a provisioning and update server"
 <p> You can use a network rsync mirror, a mounted DVD location, or a tree you have available via a network filesystem. </p>
 <p> Import knows how to autodetect the architecture of what is being imported, though to make sure things are named correctly, it&#8217;s always a good idea to specify &#8211;arch. For instance, if you import a distribution named &#8220;fedora8&#8221; from an ISO, and it&#8217;s an x86_64 ISO, specify &#8211;arch=x86_64 and the distro will be named &#8220;fedora8-x86_64&#8221; automatically, and the right architecture field will also be set on the distribution object. If you are batch importing an entire mirror (containing multiple distributions and arches), you don&#8217;t have to do this, as cobbler will set the names for things based on the paths it finds. </p>
 <p> <code>cobbler check</code> </p>
-<p> <code>cobbler import &#8211;path=<a href="rsync://yourfavoritemirror.com/rhel/5/os/x86_64">rsync://yourfavoritemirror.com/rhel/5/os/x86_64</a> &#8211;name=rhel5 &#8211;arch=x86_64</code> </p>
+<p> <code>cobbler import --path=<a href="rsync://yourfavoritemirror.com/rhel/5/os/x86_64">rsync://yourfavoritemirror.com/rhel/5/os/x86_64</a> --name=rhel5 --arch=x86_64</code> </p>
 <p> # OR  </p>
-<p> <code>cobbler import &#8211;path=/mnt/dvd &#8211;name=rhel5 &#8211;arch=x86_64</code> </p>
+<p> <code>cobbler import --path=/mnt/dvd --name=rhel5 --arch=x86_64</code> </p>
 <p> # OR (using an external NAS box without mirroring) </p>
-<p> <code>cobbler import &#8211;path=/path/where/filer/is/mounted &#8211;name=anyname &#8211;available-as=<a href="nfs://nfs.example.org:/where/mounted/">nfs://nfs.example.org:/where/mounted/</a></code> </p>
+<p> <code>cobbler import --path=/path/where/filer/is/mounted --name=anyname --available-as=<a href="nfs://nfs.example.org:/where/mounted/">nfs://nfs.example.org:/where/mounted/</a></code> </p>
 <p> # wait for mirror to rsync&#8230; </p>
 <p> <code>cobbler report</code> </p>
-<p> <code>cobbler system add &#8211;name=default &#8211;profile=name_of_a_profile1</code> </p>
-<p> <code>cobbler system add &#8211;name=AA:BB:CC:DD:EE:FF &#8211;profile=name_of_a_profile2</code> </p>
+<p> <code>cobbler system add --name=default --profile=name_of_a_profile1</code> </p>
+<p> <code>cobbler system add --name=AA:BB:CC:DD:EE:FF --profile=name_of_a_profile2</code> </p>
 <p> <code>cobbler sync</code></p>
 <h3>NON-IMPORT (MANUAL) WORKFLOW</h3>
 <p> The following example uses a local kernel and initrd file (already downloaded), and shows how profiles would be created using two different kickstarts &#8212; one for a web server configuration and one for a database server. Then, a machine is assigned to each profile. </p>
 <p> <code>cobbler check</code> </p>
-<p> <code>cobbler distro add &#8211;name=rhel4u3 &#8211;kernel=/dir1/vmlinuz &#8211;initrd=/dir1/initrd.img</code> </p>
-<p> <code>cobbler distro add &#8211;name=fc5 &#8211;kernel=/dir2/vmlinuz &#8211;initrd=/dir2/initrd.img</code> </p>
-<p> <code>cobbler profile add &#8211;name=fc5webservers &#8211;distro=fc5-i386 &#8211;kickstart=/dir4/kick.ks &#8211;kopts=&#8220;something_to_make_my_gfx_card_work=42 some_other_parameter=foo&#8221;</code> </p>
-<p> <code>cobbler profile add &#8211;name=rhel4u3dbservers &#8211;distro=rhel4u3 &#8211;kickstart=/dir5/kick.ks</code> </p>
-<p> <code>cobbler system add &#8211;name=AA:BB:CC:DD:EE:FF &#8211;profile=fc5-webservers</code> </p>
-<p> <code>cobbler system add &#8211;name=AA:BB:CC:DD:EE:FE &#8211;profile=rhel4u3-dbservers</code> </p>
+<p> <code>cobbler distro add --name=rhel4u3 --kernel=/dir1/vmlinuz --initrd=/dir1/initrd.img</code> </p>
+<p> <code>cobbler distro add --name=fc5 --kernel=/dir2/vmlinuz --initrd=/dir2/initrd.img</code> </p>
+<p> <code>cobbler profile add --name=fc5webservers --distro=fc5-i386 --kickstart=/dir4/kick.ks --kopts=&#8220;something_to_make_my_gfx_card_work=42 some_other_parameter=foo&#8221;</code> </p>
+<p> <code>cobbler profile add --name=rhel4u3dbservers --distro=rhel4u3 --kickstart=/dir5/kick.ks</code> </p>
+<p> <code>cobbler system add --name=AA:BB:CC:DD:EE:FF --profile=fc5-webservers</code> </p>
+<p> <code>cobbler system add --name=AA:BB:CC:DD:EE:FE --profile=rhel4u3-dbservers</code> </p>
 <p> <code>cobbler report</code></p>
 <h3>REPOSITORY MIRRORING WORKFLOW</h3>
 <p> The following example shows how to set up a repo mirror for two repositories, and create a profile that will auto install those repository configurations on provisioned systems using that profile. </p>
 <p> <code>cobbler check</code> </p>
 <p> # set up your cobbler distros here. </p>
-<p> <code>cobbler repo add &#8211;mirror=<a rel="nofollow" href="http://mirrors.kernel.org/fedora/core/updates/6/i386/">http://mirrors.kernel.org/fedora/core/updates/6/i386/</a> &#8211;name=fc6i386updates</code> </p>
-<p> <code>cobbler repo add &#8211;mirror=<a rel="nofollow" href="http://mirrors.kernel.org/fedora/extras/6/i386/">http://mirrors.kernel.org/fedora/extras/6/i386/</a> &#8211;name=fc6i386extras</code> </p>
+<p> <code>cobbler repo add --mirror=<a rel="nofollow" href="http://mirrors.kernel.org/fedora/core/updates/6/i386/">http://mirrors.kernel.org/fedora/core/updates/6/i386/</a> --name=fc6i386updates</code> </p>
+<p> <code>cobbler repo add --mirror=<a rel="nofollow" href="http://mirrors.kernel.org/fedora/extras/6/i386/">http://mirrors.kernel.org/fedora/extras/6/i386/</a> --name=fc6i386extras</code> </p>
 <p> <code>cobbler reposync</code> </p>
-<p> <code>cobbler profile add &#8211;name=p1 &#8211;distro=existing_distro_name &#8211;kickstart=/var/lib/cobbler/kickstarts/kickstart_fc6.ks &#8211;repos=&#8220;fc6i386updates fc6i386extras&#8221;</code></p>
+<p> <code>cobbler profile add --name=p1 --distro=existing_distro_name --kickstart=/var/lib/cobbler/kickstarts/kickstart_fc6.ks --repos=&#8220;fc6i386updates fc6i386extras&#8221;</code></p>
 <h3>VIRTUALIZATION</h3>
 <p> For Virt, be sure the distro uses the correct kernel (if paravirt) and follow similar steps as above, adding additional parameters as desired: </p>
-<p> <code>cobbler distro add &#8211;name=fc7virt [options&#8230;]</code> </p>
+<p> <code>cobbler distro add --name=fc7virt [options&#8230;]</code> </p>
 <p> Specify reasonable values for the Virt image size (in GB) and RAM requirements (in MB): </p>
-<p> <code>cobbler profile add &#8211;name=virtwebservers &#8211;distro=fc7virt &#8211;kickstart=path &#8211;virt-file-size=10 &#8211;virt-ram=512 [&#8230;]</code> </p>
+<p> <code>cobbler profile add --name=virtwebservers --distro=fc7virt --kickstart=path --virt-file-size=10 --virt-ram=512 [&#8230;]</code> </p>
 <p> Define systems if desired. koan can also provision based on the profile name. </p>
-<p> <code>cobbler system add &#8211;name=AA:BB:CC:DD:EE:FE &#8211;profile=virtwebservers [&#8230;]</code> </p>
+<p> <code>cobbler system add --name=AA:BB:CC:DD:EE:FE --profile=virtwebservers [&#8230;]</code> </p>
 <p> If you have just installed cobbler, be sure that the &#8220;cobblerd&#8221; service is running and that port 25151 is unblocked. </p>
 <p> See the manpage for koan for the client side steps.</p>
 <h2>ADVANCED TOPICS</h2>
@@ -405,11 +403,11 @@ description: "cobbler – a provisioning and update server"
 <p> Cobbler can auto-add distributions and profiles from remote sources, whether this is a filesystem path or an rsync mirror. This can save a lot of time when setting up a new provisioning environment. Import is a feature that many users will want to take advantage of, and is very simple to use. </p>
 <p> After an import is run, cobbler will try to detect the distribution type and automatically assign kickstarts. By default, it will provision the system by erasing the hard drive, setting up eth0 for dhcp, and using a default password of &#8220;cobbler&#8221;. If this is undesirable, edit the kickstart files in /etc/cobbler to do something else or change the kickstart setting after cobbler creates the profile. </p>
 <p> Mirrored content is saved automatically in /var/www/cobbler/ks_mirror. </p>
-<p> Example: <code>cobbler import &#8211;path=<a href="rsync://mirrorserver.example.com/path/">rsync://mirrorserver.example.com/path/</a> &#8211;name=fedora &#8211;arch=x86</code> </p>
-<p> Example2: <code>cobbler import &#8211;path=root [at] 192.168.1.10:/stuff &#8211;name=bar</code> </p>
-<p> Example3: <code>cobbler import &#8211;path=/mnt/dvd &#8211;name=baz &#8211;arch=x86_64</code> </p>
-<p> Example4: <code>cobbler import &#8211;path=/path/to/stuff &#8211;name=glorp</code> </p>
-<p> Example5: <code>cobbler import &#8211;path=/path/where/filer/is/mounted &#8211;name=anyname &#8211;available-as=<a href="nfs://nfs.example.org:/where/mounted/">nfs://nfs.example.org:/where/mounted/</a></code> </p>
+<p> Example: <code>cobbler import --path=<a href="rsync://mirrorserver.example.com/path/">rsync://mirrorserver.example.com/path/</a> --name=fedora --arch=x86</code> </p>
+<p> Example2: <code>cobbler import --path=root [at] 192.168.1.10:/stuff --name=bar</code> </p>
+<p> Example3: <code>cobbler import --path=/mnt/dvd --name=baz --arch=x86_64</code> </p>
+<p> Example4: <code>cobbler import --path=/path/to/stuff --name=glorp</code> </p>
+<p> Example5: <code>cobbler import --path=/path/where/filer/is/mounted --name=anyname --available-as=<a href="nfs://nfs.example.org:/where/mounted/">nfs://nfs.example.org:/where/mounted/</a></code> </p>
 <p> Once imported, run a &#8220;cobbler list&#8221; or &#8220;cobbler report&#8221; to see what you&#8217;ve added. </p>
 <p> By default, the rsync operations will exclude content of certain architectures, debug RPMs, and ISO images &#8212; to change what is excluded during an import, see /etc/cobbler/rsync.exclude. </p>
 <p> Note that all of the import commands will mirror install tree content into /var/www/cobbler unless a network accessible location is given with &#8211;available-as. &#8211;available-as will be primarily used when importing distros stored on an external NAS box, or potentially on another partition on the same machine that is already accessible via http:// or <a href="ftp://.">ftp://.</a> </p>
@@ -419,25 +417,25 @@ description: "cobbler – a provisioning and update server"
 <p> What happens when PXE booting a system when cobbler has no record of the system being booted? </p>
 <p> By default, cobbler will configure PXE to boot to the contents of /etc/cobbler/default.pxe, which (if unmodified) will just fall through to the local boot process. Administrators can modify this file if they like to change that behavior. </p>
 <p> An easy way to specify a default cobbler profile to PXE boot is to create a system named &#8220;default&#8221;. This will cause /etc/cobbler/default.pxe to be ignored. To restore the previous behavior do a &#8220;cobbler system remove&#8221; on the &#8220;default&#8221; system. </p>
-<p> <code>cobbler system add &#8211;name=default &#8211;profile=boot_this</code> </p>
-<p> <code>cobbler system remove &#8211;name=default</code> </p>
+<p> <code>cobbler system add --name=default --profile=boot_this</code> </p>
+<p> <code>cobbler system remove --name=default</code> </p>
 <p> As mentioned in earlier sections, it is also possible to control the default behavior for a specific network: </p>
-<p> <code>cobbler system add &#8211;name=network1 &#8211;ip-address=192.168.0.0/24 &#8211;profile=boot_this</code></p>
+<p> <code>cobbler system add --name=network1 --ip-address=192.168.0.0/24 --profile=boot_this</code></p>
 <h3>REPO MANAGEMENT</h3>
 <p> This has already been covered a good bit in the command reference section. </p>
 <p> Yum repository management is an optional feature, and is not required to provision through cobbler. However, if cobbler is configured to mirror certain repositories, it can then be used to associate profiles with those repositories. Systems installed under those profiles will then be autoconfigured to use these repository mirrors in /etc/yum.repos.d, and if supported (Fedora Core 6 and later) these repositories can be leveraged even within Anaconda. This can be useful if (A) you have a large install base, (B) you want fast installation and upgrades for your systems, or (C) have some extra software not in a standard repository but want provisioned systems to know about that repository. </p>
 <p> Make sure there is plenty of space in cobbler&#8217;s webdir, which defaults to /var/www/cobbler. </p>
-<p> <code>cobbler reposync [&#8211;tries=N] [&#8211;no-fail]</code> </p>
+<p> <code>cobbler reposync [--tries=N] [--no-fail]</code> </p>
 <p> Cobbler reposync is the command to use to update repos as configured with &#8220;cobbler repo add&#8221;. Mirroring can take a long time, and usage of cobbler reposync prior to usage is needed to ensure provisioned systems have the files they need to actually use the mirrored repositories. If you just add repos and never run &#8220;cobbler reposync&#8221;, the repos will never be mirrored. This is probably a command you would want to put on a crontab, though the frequency of that crontab and where the output goes is left up to the systems administrator. </p>
 <p> For those familiar with yum&#8217;s reposync, cobbler&#8217;s reposync is (in most uses) a wrapper around the yum command. Please use &#8220;cobbler reposync&#8221; to update cobbler mirrors, as yum&#8217;s reposync does not perform all required steps. Also cobbler adds support for rsync and SSH locations, where as yum&#8217;s reposync only supports what yum supports (http/ftp). </p>
 <p> If you ever want to update a certain repository you can run: </p>
-<p> <code>cobbler reposync &#8211;only=&#8220;reponame1&#8221; &#8230;</code> </p>
+<p> <code>cobbler reposync --only=&#8220;reponame1&#8221; &#8230;</code> </p>
 <p> When updating repos by name, a repo will be updated even if it is set to be not updated during a regular reposync operation (ex: cobbler repo edit &#8211;name=reponame1 &#8211;keep-updated=0). </p>
 <p> Note that if a cobbler import provides enough information to use the boot server as a yum mirror for core packages, cobbler can set up kickstarts to use the cobbler server as a mirror instead of the outside world. If this feature is desirable, it can be turned on by setting yum_post_install_mirror to 1 in /etc/settings ((and running &#8220;cobbler sync&#8221;). You should not use this feature if machines are provisioned on a different VLAN/network than production, or if you are provisioning laptops that will want to acquire updates on multiple networks. </p>
 <p> The flags &#8211;tries=N (for example, &#8211;tries=3) and &#8211;no-fail should likely be used when putting reposync on a crontab. They ensure network glitches in one repo can be retried and also that a failure to synchronize one repo does not stop other repositories from being synchronized.</p>
 <h3>PXE BOOT LOOP PREVENTION</h3>
 <p> If you have your machines set to PXE first in the boot order (ahead of hard drives), change the &#8220;pxe_just_once&#8221; flag in /etc/cobbler/settings to 1. This will set the machines to not PXE on successive boots once they complete one install. To re-enable PXE for a specific system, run the following command: </p>
-<p> <code>cobbler system edit &#8211;name=name &#8211;netboot-enabled=1</code></p>
+<p> <code>cobbler system edit --name=name --netboot-enabled=1</code></p>
 <h3>KICKSTART TRACKING</h3>
 <p> Cobbler knows how to keep track of the status of kickstarting machines. </p>
 <p> <code>cobbler status</code> </p>

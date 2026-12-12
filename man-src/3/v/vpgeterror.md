@@ -14,8 +14,7 @@ description: "vpGetError, vpGetErrorString – retrieve error codes"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpGetError(</code><i>vpc</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i> </dd>
+<dd>vpContext *<i>vpc;</i> </dd>
 <pre><code>
 char *
 vpGetErrorString(code)

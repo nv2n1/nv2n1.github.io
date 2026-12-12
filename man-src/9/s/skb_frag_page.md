@@ -4,6 +4,7 @@ name: "skb_frag_page"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_frag_page/"
+description: "skb_frag_page - retrieve the page referred to by a paged fragment"
 ---
 
 skb_frag_page - retrieve the page referred to by a paged fragment
@@ -15,7 +16,7 @@ skb_frag_page - retrieve the page referred to by a paged fragment
 <h2>Arguments</h2>
 
 <i>frag</i>
-<dl><dd></dd><dd>the paged fragment</dd></dl>
+<dl><dd>the paged fragment</dd></dl>
 
 <h2>Description</h2>
 

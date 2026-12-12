@@ -13,7 +13,7 @@ description: "newsx.conf – newsx standard profile"
 <h2>Files</h2>
 <dl>
 <dt>/usr/lib/news/newsx.conf</dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p>Egil Kvaleberg &lt;egil [at] kvaleberg.no&gt;</p>
 <h2>See Also</h2>

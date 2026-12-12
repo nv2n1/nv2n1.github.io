@@ -21,16 +21,11 @@ description: "/etc/cachefilesd.conf – Local file caching configuration file"
 <dt><code>secctx &lt;label&gt;</code></dt>
 <dd>Specify an LSM security context as which the kernel will perform operations to access the cache. The default is to use cachefilesd&#8217;s security context. Files will be created in the cache with the label of directory specified to the &#8216;dir&#8217; command.</dd>
 <dt><code>brun &lt;N&gt;%</code></dt>
-<dd>
-</dd><dt><code>bcull &lt;N&gt;%</code></dt>
-<dd>
-</dd><dt><code>bstop &lt;N&gt;%</code></dt>
-<dd>
-</dd><dt><code>frun &lt;N&gt;%</code></dt>
-<dd>
-</dd><dt><code>fcull &lt;N&gt;%</code></dt>
-<dd>
-</dd><dt><code>fstop &lt;N&gt;%</code></dt>
+<dt><code>bcull &lt;N&gt;%</code></dt>
+<dt><code>bstop &lt;N&gt;%</code></dt>
+<dt><code>frun &lt;N&gt;%</code></dt>
+<dt><code>fcull &lt;N&gt;%</code></dt>
+<dt><code>fstop &lt;N&gt;%</code></dt>
 <dd>These commands configure the culling limits. The defaults are 7% (run), 5% (cull) and 1% (stop) respectively. See the section on cache culling for more information.</dd>
 <dd>The commands beginning with a &#8216;b&#8217; are file space (block) limits, those beginning with an &#8216;f&#8217; are file count limits.</dd>
 <dt><code>tag &lt;name&gt;</code></dt>
@@ -47,8 +42,7 @@ description: "/etc/cachefilesd.conf – Local file caching configuration file"
 <dt><code>debug &lt;mask&gt;</code></dt>
 <dd>This command specifies a numeric bitmask to control debugging in the kernel module. The default is zero (all off). The following values can be OR&#8217;d into the mask to collect various information:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>1</code></dt>
 <dd>Turn on trace of function entry (_enter() macros)</dd>
 <dt><code>2</code></dt>
@@ -74,16 +68,13 @@ description: "/etc/cachefilesd.conf – Local file caching configuration file"
 <p> Cache culling is done on the basis of the percentage of blocks and the percentage of files available in the underlying filesystem. There are six &quot;limits&quot;:</p>
 <dl>
 <dt><code>brun</code></dt>
-<dd>
-</dd><dt><code>frun</code></dt>
+<dt><code>frun</code></dt>
 <dd>If the amount of free space and the number of available files in the cache rises above both these limits, then culling is turned off.</dd>
 <dt><code>bcull</code></dt>
-<dd>
-</dd><dt><code>fcull</code></dt>
+<dt><code>fcull</code></dt>
 <dd>If the amount of available space or the number of available files in the cache falls below either of these limits, then culling is started.</dd>
 <dt><code>bstop</code></dt>
-<dd>
-</dd><dt><code>fstop</code></dt>
+<dt><code>fstop</code></dt>
 <dd>If the amount of available space or the number of available files in the cache falls below either of these limits, then no further allocation of disk space or files is permitted until culling has raised things above these limits again.</dd></dl>
 <p> These must be configured thusly:</p>
 <dl>

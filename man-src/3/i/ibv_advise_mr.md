@@ -5,6 +5,7 @@ name: "ibv_advise_mr"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_advise_mr/"
+description: "ibv_advise_mr - Gives advice or directions to the kernel about an address range belongs to a memory region (MR)."
 ---
 
 ibv_advise_mr - Gives advice or directions to the kernel about an address range belongs to a memory region (MR). 
@@ -12,8 +13,7 @@ ibv_advise_mr - Gives advice or directions to the kernel about an address range 
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 int ibv_advise_mr(struct ibv_pd *pd,
                   enum ibv_advise_mr_advice advice,

@@ -4,6 +4,7 @@ name: "fls"
 section: "9"
 letter: "f"
 url: "/docs/linux/man/9-fls/"
+description: "fls - find last set bit in word"
 ---
 
 fls - find last set bit in word
@@ -15,7 +16,7 @@ fls - find last set bit in word
 <h2>Arguments</h2>
 
 <i>x</i>
-<dl><dd></dd><dd>the word to search</dd></dl>
+<dl><dd>the word to search</dd></dl>
 
 <h2>Description</h2>
 

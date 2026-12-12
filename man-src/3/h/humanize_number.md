@@ -5,6 +5,7 @@ name: "humanize_number"
 section: "3"
 letter: "h"
 url: "/docs/linux/man/3-humanize_number/"
+description: "dehumanize_number humanize_number - format a number into a human readable form and viceversa"
 ---
 
 <b>dehumanize_number</b> <b>humanize_number</b> - format a number into a human readable form and viceversa 
@@ -26,19 +27,13 @@ url: "/docs/linux/man/3-humanize_number/"
  The prefixes are:
 <dl> 
 <dt><b>Prefix Ta </b><b>Description Ta </b><b>Multiplier</b>
-</dt><dd>
-</dd><dt><b>k<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>kilo<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1024</b>
-</dt><dd>
-</dd><dt><b>M<tt>&nbsp;<wbr></tt>mega<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1048576</b>
-</dt><dd>
-</dd><dt><b>G<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>giga1073741824</b>
-</dt><dd>
-</dd><dt><b>Ttera1099511627776</b>
-</dt><dd>
-</dd><dt><b>Ppeta1125899906842624</b>
-</dt><dd>
-</dd><dt><b>Eexa1152921504606846976</b>
-</dt><dd></dd></dl>
+</dt><dt><b>k<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>kilo<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>1024</b>
+</dt><dt><b>M<tt>&nbsp;</tt>mega<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>1048576</b>
+</dt><dt><b>G<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>giga1073741824</b>
+</dt><dt><b>Ttera1099511627776</b>
+</dt><dt><b>Ppeta1125899906842624</b>
+</dt><dt><b>Eexa1152921504606846976</b>
+</dt></dl>
  
 
  

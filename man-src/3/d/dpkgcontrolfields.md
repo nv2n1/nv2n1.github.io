@@ -4,6 +4,7 @@ name: "dpkgcontrolfields"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgcontrolfields/"
+description: "Dpkg::Control::Fields - manage (list of official) control fields"
 ---
 
 Dpkg::Control::Fields - manage (list of official) control fields 

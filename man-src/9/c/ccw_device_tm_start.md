@@ -13,8 +13,7 @@ description: "ccw_device_tm_start – perform start function"
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>ccw device on which to perform the start function</dd></dl>
+<dd>ccw device on which to perform the start function</dd></dl>
 <p> <i>tcw</i></p>
 <dl>
 <dd>transport-command word to be started</dd></dl>

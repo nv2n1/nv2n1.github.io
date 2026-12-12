@@ -32,8 +32,7 @@ description: "dlamchf77.f –"
 </pre>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>BETA</i> </dd>
+<dd> <i>BETA</i> </dd>
 <pre>
           The base of the machine.
 </pre>
@@ -53,15 +52,13 @@ description: "dlamchf77.f –"
           Specifies whether rounding appears to be done in the IEEE
           'round to nearest' style.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> LAPACK is a software package provided by Univ. of Tennessee, Univ. of California Berkeley, Univ. of Colorado Denver and NAG Ltd..</dd></dl>
+<dd> LAPACK is a software package provided by Univ. of Tennessee, Univ. of California Berkeley, Univ. of Colorado Denver and NAG Ltd..</dd></dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> April 2012</dd></dl>
+<dd> April 2012</dd></dl>
 <p> <code>Further</code> <code>Details</code> </p>
 <pre>
   The routine is based on the routine  ENVRON  by Malcolm and
@@ -72,7 +69,7 @@ description: "dlamchf77.f –"
         that reveal properties of floating point arithmetic units.
         Comms. of the ACM, 17, 276-277.
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Definition at line 206 of file dlamchf77.f.</p>
 <h3>subroutine dlamc2 (integerBETA, integerT, logicalRND, double precisionEPS, integerEMIN, double precisionRMIN, integerEMAX, double precisionRMAX)</h3>
 <p> <code>DLAMC2</code> <code>Purpose:</code> </p>
@@ -80,19 +77,16 @@ description: "dlamchf77.f –"
  DLAMC2 determines the machine parameters specified in its argument
  list.
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> LAPACK is a software package provided by Univ. of Tennessee, Univ. of California Berkeley, Univ. of Colorado Denver and NAG Ltd..</dd></dl>
+<dd> LAPACK is a software package provided by Univ. of Tennessee, Univ. of California Berkeley, Univ. of Colorado Denver and NAG Ltd..</dd></dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> April 2012</dd></dl>
+<dd> April 2012</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>BETA</i> </dd>
+<dd> <i>BETA</i> </dd>
 <pre>
           The base of the machine.
 </pre>
@@ -139,7 +133,7 @@ description: "dlamchf77.f –"
   The computation of  EPS  is based on a routine PARANOIA by
   W. Kahan of the University of California at Berkeley.
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Definition at line 419 of file dlamchf77.f.</p>
 <h3>DOUBLE PRECISION function dlamc3 (double precisionA, double precisionB)</h3>
 <p> <code>DLAMC3</code> <code>Purpose:</code> </p>
@@ -150,13 +144,12 @@ description: "dlamchf77.f –"
 </pre>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>A</i><br/>
+<dd> <i>A</i><br/>
  <i>B</i> </dd>
 <pre>
           The values A and B.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> Definition at line 642 of file dlamchf77.f.</p>
 <h3>subroutine dlamc4 (integerEMIN, double precisionSTART, integerBASE)</h3>
 <p> <code>DLAMC4</code> <code>Purpose:</code> </p>
@@ -165,8 +158,7 @@ description: "dlamchf77.f –"
 </pre>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>EMIN</i> </dd>
+<dd> <i>EMIN</i> </dd>
 <pre>
           The minimum exponent before (gradual) underflow, computed by
           setting A = START and dividing by BASE until the previous A
@@ -180,7 +172,7 @@ description: "dlamchf77.f –"
 <pre>
           The base of the machine.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> Definition at line 689 of file dlamchf77.f.</p>
 <h3>subroutine dlamc5 (integerBETA, integerP, integerEMIN, logicalIEEE, integerEMAX, double precisionRMAX)</h3>
 <p> <code>DLAMC5</code> <code>Purpose:</code> </p>
@@ -194,8 +186,7 @@ description: "dlamchf77.f –"
 </pre>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>BETA</i> </dd>
+<dd> <i>BETA</i> </dd>
 <pre>
           The base of floating-point arithmetic.
 </pre>
@@ -221,21 +212,19 @@ description: "dlamchf77.f –"
 <pre>
           The largest machine floating-point number.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> Definition at line 796 of file dlamchf77.f.</p>
 <h3>DOUBLE PRECISION function dlamch (characterCMACH)</h3>
 <p> <code>DLAMCHF77</code> deprecated <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DLAMCHF77 determines double precision machine parameters.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>CMACH</i> </dd>
+<dd> <i>CMACH</i> </dd>
 <pre>
           Specifies the value to be returned by DLAMCH:
           = 'E' or 'e',   DLAMCH := eps
@@ -260,18 +249,16 @@ description: "dlamchf77.f –"
           emax  = largest exponent before overflow
           rmax  = overflow threshold  - (base**emax)*(1-eps)
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> April 2012</dd></dl>
+<dd> April 2012</dd></dl>
 <p> Definition at line 64 of file dlamchf77.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

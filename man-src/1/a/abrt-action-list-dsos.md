@@ -5,6 +5,7 @@ name: "abrt-action-list-dsos"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-action-list-dsos/"
+description: "abrt-action-list-dsos - Prints out DSO from mapped memory regions."
 ---
 
 abrt-action-list-dsos - Prints out DSO from mapped memory regions. 
@@ -24,8 +25,7 @@ abrt-action-list-dsos - Prints out DSO from mapped memory regions.
  Output format: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 %p %n %v %i
 </pre></dd></dl>
  
@@ -34,26 +34,22 @@ abrt-action-list-dsos - Prints out DSO from mapped memory regions.
 
  <i>%p</i>
 <dl>
-<dt>
-</dt><dd> path to library or binary file, which is mapped in memory region</dd></dl>
+<dd> path to library or binary file, which is mapped in memory region</dd></dl>
  
 
  <i>%n</i>
 <dl>
-<dt>
-</dt><dd> name, version, release, architecture of package, where <i>%p</i> belongs</dd></dl>
+<dd> name, version, release, architecture of package, where <i>%p</i> belongs</dd></dl>
  
 
  <i>%v</i>
 <dl>
-<dt>
-</dt><dd> vendor of package</dd></dl>
+<dd> vendor of package</dd></dl>
  
 
  <i>%i</i>
 <dl>
-<dt>
-</dt><dd> installation time</dd></dl>
+<dd> installation time</dd></dl>
 
 <h2>OPTIONS</h2>
 
@@ -61,19 +57,16 @@ abrt-action-list-dsos - Prints out DSO from mapped memory regions.
 
  -o OUTFILE
 <dl>
-<dt>
-</dt><dd> Output file, if not specified, it is printed to <i>stdout</i></dd></dl>
+<dd> Output file, if not specified, it is printed to <i>stdout</i></dd></dl>
  
 
  -m PROC_PID_MAP_FILE
 <dl>
-<dt>
-</dt><dd> File containing the mapped memory regions</dd></dl>
+<dd> File containing the mapped memory regions</dd></dl>
 
 <h2>AUTHORS</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

@@ -23,7 +23,7 @@ description: "xerbla.f –"
  invalid value. A message is printed and execution stops.
  Installers may consider modifying the STOP statement in order to
  call system-specific exception-handling facilities.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>SRNAME</i> </dd>
@@ -33,7 +33,7 @@ description: "xerbla.f –"
 <pre> INFO is INTEGER
  The position of the invalid parameter in the parameter list
  of the calling routine.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

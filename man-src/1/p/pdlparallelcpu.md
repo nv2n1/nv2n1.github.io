@@ -52,7 +52,7 @@ description: "PDL::ParallelCPU – Parallel Processor MultiThreading Support in 
  $c = maximum($a);</pre>
 <p>For the above example, the <i>maximum</i> function has a signature of <tt>&quot;(a(n); [o]c())&quot;</tt>, which means that the first dimension of <tt>$a</tt> (size 20) is a <i>Core</i> dimension of the <i>maximum</i> function. The other dimensions of <tt>$a</tt> (size 4,3) are <i>threaded</i> dimensions (i.e. will be threaded-over in the <i>maximum</i> function. </p>
 <p> The auto-pthreading algorithm examines the threaded dims of size (4,3) and picks the 4 dimension, since it is evenly divisible by the autopthread_targ of 2. The processing of the maximum function is then split into two pthreads on the size-4 dimension, with dim indexes 0,2 processed by one pthread<br/>
-&nbsp;<wbr>and dim indexes 1,3 processed by the other pthread.</p>
+&nbsp;and dim indexes 1,3 processed by the other pthread.</p>
 <h2>Limitations</h2>
 <h3>Must have POSIX Threads Enabled</h3>
 <p>Auto-PThreading only works if your PDL installation was compiled with POSIX threads enabled. This is normally the case if you are running on linux, or other unix variants.</p>
@@ -64,7 +64,7 @@ description: "PDL::ParallelCPU – Parallel Processor MultiThreading Support in 
 <p> The algorithm that picks the actual number of pthreads has some smarts (but could probably be improved) to adjust down from the <i>auto_pthread_targ</i> to get a number of pthreads that can evenly divide one of the threaded dimensions. For example, if a PDL has threaded dimension sizes of (9,2,2) and the <i>auto_pthread_targ</i> is 4, the algorithm will see that no dimension is divisible by 4, then adjust down the target to 3, resulting in splitting up the first threaded dimension (size 9) into 3 pthreads.</p>
 <h3>Speed improvement might be less than you expect.</h3>
 <p>If you have a 8 core machine and call <i>auto_pthread_targ</i> with 8 to generate 8 parallel pthreads, you probably won&#8217;t get a 8X improvement in speed, due to memory bandwidth issues. Even though you have 8 separate CPUs crunching away on data, you will have (for most common machine architectures) common RAM that now becomes your bottleneck. For simple calculations (e.g simple additions) you can run into a performance limit at about<br/>
-&nbsp;<wbr>4 pthreads. For more complex calculations the limit will be higher.</p>
+&nbsp;4 pthreads. For more complex calculations the limit will be higher.</p>
 <h2>Copyright</h2>
 <p>Copyright 2011 John Cerney. You can distribute and/or modify this document under the same terms as the current Perl license. </p>
 <p> See: <a rel="nofollow" href="http://dev.perl.org/licenses/">http://dev.perl.org/licenses/</a></p>

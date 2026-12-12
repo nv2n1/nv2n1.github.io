@@ -4,6 +4,7 @@ name: "csum_partial_copy_to_xdr"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-csum_partial_copy_to_xdr/"
+description: "csum_partial_copy_to_xdr - checksum and copy data"
 ---
 
 csum_partial_copy_to_xdr - checksum and copy data
@@ -15,7 +16,7 @@ csum_partial_copy_to_xdr - checksum and copy data
 <h2>Arguments</h2>
 
 <i>xdr</i>
-<dl><dd></dd><dd>target XDR buffer</dd></dl>
+<dl><dd>target XDR buffer</dd></dl>
  
 
  <i>skb</i>

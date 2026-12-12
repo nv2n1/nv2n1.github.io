@@ -88,8 +88,7 @@ $ sudo pip install python-jenkins
 <dd> Create handle to Jenkins instance. </dd>
 <p> All methods will raise <code>JenkinsException</code> on failure.</p>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>username</code> &#8212; Server username, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>password</code> &#8212; Server password, <code>str</code></dd>
@@ -98,12 +97,10 @@ $ sudo pip install python-jenkins
 <dt>&bull;</dt>
 <dd> <code>timeout</code> &#8212; Server connection timeout in secs (default: not set), <code>int</code></dd>
 <dt><code>Jenkins.maybe_add_crumb(req)</code></dt>
-<dd>
-</dd><dt><code>Jenkins.get_job_info(name, depth=0)</code></dt>
+<dt><code>Jenkins.get_job_info(name, depth=0)</code></dt>
 <dd> Get job information dictionary.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Job name, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>depth</code> &#8212; JSON depth, <code>int</code></dd>
@@ -112,8 +109,7 @@ $ sudo pip install python-jenkins
 <dt><code>Jenkins.get_job_info_regex(pattern, depth=0)</code></dt>
 <dd> Get a list of jobs information that contain names which match the regex pattern.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>pattern</code> &#8212; regex pattern, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>depth</code> &#8212; JSON depth, <code>int</code></dd>
@@ -134,8 +130,7 @@ $ sudo pip install python-jenkins
 <dt><code>Jenkins.get_build_info(name, number, depth=0)</code></dt>
 <dd> Get build information dictionary.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Job name, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Build number, <code>int</code></dd>
@@ -152,8 +147,7 @@ sleep(10) &gt;&gt;&gt; build_info = j.get_build_info('build_name', next_build_nu
 }
 </code></pre>
 <dt><code>Jenkins.get_queue_info()</code></dt>
-<dd>
-</dd><dt><code>Returns</code></dt>
+<dt><code>Returns</code></dt>
 <dd> list of job dictionaries, <code>[dict]</code></dd>
 <dt><code>Example::</code></dt>
 <dd>
@@ -200,8 +194,7 @@ sleep(10) &gt;&gt;&gt; build_info = j.get_build_info('build_name', next_build_nu
 <dd> Get an installed plugin information on this Master. </dd>
 <p> This method retrieves information about a speicifc plugin. The passed in plugin name (short or long) must be an exact match.</p>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Name (short or long) of plugin, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>depth</code> &#8212; JSON depth, <code>int</code></dd>
@@ -220,16 +213,14 @@ sleep(10) &gt;&gt;&gt; build_info = j.get_build_info('build_name', next_build_nu
 <dt><code>Jenkins.copy_job(from_name, to_name)</code></dt>
 <dd> Copy a Jenkins job</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>from_name</code> &#8212; Name of Jenkins job to copy from, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>to_name</code> &#8212; Name of Jenkins job to copy to, <code>str</code></dd>
 <dt><code>Jenkins.rename_job(from_name, to_name)</code></dt>
 <dd> Rename an existing Jenkins job</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>from_name</code> &#8212; Name of Jenkins job to rename, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>to_name</code> &#8212; New Jenkins job name, <code>str</code></dd>
@@ -259,8 +250,7 @@ sleep(10) &gt;&gt;&gt; build_info = j.get_build_info('build_name', next_build_nu
 <dt><code>Jenkins.assert_job_exists(name, exception_message=&#8217;job[%s] does not exist&#8217;)</code></dt>
 <dd> Raise an exception if a job does not exist</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Name of Jenkins job, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>exception_message</code> &#8212; Message to use for the exception. Formatted with <code>name</code></dd>
@@ -269,8 +259,7 @@ sleep(10) &gt;&gt;&gt; build_info = j.get_build_info('build_name', next_build_nu
 <dt><code>Jenkins.create_job(name, config_xml)</code></dt>
 <dd> Create a new Jenkins job</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Name of Jenkins job, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>config_xml</code> &#8212; config file text, <code>str</code></dd>
@@ -284,8 +273,7 @@ sleep(10) &gt;&gt;&gt; build_info = j.get_build_info('build_name', next_build_nu
 <dd> Change configuration of existing Jenkins job. </dd>
 <p> To create a new job, see <code>Jenkins.create_job()</code>.</p>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Name of Jenkins job, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>config_xml</code> &#8212; New XML configuration, <code>str</code></dd>
@@ -293,8 +281,7 @@ sleep(10) &gt;&gt;&gt; build_info = j.get_build_info('build_name', next_build_nu
 <dd> Get URL to trigger build job. </dd>
 <p> Authenticated setups may require configuring a token on the server side.</p>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>parameters</code> &#8212; parameters for job, or None., <code>dict</code></dd>
 <dt>&bull;</dt>
 <dd> <code>token</code> &#8212; (optional) token for building job, <code>str</code></dd>
@@ -303,8 +290,7 @@ sleep(10) &gt;&gt;&gt; build_info = j.get_build_info('build_name', next_build_nu
 <dt><code>Jenkins.build_job(name, parameters=None, token=None)</code></dt>
 <dd> Trigger build job.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; name of job</dd>
 <dt>&bull;</dt>
 <dd> <code>parameters</code> &#8212; parameters for job, or <code>None</code>, <code>dict</code></dd>
@@ -330,8 +316,7 @@ Plugin:maven-plugin, Plugin:pam-auth]'
 </dd><dt><code>Jenkins.stop_build(name, number)</code></dt>
 <dd> Stop a running Jenkins build.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Name of Jenkins job, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>number</code> &#8212; Jenkins build number for the job, <code>int</code></dd>
@@ -343,8 +328,7 @@ Plugin:maven-plugin, Plugin:pam-auth]'
 <dt><code>Jenkins.get_node_info(name, depth=0)</code></dt>
 <dd> Get node information dictionary</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Node name, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>depth</code> &#8212; JSON depth, <code>int</code></dd>
@@ -359,8 +343,7 @@ Plugin:maven-plugin, Plugin:pam-auth]'
 <dt><code>Jenkins.assert_node_exists(name, exception_message=&#8217;node[%s] does not exist&#8217;)</code></dt>
 <dd> Raise an exception if a node does not exist</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Name of Jenkins node, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>exception_message</code> &#8212; Message to use for the exception. Formatted with <code>name</code></dd>
@@ -373,8 +356,7 @@ Plugin:maven-plugin, Plugin:pam-auth]'
 <dt><code>Jenkins.disable_node(name, msg=&#8221;)</code></dt>
 <dd> Disable a node</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Jenkins node name, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>msg</code> &#8212; Offline message, <code>str</code></dd>
@@ -385,8 +367,7 @@ Plugin:maven-plugin, Plugin:pam-auth]'
 <dt><code>Jenkins.create_node(name, numExecutors=2, nodeDescription=None, remoteFS=&#8217;/var/lib/jenkins&#8217;, labels=None, exclusive=False, launcher=&#8217;hudson.slaves.CommandLauncher&#8217;, launcher_params={})</code></dt>
 <dd> Create a node</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; name of node to create, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>numExecutors</code> &#8212; number of executors for node, <code>int</code></dd>
@@ -409,16 +390,14 @@ Plugin:maven-plugin, Plugin:pam-auth]'
 <dt><code>Jenkins.reconfig_node(name, config_xml)</code></dt>
 <dd> Change the configuration for an existing node.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Jenkins node name, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>config_xml</code> &#8212; New XML configuration, <code>str</code></dd>
 <dt><code>Jenkins.get_build_console_output(name, number)</code></dt>
 <dd> Get build console text.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Job name, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Build number, <code>int</code></dd>
@@ -434,8 +413,7 @@ Plugin:maven-plugin, Plugin:pam-auth]'
 <dt><code>Jenkins.assert_view_exists(name, exception_message=&#8217;view[%s] does not exist&#8217;)</code></dt>
 <dd> Raise an exception if a view does not exist</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Name of Jenkins view, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>exception_message</code> &#8212; Message to use for the exception. Formatted with <code>name</code></dd>
@@ -459,8 +437,7 @@ Plugin:maven-plugin, Plugin:pam-auth]'
 <dt><code>Jenkins.create_view(name, config_xml)</code></dt>
 <dd> Create a new Jenkins view</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Name of Jenkins view, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>config_xml</code> &#8212; config file text, <code>str</code></dd>
@@ -468,8 +445,7 @@ Plugin:maven-plugin, Plugin:pam-auth]'
 <dd> Change configuration of existing Jenkins view. </dd>
 <p> To create a new view, see <code>Jenkins.create_view()</code>.</p>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>name</code> &#8212; Name of Jenkins view, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>config_xml</code> &#8212; New XML configuration, <code>str</code></dd>

@@ -16,19 +16,19 @@ description: "statvfs, fstatvfs – get filesystem statistics"
 <h2>DESCRIPTION</h2>
 <p> The function <code>statvfs</code>() returns information about a mounted filesystem. <i>path</i> is the pathname of any file within the mounted filesystem. <i>buf</i> is a pointer to a <i>statvfs</i> structure defined approximately as follows: </p>
 <p> struct statvfs {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned long&nbsp;<wbr>&nbsp;f_bsize;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Filesystem block size&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned long&nbsp;<wbr>&nbsp;f_frsize;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Fragment size&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fsblkcnt_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;f_blocks;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Size of fs in f_frsize units&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fsblkcnt_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;f_bfree;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of free blocks&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fsblkcnt_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;f_bavail;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of free blocks for<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unprivileged users&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fsfilcnt_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;f_files;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of inodes&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fsfilcnt_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;f_ffree;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of free inodes&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fsfilcnt_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;f_favail;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of free inodes for<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unprivileged users&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned long&nbsp;<wbr>&nbsp;f_fsid;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Filesystem ID&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned long&nbsp;<wbr>&nbsp;f_flag;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Mount flags&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned long&nbsp;<wbr>&nbsp;f_namemax;&nbsp;<wbr>&nbsp;/*&nbsp;Maximum filename length&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned long&nbsp;&nbsp;f_bsize;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Filesystem block size&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned long&nbsp;&nbsp;f_frsize;&nbsp;&nbsp;&nbsp;/*&nbsp;Fragment size&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;fsblkcnt_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f_blocks;&nbsp;&nbsp;&nbsp;/*&nbsp;Size of fs in f_frsize units&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;fsblkcnt_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f_bfree;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of free blocks&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;fsblkcnt_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f_bavail;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of free blocks for<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unprivileged users&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;fsfilcnt_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f_files;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of inodes&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;fsfilcnt_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f_ffree;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of free inodes&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;fsfilcnt_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f_favail;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of free inodes for<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unprivileged users&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned long&nbsp;&nbsp;f_fsid;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Filesystem ID&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned long&nbsp;&nbsp;f_flag;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Mount flags&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned long&nbsp;&nbsp;f_namemax;&nbsp;&nbsp;/*&nbsp;Maximum filename length&nbsp;*/ }; </p>
 <p> Here the types <i>fsblkcnt_t</i> and <i>fsfilcnt_t</i> are defined in <i>&lt;sys/types.h&gt;</i>. Both used to be <i>unsigned long</i>. </p>
 <p> The field <i>f_flag</i> is a bit mask indicating various options that were employed when mounting this filesystem. It contains zero or more of the following flags:</p>
 <dl>

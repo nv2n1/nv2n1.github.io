@@ -5,6 +5,7 @@ name: "mlx5dv_dr_domain_create"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_dr_domain_create/"
+description: "mlx5dv_dr_domain_create, mlx5dv_dr_domain_sync, mlx5dv_dr_domain_destroy - Manage flow domains mlx5dv_dr_table_create, mlx5dv_dr_table_destroy - Manage flow..."
 ---
 
 mlx5dv_dr_domain_create, mlx5dv_dr_domain_sync, mlx5dv_dr_domain_destroy - Manage flow domains 
@@ -34,8 +35,7 @@ mlx5dv_dr_domain_create, mlx5dv_dr_domain_sync, mlx5dv_dr_domain_destroy - Manag
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 struct mlx5dv_dr_domain *mlx5dv_dr_domain_create(
     struct ibv_context *ctx,

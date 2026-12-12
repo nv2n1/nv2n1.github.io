@@ -5,6 +5,7 @@ name: "freelocale"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-freelocale/"
+description: "newlocale, freelocale - create, modify, and free a locale object"
 ---
 
 newlocale, freelocale - create, modify, and free a locale object 
@@ -119,83 +120,83 @@ void freelocale(locale_t locobj);
  #define _XOPEN_SOURCE 700 #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;locale.h&gt; #include &lt;time.h&gt; 
 
  #define errExit(msg) do { perror(msg); exit(EXIT_FAILURE); \ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;while&nbsp;(0) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;while&nbsp;(0) 
 
  int main(int argc, char *argv[]) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char buf[100]; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time_t t; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size_t s; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct tm&nbsp;*tm; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;locale_t loc, nloc; 
+&nbsp;&nbsp;&nbsp;&nbsp;char buf[100]; 
+&nbsp;&nbsp;&nbsp;&nbsp;time_t t; 
+&nbsp;&nbsp;&nbsp;&nbsp;size_t s; 
+&nbsp;&nbsp;&nbsp;&nbsp;struct tm&nbsp;*tm; 
+&nbsp;&nbsp;&nbsp;&nbsp;locale_t loc, nloc; 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(argc&nbsp;&lt;&nbsp;2)&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s locale1&nbsp;[locale2]\n&quot;, argv[0]); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;&lt;&nbsp;2)&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s locale1&nbsp;[locale2]\n&quot;, argv[0]); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); 
+&nbsp;&nbsp;&nbsp;&nbsp;} 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Create a new locale object, taking the LC_NUMERIC settings 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;from the locale specified in argv[1]&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Create a new locale object, taking the LC_NUMERIC settings 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from the locale specified in argv[1]&nbsp;*/ 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;loc&nbsp;=&nbsp;newlocale(LC_NUMERIC_MASK, argv[1],&nbsp;(locale_t)&nbsp;0); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(loc&nbsp;==&nbsp;(locale_t)&nbsp;0) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;newlocale&quot;); 
+&nbsp;&nbsp;&nbsp;&nbsp;loc&nbsp;=&nbsp;newlocale(LC_NUMERIC_MASK, argv[1],&nbsp;(locale_t)&nbsp;0); 
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(loc&nbsp;==&nbsp;(locale_t)&nbsp;0) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;newlocale&quot;); 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;If a second command-line argument was specified, modify the 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;locale object to take the LC_TIME settings from the locale 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;specified in argv[2]. We assign the result of this newlocale() 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;call to&nbsp;'nloc'&nbsp;rather than&nbsp;'loc', since in some cases, we might 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;want to preserve&nbsp;'loc'&nbsp;if this call fails.&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;If a second command-line argument was specified, modify the 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;locale object to take the LC_TIME settings from the locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specified in argv[2]. We assign the result of this newlocale() 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call to&nbsp;'nloc'&nbsp;rather than&nbsp;'loc', since in some cases, we might 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;want to preserve&nbsp;'loc'&nbsp;if this call fails.&nbsp;*/ 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(argc&nbsp;&gt;&nbsp;2)&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nloc&nbsp;=&nbsp;newlocale(LC_TIME_MASK, argv[2], loc); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(nloc&nbsp;==&nbsp;(locale_t)&nbsp;0) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;newlocale&quot;); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;loc&nbsp;=&nbsp;nloc; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;&gt;&nbsp;2)&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nloc&nbsp;=&nbsp;newlocale(LC_TIME_MASK, argv[2], loc); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(nloc&nbsp;==&nbsp;(locale_t)&nbsp;0) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;newlocale&quot;); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;loc&nbsp;=&nbsp;nloc; 
+&nbsp;&nbsp;&nbsp;&nbsp;} 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Apply the newly created locale to this thread&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Apply the newly created locale to this thread&nbsp;*/ 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uselocale(loc); 
+&nbsp;&nbsp;&nbsp;&nbsp;uselocale(loc); 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Test effect of LC_NUMERIC&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Test effect of LC_NUMERIC&nbsp;*/ 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;%8.3f\n&quot;, 123456.789); 
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%8.3f\n&quot;, 123456.789); 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Test effect of LC_TIME&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Test effect of LC_TIME&nbsp;*/ 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;t&nbsp;=&nbsp;time(NULL); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tm&nbsp;=&nbsp;localtime(&amp;t); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(tm&nbsp;==&nbsp;NULL) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;time&quot;); 
+&nbsp;&nbsp;&nbsp;&nbsp;t&nbsp;=&nbsp;time(NULL); 
+&nbsp;&nbsp;&nbsp;&nbsp;tm&nbsp;=&nbsp;localtime(&amp;t); 
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(tm&nbsp;==&nbsp;NULL) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;time&quot;); 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;s&nbsp;=&nbsp;strftime(buf, sizeof(buf),&nbsp;&quot;%c&quot;, tm); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(s&nbsp;==&nbsp;0) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;strftime&quot;); 
+&nbsp;&nbsp;&nbsp;&nbsp;s&nbsp;=&nbsp;strftime(buf, sizeof(buf),&nbsp;&quot;%c&quot;, tm); 
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(s&nbsp;==&nbsp;0) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;strftime&quot;); 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;%s\n&quot;, buf); 
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%s\n&quot;, buf); 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Free the locale object&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Free the locale object&nbsp;*/ 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uselocale(LC_GLOBAL_HANDLE);&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;So&nbsp;'loc'&nbsp;is no longer in use&nbsp;*/ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;freelocale(loc); 
+&nbsp;&nbsp;&nbsp;&nbsp;uselocale(LC_GLOBAL_HANDLE);&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;So&nbsp;'loc'&nbsp;is no longer in use&nbsp;*/ 
+&nbsp;&nbsp;&nbsp;&nbsp;freelocale(loc); 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }
 
 <h2>SEE ALSO</h2>
 

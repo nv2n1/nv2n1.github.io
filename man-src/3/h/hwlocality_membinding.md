@@ -51,12 +51,10 @@ hwloc_alloc_membind_policy(topology, size, set,
 <p> Each hwloc memory binding function is available in two forms: one that takes a CPU set argument and another that takes a NUMA memory node set argument (see <code>Object Sets (hwloc_cpuset_t and hwloc_nodeset_t)</code> and <code>The bitmap API</code> for a discussion of CPU sets and NUMA memory node sets). The names of the latter form end with _nodeset. It is also possible to convert between CPU set and node set using <code>hwloc_cpuset_to_nodeset()</code> or <code>hwloc_cpuset_from_nodeset()</code>. </p>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> Some example codes are available under doc/examples/ in the source tree.</dd></dl>
+<dd> Some example codes are available under doc/examples/ in the source tree.</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> On some operating systems, memory binding affects the CPU binding; see <code>HWLOC_MEMBIND_NOCPUBIND</code></dd></dl>
+<dd> On some operating systems, memory binding affects the CPU binding; see <code>HWLOC_MEMBIND_NOCPUBIND</code></dd></dl>
 <h2>Enumeration Type Documentation</h2>
 <h3>enum <code>hwloc_membind_flags_t</code></h3>
 <p> Memory binding flags. These flags can be used to refine the binding policy. All flags can be logically OR&#8217;ed together with the exception of <code>HWLOC_MEMBIND_PROCESS</code> and <code>HWLOC_MEMBIND_THREAD</code>; these two flags are mutually exclusive. </p>
@@ -99,32 +97,27 @@ hwloc_alloc_membind_policy(topology, size, set,
 <p> Allocate some memory. This is equivalent to malloc(), except that it tries to allocate page-aligned memory from the OS. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The allocated memory should be freed with <code>hwloc_free()</code>.</dd></dl>
+<dd> The allocated memory should be freed with <code>hwloc_free()</code>.</dd></dl>
 <h3>void* hwloc_alloc_membind (<code>hwloc_topology_t</code> topology, size_t len, <code>hwloc_const_cpuset_t</code> cpuset, <code>hwloc_membind_policy_t</code> policy, int flags)</h3>
 <p> Allocate some memory on memory nodes near the given physical cpuset cpuset. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> NULL with errno set to ENOSYS if the action is not supported and <code>HWLOC_MEMBIND_STRICT</code> is given </dd>
+<dd> NULL with errno set to ENOSYS if the action is not supported and <code>HWLOC_MEMBIND_STRICT</code> is given </dd>
 <p> NULL with errno set to EXDEV if the binding cannot be enforced and <code>HWLOC_MEMBIND_STRICT</code> is given </p>
 <p> NULL with errno set to ENOMEM if the memory allocation failed even before trying to bind.</dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The allocated memory should be freed with <code>hwloc_free()</code>.</dd></dl>
+<dd> The allocated memory should be freed with <code>hwloc_free()</code>.</dd></dl>
 <h3>void* hwloc_alloc_membind_nodeset (<code>hwloc_topology_t</code> topology, size_t len, <code>hwloc_const_nodeset_t</code> nodeset, <code>hwloc_membind_policy_t</code> policy, int flags)</h3>
 <p> Allocate some memory on the given physical nodeset nodeset. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> NULL with errno set to ENOSYS if the action is not supported and <code>HWLOC_MEMBIND_STRICT</code> is given </dd>
+<dd> NULL with errno set to ENOSYS if the action is not supported and <code>HWLOC_MEMBIND_STRICT</code> is given </dd>
 <p> NULL with errno set to EXDEV if the binding cannot be enforced and <code>HWLOC_MEMBIND_STRICT</code> is given </p>
 <p> NULL with errno set to ENOMEM if the memory allocation failed even before trying to bind.</dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The allocated memory should be freed with <code>hwloc_free()</code>.</dd></dl>
+<dd> The allocated memory should be freed with <code>hwloc_free()</code>.</dd></dl>
 <h3>static void* hwloc_alloc_membind_policy (<code>hwloc_topology_t</code> topology, size_t len, <code>hwloc_const_cpuset_t</code> set, <code>hwloc_membind_policy_t</code> policy, int flags) [inline], [static]</h3>
 <p> Allocate some memory on the memory nodes near given cpuset cpuset. This is similar to <code>hwloc_alloc_membind_policy_nodeset()</code>, but for a given cpuset.</p>
 <h3>static void* hwloc_alloc_membind_policy_nodeset (<code>hwloc_topology_t</code> topology, size_t len, <code>hwloc_const_nodeset_t</code> nodeset, <code>hwloc_membind_policy_t</code> policy, int flags) [inline], [static]</h3>
@@ -166,8 +159,7 @@ hwloc_alloc_membind_policy(topology, size, set,
 <p> If any other flags are specified, -1 is returned and errno is set to EINVAL. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> hwloc_pid_t is pid_t on Unix platforms, and HANDLE on native Windows platforms.</dd></dl>
+<dd> hwloc_pid_t is pid_t on Unix platforms, and HANDLE on native Windows platforms.</dd></dl>
 <h3>int hwloc_get_proc_membind_nodeset (<code>hwloc_topology_t</code> topology, hwloc_pid_t pid, <code>hwloc_nodeset_t</code> nodeset, <code>hwloc_membind_policy_t</code> * policy, int flags)</h3>
 <p> Query the default memory binding policy and physical locality of the specified process. This function has two output parameters: nodeset and policy. The values returned in these parameters depend on both the flags passed in and the current memory binding policies and nodesets in the queried target. </p>
 <p> Passing the <code>HWLOC_MEMBIND_PROCESS</code> flag specifies that the query target is the current policies and nodesets for all the threads in the specified process. If <code>HWLOC_MEMBIND_PROCESS</code> is not specified (which is the most portable method), the process is assumed to be single threaded. This allows hwloc to use either process-based OS functions or thread-based OS functions, depending on which are available. </p>
@@ -177,57 +169,48 @@ hwloc_alloc_membind_policy(topology, size, set,
 <p> If any other flags are specified, -1 is returned and errno is set to EINVAL. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> hwloc_pid_t is pid_t on Unix platforms, and HANDLE on native Windows platforms.</dd></dl>
+<dd> hwloc_pid_t is pid_t on Unix platforms, and HANDLE on native Windows platforms.</dd></dl>
 <h3>int hwloc_set_area_membind (<code>hwloc_topology_t</code> topology, const void * addr, size_t len, <code>hwloc_const_cpuset_t</code> cpuset, <code>hwloc_membind_policy_t</code> policy, int flags)</h3>
 <p> Bind the already-allocated memory identified by (addr, len) to the NUMA node(s) near physical cpuset. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> -1 with errno set to ENOSYS if the action is not supported </dd>
+<dd> -1 with errno set to ENOSYS if the action is not supported </dd>
 <p> -1 with errno set to EXDEV if the binding cannot be enforced</dl>
 <h3>int hwloc_set_area_membind_nodeset (<code>hwloc_topology_t</code> topology, const void * addr, size_t len, <code>hwloc_const_nodeset_t</code> nodeset, <code>hwloc_membind_policy_t</code> policy, int flags)</h3>
 <p> Bind the already-allocated memory identified by (addr, len) to the NUMA node(s) in physical nodeset. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> -1 with errno set to ENOSYS if the action is not supported </dd>
+<dd> -1 with errno set to ENOSYS if the action is not supported </dd>
 <p> -1 with errno set to EXDEV if the binding cannot be enforced</dl>
 <h3>int hwloc_set_membind (<code>hwloc_topology_t</code> topology, <code>hwloc_const_cpuset_t</code> cpuset, <code>hwloc_membind_policy_t</code> policy, int flags)</h3>
 <p> Set the default memory binding policy of the current process or thread to prefer the NUMA node(s) near the specified physical cpuset. If neither <code>HWLOC_MEMBIND_PROCESS</code> nor <code>HWLOC_MEMBIND_THREAD</code> is specified, the current process is assumed to be single-threaded. This is the most portable form as it permits hwloc to use either process-based OS functions or thread-based OS functions, depending on which are available. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> -1 with errno set to ENOSYS if the action is not supported </dd>
+<dd> -1 with errno set to ENOSYS if the action is not supported </dd>
 <p> -1 with errno set to EXDEV if the binding cannot be enforced</dl>
 <h3>int hwloc_set_membind_nodeset (<code>hwloc_topology_t</code> topology, <code>hwloc_const_nodeset_t</code> nodeset, <code>hwloc_membind_policy_t</code> policy, int flags)</h3>
 <p> Set the default memory binding policy of the current process or thread to prefer the NUMA node(s) specified by physical nodeset. If neither <code>HWLOC_MEMBIND_PROCESS</code> nor <code>HWLOC_MEMBIND_THREAD</code> is specified, the current process is assumed to be single-threaded. This is the most portable form as it permits hwloc to use either process-based OS functions or thread-based OS functions, depending on which are available. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> -1 with errno set to ENOSYS if the action is not supported </dd>
+<dd> -1 with errno set to ENOSYS if the action is not supported </dd>
 <p> -1 with errno set to EXDEV if the binding cannot be enforced</dl>
 <h3>int hwloc_set_proc_membind (<code>hwloc_topology_t</code> topology, hwloc_pid_t pid, <code>hwloc_const_cpuset_t</code> cpuset, <code>hwloc_membind_policy_t</code> policy, int flags)</h3>
 <p> Set the default memory binding policy of the specified process to prefer the NUMA node(s) near the specified physical cpuset. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> -1 with errno set to ENOSYS if the action is not supported </dd>
+<dd> -1 with errno set to ENOSYS if the action is not supported </dd>
 <p> -1 with errno set to EXDEV if the binding cannot be enforced</dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> hwloc_pid_t is pid_t on Unix platforms, and HANDLE on native Windows platforms.</dd></dl>
+<dd> hwloc_pid_t is pid_t on Unix platforms, and HANDLE on native Windows platforms.</dd></dl>
 <h3>int hwloc_set_proc_membind_nodeset (<code>hwloc_topology_t</code> topology, hwloc_pid_t pid, <code>hwloc_const_nodeset_t</code> nodeset, <code>hwloc_membind_policy_t</code> policy, int flags)</h3>
 <p> Set the default memory binding policy of the specified process to prefer the NUMA node(s) specified by physical nodeset. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> -1 with errno set to ENOSYS if the action is not supported </dd>
+<dd> -1 with errno set to ENOSYS if the action is not supported </dd>
 <p> -1 with errno set to EXDEV if the binding cannot be enforced</dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> hwloc_pid_t is pid_t on Unix platforms, and HANDLE on native Windows platforms.</dd></dl>
+<dd> hwloc_pid_t is pid_t on Unix platforms, and HANDLE on native Windows platforms.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for Hardware Locality (hwloc) from the source code. </p>

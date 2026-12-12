@@ -4,6 +4,7 @@ name: "snd_ac97_update_power"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ac97_update_power/"
+description: "snd_ac97_update_power - update the powerdown register"
 ---
 
 snd_ac97_update_power - update the powerdown register
@@ -15,7 +16,7 @@ snd_ac97_update_power - update the powerdown register
 <h2>Arguments</h2>
 
 <i>ac97</i>
-<dl><dd></dd><dd>the codec instance</dd></dl>
+<dl><dd>the codec instance</dd></dl>
  
 
  <i>reg</i>

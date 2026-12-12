@@ -16,13 +16,13 @@ description: "gst-play-1.0 – Simple command line playback testing tool"
 <h2>OPTIONS</h2>
 <p> <i>gst-play-1.0</i> accepts the following options:</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help synopsis and available command line options</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version and exit</dd>
-<dt><code>&#8211;audiosink=SOMESINK</code></dt>
+<dt><code>--audiosink=SOMESINK</code></dt>
 <dd> Use SOMESINK as audio sink instead of autoaudiosink.</dd>
-<dt><code>&#8211;videosink=SOMESINK</code></dt>
+<dt><code>--videosink=SOMESINK</code></dt>
 <dd> Use SOMESINK as video sink instead of autovideosink.</dd>
 </dl>
 <h2>SEE ALSO</h2>

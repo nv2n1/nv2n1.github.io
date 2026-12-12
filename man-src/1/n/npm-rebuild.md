@@ -11,8 +11,7 @@ description: "npm-rebuild – Rebuild a package"
 <p> <code>npm-rebuild</code> &#8211; Rebuild a package </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm rebuild[[&lt;@scope&gt; / &lt;name&gt;]...] alias : npm rb
 </code></pre>

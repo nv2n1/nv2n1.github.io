@@ -4,6 +4,7 @@ name: "ncl_anotat"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_anotat/"
+description: "ANOTAT - Changes the values of certain primary control parameters, purportedly having to do with \"annotation\" of a graph."
 ---
 
 ANOTAT - Changes the values of certain primary control parameters, purportedly having to do with &quot;annotation&quot; of a graph. 
@@ -25,7 +26,7 @@ ANOTAT - Changes the values of certain primary control parameters, purportedly h
  See the discussion of 'SET.', in the autograph_params man page.
 </dd><dt>NDSH
 </dt><dd>(an input expression of type INTEGER), if zero, specifies that no change is to be made in the parameters which specify the dashed-line patterns to be used for curves.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If NDSH is non-zero, it specifies an integer value whose real equivalent is to be stored as the new value of 'DASH/ SELECTOR.' (which has the default value &quot;1.&quot;).
 </dd><dt>&bull;
 </dt><dd>If NDSH is negative, 'DASH/SELECTOR.' is set negative, forcing EZMY and EZMXY to use internally-defined &quot;alphabetic&quot; patterns for the MANY curves drawn (&quot;A&quot; for the first, &quot;B&quot; for the second, . . ., &quot;Z&quot; for the 26th, &quot;A&quot; for the 27th, etc.). The routines EZY and EZXY are unaffected.

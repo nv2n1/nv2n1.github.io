@@ -370,11 +370,10 @@ ffmpeg - re - i input - f mpegts amqp: //[[user]:[password]@]hostname[:port][/vh
 <dl>
 <dl>
 <dt><code>simple</code></dt>
-<dd>
-</dd><dt><code>main</code></dt>
+<dt><code>main</code></dt>
 <dd> This one is default.</dd>
 <dt><code>advanced</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -577,8 +576,7 @@ ffmpeg - re - i input - f mpegts amqp: //[[user]:[password]@]hostname[:port][/vh
 <dd> Use HTTP tunneling as lower transport protocol, which is useful for passing proxies.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Multiple lower transport protocols may be specified, in that case they are tried one at a time (if the setup of one fails, the next one is tried). For the muxer, only the <code>tcp</code> and <code>udp</code> options are supported.</dd></dl>
 <dt><code>rtsp_flags</code></dt>
 <dd> Set RTSP flags. </dd>
@@ -593,8 +591,7 @@ ffmpeg - re - i input - f mpegts amqp: //[[user]:[password]@]hostname[:port][/vh
 <dd> Try TCP for RTP transport first, if TCP is available as RTSP RTP transport.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>none</code>.</dd></dl>
 <dt><code>allowed_media_types</code></dt>
 <dd> Set media types to accept from the server. </dd>
@@ -602,15 +599,12 @@ ffmpeg - re - i input - f mpegts amqp: //[[user]:[password]@]hostname[:port][/vh
 <dl>
 <dl>
 <dt><code>video</code></dt>
-<dd>
-</dd><dt><code>audio</code></dt>
-<dd>
-</dd><dt><code>data</code></dt>
-<dd></dd></dl>
+<dt><code>audio</code></dt>
+<dt><code>data</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> By default it accepts all media types.</dd></dl>
 <dt><code>min_port</code></dt>
 <dd> Set minimum local UDP port. Default value is 5000.</dd>
@@ -801,26 +795,21 @@ sap: //[&lt;address&gt;][:&lt;port&gt;]
 <p> The accepted options are:</p>
 <dl>
 <dt><code>srtp_in_suite</code></dt>
-<dd>
-</dd><dt><code>srtp_out_suite</code></dt>
+<dt><code>srtp_out_suite</code></dt>
 <dd> Select input and output encoding suites. </dd>
 <p> Supported values:</p>
 <dl>
 <dl>
 <dt><code>AES_CM_128_HMAC_SHA1_80</code></dt>
-<dd>
-</dd><dt><code>SRTP_AES128_CM_HMAC_SHA1_80</code></dt>
-<dd>
-</dd><dt><code>AES_CM_128_HMAC_SHA1_32</code></dt>
-<dd>
-</dd><dt><code>SRTP_AES128_CM_HMAC_SHA1_32</code></dt>
-<dd></dd></dl>
+<dt><code>SRTP_AES128_CM_HMAC_SHA1_80</code></dt>
+<dt><code>AES_CM_128_HMAC_SHA1_32</code></dt>
+<dt><code>SRTP_AES128_CM_HMAC_SHA1_32</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>srtp_in_params</code></dt>
-<dd>
-</dd><dt><code>srtp_out_params</code></dt>
+<dt><code>srtp_out_params</code></dt>
 <dd> Set input and output encoding parameters, which are expressed by a base64-encoded representation of a binary block. The first 16 bytes of this binary block are used as master key, the following 14 bytes are used as master salt.</dd></dl>
 <h3>subfile</h3>
 <p> Virtually extract a segment of a file or another stream. The underlying stream must be seekable. </p>

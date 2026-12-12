@@ -4,6 +4,7 @@ name: "optiononlyusage"
 section: "3"
 letter: "o"
 url: "/docs/linux/man/3-optiononlyusage/"
+description: "optionOnlyUsage - Print usage text for just the options"
 ---
 
 optionOnlyUsage - Print usage text for just the options

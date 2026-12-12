@@ -10,27 +10,27 @@ description: "xcam – a graphical camera frontend for SANE"
 
 <p> xcam &#8211; a graphical camera frontend for SANE </p>
 <h2>SYNOPSIS</h2>
-<p> <code>xcam</code> [<code>&#8211;buffersize</code>|<code>-B</code>] [<code>&#8211;version</code>|<code>-V</code>] [<code>&#8211;help</code>|<code>-h</code>] </p>
+<p> <code>xcam</code> [<code>--buffersize</code>|<code>-B</code>] [<code>--version</code>|<code>-V</code>] [<code>--help</code>|<code>-h</code>] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>xcam</code> provides a graphical user-interface to control an image acquisition device such as a flatbed scanner or a camera. It allows scanning invidual images and can be invoked directly from the command-line. </p>
 <p> <code>xcam</code> acts as a stand-alone program that saves acquired images in a suitable PNM format (PBM for black-and-white images, PGM for grayscale images, and PPM for color images). </p>
 <p> <code>xcam</code> accesses image acquisition devices through the SANE (Scanner Access Now Easy) interface. The list of available devices depends on installed hardware and configuration. </p>
 <p> <code>xcam</code> presents a menu listing of all known and available devices. </p>
 <h2>OPTIONS</h2>
-<p> If the <code>&#8211;buffersize (-B)</code> option is given, <code>xcam </code> will use a 1024 kByte input buffer instead of the default 32 kByte. </p>
-<p> If the <code>&#8211;version (-V)</code> option is given, <code>xcam</code> will output its version number. </p>
-<p> The <code>&#8211;help (-h)</code> <code>xcam</code> flag prints a short summary of options. </p>
+<p> If the <code>--buffersize (-B)</code> option is given, <code>xcam </code> will use a 1024 kByte input buffer instead of the default 32 kByte. </p>
+<p> If the <code>--version (-V)</code> option is given, <code>xcam</code> will output its version number. </p>
+<p> The <code>--help (-h)</code> <code>xcam</code> flag prints a short summary of options. </p>
 <dl>
 <dt><code>SANE_DEBUG_XCAM</code></dt>
 <dd> This environment variable controls the debug level xscanimage. Higher debug levels increase the verbosity of the output. </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Value&nbsp;<wbr>&nbsp;<wbr>Descsription<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>print fatal errors<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>print errors<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>print warnings<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>3&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>print information messages<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>print everything </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Example:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SANE_DEBUG_XCAM=3 </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Value&nbsp;&nbsp;Descsription<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print fatal errors<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print errors<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print warnings<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print information messages<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print everything </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Example:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SANE_DEBUG_XCAM=3 </p>
 </dl>
 <h2>FILES</h2>
 <dl>

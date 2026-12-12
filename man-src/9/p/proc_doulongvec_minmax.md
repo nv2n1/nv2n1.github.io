@@ -13,8 +13,7 @@ description: "proc_doulongvec_minmax – read a vector of long integers with min
 <h2>Arguments</h2>
 <p><i>table</i></p>
 <dl>
-<dd>
-</dd><dd>the sysctl table</dd></dl>
+<dd>the sysctl table</dd></dl>
 <p> <i>write</i></p>
 <dl>
 <dd><code>TRUE</code> if this is a write to the sysctl file</dd></dl>

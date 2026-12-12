@@ -52,7 +52,7 @@ description: "Evas Output and Viewport Resizing Functions – Functions that set
 <pre> extern Evas *evas;
  Evas_Coord x, y, width, height;
  evas_output_viewport_get(evas, &amp;x, &amp;y, &amp;w, &amp;h);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>EAPI void evas_output_viewport_set (<code>Evas</code> * e, Evas_Coord x, Evas_Coord y, Evas_Coord w, Evas_Coord h)</h3>
 <p>Sets the output viewport of the given evas in evas units. </p>
 <p> The output viewport is the area of the evas that will be visible to the viewer. The viewport will be stretched to fit the output target of the evas when rendering is performed. </p>

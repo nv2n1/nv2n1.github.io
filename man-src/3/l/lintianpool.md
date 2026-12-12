@@ -24,8 +24,7 @@ description: "Lintian::Pool — Pool of processables"
 <dt>$pool-&gt;groups</dt>
 <dd>Returns a hash reference to the list of processable groups that are currently in the pool. The key is a unique identifier based on name and version.</dd>
 <dt>&quot;savedir&quot;</dt>
-<dd>
-</dd><dt>$pool-&gt;basedir</dt>
+<dt>$pool-&gt;basedir</dt>
 <dd>Returns the base directory for the pool. Most likely it&#8217;s a temporary directory.</dd>
 <dt>$pool-&gt;keep</dt>
 <dd>Returns or accepts a boolean value that indicates whether the lab should be removed when Lintian finishes. Used for debugging.</dd>

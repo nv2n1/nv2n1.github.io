@@ -4,6 +4,7 @@ name: "stdexponential_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexponential_distributionoperator/"
+description: "std::exponential_distribution<RealType>::operator() - std::exponential_distribution<RealType>::operator()"
 ---
 
 std::exponential_distribution&lt;RealType&gt;::operator() - std::exponential_distribution&lt;RealType&gt;::operator()

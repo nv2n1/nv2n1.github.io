@@ -56,31 +56,31 @@ hivexregedit-- merge[--prefix prefix][--encoding enc] hivefile[regfile] hivexreg
                                                                                                                                                                               $ hivexregedit&#8211; merge system.hive&#8211; prefix &#8216;HKEY_LOCAL_MACHINE\SYSTEM&#8217; additions.reg</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Enable debugging in the hivex library. This is useful for diagnosing bugs and also malformed hive files.</dd>
-<dt><code>&#8211;merge</code></dt>
+<dt><code>--merge</code></dt>
 <dd>
 hivexregedit&#8211; merge[&#8211;prefix prefix][&#8211;encoding enc] hivefile[regfile]</dd>
 <p> Merge <tt>&quot;regfile&quot;</tt> (a regedit-format text file) into the hive <tt>&quot;hivefile&quot;</tt>. If <tt>&quot;regfile&quot;</tt> is omitted, then the program reads from standard input. (Also you can give multiple input files). </p>
 <p> <tt>&quot;--prefix&quot;</tt> specifies the Windows Registry prefix. It is almost always necessary to use this when dealing with real hive files. </p>
 <p> <tt>&quot;--encoding&quot;</tt> specifies the encoding for unmarked strings in the input. It defaults to <tt>&quot;UTF-16LE&quot;</tt> which should work for recent versions of Windows. Another possibility is to use <tt>&quot;ASCII&quot;</tt>.</p>
-<dt><code>&#8211;export</code></dt>
+<dt><code>--export</code></dt>
 <dd>
 <pre><code>
 hivexregedit-- export[--prefix prefix] hivefile key &gt; regfile
 </code></pre>
 <p> <tt>&quot;key&quot;</tt> is a path within the hive <tt>&quot;hivefile&quot;</tt>. (The key should not contain any prefix and should be quoted to defend backslashes from the shell). The key is exported, recursively, to standard output in the textual regedit format. </p>
 <p> <tt>&quot;--prefix&quot;</tt> specifies the Windows Registry prefix. It is almost always necessary to use this when dealing with real hive files.</p>
-</dd><dt><code>&#8211;prefix</code> prefix</dt>
+</dd><dt><code>--prefix</code> prefix</dt>
 <dd> Hive files and Windows Registry key names are indirectly related. For example, inside the software hive, all keys are stored relative to <tt>&quot;HKEY_LOCAL_MACHINE\SOFTWARE&quot;</tt>. Thus <tt>&quot;HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft&quot;</tt> appears in the hive file as <tt>&quot;\Microsoft&quot;</tt>. </dd>
 <p> The hive format itself does not store this prefix, so you have to supply it based on outside knowledge. (<i><a href="/docs/linux/man/1-virt-win-reg/">virt-win-reg</a></i>(1), amongst other things, already knows about this). </p>
 <p> Usually it is sufficient to pass the parameter <tt>&quot;--prefix 'HKEY_LOCAL_MACHINE\SOFTWARE'&quot;</tt> or similar when doing merges and exports.</p>
-<dt><code>&#8211;encoding</code> UTF-16LE|ASCII</dt>
+<dt><code>--encoding</code> UTF-16LE|ASCII</dt>
 <dd> When merging (only), you may need to specify the encoding for strings to be used in the hive file. This is explained in detail in &#8220;ENCODING STRINGS&#8221; in <i>Win::Hivex::Regedit</i>(3). </dd>
 <p> The default is to use UTF-16LE, which should work with recent versions of Windows.</p>
-<dt><code>&#8211;unsafe-printable-strings</code></dt>
+<dt><code>--unsafe-printable-strings</code></dt>
 <dd> When exporting (only), assume strings are UTF-16LE and print them as strings instead of hex sequences. Remove the final zero codepoint from strings if present. </dd>
 <p> This is unsafe and does not preserve the fidelity of strings in the original hive for various reasons:</p>
 <dl>
@@ -93,8 +93,7 @@ hivexregedit-- export[--prefix prefix] hivefile key &gt; regfile
 <dd> Loses information about whether a zero codepoint followed the string in the hive or not.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This all happens because the hive itself contains no information about how strings are encoded (see &#8220;ENCODING STRINGS&#8221; in <i>Win::Hivex::Regedit</i>(3)). </p>
 <p> You should only use this option for quick hacking and debugging of the hive contents, and <i>never</i> use it if the output is going to be passed into another program or stored in another hive.</dd></dl>
 </dl>

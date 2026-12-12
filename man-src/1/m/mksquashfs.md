@@ -113,12 +113,9 @@ description: "mksquashfs – tool to create and append to squashfs filesystems"
 <h3>Compressors available and compressor specific options</h3>
 <dl>
 <dt>gzip (no options) (default)</dt>
-<dd>
-</dd><dt>lzo (no options)</dt>
-<dd>
-</dd><dt>xz</dt>
-<dd>
-</dd><dt>-Xbcj filter1,filter2,&#8230;,filterN</dt>
+<dt>lzo (no options)</dt>
+<dt>xz</dt>
+<dt>-Xbcj filter1,filter2,&#8230;,filterN</dt>
 <dd> Compress using filter1,filter2,&#8230;,filterN in turn (in addition to no filter), and choose the best compression. Available filters: x86, arm, armthumb, powerpc, sparc, ia64.</dd>
 <dt>-Xdict-size <i>DICT_SIZE</i></dt>
 <dd> Use <i>DICT_SIZE</i> as the XZ dictionary size. The dictionary size can be specified as a percentage of the block size, or as an absolute value. The dictionary size must be less than or equal to the block size and 8192 bytes or larger. It must also be storable in the xz header as either 2^n or as 2^n+2^(n+1). Example dict-sizes are 75%, 50%, 37.5%, 25%, or 32K, 16K, 8K etc. </dd>

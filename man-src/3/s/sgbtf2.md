@@ -5,6 +5,7 @@ name: "sgbtf2"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sgbtf2/"
+description: "sgbtf2(3) Linux manual page"
 ---
 
 sgbtf2.f - 
@@ -36,20 +37,18 @@ sgbtf2.f -
 
  <b>Purpose: </b>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <pre>
  SGBTF2 computes an LU factorization of a real m-by-n band matrix A
  using partial pivoting with row interchanges.
  This is the unblocked version of the algorithm, calling Level 2 BLAS.
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>M</i> 
+<dd> <i>M</i> 
  <pre>
           M is INTEGER
           The number of rows of the matrix A.  M &gt;= 0.
@@ -104,13 +103,12 @@ IPIV is INTEGER array, dimension(min(M, N))
                singular, and division by zero will occur if it is used
                to solve a system of equations.
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Author:</b>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee 
+<dd> Univ. of Tennessee 
  Univ. of California Berkeley 
  Univ. of Colorado Denver 
  NAG Ltd.</dd></dl>
@@ -118,14 +116,12 @@ IPIV is INTEGER array, dimension(min(M, N))
 
  <b>Date:</b>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
  
 
  <b>Further Details: </b>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <pre>
   The band storage scheme is illustrated by the following example, when
   M = N = 6, KL = 2, KU = 1:
@@ -141,7 +137,7 @@ IPIV is INTEGER array, dimension(min(M, N))
   elements of U, because of fill-in resulting from the row
   interchanges.
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  

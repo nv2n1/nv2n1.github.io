@@ -15,20 +15,16 @@ description: "zone2sqlite – Load BIND 9 zone file into SQLite database"
 <p> zone2sqlite parses DNS zone file and creates database for use with SQLite BIND SDB driver. </p>
 <p> <code>zone</code></p>
 <dl>
-<dt>
-</dt><dd> Zone origin, eg &quot;mydomain.net.&quot;</dd></dl>
+<dd> Zone origin, eg &quot;mydomain.net.&quot;</dd></dl>
 <p> <code>zonefile</code></p>
 <dl>
-<dt>
-</dt><dd> Master zone database file, eg. mydomain.net.zone</dd></dl>
+<dd> Master zone database file, eg. mydomain.net.zone</dd></dl>
 <p> <code>dbfile</code></p>
 <dl>
-<dt>
-</dt><dd> Name of SQLite database file</dd></dl>
+<dd> Name of SQLite database file</dd></dl>
 <p> <code>dbtable</code></p>
 <dl>
-<dt>
-</dt><dd> Name of table in database</dd></dl>
+<dd> Name of table in database</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> Exits with 0 on success or 1 on failure.</p>
 <h2>SEE ALSO</h2>

@@ -10,12 +10,11 @@ description: "grub-editenv – edit GRUB environment block"
 
 <p> grub-editenv &#8211; edit GRUB environment block </p>
 <h2>SYNOPSIS</h2>
-<p> <code>grub-editenv</code> [<i>,OPTION/</i>&#8230;] <i>,FILENAME COMMAND/</i></p>
+<p> <code>grub-editenv</code> [<i>OPTION</i>&#8230;] <i>FILENAME COMMAND</i></p>
 <h2>DESCRIPTION</h2>
 <p> Tool to edit environment block.</p>
 <dl>
-<dt>
-</dt><dd> Commands:</dd>
+<dd> Commands:</dd>
 <dt>create</dt>
 <dd> Create a blank environment block file.</dd>
 <dt>list</dt>
@@ -24,17 +23,16 @@ description: "grub-editenv – edit GRUB environment block"
 <dd> Set variables.</dd>
 <dt>unset [NAME &#8230;]</dt>
 <dd> Delete variables.</dd>
-<dt>
-</dt><dd> Options:</dd>
-<dt>-?, <code>&#8211;help</code></dt>
+<dd> Options:</dd>
+<dt>-?, <code>--help</code></dt>
 <dd> give this help list</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> give a short usage message</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> print verbose messages.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> print program version</dd></dl>
-<p> If FILENAME is `-&#8216;, the default value <i>,/boot/grub/grubenv/</i> is used. </p>
+<p> If FILENAME is `-&#8216;, the default value <i>/boot/grub/grubenv</i> is used. </p>
 <p> There is no `delete&#8217; command; if you want to delete the whole environment block, use `rm /boot/grub/grubenv&#8217;.</p>
 <h2>REPORTING BUGS</h2>
 <p> Report bugs to &lt;bug-grub [at] gnu.org&gt;.</p>
@@ -42,6 +40,5 @@ description: "grub-editenv – edit GRUB environment block"
 <p> <code><a href="/docs/linux/man/8-grub-reboot/">grub-reboot</a></code>(8), <code><a href="/docs/linux/man/8-grub-set-default/">grub-set-default</a></code>(8) </p>
 <p> The full documentation for <code>grub-editenv</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>grub-editenv</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info grub-editenv</code></dd></dl>
+<dd> <code>info grub-editenv</code></dd></dl>
 <p> should give you access to the complete manual. </p>

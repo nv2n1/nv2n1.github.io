@@ -24,23 +24,23 @@ description: "varnishncsa – Display Varnish logs in Apache / NCSA combined log
 <dd> Start processing log records at the head of the log instead of the tail.</dd>
 <dt><code>-D</code></dt>
 <dd> Daemonize.</dd>
-<dt><code>-F</code><i>&nbsp;<wbr>format</i></dt>
+<dt><code>-F</code><i>&nbsp;format</i></dt>
 <dd> Set the output log format string.</dd>
-<dt><code>-g</code><i>&nbsp;<wbr>&lt;request|vxid&gt;</i></dt>
+<dt><code>-g</code><i>&nbsp;&lt;request|vxid&gt;</i></dt>
 <dd> The grouping of the log records. The default is to group by vxid.</dd>
 <dt><code>-h</code></dt>
 <dd> Print program usage and exit</dd>
-<dt><code>-n</code><i>&nbsp;<wbr>name</i></dt>
+<dt><code>-n</code><i>&nbsp;name</i></dt>
 <dd> Specify the name of the varnishd instance to get logs from. If -n is not specified, the host name is used.</dd>
-<dt><code>-N</code><i>&nbsp;<wbr>filename</i></dt>
+<dt><code>-N</code><i>&nbsp;filename</i></dt>
 <dd> Specify the filename of a stale VSM instance. When using this option the abandonment checking is disabled.</dd>
-<dt><code>-P</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-P</code><i>&nbsp;file</i></dt>
 <dd> Write the process&#8217; PID to the specified file.</dd>
-<dt><code>-q</code><i>&nbsp;<wbr>query</i></dt>
+<dt><code>-q</code><i>&nbsp;query</i></dt>
 <dd> Specifies the VSL query to use.</dd>
 <dt><code>-V</code></dt>
 <dd> Print version information and exit.</dd>
-<dt><code>-w</code><i>&nbsp;<wbr>filename</i></dt>
+<dt><code>-w</code><i>&nbsp;filename</i></dt>
 <dd> Redirect output to file. The file will be overwritten unless the -a option was specified. If the application receives a SIGHUP the file will be reopened allowing the old one to be rotated away.</dd></dl>
 <h2>FORMAT</h2>
 <p> Specify the log format used. If no format is specified the default log format is used. </p>

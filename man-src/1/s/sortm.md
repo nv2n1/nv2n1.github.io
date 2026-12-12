@@ -22,8 +22,7 @@ description: "sortm – sort messages"
 <p> With <code>-textfield</code> <i>field</i>, if <code>-limit</code> <i>days</i> is specified, messages with the same textfields that are dated within `days&#8217; of each other appear together. Specifying <code>-nolimit</code> makes the limit infinity. With <code>-limit</code> <i>0</i>, the sort is instead simply textfield-major. </p>
 <p> For example, to order a folder by date-major, grouping messages with the same subject on the same date together, use: </p>
 <dl>
-<dt>
-</dt><dd> sortm -textfield subject +folder</dd></dl>
+<dd> sortm -textfield subject +folder</dd></dl>
 <p> <code>sortm</code> always issues a warning for each message that is missing a &#8220;Date:&#8221; field, has a &#8220;Date:&#8221; field that cannot be parsed, or has a format error in any header field. With the <code>-check</code> switch, <code>sortm</code> inhibits all modifications to the folder if there are any such messages, and exits with non-zero status. With the default of <code>-nocheck</code>, <code>sortm</code> sorts messages with a missing or invalid &#8220;Date:&#8221; field using their file modification times. </p>
 <p> When ordering messages based on their dates, if they have the same dates, their original message order is preserved.</p>
 <h2>FILES</h2>

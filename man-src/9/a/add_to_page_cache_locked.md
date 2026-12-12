@@ -4,6 +4,7 @@ name: "add_to_page_cache_locked"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-add_to_page_cache_locked/"
+description: "add_to_page_cache_locked - add a locked page to the pagecache"
 ---
 
 add_to_page_cache_locked - add a locked page to the pagecache
@@ -15,7 +16,7 @@ add_to_page_cache_locked - add a locked page to the pagecache
 <h2>Arguments</h2>
 
 <i>page</i>
-<dl><dd></dd><dd>page to add</dd></dl>
+<dl><dd>page to add</dd></dl>
  
 
  <i>mapping</i>

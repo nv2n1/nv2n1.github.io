@@ -5,6 +5,7 @@ name: "nvme-delete-ns"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-delete-ns/"
+description: "nvme-delete-ns - Send NVMe Namespace Management delete namespace command, return result."
 ---
 
 nvme-delete-ns - Send NVMe Namespace Management delete namespace command, return result. 
@@ -31,8 +32,7 @@ nvme-delete-ns - Send NVMe Namespace Management delete namespace command, return
 
  -n &lt;nsid&gt;, --namespace-id=&lt;nsid&gt;
 <dl>
-<dt>
-</dt><dd> The namespace identifier to delete.</dd></dl>
+<dd> The namespace identifier to delete.</dd></dl>
 
 <h2>EXAMPLES</h2>
 

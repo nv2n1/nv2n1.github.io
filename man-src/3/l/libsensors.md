@@ -81,30 +81,28 @@ void (*sensors_fatal_error)(const char *proc, const char *err);
 <h2>DATA STRUCTURES</h2>
 <p> Structure <code>sensors_feature</code> contains information related to a given feature of a specific chip: </p>
 <p> <code>typedef struct sensors_feature {<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>const char *name;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>int number;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>sensors_feature_type type;</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>const char *name;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>int number;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>sensors_feature_type type;</p>
 <p> } sensors_feature;</code> </p>
 <p> There are other members not documented here, which are only meant for libsensors internal use. </p>
 <p> Structure <code>sensors_subfeature</code> contains information related to a given subfeature of a specific chip feature: </p>
 <p> <code>typedef struct sensors_subfeature {<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>const char *name;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>int number;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>sensors_subfeature_type type;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>int mapping;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>unsigned int flags;</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>const char *name;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>int number;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>sensors_subfeature_type type;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>int mapping;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>unsigned int flags;</p>
 <p> } sensors_subfeature;</code> </p>
 <p> The flags field is a bitfield, its value is a combination of <code>SENSORS_MODE_R</code> (readable), <code>SENSORS_MODE_W</code> (writable) and <code>SENSORS_COMPUTE_MAPPING</code> (affected by the computation rules of the main feature). </p>
 <h2>FILES</h2>
 <p> <i>/etc/sensors3.conf</i><br/>
  <i>/etc/sensors.conf</i></p>
 <dl>
-<dt>
-</dt><dd> The system-wide <code><a href="/docs/linux/man/3-libsensors/">libsensors</a></code>(3) configuration file. /etc/sensors3.conf is tried first, and if it doesn&#8217;t exist, /etc/sensors.conf is used instead.</dd></dl>
+<dd> The system-wide <code><a href="/docs/linux/man/3-libsensors/">libsensors</a></code>(3) configuration file. /etc/sensors3.conf is tried first, and if it doesn&#8217;t exist, /etc/sensors.conf is used instead.</dd></dl>
 <p> <i>/etc/sensors.d</i></p>
 <dl>
-<dt>
-</dt><dd> A directory where you can put additional libsensors configuration files. Files found in this directory will be processed in alphabetical order after the default configuration file. Files with names that start with a dot are ignored.</dd></dl>
+<dd> A directory where you can put additional libsensors configuration files. Files found in this directory will be processed in alphabetical order after the default configuration file. Files with names that start with a dot are ignored.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/5-sensors-conf/">sensors.conf</a>(5) </p>
 <h2>AUTHOR</h2>

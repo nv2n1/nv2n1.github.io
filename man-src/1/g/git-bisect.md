@@ -16,8 +16,7 @@ description: "git-bisect – Use binary search to find the commit that introduce
 <h2>DESCRIPTION</h2>
 <p> The command takes various subcommands, and different options depending on the subcommand: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 git bisect start[--term - {new, bad} = &lt;term&gt; --term - {old, good} = &lt;term&gt;]
                 [--no - checkout][--first - parent][&lt;bad&gt;[&lt;good&gt;...]][--][&lt;paths&gt;...] git
@@ -31,8 +30,7 @@ git bisect start[--term - {new, bad} = &lt;term&gt; --term - {old, good} = &lt;t
 <h3>Basic bisect commands: start, bad, good</h3>
 <p> As an example, suppose you are trying to find the commit that broke a feature that was known to work in version <code>v2.6.13-rc2</code> of your project. You start a bisect session as follows: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect start
 $ git bisect bad                 # Current version is bad
@@ -41,32 +39,28 @@ $ git bisect good v2.6.13-rc2    # v2.6.13-rc2 is known to be good
 </dd></dl>
 <p> Once you have specified at least one bad and one good commit, <code>git bisect</code> selects a commit in the middle of that range of history, checks it out, and outputs something similar to the following: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Bisecting: 675 revisions left to test after this (roughly 10 steps)
 </pre>
 </dd></dl>
 <p> You should now compile the checked-out version and test it. If that version works correctly, type </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect good
 </pre>
 </dd></dl>
 <p> If that version is broken, type </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect bad
 </pre>
 </dd></dl>
 <p> Then <code>git bisect</code> will respond with something like </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Bisecting: 337 revisions left to test after this (roughly 9 steps)
 </pre>
@@ -76,8 +70,7 @@ Bisecting: 337 revisions left to test after this (roughly 9 steps)
 <h3>Bisect reset</h3>
 <p> After a bisect session, to clean up the bisection state and return to the original HEAD, issue the following command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect reset
 </pre>
@@ -85,8 +78,7 @@ $ git bisect reset
 <p> By default, this will return your tree to the commit that was checked out before <code>git bisect start</code>. (A new <code>git bisect start</code> will also do that, as it cleans up the old bisection state.) </p>
 <p> With an optional argument, you can return to a different commit instead: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect reset &lt;commit&gt;
 </pre>
@@ -98,16 +90,14 @@ $ git bisect reset &lt;commit&gt;
 <p> In this more general usage, you provide <code>git bisect</code> with a &quot;new&quot; commit that has some property and an &quot;old&quot; commit that doesn&#8217;t have that property. Each time <code>git bisect</code> checks out a commit, you test if that commit has the property. If it does, mark the commit as &quot;new&quot;; otherwise, mark it as &quot;old&quot;. When the bisection is done, <code>git bisect</code> will report which commit introduced the property. </p>
 <p> To use &quot;old&quot; and &quot;new&quot; instead of &quot;good&quot; and bad, you must run <code>git bisect start</code> without commits as argument and then run the following commands to add the commits: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 git bisect old [&lt;rev&gt;]
 </pre>
 </dd></dl>
 <p> to indicate that a commit was before the sought change, or </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 git bisect new [&lt;rev&gt;...]
 </pre>
@@ -115,33 +105,29 @@ git bisect new [&lt;rev&gt;...]
 <p> to indicate that it was after. </p>
 <p> To get a reminder of the currently used terms, use </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 git bisect terms
 </pre>
 </dd></dl>
-<p> You can get just the old (respectively new) term with <code>git bisect terms &#8211;term-old</code> or <code>git bisect terms &#8211;term-good</code>. </p>
+<p> You can get just the old (respectively new) term with <code>git bisect terms --term-old</code> or <code>git bisect terms --term-good</code>. </p>
 <p> If you would like to use your own terms instead of &quot;bad&quot;/&quot;good&quot; or &quot;new&quot;/&quot;old&quot;, you can choose any names you like (except existing bisect subcommands like <code>reset</code>, <code>start</code>, &#8230;) by starting the bisection using </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 git bisect start --term-old &lt;term-old&gt; --term-new &lt;term-new&gt;
 </pre>
 </dd></dl>
 <p> For example, if you are looking for a commit that introduced a performance regression, you might use </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 git bisect start --term-old fast --term-new slow
 </pre>
 </dd></dl>
 <p> Or if you are looking for the commit that fixed a bug, you might use </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 git bisect start --term-new fixed --term-old broken
 </pre>
@@ -150,16 +136,14 @@ git bisect start --term-new fixed --term-old broken
 <h3>Bisect visualize/view</h3>
 <p> To see the currently remaining suspects in <i>gitk</i>, issue the following command during the bisection process (the subcommand <code>view</code> can be used as an alternative to <code>visualize</code>): </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect visualize
 </pre>
 </dd></dl>
-<p> If the <code>DISPLAY</code> environment variable is not set, <i>git log</i> is used instead. You can also give command-line options such as <code>-p</code> and <code>&#8211;stat</code>. </p>
+<p> If the <code>DISPLAY</code> environment variable is not set, <i>git log</i> is used instead. You can also give command-line options such as <code>-p</code> and <code>--stat</code>. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect visualize --stat
 </pre>
@@ -167,16 +151,14 @@ $ git bisect visualize --stat
 <h3>Bisect log and bisect replay</h3>
 <p> After having marked revisions as good or bad, issue the following command to show what has been done so far: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect log
 </pre>
 </dd></dl>
 <p> If you discover that you made a mistake in specifying the status of a revision, you can save the output of this command to a file, edit it to remove the incorrect entries, and then issue the following commands to return to a corrected state: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect reset
 $ git bisect replay that-file
@@ -186,8 +168,7 @@ $ git bisect replay that-file
 <p> If, in the middle of a bisect session, you know that the suggested revision is not a good one to test (e.g. it fails to build and you know that the failure does not have anything to do with the bug you are chasing), you can manually select a nearby commit and test that one instead. </p>
 <p> For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect good/bad                   # previous round was good or bad.
 Bisecting: 337 revisions left to test after this (roughly 9 steps)
@@ -200,8 +181,7 @@ $ git reset --hard HEAD~3               # try 3 revisions before what
 <h3>Bisect skip</h3>
 <p> Instead of choosing a nearby commit by yourself, you can ask Git to do it for you by issuing the command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect skip                 # Current version cannot be tested
 </pre>
@@ -209,8 +189,7 @@ $ git bisect skip                 # Current version cannot be tested
 <p> However, if you skip a commit adjacent to the one you are looking for, Git will be unable to tell exactly which of those commits was the first bad one. </p>
 <p> You can also skip a range of commits, instead of just one commit, using range notation. For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect skip v2.5..v2.6
 </pre>
@@ -218,8 +197,7 @@ $ git bisect skip v2.5..v2.6
 <p> This tells the bisect process that no commit after <code>v2.5</code>, up to and including <code>v2.6</code>, should be tested. </p>
 <p> Note that if you also want to skip the first commit of the range you would issue the command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect skip v2.5 v2.5..v2.6
 </pre>
@@ -228,16 +206,14 @@ $ git bisect skip v2.5 v2.5..v2.6
 <h3>Cutting down bisection by giving more parameters to bisect start</h3>
 <p> You can further cut down the number of trials, if you know what part of the tree is involved in the problem you are tracking down, by specifying path parameters when issuing the <code>bisect start</code> command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect start -- arch/i386 include/asm-i386
 </pre>
 </dd></dl>
 <p> If you know beforehand more than one good commit, you can narrow the bisect space down by specifying all of the good commits immediately after the bad commit when issuing the <code>bisect start</code> command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect start v2.6.20-rc6 v2.6.20-rc4 v2.6.20-rc1 --
                    # v2.6.20-rc6 is bad
@@ -247,8 +223,7 @@ $ git bisect start v2.6.20-rc6 v2.6.20-rc4 v2.6.20-rc1 --
 <h3>Bisect run</h3>
 <p> If you have a script that can tell if the current source code is good or bad, you can bisect by issuing the command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect run my_script arguments
 </pre>
@@ -261,23 +236,19 @@ $ git bisect run my_script arguments
 <h2>OPTIONS</h2>
 <p> &#8211;no-checkout</p>
 <dl>
-<dt>
-</dt><dd> Do not checkout the new working tree at each iteration of the bisection process. Instead just update a special reference named <code>BISECT_HEAD</code> to make it point to the commit that should be tested. </dd>
+<dd> Do not checkout the new working tree at each iteration of the bisection process. Instead just update a special reference named <code>BISECT_HEAD</code> to make it point to the commit that should be tested. </dd>
 <p> This option may be useful when the test you would perform in each step does not require a checked out tree. </p>
-<p> If the repository is bare, <code>&#8211;no-checkout</code> is assumed.</dl>
+<p> If the repository is bare, <code>--no-checkout</code> is assumed.</dl>
 <p> &#8211;first-parent</p>
 <dl>
-<dt>
-</dt><dd> Follow only the first parent commit upon seeing a merge commit. </dd>
+<dd> Follow only the first parent commit upon seeing a merge commit. </dd>
 <p> In detecting regressions introduced through the merging of a branch, the merge commit will be identified as introduction of the bug and its ancestors will be ignored. </p>
 <p> This option is particularly useful in avoiding false positives when a merged branch contained broken or non-buildable commits, but the merge itself was OK.</dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd> &bull; Automatically bisect a broken build between v1.2 and HEAD: </dd>
+<dd> &bull; Automatically bisect a broken build between v1.2 and HEAD: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect start HEAD v1.2 --      # HEAD is bad, v1.2 is good
 $ git bisect run make                # &quot;make&quot; builds the app
@@ -286,11 +257,9 @@ $ git bisect reset                   # quit the bisect session
 </dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> &bull; Automatically bisect a test failure between origin and HEAD: </dd>
+<dd> &bull; Automatically bisect a test failure between origin and HEAD: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect start HEAD origin --    # HEAD is bad, origin is good
 $ git bisect run make test           # &quot;make test&quot; builds and tests
@@ -299,11 +268,9 @@ $ git bisect reset                   # quit the bisect session
 </dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> &bull; Automatically bisect a broken test case: </dd>
+<dd> &bull; Automatically bisect a broken test case: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ cat ~/test.sh
 #!/bin/sh
@@ -317,11 +284,9 @@ $ git bisect reset                   # quit the bisect session
 <p> Here we use a <code>test.sh</code> custom script. In this script, if <code>make</code> fails, we skip the current commit. <code>check_test_case.sh</code> should <code>exit 0</code> if the test case passes, and <code>exit 1</code> otherwise. </p>
 <p> It is safer if both <code>test.sh</code> and <code>check_test_case.sh</code> are outside the repository to prevent interactions between the bisect, make and test processes and the scripts.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; Automatically bisect with temporary modifications (hot-fix): </dd>
+<dd> &bull; Automatically bisect with temporary modifications (hot-fix): </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 $ cat ~ / test.sh<br/>
 #!/ bin / sh<br/>
 #tweak the working tree by merging the hot &#8211; fix branch<br/>
@@ -341,11 +306,9 @@ $ cat ~ / test.sh<br/>
 </dd></dl>
 <p> This applies modifications from a hot-fix branch before each test run, e.g. in case your build or test environment changed so that older revisions may need a fix which newer ones have already. (Make sure the hot-fix branch is based off a commit which is contained in all revisions which you are bisecting, so that the merge does not pull in too much, or use <code>git cherry-pick</code> instead of <code>git merge</code>.)</dl>
 <dl>
-<dt>
-</dt><dd> &bull; Automatically bisect a broken test case: </dd>
+<dd> &bull; Automatically bisect a broken test case: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect start HEAD HEAD~10 --   # culprit is among the last 10
 $ git bisect run sh -c &quot;make || exit 125; ~/check_test_case.sh&quot;
@@ -354,11 +317,9 @@ $ git bisect reset                   # quit the bisect session
 </dd></dl>
 <p> This shows that you can do without a run script if you write the test on a single line.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; Locate a good region of the object graph in a damaged repository </dd>
+<dd> &bull; Locate a good region of the object graph in a damaged repository </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ git bisect start HEAD &lt;known-good-commit&gt; [ &lt;boundary-commit&gt; ... ] --no-checkout
 $ git bisect run sh -c '
@@ -373,11 +334,9 @@ $ git bisect reset                   # quit the bisect session
 </dd></dl>
 <p> In this case, when <i>git bisect run</i> finishes, bisect/bad will refer to a commit that has at least one parent whose reachable graph is fully traversable in the sense required by <i>git pack objects</i>.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; Look for a fix instead of a regression in the code </dd>
+<dd> &bull; Look for a fix instead of a regression in the code </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect start
 $ git bisect new HEAD    # current commit is marked as new
@@ -386,8 +345,7 @@ $ git bisect old HEAD~10 # the tenth commit from now is marked as old
 </dd></dl>
 <p> or:</dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git bisect start --term-old broken --term-new fixed
 $ git bisect fixed
@@ -405,6 +363,5 @@ $ git bisect broken HEAD~10
 <dt> 1.</dt>
 <dd> Fighting regressions with git bisect</dd>
 <dl>
-<dt>
-</dt><dd> file:///usr/share/doc/git/html/git-bisect-lk2009.html</dd></dl>
+<dd> file:///usr/share/doc/git/html/git-bisect-lk2009.html</dd></dl>
 </dl>

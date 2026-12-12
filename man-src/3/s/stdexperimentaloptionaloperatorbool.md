@@ -4,6 +4,7 @@ name: "stdexperimentaloptionaloperatorbool"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentaloptionaloperatorbool/"
+description: "std::experimental::optional<T>::operatorbool - std::experimental::optional<T>::operatorbool"
 ---
 
 std::experimental::optional&lt;T&gt;::operatorbool - std::experimental::optional&lt;T&gt;::operatorbool

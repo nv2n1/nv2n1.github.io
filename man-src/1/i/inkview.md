@@ -20,19 +20,19 @@ description: "Inkview – an SVG viewer and slideshow program."
 <p> You can also launch Inkview without any command-line arguments, which will bring up a file chooser that allows to select files and folders via a graphical user interface.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Show help options</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print Inkview version and build date (this is usually matches the Inkscape version).</dd>
-<dt><code>-f</code>, <code>&#8211;fullscreen</code></dt>
+<dt><code>-f</code>, <code>--fullscreen</code></dt>
 <dd> Launch Inkview in fullscreen mode.</dd>
-<dt><code>-r</code>, <code>&#8211;recursive</code></dt>
+<dt><code>-r</code>, <code>--recursive</code></dt>
 <dd> Search folders specified on the command line recursively for SVG files. This means all SVG files in all subfolders of the specified folder will be opened.</dd>
-<dt><code>-t</code>, <code>&#8211;timer=NUMBER</code></dt>
+<dt><code>-t</code>, <code>--timer=NUMBER</code></dt>
 <dd> Change to the next image every NUMBER seconds</dd>
-<dt><code>-s</code>, <code>&#8211;scale=NUMBER</code></dt>
+<dt><code>-s</code>, <code>--scale=NUMBER</code></dt>
 <dd> Show image scaled by a factor of NUMBER instead of using the file&#8217;s native size.</dd>
-<dt><code>-p</code>, <code>&#8211;preload</code></dt>
+<dt><code>-p</code>, <code>--preload</code></dt>
 <dd> Preloads all SVG files. Inkview still needs to render images upon showing, however this option ensures all SVG files are already parsed and loaded into memory. This option can also be used to verify if all files can be opened properly, without having to cycle through all files manually.</dd></dl>
 <h2>KEYBINDINGS</h2>
 <dl>

@@ -12,7 +12,7 @@ description: "openais.conf – openais executive configuration file"
 <p>/etc/ais/openais.conf </p>
 <h2>Description</h2>
 <p>The openais.conf instructs the openais executive about various parameters needed to control the openais executive. The configuration file consists of bracketed top level directives. The possible directive choices are <i>totem { } , logging { } , event { } , and amf { }.</i><br/>
-&nbsp;<wbr>These directives are described below.</p>
+&nbsp;These directives are described below.</p>
 <dl>
 <dt>totem { }</dt>
 <dd>This top level directive contains configuration options for the totem protocol.</dd>
@@ -83,10 +83,8 @@ description: "openais.conf – openais executive configuration file"
 <dd>This specifies the time in milliseconds to increment the problem counter for the redundant ring protocol after not having received a token from all rings for a particular processor. This value will automatically be calculated from the token timeout and problem_count_threshold but may be overridden. It is not recommended to override this value without guidance from the openais community. The default is 47 milliseconds.  Within the <code>logging</code> directive, there are seven configuration options which are all optional:</dd>
 <dl>
 <dt>to_stderr</dt>
-<dd>
-</dd><dt>to_file</dt>
-<dd>
-</dd><dt>to_syslog</dt>
+<dt>to_file</dt>
+<dt>to_syslog</dt>
 <dd>These specify the destination of logging output. Any combination of these options may be specified. Valid options are <code>yes</code> and <code>no.</code> The default is syslog and stderr.</dd>
 <dt>logfile</dt>
 <dd>If the <code>to_file</code> directive is set to <code>yes</code> , this option specifies the pathname of the log file. No default.</dd>

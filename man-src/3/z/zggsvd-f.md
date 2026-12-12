@@ -77,7 +77,7 @@ description: "zggsvd.f –"
  form by taking the nonsingular matrix X as
  X = Q*( I 0 )
  ( 0 inv(R) )</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOBU</i> </dd>
@@ -183,7 +183,7 @@ description: "zggsvd.f –"
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.
  &gt; 0: if INFO = 1, the Jacobi-type procedure failed to
  converge. For further details, see subroutine ZTGSJA.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl>
 <dd>
@@ -195,7 +195,7 @@ description: "zggsvd.f –"
  TOLB = MAX(P,N)*norm(B)*MAZHEPS.
  The size of TOLA and TOLB may affect the size of backward
  errors of the decomposition.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

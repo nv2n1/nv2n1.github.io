@@ -24,57 +24,57 @@ description: "sdparm – access SCSI modes pages; read VPD pages; send simple SC
 <h2>Options</h2>
 <p>Mandatory arguments to long options are mandatory for short options as well. If an option takes a numeric argument then that argument is assumed to be decimal unless otherwise indicated (e.g. with a leading &quot;0x&quot; or a trailing &quot;h&quot;). The options are in alphabetical order, based on the long option name.</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
+<dt><code>-a</code>, <code>--all</code></dt>
 <dd>output all recognized fields for the device type (e.g. disk) of the <i>DEVICE</i>. Without this option (or the <i>&#8211;page=PG[,SPG]</i> option) the default action is to output a relatively small number of commonly used fields from different pages. When a specific (mode) page number is given with the <i>&#8211;page=PG[,SPG]</i> option then all the fields of that page are output (irrespective of the setting of this option). For this option&#8217;s action when used with the <i>&#8211;enumerate</i> option see the ENUMERATE section below.</dd>
-<dt><code>-c</code>, <code>&#8211;clear</code>=<i>STR</i></dt>
+<dt><code>-c</code>, <code>--clear</code>=<i>STR</i></dt>
 <dd>In its simplest form <i>STR</i> contains a field acronym_name or a field numerical descriptor. In the absence of an explicit value argument (e.g. &#8216;&#8211;clear=WCE=1&#8217;), the field has its value cleared to zero. See the PARAMETERS section below.</dd>
-<dt><code>-C</code>, <code>&#8211;command</code>=<i>CMD</i></dt>
+<dt><code>-C</code>, <code>--command</code>=<i>CMD</i></dt>
 <dd>Perform given <i>CMD</i>. See section below on COMMANDS. To enumerate supported commands use &#8216;-e -C x&#8217; (using any CMD name, valid or otherwise).</dd>
-<dt><code>-B</code>, <code>&#8211;dbd</code></dt>
+<dt><code>-B</code>, <code>--dbd</code></dt>
 <dd>disable block descriptors. This is a bit in MODE SENSE cdbs that rarely needs to be set. One known case is a MODE SENSE 6 issued to a Reduced Block Commands (RBC) device where the RBC standard says it shall be set.</dd>
-<dt><code>-D</code>, <code>&#8211;defaults</code></dt>
+<dt><code>-D</code>, <code>--defaults</code></dt>
 <dd>sets the given mode page to its default values. Requires the <i>&#8211;page=PG[,SPG]</i> option to be given to specify the mode page. To make the default mode page values also the saved mode page values, use the <i>&#8211;save</i> option as well.</dd>
-<dt><code>-d</code>, <code>&#8211;dummy</code></dt>
+<dt><code>-d</code>, <code>--dummy</code></dt>
 <dd>when set inhibits changes being placed in the <i>DEVICE</i>&#8216;s mode page. Instead the mode data that would have been sent to a MODE SELECT command, is output in ASCII hex to the console. This option is mainly for testing.</dd>
-<dt><code>-e</code>, <code>&#8211;enumerate</code></dt>
+<dt><code>-e</code>, <code>--enumerate</code></dt>
 <dd>lists out descriptive information about the pages and fields known to this utility. Ignores the <i>DEVICE</i> argument and other options apart from the <i>&#8211;all</i>, <i>&#8211;inquiry</i>, <i>&#8211;long</i>, <i>&#8211;page=PG[,SPG]</i>, <i>&#8211;transport=TN</i> and <i>&#8211;vendor=VN</i>. If <i>&#8211;enumerate</i> is given without other options then the known (generic) mode pages are listed. See the ENUMERATE section below.</dd>
-<dt><code>-f</code>, <code>&#8211;flexible</code></dt>
+<dt><code>-f</code>, <code>--flexible</code></dt>
 <dd>Some devices, bridges and/or drivers attempt crude transformations between mode sense 6 and 10 byte commands without correctly rebuilding the response. This will cause the response to be mis-interpreted (usually with an error saying the response is malformed). With this option, the length of the response is checked, and if it looks wrong, various corrections are attempted. This option will also allow mode pages that don&#8217;t belong to the current device&#8217;s peripheral type to be listed.</dd>
-<dt><code>-g</code>, <code>&#8211;get</code>=<i>STR</i></dt>
+<dt><code>-g</code>, <code>--get</code>=<i>STR</i></dt>
 <dd>In its simplest form <i>STR</i> contains a field acronym_name or a field numerical descriptor. The field is fetched from mode page. See the PARAMETERS section below. The <i>&#8211;long</i> and <i>&#8211;hex</i> options effect the output format. Also if a value of &quot;1&quot; is given (e.g. &#8216;&#8211;get=WCE=1&#8217;) only the current value is output (i.e. not the change mask, the default value and the saved value).</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>output the usage message then exit.</dd>
-<dt><code>-H</code>, <code>&#8211;hex</code></dt>
+<dt><code>-H</code>, <code>--hex</code></dt>
 <dd>rather than trying to decode mode (or VPD) pages, print them out in hex. When used with the <i>&#8211;get=STR</i> option the corresponding current, changeable, default and saved values are output in hex, prefixed by &quot;0x&quot; and space separated. If a value of &quot;1&quot; is given with the <i>&#8211;get=STR</i> option (e.g. &#8216;&#8211;get=WCE=1&#8217;) then only the current value is output in hex, prefixed by &quot;0x&quot;. If a value of &quot;2&quot; is given with the <i>&#8211;get=STR</i> option then only the current value is output as a (signed) integer. This option can be used multiple times (e.g. &#8216;-HH&#8217;). Useful with the ATA Information VPD page which usually outputs its IDENTIFY (PACKET) DEVICE response in 16 bit hex words; with &#8216;-HH&#8217; outputs that response in hex bytes; with &#8216;-HHH&#8217; outputs the same response in a format suitable for &#8216;hdparm &#8211;Istdin&#8217; to decode.</dd>
-<dt><code>-i</code>, <code>&#8211;inquiry</code></dt>
+<dt><code>-i</code>, <code>--inquiry</code></dt>
 <dd>output INQUIRY VPD pages. In the absence of this option the default action is to output mode pages. If the <i>&#8211;inquiry</i> option is given without the <i>&#8211;page=PG[,SPG]</i> option then the device identification VPD page (0x83) is decoded and output. If this option and the <i>&#8211;all</i> option are given then the supported VPD pages page (0x0) is decoded and output.</dd>
-<dt><code>-l</code>, <code>&#8211;long</code></dt>
+<dt><code>-l</code>, <code>--long</code></dt>
 <dd>output extra information. In the case of mode page fields a description (with units if applicable) is output to the right. If used twice, then for some fields more information about its values is given on one or more following lines, each prefixed by a tab character. For usage with <i>&#8211;enumerate</i> see the ENUMERATE section below.</dd>
-<dt><code>-n</code>, <code>&#8211;num-desc</code></dt>
+<dt><code>-n</code>, <code>--num-desc</code></dt>
 <dd>for a mode page that can have descriptors, the number of descriptors for the given page on the <i>DEVICE</i> is output. Otherwise 0 is output.</dd>
-<dt><code>-p</code>, <code>&#8211;page</code>=<i>PG[,SPG]</i></dt>
+<dt><code>-p</code>, <code>--page</code>=<i>PG[,SPG]</i></dt>
 <dd>supply the page number (<i>PG</i>) and optionally the sub page number (<i>SPG</i>) of the mode (or VPD) page to fetch. These numbers are interpreted as decimal unless prefixed with &quot;0x&quot; or a trailing. Sub page numbers are only valid for mode pages (not VPD pages). Alternatively an abbreviation for a page can be given (see next entry).</dd>
-<dt><code>-p</code>, <code>&#8211;page</code>=<i>STR</i></dt>
+<dt><code>-p</code>, <code>--page</code>=<i>STR</i></dt>
 <dd>a two or three letter abbreviation for a page can be given. Known mode page abbreviations are checked first followed by known VPD page abbreviations. For example &#8216;&#8211;page=ca&#8217; matches the caching mode page. If no match is found then an error is issued and a list of possibilities in the current context is given (so &#8216;-p x&#8217; can be quite useful). If the <i>STR</i> matches a known VPD page abbreviation then the <i>&#8211;inquiry</i> option is assumed. For usage with <i>&#8211;enumerate</i> see the ENUMERATE section below.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd>suppress output of device name followed by the vendor, product and revision strings fetched from an INQUIRY response. Without this option such a line is typically the first line output by sdparm. Reduces output from the device identification VPD page, typically to one line (or none) for each of di_lu, di_port, di_target and di_asis.</dd>
-<dt><code>-r</code>, <code>&#8211;readonly</code></dt>
+<dt><code>-r</code>, <code>--readonly</code></dt>
 <dd>override other logic to open <i>DEVICE</i> in read-only mode. The default setting of the open read-only/read-write mode depends on the operation requested (e.g. a <i>&#8211;set=STR</i> operation by default will try a read-write mode open on <i>DEVICE</i>). This option may be useful if a command is being sent to an ATA disk via a SCSI command set. For example in Linux &#8216;-C stop&#8217; may require this option to stop an ATA disk being restarted immediately.</dd>
-<dt><code>-S</code>, <code>&#8211;save</code></dt>
+<dt><code>-S</code>, <code>--save</code></dt>
 <dd>when a mode page is being modified (by using the <i>&#8211;clear=STR</i> and/or <i>&#8211;set=STR</i> options) then the default action is to modify only the current values mode page. When this option is given then the corresponding value(s) in the saved values mode page is also changed. The next time the device is power cycled (or reset) the saved values mode page becomes (i.e. is copied to) the current values mode page. See NOTES section below.</dd>
-<dt><code>-s</code>, <code>&#8211;set</code>=<i>STR</i></dt>
+<dt><code>-s</code>, <code>--set</code>=<i>STR</i></dt>
 <dd>in its simplest form <i>STR</i> contains a field acronym_name or a field numerical descriptor. In the absence of an explicit value, each acronym_name has its value set to (all) ones. This means a 16 bit field will be set to 0xffff which is 65535 in decimal. Alternatively each acronym_name or numerical descriptor may be followed by &quot;=&lt;n&gt;&quot; where &lt;n&gt; is the value to set that field to. See the PARAMETERS section below.</dd>
-<dt><code>-6</code>, <code>&#8211;six</code></dt>
+<dt><code>-6</code>, <code>--six</code></dt>
 <dd>The default action of this utility is to issue MODE SENSE and MODE SELECT SCSI commands with 10 byte cdbs. When this option is given the 6 byte cdb variants are used. RBC and old SCSI devices may need this option. This utility outputs a suggestion to use this option if the SCSI status indicates that the 10 byte cdb variant is not supported.</dd>
-<dt><code>-t</code>, <code>&#8211;transport</code>=<i>TN</i></dt>
+<dt><code>-t</code>, <code>--transport</code>=<i>TN</i></dt>
 <dd>Specifies the transport protocol where <i>TN</i> is either a number in the range 0 to 15 (inclusive) or an abbreviation (e.g. &quot;fcp&quot; for the Fibre Channel Protocol). One way to list available transport protocols numbers and their associated abbreviations is to give an invalid transport protocol number such as &#8216;-t x&#8217;; another way is &#8216;-e -l&#8217;.</dd>
-<dt><code>-M</code>, <code>&#8211;vendor</code>=<i>VN</i></dt>
+<dt><code>-M</code>, <code>--vendor</code>=<i>VN</i></dt>
 <dd>Specifies the vendor (i.e. manufacturer) where <i>VN</i> is either a number (0 or more) or an abbreviation (e.g. &quot;sea&quot; for Seagate disk vendor specific). One way to list available vendor numbers and their associated abbreviations is to give an invalid vendor number such as &#8216;-M x&#8217;; another way is &#8216;-e -l&#8217;.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase the level of verbosity, (i.e. debug output). In some cases more decoding is done (e.g. fields within a standard INQUIRY response).</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print the version string and then exit.</dd>
-<dt><code>-w</code>, <code>&#8211;wscan</code></dt>
+<dt><code>-w</code>, <code>--wscan</code></dt>
 <dd>this option is available in Windows only. It lists storage device names and the corresponding volumes, if any. When used twice it adds the &quot;bus type&quot; of the closest transport (e.g. a SATA disk in a USB connected enclosure has bus type Usb). When used three times a SCSI adapter scan is added. When used four times only a SCSI adapter scan is shown. See examples below and the &quot;Win32 port&quot; section in the README file.</dd></dl>
 <h2>Notes</h2>
 <p>The reference document used for interpreting mode and VPD pages (and the INQUIRY standard response) is T10/1713-D Revision 36e (SPC-4, 24 August 2012) found at <a rel="nofollow" href="http://www.t10.org">http://www.t10.org</a> . Obsolete and reserved items in the standard INQUIRY response output are displayed in brackets. </p>
@@ -94,29 +94,29 @@ description: "sdparm – access SCSI modes pages; read VPD pages; send simple SC
 <p> Some mode page have multiple descriptors. They typically have a fixed header section at the start of the mode page that includes a field containing the number of descriptors that follow. Following the header is a variable number of descriptors. An example is the SAS Phy Control and Discover mode page. An acronym_name may include a trailing &#8216;.&lt;num&gt;&#8217; where &quot;&lt;num&gt;&quot; is a descriptor number (origin 0). For example &#8216;-t sas -g PHID.0&#8217; and &#8216;-t sas -g PHID&#8217; will yield the phy identifier of the first descriptor of the above mode page; &#8216;-t sas -g PHID.1&#8217; will yield the phy identifier of the second descriptor.</p>
 <h2>Enumerate</h2>
 <p>The <i>&#8211;enumerate</i> option essentially dumps out static information held by this utility. A list of <i>&#8211;enumerate</i> variants and their actions follows. For brevity subsequent examples of options are shown in their shorter form. </p>
-<p>&nbsp;<wbr>&#8211;enumerate&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list generic mode page information </p>
-<p>&nbsp;<wbr>-e &#8211;all&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list generic mode page contents </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(i.e. parameters) </p>
-<p>&nbsp;<wbr>-e &#8211;page=rw&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list contents of read write error </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>recovery mode page </p>
-<p>&nbsp;<wbr>-e &#8211;inquiry&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list VPD pages this utility can decode </p>
-<p>&nbsp;<wbr>-e &#8211;long&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list generic mode pages, transport </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>protocols, mode pages for each </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>supported transport protocol and </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>supported commands </p>
-<p>&nbsp;<wbr>-e -l &#8211;all&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>additionally list the contents of </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>each mode page </p>
-<p>&nbsp;<wbr>-e &#8211;transport=fcp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list mode pages for the fcp </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>transport protocol </p>
-<p>&nbsp;<wbr>-e -t fcp &#8211;all&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>additionally list the contents of </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>each mode page </p>
-<p>&nbsp;<wbr>-e &#8211;vendor=sea&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list vendor specific mode pages for </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;sea&quot;&nbsp;<wbr>(Seagate) </p>
-<p>&nbsp;<wbr>-e -M sea &#8211;all&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>additionally list the contents of vendor </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>specific mode pages for&nbsp;<wbr>&quot;sea&quot;&nbsp;<wbr>(Seagate) </p>
-<p>&nbsp;<wbr>-e -p pcd -l&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list contents of SAS phy control and </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>discovery mode page plus&nbsp;<wbr>(due to&nbsp;<wbr>&quot;-l&quot;) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>some descfriptor format information </p>
+<p>&nbsp;&#8211;enumerate&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list generic mode page information </p>
+<p>&nbsp;-e &#8211;all&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list generic mode page contents </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(i.e. parameters) </p>
+<p>&nbsp;-e &#8211;page=rw&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list contents of read write error </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;recovery mode page </p>
+<p>&nbsp;-e &#8211;inquiry&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list VPD pages this utility can decode </p>
+<p>&nbsp;-e &#8211;long&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list generic mode pages, transport </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protocols, mode pages for each </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;supported transport protocol and </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;supported commands </p>
+<p>&nbsp;-e -l &#8211;all&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;additionally list the contents of </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;each mode page </p>
+<p>&nbsp;-e &#8211;transport=fcp&nbsp;&nbsp;&nbsp;list mode pages for the fcp </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;transport protocol </p>
+<p>&nbsp;-e -t fcp &#8211;all&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;additionally list the contents of </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;each mode page </p>
+<p>&nbsp;-e &#8211;vendor=sea&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list vendor specific mode pages for </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;sea&quot;&nbsp;(Seagate) </p>
+<p>&nbsp;-e -M sea &#8211;all&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;additionally list the contents of vendor </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specific mode pages for&nbsp;&quot;sea&quot;&nbsp;(Seagate) </p>
+<p>&nbsp;-e -p pcd -l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list contents of SAS phy control and </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;discovery mode page plus&nbsp;(due to&nbsp;&quot;-l&quot;) </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;some descfriptor format information </p>
 <p> When known mode pages are listed (via the <i>&#8211;enumerate </i> option) each line starts with a two or three letter abbreviation. This is followed by the page number (in hex prefixed by &quot;0x&quot;) optionally followed by a comma and the subpage number. Finally the descriptive name of the mode page (e.g. as found in SPC-4) is output. </p>
 <p> When known parameters (fields) of a mode page are listed, each line starts with an acronym (indented a few spaces). This will match (or be an acronym for) the description for that field found in the (draft) standards. Next are three numbers, separated by colons, surrounded by brackets. These are the start byte (in hex, prefixed by &quot;0x&quot;) of the beginning of the field within the mode page; the starting bit (0 through 7 inclusive) and then the number of bits. The descriptive name of the parameter (field) is then given. If appropriate the descriptive name includes units (e.g. &quot;(ms)&quot; means the units are milliseconds). Adding the &#8216;-ll&#8217; option will list information about possible field values for selected mode page parameters. </p>
 <p> Mode parameters for which the num_bits is greater than 1 can be viewed as unsigned integers. Often 16 and 32 bit fields are set to 0xffff and 0xffffffff respectively (all ones) which usually has a special meaning (see drafts). This utility outputs such values as &quot;-1&quot; to save space (rather than their unsigned integer equivalents). &quot;-1&quot; can also be given as the value to a mode page field acronym (e.g. &#8216;&#8211;set=INTT=-1&#8217; sets the interval timer field in the Informational Exceptions control mode page to 0xffffffff).</p>
@@ -155,19 +155,19 @@ description: "sdparm – access SCSI modes pages; read VPD pages; send simple SC
 <p> For loading and ejecting tapes the mt utility should be used (i.e. not these commands). The &#8216;ready&#8217; command is valid for tape devices.</p>
 <h2>Examples</h2>
 <p>To list the common (generic) mode parameters of a disk:<br/>
-sdparm&nbsp;<wbr>/dev/sda To list the designators within the device identification VPD page of a disk:<br/>
-sdparm &#8211;inquiry&nbsp;<wbr>/dev/sda To see all parameters for the caching mode page: </p>
+sdparm&nbsp;/dev/sda To list the designators within the device identification VPD page of a disk:<br/>
+sdparm &#8211;inquiry&nbsp;/dev/sda To see all parameters for the caching mode page: </p>
 <pre><code>sdparm --page=ca /dev/sda</code></pre>
 <p> To see all parameters for the caching mode page with parameter descriptions to the right: sdparm &#8211;page=ca &#8211;long /dev/sda To get the WCE values (current changeable default and saved) in hex:<br/>
-sdparm -g WCE -H&nbsp;<wbr>/dev/sda<br/>
+sdparm -g WCE -H&nbsp;/dev/sda<br/>
  0x01 0x00 0x01 0x01 To get the WCE current value in hex: sdparm -g WCE=1 -H /dev/sda</p>
 <p>0x01 To set the &quot;Writeback Cache Enable&quot; bit in the current values page: sdparm &#8211;set=WCE /dev/sda To set the &quot;Writeback Cache Enable&quot; bit in the current and saved values page: sdparm &#8211;set=WCE &#8211;save /dev/sda To set the &quot;Writeback Cache Enable&quot; and clear &quot;Read Cache Disable&quot;: sdparm &#8211;set=WCE &#8211;clear=RCD &#8211;save /dev/sda The previous example can also by written as: sdparm -s WCE=1,RCD=0 -S /dev/sda To re-establish the manufacturer&#8217;s defaults in the current and saved values of the caching mode page: sdparm &#8211;page=ca &#8211;defaults &#8211;save /dev/sda If an ATAPI cd/dvd drive is at /dev/hdc then its common (mode) parameters could be listed in the lk 2.6 series with:<br/>
-sdparm&nbsp;<wbr>/dev/hdc If there is a DVD in the drive at /dev/hdc then it could be ejected in the lk 2.6 series with: sdparm &#8211;command=eject /dev/hdc If the ejection is being prevented by software then that can be overridden with: sdparm &#8211;command=unlock /dev/hdc One disk vendor has a &quot;Performance Mode&quot; bit (PM) in the vendor specific unit attention mode page [0x0,0x0]. PM=0 is server mode (the default) while PM=1 is desktop mode. Desktop mode can be set (both current and saved values) with: sdparm &#8211;page=0 &#8211;set=2:7:1=1 &#8211;save /dev/sda The resultant change can be viewed in hex with the <i>&#8211;hex</i> option as there are no acronyms for vendor extensions yet. The PM bit is now covered by vendor specific mode pages and the above can also be accomplished with: sdparm &#8211;vendor=sea &#8211;set=PM &#8211;save /dev/sda What follows are some examples from Windows using the &#8216;&#8211;wscan&#8217; option. The idea is to list the storage device names on the system that might be invoked by other uses of sdparm.<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>sdparm &#8211;wscan<br/>
+sdparm&nbsp;/dev/hdc If there is a DVD in the drive at /dev/hdc then it could be ejected in the lk 2.6 series with: sdparm &#8211;command=eject /dev/hdc If the ejection is being prevented by software then that can be overridden with: sdparm &#8211;command=unlock /dev/hdc One disk vendor has a &quot;Performance Mode&quot; bit (PM) in the vendor specific unit attention mode page [0x0,0x0]. PM=0 is server mode (the default) while PM=1 is desktop mode. Desktop mode can be set (both current and saved values) with: sdparm &#8211;page=0 &#8211;set=2:7:1=1 &#8211;save /dev/sda The resultant change can be viewed in hex with the <i>&#8211;hex</i> option as there are no acronyms for vendor extensions yet. The PM bit is now covered by vendor specific mode pages and the above can also be accomplished with: sdparm &#8211;vendor=sea &#8211;set=PM &#8211;save /dev/sda What follows are some examples from Windows using the &#8216;&#8211;wscan&#8217; option. The idea is to list the storage device names on the system that might be invoked by other uses of sdparm.<br/>
+&nbsp;&nbsp;#&nbsp;sdparm &#8211;wscan<br/>
  PD0 [C] FUJITSU MHY2160BH 0000<br/>
  PD1 [DF] WD 2500BEV External 1.05 WD-WXE90<br/>
  CDROM0 [E] MATSHITA DVD/CDRW UJDA775 CB03 So &#8216;sdparm -a CDROM0&#8217; and &#8216;sdparm -a E&#8217; will show all the (known) mode page fields for the Matshita DVD/CD drive. By using the &#8216;&#8211;wsacan&#8217; option twice, the bus type (as seen by the OS) is added to the output:<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>sdparm -ww<br/>
+&nbsp;&nbsp;#&nbsp;sdparm -ww<br/>
  PD0 [C] &lt;Ata &gt; FUJITSU MHY2160BH 0000<br/>
  PD1 [DF] &lt;Usb &gt; WD 2500BEV External 1.05 WD-WXE90<br/>
  CDROM0 [E] &lt;Atapi&gt; MATSHITA DVD/CDRW UJDA775 CB03 And the pattern continues to add a SCSI adapter scan. This may be useful if there are specialized storage related devices (e.g. a SES device in an enclosure) but does add much extra information in this case. </p>

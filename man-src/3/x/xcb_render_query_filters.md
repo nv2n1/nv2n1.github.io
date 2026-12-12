@@ -24,7 +24,7 @@ xcb_render_query_filters_cookie_t xcb_render_query_filters(xcb_connection_t *con
 } <code>xcb_render_query_filters_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_render_query_filters_reply_t *<code>xcb_render_query_filters_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_render_query_filters_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_render_query_filters_reply_t *<code>xcb_render_query_filters_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_render_query_filters_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>uint16_t *<code>xcb_render_query_filters_aliases</code>(const xcb_render_query_filters_request_t *<i>reply</i>);</dd>

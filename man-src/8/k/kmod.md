@@ -15,10 +15,10 @@ description: "kmod – Program to manage Linux Kernel modules"
 <p><code>kmod</code></p>
 <dd>is a multi-call binary which implements the programs used to control Linux Kernel modules. Most users will only run it using its other names.</dd>
 <h2>Options</h2>
-<p><code>-V</code> <code>&#8211;version</code></p>
+<p><code>-V</code> <code>--version</code></p>
 <dl>
 <dd>Show the program version and exit.</dd></dl>
-<p> <code>-h</code> <code>&#8211;help</code></p>
+<p> <code>-h</code> <code>--help</code></p>
 <dl>
 <dd>Show the help message.</dd></dl>
 <h2>Commands</h2>

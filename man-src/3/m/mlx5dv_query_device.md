@@ -88,4 +88,4 @@ MLX5DV_FLOW_ACTION_FLAGS_ESP_AES_GCM_TX_IV_IS_ESN = 1 &lt;&lt; 4, /* Flow action
 <h2>Authors</h2>
 <dl COMPACT>
 <dt>Leon Romanovsky &lt;leonro [at] mellanox.com&gt;</dt>
-<dd></dd></dl>
+</dl>

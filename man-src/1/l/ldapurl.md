@@ -10,19 +10,17 @@ description: "ldapurl – LDAP URL formatting tool"
 
 <p> ldapurl &#8211; LDAP URL formatting tool </p>
 <h2>SYNOPSIS</h2>
-<p> <code>ldapurl</code> [<code>-a</code>&nbsp;<wbr>attrs] [<code>-b</code><i>&nbsp;<wbr>searchbase</i>] [<code>-e</code>&nbsp;<wbr>[<code>!</code>]<i>ext</i>[<code>=</code><i>extparam</i>]] [<code>-E</code>&nbsp;<wbr>[<code>!</code>]<i>ext</i>[<code>=</code><i>extparam</i>]] [<code>-f</code><i>&nbsp;<wbr>filter</i>] [<code>-H</code><i>&nbsp;<wbr>ldapuri</i>] [<code>-h</code><i>&nbsp;<wbr>ldaphost</i>] [<code>-p</code><i>&nbsp;<wbr>ldapport</i>] [<code>-s</code>&nbsp;<wbr>{<code>base</code>|<code>one</code>|<code>sub</code>|<code>children</code>}] [<code>-S</code><i>&nbsp;<wbr>scheme</i>]</p>
+<p> <code>ldapurl</code> [<code>-a</code>&nbsp;attrs] [<code>-b</code><i>&nbsp;searchbase</i>] [<code>-e</code>&nbsp;[<code>!</code>]<i>ext</i>[<code>=</code><i>extparam</i>]] [<code>-E</code>&nbsp;[<code>!</code>]<i>ext</i>[<code>=</code><i>extparam</i>]] [<code>-f</code><i>&nbsp;filter</i>] [<code>-H</code><i>&nbsp;ldapuri</i>] [<code>-h</code><i>&nbsp;ldaphost</i>] [<code>-p</code><i>&nbsp;ldapport</i>] [<code>-s</code>&nbsp;{<code>base</code>|<code>one</code>|<code>sub</code>|<code>children</code>}] [<code>-S</code><i>&nbsp;scheme</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>ldapurl</i> is a command that allows to either compose or decompose LDAP URIs. </p>
 <p> When invoked with the <code>-H</code> option, <code>ldapurl</code> extracts the components of the <i>ldapuri</i> option argument, unescaping hex-escaped chars as required. It basically acts as a frontend to the <code><a href="/docs/linux/man/3-ldap_url_parse/">ldap_url_parse</a></code>(3) call. Otherwise, it builds an LDAP URI based on the components passed with the appropriate options, performing the inverse operation. Option <code>-H</code> is incompatible with options <code>-a</code>, <code>-b</code>, <code>-E</code>, <code>-f</code>, <code>-H</code>, <code>-h</code>, <code>-p</code>, <code>-S</code>, and <code>-s</code>.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dt><code>-a</code><i>&nbsp;<wbr>attrs</i></dt>
-<dd>
-</dd><dd> Set a comma-separated list of attribute selectors.</dd>
-<dt><code>-b</code><i>&nbsp;<wbr>searchbase</i></dt>
+<dt><code>-a</code><i>&nbsp;attrs</i></dt>
+<dd> Set a comma-separated list of attribute selectors.</dd>
+<dt><code>-b</code><i>&nbsp;searchbase</i></dt>
 <dd> Set the <i>searchbase</i>.</dd>
-<dt><code>-e</code>&nbsp;<wbr>[<code>!</code>]<i>ext</i>[<code>=</code><i>extparam</i>]</dt>
+<dt><code>-e</code>&nbsp;[<code>!</code>]<i>ext</i>[<code>=</code><i>extparam</i>]</dt>
 <dd>
 <p> Specify general extensions with <code>-e</code> &#8216;<code>!</code>&#8216; indicates criticality. </p>
 <p> General extensions: </p>
@@ -40,19 +38,19 @@ description: "ldapurl – LDAP URL formatting tool"
                                                 abandon,
     cancel, ignore(SIGINT sends abandon / cancel, or ignores response; if critical, doesn't wait for SIGINT. not really controls)
 </code></pre>
-</dd><dt><code>-E</code>&nbsp;<wbr>[<code>!</code>]<i>ext</i>[<code>=</code><i>extparam</i>]</dt>
+</dd><dt><code>-E</code>&nbsp;[<code>!</code>]<i>ext</i>[<code>=</code><i>extparam</i>]</dt>
 <dd> Set URL extensions; incompatible with <code>-H</code>.</dd>
-<dt><code>-f</code><i>&nbsp;<wbr>filter</i></dt>
+<dt><code>-f</code><i>&nbsp;filter</i></dt>
 <dd> Set the URL filter. No particular check on conformity with RFC 4515 LDAP filters is performed, but the value is hex-escaped as required.</dd>
-<dt><code>-H</code><i>&nbsp;<wbr>ldapuri</i></dt>
+<dt><code>-H</code><i>&nbsp;ldapuri</i></dt>
 <dd> Specify URI to be exploded.</dd>
-<dt><code>-h</code><i>&nbsp;<wbr>ldaphost</i></dt>
+<dt><code>-h</code><i>&nbsp;ldaphost</i></dt>
 <dd> Set the host.</dd>
-<dt><code>-p</code><i>&nbsp;<wbr>ldapport</i></dt>
+<dt><code>-p</code><i>&nbsp;ldapport</i></dt>
 <dd> Set the TCP port.</dd>
-<dt><code>-S</code><i>&nbsp;<wbr>scheme</i></dt>
+<dt><code>-S</code><i>&nbsp;scheme</i></dt>
 <dd> Set the URL scheme. Defaults for other fields, like <i>ldapport</i>, may depend on the value of <i>scheme</i>.</dd>
-<dt><code>-s</code>&nbsp;<wbr>{<code>base</code>|<code>one</code>|<code>sub</code>|<code>children</code>}</dt>
+<dt><code>-s</code>&nbsp;{<code>base</code>|<code>one</code>|<code>sub</code>|<code>children</code>}</dt>
 <dd> Specify the scope of the search to be one of <code>base</code>, <code>one</code>, <code>sub</code>, or <code>children</code> to specify a base object, one-level, subtree, or children search. The default is <code>sub</code>. Note: <code>children</code> scope requires LDAPv3 subordinate feature extension. </dd>
 </dl>
 <h2>OUTPUT FORMAT</h2>

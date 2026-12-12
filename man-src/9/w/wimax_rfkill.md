@@ -13,8 +13,7 @@ description: "wimax_rfkill – Set the software RF switch state for a WiMAX devi
 <h2>Arguments</h2>
 <p><i>wimax_dev</i></p>
 <dl>
-<dd>
-</dd><dd>WiMAX device descriptor</dd></dl>
+<dd>WiMAX device descriptor</dd></dl>
 <p> <i>state</i></p>
 <dl>
 <dd>New RF state.</dd></dl>

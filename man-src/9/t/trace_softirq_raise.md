@@ -13,8 +13,7 @@ description: "trace_softirq_raise – called immediately when a softirq is raise
 <h2>Arguments</h2>
 <p><i>vec_nr</i></p>
 <dl>
-<dd>
-</dd><dd>softirq vector number</dd></dl>
+<dd>softirq vector number</dd></dl>
 <h2>Description</h2>
 <p>When used in combination with the softirq_entry tracepoint we can determine the softirq raise to run latency.</p>
 <h2>Authors</h2>

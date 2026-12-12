@@ -4,6 +4,7 @@ name: "ncl_ngmftc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ngmftc/"
+description: "NGMFTC - Temporarily closes a metafile output unit allowing for subsequent reopening."
 ---
 
 NGMFTC - Temporarily closes a metafile output unit allowing for subsequent reopening.

@@ -34,7 +34,7 @@ See the discussion below for platform-specific definitions.
  The next requested PAPI preset or native event is not available on 
  the underlying hardware.
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>* // Scan for all supported native events on this platform
 * printf( &quot;Name			 Code	 Description );
 * do {
@@ -118,12 +118,12 @@ See the discussion below for platform-specific definitions.
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd>PAPI </dd>
-<p>&nbsp;<wbr>PAPIF&nbsp;<wbr> </p>
-<p>&nbsp;<wbr><code>PAPI_enum_cmp_event</code>&nbsp;<wbr> </p>
-<p>&nbsp;<wbr><code>PAPI_get_event_info</code>&nbsp;<wbr> </p>
-<p>&nbsp;<wbr><code>PAPI_event_name_to_code</code>&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>PAPI_preset&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>PAPI_native&nbsp;<wbr></dl>
+<p>&nbsp;PAPIF&nbsp; </p>
+<p>&nbsp;<code>PAPI_enum_cmp_event</code>&nbsp; </p>
+<p>&nbsp;<code>PAPI_get_event_info</code>&nbsp; </p>
+<p>&nbsp;<code>PAPI_event_name_to_code</code>&nbsp; </p>
+<p>&nbsp;PAPI_preset&nbsp; </p>
+<p>&nbsp;PAPI_native&nbsp;</dl>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for PAPI from the source code.</p>
 </p>

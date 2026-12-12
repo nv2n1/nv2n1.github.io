@@ -127,26 +127,17 @@ description: "collectd-perl – Documentation of collectd's \"perl plugin\""
 <dd>Registers a callback-function or data-set. </dd>
 <p> <i>type</i> can be one of:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>TYPE_CONFIG</dt>
-<dd>
-</dd><dt>TYPE_INIT</dt>
-<dd>
-</dd><dt>TYPE_READ</dt>
-<dd>
-</dd><dt>TYPE_WRITE</dt>
-<dd>
-</dd><dt>TYPE_FLUSH</dt>
-<dd>
-</dd><dt>TYPE_LOG</dt>
-<dd>
-</dd><dt>TYPE_NOTIF</dt>
-<dd>
-</dd><dt>TYPE_SHUTDOWN</dt>
-<dd>
-</dd><dt>TYPE_DATASET</dt>
-<dd></dd></dl>
+<dt>TYPE_INIT</dt>
+<dt>TYPE_READ</dt>
+<dt>TYPE_WRITE</dt>
+<dt>TYPE_FLUSH</dt>
+<dt>TYPE_LOG</dt>
+<dt>TYPE_NOTIF</dt>
+<dt>TYPE_SHUTDOWN</dt>
+<dt>TYPE_DATASET</dt>
+</dl>
 </dl>
 <dl>
 <dd><i>name</i> is the name of the callback-function or the type of the data-set, depending on the value of <i>type</i>. (Please note that the type of the data-set is the value passed as <i>name</i> here and has nothing to do with the <i>type</i> argument which simply tells <code>plugin_register</code> what is being registered.) </dd>
@@ -158,10 +149,8 @@ description: "collectd-perl – Documentation of collectd's \"perl plugin\""
 <dt>TYPE_CONFIG</dt>
 <dd>The only argument passed is <i>config-item</i>. See above for the layout of this data type.</dd>
 <dt>TYPE_INIT</dt>
-<dd>
-</dd><dt>TYPE_READ</dt>
-<dd>
-</dd><dt>TYPE_SHUTDOWN</dt>
+<dt>TYPE_READ</dt>
+<dt>TYPE_SHUTDOWN</dt>
 <dd>No arguments are passed.</dd>
 <dt>TYPE_WRITE</dt>
 <dd>The arguments passed are <i>type</i>, <i>data-set</i>, and <i>value-list</i>. <i>type</i> is a string. For the layout of <i>data-set</i> and <i>value-list</i> see above.</dd>
@@ -173,9 +162,9 @@ description: "collectd-perl – Documentation of collectd's \"perl plugin\""
 <dd>The only argument passed is <i>notification</i>. See above for the layout of this data type.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>plugin_unregister</code> (<i>type</i>, <i>plugin</i>)</dt>
-<dd>Removes a callback or data-set from collectd&#8217;s internal list of functions&nbsp;<wbr>/ datasets.</dd>
+<dd>Removes a callback or data-set from collectd&#8217;s internal list of functions&nbsp;/ datasets.</dd>
 <dt><code>plugin_dispatch_values</code> (<i>value-list</i>)</dt>
 <dd>Submits a <i>value-list</i> to the daemon. If the data-set identified by <i>value-list</i>-&gt;{<i>type</i>} is found (and the number of values matches the number of data-sources) then the type, data-set and value-list is passed to all write-callbacks that are registered with the daemon.</dd>
 <dt><code>plugin_write</code> ([<code>plugins</code> =&gt; <i>&#8230;</i>][, <code>datasets</code> =&gt; <i>&#8230;</i>], <code>valuelists</code> =&gt; <i>&#8230;</i>)</dt>
@@ -196,12 +185,10 @@ description: "collectd-perl – Documentation of collectd's \"perl plugin\""
 <dd>Registers filter chain callbacks with collectd. </dd>
 <p> <i>type</i> may be any of:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>FC_MATCH</dt>
-<dd>
-</dd><dt>FC_TARGET</dt>
-<dd></dd></dl>
+<dt>FC_TARGET</dt>
+</dl>
 </dl>
 <dl>
 <dd><i>name</i> is the name of the match or target. By this name, the callbacks are identified in the configuration file when specifying a <code>Match</code> or <code>Target</code> block (see <i><a href="/docs/linux/man/5-collectd-conf/">collectd.conf</a></i>(5) for details). </dd>
@@ -215,7 +202,7 @@ description: "collectd-perl – Documentation of collectd's \"perl plugin\""
 <dd>The arguments passed are <i>data-set</i>, <i>value-list</i>, <i>meta</i> and <i>user-data</i>. See above for the layout of the data-set and value-list data-types. <i>meta</i> is a pointer to an array of meta information, just like the <code>meta</code> member of the notification data-type (see above). <i>user-data</i> is a reference to the user data initialized in the <code>create</code> callback.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>Global Variables</h2>
 <dl>
@@ -229,155 +216,104 @@ description: "collectd-perl – Documentation of collectd's \"perl plugin\""
 <p>By default no symbols are exported. However, the following export tags are available (<code>:all</code> will export all of them):</p>
 <dl>
 <dt><code>:plugin</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>plugin_register</code> ()</dt>
-<dd>
-</dd><dt><code>plugin_unregister</code> ()</dt>
-<dd>
-</dd><dt><code>plugin_dispatch_values</code> ()</dt>
-<dd>
-</dd><dt><code>plugin_flush</code> ()</dt>
-<dd>
-</dd><dt><code>plugin_flush_one</code> ()</dt>
-<dd>
-</dd><dt><code>plugin_flush_all</code> ()</dt>
-<dd>
-</dd><dt><code>plugin_dispatch_notification</code> ()</dt>
-<dd>
-</dd><dt><code>plugin_log</code> ()</dt>
-<dd></dd></dl>
+<dt><code>plugin_unregister</code> ()</dt>
+<dt><code>plugin_dispatch_values</code> ()</dt>
+<dt><code>plugin_flush</code> ()</dt>
+<dt><code>plugin_flush_one</code> ()</dt>
+<dt><code>plugin_flush_all</code> ()</dt>
+<dt><code>plugin_dispatch_notification</code> ()</dt>
+<dt><code>plugin_log</code> ()</dt>
+</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>:types</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>TYPE_CONFIG</code></dt>
-<dd>
-</dd><dt><code>TYPE_INIT</code></dt>
-<dd>
-</dd><dt><code>TYPE_READ</code></dt>
-<dd>
-</dd><dt><code>TYPE_WRITE</code></dt>
-<dd>
-</dd><dt><code>TYPE_FLUSH</code></dt>
-<dd>
-</dd><dt><code>TYPE_SHUTDOWN</code></dt>
-<dd>
-</dd><dt><code>TYPE_LOG</code></dt>
-<dd>
-</dd><dt><code>TYPE_DATASET</code></dt>
-<dd></dd></dl>
+<dt><code>TYPE_INIT</code></dt>
+<dt><code>TYPE_READ</code></dt>
+<dt><code>TYPE_WRITE</code></dt>
+<dt><code>TYPE_FLUSH</code></dt>
+<dt><code>TYPE_SHUTDOWN</code></dt>
+<dt><code>TYPE_LOG</code></dt>
+<dt><code>TYPE_DATASET</code></dt>
+</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>:ds_types</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>DS_TYPE_COUNTER</code></dt>
-<dd>
-</dd><dt><code>DS_TYPE_GAUGE</code></dt>
-<dd>
-</dd><dt><code>DS_TYPE_DERIVE</code></dt>
-<dd>
-</dd><dt><code>DS_TYPE_ABSOLUTE</code></dt>
-<dd></dd></dl>
+<dt><code>DS_TYPE_GAUGE</code></dt>
+<dt><code>DS_TYPE_DERIVE</code></dt>
+<dt><code>DS_TYPE_ABSOLUTE</code></dt>
+</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>:log</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>ERROR</code> ()</dt>
-<dd>
-</dd><dt><code>WARNING</code> ()</dt>
-<dd>
-</dd><dt><code>NOTICE</code> ()</dt>
-<dd>
-</dd><dt><code>INFO</code> ()</dt>
-<dd>
-</dd><dt><code>DEBUG</code> ()</dt>
-<dd>
-</dd><dt><code>LOG_ERR</code></dt>
-<dd>
-</dd><dt><code>LOG_WARNING</code></dt>
-<dd>
-</dd><dt><code>LOG_NOTICE</code></dt>
-<dd>
-</dd><dt><code>LOG_INFO</code></dt>
-<dd>
-</dd><dt><code>LOG_DEBUG</code></dt>
-<dd></dd></dl>
+<dt><code>WARNING</code> ()</dt>
+<dt><code>NOTICE</code> ()</dt>
+<dt><code>INFO</code> ()</dt>
+<dt><code>DEBUG</code> ()</dt>
+<dt><code>LOG_ERR</code></dt>
+<dt><code>LOG_WARNING</code></dt>
+<dt><code>LOG_NOTICE</code></dt>
+<dt><code>LOG_INFO</code></dt>
+<dt><code>LOG_DEBUG</code></dt>
+</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>:filter_chain</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>fc_register</code></dt>
-<dd>
-</dd><dt><code>FC_MATCH_NO_MATCH</code></dt>
-<dd>
-</dd><dt><code>FC_MATCH_MATCHES</code></dt>
-<dd>
-</dd><dt><code>FC_TARGET_CONTINUE</code></dt>
-<dd>
-</dd><dt><code>FC_TARGET_STOP</code></dt>
-<dd>
-</dd><dt><code>FC_TARGET_RETURN</code></dt>
-<dd></dd></dl>
+<dt><code>FC_MATCH_NO_MATCH</code></dt>
+<dt><code>FC_MATCH_MATCHES</code></dt>
+<dt><code>FC_TARGET_CONTINUE</code></dt>
+<dt><code>FC_TARGET_STOP</code></dt>
+<dt><code>FC_TARGET_RETURN</code></dt>
+</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>:fc_types</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>FC_MATCH</code></dt>
-<dd>
-</dd><dt><code>FC_TARGET</code></dt>
-<dd></dd></dl>
+<dt><code>FC_TARGET</code></dt>
+</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>:notif</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>NOTIF_FAILURE</code></dt>
-<dd>
-</dd><dt><code>NOTIF_WARNING</code></dt>
-<dd>
-</dd><dt><code>NOTIF_OKAY</code></dt>
-<dd></dd></dl>
+<dt><code>NOTIF_WARNING</code></dt>
+<dt><code>NOTIF_OKAY</code></dt>
+</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>:globals</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>$hostname_g</code></dt>
-<dd>
-</dd><dt><code>$interval_g</code></dt>
-<dd></dd></dl>
+<dt><code>$interval_g</code></dt>
+</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>Examples</h2>
 <p>Any Perl plugin will start similar to: </p>

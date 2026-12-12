@@ -19,82 +19,82 @@ description: "g_sham – read/write xmgr and xvgr data sets"
 <p> With option <code> -dim</code> dimensions can be gives for distances. When a distance is 2- or 3-dimensional, the circumference or surface sampled by two particles increases with increasing distance. Depending on what one would like to show, one can choose to correct the histogram and free-energy for this volume effect. The probability is normalized by r and r2 for a dimension of 2 and 3 respectively. A value of -1 is used to indicate an angle in degrees between two vectors: a sin(angle) normalization will be applied. Note that for angles between vectors the inner-product or cosine is the natural quantity to use, as it will produce bins of the same volume.</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> graph.xvg</i> <code>Input</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-ge</code><i> gibbs.xvg</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-ene</code><i> esham.xvg</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-dist</code><i> ener.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-histo</code><i> edist.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-bin</code><i> bindex.ndx</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Index file&nbsp;<wbr> </p>
+&nbsp;Index file&nbsp; </p>
 <p> <code>-lp</code><i> prob.xpm</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>X PixMap compatible matrix file&nbsp;<wbr> </p>
+&nbsp;X PixMap compatible matrix file&nbsp; </p>
 <p> <code>-ls</code><i> gibbs.xpm</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>X PixMap compatible matrix file&nbsp;<wbr> </p>
+&nbsp;X PixMap compatible matrix file&nbsp; </p>
 <p> <code>-lsh</code><i> enthalpy.xpm</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>X PixMap compatible matrix file&nbsp;<wbr> </p>
+&nbsp;X PixMap compatible matrix file&nbsp; </p>
 <p> <code>-lss</code><i> entropy.xpm</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>X PixMap compatible matrix file&nbsp;<wbr> </p>
+&nbsp;X PixMap compatible matrix file&nbsp; </p>
 <p> <code>-map</code><i> map.xpm</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>X PixMap compatible matrix file&nbsp;<wbr> </p>
+&nbsp;X PixMap compatible matrix file&nbsp; </p>
 <p> <code>-ls3</code><i> gibbs3.pdb</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Protein data bank file&nbsp;<wbr> </p>
+&nbsp;Protein data bank file&nbsp; </p>
 <p> <code>-mdata</code><i> mapdata.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-g</code><i> shamlog.log</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Log file&nbsp;<wbr> </p>
+&nbsp;Log file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-[no]w</code><i>no </i><br/>
-&nbsp;<wbr>View output xvg, xpm, eps and pdb files </p>
+&nbsp;View output xvg, xpm, eps and pdb files </p>
 <p> <code>-[no]xvgr</code><i>yes </i><br/>
-&nbsp;<wbr>Add specific codes&nbsp;<wbr>(legends etc.)&nbsp;<wbr>in the output xvg files for the xmgrace program </p>
+&nbsp;Add specific codes&nbsp;(legends etc.)&nbsp;in the output xvg files for the xmgrace program </p>
 <p> <code>-[no]time</code><i>yes </i><br/>
-&nbsp;<wbr>Expect a time in the input </p>
+&nbsp;Expect a time in the input </p>
 <p> <code>-b</code><i> real</i><code> -1 </code><br/>
-&nbsp;<wbr>First time to read from set </p>
+&nbsp;First time to read from set </p>
 <p> <code>-e</code><i> real</i><code> -1 </code><br/>
-&nbsp;<wbr>Last time to read from set </p>
+&nbsp;Last time to read from set </p>
 <p> <code>-ttol</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Tolerance on time in appropriate units&nbsp;<wbr>(usually ps) </p>
+&nbsp;Tolerance on time in appropriate units&nbsp;(usually ps) </p>
 <p> <code>-n</code><i> int</i><code> 1</code><br/>
-&nbsp;<wbr>Read&nbsp;<wbr>&nbsp;<wbr>sets seperated by&nbsp;<wbr>&amp; </p>
+&nbsp;Read&nbsp;&nbsp;sets seperated by&nbsp;&amp; </p>
 <p> <code>-[no]d</code><i>no </i><br/>
-&nbsp;<wbr>Use the derivative </p>
+&nbsp;Use the derivative </p>
 <p> <code>-bw</code><i> real</i><code> 0.1 </code><br/>
-&nbsp;<wbr>Binwidth for the distribution </p>
+&nbsp;Binwidth for the distribution </p>
 <p> <code>-[no]sham</code><i>yes </i><br/>
-&nbsp;<wbr>Turn off energy weighting even if energies are given </p>
+&nbsp;Turn off energy weighting even if energies are given </p>
 <p> <code>-tsham</code><i> real</i><code> 298.15</code><br/>
-&nbsp;<wbr>Temperature for single histogram analysis </p>
+&nbsp;Temperature for single histogram analysis </p>
 <p> <code>-pmin</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Minimum probability. Anything lower than this will be set to zero </p>
+&nbsp;Minimum probability. Anything lower than this will be set to zero </p>
 <p> <code>-dim</code><i> vector</i><code> 1 1 1</code><br/>
-&nbsp;<wbr>Dimensions for distances, used for volume correction&nbsp;<wbr>(max 3 values, dimensions&nbsp;<wbr>&nbsp;<wbr>3 will get the same value as the last) </p>
+&nbsp;Dimensions for distances, used for volume correction&nbsp;(max 3 values, dimensions&nbsp;&nbsp;3 will get the same value as the last) </p>
 <p> <code>-ngrid</code><i> vector</i><code> 32 32 32</code><br/>
-&nbsp;<wbr>Number of bins for energy landscapes&nbsp;<wbr>(max 3 values, dimensions&nbsp;<wbr>&nbsp;<wbr>3 will get the same value as the last) </p>
+&nbsp;Number of bins for energy landscapes&nbsp;(max 3 values, dimensions&nbsp;&nbsp;3 will get the same value as the last) </p>
 <p> <code>-xmin</code><i> vector</i><code> 0 0 0</code><br/>
-&nbsp;<wbr>Minimum for the axes in energy landscape&nbsp;<wbr>(see above for&nbsp;<wbr>&nbsp;<wbr>3 dimensions) </p>
+&nbsp;Minimum for the axes in energy landscape&nbsp;(see above for&nbsp;&nbsp;3 dimensions) </p>
 <p> <code>-xmax</code><i> vector</i><code> 1 1 1</code><br/>
-&nbsp;<wbr>Maximum for the axes in energy landscape&nbsp;<wbr>(see above for&nbsp;<wbr>&nbsp;<wbr>3 dimensions) </p>
+&nbsp;Maximum for the axes in energy landscape&nbsp;(see above for&nbsp;&nbsp;3 dimensions) </p>
 <p> <code>-pmax</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Maximum probability in output, default is calculate </p>
+&nbsp;Maximum probability in output, default is calculate </p>
 <p> <code>-gmax</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Maximum free energy in output, default is calculate </p>
+&nbsp;Maximum free energy in output, default is calculate </p>
 <p> <code>-emin</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Minimum enthalpy in output, default is calculate </p>
+&nbsp;Minimum enthalpy in output, default is calculate </p>
 <p> <code>-emax</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Maximum enthalpy in output, default is calculate </p>
+&nbsp;Maximum enthalpy in output, default is calculate </p>
 <p> <code>-nlevels</code><i> int</i><code> 25</code><br/>
-&nbsp;<wbr>Number of levels for energy landscape </p>
+&nbsp;Number of levels for energy landscape </p>
 <p> <code>-mname</code><i> string</i><br/>
-&nbsp;<wbr>Legend label for the custom landscape </p>
+&nbsp;Legend label for the custom landscape </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

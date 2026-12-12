@@ -4,6 +4,7 @@ name: "stdget_pointer_safety"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdget_pointer_safety/"
+description: "std::get_pointer_safety - std::get_pointer_safety"
 ---
 
 std::get_pointer_safety - std::get_pointer_safety
@@ -45,10 +46,10 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Pointer safety: relaxed
+&nbsp;&nbsp;Pointer safety: relaxed
 
 <h2>See also</h2>
 
 pointer_safety lists pointer safety models 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(enum)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(enum)</i> 
 <i>(C++11)</i> 

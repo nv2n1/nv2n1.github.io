@@ -29,7 +29,7 @@ description: "slartg.f –"
  floating point operations (saves work in SBDSQR when
  there are zeros on the diagonal).
  If F exceeds G in magnitude, CS will be positive.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>F</i> </dd>
@@ -49,7 +49,7 @@ description: "slartg.f –"
  The nonzero component of the rotated vector.
  This version has a few statements commented out for thread safety
  (machine parameters are computed on each entry). 10 feb 03, SJH.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -70,43 +70,43 @@ int mq_notify(mqd_t mqdes, const struct sigevent *sevp);
 <h3>Program source</h3>
 <p> #include &lt;pthread.h&gt; #include &lt;mqueue.h&gt; #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;unistd.h&gt; </p>
 <p> #define handle_error(msg) \<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;do&nbsp;{&nbsp;perror(msg);&nbsp;exit(EXIT_FAILURE);&nbsp;}&nbsp;while&nbsp;(0) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;do&nbsp;{&nbsp;perror(msg);&nbsp;exit(EXIT_FAILURE);&nbsp;}&nbsp;while&nbsp;(0) </p>
 <p> static void /* Thread start function */ tfunc(union sigval sv) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct mq_attr attr;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ssize_t nr;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void&nbsp;*buf;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mqd_t mqdes&nbsp;=&nbsp;*((mqd_t&nbsp;*)&nbsp;sv.sival_ptr); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Determine max. msg size;&nbsp;allocate buffer to receive msg&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(mq_getattr(mqdes,&nbsp;&amp;attr)&nbsp;==&nbsp;-1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;mq_getattr&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;buf&nbsp;=&nbsp;malloc(attr.mq_msgsize);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(buf&nbsp;==&nbsp;NULL)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;malloc&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nr&nbsp;=&nbsp;mq_receive(mqdes, buf, attr.mq_msgsize, NULL);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(nr&nbsp;==&nbsp;-1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;mq_receive&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Read&nbsp;%zd bytes from MQ
+&nbsp;&nbsp;&nbsp;&nbsp;struct mq_attr attr;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;ssize_t nr;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;*buf;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;mqd_t mqdes&nbsp;=&nbsp;*((mqd_t&nbsp;*)&nbsp;sv.sival_ptr); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Determine max. msg size;&nbsp;allocate buffer to receive msg&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(mq_getattr(mqdes,&nbsp;&amp;attr)&nbsp;==&nbsp;-1)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;mq_getattr&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;buf&nbsp;=&nbsp;malloc(attr.mq_msgsize);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(buf&nbsp;==&nbsp;NULL)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;malloc&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;nr&nbsp;=&nbsp;mq_receive(mqdes, buf, attr.mq_msgsize, NULL);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(nr&nbsp;==&nbsp;-1)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;mq_receive&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Read&nbsp;%zd bytes from MQ
 &quot;, nr);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;free(buf);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS);&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Terminate the process&nbsp;*/ } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;free(buf);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Terminate the process&nbsp;*/ } </p>
 <p> int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mqd_t mqdes;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sigevent sev; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(argc&nbsp;!=&nbsp;2)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;&lt;mq-name&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;mqd_t mqdes;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sigevent sev; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;!=&nbsp;2)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;&lt;mq-name&gt;
 &quot;, argv[0]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mqdes&nbsp;=&nbsp;mq_open(argv[1], O_RDONLY);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(mqdes&nbsp;==&nbsp;(mqd_t)&nbsp;-1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;mq_open&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sev.sigev_notify&nbsp;=&nbsp;SIGEV_THREAD;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sev.sigev_notify_function&nbsp;=&nbsp;tfunc;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sev.sigev_notify_attributes&nbsp;=&nbsp;NULL;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sev.sigev_value.sival_ptr&nbsp;=&nbsp;&amp;mqdes;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Arg. to thread func.&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(mq_notify(mqdes,&nbsp;&amp;sev)&nbsp;==&nbsp;-1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;mq_notify&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pause();&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Process will be terminated by thread function&nbsp;*/ }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;mqdes&nbsp;=&nbsp;mq_open(argv[1], O_RDONLY);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(mqdes&nbsp;==&nbsp;(mqd_t)&nbsp;-1)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;mq_open&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;sev.sigev_notify&nbsp;=&nbsp;SIGEV_THREAD;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sev.sigev_notify_function&nbsp;=&nbsp;tfunc;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sev.sigev_notify_attributes&nbsp;=&nbsp;NULL;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sev.sigev_value.sival_ptr&nbsp;=&nbsp;&amp;mqdes;&nbsp;&nbsp;&nbsp;/*&nbsp;Arg. to thread func.&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(mq_notify(mqdes,&nbsp;&amp;sev)&nbsp;==&nbsp;-1)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;mq_notify&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;pause();&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Process will be terminated by thread function&nbsp;*/ }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-mq_close/">mq_close</a></code>(3), <code><a href="/docs/linux/man/3-mq_getattr/">mq_getattr</a></code>(3), <code><a href="/docs/linux/man/3-mq_open/">mq_open</a></code>(3), <code><a href="/docs/linux/man/3-mq_receive/">mq_receive</a></code>(3), <code><a href="/docs/linux/man/3-mq_send/">mq_send</a></code>(3), <code><a href="/docs/linux/man/3-mq_unlink/">mq_unlink</a></code>(3), <code><a href="/docs/linux/man/7-mq_overview/">mq_overview</a></code>(7), <code><a href="/docs/linux/man/7-sigevent/">sigevent</a></code>(7)</p>
 <h2>COLOPHON</h2>

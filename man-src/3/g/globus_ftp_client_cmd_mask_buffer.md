@@ -623,8 +623,7 @@ description: "Plugins –"
  <i>marker</i> Pointer to an uninitialized restart marker type</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>Error on NULL handle or marker</dd>
 <dt>&bull;</dt>

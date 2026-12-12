@@ -13,8 +13,7 @@ description: "kgdb_skipexception – (optional) exit kgdb_handle_exception early
 <h2>Arguments</h2>
 <p><i>exception</i></p>
 <dl>
-<dd>
-</dd><dd>Exception vector number</dd></dl>
+<dd>Exception vector number</dd></dl>
 <p> <i>regs</i></p>
 <dl>
 <dd>Current struct pt_regs.</dd></dl>

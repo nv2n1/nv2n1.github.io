@@ -16,37 +16,37 @@ description: "ogmdemux – Extract streams from OGG/OGM files into separate file
 <dl>
 <dt><i>inname</i></dt>
 <dd> Use &#8216;<i>inname</i>&#8216; as the source.</dd>
-<dt><code>-o</code>, <code>&#8211;output</code> <i>out</i></dt>
+<dt><code>-o</code>, <code>--output</code> <i>out</i></dt>
 <dd> Use &#8216;<i>out</i>&#8216; as the base for destination file names. &#8216;-v1&#8217;, &#8216;-v2&#8217;, &#8216;-a1&#8217;, &#8216;-t1&#8217;&#8230; will be appended to this name. Default: use &#8216;<i>inname</i>&#8216;.</dd>
-<dt><code>-a</code>, <code>&#8211;astream</code> <i>n</i></dt>
+<dt><code>-a</code>, <code>--astream</code> <i>n</i></dt>
 <dd> Extract specified audio stream. Can be used more than once. Default: extract all streams.</dd>
-<dt><code>-d</code>, <code>&#8211;vstream</code> <i>n</i></dt>
+<dt><code>-d</code>, <code>--vstream</code> <i>n</i></dt>
 <dd> Extract specified video stream. Can be used more than once. Default: extract all streams.</dd>
-<dt><code>-t</code>, <code>&#8211;tstream</code> <i>n</i></dt>
+<dt><code>-t</code>, <code>--tstream</code> <i>n</i></dt>
 <dd> Extract specified text stream. Can be used more than once. Default: extract all streams.</dd>
-<dt><code>-na</code>, <code>&#8211;noaudio</code></dt>
+<dt><code>-na</code>, <code>--noaudio</code></dt>
 <dd> Don&#8217;t extract any audio streams.</dd>
-<dt><code>-nv</code>, <code>&#8211;novideo</code></dt>
+<dt><code>-nv</code>, <code>--novideo</code></dt>
 <dd> Don&#8217;t extract any video streams.</dd>
-<dt><code>-nt</code>, <code>&#8211;notext</code></dt>
+<dt><code>-nt</code>, <code>--notext</code></dt>
 <dd> Don&#8217;t extract any text streams. Default: extract all streams.</dd>
-<dt><code>-r</code>, <code>&#8211;raw</code></dt>
+<dt><code>-r</code>, <code>--raw</code></dt>
 <dd> Extract the raw streams only. Default: extract to useful formats (AVI, WAV, OGG, SRT&#8230;).</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Increase verbosity.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show this help.</dd>
-<dt><code>-V</code>,<code> &#8211;version</code></dt>
+<dt><code>-V</code>,<code> --version</code></dt>
 <dd> Show version number.</dd></dl>
 <h2>NOTES</h2>
 <p> What works:</p>
 <dl>
 <dt>*</dt>
 <dd> Extraction of the following formats is fully supported including writing the stream contents to useful container formats: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>video&nbsp;<wbr>&nbsp;<wbr>-&gt;&nbsp;<wbr>AVI </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Vorbis -&gt;&nbsp;<wbr>OGG/Vorbis </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>PCM&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&gt;&nbsp;<wbr>WAV </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>text&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&gt;&nbsp;<wbr>text files&nbsp;<wbr>(SRT subtitle format)</p>
+<p>&nbsp;&nbsp;video&nbsp;&nbsp;-&gt;&nbsp;AVI </p>
+<p>&nbsp;&nbsp;Vorbis -&gt;&nbsp;OGG/Vorbis </p>
+<p>&nbsp;&nbsp;PCM&nbsp;&nbsp;&nbsp;&nbsp;-&gt;&nbsp;WAV </p>
+<p>&nbsp;&nbsp;text&nbsp;&nbsp;&nbsp;-&gt;&nbsp;text files&nbsp;(SRT subtitle format)</p>
 <dt>*</dt>
 <dd> All other audio streams (MP3, AC3) are just copied 1:1 into output files. MP3 and AC3 files should be usable. Others might not.</dd></dl>
 <p> What not works:</p>

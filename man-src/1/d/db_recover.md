@@ -42,8 +42,7 @@ description: "db5.3_recover – Restore the database to a consistent state"
 <dt>SS</dt>
 <dd> The second of the minute, from 0 to 61.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the &quot;CC&quot; and &quot;YY&quot; letter pairs are not specified, the values default to the current year. If the &quot;SS&quot; letter pair is not specified, the value defaults to 0.</dd>
+<dd> If the &quot;CC&quot; and &quot;YY&quot; letter pairs are not specified, the values default to the current year. If the &quot;SS&quot; letter pair is not specified, the value defaults to 0.</dd>
 <dt><code>-V</code></dt>
 <dd> Write the library version number to the standard output, and exit.</dd>
 <dt><code>-v</code></dt>

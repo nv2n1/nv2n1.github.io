@@ -22,7 +22,7 @@ description: "zgeqrt3.f –"
  matrix A, using the compact WY representation of Q. 
  Based on the algorithm of Elmroth and Gustavson, 
  IBM J. Res. Develop. Vol 44 No. 4 July 2000.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>M</i> </dd>
@@ -53,7 +53,7 @@ description: "zgeqrt3.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -79,7 +79,7 @@ description: "zgeqrt3.f –"
  H = I - V * T * V**H
  where V**H is the conjugate transpose of V.
  For details of the algorithm, see Elmroth and Gustavson (cited above).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 133 of file zgeqrt3.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

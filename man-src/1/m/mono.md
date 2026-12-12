@@ -41,8 +41,8 @@ description: "mono – Mono's ECMA-CLI native code generator (Just-in-Time and A
 <h2>RUNTIME OPTIONS</h2>
 <p> The following options are available:</p>
 <dl>
-<dt><code>&#8211;aot</code>, <code>&#8211;aot[=options]</code></dt>
-<dd> This option is used to precompile the CIL code in the specified assembly to native code. The generated code is stored in a file with the extension .so. This file will be automatically picked up by the runtime when the assembly is executed. Ahead-of-Time compilation is most useful if you use it in combination with the -O=all,-shared flag which enables all of the optimizations in the code generator to be performed. Some of those optimizations are not practical for Just-in-Time compilation since they might be very time consuming. Unlike the .NET Framework, Ahead-of-Time compilation will not generate domain independent code: it generates the same code that the Just-in-Time compiler would produce. Since most applications use a single domain, this is fine. If you want to optimize the generated code for use in multi-domain applications, consider using the -O=shared flag. This pre-compiles the methods, but the original assembly is still required to execute as this one contains the metadata and exception information which is not available on the generated file. When precompiling code, you might want to compile with all optimizations (-O=all). Pre-compiled code is position independent code. Precompilation is just a mechanism to reduce startup time, increase code sharing across multiple mono processes and avoid just-in-time compilation program startup costs. The original assembly must still be present, as the metadata is contained there. AOT code typically can not be moved from one computer to another (CPU-specific optimizations that are detected at runtime) so you should not try to move the pre-generated assemblies or package the pre-generated assemblies for deployment. A few options are available as a parameter to the <code>&#8211;aot </code> command line option. The options are separated by commas, and more than one can be specified:</dd>
+<dt><code>--aot</code>, <code>--aot[=options]</code></dt>
+<dd> This option is used to precompile the CIL code in the specified assembly to native code. The generated code is stored in a file with the extension .so. This file will be automatically picked up by the runtime when the assembly is executed. Ahead-of-Time compilation is most useful if you use it in combination with the -O=all,-shared flag which enables all of the optimizations in the code generator to be performed. Some of those optimizations are not practical for Just-in-Time compilation since they might be very time consuming. Unlike the .NET Framework, Ahead-of-Time compilation will not generate domain independent code: it generates the same code that the Just-in-Time compiler would produce. Since most applications use a single domain, this is fine. If you want to optimize the generated code for use in multi-domain applications, consider using the -O=shared flag. This pre-compiles the methods, but the original assembly is still required to execute as this one contains the metadata and exception information which is not available on the generated file. When precompiling code, you might want to compile with all optimizations (-O=all). Pre-compiled code is position independent code. Precompilation is just a mechanism to reduce startup time, increase code sharing across multiple mono processes and avoid just-in-time compilation program startup costs. The original assembly must still be present, as the metadata is contained there. AOT code typically can not be moved from one computer to another (CPU-specific optimizations that are detected at runtime) so you should not try to move the pre-generated assemblies or package the pre-generated assemblies for deployment. A few options are available as a parameter to the <code>--aot </code> command line option. The options are separated by commas, and more than one can be specified:</dd>
 <dl>
 <dl>
 <dt><i>asmonly</i></dt>
@@ -79,10 +79,8 @@ description: "mono – Mono's ECMA-CLI native code generator (Just-in-Time and A
 <dd> cpu=native allows AOT mode to use all instructions current CPU supports, e.g. AVX2, SSE42, etc. Default value is &#8216;generic&#8217;. <i>mattr=[cpu feature]</i> Allows AOT code generator to use specified CPU features where possible including `System.Runtime.Intrinsics.*&#8217;. E.g. `mattr=+avx2,mattr=-lzcnt&#8217; unlocks sse1-4.2, avx1-2 and disables lzcnt. It&#8217;s useful for cross-compilation or when it&#8217;s not possible to use `-mcpu=native&#8217; (which enables all cpu feature current cpu has). <i>llvm-outfile=[filename]</i> Gives the path for the temporary LLVM bitcode file created during AOT. <i>dedup</i> Each AOT module will typically contain the code for inflated methods and wrappers that are called by code in that module. In dedup mode, we identify and skip compiling all of those methods. When using this mode with fullaot, dedup-include is required or these methods will remain missing.</dd>
 <dt><i>dedup-include=[filename]</i></dt>
 <dd> In dedup-include mode, we are in the pass of compilation where we compile the methods that we had previously skipped. All of them are emitted into the assembly that is passed as this option. We consolidate the many duplicate skipped copies of the same method into one.</dd>
-<dt>
-</dt><dt><i>info</i></dt>
-<dd>
-</dd><dd> Print the architecture the AOT in this copy of Mono targets and quit.</dd>
+<dt><i>info</i></dt>
+<dd> Print the architecture the AOT in this copy of Mono targets and quit.</dd>
 <dt><i>interp</i></dt>
 <dd> Generates all required wrappers, so that it is possible to run &#8211;interpreter without any code generation at runtime. This option only makes sense with <code>mscorlib.dll</code>. Embedders can set</dd>
 <dt><i>depfile=[filename]</i></dt>
@@ -145,24 +143,23 @@ mono_aot_register_module(mono_aot_module_hello_info);</p>
 <dt><i>no-opt</i></dt>
 <dd> Instructs the AOT compiler tot no call opt when compiling with LLVM.</dd></dl>
 <p> For more information about AOT, see: <a rel="nofollow" href="http://www.mono-project.com/docs/advanced/aot/">http://www.mono-project.com/docs/advanced/aot/</a></dl>
-<dt><code>&#8211;aot-path=PATH</code></dt>
+<dt><code>--aot-path=PATH</code></dt>
 <dd> List of additional directories to search for AOT images.</dd>
-<dt><code>&#8211;apply-bindings=FILE</code></dt>
+<dt><code>--apply-bindings=FILE</code></dt>
 <dd> Apply the assembly bindings from the specified configuration file when running the AOT compiler. This is useful when compiling an auxiliary assembly that is referenced by a main assembly that provides a configuration file. For example, if app.exe uses lib.dll then in order to make the assembly bindings from app.exe.config available when compiling lib.dll ahead of time, use: </dd>
 <pre>
         mono --apply-bindings=app.exe.config --aot lib.dll
 </pre>
-<dt><code>&#8211;assembly-loader=MODE</code></dt>
+<dt><code>--assembly-loader=MODE</code></dt>
 <dd> If mode is <code>strict</code>, Mono will check that the public key token, culture and version of a candidate assembly matches the requested strong name. If mode is <code>legacy</code>, as long as the name matches, the candidate will be allowed. <code>strict</code> is the behavior consistent with .NET Framework but may break some existing mono-based applications. The default is <code>legacy</code>.</dd>
-<dt><code>&#8211;attach=[options]</code></dt>
+<dt><code>--attach=[options]</code></dt>
 <dd> Currently the only option supported by this command line argument is <code>disable</code> which disables the attach functionality.</dd>
-<dt><code>&#8211;config filename</code></dt>
+<dt><code>--config filename</code></dt>
 <dd> Load the specified configuration file instead of the default one(s). The default files are /etc/mono/config and ~/.mono/config or the file specified in the MONO_CONFIG environment variable, if set. See the <a href="/docs/linux/man/5-mono-config/">mono-config</a>(5) man page for details on the format of this file.</dd>
-<dt><code>&#8211;debugger-agent=[options]</code></dt>
+<dt><code>--debugger-agent=[options]</code></dt>
 <dd> This instructs the Mono runtime to start a debugging agent inside the Mono runtime and connect it to a client user interface will control the Mono process. This option is typically used by IDEs, like the MonoDevelop or Visual Studio IDEs.</dd>
 <dl>
-<dt>
-</dt><dd> The configuration is specified using one of more of the following options:</dd>
+<dd> The configuration is specified using one of more of the following options:</dd>
 <dl>
 <dl>
 <dt><i>address=host:port</i></dt>
@@ -181,34 +178,34 @@ mono_aot_register_module(mono_aot_module_hello_info);</p>
 <dd> This is used to specify the transport that the debugger will use to communicate. It must be specified and currently requires this to be &#8216;dt_socket&#8217;.</dd></dl>
 </dl>
 <dl>
-<dt><code>&#8211;desktop</code></dt>
+<dt><code>--desktop</code></dt>
 <dd> Configures the virtual machine to be better suited for desktop applications. Currently this sets the GC system to avoid expanding the heap as much as possible at the expense of slowing down garbage collection a bit.</dd>
-<dt><code>&#8211;full-aot</code></dt>
+<dt><code>--full-aot</code></dt>
 <dd> This flag instructs the Mono runtime to not generate any code at runtime and depend exclusively on the code generated from using mono &#8211;aot=full previously. This is useful for platforms that do not permit dynamic code generation, or if you need to run assemblies that have been stripped of IL (for example using mono-cil-strip). Notice that this feature will abort execution at runtime if a codepath in your program, or Mono&#8217;s class libraries attempts to generate code dynamically. You should test your software upfront and make sure that you do not use any dynamic features.</dd>
-<dt><code>&#8211;full-aot-interp</code></dt>
+<dt><code>--full-aot-interp</code></dt>
 <dd> Same as &#8211;full-aot with fallback to the interpreter.</dd>
-<dt><code>&#8211;gc=boehm</code>, <code>&#8211;gc=sgen</code></dt>
+<dt><code>--gc=boehm</code>, <code>--gc=sgen</code></dt>
 <dd> Selects the Garbage Collector engine for Mono to use, Boehm or SGen. Currently this merely ensures that you are running either the <i>mono</i> or <i>mono-sgen</i> commands. This flag can be set in the <code>MONO_ENV_OPTIONS</code> environment variable to force all of your child processes to use one particular kind of GC with the Mono runtime.</dd>
-<dt><code>&#8211;gc-debug=[options]</code></dt>
+<dt><code>--gc-debug=[options]</code></dt>
 <dd> Command line equivalent of the <code>MONO_GC_DEBUG</code> environment variable.</dd>
-<dt><code>&#8211;gc-params=[options]</code></dt>
+<dt><code>--gc-params=[options]</code></dt>
 <dd> Command line equivalent of the <code>MONO_GC_PARAMS</code> environment variable.</dd>
-<dt><code>&#8211;arch=32</code>, <code>&#8211;arch=64</code></dt>
+<dt><code>--arch=32</code>, <code>--arch=64</code></dt>
 <dd> (Mac OS X only): Selects the bitness of the Mono binary used, if available. If the binary used is already for the selected bitness, nothing changes. If not, the execution switches to a binary with the selected bitness suffix installed side by side (for example, &#8216;/bin/mono &#8211;arch=64&#8217; will switch to &#8216;/bin/mono64&#8217; iff &#8216;/bin/mono&#8217; is a 32-bit build).</dd>
-<dt><code>&#8211;help</code>, <code>-h</code></dt>
+<dt><code>--help</code>, <code>-h</code></dt>
 <dd> Displays usage instructions.</dd>
-<dt><code>&#8211;interpreter</code></dt>
+<dt><code>--interpreter</code></dt>
 <dd> The Mono runtime will use its interpreter to execute a given assembly. The interpreter is usually slower than the JIT, but it can be useful on platforms where code generation at runtime is not allowed.</dd>
-<dt><code>&#8211;hybrid-aot</code></dt>
+<dt><code>--hybrid-aot</code></dt>
 <dd> This flag allows the Mono runtime to run assemblies that have been stripped of IL, for example using mono-cil-strip. For this to work, the assembly must have been AOT compiled with &#8211;aot=hybrid. </dd>
 <p> This flag is similar to &#8211;full-aot, but it does not disable the JIT. This means you can use dynamic features such as System.Reflection.Emit.</p>
-<dt><code>&#8211;llvm</code></dt>
+<dt><code>--llvm</code></dt>
 <dd> If the Mono runtime has been compiled with LLVM support (not available in all configurations), Mono will use the LLVM optimization and code generation engine to JIT or AOT compile. For more information, consult: <a rel="nofollow" href="http://www.mono-project.com/docs/advanced/mono-llvm/">http://www.mono-project.com/docs/advanced/mono-llvm/</a></dd>
-<dt><code>&#8211;ffast-math</code></dt>
+<dt><code>--ffast-math</code></dt>
 <dd> This flag allows Mono and LLVM to apply aggressive floating point optimizations. Can break IEEE754 compliance.</dd>
-<dt><code>&#8211;nollvm</code></dt>
+<dt><code>--nollvm</code></dt>
 <dd> When using a Mono that has been compiled with LLVM support, it forces Mono to fallback to its JIT engine and not use the LLVM backend.</dd>
-<dt><code>&#8211;optimize=MODE</code>, <code>-O=MODE</code></dt>
+<dt><code>--optimize=MODE</code>, <code>-O=MODE</code></dt>
 <dd> MODE is a comma separated list of optimizations. They also allow optimizations to be turned off by prefixing the optimization name with a minus sign. In general, Mono has been tuned to use the default set of flags, before using these flags for a deployment setting, you might want to actually measure the benefits of using them. The following optimization flags are implemented in the core engine:<br/>
 abcrem Array bound checks removal<br/>
         all Turn on all optimizations<br/>
@@ -226,8 +223,7 @@ abcrem Array bound checks removal<br/>
 </pre>
 <p> The flags that are flagged with [arch-dependency] indicate that the given option if used in combination with Ahead of Time compilation (&#8211;aot flag) would produce pre-compiled code that will depend on the current CPU and might not be safely moved to another computer.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The following optimizations are supported</p>
 </dd><dl>
 <dt><i>float32</i></dt>
@@ -235,22 +231,22 @@ abcrem Array bound checks removal<br/>
 <dt><i>inline</i></dt>
 <dd> Controls whether the runtime should attempt to inline (the default), or not inline methods invocations</dd></dl>
 </dl>
-<p> <code>&#8211;response=FILE</code> Provides a response file, this instructs the Mono command to read other command line options from the specified file, as if the options had been specified on the command line. Useful when you have very long command lines.</p>
-<dt><code>&#8211;runtime=VERSION</code></dt>
+<p> <code>--response=FILE</code> Provides a response file, this instructs the Mono command to read other command line options from the specified file, as if the options had been specified on the command line. Useful when you have very long command lines.</p>
+<dt><code>--runtime=VERSION</code></dt>
 <dd> Mono supports different runtime versions. The version used depends on the program that is being run or on its configuration file (named program.exe.config). This option can be used to override such autodetection, by forcing a different runtime version to be used. Note that this should only be used to select a later compatible runtime version than the one the program was compiled against. A typical usage is for running a 1.1 program on a 2.0 version: </dd>
 <pre>
          mono --runtime=v2.0.50727 program.exe
 </pre>
-<dt><code>&#8211;server</code></dt>
+<dt><code>--server</code></dt>
 <dd> Configures the virtual machine to be better suited for server operations (currently, allows a heavier threadpool initialization).</dd>
-<dt><code>&#8211;use-map-jit</code></dt>
+<dt><code>--use-map-jit</code></dt>
 <dd> Instructs Mono to generate code using MAP_JIT on MacOS. Necessary for bundled applications.</dd>
-<dt><code>&#8211;verify-all</code></dt>
+<dt><code>--verify-all</code></dt>
 <dd> Verifies mscorlib and assemblies in the global assembly cache for valid IL, and all user code for IL verifiability. </dd>
-<p> This is different from <code>&#8211;security</code>&#8216;s verifiable or validil in that these options only check user code and skip mscorlib and assemblies located on the global assembly cache.</p>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<p> This is different from <code>--security</code>&#8216;s verifiable or validil in that these options only check user code and skip mscorlib and assemblies located on the global assembly cache.</p>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Prints JIT version information (system configuration, release number and branch names if available).</dd>
-<dt><code>&#8211;version=number</code></dt>
+<dt><code>--version=number</code></dt>
 <dd> Print version number only. </dd>
 </dl>
 </dl>
@@ -258,25 +254,23 @@ abcrem Array bound checks removal<br/>
 <h2>DEVELOPMENT OPTIONS</h2>
 <p> The following options are used to help when developing a JITed application.</p>
 <dl>
-<dt><code>&#8211;debug</code>, <code>&#8211;debug=OPTIONS</code></dt>
+<dt><code>--debug</code>, <code>--debug=OPTIONS</code></dt>
 <dd> Turns on the debugging mode in the runtime. If an assembly was compiled with debugging information, it will produce line number information for stack traces.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The optional OPTIONS argument is a comma separated list of debugging options. These options are turned off by default since they generate much larger and slower code at runtime.</p>
 </dd><dl>
 <dt>The following options are supported:</dt>
-<dd>
-</dd><dt><i>casts</i></dt>
+<dt><i>casts</i></dt>
 <dd> Produces a detailed error when throwing a InvalidCastException. This option needs to be enabled as this generates more verbose code at execution time.</dd>
 <dt><i>mdb-optimizations</i></dt>
 <dd> Disable some JIT optimizations which are usually only disabled when running inside the debugger. This can be helpful if you want to attach to the running process with mdb.</dd>
 <dt><i>gdb</i></dt>
 <dd> Generate and register debugging information with gdb. This is only supported on some platforms, and only when using gdb 7.0 or later.</dd></dl>
 </dl>
-<dt><code>&#8211;profile</code>[=<i>profiler</i>[:<i>profiler_args</i>]]</dt>
+<dt><code>--profile</code>[=<i>profiler</i>[:<i>profiler_args</i>]]</dt>
 <dd> Loads a profiler module with the given arguments. For more information, see the <code>PROFILING</code> section. This option can be used multiple times; each time will load an additional profiler module.</dd>
-<dt><code>&#8211;trace[=expression]</code></dt>
+<dt><code>--trace[=expression]</code></dt>
 <dd> Shows method names as they are invoked. By default all methods are traced. The trace can be customized to include or exclude methods, classes or assemblies. A trace expression is a comma separated list of targets, each target can be prefixed with a minus sign to turn off a particular target. The words `program&#8217;, `all&#8217; and `disabled&#8217; have special meaning. `program&#8217; refers to the main program being executed, and `all&#8217; means all the method calls. The `disabled&#8217; option is used to start up with tracing disabled. It can be enabled at a later point in time in the program by sending the SIGUSR2 signal to the runtime. Assemblies are specified by their name, for example, to trace all calls in the System assembly, use: </dd>
 <pre>
         mono --trace=System app.exe
@@ -309,9 +303,9 @@ abcrem Array bound checks removal<br/>
 <pre>
         mono --trace=N:System.Xml
 </pre>
-<dt><code>&#8211;no-x86-stack-align</code></dt>
+<dt><code>--no-x86-stack-align</code></dt>
 <dd> Don&#8217;t align stack frames on the x86 architecture. By default, Mono aligns stack frames to 16 bytes on x86, so that local floating point and SIMD variables can be properly aligned. This option turns off the alignment, which usually saves one instruction per call, but might result in significantly lower floating point and SIMD performance.</dd>
-<dt><code>&#8211;jitmap</code></dt>
+<dt><code>--jitmap</code></dt>
 <dd> Generate a JIT method map in a /tmp/perf-PID.map file. This file is then used, for example, by the perf tool included in recent Linux kernels. Each line in the file has: </dd>
 <pre>
         HEXADDR HEXSIZE methodname
@@ -320,17 +314,17 @@ abcrem Array bound checks removal<br/>
 <h2>JIT MAINTAINER OPTIONS</h2>
 <p> The maintainer options are only used by those developing the runtime itself, and not typically of interest to runtime users or developers.</p>
 <dl>
-<dt><code>&#8211;bisect=optimization:filename</code></dt>
+<dt><code>--bisect=optimization:filename</code></dt>
 <dd> This flag is used by the automatic optimization bug bisector. It takes an optimization flag and a filename of a file containing a list of full method names, one per line. When it compiles one of the methods in the file it will use the optimization given, in addition to the optimizations that are otherwise enabled. Note that if the optimization is enabled by default, you should disable it with `-O`, otherwise it will just apply to every method, whether it&#8217;s in the file or not.</dd>
-<dt><code>&#8211;break method</code></dt>
+<dt><code>--break method</code></dt>
 <dd> Inserts a breakpoint before the method whose name is `method&#8217; (namespace.class:methodname). Use `Main&#8217; as method name to insert a breakpoint on the application&#8217;s main method. You can use it also with generics, for example &quot;System.Collections.Generic.Queue`1:Peek&quot;</dd>
-<dt><code>&#8211;breakonex</code></dt>
+<dt><code>--breakonex</code></dt>
 <dd> Inserts a breakpoint on exceptions. This allows you to debug your application with a native debugger when an exception is thrown.</dd>
-<dt><code>&#8211;compile name</code></dt>
+<dt><code>--compile name</code></dt>
 <dd> This compiles a method (namespace.name:methodname), this is used for testing the compiler performance or to examine the output of the code generator.</dd>
-<dt><code>&#8211;compile-all</code></dt>
+<dt><code>--compile-all</code></dt>
 <dd> Compiles all the methods in an assembly. This is used to test the compiler performance or to examine the output of the code generator</dd>
-<dt><code>&#8211;graph=TYPE METHOD</code></dt>
+<dt><code>--graph=TYPE METHOD</code></dt>
 <dd> This generates a postscript file with a graph with the details about the specified method (namespace.name:methodname). This requires `dot&#8217; and ghostview to be installed (it expects Ghostview to be called &quot;gv&quot;). The following graphs are available: </dd>
 <pre>
           cfg        Control Flow Graph (CFG)
@@ -340,13 +334,13 @@ abcrem Array bound checks removal<br/>
           optcode    CFG showing code after IR optimizations
 </pre>
 <p> Some graphs will only be available if certain optimizations are turned on.</p>
-<dt><code>&#8211;ncompile</code></dt>
+<dt><code>--ncompile</code></dt>
 <dd> Instruct the runtime on the number of times that the method specified by &#8211;compile (or all the methods if &#8211;compile-all is used) to be compiled. This is used for testing the code generator performance.</dd>
-<dt><code>&#8211;stats</code></dt>
+<dt><code>--stats</code></dt>
 <dd> Displays information about the work done by the runtime during the execution of an application.</dd>
-<dt><code>&#8211;wapi=hps|semdel</code></dt>
+<dt><code>--wapi=hps|semdel</code></dt>
 <dd> Perform maintenance of the process shared data. semdel will delete the global semaphore. hps will list the currently used handles.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Increases the verbosity level, each time it is listed, increases the verbosity level to include more information (including, for example, a disassembly of the native code produced, code selector info etc.).</dd></dl>
 <h2>ATTACH SUPPORT</h2>
 <p> The Mono runtime allows external processes to attach to a running process and load assemblies into the running program. To attach to the process, a special protocol is implemented in the Mono.Management assembly. </p>
@@ -354,7 +348,7 @@ abcrem Array bound checks removal<br/>
 <p> The code is loaded into the root domain, and it starts execution on the special runtime attach thread. The attached program should create its own threads and return after invocation. </p>
 <p> This support allows for example debugging applications by having the csharp shell attach to running processes.</p>
 <h2>PROFILING</h2>
-<p> The Mono runtime includes a profiler API that dynamically loaded profiler modules and embedders can use to collect performance-related data about an application. Profiler modules are loaded by passing the <code>&#8211;profile</code> command line argument to the Mono runtime. </p>
+<p> The Mono runtime includes a profiler API that dynamically loaded profiler modules and embedders can use to collect performance-related data about an application. Profiler modules are loaded by passing the <code>--profile</code> command line argument to the Mono runtime. </p>
 <p> Mono ships with a few profiler modules, of which the <code>log</code> profiler is the most feature-rich. It is also the default profiler if the <i>profiler</i> argument is not given, or if <code>default</code> is given. It is possible to write your own profiler modules; see the <code>Custom profilers</code> sub-section.</p>
 <h3>Log profiler</h3>
 <p> The log profiler can be used to collect a lot of information about a program running in the Mono runtime. This data can be used (both while the process is running and later) to do analyses of the program behavior, determine resource usage, performance issues or even look for particular execution patterns. </p>
@@ -370,12 +364,12 @@ abcrem Array bound checks removal<br/>
 <p> Custom profiler modules can be loaded in exactly the same way as the standard modules that ship with Mono. They can also access the same profiler API to gather all kinds of information about the code being executed. </p>
 <p> For example, to use a third-party profiler called <code>custom</code>, you would load it like this: </p>
 <pre>
-<dl><dt></dt><dd>mono --profile=custom program.exe
+<dl><dd>mono --profile=custom program.exe
 </dd></dl>
 </pre>
 <p> You could also pass arguments to it: </p>
 <pre>
-<dl><dt></dt><dd>mono --profile=custom:arg1,arg2=arg3 program.exe
+<dl><dd>mono --profile=custom:arg1,arg2=arg3 program.exe
 </dd></dl>
 </pre>
 <p> In the above example, Mono will load the profiler from the shared library called <i>libmono-profiler-custom.so</i> (name varies based on platform, e.g., <i>libmono-profiler-custom.dylib</i> on OS X). This profiler module must be on your dynamic linker library path (<code>LD_LIBRARY_PATH</code> on most systems, <code>DYLD_LIBRARY_PATH</code> on OS X). </p>
@@ -388,7 +382,7 @@ abcrem Array bound checks removal<br/>
 </pre>
 <p> Where pid is the Process ID of the Mono process you want to examine. The process will continue running afterwards, but its state is not guaranteed. </p>
 <p> <code>Important:</code> this is a last-resort mechanism for debugging applications and should not be used to monitor or probe a production application. The integrity of the runtime after sending this signal is not guaranteed and the application might crash or terminate at any given point afterwards. </p>
-<p> The <code>&#8211;debug=casts</code> option can be used to get more detailed information for Invalid Cast operations, it will provide information about the types involved. </p>
+<p> The <code>--debug=casts</code> option can be used to get more detailed information for Invalid Cast operations, it will provide information about the types involved. </p>
 <p> You can use the MONO_LOG_LEVEL and MONO_LOG_MASK environment variables to get verbose debugging output about the execution of your application within Mono. </p>
 <p> The <i>MONO_LOG_LEVEL</i> environment variable if set, the logging level is changed to the set value. Possible values are &quot;error&quot;, &quot;critical&quot;, &quot;warning&quot;, &quot;message&quot;, &quot;info&quot;, &quot;debug&quot;. The default value is &quot;error&quot;. Messages with a logging level greater then or equal to the log level will be printed to stdout/stderr. </p>
 <p> Use &quot;info&quot; to track the dynamic loading of assemblies. </p>
@@ -478,10 +472,8 @@ command script import $PREFIX/lib/mono/lldb/mono.py
 <p> The default is &quot;null&quot; on Unix (and versions of Windows before NT), and &quot;win32&quot; on Windows NT (and higher).</dl>
 <dt><code>MONO_EXTERNAL_ENCODINGS</code></dt>
 <dd> If set, contains a colon-separated list of text encodings to try when turning externally-generated text (e.g. command-line arguments or filenames) into Unicode. The encoding names come from the list provided by iconv, and the special case &quot;default_locale&quot; which refers to the current locale&#8217;s default encoding.</dd>
-<dt>
-</dt><dd> When reading externally-generated text strings UTF-8 is tried first, and then this list is tried in order with the first successful conversion ending the search. When writing external text (e.g. new filenames or arguments to new processes) the first item in this list is used, or UTF-8 if the environment variable is not set.</dd>
-<dt>
-</dt><dd> The problem with using MONO_EXTERNAL_ENCODINGS to process your files is that it results in a problem: although its possible to get the right file name it is not necessarily possible to open the file. In general if you have problems with encodings in your filenames you should use the &quot;convmv&quot; program.</dd>
+<dd> When reading externally-generated text strings UTF-8 is tried first, and then this list is tried in order with the first successful conversion ending the search. When writing external text (e.g. new filenames or arguments to new processes) the first item in this list is used, or UTF-8 if the environment variable is not set.</dd>
+<dd> The problem with using MONO_EXTERNAL_ENCODINGS to process your files is that it results in a problem: although its possible to get the right file name it is not necessarily possible to open the file. In general if you have problems with encodings in your filenames you should use the &quot;convmv&quot; program.</dd>
 <dt><code>MONO_GC_PARAMS</code></dt>
 <dd> When using Mono with the SGen garbage collector this variable controls several parameters of the collector. The variable&#8217;s value is a comma separated list of words.</dd>
 <dl>
@@ -530,8 +522,7 @@ command script import $PREFIX/lib/mono/lldb/mono.py
 <dt><code>print-pinning</code></dt>
 <dd> Gathers statistics on the classes whose objects are pinned in the nursery and for which global remset entries are added. Prints those statistics when shutting down.</dd>
 <dt><code>collect-before-allocs</code></dt>
-<dd>
-</dd><dt><code>check-remset-consistency</code></dt>
+<dt><code>check-remset-consistency</code></dt>
 <dd> This performs a remset consistency check at various opportunities, and also clears the nursery at collection time, instead of the default, when buffers are allocated (clear-at-gc). The consistency check ensures that there are no major to minor references that are not on the remembered sets.</dd>
 <dt><code>mod-union-consistency-check</code></dt>
 <dd> Checks that the mod-union cardtable is consistent before each finishing major collection pause. This check is only applicable to concurrent major collectors.</dd>
@@ -779,8 +770,7 @@ Windows, Mac OS, iOS or Android.</p>
 <p> On some platforms, Mono can expose a set of DTrace probes (also known as user-land statically defined, USDT Probes).</p>
 <dl>
 <dt>They are defined in the file `mono.d&#8217;.</dt>
-<dd>
-</dd><dt><code>ves-init-begin, ves-init-end</code></dt>
+<dt><code>ves-init-begin, ves-init-end</code></dt>
 <dd> Begin and end of runtime initialization.</dd>
 <dt><code>method-compile-begin, method-compile-end</code></dt>
 <dd> Begin and end of method compilation. The probe arguments are class name, method name and signature, and in case of method-compile-end success or failure of compilation.</dd>

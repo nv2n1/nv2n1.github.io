@@ -7,7 +7,7 @@ url: "/docs/linux/man/8-ettercap_plugins/"
 description: "ettercap-plugins NG-0.7.3 – A collection of plugins for ettercap"
 ---
 
-<p><code>ettercap-plugins NG-0.7.3 &#8211; A collection of plugins for ettercap</code> </p>
+<p><code>ettercap-plugins NG-0.7.3 -- A collection of plugins for ettercap</code> </p>
 <h2>Description</h2>
 <p><a href="/docs/linux/man/8-ettercap/">Ettercap</a>(8) supports loadable modules at runtime. They are called plugins and they come within the source tarball. They are automatically compiled if your system supports them or until you specify the &#8211;disable-plugins option to the configure script.<br/>
  Some of older ettercap plugins (roper, banshee, and so on) have not been ported in the new version. By the way, you can achieve the same results by using new filtering engine.<br/>

@@ -4,6 +4,7 @@ name: "xtchangemanagedset"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xtchangemanagedset/"
+description: "XtManageChildren, XtManageChild, XtUnmanageChildren, XtUnmanageChild, XtChangeManagedSet, XtIsManaged - manage and unmanage children"
 ---
 
 XtManageChildren, XtManageChild, XtUnmanageChildren, XtUnmanageChild, XtChangeManagedSet, XtIsManaged - manage and unmanage children 
@@ -41,7 +42,7 @@ XtManageChildren, XtManageChild, XtUnmanageChildren, XtUnmanageChild, XtChangeMa
 </dt><dd>Returns immediately if the common parent is being destroyed; otherwise, for each unique child on the list, <b>XtManageChildren</b> ignores the child if it already is managed or is being destroyed and marks it if not.
 </dd><dt>&bull;
 </dt><dd>If the parent is realized and after all children have been marked, it makes some of the newly managed children viewable:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>-
+</dd><dl COMPACT><dl COMPACT><dt>-
 </dt><dd>Calls the change_managed routine of the widgets' parent.
 </dd><dt>-
 </dt><dd>Calls <b>XtRealizeWidget</b> on each previously unmanaged child that is unrealized.
@@ -61,7 +62,7 @@ XtManageChildren, XtManageChild, XtUnmanageChildren, XtUnmanageChild, XtChangeMa
 </dt><dd>Issues an error if the children do not all have the same parent or if the parent is not a subclass of <b>compositeWidgetClass</b>.
 </dd><dt>&bull;
 </dt><dd>Returns immediately if the common parent is being destroyed; otherwise, for each unique child on the list, <b>XtUnmanageChildren</b> performs the following:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>-
+</dd><dl COMPACT><dl COMPACT><dt>-
 </dt><dd>Ignores the child if it already is unmanaged or is being destroyed and marks it if not.
 </dd><dt>-
 </dt><dd>If the child is realized, it makes it nonvisible by unmapping it.</dd></dl></dl><dt>&bull;
@@ -79,21 +80,21 @@ XtManageChildren, XtManageChild, XtUnmanageChildren, XtUnmanageChild, XtChangeMa
 </dt><dd>Returns immediately if the common parent is being destroyed.
 </dd><dt>&bull;
 </dt><dd>If no <b>CompositeClassExtension</b> is defined, or a <b>CompositeClassExtension</b> is defined but with an <i>allows_change_managed_set</i> field with a value of <b>False</b>, and <b>XtChangeManagedSet</b> was invoked with a non-NULL <i>do_change_proc</i> procedure then <b>XtChangeManagedSet</b> performs the following:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>-
+</dd><dl COMPACT><dl COMPACT><dt>-
 </dt><dd>Calls <b>XtUnmanageChildren</b> (<i>unmanage_children</i>, <i>num_unmanage_children</i>).
 </dd><dt>-
 </dt><dd>Calls the <i>do_change_proc</i> specified.
 </dd><dt>-
 </dt><dd>Calls <b>XtManageChildren</b> (<i>manage_children</i>, <i>num_manage_children</i>) and then returns immediately.</dd></dl></dl><dt>&bull;
 </dt><dd>Otherwise, if a <b>CompositeClassExtension</b> is defined with an <i>allows_change_managed_set</i> field with a value of <b>True</b>, or if no <b>CompositeClassExtension</b> is defined, and <b>XtChangeManagedSet </b> was invoked with a NULL <i>do_change_proc</i> procedure, then the following is performed:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>-
+</dd><dl COMPACT><dl COMPACT><dt>-
 </dt><dd>For each child on the <i>unmanage_children</i> list; if the child is already unmanaged or is being destroyed it is ignored, otherwise it is marked as being unmanaged and if it is realized it is made nonvisible by being unmapped.
 </dd><dt>-
 </dt><dd>If the <i>do_change_proc</i> procedure is non-NULL then it is invoked as specified.
 </dd><dt>-
 </dt><dd>For each child on the <i>manage_children</i> list; if the child is already managed or it is being destroyed it is ignored, otherwise it is marked as managed</dd></dl></dl><dt>&bull;
 </dt><dd>If the parent is realized and after all children have been marked, the change_managed method of the parent is invoked and subsequently some of the newly managed children are made viewable by:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>-
+</dd><dl COMPACT><dl COMPACT><dt>-
 </dt><dd>Calling <b>XtRealizeWidget</b> on each of the previously unmanaged child that is unrealized.
 </dd><dt>-
 </dt><dd>Mapping each previously unmanaged child that has <i>map_when_managed</i> <b>True</b>.</dd></dl></dl>

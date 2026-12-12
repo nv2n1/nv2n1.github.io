@@ -13,8 +13,7 @@ description: "ccw_dev_id_is_equal – compare two ccw_dev_ids"
 <h2>Arguments</h2>
 <p><i>dev_id1</i></p>
 <dl>
-<dd>
-</dd><dd>a ccw_dev_id</dd></dl>
+<dd>a ccw_dev_id</dd></dl>
 <p> <i>dev_id2</i></p>
 <dl>
 <dd>another ccw_dev_id</dd></dl>

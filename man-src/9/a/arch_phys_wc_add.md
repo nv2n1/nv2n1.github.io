@@ -4,6 +4,7 @@ name: "arch_phys_wc_add"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-arch_phys_wc_add/"
+description: "arch_phys_wc_add - add a WC MTRR and handle errors if PAT is unavailable"
 ---
 
 arch_phys_wc_add - add a WC MTRR and handle errors if PAT is unavailable
@@ -15,7 +16,7 @@ arch_phys_wc_add - add a WC MTRR and handle errors if PAT is unavailable
 <h2>Arguments</h2>
 
 <i>base</i>
-<dl><dd></dd><dd>Physical base address</dd></dl>
+<dl><dd>Physical base address</dd></dl>
  
 
  <i>size</i>

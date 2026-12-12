@@ -4,6 +4,7 @@ name: "shorewall6-blrules"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-shorewall6-blrules/"
+description: "blrules - shorewall6 Blacklist file"
 ---
 
 blrules - shorewall6 Blacklist file

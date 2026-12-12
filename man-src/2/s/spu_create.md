@@ -28,18 +28,14 @@ int spu_create(const char *pathname, int flags, mode_t mode,
 <dd> Rather than using signals for reporting DMA errors, use the <i>event</i> argument to <code><a href="/docs/linux/man/2-spu_run/">spu_run</a></code>(2).</dd>
 <dt><code>SPU_CREATE_GANG</code></dt>
 <dd> Create an SPU gang instead of a context. (A gang is a group of SPU contexts that are functionally related to each other and which share common scheduling parameters&#8212;priority and policy. In the future, gang scheduling may be implemented causing the group to be switched in and out as a single unit.)</dd>
-<dt>
-</dt><dd> A new directory will be created at the location specified by the <i>pathname</i> argument. This gang may be used to hold other SPU contexts, by providing a pathname that is within the gang directory to further calls to <code>spu_create</code>().</dd>
+<dd> A new directory will be created at the location specified by the <i>pathname</i> argument. This gang may be used to hold other SPU contexts, by providing a pathname that is within the gang directory to further calls to <code>spu_create</code>().</dd>
 <dt><code>SPU_CREATE_NOSCHED</code></dt>
 <dd> Create a context that is not affected by the SPU scheduler. Once the context is run, it will not be scheduled out until it is destroyed by the creating process.</dd>
-<dt>
-</dt><dd> Because the context cannot be removed from the SPU, some functionality is disabled for <code>SPU_CREATE_NOSCHED</code> contexts. Only a subset of the files will be available in this context directory in <code>spufs</code>. Additionally, <code>SPU_CREATE_NOSCHED</code> contexts cannot dump a core file when crashing.</dd>
-<dt>
-</dt><dd> Creating <code>SPU_CREATE_NOSCHED</code> contexts requires the <code>CAP_SYS_NICE</code> capability.</dd>
+<dd> Because the context cannot be removed from the SPU, some functionality is disabled for <code>SPU_CREATE_NOSCHED</code> contexts. Only a subset of the files will be available in this context directory in <code>spufs</code>. Additionally, <code>SPU_CREATE_NOSCHED</code> contexts cannot dump a core file when crashing.</dd>
+<dd> Creating <code>SPU_CREATE_NOSCHED</code> contexts requires the <code>CAP_SYS_NICE</code> capability.</dd>
 <dt><code>SPU_CREATE_ISOLATE</code></dt>
 <dd> Create an isolated SPU context. Isolated contexts are protected from some PPE (PowerPC Processing Element) operations, such as access to the SPU local store and the NPC register.</dd>
-<dt>
-</dt><dd> Creating <code>SPU_CREATE_ISOLATE</code> contexts also requires the <code>SPU_CREATE_NOSCHED</code> flag.</dd>
+<dd> Creating <code>SPU_CREATE_ISOLATE</code> contexts also requires the <code>SPU_CREATE_NOSCHED</code> flag.</dd>
 <dt><code>SPU_CREATE_AFFINITY_SPU</code> (since Linux 2.6.23)</dt>
 <dd> Create a context with affinity to another SPU context. This affinity information is used within the SPU scheduling algorithm. Using this flag requires that a file descriptor referring to the other SPU context be passed in the <i>neighbor_fd</i> argument.</dd>
 <dt><code>SPU_CREATE_AFFINITY_MEM</code> (since Linux 2.6.23)</dt>

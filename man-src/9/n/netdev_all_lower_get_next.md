@@ -4,6 +4,7 @@ name: "netdev_all_lower_get_next"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_all_lower_get_next/"
+description: "netdev_all_lower_get_next - Get the next device from all lower neighbour list"
 ---
 
 netdev_all_lower_get_next - Get the next device from all lower neighbour list
@@ -15,7 +16,7 @@ netdev_all_lower_get_next - Get the next device from all lower neighbour list
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
  
 
  <i>iter</i>

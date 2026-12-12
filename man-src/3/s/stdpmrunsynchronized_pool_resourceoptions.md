@@ -4,6 +4,7 @@ name: "stdpmrunsynchronized_pool_resourceoptions"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpmrunsynchronized_pool_resourceoptions/"
+description: "std::pmr::unsynchronized_pool_resource::options - std::pmr::unsynchronized_pool_resource::options"
 ---
 
 std::pmr::unsynchronized_pool_resource::options - std::pmr::unsynchronized_pool_resource::options
@@ -18,5 +19,5 @@ The values in the returned struct may differ from those supplied to the construc
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Constructs a unsynchronized_pool_resource 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Constructs a unsynchronized_pool_resource 
 constructor <i>(public member function)</i> 

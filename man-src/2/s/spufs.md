@@ -120,7 +120,7 @@ description: "spufs – the SPU file system"
 <h2>EXAMPLES</h2>
 <dl>
 <dt><code>/etc/fstab entry</code></dt>
-<dd> none <tt>&nbsp;<wbr></tt>/spu <tt>&nbsp;<wbr>&nbsp;<wbr></tt>spufs <tt>&nbsp;<wbr></tt>gid=spu <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0</dd>
+<dd> none <tt>&nbsp;</tt>/spu <tt>&nbsp;&nbsp;</tt>spufs <tt>&nbsp;</tt>gid=spu <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0</dd>
 </dl>
 <h2>AUTHORS</h2>
 <p> Arnd Bergmann &lt;arndb [at] de.ibm.com&gt;, Mark Nutter &lt;mnutter [at] us.ibm.com&gt;, Ulrich Weigand &lt;Ulrich.Weigand [at] de.ibm.com&gt;</p>

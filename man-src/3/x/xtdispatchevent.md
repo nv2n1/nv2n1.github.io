@@ -4,6 +4,7 @@ name: "xtdispatchevent"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xtdispatchevent/"
+description: "XtAppNextEvent, XtAppPending, XtAppPeekEvent, XtAppProcessEvent, XtDispatchEvent, XtAppMainLoop - query and process events and input"
 ---
 
 XtAppNextEvent, XtAppPending, XtAppPeekEvent, XtAppProcessEvent, XtDispatchEvent, XtAppMainLoop - query and process events and input 

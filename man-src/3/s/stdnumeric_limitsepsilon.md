@@ -4,6 +4,7 @@ name: "stdnumeric_limitsepsilon"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnumeric_limitsepsilon/"
+description: "std::numeric_limits<T>::epsilon - std::numeric_limits<T>::epsilon"
 ---
 
 std::numeric_limits&lt;T&gt;::epsilon - std::numeric_limits&lt;T&gt;::epsilon
@@ -76,10 +77,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;d1=0.20000000000000001110 
-&nbsp;<wbr>&nbsp;d2=0.19999999999999998335 
-&nbsp;<wbr>&nbsp;d1 != d2 
-&nbsp;<wbr>&nbsp;d1 almost equals d2
+&nbsp;&nbsp;d1=0.20000000000000001110 
+&nbsp;&nbsp;d2=0.19999999999999998335 
+&nbsp;&nbsp;d1 != d2 
+&nbsp;&nbsp;d1 almost equals d2
 
 <h2>See also</h2>
 
@@ -89,7 +90,7 @@ nextafterl
 nexttoward 
 nexttowardf 
 nexttowardl next representable floating point value towards the given value 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

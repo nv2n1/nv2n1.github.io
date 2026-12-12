@@ -14,8 +14,7 @@ description: "vpScale – multiply the current transformation matrix by a scalin
 <p> vpResult</p>
 <dl>
 <dt> <code>vpScale(</code><i>vpc, sx, sy, sz</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext <i>*vpc;</i></dd>
+<dd>vpContext <i>*vpc;</i></dd>
 <dd>double <i>sxR;</dd>
 <dd>double syR;</dd>
 <dd>double szR;</dd></dl>
@@ -33,10 +32,10 @@ description: "vpScale – multiply the current transformation matrix by a scalin
 <h2>Description</h2>
 <p><code>vpScale</code> is used to multiply the current transformation matrix by a 4-by-4 scaling matrix. The arguments specify independent scale factors for each of the three cartesian axes. The scaling matrix is:</p>
 <dl>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr></tt>sx<tt>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0</dd>
-<p> <tt>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>sy<tt>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0</p>
-<p> <tt>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>sz<tt>&nbsp;<wbr>&nbsp;<wbr></tt>0</p>
-<p> <tt>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1
+<dd><tt>&nbsp;&nbsp;</tt>sx<tt>&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>0</dd>
+<p> <tt>&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>sy<tt>&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>0</p>
+<p> <tt>&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>sz<tt>&nbsp;&nbsp;</tt>0</p>
+<p> <tt>&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>0<tt>&nbsp;&nbsp;&nbsp;</tt>1
 </dl>
 <p> Use <code>vpCurrentMatrix</code> to set the current transformation matrix. By default, the scaling matrix is post-multiplied (M = M*S where M is the current matrix and S is the scaling matrix). The VP_CONCAT_MODE option to <code>vpSeti</code> can be used to select pre-multiplication.</p>
 <h2>State Variables</h2>

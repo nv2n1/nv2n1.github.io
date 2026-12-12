@@ -4,6 +4,7 @@ name: "snd_soc_component_init_regmap"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_component_init_regmap/"
+description: "snd_soc_component_init_regmap - Initialize regmap instance for the component"
 ---
 
 snd_soc_component_init_regmap - Initialize regmap instance for the component
@@ -15,7 +16,7 @@ snd_soc_component_init_regmap - Initialize regmap instance for the component
 <h2>Arguments</h2>
 
 <i>component</i>
-<dl><dd></dd><dd>The component for which to initialize the regmap instance</dd></dl>
+<dl><dd>The component for which to initialize the regmap instance</dd></dl>
  
 
  <i>regmap</i>

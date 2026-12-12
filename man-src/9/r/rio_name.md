@@ -13,8 +13,7 @@ description: "rio_name – Get the unique RIO device identifier"
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device</dd></dl>
+<dd>RIO device</dd></dl>
 <h2>Description</h2>
 <p>Get the unique RIO device identifier. Returns the device identifier string.</p>
 <h2>Author</h2>

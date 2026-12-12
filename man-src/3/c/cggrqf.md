@@ -18,8 +18,7 @@ description: "cggrqf.f –"
 <p> <code>CGGRQF</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 CGGRQF computes a generalized RQ factorization of an M - by - N matrix A and a P - by - N matrix B : A = R * Q, B = Z * T * Q,
                                                                                                      where Q is an N - by - N unitary matrix, Z is a P - by - P unitary matrix, and R and T assume one of the forms : if M &lt;= N, R = (0 R12)M, or if M &gt; N, R = (R11)M - N,
@@ -34,11 +33,10 @@ N
 denotes the inverse of the matrix B, and Z **H denotes the
                                              conjugate transpose of the matrix Z.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>M</i> </dd>
+<dd> <i>M</i> </dd>
 <pre>
           M is INTEGER
           The number of rows of the matrix A.  M &gt;= 0.
@@ -118,22 +116,19 @@ the remaining<br/>
           = 0:  successful exit
           &lt; 0:  if INFO=-i, the i-th argument had an illegal value.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 The matrix Q is represented as a product of elementary reflectors
     Q = H(1) H(2)...H(k),
@@ -158,7 +153,7 @@ v(i + 1
                               : p, i),
     and taub in TAUB(i).To form Z explicitly, use LAPACK subroutine CUNGQR.To use Z to update another matrix, use LAPACK subroutine CUNMQR.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 214 of file cggrqf.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

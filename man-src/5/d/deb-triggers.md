@@ -16,17 +16,13 @@ description: "deb-triggers – package triggers"
 <p> The trigger control directives currently supported are:</p>
 <dl>
 <dt><code>interest</code> <i>trigger-name</i></dt>
-<dd>
-</dd><dt><code>interest-await</code> <i>trigger-name</i></dt>
-<dd>
-</dd><dt><code>interest-noawait</code> <i>trigger-name</i></dt>
+<dt><code>interest-await</code> <i>trigger-name</i></dt>
+<dt><code>interest-noawait</code> <i>trigger-name</i></dt>
 <dd>Specifies that the package is interested in the named trigger. All triggers in which a package is interested must be listed using this directive in the triggers control file. </dd>
-<p> The &#8220;await&#8221; variants put the triggering package in triggers-awaited state depending on how the trigger was activated. The &#8220;noawait&#8221; variant does not put the triggering packages in triggers-awaited state, even if the triggering package declared an &#8220;await&#8221; activation (either with an <code>activate-await</code> or <code>activate</code> directive, or by using the <code>dpkg-trigger</code> <code>&#8211;no-await</code> command-line option). The &#8220;noawait&#8221; variant should be used when the functionality provided by the trigger is not crucial.</p>
+<p> The &#8220;await&#8221; variants put the triggering package in triggers-awaited state depending on how the trigger was activated. The &#8220;noawait&#8221; variant does not put the triggering packages in triggers-awaited state, even if the triggering package declared an &#8220;await&#8221; activation (either with an <code>activate-await</code> or <code>activate</code> directive, or by using the <code>dpkg-trigger</code> <code>--no-await</code> command-line option). The &#8220;noawait&#8221; variant should be used when the functionality provided by the trigger is not crucial.</p>
 <dt><code>activate</code> <i>trigger-name</i></dt>
-<dd>
-</dd><dt><code>activate-await</code> <i>trigger-name</i></dt>
-<dd>
-</dd><dt><code>activate-noawait</code> <i>trigger-name</i></dt>
+<dt><code>activate-await</code> <i>trigger-name</i></dt>
+<dt><code>activate-noawait</code> <i>trigger-name</i></dt>
 <dd>Arranges that changes to this package&#8217;s state will activate the specified trigger. The trigger will be activated at the start of the following operations: unpack, configure, remove (including for the benefit of a conflicting package), purge and deconfigure. </dd>
 <p> The &#8220;await&#8221; variants only put the triggering package in triggers-awaited state if the interest directive is also &#8220;await&#8221;. The &#8220;noawait&#8221; variant never puts the triggering packages in triggers-awaited state. The &#8220;noawait&#8221; variant should be used when the functionality provided by the trigger is not crucial. </p>
 <p> If this package disappears during the unpacking of another package the trigger will be activated when the disappearance is noted towards the end of the unpack. Trigger processing, and transition from triggers-awaited to installed, does not cause activations. In the case of unpack, triggers mentioned in both the old and new versions of the package will be activated.</dl>

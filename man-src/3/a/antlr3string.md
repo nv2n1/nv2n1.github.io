@@ -27,10 +27,10 @@ description: "include/antlr3string.h –"
 <p> Simple string interface allows indiscriminate allocation of strings such that they can be allocated all over the place and released in one chunk via a string factory &#8211; saves lots of hassle in remembering what strings were allocated where. </p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_STRING_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_STRING</code>&quot; </p>
+<p>&nbsp;&nbsp;<code>ANTLR3_STRING</code>&quot; </p>
 <p> Base string class tracks the allocations and provides simple string tracking functions. Mostly you can work directly on the string for things that don&#8217;t reallocate it, like strchr() etc. Perhaps someone will want to provide implementations for UTF8 and so on.</p>
 <h3>typedef struct <code>ANTLR3_STRING_FACTORY_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_STRING_FACTORY</code>&quot; </p>
+<p>&nbsp;&nbsp;<code>ANTLR3_STRING_FACTORY</code>&quot; </p>
 <p> Definition of the string factory interface, which creates and tracks strings for you of various shapes and sizes.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for ANTLR3C from the source code. </p>

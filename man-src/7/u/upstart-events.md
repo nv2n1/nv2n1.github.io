@@ -39,7 +39,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td><code>all-swaps</code></td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>M</td>
@@ -49,7 +49,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td><code><a href="/docs/linux/man/7-control-alt-delete/">control-alt-delete</a></code>(7)</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>A</td>
@@ -59,7 +59,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>container</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>C</td>
@@ -69,7 +69,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>dbus-activation</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>B</td>
@@ -79,7 +79,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>deconfiguring-networking</td>
 <td ALIGN=center>H</td>
 <td ALIGN=center>V</td>
@@ -89,7 +89,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>desktop-session-start</td>
 <td ALIGN=center>H</td>
 <td ALIGN=center>D</td>
@@ -99,7 +99,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>desktop-shutdown</td>
 <td ALIGN=center>H</td>
 <td ALIGN=center>D</td>
@@ -109,7 +109,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>device-not-ready</td>
 <td ALIGN=center>H</td>
 <td ALIGN=center>M</td>
@@ -119,7 +119,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>drm-device-added</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>U</td>
@@ -129,7 +129,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>failsafe-boot</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>X</td>
@@ -139,7 +139,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>file</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>K</td>
@@ -158,7 +158,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>graphics-device-added</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>U</td>
@@ -168,7 +168,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td><code><a href="/docs/linux/man/7-keyboard-request/">keyboard-request</a></code>(7)</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>A</td>
@@ -178,7 +178,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td><code><a href="/docs/linux/man/7-local-filesystems/">local-filesystems</a></code>(7)</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>M</td>
@@ -188,7 +188,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>login-session-start</td>
 <td ALIGN=center>H</td>
 <td ALIGN=center>D</td>
@@ -225,7 +225,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>net-device-changed</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>U</td>
@@ -235,7 +235,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>net-device-down</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>F</td>
@@ -254,7 +254,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>net-device-up</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>F,N</td>
@@ -264,7 +264,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>not-container</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>C</td>
@@ -274,7 +274,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td><code><a href="/docs/linux/man/7-power-status-changed/">power-status-changed</a></code>(7)</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>I</td>
@@ -284,7 +284,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>recovery</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>G</td>
@@ -294,7 +294,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td><code><a href="/docs/linux/man/7-remote-filesystems/">remote-filesystems</a></code>(7)</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>M</td>
@@ -304,7 +304,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td>rotate-logs</td>
 <td ALIGN=center>H</td>
 <td ALIGN=center>R</td>
@@ -314,7 +314,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td><code><a href="/docs/linux/man/7-runlevel/">runlevel</a></code>(7)</td>
 <td ALIGN=center>M</td>
 <td ALIGN=center>T</td>
@@ -324,7 +324,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td><code><a href="/docs/linux/man/7-socket/">socket</a></code>(7)</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>S</td>
@@ -343,7 +343,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td><code><a href="/docs/linux/man/7-started/">started</a></code>(7)</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>I</td>
@@ -353,7 +353,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td><code><a href="/docs/linux/man/7-starting/">starting</a></code>(7)</td>
 <td ALIGN=center>H</td>
 <td ALIGN=center>I</td>
@@ -363,7 +363,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>8</td>
+&nbsp;8</td>
 <td>static-network-up</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>N</td>
@@ -373,7 +373,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td><code><a href="/docs/linux/man/7-stopped/">stopped</a></code>(7)</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>I</td>
@@ -383,7 +383,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td><code><a href="/docs/linux/man/7-stopping/">stopping</a></code>(7)</td>
 <td ALIGN=center>H</td>
 <td ALIGN=center>I</td>
@@ -393,7 +393,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;</td>
 <td> unmounted-:remote-:filesystems </td>
 <td ALIGN=center>H</td>
 <td ALIGN=center>V</td>
@@ -413,9 +413,9 @@ description: "upstart-events – Well-known Upstart events summary"
 </table>
 </table>
 <p> Key:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8216;DM&#8217;&nbsp;<wbr>is an abbreviation for Display Manager.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8216;FS&#8217;&nbsp;<wbr>is an abbreviation for filesystem.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8216;IF&#8217;&nbsp;<wbr>is an abbreviation for Network Interface. </p>
+&nbsp;&nbsp;&#8216;DM&#8217;&nbsp;is an abbreviation for Display Manager.<br/>
+&nbsp;&nbsp;&#8216;FS&#8217;&nbsp;is an abbreviation for filesystem.<br/>
+&nbsp;&nbsp;&#8216;IF&#8217;&nbsp;is an abbreviation for Network Interface. </p>
 <p> <code>Table 2: Well-Known User Events Summary.</code> </p>
 <table BORDER>
 <tr>
@@ -438,7 +438,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr></td>
+&nbsp;</td>
 <td>dbus</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>L</td>
@@ -448,7 +448,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr></td>
+&nbsp;</td>
 <td>dconf</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>O</td>
@@ -458,7 +458,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr></td>
+&nbsp;</td>
 <td><code>desktop-end</code>(7)</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>J</td>
@@ -468,7 +468,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr></td>
+&nbsp;</td>
 <td><code>desktop-start</code>(7)</td>
 <td ALIGN=center>H</td>
 <td ALIGN=center>J</td>
@@ -478,7 +478,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr></td>
+&nbsp;</td>
 <td>file</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>K</td>
@@ -506,7 +506,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr></td>
+&nbsp;</td>
 <td>:sys:*</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>E</td>
@@ -516,7 +516,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr></td>
+&nbsp;</td>
 <td>:sys:restarted</td>
 <td ALIGN=center>S</td>
 <td ALIGN=center>E</td>

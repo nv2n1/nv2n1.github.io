@@ -14,7 +14,7 @@ description: "PAPIF_set_inherit –"
 <p><code>Fortran Prototype:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_set_inherit(&nbsp;<wbr>C_INT inherit, C_INT check&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_set_inherit(&nbsp;C_INT inherit, C_INT check&nbsp;)</code></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_set_opt</code></dd></dl>

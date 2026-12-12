@@ -103,10 +103,8 @@ description: "epic – Internet Relay Chat client for UNIX like systems"
 <h2>SIGNALS</h2>
 <p> <code>epic</code> handles the following signals gracefully </p>
 <dl>
-<dt>
-</dt><dl>
-<dd>
-</dd><dt><code>SIGUSR1</code></dt>
+<dl>
+<dt><code>SIGUSR1</code></dt>
 <dd> Closes all DCC connections and EXEC&#8217;d processes. </dd>
 </dl>
 </dl>

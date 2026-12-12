@@ -33,5 +33,4 @@ struct ibv_ah *ibv_create_ah_from_wc(struct ibv_pd *pd,
 <h2>AUTHORS</h2>
 <dl>
 <dt>Dotan Barak &lt;dotanba [at] gmail.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

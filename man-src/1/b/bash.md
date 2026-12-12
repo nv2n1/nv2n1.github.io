@@ -64,7 +64,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> Display a usage message on standard output and exit successfully. </p>
  </dd>
 <dt><code>--init-file</code><i>file</i></dt>
-<dd>  </dd>
+
 <dt><code>--rcfile</code><i>file</i></dt>
 <dd> <p> Execute commands from <i>file</i> instead of the system wide initialization file <i>/etc/bash.bashrc</i> and the standard personal initialization file <i>~/.bashrc</i> if the shell is interactive (see <code>INVOCATION</code>  below). </p>
  </dd>
@@ -190,7 +190,7 @@ description: "bash – GNU Bourne-Again SHell"
 <p> The pattern will match if it matches any part of the string. Anchor the pattern using the <code>^</code> and <code>$</code> regular expression operators to force it to match the entire string. The array variable <code>BASH_REMATCH</code>  records which parts of the string matched the pattern. The element of <code>BASH_REMATCH</code>  with index 0 contains the portion of the string matching the entire regular expression. Substrings matched by parenthesized subexpressions within the regular expression are saved in the remaining <code>BASH_REMATCH</code>  indices. The element of <code>BASH_REMATCH</code>  with index <i>n</i> is the portion of the string matching the <i>n</i>th parenthesized subexpression. </p>
 <p> Expressions may be combined using the following operators, listed in decreasing order of precedence: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>( </code><i>expression</i> ) </dt>
 <dd> <p> Returns the value of <i>expression</i>. This may be used to override the normal precedence of operators. </p>
@@ -223,7 +223,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> The <code>if</code> <i>list</i> is executed. If its exit status is zero, the <code>then</code> <i>list</i> is executed. Otherwise, each <code>elif</code> <i>list</i> is executed in turn, and if its exit status is zero, the corresponding <code>then</code> <i>list</i> is executed and the command completes. Otherwise, the <code>else</code> <i>list</i> is executed, if present. The exit status is the exit status of the last command executed, or zero if no condition tested true. </p>
  </dd>
 <dt><code>while</code><i>list-1</i>; <code>do</code><i>list-2</i>; <code>done</code></dt>
-<dd>  </dd>
+
 <dt><code>until</code><i>list-1</i>; <code>do</code><i>list-2</i>; <code>done</code></dt>
 <dd> <p> The <code>while</code> command continuously executes the list <i>list-2</i> as long as the last command in the list <i>list-1</i> returns an exit status of zero. The <code>until</code> command is identical to the <code>while</code> command, except that the test is negated: <i>list-2</i> is executed as long as the last command in <i>list-1</i> returns a non-zero exit status. The exit status of the <code>while</code> and <code>until</code> commands is the exit status of the last command executed in <i>list-2</i>, or zero if none was executed. </p>
  </dd></dl>
@@ -239,7 +239,7 @@ description: "bash – GNU Bourne-Again SHell"
 <p> A shell function is an object that is called like a simple command and executes a compound command with a new set of positional parameters. Shell functions are declared as follows: </p>
 <dl>
 <dt><i>fname</i> () <i>compound-command</i> [<i>redirection</i>]</dt>
-<dd>  </dd>
+
 <dt><code>function</code><i>fname</i> [()] <i>compound-command</i> [<i>redirection</i>]</dt>
 <dd> <p> This defines a function named <i>fname</i>. The reserved word <code>function</code> is optional. If the <code>function</code> reserved word is supplied, the parentheses are optional. The <i>body</i> of the function is the compound command <i>compound-command</i> (see <code>Compound Commands</code> above). That command is usually a <i>list</i> of commands between { and }, but may be any command listed under <code>Compound Commands</code> above, with one exception: If the <code>function</code> reserved word is used, but the parentheses are not supplied, the braces are required. <i>compound-command</i> is executed whenever <i>fname</i> is specified as the name of a simple command. When in <i>posix mode</i>, <i>fname</i> must be a valid shell <i>name</i> and may not be the name of one of the POSIX <i>special builtins</i>. In default mode, a function name can be any unquoted shell word that does not contain <code>$</code>. Any redirections (see <code>REDIRECTION</code>  below) specified when a function is defined are performed when the function is executed. The exit status of a function definition is zero unless a syntax error occurs or a readonly function with the same name already exists. When executed, the exit status of a function is the exit status of the last command executed in the body. (See <code>FUNCTIONS</code>  below.) </p>
  </dd></dl>
@@ -256,7 +256,7 @@ description: "bash – GNU Bourne-Again SHell"
 <p> The special parameters <code>*</code> and <code>@</code> have special meaning when in double quotes (see <code>PARAMETERS</code>  below). </p>
 <p> Words of the form <code>$</code>&#8216;<i>string</i>&#8216; are treated specially. The word expands to <i>string</i>, with backslash-escaped characters replaced as specified by the ANSI C standard. Backslash escape sequences, if present, are decoded as follows: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>\a</code></dt>
 <dd> <p> alert (bell) </p>
@@ -265,7 +265,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> backspace </p>
  </dd>
 <dt><code>\e</code></dt>
-<dd>  </dd>
+
 <dt><code>\E</code></dt>
 <dd> <p> an escape character </p>
  </dd>
@@ -413,7 +413,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> A readonly array variable whose members hold version information for this instance of <code>bash</code>. The values assigned to the array members are as follows: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>BASH_VERSINFO[</code>0] </dt>
 <dd> <p> The major version number (the <i>release</i>). </p>
@@ -703,7 +703,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> The value of this parameter is used as a format string specifying how the timing information for pipelines prefixed with the <code>time</code> reserved word should be displayed. The <code>%</code> character introduces an escape sequence that is expanded to a time value or other information. The escape sequences and their meanings are as follows; the braces denote optional portions. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>%%</code></dt>
 <dd> <p> A literal <code>%</code>. </p>
@@ -805,7 +805,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> <code>Use Alternate Value</code>. If <i>parameter</i> is null or unset, nothing is substituted, otherwise the expansion of <i>word</i> is substituted. </p>
  </dd>
 <dt>${<i>parameter</i><code>:</code><i>offset</i>}</dt>
-<dd>  </dd>
+
 <dt>${<i>parameter</i><code>:</code><i>offset</i><code>:</code><i>length</i>}</dt>
 <dd> <p> <code>Substring Expansion</code>. Expands to up to <i>length</i> characters of the value of <i>parameter</i> starting at the character specified by <i>offset</i>. If <i>parameter</i> is <code>@</code>, an indexed array subscripted by <code>@</code> or <code>*</code>, or an associative array name, the results differ as described below. If <i>length</i> is omitted, expands to the substring of the value of <i>parameter</i> starting at the character specified by <i>offset</i> and extending to the end of the value. <i>length</i> and <i>offset</i> are arithmetic expressions (see <code>ARITHMETIC EVALUATION</code>  below). </p>
 <p> If <i>offset</i> evaluates to a number less than zero, the value is used as an offset in characters from the end of the value of <i>parameter</i>. If <i>length</i> evaluates to a number less than zero, it is interpreted as an offset in characters from the end of the value of <i>parameter</i> rather than a number of characters, and the expansion is the characters between <i>offset</i> and that result. Note that a negative offset must be separated from the colon by at least one space to avoid being confused with the <code>:-</code> expansion. </p>
@@ -815,12 +815,12 @@ description: "bash – GNU Bourne-Again SHell"
 <p> Substring indexing is zero-based unless the positional parameters are used, in which case the indexing starts at 1 by default. If <i>offset</i> is 0, and the positional parameters are used, <code>$0</code> is prefixed to the list. </p>
  </dd>
 <dt>${<code>!</code><i>prefix</i><code>*</code>}</dt>
-<dd>  </dd>
+
 <dt>${<code>!</code><i>prefix</i><code>@</code>}</dt>
 <dd> <p> <code>Names matching prefix</code>. Expands to the names of variables whose names begin with <i>prefix</i>, separated by the first character of the <code>IFS</code>  special variable. When <i>@</i> is used and the expansion appears within double quotes, each variable name expands to a separate word. </p>
  </dd>
 <dt>${<code>!</code><i>name</i>[<i>@</i>]}</dt>
-<dd>  </dd>
+
 <dt>${<code>!</code><i>name</i>[<i>*</i>]}</dt>
 <dd> <p> <code>List of array keys</code>. If <i>name</i> is an array variable, expands to the list of array indices (keys) assigned in <i>name</i>. If <i>name</i> is not an array, expands to 0 if <i>name</i> is set and null otherwise. When <i>@</i> is used and the expansion appears within double quotes, each key expands to a separate word. </p>
  </dd>
@@ -828,12 +828,12 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> <code>Parameter length</code>. The length in characters of the value of <i>parameter</i> is substituted. If <i>parameter</i> is <code>*</code> or <code>@</code>, the value substituted is the number of positional parameters. If <i>parameter</i> is an array name subscripted by <code>*</code> or <code>@</code>, the value substituted is the number of elements in the array. If <i>parameter</i> is an indexed array name subscripted by a negative number, that number is interpreted as relative to one greater than the maximum index of <i>parameter</i>, so negative indices count back from the end of the array, and an index of -1 references the last element. </p>
  </dd>
 <dt>${<i>parameter</i><code>#</code><i>word</i>}</dt>
-<dd>  </dd>
+
 <dt>${<i>parameter</i><code>##</code><i>word</i>}</dt>
 <dd> <p> <code>Remove matching prefix pattern</code>. The <i>word</i> is expanded to produce a pattern just as in pathname expansion, and matched against the expanded value of <i>parameter</i> using the rules described under <code>Pattern Matching</code> below. If the pattern matches the beginning of the value of <i>parameter</i>, then the result of the expansion is the expanded value of <i>parameter</i> with the shortest matching pattern (the ``<code>#</code>&#8216;&#8216; case) or the longest matching pattern (the ``<code>##</code>&#8216;&#8216; case) deleted. If <i>parameter</i> is <code>@</code> or <code>*</code>, the pattern removal operation is applied to each positional parameter in turn, and the expansion is the resultant list. If <i>parameter</i> is an array variable subscripted with <code>@</code> or <code>*</code>, the pattern removal operation is applied to each member of the array in turn, and the expansion is the resultant list. </p>
  </dd>
 <dt>${<i>parameter</i><code>%</code><i>word</i>}</dt>
-<dd>  </dd>
+
 <dt>${<i>parameter</i><code>%%</code><i>word</i>}</dt>
 <dd> <p> <code>Remove matching suffix pattern</code>. The <i>word</i> is expanded to produce a pattern just as in pathname expansion, and matched against the expanded value of <i>parameter</i> using the rules described under <code>Pattern Matching</code> below. If the pattern matches a trailing portion of the expanded value of <i>parameter</i>, then the result of the expansion is the expanded value of <i>parameter</i> with the shortest matching pattern (the ``<code>%</code>&#8216;&#8216; case) or the longest matching pattern (the ``<code>%%</code>&#8216;&#8216; case) deleted. If <i>parameter</i> is <code>@</code> or <code>*</code>, the pattern removal operation is applied to each positional parameter in turn, and the expansion is the resultant list. If <i>parameter</i> is an array variable subscripted with <code>@</code> or <code>*</code>, the pattern removal operation is applied to each member of the array in turn, and the expansion is the resultant list. </p>
  </dd>
@@ -841,11 +841,11 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> <code>Pattern substitution</code>. The <i>pattern</i> is expanded to produce a pattern just as in pathname expansion, <i>Parameter</i> is expanded and the longest match of <i>pattern</i> against its value is replaced with <i>string</i>. The match is performed using the rules described under <code>Pattern Matching</code> below. If <i>pattern</i> begins with <code>/</code>, all matches of <i>pattern</i> are replaced with <i>string</i>. Normally only the first match is replaced. If <i>pattern</i> begins with <code>#</code>, it must match at the beginning of the expanded value of <i>parameter</i>. If <i>pattern</i> begins with <code>%</code>, it must match at the end of the expanded value of <i>parameter</i>. If <i>string</i> is null, matches of <i>pattern</i> are deleted and the <code>/</code> following <i>pattern</i> may be omitted. If the <code>nocasematch</code> shell option is enabled, the match is performed without regard to the case of alphabetic characters. If <i>parameter</i> is <code>@</code> or <code>*</code>, the substitution operation is applied to each positional parameter in turn, and the expansion is the resultant list. If <i>parameter</i> is an array variable subscripted with <code>@</code> or <code>*</code>, the substitution operation is applied to each member of the array in turn, and the expansion is the resultant list. </p>
  </dd>
 <dt>${<i>parameter</i><code>^</code><i>pattern</i>}</dt>
-<dd>  </dd>
+
 <dt>${<i>parameter</i><code>^^</code><i>pattern</i>}</dt>
-<dd>  </dd>
+
 <dt>${<i>parameter</i><code>,</code><i>pattern</i>}</dt>
-<dd>  </dd>
+
 <dt>${<i>parameter</i><code>,,</code><i>pattern</i>}</dt>
 <dd> <p> <code>Case modification</code>. This expansion modifies the case of alphabetic characters in <i>parameter</i>. The <i>pattern</i> is expanded to produce a pattern just as in pathname expansion. Each character in the expanded value of <i>parameter</i> is tested against <i>pattern</i>, and, if it matches the pattern, its case is converted. The pattern should not attempt to match more than one character. The <code>^</code> operator converts lowercase letters matching <i>pattern</i> to uppercase; the <code>,</code> operator converts matching uppercase letters to lowercase. The <code>^^</code> and <code>,,</code> expansions convert each matched character in the expanded value; the <code>^</code> and <code>,</code> expansions match and convert only the first character in the expanded value. If <i>pattern</i> is omitted, it is treated like a <code>?</code>, which matches every character. If <i>parameter</i> is <code>@</code> or <code>*</code>, the case modification operation is applied to each positional parameter in turn, and the expansion is the resultant list. If <i>parameter</i> is an array variable subscripted with <code>@</code> or <code>*</code>, the case modification operation is applied to each member of the array in turn, and the expansion is the resultant list. </p>
  </dd>
@@ -853,7 +853,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> <code>Parameter transformation</code>. The expansion is either a transformation of the value of <i>parameter</i> or information about <i>parameter</i> itself, depending on the value of <i>operator</i>. Each <i>operator</i> is a single letter: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>U</code></dt>
 <dd> <p> The expansion is a string that is the value of <i>parameter</i> with lowercase alphabetic characters converted to uppercase. </p>
@@ -922,7 +922,7 @@ description: "bash – GNU Bourne-Again SHell"
 <p> Any character that appears in a pattern, other than the special pattern characters described below, matches itself. The NUL character may not occur in a pattern. A backslash escapes the following character; the escaping backslash is discarded when matching. The special pattern characters must be quoted if they are to be matched literally. </p>
 <p> The special pattern characters have the following meanings: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>*</code></dt>
 <dd> <p> Matches any string, including the null string. When the <code>globstar</code> shell option is enabled, and <code>*</code> is used in a pathname expansion context, two adjacent <code>*</code>s used as a single pattern will match all files and zero or more directories and subdirectories. If followed by a <code>/</code>, two adjacent <code>*</code>s will match only directories and subdirectories. </p>
@@ -946,7 +946,7 @@ description: "bash – GNU Bourne-Again SHell"
 </dl>
 <p> If the <code>extglob</code> shell option is enabled using the <code>shopt</code> builtin, several extended pattern matching operators are recognized. In the following description, a <i>pattern-list</i> is a list of one or more patterns separated by a <code>|</code>. Composite patterns may be formed using one or more of the following sub-patterns: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>?(</code><i>pattern-list</i><code>)</code></dt>
 <dd> <p> Matches zero or one occurrence of the given patterns </p>
@@ -983,7 +983,7 @@ description: "bash – GNU Bourne-Again SHell"
 <p> directs only the standard output to file <i>dirlist</i>, because the standard error was duplicated from the standard output before the standard output was redirected to <i>dirlist</i>. </p>
 <p> <code>Bash</code> handles several filenames specially when they are used in redirections, as described in the following table. If the operating system on which <code>bash</code> is running provides these special files, bash will use them; otherwise it will emulate them internally with the behavior described below. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>/dev/fd/</code><i>fd</i></dt>
 <dd> <p> If <i>fd</i> is a valid integer, file descriptor <i>fd</i> is duplicated. </p>
@@ -1266,12 +1266,12 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> True if the length of <i>string</i> is zero. </p>
  </dd>
 <dt><i>string</i></dt>
-<dd>  </dd>
+
 <dt><code>-n </code><i>string</i></dt>
 <dd> <p> True if the length of <i>string</i> is non-zero. </p>
  </dd>
 <dt><i>string1</i><code>==</code><i>string2</i></dt>
-<dd>  </dd>
+
 <dt><i>string1</i><code>=</code><i>string2</i></dt>
 <dd> <p> True if the strings are equal. <code>=</code> should be used with the <code>test</code> command for POSIX conformance. When used with the <code>[[</code> command, this performs pattern matching as described above (<code>Compound Commands</code>). </p>
  </dd>
@@ -1402,7 +1402,7 @@ description: "bash – GNU Bourne-Again SHell"
 <h2>PROMPTING</h2>
 <p> When executing interactively, <code>bash</code> displays the primary prompt <code>PS1</code>  when it is ready to read a command, and the secondary prompt <code>PS2</code>  when it needs more input to complete a command. <code>Bash</code> displays <code>PS0</code>  after it reads a command but before executing it. <code>Bash</code> displays <code>PS4</code>  as described above before tracing each command when the <code>-x</code> option is enabled. <code>Bash</code> allows these prompt strings to be customized by inserting a number of backslash-escaped special characters that are decoded as follows: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>\a</code></dt>
 <dd> <p> an ASCII bell character (07) </p>
@@ -1525,7 +1525,7 @@ description: "bash – GNU Bourne-Again SHell"
 <p> In this example, <i>C-u</i> is again bound to the function <code>universal-argument</code>. <i>C-x C-r</i> is bound to the function <code>re-read-init-file</code>, and <i>ESC [ 1 1 ~</i> is bound to insert the text ``Function Key 1&#8217;&#8216;. </p>
 <p> The full set of GNU Emacs style escape sequences is </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>\C-</code></dt>
 <dd> <p> control prefix </p>
@@ -1548,7 +1548,7 @@ description: "bash – GNU Bourne-Again SHell"
 </dl>
 <p> In addition to the GNU Emacs style escape sequences, a second set of backslash escapes is available: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>\a</code></dt>
 <dd> <p> alert (bell) </p>
@@ -1728,7 +1728,7 @@ description: "bash – GNU Bourne-Again SHell"
 &nbsp;extends to the end of the line; unless otherwise noted, no characters are required to isolate it. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>mode</code></dt>
 <dd> <p> The <code>mode=</code> form of the <code>$if</code> directive is used to test whether readline is in emacs or vi mode. This may be used in conjunction with the <code>set keymap</code> command, for instance, to set bindings in the <i>emacs-standard</i> and <i>emacs-ctlx</i> keymaps only if readline is starting out in emacs mode. </p>
@@ -2146,7 +2146,7 @@ description: "bash – GNU Bourne-Again SHell"
 <p> For instance, assuming that there is a library of compspecs, each kept in a file corresponding to the name of the command, the following default completion function would load completions dynamically: </p>
 <p> <code>_completion_loader() <br/>
  { <br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code>. &quot;/etc/bash_completion.d/$1.sh&quot; &gt;/dev/null 2&gt;&amp;1 &amp;&amp; return 124<br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>. &quot;/etc/bash_completion.d/$1.sh&quot; &gt;/dev/null 2&gt;&amp;1 &amp;&amp; return 124<br/>
  <br/>
  } <br/>
  complete -D -F _completion_loader -o bashdefault -o default <br/>
@@ -2264,7 +2264,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> No effect; the command does nothing beyond expanding <i>arguments</i> and performing any specified redirections. The return status is zero. </p>
  </dd>
 <dt><code> . </code><i>filename</i> [<i>arguments</i>]</dt>
-<dd>  </dd>
+
 <dt><code>source</code><i>filename</i> [<i>arguments</i>]</dt>
 <dd> <p> Read and execute commands from <i>filename</i> in the current shell environment and return the exit status of the last command executed from <i>filename</i>. If <i>filename</i> does not contain a slash, filenames in <code>PATH</code>  are used to find the directory containing <i>filename</i>. The file searched for in <code>PATH</code>  need not be executable. When <code>bash</code> is not in <i>posix mode</i>, the current directory is searched if no file is found in <code>PATH</code>.  If the <code>sourcepath</code> option to the <code>shopt</code> builtin command is turned off, the <code>PATH</code>  is not searched. If any <i>arguments</i> are supplied, they become the positional parameters when <i>filename</i> is executed. Otherwise the positional parameters are unchanged. If the <code>-T</code> option is enabled, <code>source</code> inherits any trap on <code>DEBUG</code>; if it is not, any <code>DEBUG</code> trap string is saved and restored around the call to <code>source</code>, and <code>source</code> unsets the <code>DEBUG</code> trap while it executes. If <code>-T</code> is not set, and the sourced file changes the <code>DEBUG</code> trap, the new value is retained when <code>source</code> completes. The return status is the status of the last command exited within the script (0 if no commands are executed), and false if <i>filename</i> is not found or cannot be read. </p>
  </dd>
@@ -2275,20 +2275,20 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> Resume each suspended job <i>jobspec</i> in the background, as if it had been started with <code>&amp;</code>. If <i>jobspec</i> is not present, the shell&#8217;s notion of the <i>current job</i> is used. <code>bg</code> <i>jobspec</i> returns 0 unless run when job control is disabled or, when run with job control enabled, any specified <i>jobspec</i> was not found or was started without job control. </p>
  </dd>
 <dt><code>bind</code> [<code>-m</code><i>keymap</i>] [<code>-lpsvPSVX</code>]</dt>
-<dd>  </dd>
+
 <dt><code>bind</code> [<code>-m</code><i>keymap</i>] [<code>-q</code><i>function</i>] [<code>-u</code><i>function</i>] [<code>-r</code><i>keyseq</i>]</dt>
-<dd>  </dd>
+
 <dt><code>bind</code> [<code>-m</code><i>keymap</i>] <code>-f</code><i>filename</i></dt>
-<dd>  </dd>
+
 <dt><code>bind</code> [<code>-m</code><i>keymap</i>] <code>-x</code><i>keyseq</i>:<i>shell-command</i></dt>
-<dd>  </dd>
+
 <dt><code>bind</code> [<code>-m</code><i>keymap</i>] <i>keyseq</i>:<i>function-name</i></dt>
-<dd>  </dd>
+
 <dt><code>bind</code> [<code>-m</code><i>keymap</i>] <i>keyseq</i>:<i>readline-command</i></dt>
 <dd> <p> Display current <code>readline</code> key and function bindings, bind a key sequence to a <code>readline</code> function or macro, or set a <code>readline</code> variable. Each non-option argument is a command as it would appear in <i>.inputrc</i>, but each binding or command must be passed as a separate argument; e.g., &#8216;&quot;\C-x\C-r&quot;: re-read-init-file&#8217;. Options, if supplied, have the following meanings: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-m </code><i>keymap</i></dt>
 <dd> <p> Use <i>keymap</i> as the keymap to be affected by the subsequent bindings. Acceptable <i>keymap</i> names are <i>emacs, emacs-standard, emacs-meta, emacs-ctlx, vi, vi-move, vi-command</i>, and <i>vi-insert</i>. <i>vi</i> is equivalent to <i>vi-command</i> (<i>vi-move</i> is also a synonym); <i>emacs</i> is equivalent to <i>emacs-standard</i>. </p>
@@ -2364,13 +2364,13 @@ description: "bash – GNU Bourne-Again SHell"
 <p> Other options, if specified, have the following meanings. The arguments to the <code>-G</code>, <code>-W</code>, and <code>-X</code> options (and, if necessary, the <code>-P</code> and <code>-S</code> options) should be quoted to protect them from expansion before the <code>complete</code> builtin is invoked. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-o</code><i>comp-option</i></dt>
 <dd> <p> The <i>comp-option</i> controls several aspects of the compspec&#8217;s behavior beyond the simple generation of completions. <i>comp-option</i> may be one of: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>bashdefault</code></dt>
 <dd> <p> Perform the rest of the default <code>bash</code> completions if the compspec generates no matches. </p>
@@ -2401,7 +2401,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> The <i>action</i> may be one of the following to generate a list of possible completions: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>alias</code></dt>
 <dd> <p> Alias names. May also be specified as <code>-a</code>. </p>
@@ -2507,12 +2507,12 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> Resume the next iteration of the enclosing <code>for</code>, <code>while</code>, <code>until</code>, or <code>select</code> loop. If <i>n</i> is specified, resume at the <i>n</i>th enclosing loop. <i>n</i> must be &ge; 1. If <i>n</i> is greater than the number of enclosing loops, the last enclosing loop (the ``top-level&#8217;&#8216; loop) is resumed. The return value is 0 unless <i>n</i> is not greater than or equal to 1. </p>
  </dd>
 <dt><code>declare</code> [<code>-aAfFgiIlnrtux</code>] [<code>-p</code>] [<i>name</i>[=<i>value</i>] ...]</dt>
-<dd>  </dd>
+
 <dt><code>typeset</code> [<code>-aAfFgiIlnrtux</code>] [<code>-p</code>] [<i>name</i>[=<i>value</i>] ...]</dt>
 <dd> <p> Declare variables and/or give them attributes. If no <i>name</i>s are given then display the values of variables. The <code>-p</code> option will display the attributes and values of each <i>name</i>. When <code>-p</code> is used with <i>name</i> arguments, additional options, other than <code>-f</code> and <code>-F</code>, are ignored. When <code>-p</code> is supplied without <i>name</i> arguments, it will display the attributes and values of all variables having the attributes specified by the additional options. If no other options are supplied with <code>-p</code>, <code>declare</code> will display the attributes and values of all shell variables. The <code>-f</code> option will restrict the display to shell functions. The <code>-F</code> option inhibits the display of function definitions; only the function name and attributes are printed. If the <code>extdebug</code> shell option is enabled using <code>shopt</code>, the source file name and line number where each <i>name</i> is defined are displayed as well. The <code>-F</code> option implies <code>-f</code>. The <code>-g</code> option forces variables to be created or modified at the global scope, even when <code>declare</code> is executed in a shell function. It is ignored in all other cases. The <code>-I</code> option causes local variables to inherit the attributes (except the <i>nameref</i> attribute) and value of any existing variable with the same <i>name</i> at a surrounding scope. If there is no existing variable, the local variable is initially unset. The following options can be used to restrict output to variables with the specified attribute or to give variables attributes: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-a</code></dt>
 <dd> <p> Each <i>name</i> is an indexed array variable (see <code>Arrays</code> above). </p>
@@ -2550,7 +2550,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> Without options, displays the list of currently remembered directories. The default display is on a single line with directory names separated by spaces. Directories are added to the list with the <code>pushd</code> command; the <code>popd</code> command removes entries from the list. The current directory is always the first directory in the stack. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-c</code></dt>
 <dd> <p> Clears the directory stack by deleting all of the entries. </p>
@@ -2579,7 +2579,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> Output the <i>arg</i>s, separated by spaces, followed by a newline. The return status is 0 unless a write error occurs. If <code>-n</code> is specified, the trailing newline is suppressed. If the <code>-e</code> option is given, interpretation of the following backslash-escaped characters is enabled. The <code>-E</code> option disables the interpretation of these escape characters, even on systems where they are interpreted by default. The <code>xpg_echo</code> shell option may be used to dynamically determine whether or not <code>echo</code> expands these escape characters by default. <code>echo</code> does not interpret <code>--</code> to mean the end of options. <code>echo</code> interprets the following escape sequences: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>\a</code></dt>
 <dd> <p> alert (bell) </p>
@@ -2591,7 +2591,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> suppress further output </p>
  </dd>
 <dt><code>\e</code></dt>
-<dd>  </dd>
+
 <dt><code>\E</code></dt>
 <dd> <p> an escape character </p>
  </dd>
@@ -2639,12 +2639,12 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> Cause the shell to exit with a status of <i>n</i>. If <i>n</i> is omitted, the exit status is that of the last command executed. A trap on <code>EXIT</code>  is executed before the shell terminates. </p>
  </dd>
 <dt><code>export</code> [<code>-fn</code>] [<i>name</i>[=<i>word</i>]] ...</dt>
-<dd>  </dd>
+
 <dt><code>export -p</code></dt>
 <dd> <p> The supplied <i>names</i> are marked for automatic export to the environment of subsequently executed commands. If the <code>-f</code> option is given, the <i>names</i> refer to functions. If no <i>names</i> are given, or if the <code>-p</code> option is supplied, a list of names of all exported variables is printed. The <code>-n</code> option causes the export property to be removed from each <i>name</i>. If a variable name is followed by =<i>word</i>, the value of the variable is set to <i>word</i>. <code>export</code> returns an exit status of 0 unless an invalid option is encountered, one of the <i>names</i> is not a valid shell variable name, or <code>-f</code> is supplied with a <i>name</i> that is not a function. </p>
  </dd>
 <dt><code>fc</code> [<code>-e</code><i>ename</i>] [<code>-lnr</code>] [<i>first</i>] [<i>last</i>]</dt>
-<dd>  </dd>
+
 <dt><code>fc</code><code>-s</code> [<i>pat</i>=<i>rep</i>] [<i>cmd</i>]</dt>
 <dd> <p> The first form selects a range of commands from <i>first</i> to <i>last</i> from the history list and displays or edits and re-executes them. <i>First</i> and <i>last</i> may be specified as a string (to locate the last command beginning with that string) or as a number (an index into the history list, where a negative number is used as an offset from the current command number). When listing, a <i>first</i> or <i>last</i> of 0 is equivalent to -1 and -0 is equivalent to the current command (usually the <code>fc</code> command); otherwise 0 is equivalent to -1 and -0 is invalid. If <i>last</i> is not specified, it is set to the current command for listing (so that ``fc -l -10&#8217;&#8216; prints the last 10 commands) and to <i>first</i> otherwise. If <i>first</i> is not specified, it is set to the previous command for editing and -16 for listing. </p>
 <p> The <code>-n</code> option suppresses the command numbers when listing. The <code>-r</code> option reverses the order of the commands. If the <code>-l</code> option is given, the commands are listed on standard output. Otherwise, the editor given by <i>ename</i> is invoked on a file containing those commands. If <i>ename</i> is not given, the value of the <code>FCEDIT</code>  variable is used, and the value of <code>EDITOR</code>  if <code>FCEDIT</code>  is not set. If neither variable is set, <i>vi</i> is used. When editing is complete, the edited commands are echoed and executed. </p>
@@ -2670,7 +2670,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> Display helpful information about builtin commands. If <i>pattern</i> is specified, <code>help</code> gives detailed help on all commands matching <i>pattern</i>; otherwise help for all the builtins and shell control structures is printed. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-d</code></dt>
 <dd> <p> Display a short description of each <i>pattern</i> </p>
@@ -2684,22 +2684,22 @@ description: "bash – GNU Bourne-Again SHell"
 <p> The return status is 0 unless no command matches <i>pattern</i>. </dl>
  </p>
 <dt><code>history [</code><i>n</i>]</dt>
-<dd>  </dd>
+
 <dt><code>history</code><code>-c</code></dt>
-<dd>  </dd>
+
 <dt><code>history -d</code><i>offset</i></dt>
-<dd>  </dd>
+
 <dt><code>history -d</code><i>start</i>-<i>end</i></dt>
-<dd>  </dd>
+
 <dt><code>history</code><code>-anrw</code> [<i>filename</i>]</dt>
-<dd>  </dd>
+
 <dt><code>history</code><code>-p</code><i>arg</i> [<i>arg ...</i>]</dt>
-<dd>  </dd>
+
 <dt><code>history</code><code>-s</code><i>arg</i> [<i>arg ...</i>]</dt>
 <dd> <p> With no options, display the command history list with line numbers. Lines listed with a <code>*</code> have been modified. An argument of <i>n</i> lists only the last <i>n</i> lines. If the shell variable <code>HISTTIMEFORMAT</code>  is set and not null, it is used as a format string for <i><a href="/docs/linux/man/3-strftime/">strftime</a></i>(3) to display the time stamp associated with each displayed history entry. No intervening blank is printed between the formatted time stamp and the history line. If <i>filename</i> is supplied, it is used as the name of the history file; if not, the value of <code>HISTFILE</code>  is used. Options, if supplied, have the following meanings: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-c</code></dt>
 <dd> <p> Clear the history list by deleting all the entries. </p>
@@ -2731,12 +2731,12 @@ description: "bash – GNU Bourne-Again SHell"
 <p> If the <code>HISTTIMEFORMAT</code>  variable is set, the time stamp information associated with each history entry is written to the history file, marked with the history comment character. When the history file is read, lines beginning with the history comment character followed immediately by a digit are interpreted as timestamps for the following history entry. The return value is 0 unless an invalid option is encountered, an error occurs while reading or writing the history file, an invalid <i>offset</i> is supplied as an argument to <code>-d</code>, or the history expansion supplied as an argument to <code>-p</code> fails. </dl>
  </p>
 <dt><code>jobs</code> [<code>-lnprs</code>] [ <i>jobspec</i> ... ]</dt>
-<dd>  </dd>
+
 <dt><code>jobs</code><code>-x</code><i>command</i> [ <i>args</i> ... ]</dt>
 <dd> <p> The first form lists the active jobs. The options have the following meanings: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-l</code></dt>
 <dd> <p> List process IDs in addition to the normal information. </p>
@@ -2757,7 +2757,7 @@ description: "bash – GNU Bourne-Again SHell"
 <p> If the <code>-x</code> option is supplied, <code>jobs</code> replaces any <i>jobspec</i> found in <i>command</i> or <i>args</i> with the corresponding process group ID, and executes <i>command</i> passing it <i>args</i>, returning its exit status. </dl>
  </p>
 <dt><code>kill</code> [<code>-s</code><i>sigspec</i> | <code>-n</code><i>signum</i> | <code>-</code><i>sigspec</i>] [<i>pid</i> | <i>jobspec</i>] ...</dt>
-<dd>  </dd>
+
 <dt><code>kill</code><code>-l</code>|<code>-L</code> [<i>sigspec</i> | <i>exit_status</i>]</dt>
 <dd> <p> Send the signal named by <i>sigspec</i> or <i>signum</i> to the processes named by <i>pid</i> or <i>jobspec</i>. <i>sigspec</i> is either a case-insensitive signal name such as <code>SIGKILL</code>  (with or without the <code>SIG</code>  prefix) or a signal number; <i>signum</i> is a signal number. If <i>sigspec</i> is not present, then <code>SIGTERM</code>  is assumed. An argument of <code>-l</code> lists the signal names. If any arguments are supplied when <code>-l</code> is given, the names of the signals corresponding to the arguments are listed, and the return status is 0. The <i>exit_status</i> argument to <code>-l</code> is a number specifying either a signal number or the exit status of a process terminated by a signal. The <code>-L</code> option is equivalent to <code>-l</code>. <code>kill</code> returns true if at least one signal was successfully sent, or false if an error occurs or an invalid option is encountered. </p>
  </dd>
@@ -2771,12 +2771,12 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> Exit a login shell. </p>
  </dd>
 <dt><code>mapfile</code> [<code>-d</code><i>delim</i>] [<code>-n</code><i>count</i>] [<code>-O</code><i>origin</i>] [<code>-s</code><i>count</i>] [<code>-t</code>] [<code>-u</code><i>fd</i>] [<code>-C</code><i>callback</i>] [<code>-c</code><i>quantum</i>] [<i>array</i>]</dt>
-<dd>  </dd>
+
 <dt><code>readarray</code> [<code>-d</code><i>delim</i>] [<code>-n</code><i>count</i>] [<code>-O</code><i>origin</i>] [<code>-s</code><i>count</i>] [<code>-t</code>] [<code>-u</code><i>fd</i>] [<code>-C</code><i>callback</i>] [<code>-c</code><i>quantum</i>] [<i>array</i>]</dt>
 <dd> <p> Read lines from the standard input into the indexed array variable <i>array</i>, or from file descriptor <i>fd</i> if the <code>-u</code> option is supplied. The variable <code>MAPFILE</code>  is the default <i>array</i>. Options, if supplied, have the following meanings: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-d</code></dt>
 <dd> <p> The first character of <i>delim</i> is used to terminate each input line, rather than newline. If <i>delim</i> is the empty string, <code>mapfile</code> will terminate a line when it reads a NUL character. </p>
@@ -2810,7 +2810,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> Removes entries from the directory stack. With no arguments, removes the top directory from the stack, and performs a <code>cd</code> to the new top directory. Arguments, if supplied, have the following meanings: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-n</code></dt>
 <dd> <p> Suppresses the normal change of directory when removing directories from the stack, so that only the stack is manipulated. </p>
@@ -2828,7 +2828,7 @@ description: "bash – GNU Bourne-Again SHell"
 <p> The <i>format</i> is a character string which contains three types of objects: plain characters, which are simply copied to standard output, character escape sequences, which are converted and copied to the standard output, and format specifications, each of which causes printing of the next successive <i>argument</i>. In addition to the standard <i><a href="/docs/linux/man/1-printf/">printf</a></i>(1) format specifications, <code>printf</code> interprets the following extensions: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>%b</code></dt>
 <dd> <p> causes <code>printf</code> to expand backslash escape sequences in the corresponding <i>argument</i> in the same way as <code>echo -e</code>. </p>
@@ -2844,12 +2844,12 @@ description: "bash – GNU Bourne-Again SHell"
 <p> The <i>format</i> is reused as necessary to consume all of the <i>arguments</i>. If the <i>format</i> requires more <i>arguments</i> than are supplied, the extra format specifications behave as if a zero value or null string, as appropriate, had been supplied. The return value is zero on success, non-zero on failure. </dl>
  </p>
 <dt><code>pushd</code> [<code>-n</code>] [+<i>n</i>] [-<i>n</i>]</dt>
-<dd>  </dd>
+
 <dt><code>pushd</code> [<code>-n</code>] [<i>dir</i>]</dt>
 <dd> <p> Adds a directory to the top of the directory stack, or rotates the stack, making the new top of the stack the current working directory. With no arguments, <code>pushd</code> exchanges the top two directories and returns 0, unless the directory stack is empty. Arguments, if supplied, have the following meanings: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-n</code></dt>
 <dd> <p> Suppresses the normal change of directory when rotating or adding directories to the stack, so that only the stack is manipulated. </p>
@@ -2872,7 +2872,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> One line is read from the standard input, or from the file descriptor <i>fd</i> supplied as an argument to the <code>-u</code> option, split into words as described above under <code>Word Splitting</code>, and the first word is assigned to the first <i>name</i>, the second word to the second <i>name</i>, and so on. If there are more words than names, the remaining words and their intervening delimiters are assigned to the last <i>name</i>. If there are fewer words read from the input stream than names, the remaining names are assigned empty values. The characters in <code>IFS</code>  are used to split the line into words using the same rules the shell uses for expansion (described above under <code>Word Splitting</code>). The backslash character (<code>\</code>) may be used to remove any special meaning for the next character read and for line continuation. Options, if supplied, have the following meanings: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-a </code><i>aname</i></dt>
 <dd> <p> The words are assigned to sequential indices of the array variable <i>aname</i>, starting at 0. <i>aname</i> is unset before any new values are assigned. Other <i>name</i> arguments are ignored. </p>
@@ -2916,12 +2916,12 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> Causes a function to stop executing and return the value specified by <i>n</i> to its caller. If <i>n</i> is omitted, the return status is that of the last command executed in the function body. If <code>return</code> is executed by a trap handler, the last command used to determine the status is the last command executed before the trap handler. If <code>return</code> is executed during a <code>DEBUG</code> trap, the last command used to determine the status is the last command executed by the trap handler before <code>return</code> was invoked. If <code>return</code> is used outside a function, but during execution of a script by the <code>.</code> (<code>source</code>) command, it causes the shell to stop executing that script and return either <i>n</i> or the exit status of the last command executed within the script as the exit status of the script. If <i>n</i> is supplied, the return value is its least significant 8 bits. The return status is non-zero if <code>return</code> is supplied a non-numeric argument, or is used outside a function and not during execution of a script by <code>.</code> or <code>source</code>. Any command associated with the <code>RETURN</code> trap is executed before execution resumes after the function or script. </p>
  </dd>
 <dt><code>set</code> [<code>--abefhkmnptuvxBCEHPT</code>] [<code>-o</code><i>option-name</i>] [<i>arg</i> ...]</dt>
-<dd>  </dd>
+
 <dt><code>set</code> [<code>+abefhkmnptuvxBCEHPT</code>] [<code>+o</code><i>option-name</i>] [<i>arg</i> ...]</dt>
 <dd> <p> Without options, the name and value of each shell variable are displayed in a format that can be reused as input for setting or resetting the currently-set variables. Read-only variables cannot be reset. In <i>posix mode</i>, only shell variables are listed. The output is sorted according to the current locale. When options are specified, they set or unset shell attributes. Any arguments remaining after option processing are treated as values for the positional parameters and are assigned, in order, to <code>$1</code>, <code>$2</code>, <code>...</code> <code>$</code><i>n</i>. Options, if specified, have the following meanings: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-a</code></dt>
 <dd> <p> Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands. </p>
@@ -2952,7 +2952,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> The <i>option-name</i> can be one of the following: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>allexport</code></dt>
 <dd> <p> Same as <code>-a</code>. </p>
@@ -3082,7 +3082,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> Toggle the values of settings controlling optional shell behavior. The settings can be either those listed below, or, if the <code>-o</code> option is used, those available with the <code>-o</code> option to the <code>set</code> builtin command. With no options, or with the <code>-p</code> option, a list of all settable options is displayed, with an indication of whether or not each is set; if <i>optnames</i> are supplied, the output is restricted to those options. The <code>-p</code> option causes output to be displayed in a form that may be reused as input. Other options have the following meanings: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-s</code></dt>
 <dd> <p> Enable (set) each <i>optname</i>. </p>
@@ -3125,17 +3125,17 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> If set, <code>bash</code> attempts to save all lines of a multiple-line command in the same history entry. This allows easy re-editing of multi-line commands. This option is enabled by default, but only has an effect if command history is enabled, as described above under <code>HISTORY</code>.  </p>
  </dd>
 <dt><code>compat31</code></dt>
-<dd>  </dd>
+
 <dt><code>compat32</code></dt>
-<dd>  </dd>
+
 <dt><code>compat40</code></dt>
-<dd>  </dd>
+
 <dt><code>compat41</code></dt>
-<dd>  </dd>
+
 <dt><code>compat42</code></dt>
-<dd>  </dd>
+
 <dt><code>compat43</code></dt>
-<dd>  </dd>
+
 <dt><code>compat44</code></dt>
 <dd> <p> These control aspects of the shell&#8217;s compatibility mode (see <code>SHELL COMPATIBILITY MODE</code>  below). </p>
  </dd>
@@ -3161,7 +3161,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> If set at shell invocation, or in a shell startup file, arrange to execute the debugger profile before the shell starts, identical to the <code>--debugger</code> option. If set after invocation, behavior intended for use by debuggers is enabled: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>1.</code></dt>
 <dd> <p> The <code>-F</code> option to the <code>declare</code> builtin displays the source file name and line number corresponding to each function name supplied as an argument. </p>
@@ -3280,13 +3280,13 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> Suspend the execution of this shell until it receives a <code>SIGCONT</code>  signal. A login shell cannot be suspended; the <code>-f</code> option can be used to override this and force the suspension. The return status is 0 unless the shell is a login shell and <code>-f</code> is not supplied, or if job control is not enabled. </p>
  </dd>
 <dt><code>test</code><i>expr</i></dt>
-<dd>  </dd>
+
 <dt><code>[</code><i>expr</i><code>]</code></dt>
 <dd> <p> Return a status of 0 (true) or 1 (false) depending on the evaluation of the conditional expression <i>expr</i>. Each operator and operand must be a separate argument. Expressions are composed of the primaries described above under <code>CONDITIONAL</code>EXPRESSIONS <code>.</code>  <code>test</code> does not accept any options, nor does it accept and ignore an argument of <code>--</code> as signifying the end of options. </p>
 <p> Expressions may be combined using the following operators, listed in decreasing order of precedence. The evaluation depends on the number of arguments; see below. Operator precedence is used when there are five or more arguments. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>! </code><i>expr</i></dt>
 <dd> <p> True if <i>expr</i> is false. </p>
@@ -3335,12 +3335,12 @@ description: "bash – GNU Bourne-Again SHell"
 <dd> <p> With no options, indicate how each <i>name</i> would be interpreted if used as a command name. If the <code>-t</code> option is used, <code>type</code> prints a string which is one of <i>alias</i>, <i>keyword</i>, <i>function</i>, <i>builtin</i>, or <i>file</i> if <i>name</i> is an alias, shell reserved word, function, builtin, or disk file, respectively. If the <i>name</i> is not found, then nothing is printed, and an exit status of false is returned. If the <code>-p</code> option is used, <code>type</code> either returns the name of the disk file that would be executed if <i>name</i> were specified as a command name, or nothing if ``type -t name&#8217;&#8216; would not return <i>file</i>. The <code>-P</code> option forces a <code>PATH</code>  search for each <i>name</i>, even if ``type -t name&#8217;&#8216; would not return <i>file</i>. If a command is hashed, <code>-p</code> and <code>-P</code> print the hashed value, which is not necessarily the file that appears first in <code>PATH</code>.  If the <code>-a</code> option is used, <code>type</code> prints all of the places that contain an executable named <i>name</i>. This includes aliases and functions, if and only if the <code>-p</code> option is not also used. The table of hashed commands is not consulted when using <code>-a</code>. The <code>-f</code> option suppresses shell function lookup, as with the <code>command</code> builtin. <code>type</code> returns true if all of the arguments are found, false if any are not found. </p>
  </dd>
 <dt><code>ulimit</code> [<code>-HS</code>] <code>-a</code></dt>
-<dd>  </dd>
+
 <dt><code>ulimit</code> [<code>-HS</code>] [<code>-bcdefiklmnpqrstuvxPRT</code> [<i>limit</i>]]</dt>
 <dd> <p> Provides control over the resources available to the shell and to processes started by it, on systems that allow such control. The <code>-H</code> and <code>-S</code> options specify that the hard or soft limit is set for the given resource. A hard limit cannot be increased by a non-root user once it is set; a soft limit may be increased up to the value of the hard limit. If neither <code>-H</code> nor <code>-S</code> is specified, both the soft and hard limits are set. The value of <i>limit</i> can be a number in the unit specified for the resource or one of the special values <code>hard</code>, <code>soft</code>, or <code>unlimited</code>, which stand for the current hard limit, the current soft limit, and no limit, respectively. If <i>limit</i> is omitted, the current value of the soft limit of the resource is printed, unless the <code>-H</code> option is given. When more than one resource is specified, the limit name and unit, if appropriate, are printed before the value. Other options are interpreted as follows: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-a</code></dt>
 <dd> <p> All current limits are reported; no limits are set </p>
@@ -3432,36 +3432,36 @@ description: "bash – GNU Bourne-Again SHell"
 <p> The following table describes the behavior changes controlled by each compatibility level setting. The <code>compat</code><i>NN</i> tag is used as shorthand for setting the compatibility level to <i>NN</i> using one of the following mechanisms. For versions prior to bash-5.0, the compatibility level may be set using the corresponding <code>compat</code><i>NN</i> shopt option. For bash-4.3 and later versions, the <code>BASH_COMPAT</code>  variable is preferred, and it is required for bash-5.1 and later versions. </p>
 <dl>
 <dt><code>compat31</code></dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> quoting the rhs of the <code>[[</code> command&#8217;s regexp matching operator (=~) has no special effect </p>
  </dd></dl>
 </dl>
 <dt><code>compat32</code></dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> interrupting a command list such as &quot;a ; b ; c&quot; causes the execution of the next command in the list (in bash-4.0 and later versions, the shell acts as if it received the interrupt, so interrupting one command in a list aborts the execution of the entire list) </p>
  </dd></dl>
 </dl>
 <dt><code>compat40</code></dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> the <code>&lt;</code> and <code>&gt;</code> operators to the <code>[[</code> command do not consider the current locale when comparing strings; they use ASCII ordering. Bash versions prior to bash-4.1 use ASCII collation and <i><a href="/docs/linux/man/3-strcmp/">strcmp</a></i>(3); bash-4.1 and later use the current locale&#8217;s collation sequence and <i><a href="/docs/linux/man/3-strcoll/">strcoll</a></i>(3). </p>
  </dd></dl>
 </dl>
 <dt><code>compat41</code></dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> in <i>posix</i> mode, <code>time</code> may be followed by options and still be recognized as a reserved word (this is POSIX interpretation 267) </p>
@@ -3471,9 +3471,9 @@ description: "bash – GNU Bourne-Again SHell"
  </dd></dl>
 </dl>
 <dt><code>compat42</code></dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> the replacement string in double-quoted pattern substitution does not undergo quote removal, as it does in versions after bash-4.2 </p>
@@ -3483,9 +3483,9 @@ description: "bash – GNU Bourne-Again SHell"
  </dd></dl>
 </dl>
 <dt><code>compat43</code></dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> the shell does not print a warning message if an attempt is made to use a quoted compound assignment as an argument to declare (declare -a foo=&#8216;(1 2)&#8216;). Later versions warn that this usage is deprecated </p>
@@ -3498,9 +3498,9 @@ description: "bash – GNU Bourne-Again SHell"
  </dd></dl>
 </dl>
 <dt><code>compat44</code></dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> the shell sets up the values used by <code>BASH_ARGV</code>  and <code>BASH_ARGC</code>  so they can expand to the shell&#8217;s positional parameters even if extended debugging mode is not enabled </p>
@@ -3513,9 +3513,9 @@ description: "bash – GNU Bourne-Again SHell"
  </dd></dl>
 </dl>
 <dt><code>compat50</code></dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Bash-5.1 changed the way <code>$RANDOM</code>  is generated to introduce slightly more randomness. If the shell compatibility level is set to 50 or lower, it reverts to the method from bash-5.0 and previous versions, so seeding the random number generator by assigning a value to <code>RANDOM</code>  will produce the same sequence as in bash-5.0 </p>
@@ -3575,22 +3575,22 @@ description: "bash – GNU Bourne-Again SHell"
 <h2>SEE ALSO</h2>
 <dl>
 <dt><i>Bash Reference Manual</i>, Brian Fox and Chet Ramey</dt>
-<dd>  </dd>
+
 <dt><i>The Gnu Readline Library</i>, Brian Fox and Chet Ramey</dt>
-<dd>  </dd>
+
 <dt><i>The Gnu History Library</i>, Brian Fox and Chet Ramey</dt>
-<dd>  </dd>
+
 <dt><i>Portable Operating System Interface (POSIX) Part 2: Shell and Utilities</i>, IEEE --</dt>
 <dd> <p> <a rel="nofollow" href="http://pubs.opengroup.org/onlinepubs/9699919799/">http://pubs.opengroup.org/onlinepubs/9699919799/</a> </p>
  </dd>
 <dt><a rel="nofollow" href="http://tiswww.case.edu/~chet/bash/POSIX">http://tiswww.case.edu/~chet/bash/POSIX</a> -- a description of posix mode</dt>
-<dd>  </dd>
+
 <dt><i><a href="/docs/linux/man/1-sh/">sh</a></i>(1), <i>ksh</i>(1), <i><a href="/docs/linux/man/1-csh/">csh</a></i>(1)</dt>
-<dd>  </dd>
+
 <dt><i><a href="/docs/linux/man/1-emacs/">emacs</a></i>(1), <i><a href="/docs/linux/man/1-vi/">vi</a></i>(1)</dt>
-<dd>  </dd>
+
 <dt><i><a href="/docs/linux/man/3-readline/">readline</a></i>(3)</dt>
-<dd>  </dd></dl>
+</dl>
 <h2>FILES</h2>
 <dl>
 <dt><i>/bin/bash</i></dt>
@@ -3628,15 +3628,15 @@ description: "bash – GNU Bourne-Again SHell"
 <p> ALL bug reports should include: </p>
 <dl>
 <dt>The version number of <code>bash</code></dt>
-<dd>  </dd>
+
 <dt>The hardware and operating system</dt>
-<dd>  </dd>
+
 <dt>The compiler used to compile</dt>
-<dd>  </dd>
+
 <dt>A description of the bug behaviour</dt>
-<dd>  </dd>
+
 <dt>A short script or `recipe&#8217; which exercises the bug</dt>
-<dd>  </dd></dl>
+</dl>
 <p> <i>bashbug</i> inserts the first three items automatically into the template it provides for filing a bug report. </p>
 <p> Comments and bug reports concerning this manual page should be directed to <i>chet.ramey [at] case.edu</i>.  </p>
 <h2>BUGS</h2>

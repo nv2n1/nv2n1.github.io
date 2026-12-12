@@ -4,6 +4,7 @@ name: "ncl_strset"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_strset/"
+description: "STRSET - Resets all parameters to their initial default values."
 ---
 
 STRSET - Resets all parameters to their initial default values.

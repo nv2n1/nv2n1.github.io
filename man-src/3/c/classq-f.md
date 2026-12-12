@@ -29,7 +29,7 @@ description: "classq.f –"
  scale and sumsq must be supplied in SCALE and SUMSQ respectively.
  SCALE and SUMSQ are overwritten by scl and ssq respectively.
  The routine makes only one pass through the vector X.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>N</i> </dd>
@@ -51,7 +51,7 @@ description: "classq.f –"
 <pre> SUMSQ is REAL
  On entry, the value sumsq in the equation above.
  On exit, SUMSQ is overwritten with the value ssq .</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

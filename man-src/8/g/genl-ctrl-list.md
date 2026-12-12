@@ -14,16 +14,15 @@ description: "genl-ctrl-list – List available kernel-side Generic Netlink fami
 <p>Queries the Generic Netlink controller in kernel and prints a list of all registered Generic Netlink families including the version of the interface that has been registered. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h</code> or <code>&#8211;help</code></dt>
+<dt><code>-h</code> or <code>--help</code></dt>
 <dd>Print help text to console and exit.</dd>
-<dt><code>-v</code> or <code>&#8211;version</code></dt>
+<dt><code>-v</code> or <code>--version</code></dt>
 <dd>Print versioning information to console and exit.</dd>
-<dt><code>-d</code> or <code>&#8211;details</code></dt>
+<dt><code>-d</code> or <code>--details</code></dt>
 <dd>Include additional detailed information for each Generic Netlink family that is printed. </dd>
 <p> The information includes: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>hdrsize N</code></dt>
 <dd>The size of the user specific header. </dd>
 <dt><code>maxattr N</code></dt>
@@ -32,8 +31,7 @@ description: "genl-ctrl-list – List available kernel-side Generic Netlink fami
 <dd>A list of available operations including their name, numeric identifier and the flags indicating the capabilities of the opertion. </dd>
 <p> Available flags:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>admin-perm</i></dt>
 <dd>Requires administrative privileges </dd>
 <dt><i>has-doit</i></dt>
@@ -51,11 +49,11 @@ description: "genl-ctrl-list – List available kernel-side Generic Netlink fami
 <dl>
 <dd>0x0010 nlctrl version 2</dd>
 <dl>
-<dd>&nbsp;<wbr>hdrsize 0 maxattr 7</dd>
+<dd>&nbsp;hdrsize 0 maxattr 7</dd>
 <dl>
-<dd>op GETFAMILY&nbsp;<wbr>(0x03)&nbsp;<wbr>&lt;has-doit,has-dump,has-policy&gt;</dd>
+<dd>op GETFAMILY&nbsp;(0x03)&nbsp;&lt;has-doit,has-dump,has-policy&gt;</dd>
 <dl>
-<dd>grp notify&nbsp;<wbr>(0x10)</dd></dl>
+<dd>grp notify&nbsp;(0x10)</dd></dl>
 </dl>
 </dl>
 </dl>

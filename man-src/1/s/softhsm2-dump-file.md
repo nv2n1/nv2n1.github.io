@@ -17,6 +17,6 @@ description: "softhsm2-dump-file – SoftHSM object file dump"
 <dl>
 <dt><i>path</i></dt>
 <dd> The SoftHSM v2 object file that is going to be dumped.</dd>
-<dt><code>&#8211;help</code>, <code>-h</code></dt>
+<dt><code>--help</code>, <code>-h</code></dt>
 <dd> Show the help information. </dd>
 </dl>

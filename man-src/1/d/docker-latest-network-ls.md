@@ -10,12 +10,11 @@ description: "docker-network-ls – list networks"
 
 <p> docker-network-ls &#8211; list networks </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker network ls</code> [<code>-f</code>|<code>&#8211;filter</code>[=<i>[]</i>]] [<code>&#8211;no-trunc</code>[=<i>true</i>|<i>false</i>]] [<code>-q</code>|<code>&#8211;quiet</code>[=<i>true</i>|<i>false</i>]] [<code>&#8211;help</code>] </p>
+<p> <code>docker network ls</code> [<code>-f</code>|<code>--filter</code>[=<i>[]</i>]] [<code>--no-trunc</code>[=<i>true</i>|<i>false</i>]] [<code>-q</code>|<code>--quiet</code>[=<i>true</i>|<i>false</i>]] [<code>--help</code>] </p>
 <h2>DESCRIPTION</h2>
 <p> Lists all the networks the Engine daemon knows about. This includes the networks that span across multiple hosts in a cluster, for example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     $ docker network ls
     NETWORK ID          NAME                DRIVER
@@ -27,8 +26,7 @@ description: "docker-network-ls – list networks"
 </dd></dl>
 <p> Use the &#8211;no-trunc option to display the full network id: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network ls --no-trunc
 NETWORK ID                                                         NAME                DRIVER
@@ -50,8 +48,7 @@ c288470c46f6c8949c5f7e5099b5b7947b07eabe8d9a27d79a9cbf111adcbf47   host         
 <p> The driver filter matches networks based on their driver. </p>
 <p> The following example matches networks with the bridge driver: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network ls --filter driver=bridge
 NETWORK ID          NAME                DRIVER
@@ -63,8 +60,7 @@ f6e212da9dfd        test2               bridge
 <p> The id filter matches on all or part of a network&#8217;s ID. </p>
 <p> The following filter matches all networks with an ID containing the 63d1ff1f77b0&#8230; string. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network ls --filter id=63d1ff1f77b07ca51070a8c227e962238358bd310bde1529cf62e6c307ade161
 NETWORK ID          NAME                DRIVER
@@ -73,8 +69,7 @@ NETWORK ID          NAME                DRIVER
 </dd></dl>
 <p> You can also filter for a substring in an ID as this shows: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network ls --filter id=95e74588f40d
 NETWORK ID          NAME                DRIVER
@@ -88,8 +83,7 @@ NETWORK ID          NAME                DRIVER
 <p> The label filter matches networks based on the presence of a label alone or a label and a value. </p>
 <p> The following filter matches networks with the usage label regardless of its value. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network ls -f &quot;label=usage&quot;
 NETWORK ID          NAME                DRIVER
@@ -99,8 +93,7 @@ f6e212da9dfd        test2               bridge
 </dd></dl>
 <p> The following filter matches networks with the usage label with the prod value. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network ls -f &quot;label=usage=prod&quot;
 NETWORK ID          NAME                DRIVER
@@ -111,8 +104,7 @@ f6e212da9dfd        test2               bridge
 <p> The name filter matches on all or part of a network&#8217;s name. </p>
 <p> The following filter matches all networks with a name containing the foobar string. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network ls --filter name=foobar
 NETWORK ID          NAME                DRIVER
@@ -121,8 +113,7 @@ NETWORK ID          NAME                DRIVER
 </dd></dl>
 <p> You can also filter for a substring in a name as this shows: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network ls --filter name=foo
 NETWORK ID          NAME                DRIVER
@@ -134,8 +125,7 @@ NETWORK ID          NAME                DRIVER
 <p> The type filter supports two values; builtin displays predefined networks (bridge, none, host), whereas custom displays user defined networks. </p>
 <p> The following filter matches all user defined networks: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network ls --filter type=custom
 NETWORK ID          NAME                DRIVER
@@ -145,21 +135,20 @@ NETWORK ID          NAME                DRIVER
 </dd></dl>
 <p> By having this flag it allows for batch cleanup. For example, use this filter to delete all user defined networks: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network rm `docker network ls --filter type=custom -q`
 </pre>
 </dd></dl>
 <p> A warning will be issued when trying to remove a network that has containers attached. </p>
 <h2>OPTIONS</h2>
-<p> <code>-f</code>, <code>&#8211;filter</code>=<i>[]</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>filter output based on conditions provided. </p>
-<p> <code>&#8211;no-trunc</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>Do not truncate the output </p>
-<p> <code>-q</code>, <code>&#8211;quiet</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>Only display network IDs </p>
-<p> <code>&#8211;help</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Print usage statement </p>
+<p> <code>-f</code>, <code>--filter</code>=<i>[]</i><br/>
+&nbsp;&nbsp;filter output based on conditions provided. </p>
+<p> <code>--no-trunc</code>=<i>true</i>|<i>false</i><br/>
+&nbsp;&nbsp;Do not truncate the output </p>
+<p> <code>-q</code>, <code>--quiet</code>=<i>true</i>|<i>false</i><br/>
+&nbsp;&nbsp;Only display network IDs </p>
+<p> <code>--help</code><br/>
+&nbsp;&nbsp;Print usage statement </p>
 <h2>HISTORY</h2>
 <p> OCT 2015, created by Mary Anthony &lt;mary [at] docker.com&gt; </p>

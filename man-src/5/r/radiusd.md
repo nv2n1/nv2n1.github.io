@@ -22,62 +22,62 @@ description: "radiusd.conf – configuration file for the FreeRADIUS server"
 <dd>Variables can be set via: </dd>
 <dl>
 <dd>
-<pre><br>
+<pre><br/>
  name = value</pre>
 </dd></dl>
 <p> Single and double-quoted strings are permitted: </p>
 <dl>
 <dd>
-<pre><br>
+<pre><br/>
  string1 = &quot;hello world&quot;
-<br>
+<br/>
  string2 = 'hello mom'</pre>
 </dd></dl>
 <dt>Sections</dt>
 <dd>A section begins with a section name, followed on the same line by an open bracket &#8216;<code>{</code>&#8216;. Section may contain other sections, comments, or variables. Sections may be nested to any depth, limited only by available memory. A section ends with a close bracket &#8216;<code>}</code>&#8216;, on a line by itself. </dd>
 <dl>
 <dd>
-<pre><br>
+<pre><br/>
  section {
-<br>
+<br/>
  ...
-<br>
+<br/>
  }</pre>
 </dd></dl>
 <p> Sections can sometimes have a second name following the first one. The situations where this is legal depend on the context. See the examples and comments in the <code>radiusd.conf</code> file for more information. </p>
 <dl>
 <dd>
-<pre><br>
+<pre><br/>
  section foo {
-<br>
+<br/>
  ...
-<br>
+<br/>
  }</pre>
 </dd></dl>
 <dt>Comments</dt>
 <dd>Any line beginning with a (<code>#</code>) is deemed to be a comment, and is ignored. Comments can appear after a variable or section definitions. </dd>
 <dl>
 <dd>
-<pre><br>
+<pre><br/>
  # comment
-<br>
+<br/>
  foo = bar # set variable 'foo' to value 'bar'
-<br>
+<br/>
  section { # start of section
-<br>
+<br/>
  ...
-<br>
+<br/>
  } # end of section</pre>
 </dd></dl>
 <dt>Continuations</dt>
 <dd>Long lines can be broken up via continuations, using &#8216;\&#8217; as the last character of the line. For example, the following entry: </dd>
 <dl>
 <dd>
-<pre><br>
+<pre><br/>
  foo = &quot;blah \
-<br>
+<br/>
  blah \
-<br>
+<br/>
  blah&quot;</pre>
 </dd></dl>
 <p> will set the value of the variable &quot;foo&quot; to &quot;blah blah blah&quot;. Any CR or LF is not turned into a space, but all other whitespace is preserved in the final value.</dl>
@@ -87,9 +87,9 @@ description: "radiusd.conf – configuration file for the FreeRADIUS server"
 <dl>
 <dd>
 <pre> foo = bar # set variable 'foo' to value 'bar'
-<br>
+<br/>
  who = ${foo} # sets variable 'who' to value of variable 'foo'
-<br>
+<br/>
  my = &quot;${foo} a&quot; # sets variable 'my' to &quot;bar a&quot;</pre>
 </dd></dl>
 <p> If the variable exists in a section or subsection, it can be referenced as ${section.subsection.variable}. Forward references are not allowed. Relative references are allowed, by pre-pending the name with one or more period. </p>

@@ -18,8 +18,7 @@ grepmail[--help | --version][-abBDFhHilLmrRuvVw][-C&lt;cache - file&gt;]
 </code></pre>
 <h2>DESCRIPTION</h2>
 <dl>
-<dt>
-</dt><dd> <i>grepmail</i> looks for mail messages containing a pattern, and prints the resulting messages on standard out. </dd>
+<dd> <i>grepmail</i> looks for mail messages containing a pattern, and prints the resulting messages on standard out. </dd>
 <p> By default <i>grepmail</i> looks in both header and body for the specified pattern. </p>
 <p> When redirected to a file, the result is another mailbox, which can, in turn, be handled by standard User Agents, such as <i>elm</i>, or even used as input for another instance of <i>grepmail</i>. </p>
 <p> At least one of <code>-E</code>, <code>-e</code>, <code>-d</code>, <code>-s</code>, or <code>-u</code> must be specified. The pattern is optional if <code>-d</code>, <code>-s</code>, and/or <code>-u</code> is used. The <code>-e</code> flag is optional if there is no file whose name is the pattern. The <code>-E</code> option can be used to specify complex search expressions involving logical operators. (See below.) </p>
@@ -45,9 +44,9 @@ grepmail[--help | --version][-abBDFhHilLmrRuvVw][-C&lt;cache - file&gt;]
 <dd> Enable debug mode, which prints diagnostic messages.</dd>
 <dt><code>-d</code></dt>
 <dd> Date specifications must be of the form of:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; a date like&nbsp;<wbr>&#8220;today&#8221;,&nbsp;<wbr>&#8220;yesterday&#8221;,&nbsp;<wbr>&#8220;5/18/93&#8221;,&nbsp;<wbr>&#8220;5 days ago&#8221;,&nbsp;<wbr>&#8220;5 weeks ago&#8221;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>OR&nbsp;<wbr>&#8220;before&#8221;,&nbsp;<wbr>&#8220;after&#8221;, or&nbsp;<wbr>&#8220;since&#8221;, followed by a date as defined above,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>OR&nbsp;<wbr>&#8220;between&nbsp;<wbr>&lt;date&gt;&nbsp;<wbr>and&nbsp;<wbr>&lt;date&gt;&#8221;, where&nbsp;<wbr>&lt;date&gt;&nbsp;<wbr>is defined as above. </dd>
+&nbsp;&nbsp;&#8211; a date like&nbsp;&#8220;today&#8221;,&nbsp;&#8220;yesterday&#8221;,&nbsp;&#8220;5/18/93&#8221;,&nbsp;&#8220;5 days ago&#8221;,&nbsp;&#8220;5 weeks ago&#8221;,<br/>
+&nbsp;&nbsp;&#8211;&nbsp;OR&nbsp;&#8220;before&#8221;,&nbsp;&#8220;after&#8221;, or&nbsp;&#8220;since&#8221;, followed by a date as defined above,<br/>
+&nbsp;&nbsp;&#8211;&nbsp;OR&nbsp;&#8220;between&nbsp;&lt;date&gt;&nbsp;and&nbsp;&lt;date&gt;&#8221;, where&nbsp;&lt;date&gt;&nbsp;is defined as above. </dd>
 <p> Simple date expressions will first be parsed by Date::Parse. If this fails, grepmail will attempt to parse the date with Date::Manip, if the module is installed on the system. Use an empty pattern (i.e. <code>-d &quot;&quot;</code>) to find emails without a &#8220;Date: &#8230;&#8221; line in the header. </p>
 <p> Date specifications without times are interpreted as having a time of midnight of that day (which is the morning), except for &#8220;after&#8221; and &#8220;since&#8221; specifications, which are interpreted as midnight of the following day. For example, &#8220;between today and tomorrow&#8221; is the same as simply &#8220;today&#8221;, and returns emails whose date has the current day. (&#8220;now&#8221; is interpreted as &#8220;today&#8221;.) The date specification &#8220;after July 5th&#8221; will return emails whose date is midnight July 6th or later.</p>
 <dt><code>-E</code></dt>
@@ -92,10 +91,10 @@ grepmail[--help | --version][-abBDFhHilLmrRuvVw][-C&lt;cache - file&gt;]
 <dt><code>-s</code></dt>
 <dd> Return emails which match the size (in bytes) specified with this flag. Note that this size includes the length of the header. </dd>
 <p> Size constraints must be of the form of:<br/>
-&nbsp;<wbr>&#8211; 12345: match size of exactly 12345<br/>
-&nbsp;<wbr>&#8211;&nbsp;<wbr>&lt;12345,&nbsp;<wbr>&lt;=12345,&nbsp;<wbr>&gt;12345,&nbsp;<wbr>&gt;=12345: match size less than, less than or equal,<br/>
+&nbsp;&#8211; 12345: match size of exactly 12345<br/>
+&nbsp;&#8211;&nbsp;&lt;12345,&nbsp;&lt;=12345,&nbsp;&gt;12345,&nbsp;&gt;=12345: match size less than, less than or equal,<br/>
 greater than, or greater than or equal to 12345<br/>
-&nbsp;<wbr>&#8211; 10000-12345: match size between 10000 and 12345 inclusive</p>
+&nbsp;&#8211; 10000-12345: match size between 10000 and 12345 inclusive</p>
 <dt><code>-S</code></dt>
 <dd> Ignore signatures. The signature consists of everything after a line consisting of &#8220;&#8211; &#8221;.</dd>
 <dt><code>-u</code></dt>
@@ -114,8 +113,7 @@ greater than, or greater than or equal to 12345<br/>
 <p> In the style of procmail, special strings in the pattern will be expanded as follows:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd> If the regular expression contains &#8220;^TO:&#8221; it will be substituted by </dd>
+<dd> If the regular expression contains &#8220;^TO:&#8221; it will be substituted by </dd>
 <pre>
   ^((Original-)?(Resent-)?(To|Cc|Bcc)|(X-Envelope|Apparently(-Resent)?)-To):
 </pre>
@@ -136,7 +134,7 @@ greater than, or greater than or equal to 12345<br/>
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print a help message summarizing the usage.</dd>
 <dt><code>&#8212;</code></dt>
 <dd> All arguments following <i>&#8212;</i> are treated as mail folders.</dd></dl>

@@ -39,7 +39,7 @@ description: "zgegv.f –"
  u**H*A = lambda*u**H*B or mu*v**H*A = v**H*B
  are left eigenvectors of (A,B).
  Note: this routine performs &quot;full balancing&quot; on A and B</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOBVL</i> </dd>
@@ -154,7 +154,7 @@ description: "zgegv.f –"
  =N+8: error return from ZGGBAK (computing VL)
  =N+9: error return from ZGGBAK (computing VR)
  =N+10: error return from ZLASCL (various calls)</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -187,7 +187,7 @@ description: "zgegv.f –"
  form[*] of the &quot;balanced&quot; versions of A and B. If no eigenvectors
  are computed, then only the diagonal blocks will be correct.
  [*] In other words, upper triangular form.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 282 of file zgegv.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

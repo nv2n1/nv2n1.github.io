@@ -13,8 +13,7 @@ description: "snd_ctl_add – add the control instance to the card"
 <h2>Arguments</h2>
 <p><i>card</i></p>
 <dl>
-<dd>
-</dd><dd>the card instance</dd></dl>
+<dd>the card instance</dd></dl>
 <p> <i>kcontrol</i></p>
 <dl>
 <dd>the control instance to add</dd></dl>

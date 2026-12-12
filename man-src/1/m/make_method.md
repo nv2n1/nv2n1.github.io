@@ -51,7 +51,7 @@ make_method-- name = system.identification-- helptext = 'System ID string' --sig
 <dl>
 <dl>
 <dt><code>Name: </code>STRING</dt>
-<dd> Specify the name of the routine being published. If this line does not appear, then the value of the <code>&#8211;base</code> argument with all directory elements removed will be used.</dd>
+<dd> Specify the name of the routine being published. If this line does not appear, then the value of the <code>--base</code> argument with all directory elements removed will be used.</dd>
 <dt><code>Version: </code>STRING</dt>
 <dd> Provide a version stamp for the function. If no line matching this pattern is present, no version tag will be written.</dd>
 <dt><code>Hidden: </code>STRING</dt>
@@ -66,8 +66,7 @@ make_method-- name = system.identification-- helptext = 'System ID string' --sig
 <dd> Specifies the file from which to read code, while also identifying the language that the code is in. This allows for the creation of a <code>XPL</code> file that includes multiple language implementations of the given method or procedure.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Any other lines than the above patterns are ignored. </p>
 <p> If no code has been read, then the tool will exit with an error message. </p>
 <p> The output is written to <code>BASE</code>.xpl, preserving the path information so that the resulting file is right alongside the source files. This allows constructs such as: </p>

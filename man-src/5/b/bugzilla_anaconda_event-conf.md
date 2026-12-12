@@ -4,6 +4,7 @@ name: "bugzilla_anaconda_event-conf"
 section: "5"
 letter: "b"
 url: "/docs/linux/man/5-bugzilla_anaconda_event-conf/"
+description: "bugzilla_anaconda_event.conf - configuration file for libreport."
 ---
 
 bugzilla_anaconda_event.conf - configuration file for libreport.

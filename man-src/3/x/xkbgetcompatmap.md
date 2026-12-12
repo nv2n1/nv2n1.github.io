@@ -11,12 +11,11 @@ description: "XkbGetCompatMap – Fetch any combination of the current compatibi
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Status XkbGetCompatMap</code> <code>(Display *</code><i>display</i><code>,</code> <code>unsigned int </code><i>which</i><code>,</code> <code>XkbDescRec *</code><i>xkb</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; display</i></dt>
-<dd>
-</dd><dd>connection to server</dd>
+<dd>connection to server</dd>
 <dt><i>&#8211; which</i></dt>
 <dd>mask of compatibility map components to fetch</dd>
 <dt><i>&#8211; xkb</i></dt>

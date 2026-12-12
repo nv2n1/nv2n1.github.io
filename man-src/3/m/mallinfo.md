@@ -17,16 +17,16 @@ description: "mallinfo – obtain memory allocation information"
 <p> Note that not all allocations are visible to <code>mallinfo</code>(); see BUGS and consider using <code><a href="/docs/linux/man/3-malloc_info/">malloc_info</a></code>(3) instead. </p>
 <p> The returned structure is defined as follows: </p>
 <p> struct mallinfo {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int arena;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Non-mmapped space allocated&nbsp;(bytes)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int ordblks;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of free chunks&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int smblks;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of free fastbin blocks&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int hblks;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of mmapped regions&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int hblkhd;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Space allocated in mmapped regions&nbsp;(bytes)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int usmblks;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;See below&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int fsmblks;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Space in freed fastbin blocks&nbsp;(bytes)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int uordblks;&nbsp;<wbr>&nbsp;/*&nbsp;Total allocated space&nbsp;(bytes)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int fordblks;&nbsp;<wbr>&nbsp;/*&nbsp;Total free space&nbsp;(bytes)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int keepcost;&nbsp;<wbr>&nbsp;/*&nbsp;Top-most, releasable space&nbsp;(bytes)&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;int arena;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Non-mmapped space allocated&nbsp;(bytes)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int ordblks;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of free chunks&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int smblks;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of free fastbin blocks&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int hblks;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of mmapped regions&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int hblkhd;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Space allocated in mmapped regions&nbsp;(bytes)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int usmblks;&nbsp;&nbsp;&nbsp;/*&nbsp;See below&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int fsmblks;&nbsp;&nbsp;&nbsp;/*&nbsp;Space in freed fastbin blocks&nbsp;(bytes)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int uordblks;&nbsp;&nbsp;/*&nbsp;Total allocated space&nbsp;(bytes)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int fordblks;&nbsp;&nbsp;/*&nbsp;Total free space&nbsp;(bytes)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int keepcost;&nbsp;&nbsp;/*&nbsp;Top-most, releasable space&nbsp;(bytes)&nbsp;*/ }; </p>
 <p> The fields of the <i>mallinfo</i> structure contain the following information:</p>
 <dl>
 <dt><i>arena</i></dt>
@@ -82,69 +82,69 @@ description: "mallinfo – obtain memory allocation information"
 <h3>Program source</h3>
 <p> #include &lt;malloc.h&gt; #include &lt;stdlib.h&gt; #include &lt;string.h&gt; </p>
 <p> static void display_mallinfo(void) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct mallinfo mi; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mi&nbsp;=&nbsp;mallinfo(); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Total non-mmapped bytes&nbsp;(arena):&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%d
+&nbsp;&nbsp;&nbsp;&nbsp;struct mallinfo mi; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;mi&nbsp;=&nbsp;mallinfo(); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Total non-mmapped bytes&nbsp;(arena):&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%d
 &quot;, mi.arena);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;#&nbsp;of free chunks&nbsp;(ordblks):&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%d
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;#&nbsp;of free chunks&nbsp;(ordblks):&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%d
 &quot;, mi.ordblks);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;#&nbsp;of free fastbin blocks&nbsp;(smblks):&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%d
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;#&nbsp;of free fastbin blocks&nbsp;(smblks):&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%d
 &quot;, mi.smblks);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;#&nbsp;of mapped regions&nbsp;(hblks):&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%d
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;#&nbsp;of mapped regions&nbsp;(hblks):&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%d
 &quot;, mi.hblks);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Bytes in mapped regions&nbsp;(hblkhd):&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%d
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Bytes in mapped regions&nbsp;(hblkhd):&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%d
 &quot;, mi.hblkhd);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Max. total allocated space&nbsp;(usmblks):&nbsp;<wbr>&nbsp;%d
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Max. total allocated space&nbsp;(usmblks):&nbsp;&nbsp;%d
 &quot;, mi.usmblks);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Free bytes held in fastbins&nbsp;(fsmblks):&nbsp;%d
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Free bytes held in fastbins&nbsp;(fsmblks):&nbsp;%d
 &quot;, mi.fsmblks);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Total allocated space&nbsp;(uordblks):&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%d
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Total allocated space&nbsp;(uordblks):&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%d
 &quot;, mi.uordblks);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Total free space&nbsp;(fordblks):&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%d
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Total free space&nbsp;(fordblks):&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%d
 &quot;, mi.fordblks);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Topmost releasable block&nbsp;(keepcost):&nbsp;<wbr>&nbsp;<wbr>&nbsp;%d
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Topmost releasable block&nbsp;(keepcost):&nbsp;&nbsp;&nbsp;%d
 &quot;, mi.keepcost); } </p>
 <p> int main(int argc, char *argv[]) { #define MAX_ALLOCS 2000000<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;*alloc[MAX_ALLOCS];<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int numBlocks, freeBegin, freeEnd, freeStep;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size_t blockSize; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(argc&nbsp;&lt;&nbsp;3 || strcmp(argv[1],&nbsp;&quot;&#8211;help&quot;)&nbsp;==&nbsp;0)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;%s num-blocks block-size&nbsp;[free-step&nbsp;&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;[start-free&nbsp;[end-free]]]
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*alloc[MAX_ALLOCS];<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int numBlocks, freeBegin, freeEnd, freeStep;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;size_t blockSize; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;&lt;&nbsp;3 || strcmp(argv[1],&nbsp;&quot;&#8211;help&quot;)&nbsp;==&nbsp;0)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;%s num-blocks block-size&nbsp;[free-step&nbsp;&quot;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;[start-free&nbsp;[end-free]]]
 &quot;, argv[0]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;numBlocks&nbsp;=&nbsp;atoi(argv[1]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;blockSize&nbsp;=&nbsp;atoi(argv[2]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;freeStep&nbsp;=&nbsp;(argc&nbsp;&gt;&nbsp;3)&nbsp;?&nbsp;atoi(argv[3])&nbsp;: 1;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;freeBegin&nbsp;=&nbsp;(argc&nbsp;&gt;&nbsp;4)&nbsp;?&nbsp;atoi(argv[4])&nbsp;: 0;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;freeEnd&nbsp;=&nbsp;(argc&nbsp;&gt;&nbsp;5)&nbsp;?&nbsp;atoi(argv[5])&nbsp;: numBlocks; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;==============&nbsp;Before allocating blocks&nbsp;==============
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;numBlocks&nbsp;=&nbsp;atoi(argv[1]);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;blockSize&nbsp;=&nbsp;atoi(argv[2]);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;freeStep&nbsp;=&nbsp;(argc&nbsp;&gt;&nbsp;3)&nbsp;?&nbsp;atoi(argv[3])&nbsp;: 1;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;freeBegin&nbsp;=&nbsp;(argc&nbsp;&gt;&nbsp;4)&nbsp;?&nbsp;atoi(argv[4])&nbsp;: 0;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;freeEnd&nbsp;=&nbsp;(argc&nbsp;&gt;&nbsp;5)&nbsp;?&nbsp;atoi(argv[5])&nbsp;: numBlocks; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;==============&nbsp;Before allocating blocks&nbsp;==============
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;display_mallinfo(); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(int j&nbsp;=&nbsp;0;&nbsp;j&nbsp;&lt;&nbsp;numBlocks;&nbsp;j++)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(numBlocks&nbsp;&gt;=&nbsp;MAX_ALLOCS)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;Too many allocations
+&nbsp;&nbsp;&nbsp;&nbsp;display_mallinfo(); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(int j&nbsp;=&nbsp;0;&nbsp;j&nbsp;&lt;&nbsp;numBlocks;&nbsp;j++)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(numBlocks&nbsp;&gt;=&nbsp;MAX_ALLOCS)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Too many allocations
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;alloc[j]&nbsp;=&nbsp;malloc(blockSize);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(alloc[j]&nbsp;==&nbsp;NULL)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;malloc&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alloc[j]&nbsp;=&nbsp;malloc(blockSize);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(alloc[j]&nbsp;==&nbsp;NULL)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;malloc&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;
 ==============&nbsp;After allocating blocks&nbsp;==============
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;display_mallinfo(); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(int j&nbsp;=&nbsp;freeBegin;&nbsp;j&nbsp;&lt;&nbsp;freeEnd;&nbsp;j&nbsp;+=&nbsp;freeStep)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;free(alloc[j]); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;display_mallinfo(); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(int j&nbsp;=&nbsp;freeBegin;&nbsp;j&nbsp;&lt;&nbsp;freeEnd;&nbsp;j&nbsp;+=&nbsp;freeStep)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;free(alloc[j]); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;
 ==============&nbsp;After freeing blocks&nbsp;==============
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;display_mallinfo(); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;display_mallinfo(); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2), <code><a href="/docs/linux/man/3-malloc/">malloc</a></code>(3), <code><a href="/docs/linux/man/3-malloc_info/">malloc_info</a></code>(3), <code><a href="/docs/linux/man/3-malloc_stats/">malloc_stats</a></code>(3), <code><a href="/docs/linux/man/3-malloc_trim/">malloc_trim</a></code>(3), <code><a href="/docs/linux/man/3-mallopt/">mallopt</a></code>(3)</p>
 <h2>COLOPHON</h2>

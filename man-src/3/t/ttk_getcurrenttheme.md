@@ -4,6 +4,7 @@ name: "ttk_getcurrenttheme"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-ttk_getcurrenttheme/"
+description: "Ttk_CreateTheme, Ttk_GetTheme, Ttk_GetDefaultTheme, Ttk_GetCurrentTheme - create and use Tk themes."
 ---
 
 Ttk_CreateTheme, Ttk_GetTheme, Ttk_GetDefaultTheme, Ttk_GetCurrentTheme - create and use Tk themes. 

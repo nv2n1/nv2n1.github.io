@@ -15,8 +15,8 @@ description: "atomic-host – Manage Atomic Host Commands"
 <p> #NOTE The host subcommand is only available on Atomic Host Systems. </p>
 <h2>OPTIONS</h2>
 <p> <code>-h</code> <code>-help</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Print usage statement </p>
-<p> <code>-r</code> <code>&#8211;reboot</code> Initiate a reboot after rollback is prepared. </p>
+&nbsp;&nbsp;Print usage statement </p>
+<p> <code>-r</code> <code>--reboot</code> Initiate a reboot after rollback is prepared. </p>
 <h2>COMMANDS</h2>
 <p> <code>status</code> List information about all deployments </p>
 <p> <code>rollback</code> Switch to alternate installed tree at next boot </p>
@@ -25,8 +25,7 @@ description: "atomic-host – Manage Atomic Host Commands"
 <p> <code>unlock</code> Remove the read-only bind mount on /usr and replace it with a writable overlay filesystem. This default invocation of &quot;unlock&quot; is intended for development/testing purposes. All changes in the overlay are lost on reboot (or upgrade). Pass &#8211;hotfix to create changes that persist on reboot (but still not upgrades). </p>
 <h2>SEE ALSO</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 man rpm-ostree 
 man ostree 

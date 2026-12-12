@@ -5,6 +5,7 @@ name: "globus_ftp_control_tcpbuffer_automatic_s"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_ftp_control_tcpbuffer_automatic_s/"
+description: "globus_ftp_control_tcpbuffer_automatic_s - Automatically set the TCP buffer/window size."
 ---
 
 globus_ftp_control_tcpbuffer_automatic_s - 

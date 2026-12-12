@@ -14,8 +14,7 @@ description: "kfifo_dma_out_finish – finish a DMA OUT operation"
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>address of the fifo to be used</dd></dl>
+<dd>address of the fifo to be used</dd></dl>
 <p> <i>len</i></p>
 <dl>
 <dd>number of bytes transferred</dd></dl>

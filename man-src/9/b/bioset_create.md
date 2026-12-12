@@ -4,6 +4,7 @@ name: "bioset_create"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bioset_create/"
+description: "bioset_create - Create a bio_set"
 ---
 
 bioset_create - Create a bio_set
@@ -15,7 +16,7 @@ bioset_create - Create a bio_set
 <h2>Arguments</h2>
 
 <i>pool_size</i>
-<dl><dd></dd><dd>Number of bio and bio_vecs to cache in the mempool</dd></dl>
+<dl><dd>Number of bio and bio_vecs to cache in the mempool</dd></dl>
  
 
  <i>front_pad</i>

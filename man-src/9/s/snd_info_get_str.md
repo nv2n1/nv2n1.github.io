@@ -4,6 +4,7 @@ name: "snd_info_get_str"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_info_get_str/"
+description: "snd_info_get_str - parse a string token"
 ---
 
 snd_info_get_str - parse a string token
@@ -15,7 +16,7 @@ snd_info_get_str - parse a string token
 <h2>Arguments</h2>
 
 <i>dest</i>
-<dl><dd></dd><dd>the buffer to store the string token</dd></dl>
+<dl><dd>the buffer to store the string token</dd></dl>
  
 
  <i>src</i>

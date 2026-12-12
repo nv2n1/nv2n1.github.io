@@ -4,6 +4,7 @@ name: "sscanf"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sscanf/"
+description: "sscanf - Unformat a buffer into a list of arguments"
 ---
 
 sscanf - Unformat a buffer into a list of arguments
@@ -15,7 +16,7 @@ sscanf - Unformat a buffer into a list of arguments
 <h2>Arguments</h2>
 
 <i>buf</i>
-<dl><dd></dd><dd>input buffer</dd></dl>
+<dl><dd>input buffer</dd></dl>
  
 
  <i>fmt</i>

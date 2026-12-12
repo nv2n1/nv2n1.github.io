@@ -35,5 +35,4 @@ struct ibv_qp_open_attr {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Sean Hefty &lt;sean.hefty [at] intel.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

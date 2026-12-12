@@ -19,13 +19,13 @@ description: "cht – chemtool drawings analyzer"
 <h2>OPTIONS</h2>
 <p> <code>cht</code> understands the following options:</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Displays brief help and list of options.</dd>
-<dt><code>-e, &#8211;exact</code></dt>
+<dt><code>-e, --exact</code></dt>
 <dd> Calculate exact mass for MS.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Be verbose.</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> Be extremely verbose. </dd>
 </dl>
 <h2>BUGS</h2>

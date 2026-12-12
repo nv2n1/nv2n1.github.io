@@ -17,8 +17,7 @@ description: "ndb_delete_all – delete all rows from an NDB table"
 <dd>deletes all rows from the given NDB table. In some cases, this can be much faster than DELETE or even TRUNCATE TABLE. </dd>
 <p> <code>Usage</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ndb_delete_all -c <i>connect_string</i> <i>tbl_name</i> -d <i>db_name</i>
 </pre>
@@ -26,12 +25,10 @@ ndb_delete_all -c <i>connect_string</i> <i>tbl_name</i> -d <i>db_name</i>
 <p> This deletes all rows from the table named <i>tbl_name</i> in the database named <i>db_name</i>. It is exactly equivalent to executing TRUNCATE <i>db_name</i>.<i>tbl_name</i> in MySQL. </p>
 <p> <code>Additional Options</code>: </p>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;transactional</code>, <code>-t</code> </dd>
+<dd> * <code>--transactional</code>, <code>-t</code> </dd>
 <p> Use of this option causes the delete operation to be performed as a single transaction. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
   <code>Warning</code> <br/>
  With very large tables, using this option may cause the number of operations available to the cluster to be exceeded. </dd>
 </dl>

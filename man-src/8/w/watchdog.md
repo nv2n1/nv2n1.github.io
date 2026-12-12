@@ -9,7 +9,7 @@ description: "watchdog – a software watchdog daemon"
 
 <p>watchdog &#8211; a software watchdog daemon</p>
 <h2>Synopsis</h2>
-<p><code>watchdog</code> [<code>-F</code>|<code>&#8211;foreground</code>] [<code>-f</code>|<code>&#8211;force</code>] [<code>-c</code> <i>filename</i>|<code>&#8211;config-file</code> <i>filename</i>] [<code>-v</code>|<code>&#8211;verbose</code>] [<code>-s</code>|<code>&#8211;sync</code>] [<code>-b</code>|<code>&#8211;softboot</code>] [<code>-q</code>|<code>&#8211;no-action</code>]</p>
+<p><code>watchdog</code> [<code>-F</code>|<code>--foreground</code>] [<code>-f</code>|<code>--force</code>] [<code>-c</code> <i>filename</i>|<code>--config-file</code> <i>filename</i>] [<code>-v</code>|<code>--verbose</code>] [<code>-s</code>|<code>--sync</code>] [<code>-b</code>|<code>--softboot</code>] [<code>-q</code>|<code>--no-action</code>]</p>
 <h2>Description</h2>
 <p>The Linux kernel can reset the system if serious problems are detected. This can be implemented via special watchdog hardware, or via a slightly less reliable software-only watchdog inside the kernel. Either way, there needs to be a daemon that tells the kernel the system is working fine. If the daemon stops doing that, the system is reset. </p>
 <p> <code>watchdog </code> is such a daemon. It opens <i>/dev/watchdog</i>, and keeps writing to it often enough to keep the kernel from resetting, at least once per minute. Each write delays the reboot time another minute. After a minute of inactivity the watchdog hardware will cause the reset. In the case of the software watchdog the ability to reboot will depend on the state of the machines and interrupts. </p>
@@ -45,19 +45,19 @@ description: "watchdog – a software watchdog daemon"
 <h2>Options</h2>
 <p>Available command line options are the following:</p>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Set verbose mode. Only implemented if compiled with <i>SYSLOG </i> feature. This mode will log each several infos in <i>LOG_DAEMON </i> with priority <i>LOG_INFO.</i> This is useful if you want to see exactly what happened until the watchdog rebooted the system. Currently it logs the temperature (if available), the load average, the change date of the files it checks and how often it went to sleep.</dd>
-<dt><code>-s</code>, <code>&#8211;sync</code></dt>
+<dt><code>-s</code>, <code>--sync</code></dt>
 <dd>Try to synchronize the filesystem every time the process is awake. Note that the system is rebooted if for any reason the synchronizing lasts longer than a minute.</dd>
-<dt><code>-b</code>, <code>&#8211;softboot</code></dt>
+<dt><code>-b</code>, <code>--softboot</code></dt>
 <dd>Soft-boot the system if an error occurs during the main loop, e.g. if a given file is not accessible via the <code><a href="/docs/linux/man/2-stat/">stat</a></code>(2) call. Note that this does not apply to the opening of <i>/dev/watchdog </i> and <i>/proc/loadavg</i>, which are opened before the main loop starts.</dd>
-<dt><code>-F</code>, <code>&#8211;foreground</code></dt>
+<dt><code>-F</code>, <code>--foreground</code></dt>
 <dd>Run in foreground mode, useful for running under systemd (for example).</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd>Force the usage of the interval given or the maximal load average given in the config file.</dd>
-<dt><code>-c</code> <i>config-file</i>, <code>&#8211;config-file</code> <i>config-file</i></dt>
+<dt><code>-c</code> <i>config-file</i>, <code>--config-file</code> <i>config-file</i></dt>
 <dd>Use <i>config-file</i> as the configuration file instead of the default <i>/etc/watchdog.conf</i>.</dd>
-<dt><code>-q</code>, <code>&#8211;no-action</code></dt>
+<dt><code>-q</code>, <code>--no-action</code></dt>
 <dd>Do not reboot or halt the machine. This is for testing purposes. All checks are executed and the results are logged as usual, but no action is taken. Also your hardware card or the kernel software watchdog driver is not enabled. Temperature checking is also disabled since this triggers the hardware watchdog on some cards.</dd></dl>
 <h2>Function</h2>
 <p>After <code>watchdog </code> starts, it puts itself into the background and then tries all checks specified in its configuration file in turn. Between each two tests it will write to the kernel device to prevent a reset. After finishing all tests watchdog goes to sleep for some time. The kernel drivers expects a write to the watchdog device every minute. Otherwise the system will be reset. As a default <code>watchdog </code> will sleep for only 1 second so it triggers the device early enough. </p>
@@ -133,9 +133,9 @@ description: "watchdog – a software watchdog daemon"
 <p> The as with test binaries and repair binaries, expected exit codes for a successful test or repair operation is always zero. </p>
 <p> If an executable&#8217;s test operation fails, the same executable is automatically called with the &quot;repair&quot; argument as well as the return code of the previously-failed test operation. </p>
 <p> For example, if the following execution returns 42: </p>
-<p>&nbsp;<wbr>/etc/watchdog.d/my-test test </p>
+<p>&nbsp;/etc/watchdog.d/my-test test </p>
 <p> The watchdog daemon will attempt to repair the problem by calling: </p>
-<p>&nbsp;<wbr>/etc/watchdog.d/my-test repair 42 </p>
+<p>&nbsp;/etc/watchdog.d/my-test repair 42 </p>
 <p> This enables administrators and application developers to make intelligent test/repair commands. If the &quot;repair&quot; operation is not required (or is not likely to succeed), it is important that the author of the command return a non-zero value so the machine will still reboot as expected. </p>
 <p> Note that the watchdog daemon may interpret and act upon any of the reserved return codes noted in the Check Binary section prior to calling a given command in &quot;repair&quot; mode.</p>
 <h2>Systemd</h2>

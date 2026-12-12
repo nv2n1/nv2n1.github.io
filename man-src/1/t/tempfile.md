@@ -25,19 +25,19 @@ description: "tempfile – create a temporary file in a safe manner"
 <dd> Finally an implementation-defined directory (<i>/tmp</i>) may be used.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d, &#8211;directory </code><i>DIR</i></dt>
+<dt><code>-d, --directory </code><i>DIR</i></dt>
 <dd> Place the file in DIR.</dd>
-<dt><code>-m, &#8211;mode </code><i>MODE</i></dt>
+<dt><code>-m, --mode </code><i>MODE</i></dt>
 <dd> Open the file with MODE instead of 0600.</dd>
-<dt><code>-n, &#8211;name </code><i>FILE</i></dt>
+<dt><code>-n, --name </code><i>FILE</i></dt>
 <dd> Use FILE for the name instead of <code><a href="/docs/linux/man/3-tempnam/">tempnam</a></code>(3)<code>.</code> The options -d, -p, and -s are ignored if this option is given.</dd>
-<dt><code>-p, &#8211;prefix </code><i>STRING</i></dt>
+<dt><code>-p, --prefix </code><i>STRING</i></dt>
 <dd> Use up to five letters of STRING to generate the name.</dd>
-<dt><code>-s, &#8211;suffix </code><i>STRING</i></dt>
+<dt><code>-s, --suffix </code><i>STRING</i></dt>
 <dd> Generate the file with STRING as the suffix.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print a usage message on standard output and exit successfully.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version information on standard output and exit successfully.</dd></dl>
 <h2>RETURN VALUES</h2>
 <p> An exit status of 0 means the temporary file was created successfully. Any other exit status indicates an error.</p>

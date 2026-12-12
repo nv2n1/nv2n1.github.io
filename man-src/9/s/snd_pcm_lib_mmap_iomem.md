@@ -4,6 +4,7 @@ name: "snd_pcm_lib_mmap_iomem"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_lib_mmap_iomem/"
+description: "snd_pcm_lib_mmap_iomem - Default PCM data mmap function for I/O mem"
 ---
 
 snd_pcm_lib_mmap_iomem - Default PCM data mmap function for I/O mem
@@ -15,7 +16,7 @@ snd_pcm_lib_mmap_iomem - Default PCM data mmap function for I/O mem
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>PCM substream</dd></dl>
+<dl><dd>PCM substream</dd></dl>
  
 
  <i>area</i>

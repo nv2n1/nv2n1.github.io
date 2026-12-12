@@ -17,37 +17,33 @@ pki[CLI options]&lt;subsystem&gt; - audit pki[CLI options]&lt;subsystem&gt; - au
 <p> The <code>pki-audit</code> commands provide command-line interfaces to manage audit configuration in the specified subsystem. Currently the only supported subsystem is <code>tps</code>. </p>
 <p> <code>pki</code> [CLI options] <code>&lt;subsystem&gt;-audit</code></p>
 <dl>
-<dt>
-</dt><dd> This command is to list the available audit commands for the subsystem.</dd></dl>
+<dd> This command is to list the available audit commands for the subsystem.</dd></dl>
 <p> <code>pki</code> [CLI options] <code>&lt;subsystem&gt;-audit-show</code> [command options]</p>
 <dl>
-<dt>
-</dt><dd> This command is to show the audit configuration in the subsystem.</dd></dl>
-<p> <code>pki</code> [CLI options] <code>&lt;subsystem&gt;-audit-mod &#8211;action &lt;action&gt;</code> [command options]</p>
+<dd> This command is to show the audit configuration in the subsystem.</dd></dl>
+<p> <code>pki</code> [CLI options] <code>&lt;subsystem&gt;-audit-mod --action &lt;action&gt;</code> [command options]</p>
 <dl>
-<dt>
-</dt><dd> This command is to change the audit (enabled/disabled) status in the subsystem.</dd></dl>
-<p> <code>pki</code> [CLI options] <code>&lt;subsystem&gt;-audit-mod &#8211;input &lt;input file&gt;</code> [command options]</p>
+<dd> This command is to change the audit (enabled/disabled) status in the subsystem.</dd></dl>
+<p> <code>pki</code> [CLI options] <code>&lt;subsystem&gt;-audit-mod --input &lt;input file&gt;</code> [command options]</p>
 <dl>
-<dt>
-</dt><dd> This command is to modify the audit configuration in the subsystem.</dd></dl>
+<dd> This command is to modify the audit configuration in the subsystem.</dd></dl>
 <h2>OPTIONS</h2>
 <p> The CLI options are described in <code><a href="/docs/linux/man/1-pki/">pki</a></code>(1). </p>
 <h2>OPERATIONS</h2>
-<p> To view available audit commands, type <code>pki &lt;subsystem&gt;-audit</code>. To view each command&#8217;s usage, type <code> pki &lt;subsystem&gt;-audit-&lt;command&gt; &#8211;help</code>. </p>
+<p> To view available audit commands, type <code>pki &lt;subsystem&gt;-audit</code>. To view each command&#8217;s usage, type <code> pki &lt;subsystem&gt;-audit-&lt;command&gt; --help</code>. </p>
 <p> All audit commands must be executed with the subsystem&#8217;s admin authentication (the user must be in the Administrators group). See also the Authentication section in <code><a href="/docs/linux/man/1-pki/">pki</a></code>(1). </p>
 <h3>Viewing audit configuration</h3>
 <p> To view the audit configuration in TPS execute the following command: </p>
 <p> <code>pki &lt;TPS admin authentication&gt; tps-audit-show</code> </p>
 <p> To download the audit configuration from TPS into a file execute the following command: </p>
-<p> <code>pki &lt;TPS admin authentication&gt; tps-audit-show &#8211;output &lt;output file&gt;</code> </p>
+<p> <code>pki &lt;TPS admin authentication&gt; tps-audit-show --output &lt;output file&gt;</code> </p>
 <h3>Changing audit status</h3>
 <p> To enable/disable audit in TPS, execute the following command: </p>
-<p> <code>pki &lt;TPS admin authentication&gt; tps-audit-mod &#8211;action &lt;action&gt;</code> </p>
+<p> <code>pki &lt;TPS admin authentication&gt; tps-audit-mod --action &lt;action&gt;</code> </p>
 <p> where action is enable or disable. </p>
 <h3>Modifying audit configuration</h3>
 <p> To modify the audit configuration in TPS, download the current configuration using the above <code>tps-audit-show</code> command, edit the file, then execute the following command: </p>
-<p> <code>pki &lt;TPS admin authentication&gt; tps-audit-mod &#8211;input &lt;input file&gt;</code> </p>
+<p> <code>pki &lt;TPS admin authentication&gt; tps-audit-mod --input &lt;input file&gt;</code> </p>
 <p> Optionally, a &#8211;output &lt;output file&gt; option may be specified to download the effective configuration after the modification. </p>
 <h2>AUTHORS</h2>
 <p> Endi S. Dewata &lt;edewata [at] redhat.com&gt;. </p>

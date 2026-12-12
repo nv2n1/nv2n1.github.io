@@ -14,6 +14,5 @@ description: "kfifo_free – frees the fifo"
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>the fifo to be freed</dd></dl>
+<dd>the fifo to be freed</dd></dl>
 <h2>Copyright</h2>

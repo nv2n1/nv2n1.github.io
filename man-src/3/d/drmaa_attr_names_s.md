@@ -5,6 +5,7 @@ name: "drmaa_attr_names_s"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-drmaa_attr_names_s/"
+description: "drmaa_attr_names_s -"
 ---
 
 drmaa_attr_names_s - 

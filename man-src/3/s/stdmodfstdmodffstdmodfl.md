@@ -76,17 +76,17 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;Given the number 123.45 or 0x1.edccccccccccdp+6 in hex,<br/>
-&nbsp;<wbr>&nbsp;modf() makes 123 + 0.45<br/>
-&nbsp;<wbr>&nbsp;frexp() makes 0.964453 * 2^7<br/>
-&nbsp;<wbr>&nbsp;logb()/ilogb() make 1.92891 * 2^6<br/>
-&nbsp;<wbr>&nbsp;modf(-0) makes -0 + -0<br/>
-&nbsp;<wbr>&nbsp;modf(-Inf) makes -INF + -0</p>
+<p>&nbsp;&nbsp;Given the number 123.45 or 0x1.edccccccccccdp+6 in hex,<br/>
+&nbsp;&nbsp;modf() makes 123 + 0.45<br/>
+&nbsp;&nbsp;frexp() makes 0.964453 * 2^7<br/>
+&nbsp;&nbsp;logb()/ilogb() make 1.92891 * 2^6<br/>
+&nbsp;&nbsp;modf(-0) makes -0 + -0<br/>
+&nbsp;&nbsp;modf(-Inf) makes -INF + -0</p>
 <h2>See also</h2>
 <p>trunc<br/>
 truncf<br/>
 truncl nearest integer not greater in magnitude than the given value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

@@ -19,8 +19,7 @@ mongoc_bulk_operation_execute (mongoc_bulk_operation_t *bulk,
 <p> It is only valid to call <code><a href="/docs/linux/man/3-mongoc_bulk_operation_execute/">mongoc_bulk_operation_execute</a>(3)</code> once. The <code>mongoc_bulk_operation_t</code> must be destroyed afterwards. </p>
 <p> <code>NOTE</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> <code>reply</code> is always initialized, even upon failure. Callers <code>must</code> call <code><a href="/docs/linux/man/3-bson_destroy/">bson_destroy</a>(3)</code> to release this potential allocation.</dd></dl>
+<dd> <code>reply</code> is always initialized, even upon failure. Callers <code>must</code> call <code><a href="/docs/linux/man/3-bson_destroy/">bson_destroy</a>(3)</code> to release this potential allocation.</dd></dl>
 <h2>Parameters</h2>
 <dl COMPACT>
 <dt><code>bulk</code></dt>

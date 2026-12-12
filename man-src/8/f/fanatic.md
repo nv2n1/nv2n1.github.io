@@ -19,11 +19,11 @@ description: "fanatic – fan bridge configuration and test wizard"
 <p> A Fan network is a mechanism for expanding the range of IP addresses available to a system. It is most useful for containers systems such as Docker and LXC/LXD, but it can be used in other contexts as well.</p>
 <h2>Terminology</h2>
 <p>The Fan mapping is defined by a combination of an <code>underlay</code> and an <code>overlay</code> address. Each of these is defined in CIDR network address form. The overlay prefix defines the overall network prefix for the overlay slice. The underlay prefix defines the prefix bits to strip to obtain the slice identifier. This is concatenated with the overlay prefix to calculate the <code>overlay slice</code> which is the range of the Fan network that is assigned to a specific single address within the underlay network. This way each address within a 192.168.0.0/16 underlay, mapped to a 250.0.0.0/8 overlay would cover the range: </p>
-<pre><dl><dt></dt><dd>250.x.y.0/(8 + (32-16) = 24)
+<pre><dl><dd>250.x.y.0/(8 + (32-16) = 24)
 </dd></dl></pre>
 <p>Thus 8 (32-24) address bits will equate to 254 additional addresses for each address mapped from the underlay network (you cannot use the first and last address within an IPv4 subnet). </p>
 <p> The following diagram shows a more advanced example with three hosts which will be joined in a single Fan network. Two of the hosts are in the same subnet (192.168.12.0/24) and the other in a separate subnet (192.168.13.0/24). Since all three will share the same overlay network (250.0.0.0/8) we would use an underlay of 192.168.0.0/16. The choice of the underlay prefix depends on the network layout which is mapped into an overlay network (which overlay prefix is used does not matter). So, if we really only were interested in joining 192.168.12/13.0/24, we could use an underlay of 192.168.12.0/23 which would maximize the number of addresses per slice but the CIDR network addresses of the slices would be less obvious to read. </p>
-<pre><dl><dt></dt><dd>+-------------+
+<pre><dl><dd>+-------------+
  ... ----+ Router +---------------------+
  +------+------+ |
  | |
@@ -76,13 +76,13 @@ description: "fanatic – fan bridge configuration and test wizard"
 <dd>Test the local Docker configuration by creating a container and running host-to-host testing against that container.</dd></dl>
 <h2>Use With Lxc/Lxd</h2>
 <p>Once the Fan bridges are configured (and LXD is installed), LXC/LXD can be configured to use a specific Fan bridge for the network device of containers. This can be done by either modifying the default template or by creating a separate template which can be used when creating containers. The latter is what <code>fanatic enable-lxd</code> does internally. The same could be done manually by setting link and MTU as shown below: </p>
-<pre><dl><dt></dt><dd>lxc.network.link = &lt;Fan bridge name&gt;
+<pre><dl><dd>lxc.network.link = &lt;Fan bridge name&gt;
 lxc.network.mtu = 1450
 </dd></dl></pre>
 <p>.&quot;</p>
 <h2>Use With Docker</h2>
 <p>Once the Fan bridges are configured (and docker installed), a docker network must be configured (similar to the LXD template). New containers can then be configured to use the Fan network. This is how the <code>fanatic enable-docker</code> call internally works. The new network will be a bridge network type named after the name of the Fan bridge which is to be used. If this were done manually, the docker command would look like: </p>
-<pre><dl><dt></dt><dd># sudo docker network create --driver bridge \
+<pre><dl><dd># sudo docker network create --driver bridge \
  -o &quot;com.docker.network.bridge.name=&lt;bridge name&gt;&quot; \
  -o &quot;com.docker.network.driver.mtu=1450&quot; \
  --subnet &lt;overlay&gt; --ip-range &lt;slice subnet&gt; \
@@ -95,16 +95,16 @@ lxc.network.mtu = 1450
 <p>Since docker (at the time of writing) does not support to allow an external DHCP service to be used, there is no way to safely mix docker and LXD containers in the same Fan overlay slice. Both types of containers can be mixed though in the same Fan overlay, as long as they use their individual slice.</p>
 <h2>Examples</h2>
 <p>Assuming that a Fan network should be attached to the primary interface of the host without any user interaction, the first step is to figure out which is the default interface: </p>
-<pre><dl><dt></dt><dd># ip route show | awk '$1 == &quot;default&quot;{print $NF}'
+<pre><dl><dd># ip route show | awk '$1 == &quot;default&quot;{print $NF}'
 ens3
 </dd></dl></pre>
 <p>Next we need to find out what IPv4 address this interface is configured to: </p>
-<pre><dl><dt></dt><dd># ip address show ens3 | awk '$1 == &quot;inet&quot;{print $2}'
+<pre><dl><dd># ip address show ens3 | awk '$1 == &quot;inet&quot;{print $2}'
 192.168.2.120/24
 </dd></dl></pre>
 <p>If all hosts which participate in the Fan network are located in 192.168.2.0/24, then we can use a /24 underlay address and get 65535 addresses per slice instead of the 254 if we had to include hosts from the 192.168.0.0/16 range. </p>
 <p> For all of the following commands of this example we use the address of the interface with a prefix of 20 which assumes we only care for hosts in 192.168.[0-15].0/24 and results in 4095 addresses per slice. Using the interface address tells fanatic to only configure this single interface. </p>
-<pre><dl><dt></dt><dd># sudo fanatic enable-fan -u 192.168.2.120/20 -o 250.0.0.0/8
+<pre><dl><dd># sudo fanatic enable-fan -u 192.168.2.120/20 -o 250.0.0.0/8
 configuring fan underlay:192.168.2.120/20 overlay:250.0.0.0/8
 # sudo fanatic enable-lxd -u 192.168.2.120/20 -o 250.0.0.0/8
 configuring LXD for underlay:192.168.2.120/20 \

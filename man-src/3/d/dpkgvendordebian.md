@@ -4,6 +4,7 @@ name: "dpkgvendordebian"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgvendordebian/"
+description: "Dpkg::Vendor::Debian - Debian vendor object"
 ---
 
 Dpkg::Vendor::Debian - Debian vendor object 

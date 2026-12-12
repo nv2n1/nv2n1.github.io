@@ -10,7 +10,7 @@ description: "mhonarc – convert mail/news messages to HTML"
 
 <p> mhonarc &#8211; convert mail/news messages to HTML </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mhonarc</code>&nbsp;<wbr>[<i>options</i>]&nbsp;<wbr>[<i>arguments</i>]</p>
+<p> <code>mhonarc</code>&nbsp;[<i>options</i>]&nbsp;[<i>arguments</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>MHonArc</code> is a Perl program for converting mail, or news, messages into HTML archives. <code>MHonArc</code> can also be used to convert individual messages into HTML documents. </p>
 <p> The documentation for <code>MHonArc</code> is distributed in HTML format. Due to its size and organization, it is not suited for manpage format. Consult your system administrator for where the documentation has been installed, or see &#8220;AVAILABILITY&#8221; on where you can access the documentation on the web. </p>

@@ -16,8 +16,7 @@ description: "cpg_iteration_next – Return next item in iteration of CPG"
 <p> The <code>cpg_iter_next</code> function is used to get next value in iteration. The <i>handle</i> argument is iterator handle obtained by <code>cpg_iteration_initalize(3)</code> function. <i>description</i> is pointer to structure with following definition:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 struct cpg_iteration_description_t {
     struct cpg_name group;

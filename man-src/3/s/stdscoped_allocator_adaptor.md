@@ -4,6 +4,7 @@ name: "stdscoped_allocator_adaptor"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdscoped_allocator_adaptor/"
+description: "std::scoped_allocator_adaptor<OuterAlloc,InnerAlloc...>::~scoped_allocator_adaptor -..."
 ---
 
 std::scoped_allocator_adaptor&lt;OuterAlloc,InnerAlloc...&gt;::~scoped_allocator_adaptor - std::scoped_allocator_adaptor&lt;OuterAlloc,InnerAlloc...&gt;::~scoped_allocator_adaptor

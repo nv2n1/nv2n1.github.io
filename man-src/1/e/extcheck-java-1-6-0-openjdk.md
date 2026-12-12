@@ -24,4 +24,4 @@ description: "extcheck – A utility to detect jar conflicts"
 <dd>Pass <i>option</i> to the Java virtual machine, where <i>option</i> is one of the options described on the reference page for the java application launcher. For example, <code>-J-Xms48m</code> sets the startup memory to 48 megabytes.</dd></dl>
 <h2>See Also</h2>
 <p>jar </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

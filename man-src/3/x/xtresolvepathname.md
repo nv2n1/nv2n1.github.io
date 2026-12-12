@@ -17,10 +17,8 @@ description: "XtResolvePathname – search for a file using standard substitutio
 <dt><i>display</i></dt>
 <dd>Specifies the display to use to find the language for language substitutions.</dd>
 <dt><i>type</i></dt>
-<dd>
-</dd><dt><i>filename</i></dt>
-<dd>
-</dd><dt><i>suffix</i></dt>
+<dt><i>filename</i></dt>
+<dt><i>suffix</i></dt>
 <dd>Specify values to substitute into the path.</dd>
 <dt><i>path</i></dt>
 <dd>Specifies the list of file specifications, or NULL.</dd>

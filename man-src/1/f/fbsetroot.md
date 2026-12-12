@@ -23,46 +23,36 @@ description: "fbsetroot – a simple background utility used by the"
 <p> fbsetroot operates in three ways, you must choose one of the first 3 options: </p>
 <p> <code>-solid</code> <i>color</i></p>
 <dl>
-<dt>
-</dt><dd> Sets the root window to specified color.</dd></dl>
+<dd> Sets the root window to specified color.</dd></dl>
 <p> <code>-mod</code> <i>x</i> <i>y</i></p>
 <dl>
-<dt>
-</dt><dd> Creates a modula pattern. You must specify <code>-bg</code> and <code>-fg</code> colors.</dd></dl>
+<dd> Creates a modula pattern. You must specify <code>-bg</code> and <code>-fg</code> colors.</dd></dl>
 <p> <code>-gradient</code> <i>texturestring</i></p>
 <dl>
-<dt>
-</dt><dd> Renders the specified texture string to the root window. </dd>
+<dd> Renders the specified texture string to the root window. </dd>
 <p> <i>texturestring</i> may be one of:</p>
 <dl>
-<dt>
-</dt><dd> <code>Horizontal / Vertical / Diagonal / Crossdiagonal / Pipecross / Elliptic / Rectangle / Pyramid</code> </dd>
+<dd> <code>Horizontal / Vertical / Diagonal / Crossdiagonal / Pipecross / Elliptic / Rectangle / Pyramid</code> </dd>
 <p> Select one of these texture types, they only apply when <code>-gradient</code> is specified. You must also specify both a <code>-from</code> and a <code>-to</code> color.</dl>
 </dl>
 <p> <code>-display</code> <i>display</i></p>
 <dl>
-<dt>
-</dt><dd> Tells fbsetroot to connect to the specified display.</dd></dl>
+<dd> Tells fbsetroot to connect to the specified display.</dd></dl>
 <p> <code>-bg, -background</code> <i>color</i></p>
 <dl>
-<dt>
-</dt><dd> Background color. Needed for <code>-mod</code> patterns.</dd></dl>
+<dd> Background color. Needed for <code>-mod</code> patterns.</dd></dl>
 <p> <code>-fg, -foreground</code> <i>color</i></p>
 <dl>
-<dt>
-</dt><dd> Foreground color. Needed for <code>-mod</code> patterns.</dd></dl>
+<dd> Foreground color. Needed for <code>-mod</code> patterns.</dd></dl>
 <p> <code>-from</code> <i>color</i></p>
 <dl>
-<dt>
-</dt><dd> Start color for rendering textures. Needed for <code>-gradient</code> patterns.</dd></dl>
+<dd> Start color for rendering textures. Needed for <code>-gradient</code> patterns.</dd></dl>
 <p> <code>-to</code> <i>color</i></p>
 <dl>
-<dt>
-</dt><dd> Ending color for rendering textures. Needed for <code>-gradient</code> patterns.</dd></dl>
+<dd> Ending color for rendering textures. Needed for <code>-gradient</code> patterns.</dd></dl>
 <p> <code>-help</code></p>
 <dl>
-<dt>
-</dt><dd> Prints version info and short help text.</dd></dl>
+<dd> Prints version info and short help text.</dd></dl>
 <h2>AUTHORS</h2>
 <p> This manpage was modified by Curt &quot;Asenchi&quot; Micol &lt;asenchi at asenchi.com&gt; for the Fluxbox window manager. </p>
 <p> Further updates for fluxbox-1.1.2 and conversion to asciidoc format by Jim Ramsay &lt;i.am at jimramsay.com&gt;</p>
@@ -71,5 +61,4 @@ description: "fbsetroot – a simple background utility used by the"
 <h2>AUTHOR</h2>
 <p> <code>Jim Ramsay</code> &lt;i.am [at] jimramsay.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>

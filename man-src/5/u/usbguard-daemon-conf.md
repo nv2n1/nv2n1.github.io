@@ -4,6 +4,7 @@ name: "usbguard-daemon-conf"
 section: "5"
 letter: "u"
 url: "/docs/linux/man/5-usbguard-daemon-conf/"
+description: "usbguard-daemon.conf -- USBGuard daemon configuration file"
 ---
 
 usbguard-daemon.conf -- USBGuard daemon configuration file
@@ -16,11 +17,11 @@ The usbguard-daemon.conf file is loaded by the USBGuard daemon after it parses i
 
 <dl><dt>RuleFile=&lt;path&gt;
 </dt><dd>The USBGuard daemon will use this file to load the policy rule set from it and to write new rules received via the IPC interface.
-</dd><dl><dd></dd></dl><dt>IPCAllowedUsers=&lt;username&gt;&nbsp;<wbr>[&lt;username&gt;&nbsp;<wbr>...]
+</dd><dl></dl><dt>IPCAllowedUsers=&lt;username&gt;&nbsp;[&lt;username&gt;&nbsp;...]
 </dt><dd>A space delimited list of usernames that the daemon will accept IPC connections from.
-</dd><dl><dd></dd></dl><dt>IPCAllowedGroups=&lt;groupname&gt;&nbsp;<wbr>[&lt;groupname&gt;&nbsp;<wbr>...]
+</dd><dl></dl><dt>IPCAllowedGroups=&lt;groupname&gt;&nbsp;[&lt;groupname&gt;&nbsp;...]
 </dt><dd>A space delimited list of groupnames that the daemon will accept IPC connections from.
-</dd><dl><dd></dd></dl></dl>
+</dd><dl></dl></dl>
 
 <h2>Security Considerations</h2>
 

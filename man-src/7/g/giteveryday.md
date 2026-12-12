@@ -45,8 +45,7 @@ description: "giteveryday – A useful minimum set of commands for Everyday Git"
 <h3>Examples</h3>
 <p>Use a tarball as a starting point for a new repository.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>$ tar zxf frotz.tar.gz
 $ cd frotz
@@ -60,8 +59,7 @@ $ git tag v2.43 <code>(2)</code></pre>
 </dl>
 <p> Create a topic branch and develop.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>$ git switch -c alsa-audio <code>(1)</code>
 $ edit/compile/test
@@ -87,7 +85,7 @@ $ git log v2.43.. curses/ <code>(11)</code></pre>
  <code>7. </code>amend the previous commit, adding all your new changes, using your original message.<br/>
  <code>8. </code>switch to the master branch.<br/>
  <code>9. </code>merge a topic branch into your master branch.<br/>
- <code>10. </code>review commit logs; other forms to limit output can be combined and include <code>-10</code> (to show up to 10 commits), <code>&#8211;until=2005-12-10</code>, etc.<br/>
+ <code>10. </code>review commit logs; other forms to limit output can be combined and include <code>-10</code> (to show up to 10 commits), <code>--until=2005-12-10</code>, etc.<br/>
  <code>11. </code>view only the changes that touch what&#8217;s in <code>curses/</code> directory, since <code>v2.43</code> tag.
 </dl>
 <h2>Individual Developer (Participant)</h2>
@@ -107,8 +105,7 @@ $ git log v2.43.. curses/ <code>(11)</code></pre>
 <h3>Examples</h3>
 <p>Clone the upstream and work on it. Feed changes to upstream.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>$ git clone <a href="git://git.kernel.org/pub/scm/.../torvalds/linux-2.6">git://git.kernel.org/pub/scm/.../torvalds/linux-2.6</a> my2.6
 $ cd my2.6
@@ -138,8 +135,7 @@ $ git gc <code>(11)</code></pre>
 </dl>
 <p> Push into another repository.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>satellite$ git clone mothership:frotz frotz <code>(1)</code>
 satellite$ cd frotz
@@ -164,8 +160,7 @@ mothership$ git merge satellite/master <code>(5)</code></pre>
 </dl>
 <p> Branch off of a specific tag.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>$ git switch -c private2.6.14 v2.6.14 <code>(1)</code>
 $ edit/compile/test; git commit -a
@@ -174,7 +169,7 @@ $ git cherry-pick v2.6.14..private2.6.14 <code>(2)</code></pre>
 </dd></dl>
 <p> <code>1. </code>create a private branch based on a well known (but somewhat behind) tag.<br/>
  <code>2. </code>forward port all changes in <code>private2.6.14</code> branch to <code>master</code> branch without a formal &quot;merging&quot;. Or longhand </p>
-<p> <code>git format-patch -k -m &#8211;stdout v2.6.14..private2.6.14 | git am -3 -k</code>
+<p> <code>git format-patch -k -m --stdout v2.6.14..private2.6.14 | git am -3 -k</code>
 </dl>
 <p> An alternate participant submission mechanism is using the <code>git request-pull</code> or pull-request mechanisms (e.g as used on GitHub (<a rel="nofollow" href="http://www.github.com">www.github.com</a>) to notify your upstream of your contribution.</p>
 <h2>Integrator</h2>
@@ -193,8 +188,7 @@ $ git cherry-pick v2.6.14..private2.6.14 <code>(2)</code></pre>
 <h3>Examples</h3>
 <p>A typical integrator&#8217;s Git day.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>$ git status <code>(1)</code>
 $ git branch --no-merged master <code>(2)</code>
@@ -262,8 +256,7 @@ $ git push --follow-tags ko <code>(13)</code></pre>
 <h3>Examples</h3>
 <p>We assume the following in /etc/services</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>$ grep 9418 /etc/services
 git 9418/tcp # Git Version Control System</pre>
@@ -271,8 +264,7 @@ git 9418/tcp # Git Version Control System</pre>
 </dl>
 <p> Run git-daemon to serve /pub/scm from inetd.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>$ grep git /etc/inetd.conf
 git stream tcp nowait nobody \
@@ -281,8 +273,7 @@ git stream tcp nowait nobody \
 <p> The actual configuration line should be on one line.</dl>
 <p> Run git-daemon to serve /pub/scm from xinetd.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>$ cat /etc/xinetd.d/git-daemon
 # default: off
@@ -319,8 +310,7 @@ $ grep git /etc/shells <code>(2)</code>
 </dl>
 <p> CVS-style shared repository.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>$ grep git /etc/group <code>(1)</code>
 git:x:9418:alice,bob,cindy,david

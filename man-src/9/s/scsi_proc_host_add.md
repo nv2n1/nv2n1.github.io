@@ -4,6 +4,7 @@ name: "scsi_proc_host_add"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-scsi_proc_host_add/"
+description: "scsi_proc_host_add - Add entry for this host to appropriate /proc dir"
 ---
 
 scsi_proc_host_add - Add entry for this host to appropriate /proc dir
@@ -15,7 +16,7 @@ scsi_proc_host_add - Add entry for this host to appropriate /proc dir
 <h2>Arguments</h2>
 
 <i>shost</i>
-<dl><dd></dd><dd>host to add</dd></dl>
+<dl><dd>host to add</dd></dl>
 
 <h2>Authors</h2>
 

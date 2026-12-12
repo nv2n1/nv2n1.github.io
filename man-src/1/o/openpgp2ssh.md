@@ -11,10 +11,10 @@ description: "openpgp2ssh – translate OpenPGP keys to SSH keys"
 <p> openpgp2ssh &#8211; translate OpenPGP keys to SSH keys</p>
 <h2>SYNOPSIS</h2>
 <p> <code>openpgp2ssh &lt; mykey.gpg </code> </p>
-<p><code>gpg &#8211;export $KEYID | openpgp2ssh $KEYID</code> </p>
-<p><code>gpg &#8211;export $KEYID | openpgp2pem $KEYID</code> </p>
-<p><code>gpg &#8211;export $KEYID | openpgp2spki $KEYID</code> </p>
-<p><code>gpg &#8211;export-secret-key $KEYID | openpgp2ssh $KEYID</code></p>
+<p><code>gpg --export $KEYID | openpgp2ssh $KEYID</code> </p>
+<p><code>gpg --export $KEYID | openpgp2pem $KEYID</code> </p>
+<p><code>gpg --export $KEYID | openpgp2spki $KEYID</code> </p>
+<p><code>gpg --export-secret-key $KEYID | openpgp2ssh $KEYID</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>openpgp2ssh < mykey.gpg </code> takes an OpenPGP-formatted primary key and associated subkeys on standard input, and spits out the requested equivalent SSH-style (or PEM-encoded) key on standard output. </p>
 <p> If the data on standard input contains no subkeys, you can invoke <code>openpgp2ssh < mykey.gpg </code> without arguments. If the data on standard input contains multiple keys (e.g. a primary key and associated subkeys), you must specify a specific OpenPGP key identifier as the first argument to indicate which key to export. The key ID is normally the 40 hex digit OpenPGP fingerprint of the key or subkey desired, but <code>openpgp2ssh < mykey.gpg </code> will accept as few as the last 8 digits of the fingerprint as a key ID. </p>
@@ -26,7 +26,7 @@ description: "openpgp2ssh – translate OpenPGP keys to SSH keys"
 <p> The keys produced by this process are stripped of all identifying information, including certifications, self-signatures, etc. This is intentional, since ssh attaches no inherent significance to these features. </p>
 <p> <code>openpgp2ssh < mykey.gpg </code> will produce output for any requested RSA key. This means, among other things, that it will happily export revoked keys, unverifiable keys, expired keys, etc. Make sure you do your own key validation before using this tool!</p>
 <h2>EXAMPLES</h2>
-<p> <code>gpg &#8211;export-secret-key $KEYID | openpgp2ssh $KEYID | ssh-add -c /dev/stdin</code> </p>
+<p> <code>gpg --export-secret-key $KEYID | openpgp2ssh $KEYID | ssh-add -c /dev/stdin</code> </p>
 <p> This pushes the secret key into the active ssh-agent1. Tools such as <a href="/docs/linux/man/1-ssh/">ssh</a>(1) which know how to talk to the ssh-agent1 can now rely on the key.</p>
 <h2>AUTHOR</h2>
 <p> <code>openpgp2ssh < mykey.gpg </code> and this man page were written by Daniel Kahn Gillmor &lt;dkg [at] fifthhorseman.net&gt;.</p>

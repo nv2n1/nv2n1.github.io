@@ -14,9 +14,9 @@ description: "lou_checkhyphens – Check the accuracy of hyphenation in liblouis
 <h2>DESCRIPTION</h2>
 <p> Check the accuracy of hyphenation in Braille translation for both translated and untranslated words.</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> display version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by John J. Boyer.</p>
@@ -28,6 +28,5 @@ description: "lou_checkhyphens – Check the accuracy of hyphenation in liblouis
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>lou_checkhyphens</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>lou_checkhyphens</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info liblouis</code></dd></dl>
+<dd> <code>info liblouis</code></dd></dl>
 <p> should give you access to the complete manual. </p>

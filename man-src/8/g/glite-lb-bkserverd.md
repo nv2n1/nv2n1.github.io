@@ -50,9 +50,9 @@ description: "glite-lb-bkserverd – bookkeeping server daemon"
 <dd>Enable JP registration export (disabled by default). </dd>
 <dt><code>-m</code><i> STRING</i>, &#8211;mysql <i>STRING</i></dt>
 <dd><i>STRING</i> is a database connect string in the form<br/>
-&nbsp;<wbr> USER_NAME/PASSWORD [at] DB_HOSTNAME:DB_NAME </dd>
+&nbsp; USER_NAME/PASSWORD [at] DB_HOSTNAME:DB_NAME </dd>
 <p> It defaults to lbserver/@localhost:lbserver20. </p>
-<dt><code>-n, &#8211;noauth</code></dt>
+<dt><code>-n, --noauth</code></dt>
 <dd>Turn off any authorization. </dd>
 <dt><code>-p</code><i> NUM</i>, &#8211;port <i>NUM</i></dt>
 <dd>Listen on the port <i>NUM</i>. </dd>
@@ -62,23 +62,23 @@ description: "glite-lb-bkserverd – bookkeeping server daemon"
 <dd>Write state info into the RGMA interface. Experimental. </dd>
 <dt><code>-s</code><i> NUM</i>, &#8211;slaves <i>NUM</i></dt>
 <dd>Fork <i>NUM</i> slaves. </dd>
-<dt><code>&#8211;super-user</code><i> USER</i>, &#8211;super-user-file <i>FILE</i></dt>
+<dt><code>--super-user</code><i> USER</i>, &#8211;super-user-file <i>FILE</i></dt>
 <dd>Bypass query authorization (i.e. return results anyway) when USER (or users listed in FILE) connect. </dd>
-<dt><code>&#8211;no-index</code><i> NUM</i></dt>
+<dt><code>--no-index</code><i> NUM</i></dt>
 <dd>Disable checking the indices for superusers (NUM=1) or entirely (NUM=2). </dd>
-<dt><code>&#8211;strict-locking</code></dt>
+<dt><code>--strict-locking</code></dt>
 <dd><i>(not recommended).</i> Use a more strict locking strategy &#8212; lock jobs sooner, when events are stored, not just for status update. This prevents a non-probable but still possible race condition with parallel purge but may slow down processing on heavy loaded servers. Anyway, the only consequence of the race condition is a little garbage left in the database which is cleaned form time to time anyway. </dd>
-<dt><code>&#8211;notif-il-sock</code><i> SOCK</i></dt>
+<dt><code>--notif-il-sock</code><i> SOCK</i></dt>
 <dd>Socket <i>SOCK</i> to send notifications. </dd>
-<dt><code>&#8211;notif-il-sock</code><i> PREFIX</i></dt>
+<dt><code>--notif-il-sock</code><i> PREFIX</i></dt>
 <dd>File <i>PREFIX</i> for notifications. </dd>
-<dt><code>&#8211;count-statistics</code><i> NUM</i></dt>
+<dt><code>--count-statistics</code><i> NUM</i></dt>
 <dd>Count certain statistics on jobs for superusers (NUM=1) or for all (NUM=2). </dd>
 <dt><code>-t</code><i> NUM</i>, &#8211;request-timeout <i>NUM</i></dt>
 <dd>Request timeout <i>NUM</i> for one client. </dd>
-<dt><code>&#8211;silent</code></dt>
+<dt><code>--silent</code></dt>
 <dd>Do not print diagnostic, even if -d is on. </dd>
-<dt><code>-g</code><i></i><code>&#8211;greyjobs</code></dt>
+<dt><code>-g</code><i></i><code>--greyjobs</code></dt>
 <dd>Allow delayed registration (grey jobs), implies &#8211;strict-locking. </dd>
 <dt><code>-A</code>,<i>&#8211;enable-lcas</i></dt>
 <dd>Activate LCAS-based authorization. </dd>
@@ -108,9 +108,8 @@ description: "glite-lb-bkserverd – bookkeeping server daemon"
 <dt><i>$HOME/edg-bkserverd.pid</i></dt>
 <dd>otherwise. </dd>
 <dt>File to store pid and to generate semaphores key.</dt>
-<dd>
-</dd><dt>No configuration files needed.</dt>
-<dd></dd></dl>
+<dt>No configuration files needed.</dt>
+</dl>
 <h2>Environment</h2>
 <dl>
 <dt><code>X509_USER_KEY</code></dt>

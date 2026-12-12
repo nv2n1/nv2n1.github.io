@@ -18,8 +18,7 @@ description: "ginq_clip (Inquire clipping indicator) – retrieves the current v
 <dt>clip_ind_rect.clip_ind</dt>
 <dd>(Output) &#8211; Returns the current value of the clipping indicator as set by default or by a call to gset_clip_ind.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GIND_NO_CLIP</dt>
 <dd>Clipping is off, or deactivated.</dd>
 <dt>GIND_CLIP</dt>

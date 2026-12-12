@@ -222,44 +222,44 @@ description: "perl5180delta – what is new for perl v5.18.0"
 <p> For using non-ASCII literal characters in source text, please refer to utf8. For dealing with textual I/O data, please refer to Encode and open. </p>
  </dd>
 <dt>Archive::Extract</dt>
-<dd>  </dd>
+
 <dt>B::Lint</dt>
-<dd>  </dd>
+
 <dt>B::Lint::Debug</dt>
-<dd>  </dd>
+
 <dt>CPANPLUS and all included &quot;CPANPLUS::*&quot; modules</dt>
-<dd>  </dd>
+
 <dt>Devel::InnerPackage</dt>
-<dd>  </dd>
+
 <dt>Log::Message</dt>
-<dd>  </dd>
+
 <dt>Log::Message::Config</dt>
-<dd>  </dd>
+
 <dt>Log::Message::Handlers</dt>
-<dd>  </dd>
+
 <dt>Log::Message::Item</dt>
-<dd>  </dd>
+
 <dt>Log::Message::Simple</dt>
-<dd>  </dd>
+
 <dt>Module::Pluggable</dt>
-<dd>  </dd>
+
 <dt>Module::Pluggable::Object</dt>
-<dd>  </dd>
+
 <dt>Object::Accessor</dt>
-<dd>  </dd>
+
 <dt>Pod::LaTeX</dt>
-<dd>  </dd>
+
 <dt>Term::UI</dt>
-<dd>  </dd>
+
 <dt>Term::UI::History</dt>
-<dd>  </dd></dl>
+</dl>
 <h3>Deprecated Utilities</h3>
 <p> The following utilities will be removed from the core distribution in a future release as their associated modules have been deprecated. They will remain available with the applicable CPAN distribution. </p>
 <dl>
 <dt>cpanp</dt>
-<dd>  </dd>
+
 <dt>&quot;cpanp-run-perl&quot;</dt>
-<dd>  </dd>
+
 <dt>cpan2dist</dt>
 <dd> <p> These items are part of the <code>&quot;CPANPLUS&quot;</code> distribution. </p>
  </dd>
@@ -306,12 +306,12 @@ description: "perl5180delta – what is new for perl v5.18.0"
 <p> Some platforms that appear otherwise entirely dead are also on the short list for removal between now and v5.20.0: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>DG/UX</dt>
-<dd>  </dd>
+
 <dt>NeXT</dt>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <dl>
 <dd> <p> We also think it likely that current versions of Perl will no longer build AmigaOS, DJGPP, NetWare (natively), OS/2 and Plan 9. If you are using Perl on such a platform and have an interest in ensuring Perl&#8217;s future on them, please contact us. </p>
@@ -424,7 +424,7 @@ description: "perl5180delta – what is new for perl v5.18.0"
 <p> The overrides for <code>&quot;hex&quot;</code> and <code>&quot;oct&quot;</code> have been rewritten, eliminating several problems, and making one incompatible change: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Formerly, whichever of <code>&quot;use bigint&quot;</code> or <code>&quot;use bigrat&quot;</code> was compiled later would take precedence over the other, causing <code>&quot;hex&quot;</code> and <code>&quot;oct&quot;</code> not to respect the other pragma when in scope. </p>
@@ -443,7 +443,7 @@ description: "perl5180delta – what is new for perl v5.18.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> Carp has been upgraded to 1.29. </p>
 <p> Carp is no longer confused when <code>&quot;caller&quot;</code> returns undef for a package that has been deleted. </p>
@@ -1209,7 +1209,7 @@ description: "perl5180delta – what is new for perl v5.18.0"
 <dd> <p> A number of bugs related to assigning a list to hash have been fixed. Many of these involve lists with repeated keys like <code>&quot;(1, 1, 1, 1)&quot;</code>. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> The expression <code>&quot;scalar(%h = (1, 1, 1, 1))&quot;</code> now returns <code>4</code>, not <code>2</code>. </p>
@@ -1225,7 +1225,7 @@ description: "perl5180delta – what is new for perl v5.18.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> Attributes applied to lexical variables no longer leak memory. [perl #114764] </p>
  </dd>
@@ -1287,7 +1287,7 @@ description: "perl5180delta – what is new for perl v5.18.0"
 <dd> <p> <code>&quot;s///&quot;</code> without /e is now better at detecting when it needs to forego certain optimisations, fixing some buggy cases: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Match variables in certain constructs (<code>&quot;&amp;&amp;&quot;</code>, <code>&quot;||&quot;</code>, <code>&quot;..&quot;</code> and others) in the replacement part; e.g., <code>&quot;s/(.)/$l{$a||$1}/g&quot;</code>. [perl #26986] </p>
@@ -1303,7 +1303,7 @@ description: "perl5180delta – what is new for perl v5.18.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> The taintedness of the replacement string no longer affects the taintedness of the return value of <code>&quot;s///e&quot;</code>. </p>
  </dd>
@@ -1530,7 +1530,7 @@ description: "perl5180delta – what is new for perl v5.18.0"
 <dd> <p> The implementation of code blocks in regular expressions, such as <code>&quot;(?{})&quot;</code> and <code>&quot;(??{})&quot;</code>, has been heavily reworked to eliminate a whole slew of bugs. The main user-visible changes are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Code blocks within patterns are now parsed in the same pass as the surrounding code; in particular it is no longer necessary to have balanced braces: this now works: </p>
@@ -1597,7 +1597,7 @@ description: "perl5180delta – what is new for perl v5.18.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> Perl now can be recompiled to use any Unicode version. In v5.16, it worked on Unicodes 6.0 and 6.1, but there were various bugs if earlier releases were used; the older the release the more problems. </p>
  </dd>

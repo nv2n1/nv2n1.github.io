@@ -15,10 +15,10 @@ description: "switch_root – switch to another filesystem as the root of the mo
 <p><code>switch_root</code> moves already mounted <i>/proc</i>, <i>/dev</i>, <i>/sys</i> and <i>/run</i> to <i>newroot</i> and makes <i>newroot</i> the new root filesystem and starts <i>init</i> process. </p>
 <p> <code>WARNING: switch_root removes recursively all files and directories on the current root filesystem.</code></p>
 <h2>Options</h2>
-<p><code>-h, &#8211;help</code></p>
+<p><code>-h, --help</code></p>
 <dl>
 <dd>Display help text and exit.</dd></dl>
-<p> <code>-V, &#8211;version</code></p>
+<p> <code>-V, --version</code></p>
 <dl>
 <dd>Display version information and exit.</dd></dl>
 <h2>Exit Status</h2>

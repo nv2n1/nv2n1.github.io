@@ -89,7 +89,7 @@ If one evaluation modifies a memory location, and the other reads or modifies th
 2) A synchronizes-with B<br/>
 3) A simply happens-before X, and X simply happens-before B<br/>
 Note: without consume operations, simply happens-before and happens-before relations are the same.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(since C++20)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(since C++20)</i><br/>
 Strongly happens-before </p>
 <p>Regardless of threads, evaluation A strongly happens-before evaluation B if any of the following is true:<br/>
 1) A is sequenced-before B<br/>
@@ -114,113 +114,113 @@ Note: inter-thread synchronization boils down to preventing data races (by estab
 <h2>Relaxed ordering</h2>
 <p>Atomic operations tagged memory_order_relaxed are not synchronization operations; they do not impose an order among concurrent memory accesses. They only guarantee atomicity and modification order consistency.<br/>
 For example, with x and y initially zero, </p>
-<p>&nbsp;<wbr>&nbsp;// Thread 1:<br/>
-&nbsp;<wbr>&nbsp;r1 = y.load(std::memory_order_relaxed); // A<br/>
-&nbsp;<wbr>&nbsp;x.store(r1, std::memory_order_relaxed); // B<br/>
-&nbsp;<wbr>&nbsp;// Thread 2:<br/>
-&nbsp;<wbr>&nbsp;r2 = x.load(std::memory_order_relaxed); // C<br/>
-&nbsp;<wbr>&nbsp;y.store(42, std::memory_order_relaxed); // D </p>
+<p>&nbsp;&nbsp;// Thread 1:<br/>
+&nbsp;&nbsp;r1 = y.load(std::memory_order_relaxed); // A<br/>
+&nbsp;&nbsp;x.store(r1, std::memory_order_relaxed); // B<br/>
+&nbsp;&nbsp;// Thread 2:<br/>
+&nbsp;&nbsp;r2 = x.load(std::memory_order_relaxed); // C<br/>
+&nbsp;&nbsp;y.store(42, std::memory_order_relaxed); // D </p>
 <p>is allowed to produce r1 == r2 == 42 because, although A is sequenced-before B within thread 1 and C is sequenced before D within thread 2, nothing prevents D from appearing before A in the modification order of y, and B from appearing before C in the modification order of x. The side-effect of D on y could be visible to the load A in thread 1 while the side effect of B on x could be visible to the load C in thread 2. In particular, this may occur if D is completed before C in thread 2, either due to compiler reordering or at runtime. </p>
 <p>Even with relaxed memory model, out-of-thin-air values are not allowed to circularly depend on their own computations, for example, with x and y initially zero, </p>
-<p>&nbsp;<wbr>&nbsp;// Thread 1:<br/>
-&nbsp;<wbr>&nbsp;r1 = x.load(std::memory_order_relaxed);<br/>
-&nbsp;<wbr>&nbsp;if (r1 == 42) y.store(r1, std::memory_order_relaxed); <i>(since C++14)</i><br/>
-&nbsp;<wbr>&nbsp;// Thread 2:<br/>
-&nbsp;<wbr>&nbsp;r2 = y.load(std::memory_order_relaxed);<br/>
-&nbsp;<wbr>&nbsp;if (r2 == 42) x.store(42, std::memory_order_relaxed); </p>
+<p>&nbsp;&nbsp;// Thread 1:<br/>
+&nbsp;&nbsp;r1 = x.load(std::memory_order_relaxed);<br/>
+&nbsp;&nbsp;if (r1 == 42) y.store(r1, std::memory_order_relaxed); <i>(since C++14)</i><br/>
+&nbsp;&nbsp;// Thread 2:<br/>
+&nbsp;&nbsp;r2 = y.load(std::memory_order_relaxed);<br/>
+&nbsp;&nbsp;if (r2 == 42) x.store(42, std::memory_order_relaxed); </p>
 <p>is not allowed to produce r1 == r2 == 42 since the store of 42 to y is only possible if the store to x stores 42, which circularly depends on the store to y storing 42. Note that until C++14, this was technically allowed by the specification, but not recommended for implementors. </p>
 <p>Typical use for relaxed memory ordering is incrementing counters, such as the reference counters of std::shared_ptr, since this only requires atomicity, but not ordering or synchronization (note that decrementing the shared_ptr counters requires acquire-release synchronization with the destructor)<br/>
  // Run this code </p>
-<p>&nbsp;<wbr>&nbsp;#include &lt;vector&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;iostream&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;thread&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;atomic&gt; </p>
-<p>&nbsp;<wbr>&nbsp;std::atomic&lt;int&gt; cnt = {0}; </p>
-<p>&nbsp;<wbr>&nbsp;void f()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for (int n = 0; n &lt; 1000; ++n) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cnt.fetch_add(1, std::memory_order_relaxed);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;int main()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::vector&lt;std::thread&gt; v;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for (int n = 0; n &lt; 10; ++n) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;v.emplace_back(f);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for (auto&amp; t : v) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;t.join();<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::cout &lt;&lt; &quot;Final counter value is &quot; &lt;&lt; cnt &lt;&lt; &#8216;
+<p>&nbsp;&nbsp;#include &lt;vector&gt;<br/>
+&nbsp;&nbsp;#include &lt;iostream&gt;<br/>
+&nbsp;&nbsp;#include &lt;thread&gt;<br/>
+&nbsp;&nbsp;#include &lt;atomic&gt; </p>
+<p>&nbsp;&nbsp;std::atomic&lt;int&gt; cnt = {0}; </p>
+<p>&nbsp;&nbsp;void f()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (int n = 0; n &lt; 1000; ++n) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cnt.fetch_add(1, std::memory_order_relaxed);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;int main()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::vector&lt;std::thread&gt; v;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (int n = 0; n &lt; 10; ++n) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v.emplace_back(f);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (auto&amp; t : v) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;t.join();<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::cout &lt;&lt; &quot;Final counter value is &quot; &lt;&lt; cnt &lt;&lt; &#8216;
 &#8217;;<br/>
-&nbsp;<wbr>&nbsp;}</p>
+&nbsp;&nbsp;}</p>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;Final counter value is 10000</p>
+<p>&nbsp;&nbsp;Final counter value is 10000</p>
 <h2>Release-Acquire ordering</h2>
 <p>If an atomic store in thread A is tagged memory_order_release and an atomic load in thread B from the same variable is tagged memory_order_acquire, all memory writes (non-atomic and relaxed atomic) that happened-before the atomic store from the point of view of thread A, become visible side-effects in thread B. That is, once the atomic load is completed, thread B is guaranteed to see everything thread A wrote to memory.<br/>
 The synchronization is established only between the threads releasing and acquiring the same atomic variable. Other threads can see different order of memory accesses than either or both of the synchronized threads.<br/>
 On strongly-ordered systems — x86, SPARC TSO, IBM mainframe, etc. — release-acquire ordering is automatic for the majority of operations. No additional CPU instructions are issued for this synchronization mode; only certain compiler optimizations are affected (e.g., the compiler is prohibited from moving non-atomic stores past the atomic store-release or performing non-atomic loads earlier than the atomic load-acquire). On weakly-ordered systems (ARM, Itanium, PowerPC), special CPU load or memory fence instructions are used.<br/>
 Mutual exclusion locks, such as std::mutex or atomic_spinlock, are an example of release-acquire synchronization: when the lock is released by thread A and acquired by thread B, everything that took place in the critical section (before the release) in the context of thread A has to be visible to thread B (after the acquire) which is executing the same critical section.<br/>
  // Run this code </p>
-<p>&nbsp;<wbr>&nbsp;#include &lt;thread&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;atomic&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;cassert&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;string&gt; </p>
-<p>&nbsp;<wbr>&nbsp;std::atomic&lt;std::string*&gt; ptr;<br/>
-&nbsp;<wbr>&nbsp;int data; </p>
-<p>&nbsp;<wbr>&nbsp;void producer()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::string* p = new std::string(&quot;Hello&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;data = 42;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ptr.store(p, std::memory_order_release);<br/>
-&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;void consumer()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::string* p2;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;while (!(p2 = ptr.load(std::memory_order_acquire)))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;assert(*p2 == &quot;Hello&quot;); // never fires<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;assert(data == 42); // never fires<br/>
-&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;int main()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::thread t1(producer);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::thread t2(consumer);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;t1.join(); t2.join();<br/>
-&nbsp;<wbr>&nbsp;} </p>
+<p>&nbsp;&nbsp;#include &lt;thread&gt;<br/>
+&nbsp;&nbsp;#include &lt;atomic&gt;<br/>
+&nbsp;&nbsp;#include &lt;cassert&gt;<br/>
+&nbsp;&nbsp;#include &lt;string&gt; </p>
+<p>&nbsp;&nbsp;std::atomic&lt;std::string*&gt; ptr;<br/>
+&nbsp;&nbsp;int data; </p>
+<p>&nbsp;&nbsp;void producer()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::string* p = new std::string(&quot;Hello&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data = 42;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ptr.store(p, std::memory_order_release);<br/>
+&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;void consumer()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::string* p2;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while (!(p2 = ptr.load(std::memory_order_acquire)))<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assert(*p2 == &quot;Hello&quot;); // never fires<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assert(data == 42); // never fires<br/>
+&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;int main()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::thread t1(producer);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::thread t2(consumer);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;t1.join(); t2.join();<br/>
+&nbsp;&nbsp;} </p>
 <p>The following example demonstrates transitive release-acquire ordering across three threads<br/>
  // Run this code </p>
-<p>&nbsp;<wbr>&nbsp;#include &lt;thread&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;atomic&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;cassert&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;vector&gt; </p>
-<p>&nbsp;<wbr>&nbsp;std::vector&lt;int&gt; data;<br/>
-&nbsp;<wbr>&nbsp;std::atomic&lt;int&gt; flag = {0}; </p>
-<p>&nbsp;<wbr>&nbsp;void thread_1()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;data.push_back<code>(42)</code>;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;flag.store(1, std::memory_order_release);<br/>
-&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;void thread_2()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int expected=1;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;while (!flag.compare_exchange_strong(expected, 2, std::memory_order_acq_rel)) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;expected = 1;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;void thread_3()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;while (flag.load(std::memory_order_acquire) &lt; 2)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;assert(data.at<code>(0)</code> == 42); // will never fire<br/>
-&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;int main()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::thread a(thread_1);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::thread b(thread_2);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::thread c(thread_3);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;a.join(); b.join(); c.join();<br/>
-&nbsp;<wbr>&nbsp;}</p>
+<p>&nbsp;&nbsp;#include &lt;thread&gt;<br/>
+&nbsp;&nbsp;#include &lt;atomic&gt;<br/>
+&nbsp;&nbsp;#include &lt;cassert&gt;<br/>
+&nbsp;&nbsp;#include &lt;vector&gt; </p>
+<p>&nbsp;&nbsp;std::vector&lt;int&gt; data;<br/>
+&nbsp;&nbsp;std::atomic&lt;int&gt; flag = {0}; </p>
+<p>&nbsp;&nbsp;void thread_1()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data.push_back<code>(42)</code>;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;flag.store(1, std::memory_order_release);<br/>
+&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;void thread_2()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int expected=1;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while (!flag.compare_exchange_strong(expected, 2, std::memory_order_acq_rel)) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;expected = 1;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;void thread_3()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while (flag.load(std::memory_order_acquire) &lt; 2)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assert(data.at<code>(0)</code> == 42); // will never fire<br/>
+&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;int main()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::thread a(thread_1);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::thread b(thread_2);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::thread c(thread_3);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.join(); b.join(); c.join();<br/>
+&nbsp;&nbsp;}</p>
 <h2>Release-Consume ordering</h2>
 <p>If an atomic store in thread A is tagged memory_order_release and an atomic load in thread B from the same variable is tagged memory_order_consume, all memory writes (non-atomic and relaxed atomic) that are dependency-ordered-before the atomic store from the point of view of thread A, become visible side-effects within those operations in thread B into which the load operation carries dependency, that is, once the atomic load is completed, those operators and functions in thread B that use the value obtained from the load are guaranteed to see what thread A wrote to memory.<br/>
 The synchronization is established only between the threads releasing and consuming the same atomic variable. Other threads can see different order of memory accesses than either or both of the synchronized threads.<br/>
@@ -231,32 +231,32 @@ Note that currently (2/2015) no known production compilers track dependency chai
 <p>The specification of release-consume ordering is being revised, and the use of memory_order_consume is temporarily discouraged. <i>(since C++17)</i> </p>
 <p>This example demonstrates dependency-ordered synchronization for pointer-mediated publication: the integer data is not related to the pointer to string by a data-dependency relationship, thus its value is undefined in the consumer.<br/>
  // Run this code </p>
-<p>&nbsp;<wbr>&nbsp;#include &lt;thread&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;atomic&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;cassert&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;string&gt; </p>
-<p>&nbsp;<wbr>&nbsp;std::atomic&lt;std::string*&gt; ptr;<br/>
-&nbsp;<wbr>&nbsp;int data; </p>
-<p>&nbsp;<wbr>&nbsp;void producer()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::string* p = new std::string(&quot;Hello&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;data = 42;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ptr.store(p, std::memory_order_release);<br/>
-&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;void consumer()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::string* p2;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;while (!(p2 = ptr.load(std::memory_order_consume)))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;assert(*p2 == &quot;Hello&quot;); // never fires: *p2 carries dependency from ptr<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;assert(data == 42); // may or may not fire: data does not carry dependency from ptr<br/>
-&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;int main()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::thread t1(producer);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::thread t2(consumer);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;t1.join(); t2.join();<br/>
-&nbsp;<wbr>&nbsp;}</p>
+<p>&nbsp;&nbsp;#include &lt;thread&gt;<br/>
+&nbsp;&nbsp;#include &lt;atomic&gt;<br/>
+&nbsp;&nbsp;#include &lt;cassert&gt;<br/>
+&nbsp;&nbsp;#include &lt;string&gt; </p>
+<p>&nbsp;&nbsp;std::atomic&lt;std::string*&gt; ptr;<br/>
+&nbsp;&nbsp;int data; </p>
+<p>&nbsp;&nbsp;void producer()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::string* p = new std::string(&quot;Hello&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data = 42;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ptr.store(p, std::memory_order_release);<br/>
+&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;void consumer()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::string* p2;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while (!(p2 = ptr.load(std::memory_order_consume)))<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assert(*p2 == &quot;Hello&quot;); // never fires: *p2 carries dependency from ptr<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assert(data == 42); // may or may not fire: data does not carry dependency from ptr<br/>
+&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;int main()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::thread t1(producer);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::thread t2(consumer);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;t1.join(); t2.join();<br/>
+&nbsp;&nbsp;}</p>
 <h2>Sequentially-consistent ordering</h2>
 <p>Atomic operations tagged memory_order_seq_cst not only order memory the same way as release/acquire ordering (everything that happened-before a store in one thread becomes a visible side effect in the thread that did a load), but also establish a single total modification order of all atomic operations that are so tagged. </p>
 <p>Formally,<br/>
@@ -295,15 +295,15 @@ The formal definition ensures that:<br/>
 2) a memory_order_seq_cst load gets its value either from the last memory_order_seq_cst modification, or from some non-memory_order_seq_cst modification that does not happen-before preceding memory_order_seq_cst modifications<br/>
 The single total order might not be consistent with happens-before. This allows more efficient implementation of memory_order_acquire and memory_order_release on some CPUs. It can produce surprising results when memory_order_acquire and memory_order_release are mixed with memory_order_seq_cst. <i>(since C++20)</i><br/>
 For example, with x and y initially zero, </p>
-<p>&nbsp;<wbr>&nbsp;// Thread 1:<br/>
-&nbsp;<wbr>&nbsp;x.store(1, std::memory_order_seq_cst); // A<br/>
-&nbsp;<wbr>&nbsp;y.store(1, std::memory_order_release); // B<br/>
-&nbsp;<wbr>&nbsp;// Thread 2:<br/>
-&nbsp;<wbr>&nbsp;r1 = y.fetch_add(1, std::memory_order_seq_cst); // C<br/>
-&nbsp;<wbr>&nbsp;r2 = y.load(std::memory_order_relaxed); // D<br/>
-&nbsp;<wbr>&nbsp;// Thread 3:<br/>
-&nbsp;<wbr>&nbsp;y.store(3, std::memory_order_seq_cst); // E<br/>
-&nbsp;<wbr>&nbsp;r3 = x.load(std::memory_order_seq_cst); // F </p>
+<p>&nbsp;&nbsp;// Thread 1:<br/>
+&nbsp;&nbsp;x.store(1, std::memory_order_seq_cst); // A<br/>
+&nbsp;&nbsp;y.store(1, std::memory_order_release); // B<br/>
+&nbsp;&nbsp;// Thread 2:<br/>
+&nbsp;&nbsp;r1 = y.fetch_add(1, std::memory_order_seq_cst); // C<br/>
+&nbsp;&nbsp;r2 = y.load(std::memory_order_relaxed); // D<br/>
+&nbsp;&nbsp;// Thread 3:<br/>
+&nbsp;&nbsp;y.store(3, std::memory_order_seq_cst); // E<br/>
+&nbsp;&nbsp;r3 = x.load(std::memory_order_seq_cst); // F </p>
 <p>is allowed to produce r1 == 1 &amp;&amp; r2 == 3 &amp;&amp; r3 == 0, where A happens-before C, but C precedes A in the single total order C-E-F-A of memory_order_seq_cst (see Lahav_et_al).<br/>
 Note that:<br/>
 1) as soon as atomic operations that are not tagged memory_order_seq_cst enter the picture, the sequential consistency guarantee for the program is lost<br/>
@@ -312,45 +312,45 @@ Note that:<br/>
 Total sequential ordering requires a full memory fence CPU instruction on all multi-core systems. This may become a performance bottleneck since it forces the affected memory accesses to propagate to every core.<br/>
 This example demonstrates a situation where sequential ordering is necessary. Any other ordering may trigger the assert because it would be possible for the threads c and d to observe changes to the atomics x and y in opposite order.<br/>
  // Run this code </p>
-<p>&nbsp;<wbr>&nbsp;#include &lt;thread&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;atomic&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;cassert&gt; </p>
-<p>&nbsp;<wbr>&nbsp;std::atomic&lt;bool&gt; x = {false};<br/>
-&nbsp;<wbr>&nbsp;std::atomic&lt;bool&gt; y = {false};<br/>
-&nbsp;<wbr>&nbsp;std::atomic&lt;int&gt; z = {0}; </p>
-<p>&nbsp;<wbr>&nbsp;void write_x()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;x.store(true, std::memory_order_seq_cst);<br/>
-&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;void write_y()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;y.store(true, std::memory_order_seq_cst);<br/>
-&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;void read_x_then_y()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;while (!x.load(std::memory_order_seq_cst))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if (y.load(std::memory_order_seq_cst)) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;++z;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;void read_y_then_x()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;while (!y.load(std::memory_order_seq_cst))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if (x.load(std::memory_order_seq_cst)) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;++z;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;int main()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::thread a(write_x);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::thread b(write_y);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::thread c(read_x_then_y);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::thread d(read_y_then_x);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;a.join(); b.join(); c.join(); d.join();<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;assert(z.load() != 0); // will never happen<br/>
-&nbsp;<wbr>&nbsp;}</p>
+<p>&nbsp;&nbsp;#include &lt;thread&gt;<br/>
+&nbsp;&nbsp;#include &lt;atomic&gt;<br/>
+&nbsp;&nbsp;#include &lt;cassert&gt; </p>
+<p>&nbsp;&nbsp;std::atomic&lt;bool&gt; x = {false};<br/>
+&nbsp;&nbsp;std::atomic&lt;bool&gt; y = {false};<br/>
+&nbsp;&nbsp;std::atomic&lt;int&gt; z = {0}; </p>
+<p>&nbsp;&nbsp;void write_x()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x.store(true, std::memory_order_seq_cst);<br/>
+&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;void write_y()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y.store(true, std::memory_order_seq_cst);<br/>
+&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;void read_x_then_y()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while (!x.load(std::memory_order_seq_cst))<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (y.load(std::memory_order_seq_cst)) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;++z;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;void read_y_then_x()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while (!y.load(std::memory_order_seq_cst))<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (x.load(std::memory_order_seq_cst)) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;++z;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;int main()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::thread a(write_x);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::thread b(write_y);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::thread c(read_x_then_y);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::thread d(read_y_then_x);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.join(); b.join(); c.join(); d.join();<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assert(z.load() != 0); // will never happen<br/>
+&nbsp;&nbsp;}</p>
 <h2>Relationship with volatile</h2>
 <p>Within a thread of execution, accesses (reads and writes) through volatile_glvalues cannot be reordered past observable side-effects (including other volatile accesses) that are sequenced-before or sequenced-after within the same thread, but this order is not guaranteed to be observed by another thread, since volatile access does not establish inter-thread synchronization.<br/>
 In addition, volatile accesses are not atomic (concurrent read and write is a data_race) and do not order memory (non-volatile memory accesses may be freely reordered around the volatile access).<br/>

@@ -13,8 +13,7 @@ description: "audit_set_loginuid – set current task's audit_context loginuid"
 <h2>Arguments</h2>
 <p><i>loginuid</i></p>
 <dl>
-<dd>
-</dd><dd>loginuid value</dd></dl>
+<dd>loginuid value</dd></dl>
 <h2>Description</h2>
 <p>Returns 0. </p>
 <p> Called (set) from fs/proc/base.c::<code>proc_loginuid_write</code>.</p>

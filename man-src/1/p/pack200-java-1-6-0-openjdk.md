@@ -12,8 +12,7 @@ description: "pack200 – JAR Packing tool"
 <p><tt>pack200</tt><i> [ </i><i>options</i> ] <i>output-file</i> <i>JAR-file</i> </p>
 <p> Options may be in any order. The last option on the command line or in a properties file supersedes all previously specified options. </p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>options</dt>
 <dd>Command-line options.</dd>
 <dt>output-file</dt>
@@ -69,8 +68,7 @@ description: "pack200 – JAR Packing tool"
 <dd>Overrides the default, which preserves the input information, but may cause the transmitted archive to be larger. The possible values are: </dd>
 <dl COMPACT>
 <dt>true</dt>
-<dd>
-</dd><dt>false</dt>
+<dt>false</dt>
 <dd>In either case, the packer will set the deflation hint accordingly in the output archive, and will not transmit the individual deflation hints of archive elements.</dd></dl>
 <dl COMPACT>
 <dt>keep</dt>
@@ -100,10 +98,10 @@ description: "pack200 – JAR Packing tool"
 <dt>pass</dt>
 <dd>Upon encountering this attribute, the entire class will be transmitted as though it is a resource.</dd></dl>
 </dl>
-<p> <tt>-Cattribute-name=</tt><i>layout</i> <code>&#8211;class-attribute=</code><i>attribute-name=action</i> </p>
-<p>&nbsp;<wbr><tt>-Fattribute-name=</tt><i>layout</i>&nbsp;<wbr><code>&#8211;field-attribute=</code><i>attribute-name=action</i> </p>
-<p>&nbsp;<wbr><tt>-Mattribute-name=</tt><i>layout</i>&nbsp;<wbr><code>&#8211;method-attribute=</code><i>attribute-name=action</i> </p>
-<p>&nbsp;<wbr><tt>-Dattribute-name=</tt><i>layout</i>&nbsp;<wbr><code>&#8211;code-attribute=</code><i>attribute-name=action</i> </p>
+<p> <tt>-Cattribute-name=</tt><i>layout</i> <code>--class-attribute=</code><i>attribute-name=action</i> </p>
+<p>&nbsp;<tt>-Fattribute-name=</tt><i>layout</i>&nbsp;<code>--field-attribute=</code><i>attribute-name=action</i> </p>
+<p>&nbsp;<tt>-Mattribute-name=</tt><i>layout</i>&nbsp;<code>--method-attribute=</code><i>attribute-name=action</i> </p>
+<p>&nbsp;<tt>-Dattribute-name=</tt><i>layout</i>&nbsp;<code>--code-attribute=</code><i>attribute-name=action</i> </p>
 <dl COMPACT>
 <dd>With the above four options, the attribute layout can be specified for a class entity, such as Class attribute, Field attribute, Method attribute, and Code attribute. The attribute-name is the name of the attribute for which the layout or action is being defined. The possible values for action are: </dd>
 <dl COMPACT>
@@ -117,7 +115,7 @@ description: "pack200 – JAR Packing tool"
 <dd>Upon encountering this attribute, the attribute will be removed from the output. Note: removing VM-required attributes may cause Class Loader failures.</dd></dl>
 <p> Example: <i>&#8211;class-attribute=CompilationID=pass</i> will cause the class file containing this attribute to be passed through without further action by the packer. </p>
 </dl>
-<p> <tt>-f</tt><i> </i><i>pack.properties</i> <code>&#8211;config-file=</code><i>pack.properties</i> </p>
+<p> <tt>-f</tt><i> </i><i>pack.properties</i> <code>--config-file=</code><i>pack.properties</i> </p>
 <dl COMPACT>
 <dd>A configuration file, containing Java properties to initialize the packer, may be specified on the command line. </dd>
 <dl COMPACT>
@@ -155,13 +153,12 @@ description: "pack200 – JAR Packing tool"
 <h2>Exit Status</h2>
 <p>The following exit values are returned: </p>
 <dl COMPACT>
-<dd><i>&nbsp;<wbr>0</i> for successful completion; </dd>
+<dd><i>&nbsp;0</i> for successful completion; </dd>
 <p> <i>&gt;0</i> if an error occurs. </p>
 </dl>
 <h2>See Also</h2>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>unpack200 &#8211; JAR Unpacking Tool</dd>
 <dt>*</dt>
@@ -178,4 +175,4 @@ description: "pack200 – JAR Packing tool"
 <h2>Notes</h2>
 <p>This command should not be confused with <i>pack(1)</i>. They are distinctly separate products. </p>
 <p> The Java SE API Specification provided with the SDK is the superseding authority, in case of discrepancies. </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

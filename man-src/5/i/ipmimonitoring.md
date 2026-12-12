@@ -18,8 +18,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Threshold_Sensor</code></dt>
 <dd>The following states correspond to threshold sensors. This normally applies to sensors that measure non-discrete values, such as temperatures, voltages, RPM, etc.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Threshold_Sensor_At_Or_Below_Lower_Non_Critical_Threshold</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Threshold_Sensor_At_Or_Below_Lower_Critical_Threshold</code></dt>
@@ -36,8 +35,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Voltage_State</code></dt>
 <dd>The following states correspond to Voltage sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Voltage_State_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Voltage_State_Asserted</code></dt>
@@ -46,8 +44,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Voltage_Performance</code></dt>
 <dd>The following states correspond to Voltage sensors that report on performance.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Voltage_Performance_Met</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Voltage_Performance_Lags</code></dt>
@@ -56,8 +53,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Fan_Device_Install</code></dt>
 <dd>The following states correspond to Fan sensors that report on device installation.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Fan_Device_Install_Device_Removed_Device_Absent</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Fan_Device_Install_Device_Inserted_Device_Present</code></dt>
@@ -66,8 +62,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Fan_Transition_Availability</code></dt>
 <dd>The following states correspond to Fan sensors that report on device availability.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Fan_Transition_Availability_To_Running</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Fan_Transition_Availability_To_In_Test</code></dt>
@@ -90,8 +85,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Fan_Redundancy</code></dt>
 <dd>The following states correspond to Fan sensors that report on redundancy.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Fan_Redundancy_Fully_Redundant</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Fan_Redundancy_Redundancy_Lost</code></dt>
@@ -112,8 +106,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Processor_State</code></dt>
 <dd>The following states correspond to Processor sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Processor_State_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Processor_State_Asserted</code></dt>
@@ -122,8 +115,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Power_Supply_State</code></dt>
 <dd>The following states correspond to Power_Supply sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Supply_State_Deasserted</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Power_Supply_State_Asserted</code></dt>
@@ -132,8 +124,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Power_Supply_Redundancy</code></dt>
 <dd>The following states correspond to Power Supply sensors that report on redundancy.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Supply_Redundancy_Fully_Redundant</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Power_Supply_Redundancy_Redundancy_Lost</code></dt>
@@ -154,8 +145,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Power_Unit_Device_Install</code></dt>
 <dd>The following states correspond to Power Unit sensors that report on device installation.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Unit_Device_Install_Device_Removed_Device_Absent</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Power_Unit_Device_Install_Device_Inserted_Device_Present</code></dt>
@@ -164,8 +154,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Power_Unit_Redundancy</code></dt>
 <dd>The following states correspond to Power Unit sensors that report on redundancy.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Unit_Redundancy_Fully_Redundant</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Power_Unit_Redundancy_Redundancy_Lost</code></dt>
@@ -186,8 +175,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Module_Board_State</code></dt>
 <dd>The following states correspond to Module/Board sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Module_Board_State_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Module_Board_State_Asserted</code></dt>
@@ -196,8 +184,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Module_Board_Device_Install</code></dt>
 <dd>The following states correspond to Module/Board sensors that report on device installation.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Module_Board_Device_Install_Device_Removed_Device_Absent</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Module_Board_Device_Install_Device_Inserted_Device_Present</code></dt>
@@ -206,8 +193,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Drive_Slot_State</code></dt>
 <dd>The following states correspond to Drive Slot sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Drive_Slot_State_Deasserted</code></dt>
 <dd>Defaults to Warning.</dd>
 <dt><code>IPMI_Drive_Slot_State_Asserted</code></dt>
@@ -216,8 +202,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Drive_Slot_Predictive_Failure</code></dt>
 <dd>The following states correspond to Drive_Slot sensors that report a predictive failure assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Drive_Slot_Predictive_Failure_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Drive_Slot_Predictive_Failure_Asserted</code></dt>
@@ -226,8 +211,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Drive_Slot_Device_Install</code></dt>
 <dd>The following states correspond to Drive Slot sensors that report on device installation.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Drive_Slot_Device_Install_Device_Removed_Device_Absent</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Drive_Slot_Device_Install_Device_Inserted_Device_Present</code></dt>
@@ -236,8 +220,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Button_Switch_State</code></dt>
 <dd>The following states correspond to Button/Switch sensors that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Button_Switch_State_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Button_Switch_State_Asserted</code></dt>
@@ -246,8 +229,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Entity_Presence_Device_Install</code></dt>
 <dd>The following states correspond to Entity Presence sensors that report on device installation.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Entity_Presence_Device_Install_Device_Removed_Device_Absent</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Entity_Presence_Device_Install_Device_Inserted_Device_Present</code></dt>
@@ -256,8 +238,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Physical_Security</code></dt>
 <dd>The following states correspond to Physical Security sensors w/ Physical Security specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Physical_Security_General_Chassis_Intrusion</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Physical_Security_Drive_Bay_Intrusion</code></dt>
@@ -276,8 +257,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Platform_Security_Violation_Attempt</code></dt>
 <dd>The following states correspond to Platform Violation Attempt sensors w/ Platform Security Violation Attempt specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Platform_Security_Violation_Attempt_Secure_Mode_Violation_Attempt</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Platform_Security_Violation_Attempt_Pre_Boot_Password_Violation_User_Password</code></dt>
@@ -294,8 +274,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Processor</code></dt>
 <dd>The following states correspond to Processor sensors w/ Processor specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Processor_IERR</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Processor_Thermal_Trip</code></dt>
@@ -322,8 +301,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Power_Supply</code></dt>
 <dd>The following states correspond to Power Supply sensors w/ Power Supply specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Supply_Presence_Detected</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Power_Supply_Power_Supply_Failure_Detected</code></dt>
@@ -342,8 +320,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Power_Unit</code></dt>
 <dd>The following states correspond to Power Unit sensors w/ Power Unit specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Unit_Power_Off_Power_Down</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Power_Unit_Power_Cycle</code></dt>
@@ -364,8 +341,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Memory</code></dt>
 <dd>The following states correspond to Memory sensors w/ Memory specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Memory_Correctable_ECC_Memory_Error</code></dt>
 <dd>Defaults to Warning.</dd>
 <dt><code>IPMI_Memory_Uncorrectable_ECC_Memory_Error</code></dt>
@@ -390,8 +366,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Drive_Slot</code></dt>
 <dd>The following states correspond to Drive Slot sensors w/ Drive Slot specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Drive_Slot_Drive_Presence</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Drive_Slot_Drive_Fault</code></dt>
@@ -414,8 +389,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_System_Firmware_Progress</code></dt>
 <dd>The following states correspond to System Firmware Progress sensors w/ System Firmware Progress specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_System_Firmware_Progress_System_Firmware_Error</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_System_Firmware_Progress_System_Firmware_Hang</code></dt>
@@ -426,8 +400,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Event_Logging_Disabled</code></dt>
 <dd>The following states correspond to Event Logging Disabled sensors w/</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Event_Logging_Disabled_Correctable_Memory_Logging_Disabled</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Event_Logging_Disabled_Event_Type_Logging_Disabled</code></dt>
@@ -444,8 +417,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_System_Event</code></dt>
 <dd>The following states correspond to System Event sensors w/ System Event specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_System_Event_System_Reconfigured</code></dt>
 <dd>Defaults to Warning.</dd>
 <dt><code>IPMI_System_Event_OEM_System_Boot_Event</code></dt>
@@ -462,8 +434,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Critical_Interrupt</code></dt>
 <dd>The following states correspond to Critical Interrupt sensors w/ Critical Interrupt specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Critical_Interrupt_Front_Panel_NMI_Diagnostic_Interrupt</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Critical_Interrupt_Bus_Timeout</code></dt>
@@ -490,8 +461,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Slot_Connector</code></dt>
 <dd>The following states correspond to Slot Connector sensors w/ Slot Connector specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Slot_Connector_Fault_Status_Asserted</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Slot_Connector_Identify_Status_Asserted</code></dt>
@@ -516,8 +486,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Watchdog2</code></dt>
 <dd>The following states correspond to Watchdog 2 sensors w/ Watchdog 2 specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Watchdog2_Timer_Expired</code></dt>
 <dd>Defaults to Warning.</dd>
 <dt><code>IPMI_Watchdog2_Hard_Reset</code></dt>
@@ -540,8 +509,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Entity_Presence</code></dt>
 <dd>The following states correspond to Entity Presence sensors w/ Entity Presence specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Entity_Presence_Entity_Present</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Entity_Presence_Entity_Absent</code></dt>
@@ -552,8 +520,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Management_Subsystem_Health</code></dt>
 <dd>The following states correspond to Management Subsystem Health sensors w/ Management Subsystem Health specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Management_Subsystem_Health_Sensor_Access_Degraded_Or_Unavailable</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Management_Subsystem_Health_Controller_Access_Degraded_Or_Unavailable</code></dt>
@@ -570,8 +537,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Battery</code></dt>
 <dd>The following states correspond to Battery sensors w/ Battery specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Battery_Battery_Low</code></dt>
 <dd>Defaults to Warning.</dd>
 <dt><code>IPMI_Battery_Battery_Failed</code></dt>
@@ -582,8 +548,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_FRU_State</code></dt>
 <dd>The following states correspond to FRU State sensors w/ FRU State specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_FRU_State_FRU_Not_Installed</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_FRU_State_FRU_Inactive</code></dt>
@@ -604,8 +569,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Cable_Interconnect</code></dt>
 <dd>The following states correspond to Cable/Interconnect sensors w/ Cable/Interconnect specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Cable_Interconnect_Is_Connected</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Cable_Interconnect_Incorrect_Cable_Connected_Incorrect_Interconnection</code></dt>
@@ -614,8 +578,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Boot_Error</code></dt>
 <dd>The following states correspond to Boot Error sensors w/ Boot Error specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Boot_Error_No_Bootable_Media</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Boot_Error_Non_Bootable_Diskette_Left_In_Drive</code></dt>
@@ -630,8 +593,7 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dt><code>IPMI_Button_Switch</code></dt>
 <dd>The following states correspond to Button/Switch sensors w/ Button/Switch specific output states.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Button_Switch_Power_Button_Pressed</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Button_Switch_Sleep_Button_Pressed</code></dt>
@@ -644,10 +606,8 @@ description: "ipmi_monitoring_sensors.conf – specify sensor interpretation rul
 <dd>Defaults to Warning.</dd></dl>
 </dl>
 <dt><code>IPMI_System_ACPI_Power_State</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>IPMI_System_ACPI_Power_State_S0_G0</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_System_ACPI_Power_State_S1</code></dt>

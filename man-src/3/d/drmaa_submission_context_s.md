@@ -5,6 +5,7 @@ name: "drmaa_submission_context_s"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-drmaa_submission_context_s/"
+description: "drmaa_submission_context_s -"
 ---
 
 drmaa_submission_context_s - 

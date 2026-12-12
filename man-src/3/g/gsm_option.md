@@ -5,6 +5,7 @@ name: "gsm_option"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gsm_option/"
+description: "gsm_option --- customizing the GSM 06.10 implementation"
 ---
 
 gsm_option --- customizing the GSM 06.10 implementation

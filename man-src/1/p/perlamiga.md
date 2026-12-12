@@ -24,8 +24,7 @@ description: "perlamiga – Perl under AmigaOS 4.1"
 <dt><code>AmigaOS 4.1 update 6 with all updates applied as of 9th October 2013</code></dt>
 <dd> The most important of which is:</dd>
 <dt><code>newlib.library version 53.28 or greater</code></dt>
-<dd>
-</dd><dt><code>AmigaOS </code><code>SDK</code></dt>
+<dt><code>AmigaOS </code><code>SDK</code></dt>
 <dd> Perl installs into the SDK directory structure and expects many of the build tools present in the SDK to be available. So for the best results install the SDK first.</dd>
 <dt><code>abc-shell</code></dt>
 <dd> If you do not have the SDK installed you must at least have abc-shell installed or some other suitable sh port. This is required to run external commands and should be available as &#8216;sh&#8217; in your path.</dd></dl>
@@ -84,47 +83,35 @@ description: "perlamiga – Perl under AmigaOS 4.1"
 <h2>CHANGES</h2>
 <dl>
 <dt><code>August 2015</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>Port to Perl 5.22</dt>
-<dd>
-</dd><dt>Add handling of NIL: to <code>afstat()</code></dt>
-<dd>
-</dd><dt>Fix inheritance of environment variables by subprocesses.</dt>
-<dd>
-</dd><dt>Fix exec, and exit in &quot;forked&quot; subprocesses.</dt>
-<dd>
-</dd><dt>Fix issue with newlib&#8217;s unlink, which could cause infinite loops.</dt>
-<dd>
-</dd><dt>Add <code>flock()</code> emulation using IDOS-&gt;LockRecord thanks to Tony Cook for the suggestion.</dt>
-<dd>
-</dd><dt>Fix issue where kill was using the wrong kind of process ID</dt>
-<dd></dd></dl>
+<dt>Add handling of NIL: to <code>afstat()</code></dt>
+<dt>Fix inheritance of environment variables by subprocesses.</dt>
+<dt>Fix exec, and exit in &quot;forked&quot; subprocesses.</dt>
+<dt>Fix issue with newlib&#8217;s unlink, which could cause infinite loops.</dt>
+<dt>Add <code>flock()</code> emulation using IDOS-&gt;LockRecord thanks to Tony Cook for the suggestion.</dt>
+<dt>Fix issue where kill was using the wrong kind of process ID</dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>27th November 2013</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>Create new installation system based on installperl links and Amiga protection bits now set correctly.</dt>
-<dd>
-</dd><dt>Pod now defaults to text.</dt>
-<dd>
-</dd><dt>File::Spec should now recognise an Amiga style absolute path as well as an Unix style one. Relative paths must always be Unix style.</dt>
-<dd></dd></dl>
+<dt>Pod now defaults to text.</dt>
+<dt>File::Spec should now recognise an Amiga style absolute path as well as an Unix style one. Relative paths must always be Unix style.</dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>20th November 2013</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>Configured to use SDK:Local/C/perl to start standard scripts</dt>
-<dd>
-</dd><dt>Added Amiga::Exec module with support for <code>Wait()</code> and AmigaOS signal numbers.</dt>
-<dd></dd></dl>
+<dt>Added Amiga::Exec module with support for <code>Wait()</code> and AmigaOS signal numbers.</dt>
+</dl>
 </dl>
 <dl>
 </dl>

@@ -23,9 +23,9 @@ tuple(std::allocator_arg_t, Alloc, tuple&lt;UTypes&#8230;&gt;) -&gt; tuple&lt;UT
 <p>These deduction_guides are provided for std::tuple to account for the edge cases missed by the implicit deduction guides, in particular, non-copyable arguments and array to pointer conversion. </p>
 <h2>Example</h2>
 <p>// Run this code </p>
-<p>&nbsp;<wbr>&nbsp;#include &lt;tuple&gt;<br/>
-&nbsp;<wbr>&nbsp;int main()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int a[2], b[3], c[4];<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::tuple t1{a, b, c}; // explicit deduction guide is used in this case<br/>
-&nbsp;<wbr>&nbsp;}</p>
+<p>&nbsp;&nbsp;#include &lt;tuple&gt;<br/>
+&nbsp;&nbsp;int main()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int a[2], b[3], c[4];<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::tuple t1{a, b, c}; // explicit deduction guide is used in this case<br/>
+&nbsp;&nbsp;}</p>

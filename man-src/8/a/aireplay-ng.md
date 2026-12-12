@@ -20,8 +20,7 @@ description: "aireplay-ng – inject packets into a wireless network to generate
 <dd>Shows the help screen.</dd></dl>
 <dl>
 <dt><code>Filter options:</code></dt>
-<dd>
-</dd><dt><i>-b &lt;bssid&gt;</i></dt>
+<dt><i>-b &lt;bssid&gt;</i></dt>
 <dd>MAC address of access point.</dd>
 <dt><i>-d &lt;dmac&gt;</i></dt>
 <dd>MAC address of destination.</dd>
@@ -45,8 +44,7 @@ description: "aireplay-ng – inject packets into a wireless network to generate
 <dd>Disable AP Detection.</dd></dl>
 <dl>
 <dt><code>Replay options:</code></dt>
-<dd>
-</dd><dt><i>-x &lt;nbpps&gt;</i></dt>
+<dt><i>-x &lt;nbpps&gt;</i></dt>
 <dd>Number of packets per second.</dd>
 <dt><i>-p &lt;fctrl&gt;</i></dt>
 <dd>Set frame control word (hex).</dd>
@@ -82,21 +80,18 @@ description: "aireplay-ng – inject packets into a wireless network to generate
 <dd>Test option: bitrate test.</dd></dl>
 <dl>
 <dt><code>Source options:</code></dt>
-<dd>
-</dd><dt><i>-i &lt;iface&gt;</i></dt>
+<dt><i>-i &lt;iface&gt;</i></dt>
 <dd>Capture packets from this interface.</dd>
 <dt><i>-r &lt;file&gt;</i></dt>
 <dd>Extract packets from this pcap file.</dd></dl>
 <dl>
 <dt><code>Miscellaneous options:</code></dt>
-<dd>
-</dd><dt><i>-R</i></dt>
+<dt><i>-R</i></dt>
 <dd>disable /dev/rtc usage.</dd></dl>
 <p> <i>&#8211;ignore-negative-one</i> if the interface&#8217;s channel can&#8217;t be determined ignore the mismatch, needed for unpatched cfg80211 </p>
 <dl>
 <dt><code>Attack modes: </code></dt>
-<dd>
-</dd><dt><i>-0 &lt;count&gt;, &#8211;deauth=&lt;count&gt;</i></dt>
+<dt><i>-0 &lt;count&gt;, &#8211;deauth=&lt;count&gt;</i></dt>
 <dd>This attack sends deauthentication packets to one or more clients which are currently associated with a particular access point. Deauthenticating clients can be done for a number of reasons: Recovering a hidden ESSID. This is an ESSID which is not being broadcast. Another term for this is &quot;cloaked&quot; or Capturing WPA/WPA2 handshakes by forcing clients to reauthenticate or Generate ARP requests (Windows clients sometimes flush their ARP cache when disconnected). Of course, this attack is totally useless if there are no associated wireless client or on fake authentications.</dd>
 <dt><i>-1 &lt;delay&gt;, &#8211;fakeauth=&lt;delay&gt;</i></dt>
 <dd>The fake authentication attack allows you to perform the two types of WEP authentication (Open System and Shared Key) plus associate with the access point (AP). This is useful is only useful when you need an associated MAC address in various aireplay-ng attacks and there is currently no associated client. It should be noted that the fake authentication attack does NOT generate any ARP packets. Fake authentication cannot be used to authenticate/associate with WPA/WPA2 Access Points.</dd>
@@ -119,23 +114,23 @@ description: "aireplay-ng – inject packets into a wireless network to generate
 <h2>Fragmentation Versus Chopchop</h2>
 <p><code>Fragmentation:</code></p>
 <dl>
-<dt></dt></dl>
+</dl>
 <dd><i>Pros</i><br/>
  &#8211; Can obtain the full packet length of 1500 bytes XOR. This means you can subsequently pretty well create any size of packet.<br/>
  &#8211; May work where chopchop does not<br/>
  &#8211; Is extremely fast. It yields the XOR stream extremely quickly when successful.</dd>
 <dl>
-<dt></dt></dl>
+</dl>
 <dd><i>Cons</i><br/>
  &#8211; Setup to execute the attack is more subject to the device drivers. For example, Atheros does not generate the correct packets unless the wireless card is set to the mac address you are spoofing.<br/>
  &#8211; You need to be physically closer to the access point since if any packets are lost then the attack fails. </dd>
 <p> <code>Chopchop</code></p>
 <dl>
-<dt></dt></dl>
+</dl>
 <dd><i>Pro</i><br/>
  &#8211; May work where frag does not work.</dd>
 <dl>
-<dt></dt></dl>
+</dl>
 <dd><i>Cons</i><br/>
  &#8211; Cannot be used against every access point.<br/>
  &#8211; The maximum XOR bits is limited to the length of the packet you chopchop against.<br/>

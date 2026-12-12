@@ -29,11 +29,10 @@ description: "grepjar – search files in a jar file for a pattern"
 <dd> Force <i></i><i>PATTERN</i><i></i> to match only whole words.</dd>
 <dt><code>-e</code> <i></i><i>PATTERN</i><i></i></dt>
 <dd> Use <i></i><i>PATTERN</i><i></i> as regular expression.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help, then exit.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version number, then exit.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/1-fastjar/">fastjar</a></i>(1), <i><a href="/docs/linux/man/1-gcj/">gcj</a></i>(1), <i><a href="/docs/linux/man/1-gij/">gij</a></i>(1), <i>gfdl</i>(7) and the Info entry for <i>gcj</i>.</p>

@@ -5,6 +5,7 @@ name: "innotop"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-innotop/"
+description: "innotop - MySQL and InnoDB transaction/status monitor."
 ---
 
 innotop - MySQL and InnoDB transaction/status monitor. 
@@ -1134,48 +1135,24 @@ Statement SQL executed == == == == == == == == == = == == == == == == == == == =
 
 
 <dt><a HREF="#lbAM">SERVER ADMINISTRATION</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAN">SERVER CONNECTIONS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAO">SERVER GROUPS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAP">SWITCHING BETWEEN CONNECTIONS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAQ">ERROR HANDLING</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAR">NON-INTERACTIVE OPERATION</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAS">CONFIGURING</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAT">CONFIGURATION FILE</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAU">CUSTOMIZING</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBF">VARIABLE SETS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBG">PLUGINS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBN">SQL STATEMENTS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBO">DATA SOURCES</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBP">MYSQL PRIVILEGES</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBQ">SYSTEM REQUIREMENTS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBR">FILES</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBS">GLOSSARY OF TERMS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBT">ACKNOWLEDGEMENTS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBU">COPYRIGHT, LICENSE AND WARRANTY</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBV">AUTHOR</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBW">BUGS</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAN">SERVER CONNECTIONS</a>
+</dt><dt><a HREF="#lbAO">SERVER GROUPS</a>
+</dt><dt><a HREF="#lbAP">SWITCHING BETWEEN CONNECTIONS</a>
+</dt><dt><a HREF="#lbAQ">ERROR HANDLING</a>
+</dt><dt><a HREF="#lbAR">NON-INTERACTIVE OPERATION</a>
+</dt><dt><a HREF="#lbAS">CONFIGURING</a>
+</dt><dt><a HREF="#lbAT">CONFIGURATION FILE</a>
+</dt><dt><a HREF="#lbAU">CUSTOMIZING</a>
+</dt><dt><a HREF="#lbBF">VARIABLE SETS</a>
+</dt><dt><a HREF="#lbBG">PLUGINS</a>
+</dt><dt><a HREF="#lbBN">SQL STATEMENTS</a>
+</dt><dt><a HREF="#lbBO">DATA SOURCES</a>
+</dt><dt><a HREF="#lbBP">MYSQL PRIVILEGES</a>
+</dt><dt><a HREF="#lbBQ">SYSTEM REQUIREMENTS</a>
+</dt><dt><a HREF="#lbBR">FILES</a>
+</dt><dt><a HREF="#lbBS">GLOSSARY OF TERMS</a>
+</dt><dt><a HREF="#lbBT">ACKNOWLEDGEMENTS</a>
+</dt><dt><a HREF="#lbBU">COPYRIGHT, LICENSE AND WARRANTY</a>
+</dt><dt><a HREF="#lbBV">AUTHOR</a>
+</dt><dt><a HREF="#lbBW">BUGS</a>
+</dt></dl>

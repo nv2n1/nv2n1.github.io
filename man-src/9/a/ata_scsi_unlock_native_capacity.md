@@ -13,8 +13,7 @@ description: "ata_scsi_unlock_native_capacity – unlock native capacity"
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI device to adjust device capacity for</dd></dl>
+<dd>SCSI device to adjust device capacity for</dd></dl>
 <h2>Description</h2>
 <p>This function is called if a partition on <i>sdev</i> extends beyond the end of the device. It requests EH to unlock HPA. </p>
 <p> LOCKING: Defined by the SCSI layer. Might sleep.</p>

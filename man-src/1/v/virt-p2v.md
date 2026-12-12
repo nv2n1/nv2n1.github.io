@@ -229,21 +229,16 @@ description: "virt-p2v – Convert a physical machine to use KVM"
 <dd> Set the output storage. This is the same as the virt-v2v <i>-os</i> option. See &#8220;OPTIONS&#8221; in <i><a href="/docs/linux/man/1-virt-v2v/">virt-v2v</a></i>(1). </dd>
 <p> If not specified, the default is <i>/var/tmp</i> (on the conversion server).</p>
 <dt><code>p2v.pre=COMMAND</code></dt>
-<dd>
-</dd><dt><code>p2v.pre=&quot;</code><code>COMMAND ARG &#8230;&quot;</code></dt>
+<dt><code>p2v.pre=&quot;</code><code>COMMAND ARG &#8230;&quot;</code></dt>
 <dd> Select a pre-conversion command to run. Any command or script can be specified here. If the command contains spaces, you must quote the whole command with double quotes. The default is not to run any command.</dd>
 <dt><code>p2v.post=poweroff</code></dt>
-<dd>
-</dd><dt><code>p2v.post=reboot</code></dt>
-<dd>
-</dd><dt><code>p2v.post=COMMAND</code></dt>
-<dd>
-</dd><dt><code>p2v.post=&quot;</code><code>COMMAND ARG &#8230;&quot;</code></dt>
+<dt><code>p2v.post=reboot</code></dt>
+<dt><code>p2v.post=COMMAND</code></dt>
+<dt><code>p2v.post=&quot;</code><code>COMMAND ARG &#8230;&quot;</code></dt>
 <dd> Select a post-conversion command to run if conversion is successful. This can be any command or script. If the command contains spaces, you must quote the whole command with double quotes. </dd>
 <p> <i>If</i> virt-p2v is running as root, <i>and</i> the command line was set from <i>/proc/cmdline</i> (not <i>&#8211;cmdline</i>), then the default is to run the <i><a href="/docs/linux/man/8-poweroff/">poweroff</a></i>(8) command. Otherwise the default is not to run any command.</p>
 <dt><code>p2v.fail=COMMAND</code></dt>
-<dd>
-</dd><dt><code>p2v.fail=&quot;</code><code>COMMAND ARG &#8230;&quot;</code></dt>
+<dt><code>p2v.fail=&quot;</code><code>COMMAND ARG &#8230;&quot;</code></dt>
 <dd> Select a post-conversion command to run if conversion fails. Any command or script can be specified here. If the command contains spaces, you must quote the whole command with double quotes. The default is not to run any command.</dd>
 <dt><code>ip=dhcp</code></dt>
 <dd> Use DHCP for configuring the network interface (this is the default).</dd></dl>
@@ -293,23 +288,20 @@ description: "virt-p2v – Convert a physical machine to use KVM"
 <p> &#8220;ADDING AN SSH IDENTITY&#8221; in <i><a href="/docs/linux/man/1-virt-p2v-make-kickstart/">virt-p2v-make-kickstart</a></i>(1)</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help.</dd>
-<dt><code>&#8211;cmdline=CMDLINE</code></dt>
+<dt><code>--cmdline=CMDLINE</code></dt>
 <dd> This is used for debugging. Instead of parsing the kernel command line from <i>/proc/cmdline</i>, parse the string parameter <tt>&quot;CMDLINE&quot;</tt>.</dd>
-<dt><code>&#8211;colors</code></dt>
-<dd>
-</dd><dt><code>&#8211;colours</code></dt>
+<dt><code>--colors</code></dt>
+<dt><code>--colours</code></dt>
 <dd> Use ANSI colour sequences to colourize messages. This is the default when the output is a tty. If the output of the program is redirected to a file, ANSI colour sequences are disabled unless you use this option.</dd>
-<dt><code>&#8211;iso</code></dt>
+<dt><code>--iso</code></dt>
 <dd> This flag is passed to virt-p2v when it is launched inside the virt-p2v ISO environment, ie. when it is running on a real physical machine (and thus not when testing). It enables various dangerous features such as the Reboot button.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> In libguestfs ≥ 1.33.41, debugging is always enabled on the conversion server, and this option does nothing.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version number and exit.</dd></dl>
 <h2>HOW VIRT-P2V WORKS</h2>
 <p> <code>Note this section is not normative.</code> We may change how virt-p2v works at any time in the future. </p>

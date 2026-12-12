@@ -4,6 +4,7 @@ name: "routef"
 section: "8"
 letter: "r"
 url: "/docs/linux/man/8-routef/"
+description: "routel - list routes with pretty output format routef - flush routes"
 ---
 
 routel - list routes with pretty output format 

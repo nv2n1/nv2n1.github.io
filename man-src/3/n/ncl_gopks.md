@@ -4,6 +4,7 @@ name: "ncl_gopks"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gopks/"
+description: "GOPKS (Open GKS) - opens the GKS package"
 ---
 
 GOPKS (Open GKS) - opens the GKS package

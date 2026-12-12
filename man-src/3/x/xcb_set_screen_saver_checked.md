@@ -23,8 +23,7 @@ xcb_void_cookie_t xcb_set_screen_saver(xcb_connection_t *conn, int16_t timeout, 
 <dt><i>prefer_blanking</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_BLANKING_NOT_PREFERRED</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_BLANKING_PREFERRED</i></dt>
@@ -37,8 +36,7 @@ xcb_void_cookie_t xcb_set_screen_saver(xcb_connection_t *conn, int16_t timeout, 
 <dt><i>allow_exposures</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_EXPOSURES_NOT_ALLOWED</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_EXPOSURES_ALLOWED</i></dt>

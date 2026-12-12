@@ -16,27 +16,27 @@ description: "METACITY – minimal GTK2 Window Manager"
 <p> <code>metacity</code> is a minimal X window manager aimed at nontechnical users and is designed to integrate well with the GNOME desktop. <code>metacity</code> lacks some features that may be expected by traditional UNIX or other technical users; these users may want to investigate other available window managers for use with GNOME or standalone.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;display=DISPLAY</code></dt>
+<dt><code>--display=DISPLAY</code></dt>
 <dd> Connect to X display <i>DISPLAY</i>.</dd>
-<dt><code>&#8211;replace</code></dt>
+<dt><code>--replace</code></dt>
 <dd> a window manager which is running is replaced by <code>metacity</code>. Users are encouraged to change the GNOME window manager by running the new WM with the &#8211;replace or -replace option, and subsequently saving the session.</dd>
-<dt><code>&#8211;sm-client-id=ID</code></dt>
+<dt><code>--sm-client-id=ID</code></dt>
 <dd> Specify a session management <i>ID</i>.</dd>
-<dt><code>&#8211;sm-disable</code></dt>
+<dt><code>--sm-disable</code></dt>
 <dd> Disable the session management.</dd>
-<dt><code>&#8211;sm-save-file=FILENAME</code></dt>
+<dt><code>--sm-save-file=FILENAME</code></dt>
 <dd> Load a session from <i>FILENAME</i>.</dd>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd> Make X calls synchronous</dd>
-<dt><code>&#8211;composite</code></dt>
+<dt><code>--composite</code></dt>
 <dd> Turn compositing on</dd>
-<dt><code>&#8211;no-composite</code></dt>
+<dt><code>--no-composite</code></dt>
 <dd> Turn compositing off</dd>
-<dt><code>&#8211;no-force-fullscreen</code></dt>
+<dt><code>--no-force-fullscreen</code></dt>
 <dd> Don&#8217;t make fullscreen windows that are maximized and have no decorations</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the version number.</dd>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd> Show summary of options.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> <code>metacity</code> configuration can be found under <i>Preferences</i>-&gt;<i>Windows</i> and <i>Preferences</i>-&gt;<i>Keyboard Shortcuts</i> on the menu-panel. Advanced configuration can be achieved directly through gsettings.</p>

@@ -5,6 +5,7 @@ name: "po4a-normalize"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-po4a-normalize/"
+description: "po4a-normalize - normalize a documentation file by parsing it in po4a, and writing it back"
 ---
 
 po4a-normalize - normalize a documentation file by parsing it in po4a, and writing it back 

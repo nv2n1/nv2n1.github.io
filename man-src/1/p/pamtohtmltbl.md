@@ -25,7 +25,7 @@ description: "pamtohtmltbl – convert pnm/pam visual image to an HTML table"
 <p> Specify the color (<i>color</i>) as described for the argument of the <code>ppm_parsecolor()</code> library routine . </p>
 <dt><code>-verbose</code></dt>
 <dd> This option causes <code>pamtohtmltbl</code> to display messages about the conversion process.<br/>
-&nbsp;<wbr>&nbsp;<wbr></dd></dl>
+&nbsp;&nbsp;</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>pnm</code>(1) </p>
 <p> <code>pam</code>(1) </p>

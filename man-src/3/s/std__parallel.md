@@ -4,6 +4,7 @@ name: "std__parallel"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std__parallel/"
+description: "std::__parallel -"
 ---
 
 std::__parallel -

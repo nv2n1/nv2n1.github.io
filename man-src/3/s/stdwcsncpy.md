@@ -4,6 +4,7 @@ name: "stdwcsncpy"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdwcsncpy/"
+description: "std::wcsncpy - std::wcsncpy"
 ---
 
 std::wcsncpy - std::wcsncpy
@@ -53,13 +54,13 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;The contents of dest are: h i \0 \0 \0 f
+&nbsp;&nbsp;The contents of dest are: h i \0 \0 \0 f
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies one wide string to another 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies one wide string to another 
 wcscpy <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies a certain amount of wide characters between two non-overlapping arrays 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies a certain amount of wide characters between two non-overlapping arrays 
 wmemcpy <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies a certain amount of characters from one string to another 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies a certain amount of characters from one string to another 
 strncpy <i>(function)</i> 

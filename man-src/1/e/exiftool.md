@@ -185,7 +185,7 @@ description: "exiftool – Read and write meta information in files"
 <dt><code>-</code><i></i><i>TAG</i><i></i></dt>
 <dd> <p> Extract information for the specified tag (eg. <code>&quot;-CreateDate&quot;</code>). Multiple tags may be specified in a single command. A tag name is the handle by which a piece of information is referenced. See Image::ExifTool::TagNames for documentation on available tag names. A tag name may include leading group names separated by colons (eg. <code>&quot;-EXIF:CreateDate&quot;</code>, or <code>&quot;-Doc1:XMP:Creator&quot;</code>), and each group name may be prefixed by a digit to specify family number (eg. <code>&quot;-1IPTC:City&quot;</code>). Use the <code>-listg</code> option to list available group names by family. </p>
 <p> A special tag name of <code>&quot;All&quot;</code> may be used to indicate all meta information (ie. <code>-All</code>). This is particularly useful when a group name is specified to extract all information in a group (but beware that unless the <code>-a</code> option is also used, some tags in the group may be suppressed by same-named tags in other groups). The wildcard characters <code>&quot;?&quot;</code> and <code>&quot;*&quot;</code> may be used in a tag name to match any single character and zero or more characters respectively. <br/>
-&nbsp;<wbr>These may not be used in a group name, with the exception that a group name of <code>&quot;*&quot;</code> (or <code>&quot;All&quot;</code>) may be used to extract all instances of a tag (as if <code>-a</code> was used). Note that arguments containing wildcards must be quoted on the command line of most systems to prevent shell globbing. </p>
+&nbsp;These may not be used in a group name, with the exception that a group name of <code>&quot;*&quot;</code> (or <code>&quot;All&quot;</code>) may be used to extract all instances of a tag (as if <code>-a</code> was used). Note that arguments containing wildcards must be quoted on the command line of most systems to prevent shell globbing. </p>
 <p> A <code>&quot;#&quot;</code> may be appended to the tag name to disable the print conversion on a per-tag basis (see the <code>-n</code> option). This may also be used when writing or copying tags. </p>
 <p> If no tags are specified, all available information is extracted (as if <code>&quot;-All&quot;</code> had been specified). </p>
 <p> Note: Descriptions, not tag names, are shown by default when extracting information. Use the <code>-s</code> option to see the tag names instead. </p>
@@ -709,7 +709,7 @@ description: "exiftool – Read and write meta information in files"
 <p> <i>Utilities</i> </p>
 <dl>
 <dt><code>-restore_original</code></dt>
-<dd>  </dd>
+
 <dt><code>-delete_original</code>[!]</dt>
 <dd> <p> These utility options automate the maintenance of the <code>&quot;_original&quot;</code> files created by exiftool. They have no effect on files without an <code>&quot;_original&quot;</code> copy. The <code>-restore_original</code> option restores the specified files from their original copies by renaming the <code>&quot;_original&quot;</code> files to replace the edited versions. For example, the following command restores the originals of all JPG images in directory <code>&quot;DIR&quot;</code>: </p>
 <pre><code>    exiftool -restore_original -ext jpg DIR

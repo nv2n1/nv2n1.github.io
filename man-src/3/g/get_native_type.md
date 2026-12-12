@@ -38,8 +38,7 @@ description: "get_native_type — returns the native data type of a field in a d
 <h2>RETURN VALUE</h2>
 <p> Upon successful completion, <code>get_native_type</code>() returns the native data type of the field code specified. This will be one of the symbols:</p>
 <dl>
-<dt>
-</dt><dd> <code>GD_NULL</code>,~<code>GD_UINT8</code>,~<code>GD_INT8</code>,~<code>GD_UINT16</code>,~<code>GD_INT16</code>,~<code>GD_UINT32</code>, <code>GD_INT32</code>,~<code>GD_FLOAT32</code>,~<code>GD_FLOAT64</code>,~<code>GD_COMPLEX64</code>,~<code>GD_COMPLEX128</code>. The meanings of these symbols are explained in the <code><a href="/docs/linux/man/3-getdata/">getdata</a></code>(3) manual page. On error, it returns <code>GD_UNKNOWN</code> and sets the dirfile error to a non-zero error value. Possible error values are:</dd>
+<dd> <code>GD_NULL</code>,~<code>GD_UINT8</code>,~<code>GD_INT8</code>,~<code>GD_UINT16</code>,~<code>GD_INT16</code>,~<code>GD_UINT32</code>, <code>GD_INT32</code>,~<code>GD_FLOAT32</code>,~<code>GD_FLOAT64</code>,~<code>GD_COMPLEX64</code>,~<code>GD_COMPLEX128</code>. The meanings of these symbols are explained in the <code><a href="/docs/linux/man/3-getdata/">getdata</a></code>(3) manual page. On error, it returns <code>GD_UNKNOWN</code> and sets the dirfile error to a non-zero error value. Possible error values are:</dd>
 <dt><code>GD_E_BAD_CODE</code></dt>
 <dd> The field specified by <i>field_code</i> or one of the fields it uses as input was not found in the database.</dd>
 <dt><code>GD_E_BAD_DIRFILE</code></dt>

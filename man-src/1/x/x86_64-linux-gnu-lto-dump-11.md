@@ -11,21 +11,21 @@ description: "lto-dump – Tool for dumping LTO object files"
 <p> lto-dump &#8211; Tool for dumping LTO object files </p>
 <h2>SYNOPSIS</h2>
 <p> lto-dump [<code>-list</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-demangle</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-defined-only</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-print-value</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-name-sort</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-size-sort</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-reverse-sort</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-no-sort</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-symbol=</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-objects</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-type-stats</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-tree-stats</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-gimple-stats</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-dump-level=</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-dump-body=</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-help</code>]&nbsp;<i>lto-dump</i></p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-demangle</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-defined-only</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-print-value</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-name-sort</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-size-sort</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-reverse-sort</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-no-sort</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-symbol=</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-objects</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-type-stats</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-tree-stats</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-gimple-stats</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-dump-level=</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-dump-body=</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-help</code>]&nbsp;<i>lto-dump</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>lto-dump</code> is a tool you can use in conjunction with GCC to dump link time optimization object files.</p>
 <h2>OPTIONS</h2>

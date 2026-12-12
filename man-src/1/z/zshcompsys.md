@@ -14,8 +14,7 @@ description: "zshcompsys – zsh completion system"
 <p> The features are contextual, sensitive to the point at which completion is started. Many completions are already provided. For this reason, a user can perform a great many tasks without knowing any details beyond how to initialize the system, which is described below in INITIALIZATION. </p>
 <p> The context that decides what completion is to be performed may be</p>
 <dl>
-<dt>
-</dt><dd> &bull; an argument or option position: these describe the position on the command line at which completion is requested. For example `first argument to rmdir, the word being completed names a directory&#8217;; </dd>
+<dd> &bull; an argument or option position: these describe the position on the command line at which completion is requested. For example `first argument to rmdir, the word being completed names a directory&#8217;; </dd>
 <dt>&bull;</dt>
 <dd> a special context, denoting an element in the shell&#8217;s syntax. For example `a word in command position&#8217; or `an array subscript&#8217;. </dd>
 </dl>
@@ -27,8 +26,7 @@ description: "zshcompsys – zsh completion system"
 <p> When a completion is requested, a dispatcher function is called; see the description of <code>_main_complete</code> in the list of control functions below. This dispatcher decides which function should be called to produce the completions, and calls it. The result is passed to one or more <i>completers</i>, functions that implement individual completion strategies: simple completion, error correction, completion with error correction, menu selection, etc. </p>
 <p> More generally, the shell functions contained in the completion system are of two types:</p>
 <dl>
-<dt>
-</dt><dd> &bull; those beginning `<code>comp</code>&#8216; are to be called directly; there are only a few of these; </dd>
+<dd> &bull; those beginning `<code>comp</code>&#8216; are to be called directly; there are only a few of these; </dd>
 <dt>&bull;</dt>
 <dd> those beginning `<code>_</code>&#8216; are called by the completion code. The shell functions of this set, which implement completion behaviour and may be bound to keystrokes, are referred to as `widgets&#8217;. These proliferate as new completions are required. </dd>
 </dl>
@@ -54,26 +52,22 @@ description: "zshcompsys – zsh completion system"
 <p> When <code>compinit</code> is run, it searches all such files accessible via <code>fpath/FPATH</code> and reads the first line of each of them. This line should contain one of the tags described below. Files whose first line does not start with one of these tags are not considered to be part of the completion system and will not be treated specially. </p>
 <p> The tags are: </p>
 <dl>
-<dt>
-</dt><dd> <code>#compdef</code> <i>name</i> &#8230; [ <code>&#8211;</code>{<code>p</code>|<code>P</code>} <i>pattern</i> &#8230; [ <code>-N</code> <i>name</i> &#8230; ] ] The file will be made autoloadable and the function defined in it will be called when completing <i>name</i>s, each of which is either the name of a command whose arguments are to be completed or one of a number of special contexts in the form <code>&#8211;</code><i>context</i><code>&#8211;</code> described below.</dd>
+<dd> <code>#compdef</code> <i>name</i> &#8230; [ <code>--</code>{<code>p</code>|<code>P</code>} <i>pattern</i> &#8230; [ <code>-N</code> <i>name</i> &#8230; ] ] The file will be made autoloadable and the function defined in it will be called when completing <i>name</i>s, each of which is either the name of a command whose arguments are to be completed or one of a number of special contexts in the form <code>--</code><i>context</i><code>--</code> described below.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Each <i>name</i> may also be of the form `<i>cmd</i><code>=</code><i>service</i>&#8216;. When completing the command <i>cmd</i>, the function typically behaves as if the command (or special context) <i>service</i> was being completed instead. This provides a way of altering the behaviour of functions that can perform many different completions. It is implemented by setting the parameter <code>$service</code> when calling the function; the function may choose to interpret this how it wishes, and simpler functions will probably ignore it. </p>
 <p> If the <code>#compdef</code> line contains one of the options <code>-p</code> or <code>-P</code>, the words following are taken to be patterns. The function will be called when completion is attempted for a command or context that matches one of the patterns. The options <code>-p</code> and <code>-P</code> are used to specify patterns to be tried before or after other completions respectively. Hence <code>-P</code> may be used to specify default actions. </p>
 <p> The option <code>-N</code> is used after a list following <code>-p</code> or <code>-P</code>; it specifies that remaining words no longer define patterns. It is possible to toggle between the three options as many times as necessary.</dd></dl>
 <dt><code>#compdef -k</code> <i>style key-sequence</i> &#8230;</dt>
 <dd> This option creates a widget behaving like the builtin widget <i>style</i> and binds it to the given <i>key-sequence</i>s, if any. The <i>style</i> must be one of the builtin widgets that perform completion, namely <code>complete-word</code>, <code>delete-char-or-list</code>, <code>expand-or-complete</code>, <code>expand-or-complete-prefix</code>, <code>list-choices</code>, <code>menu-complete</code>, <code>menu-expand-or-complete</code>, or <code>reverse-menu-complete</code>. If the <code>zsh/complist</code> module is loaded (see <i><a href="/docs/linux/man/1-zshmodules/">zshmodules</a></i>(1)) the widget <code>menu-select</code> is also available.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> When one of the <i>key-sequence</i>s is typed, the function in the file will be invoked to generate the matches. Note that a key will not be re-bound if it already was (that is, was bound to something other than <code>undefined-key</code>). The widget created has the same name as the file and can be bound to any other keys using <code>bindkey</code> as usual.</dd></dl>
 <dt><code>#compdef -K</code> <i>widget-name</i> <i>style</i> <i>key-sequence</i> [ <i>name</i> <i>style</i> <i>seq</i> &#8230; ]</dt>
 <dd> This is similar to <code>-k</code> except that only one <i>key-sequence</i> argument may be given for each <i>widget-name</i> <i>style</i> pair. However, the entire set of three arguments may be repeated with a different set of arguments. Note in particular that the <i>widget-name</i> must be distinct in each set. If it does not begin with `<code>_</code>&#8216; this will be added. The <i>widget-name</i> should not clash with the name of any existing widget: names based on the name of the function are most useful. For example,</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>#compdef -K _foo_complete complete-word &quot;^X^C&quot; \ 
   _foo_list list-choices &quot;^X^D&quot;</code>
@@ -85,8 +79,7 @@ description: "zshcompsys – zsh completion system"
 <p> The <code>#</code> is part of the tag name and no white space is allowed after it. The <code>#compdef</code> tags use the <code>compdef</code> function described below; the main difference is that the name of the function is supplied implicitly. </p>
 <p> The special contexts for which completion functions can be defined are: </p>
 <dl>
-<dt>
-</dt><dd> <code>-array-value-</code> The right hand side of an array-assignment (`<i>name</i><code>=(</code><i>&#8230;</i><code>)</code>&#8216;)</dd>
+<dd> <code>-array-value-</code> The right hand side of an array-assignment (`<i>name</i><code>=(</code><i>&#8230;</i><code>)</code>&#8216;)</dd>
 <dt><code>-brace-parameter-</code></dt>
 <dd> The name of a parameter expansion within braces (`<code>${</code><i>&#8230;</i><code>}</code>&#8216;)</dd>
 <dt><code>-assign-parameter-</code></dt>
@@ -113,15 +106,14 @@ description: "zshcompsys – zsh completion system"
 <dd> After an initial tilde (`<code>~</code>&#8216;), but before the first slash in the word.</dd>
 <dt><code>-value-</code></dt>
 <dd> On the right hand side of an assignment.</dd></dl>
-<p> Default implementations are supplied for each of these contexts. In most cases the context <code>&#8211;</code><i>context</i><code>&#8211;</code> is implemented by a corresponding function <code>_</code><i>context</i>, for example the context `<code>-tilde-</code>&#8216; and the function `<code>_tilde</code>&#8216;). </p>
+<p> Default implementations are supplied for each of these contexts. In most cases the context <code>--</code><i>context</i><code>--</code> is implemented by a corresponding function <code>_</code><i>context</i>, for example the context `<code>-tilde-</code>&#8216; and the function `<code>_tilde</code>&#8216;). </p>
 <p> The contexts <code>-redirect-</code> and <code>-value-</code> allow extra context-specific information. (Internally, this is handled by the functions for each context calling the function <code>_dispatch</code>.) The extra information is added separated by commas. </p>
 <p> For the <code>-redirect-</code> context, the extra information is in the form `<code>-redirect-,</code><i>op</i><code>,</code><i>command</i>&#8216;, where <i>op</i> is the redirection operator and <i>command</i> is the name of the command on the line. If there is no command on the line yet, the <i>command</i> field will be empty. </p>
-<p> For the <code>-value-</code> context, the form is `<code>-value-,</code><i>name</i><code>,</code><i>command</i>&#8216;, where <i>name</i> is the name of the parameter on the left hand side of the assignment. In the case of elements of an associative array, for example `<code>assoc=(key &lt;TAB&gt;</code>&#8216;, <i>name</i> is expanded to `<i>name</i><code>&#8211;</code><i>key</i>&#8216;. In certain special contexts, such as completing after `<code>make CFLAGS=</code>&#8216;, the <i>command</i> part gives the name of the command, here <code>make</code>; otherwise it is empty. </p>
+<p> For the <code>-value-</code> context, the form is `<code>-value-,</code><i>name</i><code>,</code><i>command</i>&#8216;, where <i>name</i> is the name of the parameter on the left hand side of the assignment. In the case of elements of an associative array, for example `<code>assoc=(key &lt;TAB&gt;</code>&#8216;, <i>name</i> is expanded to `<i>name</i><code>--</code><i>key</i>&#8216;. In certain special contexts, such as completing after `<code>make CFLAGS=</code>&#8216;, the <i>command</i> part gives the name of the command, here <code>make</code>; otherwise it is empty. </p>
 <p> It is not necessary to define fully specific completions as the functions provided will try to generate completions by progressively replacing the elements with `<code>-default-</code>&#8216;. For example, when completing after `<code>foo=&lt;TAB&gt;</code>&#8216;, <code>_value</code> will try the names `<code>-value-,foo,</code>&#8216; (note the empty <i>command</i> part), `<code>-value-,foo,-default-</code>&#8216; and`<code>-value-,-default-,-default-</code>&#8216;, in that order, until it finds a function to handle the context. </p>
 <p> As an example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>compdef '_files -g &quot;*.log&quot;' '-redirect-,2&gt;,-default-'</code>
 </pre>
@@ -129,8 +121,7 @@ description: "zshcompsys – zsh completion system"
 <p> completes files matching `<code>*.log</code>&#8216; after `<code>2&gt; &lt;TAB&gt;</code>&#8216; for any command with no more specific handler defined. </p>
 <p> Also: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>compdef _foo -value-,-default-,-default-</code>
 </pre>
@@ -138,8 +129,7 @@ description: "zshcompsys – zsh completion system"
 <p> specifies that <code>_foo</code> provides completions for the values of parameters for which no special function has been defined. This is usually handled by the function <code>_value</code> itself. </p>
 <p> The same lookup rules are used when looking up styles (as described below); for example </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*:*:-redirect-,2&gt;,*:*' file-patterns '*.log'</code>
 </pre>
@@ -148,22 +138,16 @@ description: "zshcompsys – zsh completion system"
 <h3>Functions</h3>
 <p> The following function is defined by <code>compinit</code> and may be called directly. </p>
 <dl>
-<dt>
-</dt><dd> <code>compdef</code> [ <code>-ane</code> ] <i>function name</i> &#8230; [ <code>&#8211;</code>{<code>p</code>|<code>P</code>} <i>pattern</i> &#8230; [ <code>-N</code> <i>name</i> &#8230;]]</dd>
-<dt>
-</dt><dd> <code>compdef -d</code> <i>name</i> &#8230;</dd>
-<dt>
-</dt><dd> <code>compdef -k</code> [ <code>-an</code> ] <i>function style key-sequence</i> [ <i>key-sequence</i> &#8230; ]</dd>
-<dt>
-</dt><dd> <code>compdef -K</code> [ <code>-an</code> ] <i>function name style key-seq</i> [ <i>name style seq</i> &#8230; ] The first form defines the <i>function</i> to call for completion in the given contexts as described for the <code>#compdef</code> tag above.</dd>
+<dd> <code>compdef</code> [ <code>-ane</code> ] <i>function name</i> &#8230; [ <code>--</code>{<code>p</code>|<code>P</code>} <i>pattern</i> &#8230; [ <code>-N</code> <i>name</i> &#8230;]]</dd>
+<dd> <code>compdef -d</code> <i>name</i> &#8230;</dd>
+<dd> <code>compdef -k</code> [ <code>-an</code> ] <i>function style key-sequence</i> [ <i>key-sequence</i> &#8230; ]</dd>
+<dd> <code>compdef -K</code> [ <code>-an</code> ] <i>function name style key-seq</i> [ <i>name style seq</i> &#8230; ] The first form defines the <i>function</i> to call for completion in the given contexts as described for the <code>#compdef</code> tag above.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Alternatively, all the arguments may have the form `<i>cmd</i><code>=</code><i>service</i>&#8216;. Here <i>service</i> should already have been defined by `<i>cmd1</i><code>=</code><i>service</i>&#8216; lines in <code>#compdef</code> files, as described above. The argument for <i>cmd</i> will be completed in the same way as <i>service</i>. </p>
 <p> The <i>function</i> argument may alternatively be a string containing almost any shell code. If the string contains an equal sign, the above will take precedence. The option <code>-e</code> may be used to specify the first argument is to be evaluated as shell code even if it contains an equal sign. The string will be executed using the <code>eval</code> builtin command to generate completions. This provides a way of avoiding having to define a new completion function. For example, to complete files ending in `<code>.h</code>&#8216; as arguments to the command <code>foo</code>: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>compdef '_files -g &quot;*.h&quot;' foo</code>
 </pre>
@@ -178,14 +162,13 @@ description: "zshcompsys – zsh completion system"
 </dl>
 <p> The function <code>compdef</code> can be used to associate existing completion functions with new commands. For example, </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>compdef _pids foo</code>
 </pre>
 </dd></dl>
 <p> uses the function <code>_pids</code> to complete process IDs for the command <code>foo</code>. </p>
-<p> Note also the <code>_gnu_generic</code> function described below, which can be used to complete options for commands that understand the `<code>&#8211;</code><code>-help</code>&#8216; option. </p>
+<p> Note also the <code>_gnu_generic</code> function described below, which can be used to complete options for commands that understand the `<code>--</code><code>-help</code>&#8216; option. </p>
 <h2>COMPLETION SYSTEM CONFIGURATION</h2>
 <p> This section gives a short overview of how the completion system works, and then more detail on how users can configure how and when matches are generated. </p>
 <h3>Overview</h3>
@@ -195,31 +178,28 @@ description: "zshcompsys – zsh completion system"
 <p> The next few paragraphs explain how a context is composed within the completion function suite. Following that is discussion of how <i>styles</i> are defined. Styles determine such things as how the matches are generated, similarly to shell options but with much more control. They are defined with the <code>zstyle</code> builtin command (see <i><a href="/docs/linux/man/1-zshmodules/">zshmodules</a></i>(1)). </p>
 <p> The context string always consists of a fixed set of fields, separated by colons and with a leading colon before the first. Fields which are not yet known are left empty, but the surrounding colons appear anyway. The fields are always in the order <code>:completion:</code><i>function</i><code>:</code><i>completer</i><code>:</code><i>command</i><code>:</code><i>argument</i><code>:</code><i>tag</i>. These have the following meaning: </p>
 <dl>
-<dt>
-</dt><dd> &bull; The literal string <code>completion</code>, saying that this style is used by the completion system. This distinguishes the context from those used by, for example, zle widgets and ZFTP functions. </dd>
+<dd> &bull; The literal string <code>completion</code>, saying that this style is used by the completion system. This distinguishes the context from those used by, for example, zle widgets and ZFTP functions. </dd>
 <dt>&bull;</dt>
 <dd> The <i>function</i>, if completion is called from a named widget rather than through the normal completion system. Typically this is blank, but it is set by special widgets such as <code>predict-on</code> and the various functions in the <code>Widget</code> directory of the distribution to the name of that function, often in an abbreviated form. </dd>
 <dt>&bull;</dt>
 <dd> The <i>completer</i> currently active, the name of the function without the leading underscore and with other underscores converted to hyphens. A `completer&#8217; is in overall control of how completion is to be performed; `<code>complete</code>&#8216; is the simplest, but other completers exist to perform related tasks such as correction, or to modify the behaviour of a later completer. See the section `Control Functions&#8217; below for more information. </dd>
 <dt>&bull;</dt>
-<dd> The <i>command</i> or a special <code>&#8211;</code><i>context</i><code>&#8211;</code>, just at it appears following the <code>#compdef</code> tag or the <code>compdef</code> function. Completion functions for commands that have sub-commands usually modify this field to contain the name of the command followed by a minus sign and the sub-command. For example, the completion function for the <code>cvs</code> command sets this field to <code>cvs-add</code> when completing arguments to the <code>add</code> subcommand. </dd>
+<dd> The <i>command</i> or a special <code>--</code><i>context</i><code>--</code>, just at it appears following the <code>#compdef</code> tag or the <code>compdef</code> function. Completion functions for commands that have sub-commands usually modify this field to contain the name of the command followed by a minus sign and the sub-command. For example, the completion function for the <code>cvs</code> command sets this field to <code>cvs-add</code> when completing arguments to the <code>add</code> subcommand. </dd>
 <dt>&bull;</dt>
-<dd> The <i>argument</i>; this indicates which command line or option argument we are completing. For command arguments this generally takes the form <code>argument-</code><i>n</i>, where <i>n</i> is the number of the argument, and for arguments to options the form <code>option-</code><i>opt</i><code>&#8211;</code><i>n</i> where <i>n</i> is the number of the argument to option <i>opt</i>. However, this is only the case if the command line is parsed with standard UNIX-style options and arguments, so many completions do not set this. </dd>
+<dd> The <i>argument</i>; this indicates which command line or option argument we are completing. For command arguments this generally takes the form <code>argument-</code><i>n</i>, where <i>n</i> is the number of the argument, and for arguments to options the form <code>option-</code><i>opt</i><code>--</code><i>n</i> where <i>n</i> is the number of the argument to option <i>opt</i>. However, this is only the case if the command line is parsed with standard UNIX-style options and arguments, so many completions do not set this. </dd>
 <dt>&bull;</dt>
 <dd> The <i>tag</i>. As described previously, tags are used to discriminate between the types of matches a completion function can generate in a certain context. Any completion function may use any tag name it likes, but a list of the more common ones is given below. </dd>
 </dl>
 <p> The context is gradually put together as the functions are executed, starting with the main entry point, which adds <code>:completion:</code> and the <i>function</i> element if necessary. The completer then adds the <i>completer</i> element. The contextual completion adds the <i>command</i> and <i>argument</i> options. Finally, the <i>tag</i> is added when the types of completion are known. For example, the context name </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>:completion::complete:dvips:option-o-1:files</code>
 </pre>
 </dd></dl>
 <p> says that normal completion was attempted as the first argument to the option <code>-o</code> of the command <code>dvips</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>dvips -o ...</code>
 </pre>
@@ -230,8 +210,7 @@ description: "zshcompsys – zsh completion system"
 <p> When looking up styles the completion system uses full context names, including the tag. Looking up the value of a style therefore consists of two things: the context, which is matched to the most specific (best fitting) style pattern, and the name of the style itself, which must be matched exactly. The following examples demonstrate that style patterns may be loosely defined for styles that apply broadly, or as tightly defined as desired for styles that apply in narrower circumstances. </p>
 <p> For example, many completion functions can generate matches in a simple and a verbose form and use the <code>verbose</code> style to decide which form should be used. To make all such functions use the verbose form, put </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*' verbose yes</code>
 </pre>
@@ -240,24 +219,21 @@ description: "zshcompsys – zsh completion system"
 <p> Many such general purpose styles can be configured simply by using the <code>compinstall</code> function. </p>
 <p> A more specific example of the use of the <code>verbose</code> style is by the completion for the <code>kill</code> builtin. If the style is set, the builtin lists full job texts and process command lines; otherwise it shows the bare job numbers and PIDs. To turn the style off for this use only: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*:*:kill:*:*' verbose no</code>
 </pre>
 </dd></dl>
 <p> For even more control, the style can use one of the tags `<code>jobs</code>&#8216; or `<code>processes</code>&#8216;. To turn off verbose display only for jobs: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*:*:kill:*:jobs' verbose no</code>
 </pre>
 </dd></dl>
 <p> The <code>-e</code> option to <code>zstyle</code> even allows completion function code to appear as the argument to a style; this requires some understanding of the internals of completion functions (see see <i><a href="/docs/linux/man/1-zshcompwid/">zshcompwid</a></i>(1))). For example, </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle -e ':completion:*' hosts 'reply=($myhosts)'</code>
 </pre>
@@ -269,8 +245,7 @@ description: "zshcompsys – zsh completion system"
 <h3>Standard Tags</h3>
 <p> Some of the following are only used when looking up particular styles and do not refer to a type of match. </p>
 <dl>
-<dt>
-</dt><dd> <code>accounts</code> used to look up the <code>users-hosts</code> style</dd>
+<dd> <code>accounts</code> used to look up the <code>users-hosts</code> style</dd>
 <dt><code>all-expansions</code></dt>
 <dd> used by the <code>_expand</code> completer when adding the single string containing all possible expansions</dd>
 <dt><code>all-files</code></dt>
@@ -445,49 +420,42 @@ description: "zshcompsys – zsh completion system"
 <p> Note that the values of several of these styles represent boolean values. Any of the strings `<code>true</code>&#8216;, `<code>on</code>&#8216;, `<code>yes</code>&#8216;, and `<code>1</code>&#8216; can be used for the value `true&#8217; and any of the strings `<code>false</code>&#8216;, `<code>off</code>&#8216;, `<code>no</code>&#8216;, and `<code>0</code>&#8216; for the value `false&#8217;. The behavior for any other value is undefined except where explicitly mentioned. The default value may be either `true&#8217; or `false&#8217; if the style is not set. </p>
 <p> Some of these styles are tested first for every possible tag corresponding to a type of match, and if no style was found, for the <code>default</code> tag. The most notable styles of this type are <code>menu</code>, <code>list-colors</code> and styles controlling completion listing such as <code>list-packed</code> and <code>last-prompt</code>. When tested for the <code>default</code> tag, only the <i>function</i> field of the context will be set so that a style using the <code>default</code> tag will normally be defined along the lines of: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*:default' menu ...</code>
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>accept-exact</code> This is tested for the <code>default</code> tag in addition to the tags valid for the current context. If it is set to `true&#8217; and any of the trial matches is the same as the string on the command line, this match will immediately be accepted (even if it would otherwise be considered ambiguous).</dd>
+<dd> <code>accept-exact</code> This is tested for the <code>default</code> tag in addition to the tags valid for the current context. If it is set to `true&#8217; and any of the trial matches is the same as the string on the command line, this match will immediately be accepted (even if it would otherwise be considered ambiguous).</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> When completing pathnames (where the tag used is `<code>paths</code>&#8216;) this style accepts any number of patterns as the value in addition to the boolean values. Pathnames matching one of these patterns will be accepted immediately even if the command line contains some more partially typed pathname components and these match no file under the directory accepted. </p>
 <p> This style is also used by the <code>_expand</code> completer to decide if words beginning with a tilde or parameter expansion should be expanded. For example, if there are parameters <code>foo</code> and <code>foobar</code>, the string `<code>$foo</code>&#8216; will only be expanded if <code>accept-exact</code> is set to `true&#8217;; otherwise the completion system will be allowed to complete <code>$foo</code> to <code>$foobar</code>. If the style is set to `<code>continue</code>&#8216;, <code>_expand</code> will add the expansion as a match and the completion system will also be allowed to continue.</dd></dl>
 <dt><code>accept-exact-dirs</code></dt>
 <dd> This is used by filename completion. Unlike <code>accept-exact</code> it is a boolean. By default, filename completion examines all components of a path to see if there are completions of that component, even if the component matches an existing directory. For example, when completion after <code>/usr/bin/</code>, the function examines possible completions to <code>/usr</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> When this style is `true&#8217;, any prefix of a path that matches an existing directory is accepted without any attempt to complete it further. Hence, in the given example, the path <code>/usr/bin/</code> is accepted immediately and completion tried in that directory. </p>
 <p> This style is also useful when completing after directories that magically appear when referenced, such as ZFS <code>.zfs</code> directories or NetApp <code>.snapshot</code> directories. When the style is set the shell does not check for the existence of the directory within the parent directory. </p>
 <p> If you wish to inhibit this behaviour entirely, set the <code>path-completion</code> style (see below) to `false&#8217;.</dd></dl>
 <dt><code>add-space</code></dt>
 <dd> This style is used by the <code>_expand</code> completer. If it is `true&#8217; (the default), a space will be inserted after all words resulting from the expansion, or a slash in the case of directory names. If the value is `<code>file</code>&#8216;, the completer will only add a space to names of existing files. Either a boolean `true&#8217; or the value `<code>file</code>&#8216; may be combined with `<code>subst</code>&#8216;, in which case the completer will not add a space to words generated from the expansion of a substitution of the form `<code>$(</code><i>&#8230;</i><code>)</code>&#8216; or `<code>${</code><i>&#8230;</i><code>}</code>&#8216;.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <code>_prefix</code> completer uses this style as a simple boolean value to decide if a space should be inserted before the suffix.</dd></dl>
 <dt><code>ambiguous</code></dt>
 <dd> This applies when completing non-final components of filename paths, in other words those with a trailing slash. If it is set, the cursor is left after the first ambiguous component, even if menu completion is in use. The style is always tested with the <code>paths</code> tag.</dd>
 <dt><code>assign-list</code></dt>
 <dd> When completing after an equals sign that is being treated as an assignment, the completion system normally completes only one filename. In some cases the value may be a list of filenames separated by colons, as with <code>PATH</code> and similar parameters. This style can be set to a list of patterns matching the names of such parameters.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default is to complete lists when the word on the line already contains a colon.</dd></dl>
 <dt><code>auto-description</code></dt>
 <dd> If set, this style&#8217;s value will be used as the description for options that are not described by the completion functions, but that have exactly one argument. The sequence `<code>%d</code>&#8216; in the value will be replaced by the description for this argument. Depending on personal preferences, it may be useful to set this style to something like `<code>specify: %d</code>&#8216;. Note that this may not work for some commands.</dd>
 <dt><code>avoid-completer</code></dt>
 <dd> This is used by the <code>_all_matches</code> completer to decide if the string consisting of all matches should be added to the list currently being generated. Its value is a list of names of completers. If any of these is the name of the completer that generated the matches in this completion, the string will not be added.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default value for this style is `<code>_expand _old_list _correct _approximate</code>&#8216;, i.e. it contains the completers for which a string with all matches will almost never be wanted.</dd></dl>
 <dt><code>cache-path</code></dt>
 <dd> This style defines the path where any cache files containing dumped completion data are stored. It defaults to `<code>$ZDOTDIR/.zcompcache</code>&#8216;, or `<code>$HOME/.zcompcache</code>&#8216; if <code>$ZDOTDIR</code> is not defined. The completion cache will not be used unless the <code>use-cache</code> style is set.</dd>
@@ -498,8 +466,7 @@ description: "zshcompsys – zsh completion system"
 <dt><code>command</code></dt>
 <dd> In many places, completion functions need to call external commands to generate the list of completions. This style can be used to override the command that is called in some such cases. The elements of the value are joined with spaces to form a command line to execute. The value can also start with a hyphen, in which case the usual command will be added to the end; this is most useful for putting `<code>builtin</code>&#8216; or `<code>command</code>&#8216; in front to make sure the appropriate version of a command is called, for example to avoid calling a shell function with the same name as an external command.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> As an example, the completion function for process IDs uses this style with the <code>processes</code> tag to generate the IDs to complete and the list of processes to display (if the <code>verbose</code> style is `true&#8217;). The list produced by the command should look like the output of the <code>ps</code> command. The first line is not displayed, but is searched for the string `<code>PID</code>&#8216; (or `<code>pid</code>&#8216;) to find the position of the process IDs in the following lines. If the line does not contain `<code>PID</code>&#8216;, the first numbers in each of the other lines are taken as the process IDs to complete. </p>
 <p> Note that the completion function generally has to call the specified command for each attempt to generate the completion list. Hence care should be taken to specify only commands that take a short time to run, and in particular to avoid any that may never terminate.</dd></dl>
 <dt><code>command-path</code></dt>
@@ -509,16 +476,14 @@ description: "zshcompsys – zsh completion system"
 <dt><code>complete</code></dt>
 <dd> This is used by the <code>_expand_alias</code> function when invoked as a bindable command. If set to `true&#8217; and the word on the command line is not the name of an alias, matching alias names will be completed.</dd>
 <dt><code>complete-options</code></dt>
-<dd> This is used by the completer for <code>cd</code>, <code>chdir</code> and <code>pushd</code>. For these commands a <code>&#8211;</code> is used to introduce a directory stack entry and completion of these is far more common than completing options. Hence unless the value of this style is `true&#8217; options will not be completed, even after an initial <code>&#8211;</code>. If it is `true&#8217;, options will be completed after an initial <code>&#8211;</code> unless there is a preceding <code>&#8211;</code><code>&#8211;</code> on the command line.</dd>
+<dd> This is used by the completer for <code>cd</code>, <code>chdir</code> and <code>pushd</code>. For these commands a <code>--</code> is used to introduce a directory stack entry and completion of these is far more common than completing options. Hence unless the value of this style is `true&#8217; options will not be completed, even after an initial <code>--</code>. If it is `true&#8217;, options will be completed after an initial <code>--</code> unless there is a preceding <code>--</code><code>--</code> on the command line.</dd>
 <dt><code>completer</code></dt>
 <dd> The strings given as the value of this style provide the names of the completer functions to use. The available completer functions are described in the section `Control Functions&#8217; below.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Each string may be either the name of a completer function or a string of the form `<i>function</i><code>:</code><i>name</i>&#8216;. In the first case the <i>completer</i> field of the context will contain the name of the completer without the leading underscore and with all other underscores replaced by hyphens. In the second case the <i>function</i> is the name of the completer to call, but the context will contain the user-defined <i>name</i> in the <i>completer</i> field of the context. If the <i>name</i> starts with a hyphen, the string for the context will be build from the name of the completer function as in the first case with the <i>name</i> appended to it. For example: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*' completer _complete _complete:-foo</code>
 </pre>
@@ -528,7 +493,7 @@ description: "zshcompsys – zsh completion system"
 <dt><code>condition</code></dt>
 <dd> This style is used by the <code>_list</code> completer function to decide if insertion of matches should be delayed unconditionally. The default is `true&#8217;.</dd>
 <dt><code>delimiters</code></dt>
-<dd> This style is used when adding a delimiter for use with history modifiers or glob qualifiers that have delimited arguments. It is an array of preferred delimiters to add. Non-special characters are preferred as the completion system may otherwise become confused. The default list is <code>:</code>, <code>+</code>, <code>/</code>, <code>&#8211;</code>, <code>%</code>. The list may be empty to force a delimiter to be typed.</dd>
+<dd> This style is used when adding a delimiter for use with history modifiers or glob qualifiers that have delimited arguments. It is an array of preferred delimiters to add. Non-special characters are preferred as the completion system may otherwise become confused. The default list is <code>:</code>, <code>+</code>, <code>/</code>, <code>--</code>, <code>%</code>. The list may be empty to force a delimiter to be typed.</dd>
 <dt><code>disabled</code></dt>
 <dd> If this is set to `true&#8217;, the <code>_expand_alias</code> completer and bindable command will try to expand disabled aliases, too. The default is `false&#8217;.</dd>
 <dt><code>domains</code></dt>
@@ -536,8 +501,7 @@ description: "zshcompsys – zsh completion system"
 <dt><code>environ</code></dt>
 <dd> The environ style is used when completing for `<code>sudo</code>&#8216;. It is set to an array of `<i>VAR</i><code>=</code><i>value</i>&#8216; assignments to be exported into the local environment before the completion for the target command is invoked.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*:sudo::' environ \ 
   PATH=&quot;/sbin:/usr/sbin:$PATH&quot; HOME=&quot;/root&quot;</code>
@@ -546,25 +510,21 @@ description: "zshcompsys – zsh completion system"
 <dt><code>expand</code></dt>
 <dd> This style is used when completing strings consisting of multiple parts, such as path names.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If one of its values is the string `<code>prefix</code>&#8216;, the partially typed word from the line will be expanded as far as possible even if trailing parts cannot be completed. </p>
 <p> If one of its values is the string `<code>suffix</code>&#8216;, matching names for components after the first ambiguous one will also be added. This means that the resulting string is the longest unambiguous string possible. However, menu completion can be used to cycle through all matches.</dd></dl>
 <dt><code>fake</code></dt>
 <dd> This style may be set for any completion context. It specifies additional strings that will always be completed in that context. The form of each string is `<i>value</i><code>:</code><i>description</i>&#8216;; the colon and description may be omitted, but any literal colons in <i>value</i> must be quoted with a backslash. Any <i>description</i> provided is shown alongside the value in completion listings.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> It is important to use a sufficiently restrictive context when specifying fake strings. Note that the styles <code>fake-files</code> and <code>fake-parameters</code> provide additional features when completing files or parameters.</dd></dl>
 <dt><code>fake-always</code></dt>
 <dd> This works identically to the <code>fake</code> style except that the <code>ignored-patterns</code> style is not applied to it. This makes it possible to override a set of matches completely by setting the ignored patterns to `<code>*</code>&#8216;.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The following shows a way of supplementing any tag with arbitrary data, but having it behave for display purposes like a separate tag. In this example we use the features of the <code>tag-order</code> style to divide the <code>named-directories</code> tag into two when performing completion with the standard completer <code>complete</code> for arguments of <code>cd</code>. The tag <code>named-directories-normal</code> behaves as normal, but the tag <code>named-directories-mine</code> contains a fixed set of directories. This has the effect of adding the match group `<code>extra directories</code>&#8216; with the given completions. </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion::complete:cd:*' tag-order \ 
   'named-directories:-mine:extra\ directories
@@ -579,8 +539,7 @@ zstyle ':completion::complete:cd:*:named-directories-mine' \
 <dt><code>fake-files</code></dt>
 <dd> This style is used when completing files and looked up without a tag. Its values are of the form `<i>dir</i><code>:</code><i>names&#8230;</i>&#8216;. This will add the <i>names</i> (strings separated by spaces) as possible matches when completing in the directory <i>dir</i>, even if no such files really exist. The dir may be a pattern; pattern characters or colons in <i>dir</i> should be quoted with a backslash to be treated literally.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This can be useful on systems that support special file systems whose top-level pathnames can not be listed or generated with glob patterns (but see <code>accept-exact-dirs</code> for a more general way of dealing with this problem). It can also be used for directories for which one does not have read permission. </p>
 <p> The pattern form can be used to add a certain `magic&#8217; entry to all directories on a particular file system.</dd></dl>
 <dt><code>fake-parameters</code></dt>
@@ -589,8 +548,7 @@ zstyle ':completion::complete:cd:*:named-directories-mine' \
 <dd> This style controls whether files completed using the standard builtin mechanism are to be listed with a long list similar to <code>ls -l</code>. Note that this feature uses the shell module <code>zsh/stat</code> for file information; this loads the builtin <code>stat</code> which will replace any external <code>stat</code> executable. To avoid this the following code can be included in an initialization file:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zmodload -i zsh/stat
 disable stat</code>
@@ -599,16 +557,14 @@ disable stat</code>
 <p> The style may either be set to a `true&#8217; value (or `<code>all</code>&#8216;), or one of the values `<code>insert</code>&#8216; or `<code>list</code>&#8216;, indicating that files are to be listed in long format in all circumstances, or when attempting to insert a file name, or when listing file names without attempting to insert one. </p>
 <p> More generally, the value may be an array of any of the above values, optionally followed by <code>=</code><i>num</i>. If <i>num</i> is present it gives the maximum number of matches for which long listing style will be used. For example, </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*' file-list list=20 insert=10</code>
 </pre>
 </dd></dl>
 <p> specifies that long format will be used when listing up to 20 files or inserting a file with up to 10 matches (assuming a listing is to be shown at all, for example on an ambiguous completion), else short format will be used. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle -e ':completion:*' file-list \ 
        '(( ${+NUMERIC} )) &amp;&amp; reply=(true)'</code>
@@ -618,16 +574,14 @@ disable stat</code>
 <dt><code>file-patterns</code></dt>
 <dd> This is used by the standard function for completing filenames, <code>_files</code>. If the style is unset up to three tags are offered, `<code>globbed-files</code>&#8216;,`<code>directories</code>&#8216; and `<code>all-files</code>&#8216;, depending on the types of files expected by the caller of <code>_files</code>. The first two (`<code>globbed-files</code>&#8216; and `<code>directories</code>&#8216;) are normally offered together to make it easier to complete files in sub-directories.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <code>file-patterns</code> style provides alternatives to the default tags, which are not used. Its value consists of elements of the form `<i>pattern</i><code>:</code><i>tag</i>&#8216;; each string may contain any number of such specifications separated by spaces. </p>
 <p> The <i>pattern</i> is a pattern that is to be used to generate filenames. Any occurrence of the sequence `<code>%p</code>&#8216; is replaced by any pattern(s) passed by the function calling <code>_files</code>. Colons in the pattern must be preceded by a backslash to make them distinguishable from the colon before the <i>tag</i>. If more than one pattern is needed, the patterns can be given inside braces, separated by commas. </p>
 <p> The <i>tag</i>s of all strings in the value will be offered by <code>_files</code> and used when looking up other styles. Any <i>tag</i>s in the same word will be offered at the same time and before later words. If no `<code>:</code><i>tag</i>&#8216; is given the `<code>files</code>&#8216; tag will be used. </p>
 <p> The <i>tag</i> may also be followed by an optional second colon and a description, which will be used for the `<code>%d</code>&#8216; in the value of the <code>format</code> style (if that is set) instead of the default description supplied by the completion function. If the description given here contains itself a `<code>%d</code>&#8216;, that is replaced with the description supplied by the completion function. </p>
 <p> For example, to make the <code>rm</code> command first complete only names of object files and then the names of all files if there is no matching object file: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*:*:rm:*:*' file-patterns \ 
     '*.o:object-files' '%p:all-files'</code>
@@ -635,8 +589,7 @@ disable stat</code>
 </dd></dl>
 <p> To alter the default behaviour of file completion &#8212; offer files matching a pattern and directories on the first attempt, then all files &#8212; to offer only matching files on the first attempt, then directories, and finally all files: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*' file-patterns \ 
     '%p:globbed-files' '*(-/):directories' '*:all-files'</code>
@@ -653,14 +606,12 @@ disable stat</code>
 <dt><code>force-list</code></dt>
 <dd> This forces a list of completions to be shown at any point where listing is done, even in cases where the list would usually be suppressed. For example, normally the list is only shown if there are at least two different matches. By setting this style to `<code>always</code>&#8216;, the list will always be shown, even if there is only a single match that will immediately be accepted. The style may also be set to a number. In this case the list will be shown if there are at least that many matches, even if they would all insert the same string.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This style is tested for the default tag as well as for each tag valid for the current completion. Hence the listing can be forced only for certain types of match.</dd></dl>
 <dt><code>format</code></dt>
 <dd> If this is set for the <code>descriptions</code> tag, its value is used as a string to display above matches in completion lists. The sequence `<code>%d</code>&#8216; in this string will be replaced with a short description of what these matches are. This string may also contain the output attribute sequences understood by <code>compadd -X</code> (see <i><a href="/docs/linux/man/1-zshcompwid/">zshcompwid</a></i>(1)).</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The style is tested with each tag valid for the current completion before it is tested for the <code>descriptions</code> tag. Hence different format strings can be defined for different types of match. </p>
 <p> Note also that some completer functions define additional `<code>%</code>&#8216;-sequences. These are described for the completer functions that make use of them. </p>
 <p> Some completion functions display messages that may be customised by setting this style for the <code>messages</code> tag. Here, the `<code>%d</code>&#8216; is replaced with a message given by the completion function. </p>
@@ -674,8 +625,7 @@ disable stat</code>
 <dd> The completion system can group different types of matches, which appear in separate lists. This style can be used to give the names of groups for particular tags. For example, in command position the completion system generates names of builtin and external commands, names of aliases, shell functions and parameters and reserved words as possible completions. To have the external commands and shell functions listed separately:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*:*:-command-:*:commands' \ 
        group-name commands
@@ -686,8 +636,7 @@ zstyle ':completion:*:*:-command-:*:functions' \
 <p> As a consequence, any match with the same tag will be displayed in the same group. </p>
 <p> If the name given is the empty string the name of the tag for the matches will be used as the name of the group. So, to have all different types of matches displayed separately, one can just set: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*' group-name ''</code>
 </pre>
@@ -696,12 +645,10 @@ zstyle ':completion:*:*:-command-:*:functions' \
 <dt><code>group-order</code></dt>
 <dd> This style is additional to the <code>group-name</code> style to specify the order for display of the groups defined by that style (compare <code>tag-order</code>, which determines which completions appear at all). The groups named are shown in the given order; any other groups are shown in the order defined by the completion function.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example, to have names of builtin commands, shell functions and external commands appear in that order when completing in command position: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*:*:-command-:*:*' group-order \ 
        builtins functions commands</code>
@@ -713,8 +660,7 @@ zstyle ':completion:*:*:-command-:*:functions' \
 <dt><code>hidden</code></dt>
 <dd> If this is set to `true&#8217;, matches for the given context will not be listed, although any description for the matches set with the <code>format</code> style will be shown. If it is set to `<code>all</code>&#8216;, not even the description will be displayed.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that the matches will still be completed; they are just not shown in the list. To avoid having matches considered as possible completions at all, the <code>tag-order</code> style can be modified as described below.</dd></dl>
 <dt><code>hosts</code></dt>
 <dd> A list of names of hosts that should be completed. If this is not set, hostnames are taken from the file `<code>/etc/hosts</code>&#8216;.</dd>
@@ -723,22 +669,19 @@ zstyle ':completion:*:*:-command-:*:functions' \
 <dt><code>ignore-line</code></dt>
 <dd> This is tested for each tag valid for the current completion. If it is set to `true&#8217;, none of the words that are already on the line will be considered as possible completions. If it is set to `<code>current</code>&#8216;, the word the cursor is on will not be considered as a possible completion. The value `<code>current-shown</code>&#8216; is similar but only applies if the list of completions is currently shown on the screen. Finally, if the style is set to `<code>other</code>&#8216;, all words on the line except for the current one will be excluded from the possible completions.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The values `<code>current</code>&#8216; and `<code>current-shown</code>&#8216; are a bit like the opposite of the <code>accept-exact</code> style: only strings with missing characters will be completed. </p>
 <p> Note that you almost certainly don&#8217;t want to set this to `true&#8217; or `<code>other</code>&#8216; for a general context such as `<code>:completion:*</code>&#8216;. This is because it would disallow completion of, for example, options multiple times even if the command in question accepts the option more than once.</dd></dl>
 <dt><code>ignore-parents</code></dt>
 <dd> The style is tested without a tag by the function completing pathnames in order to determine whether to ignore the names of directories already mentioned in the current word, or the name of the current working directory. The value must include one or both of the following strings:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>parent</code> The name of any directory whose path is already contained in the word on the line is ignored. For example, when completing after <code>foo/../</code>, the directory <code>foo</code> will not be considered a valid completion.</dd>
+<dd> <code>parent</code> The name of any directory whose path is already contained in the word on the line is ignored. For example, when completing after <code>foo/../</code>, the directory <code>foo</code> will not be considered a valid completion.</dd>
 <dt><code>pwd</code></dt>
 <dd> The name of the current working directory will not be completed; hence, for example, completion after <code>../</code> will not use the name of the current directory.</dd></dl>
 <p> In addition, the value may include one or both of: </p>
 <dl>
-<dt>
-</dt><dd> <code>..</code> Ignore the specified directories only when the word on the line contains the substring `<code>../</code>&#8216;.</dd>
+<dd> <code>..</code> Ignore the specified directories only when the word on the line contains the substring `<code>../</code>&#8216;.</dd>
 <dt><code>directory</code></dt>
 <dd> Ignore the specified directories only when names of directories are completed, not when completing names of files.</dd></dl>
 <p> Excluded values act in a similar fashion to values of the <code>ignored-patterns</code> style, so they can be restored to consideration by the <code>_ignored</code> completer.</dl>
@@ -747,29 +690,25 @@ zstyle ':completion:*:*:-command-:*:functions' \
 <dt><code>ignored-patterns</code></dt>
 <dd> A list of patterns; any trial completion matching one of the patterns will be excluded from consideration. The <code>_ignored</code> completer can appear in the list of completers to restore the ignored matches. This is a more configurable version of the shell parameter <code>$fignore</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that the <code>EXTENDED_GLOB</code> option is set during the execution of completion functions, so the characters `<code>#</code>&#8216;, `<code>~</code>&#8216; and `<code>^</code>&#8216; have special meanings in the patterns.</dd></dl>
 <dt><code>insert</code></dt>
 <dd> This style is used by the <code>_all_matches</code> completer to decide whether to insert the list of all matches unconditionally instead of adding the list as another match.</dd>
 <dt><code>insert-ids</code></dt>
 <dd> When completing process IDs, for example as arguments to the <code>kill</code> and <code>wait</code> builtins the name of a command may be converted to the appropriate process ID. A problem arises when the process name typed is not unique. By default (or if this style is set explicitly to `<code>menu</code>&#8216;) the name will be converted immediately to a set of possible IDs, and menu completion will be started to cycle through them.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the value of the style is `<code>single</code>&#8216;, the shell will wait until the user has typed enough to make the command unique before converting the name to an ID; attempts at completion will be unsuccessful until that point. If the value is any other string, menu completion will be started when the string typed by the user is longer than the common prefix to the corresponding IDs.</dd></dl>
 <dt><code>insert-tab</code></dt>
 <dd> If this is set to `true&#8217;, the completion system will insert a TAB character (assuming that was used to start completion) instead of performing completion when there is no non-blank character to the left of the cursor. If it is set to `false&#8217;, completion will be done even there.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The value may also contain the substrings `<code>pending</code>&#8216; or `<code>pending=</code><i>val</i>&#8216;. In this case, the typed character will be inserted instead of starting completion when there is unprocessed input pending. If a <i>val</i> is given, completion will not be done if there are at least that many characters of unprocessed input. This is often useful when pasting characters into a terminal. Note however, that it relies on the <code>$PENDING</code> special parameter from the <code>zsh/zle</code> module being set properly which is not guaranteed on all platforms. </p>
 <p> The default value of this style is `true&#8217; except for completion within <code>vared</code> builtin command where it is `false&#8217;.</dd></dl>
 <dt><code>insert-unambiguous</code></dt>
 <dd> This is used by the <code>_match</code> and <code>_approximate</code> completers. These completers are often used with menu completion since the word typed may bear little resemblance to the final completion. However, if this style is `true&#8217;, the completer will start menu completion only if it could find no unambiguous initial string at least as long as the original string typed by the user.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> In the case of the <code>_approximate</code> completer, the completer field in the context will already have been set to one of <code>correct-</code><i>num</i> or <code>approximate-</code><i>num</i>, where <i>num</i> is the number of errors that were accepted. </p>
 <p> In the case of the <code>_match</code> completer, the style may also be set to the string `<code>pattern</code>&#8216;. Then the pattern on the line is left unchanged if it does not match unambiguously.</dd></dl>
 <dt><code>gain-privileges</code></dt>
@@ -777,8 +716,7 @@ zstyle ':completion:*:*:-command-:*:functions' \
 <dt><code>keep-prefix</code></dt>
 <dd> This style is used by the <code>_expand</code> completer. If it is `true&#8217;, the completer will try to keep a prefix containing a tilde or parameter expansion. Hence, for example, the string `<code>~/f*</code>&#8216; would be expanded to `<code>~/foo</code>&#8216; instead of `<code>/home/user/foo</code>&#8216;. If the style is set to `<code>changed</code>&#8216; (the default), the prefix will only be left unchanged if there were other changes between the expanded words and the original word from the command line. Any other value forces the prefix to be expanded unconditionally.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The behaviour of <code>_expand</code> when this style is `true&#8217; is to cause <code>_expand</code> to give up when a single expansion with the restored prefix is the same as the original; hence any remaining completers may be called.</dd></dl>
 <dt><code>last-prompt</code></dt>
 <dd> This is a more flexible form of the <code>ALWAYS_LAST_PROMPT</code> option. If it is `true&#8217;, the completion system will try to return the cursor to the previous command line after displaying a completion list. It is tested for all tags valid for the current completion, then the <code>default</code> tag. The cursor will be moved back to the previous line if this style is `true&#8217; for all types of match. Note that unlike the <code>ALWAYS_LAST_PROMPT</code> option this is independent of the numeric argument.</dd>
@@ -789,14 +727,12 @@ zstyle ':completion:*:*:-command-:*:functions' \
 <dt><code>list-colors</code></dt>
 <dd> If the <code>zsh/complist</code> module is loaded, this style can be used to set color specifications. This mechanism replaces the use of the <code>ZLS_COLORS</code> and <code>ZLS_COLOURS</code> parameters described in the section `The zsh/complist Module&#8217; in <i><a href="/docs/linux/man/1-zshmodules/">zshmodules</a></i>(1), but the syntax is the same.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If this style is set for the <code>default</code> tag, the strings in the value are taken as specifications that are to be used everywhere. If it is set for other tags, the specifications are used only for matches of the type described by the tag. For this to work best, the <code>group-name</code> style must be set to an empty string. </p>
 <p> In addition to setting styles for specific tags, it is also possible to use group names specified explicitly by the <code>group-name</code> tag together with the `<code>(group)</code>&#8216; syntax allowed by the <code>ZLS_COLORS</code> and <code>ZLS_COLOURS</code> parameters and simply using the <code>default</code> tag. </p>
 <p> It is possible to use any color specifications already set up for the GNU version of the <code>ls</code> command: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*:default' list-colors \ 
        ${(s.:.)LS_COLORS}</code>
@@ -812,8 +748,7 @@ zstyle ':completion:*:*:-command-:*:functions' \
 <dt><code>list-prompt</code></dt>
 <dd> If this style is set for the <code>default</code> tag, completion lists that don&#8217;t fit on the screen can be scrolled (see the description of the <code>zsh/complist</code> module in <i><a href="/docs/linux/man/1-zshmodules/">zshmodules</a></i>(1)). The value, if not the empty string, will be displayed after every screenful and the shell will prompt for a key press; if the style is set to the empty string, a default prompt will be used.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The value may contain the escape sequences: `<code>%l</code>&#8216; or `<code>%L</code>&#8216;, which will be replaced by the number of the last line displayed and the total number of lines; `<code>%m</code>&#8216; or `<code>%M</code>&#8216;, the number of the last match shown and the total number of matches; and `<code>%p</code>&#8216; and `<code>%P</code>&#8216;, `<code>Top</code>&#8216; when at the beginning of the list, `<code>Bottom</code>&#8216; when at the end and the position shown as a percentage of the total length otherwise. In each case the form with the uppercase letter will be replaced by a string of fixed width, padded to the right with spaces, while the lowercase form will be replaced by a variable width string. As in other prompt strings, the escape sequences `<code>%S</code>&#8216;, `<code>%s</code>&#8216;, `<code>%B</code>&#8216;, `<code>%b</code>&#8216;, `<code>%U</code>&#8216;, `<code>%u</code>&#8216; for entering and leaving the display modes standout, bold and underline, and `<code>%F</code>&#8216;, `<code>%f</code>&#8216;, `<code>%K</code>&#8216;, `<code>%k</code>&#8216; for changing the foreground background colour, are also available, as is the form `<code>%{</code>&#8230;<code>%}</code>&#8216; for enclosing escape sequences which display with zero (or, with a numeric argument, some other) width. </p>
 <p> After deleting this prompt the variable <code>LISTPROMPT</code> should be unset for the removal to take effect.</dd></dl>
 <dt><code>list-rows-first</code></dt>
@@ -821,16 +756,14 @@ zstyle ':completion:*:*:-command-:*:functions' \
 <dt><code>list-suffixes</code></dt>
 <dd> This style is used by the function that completes filenames. If it is `true&#8217;, and completion is attempted on a string containing multiple partially typed pathname components, all ambiguous components will be shown. Otherwise, completion stops at the first ambiguous component.</dd>
 <dt><code>list-separator</code></dt>
-<dd> The value of this style is used in completion listing to separate the string to complete from a description when possible (e.g. when completing options). It defaults to `<code>&#8211;</code><code>&#8211;</code>&#8216; (two hyphens).</dd>
+<dd> The value of this style is used in completion listing to separate the string to complete from a description when possible (e.g. when completing options). It defaults to `<code>--</code><code>--</code>&#8216; (two hyphens).</dd>
 <dt><code>local</code></dt>
 <dd> This is for use with functions that complete URLs for which the corresponding files are available directly from the file system. Its value should consist of three strings: a hostname, the path to the default web pages for the server, and the directory name used by a user placing web pages within their home area.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*' local toast \ 
     /var/http/public/toast public_html</code>
@@ -844,30 +777,26 @@ zstyle ':completion:*:*:-command-:*:functions' \
 <dt><code>matcher</code></dt>
 <dd> This style is tested separately for each tag valid in the current context. Its value is placed before any match specifications given by the <code>matcher-list</code> style so can override them via the use of an <code>x:</code> specification. The value should be in the form described in the section `Completion Matching Control&#8217; in <i><a href="/docs/linux/man/1-zshcompwid/">zshcompwid</a></i>(1). For examples of this, see the description of the <code>tag-order</code> style.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For notes comparing the use of this and the <code>matcher-list</code> style, see under the description of the <code>tag-order</code> style.</dd></dl>
 <dt><code>matcher-list</code></dt>
 <dd> This style can be set to a list of match specifications that are to be applied everywhere. Match specifications are described in the section `Completion Matching Control&#8217; in <i><a href="/docs/linux/man/1-zshcompwid/">zshcompwid</a></i>(1). The completion system will try them one after another for each completer selected. For example, to try first simple completion and, if that generates no matches, case-insensitive completion:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 zstyle ':completion:*' matcher - list '' 'm:{a-zA-Z}={A-Za-z}'
 </code></pre>
 </dd></dl>
 <p> By default each specification replaces the previous one; however, if a specification is prefixed with <code>+</code>, it is added to the existing list. Hence it is possible to create increasingly general specifications without repetition: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 zstyle &#8216;:completion:*&#8217; matcher &#8211; list \<br/>
        &#8221; &#8216;+m:{a-z}={A-Z}&#8217; &#8216;+m:{A-Z}={a-z}&#8217;
 </dd></dl>
 <p> It is possible to create match specifications valid for particular completers by using the third field of the context. This applies only to completers that override the global matcher-list, which as of this writing includes only <code>_prefix</code> and <code>_ignored</code>. For example, to use the completers <code>_complete</code> and <code>_prefix</code> but allow case-insensitive completion only with <code>_complete</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 zstyle &#8216;:completion:*&#8217; completer _complete _prefix<br/>
         zstyle &#8216;:completion:*:complete:*:*:*&#8217; matcher &#8211;<br/>
     list \<br/>
@@ -875,8 +804,7 @@ zstyle &#8216;:completion:*&#8217; completer _complete _prefix<br/>
 </dd></dl>
 <p> User-defined names, as explained for the <code>completer</code> style, are available. This makes it possible to try the same completer more than once with different match specifications each time. For example, to try normal completion without a match specification, then normal completion with case-insensitive matching, then correction, and finally partial-word completion: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 zstyle &#8216;:completion:*&#8217; completer \<br/>
     _complete _correct _complete : foo<br/>
                                        zstyle &#8216;:completion:*:complete:*:*:*&#8217; matcher &#8211;<br/>
@@ -892,12 +820,10 @@ zstyle &#8216;:completion:*&#8217; completer \<br/>
 <dt><code>max-errors</code></dt>
 <dd> This is used by the <code>_approximate</code> and <code>_correct</code> completer functions to determine the maximum number of errors to allow. The completer will try to generate completions by first allowing one error, then two errors, and so on, until either a match or matches were found or the maximum number of errors given by this style has been reached.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the value for this style contains the string `<code>numeric</code>&#8216;, the completer function will take any numeric argument as the maximum number of errors allowed. For example, with </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*:approximate:::' max-errors 2 numeric</code>
 </pre>
@@ -908,14 +834,12 @@ zstyle &#8216;:completion:*&#8217; completer \<br/>
 <dt><code>max-matches-width</code></dt>
 <dd> This style is used to determine the trade off between the width of the display used for matches and the width used for their descriptions when the <code>verbose</code> style is in effect. The value gives the number of display columns to reserve for the matches. The default is half the width of the screen.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This has the most impact when several matches have the same description and so will be grouped together. Increasing the style will allow more matches to be grouped together; decreasing it will allow more of the description to be visible.</dd></dl>
 <dt><code>menu</code></dt>
 <dd> If this is `true&#8217; in the context of any of the tags defined for the current completion menu completion will be used. The value for a specific tag will take precedence over that for the `<code>default</code>&#8216; tag.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If none of the values found in this way is `true&#8217; but at least one is set to `<code>auto</code>&#8216;, the shell behaves as if the <code>AUTO_MENU</code> option is set. </p>
 <p> If one of the values is explicitly set to `false&#8217;, menu completion will be explicitly turned off, overriding the <code>MENU_COMPLETE</code> option and other settings. </p>
 <p> In the form `<code>yes=</code><i>num</i>&#8216;, where `<code>yes</code>&#8216; may be any of the `true&#8217; values (`<code>yes</code>&#8216;, `<code>true</code>&#8216;, `<code>on</code>&#8216; and `<code>1</code>&#8216;), menu completion will be turned on if there are at least <i>num</i> matches. In the form `<code>yes=long</code>&#8216;, menu completion will be turned on if the list does not fit on the screen. This does not activate menu completion if the widget normally only lists completions, but menu completion can be activated in that case with the value `<code>yes=long-list</code>&#8216; (Typically, the value `<code>select=long-list</code>&#8216; described later is more useful as it provides control over scrolling.) </p>
@@ -934,21 +858,18 @@ zstyle &#8216;:completion:*&#8217; completer \<br/>
 <dt><code>old-list</code></dt>
 <dd> This is used by the <code>_oldlist</code> completer. If it is set to `<code>always</code>&#8216;, then standard widgets which perform listing will retain the current list of matches, however they were generated; this can be turned off explicitly with the value `<code>never</code>&#8216;, giving the behaviour without the <code>_oldlist</code> completer. If the style is unset, or any other value, then the existing list of completions is displayed if it is not already; otherwise, the standard completion list is generated; this is the default behaviour of <code>_oldlist</code>. However, if there is an old list and this style contains the name of the completer function that generated the list, then the old list will be used even if it was generated by a widget which does not do listing.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example, suppose you type <code>^Xc</code> to use the <code>_correct_word</code> widget, which generates a list of corrections for the word under the cursor. Usually, typing <code>^D</code> would generate a standard list of completions for the word on the command line, and show that. With <code>_oldlist</code>, it will instead show the list of corrections already generated. </p>
 <p> As another example consider the <code>_match</code> completer: with the <code>insert-unambiguous</code> style set to `true&#8217; it inserts only a common prefix string, if there is any. However, this may remove parts of the original pattern, so that further completion could produce more matches than on the first attempt. By using the <code>_oldlist</code> completer and setting this style to <code>_match</code>, the list of matches generated on the first attempt will be used again.</dd></dl>
 <dt><code>old-matches</code></dt>
 <dd> This is used by the <code>_all_matches</code> completer to decide if an old list of matches should be used if one exists. This is selected by one of the `true&#8217; values or by the string `<code>only</code>&#8216;. If the value is `<code>only</code>&#8216;, <code>_all_matches</code> will only use an old list and won&#8217;t have any effect on the list of matches currently being generated.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If this style is set it is generally unwise to call the <code>_all_matches</code> completer unconditionally. One possible use is for either this style or the <code>completer</code> style to be defined with the <code>-e</code> option to <code>zstyle</code> to make the style conditional.</dd></dl>
 <dt><code>old-menu</code></dt>
 <dd> This is used by the <code>_oldlist</code> completer. It controls how menu completion behaves when a completion has already been inserted and the user types a standard completion key such as <code>TAB</code>. The default behaviour of <code>_oldlist</code> is that menu completion always continues with the existing list of completions. If this style is set to `false&#8217;, however, a new completion is started if the old list was generated by a different completion command; this is the behaviour without the <code>_oldlist</code> completer.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example, suppose you type <code>^Xc</code> to generate a list of corrections, and menu completion is started in one of the usual ways. Usually, or with this style set to `false&#8217;, typing <code>TAB</code> at this point would start trying to complete the line as it now appears. With <code>_oldlist</code>, it instead continues to cycle through the list of corrections.</dd></dl>
 <dt><code>original</code></dt>
 <dd> This is used by the <code>_approximate</code> and <code>_correct</code> completers to decide if the original string should be added as a possible completion. Normally, this is done only if there are at least two possible corrections, but if this style is set to `true&#8217;, it is always added. Note that the style will be examined with the completer field in the context name set to <code>correct-</code><i>num</i> or <code>approximate-</code><i>num</i>, where <i>num</i> is the number of errors that were accepted.</dd>
@@ -956,21 +877,19 @@ zstyle &#8216;:completion:*&#8217; completer \<br/>
 <dd> This style is used when completing arguments of the Debian `<code>dpkg</code>&#8216; program. It contains an override for the default package set for a given context. For example,</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*:complete:dpkg:option--status-1:*' \ 
                packageset avail</code>
 </pre>
 </dd></dl>
-<p> causes available packages, rather than only installed packages, to be completed for `<code>dpkg &#8211;</code><code>-status</code>&#8216;.</dl>
+<p> causes available packages, rather than only installed packages, to be completed for `<code>dpkg --</code><code>-status</code>&#8216;.</dl>
 <dt><code>path</code></dt>
 <dd> The function that completes color names uses this style with the <code>colors</code> tag. The value should be the pathname of a file containing color names in the format of an X11 <code>rgb.txt</code> file. If the style is not set but this file is found in one of various standard locations it will be used as the default.</dd>
 <dt><code>path-completion</code></dt>
 <dd> This is used by filename completion. By default, filename completion examines all components of a path to see if there are completions of that component. For example, <code>/u/b/z</code> can be completed to <code>/usr/bin/zsh</code>. Explicitly setting this style to `false&#8217; inhibits this behaviour for path components up to the <code>/</code> before the cursor; this overrides the setting of <code>accept-exact-dirs</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Even with the style set to `false&#8217;, it is still possible to complete multiple paths by setting the option <code>COMPLETE_IN_WORD</code> and moving the cursor back to the first component in the path to be completed. For example, <code>/u/b/z</code> can be completed to <code>/usr/bin/zsh</code> if the cursor is after the <code>/u</code>.</dd></dl>
 <dt><code>pine-directory</code></dt>
 <dd> If set, specifies the directory containing PINE mailbox files. There is no default, since recursively searching this directory is inconvenient for anyone who doesn&#8217;t use PINE.</dd>
@@ -979,17 +898,15 @@ zstyle &#8216;:completion:*&#8217; completer \<br/>
 <dt><code>prefix-hidden</code></dt>
 <dd> This is used for certain completions which share a common prefix, for example command options beginning with dashes. If it is `true&#8217;, the prefix will not be shown in the list of matches.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default value for this style is `false&#8217;.</dd></dl>
 <dt><code>prefix-needed</code></dt>
 <dd> This style is also relevant for matches with a common prefix. If it is set to `true&#8217; this common prefix must be typed by the user to generate the matches.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The style is applicable to the <code>options</code>, <code>signals</code>, <code>jobs</code>, <code>functions</code>, and <code>parameters</code> completion tags. </p>
-<p> For command options, this means that the initial `<code>&#8211;</code>&#8216;, `<code>+</code>&#8216;, or `<code>&#8211;</code><code>&#8211;</code>&#8216; must be typed explicitly before option names will be completed. </p>
-<p> For signals, an initial `<code>&#8211;</code>&#8216; is required before signal names will be completed. </p>
+<p> For command options, this means that the initial `<code>--</code>&#8216;, `<code>+</code>&#8216;, or `<code>--</code><code>--</code>&#8216; must be typed explicitly before option names will be completed. </p>
+<p> For signals, an initial `<code>--</code>&#8216; is required before signal names will be completed. </p>
 <p> For jobs, an initial `<code>%</code>&#8216; is required before job names will be completed. </p>
 <p> For function and parameter names, an initial `<code>_</code>&#8216; or `<code>.</code>&#8216; is required before function or parameter names starting with those characters will be completed. </p>
 <p> The default value for this style is `false&#8217; for <code>function</code> and <code>parameter</code> completions, and `true&#8217; otherwise.</dd></dl>
@@ -998,20 +915,17 @@ zstyle &#8216;:completion:*&#8217; completer \<br/>
 <dt><code>range</code></dt>
 <dd> This is used by the <code>_history</code> completer and the <code>_history_complete_word</code> bindable command to decide which words should be completed.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If it is a single number, only the last <i>N</i> words from the history will be completed. </p>
 <p> If it is a range of the form `<i>max</i><code>:</code><i>slice</i>&#8216;, the last <i>slice</i> words will be completed; then if that yields no matches, the <i>slice</i> words before those will be tried and so on. This process stops either when at least one match has been found, or <i>max</i> words have been tried. </p>
 <p> The default is to complete all words from the history at once.</dd></dl>
 <dt><code>recursive-files</code></dt>
 <dd> If this style is set, its value is an array of patterns to be tested against `<code>$PWD/</code>&#8216;: note the trailing slash, which allows directories in the pattern to be delimited unambiguously by including slashes on both sides. If an ordinary file completion fails and the word on the command line does not yet have a directory part to its name, the style is retrieved using the same tag as for the completion just attempted, then the elements tested against <code>$PWD/</code> in turn. If one matches, then the shell reattempts completion by prepending the word on the command line with each directory in the expansion of <code>**/*(/)</code> in turn. Typically the elements of the style will be set to restrict the number of directories beneath the current one to a manageable number, for example `<code>*/.git/*</code>&#8216;.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example, </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*' recursive-files '*/zsh/*'</code>
 </pre>
@@ -1024,8 +938,7 @@ zstyle &#8216;:completion:*&#8217; completer \<br/>
 <dt><code>remote-access</code></dt>
 <dd> If set to `false&#8217;, certain commands will be prevented from making Internet connections to retrieve remote information. This includes the completion for the <code>CVS</code> command.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> It is not always possible to know if connections are in fact to a remote site, so some may be prevented unnecessarily.</dd></dl>
 <dt><code>remove-all-dups</code></dt>
 <dd> The <code>_history_complete_word</code> bindable command and the <code>_history</code> completer use this to decide if all duplicate matches should be removed, rather than just consecutive duplicates.</dd>
@@ -1044,8 +957,7 @@ zstyle &#8216;:completion:*&#8217; completer \<br/>
 <dt><code>sort</code></dt>
 <dd> This allows the standard ordering of matches to be overridden.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If its value is `<code>true</code>&#8216; or `<code>false</code>&#8216;, sorting is enabled or disabled. Additionally the values associated with the `<code>-o</code>&#8216; option to <code>compadd</code> can also be listed: <code>match</code>, <code>nosort</code>, <code>numeric</code>, <code>reverse</code>. If it is not set for the context, the standard behaviour of the calling widget is used. </p>
 <p> The style is tested first against the full context including the tag, and if that fails to produce a value against the context without the tag. </p>
 <p> In many cases where a calling widget explicitly selects a particular ordering in lieu of the default, a value of `<code>true</code>&#8216; is not honoured. An example of where this is not the case is for command history where the default of sorting matches chronologically may be overridden by setting the style to `true&#8217;. </p>
@@ -1053,12 +965,10 @@ zstyle &#8216;:completion:*&#8217; completer \<br/>
 <dt><code>special-dirs</code></dt>
 <dd> Normally, the completion code will not produce the directory names `<code>.</code>&#8216; and `<code>..</code>&#8216; as possible completions. If this style is set to `true&#8217;, it will add both `<code>.</code>&#8216; and `<code>..</code>&#8216; as possible completions; if it is set to `<code>..</code>&#8216;, only `<code>..</code>&#8216; will be added.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The following example sets <code>special-dirs</code> to `<code>..</code>&#8216; when the current prefix is empty, is a single `<code>.</code>&#8216;, or consists only of a path beginning with `<code>../</code>&#8216;. Otherwise the value is `false&#8217;. </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 zstyle &#8211; e &#8216;:completion:*&#8217; special &#8211; dirs \<br/>
    &#8216;[[ $PREFIX = (../)#(|.|..) ]] &amp;&amp; reply=(..)&#8217;
 </dd></dl>
@@ -1072,27 +982,23 @@ zstyle &#8211; e &#8216;:completion:*&#8217; special &#8211; dirs \<br/>
 <dt><code>subst-globs-only</code></dt>
 <dd> This is used by the <code>_expand</code> completer. If it is set to `true&#8217;, the expansion will only be used if it resulted from globbing; hence, if expansions resulted from the use of the <code>substitute</code> style described below, but these were not further changed by globbing, the expansions will be rejected.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default for this style is `false&#8217;.</dd></dl>
 <dt><code>substitute</code></dt>
 <dd> This boolean style controls whether the <code>_expand</code> completer will first try to expand all substitutions in the string (such as `<code>$(</code><i>&#8230;</i><code>)</code>&#8216; and `<code>${</code><i>&#8230;</i><code>}</code>&#8216;).</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default is `true&#8217;.</dd></dl>
 <dt><code>suffix</code></dt>
 <dd> This is used by the <code>_expand</code> completer if the word starts with a tilde or contains a parameter expansion. If it is set to `true&#8217;, the word will only be expanded if it doesn&#8217;t have a suffix, i.e. if it is something like `<code>~foo</code>&#8216; or `<code>$foo</code>&#8216; rather than `<code>~foo/</code>&#8216; or `<code>$foo/bar</code>&#8216;, unless that suffix itself contains characters eligible for expansion. The default for this style is `true&#8217;.</dd>
 <dt><code>tag-order</code></dt>
 <dd> This provides a mechanism for sorting how the tags available in a particular context will be used.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The values for the style are sets of space-separated lists of tags. The tags in each value will be tried at the same time; if no match is found, the next value is used. (See the <code>file-patterns</code> style for an exception to this behavior.) </p>
 <p> For example: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*:complete:-command-:*:*' tag-order \ 
     'commands functions'</code>
@@ -1101,23 +1007,20 @@ zstyle &#8211; e &#8216;:completion:*&#8217; special &#8211; dirs \<br/>
 <p> specifies that completion in command position first offers external commands and shell functions. Remaining tags will be tried if no completions are found. </p>
 <p> In addition to tag names, each string in the value may take one of the following forms: </p>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;</code> If any value consists of only a hyphen, then <i>only</i> the tags specified in the other values are generated. Normally all tags not explicitly selected are tried last if the specified tags fail to generate any matches. This means that a single value consisting only of a single hyphen turns off completion.</dd>
+<dd> <code>--</code> If any value consists of only a hyphen, then <i>only</i> the tags specified in the other values are generated. Normally all tags not explicitly selected are tried last if the specified tags fail to generate any matches. This means that a single value consisting only of a single hyphen turns off completion.</dd>
 <dt><code>!</code> <i>tags</i>&#8230;</dt>
 <dd> A string starting with an exclamation mark specifies names of tags that are <i>not</i> to be used. The effect is the same as if all other possible tags for the context had been listed.</dd>
 <dt><i>tag</i><code>:</code><i>label</i> &#8230;</dt>
 <dd> Here, <i>tag</i> is one of the standard tags and <i>label</i> is an arbitrary name. Matches are generated as normal but the name <i>label</i> is used in contexts instead of <i>tag</i>. This is not useful in words starting with <code>!</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the <i>label</i> starts with a hyphen, the <i>tag</i> is prepended to the <i>label</i> to form the name used for lookup. This can be used to make the completion system try a certain tag more than once, supplying different style settings for each attempt; see below for an example.</dd></dl>
 <dt><i>tag</i><code>:</code><i>label</i><code>:</code><i>description</i></dt>
 <dd> As before, but <code>description</code> will replace the `<code>%d</code>&#8216; in the value of the <code>format</code> style instead of the default description supplied by the completion function. Spaces in the description must be quoted with a backslash. A `<code>%d</code>&#8216; appearing in <i>description</i> is replaced with the description given by the completion function.</dd></dl>
 <p> In any of the forms above the tag may be a pattern or several patterns in the form `<code>{</code><i>pat1</i><code>,</code><i>pat2&#8230;</i><code>}</code>&#8216;. In this case all matching tags will be used except for any given explicitly in the same string. </p>
 <p> One use of these features is to try one tag more than once, setting other styles differently on each attempt, but still to use all the other tags without having to repeat them all. For example, to make completion of function names in command position ignore all the completion functions starting with an underscore the first time completion is tried: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*:*:-command-:*:*' tag-order \ 
     'functions:-non-comp *' functions
@@ -1128,8 +1031,7 @@ zstyle ':completion:*:functions-non-comp' \
 <p> On the first attempt, all tags will be offered but the <code>functions</code> tag will be replaced by <code>functions-non-comp</code>. The <code>ignored-patterns</code> style is set for this tag to exclude functions starting with an underscore. If there are no matches, the second value of the <code>tag-order</code> style is used which completes functions using the default tag, this time presumably including all function names. </p>
 <p> The matches for one tag can be split into different groups. For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 zstyle &#8216;:completion:*&#8217; tag &#8211; order \<br/>
     &#8216;options:-long:long\ options options : -short : short\ options options : -single &#8211;<br/>
                                                                              letter : single\ letter\ options&#8217; zstyle &#8216;:completion:*:options-long&#8217; \<br/>
@@ -1137,18 +1039,16 @@ zstyle &#8216;:completion:*&#8217; tag &#8211; order \<br/>
      ignored &#8211; patterns &#8216;&#8211;*&#8217; &#8216;[-+]?&#8217; zstyle &#8216;:completion:*:options-single-letter&#8217; \<br/>
      ignored &#8211; patterns &#8216;???*&#8217;
 </dd></dl>
-<p> With the <code>group-names</code> style set, options beginning with `<code>&#8211;</code><code>&#8211;</code>&#8216;, options beginning with a single `<code>&#8211;</code>&#8216; or `<code>+</code>&#8216; but containing multiple characters, and single-letter options will be displayed in separate groups with different descriptions. </p>
+<p> With the <code>group-names</code> style set, options beginning with `<code>--</code><code>--</code>&#8216;, options beginning with a single `<code>--</code>&#8216; or `<code>+</code>&#8216; but containing multiple characters, and single-letter options will be displayed in separate groups with different descriptions. </p>
 <p> Another use of patterns is to try multiple match specifications one after another. The <code>matcher-list</code> style offers something similar, but it is tested very early in the completion system and hence can&#8217;t be set for single commands nor for more specific contexts. Here is how to try normal completion without any match specification and, if that generates no matches, try again with case-insensitive matching, restricting the effect to arguments of the command <code>foo</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 zstyle &#8216;:completion:*:*:foo:*:*&#8217; tag &#8211; order &#8216;*&#8217; &#8216;*:-case&#8217; zstyle &#8216;:completion:*-case&#8217; matcher &#8216;m:{a-z}={A-Z}&#8217;
 </dd></dl>
 <p> First, all the tags offered when completing after <code>foo</code> are tried using the normal tag name. If that generates no matches, the second value of <code>tag-order</code> is used, which tries all tags again except that this time each has <code>-case</code> appended to its name for lookup of styles. Hence this time the value for the <code>matcher</code> style from the second call to <code>zstyle</code> in the example is used to make completion case-insensitive. </p>
 <p> It is possible to use the <code>-e</code> option of the <code>zstyle</code> builtin command to specify conditions for the use of particular tags. For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 zstyle &#8211; e &#8216;*:-command-:*&#8217; tag &#8211; order &#8216; if[[-n $PREFIX$SUFFIX]];<br/>
 then<br/>
     reply = () else reply = (-)<br/>
@@ -1159,15 +1059,13 @@ then<br/>
 <dt><code>urls</code></dt>
 <dd> This is used together with the <code>urls</code> tag by functions completing URLs.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the value consists of more than one string, or if the only string does not name a file or directory, the strings are used as the URLs to complete. </p>
 <p> If the value contains only one string which is the name of a normal file the URLs are taken from that file (where the URLs may be separated by white space or newlines). </p>
 <p> Finally, if the only string in the value names a directory, the directory hierarchy rooted at this directory gives the completions. The top level directory should be the file access method, such as `<code>http</code>&#8216;, `<code>ftp</code>&#8216;, `<code>bookmark</code>&#8216; and so on. In many cases the next level of directories will be a filename. The directory hierarchy can descend as deep as necessary. </p>
 <p> For example, </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*' urls ~/.urls
 mkdir -p ~/.urls/ftp/<a href="ftp://ftp.zsh.org">ftp.zsh.org</a>/pub</code>
@@ -1180,8 +1078,7 @@ mkdir -p ~/.urls/ftp/<a href="ftp://ftp.zsh.org">ftp.zsh.org</a>/pub</code>
 <dt><code>use-compctl</code></dt>
 <dd> If this style is set to a string <i>not</i> equal to <code>false</code>, <code>0</code>, <code>no</code>, and <code>off</code>, the completion system may use any completion specifications defined with the <code>compctl</code> builtin command. If the style is unset, this is done only if the <code>zsh/compctl</code> module is loaded. The string may also contain the substring `<code>first</code>&#8216; to use completions defined with `<code>compctl -T</code>&#8216;, and the substring `<code>default</code>&#8216; to use the completion defined with `<code>compctl -D</code>&#8216;.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that this is only intended to smooth the transition from <code>compctl</code> to the new completion system and may disappear in the future. </p>
 <p> Note also that the definitions from <code>compctl</code> will only be used if there is no specific completion function for the command in question. For example, if there is a function <code>_foo</code> to complete arguments to the command <code>foo</code>, <code>compctl</code> will never be invoked for <code>foo</code>. However, the <code>compctl</code> version will be tried if <code>foo</code> only uses default completion.</dd></dl>
 <dt><code>use-ip</code></dt>
@@ -1191,8 +1088,7 @@ mkdir -p ~/.urls/ftp/<a href="ftp://ftp.zsh.org">ftp.zsh.org</a>/pub</code>
 <dt><code>users-hosts</code></dt>
 <dd> The values of this style should be of the form `<i>user</i><code>@</code><i>host</i>&#8216; or `<i>user</i><code>:</code><i>host</i>&#8216;. It is used for commands that need pairs of user- and hostnames. These commands will complete usernames from this style (only), and will restrict subsequent hostname completion to hosts paired with that user in one of the values of the style.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> It is possible to group values for sets of commands which allow a remote login, such as <code>rlogin</code> and <code>ssh</code>, by using the <code>my-accounts</code> tag. Similarly, values for sets of commands which usually refer to the accounts of other people, such as <code>talk</code> and <code>finger</code>, can be grouped by using the <code>other-accounts</code> tag. More ambivalent commands may use the <code>accounts</code> tag.</dd></dl>
 <dt><code>users-hosts-ports</code></dt>
 <dd> Like <code>users-hosts</code> but used for commands like <code>telnet</code> and containing strings of the form `<i>user</i><code>@</code><i>host</i><code>:</code><i>port</i>&#8216;.</dd>
@@ -1203,8 +1099,7 @@ mkdir -p ~/.urls/ftp/<a href="ftp://ftp.zsh.org">ftp.zsh.org</a>/pub</code>
 <h2>CONTROL FUNCTIONS</h2>
 <p> The initialization script <code>compinit</code> redefines all the widgets which perform completion to call the supplied widget function <code>_main_complete</code>. This function acts as a wrapper calling the so-called `completer&#8217; functions that generate matches. If <code>_main_complete</code> is called with arguments, these are taken as the names of completer functions to be called in the order given. If no arguments are given, the set of functions to try is taken from the <code>completer</code> style. For example, to use normal completion and correction if that doesn&#8217;t generate any matches: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*' completer _complete _correct</code>
 </pre>
@@ -1213,15 +1108,12 @@ mkdir -p ~/.urls/ftp/<a href="ftp://ftp.zsh.org">ftp.zsh.org</a>/pub</code>
 <p> If the first argument to <code>_main_complete</code> is a single hyphen, the arguments will not be taken as names of completers. Instead, the second argument gives a name to use in the <i>completer</i> field of the context and the other arguments give a command name and arguments to call to generate the matches. </p>
 <p> The following completer functions are contained in the distribution, although users may write their own. Note that in contexts the leading underscore is stripped, for example basic completion is performed in the context `<code>:completion::complete:</code><i>&#8230;</i>&#8216;. </p>
 <dl>
-<dt>
-</dt><dd> <code>_all_matches</code> This completer can be used to add a string consisting of all other matches. As it influences later completers it must appear as the first completer in the list. The list of all matches is affected by the <code>avoid-completer</code> and <code>old-matches</code> styles described above.</dd>
+<dd> <code>_all_matches</code> This completer can be used to add a string consisting of all other matches. As it influences later completers it must appear as the first completer in the list. The list of all matches is affected by the <code>avoid-completer</code> and <code>old-matches</code> styles described above.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> It may be useful to use the <code>_generic</code> function described below to bind <code>_all_matches</code> to its own keystroke, for example: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zle -C all-matches complete-word _generic
 bindkey '^Xa' all-matches
@@ -1231,8 +1123,7 @@ zstyle ':completion:all-matches::::' completer _all_matches</code>
 </dd></dl>
 <p> Note that this does not generate completions by itself: first use any of the standard ways of generating a list of completions, then use <code>^Xa</code> to show all matches. It is possible instead to add a standard completer to the list and request that the list of all matches should be directly inserted: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:all-matches::::' completer \ 
        _all_matches _complete
@@ -1244,8 +1135,7 @@ zstyle ':completion:all-matches:*' insert true</code>
 <dd> This is similar to the basic <code>_complete</code> completer but allows the completions to undergo corrections. The maximum number of errors can be specified by the <code>max-errors</code> style; see the description of approximate matching in <i><a href="/docs/linux/man/1-zshexpn/">zshexpn</a></i>(1) for how errors are counted. Normally this completer will only be tried after the normal <code>_complete</code> completer:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*' completer _complete _approximate</code>
 </pre>
@@ -1256,8 +1146,7 @@ zstyle ':completion:all-matches:*' insert true</code>
 <p> When <code>_approximate</code> is called from another function, the number of errors to accept may be passed with the <code>-a</code> option. The argument is in the same format as the <code>max-errors</code> style, all in one string. </p>
 <p> Note that this completer (and the <code>_correct</code> completer mentioned below) can be quite expensive to call, especially when a large number of errors are allowed. One way to avoid this is to set up the <code>completer</code> style using the <code>-e</code> option to zstyle so that some completers are only used when completion is attempted a second time on the same string, e.g.: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 zstyle &#8211; e &#8216;:completion:*&#8217; completer &#8216; if [[$_last_try != &#8220;$HISTNO$BUFFER$CURSOR&#8221;]];<br/>
 then<br/>
     _last_try = &#8220;$HISTNO$BUFFER$CURSOR&#8221; reply = (_complete _match _prefix) else reply = (_ignored _correct _approximate)<br/>
@@ -1267,35 +1156,30 @@ then<br/>
 <dt><code>_canonical_paths</code> [ <code>-A</code> <i>var</i> ] [ <code>-N</code> ] [ <code>-MJV12nfX</code> ] <i>tag</i> <i>descr</i> [ <i>paths</i> &#8230; ]</dt>
 <dd> This completion function completes all paths given to it, and also tries to offer completions which point to the same file as one of the paths given (relative path when an absolute path is given, and vice versa; when <code>..</code>&#8216;s are present in the word to be completed; and some paths got from symlinks).</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>-A</code>, if specified, takes the paths from the array variable specified. Paths can also be specified on the command line as shown above. <code>-N</code>, if specified, prevents canonicalizing the paths given before using them for completion, in case they are already so. The options <code>-M</code>, <code>-J</code>, <code>-V</code>, <code>-1</code>, <code>-2</code>, <code>-n</code>, <code>-F</code>, <code>-X</code> are passed to <code>compadd</code>. </p>
 <p> See <code>_description</code> for a description of <i>tag</i> and <i>descr</i>.</dd></dl>
 <dt><code>_cmdambivalent</code></dt>
 <dd> Completes the remaining positional arguments as an external command. The external command and its arguments are completed as separate arguments (in a manner appropriate for completing <code>/usr/bin/env</code>) if there are two or more remaining positional arguments on the command line, and as a quoted command string (in the manner of <code>system(&#8230;)</code>) otherwise. See also <code>_cmdstring</code> and <code>_precommand</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This function takes no arguments.</dd></dl>
 <dt><code>_cmdstring</code></dt>
 <dd> Completes an external command as a single argument, as for <code>system(&#8230;)</code>.</dd>
 <dt><code>_complete</code></dt>
 <dd> This completer generates all possible completions in a context-sensitive manner, i.e. using the settings defined with the <code>compdef</code> function explained above and the current settings of all special parameters. This gives the normal completion behaviour.</dd>
 <dl>
-<dt>
-</dt><dd>
-<p> To complete arguments of commands, <code>_complete</code> uses the utility function <code>_normal</code>, which is in turn responsible for finding the particular function; it is described below. Various contexts of the form <code>&#8211;</code><i>context</i><code>&#8211;</code> are handled specifically. These are all mentioned above as possible arguments to the <code>#compdef</code> tag. </p>
+<dd>
+<p> To complete arguments of commands, <code>_complete</code> uses the utility function <code>_normal</code>, which is in turn responsible for finding the particular function; it is described below. Various contexts of the form <code>--</code><i>context</i><code>--</code> are handled specifically. These are all mentioned above as possible arguments to the <code>#compdef</code> tag. </p>
 <p> Before trying to find a function for a specific context, <code>_complete</code> checks if the parameter `<code>compcontext</code>&#8216; is set. Setting `<code>compcontext</code>&#8216; allows the usual completion dispatching to be overridden which is useful in places such as a function that uses <code>vared</code> for input. If it is set to an array, the elements are taken to be the possible matches which will be completed using the tag `<code>values</code>&#8216; and the description `<code>value</code>&#8216;. If it is set to an associative array, the keys are used as the possible completions and the values (if non-empty) are used as descriptions for the matches. If `<code>compcontext</code>&#8216; is set to a string containing colons, it should be of the form `<i>tag</i><code>:</code><i>descr</i><code>:</code><i>action</i>&#8216;. In this case the <i>tag</i> and <i>descr</i> give the tag and description to use and the <i>action</i> indicates what should be completed in one of the forms accepted by the <code>_arguments</code> utility function described below. </p>
 <p> Finally, if `<code>compcontext</code>&#8216; is set to a string without colons, the value is taken as the name of the context to use and the function defined for that context will be called. For this purpose, there is a special context named <code>-command-line-</code> that completes whole command lines (commands and their arguments). This is not used by the completion system itself but is nonetheless handled when explicitly called.</dd></dl>
 <dt><code>_correct</code></dt>
 <dd> Generate corrections, but not completions, for the current word; this is similar to <code>_approximate</code> but will not allow any number of extra characters at the cursor as that completer does. The effect is similar to spell-checking. It is based on <code>_approximate</code>, but the completer field in the context name is <code>correct</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example, with: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:::::' completer \ 
        _complete _correct _approximate
@@ -1309,8 +1193,7 @@ zstyle ':completion:*:approximate:::' max-errors 3 numeric</code>
 <dt><code>_expand</code></dt>
 <dd> This completer function does not really perform completion, but instead checks if the word on the command line is eligible for expansion and, if it is, gives detailed control over how this expansion is done. For this to happen, the completion system needs to be invoked with <code>complete-word</code>, not <code>expand-or-complete</code> (the default binding for <code>TAB</code>), as otherwise the string will be expanded by the shell&#8217;s internal mechanism before the completion system is started. Note also this completer should be called before the <code>_complete</code> completer function.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The tags used when generating expansions are <code>all-expansions</code> for the string containing all possible expansions, <code>expansions</code> when adding the possible expansions as single matches and <code>original</code> when adding the original string from the line. The order in which these strings are generated, if at all, can be controlled by the <code>group-order</code> and <code>tag-order</code> styles, as usual. </p>
 <p> The format string for <code>all-expansions</code> and for <code>expansions</code> may contain the sequence `<code>%o</code>&#8216; which will be replaced by the original string from the line. </p>
 <p> The kind of expansion to be tried is controlled by the <code>substitute</code>, <code>glob</code> and <code>subst-globs-only</code> styles. </p>
@@ -1318,16 +1201,14 @@ zstyle ':completion:*:approximate:::' max-errors 3 numeric</code>
 <dt><code>_expand_alias</code></dt>
 <dd> If the word the cursor is on is an alias, it is expanded and no other completers are called. The types of aliases which are to be expanded can be controlled with the styles <code>regular</code>, <code>global</code> and <code>disabled</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This function is also a bindable command, see the section `Bindable Commands&#8217; below.</dd></dl>
 <dt><code>_extensions</code></dt>
 <dd> If the cursor follows the string `<code>*.</code>&#8216;, filename extensions are completed. The extensions are taken from files in current directory or a directory specified at the beginning of the current word. For exact matches, completion continues to allow other completers such as <code>_expand</code> to expand the pattern. The standard <code>add-space</code> and <code>prefix-hidden</code> styles are observed.</dd>
 <dt><code>_external_pwds</code></dt>
 <dd> Completes current directories of other zsh processes belonging to the current user.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This is intended to be used via <code>_generic</code>, bound to a custom key combination. Note that pattern matching is enabled so matching is performed similar to how it works with the <code>_match</code> completer.</dd></dl>
 <dt><code>_history</code></dt>
 <dd> Complete words from the shell&#8217;s command history. This completer can be controlled by the <code>remove-all-dups</code>, and <code>sort</code> styles as for the <code>_history_complete_word</code> bindable command, see the section `Bindable Commands&#8217; below and the section `Completion System Configuration&#8217; above.</dd>
@@ -1338,8 +1219,7 @@ zstyle ':completion:*:approximate:::' max-errors 3 numeric</code>
 <dt><code>_match</code></dt>
 <dd> This completer is intended to be used after the <code>_complete</code> completer. It behaves similarly but the string on the command line may be a pattern to match against trial completions. This gives the effect of the <code>GLOB_COMPLETE</code> option.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Normally completion will be performed by taking the pattern from the line, inserting a `<code>*</code>&#8216; at the cursor position and comparing the resulting pattern with the possible completions generated. This can be modified with the <code>match-original</code> style described above. </p>
 <p> The generated matches will be offered in a menu completion unless the <code>insert-unambiguous</code> style is set to `true&#8217;; see the description above for other options for this style. </p>
 <p> Note that matcher specifications defined globally or used by the completion functions (the styles <code>matcher-list</code> and <code>matcher</code>) will not be used.</dd></dl>
@@ -1352,13 +1232,11 @@ zstyle ':completion:*:approximate:::' max-errors 3 numeric</code>
 <dt><code>_prefix</code></dt>
 <dd> This completer can be used to try completion with the suffix (everything after the cursor) ignored. In other words, the suffix will not be considered to be part of the word to complete. The effect is similar to the <code>expand-or-complete-prefix</code> command.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <code>completer</code> style is used to decide which other completers are to be called to generate matches. If this style is unset, the list of completers set for the current context is used &#8212; except, of course, the <code>_prefix</code> completer itself. Furthermore, if this completer appears more than once in the list of completers only those completers not already tried by the last invocation of <code>_prefix</code> will be called. </p>
 <p> For example, consider this global <code>completer</code> style: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*' completer \ 
     _complete _prefix _correct _prefix:foo</code>
@@ -1367,8 +1245,7 @@ zstyle ':completion:*:approximate:::' max-errors 3 numeric</code>
 <p> Here, the <code>_prefix</code> completer tries normal completion but ignoring the suffix. If that doesn&#8217;t generate any matches, and neither does the call to the <code>_correct</code> completer after it, <code>_prefix</code> will be called a second time and, now only trying correction with the suffix ignored. On the second invocation the completer part of the context appears as `<code>foo</code>&#8216;. </p>
 <p> To use <code>_prefix</code> as the last resort and try only normal completion when it is invoked: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zstyle ':completion:*' completer _complete ... _prefix
 zstyle ':completion::prefix:*' completer _complete</code>
@@ -1379,8 +1256,7 @@ zstyle ':completion::prefix:*' completer _complete</code>
 <dt><code>_user_expand</code></dt>
 <dd> This completer behaves similarly to the <code>_expand</code> completer but instead performs expansions defined by users. The styles <code>add-space</code> and <code>sort</code> styles specific to the <code>_expand</code> completer are usable with <code>_user_expand</code> in addition to other styles handled more generally by the completion system. The tag <code>all-expansions</code> is also available.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The expansion depends on the array style <code>user-expand</code> being defined for the current context; remember that the context for completers is less specific than that for contextual completion as the full context has not yet been determined. Elements of the array may have one of the following forms: </p>
 </dd><dl>
 <dt><code>$</code><i>hash</i></dt>
@@ -1395,12 +1271,10 @@ zstyle ':completion::prefix:*' completer _complete</code>
 <h2>BINDABLE COMMANDS</h2>
 <p> In addition to the context-dependent completions provided, which are expected to work in an intuitively obvious way, there are a few widgets implementing special behaviour which can be bound separately to keys. The following is a list of these and their default bindings. </p>
 <dl>
-<dt>
-</dt><dd> <code>_bash_completions</code> This function is used by two widgets, <code>_bash_complete-word</code> and <code>_bash_list-choices</code>. It exists to provide compatibility with completion bindings in bash. The last character of the binding determines what is completed: `<code>!</code>&#8216;, command names; `<code>$</code>&#8216;, environment variables; `<code>@</code>&#8216;, host names; `<code>/</code>&#8216;, file names; `<code>~</code>&#8216; user names. In bash, the binding preceded by `<code></code>&#8216; gives completion, and preceded by `<code>^X</code>&#8216; lists options. As some of these bindings clash with standard zsh bindings, only `<code>~</code>&#8216; and `<code>^X~</code>&#8216; are bound by default. To add the rest, the following should be added to <code>.zshrc</code> after <code>compinit</code> has been run:</dd>
+<dd> <code>_bash_completions</code> This function is used by two widgets, <code>_bash_complete-word</code> and <code>_bash_list-choices</code>. It exists to provide compatibility with completion bindings in bash. The last character of the binding determines what is completed: `<code>!</code>&#8216;, command names; `<code>$</code>&#8216;, environment variables; `<code>@</code>&#8216;, host names; `<code>/</code>&#8216;, file names; `<code>~</code>&#8216; user names. In bash, the binding preceded by `<code></code>&#8216; gives completion, and preceded by `<code>^X</code>&#8216; lists options. As some of these bindings clash with standard zsh bindings, only `<code>~</code>&#8216; and `<code>^X~</code>&#8216; are bound by default. To add the rest, the following should be added to <code>.zshrc</code> after <code>compinit</code> has been run:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>for key in '!' '$' '@' '/' '~'; do
   bindkey &quot;$key&quot; _bash_complete-word
@@ -1416,8 +1290,7 @@ done</code>
 <dt><code>_expand_alias</code> (<code>^Xa</code>)</dt>
 <dd> This function can be used as a completer and as a bindable command. It expands the word the cursor is on if it is an alias. The types of alias expanded can be controlled with the styles <code>regular</code>, <code>global</code> and <code>disabled</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> When used as a bindable command there is one additional feature that can be selected by setting the <code>complete</code> style to `true&#8217;. In this case, if the word is not the name of an alias, <code>_expand_alias</code> tries to complete the word to a full alias name without expanding it. It leaves the cursor directly after the completed word so that invoking <code>_expand_alias</code> once more will expand the now-complete alias name.</dd></dl>
 <dt><code>_expand_word</code> (<code>^Xe</code>)</dt>
 <dd> Performs expansion on the current word: equivalent to the standard <code>expand-word</code> command, but using the <code>_expand</code> completer. Before calling it, the <i>function</i> field of the context is set to `<code>expand-word</code>&#8216;.</dd>
@@ -1425,8 +1298,7 @@ done</code>
 <dd> This function is not defined as a widget and not bound by default. However, it can be used to define a widget and will then store the name of the widget in the <i>function</i> field of the context and call the completion system. This allows custom completion widgets with their own set of style settings to be defined easily. For example, to define a widget that performs normal completion and starts menu selection:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zle -C foo complete-word _generic
 bindkey '...' foo
@@ -1443,8 +1315,7 @@ zstyle ':completion:foo:*' menu yes select=1</code>
 <dt><code>_read_comp</code> (<code>^X^R</code>)</dt>
 <dd> Prompt the user for a string, and use that to perform completion on the current word. There are two possibilities for the string. First, it can be a set of words beginning `<code>_</code>&#8216;, for example `<code>_files -/</code>&#8216;, in which case the function with any arguments will be called to generate the completions. Unambiguous parts of the function name will be completed automatically (normal completion is not available at this point) until a space is typed.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Second, any other string will be passed as a set of arguments to <code>compadd</code> and should hence be an expression specifying what should be completed. </p>
 <p> A very restricted set of editing commands is available when reading the string: `<code>DEL</code>&#8216; and `<code>^H</code>&#8216; delete the last character; `<code>^U</code>&#8216; deletes the line, and `<code>^C</code>&#8216; and `<code>^G</code>&#8216; abort the function, while `<code>RET</code>&#8216; accepts the completion. Note the string is used verbatim as a command line, so arguments must be quoted in accordance with standard shell rules. </p>
 <p> Once a string has been read, the next call to <code>_read_comp</code> will use the existing string instead of reading a new one. To force a new string to be read, call <code>_read_comp</code> with a numeric argument.</dd></dl>
@@ -1453,22 +1324,19 @@ zstyle ':completion:foo:*' menu yes select=1</code>
 <dt><code>_complete_help</code> (<code>^Xh</code>)</dt>
 <dd> This widget displays information about the context names, the tags, and the completion functions used when completing at the current cursor position. If given a numeric argument other than <code>1</code> (as in `<code>ESC-2 ^Xh</code>&#8216;), then the styles used and the contexts for which they are used will be shown, too.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that the information about styles may be incomplete; it depends on the information available from the completion functions called, which in turn is determined by the user&#8217;s own styles and other settings.</dd></dl>
 <dt><code>_complete_help_generic</code></dt>
 <dd> Unlike other commands listed here, this must be created as a normal ZLE widget rather than a completion widget (i.e. with <code>zle -N</code>). It is used for generating help with a widget bound to the <code>_generic</code> widget that is described above.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If this widget is created using the name of the function, as it is by default, then when executed it will read a key sequence. This is expected to be bound to a call to a completion function that uses the <code>_generic</code> widget. That widget will be executed, and information provided in the same format that the <code>_complete_help</code> widget displays for contextual completion. </p>
 <p> If the widget&#8217;s name contains <code>debug</code>, for example if it is created as `<code>zle -N _complete_debug_generic _complete_help_generic</code>&#8216;, it will read and execute the keystring for a generic widget as before, but then generate debugging information as done by <code>_complete_debug</code> for contextual completion. </p>
 <p> If the widget&#8217;s name contains <code>noread</code>, it will not read a keystring but instead arrange that the next use of a generic widget run in the same shell will have the effect as described above. </p>
 <p> The widget works by setting the shell parameter <code>ZSH_TRACE_GENERIC_WIDGET</code> which is read by <code>_generic</code>. Unsetting the parameter cancels any pending effect of the <code>noread</code> form. </p>
 <p> For example, after executing the following: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zle -N _complete_debug_generic _complete_help_generic
 bindkey '^x:' _complete_debug_generic</code>
@@ -1480,17 +1348,14 @@ bindkey '^x:' _complete_debug_generic</code>
 <h2>UTILITY FUNCTIONS</h2>
 <p> Descriptions follow for utility functions that may be useful when writing completion functions. If functions are installed in subdirectories, most of these reside in the <code>Base</code> subdirectory. Like the example functions for commands in the distribution, the utility functions generating matches all follow the convention of returning status zero if they generated completions and non-zero if no matching completions could be added. </p>
 <dl>
-<dt>
-</dt><dd> <code>_absolute_command_paths</code> This function completes external commands as absolute paths (unlike <code>_command_names -e</code> which completes their basenames). It takes no arguments.</dd>
+<dd> <code>_absolute_command_paths</code> This function completes external commands as absolute paths (unlike <code>_command_names -e</code> which completes their basenames). It takes no arguments.</dd>
 <dt><code>_all_labels</code> [ <code>-x</code> ] [ <code>-12VJ</code> ] <i>tag</i> <i>name</i> <i>descr</i> [ <i>command</i> <i>arg</i> &#8230; ]</dt>
 <dd> This is a convenient interface to the <code>_next_label</code> function below, implementing the loop shown in the <code>_next_label</code> example. The <i>command</i> and its arguments are called to generate the matches. The options stored in the parameter <i>name</i> will automatically be inserted into the <i>arg</i>s passed to the <i>command</i>. Normally, they are put directly after the <i>command</i>, but if one of the <i>arg</i>s is a single hyphen, they are inserted directly before that. If the hyphen is the last argument, it will be removed from the argument list before the <i>command</i> is called. This allows <code>_all_labels</code> to be used in almost all cases where the matches can be generated by a single call to the <code>compadd</code> builtin command or by a call to one of the utility functions.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>local expl
 ...
@@ -1504,13 +1369,11 @@ fi</code>
 <dt><code>_alternative</code> [ <code>-O</code> <i>name</i> ] [ <code>-C</code> <i>name</i> ] <i>spec</i> &#8230;</dt>
 <dd> This function is useful in simple cases where multiple tags are available. Essentially it implements a loop like the one described for the <code>_tags</code> function below.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The tags to use and the action to perform if a tag is requested are described using the <i>spec</i>s which are of the form: `<i>tag</i><code>:</code><i>descr</i><code>:</code><i>action</i>&#8216;. The <i>tag</i>s are offered using <code>_tags</code> and if the tag is requested, the <i>action</i> is executed with the given description <i>descr</i>. The <i>action</i>s are those accepted by the <code>_arguments</code> function (described below), excluding the `<code>-&gt;</code><i>state</i>&#8216; and `<code>=</code><i>&#8230;</i>&#8216; forms. </p>
 <p> For example, the <i>action</i> may be a simple function call: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>_alternative \ 
     'users:user:_users' \ 
@@ -1521,32 +1384,25 @@ fi</code>
 <p> Like <code>_arguments</code>, this function uses <code>_all_labels</code> to execute the actions, which will loop over all sets of tags. Special handling is only required if there is an additional valid tag, for example inside a function called from <code>_alternative</code>. </p>
 <p> The option `<code>-O</code> <i>name</i>&#8216; is used in the same way as by the <code>_arguments</code> function. In other words, the elements of the <i>name</i> array will be passed to <code>compadd</code> when executing an action. </p>
 <p> Like <code>_tags</code> this function supports the <code>-C</code> option to give a different name for the argument context field.</dl>
-<dt>
-</dt><dd> <code>_arguments </code>[ <code>-nswWCRS</code> ] [ <code>-A</code> <i>pat</i> ] [ <code>-O</code> <i>name</i> ] [ <code>-M</code> <i>matchspec</i> ]</dd>
-<dt>
-</dt><dd> [ <code>:</code> ] <i>spec</i> &#8230;</dd>
-<dt>
-</dt><dd> <code>_arguments </code>[ <i>opt</i> &#8230; ] <code>&#8211;</code><code>&#8211;</code> [ <code>-l</code> ] [ <code>-i</code> <i>pats</i> ] [ <code>-s</code> <i>pair</i> ]</dd>
-<dt>
-</dt><dd> [ <i>helpspec</i> &#8230;] This function can be used to give a complete specification for completion for a command whose arguments follow standard UNIX option and argument conventions.</dd>
+<dd> <code>_arguments </code>[ <code>-nswWCRS</code> ] [ <code>-A</code> <i>pat</i> ] [ <code>-O</code> <i>name</i> ] [ <code>-M</code> <i>matchspec</i> ]</dd>
+<dd> [ <code>:</code> ] <i>spec</i> &#8230;</dd>
+<dd> <code>_arguments </code>[ <i>opt</i> &#8230; ] <code>--</code><code>--</code> [ <code>-l</code> ] [ <code>-i</code> <i>pats</i> ] [ <code>-s</code> <i>pair</i> ]</dd>
+<dd> [ <i>helpspec</i> &#8230;] This function can be used to give a complete specification for completion for a command whose arguments follow standard UNIX option and argument conventions.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <i>Options Overview</i> </p>
 <p> Options to <code>_arguments</code> itself must be in separate words, i.e. <code>-s -w</code>, not <code>-sw</code>. The options are followed by <i>spec</i>s that describe options and arguments of the analyzed command. To avoid ambiguity, all options to <code>_arguments</code> itself may be separated from the <i>spec</i> forms by a single colon. </p>
-<p> The `<code>&#8211;</code><code>&#8211;</code>&#8216; form is used to intuit <i>spec</i> forms from the help output of the command being analyzed, and is described in detail below. The <i>opts</i> for the `<code>&#8211;</code><code>&#8211;</code>&#8216; form are otherwise the same options as the first form. Note that `<code>-s</code>&#8216; following `<code>&#8211;</code><code>&#8211;</code>&#8216; has a distinct meaning from `<code>-s</code>&#8216; preceding `<code>&#8211;</code><code>&#8211;</code>&#8216;, and both may appear. </p>
+<p> The `<code>--</code><code>--</code>&#8216; form is used to intuit <i>spec</i> forms from the help output of the command being analyzed, and is described in detail below. The <i>opts</i> for the `<code>--</code><code>--</code>&#8216; form are otherwise the same options as the first form. Note that `<code>-s</code>&#8216; following `<code>--</code><code>--</code>&#8216; has a distinct meaning from `<code>-s</code>&#8216; preceding `<code>--</code><code>--</code>&#8216;, and both may appear. </p>
 <p> The option switches <code>-s</code>, <code>-S</code>, <code>-A</code>, <code>-w</code>, and <code>-W</code> affect how <code>_arguments</code> parses the analyzed command line&#8217;s options. These switches are useful for commands with standard argument parsing. </p>
 <p> The options of <code>_arguments</code> have the following meanings: </p>
 </dd><dl>
-<dt>
-</dt><dd> <code>-n</code> With this option, <code>_arguments</code> sets the parameter <code>NORMARG</code> to the position of the first normal argument in the <code>$words</code> array, i.e. the position after the end of the options. If that argument has not been reached, <code>NORMARG</code> is set to <code>-1</code>. The caller should declare `<code>integer NORMARG</code>&#8216; if the <code>-n</code> option is passed; otherwise the parameter is not used.</dd>
+<dd> <code>-n</code> With this option, <code>_arguments</code> sets the parameter <code>NORMARG</code> to the position of the first normal argument in the <code>$words</code> array, i.e. the position after the end of the options. If that argument has not been reached, <code>NORMARG</code> is set to <code>-1</code>. The caller should declare `<code>integer NORMARG</code>&#8216; if the <code>-n</code> option is passed; otherwise the parameter is not used.</dd>
 <dt><code>-s</code></dt>
 <dd> Enable <i>option stacking</i> for single-letter options, whereby multiple single-letter options may be combined into a single word. For example, the two options `<code>-x</code>&#8216; and `<code>-y</code>&#8216; may be combined into a single word `<code>-xy</code>&#8216;. By default, every word corresponds to a single option name (`<code>-xy</code>&#8216; is a single option named `<code>xy</code>&#8216;).</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Options beginning with a single hyphen or plus sign are eligible for stacking; words beginning with two hyphens are not. </p>
-<p> Note that <code>-s</code> after <code>&#8211;</code><code>&#8211;</code> has a different meaning, which is documented in the segment entitled `Deriving <i>spec</i> forms from the help output&#8217;.</dd></dl>
+<p> Note that <code>-s</code> after <code>--</code><code>--</code> has a different meaning, which is documented in the segment entitled `Deriving <i>spec</i> forms from the help output&#8217;.</dd></dl>
 <dt><code>-w</code></dt>
 <dd> In combination with <code>-s</code>, allow option stacking even if one or more of the options take arguments. For example, if <code>-x</code> takes an argument, with no <code>-s</code>, `<code>-xy</code>&#8216; is considered as a single (unhandled) option; with <code>-s</code>, <code>-xy</code> is an option with the argument `<code>y</code>&#8216;; with both <code>-s</code> and <code>-w</code>, <code>-xy</code> is the option <code>-x</code> and the option <code>-y</code> with arguments to <code>-x</code> (and to <code>-y</code>, if it takes arguments) still to come in subsequent words.</dd>
 <dt><code>-W</code></dt>
@@ -1556,25 +1412,23 @@ fi</code>
 <dt><code>-R</code></dt>
 <dd> Return status 300 instead of zero when a <code>$state</code> is to be handled, in the `<code>-&gt;</code><i>string</i>&#8216; syntax.</dd>
 <dt><code>-S</code></dt>
-<dd> Do not complete options after a `<code>&#8211;</code><code>&#8211;</code>&#8216; appearing on the line, and ignore the `<code>&#8211;</code><code>&#8211;</code>&#8216;. For example, with <code>-S</code>, in the line</dd>
+<dd> Do not complete options after a `<code>--</code><code>--</code>&#8216; appearing on the line, and ignore the `<code>--</code><code>--</code>&#8216;. For example, with <code>-S</code>, in the line</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>foobar -x -- -y</code>
 </pre>
 </dd></dl>
-<p> the `<code>-x</code>&#8216; is considered an option, the `<code>-y</code>&#8216; is considered an argument, and the `<code>&#8211;</code><code>&#8211;</code>&#8216; is considered to be neither.</dl>
+<p> the `<code>-x</code>&#8216; is considered an option, the `<code>-y</code>&#8216; is considered an argument, and the `<code>--</code><code>--</code>&#8216; is considered to be neither.</dl>
 <dt><code>-A</code> <i>pat</i></dt>
 <dd> Do not complete options after the first non-option argument on the line. <i>pat</i> is a pattern matching all strings which are not to be taken as arguments. For example, to make <code>_arguments</code> stop completing options after the first normal argument, but ignoring all strings starting with a hyphen even if they are not described by one of the <i>optspec</i>s, the form is `<code>-A &quot;-*&quot;</code>&#8216;.</dd>
 <dt><code>-O</code> <i>name</i></dt>
 <dd> Pass the elements of the array <i>name</i> as arguments to functions called to execute <i>action</i>s. This is discussed in detail below.</dd>
 <dt><code>-M</code> <i>matchspec</i></dt>
-<dd> Use the match specification <i>matchspec</i> for completing option names and values. The default <i>matchspec</i> allows partial word completion after `<code>_</code>&#8216; and `<code>&#8211;</code>&#8216;, such as completing `<code>-f-b</code>&#8216; to `<code>-foo-bar</code>&#8216;. The default <i>matchspec</i> is:</dd>
+<dd> Use the match specification <i>matchspec</i> for completing option names and values. The default <i>matchspec</i> allows partial word completion after `<code>_</code>&#8216; and `<code>--</code>&#8216;, such as completing `<code>-f-b</code>&#8216; to `<code>-foo-bar</code>&#8216;. The default <i>matchspec</i> is:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>r:|[_-]=* r:|=*</code>
 </pre>
@@ -1583,101 +1437,76 @@ fi</code>
 <p> <i>spec</i>s: overview </p>
 <p> Each of the following forms is a <i>spec</i> describing individual sets of options or arguments on the command line being analyzed. </p>
 <dl>
-<dt>
-</dt><dd> <i>n</i><code>:</code><i>message</i><code>:</code><i>action</i></dd>
-<dt>
-</dt><dd> <i>n</i><code>::</code><i>message</i><code>:</code><i>action</i> This describes the <i>n</i>&#8216;th normal argument. The <i>message</i> will be printed above the matches generated and the <i>action</i> indicates what can be completed in this position (see below). If there are two colons before the <i>message</i> the argument is optional. If the <i>message</i> contains only white space, nothing will be printed above the matches unless the action adds an explanation string itself.</dd>
-<dt>
-</dt><dd> <code>:</code><i>message</i><code>:</code><i>action</i></dd>
-<dt>
-</dt><dd> <code>::</code><i>message</i><code>:</code><i>action</i> Similar, but describes the <i>next</i> argument, whatever number that happens to be. If all arguments are specified in this form in the correct order the numbers are unnecessary.</dd>
-<dt>
-</dt><dd> <code>*:</code><i>message</i><code>:</code><i>action</i></dd>
-<dt>
-</dt><dd> <code>*::</code><i>message</i><code>:</code><i>action</i></dd>
-<dt>
-</dt><dd> <code>*:::</code><i>message</i><code>:</code><i>action</i> This describes how arguments (usually non-option arguments, those not beginning with <code>&#8211;</code> or <code>+</code>) are to be completed when neither of the first two forms was provided. Any number of arguments can be completed in this fashion.</dd>
+<dd> <i>n</i><code>:</code><i>message</i><code>:</code><i>action</i></dd>
+<dd> <i>n</i><code>::</code><i>message</i><code>:</code><i>action</i> This describes the <i>n</i>&#8216;th normal argument. The <i>message</i> will be printed above the matches generated and the <i>action</i> indicates what can be completed in this position (see below). If there are two colons before the <i>message</i> the argument is optional. If the <i>message</i> contains only white space, nothing will be printed above the matches unless the action adds an explanation string itself.</dd>
+<dd> <code>:</code><i>message</i><code>:</code><i>action</i></dd>
+<dd> <code>::</code><i>message</i><code>:</code><i>action</i> Similar, but describes the <i>next</i> argument, whatever number that happens to be. If all arguments are specified in this form in the correct order the numbers are unnecessary.</dd>
+<dd> <code>*:</code><i>message</i><code>:</code><i>action</i></dd>
+<dd> <code>*::</code><i>message</i><code>:</code><i>action</i></dd>
+<dd> <code>*:::</code><i>message</i><code>:</code><i>action</i> This describes how arguments (usually non-option arguments, those not beginning with <code>--</code> or <code>+</code>) are to be completed when neither of the first two forms was provided. Any number of arguments can be completed in this fashion.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> With two colons before the <i>message</i>, the <code>words</code> special array and the <code>CURRENT</code> special parameter are modified to refer only to the normal arguments when the <i>action</i> is executed or evaluated. With three colons before the <i>message</i> they are modified to refer only to the normal arguments covered by this description.</dd></dl>
-<dt>
-</dt><dd> <i>optspec</i></dd>
-<dt>
-</dt><dd> <i>optspec</i><code>:</code><i>&#8230;</i> This describes an option. The colon indicates handling for one or more arguments to the option; if it is not present, the option is assumed to take no arguments.</dd>
+<dd> <i>optspec</i></dd>
+<dd> <i>optspec</i><code>:</code><i>&#8230;</i> This describes an option. The colon indicates handling for one or more arguments to the option; if it is not present, the option is assumed to take no arguments.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The following forms are available for the initial <i>optspec</i>, whether or not the option has arguments. </p>
 </dd><dl>
-<dt>
-</dt><dd> <code>*</code><i>optspec</i> Here <i>optspec</i> is one of the remaining forms below. This indicates the following <i>optspec</i> may be repeated. Otherwise if the corresponding option is already present on the command line to the left of the cursor it will not be offered again.</dd>
-<dt>
-</dt><dd> <code>&#8211;</code><i>optname</i></dd>
-<dt>
-</dt><dd> <code>+</code><i>optname</i> In the simplest form the <i>optspec</i> is just the option name beginning with a minus or a plus sign, such as `<code>-foo</code>&#8216;. The first argument for the option (if any) must follow as a <i>separate</i> word directly after the option.</dd>
+<dd> <code>*</code><i>optspec</i> Here <i>optspec</i> is one of the remaining forms below. This indicates the following <i>optspec</i> may be repeated. Otherwise if the corresponding option is already present on the command line to the left of the cursor it will not be offered again.</dd>
+<dd> <code>--</code><i>optname</i></dd>
+<dd> <code>+</code><i>optname</i> In the simplest form the <i>optspec</i> is just the option name beginning with a minus or a plus sign, such as `<code>-foo</code>&#8216;. The first argument for the option (if any) must follow as a <i>separate</i> word directly after the option.</dd>
 <dl>
-<dt>
-</dt><dd>
-<p> Either of `<code>-+</code><i>optname</i>&#8216; and `<code>+-</code><i>optname</i>&#8216; can be used to specify that <code>&#8211;</code><i>optname</i> and <code>+</code><i>optname</i> are both valid. </p>
-<p> In all the remaining forms, the leading `<code>&#8211;</code>&#8216; may be replaced by or paired with `<code>+</code>&#8216; in this way.</dd></dl>
-<dt><code>&#8211;</code><i>optname</i><code>&#8211;</code></dt>
+<dd>
+<p> Either of `<code>-+</code><i>optname</i>&#8216; and `<code>+-</code><i>optname</i>&#8216; can be used to specify that <code>--</code><i>optname</i> and <code>+</code><i>optname</i> are both valid. </p>
+<p> In all the remaining forms, the leading `<code>--</code>&#8216; may be replaced by or paired with `<code>+</code>&#8216; in this way.</dd></dl>
+<dt><code>--</code><i>optname</i><code>--</code></dt>
 <dd> The first argument of the option must come directly after the option name <i>in the same word</i>. For example, `<code>-foo-:</code><i>&#8230;</i>&#8216; specifies that the completed option and argument will look like `<code>-foo</code><i>arg</i>&#8216;.</dd>
-<dt><code>&#8211;</code><i>optname</i><code>+</code></dt>
+<dt><code>--</code><i>optname</i><code>+</code></dt>
 <dd> The first argument may appear immediately after <i>optname</i> in the same word, or may appear as a separate word after the option. For example, `<code>-foo+:</code><i>&#8230;</i>&#8216; specifies that the completed option and argument will look like either `<code>-foo</code><i>arg</i>&#8216; or `<code>-foo</code> <i>arg</i>&#8216;.</dd>
-<dt><code>&#8211;</code><i>optname</i><code>=</code></dt>
+<dt><code>--</code><i>optname</i><code>=</code></dt>
 <dd> The argument may appear as the next word, or in same word as the option name provided that it is separated from it by an equals sign, for example `<code>-foo=</code><i>arg</i>&#8216; or `<code>-foo</code> <i>arg</i>&#8216;.</dd>
-<dt><code>&#8211;</code><i>optname</i><code>=-</code></dt>
+<dt><code>--</code><i>optname</i><code>=-</code></dt>
 <dd> The argument to the option must appear after an equals sign in the same word, and may not be given in the next argument.</dd>
 <dt><i>optspec</i><code>[</code><i>explanation</i><code>]</code></dt>
 <dd> An explanation string may be appended to any of the preceding forms of <i>optspec</i> by enclosing it in brackets, as in `<code>-q[query operation]</code>&#8216;.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <code>verbose</code> style is used to decide whether the explanation strings are displayed with the option in a completion listing. </p>
 <p> If no bracketed explanation string is given but the <code>auto-description</code> style is set and only one argument is described for this <i>optspec</i>, the value of the style is displayed, with any appearance of the sequence `<code>%d</code>&#8216; in it replaced by the <i>message</i> of the first <i>optarg</i> that follows the <i>optspec</i>; see below.</dd></dl>
 </dl>
 <p> It is possible for options with a literal `<code>+</code>&#8216; or `<code>=</code>&#8216; to appear, but that character must be quoted, for example `<code>-\+</code>&#8216;. </p>
 <p> Each <i>optarg</i> following an <i>optspec</i> must take one of the following forms: </p>
 <dl>
-<dt>
-</dt><dd> <code>:</code><i>message</i><code>:</code><i>action</i></dd>
-<dt>
-</dt><dd> <code>::</code><i>message</i><code>:</code><i>action</i> An argument to the option; <i>message</i> and <i>action</i> are treated as for ordinary arguments. In the first form, the argument is mandatory, and in the second form it is optional.</dd>
+<dd> <code>:</code><i>message</i><code>:</code><i>action</i></dd>
+<dd> <code>::</code><i>message</i><code>:</code><i>action</i> An argument to the option; <i>message</i> and <i>action</i> are treated as for ordinary arguments. In the first form, the argument is mandatory, and in the second form it is optional.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This group may be repeated for options which take multiple arguments. In other words, <code>:</code><i>message1</i><code>:</code><i>action1</i><code>:</code><i>message2</i><code>:</code><i>action2</i> specifies that the option takes two arguments.</dd></dl>
-<dt>
-</dt><dd> <code>:*</code><i>pattern</i><code>:</code><i>message</i><code>:</code><i>action</i></dd>
-<dt>
-</dt><dd> <code>:*</code><i>pattern</i><code>::</code><i>message</i><code>:</code><i>action</i></dd>
-<dt>
-</dt><dd> <code>:*</code><i>pattern</i><code>:::</code><i>message</i><code>:</code><i>action</i> This describes multiple arguments. Only the last <i>optarg</i> for an option taking multiple arguments may be given in this form. If the <i>pattern</i> is empty (i.e. <code>:*:</code>), all the remaining words on the line are to be completed as described by the <i>action</i>; otherwise, all the words up to and including a word matching the <i>pattern</i> are to be completed using the <i>action</i>.</dd>
+<dd> <code>:*</code><i>pattern</i><code>:</code><i>message</i><code>:</code><i>action</i></dd>
+<dd> <code>:*</code><i>pattern</i><code>::</code><i>message</i><code>:</code><i>action</i></dd>
+<dd> <code>:*</code><i>pattern</i><code>:::</code><i>message</i><code>:</code><i>action</i> This describes multiple arguments. Only the last <i>optarg</i> for an option taking multiple arguments may be given in this form. If the <i>pattern</i> is empty (i.e. <code>:*:</code>), all the remaining words on the line are to be completed as described by the <i>action</i>; otherwise, all the words up to and including a word matching the <i>pattern</i> are to be completed using the <i>action</i>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Multiple colons are treated as for the `<code>*:</code><i>&#8230;</i>&#8216; forms for ordinary arguments: when the <i>message</i> is preceded by two colons, the <code>words</code> special array and the <code>CURRENT</code> special parameter are modified during the execution or evaluation of the <i>action</i> to refer only to the words after the option. When preceded by three colons, they are modified to refer only to the words covered by this description.</dd></dl>
 </dl>
 </dl>
 </dl>
 <p> Any literal colon in an <i>optname</i>, <i>message</i>, or <i>action</i> must be preceded by a backslash, `<code>\:</code>&#8216;. </p>
 <p> Each of the forms above may be preceded by a list in parentheses of option names and argument numbers. If the given option is on the command line, the options and arguments indicated in parentheses will not be offered. For example, `<code>(-two -three 1)-one:</code><i>&#8230;</i>&#8216; completes the option `<code>-one</code>&#8216;; if this appears on the command line, the options <code>-two</code> and <code>-three</code> and the first ordinary argument will not be completed after it. `<code>(-foo):</code><i>&#8230;</i>&#8216; specifies an ordinary argument completion; <code>-foo</code> will not be completed if that argument is already present. </p>
-<p> Other items may appear in the list of excluded options to indicate various other items that should not be applied when the current specification is matched: a single star (<code>*</code>) for the rest arguments (i.e. a specification of the form `<code>*:</code><i>&#8230;</i>&#8216;); a colon (<code>:</code>) for all normal (non-option-) arguments; and a hyphen (<code>&#8211;</code>) for all options. For example, if `<code>(*)</code>&#8216; appears before an option and the option appears on the command line, the list of remaining arguments (those shown in the above table beginning with `<code>*:</code>&#8216;) will not be completed. </p>
+<p> Other items may appear in the list of excluded options to indicate various other items that should not be applied when the current specification is matched: a single star (<code>*</code>) for the rest arguments (i.e. a specification of the form `<code>*:</code><i>&#8230;</i>&#8216;); a colon (<code>:</code>) for all normal (non-option-) arguments; and a hyphen (<code>--</code>) for all options. For example, if `<code>(*)</code>&#8216; appears before an option and the option appears on the command line, the list of remaining arguments (those shown in the above table beginning with `<code>*:</code>&#8216;) will not be completed. </p>
 <p> To aid in reuse of specifications, it is possible to precede any of the forms above with `<code>!</code>&#8216;; then the form will no longer be completed, although if the option or argument appears on the command line they will be skipped as normal. The main use for this is when the arguments are given by an array, and <code>_arguments</code> is called repeatedly for more specific contexts: on the first call `<code>_arguments $global_options</code>&#8216; is used, and on subsequent calls `<code>_arguments !$^global_options</code>&#8216;. </p>
 <p> <i>spec</i>s: actions </p>
 <p> In each of the forms above the <i>action</i> determines how completions should be generated. Except for the `<code>-&gt;</code><i>string</i>&#8216; form below, the <i>action</i> will be executed by calling the <code>_all_labels</code> function to process all tag labels. No special handling of tags is needed unless a function call introduces a new one. </p>
 <p> The functions called to execute <i>action</i>s will be called with the elements of the array named by the `<code>-O</code> <i>name</i>&#8216; option as arguments. This can be used, for example, to pass the same set of options for the <code>compadd</code> builtin to all <i>action</i>s. </p>
 <p> The forms for <i>action</i> are as follows. </p>
 <dl>
-<dt>
-</dt><dd> (single unquoted space) This is useful where an argument is required but it is not possible or desirable to generate matches for it. The <i>message</i> will be displayed but no completions listed. Note that even in this case the colon at the end of the <i>message</i> is needed; it may only be omitted when neither a <i>message</i> nor an <i>action</i> is given.</dd>
+<dd> (single unquoted space) This is useful where an argument is required but it is not possible or desirable to generate matches for it. The <i>message</i> will be displayed but no completions listed. Note that even in this case the colon at the end of the <i>message</i> is needed; it may only be omitted when neither a <i>message</i> nor an <i>action</i> is given.</dd>
 <dt><code>(</code><i>item1</i> <i>item2</i> <i>&#8230;</i><code>)</code></dt>
 <dd> One of a list of possible matches, for example:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>:foo:(foo bar baz</code><code>)</code>
 </pre>
@@ -1687,8 +1516,7 @@ fi</code>
 <dd> Similar to the above, but with descriptions for each possible match. Note the backslash before the colon. For example,</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>:foo:((a\:bar b\:baz</code><code>))</code>
 </pre>
@@ -1697,15 +1525,13 @@ fi</code>
 <dt><code>-&gt;</code><i>string</i></dt>
 <dd> In this form, <code>_arguments</code> processes the arguments and options and then returns control to the calling function with parameters set to indicate the state of processing; the calling function then makes its own arrangements for generating completions. For example, functions that implement a state machine can use this type of action.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Where <code>_arguments</code> encounters <i>action</i> in the `<code>-&gt;</code><i>string</i>&#8216; format, it will strip all leading and trailing whitespace from <i>string</i> and set the array <code>state</code> to the set of all <i>string</i>s for which an action is to be performed. The elements of the array <code>state_descr</code> are assigned the corresponding <i>message</i> field from each <i>optarg</i> containing such an <i>action</i>. </p>
 <p> By default and in common with all other well behaved completion functions, _arguments returns status zero if it was able to add matches and non-zero otherwise. However, if the <code>-R</code> option is given, <code>_arguments</code> will instead return a status of 300 to indicate that <code>$state</code> is to be handled. </p>
 <p> In addition to <code>$state</code> and <code>$state_descr</code>, <code>_arguments</code> also sets the global parameters `<code>context</code>&#8216;, `<code>line</code>&#8216; and `<code>opt_args</code>&#8216; as described below, and does not reset any changes made to the special parameters such as <code>PREFIX</code> and <code>words</code>. This gives the calling function the choice of resetting these parameters or propagating changes in them. </p>
 <p> A function calling <code>_arguments</code> with at least one action containing a `<code>-&gt;</code><i>string</i>&#8216; must therefore declare appropriate local parameters: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>local context state state_descr line
 typeset -A opt_args</code>
@@ -1717,25 +1543,20 @@ typeset -A opt_args</code>
 <dt><code>= </code><i>action</i></dt>
 <dd> If the <i>action</i> starts with `<code>= </code>&#8216; (an equals sign followed by a space), <code>_arguments</code> will insert the contents of the <i>argument</i> field of the current context as the new first element in the <code>words</code> special array and increment the value of the <code>CURRENT</code> special parameter. This has the effect of inserting a dummy word onto the completion command line while not changing the point at which completion is taking place.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This is most useful with one of the specifiers that restrict the words on the command line on which the <i>action</i> is to operate (the two- and three-colon forms above). One particular use is when an <i>action</i> itself causes <code>_arguments</code> on a restricted range; it is necessary to use this trick to insert an appropriate command name into the range for the second call to <code>_arguments</code> to be able to parse the line.</dd></dl>
-<dt>
-</dt><dd> <i></i>word&#8230;</dd>
-<dt>
-</dt><dd> <i>word&#8230;</i> This covers all forms other than those above. If the <i>action</i> starts with a space, the remaining list of words will be invoked unchanged.</dd>
+<dd> <i></i>word&#8230;</dd>
+<dd> <i>word&#8230;</i> This covers all forms other than those above. If the <i>action</i> starts with a space, the remaining list of words will be invoked unchanged.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Otherwise it will be invoked with some extra strings placed after the first word; these are to be passed down as options to the <code>compadd</code> builtin. They ensure that the state specified by <code>_arguments</code>, in particular the descriptions of options and arguments, is correctly passed to the completion command. These additional arguments are taken from the array parameter `<code>expl</code>&#8216;; this will be set up before executing the <i>action</i> and hence may be referred to inside it, typically in an expansion of the form `<code>$expl[@]</code>&#8216; which preserves empty elements of the array.</dd></dl>
 </dl>
 <p> During the performance of the action the array `<code>line</code>&#8216; will be set to the normal arguments from the command line, i.e. the words from the command line after the command name excluding all options and their arguments. Options are stored in the associative array `<code>opt_args</code>&#8216; with option names as keys and their arguments as the values. For options that have more than one argument these are given as one string, separated by colons. All colons and backslashes in the original arguments are preceded with backslashes. </p>
-<p> The parameter `<code>context</code>&#8216; is set when returning to the calling function to perform an action of the form `<code>-&gt;</code><i>string</i>&#8216;. It is set to an array of elements corresponding to the elements of <code>$state</code>. Each element is a suitable name for the argument field of the context: either a string of the form `<code>option</code><i>-opt</i><code>&#8211;</code><i>n</i>&#8216; for the <i>n</i>&#8216;th argument of the option <i>-opt</i>, or a string of the form `<code>argument-</code><i>n</i>&#8216; for the <i>n</i>&#8216;th argument. For `rest&#8217; arguments, that is those in the list at the end not handled by position, <i>n</i> is the string `<code>rest</code>&#8216;. For example, when completing the argument of the <code>-o</code> option, the name is `<code>option-o-1</code>&#8216;, while for the second normal (non-option-) argument it is `<code>argument-2</code>&#8216;. </p>
+<p> The parameter `<code>context</code>&#8216; is set when returning to the calling function to perform an action of the form `<code>-&gt;</code><i>string</i>&#8216;. It is set to an array of elements corresponding to the elements of <code>$state</code>. Each element is a suitable name for the argument field of the context: either a string of the form `<code>option</code><i>-opt</i><code>--</code><i>n</i>&#8216; for the <i>n</i>&#8216;th argument of the option <i>-opt</i>, or a string of the form `<code>argument-</code><i>n</i>&#8216; for the <i>n</i>&#8216;th argument. For `rest&#8217; arguments, that is those in the list at the end not handled by position, <i>n</i> is the string `<code>rest</code>&#8216;. For example, when completing the argument of the <code>-o</code> option, the name is `<code>option-o-1</code>&#8216;, while for the second normal (non-option-) argument it is `<code>argument-2</code>&#8216;. </p>
 <p> Furthermore, during the evaluation of the <i>action</i> the context name in the <code>curcontext</code> parameter is altered to append the same string that is stored in the <code>context</code> parameter. </p>
 <p> The option <code>-C</code> tells <code>_arguments</code> to modify the <code>curcontext</code> parameter for an action of the form `<code>-&gt;</code><i>state</i>&#8216;. This is the standard parameter used to keep track of the current context. Here it (and not the <code>context</code> array) should be made local to the calling function to avoid passing back the modified value and should be initialised to the current value at the start of the function: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>local curcontext=&quot;$curcontext&quot;</code>
 </pre>
@@ -1744,8 +1565,7 @@ typeset -A opt_args</code>
 <p> <i>Grouping Options</i> </p>
 <p> Options can be grouped to simplify exclusion lists. A group is introduced with `<code>+</code>&#8216; followed by a name for the group in the subsequent word. Whole groups can then be referenced in an exclusion list or a group name can be used to disambiguate between two forms of the same option. For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>_arguments \ 
     '(group2--x)-a' \ 
@@ -1758,8 +1578,7 @@ typeset -A opt_args</code>
 </dd></dl>
 <p> If the name of a group is specified in the form `<code>(</code><i>name</i><code>)</code>&#8216; then only one value from that group will ever be completed; more formally, all specifications are mutually exclusive to all other specifications in that group. This is useful for defining options that are aliases for each other. For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 _arguments \<br/>
     &#8211;<br/>
     a &#8211; b \<br/>
@@ -1777,13 +1596,12 @@ _arguments \<br/>
 }<br/>
 &#8216;[list]&#8217;
 </dl>
-<p> If an option in a group appears on the command line, it is stored in the associative array `<code>opt_args</code>&#8216; with &#8216;<i>group</i><code>&#8211;</code><i>option</i>&#8216; as a key. In the example above, a key `<code>operation&#8211;c</code>&#8216; is used if the option `<code>-c</code>&#8216; is present on the command line. </p>
+<p> If an option in a group appears on the command line, it is stored in the associative array `<code>opt_args</code>&#8216; with &#8216;<i>group</i><code>--</code><i>option</i>&#8216; as a key. In the example above, a key `<code>operation--c</code>&#8216; is used if the option `<code>-c</code>&#8216; is present on the command line. </p>
 <p> <i>Specifying Multiple Sets of Arguments</i> </p>
 <p> It is possible to specify multiple sets of options and arguments with the sets separated by single hyphens. This differs from groups in that sets are considered to be mutually exclusive of each other. </p>
 <p> Specifications before the first set and from any group are common to all sets. For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>_arguments \ 
     -a \ 
@@ -1798,12 +1616,11 @@ _arguments \<br/>
 <p> As for groups, the name of a set may appear in exclusion lists, either alone or preceding a normal option or argument specification. </p>
 <p> The completion code has to parse the command line separately for each set. This can be slow so sets should only be used when necessary. A useful alternative is often an option specification with rest-arguments (as in `<code>-foo:*:&#8230;</code>&#8216;); here the option <code>-foo</code> swallows up all remaining arguments as described by the <i>optarg</i> definitions. </p>
 <p> <i>Deriving spec</i> forms from the help output </p>
-<p> The option `<code>&#8211;</code><code>&#8211;</code>&#8216; allows <code>_arguments</code> to work out the names of long options that support the `<code>&#8211;</code><code>-help</code>&#8216; option which is standard in many GNU commands. The command word is called with the argument `<code>&#8211;</code><code>-help</code>&#8216; and the output examined for option names. Clearly, it can be dangerous to pass this to commands which may not support this option as the behaviour of the command is unspecified. </p>
-<p> In addition to options, `<code>_arguments &#8211;</code><code>&#8211;</code>&#8216; will try to deduce the types of arguments available for options when the form `<code>&#8211;</code><code>&#8211;</code><i>opt</i><code>=</code><i>val</i>&#8216; is valid. It is also possible to provide hints by examining the help text of the command and adding <i>helpspec</i> of the form `<i>pattern</i><code>:</code><i>message</i><code>:</code><i>action</i>&#8216;; note that other <code>_arguments</code> <i>spec</i> forms are not used. The <i>pattern</i> is matched against the help text for an option, and if it matches the <i>message</i> and <i>action</i> are used as for other argument specifiers. The special case of `<code>*:</code>&#8216; means both <i>message</i> and <i>action</i> are empty, which has the effect of causing options having no description in the help output to be ordered in listings ahead of options that have a description. </p>
+<p> The option `<code>--</code><code>--</code>&#8216; allows <code>_arguments</code> to work out the names of long options that support the `<code>--</code><code>-help</code>&#8216; option which is standard in many GNU commands. The command word is called with the argument `<code>--</code><code>-help</code>&#8216; and the output examined for option names. Clearly, it can be dangerous to pass this to commands which may not support this option as the behaviour of the command is unspecified. </p>
+<p> In addition to options, `<code>_arguments --</code><code>--</code>&#8216; will try to deduce the types of arguments available for options when the form `<code>--</code><code>--</code><i>opt</i><code>=</code><i>val</i>&#8216; is valid. It is also possible to provide hints by examining the help text of the command and adding <i>helpspec</i> of the form `<i>pattern</i><code>:</code><i>message</i><code>:</code><i>action</i>&#8216;; note that other <code>_arguments</code> <i>spec</i> forms are not used. The <i>pattern</i> is matched against the help text for an option, and if it matches the <i>message</i> and <i>action</i> are used as for other argument specifiers. The special case of `<code>*:</code>&#8216; means both <i>message</i> and <i>action</i> are empty, which has the effect of causing options having no description in the help output to be ordered in listings ahead of options that have a description. </p>
 <p> For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 _arguments&#8211; &#8216;*\*:toggle:(yes no)&#8217; \<br/>
               &#8216;*=FILE*:file:_files&#8217; \<br/>
               &#8216;*=DIR*:directory:_files -/&#8217; \<br/>
@@ -1811,31 +1628,28 @@ _arguments&#8211; &#8216;*\*:toggle:(yes no)&#8217; \<br/>
 </dd></dl>
 <p> Here, `<code>yes</code>&#8216; and `<code>no</code>&#8216; will be completed as the argument of options whose description ends in a star; file names will be completed for options that contain the substring `<code>=FILE</code>&#8216; in the description; and directories will be completed for options whose description contains `<code>=DIR</code>&#8216; or `<code>=PATH</code>&#8216;. The last three are in fact the default and so need not be given explicitly, although it is possible to override the use of these patterns. A typical help text which uses this feature is: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>  -C, --directory=DIR          change to directory DIR</code>
 </pre>
 </dd></dl>
-<p> so that the above specifications will cause directories to be completed after `<code>&#8211;</code><code>-directory</code>&#8216;, though not after `<code>-C</code>&#8216;. </p>
+<p> so that the above specifications will cause directories to be completed after `<code>--</code><code>-directory</code>&#8216;, though not after `<code>-C</code>&#8216;. </p>
 <p> Note also that <code>_arguments</code> tries to find out automatically if the argument for an option is optional. This can be specified explicitly by doubling the colon before the <i>message</i>. </p>
 <p> If the <i>pattern</i> ends in `<code>(-)</code>&#8216;, this will be removed from the pattern and the <i>action</i> will be used only directly after the `<code>=</code>&#8216;, not in the next word. This is the behaviour of a normal specification defined with the form `<code>=-</code>&#8216;. </p>
-<p> By default, the command (with the option `<code>&#8211;help</code>&#8216;) is run after resetting all the locale categories (except for <code>LC_CTYPE</code>) to `<code>C</code>&#8216;. If the localized help output is known to work, the option `<code>-l</code>&#8216; can be specified after the `<code>_arguments &#8211;</code><code>&#8211;</code>&#8216; so that the command is run in the current locale. </p>
-<p> The `<code>_arguments &#8211;</code><code>&#8211;</code>&#8216; can be followed by the option `<code>-i</code> <i>patterns</i>&#8216; to give patterns for options which are not to be completed. The patterns can be given as the name of an array parameter or as a literal list in parentheses. For example, </p>
+<p> By default, the command (with the option `<code>--help</code>&#8216;) is run after resetting all the locale categories (except for <code>LC_CTYPE</code>) to `<code>C</code>&#8216;. If the localized help output is known to work, the option `<code>-l</code>&#8216; can be specified after the `<code>_arguments --</code><code>--</code>&#8216; so that the command is run in the current locale. </p>
+<p> The `<code>_arguments --</code><code>--</code>&#8216; can be followed by the option `<code>-i</code> <i>patterns</i>&#8216; to give patterns for options which are not to be completed. The patterns can be given as the name of an array parameter or as a literal list in parentheses. For example, </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>_arguments -- -i \ 
     &quot;(--(en|dis)able-FEATURE*)&quot;</code>
 </pre>
 </dd></dl>
-<p> will cause completion to ignore the options `<code>&#8211;</code><code>-enable-FEATURE</code>&#8216; and `<code>&#8211;</code><code>-disable-FEATURE</code>&#8216; (this example is useful with GNU <code>configure</code>). </p>
-<p> The `<code>_arguments &#8211;</code><code>&#8211;</code>&#8216; form can also be followed by the option `<code>-s</code> <i>pair</i>&#8216; to describe option aliases. The <i>pair</i> consists of a list of alternating patterns and corresponding replacements, enclosed in parens and quoted so that it forms a single argument word in the <code>_arguments</code> call. </p>
-<p> For example, some <code>configure</code>-script help output describes options only as `<code>&#8211;</code><code>-enable-foo</code>&#8216;, but the script also accepts the negated form `<code>&#8211;</code><code>-disable-foo</code>&#8216;. To allow completion of the second form: </p>
+<p> will cause completion to ignore the options `<code>--</code><code>-enable-FEATURE</code>&#8216; and `<code>--</code><code>-disable-FEATURE</code>&#8216; (this example is useful with GNU <code>configure</code>). </p>
+<p> The `<code>_arguments --</code><code>--</code>&#8216; form can also be followed by the option `<code>-s</code> <i>pair</i>&#8216; to describe option aliases. The <i>pair</i> consists of a list of alternating patterns and corresponding replacements, enclosed in parens and quoted so that it forms a single argument word in the <code>_arguments</code> call. </p>
+<p> For example, some <code>configure</code>-script help output describes options only as `<code>--</code><code>-enable-foo</code>&#8216;, but the script also accepts the negated form `<code>--</code><code>-disable-foo</code>&#8216;. To allow completion of the second form: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>_arguments -- -s &quot;((#s)--enable- --disable-)&quot;</code>
 </pre>
@@ -1844,8 +1658,7 @@ _arguments&#8211; &#8216;*\*:toggle:(yes no)&#8217; \<br/>
 <p> Finally, note that <code>_arguments</code> generally expects to be the primary function handling any completion for which it is used. It may have side effects which change the treatment of any matches added by other functions called after it. To combine <code>_arguments</code> with other functions, those functions should be called either before <code>_arguments</code>, as an <i>action</i> within a <i>spec</i>, or in handlers for `<code>-&gt;</code><i>state</i>&#8216; actions. </p>
 <p> Here is a more general example of the use of <code>_arguments</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>_arguments '-l+:left border:' \ 
            '-format:paper size:(letter A4)' \ 
@@ -1861,12 +1674,10 @@ _arguments&#8211; &#8216;*\*:toggle:(yes no)&#8217; \<br/>
 <dt><code>_cache_invalid</code> <i>cache_identifier</i></dt>
 <dd> This function returns status zero if the completions cache corresponding to the given cache identifier needs rebuilding. It determines this by looking up the <code>cache-policy</code> style for the current context. This should provide a function name which is run with the full path to the relevant cache file as the only argument.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Example: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>_example_caching_policy () {
     # rebuild if cache is more than a week old
@@ -1880,51 +1691,43 @@ _arguments&#8211; &#8216;*\*:toggle:(yes no)&#8217; \<br/>
 <dt><code>_call_function</code> <i>return</i> <i>name</i> [ <i>arg</i> &#8230; ]</dt>
 <dd> If a function <i>name</i> exists, it is called with the arguments <i>arg</i>s. The <i>return</i> argument gives the name of a parameter in which the return status from the function <i>name</i> should be stored; if <i>return</i> is empty or a single hyphen it is ignored.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The return status of <code>_call_function</code> itself is zero if the function <i>name</i> exists and was called and non-zero otherwise.</dd></dl>
 <dt><code>_call_program</code> [ <code>-l</code> ] [ <code>-p</code> ] <i>tag</i> <i>string</i> &#8230;</dt>
 <dd> This function provides a mechanism for the user to override the use of an external command. It looks up the <code>command</code> style with the supplied <i>tag</i>. If the style is set, its value is used as the command to execute. The <i>string</i>s from the call to <code>_call_program</code>, or from the style if set, are concatenated with spaces between them and the resulting string is evaluated. The return status is the return status of the command called.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> By default, the command is run in an environment where all the locale categories (except for <code>LC_CTYPE</code>) are reset to `<code>C</code>&#8216; by calling the utility function <code>_comp_locale</code> (see below). If the option `<code>-l</code>&#8216; is given, the command is run with the current locale. </p>
 <p> If the option `<code>-p</code>&#8216; is supplied it indicates that the command output is influenced by the permissions it is run with. If the <code>gain-privileges</code> style is set to true, <code>_call_program</code> will make use of commands such as <code>sudo</code>, if present on the command-line, to match the permissions to whatever the final command is likely to run under. When looking up the <code>gain-privileges</code> and <code>command</code> styles, the command component of the zstyle context will end with a slash (`<code>/</code>&#8216;) followed by the command that would be used to gain privileges.</dd></dl>
 <dt><code>_combination</code> [ <code>-s</code> <i>pattern</i> ] <i>tag</i> <i>style</i> <i>spec</i> &#8230; <i>field</i> <i>opts</i> &#8230;</dt>
 <dd> This function is used to complete combinations of values, for example pairs of hostnames and usernames. The <i>style</i> argument gives the style which defines the pairs; it is looked up in a context with the <i>tag</i> specified.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The style name consists of field names separated by hyphens, for example `<code>users-hosts-ports</code>&#8216;. For each field for a value is already known, a <i>spec</i> of the form `<i>field</i><code>=</code><i>pattern</i>&#8216; is given. For example, if the command line so far specifies a user `<code>pws</code>&#8216;, the argument `<code>users=pws</code>&#8216; should appear. </p>
 <p> The next argument with no equals sign is taken as the name of the field for which completions should be generated (presumably not one of the <i>field</i>s for which the value is known). </p>
 <p> The matches generated will be taken from the value of the style. These should contain the possible values for the combinations in the appropriate order (users, hosts, ports in the example above). The values for the different fields are separated by colons. This can be altered with the option <code>-s</code> to <code>_combination</code> which specifies a pattern. Typically this is a character class, as for example `<code>-s &quot;[:@]&quot;</code>&#8216; in the case of the <code>users-hosts</code> style. Each `<i>field</i><code>=</code><i>pattern</i>&#8216; specification restricts the completions which apply to elements of the style with appropriately matching fields. </p>
 <p> If no style with the given name is defined for the given tag, or if none of the strings in style&#8217;s value match, but a function name of the required field preceded by an underscore is defined, that function will be called to generate the matches. For example, if there is no `<code>users-hosts-ports</code>&#8216; or no matching hostname when a host is required, the function `<code>_hosts</code>&#8216; will automatically be called. </p>
 <p> If the same name is used for more than one field, in both the `<i>field</i><code>=</code><i>pattern</i>&#8216; and the argument that gives the name of the field to be completed, the number of the field (starting with one) may be given after the fieldname, separated from it by a colon. </p>
 <p> All arguments after the required field name are passed to <code>compadd</code> when generating matches from the style value, or to the functions for the fields if they are called.</dd></dl>
-<dt><code>_command_names</code> [ <code>-e</code> | <code>&#8211;</code> ]</dt>
-<dd> This function completes words that are valid at command position: names of aliases, builtins, hashed commands, functions, and so on. With the <code>-e</code> flag, only hashed commands are completed. The <code>&#8211;</code> flag is ignored.</dd>
+<dt><code>_command_names</code> [ <code>-e</code> | <code>--</code> ]</dt>
+<dd> This function completes words that are valid at command position: names of aliases, builtins, hashed commands, functions, and so on. With the <code>-e</code> flag, only hashed commands are completed. The <code>--</code> flag is ignored.</dd>
 <dt><code>_comp_locale</code></dt>
 <dd> This function resets all the locale categories other than <code>LC_CTYPE</code> to `<code>C</code>&#8216; so that the output from external commands can be easily analyzed by the completion system. <code>LC_CTYPE</code> retains the current value (taking <code>LC_ALL</code> and <code>LANG</code> into account), ensuring that non-ASCII characters in file names are still handled properly.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This function should normally be run only in a subshell, because the new locale is exported to the environment. Typical usage would be `<code>$(_comp_locale; </code><i>command</i> &#8230;<code>)</code>&#8216;.</dd></dl>
 <dt><code>_completers</code> [ <code>-p</code> ]</dt>
 <dd> This function completes names of completers.</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>-p</code> Include the leading underscore (`<code>_</code>&#8216;) in the matches.</dd></dl>
+<dd> <code>-p</code> Include the leading underscore (`<code>_</code>&#8216;) in the matches.</dd></dl>
 </dl>
-<dt>
-</dt><dd> <code>_describe </code>[<code>-12JVx</code>] [ <code>-oO</code> | <code>-t</code> <i>tag</i> ] <i>descr</i> <i>name1</i> [ <i>name2</i> ] [ <i>opt</i> &#8230; ]</dd>
-<dt>
-</dt><dd> [ <code>&#8211;</code><code>&#8211;</code> <i>name1</i> [ <i>name2</i> ] [ <i>opt</i> &#8230; ] &#8230; ] This function associates completions with descriptions. Multiple groups separated by <code>&#8211;</code><code>&#8211;</code> can be supplied, potentially with different completion options <i>opt</i>s.</dd>
+<dd> <code>_describe </code>[<code>-12JVx</code>] [ <code>-oO</code> | <code>-t</code> <i>tag</i> ] <i>descr</i> <i>name1</i> [ <i>name2</i> ] [ <i>opt</i> &#8230; ]</dd>
+<dd> [ <code>--</code><code>--</code> <i>name1</i> [ <i>name2</i> ] [ <i>opt</i> &#8230; ] &#8230; ] This function associates completions with descriptions. Multiple groups separated by <code>--</code><code>--</code> can be supplied, potentially with different completion options <i>opt</i>s.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <i>descr</i> is taken as a string to display above the matches if the <code>format</code> style for the <code>descriptions</code> tag is set. This is followed by one or two names of arrays followed by options to pass to <code>compadd</code>. The array <i>name1</i> contains the possible completions with their descriptions in the form `<i>completion</i><code>:</code><i>description</i>&#8216;. Any literal colons in <i>completion</i> must be quoted with a backslash. If a <i>name2</i> is given, it should have the same number of elements as <i>name1</i>; in this case the corresponding elements are added as possible completions instead of the <i>completion</i> strings from <i>name1</i>. The completion list will retain the descriptions from <i>name1</i>. Finally, a set of completion options can appear. </p>
-<p> If the option `<code>-o</code>&#8216; appears before the first argument, the matches added will be treated as names of command options (N.B. not shell options), typically following a `<code>&#8211;</code>&#8216;, `<code>&#8211;</code><code>&#8211;</code>&#8216; or `<code>+</code>&#8216; on the command line. In this case <code>_describe</code> uses the <code>prefix-hidden</code>, <code>prefix-needed</code> and <code>verbose</code> styles to find out if the strings should be added as completions and if the descriptions should be shown. Without the `<code>-o</code>&#8216; option, only the <code>verbose</code> style is used to decide how descriptions are shown. If `<code>-O</code>&#8216; is used instead of `<code>-o</code>&#8216;, command options are completed as above but <code>_describe</code> will not handle the <code>prefix-needed</code> style. </p>
+<p> If the option `<code>-o</code>&#8216; appears before the first argument, the matches added will be treated as names of command options (N.B. not shell options), typically following a `<code>--</code>&#8216;, `<code>--</code><code>--</code>&#8216; or `<code>+</code>&#8216; on the command line. In this case <code>_describe</code> uses the <code>prefix-hidden</code>, <code>prefix-needed</code> and <code>verbose</code> styles to find out if the strings should be added as completions and if the descriptions should be shown. Without the `<code>-o</code>&#8216; option, only the <code>verbose</code> style is used to decide how descriptions are shown. If `<code>-O</code>&#8216; is used instead of `<code>-o</code>&#8216;, command options are completed as above but <code>_describe</code> will not handle the <code>prefix-needed</code> style. </p>
 <p> With the <code>-t</code> option a <i>tag</i> can be specified. The default is `<code>values</code>&#8216; or, if the <code>-o</code> option is given, `<code>options</code>&#8216;. </p>
 <p> The options <code>-1</code>, <code>-2</code>, <code>-J</code>, <code>-V</code>, <code>-x</code> are passed to <code>_next_label</code>. </p>
 <p> If selected by the <code>list-grouped</code> style, strings with the same description will appear together in the list. </p>
@@ -1932,8 +1735,7 @@ _arguments&#8211; &#8216;*\*:toggle:(yes no)&#8217; \<br/>
 <dt><code>_description</code> [ <code>-x</code> ] [ <code>-12VJ</code> ] <i>tag</i> <i>name</i> <i>descr</i> [ <i>spec</i> &#8230; ]</dt>
 <dd> This function is not to be confused with the previous one; it is used as a helper function for creating options to <code>compadd</code>. It is buried inside many of the higher level completion functions and so often does not need to be called directly.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The styles listed below are tested in the current context using the given <i>tag</i>. The resulting options for <code>compadd</code> are put into the array named <i>name</i> (this is traditionally `<code>expl</code>&#8216;, but this convention is not enforced). The description for the corresponding set of matches is passed to the function in <i>descr</i>. </p>
 <p> The styles tested are: <code>format</code>, <code>hidden</code>, <code>matcher</code>, <code>ignore-line</code>, <code>ignored-patterns</code>, <code>group-name</code> and <code>sort</code>. The <code>format</code> style is first tested for the given <i>tag</i> and then for the <code>descriptions</code> tag if no value was found, while the remainder are only tested for the tag given as the first argument. The function also calls <code>_setup</code> which tests some more styles. </p>
 <p> The string returned by the <code>format</code> style (if any) will be modified so that the sequence `<code>%d</code>&#8216; is replaced by the <i>descr</i> given as the third argument without any leading or trailing white space. If, after removing the white space, the <i>descr</i> is the empty string, the format style will not be used and the options put into the <i>name</i> array will not contain an explanation string to be displayed above the matches. </p>
@@ -1942,8 +1744,7 @@ _arguments&#8211; &#8216;*\*:toggle:(yes no)&#8217; \<br/>
 <p> The options placed in the array <i>name</i> take account of the <code>group-name</code> style, so matches are placed in a separate group where necessary. The group normally has its elements sorted (by passing the option <code>-J</code> to <code>compadd</code>), but if an option starting with `<code>-V</code>&#8216;, `<code>-J</code>&#8216;, `<code>-1</code>&#8216;, or `<code>-2</code>&#8216; is passed to <code>_description</code>, that option will be included in the array. Hence it is possible for the completion group to be unsorted by giving the option `<code>-V</code>&#8216;, `<code>-1V</code>&#8216;, or `<code>-2V</code>&#8216;. </p>
 <p> In most cases, the function will be used like this: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 local expl<br/>
         _description files expl file<br/>
             compadd &#8220;$expl[@]&#8221; &#8211;<br/>
@@ -1954,23 +1755,20 @@ local expl<br/>
 <dd> Complete a list of directory names separated by colons (the same format as <code>$PATH</code>).</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>-s</code> <i>sep</i> Use <i>sep</i> as separator between items. <i>sep</i> defaults to a colon (`<code>:</code>&#8216;).</dd>
+<dd> <code>-s</code> <i>sep</i> Use <i>sep</i> as separator between items. <i>sep</i> defaults to a colon (`<code>:</code>&#8216;).</dd>
 <dt><code>-S</code></dt>
 <dd> Add <i>sep</i> instead of slash (`<code>/</code>&#8216;) as an autoremoveable suffix.</dd></dl>
 </dl>
 <dt><code>_dispatch</code> <i>context string</i> &#8230;</dt>
 <dd> This sets the current context to <i>context</i> and looks for completion functions to handle this context by hunting through the list of command names or special contexts (as described above for <code>compdef</code>) given as <i>string</i>s. The first completion function to be defined for one of the contexts in the list is used to generate matches. Typically, the last <i>string</i> is <code>-default-</code> to cause the function for default completion to be used as a fallback.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The function sets the parameter <code>$service</code> to the <i>string</i> being tried, and sets the <i>context/command</i> field (the fourth) of the <code>$curcontext</code> parameter to the <i>context</i> given as the first argument.</dd></dl>
 <dt><code>_email_addresses</code> [ <code>-c</code> ] [ <code>-n</code> <i>plugin</i> ]</dt>
 <dd> Complete email addresses. Addresses are provided by plugins.</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>-c</code> Complete bare <code>localhost [at] domain.tld</code> addresses, without a name part or a comment. Without this option, RFC822 `<i>Firstname Lastname</i> <code>&lt;</code><i>address</i><code>&gt;</code>&#8216; strings are completed.</dd>
+<dd> <code>-c</code> Complete bare <code>localhost [at] domain.tld</code> addresses, without a name part or a comment. Without this option, RFC822 `<i>Firstname Lastname</i> <code>&lt;</code><i>address</i><code>&gt;</code>&#8216; strings are completed.</dd>
 <dt><code>-n</code> <i>plugin</i></dt>
 <dd> Complete aliases from <i>plugin</i>.</dd></dl>
 <p> The following plugins are available by default: <code>_email-ldap</code> (see the <code>filter</code> style), <code>_email-local</code> (completes <i>user</i><code>@</code><i>hostname</i> Unix addresses), <code>_email-mail</code> (completes aliases from <code>~/.mailrc</code>), <code>_email-mush</code>, <code>_email-mutt</code>, and <code>_email-pine</code>. </p>
@@ -1980,44 +1778,37 @@ local expl<br/>
 <dt><code>_files</code></dt>
 <dd> The function <code>_files</code> is a wrapper around <code>_path_files</code>. It supports all of the same functionality, with some enhancements &#8212; notably, it respects the <code>list-dirs-first</code> style, and it allows users to override the behaviour of the <code>-g</code> and <code>-/</code> options with the <code>file-patterns</code> style. <code>_files</code> should therefore be preferred over <code>_path_files</code> in most cases.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This function accepts the full set of options allowed by <code>_path_files</code>, described below.</dd></dl>
 <dt><code>_gnu_generic</code></dt>
-<dd> This function is a simple wrapper around the <code>_arguments</code> function described above. It can be used to determine automatically the long options understood by commands that produce a list when passed the option `<code>&#8211;</code><code>-help</code>&#8216;. It is intended to be used as a top-level completion function in its own right. For example, to enable option completion for the commands <code>foo</code> and <code>bar</code>, use</dd>
+<dd> This function is a simple wrapper around the <code>_arguments</code> function described above. It can be used to determine automatically the long options understood by commands that produce a list when passed the option `<code>--</code><code>-help</code>&#8216;. It is intended to be used as a top-level completion function in its own right. For example, to enable option completion for the commands <code>foo</code> and <code>bar</code>, use</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>compdef _gnu_generic foo bar</code>
 </pre>
 </dd></dl>
 <p> after the call to <code>compinit</code>. </p>
-<p> The completion system as supplied is conservative in its use of this function, since it is important to be sure the command understands the option `<code>&#8211;</code><code>-help</code>&#8216;.</dl>
+<p> The completion system as supplied is conservative in its use of this function, since it is important to be sure the command understands the option `<code>--</code><code>-help</code>&#8216;.</dl>
 <dt><code>_guard</code> [ <i>options</i> ] <i>pattern descr</i></dt>
 <dd> This function displays <i>descr</i> if <i>pattern</i> matches the string to be completed. It is intended to be used in the <i>action</i> for the specifications passed to <code>_arguments</code> and similar functions.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The return status is zero if the message was displayed and the word to complete is not empty, and non-zero otherwise. </p>
 <p> The <i>pattern</i> may be preceded by any of the options understood by <code>compadd</code> that are passed down from <code>_description</code>, namely <code>-M</code>, <code>-J</code>, <code>-V</code>, <code>-1</code>, <code>-2</code>, <code>-n</code>, <code>-F</code> and <code>-X</code>. All of these options will be ignored. This fits in conveniently with the argument-passing conventions of actions for <code>_arguments</code>. </p>
 <p> As an example, consider a command taking the options <code>-n</code> and <code>-none</code>, where <code>-n</code> must be followed by a numeric value in the same word. By using: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>_arguments '-n-: :_guard &quot;[0-9]#&quot; &quot;numeric value&quot;' '-none'</code>
 </pre>
 </dd></dl>
 <p> <code>_arguments</code> can be made to both display the message `<code>numeric value</code>&#8216; and complete options after `<code>-n&lt;TAB&gt;</code>&#8216;. If the `<code>-n</code>&#8216; is already followed by one or more digits (the pattern passed to <code>_guard</code>) only the message will be displayed; if the `<code>-n</code>&#8216; is followed by another character, only options are completed.</dl>
-<dt>
-</dt><dd> <code>_message</code> [ <code>-r12</code> ] [ <code>-VJ</code> <i>group</i> ] <i>descr</i></dd>
-<dt>
-</dt><dd> <code>_message -e</code> [ <i>tag</i> ] <i>descr</i> The <i>descr</i> is used in the same way as the third argument to the <code>_description</code> function, except that the resulting string will always be shown whether or not matches were generated. This is useful for displaying a help message in places where no completions can be generated.</dd>
+<dd> <code>_message</code> [ <code>-r12</code> ] [ <code>-VJ</code> <i>group</i> ] <i>descr</i></dd>
+<dd> <code>_message -e</code> [ <i>tag</i> ] <i>descr</i> The <i>descr</i> is used in the same way as the third argument to the <code>_description</code> function, except that the resulting string will always be shown whether or not matches were generated. This is useful for displaying a help message in places where no completions can be generated.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <code>format</code> style is examined with the <code>messages</code> tag to find a message; the usual tag, <code>descriptions</code>, is used only if the style is not set with the former. </p>
 <p> If the <code>-r</code> option is given, no style is used; the <i>descr</i> is taken literally as the string to display. This is most useful when the <i>descr</i> comes from a pre-processed argument list which already contains an expanded description. Note that this option does not disable the `<code>%</code>&#8216;-sequence parsing done by <code>compadd</code>. </p>
 <p> The <code>-12VJ</code> options and the <i>group</i> are passed to <code>compadd</code> and hence determine the group the message string is added to. </p>
@@ -2025,21 +1816,18 @@ local expl<br/>
 <dt><code>_multi_parts</code> [ <code>-i</code> ] <i>sep</i> <i>array</i></dt>
 <dd> The argument <i>sep</i> is a separator character. The <i>array</i> may be either the name of an array parameter or a literal array in the form `<code>(foo bar</code><code>)</code>&#8216;, a parenthesised list of words separated by whitespace. The possible completions are the strings from the array. However, each chunk delimited by <i>sep</i> will be completed separately. For example, the <code>_tar</code> function uses `<code>_multi_parts</code> <code>/</code> <i>patharray</i>&#8216; to complete partial file paths from the given array of complete file paths.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <code>-i</code> option causes <code>_multi_parts</code> to insert a unique match even if that requires multiple separators to be inserted. This is not usually the expected behaviour with filenames, but certain other types of completion, for example those with a fixed set of possibilities, may be more suited to this form. </p>
 <p> Like other utility functions, this function accepts the `<code>-V</code>&#8216;, `<code>-J</code>&#8216;, `<code>-1</code>&#8216;, `<code>-2</code>&#8216;, `<code>-n</code>&#8216;, `<code>-f</code>&#8216;, `<code>-X</code>&#8216;, `<code>-M</code>&#8216;, `<code>-P</code>&#8216;, `<code>-S</code>&#8216;, `<code>-r</code>&#8216;, `<code>-R</code>&#8216;, and `<code>-q</code>&#8216; options and passes them to the <code>compadd</code> builtin.</dd></dl>
 <dt><code>_next_label</code> [ <code>-x</code> ] [ <code>-12VJ</code> ] <i>tag</i> <i>name</i> <i>descr</i> [ <i>option</i> &#8230; ]</dt>
 <dd> This function is used to implement the loop over different tag labels for a particular tag as described above for the <code>tag-order</code> style. On each call it checks to see if there are any more tag labels; if there is it returns status zero, otherwise non-zero. As this function requires a current tag to be set, it must always follow a call to <code>_tags</code> or <code>_requested</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <code>-x12VJ</code> options and the first three arguments are passed to the <code>_description</code> function. Where appropriate the <i>tag</i> will be replaced by a tag label in this call. Any description given in the <code>tag-order</code> style is preferred to the <i>descr</i> passed to <code>_next_label</code>. </p>
 <p> The <i>option</i>s given after the <i>descr</i> are set in the parameter given by <i>name</i>, and hence are to be passed to <code>compadd</code> or whatever function is called to add the matches. </p>
 <p> Here is a typical use of this function for the tag <code>foo</code>. The call to <code>_requested</code> determines if tag <code>foo</code> is required at all; the loop over <code>_next_label</code> handles any labels defined for the tag in the <code>tag-order</code> style. </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 local expl ret = 1 &#8230; if _requested foo;<br/>
 then&#8230; while _next_label foo expl &#8216;&#8230;&#8217;;<br/>
 do<br/>
@@ -2047,14 +1835,12 @@ compadd &#8220;$expl[@]&#8221; &#8230; &amp;&amp;ret = 0 done&#8230; fi return r
 </dd></dl>
 </dl>
 <dt><code>_normal</code> [ <code>-P</code> | <code>-p</code> <i>precommand</i> ]</dt>
-<dd> This is the standard function called to handle completion outside any special <code>&#8211;</code><i>context</i><code>&#8211;</code>. It is called both to complete the command word and also the arguments for a command. In the second case, <code>_normal</code> looks for a special completion for that command, and if there is none it uses the completion for the <code>-default-</code> context.</dd>
+<dd> This is the standard function called to handle completion outside any special <code>--</code><i>context</i><code>--</code>. It is called both to complete the command word and also the arguments for a command. In the second case, <code>_normal</code> looks for a special completion for that command, and if there is none it uses the completion for the <code>-default-</code> context.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> A second use is to reexamine the command line specified by the <code>$words</code> array and the <code>$CURRENT</code> parameter after those have been modified. For example, the function <code>_precommand</code>, which completes after precommand specifiers such as <code>nohup</code>, removes the first word from the <code>words</code> array, decrements the <code>CURRENT</code> parameter, then calls `<code>_normal -p $service</code>&#8216;. The effect is that `<code>nohup</code> <i>cmd &#8230;</i>&#8216; is treated in the same way as `<i>cmd &#8230;</i>&#8216;. </p>
 </dd><dl>
-<dt>
-</dt><dd> <code>-P</code> Reset the list of precommands. This option should be used if completing a command line which allows internal commands (e.g. builtins and functions) regardless of prior precommands (e.g. `<code>zsh -c</code>&#8216;).</dd>
+<dd> <code>-P</code> Reset the list of precommands. This option should be used if completing a command line which allows internal commands (e.g. builtins and functions) regardless of prior precommands (e.g. `<code>zsh -c</code>&#8216;).</dd>
 <dt><code>-p</code> <i>precommand</i></dt>
 <dd> Append <i>precommand</i> to the list of precommands. This option should be used in nearly all cases in which <code>-P</code> is not applicable.</dd></dl>
 <p> If the command name matches one of the patterns given by one of the options <code>-p</code> or <code>-P</code> to <code>compdef</code>, the corresponding completion function is called and then the parameter <code>_compskip</code> is checked. If it is set completion is terminated at that point even if no matches have been found. This is the same effect as in the <code>-first-</code> context.</dl>
@@ -2063,25 +1849,21 @@ compadd &#8220;$expl[@]&#8221; &#8230; &amp;&amp;ret = 0 done&#8230; fi return r
 <dt><code>_options_set</code> and <code>_options_unset</code></dt>
 <dd> These functions complete only set or unset options, with the same matching specification used in the <code>_options</code> function.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that you need to uncomment a few lines in the <code>_main_complete</code> function for these functions to work properly. The lines in question are used to store the option settings in effect before the completion widget locally sets the options it needs. Hence these functions are not generally used by the completion system.</dd></dl>
 <dt><code>_parameters</code></dt>
 <dd> This is used to complete the names of shell parameters.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The option `<code>-g</code> <i>pattern</i>&#8216; limits the completion to parameters whose type matches the <i>pattern</i>. The type of a parameter is that shown by `<code>print ${(t)</code><i>param</i><code>}</code>&#8216;, hence judicious use of `<code>*</code>&#8216; in <i>pattern</i> is probably necessary. </p>
 <p> All other arguments are passed to the <code>compadd</code> builtin.</dd></dl>
 <dt><code>_path_files</code></dt>
 <dd> This function is used throughout the completion system to complete filenames. It allows completion of partial paths. For example, the string `<code>/u/i/s/sig</code>&#8216; may be completed to `<code>/usr/include/sys/signal.h</code>&#8216;.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The options accepted by both <code>_path_files</code> and <code>_files</code> are: </p>
 </dd><dl>
-<dt>
-</dt><dd> <code>-f</code> Complete all filenames. This is the default.</dd>
+<dd> <code>-f</code> Complete all filenames. This is the default.</dd>
 <dt><code>-/</code></dt>
 <dd> Specifies that only directories should be completed.</dd>
 <dt><code>-g</code> <i>pattern</i></dt>
@@ -2092,13 +1874,10 @@ compadd &#8220;$expl[@]&#8221; &#8230; &amp;&amp;ret = 0 done&#8230; fi return r
 <dd> This behaves as for the corresponding option to the <code>compadd</code> builtin. It gives direct control over which filenames should be ignored. If the option is not present, the <code>ignored-patterns</code> style is used.</dd></dl>
 <p> Both <code>_path_files</code> and <code>_files</code> also accept the following options which are passed to <code>compadd</code>: `<code>-J</code>&#8216;, `<code>-V</code>&#8216;, `<code>-1</code>&#8216;, `<code>-2</code>&#8216;, `<code>-n</code>&#8216;, `<code>-X</code>&#8216;, `<code>-M</code>&#8216;, `<code>-P</code>&#8216;, `<code>-S</code>&#8216;, `<code>-q</code>&#8216;, `<code>-r</code>&#8216;, and `<code>-R</code>&#8216;. </p>
 <p> Finally, the <code>_path_files</code> function uses the styles <code>expand</code>, <code>ambiguous</code>, <code>special-dirs</code>, <code>list-suffixes</code> and <code>file-sort</code> described above.</dl>
-<dt>
-</dt><dd> <code>_pick_variant </code>[ <code>-b</code> <i>builtin-label</i> ] [ <code>-c</code> <i>command</i> ] [ <code>-r</code> <i>name</i> ]</dd>
-<dt>
-</dt><dd> <i>label</i><code>=</code><i>pattern</i> &#8230; <i>label</i> [ <i>arg</i> &#8230; ] This function is used to resolve situations where a single command name requires more than one type of handling, either because it has more than one variant or because there is a name clash between two different commands.</dd>
+<dd> <code>_pick_variant </code>[ <code>-b</code> <i>builtin-label</i> ] [ <code>-c</code> <i>command</i> ] [ <code>-r</code> <i>name</i> ]</dd>
+<dd> <i>label</i><code>=</code><i>pattern</i> &#8230; <i>label</i> [ <i>arg</i> &#8230; ] This function is used to resolve situations where a single command name requires more than one type of handling, either because it has more than one variant or because there is a name clash between two different commands.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The command to run is taken from the first element of the array <code>words</code> unless this is overridden by the option <code>-c</code>. This command is run and its output is compared with a series of patterns. Arguments to be passed to the command can be specified at the end after all the other arguments. The patterns to try in order are given by the arguments <i>label</i><code>=</code><i>pattern</i>; if the output of `<i>command</i> <i>arg</i> &#8230;&#8217; contains <i>pattern</i>, then <i>label</i> is selected as the label for the command variant. If none of the patterns match, the final command label is selected and status 1 is returned. </p>
 <p> If the `<code>-b</code> <i>builtin-label</i>&#8216; is given, the command is tested to see if it is provided as a shell builtin, possibly autoloaded; if so, the label <i>builtin-label</i> is selected as the label for the variant. </p>
 <p> If the `<code>-r</code> <i>name</i>&#8216; is given, the <i>label</i> picked is stored in the parameter named <i>name</i>. </p>
@@ -2106,22 +1885,19 @@ compadd &#8220;$expl[@]&#8221; &#8230; &amp;&amp;ret = 0 done&#8230; fi return r
 <dt><code>_regex_arguments</code> <i>name</i> <i>spec</i> &#8230;</dt>
 <dd> This function generates a completion function <i>name</i> which matches the specifications <i>spec</i>s, a set of regular expressions as described below. After running <code>_regex_arguments</code>, the function <i>name</i> should be called as a normal completion function. The pattern to be matched is given by the contents of the <code>words</code> array up to the current cursor position joined together with null characters; no quotation is applied.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The arguments are grouped as sets of alternatives separated by `<code>|</code>&#8216;, which are tried one after the other until one matches. Each alternative consists of a one or more specifications which are tried left to right, with each pattern matched being stripped in turn from the command line being tested, until all of the group succeeds or until one fails; in the latter case, the next alternative is tried. This structure can be repeated to arbitrary depth by using parentheses; matching proceeds from inside to outside. </p>
 <p> A special procedure is applied if no test succeeds but the remaining command line string contains no null character (implying the remaining word is the one for which completions are to be generated). The completion target is restricted to the remaining word and any <i>action</i>s for the corresponding patterns are executed. In this case, nothing is stripped from the command line string. The order of evaluation of the <i>action</i>s can be determined by the <code>tag-order</code> style; the various formats supported by <code>_alternative</code> can be used in <i>action</i>. The <i>descr</i> is used for setting up the array parameter <code>expl</code>. </p>
 <p> Specification arguments take one of following forms, in which metacharacters such as `<code>(</code>&#8216;, `<code>)</code>&#8216;, `<code>#</code>&#8216; and `<code>|</code>&#8216; should be quoted. </p>
 </dd><dl>
-<dt>
-</dt><dd> <code>/</code><i>pattern</i><code>/</code> [<code>%</code><i>lookahead</i><code>%</code>] [<code>&#8211;</code><i>guard</i>] [<code>:</code><i>tag</i><code>:</code><i>descr</i><code>:</code><i>action</i>] This is a single primitive component. The function tests whether the combined pattern `<code>(#b)((#B)</code><i>pattern</i><code>)</code><i>lookahead</i><code>*</code>&#8216; matches the command line string. If so, `<i>guard</i>&#8216; is evaluated and its return status is examined to determine if the test has succeeded. The <i>pattern</i> string `<code>[]</code>&#8216; is guaranteed never to match. The <i>lookahead</i> is not stripped from the command line before the next pattern is examined.</dd>
+<dd> <code>/</code><i>pattern</i><code>/</code> [<code>%</code><i>lookahead</i><code>%</code>] [<code>--</code><i>guard</i>] [<code>:</code><i>tag</i><code>:</code><i>descr</i><code>:</code><i>action</i>] This is a single primitive component. The function tests whether the combined pattern `<code>(#b)((#B)</code><i>pattern</i><code>)</code><i>lookahead</i><code>*</code>&#8216; matches the command line string. If so, `<i>guard</i>&#8216; is evaluated and its return status is examined to determine if the test has succeeded. The <i>pattern</i> string `<code>[]</code>&#8216; is guaranteed never to match. The <i>lookahead</i> is not stripped from the command line before the next pattern is examined.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The argument starting with <code>:</code> is used in the same manner as an argument to <code>_alternative</code>. </p>
 <p> A component is used as follows: <i>pattern</i> is tested to see if the component already exists on the command line. If it does, any following specifications are examined to find something to complete. If a component is reached but no such pattern exists yet on the command line, the string containing the <i>action</i> is used to generate matches to insert at that point.</dd></dl>
-<dt><code>/</code><i>pattern</i><code>/+</code> [<code>%</code><i>lookahead</i><code>%</code>] [<code>&#8211;</code><i>guard</i>] [<code>:</code><i>tag</i><code>:</code><i>descr</i><code>:</code><i>action</i>]</dt>
+<dt><code>/</code><i>pattern</i><code>/+</code> [<code>%</code><i>lookahead</i><code>%</code>] [<code>--</code><i>guard</i>] [<code>:</code><i>tag</i><code>:</code><i>descr</i><code>:</code><i>action</i>]</dt>
 <dd> This is similar to `<code>/</code><i>pattern</i><code>/</code> &#8230;&#8217; but the left part of the command line string (i.e. the part already matched by previous patterns) is also considered part of the completion target.</dd>
-<dt><code>/</code><i>pattern</i><code>/-</code> [<code>%</code><i>lookahead</i><code>%</code>] [<code>&#8211;</code><i>guard</i>] [<code>:</code><i>tag</i><code>:</code><i>descr</i><code>:</code><i>action</i>]</dt>
+<dt><code>/</code><i>pattern</i><code>/-</code> [<code>%</code><i>lookahead</i><code>%</code>] [<code>--</code><i>guard</i>] [<code>:</code><i>tag</i><code>:</code><i>descr</i><code>:</code><i>action</i>]</dt>
 <dd> This is similar to `<code>/</code><i>pattern</i><code>/</code> &#8230;&#8217; but the <i>action</i>s of the current and previously matched patterns are ignored even if the following `<i>pattern</i>&#8216; matches the empty string.</dd>
 <dt><code>(</code> <i>spec</i> <code>)</code></dt>
 <dd> Parentheses may be used to groups <i>spec</i>s; note each parenthesis is a single argument to <code>_regex_arguments</code>.</dd>
@@ -2134,7 +1910,6 @@ compadd &#8220;$expl[@]&#8221; &#8230; &amp;&amp;ret = 0 done&#8230; fi return r
 <p> The function <code>_regex_words</code> can be used as a helper function to generate matches for a set of alternative words possibly with their own arguments as a command line argument. </p>
 <p> Examples: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 _regex_arguments _tst / $ &#8216;[^
 </dd></dl></dl></dl>

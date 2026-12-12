@@ -17,9 +17,9 @@ description: "mktexlsr – create ls-R databases"
 <h2>OPTIONS</h2>
 <p> <code>mktexlsr</code> accepts the following options:</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version information and exit.</dd></dl>
 <h2>REPORTING BUGS</h2>
 <p> Report bugs to: tex-k [at] tug.org (<a rel="nofollow" href="https://lists.tug.org/tex-k)">https://lists.tug.org/tex-k)</a><br/>

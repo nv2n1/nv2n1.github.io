@@ -4,6 +4,7 @@ name: "stdtime_put"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtime_put/"
+description: "std::time_put<CharT,OutputIt>::~time_put - std::time_put<CharT,OutputIt>::~time_put"
 ---
 
 std::time_put&lt;CharT,OutputIt&gt;::~time_put - std::time_put&lt;CharT,OutputIt&gt;::~time_put

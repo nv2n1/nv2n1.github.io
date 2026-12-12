@@ -48,8 +48,7 @@ description: "comsat_selinux – Security Enhanced Linux Policy for the comsat p
 <p> The following port types are defined for comsat: </p>
 <dl>
 <dt><code>comsat_port_t</code></dt>
-<dd>
-</dd><dd>Default Defined Ports: udp 512</dd></dl>
+<dd>Default Defined Ports: udp 512</dd></dl>
 <h2>Managed Files</h2>
 <p>The SELinux process type comsat_t can manage files labeled with the following file types. The paths listed are the default paths for these file types. Note the processes UID still need to have DAC permissions. </p>
 <p> <code>comsat_tmp_t</code> </p>

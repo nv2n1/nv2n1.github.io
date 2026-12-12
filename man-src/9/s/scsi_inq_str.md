@@ -13,8 +13,7 @@ description: "scsi_inq_str – print INQUIRY data from min to max index, strip t
 <h2>Arguments</h2>
 <p><i>buf</i></p>
 <dl>
-<dd>
-</dd><dd>Output buffer with at least end-first+1 bytes of space</dd></dl>
+<dd>Output buffer with at least end-first+1 bytes of space</dd></dl>
 <p> <i>inq</i></p>
 <dl>
 <dd>Inquiry buffer (input)</dd></dl>

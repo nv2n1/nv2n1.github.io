@@ -27,8 +27,7 @@ description: "QuantLib::QuantoEngine – Quanto engine."
 <dd>for the time being, this engine will only work with simple Black-Scholes processes (i.e., no Merton.)</dd></dl>
 <p> <code>Tests</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>the correctness of the returned value is tested by reproducing results available in literature.</dd>
 <dt>*</dt>

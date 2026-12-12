@@ -16,8 +16,7 @@ description: "git-line-summary – Show repository summary by line"
 <h2>EXAMPLES</h2>
 <p> Outputs a repo summary by line.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git line-summary
 project  : git-extras

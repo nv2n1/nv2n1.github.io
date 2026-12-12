@@ -13,8 +13,7 @@ description: "trace_block_sleeprq – waiting to get a free request entry in que
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>queue for operation</dd></dl>
+<dd>queue for operation</dd></dl>
 <p> <i>bio</i></p>
 <dl>
 <dd>pending block IO operation</dd></dl>

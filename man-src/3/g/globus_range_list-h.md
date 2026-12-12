@@ -4,6 +4,7 @@ name: "globus_range_list-h"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_range_list-h/"
+description: "globus_range_list.h - Byte Range List."
 ---
 
 globus_range_list.h - 

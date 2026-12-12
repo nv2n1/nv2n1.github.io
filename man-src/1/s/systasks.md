@@ -5,6 +5,7 @@ name: "systasks"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-systasks/"
+description: "All Cver System tasks and Functions These man pages document every system task and system function recognized by Cver including those not implemented...."
 ---
 
 <center> All Cver System tasks and Functions
@@ -37,16 +38,16 @@ url: "/docs/linux/man/1-systasks/"
 
  function real $bitstoreal; 
  
- &nbsp;<wbr> input [63:0] bit_val; 
+ &nbsp; input [63:0] bit_val; 
  function [63:0] $realtobits; 
  
- &nbsp;<wbr> input real real_val; 
+ &nbsp; input real real_val; 
  function real $itor; 
  
- &nbsp;<wbr> input integer int_val; 
+ &nbsp; input integer int_val; 
  function integer $rtoi; 
  
- &nbsp;<wbr> input real real_val;
+ &nbsp; input real real_val;
 
 <h2>DESCRIPTION</h2>
 
@@ -115,7 +116,7 @@ url: "/docs/linux/man/1-systasks/"
 <h2>SYNOPSIS</h2>
 
  
-&nbsp;<wbr>System function identical to IEEE math functions except for added&nbsp;<wbr>$&nbsp;<wbr>prefix
+&nbsp;System function identical to IEEE math functions except for added&nbsp;$&nbsp;prefix
 
 <h2>DESCRIPTION</h2>
 
@@ -141,18 +142,18 @@ url: "/docs/linux/man/1-systasks/"
 
  function [31:0] $countdrivers; 
  
- &nbsp;<wbr> // must be wire 
- &nbsp;<wbr> input net; 
+ &nbsp; // must be wire 
+ &nbsp; input net; 
  
- &nbsp;<wbr> output [31:0] net_is_forced; 
+ &nbsp; output [31:0] net_is_forced; 
  
- &nbsp;<wbr> output [31:0] number_of_01x_drivers; 
+ &nbsp; output [31:0] number_of_01x_drivers; 
  
- &nbsp;<wbr> output [31:0] number_of_0_drivers; 
+ &nbsp; output [31:0] number_of_0_drivers; 
  
- &nbsp;<wbr> output [31:0] number_of_1_drivers; 
+ &nbsp; output [31:0] number_of_1_drivers; 
  
- &nbsp;<wbr> output [31:0] number_of_x_drivers;
+ &nbsp; output [31:0] number_of_x_drivers;
 
 <h2>DESCRIPTION</h2>
 
@@ -209,45 +210,45 @@ url: "/docs/linux/man/1-systasks/"
 
  function [31:0] $dist_chi_square; 
  
- &nbsp;<wbr> inout [31:0] seed; 
+ &nbsp; inout [31:0] seed; 
  
- &nbsp;<wbr> input [31:0] degree_of_freedom; 
+ &nbsp; input [31:0] degree_of_freedom; 
  function [31:0] $dist_erlang; 
  
- &nbsp;<wbr> inout [31:0] seed; 
+ &nbsp; inout [31:0] seed; 
  
- &nbsp;<wbr> input integer k_stage; 
+ &nbsp; input integer k_stage; 
  
- &nbsp;<wbr> input integer mean; 
+ &nbsp; input integer mean; 
  function [31:0] $dist_exponential; 
  
- &nbsp;<wbr> inout [31:0] seed; 
+ &nbsp; inout [31:0] seed; 
  
- &nbsp;<wbr> input integer mean; 
+ &nbsp; input integer mean; 
  function [31:0] $dist_normal; 
  
- &nbsp;<wbr> inout [31:0] seed; 
+ &nbsp; inout [31:0] seed; 
  
- &nbsp;<wbr> input integer mean; 
+ &nbsp; input integer mean; 
  
- &nbsp;<wbr> input integer standard_deviation; 
+ &nbsp; input integer standard_deviation; 
  function [31:0] $dist_poisson; 
  
- &nbsp;<wbr> inout [31:0] seed; 
+ &nbsp; inout [31:0] seed; 
  
- &nbsp;<wbr> input integer mean; 
+ &nbsp; input integer mean; 
  function [31:0] $dist_t; 
  
- &nbsp;<wbr> inout [31:0] seed; 
+ &nbsp; inout [31:0] seed; 
  
- &nbsp;<wbr> input integer degree_of_freedom; 
+ &nbsp; input integer degree_of_freedom; 
  function [31:0] $dist_uniform; 
  
- &nbsp;<wbr> inout [31:0] seed; 
+ &nbsp; inout [31:0] seed; 
  
- &nbsp;<wbr> input integer start; 
+ &nbsp; input integer start; 
  
- &nbsp;<wbr> input integer end;
+ &nbsp; input integer end;
 
 <h2>DESCRIPTION</h2>
 
@@ -658,45 +659,45 @@ url: "/docs/linux/man/1-systasks/"
 
  $q_add; 
  
- &nbsp;<wbr> input integer q_id; // unique number to identify queue 
+ &nbsp; input integer q_id; // unique number to identify queue 
  
- &nbsp;<wbr> input integer job_id; // unique number to identify job 
+ &nbsp; input integer job_id; // unique number to identify job 
  
- &nbsp;<wbr> input integer inform_id; // user defined value added to queue 
+ &nbsp; input integer inform_id; // user defined value added to queue 
  
- &nbsp;<wbr> output integer status; // completion status 
+ &nbsp; output integer status; // completion status 
  $q_exam; 
  
- &nbsp;<wbr> input integer q_id; // unique number to identify queue 
+ &nbsp; input integer q_id; // unique number to identify queue 
  
- &nbsp;<wbr> input integer q_stat_code; // what to return in q_stat_value 
+ &nbsp; input integer q_stat_code; // what to return in q_stat_value 
  
- &nbsp;<wbr> output integer q_stat_value;// returned value selected by q_stat_code 
+ &nbsp; output integer q_stat_value;// returned value selected by q_stat_code 
  
- &nbsp;<wbr> output integer status; // completion status 
+ &nbsp; output integer status; // completion status 
  $q_initialize 
  
- &nbsp;<wbr> input integer q_id; // unique number to identify queue 
+ &nbsp; input integer q_id; // unique number to identify queue 
  
- &nbsp;<wbr> input integer q_type; // type, 1=fifo, 2=lifo 
+ &nbsp; input integer q_type; // type, 1=fifo, 2=lifo 
  
- &nbsp;<wbr> input max_length; // maximum number of elements allowed in queue 
+ &nbsp; input max_length; // maximum number of elements allowed in queue 
  
- &nbsp;<wbr> output integer status; // completion status 
+ &nbsp; output integer status; // completion status 
  $q_remove; 
  
- &nbsp;<wbr> input integer q_id; // unique number to identify queue 
+ &nbsp; input integer q_id; // unique number to identify queue 
  
- &nbsp;<wbr> input integer job_id; // unique number to identify job 
+ &nbsp; input integer job_id; // unique number to identify job 
  
- &nbsp;<wbr> input integer inform_id; // user defined value removed from queue 
+ &nbsp; input integer inform_id; // user defined value removed from queue 
  
- &nbsp;<wbr> output integer status; // completion status 
+ &nbsp; output integer status; // completion status 
  function [31:0] $q_full; 
  
- &nbsp;<wbr> input integer q_id; // unique number to identify queue 
+ &nbsp; input integer q_id; // unique number to identify queue 
  
- &nbsp;<wbr> output integer status; // completion status
+ &nbsp; output integer status; // completion status
 
 <h2>DESCRIPTION</h2>
 
@@ -720,8 +721,8 @@ url: "/docs/linux/man/1-systasks/"
 
  function integer $random; 
  
- &nbsp;<wbr> inout [31:0] seed; 
- &nbsp;<wbr> integer seed;
+ &nbsp; inout [31:0] seed; 
+ &nbsp; integer seed;
 
 <h2>DESCRIPTION</h2>
 
@@ -826,7 +827,7 @@ url: "/docs/linux/man/1-systasks/"
 
  function real $scale; 
  
- &nbsp;<wbr> input [time hierarchical value as either real or reg];
+ &nbsp; input [time hierarchical value as either real or reg];
 
 <h2>DESCRIPTION</h2>
 

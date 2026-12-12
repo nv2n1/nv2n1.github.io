@@ -18,12 +18,10 @@ description: "pkmon – PackageKit console client"
 <h2>RETURN VALUES</h2>
 <p> <code>0</code></p>
 <dl>
-<dt>
-</dt><dd> Success</dd></dl>
+<dd> Success</dd></dl>
 <p> <code>1</code></p>
 <dl>
-<dt>
-</dt><dd> Failed with miscellaneous internal error.</dd></dl>
+<dd> Failed with miscellaneous internal error.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> pkcon (1). </p>
 <p> The programs are documented fully on <a rel="nofollow" href="http://www.packagekit.org.">http://www.packagekit.org.</a></p>
@@ -32,7 +30,6 @@ description: "pkmon – PackageKit console client"
 <h2>AUTHOR</h2>
 <p> <code>Richard Hughes</code></p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 2007 Richard Hughes </p>

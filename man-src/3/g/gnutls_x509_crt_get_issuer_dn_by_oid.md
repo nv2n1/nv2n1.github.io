@@ -30,7 +30,7 @@ description: "gnutls_x509_crt_get_issuer_dn_by_oid – API function"
 <p> This function will extract the part of the name of the Certificate issuer specified by the given OID. The output, if the raw flag is not used, will be encoded as described in RFC4514. Thus a string that is ASCII or UTF-8 encoded, depending on the certificate data. </p>
 <p> Some helper macros with popular OIDs can be found in gnutls/x509.h If raw flag is (0), this function will only return known OIDs as text. Other OIDs will be DER encoded, as described in RFC4514 &#8212; in hex format with a &#8216;#&#8217; prefix. You can check about known OIDs using <code>gnutls_x509_dn_oid_known()</code>. </p>
 <p> If <i>buf</i> is null then only the size will be filled. If the <i>raw_flag</i> is not specified the output is always null terminated, although the<br/>
-&nbsp;<wbr><i>buf_size</i>&nbsp;<wbr>will not include the null character.</p>
+&nbsp;<i>buf_size</i>&nbsp;will not include the null character.</p>
 <h2>RETURNS</h2>
 <p> <code>GNUTLS_E_SHORT_MEMORY_BUFFER</code> if the provided buffer is not long enough, and in that case the <i>buf_size</i> will be updated with the required size. <code>GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE</code> if there are no data in the current index. On success 0 is returned.</p>
 <h2>REPORTING BUGS</h2>

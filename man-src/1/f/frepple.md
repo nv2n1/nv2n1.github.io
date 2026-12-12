@@ -17,15 +17,15 @@ description: "frepple – open source production planning and scheduling"
 <p> FrePPLe is an open source production planning and scheduling application. </p>
 <p> This program reads XML input data, and also embeds a Python interpeter to execute instructions in the Python language. </p>
 <p> The input data can be provided in the following ways:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; Passing one or more XML files.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; Passing one or more directories as arguments.<br/>
-&nbsp;<wbr>The program will process all files with the extension&nbsp;<wbr>&#8216;.xml&#8217;&nbsp;<wbr>found<br/>
-&nbsp;<wbr>in the directories in alphabetical order.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; Passing one or more Python files with the extension&nbsp;<wbr>&#8216;.py&#8217;.<br/>
-&nbsp;<wbr>The Python commands are executed in the embedded interpreter.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; When passing no file or directory arguments, input will be read<br/>
-&nbsp;<wbr>from the standard input. XML data can be redirected or piped to the<br/>
-&nbsp;<wbr>application. </p>
+&nbsp;&nbsp;&#8211; Passing one or more XML files.<br/>
+&nbsp;&nbsp;&#8211; Passing one or more directories as arguments.<br/>
+&nbsp;The program will process all files with the extension&nbsp;&#8216;.xml&#8217;&nbsp;found<br/>
+&nbsp;in the directories in alphabetical order.<br/>
+&nbsp;&nbsp;&#8211; Passing one or more Python files with the extension&nbsp;&#8216;.py&#8217;.<br/>
+&nbsp;The Python commands are executed in the embedded interpreter.<br/>
+&nbsp;&nbsp;&#8211; When passing no file or directory arguments, input will be read<br/>
+&nbsp;from the standard input. XML data can be redirected or piped to the<br/>
+&nbsp;application. </p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-validate -v</code></dt>

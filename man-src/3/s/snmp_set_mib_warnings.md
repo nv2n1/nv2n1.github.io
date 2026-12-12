@@ -73,7 +73,7 @@ int snprint_description(char *buf, size_t len,
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr></td>
+&nbsp;</td>
 <td> </td>
 <td> the new)
 </td>

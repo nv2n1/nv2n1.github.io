@@ -13,8 +13,7 @@ description: "ata_gen_ata_sense – generate a SCSI fixed sense block"
 <h2>Arguments</h2>
 <p><i>qc</i></p>
 <dl>
-<dd>
-</dd><dd>Command that we are erroring out</dd></dl>
+<dd>Command that we are erroring out</dd></dl>
 <h2>Description</h2>
 <p>Generate sense block for a failed ATA command <i>qc</i>. Descriptor format is used to accommodate LBA48 block address. </p>
 <p> LOCKING: None.</p>

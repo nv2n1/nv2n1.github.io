@@ -40,7 +40,7 @@ description: "zunmbr.f –"
  If VECT = 'P', A is assumed to have been a K-by-NQ matrix:
  if k &lt; nq, P = G(1) G(2) . . . G(k);
  if k &gt;= nq, P = G(1) G(2) . . . G(nq-1).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>VECT</i> </dd>
@@ -113,7 +113,7 @@ description: "zunmbr.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

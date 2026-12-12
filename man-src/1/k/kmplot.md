@@ -11,7 +11,7 @@ description: "kmplot – mathematical function plotter"
 <p> kmplot &#8211; mathematical function plotter</p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>kmplot</code> [<i>file</i>] [KDE Generic Options] [Qt&#x2122;&nbsp;<wbr>Generic Options] </dt>
+<dt> <code>kmplot</code> [<i>file</i>] [KDE Generic Options] [Qt&#x2122;&nbsp;Generic Options] </dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <dd>KmPlot is a mathematical function plotter for KDE. It has a powerful built-in parser. You can plot different functions simultaneously and combine them to build new functions. </dd>

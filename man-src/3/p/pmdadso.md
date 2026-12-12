@@ -12,7 +12,7 @@ description: "pmdaDSO – initialize the PMDA to run as a DSO"
 <p><code> #include &lt;pcp/pmapi.h&gt;<br/>
  #include &lt;pcp/impl.h&gt;<br/>
  #include &lt;pcp/pmda.h&gt; </p>
-<p> int pmdaDSO(pmdaInterface *</code><i>dispatch</i>, int <i>interface</i>, char&nbsp;<wbr>*<i>name</i>, char&nbsp;<wbr>*<i>helptext</i>); </p>
+<p> int pmdaDSO(pmdaInterface *</code><i>dispatch</i>, int <i>interface</i>, char&nbsp;*<i>name</i>, char&nbsp;*<i>helptext</i>); </p>
 <p> cc &#8230; -lpcp_pmda -lpcp</p>
 <h2>Description</h2>
 <p><code>pmdaDSO</code> initializes the <code>pmdaInterface</code> structure to use the <i>interface</i> extensions, assuming the <code><a href="/docs/linux/man/3-pmda/">PMDA</a></code>(3) is to be run as a DSO. The <code>pmdaInterface</code> structure is initialized with:</p>

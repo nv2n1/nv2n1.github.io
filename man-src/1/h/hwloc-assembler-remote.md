@@ -13,23 +13,23 @@ description: "hwloc-assembler-remote – Assemble multiple remote host topologie
 <p> <code>hwloc-assembler-remote</code> [<i>options</i>] output.xml host1 host2 &#8230;</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;ssh &lt;ssh&gt;</code></dt>
+<dt><code>--ssh &lt;ssh&gt;</code></dt>
 <dd> Use the given ssh command (and options) to connect to remote hosts.</dd>
-<dt><code>&#8211;lstopo-path &lt;path&gt;</code></dt>
+<dt><code>--lstopo-path &lt;path&gt;</code></dt>
 <dd> Use the given path as the remote lstopo command when gathering remote topologies. By default, lstopo is taken from the PATH environment variable.</dd>
-<dt><code>&#8211;lstopo-opts &lt;opts&gt;</code></dt>
+<dt><code>--lstopo-opts &lt;opts&gt;</code></dt>
 <dd> Pass the given lstopo options when gathering remote topologies.</dd>
-<dt><code>&#8211;show</code></dt>
+<dt><code>--show</code></dt>
 <dd> Display the resulting topology before exit.</dd>
-<dt><code>-f &#8211;force</code></dt>
+<dt><code>-f --force</code></dt>
 <dd> Ignore failure to load a remote host topology.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> hwloc-assembler-remote is a frontend to hwloc-assembler. It takes care of retrieving the remote nodes&#8217; topologies before assembling them with hwloc-assembler.</p>
 <h2>EXAMPLES</h2>
 <p> To assemble three nodes topologies: </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>hwloc-assembler-remote output.xml host1 host2 host3 </p>
+<p>&nbsp;$&nbsp;hwloc-assembler-remote output.xml host1 host2 host3 </p>
 <p> To assemble the topology of a multi-process MPI job defined as a machinefile: </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>hwloc-assembler-remote output.xml&nbsp;<wbr>`cat machinefile | sort | uniq`</p>
+<p>&nbsp;$&nbsp;hwloc-assembler-remote output.xml&nbsp;`cat machinefile | sort | uniq`</p>
 <h2>RETURN VALUE</h2>
 <p> Upon successful execution, hwloc-assembler-remote returns 0. </p>
 <p> hwloc-assembler-remote will return nonzero if any kind of error occurs, such as (but not limited to) failure to parse the command line.</p>

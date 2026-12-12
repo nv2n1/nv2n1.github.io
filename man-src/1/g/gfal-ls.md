@@ -15,31 +15,31 @@ description: "gfal-ls – list directory contents or file information"
 <p> <code>gfal-ls</code> List information about the file. Depending on the implementation, some information from the long listing, such as group and user ids, might not be available and will be displayed as 0. When listing several files or directories, if one returns an error, the execution is canceled. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> show help about the command</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> output version information and exit.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> verbose mode. Repeat up to 3 times for the most verbose mode.</dd>
-<dt><code>-D, &#8211;definition</code></dt>
+<dt><code>-D, --definition</code></dt>
 <dd> define properties for gfal2.</dd>
-<dt><code>-C, &#8211;client-info</code></dt>
+<dt><code>-C, --client-info</code></dt>
 <dd> provide custom client-side information</dd>
-<dt><code>-t, &#8211;timeout</code></dt>
+<dt><code>-t, --timeout</code></dt>
 <dd> global timeout for the execution of the command. Command is interrupted if time expires before it finishes.</dd>
-<dt><code>-a, &#8211;all</code></dt>
+<dt><code>-a, --all</code></dt>
 <dd> don&#8217;t hide files with name starting in &#8216;.&#8217;.</dd>
-<dt><code>-l, &#8211;long</code></dt>
+<dt><code>-l, --long</code></dt>
 <dd> long listing format. Following columns are displayed for each entry: mode, number of links, group id, user id, last modification time, size and name.</dd>
-<dt><code>-d, &#8211;directory</code></dt>
+<dt><code>-d, --directory</code></dt>
 <dd> list directory entries instead of its contents.</dd>
-<dt><code>-H, &#8211;human-readable</code></dt>
+<dt><code>-H, --human-readable</code></dt>
 <dd> with -l, print sizes in human readable format (e.g., 1K 234M 2G).</dd>
-<dt><code>&#8211;time-style</code></dt>
+<dt><code>--time-style</code></dt>
 <dd> time style. supports locale, iso, long-iso and full-iso (partially)</dd>
-<dt><code>&#8211;full-time</code></dt>
+<dt><code>--full-time</code></dt>
 <dd> equivalent to &#8211;time-style=full-iso</dd>
-<dt><code>&#8211;color</code></dt>
+<dt><code>--color</code></dt>
 <dd> enable or disable color output. supports always, never, auto. </dd>
 </dl>
 <h2>EXAMPLES</h2>
@@ -53,8 +53,7 @@ description: "gfal-ls – list directory contents or file information"
 <h2>FILES</h2>
 <p> <i>/etc/gfal2.d/*</i></p>
 <dl>
-<dt>
-</dt><dd> All configuration files in this directory affect the behavior of the underlying gfal2. </dd>
+<dd> All configuration files in this directory affect the behavior of the underlying gfal2. </dd>
 </dl>
 <h2>AUTHORS</h2>
 <p> Duarte Meneses &lt;duarte.meneses [at] cern.ch&gt;<br/>

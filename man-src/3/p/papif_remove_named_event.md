@@ -14,7 +14,7 @@ description: "PAPIF_remove_named_event –"
 <p><code>Fortran interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_remove_named_event(&nbsp;<wbr>C_INT EventSet, C_STRING EventName, C_INT check&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_remove_named_event(&nbsp;C_INT EventSet, C_STRING EventName, C_INT check&nbsp;)</code></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_remove_named_event</code></dd></dl>

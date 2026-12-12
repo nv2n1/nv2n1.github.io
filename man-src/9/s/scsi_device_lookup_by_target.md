@@ -13,8 +13,7 @@ description: "scsi_device_lookup_by_target – find a device given the target"
 <h2>Arguments</h2>
 <p><i>starget</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI target pointer</dd></dl>
+<dd>SCSI target pointer</dd></dl>
 <p> <i>lun</i></p>
 <dl>
 <dd>SCSI Logical Unit Number</dd></dl>

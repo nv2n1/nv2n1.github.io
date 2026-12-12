@@ -17,38 +17,38 @@ abicompat[options][&lt;application&gt;&lt;shared - library - first - version&gt;
 <h2>OPTIONS</h2>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>&#8211;help</code> </dd>
+<dd> <code>--help</code> </dd>
 <p> Display a short help about the command and exit.</p>
 <dt>&bull;</dt>
 <dd> <i>&#8211;version | -v</i> </dd>
 <p> Display the version of the program and exit.</p>
 <dt>&bull;</dt>
-<dd> <code>&#8211;list-undefined-symbols | -u</code> </dd>
+<dd> <code>--list-undefined-symbols | -u</code> </dd>
 <p> Display the list of undefined symbols of the application and exit.</p>
 <dt>&bull;</dt>
-<dd> <code>&#8211;show-base-names | -b</code> </dd>
+<dd> <code>--show-base-names | -b</code> </dd>
 <p> In the resulting report emitted by the tool, this option makes the application and libraries be referred to by their base names only; not by a full absolute name. This can be useful for use in scripts that wants to compare names of the application and libraries independently of what their directory names are.</p>
 <dt>&bull;</dt>
-<dd> <code>&#8211;app-debug-info-dir | &#8211;appd</code> &lt;path-to-app-debug-info-directory&gt; </dd>
+<dd> <code>--app-debug-info-dir | --appd</code> &lt;path-to-app-debug-info-directory&gt; </dd>
 <p> Set the path to the directory under which the debug information of the application is supposed to be laid out. This is useful for application binaries for which the debug info is in a separate set of files.</p>
 <dt>&bull;</dt>
-<dd> <code>&#8211;lib-debug-info-dir1 | &#8211;libd1</code> &lt;path-to-lib1-debug-info&gt; </dd>
+<dd> <code>--lib-debug-info-dir1 | --libd1</code> &lt;path-to-lib1-debug-info&gt; </dd>
 <p> Set the path to the directory under which the debug information of the first version of the shared library is supposed to be laid out. This is useful for shared library binaries for which the debug info is in a separate set of files.</p>
 <dt>&bull;</dt>
-<dd> <code>&#8211;lib-debug-info-dir2 | &#8211;libd2</code> &lt;path-to-lib1-debug-info&gt; </dd>
+<dd> <code>--lib-debug-info-dir2 | --libd2</code> &lt;path-to-lib1-debug-info&gt; </dd>
 <p> Set the path to the directory under which the debug information of the second version of the shared library is supposed to be laid out. This is useful for shared library binaries for which the debug info is in a separate set of files.</p>
 <dt>&bull;</dt>
-<dd> <code>&#8211;suppressions | &#8211;suppr</code> &lt;<i>path-to-suppressions</i>&gt; </dd>
+<dd> <code>--suppressions | --suppr</code> &lt;<i>path-to-suppressions</i>&gt; </dd>
 <p> Use a <i>suppression specification</i> file located at <i>path-to-suppressions</i>. Note that this option can appear multiple times on the command line; all the suppression specification files are then taken into account.</p>
 <dt>&bull;</dt>
-<dd> <code>&#8211;no-show-locs</code> Do not show information about where in the <i>second shared library</i> the respective type was changed.</dd>
+<dd> <code>--no-show-locs</code> Do not show information about where in the <i>second shared library</i> the respective type was changed.</dd>
 <dt>&bull;</dt>
-<dd> <code>&#8211;weak-mode</code> </dd>
+<dd> <code>--weak-mode</code> </dd>
 <p> This triggers the weak mode of <code>abicompat</code>. In this mode, only one version of the library is required. That is, abicompat is invoked like this: </p>
 <pre>
 abicompat --weak-mode &lt;the-application&gt; &lt;the-library&gt;
 </pre>
-<p> Note that the <code>&#8211;weak-mode</code> option can even be omitted if only one version of the library is given, along with the application; in that case, <code>abicompat</code> automatically switches to operate in weak mode: </p>
+<p> Note that the <code>--weak-mode</code> option can even be omitted if only one version of the library is given, along with the application; in that case, <code>abicompat</code> automatically switches to operate in weak mode: </p>
 <pre>
 abicompat &lt;the-application&gt; &lt;the-library&gt;
 </pre>

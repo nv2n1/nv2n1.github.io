@@ -49,7 +49,7 @@ if ( PAPI_accum_counters(values, num_hwcntrs ) != PAPI_OK )
 <p> <code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr>PAPIF_read_counters(&nbsp;<wbr>C_LONG_LONG(*)&nbsp;<wbr>values, C_INT array_len, C_INT check&nbsp;<wbr>)</dl>
+<p>&nbsp;PAPIF_read_counters(&nbsp;C_LONG_LONG(*)&nbsp;values, C_INT array_len, C_INT check&nbsp;)</dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_read_counters</code></dd></dl>

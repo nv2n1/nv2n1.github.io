@@ -311,8 +311,7 @@ description: "XmDragIcon — The DragIcon widget class"
 <dt><code>XmNattachment</code></dt>
 <dd>Specifies a relative location on the source icon for the attachment of the state or operation icon. The origin of the state and operation icons is aligned with the specified compass point on the source icon. The <code>XmNoffsetX</code> and <code>XmNoffsetY</code> resources can be used to further refine the icon positions. The possible values are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmATTACH_NORTH_WEST</code></dt>
 <dd>Attaches the origin of the state or operation icon to the northwest point on the source icon.</dd>
 <dt><code>XmATTACH_NORTH</code></dt>

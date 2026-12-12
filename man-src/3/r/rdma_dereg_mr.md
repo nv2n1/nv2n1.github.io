@@ -4,6 +4,7 @@ name: "rdma_dereg_mr"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_dereg_mr/"
+description: "rdma_dereg_mr - deregisters a registered memory region."
 ---
 
 rdma_dereg_mr - deregisters a registered memory region.

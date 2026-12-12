@@ -4,6 +4,7 @@ name: "smokeping_probes_echopingdiscard"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_echopingdiscard/"
+description: "Smokeping::probes::EchoPingDiscard - an echoping (1) probe for SmokePing"
 ---
 
 Smokeping::probes::EchoPingDiscard - an 

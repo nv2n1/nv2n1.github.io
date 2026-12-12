@@ -4,6 +4,7 @@ name: "stderror_categoryequivalent"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stderror_categoryequivalent/"
+description: "std::error_category::equivalent - std::error_category::equivalent"
 ---
 
 std::error_category::equivalent - std::error_category::equivalent

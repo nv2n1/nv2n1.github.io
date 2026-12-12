@@ -15,17 +15,17 @@ description: "xsetwacom – commandline utility to query and modify wacom driver
 <p> This program queries or changes properties on the devices loaded by the wacom driver. The modification of properties happens at runtime and is not persistent through X server restarts.</p>
 <h2>GENERAL OPTIONS</h2>
 <dl>
-<dt><code>-d, &#8211;display</code> display_name</dt>
+<dt><code>-d, --display</code> display_name</dt>
 <dd> Connect to the X server specified in display_name; see <a href="/docs/linux/man/7-x/">X</a>(7).</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Prints a short help.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Enable verbose output, useful for debugging.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Display version number and exit. </dd>
 </dl>
 <h2>COMMANDS</h2>
-<p> Allowed commands are <code>list,</code> <code>get,</code> and <code>set.</code> The command may be specified with or without one or two preceding dashes, i.e. <code>&#8211;list</code> is equivalent to <code>-list</code> and <code>list.</code> </p>
+<p> Allowed commands are <code>list,</code> <code>get,</code> and <code>set.</code> The command may be specified with or without one or two preceding dashes, i.e. <code>--list</code> is equivalent to <code>-list</code> and <code>list.</code> </p>
 <h3>LIST COMMANDS</h3>
 <dl>
 <dt><code>list</code> devices</dt>
@@ -41,9 +41,9 @@ description: "xsetwacom – commandline utility to query and modify wacom driver
 <dd> Get the current settings for the parameter on the given device. Note that not all parameters are available on all device types. The special parameter name &quot;all&quot; may be provided to display all current settings on the device.</dd>
 <dt>By default, options are printed on the commandline in the respective format.</dt>
 <dd> The output format may be altered with one of the following options:</dd>
-<dt><code>-s, &#8211;shell</code></dt>
+<dt><code>-s, --shell</code></dt>
 <dd> Display the output in shell format, i.e. as shell commands to xsetwacom to reproduce the same parameter.</dd>
-<dt><code>-x, &#8211;xconf</code></dt>
+<dt><code>-x, --xconf</code></dt>
 <dd> Display the output in xorg.conf format, i.e. as option lines that may be added to the InputDevice section in the xorg.conf. </dd>
 </dl>
 <h3>SET COMMANDS</h3>
@@ -83,10 +83,10 @@ description: "xsetwacom – commandline utility to query and modify wacom driver
 <dd> Set the sample window size (a sliding average sampling window) for incoming input tool raw data points. Default: 4, range of 1 to 20.</dd>
 <dt><code>Rotate</code> none|half|cw|ccw</dt>
 <dd> Set the tablet to the given rotation:<br/>
-&nbsp;<wbr>&nbsp;none: the tablet is not rotated and uses its natural rotation<br/>
-&nbsp;<wbr>&nbsp;half: the tablet is rotated by 180 degrees&nbsp;(upside-down)<br/>
-&nbsp;<wbr>&nbsp;cw: the tablet is rotated 90 degrees clockwise<br/>
-&nbsp;<wbr>&nbsp;ccw: the tablet is rotated 90 degrees counter-clockwise </dd>
+&nbsp;&nbsp;none: the tablet is not rotated and uses its natural rotation<br/>
+&nbsp;&nbsp;half: the tablet is rotated by 180 degrees&nbsp;(upside-down)<br/>
+&nbsp;&nbsp;cw: the tablet is rotated 90 degrees clockwise<br/>
+&nbsp;&nbsp;ccw: the tablet is rotated 90 degrees counter-clockwise </dd>
 <p> Rotation is a tablet-wide option: rotation of one tool affects all other tools associated with the same tablet. When the tablet is physically rotated, rotate any tool to the corresponding orientation. Default: none</p>
 <dt><code>Suppress</code> level</dt>
 <dd> Set the delta (difference) cutoff level for further processing of incoming input tool coordinate values. For example a X or Y coordinate event will be sent only if the change between the current X or Y coordinate and the previous one is greater than the Suppress value. The same applies to pressure level (Z coordinate) and Tilt rotation values. With a current absolute wheel (AbsWheel) or Tilt value the delta between it and the previous value must be equal to or greater than the Suppress value in order to be sent on. Suppress is a tablet wide parameter. A specified delta level for one input tool is applied to all input tool coordinates. To disable suppression use a level of 0. Default: 2, range of 0 to 100.</dd>
@@ -115,8 +115,7 @@ description: "xsetwacom – commandline utility to query and modify wacom driver
 <p> This tool provides access to the device properties implemented in the <code>xf86-input-wacom</code> X server input module. It does not work under a Wayland compositor as the input module is not active.</p>
 <dl>
 <dt>See <a rel="nofollow" href="https://github.com/linuxwacom/xf86-input-wacom/wiki/Wayland">https://github.com/linuxwacom/xf86-input-wacom/wiki/Wayland</a> for details.</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>AUTHORS</h2>
 <p> Peter Hutterer &lt;peter.hutterer [at] redhat.com&gt; </p>
 <h2>SEE ALSO</h2>

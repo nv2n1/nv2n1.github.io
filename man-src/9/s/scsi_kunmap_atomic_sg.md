@@ -13,8 +13,7 @@ description: "scsi_kunmap_atomic_sg – atomically unmap a virtual address, prev
 <h2>Arguments</h2>
 <p><i>virt</i></p>
 <dl>
-<dd>
-</dd><dd>virtual address to be unmapped</dd></dl>
+<dd>virtual address to be unmapped</dd></dl>
 <h2>Authors</h2>
 <p><code>James Bottomley</code> &lt;James.Bottomley [at] hansenpartnership.com&gt;</p>
 <dl>

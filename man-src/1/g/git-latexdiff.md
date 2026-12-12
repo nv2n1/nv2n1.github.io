@@ -5,6 +5,7 @@ name: "git-latexdiff"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-latexdiff/"
+description: "git-latexdiff - Call latexdiff on two Git revisions of a file"
 ---
 
 git-latexdiff - Call latexdiff on two Git revisions of a file 
@@ -14,8 +15,7 @@ git-latexdiff - Call latexdiff on two Git revisions of a file
  
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 Usage: git latexdiff [options] OLD [NEW]
        git latexdiff [options] OLD --
        git latexdiff [options] -- OLD

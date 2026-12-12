@@ -31,8 +31,7 @@ description: "dtrace – Dtrace compatible user application static probe generat
 <h2>EXAMPLES</h2>
 <p> Systemtap is source compatible with dtrace user application static probe support. Given a file <i>test.d</i> containing: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 provider sdt_probes
 {
@@ -47,8 +46,7 @@ struct astruct {
 </dd></dl>
 <p> Then the command <i>&quot;dtrace -s test.d -G&quot;</i> will create the probe definition file <i>test.o</i> and the command <i>&quot;dtrace -stest.d -h&quot;</i> will create the probe header file <i>test.h</i> Subsequently the application can use the generated macros this way: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 #include &#8220;test.h&#8221;<br/>
 &#8230; struct astruct s;<br/>
 &#8230; SDT_PROBES_TEST_0(value);<br/>
@@ -59,8 +57,7 @@ struct astruct {
 <p> Semaphores are flag variables used by probes as a way of bypassing potentially costly processing to prepare arguments for probes that may not even be active. They are automatically set/cleared by systemtap when a relevant script is running, so the argument setup cost is only paid when necessary. These semaphore variables are defined within the the <i>&quot;test.o&quot;</i> object file, which must therefore be linked into an application. </p>
 <p> Sometimes, semaphore variables are not necessary nor helpful. Skipping them can simplify the build process, by omitting the extra <i>&quot;test.o&quot;</i> file. To skip dependence upon semaphore variables, include <i>&quot;&lt;sys/sdt.h&gt;&quot;</i> within the application before <i>&quot;test.h&quot;</i>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 #include "test.h"
 #include &lt;sys/sdt.h&gt;

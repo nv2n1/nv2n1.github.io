@@ -13,8 +13,7 @@ description: "get_futex_key – Get parameters which are the keys for a futex"
 <h2>Arguments</h2>
 <p><i>uaddr</i></p>
 <dl>
-<dd>
-</dd><dd>virtual address of the futex</dd></dl>
+<dd>virtual address of the futex</dd></dl>
 <p> <i>fshared</i></p>
 <dl>
 <dd>0 for a PROCESS_PRIVATE futex, 1 for PROCESS_SHARED</dd></dl>

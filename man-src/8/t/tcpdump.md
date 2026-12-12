@@ -10,17 +10,17 @@ description: "tcpdump – dump traffic on a network"
 <p>tcpdump &#8211; dump traffic on a network</p>
 <h2>Synopsis</h2>
 <p><code>tcpdump</code> [ <code>-AbdDefhHIJKlLnNOpqStuUvxX#</code> ] [ <code>-B</code> <i>buffer_size</i> ] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [ <code>-c</code> <i>count</i> ] [ <code>&#8211;count</code> ] [ <code>-C</code> <i>file_size</i> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [ <code>-E</code> <i>spi [at] ipaddr algo:secret,&#8230;</i> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [ <code>-F</code> <i>file</i> ] [ <code>-G</code> <i>rotate_seconds</i> ] [ <code>-i</code> <i>interface</i> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [ <code>&#8211;immediate-mode</code> ] [ <code>-j</code> <i>tstamp_type</i> ] [ <code>-m</code> <i>module</i> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [ <code>-M</code> <i>secret</i> ] [ <code>&#8211;number</code> ] [ <code>&#8211;print</code> ] [ <code>-Q</code> <i>in|out|inout</i> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [ <code>-r</code> <i>file</i> ] [ <code>-s</code> <i>snaplen</i> ] [ <code>-T</code> <i>type</i> ] [ <code>&#8211;version</code> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [ <code>-V</code> <i>file</i> ] [ <code>-w</code> <i>file</i> ] [ <code>-W</code> <i>filecount</i> ] [ <code>-y</code> <i>datalinktype</i> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [ <code>-z</code> <i>postrotate-command</i> ] [ <code>-Z</code> <i>user</i> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [ <code>&#8211;time-stamp-precision=</code><i>tstamp_precision</i> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [ <code>&#8211;micro</code> ] [ <code>&#8211;nano</code> ]<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; [ <i>expression</i> ]</p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-c</code> <i>count</i> ] [ <code>--count</code> ] [ <code>-C</code> <i>file_size</i> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-E</code> <i>spi [at] ipaddr algo:secret,&#8230;</i> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-F</code> <i>file</i> ] [ <code>-G</code> <i>rotate_seconds</i> ] [ <code>-i</code> <i>interface</i> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>--immediate-mode</code> ] [ <code>-j</code> <i>tstamp_type</i> ] [ <code>-m</code> <i>module</i> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-M</code> <i>secret</i> ] [ <code>--number</code> ] [ <code>--print</code> ] [ <code>-Q</code> <i>in|out|inout</i> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-r</code> <i>file</i> ] [ <code>-s</code> <i>snaplen</i> ] [ <code>-T</code> <i>type</i> ] [ <code>--version</code> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-V</code> <i>file</i> ] [ <code>-w</code> <i>file</i> ] [ <code>-W</code> <i>filecount</i> ] [ <code>-y</code> <i>datalinktype</i> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-z</code> <i>postrotate-command</i> ] [ <code>-Z</code> <i>user</i> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>--time-stamp-precision=</code><i>tstamp_precision</i> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>--micro</code> ] [ <code>--nano</code> ]<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <i>expression</i> ]</p>
 <h2>Description</h2>
 <p><i>Tcpdump</i> prints out a description of the contents of packets on a network interface that match the Boolean <i>expression</i>; the description is preceded by a time stamp, printed, by default, as hours, minutes, seconds, and fractions of a second since midnight. It can also be run with the <code>-w</code> flag, which causes it to save the packet data to a file for later analysis, and/or with the <code>-r</code> flag, which causes it to read from a saved packet file rather than to read packets from a network interface. It can also be run with the <code>-V</code> flag, which causes it to read a list of saved packet files. In all cases, only packets that match <i>expression</i> will be processed by <i>tcpdump</i>. </p>
 <p> <i>Tcpdump</i> will, if not run with the <code>-c</code> flag, continue capturing packets until it is interrupted by a SIGINT signal (generated, for example, by typing your interrupt character, typically control-C) or a SIGTERM signal (typically generated with the <code><a href="/docs/linux/man/1-kill/">kill</a></code>(1) command); if run with the <code>-c</code> flag, it will capture packets until it is interrupted by a SIGINT or SIGTERM signal or the specified number of packets have been processed. </p>
@@ -39,12 +39,11 @@ description: "tcpdump – dump traffic on a network"
 <dt><code>-b</code></dt>
 <dd>Print the AS number in BGP packets in ASDOT notation rather than ASPLAIN notation.</dd>
 <dt><code>-B</code><i> buffer_size</i></dt>
-<dd>
-</dd><dt><code>&#8211;buffer-size=</code><i>buffer_size</i></dt>
+<dt><code>--buffer-size=</code><i>buffer_size</i></dt>
 <dd>Set the operating system capture buffer size to <i>buffer_size</i>, in units of KiB (1024 bytes).</dd>
 <dt><code>-c</code><i> count</i></dt>
 <dd>Exit after receiving <i>count</i> packets.</dd>
-<dt><code>&#8211;count</code></dt>
+<dt><code>--count</code></dt>
 <dd>Print only on stderr the packet count when reading capture file(s) instead of parsing/printing the packets. If a filter is specified on the command line, <i>tcpdump</i> counts only packets that were matched by the filter expression.</dd>
 <dt><code>-C</code><i> file_size</i></dt>
 <dd>Before writing a raw packet to a savefile, check whether the file is currently larger than <i>file_size</i> and, if so, close the current savefile and open a new one. Savefiles after the first savefile will have the name specified with the <code>-w</code> flag, with a number after it, starting at 1 and continuing upward. The units of <i>file_size</i> are millions of bytes (1,000,000 bytes, not 1,048,576 bytes). </dd>
@@ -58,8 +57,7 @@ description: "tcpdump – dump traffic on a network"
 <dt><code>-ddd</code></dt>
 <dd>Dump packet-matching code as decimal numbers (preceded with a count).</dd>
 <dt><code>-D</code></dt>
-<dd>
-</dd><dt><code>&#8211;list-interfaces</code></dt>
+<dt><code>--list-interfaces</code></dt>
 <dd>Print the list of the network interfaces available on the system and on which <i>tcpdump</i> can capture packets. For each network interface, a number and an interface name, possibly followed by a text description of the interface, are printed. The interface name or the number can be supplied to the <code>-i</code> flag to specify an interface on which to capture.</dd>
 <dd>This can be useful on systems that don&#8217;t have a command to list them (e.g., Windows systems, or UNIX systems lacking <code>ifconfig -a</code>); the number can be useful on Windows 2000 and later systems, where the interface name is a somewhat complex string.</dd>
 <dd>The <code>-D</code> flag will not be supported if <i>tcpdump</i> was built with an older version of <i>libpcap</i> that lacks the <code>pcap_findalldevs(3PCAP)</code> function.</dd>
@@ -81,62 +79,51 @@ description: "tcpdump – dump traffic on a network"
 <dd>If specified, rotates the dump file specified with the <code>-w</code> option every <i>rotate_seconds</i> seconds. Savefiles will have the name specified by <code>-w</code> which should include a time format as defined by <code><a href="/docs/linux/man/3-strftime/">strftime</a></code>(3). If no time format is specified, each new file will overwrite the previous. Whenever a generated filename is not unique, tcpdump will overwrite the pre-existing data; providing a time specification that is coarser than the capture period is therefore not advised.</dd>
 <dd>If used in conjunction with the <code>-C</code> option, filenames will take the form of `<i>file</i>&lt;count&gt;&#8217;.</dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Print the tcpdump and libpcap version strings, print a usage message, and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Print the tcpdump and libpcap version strings and exit.</dd>
 <dt><code>-H</code></dt>
 <dd>Attempt to detect 802.11s draft mesh headers.</dd>
 <dt><code>-i</code><i> interface</i></dt>
-<dd>
-</dd><dt><code>&#8211;interface=</code><i>interface</i></dt>
+<dt><code>--interface=</code><i>interface</i></dt>
 <dd>Listen, report the list of link-layer types, report the list of time stamp types, or report the results of compiling a filter expression on <i>interface</i>. If unspecified and if the <code>-d</code> flag is not given, <i>tcpdump</i> searches the system interface list for the lowest numbered, configured up interface (excluding loopback), which may turn out to be, for example, &#8220;eth0&#8221;.</dd>
 <dd>On Linux systems with 2.2 or later kernels, an <i>interface</i> argument of &#8220;any&#8221; can be used to capture packets from all interfaces. Note that captures on the &#8220;any&#8221; device will not be done in promiscuous mode.</dd>
 <dd>If the <code>-D</code> flag is supported, an interface number as printed by that flag can be used as the <i>interface</i> argument, if no interface on the system has that number as a name.</dd>
 <dt><code>-I</code></dt>
-<dd>
-</dd><dt><code>&#8211;monitor-mode</code></dt>
+<dt><code>--monitor-mode</code></dt>
 <dd>Put the interface in &quot;monitor mode&quot;; this is supported only on IEEE 802.11 Wi-Fi interfaces, and supported only on some operating systems.</dd>
 <dd>Note that in monitor mode the adapter might disassociate from the network with which it&#8217;s associated, so that you will not be able to use any wireless networks with that adapter. This could prevent accessing files on a network server, or resolving host names or network addresses, if you are capturing in monitor mode and are not connected to another network with another adapter.</dd>
 <dd>This flag will affect the output of the <code>-L</code> flag. If <code>-I</code> isn&#8217;t specified, only those link-layer types available when not in monitor mode will be shown; if <code>-I</code> is specified, only those link-layer types available when in monitor mode will be shown.</dd>
-<dt><code>&#8211;immediate-mode</code></dt>
+<dt><code>--immediate-mode</code></dt>
 <dd>Capture in &quot;immediate mode&quot;. In this mode, packets are delivered to tcpdump as soon as they arrive, rather than being buffered for efficiency. This is the default when printing packets rather than saving packets to a &#8220;savefile&#8221; if the packets are being printed to a terminal rather than to a file or pipe.</dd>
 <dt><code>-j</code><i> tstamp_type</i></dt>
-<dd>
-</dd><dt><code>&#8211;time-stamp-type=</code><i>tstamp_type</i></dt>
+<dt><code>--time-stamp-type=</code><i>tstamp_type</i></dt>
 <dd>Set the time stamp type for the capture to <i>tstamp_type</i>. The names to use for the time stamp types are given in <code><a href="/docs/linux/man/7-pcap-tstamp/">pcap-tstamp</a></code>(7); not all the types listed there will necessarily be valid for any given interface.</dd>
 <dt><code>-J</code></dt>
-<dd>
-</dd><dt><code>&#8211;list-time-stamp-types</code></dt>
+<dt><code>--list-time-stamp-types</code></dt>
 <dd>List the supported time stamp types for the interface and exit. If the time stamp type cannot be set for the interface, no time stamp types are listed.</dd>
-<dt><code>&#8211;time-stamp-precision=</code><i>tstamp_precision</i></dt>
+<dt><code>--time-stamp-precision=</code><i>tstamp_precision</i></dt>
 <dd>When capturing, set the time stamp precision for the capture to <i>tstamp_precision</i>. Note that availability of high precision time stamps (nanoseconds) and their actual accuracy is platform and hardware dependent. Also note that when writing captures made with nanosecond accuracy to a savefile, the time stamps are written with nanosecond resolution, and the file is written with a different magic number, to indicate that the time stamps are in seconds and nanoseconds; not all programs that read pcap savefiles will be able to read those captures.</dd>
 <dd>When reading a savefile, convert time stamps to the precision specified by <i>timestamp_precision</i>, and display them with that resolution. If the precision specified is less than the precision of time stamps in the file, the conversion will lose precision.</dd>
 <dd>The supported values for <i>timestamp_precision</i> are <code>micro</code> for microsecond resolution and <code>nano</code> for nanosecond resolution. The default is microsecond resolution.</dd>
-<dt><code>&#8211;micro</code></dt>
-<dd>
-</dd><dt><code>&#8211;nano</code></dt>
-<dd>Shorthands for <code>&#8211;time-stamp-precision=micro</code> or <code>&#8211;time-stamp-precision=nano</code>, adjusting the time stamp precision accordingly. When reading packets from a savefile, using <code>&#8211;micro</code> truncates time stamps if the savefile was created with nanosecond precision. In contrast, a savefile created with microsecond precision will have trailing zeroes added to the time stamp when <code>&#8211;nano</code> is used.</dd>
+<dt><code>--micro</code></dt>
+<dt><code>--nano</code></dt>
+<dd>Shorthands for <code>--time-stamp-precision=micro</code> or <code>--time-stamp-precision=nano</code>, adjusting the time stamp precision accordingly. When reading packets from a savefile, using <code>--micro</code> truncates time stamps if the savefile was created with nanosecond precision. In contrast, a savefile created with microsecond precision will have trailing zeroes added to the time stamp when <code>--nano</code> is used.</dd>
 <dt><code>-K</code></dt>
-<dd>
-</dd><dt><code>&#8211;dont-verify-checksums</code></dt>
+<dt><code>--dont-verify-checksums</code></dt>
 <dd>Don&#8217;t attempt to verify IP, TCP, or UDP checksums. This is useful for interfaces that perform some or all of those checksum calculation in hardware; otherwise, all outgoing TCP checksums will be flagged as bad.</dd>
 <dt><code>-l</code></dt>
 <dd>Make stdout line buffered. Useful if you want to see the data while capturing it. E.g.,</dd>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dd>
 <pre><code>tcpdump -l | tee dat</code></pre>
 </dd></dl>
 </dl>
 <dd>or</dd>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dd>
 <pre><code>tcpdump -l &gt; dat &amp; tail -f dat</code></pre>
 </dd></dl>
@@ -144,8 +131,7 @@ description: "tcpdump – dump traffic on a network"
 <dd>Note that on Windows,&#8220;line buffered&#8221; means &#8220;unbuffered&#8221;, so that WinDump will write each character individually if <code>-l</code> is specified.</dd>
 <dd><code>-U</code> is similar to <code>-l</code> in its behavior, but it will cause output to be &#8220;packet-buffered&#8221;, so that the output is written to stdout at the end of each packet rather than at the end of each line; this is buffered on all platforms, including Windows.</dd>
 <dt><code>-L</code></dt>
-<dd>
-</dd><dt><code>&#8211;list-data-link-types</code></dt>
+<dt><code>--list-data-link-types</code></dt>
 <dd>List the known data link types for the interface, in the specified mode, and exit. The list of known data link types may be dependent on the specified mode; for example, on some platforms, a Wi-Fi interface might support one set of data link types when not in monitor mode (for example, it might support only fake Ethernet headers, or might support 802.11 headers but not support 802.11 headers with radio information) and another set of data link types when in monitor mode (for example, it might support 802.11 headers, or 802.11 headers with radio information, only in monitor mode).</dd>
 <dt><code>-m</code><i> module</i></dt>
 <dd>Load SMI MIB module definitions from file <i>module</i>. This option can be used several times to load several MIB modules into <i>tcpdump</i>.</dd>
@@ -156,34 +142,28 @@ description: "tcpdump – dump traffic on a network"
 <dt><code>-N</code></dt>
 <dd>Don&#8217;t print domain name qualification of host names. E.g., if you give this flag then <i>tcpdump</i> will print &#8220;nic&#8221; instead of &#8220;nic.ddn.mil&#8221;.</dd>
 <dt><code>-#</code></dt>
-<dd>
-</dd><dt><code>&#8211;number</code></dt>
+<dt><code>--number</code></dt>
 <dd>Print an optional packet number at the beginning of the line.</dd>
 <dt><code>-O</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-optimize</code></dt>
+<dt><code>--no-optimize</code></dt>
 <dd>Do not run the packet-matching code optimizer. This is useful only if you suspect a bug in the optimizer.</dd>
 <dt><code>-p</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-promiscuous-mode</code></dt>
+<dt><code>--no-promiscuous-mode</code></dt>
 <dd><i>Don&#8217;t</i> put the interface into promiscuous mode. Note that the interface might be in promiscuous mode for some other reason; hence, `-p&#8217; cannot be used as an abbreviation for `ether host {local-hw-addr} or ether broadcast&#8217;.</dd>
-<dt><code>&#8211;print</code></dt>
+<dt><code>--print</code></dt>
 <dd>Print parsed packet output, even if the raw packets are being saved to a file with the <code>-w</code> flag.</dd>
 <dt><code>-Q</code><i> direction</i></dt>
-<dd>
-</dd><dt><code>&#8211;direction=</code><i>direction</i></dt>
+<dt><code>--direction=</code><i>direction</i></dt>
 <dd>Choose send/receive direction <i>direction</i> for which packets should be captured. Possible values are `in&#8217;, `out&#8217; and `inout&#8217;. Not available on all platforms.</dd>
 <dt><code>-q</code></dt>
 <dd>Quick (quiet?) output. Print less protocol information so output lines are shorter.</dd>
 <dt><code>-r</code><i> file</i></dt>
 <dd>Read packets from <i>file</i> (which was created with the <code>-w</code> option or by other tools that write pcap or pcapng files). Standard input is used if <i>file</i> is &#8220;-&#8221;.</dd>
 <dt><code>-S</code></dt>
-<dd>
-</dd><dt><code>&#8211;absolute-tcp-sequence-numbers</code></dt>
+<dt><code>--absolute-tcp-sequence-numbers</code></dt>
 <dd>Print absolute, rather than relative, TCP sequence numbers.</dd>
 <dt><code>-s</code><i> snaplen</i></dt>
-<dd>
-</dd><dt><code>&#8211;snapshot-length=</code><i>snaplen</i></dt>
+<dt><code>--snapshot-length=</code><i>snaplen</i></dt>
 <dd>Snarf <i>snaplen</i> bytes of data from each packet rather than the default of 262144 bytes. Packets truncated because of a limited snapshot are indicated in the output with &#8220;[|<i>proto</i>]&#8221;, where <i>proto</i> is the name of the protocol level at which the truncation has occurred.</dd>
 <dd>Note that taking larger snapshots both increases the amount of time it takes to process packets and, effectively, decreases the amount of packet buffering. This may cause packets to be lost. Note also that taking smaller snapshots will discard data from protocols above the transport layer, which loses information that may be important. NFS and AFS requests and replies, for example, are very large, and much of the detail won&#8217;t be available if a too-short snapshot length is selected.</dd>
 <dd>If you need to reduce the snapshot size below the default, you should limit <i>snaplen</i> to the smallest number that will capture the protocol information you&#8217;re interested in. Setting <i>snaplen</i> to 0 sets it to the default of 262144, for backwards compatibility with recent older versions of <i>tcpdump</i>.</dd>
@@ -196,17 +176,16 @@ description: "tcpdump – dump traffic on a network"
 <dt><code>-tt</code></dt>
 <dd>Print the timestamp, as seconds since January 1, 1970, 00:00:00, UTC, and fractions of a second since that time, on each dump line.</dd>
 <dt><code>-ttt</code></dt>
-<dd>Print a delta (microsecond or nanosecond resolution depending on the <code>&#8211;time-stamp-precision</code> option) between current and previous line on each dump line. The default is microsecond resolution.</dd>
+<dd>Print a delta (microsecond or nanosecond resolution depending on the <code>--time-stamp-precision</code> option) between current and previous line on each dump line. The default is microsecond resolution.</dd>
 <dt><code>-tttt</code></dt>
 <dd>Print a timestamp, as hours, minutes, seconds, and fractions of a second since midnight, preceded by the date, on each dump line.</dd>
 <dt><code>-ttttt</code></dt>
-<dd>Print a delta (microsecond or nanosecond resolution depending on the <code>&#8211;time-stamp-precision</code> option) between current and first line on each dump line. The default is microsecond resolution.</dd>
+<dd>Print a delta (microsecond or nanosecond resolution depending on the <code>--time-stamp-precision</code> option) between current and first line on each dump line. The default is microsecond resolution.</dd>
 <dt><code>-u</code></dt>
 <dd>Print undecoded NFS handles.</dd>
 <dt><code>-U</code></dt>
-<dd>
-</dd><dt><code>&#8211;packet-buffered</code></dt>
-<dd>If the <code>-w</code> option is not specified, or if it is specified but the <code>&#8211;print</code> flag is also specified, make the printed packet output &#8220;packet-buffered&#8221;; i.e., as the description of the contents of each packet is printed, it will be written to the standard output, rather than, when not writing to a terminal, being written only when the output buffer fills.</dd>
+<dt><code>--packet-buffered</code></dt>
+<dd>If the <code>-w</code> option is not specified, or if it is specified but the <code>--print</code> flag is also specified, make the printed packet output &#8220;packet-buffered&#8221;; i.e., as the description of the contents of each packet is printed, it will be written to the standard output, rather than, when not writing to a terminal, being written only when the output buffer fills.</dd>
 <dd>If the <code>-w</code> option is specified, make the saved raw packet output &#8220;packet-buffered&#8221;; i.e., as each packet is saved, it will be written to the output file, rather than being written only when the output buffer fills.</dd>
 <dd>The <code>-U</code> flag will not be supported if <i>tcpdump</i> was built with an older version of <i>libpcap</i> that lacks the <code>pcap_dump_flush(3PCAP)</code> function.</dd>
 <dt><code>-v</code></dt>
@@ -236,21 +215,18 @@ description: "tcpdump – dump traffic on a network"
 <dt><code>-XX</code></dt>
 <dd>When parsing and printing, in addition to printing the headers of each packet, print the data of each packet, <i>including</i> its link level header, in hex and ASCII.</dd>
 <dt><code>-y</code><i> datalinktype</i></dt>
-<dd>
-</dd><dt><code>&#8211;linktype=</code><i>datalinktype</i></dt>
+<dt><code>--linktype=</code><i>datalinktype</i></dt>
 <dd>Set the data link type to use while capturing packets (see <code>-L</code>) or just compiling and dumping packet-matching code (see <code>-d</code>) to <i>datalinktype</i>.</dd>
 <dt><code>-z</code><i> postrotate-command</i></dt>
 <dd>Used in conjunction with the <code>-C</code> or <code>-G</code> options, this will make <i>tcpdump</i> run &quot; <i>postrotate-command file</i> &quot; where <i>file</i> is the savefile being closed after each rotation. For example, specifying <code>-z gzip</code> or <code>-z bzip2</code> will compress each savefile using gzip or bzip2.</dd>
 <dd>Note that tcpdump will run the command in parallel to the capture, using the lowest priority so that this doesn&#8217;t disturb the capture process.</dd>
 <dd>And in case you would like to use a command that itself takes flags or different arguments, you can always write a shell script that will take the savefile name as the only argument, make the flags &amp; arguments arrangements and execute the command that you want.</dd>
 <dt><code>-Z</code><i> user</i></dt>
-<dd>
-</dd><dt><code>&#8211;relinquish-privileges=</code><i>user</i></dt>
+<dt><code>--relinquish-privileges=</code><i>user</i></dt>
 <dd>If <i>tcpdump</i> is running as root, after opening the capture device or input savefile, change the user ID to <i>user</i> and the group ID to the primary group of <i>user</i>.</dd>
 <dd>This behavior is enabled by default (<code>-Z tcpdump</code>), and can be disabled by <code>-Z root</code>. </dd>
 <dt><i> expression</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>selects which packets will be dumped. If no <i>expression</i> is given, all packets on the net will be dumped. Otherwise, only packets for which <i>expression</i> is `true&#8217; will be dumped. </dd>
 <p> For the <i>expression</i> syntax, see <code><a href="/docs/linux/man/7-pcap-filter/">pcap-filter</a></code>(7). </p>
 <p> The <i>expression</i> argument can be passed to <i>tcpdump</i> as either a single Shell argument, or as multiple Shell arguments, whichever is more convenient. Generally, if the expression contains Shell metacharacters, such as backslashes used to escape protocol names, it is easier to pass it as a single, quoted argument rather than to escape the Shell metacharacters. Multiple arguments are concatenated with spaces before being parsed.</dl>
@@ -462,7 +438,7 @@ IP csam.login &gt; rtsg.1023: Flags [P.], seq 3:4, ack 21, win 4077, urg 1, leng
  |7 6 5 4 3 2 1 0|</pre>
 <p>Now bits 1 and 4 are set in the 13th octet. The binary value of octet 13 is</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;00010010</dd></dl>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;00010010</dd></dl>
 <p> which translates to decimal </p>
 <pre> 7 6 5 4 3 2 1 0
 0*2 + 0*2 + 0*2 + 1*2 + 0*2 + 0*2 + 1*2 + 0*2 = 18</pre>
@@ -478,12 +454,12 @@ IP csam.login &gt; rtsg.1023: Flags [P.], seq 3:4, ack 21, win 4077, urg 1, leng
 <p> This points us to the <i>tcpdump</i> filter expression</p>
 <dl>
 <dd><code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tcpdump -i xl0&nbsp;&#8216;tcp[13]&nbsp;&amp;&nbsp;2&nbsp;==&nbsp;2&#8217;</code></dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tcpdump -i xl0&nbsp;&#8216;tcp[13]&nbsp;&amp;&nbsp;2&nbsp;==&nbsp;2&#8217;</code></dd></dl>
 <p> Some offsets and field values may be expressed as names rather than as numeric values. For example tcp[13] may be replaced with tcp[tcpflags]. The following TCP flag field values are also available: tcp-fin, tcp-syn, tcp-rst, tcp-push, tcp-ack, tcp-urg. </p>
 <p> This can be demonstrated as:</p>
 <dl>
 <dd><code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tcpdump -i xl0&nbsp;&#8216;tcp[tcpflags]&nbsp;&amp;&nbsp;tcp-push&nbsp;!=&nbsp;0&#8217;</code></dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tcpdump -i xl0&nbsp;&#8216;tcp[tcpflags]&nbsp;&amp;&nbsp;tcp-push&nbsp;!=&nbsp;0&#8217;</code></dd></dl>
 <p> Note that you should use single quotes or a backslash in the expression to hide the AND (&#8216;&amp;&#8217;) special character from the shell. </p>
 <p> <code>UDP Packets</code> </p>
 <p> UDP format is illustrated by this rwho packet:</p>

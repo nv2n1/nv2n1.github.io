@@ -11,12 +11,11 @@ description: "XkbFreeDeviceInfo – Free an XkbDeviceInfoRec structure"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>void XkbFreeDeviceInfo</code> <code>(XkbDeviceInfoPtr </code><i>device_info</i><code>,</code> <code>unsigned int </code><i>which</i><code>,</code> <code>Bool </code><i>free_all</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; device_info</i></dt>
-<dd>
-</dd><dd>pointer to XkbDeviceInfoRec in which to free items</dd>
+<dd>pointer to XkbDeviceInfoRec in which to free items</dd>
 <dt><i>&#8211; which</i></dt>
 <dd>mask of components of device_info to free</dd>
 <dt><i>&#8211; free_all</i></dt>

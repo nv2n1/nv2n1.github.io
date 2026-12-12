@@ -10,8 +10,8 @@ description: "rpc.statd – NSM service daemon"
 <p>rpc.statd &#8211; NSM service daemon</p>
 <h2>Synopsis</h2>
 <p><code>rpc.statd [-dh?FLNvV] [-H </code><i>prog</i><code>] [-n </code><i>my-name</i><code>] [-o </code><i>outgoing-port</i><code>]</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> <code>[-p </code><i>listener-port</i><code>] [-P </code><i>path</i><code>]</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> <code>[&#8211;nlm-port </code><i>port</i><code>] [&#8211;nlm-udp-port </code><i>port</i><code>]</code></p>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>[-p </code><i>listener-port</i><code>] [-P </code><i>path</i><code>]</code><br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>[--nlm-port </code><i>port</i><code>] [--nlm-udp-port </code><i>port</i><code>]</code></p>
 <h2>Description</h2>
 <p>File locks are not part of persistent file system state. Lock state is thus lost when a host reboots. </p>
 <p> Network file systems must also detect when lock state is lost because a remote host has rebooted. After an NFS client reboots, an NFS server must release all file locks held by applications that were running on that client. After a server reboots, a client must remind the server of file locks held by applications running on that client. </p>
@@ -34,39 +34,39 @@ description: "rpc.statd – NSM service daemon"
 <p> Part of NFS lock recovery is rediscovering which peers need to be monitored again. The <code>sm-notify</code> command clears the monitor list on persistent storage after each reboot.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-d</code>,<code> &#8211;no-syslog</code></dt>
+<dt><code>-d</code>,<code> --no-syslog</code></dt>
 <dd>Causes <code>rpc.statd</code> to write log messages on <i>stderr</i> instead of to the system log, if the <code>-F</code> option was also specified.</dd>
-<dt><code>-F</code>,<code> &#8211;foreground</code></dt>
+<dt><code>-F</code>,<code> --foreground</code></dt>
 <dd>Keeps <code>rpc.statd</code> attached to its controlling terminal so that NSM operation can be monitored directly or run under a debugger. If this option is not specified, <code>rpc.statd</code> backgrounds itself soon after it starts.</dd>
-<dt><code>-h</code>,<code> -?</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> -?</code>,<code> --help</code></dt>
 <dd>Causes <code>rpc.statd</code> to display usage information on <i>stderr</i> and then exit.</dd>
-<dt><code>-H,</code><i></i><code> &#8211;ha-callout </code><i>prog</i></dt>
+<dt><code>-H,</code><i></i><code> --ha-callout </code><i>prog</i></dt>
 <dd>Specifies a high availability callout program. If this option is not specified, no callouts are performed. See the <code>High-availability callouts</code> section below for details.</dd>
-<dt><code>-L</code>,<code> &#8211;no-notify</code></dt>
+<dt><code>-L</code>,<code> --no-notify</code></dt>
 <dd>Prevents <code>rpc.statd</code> from running the <code>sm-notify</code> command when it starts up, preserving the existing NSM state number and monitor list.</dd>
 <dd>Note: the <code>sm-notify</code> command contains a check to ensure it runs only once after each system reboot. This prevents spurious reboot notification if <code>rpc.statd</code> restarts without the <code>-L</code> option.</dd>
-<dt><code>-n, </code><i></i><code>&#8211;name </code><i>ipaddr</i><code> | </code><i>hostname</i></dt>
+<dt><code>-n, </code><i></i><code>--name </code><i>ipaddr</i><code> | </code><i>hostname</i></dt>
 <dd>Specifies the bind address used for RPC listener sockets. The <i>ipaddr</i> form can be expressed as either an IPv4 or an IPv6 presentation address. If this option is not specified, <code>rpc.statd</code> uses a wildcard address as the transport bind address.</dd>
 <dd>This string is also passed to the <code>sm-notify</code> command to be used as the source address from which to send reboot notification requests. See <code><a href="/docs/linux/man/8-sm-notify/">sm-notify</a></code>(8) for details.</dd>
 <dt><code>-N</code></dt>
 <dd>Causes <code>rpc.statd</code> to run the <code>sm-notify</code> command, and then exit. Since the <code>sm-notify</code> command can also be run directly, this option is deprecated.</dd>
-<dt><code>-o,</code><i></i><code> &#8211;outgoing-port </code><i>port</i></dt>
+<dt><code>-o,</code><i></i><code> --outgoing-port </code><i>port</i></dt>
 <dd>Specifies the source port number the <code>sm-notify</code> command should use when sending reboot notifications. See <code><a href="/docs/linux/man/8-sm-notify/">sm-notify</a></code>(8) for details.</dd>
-<dt><code>-p,</code><i></i><code> &#8211;port </code><i>port</i></dt>
+<dt><code>-p,</code><i></i><code> --port </code><i>port</i></dt>
 <dd>Specifies the port number used for RPC listener sockets. If this option is not specified, <code>rpc.statd</code> will try to consult <i>/etc/services</i>, if gets port succeed, set the same port for all listener socket, otherwise chooses a random ephemeral port for each listener socket.</dd>
 <dd>This option can be used to fix the port value of its listeners when SM_NOTIFY requests must traverse a firewall between clients and servers.</dd>
-<dt><code>-T,</code><i></i><code> &#8211;nlm-port </code><i>port</i></dt>
+<dt><code>-T,</code><i></i><code> --nlm-port </code><i>port</i></dt>
 <dd>Specifies the port number that <i>lockd</i> should listen on for <code>NLM</code> requests. This sets both the TCP and UDP ports unless the UDP port is set separately.</dd>
-<dt><code>-U,</code><i></i><code> &#8211;nlm-udp-port </code><i>port</i></dt>
+<dt><code>-U,</code><i></i><code> --nlm-udp-port </code><i>port</i></dt>
 <dd>Specifies the UDP port number that <i>lockd</i> should listen on for <code>NLM</code> requests.</dd>
-<dt><code>-P, </code><i></i><code>&#8211;state-directory-path</code><i> pathname</i></dt>
+<dt><code>-P, </code><i></i><code>--state-directory-path</code><i> pathname</i></dt>
 <dd>Specifies the pathname of the parent directory where NSM state information resides. If this option is not specified, <code>rpc.statd</code> uses <i>/var/lib/nfs/statd</i> by default.</dd>
 <dd>After starting, <code>rpc.statd</code> attempts to set its effective UID and GID to the owner and group of this directory.</dd>
-<dt><code>-v</code>, <code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>-V</code>, <code>--version</code></dt>
 <dd>Causes <code>rpc.statd</code> to display version information on <i>stderr</i> and then exit.</dd></dl>
 <h2>Configuration File</h2>
 <p>Many of the options that can be set on the command line can also be controlled through values set in the <code>[statd]</code> or, in some cases, the <code>[lockd]</code> sections of the <i>/etc/nfs.conf</i> configuration file. Values recognized in the <code>[statd]</code> section include <code>port</code>, <code>outgoing-port</code>, <code>name</code>, <code>state-directory-path</code>, and <code>ha-callout</code> which each have the same effect as the option with the same name. </p>
-<p> The values recognized in the <code>[lockd]</code> section include <code>port</code> and <code>udp-port</code> which have the same effect as the <code>&#8211;nlm-port</code> and <code>&#8211;nlm-udp-port</code> options, respectively.</p>
+<p> The values recognized in the <code>[lockd]</code> section include <code>port</code> and <code>udp-port</code> which have the same effect as the <code>--nlm-port</code> and <code>--nlm-udp-port</code> options, respectively.</p>
 <h2>Security</h2>
 <p>The <code>rpc.statd</code> daemon must be started as root to acquire privileges needed to create sockets with privileged source ports, and to access the state information database. Because <code>rpc.statd</code> maintains a long-running network service, however, it drops root privileges as soon as it starts up to reduce the risk of a privilege escalation attack. </p>
 <p> During normal operation, the effective user ID it chooses is the owner of the state directory. This allows it to continue to access files in that directory after it has dropped its root privileges. To control which user ID <code>rpc.statd</code> chooses, simply use <code><a href="/docs/linux/man/1-chown/">chown</a></code>(1) to set the owner of the state directory. </p>

@@ -13,8 +13,7 @@ description: "vfs_rename – rename a filesystem object"
 <h2>Arguments</h2>
 <p><i>old_dir</i></p>
 <dl>
-<dd>
-</dd><dd>parent of source</dd></dl>
+<dd>parent of source</dd></dl>
 <p> <i>old_dentry</i></p>
 <dl>
 <dd>source</dd></dl>

@@ -4,6 +4,7 @@ name: "netif_wake_subqueue"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netif_wake_subqueue/"
+description: "netif_wake_subqueue - allow sending packets on subqueue"
 ---
 
 netif_wake_subqueue - allow sending packets on subqueue
@@ -15,7 +16,7 @@ netif_wake_subqueue - allow sending packets on subqueue
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
  
 
  <i>queue_index</i>

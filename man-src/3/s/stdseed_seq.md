@@ -4,6 +4,7 @@ name: "stdseed_seq"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdseed_seq/"
+description: "std::seed_seq - std::seed_seq"
 ---
 
 std::seed_seq - std::seed_seq
@@ -24,18 +25,18 @@ result_type std::uint_least32_t
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs and seeds the std::seed_seq object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs and seeds the std::seed_seq object 
 constructor <i>(public member function)</i> 
 
  
 operator= not copy-assignable 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i> 
 (deleted) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;calculates the bias-eliminated, evenly distributed 32-bit values 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;calculates the bias-eliminated, evenly distributed 32-bit values 
 generate <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains the number of 32-bit values stored in std::seed_seq 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains the number of 32-bit values stored in std::seed_seq 
 size <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains the 32-bit values stored in std::seed_seq 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains the 32-bit values stored in std::seed_seq 
 param <i>(public member function)</i>
 
 <h2>Example</h2>
@@ -56,13 +57,13 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;4204997637 
-&nbsp;<wbr>&nbsp;4246533866 
-&nbsp;<wbr>&nbsp;1856049002 
-&nbsp;<wbr>&nbsp;1129615051 
-&nbsp;<wbr>&nbsp;690460811 
-&nbsp;<wbr>&nbsp;1075771511 
-&nbsp;<wbr>&nbsp;46783058 
-&nbsp;<wbr>&nbsp;3904109078 
-&nbsp;<wbr>&nbsp;1534123438 
-&nbsp;<wbr>&nbsp;1495905678
+&nbsp;&nbsp;4204997637 
+&nbsp;&nbsp;4246533866 
+&nbsp;&nbsp;1856049002 
+&nbsp;&nbsp;1129615051 
+&nbsp;&nbsp;690460811 
+&nbsp;&nbsp;1075771511 
+&nbsp;&nbsp;46783058 
+&nbsp;&nbsp;3904109078 
+&nbsp;&nbsp;1534123438 
+&nbsp;&nbsp;1495905678

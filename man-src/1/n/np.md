@@ -5,6 +5,7 @@ name: "np"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-np/"
+description: "new_proj - create a new project"
 ---
 
 new_proj - create a new project
@@ -38,7 +39,7 @@ new[options] filename[template]
  
 
  
-&nbsp;<wbr> 
+&nbsp; 
 
 <dl>
 <dt>-h, --help
@@ -49,7 +50,7 @@ new[options] filename[template]
 </dt><dd> List projects available 
 </dd><dt>-g, --global
 </dt><dd> Use global projects instead of personal ones 
-&nbsp;<wbr> 
+&nbsp; 
 </dd></dl>
 
 <h2>FILES</h2>
@@ -59,7 +60,7 @@ new[options] filename[template]
  
 
  
-&nbsp;<wbr><i>${datadir}/new/projects</i>&nbsp;<wbr>System-wide project directory.&nbsp;<wbr><i>~/.new/projects</i>&nbsp;<wbr>User specific project directory. 
+&nbsp;<i>${datadir}/new/projects</i>&nbsp;System-wide project directory.&nbsp;<i>~/.new/projects</i>&nbsp;User specific project directory. 
 
 <h2>AUTHORS</h2>
 
@@ -68,12 +69,12 @@ new[options] filename[template]
  
 
  
-&nbsp;<wbr> 
+&nbsp; 
 
 <dl>
 <dt>E-Mail
 </dt><dd> &lt;new_proj [at] flyn.org&gt; 
 </dd><dt>HTTP
 </dt><dd> Flyn Computing: <i><a rel="nofollow" HREF="http://www.flyn.org">http://www.flyn.org</a></i> 
-&nbsp;<wbr> 
+&nbsp; 
 </dd></dl>

@@ -4,6 +4,7 @@ name: "ncl_points"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_points/"
+description: "POINTS - draws a marker at each of a series of specified positions in the user coordinate system. The markers can also be connected by drawing lines between..."
 ---
 
 POINTS - draws a marker at each of a series of specified positions in the user coordinate system. The markers can also be connected by drawing lines between them.
@@ -29,7 +30,7 @@ CALL POINTS (PX,PY,NP,IC,IL)
 </dd><dt>IC
 </dt><dd>(an input expression of type INTEGER) describes the type of marker to be drawn, as follows:
 </dd><dd>IC &lt; 0 - draw a GKS polymarker of type -IC, as follows:
-</dd><dl><dd></dd><dl><dt> -1
+</dd><dl><dl><dt> -1
 </dt><dd>requests a dot (.),
 </dd><dt> -2
 </dt><dd>requests a plus (+),

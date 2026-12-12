@@ -17,28 +17,28 @@ description: "anadock – cluster structures from Autodock runs"
 <p> An alternative approach to this is to cluster the structures first (using <code> g_cluster</code> and then sort the clusters on either lowest energy or average energy.</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> eiwit.pdb</i> <code>Input</code><br/>
-&nbsp;<wbr>Protein data bank file&nbsp;<wbr> </p>
+&nbsp;Protein data bank file&nbsp; </p>
 <p> <code>-ox</code><i> cluster.pdb</i> <code>Output</code><br/>
-&nbsp;<wbr>Protein data bank file&nbsp;<wbr> </p>
+&nbsp;Protein data bank file&nbsp; </p>
 <p> <code>-od</code><i> edocked.xvg</i> <code>Output</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-of</code><i> efree.xvg</i> <code>Output</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-g</code><i> anadock.log</i> <code>Output</code><br/>
-&nbsp;<wbr>Log file&nbsp;<wbr> </p>
+&nbsp;Log file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-[no]xvgr</code><i>yes </i><br/>
-&nbsp;<wbr>Add specific codes&nbsp;<wbr>(legends etc.)&nbsp;<wbr>in the output xvg files for the xmgrace program </p>
+&nbsp;Add specific codes&nbsp;(legends etc.)&nbsp;in the output xvg files for the xmgrace program </p>
 <p> <code>-[no]free</code><i>no </i><br/>
-&nbsp;<wbr>Use Free energy estimate from autodock for sorting the classes </p>
+&nbsp;Use Free energy estimate from autodock for sorting the classes </p>
 <p> <code>-[no]rms</code><i>yes </i><br/>
-&nbsp;<wbr>Cluster on RMS or distance </p>
+&nbsp;Cluster on RMS or distance </p>
 <p> <code>-cutoff</code><i> real</i><code> 0.2 </code><br/>
-&nbsp;<wbr>Maximum RMSD/distance for belonging to the same cluster </p>
+&nbsp;Maximum RMSD/distance for belonging to the same cluster </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

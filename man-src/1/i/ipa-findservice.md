@@ -17,13 +17,13 @@ description: "ipa-findservice – Find a service principal"
 <p> All entries that match are displayed.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Display the XML-RPC request and response for more verbose debugging output.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Find all ldap service principals issued by the IPA KDC: </p>
-<p>&nbsp;<wbr>#&nbsp;<wbr>ipa-findservice ldap </p>
+<p>&nbsp;#&nbsp;ipa-findservice ldap </p>
 <p> Find all service principals for ipa.example.com: </p>
-<p>&nbsp;<wbr>#&nbsp;<wbr>ipa-findservice ipa.example.com</p>
+<p>&nbsp;#&nbsp;ipa-findservice ipa.example.com</p>
 <h2>EXIT STATUS</h2>
 <p> 0 if one or more entries were found </p>
 <p> 1 if an error occurred </p>

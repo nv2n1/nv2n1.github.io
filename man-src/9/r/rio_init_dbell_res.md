@@ -13,8 +13,7 @@ description: "rio_init_dbell_res – Initialize a RIO doorbell resource"
 <h2>Arguments</h2>
 <p><i>res</i></p>
 <dl>
-<dd>
-</dd><dd>resource struct</dd></dl>
+<dd>resource struct</dd></dl>
 <p> <i>start</i></p>
 <dl>
 <dd>start of doorbell range</dd></dl>

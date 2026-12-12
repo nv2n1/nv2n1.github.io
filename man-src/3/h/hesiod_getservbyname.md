@@ -5,6 +5,7 @@ name: "hesiod_getservbyname"
 section: "3"
 letter: "h"
 url: "/docs/linux/man/3-hesiod_getservbyname/"
+description: "hesiod_getservbyname, hesiod_free_servent - Hesiod functions for retrieving service information"
 ---
 
 hesiod_getservbyname, hesiod_free_servent - Hesiod functions for retrieving service information

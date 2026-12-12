@@ -13,27 +13,27 @@ description: "tv_grab_pt_meo – Grab TV listings for MEO from SAPO in Portugal.
 <p> tv_grab_pt_meo &#8211;help </p>
 <p> tv_grab_pt_meo &#8211;configure [&#8211;config-file FILE] [&#8211;root-url URL] </p>
 <p> tv_grab_pt_meo [&#8211;config-file FILE] [&#8211;root-url URL]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;days N]&nbsp;<wbr>[&#8211;offset N]&nbsp;<wbr>[&#8211;channel xmltvid,xmltvid,&#8230;]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;output&nbsp;<wbr>FILE]&nbsp;<wbr>[&#8211;quiet]&nbsp;<wbr>[&#8211;debug] </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;days N]&nbsp;[&#8211;offset N]&nbsp;[&#8211;channel xmltvid,xmltvid,&#8230;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug] </p>
 <p> tv_grab_pt_meo &#8211;list-channels [&#8211;config-file FILE] [&#8211;root-url URL]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;output&nbsp;<wbr>FILE]&nbsp;<wbr>[&#8211;quiet]&nbsp;<wbr>[&#8211;debug]</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug]</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV and listings in XMLTV format for many stations available in Portugal. This program consumes the EPG service offering from SAPO at &lt;<a rel="nofollow" href="http://services.sapo.pt/Metadata/Service/EPG?culture=EN">http://services.sapo.pt/Metadata/Service/EPG?culture=EN</a>&gt;. See &lt;<a rel="nofollow" href="http://seguranca.sapo.pt/termosdeutilizacao/apis_rss_webservices.html">http://seguranca.sapo.pt/termosdeutilizacao/apis_rss_webservices.html</a>&gt; for their terms of service. (automatic translation suggests it&#8217;s free for personal use, verfication appreciated) </p>
-<p> First you must run <code>tv_grab_pt_meo &#8211;configure</code> to choose which stations you want to receive. </p>
+<p> First you must run <code>tv_grab_pt_meo --configure</code> to choose which stations you want to receive. </p>
 <p> Then running <code>tv_grab_pt_meo</code> with no arguments will get a listings for the stations you chose for all available days including today.</p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;configure</code> Prompt for which stations to download and write the configuration file. </p>
-<p> <code>&#8211;config-file </code><code>FILE</code> Set the name of the configuration file, the default is <code>~/.xmltv/tv_grab_pt_meo.conf</code>. This is the file written by <code>&#8211;configure</code> and read when grabbing. </p>
-<p> <code>&#8211;output </code><code>FILE</code> When grabbing, write output to FILE rather than standard output. </p>
-<p> <code>&#8211;days N</code> When grabbing, grab N days rather than everything available. </p>
-<p> <code>&#8211;offset N</code> Start grabbing at today + N days. </p>
-<p> <code>&#8211;quiet</code> Only print error-messages on STDERR. </p>
-<p> <code>&#8211;debug</code> Provide more information on progress to stderr to help in debugging. </p>
-<p> <code>&#8211;list-channels</code> Output a list of all channels that data is available<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>for. The list is in xmltv-format. </p>
-<p> <code>&#8211;capabilities</code> Show which capabilities the grabber supports. For more information, see &lt;<a rel="nofollow" href="http://wiki.xmltv.org/index.php/XmltvCapabilities">http://wiki.xmltv.org/index.php/XmltvCapabilities</a>&gt; </p>
-<p> <code>&#8211;version</code> Show the version of the grabber. </p>
-<p> <code>&#8211;help</code> Print a help message and exit.</p>
+<p> <code>--configure</code> Prompt for which stations to download and write the configuration file. </p>
+<p> <code>--config-file </code><code>FILE</code> Set the name of the configuration file, the default is <code>~/.xmltv/tv_grab_pt_meo.conf</code>. This is the file written by <code>--configure</code> and read when grabbing. </p>
+<p> <code>--output </code><code>FILE</code> When grabbing, write output to FILE rather than standard output. </p>
+<p> <code>--days N</code> When grabbing, grab N days rather than everything available. </p>
+<p> <code>--offset N</code> Start grabbing at today + N days. </p>
+<p> <code>--quiet</code> Only print error-messages on STDERR. </p>
+<p> <code>--debug</code> Provide more information on progress to stderr to help in debugging. </p>
+<p> <code>--list-channels</code> Output a list of all channels that data is available<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for. The list is in xmltv-format. </p>
+<p> <code>--capabilities</code> Show which capabilities the grabber supports. For more information, see &lt;<a rel="nofollow" href="http://wiki.xmltv.org/index.php/XmltvCapabilities">http://wiki.xmltv.org/index.php/XmltvCapabilities</a>&gt; </p>
+<p> <code>--version</code> Show the version of the grabber. </p>
+<p> <code>--help</code> Print a help message and exit.</p>
 <h2>ERROR HANDLING</h2>
 <p> If the grabber fails to download data from webstep, it will print an errormessage to STDERR and then exit with a status code of 1 to indicate that the data is missing.</p>
 <h2>ENVIRONMENT VARIABLES</h2>

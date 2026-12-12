@@ -13,7 +13,7 @@ description: "ldns_status"
 <p> #include &lt;stdint.h&gt;<br/>
  #include &lt;stdbool.h&gt; </p>
 <p> #include &lt;ldns/ldns.h&gt; </p>
-<p>&nbsp;<wbr>ldns_status(); </p>
+<p>&nbsp;ldns_status(); </p>
 <h2>DESCRIPTION</h2>
 <dl>
 <dt> <i>ldns_status</i>()</dt></dl>

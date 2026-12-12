@@ -5,6 +5,7 @@ name: "libssh2_channel_request_pty_size_ex"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libssh2_channel_request_pty_size_ex/"
+description: "libssh2_channel_request_pty_size_ex - TODO"
 ---
 
 libssh2_channel_request_pty_size_ex - TODO

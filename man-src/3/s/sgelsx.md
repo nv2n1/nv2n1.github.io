@@ -18,8 +18,7 @@ description: "sgelsx.f –"
 <p> <code> SGELSX solves overdetermined or underdetermined systems for GE matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 This routine is deprecated and has been replaced by routine SGELSY.SGELSX computes the minimum - norm solution to a real linear least
                                                                                                      squares problem : minimize ||
@@ -31,11 +30,10 @@ they are stored as the columns of the
                                                                                                                                                       RANK,
                                                                                                                                                       is the effective rank of A.Then, R22 is considered to be negligible, and R12 is annihilated by orthogonal transformations from the right, arriving at the complete orthogonal factorization : A *P = Q * [T11 0] * Z[0 0] The minimum - norm solution is then X = P * Z * *T[inv(T11) * Q1 * *T * B][0] where Q1 consists of the first RANK columns of Q.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>M</i> </dd>
+<dd> <i>M</i> </dd>
 <pre>
           M is INTEGER
           The number of rows of the matrix A.  M &gt;= 0.
@@ -115,18 +113,16 @@ they are stored as the columns of the
           = 0:  successful exit
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 178 of file sgelsx.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

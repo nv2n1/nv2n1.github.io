@@ -15,40 +15,40 @@ description: "quvi – query video tool"
 <p> quvi is a command line tool for parsing video download links. It supports Youtube and other similar video websites.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print help and exit.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Print program version and exit.</dd>
-<dt><code>&#8211;hosts</code></dt>
+<dt><code>--hosts</code></dt>
 <dd> Print supported hosts and exit.</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Turn off all output.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Turn on libcurl verbose mode.</dd>
-<dt><code>-n, &#8211;no-verify</code></dt>
+<dt><code>-n, --no-verify</code></dt>
 <dd> Do not verify video link. Note that quvi will not report video file length, content-type or file suffix if this option is used.</dd>
-<dt><code>&#8211;page-title</code>=<i>string</i></dt>
+<dt><code>--page-title</code>=<i>string</i></dt>
 <dd> Match parsed video page title to <i>string</i>.</dd>
-<dt><code>&#8211;video-id</code>=<i>string</i></dt>
+<dt><code>--video-id</code>=<i>string</i></dt>
 <dd> Match parsed video ID to <i>string</i>.</dd>
-<dt><code>&#8211;file-length</code>=<i>length</i></dt>
+<dt><code>--file-length</code>=<i>length</i></dt>
 <dd> Match parsed video file length to <i>length</i>.</dd>
-<dt><code>&#8211;file-suffix</code>=<i>string</i></dt>
+<dt><code>--file-suffix</code>=<i>string</i></dt>
 <dd> Match parsed video file suffix to <i>string</i>.</dd>
-<dt><code>-a, &#8211;test-all</code></dt>
+<dt><code>-a, --test-all</code></dt>
 <dd> Run all built-in tests. quvi will test all built-in video page links.</dd>
-<dt><code>-t, &#8211;test</code>=<i>pattern</i></dt>
+<dt><code>-t, --test</code>=<i>pattern</i></dt>
 <dd> Match <i>pattern</i> to a built-in test page link and test it.</dd>
-<dt><code>-d, &#8211;dump</code></dt>
-<dd> Dump video details when running tests. To be used with <code>&#8211;test-all</code>.</dd>
-<dt><code>&#8211;agent</code>=<i>string</i></dt>
+<dt><code>-d, --dump</code></dt>
+<dd> Dump video details when running tests. To be used with <code>--test-all</code>.</dd>
+<dt><code>--agent</code>=<i>string</i></dt>
 <dd> Identify quvi as <i>string</i> to servers. Default is &#8220;Mozilla/5.0&#8221;.</dd>
-<dt><code>&#8211;proxy</code>=<i>host[:port]</i></dt>
+<dt><code>--proxy</code>=<i>host[:port]</i></dt>
 <dd> Use the specified HTTP proxy. Note that quvi will use http_proxy environment setting if it is set.</dd>
-<dt><code>&#8211;connect-timeout</code>=<i>seconds</i></dt>
+<dt><code>--connect-timeout</code>=<i>seconds</i></dt>
 <dd> Maximum seconds allowed connection to server take. Default is 30.</dd>
-<dt><code>-f, &#8211;format</code>[=]<i>format_id</i></dt>
-<dd> Query video format, <i>format_id</i> depends on the host, see <code>&#8211;hosts</code> output.</dd></dl>
+<dt><code>-f, --format</code>[=]<i>format_id</i></dt>
+<dd> Query video format, <i>format_id</i> depends on the host, see <code>--hosts</code> output.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>quvi URL</dt>
@@ -69,8 +69,7 @@ description: "quvi – query video tool"
 <dt>quvi &#8211;debug URL</dt>
 <dd> Spew out libcurl verbose mode messages.</dd>
 <dt>$prefix/share/quvi/lua/README</dt>
-<dd>
-</dd><dt>$prefix/share/quvi/lua/website/README</dt>
+<dt>$prefix/share/quvi/lua/website/README</dt>
 <dd> Contain details about working with the quvi Lua scripts (e.g. website rules). If video link parsing breaks, have a look at these files.</dd>
 <dt>$prefix/share/doc/quvi</dt>
 <dd> Various HOWTOs can be found in this directory.</dd></dl>

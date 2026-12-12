@@ -4,6 +4,7 @@ name: "stdungetc"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdungetc/"
+description: "std::ungetc - std::ungetc"
 ---
 
 std::ungetc - std::ungetc
@@ -75,11 +76,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;%u scanned 123 
-&nbsp;<wbr>&nbsp;%c scanned 'x'
+&nbsp;&nbsp;%u scanned 123 
+&nbsp;&nbsp;%c scanned 'x'
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets a character from a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets a character from a file stream 
 fgetc <i>(function)</i> 
 getc 

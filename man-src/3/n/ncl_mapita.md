@@ -4,6 +4,7 @@ name: "ncl_mapita"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapita/"
+description: "MAPITA - Adds to an area map the projections of lines defined by a series of lat/lon coordinates."
 ---
 
 MAPITA - Adds to an area map the projections of lines defined by a series of lat/lon coordinates. 

@@ -4,6 +4,7 @@ name: "ncl_scrolled_title_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_scrolled_title_params/"
+description: "Scrolled_title_params - This document briefly describes all Scrolled_title internal parameters."
 ---
 
 Scrolled_title_params - This document briefly describes all Scrolled_title internal parameters.

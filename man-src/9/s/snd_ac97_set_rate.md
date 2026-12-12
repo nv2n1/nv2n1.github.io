@@ -4,6 +4,7 @@ name: "snd_ac97_set_rate"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ac97_set_rate/"
+description: "snd_ac97_set_rate - change the rate of the given input/output."
 ---
 
 snd_ac97_set_rate - change the rate of the given input/output.
@@ -15,7 +16,7 @@ snd_ac97_set_rate - change the rate of the given input/output.
 <h2>Arguments</h2>
 
 <i>ac97</i>
-<dl><dd></dd><dd>the ac97 instance</dd></dl>
+<dl><dd>the ac97 instance</dd></dl>
  
 
  <i>reg</i>

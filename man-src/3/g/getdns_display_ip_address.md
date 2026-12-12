@@ -20,7 +20,7 @@ description: "getdns_display_ip_address — convert an getdns ip address to stri
 <dl>
 <dt> <i>ipv4_or_ipv6_addr</i></dt>
 <dd>bindata of the address to print </dd>
-<dt></dt></dl>
+</dl>
 <h2>RETURN VALUES</h2>
 <dd>Returns a string representation of the IP address (allocated using the system allocator &#8211; malloc), the caller is responsible for freeing the storage using free(). </dd>
 <h2>EXAMPLES</h2>

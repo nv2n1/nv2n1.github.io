@@ -36,7 +36,7 @@ description: "firewalld.direct – firewalld direct configuration file"
 <p> chain=&quot;<i>chain</i>&quot;</p>
 <dl>
 <dd>The name of the chain, that will be created. Please make sure that there is no other chain with this name already.</dd></dl>
-<p> Please remember to add a rule or passthrough rule with an <code>&#8211;jump</code> or <code>&#8211;goto</code> option to connect the chain to another one.</p>
+<p> Please remember to add a rule or passthrough rule with an <code>--jump</code> or <code>--goto</code> option to connect the chain to another one.</p>
 <h3>rule</h3>
 <p>Is an optional element tag and can be used several times. It can be used to add rules to a built-in or added chain. A rule entry has exactly four attributes: </p>
 <p> ipv=&quot;<i>ipv4</i>|<i>ipv6</i>|<i>eb</i>&quot;</p>

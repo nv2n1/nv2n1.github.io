@@ -11,7 +11,7 @@ description: "XkbGetControlsChanges – Updates a local copy of a keyboard descr
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dd>XkbGetControlsChanges <code>(Display *</code><i>dpy</i><code>,</code> <code>XkbDescPtr </code><i>xkb</i><code>,</code> <code>XkbNameChangesPtr </code><i>changes</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dd></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dd></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; dpy</i></dt>

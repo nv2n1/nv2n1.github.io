@@ -24,7 +24,7 @@ description: "sladiv.f –"
  c + i*d
  The algorithm is due to Robert L. Smith and can be found
  in D. Knuth, The art of Computer Programming, Vol.2, p.195</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>A</i> </dd>
@@ -41,7 +41,7 @@ description: "sladiv.f –"
 <p><i>Q</i> </p>
 <pre> Q is REAL
  The scalars p and q in the above expression.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

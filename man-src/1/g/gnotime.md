@@ -10,7 +10,7 @@ description: "gnotime – GnoTime – a time tracker"
 
 <p> gnotime &#8211; GnoTime &#8211; a time tracker</p>
 <h2>SYNOPSIS</h2>
-<p> <code>gnotime</code> [<code>&#8211;display</code> <i>displayname</i>] [<code>&#8211;geometry</code> <i>geometry</i>]</p>
+<p> <code>gnotime</code> [<code>--display</code> <i>displayname</i>] [<code>--geometry</code> <i>geometry</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>GnoTime</i> is a simple combination of a stopwatch, a to-do-list organizer and time-keeping/billing system. </p>
 <p> In its simplest mode of operation, as a stopwatch, it simply counts the number of elapsed seconds while the timer is running. Unlike ordinary stopwatches, it will keep a log of each time that the timer was started and stopped. The log, or &#8216;journal&#8217;, can be annotated with comments, allowing a diary of events to be kept. </p>
@@ -19,14 +19,14 @@ description: "gnotime – GnoTime – a time tracker"
 <p> Custom reports can be created using standard <i>HTML </i> enhanced with embedded <i>Scheme </i> (a <i>LISP</i> -like programming language). </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;display</code></dt>
+<dt><code>--display</code></dt>
 <dd> specifies the X server that gnotime should connect to. Refer to the X(1x) manual page for more info.</dd>
-<dt><code>&#8211;geometry</code></dt>
+<dt><code>--geometry</code></dt>
 <dd> specifies the <i>geometry</i> of the main window. The syntax <code>[WIDTHxHEIGHT][(+|-)X(+|-)Y]</code> is just like the X toolkit option <i>geometry.</i> See X(1x) for more info.</dd></dl>
 <h2>OTHER TYPES OF DOCUMENTATION</h2>
 <p> You can find more information about <i>GnoTime</i> and its functions in the <i>Gnome help system.</i> Just select <code>Contents</code> from the <code>Help</code> menu to get there.</p>
 <h2>SEE ALSO</h2>
 <p> X(1x), the <i>GnoTime</i> Online Help, the <i>GNOME</i> Online Help.</p>
 <h2>AUTHOR</h2>
-<p>&nbsp;<wbr>Copyright&nbsp;<wbr>(C)&nbsp;<wbr>1997,1998 Eckehard Berns<br/>
-&nbsp;<wbr>Copyright&nbsp;<wbr>(C)&nbsp;<wbr>2001 Linas Vepstas&nbsp;<wbr>&lt;linas [at] linas.org&gt; </p>
+<p>&nbsp;Copyright&nbsp;(C)&nbsp;1997,1998 Eckehard Berns<br/>
+&nbsp;Copyright&nbsp;(C)&nbsp;2001 Linas Vepstas&nbsp;&lt;linas [at] linas.org&gt; </p>

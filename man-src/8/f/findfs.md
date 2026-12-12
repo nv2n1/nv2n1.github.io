@@ -27,8 +27,8 @@ description: "findfs – find a filesystem by label or UUID"
 <p> If the filesystem or partition is found, the device name will be printed on stdout. </p>
 <p> The complete overview about filesystems and partitions you can get for example by</p>
 <dl>
-<dd><code>lsblk &#8211;fs</code> </dd>
-<p> <code>partx &#8211;show &lt;disk&gt;</code> </p>
+<dd><code>lsblk --fs</code> </dd>
+<p> <code>partx --show &lt;disk&gt;</code> </p>
 <p> <code>blkid</code>
 </dl>
 <h2>Exit Status</h2>

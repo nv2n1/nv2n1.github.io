@@ -4,6 +4,7 @@ name: "current_time"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-current_time/"
+description: "current_time - Return FS time"
 ---
 
 current_time - Return FS time
@@ -15,7 +16,7 @@ current_time - Return FS time
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>inode.</dd></dl>
+<dl><dd>inode.</dd></dl>
 
 <h2>Description</h2>
 

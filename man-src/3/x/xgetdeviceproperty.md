@@ -4,6 +4,7 @@ name: "xgetdeviceproperty"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xgetdeviceproperty/"
+description: "XGetDeviceProperty, XChangeDeviceProperty, XDeleteDeviceProperty - Get, change or delete a device's property."
 ---
 
 XGetDeviceProperty, XChangeDeviceProperty, XDeleteDeviceProperty - Get, change or delete a device's property. 

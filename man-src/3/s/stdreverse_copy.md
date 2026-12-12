@@ -4,6 +4,7 @@ name: "stdreverse_copy"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdreverse_copy/"
+description: "std::reverse_copy - std::reverse_copy"
 ---
 
 std::reverse_copy - std::reverse_copy
@@ -59,14 +60,14 @@ See also the implementations in libstdc++ and libc++.
  
 
  
-&nbsp;<wbr>&nbsp;template&lt;class BidirIt, class OutputIt&gt; 
-&nbsp;<wbr>&nbsp;OutputIt reverse_copy(BidirIt first, BidirIt last, OutputIt d_first) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;while (first != last) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*(d_first++) = *(--last); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return d_first; 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt;class BidirIt, class OutputIt&gt; 
+&nbsp;&nbsp;OutputIt reverse_copy(BidirIt first, BidirIt last, OutputIt d_first) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while (first != last) { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*(d_first++) = *(--last); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return d_first; 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -91,8 +92,8 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;1 2 3 
-&nbsp;<wbr>&nbsp;3 2 1
+&nbsp;&nbsp;1 2 3 
+&nbsp;&nbsp;3 2 1
 
 <h2>Complexity</h2>
 
@@ -100,5 +101,5 @@ Linear in the distance between first and last
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;reverses the order of elements in a range 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reverses the order of elements in a range 
 reverse <i>(function template)</i> 

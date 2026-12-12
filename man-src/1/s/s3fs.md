@@ -78,9 +78,9 @@ description: "s3fs – The S3 FUSE filesystem disk management utility"
 <h2>FILES</h2>
 <dl>
 <dt><code>/etc/fstab</code></dt>
-<dd></dd></dl>
+</dl>
 <p> The format for an s3fs entry in /etc/fstab should look like this </p>
-<p> <code>fstab<tt>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;mntpoint&gt;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>fuse<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[options],suid,dev,exec,noauto,users,bucket=&lt;s3_bucket&gt; 0 0</code> </p>
+<p> <code>fstab<tt>&nbsp;&nbsp;</tt>&lt;mntpoint&gt;<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fuse<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>[options],suid,dev,exec,noauto,users,bucket=&lt;s3_bucket&gt; 0 0</code> </p>
 <p> Note that the &lt;mntpoint&gt; must be readable by the mounting user</p>
 <h2>NOTES</h2>
 <dl>

@@ -4,6 +4,7 @@ name: "d_splice_alias"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-d_splice_alias/"
+description: "d_splice_alias - splice a disconnected dentry into the tree if one exists"
 ---
 
 d_splice_alias - splice a disconnected dentry into the tree if one exists
@@ -15,7 +16,7 @@ d_splice_alias - splice a disconnected dentry into the tree if one exists
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>the inode which may have a disconnected dentry</dd></dl>
+<dl><dd>the inode which may have a disconnected dentry</dd></dl>
  
 
  <i>dentry</i>

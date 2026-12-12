@@ -4,6 +4,7 @@ name: "netif_rx"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netif_rx/"
+description: "netif_rx - post buffer to the network code"
 ---
 
 netif_rx - post buffer to the network code
@@ -15,7 +16,7 @@ netif_rx - post buffer to the network code
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to post</dd></dl>
+<dl><dd>buffer to post</dd></dl>
 
 <h2>Description</h2>
 

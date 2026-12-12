@@ -9,7 +9,7 @@ description: "fetch-crl – retrieve certificate revocation lists"
 
 <p>fetch-crl &#8211; retrieve certificate revocation lists</p>
 <h2>Synopsis</h2>
-<p><code>fetch-crl</code> [<code>-c config</code>] [<code>-v</code>[<code>v</code>..<code>]</code>] [<code>-q</code>] [<code>-h</code>] [<code>&#8211;inet6glue</code>] [<code>-l infopath</code>] [<code>-o outputpath</code>] [<code>-s statepath</code>] [<code>-a agingtolerance</code>] [<code>-T httptimeout</code>] [<code>-r randomwait</code>] [<code>-p parallelism</code>] [<code>&#8211;formats openssl</code>|<code>pem</code>|<code>der</code>|<code>nss</code>]&nbsp;<wbr>.. [<code>&#8211;define key</code>=<code>value</code>]&nbsp;<wbr>.. [<code>&#8211;cfgdir dirname</code>]</p>
+<p><code>fetch-crl</code> [<code>-c config</code>] [<code>-v</code>[<code>v</code>..<code>]</code>] [<code>-q</code>] [<code>-h</code>] [<code>--inet6glue</code>] [<code>-l infopath</code>] [<code>-o outputpath</code>] [<code>-s statepath</code>] [<code>-a agingtolerance</code>] [<code>-T httptimeout</code>] [<code>-r randomwait</code>] [<code>-p parallelism</code>] [<code>--formats openssl</code>|<code>pem</code>|<code>der</code>|<code>nss</code>]&nbsp;.. [<code>--define key</code>=<code>value</code>]&nbsp;.. [<code>--cfgdir dirname</code>]</p>
 <h2>Description</h2>
 <p>The <i>fetch-crl</i> utility will retrieve certificate revocation lists (CRLs) for a set of installed trust anchors, based on crl_url files or IGTF-style info files. It will install these for use with OpenSSL, NSS or third-party tools. It works based on a list of trust anchors, for each of which one or more CRLs should be installed in a CRL store. And for each of these CRLs, one or more URLs can be specified from which the specific CRL can be retrieved. There are several supported formats for CRL stores:</p>
 <dl>
@@ -34,24 +34,24 @@ description: "fetch-crl – retrieve certificate revocation lists"
 </dl>
 <h2>Options</h2>
 <dl>
-<dt><code>-h &#8211;help</code></dt>
+<dt><code>-h --help</code></dt>
 <dd>Show help text.</dd>
-<dt><code>-l &#8211;infodir metadata-directory</code></dt>
+<dt><code>-l --infodir metadata-directory</code></dt>
 <dd>The script will search this directory for files with the suffix &#8216;.info&#8217; or &#8216;.crl_url&#8217;. Note: the CRL files to download must be in either PEM or DER format. </dd>
-<dt><code>-o &#8211;out outputDirectory</code></dt>
+<dt><code>-o --out outputDirectory</code></dt>
 <dd>Directory where to put the downloaded and processed CRLs. The directory to be used as argument for this option is typically /etc/grid-security/certificates Default: infodir (meta-data directory) </dd>
-<dt><code>-a &#8211;agingtolerance hours</code></dt>
+<dt><code>-a --agingtolerance hours</code></dt>
 <dd>The maximum age of the locally downloaded CRL before download failures trigger actual error messages. This error message suppression mechanism only works if the CRL has been downloaded at least once and either the crl_url files are named after the hash of the CRL issuer name, or a state directory is used to preserve state across invocations. </dd>
 <p> Default: 24 hour aging tolerance</p>
-<dt><code>-q &#8211;quiet</code></dt>
+<dt><code>-q --quiet</code></dt>
 <dd>Quiet mode (do not print information messages) </dd>
-<dt><code>-r &#8211;randomwait s</code></dt>
+<dt><code>-r --randomwait s</code></dt>
 <dd>Wait up to <i>s</i> seconds before starting the retrieval process(es). </dd>
-<dt><code>-p &#8211;parallelism n</code></dt>
+<dt><code>-p --parallelism n</code></dt>
 <dd>Do the retrieval for several trust anchors in parallel, with up to <i>n</i> processes doing retrievals. At most <i>n</i> downloads will be active at any one time. Multiple CRLs for the same trust anchor are still downloaded sequentially.</dd>
-<dt><code>&#8211;inet6glue</code></dt>
+<dt><code>--inet6glue</code></dt>
 <dd>Load the Net::INET6Glue module to enable IPv6 support in LWP.</dd>
-<dt><code>&#8211;define&nbsp;<wbr></code><i>key</i><code>=</code><i>value</i></dt>
+<dt><code>--define&nbsp;</code><i>key</i><code>=</code><i>value</i></dt>
 <dd>Add definitions to the configuration at runtime. The key=value pair is appended to the main section of the configuration, unless a colon is used in the key: then the part before the colon is the config file section name, and the part thereafter the key inside that section. To merely set a valueless option, set to to the null-string &quot;&quot;.</dd></dl>
 <h2>Configuration</h2>
 <p>See <code><a rel="nofollow" href="http://wiki.nikhef.nl/grid/FetchCRL3">http://wiki.nikhef.nl/grid/FetchCRL3</a></code> or the included example file for a description of the configuration options. The default location of the configuration file is <i>/etc/fetch-crl.conf</i>. Supplementary configuration is read from all files located in <i>/etc/fetch-crl.d/</i>, or the directory designated by the <i>cfgdir</i> directive, whose collated contents are added to the existing configuration data.</p>

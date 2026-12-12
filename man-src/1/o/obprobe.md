@@ -38,5 +38,5 @@ description: "obprobe – create electrostatic probe grid"
 <h2>COPYRIGHT</h2>
 <p> Copyright (C) 2006-2008 by Tim Vandermeersch<br/>
  Some portions Copyright (C) 2004-2008 by Geoffrey R. Hutchison and other contributors. </p>
-<p>&nbsp;<wbr>This program is free software;&nbsp;<wbr>you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation version 2 of the License. </p>
-<p>&nbsp;<wbr>This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. </p>
+<p>&nbsp;This program is free software;&nbsp;you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation version 2 of the License. </p>
+<p>&nbsp;This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. </p>

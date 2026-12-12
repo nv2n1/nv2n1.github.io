@@ -4,6 +4,7 @@ name: "stdqueue"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdqueue/"
+description: "std::queue<T,Container>::~queue - std::queue<T,Container>::~queue"
 ---
 
 std::queue&lt;T,Container&gt;::~queue - std::queue&lt;T,Container&gt;::~queue

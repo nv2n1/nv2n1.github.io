@@ -168,7 +168,7 @@ description: "ngrep – network grep"
 <p>Written by Jordan Ritter &lt;jpr5 [at] darkridge.com&gt;.</p>
 <h2>Reporting Bugs</h2>
 <p>Please report bugs to the ngrep&#8217;s GitHub Issue Tracker, located at </p>
-<p>&nbsp;<wbr><a rel="nofollow" href="http://github.com/jpr5/ngrep/issues">http://github.com/jpr5/ngrep/issues</a> </p>
+<p>&nbsp;<a rel="nofollow" href="http://github.com/jpr5/ngrep/issues">http://github.com/jpr5/ngrep/issues</a> </p>
 <p> Non-bug, non-feature-request general feedback should be sent to the author directly by email.</p>
 <h2>Notes</h2>
 <p>ALL YOUR BASE ARE BELONG TO US. </p>

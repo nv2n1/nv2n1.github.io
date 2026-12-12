@@ -36,20 +36,20 @@ A level-two header
 <p>An Atx-style header consists of one to six # signs and a line of text, optionally followed by any number of # signs. The number of # signs at the beginning of the line is the header level:</p>
 <dl>
 <dd>
-<pre>##&nbsp;<wbr>A level-two header
-###&nbsp;<wbr>A level-three header&nbsp;<wbr>###</pre>
+<pre>##&nbsp;A level-two header
+###&nbsp;A level-three header&nbsp;###</pre>
 </dd></dl>
 <p> As with setext-style headers, the header text can contain formatting:</p>
 <dl>
 <dd>
-<pre>#&nbsp;<wbr>A level-one header with a&nbsp;<wbr>[link](/url)&nbsp;<wbr>and&nbsp;<wbr>*emphasis*</pre>
+<pre>#&nbsp;A level-one header with a&nbsp;[link](/url)&nbsp;and&nbsp;*emphasis*</pre>
 </dd></dl>
 <p> Extension: blank_before_header </p>
 <p> Standard markdown syntax does not require a blank line before a header. Pandoc does require this (except, of course, at the beginning of the document). The reason for the requirement is that it is all too easy for a # to end up at the beginning of a line by accident (perhaps through line wrapping). Consider, for example:</p>
 <dl>
 <dd>
 <pre>I like several of their flavors of ice cream:
-#22, for example, and&nbsp;<wbr>#5.</pre>
+#22, for example, and&nbsp;#5.</pre>
 </dd></dl>
 <h3>Header identifiers in HTML, LaTeX, and ConTeXt</h3>
 <p>Extension: header_attributes </p>
@@ -61,21 +61,21 @@ A level-two header
 <p> Although this syntax allows assignment of classes and key/value attributes, only identifiers currently have any affect in the writers (and only in some writers: HTML, LaTeX, ConTeXt, Textile, AsciiDoc). Thus, for example, the following headers will all be assigned the identifier foo:</p>
 <dl>
 <dd>
-<pre>#&nbsp;<wbr>My header&nbsp;<wbr>{#foo}
-##&nbsp;<wbr>My header&nbsp;<wbr>##&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>{#foo}
-My other header&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>{#foo}
+<pre>#&nbsp;My header&nbsp;{#foo}
+##&nbsp;My header&nbsp;##&nbsp;&nbsp;&nbsp;&nbsp;{#foo}
+My other header&nbsp;&nbsp;&nbsp;{#foo}
 ---------------</pre>
 </dd></dl>
 <p> (This syntax is compatible with PHP Markdown Extra.) </p>
 <p> Headers with the class unnumbered will not be numbered, even if &#8211;number-sections is specified. A single hyphen (-) in an attribute context is equivalent to .unnumbered, and preferable in non-English documents. So,</p>
 <dl>
 <dd>
-<pre>#&nbsp;<wbr>My header&nbsp;<wbr>{-}</pre>
+<pre>#&nbsp;My header&nbsp;{-}</pre>
 </dd></dl>
 <p> is just the same as</p>
 <dl>
 <dd>
-<pre>#&nbsp;<wbr>My header&nbsp;<wbr>{.unnumbered}</pre>
+<pre>#&nbsp;My header&nbsp;{.unnumbered}</pre>
 </dd></dl>
 <p> Extension: auto_identifiers </p>
 <p> A header without an explicitly specified identifier will be automatically assigned a unique identifier based on the header text. To derive the identifier from the header text,</p>
@@ -169,42 +169,42 @@ My other header&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>{#foo}
 <p>Markdown uses email conventions for quoting blocks of text. A block quotation is one or more paragraphs or other block elements (such as lists or headers), with each line preceded by a &gt; character and a space. (The &gt; need not start at the left margin, but it should not be indented more than three spaces.)</p>
 <dl>
 <dd>
-<pre>&gt;&nbsp;<wbr>This is a block quote. This
-&gt;&nbsp;<wbr>paragraph has two lines.
+<pre>&gt;&nbsp;This is a block quote. This
+&gt;&nbsp;paragraph has two lines.
 &gt;
-&gt;&nbsp;<wbr>1. This is a list inside a block quote.
-&gt;&nbsp;<wbr>2. Second item.</pre>
+&gt;&nbsp;1. This is a list inside a block quote.
+&gt;&nbsp;2. Second item.</pre>
 </dd></dl>
 <p> A &quot;lazy&quot; form, which requires the &gt; character only on the first line of each block, is also allowed:</p>
 <dl>
 <dd>
-<pre>&gt;&nbsp;<wbr>This is a block quote. This
+<pre>&gt;&nbsp;This is a block quote. This
 paragraph has two lines.
-&gt;&nbsp;<wbr>1. This is a list inside a block quote.
+&gt;&nbsp;1. This is a list inside a block quote.
 2. Second item.</pre>
 </dd></dl>
 <p> Among the block elements that can be contained in a block quote are other block quotes. That is, block quotes can be nested:</p>
 <dl>
 <dd>
-<pre>&gt;&nbsp;<wbr>This is a block quote.
+<pre>&gt;&nbsp;This is a block quote.
 &gt;
-&gt;&nbsp;<wbr>&gt;&nbsp;<wbr>A block quote within a block quote.</pre>
+&gt;&nbsp;&gt;&nbsp;A block quote within a block quote.</pre>
 </dd></dl>
 <p> Extension: blank_before_blockquote </p>
 <p> Standard markdown syntax does not require a blank line before a block quote. Pandoc does require this (except, of course, at the beginning of the document). The reason for the requirement is that it is all too easy for a &gt; to end up at the beginning of a line by accident (perhaps through line wrapping). So, unless the markdown_strict format is used, the following does not produce a nested block quote in pandoc:</p>
 <dl>
 <dd>
-<pre>&gt;&nbsp;<wbr>This is a block quote.
-&gt;&gt;&nbsp;<wbr>Nested.</pre>
+<pre>&gt;&nbsp;This is a block quote.
+&gt;&gt;&nbsp;Nested.</pre>
 </dd></dl>
 <h2>Verbatim (Code) Blocks</h2>
 <h3>Indented code blocks</h3>
 <p>A block of text indented four spaces (or one tab) is treated as verbatim text: that is, special characters do not trigger special formatting, and all spaces and line breaks are preserved. For example,</p>
 <dl>
 <dd>
-<pre>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>if&nbsp;<wbr>(a&nbsp;<wbr>&gt;&nbsp;<wbr>3)&nbsp;<wbr>{
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>moveShip(5&nbsp;<wbr>*&nbsp;<wbr>gravity, DOWN);
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>}</pre>
+<pre>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(a&nbsp;&gt;&nbsp;3)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;moveShip(5&nbsp;*&nbsp;gravity, DOWN);
+&nbsp;&nbsp;&nbsp;&nbsp;}</pre>
 </dd></dl>
 <p> The initial (four space or one tab) indentation is not considered part of the verbatim text, and is removed in the output. </p>
 <p> Note: blank lines in the verbatim text need not begin with four spaces.</p>
@@ -214,8 +214,8 @@ paragraph has two lines.
 <dl>
 <dd>
 <pre>~~~~~~~
-if&nbsp;<wbr>(a&nbsp;<wbr>&gt;&nbsp;<wbr>3)&nbsp;<wbr>{
-&nbsp;<wbr>&nbsp;<wbr>moveShip(5&nbsp;<wbr>*&nbsp;<wbr>gravity, DOWN);
+if&nbsp;(a&nbsp;&gt;&nbsp;3)&nbsp;{
+&nbsp;&nbsp;moveShip(5&nbsp;*&nbsp;gravity, DOWN);
 }
 ~~~~~~~</pre>
 </dd></dl>
@@ -232,33 +232,33 @@ code including tildes
 <p> Optionally, you may attach attributes to the code block using this syntax:</p>
 <dl>
 <dd>
-<pre>~~~~&nbsp;<wbr>{#mycode .haskell .numberLines startFrom=&quot;100&quot;}
-qsort&nbsp;<wbr>[]&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>[]
-qsort&nbsp;<wbr>(x:xs)&nbsp;<wbr>=&nbsp;<wbr>qsort&nbsp;<wbr>(filter&nbsp;<wbr>(&lt;&nbsp;<wbr>x)&nbsp;<wbr>xs)&nbsp;<wbr>++&nbsp;<wbr>[x]&nbsp;<wbr>++
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>qsort&nbsp;<wbr>(filter&nbsp;<wbr>(&gt;=&nbsp;<wbr>x)&nbsp;<wbr>xs)
+<pre>~~~~&nbsp;{#mycode .haskell .numberLines startFrom=&quot;100&quot;}
+qsort&nbsp;[]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;[]
+qsort&nbsp;(x:xs)&nbsp;=&nbsp;qsort&nbsp;(filter&nbsp;(&lt;&nbsp;x)&nbsp;xs)&nbsp;++&nbsp;[x]&nbsp;++
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;qsort&nbsp;(filter&nbsp;(&gt;=&nbsp;x)&nbsp;xs)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre>
 </dd></dl>
 <p> Here mycode is an identifier, haskell and numberLines are classes, and startFrom is an attribute with value 100. Some output formats can use this information to do syntax highlighting. Currently, the only output formats that uses this information are HTML and LaTeX. If highlighting is supported for your output format and language, then the code block above will appear highlighted, with numbered lines. (To see which languages are supported, do pandoc &#8211;version.) Otherwise, the code block above will appear as follows:</p>
 <dl>
 <dd>
-<pre>&lt;pre id=&quot;mycode&quot;&nbsp;<wbr>class=&quot;haskell numberLines&quot;&nbsp;<wbr>startFrom=&quot;100&quot;&gt;
-&nbsp;<wbr>&nbsp;<wbr>&lt;code&gt;
-&nbsp;<wbr>&nbsp;<wbr>...
-&nbsp;<wbr>&nbsp;<wbr>&lt;/code&gt;
+<pre>&lt;pre id=&quot;mycode&quot;&nbsp;class=&quot;haskell numberLines&quot;&nbsp;startFrom=&quot;100&quot;&gt;
+&nbsp;&nbsp;&lt;code&gt;
+&nbsp;&nbsp;...
+&nbsp;&nbsp;&lt;/code&gt;
 &lt;/pre&gt;</pre>
 </dd></dl>
 <p> A shortcut form can also be used for specifying the language of the code block:</p>
 <dl>
 <dd>
 <pre>```haskell
-qsort&nbsp;<wbr>[]&nbsp;<wbr>=&nbsp;<wbr>[]
+qsort&nbsp;[]&nbsp;=&nbsp;[]
 ```</pre>
 </dd></dl>
 <p> This is equivalent to:</p>
 <dl>
 <dd>
-<pre>```&nbsp;<wbr>{.haskell}
-qsort&nbsp;<wbr>[]&nbsp;<wbr>=&nbsp;<wbr>[]
+<pre>```&nbsp;{.haskell}
+qsort&nbsp;[]&nbsp;=&nbsp;[]
 ```</pre>
 </dd></dl>
 <p> To prevent all highlighting, use the &#8211;no-highlight flag. To set the highlighting style, use &#8211;highlight-style.</p>
@@ -269,8 +269,8 @@ qsort&nbsp;<wbr>[]&nbsp;<wbr>=&nbsp;<wbr>[]
 <dd>
 <pre>| The limerick packs laughs anatomical
 | In space that is quite economical.
-|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>But the good ones I've seen
-|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>So seldom are clean
+|&nbsp;&nbsp;&nbsp;&nbsp;But the good ones I've seen
+|&nbsp;&nbsp;&nbsp;&nbsp;So seldom are clean
 | And the clean ones so seldom are comical
 | 200 Main St.
 | Berkeley, CA 94718</pre>
@@ -279,7 +279,7 @@ qsort&nbsp;<wbr>[]&nbsp;<wbr>=&nbsp;<wbr>[]
 <dl>
 <dd>
 <pre>| The Right Honorable Most Venerable and Righteous Samuel L.
-&nbsp;<wbr>&nbsp;<wbr>Constable, Jr.
+&nbsp;&nbsp;Constable, Jr.
 | 200 Main St.
 | Berkeley, CA 94718</pre>
 </dd></dl>
@@ -289,63 +289,63 @@ qsort&nbsp;<wbr>[]&nbsp;<wbr>=&nbsp;<wbr>[]
 <p>A bullet list is a list of bulleted list items. A bulleted list item begins with a bullet (*, +, or -). Here is a simple example:</p>
 <dl>
 <dd>
-<pre>*&nbsp;<wbr>one
-*&nbsp;<wbr>two
-*&nbsp;<wbr>three</pre>
+<pre>*&nbsp;one
+*&nbsp;two
+*&nbsp;three</pre>
 </dd></dl>
 <p> This will produce a &quot;compact&quot; list. If you want a &quot;loose&quot; list, in which each item is formatted as a paragraph, put spaces between the items:</p>
 <dl>
 <dd>
-<pre>*&nbsp;<wbr>one
-*&nbsp;<wbr>two
-*&nbsp;<wbr>three</pre>
+<pre>*&nbsp;one
+*&nbsp;two
+*&nbsp;three</pre>
 </dd></dl>
 <p> The bullets need not be flush with the left margin; they may be indented one, two, or three spaces. The bullet must be followed by whitespace. </p>
 <p> List items look best if subsequent lines are flush with the first line (after the bullet):</p>
 <dl>
 <dd>
-<pre>*&nbsp;<wbr>here is my first
-&nbsp;<wbr>&nbsp;<wbr>list item.
-*&nbsp;<wbr>and my second.</pre>
+<pre>*&nbsp;here is my first
+&nbsp;&nbsp;list item.
+*&nbsp;and my second.</pre>
 </dd></dl>
 <p> But markdown also allows a &quot;lazy&quot; format:</p>
 <dl>
 <dd>
-<pre>*&nbsp;<wbr>here is my first
+<pre>*&nbsp;here is my first
 list item.
-*&nbsp;<wbr>and my second.</pre>
+*&nbsp;and my second.</pre>
 </dd></dl>
 <h3>The four-space rule</h3>
 <p>A list item may contain multiple paragraphs and other block-level content. However, subsequent paragraphs must be preceded by a blank line and indented four spaces or a tab. The list will look better if the first paragraph is aligned with the rest:</p>
 <dl>
 <dd>
-<pre>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>First paragraph.
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Continued.
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Second paragraph. With a code block, which must be indented
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>eight spaces:
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>{&nbsp;<wbr>code&nbsp;<wbr>}</pre>
+<pre>&nbsp;&nbsp;*&nbsp;First paragraph.
+&nbsp;&nbsp;&nbsp;&nbsp;Continued.
+&nbsp;&nbsp;*&nbsp;Second paragraph. With a code block, which must be indented
+&nbsp;&nbsp;&nbsp;&nbsp;eight spaces:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;code&nbsp;}</pre>
 </dd></dl>
 <p> List items may include other lists. In this case the preceding blank line is optional. The nested list must be indented four spaces or one tab:</p>
 <dl>
 <dd>
-<pre>*&nbsp;<wbr>fruits
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+&nbsp;<wbr>apples
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- macintosh
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- red delicious
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+&nbsp;<wbr>pears
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+&nbsp;<wbr>peaches
-*&nbsp;<wbr>vegetables
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+&nbsp;<wbr>broccoli
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+&nbsp;<wbr>chard</pre>
+<pre>*&nbsp;fruits
+&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;apples
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- macintosh
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- red delicious
+&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;pears
+&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;peaches
+*&nbsp;vegetables
+&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;broccoli
+&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;chard</pre>
 </dd></dl>
 <p> As noted above, markdown allows you to write list items &quot;lazily,&quot; instead of indenting continuation lines. However, if there are multiple paragraphs or other blocks in a list item, the first line of each must be indented.</p>
 <dl>
 <dd>
-<pre>+&nbsp;<wbr>A lazy, lazy, list
+<pre>+&nbsp;A lazy, lazy, list
 item.
-+&nbsp;<wbr>Another one;&nbsp;<wbr>this looks
++&nbsp;Another one;&nbsp;this looks
 bad but is legal.
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Second paragraph of second
+&nbsp;&nbsp;&nbsp;&nbsp;Second paragraph of second
 list item.</pre>
 </dd></dl>
 <p> Note: Although the four-space rule for continuation paragraphs comes from the official markdown syntax guide, the reference implementation, Markdown.pl, does not follow it. So pandoc will give different results than Markdown.pl when authors have indented continuation paragraphs fewer than four spaces. </p>
@@ -355,16 +355,16 @@ list item.</pre>
 <p> In standard markdown, enumerators are decimal numbers followed by a period and a space. The numbers themselves are ignored, so there is no difference between this list:</p>
 <dl>
 <dd>
-<pre>1.&nbsp;<wbr>&nbsp;<wbr>one
-2.&nbsp;<wbr>&nbsp;<wbr>two
-3.&nbsp;<wbr>&nbsp;<wbr>three</pre>
+<pre>1.&nbsp;&nbsp;one
+2.&nbsp;&nbsp;two
+3.&nbsp;&nbsp;three</pre>
 </dd></dl>
 <p> and this one:</p>
 <dl>
 <dd>
-<pre>5.&nbsp;<wbr>&nbsp;<wbr>one
-7.&nbsp;<wbr>&nbsp;<wbr>two
-1.&nbsp;<wbr>&nbsp;<wbr>three</pre>
+<pre>5.&nbsp;&nbsp;one
+7.&nbsp;&nbsp;two
+1.&nbsp;&nbsp;three</pre>
 </dd></dl>
 <p> Extension: fancy_lists </p>
 <p> Unlike standard markdown, Pandoc allows ordered list items to be marked with uppercase and lowercase letters and roman numerals, in addition to arabic numerals. List markers may be enclosed in parentheses or followed by a single right-parentheses or period. They must be separated from the text that follows by at least one space, and, if the list marker is a capital letter with a period, by at least two spaces.[1] </p>
@@ -378,27 +378,27 @@ list item.</pre>
 <p> Pandoc also pays attention to the type of list marker used, and to the starting number, and both of these are preserved where possible in the output format. Thus, the following yields a list with numbers followed by a single parenthesis, starting with 9, and a sublist with lowercase roman numerals:</p>
 <dl>
 <dd>
-<pre>&nbsp;<wbr>9)&nbsp;<wbr>&nbsp;<wbr>Ninth
-10)&nbsp;<wbr>&nbsp;<wbr>Tenth
-11)&nbsp;<wbr>&nbsp;<wbr>Eleventh
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>i. subone
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ii. subtwo
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>iii. subthree</pre>
+<pre>&nbsp;9)&nbsp;&nbsp;Ninth
+10)&nbsp;&nbsp;Tenth
+11)&nbsp;&nbsp;Eleventh
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i. subone
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii. subtwo
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii. subthree</pre>
 </dd></dl>
 <p> Pandoc will start a new list each time a different type of list marker is used. So, the following will create three lists:</p>
 <dl>
 <dd>
-<pre>(2)&nbsp;<wbr>Two
-(5)&nbsp;<wbr>Three
-1.&nbsp;<wbr>&nbsp;<wbr>Four
-*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Five</pre>
+<pre>(2)&nbsp;Two
+(5)&nbsp;Three
+1.&nbsp;&nbsp;Four
+*&nbsp;&nbsp;&nbsp;Five</pre>
 </dd></dl>
 <p> If default list markers are desired, use #.:</p>
 <dl>
 <dd>
-<pre>#.&nbsp;<wbr>&nbsp;<wbr>one
-#.&nbsp;<wbr>&nbsp;<wbr>two
-#.&nbsp;<wbr>&nbsp;<wbr>three</pre>
+<pre>#.&nbsp;&nbsp;one
+#.&nbsp;&nbsp;two
+#.&nbsp;&nbsp;three</pre>
 </dd></dl>
 <h3>Definition lists</h3>
 <p>Extension: definition_lists </p>
@@ -406,84 +406,84 @@ list item.</pre>
 <dl>
 <dd>
 <pre>Term 1
-:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Definition 1
-Term 2 with&nbsp;<wbr>*inline markup*
-:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Definition 2
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>{&nbsp;<wbr>some code, part of Definition 2&nbsp;<wbr>}
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Third paragraph of definition 2.</pre>
+:&nbsp;&nbsp;&nbsp;Definition 1
+Term 2 with&nbsp;*inline markup*
+:&nbsp;&nbsp;&nbsp;Definition 2
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;some code, part of Definition 2&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;Third paragraph of definition 2.</pre>
 </dd></dl>
 <p> Each term must fit on one line, which may optionally be followed by a blank line, and must be followed by one or more definitions. A definition begins with a colon or tilde, which may be indented one or two spaces. The body of the definition (including the first line, aside from the colon or tilde) should be indented four spaces. A term may have multiple definitions, and each definition may consist of one or more block elements (paragraph, code block, list, etc.), each indented four spaces or one tab stop. </p>
 <p> If you leave space after the definition (as in the example above), the blocks of the definitions will be considered paragraphs. In some output formats, this will mean greater spacing between term/definition pairs. For a compact definition list, do not leave space between the definition and the next term:</p>
 <dl>
 <dd>
 <pre>Term 1
-&nbsp;<wbr>&nbsp;<wbr>~&nbsp;<wbr>Definition 1
+&nbsp;&nbsp;~&nbsp;Definition 1
 Term 2
-&nbsp;<wbr>&nbsp;<wbr>~&nbsp;<wbr>Definition 2a
-&nbsp;<wbr>&nbsp;<wbr>~&nbsp;<wbr>Definition 2b</pre>
+&nbsp;&nbsp;~&nbsp;Definition 2a
+&nbsp;&nbsp;~&nbsp;Definition 2b</pre>
 </dd></dl>
 <h3>Numbered example lists</h3>
 <p>Extension: example_lists </p>
 <p> The special list marker @ can be used for sequentially numbered examples. The first list item with a @ marker will be numbered &#8216;1&#8217;, the next &#8216;2&#8217;, and so on, throughout the document. The numbered examples need not occur in a single list; each new list using @ will take up where the last stopped. So, for example:</p>
 <dl>
 <dd>
-<pre>(@)&nbsp;<wbr>&nbsp;<wbr>My first example will be numbered&nbsp;<wbr>(1).
-(@)&nbsp;<wbr>&nbsp;<wbr>My second example will be numbered&nbsp;<wbr>(2).
+<pre>(@)&nbsp;&nbsp;My first example will be numbered&nbsp;(1).
+(@)&nbsp;&nbsp;My second example will be numbered&nbsp;(2).
 Explanation of examples.
-(@)&nbsp;<wbr>&nbsp;<wbr>My third example will be numbered&nbsp;<wbr>(3).</pre>
+(@)&nbsp;&nbsp;My third example will be numbered&nbsp;(3).</pre>
 </dd></dl>
 <p> Numbered examples can be labeled and referred to elsewhere in the document:</p>
 <dl>
 <dd>
-<pre>(@good)&nbsp;<wbr>&nbsp;<wbr>This is a good example.
-As&nbsp;<wbr>(@good)&nbsp;<wbr>illustrates, ...</pre>
+<pre>(@good)&nbsp;&nbsp;This is a good example.
+As&nbsp;(@good)&nbsp;illustrates, ...</pre>
 </dd></dl>
 <p> The label can be any string of alphanumeric characters, underscores, or hyphens.</p>
 <h3>Compact and loose lists</h3>
 <p>Pandoc behaves differently from Markdown.pl on some &quot;edge cases&quot; involving lists. Consider this source:</p>
 <dl>
 <dd>
-<pre>+&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>First
-+&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Second:
-	-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Fee
-	-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Fie
-	-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Foe
-+&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Third</pre>
+<pre>+&nbsp;&nbsp;&nbsp;First
++&nbsp;&nbsp;&nbsp;Second:
+	-&nbsp;&nbsp;&nbsp;Fee
+	-&nbsp;&nbsp;&nbsp;Fie
+	-&nbsp;&nbsp;&nbsp;Foe
++&nbsp;&nbsp;&nbsp;Third</pre>
 </dd></dl>
 <p> Pandoc transforms this into a &quot;compact list&quot; (with no &lt;p&gt; tags around &quot;First&quot;, &quot;Second&quot;, or &quot;Third&quot;), while markdown puts &lt;p&gt; tags around &quot;Second&quot; and &quot;Third&quot; (but not &quot;First&quot;), because of the blank space around &quot;Third&quot;. Pandoc follows a simple rule: if the text is followed by a blank line, it is treated as a paragraph. Since &quot;Second&quot; is followed by a list, and not a blank line, it isn&#8217;t treated as a paragraph. The fact that the list is followed by a blank line is irrelevant. (Note: Pandoc works this way even when the markdown_strict format is specified. This behavior is consistent with the official markdown syntax description, even though it is different from that of Markdown.pl.)</p>
 <h3>Ending a list</h3>
 <p>What if you want to put an indented code block after a list?</p>
 <dl>
 <dd>
-<pre>-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>item one
--&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>item two
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>{&nbsp;<wbr>my code block&nbsp;<wbr>}</pre>
+<pre>-&nbsp;&nbsp;&nbsp;item one
+-&nbsp;&nbsp;&nbsp;item two
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;my code block&nbsp;}</pre>
 </dd></dl>
-<p> Trouble! Here pandoc (like other markdown implementations) will treat {&nbsp;<wbr>my code block&nbsp;<wbr>} as the second paragraph of item two, and not as a code block. </p>
+<p> Trouble! Here pandoc (like other markdown implementations) will treat {&nbsp;my code block&nbsp;} as the second paragraph of item two, and not as a code block. </p>
 <p> To &quot;cut off&quot; the list after item two, you can insert some non-indented content, like an HTML comment, which won&#8217;t produce visible output in any format:</p>
 <dl>
 <dd>
-<pre>-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>item one
--&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>item two
+<pre>-&nbsp;&nbsp;&nbsp;item one
+-&nbsp;&nbsp;&nbsp;item two
 &lt;!-- end of list --&gt;
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>{&nbsp;<wbr>my code block&nbsp;<wbr>}</pre>
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;my code block&nbsp;}</pre>
 </dd></dl>
 <p> You can use the same trick if you want two consecutive lists instead of one big list:</p>
 <dl>
 <dd>
-<pre>1.&nbsp;<wbr>&nbsp;<wbr>one
-2.&nbsp;<wbr>&nbsp;<wbr>two
-3.&nbsp;<wbr>&nbsp;<wbr>three
+<pre>1.&nbsp;&nbsp;one
+2.&nbsp;&nbsp;two
+3.&nbsp;&nbsp;three
 &lt;!-- --&gt;
-1.&nbsp;<wbr>&nbsp;<wbr>uno
-2.&nbsp;<wbr>&nbsp;<wbr>dos
-3.&nbsp;<wbr>&nbsp;<wbr>tres</pre>
+1.&nbsp;&nbsp;uno
+2.&nbsp;&nbsp;dos
+3.&nbsp;&nbsp;tres</pre>
 </dd></dl>
 <h2>Horizontal Rules</h2>
 <p>A line containing a row of three or more *, -, or _ characters (optionally separated by spaces) produces a horizontal rule:</p>
 <dl>
 <dd>
-<pre>*&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>&nbsp;<wbr>*
+<pre>*&nbsp;&nbsp;*&nbsp;&nbsp;*&nbsp;&nbsp;*
 ---------------</pre>
 </dd></dl>
 <h2>Tables</h2>
@@ -493,12 +493,12 @@ As&nbsp;<wbr>(@good)&nbsp;<wbr>illustrates, ...</pre>
 <p> Simple tables look like this:</p>
 <dl>
 <dd>
-<pre>&nbsp;<wbr>&nbsp;<wbr>Right&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Left&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Center&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Default
--------&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>------ ----------&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-------
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>12&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>12&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>12&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>12
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>123&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>123&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>123&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>123
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1
-Table:&nbsp;<wbr>&nbsp;<wbr>Demonstration of simple table syntax.</pre>
+<pre>&nbsp;&nbsp;Right&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Left&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Center&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Default
+-------&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;------ ----------&nbsp;&nbsp;&nbsp;-------
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12
+&nbsp;&nbsp;&nbsp;&nbsp;123&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;123&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;123&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;123
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1
+Table:&nbsp;&nbsp;Demonstration of simple table syntax.</pre>
 </dd></dl>
 <p> The headers and table rows must each fit on one line. Column alignments are determined by the position of the header text relative to the dashed line below it:[3]</p>
 <dl>
@@ -514,11 +514,11 @@ Table:&nbsp;<wbr>&nbsp;<wbr>Demonstration of simple table syntax.</pre>
 <p> The column headers may be omitted, provided a dashed line is used to end the table. For example:</p>
 <dl>
 <dd>
-<pre>-------&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>------ ----------&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-------
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>12&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>12&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>12&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>12
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>123&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>123&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>123&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>123
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1
--------&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>------ ----------&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-------</pre>
+<pre>-------&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;------ ----------&nbsp;&nbsp;&nbsp;-------
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12
+&nbsp;&nbsp;&nbsp;&nbsp;123&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;123&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;123&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;123
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1
+-------&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;------ ----------&nbsp;&nbsp;&nbsp;-------</pre>
 </dd></dl>
 <p> When headers are omitted, column alignments are determined on the basis of the first line of the table body. So, in the tables above, the columns would be right, left, center, and right aligned, respectively.</p>
 <h3>Multiline tables</h3>
@@ -527,14 +527,14 @@ Table:&nbsp;<wbr>&nbsp;<wbr>Demonstration of simple table syntax.</pre>
 <dl>
 <dd>
 <pre>-------------------------------------------------------------
-&nbsp;<wbr>Centered&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Default&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Right Left
-&nbsp;<wbr>&nbsp;<wbr>Header&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Aligned&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Aligned Aligned
+&nbsp;Centered&nbsp;&nbsp;&nbsp;Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Right Left
+&nbsp;&nbsp;Header&nbsp;&nbsp;&nbsp;&nbsp;Aligned&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aligned Aligned
 ----------- ------- --------------- -------------------------
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>First&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>row&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>12.0 Example of a row that
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>spans multiple lines.
-&nbsp;<wbr>&nbsp;<wbr>Second&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>row&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>5.0 Here's another one. Note
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>the blank line between
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>rows.
+&nbsp;&nbsp;&nbsp;First&nbsp;&nbsp;&nbsp;&nbsp;row&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12.0 Example of a row that
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;spans multiple lines.
+&nbsp;&nbsp;Second&nbsp;&nbsp;&nbsp;&nbsp;row&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5.0 Here's another one. Note
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the blank line between
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rows.
 -------------------------------------------------------------
 Table: Here's the caption. It, too, may span
 multiple lines.</pre>
@@ -552,11 +552,11 @@ multiple lines.</pre>
 <dl>
 <dd>
 <pre>----------- ------- --------------- -------------------------
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>First&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>row&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>12.0 Example of a row that
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>spans multiple lines.
-&nbsp;<wbr>&nbsp;<wbr>Second&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>row&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>5.0 Here's another one. Note
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>the blank line between
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>rows.
+&nbsp;&nbsp;&nbsp;First&nbsp;&nbsp;&nbsp;&nbsp;row&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12.0 Example of a row that
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;spans multiple lines.
+&nbsp;&nbsp;Second&nbsp;&nbsp;&nbsp;&nbsp;row&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5.0 Here's another one. Note
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the blank line between
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rows.
 ----------- ------- --------------- -------------------------
 : Here's a multiline table without headers.</pre>
 </dd></dl>
@@ -568,13 +568,13 @@ multiple lines.</pre>
 <dd>
 <pre>: Sample grid table.
 +---------------+---------------+--------------------+
-| Fruit&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| Price&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| Advantages&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|
+| Fruit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| Price&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| Advantages&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
 +===============+===============+====================+
-| Bananas&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>$1.34&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| - built-in wrapper |
-|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| - bright color&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|
+| Bananas&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;$1.34&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| - built-in wrapper |
+|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| - bright color&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
 +---------------+---------------+--------------------+
-| Oranges&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>$2.10&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| - cures scurvy&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|
-|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| - tasty&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|
+| Oranges&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;$2.10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| - cures scurvy&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| - tasty&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
 +---------------+---------------+--------------------+</pre>
 </dd></dl>
 <p> The row of =s separates the header from the table body, and can be omitted for a headerless table. The cells of grid tables may contain arbitrary block elements (multiple paragraphs, code blocks, lists, etc.). Alignments are not supported, nor are cells that span multiple columns or rows. Grid tables can be created easily using Emacs table mode.</p>
@@ -585,10 +585,10 @@ multiple lines.</pre>
 <dd>
 <pre>| Right | Left | Default | Center |
 |------:|:-----|---------|:------:|
-|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>12&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>12&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>12&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>12&nbsp;<wbr>&nbsp;<wbr>|
-|&nbsp;<wbr>&nbsp;<wbr>123&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>123 |&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>123&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>123&nbsp;<wbr>&nbsp;<wbr>|
-|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1 |&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>|
-&nbsp;<wbr>&nbsp;<wbr>: Demonstration of simple table syntax.</pre>
+|&nbsp;&nbsp;&nbsp;12&nbsp;&nbsp;|&nbsp;&nbsp;12&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;12&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;12&nbsp;&nbsp;|
+|&nbsp;&nbsp;123&nbsp;&nbsp;|&nbsp;&nbsp;123 |&nbsp;&nbsp;&nbsp;123&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;123&nbsp;&nbsp;|
+|&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;1 |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;|
+&nbsp;&nbsp;: Demonstration of simple table syntax.</pre>
 </dd></dl>
 <p> The syntax is the same as in PHP markdown extra. The beginning and ending pipe characters are optional, but pipes are required between all columns. The colons indicate column alignment as shown. The header can be omitted, but the horizontal line must still be included, as it defines column alignments. </p>
 <p> Since the pipes indicate column boundaries, columns need not be vertically aligned, as they are in the above example. So, this is a perfectly legal (though ugly) pipe table:</p>
@@ -604,10 +604,10 @@ orange|3.09</pre>
 <p> Note: Pandoc also recognizes pipe tables of the following form, as can produced by Emacs&#8217; orgtbl-mode:</p>
 <dl>
 <dd>
-<pre>| One | Two&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|
+<pre>| One | Two&nbsp;&nbsp;&nbsp;|
 |-----+-------|
-| my&nbsp;<wbr>&nbsp;<wbr>| table |
-| is&nbsp;<wbr>&nbsp;<wbr>| nice&nbsp;<wbr>&nbsp;<wbr>|</pre>
+| my&nbsp;&nbsp;| table |
+| is&nbsp;&nbsp;| nice&nbsp;&nbsp;|</pre>
 </dd></dl>
 <p> The difference is that + is used instead of |. Other orgtbl features are not supported. In particular, to get non-default column alignment, you&#8217;ll need to add colons as above.</p>
 <h2>Title Block</h2>
@@ -615,33 +615,33 @@ orange|3.09</pre>
 <p> If the file begins with a title block</p>
 <dl>
 <dd>
-<pre>%&nbsp;<wbr>title
-%&nbsp;<wbr>author(s)&nbsp;<wbr>(separated by semicolons)
-%&nbsp;<wbr>date</pre>
+<pre>%&nbsp;title
+%&nbsp;author(s)&nbsp;(separated by semicolons)
+%&nbsp;date</pre>
 </dd></dl>
 <p> it will be parsed as bibliographic information, not regular text. (It will be used, for example, in the title of standalone LaTeX or HTML output.) The block may contain just a title, a title and an author, or all three elements. If you want to include an author but no title, or a title and a date but no author, you need a blank line:</p>
 <dl>
 <dd>
 <pre>%
-%&nbsp;<wbr>Author
-%&nbsp;<wbr>My title
+%&nbsp;Author
+%&nbsp;My title
 %
-%&nbsp;<wbr>June 15, 2006</pre>
+%&nbsp;June 15, 2006</pre>
 </dd></dl>
 <p> The title may occupy multiple lines, but continuation lines must begin with leading space, thus:</p>
 <dl>
 <dd>
-<pre>%&nbsp;<wbr>My title
-&nbsp;<wbr>&nbsp;<wbr>on multiple lines</pre>
+<pre>%&nbsp;My title
+&nbsp;&nbsp;on multiple lines</pre>
 </dd></dl>
 <p> If a document has multiple authors, the authors may be put on separate lines with leading space, or separated by semicolons, or both. So, all of the following are equivalent:</p>
 <dl>
 <dd>
-<pre>%&nbsp;<wbr>Author One
-&nbsp;<wbr>&nbsp;<wbr>Author Two
-%&nbsp;<wbr>Author One;&nbsp;<wbr>Author Two
-%&nbsp;<wbr>Author One;
-&nbsp;<wbr>&nbsp;<wbr>Author Two</pre>
+<pre>%&nbsp;Author One
+&nbsp;&nbsp;Author Two
+%&nbsp;Author One;&nbsp;Author Two
+%&nbsp;Author One;
+&nbsp;&nbsp;Author Two</pre>
 </dd></dl>
 <p> The date must fit on one line. </p>
 <p> All three metadata fields may contain standard inline formatting (italics, links, footnotes, etc.). </p>
@@ -649,17 +649,17 @@ orange|3.09</pre>
 <p> The man page writer extracts a title, man page section number, and other header and footer information from the title line. The title is assumed to be the first word on the title line, which may optionally end with a (single-digit) section number in parentheses. (There should be no space between the title and the parentheses.) Anything after this is assumed to be additional footer and header text. A single pipe character (|) should be used to separate the footer text from the header text. Thus,</p>
 <dl>
 <dd>
-<pre>%&nbsp;<wbr>PANDOC(1)</pre>
+<pre>%&nbsp;PANDOC(1)</pre>
 </dd></dl>
 <p> will yield a man page with the title PANDOC and section 1.</p>
 <dl>
 <dd>
-<pre>%&nbsp;<wbr>PANDOC(1)&nbsp;<wbr>Pandoc User Manuals</pre>
+<pre>%&nbsp;PANDOC(1)&nbsp;Pandoc User Manuals</pre>
 </dd></dl>
 <p> will also have &quot;Pandoc User Manuals&quot; in the footer.</p>
 <dl>
 <dd>
-<pre>%&nbsp;<wbr>PANDOC(1)&nbsp;<wbr>Pandoc User Manuals | Version 4.0</pre>
+<pre>%&nbsp;PANDOC(1)&nbsp;Pandoc User Manuals | Version 4.0</pre>
 </dd></dl>
 <p> will also have &quot;Version 4.0&quot; in the header.</p>
 <h2>Yaml Metadata Block</h2>
@@ -671,16 +671,16 @@ orange|3.09</pre>
 <dl>
 <dd>
 <pre>---
-title:&nbsp;<wbr>&nbsp;<wbr>'This is the title: it contains a colon'
+title:&nbsp;&nbsp;'This is the title: it contains a colon'
 author:
 - name: Author One
-&nbsp;<wbr>&nbsp;<wbr>affiliation: University of Somewhere
+&nbsp;&nbsp;affiliation: University of Somewhere
 - name: Author Two
-&nbsp;<wbr>&nbsp;<wbr>affiliation: University of Nowhere
-tags:&nbsp;<wbr>[nothing, nothingness]
+&nbsp;&nbsp;affiliation: University of Nowhere
+tags:&nbsp;[nothing, nothingness]
 abstract: |
-&nbsp;<wbr>&nbsp;<wbr>This is the abstract.
-&nbsp;<wbr>&nbsp;<wbr>It consists of two paragraphs.
+&nbsp;&nbsp;This is the abstract.
+&nbsp;&nbsp;It consists of two paragraphs.
 ...</pre>
 </dd></dl>
 <p> Template variables will be set automatically from the metadata. Thus, for example, in writing HTML, the variable abstract will be set to the HTML equivalent of the markdown in the abstract field:</p>
@@ -694,7 +694,7 @@ abstract: |
 <dd>
 <pre>$for(author)$
 $if(author.name)$
-$author.name$$if(author.affiliation)$&nbsp;<wbr>($author.affiliation$)$endif$
+$author.name$$if(author.affiliation)$&nbsp;($author.affiliation$)$endif$
 $else$
 $author$
 $endif$
@@ -724,7 +724,7 @@ $endfor$</pre>
 </dd></dl>
 <p> (However, if the markdown_strict format is used, the standard markdown rule will be used.) </p>
 <p> A backslash-escaped space is parsed as a nonbreaking space. It will appear in TeX output as ~ and in HTML and XML as \&amp;#160; or \&amp;nbsp;. </p>
-<p> A backslash-escaped newline (i.e. a backslash occurring at the end of a line) is parsed as a hard line break. It will appear in TeX output as \ and in HTML as &lt;br&nbsp;<wbr>/&gt;. This is a nice alternative to markdown&#8217;s &quot;invisible&quot; way of indicating hard line breaks using two trailing spaces on a line. </p>
+<p> A backslash-escaped newline (i.e. a backslash occurring at the end of a line) is parsed as a hard line break. It will appear in TeX output as \ and in HTML as &lt;br&nbsp;/&gt;. This is a nice alternative to markdown&#8217;s &quot;invisible&quot; way of indicating hard line breaks using two trailing spaces on a line. </p>
 <p> Backslash escapes do not work in verbatim contexts.</p>
 <h2>Smart Punctuation</h2>
 <p>Extension </p>
@@ -735,18 +735,18 @@ $endfor$</pre>
 <p>To emphasize some text, surround it with *s or _, like this:</p>
 <dl>
 <dd>
-<pre>This text is&nbsp;<wbr>_emphasized with underscores_, and this
-is&nbsp;<wbr>*emphasized with asterisks*.</pre>
+<pre>This text is&nbsp;_emphasized with underscores_, and this
+is&nbsp;*emphasized with asterisks*.</pre>
 </dd></dl>
 <p> Double * or _ produces strong emphasis:</p>
 <dl>
 <dd>
-<pre>This is&nbsp;<wbr>**strong emphasis**&nbsp;<wbr>and&nbsp;<wbr>__with underscores__.</pre>
+<pre>This is&nbsp;**strong emphasis**&nbsp;and&nbsp;__with underscores__.</pre>
 </dd></dl>
 <p> A * or _ character surrounded by spaces, or backslash-escaped, will not trigger emphasis:</p>
 <dl>
 <dd>
-<pre>This is&nbsp;<wbr>*&nbsp;<wbr>not emphasized&nbsp;<wbr>*, and&nbsp;<wbr>\*neither is this\*.</pre>
+<pre>This is&nbsp;*&nbsp;not emphasized&nbsp;*, and&nbsp;\*neither is this\*.</pre>
 </dd></dl>
 <p> Extension: intraword_underscores </p>
 <p> Because _ is sometimes used inside words and identifiers, pandoc does not interpret a _ surrounded by alphanumeric characters as an emphasis marker. If you want to emphasize just part of a word, use *:</p>
@@ -759,33 +759,33 @@ is&nbsp;<wbr>*emphasized with asterisks*.</pre>
 <p> To strikeout a section of text with a horizontal line, begin and end it with ~~. Thus, for example,</p>
 <dl>
 <dd>
-<pre>This&nbsp;<wbr>~~is deleted text.~~</pre>
+<pre>This&nbsp;~~is deleted text.~~</pre>
 </dd></dl>
 <h3>Superscripts and subscripts</h3>
 <p>Extension: superscript, subscript </p>
 <p> Superscripts may be written by surrounding the superscripted text by ^ characters; subscripts may be written by surrounding the subscripted text by ~ characters. Thus, for example,</p>
 <dl>
 <dd>
-<pre>H~2~O is a liquid.&nbsp;<wbr>&nbsp;<wbr>2^10^&nbsp;<wbr>is 1024.</pre>
+<pre>H~2~O is a liquid.&nbsp;&nbsp;2^10^&nbsp;is 1024.</pre>
 </dd></dl>
-<p> If the superscripted or subscripted text contains spaces, these spaces must be escaped with backslashes. (This is to prevent accidental superscripting and subscripting through the ordinary use of ~ and ^.) Thus, if you want the letter P with &#8216;a cat&#8217; in subscripts, use P~a\&nbsp;<wbr>cat~, not P~a cat~.</p>
+<p> If the superscripted or subscripted text contains spaces, these spaces must be escaped with backslashes. (This is to prevent accidental superscripting and subscripting through the ordinary use of ~ and ^.) Thus, if you want the letter P with &#8216;a cat&#8217; in subscripts, use P~a\&nbsp;cat~, not P~a cat~.</p>
 <h3>Verbatim</h3>
 <p>To make a short span of text verbatim, put it inside backticks:</p>
 <dl>
 <dd>
-<pre>What is the difference between&nbsp;<wbr>`&gt;&gt;=`&nbsp;<wbr>and&nbsp;<wbr>`&gt;&gt;`?</pre>
+<pre>What is the difference between&nbsp;`&gt;&gt;=`&nbsp;and&nbsp;`&gt;&gt;`?</pre>
 </dd></dl>
 <p> If the verbatim text includes a backtick, use double backticks:</p>
 <dl>
 <dd>
-<pre>Here is a literal backtick&nbsp;<wbr>``&nbsp;<wbr>`&nbsp;<wbr>``.</pre>
+<pre>Here is a literal backtick&nbsp;``&nbsp;`&nbsp;``.</pre>
 </dd></dl>
 <p> (The spaces after the opening backticks and before the closing backticks will be ignored.) </p>
 <p> The general rule is that a verbatim span starts with a string of consecutive backticks (optionally followed by a space) and ends with a string of the same number of backticks (optionally preceded by a space). </p>
 <p> Note that backslash-escapes (and other markdown constructs) do not work in verbatim contexts:</p>
 <dl>
 <dd>
-<pre>This is a backslash followed by an asterisk:&nbsp;<wbr>`\*`.</pre>
+<pre>This is a backslash followed by an asterisk:&nbsp;`\*`.</pre>
 </dd></dl>
 <p> Extension: inline_code_attributes </p>
 <p> Attributes can be attached to verbatim text, just as with fenced code blocks:</p>
@@ -795,58 +795,57 @@ is&nbsp;<wbr>*emphasized with asterisks*.</pre>
 </dd></dl>
 <h2>Math</h2>
 <p>Extension: tex_math_dollars </p>
-<p> Anything between two $ characters will be treated as TeX math. The opening $ must have a character immediately to its right, while the closing $ must have a character immediately to its left. Thus, $20,000 and&nbsp;<wbr>$30,000 won&#8217;t parse as math. If for some reason you need to enclose text in literal $ characters, backslash-escape them and they won&#8217;t be treated as math delimiters. </p>
+<p> Anything between two $ characters will be treated as TeX math. The opening $ must have a character immediately to its right, while the closing $ must have a character immediately to its left. Thus, $20,000 and&nbsp;$30,000 won&#8217;t parse as math. If for some reason you need to enclose text in literal $ characters, backslash-escape them and they won&#8217;t be treated as math delimiters. </p>
 <p> TeX math will be printed in all output formats. How it is rendered depends on the output format:</p>
 <dl>
 <dt><code>Markdown, LaTeX, Org-Mode, ConTeXt</code></dt>
 <dd>It will appear verbatim between $ characters.</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>reStructuredText</code></dt>
 <dd>It will be rendered using an interpreted text role :math:, as described here.</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>AsciiDoc</code></dt>
 <dd>It will be rendered as latexmath:[&#8230;].</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>Texinfo</code></dt>
 <dd>It will be rendered inside a @math command.</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>groff man</code></dt>
 <dd>It will be rendered verbatim without $&#8217;s.</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>MediaWiki</code></dt>
 <dd>It will be rendered inside &lt;math&gt; tags.</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>Textile</code></dt>
 <dd>It will be rendered inside &lt;span class=&quot;math&quot;&gt; tags.</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>RTF, OpenDocument, ODT</code></dt>
 <dd>It will be rendered, if possible, using unicode characters, and will otherwise appear verbatim.</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>Docbook</code></dt>
 <dd>If the &#8211;mathml flag is used, it will be rendered using mathml in an inlineequation or informalequation tag. Otherwise it will be rendered, if possible, using unicode characters.</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>Docx</code></dt>
 <dd>It will be rendered using OMML math markup.</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>FictionBook2</code></dt>
 <dd>If the &#8211;webtex option is used, formulas are rendered as images using Google Charts or other compatible web service, downloaded and embedded in the e-book. Otherwise, they will appear verbatim.</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>HTML, Slidy, DZSlides, S5, EPUB</code></dt>
 <dd>The way math is rendered in HTML will depend on the command-line options selected:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>The default is to render TeX math as far as possible using unicode characters, as with RTF, DocBook, and OpenDocument output. Formulas are put inside a span with class=&quot;math&quot;, so that they may be styled differently from the surrounding text if needed.</dd>
 <dt>2.</dt>
@@ -858,12 +857,11 @@ is&nbsp;<wbr>*emphasized with asterisks*.</pre>
 <dt>5.</dt>
 <dd>If the &#8211;gladtex option is used, TeX formulas will be enclosed in &lt;eq&gt; tags in the HTML output. The resulting htex file may then be processed by gladTeX, which will produce image files for each formula and an html file with links to these images. So, the procedure is:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>pandoc -s --gladtex myfile.txt -o myfile.htex
 gladtex -d myfile-images myfile.htex
-#&nbsp;<wbr>produces myfile.html and images in myfile-images</pre>
+#&nbsp;produces myfile.html and images in myfile-images</pre>
 </dd></dl>
 </dl>
 <dt>6.</dt>
@@ -906,16 +904,16 @@ gladtex -d myfile-images myfile.htex
 <p> In addition to raw HTML, pandoc allows raw LaTeX, TeX, and ConTeXt to be included in a document. Inline TeX commands will be preserved and passed unchanged to the LaTeX and ConTeXt writers. Thus, for example, you can use LaTeX to include BibTeX citations:</p>
 <dl>
 <dd>
-<pre>This result was proved in&nbsp;<wbr>&nbsp;<wbr>\cite{jones.1967}.
+<pre>This result was proved in&nbsp;&nbsp;\cite{jones.1967}.
 </code></pre>
 </dl>
 <p> Note that in LaTeX environments, like </p>
 <dl>
 <dd> <pre><code>\begin{tabular}{|l|l|}\hline
-Age&nbsp;<wbr>&amp;&nbsp;<wbr>Frequency&nbsp;<wbr>\\&nbsp;<wbr>\hline
-18--25&nbsp;<wbr>&nbsp;<wbr>&amp;&nbsp;<wbr>15&nbsp;<wbr>\\
-26--35&nbsp;<wbr>&nbsp;<wbr>&amp;&nbsp;<wbr>33&nbsp;<wbr>\\
-36--45&nbsp;<wbr>&nbsp;<wbr>&amp;&nbsp;<wbr>22&nbsp;<wbr>\\&nbsp;<wbr>\hline
+Age&nbsp;&amp;&nbsp;Frequency&nbsp;\\&nbsp;\hline
+18--25&nbsp;&nbsp;&amp;&nbsp;15&nbsp;\\
+26--35&nbsp;&nbsp;&amp;&nbsp;33&nbsp;\\
+36--45&nbsp;&nbsp;&amp;&nbsp;22&nbsp;\\&nbsp;\hline
 \end{tabular}
 </code></pre>
  </dd></dl>
@@ -925,7 +923,7 @@ Age&nbsp;<wbr>&amp;&nbsp;<wbr>Frequency&nbsp;<wbr>\\&nbsp;<wbr>\hline
 <p> Extension: latex_macros </p>
 <p> For output formats other than LaTeX, pandoc will parse LaTeX \newcommand and \renewcommand definitions and apply the resulting macros to all LaTeX math. So, for example, the following will work in all output formats, not just LaTeX: </p>
 <dl>
-<dd> <pre><code>\newcommand{\tuple}[1]{\langle&nbsp;<wbr>#1&nbsp;<wbr>\rangle}
+<dd> <pre><code>\newcommand{\tuple}[1]{\langle&nbsp;#1&nbsp;\rangle}
 $\tuple{a, b, c}$
 </code></pre>
  </dd></dl>
@@ -942,8 +940,8 @@ $\tuple{a, b, c}$
 <h3>Inline links</h3>
 <p> An inline link consists of the link text in square brackets, followed by the URL in parentheses. (Optionally, the URL can be followed by a link title, in quotes.) </p>
 <dl>
-<dd> <pre><code>This is an&nbsp;<wbr>[inline link](/url), and here's&nbsp;<wbr>[one with
-a title](http://fsf.org&nbsp;<wbr>&quot;click here for a good time!&quot;).
+<dd> <pre><code>This is an&nbsp;[inline link](/url), and here's&nbsp;[one with
+a title](http://fsf.org&nbsp;&quot;click here for a good time!&quot;).
 </code></pre>
  </dd></dl>
 <p> There can be no space between the bracketed part and the parenthesized part. The link text can contain formatting (such as emphasis), but the title cannot.  </p>
@@ -952,58 +950,58 @@ a title](http://fsf.org&nbsp;<wbr>&quot;click here for a good time!&quot;).
 <p> The link consists of link text in square brackets, followed by a label in square brackets. (There can be space between the two.) The link definition consists of the bracketed label, followed by a colon and a space, followed by the URL, and optionally (after a space) a link title either in quotes or in parentheses. </p>
 <p> Here are some examples: </p>
 <dl>
-<dd> <pre><code>[my label 1]:&nbsp;<wbr>/foo/bar.html&nbsp;<wbr>&nbsp;<wbr>&quot;My title, optional&quot;
-[my label 2]:&nbsp;<wbr>/foo
-[my label 3]:&nbsp;<wbr>http://fsf.org&nbsp;<wbr>(The free software foundation)
-[my label 4]:&nbsp;<wbr>/bar#special&nbsp;<wbr>&nbsp;<wbr>'A title in single quotes'
+<dd> <pre><code>[my label 1]:&nbsp;/foo/bar.html&nbsp;&nbsp;&quot;My title, optional&quot;
+[my label 2]:&nbsp;/foo
+[my label 3]:&nbsp;http://fsf.org&nbsp;(The free software foundation)
+[my label 4]:&nbsp;/bar#special&nbsp;&nbsp;'A title in single quotes'
 </code></pre>
  </dd></dl>
 <p> The URL may optionally be surrounded by angle brackets: </p>
 <dl>
-<dd> <pre><code>[my label 5]:&nbsp;<wbr>&lt;http://foo.bar.baz&gt;
+<dd> <pre><code>[my label 5]:&nbsp;&lt;http://foo.bar.baz&gt;
 </code></pre>
  </dd></dl>
 <p> The title may go on the next line: </p>
 <dl>
-<dd> <pre><code>[my label 3]:&nbsp;<wbr>http://fsf.org&nbsp;<wbr>&nbsp;<wbr>&quot;The free software foundation&quot;
+<dd> <pre><code>[my label 3]:&nbsp;http://fsf.org&nbsp;&nbsp;&quot;The free software foundation&quot;
 </code></pre>
  </dd></dl>
 <p> Note that link labels are not case sensitive. So, this will work: </p>
 <dl>
-<dd> <pre><code>Here is&nbsp;<wbr>[my link][FOO]
-[Foo]:&nbsp;<wbr>/bar/baz
+<dd> <pre><code>Here is&nbsp;[my link][FOO]
+[Foo]:&nbsp;/bar/baz
 </code></pre>
  </dd></dl>
 <p> In an implicit reference link, the second pair of brackets is empty, or omitted entirely: </p>
 <dl>
-<dd> <pre><code>See&nbsp;<wbr>[my website][], or&nbsp;<wbr>[my website].
-[my website]:&nbsp;<wbr>http://foo.bar.baz
+<dd> <pre><code>See&nbsp;[my website][], or&nbsp;[my website].
+[my website]:&nbsp;http://foo.bar.baz
 </code></pre>
  </dd></dl>
 <p> Note: In Markdown.pl and most other markdown implementations, reference link definitions cannot occur in nested constructions such as list items or block quotes. Pandoc lifts this arbitrary seeming restriction. So the following is fine in pandoc, though not in most other implementations: </p>
 <dl>
-<dd> <pre><code>&gt;&nbsp;<wbr>My block&nbsp;<wbr>[quote].
+<dd> <pre><code>&gt;&nbsp;My block&nbsp;[quote].
 &gt;
-&gt;&nbsp;<wbr>[quote]:&nbsp;<wbr>/foo
+&gt;&nbsp;[quote]:&nbsp;/foo
 </code></pre>
  </dd></dl>
 <h3>Internal links</h3>
 <p> To link to another section of the same document, use the automatically generated identifier (see Header identifiers in HTML, LaTeX, and ConTeXt, below). For example: </p>
 <dl>
-<dd> <pre><code>See the&nbsp;<wbr>[Introduction](#introduction).
+<dd> <pre><code>See the&nbsp;[Introduction](#introduction).
 </code></pre>
  </dd></dl>
 <p> or </p>
 <dl>
-<dd> <pre><code>See the&nbsp;<wbr>[Introduction].
-[Introduction]:&nbsp;<wbr>#introduction
+<dd> <pre><code>See the&nbsp;[Introduction].
+[Introduction]:&nbsp;#introduction
 </code></pre>
  </dd></dl>
 <p> Internal links are currently supported for HTML formats (including HTML slide shows and EPUB), LaTeX, and ConTeXt.  </p>
 <h2>IMAGES</h2>
 <p> A link immediately preceded by a ! will be treated as an image. The link text will be used as the image&#8217;s alt text: </p>
 <dl>
-<dd> <pre><code>![la lune](lalune.jpg&nbsp;<wbr>&quot;Voyage to the moon&quot;)
+<dd> <pre><code>![la lune](lalune.jpg&nbsp;&quot;Voyage to the moon&quot;)
 ![movie reel]
 [movie reel]: movie.gif
 </code></pre>
@@ -1024,15 +1022,15 @@ a title](http://fsf.org&nbsp;<wbr>&quot;click here for a good time!&quot;).
 <p> Extension: footnotes </p>
 <p> Pandoc&#8217;s markdown allows footnotes, using the following syntax: </p>
 <dl>
-<dd> <pre><code>Here is a footnote reference,[^1]&nbsp;<wbr>and another.[^longnote]
+<dd> <pre><code>Here is a footnote reference,[^1]&nbsp;and another.[^longnote]
 [^1]: Here is the footnote.
 [^longnote]: Here's one with multiple blocks.
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Subsequent paragraphs are indented to show that they
+&nbsp;&nbsp;&nbsp;&nbsp;Subsequent paragraphs are indented to show that they
 belong to the previous footnote.
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>{&nbsp;<wbr>some.code&nbsp;<wbr>}
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>The whole paragraph can be indented, or just the first
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>line.&nbsp;<wbr>&nbsp;<wbr>In this way, multi-paragraph footnotes work like
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>multi-paragraph list items.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;some.code&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;The whole paragraph can be indented, or just the first
+&nbsp;&nbsp;&nbsp;&nbsp;line.&nbsp;&nbsp;In this way, multi-paragraph footnotes work like
+&nbsp;&nbsp;&nbsp;&nbsp;multi-paragraph list items.
 This paragraph won't be part of the note, because it
 isn't indented.
 </code></pre>
@@ -1123,20 +1121,20 @@ note.]
 <dd> <pre><code>---
 references:
 - id: fenner2012a
-&nbsp;<wbr>&nbsp;<wbr>title: One-click science marketing
-&nbsp;<wbr>&nbsp;<wbr>author:
-&nbsp;<wbr>&nbsp;<wbr>- family: Fenner
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>given: Martin
-&nbsp;<wbr>&nbsp;<wbr>container-title: Nature Materials
-&nbsp;<wbr>&nbsp;<wbr>volume: 11
-&nbsp;<wbr>&nbsp;<wbr>URL:&nbsp;<wbr>'http://dx.doi.org/10.1038/nmat3283'&nbsp;<wbr>&nbsp;<wbr>DOI: 10.1038/nmat3283
-&nbsp;<wbr>&nbsp;<wbr>issue: 4
-&nbsp;<wbr>&nbsp;<wbr>publisher: Nature Publishing Group
-&nbsp;<wbr>&nbsp;<wbr>page: 261-263
-&nbsp;<wbr>&nbsp;<wbr>type: article-journal
-&nbsp;<wbr>&nbsp;<wbr>issued:
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>year: 2012
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>month: 3
+&nbsp;&nbsp;title: One-click science marketing
+&nbsp;&nbsp;author:
+&nbsp;&nbsp;- family: Fenner
+&nbsp;&nbsp;&nbsp;&nbsp;given: Martin
+&nbsp;&nbsp;container-title: Nature Materials
+&nbsp;&nbsp;volume: 11
+&nbsp;&nbsp;URL:&nbsp;'http://dx.doi.org/10.1038/nmat3283'&nbsp;&nbsp;DOI: 10.1038/nmat3283
+&nbsp;&nbsp;issue: 4
+&nbsp;&nbsp;publisher: Nature Publishing Group
+&nbsp;&nbsp;page: 261-263
+&nbsp;&nbsp;type: article-journal
+&nbsp;&nbsp;issued:
+&nbsp;&nbsp;&nbsp;&nbsp;year: 2012
+&nbsp;&nbsp;&nbsp;&nbsp;month: 3
 ...
 </code></pre>
  </dd></dl>
@@ -1144,26 +1142,26 @@ references:
 <p> By default, pandoc-citeproc will use a Chicago author-date format for citations and references. To use another style, you will need to specify a CSL 1.0 style file in the csl metadata field. A primer on creating and modifying CSL styles can be found at <a rel="nofollow" href="http://citationstyles.org/downloads/primer.html.">http://citationstyles.org/downloads/primer.html.</a> A repository of CSL styles can be found at <a rel="nofollow" href="https://github.com/citation-style-language/styles.">https://github.com/citation-style-language/styles.</a> See also <a rel="nofollow" href="http://zotero.org/styles">http://zotero.org/styles</a> for easy browsing. </p>
 <p> Citations go inside square brackets and are separated by semicolons. Each citation must have a key, composed of &#8216;@&#8216; + the citation identifier from the database, and may optionally have a prefix, a locator, and a suffix. Here are some examples: </p>
 <dl>
-<dd> <pre><code>Blah blah&nbsp;<wbr>[see&nbsp;<wbr>@doe99, pp. 33-35;&nbsp;<wbr>also&nbsp;<wbr>@smith04, ch. 1].
-Blah blah&nbsp;<wbr>[@doe99, pp. 33-35, 38-39 and&nbsp;<wbr>*passim*].
-Blah blah&nbsp;<wbr>[@smith04;&nbsp;<wbr>@doe99].
+<dd> <pre><code>Blah blah&nbsp;[see&nbsp;@doe99, pp. 33-35;&nbsp;also&nbsp;@smith04, ch. 1].
+Blah blah&nbsp;[@doe99, pp. 33-35, 38-39 and&nbsp;*passim*].
+Blah blah&nbsp;[@smith04;&nbsp;@doe99].
 </code></pre>
  </dd></dl>
 <p> A minus sign (-) before the @ will suppress mention of the author in the citation. This can be useful when the author is already mentioned in the text: </p>
 <dl>
-<dd> <pre><code>Smith says blah&nbsp;<wbr>[-@smith04].
+<dd> <pre><code>Smith says blah&nbsp;[-@smith04].
 </code></pre>
  </dd></dl>
 <p> You can also write an in-text citation, as follows: </p>
 <dl>
 <dd> <pre><code>@smith04 says blah.
-@smith04&nbsp;<wbr>[p. 33]&nbsp;<wbr>says blah.
+@smith04&nbsp;[p. 33]&nbsp;says blah.
 </code></pre>
  </dd></dl>
 <p> If the style calls for a list of works cited, it will be placed at the end of the document. Normally, you will want to end your document with an appropriate header: </p>
 <dl>
 <dd> <pre><code>last paragraph...
-#&nbsp;<wbr>References
+#&nbsp;References
 </code></pre>
  </dd></dl>
 <p> The bibliography will be inserted after this header.  </p>
@@ -1184,11 +1182,11 @@ Blah blah&nbsp;<wbr>[@smith04;&nbsp;<wbr>@doe99].
 <p> Extension: mmd_title_block </p>
 <p> Enables a MultiMarkdown style title block at the top of the document, for example: </p>
 <dl>
-<dd> <pre><code>Title:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>My title
-Author:&nbsp;<wbr>&nbsp;<wbr>John Doe
-Date:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>September 1, 2008
+<dd> <pre><code>Title:&nbsp;&nbsp;&nbsp;My title
+Author:&nbsp;&nbsp;John Doe
+Date:&nbsp;&nbsp;&nbsp;&nbsp;September 1, 2008
 Comment: This is a sample mmd title block, with
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>a field spanning multiple lines.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a field spanning multiple lines.
 </code></pre>
  </dd></dl>
 <p> See the MultiMarkdown documentation for details. If pandoc_title_block or yaml_metadata_block is enabled, it will take precedence over mmd_title_block. </p>
@@ -1214,22 +1212,22 @@ Comment: This is a sample mmd title block, with
 <dd> <p> footnotes, pipe_tables, raw_html, markdown_attribute, fenced_code_blocks, definition_lists, intraword_underscores, header_attributes, abbreviations. </p>
  </dd>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>markdown_github (Github-flavored Markdown) </dt>
 <dd> <p> pipe_tables, raw_html, tex_math_single_backslash, fenced_code_blocks, fenced_code_attributes, auto_identifiers, ascii_identifiers, backtick_code_blocks, autolink_bare_uris, intraword_underscores, strikeout, hard_line_breaks </p>
  </dd>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>markdown_mmd (MultiMarkdown) </dt>
 <dd> <p> pipe_tables raw_html, markdown_attribute, link_attributes, raw_tex, tex_math_double_backslash, intraword_underscores, mmd_title_block, footnotes, definition_lists, all_symbols_escapable, implicit_header_references, auto_identifiers, mmd_header_identifiers </p>
  </dd>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>markdown_strict (Markdown.pl) </dt>
 <dd> <p> raw_html </p>
  </dd>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>EXTENSIONS WITH FORMATS OTHER THAN MARKDOWN</h2>
 <p> Some of the extensions discussed above can be used with formats other than markdown: </p>
@@ -1250,12 +1248,12 @@ Comment: This is a sample mmd title block, with
 <p> do not get treated as list items. </p>
 <p> This rule will not prevent </p>
 <dl>
-<dd> <pre><code>(C)&nbsp;<wbr>2007 Joe Smith
+<dd> <pre><code>(C)&nbsp;2007 Joe Smith
 </code></pre>
  </dd></dl>
 <p> from being interpreted as a list item. In this case, a backslash escape can be used: </p>
 <dl>
-<dd> <pre><code>(C\)&nbsp;<wbr>2007 Joe Smith
+<dd> <pre><code>(C\)&nbsp;2007 Joe Smith
 </code></pre>
  </dd></dl>
 <h3>[2]</h3>

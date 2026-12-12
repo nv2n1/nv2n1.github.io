@@ -4,15 +4,16 @@ name: "ncl_c_dsgrid3s"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_dsgrid3s/"
+description: "c_dsgrid3s - primary single precision C entry for 3D gridding"
 ---
 
 c_dsgrid3s - primary single precision C entry for 3D gridding
 <h2>Function Prototype</h2><pre>float *c_dsgrid3s(int, float [], float [], float [], float [],
-<br>
+<br/>
  int, int, int, float [], float [], float [], int *);</pre><h2>Synopsis</h2><pre>float *c_dsgrid3s(int n, float x[], float y[], float z[], 
-<br>
+<br/>
  float u[], int nx, int ny, int nz, float xo[], 
-<br>
+<br/>
  float yo[], float zo[], int *ier);</pre><h2>Description</h2><dl COMPACT><dt>n
 </dt><dd>The number of input data points.
 </dd><dt>x
@@ -43,7 +44,7 @@ c_dsgrid3s - primary single precision C entry for 3D gridding
  and we set: 
 
  <pre> out = *c_dsgrid3s(n, x, y, z, u, nx, ny, nz, 
-<br>
+<br/>
  xo, yo, zo, ier);</pre>then out[nz*ny*i + nz*j + k] is the interpolated function value at coordinate point (xo[i],yo[j],zo[k]) for 0 &lt;= i &lt; nx, 0 &lt;= j &lt; ny, and 0 &lt;= k &lt; nz. The space for out is allocated internal to c_dsgrid3s and is nx*ny*nz floats in size.
 <h2>Access</h2>To use c_dsgrid3s, load the NCAR Graphics library ngmath.
 <h2>See Also</h2>dsgrid, dsgrid_params, c_dsseti, c_dsgeti, c_dssetr, c_dsgetr, c_dssetc, c_dsgetc. 

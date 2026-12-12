@@ -29,7 +29,7 @@ ZPBSV computes the solution to system of linear equations A * X = B for OTHER ma
  triangular band matrix, with the same number of superdiagonals or
  subdiagonals as A. The factored form of A is then used to solve the
  system of equations A * X = B.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -77,7 +77,7 @@ ZPBSV computes the solution to system of linear equations A * X = B for OTHER ma
  &gt; 0: if INFO = i, the leading minor of order i of A is not
  positive definite, so the factorization could not be
  completed, and the solution has not been computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -102,7 +102,7 @@ ZPBSV computes the solution to system of linear equations A * X = B for OTHER ma
  a21 a32 a43 a54 a65 * l21 l32 l43 l54 l65 *
  a31 a42 a53 a64 * * l31 l42 l53 l64 * *
  Array elements marked * are not used by the routine.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 165 of file zpbsv.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

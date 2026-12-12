@@ -274,7 +274,7 @@ description: "bitmap, bmtoa, atobm – bitmap editor and converter utilities for
 <p> If you would like bitmap to be viewable in color, include the following in the #ifdef COLOR section of the file you read with xrdb: </p>
 <p> *customization: -color </p>
 <p> This will cause bitmap to pick up the colors in the app-defaults color customization file: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/etc/X11/app-defaults/Bitmap-color </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/etc/X11/app-defaults/Bitmap-color </p>
 <h2>BITMAP WIDGET</h2>
 <p> Bitmap widget is a stand-alone widget for editing raster images. It is not designed to edit large images, although it may be used in that purpose as well. It can be freely incorporated with other applications and used as a standard editing tool. The following are the resources provided by the bitmap widget. </p>
 <table>

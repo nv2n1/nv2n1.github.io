@@ -4,6 +4,7 @@ name: "qldefines"
 section: "3"
 letter: "q"
 url: "/docs/linux/man/3-qldefines/"
+description: "ql/qldefines.hpp - Global definitions and compiler switches."
 ---
 
 ql/qldefines.hpp - Global definitions and compiler switches. 

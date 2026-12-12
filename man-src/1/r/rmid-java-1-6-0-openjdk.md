@@ -20,8 +20,7 @@ description: "rmid – The Java RMI Activation System Daemon"
 <p><code>Note:</code> When running Sun&#8217;s implementation of <i>rmid</i>, by default you will need to specify a security policy file so that <i>rmid</i> can verify whether or not the information in each <i>ActivationGroupDesc</i> is allowed to be used to launch a VM for an activation group. Specifically, the command and options specified by the <i>CommandEnvironment</i> and any <i>Properties</i> passed to an <i>ActivationGroupDesc</i>&#8216;s constructor must now be explicitly allowed in the security policy file for <i>rmid</i>. The value of the <i>sun.rmi.activation.execPolicy</i> property dictates the policy that <i>rmid</i> uses to determine whether or not the information in an <i>ActivationGroupDesc</i> may be used to launch a VM for an activation group. </p>
 <p> Executing <i>rmid</i> by default </p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>starts the Activator and an internal registry on the default port, 1098, and</dd>
 <dt>*</dt>
@@ -36,8 +35,7 @@ description: "rmid – The Java RMI Activation System Daemon"
 <p> When <i>rmid</i> starts up, it attempts to obtain an inherited channel (inherited from <i>inetd</i>/<i>xinetd</i>) by invoking the <i>System.inheritedChannel</i> method. If the inherited channel is <i>null</i> or not an instance of <i>java.nio.channels.ServerSocketChannel</i>, then <i>rmid</i> assumes that it was not started by <i>inetd</i>/<i>xinetd</i>, and it starts up as described above. </p>
 <p> If the inherited channel is a <i>ServerSocketChannel</i> instance, then <i>rmid</i> uses the <i>java.net.ServerSocket</i> obtained from the <i>ServerSocketChannel</i> as the server socket that accepts requests for the remote objects it exports, namely the registry in which the <i>java.rmi.activation.ActivationSystem</i> is bound and the <i>java.rmi.activation.Activator</i> remote object. In this mode, <i>rmid</i> behaves the same as when it is started from the command line, <i>except</i>: </p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>Output printed to <i>System.err</i> is redirected to a file. This file is located in the directory specified by the <i>java.io.tmpdir</i> system property (typically <i>/var/tmp</i> or <i>/tmp</i>) with the prefix <i>&quot;rmid-err&quot;</i> and the suffix <i>&quot;tmp&quot;</i>.</dd>
 <dt>*</dt>
@@ -60,8 +58,7 @@ description: "rmid – The Java RMI Activation System Daemon"
 <pre><code> rmid -J-Djava.security.policy=rmid.policy</code></pre>
 <dd>-J-Dsun.rmi.activation.execPolicy=&lt;policy&gt; Specifies the policy that <i>rmid</i> employs to check commands and command-line options used to launch the VM in which an activation group runs. Please note that this option exists only in Sun&#8217;s implementation of the Java RMI activation daemon. If this property is not specified on the command line, the result is the same as if <i>-J-Dsun.rmi.activation.execPolicy=default</i> were specified. The possible values of <i>&lt;policy&gt;</i> can be <i>default</i>, <i>&lt;policyClassName&gt;</i>, or <i>none</i>:</dd></dl>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd><code>default (or if this property is </code><tt>unspecified</tt><code>)</code></dd></dl>
 <p> The default <i>execPolicy</i> allows <i>rmid</i> to execute commands with specific command-line options only if <i>rmid</i> has been granted permission to execute those commands and options in the security policy file that <i>rmid</i> uses. Only the default activation group implementation can be used with the <i>default</i> execution policy. </p>
@@ -107,8 +104,7 @@ description: "rmid – The Java RMI Activation System Daemon"
 </dl>
 <dl COMPACT>
 <dt>*</dt>
-<dd>
-</dd><dt>*</dt>
+<dt>*</dt>
 <dd><tt>&lt;policyClassName&gt;</tt></dd></dl>
 <p> If the default behavior is not flexible enough, an administrator can provide, when starting <i>rmid</i>, the name of a class whose <i>checkExecCommand</i> method is executed in order to check commands to be executed by rmid. </p>
 <p> The <i>policyClassName</i> specifies a public class with a public, no-argument constructor and an implementation of the following <i>checkExecCommand</i> method: </p>
@@ -139,4 +135,4 @@ description: "rmid – The Java RMI Activation System Daemon"
 </dl>
 <h2>See Also</h2>
 <p>rmic, CLASSPATH, java </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

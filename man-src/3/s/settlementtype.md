@@ -34,8 +34,7 @@ implied volatility</code></pre>
 <p>Swaption class </p>
 <p> <code>Tests</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>the correctness of the returned value is tested by checking that the price of a payer (resp. receiver) swaption decreases (resp. increases) with the strike.</dd>
 <dt>*</dt>

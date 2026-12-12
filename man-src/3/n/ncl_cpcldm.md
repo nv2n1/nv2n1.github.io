@@ -4,6 +4,7 @@ name: "ncl_cpcldm"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpcldm/"
+description: "CPCLDM - Draws contour lines masked by an existing area map. The object of this may be simply to avoid drawing contour lines through label boxes, but the..."
 ---
 
 CPCLDM - Draws contour lines masked by an existing area map. The object of this may be simply to avoid drawing contour lines through label boxes, but the routine may be used for more complicated tasks, like limiting the drawing of contour lines to the ocean areas on an Ezmap background. 
@@ -26,17 +27,17 @@ CPCLDM - Draws contour lines masked by an existing area map. The object of this 
 </dd><dt>RTPL
 </dt><dd>(EXTERNAL subroutine) is the user subroutine which is to process the polylines which result from masking the generated contour lines and other edges against the area map. It must be declared EXTERNAL in the routine which calls CPCLDM. It will be called repeatedly and must have the following form: 
  <pre> SUBROUTINE RTPL (XCS,YCS,NCS,IAI,IAG,NAI)
-<br>
+<br/>
  DIMENSION XCS(*),YCS(*),IAI(*),IAG(*)
-<br>
+<br/>
  ...
-<br>
+<br/>
  (CODE TO PROCESS POLYLINE DEFINED BY ARGUMENTS)
-<br>
+<br/>
  ...
-<br>
+<br/>
  RETURN
-<br>
+<br/>
  END</pre>The real arrays XCS and YCS hold the X and Y coordinates of NCS points defining a polyline which is to be considered for drawing. For each I greater than or equal to 1 and less than or equal to NAI, IAI(I) is the area identifier for the area in which the polyline lies, relative to the area-identifier group IAG(I). The X and Y coordinates are all normalized device coordinates and it may be assumed that the appropriate SET call has been done. If it is decided to draw the line, it may be done with a call to the SPPS routine CURVE, to the Dashline routine CURVED, or to the GKS routine GPL. The value of 'PAI' will have been set to the appropriate value (1 through 'NCL', -1, -2, or -3) for the line of which the polyline is a part. The color and line width will have been set as implied by the values of the appropriate elements of the parameter arrays 'CLC' and 'CLL'. The dash pattern will have been defined as implied by the value of the appropriate elements of the parameter arrays 'CLD' and 'CLU' and the value of the parameter 'DPU'. If a dash pattern is defined, it may be retrieved by a &quot;CALL CPGETC ('CTM',CVAL)&quot;. 
  If the only object of using CPCLDM is to avoid drawing contour lines through label boxes, then the Conpack routine CPDRPL may be used for RTPL. In the routine that calls CPCLDM, insert the declaration 
  <pre> EXTERNAL CPDRPL</pre>and then use CPDRPL for the last argument.</dd></dl><h2>C-Binding Description</h2>The C-binding argument descriptions are the same as the FORTRAN argument descriptions.

@@ -4,6 +4,7 @@ name: "pci_remove_sysfs_dev_files"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_remove_sysfs_dev_files/"
+description: "pci_remove_sysfs_dev_files - cleanup PCI specific sysfs files"
 ---
 
 pci_remove_sysfs_dev_files - cleanup PCI specific sysfs files
@@ -15,7 +16,7 @@ pci_remove_sysfs_dev_files - cleanup PCI specific sysfs files
 <h2>Arguments</h2>
 
 <i>pdev</i>
-<dl><dd></dd><dd>device whose entries we should free</dd></dl>
+<dl><dd>device whose entries we should free</dd></dl>
 
 <h2>Description</h2>
 

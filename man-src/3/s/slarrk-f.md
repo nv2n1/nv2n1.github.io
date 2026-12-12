@@ -27,7 +27,7 @@ description: "slarrk.f –"
  See W. Kahan &quot;Accurate Eigenvalues of a Symmetric Tridiagonal
  Matrix&quot;, Report CS41, Computer Science Dept., Stanford
  University, July 21, 1966.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -67,13 +67,13 @@ description: "slarrk.f –"
 <pre> INFO is INTEGER
  = 0: Eigenvalue converged
  = -1: Eigenvalue did NOT converge</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl>
 <dd>
 <pre> FUDGE REAL , default = 2
  A &quot;fudge factor&quot; to widen the Gershgorin intervals.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

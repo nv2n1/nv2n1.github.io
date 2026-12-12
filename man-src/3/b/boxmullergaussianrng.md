@@ -23,6 +23,6 @@ description: "QuantLib::BoxMullerGaussianRng – Gaussian random number generato
 <p> It uses the well-known Box-Muller transformation to return a normal distributed Gaussian deviate with average 0.0 and standard deviation of 1.0, from a uniform deviate in (0,1) supplied by RNG. </p>
 <p> Class RNG must implement the following interface: </p>
 <pre> RNG::sample_type RNG::next() const;</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for QuantLib from the source code.</p>

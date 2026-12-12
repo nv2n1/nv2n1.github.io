@@ -14,8 +14,7 @@ description: "docker-network-create – Create a network"
 <h2>DESCRIPTION</h2>
 <p> Creates a new network. The DRIVER accepts bridge or overlay which are the built-in network drivers. If you have installed a third party or your own custom network driver you can specify that DRIVER here also. If you don&#8217;t specify the &#8211;driver option, the command automatically creates a bridge network for you. When you install Docker Engine it creates a bridge network automatically. This network corresponds to the docker0 bridge that Engine has traditionally relied on. When you launch a new container with docker run it automatically connects to this bridge network. You cannot remove this default bridge network but you can create new ones using the network create command. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network create -d bridge my-bridge-network
 </pre>
@@ -46,8 +45,7 @@ $ docker network create -d bridge my-bridge-network
 <p> It is also a good idea, though not required, that you install Docker Swarm on to manage the cluster that makes up your network. Swarm provides sophisticated discovery and server management that can assist your implementation. </p>
 <p> Once you have prepared the overlay network prerequisites you simply choose a Docker host in the cluster and issue the following to create the network: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network create -d overlay my-multihost-network
 </pre>
@@ -56,8 +54,7 @@ $ docker network create -d overlay my-multihost-network
 <h2>Connect containers</h2>
 <p> When you start a container use the &#8211;network flag to connect it to a network. This adds the busybox container to the mynet network. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker run -itd --network=mynet busybox
 </pre>
@@ -68,24 +65,21 @@ $ docker run -itd --network=mynet busybox
 <h2>Specifying advanced options</h2>
 <p> When you create a network, Engine creates a non-overlapping subnetwork for the network by default. This subnetwork is not a subdivision of an existing network. It is purely for ip-addressing purposes. You can override this default and specify subnetwork values directly using the &#8211;subnet option. On a bridge network you can only create a single subnet: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network create -d bridge --subnet=192.168.0.0/16 br0
 </pre>
 </dd></dl>
 <p> Additionally, you also specify the &#8211;gateway &#8211;ip-range and &#8211;aux-address options. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ docker network create-- driver = bridge-- subnet = 172.28.0.0 / 16 --ip - range = 172.28.5.0 / 24 --gateway = 172.28.5.254 br0
 </code></pre>
 </dd></dl>
 <p> If you omit the &#8211;gateway flag the Engine selects one for you from inside a preferred pool. For overlay networks and for network driver plugins that support it you can create multiple subnetworks. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p>$ docker network create &#8211; d overlay&#8211; subnet = 192.168.0.0 / 16 &#8211;subnet = 192.170.0.0 / 16 &#8211;gateway = 192.168.0.100 \<br/>
   &#8211;gateway = 192.170.0.100 &#8211;ip &#8211; range = 192.168.1.0 / 24 &#8211;aux &#8211; address = &#8220;my-router=192.168.1.5&#8221; &#8211;aux &#8211; address = &#8220;my-switch=192.168.1.6&#8221; &#8211;aux &#8211; address = &#8220;my-printer=192.170.1.5&#8221; &#8211;aux &#8211; address = &#8220;my-nas=192.170.1.6&#8221; my &#8211; multihost &#8211; network
 </dd></dl>
@@ -95,15 +89,13 @@ $ docker network create-- driver = bridge-- subnet = 172.28.0.0 / 16 --ip - rang
 <h3>Network ingress mode</h3>
 <p> You can create the network which will be used to provide the routing-mesh in the swarm cluster. You do so by specifying &#8211;ingress when creating the network. Only one ingress network can be created at the time. The network can be removed only if no services depend on it. Any option available when creating an overlay network is also available when creating the ingress network, besides the &#8211;attachable option. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p>$ docker network create &#8211; d overlay&#8211; subnet = 10.11.0.0 / 16 &#8211;ingress&#8211; opt com.docker.network.mtu = 9216 &#8211;opt encrypted = true my &#8211; ingress &#8211; network
 </dd></dl>
 <h3>Run services on predefined networks</h3>
 <p> You can create services on the predefined docker networks bridge and host. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker service create --name my-service \
   --network host \
@@ -114,8 +106,7 @@ $ docker service create --name my-service \
 <h3>Swarm networks with local scope drivers</h3>
 <p> You can create a swarm network with local scope network drivers. You do so by promoting the network scope to swarm during the creation of the network. You will then be able to use this network when creating services. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network create -d bridge \
   --scope swarm \
@@ -125,29 +116,28 @@ $ docker network create -d bridge \
 </dd></dl>
 <p> For network drivers which provide connectivity across hosts (ex. macvlan), if node specific configurations are needed in order to plumb the network on each host, you will supply that configuration via a configuration only network. When you create the swarm scoped network, you will then specify the name of the network which contains the configuration. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 node1$ docker network create-- config - only-- subnet 192.168.100.0 / 24 --gateway 192.168.100.115 mv - config node2$ docker network create-- config - only-- subnet 192.168.200.0 / 24 --gateway 192.168.200.202 mv - config node1$ docker network create - d macvlan-- scope swarm-- config - from mv - config-- attachable swarm - network
 </code></pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;attachable</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Enable manual container attachment</p>
-<p> <code>&#8211;aux-address</code>=map[] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Auxiliary IPv4 or IPv6 addresses used by Network driver</p>
-<p> <code>&#8211;config-from</code>=&quot;&quot; <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>The network from which to copy the configuration</p>
-<p> <code>&#8211;config-only</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Create a configuration only network</p>
-<p> <code>-d</code>, <code>&#8211;driver</code>=&quot;bridge&quot; <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Driver to manage the Network</p>
-<p> <code>&#8211;gateway</code>=[] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>IPv4 or IPv6 Gateway for the master subnet</p>
-<p> <code>-h</code>, <code>&#8211;help</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>help for create</p>
-<p> <code>&#8211;ingress</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Create swarm routing-mesh network</p>
-<p> <code>&#8211;internal</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Restrict external access to the network</p>
-<p> <code>&#8211;ip-range</code>=[] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Allocate container ip from a sub-range</p>
-<p> <code>&#8211;ipam-driver</code>=&quot;default&quot; <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>IP Address Management Driver</p>
-<p> <code>&#8211;ipam-opt</code>=map[] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Set IPAM driver specific options</p>
-<p> <code>&#8211;ipv6</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Enable IPv6 networking</p>
-<p> <code>&#8211;label</code>= <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Set metadata on a network</p>
-<p> <code>-o</code>, <code>&#8211;opt</code>=map[] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Set driver specific options</p>
-<p> <code>&#8211;scope</code>=&quot;&quot; <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Control the network&#8217;s scope</p>
-<p> <code>&#8211;subnet</code>=[] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Subnet in CIDR format that represents a network segment</p>
+<p> <code>--attachable</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Enable manual container attachment</p>
+<p> <code>--aux-address</code>=map[] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Auxiliary IPv4 or IPv6 addresses used by Network driver</p>
+<p> <code>--config-from</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>The network from which to copy the configuration</p>
+<p> <code>--config-only</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Create a configuration only network</p>
+<p> <code>-d</code>, <code>--driver</code>=&quot;bridge&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Driver to manage the Network</p>
+<p> <code>--gateway</code>=[] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>IPv4 or IPv6 Gateway for the master subnet</p>
+<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for create</p>
+<p> <code>--ingress</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Create swarm routing-mesh network</p>
+<p> <code>--internal</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Restrict external access to the network</p>
+<p> <code>--ip-range</code>=[] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Allocate container ip from a sub-range</p>
+<p> <code>--ipam-driver</code>=&quot;default&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>IP Address Management Driver</p>
+<p> <code>--ipam-opt</code>=map[] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Set IPAM driver specific options</p>
+<p> <code>--ipv6</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Enable IPv6 networking</p>
+<p> <code>--label</code>= <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Set metadata on a network</p>
+<p> <code>-o</code>, <code>--opt</code>=map[] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Set driver specific options</p>
+<p> <code>--scope</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Control the network&#8217;s scope</p>
+<p> <code>--subnet</code>=[] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Subnet in CIDR format that represents a network segment</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker-network/">docker-network</a>(1)</code> </p>

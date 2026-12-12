@@ -5,6 +5,7 @@ name: "cb_s"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-cb_s/"
+description: "cb_s(3) Linux manual page"
 ---
 
 cb_s - 

@@ -42,8 +42,7 @@ description: "cckd – Hercules Compressed CKD DASD image file"
 <h2>See Also</h2>
 <dl>
 <dt><code><a rel="nofollow" href="http://www.hercules-390.org/">http://www.hercules-390.org/</a></code> the Hercules emulator homepage.</dt>
-<dd>
-</dd><dt><code><a rel="nofollow" href="http://www.hercules-390.org/cckddasd.html">http://www.hercules-390.org/cckddasd.html</a></code> which describes</dt>
+<dt><code><a rel="nofollow" href="http://www.hercules-390.org/cckddasd.html">http://www.hercules-390.org/cckddasd.html</a></code> which describes</dt>
 <dd>the Hercules CCKD DASD facility.</dd>
 <dt><code><a rel="nofollow" href="http://www.hercules-390.org/hercconf.html">http://www.hercules-390.org/hercconf.html</a></code> which describes</dt>
 <dd>the Hercules configuration file. </dd>

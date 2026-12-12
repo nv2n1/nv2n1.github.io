@@ -13,8 +13,7 @@ description: "xdr_set_scratch_buffer – Attach a scratch buffer for decoding da
 <h2>Arguments</h2>
 <p><i>xdr</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to xdr_stream struct</dd></dl>
+<dd>pointer to xdr_stream struct</dd></dl>
 <p> <i>buf</i></p>
 <dl>
 <dd>pointer to an empty buffer</dd></dl>

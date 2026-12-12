@@ -82,13 +82,13 @@ description: "axcall – make an AX.25, NET/ROM or Rose connection."
 <h2>FILES</h2>
 <pre>
 /proc/net/nr_nodes
-<br>
+<br/>
 /proc/net/rose_nodes
-<br>
+<br/>
 /etc/ax25/axports
-<br>
+<br/>
 /etc/ax25/nrports
-<br>
+<br/>
 /etc/ax25/rsports
 </pre>
 <h2>SEE ALSO</h2>

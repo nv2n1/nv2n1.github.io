@@ -658,9 +658,9 @@ match_inst &quot;^dks[23]d&quot; disk.dev.total &gt; 20;
 <p></center></p>
 <h2>RULESETS</h2>
 <p> The ruleset clause is used to define a set of rules and actions that are evaluated in order until some action is executed, at which point the remaining rules and actions are skipped until the ruleset is again scheduled for evaluation. The keyword else is used to separate rules. After one or more regular rules (with a predicate and an action), a ruleset may include an optional </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> unknown -&gt; action<br/>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; unknown -&gt; action<br/>
  clause, optionally followed by a </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> otherwise -&gt; action<br/>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; otherwise -&gt; action<br/>
  clause. </p>
 <p> If all of the predicates in the rules evaluate to unknown and an unknown clause has been specified then action associated with the unknown clause will be executed. </p>
 <p> If no rule predicate is true and the unknown action is either not specified or not executed and an otherwise clause has been specified, then the action associated with the otherwise clause will be executed.</p>

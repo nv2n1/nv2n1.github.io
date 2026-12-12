@@ -24,7 +24,7 @@ description: "dlapll.f –"
  and then computes the SVD of the 2-by-2 upper triangular matrix R.
  The smaller singular value of R is returned in SSMIN, which is used
  as the measurement of the linear dependency of the vectors X and Y.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>N</i> </dd>
@@ -49,7 +49,7 @@ description: "dlapll.f –"
 <p><i>SSMIN</i> </p>
 <pre> SSMIN is DOUBLE PRECISION
  The smallest singular value of the N-by-2 matrix A = ( X Y ).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

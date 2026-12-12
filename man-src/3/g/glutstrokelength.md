@@ -14,30 +14,30 @@ description: "glutStrokeLength – Returns model space width of a string in a gi
 <p>In openglut.h Ft float Fn glutStrokeLength void *fontID const unsigned char *string</p>
 <h2>Parameters</h2>
 <p>Bf Em<br/>
-&nbsp;<wbr>fontID Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>A GLUT stroked font identifier. </p>
+&nbsp;fontID Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;A GLUT stroked font identifier. </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>string Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>A C-style&nbsp;<wbr>(NUL-terminated)&nbsp;<wbr>string.</p>
+&nbsp;string Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;A C-style&nbsp;(NUL-terminated)&nbsp;string.</p>
 <h2>Description</h2>
 <p>This function reports the sum of the widths of the characters in a Bf Sy<br/>
-&nbsp;<wbr>string, Ef<br/>
-&nbsp;<wbr>using the font metrics of a given Bf Sy<br/>
-&nbsp;<wbr>font. Ef<br/>
-&nbsp;<wbr> </p>
+&nbsp;string, Ef<br/>
+&nbsp;using the font metrics of a given Bf Sy<br/>
+&nbsp;font. Ef<br/>
+&nbsp; </p>
 <p> Like glutStrokeString(), glutStrokeLength() respects newlines in the input. </p>
 <p> Returns 0 if:<br/>
-&nbsp;<wbr>&#8211; The&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>fontID Ef<br/>
-&nbsp;<wbr>is out of range.<br/>
-&nbsp;<wbr>&#8211; The&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>string Ef<br/>
-&nbsp;<wbr>is&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>NULL. Ef<br/>
-&nbsp;<wbr><br/>
-&nbsp;<wbr>&#8211; All characters in the&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>string Ef<br/>
-&nbsp;<wbr>are zero-width. </p>
+&nbsp;&#8211; The&nbsp; Bf Sy<br/>
+&nbsp;fontID Ef<br/>
+&nbsp;is out of range.<br/>
+&nbsp;&#8211; The&nbsp; Bf Sy<br/>
+&nbsp;string Ef<br/>
+&nbsp;is&nbsp; Bf Sy<br/>
+&nbsp;NULL. Ef<br/>
+&nbsp;<br/>
+&nbsp;&#8211; All characters in the&nbsp; Bf Sy<br/>
+&nbsp;string Ef<br/>
+&nbsp;are zero-width. </p>
 <h2>Caveats</h2>
 <p>Refer to glutStrokeWidth() for notes on the nature of this function&#8217;s return value, and for comparisons to old GLUT and freeglut. </p>
 <h2>See Also</h2>

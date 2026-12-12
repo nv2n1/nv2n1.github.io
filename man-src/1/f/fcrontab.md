@@ -24,8 +24,7 @@ description: "fcrontab – manipulate per-user fcrontab files"
 <dt><code>-u </code><i>user</i></dt>
 <dd> Specify the user whose <code>fcrontab</code> will be managed, or &quot;systab&quot; for the system fcrontab. Should only be used by root. If not given, the <code>fcrontab</code> file of the user invoking <code>fcrontab</code> will be handled. It may be useful since the <code>su</code>(8) command may confuse <code>fcrontab</code>. </dd>
 <dl>
-<dt>
-</dt><dd> <code>Note:</code> the &#8216;<i>user</i>&#8216; in the synopsys is equivalent to a &#8216;<code>-u</code> <i>user</i>&#8216;.</dd></dl>
+<dd> <code>Note:</code> the &#8216;<i>user</i>&#8216; in the synopsys is equivalent to a &#8216;<code>-u</code> <i>user</i>&#8216;.</dd></dl>
 <dt><code>-l</code></dt>
 <dd> List user&#8217;s current <code>fcrontab</code> to standard output.</dd>
 <dt><code>-e</code></dt>

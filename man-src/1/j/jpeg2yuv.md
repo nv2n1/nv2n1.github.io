@@ -37,11 +37,11 @@ description: "jpeg2yuv – Convert jpeg images to the yuv format."
 <dd> Specifies the number of frames to process. (default: all = -1)</dd>
 <dt><code>-j</code><i> {1}%{2}d{3}</i></dt>
 <dd> Read JPEG frames with the name components as follows:<br/>
-&nbsp;<wbr>{1}&nbsp;<wbr>JPEG filename prefix&nbsp;<wbr>(e g: picture_&nbsp;<wbr>)<br/>
-&nbsp;<wbr>{2}&nbsp;<wbr>Counting placeholder&nbsp;<wbr>(like in C, printf, eg 06&nbsp;<wbr>))<br/>
-&nbsp;<wbr>{3}&nbsp;<wbr>File extension. Something like this: .jpg A correct description of the files could look like this: picture_%06d.jpg </dd>
+&nbsp;{1}&nbsp;JPEG filename prefix&nbsp;(e g: picture_&nbsp;)<br/>
+&nbsp;{2}&nbsp;Counting placeholder&nbsp;(like in C, printf, eg 06&nbsp;))<br/>
+&nbsp;{3}&nbsp;File extension. Something like this: .jpg A correct description of the files could look like this: picture_%06d.jpg </dd>
 <p> If this option is omited, the filenames are read from stdin. For example:<br/>
-&nbsp;<wbr>$ls&nbsp;<wbr>*jpg | jpeg2yuv -f 25 -I p&nbsp;<wbr>&gt;&nbsp;<wbr>result.yuv</p>
+&nbsp;$ls&nbsp;*jpg | jpeg2yuv -f 25 -I p&nbsp;&gt;&nbsp;result.yuv</p>
 <dt><code>-R</code><i> 1 or 0</i></dt>
 <dd> rescale YUV color values from 0-255 to 16-235 (default: 1)</dd>
 <dt><code>-v</code><i> num</i></dt>
@@ -52,7 +52,7 @@ description: "jpeg2yuv – Convert jpeg images to the yuv format."
 <h2>AUTHOR</h2>
 <p> This man page was written by Bernhard Praschinger.<br/>
  If you have questions, remarks, problems or you just want to contact the developers, the main mailing list for the MJPEG-tools is:<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>mjpeg-users [at] lists.sourceforge.net</i> </p>
+&nbsp;&nbsp;<i>mjpeg-users [at] lists.sourceforge.net</i> </p>
 <dl>
 <dt>For more info, see our website at</dt>
 <dd> <i><a rel="nofollow" href="http://mjpeg.sourceforge.net">http://mjpeg.sourceforge.net</a></i> </dd>

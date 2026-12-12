@@ -46,7 +46,7 @@ ZCPOSV computes the solution to system of linear equations A * X = B for PO matr
  o EPS is the machine epsilon returned by DLAMCH('Epsilon')
  The value ITERMAX and BWDMAX are fixed to 30 and 1.0D+00
  respectively.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -124,7 +124,7 @@ ZCPOSV computes the solution to system of linear equations A * X = B for PO matr
  (COMPLEX*16) A is not positive definite, so the
  factorization could not be completed, and the solution
  has not been computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -26,81 +26,81 @@ description: "gzip, gunzip, zcat – compress or expand files"
 <p> Compression is always performed, even if the compressed file is slightly larger than the original. The worst case expansion is a few bytes for the gzip file header, plus 5 bytes every 32K block, or an expansion ratio of 0.015% for large files. Note that the actual number of used disk blocks almost never increases. <i>gzip</i> preserves the mode, ownership and timestamps of files when compressing or decompressing.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a &#8211;ascii</code></dt>
+<dt><code>-a --ascii</code></dt>
 <dd> Ascii text mode: convert end-of-lines using local conventions. This option is supported only on some non-Unix systems. For MSDOS, CR LF is converted to LF when compressing, and LF is converted to CR LF when decompressing.</dd>
-<dt><code>-c &#8211;stdout &#8211;to-stdout</code></dt>
+<dt><code>-c --stdout --to-stdout</code></dt>
 <dd> Write output on standard output; keep original files unchanged. If there are several input files, the output consists of a sequence of independently compressed members. To obtain better compression, concatenate all input files before compressing them.</dd>
-<dt><code>-d &#8211;decompress &#8211;uncompress</code></dt>
+<dt><code>-d --decompress --uncompress</code></dt>
 <dd> Decompress.</dd>
-<dt><code>-f &#8211;force</code></dt>
+<dt><code>-f --force</code></dt>
 <dd> Force compression or decompression even if the file has multiple links or the corresponding file already exists, or if the compressed data is read from or written to a terminal. If the input data is not in a format recognized by <i>gzip</i>, and if the option &#8211;stdout is also given, copy the input data without change to the standard output: let <i>zcat</i> behave as <i>cat</i>. If <code>-f</code> is not given, and when not running in the background, <i>gzip</i> prompts to verify whether an existing file should be overwritten.</dd>
-<dt><code>-h &#8211;help</code></dt>
+<dt><code>-h --help</code></dt>
 <dd> Display a help screen and quit.</dd>
-<dt><code>-k &#8211;keep</code></dt>
+<dt><code>-k --keep</code></dt>
 <dd> Keep (don&#8217;t delete) input files during compression or decompression.</dd>
-<dt><code>-l &#8211;list</code></dt>
+<dt><code>-l --list</code></dt>
 <dd> For each compressed file, list the following fields: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compressed size: size of the compressed file<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uncompressed size: size of the uncompressed file<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ratio: compression ratio&nbsp;(0.0%&nbsp;if unknown)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uncompressed_name: name of the uncompressed file </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;compressed size: size of the compressed file<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uncompressed size: size of the uncompressed file<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;ratio: compression ratio&nbsp;(0.0%&nbsp;if unknown)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uncompressed_name: name of the uncompressed file </p>
 <p> The uncompressed size is given as -1 for files not in gzip format, such as compressed .Z files. To get the uncompressed size for such a file, you can use: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;zcat file.Z | wc -c </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;zcat file.Z | wc -c </p>
 <p> In combination with the &#8211;verbose option, the following fields are also displayed: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;method: compression method<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;crc: the 32-bit CRC of the uncompressed data<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;date&nbsp;&amp;&nbsp;time: timestamp for the uncompressed file </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;method: compression method<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;crc: the 32-bit CRC of the uncompressed data<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;date&nbsp;&amp;&nbsp;time: timestamp for the uncompressed file </p>
 <p> The compression methods currently supported are deflate, compress, lzh (SCO compress -H) and pack. The crc is given as ffffffff for a file not in gzip format. </p>
 <p> With &#8211;name, the uncompressed name, date and time are those stored within the compress file if present. </p>
 <p> With &#8211;verbose, the size totals and compression ratio for all files is also displayed, unless some sizes are unknown. With &#8211;quiet, the title and totals lines are not displayed.</p>
-<dt><code>-L &#8211;license</code></dt>
+<dt><code>-L --license</code></dt>
 <dd> Display the <i>gzip</i> license and quit.</dd>
-<dt><code>-n &#8211;no-name</code></dt>
+<dt><code>-n --no-name</code></dt>
 <dd> When compressing, do not save the original file name and timestamp by default. (The original name is always saved if the name had to be truncated.) When decompressing, do not restore the original file name if present (remove only the <i>gzip</i> suffix from the compressed file name) and do not restore the original timestamp if present (copy it from the compressed file). This option is the default when decompressing.</dd>
-<dt><code>-N &#8211;name</code></dt>
+<dt><code>-N --name</code></dt>
 <dd> When compressing, always save the original file name and timestamp; this is the default. When decompressing, restore the original file name and timestamp if present. This option is useful on systems which have a limit on file name length or when the timestamp has been lost after a file transfer.</dd>
-<dt><code>-q &#8211;quiet</code></dt>
+<dt><code>-q --quiet</code></dt>
 <dd> Suppress all warnings.</dd>
-<dt><code>-r &#8211;recursive</code></dt>
+<dt><code>-r --recursive</code></dt>
 <dd> Travel the directory structure recursively. If any of the file names specified on the command line are directories, <i>gzip</i> will descend into the directory and compress all the files it finds there (or decompress them in the case of <i>gunzip</i> ).</dd>
-<dt><code>-S .suf &#8211;suffix .suf</code></dt>
+<dt><code>-S .suf --suffix .suf</code></dt>
 <dd> When compressing, use suffix .suf instead of .gz. Any non-empty suffix can be given, but suffixes other than .z and .gz should be avoided to avoid confusion when files are transferred to other systems. </dd>
 <p> When decompressing, add .suf to the beginning of the list of suffixes to try, when deriving an output file name from an input file name.</p>
-<dt><code>&#8211;synchronous</code></dt>
+<dt><code>--synchronous</code></dt>
 <dd> Use synchronous output. With this option, <i>gzip</i> is less likely to lose data during a system crash, but it can be considerably slower.</dd>
-<dt><code>-t &#8211;test</code></dt>
+<dt><code>-t --test</code></dt>
 <dd> Test. Check the compressed file integrity.</dd>
-<dt><code>-v &#8211;verbose</code></dt>
+<dt><code>-v --verbose</code></dt>
 <dd> Verbose. Display the name and percentage reduction for each file compressed or decompressed.</dd>
-<dt><code>-V &#8211;version</code></dt>
+<dt><code>-V --version</code></dt>
 <dd> Version. Display the version number and compilation options then quit.</dd>
-<dt><code>-# &#8211;fast &#8211;best</code></dt>
-<dd> Regulate the speed of compression using the specified digit <i>#</i>, where <code>-1</code> or <code>&#8211;fast</code> indicates the fastest compression method (less compression) and <code>-9</code> or <code>&#8211;best</code> indicates the slowest compression method (best compression). The default compression level is <code>-6</code> (that is, biased towards high compression at expense of speed).</dd>
-<dt><code>&#8211;rsyncable</code></dt>
+<dt><code>-# --fast --best</code></dt>
+<dd> Regulate the speed of compression using the specified digit <i>#</i>, where <code>-1</code> or <code>--fast</code> indicates the fastest compression method (less compression) and <code>-9</code> or <code>--best</code> indicates the slowest compression method (best compression). The default compression level is <code>-6</code> (that is, biased towards high compression at expense of speed).</dd>
+<dt><code>--rsyncable</code></dt>
 <dd> When you synchronize a compressed file between two computers, this option allows rsync to transfer only files that were changed in the archive instead of the entire archive. Normally, after a change is made to any file in the archive, the compression algorithm can generate a new version of the archive that does not match the previous version of the archive. In this case, rsync transfers the entire new version of the archive to the remote computer. With this option, rsync can transfer only the changed files as well as a small amount of metadata that is required to update the archive structure in the area that was changed.</dd></dl>
 <h2>ADVANCED USAGE</h2>
 <p> Multiple compressed files can be concatenated. In this case, <i>gunzip</i> will extract all members at once. For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gzip -c file1&nbsp;<wbr>&nbsp;&gt;&nbsp;foo.gz<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gzip -c file2&nbsp;&gt;&gt;&nbsp;foo.gz </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gzip -c file1&nbsp;&nbsp;&gt;&nbsp;foo.gz<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gzip -c file2&nbsp;&gt;&gt;&nbsp;foo.gz </p>
 <p> Then </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gunzip -c foo </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gunzip -c foo </p>
 <p> is equivalent to </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cat file1 file2 </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cat file1 file2 </p>
 <p> In case of damage to one member of a .gz file, other members can still be recovered (if the damaged member is removed). However, you can get better compression by compressing all members at once: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cat file1 file2 | gzip&nbsp;&gt;&nbsp;foo.gz </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cat file1 file2 | gzip&nbsp;&gt;&nbsp;foo.gz </p>
 <p> compresses better than </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gzip -c file1 file2&nbsp;&gt;&nbsp;foo.gz </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gzip -c file1 file2&nbsp;&gt;&nbsp;foo.gz </p>
 <p> If you want to recompress concatenated files to get better compression, do: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gzip -cd old.gz | gzip&nbsp;&gt;&nbsp;new.gz </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gzip -cd old.gz | gzip&nbsp;&gt;&nbsp;new.gz </p>
 <p> If a compressed file consists of several members, the uncompressed size and CRC reported by the &#8211;list option applies to the last member only. If you need the uncompressed size for all members, you can use: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gzip -cd file.gz | wc -c </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gzip -cd file.gz | wc -c </p>
 <p> If you wish to create a single archive file with multiple members so that members can later be extracted independently, use an archiver such as tar or zip. GNU tar supports the -z option to invoke gzip transparently. gzip is designed as a complement to tar, not as a replacement.</p>
 <h2>ENVIRONMENT</h2>
 <p> The obsolescent environment variable <code>GZIP</code> can hold a set of default options for <i>gzip</i>. These options are interpreted first and can be overwritten by explicit command line parameters. As this can cause problems when using scripts, this feature is supported only for options that are reasonably likely to not cause too much harm, and <i>gzip</i> warns if it is used. This feature will be removed in a future release of <i>gzip</i>. </p>
 <p> You can use an alias or script instead. For example, if <i>gzip</i> is in the directory <code>/usr/bin</code> you can prepend <code>$HOME/bin</code> to your <code>PATH</code> and create an executable script <code>$HOME/bin/gzip</code> containing the following: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;#!&nbsp;/bin/sh<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;export PATH=/usr/bin<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exec gzip -9&nbsp;&quot;$@&quot;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#!&nbsp;/bin/sh<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;export PATH=/usr/bin<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exec gzip -9&nbsp;&quot;$@&quot;</p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-znew/">znew</a>(1), <a href="/docs/linux/man/1-zcmp/">zcmp</a>(1), <a href="/docs/linux/man/1-zmore/">zmore</a>(1), <a href="/docs/linux/man/1-zforce/">zforce</a>(1), <a href="/docs/linux/man/1-gzexe/">gzexe</a>(1), <a href="/docs/linux/man/1-zip/">zip</a>(1), <a href="/docs/linux/man/1-unzip/">unzip</a>(1), <a href="/docs/linux/man/1-compress/">compress</a>(1) </p>
 <p> The <i>gzip</i> file format is specified in P. Deutsch, GZIP file format specification version 4.3, <code>&lt;<a rel="nofollow" href="https://www.ietf.org/rfc/rfc1952.txt">https://www.ietf.org/rfc/rfc1952.txt</a>&gt;</code>, Internet RFC 1952 (May 1996). The <i>zip</i> deflation format is specified in P. Deutsch, DEFLATE Compressed Data Format Specification version 1.3, <code>&lt;<a rel="nofollow" href="https://www.ietf.org/rfc/rfc1951.txt">https://www.ietf.org/rfc/rfc1951.txt</a>&gt;</code>, Internet RFC 1951 (May 1996).</p>
@@ -113,7 +113,7 @@ description: "gzip, gunzip, zcat – compress or expand files"
 <dd> The file specified to <i>gunzip</i> has not been compressed.</dd>
 <dt><i>file</i>: Corrupt input. Use zcat to recover some data.</dt>
 <dd> The compressed file has been damaged. The data up to the point of failure can be recovered using </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;zcat&nbsp;<i>file</i>&nbsp;&gt;&nbsp;recover</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;zcat&nbsp;<i>file</i>&nbsp;&gt;&nbsp;recover</p>
 <dt><i>file</i>: compressed with <i>xx</i> bits, can only handle <i>yy</i> bits</dt>
 <dd> <i>File</i> was compressed (using LZW) by a program that could deal with more <i>bits</i> than the decompress code on this machine. Recompress the file with gzip, which compresses better and uses less memory.</dd>
 <dt><i>file</i>: already has .gz suffix &#8212; unchanged</dt>
@@ -132,7 +132,7 @@ description: "gzip, gunzip, zcat – compress or expand files"
 <p> When writing compressed data to a tape, it is generally necessary to pad the output with zeroes up to a block boundary. When the data is read and the whole block is passed to <i>gunzip</i> for decompression, <i>gunzip</i> detects that there is extra trailing garbage after the compressed data and emits a warning by default. You can use the &#8211;quiet option to suppress the warning.</p>
 <h2>BUGS</h2>
 <p> The gzip format represents the input size modulo 2^32, so the &#8211;list option reports incorrect uncompressed sizes and compression ratios for uncompressed files 4 GB and larger. To work around this problem, you can use the following command to discover a large uncompressed file&#8217;s true size: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;zcat file.gz | wc -c </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;zcat file.gz | wc -c </p>
 <p> The &#8211;list option reports sizes as -1 and crc as ffffffff if the compressed file is on a non seekable media. </p>
 <p> In some rare cases, the &#8211;best option gives worse compression than the default compression level (-6). On some highly redundant files, <i>compress</i> compresses better than <i>gzip</i>.</p>
 <h2>COPYRIGHT NOTICE</h2>

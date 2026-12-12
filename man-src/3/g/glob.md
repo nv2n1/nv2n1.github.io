@@ -22,9 +22,9 @@ void globfree(glob_t *pglob);
 <p> The <code>globfree</code>() function frees the dynamically allocated storage from an earlier call to <code>glob</code>(). </p>
 <p> The results of a <code>glob</code>() call are stored in the structure pointed to by <i>pglob</i>. This structure is of type <i>glob_t</i> (declared in <i>&lt;glob.h&gt;</i>) and includes the following elements defined by POSIX.2 (more may be present as an extension): </p>
 <p> typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;gl_pathc;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Count of paths matched so far&nbsp;<wbr>&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;**gl_pathv;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;List of matched pathnames.&nbsp;<wbr>&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;gl_offs;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Slots to reserve in&nbsp;<i>gl_pathv</i>.&nbsp;<wbr>&nbsp;*/ } glob_t; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;size_t&nbsp;&nbsp;&nbsp;gl_pathc;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Count of paths matched so far&nbsp;&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;**gl_pathv;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;List of matched pathnames.&nbsp;&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;size_t&nbsp;&nbsp;&nbsp;gl_offs;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Slots to reserve in&nbsp;<i>gl_pathv</i>.&nbsp;&nbsp;*/ } glob_t; </p>
 <p> Results are stored in dynamically allocated storage. </p>
 <p> The argument <i>flags</i> is made up of the bitwise OR of zero or more the following symbolic constants, which modify the behavior of <code>glob</code>():</p>
 <dl>

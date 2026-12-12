@@ -14,17 +14,17 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <p> <code>mpirun</code> [ options ] <code>&lt;program&gt;</code> [ &lt;args&gt; ] </p>
 <p> Multiple Instruction Multiple Data (MIMD) Model: </p>
 <p> <code>mpirun</code> [ global_options ]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[&nbsp;local_options1&nbsp;] <code>&lt;program1&gt;</code> [ &lt;args1&gt; ] :<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[&nbsp;local_options2&nbsp;] <code>&lt;program2&gt;</code> [ &lt;args2&gt; ] :<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8230; :<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[&nbsp;local_optionsN&nbsp;] <code>&lt;programN&gt;</code> [ &lt;argsN&gt; ] </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;local_options1&nbsp;] <code>&lt;program1&gt;</code> [ &lt;args1&gt; ] :<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;local_options2&nbsp;] <code>&lt;program2&gt;</code> [ &lt;args2&gt; ] :<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8230; :<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;local_optionsN&nbsp;] <code>&lt;programN&gt;</code> [ &lt;argsN&gt; ] </p>
 <p> Note that in both models, invoking <i>mpirun</i> via an absolute path name is equivalent to specifying the <i>&#8211;prefix</i> option with a <i>&lt;dir&gt;</i> value equivalent to the directory where <i>mpirun</i> resides, minus its last subdirectory. For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>%</code>&nbsp;/usr/local/bin/mpirun &#8230; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>%</code>&nbsp;/usr/local/bin/mpirun &#8230; </p>
 <p> is equivalent to </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>%</code>&nbsp;mpirun &#8211;prefix&nbsp;/usr/local </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>%</code>&nbsp;mpirun &#8211;prefix&nbsp;/usr/local </p>
 <h2>Quick Summary</h2>
 <p>If you are simply looking for how to run an MPI application, you probably want to use a command line of the following form: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>%</code>&nbsp;mpirun&nbsp;[&nbsp;-np X&nbsp;]&nbsp;[&nbsp;&#8211;hostfile&nbsp;&lt;filename&gt;&nbsp;]&nbsp;<wbr>&nbsp;&lt;program&gt; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>%</code>&nbsp;mpirun&nbsp;[&nbsp;-np X&nbsp;]&nbsp;[&nbsp;&#8211;hostfile&nbsp;&lt;filename&gt;&nbsp;]&nbsp;&nbsp;&lt;program&gt; </p>
 <p> This will run X copies of <i>&lt;program&gt;</i> in your current run-time environment (if running under a supported resource manager, Open MPI&#8217;s <i>mpirun</i> will usually automatically use the corresponding resource manager process starter, as opposed to, for example, <i>rsh</i> or <i>ssh</i>, which require the use of a hostfile, or will default to running all X copies on the localhost), scheduling (by default) in a round-robin fashion by CPU slot. See the rest of this page for more details. </p>
 <p> Please note that mpirun automatically binds processes as of the start of the v1.8 series. Three binding patterns are used in the absence of any further directives:</p>
 <dl COMPACT>
@@ -92,14 +92,14 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <dd>On each node, launch one process &#8212; equivalent to <i>-npernode</i> 1. (deprecated in favor of &#8211;map-by ppr:1:node)</dd></dl>
 <p> To map processes:</p>
 <dl COMPACT>
-<dt><code>&#8211;map-by </code>&lt;foo&gt;</dt>
+<dt><code>--map-by </code>&lt;foo&gt;</dt>
 <dd>Map to the specified object, defaults to <i>socket</i>. Supported options include slot, hwthread, core, L1cache, L2cache, L3cache, socket, numa, board, node, sequential, distance, and ppr. Any object can include modifiers by adding a : and any combination of PE=n (bind n processing elements to each proc), SPAN (load balance the processes across the allocation), OVERSUBSCRIBE (allow more processes on a node than processing elements), and NOOVERSUBSCRIBE. This includes PPR, where the pattern would be terminated by another colon to separate it from the modifiers.</dd>
 <dt><code>-bycore</code>, &#8211;bycore</dt>
 <dd>Map processes by core (deprecated in favor of &#8211;map-by core)</dd>
 <dt><code>-byslot</code>, &#8211;byslot</dt>
 <dd>Map and rank processes round-robin by slot.</dd>
 <dt><code>-nolocal</code>, &#8211;nolocal</dt>
-<dd>Do not run any copies of the launched application on the same node as orterun is running. This option will override listing the localhost with <code>&#8211;host</code> or any other host-specifying mechanism.</dd>
+<dd>Do not run any copies of the launched application on the same node as orterun is running. This option will override listing the localhost with <code>--host</code> or any other host-specifying mechanism.</dd>
 <dt><code>-nooversubscribe</code>, &#8211;nooversubscribe</dt>
 <dd>Do not oversubscribe any nodes; error (without starting any processes) if the requested number of processes would cause oversubscription. This option implicitly sets &quot;max_slots&quot; equal to the &quot;slots&quot; value for each node. (Enabled by default).</dd>
 <dt><code>-oversubscribe</code>, &#8211;oversubscribe</dt>
@@ -110,11 +110,11 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <dd>Comma-delimited list of processor IDs to which to bind processes [default=NULL]. Processor IDs are interpreted as hwloc logical core IDs. Run the hwloc <i>lstopo(1)</i> command to see a list of available cores and their logical IDs.</dd></dl>
 <p> To order processes&#8217; ranks in MPI_COMM_WORLD:</p>
 <dl COMPACT>
-<dt><code>&#8211;rank-by </code>&lt;foo&gt;</dt>
+<dt><code>--rank-by </code>&lt;foo&gt;</dt>
 <dd>Rank in round-robin fashion according to the specified object, defaults to <i>slot</i>. Supported options include slot, hwthread, core, L1cache, L2cache, L3cache, socket, numa, board, and node.</dd></dl>
 <p> For process binding:</p>
 <dl COMPACT>
-<dt><code>&#8211;bind-to </code>&lt;foo&gt;</dt>
+<dt><code>--bind-to </code>&lt;foo&gt;</dt>
 <dd>Bind processes to the specified object, defaults to <i>core</i>. Supported options include slot, hwthread, core, l1cache, l2cache, l3cache, socket, numa, board, cpu-list, and none.</dd>
 <dt><code>-cpus-per-proc</code>, &#8211;cpus-per-proc &lt;#perproc&gt;</dt>
 <dd>Bind each process to the specified number of cpus. (deprecated in favor of &#8211;map-by &lt;obj&gt;:PE=n)</dd>
@@ -152,13 +152,13 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <dl COMPACT>
 <dt><code>-path</code>, &#8211;path &lt;path&gt;</dt>
 <dd>&lt;path&gt; that will be used when attempting to locate the requested executables. This is used prior to using the local PATH setting.</dd>
-<dt><code>&#8211;prefix </code>&lt;dir&gt;</dt>
+<dt><code>--prefix </code>&lt;dir&gt;</dt>
 <dd>Prefix directory that will be used to set the <i>PATH</i> and <i>LD_LIBRARY_PATH</i> on the remote node before invoking Open MPI or the target process. See the &quot;Remote Execution&quot; section, below.</dd>
-<dt><code>&#8211;noprefix</code></dt>
+<dt><code>--noprefix</code></dt>
 <dd>Disable the automatic &#8211;prefix behavior</dd>
 <dt><code>-s</code>, &#8211;preload-binary</dt>
 <dd>Copy the specified executable(s) to remote machines prior to starting remote processes. The executables will be copied to the Open MPI session directory and will be deleted upon completion of the job.</dd>
-<dt><code>&#8211;preload-files </code>&lt;files&gt;</dt>
+<dt><code>--preload-files </code>&lt;files&gt;</dt>
 <dd>Preload the comma separated list of files to the current working directory of the remote machines where processes will be launched prior to starting those processes.</dd>
 <dt><code>-set-cwd-to-session-dir</code>, &#8211;set-cwd-to-session-dir</dt>
 <dd>Set the working directory of the started processes to their session directory.</dd>
@@ -168,7 +168,7 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <dd>Change to the directory &lt;dir&gt; before the user&#8217;s program executes. See the &quot;Current Working Directory&quot; section for notes on relative paths. <code>Note:</code> If the <i>-wdir</i> option appears both on the command line and in an application context, the context will take precedence over the command line. Thus, if the path to the desired wdir is different on the backend nodes, then it must be specified as an absolute path that is correct for the backend node.</dd>
 <dt><code>-x </code>&lt;env&gt;</dt>
 <dd>Export the specified environment variables to the remote nodes before executing the program. Only one environment variable can be specified per <i>-x</i> option. Existing environment variables can be specified or new variable names specified with corresponding values. For example:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>%</code>&nbsp;mpirun -x DISPLAY -x OFILE=/tmp/out &#8230; </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>%</code>&nbsp;mpirun -x DISPLAY -x OFILE=/tmp/out &#8230; </dd>
 <p> The parser for the <i>-x</i> option is not very sophisticated; it does not even understand quoted values. Users are advised to set variables in the environment, and then use <i>-x</i> to export (not define) them.</dl>
 <p> Setting MCA parameters:</p>
 <dl COMPACT>
@@ -184,19 +184,19 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <dl COMPACT>
 <dt><code>-debug</code>, &#8211;debug</dt>
 <dd>Invoke the user-level debugger indicated by the <i>orte_base_user_debugger</i> MCA parameter.</dd>
-<dt><code>&#8211;get-stack-traces</code></dt>
-<dd>When paired with the <code>&#8211;timeout</code> option, <i>mpirun</i> will obtain and print out stack traces from all launched processes that are still alive when the timeout expires. Note that obtaining stack traces can take a little time and produce a lot of output, especially for large process-count jobs.</dd>
+<dt><code>--get-stack-traces</code></dt>
+<dd>When paired with the <code>--timeout</code> option, <i>mpirun</i> will obtain and print out stack traces from all launched processes that are still alive when the timeout expires. Note that obtaining stack traces can take a little time and produce a lot of output, especially for large process-count jobs.</dd>
 <dt><code>-debugger</code>, &#8211;debugger &lt;args&gt;</dt>
 <dd>Sequence of debuggers to search for when <i>&#8211;debug</i> is used (i.e. a synonym for <i>orte_base_user_debugger</i> MCA parameter).</dd>
-<dt><code>&#8211;timeout </code>&lt;seconds&gt;</dt>
-<dd>The maximum number of seconds that <i>mpirun</i> (also known as <i>mpiexec</i>,<i> oshrun</i>,<i> orterun</i>,<i></i> etc.) will run. After this many seconds, <i>mpirun</i> will abort the launched job and exit with a non-zero exit status. Using <code>&#8211;timeout</code> can be also useful when combined with the <code>&#8211;get-stack-traces</code> option.</dd>
+<dt><code>--timeout </code>&lt;seconds&gt;</dt>
+<dd>The maximum number of seconds that <i>mpirun</i> (also known as <i>mpiexec</i>,<i> oshrun</i>,<i> orterun</i>,<i></i> etc.) will run. After this many seconds, <i>mpirun</i> will abort the launched job and exit with a non-zero exit status. Using <code>--timeout</code> can be also useful when combined with the <code>--get-stack-traces</code> option.</dd>
 <dt><code>-tv</code>, &#8211;tv</dt>
 <dd>Launch processes under the TotalView debugger. Deprecated backwards compatibility flag. Synonym for <i>&#8211;debug</i>.</dd></dl>
 <p> There are also other options:</p>
 <dl COMPACT>
-<dt><code>&#8211;allow-run-as-root</code></dt>
+<dt><code>--allow-run-as-root</code></dt>
 <dd>Allow <i>mpirun</i> to run when executed by the root user (<i>mpirun</i> defaults to aborting when launched as the root user). Be sure to see the <i>Running as root</i> section, below, for more detail.</dd>
-<dt><code>&#8211;app </code>&lt;appfile&gt;</dt>
+<dt><code>--app </code>&lt;appfile&gt;</dt>
 <dd>Provide an appfile, ignoring all other command line options.</dd>
 <dt><code>-cf</code>, &#8211;cartofile &lt;cartofile&gt;</dt>
 <dd>Provide a cartography file.</dd>
@@ -220,7 +220,7 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <dd>Specify the URI of the Open MPI server (or the mpirun to be used as the server), the name of the file (specified as file:filename) that contains that info, or the PID (specified as pid:#) of the mpirun to be used as the server. The Open MPI server is used to support multi-application data exchange via the MPI-2 MPI_Publish_name and MPI_Lookup_name functions.</dd>
 <dt><code>-personality</code>, &#8211;personality &lt;list&gt;</dt>
 <dd>Comma-separated list of programming model, languages, and containers being used (default=&quot;ompi&quot;).</dd>
-<dt><code>&#8211;ppr </code>&lt;list&gt;</dt>
+<dt><code>--ppr </code>&lt;list&gt;</dt>
 <dd>Comma-separated list of number of processes on a given resource type [default: none].</dd>
 <dt><code>-report-child-jobs-separately</code>, &#8211;report-child-jobs-separately</dt>
 <dd>Return the exit status of the primary job only.</dd>
@@ -242,9 +242,9 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <dl COMPACT>
 <dt><code>-d</code>, &#8211;debug-devel</dt>
 <dd>Enable debugging of the OmpiRTE (the run-time layer in Open MPI). This is not generally useful for most users.</dd>
-<dt><code>&#8211;debug-daemons</code></dt>
+<dt><code>--debug-daemons</code></dt>
 <dd>Enable debugging of any OmpiRTE daemons used by this application.</dd>
-<dt><code>&#8211;debug-daemons-file</code></dt>
+<dt><code>--debug-daemons-file</code></dt>
 <dd>Enable debugging of any OmpiRTE daemons used by this application, storing output in files.</dd>
 <dt><code>-display-devel-allocation</code>, &#8211;display-devel-allocation</dt>
 <dd>Display a detailed list of the allocation being used by this job.</dd>
@@ -256,13 +256,13 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <dd>Display the topology as part of the process map just before launch.</dd>
 <dt><code>-launch-agent</code>, &#8211;launch-agent</dt>
 <dd>Name of the executable that is to be used to start processes on the remote nodes. The default is &quot;orted&quot;. This option can be used to test new daemon concepts, or to pass options back to the daemons without having mpirun itself see them. For example, specifying a launch agent of orted -mca odls_base_verbose 5 allows the developer to ask the orted for debugging output without clutter from mpirun itself.</dd>
-<dt><code>&#8211;report-state-on-timeout</code></dt>
-<dd>When paired with the <code>&#8211;timeout</code> command line option, report the run-time subsystem state of each process when the timeout expires.</dd></dl>
+<dt><code>--report-state-on-timeout</code></dt>
+<dd>When paired with the <code>--timeout</code> command line option, report the run-time subsystem state of each process when the timeout expires.</dd></dl>
 <p> There may be other options listed with <i>mpirun &#8211;help</i>.</p>
 <h3>Environment Variables</h3>
 <dl COMPACT>
 <dt><code>MPIEXEC_TIMEOUT</code></dt>
-<dd>Synonym for the <code>&#8211;timeout</code> command line option.</dd></dl>
+<dd>Synonym for the <code>--timeout</code> command line option.</dd></dl>
 <h2>Description</h2>
 <p>One invocation of <i>mpirun</i> starts an MPI application running under Open MPI. If the application is single process multiple data (SPMD), the application can be specified on the <i>mpirun</i> command line. </p>
 <p> If the application is multiple instruction multiple data (MIMD), comprising of multiple programs, the set of programs and argument can be specified in one of two ways: Extended Command Line Arguments, and Application Context. </p>
@@ -275,10 +275,10 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <dt>mpirun -H aa,aa,bb ./a.out</dt>
 <dd>launches two processes on node aa and one on bb.</dd></dl>
 <p> Or, consider the hostfile </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>%</code>&nbsp;cat myhostfile<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;aa slots=2<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;bb slots=2<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;cc slots=2 </p>
+<p>&nbsp;&nbsp;&nbsp;<code>%</code>&nbsp;cat myhostfile<br/>
+&nbsp;&nbsp;&nbsp;aa slots=2<br/>
+&nbsp;&nbsp;&nbsp;bb slots=2<br/>
+&nbsp;&nbsp;&nbsp;cc slots=2 </p>
 <p> Here, we list both the host names (aa, bb, and cc) but also how many &quot;slots&quot; there are for each. Slots indicate how many processes can potentially execute on a node. For best performance, the number of slots may be chosen to be the number of cores on the node or the number of processor sockets. If the hostfile does not provide slots information, Open MPI will attempt to discover the number of cores (or hwthreads, if the use-hwthreads-as-cpus option is set) and set the number of slots to that value. This default behavior also occurs when specifying the <i>-host</i> option with a single hostname. Thus, the command</p>
 <dl COMPACT>
 <dt>mpirun -H aa ./a.out</dt>
@@ -304,10 +304,10 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <dt>mpirun -H aa,bb -pernode ./a.out</dt>
 <dd>is the same as <i>-npernode</i> 1.</dd></dl>
 <p> Another alternative is to specify the number of processes with the <i>-np</i> option. Consider now the hostfile </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>%</code>&nbsp;cat myhostfile<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;aa slots=4<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;bb slots=4<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;cc slots=4 </p>
+<p>&nbsp;&nbsp;&nbsp;<code>%</code>&nbsp;cat myhostfile<br/>
+&nbsp;&nbsp;&nbsp;aa slots=4<br/>
+&nbsp;&nbsp;&nbsp;bb slots=4<br/>
+&nbsp;&nbsp;&nbsp;cc slots=4 </p>
 <p> Now,</p>
 <dl COMPACT>
 <dt>mpirun -hostfile myhostfile -np 6 ./a.out</dt>
@@ -315,10 +315,10 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <h3>Mapping Processes to Nodes: Using Policies</h3>
 <p>The examples above illustrate the default mapping of process processes to nodes. This mapping can also be controlled with various <i>mpirun</i> options that describe mapping policies. </p>
 <p> Consider the same hostfile as above, again with <i>-np</i> 6: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;node aa&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;node bb&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;node cc </p>
-<p>&nbsp;<wbr>&nbsp;mpirun&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0 1 2 3&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;4 5 </p>
-<p>&nbsp;<wbr>&nbsp;mpirun &#8211;map-by node&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0 3&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;1 4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;2 5 </p>
-<p>&nbsp;<wbr>&nbsp;mpirun -nolocal&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0 1 2 3&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;4 5 </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;node aa&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;node bb&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;node cc </p>
+<p>&nbsp;&nbsp;mpirun&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 1 2 3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4 5 </p>
+<p>&nbsp;&nbsp;mpirun &#8211;map-by node&nbsp;&nbsp;&nbsp;&nbsp;0 3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2 5 </p>
+<p>&nbsp;&nbsp;mpirun -nolocal&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 1 2 3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4 5 </p>
 <p> The <i>&#8211;map-by node</i> option will load balance the processes across the available nodes, numbering each process in a round-robin fashion. </p>
 <p> The <i>-nolocal</i> option prevents any processes from being mapped onto the local host (in this case node aa). While <i>mpirun</i> typically consumes few system resources, <i>-nolocal</i> can be helpful for launching very large jobs where <i>mpirun</i> may actually need to use noticeable amounts of memory and/or processing time. </p>
 <p> Just as <i>-np</i> can specify fewer processes than there are slots, it can also oversubscribe the slots. For example, with the same hostfile:</p>
@@ -332,7 +332,7 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <p> Limits to oversubscription can also be specified in the hostfile itself:<br/>
 &nbsp;%&nbsp;cat myhostfile<br/>
 &nbsp;aa slots=4 max_slots=4<br/>
-&nbsp;bb&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;max_slots=4<br/>
+&nbsp;bb&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;max_slots=4<br/>
 &nbsp;cc slots=4 </p>
 <p> The <i>max_slots</i> field specifies such a limit. When it does, the <i>slots</i> value defaults to the limit. Now:</p>
 <dl COMPACT>
@@ -363,10 +363,10 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <p> will launch three processes, one on each of nodes aa, bb, and cc, respectively. The slot counts don&#8217;t matter; one process is launched per line on whatever node is listed on the line. </p>
 <p> Another way to specify arbitrary mappings is with a rankfile, which gives you detailed control over process binding as well. Rankfiles are discussed below. </p>
 <p> The second phase focuses on the <i>ranking</i> of the process within the job&#8217;s MPI_COMM_WORLD. Open MPI separates this from the mapping procedure to allow more flexibility in the relative placement of MPI processes. This is best illustrated by considering the following two cases where we used the —map-by ppr:2:socket option: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;node aa&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;node bb </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rank-by core&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0 1&nbsp;!&nbsp;2 3&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;4 5&nbsp;!&nbsp;6 7 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rank-by socket&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0 2&nbsp;!&nbsp;1 3&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;4 6&nbsp;!&nbsp;5 7 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rank-by socket:span&nbsp;<wbr>&nbsp;<wbr>&nbsp;0 4&nbsp;!&nbsp;1 5&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;2 6&nbsp;!&nbsp;3 7 </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;node aa&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;node bb </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;rank-by core&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 1&nbsp;!&nbsp;2 3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4 5&nbsp;!&nbsp;6 7 </p>
+<p>&nbsp;&nbsp;&nbsp;rank-by socket&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 2&nbsp;!&nbsp;1 3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4 6&nbsp;!&nbsp;5 7 </p>
+<p>&nbsp;&nbsp;&nbsp;rank-by socket:span&nbsp;&nbsp;&nbsp;0 4&nbsp;!&nbsp;1 5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2 6&nbsp;!&nbsp;3 7 </p>
 <p> Ranking by core and by slot provide the identical result &#8211; a simple progression of MPI_COMM_WORLD ranks across each node. Ranking by socket does a round-robin ranking within each node until all processes have been assigned an MCW rank, and then progresses to the next node. Adding the <i>span</i> modifier to the ranking directive causes the ranking algorithm to treat the entire allocation as a single entity &#8211; thus, the MCW ranks are assigned across all sockets before circling back around to the beginning. </p>
 <p> The <i>binding</i> phase actually binds each process to a given set of processors. This can improve performance if the operating system is placing processes suboptimally. For example, it might oversubscribe some multi-core processor sockets, leaving other sockets idle; this can lead processes to contend unnecessarily for common resources. Or, it might spread processes out too widely; this can be suboptimal if application performance is sensitive to interprocess communication costs. Binding can also keep the operating system from migrating processes excessively, regardless of how optimally those processes were placed to begin with. </p>
 <p> The processors to be used for binding can be identified in terms of topological groupings &#8211; e.g., binding to an l3cache will bind each process to all processors within the scope of a single L3 cache within their assigned location. Thus, if a process is assigned by the mapper to a certain socket, then a <i>—bind-to l3cache</i> directive will cause the process to be bound to the processors that share a single L3 cache within that socket. </p>
@@ -394,43 +394,43 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <p> Here, <i>&#8211;report-bindings</i> shows the binding of each process as a mask. In the first case, the processes bind to successive cores as indicated by the masks 0001, 0002, 0004, and 0008. In the second case, processes bind to all cores on successive sockets as indicated by the masks 000f and 00f0. The processes cycle through the processor sockets in a round-robin fashion as many times as are needed. In the third case, the masks show us that 2 cores have been bound per process. In the fourth case, binding is turned off and no bindings are reported. </p>
 <p> Open MPI&#8217;s support for process binding depends on the underlying operating system. Therefore, certain process binding options may not be available on every system. </p>
 <p> Process binding can also be set with MCA parameters. Their usage is less convenient than that of <i>mpirun</i> options. On the other hand, MCA parameters can be set not only on the <i>mpirun</i> command line, but alternatively in a system or user mca-params.conf file or as environment variables, as described in the MCA section below. Some examples include: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mpirun option&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;MCA parameter key&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;value </p>
-<p>&nbsp;<wbr>&nbsp;&#8211;map-by core&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rmaps_base_mapping_policy&nbsp;<wbr>&nbsp;<wbr>&nbsp;core<br/>
-&nbsp;<wbr>&nbsp;&#8211;map-by socket&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rmaps_base_mapping_policy&nbsp;<wbr>&nbsp;<wbr>&nbsp;socket<br/>
-&nbsp;<wbr>&nbsp;&#8211;rank-by core&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rmaps_base_ranking_policy&nbsp;<wbr>&nbsp;<wbr>&nbsp;core<br/>
-&nbsp;<wbr>&nbsp;&#8211;bind-to core&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;hwloc_base_binding_policy&nbsp;<wbr>&nbsp;<wbr>&nbsp;core<br/>
-&nbsp;<wbr>&nbsp;&#8211;bind-to socket&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;hwloc_base_binding_policy&nbsp;<wbr>&nbsp;<wbr>&nbsp;socket<br/>
-&nbsp;<wbr>&nbsp;&#8211;bind-to none&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;hwloc_base_binding_policy&nbsp;<wbr>&nbsp;<wbr>&nbsp;none</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;mpirun option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MCA parameter key&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value </p>
+<p>&nbsp;&nbsp;&#8211;map-by core&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rmaps_base_mapping_policy&nbsp;&nbsp;&nbsp;core<br/>
+&nbsp;&nbsp;&#8211;map-by socket&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rmaps_base_mapping_policy&nbsp;&nbsp;&nbsp;socket<br/>
+&nbsp;&nbsp;&#8211;rank-by core&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rmaps_base_ranking_policy&nbsp;&nbsp;&nbsp;core<br/>
+&nbsp;&nbsp;&#8211;bind-to core&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hwloc_base_binding_policy&nbsp;&nbsp;&nbsp;core<br/>
+&nbsp;&nbsp;&#8211;bind-to socket&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hwloc_base_binding_policy&nbsp;&nbsp;&nbsp;socket<br/>
+&nbsp;&nbsp;&#8211;bind-to none&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hwloc_base_binding_policy&nbsp;&nbsp;&nbsp;none</p>
 <h3>Rankfiles</h3>
 <p>Rankfiles are text files that specify detailed information about how individual processes should be mapped to nodes, and to which processor(s) they should be bound. Each line of a rankfile specifies the location of one process (for MPI jobs, the process&#8217; &quot;rank&quot; refers to its rank in MPI_COMM_WORLD). The general form of each line in the rankfile is: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rank&nbsp;&lt;N&gt;=&lt;hostname&gt;&nbsp;slot=&lt;slot list&gt; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;rank&nbsp;&lt;N&gt;=&lt;hostname&gt;&nbsp;slot=&lt;slot list&gt; </p>
 <p> For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$&nbsp;cat myrankfile<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rank 0=aa slot=1:0-2<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rank 1=bb slot=0:0,1<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rank 2=cc slot=1-2<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$&nbsp;mpirun -H aa,bb,cc,dd -rf myrankfile ./a.out </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;cat myrankfile<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;rank 0=aa slot=1:0-2<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;rank 1=bb slot=0:0,1<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;rank 2=cc slot=1-2<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;mpirun -H aa,bb,cc,dd -rf myrankfile ./a.out </p>
 <p> Means that </p>
-<p>&nbsp;<wbr>&nbsp;Rank 0 runs on node aa, bound to logical socket 1, cores 0-2.<br/>
-&nbsp;<wbr>&nbsp;Rank 1 runs on node bb, bound to logical socket 0, cores 0 and 1.<br/>
-&nbsp;<wbr>&nbsp;Rank 2 runs on node cc, bound to logical cores 1 and 2. </p>
+<p>&nbsp;&nbsp;Rank 0 runs on node aa, bound to logical socket 1, cores 0-2.<br/>
+&nbsp;&nbsp;Rank 1 runs on node bb, bound to logical socket 0, cores 0 and 1.<br/>
+&nbsp;&nbsp;Rank 2 runs on node cc, bound to logical cores 1 and 2. </p>
 <p> Rankfiles can alternatively be used to specify <i>physical</i> processor locations. In this case, the syntax is somewhat different. Sockets are no longer recognized, and the slot number given must be the number of the physical PU as most OS&#8217;s do not assign a unique physical identifier to each core in the node. Thus, a proper physical rankfile looks something like the following: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$&nbsp;cat myphysicalrankfile<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rank 0=aa slot=1<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rank 1=bb slot=8<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rank 2=cc slot=6 </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;cat myphysicalrankfile<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;rank 0=aa slot=1<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;rank 1=bb slot=8<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;rank 2=cc slot=6 </p>
 <p> This means that </p>
-<p>&nbsp;<wbr>&nbsp;Rank 0 will run on node aa, bound to the core that contains physical PU 1<br/>
-&nbsp;<wbr>&nbsp;Rank 1 will run on node bb, bound to the core that contains physical PU 8<br/>
-&nbsp;<wbr>&nbsp;Rank 2 will run on node cc, bound to the core that contains physical PU 6 </p>
+<p>&nbsp;&nbsp;Rank 0 will run on node aa, bound to the core that contains physical PU 1<br/>
+&nbsp;&nbsp;Rank 1 will run on node bb, bound to the core that contains physical PU 8<br/>
+&nbsp;&nbsp;Rank 2 will run on node cc, bound to the core that contains physical PU 6 </p>
 <p> Rankfiles are treated as <i>logical</i> by default, and the MCA parameter rmaps_rank_file_physical must be set to 1 to indicate that the rankfile is to be considered as <i>physical</i>. </p>
 <p> The hostnames listed above are &quot;absolute,&quot; meaning that actual resolveable hostnames are specified. However, hostnames can also be specified as &quot;relative,&quot; meaning that they are specified in relation to an externally-specified list of hostnames (e.g., by mpirun&#8217;s &#8211;host argument, a hostfile, or a job scheduler). </p>
 <p> The &quot;relative&quot; specification is of the form &quot;+n&lt;X&gt;&quot;, where X is an integer specifying the Xth hostname in the set of all available hostnames, indexed from 0. For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$&nbsp;cat myrankfile<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rank 0=+n0 slot=1:0-2<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rank 1=+n1 slot=0:0,1<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rank 2=+n2 slot=1-2<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$&nbsp;mpirun -H aa,bb,cc,dd -rf myrankfile ./a.out </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;cat myrankfile<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;rank 0=+n0 slot=1:0-2<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;rank 1=+n1 slot=0:0,1<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;rank 2=+n2 slot=1-2<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;mpirun -H aa,bb,cc,dd -rf myrankfile ./a.out </p>
 <p> Starting with Open MPI v1.7, all socket/core slot locations are be specified as <i>logical</i> indexes (the Open MPI v1.6 series used <i>physical</i> indexes). You can use tools such as HWLOC&#8217;s &quot;lstopo&quot; to find the logical indexes of socket and cores.</p>
 <h3>Application Context or Executable Program?</h3>
 <p>To distinguish the two different forms, <i>mpirun</i> looks on the command line for <i>&#8211;app</i> option. If it is specified, then the file named on the command line is assumed to be an application context. If it is not specified, then the file is assumed to be an executable program.</p>
@@ -447,7 +447,7 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <p>Open MPI directs UNIX standard input to /dev/null on all processes except the MPI_COMM_WORLD rank 0 process. The MPI_COMM_WORLD rank 0 process inherits standard input from <i>mpirun</i>. <code>Note:</code> The node that invoked <i>mpirun</i> need not be the same as the node where the MPI_COMM_WORLD rank 0 process resides. Open MPI handles the redirection of <i>mpirun</i>&#8216;s standard input to the rank 0 process. </p>
 <p> Open MPI directs UNIX standard output and error from remote nodes to the node that invoked <i>mpirun</i> and prints it on the standard output/error of <i>mpirun</i>. Local processes inherit the standard output/error of <i>mpirun</i> and transfer to it directly. </p>
 <p> Thus it is possible to redirect standard I/O for Open MPI applications by using the typical shell redirection procedure on <i>mpirun</i>. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>%</code>&nbsp;mpirun -np 2 my_app&nbsp;&lt;&nbsp;my_input&nbsp;&gt;&nbsp;my_output </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>%</code>&nbsp;mpirun -np 2 my_app&nbsp;&lt;&nbsp;my_input&nbsp;&gt;&nbsp;my_output </p>
 <p> Note that in this example <i>only</i> the MPI_COMM_WORLD rank 0 process will receive the stream from <i>my_input</i> on stdin. The stdin on all the other nodes will be tied to /dev/null. However, the stdout from all nodes will be collected into the <i>my_output</i> file.</p>
 <h3>Signal Propagation</h3>
 <p>When orterun receives a SIGTERM and SIGINT, it will attempt to kill the entire job by sending all processes in the job a SIGTERM, waiting a small number of seconds, then sending all processes in the job a SIGKILL. </p>
@@ -471,13 +471,13 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <dt>Local libdir:</dt>
 <dd>/local/node/directory/lib64</dd></dl>
 <p> If the following command line is used: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>%</code>&nbsp;mpirun &#8211;prefix&nbsp;/remote/node/directory </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>%</code>&nbsp;mpirun &#8211;prefix&nbsp;/remote/node/directory </p>
 <p> Open MPI will add &quot;/remote/node/directory/bin&quot; to the <i>PATH</i> and &quot;/remote/node/directory/lib64&quot; to the <i>LD_LIBRARY_PATH</i> on the remote node before attempting to execute anything. </p>
 <p> The <i>&#8211;prefix</i> option is not sufficient if the installation paths on the remote node are different than the local node (e.g., if &quot;/lib&quot; is used on the local node, but &quot;/lib64&quot; is used on the remote node), or if the installation paths are something other than a subdirectory under a common prefix. </p>
 <p> Note that executing <i>mpirun</i> via an absolute pathname is equivalent to specifying <i>&#8211;prefix</i> without the last subdirectory in the absolute pathname to <i>mpirun</i>. For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>%</code>&nbsp;/usr/local/bin/mpirun &#8230; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>%</code>&nbsp;/usr/local/bin/mpirun &#8230; </p>
 <p> is equivalent to </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>%</code>&nbsp;mpirun &#8211;prefix&nbsp;/usr/local</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>%</code>&nbsp;mpirun &#8211;prefix&nbsp;/usr/local</p>
 <h3>Exported Environment Variables</h3>
 <p>All environment variables that are named in the form OMPI_* will automatically be exported to new processes on the local and remote nodes. Environmental parameters can also be set/forwarded to the new processes using the MCA parameter <i>mca_base_env_list</i>. The <i>-x</i> option to <i>mpirun</i> has been deprecated, but the syntax of the MCA param follows that prior example. While the syntax of the <i>-x</i> option and MCA param allows the definition of new variables, note that the parser for these options are currently not very sophisticated &#8211; it does not even understand quoted values. Users are advised to set variables in the environment and use the option to export them; not to define them.</p>
 <h3>Setting MCA Parameters</h3>
@@ -490,7 +490,7 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <dd>Tells Open MPI to use the &quot;self&quot; BTL, and to run a single copy of &quot;foo&quot; an allocated node.</dd></dl>
 <p> The <i>-mca</i> switch can be used multiple times to specify different <i>&lt;key&gt;</i> and/or <i>&lt;value&gt;</i> arguments. If the same <i>&lt;key&gt;</i> is specified more than once, the <i>&lt;value&gt;</i>s are concatenated with a comma (&quot;,&quot;) separating them. </p>
 <p> Note that the <i>-mca</i> switch is simply a shortcut for setting environment variables. The same effect may be accomplished by setting corresponding environment variables before running <i>mpirun</i>. The form of the environment variables that Open MPI sets is: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;OMPI_MCA_&lt;key&gt;=&lt;value&gt; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OMPI_MCA_&lt;key&gt;=&lt;value&gt; </p>
 <p> Thus, the <i>-mca</i> switch overrides any previously set environment variables. The <i>-mca</i> settings similarly override MCA parameters set in the $OPAL_PREFIX/etc/openmpi-mca-params.conf or $HOME/.openmpi/mca-params.conf file. </p>
 <p> Unknown <i>&lt;key&gt;</i> arguments are still set as environment variable &#8212; they are not checked (by <i>mpirun</i>) for correctness. Illegal or incorrect <i>&lt;value&gt;</i> arguments may or may not be reported &#8212; it depends on the specific MCA module. </p>
 <p> To find the available component types under the MCA architecture, or to find the available parameters for a specific component, use the <i>ompi_info</i> command. See the <i><a href="/docs/linux/man/1-ompi_info/">ompi_info</a>(1)</i> man page for detailed information on the command.</p>
@@ -527,6 +527,6 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
  Run 4 copies of prog1 using the &quot;tcp&quot;, &quot;sm&quot; and &quot;self&quot; BTLs for the transport of MPI messages, with TCP using only the eth0 interface to communicate. Note that other BTLs have similar if_include MCA parameters.</dd></dl>
 <h2>Return Value</h2>
 <p><i>mpirun</i> returns 0 if all processes started by <i>mpirun</i> exit after calling MPI_FINALIZE. A non-zero value is returned if an internal error occurred in mpirun, or one or more processes exited before calling MPI_FINALIZE. If an internal error occurred in mpirun, the corresponding error code is returned. In the event that one or more processes exit before calling MPI_FINALIZE, the return value of the MPI_COMM_WORLD rank of the process that <i>mpirun</i> first notices died before calling MPI_FINALIZE will be returned. Note that, in general, this will be the first process that died but is not guaranteed to be so. </p>
-<p> If the <code>&#8211;timeout</code> command line option is used and the timeout expires before the job completes (thereby forcing <i>mpirun</i> to kill the job) <i>mpirun</i> will return an exit status equivalent to the value of <code>ETIMEDOUT</code> (which is typically 110 on Linux and OS X systems). </p>
+<p> If the <code>--timeout</code> command line option is used and the timeout expires before the job completes (thereby forcing <i>mpirun</i> to kill the job) <i>mpirun</i> will return an exit status equivalent to the value of <code>ETIMEDOUT</code> (which is typically 110 on Linux and OS X systems). </p>
 <h2>See Also</h2>
 <p>MPI_Init_thread(3)</p>

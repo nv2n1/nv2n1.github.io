@@ -15,15 +15,15 @@ description: "bacula-sd – Bacula's Storage Daemon"
  Bacula&#8217;s Storage Daemon acts as the interface between the Bacula network backup system and a tape drive/autochanger or filesystem where the backups will be stored.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-c&nbsp;<wbr></code><i>file</i></dt>
+<dt><code>-c&nbsp;</code><i>file</i></dt>
 <dd>Specify the configuration file to use.</dd>
-<dt><code>-d&nbsp;<wbr></code><i>nn</i></dt>
+<dt><code>-d&nbsp;</code><i>nn</i></dt>
 <dd>Set debug level to <i>nn</i>.</dd>
 <dt><code>-dt</code></dt>
 <dd>Print timestamp in debug output.</dd>
 <dt><code>-f</code></dt>
 <dd>Run in foreground (for debugging).</dd>
-<dt><code>-g&nbsp;<wbr></code><i>group</i></dt>
+<dt><code>-g&nbsp;</code><i>group</i></dt>
 <dd>Set the group/gid to run as.</dd>
 <dt><code>-p</code></dt>
 <dd>Proceed in spite of I/O errors</dd>
@@ -33,7 +33,7 @@ description: "bacula-sd – Bacula's Storage Daemon"
 <dd>No signals (for debugging).</dd>
 <dt><code>-t</code></dt>
 <dd>Test the configuration file and report errors.</dd>
-<dt><code>-u&nbsp;<wbr></code><i>user</i></dt>
+<dt><code>-u&nbsp;</code><i>user</i></dt>
 <dd>Set the username/uid to run as.</dd>
 <dt><code>-v</code></dt>
 <dd>Set verbose mode.</dd>

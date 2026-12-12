@@ -14,7 +14,7 @@ description: "PAPIF_library_init –"
 <p><code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_library_init(&nbsp;<wbr>C_INT check&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_library_init(&nbsp;C_INT check&nbsp;)</code></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_library_init</code></dd></dl>

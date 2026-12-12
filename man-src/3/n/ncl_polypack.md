@@ -4,6 +4,7 @@ name: "ncl_polypack"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_polypack/"
+description: "Polypack - a set of routines allowing polygons to be manipulated in various ways. Each of the six principal routines is given a \"clip\" polygon, a \"subject\"..."
 ---
 
 Polypack - a set of routines allowing polygons to be manipulated in various ways. Each of the six principal routines is given a &quot;clip&quot; polygon, a &quot;subject&quot; polygon, and a workspace; it operates on the two polygons in some way to create either a derivative polygon or a set of trapezoids representing the interior of that derivative polygon and then passes these on to a user-specified processing routine.

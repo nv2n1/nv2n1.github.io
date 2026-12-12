@@ -15,8 +15,7 @@ description: "Error Types –"
 <p> The UDP driver is very close to the system code, so most errors reported by it are converted from the system errno. A few of the exceptions are GLOBUS_XIO_ERROR_COMMAND, GLOBUS_XIO_ERROR_CONTACT_STRING, GLOBUS_XIO_ERROR_CANCELED, <code>GLOBUS_XIO_UDP_ERROR_NO_ADDRS</code>, and <code>GLOBUS_XIO_UDP_ERROR_SHORT_WRITE</code> </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> globus_xio_driver_error_match() </dd>
+<dd> globus_xio_driver_error_match() </dd>
 <p> globus_error_errno_match()</dl>
 <h2>Enumeration Type Documentation</h2>
 <h3>enum <code>globus_xio_udp_error_type_t</code></h3>

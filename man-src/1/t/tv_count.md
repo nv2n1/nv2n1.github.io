@@ -5,6 +5,7 @@ name: "tv_count"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tv_count/"
+description: "tv_count - Count (and print) the number of channels and programmes in an XMLTV file."
 ---
 
 tv_count - Count (and print) the number of channels and programmes in an XMLTV file. 

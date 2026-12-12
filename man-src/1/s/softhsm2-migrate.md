@@ -10,30 +10,29 @@ description: "softhsm2-migrate – SoftHSM v1 migration tool"
 
 <p> softhsm2-migrate &#8211; SoftHSM v1 migration tool</p>
 <h2>SYNOPSIS</h2>
-<p> <code>softhsm2-migrate &#8211;db</code> <i>path</i> <code>&#8211;slot</code> <i>number</i> [<code>&#8211;pin</code> <i>PIN</i> <code>&#8211;no-public-key]</code></p>
+<p> <code>softhsm2-migrate --db</code> <i>path</i> <code>--slot</code> <i>number</i> [<code>--pin</code> <i>PIN</i> <code>--no-public-key]</code></p>
 <h2>DESCRIPTION</h2>
-<p> <code>softhsm2-migrate</code> is a tool that can migrate SoftHSM v1 databases to PKCS#11. The default HSM is SoftHSM v2, but can be used with other PKCS#11 libraries by using the option <code>&#8211;module</code> </p>
+<p> <code>softhsm2-migrate</code> is a tool that can migrate SoftHSM v1 databases to PKCS#11. The default HSM is SoftHSM v2, but can be used with other PKCS#11 libraries by using the option <code>--module</code> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;db </code><i>path</i></dt>
+<dt><code>--db </code><i>path</i></dt>
 <dd> The SoftHSM v1 database that is going to be migrated. The location of the token database can be found in the configuration file for SoftHSM v1.</dd>
-<dt><code>&#8211;help</code>, <code>-h</code></dt>
+<dt><code>--help</code>, <code>-h</code></dt>
 <dd> Show the help information.</dd>
-<dt><code>&#8211;module </code><i>path</i></dt>
+<dt><code>--module </code><i>path</i></dt>
 <dd> Use another PKCS#11 library than SoftHSM.</dd>
-<dt><code>&#8211;no-public-key</code></dt>
+<dt><code>--no-public-key</code></dt>
 <dd> Do not migrate the public key.</dd>
-<dt><code>&#8211;pin </code><i>PIN</i></dt>
+<dt><code>--pin </code><i>PIN</i></dt>
 <dd> The <i>PIN</i> for the normal user.</dd>
-<dt><code>&#8211;slot </code><i>number</i></dt>
+<dt><code>--slot </code><i>number</i></dt>
 <dd> The database will be migrated to this slot.</dd>
-<dt><code>&#8211;version</code>, <code>-v</code></dt>
+<dt><code>--version</code>, <code>-v</code></dt>
 <dd> Show the version info.</dd></dl>
 <h2>EXAMPLE</h2>
 <p> A token database can be migrated with the following command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 softhsm2-migrate --db /home/user/token.db --slot 1
 </pre>

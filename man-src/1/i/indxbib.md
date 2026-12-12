@@ -10,7 +10,7 @@ description: "indxbib – make inverted index for bibliographic databases"
 
 <p> indxbib &#8211; make inverted index for bibliographic databases </p>
 <h2>SYNOPSIS</h2>
-<p> [ <code>-w</code> ] [ <code>-c </code><i>file</i> ] [ <code>-d </code><i>dir</i> ] [ <code>-f </code><i>file</i> ] [ <code>-h </code><i>n</i> ] [ <code>-i </code><i>string</i> ] [ <code>-k </code><i>n</i> ] [ <code>-l </code><i>n</i> ] [ <code>-n </code><i>n</i> ] [ <code>-o </code><i>file</i> ] [ <code>-t </code><i>n</i> ] [<i>filename</i> &#8230;] <code>&#8211;help</code> <code>-v</code> <code>&#8211;version</code></p>
+<p> [ <code>-w</code> ] [ <code>-c </code><i>file</i> ] [ <code>-d </code><i>dir</i> ] [ <code>-f </code><i>file</i> ] [ <code>-h </code><i>n</i> ] [ <code>-i </code><i>string</i> ] [ <code>-k </code><i>n</i> ] [ <code>-l </code><i>n</i> ] [ <code>-n </code><i>n</i> ] [ <code>-o </code><i>file</i> ] [ <code>-t </code><i>n</i> ] [<i>filename</i> &#8230;] <code>--help</code> <code>-v</code> <code>--version</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>indxbib</code> makes an inverted index for the bibliographic databases in <i>filename</i>&#8230; for use with <code><a href="/docs/linux/man/1-refer/">refer</a></code>(1), <code><a href="/docs/linux/man/1-lookbib/">lookbib</a></code>(1), and <code><a href="/docs/linux/man/1-lkbib/">lkbib</a></code>(1). The index will be named filename<i>.i</i>; the index is written to a temporary file which is then renamed to this. If no filenames are given on the command line because the <code>-f</code> option has been used, and no <code>-o</code> option is given, the index will be named <i>Ind.i</i>. </p>
 <p> Bibliographic databases are divided into records by blank lines. Within a record, each fields starts with a <code>%</code> character at the beginning of a line. Fields have a one letter name which follows the <code>%</code> character. </p>
@@ -27,7 +27,7 @@ description: "indxbib – make inverted index for bibliographic databases"
 <dt><code>-d</code><i>dir</i></dt>
 <dd> Use <i>dir</i> as the pathname of the current working directory to store in the index, instead of the path printed by <code><a href="/docs/linux/man/1-pwd/">pwd</a></code>(1). Usually <i>dir</i> will be a symbolic link that points to the directory printed by <code><a href="/docs/linux/man/1-pwd/">pwd</a></code>(1).</dd>
 <dt><code>-f</code><i>file</i></dt>
-<dd> Read the files to be indexed from <i>file</i>. If <i>file</i> is <code>&#8211;</code>, files will be read from the standard input. The <code>-f</code> option can be given at most once.</dd>
+<dd> Read the files to be indexed from <i>file</i>. If <i>file</i> is <code>--</code>, files will be read from the standard input. The <code>-f</code> option can be given at most once.</dd>
 <dt><code>-i</code><i>string</i></dt>
 <dd> Don&#8217;t index the contents of fields whose names are in <i>string</i>. Initially <i>string</i> is <code>XYZ</code>.</dd>
 <dt><code>-h</code><i>n</i></dt>

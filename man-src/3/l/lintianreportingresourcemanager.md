@@ -35,8 +35,7 @@ description: "Lintian::Reporting::ResourceManager — A simple resource manager 
 <p> Note that the basename of RESOURCE must be unique between all resources installed. See &#8220;resource_URL(RESOURCE_NAME)&#8221;. </p>
 <p> If OPT is given, it must be a hashref with 0 or more of the following keys (and values).</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>install_method</dt>
 <dd>Can be &#8220;copy&#8221; or &#8220;move&#8221; (default). If set to &#8220;move&#8221;, the original file will be renamed into its new location. Otherwise, a copy is done and the original file is left in place.</dd>
 <dt>source_file</dt>
@@ -44,7 +43,7 @@ description: "Lintian::Reporting::ResourceManager — A simple resource manager 
 <p> If this is passed, RESOURCE must be a basename (i.e. without any slashes).</dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt>resource_URL(RESOURCE_NAME)</dt>
 <dd>Returns the path (relative to the HTML root) to a resource installed via &#8220;install_resource(RESOURCE)&#8221;, where RESOURCE_NAME is the basename of the path given to install_resource.</dd>
 <dt>resource_integrity_value(RESOURCE_NAME)</dt>

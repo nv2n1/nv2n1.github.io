@@ -200,17 +200,13 @@ void setCDKCalendarYearAttribute(
 <dt><code>title</code></dt>
 <dd> is the string which will be displayed at the top of the widget. The title can be more than one line; just provide a carriage return character at the line break.</dd>
 <dt><code>year</code>,</dt>
-<dd>
-</dd><dt><code>month</code> and</dt>
-<dd>
-</dd><dt><code>day</code></dt>
+<dt><code>month</code> and</dt>
+<dt><code>day</code></dt>
 <dd>
  set the initial date of the calendar.</dd>
 <dt><code>yearAttrib</code>,</dt>
-<dd>
-</dd><dt><code>monthAttrib</code> and</dt>
-<dd>
-</dd><dt><code>dayAttrib</code></dt>
+<dt><code>monthAttrib</code> and</dt>
+<dt><code>dayAttrib</code></dt>
 <dd> represent the attributes of the year, month, and day respectively.</dd>
 <dt><code>highlight</code></dt>
 <dd> sets the highlight of the currently selected day.</dd>
@@ -219,8 +215,7 @@ void setCDKCalendarYearAttribute(
 <dt><code>shadow</code></dt>
 <dd> turns the shadow on or off around this widget.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
+<dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
 <dt><code>positionCDKCalendar</code></dt>
 <dd> allows the user to move the widget around the screen via the cursor/keypad keys. See <code>cdk_position (3)</code> for key bindings.</dd>
 <dt><code>removeCDKCalendarMarker</code></dt>
@@ -242,10 +237,8 @@ void setCDKCalendarYearAttribute(
 <dt><code>setCDKCalendarDaysNames</code></dt>
 <dd> sets the names of the days of the week. The parameter is a string listing the 2-character abbreviations for the days. The default value is</dd>
 <dl>
-<dt>
-</dt><dd> &quot;Su Mo Tu We Th Fr Sa&quot;</dd></dl>
-<dt>
-</dt><dd> &quot;Su&quot; (Sunday) is numbered zero internally, making it by default the first day of the week. Set the <code>weekBase</code> member of the widget to select a different day. For example, Monday would be 1, Tuesday 2, etc.</dd>
+<dd> &quot;Su Mo Tu We Th Fr Sa&quot;</dd></dl>
+<dd> &quot;Su&quot; (Sunday) is numbered zero internally, making it by default the first day of the week. Set the <code>weekBase</code> member of the widget to select a different day. For example, Monday would be 1, Tuesday 2, etc.</dd>
 <dt><code>setCDKCalendarHighlight</code></dt>
 <dd> sets the attribute of the highlight bar of the scrolling list portion of the widget.</dd>
 <dt><code>setCDKCalendarHorizontalChar</code></dt>

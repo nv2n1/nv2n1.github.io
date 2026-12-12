@@ -15,27 +15,27 @@ description: "Irssi – a modular IRC client for UNIX"
 <p> <code>Irssi</code> is a modular Internet Relay Chat client. It is highly extensible and very secure. Being a fullscreen, termcap based client with many features, <code>Irssi</code> is easily extensible through scripts and modules.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;config=FILE</code></dt>
+<dt><code>--config=FILE</code></dt>
 <dd> use <i>FILE</i> instead of ~/.irssi/config.</dd>
-<dt><code>&#8211;home=PATH</code></dt>
+<dt><code>--home=PATH</code></dt>
 <dd> <i>PATH </i> specifies the home directory of Irssi. Default is <code>~/.irssi</code></dd>
-<dt><code>-c, &#8211;connect=SERVER</code></dt>
+<dt><code>-c, --connect=SERVER</code></dt>
 <dd> connects to <i>SERVER</i></dd>
-<dt><code>-w, &#8211;password=PASSWORD</code></dt>
+<dt><code>-w, --password=PASSWORD</code></dt>
 <dd> use <i>PASSWORD </i> for authentication.</dd>
-<dt><code>-p, &#8211;port=PORT</code></dt>
+<dt><code>-p, --port=PORT</code></dt>
 <dd> automatically connect to <i>PORT </i> on server.</dd>
-<dt><code>-!, &#8211;noconnect</code></dt>
+<dt><code>-!, --noconnect</code></dt>
 <dd> disables autoconnecting.</dd>
-<dt><code>-n, &#8211;nick=NICKNAME</code></dt>
+<dt><code>-n, --nick=NICKNAME</code></dt>
 <dd> specify <i>NICKNAME </i> as your nick.</dd>
-<dt><code>-h, &#8211;hostname=HOSTNAME</code></dt>
+<dt><code>-h, --hostname=HOSTNAME</code></dt>
 <dd> use <i>HOSTNAME</i> for your irc session.</dd>
-<dt><code>-d, &#8211;dummy</code></dt>
+<dt><code>-d, --dummy</code></dt>
 <dd> use dummy terminal mode.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> display the version of Irssi.</dd>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd> show a help message.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>Irssi</code> has been supplied with a huge amount of documentation. Check /help or look at the files contained by /usr/share/doc/irssi*</p>

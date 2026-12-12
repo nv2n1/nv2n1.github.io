@@ -4,6 +4,7 @@ name: "ncl_gqfais"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqfais/"
+description: "GQFAIS (Inquire fill area interior style) - retrieves the current value for fill area interior style."
 ---
 
 GQFAIS (Inquire fill area interior style) - retrieves the current value for fill area interior style.

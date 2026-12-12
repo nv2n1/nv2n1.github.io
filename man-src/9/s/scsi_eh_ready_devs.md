@@ -13,8 +13,7 @@ description: "scsi_eh_ready_devs – check device ready state and recover if not
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>host to be recovered.</dd></dl>
+<dd>host to be recovered.</dd></dl>
 <p> <i>work_q</i></p>
 <dl>
 <dd>list_head for pending commands.</dd></dl>

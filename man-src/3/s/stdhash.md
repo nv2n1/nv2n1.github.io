@@ -4,6 +4,7 @@ name: "stdhash"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdhash/"
+description: "std::hash<std::variant> - std::hash<std::variant>"
 ---
 
 std::hash&lt;std::variant&gt; - std::hash&lt;std::variant&gt;
@@ -34,5 +35,5 @@ Unlike std::hash&lt;std::optional&gt;, hash of a variant does not typically equa
 <h2>See also</h2>
 
 hash hash function object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

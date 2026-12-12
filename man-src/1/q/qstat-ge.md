@@ -59,7 +59,7 @@ description: "qstat – show the status of Grid Engine jobs and queues"
 <dd> Displays status information with respect to queues to which the specified users have access. Status information for jobs is displayed either for those which execute in one of the selected queues or which are pending and might get scheduled to those queues in principle.</dd>
 <dt><code>-u user,&#8230;</code></dt>
 <dd> Display information only on those jobs and queues being associated with the users from the given user list. Queue status information is displayed if the <code>-f</code> or <code>-F</code> options are specified additionally and if the user runs jobs in those queues. </dd>
-<p> The string <code>&nbsp;<wbr>$user</code> is a placeholder for the current username. An asterisk &quot;*&quot; can be used as username wildcard to request any users&#8217; jobs be displayed. The default value for this switch is <code>-u $user</code>.</p>
+<p> The string <code>&nbsp;$user</code> is a placeholder for the current username. An asterisk &quot;*&quot; can be used as username wildcard to request any users&#8217; jobs be displayed. The default value for this switch is <code>-u $user</code>.</p>
 <dt><code>-urg</code></dt>
 <dd> Displays additional information for each job related to the job urgency policy scheme (see OUTPUT FORMATS below).</dd>
 <dt><code>-xml</code></dt>
@@ -278,8 +278,7 @@ description: "qstat – show the status of Grid Engine jobs and queues"
 <dd> If set, specifies the default Grid Engine cell. To address a Grid Engine cell <i>qstat</i> uses (in the order of precedence): </dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> The name of the cell specified in the environment variable GE_CELL, if it is set. </dd>
+<dd> The name of the cell specified in the environment variable GE_CELL, if it is set. </dd>
 <p> The name of the default cell, i.e. <code>default</code>. </p>
 </dl>
 </dl>

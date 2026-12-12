@@ -12,7 +12,7 @@ description: "memcached_fetch – Retrieving data from the server"
 <h2>SYNOPSIS</h2>
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
-<dt><code>char *memcached_fetch(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>*key_length</i>, size_t<i>&nbsp;<wbr>*value_length</i>, uint32_t<i>&nbsp;<wbr>*flags</i>, memcached_return_t<i>&nbsp;<wbr>*error</i>)</dt>
+<dt><code>char *memcached_fetch(memcached_st</code><i>&nbsp;*ptr</i>, char<i>&nbsp;*key</i>, size_t<i>&nbsp;*key_length</i>, size_t<i>&nbsp;*value_length</i>, uint32_t<i>&nbsp;*flags</i>, memcached_return_t<i>&nbsp;*error</i>)</dt>
 <dd> Deprecated since version 0.50: Use <code>memcached_fetch_result()</code> instead. </dd>
 <p> Compile and link with -lmemcached</dl>
 <h2>DESCRIPTION</h2>

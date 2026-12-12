@@ -79,15 +79,13 @@ description: "Globus XIO GSI Driver –"
 <p> GSI driver specific attrs and cntls </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> globus_xio_attr_cntl () </dd>
+<dd> globus_xio_attr_cntl () </dd>
 <p> globus_xio_handle_cntl ()</dl>
 <h2>Error Types</h2>
 <p> The GSI driver uses mostly GSSAPI calls, so it generally just wraps the underlying GSSAPI errors or uses generic XIO errors. </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> globus_xio_driver_error_match () </dd>
+<dd> globus_xio_driver_error_match () </dd>
 <p> globus_error_gssapi_match () </p>
 <p> globus_error_match_openssl_error ()</dl>
 <h2>Typedef Documentation</h2>
@@ -225,229 +223,190 @@ description: "Globus XIO GSI Driver –"
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Set the credential to be used </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>credential</i> The credential to set. The credential structure needs to remain valid for the lifetime of any XIO data structure it is used by.</dd></dl>
+<dd> <i>credential</i> The credential to set. The credential structure needs to remain valid for the lifetime of any XIO data structure it is used by.</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> If this is called with the handle_cntl, there must be no outstanding operations on the handle.</dd></dl>
+<dd> If this is called with the handle_cntl, there must be no outstanding operations on the handle.</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_GET_CREDENTIAL</code>, gss_cred_id_t *credential)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get the credential to be used </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>credential</i> The credential that is currently set. This will only return a credential if a credential was explicitly set prior to this call. It will not return any credential automatically acquired during context initialization.</dd></dl>
+<dd> <i>credential</i> The credential that is currently set. This will only return a credential if a credential was explicitly set prior to this call. It will not return any credential automatically acquired during context initialization.</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_SET_GSSAPI_REQ_FLAGS</code>, OM_uint32req_flags)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Set the GSSAPI req_flags to be used </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>req_flags</i> The req_flags to set</dd></dl>
+<dd> <i>req_flags</i> The req_flags to set</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_GET_GSSAPI_REQ_FLAGS</code>, OM_uint32 *req_flags)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get the GSSAPI req_flags to be used </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>req_flags</i> The req flags currently in effect</dd></dl>
+<dd> <i>req_flags</i> The req flags currently in effect</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_SET_PROXY_MODE</code>, <code>globus_xio_gsi_proxy_mode_t</code>proxy_mode)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Set the proxy mode </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>proxy_mode</i> The proxy mode to set</dd></dl>
+<dd> <i>proxy_mode</i> The proxy mode to set</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Changing the proxy mode changes the req_flags</dd></dl>
+<dd> Changing the proxy mode changes the req_flags</dd></dl>
 <p> string opt: proxy=&#8217;many&#8217;|&#8217;full&#8217;|&#8217;limited&#8217;</p>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_GET_PROXY_MODE</code>, <code>globus_xio_gsi_proxy_mode_t</code> *proxy_mode)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get the proxy mode </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>proxy_mode</i> The proxy mode that is currently in effect</dd></dl>
+<dd> <i>proxy_mode</i> The proxy mode that is currently in effect</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Changing the proxy mode changes the req_flags</dd></dl>
+<dd> Changing the proxy mode changes the req_flags</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_SET_AUTHORIZATION_MODE</code>, <code>globus_xio_gsi_authorization_mode_t</code>authz_mode)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Set the authorization mode </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>authz_mode</i> The authorization mode to set</dd></dl>
+<dd> <i>authz_mode</i> The authorization mode to set</dd></dl>
 <p> string opt: auth=&#8217;none&#8217;|&#8217;self&#8217;|&#8217;host&#8217;|&#8217;id&#8217;</p>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_GET_AUTHORIZATION_MODE</code>, <code>globus_xio_gsi_authorization_mode_t</code> *authz_mode)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get the authorization mode </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>authz_mode</i> The authorization mode that is currently in effect</dd></dl>
+<dd> <i>authz_mode</i> The authorization mode that is currently in effect</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_SET_DELEGATION_MODE</code>, <code>globus_xio_gsi_delegation_mode_t</code>delegation_mode)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Set the delegation mode </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>delegation_mode</i> The delegation mode to use</dd></dl>
+<dd> <i>delegation_mode</i> The delegation mode to use</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Changing the delegation mode changes the req_flags</dd></dl>
+<dd> Changing the delegation mode changes the req_flags</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_GET_DELEGATION_MODE</code>, <code>globus_xio_gsi_delegation_mode_t</code> *delegation_mode)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get the delegation mode </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>delegation_mode</i> The delegation mode currently in effect</dd></dl>
+<dd> <i>delegation_mode</i> The delegation mode currently in effect</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_SET_SSL_COMPATIBLE</code>, globus_bool_tssl_mode)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Make the on the wire protocol SSL compatible. </p>
 <p> This implies no wrapping of security tokens and no delegation </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ssl_mode</i> The ssl compatibility mode to use</dd></dl>
+<dd> <i>ssl_mode</i> The ssl compatibility mode to use</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Changing the ssl compatibility mode changes the req_flags</dd></dl>
+<dd> Changing the ssl compatibility mode changes the req_flags</dd></dl>
 <p> string opt: ssl_compatible=&#8217;true&#8217;|&#8217;false&#8217;</p>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_SET_ANON</code>, globus_bool_tanon_mode)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Do anonymous authentication </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>anon_mode</i> The ssl compatibility mode to use</dd></dl>
+<dd> <i>anon_mode</i> The ssl compatibility mode to use</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Changing the ssl compatibility mode changes the req_flags and the wrapping mode</dd></dl>
+<dd> Changing the ssl compatibility mode changes the req_flags and the wrapping mode</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_SET_WRAP_MODE</code>, globus_bool_twrap_mode)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Set the wrapping mode </p>
 <p> This mode determines whether tokens will be wrapped with a Globus IO style header or not. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>wrap_mode</i> The wrapping mode to use</dd></dl>
+<dd> <i>wrap_mode</i> The wrapping mode to use</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_GET_WRAP_MODE</code>, globus_bool_t *wrap_mode)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get the wrapping mode </p>
 <p> This mode determines whether tokens will be wrapped with a Globus IO style header or not. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>wrap_mode</i> The wrapping mode currently in use.</dd></dl>
+<dd> <i>wrap_mode</i> The wrapping mode currently in use.</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_SET_BUFFER_SIZE</code>, globus_size_tbuffer_size)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Set the read buffer size </p>
 <p> The read buffer is used for buffering wrapped data, is initialized with a default size of 128K and scaled dynamically to always be able to fit whole tokens. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>buffer_size</i> The size of the read buffer</dd></dl>
+<dd> <i>buffer_size</i> The size of the read buffer</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_GET_BUFFER_SIZE</code>, globus_size_t *buffer_size)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get the read buffer size </p>
 <p> The read buffer is used for buffering wrapped data, is initialized with a default size of 128K and scaled dynamically to always be able to fit whole tokens. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>buffer_size</i> The size of the read buffer</dd></dl>
+<dd> <i>buffer_size</i> The size of the read buffer</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_SET_PROTECTION_LEVEL</code>, <code>globus_xio_gsi_protection_level_t</code>protection_level)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Set the protection level </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>protection_level</i> The protection level to set</dd></dl>
+<dd> <i>protection_level</i> The protection level to set</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Changing the proxy mode changes the req_flags</dd></dl>
+<dd> Changing the proxy mode changes the req_flags</dd></dl>
 <p> string opt: protection=&#8217;none&#8217;|&#8217;private&#8217;|&#8217;integrity&#8217;</p>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_GET_PROTECTION_LEVEL</code>, <code>globus_xio_gsi_protection_level_t</code> *protection_level)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get the protection level </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>protection_level</i> The current protection level</dd></dl>
+<dd> <i>protection_level</i> The current protection level</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_GET_TARGET_NAME</code>, gss_name_t *target_name)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Set the expected peer name </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>target_name</i> The expected peer name</dd></dl>
+<dd> <i>target_name</i> The expected peer name</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_SET_TARGET_NAME</code>, gss_name_ttarget_name)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get the expected peer name </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>target_name</i> The expected peer name</dd></dl>
+<dd> <i>target_name</i> The expected peer name</dd></dl>
 <p> string opt: subject=<i>string</i></p>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_FORCE_SERVER_MODE</code>, globus_bool_tserver_mode)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Force the server mode setting. </p>
 <p> This explicitly sets the directionality of context establishment and delegation. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>server_mode</i> The server mode.</dd></dl>
+<dd> <i>server_mode</i> The server mode.</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_SET_ALLOW_MISSING_SIGNING_POLICY</code>, globus_bool_tallow)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Set the allow missing signing policy flag </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>allow</i> The flag setting to use</dd></dl>
+<dd> <i>allow</i> The flag setting to use</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Changing this flag changes the req_flags</dd></dl>
+<dd> Changing this flag changes the req_flags</dd></dl>
 <h3>globus_result_t globus_xio_gsi_attr_cntl (attr, driver, <code>GLOBUS_XIO_GSI_GET_ALLOW_MISSING_SIGNING_POLICY</code>, globus_bool_t *allow)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get the allow missing signing policy flag </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>allow</i> The flag currently set</dd></dl>
+<dd> <i>allow</i> The flag currently set</dd></dl>
 <h3>globus_result_t globus_xio_gsi_handle_cntl (handle, driver, <code>GLOBUS_XIO_GSI_SET_CREDENTIAL</code>, gss_cred_id_tcredential)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Set the credential to be used </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>credential</i> The credential to set. The credential structure needs to remain valid for the lifetime of any XIO data structure it is used by.</dd></dl>
+<dd> <i>credential</i> The credential to set. The credential structure needs to remain valid for the lifetime of any XIO data structure it is used by.</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> If this is called with the handle_cntl, there must be no outstanding operations on the handle.</dd></dl>
+<dd> If this is called with the handle_cntl, there must be no outstanding operations on the handle.</dd></dl>
 <h3>globus_result_t globus_xio_gsi_handle_cntl (handle, driver, <code>GLOBUS_XIO_GSI_GET_CREDENTIAL</code>, gss_cred_id_t *credential)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get the credential to be used </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>credential</i> The credential that is currently set. This will only return a credential if a credential was explicitly set prior to this call. It will not return any credential automatically acquired during context initialization.</dd></dl>
+<dd> <i>credential</i> The credential that is currently set. This will only return a credential if a credential was explicitly set prior to this call. It will not return any credential automatically acquired during context initialization.</dd></dl>
 <h3>globus_result_t globus_xio_gsi_handle_cntl (handle, driver, <code>GLOBUS_XIO_GSI_GET_CONTEXT</code>, gss_ctx_id_t *context)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get the GSS context </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>context</i> The GSS context</dd></dl>
+<dd> <i>context</i> The GSS context</dd></dl>
 <h3>globus_result_t globus_xio_gsi_handle_cntl (handle, driver, <code>GLOBUS_XIO_GSI_GET_DELEGATED_CRED</code>, gss_cred_id_t *credential)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get the delegated credential </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>credential</i> The delegated credential</dd></dl>
+<dd> <i>credential</i> The delegated credential</dd></dl>
 <h3>globus_result_t globus_xio_gsi_handle_cntl (handle, driver, <code>GLOBUS_XIO_GSI_GET_PEER_NAME</code>, gss_name_t *peer_name)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get the name of the peer </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>peer_name</i> The GSS name of the peer.</dd></dl>
+<dd> <i>peer_name</i> The GSS name of the peer.</dd></dl>
 <h3>globus_result_t globus_xio_gsi_handle_cntl (handle, driver, <code>GLOBUS_XIO_GSI_GET_LOCAL_NAME</code>, gss_name_t *local_name)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get the GSS name associated with the local credentials </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>local_name</i> The GSS name of the local credentials</dd></dl>
+<dd> <i>local_name</i> The GSS name of the local credentials</dd></dl>
 <h3>globus_result_t globus_xio_gsi_handle_cntl (handle, driver, <code>GLOBUS_XIO_GSI_INIT_DELEGATION</code>, gss_cred_id_tcredential, gss_OID_setrestriction_oids, gss_buffer_set_trestriction_buffers, OM_uint32time_req)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Initialize delegation-at-any-time process </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>credential</i> The GSS credential to delegate<br/>
+<dd> <i>credential</i> The GSS credential to delegate<br/>
  <i>restriction_oids</i> The OIDs for X.509 extensions to embed in the delegated credential<br/>
  <i>restriction_buffers</i> The corresponding bodies for the X.509 extensions<br/>
  <i>time_req</i> The lifetime of the delegated credential</dd></dl>
@@ -455,8 +414,7 @@ description: "Globus XIO GSI Driver –"
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Initialize non-blocking delegation-at-any-time process </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>credential</i> The GSS credential to delegate<br/>
+<dd> <i>credential</i> The GSS credential to delegate<br/>
  <i>restriction_oids</i> The OIDS for X.509 extensions to embed in the delegated credential<br/>
  <i>restriction_buffers</i> The corresponding bodies for the X.509 extensions<br/>
  <i>time_req</i> The lifetime of the delegated credential<br/>
@@ -466,8 +424,7 @@ description: "Globus XIO GSI Driver –"
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Accept delegation-at-any-time process </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>credential</i> The delegated GSS credential<br/>
+<dd> <i>credential</i> The delegated GSS credential<br/>
  <i>restriction_oids</i> The OIDS for X.509 extensions to embed in the delegated credential<br/>
  <i>restriction_buffers</i> The corresponding bodies for the X.509 extensions<br/>
  <i>time_req</i> The requested lifetime of the delegated credential</dd></dl>
@@ -475,8 +432,7 @@ description: "Globus XIO GSI Driver –"
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Accept non-blocking delegation-at-any-time process </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>restriction_oids</i> The OIDS for X.509 extensions to embed in the delegated credential<br/>
+<dd> <i>restriction_oids</i> The OIDS for X.509 extensions to embed in the delegated credential<br/>
  <i>restriction_buffers</i> The corresponding bodies for the X.509 extensions<br/>
  <i>time_req</i> The lifetime of the delegated credential<br/>
  <i>callback</i> The callback to call when the operation completes<br/>

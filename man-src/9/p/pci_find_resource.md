@@ -13,8 +13,7 @@ description: "pci_find_resource – Return matching PCI device resource"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>PCI device to query</dd></dl>
+<dd>PCI device to query</dd></dl>
 <p> <i>res</i></p>
 <dl>
 <dd>Resource to look for</dd></dl>

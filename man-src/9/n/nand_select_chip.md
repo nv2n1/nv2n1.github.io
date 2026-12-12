@@ -13,8 +13,7 @@ description: "nand_select_chip – [DEFAULT] control CE line"
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>chipnr</i></p>
 <dl>
 <dd>chipnumber to select, -1 for deselect</dd></dl>

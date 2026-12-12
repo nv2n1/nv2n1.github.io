@@ -47,8 +47,7 @@ description: "postconf – Postfix configuration utility"
 <dt><code>dovecot</code></dt>
 <dd> This server plug-in uses the Dovecot authentication server, and is available when Postfix is built with any form of SASL support.</dd></dl>
 </dl>
-<dt>
-</dt><dd> This feature is available with Postfix 2.3 and later.</dd>
+<dd> This feature is available with Postfix 2.3 and later.</dd>
 <dt><code>-A</code></dt>
 <dd> List the available SASL plug-in types for the Postfix SMTP client. The plug-in type is selected with the <code>smtp_sasl_type</code> or <code>lmtp_sasl_type</code> configuration parameters by specifying one of the names listed below.</dd>
 <dl>
@@ -56,8 +55,7 @@ description: "postconf – Postfix configuration utility"
 <dt><code>cyrus</code></dt>
 <dd> This client plug-in is available when Postfix is built with Cyrus SASL support.</dd></dl>
 </dl>
-<dt>
-</dt><dd> This feature is available with Postfix 2.3 and later.</dd>
+<dd> This feature is available with Postfix 2.3 and later.</dd>
 <dt><code>-b</code> [<i>template_file</i>]</dt>
 <dd> Display the message text that appears at the beginning of delivery status notification (DSN) messages, expanding $<code>name</code> expressions with actual values as described in <code><a href="/docs/linux/man/5-bounce/">bounce</a></code>(5). </dd>
 <p> To override the <code>bounce_template_file</code> parameter setting, specify a template file name at the end of the &quot;<code>postconf -b</code>&quot; command line. Specify an empty file name to display built-in templates (in shell language: &quot;&quot;). </p>
@@ -77,8 +75,7 @@ description: "postconf – Postfix configuration utility"
 <dt><code>all</code></dt>
 <dd> All the above classes.</dd></dl>
 </dl>
-<dt>
-</dt><dd> The default is as if &quot;<code>-C all</code>&quot; is specified. </dd>
+<dd> The default is as if &quot;<code>-C all</code>&quot; is specified. </dd>
 <p> This feature is available with Postfix 2.9 and later.</p>
 <dt><code>-d</code></dt>
 <dd> Print <code>main.cf</code> default parameter settings instead of actual settings. Specify <code>-df</code> to fold long lines for human readability (Postfix 2.9 and later).</dd>
@@ -195,8 +192,7 @@ description: "postconf – Postfix configuration utility"
 </dl>
 </dl>
 </dl>
-<dt>
-</dt><dd> Other table types may exist depending on how Postfix was built.</dd>
+<dd> Other table types may exist depending on how Postfix was built.</dd>
 <dt><code>-M</code></dt>
 <dd> Show <code>master.cf</code> file contents instead of <code>main.cf</code> file contents. Specify <code>-Mf</code> to fold long lines for human readability. </dd>
 <p> Specify zero or more arguments, each with a <i>service-name</i> or <i>service-name/service-type</i> pair, where <i>service-name</i> is the first field of a master.cf entry and <i>service-type</i> is one of (<code>inet</code>, <code>unix</code>, <code>fifo</code>, or <code>pass</code>). </p>
@@ -233,8 +229,7 @@ description: "postconf – Postfix configuration utility"
 <dt><code>public-key-algorithms</code></dt>
 <dd> Output the lower-case names of the supported public-key algorithms, one per-line.</dd></dl>
 </dl>
-<dt>
-</dt><dd> This feature is available with Postfix 3.1 and later.</dd>
+<dd> This feature is available with Postfix 3.1 and later.</dd>
 <dt><code>-v</code></dt>
 <dd> Enable verbose logging for debugging purposes. Multiple <code>-v</code> options make the software increasingly verbose.</dd>
 <dt><code>-x</code></dt>

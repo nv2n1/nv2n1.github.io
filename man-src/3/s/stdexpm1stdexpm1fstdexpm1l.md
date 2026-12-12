@@ -75,33 +75,33 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;expm1<code>(1)</code> = 1.71828<br/>
-&nbsp;<wbr>&nbsp;Interest earned in 2 days on on $100, compounded daily at 1%<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;on a 30/360 calendar = 0.00555563<br/>
-&nbsp;<wbr>&nbsp;exp(1e-16)-1 = 0 expm1(1e-16) = 1e-16<br/>
-&nbsp;<wbr>&nbsp;expm1(-0) = -0<br/>
-&nbsp;<wbr>&nbsp;expm1(-Inf) = -1<br/>
-&nbsp;<wbr>&nbsp;expm1(710) = inf<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errno == ERANGE: Result too large<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FE_OVERFLOW raised</p>
+<p>&nbsp;&nbsp;expm1<code>(1)</code> = 1.71828<br/>
+&nbsp;&nbsp;Interest earned in 2 days on on $100, compounded daily at 1%<br/>
+&nbsp;&nbsp;&nbsp;on a 30/360 calendar = 0.00555563<br/>
+&nbsp;&nbsp;exp(1e-16)-1 = 0 expm1(1e-16) = 1e-16<br/>
+&nbsp;&nbsp;expm1(-0) = -0<br/>
+&nbsp;&nbsp;expm1(-Inf) = -1<br/>
+&nbsp;&nbsp;expm1(710) = inf<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errno == ERANGE: Result too large<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FE_OVERFLOW raised</p>
 <h2>See also</h2>
 <p>exp<br/>
 expf<br/>
 expl returns e raised to the given power (ex)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 exp2<br/>
 exp2f<br/>
 exp2l returns 2 raised to the given power (2x)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 log1p<br/>
 log1pf<br/>
 log1pl natural logarithm (to base e) of 1 plus the given number (ln(1+x))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

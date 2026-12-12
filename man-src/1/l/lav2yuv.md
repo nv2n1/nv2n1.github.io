@@ -33,18 +33,18 @@ description: "lav2yuv – Convert a MJPEG file to raw yuv"
 <dd> Frame offset &#8211; skip <i>num</i> frames at the beginning. if <i>num</i> is negative all but the last <i>num</i> frames are skipped</dd>
 <dt><code>-f</code><i> num</i></dt>
 <dd> Only <i>num</i> frames are written to stdout. 0 means that all frames are processed.</dd>
-<dt><code>-A</code><i>&nbsp;<wbr>width:height</i></dt>
+<dt><code>-A</code><i>&nbsp;width:height</i></dt>
 <dd> Set/override the sample aspect ratio (SAR) emitted in the output stream header. Currently, the SAR is only auto-detected for DV files, and guessed otherwise.</dd>
-<dt><code>-P</code><i>&nbsp;<wbr>width:height</i></dt>
+<dt><code>-P</code><i>&nbsp;width:height</i></dt>
 <dd> Set the intended/approximate display aspect ratio (DAR) for the stream. This value is only used to guess the SAR when it cannot be detected from the input stream. The default DAR is &#8216;4:3&#8242; (corresponding to a standard TV screen); another useful value is &#8217;16:9&#8217; (corresponding to widescreen TV).</dd>
-<dt><code>-C</code><i>&nbsp;<wbr>chroma</i></dt>
+<dt><code>-C</code><i>&nbsp;chroma</i></dt>
 <dd> Set output chroma (default: &#8216;420jpeg&#8217;). Currently, &#8216;420jpeg&#8217;, &#8216;420mpeg2&#8217;, &#8216;420paldv&#8217;, &#8216;422&#8217; are available.</dd>
 <dt><code>-x</code></dt>
 <dd> Exchange fields. Useful if the field order was reversed during editing.</dd></dl>
 <h2>AUTHOR</h2>
 <p> This man page was originally written by Bernhard Praschinger.<br/>
  If you have questions, remarks, problems or you just want to contact the developers, the main mailing list for the MJPEG-tools is:<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>mjpeg-users [at] lists.sourceforge.net</i> </p>
+&nbsp;&nbsp;<i>mjpeg-users [at] lists.sourceforge.net</i> </p>
 <dl>
 <dt>For more info, see our website at</dt>
 <dd> <i><a rel="nofollow" href="http://mjpeg.sourceforge.net">http://mjpeg.sourceforge.net</a></i> </dd>

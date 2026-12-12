@@ -16,23 +16,23 @@ description: "happrox – returns a simplified triangulation of a set of points 
 <h2>OPTIONS</h2>
 <p> This program follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code>-n&nbsp;</code><i>N</i>,&nbsp;<code>&#8211;number=</code><i>N</i></dt>
+<dt><code>-n&nbsp;</code><i>N</i>,&nbsp;<code>--number=</code><i>N</i></dt>
 <dd> Stop the refinement process if the number of vertices is larger than <i>N</i>.</dd>
-<dt><code>-c&nbsp;</code><i>C</i>,&nbsp;<code>&#8211;cost=</code><i>C</i></dt>
+<dt><code>-c&nbsp;</code><i>C</i>,&nbsp;<code>--cost=</code><i>C</i></dt>
 <dd> Stop the refinement process if the cost of insertion of a vertex is smaller than <i>C</i>.</dd>
-<dt><code>-f</code>,&nbsp;<code>&#8211;flat</code></dt>
+<dt><code>-f</code>,&nbsp;<code>--flat</code></dt>
 <dd> Input is a flat file with three x,y,z columns (default is PGM file).</dd>
-<dt><code>-r&nbsp;</code><i>Z</i>,&nbsp;<code>&#8211;relative=</code><i>Z</i></dt>
+<dt><code>-r&nbsp;</code><i>Z</i>,&nbsp;<code>--relative=</code><i>Z</i></dt>
 <dd> Use relative height cost for all heights larger than <i>Z</i>.</dd>
-<dt><code>-k</code>,&nbsp;<code>&#8211;keep</code></dt>
+<dt><code>-k</code>,&nbsp;<code>--keep</code></dt>
 <dd> Keep enclosing triangle.</dd>
-<dt><code>-C</code>,&nbsp;<code>&#8211;closed</code></dt>
+<dt><code>-C</code>,&nbsp;<code>--closed</code></dt>
 <dd> Close the surface.</dd>
-<dt><code>-l</code>,&nbsp;<code>&#8211;log</code></dt>
+<dt><code>-l</code>,&nbsp;<code>--log</code></dt>
 <dd> Log evolution of cost.</dd>
-<dt><code>-v</code>,&nbsp;<code>&#8211;verbose</code></dt>
+<dt><code>-v</code>,&nbsp;<code>--verbose</code></dt>
 <dd> Display surface statistics.</dd>
-<dt><code>-h</code>,&nbsp;<code>&#8211;help</code></dt>
+<dt><code>-h</code>,&nbsp;<code>--help</code></dt>
 <dd> Display the help and exit. </dd>
 </dl>
 <h2>AUTHOR</h2>

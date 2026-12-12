@@ -13,8 +13,7 @@ description: "usb_add_config – add a configuration to a device."
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>wraps the USB gadget</dd></dl>
+<dd>wraps the USB gadget</dd></dl>
 <p> <i>config</i></p>
 <dl>
 <dd>the configuration, with bConfigurationValue assigned</dd></dl>

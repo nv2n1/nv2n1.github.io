@@ -21,8 +21,7 @@ description: "nsd.conf – NSD configuration file"
 <dd># This is a comment.</dd></dl>
 <dl>
 <dt>server:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>database: &quot;/var/db/nsd/nsd.db&quot;</dd></dl>
 <dl>
 <dd>username: nsd</dd></dl>
@@ -35,8 +34,7 @@ description: "nsd.conf – NSD configuration file"
 <dl>
 <dd>xfrdfile: &quot;/var/db/nsd/xfrd.state&quot;</dd></dl>
 <dt>zone:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>name: example.com</dd></dl>
 <dl>
 <dd># note that quotes are optional on the value</dd></dl>
@@ -62,8 +60,7 @@ description: "nsd.conf – NSD configuration file"
 <dt><code>logfile:</code> &lt;filename&gt;</dt>
 <dd>Log messages to the logfile. The default is to log to stderr and syslog. Same as commandline option <code>-l</code>.</dd>
 <dt><code>server-count:</code> &lt;number&gt;</dt>
-<dd>
-</dd><dt><code>server-count:</code> &lt;number&gt;</dt>
+<dt><code>server-count:</code> &lt;number&gt;</dt>
 <dd>Start this many NSD servers. Default is 1. Same as commandline option <code>-N</code>.</dd>
 <dt><code>tcp-count:</code> &lt;number&gt;</dt>
 <dd>The maximum number of concurrent, active TCP connections by each server. Default is 10. This option should have a value below 1000. Same as commandline option <code>-n</code>.</dd>

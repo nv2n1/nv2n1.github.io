@@ -28,7 +28,7 @@ description: "Linked List Ordering Functions – Functions that change the order
 <p> Example: </p>
 <pre> extern Evas_List *list;
  list = evas_list_reverse(list);</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::accounting, _Evas_List::data, _Evas_List::next, and _Evas_List::prev.</p>
 <h3>EAPI <code>Evas_List</code>* evas_list_sort (<code>Evas_List</code> * list, int size, int(*)(void *, void *) func)</h3>
 <p>Sort a list according to the ordering func will return. </p>
@@ -58,7 +58,7 @@ description: "Linked List Ordering Functions – Functions that change the order
  fprintf(stderr, 'ERROR: Memory is low. List Sorting failed.);
  exit(-1);
  }</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::accounting, _Evas_List::data, evas_list_next(), evas_list_prev(), _Evas_List::next, and _Evas_List::prev.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for Evas from the source code.</p>

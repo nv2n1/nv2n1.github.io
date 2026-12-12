@@ -4,6 +4,7 @@ name: "stdswapstdpromise"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswapstdpromise/"
+description: "std::swap(std::promise) - std::swap(std::promise)"
 ---
 
 std::swap(std::promise) - std::swap(std::promise)
@@ -31,5 +32,5 @@ lhs, rhs - promises whose states to swap
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps two promise objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps two promise objects 
 swap <i>(public member function)</i> 

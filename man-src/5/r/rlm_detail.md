@@ -15,10 +15,10 @@ description: "rlm_detail – FreeRADIUS Module"
 <dl>
 <dt>file</dt>
 <dd>The file name in which to store the radius packet records. NOTE: this variable is run through dynamic string expansion, and can include FreeRADIUS variables to create a dynamic filename.</dd></dl>
-<p>&nbsp;<wbr>&nbsp;<wbr>%{radacctdir}/%{Client-IP-Address}/detail-%Y%m </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>This will create one file per month, for each client.&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>This accomplishes&nbsp;<wbr>&#8216;file rotation&#8217;&nbsp;<wbr>automatically from&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>within the server. </p>
+<p>&nbsp;&nbsp;%{radacctdir}/%{Client-IP-Address}/detail-%Y%m </p>
+<p>&nbsp;&nbsp;This will create one file per month, for each client.&nbsp;&nbsp;<br/>
+&nbsp;&nbsp;This accomplishes&nbsp;&#8216;file rotation&#8217;&nbsp;automatically from&nbsp;<br/>
+&nbsp;&nbsp;within the server. </p>
 <dl>
 <dt>perm</dt>
 <dd>The file permissions of the file. If omitted, the default is 0600.</dd>
@@ -31,30 +31,30 @@ description: "rlm_detail – FreeRADIUS Module"
 <dd>
 <pre>modules {
  ...
-<br>
+<br/>
  detail {
-<br>
+<br/>
  filename = %A/%{Client-IP-Address}/detail-%Y%m
-<br>
+<br/>
  permissions = 0600
-<br>
+<br/>
  dir_permissions = 0755
-<br>
+<br/>
  locking = no
-<br>
+<br/>
  }
-<br>
+<br/>
  ... 
-<br>
+<br/>
 }
  ...
-<br>
+<br/>
 accounting {
  ...
-<br>
+<br/>
  detail
  ...
-<br>
+<br/>
 }</pre>
 </dd></dl>
 <h2>Sections</h2>

@@ -17,25 +17,25 @@ description: "lxc-ls – list the containers existing on the system"
 <dl>
 <dt><code>[-1]</code></dt>
 <dd> Show one entry per line. (default when /dev/stdout isn&#8217;t a tty)</dd>
-<dt><code>[-P, &#8211;lxcpath]</code></dt>
+<dt><code>[-P, --lxcpath]</code></dt>
 <dd> Use an alternate container path. The default is /var/lib/lxc.</dd>
-<dt><code>[&#8211;active]</code></dt>
+<dt><code>[--active]</code></dt>
 <dd> List only active containers (same as &#8211;frozen &#8211;running).</dd>
-<dt><code>[&#8211;frozen]</code></dt>
+<dt><code>[--frozen]</code></dt>
 <dd> List only frozen containers.</dd>
-<dt><code>[&#8211;running]</code></dt>
+<dt><code>[--running]</code></dt>
 <dd> List only running containers.</dd>
-<dt><code>[&#8211;stopped]</code></dt>
+<dt><code>[--stopped]</code></dt>
 <dd> List only stopped containers.</dd>
-<dt><code>[-f, &#8211;fancy]</code></dt>
+<dt><code>[-f, --fancy]</code></dt>
 <dd> Use a fancy, column-based output.</dd>
-<dt><code>[-F, &#8211;fancy-format </code><i>format</i><code>]</code></dt>
+<dt><code>[-F, --fancy-format </code><i>format</i><code>]</code></dt>
 <dd> Comma separated list of column to show in the fancy output. The list of accepted and default fields is listed in &#8211;help.</dd>
-<dt><code>[&#8211;nesting]</code></dt>
+<dt><code>[--nesting]</code></dt>
 <dd> Show nested containers.</dd>
 <dt><code>[filter]</code></dt>
 <dd> The filter passed to <code>lxc-ls</code> will be applied to the container name. The format is a regular expression.</dd>
-<dt><code>[&#8211;version]</code></dt>
+<dt><code>[--version]</code></dt>
 <dd> Show the version number.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>

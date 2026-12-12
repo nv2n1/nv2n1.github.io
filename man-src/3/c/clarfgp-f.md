@@ -30,7 +30,7 @@ description: "clarfgp.f –"
  vector. Note that H is not hermitian.
  If the elements of x are all zero and alpha is real, then tau = 0
  and H is taken to be the unit matrix.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>N</i> </dd>
@@ -51,7 +51,7 @@ description: "clarfgp.f –"
 <p><i>TAU</i> </p>
 <pre> TAU is COMPLEX
  The value tau.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

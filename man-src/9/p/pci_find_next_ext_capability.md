@@ -4,6 +4,7 @@ name: "pci_find_next_ext_capability"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_find_next_ext_capability/"
+description: "pci_find_next_ext_capability - Find an extended capability"
 ---
 
 pci_find_next_ext_capability - Find an extended capability
@@ -15,7 +16,7 @@ pci_find_next_ext_capability - Find an extended capability
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>PCI device to query</dd></dl>
+<dl><dd>PCI device to query</dd></dl>
  
 
  <i>start</i>

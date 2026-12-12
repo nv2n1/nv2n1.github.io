@@ -4,6 +4,7 @@ name: "idmap_tdb2"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-idmap_tdb2/"
+description: "idmap_tdb2 - Samba's idmap_tdb2 Backend for Winbind"
 ---
 
 idmap_tdb2 - Samba's idmap_tdb2 Backend for Winbind

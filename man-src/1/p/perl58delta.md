@@ -930,7 +930,7 @@ description: "perl58delta – what is new for perl v5.8.0"
 <dd> <p> For Perl developers, several new make targets for profiling and debugging have been added; see perlhack. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Use of the <i>gprof</i> tool to profile Perl has been documented in perlhack. There is a make target called ``perl.gprof&#8217;&#8216; for generating a gprofiled Perl executable. </p>
@@ -943,7 +943,7 @@ description: "perl58delta – what is new for perl v5.8.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> Guidelines of how to construct minimal Perl installations have been added to INSTALL. </p>
  </dd>
@@ -1230,7 +1230,7 @@ description: "perl58delta – what is new for perl v5.8.0"
 <dd> <p> Several Unicode fixes. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> BOMs (byte order marks) at the beginning of Perl files (scripts, modules) should now be transparently skipped. UTF-16 and UCS-2 encoded Perl files should now be read correctly. </p>
@@ -1264,7 +1264,7 @@ description: "perl58delta – what is new for perl v5.8.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> Large unsigned numbers (those above 2**31) could sometimes lose their unsignedness, causing bogus results in arithmetic operations. [561] </p>
  </dd>
@@ -1308,7 +1308,7 @@ description: "perl58delta – what is new for perl v5.8.0"
 <dd> <p> Linux </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Long doubles should now work (see INSTALL). [561] </p>
@@ -1318,7 +1318,7 @@ description: "perl58delta – what is new for perl v5.8.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> Mac OS Classic </p>
 <p> Compilation of the standard Perl distribution in Mac OS Classic should now work if you have the Metrowerks development environment and the missing Mac-specific toolkit bits. Contact the macperl mailing list for details. </p>
@@ -1370,7 +1370,7 @@ description: "perl58delta – what is new for perl v5.8.0"
 <dd> <p> Windows </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Signal handling now works better than it used to. It is now implemented using a Windows message loop, and is therefore less prone to random crashes. </p>
@@ -1458,7 +1458,7 @@ description: "perl58delta – what is new for perl v5.8.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>New or Changed Diagnostics</h2>
 <p> Please see perldiag for more details. </p>

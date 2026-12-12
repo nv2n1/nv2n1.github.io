@@ -14,7 +14,7 @@ description: "mdassembler – Compile documentation for use in monodoc browser"
 <h2>DESCRIPTION</h2>
 <p> <i>mdassembler</i> has been obsoleted by <code><a href="/docs/linux/man/1-mdoc/">mdoc</a></code>(1). See the <code><a href="/docs/linux/man/1-mdoc-assemble/">mdoc-assemble</a></code>(1) man page. </p>
 <p> <i>mdassembler</i> is a program that creates <i>.tree</i> and <i>.zip</i> files for use in the <code>monodoc</code> documentation browser. </p>
-<p> The <i>.tree</i> and <i>.zip</i> files are copied into monodoc&#8217;s <i>sources</i> directory, and reside with a <i>.source</i> file which is used by <code>monodoc</code> to specify where the documentation should be displayed. The <i>.source</i> file&#8217;s <i>/monodoc/source/@basefile</i> attribute specifies the filename prefix for the documentation files. This must be the same prefix as used with the <code>&#8211;out</code> parameter. </p>
+<p> The <i>.tree</i> and <i>.zip</i> files are copied into monodoc&#8217;s <i>sources</i> directory, and reside with a <i>.source</i> file which is used by <code>monodoc</code> to specify where the documentation should be displayed. The <i>.source</i> file&#8217;s <i>/monodoc/source/@basefile</i> attribute specifies the filename prefix for the documentation files. This must be the same prefix as used with the <code>--out</code> parameter. </p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><i>&#8211;ecma</i></dt>
@@ -40,7 +40,7 @@ description: "mdassembler – Compile documentation for use in monodoc browser"
 <p> See the <code><a href="/docs/linux/man/5-mdoc/">mdoc</a></code>(5) man page for more information.</p>
 <h3>Mono ECMA Specification Documentation Format</h3>
 <p> This is not the format you&#8217;re looking for. </p>
-<p> This is the format used to represent the ECMA-334 (C#) standard within <code>monodoc</code>. It is not used to display class library documentation; for class library documentation, use the <code>&#8211;ecma</code> format.</p>
+<p> This is the format used to represent the ECMA-334 (C#) standard within <code>monodoc</code>. It is not used to display class library documentation; for class library documentation, use the <code>--ecma</code> format.</p>
 <h3>Error Documentation Format</h3>
 <p> Used to present detailed error messages, and is used in <code>monodoc</code>&#8216;s &quot;C# Compiler Error Reference&quot; tree. <i>DIRS</i> is not a directory, but is instead a configuration file, containing the XML: </p>
 <pre>
@@ -96,6 +96,6 @@ description: "mdassembler – Compile documentation for use in monodoc browser"
 <h2>MAILING LISTS</h2>
 <dl>
 <dt>Visit <a rel="nofollow" href="http://lists.ximian.com/mailman/listinfo/mono-docs-list">http://lists.ximian.com/mailman/listinfo/mono-docs-list</a> for details.</dt>
-<dd></dd></dl>
+</dl>
 <h2>WEB SITE</h2>
 <p> See also: <a rel="nofollow" href="http://www.mono-project.com">http://www.mono-project.com</a> and <a rel="nofollow" href="http://www.mono-project.com/docs/tools+libraries/tools/mdassembler/">http://www.mono-project.com/docs/tools+libraries/tools/mdassembler/</a> </p>

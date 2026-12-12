@@ -1713,7 +1713,7 @@ description: "XmPanedWindow — The PanedWindow widget class"
 <dd>Moves the keyboard focus to the next tab group. By default, each pane and sash is a tab group.</dd>
 <dt>PrevTabGroup():</dt>
 <dd>Moves the keyboard focus to the previous tab group. By default, each pane and sash is a tab group.</dd>
-<dt>SashAction(<i>action</i><code>)</code>&nbsp;<wbr>or SashAction(<code>Key,</code><i>increment</i><code>,</code><i>direction</i><code>)</code>:</dt>
+<dt>SashAction(<i>action</i><code>)</code>&nbsp;or SashAction(<code>Key,</code><i>increment</i><code>,</code><i>direction</i><code>)</code>:</dt>
 <dd>The <code>Start</code> action activates the interactive placement of the pane&#8217;s borders. The <code>Move</code> action causes the sash to track the position of the pointer. If one of the panes reaches its minimum or maximum size, adjustment continues with the next adjustable pane. The <code>Commit</code> action ends sash motion.</dd>
 <dd>When sash action is caused by a keyboard event, the sash with the keyboard focus is moved according to the <i>increment</i> and <i>direction</i> specified. <code>DefaultIncr</code> adjusts the sash by one line. <code>LargeIncr</code> adjusts the sash by one view region. The <i>direction</i> is specified as either <code>Up</code>, <code>Down</code>, <code>Left</code>, or <code>Right</code>.</dd>
 <dd>Note that the SashAction action routine is not a direct action routine of the <code>XmPanedWindow,</code> but rather an action of the Sash control created by the <code>XmPanedWindow</code>.</dd></dl>

@@ -29,7 +29,7 @@ description: "ssyevd.f –"
  without guard digits, but we know of none.
  Because of large use of BLAS of level 3, SSYEVD needs N**2 more
  workspace than SSYEVX.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOBZ</i> </dd>
@@ -102,7 +102,7 @@ description: "ssyevd.f –"
  to compute an eigenvalue while working on the submatrix
  lying in rows and columns INFO/(N+1) through
  mod(INFO,N+1).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -115,9 +115,9 @@ description: "ssyevd.f –"
 <p> <code>Contributors: </code></p>
 <dl>
 <dd>Jeff Rutter, Computer Science Division, University of California at Berkeley, USA </dd>
-<p>&nbsp;<wbr>Modified by Francoise Tisseur, University of Tennessee&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Modified description of INFO. Sven, 16 Feb 05.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;Modified by Francoise Tisseur, University of Tennessee&nbsp; </p>
+<p>&nbsp;Modified description of INFO. Sven, 16 Feb 05.&nbsp; </p>
+<p>&nbsp;</dl>
 <p> Definition at line 183 of file ssyevd.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

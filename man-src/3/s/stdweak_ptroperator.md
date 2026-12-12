@@ -4,6 +4,7 @@ name: "stdweak_ptroperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdweak_ptroperator/"
+description: "std::weak_ptr<T>::operator= - std::weak_ptr<T>::operator="
 ---
 
 std::weak_ptr&lt;T&gt;::operator= - std::weak_ptr&lt;T&gt;::operator=
@@ -44,7 +45,7 @@ The implementation may meet the requirements without creating a temporary weak_p
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a new weak_ptr 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a new weak_ptr 
 constructor <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps the managed objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps the managed objects 
 swap <i>(public member function)</i> 

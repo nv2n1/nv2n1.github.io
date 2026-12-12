@@ -4,6 +4,7 @@ name: "stdexperimentalrangeswritable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangeswritable/"
+description: "std::experimental::ranges::Writable - std::experimental::ranges::Writable"
 ---
 
 std::experimental::ranges::Writable - std::experimental::ranges::Writable

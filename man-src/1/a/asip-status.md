@@ -16,8 +16,7 @@ description: "asip-status.pl – Queries AFP servers for their capabilities"
 <p> When you don&#8217;t supply :PORT, then the default AFP port, 548, will be used.</p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>/usr/bin/asip-status.pl</code> 192.168.21.2
 AFP reply from 192.168.21.2:548
@@ -37,8 +36,7 @@ Network address: 10.20 (ddp address)
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>/usr/bin/asip-status.pl</code> 192.168.21.1:10548
 AFP reply from 192.168.21.1:10548

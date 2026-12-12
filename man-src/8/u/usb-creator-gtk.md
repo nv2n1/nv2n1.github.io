@@ -10,16 +10,16 @@ description: "usb-creator-gtk – Ubuntu startup disk creation tool for Gtk+"
 <p>usb-creator-gtk &#8211; Ubuntu startup disk creation tool for Gtk+</p>
 <h2>Synopsis</h2>
 <p><code>usb-creator-gtk</code> [ -i | &#8211;iso &lt;img&gt; ]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[&nbsp;-h | &#8211;help&nbsp;]&nbsp;[&nbsp;&#8211;version&nbsp;]</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;-h | &#8211;help&nbsp;]&nbsp;[&nbsp;&#8211;version&nbsp;]</p>
 <h2>Description</h2>
 <p><code>usb-creator-gtk</code> takes an Ubuntu CD image file as input and writes it out in a usable form to a removable disk.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-i, &#8211;iso &lt;img&gt;</code></dt>
+<dt><code>-i, --iso &lt;img&gt;</code></dt>
 <dd>Provide a source image to pre- populate the UI.</dd>
 <dt><code>-h,</code>&#8211;help</dt>
 <dd>Print a summary of command line options and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Print the current version and exit.</dd></dl>
 <h2>Author</h2>
 <p><code>usb-creator-gtk</code> was written by Evan Dandrea &lt;evand [at] ubuntu.com&gt;. </p>

@@ -16,30 +16,30 @@ description: "seahorse-tool – PGP/GnuPG file encryption for the GNOME Desktop"
 <h2>OPTIONS</h2>
 <h3>Help options</h3>
 <dl>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd> Show summary of all options and exit.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Display brief usage message and exit. </dd>
 </dl>
 <h3>Application options</h3>
 <dl>
-<dt><code>-i </code><i>FILE</i>, <code>&#8211;import </code><i>FILE</i></dt>
+<dt><code>-i </code><i>FILE</i>, <code>--import </code><i>FILE</i></dt>
 <dd> Import keys from the FILE.</dd>
-<dt><code>-e </code><i>FILE</i>, <code>&#8211;encrypt </code><i>FILE</i></dt>
+<dt><code>-e </code><i>FILE</i>, <code>--encrypt </code><i>FILE</i></dt>
 <dd> Encrypt FILE.</dd>
-<dt><code>-s </code><i>FILE</i>, <code>&#8211;sign </code><i>FILE</i></dt>
+<dt><code>-s </code><i>FILE</i>, <code>--sign </code><i>FILE</i></dt>
 <dd> Sign FILE with default key.</dd>
-<dt><code>-n </code><i>FILE</i>, <code>&#8211;encrypt-sign </code><i>FILE</i></dt>
+<dt><code>-n </code><i>FILE</i>, <code>--encrypt-sign </code><i>FILE</i></dt>
 <dd> Encrypt and sign FILE with default key.</dd>
-<dt><code>-d </code><i>FILE</i>, <code>&#8211;decrypt </code><i>FILE</i></dt>
+<dt><code>-d </code><i>FILE</i>, <code>--decrypt </code><i>FILE</i></dt>
 <dd> Decrypt encrypted FILE.</dd>
-<dt><code>-v </code><i>FILE</i>, <code>&#8211;verify </code><i>FILE</i></dt>
+<dt><code>-v </code><i>FILE</i>, <code>--verify </code><i>FILE</i></dt>
 <dd> Verify signature FILE.</dd>
-<dt><code>-T, &#8211;uri-list</code></dt>
+<dt><code>-T, --uri-list</code></dt>
 <dd> Read list of URIs on standard in.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version information and exit.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show help options. </dd>
 </dl>
 <h3>Additional options</h3>
@@ -48,7 +48,7 @@ description: "seahorse-tool – PGP/GnuPG file encryption for the GNOME Desktop"
 <p> This man page describes <code>seahorse</code> version 0.9. </p>
 <h2>BUGS</h2>
 <p> If you find a bug, please report it at<br/>
-&nbsp;<wbr><i><a rel="nofollow" href="http://bugzilla.gnome.org/enter_bug.cgi?product=seahorse">http://bugzilla.gnome.org/enter_bug.cgi?product=seahorse</a></i>. </p>
+&nbsp;<i><a rel="nofollow" href="http://bugzilla.gnome.org/enter_bug.cgi?product=seahorse">http://bugzilla.gnome.org/enter_bug.cgi?product=seahorse</a></i>. </p>
 <h2>AUTHORS</h2>
 <p> Jacob Perkins &lt;jap1 [at] users.sourceforge.net&gt; </p>
 <p> Stef Walter &lt;stef [at] memberwebs.com&gt; </p>

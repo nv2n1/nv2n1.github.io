@@ -5,6 +5,7 @@ name: "rcapid"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rcapid/"
+description: "rcapid - remote CAPI server"
 ---
 
 rcapid - remote CAPI server
@@ -19,12 +20,12 @@ rcapid - remote CAPI server
 
  rcapid is a server to communicate with CAPI clients. It is designed to run from inetd. add the following line to /etc/services: 
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>capi 6000/tcp
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>capi 6000/tcp
  
 
  Add the following line to /etc/inetd.conf: 
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>capi stream tcp nowait.9999 /usr/sbin/rcapid rcapid
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>capi stream tcp nowait.9999 /usr/sbin/rcapid rcapid
 
 <h2>OPTIONS</h2>
 

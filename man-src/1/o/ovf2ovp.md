@@ -47,8 +47,7 @@ description: "ovf2ovp – convert virtual font file and associated font metrics 
 <h2>AUTHOR</h2>
 <p> According to the WEB documentation: </p>
 <dl>
-<dt>
-</dt><dd> <code>VFtoVP</code> is an extended version of the program <code>TFtoPL</code>, which is part of the standard TeXware library. The idea of a virtual font was inspired by the work of David R. Fuchs who designed a similar set of conventions in 1984 while developing a device driver for ArborText, Inc. He wrote a somewhat similar program called <code>AMFtoXPL</code>.</dd></dl>
+<dd> <code>VFtoVP</code> is an extended version of the program <code>TFtoPL</code>, which is part of the standard TeXware library. The idea of a virtual font was inspired by the work of David R. Fuchs who designed a similar set of conventions in 1984 while developing a device driver for ArborText, Inc. He wrote a somewhat similar program called <code>AMFtoXPL</code>.</dd></dl>
 <p> Thus, <code>ovf2ovp</code> is based on the WEB source code for <code><a href="/docs/linux/man/1-vftovp/">vftovp</a></code>(1), although nowadays it is a link to <code>omfonts</code>, implemented entirely in C. </p>
 <p> The primary authors of Omega are John Plaice and Yannis Haralambous. Omega (and Aleph) are now maintained as part of TeX Live. </p>
 <p> This manual page was written by C.M. Connelly &lt;cmc [at] debian.org&gt;, for the Debian GNU/Linux system. It may be used by other distributions without contacting the author. Any mistakes or omissions in the manual page are my fault; inquiries about or corrections to this manual page should be directed to me (and not to the primary author). </p>

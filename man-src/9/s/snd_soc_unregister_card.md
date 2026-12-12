@@ -4,6 +4,7 @@ name: "snd_soc_unregister_card"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_unregister_card/"
+description: "snd_soc_unregister_card - Unregister a card with the ASoC core"
 ---
 
 snd_soc_unregister_card - Unregister a card with the ASoC core
@@ -15,7 +16,7 @@ snd_soc_unregister_card - Unregister a card with the ASoC core
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>Card to unregister</dd></dl>
+<dl><dd>Card to unregister</dd></dl>
 
 <h2>Copyright</h2>
 

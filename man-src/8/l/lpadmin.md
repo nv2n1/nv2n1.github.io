@@ -26,12 +26,10 @@ description: "lpadmin – configure cups printers and classes"
 <dt><code>-m </code><i>model</i></dt>
 <dd>Sets a standard PPD file for the printer from the <i>model</i> directory or using one of the driver interfaces. Use the <i>-m</i> option with the <code><a href="/docs/linux/man/8-lpinfo/">lpinfo</a></code>(8) command to get a list of supported models. The model &quot;raw&quot; clears any existing PPD file and the model &quot;everywhere&quot; queries the printer referred to by the specified IPP <i>device-uri</i>. Note: Models other than &quot;everywhere&quot; are deprecated and will not be supported in a future version of CUPS.</dd>
 <dt><code>-o cupsIPPSupplies=true</code></dt>
-<dd>
-</dd><dt><code>-o cupsIPPSupplies=false</code></dt>
+<dt><code>-o cupsIPPSupplies=false</code></dt>
 <dd>Specifies whether IPP supply level values should be reported.</dd>
 <dt><code>-o cupsSNMPSupplies=true</code></dt>
-<dd>
-</dd><dt><code>-o cupsSNMPSupplies=false</code></dt>
+<dt><code>-o cupsSNMPSupplies=false</code></dt>
 <dd>Specifies whether SNMP supply level (RFC 3805) values should be reported.</dd>
 <dt><code>-o job-k-limit=</code><i>value</i></dt>
 <dd>Sets the kilobyte limit for per-user quotas. The value is an integer number of kilobytes; one kilobyte is 1024 bytes.</dd>
@@ -40,8 +38,7 @@ description: "lpadmin – configure cups printers and classes"
 <dt><code>-o job-quota-period=</code><i>value</i></dt>
 <dd>Sets the accounting period for per-user quotas. The value is an integer number of seconds; 86,400 seconds are in one day.</dd>
 <dt><code>-o job-sheets-default=</code><i>banner</i></dt>
-<dd>
-</dd><dt><code>-o job-sheets-default=</code><i>banner</i><code>,</code><i>banner</i></dt>
+<dt><code>-o job-sheets-default=</code><i>banner</i><code>,</code><i>banner</i></dt>
 <dd>Sets the default banner page(s) to use for print jobs.</dd>
 <dt><code>-o </code><i>name</i><code>=</code><i>value</i></dt>
 <dd>Sets a PPD option for the printer. PPD options can be listed using the <i>-l</i> option with the <code><a href="/docs/linux/man/1-lpoptions/">lpoptions</a></code>(1) command.</dd>
@@ -52,8 +49,7 @@ description: "lpadmin – configure cups printers and classes"
 <dt><code>-o printer-error-policy=</code><i>name</i></dt>
 <dd>Sets the policy for errors such as printers that cannot be found or accessed, don&#8217;t support the format being printed, fail during submission of the print data, or cause one or more filters to crash. The name must be one of &quot;abort-job&quot; (abort the job on error), &quot;retry-job&quot; (retry the job at a future time), &quot;retry-current-job&quot; (retry the current job immediately), or &quot;stop-printer&quot; (stop the printer on error). The default error policy is &quot;stop-printer&quot; for printers and &quot;retry-current-job&quot; for classes.</dd>
 <dt><code>-o printer-is-shared=true</code></dt>
-<dd>
-</dd><dt><code>-o printer-is-shared=false</code></dt>
+<dt><code>-o printer-is-shared=false</code></dt>
 <dd>Sets the destination to shared/published or unshared/unpublished. Shared/published destinations are publicly announced by the server on the LAN based on the browsing configuration in <i>cupsd.conf</i>, while unshared/unpublished destinations are not announced. The default value is &quot;true&quot;.</dd>
 <dt><code>-o printer-op-policy=</code><i>name</i></dt>
 <dd>Sets the IPP operation policy associated with the destination. The name must be defined in the <i>cupsd.conf</i> in a Policy section. The default operation policy is &quot;default&quot;.</dd>
@@ -62,12 +58,9 @@ description: "lpadmin – configure cups printers and classes"
 <dt><code>-r </code><i>class</i></dt>
 <dd>Removes the named <i>printer</i> from <i>class</i>. If the resulting class becomes empty it is removed.</dd>
 <dt><code>-u allow:</code>{<i>user</i>|<code>@</code><i>group</i>}{<code>,</code><i>user</i>|<code>,@</code><i>group</i>}*</dt>
-<dd>
-</dd><dt><code>-u deny:</code>{<i>user</i>|<code>@</code><i>group</i>}{<code>,</code><i>user</i>|<code>,@</code><i>group</i>}*</dt>
-<dd>
-</dd><dt><code>-u allow:all</code></dt>
-<dd>
-</dd><dt><code>-u deny:none</code></dt>
+<dt><code>-u deny:</code>{<i>user</i>|<code>@</code><i>group</i>}{<code>,</code><i>user</i>|<code>,@</code><i>group</i>}*</dt>
+<dt><code>-u allow:all</code></dt>
+<dt><code>-u deny:none</code></dt>
 <dd>Sets user-level access control on a destination. Names starting with &quot;@&quot; are interpreted as UNIX groups. The latter two forms turn user-level access control off. Note: The user &#8216;root&#8217; is not granted special access &#8211; using &quot;-u allow:foo,bar&quot; will allow users &#8216;foo&#8217; and &#8216;bar&#8217; to access the printer but NOT &#8216;root&#8217;.</dd>
 <dt><code>-v &quot;</code><i>device-uri</i><code>&quot;</code></dt>
 <dd>Sets the <i>device-uri</i> attribute of the printer queue. Use the <i>-v</i> option with the <code><a href="/docs/linux/man/8-lpinfo/">lpinfo</a></code>(8) command to get a list of supported device URIs and schemes.</dd>

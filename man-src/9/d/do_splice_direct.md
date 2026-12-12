@@ -13,8 +13,7 @@ description: "do_splice_direct – splices data directly between two files"
 <h2>Arguments</h2>
 <p><i>in</i></p>
 <dl>
-<dd>
-</dd><dd>file to splice from</dd></dl>
+<dd>file to splice from</dd></dl>
 <p> <i>ppos</i></p>
 <dl>
 <dd>input file offset</dd></dl>

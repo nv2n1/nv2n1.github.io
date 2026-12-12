@@ -4,6 +4,7 @@ name: "ncl_agsetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_agsetc/"
+description: "AGSETC - Allows a user program to (in effect) store a character string as the value of a specified single parameter."
 ---
 
 AGSETC - Allows a user program to (in effect) store a character string as the value of a specified single parameter. 
@@ -16,7 +17,7 @@ AGSETC - Allows a user program to (in effect) store a character string as the va
 </dt><dd>(an input expression of type CHARACTER) is a parameter identifier, as described for AGSETP, above. The specified parameter must be one of those which intrinsically have values of type character: 'LINE/END.', 'LABEL/NAME.', 'LINE/ TEXT.', or 'DASH/PATTERN/n.'
 </dd><dt>CUSR
 </dt><dd>(an input expression of type CHARACTER) is the desired character string.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If 'LINE/END.' is being set, only the first character of CUSR will be used.
 </dd><dt>&bull;
 </dt><dd>If 'LABEL/NAME.' is being set, the length of the string CUSR will be taken to be &quot;MAX(1,LEN(CUSR))&quot;.

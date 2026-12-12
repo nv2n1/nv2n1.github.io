@@ -4,6 +4,7 @@ name: "ncl_c_ftgeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftgeti/"
+description: "c_ftgeti - retrieve an int valued parameter"
 ---
 
 c_ftgeti - retrieve an int valued parameter

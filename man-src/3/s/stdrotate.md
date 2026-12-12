@@ -49,22 +49,22 @@ The iterator equal to first + (last &#8211; n_first) <i>(since C++11)</i> </p>
 * If the algorithm fails to allocate memory, std::bad_alloc is thrown.</p>
 <h2>Possible implementation</h2>
 <p>See also the implementations in libstdc++ and libc++. </p>
-<p>&nbsp;<wbr>&nbsp;template&lt;class ForwardIt&gt;<br/>
-&nbsp;<wbr>&nbsp;ForwardIt rotate(ForwardIt first, ForwardIt n_first, ForwardIt last)<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if(first == n_first) return last;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if(n_first == last) return first; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ForwardIt read = n_first;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ForwardIt write = first;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ForwardIt next_read = first; // read position for when &quot;read&quot; hits &quot;last&quot; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;while(read != last) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if(write == next_read) next_read = read; // track where &quot;first&quot; went<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::iter_swap(write++, read++);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// rotate the remaining sequence into place<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(rotate)(write, next_read, last);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return write;<br/>
-&nbsp;<wbr>&nbsp;}</p>
+<p>&nbsp;&nbsp;template&lt;class ForwardIt&gt;<br/>
+&nbsp;&nbsp;ForwardIt rotate(ForwardIt first, ForwardIt n_first, ForwardIt last)<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if(first == n_first) return last;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if(n_first == last) return first; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ForwardIt read = n_first;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ForwardIt write = first;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ForwardIt next_read = first; // read position for when &quot;read&quot; hits &quot;last&quot; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while(read != last) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if(write == next_read) next_read = read; // track where &quot;first&quot; went<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::iter_swap(write++, read++);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// rotate the remaining sequence into place<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(rotate)(write, next_read, last);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return write;<br/>
+&nbsp;&nbsp;}</p>
 <h2>Example</h2>
 <p>std::rotate is a common building block in many algorithms. This example demonstrates insertion sort:<br/>
  // Run this code </p>
@@ -105,10 +105,10 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;before sort: 2 4 2 0 5 10 7 3 7 1<br/>
-&nbsp;<wbr>&nbsp;after sort: 0 1 2 2 3 4 5 7 7 10<br/>
-&nbsp;<wbr>&nbsp;simple rotate left : 1 2 2 3 4 5 7 7 10 0<br/>
-&nbsp;<wbr>&nbsp;simple rotate right: 0 1 2 2 3 4 5 7 7 10</p>
+<p>&nbsp;&nbsp;before sort: 2 4 2 0 5 10 7 3 7 1<br/>
+&nbsp;&nbsp;after sort: 0 1 2 2 3 4 5 7 7 10<br/>
+&nbsp;&nbsp;simple rotate left : 1 2 2 3 4 5 7 7 10 0<br/>
+&nbsp;&nbsp;simple rotate right: 0 1 2 2 3 4 5 7 7 10</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies and rotate a range of elements<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies and rotate a range of elements<br/>
 rotate_copy <i>(function template)</i> </p>

@@ -13,8 +13,7 @@ description: "ata_host_suspend – suspend host"
 <h2>Arguments</h2>
 <p><i>host</i></p>
 <dl>
-<dd>
-</dd><dd>host to suspend</dd></dl>
+<dd>host to suspend</dd></dl>
 <p> <i>mesg</i></p>
 <dl>
 <dd>PM message</dd></dl>

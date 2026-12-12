@@ -5,6 +5,7 @@ name: "urxvt-background"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt-background/"
+description: "background - manage terminal background"
 ---
 
 background - manage terminal background 
@@ -241,8 +242,7 @@ scale keep
 </dt><dd> Returns the root window pixmap, that is, hopefully, the background image of your screen. 
  This function makes your expression root sensitive, that means it will be reevaluated when the bg image changes.
 </dd><dt>solid $colour
-</dt><dd>
-</dd><dt>solid $width, $height, $colour
+</dt><dt>solid $width, $height, $colour
 </dt><dd> Creates a new image and completely fills it with the given colour. The image is set to tiling mode. 
  If <tt>$width</tt> and <tt>$height</tt> are omitted, it creates a 1x1 image, which is useful for solid backgrounds or for use in filtering effects.
 </dd><dt>clone $img
@@ -285,8 +285,7 @@ scale keep
  The following functions provide variable data such as the terminal window dimensions. They are not (Perl-) variables, they just return stuff that varies. Most of them make your expression sensitive to some events, for example using <tt>&quot;TW&quot;</tt> (terminal width) means your expression is evaluated again when the terminal is resized.
 <dl>
 <dt>TX
-</dt><dd>
-</dd><dt>TY
+</dt><dt>TY
 </dt><dd> Return the X and Y coordinates of the terminal window (the terminal window is the full window by default, and the character area only when in border-respect mode). 
  Using these functions makes your expression sensitive to window moves. 
  These functions are mainly useful to align images to the root window. 
@@ -295,8 +294,7 @@ scale keep
    move -TX, -TY, keep { load &quot;mybg.png&quot; }
 </pre>
 </dd><dt>TW
-</dt><dd>
-</dd><dt>TH
+</dt><dt>TH
 </dt><dd> Return the width (<tt>&quot;TW&quot;</tt>) and height (<tt>&quot;TH&quot;</tt>) of the terminal window (the terminal window is the full window by default, and the character area only when in border-respect mode). 
  Using these functions makes your expression sensitive to window resizes. 
  These functions are mainly useful to scale images, or to clip images to the window size to conserve memory. 
@@ -333,10 +331,8 @@ FOCUS ? keep{load "has_focus.jpg"} : keep
  The following operators modify the shape, size or position of the image.
 <dl>
 <dt>clip $img
-</dt><dd>
-</dd><dt>clip $width, $height, $img
-</dt><dd>
-</dd><dt>clip $x, $y, $width, $height, $img
+</dt><dt>clip $width, $height, $img
+</dt><dt>clip $x, $y, $width, $height, $img
 </dt><dd> Clips an image to the given rectangle. If the rectangle is outside the image area (e.g. when <tt>$x</tt> or <tt>$y</tt> are negative) or the rectangle is larger than the image, then the tiling mode defines how the extra pixels will be filled. 
  If <tt>$x</tt> and <tt>$y</tt> are missing, then <tt>0</tt> is assumed for both. 
  If <tt>$width</tt> and <tt>$height</tt> are missing, then the window size will be assumed. 
@@ -345,22 +341,18 @@ FOCUS ? keep{load "has_focus.jpg"} : keep
    clip keep { blur 10, load &quot;mybg.png&quot; }
 </pre>
 </dd><dt>scale $img
-</dt><dd>
-</dd><dt>scale $size_factor, $img
-</dt><dd>
-</dd><dt>scale $width_factor, $height_factor, $img
+</dt><dt>scale $size_factor, $img
+</dt><dt>scale $width_factor, $height_factor, $img
 </dt><dd> Scales the image by the given factors in horizontal (<tt>$width</tt>) and vertical (<tt>$height</tt>) direction. 
  If only one factor is given, it is used for both directions. 
  If no factors are given, scales the image to the window size without keeping aspect.
 </dd><dt>resize $width, $height, $img
 </dt><dd> Resizes the image to exactly <tt>$width</tt> times <tt>$height</tt> pixels.
 </dd><dt>fit $img
-</dt><dd>
-</dd><dt>fit $width, $height, $img
+</dt><dt>fit $width, $height, $img
 </dt><dd> Fits the image into the given <tt>$width</tt> and <tt>$height</tt> without changing aspect, or the terminal size. That means it will be shrunk or grown until the whole image fits into the given area, possibly leaving borders.
 </dd><dt>cover $img
-</dt><dd>
-</dd><dt>cover $width, $height, $img
+</dt><dt>cover $width, $height, $img
 </dt><dd> Similar to <tt>&quot;fit&quot;</tt>, but shrinks or grows until all of the area is covered by the image, so instead of potentially leaving borders, it will cut off image data that doesn't fit.
 </dd><dt>move $dx, $dy, $img
 </dt><dd> Moves the image by <tt>$dx</tt> pixels in the horizontal, and <tt>$dy</tt> pixels in the vertical. 
@@ -375,8 +367,7 @@ FOCUS ? keep{load "has_focus.jpg"} : keep
    align 1, 0.5, pad $img
 </pre>
 </dd><dt>center $img
-</dt><dd>
-</dd><dt>center $width, $height, $img
+</dt><dt>center $width, $height, $img
 </dt><dd> Centers the image, i.e. the center of the image is moved to the center of the terminal window (or the box specified by <tt>$width</tt> and <tt>$height</tt> if given). 
  Example: load an image and center it. 
  <pre>
@@ -416,19 +407,15 @@ FOCUS ? keep{load "has_focus.jpg"} : keep
 </dd><dt>shade $factor, $img
 </dt><dd> Shade the image by the given factor.
 </dd><dt>contrast $factor, $img
-</dt><dd>
-</dd><dt>contrast $r, $g, $b, $img
-</dt><dd>
-</dd><dt>contrast $r, $g, $b, $a, $img
+</dt><dt>contrast $r, $g, $b, $img
+</dt><dt>contrast $r, $g, $b, $a, $img
 </dt><dd> Adjusts the <i>contrast</i> of an image. 
  The first form applies a single <tt>$factor</tt> to red, green and blue, the second form applies separate factors to each colour channel, and the last form includes the alpha channel. 
  Values from 0 to 1 lower the contrast, values higher than 1 increase the contrast. 
  Due to limitations in the underlying XRender extension, lowering contrast also reduces brightness, while increasing contrast currently also increases brightness.
 </dd><dt>brightness $bias, $img
-</dt><dd>
-</dd><dt>brightness $r, $g, $b, $img
-</dt><dd>
-</dd><dt>brightness $r, $g, $b, $a, $img
+</dt><dt>brightness $r, $g, $b, $img
+</dt><dt>brightness $r, $g, $b, $a, $img
 </dt><dd> Adjusts the brightness of an image. 
  The first form applies a single <tt>$bias</tt> to red, green and blue, the second form applies separate biases to each colour channel, and the last form includes the alpha channel. 
  Values less than 0 reduce brightness, while values larger than 0 increase it. Useful range is from -1 to 1 - the former results in a black, the latter in a white picture. 
@@ -442,15 +429,12 @@ FOCUS ? keep{load "has_focus.jpg"} : keep
    muladd $c, (1 - $c) * 0.5, $img
 </pre>
 </dd><dt>blur $radius, $img
-</dt><dd>
-</dd><dt>blur $radius_horz, $radius_vert, $img
+</dt><dt>blur $radius_horz, $radius_vert, $img
 </dt><dd> Gaussian-blurs the image with (roughly) <tt>$radius</tt> pixel radius. The radii can also be specified separately. 
  Blurring is often <i>very</i> slow, at least compared or other operators. Larger blur radii are slower than smaller ones, too, so if you don't want to freeze your screen for long times, start experimenting with low values for radius (&lt;5).
 </dd><dt>focus_fade $img
-</dt><dd>
-</dd><dt>focus_fade $factor, $img
-</dt><dd>
-</dd><dt>focus_fade $factor, $color, $img
+</dt><dt>focus_fade $factor, $img
+</dt><dt>focus_fade $factor, $color, $img
 </dt><dd> Fades the image by the given factor (and colour) when focus is lost (the same as the <tt>&quot;-fade&quot;</tt>/<tt>&quot;-fadecolor&quot;</tt> command line options, which also supply the default values for <tt>&quot;factor&quot;</tt> and <tt>$color</tt>. Unlike with <tt>&quot;-fade&quot;</tt>, the <tt>$factor</tt> is a real value, not a percentage value (that is, 0..1, not 0..100). 
  Example: do the right thing when focus fading is requested. 
  <pre>
@@ -477,6 +461,4 @@ FOCUS ? keep{load "has_focus.jpg"} : keep
 
 
 <dt><a HREF="#lbAJ">REFERENCE</a>
-</dt><dd>
-
-</dd></dl>
+</dt></dl>

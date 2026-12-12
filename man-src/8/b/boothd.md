@@ -59,10 +59,10 @@ unreachable sites don't have this ticket as granted.</pre>
 <p> <code>-C</code></p>
 <dl>
 <dd><i>wait for ticket commit to CIB</i>: The client waits for the ticket commit to CIB (only for grant requests). If one or more sites are unreachable, this takes the ticket expire time (plus, if defined, the <i>acquire-after</i> time).</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Give a short usage output.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Report version information.</dd></dl>
 <p> <code>-S</code></p>

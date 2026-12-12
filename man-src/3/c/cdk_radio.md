@@ -214,8 +214,7 @@ void setCDKRadioVerticalChar(
 <dt><code>shadow</code></dt>
 <dd> turns the shadow on or off around this widget.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
+<dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
 <dt><code>positionCDKRadio</code></dt>
 <dd> allows the user to move the widget around the screen via the cursor/keypad keys. See cdk_position (3) for key bindings.</dd>
 <dt><code>setCDKRadio</code></dt>

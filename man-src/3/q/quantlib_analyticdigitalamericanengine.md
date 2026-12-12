@@ -21,8 +21,7 @@ description: "QuantLib::AnalyticDigitalAmericanEngine – Analytic pricing engin
 <dd>add more greeks (as of now only delta and rho available)</dd></dl>
 <p> <code>Tests</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>the correctness of the returned value in case of cash-or-nothing at-hit digital payoff is tested by reproducing results available in literature.</dd>
 <dt>*</dt>

@@ -5,6 +5,7 @@ name: "fi_strerror"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fi_strerror/"
+description: "fi_strerror - display libfabric error strings"
 ---
 
 fi_strerror - display libfabric error strings 
@@ -12,8 +13,7 @@ fi_strerror - display libfabric error strings
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 fi_strerror FI_ERROR_CODE
 </pre></dd></dl>
 

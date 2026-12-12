@@ -5,6 +5,7 @@ name: "mlx5dv_devx_subscribe_devx_event"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_devx_subscribe_devx_event/"
+description: "mlx5dv_devx_subscribe_devx_event - Subscribe over an event channel for device events. mlx5dv_devx_subscribe_devx_event_fd - Subscribe over an event channel..."
 ---
 
 mlx5dv_devx_subscribe_devx_event - Subscribe over an event channel for device events. 
@@ -14,8 +15,7 @@ mlx5dv_devx_subscribe_devx_event - Subscribe over an event channel for device ev
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 int mlx5dv_devx_subscribe_devx_event(struct mlx5dv_devx_event_channel *dv_event_channel,
                                      struct mlx5dv_devx_obj *obj,

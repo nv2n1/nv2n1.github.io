@@ -9,20 +9,20 @@ description: "chroot – run command or interactive shell with special root dire
 
 <p>chroot &#8211; run command or interactive shell with special root directory</p>
 <h2>Synopsis</h2>
-<p><code>chroot</code> [<i>,OPTION/</i>] <i>,NEWROOT /</i>[<i>,COMMAND /</i>[<i>,ARG/</i>]&#8230;]<br/>
- <code>chroot</code> <i>,OPTION/</i></p>
+<p><code>chroot</code> [<i>OPTION</i>] <i>NEWROOT </i>[<i>COMMAND </i>[<i>ARG</i>]&#8230;]<br/>
+ <code>chroot</code> <i>OPTION</i></p>
 <h2>Description</h2>
 <p>Run COMMAND with root directory set to NEWROOT.</p>
 <dl>
-<dt><code>&#8211;groups</code>=<i>,G_LIST/</i></dt>
+<dt><code>--groups</code>=<i>G_LIST</i></dt>
 <dd>specify supplementary groups as g1,g2,..,gN</dd>
-<dt><code>&#8211;userspec</code>=<i>,USER/</i>:GROUP</dt>
+<dt><code>--userspec</code>=<i>USER</i>:GROUP</dt>
 <dd>specify user and group (ID or name) to use</dd>
-<dt><code>&#8211;skip-chdir</code></dt>
+<dt><code>--skip-chdir</code></dt>
 <dd>do not change working directory to &#8216;/&#8217;</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>output version information and exit</dd></dl>
 <p> If no command is given, run &#8216;&quot;$SHELL&quot; <code>-i</code>&#8216; (default: &#8216;/bin/sh <code>-i</code>&#8216;).</p>
 <h2>Author</h2>

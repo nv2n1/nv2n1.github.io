@@ -23,7 +23,7 @@ description: "ssygv.f –"
  A*x=(lambda)*B*x, A*Bx=(lambda)*x, or B*A*x=(lambda)*x.
  Here A and B are assumed to be symmetric and B is also
  positive definite.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>ITYPE</i> </dd>
@@ -101,7 +101,7 @@ description: "ssygv.f –"
  minor of order i of B is not positive definite.
  The factorization of B could not be completed and
  no eigenvalues or eigenvectors were computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

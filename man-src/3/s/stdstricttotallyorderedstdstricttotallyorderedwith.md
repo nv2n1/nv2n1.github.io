@@ -4,6 +4,7 @@ name: "stdstricttotallyorderedstdstricttotallyorderedwith"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstricttotallyorderedstdstricttotallyorderedwith/"
+description: "std::StrictTotallyOrdered,std::StrictTotallyOrderedWith - std::StrictTotallyOrdered,std::StrictTotallyOrderedWith"
 ---
 
 std::StrictTotallyOrdered,std::StrictTotallyOrderedWith - std::StrictTotallyOrdered,std::StrictTotallyOrderedWith

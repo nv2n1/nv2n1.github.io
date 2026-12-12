@@ -19,8 +19,7 @@ description: "checkrad — See if a user is (still) logged in on a certain port.
 <dt>nas-type</dt>
 <dd>Type of port/NAS. Can be one of: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>ascend</dd>
 <dt>&bull;</dt>

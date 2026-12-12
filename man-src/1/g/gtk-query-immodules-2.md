@@ -21,8 +21,7 @@ description: "gtk-query-immodules-2.0 – Input method module registration utili
 <h2>OPTIONS</h2>
 <p> &#8211;update-cache</p>
 <dl>
-<dt>
-</dt><dd> Write the output to the default cache location instead of stdout</dd></dl>
+<dd> Write the output to the default cache location instead of stdout</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> The environment variable <code>GTK_PATH</code> can be used to prepend directories to the input method module path.</p>
 <h2>BUGS</h2>

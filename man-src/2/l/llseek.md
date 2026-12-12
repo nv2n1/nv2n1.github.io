@@ -22,8 +22,7 @@ int _llseek(unsigned int fd, unsigned long offset_high,
 <p> Note: for information about the <code>llseek</code>(3) library function, see <code><a href="/docs/linux/man/3-lseek64/">lseek64</a></code>(3). </p>
 <p> The <code>_llseek</code>() system call repositions the offset of the open file description associated with the file descriptor <i>fd</i> to the value</p>
 <dl>
-<dt>
-</dt><dd> (offset_high &lt;&lt; 32) | offset_low</dd></dl>
+<dd> (offset_high &lt;&lt; 32) | offset_low</dd></dl>
 <p> This new offset is a byte offset relative to the beginning of the file, the current file offset, or the end of the file, depending on whether <i>whence</i> is <code>SEEK_SET</code>, <code>SEEK_CUR</code>, or <code>SEEK_END</code>, respectively. </p>
 <p> The new file offset is returned in the argument <i>result</i>. The type <i>loff_t</i> is a 64-bit signed type. </p>
 <p> This system call exists on various 32-bit platforms to support seeking to large file offsets.</p>

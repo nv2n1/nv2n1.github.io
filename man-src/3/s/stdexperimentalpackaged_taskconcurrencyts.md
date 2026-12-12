@@ -4,6 +4,7 @@ name: "stdexperimentalpackaged_taskconcurrencyts"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpackaged_taskconcurrencyts/"
+description: "std::experimental::packaged_task(concurrencyTS) - std::experimental::packaged_task(concurrencyTS)"
 ---
 
 std::experimental::packaged_task(concurrencyTS) - std::experimental::packaged_task(concurrencyTS)

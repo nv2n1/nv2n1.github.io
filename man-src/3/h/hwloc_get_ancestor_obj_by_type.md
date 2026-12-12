@@ -30,7 +30,6 @@ description: "hwlocality_helper_ancestors – Looking at Ancestor and Child Obje
 <p> Returns true if obj is inside the subtree beginning with ancestor object subtree_root. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> This function assumes that both obj and subtree_root have a cpuset.</dd></dl>
+<dd> This function assumes that both obj and subtree_root have a cpuset.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for Hardware Locality (hwloc) from the source code. </p>

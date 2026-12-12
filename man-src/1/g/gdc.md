@@ -15,18 +15,18 @@ description: "gdc – Client utility for GoodData on-demand Business Intelligenc
 <p> <code>gdc</code> is the command-line and interactive client for GoodData REST-ful service API built on top of WWW::GoodData client library.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print a brief help message and exits.</dd>
-<dt><code>-H</code>, <code>&#8211;man</code></dt>
+<dt><code>-H</code>, <code>--man</code></dt>
 <dd> Prints the manual page and exits.</dd>
-<dt><code>-u</code>, <code>&#8211;user</code> <code>&lt;email&gt;</code></dt>
+<dt><code>-u</code>, <code>--user</code> <code>&lt;email&gt;</code></dt>
 <dd> Use the identity of specified user. See also the <code>login</code> command.</dd>
-<dt><code>-p</code>, <code>&#8211;password</code></dt>
-<dd> Log in on start, provided <code>&#8211;user</code> option was set as well.</dd>
-<dt><code>-P</code>, <code>&#8211;project</code></dt>
+<dt><code>-p</code>, <code>--password</code></dt>
+<dd> Log in on start, provided <code>--user</code> option was set as well.</dd>
+<dt><code>-P</code>, <code>--project</code></dt>
 <dd> Project URI. It is used as a default value for commands that accept project URI option (such as <code>rmproject</code> and <code>lsreports</code>) and can be changed from within the shell (see <code>project</code> and <code>mkproject</code> commands). </dd>
 <p> No checking is done with the project URI util a command that acts upon the project is issued.</p>
-<dt><code>-r</code>, <code>&#8211;root</code></dt>
+<dt><code>-r</code>, <code>--root</code></dt>
 <dd> URL of the service API root. Defaults to &lt;<a rel="nofollow" href="https://secure.gooddata.com/gdc/">https://secure.gooddata.com/gdc/</a>&gt;.</dd></dl>
 <h2>COMMANDS</h2>
 <h3>shell</h3>
@@ -37,139 +37,139 @@ description: "gdc – Client utility for GoodData on-demand Business Intelligenc
 <p> If the password is not specified, it is requested from terminal provided terminal echo can be turned off. </p>
 <p> This action is taken implicitly if user name has been specified.</p>
 <dl>
-<dt><code>-u</code>, <code>&#8211;user</code> <code>&lt;email&gt;</code></dt>
+<dt><code>-u</code>, <code>--user</code> <code>&lt;email&gt;</code></dt>
 <dd> Alternative way to specifiy user login.</dd>
-<dt><code>-p</code>, <code>&#8211;password</code></dt>
+<dt><code>-p</code>, <code>--password</code></dt>
 <dd> Alternative way to specifiy user password.</dd></dl>
 <h3>logout</h3>
 <p> Drop credentials if user is logged in, otherwise do nothing. Automatically done upon utility exit.</p>
 <h3>project [uri]</h3>
 <p> Change or print the default project URI. Default project is used by various commands involving projects, including <code>mkproject</code> and <code>rmproject</code>.</p>
 <dl>
-<dt><code>-P</code>, <code>&#8211;project</code></dt>
+<dt><code>-P</code>, <code>--project</code></dt>
 <dd> Project URI. No checking is done with the project URI.</dd></dl>
 <h3>lsprojects</h3>
 <p> Print a list of available projects.</p>
 <dl>
-<dt><code>-v</code>, <code>&#8211;long</code></dt>
+<dt><code>-v</code>, <code>--long</code></dt>
 <dd> Add unnecessary details.</dd></dl>
 <h3>lsroles</h3>
 <p> Print a list of available roles in project.</p>
 <dl>
-<dt><code>-P</code>, <code>&#8211;project</code></dt>
-<dd> Set or override the project to act on. See global <code>&#8211;project</code> option for the detailed description.</dd></dl>
+<dt><code>-P</code>, <code>--project</code></dt>
+<dd> Set or override the project to act on. See global <code>--project</code> option for the detailed description.</dd></dl>
 <h3>rmproject</h3>
 <p> Delete a project.</p>
 <dl>
-<dt><code>-P</code>, <code>&#8211;project</code></dt>
-<dd> Set or override the project to act on. See global <code>&#8211;project</code> option for the detailed description.</dd></dl>
+<dt><code>-P</code>, <code>--project</code></dt>
+<dd> Set or override the project to act on. See global <code>--project</code> option for the detailed description.</dd></dl>
 <h3>mkuser &lt;email&gt; &lt;firstname&gt; &lt;lastname&gt;</h3>
 <p> Create user.</p>
 <dl>
-<dt><code>-d</code>, <code>&#8211;domain</code></dt>
+<dt><code>-d</code>, <code>--domain</code></dt>
 <dd> URI of an user domain in which will be user created. </dd>
 <p> Defaults to <tt>&quot;/gdc/account/domains/default&quot;</tt>, which is almost definitely useless to you. Get a proper domain URI from your support representative.</p>
-<dt><code>-e</code>, <code>&#8211;email</code></dt>
+<dt><code>-e</code>, <code>--email</code></dt>
 <dd> User email.</dd>
-<dt><code>-l</code>, <code>&#8211;login</code></dt>
+<dt><code>-l</code>, <code>--login</code></dt>
 <dd> User login. Same as email if no login is provided</dd>
-<dt><code>-p</code>, <code>&#8211;password</code></dt>
+<dt><code>-p</code>, <code>--password</code></dt>
 <dd> User password. Will be asked for if not provided.</dd>
-<dt><code>-f</code>, <code>&#8211;firstname</code></dt>
+<dt><code>-f</code>, <code>--firstname</code></dt>
 <dd> User first name.</dd>
-<dt><code>-l</code>, <code>&#8211;lastname</code></dt>
+<dt><code>-l</code>, <code>--lastname</code></dt>
 <dd> User last name.</dd>
-<dt><code>-t</code>, <code>&#8211;phone</code></dt>
+<dt><code>-t</code>, <code>--phone</code></dt>
 <dd> User phone number.</dd>
-<dt><code>-c</code>, <code>&#8211;company</code></dt>
+<dt><code>-c</code>, <code>--company</code></dt>
 <dd> User company.</dd>
-<dt><code>-o</code>, <code>&#8211;sso</code></dt>
+<dt><code>-o</code>, <code>--sso</code></dt>
 <dd> User company&#8217;s DNS suffix, if SSO is used.</dd></dl>
 <h3>mkproject &lt;title&gt; [summary]</h3>
 <p> Create a project.</p>
 <dl>
-<dt><code>-t</code>, <code>&#8211;title</code></dt>
+<dt><code>-t</code>, <code>--title</code></dt>
 <dd> Title of the project.</dd>
-<dt><code>-s</code>, <code>&#8211;summary</code></dt>
+<dt><code>-s</code>, <code>--summary</code></dt>
 <dd> Descriptive summary of the project.</dd>
-<dt><code>-e</code>, <code>&#8211;template</code></dt>
+<dt><code>-e</code>, <code>--template</code></dt>
 <dd> Project template. The list of valid project templates is available from the template server: &lt;<a rel="nofollow" href="https://secure.gooddata.com/projectTemplates/">https://secure.gooddata.com/projectTemplates/</a>&gt;.</dd>
-<dt><code>-d</code>, <code>&#8211;driver</code></dt>
+<dt><code>-d</code>, <code>--driver</code></dt>
 <dd> Valid db engine drivers are &#8216;Pg&#8217; (default) and &#8216;mysql&#8217;.</dd>
-<dt><code>-k</code>, <code>&#8211;token</code></dt>
+<dt><code>-k</code>, <code>--token</code></dt>
 <dd> Authorization token.</dd></dl>
 <h3>lsreports</h3>
 <p> Print a list of reports in a project.</p>
 <dl>
-<dt><code>-P</code>, <code>&#8211;project</code></dt>
-<dd> Set or override the project to act on. See global <code>&#8211;project</code> option for the detailed description.</dd>
-<dt><code>-v</code>, <code>&#8211;long</code></dt>
+<dt><code>-P</code>, <code>--project</code></dt>
+<dd> Set or override the project to act on. See global <code>--project</code> option for the detailed description.</dd>
+<dt><code>-v</code>, <code>--long</code></dt>
 <dd> Add unnecessary details.</dd></dl>
 <h3>export</h3>
 <p> Export a report computation result into file.</p>
 <dl>
-<dt><code>-P</code>, <code>&#8211;project</code></dt>
-<dd> Set or override the project to act on. See global <code>&#8211;project</code> option for the detailed description.</dd>
-<dt><code>-r</code>, <code>&#8211;report</code></dt>
+<dt><code>-P</code>, <code>--project</code></dt>
+<dd> Set or override the project to act on. See global <code>--project</code> option for the detailed description.</dd>
+<dt><code>-r</code>, <code>--report</code></dt>
 <dd> Set report URI (see <code>lsreports</code>).</dd>
-<dt><code>-f</code>, <code>&#8211;file</code></dt>
+<dt><code>-f</code>, <code>--file</code></dt>
 <dd> File to place the result into.</dd>
-<dt><code>-F</code>, <code>&#8211;format</code></dt>
+<dt><code>-F</code>, <code>--format</code></dt>
 <dd> One of <code>pdf</code>, <code>xls</code>, <code>png</code> (latter only valid for chart reports), Can be unspecified if file name ends with a dot and format name (extension).</dd></dl>
 <h3>model</h3>
 <p> Export a Logical Data Model (LDM) picture in PNG format into file.</p>
 <dl>
-<dt><code>-P</code>, <code>&#8211;project</code></dt>
-<dd> Set or override the project to act on. See global <code>&#8211;project</code> option for the detailed description.</dd>
-<dt><code>-f</code>, <code>&#8211;file</code></dt>
+<dt><code>-P</code>, <code>--project</code></dt>
+<dd> Set or override the project to act on. See global <code>--project</code> option for the detailed description.</dd>
+<dt><code>-f</code>, <code>--file</code></dt>
 <dd> File to place the result into.</dd></dl>
 <h3>chmodel</h3>
 <p> Change a Logical Data Model (LDM) with MAQL DDL script. </p>
-<p> The MAQL script can be either specified inline as argument to <code>chmodel</code>, or read from file specified with <code>&#8211;file</code> option (see below).</p>
+<p> The MAQL script can be either specified inline as argument to <code>chmodel</code>, or read from file specified with <code>--file</code> option (see below).</p>
 <dl>
-<dt><code>-P</code>, <code>&#8211;project</code></dt>
-<dd> Set or override the project to act on. See global <code>&#8211;project</code> option for the detailed description.</dd>
-<dt><code>-f</code>, <code>&#8211;file</code></dt>
+<dt><code>-P</code>, <code>--project</code></dt>
+<dd> Set or override the project to act on. See global <code>--project</code> option for the detailed description.</dd>
+<dt><code>-f</code>, <code>--file</code></dt>
 <dd> Read MAQL script from specified file.</dd></dl>
 <h3>upload</h3>
 <p> Update data set with new data.</p>
 <dl>
-<dt><code>-P</code>, <code>&#8211;project</code></dt>
-<dd> Set or override the project to act on. See global <code>&#8211;project</code> option for the detailed description.</dd>
-<dt><code>-f</code>, <code>&#8211;file</code></dt>
+<dt><code>-P</code>, <code>--project</code></dt>
+<dd> Set or override the project to act on. See global <code>--project</code> option for the detailed description.</dd>
+<dt><code>-f</code>, <code>--file</code></dt>
 <dd> SLI Manifest of the upload.</dd></dl>
 <h3>mkobject &lt;type&gt; &lt;title&gt; &lt;expression&gt;</h3>
 <p> Create a new metadata object of a given type with expression as the only content.</p>
 <dl>
-<dt><code>-T</code>, <code>&#8211;type</code></dt>
+<dt><code>-T</code>, <code>--type</code></dt>
 <dd> Type of the object.</dd>
-<dt><code>-t</code>, <code>&#8211;title</code></dt>
+<dt><code>-t</code>, <code>--title</code></dt>
 <dd> Title of the object.</dd>
-<dt><code>-s</code>, <code>&#8211;summary</code></dt>
+<dt><code>-s</code>, <code>--summary</code></dt>
 <dd> Descriptive summary of the object.</dd>
-<dt><code>-e</code>, <code>&#8211;expr</code></dt>
+<dt><code>-e</code>, <code>--expr</code></dt>
 <dd> Expression (typically MAQL).</dd>
-<dt><code>-u</code>, <code>&#8211;uri</code></dt>
+<dt><code>-u</code>, <code>--uri</code></dt>
 <dd> Instead of creating a new object, rewrite an old one with a given URI.</dd>
-<dt><code>-P</code>, <code>&#8211;project</code></dt>
-<dd> Set or override the project to act on. See global <code>&#8211;project</code> option for the detailed description.</dd></dl>
+<dt><code>-P</code>, <code>--project</code></dt>
+<dd> Set or override the project to act on. See global <code>--project</code> option for the detailed description.</dd></dl>
 <h3>mkreportdef &lt;title&gt; [summary]</h3>
 <p> Create a new reportDefinition in metadata.</p>
 <dl>
-<dt><code>-t</code>, <code>&#8211;title</code></dt>
+<dt><code>-t</code>, <code>--title</code></dt>
 <dd> Title of the object.</dd>
-<dt><code>-s</code>, <code>&#8211;summary</code></dt>
+<dt><code>-s</code>, <code>--summary</code></dt>
 <dd> Descriptive summary of the object.</dd>
-<dt><code>-m</code>, <code>&#8211;metric</code></dt>
+<dt><code>-m</code>, <code>--metric</code></dt>
 <dd> Add a metric by its URL.</dd>
-<dt><code>-d</code>, <code>&#8211;dim</code></dt>
+<dt><code>-d</code>, <code>--dim</code></dt>
 <dd> Add an attribute to dimensionality by its URL.</dd>
-<dt><code>-f</code>, <code>&#8211;filter</code></dt>
+<dt><code>-f</code>, <code>--filter</code></dt>
 <dd> Add a filter by its expression.</dd>
-<dt><code>-u</code>, <code>&#8211;uri</code></dt>
+<dt><code>-u</code>, <code>--uri</code></dt>
 <dd> Instead of creating a new object, rewrite an old one with a given URI.</dd>
-<dt><code>-P</code>, <code>&#8211;project</code></dt>
-<dd> Set or override the project to act on. See global <code>&#8211;project</code> option for the detailed description.</dd></dl>
+<dt><code>-P</code>, <code>--project</code></dt>
+<dd> Set or override the project to act on. See global <code>--project</code> option for the detailed description.</dd></dl>
 <h3>help</h3>
 <p> Print list of available commands.</p>
 <h2>SEE ALSO</h2>

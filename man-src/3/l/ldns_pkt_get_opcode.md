@@ -13,7 +13,7 @@ description: "ldns_pkt_id, ldns_pkt_qr, ldns_pkt_aa, ldns_pkt_tc, ldns_pkt_rd, l
 <p> #include &lt;stdint.h&gt;<br/>
  #include &lt;stdbool.h&gt; </p>
 <p> #include &lt;ldns/ldns.h&gt; </p>
-<p>&nbsp;<wbr>ldns_pkt_id(); </p>
+<p>&nbsp;ldns_pkt_id(); </p>
 <p> bool ldns_pkt_qr(const ldns_pkt *p); </p>
 <p> bool ldns_pkt_aa(const ldns_pkt *p); </p>
 <p> bool ldns_pkt_tc(const ldns_pkt *p); </p>

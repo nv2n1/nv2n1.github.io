@@ -4,6 +4,7 @@ name: "report_centos-conf"
 section: "5"
 letter: "r"
 url: "/docs/linux/man/5-report_centos-conf/"
+description: "report_centos.conf - configuration file for libreport."
 ---
 
 report_centos.conf - configuration file for libreport.

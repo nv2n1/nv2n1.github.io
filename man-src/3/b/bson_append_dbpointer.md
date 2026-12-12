@@ -36,8 +36,7 @@ bool bson_append_dbpointer(bson_t *bson,
 <h2>DESCRIPTION</h2>
 <p> <code>NOTE</code></p>
 <dl>
-<dt>
-</dt><dd> The dbpointer field type is <code>DEPRECATED</code> and should only be used when interacting with legacy systems.</dd></dl>
+<dd> The dbpointer field type is <code>DEPRECATED</code> and should only be used when interacting with legacy systems.</dd></dl>
 <h2>RETURNS</h2>
 <p> true if the operation was applied successfully, otherwise false and <code>bson</code> should be discarded. </p>
 <h2>COLOPHON</h2>

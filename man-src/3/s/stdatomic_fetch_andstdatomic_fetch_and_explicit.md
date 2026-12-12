@@ -4,6 +4,7 @@ name: "stdatomic_fetch_andstdatomic_fetch_and_explicit"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomic_fetch_andstdatomic_fetch_and_explicit/"
+description: "std::atomic_fetch_and,std::atomic_fetch_and_explicit - std::atomic_fetch_and,std::atomic_fetch_and_explicit"
 ---
 
 std::atomic_fetch_and,std::atomic_fetch_and_explicit - std::atomic_fetch_and,std::atomic_fetch_and_explicit
@@ -43,11 +44,11 @@ The value immediately preceding the effects of this function in the modification
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; 
-&nbsp;<wbr>&nbsp;T atomic_fetch_and(std::atomic&lt;T&gt;* obj, typename std::atomic&lt;T&gt;::value_type arg ) noexcept 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return obj-&gt;fetch_and(arg); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt; class T &gt; 
+&nbsp;&nbsp;T atomic_fetch_and(std::atomic&lt;T&gt;* obj, typename std::atomic&lt;T&gt;::value_type arg ) noexcept 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return obj-&gt;fetch_and(arg); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -132,18 +133,18 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;10 
-&nbsp;<wbr>&nbsp;20 
-&nbsp;<wbr>&nbsp;30 
-&nbsp;<wbr>&nbsp;40 
-&nbsp;<wbr>&nbsp;50 
-&nbsp;<wbr>&nbsp;60 
-&nbsp;<wbr>&nbsp;70 
-&nbsp;<wbr>&nbsp;80 
-&nbsp;<wbr>&nbsp;90 
-&nbsp;<wbr>&nbsp;100 
-&nbsp;<wbr>&nbsp;print_count() done 
-&nbsp;<wbr>&nbsp;count_up() done 
+&nbsp;&nbsp;10 
+&nbsp;&nbsp;20 
+&nbsp;&nbsp;30 
+&nbsp;&nbsp;40 
+&nbsp;&nbsp;50 
+&nbsp;&nbsp;60 
+&nbsp;&nbsp;70 
+&nbsp;&nbsp;80 
+&nbsp;&nbsp;90 
+&nbsp;&nbsp;100 
+&nbsp;&nbsp;print_count() done 
+&nbsp;&nbsp;count_up() done 
 
  
 
@@ -159,15 +160,15 @@ P0558R1 C++11 exact type match required because T is deduced from multiple argum
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;atomically performs bitwise AND between the argument and the value of the atomic object and obtains the value held previously 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;atomically performs bitwise AND between the argument and the value of the atomic object and obtains the value held previously 
 fetch_and <i>(public member function of std::atomic&lt;T&gt;)</i> 
 atomic_fetch_or 
 atomic_fetch_or_explicit replaces the atomic object with the result of bitwise OR with a non-atomic argument and obtains the previous value of the atomic 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 atomic_fetch_xor 
 atomic_fetch_xor_explicit replaces the atomic object with the result of bitwise XOR with a non-atomic argument and obtains the previous value of the atomic 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

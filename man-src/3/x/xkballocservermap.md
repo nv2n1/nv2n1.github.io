@@ -11,12 +11,11 @@ description: "XkbAllocServerMap – Allocate and initialize an empty server map 
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Status XkbAllocServerMap</code> <code>(XkbDescPtr </code><i>xkb</i><code>,</code> <code>unsigned int </code><i>which</i><code>,</code> <code>unsigned int </code><i>count_acts</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; xkb</i></dt>
-<dd>
-</dd><dd>keyboard description in which to allocate server map</dd>
+<dd>keyboard description in which to allocate server map</dd>
 <dt><i>&#8211; which</i></dt>
 <dd>mask selecting map components to allocate</dd>
 <dt><i>&#8211; count_acts</i></dt>

@@ -18,40 +18,31 @@ description: "masktest – Find differences in wildcard matching between Samba's
 <h2>OPTIONS</h2>
 <p> -U user%pass</p>
 <dl>
-<dt>
-</dt><dd> Specify the user and password to use when logging on on the shares. This parameter can be specified twice (once for the first server, once for the second).</dd></dl>
+<dd> Specify the user and password to use when logging on on the shares. This parameter can be specified twice (once for the first server, once for the second).</dd></dl>
 <p> -s seed</p>
 <dl>
-<dt>
-</dt><dd> Seed the random number generator with the specified value.</dd></dl>
+<dd> Seed the random number generator with the specified value.</dd></dl>
 <p> -n numops</p>
 <dl>
-<dt>
-</dt><dd> Set the number of operations to perform.</dd></dl>
+<dd> Set the number of operations to perform.</dd></dl>
 <p> -a</p>
 <dl>
-<dt>
-</dt><dd> Print the operations that are performed.</dd></dl>
+<dd> Print the operations that are performed.</dd></dl>
 <p> -M max_protocol</p>
 <dl>
-<dt>
-</dt><dd> Maximum protocol to use.</dd></dl>
+<dd> Maximum protocol to use.</dd></dl>
 <p> -f</p>
 <dl>
-<dt>
-</dt><dd> Specify characters that can be used when generating file names. Default: abcdefghijklm.</dd></dl>
+<dd> Specify characters that can be used when generating file names. Default: abcdefghijklm.</dd></dl>
 <p> -E</p>
 <dl>
-<dt>
-</dt><dd> Abort when difference in behaviour is found.</dd></dl>
+<dd> Abort when difference in behaviour is found.</dd></dl>
 <p> -m maskchars</p>
 <dl>
-<dt>
-</dt><dd> Specify characters used for wildcards.</dd></dl>
+<dd> Specify characters used for wildcards.</dd></dl>
 <p> -v</p>
 <dl>
-<dt>
-</dt><dd> Be verbose</dd></dl>
+<dd> Be verbose</dd></dl>
 <h2>VERSION</h2>
 <p> This man page is correct for version 4.0 of the Samba suite.</p>
 <h2>SEE ALSO</h2>
@@ -65,11 +56,9 @@ description: "masktest – Find differences in wildcard matching between Samba's
 <dt> 1.</dt>
 <dd> Samba</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.samba.org/">http://www.samba.org/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.samba.org/">http://www.samba.org/</a></dd></dl>
 <dt> 2.</dt>
 <dd> Samba Team</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.samba.org/samba/team/">http://www.samba.org/samba/team/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.samba.org/samba/team/">http://www.samba.org/samba/team/</a></dd></dl>
 </dl>

@@ -13,8 +13,7 @@ description: "xqmstats – Display XFS quota manager statistics from /proc"
 <h2>Description</h2>
 <p><code>xqmstat</code> queries the kernel for the XFS Quota Manager dquot statistics. It displays: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Reclaims</dd>
 <dt>&bull;</dt>

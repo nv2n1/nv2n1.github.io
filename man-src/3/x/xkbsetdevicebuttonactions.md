@@ -14,8 +14,7 @@ description: "XkbSetDeviceButtonActions – Change only the button actions for a
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; dpy</i></dt>
-<dd>
-</dd><dd>connection to X server</dd>
+<dd>connection to X server</dd>
 <dt><i>&#8211; device</i></dt>
 <dd>structure defining the device and modifications</dd>
 <dt><i>&#8211; first_button</i></dt>

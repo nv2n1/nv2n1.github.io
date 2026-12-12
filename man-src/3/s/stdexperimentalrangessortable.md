@@ -4,6 +4,7 @@ name: "stdexperimentalrangessortable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangessortable/"
+description: "std::experimental::ranges::Sortable - std::experimental::ranges::Sortable"
 ---
 
 std::experimental::ranges::Sortable - std::experimental::ranges::Sortable

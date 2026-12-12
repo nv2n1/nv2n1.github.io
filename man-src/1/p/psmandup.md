@@ -15,19 +15,19 @@ description: "psmandup – print duplex on non duplex printers"
 <p> Tries to produce a version of the PostScript FILE to print in manual Duplex.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> display version information and exit</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> don&#8217;t print informational messages</dd>
-<dt><code>-o</code>, <code>&#8211;output</code>=<i>FILE</i></dt>
+<dt><code>-o</code>, <code>--output</code>=<i>FILE</i></dt>
 <dd> save result in FILE. If FILE is `-&#8216;, send to stdout</dd>
-<dt><code>-n</code>, <code>&#8211;no-fix</code></dt>
+<dt><code>-n</code>, <code>--no-fix</code></dt>
 <dd> don&#8217;t call fixps to fix PS problems in FILE</dd>
-<dt><code>-f</code>, <code>&#8211;front</code></dt>
+<dt><code>-f</code>, <code>--front</code></dt>
 <dd> output only the front pages (recto) on the regular tray</dd>
-<dt><code>-b</code>, <code>&#8211;back</code></dt>
+<dt><code>-b</code>, <code>--back</code></dt>
 <dd> output only the back pages (verso) on the manual feed tray</dd></dl>
 <p> Produced output is meant for PS level 2 printers which don&#8217;t support Duplex printing, but support Manual Feed. Once the first set of pages is printed (odd pages), manual feed is asked: introduce the odd pages to print the even pages on the other side. </p>
 <p> Because there is usually a short time out for manually fed jobs, you should really be next to the printer. If ever the time out expired, use the option <code>-b</code> to send only the missing part. </p>
@@ -44,6 +44,5 @@ description: "psmandup – print duplex on non duplex printers"
 <p> <code><a href="/docs/linux/man/1-a2ps/">a2ps</a></code>(1), <code><a href="/docs/linux/man/1-card/">card</a></code>(1), <code><a href="/docs/linux/man/1-fixps/">fixps</a></code>(1), <code><a href="/docs/linux/man/1-pdiff/">pdiff</a></code>(1), <code><a href="/docs/linux/man/1-psset/">psset</a></code>(1), <code><a href="/docs/linux/man/1-texi2dvi4a2ps/">texi2dvi4a2ps</a></code>(1). </p>
 <p> The full documentation for <code>psmandup</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>psmandup</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info psmandup</code></dd></dl>
+<dd> <code>info psmandup</code></dd></dl>
 <p> should give you access to the complete manual. </p>

@@ -10,7 +10,7 @@ description: "cifsdd – convert and copy a file over SMB"
 <p>cifsdd &#8211; convert and copy a file over SMB</p>
 <h2>Synopsis</h2>
 <dl>
-<dd>cifsdd [OPERAND]&#8230; <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt></dd>
+<dd>cifsdd [OPERAND]&#8230; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dd>cifsdd OPTION</dd></dl>
 <h2>Description</h2>
 <p>This tool is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>

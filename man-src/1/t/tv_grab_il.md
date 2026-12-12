@@ -15,30 +15,30 @@ description: "tv_grab_il – Grab TV listings for Israel."
 <p> tv_grab_il &#8211;capabilities </p>
 <p> tv_grab_il &#8211;description </p>
 <p> tv_grab_il [&#8211;config-file FILE]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;days N]&nbsp;<wbr>[&#8211;offset N]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;output&nbsp;<wbr>FILE]&nbsp;<wbr>[&#8211;quiet]&nbsp;<wbr>[&#8211;debug] </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;days N]&nbsp;[&#8211;offset N]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug] </p>
 <p> tv_grab_il &#8211;configure [&#8211;config-file FILE] </p>
 <p> tv_grab_il &#8211;configure-api [&#8211;stage NAME]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;config-file&nbsp;<wbr>FILE]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;output&nbsp;<wbr>FILE] </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;config-file&nbsp;FILE]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE] </p>
 <p> tv_grab_il &#8211;list-channels [&#8211;config-file FILE]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;output&nbsp;<wbr>FILE]&nbsp;<wbr>[&#8211;quiet]&nbsp;<wbr>[&#8211;debug]</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug]</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV listings in XMLTV format for many channels available in Israel. The data comes from tv.walla.co.il. </p>
-<p> First you must run <code>tv_grab_il &#8211;configure</code> to choose which channels you want to receive. </p>
+<p> First you must run <code>tv_grab_il --configure</code> to choose which channels you want to receive. </p>
 <p> Then running <code>tv_grab_il</code> with no arguments will get a listings in XML format for the channels you chose for available days including today.</p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;configure</code> Prompt for which channels to download and write the configuration file. </p>
-<p> <code>&#8211;config-file </code><code>FILE</code> Set the name of the configuration file, the default is <code>~/.xmltv/tv_grab_il.conf</code>. This is the file written by <code>&#8211;configure</code> and read when grabbing. </p>
-<p> <code>&#8211;output </code><code>FILE</code> When grabbing, write output to FILE rather than standard output. </p>
-<p> <code>&#8211;days N</code> When grabbing, grab N days rather than all available days. </p>
-<p> <code>&#8211;offset N</code> Start grabbing at today + N days. N may be negative. </p>
-<p> <code>&#8211;quiet</code> Suppress the progress-bar normally shown on standard error. </p>
-<p> <code>&#8211;debug</code> Provide more information on progress to stderr to help in debugging. </p>
-<p> <code>&#8211;list-channels</code> Write output giving &lt;channel&gt; elements for every channel available (ignoring the config file), but no programmes. </p>
-<p> <code>&#8211;capabilities</code> Show which capabilities the grabber supports. For more information, see &lt;<a rel="nofollow" href="http://wiki.xmltv.org/index.php/XmltvCapabilities">http://wiki.xmltv.org/index.php/XmltvCapabilities</a>&gt; </p>
-<p> <code>&#8211;version</code> Show the version of the grabber. </p>
-<p> <code>&#8211;help</code> Print a help message and exit.</p>
+<p> <code>--configure</code> Prompt for which channels to download and write the configuration file. </p>
+<p> <code>--config-file </code><code>FILE</code> Set the name of the configuration file, the default is <code>~/.xmltv/tv_grab_il.conf</code>. This is the file written by <code>--configure</code> and read when grabbing. </p>
+<p> <code>--output </code><code>FILE</code> When grabbing, write output to FILE rather than standard output. </p>
+<p> <code>--days N</code> When grabbing, grab N days rather than all available days. </p>
+<p> <code>--offset N</code> Start grabbing at today + N days. N may be negative. </p>
+<p> <code>--quiet</code> Suppress the progress-bar normally shown on standard error. </p>
+<p> <code>--debug</code> Provide more information on progress to stderr to help in debugging. </p>
+<p> <code>--list-channels</code> Write output giving &lt;channel&gt; elements for every channel available (ignoring the config file), but no programmes. </p>
+<p> <code>--capabilities</code> Show which capabilities the grabber supports. For more information, see &lt;<a rel="nofollow" href="http://wiki.xmltv.org/index.php/XmltvCapabilities">http://wiki.xmltv.org/index.php/XmltvCapabilities</a>&gt; </p>
+<p> <code>--version</code> Show the version of the grabber. </p>
+<p> <code>--help</code> Print a help message and exit.</p>
 <h2>ERROR HANDLING</h2>
 <p> If the grabber fails to download data for some channel on a specific day, it will print an errormessage to STDERR and then continue with the other channels and days. The grabber will exit with a status code of 1 to indicate that the data is incomplete.</p>
 <h2>ENVIRONMENT VARIABLES</h2>

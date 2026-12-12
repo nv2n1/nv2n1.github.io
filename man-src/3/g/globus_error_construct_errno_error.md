@@ -26,26 +26,22 @@ description: "Error Construction –"
 <p> Allocate and initialize an error of type GLOBUS_ERROR_TYPE_ERRNO </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>base_source</i> Pointer to the originating module.<br/>
+<dd> <i>base_source</i> Pointer to the originating module.<br/>
  <i>base_cause</i> The error object causing the error. If this is the original error, this parameter may be NULL.<br/>
  <i>system_errno</i> The system errno.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The resulting error object. It is the user&#8217;s responsibility to eventually free this object using globus_object_free(). A globus_result_t may be obtained by calling globus_error_put() on this object.</dd></dl>
+<dd> The resulting error object. It is the user&#8217;s responsibility to eventually free this object using globus_object_free(). A globus_result_t may be obtained by calling globus_error_put() on this object.</dd></dl>
 <h3>globus_object_t* globus_error_initialize_errno_error (globus_object_t *error, <code>globus_module_descriptor_t</code> *base_source, globus_object_t *base_cause, const intsystem_errno)</h3>
 <p> Initialize a previously allocated error of type GLOBUS_ERROR_TYPE_ERRNO </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>error</i> The previously allocated error object.<br/>
+<dd> <i>error</i> The previously allocated error object.<br/>
  <i>base_source</i> Pointer to the originating module.<br/>
  <i>base_cause</i> The error object causing the error. If this is the original error this parameter may be NULL.<br/>
  <i>system_errno</i> The system errno.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The resulting error object. You may have to call globus_error_put() on this object before passing it on.</dd></dl>
+<dd> The resulting error object. You may have to call globus_error_put() on this object before passing it on.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for globus_common from the source code. </p>

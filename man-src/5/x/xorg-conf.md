@@ -349,8 +349,7 @@ description: "xorg.conf, xorg.conf.d – configuration files for Xorg X server"
 </dd></dl>
 <dl>
 <dt><code>Option &#34;AccelerationNumerator&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;AccelerationDenominator&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
+<dt><code>Option &#34;AccelerationDenominator&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
 <dd>Set numerator and denominator of the acceleration factor. The acceleration factor is a rational which, together with threshold, can be used to tweak profiles to suit the users needs. The <code>simple</code> and <code>limited</code> profiles use it directly (i.e. they accelerate by the factor), for other profiles it should hold that a higher acceleration factor leads to a faster pointer. Typically, 1 is unaccelerated and values up to 5 are sensible.</dd>
 <dt><code>Option &#34;AccelerationThreshold&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
 <dd>Set the threshold, which is roughly the velocity (usually device units per 10 ms) required for acceleration to become effective. The precise effect varies with the profile however. </dd>
@@ -407,19 +406,13 @@ description: "xorg.conf, xorg.conf.d – configuration files for Xorg X server"
 <p> The second type of entry is used to match device types. These entries take a boolean argument similar to <code>Option</code> entries.</p>
 <dl>
 <dt><code>MatchIsKeyboard &#34;</code><i>bool</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>MatchIsPointer &#34;</code><i>bool</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>MatchIsJoystick &#34;</code><i>bool</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>MatchIsTablet &#34;</code><i>bool</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>MatchIsTabletPad &#34;</code><i>bool</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>MatchIsTouchpad &#34;</code><i>bool</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>MatchIsTouchscreen &#34;</code><i>bool</i><code>&#34;</code></dt>
-<dd></dd></dl>
+<dt><code>MatchIsPointer &#34;</code><i>bool</i><code>&#34;</code></dt>
+<dt><code>MatchIsJoystick &#34;</code><i>bool</i><code>&#34;</code></dt>
+<dt><code>MatchIsTablet &#34;</code><i>bool</i><code>&#34;</code></dt>
+<dt><code>MatchIsTabletPad &#34;</code><i>bool</i><code>&#34;</code></dt>
+<dt><code>MatchIsTouchpad &#34;</code><i>bool</i><code>&#34;</code></dt>
+<dt><code>MatchIsTouchscreen &#34;</code><i>bool</i><code>&#34;</code></dt>
+</dl>
 <p> When an input device has been matched to the <code>InputClass</code> section, any <code>Option</code> entries are applied to the device. One <code>InputClass</code> specific <code>Option</code> is recognized. See the <code>InputDevice</code> section above for a description of the remaining <code>Option</code> entries.</p>
 <dl>
 <dt><code>Option &#34;Ignore&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
@@ -482,8 +475,7 @@ description: "xorg.conf, xorg.conf.d – configuration files for Xorg X server"
 <dt><code>Ramdac &#34;</code><i>ramdac-type</i><code>&#34;</code></dt>
 <dd>This optional entry specifies the type of RAMDAC used on the graphics board. This is only used by a few of the drivers, and in most cases it is not required because the drivers will probe the hardware to determine the RAMDAC type where possible. Don&#8217;t specify it unless the driver-specific documentation recommends that you do.</dd>
 <dt><code>DacSpeed </code><i>speed</i></dt>
-<dd>
-</dd><dt><code>DacSpeed </code><i>speed-8 speed-16 speed-24 speed-32</i></dt>
+<dt><code>DacSpeed </code><i>speed-8 speed-16 speed-24 speed-32</i></dt>
 <dd>This optional entry specifies the RAMDAC speed rating (which is usually printed on the RAMDAC chip). The speed is in MHz. When one value is given, it applies to all framebuffer pixel sizes. When multiple values are given, they apply to the framebuffer pixel sizes 8, 16, 24 and 32 respectively. This is not used by many drivers, and only needs to be specified when the speed rating of the RAMDAC is different from the defaults built in to driver, or when the driver can&#8217;t auto-detect the correct defaults. Don&#8217;t specify it unless the driver-specific documentation recommends that you do.</dd>
 <dt><code>Clocks </code><i>clock &#8230;</i></dt>
 <dd>specifies the pixel that are on your graphics board. The clocks are in MHz, and may be specified as a floating point number. The value is stored internally to the nearest kHz. The ordering of the clocks is important. It must match the order in which they are selected on the graphics board. Multiple <code>Clocks</code> lines may be specified, and each is concatenated to form the list. Most drivers do not use this entry, and it is only required for some older boards with non-programmable clocks. Don&#8217;t specify this entry unless the driver-specific documentation explicitly recommends that you do.</dd>
@@ -543,16 +535,14 @@ description: "xorg.conf, xorg.conf.d – configuration files for Xorg X server"
 <dt><code>DisplaySize </code><i>width height</i></dt>
 <dd>This optional entry gives the width and height, in millimetres, of the picture area of the monitor. If given this is used to calculate the horizontal and vertical pitch (DPI) of the screen.</dd>
 <dt><code>Gamma </code><i>gamma-value</i></dt>
-<dd>
-</dd><dt><code>Gamma </code><i>red-gamma green-gamma blue-gamma</i></dt>
+<dt><code>Gamma </code><i>red-gamma green-gamma blue-gamma</i></dt>
 <dd>This is an optional entry that can be used to specify the gamma correction for the monitor. It may be specified as either a single value or as three separate RGB values. The values should be in the range 0.1 to 10.0, and the default is 1.0. Not all drivers are capable of using this information.</dd>
 <dt><code>UseModes &#34;</code><i>modesection-id</i><code>&#34;</code></dt>
 <dd>Include the set of modes listed in the <code>Modes</code> section called <i>modesection-id.</i> This makes all of the modes defined in that section available for use by this monitor.</dd>
 <dt><code>Mode &#34;</code><i>name</i><code>&#34;</code></dt>
 <dd>This is an optional multi-line entry that can be used to provide definitions for video modes for the monitor. In most cases this isn&#8217;t necessary because the built-in set of VESA standard modes will be sufficient. The <code>Mode</code> keyword indicates the start of a multi-line video mode description. The mode description is terminated with the <code>EndMode</code> keyword. The mode description consists of the following entries:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>DotClock </code><i>clock</i></dt>
 <dd>is the dot (pixel) clock rate to be used for the mode.</dd>
 <dt><code>HTimings </code><i>hdisp hsyncstart hsyncend htotal</i></dt>
@@ -744,21 +734,15 @@ description: "xorg.conf, xorg.conf.d – configuration files for Xorg X server"
 <dt><code>Screen </code><i>screen-num</i><code> &#34;screen-id&#34; </code><i>position-information</i></dt>
 <dd>One of these entries must be given for each screen being used in a session. The <i>screen-id</i> field is mandatory, and specifies the <code>Screen</code> section being referenced. The <i>screen-num</i> field is optional, and may be used to specify the screen number in multi-head configurations. When this field is omitted, the screens will be numbered in the order that they are listed in. The numbering starts from 0, and must be consecutive. The <i>position-information</i> field describes the way multiple screens are positioned. There are a number of different ways that this information can be provided:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>x y</i></dt>
-<dd>
-</dd><dt><code>Absolute </code><i>x y</i></dt>
+<dt><code>Absolute </code><i>x y</i></dt>
 <dd>These both specify that the upper left corner&#8217;s coordinates are (<i>x</i>,<i>y</i>). The <code>Absolute</code> keyword is optional. Some older versions of XFree86 (4.2 and earlier) don&#8217;t recognise the <code>Absolute</code> keyword, so it&#8217;s safest to just specify the coordinates without it.</dd>
 <dt><code>RightOf &#34;</code><i>screen-id</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>LeftOf &#34;</code><i>screen-id</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Above &#34;</code><i>screen-id</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Below &#34;</code><i>screen-id</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Relative &#34;</code><i>screen-id</i><code>&#34;</code><i> x y</i></dt>
+<dt><code>LeftOf &#34;</code><i>screen-id</i><code>&#34;</code></dt>
+<dt><code>Above &#34;</code><i>screen-id</i><code>&#34;</code></dt>
+<dt><code>Below &#34;</code><i>screen-id</i><code>&#34;</code></dt>
+<dt><code>Relative &#34;</code><i>screen-id</i><code>&#34;</code><i> x y</i></dt>
 <dd>These give the screen&#8217;s location relative to another screen. The first four position the screen immediately to the right, left, above or below the other screen. When positioning to the right or left, the top edges are aligned. When positioning above or below, the left edges are aligned. The <code>Relative</code> form specifies the offset of the screen&#8217;s origin (upper left corner) relative to the origin of another screen.</dd></dl>
 </dl>
 <dt><code>InputDevice &#34;</code><i>idev-id</i><code>&#34; &#34;</code><i>option</i><code>&#34;</code><i> &#8230;</i></dt>

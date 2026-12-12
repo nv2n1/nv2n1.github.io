@@ -60,7 +60,7 @@ description: "policy – shorewall6 policy file"
 <dl>
 <dd>where limit is one of:</dd>
 <dl>
-<dd>[<code>&#8211;</code>|[{<i>s</i>|<code>d</code>}:[[<i>name</i>]:]]]<i>rate</i><code>/</code>{<code>sec</code>|<code>min</code>|<code>hour</code>|<code>day</code>}[:<i>burst</i>]</dd></dl>
+<dd>[<code>--</code>|[{<i>s</i>|<code>d</code>}:[[<i>name</i>]:]]]<i>rate</i><code>/</code>{<code>sec</code>|<code>min</code>|<code>hour</code>|<code>day</code>}[:<i>burst</i>]</dd></dl>
 <dl>
 <dd>[<i>name</i>1]:<i>rate1</i><code>/</code>{<code>sec</code>|<code>min</code>|<code>hour</code>|<code>day</code>}[:<i>burst1</i>],[<i>name</i>2]:<i>rate2</i><code>/</code>{<code>sec</code>|<code>min</code>|<code>hour</code>|<code>day</code>}[:<i>burst2</i>]</dd></dl>
 <p> If passed, specifies the maximum TCP connection <i>rate</i> and the size of an acceptable <i>burst</i>. If not specified, TCP connections are not limited. If the <i>burst</i> parameter is omitted, a value of 5 is assumed. When <code>s:</code> or <code>d:</code> is specified, the rate applies per source IP address or per destination IP address respectively. The <i>name</i> may be chosen by the user and specifies a hash table to be used to count matching connections. If not give, the name <code>shorewall</code> is assumed. Where more than one POLICY or rule specifies the same name, the connections counts for the policies are aggregated and the individual rates apply to the aggregated count. Beginning with Shorewall 4.6.5, two<i> limit</i>s may be specified, separated by a comma. In this case, the first limit (<i>name1</i>, <i>rate1</i>, burst1) specifies the per-source IP limit and the second limit specifies the per-destination IP limit. Example: <code>client:10/sec:20,:60/sec:100</code></dl>

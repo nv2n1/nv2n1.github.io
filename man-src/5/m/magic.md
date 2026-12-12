@@ -237,28 +237,28 @@ description: "magic – file command's magic pattern file"
 </blockquote>
 <p>Offsets do not need to be constant, but can also be read from the file being examined. If the first character following the last <i>&gt;</i> is a <i>(</i> then the string after the parenthesis is interpreted as an indirect offset. That means that the number after the parenthesis is used as an offset in the file. The value at that offset is read, and is used again as an offset in the file. Indirect offsets are of the form: <i>(( x [[.,][bBcCeEfFgGhHiIlmsSqQ]][+-][ y ])</i> The value of <i>x</i> is used as an offset in the file. A byte, id3 length, short or long is read at that offset depending on the <i>[bBcCeEfFgGhHiIlmsSqQ]</i> type specifier. The value is treated as signed if ``,&#8216;&#8216; is specified or unsigned if ``.&#8216;&#8216; is specified. The capitalized types interpret the number as a big endian value, whereas the small letter versions interpret the number as a little endian value; the <i>m</i> type interprets the number as a middle endian (PDP-11) value. To that number the value of <i>y</i> is added and the result is used as an offset in the file. The default type if one is not specified is long. The following types are recognized: </p>
 <dl>
-<dt><code>Type <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code>Mnemonic <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code>Endian <code>&nbsp;<wbr>&nbsp;</code>Size</code></dt>
-<dd>  </dd>
-<dt><code>bcBc </code>Byte/Char <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code>N/A <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code>1 </dt>
-<dd>  </dd>
-<dt><code>efg <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code>Double <code>&nbsp;<wbr>&nbsp;</code>Little8</code></dt>
-<dd>  </dd>
+<dt><code>Type <code>&nbsp;&nbsp;&nbsp;</code>Mnemonic <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>Endian <code>&nbsp;&nbsp;</code>Size</code></dt>
+
+<dt><code>bcBc </code>Byte/Char <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>N/A <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>1 </dt>
+
+<dt><code>efg <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>Double <code>&nbsp;&nbsp;</code>Little8</code></dt>
+
 <dt><code>EFGDoubleBig8</code></dt>
-<dd>  </dd>
+
 <dt><code>hsHalf/ShortLittle2</code></dt>
-<dd>  </dd>
+
 <dt><code>HSHalf/ShortBig2</code></dt>
-<dd>  </dd>
+
 <dt><code>iID3Little4</code></dt>
-<dd>  </dd>
+
 <dt><code>IID3Big4</code></dt>
-<dd>  </dd>
+
 <dt><code>mMiddleMiddle4</code></dt>
-<dd>  </dd>
+
 <dt><code>qQuadLittle8</code></dt>
-<dd>  </dd>
+
 <dt><code>QQuadBig8</code></dt>
-<dd>  </dd></dl>
+</dl>
 <p>That way variable length structures can be examined:<br/>
  </p>
 <blockquote><pre><code># MS Windows executables are also valid MS-DOS executables

@@ -15,11 +15,11 @@ description: "JSV – xxQS_NAMExx Job Submission Verifier"
 <h2>CONFIGURATION</h2>
 <p> JSVs can be configured in various locations. Either a <code>jsv_url</code> can be provided with the <code>-jsv</code> submit parameter during job submission, a corresponding switch can be added to one of the <code>sge_request</code> files, or a <code>jsv_url</code> can be configured in the global cluster configuration of the xxQS_NAMExx installation. </p>
 <p> All defined JSV instances will be executed in following order: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;1)&nbsp;qsub -jsv &#8230;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;2)&nbsp;$cwd/.sge_request<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;3)&nbsp;$HOME/.sge_request<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;4)&nbsp;$SGE_ROOT/$SGE_CELL/common/sge_request<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;5)&nbsp;Global configuration&nbsp; </p>
+<p>&nbsp;&nbsp;&nbsp;1)&nbsp;qsub -jsv &#8230;<br/>
+&nbsp;&nbsp;&nbsp;2)&nbsp;$cwd/.sge_request<br/>
+&nbsp;&nbsp;&nbsp;3)&nbsp;$HOME/.sge_request<br/>
+&nbsp;&nbsp;&nbsp;4)&nbsp;$SGE_ROOT/$SGE_CELL/common/sge_request<br/>
+&nbsp;&nbsp;&nbsp;5)&nbsp;Global configuration&nbsp; </p>
 <p> The Client JSVs (1-3) can be defined by xxQS_NAMExx end users, whereas the client JSV defined in the global sge_request file (4) and the server JSV (5) can only be defined by the xxQS_NAMExx administrators. </p>
 <p> Due to the fact that (4) and (5) are defined and configured by xxQS_NAMExx administrators and executed as the last JSV instances in the sequence of JSV scripts, an administrator has a way to enforce certain policies for a cluster. However, note that (4) may be over-ridden trivially with <code>qsub -clear</code>. </p>
 <p> As soon as one JSV instance rejects a job the whole process of verification is stopped and the end user will get a corresponding error message that the submission of the job has failed. </p>
@@ -37,7 +37,7 @@ description: "JSV – xxQS_NAMExx Job Submission Verifier"
 <p> After a JSV script or binary is started it will get commands through its stdin stream, and it has to respond with certain commands on the stdout stream. Data sent via the stderr stream of a JSV instance is ignored. Each command which is sent to/by a JSV script has to be terminated by a newline character (&#8216;<code>
 </code>&#8216;), whereas newline characters are not allowed in the whole command string itself. </p>
 <p> In general, commands which are exchanged between a JSV and client/qmaster have following format. Commands and arguments are case sensitive. Find the EBNF command description below. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>command</i>&nbsp;:=&nbsp;<i>command_name</i>&nbsp;&#8216;&nbsp;&#8216;&nbsp;{&nbsp;<i>argument</i>&nbsp;&#8216;&nbsp;&#8216;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>command</i>&nbsp;:=&nbsp;<i>command_name</i>&nbsp;&#8216;&nbsp;&#8216;&nbsp;{&nbsp;<i>argument</i>&nbsp;&#8216;&nbsp;&#8216;&nbsp;} </p>
 <p> A <i>command</i> starts with a <i>command_name</i> followed by a space character and a space-separated list of <i>argument</i>s.</p>
 <h2>PROTOCOL (JSV side)</h2>
 <p> The following <i>command</i>s have to be implemented by a JSV script so that it conforms to version 1.0 of the JSV protocol, which was first implemented in xxQS_NAMExx 6.2u2:</p>
@@ -45,13 +45,11 @@ description: "JSV – xxQS_NAMExx Job Submission Verifier"
 <dt><i>begin_command</i> := <code>BEGIN</code></dt>
 <dd> After a JSV instance has received all the <i>env_command</i>s and <i>param_command</i>s of a job which should be verified, the client/qmaster will trigger the verification process by sending one <i>begin_command</i>. After that it will wait for <i>param_command</i>s and <i>env_command</i>s which are sent back from the JSV instance to modify the job specification. As part of the verification process a JSV script or binary has to use the <i>result_command</i> to indicate that the verification process is finished for a job.</dd>
 <dt><i>env_command</i> := <code>ENV</code> &#8216; &#8216; <i>modifier</i> &#8216; &#8216; <i>name</i> &#8216; &#8216; <i>value</i></dt>
-<dd>
-</dd><dt><i>modifier</i> := <code>ADD</code> | <code>MOD</code> | <code>DEL</code></dt>
+<dt><i>modifier</i> := <code>ADD</code> | <code>MOD</code> | <code>DEL</code></dt>
 <dd> The <i>env_command</i> is an optional command which has only to be implemented by a JSV instance if the <i>send_data_command</i> is sent by this JSV before a <i>started_command</i> was sent. Only in that case, the client or master will use one or multiple <i>env_command</i>s to pass the environment variables (<i>name</i> and <i>value</i>) to the JSV instance to be exported to the job environment when the job is started. Client and qmaster will only send <i>env_command</i>s with the modifier <code>ADD</code>. </dd>
 <p> JSV instances modify the set of environment variables by sending back <i>env_command</i>s, and by using the <i>modifier</i>s <code>ADD</code>, <code>MOD</code>, and <code>DEL</code>.</p>
 <dt><i>param_command</i> := <code>PARAM</code> &#8216; &#8216; <i>param_parameter</i> &#8216; &#8216; <i>value</i></dt>
-<dd>
-</dd><dt><i>param_parameter</i> := <i>submit_parameter</i> | <i>pseudo_parameter</i></dt>
+<dt><i>param_parameter</i> := <i>submit_parameter</i> | <i>pseudo_parameter</i></dt>
 <dd> The <i>param_command</i> has two additional arguments which are separated by space characters. The first argument is either a <i>submit_parameter</i> as specified in or it is a <i>pseudo_parameter</i>, as documented below. The second parameter is the <i>value</i> of the corresponding <i>param_parameter</i>. </dd>
 <p> Multiple <i>param_command</i>s will be sent to a JSV instance after the JSV has sent a <i>started_command</i>. The sum of all <i>param_command</i>s sent represents a job specification of the job which should be verified. </p>
 <p> <i>submit_parameter</i>s are, for example, <code>b</code> (similar to the <code>qsub</code> <code>-b</code> switch), or <code>masterq</code> (similar to <code>qsub</code> <code>-masterq</code> switch). Find a complete list of <i>submit_parameter</i>s in the man page. Please note that the <i>param_parameter</i> name and the corresponding <i>value</i> format is not equivalent to the <code>qsub</code> switch name and its argument format in all cases. E.g. the <code>qsub</code> <code>-pe</code> parameters will by available as a set of parameters with the name <i>pe_name</i>, <i>pe_min</i>, <i>pe_max</i> and the switch combination <code>-soft -l</code> will be passed to JSV scripts as <code>l_soft</code> parameter. For details concerning these differences consult also the man page.</p>
@@ -65,18 +63,15 @@ description: "JSV – xxQS_NAMExx Job Submission Verifier"
 <dt><i>error_command</i> := <code>ERROR</code> <i>message</i></dt>
 <dd> Any time a JSV script encounters an error it might report it to the client/qmaster. If the error happens during a job verification the job which is currently verified will be rejected. The JSV binary or script will also be restarted before it gets a new verification task.</dd>
 <dt><i>log_command</i> := <code>LOG</code> <i>log_level</i></dt>
-<dd>
-</dd><dt><i>log_level</i> := <code>INFO</code> | <code>WARNING</code> | <code>ERROR</code></dt>
+<dt><i>log_level</i> := <code>INFO</code> | <code>WARNING</code> | <code>ERROR</code></dt>
 <dd> <i>log_command</i>s can be used whenever the client or qmaster expects input from a JSV instance. This command can be used in client JSVs to send information to the user submitting the job. In client JSVs all messages, independent of the <i>log_level</i>, will be printed to the stdout stream of the submit client. If a server JSV receives a <i>log_command</i> it will add the received message to the message file, respecting the specified <i>log_level</i>. Please note that <i>message</i> might contain spaces, but no newline characters.</dd>
 <dt><i>param_command</i> (find definition above)</dt>
 <dd> By sending <i>param_command</i>s, a JSV script can change the job specification of the job which should be verified. If a JSV instance later on sends a <i>result_command</i> which indicates that a JSV instance should be accepted with corrections, then the values provided with these <i>param_command</i>s will be used to modify the job before it is accepted by the xxQS_NAMExx system.</dd>
 <dt><i>result_command</i> := <code>RESULT</code> <i>result_type</i> [ <i>message</i> ]</dt>
-<dd>
-</dd><dt><i>result_type</i> := <code>ACCEPT</code> | <code>CORRECT</code> | <code>REJECT</code> | <code>REJECT_WAIT</code></dt>
+<dt><i>result_type</i> := <code>ACCEPT</code> | <code>CORRECT</code> | <code>REJECT</code> | <code>REJECT_WAIT</code></dt>
 <dd> After the verification of a job is done, a JSV script or binary has to send a <i>result_command</i> which indicates what should happen with the job. If the <i>result_type</i> is <code>ACCEPTED</code> the job will be accepted as it was initially submitted by the end user. All <i>param_command</i>s and <i>env_command</i>s which might have been sent before the <i>result_command</i> are ignored in this case. The <i>result_type</i> <code>CORRECT</code> indicates that the job should be accepted after all modifications sent via <i>param_command</i>s and <i>env_command</i> are applied to the job. <code>REJECT</code> and <code>REJECT_WAIT</code> cause the client or qmaster instance to reject the job.</dd>
 <dt><i>send_data_command</i> := <code>SEND</code> <i>data_name</i></dt>
-<dd>
-</dd><dt><i>data_name</i> := <code>ENV</code></dt>
+<dt><i>data_name</i> := <code>ENV</code></dt>
 <dd> If a client/qmaster receives a <i>send_env_command</i> from a JSV instance before a <i>started_command</i> is sent, then it will not only pass job parameters with <i>param_command</i>s, but also <i>env_command</i>s which provide the JSV with the information about which environment variables will be exported to the job environment if the job is accepted and started later on. </dd>
 <p> The job environment is not passed to JSV instances by default because the job environment of the end user might contain data which might be interpreted wrongly in the JSV context, and might therefore cause errors or security issues.</p>
 <dt><i>started_command</i> := <code>STARTED</code></dt>

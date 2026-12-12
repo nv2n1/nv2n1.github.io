@@ -17,9 +17,9 @@ description: "rct – Displays information (headers) about or size and statistic
 <dt><code>stat-cert</code></dt>
 <dd>Prints the size of the certificate and other details about the certificate. The precise details depend on the type of certificate being checked. </dd>
 <dt><code>cat-cert</code></dt>
-<dd>Prints the information that is contained in the certificate itself, such as the certificate headers, serial numbers, products, and content sets. Two options, <code>&#8211;no-content</code> and <code>&#8211;no-products</code>, can be used to shorten the output to include only header and descriptive information. </dd>
+<dd>Prints the information that is contained in the certificate itself, such as the certificate headers, serial numbers, products, and content sets. Two options, <code>--no-content</code> and <code>--no-products</code>, can be used to shorten the output to include only header and descriptive information. </dd>
 <dt><code>cat-manifest</code></dt>
-<dd>Prints the information that is contained in the subscription service manifest. The manifest is an archive of JSON files which contain all of the subscription information for subscriptions allocated to the on-premise service. The <code>&#8211;no-content</code> option can be used to reduce the detail shown in the output. </dd>
+<dd>Prints the information that is contained in the subscription service manifest. The manifest is an archive of JSON files which contain all of the subscription information for subscriptions allocated to the on-premise service. The <code>--no-content</code> option can be used to reduce the detail shown in the output. </dd>
 <dt><code>dump-manifest</code></dt>
 <dd>Extracts the contents of the manifest archive. </dd>
 </dl>
@@ -89,9 +89,9 @@ Subject Key ID size: 20b</pre>
 <dl>
 <dt><i>/path/to/cert.pem</i></dt>
 <dd>Gives the full path and filename to the PEM certificate for the given subscription, product, or system. This is required. </dd>
-<dt><code>&#8211;no-content</code></dt>
+<dt><code>--no-content</code></dt>
 <dd>Returns all of the certification information, order information, and product information, but excludes all of the <code>Content</code> sections, which significantly reduced the information printed to stdout. <i>This is for an entitlement certificate only.</i> </dd>
-<dt><code>&#8211;no-products</code></dt>
+<dt><code>--no-products</code></dt>
 <dd>Returns all of the certification information, order information, and content (repository) information, but excludes all of the <code>Product</code> sections, which significantly reduced the information printed to stdout. <i>This is for an entitlement certificate only.</i> </dd>
 <dt><i>/path/to/cert.pem</i></dt>
 <dd>Gives the full path and filename to the PEM certificate for the given subscription, product, or system. </dd>
@@ -242,10 +242,10 @@ Subscriptions:
 <dl>
 <dt><i>/path/to/consumer_export.zip</i></dt>
 <dd>Gives the path and filename (by default, <code>consumer_export.zip</code>) for the manifest file on the local system. This is required. </dd>
-<dt><code>&#8211;destination=PATH</code></dt>
+<dt><code>--destination=PATH</code></dt>
 <dd>Specifies an export directory to which to extract and save the contents of the manifest archive. If no destination is given, then the archive is extracted to the local directory. </dd>
-<dt><code>&#8211;force, -f</code></dt>
-<dd>Overwrites any existing archive files. If a manifest archive already exists in the specified location (for example, if the manifest has already been dumped once), then attempting to dump the manifest to the same location will fail. Using the <code>&#8211;force</code> option forces the dump operation to complete and overwrites the previous file. </dd>
+<dt><code>--force, -f</code></dt>
+<dd>Overwrites any existing archive files. If a manifest archive already exists in the specified location (for example, if the manifest has already been dumped once), then attempting to dump the manifest to the same location will fail. Using the <code>--force</code> option forces the dump operation to complete and overwrites the previous file. </dd>
 </dl>
 <h3>Examples</h3>
 <p>This command simply extracts the manifest files to a given location (the working directory by default). The manifest itself contains multiple JSON files, with separate JSON files providing details on the manifest itself, each individual product, each individual subscription, and details for the specific, on-premise subscription management service. </p>

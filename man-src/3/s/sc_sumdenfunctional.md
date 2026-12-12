@@ -52,7 +52,7 @@ double * coefs_</code></pre>
  &lt;<code>LYPCFunctional</code>&gt;:()
  ]
  )</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Member Function Documentation</h2>
 <h3>double sc::SumDenFunctional::a0 () const [virtual]</h3>
 <p>Override the <code>DenFunctional::a0()</code> member, so that a0&#8217;s in contributing functionals can be added in as well. </p>

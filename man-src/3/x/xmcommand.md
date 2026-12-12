@@ -2622,11 +2622,11 @@ description: "XmCommand — The Command widget class"
 <dl COMPACT>
 <dt><code>&lt;Key&gt;</code><code>&lt;osfCancel&gt;</code>:</dt>
 <dd>If the parent of the Command is a manager, the event is passed to the parent.</dd>
-<dt><code>&lt;Key&gt;</code><code>&lt;osfActivate&gt;</code>&nbsp;<wbr>in Text:</dt>
+<dt><code>&lt;Key&gt;</code><code>&lt;osfActivate&gt;</code>&nbsp;in Text:</dt>
 <dd>Calls the Text widget&#8217;s <code>XmNactivateCallback</code> callbacks. If the text is empty, this action then returns. Otherwise, if the history list has <code>XmNhistoryMaxItems</code> items, it removes the first item in the list. It adds the text to the history list as the last item, clears the text, and calls the <code>XmNcommandEnteredCallback</code> callbacks.</dd>
-<dt><code>&lt;Key&gt;</code>&nbsp;<wbr>in Text:</dt>
+<dt><code>&lt;Key&gt;</code>&nbsp;in Text:</dt>
 <dd>When any change is made to the text edit widget, this action calls the callbacks for <code>XmNcommandChangedCallback</code>.</dd>
-<dt><code>&lt;BtnDown&gt;</code><code>(2+)</code>&nbsp;<wbr>or&nbsp;<wbr><code>&lt;Key&gt;</code><code>&lt;osfActivate&gt;</code>&nbsp;<wbr>in List:</dt>
+<dt><code>&lt;BtnDown&gt;</code><code>(2+)</code>&nbsp;or&nbsp;<code>&lt;Key&gt;</code><code>&lt;osfActivate&gt;</code>&nbsp;in List:</dt>
 <dd>Calls the List widget&#8217;s <code>XmNdefaultActionCallback</code> callbacks. If the history list has <code>XmNhistoryMaxItems</code> items, this action removes the first item in the list. It adds the selected List item to the history list as the last item, clears the text, and calls the <code>XmNcommandEnteredCallback</code> callbacks.</dd>
 <dt><code>&lt;FocusIn&gt;</code>:</dt>
 <dd>Calls the callbacks for <code>XmNfocusCallback</code>.</dd>

@@ -10,7 +10,7 @@ description: "pmGetChildrenStatus – return the descendent nodes of a PMNS node
 <p><code>pmGetChildrenStatus</code> &#8211; return the descendent nodes of a PMNS node and their respective status</p>
 <h2>C Synopsis</h2>
 <p><code> #include &lt;pcp/pmapi.h&gt; </p>
-<p> int pmGetChildrenStatus(const char *</code><i>name</i>, char ***<i>offspring</i>, int&nbsp;<wbr>**<i>status</i>); </p>
+<p> int pmGetChildrenStatus(const char *</code><i>name</i>, char ***<i>offspring</i>, int&nbsp;**<i>status</i>); </p>
 <p> cc &#8230; -lpcp</p>
 <h2>Description</h2>
 <p>Given a fully qualified pathname to a node in the current Performance Metrics Name Space (PMNS), as identified by <i>name</i>, <code>pmGetChildrenStatus</code> returns via <i>offspring</i> a list of the relative names of all of the immediate descendent nodes of <i>name</i> in the current PMNS. </p>

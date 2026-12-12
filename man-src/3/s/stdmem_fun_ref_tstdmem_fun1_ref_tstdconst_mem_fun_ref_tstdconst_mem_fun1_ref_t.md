@@ -4,6 +4,7 @@ name: "stdmem_fun_ref_tstdmem_fun1_ref_tstdconst_mem_fun_ref_tstdconst_mem_fun1_
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmem_fun_ref_tstdmem_fun1_ref_tstdconst_mem_fun_ref_tstdconst_mem_fun1_ref_t/"
+description: "std::mem_fun_ref_t,std::mem_fun1_ref_t,std::const_mem_fun_ref_t,std::const_mem_fun1_ref_t -..."
 ---
 
 std::mem_fun_ref_t,std::mem_fun1_ref_t,std::const_mem_fun_ref_t,std::const_mem_fun1_ref_t - std::mem_fun_ref_t,std::mem_fun1_ref_t,std::const_mem_fun_ref_t,std::const_mem_fun1_ref_t
@@ -59,7 +60,7 @@ Wrapper around a member function pointer. The class instance whose member functi
 <h2>See also</h2>
 
 mem_fun_ref creates a wrapper from a pointer to member function, callable with a reference to object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 (deprecated in C++11) 
 (removed in C++17) 
 mem_fun_t 

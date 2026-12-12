@@ -4,6 +4,7 @@ name: "fts_msg_bulk"
 section: "8"
 letter: "f"
 url: "/docs/linux/man/8-fts_msg_bulk/"
+description: "fts_msg_bulk"
 ---
 
 fts_msg_bulk

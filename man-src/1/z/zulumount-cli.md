@@ -4,6 +4,7 @@ name: "zulumount-cli"
 section: "1"
 letter: "z"
 url: "/docs/linux/man/1-zulumount-cli/"
+description: "zuluMount-cli - command line tool that manages encrypted and unencrypted volumes"
 ---
 
 zuluMount-cli - command line tool that manages encrypted and unencrypted volumes

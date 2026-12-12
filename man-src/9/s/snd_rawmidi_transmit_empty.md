@@ -4,6 +4,7 @@ name: "snd_rawmidi_transmit_empty"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_rawmidi_transmit_empty/"
+description: "snd_rawmidi_transmit_empty - check whether the output buffer is empty"
 ---
 
 snd_rawmidi_transmit_empty - check whether the output buffer is empty
@@ -15,7 +16,7 @@ snd_rawmidi_transmit_empty - check whether the output buffer is empty
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>the rawmidi substream</dd></dl>
+<dl><dd>the rawmidi substream</dd></dl>
 
 <h2>Return</h2>
 

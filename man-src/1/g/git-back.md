@@ -19,16 +19,14 @@ description: "git-back – Undo and Stage latest commits"
 <h2>EXAMPLES</h2>
 <p> Removes the latest commit.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git back
 </pre>
 </dd></dl>
 <p> Remove the latest 3 commits:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git back 3
 </pre>

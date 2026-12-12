@@ -14,8 +14,8 @@ description: "trace-cmd-stack – read, enable or disable Ftrace Linux kernel st
 <h2>DESCRIPTION</h2>
 <p> The <a href="/docs/linux/man/1-trace-cmd/">trace-cmd</a>(1) stack enables the Ftrace stack tracer within the kernel. The stack tracer enables the function tracer and at each function call within the kernel, the stack is checked. When a new maximum usage stack is discovered, it is recorded. </p>
 <p> When no option is used, the current stack is displayed. </p>
-<p> To enable the stack tracer, use the option <code>&#8211;start</code>, and to disable the stack tracer, use the option <code>&#8211;stop</code>. The output will be the maximum stack found since the start was enabled. </p>
-<p> Use <code>&#8211;reset</code> to reset the stack counter to zero.</p>
+<p> To enable the stack tracer, use the option <code>--start</code>, and to disable the stack tracer, use the option <code>--stop</code>. The output will be the maximum stack found since the start was enabled. </p>
+<p> Use <code>--reset</code> to reset the stack counter to zero.</p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-trace-cmd/">trace-cmd</a>(1), <a href="/docs/linux/man/1-trace-cmd-record/">trace-cmd-record</a>(1), <a href="/docs/linux/man/1-trace-cmd-report/">trace-cmd-report</a>(1), <a href="/docs/linux/man/1-trace-cmd-start/">trace-cmd-start</a>(1), <a href="/docs/linux/man/1-trace-cmd-extract/">trace-cmd-extract</a>(1), <a href="/docs/linux/man/1-trace-cmd-reset/">trace-cmd-reset</a>(1), <a href="/docs/linux/man/1-trace-cmd-split/">trace-cmd-split</a>(1), <a href="/docs/linux/man/1-trace-cmd-list/">trace-cmd-list</a>(1), <a href="/docs/linux/man/1-trace-cmd-listen/">trace-cmd-listen</a>(1)</p>
 <h2>AUTHOR</h2>
@@ -29,6 +29,5 @@ description: "trace-cmd-stack – read, enable or disable Ftrace Linux kernel st
 <dt> 1.</dt>
 <dd> rostedt [at] goodmis.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:rostedt [at] goodmis.org</dd></dl>
+<dd> mailto:rostedt [at] goodmis.org</dd></dl>
 </dl>

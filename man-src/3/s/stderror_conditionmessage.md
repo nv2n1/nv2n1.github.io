@@ -4,6 +4,7 @@ name: "stderror_conditionmessage"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stderror_conditionmessage/"
+description: "std::error_condition::message - std::error_condition::message"
 ---
 
 std::error_condition::message - std::error_condition::message

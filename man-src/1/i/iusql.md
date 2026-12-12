@@ -51,23 +51,20 @@ description: "isql, iusql – unixODBC command-line interactive SQL tool"
 <dd> Use SQLDriverConnect. </dd>
 <dt><code>-v</code></dt>
 <dd> Turn on the verbose mode, where the errors are fully described. Useful for debugging. </dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Prints the program version and exits. </dd>
 </dl>
 <h2>COMMANDS</h2>
 <p> This section briefly describes some isql runtime commands. </p>
 <p> <code>help</code></p>
 <dl>
-<dt>
-</dt><dd> List all tables in the database.</dd></dl>
+<dd> List all tables in the database.</dd></dl>
 <p> <code>help </code><i>table</i></p>
 <dl>
-<dt>
-</dt><dd> List all columns in the <i>table</i>.</dd></dl>
+<dd> List all columns in the <i>table</i>.</dd></dl>
 <p> <code>help help</code></p>
 <dl>
-<dt>
-</dt><dd> List all help options.</dd></dl>
+<dd> List all help options.</dd></dl>
 <h2>EXAMPLES</h2>
 <pre>
 $ isql WebDB MyID MyPWD -w -b &lt; My.sql
@@ -76,12 +73,10 @@ $ isql WebDB MyID MyPWD -w -b &lt; My.sql
 <h2>FILES</h2>
 <p> <i>/etc/odbc.ini</i></p>
 <dl>
-<dt>
-</dt><dd> System-wide DSN definitions. See <code><a href="/docs/linux/man/5-odbc-ini/">odbc.ini</a></code>(5) for details.</dd></dl>
+<dd> System-wide DSN definitions. See <code><a href="/docs/linux/man/5-odbc-ini/">odbc.ini</a></code>(5) for details.</dd></dl>
 <p> <i>$HOME/.odbc.ini</i></p>
 <dl>
-<dt>
-</dt><dd> User-specific DSN definitions. See <code><a href="/docs/linux/man/5-odbc-ini/">odbc.ini</a></code>(5) for details.</dd></dl>
+<dd> User-specific DSN definitions. See <code><a href="/docs/linux/man/5-odbc-ini/">odbc.ini</a></code>(5) for details.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-odbcinst/">odbcinst</a></code>(1), <code><a href="/docs/linux/man/5-odbc-ini/">odbc.ini</a></code>(5) </p>
 <h2>AUTHORS</h2>

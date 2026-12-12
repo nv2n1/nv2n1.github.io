@@ -5,6 +5,7 @@ name: "reporter-mailx"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-reporter-mailx/"
+description: "reporter-mailx - Sends contents of a problem directory via email."
 ---
 
 reporter-mailx - Sends contents of a problem directory via email. 
@@ -33,26 +34,22 @@ reporter-mailx - Sends contents of a problem directory via email.
 
  <i>Subject</i>
 <dl>
-<dt>
-</dt><dd> The subject of the email message.</dd></dl>
+<dd> The subject of the email message.</dd></dl>
  
 
  <i>EmailFrom</i>
 <dl>
-<dt>
-</dt><dd> The sender of the email message.</dd></dl>
+<dd> The sender of the email message.</dd></dl>
  
 
  <i>EmailTo</i>
 <dl>
-<dt>
-</dt><dd> The recipient of the email message.</dd></dl>
+<dd> The recipient of the email message.</dd></dl>
  
 
  <i>SendBinaryData</i>
 <dl>
-<dt>
-</dt><dd> Use yes/true/on/1 to attach all binary files from the problem directory to the email. This can cause the emails to be very large.</dd></dl>
+<dd> Use yes/true/on/1 to attach all binary files from the problem directory to the email. This can cause the emails to be very large.</dd></dl>
 
 <h3>Formatting configuration files</h3>
 
@@ -66,24 +63,20 @@ reporter-mailx - Sends contents of a problem directory via email.
 
  &quot;%summary
 <dl>
-<dt>
-</dt><dd> subject format&quot;</dd></dl>
+<dd> subject format&quot;</dd></dl>
  
 
  &quot;section
 <dl>
-<dt>
-</dt><dd> element1[,element2]...&quot; The literal text line to be added to email. Can be empty. (Empty lines are NOT ignored!) 
+<dd> element1[,element2]...&quot; The literal text line to be added to email. Can be empty. (Empty lines are NOT ignored!) 
 </dd><dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 Subject format is a line of text, where % element % is replaced by text element's content, and [[...%element%...]] block is used only if % element % exists.[[...]] blocks can nest.
 </code></pre></dd></dl>
  
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 Sections can be:
 - %summary: email subject format string.
 - %attach: a list of elements to attach.
@@ -92,8 +85,7 @@ Sections can be:
  
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 Elements can be:
 - problem directory element names, which get formatted as
   &lt;element_name&gt;: &lt;contents&gt;
@@ -114,8 +106,7 @@ Elements can be:
  
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 Nonexistent elements are silently ignored.
 If none of elements exists, the section will not be created.
 </pre></dd></dl>
@@ -128,8 +119,7 @@ If none of elements exists, the section will not be created.
  <i>reporter-mailx</i> can be used as a reporter, to allow users report problems via email when they decide to do it. This usage is pre-configured in /etc/libreport/events.d/mailx_event.conf: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 EVENT=report_Mailx      reporter-mailx
 </pre></dd></dl>
  
@@ -137,8 +127,7 @@ EVENT=report_Mailx      reporter-mailx
  It can also be used to notify administrator automatically when a problem happens. When this is desired, modify the event configuration file to run the tool on the <i>post-create</i> event: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 EVENT=post-create       reporter-mailx
 </pre></dd></dl>
 
@@ -148,14 +137,12 @@ EVENT=post-create       reporter-mailx
 
  -d DIR
 <dl>
-<dt>
-</dt><dd> Path to problem directory.</dd></dl>
+<dd> Path to problem directory.</dd></dl>
  
 
  -c CONFFILE
 <dl>
-<dt>
-</dt><dd> Path to configuration file. When used in ABRT event system, the file contains site-wide configuration. Users can change the values via environment variables.</dd></dl>
+<dd> Path to configuration file. When used in ABRT event system, the file contains site-wide configuration. Users can change the values via environment variables.</dd></dl>
  
 
  -F CONF_FORMAT_FILE Formatting file for an email.
@@ -168,26 +155,22 @@ EVENT=post-create       reporter-mailx
 
  <i>Mailx_Subject</i>
 <dl>
-<dt>
-</dt><dd> Subject of the email message.</dd></dl>
+<dd> Subject of the email message.</dd></dl>
  
 
  <i>Mailx_EmailFrom</i>
 <dl>
-<dt>
-</dt><dd> Sender of the email message.</dd></dl>
+<dd> Sender of the email message.</dd></dl>
  
 
  <i>Mailx_EmailTo</i>
 <dl>
-<dt>
-</dt><dd> Recipient of the email message. If nor the environment variable nor the corresponding option is defined, the message is send to &quot;root [at] localhost&quot;.</dd></dl>
+<dd> Recipient of the email message. If nor the environment variable nor the corresponding option is defined, the message is send to &quot;root [at] localhost&quot;.</dd></dl>
  
 
  <i>Mailx_SendBinaryData</i>
 <dl>
-<dt>
-</dt><dd> Use yes/true/on/1 to attach all binary files from the problem directory to the email.</dd></dl>
+<dd> Use yes/true/on/1 to attach all binary files from the problem directory to the email.</dd></dl>
 
 <h2>FILES</h2>
 
@@ -195,14 +178,12 @@ EVENT=post-create       reporter-mailx
 
  /usr/share/libreport/conf.d/plugins/mailx.conf
 <dl>
-<dt>
-</dt><dd> Readonly default configuration files.</dd></dl>
+<dd> Readonly default configuration files.</dd></dl>
  
 
  /etc/libreport/plugins/mailx.conf
 <dl>
-<dt>
-</dt><dd> Configuration files.</dd></dl>
+<dd> Configuration files.</dd></dl>
 
 <h2>SEE ALSO</h2>
 
@@ -215,5 +196,4 @@ EVENT=post-create       reporter-mailx
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

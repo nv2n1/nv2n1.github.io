@@ -4,6 +4,7 @@ name: "stdfilesystemrecursive_directory_iteratoroperatorstdfilesystemrecursive_d
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemrecursive_directory_iteratoroperatorstdfilesystemrecursive_directory_iteratoroperator/"
+description: "std::filesystem::recursive_directory_iterator::operator*,std::filesystem::recursive_directory_iterator::operator-> -..."
 ---
 
 std::filesystem::recursive_directory_iterator::operator*,std::filesystem::recursive_directory_iterator::operator-&gt; - std::filesystem::recursive_directory_iterator::operator*,std::filesystem::recursive_directory_iterator::operator-&gt;
@@ -33,6 +34,6 @@ The result of operator* or operator-&gt; on the end iterator is undefined behavi
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;accesses the pointed-to entry 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;accesses the pointed-to entry 
 operator* <i>(public member function of std::filesystem::directory_iterator)</i> 
 operator-&gt; 

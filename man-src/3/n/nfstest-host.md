@@ -96,7 +96,7 @@ Mount the file system on the given mount point.
 </dt><dd>Data directory where files are created [default: self.datadir]
 </dd><dt><code>mtopts:</code>
 </dt><dd>Mount options [default: self.mtopts]
-</dd></dl></dl><dl><dt></dt><dd>Return the mount point.
+</dd></dl></dl><dl><dd>Return the mount point.
 </dd></dl>
 <code>network_drop(self, ipaddr, port)</code>
 Simulate a network drop by dropping all tcp packets going to the
@@ -134,7 +134,7 @@ output of the command is stored in 'self.pstderr'.
 </dt><dd>Prefix this message to the debug message to be displayed
 </dd><dt><code>wait:</code>
 </dt><dd>Wait for command to complete before returning
-</dd></dl></dl><dl><dt></dt><dd>Return the standard output of the command and the return code or
+</dd></dl></dl><dl><dd>Return the standard output of the command and the return code or
 exit status is stored in the object attribute 'self.returncode'.
 </dd></dl>
 <code>stop_cmd(self, process=None, dlevel=None, msg='')</code>
@@ -149,7 +149,7 @@ option is not given
 is the level given by run_cmd()
 </dd><dt><code>msg:</code>
 </dt><dd>Prefix this message to the debug message to be displayed
-</dd></dl></dl><dl><dt></dt><dd>Return the exit status of the last command
+</dd></dl></dl><dl><dd>Return the exit status of the last command
 </dd></dl>
 <code>sudo_cmd(self, cmd)</code>
 Prefix the SUDO command if effective user is not root.
@@ -169,7 +169,7 @@ and then wait for all commands to finish
 is the level given by run_cmd()
 </dd><dt><code>msg:</code>
 </dt><dd>Prefix this message to the debug message to be displayed
-</dd></dl></dl><dl><dt></dt><dd>Return the exit status of the last command
+</dd></dl></dl><dl><dd>Return the exit status of the last command
 </dd></dl>
 <code>Static methods defined here:</code>
 ----------------------------

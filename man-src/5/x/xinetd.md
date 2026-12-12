@@ -14,8 +14,7 @@ description: "xinetd.log – xinetd service log format"
 <dd><i>entry</i>: <i>service-id</i> <i>data</i></dd></dl>
 <p> The <i>data</i> depends on the <i>entry</i>. Possible <i>entry</i> types include:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>START</code></dt>
 <dd>generated when a server is started</dd>
 <dt><code>EXIT</code></dt>
@@ -40,8 +39,7 @@ description: "xinetd.log – xinetd service log format"
 <dd>FAIL: <i>service-id</i> <i>reason</i> [from=%d.%d.%d.%d]</dd></dl>
 <p> Possible <i>reasons</i> are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>fork</code></dt>
 <dd>a certain number of consecutive fork attempts failed (this number is a configurable parameter)</dd>
 <dt><code>time</code></dt>
@@ -58,16 +56,14 @@ description: "xinetd.log – xinetd service log format"
 <dd>DATA: <i>service-id</i> <i>data</i></dd></dl>
 <p> The <i>data</i> logged depends on the service.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>login</code></dt>
 <dd>remote_user=%s local_user=%s tty=%s</dd>
 <dt><code>exec</code></dt>
 <dd>remote_user=%s verify=<i>status</i> command=%s<br/>
  Possible <i>status</i> values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>ok</i></dt>
 <dd>the password was correct</dd>
 <dt><i>failed</i></dt>

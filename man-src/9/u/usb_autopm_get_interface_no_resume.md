@@ -4,6 +4,7 @@ name: "usb_autopm_get_interface_no_resume"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_autopm_get_interface_no_resume/"
+description: "usb_autopm_get_interface_no_resume - increment a USB interface's PM-usage counter"
 ---
 
 usb_autopm_get_interface_no_resume - increment a USB interface's PM-usage counter
@@ -15,7 +16,7 @@ usb_autopm_get_interface_no_resume - increment a USB interface's PM-usage counte
 <h2>Arguments</h2>
 
 <i>intf</i>
-<dl><dd></dd><dd>the usb_interface whose counter should be incremented</dd></dl>
+<dl><dd>the usb_interface whose counter should be incremented</dd></dl>
 
 <h2>Description</h2>
 

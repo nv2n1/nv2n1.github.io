@@ -22,32 +22,32 @@ description: "gda-sql – an SQL console based on Libgda"
 <h2>OPTIONS</h2>
 <p> gda-sql accepts the following options: </p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show command-line options.</dd>
-<dt><code>-o, &#8211;output-file </code><i>&lt;filename&gt;</i></dt>
+<dt><code>-o, --output-file </code><i>&lt;filename&gt;</i></dt>
 <dd> Specifies a file to which outputs are redirected.</dd>
-<dt><code>-C, &#8211;command</code></dt>
+<dt><code>-C, --command</code></dt>
 <dd> Run only single command (SQL or internal) and exit.</dd>
-<dt><code>-f, &#8211;commands-file </code><i>&lt;filename&gt;</i></dt>
+<dt><code>-f, --commands-file </code><i>&lt;filename&gt;</i></dt>
 <dd> Execute commands from <i>&lt;filename&gt;</i>, then exit (except if -i specified).</dd>
-<dt><code>-i, &#8211;interactive</code></dt>
+<dt><code>-i, --interactive</code></dt>
 <dd> Keep the console opened after executing a file (used with the -f option).</dd>
-<dt><code>-l, &#8211;list-dsn</code></dt>
+<dt><code>-l, --list-dsn</code></dt>
 <dd> List configured data sources and exit.</dd>
-<dt><code>-L, &#8211;list-providers</code></dt>
+<dt><code>-L, --list-providers</code></dt>
 <dd> List installed database providers and exit</dd>
-<dt><code>-s, &#8211;http-port </code><i>&lt;port&gt;</i></dt>
+<dt><code>-s, --http-port </code><i>&lt;port&gt;</i></dt>
 <dd> Starts the embedded HTTP server on port <i>&lt;port&gt;</i></dd>
-<dt><code>-t, &#8211;http-token </code><i>&lt;token phrase&gt;</i></dt>
+<dt><code>-t, --http-token </code><i>&lt;token phrase&gt;</i></dt>
 <dd> Requires HTTP clients to authenticate by providing the <i>&lt;token phrase&gt;</i> (empty phrase by default)</dd>
-<dt><code>&#8211;data-files-list</code></dt>
+<dt><code>--data-files-list</code></dt>
 <dd> Lists all the files used to hold information related to each connection (ie. information gathered by the tool about the connection such as meta data, defined statements,&#8230;)</dd>
-<dt><code>&#8211;data-files-purge </code><i>&lt;criteria&gt;</i></dt>
+<dt><code>--data-files-purge </code><i>&lt;criteria&gt;</i></dt>
 <dd> Removes file used to hold information related to each connection for the criteria passed as argument (note that adding <code>&quot;list-only&quot;</code> to the criteria, either before or after it using a comma, will not actually remove the file): </dd>
 <p> <code>&quot;non-dsn&quot;</code>: remove all the files which do not correspond to a DSN (data source name). These are the files created when a connection is specified using connection parameters instead of using a DSN </p>
 <p> <code>&quot;non-exist-dsn&quot;</code>: same as <code>&quot;non-dsn&quot;</code> except it also removes the files which were for DSN which don&#8217;t exist anymore </p>
 <p> <code>&quot;all&quot;</code>: remove all the files, for a complete cleanup </p>
-<p> For example: <code>&#8211;data-files-purge all,list-only</code> lists all the files (which would be removed if the command was <code>&#8211;data-files-purge all</code>). </p>
+<p> For example: <code>--data-files-purge all,list-only</code> lists all the files (which would be removed if the command was <code>--data-files-purge all</code>). </p>
 </dl>
 <h2>ENVIRONMENT</h2>
 <p> gda-sql can be configured through some environment variables: </p>
@@ -177,7 +177,7 @@ description: "gda-sql – an SQL console based on Libgda"
 <p> Examples: </p>
 <p> <code>.pivot &quot;SELECT * FROM food&quot; person food</code> </p>
 <p> <code>.pivot &quot;SELECT * FROM products&quot; category &quot;CASE WHEN price &lt; 15 THEN &#8216;low&#8217; ELSE &#8216;high&#8217; END&quot; [AVG]price </code> </p>
-<p> <code>.pivot &quot;SELECT * FROM sales&quot; category,product &#8211; [AVG]quantity</code> </p>
+<p> <code>.pivot &quot;SELECT * FROM sales&quot; category,product -- [AVG]quantity</code> </p>
 <dt><code>.q</code></dt>
 <dd> Quits the application.</dd>
 <dt><code>.qecho</code></dt>

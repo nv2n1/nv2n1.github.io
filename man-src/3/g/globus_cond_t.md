@@ -5,6 +5,7 @@ name: "globus_cond_t"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_cond_t/"
+description: "globus_cond_t - Condition variable."
 ---
 
 globus_cond_t - 

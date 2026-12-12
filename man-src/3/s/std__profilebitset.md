@@ -4,6 +4,7 @@ name: "std__profilebitset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std__profilebitset/"
+description: "std::__profile::bitset< _Nb > -"
 ---
 
 std::__profile::bitset&lt; _Nb &gt; -

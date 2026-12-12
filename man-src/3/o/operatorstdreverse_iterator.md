@@ -4,6 +4,7 @@ name: "operatorstdreverse_iterator"
 section: "3"
 letter: "o"
 url: "/docs/linux/man/3-operatorstdreverse_iterator/"
+description: "operator+(std::reverse_iterator) - operator+(std::reverse_iterator)"
 ---
 
 operator+(std::reverse_iterator) - operator+(std::reverse_iterator)

@@ -19,38 +19,35 @@ description: "Pluma – The MATE Text Editor"
 <dl>
 <dt><code>filename(s)&#8230;</code></dt>
 <dd> Specifies the file to open when <code>pluma</code> starts. If this is not specified, <code>pluma</code> will start a new, blank file with an &quot;Unsaved Document&quot; label. Multiple files can be loaded if they are separated by spaces. <code>pluma</code> also supports handling of remote files.</dd>
-<dt><code>&#8211;display=DISPLAY</code></dt>
+<dt><code>--display=DISPLAY</code></dt>
 <dd> X display to use.</dd>
-<dt><code>&#8211;encoding</code></dt>
+<dt><code>--encoding</code></dt>
 <dd> Set the character encoding to be used for opening the files listed on the command line.</dd>
-<dt><code>&#8211;new-window</code></dt>
+<dt><code>--new-window</code></dt>
 <dd> Create a new toplevel window in an existing instance of <code>pluma</code>.</dd>
-<dt><code>&#8211;new-document</code></dt>
+<dt><code>--new-document</code></dt>
 <dd> Create a new document in an existing instance of <code>pluma</code>, on the last Pluma window that had focus.</dd>
 <dt><code>+[num]</code></dt>
 <dd> For the first file, go to the line specified by &quot;num&quot; (do not insert a space between the &quot;+&quot; sign and the number). If &quot;num&quot; is missing, go to the last line.</dd>
-<dt><code>&#8211;list-encodings</code></dt>
+<dt><code>--list-encodings</code></dt>
 <dd> Display list of possible values for the encoding option and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Output version information and exit</dd>
-<dt><code>-?, -h, &#8211;help</code></dt>
+<dt><code>-?, -h, --help</code></dt>
 <dd> Print standard command line options.</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Print all command line options.</dd></dl>
 <p> This program also accepts the standard GTK options. </p>
 <h2>EXAMPLES</h2>
-<p> <code>pluma &#8211;encoding WINDOWS-1252 <a href="ftp://ftp.kernel.org/pub/linux/kernel/README">ftp://ftp.kernel.org/pub/linux/kernel/README</a></code></p>
+<p> <code>pluma --encoding WINDOWS-1252 <a href="ftp://ftp.kernel.org/pub/linux/kernel/README">ftp://ftp.kernel.org/pub/linux/kernel/README</a></code></p>
 <dl>
-<dt>
-</dt><dd> Open the Linux Kernel README file from kernel.org&#8217;s FTP server using Windows-1252 character encoding.</dd></dl>
+<dd> Open the Linux Kernel README file from kernel.org&#8217;s FTP server using Windows-1252 character encoding.</dd></dl>
 <p> <code>pluma +156 <a rel="nofollow" href="http://mate-desktop.org/">http://mate-desktop.org/</a></code></p>
 <dl>
-<dt>
-</dt><dd> Open the main web page of mate-desktop.org and jump to line 156.</dd></dl>
-<p> <code>pluma &#8211;new-window ~/.bashrc ~/.bash_history</code></p>
+<dd> Open the main web page of mate-desktop.org and jump to line 156.</dd></dl>
+<p> <code>pluma --new-window ~/.bashrc ~/.bash_history</code></p>
 <dl>
-<dt>
-</dt><dd> Open the current users .bashrc and .bash_history files in a new Pluma window. </dd>
+<dd> Open the current users .bashrc and .bash_history files in a new Pluma window. </dd>
 </dl>
 <h2>BUGS</h2>
 <h3>Should you encounter any bugs, they may be reported at:</h3>

@@ -4,6 +4,7 @@ name: "lintiancheckscript"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintiancheckscript/"
+description: "Lintian::CheckScript - Check script meta data"
 ---
 
 Lintian::CheckScript - Check script meta data 

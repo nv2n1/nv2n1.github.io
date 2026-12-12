@@ -4,6 +4,7 @@ name: "cups-files"
 section: "5"
 letter: "c"
 url: "/docs/linux/man/5-cups-files/"
+description: "cups-files.conf - file and directory configuration file for cups"
 ---
 
 cups-files.conf - file and directory configuration file for cups
@@ -18,8 +19,8 @@ The <i>cups-files.conf</i> file configures the files and directories used by the
 
 The following directives are understood by <i><a HREF="/docs/linux/man/8-cupsd/">cupsd</a>(8)</i>. Consult the on-line help for detailed descriptions:
 <dl><dt>AccessLog filename
-</dt><dd></dd><dt>AccessLog syslog
-</dt><dd></dd><dt>AccessLog journal
+</dt><dt>AccessLog syslog
+</dt><dt>AccessLog journal
 </dt><dd>Defines the access log filename.
 </dd><dt>ConfigFilePerm mode
 </dt><dd>Specifies the permissions for all configuration files that the scheduler writes.
@@ -28,15 +29,15 @@ The following directives are understood by <i><a HREF="/docs/linux/man/8-cupsd/"
 </dd><dt>DocumentRoot directory
 </dt><dd>Specifies the root directory for the internal web server documents.
 </dd><dt>ErrorLog filename
-</dt><dd></dd><dt>ErrorLog syslog
-</dt><dd></dd><dt>ErrorLog journal
+</dt><dt>ErrorLog syslog
+</dt><dt>ErrorLog journal
 </dt><dd>Specifies the error log filename.
 </dd><dt>FatalErrors none
-</dt><dd></dd><dt>FatalErrors all -kind [... -kind]
-</dt><dd></dd><dt>FatalErrors kind [... kind]
+</dt><dt>FatalErrors all -kind [... -kind]
+</dt><dt>FatalErrors kind [... kind]
 </dt><dd>Specifies which errors are fatal, causing the scheduler to exit. &quot;Kind&quot; is &quot;browse&quot;, &quot;config&quot;, &quot;listen&quot;, &quot;log&quot;, or &quot;permissions&quot;.
 </dd><dt>FileDevice Yes
-</dt><dd></dd><dt>FileDevice No
+</dt><dt>FileDevice No
 </dt><dd>Specifies whether the file pseudo-device can be used for new printer queues.
 </dd><dt>FontPath directory[:directory:...]
 </dt><dd>Specifies the search path for fonts.
@@ -45,11 +46,11 @@ The following directives are understood by <i><a HREF="/docs/linux/man/8-cupsd/"
 </dd><dt>LogFilePerm mode
 </dt><dd>Specifies the permissions for all log files that the scheduler writes.
 </dd><dt>PageLog filename
-</dt><dd></dd><dt>PageLog syslog
-</dt><dd></dd><dt>PageLog journal
+</dt><dt>PageLog syslog
+</dt><dt>PageLog journal
 </dt><dd>Specifies the page log filename.
 </dd><dt>Printcap
-</dt><dd></dd><dt>Printcap filename
+</dt><dt>Printcap filename
 </dt><dd>Specifies the filename for a printcap file that is updated automatically with a list of available printers (needed for legacy applications); specifying Printcap with no filename disables printcap generation.
 </dd><dt>RemoteRoot user-name
 </dt><dd>Specifies the username that is associated with unauthenticated root accesses.
@@ -64,7 +65,7 @@ The following directives are understood by <i><a HREF="/docs/linux/man/8-cupsd/"
 </dd><dt>ServerRoot directory
 </dt><dd>Specifies the directory where the server configuration files can be found.
 </dd><dt>SyncOnClose Yes
-</dt><dd></dd><dt>SyncOnClose No
+</dt><dt>SyncOnClose No
 </dt><dd>Specifies whether the scheduler calls <i><a HREF="/docs/linux/man/2-fsync/">fsync</a>(2)</i> after writing configuration or state files. The default is Yes.
 </dd><dt>SystemGroup group-name [group-name ...]
 </dt><dd>Specifies the group(s) to use for System class authentication.

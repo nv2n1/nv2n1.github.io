@@ -81,7 +81,7 @@ tv_grab_na_dd-- help
 <dt>&#8211;output <i>file</i></dt>
 <dd> Write xml to <i>file</i> rather than standard output.</dd>
 <dt>&#8211;list-channel</dt>
-<dd> Same as <code>&#8211;days</code> 0</dd>
+<dd> Same as <code>--days</code> 0</dd>
 <dt>&#8211;share <i></i><i>SHAREDIR</i><i></i></dt>
 <dd> tv_grab_na_icons stores icons in <i></i><i>SHAREDIR</i><i></i>/icons. The share directory is set at install time, but there may be times when it needs to be specified. (for example: no write access to the default share directory)</dd>
 <dt>&#8211;list-times</dt>
@@ -97,8 +97,7 @@ tv_grab_na_dd-- help
 <h2>Automating configuration</h2>
 <p> Sometimes applications want to call <code>tv_grab_na_dd</code> as a standalone application, but automate the configure process. The best way is to hook in to the XMLTV::Ask module, but if that&#8217;s not available, here is a solution. </p>
 <dl>
-<dt>
-</dt><dd> Step1. Application creates config file with username (and optionally password). </dd>
+<dd> Step1. Application creates config file with username (and optionally password). </dd>
 <p> Step2. <tt>&quot;tv_grab_na_dd --dd-data lineups.xml --list-lineups&quot;</tt> </p>
 <p> Step3. Application adds desired lineup to config file. </p>
 <p> Step4. <tt>&quot;tv_grab_na_dd --dd-data lineups.xml --reprocess --auto-config add --list-channels&quot;</tt> </p>
@@ -151,7 +150,7 @@ tv_grab_na_dd-- config - file = lineup1.dat-- output = lineup1.xml-- dd - data =
 <p> If a password is stored in the config file, the config file should be properly protected. Instead of storing the password in the config file, it can be omitted, and will be prompted for.</p>
 <h2>Notes on lineup changes</h2>
 <p> Data Direct currently adds a channel to your lineup automatically when it is available. When <code>tv_grab_na_dd</code> sees the new channel in the Schedules Direct lineup, it prints a message (and potentially adds or ignores it based on &#8211;auto-config). </p>
-<p> If you are sensitive to bandwidth issues, I would set <code>&#8211;auto-config ignore</code> and periodically check your <code>&#8211;config-file</code> for ignored channels and remove from your Schedules Direct lineup.</p>
+<p> If you are sensitive to bandwidth issues, I would set <code>--auto-config ignore</code> and periodically check your <code>--config-file</code> for ignored channels and remove from your Schedules Direct lineup.</p>
 <h2>Notes on previously-shown</h2>
 <p> Previous releases of tv_grab_na_dd set XMLTV&#8216;s &#8220;date&#8221; field for DD &#8220;original-air-date&#8221; field. The correct place for the data is &#8220;previously-shown-&gt;start&#8221; The OAD is in both places temporarily for compatability reasons. </p>
 <p> DD has dropped the &#8220;repeat&#8221; flag and replaced it with a &#8220;new&#8221; flag. Now we set &quot;previously-shown</p>
@@ -163,8 +162,7 @@ tv_grab_na_dd-- config - file = lineup1.dat-- output = lineup1.xml-- dd - data =
 <p> Author/Maintainer: Robert Eden, rmeden [at] yahoo.com</p>
 <h3>Contributors:</h3>
 <dl>
-<dt>
-</dt><dd> Ed Avis, ed [at] membled.com </dd>
+<dd> Ed Avis, ed [at] membled.com </dd>
 <p> Don Huettl, drh [at] huettl.net </p>
 <p> Matti Airas, mairas [at] iki.fi (I used tv_grab_fi as a template) </p>
 <p> and of course everyone else I forgot to mention. :)</dl>

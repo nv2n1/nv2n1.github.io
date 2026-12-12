@@ -4,6 +4,7 @@ name: "stdexperimentalrangesiterator_tstdexperimentalrangessentinel_t"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesiterator_tstdexperimentalrangessentinel_t/"
+description: "std::experimental::ranges::iterator_t,std::experimental::ranges::sentinel_t - std::experimental::ranges::iterator_t,std::experimental::ranges::sentinel_t"
 ---
 
 std::experimental::ranges::iterator_t,std::experimental::ranges::sentinel_t - std::experimental::ranges::iterator_t,std::experimental::ranges::sentinel_t

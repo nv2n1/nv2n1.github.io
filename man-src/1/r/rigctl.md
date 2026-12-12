@@ -19,49 +19,49 @@ description: "rigctl – control radio transceivers and receivers"
 <p> This program follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). </p>
 <p> Here is a summary of the supported options:</p>
 <dl>
-<dt><code>-m, &#8211;model=id</code></dt>
+<dt><code>-m, --model=id</code></dt>
 <dd> Select radio model number. See model list (use &#8216;rigctl -l&#8217;). </dd>
 <p> NB: <code>rigctl</code> (or third party software) will use rig model 1901 when using <code>rpc.rigd</code> or rig model 2 for NET rigctl (rigctld).</p>
-<dt><code>-r, &#8211;rig-file=device</code></dt>
+<dt><code>-r, --rig-file=device</code></dt>
 <dd> Use <i>device</i> as the file name of the port the radio is connected. Often a serial port, but could be a USB to serial adapter. Typically /dev/ttyS0, /dev/ttyS1, /dev/ttyUSB0, etc. on Linux or COM1, COM2, etc. on Win32. </dd>
 <p> Also used to specify the host and port to connect to a listening rotctld daemon on POSIX: </p>
 <p> -r localhost:4532 </p>
 <p> and on Win32: </p>
 <p> -r 127.0.0.1:4532</p>
-<dt><code>-p, &#8211;ptt-file=device</code></dt>
+<dt><code>-p, --ptt-file=device</code></dt>
 <dd> Use <i>device</i> as the file name of the Push-To-Talk device using a device file as described above.</dd>
-<dt><code>-d, &#8211;dcd-file=device</code></dt>
+<dt><code>-d, --dcd-file=device</code></dt>
 <dd> Use <i>device</i> as the file name of the Data Carrier Detect device using a device file as described above.</dd>
-<dt><code>-P, &#8211;ptt-type=type</code></dt>
+<dt><code>-P, --ptt-type=type</code></dt>
 <dd> Use <i>type</i> of Push-To-Talk device. Supported types are RIG, DTR, RTS, PARALLEL, NONE, overriding PTT type defined in the rig&#8217;s backend. </dd>
 <p> Some side effects of this command are that when type is set to DTR, read PTT state comes from Hamlib frontend, not read from the radio. When set to NONE, PTT state cannot be read or set even if rig backend supports reading/setting PTT status from the rig.</p>
-<dt><code>-D, &#8211;dcd-type=type</code></dt>
+<dt><code>-D, --dcd-type=type</code></dt>
 <dd> Use <i>type</i> of Data Carrier Detect device. Supported types are RIG, DSR, CTS, CD, PARALLEL, NONE.</dd>
-<dt><code>-s, &#8211;serial-speed=baud</code></dt>
+<dt><code>-s, --serial-speed=baud</code></dt>
 <dd> Set serial speed to <i>baud</i> rate. Uses maximum serial speed from rig backend capabilities as the default.</dd>
-<dt><code>-c, &#8211;civaddr=id</code></dt>
+<dt><code>-c, --civaddr=id</code></dt>
 <dd> Use <i>id</i> as the CI-V address to communicate with the rig. Only useful for Icom rigs. </dd>
 <p> NB: the <i>id</i> is in decimal notation, unless prefixed by <i>0x</i>, in which case it is hexadecimal.</p>
-<dt><code>-t, &#8211;send-cmd-term=char</code></dt>
+<dt><code>-t, --send-cmd-term=char</code></dt>
 <dd> Change the termination <i>char</i> for text protocol when using the <i>send_cmd</i> command. The default value is &lt;CR&gt; (0x0d). Non ASCII printable characters can be specified as an ASCII number, in hexadecimal format, prepended with 0x. You may pass an empty string for no termination char. The string &#8216;-1&#8217; tells rigctl to switch to binary protocol. See the <i>send_cmd</i> command for further explanation. </dd>
 <p> For example, to specify a command terminator for Kenwood style text commands pass &quot;-t &#8216;;&#8217;&quot; to rigctl. See EXAMPLES below.</p>
-<dt><code>-L, &#8211;show-conf</code></dt>
+<dt><code>-L, --show-conf</code></dt>
 <dd> List all config parameters for the radio defined with -m above.</dd>
-<dt><code>-C, &#8211;set-conf=parm=val[,parm=val]*</code></dt>
+<dt><code>-C, --set-conf=parm=val[,parm=val]*</code></dt>
 <dd> Set config parameter. e.g. stop_bits=2 </dd>
 <p> Use -L option for a list.</p>
-<dt><code>-l, &#8211;list</code></dt>
+<dt><code>-l, --list</code></dt>
 <dd> List all model numbers defined in <code>Hamlib</code> and exit. As of 1.2.15.1 the list is sorted by model number. </dd>
 <p> <code>N.B.</code> In Linux the list can be scrolled back using Shift-PageUp/ Shift-PageDown, or using the scrollbars of a virtual terminal in X or the cmd window in Windows. The output can be piped to &#8216;more&#8217; or &#8216;less&#8217;, e.g. &#8216;rigctl -l | more&#8217;.</p>
-<dt><code>-u, &#8211;dump-caps</code></dt>
+<dt><code>-u, --dump-caps</code></dt>
 <dd> Dump capabilities for the radio defined with -m above and exit.</dd>
-<dt><code>-o, &#8211;vfo</code></dt>
+<dt><code>-o, --vfo</code></dt>
 <dd> Set vfo mode, requiring an extra VFO argument in front of each appropriate command. Otherwise, VFO_CURR is assumed when this option is not set.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Set verbose mode, cumulative (see DIAGNOSTICS below).</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of these options and exit.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show version of <code>rigctl</code> and exit.</dd></dl>
 <p> <code>N.B.</code> Some options may not be implemented by a given backend and will return an error. This is most likely to occur with the <i>&#8211;set-conf</i> and <i>&#8211;show-conf</i> options. </p>
 <p> Please note that the backend for the radio to be controlled, or the radio itself may not support some commands. In that case, the operation will fail with a <code>Hamlib</code> error code.</p>
@@ -242,7 +242,7 @@ description: "rigctl – control radio transceivers and receivers"
 <p> and on Win32: </p>
 <p> C:\&gt; rigctl -m 2 -r 127.0.0.1:4532</p>
 <h2>DIAGNOSTICS</h2>
-<p> The <code>-v</code>, <code>&#8211;verbose</code> option allows different levels of diagnostics to be output to <code>stderr</code> and correspond to -v for BUG, -vv for ERR, -vvv for WARN, -vvvv for VERBOSE, or -vvvvv for TRACE. </p>
+<p> The <code>-v</code>, <code>--verbose</code> option allows different levels of diagnostics to be output to <code>stderr</code> and correspond to -v for BUG, -vv for ERR, -vvv for WARN, -vvvv for VERBOSE, or -vvvvv for TRACE. </p>
 <p> A given verbose level is useful for providing needed debugging information to the email address below. For example, TRACE output shows all of the values sent to and received from the radio which is very useful for radio backend library development and may be requested by the developers.</p>
 <h2>EXIT STATUS</h2>
 <p> <code>rigctl</code> exits with:<br/>

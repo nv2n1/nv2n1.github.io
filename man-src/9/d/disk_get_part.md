@@ -4,6 +4,7 @@ name: "disk_get_part"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-disk_get_part/"
+description: "disk_get_part - get partition"
 ---
 
 disk_get_part - get partition
@@ -15,7 +16,7 @@ disk_get_part - get partition
 <h2>Arguments</h2>
 
 <i>disk</i>
-<dl><dd></dd><dd>disk to look partition from</dd></dl>
+<dl><dd>disk to look partition from</dd></dl>
  
 
  <i>partno</i>

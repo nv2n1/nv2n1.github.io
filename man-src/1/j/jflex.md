@@ -17,31 +17,31 @@ description: "jflex – a lexical analyzer generator (also known as scanner gene
 <dl>
 <dt><code>-d</code> &lt;directory&gt;</dt>
 <dd> write generated file to &lt;directory&gt;</dd>
-<dt><code>&#8211;skel</code> &lt;file&gt;</dt>
+<dt><code>--skel</code> &lt;file&gt;</dt>
 <dd> use external skeleton &lt;file&gt;</dd>
-<dt><code>&#8211;switch</code>, <code>&#8211;table</code>, <code>&#8211;pack</code></dt>
+<dt><code>--switch</code>, <code>--table</code>, <code>--pack</code></dt>
 <dd> set default code generation method</dd>
-<dt><code>&#8211;jlex</code></dt>
+<dt><code>--jlex</code></dt>
 <dd> strict JLex compatibility</dd>
-<dt><code>&#8211;nomin</code></dt>
+<dt><code>--nomin</code></dt>
 <dd> skip minimization step</dd>
-<dt><code>&#8211;nobak</code></dt>
+<dt><code>--nobak</code></dt>
 <dd> don&#8217;t create backup files</dd>
-<dt><code>&#8211;dump</code></dt>
+<dt><code>--dump</code></dt>
 <dd> display transition tables</dd>
-<dt><code>&#8211;dot</code></dt>
+<dt><code>--dot</code></dt>
 <dd> write graphviz .dot files for the generated automata (alpha)</dd>
-<dt><code>&#8211;verbose</code>, <code>-v</code></dt>
+<dt><code>--verbose</code>, <code>-v</code></dt>
 <dd> display generation progress messages (default)</dd>
-<dt><code>&#8211;quiet</code>, <code>-q</code></dt>
+<dt><code>--quiet</code>, <code>-q</code></dt>
 <dd> display errors only</dd>
-<dt><code>&#8211;time</code></dt>
+<dt><code>--time</code></dt>
 <dd> display generation time statistics</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> print the version number of this copy of jflex</dd>
-<dt><code>&#8211;info</code></dt>
+<dt><code>--info</code></dt>
 <dd> print system + JDK information</dd>
-<dt><code>&#8211;help</code>, <code>-h</code></dt>
+<dt><code>--help</code>, <code>-h</code></dt>
 <dd> print this message</dd></dl>
 <h2>AUTHOR</h2>
 <p> This manual page was written by Wolfgang Baer &lt;WBaer [at] gmx.de&gt;, for the Debian project (but may be used by others). </p>

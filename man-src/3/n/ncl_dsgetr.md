@@ -4,6 +4,7 @@ name: "ncl_dsgetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dsgetr/"
+description: "DSGETR - Retrieves the value of an internal parameter of type REAL."
 ---
 
 DSGETR - Retrieves the value of an internal parameter of type REAL. 

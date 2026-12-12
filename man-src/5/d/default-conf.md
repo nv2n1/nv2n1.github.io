@@ -25,11 +25,11 @@ description: "default.conf – IPA configuration file"
 <p> Blank lines are ignored. Lines beginning with # are comments and are ignored. </p>
 <p> Valid lines consist of an option name, an equals sign and a value. Spaces surrounding equals sign are ignored. An option terminates at the end of a line. </p>
 <p> Values should not be quoted, the quotes will not be stripped. </p>
-<p>&nbsp;<wbr>#&nbsp;<wbr>Wrong &#8211; don&#8217;t include quotes<br/>
-&nbsp;<wbr>verbose&nbsp;<wbr>=&nbsp;<wbr>&quot;True&quot; </p>
-<p>&nbsp;<wbr>#&nbsp;<wbr>Right &#8211; Properly formatted options<br/>
-&nbsp;<wbr>verbose&nbsp;<wbr>=&nbsp;<wbr>True<br/>
-&nbsp;<wbr>verbose=True </p>
+<p>&nbsp;#&nbsp;Wrong &#8211; don&#8217;t include quotes<br/>
+&nbsp;verbose&nbsp;=&nbsp;&quot;True&quot; </p>
+<p>&nbsp;#&nbsp;Right &#8211; Properly formatted options<br/>
+&nbsp;verbose&nbsp;=&nbsp;True<br/>
+&nbsp;verbose=True </p>
 <p> Options must appear in the section named [global]. There are no other sections defined or used currently. </p>
 <p> Options may be defined that are not used by IPA. Be careful of misspellings, they will not be rejected.</p>
 <h2>Options</h2>
@@ -70,8 +70,8 @@ description: "default.conf – IPA configuration file"
 <dt><code>log_logger_XXX &lt;comma separated list of regexps&gt;</code></dt>
 <dd>loggers matching regexp will be assigned XXX level.</dd>
 <dd>Logger levels can be explicitly specified for specific loggers as opposed to a global logging level. Specific loggers are indicated by a list of regular expressions bound to a level. If a logger&#8217;s name matches the regexp then it is assigned that level. This config item must begin with &quot;log_logger_level_&quot; and then be followed by a symbolic or numeric log level, for example:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>log_logger_level_debug&nbsp;<wbr>=&nbsp;<wbr>ipalib\.dn\..*</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>log_logger_level_35&nbsp;<wbr>=&nbsp;<wbr>ipalib\.plugins\.dogtag</dd>
+<dd>&nbsp;&nbsp;log_logger_level_debug&nbsp;=&nbsp;ipalib\.dn\..*</dd>
+<dd>&nbsp;&nbsp;log_logger_level_35&nbsp;=&nbsp;ipalib\.plugins\.dogtag</dd>
 <dd>The first line says any logger belonging to the ipalib.dn module will have it&#8217;s level configured to debug.</dd>
 <dd>The second line say the ipa.plugins.dogtag logger will be configured to level 35.</dd>
 <dd>This config item is useful when you only want to see the log output from one or more selected loggers. Turning on the global debug flag will produce an enormous amount of output. This allows you to leave the global debug flag off and selectively enable output from a specific logger. Typically loggers are bound to classes and plugins.</dd>
@@ -114,32 +114,32 @@ description: "default.conf – IPA configuration file"
 <dt><code>rpc_protocol &lt;URI&gt;</code></dt>
 <dd>Specifies the type of RPC calls IPA makes: &#8216;jsonrpc&#8217; or &#8216;xmlrpc&#8217;. Defaults to &#8216;jsonrpc&#8217;.</dd>
 <dt>The following define the containers for the IPA server. Containers define where in the DIT that objects can be found. The full location is the value of container + basedn.</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>container_accounts: cn=accounts<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_applications: cn=applications,cn=configs,cn=policies<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_automount: cn=automount<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_configs: cn=configs,cn=policies<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_dns: cn=dns<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_group: cn=groups,cn=accounts<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_hbac: cn=hbac<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_hbacservice: cn=hbacservices,cn=hbac<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_hbacservicegroup: cn=hbacservicegroups,cn=hbac<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_host: cn=computers,cn=accounts<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_hostgroup: cn=hostgroups,cn=accounts<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_netgroup: cn=ng,cn=alt<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_permission: cn=permissions,cn=pbac<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_policies: cn=policies<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_policygroups: cn=policygroups,cn=configs,cn=policies<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_policylinks: cn=policylinks,cn=configs,cn=policies<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_privilege: cn=privileges,cn=pbac<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_rolegroup: cn=roles,cn=accounts<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_roles: cn=roles,cn=policies<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_service: cn=services,cn=accounts<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_sudocmd: cn=sudocmds,cn=sudo<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_sudocmdgroup: cn=sudocmdgroups,cn=sudo<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_sudorule: cn=sudorules,cn=sudo<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_user: cn=users,cn=accounts<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_vault: cn=vaults,cn=kra<br/>
-&nbsp;<wbr>&nbsp;<wbr>container_virtual: cn=virtual operations,cn=etc </dd>
+<dd>&nbsp;&nbsp;container_accounts: cn=accounts<br/>
+&nbsp;&nbsp;container_applications: cn=applications,cn=configs,cn=policies<br/>
+&nbsp;&nbsp;container_automount: cn=automount<br/>
+&nbsp;&nbsp;container_configs: cn=configs,cn=policies<br/>
+&nbsp;&nbsp;container_dns: cn=dns<br/>
+&nbsp;&nbsp;container_group: cn=groups,cn=accounts<br/>
+&nbsp;&nbsp;container_hbac: cn=hbac<br/>
+&nbsp;&nbsp;container_hbacservice: cn=hbacservices,cn=hbac<br/>
+&nbsp;&nbsp;container_hbacservicegroup: cn=hbacservicegroups,cn=hbac<br/>
+&nbsp;&nbsp;container_host: cn=computers,cn=accounts<br/>
+&nbsp;&nbsp;container_hostgroup: cn=hostgroups,cn=accounts<br/>
+&nbsp;&nbsp;container_netgroup: cn=ng,cn=alt<br/>
+&nbsp;&nbsp;container_permission: cn=permissions,cn=pbac<br/>
+&nbsp;&nbsp;container_policies: cn=policies<br/>
+&nbsp;&nbsp;container_policygroups: cn=policygroups,cn=configs,cn=policies<br/>
+&nbsp;&nbsp;container_policylinks: cn=policylinks,cn=configs,cn=policies<br/>
+&nbsp;&nbsp;container_privilege: cn=privileges,cn=pbac<br/>
+&nbsp;&nbsp;container_rolegroup: cn=roles,cn=accounts<br/>
+&nbsp;&nbsp;container_roles: cn=roles,cn=policies<br/>
+&nbsp;&nbsp;container_service: cn=services,cn=accounts<br/>
+&nbsp;&nbsp;container_sudocmd: cn=sudocmds,cn=sudo<br/>
+&nbsp;&nbsp;container_sudocmdgroup: cn=sudocmdgroups,cn=sudo<br/>
+&nbsp;&nbsp;container_sudorule: cn=sudorules,cn=sudo<br/>
+&nbsp;&nbsp;container_user: cn=users,cn=accounts<br/>
+&nbsp;&nbsp;container_vault: cn=vaults,cn=kra<br/>
+&nbsp;&nbsp;container_virtual: cn=virtual operations,cn=etc </dd>
 </dl>
 <h2>Files</h2>
 <dl>
@@ -148,8 +148,7 @@ description: "default.conf – IPA configuration file"
 <dt><i>$HOME/.ipa/default.conf</i></dt>
 <dd>user IPA configuration file</dd>
 <dt>It is also possible to define context-specific configuration files. The <code>context</code> is set when the IPA api is initialized. The two currently defined contexts in IPA are <code>cli</code> and <code>server</code>. This is helpful, for example, if you only want <code>debug</code> enabled on the server and not in the client. If this is set to True in <i>default.conf</i> it will affect both the ipa client tool and the IPA server. If it is only set in <i>server.conf</i> then only the server will have <code>debug</code> set. These files will be loaded if they exist:</dt>
-<dd>
-</dd><dt><i>/etc/ipa/cli.conf</i></dt>
+<dt><i>/etc/ipa/cli.conf</i></dt>
 <dd>system-wide IPA client configuration file</dd>
 <dt><i>/etc/ipa/server.conf</i></dt>
 <dd>system-wide IPA server configuration file</dd></dl>

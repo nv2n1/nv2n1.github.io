@@ -11,15 +11,15 @@ description: "strings – print the sequences of printable characters in files"
 <p> strings - print the sequences of printable characters in files </p>
 <h2>SYNOPSIS</h2>
 <p> strings [<code>-afovV</code>] [<code>-</code><i>min-len</i>] <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-n</code>&nbsp;<i>min-len</i>]&nbsp;[<code>--bytes=</code><i>min-len</i>] <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-t</code>&nbsp;<i>radix</i>]&nbsp;[<code>--radix=</code><i>radix</i>] <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-e</code>&nbsp;<i>encoding</i>]&nbsp;[<code>--encoding=</code><i>encoding</i>] <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-U</code>&nbsp;<i>method</i>]&nbsp;[<code>--unicode=</code><i>method</i>] <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-</code>]&nbsp;[<code>--all</code>]&nbsp;[<code>--print-file-name</code>] <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-T</code>&nbsp;<i>bfdname</i>]&nbsp;[<code>--target=</code><i>bfdname</i>] <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-w</code>]&nbsp;[<code>--include-all-whitespace</code>] <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-s</code>]&nbsp;[<code>--output-separator</code>&nbsp;<i>sep_string</i>] <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>--help</code>]&nbsp;[<code>--version</code>]&nbsp;<i>file</i>...  </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-n</code>&nbsp;<i>min-len</i>]&nbsp;[<code>--bytes=</code><i>min-len</i>] <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-t</code>&nbsp;<i>radix</i>]&nbsp;[<code>--radix=</code><i>radix</i>] <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-e</code>&nbsp;<i>encoding</i>]&nbsp;[<code>--encoding=</code><i>encoding</i>] <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-U</code>&nbsp;<i>method</i>]&nbsp;[<code>--unicode=</code><i>method</i>] <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-</code>]&nbsp;[<code>--all</code>]&nbsp;[<code>--print-file-name</code>] <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-T</code>&nbsp;<i>bfdname</i>]&nbsp;[<code>--target=</code><i>bfdname</i>] <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-w</code>]&nbsp;[<code>--include-all-whitespace</code>] <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-s</code>]&nbsp;[<code>--output-separator</code>&nbsp;<i>sep_string</i>] <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--help</code>]&nbsp;[<code>--version</code>]&nbsp;<i>file</i>...  </p>
 <h2>DESCRIPTION</h2>
 <p> For each <i>file</i> given, GNU <code>strings</code> prints the printable character sequences that are at least 4 characters long (or the number given with the options below) and are followed by an unprintable character. </p>
 <p> Depending upon how the strings program was configured it will default to either displaying all the printable sequences that it can find in each file, or only those sequences that are in loadable, initialized data sections. If the file type is unrecognizable, or if strings is reading from stdin then it will always display all of the printable sequences that it can find. </p>
@@ -28,20 +28,20 @@ description: "strings – print the sequences of printable characters in files"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-a</code></dt>
-<dd>  </dd>
+
 <dt><code>--all</code></dt>
-<dd>  </dd>
+
 <dt><code>-</code></dt>
 <dd> <p> Scan the whole file, regardless of what sections it contains or whether those sections are loaded or initialized. Normally this is the default behaviour, but strings can be configured so that the <code>-d</code> is the default instead. </p>
 <p> The <code>-</code> option is position dependent and forces strings to perform full scans of any file that is mentioned after the <code>-</code> on the command line, even if the <code>-d</code> option has been specified. </p>
  </dd>
 <dt><code>-d</code></dt>
-<dd>  </dd>
+
 <dt><code>--data</code></dt>
 <dd> <p> Only print strings from initialized, loaded data sections in the file. This may reduce the amount of garbage in the output, but it also exposes the strings program to any security flaws that may be present in the BFD library used to scan and load sections. Strings can be configured so that this option is the default behaviour. In such cases the <code>-a</code> option can be used to avoid using the BFD library and instead just print all of the strings found in the file. </p>
  </dd>
 <dt><code>-f</code></dt>
-<dd>  </dd>
+
 <dt><code>--print-file-name</code></dt>
 <dd> <p> Print the name of the file before each string. </p>
  </dd>
@@ -49,9 +49,9 @@ description: "strings – print the sequences of printable characters in files"
 <dd> <p> Print a summary of the program usage on the standard output and exit. </p>
  </dd>
 <dt><code>-</code><i>min-len</i></dt>
-<dd>  </dd>
+
 <dt><code>-n</code><i>min-len</i></dt>
-<dd>  </dd>
+
 <dt><code>--bytes=</code><i>min-len</i></dt>
 <dd> <p> Print sequences of displayable characters that are at least <i>min-len</i> characters long. If not specified a default minimum length of 4 is used. The distinction between displayable and non-displayable characters depends upon the setting of the <code>-e</code> and <code>-U</code> options. Sequences are always terminated at control characters such as new-line and carriage-return, but not the tab character. </p>
  </dd>
@@ -59,41 +59,41 @@ description: "strings – print the sequences of printable characters in files"
 <dd> <p> Like <code>-t o</code>. Some other versions of <code>strings</code> have <code>-o</code> act like <code>-t d</code> instead. Since we can not be compatible with both ways, we simply chose one. </p>
  </dd>
 <dt><code>-t</code><i>radix</i></dt>
-<dd>  </dd>
+
 <dt><code>--radix=</code><i>radix</i></dt>
 <dd> <p> Print the offset within the file before each string. The single character argument specifies the radix of the offset---<code>o</code> for octal, <code>x</code> for hexadecimal, or <code>d</code> for decimal. </p>
  </dd>
 <dt><code>-e</code><i>encoding</i></dt>
-<dd>  </dd>
+
 <dt><code>--encoding=</code><i>encoding</i></dt>
 <dd> <p> Select the character encoding of the strings that are to be found. Possible values for <i>encoding</i> are: <code>s</code> = single-7-bit-byte characters (ASCII, ISO 8859, etc., default), <code>S</code> = single-8-bit-byte characters, <code>b</code> = 16-bit bigendian, <code>l</code> = 16-bit littleendian, <code>B</code> = 32-bit bigendian, <code>L</code> = 32-bit littleendian. Useful for finding wide character strings. (<code>l</code> and <code>b</code> apply to, for example, Unicode UTF-16/UCS-2 encodings). </p>
  </dd>
 <dt><code>-U</code><i>[d|i|l|e|x|h]</i></dt>
-<dd>  </dd>
+
 <dt><code>--unicode=</code><i>[default|invalid|locale|escape|hex|highlight]</i></dt>
 <dd> <p> Controls the display of UTF-8 encoded multibyte characters in strings. The default (<code>--unicode=default</code>) is to give them no special treatment, and instead rely upon the setting of the <code>--encoding</code> option. The other values for this option automatically enable <code>--encoding=S</code>. </p>
 <p> The <code>--unicode=invalid</code> option treats them as non-graphic characters and hence not part of a valid string. All the remaining options treat them as valid string characters. </p>
 <p> The <code>--unicode=locale</code> option displays them in the current locale, which may or may not support UTF-8 encoding. The <code>--unicode=hex</code> option displays them as hex byte sequences enclosed between <i>&lt;&gt;</i> characters. The <code>--unicode=escape</code> option displays them as escape sequences (<i>\uxxxx</i>) and the <code>--unicode=highlight</code> option displays them as escape sequences highlighted in red (if supported by the output device). The colouring is intended to draw attention to the presence of unicode sequences where they might not be expected. </p>
  </dd>
 <dt><code>-T</code><i>bfdname</i></dt>
-<dd>  </dd>
+
 <dt><code>--target=</code><i>bfdname</i></dt>
 <dd> <p> Specify an object code format other than your system&#8217;s default format. </p>
  </dd>
 <dt><code>-v</code></dt>
-<dd>  </dd>
+
 <dt><code>-V</code></dt>
-<dd>  </dd>
+
 <dt><code>--version</code></dt>
 <dd> <p> Print the program version number on the standard output and exit. </p>
  </dd>
 <dt><code>-w</code></dt>
-<dd>  </dd>
+
 <dt><code>--include-all-whitespace</code></dt>
 <dd> <p> By default tab and space characters are included in the strings that are displayed, but other whitespace characters, such a newlines and carriage returns, are not. The <code>-w</code> option changes this so that all whitespace characters are considered to be part of a string. </p>
  </dd>
 <dt><code>-s</code></dt>
-<dd>  </dd>
+
 <dt><code>--output-separator</code></dt>
 <dd> <p> By default, output strings are delimited by a new-line. This option allows you to supply any string to be used as the output record separator. Useful with --include-all-whitespace where strings may contain new-lines internally. </p>
  </dd>

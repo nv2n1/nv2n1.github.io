@@ -13,8 +13,7 @@ description: "bitmap_print_to_pagebuf – convert bitmap to list or hex format A
 <h2>Arguments</h2>
 <p><i>list</i></p>
 <dl>
-<dd>
-</dd><dd>indicates whether the bitmap must be list</dd></dl>
+<dd>indicates whether the bitmap must be list</dd></dl>
 <p> <i>buf</i></p>
 <dl>
 <dd>page aligned buffer into which string is placed</dd></dl>

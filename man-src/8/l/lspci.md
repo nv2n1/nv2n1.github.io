@@ -75,7 +75,7 @@ description: "lspci – list all PCI devices"
 <dd>Use <code>&lt;file&gt;</code> as the map of PCI ID&#8217;s handled by kernel modules. By default, lspci uses /lib/modules/<i>kernel_version</i>/modules.pcimap. Applies only to Linux systems with recent enough module tools.</dd>
 <dt><code>-M</code></dt>
 <dd>Invoke bus mapping mode which performs a thorough scan of all PCI devices, including those behind misconfigured bridges, etc. This option gives meaningful results only with a direct hardware access mode, which usually requires root privileges. Please note that the bus mapper only scans PCI domain 0.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Shows <i>lspci</i> version. This option should be used stand-alone. </dd>
 </dl>
 <h3>PCI access options</h3>

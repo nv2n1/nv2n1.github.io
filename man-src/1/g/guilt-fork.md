@@ -16,8 +16,7 @@ description: "guilt-fork – Fork the topmost applied patch"
 <h2>OPTIONS</h2>
 <p> &lt;new_name&gt;</p>
 <dl>
-<dt>
-</dt><dd> The name of the new patch to create.</dd></dl>
+<dd> The name of the new patch to create.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
 <h2>DOCUMENTATION</h2>
@@ -29,6 +28,5 @@ description: "guilt-fork – Fork the topmost applied patch"
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 </dl>

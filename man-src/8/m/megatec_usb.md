@@ -35,17 +35,14 @@ description: "megatec_usb – Driver for Megatec protocol based USB UPS equipmen
 <dt>battvolts=<i>float</i>:<i>float</i></dt>
 <dd>Optional. The battery voltage interval &lt;empty:full&gt; (volts). </dd>
 <dt>vendor=<i>regex</i></dt>
-<dd>
-</dd><dt>product=<i>regex</i></dt>
-<dd>
-</dd><dt>vendorid=<i>regex</i></dt>
-<dd>
-</dd><dt>productid=<i>regex</i></dt>
+<dt>product=<i>regex</i></dt>
+<dt>vendorid=<i>regex</i></dt>
+<dt>productid=<i>regex</i></dt>
 <dd>Select a specific UPS, in case there is more than one connected via USB. Each option specifies an extended regular expression (see <code><a href="/docs/linux/man/7-regex/">regex</a>(7)</code>) that must match the UPS&#8217;s entire vendor/product/serial string (minus any surrounding whitespace), or the whole 4-digit hexadecimal code for vendorid and productid. Try <code>-DD</code> for finding out the strings to match. </dd>
 <p> Examples: </p>
-<p>&nbsp;<wbr><code>-x vendor=&quot;Foo.Corporation.*&quot;</code> </p>
-<p>&nbsp;<wbr><code>-x vendorid=05b8</code>&nbsp;<wbr>(Agiler) </p>
-<p>&nbsp;<wbr><code>-x product=&quot;.*(Smart|Back)-?UPS.*&quot;</code> </p>
+<p>&nbsp;<code>-x vendor=&quot;Foo.Corporation.*&quot;</code> </p>
+<p>&nbsp;<code>-x vendorid=05b8</code>&nbsp;(Agiler) </p>
+<p>&nbsp;<code>-x product=&quot;.*(Smart|Back)-?UPS.*&quot;</code> </p>
 <dt>bus=<i>regex</i></dt>
 <dd>Select a UPS on a specific USB bus or group of busses. The argument is a regular expression that must match the bus name where the UPS is connected (e.g. bus=&quot;002&quot;, bus=&quot;00[2-3]&quot;). </dd>
 <dt>subdriver=<i>string</i></dt>

@@ -13,8 +13,7 @@ description: "sys_get_robust_list – Get the robust-futex list head of a task"
 <h2>Arguments</h2>
 <p><i>pid</i></p>
 <dl>
-<dd>
-</dd><dd>pid of the process [zero for current task]</dd></dl>
+<dd>pid of the process [zero for current task]</dd></dl>
 <p> <i>head_ptr</i></p>
 <dl>
 <dd>pointer to a list-head pointer, the kernel fills it in</dd></dl>

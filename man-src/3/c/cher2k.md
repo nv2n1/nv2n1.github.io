@@ -17,8 +17,7 @@ description: "cher2k.f –"
 <h3>subroutine cher2k (characterUPLO, characterTRANS, integerN, integerK, complexALPHA, complex, dimension(lda,*)A, integerLDA, complex, dimension(ldb,*)B, integerLDB, realBETA, complex, dimension(ldc,*)C, integerLDC)</h3>
 <p> <code>CHER2K</code> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CHER2K  performs one of the hermitian rank 2k operations
     C := alpha*A*B**H + conjg( alpha )*B*A**H + beta*C,
@@ -28,11 +27,10 @@ description: "cher2k.f –"
  hermitian matrix and  A and B  are  n by k matrices in the first case
  and  k by n  matrices in the second case.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>UPLO</i> </dd>
+<dd> <i>UPLO</i> </dd>
 <pre>
           UPLO is CHARACTER*1
            On  entry,   UPLO  specifies  whether  the  upper  or  lower
@@ -139,22 +137,19 @@ description: "cher2k.f –"
            in  the  calling  (sub)  program.   LDC  must  be  at  least
            max( 1, n ).
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   Level 3 Blas routine.
   -- Written on 8-February-1989.
@@ -165,7 +160,7 @@ description: "cher2k.f –"
   -- Modified 8-Nov-93 to set C(J,J) to REAL( C(J,J) ) when BETA = 1.
      Ed Anderson, Cray Research Inc.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 198 of file cher2k.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

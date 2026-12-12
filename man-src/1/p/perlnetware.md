@@ -5,6 +5,7 @@ name: "perlnetware"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlnetware/"
+description: "perlnetware - Perl for NetWare"
 ---
 
 perlnetware - Perl for NetWare 
@@ -68,10 +69,10 @@ perlnetware - Perl for NetWare
  To install NetWare Perl onto a NetWare server, first map the Sys volume of a NetWare server to <i>i:</i>. This is because the makefile by default sets the drive letter to <i>i:</i>. Type <i>nmake nwinstall</i> from NetWare folder on a WinNT command prompt. This will copy the binaries and module files onto the NetWare server under <i>sys:\Perl</i> folder. The Perl interpreter, <i>perl.nlm</i>, is copied under <i>sys:\perl\system</i> folder. Copy this to <i>sys:\system</i> folder. 
 
  Example: At the command prompt Type ``nmake nwinstall''. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;This will install NetWare Perl on the NetWare Server. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Similarly, if you type&nbsp;``nmake install'', 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;this will cause the binaries to be installed on the local machine. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(Typically under the c:\perl folder)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This will install NetWare Perl on the NetWare Server. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Similarly, if you type&nbsp;``nmake install'', 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this will cause the binaries to be installed on the local machine. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Typically under the c:\perl folder)
 
 <h2>BUILD NEW EXTENSIONS</h2>
 
@@ -140,12 +141,8 @@ perlnetware - Perl for NetWare
 
 
 <dt><a HREF="#lbAJ">INSTALL</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAK">BUILD NEW EXTENSIONS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAL">ACKNOWLEDGEMENTS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAM">AUTHORS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAN">DATE</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAK">BUILD NEW EXTENSIONS</a>
+</dt><dt><a HREF="#lbAL">ACKNOWLEDGEMENTS</a>
+</dt><dt><a HREF="#lbAM">AUTHORS</a>
+</dt><dt><a HREF="#lbAN">DATE</a>
+</dt></dl>

@@ -45,22 +45,21 @@ description: "munilist – Making listing from CCD photomtetry files"
 <dd> Use the &#8216;read-all&#8217; output format.</dd>
 <dt><code>-ot</code></dt>
 <dd> Use the &#8216;track-list&#8217; output format.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Prints short help.</dd>
-<dt><code>&#8211;license</code></dt>
+<dt><code>--license</code></dt>
 <dd> Prints the license.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Prints the program name and its version.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Quiet mode &#8212; inhibits the screen printouts.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Debug mode &#8212; extends the screen printouts. </dd>
 </dl>
 <h2>EXAMPLES</h2>
 <p> The following command creates table of brightness of the star #2 (stored on second position in photometry files) relative to the star #3. The output in short format is required; the magnitudes will be differential instrumental magnitues (V-C).</p>
 <dl>
-<dt>
-</dt><dd> <code>munilist 2 3 test1.mat test2.mat test3.mat</code> </dd>
+<dd> <code>munilist 2 3 test1.mat test2.mat test3.mat</code> </dd>
 </dl>
 <h2>EXIT STATUS</h2>
 <p> munilist returns a zero exist status if it succeeds to convert all specified file. Otherwise, it will stop immediately when the error occurs and returns nonzero code. </p>

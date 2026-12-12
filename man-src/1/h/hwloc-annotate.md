@@ -13,9 +13,9 @@ description: "hwloc-annotate – Add info attributes to a XML topology"
 <p> <code>hwloc-annotate</code> [<i>options</i>] <i>&lt;input.xml&gt;</i> <i>&lt;output.xml&gt;</i> <i>&lt;location&gt;</i> <i>&lt;mode&gt;</i> <i>&lt;annotation&gt;</i></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;ri</code></dt>
+<dt><code>--ri</code></dt>
 <dd> Remove all info attributes that exist with the same name before adding the new one. This option is only accepted in &quot;info&quot; mode. If the info value is omitted, existing infos are replaced with nothing.</dd>
-<dt><code>&#8211;ci</code></dt>
+<dt><code>--ci</code></dt>
 <dd> Clear the existing info attributes in the target objects before annotating. If no new annotation has to be added after clearing, <i>mode</i> should be set to <i>none</i>.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> hwloc-annotate loads a topology from a XML file, adds some annotations, and export the resulting topology to another XML file. The input and output files may be the same. </p>
@@ -42,14 +42,14 @@ description: "hwloc-annotate – Add info attributes to a XML topology"
 <h2>EXAMPLES</h2>
 <p> hwloc-annotate&#8217;s operation is best described through several examples. </p>
 <p> Add an info attribute to all Core objects: </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>hwloc-annotate input.xml output.xml Core:all info infoname infovalue </p>
+<p>&nbsp;$&nbsp;hwloc-annotate input.xml output.xml Core:all info infoname infovalue </p>
 <p> Add a Misc object named &quot;foobar&quot; under the root object of the topology and modify the input XML directly: </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>hwloc-annotate file.xml file.xml root misc foobar </p>
+<p>&nbsp;$&nbsp;hwloc-annotate file.xml file.xml root misc foobar </p>
 <p> Add an info attribute to OS device #2 and #3: </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>hwloc-annotate input.xml output.xml os:2-3 info infoname infovalue </p>
+<p>&nbsp;$&nbsp;hwloc-annotate input.xml output.xml os:2-3 info infoname infovalue </p>
 <p> Change package objects to green with red text in the lstopo graphical output: </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>hwloc-annotate topo.xml topo.xml package:all info lstopoStyle&nbsp;<wbr>&quot;Background=#00ff00;Text=#ff0000&quot;<br/>
-&nbsp;<wbr>$&nbsp;<wbr>lstopo -i topo.xml</p>
+<p>&nbsp;$&nbsp;hwloc-annotate topo.xml topo.xml package:all info lstopoStyle&nbsp;&quot;Background=#00ff00;Text=#ff0000&quot;<br/>
+&nbsp;$&nbsp;lstopo -i topo.xml</p>
 <h2>RETURN VALUE</h2>
 <p> Upon successful execution, hwloc-annotate generates the output topology. The return value is 0. </p>
 <p> hwloc-annotate will return nonzero if any kind of error occurs, such as (but not limited to) failure to parse the command line.</p>

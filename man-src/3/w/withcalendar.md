@@ -4,6 +4,7 @@ name: "withcalendar"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-withcalendar/"
+description: "QuantLib::MakeCapFloor - helper class"
 ---
 
 QuantLib::MakeCapFloor - helper class 

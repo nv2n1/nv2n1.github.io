@@ -19,8 +19,7 @@ tracker-xdg-portal-3 [--version | -v]
 <h2>CONFIGURATION</h2>
 <p> When interacting with sandboxed clients, the service expects the following format in the <i>.flatpak-info</i> file: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 [Policy Tracker3] dbus : org.example.SparqlEndpoint1 = graphA;
 graphB;
@@ -30,8 +29,7 @@ default dbus: org.example.SparqlEndpoint2 = *
 <p> This will allow access to the endpoints behind the <code>org.example.SparqlEndpoint1</code> and <code>org.example.SparqlEndpoint2</code> bus names. Only to the <code>graphA</code> and <code>graphB</code> graph IRIs and the default unnamed graph on the first endpoint, and to all graphs in the second. </p>
 <p> This policy can be set when building or running the sandboxed application through the &#8211;add-policy option. This can be set via <code>finish-args</code> in the flatpak manifest, specified along the build chain in <code><a href="/docs/linux/man/1-flatpak-build-finish/">flatpak-build-finish</a></code>(1), or modified at start time with <code><a href="/docs/linux/man/1-flatpak-run/">flatpak-run</a></code>(1). For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ flatpak run-- add - policy = Tracker3.dbus : org.example.SparqlEndpoint1 = graphA;
 graphB;

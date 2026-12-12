@@ -4,6 +4,7 @@ name: "ncl_mapvec"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapvec/"
+description: "MAPVEC - Draws lines on a map - used in conjunction with MAPFST."
 ---
 
 MAPVEC - Draws lines on a map - used in conjunction with MAPFST. 

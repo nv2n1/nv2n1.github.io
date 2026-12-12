@@ -4,6 +4,7 @@ name: "ncl_curved"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_curved/"
+description: "CURVED - Draws a curve through a sequence of points."
 ---
 
 CURVED - Draws a curve through a sequence of points. 

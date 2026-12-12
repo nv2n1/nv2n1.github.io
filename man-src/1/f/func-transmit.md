@@ -5,6 +5,7 @@ name: "func-transmit"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-func-transmit/"
+description: "Func-transmit -- cross-language func adapter"
 ---
 
 Func-transmit -- cross-language func adapter

@@ -5,6 +5,7 @@ name: "nvme-resv-report"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-resv-report/"
+description: "nvme-resv-report - Send NVMe Reservation Report, parse the result"
 ---
 
 nvme-resv-report - Send NVMe Reservation Report, parse the result 
@@ -33,20 +34,17 @@ nvme resv - report&lt;device&gt;[--namespace - id = &lt;nsid&gt; | -n&lt;nsid&gt
 
  -n &lt;nsid&gt;, --namespace-id=&lt;nsid&gt;
 <dl>
-<dt>
-</dt><dd> Retrieve the reservation report structure for the given nsid. This is required for the character devices, or overrides the block nsid if given.</dd></dl>
+<dd> Retrieve the reservation report structure for the given nsid. This is required for the character devices, or overrides the block nsid if given.</dd></dl>
  
 
  -d &lt;num-dwords&gt;, --numd=&lt;num-dwords&gt;
 <dl>
-<dt>
-</dt><dd> Specify the number of Dwords of the Reservation Status structure to transfer. Defaults to 4k.</dd></dl>
+<dd> Specify the number of Dwords of the Reservation Status structure to transfer. Defaults to 4k.</dd></dl>
  
 
  -b, --raw-binary
 <dl>
-<dt>
-</dt><dd> Print the raw buffer to stdout. Structure is not parsed by program.</dd></dl>
+<dd> Print the raw buffer to stdout. Structure is not parsed by program.</dd></dl>
 
 <h2>EXAMPLES</h2>
 

@@ -37,7 +37,7 @@ description: "Linked List Find Functions – Functions that find specified data 
  {
  printf('Found member %p, my_data);
  }</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::data, and _Evas_List::next. </p>
 <p> Referenced by evas_event_feed_mouse_in(), evas_event_feed_mouse_move(), evas_event_feed_mouse_up(), and evas_object_layer_set().</p>
 <h3>EAPI <code>Evas_List</code>* evas_list_find_list (const <code>Evas_List</code> * list, const void * data)</h3>
@@ -59,7 +59,7 @@ description: "Linked List Find Functions – Functions that find specified data 
  {
  printf('Found member %p, found_node-&gt;data);
  }</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::data, and _Evas_List::next.</p>
 <h3>EAPI void* evas_list_nth (const <code>Evas_List</code> * list, int n)</h3>
 <p>Get the nth member&#8217;s data pointer in a list. </p>
@@ -78,7 +78,7 @@ description: "Linked List Find Functions – Functions that find specified data 
  data = evas_list_nth(list, number);
  if (data)
  printf('Element number %i has data %p, number, data);</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::data, and evas_list_nth_list().</p>
 <h3>EAPI <code>Evas_List</code>* evas_list_nth_list (const <code>Evas_List</code> * list, int n)</h3>
 <p>Get the nth member&#8217;s list node in a list. </p>
@@ -97,7 +97,7 @@ description: "Linked List Find Functions – Functions that find specified data 
  nth_list = evas_list_nth_list(list, number);
  if (nth_list)
  printf('Element number %i has data %p, number, nth_list-&gt;data);</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::accounting, _Evas_List::next, and _Evas_List::prev. </p>
 <p> Referenced by evas_list_nth().</p>
 <h2>Author</h2>

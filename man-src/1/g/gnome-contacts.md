@@ -17,19 +17,15 @@ description: "gnome-contacts – Access and store information about contacts"
 <dd>is a graphical user interface to access and store information about your contacts. </dd>
 <p> gnome-contacts uses the folks library to pull together contact information from various sources, including telepathy, evolution-data-server, your configured GNOME online accounts, etc.</p>
 <h2>OPTIONS</h2>
-<p> <code>-?</code>, <code>&#8211;help</code></p>
+<p> <code>-?</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Prints a short help text and exits.</dd></dl>
-<p> <code>-e</code>, <code>&#8211;email</code></p>
+<dd> Prints a short help text and exits.</dd></dl>
+<p> <code>-e</code>, <code>--email</code></p>
 <dl>
-<dt>
-</dt><dd> Show contact with this email address.</dd></dl>
-<p> <code>-i</code>, <code>&#8211;individual</code></p>
+<dd> Show contact with this email address.</dd></dl>
+<p> <code>-i</code>, <code>--individual</code></p>
 <dl>
-<dt>
-</dt><dd> Show contact with this individual id.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<dd> Show contact with this individual id.</dd></dl>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Show the current version of Contacts.</dd></dl>
+<dd> Show the current version of Contacts.</dd></dl>

@@ -13,8 +13,7 @@ description: "irq_chip_pm_put – Disable power for an IRQ chip"
 <h2>Arguments</h2>
 <p><i>data</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to interrupt specific data</dd></dl>
+<dd>Pointer to interrupt specific data</dd></dl>
 <h2>Description</h2>
 <p>Disable the power to the IRQ chip referenced by the interrupt data structure, belongs. Note that power will only be disabled, once this function has been called for all IRQs that have called <code>irq_chip_pm_get</code>.</p>
 <h2>Authors</h2>

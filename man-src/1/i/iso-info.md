@@ -13,35 +13,35 @@ description: "iso-info – shows Information about an ISO 9660 image"
 <p> <code>iso-info</code> [<i>OPTION</i>&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;debug</code>=<i>UINT</i></dt>
+<dt><code>-d</code>, <code>--debug</code>=<i>UINT</i></dt>
 <dd> Set debugging to LEVEL</dd>
-<dt><code>-i</code>, <code>&#8211;input</code>[=<i>FILE</i>]</dt>
+<dt><code>-i</code>, <code>--input</code>[=<i>FILE</i>]</dt>
 <dd> Filename to read ISO-9960 image from</dd>
 <dt><code>-f</code></dt>
 <dd> Generate output similar to &#8216;find . <code>-print</code>&#8216;</dd>
-<dt><code>-l</code>, <code>&#8211;iso9660</code></dt>
+<dt><code>-l</code>, <code>--iso9660</code></dt>
 <dd> output similar to &#8216;ls <code>-lR</code>&#8216; for an ISO 9660 fs</dd>
-<dt><code>-U</code>, <code>&#8211;udf</code></dt>
+<dt><code>-U</code>, <code>--udf</code></dt>
 <dd> output similar to &#8216;ls <code>-lR</code>&#8216; for a UDF fs</dd>
-<dt><code>&#8211;no-header</code></dt>
+<dt><code>--no-header</code></dt>
 <dd> Don&#8217;t display header and copyright (for regression</dd>
-<dt><code>&#8211;no-joliet</code></dt>
+<dt><code>--no-joliet</code></dt>
 <dd> Don&#8217;t use Joliet-extension information</dd>
-<dt><code>&#8211;no-rock-ridge</code></dt>
+<dt><code>--no-rock-ridge</code></dt>
 <dd> Don&#8217;t use Rock-Ridge-extension information</dd>
-<dt><code>&#8211;no-xa</code></dt>
+<dt><code>--no-xa</code></dt>
 <dd> Don&#8217;t use XA-extension information</dd>
-<dt><code>-r</code> <code>&#8211;show-rock-ridge</code> UINT Show if image uses Rock-Ridge extensions</dt>
+<dt><code>-r</code> <code>--show-rock-ridge</code> UINT Show if image uses Rock-Ridge extensions</dt>
 <dd> A maximum of UINT files will be considered. Use 0 for all files.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Don&#8217;t produce warning output</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> display version and copyright information and exit</dd></dl>
 <h3>Help options:</h3>
 <dl>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd> Show this help message</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Display brief usage message</dd></dl>
 <h2>AUTHOR</h2>
 <p> Rocky Bernstein &lt;rocky [at] gnu.org&gt;</p>

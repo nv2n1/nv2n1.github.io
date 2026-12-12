@@ -25,5 +25,5 @@ In either case, if the function is declared, it is unspecified what its return t
 <p>&nbsp;This section is incomplete<br/>
 &nbsp;Reason: no example </p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the stored pointer<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;returns the stored pointer<br/>
 get <i>(public member function)</i> </p>

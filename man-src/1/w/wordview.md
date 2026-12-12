@@ -36,8 +36,7 @@ description: "wordview – displays text contained in MS-Word file in X window"
 <dt><code>Wordview.Menu.highlightBackground</code></dt>
 <dd> Background color for highlighted menu item</dd>
 <dt><code>Wordview.Menu.highlightThickness</code></dt>
-<dd>
-</dd><dt><code>Wordview.Menu.activeBackground</code></dt>
+<dt><code>Wordview.Menu.activeBackground</code></dt>
 <dd> Background color of active menu item.</dd>
 <dt><code>Wordview.Menu.activeBorderWidth</code></dt>
 <dd> Width (in pixels) of border around highlighted menu item. Default is 0, which differs from Tk global default. See <code>options</code>(n) for more details.</dd></dl>

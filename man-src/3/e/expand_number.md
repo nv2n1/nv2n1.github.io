@@ -19,19 +19,13 @@ description: "expand_number – format a number from human readable form"
 <p> The prefixes are:</p>
 <dl>
 <dt><code>Prefix Ta </code><code>Description Ta </code><code>Multiplier</code></dt>
-<dd>
-</dd><dt><code>k Ta </code><code>kilo Ta </code>1024</dt>
-<dd>
-</dd><dt><code>M Ta </code><code>mega Ta </code>1048576</dt>
-<dd>
-</dd><dt><code>G Ta </code><code>giga Ta </code>1073741824</dt>
-<dd>
-</dd><dt><code>T Ta </code><code>tera Ta </code>1099511627776</dt>
-<dd>
-</dd><dt><code>P Ta </code><code>peta Ta </code>1125899906842624</dt>
-<dd>
-</dd><dt><code>E Ta </code><code>exa Ta </code>1152921504606846976</dt>
-<dd></dd></dl>
+<dt><code>k Ta </code><code>kilo Ta </code>1024</dt>
+<dt><code>M Ta </code><code>mega Ta </code>1048576</dt>
+<dt><code>G Ta </code><code>giga Ta </code>1073741824</dt>
+<dt><code>T Ta </code><code>tera Ta </code>1099511627776</dt>
+<dt><code>P Ta </code><code>peta Ta </code>1125899906842624</dt>
+<dt><code>E Ta </code><code>exa Ta </code>1152921504606846976</dt>
+</dl>
 <h2>RETURN VALUES</h2>
 <p> Rv -std</p>
 <h2>ERRORS</h2>

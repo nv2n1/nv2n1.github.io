@@ -10,15 +10,15 @@ description: "h5unjam – Extract the user block from a HDF5 file"
 
 <p> h5unjam &#8211; Extract the user block from a HDF5 file</p>
 <h2>SYNOPSIS</h2>
-<p> <code>h5unjam</code> <code>-i</code> <i>in_file.h5</i> [<code>-u</code> <i>user_block</i> | <code>&#8211;delete</code>] [<code>-o</code> <i>out_file.h5</i>]</p>
+<p> <code>h5unjam</code> <code>-i</code> <i>in_file.h5</i> [<code>-u</code> <i>user_block</i> | <code>--delete</code>] [<code>-o</code> <i>out_file.h5</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>h5unjam </code> splits an HDF5 file, writing the user block to a file or stdout and the HDF5 file to an HDF5 file with a header at byte 0 (i.e., with no user block). </p>
 <p> If <i>out_file.h5</i> is given, a new file is created with the <i>in_file.h5</i> without the user block. In this case, <i>infile.h5</i> is unchanged. </p>
 <p> If <i>out_file.h5</i> is not specified, the <i>user_block</i> is removed and <i>in_file.h5</i> is rewritten, starting at byte 0. </p>
-<p> If <i>user_block</i> is set, the user block will be written to <i>user_block</i>. If <i>user_block</i> is not set, the user block (if any) will be written to stdout. If <code>&#8211;delete</code> is selected, the user block will not be not written.</p>
+<p> If <i>user_block</i> is set, the user block will be written to <i>user_block</i>. If <i>user_block</i> is not set, the user block (if any) will be written to stdout. If <code>--delete</code> is selected, the user block will not be not written.</p>
 <h2>EXAMPLE USAGE</h2>
 <p> For an HDF5 file, <i>with_ub.h5</i>, with a user block, extract the user block to <i>user_block.txt </i> and the HDF5 file to <i>wo_ub.h5</i>. </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>h5unjam -i with_ub.h5 -u user_block.txt -i wo_ub.h5</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>h5unjam -i with_ub.h5 -u user_block.txt -i wo_ub.h5</p>
 <h2>RETURN VALUE</h2>
 <p> <code>h5unjam</code> returns the size of the output file, or -1 if an error occurs.</p>
 <h2>CAVEATS</h2>

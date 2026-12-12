@@ -16,61 +16,61 @@ description: "tv_grep – Filter programmes and channels from an XMLTV listings 
 <p> Simple usage is <code>tv_grep </code><code>REGEXP</code><code> [</code><code>FILE&#8230;</code><code>]</code>, where <code>REGEXP</code> is a Perl 5 regular expression (see <i><a href="/docs/linux/man/1-perlre/">perlre</a></i>(1)). This finds all &lt;programme&gt; elements containing text matching the regexp. The channels are left unchanged, that is, all the &lt;channel&gt; elements are output. </p>
 <p> For more advanced searches, you can specify a Boolean expression (which loosely follows the style of <i><a href="/docs/linux/man/1-find/">find</a></i>(1)). There are many tests for matching programme content against a regular expression, a few for matching channels and programmes on those channels, and a few special tests.</p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;output </code><code>FILE</code> write to FILE rather than standard output. </p>
-<p> <code>&#8211;ignore-case</code>, <code>-i</code> treat all regular expression matches as case insensitive.</p>
+<p> <code>--output </code><code>FILE</code> write to FILE rather than standard output. </p>
+<p> <code>--ignore-case</code>, <code>-i</code> treat all regular expression matches as case insensitive.</p>
 <h2>EXPRESSIONS</h2>
 <h3>PROGRAMME CONTENT TESTS</h3>
 <p> The tests for programme content match against particular attributes or subelements of the &lt;programme&gt; element in the XML data. Each test is named the same as the attribute or element it matches. Those which take a regexp as an argument match if the programme contains at least one attribute or element of the same name whose content matches the regexp. Those which do not take a regexp match if the programme simply contains one or more attributes or elements of that name. </p>
 <p> Some elements may or may not have content &#8211; they may just be empty. The regular expression &#8221; (the empty string) matches any element, even one with empty content, while a nonempty regular expression matches only those with content. </p>
-<p> For example, <code>&#8211;desc Racing</code> matches a programme if the programme has at least one &lt;desc&gt; element whose content contains &#8216;Racing&#8217;. <code>&#8211;stop &#8221;</code> (the second argument is the empty string) matches a programme if the programme gives a stop time. </p>
-<p> There are some elements where only yes/no matching is possible, where you cannot give a regexp to query the element&#8217;s content. For these the second <code>&#8221;</code> argument is mandatory. For example <code>&#8211;previously-shown &#8221;</code> will match programmes which have that element, but a test of <code>&#8211;previously-shown foo</code> will give an error because querying the content of previously-shown is not implemented. The additional empty-string argument is to leave room for future expansion. </p>
+<p> For example, <code>--desc Racing</code> matches a programme if the programme has at least one &lt;desc&gt; element whose content contains &#8216;Racing&#8217;. <code>--stop &#8221;</code> (the second argument is the empty string) matches a programme if the programme gives a stop time. </p>
+<p> There are some elements where only yes/no matching is possible, where you cannot give a regexp to query the element&#8217;s content. For these the second <code>&#8221;</code> argument is mandatory. For example <code>--previously-shown &#8221;</code> will match programmes which have that element, but a test of <code>--previously-shown foo</code> will give an error because querying the content of previously-shown is not implemented. The additional empty-string argument is to leave room for future expansion. </p>
 <p> The content tests are generated from the XMLTV file format. The current set of programme content tests is: </p>
-<p> <code>&#8211;audio</code> &#8221; </p>
-<p> <code>&#8211;category</code> REGEXP </p>
-<p> <code>&#8211;channel</code> REGEXP </p>
-<p> <code>&#8211;clumpidx</code> REGEXP </p>
-<p> <code>&#8211;country</code> REGEXP </p>
-<p> <code>&#8211;credits</code> &#8221; </p>
-<p> <code>&#8211;date</code> REGEXP </p>
-<p> <code>&#8211;desc</code> REGEXP </p>
-<p> <code>&#8211;episode-num</code> &#8221; </p>
-<p> <code>&#8211;icon</code> &#8221; </p>
-<p> <code>&#8211;keyword</code> REGEXP </p>
-<p> <code>&#8211;language</code> REGEXP </p>
-<p> <code>&#8211;last-chance</code> REGEXP </p>
-<p> <code>&#8211;length</code> &#8221; </p>
-<p> <code>&#8211;new</code> </p>
-<p> <code>&#8211;orig-language</code> REGEXP </p>
-<p> <code>&#8211;pdc-start</code> REGEXP </p>
-<p> <code>&#8211;premiere</code> REGEXP </p>
-<p> <code>&#8211;previously-shown</code> &#8221; </p>
-<p> <code>&#8211;rating</code> &#8221; </p>
-<p> <code>&#8211;showview</code> REGEXP </p>
-<p> <code>&#8211;star-rating</code> &#8221; </p>
-<p> <code>&#8211;start</code> REGEXP </p>
-<p> <code>&#8211;stop</code> REGEXP </p>
-<p> <code>&#8211;sub-title</code> REGEXP </p>
-<p> <code>&#8211;subtitles</code> &#8221; </p>
-<p> <code>&#8211;title</code> REGEXP </p>
-<p> <code>&#8211;url</code> REGEXP </p>
-<p> <code>&#8211;video</code> &#8221; </p>
-<p> <code>&#8211;videoplus</code> REGEXP </p>
-<p> <code>&#8211;vps-start</code> REGEXP </p>
+<p> <code>--audio</code> &#8221; </p>
+<p> <code>--category</code> REGEXP </p>
+<p> <code>--channel</code> REGEXP </p>
+<p> <code>--clumpidx</code> REGEXP </p>
+<p> <code>--country</code> REGEXP </p>
+<p> <code>--credits</code> &#8221; </p>
+<p> <code>--date</code> REGEXP </p>
+<p> <code>--desc</code> REGEXP </p>
+<p> <code>--episode-num</code> &#8221; </p>
+<p> <code>--icon</code> &#8221; </p>
+<p> <code>--keyword</code> REGEXP </p>
+<p> <code>--language</code> REGEXP </p>
+<p> <code>--last-chance</code> REGEXP </p>
+<p> <code>--length</code> &#8221; </p>
+<p> <code>--new</code> </p>
+<p> <code>--orig-language</code> REGEXP </p>
+<p> <code>--pdc-start</code> REGEXP </p>
+<p> <code>--premiere</code> REGEXP </p>
+<p> <code>--previously-shown</code> &#8221; </p>
+<p> <code>--rating</code> &#8221; </p>
+<p> <code>--showview</code> REGEXP </p>
+<p> <code>--star-rating</code> &#8221; </p>
+<p> <code>--start</code> REGEXP </p>
+<p> <code>--stop</code> REGEXP </p>
+<p> <code>--sub-title</code> REGEXP </p>
+<p> <code>--subtitles</code> &#8221; </p>
+<p> <code>--title</code> REGEXP </p>
+<p> <code>--url</code> REGEXP </p>
+<p> <code>--video</code> &#8221; </p>
+<p> <code>--videoplus</code> REGEXP </p>
+<p> <code>--vps-start</code> REGEXP </p>
 <p> While every attribute and subelement of &lt;programme&gt; elements is included in the above list, for some of them it is normally more convenient to use the special tests described below.</p>
 <h3>CHANNEL TESTS</h3>
 <p> There are two tests for channels. These filter both &lt;programme&gt; and &lt;channel&gt; elements: if a channel is filtered out then all programmes on that channel are too. </p>
-<p> <code>&#8211;channel-name </code><code>REGEXP</code> True if the channel has a &lt;name&gt; whose content matches REGEXP. </p>
-<p> <code>&#8211;channel-id </code><code>CHANNEL_ID</code> True if the channel&#8217;s XMLTV id is exactly equal to CHANNEL_ID.</p>
+<p> <code>--channel-name </code><code>REGEXP</code> True if the channel has a &lt;name&gt; whose content matches REGEXP. </p>
+<p> <code>--channel-id </code><code>CHANNEL_ID</code> True if the channel&#8217;s XMLTV id is exactly equal to CHANNEL_ID.</p>
 <h3>TIME TESTS</h3>
 <p> Normally you don&#8217;t want to test time strings with a regular expression but rather compare them with some other time. There are two tests for this. </p>
-<p> <code>&#8211;on-after </code><code>DATE</code> True if the programme will be broadcast at or after DATE, or will be part of the way through broadcasting at DATE. (Note: a programme is considered to be broadcasting from its start time, up to but not including its stop time.) DATE can be given in any sane date format; but if you don&#8217;t specify the timezone then UTC is assumed. To remove all the programmes you have already missed, try <code>&#8211;on-after now</code>. </p>
-<p> <code>&#8211;on-before </code><code>DATE</code> True if the programme will be broadcast wholly before DATE, or if it will be part of the way through broadcasting at DATE.  To remove all the programmes that haven&#8217;t yet begun broadcasting, try <code>&#8211;on-before now</code>. You can use <code>&#8211;on-before</code> and <code>&#8211;on-after</code> together to find all programmes which are broadcasting at a certain time. </p>
-<p> Another way of thinking about these two tests is that <code>&#8211;on-after now</code> gives &#8216;all programmes you could possibly still watch, although perhaps only catching the end&#8217;. <code>&#8211;on-before now</code> gives &#8216;all programmes you could possibly have seen, even if only the start&#8217;. </p>
-<p> <code>&#8211;eval </code><code>CODE</code> Evaluate CODE as Perl code, use the return value to decide whether to keep the programme. The Perl code will be given the programme data in <tt>$_</tt> in XMLTV.pm hash format (see XMLTV). The code can actually modify the programme passed in, which can be used for quick fixups. This option is not intended for normal use, but as an escape in case none of the existing tests is what you want. If you develop any useful bits of code, please submit them to be included as new tests.</p>
+<p> <code>--on-after </code><code>DATE</code> True if the programme will be broadcast at or after DATE, or will be part of the way through broadcasting at DATE. (Note: a programme is considered to be broadcasting from its start time, up to but not including its stop time.) DATE can be given in any sane date format; but if you don&#8217;t specify the timezone then UTC is assumed. To remove all the programmes you have already missed, try <code>--on-after now</code>. </p>
+<p> <code>--on-before </code><code>DATE</code> True if the programme will be broadcast wholly before DATE, or if it will be part of the way through broadcasting at DATE.  To remove all the programmes that haven&#8217;t yet begun broadcasting, try <code>--on-before now</code>. You can use <code>--on-before</code> and <code>--on-after</code> together to find all programmes which are broadcasting at a certain time. </p>
+<p> Another way of thinking about these two tests is that <code>--on-after now</code> gives &#8216;all programmes you could possibly still watch, although perhaps only catching the end&#8217;. <code>--on-before now</code> gives &#8216;all programmes you could possibly have seen, even if only the start&#8217;. </p>
+<p> <code>--eval </code><code>CODE</code> Evaluate CODE as Perl code, use the return value to decide whether to keep the programme. The Perl code will be given the programme data in <tt>$_</tt> in XMLTV.pm hash format (see XMLTV). The code can actually modify the programme passed in, which can be used for quick fixups. This option is not intended for normal use, but as an escape in case none of the existing tests is what you want. If you develop any useful bits of code, please submit them to be included as new tests.</p>
 <h3>LOGICAL OPERATORS</h3>
-<p> <code>EXPR1</code><code> &#8211;and </code><code>EXPR2</code>, <code>EXPR1</code><code> -and </code><code>EXPR2</code>, <code>EXPR1 EXPR2</code> </p>
-<p> <code>EXPR1</code><code> &#8211;or </code><code>EXPR2</code>, <code>EXPR1</code><code> -or </code><code>EXPR2</code> </p>
-<p> <code>&#8211;not </code><code>EXPR</code>, <code>-not </code><code>EXPR</code>, <code>! </code><code>EXPR</code> </p>
+<p> <code>EXPR1</code><code> --and </code><code>EXPR2</code>, <code>EXPR1</code><code> -and </code><code>EXPR2</code>, <code>EXPR1 EXPR2</code> </p>
+<p> <code>EXPR1</code><code> --or </code><code>EXPR2</code>, <code>EXPR1</code><code> -or </code><code>EXPR2</code> </p>
+<p> <code>--not </code><code>EXPR</code>, <code>-not </code><code>EXPR</code>, <code>! </code><code>EXPR</code> </p>
 <p> Of these, &#8216;not&#8217; binds tightest, affecting the following predicate only. &#8216;and&#8217; is next, and &#8216;or&#8217; binds loosest.</p>
 <h2>SEE ALSO</h2>
 <p> <i>xmltv</i>(5), <i><a href="/docs/linux/man/1-perl/">perl</a></i>(1), <i><a href="/docs/linux/man/3-xmltv/">XMLTV</a></i><i></i>(3).</p>

@@ -33,5 +33,5 @@ The following behavior-changing defect reports were applied retroactively to pre
 DR Applied to Behavior as published Correct behavior<br/>
 LWG_2697 Concurrency TS behavior of unwrapping constructor is unclear with an invalid future constructs an empty future </p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs the future object<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs the future object<br/>
 constructor <i>(public member function of std::shared_future&lt;T&gt;)</i> </p>

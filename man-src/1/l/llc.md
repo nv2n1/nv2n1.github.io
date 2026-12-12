@@ -33,25 +33,25 @@ description: "llc – LLVM static compiler"
 <dd> Specify a specific chip in the current architecture to generate code for. By default this is inferred from the target triple and autodetected to the current architecture. For a list of available CPUs, use: <code>llvm-as &lt; /dev/null | llc -march=xyz -mcpu=help</code></dd>
 <dt><code>-mattr</code>=<i>a1,+a2,-a3,&#8230;</i></dt>
 <dd> Override or control specific attributes of the target, such as whether SIMD operations are enabled or not. The default set of attributes is set by the current CPU. For a list of available attributes, use: <code>llvm-as &lt; /dev/null | llc -march=xyz -mattr=help</code></dd>
-<dt><code>&#8211;disable-fp-elim</code></dt>
+<dt><code>--disable-fp-elim</code></dt>
 <dd> Disable frame pointer elimination optimization.</dd>
-<dt><code>&#8211;disable-excess-fp-precision</code></dt>
+<dt><code>--disable-excess-fp-precision</code></dt>
 <dd> Disable optimizations that may produce excess precision for floating point. Note that this option can dramatically slow down code on some systems (e.g. X86).</dd>
-<dt><code>&#8211;enable-unsafe-fp-math</code></dt>
+<dt><code>--enable-unsafe-fp-math</code></dt>
 <dd> Enable optimizations that make unsafe assumptions about IEEE math (e.g. that addition is associative) or may not work for all input ranges. These optimizations allow the code generator to make use of some instructions which would otherwise not be usable (such as fsin on X86).</dd>
-<dt><code>&#8211;enable-correct-eh-support</code></dt>
+<dt><code>--enable-correct-eh-support</code></dt>
 <dd> Instruct the <code>lowerinvoke</code> pass to insert code for correct exception handling support. This is expensive and is by default omitted for efficiency.</dd>
-<dt><code>&#8211;stats</code></dt>
+<dt><code>--stats</code></dt>
 <dd> Print statistics recorded by code-generation passes.</dd>
-<dt><code>&#8211;time-passes</code></dt>
+<dt><code>--time-passes</code></dt>
 <dd> Record the amount of time needed for each pass and print a report to standard error.</dd>
-<dt><code>&#8211;load</code>=<i>dso_path</i></dt>
+<dt><code>--load</code>=<i>dso_path</i></dt>
 <dd> Dynamically load <i>dso_path</i> (a path to a dynamically shared object) that implements an LLVM target. This will permit the target name to be used with the <code>-march</code> option so that code can be generated for that target.</dd></dl>
 <h2>Tuning/Configuration Options</h2>
 <dl>
-<dt><code>&#8211;print-machineinstrs</code></dt>
+<dt><code>--print-machineinstrs</code></dt>
 <dd> Print generated machine code between compilation phases (useful for debugging).</dd>
-<dt><code>&#8211;regalloc</code>=<i>allocator</i></dt>
+<dt><code>--regalloc</code>=<i>allocator</i></dt>
 <dd> Specify the register allocator to use. The default <i>allocator</i> is <i>local</i>. Valid register allocators are:</dd>
 <dl>
 <dl>
@@ -66,7 +66,7 @@ description: "llc – LLVM static compiler"
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;spiller</code>=<i>spiller</i></dt>
+<dt><code>--spiller</code>=<i>spiller</i></dt>
 <dd> Specify the spiller to use for register allocators that support it. Currently this option is used only by the linear scan register allocator. The default <i>spiller</i> is <i>local</i>. Valid spillers are:</dd>
 <dl>
 <dl>
@@ -80,7 +80,7 @@ description: "llc – LLVM static compiler"
 </dl>
 <h2>Intel IA-32-specific Options</h2>
 <dl>
-<dt><code>&#8211;x86-asm-syntax=att|intel</code></dt>
+<dt><code>--x86-asm-syntax=att|intel</code></dt>
 <dd> Specify whether to emit assembly code in AT&amp;T syntax (the default) or intel syntax.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> If <code>llc</code> succeeds, it will exit with 0. Otherwise, if an error occurs, it will exit with a non-zero value.</p>

@@ -12,7 +12,7 @@ description: "amdgpu – AMD RADEON GPU video driver"
 <pre><code>Section &#34;Device&#34;</code>
 <code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
 <code> Driver &#34;amdgpu&#34;</code>
-&nbsp;<wbr>&nbsp;...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>amdgpu</code> is an Xorg driver for AMD RADEON-based video cards with the following features: </p>

@@ -32,13 +32,13 @@ description: "QwtSeriesData< T > –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd><code>size()</code> </dd>
-<p>&nbsp;<wbr>Should return number of data points.</p>
+<p>&nbsp;Should return number of data points.</p>
 <dt>&bull;</dt>
 <dd><code>sample()</code> </dd>
-<p>&nbsp;<wbr>Should return values x and y values of the sample at specific position as QPointF object.</p>
+<p>&nbsp;Should return values x and y values of the sample at specific position as QPointF object.</p>
 <dt>&bull;</dt>
 <dd><code>boundingRect()</code> </dd>
-<p>&nbsp;<wbr>Should return the bounding rectangle of the data series. It is used for autoscaling and might help certain algorithms for displaying the data. You can use qwtBoundingRect()&nbsp;<wbr>for an implementation but often it is possible to implement a more efficient algorithm depending on the characteristics of the series. The member d_boundingRect is intended for caching the calculated rectangle.&nbsp;<wbr></dl>
+<p>&nbsp;Should return the bounding rectangle of the data series. It is used for autoscaling and might help certain algorithms for displaying the data. You can use qwtBoundingRect()&nbsp;for an implementation but often it is possible to implement a more efficient algorithm depending on the characteristics of the series. The member d_boundingRect is intended for caching the calculated rectangle.&nbsp;</dl>
 <h2>Member Function Documentation</h2>
 <h3>template&lt;typename T&gt; virtual QRectF <code>QwtSeriesData</code>&lt; T &gt;::boundingRect () const [pure virtual]</h3>
 <p>Calculate the bounding rect of all samples </p>

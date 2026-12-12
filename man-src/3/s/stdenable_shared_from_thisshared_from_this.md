@@ -55,10 +55,10 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;Foo::Foo<br/>
-&nbsp;<wbr>&nbsp;pf2 is gone<br/>
-&nbsp;<wbr>&nbsp;Foo::~Foo</p>
+<p>&nbsp;&nbsp;Foo::Foo<br/>
+&nbsp;&nbsp;pf2 is gone<br/>
+&nbsp;&nbsp;Foo::~Foo</p>
 <h2>See also</h2>
 <p>shared_ptr smart pointer with shared object ownership semantics<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i> </p>

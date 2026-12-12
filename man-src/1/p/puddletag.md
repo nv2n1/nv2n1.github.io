@@ -20,13 +20,13 @@ description: "puddletag – puddletag"
 <dl>
 <dt><code>directory path</code></dt>
 <dd> Path to any directory which&#8217;ll be loaded on startup.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show help message and exit.</dd>
-<dt><code>&#8211;langfile</code>=<i>LANGFILE</i></dt>
+<dt><code>--langfile</code>=<i>LANGFILE</i></dt>
 <dd> Path to a translation (.qm) file. If valid, this file&#8217;ll be used to translate puddletag. Otherwise the last translation chosen will be used.</dd>
-<dt><code>&#8211;fontsize</code>=<i>FONTSIZE</i></dt>
+<dt><code>--fontsize</code>=<i>FONTSIZE</i></dt>
 <dd> Default font size to use (in points). All UI elements except the file-view will use this font size.</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Show (useless) debug messages. Do not use.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> The puddletag website ( <code><a rel="nofollow" href="http://puddletag.sourceforge.net">http://puddletag.sourceforge.net</a></code> ) contains more info. It is also the best place to get help. </p>

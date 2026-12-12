@@ -5,6 +5,7 @@ name: "mrtglib"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mrtglib/"
+description: "MRTG_lib.pm - Library for MRTG and support scripts"
 ---
 
 MRTG_lib.pm - Library for MRTG and support scripts 

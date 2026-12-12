@@ -17,19 +17,17 @@ description: "ssyr.f –"
 <h3>subroutine ssyr (characterUPLO, integerN, realALPHA, real, dimension(*)X, integerINCX, real, dimension(lda,*)A, integerLDA)</h3>
 <p> <code>SSYR</code> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SSYR   performs the symmetric rank 1 operation
     A := alpha*x*x**T + A,
  where alpha is a real scalar, x is an n element vector and A is an
  n by n symmetric matrix.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>UPLO</i> </dd>
+<dd> <i>UPLO</i> </dd>
 <pre>
           UPLO is CHARACTER*1
            On entry, UPLO specifies whether the upper or lower
@@ -87,22 +85,19 @@ description: "ssyr.f –"
            in the calling (sub) program. LDA must be at least
            max( 1, n ).
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   Level 2 Blas routine.
   -- Written on 22-October-1986.
@@ -111,7 +106,7 @@ description: "ssyr.f –"
      Sven Hammarling, Nag Central Office.
      Richard Hanson, Sandia National Labs.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 133 of file ssyr.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

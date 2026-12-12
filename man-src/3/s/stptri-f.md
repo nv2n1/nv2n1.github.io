@@ -20,7 +20,7 @@ description: "stptri.f –"
 <dd>
 <pre> STPTRI computes the inverse of a real upper or lower triangular
  matrix A stored in packed format.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -50,7 +50,7 @@ description: "stptri.f –"
  &lt; 0: if INFO = -i, the i-th argument had an illegal value
  &gt; 0: if INFO = i, A(i,i) is exactly zero. The triangular
  matrix is singular and its inverse can not be computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -73,7 +73,7 @@ description: "stptri.f –"
  1 CONTINUE 1 CONTINUE
  JC = JC + J JC = JC + N - J + 1
  2 CONTINUE 2 CONTINUE</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 118 of file stptri.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

@@ -86,25 +86,18 @@ description: "perl5112delta – what is new for perl v5.11.2"
 <p> Several new diagnostics, see perldiag for details.</p>
 <dl>
 <dt>&quot;Bad plugin affecting keyword &#8216;%s&#8217;&quot;</dt>
-<dd>
-</dd><dt>&quot;gmtime(%.0f) too large&quot;</dt>
-<dd>
-</dd><dt>&quot;Lexing code attempted to stuff non-Latin-1 character into Latin-1 input&quot;</dt>
-<dd>
-</dd><dt>&quot;Lexing code internal error (%s)&quot;</dt>
-<dd>
-</dd><dt>&quot;localtime(%.0f) too large&quot;</dt>
-<dd>
-</dd><dt>&quot;Overloaded dereference did not return a reference&quot;</dt>
-<dd>
-</dd><dt>&quot;Overloaded qr did not return a REGEXP&quot;</dt>
-<dd>
-</dd><dt>&quot;Perl_pmflag() is deprecated, and will be removed from the XS API&quot;</dt>
-<dd></dd></dl>
+<dt>&quot;gmtime(%.0f) too large&quot;</dt>
+<dt>&quot;Lexing code attempted to stuff non-Latin-1 character into Latin-1 input&quot;</dt>
+<dt>&quot;Lexing code internal error (%s)&quot;</dt>
+<dt>&quot;localtime(%.0f) too large&quot;</dt>
+<dt>&quot;Overloaded dereference did not return a reference&quot;</dt>
+<dt>&quot;Overloaded qr did not return a REGEXP&quot;</dt>
+<dt>&quot;Perl_pmflag() is deprecated, and will be removed from the XS API&quot;</dt>
+</dl>
 <p> One diagnostic has been removed:</p>
 <dl>
 <dt>&quot;Runaway format&quot;</dt>
-<dd></dd></dl>
+</dl>
 <h2>Changed Internals</h2>
 <dl>
 <dt>&bull;</dt>

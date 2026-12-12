@@ -4,6 +4,7 @@ name: "ncl_dpgeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dpgeti/"
+description: "DPGETI - Retrieves the integral value of an internal parameter of type INTEGER or REAL."
 ---
 
 DPGETI - Retrieves the integral value of an internal parameter of type INTEGER or REAL. 

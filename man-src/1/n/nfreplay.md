@@ -46,8 +46,7 @@ description: "nfreplay – netflow replay program"
 <h2>RETURN VALUE</h2>
 <p> Returns</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 0 No error. </p>
 <p> 255 Initialization failed. </p>
 <p> 254 Error in filter syntax. </p>

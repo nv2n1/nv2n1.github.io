@@ -4,6 +4,7 @@ name: "stdc8rtomb"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdc8rtomb/"
+description: "std::c8rtomb - std::c8rtomb"
 ---
 
 std::c8rtomb - std::c8rtomb
@@ -42,5 +43,5 @@ Calls to c8rtomb with a null pointer argument for s may introduce a data race wi
 <h2>See also</h2>
 
 mbrtoc8 converts a narrow multibyte character to UTF-8 encoding 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 (C++20) 

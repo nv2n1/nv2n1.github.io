@@ -34,8 +34,7 @@ void set_shared_coefficients (const argument_type &amp;x) const</code></pre>
 <dd>interpolated values are checked against the original function.</dd></dl>
 <p> <code>Possible enhancements</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>allow extrapolation as for the other interpolations</dd>
 <dt>*</dt>

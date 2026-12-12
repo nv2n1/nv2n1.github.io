@@ -15,14 +15,14 @@ description: "uname – get name and information about current kernel"
 <h2>DESCRIPTION</h2>
 <p> <code>uname</code>() returns system information in the structure pointed to by <i>buf</i>. The <i>utsname</i> struct is defined in <i>&lt;sys/utsname.h&gt;</i>: </p>
 <p> struct utsname {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char sysname[];&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Operating system name&nbsp;(e.g.,&nbsp;&quot;Linux&quot;)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char nodename[];&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Name within&nbsp;&quot;some implementation-defined<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;network&quot;&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char release[];&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Operating system release<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(e.g.,&nbsp;&quot;2.6.28&quot;)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char version[];&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Operating system version&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char machine[];&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Hardware identifier&nbsp;*/ #ifdef _GNU_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char domainname[];&nbsp;/*&nbsp;NIS or YP domain name&nbsp;*/ #endif }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;char sysname[];&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Operating system name&nbsp;(e.g.,&nbsp;&quot;Linux&quot;)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char nodename[];&nbsp;&nbsp;&nbsp;/*&nbsp;Name within&nbsp;&quot;some implementation-defined<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;network&quot;&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char release[];&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Operating system release<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(e.g.,&nbsp;&quot;2.6.28&quot;)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char version[];&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Operating system version&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char machine[];&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Hardware identifier&nbsp;*/ #ifdef _GNU_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char domainname[];&nbsp;/*&nbsp;NIS or YP domain name&nbsp;*/ #endif }; </p>
 <p> The length of the arrays in a <i>struct utsname</i> is unspecified (see NOTES); the fields are terminated by a null byte (&#8216;\0&#8217;).  </p>
 <h2>RETURN VALUE</h2>
 <p> On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately.  </p>

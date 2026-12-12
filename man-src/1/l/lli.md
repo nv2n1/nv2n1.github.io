@@ -73,8 +73,7 @@ description: "lli – directly execute programs from LLVM bitcode"
 <dt><code>-join-liveintervals</code></dt>
 <dd> Coalesce copies (default=true).</dd>
 <dt><code>-nozero-initialized-in-bss</code> Don&#8217;t place zero-initialized symbols into the BSS section.</dt>
-<dd>
-</dd><dt><code>-pre-RA-sched</code>=<i>scheduler</i></dt>
+<dt><code>-pre-RA-sched</code>=<i>scheduler</i></dt>
 <dd> Instruction schedulers available (before register allocation): </dd>
 <pre>
     =default: Best scheduler for the target 

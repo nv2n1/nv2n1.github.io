@@ -45,7 +45,7 @@ description: "Hash Data Functions – Functions that add, access or remove data 
  hash = evas_hash_add(hash, NULL, my_data);
  printf('Removing by data as a NULL key...);
  hash = evas_hash_del(hash, NULL, my_data);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Function Documentation</h2>
 <h3>EAPI <code>Evas_Hash</code>* evas_hash_add (<code>Evas_Hash</code> * hash, const char * key, const void * data)</h3>
 <p>Adds an entry to the given hash table. </p>

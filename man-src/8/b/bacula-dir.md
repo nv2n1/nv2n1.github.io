@@ -15,25 +15,25 @@ description: "bacula-dir – Bacula Director"
  Bacula&#8217;s Director Daemon acts as the controller of the network backup system: it is responsible for scheduling and coordinating backups across the network.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-c&nbsp;<wbr></code><i>file</i></dt>
+<dt><code>-c&nbsp;</code><i>file</i></dt>
 <dd>Specify the configuration file to use.</dd>
-<dt><code>-d&nbsp;<wbr></code><i>nn</i></dt>
+<dt><code>-d&nbsp;</code><i>nn</i></dt>
 <dd>Set debug level to <i>nn</i>.</dd>
 <dt><code>-dt</code></dt>
 <dd>Print timestamp in debug output.</dd>
 <dt><code>-f</code></dt>
 <dd>Run in foreground (for debugging).</dd>
-<dt><code>-g&nbsp;<wbr></code><i>group</i></dt>
+<dt><code>-g&nbsp;</code><i>group</i></dt>
 <dd>Set the group/gid to run as.</dd>
 <dt><code>-m</code></dt>
 <dd>Print kaboom output (for debugging)</dd>
-<dt><code>-r&nbsp;<wbr></code><i>job</i></dt>
+<dt><code>-r&nbsp;</code><i>job</i></dt>
 <dd>Run &lt;job&gt;.</dd>
 <dt><code>-s</code></dt>
 <dd>No signals (for debugging).</dd>
 <dt><code>-t</code></dt>
 <dd>Test the configuration file and report errors.</dd>
-<dt><code>-u&nbsp;<wbr></code><i>user</i></dt>
+<dt><code>-u&nbsp;</code><i>user</i></dt>
 <dd>Set the username/uid to run as.</dd>
 <dt><code>-v</code></dt>
 <dd>Set verbose mode.</dd>

@@ -4,6 +4,7 @@ name: "ncl_dsgeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dsgeti/"
+description: "DSGETI - Gets the value of an internal parameter of type INTEGER."
 ---
 
 DSGETI - Gets the value of an internal parameter of type INTEGER. 

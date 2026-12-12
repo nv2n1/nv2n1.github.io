@@ -4,6 +4,7 @@ name: "stdstudent_t_distributionn"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstudent_t_distributionn/"
+description: "std::student_t_distribution<RealType>::n - std::student_t_distribution<RealType>::n"
 ---
 
 std::student_t_distribution&lt;RealType&gt;::n - std::student_t_distribution&lt;RealType&gt;::n
@@ -23,5 +24,5 @@ Floating point value identifying the degrees of freedom of the distribution
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets or sets the distribution parameter object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets or sets the distribution parameter object 
 param <i>(public member function)</i> 

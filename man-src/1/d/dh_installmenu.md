@@ -22,7 +22,7 @@ description: "dh_installmenu – install Debian menu files into package build di
 <dd> Debian menu method files, installed into etc/menu-methods/<i>package</i> in the package build directory.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-n</code>, <code>&#8211;no-scripts</code></dt>
+<dt><code>-n</code>, <code>--no-scripts</code></dt>
 <dd> Do not modify <i>postinst</i>/<i>postrm</i> scripts.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/7-debhelper/">debhelper</a></i>(7) <i>update-menus</i>(1) <i>menufile</i>(5) </p>

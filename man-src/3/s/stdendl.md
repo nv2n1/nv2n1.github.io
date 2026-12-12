@@ -4,6 +4,7 @@ name: "stdendl"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdendl/"
+description: "std::endl - std::endl"
 ---
 
 std::endl - std::endl
@@ -60,18 +61,18 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;487 ms passed 
-&nbsp;<wbr>&nbsp;974 ms passed 
-&nbsp;<wbr>&nbsp;1470 ms passed 
-&nbsp;<wbr>&nbsp;1965 ms passed 
-&nbsp;<wbr>&nbsp;2455 ms passed
+&nbsp;&nbsp;487 ms passed 
+&nbsp;&nbsp;974 ms passed 
+&nbsp;&nbsp;1470 ms passed 
+&nbsp;&nbsp;1965 ms passed 
+&nbsp;&nbsp;2455 ms passed
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;controls whether output is flushed after each operation 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controls whether output is flushed after each operation 
 unitbuf <i>(function)</i> 
 nounitbuf 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;flushes the output stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;flushes the output stream 
 flush <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;synchronizes with the underlying storage device 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;synchronizes with the underlying storage device 
 flush <i>(public member function of std::basic_ostream&lt;CharT,Traits&gt;)</i> 

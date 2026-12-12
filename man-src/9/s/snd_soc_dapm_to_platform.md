@@ -4,6 +4,7 @@ name: "snd_soc_dapm_to_platform"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_dapm_to_platform/"
+description: "snd_soc_dapm_to_platform - Casts a DAPM context to the platform it is embedded in"
 ---
 
 snd_soc_dapm_to_platform - Casts a DAPM context to the platform it is embedded in
@@ -15,7 +16,7 @@ snd_soc_dapm_to_platform - Casts a DAPM context to the platform it is embedded i
 <h2>Arguments</h2>
 
 <i>dapm</i>
-<dl><dd></dd><dd>The DAPM context to cast to the platform.</dd></dl>
+<dl><dd>The DAPM context to cast to the platform.</dd></dl>
 
 <h2>Description</h2>
 

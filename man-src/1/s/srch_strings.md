@@ -24,7 +24,7 @@ srch_strings[options][files]
 <dt><code>-t</code> {o,x,d}</dt>
 <dd> Print the location of the string in base 8, 10 or 16.</dd>
 <dt><code>-o</code></dt>
-<dd> An alias for <code>&#8211;radix</code>=o.</dd>
+<dd> An alias for <code>--radix</code>=o.</dd>
 <dt><code>-e</code> {s,S,b,l,B,L}</dt>
 <dd> Select character size and endianness: s = 7-bit, S = 8-bit, {b,l} = 16-bit, {B,L} = 32-bit.</dd>
 <dt><code>-h</code></dt>

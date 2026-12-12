@@ -13,8 +13,7 @@ description: "ata_dev_next – device iteration helper"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the previous device, NULL to start</dd></dl>
+<dd>the previous device, NULL to start</dd></dl>
 <p> <i>link</i></p>
 <dl>
 <dd>ATA link containing devices to iterate</dd></dl>

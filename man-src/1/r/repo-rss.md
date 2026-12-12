@@ -15,7 +15,7 @@ description: "repo-rss – generates an RSS feed from one or more Yum repositori
 <p> <code>repo-rss</code> is a program for generating RSS feeds for one or more Yum repositories. </p>
 <h2>GENERAL OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Help; display a help message and then quit.</dd>
 <dt><code>-f &lt;file&gt;</code></dt>
 <dd> Specify the file to which the RSS will be written. Default is repo-rss.xml.</dd>
@@ -27,7 +27,7 @@ description: "repo-rss – generates an RSS feed from one or more Yum repositori
 <dd> Specify the description of the RSS feed. Default is &quot;Most recent packages in Repositories&quot;.</dd>
 <dt><code>-r &lt;days&gt;</code></dt>
 <dd> Specify the number of days to consider most recent. Default is 3.</dd>
-<dt><code>&#8211;tempcache</code></dt>
+<dt><code>--tempcache</code></dt>
 <dd> Enable the use of a temporary directory for the yum cache. This is enabled by default for non-root users. </dd>
 </dl>
 <h2>EXAMPLES</h2>

@@ -5,6 +5,7 @@ name: "spice-client"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-spice-client/"
+description: "Spice-GTK - a client-side library to access remote SPICE displays"
 ---
 
 Spice-GTK - a client-side library to access remote SPICE displays 
@@ -18,18 +19,18 @@ Spice-GTK - a client-side library to access remote SPICE displays
 <h2>URI</h2>
 
  The most basic SPICE URI which can be used is in the form 
-&nbsp;<wbr>&nbsp;<wbr><a HREF="spice://hostname.example.com:5900">spice://hostname.example.com:5900</a> 
+&nbsp;&nbsp;<a HREF="spice://hostname.example.com:5900">spice://hostname.example.com:5900</a> 
 
  This will try to initiate a SPICE connection to hostname.example.com to port 5900. This connection will be unencrypted. This URI is equivalent to 
-&nbsp;<wbr>&nbsp;<wbr><a HREF="spice://hostname.example.com?port=5900">spice://hostname.example.com?port=5900</a> 
+&nbsp;&nbsp;<a HREF="spice://hostname.example.com?port=5900">spice://hostname.example.com?port=5900</a> 
 
  In order to start a TLS connection, one would use 
-&nbsp;<wbr>&nbsp;<wbr><a HREF="spice://hostname.example.com?tls-port=5900">spice://hostname.example.com?tls-port=5900</a> 
+&nbsp;&nbsp;<a HREF="spice://hostname.example.com?tls-port=5900">spice://hostname.example.com?tls-port=5900</a> 
 
  Other valid URI parameters are 'username' and 'password'. Be careful that passing a password through a SPICE URI might cause the password to be visible by any local user through 'ps'. 
 
  Several parameters can be specified at once if they are separated by &amp; or ; 
-&nbsp;<wbr>&nbsp;<wbr><a HREF="spice://hostname.example.com?port=5900;tls-port=5901">spice://hostname.example.com?port=5900;tls-port=5901</a> 
+&nbsp;&nbsp;<a HREF="spice://hostname.example.com?port=5900;tls-port=5901">spice://hostname.example.com?port=5900;tls-port=5901</a> 
 
  When using 'tls-port', it's recommended to not specify any non-TLS port. If you give both 'port' and 'tls-port', make sure you use the --spice-secure-channels options to indicate which channels must be secure. Otherwise, Spice-GTK first attempts a connection to the non-TLS port, and then try to use the TLS port. This means a man-in-the-middle could force the whole SPICE session to go in clear text regardless of the TLS settings of the SPICE server.
 
@@ -55,7 +56,7 @@ Spice-GTK - a client-side library to access remote SPICE displays
 </dt><dd> Subject of the host certificate (field=value pairs separated by commas) 
  When using self-signed certificates, or when the guest is migrated between different hosts, the subject/altSubject of the TLS certificate the SPICE server will provide will not necessarily match the hostname we are connecting to. This option makes it possible to override the expected subject of the TLS certificate. 
  The subject must correspond to the ``Subject:'' line returned by: 
-&nbsp;<wbr>&nbsp;<wbr>openssl x509 -noout -text -in server-cert.pem
+&nbsp;&nbsp;openssl x509 -noout -text -in server-cert.pem
 </dd><dt>--spice-debug
 </dt><dd> Enable Spice-GTK debugging. This can also be toggled on with the SPICE_DEBUG environment variable, or using G_MESSAGES_DEBUG=all
 </dd><dt>--spice-disable-audio

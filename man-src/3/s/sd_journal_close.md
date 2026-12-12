@@ -30,7 +30,7 @@ void sd_journal_close(sd_journal *j);</code></pre>
 <h2>Return Value</h2>
 <p>The <code>sd_journal_open()</code>, <code>sd_journal_open_directory()</code>, and <code>sd_journal_open_files()</code> calls return 0 on success or a negative errno-style error code. <code>sd_journal_close()</code> returns nothing.</p>
 <h2>Notes</h2>
-<p>The <code>sd_journal_open()</code>, <code>sd_journal_open_directory()</code> and <code>sd_journal_close()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
+<p>The <code>sd_journal_open()</code>, <code>sd_journal_open_directory()</code> and <code>sd_journal_close()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
 <h2>History</h2>
 <p><code>sd_journal_open()</code>, <code>sd_journal_close()</code>, <code>SD_JOURNAL_LOCAL_ONLY</code>, <code>SD_JOURNAL_RUNTIME_ONLY</code>, <code>SD_JOURNAL_SYSTEM_ONLY</code> were added in systemd-38. </p>
 <p> <code>sd_journal_open_directory()</code> was added in systemd-187. </p>

@@ -12,30 +12,30 @@ description: "groff_hdtbl – Heidelberger table macros for GNU roff"
 <p>The <code>hdtbl</code> macros consist of four base and three optional macros, controlled by about twenty arguments. The syntax is simple and similar to the <code>HTML</code> table model and nearly as flexible: You can write sequences of tokens (macro calls with their arguments and content data), separated by blanks and beginning with a macro call, into the same line to get compact and cleanly arrranged input. An advantage of <code>hdtbl</code> is that the tables are constructed without calling a preprocessor; this means that <code>groff</code>&#8216;s full macro capabilities are available. On the other hand, table processing with <code>hdtbl</code> is much slower than using the <code><a href="/docs/linux/man/1-tbl/">tbl</a></code>(1) preprocessor. A further advantage is that the HTML-like syntax of <code>hdtbl</code> will be easily converted to HTML; this is not implemented yet.</p>
 <h2>Usage</h2>
 <p>In this and the next section, we present examples to help users understand the basic workflow of <code>hdtbl</code>. First of all, you must load the <i>hdtbl.tmac</i> file. As with nearly all other groff macro packages, there are two possibilities to do so: Either add the line </p>
-<pre><dl><dt></dt><dd></pre>
+<pre><dl><dd></pre>
 </dd></dl>
 <p> to your <i>roff</i> file before using any macros of the <code>hdtbl</code> package, or add the option </p>
-<pre><dl><dt></dt><dd></pre>
+<pre><dl><dd></pre>
 </dd></dl>
 <p> to the command line of groff (before the document file which contains <code>hdtbl</code> macros). Then you can include on or more tables in your document, where each one must be started and ended with the and macros, respectively. </p>
 <p> In this man page, we approximate the result of each example in the <i>tty</i> format to be as generic as possible since <code>hdtbl</code> currently only supports the PS and PDF output devices. </p>
 <p> The simplest well-formed table consists of just single calls to the four base table macros in the right order. Here we construct a table with only one cell. </p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> A <i>tty</i> representation is </p>
-<pre><dl><dt></dt><dd>+------------------------------------------------------+
+<pre><dl><dd>+------------------------------------------------------+
 | contents-of-the-table-cell |
 +------------------------------------------------------+
 </dd></dl></pre>
 <p>Equivalent to the above is the following notation. </p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> By default, the formatted table is inserted into the surrounding text at the place of its definition. If the vertical space isn&#8217;t sufficient, it is placed at the top of the next page. Tables can also be stored for later insertion. </p>
 <p> Using as the data for the table cells, a table with two rows and two columns can be written as </p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> A <i>tty</i> representation is </p>
-<pre><dl><dt></dt><dd>+--------------------------+---------------------------+
+<pre><dl><dd>+--------------------------+---------------------------+
 | 1*1 | 1*2 |
 +--------------------------+---------------------------+
 | 2*1 | 2*2 |
@@ -44,13 +44,13 @@ description: "groff_hdtbl – Heidelberger table macros for GNU roff"
 <p>Here we see a difference from HTML tables: The number of columns must be explicitly specified using the argument (or indirectly via the argument, see below). </p>
 <p> The contents of a table cell is arbitrary; for example, it can be another table, without restriction to the nesting depth. A given table layout can be either constructed with suitably nested tables or with proper arguments to and , controlling column and row spanning. Note, however, that this table </p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> and this table </p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> are similar but not identical (the use of is purely cosmetic to get proper indentation). </p>
 <p> The first table looks like </p>
-<pre><dl><dt></dt><dd>+------------------------------------------------------+
+<pre><dl><dd>+------------------------------------------------------+
 | 1*1 1*2 |
 +------------------------------------------------------+
 | |
@@ -59,7 +59,7 @@ description: "groff_hdtbl – Heidelberger table macros for GNU roff"
 +------------------------------------------------------+
 </dd></dl></pre>
 <p>and the second one like </p>
-<pre><dl><dt></dt><dd>+------------------------------------------------------+
+<pre><dl><dd>+------------------------------------------------------+
 | 1*1 1*2 |
 +---------------------------+--------------------------+
 | 2*1 | 2*2 |
@@ -67,26 +67,25 @@ description: "groff_hdtbl – Heidelberger table macros for GNU roff"
 </dd></dl></pre>
 <p>Here the latter table in a more compact form. </p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> If a macro has one or more arguments (see below), and it is not starting a line, everything belonging to this macro including the macro itself must be enclosed in double quotes.</p>
 <h2>Macros And Arguments</h2>
 <p>The order of macro calls and other tokens follows the HTML model. In the following list, valid predecessors and successors of all <code>hdtbl</code> macros are given, together with the possible arguments. </p>
 <p> Macro arguments are separated by blanks. The order of arguments is arbitrary; they are of the form </p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> or </p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> with the only exception of the optional argument of the macro , which is the string . Another possible form is </p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> However, this is limited to the case where the macro is the first one in the line and not already enclosed in double quotes. </p>
 <p> Argument values specified below as~ are colors predefined by <code>groff</code> or colors defined by the user with the request. Argument values~ are decimal numbers with or without decimal point. Argument values~ are natural numbers. Argument values~ are numerical values with the usual <code>groff</code> scaling indicators. Some of the arguments are specific to one or two macros, but most of them can be specified with , , , and These common arguments are explained in the next subsection. </p>
 <p> Most of the argument default values can be changed by the user by setting corresponding default registers or strings, as listed below.</p>
 <dl>
 <dd>Begin a new table.</dd>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>predecessor:</code><br/>
  <code>successor:</code><br/>
  <code>arguments:</code> </dd>
@@ -99,9 +98,8 @@ description: "groff_hdtbl – Heidelberger table macros for GNU roff"
  <code>Default:</code> Horizontal alignment of the table, if it is smaller than the line width. : left alignment. : centered alignment. : right alignment.<br/>
  <code>Default:</code> Widths of table cells. ,<i></i> ,<i></i> ll are either numbers of type~ or natural numbers with the pseudo-scaling indicator , with the meaning &#8220;percent of the actual line length (or column length for inner tables, respectively)&#8221;. If there are less width values than table columns, the last width value is used for the remaining cells. The argument</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd></dd></dl>
+<dl>
+</dl>
 </dl>
 <dl>
 <dd>for example indicates that the first column is 1.5~inches wide; the remaining columns take 1/10 of the column length each.<br/>
@@ -110,8 +108,7 @@ description: "groff_hdtbl – Heidelberger table macros for GNU roff"
 </dl>
 <dd>Text of caption.</dd>
 <dd>The (optionally numbered) table caption. is optional.</dd>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>predecessor:</code><br/>
  <code>successor:</code><br/>
  <code>arguments:</code> </dd>
@@ -120,8 +117,7 @@ description: "groff_hdtbl – Heidelberger table macros for GNU roff"
  <code>Default:</code></dd></dl>
 </dl>
 <dd>Begin a new table row.</dd>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>predecessor:</code><br/>
  <code>successor:</code><br/>
  <code>arguments:</code> </dd>
@@ -130,8 +126,7 @@ description: "groff_hdtbl – Heidelberger table macros for GNU roff"
 </dl>
 <dd>Begin a table data cell. Begin a table header cell.</dd>
 <dd>Arguments and cell contents can be mixed. The macro is not really necessary and differs from only in three default settings, similar to the and HTML tags: The contents of is horizontally and vertically centered and typeset in boldface.</dd>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>predecessor:</code><br/>
  <code>successor:</code><br/>
  <code>arguments:</code> </dd>
@@ -140,14 +135,13 @@ description: "groff_hdtbl – Heidelberger table macros for GNU roff"
 <dl>
 <dd><code>Remark:</code> Overlapping of column and row spanning, as in the following table fragment (the overlapping happens in the second cell in the second row), is invalid and causes incorrect results.</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd></dd></dl>
+<dl>
+</dl>
 </dl>
 </dl>
 <p> A working example for headers and cells with <code>colspan</code> is </p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> This looks like </p>
 <dl>
 <dd>
@@ -161,7 +155,7 @@ description: "groff_hdtbl – Heidelberger table macros for GNU roff"
 </dd></dl></pre>
 <p>A working example with <code>rowspan</code> is </p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> which looks like </p>
 <dl>
 <dd>
@@ -176,8 +170,7 @@ description: "groff_hdtbl – Heidelberger table macros for GNU roff"
 <dd>End of the table.</dd>
 <dd>This macro finishes a table. It causes one of the following actions.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>If the argument is given, the table is held until it is freed by calling the macro , which in turn prints the table immediately, either at the current position or at the top of the next page if its height is larger than the remaining space on the page.</dd>
 <dt>&bull;</dt>
@@ -185,8 +178,7 @@ description: "groff_hdtbl – Heidelberger table macros for GNU roff"
 <dt>&bull;</dt>
 <dd>If neither of the two above constraints hold, the table is printed immediately at the place of its definition.</dd></dl>
 </dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>predecessor:</code><br/>
  <code>successor:</code><br/>
  <code>arguments:</code> </dd>
@@ -212,15 +204,15 @@ description: "groff_hdtbl – Heidelberger table macros for GNU roff"
 <h2>Hdtbl Customization</h2>
 <p>Before creating the first table, you should configure default values to minimize the markup needed in each table. The following example sets up defaults suitable for typical papers: </p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> The file <code>examples/common.roff</code> provides another example setup in the &#8220;minimal Page setup&#8221; section. </p>
 <p> A table which does not fit on a partially filled page is printed automatically on the top of the next page if you append the little utility macro to the page header macro of your document&#8217;s main macro package. For example, say </p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> if you use the <code>ms</code> macro package. </p>
 <p> The macro checks for held or kept tables, and for missing macros (table not closed). You can append this macro to the &#8220;end&#8221; macro of your document&#8217;s main macro package. For example: </p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> If you use the <code>ms</code> macro package.</p>
 <h2>Bugs And Suggestions</h2>
 <p>Please send your commments to the groff mailing list or directly to the author.</p>

@@ -4,6 +4,7 @@ name: "stdlexicographical_compare_3way"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlexicographical_compare_3way/"
+description: "std::lexicographical_compare_3way - std::lexicographical_compare_3way"
 ---
 
 std::lexicographical_compare_3way - std::lexicographical_compare_3way
@@ -54,5 +55,5 @@ A comparison category type as defined above.
 <h2>See also</h2>
 
 compare_3way compares two values using three-way comparison 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 (C++20) 

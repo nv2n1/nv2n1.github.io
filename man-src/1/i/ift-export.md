@@ -15,9 +15,9 @@ description: "ift-export.info – ift-export.info"
 <p> Command line options: see &#8220;Options&#8221; </p>
 <p> See also &#8220;Copying&#8221;</p>
 <h2>1 Command line options</h2>
-<p> `<code>-i</code>&#8216; `<code>&#8211;input-firmware</code>&#8216; Driver filename to export to Intel HEX file. </p>
-<p> `<code>-o</code>&#8216; `<code>&#8211;output</code>&#8216; The output Intel HEX filename. </p>
-<p> `<code>-?</code>&#8216; `<code>&#8211;help</code>&#8216; Shows option help and quit.</p>
+<p> `<code>-i</code>&#8216; `<code>--input-firmware</code>&#8216; Driver filename to export to Intel HEX file. </p>
+<p> `<code>-o</code>&#8216; `<code>--output</code>&#8216; The output Intel HEX filename. </p>
+<p> `<code>-?</code>&#8216; `<code>--help</code>&#8216; Shows option help and quit.</p>
 <h2>2 Copying</h2>
 <p> isight-firmware-tools is a project developped by Étienne Bersac based on the work of Ronald S. Bultje, Johannes Berg and Ivan N. Zlatev. </p>
 <p> This manual has been written by Étienne Bersac. </p>

@@ -18,9 +18,9 @@ description: "hciconfig – Configure Bluetooth devices"
 <p> If <i>hciX</i> is given but no command is given, it prints basic information on device <i>hciX</i> only. Basic information is interface type, BD address, ACL MTU, SCO MTU, flags (up, init, running, raw, page scan enabled, inquiry scan enabled, inquiry, authentication enabled, encryption enabled).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a</code>,<code> &#8211;all</code></dt>
+<dt><code>-a</code>,<code> --all</code></dt>
 <dd> Print features, packet type, link policy, link mode, class, Version other than the basic info.</dd>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd> Show help options</dd></dl>
 <h2>COMMANDS</h2>
 <dl>

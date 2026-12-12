@@ -26,7 +26,7 @@ description: "sgebal.f –"
  close in norm as possible. Both steps are optional.
  Balancing may reduce the 1-norm of the matrix, and improve the
  accuracy of the computed eigenvalues and/or eigenvectors.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOB</i> </dd>
@@ -51,7 +51,7 @@ description: "sgebal.f –"
  The leading dimension of the array A. LDA &gt;= max(1,N).</pre>
 <p><i>ILO</i> </p>
 <pre> ILO is INTEGER</pre>
-<p>&nbsp;<wbr><br/>
+<p>&nbsp;<br/>
  <i>IHI</i> </p>
 <pre> IHI is INTEGER
  ILO and IHI are set to integers such that on exit
@@ -72,7 +72,7 @@ description: "sgebal.f –"
 <pre> INFO is INTEGER
  = 0: successful exit.
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -104,7 +104,7 @@ description: "sgebal.f –"
  This subroutine is based on the EISPACK routine BALANC.
  Modified by Tzu-Yi Chen, Computer Science Division, University of
  California at Berkeley, USA</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 161 of file sgebal.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

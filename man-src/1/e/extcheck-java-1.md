@@ -29,4 +29,4 @@ description: "extcheck – A utility to detect jar conflicts"
 </dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-jar/">jar</a>(1) </p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

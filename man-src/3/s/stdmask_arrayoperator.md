@@ -4,6 +4,7 @@ name: "stdmask_arrayoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmask_arrayoperator/"
+description: "std::mask_array<T>::operator= - std::mask_array<T>::operator="
 ---
 
 std::mask_array&lt;T&gt;::operator= - std::mask_array&lt;T&gt;::operator=

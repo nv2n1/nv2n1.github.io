@@ -14,20 +14,19 @@ description: "GSQL – an integrated database development environment for GNOME"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt><code>gsql </code><i>[options]</i></dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> <code>GSQL</code> is a gtk2-based modular development tool for various RDBMS, such as Oracle, MySQL, PostgreSQL and others </p>
 <h2>OPTIONS</h2>
 <p> The following options are provided by <code>GSQL</code> using the standard GNU command line syntax:</p>
 <dl>
-<dt><code>&#8211;enable-debug</code></dt>
+<dt><code>--enable-debug</code></dt>
 <dd> Print debugging messages to stdout. </dd>
-<dt><code>&#8211;enable-trace</code></dt>
+<dt><code>--enable-trace</code></dt>
 <dd> Print tracing messages to stdout. </dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print this help and exit. </dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Display the version information window. </dd>
 </dl>
 <h2>ENGINES</h2>
@@ -47,5 +46,5 @@ description: "GSQL – an integrated database development environment for GNOME"
 <p> You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA </p>
 <h2>AUTHORS</h2>
 <p> <code>GSQL</code>&#8216;s active developers are: </p>
-<p>&nbsp;<wbr>Taras Halturin&nbsp;<wbr>(lead developer)&nbsp;<wbr>&lt;<i>halturin [at] gmail.com</i>&gt; </p>
+<p>&nbsp;Taras Halturin&nbsp;(lead developer)&nbsp;&lt;<i>halturin [at] gmail.com</i>&gt; </p>
 <p> This manpage was originally written by Taras Halturin. </p>

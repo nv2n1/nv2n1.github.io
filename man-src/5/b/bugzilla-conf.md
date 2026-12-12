@@ -4,6 +4,7 @@ name: "bugzilla-conf"
 section: "5"
 letter: "b"
 url: "/docs/linux/man/5-bugzilla-conf/"
+description: "bugzilla.conf - configuration file for libreport."
 ---
 
 bugzilla.conf - configuration file for libreport.

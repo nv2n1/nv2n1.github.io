@@ -4,6 +4,7 @@ name: "scabs1-f"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-scabs1-f/"
+description: "scabs1-f(3) Linux manual page"
 ---
 
 scabs1.f -
@@ -22,7 +23,7 @@ REAL function <b>scabs1</b> (Z)
 <h3>REAL function scabs1 (complexZ)</h3>
 
 <b>SCABS1</b> <b>Purpose: </b>
-<dl><dd><pre> SCABS1 computes absolute value of a complex number</pre>&nbsp;<wbr></dd></dl>
+<dl><dd><pre> SCABS1 computes absolute value of a complex number</pre>&nbsp;</dd></dl>
  
 
  <b>Author:</b>

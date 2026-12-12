@@ -10,7 +10,7 @@ description: "peekfd – peek at file descriptors of running processes"
 
 <p> peekfd &#8211; peek at file descriptors of running processes </p>
 <h2>SYNOPSIS</h2>
-<p> <code>peekfd </code> [<code>-8</code>,<code>&#8211;eight-bit-clean</code>] [<code>-n</code>,<code>&#8211;no-headers</code>] [<code>-f</code>,<code>&#8211;follow</code>] [<code>-d</code>,<code>&#8211;duplicates-removed</code>] [<code>-V</code>,<code>&#8211;version</code>] [<code>-h</code>,<code>&#8211;help</code>] <i>pid</i> [<i>fd</i>] [<i>fd</i>] &#8230;</p>
+<p> <code>peekfd </code> [<code>-8</code>,<code>--eight-bit-clean</code>] [<code>-n</code>,<code>--no-headers</code>] [<code>-f</code>,<code>--follow</code>] [<code>-d</code>,<code>--duplicates-removed</code>] [<code>-V</code>,<code>--version</code>] [<code>-h</code>,<code>--help</code>] <i>pid</i> [<i>fd</i>] [<i>fd</i>] &#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> <code>peekfd</code> attaches to a running process and intercepts all reads and writes to file descriptors. You can specify the desired file descriptor numbers or dump all of them.</p>
 <h2>OPTIONS</h2>
@@ -30,8 +30,7 @@ description: "peekfd – peek at file descriptors of running processes"
 <h2>FILES</h2>
 <p> <code>/proc/</code><i>*</i><code>/fd</code></p>
 <dl>
-<dt>
-</dt><dd> Not used but useful for the user to look at to get good file descriptor numbers.</dd></dl>
+<dd> Not used but useful for the user to look at to get good file descriptor numbers.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> None.</p>
 <h2>DIAGNOSTICS</h2>

@@ -13,8 +13,7 @@ description: "z8530_null_rx – Discard a packet"
 <h2>Arguments</h2>
 <p><i>c</i></p>
 <dl>
-<dd>
-</dd><dd>The channel the packet arrived on</dd></dl>
+<dd>The channel the packet arrived on</dd></dl>
 <p> <i>skb</i></p>
 <dl>
 <dd>The buffer</dd></dl>

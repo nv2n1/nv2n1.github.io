@@ -10,13 +10,13 @@ description: "rpc.ypxfrd – NIS map transfer server"
 <p>rpc.ypxfrd &#8211; NIS map transfer server</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>/usr/sbin/rpc.ypxfrd</code> [-d&nbsp;<wbr><i>path</i>] [-p&nbsp;<wbr><i>port</i>] [&#8211;debug] [-f|&#8211;foreground]</dt>
+<dt> <code>/usr/sbin/rpc.ypxfrd</code> [-d&nbsp;<i>path</i>] [-p&nbsp;<i>port</i>] [&#8211;debug] [-f|&#8211;foreground]</dt>
 <dt> <code>/usr/sbin/rpc.ypxfrd</code> &#8211;version</dt></dl>
 <h2>Description</h2>
 <p><code>rpc.ypxfrd</code></p>
 <dd>is used for speed up the transfer of very large NIS maps from a NIS master to the NIS slave server. If a NIS slave server receives a message that there is a new map, it will start <code>ypxfr</code> for transfering the new map. <code>ypxfr</code> will read the contents of a map from the master server using the <code>yp_all</code>() function. The <code>rpc.ypxfrd</code> server speeds up the transfer process by allowing NIS slave servers to simply copy the master servers map files rather than building their own from scratch. <code>rpc.ypxfrd</code> uses an RPC-based file transfer protocol. If the on-disk format of the database on both machines is not the same, <code>rpc.ypxfrd</code> will refuse to send the data and <code>ypxfr</code> will fallback to <code>yp_all</code>() and fetch every single entry alone. <code>rpc.ypxfrd</code> could be started by inetd. But since it starts very slowly, it should be started after <code>ypserv</code> from <code>/etc/init.d/ypxfrd</code>. It is possible to pass <code>OPTIONS</code> to <code>rpc.ypxfrd</code> using the environment variable YPXFRD_ARGS and this variable can be set in <code>/etc/sysconfig/network.</code> </dd>
 <h2>Options</h2>
-<p><code>&#8211;debug</code></p>
+<p><code>--debug</code></p>
 <dl>
 <dd>Causes the server to run in debugging mode. In debug mode, the server does not background itself and prints extra status messages to stderr for each request that it revceives.</dd></dl>
 <p> <code>-d</code> <i>path</i></p>
@@ -25,10 +25,10 @@ description: "rpc.ypxfrd – NIS map transfer server"
 <p> <code>-p</code> <i>port</i></p>
 <dl>
 <dd><code>rpc.ypxfrd</code> will bind itself to this port, which makes it possible to have a router filter packets to the NIS ports. This can restricted the access to the NIS server from hosts on the Internet.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Prints the version number</dd></dl>
-<p> <code>-f</code>, <code>&#8211;foreground</code></p>
+<p> <code>-f</code>, <code>--foreground</code></p>
 <dl>
 <dd>will not put itself into background.</dd></dl>
 <h2>Security</h2>

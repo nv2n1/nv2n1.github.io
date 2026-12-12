@@ -17,35 +17,28 @@ description: "flatpak-repo – Show information about a local repository"
 <p> If you need to modify a local repository, see the <code>flatpak build-update-repo</code> command, or use the <code>ostree</code> tool.</p>
 <h2>OPTIONS</h2>
 <p> The following options are understood: </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show help options and exit.</dd></dl>
-<p> <code>&#8211;info</code></p>
+<dd> Show help options and exit.</dd></dl>
+<p> <code>--info</code></p>
 <dl>
-<dt>
-</dt><dd> Print general information about a local repository.</dd></dl>
-<p> <code>&#8211;branches</code></p>
+<dd> Print general information about a local repository.</dd></dl>
+<p> <code>--branches</code></p>
 <dl>
-<dt>
-</dt><dd> List the branches in a local repository.</dd></dl>
-<p> <code>&#8211;metadata=BRANCH</code></p>
+<dd> List the branches in a local repository.</dd></dl>
+<p> <code>--metadata=BRANCH</code></p>
 <dl>
-<dt>
-</dt><dd> Print metadata for a branch in the repository.</dd></dl>
-<p> <code>&#8211;commits=BRANCH</code></p>
+<dd> Print metadata for a branch in the repository.</dd></dl>
+<p> <code>--commits=BRANCH</code></p>
 <dl>
-<dt>
-</dt><dd> Show commits and deltas for a branch in the repository.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;verbose</code></p>
+<dd> Show commits and deltas for a branch in the repository.</dd></dl>
+<p> <code>-v</code>, <code>--verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Print debug information during command processing.</dd></dl>
-<p> <code>&#8211;ostree-verbose</code></p>
+<dd> Print debug information during command processing.</dd></dl>
+<p> <code>--ostree-verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Print OSTree debug information during command processing.</dd></dl>
+<dd> Print OSTree debug information during command processing.</dd></dl>
 <h2>EXAMPLES</h2>
-<p> <code>$ flatpak repo &#8211;info ~/my-repo</code></p>
+<p> <code>$ flatpak repo --info ~/my-repo</code></p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-flatpak/">flatpak</a></code>(1), <code><a href="/docs/linux/man/1-flatpak-info/">flatpak-info</a></code>(1) <code><a href="/docs/linux/man/1-flatpak-build-update-repo/">flatpak-build-update-repo</a></code>(1) <code>ostree</code>(1) </p>

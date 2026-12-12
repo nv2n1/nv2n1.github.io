@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-pamgradient/"
 description: "pamgradient – create a four-corner gradient PAM image"
 ---
 
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 
 <p> pamgradient &#8211; create a four-corner gradient PAM image</p>
 <h2>SYNOPSIS</h2>
@@ -23,9 +23,9 @@ description: "pamgradient – create a four-corner gradient PAM image"
 <dl>
 <dt><code>-maxval=</code><i>maxval</i></dt>
 <dd>
-<p>&nbsp;<wbr>&nbsp;<wbr> maxval of the generated image. (See <code>PAM</code>(1)<br/>
-&nbsp;<wbr>and <code>PNM</code>(1)<br/>
-&nbsp;<wbr>specifications). </p>
+<p>&nbsp;&nbsp; maxval of the generated image. (See <code>PAM</code>(1)<br/>
+&nbsp;and <code>PNM</code>(1)<br/>
+&nbsp;specifications). </p>
 </dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-pamgradient/">pamgradient</a></code>(1) , <code><a href="/docs/linux/man/1-ppmmake/">ppmmake</a></code>(1) , <code><a href="/docs/linux/man/1-ppmrainbow/">ppmrainbow</a></code>(1) , <code><a href="/docs/linux/man/1-pgmramp/">pgmramp</a></code>(1) , <code><a href="/docs/linux/man/1-ppmpat/">ppmpat</a></code>(1) , <code>pam</code>(1) , <code>pnm</code>(1) </p>

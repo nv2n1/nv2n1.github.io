@@ -13,8 +13,7 @@ description: "rio_release_dma – release specified DMA channel"
 <h2>Arguments</h2>
 <p><i>dchan</i></p>
 <dl>
-<dd>
-</dd><dd>DMA channel to release</dd></dl>
+<dd>DMA channel to release</dd></dl>
 <h2>Author</h2>
 <p><code>Matt Porter</code> &lt;mporter [at] kernel.crashing.org&gt;, &lt;mporter [at] mvista.com&gt;</p>
 <dl>

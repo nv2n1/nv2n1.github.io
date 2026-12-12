@@ -5,6 +5,7 @@ name: "youtube-dl"
 section: "1"
 letter: "y"
 url: "/docs/linux/man/1-youtube-dl/"
+description: "youtube-dl - download videos from youtube.com or other video platforms"
 ---
 
 youtube-dl - download videos from youtube.com or other video platforms 
@@ -373,8 +374,7 @@ youtube-dl - download videos from youtube.com or other video platforms
 </dd><dt>--metadata-from-title FORMAT
 </dt><dd> Parse additional metadata like song title / artist from the video title. The format syntax is the same as --output. Regular expression with named capture groups may also be used. The parsed parameters replace existing values. Example: --metadata-from-title &quot;%(artist)s - %(title)s&quot; matches a title like &quot;Coldplay - Paradise&quot;. Example (regex): --metadata-from-title &quot;(?P.+?) - (?P
 </dd><dl>
-<dt>
-</dt><dd> .+)&quot;</dd></dl>
+<dd> .+)&quot;</dd></dl>
 
 <dt>--xattrs
 </dt><dd> Write metadata to the video file's xattrs (using dublin core and xdg standards)
@@ -399,8 +399,7 @@ youtube-dl - download videos from youtube.com or other video platforms
 
  For example, with the following configuration file youtube-dl will always extract the audio, not copy the mtime, use a proxy and save all videos under Movies directory in your home directory:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # Lines starting with # are comments
 # Always extract audio
 -x
@@ -425,8 +424,7 @@ youtube-dl - download videos from youtube.com or other video platforms
 
  You may also want to configure automatic credentials storage for extractors that support authentication (by providing login and password with --username and --password) in order not to pass credentials as command line arguments on every youtube-dl execution and prevent tracking plain text passwords in the shell command history. You can achieve this using a .netrc file (<a rel="nofollow" HREF="https://stackoverflow.com/tags/.netrc/info)">https://stackoverflow.com/tags/.netrc/info)</a> on a per extractor basis. For that you will need to create a .netrc file in your $HOME and restrict permissions to read/write by only you:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 touch $HOME/.netrc
 chmod a-rwx,u+rw $HOME/.netrc
 </pre></dd></dl>
@@ -434,16 +432,14 @@ chmod a-rwx,u+rw $HOME/.netrc
 
  After that you can add credentials for an extractor in the following format, where extractor is the name of the extractor in lowercase:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 machine &lt;extractor&gt; login &lt;login&gt; password &lt;password&gt;
 </pre></dd></dl>
  
 
  For example:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 machine youtube login myaccount [at] gmail.com password my_youtube_password
 machine twitch login my_twitch_account_name password my_twitch_password
 </pre></dd></dl>
@@ -453,8 +449,7 @@ machine twitch login my_twitch_account_name password my_twitch_password
 
  On Windows you may also need to setup the %HOME% environment variable manually. For example:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 set HOME=%USERPROFILE%
 </pre></dd></dl>
 
@@ -656,8 +651,7 @@ set HOME=%USERPROFILE%
 
  Note that on Windows you may need to use double quotes instead of single.
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 $ youtube - dl-- get - filename - o '%(title)s.%(ext)s' BaW_jenozKc youtube - dl test video ''_ &amp;auml;
 AD50.mp4 #All kinds of weird characters
         $ youtube -
@@ -777,8 +771,7 @@ AD50.mp4 #All kinds of weird characters
 
  Note that on Windows you may need to use double quotes instead of single.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 #Download best mp4 format available or any other best if no mp4 available
 $ youtube - dl - f 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best'
 #Download best format available but no better than 480p
@@ -812,8 +805,7 @@ $ youtube - dl - f 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best'
 
  Examples:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 #Download only the videos uploaded in the last 6 months
 $ youtube - dl-- dateafter now - 6months
 #Download only the videos uploaded on January 1, 1970
@@ -837,16 +829,14 @@ $ youtube - dl-- dateafter now - 6months
 
  As a last resort, you can also uninstall the version installed by your package manager and follow our manual installation instructions. For that, remove the distribution's package, with a line like
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 sudo apt-get remove -y youtube-dl
 </pre></dd></dl>
  
 
  Afterwards, simply follow our manual installation instructions (<a rel="nofollow" HREF="https://ytdl-org.github.io/youtube-dl/download.html">https://ytdl-org.github.io/youtube-dl/download.html</a>):
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 sudo wget <a rel="nofollow" HREF="https://yt-dl.org/downloads/latest/youtube-dl">https://yt-dl.org/downloads/latest/youtube-dl</a> -O /usr/local/bin/youtube-dl
 sudo chmod a+rx /usr/local/bin/youtube-dl
 hash -r
@@ -969,8 +959,7 @@ hash -r
 
  The error
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 File &quot;youtube-dl&quot;, line 2
 SyntaxError: Non-ASCII character '\x93' ...
 </pre></dd></dl>
@@ -1012,8 +1001,7 @@ SyntaxError: Non-ASCII character '\x93' ...
 
  Either prepend <a rel="nofollow" HREF="https://www.youtube.com/watch?v=">https://www.youtube.com/watch?v=</a> or separate the ID from the options with --:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 youtube-dl -- -wNyEUrxzFU
 youtube-dl &quot;<a rel="nofollow" HREF="https://www.youtube.com/watch?v=-wNyEUrxzFU">https://www.youtube.com/watch?v=-wNyEUrxzFU</a>&quot;
 </pre></dd></dl>
@@ -1036,8 +1024,7 @@ youtube-dl &quot;<a rel="nofollow" HREF="https://www.youtube.com/watch?v=-wNyEUr
 
  You will first need to tell youtube-dl to stream media to stdout with -o -, and also tell your media player to read from stdin (it must be capable of this for streaming) and then pipe former to latter. For example, streaming to vlc (<a rel="nofollow" HREF="https://www.videolan.org/)">https://www.videolan.org/)</a> can be achieved with:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 youtube-dl -o - &quot;<a rel="nofollow" HREF="https://www.youtube.com/watch?v=BaW_jenozKcj">https://www.youtube.com/watch?v=BaW_jenozKcj</a>&quot; | vlc -
 </pre></dd></dl>
 
@@ -1049,16 +1036,14 @@ youtube-dl -o - &quot;<a rel="nofollow" HREF="https://www.youtube.com/watch?v=Ba
 
  For example, at first,
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 youtube-dl --download-archive archive.txt &quot;<a rel="nofollow" HREF="https://www.youtube.com/playlist?list=PLwiyx1dc3P2JR9N8gQaQN_BCvlSlap7re">https://www.youtube.com/playlist?list=PLwiyx1dc3P2JR9N8gQaQN_BCvlSlap7re</a>&quot;
 </pre></dd></dl>
  
 
  will download the complete PLwiyx1dc3P2JR9N8gQaQN_BCvlSlap7re playlist and create a file archive.txt. Each subsequent run will only download new videos if any:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 youtube-dl --download-archive archive.txt &quot;<a rel="nofollow" HREF="https://www.youtube.com/playlist?list=PLwiyx1dc3P2JR9N8gQaQN_BCvlSlap7re">https://www.youtube.com/playlist?list=PLwiyx1dc3P2JR9N8gQaQN_BCvlSlap7re</a>&quot;
 </pre></dd></dl>
 
@@ -1124,16 +1109,14 @@ youtube-dl --download-archive archive.txt &quot;<a rel="nofollow" HREF="https://
 
  To run youtube-dl as a developer, you don't need to build anything either. Simply execute
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 python -m youtube_dl
 </pre></dd></dl>
  
 
  To run the test, simply invoke your favorite test runner, or execute a test file directly; any of the following work:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 python -m unittest discover
 python test/test_download.py
 nosetests
@@ -1169,8 +1152,7 @@ nosetests
 </dt><dd> Check out the source code with:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
  git clone git [at] github.com:YOUR_GITHUB_USERNAME/youtube-dl.git
 </pre></dd></dl>
 </dl>
@@ -1179,8 +1161,7 @@ nosetests
 </dt><dd> Start a new git branch with
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
  cd youtube-dl
  git checkout -b yourextractor
 </pre></dd></dl>
@@ -1190,8 +1171,7 @@ nosetests
 </dt><dd> Start with this simple template and save it to youtube_dl/extractor/yourextractor.py:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 #coding : utf - 8
 from __future__ import unicode_literals
     from.common import InfoExtractor class YourExtractorIE(InfoExtractor)
@@ -1234,8 +1214,7 @@ from __future__ import unicode_literals
 </dt><dd> Make sure your code follows youtube-dl coding conventions and check the code with flake8 (<a rel="nofollow" HREF="https://flake8.pycqa.org/en/latest/index.html#quickstart">https://flake8.pycqa.org/en/latest/index.html#quickstart</a>):
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
  $ flake8 youtube_dl/extractor/yourextractor.py
 </pre></dd></dl>
 </dl>
@@ -1246,8 +1225,7 @@ from __future__ import unicode_literals
 </dt><dd> When the tests pass, add (<a rel="nofollow" HREF="https://git-scm.com/docs/git-add)">https://git-scm.com/docs/git-add)</a> the new files and commit (<a rel="nofollow" HREF="https://git-scm.com/docs/git-commit)">https://git-scm.com/docs/git-commit)</a> them and push (<a rel="nofollow" HREF="https://git-scm.com/docs/git-push)">https://git-scm.com/docs/git-push)</a> the result, like this:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 $ git add youtube_dl/extractor/extractors.py
 $ git add youtube_dl/extractor/yourextractor.py
 $ git commit -m '[yourextractor] Add new extractor'
@@ -1293,16 +1271,14 @@ $ git push origin yourextractor
 
  Say you have some source dictionary meta that you've fetched as JSON with HTTP request and it has a key summary:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 meta = self._download_json(url, video_id)
 </pre></dd></dl>
  
 
  Assume at this point meta's layout is:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 {
     ...
     &quot;summary&quot;: &quot;some fancy summary text&quot;,
@@ -1313,16 +1289,14 @@ meta = self._download_json(url, video_id)
 
  Assume you want to extract summary and put it into the resulting info dict as description. Since description is an optional meta field you should be ready that this key may be missing from the meta dict, so that you should extract it like:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 description = meta.get('summary')  # correct
 </pre></dd></dl>
  
 
  and not like:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 description = meta['summary']  # incorrect
 </pre></dd></dl>
  
@@ -1331,8 +1305,7 @@ description = meta['summary']  # incorrect
 
  Similarly, you should pass fatal=False when extracting optional data from a webpage with _search_regex, _html_search_regex or similar methods, for instance:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 description = self._search_regex(
     r '&lt;span[ha&gt;]+id="title"[ha&gt;]*&gt;([ha&lt;]+)&lt;',
     webpage, 'description', fatal = False)
@@ -1343,8 +1316,7 @@ description = self._search_regex(
 
  You can also pass default=&lt;some fallback value&gt;, for example:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 description = self._search_regex(
     r '&lt;span[ha&gt;]+id="title"[ha&gt;]*&gt;([ha&lt;]+)&lt;',
     webpage, 'description', default = None)
@@ -1365,8 +1337,7 @@ description = self._search_regex(
 
  Say meta from the previous example has a title and you are about to extract it. Since title is a mandatory meta field you should end up with something like:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 title = meta['title']
 </pre></dd></dl>
  
@@ -1375,8 +1346,7 @@ title = meta['title']
 
  Assume that you have some another source you can extract title from, for example og:title HTML meta of a webpage. In this case you can provide a fallback scenario:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 title = meta.get('title') or self._og_search_title(webpage)
 </pre></dd></dl>
  
@@ -1399,16 +1369,14 @@ title = meta.get('title') or self._og_search_title(webpage)
 
  Correct:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 r'(?:id|ID)=(?P&lt;id&gt;\d+)'
 </pre></dd></dl>
  
 
  Incorrect:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 r'(id|ID)=(?P&lt;id&gt;\d+)'
 </pre></dd></dl>
 
@@ -1424,16 +1392,14 @@ r'(id|ID)=(?P&lt;id&gt;\d+)'
 
  Say you need to extract title from the following HTML code:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 &lt;span style="position: absolute; left: 910px; width: 90px; float: right; z-index: 9999;" class="title"&gt;some fancy title&lt;/span&gt;
 </dd></dl>
  
 
  The code for that task should look similar to:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 title = self._search_regex(
     r '&lt;span[ha&gt;]+class="title"[ha&gt;]*&gt;([ha&lt;]+)', webpage, 'title')
 </dd></dl>
@@ -1441,8 +1407,7 @@ title = self._search_regex(
 
  Or even better:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 title = self._search_regex(
     r '&lt;span[ha&gt;]+class=(["\'])title\1[ha&gt;]*&gt;(?P&lt;title&gt;[ha&lt;]+)',
     webpage, 'title', group = 'title')
@@ -1453,8 +1418,7 @@ title = self._search_regex(
 
  The code definitely should not look like:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 title = self._search_regex(
     r '&lt;span style="position: absolute; left: 910px; width: 90px; float: right; z-index: 9999;" class="title"&gt;(.*?)&lt;/span&gt;',
     webpage, 'title', group = 'title')
@@ -1470,16 +1434,14 @@ title = self._search_regex(
 
  Correct:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 '<a rel="nofollow" HREF="https://www.youtube.com/watch?v=FqZTN594JQw">https://www.youtube.com/watch?v=FqZTN594JQw</a>&amp;list=PLMYEtVRpaqY00V9W81Cwmzp6N6vZqfUKD4'
 </pre></dd></dl>
  
 
  Incorrect:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 '<a rel="nofollow" HREF="https://www.youtube.com/watch?v=FqZTN594JQw">https://www.youtube.com/watch?v=FqZTN594JQw</a>&amp;list='
 'PLMYEtVRpaqY00V9W81Cwmzp6N6vZqfUKD4'
 </pre></dd></dl>
@@ -1496,16 +1458,14 @@ title = self._search_regex(
 
  Correct:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 title = self._html_search_regex(r'&lt;title&gt;([ha&lt;]+)&lt;/title&gt;', webpage, 'title')
 </pre></dd></dl>
  
 
  Incorrect:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 TITLE_RE = r'&lt;title&gt;([ha&lt;]+)&lt;/title&gt;'
 # ...some lines of code...
 title = self._html_search_regex(TITLE_RE, webpage, 'title')
@@ -1523,8 +1483,7 @@ title = self._html_search_regex(TITLE_RE, webpage, 'title')
 
  Good:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 description = self._html_search_meta(
     ['og:description', 'description', 'twitter:description'],
     webpage, 'description', default=None)
@@ -1533,8 +1492,7 @@ description = self._html_search_meta(
 
  Unwieldy:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 description = (
     self._og_search_description(webpage, default=None)
     or self._html_search_meta('description', webpage, default=None)
@@ -1556,8 +1514,7 @@ description = (
 
  Correct:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
     lambda x: x['ResultSet']['Result'][0]['VideoUrlSet']['VideoUrl'],
     list)
 </dd></dl>
@@ -1565,8 +1522,7 @@ description = (
 
  Incorrect:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
     lambda x: x['ResultSet']['Result'][0]['VideoUrlSet']['VideoUrl'],
     list,
 )
@@ -1591,8 +1547,7 @@ description = (
 <h3>Safely extract optional description from parsed JSON</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 description = try_get(response, lambda x
                       : x['result']['video'][0]['summary'], compat_str)
 </dd></dl>
@@ -1600,8 +1555,7 @@ description = try_get(response, lambda x
 <h3>Safely extract more optional metadata</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 video = try_get(response, lambda x
                 : x['result']['video'][0], dict) or
 {
@@ -1619,8 +1573,7 @@ description = video.get('summary')
 
  From a Python program, you can embed youtube-dl in a more powerful fashion, like this:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 from __future__ import unicode_literals
     import youtube_dl
         ydl_opts = {} with youtube_dl.YoutubeDL(ydl_opts) as ydl : ydl.download(['https://www.youtube.com/watch?v=BaW_jenozKc'])
@@ -1631,8 +1584,7 @@ from __future__ import unicode_literals
 
  Here's a more complete example of a program that outputs only errors (and a short message after the download is finished), and downloads/converts the video to an mp3 file:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 from __future__ import unicode_literals
         import youtube_dl class MyLogger(object)
     : def debug(self, msg)
@@ -1663,8 +1615,7 @@ from __future__ import unicode_literals
 
  Please include the full output of youtube-dl when run with -v, i.e. add -v flag to your command line, copy the whole output and post it in the issue body wrapped in ``` for better formatting. It should look similar to this:
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 $ youtube - dl - v&lt;your command line&gt;[debug] System config : [][debug] User config : [][debug] Command - line args : [ u'-v', u'https://www.youtube.com/watch?v=BaW_jenozKcj' ][debug] Encodings : locale cp1251, fs mbcs, out cp866, pref cp1251[debug] youtube - dl version 2015.12.06 [debug] Git HEAD : 135392e [debug] Python version 2.6.6 - Windows - 2003Server - 5.2.3790 - SP2[debug] exe versions : ffmpeg N - 75573 - g1d0487f, ffprobe N - 75573 - g1d0487f, rtmpdump 2.4 [debug] Proxy map : {}...
 </code></pre></dd></dl>
  

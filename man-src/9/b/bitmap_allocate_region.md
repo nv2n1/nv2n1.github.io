@@ -13,8 +13,7 @@ description: "bitmap_allocate_region – allocate bitmap region"
 <h2>Arguments</h2>
 <p><i>bitmap</i></p>
 <dl>
-<dd>
-</dd><dd>array of unsigned longs corresponding to the bitmap</dd></dl>
+<dd>array of unsigned longs corresponding to the bitmap</dd></dl>
 <p> <i>pos</i></p>
 <dl>
 <dd>beginning of bit region to allocate</dd></dl>

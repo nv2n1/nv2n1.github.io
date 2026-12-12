@@ -16,13 +16,13 @@ description: "fence_sanlockd – daemon for fence_sanlock agent"
 <p><code>-D</code><br/>
 Enable debugging to stderr and don&#8217;t fork. </p>
 <p> <code>-p</code><i> path</i><br/>
-&nbsp;<wbr>Path to shared storage with sanlock leases. </p>
+&nbsp;Path to shared storage with sanlock leases. </p>
 <p> <code>-i</code><i> host_id</i><br/>
-&nbsp;<wbr>Local sanlock host_id&nbsp;<wbr>(1-128). </p>
+&nbsp;Local sanlock host_id&nbsp;(1-128). </p>
 <p> <code>-w</code><br/>
-Wait for fence_sanlockd -s to send options&nbsp;<wbr>(p,i). </p>
+Wait for fence_sanlockd -s to send options&nbsp;(p,i). </p>
 <p> <code>-s</code><br/>
-Send options&nbsp;<wbr>(p,i)&nbsp;<wbr>to waiting fence_sanlockd -w. </p>
+Send options&nbsp;(p,i)&nbsp;to waiting fence_sanlockd -w. </p>
 <p> <code>-1</code><br/>
 Send SIGUSR1 to running fence_sanlockd.</p>
 <h2>See Also</h2>

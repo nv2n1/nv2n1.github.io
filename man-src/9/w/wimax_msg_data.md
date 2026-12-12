@@ -13,6 +13,5 @@ description: "wimax_msg_data – Return a pointer to a message's payload"
 <h2>Arguments</h2>
 <p><i>msg</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to a message created with <code>wimax_msg_alloc</code></dd></dl>
+<dd>Pointer to a message created with <code>wimax_msg_alloc</code></dd></dl>
 <h2>Copyright</h2>

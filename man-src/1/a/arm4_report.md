@@ -13,24 +13,24 @@ description: "arm4_report – report on ARM 4 transactions"
 <p> <code>arm4_report</code> <i>&#8211;help|-h</i><br/>
  <code>arm4_report</code> <i>&#8211;version|-V</i><br/>
  <code>arm4_report</code> [[<i>&#8211;summary|-s</i>] | [<i>&#8211;detailed|-d</i>]]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<i>&#8211;config|-C config_file</i>]&nbsp;<wbr>[<i>&#8211;archive|-a archive_directory</i>]</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<i>&#8211;config|-C config_file</i>]&nbsp;[<i>&#8211;archive|-a archive_directory</i>]</p>
 <h2>WARNING</h2>
 <p> <code>This program is deprecated and may not exist in a future release</code></p>
 <h2>DESCRIPTION</h2>
 <p> The <code>arm4_report</code> program is a simple reporting interface to the <i>ARM 4</i> transaction database. Two types of reports are available. The summary report shows response time statistics for all instances of a transaction instead of individual instances. The detailed report shows the results of individual transactions.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display the command line options.</dd>
-<dt><code>-V</code>, <code>&#8211;Version</code></dt>
+<dt><code>-V</code>, <code>--Version</code></dt>
 <dd> display the program version and exit.</dd>
-<dt><code>-s</code>, <code>&#8211;summary</code></dt>
+<dt><code>-s</code>, <code>--summary</code></dt>
 <dd> display summary information for each of the transaction types in the database. This is the default if neither summary nor detailed reports are specified.</dd>
-<dt><code>-d</code>, <code>&#8211;detailed</code></dt>
+<dt><code>-d</code>, <code>--detailed</code></dt>
 <dd> show detailed information for each transaction instance.</dd>
-<dt><code>-C</code>, <code>&#8211;Config</code> <i>config_file</i></dt>
+<dt><code>-C</code>, <code>--Config</code> <i>config_file</i></dt>
 <dd> specifies a configuration file for this instance instead of using the default configuration file. The default configuration file <i>/etc/arm4.conf</i> is used if none is specified.</dd>
-<dt><code>-a</code>, <code>&#8211;archive</code> <i>archive_directory</i></dt>
+<dt><code>-a</code>, <code>--archive</code> <i>archive_directory</i></dt>
 <dd> read an archive created using the <code>arm4_control</code> <i>&#8211;archive</i> command.</dd></dl>
 <h2>KNOWN BUGS</h2>
 <p> Although intended to be used as a user space program, the current implementation accesses the database directly. This means that the program must be run by the database owner or as root.</p>

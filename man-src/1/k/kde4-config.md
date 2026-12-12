@@ -11,58 +11,48 @@ description: "kde4-config – Prints KDE installation paths"
 <p> kde4-config &#8211; Prints KDE installation paths </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>kde4-config</code> [&#8211;expandvars] [&#8211;prefix] [&#8211;exec-prefix] [&#8211;libsuffix] [&#8211;localprefix] [&#8211;version] [&#8211;types] [&#8211;path&nbsp;<wbr><i>type</i>] [&#8211;userpath&nbsp;<wbr><i>type</i>] [&#8211;install&nbsp;<wbr><i>type</i>]</dt></dl>
+<dt> <code>kde4-config</code> [&#8211;expandvars] [&#8211;prefix] [&#8211;exec-prefix] [&#8211;libsuffix] [&#8211;localprefix] [&#8211;version] [&#8211;types] [&#8211;path&nbsp;<i>type</i>] [&#8211;userpath&nbsp;<i>type</i>] [&#8211;install&nbsp;<i>type</i>]</dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>kde4-config is a command line program used to retrieve information about KDE installation or user paths. </dd>
 <p> Use this program to determine where the various aspects of the KDE installation reside on your system.</p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;expandvars</code></p>
+<p> <code>--expandvars</code></p>
 <dl>
-<dt>
-</dt><dd> expand ${prefix} and ${exec_prefix} in output</dd></dl>
-<p> <code>&#8211;prefix</code></p>
+<dd> expand ${prefix} and ${exec_prefix} in output</dd></dl>
+<p> <code>--prefix</code></p>
 <dl>
-<dt>
-</dt><dd> Compiled in prefix for KDE libraries</dd></dl>
-<p> <code>&#8211;exec-prefix</code></p>
+<dd> Compiled in prefix for KDE libraries</dd></dl>
+<p> <code>--exec-prefix</code></p>
 <dl>
-<dt>
-</dt><dd> Compiled in exec_prefix for KDE libraries</dd></dl>
-<p> <code>&#8211;libsuffix</code></p>
+<dd> Compiled in exec_prefix for KDE libraries</dd></dl>
+<p> <code>--libsuffix</code></p>
 <dl>
-<dt>
-</dt><dd> Compiled in library path suffix</dd></dl>
-<p> <code>&#8211;localprefix</code></p>
+<dd> Compiled in library path suffix</dd></dl>
+<p> <code>--localprefix</code></p>
 <dl>
-<dt>
-</dt><dd> Prefix in $<code>HOME</code> used to write files</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> Prefix in $<code>HOME</code> used to write files</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Compiled in version string for KDE libraries</dd></dl>
-<p> <code>&#8211;types</code></p>
+<dd> Compiled in version string for KDE libraries</dd></dl>
+<p> <code>--types</code></p>
 <dl>
-<dt>
-</dt><dd> Print a list of all available KDE resource types</dd></dl>
-<p> <code>&#8211;path </code><i>type</i></p>
+<dd> Print a list of all available KDE resource types</dd></dl>
+<p> <code>--path </code><i>type</i></p>
 <dl>
-<dt>
-</dt><dd> Search path for the specified <i>type</i></dd></dl>
-<p> <code>&#8211;userpath </code><i>type</i></p>
+<dd> Search path for the specified <i>type</i></dd></dl>
+<p> <code>--userpath </code><i>type</i></p>
 <dl>
-<dt>
-</dt><dd> User paths for the types: desktop|autostart|trash|document</dd></dl>
-<p> <code>&#8211;install </code><i>type</i></p>
+<dd> User paths for the types: desktop|autostart|trash|document</dd></dl>
+<p> <code>--install </code><i>type</i></p>
 <dl>
-<dt>
-</dt><dd> Prefix to install resource files to</dd></dl>
+<dd> Prefix to install resource files to</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Print the top-level KDE installation directory: </p>
-<p> %<code>kde4-config &#8211;prefix</code> </p>
+<p> %<code>kde4-config --prefix</code> </p>
 <p> Print a list of all resource types: </p>
-<p> %<code>kde4-config &#8211;types</code> </p>
+<p> %<code>kde4-config --types</code> </p>
 <p> Print the installed wallpaper path: </p>
-<p> %<code>kde4-config &#8211;path wallpaper</code></p>
+<p> %<code>kde4-config --path wallpaper</code></p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/7-kdeoptions/">kdeoptions</a>(7)</p>
 <h2>BUGS</h2>
@@ -70,5 +60,4 @@ description: "kde4-config – Prints KDE installation paths"
 <h2>AUTHOR</h2>
 <p> <code>Stephan Kulow</code> &lt;coolo [at] kde.org&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>

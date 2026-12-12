@@ -14,8 +14,7 @@ description: "kfifo_init – initialize a fifo using a preallocated buffer"
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>the fifo to assign the buffer</dd></dl>
+<dd>the fifo to assign the buffer</dd></dl>
 <p> <i>buffer</i></p>
 <dl>
 <dd>the preallocated buffer to be used</dd></dl>

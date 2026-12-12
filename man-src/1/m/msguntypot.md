@@ -5,6 +5,7 @@ name: "msguntypot"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-msguntypot/"
+description: "msguntypot - update po files when a typo is fixed in pot file"
 ---
 
 msguntypot - update po files when a typo is fixed in pot file 

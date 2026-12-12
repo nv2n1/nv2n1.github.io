@@ -4,6 +4,7 @@ name: "stdseed_seqparam"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdseed_seqparam/"
+description: "std::seed_seq::param - std::seed_seq::param"
 ---
 
 std::seed_seq::param - std::seed_seq::param
@@ -46,4 +47,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;-1 0 1
+&nbsp;&nbsp;-1 0 1

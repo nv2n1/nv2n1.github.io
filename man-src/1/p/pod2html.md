@@ -5,6 +5,7 @@ name: "pod2html"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pod2html/"
+description: "pod2html - convert .pod files to .html files"
 ---
 
 pod2html - convert .pod files to .html files 

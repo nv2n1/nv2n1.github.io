@@ -10,15 +10,14 @@ description: "zshparam – zsh parameters"
 
 <p> zshparam &#8211; zsh parameters </p>
 <h2>DESCRIPTION</h2>
-<p> A parameter has a name, a value, and a number of attributes. A name may be any sequence of alphanumeric characters and underscores, or the single characters `<code>*</code>&#8216;, `<code>@</code>&#8216;, `<code>#</code>&#8216;, `<code>?</code>&#8216;, `<code>&#8211;</code>&#8216;, `<code>$</code>&#8216;, or `<code>!</code>&#8216;. A parameter whose name begins with an alphanumeric or underscore is also referred to as a <i>variable</i>. </p>
+<p> A parameter has a name, a value, and a number of attributes. A name may be any sequence of alphanumeric characters and underscores, or the single characters `<code>*</code>&#8216;, `<code>@</code>&#8216;, `<code>#</code>&#8216;, `<code>?</code>&#8216;, `<code>--</code>&#8216;, `<code>$</code>&#8216;, or `<code>!</code>&#8216;. A parameter whose name begins with an alphanumeric or underscore is also referred to as a <i>variable</i>. </p>
 <p> The attributes of a parameter determine the <i>type</i> of its value, often referred to as the parameter type or variable type, and also control other processing that may be applied to the value when it is referenced. The value type may be a <i>scalar</i> (a string, an integer, or a floating point number), an array (indexed numerically), or an <i>associative</i> array (an unordered set of name-value pairs, indexed by name, also referred to as a <i>hash</i>). </p>
 <p> Named scalar parameters may have the <i>exported</i>, <code>-x</code>, attribute, to copy them into the process environment, which is then passed from the shell to any new processes that it starts. Exported parameters are called <i>environment variables</i>. The shell also <i>imports</i> environment variables at startup time and automatically marks the corresponding parameters as exported. Some environment variables are not imported for reasons of security or because they would interfere with the correct operation of other shell features. </p>
 <p> Parameters may also be <i>special</i>, that is, they have a predetermined meaning to the shell. Special parameters cannot have their type changed or their readonly attribute turned off, and if a special parameter is unset, then later recreated, the special properties will be retained. </p>
 <p> To declare the type of a parameter, or to assign a string or numeric value to a scalar parameter, use the <code>typeset</code> builtin. </p>
 <p> The value of a scalar parameter may also be assigned by writing: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>name</i><code>=</code><i>value</i>
 </pre>
@@ -30,22 +29,19 @@ description: "zshparam – zsh parameters"
 <h2>ARRAY PARAMETERS</h2>
 <p> To assign an array value, write one of: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>set -A</code> <i>name</i> <i>value</i> ...
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>name</i><code>=(</code><i>value</i> ...<code>)</code>
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>name</i><code>=(</code><code>[</code><i>key</i><code>]=</code><i>value</i> ...<code>)</code>
 </pre>
@@ -55,8 +51,7 @@ description: "zshparam – zsh parameters"
 <p> The syntaxes with and without the explicit key may be mixed. An implicit <i>key</i> is deduced by incrementing the index from the previously assigned element. Note that it is not treated as an error if latter assignments in this form overwrite earlier assignments. </p>
 <p> For example, assuming the option <code>KSH_ARRAYS</code> is not set, the following: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>array=(one [3]=three four)</code>
 </pre>
@@ -65,23 +60,20 @@ description: "zshparam – zsh parameters"
 <p> In the forms where only <i>value</i> is specified, full command line expansion is performed. </p>
 <p> In the <code>[</code><i>key</i><code>]=</code><i>value</i> form, both <i>key</i> and <i>value</i> undergo all forms of expansion allowed for single word shell expansions (this does not include filename generation); these are as performed by the parameter expansion flag <code>(e)</code> as described in <i><a href="/docs/linux/man/1-zshexpn/">zshexpn</a></i>(1). Nested parentheses may surround <i>value</i> and are included as part of the value, which is joined into a plain string; this differs from ksh which allows the values themselves to be arrays. A future version of zsh may support that. To cause the brackets to be interpreted as a character class for filename generation, and therefore to treat the resulting list of files as a set of values, quote the equal sign using any form of quoting. Example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>name</i><code>=(</code><code>[a-z]'='*)</code>
 </pre>
 </dd></dl>
 <p> To append to an array without changing the existing values, use one of the following: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>name</i><code>+=(</code><i>value</i> ...<code>)</code>
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>name</i><code>+=(</code><code>[</code><i>key</i><code>]=</code><i>value</i> ...<code>)</code>
 </pre>
@@ -90,38 +82,33 @@ description: "zshparam – zsh parameters"
 <p> Within the parentheses on the right hand side of either form of the assignment, newlines and semicolons are treated the same as white space, separating individual <i>value</i>s. Any consecutive sequence of such characters has the same effect. </p>
 <p> Ordinary array parameters may also be explicitly declared with: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>typeset -a</code> <i>name</i>
 </pre>
 </dd></dl>
 <p> Associative arrays <i>must</i> be declared before assignment, by using: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>typeset -A</code> <i>name</i>
 </pre>
 </dd></dl>
 <p> When <i>name</i> refers to an associative array, the list in an assignment is interpreted as alternating keys and values: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>set -A</code> <i>name</i> <i>key</i> <i>value</i> ...
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>name</i><code>=(</code><i>key</i> <i>value</i> ...<code>)</code>
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>name</i><code>=(</code><code>[</code><i>key</i><code>]=</code><i>value</i> ...<code>)</code>
 </pre>
@@ -129,15 +116,13 @@ description: "zshparam – zsh parameters"
 <p> Note that only one of the two syntaxes above may be used in any given assignment; the forms may not be mixed. This is unlike the case of numerically indexed arrays. </p>
 <p> Every <i>key</i> must have a <i>value</i> in this case. Note that this assigns to the entire array, deleting any elements that do not appear in the list. The append syntax may also be used with an associative array: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>name</i><code>+=(</code><i>key</i> <i>value</i> ...<code>)</code>
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>name</i><code>+=(</code><code>[</code><i>key</i><code>]=</code><i>value</i> ...<code>)</code>
 </pre>
@@ -145,15 +130,13 @@ description: "zshparam – zsh parameters"
 <p> This adds a new key/value pair if the key is not already present, and replaces the value for the existing key if it is. In the second form it is also possible to use <code>[</code><i>key</i><code>]+=</code><i>value</i> to append to the existing value at that key. Expansion is performed identically to the corresponding forms for normal arrays, as described above. </p>
 <p> To create an empty array (including associative arrays), use one of: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>set -A</code> <i>name</i>
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>name</i><code>=()</code>
 </pre>
@@ -164,11 +147,10 @@ description: "zshparam – zsh parameters"
 <p> If the <code>KSH_ARRAYS</code> option is not set, then by default accesses to an array element with a subscript that evaluates to zero return an empty string, while an attempt to write such an element is treated as an error. For backward compatibility the <code>KSH_ZERO_SUBSCRIPT</code> option can be set to cause subscript values 0 and 1 to be equivalent; see the description of the option in <i><a href="/docs/linux/man/1-zshoptions/">zshoptions</a></i>(1). </p>
 <p> The same subscripting syntax is used for associative arrays, except that no arithmetic expansion is applied to <i>exp</i>. However, the parsing rules for arithmetic expressions still apply, which affects the way that certain special characters must be protected from interpretation. See <i>Subscript Parsing</i> below for details. </p>
 <p> A subscript of the form `<code>[*]</code>&#8216; or `<code>[@]</code>&#8216; evaluates to all elements of an array; there is no difference between the two except when they appear within double quotes. `<code>&quot;$foo[*]&quot;</code>&#8216; evaluates to `<code>&quot;$foo[1] $foo[2] </code>&#8230;<code>&quot;</code>&#8216;, whereas `<code>&quot;$foo[@]&quot;</code>&#8216; evaluates to `<code>&quot;$foo[1]&quot; &quot;$foo[2]&quot; </code>&#8230;&#8217;. For associative arrays, `<code>[*]</code>&#8216; or `<code>[@]</code>&#8216; evaluate to all the values, in no particular order. Note that this does not substitute the keys; see the documentation for the `<code>k</code>&#8216; flag under <i>Parameter Expansion Flags</i> in <i><a href="/docs/linux/man/1-zshexpn/">zshexpn</a></i>(1) for complete details. When an array parameter is referenced as `<code>$</code><i>name</i>&#8216; (with no subscript) it evaluates to `<code>$</code><i>name</i><code>[*]</code>&#8216;, unless the <code>KSH_ARRAYS</code> option is set in which case it evaluates to `<code>${</code><i>name</i><code>[0]}</code>&#8216; (for an associative array, this means the value of the key `<code>0</code>&#8216;, which may not exist even if there are values for other keys). </p>
-<p> A subscript of the form `<code>[</code><i>exp1</i><code>,</code><i>exp2</i><code>]</code>&#8216; selects all elements in the range <i>exp1</i> to <i>exp2</i>, inclusive. (Associative arrays are unordered, and so do not support ranges.) If one of the subscripts evaluates to a negative number, say <code>&#8211;</code><i>n</i>, then the <i>n</i>th element from the end of the array is used. Thus `<code>$foo[-3]</code>&#8216; is the third element from the end of the array <code>foo</code>, and `<code>$foo[1,-1]</code>&#8216; is the same as `<code>$foo[*]</code>&#8216;. </p>
+<p> A subscript of the form `<code>[</code><i>exp1</i><code>,</code><i>exp2</i><code>]</code>&#8216; selects all elements in the range <i>exp1</i> to <i>exp2</i>, inclusive. (Associative arrays are unordered, and so do not support ranges.) If one of the subscripts evaluates to a negative number, say <code>--</code><i>n</i>, then the <i>n</i>th element from the end of the array is used. Thus `<code>$foo[-3]</code>&#8216; is the third element from the end of the array <code>foo</code>, and `<code>$foo[1,-1]</code>&#8216; is the same as `<code>$foo[*]</code>&#8216;. </p>
 <p> Subscripting may also be performed on non-array values, in which case the subscripts specify a substring to be extracted. For example, if <code>FOO</code> is set to `<code>foobar</code>&#8216;, then `<code>echo $FOO[2,5]</code>&#8216; prints `<code>ooba</code>&#8216;. Note that some forms of subscripting described below perform pattern matching, and in that case the substring extends from the start of the match of the first subscript to the end of the match of the second subscript. For example, </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 string = "abcdefghijklm" print $
 {string[(r)d?,(r)h?]
@@ -180,8 +162,7 @@ string = "abcdefghijklm" print $
 <h3>Array Element Assignment</h3>
 <p> A subscript may be used on the left side of an assignment like so: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>name</i><code>[</code><i>exp</i><code>]=</code><i>value</i>
 </pre>
@@ -189,8 +170,7 @@ string = "abcdefghijklm" print $
 <p> In this form of assignment the element or range specified by <i>exp</i> is replaced by the expression on the right side. An array (but not an associative array) may be created by assignment to a range or element. Arrays do not nest, so assigning a parenthesized list of values to an element or range changes the number of elements in the array, shifting the other elements to accommodate the new values. (This is not supported for associative arrays.) </p>
 <p> This syntax also works as an argument to the <code>typeset</code> command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>typeset</code> <code>&quot;</code><i>name</i><code>[</code><i>exp</i><code>]&quot;=</code><i>value</i>
 </pre>
@@ -198,8 +178,7 @@ string = "abcdefghijklm" print $
 <p> The <i>value</i> may <i>not</i> be a parenthesized list in this case; only single-element assignments may be made with <code>typeset</code>. Note that quotes are necessary in this case to prevent the brackets from being interpreted as filename generation operators. The <code>noglob</code> precommand modifier could be used instead. </p>
 <p> To delete an element of an ordinary array, assign `<code>()</code>&#8216; to that element. To delete an element of an associative array, use the <code>unset</code> command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>unset</code> <code>&quot;</code><i>name</i><code>[</code><i>exp</i><code>]&quot;</code>
 </pre>
@@ -209,8 +188,7 @@ string = "abcdefghijklm" print $
 <p> The flags <code>s</code>, <code>n</code> and <code>b</code> take an argument; the delimiter is shown below as `<code>:</code>&#8216;, but any character, or the matching pairs `<code>(</code>&#8230;<code>)</code>&#8216;, `<code>{</code>&#8230;<code>}</code>&#8216;, `<code>[</code>&#8230;<code>]</code>&#8216;, or `<code>&lt;</code>&#8230;<code>&gt;</code>&#8216;, may be used, but note that `<code>&lt;</code>&#8230;<code>&gt;</code>&#8216; can only be used if the subscript is inside a double quoted expression or a parameter substitution enclosed in braces as otherwise the expression is interpreted as a redirection. </p>
 <p> The flags currently understood are: </p>
 <dl>
-<dt>
-</dt><dd> <code>w</code> If the parameter subscripted is a scalar then this flag makes subscripting work on words instead of characters. The default word separator is whitespace. When combined with the <code>i</code> or <code>I</code> flag, the effect is to produce the index of the first character of the first/last word which matches the given pattern; note that a failed match in this case always yields 0.</dd>
+<dd> <code>w</code> If the parameter subscripted is a scalar then this flag makes subscripting work on words instead of characters. The default word separator is whitespace. When combined with the <code>i</code> or <code>I</code> flag, the effect is to produce the index of the first character of the first/last word which matches the given pattern; note that a failed match in this case always yields 0.</dd>
 <dt><code>s:</code><i>string</i><code>:</code></dt>
 <dd> This gives the <i>string</i> that separates words (for use with the <code>w</code> flag). The delimiter character <code>:</code> is arbitrary; see above.</dd>
 <dt><code>p</code></dt>
@@ -221,24 +199,20 @@ string = "abcdefghijklm" print $
 <dt><code>r</code></dt>
 <dd> Reverse subscripting: if this flag is given, the <i>exp</i> is taken as a pattern and the result is the first matching array element, substring or word (if the parameter is an array, if it is a scalar, or if it is a scalar and the `<code>w</code>&#8216; flag is given, respectively). The subscript used is the number of the matching element, so that pairs of subscripts such as `<code>$foo[(r)??,3]</code>&#8216; and `<code>$foo[(r)??,(r)f*]</code>&#8216; are possible if the parameter is not an associative array. If the parameter is an associative array, only the value part of each pair is compared to the pattern, and the result is that value.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If a search through an ordinary array failed, the search sets the subscript to one past the end of the array, and hence <code>${array[(r)</code><i>pattern</i><code>]}</code> will substitute the empty string. Thus the success of a search can be tested by using the <code>(i)</code> flag, for example (assuming the option <code>KSH_ARRAYS</code> is not in effect): </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 [[${array[(i)pattern]} &#8211; le ${#array}]]
 </dd></dl>
 <p> If <code>KSH_ARRAYS</code> is in effect, the <code>-le</code> should be replaced by <code>-lt</code>.</dl>
 <dt><code>R</code></dt>
 <dd> Like `<code>r</code>&#8216;, but gives the last match. For associative arrays, gives all possible matches. May be used for assigning to ordinary array elements, but not for assigning to associative arrays. On failure, for normal arrays this has the effect of returning the element corresponding to subscript 0; this is empty unless one of the options <code>KSH_ARRAYS</code> or <code>KSH_ZERO_SUBSCRIPT</code> is in effect.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that in subscripts with both `<code>r</code>&#8216; and `<code>R</code>&#8216; pattern characters are active even if they were substituted for a parameter (regardless of the setting of <code>GLOB_SUBST</code> which controls this feature in normal pattern matching). The flag `<code>e</code>&#8216; can be added to inhibit pattern matching. As this flag does not inhibit other forms of substitution, care is still required; using a parameter to hold the key has the desired effect: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 key2 = &#8216;original key&#8217; print $<br/>
 {<br/>
     array[(Re)$key2]<br/>
@@ -260,8 +234,7 @@ key2 = &#8216;original key&#8217; print $<br/>
 <dt><code>e</code></dt>
 <dd> This flag causes any pattern matching that would be performed on the subscript to use plain string matching instead. Hence `<code>${array[(re)*]}</code>&#8216; matches only the array element whose value is <code>*</code>. Note that other forms of substitution such as parameter substitution are not inhibited.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This flag can also be used to force <code>*</code> or <code>@</code> to be interpreted as a single key rather than as a reference to all values. It may be used for either purpose on the left side of an assignment.</dd></dl>
 </dl>
 <p> See <i>Parameter Expansion Flags</i> (<i><a href="/docs/linux/man/1-zshexpn/">zshexpn</a></i>(1)) for additional ways to manipulate the results of array subscripting. </p>
@@ -269,8 +242,7 @@ key2 = &#8216;original key&#8217; print $<br/>
 <p> This discussion applies mainly to associative array key strings and to patterns used for reverse subscripting (the `<code>r</code>&#8216;, `<code>R</code>&#8216;, `<code>i</code>&#8216;, etc. flags), but it may also affect parameter substitutions that appear as part of an arithmetic expression in an ordinary subscript. </p>
 <p> To avoid subscript parsing limitations in assignments to associative array elements, use the append syntax: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>aa+=('key with &quot;*strange*&quot; characters' 'value string')</code>
 </pre>
@@ -281,8 +253,7 @@ key2 = &#8216;original key&#8217; print $<br/>
 <p> The second difference is that a double-quote (`<code>&quot;</code>&#8216;) may appear as part of a subscript expression without being preceded by a backslash, and therefore that the two characters `<code>\&quot;</code>&#8216; remain as two characters in the subscript (in true double-quoting, `<code>\&quot;</code>&#8216; becomes `<code>&quot;</code>&#8216;). However, because of the standard shell quoting rules, any double-quotes that appear must occur in balanced pairs unless preceded by a backslash. This makes it more difficult to write a subscript expression that contains an odd number of double-quote characters, but the reason for this difference is so that when a subscript expression appears inside true double-quotes, one can still write `<code>\&quot;</code>&#8216; (rather than `<code>\\&quot;</code>&#8216;) for `<code>&quot;</code>&#8216;. </p>
 <p> To use an odd number of double quotes as a key in an assignment, use the <code>typeset</code> builtin and an enclosing pair of double quotes; to refer to the value of that key, again use double quotes: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 typeset &#8211; A aa<br/>
               typeset &#8220;aa[one\&#8221;two\&#8221;three\&#8221;quotes]&#8221; = QQQ<br/>
     print &#8220;$aa[one\&#8221;two\&#8221;three\&#8221;quotes]&#8221;
@@ -290,8 +261,7 @@ typeset &#8211; A aa<br/>
 <p> It is important to note that the quoting rules do not change when a parameter expansion with a subscript is nested inside another subscript expression. That is, it is not necessary to use additional backslashes within the inner subscript expression; they are removed only once, from the innermost subscript outwards. Parameters are also expanded from the innermost subscript first, as each expansion is encountered left to right in the outer expression. </p>
 <p> A further complication arises from a way in which subscript parsing is <i>not</i> different from double quote parsing. As in true double-quoting, the sequences `<code>\*</code>&#8216;, and `<code>\@</code>&#8216; remain as two characters when they appear in a subscript expression. To use a literal `<code>*</code>&#8216; or `<code>@</code>&#8216; as an associative array key, the `<code>e</code>&#8216; flag must be used: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 typeset &#8211; A aa<br/>
               aa[(e) * ] = star<br/>
     print $aa[(e) * ]
@@ -309,8 +279,7 @@ typeset &#8211; A aa<br/>
 <p> Local parameters disappear when their scope ends. <code>unset</code> can be used to delete a parameter while it is still in scope; any outer parameter of the same name remains hidden. </p>
 <p> Special parameters may also be made local; they retain their special attributes unless either the existing or the newly-created parameter has the <code>-h</code> (hide) attribute. This may have unexpected effects: there is no default value, so if there is no assignment at the point the variable is made local, it will be set to an empty value (or zero in the case of integers). The following: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>typeset PATH=/new/directory:$PATH</code>
 </pre>
@@ -321,15 +290,14 @@ typeset &#8211; A aa<br/>
 <p> In the parameter lists that follow, the mark `&lt;S&gt;&#8217; indicates that the parameter is special. `&lt;Z&gt;&#8217; indicates that the parameter does not exist when the shell initializes in <code>sh</code> or <code>ksh</code> emulation mode. </p>
 <p> The following parameters are automatically set by the shell: </p>
 <dl>
-<dt>
-</dt><dd> <code>!</code> &lt;S&gt; The process ID of the last command started in the background with <code>&amp;</code>, put into the background with the <code>bg</code> builtin, or spawned with <code>coproc</code>.</dd>
+<dd> <code>!</code> &lt;S&gt; The process ID of the last command started in the background with <code>&amp;</code>, put into the background with the <code>bg</code> builtin, or spawned with <code>coproc</code>.</dd>
 <dt><code>#</code> &lt;S&gt;</dt>
-<dd> The number of positional parameters in decimal. Note that some confusion may occur with the syntax <code>$#</code><i>param</i> which substitutes the length of <i>param</i>. Use <code>${#}</code> to resolve ambiguities. In particular, the sequence `<code>$#-</code><i>&#8230;</i>&#8216; in an arithmetic expression is interpreted as the length of the parameter <code>&#8211;</code>, q.v.</dd>
+<dd> The number of positional parameters in decimal. Note that some confusion may occur with the syntax <code>$#</code><i>param</i> which substitutes the length of <i>param</i>. Use <code>${#}</code> to resolve ambiguities. In particular, the sequence `<code>$#-</code><i>&#8230;</i>&#8216; in an arithmetic expression is interpreted as the length of the parameter <code>--</code>, q.v.</dd>
 <dt><code>ARGC</code> &lt;S&gt; &lt;Z&gt;</dt>
 <dd> Same as <code>#</code>.</dd>
 <dt><code>$</code> &lt;S&gt;</dt>
 <dd> The process ID of this shell. Note that this indicates the original shell started by invoking <code>zsh</code>; all processes forked from the shells without executing a new program, such as subshells started by <code>(</code><i>&#8230;</i><code>)</code>, substitute the same value.</dd>
-<dt><code>&#8211;</code> &lt;S&gt;</dt>
+<dt><code>--</code> &lt;S&gt;</dt>
 <dd> Flags supplied to the shell on invocation or by the <code>set</code> or <code>setopt</code> commands.</dd>
 <dt><code>*</code> &lt;S&gt;</dt>
 <dd> An array containing the positional parameters.</dd>
@@ -352,14 +320,12 @@ typeset &#8211; A aa<br/>
 <dt><code>EGID</code> &lt;S&gt;</dt>
 <dd> The effective group ID of the shell process. If you have sufficient privileges, you may change the effective group ID of the shell process by assigning to this parameter. Also (assuming sufficient privileges), you may start a single command with a different effective group ID by `<code>(EGID=</code><i>gid</i><code>; command)</code>&#8216;</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If this is made local, it is not implicitly set to 0, but may be explicitly set locally.</dd></dl>
 <dt><code>EUID</code> &lt;S&gt;</dt>
 <dd> The effective user ID of the shell process. If you have sufficient privileges, you may change the effective user ID of the shell process by assigning to this parameter. Also (assuming sufficient privileges), you may start a single command with a different effective user ID by `<code>(EUID=</code><i>uid</i><code>; command)</code>&#8216;</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If this is made local, it is not implicitly set to 0, but may be explicitly set locally.</dd></dl>
 <dt><code>ERRNO</code> &lt;S&gt;</dt>
 <dd> The value of errno (see <i><a href="/docs/linux/man/3-errno/">errno</a></i>(3)) as set by the most recently failed system call. This value is system dependent and is intended for debugging purposes. It is also useful with the <code>zsh/system</code> module which allows the number to be turned into a name or message.</dd>
@@ -368,8 +334,7 @@ typeset &#8211; A aa<br/>
 <dt><code>GID</code> &lt;S&gt;</dt>
 <dd> The real group ID of the shell process. If you have sufficient privileges, you may change the group ID of the shell process by assigning to this parameter. Also (assuming sufficient privileges), you may start a single command under a different group ID by `<code>(GID=</code><i>gid</i><code>; command)</code>&#8216;</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If this is made local, it is not implicitly set to 0, but may be explicitly set locally.</dd></dl>
 <dt><code>HISTCMD</code></dt>
 <dd> The current history event number in an interactive shell, in other words the event number for the command that caused <code>$HISTCMD</code> to be read. If the current history event modifies the history, <code>HISTCMD</code> changes to the new maximum history event number.</dd>
@@ -396,14 +361,12 @@ typeset &#8211; A aa<br/>
 <dt><code>RANDOM</code> &lt;S&gt;</dt>
 <dd> A pseudo-random integer from 0 to 32767, newly generated each time this parameter is referenced. The random number generator can be seeded by assigning a numeric value to <code>RANDOM</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The values of <code>RANDOM</code> form an intentionally-repeatable pseudo-random sequence; subshells that reference <code>RANDOM</code> will result in identical pseudo-random values unless the value of <code>RANDOM</code> is referenced or seeded in the parent shell in between subshell invocations.</dd></dl>
 <dt><code>SECONDS</code> &lt;S&gt;</dt>
 <dd> The number of seconds since shell invocation. If this parameter is assigned a value, then the value returned upon reference will be the value that was assigned plus the number of seconds since the assignment.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Unlike other special parameters, the type of the <code>SECONDS</code> parameter can be changed using the <code>typeset</code> command. Only integer and one of the floating point types are allowed. For example, `<code>typeset -F SECONDS</code>&#8216; causes the value to be reported as a floating point number. The value is available to microsecond accuracy, although the shell may show more or fewer digits depending on the use of <code>typeset</code>. See the documentation for the builtin <code>typeset</code> in <i><a href="/docs/linux/man/1-zshbuiltins/">zshbuiltins</a></i>(1) for more details.</dd></dl>
 <dt><code>SHLVL</code> &lt;S&gt;</dt>
 <dd> Incremented by one each time a new shell is started.</dd>
@@ -414,8 +377,7 @@ typeset &#8211; A aa<br/>
 <dt><code>TRY_BLOCK_INTERRUPT</code> &lt;S&gt;</dt>
 <dd> This variable works in a similar way to <code>TRY_BLOCK_ERROR</code>, but represents the status of an interrupt from the signal SIGINT, which typically comes from the keyboard when the user types <code>^C</code>. If set to 0, any such interrupt will be reset; otherwise, the interrupt is propagated after the <code>always</code> block.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that it is possible that an interrupt arrives during the execution of the <code>always</code> block; this interrupt is also propagated.</dd></dl>
 <dt><code>TTY</code></dt>
 <dd> The name of the tty associated with the shell, if any.</dd>
@@ -424,8 +386,7 @@ typeset &#8211; A aa<br/>
 <dt><code>UID</code> &lt;S&gt;</dt>
 <dd> The real user ID of the shell process. If you have sufficient privileges, you may change the user ID of the shell by assigning to this parameter. Also (assuming sufficient privileges), you may start a single command under a different user ID by `<code>(UID=</code><i>uid</i><code>; command)</code>&#8216;</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If this is made local, it is not implicitly set to 0, but may be explicitly set locally.</dd></dl>
 <dt><code>USERNAME</code> &lt;S&gt;</dt>
 <dd> The username corresponding to the real user ID of the shell process. If you have sufficient privileges, you may change the username (and also the user ID and group ID) of the shell by assigning to this parameter. Also (assuming sufficient privileges), you may start a single command under a different username (and user ID and group ID) by `<code>(USERNAME=</code><i>username</i><code>; command)</code>&#8216;</dd>
@@ -434,13 +395,11 @@ typeset &#8211; A aa<br/>
 <dt><code>zsh_eval_context</code> &lt;S&gt; &lt;Z&gt; (<code>ZSH_EVAL_CONTEXT</code> &lt;S&gt;)</dt>
 <dd> An array (colon-separated list) indicating the context of shell code that is being run. Each time a piece of shell code that is stored within the shell is executed a string is temporarily appended to the array to indicate the type of operation that is being performed. Read in order the array gives an indication of the stack of operations being performed with the most immediate context last.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that the variable does not give information on syntactic context such as pipelines or subshells. Use <code>$ZSH_SUBSHELL</code> to detect subshells. </p>
 <p> The context is one of the following:</p>
 </dd><dl>
-<dt>
-</dt><dd> <code>cmdarg</code> Code specified by the <code>-c</code> option to the command line that invoked the shell.</dd>
+<dd> <code>cmdarg</code> Code specified by the <code>-c</code> option to the command line that invoked the shell.</dd>
 <dt><code>cmdsubst</code></dt>
 <dd> Command substitution using the <code>`</code><i>&#8230;</i><code>`</code> or <code>$(</code><i>&#8230;</i><code>)</code> construct.</dd>
 <dt><code>equalsubst</code></dt>
@@ -491,7 +450,7 @@ typeset &#8211; A aa<br/>
 <dt><code>ZSH_NAME</code></dt>
 <dd> Expands to the basename of the command used to invoke this instance of zsh.</dd>
 <dt><code>ZSH_PATCHLEVEL</code></dt>
-<dd> The output of `<code>git describe &#8211;tags &#8211;long</code>&#8216; for the zsh repository used to build the shell. This is most useful in order to keep track of versions of the shell during development between releases; hence most users should not use it and should instead rely on <code>$ZSH_VERSION</code>.</dd>
+<dd> The output of `<code>git describe --tags --long</code>&#8216; for the zsh repository used to build the shell. This is most useful in order to keep track of versions of the shell during development between releases; hence most users should not use it and should instead rely on <code>$ZSH_VERSION</code>.</dd>
 <dt><code>zsh_scheduled_events</code></dt>
 <dd> See the section `The zsh/sched Module&#8217; in <i><a href="/docs/linux/man/1-zshmodules/">zshmodules</a></i>(1).</dd>
 <dt><code>ZSH_SCRIPT</code></dt>
@@ -504,13 +463,11 @@ typeset &#8211; A aa<br/>
 <p> The following parameters are used by the shell. Again, `&lt;S&gt;&#8217; indicates that the parameter is special and `&lt;Z&gt;&#8217; indicates that the parameter does not exist when the shell initializes in <code>sh</code> or <code>ksh</code> emulation mode. </p>
 <p> In cases where there are two parameters with an upper- and lowercase form of the same name, such as <code>path</code> and <code>PATH</code>, the lowercase form is an array and the uppercase form is a scalar with the elements of the array joined together by colons. These are similar to tied parameters created via `<code>typeset -T</code>&#8216;. The normal use for the colon-separated form is for exporting to the environment, while the array form is easier to manipulate within the shell. Note that unsetting either of the pair will unset the other; they retain their special properties when recreated, and recreating one of the pair will recreate the other. </p>
 <dl>
-<dt>
-</dt><dd> <code>ARGV0</code> If exported, its value is used as the <code>argv[0]</code> of external commands. Usually used in constructs like `<code>ARGV0=emacs nethack</code>&#8216;.</dd>
+<dd> <code>ARGV0</code> If exported, its value is used as the <code>argv[0]</code> of external commands. Usually used in constructs like `<code>ARGV0=emacs nethack</code>&#8216;.</dd>
 <dt><code>BAUD</code></dt>
 <dd> The rate in bits per second at which data reaches the terminal. The line editor will use this value in order to compensate for a slow terminal by delaying updates to the display until necessary. If the parameter is unset or the value is zero the compensation mechanism is turned off. The parameter is not set by default.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This parameter may be profitably set in some circumstances, e.g. for slow modems dialing into a communications server, or on a slow wide area network. It should be set to the baud rate of the slowest part of the link for best performance.</dd></dl>
 <dt><code>cdpath</code> &lt;S&gt; &lt;Z&gt; (<code>CDPATH</code> &lt;S&gt;)</dt>
 <dd> An array (colon-separated list) of directories specifying the search path for the <code>cd</code> command.</dd>
@@ -533,8 +490,7 @@ typeset &#8211; A aa<br/>
 <dt><code>histchars</code> &lt;S&gt;</dt>
 <dd> Three characters used by the shell&#8217;s history and lexical analysis mechanism. The first character signals the start of a history expansion (default `<code>!</code>&#8216;). The second character signals the start of a quick history substitution (default `<code>^</code>&#8216;). The third character is the comment character (default `<code>#</code>&#8216;).</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The characters must be in the ASCII character set; any attempt to set <code>histchars</code> to characters with a locale-dependent meaning will be rejected with an error message.</dd></dl>
 <dt><code>HISTCHARS</code> &lt;S&gt; &lt;Z&gt;</dt>
 <dd> Same as <code>histchars</code>. (Deprecated.)</dd>
@@ -543,13 +499,11 @@ typeset &#8211; A aa<br/>
 <dt><code>HISTORY_IGNORE</code></dt>
 <dd> If set, is treated as a pattern at the time history files are written. Any potential history entry that matches the pattern is skipped. For example, if the value is `<code>fc *</code>&#8216; then commands that invoke the interactive history editor are never written to the history file.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that <code>HISTORY_IGNORE</code> defines a single pattern: to specify alternatives use the `<code>(</code><i>first</i><code>|</code><i>second</i><code>|</code><i>&#8230;</i><code>)</code>&#8216; syntax. </p>
 <p> Compare the <code>HIST_NO_STORE</code> option or the <code>zshaddhistory</code> hook, either of which would prevent such commands from being added to the interactive history at all. If you wish to use <code>HISTORY_IGNORE</code> to stop history being added in the first place, you can define the following hook: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 zshaddhistory()
 {
@@ -563,22 +517,19 @@ zshaddhistory()
 <dt><code>HISTSIZE</code> &lt;S&gt;</dt>
 <dd> The maximum number of events stored in the internal history list. If you use the <code>HIST_EXPIRE_DUPS_FIRST</code> option, setting this value larger than the <code>SAVEHIST</code> size will give you the difference as a cushion for saving duplicated history events.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If this is made local, it is not implicitly set to 0, but may be explicitly set locally.</dd></dl>
 <dt><code>HOME</code> &lt;S&gt;</dt>
 <dd> The default argument for the <code>cd</code> command. This is not set automatically by the shell in <code>sh</code>, <code>ksh</code> or <code>csh</code> emulation, but it is typically present in the environment anyway, and if it becomes set it has its usual special behaviour.</dd>
 <dt><code>IFS</code> &lt;S&gt;</dt>
 <dd> Internal field separators (by default space, tab, newline and NUL), that are used to separate words which result from command or parameter expansion and words read by the <code>read</code> builtin. Any characters from the set space, tab and newline that appear in the IFS are called <i>IFS white space</i>. One or more IFS white space characters or one non-IFS white space character together with any adjacent IFS white space character delimit a field. If an IFS white space character appears twice consecutively in the IFS, this character is treated as if it were not an IFS white space character.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the parameter is unset, the default is used. Note this has a different effect from setting the parameter to an empty string.</dd></dl>
 <dt><code>KEYBOARD_HACK</code></dt>
 <dd> This variable defines a character to be removed from the end of the command line before interpreting it (interactive shells only). It is intended to fix the problem with keys placed annoyingly close to return and replaces the <code>SUNKEYBOARDHACK</code> option which did this for backquotes only. Should the chosen character be one of singlequote, doublequote or backquote, there must also be an odd number of them on the command line for the last one to be removed.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For backward compatibility, if the <code>SUNKEYBOARDHACK</code> option is explicitly set, the value of <code>KEYBOARD_HACK</code> reverts to backquote. If the option is explicitly unset, this variable is set to empty.</dd></dl>
 <dt><code>KEYTIMEOUT</code></dt>
 <dd> The time the shell waits, in hundredths of seconds, for another key to be pressed when reading bound multi-character sequences.</dd>
@@ -610,23 +561,16 @@ zshaddhistory()
 <dd> An array (colon-separated list) of filenames to check for new mail. Each filename can be followed by a `<code>?</code>&#8216; and a message that will be printed. The message will undergo parameter expansion, command substitution and arithmetic expansion with the variable <code>$_</code> defined as the name of the file that has changed. The default message is `<code>You have new mail</code>&#8216;. If an element is a directory instead of a file the shell will recursively check every file in every subdirectory of the element.</dd>
 <dt><code>manpath</code> &lt;S&gt; &lt;Z&gt; (<code>MANPATH</code> &lt;S&gt; &lt;Z&gt;)</dt>
 <dd> An array (colon-separated list) whose value is not used by the shell. The <code>manpath</code> array can be useful, however, since setting it also sets <code>MANPATH</code>, and vice versa.</dd>
-<dt>
-</dt><dd> <code>match</code></dd>
-<dt>
-</dt><dd> <code>mbegin</code></dd>
-<dt>
-</dt><dd> <code>mend</code> Arrays set by the shell when the <code>b</code> globbing flag is used in pattern matches. See the subsection <i>Globbing flags</i> in the documentation for <i>Filename Generation</i> in <i><a href="/docs/linux/man/1-zshexpn/">zshexpn</a></i>(1).</dd>
-<dt>
-</dt><dd> <code>MATCH</code></dd>
-<dt>
-</dt><dd> <code>MBEGIN</code></dd>
-<dt>
-</dt><dd> <code>MEND</code> Set by the shell when the <code>m</code> globbing flag is used in pattern matches. See the subsection <i>Globbing flags</i> in the documentation for <i>Filename Generation</i> in <i><a href="/docs/linux/man/1-zshexpn/">zshexpn</a></i>(1).</dd>
+<dd> <code>match</code></dd>
+<dd> <code>mbegin</code></dd>
+<dd> <code>mend</code> Arrays set by the shell when the <code>b</code> globbing flag is used in pattern matches. See the subsection <i>Globbing flags</i> in the documentation for <i>Filename Generation</i> in <i><a href="/docs/linux/man/1-zshexpn/">zshexpn</a></i>(1).</dd>
+<dd> <code>MATCH</code></dd>
+<dd> <code>MBEGIN</code></dd>
+<dd> <code>MEND</code> Set by the shell when the <code>m</code> globbing flag is used in pattern matches. See the subsection <i>Globbing flags</i> in the documentation for <i>Filename Generation</i> in <i><a href="/docs/linux/man/1-zshexpn/">zshexpn</a></i>(1).</dd>
 <dt><code>module_path</code> &lt;S&gt; &lt;Z&gt; (<code>MODULE_PATH</code> &lt;S&gt;)</dt>
 <dd> An array (colon-separated list) of directories that <code>zmodload</code> searches for dynamically loadable modules. This is initialized to a standard pathname, usually `<code>/usr/local/lib/zsh/$ZSH_VERSION</code>&#8216;. (The `<code>/usr/local/lib</code>&#8216; part varies from installation to installation.) For security reasons, any value set in the environment when the shell is started will be ignored.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> These parameters only exist if the installation supports dynamic module loading.</dd></dl>
 <dt><code>NULLCMD</code> &lt;S&gt;</dt>
 <dd> The command name to assume if a redirection is specified with no command. Defaults to <code>cat</code>. For <code>sh</code>/<code>ksh</code> behavior, change this to <code>:</code>. For <code>csh</code>-like behavior, unset this parameter; the shell will print an error message if null commands are entered.</dd>
@@ -634,14 +578,10 @@ zshaddhistory()
 <dd> An array (colon-separated list) of directories to search for commands. When this parameter is set, each directory is scanned and all files found are put in a hash table.</dd>
 <dt><code>POSTEDIT</code> &lt;S&gt;</dt>
 <dd> This string is output whenever the line editor exits. It usually contains termcap strings to reset the terminal.</dd>
-<dt>
-</dt><dd> <code>PROMPT</code> &lt;S&gt; &lt;Z&gt;</dd>
-<dt>
-</dt><dd> <code>PROMPT2</code> &lt;S&gt; &lt;Z&gt;</dd>
-<dt>
-</dt><dd> <code>PROMPT3</code> &lt;S&gt; &lt;Z&gt;</dd>
-<dt>
-</dt><dd> <code>PROMPT4</code> &lt;S&gt; &lt;Z&gt; Same as <code>PS1</code>, <code>PS2</code>, <code>PS3</code> and <code>PS4</code>, respectively.</dd>
+<dd> <code>PROMPT</code> &lt;S&gt; &lt;Z&gt;</dd>
+<dd> <code>PROMPT2</code> &lt;S&gt; &lt;Z&gt;</dd>
+<dd> <code>PROMPT3</code> &lt;S&gt; &lt;Z&gt;</dd>
+<dd> <code>PROMPT4</code> &lt;S&gt; &lt;Z&gt; Same as <code>PS1</code>, <code>PS2</code>, <code>PS3</code> and <code>PS4</code>, respectively.</dd>
 <dt><code>prompt</code> &lt;S&gt; &lt;Z&gt;</dt>
 <dd> Same as <code>PS1</code>.</dd>
 <dt><code>PROMPT_EOL_MARK</code></dt>
@@ -666,25 +606,19 @@ zshaddhistory()
 <dd> This parameter is reserved by convention to pass string values between shell scripts and shell builtins in situations where a function call or redirection are impossible or undesirable. The <code>read</code> builtin and the <code>select</code> complex command may set <code>REPLY</code>, and filename generation both sets and examines its value when evaluating certain expressions. Some modules also employ <code>REPLY</code> for similar purposes.</dd>
 <dt><code>reply</code></dt>
 <dd> As <code>REPLY</code>, but for array values rather than strings.</dd>
-<dt>
-</dt><dd> <code>RPROMPT</code> &lt;S&gt;</dd>
-<dt>
-</dt><dd> <code>RPS1</code> &lt;S&gt; This prompt is displayed on the right-hand side of the screen when the primary prompt is being displayed on the left. This does not work if the <code>SINGLE_LINE_ZLE</code> option is set. It is expanded in the same way as <code>PS1</code>.</dd>
-<dt>
-</dt><dd> <code>RPROMPT2</code> &lt;S&gt;</dd>
-<dt>
-</dt><dd> <code>RPS2</code> &lt;S&gt; This prompt is displayed on the right-hand side of the screen when the secondary prompt is being displayed on the left. This does not work if the <code>SINGLE_LINE_ZLE</code> option is set. It is expanded in the same way as <code>PS2</code>.</dd>
+<dd> <code>RPROMPT</code> &lt;S&gt;</dd>
+<dd> <code>RPS1</code> &lt;S&gt; This prompt is displayed on the right-hand side of the screen when the primary prompt is being displayed on the left. This does not work if the <code>SINGLE_LINE_ZLE</code> option is set. It is expanded in the same way as <code>PS1</code>.</dd>
+<dd> <code>RPROMPT2</code> &lt;S&gt;</dd>
+<dd> <code>RPS2</code> &lt;S&gt; This prompt is displayed on the right-hand side of the screen when the secondary prompt is being displayed on the left. This does not work if the <code>SINGLE_LINE_ZLE</code> option is set. It is expanded in the same way as <code>PS2</code>.</dd>
 <dt><code>SAVEHIST</code></dt>
 <dd> The maximum number of history events to save in the history file.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If this is made local, it is not implicitly set to 0, but may be explicitly set locally.</dd></dl>
 <dt><code>SPROMPT</code> &lt;S&gt;</dt>
 <dd> The prompt used for spelling correction. The sequence `<code>%R</code>&#8216; expands to the string which presumably needs spelling correction, and `<code>%r</code>&#8216; expands to the proposed correction. All other prompt escapes are also allowed.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The actions available at the prompt are <code>[nyae]</code>:</p>
 </dd><dl>
 <dt><code>n</code> (`no&#8217;) (default)</dt>
@@ -758,14 +692,12 @@ zshaddhistory()
 <dt><code>watch</code> &lt;S&gt; &lt;Z&gt; (<code>WATCH</code> &lt;S&gt;)</dt>
 <dd> An array (colon-separated list) of login/logout events to report.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If it contains the single word `<code>all</code>&#8216;, then all login/logout events are reported. If it contains the single word `<code>notme</code>&#8216;, then all events are reported as with `<code>all</code>&#8216; except <code>$USERNAME</code>. </p>
 <p> An entry in this list may consist of a username, an `<code>@</code>&#8216; followed by a remote hostname, and a `<code>%</code>&#8216; followed by a line (tty). Any of these may be a pattern (be sure to quote this during the assignment to <code>watch</code> so that it does not immediately perform file generation); the setting of the <code>EXTENDED_GLOB</code> option is respected. Any or all of these components may be present in an entry; if a login/logout event matches all of them, it is reported. </p>
 <p> For example, with the <code>EXTENDED_GLOB</code> option set, the following: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>watch=('^(pws|barts)')</code>
 </pre>
@@ -775,8 +707,7 @@ zshaddhistory()
 <dd> The format of login/logout reports if the <code>watch</code> parameter is set. Default is `<code>%n has %a %l from %m</code>&#8216;. Recognizes the following escape sequences:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>%n</code> The name of the user that logged in/out.</dd>
+<dd> <code>%n</code> The name of the user that logged in/out.</dd>
 <dt><code>%a</code></dt>
 <dd> The observed action, i.e. &quot;logged on&quot; or &quot;logged off&quot;.</dd>
 <dt><code>%l</code></dt>
@@ -786,8 +717,7 @@ zshaddhistory()
 <dt><code>%m</code></dt>
 <dd> The hostname up to the first `<code>.</code>&#8216;. If only the IP address is available or the utmp field contains the name of an X-windows display, the whole name is printed.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <i>NOTE:</i> The `<code>%m</code>&#8216; and `<code>%M</code>&#8216; escapes will work only if there is a host name field in the utmp on your machine. Otherwise they are treated as ordinary strings.</dd></dl>
 <dt><code>%S</code> (<code>%s</code>)</dt>
 <dd> Start (stop) standout mode.</dd>
@@ -795,25 +725,22 @@ zshaddhistory()
 <dd> Start (stop) underline mode.</dd>
 <dt><code>%B</code> (<code>%b</code>)</dt>
 <dd> Start (stop) boldface mode.</dd>
-<dt>
-</dt><dd> <code>%t</code></dd>
-<dt>
-</dt><dd> <code>%@</code> The time, in 12-hour, am/pm format.</dd>
+<dd> <code>%t</code></dd>
+<dd> <code>%@</code> The time, in 12-hour, am/pm format.</dd>
 <dt><code>%T</code></dt>
 <dd> The time, in 24-hour format.</dd>
 <dt><code>%w</code></dt>
-<dd> The date in `<i>day</i><code>&#8211;</code><i>dd</i>&#8216; format.</dd>
+<dd> The date in `<i>day</i><code>--</code><i>dd</i>&#8216; format.</dd>
 <dt><code>%W</code></dt>
 <dd> The date in `<i>mm</i><code>/</code><i>dd</i><code>/</code><i>yy</i>&#8216; format.</dd>
 <dt><code>%D</code></dt>
-<dd> The date in `<i>yy</i><code>&#8211;</code><i>mm</i><code>&#8211;</code><i>dd</i>&#8216; format.</dd>
+<dd> The date in `<i>yy</i><code>--</code><i>mm</i><code>--</code><i>dd</i>&#8216; format.</dd>
 <dt><code>%D{</code><i>string</i><code>}</code></dt>
 <dd> The date formatted as <i>string</i> using the <code>strftime</code> function, with zsh extensions as described by EXPANSION OF PROMPT SEQUENCES in <i><a href="/docs/linux/man/1-zshmisc/">zshmisc</a></i>(1).</dd>
 <dt><code>%(</code><i>x</i><code>:</code><i>true-text</i><code>:</code><i>false-text</i><code>)</code></dt>
 <dd> Specifies a ternary expression. The character following the <i>x</i> is arbitrary; the same character is used to separate the text for the &quot;true&quot; result from that for the &quot;false&quot; result. Both the separator and the right parenthesis may be escaped with a backslash. Ternary expressions may be nested.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The test character <i>x</i> may be any one of `<code>l</code>&#8216;, `<code>n</code>&#8216;, `<code>m</code>&#8216; or `<code>M</code>&#8216;, which indicate a `true&#8217; result if the corresponding escape sequence would return a non-empty value; or it may be `<code>a</code>&#8216;, which indicates a `true&#8217; result if the watched user has logged in, or `false&#8217; if he has logged out. Other characters evaluate to neither true nor false; the entire expression is omitted in this case. </p>
 <p> If the result is `true&#8217;, then the <i>true-text</i> is formatted according to the rules above and printed, and the <i>false-text</i> is skipped. If `false&#8217;, the <i>true-text</i> is skipped and the <i>false-text</i> is formatted and printed. Either or both of the branches may be empty, but both separators must be present in any case.</dd></dl>
 </dl>
@@ -827,25 +754,20 @@ zshaddhistory()
 <dt><code>zle_bracketed_paste</code></dt>
 <dd> Many terminal emulators have a feature that allows applications to identify when text is pasted into the terminal rather than being typed normally. For ZLE, this means that special characters such as tabs and newlines can be inserted instead of invoking editor commands. Furthermore, pasted text forms a single undo event and if the region is active, pasted text will replace the region.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This two-element array contains the terminal escape sequences for enabling and disabling the feature. These escape sequences are used to enable bracketed paste when ZLE is active and disable it at other times. Unsetting the parameter has the effect of ensuring that bracketed paste remains disabled.</dd></dl>
 <dt><code>zle_highlight</code></dt>
 <dd> An array describing contexts in which ZLE should highlight the input text. See <i>Character Highlighting</i> in <i><a href="/docs/linux/man/1-zshzle/">zshzle</a></i>(1).</dd>
 <dt><code>ZLE_LINE_ABORTED</code></dt>
 <dd> This parameter is set by the line editor when an error occurs. It contains the line that was being edited at the point of the error. `<code>print -zr &#8212; $ZLE_LINE_ABORTED</code>&#8216; can be used to recover the line. Only the most recent line of this kind is remembered.</dd>
-<dt>
-</dt><dd> <code>ZLE_REMOVE_SUFFIX_CHARS</code></dd>
-<dt>
-</dt><dd> <code>ZLE_SPACE_SUFFIX_CHARS</code> These parameters are used by the line editor. In certain circumstances suffixes (typically space or slash) added by the completion system will be removed automatically, either because the next editing command was not an insertable character, or because the character was marked as requiring the suffix to be removed.</dd>
+<dd> <code>ZLE_REMOVE_SUFFIX_CHARS</code></dd>
+<dd> <code>ZLE_SPACE_SUFFIX_CHARS</code> These parameters are used by the line editor. In certain circumstances suffixes (typically space or slash) added by the completion system will be removed automatically, either because the next editing command was not an insertable character, or because the character was marked as requiring the suffix to be removed.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> These variables can contain the sets of characters that will cause the suffix to be removed. If <code>ZLE_REMOVE_SUFFIX_CHARS</code> is set, those characters will cause the suffix to be removed; if <code>ZLE_SPACE_SUFFIX_CHARS</code> is set, those characters will cause the suffix to be removed and replaced by a space. </p>
 <p> If <code>ZLE_REMOVE_SUFFIX_CHARS</code> is not set, the default behaviour is equivalent to: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>ZLE_REMOVE_SUFFIX_CHARS=$' 	
 ;&amp;|'</code>
@@ -853,8 +775,7 @@ zshaddhistory()
 </dd></dl>
 <p> If <code>ZLE_REMOVE_SUFFIX_CHARS</code> is set but is empty, no characters have this behaviour. <code>ZLE_SPACE_SUFFIX_CHARS</code> takes precedence, so that the following: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>ZLE_SPACE_SUFFIX_CHARS=$'&amp;|'</code>
 </pre>
@@ -865,7 +786,6 @@ zshaddhistory()
 <dt><code>ZLE_RPROMPT_INDENT</code> &lt;S&gt;</dt>
 <dd> If set, used to give the indentation between the right hand side of the right prompt in the line editor as given by <code>RPS1</code> or <code>RPROMPT</code> and the right hand side of the screen. If not set, the value 1 is used.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Typically this will be used to set the value to 0 so that the prompt appears flush with the right hand side of the screen. This is not the default as many terminals do not handle this correctly, in particular when the prompt appears at the extreme bottom right of the screen. Recent virtual terminals are more likely to handle this case correctly. Some experimentation is necessary.</dd></dl>
 </dl>

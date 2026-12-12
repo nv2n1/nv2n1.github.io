@@ -15,17 +15,17 @@ description: "rbldns – Real time Block List DNS server."
 <h2>Options</h2>
 <dl>
 <dt><code>-d &lt;value&gt;</code></dt>
-<dd>&nbsp;<wbr>print debug messages as per the debug level, 1, 2 or 3.</dd>
+<dd>&nbsp;print debug messages as per the debug level, 1, 2 or 3.</dd>
 <dt><code>-D</code></dt>
-<dd>&nbsp;<wbr>run as a daemon</dd>
-<dt><code>-h &#8211;help</code></dt>
-<dd>&nbsp;<wbr>print this help.</dd>
-<dt><code>-v &#8211;version</code></dt>
-<dd>&nbsp;<wbr>print version information. </dd>
+<dd>&nbsp;run as a daemon</dd>
+<dt><code>-h --help</code></dt>
+<dd>&nbsp;print this help.</dd>
+<dt><code>-v --version</code></dt>
+<dd>&nbsp;print version information. </dd>
 </dl>
 <h2>Files</h2>
-<p>&nbsp;<wbr>/etc/ndjbdns/rbldns.conf </p>
-<p>&nbsp;<wbr>/var/log/rbldns.log</p>
+<p>&nbsp;/etc/ndjbdns/rbldns.conf </p>
+<p>&nbsp;/var/log/rbldns.log</p>
 <h2>Bugs</h2>
 <p>Report bugs to &lt;pj.pandit [at] yahoo.co.in&gt; </p>
 <h2>Author</h2>

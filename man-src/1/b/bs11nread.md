@@ -19,7 +19,7 @@ description: "bs11nread – Barry Project's program to read database serializati
 <dd> Filename of Boost serialization file, written by btool.</dd>
 <dt><code>-S</code></dt>
 <dd> Show list of supported databases.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options. </dd>
 </dl>
 <h2>AUTHOR</h2>

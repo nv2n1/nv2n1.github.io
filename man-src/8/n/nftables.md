@@ -15,75 +15,75 @@ description: "nft – Administration tool of the nftables framework for packet f
 <h2>Description</h2>
 <p>nft is the command line tool used to set up, maintain and inspect packet filtering and classification rules in the Linux kernel, in the nftables framework. The Linux kernel subsystem is known as nf_tables, and &#8216;nf&#8217; stands for Netfilter.</p>
 <h2>Options</h2>
-<p>The command accepts several different options which are documented here in groups for better understanding of their meaning. You can get information about options by running <code>nft &#8211;help</code>. </p>
+<p>The command accepts several different options which are documented here in groups for better understanding of their meaning. You can get information about options by running <code>nft --help</code>. </p>
 <p> <code>General options:</code> </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Show help message and all options.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
 <dd>Show version.</dd></dl>
 <p> <code>-V</code></p>
 <dl>
 <dd>Show long version information, including compile-time configuration.</dd></dl>
 <p> <code>Ruleset input handling options that specify to how to load rulesets:</code> </p>
-<p> <code>-f</code>, <code>&#8211;file </code><i>filename</i></p>
+<p> <code>-f</code>, <code>--file </code><i>filename</i></p>
 <dl>
 <dd>Read input from <i>filename</i>. If <i>filename</i> is -, read from stdin.</dd></dl>
-<p> <code>-D</code>, <code>&#8211;define </code><i>name=value</i></p>
+<p> <code>-D</code>, <code>--define </code><i>name=value</i></p>
 <dl>
 <dd>Define a variable. You can only combine this option with <i>-f</i>.</dd></dl>
-<p> <code>-i</code>, <code>&#8211;interactive</code></p>
+<p> <code>-i</code>, <code>--interactive</code></p>
 <dl>
 <dd>Read input from an interactive readline CLI. You can use quit to exit, or use the EOF marker, normally this is CTRL-D.</dd></dl>
-<p> <code>-I</code>, <code>&#8211;includepath directory</code></p>
+<p> <code>-I</code>, <code>--includepath directory</code></p>
 <dl>
 <dd>Add the directory <i>directory</i> to the list of directories to be searched for included files. This option may be specified multiple times.</dd></dl>
-<p> <code>-c</code>, <code>&#8211;check</code></p>
+<p> <code>-c</code>, <code>--check</code></p>
 <dl>
 <dd>Check commands validity without actually applying the changes.</dd></dl>
-<p> <code>-o</code>, <code>&#8211;optimize</code></p>
+<p> <code>-o</code>, <code>--optimize</code></p>
 <dl>
 <dd>Optimize your ruleset. You can combine this option with <i>-c</i> to inspect the proposed optimizations.</dd></dl>
 <p> <code>Ruleset list output formatting that modify the output of the list ruleset command:</code> </p>
-<p> <code>-a</code>, <code>&#8211;handle</code></p>
+<p> <code>-a</code>, <code>--handle</code></p>
 <dl>
 <dd>Show object handles in output.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;stateless</code></p>
+<p> <code>-s</code>, <code>--stateless</code></p>
 <dl>
 <dd>Omit stateful information of rules and stateful objects.</dd></dl>
-<p> <code>-t</code>, <code>&#8211;terse</code></p>
+<p> <code>-t</code>, <code>--terse</code></p>
 <dl>
 <dd>Omit contents of sets from output.</dd></dl>
-<p> <code>-S</code>, <code>&#8211;service</code></p>
+<p> <code>-S</code>, <code>--service</code></p>
 <dl>
 <dd>Translate ports to service names as defined by /etc/services.</dd></dl>
-<p> <code>-N</code>, <code>&#8211;reversedns</code></p>
+<p> <code>-N</code>, <code>--reversedns</code></p>
 <dl>
 <dd>Translate IP address to names via reverse DNS lookup. This may slow down your listing since it generates network traffic.</dd></dl>
-<p> <code>-u</code>, <code>&#8211;guid</code></p>
+<p> <code>-u</code>, <code>--guid</code></p>
 <dl>
 <dd>Translate numeric UID/GID to names as defined by /etc/passwd and /etc/group.</dd></dl>
-<p> <code>-n</code>, <code>&#8211;numeric</code></p>
+<p> <code>-n</code>, <code>--numeric</code></p>
 <dl>
 <dd>Print fully numerical output.</dd></dl>
-<p> <code>-y</code>, <code>&#8211;numeric-priority</code></p>
+<p> <code>-y</code>, <code>--numeric-priority</code></p>
 <dl>
 <dd>Display base chain priority numerically.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;numeric-protocol</code></p>
+<p> <code>-p</code>, <code>--numeric-protocol</code></p>
 <dl>
 <dd>Display layer 4 protocol numerically.</dd></dl>
-<p> <code>-T</code>, <code>&#8211;numeric-time</code></p>
+<p> <code>-T</code>, <code>--numeric-time</code></p>
 <dl>
 <dd>Show time, day and hour values in numeric format.</dd></dl>
 <p> <code>Command output formatting:</code> </p>
-<p> <code>-e</code>, <code>&#8211;echo</code></p>
+<p> <code>-e</code>, <code>--echo</code></p>
 <dl>
 <dd>When inserting items into the ruleset using <code>add</code>, <code>insert</code> or <code>replace</code> commands, print notifications just like <code>nft monitor</code>.</dd></dl>
-<p> <code>-j</code>, <code>&#8211;json</code></p>
+<p> <code>-j</code>, <code>--json</code></p>
 <dl>
 <dd>Format output in JSON. See <a href="/docs/linux/man/5-libnftables-json/">libnftables-json</a>(5) for a schema description.</dd></dl>
-<p> <code>-d</code>, <code>&#8211;debug</code> <i>level</i></p>
+<p> <code>-d</code>, <code>--debug</code> <i>level</i></p>
 <dl>
 <dd>Enable debugging output. The debug level can be any of <code>scanner</code>, <code>parser</code>, <code>eval</code>, <code>netlink</code>, <code>mnl</code>, <code>proto-ctx</code>, <code>segtree</code>, <code>all</code>. You can combine more than one by separating by the <i>,</i> symbol, for example <i>-d eval,mnl</i>.</dd></dl>
 <h2>Input File Formats</h2>
@@ -96,8 +96,8 @@ description: "nft – Administration tool of the nftables framework for packet f
 <dd>
 <pre><code>include</code> <i>filename</i></pre>
 </dd></dl>
-<p> Other files can be included by using the <code>include</code> statement. The directories to be searched for include files can be specified using the <code>-I</code>/<code>&#8211;includepath</code> option. You can override this behaviour either by prepending &#8216;./&#8217; to your path to force inclusion of files located in the current working directory (i.e. relative path) or / for file location expressed as an absolute path. </p>
-<p> If <code>-I</code>/<code>&#8211;includepath</code> is not specified, then nft relies on the default directory that is specified at compile time. You can retrieve this default directory via the <code>-h</code>/<code>&#8211;help</code> option. </p>
+<p> Other files can be included by using the <code>include</code> statement. The directories to be searched for include files can be specified using the <code>-I</code>/<code>--includepath</code> option. You can override this behaviour either by prepending &#8216;./&#8217; to your path to force inclusion of files located in the current working directory (i.e. relative path) or / for file location expressed as an absolute path. </p>
+<p> If <code>-I</code>/<code>--includepath</code> is not specified, then nft relies on the default directory that is specified at compile time. You can retrieve this default directory via the <code>-h</code>/<code>--help</code> option. </p>
 <p> Include statements support the usual shell wildcard symbols (<code>,?,[]). Having no matches for an include statement is not an error, if wildcard symbols are used in the include statement. This allows having potentially empty include directories for statements like </code><code>include &quot;/etc/firewall/rules/</code><code>&quot;</code>. The wildcard matches are loaded in alphabetical order. Files beginning with dot (.) are not matched by include statements.</p>
 <h3>Symbolic Variables</h3>
 <dl>
@@ -598,7 +598,7 @@ add table inet mytable</pre>
 </td>
 </tr>
 </table>
-<p> Basic arithmetic expressions (addition and subtraction) can also be achieved with these standard names to ease relative prioritizing, e.g. <code>mangle &#8211; 5</code> stands for <code>-155</code>. Values will also be printed like this until the value is not further than 10 from the standard value. </p>
+<p> Basic arithmetic expressions (addition and subtraction) can also be achieved with these standard names to ease relative prioritizing, e.g. <code>mangle -- 5</code> stands for <code>-155</code>. Values will also be printed like this until the value is not further than 10 from the standard value. </p>
 <p> Base chains also allow to set the chain&#8217;s <code>policy</code>, i.e. what happens to packets not explicitly accepted or refused in contained rules. Supported policy values are <code>accept</code> (which is the default) or <code>drop</code>.</p>
 <h2>Rules</h2>
 <dl>

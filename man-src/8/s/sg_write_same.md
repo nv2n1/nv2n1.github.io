@@ -22,41 +22,41 @@ description: "sg_write_same – send SCSI WRITE SAME command"
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
-<dt><code>-R</code>, <code>&#8211;10</code></dt>
+<dt><code>-R</code>, <code>--10</code></dt>
 <dd>send a SCSI WRITE SAME (10) command to <i>DEVICE</i>. The ability to set the <i>&#8211;unmap</i> (and <i>&#8211;anchor</i>) options to this command was added in SBC-3 revision 26.</dd>
-<dt><code>-S</code>, <code>&#8211;16</code></dt>
+<dt><code>-S</code>, <code>--16</code></dt>
 <dd>send a SCSI WRITE SAME (16) command to <i>DEVICE</i>.</dd>
-<dt><code>-T</code>, <code>&#8211;32</code></dt>
+<dt><code>-T</code>, <code>--32</code></dt>
 <dd>send a SCSI WRITE SAME (32) command to <i>DEVICE</i>.</dd>
-<dt><code>-a</code>, <code>&#8211;anchor</code></dt>
+<dt><code>-a</code>, <code>--anchor</code></dt>
 <dd>sets the ANCHOR bit in the cdb. Introduced in SBC-3 revision 22. That draft requires the <i>&#8211;unmap</i> option to also be specified.</dd>
-<dt><code>-g</code>, <code>&#8211;grpnum</code>=<i>GN</i></dt>
+<dt><code>-g</code>, <code>--grpnum</code>=<i>GN</i></dt>
 <dd>sets the &#8216;Group number&#8217; field to <i>GN</i>. Defaults to a value of zero. <i>GN</i> should be a value between 0 and 31.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>output the usage message then exit.</dd>
-<dt><code>-i</code>, <code>&#8211;in</code>=<i>IF</i></dt>
+<dt><code>-i</code>, <code>--in</code>=<i>IF</i></dt>
 <dd>read data (binary) from file named <i>IF</i> and use it as the data out buffer for the SCSI WRITE SAME command. The length of the data out buffer is <i>&#8211;xferlen=LEN</i> or, if that is not given, the length of the <i>IF</i> file. If <i>IF</i> is &quot;-&quot; then stdin is read. If this option is not given then 0x00 bytes are used as fill with the length of the data out buffer obtained from <i>&#8211;xferlen=LEN</i> or by calling READ CAPACITY(16 or 10). If the response to READ CAPACITY(16) has the PROT_EN bit set then data out buffer size is modified accordingly with the last 8 bytes set to 0xff.</dd>
-<dt><code>-l</code>, <code>&#8211;lba</code>=<i>LBA</i></dt>
+<dt><code>-l</code>, <code>--lba</code>=<i>LBA</i></dt>
 <dd>where <i>LBA</i> is the logical block address to start the WRITE SAME command. Defaults to lba 0 which is a dangerous block to overwrite on a disk that is in use. Assumed to be in decimal unless prefixed with &#8216;0x&#8217; or has a trailing &#8216;h&#8217;.</dd>
-<dt><code>-L</code>, <code>&#8211;lbdata</code></dt>
+<dt><code>-L</code>, <code>--lbdata</code></dt>
 <dd>sets the LBDATA bit in the WRITE SAME cdb.</dd>
-<dt><code>-N</code>, <code>&#8211;ndob</code></dt>
+<dt><code>-N</code>, <code>--ndob</code></dt>
 <dd>sets the NDOB bit in the WRITE SAME (16 and 32 byte) commands. Default is to clear this bit. When this option is given then <i>&#8211;in=IF</i> is not allowed and <i>&#8211;xferlen=LEN</i> can only be given if <i>LEN</i> is 0 .</dd>
-<dt><code>-n</code>, <code>&#8211;num</code>=<i>NUM</i></dt>
+<dt><code>-n</code>, <code>--num</code>=<i>NUM</i></dt>
 <dd>where <i>NUM</i> is the number of blocks, starting at <i>LBA</i>, to write the data out buffer to. The default value for <i>NUM</i> is 1. The value corresponds to the &#8216;Number of logical blocks&#8217; field in the WRITE SAME cdb. Note that a value of 0 in <i>NUM</i> is interpreted as write the data out buffer on every block starting at <i>LBA</i> to the end of the <i>DEVICE</i>.</dd>
-<dt><code>-P</code>, <code>&#8211;pbdata</code></dt>
+<dt><code>-P</code>, <code>--pbdata</code></dt>
 <dd>sets the PBDATA bit in the WRITE SAME cdb.</dd>
-<dt><code>-t</code>, <code>&#8211;timeout</code>=<i>TO</i></dt>
+<dt><code>-t</code>, <code>--timeout</code>=<i>TO</i></dt>
 <dd>where <i>TO</i> is the command timeout value in seconds. The default value is 60 seconds. If <i>NUM</i> is large (or zero) a WRITE SAME command may require considerably more time than 60 seconds to complete.</dd>
-<dt><code>-U</code>, <code>&#8211;unmap</code></dt>
+<dt><code>-U</code>, <code>--unmap</code></dt>
 <dd>sets the UNMAP bit in the WRITE SAME(10, 16 and 32) cdb. See UNMAP section below.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase the degree of verbosity (debug messages).</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>output version string then exit.</dd>
-<dt><code>-w</code>, <code>&#8211;wrprotect</code>=<i>WPR</i></dt>
+<dt><code>-w</code>, <code>--wrprotect</code>=<i>WPR</i></dt>
 <dd>sets the &quot;Write protect&quot; field in the WRITE SAME cdb to <i>WPR</i>. The default value is zero. <i>WPR</i> should be a value between 0 and 7. When <i>WPR</i> is 1 or greater, and the disk&#8217;s protection type is 1 or greater, then 8 extra bytes of protection information are expected or generated (to place in the command&#8217;s data out buffer).</dd>
-<dt><code>-x</code>, <code>&#8211;xferlen</code>=<i>LEN</i></dt>
+<dt><code>-x</code>, <code>--xferlen</code>=<i>LEN</i></dt>
 <dd>where <i>LEN</i> is the data out buffer length. Defaults to the length of the <i>IF</i> file or, if that is not given, then the READ CAPACITY(16 or 10) command is used to find the &#8216;Logical block length in bytes&#8217;. That figure may be increased by 8 bytes if the <i>DEVICE</i>&#8216;s protection type is 1 or greater and the WRPROTECT field (see <i>&#8211;wrprotect=WPR</i>) is 1 or greater. If both this option and the <i>IF</i> option are given and <i>LEN</i> exceeds the length of the <i>IF</i> file then <i>LEN</i> is the data out buffer length with zeros used as pad bytes.</dd></dl>
 <h2>Unmap</h2>
 <p>Logical block provisioning is a new term introduced in SBC-3 revision 25 for the ability to mark blocks as unused. It is closely related to the ATA DATA SET MANAGEMENT command with the &quot;Trim&quot; bit set. For large storage arrays, it is a way to provision less physical storage than the READ CAPACITY command reports is available, potentially allocating more physical storage when WRITE commands require it. For flash memory it is a way of potentially saving power (and perhaps access time) when it is known large sections (or almost all) of the flash memory is not in use. </p>
@@ -73,21 +73,21 @@ description: "sg_write_same – send SCSI WRITE SAME command"
 <p>One simple usage is to write blocks of zero from (and including) a given LBA: </p>
 <pre><code>sg_write_same --lba=0x1234 --num=63 /dev/sdc</code></pre>
 <p> Since <i>&#8211;xferlen=LEN</i> has not been given, then this utility will call the READ CAPACITY command on /dev/sdc to determine the number of bytes in a logical block. Let us assume that is 512 bytes. Since <i>&#8211;in=IF</i> is not given a block of zeros is assumed. So 63 blocks of zeros (each block containing 512 bytes) will be written from (and including) LBA 0x1234 . Note that only one block of zeros is passed to the SCSI WRITE SAME command in the data out buffer (as required by SBC-3). A similar example follows but in this case the blocks are &quot;unmapped&quot; (&quot;trimmed&quot; in ATA speak) rather than zeroed:<br/>
-&nbsp;<wbr>&nbsp;<wbr>sg_write_same &#8211;unmap -L 0x1234 -n 63&nbsp;<wbr>/dev/sdc Note that if the LBPRZ bit in the READ CAPACITY(16) response is set (i.e. LPPRZ is an acronym for logical block provisioning read zeros) then these two examples do the same thing, at least seen from the point of view of subsequent reads. This utility can also be used to write protection information (PI) on disks formatted with a protection type greater than zero. PI is 8 bytes of extra data appended to the user data of a logical block: the first two bytes are a CRC (the &quot;guard&quot;), the next two bytes are the &quot;application tag&quot; and the last four bytes are the &quot;reference tag&quot;. With protection types 1 and 2 if the application tag is 0xffff then the guard should not be checked (against the user data). In this example we assume the logical block size (of the user data) is 512 bytes and the disk has been formatted with protection type 1. Since we are going to modify LBA 2468 then we take a copy of it first: dd if=/dev/sdb skip=2468 bs=512 of=2468.bin count=1 The following command line sets the user data to zeros and the PI to 8 0xFF bytes on LBA 2468: sg_write_same &#8211;lba=2468 /dev/sdb Reading back that block should be successful because the application tag is 0xffff which suppresses the guard (CRC) check (which would otherwise be wrong): dd if=/dev/sdb skip=2468 bs=512 of=/dev/null count=1 Now an attempt is made to create a binary file with zeros in the user data, 0x0000 in the application tag and 0xff bytes in the other two PI fields. It is awkward to create 0xff bytes in a file (in Unix) as the &quot;tr&quot; command below shows: dd if=/dev/zero bs=1 count=512 of=ud.bin</p>
-<p>tr &quot;\000&quot;&nbsp;<wbr>&quot;\377&quot;&nbsp;<wbr>&lt;&nbsp;<wbr>/dev/zero | dd bs=1 of=ff_s.bin count=8 <br/>
+&nbsp;&nbsp;sg_write_same &#8211;unmap -L 0x1234 -n 63&nbsp;/dev/sdc Note that if the LBPRZ bit in the READ CAPACITY(16) response is set (i.e. LPPRZ is an acronym for logical block provisioning read zeros) then these two examples do the same thing, at least seen from the point of view of subsequent reads. This utility can also be used to write protection information (PI) on disks formatted with a protection type greater than zero. PI is 8 bytes of extra data appended to the user data of a logical block: the first two bytes are a CRC (the &quot;guard&quot;), the next two bytes are the &quot;application tag&quot; and the last four bytes are the &quot;reference tag&quot;. With protection types 1 and 2 if the application tag is 0xffff then the guard should not be checked (against the user data). In this example we assume the logical block size (of the user data) is 512 bytes and the disk has been formatted with protection type 1. Since we are going to modify LBA 2468 then we take a copy of it first: dd if=/dev/sdb skip=2468 bs=512 of=2468.bin count=1 The following command line sets the user data to zeros and the PI to 8 0xFF bytes on LBA 2468: sg_write_same &#8211;lba=2468 /dev/sdb Reading back that block should be successful because the application tag is 0xffff which suppresses the guard (CRC) check (which would otherwise be wrong): dd if=/dev/sdb skip=2468 bs=512 of=/dev/null count=1 Now an attempt is made to create a binary file with zeros in the user data, 0x0000 in the application tag and 0xff bytes in the other two PI fields. It is awkward to create 0xff bytes in a file (in Unix) as the &quot;tr&quot; command below shows: dd if=/dev/zero bs=1 count=512 of=ud.bin</p>
+<p>tr &quot;\000&quot;&nbsp;&quot;\377&quot;&nbsp;&lt;&nbsp;/dev/zero | dd bs=1 of=ff_s.bin count=8 <br/>
  <br/>
-&nbsp;<wbr>&nbsp;<wbr>cat ud.bin ff_s.bin&nbsp;<wbr>&gt;&nbsp;<wbr>lb.bin <br/>
+&nbsp;&nbsp;cat ud.bin ff_s.bin&nbsp;&gt;&nbsp;lb.bin <br/>
  <br/>
-&nbsp;<wbr>&nbsp;<wbr>dd if=/dev/zero bs=1 count=2 seek=514 conv=notrunc of=lb.bin </p>
+&nbsp;&nbsp;dd if=/dev/zero bs=1 count=2 seek=514 conv=notrunc of=lb.bin </p>
 <p> The resulting file can be viewed with &#8216;hexdump -C lb.bin&#8217; and should contain 520 bytes. Now that file can be written to LBA 2468 as follows: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>sg_write_same --lba=2468 wrprotect=3 --in=lb.bin&nbsp;<wbr>/dev/sdb </p>
+&nbsp;&nbsp;sg_write_same --lba=2468 wrprotect=3 --in=lb.bin&nbsp;/dev/sdb </p>
 <p> Note the <i>--wrprotect=3</i> rather than being set to 1, since we want the WRITE SAME command to succeed even though the PI data now indicates the user data is corrupted. When an attempt is made to read the LBA, an error should occur: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>dd if=/dev/sdb skip=2468 bs=512 of=/dev/null count=1 </p>
+&nbsp;&nbsp;dd if=/dev/sdb skip=2468 bs=512 of=/dev/null count=1 </p>
 <p> dd errors are not very expressive, if dmesg is checked there should be a line something like this: &quot;[sdb] Add. Sense: Logical block guard check failed&quot;. The block can be corrected by doing a &quot;sg_write_same --lba=1234 /dev/sdb&quot; again or restoring the original contents of that LBA: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>dd if=2468.bin bs=512 seek=2468 of=/dev/sdb conv=notrunc count=1 </p>
+&nbsp;&nbsp;dd if=2468.bin bs=512 seek=2468 of=/dev/sdb conv=notrunc count=1 </p>
 <p> Hopefully the dd command would never try to truncate the output file when it is a block device.  </p>
 <h2>AUTHORS</h2>
 <p> Written by Douglas Gilbert.  </p>

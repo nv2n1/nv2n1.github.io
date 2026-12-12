@@ -4,33 +4,34 @@ name: "meta"
 section: "5"
 letter: "m"
 url: "/docs/linux/man/5-meta/"
+description: "META - [File that specifies metainformation of OCaml packages]"
 ---
 
 META - [File that specifies metainformation of OCaml packages]
 
 <h2>Grammar</h2>
 
-<pre>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>metafile ::=&nbsp;<wbr>entry*
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>entry ::=&nbsp;<wbr>assignment | addition | subpackage
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>subpackage ::=&nbsp;<wbr>&quot;package&quot;&nbsp;<wbr>pkgname&nbsp;<wbr>'('&nbsp;<wbr>metafile&nbsp;<wbr>')'
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>assignment ::=&nbsp;<wbr>variable_name&nbsp;<wbr>[&nbsp;<wbr>formal_predicates&nbsp;<wbr>]&nbsp;<wbr>'='&nbsp;<wbr>&nbsp;<wbr>value
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>addition ::=&nbsp;<wbr>variable_name&nbsp;<wbr>[&nbsp;<wbr>formal_predicates&nbsp;<wbr>]&nbsp;<wbr>'+='&nbsp;<wbr>value
-<br>
-formal_predicates ::=&nbsp;<wbr>'('&nbsp;<wbr>formal_predicate&nbsp;<wbr>{&nbsp;<wbr>','&nbsp;<wbr>formal_predicate&nbsp;<wbr>}&nbsp;<wbr>')'
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>variable_name ::=&nbsp;<wbr>name
-<br>
-&nbsp;<wbr>formal_predicate ::=&nbsp;<wbr>name |&nbsp;<wbr>'-'&nbsp;<wbr>name
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>name ::=&nbsp;<wbr>[&nbsp;<wbr>'A'-'Z'&nbsp;<wbr>'a'-'z'&nbsp;<wbr>'0'-'9'&nbsp;<wbr>'_'&nbsp;<wbr>'.'&nbsp;<wbr>]+
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pkgname ::=&nbsp;<wbr>'&quot;'&nbsp;<wbr>(character but not&nbsp;<wbr>'.')*&nbsp;<wbr>'&quot;'
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>value ::=&nbsp;<wbr>'&quot;'&nbsp;<wbr>character*&nbsp;<wbr>'&quot;'</pre>
+<pre>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;metafile ::=&nbsp;entry*
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;entry ::=&nbsp;assignment | addition | subpackage
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;subpackage ::=&nbsp;&quot;package&quot;&nbsp;pkgname&nbsp;'('&nbsp;metafile&nbsp;')'
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assignment ::=&nbsp;variable_name&nbsp;[&nbsp;formal_predicates&nbsp;]&nbsp;'='&nbsp;&nbsp;value
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;addition ::=&nbsp;variable_name&nbsp;[&nbsp;formal_predicates&nbsp;]&nbsp;'+='&nbsp;value
+<br/>
+formal_predicates ::=&nbsp;'('&nbsp;formal_predicate&nbsp;{&nbsp;','&nbsp;formal_predicate&nbsp;}&nbsp;')'
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;variable_name ::=&nbsp;name
+<br/>
+&nbsp;formal_predicate ::=&nbsp;name |&nbsp;'-'&nbsp;name
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name ::=&nbsp;[&nbsp;'A'-'Z'&nbsp;'a'-'z'&nbsp;'0'-'9'&nbsp;'_'&nbsp;'.'&nbsp;]+
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pkgname ::=&nbsp;'&quot;'&nbsp;(character but not&nbsp;'.')*&nbsp;'&quot;'
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value ::=&nbsp;'&quot;'&nbsp;character*&nbsp;'&quot;'</pre>
 
 <h2>Description</h2>
 

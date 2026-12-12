@@ -24,8 +24,7 @@ description: "XSetTile, XSetStipple, XSetTSOrigin – GC convenience routines"
 <dt><i>tile</i></dt>
 <dd>Specifies the fill tile you want to set for the specified GC.</dd>
 <dt><i>ts_x_origin</i></dt>
-<dd>
-</dd><dt><i>ts_y_origin</i></dt>
+<dt><i>ts_y_origin</i></dt>
 <dd>Specify the x and y coordinates of the tile and stipple origin.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XSetTile</code> function sets the fill tile in the specified GC. The tile and GC must have the same depth, or a <code>BadMatch</code> error results. </p>

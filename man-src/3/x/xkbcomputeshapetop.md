@@ -11,12 +11,11 @@ description: "XkbComputeShapeTop – Determines the bounding box of the top surf
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbComputeShapeTop</code> <code>(XkbShapePtr </code><i>shape</i><code>,</code> <code>XkbBoundsPtr </code><i>bounds_rtrn</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; shape</i></dt>
-<dd>
-</dd><dd>shape to be examined</dd>
+<dd>shape to be examined</dd>
 <dt><i>&#8211; bounds_rtrn</i></dt>
 <dd>backfilled with the bounding box for the shape</dd></dl>
 <h2>Description</h2>

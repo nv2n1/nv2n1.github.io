@@ -4,6 +4,7 @@ name: "blk_add_trace_bio_remap"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_add_trace_bio_remap/"
+description: "blk_add_trace_bio_remap - Add a trace for a bio-remap operation"
 ---
 
 blk_add_trace_bio_remap - Add a trace for a bio-remap operation
@@ -15,7 +16,7 @@ blk_add_trace_bio_remap - Add a trace for a bio-remap operation
 <h2>Arguments</h2>
 
 <i>ignore</i>
-<dl><dd></dd><dd>trace callback data parameter (not used)</dd></dl>
+<dl><dd>trace callback data parameter (not used)</dd></dl>
  
 
  <i>q</i>

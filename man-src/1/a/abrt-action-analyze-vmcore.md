@@ -5,6 +5,7 @@ name: "abrt-action-analyze-vmcore"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-action-analyze-vmcore/"
+description: "abrt-action-analyze-vmcore - Extracts the oops message from the kernel core and install the kernel debuginfo if needed"
 ---
 
 abrt-action-analyze-vmcore - Extracts the oops message from the kernel core and install the kernel debuginfo if needed 
@@ -30,8 +31,7 @@ abrt-action-analyze-vmcore - Extracts the oops message from the kernel core and 
  Example usage in report_event.conf: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 EVENT=analyze_VMcore analyzer=vmcore
         abrt-action-analyze-vmcore
 </pre></dd></dl>
@@ -42,25 +42,21 @@ EVENT=analyze_VMcore analyzer=vmcore
 
  -d DIR
 <dl>
-<dt>
-</dt><dd> Path to a problem directory. Current working directory is used when this option is not provided.</dd></dl>
+<dd> Path to a problem directory. Current working directory is used when this option is not provided.</dd></dl>
  
 
  -v
 <dl>
-<dt>
-</dt><dd> Be more verbose. Can be given multiple times.</dd></dl>
+<dd> Be more verbose. Can be given multiple times.</dd></dl>
  
 
  --core=VMCORE
 <dl>
-<dt>
-</dt><dd> Path to vmcore to analyze (Default: ./vmcore)</dd></dl>
+<dd> Path to vmcore to analyze (Default: ./vmcore)</dd></dl>
 
 <h2>AUTHORS</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

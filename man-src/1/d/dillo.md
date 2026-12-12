@@ -18,17 +18,17 @@ description: "dillo – web browser"
 <p> In order to use the hyphenation feature, pattern files from CTAN need to be installed to <i>/usr/lib/dillo/hyphenation/</i>. This can be done with the script <i>dillo-install-hyphenation</i>. Call it with ISO-639-1 language codes as arguments, or without arguments to get more help.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-f</code>, <code>&#8211;fullwindow</code></dt>
+<dt><code>-f</code>, <code>--fullwindow</code></dt>
 <dd> Start in full window mode: hide address bar, navigation buttons, menu, and status bar.</dd>
 <dt><code>-g</code>, <code>-geometry </code><i>GEO</i></dt>
 <dd> Set initial window position where <i>GEO</i> is <i>W</i><code>x</code><i>H</i>[{<code>+-</code>}<i>X</i>{<code>+-</code>}<i>Y</i>].</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display this help text and exit.</dd>
-<dt><code>-l</code>, <code>&#8211;local</code></dt>
+<dt><code>-l</code>, <code>--local</code></dt>
 <dd> Don&#8217;t load images or stylesheets, or follow redirections, for these FILEs or URLs. This is intended for use with HTML email.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Display version info and exit.</dd>
-<dt><code>-x</code>, <code>&#8211;xid </code><i>XID</i></dt>
+<dt><code>-x</code>, <code>--xid </code><i>XID</i></dt>
 <dd> Open first Dillo window in an existing window whose window ID is <i>XID</i>.</dd></dl>
 <h2>EXIT STATUS</h2>
 <dl>

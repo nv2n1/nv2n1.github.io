@@ -28,7 +28,6 @@ description: "tab2space [options] [infile [outfile]] ..."
 <dt><code>-t</code><i>&lt;n&gt;</i></dt>
 <dd> set tabs to <i>&lt;n&gt;</i> (default is 4) spaces</dd>
 <dt>Note this utility doesn&#8217;t map spaces to tabs!</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>VERSION</h2>
 <p> <code>tab2space</code> for 6th February 2003 </p>

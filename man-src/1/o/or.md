@@ -5,6 +5,7 @@ name: "or"
 section: "1"
 letter: "o"
 url: "/docs/linux/man/1-or/"
+description: "or - conditionally execute a command Synopsis COMMAND1; or COMMAND2 Description The or builtin is used to execute a command if the current exit status (as..."
 ---
 
 or - conditionally execute a command
@@ -32,4 +33,4 @@ make; and make install; or make clean
 </pre> 
 
  
-&nbsp;<wbr>
+&nbsp;

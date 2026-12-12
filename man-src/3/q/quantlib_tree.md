@@ -23,8 +23,8 @@ description: "QuantLib::Tree – Tree approximating a single-factor diffusion"
  Size size(Size i) const;
  Size descendant(Size i, Size index, Size branch) const;
  Real probability(Size i, Size index, Size branch) const;</pre>
-<p>&nbsp;<wbr>and provide a public enumeration&nbsp;<wbr> </p>
+<p>&nbsp;and provide a public enumeration&nbsp; </p>
 <pre> enum { branches = N };</pre>
-<p>&nbsp;<wbr>where N is a suitable constant&nbsp;<wbr>(2 for binomial, 3 for trinomial&#8230;)&nbsp;<wbr> </p>
+<p>&nbsp;where N is a suitable constant&nbsp;(2 for binomial, 3 for trinomial&#8230;)&nbsp; </p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for QuantLib from the source code.</p>

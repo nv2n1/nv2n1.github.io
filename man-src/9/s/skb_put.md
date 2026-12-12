@@ -4,6 +4,7 @@ name: "skb_put"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_put/"
+description: "skb_put - add data to a buffer"
 ---
 
 skb_put - add data to a buffer
@@ -15,7 +16,7 @@ skb_put - add data to a buffer
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to use</dd></dl>
+<dl><dd>buffer to use</dd></dl>
  
 
  <i>len</i>

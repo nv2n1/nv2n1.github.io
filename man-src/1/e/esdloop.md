@@ -5,6 +5,7 @@ name: "esdloop"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-esdloop/"
+description: "esdloop - The Enlightened Sound Daemon"
 ---
 
 esdloop - The Enlightened Sound Daemon 

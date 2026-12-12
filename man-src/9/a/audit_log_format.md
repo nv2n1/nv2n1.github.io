@@ -4,6 +4,7 @@ name: "audit_log_format"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-audit_log_format/"
+description: "audit_log_format - format a message into the audit buffer."
 ---
 
 audit_log_format - format a message into the audit buffer.
@@ -15,7 +16,7 @@ audit_log_format - format a message into the audit buffer.
 <h2>Arguments</h2>
 
 <i>ab</i>
-<dl><dd></dd><dd>audit_buffer</dd></dl>
+<dl><dd>audit_buffer</dd></dl>
  
 
  <i>fmt</i>

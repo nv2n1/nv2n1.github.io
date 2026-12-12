@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemswapstdexperimentalfilesystempath"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemswapstdexperimentalfilesystempath/"
+description: "std::experimental::filesystem::swap(std::experimental::filesystem::path) - std::experimental::filesystem::swap(std::experimental::filesystem::path)"
 ---
 
 std::experimental::filesystem::swap(std::experimental::filesystem::path) - std::experimental::filesystem::swap(std::experimental::filesystem::path)
@@ -29,5 +30,5 @@ noexcept
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps two paths 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps two paths 
 swap <i>(public member function)</i> 

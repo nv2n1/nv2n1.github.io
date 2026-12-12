@@ -4,6 +4,7 @@ name: "sysfs_chmod_file"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sysfs_chmod_file/"
+description: "sysfs_chmod_file - update the modified mode value on an object attribute."
 ---
 
 sysfs_chmod_file - update the modified mode value on an object attribute.
@@ -15,7 +16,7 @@ sysfs_chmod_file - update the modified mode value on an object attribute.
 <h2>Arguments</h2>
 
 <i>kobj</i>
-<dl><dd></dd><dd>object we're acting for.</dd></dl>
+<dl><dd>object we're acting for.</dd></dl>
  
 
  <i>attr</i>

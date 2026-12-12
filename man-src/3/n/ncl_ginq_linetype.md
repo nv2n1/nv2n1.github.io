@@ -18,8 +18,7 @@ description: "ginq_linetype (Inquire line type) – retrieves the current settin
 <dt>linetype</dt>
 <dd>(Output) &#8211; Returns the current value for the line type as set by default or by a call to gset_linetype.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>1</dt>
 <dd>Solid</dd>
 <dt>2</dt>

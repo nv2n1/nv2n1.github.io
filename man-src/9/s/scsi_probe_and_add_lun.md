@@ -13,8 +13,7 @@ description: "scsi_probe_and_add_lun – probe a LUN, if a LUN is found add it"
 <h2>Arguments</h2>
 <p><i>starget</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to target device structure</dd></dl>
+<dd>pointer to target device structure</dd></dl>
 <p> <i>lun</i></p>
 <dl>
 <dd>LUN of target device</dd></dl>

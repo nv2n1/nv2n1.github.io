@@ -4,6 +4,7 @@ name: "zzip_readdir"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_readdir/"
+description: "zzip_readdir - ..."
 ---
 
 zzip_readdir - ...

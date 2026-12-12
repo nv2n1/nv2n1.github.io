@@ -4,6 +4,7 @@ name: "tcpdchk"
 section: "8"
 letter: "t"
 url: "/docs/linux/man/8-tcpdchk/"
+description: "tcpdchk - tcp wrapper configuration checker"
 ---
 
 tcpdchk - tcp wrapper configuration checker

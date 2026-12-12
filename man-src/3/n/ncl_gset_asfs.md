@@ -16,8 +16,7 @@ description: "gset_asfs – (Set aspect source flags) – Sets the aspect source
 <dt>list_asf</dt>
 <dd>(input) &#8211; A structure of settings for the thirteen attributes:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>list_asfs.linetype</dt>
 <dd>Linetype</dd>
 <dt>list_asfs.linewidth</dt>

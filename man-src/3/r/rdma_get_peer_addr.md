@@ -4,6 +4,7 @@ name: "rdma_get_peer_addr"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_get_peer_addr/"
+description: "rdma_get_peer_addr - Returns the remote IP address of a bound rdma_cm_id."
 ---
 
 rdma_get_peer_addr - Returns the remote IP address of a bound rdma_cm_id.

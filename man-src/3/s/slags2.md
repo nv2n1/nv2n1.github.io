@@ -18,8 +18,7 @@ description: "slags2.f –"
 <p> <code>SLAGS2</code> computes 2-by-2 orthogonal matrices U, V, and Q, and applies them to matrices A and B such that the rows of the transformed A and B are parallel. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SLAGS2 computes 2-by-2 orthogonal matrices U, V and Q, such
  that if ( UPPER ) then
@@ -39,11 +38,10 @@ description: "slags2.f –"
        ( -SNU  CSU )      ( -SNV CSV )      ( -SNQ   CSQ )
  Z**T denotes the transpose of Z.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>UPPER</i> </dd>
+<dd> <i>UPPER</i> </dd>
 <pre>
           UPPER is LOGICAL
           = .TRUE.: the input matrices A and B are upper triangular.
@@ -104,18 +102,16 @@ description: "slags2.f –"
           SNQ is REAL
           The desired orthogonal matrix Q.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 152 of file slags2.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

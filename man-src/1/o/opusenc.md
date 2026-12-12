@@ -10,7 +10,7 @@ description: "opusenc – encode audio into the Opus format"
 
 <p> opusenc &#8211; encode audio into the Opus format</p>
 <h2>SYNOPSIS</h2>
-<p> <code>opusenc</code> [ <code>-h</code> ] [ <code>-V</code> ] [ <code>&#8211;bitrate</code> <i>kbit/sec</i> ] [ <code>&#8211;vbr</code> ] [ <code>&#8211;cvbr</code> ] [ <code>&#8211;hard-cbr</code> ] [ <code>&#8211;comp</code> <i>complexity</i> ] [ <code>&#8211;framesize</code> <i>2.5, 5, 10, 20, 40, 60</i> ] [ <code>&#8211;expect-loss</code> <i>pct</i> ] [ <code>&#8211;downmix-mono</code> ] [ <code>&#8211;downmix-stereo</code> ] [ <code>&#8211;max-delay</code> <i>ms</i> ] [ <code>&#8211;save-range</code> <i>file</i> ] [ <code>&#8211;set-ctl-int</code> <i>ctl=value</i> ] [ <code>&#8211;comment</code> <i>tag=value</i> ] [ <code>&#8211;artist</code> <i>author</i> ] [ <code>&#8211;title</code> <i>track title</i> ] [ <code>&#8211;raw</code> ] [ <code>&#8211;raw-bits</code> <i>bits/sample</i> ] [ <code>&#8211;raw-rate</code> <i>Hz</i> ] [ <code>&#8211;raw-chan</code> <i>N</i> ] [ <code>&#8211;raw-endianness</code> <i>flag</i> ] [ <code>&#8211;ignorelength</code> ] <i>input.wav</i> <i>output.opus</i> </p>
+<p> <code>opusenc</code> [ <code>-h</code> ] [ <code>-V</code> ] [ <code>--bitrate</code> <i>kbit/sec</i> ] [ <code>--vbr</code> ] [ <code>--cvbr</code> ] [ <code>--hard-cbr</code> ] [ <code>--comp</code> <i>complexity</i> ] [ <code>--framesize</code> <i>2.5, 5, 10, 20, 40, 60</i> ] [ <code>--expect-loss</code> <i>pct</i> ] [ <code>--downmix-mono</code> ] [ <code>--downmix-stereo</code> ] [ <code>--max-delay</code> <i>ms</i> ] [ <code>--save-range</code> <i>file</i> ] [ <code>--set-ctl-int</code> <i>ctl=value</i> ] [ <code>--comment</code> <i>tag=value</i> ] [ <code>--artist</code> <i>author</i> ] [ <code>--title</code> <i>track title</i> ] [ <code>--raw</code> ] [ <code>--raw-bits</code> <i>bits/sample</i> ] [ <code>--raw-rate</code> <i>Hz</i> ] [ <code>--raw-chan</code> <i>N</i> ] [ <code>--raw-endianness</code> <i>flag</i> ] [ <code>--ignorelength</code> ] <i>input.wav</i> <i>output.opus</i> </p>
 <h2>DESCRIPTION</h2>
 <p> <code>opusenc</code> reads audio data in either raw, Wave, or AIFF format and encodes it into an Opus stream. If the input file is &quot;-&quot; audio data is read from stdin. Likewise, if the output file is &quot;-&quot; opus data is written to stdout. </p>
 <p> Unless quieted <code>opusenc</code> displays fancy statistics about the encoding progress. </p>
@@ -70,16 +70,13 @@ description: "opusenc – encode audio into the Opus format"
 <h2>EXAMPLES</h2>
 <p> Simplest usage. Take input as input.wav and produce output as output.opus:</p>
 <dl>
-<dt>
-</dt><dd> opusenc input.wav output.opus</dd></dl>
+<dd> opusenc input.wav output.opus</dd></dl>
 <p> Produce a very high quality encode with a target rate of 160kbps:</p>
 <dl>
-<dt>
-</dt><dd> opusenc &#8211;bitrate 160 input.wav output.opus</dd></dl>
+<dd> opusenc &#8211;bitrate 160 input.wav output.opus</dd></dl>
 <p> Record and send a live stream to an Icecast HTTP streaming server using oggfwd:</p>
 <dl>
-<dt>
-</dt><dd> arecord -c 2 -r 48000 -twav &#8211; | opusenc &#8211;bitrate 96 &#8211; &#8211; | oggfwd icecast.somewhere.org 8000 password /stream.opus</dd></dl>
+<dd> arecord -c 2 -r 48000 -twav &#8211; | opusenc &#8211;bitrate 96 &#8211; &#8211; | oggfwd icecast.somewhere.org 8000 password /stream.opus</dd></dl>
 <h2>NOTES</h2>
 <p> While it is possible to use opusenc for low latency streaming (e.g. with &#8211;max-delay set to 0 and netcat instead of Icecast) it&#8217;s not really designed for this, and the Ogg container and TCP transport aren&#8217;t the best tools for that application. Shell pipelines themselves will often have high buffering. The ability to set framesizes as low as 2.5 ms in opusenc mostly exists to try out the quality of the format with low latency settings, but not really for actual low latency usage.<br/>
  Interactive usage should use UDP/RTP directly. </p>

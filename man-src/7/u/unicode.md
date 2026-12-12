@@ -47,15 +47,15 @@ description: "unicode – universal character set"
 <dt>*</dt>
 <dd>Unicode Technical Reports.</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>*</dt>
 <dd>Markus Kuhn: UTF-8 and Unicode FAQ for UNIX/Linux.</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>*</dt>
 <dd>Bruno Haible: Unicode HOWTO.</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-locale/">locale</a></code>(1), <code><a href="/docs/linux/man/3-setlocale/">setlocale</a></code>(3), <code><a href="/docs/linux/man/7-charsets/">charsets</a></code>(7), <code><a href="/docs/linux/man/7-utf-8/">utf-8</a></code>(7)</p>

@@ -27,7 +27,7 @@ description: "claesy.f –"
  on return ( CS1, SN1 ) is the unit eigenvector for RT1, hence
  [ CS1 SN1 ] . [ A B ] . [ CS1 -SN1 ] = [ RT1 0 ]
  [ -SN1 CS1 ] [ B C ] [ SN1 CS1 ] [ 0 RT2 ]</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>A</i> </dd>
@@ -60,7 +60,7 @@ description: "claesy.f –"
 <pre> SN1 is COMPLEX
  If EVSCAL .NE. 0, ( CS1, SN1 ) is the unit right eigenvector
  for RT1.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

@@ -4,6 +4,7 @@ name: "rdma_reg_msgs"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_reg_msgs/"
+description: "rdma_reg_msgs - register data buffer(s) for sending or receiving messages."
 ---
 
 rdma_reg_msgs - register data buffer(s) for sending or receiving messages.

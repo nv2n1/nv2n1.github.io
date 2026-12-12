@@ -51,14 +51,12 @@ description: "Heimdal GSS-API functions –"
 <p> If there is a duplicate member of the oid, the new member is not added to to the set. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i> minor status code.<br/>
+<dd> <i>minor_status</i> minor status code.<br/>
  <i>member_oid</i> member to add to the oid set<br/>
  <i>oid_set</i> oid set to add the member too</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> a gss_error code, see <code>gss_display_status()</code> about printing the error code.</dd></dl>
+<dd> a gss_error code, see <code>gss_display_status()</code> about printing the error code.</dd></dl>
 <h3>GSSAPI_LIB_FUNCTION OM_uint32 GSSAPI_LIB_CALL gss_canonicalize_name (OM_uint32 *minor_status, gss_const_name_tinput_name, const gss_OIDmech_type, gss_name_t *output_name)</h3>
 <p> gss_canonicalize_name takes a Internal Name (IN) and converts in into a mechanism specific Mechanism Name (MN). </p>
 <p> The input name may multiple name, or generic name types. </p>
@@ -66,21 +64,18 @@ description: "Heimdal GSS-API functions –"
 <p> For more information about <code>Internal names and mechanism names</code>. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i> minor status code.<br/>
+<dd> <i>minor_status</i> minor status code.<br/>
  <i>input_name</i> name to covert, unchanged by <code>gss_canonicalize_name()</code>.<br/>
  <i>mech_type</i> the type to convert Name too.<br/>
  <i>output_name</i> the resulting type, release with <code>gss_release_name()</code>, independent of input_name.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> a gss_error code, see <code>gss_display_status()</code> about printing the error code.</dd></dl>
+<dd> a gss_error code, see <code>gss_display_status()</code> about printing the error code.</dd></dl>
 <h3>GSSAPI_LIB_FUNCTION OM_uint32 GSSAPI_LIB_CALL gss_display_status (OM_uint32 *minor_status, OM_uint32status_value, intstatus_type, const gss_OIDmech_type, OM_uint32 *message_context, gss_buffer_tstatus_string)</h3>
 <p> Convert a GSS-API status code to text </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i> minor status code<br/>
+<dd> <i>minor_status</i> minor status code<br/>
  <i>status_value</i> status value to convert<br/>
  <i>status_type</i> One of: GSS_C_GSS_CODE &#8211; status_value is a GSS status code, GSS_C_MECH_CODE &#8211; status_value is a mechanism status code<br/>
  <i>mech_type</i> underlying mechanism. Use GSS_C_NO_OID to obtain the system default.<br/>
@@ -88,24 +83,20 @@ description: "Heimdal GSS-API functions –"
  <i>status_string</i> the allocated text representation. Release with gss_release_buffer()</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> a gss_error code.</dd></dl>
+<dd> a gss_error code.</dd></dl>
 <h3>GSSAPI_LIB_FUNCTION OM_uint32 GSSAPI_LIB_CALL gss_export_name (OM_uint32 *minor_status, gss_const_name_tinput_name, gss_buffer_texported_name)</h3>
 <p> Convert a GGS-API name from internal form to contiguous string. </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>gss_import_name()</code>, <code>Internal names and mechanism names</code>.</dd></dl>
+<dd> <code>gss_import_name()</code>, <code>Internal names and mechanism names</code>.</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i> minor status code<br/>
+<dd> <i>minor_status</i> minor status code<br/>
  <i>input_name</i> input name in internal name form<br/>
  <i>exported_name</i> output name in contiguos string form</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> a gss_error code, see <code>gss_display_status()</code> about printing the error code.</dd></dl>
+<dd> a gss_error code, see <code>gss_display_status()</code> about printing the error code.</dd></dl>
 <h3>GSSAPI_LIB_FUNCTION OM_uint32 GSSAPI_LIB_CALL gss_import_name (OM_uint32 *minor_status, const gss_buffer_tinput_name_buffer, const gss_OIDinput_name_type, gss_name_t *output_name)</h3>
 <p> Convert a GGS-API name from contiguous string to internal form. </p>
 <p> Type of name and their format:</p>
@@ -124,19 +115,16 @@ description: "Heimdal GSS-API functions –"
 <dd> GSS_KRB5_NT_PRINCIPAL_NAME</dd></dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>gss_export_name()</code>, <code>Internal names and mechanism names</code>.</dd></dl>
+<dd> <code>gss_export_name()</code>, <code>Internal names and mechanism names</code>.</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i> minor status code<br/>
+<dd> <i>minor_status</i> minor status code<br/>
  <i>input_name_buffer</i> import name buffer<br/>
  <i>input_name_type</i> type of the import name buffer<br/>
  <i>output_name</i> the resulting type, release with <code>gss_release_name()</code>, independent of input_name</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> a gss_error code, see <code>gss_display_status()</code> about printing the error code.</dd></dl>
+<dd> a gss_error code, see <code>gss_display_status()</code> about printing the error code.</dd></dl>
 <h3>GSSAPI_LIB_FUNCTION OM_uint32 GSSAPI_LIB_CALL gss_init_sec_context (OM_uint32 *minor_status, gss_const_cred_id_tinitiator_cred_handle, gss_ctx_id_t *context_handle, gss_const_name_ttarget_name, const gss_OIDinput_mech_type, OM_uint32req_flags, OM_uint32time_req, const gss_channel_bindings_tinput_chan_bindings, const gss_buffer_tinput_token, gss_OID *actual_mech_type, gss_buffer_toutput_token, OM_uint32 *ret_flags, OM_uint32 *time_rec)</h3>
 <p> As the initiator build a context with an acceptor. </p>
 <p> Returns in the major</p>
@@ -149,8 +137,7 @@ description: "Heimdal GSS-API functions –"
 <dd> error code &#8211; any other error code</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i> minor status code.<br/>
+<dd> <i>minor_status</i> minor status code.<br/>
  <i>initiator_cred_handle</i> the credential to use when building the context, if GSS_C_NO_CREDENTIAL is passed, the default credential for the mechanism will be used.<br/>
  <i>context_handle</i> a pointer to a context handle, will be returned as long as there is not an error.<br/>
  <i>target_name</i> the target name of acceptor, created using <code>gss_import_name()</code>. The name is can be of any name types the mechanism supports, check supported name types with gss_inquire_names_for_mech().<br/>
@@ -165,14 +152,12 @@ description: "Heimdal GSS-API functions –"
  <i>time_rec</i> amount of time this context is valid for</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> a gss_error code, see <code>gss_display_status()</code> about printing the error code.</dd></dl>
+<dd> a gss_error code, see <code>gss_display_status()</code> about printing the error code.</dd></dl>
 <h3>GSSAPI_LIB_FUNCTION OM_uint32 GSSAPI_LIB_CALL gss_inquire_attrs_for_mech (OM_uint32 *minor_status, gss_const_OIDmech, gss_OID_set *mech_attr, gss_OID_set *known_mech_attrs)</h3>
 <p> List support attributes for a mech and/or all mechanisms. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i> minor status code<br/>
+<dd> <i>minor_status</i> minor status code<br/>
  <i>mech</i> given together with mech_attr will return the list of attributes for mechanism, can optionally be GSS_C_NO_OID.<br/>
  <i>mech_attr</i> see mech parameter, can optionally be NULL, release with gss_release_oid_set().<br/>
  <i>known_mech_attrs</i> all attributes for mechanisms supported, release with gss_release_oid_set().</dd></dl>
@@ -180,28 +165,24 @@ description: "Heimdal GSS-API functions –"
 <p> Returns different protocol names and description of the mechanism. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i> minor status code<br/>
+<dd> <i>minor_status</i> minor status code<br/>
  <i>desired_mech</i> mech list query<br/>
  <i>sasl_mech_name</i> SASL GS2 protocol name<br/>
  <i>mech_name</i> gssapi protocol name<br/>
  <i>mech_description</i> description of gssapi mech</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> returns GSS_S_COMPLETE or a error code.</dd></dl>
+<dd> returns GSS_S_COMPLETE or a error code.</dd></dl>
 <h3>GSSAPI_LIB_FUNCTION int GSSAPI_LIB_CALL gss_oid_equal (gss_const_OIDa, gss_const_OIDb)</h3>
 <p> Compare two GSS-API OIDs with each other. </p>
 <p> GSS_C_NO_OID matches nothing, not even it-self. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>a</i> first oid to compare<br/>
+<dd> <i>a</i> first oid to compare<br/>
  <i>b</i> second oid to compare</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> non-zero when both oid are the same OID, zero when they are not the same.</dd></dl>
+<dd> non-zero when both oid are the same OID, zero when they are not the same.</dd></dl>
 <h3>GSSAPI_LIB_FUNCTION OM_uint32 GSSAPI_LIB_CALL gss_release_cred (OM_uint32 *minor_status, gss_cred_id_t *cred_handle)</h3>
 <p> Release a credentials </p>
 <p> Its ok to release the GSS_C_NO_CREDENTIAL/NULL credential, it will return a GSS_S_COMPLETE error code. On return cred_handle is set ot GSS_C_NO_CREDENTIAL. </p>
@@ -213,13 +194,11 @@ description: "Heimdal GSS-API functions –"
 </code></pre>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i> minor status return code, mech specific<br/>
+<dd> <i>minor_status</i> minor status return code, mech specific<br/>
  <i>cred_handle</i> a pointer to the credential too release</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> an gssapi error code</dd></dl>
+<dd> an gssapi error code</dd></dl>
 <h3>GSSAPI_LIB_FUNCTION OM_uint32 GSSAPI_LIB_CALL gss_release_iov_buffer (OM_uint32 *minor_status, gss_iov_buffer_desc *iov, intiov_count)</h3>
 <p> Free all buffer allocated by <code>gss_wrap_iov()</code> or <code>gss_unwrap_iov()</code> by looking at the GSS_IOV_BUFFER_FLAG_ALLOCATED flag.</p>
 <h3>GSSAPI_LIB_FUNCTION OM_uint32 GSSAPI_LIB_CALL gss_release_name (OM_uint32 *minor_status, gss_name_t *input_name)</h3>
@@ -227,21 +206,18 @@ description: "Heimdal GSS-API functions –"
 <p> import_name can point to NULL or be NULL, or a pointer to a gss_name_t structure. If it was a pointer to gss_name_t, the pointer will be set to NULL on success and failure. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i> minor status code<br/>
+<dd> <i>minor_status</i> minor status code<br/>
  <i>input_name</i> name to free</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> a gss_error code, see <code>gss_display_status()</code> about printing the error code.</dd></dl>
+<dd> a gss_error code, see <code>gss_display_status()</code> about printing the error code.</dd></dl>
 <h3>GSSAPI_LIB_FUNCTION OM_uint32 GSSAPI_LIB_CALL gss_unwrap_iov (OM_uint32 *minor_status, gss_ctx_id_tcontext_handle, int *conf_state, gss_qop_t *qop_state, gss_iov_buffer_desc *iov, intiov_count)</h3>
 <p> Decrypt or verifies the signature on the data.</p>
 <h3>GSSAPI_LIB_FUNCTION OM_uint32 GSSAPI_LIB_CALL gss_wrap (OM_uint32 *minor_status, gss_const_ctx_id_tcontext_handle, intconf_req_flag, gss_qop_tqop_req, const gss_buffer_tinput_message_buffer, int *conf_state, gss_buffer_toutput_message_buffer)</h3>
 <p> Wrap a message using either confidentiality (encryption + signature) or sealing (signature). </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i> minor status code.<br/>
+<dd> <i>minor_status</i> minor status code.<br/>
  <i>context_handle</i> context handle.<br/>
  <i>conf_req_flag</i> if non zero, confidentiality is requestd.<br/>
  <i>qop_req</i> type of protection needed, in most cases it GSS_C_QOP_DEFAULT should be passed in.<br/>

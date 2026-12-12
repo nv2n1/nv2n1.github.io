@@ -4,6 +4,7 @@ name: "stdchar_traitsfind"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchar_traitsfind/"
+description: "std::char_traits<CharT>::find - std::char_traits<CharT>::find"
 ---
 
 std::char_traits&lt;CharT&gt;::find - std::char_traits&lt;CharT&gt;::find

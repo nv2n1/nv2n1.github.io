@@ -4,6 +4,7 @@ name: "stdweak_ptrlock"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdweak_ptrlock/"
+description: "std::weak_ptr<T>::lock - std::weak_ptr<T>::lock"
 ---
 
 std::weak_ptr&lt;T&gt;::lock - std::weak_ptr&lt;T&gt;::lock
@@ -56,12 +57,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;weak_ptr&lt;&gt; not yet initialized 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;observe() unable to lock weak_ptr&lt;&gt; 
-&nbsp;<wbr>&nbsp;weak_ptr&lt;&gt; initialized with shared_ptr. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;observe() able to lock weak_ptr&lt;&gt;, value=42 
-&nbsp;<wbr>&nbsp;shared_ptr&lt;&gt; has been destructed due to scope exit. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;observe() unable to lock weak_ptr&lt;&gt; 
+&nbsp;&nbsp;weak_ptr&lt;&gt; not yet initialized 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;observe() unable to lock weak_ptr&lt;&gt; 
+&nbsp;&nbsp;weak_ptr&lt;&gt; initialized with shared_ptr. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;observe() able to lock weak_ptr&lt;&gt;, value=42 
+&nbsp;&nbsp;shared_ptr&lt;&gt; has been destructed due to scope exit. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;observe() unable to lock weak_ptr&lt;&gt; 
 
  
 
@@ -77,5 +78,5 @@ LWG_2316 C++11 lock() was not required to be atomic, but required to be noexcept
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the referenced object was already deleted 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the referenced object was already deleted 
 expired <i>(public member function)</i> 

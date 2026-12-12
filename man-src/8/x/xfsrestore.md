@@ -30,12 +30,11 @@ description: "xfsrestore – XFS filesystem incremental restore utility"
 <dt><code>-e</code></dt>
 <dd>Prevents <i>xfsrestore</i> from overwriting existing files in the <i>dest</i> directory.</dd>
 <dt><code>-f</code> <i>source</i> [ <code>-f</code> <i>source</i> &#8230; ]</dt>
-<dd>Specifies a source of the dump to be restored. This can be the pathname of a device (such as a tape drive), a regular file or a remote tape drive (see <i><a href="/docs/linux/man/8-rmt/">rmt</a></i>(8)). This option must be omitted if the standard input option (a lone <code>&#8211;</code> preceding the <i>dest</i> specification) is specified.</dd>
+<dd>Specifies a source of the dump to be restored. This can be the pathname of a device (such as a tape drive), a regular file or a remote tape drive (see <i><a href="/docs/linux/man/8-rmt/">rmt</a></i>(8)). This option must be omitted if the standard input option (a lone <code>--</code> preceding the <i>dest</i> specification) is specified.</dd>
 <dt><code>-i</code></dt>
 <dd>Selects interactive operation. Once the on-media directory hierarchy has been read, an interactive dialogue is begun. The operator uses a small set of commands to peruse the directory hierarchy, selecting files and subtrees for extraction. The available commands are given below. Initially nothing is selected, except for those subtrees specified with <code>-s</code> command line options.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ls</code> [<i>arg</i>]</dt>
 <dd>List the entries in the current directory or the specified directory, or the specified non-directory file entry. Both the entry&#8217;s original inode number and name are displayed. Entries that are directories are appended with a `/&#8217;. Entries that have been selected for extraction are prepended with a `*&#8217;.</dd>
 <dt><code>cd</code> [<i>arg</i>]</dt>
@@ -70,8 +69,7 @@ description: "xfsrestore – XFS filesystem incremental restore utility"
 <dt><code>-t</code></dt>
 <dd>Displays the contents of the dump, but does not create or modify any files or directories. It may be desirable to set the verbosity level to <code>silent</code> when using this option.</dd>
 <dt><code>-v</code> <i>verbosity</i></dt>
-<dd>
-</dd><dt><code>-v</code> <i>subsys</i>=<i>verbosity</i>[,<i>subsys</i>=<i>verbosity</i>,&#8230;]</dt>
+<dt><code>-v</code> <i>subsys</i>=<i>verbosity</i>[,<i>subsys</i>=<i>verbosity</i>,&#8230;]</dt>
 <dd>Specifies the level of detail used for messages displayed during the course of the restore. The <i>verbosity</i> argument can be passed as either a string or an integer. If passed as a string the following values may be used: <code>silent</code>, <code>verbose</code>, <code>trace</code>, <code>debug</code>, or <code>nitty</code>. If passed as an integer, values from 0-5 may be used. The values 0-4 correspond to the strings already listed. The value 5 can be used to produce even more verbose debug output. </dd>
 <p> The first form of this option activates message logging across all restore subsystems. The second form allows the message logging level to be controlled on a per-subsystem basis. The two forms can be combined (see the example below). The argument <i>subsys</i> can take one of the following values: <code>general</code>, <code>proc</code>, <code>drive</code>, <code>media</code>, <code>inventory</code>, and <code>tree</code>. </p>
 <p> For example, to restore the root filesystem with tracing activated for all subsystems: <code> </p>
@@ -116,8 +114,8 @@ description: "xfsrestore – XFS filesystem incremental restore utility"
 <dd>Specifies a subtree to exclude. This is the converse of the <code>-s</code> option. Any number of <code>-X</code> options are allowed. Each subtree is specified as a pathname relative to the restore <i>dest</i>. If a directory is specified, the directory and all files beneath that directory are excluded.</dd>
 <dt><code>-Y</code> <i>io_ring_length</i></dt>
 <dd>Specify I/O buffer ring length. <i>xfsrestore</i> uses a ring of input buffers to achieve maximum throughput when restoring from tape drives. The default ring length is 3. However, this is not currently enabled on Linux yet, making this option benign.</dd>
-<dt><code>&#8211;</code></dt>
-<dd>A lone <code>&#8211;</code> causes the standard input to be read as the source of the dump to be restored. Standard input can be a pipe from another utility (such as <i><a href="/docs/linux/man/8-xfsdump/">xfsdump</a></i>(8)) or a redirected file. This option cannot be used with the <code>-f</code> option. The <code>&#8211;</code> must follow all other options, and precede the <i>dest</i> specification.</dd></dl>
+<dt><code>--</code></dt>
+<dd>A lone <code>--</code> causes the standard input to be read as the source of the dump to be restored. Standard input can be a pipe from another utility (such as <i><a href="/docs/linux/man/8-xfsdump/">xfsdump</a></i>(8)) or a redirected file. This option cannot be used with the <code>-f</code> option. The <code>--</code> must follow all other options, and precede the <i>dest</i> specification.</dd></dl>
 <p> The dumped filesystem is restored into the <i>dest</i> directory. There is no default; the <i>dest</i> must be specified.</p>
 <h2>Notes</h2>
 <h3>Cumulative Restoration</h3>

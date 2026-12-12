@@ -4,6 +4,7 @@ name: "stdshared_locklock"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_locklock/"
+description: "std::shared_lock<Mutex>::lock - std::shared_lock<Mutex>::lock"
 ---
 
 std::shared_lock&lt;Mutex&gt;::lock - std::shared_lock&lt;Mutex&gt;::lock
@@ -86,17 +87,17 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Two readers reading from file. 
-&nbsp;<wbr>&nbsp;A writer competes with them. 
-&nbsp;<wbr>&nbsp;Contents read by reader #1: Original content. 
-&nbsp;<wbr>&nbsp;Contents read by reader #2: Original content. 
-&nbsp;<wbr>&nbsp;New content saved. 
-&nbsp;<wbr>&nbsp;The first few operations to file are done. 
-&nbsp;<wbr>&nbsp;Contents read by reader #3: New content
+&nbsp;&nbsp;Two readers reading from file. 
+&nbsp;&nbsp;A writer competes with them. 
+&nbsp;&nbsp;Contents read by reader #1: Original content. 
+&nbsp;&nbsp;Contents read by reader #2: Original content. 
+&nbsp;&nbsp;New content saved. 
+&nbsp;&nbsp;The first few operations to file are done. 
+&nbsp;&nbsp;Contents read by reader #3: New content
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tries to lock the associated mutex 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tries to lock the associated mutex 
 try_lock <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unlocks the associated mutex 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unlocks the associated mutex 
 unlock <i>(public member function)</i> 

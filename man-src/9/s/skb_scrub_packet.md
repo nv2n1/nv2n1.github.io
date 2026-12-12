@@ -4,6 +4,7 @@ name: "skb_scrub_packet"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_scrub_packet/"
+description: "skb_scrub_packet - scrub an skb"
 ---
 
 skb_scrub_packet - scrub an skb
@@ -15,7 +16,7 @@ skb_scrub_packet - scrub an skb
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to clean</dd></dl>
+<dl><dd>buffer to clean</dd></dl>
  
 
  <i>xnet</i>

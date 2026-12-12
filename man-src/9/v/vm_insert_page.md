@@ -13,8 +13,7 @@ description: "vm_insert_page – insert single page into user vma"
 <h2>Arguments</h2>
 <p><i>vma</i></p>
 <dl>
-<dd>
-</dd><dd>user vma to map to</dd></dl>
+<dd>user vma to map to</dd></dl>
 <p> <i>addr</i></p>
 <dl>
 <dd>target user address of this page</dd></dl>

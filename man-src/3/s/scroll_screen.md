@@ -5,6 +5,7 @@ name: "scroll_screen"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-scroll_screen/"
+description: "scroll_screen – Requests a hardware scroll request. Allegro game programming library."
 ---
 
 <p> scroll_screen &#8211; Requests a hardware scroll request. Allegro game programming library.  </p>

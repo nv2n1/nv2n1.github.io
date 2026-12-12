@@ -4,6 +4,7 @@ name: "ether_addr_copy"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-ether_addr_copy/"
+description: "ether_addr_copy - Copy an Ethernet address"
 ---
 
 ether_addr_copy - Copy an Ethernet address
@@ -15,7 +16,7 @@ ether_addr_copy - Copy an Ethernet address
 <h2>Arguments</h2>
 
 <i>dst</i>
-<dl><dd></dd><dd>Pointer to a six-byte array Ethernet address destination</dd></dl>
+<dl><dd>Pointer to a six-byte array Ethernet address destination</dd></dl>
  
 
  <i>src</i>

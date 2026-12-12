@@ -11,12 +11,12 @@ description: "gcj – Ahead-of-time compiler for the Java language"
 <p> gcj &#8211; Ahead-of-time compiler for the Java language </p>
 <h2>SYNOPSIS</h2>
 <p> gcj [<code>-I</code><i>dir</i>&#8230;] [<code>-d</code> <i>dir</i>&#8230;]<br/>
-&nbsp;<wbr>[<code>&#8211;CLASSPATH</code>=<i>path</i>]&nbsp;<wbr>[<code>&#8211;classpath</code>=<i>path</i>]<br/>
-&nbsp;<wbr>[<code>-f</code><i>option</i>&#8230;]&nbsp;<wbr>[<code>&#8211;encoding</code>=<i>name</i>]<br/>
-&nbsp;<wbr>[<code>&#8211;main</code>=<i>classname</i>]&nbsp;<wbr>[<code>-D</code><i>name</i>[=<i>value</i>]&#8230;]<br/>
-&nbsp;<wbr>[<code>-C</code>]&nbsp;<wbr>[<code>&#8211;resource</code>&nbsp;<wbr><i>resource-name</i>]&nbsp;<wbr>[<code>-d</code>&nbsp;<wbr><i>directory</i>]<br/>
-&nbsp;<wbr>[<code>-W</code><i>warn</i>&#8230;]<br/>
-&nbsp;<wbr><i>sourcefile</i>&#8230;</p>
+&nbsp;[<code>--CLASSPATH</code>=<i>path</i>]&nbsp;[<code>--classpath</code>=<i>path</i>]<br/>
+&nbsp;[<code>-f</code><i>option</i>&#8230;]&nbsp;[<code>--encoding</code>=<i>name</i>]<br/>
+&nbsp;[<code>--main</code>=<i>classname</i>]&nbsp;[<code>-D</code><i>name</i>[=<i>value</i>]&#8230;]<br/>
+&nbsp;[<code>-C</code>]&nbsp;[<code>--resource</code>&nbsp;<i>resource-name</i>]&nbsp;[<code>-d</code>&nbsp;<i>directory</i>]<br/>
+&nbsp;[<code>-W</code><i>warn</i>&#8230;]<br/>
+&nbsp;<i>sourcefile</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> As <code>gcj</code> is just another front end to <code>gcc</code>, it supports many of the same options as gcc. This manual only documents the options specific to <code>gcj</code>.</p>
 <h2>OPTIONS</h2>
@@ -28,16 +28,13 @@ description: "gcj – Ahead-of-time compiler for the Java language"
 <dt><i>file</i><code>.class</code></dt>
 <dd> Java bytecode files.</dd>
 <dt><i>file</i><code>.zip</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.jar</code></dt>
+<dt><i>file</i><code>.jar</code></dt>
 <dd> An archive containing one or more <tt>&quot;.class&quot;</tt> files, all of which are compiled. The archive may be compressed. Files in an archive which don&#8217;t end with <code>.class</code> are treated as resource files; they are compiled into the resulting object file as <code>core:</code> URLs.</dd>
 <dt><code>@</code><i>file</i></dt>
 <dd> A file containing a whitespace-separated list of input file names. (Currently, these must all be <tt>&quot;.java&quot;</tt> source files, but that may change.) Each named file is compiled, just as if it had been on the command line.</dd>
 <dt><i>library</i><code>.a</code></dt>
-<dd>
-</dd><dt><i>library</i><code>.so</code></dt>
-<dd>
-</dd><dt><code>-l</code><i>libname</i></dt>
+<dt><i>library</i><code>.so</code></dt>
+<dt><code>-l</code><i>libname</i></dt>
 <dd> Libraries to use when linking. See the <code>gcc</code> manual.</dd></dl>
 <p> You can specify more than one input file on the <code>gcj</code> command line, in which case they will all be compiled. If you specify a <tt>&quot;-o </tt>FILENAME<tt>&quot;</tt> option, all the input files will be compiled together, producing a single output file, named <i></i><i>FILENAME</i><i></i>. This is allowed even when using <tt>&quot;-S&quot;</tt> or <tt>&quot;-c&quot;</tt>, but not when using <tt>&quot;-C&quot;</tt> or <tt>&quot;--resource&quot;</tt>. (This is an extension beyond the what plain <code>gcc</code> allows.) (If more than one input file is specified, all must currently be <tt>&quot;.java&quot;</tt> files, though we hope to fix this.)</p>
 <h2>Input Options</h2>
@@ -46,13 +43,13 @@ description: "gcj – Ahead-of-time compiler for the Java language"
 <dl>
 <dt><code>-I</code><i>dir</i></dt>
 <dd> All directories specified by <tt>&quot;-I&quot;</tt> are kept in order and prepended to the class path constructed from all the other options. Unless compatibility with tools like <tt>&quot;javac&quot;</tt> is important, we recommend always using <tt>&quot;-I&quot;</tt> instead of the other options for manipulating the class path.</dd>
-<dt><code>&#8211;classpath=</code><i>path</i></dt>
+<dt><code>--classpath=</code><i>path</i></dt>
 <dd> This sets the class path to <i>path</i>, a colon-separated list of paths (on Windows-based systems, a semicolon-separate list of paths). This does not override the builtin (&#8220;boot&#8221;) search path.</dd>
-<dt><code>&#8211;CLASSPATH=</code><i>path</i></dt>
+<dt><code>--CLASSPATH=</code><i>path</i></dt>
 <dd> Deprecated synonym for <tt>&quot;--classpath&quot;</tt>.</dd>
-<dt><code>&#8211;bootclasspath=</code><i>path</i></dt>
+<dt><code>--bootclasspath=</code><i>path</i></dt>
 <dd> Where to find the standard builtin classes, such as <tt>&quot;java.lang.String&quot;</tt>.</dd>
-<dt><code>&#8211;extdirs=</code><i>path</i></dt>
+<dt><code>--extdirs=</code><i>path</i></dt>
 <dd> For each directory in the <i>path</i>, place the contents of that directory at the end of the class path.</dd>
 <dt><code>CLASSPATH</code></dt>
 <dd> This is an environment variable which holds a list of paths.</dd></dl>
@@ -61,7 +58,7 @@ description: "gcj – Ahead-of-time compiler for the Java language"
 <dt>*</dt>
 <dd> First come all directories specified via <tt>&quot;-I&quot;</tt>.</dd>
 <dt>*</dt>
-<dd> If <code>&#8211;classpath</code> is specified, its value is appended. Otherwise, if the <tt>&quot;CLASSPATH&quot;</tt> environment variable is specified, then its value is appended. Otherwise, the current directory (<tt>&quot;.&quot;</tt>) is appended.</dd>
+<dd> If <code>--classpath</code> is specified, its value is appended. Otherwise, if the <tt>&quot;CLASSPATH&quot;</tt> environment variable is specified, then its value is appended. Otherwise, the current directory (<tt>&quot;.&quot;</tt>) is appended.</dd>
 <dt>*</dt>
 <dd> If <tt>&quot;--bootclasspath&quot;</tt> was specified, append its value. Otherwise, append the built-in system directory, <i>libgcj.jar</i>.</dd>
 <dt>*</dt>
@@ -103,7 +100,7 @@ description: "gcj – Ahead-of-time compiler for the Java language"
 <dd> Link the Java packages(s) with the flag <tt>&quot;-lgij&quot;</tt>, which links in the <tt>&quot;main&quot;</tt> routine from the <tt>&quot;gij&quot;</tt> command. This allows you to select the class whose <tt>&quot;main&quot;</tt> method you want to run when you run the application. You can also use other <tt>&quot;gij&quot;</tt> flags, such as <tt>&quot;-D&quot;</tt> flags to set properties. Using the <tt>&quot;-lgij&quot;</tt> library (rather than the <tt>&quot;gij&quot;</tt> program of the previous mechanism) has some advantages: it is compatible with static linking, and does not require configuring or installing libraries.</dd></dl>
 <p> These <tt>&quot;gij&quot;</tt> options relate to linking an executable:</p>
 <dl>
-<dt><code>&#8211;main=</code><i></i><i>CLASSNAME</i><i></i></dt>
+<dt><code>--main=</code><i></i><i>CLASSNAME</i><i></i></dt>
 <dd> This option is used when linking to specify the name of the class whose <tt>&quot;main&quot;</tt> method should be invoked when the resulting executable is run.</dd>
 <dt><code>-D</code><i>name</i><code>[=</code><i>value</i><code>]</code></dt>
 <dd> This option can only be used with <tt>&quot;--main&quot;</tt>. It defines a system property named <i>name</i> with value <i>value</i>. If <i>value</i> is not specified then it defaults to the empty string. These system properties are initialized at the program&#8217;s startup and can be retrieved at runtime using the <tt>&quot;java.lang.System.getProperty&quot;</tt> method.</dd>
@@ -118,7 +115,7 @@ description: "gcj – Ahead-of-time compiler for the Java language"
 <dl>
 <dt><code>-C</code></dt>
 <dd> This option is used to tell <code>gcj</code> to generate bytecode (<i>.class</i> files) rather than object code.</dd>
-<dt><code>&#8211;resource</code> <i>resource-name</i></dt>
+<dt><code>--resource</code> <i>resource-name</i></dt>
 <dd> This option is used to tell <code>gcj</code> to compile the contents of a given file to object code so it may be accessed at runtime with the core protocol handler as <code>core:/</code><i>resource-name</i>. Note that <i>resource-name</i> is the name of the resource as found at runtime; for instance, it could be used in a call to <tt>&quot;ResourceBundle.getBundle&quot;</tt>. The actual file name to be compiled this way must be specified separately.</dd>
 <dt><code>-ftarget=</code><i></i><i>VERSION</i><i></i></dt>
 <dd> This can be used with <code>-C</code> to choose the version of bytecode emitted by <code>gcj</code>. The default is <code>1.5</code>. When not generating bytecode, this option has no effect.</dd>
@@ -134,10 +131,10 @@ description: "gcj – Ahead-of-time compiler for the Java language"
 <dd> Don&#8217;t recognize the <tt>&quot;assert&quot;</tt> keyword. This is for compatibility with older versions of the language specification.</dd>
 <dt><code>-fno-optimize-static-class-initialization</code></dt>
 <dd> When the optimization level is greater or equal to <tt>&quot;-O2&quot;</tt>, <code>gcj</code> will try to optimize the way calls into the runtime are made to initialize static classes upon their first use (this optimization isn&#8217;t carried out if <tt>&quot;-C&quot;</tt> was specified.) When compiling to native code, <tt>&quot;-fno-optimize-static-class-initialization&quot;</tt> will turn this optimization off, regardless of the optimization level in use.</dd>
-<dt><code>&#8211;disable-assertions[=</code><i>class-or-package</i><code>]</code></dt>
+<dt><code>--disable-assertions[=</code><i>class-or-package</i><code>]</code></dt>
 <dd> Don&#8217;t include code for checking assertions in the compiled code. If <tt>&quot;=</tt>class-or-package<tt>&quot;</tt> is missing disables assertion code generation for all classes, unless overridden by a more specific <tt>&quot;--enable-assertions&quot;</tt> flag. If <i>class-or-package</i> is a class name, only disables generating assertion checks within the named class or its inner classes. If <i>class-or-package</i> is a package name, disables generating assertion checks within the named package or a subpackage. </dd>
 <p> By default, assertions are enabled when generating class files or when not optimizing, and disabled when generating optimized binaries.</p>
-<dt><code>&#8211;enable-assertions[=</code><i>class-or-package</i><code>]</code></dt>
+<dt><code>--enable-assertions[=</code><i>class-or-package</i><code>]</code></dt>
 <dd> Generates code to check assertions. The option is perhaps misnamed, as you still need to turn on assertion checking at run-time, and we don&#8217;t support any easy way to do that. So this flag isn&#8217;t very useful yet, except to partially override <tt>&quot;--disable-assertions&quot;</tt>.</dd>
 <dt><code>-findirect-dispatch</code></dt>
 <dd> <code>gcj</code> has a special binary compatibility ABI, which is enabled by the <tt>&quot;-findirect-dispatch&quot;</tt> option. In this mode, the code generated by <code>gcj</code> honors the binary compatibility guarantees in the Java Language Specification, and the resulting object files do not need to be directly linked against their dependencies. Instead, all dependencies are looked up at runtime. This allows free mixing of interpreted and compiled code. </dd>

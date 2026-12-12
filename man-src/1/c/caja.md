@@ -17,40 +17,37 @@ description: "Caja – The MATE File Manager"
 <p> This manual page briefly documents the <code>caja</code> command.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;browser</code></dt>
+<dt><code>--browser</code></dt>
 <dd> Open a browser window.</dd>
-<dt><code>-c, &#8211;check</code></dt>
+<dt><code>-c, --check</code></dt>
 <dd> Perform a quick set of self-check tests.</dd>
-<dt><code>&#8211;display=DISPLAY</code></dt>
+<dt><code>--display=DISPLAY</code></dt>
 <dd> X display to use.</dd>
-<dt><code>-g, &#8211;geometry=</code><i>GEOMETRY</i></dt>
+<dt><code>-g, --geometry=</code><i>GEOMETRY</i></dt>
 <dd> Create the initial window with the given geometry.</dd>
-<dt><code>-n, &#8211;no-default-window</code></dt>
+<dt><code>-n, --no-default-window</code></dt>
 <dd> Only create windows for explicitly specified URIs.</dd>
-<dt><code>&#8211;no-desktop</code></dt>
+<dt><code>--no-desktop</code></dt>
 <dd> Do not manage the desktop (ignore the preference set in the preferences dialog).</dd>
-<dt><code>-q, &#8211;quit</code></dt>
+<dt><code>-q, --quit</code></dt>
 <dd> Quit Caja.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print current version information and exit.</dd>
-<dt><code>-?, -h, &#8211;help</code></dt>
+<dt><code>-?, -h, --help</code></dt>
 <dd> Print standard command line options.</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Print all command line options.</dd></dl>
 <p> This program also accepts the standard GTK options. </p>
 <h2>EXAMPLES</h2>
 <p> <code>caja <a href="ftp://ftp.kernel.org/">ftp://ftp.kernel.org/</a></code></p>
 <dl>
-<dt>
-</dt><dd> Open a new Caja window on the Linux Kernel ftp server.</dd></dl>
-<p> <code>caja &#8211;no-desktop /home/user/</code></p>
+<dd> Open a new Caja window on the Linux Kernel ftp server.</dd></dl>
+<p> <code>caja --no-desktop /home/user/</code></p>
 <dl>
-<dt>
-</dt><dd> Open a Caja window in &quot;user&#8217;s&quot; home directory without managing the desktop.</dd></dl>
+<dd> Open a Caja window in &quot;user&#8217;s&quot; home directory without managing the desktop.</dd></dl>
 <p> <code>caja -g 600&#215;400</code></p>
 <dl>
-<dt>
-</dt><dd> Open a Caja window that is 600 pixels wide by 400 pixels high.</dd></dl>
+<dd> Open a Caja window that is 600 pixels wide by 400 pixels high.</dd></dl>
 <h2>BUGS</h2>
 <h3>Should you encounter any bugs, they may be reported at:</h3>
 <p> <a rel="nofollow" href="http://github.com/mate-desktop/caja/issues">http://github.com/mate-desktop/caja/issues</a></p>

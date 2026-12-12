@@ -10,7 +10,7 @@ description: "ranger – visual file manager"
 
 <p>ranger &#8211; visual file manager</p>
 
-<p> <code>ranger</code> [<code>&#8211;version</code>] [<code>&#8211;help</code>] [<code>&#8211;debug</code>] [<code>&#8211;clean</code>] [<code>&#8211;cachedir</code>=<i>directory</i>] [<code>&#8211;confdir</code>=<i>directory</i>] [<code>&#8211;datadir</code>=<i>directory</i>] [<code>&#8211;copy-config</code>=<i>which</i>] [<code>&#8211;choosefile</code>=<i>target</i>] [<code>&#8211;choosefiles</code>=<i>target</i>] [<code>&#8211;choosedir</code>=<i>target</i>] [<code>&#8211;selectfile</code>=<i>filepath</i>] [<code>&#8211;show-only-dirs</code>] [<code>&#8211;list-unused-keys</code>] [<code>&#8211;list-tagged-files</code>=<i>tag</i>] [<code>&#8211;profile</code>] [<code>&#8211;cmd</code>=<i>command</i>] [<i>path &#8230;</i>]</p>
+<p> <code>ranger</code> [<code>--version</code>] [<code>--help</code>] [<code>--debug</code>] [<code>--clean</code>] [<code>--cachedir</code>=<i>directory</i>] [<code>--confdir</code>=<i>directory</i>] [<code>--datadir</code>=<i>directory</i>] [<code>--copy-config</code>=<i>which</i>] [<code>--choosefile</code>=<i>target</i>] [<code>--choosefiles</code>=<i>target</i>] [<code>--choosedir</code>=<i>target</i>] [<code>--selectfile</code>=<i>filepath</i>] [<code>--show-only-dirs</code>] [<code>--list-unused-keys</code>] [<code>--list-tagged-files</code>=<i>tag</i>] [<code>--profile</code>] [<code>--cmd</code>=<i>command</i>] [<i>path &#8230;</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> ranger is a console file manager with VI key bindings.</p>
 <h2>RESOURCES</h2>
@@ -28,41 +28,41 @@ description: "ranger – visual file manager"
 <dd> Each path will be opened in a tab and if the path is a file it will be selected. Omitting this is equivalent to providing the current directory.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Activate the debug mode: Whenever an error occurs, ranger will exit and print a full traceback. The default behavior is to merely print the name of the exception in the statusbar/log and try to keep running.</dd>
-<dt><code>-c</code>, <code>&#8211;clean</code></dt>
+<dt><code>-c</code>, <code>--clean</code></dt>
 <dd> Activate the clean mode: ranger will not access or create any configuration files nor will it leave any traces on your system. This is useful when your configuration is broken, when you want to avoid clutter, etc.</dd>
-<dt><code>&#8211;cachedir</code>=<i>dir</i></dt>
+<dt><code>--cachedir</code>=<i>dir</i></dt>
 <dd> Change the cache directory of ranger from <tt>$XDG_CACHE_HOME</tt> or ~/.cache/ranger to &#8220;dir&#8221;.</dd>
-<dt><code>-r</code> <i>dir</i>, <code>&#8211;confdir</code>=<i>dir</i></dt>
+<dt><code>-r</code> <i>dir</i>, <code>--confdir</code>=<i>dir</i></dt>
 <dd> Change the configuration directory of ranger from <tt>$XDG_CONFIG_HOME</tt> or ~/.config/ranger to &#8220;dir&#8221;.</dd>
-<dt><code>&#8211;datadir</code>=<i>dir</i></dt>
+<dt><code>--datadir</code>=<i>dir</i></dt>
 <dd> Change the data directory of ranger from <tt>$XDG_DATA_HOME</tt> or ~/.local/share/ranger to &#8220;dir&#8221;.</dd>
-<dt><code>&#8211;copy-config</code>=<i>file</i></dt>
+<dt><code>--copy-config</code>=<i>file</i></dt>
 <dd> Create copies of the default configuration files in your local configuration directory. Existing ones will not be overwritten. Possible values: <i>all</i>, <i>commands</i>, <i>commands_full</i>, <i>rc</i>, <i>rifle</i>, <i>scope</i>. </dd>
 <p> Note: You may want to disable loading of the global configuration files by exporting <i>RANGER_LOAD_DEFAULT_RC=FALSE</i> in your environment. See also: <code>FILES</code>, <code>ENVIRONMENT</code> </p>
 <p> &#8211;copy-config=<code>commands</code> will copy only a small sample configuration file with a thoroughly commented example. It is recommended to keep this file tidy to avoid getting defunct commands on ranger upgrades. The full default commands.py can be copied with &#8211;copy-config=<code>commands_full</code>, but that file will be ignored by ranger and serves only as a reference for making your own commands.</p>
-<dt><code>&#8211;choosefile</code>=<i>targetfile</i></dt>
+<dt><code>--choosefile</code>=<i>targetfile</i></dt>
 <dd> Allows you to pick a file with ranger. This changes the behavior so that when you open a file, ranger will exit and write the absolute path of that file into <i>targetfile</i>.</dd>
-<dt><code>&#8211;choosefiles</code>=<i>targetfile</i></dt>
+<dt><code>--choosefiles</code>=<i>targetfile</i></dt>
 <dd> Allows you to pick multiple files with ranger. This changes the behavior so that when you open a file, ranger will exit and write the absolute paths of all selected files into <i>targetfile</i>, adding one newline after each filename.</dd>
-<dt><code>&#8211;choosedir</code>=<i>targetfile</i></dt>
+<dt><code>--choosedir</code>=<i>targetfile</i></dt>
 <dd> Allows you to pick a directory with ranger. When you exit ranger, it will write the last visited directory into <i>targetfile</i>.</dd>
-<dt><code>&#8211;selectfile</code>=<i>targetfile</i></dt>
+<dt><code>--selectfile</code>=<i>targetfile</i></dt>
 <dd> Open ranger with <i>targetfile</i> selected. This is a legacy option, superseded by the behavior for the POSITIONAL ARGUMENTS.</dd>
-<dt><code>&#8211;show-only-dirs</code></dt>
-<dd> Display only the directories. May be used in conjunction with <code>&#8211;choosedir</code>=<i>targetfile</i>.</dd>
-<dt><code>&#8211;list-unused-keys</code></dt>
+<dt><code>--show-only-dirs</code></dt>
+<dd> Display only the directories. May be used in conjunction with <code>--choosedir</code>=<i>targetfile</i>.</dd>
+<dt><code>--list-unused-keys</code></dt>
 <dd> List common keys which are not bound to any action in the &#8220;browser&#8221; context. This list is not complete, you can bind any key that is supported by curses: use the key code returned by <tt>&quot;getch()&quot;</tt>.</dd>
-<dt><code>&#8211;list-tagged-files</code>=<i>tag</i></dt>
+<dt><code>--list-tagged-files</code>=<i>tag</i></dt>
 <dd> List all files which are tagged with the given tag. Note: Tags are single characters. The default tag is &#8220;*&#8221;</dd>
-<dt><code>&#8211;profile</code></dt>
+<dt><code>--profile</code></dt>
 <dd> Print statistics of CPU usage on exit.</dd>
-<dt><code>&#8211;cmd</code>=<i>command</i></dt>
+<dt><code>--cmd</code>=<i>command</i></dt>
 <dd> Execute the command after the configuration has been read. Use this option multiple times to run multiple commands.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the version and exit.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print a list of options and exit.</dd></dl>
 <h2>CONCEPTS</h2>
 <p> This part explains how certain parts of ranger work and how they can be used efficiently.</p>
@@ -73,8 +73,7 @@ description: "ranger – visual file manager"
 <p> This default script is <i></i>%rangerdir<i>/data/scope.sh</i>. It contains more documentation and calls to many external programs to generate previews. They are automatically used when available but completely optional.</p>
 <dl>
 <dt>For general usage:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&#8211;</dt>
 <dd> <tt>&quot;file&quot;</tt> for determining file types</dd>
@@ -88,8 +87,7 @@ description: "ranger – visual file manager"
 <dl>
 </dl>
 <dt>For enhanced file previews (with scope.sh):</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&#8211;</dt>
 <dd> <tt>&quot;img2txt&quot;</tt> (from <tt>&quot;caca-utils&quot;</tt>) for ASCII-art image previews</dd>
@@ -191,8 +189,8 @@ description: "ranger – visual file manager"
 </pre>
 <p> The macro <tt>%rangerdir</tt> expands to the directory of ranger&#8217;s python library, you can use it for something like this command:<br/>
 &nbsp;alias show_commands shell less&nbsp;<tt>%rangerdir</tt>/config/commands.py </p>
-<p> <tt>%confdir</tt> expands to the directory given by <code>&#8211;confdir</code>. </p>
-<p> <tt>%datadir</tt> expands to the directory given by <code>&#8211;datadir</code>. </p>
+<p> <tt>%confdir</tt> expands to the directory given by <code>--confdir</code>. </p>
+<p> <tt>%datadir</tt> expands to the directory given by <code>--datadir</code>. </p>
 <p> The macro <tt>%space</tt> expands to a space character. You can use it to add spaces to the end of a command when needed, while preventing editors to strip spaces off the end of the line automatically. </p>
 <p> To write a literal %, you need to escape it by writing %%. </p>
 <p> Note that macros are expanded twice when using chain. For example, to insert a space character in a chained command, you would write %%space:<br/>
@@ -467,7 +465,7 @@ setting type | example values-- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -- -- -
 <dt>freeze_files [bool] &lt;F&gt;</dt>
 <dd> When active, directories and files will not be loaded, improving performance when all the files you need are already loaded. This does not affect file previews.</dd>
 <dt>global_inode_type_filter [string]</dt>
-<dd> Like filter_inode_type, but globally for all directories. Useful in combination with <code>&#8211;choosedir</code>: </dd>
+<dd> Like filter_inode_type, but globally for all directories. Useful in combination with <code>--choosedir</code>: </dd>
 <pre>
  ranger --choosedir=/tmp/x --cmd='set global_inode_type_filter d'
 </pre>
@@ -656,12 +654,9 @@ setting type | example values-- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -- -- -
 <dt>console [-p<i>N</i>] <i>command</i></dt>
 <dd> Opens the console with the command already typed in. The cursor is placed at <i>N</i>.</dd>
 <dt>copymap <i>key</i> <i>newkey</i> [<i>newkey2</i> &#8230;]</dt>
-<dd>
-</dd><dt>copycmap <i>key</i> <i>newkey</i> [<i>newkey2</i> &#8230;]</dt>
-<dd>
-</dd><dt>copypmap <i>key</i> <i>newkey</i> [<i>newkey2</i> &#8230;]</dt>
-<dd>
-</dd><dt>copytmap <i>key</i> <i>newkey</i> [<i>newkey2</i> &#8230;]</dt>
+<dt>copycmap <i>key</i> <i>newkey</i> [<i>newkey2</i> &#8230;]</dt>
+<dt>copypmap <i>key</i> <i>newkey</i> [<i>newkey2</i> &#8230;]</dt>
+<dt>copytmap <i>key</i> <i>newkey</i> [<i>newkey2</i> &#8230;]</dt>
 <dd> Copies the keybinding <i>key</i> to <i>newkey</i> in the &#8220;browser&#8221; context. This is a deep copy, so if you change the new binding (or parts of it) later, the old one is not modified. For example, <i>copymap j down</i> will make the key sequence &#8220;down&#8221; move the cursor down one item. </dd>
 <p> To copy key bindings of the console, pager or taskview use &#8220;copycmap&#8221;, &#8220;copypmap&#8221; or &#8220;copytmap&#8221; respectively.</p>
 <dt>default_linemode [<i>path=regexp</i> | <i>tag=tags</i>] <i>linemodename</i></dt>
@@ -756,8 +751,8 @@ setting type | example values-- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -- -- -
 <dt>jump_non [-<i>flags</i>&#8230;]</dt>
 <dd> Jumps to first non-directory if highlighted file is a directory and vice versa. </dd>
 <p> Flags:<br/>
-&nbsp;-r&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Jump in reverse order<br/>
-&nbsp;-w&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Wrap around if reaching end of filelist</p>
+&nbsp;-r&nbsp;&nbsp;&nbsp;&nbsp;Jump in reverse order<br/>
+&nbsp;-w&nbsp;&nbsp;&nbsp;&nbsp;Wrap around if reaching end of filelist</p>
 <dt>linemode <i>linemodename</i></dt>
 <dd> Sets the linemode of all files in the current directory. The linemode may be: </dd>
 <pre>
@@ -786,12 +781,9 @@ setting type | example values-- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -- -- -
 <dt>load_copy_buffer</dt>
 <dd> Load the copy buffer from <i>~/.config/ranger/copy_buffer</i>. This can be used to pass the list of copied files to another ranger instance.</dd>
 <dt>map <i>key</i> <i>command</i></dt>
-<dd>
-</dd><dt>cmap <i>key</i> <i>command</i></dt>
-<dd>
-</dd><dt>pmap <i>key</i> <i>command</i></dt>
-<dd>
-</dd><dt>tmap <i>key</i> <i>command</i></dt>
+<dt>cmap <i>key</i> <i>command</i></dt>
+<dt>pmap <i>key</i> <i>command</i></dt>
+<dt>tmap <i>key</i> <i>command</i></dt>
 <dd> Assign the key combination to the given command. Whenever you type the key/keys, the command will be executed. Additionally, if you use a quantifier when typing the key, like 5j, it will be passed to the command as the attribute &#8220;self.quantifier&#8221;. </dd>
 <p> The keys you bind with this command are accessible in the file browser only, not in the console, pager or taskview. To bind keys there, use the commands &#8220;cmap&#8221;, &#8220;pmap&#8221; or &#8220;tmap&#8221;.</p>
 <dt>mark <i>pattern</i></dt>
@@ -828,27 +820,27 @@ setting type | example values-- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -- -- -
 <dt>rename_append [-<i>flags</i>&#8230;]</dt>
 <dd> Opens the console with &#8220;:rename &lt;current file&gt;&#8221; with the cursor positioned before the file extension. </dd>
 <p> Flags:<br/>
-&nbsp;-a&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Position before all extensions<br/>
-&nbsp;-r&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Remove everything before extensions</p>
+&nbsp;-a&nbsp;&nbsp;&nbsp;&nbsp;Position before all extensions<br/>
+&nbsp;-r&nbsp;&nbsp;&nbsp;&nbsp;Remove everything before extensions</p>
 <dt>save_copy_buffer</dt>
 <dd> Save the copy buffer to <i>~/.config/ranger/copy_buffer</i>. This can be used to pass the list of copied files to another ranger instance.</dd>
 <dt>scout [-<i>flags</i>&#8230;] [&#8211;] <i>pattern</i></dt>
 <dd> Swiss army knife command for searching, traveling and filtering files. </dd>
 <p> Flags:<br/>
-&nbsp;-a&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Automatically open a file on unambiguous match<br/>
-&nbsp;-e&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Open the selected file when pressing enter<br/>
-&nbsp;-f&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Filter files that match the current search pattern<br/>
-&nbsp;-g&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Interpret pattern as a glob pattern<br/>
-&nbsp;-i&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Ignore the letter case of the files<br/>
-&nbsp;-k&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Keep the console open when changing a directory with the command<br/>
-&nbsp;-l&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Letter skipping;&nbsp;e.g. allow&nbsp;&#8220;rdme&#8221;&nbsp;to match the file&nbsp;&#8220;readme&#8221;<br/>
-&nbsp;-m&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Mark the matching files after pressing enter<br/>
-&nbsp;-M&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Unmark the matching files after pressing enter<br/>
-&nbsp;-p&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Permanent filter: hide non-matching files after pressing enter<br/>
-&nbsp;-r&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Interpret pattern as a regular expression pattern<br/>
-&nbsp;-s&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Smart case;&nbsp;like -i unless pattern contains upper case letters<br/>
-&nbsp;-t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Apply filter and search pattern as you type<br/>
-&nbsp;-v&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Inverts the match </p>
+&nbsp;-a&nbsp;&nbsp;&nbsp;&nbsp;Automatically open a file on unambiguous match<br/>
+&nbsp;-e&nbsp;&nbsp;&nbsp;&nbsp;Open the selected file when pressing enter<br/>
+&nbsp;-f&nbsp;&nbsp;&nbsp;&nbsp;Filter files that match the current search pattern<br/>
+&nbsp;-g&nbsp;&nbsp;&nbsp;&nbsp;Interpret pattern as a glob pattern<br/>
+&nbsp;-i&nbsp;&nbsp;&nbsp;&nbsp;Ignore the letter case of the files<br/>
+&nbsp;-k&nbsp;&nbsp;&nbsp;&nbsp;Keep the console open when changing a directory with the command<br/>
+&nbsp;-l&nbsp;&nbsp;&nbsp;&nbsp;Letter skipping;&nbsp;e.g. allow&nbsp;&#8220;rdme&#8221;&nbsp;to match the file&nbsp;&#8220;readme&#8221;<br/>
+&nbsp;-m&nbsp;&nbsp;&nbsp;&nbsp;Mark the matching files after pressing enter<br/>
+&nbsp;-M&nbsp;&nbsp;&nbsp;&nbsp;Unmark the matching files after pressing enter<br/>
+&nbsp;-p&nbsp;&nbsp;&nbsp;&nbsp;Permanent filter: hide non-matching files after pressing enter<br/>
+&nbsp;-r&nbsp;&nbsp;&nbsp;&nbsp;Interpret pattern as a regular expression pattern<br/>
+&nbsp;-s&nbsp;&nbsp;&nbsp;&nbsp;Smart case;&nbsp;like -i unless pattern contains upper case letters<br/>
+&nbsp;-t&nbsp;&nbsp;&nbsp;&nbsp;Apply filter and search pattern as you type<br/>
+&nbsp;-v&nbsp;&nbsp;&nbsp;&nbsp;Inverts the match </p>
 <p> Multiple flags can be combined. For example, &#8220;:scout -gpt&#8221; would create a :filter-like command using globbing.</p>
 <dt>search <i>pattern</i></dt>
 <dd> Search files in the current directory that match the given (case insensitive) regular expression pattern. </dd>
@@ -892,12 +884,9 @@ setting type | example values-- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -- -- -
 <dd> Filters the current directory for files containing the letters in the string, possibly with other letters in between. The filter is applied as you type. When only one directory is left, it is entered and the console is automatically reopened, allowing for fast travel. To close the console, press ESC or execute a file. </dd>
 <p> This command is based on the <i>scout</i> command and supports all of its options.</p>
 <dt>unmap [<i>keys</i> &#8230;]</dt>
-<dd>
-</dd><dt>cunmap [<i>keys</i> &#8230;]</dt>
-<dd>
-</dd><dt>punmap [<i>keys</i> &#8230;]</dt>
-<dd>
-</dd><dt>tunmap [<i>keys</i> &#8230;]</dt>
+<dt>cunmap [<i>keys</i> &#8230;]</dt>
+<dt>punmap [<i>keys</i> &#8230;]</dt>
+<dt>tunmap [<i>keys</i> &#8230;]</dt>
 <dd> Removes the given key mappings in the &#8220;browser&#8221; context. To unmap key bindings in the console, pager, or taskview use &#8220;cunmap&#8221;, &#8220;punmap&#8221; or &#8220;tunmap&#8221;.</dd>
 <dt>unmark <i>pattern</i></dt>
 <dd> Unmark all files matching a regular expression pattern. </dd>
@@ -907,7 +896,7 @@ setting type | example values-- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -- -- -
 <h2>FILES</h2>
 <p> ranger reads several configuration files which are located in <i></i>$HOME<i>/.config/ranger</i> or <i></i>$XDG_CONFIG_HOME<i>/ranger</i> if <tt>$XDG_CONFIG_HOME</tt> is defined. You can use the &#8211;copy-config option to obtain the default configuration files. The files contain further documentation. </p>
 <p> <i>rc.conf</i>, <i>commands.py</i> and <i>colorschemes</i> do not need to be copied fully as they will only be adding to the default configuration files except if explicitly overridden. This may lead to some confusing situations, for example when a key is being bound despite the corresponding line being removed from the user&#8217;s copy of the configuration file. This behavior may be disabled with an environment variable (see also: <code>ENVIRONMENT</code>). Note: All other configuration files only read from one source; i.e. default OR user, not both. <i>rc.conf</i> and <i>commands.py</i> are additionally read from <i>/etc/ranger</i> if they exist for system-wide configuration, user configuration overrides system configuration which overrides the default configuration. </p>
-<p> When starting ranger with the <code>&#8211;clean</code> option, it will not access or create any of these files.</p>
+<p> When starting ranger with the <code>--clean</code> option, it will not access or create any of these files.</p>
 <h3>CONFIGURATION</h3>
 <dl>
 <dt>rc.conf</dt>
@@ -980,13 +969,10 @@ setting type | example values-- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -- -- -
 <h2>LINKS</h2>
 <dl>
 <dt>Download: &lt;<a rel="nofollow" href="https://ranger.github.io/ranger-stable.tar.gz">https://ranger.github.io/ranger-stable.tar.gz</a>&gt;</dt>
-<dd>
-</dd><dt>The project page: &lt;<a rel="nofollow" href="https://ranger.github.io/">https://ranger.github.io/</a>&gt;</dt>
-<dd>
-</dd><dt>The mailing list: &lt;<a rel="nofollow" href="https://savannah.nongnu.org/mail/?group=ranger">https://savannah.nongnu.org/mail/?group=ranger</a>&gt;</dt>
-<dd>
-</dd><dt>IRC channel: #ranger on freenode.net</dt>
-<dd></dd></dl>
+<dt>The project page: &lt;<a rel="nofollow" href="https://ranger.github.io/">https://ranger.github.io/</a>&gt;</dt>
+<dt>The mailing list: &lt;<a rel="nofollow" href="https://savannah.nongnu.org/mail/?group=ranger">https://savannah.nongnu.org/mail/?group=ranger</a>&gt;</dt>
+<dt>IRC channel: #ranger on freenode.net</dt>
+</dl>
 <p> ranger is maintained with the git version control system. To fetch a fresh copy, run: </p>
 <pre>
  git clone git [at] github.com:ranger/ranger.git

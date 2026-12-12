@@ -17,121 +17,93 @@ description: "perlfaq3 – Programming Tools"
 <p> Have you looked at CPAN (see perlfaq2)? The chances are that someone has already written a module that can solve your problem. Have you read the appropriate manpages? Here&#8217;s a brief index:</p>
 <dl>
 <dt>Basics</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>perldata &#8211; Perl data types</dt>
-<dd>
-</dd><dt>perlvar &#8211; Perl pre-defined variables</dt>
-<dd>
-</dd><dt>perlsyn &#8211; Perl syntax</dt>
-<dd>
-</dd><dt>perlop &#8211; Perl operators and precedence</dt>
-<dd>
-</dd><dt>perlsub &#8211; Perl subroutines</dt>
-<dd></dd></dl>
+<dt>perlvar &#8211; Perl pre-defined variables</dt>
+<dt>perlsyn &#8211; Perl syntax</dt>
+<dt>perlop &#8211; Perl operators and precedence</dt>
+<dt>perlsub &#8211; Perl subroutines</dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt>Execution</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>perlrun &#8211; how to execute the Perl interpreter</dt>
-<dd>
-</dd><dt>perldebug &#8211; Perl debugging</dt>
-<dd></dd></dl>
+<dt>perldebug &#8211; Perl debugging</dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt>Functions</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>perlfunc &#8211; Perl builtin functions</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt>Objects</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>perlref &#8211; Perl references and nested data structures</dt>
-<dd>
-</dd><dt>perlmod &#8211; Perl modules (packages and symbol tables)</dt>
-<dd>
-</dd><dt>perlobj &#8211; Perl objects</dt>
-<dd>
-</dd><dt>perltie &#8211; how to hide an object class in a simple variable</dt>
-<dd></dd></dl>
+<dt>perlmod &#8211; Perl modules (packages and symbol tables)</dt>
+<dt>perlobj &#8211; Perl objects</dt>
+<dt>perltie &#8211; how to hide an object class in a simple variable</dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt>Data Structures</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>perlref &#8211; Perl references and nested data structures</dt>
-<dd>
-</dd><dt>perllol &#8211; Manipulating arrays of arrays in Perl</dt>
-<dd>
-</dd><dt>perldsc &#8211; Perl Data Structures Cookbook</dt>
-<dd></dd></dl>
+<dt>perllol &#8211; Manipulating arrays of arrays in Perl</dt>
+<dt>perldsc &#8211; Perl Data Structures Cookbook</dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt>Modules</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>perlmod &#8211; Perl modules (packages and symbol tables)</dt>
-<dd>
-</dd><dt>perlmodlib &#8211; constructing new Perl modules and finding existing ones</dt>
-<dd></dd></dl>
+<dt>perlmodlib &#8211; constructing new Perl modules and finding existing ones</dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt>Regexes</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>perlre &#8211; Perl regular expressions</dt>
-<dd>
-</dd><dt>perlfunc &#8211; Perl builtin functions&gt;</dt>
-<dd>
-</dd><dt>perlop &#8211; Perl operators and precedence</dt>
-<dd>
-</dd><dt>perllocale &#8211; Perl locale handling (internationalization and localization)</dt>
-<dd></dd></dl>
+<dt>perlfunc &#8211; Perl builtin functions&gt;</dt>
+<dt>perlop &#8211; Perl operators and precedence</dt>
+<dt>perllocale &#8211; Perl locale handling (internationalization and localization)</dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt>Moving to perl5</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>perltrap &#8211; Perl traps for the unwary</dt>
-<dd>
-</dd><dt>perl</dt>
-<dd></dd></dl>
+<dt>perl</dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt>Linking with C</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>perlxstut &#8211; Tutorial for writing XSUBs</dt>
-<dd>
-</dd><dt>perlxs &#8211; XS language reference manual</dt>
-<dd>
-</dd><dt>perlcall &#8211; Perl calling conventions from C</dt>
-<dd>
-</dd><dt>perlguts &#8211; Introduction to the Perl API</dt>
-<dd>
-</dd><dt>perlembed &#8211; how to embed perl in your C program</dt>
-<dd></dd></dl>
+<dt>perlxs &#8211; XS language reference manual</dt>
+<dt>perlcall &#8211; Perl calling conventions from C</dt>
+<dt>perlguts &#8211; Introduction to the Perl API</dt>
+<dt>perlembed &#8211; how to embed perl in your C program</dt>
+</dl>
 </dl>
 <dl>
 </dl>

@@ -11,13 +11,13 @@ description: "gfortran – GNU Fortran compiler"
 <p> gfortran - GNU Fortran compiler </p>
 <h2>SYNOPSIS</h2>
 <p> gfortran [<code>-c</code>|<code>-S</code>|<code>-E</code>] <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-g</code>]&nbsp;<wbr>[<code>-pg</code>]&nbsp;<wbr>[<code>-O</code><i>level</i>] <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-W</code><i>warn</i>...]&nbsp;<wbr>[<code>-pedantic</code>] <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-I</code><i>dir</i>...]&nbsp;<wbr>[<code>-L</code><i>dir</i>...] <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-D</code><i>macro</i>[=<i>defn</i>]...]&nbsp;<wbr>[<code>-U</code><i>macro</i>] <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-f</code><i>option</i>...] <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-m</code><i>machine-option</i>...] <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-o</code>&nbsp;<wbr><i>outfile</i>]&nbsp;<wbr><i>infile</i>... </p>
+&nbsp;&nbsp;&nbsp;[<code>-g</code>]&nbsp;[<code>-pg</code>]&nbsp;[<code>-O</code><i>level</i>] <br/>
+&nbsp;&nbsp;&nbsp;[<code>-W</code><i>warn</i>...]&nbsp;[<code>-pedantic</code>] <br/>
+&nbsp;&nbsp;&nbsp;[<code>-I</code><i>dir</i>...]&nbsp;[<code>-L</code><i>dir</i>...] <br/>
+&nbsp;&nbsp;&nbsp;[<code>-D</code><i>macro</i>[=<i>defn</i>]...]&nbsp;[<code>-U</code><i>macro</i>] <br/>
+&nbsp;&nbsp;&nbsp;[<code>-f</code><i>option</i>...] <br/>
+&nbsp;&nbsp;&nbsp;[<code>-m</code><i>machine-option</i>...] <br/>
+&nbsp;&nbsp;&nbsp;[<code>-o</code>&nbsp;<i>outfile</i>]&nbsp;<i>infile</i>... </p>
 <p> Only the most useful options are listed here; see below for the remainder.  </p>
 <h2>DESCRIPTION</h2>
 <p> The <code>gfortran</code> command supports all the options supported by the <code>gcc</code> command. Only options specific to GNU Fortran are documented here. </p>
@@ -54,7 +54,7 @@ description: "gfortran – GNU Fortran compiler"
 <p> The following options control the details of the Fortran dialect accepted by the compiler: </p>
 <dl>
 <dt><code>-ffree-form</code></dt>
-<dd>  </dd>
+
 <dt><code>-ffixed-form</code></dt>
 <dd> <p> Specify the layout used by the source file. The free form layout was introduced in Fortran 90. Fixed form was traditionally used in older Fortran programs. When neither option is specified, the source form is determined by the file extension. </p>
  </dd>
@@ -62,7 +62,7 @@ description: "gfortran – GNU Fortran compiler"
 <dd> <p> This option causes all intrinsic procedures (including the GNU-specific extensions) to be accepted. This can be useful with <code>-std=f95</code> to force standard-compliance but get access to the full range of intrinsics available with <code>gfortran</code>. As a consequence, <code>-Wintrinsics-std</code> will be ignored and no user-defined procedure with the same name as any intrinsic will be called except when it is explicitly declared <code>&quot;EXTERNAL&quot;</code>. </p>
  </dd>
 <dt><code>-fd-lines-as-code</code></dt>
-<dd>  </dd>
+
 <dt><code>-fd-lines-as-comments</code></dt>
 <dd> <p> Enable special treatment for lines beginning with <code>&quot;d&quot;</code> or <code>&quot;D&quot;</code> in fixed form sources. If the <code>-fd-lines-as-code</code> option is given they are treated as if the first column contained a blank. If the <code>-fd-lines-as-comments</code> option is given, they are treated as comment lines. </p>
  </dd>
@@ -110,15 +110,15 @@ description: "gfortran – GNU Fortran compiler"
 <dd> <p> Promote all <code>&quot;INTEGER(KIND=4)&quot;</code> entities to an <code>&quot;INTEGER(KIND=8)&quot;</code> entities. If <code>&quot;KIND=8&quot;</code> is unavailable, then an error will be issued. This option should be used with care and may not be suitable for your codes. Areas of possible concern include calls to external procedures, alignment in <code>&quot;EQUIVALENCE&quot;</code> and/or <code>&quot;COMMON&quot;</code>, generic interfaces, BOZ literal constant conversion, and I/O. Inspection of the intermediate representation of the translated Fortran code, produced by <code>-fdump-tree-original</code>, is suggested. </p>
  </dd>
 <dt><code>-freal-4-real-8</code></dt>
-<dd>  </dd>
+
 <dt><code>-freal-4-real-10</code></dt>
-<dd>  </dd>
+
 <dt><code>-freal-4-real-16</code></dt>
-<dd>  </dd>
+
 <dt><code>-freal-8-real-4</code></dt>
-<dd>  </dd>
+
 <dt><code>-freal-8-real-10</code></dt>
-<dd>  </dd>
+
 <dt><code>-freal-8-real-16</code></dt>
 <dd> <p> Promote all <code>&quot;REAL(KIND=M)&quot;</code> entities to <code>&quot;REAL(KIND=N)&quot;</code> entities. If <code>&quot;REAL(KIND=N)&quot;</code> is unavailable, then an error will be issued. All other real kind types are unaffected by this option. These options should be used with care and may not be suitable for your codes. Areas of possible concern include calls to external procedures, alignment in <code>&quot;EQUIVALENCE&quot;</code> and/or <code>&quot;COMMON&quot;</code>, generic interfaces, BOZ literal constant conversion, and I/O. Inspection of the intermediate representation of the translated Fortran code, produced by <code>-fdump-tree-original</code>, is suggested. </p>
  </dd>
@@ -129,7 +129,7 @@ description: "gfortran – GNU Fortran compiler"
 <p> Preprocessor related options. See section <code>Preprocessing and conditional compilation</code> for more detailed information on preprocessing in <code>gfortran</code>. </p>
 <dl>
 <dt><code>-cpp</code></dt>
-<dd>  </dd>
+
 <dt><code>-nocpp</code></dt>
 <dd> <p> Enable preprocessing. The preprocessor is automatically invoked if the file extension is <i>.fpp</i>, <i>.FPP</i>, <i>.F</i>, <i>.FOR</i>, <i>.FTN</i>, <i>.F90</i>, <i>.F95</i>, <i>.F03</i> or <i>.F08</i>. Use this option to manually enable preprocessing of any kind of Fortran file. </p>
 <p> To disable preprocessing of files with any of the above listed extensions, use the negative form: <code>-nocpp</code>. </p>
@@ -292,7 +292,7 @@ description: "gfortran – GNU Fortran compiler"
 <p> This currently produces a warning under the following circumstances: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> An INTEGER SELECT construct has a CASE that can never be matched as its lower value is greater than its upper value. </p>
@@ -311,7 +311,7 @@ description: "gfortran – GNU Fortran compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt><code>-Wtabs</code></dt>
 <dd> <p> By default, tabs are accepted as whitespace, but tabs are not members of the Fortran Character Set. For continuation lines, a tab followed by a digit between 1 and 9 is supported. <code>-Wno-tabs</code> will cause a warning to be issued if a tab is encountered. Note, <code>-Wno-tabs</code> is active for <code>-pedantic</code>, <code>-std=f95</code>, <code>-std=f2003</code>, <code>-std=f2008</code> and <code>-Wall</code>. </p>
  </dd>
@@ -454,9 +454,9 @@ description: "gfortran – GNU Fortran compiler"
 <p> Otherwise, with this option, an external name such as <code>&quot;MAX_COUNT&quot;</code> is implemented as a reference to the link-time external symbol <code>&quot;max_count__&quot;</code>, instead of <code>&quot;max_count_&quot;</code>. This is required for compatibility with <code>g77</code> and <code>f2c</code>, and is implied by use of the <code>-ff2c</code> option. </p>
  </dd>
 <dt><code>-fcoarray=</code><i>&lt;keyword&gt;</i></dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>none</code></dt>
 <dd> <p> Disable coarray support; using coarray declarations and image-control statements will produce a compile-time error. (Default) </p>
@@ -469,12 +469,12 @@ description: "gfortran – GNU Fortran compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt><code>-fcheck=</code><i>&lt;keyword&gt;</i></dt>
 <dd> <p> Enable the generation of run-time checks; the argument shall be a comma-delimited list of the following keywords. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>all</code></dt>
 <dd> <p> Enable all run-time test of <code>-fcheck</code>. </p>
@@ -502,7 +502,7 @@ description: "gfortran – GNU Fortran compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt><code>-fbounds-check</code></dt>
 <dd> <p> Deprecated alias for <code>-fcheck=bounds</code>. </p>
  </dd>
@@ -551,18 +551,18 @@ description: "gfortran – GNU Fortran compiler"
 <dd> <p> Allow indirect recursion by forcing all local arrays to be allocated on the stack. This flag cannot be used together with <code>-fmax-stack-var-size=</code> or <code>-fno-automatic</code>. </p>
  </dd>
 <dt><code>-finit-local-zero</code></dt>
-<dd>  </dd>
+
 <dt><code>-finit-integer=</code><i>n</i></dt>
-<dd>  </dd>
+
 <dt><code>-finit-real=</code><i>&lt;zero|inf|-inf|nan|snan&gt;</i></dt>
-<dd>  </dd>
+
 <dt><code>-finit-logical=</code><i>&lt;true|false&gt;</i></dt>
-<dd>  </dd>
+
 <dt><code>-finit-character=</code><i>n</i></dt>
 <dd> <p> The <code>-finit-local-zero</code> option instructs the compiler to initialize local <code>&quot;INTEGER&quot;</code>, <code>&quot;REAL&quot;</code>, and <code>&quot;COMPLEX&quot;</code> variables to zero, <code>&quot;LOGICAL&quot;</code> variables to false, and <code>&quot;CHARACTER&quot;</code> variables to a string of null bytes. Finer-grained initialization options are provided by the <code>-finit-integer=</code><i>n</i>, <code>-finit-real=</code><i>&lt;zero|inf|-inf|nan|snan&gt;</i> (which also initializes the real and imaginary parts of local <code>&quot;COMPLEX&quot;</code> variables), <code>-finit-logical=</code><i>&lt;true|false&gt;</i>, and <code>-finit-character=</code><i>n</i> (where <i>n</i> is an ASCII character value) options. These options do not initialize </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> allocatable arrays </p>

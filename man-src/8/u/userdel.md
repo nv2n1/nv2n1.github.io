@@ -17,24 +17,24 @@ description: "userdel – delete a user account and related files"
 <p> The <code>userdel</code> command modifies the system account files, deleting all entries that refer to the user name <i>LOGIN</i>. The named user must exist.</p>
 <h2>Options</h2>
 <p>The options which apply to the <code>userdel</code> command are: </p>
-<p> <code>-f</code>, <code>&#8211;force</code></p>
+<p> <code>-f</code>, <code>--force</code></p>
 <dl>
 <dd>This option forces the removal of the user account, even if the user is still logged in. It also forces <code>userdel</code> to remove the user&#8217;s home directory and mail spool, even if another user uses the same home directory or if the mail spool is not owned by the specified user. If <code>USERGROUPS_ENAB</code> is defined to <i>yes</i> in /etc/login.defs and if a group exists with the same name as the deleted user, then this group will be removed, even if it is still the primary group of another user. </dd>
 <p> <i>Note:</i> This option is dangerous and may leave your system in an inconsistent state.</dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help message and exit.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;remove</code></p>
+<p> <code>-r</code>, <code>--remove</code></p>
 <dl>
 <dd>Files in the user&#8217;s home directory will be removed along with the home directory itself and the user&#8217;s mail spool. Files located in other file systems will have to be searched for and deleted manually. </dd>
 <p> The mail spool is defined by the <code>MAIL_DIR</code> variable in the login.defs file.</dl>
-<p> <code>-R</code>, <code>&#8211;root</code>&nbsp;<i>CHROOT_DIR</i></p>
+<p> <code>-R</code>, <code>--root</code>&nbsp;<i>CHROOT_DIR</i></p>
 <dl>
 <dd>Apply changes in the <i>CHROOT_DIR</i> directory and use the configuration files from the <i>CHROOT_DIR</i> directory.</dd></dl>
-<p> <code>-P</code>, <code>&#8211;prefix</code>&nbsp;<i>PREFIX_DIR</i></p>
+<p> <code>-P</code>, <code>--prefix</code>&nbsp;<i>PREFIX_DIR</i></p>
 <dl>
 <dd>Apply changes in the <i>PREFIX_DIR</i> directory and use the configuration files from the <i>PREFIX_DIR</i> directory. This option does not chroot and is intended for preparing a cross-compilation target. Some limitations: NIS and LDAP users/groups are not verified. PAM authentication is using the host files. No SELINUX support.</dd></dl>
-<p> <code>-Z</code>, <code>&#8211;selinux-user</code></p>
+<p> <code>-Z</code>, <code>--selinux-user</code></p>
 <dl>
 <dd>Remove any SELinux user mapping for the user&#8217;s login.</dd></dl>
 <h2>Configuration</h2>

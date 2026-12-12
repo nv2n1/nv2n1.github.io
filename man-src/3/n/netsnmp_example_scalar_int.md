@@ -4,6 +4,7 @@ name: "netsnmp_example_scalar_int"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-netsnmp_example_scalar_int/"
+description: "example_scalar_int: instantiates a few example scalars. - This example merely creates some scalar registrations that allows some simple variables to be..."
 ---
 
 example_scalar_int: instantiates a few example scalars. - This example merely creates some scalar registrations that allows some simple variables to be accessed via SNMP. More...

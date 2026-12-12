@@ -5,6 +5,7 @@ name: "perlbal"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlbal/"
+description: "Perlbal - Reverse-proxy load balancer and webserver"
 ---
 
 Perlbal - Reverse-proxy load balancer and webserver 

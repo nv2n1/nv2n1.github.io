@@ -13,8 +13,7 @@ description: "nand_scan_ident – [NAND Interface] Scan for the NAND device"
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>maxchips</i></p>
 <dl>
 <dd>number of chips to scan for</dd></dl>

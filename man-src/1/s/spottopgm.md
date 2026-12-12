@@ -14,10 +14,8 @@ description: "spottopgm – convert SPOT satellite images to a PGM image"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-1</code></dt>
-<dd>
-</dd><dt><code>-2</code></dt>
-<dd>
-</dd><dt><code>-3</code></dt>
+<dt><code>-2</code></dt>
+<dt><code>-3</code></dt>
 <dd> Extract the given color from the SPOT image. The colors are infrared, visible light, and ultraviolet, although I don&#8217;t know which corresponds to which number. If the image is in color, <code>spottopgm</code> announces this on Standard Error. The default color is 1. </dd>
 </dl>
 <h2>PARAMETERS</h2>

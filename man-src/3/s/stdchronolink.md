@@ -4,6 +4,7 @@ name: "stdchronolink"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronolink/"
+description: "std::chrono::link - std::chrono::link"
 ---
 
 std::chrono::link - std::chrono::link
@@ -18,7 +19,7 @@ link is not copyable but does have a defaulted move constructor and a defaulted 
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;accesses the name and target of this link 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;accesses the name and target of this link 
 name <i>(public member function)</i> 
 target 
 

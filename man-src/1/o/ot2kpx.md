@@ -27,10 +27,10 @@ description: "ot2kpx – extract kerning information from OpenType fonts"
 <dd> The OpenType font (both <i>otf</i> and <i>ttf</i> format are supported).</dd></dl>
 <h2>RESTRICTIONS</h2>
 <dl>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> <code>ot2kpx</code> doesn&#8217;t implement all of the OpenType specification. Things that are missing include: support for font files containing multiple fonts, LookupTables with LookupTypes other than 2, &#8220;kern&#8221; tables with format other than 0 and ValueRecords with other types of data than just XAdvance data. </dd>
 <p> Most of these limitations won&#8217;t matter, since the missing features are rare (the only fonts I know of that use them are the non-western fonts that come with Adobe Reader). Furthermore, many of these features define (according to the OpenType specification) <i>&#8220;subtle, device-dependent adjustments at specific font sizes or device resolutions&#8221;</i>; since there&#8217;s no way to express such adjustments in <i>afm</i> format, ignoring them seems to be the only option anyway.</p>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> <code>ot2kpx</code> collects kerning data first from the &#8220;kern&#8221; table, then from all LookupTables associated with the &#8220;kern&#8221; feature; if a kerning pair occurs multiple times, the first value seen is chosen. There are (or may be) several issues with this approach:</dd>
 <dl>
 <dl>

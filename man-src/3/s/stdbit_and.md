@@ -4,6 +4,7 @@ name: "stdbit_and"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbit_and/"
+description: "std::bit_and<void> - std::bit_and<void>"
 ---
 
 std::bit_and&lt;void&gt; - std::bit_and&lt;void&gt;
@@ -23,7 +24,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;applies operator&amp; to lhs and rhs 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applies operator&amp; to lhs and rhs 
 operator() <i>(public member function)</i> 
 
  

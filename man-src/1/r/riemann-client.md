@@ -12,8 +12,8 @@ description: "riemann-client – Riemann communication tool"
 <h2>SYNOPSIS</h2>
 <p> <code>riemann-client</code> <code>query</code> [<i>OPTIONS</i>&#8230;] <i>QUERY</i> [<i>HOST</i>] [<i>PORT</i>]<br/>
  <code>riemann-client</code> <code>send</code> [<i>OPTIONS</i>&#8230;] [<i>HOST</i>] [<i>PORT</i>]<br/>
- <code>riemann-client</code> <code>&#8211;help</code>|<code>-?</code><br/>
- <code>riemann-client</code> <code>&#8211;version</code> </p>
+ <code>riemann-client</code> <code>--help</code>|<code>-?</code><br/>
+ <code>riemann-client</code> <code>--version</code> </p>
 <h2>DESCRIPTION</h2>
 <p> <code>riemann-client</code> is a very simple tool to faciliate communication with a Riemann event stream processing server. It can be used both for sending events to one, and to query it too. </p>
 <h2>OPTIONS</h2>
@@ -23,13 +23,13 @@ description: "riemann-client – Riemann communication tool"
 <p> See the Riemann documentation <i><a rel="nofollow" href="http://riemann.io/concepts.html">http://riemann.io/concepts.html</a></i> for more information about the query syntax. </p>
 <p> Apart from the mandatory argument, the <code>riemann-client</code> accepts the following options in query mode: </p>
 <dl>
-<dt><code>-j</code>, <code>&#8211;json</code></dt>
+<dt><code>-j</code>, <code>--json</code></dt>
 <dd> Print the result in JSON format, instead of the default, human-readable one. </dd>
-<dt><code>-T</code>, <code>&#8211;tcp</code></dt>
+<dt><code>-T</code>, <code>--tcp</code></dt>
 <dd> Send the event via TCP (the default). </dd>
-<dt><code>-G</code>, <code>&#8211;tls</code></dt>
+<dt><code>-G</code>, <code>--tls</code></dt>
 <dd> Send the event via TLS. </dd>
-<dt><code>-o</code>, <code>&#8211;option</code> <i>option</i>=<i>value</i></dt>
+<dt><code>-o</code>, <code>--option</code> <i>option</i>=<i>value</i></dt>
 <dd> Set one client option to the given value. </dd>
 <p> Available client options are: </p>
 <dl>
@@ -45,33 +45,33 @@ description: "riemann-client – Riemann communication tool"
 <h3>Submit mode</h3>
 <p> In submit mode, <code>riemann-client</code> accepts the following options: </p>
 <dl>
-<dt><code>-s</code>, <code>&#8211;state</code> <i>STATE</i></dt>
+<dt><code>-s</code>, <code>--state</code> <i>STATE</i></dt>
 <dd> The state the event should describe, free-form text, optional. </dd>
-<dt><code>-S</code>, <code>&#8211;service</code> <i>SERVICE</i></dt>
+<dt><code>-S</code>, <code>--service</code> <i>SERVICE</i></dt>
 <dd> The service the event is coming from. </dd>
-<dt><code>-h</code>, <code>&#8211;host</code> <i>HOST</i></dt>
+<dt><code>-h</code>, <code>--host</code> <i>HOST</i></dt>
 <dd> The host the event originates from. Not to be confused with the optional <i>HOST</i> parameter of <code>riemann-client</code> itself, which sets where to send the events to. </dd>
-<dt><code>-D</code>, <code>&#8211;description</code> <i>DESCRIPTION</i></dt>
+<dt><code>-D</code>, <code>--description</code> <i>DESCRIPTION</i></dt>
 <dd> The description of the event, optional. </dd>
-<dt><code>-t</code>, <code>&#8211;tag</code> <i>TAG</i></dt>
+<dt><code>-t</code>, <code>--tag</code> <i>TAG</i></dt>
 <dd> This option can be used multiple times to add tags to the event. </dd>
-<dt><code>-a</code>, <code>&#8211;attribute</code> <i>NAME</i>=<i>VALUE</i></dt>
+<dt><code>-a</code>, <code>--attribute</code> <i>NAME</i>=<i>VALUE</i></dt>
 <dd> This option can be used multiple times to add custom attributes to the event. </dd>
-<dt><code>-i</code>, <code>&#8211;metric-sint64</code> <i>METRIC</i></dt>
+<dt><code>-i</code>, <code>--metric-sint64</code> <i>METRIC</i></dt>
 <dd> Sets the metric for the event, using integer precision. </dd>
-<dt><code>-d</code>, <code>&#8211;metric-d</code> <i>METRIC</i></dt>
+<dt><code>-d</code>, <code>--metric-d</code> <i>METRIC</i></dt>
 <dd> Sets the metric of the event, using double precision. </dd>
-<dt><code>-f</code>, <code>&#8211;metric-f</code> <i>METRIC</i></dt>
+<dt><code>-f</code>, <code>--metric-f</code> <i>METRIC</i></dt>
 <dd> Sets the metric of the event, using floating point precision. </dd>
-<dt><code>-L</code>, <code>&#8211;ttl</code> <i>TTL</i></dt>
+<dt><code>-L</code>, <code>--ttl</code> <i>TTL</i></dt>
 <dd> An optional time-to-live of the event, in seconds (floating point number). </dd>
-<dt><code>-T</code>, <code>&#8211;tcp</code></dt>
+<dt><code>-T</code>, <code>--tcp</code></dt>
 <dd> Send the event via TCP (the default). </dd>
-<dt><code>-U</code>, <code>&#8211;udp</code></dt>
+<dt><code>-U</code>, <code>--udp</code></dt>
 <dd> Send the event via UDP. </dd>
-<dt><code>-G</code>, <code>&#8211;tls</code></dt>
+<dt><code>-G</code>, <code>--tls</code></dt>
 <dd> Send the event via TLS. </dd>
-<dt><code>-o</code>, <code>&#8211;option</code> <i>option</i>=<i>value</i></dt>
+<dt><code>-o</code>, <code>--option</code> <i>option</i>=<i>value</i></dt>
 <dd> Set one client option to the given value. </dd>
 <p> Available client options are: </p>
 <dl>

@@ -61,8 +61,7 @@ description: "rsearch – Stress test an LDAP server with search operations"
 <dt><code>-n</code> number</dt>
 <dd> (reserved for future use)</dd>
 <dt><code>-o</code> number</dt>
-<dd>
-</dd><dd>Search time limit, in seconds; (default: 30; no time limit: 0)</dd>
+<dd>Search time limit, in seconds; (default: 30; no time limit: 0)</dd>
 <dt><code>-j</code> number</dt>
 <dd> sample interval, in seconds (default: 10)</dd>
 <dt><code>-t</code> number</dt>

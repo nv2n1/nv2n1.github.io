@@ -5,6 +5,7 @@ name: "abrt-action-save-kernel-data"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-action-save-kernel-data/"
+description: "abrt-action-save-kernel-data - Creates uReport mandatory files for kernel oopses."
 ---
 
 abrt-action-save-kernel-data - Creates uReport mandatory files for kernel oopses. 
@@ -30,8 +31,7 @@ abrt-action-save-kernel-data - Creates uReport mandatory files for kernel oopses
  This tool can be used as an ABRT reporter. Example fragment for /etc/libreport/report_event.conf: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # Determine in which package/component the crash happened (if not yet done):
 EVENT=post-create analyzer=Kerneloops
         abrt-action-save-kernel-data
@@ -42,5 +42,4 @@ EVENT=post-create analyzer=Kerneloops
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

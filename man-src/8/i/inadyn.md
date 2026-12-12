@@ -9,7 +9,7 @@ description: "inadyn – a client for open DNS servers."
 
 <p>inadyn &#8211; a client for open DNS servers.</p>
 <h2>Synopsis</h2>
-<p><code>inadyn</code> [-h | &#8211;help] [-u | &#8211;username <i>username</i> ] [-p | &#8212; password <i>password</i> ] [-a | &#8211;alias[,hash] <i>alias,hash</i> [-a | &#8211;alias[,hash] <i>another_alias,the_other_hash </i> &nbsp;<wbr>&#8230; ]] [&#8211;input_file <i>path/name</i> ] [&#8211;ip_server_name <i>server[:port] url</i> ] [&#8211;dyndns_server_name[:port] <i>server[:port]</i> ] [&#8211;dyndns_system <i>service</i> ] [&#8211;proxy_server[:port] <i>proxy[:port]</i> ] [&#8211;update_period <i>ms</i> ] [&#8211;update_period_sec <i>sec</i> ] [&#8211;forced_update_period <i>sec</i> ] [&#8211;log_file <i>path/name</i> ] [&#8211;background] [&#8211;verbose <i>level</i> ] [&#8211;iterations <i>iterations</i> ] [&#8211;syslog] ] [&#8211;change_persona <i>uid[:gid]</i> ]</p>
+<p><code>inadyn</code> [-h | &#8211;help] [-u | &#8211;username <i>username</i> ] [-p | &#8212; password <i>password</i> ] [-a | &#8211;alias[,hash] <i>alias,hash</i> [-a | &#8211;alias[,hash] <i>another_alias,the_other_hash </i> &nbsp;&#8230; ]] [&#8211;input_file <i>path/name</i> ] [&#8211;ip_server_name <i>server[:port] url</i> ] [&#8211;dyndns_server_name[:port] <i>server[:port]</i> ] [&#8211;dyndns_system <i>service</i> ] [&#8211;proxy_server[:port] <i>proxy[:port]</i> ] [&#8211;update_period <i>ms</i> ] [&#8211;update_period_sec <i>sec</i> ] [&#8211;forced_update_period <i>sec</i> ] [&#8211;log_file <i>path/name</i> ] [&#8211;background] [&#8211;verbose <i>level</i> ] [&#8211;iterations <i>iterations</i> ] [&#8211;syslog] ] [&#8211;change_persona <i>uid[:gid]</i> ]</p>
 <h2>Description</h2>
 <p><code>inadyn</code> is a client for `open&#8217; name servers. That is, it let the user have an Internet recognized name for his machine by transferring to him some control over a name server that he does not manage. Some of the services that are offered by those open name servers are free of charge, and work even when the client machine does not have a static IP. The name servers that are supported by <code>inayn</code> are: <a rel="nofollow" href="http://www.dyndns.org">http://www.dyndns.org</a> and <a rel="nofollow" href="http://freedns.afraid.org">http://freedns.afraid.org</a> Its basic operation is to periodically check whether the actual IP of the client machine is the same one that is recorded in the name server, and update the name server records when there is a mismatch.</p>
 <h3>Options</h3>
@@ -57,7 +57,7 @@ description: "inadyn – a client for open DNS servers."
 <p><a rel="nofollow" href="http://www.dyndns.org">http://www.dyndns.org</a></p>
 <dl>
 <dt><code>inadyn</code></dt>
-<dd>&nbsp;<wbr>-u username -p password -a my.registered.name</dd>
+<dd>&nbsp;-u username -p password -a my.registered.name</dd>
 <dt><code>inadyn</code></dt>
 <dd>&#8211;username test &#8211;password test &#8211;update_period 60000 &#8211;alias test.homeip.net &#8211;alias my.second.domain</dd>
 <dt><code>inadyn</code></dt>

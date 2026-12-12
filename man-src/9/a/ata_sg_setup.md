@@ -13,8 +13,7 @@ description: "ata_sg_setup – DMA-map the scatter-gather table associated with 
 <h2>Arguments</h2>
 <p><i>qc</i></p>
 <dl>
-<dd>
-</dd><dd>Command with scatter-gather table to be mapped.</dd></dl>
+<dd>Command with scatter-gather table to be mapped.</dd></dl>
 <h2>Description</h2>
 <p>DMA-map the scatter-gather table associated with queued_cmd <i>qc</i>. </p>
 <p> LOCKING: spin_lock_irqsave(host lock)</p>

@@ -4,6 +4,7 @@ name: "stdabort"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdabort/"
+description: "std::abort - std::abort"
 ---
 
 std::abort - std::abort
@@ -46,7 +47,7 @@ class Tester {
     Tester()  { std::cout &lt;&lt; &quot;Tester ctor\n&quot;; }
     ~Tester() { std::cout &lt;&lt; &quot;Tester dtor\n&quot;; }
 };</code></pre> 
-&nbsp;<wbr>&nbsp;Tester static_tester; // Destructor not called <pre><code>void signal_handler(int signal)
+&nbsp;&nbsp;Tester static_tester; // Destructor not called <pre><code>void signal_handler(int signal)
 {
     if (signal == SIGABRT) {
         std::cerr &lt;&lt; &quot;SIGABRT received\n&quot;;
@@ -71,21 +72,21 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Tester ctor 
-&nbsp;<wbr>&nbsp;Tester ctor 
-&nbsp;<wbr>&nbsp;SIGABRT received
+&nbsp;&nbsp;Tester ctor 
+&nbsp;&nbsp;Tester ctor 
+&nbsp;&nbsp;SIGABRT received
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;causes normal program termination with cleaning up 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;causes normal program termination with cleaning up 
 exit <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;registers a function to be called on std::exit() invocation 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;registers a function to be called on std::exit() invocation 
 atexit <i>(function)</i> 
 quick_exit causes quick program termination without completely cleaning up 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
 at_quick_exit registers a function to be called on quick_exit invocation 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets a signal handler for particular signal 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets a signal handler for particular signal 
 signal <i>(function)</i> 

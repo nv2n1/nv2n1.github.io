@@ -11,7 +11,7 @@ description: "leaf – Lightweight Editor of Ascii(and more) Files"
 <p> leaf &#8211; Lightweight Editor of Ascii(and more) Files </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>leaf</code> [-f] [-d&nbsp;<wbr><i>dictionary</i>] [+<i>n</i>] [<i>filename</i>]</dt></dl>
+<dt> <code>leaf</code> [-f] [-d&nbsp;<i>dictionary</i>] [+<i>n</i>] [<i>filename</i>]</dt></dl>
 <h2>USAGE</h2>
 <p> <code>leaf</code></p>
 <dd>is a simple console text file editor, with paragraph word-wrapping and spell checking. <code>leaf</code> is based on the text editor in the Cone mail reader and composer. <code>leaf</code> opens <i>filename</i>, positioning the cursor on the first line, or line #<i>n</i>, if specified. </dd>
@@ -25,8 +25,7 @@ description: "leaf – Lightweight Editor of Ascii(and more) Files"
 <p> The flowed text mode stays in effect for each file opened in <code>leaf</code>. When opening another file, press CTRL-F to turn flowed mode on or off for the next file. This change stays in effect until it gets toggled again. </p>
 <p> Pressing CTRL-J optimally rejustifies the text in flowed text mode. <code>leaf</code> heuristically determines the start and the end of the paragraph, readjusts the width of the paragraph, and marks each line as flowed, except the last paragraph line. <code>leaf</code> uses a unicode-based algorithm for determining whether the last character line needs a space character, in addition to the flowed space marker. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
   <code>Note</code>  </dd>
 <p> <code>leaf</code> is frequently used to edit plain text email message content. Because email messages assign some semantical meaning to lines of text that start with spaces or &quot;&gt;&quot; characters, CTRL-J will not rejustify lines of text that begin with a &quot;&gt;&quot; or a space. These lines will be considered paragraph boundaries, in addition to blank lines. </p>
 </dl>

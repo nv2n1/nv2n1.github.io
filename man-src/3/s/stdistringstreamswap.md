@@ -4,6 +4,7 @@ name: "stdistringstreamswap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdistringstreamswap/"
+description: "std::basic_istringstream::swap - std::basic_istringstream::swap"
 ---
 
 std::basic_istringstream::swap - std::basic_istringstream::swap
@@ -34,5 +35,5 @@ other - stream to exchange the state with
 (public member function)
 (C++11)</code></pre> 
 swap swaps two basic_stringbuf objects 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function of std::basic_stringbuf&lt;CharT,Traits,Allocator&gt;)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function of std::basic_stringbuf&lt;CharT,Traits,Allocator&gt;)</i> 
 <i>(C++11)</i> 

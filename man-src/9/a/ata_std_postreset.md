@@ -13,8 +13,7 @@ description: "ata_std_postreset – standard postreset callback"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>the target ata_link</dd></dl>
+<dd>the target ata_link</dd></dl>
 <p> <i>classes</i></p>
 <dl>
 <dd>classes of attached devices</dd></dl>

@@ -21,21 +21,21 @@ description: "gentoo – A highly configurable file manager for X"
 <h2>OPTIONS</h2>
 <p> gentoo is not primarily driven by command line arguments, but the following are available:</p>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Causes gentoo to print its version number (a string on the form MAJOR.MINOR.MICRO, like 0.15.6) to the standard output, and then exit successfully. Numbers having an odd MINOR component indicate development versions of the program.</dd>
-<dt><code>&#8211;locale-info</code></dt>
+<dt><code>--locale-info</code></dt>
 <dd> Makes gentoo print a couple of localization settings, and then exit. This is mostly useful during development and debugging, and not of a lot of interest when just using the application.</dd>
-<dt><code>&#8211;root-ok</code></dt>
+<dt><code>--root-ok</code></dt>
 <dd> Makes gentoo accept being run by the root user. Normally, this is not allowed since it is considered a big threat to system security. Note that gentoo has the ability to execute user-defined strings using the <code><a href="/docs/linux/man/3-execvp/">execvp</a></code>(3) function. This is generally considered harmful. However, if you <code>really</code> want to run gentoo while logged on as root, supplying this option allows you to. It is <code>not</code> recommended, though.</dd>
-<dt><code>&#8211;no-rc</code></dt>
+<dt><code>--no-rc</code></dt>
 <dd> Starts up gentoo without loading any configuration file. This makes it run using the built-in defaults, which are <code>very</code> Spartan indeed. Seldom comfortable, but occasionally handy when trying to determine if a problem is with the configuration or with the core code.</dd>
-<dt><code>&#8211;no-gtkrc</code></dt>
+<dt><code>--no-gtkrc</code></dt>
 <dd> Avoids loading the GTK+ RC file, thus disabling any widget customizations, and forces all widgets to use the default GTK+ look.</dd>
-<dt><code>&#8211;no-fam</code></dt>
+<dt><code>--no-fam</code></dt>
 <dd> Disables use of FAM (File Alteration Monitor) to detect when contents of a displayed pane change. Option only available if gentoo was built with FAM support to begin with.</dd>
-<dt><code>&#8211;left, &#8211;right (or -1, -2)</code></dt>
+<dt><code>--left, --right (or -1, -2)</code></dt>
 <dd> Sets the initial path for the left and right pane, respectively. If present, the path specified with one of these options overrides any other path for the pane in question. See below (Initial Directory Paths) for details.</dd>
-<dt><code>&#8211;run ARG (or -rARG)</code></dt>
+<dt><code>--run ARG (or -rARG)</code></dt>
 <dd> Runs ARG, a gentoo command. Commands specified this way are executed before gentoo accepts any user input through the graphical interface, but after the configuration file has been read in. You can use it many times in order to make gentoo run a whole series of commands. Remember that gentoo&#8217;s command names are case-sensitive, and that built-in commands (like &quot;About&quot;) always begin with a capital letter.</dd></dl>
 <p> Any non-option command arguments will be silently ignored. If an argument &quot;-h&quot; or &quot;&#8211;help&quot; is given, gentoo will give a summary of its supported command line options and exit successfully. If an unknown option is given, or a option is missing a required argument, gentoo will whine and exit with a failure.</p>
 <h2>BASIC USAGE</h2>

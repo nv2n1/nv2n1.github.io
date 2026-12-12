@@ -14,8 +14,7 @@ description: "memcached_analyze – libmemcached Documentation"
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
 <dt><code>memcached_analysis_st</code></dt>
-<dd>
-</dd><dt><i>memcached_analysis_st</i> * memcached_analyze(memcached_st<i>&nbsp;<wbr>*ptr</i>, memcached_stat_st<i>&nbsp;<wbr>*stat</i>, memcached_return_t<i>&nbsp;<wbr>*error</i>)</dt>
+<dt><i>memcached_analysis_st</i> * memcached_analyze(memcached_st<i>&nbsp;*ptr</i>, memcached_stat_st<i>&nbsp;*stat</i>, memcached_return_t<i>&nbsp;*error</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

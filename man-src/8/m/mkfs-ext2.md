@@ -31,8 +31,7 @@ description: "mke2fs – create an ext2/ext3/ext4 file system"
 <dt><code>-e</code><i> error-behavior</i></dt>
 <dd>Change the behavior of the kernel code when errors are detected. In all cases, a file system error will cause <code><a href="/docs/linux/man/8-e2fsck/">e2fsck</a></code>(8) to check the file system on the next boot. <i>error-behavior</i> can be one of the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>continue</code></dt>
 <dd>Continue normal execution.</dd>
 <dt><code>remount-ro</code></dt>
@@ -43,8 +42,7 @@ description: "mke2fs – create an ext2/ext3/ext4 file system"
 <dt><code>-E</code><i> extended-options</i></dt>
 <dd>Set extended options for the file system. Extended options are comma separated, and may take an argument using the equals (&#8216;=&#8217;) sign. The <code>-E</code> option used to be <code>-R</code> in earlier versions of <code>mke2fs</code>. The <code>-R</code> option is still accepted for backwards compatibility, but is deprecated. The following extended options are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>encoding=</code><i>encoding-name</i></dt>
 <dd>Enable the <i>casefold</i> feature in the super block and set <i>encoding-name</i> as the encoding to be used. If <i>encoding-name</i> is not specified, the encoding defined in <code><a href="/docs/linux/man/5-mke2fs-conf/">mke2fs.conf</a></code>(5) is used.</dd>
 <dt><code>encoding_flags=</code><i>encoding-flags</i></dt>
@@ -99,8 +97,7 @@ description: "mke2fs – create an ext2/ext3/ext4 file system"
 <dt><code>-J</code><i> journal-options</i></dt>
 <dd>Create the ext3 journal using options specified on the command-line. Journal options are comma separated, and may take an argument using the equals (&#8216;=&#8217;) sign. The following journal options are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>size=</code><i>journal-size</i></dt>
 <dd>Create an internal journal (i.e., stored inside the file system) of size <i>journal-size</i> megabytes. The size of the journal must be at least 1024 file system blocks (i.e., 1MB if using 1k blocks, 4MB if using 4k blocks, etc.) and may be no more than 10,240,000 file system blocks or half the total file system size (whichever is smaller)</dd>
 <dt><code>fast_commit_size=</code><i>fast-commit-size</i></dt>
@@ -149,8 +146,7 @@ description: "mke2fs – create an ext2/ext3/ext4 file system"
 <dt><code>-U</code><i> UUID</i></dt>
 <dd>Set the universally unique identifier (UUID) of the file system to <i>UUID</i>. The format of the UUID is a series of hex digits separated by hyphens, like this: &quot;c1b9d5a2-f162-11cf-9ece-0020afc76f16&quot;. The <i>UUID</i> parameter may also be one of the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>clear</i></dt>
 <dd>clear the file system UUID</dd>
 <dt><i>random</i></dt>

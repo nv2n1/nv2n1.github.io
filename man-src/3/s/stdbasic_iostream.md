@@ -4,6 +4,7 @@ name: "stdbasic_iostream"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbasic_iostream/"
+description: "std::basic_iostream<CharT,Traits>::~basic_iostream - std::basic_iostream<CharT,Traits>::~basic_iostream"
 ---
 
 std::basic_iostream&lt;CharT,Traits&gt;::~basic_iostream - std::basic_iostream&lt;CharT,Traits&gt;::~basic_iostream

@@ -25,9 +25,9 @@ description: "uncpk – manage c64 cpk archives"
 <dd> Add a file to the archive.</dd>
 <dt><code>v</code></dt>
 <dd> Verbose output.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version of program. </dd>
 </dl>
 <h2>EXAMPLES</h2>

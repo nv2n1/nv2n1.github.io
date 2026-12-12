@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemdirectory_iteratordirectory_iterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemdirectory_iteratordirectory_iterator/"
+description: "std::experimental::filesystem::directory_iterator::directory_iterator - std::experimental::filesystem::directory_iterator::directory_iterator"
 ---
 
 std::experimental::filesystem::directory_iterator::directory_iterator - std::experimental::filesystem::directory_iterator::directory_iterator

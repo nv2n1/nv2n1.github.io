@@ -5,6 +5,7 @@ name: "cpan2dist"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cpan2dist/"
+description: "cpan2dist - The CPANPLUS distribution creator"
 ---
 
 cpan2dist - The CPANPLUS distribution creator 

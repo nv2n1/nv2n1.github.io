@@ -69,7 +69,7 @@ description: "zlasr.f –"
  ( -s(k) c(k) )
  where R(k) appears in rows and columns k and z. The rotations are
  performed without ever forming P(k) explicitly.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>SIDE</i> </dd>
@@ -119,7 +119,7 @@ description: "zlasr.f –"
 <p><i>LDA</i> </p>
 <pre> LDA is INTEGER
  The leading dimension of the array A. LDA &gt;= max(1,M).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

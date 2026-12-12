@@ -15,34 +15,34 @@ description: "vdsmd – Virtual Desktops and Servers Manager @ENGINENAME@ host a
 <p>The <code>VDSM</code> service is required by a <code>@ENGINENAME@</code> to manage oVirt Nodes and Linux hosts. Currently, only Fedora and Red Hat Enterprise Linux are supported. VDSM manages and monitors the host&#8217;s storage, memory and networks as well as virtual machine creation, other host administration tasks, statistics gathering, and log collection. VDSM should be run as a daemon on each node managed by @ENGINENAME@. It answers XML-RPC calls from clients (mostly @ENGINENAME@). </p>
 <h2>Hooks</h2>
 <p>VDSM is extendible: it has hooks in strategic locations, where it executes external scripts. <code>Hooks API is new and is subject to future changes.</code> Currently-supported hooks have self-explanatory names:<br/>
-&nbsp;<wbr>before_vm_start, after_vm_start,<br/>
-&nbsp;<wbr>before_vm_cont, after_vm_cont,<br/>
-&nbsp;<wbr>before_vm_pause, after_vm_pause,<br/>
-&nbsp;<wbr>before_vm_hibernate, after_vm_hibernate,<br/>
-&nbsp;<wbr>before_vm_dehibernate, after_vm_dehibernate,<br/>
-&nbsp;<wbr>before_vm_migrate_source, after_vm_migrate_source,<br/>
-&nbsp;<wbr>before_vm_migrate_destination, after_vm_migrate_destination,<br/>
-&nbsp;<wbr>before_device_migrate_source, after_device_migrate_source,<br/>
-&nbsp;<wbr>before_device_migrate_destination, after_device_migrate_destination,<br/>
-&nbsp;<wbr>before_vm_destroy, after_vm_destroy,<br/>
-&nbsp;<wbr>before_vm_set_ticket, after_vm_set_ticket,<br/>
-&nbsp;<wbr>before_device_create, after_device_create,<br/>
-&nbsp;<wbr>before_device_destroy, after_device_destroy,<br/>
-&nbsp;<wbr>before_nic_hotplug, after_nic_hotplug, after_nic_hotplug_fail,<br/>
-&nbsp;<wbr>before_nic_hotunplug, after_nic_hotunplug, after_nic_hotunplug_fail,<br/>
-&nbsp;<wbr>before_update_device, after_update_device, after_update_device_fail,<br/>
-&nbsp;<wbr>before_disk_hotplug, after_disk_hotplug,<br/>
-&nbsp;<wbr>before_disk_hotunplug, after_disk_hotunplug,<br/>
-&nbsp;<wbr>before_vdsm_start, after_vdsm_stop,<br/>
-&nbsp;<wbr>before_network_setup, after_network_setup, after_network_setup_fail,<br/>
-&nbsp;<wbr>before_set_num_of_cpus, after_set_num_of_cpus,<br/>
-&nbsp;<wbr>before_get_vm_stats, after_get_vm_stats,<br/>
-&nbsp;<wbr>before_get_all_vm_stats, after_get_all_vm_stats,<br/>
-&nbsp;<wbr>before_get_caps, after_get_caps,<br/>
-&nbsp;<wbr>before_get_stats, after_get_stats,<br/>
-&nbsp;<wbr>after_hostdev_list_by_caps,<br/>
-&nbsp;<wbr>before_memory_hotplug, after_memory_hotplug,<br/>
-&nbsp;<wbr>before_ifcfg_write, after_ifcfg_write. </p>
+&nbsp;before_vm_start, after_vm_start,<br/>
+&nbsp;before_vm_cont, after_vm_cont,<br/>
+&nbsp;before_vm_pause, after_vm_pause,<br/>
+&nbsp;before_vm_hibernate, after_vm_hibernate,<br/>
+&nbsp;before_vm_dehibernate, after_vm_dehibernate,<br/>
+&nbsp;before_vm_migrate_source, after_vm_migrate_source,<br/>
+&nbsp;before_vm_migrate_destination, after_vm_migrate_destination,<br/>
+&nbsp;before_device_migrate_source, after_device_migrate_source,<br/>
+&nbsp;before_device_migrate_destination, after_device_migrate_destination,<br/>
+&nbsp;before_vm_destroy, after_vm_destroy,<br/>
+&nbsp;before_vm_set_ticket, after_vm_set_ticket,<br/>
+&nbsp;before_device_create, after_device_create,<br/>
+&nbsp;before_device_destroy, after_device_destroy,<br/>
+&nbsp;before_nic_hotplug, after_nic_hotplug, after_nic_hotplug_fail,<br/>
+&nbsp;before_nic_hotunplug, after_nic_hotunplug, after_nic_hotunplug_fail,<br/>
+&nbsp;before_update_device, after_update_device, after_update_device_fail,<br/>
+&nbsp;before_disk_hotplug, after_disk_hotplug,<br/>
+&nbsp;before_disk_hotunplug, after_disk_hotunplug,<br/>
+&nbsp;before_vdsm_start, after_vdsm_stop,<br/>
+&nbsp;before_network_setup, after_network_setup, after_network_setup_fail,<br/>
+&nbsp;before_set_num_of_cpus, after_set_num_of_cpus,<br/>
+&nbsp;before_get_vm_stats, after_get_vm_stats,<br/>
+&nbsp;before_get_all_vm_stats, after_get_all_vm_stats,<br/>
+&nbsp;before_get_caps, after_get_caps,<br/>
+&nbsp;before_get_stats, after_get_stats,<br/>
+&nbsp;after_hostdev_list_by_caps,<br/>
+&nbsp;before_memory_hotplug, after_memory_hotplug,<br/>
+&nbsp;before_ifcfg_write, after_ifcfg_write. </p>
 <p> Each hook executes the scripts under <i>/usr/libexec/vdsm/hooks/&lt;hook-name&gt;/</i> in lexicographic order.</p>
 <h3>Hook environment</h3>
 <p>Each hook script (except before_vdsm_start, after_vdsm_stop, before_network_setup, after_network_setup and after_network_setup_fail, before_get_vm_stats, after_get_vm_stats, before_get_all_vm_stats, after_get_all_vm_stats, before_get_caps, after_get_caps, before_get_stats, after_get_stats, after_hostdev_list_by_caps, before_ifcfg_write and after_ifcfg_write) inherit the environment of the VDSM process, with an additional variable <code>_hook_domxml</code> which holds the path of libvirt&#8217;s <code>domain xml</code> representation of the relevant virtual machine. The uuid of the virtual machine may be deduced from that xml, but it is also available as the environment variable <code>vmId.</code> </p>
@@ -66,16 +66,16 @@ description: "vdsmd – Virtual Desktops and Servers Manager @ENGINENAME@ host a
 <p> The environment of before_vm_set_ticket and after_vm_set_ticket hooks is augmented with a set of params passed by the caller of setVmTicket. </p>
 <p> The environment of before_vm_dehibernate and after_vm_dehibernate hooks have FROM_SNAPSHOT variable set to True if the VM is being restored from a live snapshot. </p>
 <p> The environment of hooks specific to devices:<br/>
-&nbsp;<wbr>before_nic_hotplug, after_nic_hotplug, after_nic_hotplug_fail,<br/>
-&nbsp;<wbr>before_nic_hotunplug, after_nic_hotunplug, after_nic_hotunplug_fail,<br/>
-&nbsp;<wbr>before_update_device, after_update_device, after_update_device_fail,<br/>
-&nbsp;<wbr>before_disk_hotplug, after_disk_hotplug,<br/>
-&nbsp;<wbr>before_disk_hotunplug, after_disk_hotunplug,<br/>
-&nbsp;<wbr>before_device_create, after_device_create,<br/>
-&nbsp;<wbr>before_device_destroy, after_device_destroy,<br/>
-&nbsp;<wbr>before_device_migrate_source, after_device_migrate_source,<br/>
-&nbsp;<wbr>before_device_migrate_destination, after_device_migrate_destination,<br/>
-&nbsp;<wbr>before_memory_hotplug, after_memory_hotplug. </p>
+&nbsp;before_nic_hotplug, after_nic_hotplug, after_nic_hotplug_fail,<br/>
+&nbsp;before_nic_hotunplug, after_nic_hotunplug, after_nic_hotunplug_fail,<br/>
+&nbsp;before_update_device, after_update_device, after_update_device_fail,<br/>
+&nbsp;before_disk_hotplug, after_disk_hotplug,<br/>
+&nbsp;before_disk_hotunplug, after_disk_hotunplug,<br/>
+&nbsp;before_device_create, after_device_create,<br/>
+&nbsp;before_device_destroy, after_device_destroy,<br/>
+&nbsp;before_device_migrate_source, after_device_migrate_source,<br/>
+&nbsp;before_device_migrate_destination, after_device_migrate_destination,<br/>
+&nbsp;before_memory_hotplug, after_memory_hotplug. </p>
 <p> Are all augmented by custom properties specific to those devices, sent by the caller of the hook. For example if before_nic_hotplug is called with custom: {qos: &#8216;0.5&#8217;, color: &#8216;red&#8217;} then qos and color will be directly available as environment variables when before_nic_hotplug is called. </p>
 <p> before_get_vm_stats and before_get_all_vm_stats are called upon API request to get VM statistics, before getVmStats and getAllVmStats respectively. Those hooks do not receive any parameters. </p>
 <p> after_get_vm_stats and after_get_all_vm_stats are called upon getVmStats and getAllVmStats respectively. Both receive a parameter in _hook_json containing a list of dictionaries of VM stats (in case of after_get_vm_stats the list will have a single element): </p>

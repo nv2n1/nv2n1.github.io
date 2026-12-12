@@ -21,7 +21,7 @@ description: "zsytri_rook.f –"
 <pre> ZSYTRI_ROOK computes the inverse of a complex symmetric
  matrix A using the factorization A = U*D*U**T or A = L*D*L**T
  computed by ZSYTRF_ROOK.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -58,7 +58,7 @@ description: "zsytri_rook.f –"
  &lt; 0: if INFO = -i, the i-th argument had an illegal value
  &gt; 0: if INFO = i, D(i,i) = 0; the matrix is singular and its
  inverse could not be computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -77,7 +77,7 @@ description: "zsytri_rook.f –"
  September 2007, Sven Hammarling, Nicholas J. Higham, Craig Lucas,
  School of Mathematics,
  University of Manchester</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 130 of file zsytri_rook.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

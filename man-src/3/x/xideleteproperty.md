@@ -4,6 +4,7 @@ name: "xideleteproperty"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xideleteproperty/"
+description: "XIChangeProperty, XIGetProperty, XIDeleteProperty - change, retrieve or delete a device's property."
 ---
 
 XIChangeProperty, XIGetProperty, XIDeleteProperty - change, retrieve or delete a device's property. 

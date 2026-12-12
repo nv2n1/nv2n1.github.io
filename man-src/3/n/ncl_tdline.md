@@ -4,6 +4,7 @@ name: "ncl_tdline"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdline/"
+description: "TDLINE - Given the coordinates of two points in 3-space, draw the projection of the line joining them."
 ---
 
 TDLINE - Given the coordinates of two points in 3-space, draw the projection of the line joining them.

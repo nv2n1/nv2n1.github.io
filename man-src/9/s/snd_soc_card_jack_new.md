@@ -4,6 +4,7 @@ name: "snd_soc_card_jack_new"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_card_jack_new/"
+description: "snd_soc_card_jack_new - Create a new jack"
 ---
 
 snd_soc_card_jack_new - Create a new jack
@@ -15,7 +16,7 @@ snd_soc_card_jack_new - Create a new jack
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>ASoC card</dd></dl>
+<dl><dd>ASoC card</dd></dl>
  
 
  <i>id</i>

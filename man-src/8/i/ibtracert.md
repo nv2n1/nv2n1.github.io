@@ -15,19 +15,19 @@ description: "IBTRACERT –"
 <p>ibtracert uses SMPs to trace the path from a source GID/LID to a destination GID/LID. Each hop along the path is displayed until the destination is reached or a hop does not respond. By using the -m option, multicast path tracing can be performed between source and destination nodes.</p>
 <h3>Options</h3>
 <dl>
-<dt><code>-n, &#8211;no_info</code></dt>
+<dt><code>-n, --no_info</code></dt>
 <dd>simple format; don&#8217;t show additional information</dd>
 <dt><code>-m</code></dt>
 <dd>show the multicast trace of the specified mlid</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd>force route to destination port</dd></dl>
 <h3>Addressing Flags</h3>
-<p><code>-G, &#8211;Guid</code> The address specified is a Port GUID </p>
-<p> <code>-L, &#8211;Lid</code> The address specified is a LID </p>
-<p> <code>-s, &#8211;sm_port &lt;smlid&gt;</code> use &#8216;smlid&#8217; as the target lid for SA queries.</p>
+<p><code>-G, --Guid</code> The address specified is a Port GUID </p>
+<p> <code>-L, --Lid</code> The address specified is a LID </p>
+<p> <code>-s, --sm_port &lt;smlid&gt;</code> use &#8216;smlid&#8217; as the target lid for SA queries.</p>
 <h3>Port Selection flags</h3>
-<p><code>-C, &#8211;Ca &lt;ca_name&gt;</code> use the specified ca_name. </p>
-<p> <code>-P, &#8211;Port &lt;ca_port&gt;</code> use the specified ca_port.</p>
+<p><code>-C, --Ca &lt;ca_name&gt;</code> use the specified ca_name. </p>
+<p> <code>-P, --Port &lt;ca_port&gt;</code> use the specified ca_port.</p>
 <h3>Local port Selection</h3>
 <p>Multiple port/Multiple CA support: when no IB device or port is specified (see the &quot;local umad parameters&quot; below), the libibumad library selects the port to use by the following criteria:</p>
 <dl>
@@ -48,17 +48,17 @@ ibaddr -C mthca0 -P 2 # use the specified port only.</pre>
 <dd>raise the IB debugging level. May be used several times (-ddd or -d -d -d).</dd>
 <dt><code>-e</code></dt>
 <dd>show send and receive errors (timeouts and others) </dd>
-<p> <code>-h, &#8211;help</code> show the usage message</p>
-<dt><code>-v, &#8211;verbose</code></dt>
+<p> <code>-h, --help</code> show the usage message</p>
+<dt><code>-v, --verbose</code></dt>
 <dd>increase the application verbosity level. May be used several times (-vv or -v -v -v) </dd>
-<p> <code>-V, &#8211;version</code> show the version info.</dl>
+<p> <code>-V, --version</code> show the version info.</dl>
 <h3>Configuration flags</h3>
-<p><code>-t, &#8211;timeout &lt;timeout_ms&gt;</code> override the default timeout for the solicited mads. </p>
-<p> <code>&#8211;node-name-map &lt;node-name-map&gt;</code> Specify a node name map. This file maps GUIDs to more user friendly names. See FILES section.</p>
+<p><code>-t, --timeout &lt;timeout_ms&gt;</code> override the default timeout for the solicited mads. </p>
+<p> <code>--node-name-map &lt;node-name-map&gt;</code> Specify a node name map. This file maps GUIDs to more user friendly names. See FILES section.</p>
 <dl>
-<dt><code>-y, &#8211;m_key &lt;key&gt;</code></dt>
+<dt><code>-y, --m_key &lt;key&gt;</code></dt>
 <dd>use the specified M_key for requests. If non-numeric value (like &#8216;x&#8217;) is specified then a value will be prompted for. </dd>
-<p> <code>&#8211;config, -z &lt;config_file&gt;</code> Specify alternate config file. Default: /etc/infiniband-diags/ibdiag.conf</dl>
+<p> <code>--config, -z &lt;config_file&gt;</code> Specify alternate config file. Default: /etc/infiniband-diags/ibdiag.conf</dl>
 <h3>Files</h3>
 <h3>Config File</h3>
 <p>/etc/infiniband-diags/ibdiag.conf </p>

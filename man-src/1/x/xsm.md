@@ -61,10 +61,10 @@ description: "xsm – X Session Manager"
 <p> By pressing the <code>Clone</code> button, the user can start a copy of the selected application. </p>
 <p> By pressing the <code>Kill Client</code> button, the user can remove a client from the session. </p>
 <p> By selecting a restart hint from the <code>Restart Hint</code> menu, the user can control the restarting of a client. The following hints are available: </p>
-<p> <code>&#8211;</code> The <code>Restart If Running</code> hint indicates that the client should be restarted in the next session if it is connected to the session manager at the end of the current session. </p>
-<p> <code>&#8211;</code> The <code>Restart Anyway</code> hint indicates that the client should be restarted in the next session even if it exits before the current session is terminated. </p>
-<p> <code>&#8211;</code> The <code>Restart Immediately</code> hint is similar to the <code>Restart Anyway</code> hint, but in addition, the client is meant to run continuously. If the client exits, the session manager will try to restart it in the current session. </p>
-<p> <code>&#8211;</code> The <code>Restart Never</code> hint indicates that the client should not be restarted in the next session. </p>
+<p> <code>--</code> The <code>Restart If Running</code> hint indicates that the client should be restarted in the next session if it is connected to the session manager at the end of the current session. </p>
+<p> <code>--</code> The <code>Restart Anyway</code> hint indicates that the client should be restarted in the next session even if it exits before the current session is terminated. </p>
+<p> <code>--</code> The <code>Restart Immediately</code> hint is similar to the <code>Restart Anyway</code> hint, but in addition, the client is meant to run continuously. If the client exits, the session manager will try to restart it in the current session. </p>
+<p> <code>--</code> The <code>Restart Never</code> hint indicates that the client should not be restarted in the next session. </p>
 <p> Note that all X applications may not be &quot;session aware&quot;. Applications that are not session aware are ones that do not support the X Session Management Protocol or they can not be detected by the Session Management Proxy (see the section titled <i>THE PROXY</i>). <i>xsm</i> allows the user to manually add such applications to the session. The bottom of the <i>Client List</i> window contains a text entry field in which application commands can be typed in. Each command should go on its own line. This information will be saved with the session at checkpoint or shutdown time. When the session is restarted, <i>xsm</i> will restart these applications in addition to the regular &quot;session aware&quot; applications. </p>
 <p> Pressing the <code>Done</code> button removes the <code>Client List</code> window.</p>
 <dt><code>Session Log&#8230;</code></dt>

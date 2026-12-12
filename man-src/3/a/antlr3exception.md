@@ -89,7 +89,7 @@ description: "include/antlr3exception.h –"
 <p> Referenced by mismatch(), and recoverFromMismatchedToken().</p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_EXCEPTION_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_EXCEPTION</code>&quot; </p>
+<p>&nbsp;&nbsp;<code>ANTLR3_EXCEPTION</code>&quot; </p>
 <p> Base structure for an ANTLR3 exception tracker.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for ANTLR3C from the source code. </p>

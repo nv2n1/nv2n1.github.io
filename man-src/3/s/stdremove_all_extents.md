@@ -4,6 +4,7 @@ name: "stdremove_all_extents"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdremove_all_extents/"
+description: "std::remove_all_extents - std::remove_all_extents"
 ---
 
 std::remove_all_extents - std::remove_all_extents
@@ -28,20 +29,20 @@ using remove_all_extents_t = typename remove_all_extents&lt;T&gt;::type;
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;class T&gt; 
-&nbsp;<wbr>&nbsp;struct remove_all_extents { typedef T type;}; 
+&nbsp;&nbsp;template&lt;class T&gt; 
+&nbsp;&nbsp;struct remove_all_extents { typedef T type;}; 
 
  
-&nbsp;<wbr>&nbsp;template&lt;class T&gt; 
-&nbsp;<wbr>&nbsp;struct remove_all_extents&lt;T[]&gt; { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typedef typename remove_all_extents&lt;T&gt;::type type; 
-&nbsp;<wbr>&nbsp;}; 
+&nbsp;&nbsp;template&lt;class T&gt; 
+&nbsp;&nbsp;struct remove_all_extents&lt;T[]&gt; { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef typename remove_all_extents&lt;T&gt;::type type; 
+&nbsp;&nbsp;}; 
 
  
-&nbsp;<wbr>&nbsp;template&lt;class T, std::size_t N&gt; 
-&nbsp;<wbr>&nbsp;struct remove_all_extents&lt;T[N]&gt; { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typedef typename remove_all_extents&lt;T&gt;::type type; 
-&nbsp;<wbr>&nbsp;};
+&nbsp;&nbsp;template&lt;class T, std::size_t N&gt; 
+&nbsp;&nbsp;struct remove_all_extents&lt;T[N]&gt; { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef typename remove_all_extents&lt;T&gt;::type type; 
+&nbsp;&nbsp;};
 
 <h2>Example</h2>
 
@@ -69,22 +70,22 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;underlying type: f 
-&nbsp;<wbr>&nbsp;underlying type: i 
-&nbsp;<wbr>&nbsp;underlying type: f 
-&nbsp;<wbr>&nbsp;underlying type: d
+&nbsp;&nbsp;underlying type: f 
+&nbsp;&nbsp;underlying type: i 
+&nbsp;&nbsp;underlying type: f 
+&nbsp;&nbsp;underlying type: d
 
 <h2>See also</h2>
 
 is_array checks if a type is an array type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 rank obtains the number of dimensions of an array type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 extent obtains the size of an array type along a specified dimension 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 remove_extent removes one extent from the given array type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

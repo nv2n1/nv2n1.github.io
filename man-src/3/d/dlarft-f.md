@@ -28,7 +28,7 @@ description: "dlarft.f –"
  If STOREV = 'R', the vector which defines the elementary reflector
  H(i) is stored in the i-th row of the array V, and
  H = I - V**T * T * V</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>DIRECT</i> </dd>
@@ -71,7 +71,7 @@ description: "dlarft.f –"
 <p><i>LDT</i> </p>
 <pre> LDT is INTEGER
  The leading dimension of the array T. LDT &gt;= K.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -99,7 +99,7 @@ description: "dlarft.f –"
  ( 1 v2 v3 ) ( v3 v3 v3 v3 1 )
  ( 1 v3 )
  ( 1 )</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 164 of file dlarft.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

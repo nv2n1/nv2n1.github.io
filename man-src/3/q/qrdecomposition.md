@@ -4,6 +4,7 @@ name: "qrdecomposition"
 section: "3"
 letter: "q"
 url: "/docs/linux/man/3-qrdecomposition/"
+description: "ql/math/matrixutilities/qrdecomposition.hpp - QR decomposition."
 ---
 
 ql/math/matrixutilities/qrdecomposition.hpp - QR decomposition. 

@@ -30,8 +30,7 @@ description: "XmbDrawImageString, XwcDrawImageString, Xutf8DrawImageString – d
 <dt><i>string</i></dt>
 <dd>Specifies the character string.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the x and y coordinates.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XmbDrawImageString</code>, <code>XwcDrawImageString</code> and <code>Xutf8DrawImageString</code> functions fill a destination rectangle with the background pixel defined in the GC and then paint the text with the foreground pixel. The filled rectangle is the rectangle returned to overall_logical_return by <code>XmbTextExtents</code>, <code>XwcTextExtents</code> or <code>Xutf8TextExtents</code> for the same text and <code>XFontSet</code>. </p>

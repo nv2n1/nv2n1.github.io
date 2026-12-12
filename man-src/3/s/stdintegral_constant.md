@@ -29,13 +29,13 @@ type std::integral_constant&lt;T,v&gt;</p>
 <h2>Member constants</h2>
 <p>Name Value </p>
 <p>constexpr T value static constant of type T with value v<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code></p>
 <h2>Member functions</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the wrapped value<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the wrapped value<br/>
 operator value_type <i>(public member function)</i> </p>
 <p>operator() returns the wrapped value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i><br/>
 <i>(C++14)</i> </p>
 <p>&nbsp;std::integral_constant::operator value_type </p>
 <p>constexpr operator value_type() const noexcept; </p>
@@ -44,14 +44,14 @@ operator value_type <i>(public member function)</i> </p>
 <p>constexpr value_type operator()() const noexcept; <i>(since C++14)</i> </p>
 <p>Returns the wrapped value. This function enables std::integral_constant to serve as a source of compile-time function objects.</p>
 <h2>Possible implementation</h2>
-<p>&nbsp;<wbr>&nbsp;template&lt;class T, T v&gt;<br/>
-&nbsp;<wbr>&nbsp;struct integral_constant {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;static constexpr T value = v;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typedef T value_type;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typedef integral_constant type; // using injected-class-name<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constexpr operator value_type() const noexcept { return value; }<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constexpr value_type operator()() const noexcept { return value; } //since c++14<br/>
-&nbsp;<wbr>&nbsp;};</p>
+<p>&nbsp;&nbsp;template&lt;class T, T v&gt;<br/>
+&nbsp;&nbsp;struct integral_constant {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;static constexpr T value = v;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef T value_type;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef integral_constant type; // using injected-class-name<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constexpr operator value_type() const noexcept { return value; }<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constexpr value_type operator()() const noexcept { return value; } //since c++14<br/>
+&nbsp;&nbsp;};</p>
 <h2>Example</h2>
 <p>// Run this code </p>
 <pre><code>#include &lt;iostream&gt;

@@ -5,6 +5,7 @@ name: "lttng-ust"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lttng-ust/"
+description: "lttng-ust --- Linux Trace Toolkit Next Generation User-Space Tracer 2.x"
 ---
 
 lttng-ust --- Linux Trace Toolkit Next Generation User-Space Tracer 2.x

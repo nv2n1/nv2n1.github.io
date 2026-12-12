@@ -66,7 +66,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> This is equivalent to an escape character, but it is not interpreted in copy mode. For example, strings to start and end superscripting could be defined like this </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .ds { \v&#8217;-.3m&#8217;\s&#8217;\En[.s]*6u/10u&#8217; .ds } \s0\v&#8217;.3m&#8217; </p>
  </dd></dl>
@@ -86,7 +86,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> Typeset the glyph with index~<i>n</i> in the current font. <i>n</i>~can be any integer. Most devices only have glyphs with indices between 0 and 255. If the current font does not contain a glyph with that code, special fonts are <i>not</i> searched. The <code>\N</code> escape sequence can be conveniently used in conjunction with the <code>char</code> request, for example </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .char \[phone] \f(ZD\N&#8217;37&#8217; </p>
  </dd></dl>
@@ -97,7 +97,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> <code>\O[</code><i>n</i><code>]</code> Suppress troff output. The escapes <code>\O2</code>, <code>\O3</code>, <code>\O4</code>, and <code>\O5</code> are intended for internal use by <code>grohtml</code>. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>\O0</code></dt>
 <dd> <p> Disable any ditroff glyphs from being emitted to the device driver, provided that the escape occurs at the outer level (see <code>\O3</code> and <code>\O4</code>). </p>
@@ -124,7 +124,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> This has the same effect as </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>.nr&nbsp;</code><i>name&nbsp;&plusmn;n</i> </p>
  </dd></dl>
@@ -163,7 +163,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> When used in a diversion, this transparently embeds <i>anything</i> in the diversion. <i>anything</i> is read in copy mode. When the diversion is reread, <i>anything</i> is interpreted. <i>anything</i> may not contain newlines; use <code>\!</code> if you want to embed newlines in a diversion. The escape sequence <code>\?</code> is also recognized in copy mode and turned into a single internal code; it is this code that terminates <i>anything</i>. Thus </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .nr x 1 .nf .di d \?\\?\\\\?\\\\\\\\nx\\\\?\\?\? .di .nr x 2 .di e .d .di .nr x 3 .di f .e .di .nr x 4 .f </p>
  </dd></dl>
@@ -212,7 +212,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> This request &#8216;unformats&#8217; the diversion <i>xx</i> in such a way that ASCII and space characters (and some escape sequences) that were formatted and diverted into <i>xx</i> are treated like ordinary input characters when <i>xx</i> is reread. Useful for diversions in conjunction with the <code>writem</code> request. It can be also used for gross hacks; for example, this </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .tr @. .di x @nr n 1 .br .di .tr @@ .asciify x .x </p>
  </dd></dl>
@@ -238,7 +238,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> Characters <i>c1</i>, <i>c2</i>, <i></i>, have properties determined by <i>n</i>, which is ORed from the following: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>1</dt>
 <dd> <p> The character ends sentences (initially characters <code>.?!</code> have this property). </p>
@@ -309,7 +309,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> Define color <i>xxx</i>. <i>scheme</i> can be one of the following values: <code>rgb</code> (three components), <code>cmy</code> (three components), <code>cmyk</code> (four components), and <code>gray</code> or <code>grey</code> (one component). Color components can be given either as a hexadecimal string or as positive decimal integers in the range 0-65535. A hexadecimal string contains all color components concatenated; it must start with either <code>#</code> or <code>##</code>. The former specifies hex values in the range 0-255 (which are internally multiplied by~257), the latter in the range 0-65535. Examples: #FFC0CB (pink), ##ffff0000ffff (magenta). A new scaling indicator~<code>f</code> has been introduced which multiplies its value by~65536; this makes it convenient to specify color components as fractions in the range 0 to~1. Example: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .defcolor darkgreen rgb 0.1f 0.5f 0.2f </p>
  </dd></dl>
@@ -317,7 +317,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> Note that <code>f</code> is the default scaling indicator for the <code>defcolor</code> request, thus the above statement is equivalent to </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .defcolor darkgreen rgb 0.1 0.5 0.2 </p>
  </dd></dl>
@@ -331,7 +331,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> Define macro indirectly. The following example </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .ds xx aa .ds yy bb .dei xx yy </p>
  </dd></dl>
@@ -339,7 +339,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> is equivalent to </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .de aa bb </p>
  </dd></dl>
@@ -357,7 +357,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> Interpret <i>.xxx</i> with compatibility mode disabled. For example, </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .do fam T </p>
  </dd></dl>
@@ -416,7 +416,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> Read hyphenation patterns from <i>file</i>; this is searched for in the same way that <i>name</i><code>.tmac</code> is searched for when the <code>-m</code><i>name</i> option is specified. It should have the same format as (simple) TeX patterns files. More specifically, the following scanning rules are implemented. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> A percent sign starts a comment (up to the end of the line) even if preceded by a backslash. </p>
@@ -472,7 +472,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> If <i>n</i> is non-zero or missing, enable line-tabs mode, otherwise disable it (which is the default). In line-tabs mode, tab distances are computed relative to the (current) output line. Otherwise they are taken relative to the input line. For example, the following </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .ds x a\t\c .ds y b\t\c .ds z c .ta 1i 3i \*x \*y \*z </p>
  </dd></dl>
@@ -480,7 +480,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> yields </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> a b c </p>
  </dd></dl>
@@ -488,7 +488,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> In line-tabs mode, the same code gives </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> a b c </p>
  </dd></dl>
@@ -560,7 +560,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dt><code>.shift&nbsp;</code><i>n</i></dt>
 <dd> <p> In a macro, shift the arguments by <i>n</i> positions: argument~<i>i</i> becomes argument <i>i</i>-<i>n</i>; arguments 1 to~<i>n</i> are no longer available. If <i>n</i> is missing, arguments are shifted by~1. Shifting by negative amounts is currently undefined. </p>
  </dd>
-<dt><code>.sizes&nbsp;</code><i>s1 s2&nbsp;<wbr>&nbsp;sn&nbsp;</i><code>[0]</code></dt>
+<dt><code>.sizes&nbsp;</code><i>s1 s2&nbsp;&nbsp;sn&nbsp;</i><code>[0]</code></dt>
 <dd> <p> This command is similar to the <code>sizes</code> command of a <i>DESC</i> file. It sets the available font sizes for the current font to <i>s1</i>, <i>s2</i>, <i></i>,~<i>sn</i> scaled points. The list of sizes can be terminated by an optional~<code>0</code>. Each <i>si</i> can also be a range of sizes <i>m</i>-<i>n</i>. Contrary to the font file command, the list can&#8217;t extend over more than a single line. </p>
  </dd>
 <dt><code>.special&nbsp;</code><i>s1 s2 </i></dt>
@@ -588,7 +588,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> Transparently output the contents of file <i>filename</i>. Each line is output as if preceded by <code>\!</code>; however, the lines are not subject to copy-mode interpretation. If the file does not end with a newline, then a newline is added. For example, you can define a macro~<i>x</i> containing the contents of file~<i>f</i>, using </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .di x .trf f .di </p>
  </dd></dl>
@@ -599,7 +599,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> This is the same as the <code>tr</code> request except that the <code>asciify</code> request uses the character code (if any) before the character translation. Example: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .trin ax .di xxx a .br .di .xxx .trin aa .asciify xxx .xxx </p>
  </dd></dl>
@@ -610,7 +610,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> This is the same as the <code>tr</code> request except that the translations do not apply to text that is transparently throughput into a diversion with <code>\!</code>. For example, </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .tr ab .di x \!.tm a .di .x </p>
  </dd></dl>
@@ -670,7 +670,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> Set tabs at positions <i>n1</i>, <i>n2</i>, <i></i>, <i>nn</i> and then set tabs at <i>nn</i>+<i>r1</i>, <i>nn</i>+<i>r2</i>, <i></i>, <i>nn</i>+<i>rn</i> and then at <i>nn</i>+<i>rn</i>+<i>r1</i>, <i>nn</i>+<i>rn</i>+<i>r2</i>, <i></i>, <i>nn</i>+<i>rn</i>+<i>rn</i>, and so on. For example, </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .ta T .5i </p>
  </dd></dl>
@@ -684,7 +684,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> Within a macro call, it is set to~1 if the macro is called with the &#8216;normal&#8217; control character (&#8216;.&#8216; by default), and set to~0 otherwise. This allows the reliable modification of requests. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .als bp*orig bp .de bp .tm before bp .ie \\n[.br] .bp*orig .el &#8216;bp*orig .tm after bp .. </p>
  </dd></dl>
@@ -1050,7 +1050,7 @@ description: "groff_diff – differences between GNU troff and classical troff"
 <dd> <p> A description of the <i>groff</i> language, including a short, but complete reference of all predefined requests, registers, and escapes of plain <i>groff</i>. From the command line, this is called using </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> man 7 groff </p>
  </dd></dl>

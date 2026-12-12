@@ -13,8 +13,7 @@ description: "nand_check_erased_buf – check if a buffer contains (almost) only
 <h2>Arguments</h2>
 <p><i>buf</i></p>
 <dl>
-<dd>
-</dd><dd>buffer to test</dd></dl>
+<dd>buffer to test</dd></dl>
 <p> <i>len</i></p>
 <dl>
 <dd>buffer length</dd></dl>

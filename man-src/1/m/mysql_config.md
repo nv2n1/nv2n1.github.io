@@ -17,49 +17,38 @@ description: "mysql_config – get compile options for compiling clients"
 <dd>provides you with useful information for compiling your MariaDB client and connecting it to MariaDB. </dd>
 <p> <code>mysql_config</code> supports the following options. </p>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;cflags</code> </dd>
-<p> Compiler flags to find include files and critical compiler flags and defines used when compiling the libmysqlclient library. The options returned are tied to the specific compiler that was used when the library was created and might clash with the settings for your own compiler. Use <code>&#8211;include</code> for more portable options that contain only include paths.</dl>
+<dd> &bull; <code>--cflags</code> </dd>
+<p> Compiler flags to find include files and critical compiler flags and defines used when compiling the libmysqlclient library. The options returned are tied to the specific compiler that was used when the library was created and might clash with the settings for your own compiler. Use <code>--include</code> for more portable options that contain only include paths.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;include</code> </dd>
+<dd> &bull; <code>--include</code> </dd>
 <p> Compiler options to find MariaDB include files.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;libmysqld-libs</code>, <code>&#8211;embedded</code> </dd>
+<dd> &bull; <code>--libmysqld-libs</code>, <code>--embedded</code> </dd>
 <p> Libraries and options required to link with the MariaDB embedded server.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;libs</code> </dd>
+<dd> &bull; <code>--libs</code> </dd>
 <p> Libraries and options required to link with the MariaDB client library.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;libs_r</code> </dd>
+<dd> &bull; <code>--libs_r</code> </dd>
 <p> Libraries and options required to link with the thread-safe MariaDB client library.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;plugindir</code> </dd>
+<dd> &bull; <code>--plugindir</code> </dd>
 <p> The default plugin directory path name, defined when configuring MariaDB.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;port</code> </dd>
+<dd> &bull; <code>--port</code> </dd>
 <p> The default TCP/IP port number, defined when configuring MariaDB.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;socket</code> </dd>
+<dd> &bull; <code>--socket</code> </dd>
 <p> The default Unix socket file, defined when configuring MariaDB.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;variable=VAR</code> </dd>
+<dd> &bull; <code>--variable=VAR</code> </dd>
 <p> Path to MariaDB include, library and plugin directories. <code>VAR</code> is one of `pkgincludedir`, `pkglibdir` and `plugindir`, respectively.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;version</code> </dd>
+<dd> &bull; <code>--version</code> </dd>
 <p> Version number for the MariaDB distribution.</dl>
 <p> If you invoke <code>mysql_config</code> with no options, it displays a list of all options that it supports, and their values: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 shell &gt; mysql_config
                     Usage : /
@@ -69,8 +58,7 @@ shell &gt; mysql_config
 </dd></dl>
 <p> You can use <code>mysql_config</code> within a command line to include the value that it displays for a particular option. For example, to compile a MariaDB client program, use <code>mysql_config</code> as follows: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>CFG=/usr/local/mysql/bin/mysql_config</code>
 shell&gt; <code>sh -c &quot;gcc -o progname `$CFG --include` progname.c `$CFG --libs`&quot;</code>

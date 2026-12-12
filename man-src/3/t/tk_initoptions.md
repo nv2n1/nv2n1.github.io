@@ -158,8 +158,7 @@ typedef void <code>Tk_CustomOptionFreeProc</code>(
 <p> The Tk_ObjCustomOption structure contains six fields: a name for the custom option type; pointers to the four procedures; and a <i>clientData</i> value to be passed to those procedures when they are invoked. The <i>clientData</i> value typically points to a structure containing information that is needed by the procedures when they are parsing and printing options. <i>RestoreProc</i> and <i>freeProc</i> may be NULL, indicating that no function should be called for those operations. </p>
 <p> The <i>setProc</i> procedure is invoked by <code>Tk_SetOptions</code> to convert a Tcl_Obj into an internal representation and store the resulting value in the widget record. The arguments are:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>clientData</i></dt>
 <dd>A copy of the <i>clientData</i> field in the Tk_ObjCustomOption structure.</dd>
 <dt><i>interp</i></dt>

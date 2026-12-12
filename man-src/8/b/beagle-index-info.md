@@ -11,7 +11,7 @@ description: "beagle-index-info"
 <h2>Synopsis</h2>
 <p><code>beagle-index-info </code></p>
 <h2>Description</h2>
-<p>Display statistics of the Beagle indexes. Identical to <code>beagle-info &#8211;index-info</code></p>
+<p>Display statistics of the Beagle indexes. Identical to <code>beagle-info --index-info</code></p>
 <h2>Author</h2>
 <p>Novell, Inc.</p>
 <h2>Reporting Bugs</h2>

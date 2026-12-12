@@ -4,6 +4,7 @@ name: "dpkgchecksums"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgchecksums/"
+description: "Dpkg::Checksums - generate and manipulate file checksums"
 ---
 
 Dpkg::Checksums - generate and manipulate file checksums 

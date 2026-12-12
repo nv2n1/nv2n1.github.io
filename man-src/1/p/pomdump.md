@@ -5,6 +5,7 @@ name: "pomdump"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pomdump/"
+description: "pomdump - dump the POM parse tree for a POD document"
 ---
 
 pomdump - dump the POM parse tree for a POD document 

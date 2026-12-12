@@ -27,15 +27,14 @@ description: "include/antlr3debugeventlistener.h –"
 <p> The definition of all debugging events that a recognizer can trigger. </p>
 <p> <code>Remarks:</code></p>
 <dl>
-<dt>
-</dt><dd> From the java implementation by Terence Parr&#8230; I did not create a separate AST debugging interface as it would create lots of extra classes and DebugParser has a dbg var defined, which makes it hard to change to ASTDebugEventListener. I looked hard at this issue and it is easier to understand as one monolithic event interface for all possible events. Hopefully, adding ST debugging stuff won&#8217;t be bad. Leave for future. 4/26/2006.</dd></dl>
+<dd> From the java implementation by Terence Parr&#8230; I did not create a separate AST debugging interface as it would create lots of extra classes and DebugParser has a dbg var defined, which makes it hard to change to ASTDebugEventListener. I looked hard at this issue and it is easier to understand as one monolithic event interface for all possible events. Hopefully, adding ST debugging stuff won&#8217;t be bad. Leave for future. 4/26/2006.</dd></dl>
 <h2>Define Documentation</h2>
 <h3>#define DEFAULT_DEBUGGER_PORT 0xBFCC;</h3>
 <p> Default debugging port. </p>
 <p> Referenced by antlr3DebugListenerNew().</p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_DEBUG_EVENT_LISTENER_struct</code></h3>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> <code>ANTLR3_DEBUG_EVENT_LISTENER</code>&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> <code>ANTLR3_DEBUG_EVENT_LISTENER</code>&quot;</p>
 <p> The ANTLR3 debugging interface for communicating with ANLTR Works. Function comments mostly taken from the Java version.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for ANTLR3C from the source code. </p>

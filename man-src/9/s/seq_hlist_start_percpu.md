@@ -13,8 +13,7 @@ description: "seq_hlist_start_percpu – start an iteration of a percpu hlist ar
 <h2>Arguments</h2>
 <p><i>head</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to percpu array of struct hlist_heads</dd></dl>
+<dd>pointer to percpu array of struct hlist_heads</dd></dl>
 <p> <i>cpu</i></p>
 <dl>
 <dd>pointer to cpu &#8220;cursor&#8221;</dd></dl>

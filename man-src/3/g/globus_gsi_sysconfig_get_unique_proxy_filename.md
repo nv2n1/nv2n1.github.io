@@ -19,11 +19,9 @@ description: "Functions for all platforms –"
 <p> Get Unique Proxy Filename. Get a unique proxy cert filename. This is mostly used for delegated proxy credentials. Each filename returned is going to be unique for each time the function is called. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>unique_filename</i> the unique filename for a delegated proxy cert</dd></dl>
+<dd> <i>unique_filename</i> the unique filename for a delegated proxy cert</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> GLOBUS_SUCCESS or an error object identifier</dd></dl>
+<dd> GLOBUS_SUCCESS or an error object identifier</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for globus_gsi_sysconfig from the source code. </p>

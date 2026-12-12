@@ -14,8 +14,7 @@ description: "racoon – IKE (ISAKMP/Oakley) key management daemon"
 <p><code>racoon</code> speaks the IKE (ISAKMP/Oakley) key management protocol, to establish security associations with other hosts. The SPD (Security Policy Database) in the kernel usually triggers <code>.</code> <code>racoon</code> usually sends all informational messages, warnings and error messages to syslogd(8) with the facility <code>LOG_DAEMON</code> and the priority <code>LOG_INFO</code> Debugging messages are sent with the priority <code>LOG_DEBUG</code> You should configure syslog.conf5 appropriately to see these messages.</p>
 <dl>
 <dt><code>-4</code></dt>
-<dd>
-</dd><dt><code>-6</code></dt>
+<dt><code>-6</code></dt>
 <dd>Specify the default address family for the sockets.</dd>
 <dt><code>-B</code></dt>
 <dd>Install SA(s) from the file which is specified in racoon.conf5.</dd>

@@ -20,29 +20,29 @@ description: "Rscript – front end for scripting with R"
 <dt><code>args</code></dt>
 <dd>Optional further arguments to be processed by <i>commandArgs</i> in the R interpreter.</dd></dl>
 <h2>Options</h2>
-<p><code>&#8211;options</code> accepted are</p>
+<p><code>--options</code> accepted are</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Print usage and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Print version and exit</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Print information on progress</dd>
-<dt><code>&#8211;default-packages</code>=<i>list</i></dt>
+<dt><code>--default-packages</code>=<i>list</i></dt>
 <dd>Where &#8216;list&#8217; is a comma-separated set of package names, or &#8216;NULL&#8217;</dd></dl>
-<p> and also options to R (in addition to <code>&#8211;no-echo</code> <code>&#8211;no-restore</code>), such as</p>
+<p> and also options to R (in addition to <code>--no-echo</code> <code>--no-restore</code>), such as</p>
 <dl>
-<dt><code>&#8211;save</code></dt>
+<dt><code>--save</code></dt>
 <dd>Do save workspace at the end of the session</dd>
-<dt><code>&#8211;no-environ</code></dt>
+<dt><code>--no-environ</code></dt>
 <dd>Don&#8217;t read the site and user environment files</dd>
-<dt><code>&#8211;no-site-file</code></dt>
+<dt><code>--no-site-file</code></dt>
 <dd>Don&#8217;t read the site-wide Rprofile</dd>
-<dt><code>&#8211;no-init-file</code></dt>
+<dt><code>--no-init-file</code></dt>
 <dd>Don&#8217;t read the user R profile</dd>
-<dt><code>&#8211;restore</code></dt>
+<dt><code>--restore</code></dt>
 <dd>Do restore previously saved objects at startup</dd>
-<dt><code>&#8211;vanilla</code></dt>
-<dd>Combine <code>&#8211;no-save</code>, <code>&#8211;no-restore</code>, <code>&#8211;no-site-file</code> <code>&#8211;no-init-file</code> and <code>&#8211;no-environ</code></dd></dl>
+<dt><code>--vanilla</code></dt>
+<dd>Combine <code>--no-save</code>, <code>--no-restore</code>, <code>--no-site-file</code> <code>--no-init-file</code> and <code>--no-environ</code></dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-r/">R</a>(1)</code></p>

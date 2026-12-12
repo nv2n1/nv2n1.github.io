@@ -29,8 +29,7 @@ Protected Attributes</code></pre>
 <p>Forward engine for vanilla options </p>
 <p> <code>Tests</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>the correctness of the returned value is tested by reproducing results available in literature.</dd>
 <dt>*</dt>

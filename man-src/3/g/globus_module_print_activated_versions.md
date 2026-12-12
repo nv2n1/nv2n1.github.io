@@ -49,8 +49,7 @@ description: "globus_module.h –"
 <p> This function copies the version structure associated with the module into &#8216;version&#8217;. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>module_descriptor</i> pointer to a module descriptor (module does NOT need to be activated)<br/>
+<dd> <i>module_descriptor</i> pointer to a module descriptor (module does NOT need to be activated)<br/>
  <i>version</i> pointer to storage for a globus_version_t. The version will be copied into this</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
@@ -67,8 +66,7 @@ description: "globus_module.h –"
 <p> This function prints all activated modules&#8217; version info using the standard form provided by globus_version_print </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>stream</i> stream to print on (stdout, stderr, etc)<br/>
+<dd> <i>stream</i> stream to print on (stdout, stderr, etc)<br/>
  <i>verbose</i> If GLOBUS_TRUE, then all available version info is printed (ex: globus_module: 1.1 (1013708618-5)) else, only the major.minor is printed (ex: globus_module: 1.1)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
@@ -81,8 +79,7 @@ description: "globus_module.h –"
 <p> This function prints a modules version info using the standard form provided by globus_version_print </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>module_descriptor</i> pointer to a module descriptor (module does NOT need to be activated)<br/>
+<dd> <i>module_descriptor</i> pointer to a module descriptor (module does NOT need to be activated)<br/>
  <i>stream</i> stream to print on (stdout, stderr, etc)<br/>
  <i>verbose</i> If GLOBUS_TRUE, then all available version info is printed (ex: globus_module: 1.1 (1013708618-5)) else, only the major.minor is printed (ex: globus_module: 1.1)</dd></dl>
 <p> <code>Returns:</code></p>
@@ -99,8 +96,7 @@ description: "globus_module.h –"
 <p> In either case, if name is NULL, then only the numerical version will be printed. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>name</i> A string to prefix the version. May be NULL<br/>
+<dd> <i>name</i> A string to prefix the version. May be NULL<br/>
  <i>version</i> The version structure containing the info to print. (May be NULL, although pointless to do so)<br/>
  <i>stream</i> stream to print on (stdout, stderr, etc)<br/>
  <i>verbose</i> If GLOBUS_TRUE, then all available version info is printed (ex: globus_module: 1.1 (1013708618-5)) else, only the major.minor is printed (ex: globus_module: 1.1)</dd></dl>

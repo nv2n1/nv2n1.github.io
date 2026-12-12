@@ -4,6 +4,7 @@ name: "abrt-kerneloopsscanner"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-abrt-kerneloopsscanner/"
+description: "KerneloopsScanner plugin for abrt(8)"
 ---
 
 KerneloopsScanner plugin for abrt(8)

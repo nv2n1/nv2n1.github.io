@@ -4,6 +4,7 @@ name: "dpkgipc"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgipc/"
+description: "Dpkg::IPC - helper functions for IPC"
 ---
 
 Dpkg::IPC - helper functions for IPC 
@@ -13,7 +14,7 @@ Dpkg::IPC - helper functions for IPC
 </dt><dd>Creates a child process and executes another program in it. The arguments are interpreted as a hash of options, specifying how to handle the in and output of the program to execute. Returns the pid of the child process (unless the wait_child option was given). 
  Any error will cause the function to exit with one of the Dpkg::ErrorHandling functions. 
  Options:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>exec
+</dd><dl COMPACT><dl COMPACT><dt>exec
 </dt><dd>Can be either a scalar, i.e. the name of the program to be executed, or an array reference, i.e. the name of the program plus additional arguments. Note that the program will never be executed via the shell, so you can't specify additional arguments in the scalar string and you can't use any shell facilities like globbing. 
  Mandatory Option.
 </dd><dt>from_file, to_file, error_to_file
@@ -39,16 +40,16 @@ Dpkg::IPC - helper functions for IPC
 </dd><dt>sig
 </dt><dd>Hash reference. The child process will populate <tt>%SIG</tt> with the items of the hash before calling exec. This allows setting signal dispositions.
 </dd><dt>delete_sig
-</dt><dd>Array reference. The child process will reset all signals listed in the array to their default dispositions before calling exec.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt>wait_child
+</dt><dd>Array reference. The child process will reset all signals listed in the array to their default dispositions before calling exec.</dd></dl></dl><dl COMPACT></dl><dt>wait_child
 </dt><dd>Takes as first argument the pid of the process to wait for. Remaining arguments are taken as a hash of options. Returns nothing. Fails if the child has been ended by a signal or if it exited non-zero. 
 
  Options:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>cmdline
+</dd><dl COMPACT><dl COMPACT><dt>cmdline
 </dt><dd>String to identify the child process in error messages. Defaults to ``child process''.
 </dd><dt>nocheck
 </dt><dd>If true do not check the return status of the child (and thus do not fail it it has been killed or if it exited with a non-zero return code).
 </dd><dt>timeout
-</dt><dd>Set a maximum time to wait for the process, after that fail with an error message.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h2>Changes</h2><h3>Version 1.01</h3>New options: <i>spawn()</i> now accepts 'sig' and 'delete_sig'.
+</dt><dd>Set a maximum time to wait for the process, after that fail with an error message.</dd></dl></dl><dl COMPACT></dl></dl><h2>Changes</h2><h3>Version 1.01</h3>New options: <i>spawn()</i> now accepts 'sig' and 'delete_sig'.
 <h3>Version 1.00</h3>Mark the module as public.
 <h2>Authors</h2>Written by Raphaël Hertzog &lt;hertzog [at] debian.org&gt; and Frank Lichtenheld &lt;djpig [at] debian.org&gt;.
 <h2>See Also</h2>Dpkg, Dpkg::ErrorHandling

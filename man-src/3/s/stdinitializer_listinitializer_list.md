@@ -4,6 +4,7 @@ name: "stdinitializer_listinitializer_list"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdinitializer_listinitializer_list/"
+description: "std::initializer_list<T>::initializer_list - std::initializer_list<T>::initializer_list"
 ---
 
 std::initializer_list&lt;T&gt;::initializer_list - std::initializer_list&lt;T&gt;::initializer_list
@@ -11,7 +12,7 @@ std::initializer_list&lt;T&gt;::initializer_list - std::initializer_list&lt;T&gt
 <h2>Synopsis</h2>
 
 initializer_list() noexcept; <i>(since C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(until C++14)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(until C++14)</i> 
 constexpr initializer_list() noexcept; <i>(since C++14)</i> 
 Constructs an empty initializer list. 
 
@@ -43,9 +44,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;empty_list.size(): 0 
-&nbsp;<wbr>&nbsp;digits.size(): 5 
-&nbsp;<wbr>&nbsp;fractions.size(): 2
+&nbsp;&nbsp;empty_list.size(): 0 
+&nbsp;&nbsp;digits.size(): 5 
+&nbsp;&nbsp;fractions.size(): 2
 
 <h2>Notes</h2>
 

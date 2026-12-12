@@ -42,10 +42,8 @@ description: "pear, pecl, peardev – PEAR installer"
 <dd> unset <code>foo</code> in the user configuration</dd>
 <dt><code>-V</code></dt>
 <dd> version information</dd>
-<dt>
-</dt><dd> <code>-h</code></dd>
-<dt>
-</dt><dd> <code>-?</code> display help/usage </dd>
+<dd> <code>-h</code></dd>
+<dd> <code>-?</code> display help/usage </dd>
 </dl>
 <h2>COMMANDS</h2>
 <dl>
@@ -61,10 +59,8 @@ description: "pear, pecl, peardev – PEAR installer"
 <dd> Initialize a Channel from its server</dd>
 <dt><code>channel-info</code></dt>
 <dd> Retrieve Information on a Channel</dd>
-<dt>
-</dt><dt><code>channel-login</code></dt>
-<dd>
-</dd><dd> Connects and authenticates to remote channel server</dd>
+<dt><code>channel-login</code></dt>
+<dd> Connects and authenticates to remote channel server</dd>
 <dt><code>channel-logout</code></dt>
 <dd> Logs out from the remote channel server</dd>
 <dt><code>channel-update</code></dt>
@@ -162,7 +158,7 @@ description: "pear, pecl, peardev – PEAR installer"
 <dt>to get the help for the specified command, use</dt>
 <dd> pear help <i>command</i></dd>
 <dt>Documentation for PEAR can be found at</dt>
-<dd></dd></dl>
+</dl>
 <p> <code><a rel="nofollow" href="http://pear.php.net/manual/">http://pear.php.net/manual/</a></code> </p>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 1997-2009 Stig Bakken, Gregory Beaver, Helgi Þormar Þorbjörnsson, Tomas V.V.Cox, Martin Jansen. </p>

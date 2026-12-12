@@ -4,6 +4,7 @@ name: "libreport-conf"
 section: "5"
 letter: "l"
 url: "/docs/linux/man/5-libreport-conf/"
+description: "libreport.conf - Configuration file for libreport and its plugins."
 ---
 
 libreport.conf - Configuration file for libreport and its plugins.

@@ -54,8 +54,7 @@ description: "rlog – print log messages and other information about RCS files"
 <dd> specifies the date output format, and specifies the default time zone for <i>date</i> in the <code>-d</code><i>dates</i> option. The <i>zone</i> should be empty, a numeric UTC offset, or the special string <code>LT</code> for local time. The default is an empty <i>zone</i>, which uses the traditional RCS format of UTC without any time zone indication and with slashes separating the parts of the date; otherwise, times are output in ISO 8601 format with time zone indication. For example, if local time is January 11, 1990, 8pm Pacific Standard Time, eight hours west of UTC, then the time is output as follows:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>option</i>      <i>time output</i>
 <code>-z</code>          <code>1990/01/12 04:00:00</code>          <i>(default)</i>
@@ -94,12 +93,10 @@ description: "rlog – print log messages and other information about RCS files"
 <p> Walter F. Tichy, RCS&#8211;A System for Version Control, <i>Software&#8211;Practice &amp; Experience</i> <code>15</code>, 7 (July 1985), 637-654. </p>
 <p> The full documentation for RCS is maintained as a Texinfo manual. If the <code><a href="/docs/linux/man/1-info/">info</a></code>(1) and RCS programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info rcs</code></dd></dl>
+<dd> <code>info rcs</code></dd></dl>
 <p> should give you access to the complete manual. Additionally, the RCS homepage:</p>
 <dl>
-<dt>
-</dt><dd> <code><a rel="nofollow" href="http://www.gnu.org/software/rcs/">http://www.gnu.org/software/rcs/</a></code></dd></dl>
+<dd> <code><a rel="nofollow" href="http://www.gnu.org/software/rcs/">http://www.gnu.org/software/rcs/</a></code></dd></dl>
 <p> has news and links to the latest release, development site, etc.</p>
 <h2>BUGS</h2>
-<p> The separator for revision ranges in the <code>-r</code> option used to be <code>&#8211;</code> instead of <code>:</code>, but this leads to confusion when symbolic names contain <code>&#8211;</code>. For backwards compatibility <code>rlog -r</code> still supports the old <code>&#8211;</code> separator, but it warns about this obsolete use. </p>
+<p> The separator for revision ranges in the <code>-r</code> option used to be <code>--</code> instead of <code>:</code>, but this leads to confusion when symbolic names contain <code>--</code>. For backwards compatibility <code>rlog -r</code> still supports the old <code>--</code> separator, but it warns about this obsolete use. </p>

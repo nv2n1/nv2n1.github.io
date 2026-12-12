@@ -13,8 +13,7 @@ description: "usb_interrupt_msg – Builds an interrupt urb, sends it off and wa
 <h2>Arguments</h2>
 <p><i>usb_dev</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to the usb device to send the message to</dd></dl>
+<dd>pointer to the usb device to send the message to</dd></dl>
 <p> <i>pipe</i></p>
 <dl>
 <dd>endpoint &#8220;pipe&#8221; to send the message to</dd></dl>

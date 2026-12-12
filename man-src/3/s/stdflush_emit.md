@@ -4,6 +4,7 @@ name: "stdflush_emit"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdflush_emit/"
+description: "std::flush_emit - std::flush_emit"
 ---
 
 std::flush_emit - std::flush_emit
@@ -31,5 +32,5 @@ os (reference to the stream after manipulation)
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;synchronizes with the underlying storage device 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;synchronizes with the underlying storage device 
 flush <i>(public member function of std::basic_ostream&lt;CharT,Traits&gt;)</i> 

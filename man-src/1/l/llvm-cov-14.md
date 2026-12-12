@@ -29,44 +29,44 @@ description: "llvm-cov – emit coverage information"
 <p> <code>llvm-cov gcov</code> [<i>options</i>] <i>SOURCEFILE</i></p>
 <h3>DESCRIPTION</h3>
 <p> The <code>llvm-cov gcov</code> tool reads code coverage data files and displays the coverage information for a specified source file. It is compatible with the <code>gcov</code> tool from version 4.2 of <code>GCC</code> and may also be compatible with some later versions of <code>gcov</code>. </p>
-<p> To use <code>llvm-cov gcov</code>, you must first build an instrumented version of your application that collects coverage data as it runs. Compile with the <code>-fprofile-arcs</code> and <code>-ftest-coverage</code> options to add the instrumentation. (Alternatively, you can use the <code>&#8211;coverage</code> option, which includes both of those other options.) </p>
+<p> To use <code>llvm-cov gcov</code>, you must first build an instrumented version of your application that collects coverage data as it runs. Compile with the <code>-fprofile-arcs</code> and <code>-ftest-coverage</code> options to add the instrumentation. (Alternatively, you can use the <code>--coverage</code> option, which includes both of those other options.) </p>
 <p> At the time you compile the instrumented code, a <code>.gcno</code> data file will be generated for each object file. These <code>.gcno</code> files contain half of the coverage data. The other half of the data comes from <code>.gcda</code> files that are generated when you run the instrumented program, with a separate <code>.gcda</code> file for each object file. Each time you run the program, the execution counts are summed into any existing <code>.gcda</code> files, so be sure to remove any old files if you do not want their contents to be included. </p>
 <p> By default, the <code>.gcda</code> files are written into the same directory as the object files, but you can override that by setting the <code>GCOV_PREFIX</code> and <code>GCOV_PREFIX_STRIP</code> environment variables. The <code>GCOV_PREFIX_STRIP</code> variable specifies a number of directory components to be removed from the start of the absolute path to the object file directory. After stripping those directories, the prefix from the <code>GCOV_PREFIX</code> variable is added. These environment variables allow you to run the instrumented program on a machine where the original object file directories are not accessible, but you will then need to copy the <code>.gcda</code> files back to the object file directories where <code>llvm-cov gcov</code> expects to find them. </p>
 <p> Once you have generated the coverage data files, run <code>llvm-cov gcov</code> for each main source file where you want to examine the coverage results. This should be run from the same directory where you previously ran the compiler. The results for the specified source file are written to a file named by appending a <code>.gcov</code> suffix. A separate output file is also created for each file included by the main source file, also with a <code>.gcov</code> suffix added. </p>
-<p> The basic content of an <code>.gcov</code> output file is a copy of the source file with an execution count and line number prepended to every line. The execution count is shown as <code>&#8211;</code> if a line does not contain any executable code. If a line contains code but that code was never executed, the count is displayed as <code>#####</code>.</p>
+<p> The basic content of an <code>.gcov</code> output file is a copy of the source file with an execution count and line number prepended to every line. The execution count is shown as <code>--</code> if a line does not contain any executable code. If a line contains code but that code was never executed, the count is displayed as <code>#####</code>.</p>
 <h3>OPTIONS</h3>
 <dl>
-<dt><code>-a, &#8211;all-blocks</code></dt>
+<dt><code>-a, --all-blocks</code></dt>
 <dd> Display all basic blocks. If there are multiple blocks for a single line of source code, this option causes llvm-cov to show the count for each block instead of just one count for the entire line.</dd>
-<dt><code>-b, &#8211;branch-probabilities</code></dt>
+<dt><code>-b, --branch-probabilities</code></dt>
 <dd> Display conditional branch probabilities and a summary of branch information.</dd>
-<dt><code>-c, &#8211;branch-counts</code></dt>
+<dt><code>-c, --branch-counts</code></dt>
 <dd> Display branch counts instead of probabilities (requires -b).</dd>
-<dt><code>-m, &#8211;demangled-names</code></dt>
+<dt><code>-m, --demangled-names</code></dt>
 <dd> Demangle function names.</dd>
-<dt><code>-f, &#8211;function-summaries</code></dt>
+<dt><code>-f, --function-summaries</code></dt>
 <dd> Show a summary of coverage for each function instead of just one summary for an entire source file.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display available options (–help-hidden for more).</dd>
-<dt><code>-l, &#8211;long-file-names</code></dt>
+<dt><code>-l, --long-file-names</code></dt>
 <dd> For coverage output of files included from the main source file, add the main file name followed by <code>##</code> as a prefix to the output file names. This can be combined with the –preserve-paths option to use complete paths for both the main file and the included file.</dd>
-<dt><code>-n, &#8211;no-output</code></dt>
+<dt><code>-n, --no-output</code></dt>
 <dd> Do not output any <code>.gcov</code> files. Summary information is still displayed.</dd>
-<dt><code>-o=&lt;DIR|FILE&gt;, &#8211;object-directory=&lt;DIR&gt;, &#8211;object-file=&lt;FILE&gt;</code></dt>
+<dt><code>-o=&lt;DIR|FILE&gt;, --object-directory=&lt;DIR&gt;, --object-file=&lt;FILE&gt;</code></dt>
 <dd> Find objects in DIR or based on FILE's path. If you specify a particular object file, the coverage data files are expected to have the same base name with <code>.gcno</code> and <code>.gcda</code> extensions. If you specify a directory, the files are expected in that directory with the same base name as the source file.</dd>
-<dt><code>-p, &#8211;preserve-paths</code></dt>
+<dt><code>-p, --preserve-paths</code></dt>
 <dd> Preserve path components when naming the coverage output files. In addition to the source file name, include the directories from the path to that file. The directories are separate by <code>#</code> characters, with <code>.</code> directories removed and <code>..</code> directories replaced by <code>^</code> characters. When used with the –long-file-names option, this applies to both the main file name and the included file name.</dd>
 <dt><code>-r</code></dt>
 <dd> Only dump files with relative paths or absolute paths with the prefix specified by <code>-s</code>.</dd>
 <dt><code>-s=&lt;string&gt;</code></dt>
 <dd> Source prefix to elide.</dd>
-<dt><code>-t, &#8211;stdout</code></dt>
+<dt><code>-t, --stdout</code></dt>
 <dd> Print to stdout instead of producing <code>.gcov</code> files.</dd>
-<dt><code>-u, &#8211;unconditional-branches</code></dt>
+<dt><code>-u, --unconditional-branches</code></dt>
 <dd> Include unconditional branches in the output for the –branch-probabilities option.</dd>
 <dt><code>-version</code></dt>
 <dd> Display the version of llvm-cov.</dd>
-<dt><code>-x, &#8211;hash-filenames</code></dt>
+<dt><code>-x, --hash-filenames</code></dt>
 <dd> Use md5 hash of file name when naming the coverage output files. The source file name will be suffixed by <code>##</code> followed by MD5 hash calculated for it.</dd></dl>
 <h3>EXIT STATUS</h3>
 <p> <code>llvm-cov gcov</code> returns 1 if it cannot read input files. Otherwise, it exits with zero.</p>

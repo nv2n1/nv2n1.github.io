@@ -17,8 +17,7 @@ description: "saxon8q – manual page for saxon8q"
 <p> The options must come first, then the file name containing the query, then the params.</p>
 <dl>
 <dt>The options are as follows (in any order):</dt>
-<dd>
-</dd><dt><code>-cr</code> classname</dt>
+<dt><code>-cr</code> classname</dt>
 <dd> Use the specified CollectionURIResolver to process collection URIs passed to the collection() function. The CollectionURIResolver is a user-defined class that implements the net.sf.saxon.CollectionURIResolver interface.</dd>
 <dt><code>-ds</code></dt>
 <dd> Use the linked tree model for source documents. See Choosing a Tree Model.</dd>

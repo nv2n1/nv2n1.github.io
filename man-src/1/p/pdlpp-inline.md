@@ -4,6 +4,7 @@ name: "pdlpp-inline"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pdlpp-inline/"
+description: "Inline::Pdlpp - Write PDL Subroutines inline with PDL::PP"
 ---
 
 <pre> Inline::Pdlpp - Write PDL Subroutines inline with PDL::PP</pre><h2>Description</h2><tt>&quot;Inline::Pdlpp&quot;</tt> is a module that allows you to write PDL subroutines in the PDL::PP style. The big benefit compared to plain <tt>&quot;PDL::PP&quot;</tt> is that you can write these definitions inline in any old perl script (without the normal hassle of creating Makefiles, building, etc). Since version 0.30 the Inline module supports multiple programming languages and each language has its own support module. This document describes how to use Inline with PDL::PP (or rather, it will once these docs are complete <tt>&quot;;)&quot;</tt>. 

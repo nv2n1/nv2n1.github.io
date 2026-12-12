@@ -5,6 +5,7 @@ name: "perlirix"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlirix/"
+description: "perlirix - Perl version 5 on Irix systems"
 ---
 
 perlirix - Perl version 5 on Irix systems 

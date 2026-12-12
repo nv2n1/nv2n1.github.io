@@ -5,6 +5,7 @@ name: "podspell"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-podspell/"
+description: "podspell - pod spell checking command line interface"
 ---
 
 podspell - pod spell checking command line interface 

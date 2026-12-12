@@ -16,34 +16,27 @@ description: "pmempool-check – Check and repair Persistent Memory Pool"
 <p> In case of any errors, the proper message is printed. The verbosity level may be increased using <code>-v</code> option. The output messages may be also suppressed using <code>-q</code> option. </p>
 <p> It is possible to try to fix encountered problems using <code>-r</code> option. In order to be sure this will not corrupt your data you can either create backup of the pool file using <code>-b</code> option or just print what would be fixed without modifying original pool using <code>-N</code> option. </p>
 <h3>Available options:</h3>
-<p> <code>-r, &#8211;repair</code></p>
+<p> <code>-r, --repair</code></p>
 <dl>
-<dt>
-</dt><dd> Try to repair a pool file if possible.</dd></dl>
-<p> <code>-y, &#8211;yes</code></p>
+<dd> Try to repair a pool file if possible.</dd></dl>
+<p> <code>-y, --yes</code></p>
 <dl>
-<dt>
-</dt><dd> Answer yes on all questions.</dd></dl>
-<p> <code>-N, &#8211;no-exec</code></p>
+<dd> Answer yes on all questions.</dd></dl>
+<p> <code>-N, --no-exec</code></p>
 <dl>
-<dt>
-</dt><dd> Don&#8217;t execute, just show what would be done.</dd></dl>
-<p> <code>-b, &#8211;backup &lt;file&gt;</code></p>
+<dd> Don&#8217;t execute, just show what would be done.</dd></dl>
+<p> <code>-b, --backup &lt;file&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Create backup of a pool file before executing. Terminate if it is <i>not</i> possible to create a backup file. This option requires <code>-r</code> option.</dd></dl>
-<p> <code>-q, &#8211;quiet</code></p>
+<dd> Create backup of a pool file before executing. Terminate if it is <i>not</i> possible to create a backup file. This option requires <code>-r</code> option.</dd></dl>
+<p> <code>-q, --quiet</code></p>
 <dl>
-<dt>
-</dt><dd> Be quiet and don&#8217;t print any messages.</dd></dl>
-<p> <code>-v, &#8211;verbose</code></p>
+<dd> Be quiet and don&#8217;t print any messages.</dd></dl>
+<p> <code>-v, --verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Be more verbose.</dd></dl>
-<p> <code>-h, &#8211;help</code></p>
+<dd> Be more verbose.</dd></dl>
+<p> <code>-h, --help</code></p>
 <dl>
-<dt>
-</dt><dd> Display help message and exit.</dd></dl>
+<dd> Display help message and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>pmempool check pool.bin</dt>

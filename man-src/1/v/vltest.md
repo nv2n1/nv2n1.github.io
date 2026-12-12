@@ -30,8 +30,7 @@ description: "vltest – test cases for QDBM Villa"
 <dd> Perform updating operations selected at random.</dd></dl>
 <p> Options feature the following. </p>
 <dl>
-<dt>
-</dt><dd> <code>-int</code> : treat keys and values as objects of `int&#8217;, and use comparing function `VL_CMPINT&#8217;.<br/>
+<dd> <code>-int</code> : treat keys and values as objects of `int&#8217;, and use comparing function `VL_CMPINT&#8217;.<br/>
  <code>-cz</code> : compress leaves in the database with ZLIB.<br/>
  <code>-cy</code> : compress leaves in the database with LZO.<br/>
  <code>-cx</code> : compress leaves in the database with BZIP2.<br/>

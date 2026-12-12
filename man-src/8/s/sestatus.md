@@ -25,8 +25,7 @@ description: "sestatus – SELinux status tool"
  Max kernel policy version: 26</dd></dl>
 <p> <code>sestatus</code> can also be used to display:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>The security context of files and processes listed in the <i>/etc/sestatus.conf</i> file. The format of this file is described in <code><a href="/docs/linux/man/5-sestatus-conf/">sestatus.conf</a></code>(5).</dd>
 <dt>&#8211;</dt>

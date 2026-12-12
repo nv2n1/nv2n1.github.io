@@ -4,6 +4,7 @@ name: "xprt_release_xprt"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xprt_release_xprt/"
+description: "xprt_release_xprt - allow other requests to use a transport"
 ---
 
 xprt_release_xprt - allow other requests to use a transport
@@ -15,7 +16,7 @@ xprt_release_xprt - allow other requests to use a transport
 <h2>Arguments</h2>
 
 <i>xprt</i>
-<dl><dd></dd><dd>transport with other tasks potentially waiting</dd></dl>
+<dl><dd>transport with other tasks potentially waiting</dd></dl>
  
 
  <i>task</i>

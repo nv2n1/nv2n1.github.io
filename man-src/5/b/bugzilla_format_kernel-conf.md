@@ -4,6 +4,7 @@ name: "bugzilla_format_kernel-conf"
 section: "5"
 letter: "b"
 url: "/docs/linux/man/5-bugzilla_format_kernel-conf/"
+description: "bugzilla_format_kernel.conf - configuration file for libreport."
 ---
 
 bugzilla_format_kernel.conf - configuration file for libreport.

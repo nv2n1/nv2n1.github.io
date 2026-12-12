@@ -4,6 +4,7 @@ name: "snd_pcm_hw_constraint_single"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_hw_constraint_single/"
+description: "snd_pcm_hw_constraint_single - Constrain parameter to a single value"
 ---
 
 snd_pcm_hw_constraint_single - Constrain parameter to a single value
@@ -15,7 +16,7 @@ snd_pcm_hw_constraint_single - Constrain parameter to a single value
 <h2>Arguments</h2>
 
 <i>runtime</i>
-<dl><dd></dd><dd>PCM runtime instance</dd></dl>
+<dl><dd>PCM runtime instance</dd></dl>
  
 
  <i>var</i>

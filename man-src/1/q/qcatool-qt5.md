@@ -16,37 +16,37 @@ description: "qcatool – command line tool for the Qt Cryptographic Architectur
 <h2>OPTIONS</h2>
 <p> As noted above, these are all optional, and may be combined. </p>
 <dl>
-<dt><code>&#8211;pass</code>=PASSWORD</dt>
+<dt><code>--pass</code>=PASSWORD</dt>
 <dd> Specify the password to use. This is probably a bad idea except for testing, because anyone can read the arguments to a command line application.</dd>
-<dt><code>&#8211;newpass</code>=PASSWORD</dt>
+<dt><code>--newpass</code>=PASSWORD</dt>
 <dd> Specify the new password to use for password change with the <code>key changepass</code> and <code>keybundle changepass</code> commands. This is probably a bad idea except for testing, because anyone can read the arguments to a command line application.</dd>
-<dt><code>&#8211;nonroots</code>=CERTIFICATES</dt>
+<dt><code>--nonroots</code>=CERTIFICATES</dt>
 <dd> Specify additional certificates, not trusted, but which may be used in the trust path if appropriate trust can be established.</dd>
-<dt><code>&#8211;roots</code>=CERTIFICATES</dt>
+<dt><code>--roots</code>=CERTIFICATES</dt>
 <dd> Specify additional certificates which can be used as trusted (root) certificates.</dd>
-<dt><code>&#8211;nosys</code></dt>
+<dt><code>--nosys</code></dt>
 <dd> Disable use of the standard root certificates that are provided by the operating system.</dd>
-<dt><code>&#8211;noprompt</code></dt>
-<dd> Disable prompting for passwords/passphrases. If you do not provide the passphrase on the command line (with <code>&#8211;pass</code> or <code>&#8211;newpass</code>) this will cause qcatool to abort the command if a password/passphrase is required.</dd>
-<dt><code>&#8211;ordered</code></dt>
+<dt><code>--noprompt</code></dt>
+<dd> Disable prompting for passwords/passphrases. If you do not provide the passphrase on the command line (with <code>--pass</code> or <code>--newpass</code>) this will cause qcatool to abort the command if a password/passphrase is required.</dd>
+<dt><code>--ordered</code></dt>
 <dd> If outputting certificate information fields (Distinguished Name and Subject Alternative Name), show them in same the order that they are present in the certificate rather than in a friendly sorted order.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Enable additional output to aid debugging.</dd>
-<dt><code>&#8211;log-file=FILENAME</code></dt>
+<dt><code>--log-file=FILENAME</code></dt>
 <dd> Log to the specified file.</dd>
-<dt><code>&#8211;log-level=LEVEL</code></dt>
+<dt><code>--log-level=LEVEL</code></dt>
 <dd> Log at the specified level. The log level can be between 0 (none) and 8 (most).</dd>
-<dt><code>&#8211;nobundle</code></dt>
+<dt><code>--nobundle</code></dt>
 <dd> When S/MIME signing, do not bundle the signer&#8217;s certificate chain inside the signature. This results in a smaller signature output, but requires the recipient to have all of the necessary certificates in order to verify it. </dd>
 </dl>
 <h2>COMMANDS</h2>
 <dl>
-<dt><code>help</code>, <code>&#8211;help</code>, <code>-h</code></dt>
+<dt><code>help</code>, <code>--help</code>, <code>-h</code></dt>
 <dd> Output usage (help) information.</dd>
-<dt><code>version</code>, <code>&#8211;version</code>, <code>-v</code></dt>
+<dt><code>version</code>, <code>--version</code>, <code>-v</code></dt>
 <dd> Output version information.</dd>
 <dt><code>plugins</code></dt>
-<dd> List available plugins. Use the <code>&#8211;debug</code> option to get more information on plugins which are found and which ones actually loaded.</dd>
+<dd> List available plugins. Use the <code>--debug</code> option to get more information on plugins which are found and which ones actually loaded.</dd>
 <dt><code>config save </code><i>[provider]</i></dt>
 <dd> Save provider configuration. Use this to have the provider&#8217;s default configuration written to persistent storage, which you can then edit by hand.</dd>
 <dt><code>config edit </code><i>[provider]</i></dt>

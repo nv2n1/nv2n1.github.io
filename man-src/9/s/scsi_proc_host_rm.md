@@ -4,6 +4,7 @@ name: "scsi_proc_host_rm"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-scsi_proc_host_rm/"
+description: "scsi_proc_host_rm - remove this host's entry from /proc"
 ---
 
 scsi_proc_host_rm - remove this host's entry from /proc
@@ -15,7 +16,7 @@ scsi_proc_host_rm - remove this host's entry from /proc
 <h2>Arguments</h2>
 
 <i>shost</i>
-<dl><dd></dd><dd>which host</dd></dl>
+<dl><dd>which host</dd></dl>
 
 <h2>Authors</h2>
 

@@ -4,6 +4,7 @@ name: "clk_get_accuracy"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-clk_get_accuracy/"
+description: "clk_get_accuracy - obtain the clock accuracy in ppb (parts per billion) for a clock source."
 ---
 
 clk_get_accuracy - obtain the clock accuracy in ppb (parts per billion) for a clock source.
@@ -15,7 +16,7 @@ clk_get_accuracy - obtain the clock accuracy in ppb (parts per billion) for a cl
 <h2>Arguments</h2>
 
 <i>clk</i>
-<dl><dd></dd><dd>clock source</dd></dl>
+<dl><dd>clock source</dd></dl>
 
 <h2>Description</h2>
 

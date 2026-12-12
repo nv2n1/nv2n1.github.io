@@ -24,26 +24,22 @@ description: "opalinkanalysis"
 <dd>List of local HFI ports used to access fabric(s) for analysis. The default is the first active port. The first HFI in the system is 1. The first port on an HFI is 1. </dd>
 <dd>Uses the format hfi:port, for example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0:0 First active port in system. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0:y Port <i>y</i> within system. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>x:0 First active port on HFI <i>x</i>. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>x:y HFI <i>x</i>, port <i>y</i>. </dd>
 </dl>
 </dl>
@@ -56,100 +52,84 @@ description: "opalinkanalysis"
 <dt>-c <i>file</i></dt>
 <dd>Error thresholds configuration file. The default is /etc/sysconfig/opa/opamon.si.conf. </dd>
 <dt>
-&nbsp;<wbr><i>reports</i>&nbsp;<wbr></dt>
+&nbsp;<i>reports</i>&nbsp;</dt>
 <dd>The following reports are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>errors Link error analysis. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>slowlinks Links running slower than expected. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>misconfiglinks Links configured to run slower than supported. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>misconnlinks Links connected with mismatched speed potential. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>all Includes all reports above. (errors, slowlinks, misconfiglinks, and misconnlinks) </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>verifylinks Verifies links against topology input. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>verifyextlinks Verifies links against topology input. Limit analysis to links external to systems. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>verifyfis Verifies FIs against topology input. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>verifysws Verifies switches against topology input.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>verifyrtrs Verifies routers against topology input. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>verifynodes Verifies FIs, switches, and routers against topology input. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>verifysms Verifies SMs against topology input. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>verifyall Verifies links, FIs, switches, routers, and SMs against topology input. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>clearerrors Clears error counters, uses PM if available. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>clearhwerrors Clears hardware error counters, bypasses PM. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>clear Includes clearerrors and clearhwerrors. </dd>
 </dl>
 </dl>

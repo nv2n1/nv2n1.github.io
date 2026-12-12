@@ -5,6 +5,7 @@ name: "perf-test"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perf-test/"
+description: "perf-test - Runs sanity tests."
 ---
 
 perf-test - Runs sanity tests. 
@@ -33,11 +34,9 @@ perf test[&lt;options&gt;][{list&lt;test - name - fragment&gt; | [&lt;test - nam
 
  -s, --skip
 <dl>
-<dt>
-</dt><dd> Tests to skip (comma separated numeric list).</dd></dl>
+<dd> Tests to skip (comma separated numeric list).</dd></dl>
  
 
  -v, --verbose
 <dl>
-<dt>
-</dt><dd> Be more verbose.</dd></dl>
+<dd> Be more verbose.</dd></dl>

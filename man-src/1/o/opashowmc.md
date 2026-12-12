@@ -22,33 +22,28 @@ description: "opashowmc"
 <dd> File with list of local HFI ports used to access fabric(s) for analysis. Default is /etc/sysconfig/opa/ports file. </dd>
 <dt>-p <i>ports</i></dt>
 <dd> List of local HFI ports used to access fabric(s) for analysis. Default is first active port. The first HFI in the system is 1. The first port on an HFI is 1. </dd>
-<dt>
-</dt><dd> Uses the format hfi:port, for example:</dd>
+<dd> Uses the format hfi:port, for example:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 0:0 First active port in system. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 0:y Port <i>y</i> within system. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> x:0 First active port on HFI <i>x</i>. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> x:y HFI <i>x</i>, port <i>y</i>. </p>
 </dd></dl>
 </dl>

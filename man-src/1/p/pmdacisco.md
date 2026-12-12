@@ -43,8 +43,7 @@ description: "pmdacisco – Cisco router performance metrics domain agent (PMDA)
 <dt>interface</dt>
 <dd> Depending on the model of the Cisco, this will either be an integer, e.g. <code>s0</code>, or an integer followed by a slash (&#8220;/&#8221;) followed by a subinterface identification in one of a variety of syntactic forms, e.g. <code>e1/0</code>, <code>G0/0/1</code> or <code>s4/2.1</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> To discover the valid interfaces on a particular Cisco, connect to the telnet port (using <code><a href="/docs/linux/man/1-telnet/">telnet</a></code>(1)) and enter the command &quot;show int&quot; and look for the interface identifiers following the keywords &#8220;Ethernet&#8221;, &#8220;Fddi&#8221;, &#8220;Serial&#8221;, etc. </p>
 <p> Alternatively run the <code>probe</code> command.</dd></dl>
 <dt>username</dt>

@@ -18,19 +18,15 @@ description: "globus-sh-exec – Run a shell script"
 <p> The full set of options to <code>globus-sh-exec</code> are </p>
 <p> <code>-help, -usage</code></p>
 <dl>
-<dt>
-</dt><dd> Print usage information and exit.</dd></dl>
+<dd> Print usage information and exit.</dd></dl>
 <p> <code>-version</code></p>
 <dl>
-<dt>
-</dt><dd> Print version information and exit.</dd></dl>
+<dd> Print version information and exit.</dd></dl>
 <p> <code>-list, -l</code></p>
 <dl>
-<dt>
-</dt><dd> Lists the defined <i>GLOBUS_SH_</i> variables and exits.</dd></dl>
+<dd> Lists the defined <i>GLOBUS_SH_</i> variables and exits.</dd></dl>
 <p> <code>-exec </code><i>EXEC</i><code>, -e </code><i>EXEC</i></p>
 <dl>
-<dt>
-</dt><dd> Run the command <i>EXEC</i> instead of executing a separate script.</dd></dl>
+<dd> Run the command <i>EXEC</i> instead of executing a separate script.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Copyright &#169; 1999-2016 University of Chicago </p>

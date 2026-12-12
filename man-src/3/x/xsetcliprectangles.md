@@ -18,8 +18,7 @@ description: "XSetClipOrigin, XSetClipMask, XSetClipRectangles – GC convenienc
 <dt><i>display</i></dt>
 <dd>Specifies the connection to the X server.</dd>
 <dt><i>clip_x_origin</i></dt>
-<dd>
-</dd><dt><i>clip_y_origin</i></dt>
+<dt><i>clip_y_origin</i></dt>
 <dd>Specify the x and y coordinates of the clip-mask origin.</dd>
 <dt><i>gc</i></dt>
 <dd>Specifies the GC.</dd>

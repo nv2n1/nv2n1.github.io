@@ -9,7 +9,7 @@ description: "ods-signer – OpenDNSSEC Signer Engine client"
 
 <p><code>ods-signer </code> &#8211; OpenDNSSEC Signer Engine client </p>
 <h2>Synopsis</h2>
-<p><code>ods-signer</code> [<code>-h</code>] <i>clear </i> <i>&lt;zone&gt;</i> | <i>flush</i> | <i>queue</i> | <i>reload</i> | <i>running</i> | <i>sign </i> <i>&lt;zone&gt;</i>[<i>&#8211;serial</i>&lt;number&gt;<i>]</i> | <i>sign &#8211;all </i> | <i>start</i> | <i>stop</i> | <i>update</i> [<code>&#8211;all</code>] | <i>update</i> <i>&lt;zone&gt;</i> | <i>retransfer</i> <i>&lt;zone&gt;</i> | <i>verbosity</i> <i>&lt;number&gt;</i> | <i>zones</i> </p>
+<p><code>ods-signer</code> [<code>-h</code>] <i>clear </i> <i>&lt;zone&gt;</i> | <i>flush</i> | <i>queue</i> | <i>reload</i> | <i>running</i> | <i>sign </i> <i>&lt;zone&gt;</i>[<i>&#8211;serial</i>&lt;number&gt;<i>]</i> | <i>sign &#8211;all </i> | <i>start</i> | <i>stop</i> | <i>update</i> [<code>--all</code>] | <i>update</i> <i>&lt;zone&gt;</i> | <i>retransfer</i> <i>&lt;zone&gt;</i> | <i>verbosity</i> <i>&lt;number&gt;</i> | <i>zones</i> </p>
 <h2>Description</h2>
 <p>ods-signer is part of the OpenDNSSEC software. With this tool, you can send commands to the signer engine daemon. For more information, go to <code><a rel="nofollow" href="http://www.opendnssec.org">http://www.opendnssec.org</a></code> and visit the Documentation page. </p>
 <h2>Options</h2>

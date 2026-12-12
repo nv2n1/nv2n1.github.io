@@ -27,7 +27,7 @@ description: "zlartg.f –"
  F and G are unchanged on return.
  If G=0, then CS=1 and SN=0.
  If F=0, then CS=0 and SN is chosen so that R is real.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>F</i> </dd>
@@ -45,7 +45,7 @@ description: "zlartg.f –"
 <p><i>R</i> </p>
 <pre> R is COMPLEX*16
  The nonzero component of the rotated vector.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -61,7 +61,7 @@ description: "zlartg.f –"
 <pre> 3-5-96 - Modified with a new algorithm by W. Kahan and J. Demmel
  This version has a few statements commented out for thread safety
  (machine parameters are computed on each entry). 10 feb 03, SJH.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 104 of file zlartg.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

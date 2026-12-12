@@ -4,6 +4,7 @@ name: "struct_gnet_estimator"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_gnet_estimator/"
+description: "struct_gnet_estimator - rate estimator configuration"
 ---
 
 struct_gnet_estimator - rate estimator configuration

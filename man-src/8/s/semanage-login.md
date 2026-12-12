@@ -7,9 +7,9 @@ url: "/docs/linux/man/8-semanage-login/"
 description: "semanage-login – SELinux Policy Management linux user to SELinux User mapping tool"
 ---
 
-<p><code>semanage-login &#8211; SELinux Policy Management linux user to SELinux User mapping tool</code></p>
+<p><code>semanage-login -- SELinux Policy Management linux user to SELinux User mapping tool</code></p>
 <h2>Synopsis</h2>
-<p><code>semanage login [-h] [-n] [-N] [-S STORE] [ &#8211;add -s SEUSER -r RANGE LOGIN | &#8211;delete LOGIN | &#8211;deleteall | &#8211;extract | &#8211;list [-C] | &#8211;modify -s SEUSER -r RANGE LOGIN ]</code> </p>
+<p><code>semanage login [-h] [-n] [-N] [-S STORE] [ --add -s SEUSER -r RANGE LOGIN | --delete LOGIN | --deleteall | --extract | --list [-C] | --modify -s SEUSER -r RANGE LOGIN ]</code> </p>
 <h2>Description</h2>
 <p>semanage is used to configure certain elements of SELinux policy without requiring modification to or recompilation from policy sources. semanage login controls the mapping between a Linux User and the SELinux User. It can be used to turn on confined users. For example you could define that a particular user or group of users will login to a system as the user_u user. Prefix the group name with a &#8216;%&#8217; sign to indicate a group name. </p>
 <h2>Options</h2>

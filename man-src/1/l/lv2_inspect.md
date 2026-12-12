@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-lv2_inspect/"
 description: "lv2_inspect – print information about an LV2 plugin in human-readable form."
 ---
 
-<p> <code>lv2_inspect &#8211; print information about an LV2 plugin in human-readable form.</code> </p>
+<p> <code>lv2_inspect -- print information about an LV2 plugin in human-readable form.</code> </p>
 <h2>SYNOPSIS</h2>
 <p> <code>lv2_inspect PLUGIN_URI</code> </p>
 <h2>SEE ALSO</h2>

@@ -4,6 +4,7 @@ name: "tevent_queue_tutorial"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tevent_queue_tutorial/"
+description: "tevent_queue_tutorial - The tevent_queue tutorial"
 ---
 
 tevent_queue_tutorial - The tevent_queue tutorial

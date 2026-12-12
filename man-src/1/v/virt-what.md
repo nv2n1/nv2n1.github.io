@@ -27,8 +27,7 @@ description: "virt-what – detect if we are running in a virtual machine"
 <dd> This is an IBM POWER KVM guest. </dd>
 <p> Status: contributed by Adrian Likins.</p>
 <dt><code>ibm_power-lpar_shared</code></dt>
-<dd>
-</dd><dt><code>ibm_power-lpar_dedicated</code></dt>
+<dt><code>ibm_power-lpar_dedicated</code></dt>
 <dd> This is an IBM POWER LPAR (hardware partition) in either shared or dedicated mode. </dd>
 <p> Status: contributed by Adrian Likins.</p>
 <dt><code>ibm_systemz</code></dt>

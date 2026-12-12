@@ -69,7 +69,7 @@ description: "PRIO – Priority qdisc"
 <p>The second column contains the value of the relevant four TOS bits, followed by their translated meaning. For example, 15 stands for a packet wanting Minimal Monetary Cost, Maximum Reliability, Maximum Throughput AND Minimum Delay. </p>
 <p> The fourth column lists the way the Linux kernel interprets the TOS bits, by showing to which Priority they are mapped. </p>
 <p> The last column shows the result of the default priomap. On the command line, the default priomap looks like this: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1 </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1 </p>
 <p> This means that priority 4, for example, gets mapped to band number 1. The priomap also allows you to list higher priorities (&gt; 7) which do not correspond to TOS mappings, but which are set by other means. </p>
 <p> This table from RFC 1349 (read it for more details) explains how applications might very well set their TOS bits: </p>
 <pre>TELNET 1000 (minimize delay)

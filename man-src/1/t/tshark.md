@@ -10,7 +10,7 @@ description: "tshark – Dump and analyze network traffic"
 
 <p> tshark &#8211; Dump and analyze network traffic </p>
 <h2>SYNOPSIS</h2>
-<p> <code>tshark</code> [&nbsp;<wbr><code>-2</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-a</code>&nbsp;<wbr>&lt;capture autostop condition&gt;&nbsp;<wbr>]&nbsp;<wbr>&#8230; [&nbsp;<wbr><code>-b</code>&nbsp;<wbr>&lt;capture ring buffer option&gt;]&nbsp;<wbr>&#8230; [&nbsp;<wbr><code>-B</code>&nbsp;<wbr>&lt;capture buffer size&gt;&nbsp;<wbr>]&nbsp;<wbr> [&nbsp;<wbr><code>-c</code>&nbsp;<wbr>&lt;capture packet count&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-C</code>&nbsp;<wbr>&lt;configuration profile&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-d</code>&nbsp;<wbr>&lt;layer type&gt;==&lt;selector&gt;,&lt;decode-as protocol&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-D</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-e</code>&nbsp;<wbr>&lt;field&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-E</code>&nbsp;<wbr>&lt;field print option&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-f</code>&nbsp;<wbr>&lt;capture filter&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-F</code>&nbsp;<wbr>&lt;file format&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-g</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-h</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-H</code>&nbsp;<wbr>&lt;input hosts file&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-i</code>&nbsp;<wbr>&lt;capture interface&gt;|-&nbsp;<wbr>] [&nbsp;<wbr><code>-I</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-K</code>&nbsp;<wbr>&lt;keytab&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-l</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-L</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-n</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-N</code>&nbsp;<wbr>&lt;name resolving flags&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-o</code>&nbsp;<wbr>&lt;preference setting&gt;&nbsp;<wbr>]&nbsp;<wbr>&#8230; [&nbsp;<wbr><code>-O</code>&nbsp;<wbr>&lt;protocols&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-p</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-P</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-q</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-Q</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-r</code>&nbsp;<wbr>&lt;infile&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-R</code>&nbsp;<wbr>&lt;Read filter&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-Y</code>&nbsp;<wbr>&lt;displaY filter&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-s</code>&nbsp;<wbr>&lt;capture snaplen&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-S</code>&nbsp;<wbr>&lt;separator&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-t</code>&nbsp;<wbr>a|ad|d|dd|e|r|u|ud&nbsp;<wbr>] [&nbsp;<wbr><code>-T</code>&nbsp;<wbr>pdml|psml|ps|text|fields&nbsp;<wbr>] [&nbsp;<wbr><code>-v</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-V</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-w</code>&nbsp;<wbr>&lt;outfile&gt;|-&nbsp;<wbr>] [&nbsp;<wbr><code>-W</code>&nbsp;<wbr>&lt;file format option&gt;] [&nbsp;<wbr><code>-x</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-X</code>&nbsp;<wbr>&lt;eXtension option&gt;] [&nbsp;<wbr><code>-y</code>&nbsp;<wbr>&lt;capture link type&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-z</code>&nbsp;<wbr>&lt;statistics&gt;&nbsp;<wbr>] [&nbsp;<wbr>&lt;capture filter&gt;&nbsp;<wbr>] </p>
+<p> <code>tshark</code> [&nbsp;<code>-2</code>&nbsp;] [&nbsp;<code>-a</code>&nbsp;&lt;capture autostop condition&gt;&nbsp;]&nbsp;&#8230; [&nbsp;<code>-b</code>&nbsp;&lt;capture ring buffer option&gt;]&nbsp;&#8230; [&nbsp;<code>-B</code>&nbsp;&lt;capture buffer size&gt;&nbsp;]&nbsp; [&nbsp;<code>-c</code>&nbsp;&lt;capture packet count&gt;&nbsp;] [&nbsp;<code>-C</code>&nbsp;&lt;configuration profile&gt;&nbsp;] [&nbsp;<code>-d</code>&nbsp;&lt;layer type&gt;==&lt;selector&gt;,&lt;decode-as protocol&gt;&nbsp;] [&nbsp;<code>-D</code>&nbsp;] [&nbsp;<code>-e</code>&nbsp;&lt;field&gt;&nbsp;] [&nbsp;<code>-E</code>&nbsp;&lt;field print option&gt;&nbsp;] [&nbsp;<code>-f</code>&nbsp;&lt;capture filter&gt;&nbsp;] [&nbsp;<code>-F</code>&nbsp;&lt;file format&gt;&nbsp;] [&nbsp;<code>-g</code>&nbsp;] [&nbsp;<code>-h</code>&nbsp;] [&nbsp;<code>-H</code>&nbsp;&lt;input hosts file&gt;&nbsp;] [&nbsp;<code>-i</code>&nbsp;&lt;capture interface&gt;|-&nbsp;] [&nbsp;<code>-I</code>&nbsp;] [&nbsp;<code>-K</code>&nbsp;&lt;keytab&gt;&nbsp;] [&nbsp;<code>-l</code>&nbsp;] [&nbsp;<code>-L</code>&nbsp;] [&nbsp;<code>-n</code>&nbsp;] [&nbsp;<code>-N</code>&nbsp;&lt;name resolving flags&gt;&nbsp;] [&nbsp;<code>-o</code>&nbsp;&lt;preference setting&gt;&nbsp;]&nbsp;&#8230; [&nbsp;<code>-O</code>&nbsp;&lt;protocols&gt;&nbsp;] [&nbsp;<code>-p</code>&nbsp;] [&nbsp;<code>-P</code>&nbsp;] [&nbsp;<code>-q</code>&nbsp;] [&nbsp;<code>-Q</code>&nbsp;] [&nbsp;<code>-r</code>&nbsp;&lt;infile&gt;&nbsp;] [&nbsp;<code>-R</code>&nbsp;&lt;Read filter&gt;&nbsp;] [&nbsp;<code>-Y</code>&nbsp;&lt;displaY filter&gt;&nbsp;] [&nbsp;<code>-s</code>&nbsp;&lt;capture snaplen&gt;&nbsp;] [&nbsp;<code>-S</code>&nbsp;&lt;separator&gt;&nbsp;] [&nbsp;<code>-t</code>&nbsp;a|ad|d|dd|e|r|u|ud&nbsp;] [&nbsp;<code>-T</code>&nbsp;pdml|psml|ps|text|fields&nbsp;] [&nbsp;<code>-v</code>&nbsp;] [&nbsp;<code>-V</code>&nbsp;] [&nbsp;<code>-w</code>&nbsp;&lt;outfile&gt;|-&nbsp;] [&nbsp;<code>-W</code>&nbsp;&lt;file format option&gt;] [&nbsp;<code>-x</code>&nbsp;] [&nbsp;<code>-X</code>&nbsp;&lt;eXtension option&gt;] [&nbsp;<code>-y</code>&nbsp;&lt;capture link type&gt;&nbsp;] [&nbsp;<code>-z</code>&nbsp;&lt;statistics&gt;&nbsp;] [&nbsp;&lt;capture filter&gt;&nbsp;] </p>
 <p> <code>tshark</code> <code>-G</code> [fields|protocols|values|decodes|defaultprefs|currentprefs]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>TShark</code> is a network protocol analyzer. It lets you capture packet data from a live network, or read packets from a previously saved capture file, either printing a decoded form of those packets to the standard output or writing the packets to a file. <code>TShark</code>&#8216;s native capture file format is <code>pcap</code> format, which is also the format used by <code>tcpdump</code> and various other tools. </p>
@@ -238,10 +238,8 @@ description: "tshark – Dump and analyze network traffic"
 <dt><code>-z help</code></dt>
 <dd> Display all possible values for <code>-z</code>.</dd>
 <dt><code>-z</code> afp,srt[,<i>filter</i>]</dt>
-<dd>
-</dd><dt><code>-z</code> camel,srt</dt>
-<dd>
-</dd><dt><code>-z</code> compare,<i>start</i>,<i>stop</i>,<i>ttl[0|1]</i>,<i>order[0|1]</i>,<i>variance</i>[,<i>filter</i>]</dt>
+<dt><code>-z</code> camel,srt</dt>
+<dt><code>-z</code> compare,<i>start</i>,<i>stop</i>,<i>ttl[0|1]</i>,<i>order[0|1]</i>,<i>variance</i>[,<i>filter</i>]</dt>
 <dd> If the optional <i>filter</i> is specified, only those packets that match the filter will be used in the calculations.</dd>
 <dt><code>-z</code> conv,<i>type</i>[,<i>filter</i>]</dt>
 <dd> Create a table that lists all conversations that could be seen in the capture. <i>type</i> specifies the conversation endpoint types for which we want to generate the statistics; currently the supported ones are: </dd>
@@ -300,17 +298,17 @@ description: "tshark – Dump and analyze network traffic"
 <dt><code>-z</code> follow,<i>prot</i>,<i>mode</i>,<i>filter</i>[<i>,range</i>]</dt>
 <dd> Displays the contents of a TCP or UDP stream between two nodes. The data sent by the second node is prefixed with a tab to differentiate it from the data sent by the first node. </dd>
 <p> <i>prot</i> specifies the transport protocol. It can be one of:<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>tcp</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>TCP<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>udp</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>UDP<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>ssl</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SSL </p>
+&nbsp;&nbsp;<code>tcp</code>&nbsp;&nbsp;&nbsp;TCP<br/>
+&nbsp;&nbsp;<code>udp</code>&nbsp;&nbsp;&nbsp;UDP<br/>
+&nbsp;&nbsp;<code>ssl</code>&nbsp;&nbsp;&nbsp;SSL </p>
 <p> <i>mode</i> specifies the output mode. It can be one of:<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>ascii</code>&nbsp;<wbr>ASCII&nbsp;<wbr>output with dots for non-printable characters<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>hex</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Hexadecimal and&nbsp;<wbr>ASCII&nbsp;<wbr>data with offsets<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>raw</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Hexadecimal data </p>
+&nbsp;&nbsp;<code>ascii</code>&nbsp;ASCII&nbsp;output with dots for non-printable characters<br/>
+&nbsp;&nbsp;<code>hex</code>&nbsp;&nbsp;&nbsp;Hexadecimal and&nbsp;ASCII&nbsp;data with offsets<br/>
+&nbsp;&nbsp;<code>raw</code>&nbsp;&nbsp;&nbsp;Hexadecimal data </p>
 <p> Since the output in <code>ascii</code> mode may contain newlines, the length of each section of output plus a newline precedes each section of output. </p>
 <p> <i>filter</i> specifies the stream to be displayed. UDP streams are selected with IP address plus port pairs. TCP streams are selected with either the stream index or IP address plus port pairs. For example:<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>ip-addr0</code>:<code>port0</code>,<code>ip-addr1</code>:<code>port1</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>tcp-stream-index</code> </p>
+&nbsp;&nbsp;<code>ip-addr0</code>:<code>port0</code>,<code>ip-addr1</code>:<code>port1</code><br/>
+&nbsp;&nbsp;<code>tcp-stream-index</code> </p>
 <p> <i>range</i> optionally specifies which &#8220;chunks&#8221; of the stream should be displayed. </p>
 <p> Example: <code>-z &#8220;follow,tcp,hex,1&#8221;</code> will display the contents of the first TCP stream in &#8220;hex&#8221; format. </p>
 <p>== == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == =<br/>
@@ -468,7 +466,7 @@ tshark - o tcp.desegment_tcp_streams : FALSE - n - q - r smb_reads.cap - z io, s
 <p> If the optional <i>filter</i> is provided, the stats will only be calculated on those calls that match that filter. Example: <code>-z &#8220;sip,stat,ip.addr==1.2.3.4&#8221;</code> will only collect stats for SIP packets exchanged by the host at IP address 1.2.3.4 .</p>
 <dt><code>-z</code> smb,sids</dt>
 <dd> When this feature is used <code>TShark</code> will print a report with all the discovered SID and account name mappings. Only those SIDs where the account name is known will be presented in the table. </dd>
-<p> For this feature to work you will need to either to enable &#8220;Edit/Preferences/Protocols/SMB/Snoop SID to name mappings&#8221; in the preferences or you can override the preferences by specifying <code>-o&nbsp;<wbr>&#8220;smb.sid_name_snooping:TRUE&#8221;</code> on the <code>TShark</code> command line. </p>
+<p> For this feature to work you will need to either to enable &#8220;Edit/Preferences/Protocols/SMB/Snoop SID to name mappings&#8221; in the preferences or you can override the preferences by specifying <code>-o&nbsp;&#8220;smb.sid_name_snooping:TRUE&#8221;</code> on the <code>TShark</code> command line. </p>
 <p> The current method used by <code>TShark</code> to find the SID-&gt;name mapping is relatively restricted with a hope of future expansion.</p>
 <dt><code>-z</code> smb,srt[,<i>filter</i>]</dt>
 <dd> Collect call/reply SRT (Service Response Time) data for SMB.  Data collected is number of calls for each SMB command, MinSRT, MaxSRT and AvgSRT. </dd>

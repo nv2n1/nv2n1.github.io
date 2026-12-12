@@ -37,7 +37,7 @@ description: "cernlib – print CERN library dependencies"
 <dd> Do not include architecture-specific libraries in the output.</dd>
 <dt><code>-v </code><i>version</i></dt>
 <dd> Specify version of $CERN_LEVEL. This is meaningless unless you have installed an upstream version of CERNLIB (i.e. not packaged by Debian); see the file <i>/usr/share/doc/cernlib-base/README.Debian</i>.</dd>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd> Show a summary of options.</dd>
 <dt><code>&#8212;</code></dt>
 <dd> Tell cernlib that this marks the end of cernlib-specific flags, and all following arguments are to be parsed as described in the <code>LIBRARIES</code> section below. If &#8212; is not given, the first word parsed as a library name will be the first word not starting with a hyphen &quot;-&quot; that is not an argument to a preceding cernlib flag.</dd></dl>

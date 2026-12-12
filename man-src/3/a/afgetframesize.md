@@ -4,6 +4,7 @@ name: "afgetframesize"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-afgetframesize/"
+description: "afGetFrameSize - calculate the frame size in bytes for an audio track"
 ---
 
 afGetFrameSize - calculate the frame size in bytes for an audio track 

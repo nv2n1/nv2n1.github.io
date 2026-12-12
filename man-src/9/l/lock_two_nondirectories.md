@@ -4,6 +4,7 @@ name: "lock_two_nondirectories"
 section: "9"
 letter: "l"
 url: "/docs/linux/man/9-lock_two_nondirectories/"
+description: "lock_two_nondirectories - take two i_mutexes on non-directory objects"
 ---
 
 lock_two_nondirectories - take two i_mutexes on non-directory objects
@@ -15,7 +16,7 @@ lock_two_nondirectories - take two i_mutexes on non-directory objects
 <h2>Arguments</h2>
 
 <i>inode1</i>
-<dl><dd></dd><dd>first inode to lock</dd></dl>
+<dl><dd>first inode to lock</dd></dl>
  
 
  <i>inode2</i>

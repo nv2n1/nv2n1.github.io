@@ -4,14 +4,15 @@ name: "ncl_csa3xs"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_csa3xs/"
+description: "CSA3XS - cubic spline approximation, expanded entry for three-dimensional input"
 ---
 
 CSA3XS - cubic spline approximation, expanded entry for three-dimensional input
 <h2>Synopsis</h2>CALL CSA3XS (NI, XI, UI, WTS, KNOTS, SMTH, NDERIV, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>NXO, ,NYO, NZO, XO, YO, ZO, UO, NWRK,&nbsp;<wbr> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NXO, ,NYO, NZO, XO, YO, ZO, UO, NWRK,&nbsp; 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>WORK, IER)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WORK, IER)
 <h2>Description</h2><dl COMPACT><dt>NI
 </dt><dd>(integer,input) The number of input data points. It must be that NI .gt. 3 and, depending on the size of KNOTS below, NI may have to be larger.
 </dd><dt>XI

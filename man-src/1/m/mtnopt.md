@@ -15,14 +15,12 @@ description: "mtnopt – generate shell variables from monotone workspace option
 <h2>DESCRIPTION</h2>
 <p> <code>mtnopt</code> prints shell variable assignments for each value in the file of monotone workspace options, <i>_MTN/options</i>, in the current directory. For instance, if <i>_MTN/options</i> contained this text:</p>
 <dl>
-<dt>
-</dt><dd> <tt>database &quot;/home/user/src/monotone.mtn&quot;</tt><br/>
+<dd> <tt>database &quot;/home/user/src/monotone.mtn&quot;</tt><br/>
  <tt> branch &quot;net.venge.monotone&quot;</tt><br/>
  <tt> keydir &quot;/home/user/.monotone/keys&quot;</tt></dd></dl>
 <p> <code>mtnopt</code> would print:</p>
 <dl>
-<dt>
-</dt><dd> <tt>MTN_database=&quot;/home/user/src/monotone.mtn&quot;;</tt><br/>
+<dd> <tt>MTN_database=&quot;/home/user/src/monotone.mtn&quot;;</tt><br/>
  <tt>MTN_branch=&quot;net.venge.monotone&quot;;</tt><br/>
  <tt>MTN_keydir=&quot;/home/user/.monotone/keys&quot;;</tt></dd></dl>
 <p> By default, <code>mtnopt </code> attempts to guess appropriate syntax from the value of the <code>SHELL</code> environment variable. This can be overridden with the <code>-s</code> and <code>-c</code> command-line options.</p>
@@ -34,9 +32,9 @@ description: "mtnopt – generate shell variables from monotone workspace option
 <dd> Print variable assignments in <code><a href="/docs/linux/man/1-csh/">csh</a></code>(1) syntax.</dd>
 <dt><code>-v</code></dt>
 <dd> Print only the values, with no indication of the corresponding option keys.</dd>
-<dt><code>-d&nbsp;<wbr></code><i>directory</i></dt>
+<dt><code>-d&nbsp;</code><i>directory</i></dt>
 <dd> Look for <i>_MTN/options</i> in <i>directory</i>, rather than in the current directory.</dd>
-<dt><code>-k&nbsp;<wbr></code><i>keys</i></dt>
+<dt><code>-k&nbsp;</code><i>keys</i></dt>
 <dd> Print assignments for only those options that match the <code><a href="/docs/linux/man/1-egrep/">egrep</a></code>(1) regular expression <i>keys</i>.</dd>
 <dt><code>-h</code></dt>
 <dd> Print a help message and exit.</dd></dl>

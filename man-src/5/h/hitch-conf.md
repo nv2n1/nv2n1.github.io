@@ -4,6 +4,7 @@ name: "hitch-conf"
 section: "5"
 letter: "h"
 url: "/docs/linux/man/5-hitch-conf/"
+description: "Hitch.conf - Configuration file for Hitch"
 ---
 
 Hitch.conf - Configuration file for Hitch

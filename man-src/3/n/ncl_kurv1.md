@@ -4,6 +4,7 @@ name: "ncl_kurv1"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_kurv1/"
+description: "KURV1 - calculate values for KURV2 usage"
 ---
 
 KURV1 - calculate values for KURV2 usage

@@ -37,8 +37,6 @@ description: "mlmmj-unsub – unsubscribe address from a mailinglist run by mlmm
 <h2>AUTHORS</h2>
 <p> This manual page was written by the following persons:</p>
 <dl>
-<dt>
-</dt><dd>S&oslash;ren Boll Overgaard &lt;boll [at] debian.org&gt; (based on html2man output)</dd>
-<dt>
-</dt><dd>Mads Martin J&oslash;rgensen &lt;mmj [at] mmj.dk&gt; </dd>
+<dd>S&oslash;ren Boll Overgaard &lt;boll [at] debian.org&gt; (based on html2man output)</dd>
+<dd>Mads Martin J&oslash;rgensen &lt;mmj [at] mmj.dk&gt; </dd>
 </dl>

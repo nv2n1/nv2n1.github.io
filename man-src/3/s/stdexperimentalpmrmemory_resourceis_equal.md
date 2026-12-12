@@ -4,6 +4,7 @@ name: "stdexperimentalpmrmemory_resourceis_equal"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpmrmemory_resourceis_equal/"
+description: "std::experimental::pmr::memory_resource::is_equal - std::experimental::pmr::memory_resource::is_equal"
 ---
 
 std::experimental::pmr::memory_resource::is_equal - std::experimental::pmr::memory_resource::is_equal
@@ -17,5 +18,5 @@ Equivalent to return do_is_equal(other);.
 <h2>See also</h2>
 
 do_is_equal compare for equality with another memory_resource 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function)</i> 
 <b>[virtual]</b> 

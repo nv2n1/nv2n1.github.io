@@ -17,11 +17,11 @@ description: "ibp – show which of the International Beacon Project beacons is 
 <p> a <code>band</code> expressed either in MHz (14, 18, 21, 24 or 28) or in meters (20, 17, 15, 12 or 10); if no band is specified, the program starts in multi-band mode. </p>
 <p> a <code>Maidenhead locator</code> (like JO32KF), to be used for the calculation of distance and azimuth (both short and long path) to each beacon. </p>
 <dl>
-<dt><code>-c</code>, <code>&#8211;nocolour</code></dt>
+<dt><code>-c</code>, <code>--nocolour</code></dt>
 <dd> don&#8217;t use colour, even on a colour terminal. </dd>
-<dt><code>-m</code>, <code>&#8211;morse</code></dt>
+<dt><code>-m</code>, <code>--morse</code></dt>
 <dd> display callsign of active beacon in morse code (not in multi-band mode). </dd>
-<dt><code>-x</code>, <code>&#8211;nograph</code></dt>
+<dt><code>-x</code>, <code>--nograph</code></dt>
 <dd> don&#8217;t open the X11 window (showing a world map with the beacon locations, and short and long paths) even if the DISPLAY environment variable is set. This option is only available if X11 support has been compiled in.</dd></dl>
 <p> Note: since each beacon transmission lasts only 10 seconds, your computer&#8217;s clock should be set reasonably accurately for the results to be valid. </p>
 <h2>THE INTERNATIONAL BEACON PROJECT</h2>

@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-cyr_dbtool/"
 description: "cyr_dbtool – manage Cyrus databases"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>cyr_dbtool &#8211; manage Cyrus databases</p>
 <h2>Synopsis</h2>
@@ -33,6 +33,6 @@ description: "cyr_dbtool – manage Cyrus databases"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-imapd-conf/">imapd.conf</a>(5)</code> </p>

@@ -4,6 +4,7 @@ name: "stdallocator_traitsallocate"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdallocator_traitsallocate/"
+description: "std::allocator_traits<Alloc>::allocate - std::allocator_traits<Alloc>::allocate"
 ---
 
 std::allocator_traits&lt;Alloc&gt;::allocate - std::allocator_traits&lt;Alloc&gt;::allocate
@@ -34,5 +35,5 @@ The pointer returned by the call to a.allocate(n)
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;allocates uninitialized storage 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;allocates uninitialized storage 
 allocate <i>(public member function of std::allocator&lt;T&gt;)</i> 

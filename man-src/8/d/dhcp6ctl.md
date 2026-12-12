@@ -29,20 +29,15 @@ description: "dhcp6ctl – DHCPv6 client and server control utility"
 <p>Each <code>command</code> specifies a single control operation. Supported commands are as follows: </p>
 <dl>
 <dt> <code>reload</code></dt>
-<dd>
-</dd><dd>This command specifies the process to reload the configuration file. Existing bindings, if any, are intact.</dd>
+<dd>This command specifies the process to reload the configuration file. Existing bindings, if any, are intact.</dd>
 <dt> <code>remove </code><i>arguments</i></dt>
-<dd>
-</dd><dd>This command is only applicable to a server. This specifies the server to remove a run-time object specified by <i>arguments</i> from the server. Currently, the only possible object is one particular IA_NA or IA_PD binding, which is specified as `<code>binding</code> &#8216; IA Ic IA_NA Ar IAID Ar DUID or `<code>binding</code> &#8216; IA Ic IA_PD Ar IAID Ar DUID where <i>IAID</i> is a decimal number specifying the IAID of the IA, and <i>DUID</i> is a DHCP Unique Identifier of the binding. The format of <i>DUID</i> is the same as that specified in dhcp6s.conf5.</dd>
+<dd>This command is only applicable to a server. This specifies the server to remove a run-time object specified by <i>arguments</i> from the server. Currently, the only possible object is one particular IA_NA or IA_PD binding, which is specified as `<code>binding</code> &#8216; IA Ic IA_NA Ar IAID Ar DUID or `<code>binding</code> &#8216; IA Ic IA_PD Ar IAID Ar DUID where <i>IAID</i> is a decimal number specifying the IAID of the IA, and <i>DUID</i> is a DHCP Unique Identifier of the binding. The format of <i>DUID</i> is the same as that specified in dhcp6s.conf5.</dd>
 <dt> <code>start interface </code><i>ifname</i></dt>
-<dd>
-</dd><dd>This command is only applicable to a client. It tells the client to release the current configuration information (if any) on the interface <i>ifname</i> and restart the DHCPv6 configuration process on the interface.</dd>
+<dd>This command is only applicable to a client. It tells the client to release the current configuration information (if any) on the interface <i>ifname</i> and restart the DHCPv6 configuration process on the interface.</dd>
 <dt> <code>stop interface </code><i>ifname</i></dt>
-<dd>
-</dd><dd>This command is only applicable to a client. It tells the client to release the current configuration information (if any) on the interface <i>ifname</i> Any timer running for the interface will be stopped, and no more DHCPv6 messages will be sent on the interface. The configuration process can later be restarted by the <code>start</code> command.</dd>
+<dd>This command is only applicable to a client. It tells the client to release the current configuration information (if any) on the interface <i>ifname</i> Any timer running for the interface will be stopped, and no more DHCPv6 messages will be sent on the interface. The configuration process can later be restarted by the <code>start</code> command.</dd>
 <dt> <code>stop</code></dt>
-<dd>
-</dd><dd>This command stops the specified process. If the process is a client, it will release all configuration information (if any) and exits.</dd></dl>
+<dd>This command stops the specified process. If the process is a client, it will release all configuration information (if any) and exits.</dd></dl>
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/wide-dhcpv6/dhcp6cctlkey </code></dt>

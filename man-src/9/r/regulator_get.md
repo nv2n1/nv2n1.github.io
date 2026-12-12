@@ -13,8 +13,7 @@ description: "regulator_get – lookup and obtain a reference to a regulator."
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device for regulator &#8220;consumer&#8221;</dd></dl>
+<dd>device for regulator &#8220;consumer&#8221;</dd></dl>
 <p> <i>id</i></p>
 <dl>
 <dd>Supply name or regulator ID.</dd></dl>
@@ -27,7 +26,7 @@ description: "regulator_get – lookup and obtain a reference to a regulator."
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

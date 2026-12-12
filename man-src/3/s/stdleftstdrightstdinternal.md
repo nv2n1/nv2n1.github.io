@@ -60,20 +60,20 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;Left fill:<br/>
-&nbsp;<wbr>&nbsp;-1.23*******<br/>
-&nbsp;<wbr>&nbsp;0x2a********<br/>
-&nbsp;<wbr>&nbsp;USD *1.23*** </p>
-<p>&nbsp;<wbr>&nbsp;Internal fill:<br/>
-&nbsp;<wbr>&nbsp;-*******1.23<br/>
-&nbsp;<wbr>&nbsp;0x********2a<br/>
-&nbsp;<wbr>&nbsp;USD ****1.23 </p>
-<p>&nbsp;<wbr>&nbsp;Right fill:<br/>
-&nbsp;<wbr>&nbsp;*******-1.23<br/>
-&nbsp;<wbr>&nbsp;********0x2a<br/>
-&nbsp;<wbr>&nbsp;***USD *1.23</p>
+<p>&nbsp;&nbsp;Left fill:<br/>
+&nbsp;&nbsp;-1.23*******<br/>
+&nbsp;&nbsp;0x2a********<br/>
+&nbsp;&nbsp;USD *1.23*** </p>
+<p>&nbsp;&nbsp;Internal fill:<br/>
+&nbsp;&nbsp;-*******1.23<br/>
+&nbsp;&nbsp;0x********2a<br/>
+&nbsp;&nbsp;USD ****1.23 </p>
+<p>&nbsp;&nbsp;Right fill:<br/>
+&nbsp;&nbsp;*******-1.23<br/>
+&nbsp;&nbsp;********0x2a<br/>
+&nbsp;&nbsp;***USD *1.23</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;changes the width of the next input/output field<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;changes the width of the next input/output field<br/>
 setw <i>(function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;changes the fill character<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;changes the fill character<br/>
 setfill <i>(function template)</i> </p>

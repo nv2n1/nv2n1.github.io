@@ -244,7 +244,7 @@ description: "cmake-properties – CMake Properties Reference"
 <dt><code>SCRIPT</code></dt>
 <dd>Running in <code>-P</code> script mode.</dd>
 <dt><code>FIND_PACKAGE</code></dt>
-<dd>Running in <code>&#8211;find-package</code> mode.</dd>
+<dd>Running in <code>--find-package</code> mode.</dd>
 <dt><code>CTEST</code></dt>
 <dd>Running in CTest script mode.</dd>
 <dt><code>CPACK</code></dt>
@@ -840,7 +840,7 @@ set_property(TARGET myTarget PROPERTY AUTOMOC ON)</pre>
 <dd><code>CMAKE_CXX_COMPILER_PREDEFINES_COMMAND</code> isn&#8217;t empty and</dd>
 <dt>&bull;</dt>
 <dd>the Qt version is greater or equal 5.8. </dd>
-<p> The <code>moc_predefs.h</code> file, which is generated in <code>AUTOGEN_BUILD_DIR</code>, is passed to <code>moc</code> as the argument to the <code>&#8211;include</code> option. </p>
+<p> The <code>moc_predefs.h</code> file, which is generated in <code>AUTOGEN_BUILD_DIR</code>, is passed to <code>moc</code> as the argument to the <code>--include</code> option. </p>
 <p> By default <i>AUTOMOC_COMPILER_PREDEFINES</i> is initialized from <code>CMAKE_AUTOMOC_COMPILER_PREDEFINES</code>, which is ON by default. </p>
 <p> See the <code><a href="/docs/linux/man/7-cmake-qt/">cmake-qt</a>(7)</code> manual for more information on using CMake with Qt.</dl>
 <h3>Automoc_Depend_Filters</h3>
@@ -2974,7 +2974,7 @@ set_property(TARGET foo PROPERTY VS_SOLUTION_DEPLOY &quot;$&lt;NOT:$&lt;CONFIG:R
 <p> Please refer to the <code>XCODE_GENERATE_SCHEME</code> target property documentation to see all Xcode schema related properties.</p>
 <h3>Xcode_Scheme_Thread_Sanitizer_Stop</h3>
 <p>New in version 3.13. </p>
-<p> Whether to enable <code>Thread Sanitizer &#8211; Pause on issues</code> in the Diagnostics section of the generated Xcode scheme. </p>
+<p> Whether to enable <code>Thread Sanitizer -- Pause on issues</code> in the Diagnostics section of the generated Xcode scheme. </p>
 <p> This property is initialized by the value of the variable <code>CMAKE_XCODE_SCHEME_THREAD_SANITIZER_STOP</code> if it is set when a target is created. </p>
 <p> Please refer to the <code>XCODE_GENERATE_SCHEME</code> target property documentation to see all Xcode schema related properties.</p>
 <h3>Xcode_Scheme_Undefined_Behaviour_Sanitizer</h3>
@@ -3071,7 +3071,7 @@ set_tests_properties(dependsTest12 PROPERTIES DEPENDS &quot;baseTest1;baseTest2&
 <dt>&bull;</dt>
 <dd>CTest will ensure the test executes after all other tests which list any of the fixtures in its <code>FIXTURES_REQUIRED</code> property.</dd>
 <dt>&bull;</dt>
-<dd>If CTest is asked to run only a subset of tests (e.g. using regular expressions or the <code>&#8211;rerun-failed</code> option) and the cleanup test is not in the set of tests to run, it will automatically be added if any tests in the set require any fixture listed in <code>FIXTURES_CLEANUP</code>. </dd>
+<dd>If CTest is asked to run only a subset of tests (e.g. using regular expressions or the <code>--rerun-failed</code> option) and the cleanup test is not in the set of tests to run, it will automatically be added if any tests in the set require any fixture listed in <code>FIXTURES_CLEANUP</code>. </dd>
 <p> A cleanup test can have multiple fixtures listed in its <code>FIXTURES_CLEANUP</code> property. It will execute only once for the whole CTest run, not once for each fixture. A fixture can also have more than one cleanup test defined. If there are multiple cleanup tests for a fixture, projects can control their order with the usual <code>DEPENDS</code> test property if necessary. </p>
 <p> A cleanup test is allowed to require other fixtures, but not any fixture listed in its <code>FIXTURES_CLEANUP</code> property. For example: </p>
 <pre># Ok: Dependent fixture is different to cleanup
@@ -3090,7 +3090,7 @@ set_tests_properties(cleanupFoo PROPERTIES
 <p>New in version 3.7. </p>
 <p> Specifies a list of fixtures the test requires. Fixture names are case sensitive and they are not required to have any similarity to test names. </p>
 <p> Fixtures are a way to attach setup and cleanup tasks to a set of tests. If a test requires a given fixture, then all tests marked as setup tasks for that fixture will be executed first (once for the whole set of tests, not once per test requiring the fixture). After all tests requiring a particular fixture have completed, CTest will ensure all tests marked as cleanup tasks for that fixture are then executed. Tests are marked as setup tasks with the <code>FIXTURES_SETUP</code> property and as cleanup tasks with the <code>FIXTURES_CLEANUP</code> property. If any of a fixture&#8217;s setup tests fail, all tests listing that fixture in their <code>FIXTURES_REQUIRED</code> property will not be executed. The cleanup tests for the fixture will always be executed, even if some setup tests fail. </p>
-<p> When CTest is asked to execute only a subset of tests (e.g. by the use of regular expressions or when run with the <code>&#8211;rerun-failed</code> command line option), it will automatically add any setup or cleanup tests for fixtures required by any of the tests that are in the execution set. This behavior can be overridden with the <code>-FS</code>, <code>-FC</code> and <code>-FA</code> command line options to <code><a href="/docs/linux/man/1-ctest/">ctest</a>(1)</code> if desired. </p>
+<p> When CTest is asked to execute only a subset of tests (e.g. by the use of regular expressions or when run with the <code>--rerun-failed</code> command line option), it will automatically add any setup or cleanup tests for fixtures required by any of the tests that are in the execution set. This behavior can be overridden with the <code>-FS</code>, <code>-FC</code> and <code>-FA</code> command line options to <code><a href="/docs/linux/man/1-ctest/">ctest</a>(1)</code> if desired. </p>
 <p> Since setup and cleanup tasks are also tests, they can have an ordering specified by the <code>DEPENDS</code> test property just like any other tests. This can be exploited to implement setup or cleanup using multiple tests for a single fixture to modularise setup or cleanup logic. </p>
 <p> The concept of a fixture is different to that of a resource specified by <code>RESOURCE_LOCK</code>, but they may be used together. A fixture defines a set of tests which share setup and cleanup requirements, whereas a resource lock has the effect of ensuring a particular set of tests do not run in parallel. Some situations may need both, such as setting up a database, serializing test access to that database and deleting the database again at the end. For such cases, tests would populate both <code>FIXTURES_REQUIRED</code> and <code>RESOURCE_LOCK</code> to combine the two behaviors. Names used for <code>RESOURCE_LOCK</code> have no relationship with names of fixtures, so note that a resource lock does not imply a fixture and vice versa. </p>
 <p> Consider the following example which represents a database test scenario similar to that mentioned above: </p>
@@ -3135,7 +3135,7 @@ set_tests_properties(dbOnly dbWithFoo createDB setupUsers cleanupDB
 <dt>&bull;</dt>
 <dd>CTest will ensure the test executes before any other test which lists the fixture name(s) in its <code>FIXTURES_REQUIRED</code> property.</dd>
 <dt>&bull;</dt>
-<dd>If CTest is asked to run only a subset of tests (e.g. using regular expressions or the <code>&#8211;rerun-failed</code> option) and the setup test is not in the set of tests to run, it will automatically be added if any tests in the set require any fixture listed in <code>FIXTURES_SETUP</code>. </dd>
+<dd>If CTest is asked to run only a subset of tests (e.g. using regular expressions or the <code>--rerun-failed</code> option) and the setup test is not in the set of tests to run, it will automatically be added if any tests in the set require any fixture listed in <code>FIXTURES_SETUP</code>. </dd>
 <p> A setup test can have multiple fixtures listed in its <code>FIXTURES_SETUP</code> property. It will execute only once for the whole CTest run, not once for each fixture. A fixture can also have more than one setup test defined. If there are multiple setup tests for a fixture, projects can control their order with the usual <code>DEPENDS</code> test property if necessary. </p>
 <p> A setup test is allowed to require other fixtures, but not any fixture listed in its <code>FIXTURES_SETUP</code> property. For example: </p>
 <pre># Ok: dependent fixture is different to setup

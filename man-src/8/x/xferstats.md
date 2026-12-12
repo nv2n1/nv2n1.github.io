@@ -17,16 +17,16 @@ description: "xferstats – compiles information about file transfers from logfi
 <dt><code>+</code></dt>
 <dd>The single plus tells <code>xferstats</code> to get the <code>xferlog</code> from stdin. For example:</dd>
 <dd>cat xferlog | xferstats +</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd>The single hyphen tells <code>xferstats</code> to get the <code>xferlog</code> from a file. While this is the default behaviour, the configuration file may change the default, and this option allows you to override it. For example:</dd>
 <dd>xferstats &#8211; /var/log/xferlog</dd>
 <dt><code>-c</code><i> configuration file</i></dt>
 <dd>Specify an alternate path and filename for the configuration file. The packaged default is <i>/etc/xferstats.cfg</i> but your administrator may have changed this. A new default can be set by changing the appropriate variable in xferstats.h and recompiling.</dd>
 <dt><code>-T</code><i> log type</i></dt>
 <dd>Specify the type of log file to be parsed. Currently, only three types are defined, <code>wu-ftpd</code> for wu-ftpd-style logs, <code>ncftpd</code> for ncftpd-style logs, and <code>apache</code> for special Apache logs. Note: you can also use &quot;wu-ftp&quot;, &quot;wuftp&quot;, &quot;wuftpd&quot;, or &quot;ncftp&quot;. In order for xferstats to parse Apache logfiles, you must use a special LogFile line: LogFormat &quot;%{%a %b %d %X %Y}t %T %h %b %f %u&quot;. <code>xferstats</code> may or may not support regular Apache logfiles in the future. If this is something you want, please let me know.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd>Display what version of <code>xferstats</code> you&#8217;re running.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Display a quick summary of the command line options.</dd>
 <dt><code>&#8212;</code></dt>
 <dd>Use a &#8212; (double hyphen) to indicate that you are finished giving parameters and will follow with a filename. This is particularly useful when you want to specify a filename that begins with a + or &#8211; </dd>
@@ -62,33 +62,33 @@ description: "xferstats – compiles information about file transfers from logfi
 <dd>When enabled, xferstats will generate a report listing traffic by day of the week (Monday, Tuesday, etc.)</dd>
 <dt><code>M</code></dt>
 <dd>When enabled, xferstats will generate a report listing traffic by day of the month (1st, 2nd, 3rd, etc.)</dd>
-<dt><code>f&nbsp;<wbr>[number]</code></dt>
+<dt><code>f&nbsp;[number]</code></dt>
 <dd>When enabled, xferstats will generate a report listing traffic by file. You can supply an optional argument that will determine how many file records xferstats displays (0 (zero) disables the limit)</dd>
-<dt><code>d&nbsp;<wbr>[number]</code></dt>
+<dt><code>d&nbsp;[number]</code></dt>
 <dd>When enabled, xferstats will generate a report listing traffic by directory. You can supply an optional argument that will determine how many directory records xferstats displays (0 (zero) disables the limit). See the -D and +D options, as well as the DIR_DEPTH and DIR_FILTER configuration commands for more information.</dd>
-<dt><code>t&nbsp;<wbr>[number]</code></dt>
+<dt><code>t&nbsp;[number]</code></dt>
 <dd>When enabled, xferstats will generate a report listing traffic by top-level domain. You can supply an optional argument that will determine how many TLD records xferstats displays (0 (zero) disables the limit)</dd>
-<dt><code>O&nbsp;<wbr>[number]</code></dt>
+<dt><code>O&nbsp;[number]</code></dt>
 <dd>When enabled, xferstats will generate a report listing traffic by domain. You can supply an optional argument that will determine how many domain records xferstats displays (0 (zero) disables the limit)</dd>
-<dt><code>o&nbsp;<wbr>[number]</code></dt>
+<dt><code>o&nbsp;[number]</code></dt>
 <dd>When enabled, xferstats will generate a report listing traffic by host. You can supply an optional argument that will determine how many host records xferstats displays (0 (zero) disables the limit) </dd>
 </dl>
 <h3>Other Options</h3>
 <dl>
 <dt><code>+A</code></dt>
 <dd>Include all users, generate all reports</dd>
-<dt><code>+L&nbsp;<wbr>&lt;number&gt;</code></dt>
+<dt><code>+L&nbsp;&lt;number&gt;</code></dt>
 <dd>Limit the daily report to the last &lt;number&gt; days</dd>
-<dt><code>-D&nbsp;<wbr>&lt;number&gt;</code></dt>
+<dt><code>-D&nbsp;&lt;number&gt;</code></dt>
 <dd>Depth of path detail for directories (default 3)</dd>
-<dt><code>+D&nbsp;<wbr>&lt;directory&gt;</code></dt>
+<dt><code>+D&nbsp;&lt;directory&gt;</code></dt>
 <dd>Generate reports on files located only in <i>&lt;directory&gt;</i>. For example:</dd>
-<dd><code>+D&nbsp;<wbr>/pub</code> will report only on paths under <code>/pub</code>. Specifying multiple +D options will instruct <code>xferstats</code> to include data from all specified directories.</dd>
-<dt><code>+P&nbsp;<wbr>&lt;path</code><i>prefix&gt;</i></dt>
+<dd><code>+D&nbsp;/pub</code> will report only on paths under <code>/pub</code>. Specifying multiple +D options will instruct <code>xferstats</code> to include data from all specified directories.</dd>
+<dt><code>+P&nbsp;&lt;path</code><i>prefix&gt;</i></dt>
 <dd>Strip the <i>&lt;prefix&gt;</i> from any pathnames that begin with it. This is the same as specifying a <i>STRIP_PREFIX</i> configuration file command. Keep in mind that the <i>DIR_FILTER</i> (or <i>+D</i>) is checked before the <i>STRIP_PREFIX</i> (or <i>+P</i>) when using these.</dd>
-<dt><code>+B&nbsp;<wbr>&lt;timestamp&gt;</code></dt>
+<dt><code>+B&nbsp;&lt;timestamp&gt;</code></dt>
 <dd>Providing a +B argument instructs xferstats to only generate data on transfers occuring after that time. The time stamp format is &quot;Jan DD HH:MM:ss YYYY&quot;. One may combine +B and +E to generate a report about a specific window in time.</dd>
-<dt><code>+E&nbsp;<wbr>&lt;timestamp&gt;</code></dt>
+<dt><code>+E&nbsp;&lt;timestamp&gt;</code></dt>
 <dd>Providing a +E argument instructs xferstats to only generate data on transfers occuring before that time. The time stamp format is &quot;Jan DD HH:MM:ss YYYY&quot;. One may combine +B and +E to generate a report about a specific window in time.</dd></dl>
 <p> The default compile-time setting for the <code>xferlog</code> location is <code>/var/log/xferlog</code> but your administrator may have changed this. If <code>xferstats</code> reports an error, try specifying the filename as the last command line parameter.</p>
 <h2>Configuration File</h2>

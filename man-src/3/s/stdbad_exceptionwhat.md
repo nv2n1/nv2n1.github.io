@@ -4,6 +4,7 @@ name: "stdbad_exceptionwhat"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbad_exceptionwhat/"
+description: "std::bad_exception::what - std::bad_exception::what"
 ---
 
 std::bad_exception::what - std::bad_exception::what

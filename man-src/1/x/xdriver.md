@@ -8,35 +8,28 @@ url: "/docs/linux/man/1-xdriver/"
 description: "XDRIVER – GRASS Monitor – driver to display GRASS maps in X11 environment"
 ---
 
-<p> <i></i><code>XDRIVER &#8211; GRASS Monitor</code> &#8211; driver to display GRASS maps in X11 environment </p>
-<p>&nbsp;<wbr> <i>(drivers)</i></p>
+<p> <i></i><code>XDRIVER -- GRASS Monitor</code> &#8211; driver to display GRASS maps in X11 environment </p>
+<p>&nbsp; <i>(drivers)</i></p>
 <h2>DESCRIPTION</h2>
 <p> The GRASS XDRIVER can be used to display GRASS maps in X11 environment.</p>
 <h2>Usage in details</h2>
 <p> Variables:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd> GRASS_WIDTH </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>set the x size in pixel for the XDRIVER&nbsp;<wbr>(default: 640)</p>
-<dt>
-</dt><dd> GRASS_HEIGHT </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>set the y size in pixel for the XDRIVER&nbsp;<wbr>(default: 480)</p>
-<dt>
-</dt><dd> XDRIVER_TRUECOLOR=[TRUE|FALSE] </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>Look for a TrueColor visual&nbsp;<wbr>(?)</p>
-<dt>
-</dt><dd> XDRIVER_WINDOW </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>?</p>
-<dt>
-</dt><dd> XDRIVER_PRIVATE_CMAP </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>Private color map&nbsp;<wbr>(?)</p>
-<dt>
-</dt><dd> XDRIVER_LEFT </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>defines the left position of GRASS monitor&nbsp;<wbr>(<i>removed?</i>)</p>
-<dt>
-</dt><dd> XDRIVER_TOP </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>define the upper position of GRASS monitor&nbsp;<wbr>(<i>removed?</i>)</dl>
+<dd> GRASS_WIDTH </dd>
+<p>&nbsp;&nbsp;set the x size in pixel for the XDRIVER&nbsp;(default: 640)</p>
+<dd> GRASS_HEIGHT </dd>
+<p>&nbsp;&nbsp;set the y size in pixel for the XDRIVER&nbsp;(default: 480)</p>
+<dd> XDRIVER_TRUECOLOR=[TRUE|FALSE] </dd>
+<p>&nbsp;&nbsp;Look for a TrueColor visual&nbsp;(?)</p>
+<dd> XDRIVER_WINDOW </dd>
+<p>&nbsp;&nbsp;?</p>
+<dd> XDRIVER_PRIVATE_CMAP </dd>
+<p>&nbsp;&nbsp;Private color map&nbsp;(?)</p>
+<dd> XDRIVER_LEFT </dd>
+<p>&nbsp;&nbsp;defines the left position of GRASS monitor&nbsp;(<i>removed?</i>)</p>
+<dd> XDRIVER_TOP </dd>
+<p>&nbsp;&nbsp;define the upper position of GRASS monitor&nbsp;(<i>removed?</i>)</dl>
 </dl>
 <h3>Set the XDRIVER size</h3>
 <p> # bash shell syntax:<br/>

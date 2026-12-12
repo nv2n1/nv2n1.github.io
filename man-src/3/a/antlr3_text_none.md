@@ -78,12 +78,12 @@ description: "include/antlr3commontoken.h –"
 <p>Reserved channel number for a HIDDEN token &#8211; a token that is hidden from the parser.</p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_COMMON_TOKEN_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_COMMON_TOKEN</code>&quot; </p>
+<p>&nbsp;&nbsp;<code>ANTLR3_COMMON_TOKEN</code>&quot; </p>
 <p> The definition of an ANTLR3 common token structure, which all implementations of a token stream should provide, installing any further structures in the custom pointer element of this structure. <code>Remarks:</code></p>
 <dl COMPACT>
 <dd>Token streams are in essence provided by lexers or other programs that serve as lexers.</dd></dl>
 <h3>typedef struct <code>ANTLR3_TOKEN_FACTORY_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_TOKEN_FACTORY</code>&quot; </p>
+<p>&nbsp;&nbsp;<code>ANTLR3_TOKEN_FACTORY</code>&quot; </p>
 <p> ANTLR3 Token factory interface to create lots of tokens efficiently rather than creating and freeing lots of little bits of memory.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for ANTLR3C from the source code.</p>

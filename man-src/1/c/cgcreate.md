@@ -16,15 +16,15 @@ description: "cgcreate – create new cgroup(s)"
 <dl>
 <dt><code>-a &lt;agid&gt;:&lt;auid&gt;</code></dt>
 <dd> defines the name of the user and the group which own the rest of the defined control group's files. These users are allowed to set subsystem parameters and create subgroups. The default value is the same as has the parent cgroup. </dd>
-<dt><code>-d, &#8211;dperm=mode</code></dt>
+<dt><code>-d, --dperm=mode</code></dt>
 <dd> sets the permissions of a control groups directory. The permissions needs to be specified as octal numbers e.g. <code>-d 775</code>. </dd>
-<dt><code>-f, &#8211;fperm=mode</code></dt>
+<dt><code>-f, --fperm=mode</code></dt>
 <dd> sets the permissions of the control groups parameters. The permissions needs to be specified as octal numbers e.g. <code>-f 775</code>. The value is not used as given because the current owner&#8217;s permissions are used as an umask (so 777 will set group and others permissions to the owners permissions). </dd>
 <dt><code>-g &lt;controllers&gt;:&lt;path&gt;</code></dt>
 <dd> defines control groups to be added. <code>controllers</code> is a list of controllers. Character &quot;*&quot; can be used as a shortcut for &quot;all mounted controllers&quot;. <code>path</code> is the relative path to control groups in the given controllers list. This option can be specified multiple times. </dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> display this help and exit </dd>
-<dt><code>-s, &#8211;tperm=mode</code></dt>
+<dt><code>-s, --tperm=mode</code></dt>
 <dd> sets the permissions of the control group tasks file. The permissions needs to be specified as octal numbers e.g. <code>-s 775</code>. The value is not used as given because the current owner&#8217;s permissions are used as an umask (so 777 will set group and others permissions to the owners permissions). </dd>
 <dt><code>-t &lt;tuid&gt;:&lt;tgid&gt;</code></dt>
 <dd> defines the name of the user and the group, which owns tasks file of the defined control group. I.e. this user and members of this group have write access to the file. The default value is the same as has the parent cgroup. </dd>

@@ -4,6 +4,7 @@ name: "groff_mmse"
 section: "7"
 letter: "g"
 url: "/docs/linux/man/7-groff_mmse/"
+description: "groff_mmse(7) Linux manual page"
 ---
 
 <h2>Namn</h2>
@@ -22,19 +23,19 @@ url: "/docs/linux/man/7-groff_mmse/"
 <dd>Högerställd löptext med adressat i position T4 (passar fönsterkuvert).</dd></dl>
 <p> Följande extra LO-variabler används.</p>
 <dl>
-<dt><code>.LO DNAMN&nbsp;<wbr></code><i>namn</i></dt>
+<dt><code>.LO DNAMN&nbsp;</code><i>namn</i></dt>
 <dd>Anger dokumentets namn.</dd>
-<dt><code>.LO MDAT&nbsp;<wbr></code><i>datum</i></dt>
+<dt><code>.LO MDAT&nbsp;</code><i>datum</i></dt>
 <dd>Mottagarens datum, anges under <code>Ert datum:</code> (<code>LetMDAT</code>).</dd>
-<dt><code>.LO BIL&nbsp;<wbr></code><i>sträng</i></dt>
+<dt><code>.LO BIL&nbsp;</code><i>sträng</i></dt>
 <dd>Anger bilaga, nummer eller sträng med <code>Bilaga</code> (<code>LetBIL</code>) som prefix.</dd>
-<dt><code>.LO KOMP&nbsp;<wbr></code><i>text</i></dt>
+<dt><code>.LO KOMP&nbsp;</code><i>text</i></dt>
 <dd>Anger kompletteringsuppgift.</dd>
-<dt><code>.LO DBET&nbsp;<wbr></code><i>beteckning</i></dt>
+<dt><code>.LO DBET&nbsp;</code><i>beteckning</i></dt>
 <dd>Anger dokumentbeteckning eller dokumentnummer.</dd>
-<dt><code>.LO BET&nbsp;<wbr></code><i>beteckning</i></dt>
+<dt><code>.LO BET&nbsp;</code><i>beteckning</i></dt>
 <dd>Anger beteckning (ärendebeteckning i form av diarienummer eller liknande).</dd>
-<dt><code>.LO SIDOR&nbsp;<wbr></code><i>antal</i></dt>
+<dt><code>.LO SIDOR&nbsp;</code><i>antal</i></dt>
 <dd>Anger totala antalet sidor och skrivs ut efter sidnumret inom parenteser.</dd></dl>
 <p> Om makrot <code>.TP</code> är definierat anropas det efter utskrift av brevhuvudet. Där lägger man lämpligen in postadress och annat som brevfot.</p>
 <h2>Skrivet Av</h2>
@@ -42,9 +43,8 @@ url: "/docs/linux/man/7-groff_mmse/"
 <h2>Filer</h2>
 <dl>
 <dt><code>/usr/share/groff/1.22.2/tmac/mse.tmac</code></dt>
-<dd>
-</dd><dt><code>/usr/share/groff/1.22.2/tmac/mm/se_*.cov</code></dt>
-<dd></dd></dl>
+<dt><code>/usr/share/groff/1.22.2/tmac/mm/se_*.cov</code></dt>
+</dl>
 <h2>Se Också</h2>
 <p><code><a href="/docs/linux/man/1-groff/">groff</a></code>(1), <code><a href="/docs/linux/man/1-troff/">troff</a></code>(1), <code><a href="/docs/linux/man/1-tbl/">tbl</a></code>(1), <code><a href="/docs/linux/man/1-pic/">pic</a></code>(1), <code><a href="/docs/linux/man/1-eqn/">eqn</a></code>(1)<br/>
  <code><a href="/docs/linux/man/7-groff_mm/">groff_mm</a></code>(7)</p>

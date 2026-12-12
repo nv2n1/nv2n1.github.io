@@ -4,6 +4,7 @@ name: "snd_ac97_mixer"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ac97_mixer/"
+description: "snd_ac97_mixer - create an Codec97 component"
 ---
 
 snd_ac97_mixer - create an Codec97 component
@@ -15,7 +16,7 @@ snd_ac97_mixer - create an Codec97 component
 <h2>Arguments</h2>
 
 <i>bus</i>
-<dl><dd></dd><dd>the AC97 bus which codec is attached to</dd></dl>
+<dl><dd>the AC97 bus which codec is attached to</dd></dl>
  
 
  <i>template</i>

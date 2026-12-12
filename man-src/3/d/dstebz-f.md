@@ -28,7 +28,7 @@ description: "dstebz.f –"
  See W. Kahan &quot;Accurate Eigenvalues of a Symmetric Tridiagonal
  Matrix&quot;, Report CS41, Computer Science Dept., Stanford
  University, July 21, 1966.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>RANGE</i> </dd>
@@ -146,7 +146,7 @@ description: "dstebz.f –"
  floating-point arithmetic.
  Cure: Increase the PARAMETER &quot;FUDGE&quot;,
  recompile, and try again.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl COMPACT>
 <dd>
@@ -162,7 +162,7 @@ description: "dstebz.f –"
  publicly released versions should be large enough to handle
  the worst machine around. Note that this has no effect
  on accuracy of the solution.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

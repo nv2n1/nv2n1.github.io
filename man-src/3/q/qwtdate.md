@@ -72,7 +72,7 @@ description: "QwtDate –"
 <p> FirstThursday corresponds to the numbering that is implemented in QDate::weekNumber().</p>
 <dl COMPACT>
 <dt><i>FirstDay </i></dt>
-<dd></dd></dl>
+</dl>
 <p> In the U.S. this definition is more common than FirstThursday.</p>
 <h2>Member Function Documentation</h2>
 <h3>QDateTime QwtDate::ceil (const QDateTime &amp;dateTime, <code>IntervalType</code>intervalType) [static]</h3>
@@ -177,10 +177,10 @@ description: "QwtDate –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>w </dd>
-<p>&nbsp;<wbr>week number:&nbsp;<wbr>(&nbsp;<wbr>1 &#8211; 53&nbsp;<wbr>)</p>
+<p>&nbsp;week number:&nbsp;(&nbsp;1 &#8211; 53&nbsp;)</p>
 <dt>&bull;</dt>
 <dd>ww </dd>
-<p>&nbsp;<wbr>week number with a leading zero&nbsp;<wbr>(&nbsp;<wbr>01 &#8211; 53&nbsp;<wbr>)</dl>
+<p>&nbsp;week number with a leading zero&nbsp;(&nbsp;01 &#8211; 53&nbsp;)</dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>dateTime</i> Datetime value<br/>
@@ -214,10 +214,10 @@ description: "QwtDate –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd><code>QwtDate::FirstThursday</code> </dd>
-<p>&nbsp;<wbr>Corresponding to ISO 8601&nbsp;<wbr>(&nbsp;<wbr>see QDate::weekNumber()&nbsp;<wbr>).</p>
+<p>&nbsp;Corresponding to ISO 8601&nbsp;(&nbsp;see QDate::weekNumber()&nbsp;).</p>
 <dt>&bull;</dt>
 <dd><code>QwtDate::FirstDay</code> </dd>
-<p>&nbsp;<wbr>Number of weeks that have begun since&nbsp;<wbr><code>dateOfWeek0()</code>.</dl>
+<p>&nbsp;Number of weeks that have begun since&nbsp;<code>dateOfWeek0()</code>.</dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>date</i> Date<br/>

@@ -13,8 +13,7 @@ description: "ata_dev_same_device – Determine whether new ID matches configure
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device to compare against</dd></dl>
+<dd>device to compare against</dd></dl>
 <p> <i>new_class</i></p>
 <dl>
 <dd>class of the new device</dd></dl>

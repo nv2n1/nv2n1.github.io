@@ -15,7 +15,7 @@ description: "gnutls_global_init_extra – initializes the global state of gnutl
 <h2>ARGUMENTS</h2>
 <dl>
 <dt> void</dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> This function initializes the global state of gnutls-extra library to defaults. </p>
 <p> Note that <code>gnutls_global_init()</code> has to be called before this function. If this function is not called then the gnutls-extra library will not be usable. </p>
@@ -30,6 +30,5 @@ description: "gnutls_global_init_extra – initializes the global state of gnutl
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>gnutls</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>gnutls</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info gnutls</code></dd></dl>
+<dd> <code>info gnutls</code></dd></dl>
 <p> should give you access to the complete manual. </p>

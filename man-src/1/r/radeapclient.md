@@ -23,21 +23,21 @@ description: "radeapclient – send EAP packets to a RADIUS server, calculate re
 <dd> Use IPv4 (default)</dd>
 <dt>-6</dt>
 <dd> Use IPv6</dd>
-<dt>-c&nbsp;<wbr><i>count</i></dt>
+<dt>-c&nbsp;<i>count</i></dt>
 <dd> Send each packet <i>count</i> times.</dd>
-<dt>-d&nbsp;<wbr><i>raddb</i></dt>
+<dt>-d&nbsp;<i>raddb</i></dt>
 <dd> Set dictionary directory.</dd>
-<dt>-f&nbsp;<wbr><i>file</i></dt>
+<dt>-f&nbsp;<i>file</i></dt>
 <dd> Read packets from <i>file</i>, not stdin.</dd>
-<dt>-r&nbsp;<wbr><i>retries</i></dt>
+<dt>-r&nbsp;<i>retries</i></dt>
 <dd> If timeout, retry sending the packet <i>retries</i> times.</dd>
-<dt>-t&nbsp;<wbr><i>timeout</i></dt>
+<dt>-t&nbsp;<i>timeout</i></dt>
 <dd> Wait <i>timeout</i> seconds before retrying (may be a floating point number).</dd>
 <dt>-h</dt>
 <dd> Print usage help information.</dd>
-<dt>-i&nbsp;<wbr><i>id</i></dt>
+<dt>-i&nbsp;<i>id</i></dt>
 <dd> Set request id to &#8216;<i>id</i>&#8216;. Values may be 0..255</dd>
-<dt>-S&nbsp;<wbr><i>file</i></dt>
+<dt>-S&nbsp;<i>file</i></dt>
 <dd> Read secret from <i>file</i>, not command line.</dd>
 <dt>-q</dt>
 <dd> Quiet, do not print anything out.</dd>
@@ -51,8 +51,7 @@ description: "radeapclient – send EAP packets to a RADIUS server, calculate re
 <h2>EXAMPLE</h2>
 <p> A sample session that queries the remote server with an EAP-MD5 challenge.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 (echo 'User-Name = "bob"';
  echo 'EAP-MD5-Password = "hello"';

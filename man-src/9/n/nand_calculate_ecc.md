@@ -13,8 +13,7 @@ description: "nand_calculate_ecc – [NAND Interface] Calculate 3-byte ECC for 2
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD block structure</dd></dl>
+<dd>MTD block structure</dd></dl>
 <p> <i>buf</i></p>
 <dl>
 <dd>input buffer with raw data</dd></dl>

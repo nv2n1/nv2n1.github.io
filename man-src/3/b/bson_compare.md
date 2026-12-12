@@ -27,8 +27,7 @@ int bson_compare(const bson_t *bson,
 <p> If equal, 0 is returned. </p>
 <p> <code>NOTE</code></p>
 <dl>
-<dt>
-</dt><dd> This function uses _memcmp()_ internally, so the semantics are the same.</dd></dl>
+<dd> This function uses _memcmp()_ internally, so the semantics are the same.</dd></dl>
 <h2>RETURNS</h2>
 <p> less than zero, zero, or greater than zero in <code><a href="/docs/linux/man/3-qsort/">qsort</a>(3)</code> style. </p>
 <h2>COLOPHON</h2>

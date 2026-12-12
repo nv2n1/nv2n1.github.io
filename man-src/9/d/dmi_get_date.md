@@ -10,12 +10,11 @@ description: "dmi_get_date – parse a DMI date"
 <p>dmi_get_date &#8211; parse a DMI date</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool dmi_get_date(int&nbsp;<wbr></code><i>field</i><code>, int&nbsp;<wbr>*&nbsp;<wbr></code><i>yearp</i><code>, int&nbsp;<wbr>*&nbsp;<wbr></code><i>monthp</i><code>, int&nbsp;<wbr>*&nbsp;<wbr></code><i>dayp</i><code>);</code></dt></dl>
+<dt> <code>bool dmi_get_date(int&nbsp;</code><i>field</i><code>, int&nbsp;*&nbsp;</code><i>yearp</i><code>, int&nbsp;*&nbsp;</code><i>monthp</i><code>, int&nbsp;*&nbsp;</code><i>dayp</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>field</i></p>
 <dl>
-<dd>
-</dd><dd>data index (see enum dmi_field)</dd></dl>
+<dd>data index (see enum dmi_field)</dd></dl>
 <p> <i>yearp</i></p>
 <dl>
 <dd>optional out parameter for the year</dd></dl>

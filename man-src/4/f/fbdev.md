@@ -13,7 +13,7 @@ description: "fbdev – video driver for framebuffer device"
 <code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
 <code> Driver &#34;fbdev&#34;</code>
 <code> BusID &#34;pci:</code><i>bus</i><code>:</code><i>dev</i><code>:</code><i>func</i><code>&#34;</code>
-&nbsp;<wbr>&nbsp;...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>fbdev</code> is an Xorg driver for framebuffer devices. This is a non-accelerated driver, the following framebuffer depths are supported: 8, 15, 16, 24. All visual types are supported for depth 8, and TrueColor visual is supported for the other depths. Multi-head configurations are supported.</p>

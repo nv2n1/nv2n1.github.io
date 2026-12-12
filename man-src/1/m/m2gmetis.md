@@ -13,14 +13,12 @@ description: "m2gmetis – Converts a mesh into a graph that is compatible with 
 <p> <code>m2gmetis</code> [<i>options</i>] <i>&lt;meshfile&gt; &lt;graphfile&gt;</i></p>
 <h2>DESCRIPTION</h2>
 <dl>
-<dt>
-</dt><dd> Required parameters</dd>
+<dd> Required parameters</dd>
 <dt>meshfile</dt>
 <dd> Stores the input mesh.</dd>
 <dt>graphfile</dt>
 <dd> The filename of the output graph.</dd>
-<dt>
-</dt><dd> Optional parameters</dd>
+<dd> Optional parameters</dd>
 <dt> <code>-gtype</code>=<i>string</i></dt>
 <dd>Specifies the graph that will be generated. The possible values are:</dd>
 <dt>dual</dt>

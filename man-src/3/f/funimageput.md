@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-funimageput/"
 description: "FunImagePut – put an image to a Funtools file"
 ---
 
-<p> <code>FunImagePut &#8211; put an image to a Funtools file</code></p>
+<p> <code>FunImagePut -- put an image to a Funtools file</code></p>
 <h2>SYNOPSIS</h2>
 <pre><code>
 #include &lt;funtools.h&gt;

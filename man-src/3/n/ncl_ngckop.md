@@ -4,6 +4,7 @@ name: "ncl_ngckop"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ngckop/"
+description: "NGCKOP - a function to check if a specified GKS workstation is open."
 ---
 
 <pre><code>NGCKOP - a function to check if a specified GKS workstation is open.</code></pre>

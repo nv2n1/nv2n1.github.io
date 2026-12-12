@@ -4,6 +4,7 @@ name: "stdexperimentalvector_aligned_tagstdexperimentalvector_aligned"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalvector_aligned_tagstdexperimentalvector_aligned/"
+description: "std::experimental::vector_aligned_tag,std::experimental::vector_aligned - std::experimental::vector_aligned_tag,std::experimental::vector_aligned"
 ---
 
 std::experimental::vector_aligned_tag,std::experimental::vector_aligned - std::experimental::vector_aligned_tag,std::experimental::vector_aligned

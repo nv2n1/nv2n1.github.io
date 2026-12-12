@@ -11,20 +11,20 @@ description: "xfce4-popup-whiskermenu – shows Whisker Menu"
 <p> xfce4-popup-whiskermenu &#8211; shows Whisker Menu</p>
 <h2>SYNOPSIS</h2>
 <p> <code>xfce4-popup-whiskermenu -h</code><br/>
- <code>xfce4-popup-whiskermenu &#8211;help</code><br/>
+ <code>xfce4-popup-whiskermenu --help</code><br/>
  <code>xfce4-popup-whiskermenu -V</code><br/>
- <code>xfce4-popup-whiskermenu &#8211;version</code><br/>
+ <code>xfce4-popup-whiskermenu --version</code><br/>
  <code>xfce4-popup-whiskermenu</code> [ &#8211;<code>p</code> ] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>xfce4-popup-whiskermenu</code> shows Whisker Menu if at least one Whisker Menu applet is present on one of your panels. </p>
 <p> The default behavior is to show Whisker Menu near the applet button. If you have several Whisker Menu applets, only the first one you have set up will pop up. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show help options.</dd>
-<dt><code>-p</code>, <code>&#8211;pointer</code></dt>
+<dt><code>-p</code>, <code>--pointer</code></dt>
 <dd> Popup menu at current mouse position.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print version information and exit. </dd>
 </dl>
 <h2>COPYRIGHT</h2>

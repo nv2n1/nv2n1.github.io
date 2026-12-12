@@ -4,12 +4,13 @@ name: "ncl_c_ftkurvd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftkurvd/"
+description: "c_ftkurvd - calculate interpolated values and derivatives for parametric curves"
 ---
 
 c_ftkurvd - calculate interpolated values and derivatives for parametric curves
 <h2>Function Prototype</h2>int c_ftkurvd (int, float [], float [], int, float [], 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>float&nbsp;<wbr>[], float&nbsp;<wbr>[], float&nbsp;<wbr>[], float&nbsp;<wbr>[],&nbsp;<wbr> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>float&nbsp;<wbr>[], float&nbsp;<wbr>[]);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float&nbsp;[], float&nbsp;[], float&nbsp;[], float&nbsp;[],&nbsp; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float&nbsp;[], float&nbsp;[]);
 <h2>Synopsis</h2>int c_ftkurvd (n, xi, yi, m, t, xo, yo, xd, yd, xdd, ydd);
 <h2>Description</h2><dl COMPACT><dt>n
 </dt><dd>The number of input data points. (n &gt; 1)
@@ -54,15 +55,15 @@ c_ftkurvd - calculate interpolated values and derivatives for parametric curves
  The value of sf1 controls whether to use the values for sl1 and sln, or compute those values internally. Specifically, sf1 
 
  
-&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>0 if sl1 and sln are user-specified.&nbsp;<wbr> 
+&nbsp;&nbsp;=&nbsp;0 if sl1 and sln are user-specified.&nbsp; 
  
-&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>1 if sl1 is user-specified, but sln is&nbsp;<wbr> 
-internally calculated.&nbsp;<wbr> 
+&nbsp;&nbsp;=&nbsp;1 if sl1 is user-specified, but sln is&nbsp; 
+internally calculated.&nbsp; 
  
-&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>2 if sln is user-specified, but sl1 is&nbsp;<wbr> 
-internally calculated.&nbsp;<wbr> 
+&nbsp;&nbsp;=&nbsp;2 if sln is user-specified, but sl1 is&nbsp; 
+internally calculated.&nbsp; 
  
-&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>3 if sl1 and sln are internally calculated.&nbsp;<wbr> 
+&nbsp;&nbsp;=&nbsp;3 if sl1 and sln are internally calculated.&nbsp; 
 
 <h2>Access</h2>To use c_ftkurvd, load the NCAR Graphics library ngmath.
 <h2>See Also</h2>fitgrid_params, c_ftseti, c_ftsetr, c_ftsetc. 

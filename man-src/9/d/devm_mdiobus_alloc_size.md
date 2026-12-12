@@ -13,8 +13,7 @@ description: "devm_mdiobus_alloc_size – Resource-managed mdiobus_alloc_size"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Device to allocate mii_bus for</dd></dl>
+<dd>Device to allocate mii_bus for</dd></dl>
 <p> <i>sizeof_priv</i></p>
 <dl>
 <dd>Space to allocate for private structure.</dd></dl>

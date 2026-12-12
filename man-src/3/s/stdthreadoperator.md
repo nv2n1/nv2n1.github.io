@@ -4,6 +4,7 @@ name: "stdthreadoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdthreadoperator/"
+description: "std::thread::operator= - std::thread::operator="
 ---
 
 std::thread::operator= - std::thread::operator=

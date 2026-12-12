@@ -18,14 +18,12 @@ dblink_error_message(text connname) returns text
 <h2>ARGUMENTS</h2>
 <p> <i>connname</i></p>
 <dl>
-<dt>
-</dt><dd> Name of the connection to use.</dd></dl>
+<dd> Name of the connection to use.</dd></dl>
 <h2>RETURN VALUE</h2>
 <p> Returns last error message, or an empty string if there has been no error in this connection.</p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 SELECT dblink_error_message('dtest1');
 </pre>

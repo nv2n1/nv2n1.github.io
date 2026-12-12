@@ -87,18 +87,12 @@ description: "barcode – a stand alone program to run the barcode library"
 <p> While the default output is Postscript (possibly EPS), and Postscript can be post-processed to almost anything, it is sometimes desirable to create output directly usable by the specific printer at hand. PCL is currently supported as an output format for this reason. Please note that the Y coordinate for PCL goes from top to bottom, while for Postscript it goes from bottom to top. Consistently, while in Postscript you specify the bottom-left corner as origin, for PCL you specify the top-left corner. </p>
 <p> Barcode output for PCL Printers (HP LaserJet and compatibles), was developed using PCL5 Reference manuals from HP. that really refers to these printers:</p>
 <dl>
-<dt>
-</dt><dd> LaserJet III, III P, III D, III Si,</dd>
-<dt>
-</dt><dd> LaserJet 4 family</dd>
-<dt>
-</dt><dd> LaserJet 5 family</dd>
-<dt>
-</dt><dd> LaserJet 6 family</dd>
-<dt>
-</dt><dd> Color LaserJet</dd>
-<dt>
-</dt><dd> DeskJet 1200 and 1600. </dd>
+<dd> LaserJet III, III P, III D, III Si,</dd>
+<dd> LaserJet 4 family</dd>
+<dd> LaserJet 5 family</dd>
+<dd> LaserJet 6 family</dd>
+<dd> Color LaserJet</dd>
+<dd> DeskJet 1200 and 1600. </dd>
 </dl>
 <p> However, barcode printing uses a very small subset of PCL, probably also LaserJet II should print it without problem, but the resulting text may be horrible. </p>
 <p> The only real difference from one printer to another really depends on which font are available in the printer, used in printing the label associated to the bars (if requested). </p>
@@ -109,16 +103,11 @@ description: "barcode – a stand alone program to run the barcode library"
 <p> PJL commands are not used here, as it&#8217;s not very compatible. </p>
 <p> Tested Printers:</p>
 <dl>
-<dt>
-</dt><dd> Hp LaserJet 4050</dd>
-<dt>
-</dt><dd> Hp LaserJet 2100</dd>
-<dt>
-</dt><dd> Epson N-1200 emul PCL</dd>
-<dt>
-</dt><dd> Toshiba DP2570 (copier) + PCL option</dd>
-<dt>
-</dt><dd> Epson EPL-7100 emul. HP LaserJet II: bars print fine but text is bad. </dd>
+<dd> Hp LaserJet 4050</dd>
+<dd> Hp LaserJet 2100</dd>
+<dd> Epson N-1200 emul PCL</dd>
+<dd> Toshiba DP2570 (copier) + PCL option</dd>
+<dd> Epson EPL-7100 emul. HP LaserJet II: bars print fine but text is bad. </dd>
 </dl>
 <h2>BUGS</h2>
 <p> The current management of borders/margins is far from optimal. The &#8220;default&#8221; margin applied by the library interferes with the external representation, but I feel it is mandatory to avoid creating barcode output with no surrounding white space (the problem is especially relevant for EPS output). </p>

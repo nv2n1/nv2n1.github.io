@@ -10,12 +10,12 @@ description: "addr2line – convert addresses into file names and line numbers."
 
 <p> addr2line &#8211; convert addresses into file names and line numbers.</p>
 <h2>SYNOPSIS</h2>
-<p> addr2line [<code>-b</code> <i>bfdname</i>|<code>&#8211;target=</code><i>bfdname</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-C</code>|<code>&#8211;demangle</code>[=<i>style</i>]]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-e</code>&nbsp;<wbr><i>filename</i>|<code>&#8211;exe=</code><i>filename</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-f</code>|<code>&#8211;functions</code>]&nbsp;<wbr>[<code>-s</code>|<code>&#8211;basename</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-H</code>|<code>&#8211;help</code>]&nbsp;<wbr>[<code>-V</code>|<code>&#8211;version</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[addr addr &#8230;]</p>
+<p> addr2line [<code>-b</code> <i>bfdname</i>|<code>--target=</code><i>bfdname</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[<code>-C</code>|<code>--demangle</code>[=<i>style</i>]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[<code>-e</code>&nbsp;<i>filename</i>|<code>--exe=</code><i>filename</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[<code>-f</code>|<code>--functions</code>]&nbsp;[<code>-s</code>|<code>--basename</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[<code>-H</code>|<code>--help</code>]&nbsp;[<code>-V</code>|<code>--version</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[addr addr &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>addr2line</code> translates program addresses into file names and line numbers. Given an address and an executable, it uses the debugging information in the executable to figure out which file name and line number are associated with a given address. </p>
 <p> The executable to use is specified with the <code>-e</code> option. The default is the file <i>a.out</i>. </p>
@@ -28,24 +28,19 @@ description: "addr2line – convert addresses into file names and line numbers."
 <p> The long and short forms of options, shown here as alternatives, are equivalent.</p>
 <dl>
 <dt><code>-b</code> <i>bfdname</i></dt>
-<dd>
-</dd><dt><code>&#8211;target=</code><i>bfdname</i></dt>
+<dt><code>--target=</code><i>bfdname</i></dt>
 <dd> Specify that the object-code format for the object files is <i>bfdname</i>.</dd>
 <dt><code>-C</code></dt>
-<dd>
-</dd><dt><code>&#8211;demangle[=</code><i>style</i><code>]</code></dt>
+<dt><code>--demangle[=</code><i>style</i><code>]</code></dt>
 <dd> Decode (<i>demangle</i>) low-level symbol names into user-level names. Besides removing any initial underscore prepended by the system, this makes C++ function names readable. Different compilers have different mangling styles. The optional demangling style argument can be used to choose an appropriate demangling style for your compiler.</dd>
 <dt><code>-e</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>&#8211;exe=</code><i>filename</i></dt>
+<dt><code>--exe=</code><i>filename</i></dt>
 <dd> Specify the name of the executable for which addresses should be translated. The default file is <i>a.out</i>.</dd>
 <dt><code>-f</code></dt>
-<dd>
-</dd><dt><code>&#8211;functions</code></dt>
+<dt><code>--functions</code></dt>
 <dd> Display function names as well as file and line number information.</dd>
 <dt><code>-s</code></dt>
-<dd>
-</dd><dt><code>&#8211;basenames</code></dt>
+<dt><code>--basenames</code></dt>
 <dd> Display only the base of each file name.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> Info entries for <i>binutils</i>.</p>

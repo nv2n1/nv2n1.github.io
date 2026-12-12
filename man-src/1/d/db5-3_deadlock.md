@@ -18,8 +18,7 @@ description: "db5.3_deadlock – Detect and abort deadlocks"
 <dt><code>-a</code></dt>
 <dd>When a deadlock is detected, abort the locker:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>m</dt>
 <dd>with the most locks</dd>
 <dt>n</dt>
@@ -35,8 +34,7 @@ description: "db5.3_deadlock – Detect and abort deadlocks"
 </dl>
 <dd>When lock or transaction timeouts have been specified:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>e</dt>
 <dd>abort any lock request that has timed out</dd></dl>
 </dl>

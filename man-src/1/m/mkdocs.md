@@ -15,7 +15,7 @@ description: "mkdocs – Create HTML documentation from markdown sources"
 <p> MkDocs is a fast and simple way to create a website from source files written in Markdown, and configured with a YAML configuration file, the documentation can be hosted anywhere, even in free hosting services like Read the Docs and GitHub Pages.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display help and exit</dd>
 <dt><code>new</code></dt>
 <dd> <code>&lt;name&gt;</code> create a new project with under the <i>&lt;name&gt;</i> directory</dd>

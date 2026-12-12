@@ -32,7 +32,7 @@ Generate a Project Buildsystem
 <dd> The top-level directory in which buildsystem files and build output artifacts (e.g. executables and libraries) are to be stored. CMake will write a <code>CMakeCache.txt</code> file to identify the directory as a build tree and store persistent information such as buildsystem configuration options. </dd>
 <p> To maintain a pristine source tree, perform an <i>out-of-source</i> build by using a separate dedicated build tree. An <i>in-source</i> build in which the build tree is placed in the same directory as the source tree is also supported, but discouraged.</p>
 <dt><code>Generator</code></dt>
-<dd> This chooses the kind of buildsystem to generate. See the <code><a href="/docs/linux/man/7-cmake-generators/">cmake-generators</a>(7)</code> manual for documentation of all generators. Run <code>cmake &#8211;help</code> to see a list of generators available locally. Optionally use the <code>-G</code> option below to specify a generator, or simply accept the default CMake chooses for the current platform. </dd>
+<dd> This chooses the kind of buildsystem to generate. See the <code><a href="/docs/linux/man/7-cmake-generators/">cmake-generators</a>(7)</code> manual for documentation of all generators. Run <code>cmake --help</code> to see a list of generators available locally. Optionally use the <code>-G</code> option below to specify a generator, or simply accept the default CMake chooses for the current platform. </dd>
 <p> When using one of the Command-Line Build Tool Generators CMake expects that the environment needed by the compiler toolchain is already configured in the shell. When using one of the IDE Build Tool Generators, no particular environment is needed.</dl>
 <h2>GENERATE A PROJECT BUILDSYSTEM</h2>
 <p> Run CMake with one of the following command signatures to specify the source and build trees and generate a buildsystem:</p>
@@ -91,9 +91,9 @@ $ make install
 <dt><code>-A &lt;platform-name&gt;</code></dt>
 <dd> Specify platform name if supported by generator. </dd>
 <p> Some CMake generators support a platform name to be given to the native build system to choose a compiler or SDK. See the <code>CMAKE_GENERATOR_PLATFORM</code> variable for details.</p>
-<dt><code>&#8211;toolchain &lt;path-to-file&gt;</code></dt>
+<dt><code>--toolchain &lt;path-to-file&gt;</code></dt>
 <dd> Specify the cross compiling toolchain file, equivalent to setting <code>CMAKE_TOOLCHAIN_FILE</code> variable.</dd>
-<dt><code>&#8211;install-prefix &lt;directory&gt;</code></dt>
+<dt><code>--install-prefix &lt;directory&gt;</code></dt>
 <dd> Specify the installation directory, used by the <code>CMAKE_INSTALL_PREFIX</code> variable. Must be an absolute path.</dd>
 <dt><code>-Wno-dev</code></dt>
 <dd> Suppress developer warnings. </dd>
@@ -125,36 +125,36 @@ $ make install
 <dt><code>-N</code></dt>
 <dd> View mode only. </dd>
 <p> Only load the cache. Do not actually run configure and generate steps.</p>
-<dt><code>&#8211;graphviz=[file]</code></dt>
+<dt><code>--graphviz=[file]</code></dt>
 <dd> Generate graphviz of dependencies, see <code>CMakeGraphVizOptions</code> for more. </dd>
 <p> Generate a graphviz input file that will contain all the library and executable dependencies in the project. See the documentation for <code>CMakeGraphVizOptions</code> for more details.</p>
-<dt><code>&#8211;system-information [file]</code></dt>
+<dt><code>--system-information [file]</code></dt>
 <dd> Dump information about this system. </dd>
 <p> Dump a wide range of information about the current system. If run from the top of a binary tree for a CMake project it will dump additional information such as the cache, log files etc.</p>
-<dt><code>&#8211;log-level=&lt;ERROR|WARNING|NOTICE|STATUS|VERBOSE|DEBUG|TRACE&gt;</code></dt>
+<dt><code>--log-level=&lt;ERROR|WARNING|NOTICE|STATUS|VERBOSE|DEBUG|TRACE&gt;</code></dt>
 <dd> Set the log level. </dd>
 <p> The <code>message()</code> command will only output messages of the specified log level or higher. The default log level is <code>STATUS</code>. </p>
 <p> To make a log level persist between CMake runs, set <code>CMAKE_MESSAGE_LOG_LEVEL</code> as a cache variable instead. If both the command line option and the variable are given, the command line option takes precedence. </p>
-<p> For backward compatibility reasons, <code>&#8211;loglevel</code> is also accepted as a synonym for this option.</p>
-<dt><code>&#8211;log-context</code></dt>
+<p> For backward compatibility reasons, <code>--loglevel</code> is also accepted as a synonym for this option.</p>
+<dt><code>--log-context</code></dt>
 <dd> Enable the <code>message()</code> command outputting context attached to each message. </dd>
 <p> This option turns on showing context for the current CMake run only. To make showing the context persistent for all subsequent CMake runs, set <code>CMAKE_MESSAGE_CONTEXT_SHOW</code> as a cache variable instead. When this command line option is given, <code>CMAKE_MESSAGE_CONTEXT_SHOW</code> is ignored.</p>
-<dt><code>&#8211;debug-trycompile</code></dt>
+<dt><code>--debug-trycompile</code></dt>
 <dd> Do not delete the <code>try_compile()</code> build tree. Only useful on one <code>try_compile()</code> at a time. </dd>
 <p> Do not delete the files and directories created for <code>try_compile()</code> calls. This is useful in debugging failed try_compiles. It may however change the results of the try-compiles as old junk from a previous try-compile may cause a different test to either pass or fail incorrectly. This option is best used for one try-compile at a time, and only when debugging.</p>
-<dt><code>&#8211;debug-output</code></dt>
+<dt><code>--debug-output</code></dt>
 <dd> Put cmake in a debug mode. </dd>
 <p> Print extra information during the cmake run like stack traces with <code>message(SEND_ERROR)</code> calls.</p>
-<dt><code>&#8211;debug-find</code></dt>
+<dt><code>--debug-find</code></dt>
 <dd> Put cmake find commands in a debug mode. </dd>
 <p> Print extra find call information during the cmake run to standard error. Output is designed for human consumption and not for parsing. See also the <code>CMAKE_FIND_DEBUG_MODE</code> variable for debugging a more local part of the project.</p>
-<dt><code>&#8211;trace</code></dt>
+<dt><code>--trace</code></dt>
 <dd> Put cmake in trace mode. </dd>
 <p> Print a trace of all calls made and from where.</p>
-<dt><code>&#8211;trace-expand</code></dt>
+<dt><code>--trace-expand</code></dt>
 <dd> Put cmake in trace mode. </dd>
-<p> Like <code>&#8211;trace</code>, but with variables expanded.</p>
-<dt><code>&#8211;trace-format=&lt;format&gt;</code></dt>
+<p> Like <code>--trace</code>, but with variables expanded.</p>
+<dt><code>--trace-format=&lt;format&gt;</code></dt>
 <dd> Put cmake in trace mode and sets the trace output format. </dd>
 <p> <code>&lt;format&gt;</code> can be one of the following values.</p>
 <dt><code>human</code></dt>
@@ -198,62 +198,62 @@ $ make install
 <p> The members are:</p>
 <dt><code>version</code></dt>
 <dd> Indicates the version of the JSON format. The version has a major and minor components following semantic version conventions.</dd>
-<dt><code>&#8211;trace-source=&lt;file&gt;</code></dt>
+<dt><code>--trace-source=&lt;file&gt;</code></dt>
 <dd> Put cmake in trace mode, but output only lines of a specified file. </dd>
 <p> Multiple options are allowed.</p>
-<dt><code>&#8211;trace-redirect=&lt;file&gt;</code></dt>
+<dt><code>--trace-redirect=&lt;file&gt;</code></dt>
 <dd> Put cmake in trace mode and redirect trace output to a file instead of stderr.</dd>
-<dt><code>&#8211;warn-uninitialized</code></dt>
+<dt><code>--warn-uninitialized</code></dt>
 <dd> Warn about uninitialized values. </dd>
 <p> Print a warning when an uninitialized variable is used.</p>
-<dt><code>&#8211;warn-unused-vars</code></dt>
+<dt><code>--warn-unused-vars</code></dt>
 <dd> Does nothing. In CMake versions 3.2 and below this enabled warnings about unused variables. In CMake versions 3.3 through 3.18 the option was broken. In CMake 3.19 and above the option has been removed.</dd>
-<dt><code>&#8211;no-warn-unused-cli</code></dt>
+<dt><code>--no-warn-unused-cli</code></dt>
 <dd> Don&#8217;t warn about command line options. </dd>
 <p> Don&#8217;t find variables that are declared on the command line, but not used.</p>
-<dt><code>&#8211;check-system-vars</code></dt>
+<dt><code>--check-system-vars</code></dt>
 <dd> Find problems with variable usage in system files. </dd>
 <p> Normally, unused and uninitialized variables are searched for only in <code>CMAKE_SOURCE_DIR</code> and <code>CMAKE_BINARY_DIR</code>. This flag tells CMake to warn about other files as well.</p>
-<dt><code>&#8211;profiling-output=&lt;path&gt;</code></dt>
-<dd> Used in conjunction with <code>&#8211;profiling-format</code> to output to a given path.</dd>
-<dt><code>&#8211;profiling-format=&lt;file&gt;</code></dt>
+<dt><code>--profiling-output=&lt;path&gt;</code></dt>
+<dd> Used in conjunction with <code>--profiling-format</code> to output to a given path.</dd>
+<dt><code>--profiling-format=&lt;file&gt;</code></dt>
 <dd> Enable the output of profiling data of CMake script in the given format. </dd>
 <p> This can aid performance analysis of CMake scripts executed. Third party applications should be used to process the output into human readable format. </p>
 <p> Currently supported values are: <code>google-trace</code> Outputs in Google Trace Format, which can be parsed by the <i>about:tracing</i> tab of Google Chrome or using a plugin for a tool like Trace Compass.</p>
-<dt><code>&#8211;preset &lt;preset&gt;</code>, <code>&#8211;preset=&lt;preset&gt;</code></dt>
+<dt><code>--preset &lt;preset&gt;</code>, <code>--preset=&lt;preset&gt;</code></dt>
 <dd> Reads a <code>preset</code> from <code>&lt;path-to-source&gt;/CMakePresets.json</code> and <code>&lt;path-to-source&gt;/CMakeUserPresets.json</code>. The preset may specify the generator and the build directory, and a list of variables and other arguments to pass to CMake. The current working directory must contain CMake preset files. The <code>CMake GUI</code> can also recognize <code>CMakePresets.json</code> and <code>CMakeUserPresets.json</code> files. For full details on these files, see <code><a href="/docs/linux/man/7-cmake-presets/">cmake-presets</a>(7)</code>. </dd>
 <p> The presets are read before all other command line options. The options specified by the preset (variables, generator, etc.) can all be overridden by manually specifying them on the command line. For example, if the preset sets a variable called <code>MYVAR</code> to <code>1</code>, but the user sets it to <code>2</code> with a <code>-D</code> argument, the value <code>2</code> is preferred.</p>
-<dt><code>&#8211;list-presets, &#8211;list-presets=&lt;[configure | build | test | all]&gt;</code></dt>
+<dt><code>--list-presets, --list-presets=&lt;[configure | build | test | all]&gt;</code></dt>
 <dd> Lists the available presets. If no option is specified only configure presets will be listed. The current working directory must contain CMake preset files.</dd></dl>
 <h2>BUILD A PROJECT</h2>
 <p> CMake provides a command-line signature to build an already-generated project binary tree: </p>
 <p>cmake&#8211; build&lt;dir&gt;[&lt;options&gt;][&#8211;&lt;build &#8211; tool &#8211; options&gt;] cmake&#8211; build&#8211; preset&lt;preset&gt;[&lt;options&gt;][&#8211;&lt;build &#8211; tool &#8211; options&gt;]</p>
 <p> This abstracts a native build tool&#8217;s command-line interface with the following options:</p>
 <dl>
-<dt><code>&#8211;build &lt;dir&gt;</code></dt>
+<dt><code>--build &lt;dir&gt;</code></dt>
 <dd> Project binary directory to be built. This is required (unless a preset is specified) and must be first.</dd>
-<dt><code>&#8211;preset &lt;preset&gt;</code>, <code>&#8211;preset=&lt;preset&gt;</code></dt>
+<dt><code>--preset &lt;preset&gt;</code>, <code>--preset=&lt;preset&gt;</code></dt>
 <dd> Use a build preset to specify build options. The project binary directory is inferred from the <code>configurePreset</code> key. The current working directory must contain CMake preset files. See <code>preset</code> for more details.</dd>
-<dt><code>&#8211;list-presets</code></dt>
+<dt><code>--list-presets</code></dt>
 <dd> Lists the available build presets. The current working directory must contain CMake preset files.</dd>
-<dt><code>&#8211;parallel [&lt;jobs&gt;], -j [&lt;jobs&gt;]</code></dt>
+<dt><code>--parallel [&lt;jobs&gt;], -j [&lt;jobs&gt;]</code></dt>
 <dd> The maximum number of concurrent processes to use when building. If <code>&lt;jobs&gt;</code> is omitted the native build tool&#8217;s default number is used. </dd>
 <p> The <code>CMAKE_BUILD_PARALLEL_LEVEL</code> environment variable, if set, specifies a default parallel level when this option is not given. </p>
 <p> Some native build tools always build in parallel. The use of <code>&lt;jobs&gt;</code> value of <code>1</code> can be used to limit to a single job.</p>
-<dt><code>&#8211;target &lt;tgt&gt;&#8230;, -t &lt;tgt&gt;&#8230;</code></dt>
+<dt><code>--target &lt;tgt&gt;&#8230;, -t &lt;tgt&gt;&#8230;</code></dt>
 <dd> Build <code>&lt;tgt&gt;</code> instead of the default target. Multiple targets may be given, separated by spaces.</dd>
-<dt><code>&#8211;config &lt;cfg&gt;</code></dt>
+<dt><code>--config &lt;cfg&gt;</code></dt>
 <dd> For multi-configuration tools, choose configuration <code>&lt;cfg&gt;</code>.</dd>
-<dt><code>&#8211;clean-first</code></dt>
-<dd> Build target <code>clean</code> first, then build. (To clean only, use <code>&#8211;target clean</code>.)</dd>
-<dt><code>&#8211;use-stderr</code></dt>
+<dt><code>--clean-first</code></dt>
+<dd> Build target <code>clean</code> first, then build. (To clean only, use <code>--target clean</code>.)</dd>
+<dt><code>--use-stderr</code></dt>
 <dd> Ignored. Behavior is default in CMake &gt;= 3.0.</dd>
-<dt><code>&#8211;verbose, -v</code></dt>
+<dt><code>--verbose, -v</code></dt>
 <dd> Enable verbose output &#8211; if supported &#8211; including the build commands to be executed. </dd>
 <p> This option can be omitted if <code>VERBOSE</code> environment variable or <code>CMAKE_VERBOSE_MAKEFILE</code> cached variable is set.</p>
 <dt><code>&#8212;</code></dt>
 <dd> Pass remaining options to the native tool. </dd>
-<p> Run <code>cmake &#8211;build</code> with no options for quick help.</dl>
+<p> Run <code>cmake --build</code> with no options for quick help.</dl>
 <h2>INSTALL A PROJECT</h2>
 <p> CMake provides a command-line signature to install an already-generated project binary tree: </p>
 <pre>
@@ -261,22 +261,22 @@ cmake --install &lt;dir&gt; [&lt;options&gt;]
 </pre>
 <p> This may be used after building a project to run installation without using the generated build system or the native build tool. The options are:</p>
 <dl>
-<dt><code>&#8211;install &lt;dir&gt;</code></dt>
+<dt><code>--install &lt;dir&gt;</code></dt>
 <dd> Project binary directory to install. This is required and must be first.</dd>
-<dt><code>&#8211;config &lt;cfg&gt;</code></dt>
+<dt><code>--config &lt;cfg&gt;</code></dt>
 <dd> For multi-configuration generators, choose configuration <code>&lt;cfg&gt;</code>.</dd>
-<dt><code>&#8211;component &lt;comp&gt;</code></dt>
+<dt><code>--component &lt;comp&gt;</code></dt>
 <dd> Component-based install. Only install component <code>&lt;comp&gt;</code>.</dd>
-<dt><code>&#8211;default-directory-permissions &lt;permissions&gt;</code></dt>
+<dt><code>--default-directory-permissions &lt;permissions&gt;</code></dt>
 <dd> Default directory install permissions. Permissions in format <code>&lt;u=rwx,g=rx,o=rx&gt;</code>.</dd>
-<dt><code>&#8211;prefix &lt;prefix&gt;</code></dt>
+<dt><code>--prefix &lt;prefix&gt;</code></dt>
 <dd> Override the installation prefix, <code>CMAKE_INSTALL_PREFIX</code>.</dd>
-<dt><code>&#8211;strip</code></dt>
+<dt><code>--strip</code></dt>
 <dd> Strip before installing.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Enable verbose output. </dd>
 <p> This option can be omitted if <code>VERBOSE</code> environment variable is set. </p>
-<p> Run <code>cmake &#8211;install</code> with no options for quick help.</dl>
+<p> Run <code>cmake --install</code> with no options for quick help.</dl>
 <h2>OPEN A PROJECT</h2>
 <pre>
 cmake --open &lt;dir&gt;
@@ -300,7 +300,7 @@ cmake -E &lt;command&gt; [&lt;options&gt;]
 <dt><code>version</code></dt>
 <dd> A JSON object with version information. Keys are:</dd>
 <dt><code>string</code></dt>
-<dd> The full version string as displayed by cmake <code>&#8211;version</code>.</dd>
+<dd> The full version string as displayed by cmake <code>--version</code>.</dd>
 <dt><code>major</code></dt>
 <dd> The major version number in integer form.</dd>
 <dt><code>minor</code></dt>
@@ -338,8 +338,8 @@ cmake -E &lt;command&gt; [&lt;options&gt;]
 <dd> Concatenate files and print on the standard output.</dd>
 <dt><code>chdir &lt;dir&gt; &lt;cmd&gt; [&lt;arg&gt;&#8230;]</code></dt>
 <dd> Change the current working directory and run a command.</dd>
-<dt><code>compare_files [&#8211;ignore-eol] &lt;file1&gt; &lt;file2&gt;</code></dt>
-<dd> Check if <code>&lt;file1&gt;</code> is same as <code>&lt;file2&gt;</code>. If files are the same, then returns <code>0</code>, if not it returns <code>1</code>. In case of invalid arguments, it returns 2. The <code>&#8211;ignore-eol</code> option implies line-wise comparison and ignores LF/CRLF differences.</dd>
+<dt><code>compare_files [--ignore-eol] &lt;file1&gt; &lt;file2&gt;</code></dt>
+<dd> Check if <code>&lt;file1&gt;</code> is same as <code>&lt;file2&gt;</code>. If files are the same, then returns <code>0</code>, if not it returns <code>1</code>. In case of invalid arguments, it returns 2. The <code>--ignore-eol</code> option implies line-wise comparison and ignores LF/CRLF differences.</dd>
 <dt><code>copy &lt;file&gt;&#8230; &lt;destination&gt;</code></dt>
 <dd> Copy files to <code>&lt;destination&gt;</code> (either file or directory). If multiple files are specified, the <code>&lt;destination&gt;</code> must be directory and it must exist. Wildcards are not supported. <code>copy</code> does follow symlinks. That means it does not copy symlinks, but the files or directories it point to.</dd>
 <dt><code>copy_directory &lt;dir&gt;&#8230; &lt;destination&gt;</code></dt>
@@ -356,7 +356,7 @@ cmake -E &lt;command&gt; [&lt;options&gt;]
 <dd> Displays arguments as text.</dd>
 <dt><code>echo_append [&lt;string&gt;&#8230;]</code></dt>
 <dd> Displays arguments as text but no new line.</dd>
-<dt><code>env [&#8211;unset=NAME]&#8230; [NAME=VALUE]&#8230; COMMAND [ARG]&#8230;</code></dt>
+<dt><code>env [--unset=NAME]&#8230; [NAME=VALUE]&#8230; COMMAND [ARG]&#8230;</code></dt>
 <dd> Run command in a modified environment.</dd>
 <dt><code>environment</code></dt>
 <dd> Display the current environment variables.</dd>
@@ -415,7 +415,7 @@ acc049fedc091a22f5f2ce39a43b9057fd93c910e9afd76a6411a28a8f2b8a12c73d7129e292f94f
 <dd> Launch <code><a href="/docs/linux/man/7-cmake-server/">cmake-server</a>(7)</code> mode.</dd>
 <dt><code>sleep &lt;number&gt;&#8230;</code></dt>
 <dd> Sleep for given number of seconds.</dd>
-<dt><code>tar [cxt][vf][zjJ] file.tar [&lt;options&gt;] [&#8211;] [&lt;pathname&gt;&#8230;]</code></dt>
+<dt><code>tar [cxt][vf][zjJ] file.tar [&lt;options&gt;] [--] [&lt;pathname&gt;&#8230;]</code></dt>
 <dd> Create or extract a tar or zip archive. Options are:</dd>
 <dt><code>c</code></dt>
 <dd> Create a new archive containing the specified files. If used, the <code>&lt;pathname&gt;&#8230;</code> argument is mandatory.</dd>
@@ -431,16 +431,16 @@ acc049fedc091a22f5f2ce39a43b9057fd93c910e9afd76a6411a28a8f2b8a12c73d7129e292f94f
 <dd> Compress the resulting archive with bzip2.</dd>
 <dt><code>J</code></dt>
 <dd> Compress the resulting archive with XZ.</dd>
-<dt><code>&#8211;zstd</code></dt>
+<dt><code>--zstd</code></dt>
 <dd> Compress the resulting archive with Zstandard.</dd>
-<dt><code>&#8211;files-from=&lt;file&gt;</code></dt>
-<dd> Read file names from the given file, one per line. Blank lines are ignored. Lines may not start in <code>&#8211;</code> except for <code>&#8211;add-file=&lt;name&gt;</code> to add files whose names start in <code>&#8211;</code>.</dd>
-<dt><code>&#8211;format=&lt;format&gt;</code></dt>
+<dt><code>--files-from=&lt;file&gt;</code></dt>
+<dd> Read file names from the given file, one per line. Blank lines are ignored. Lines may not start in <code>--</code> except for <code>--add-file=&lt;name&gt;</code> to add files whose names start in <code>--</code>.</dd>
+<dt><code>--format=&lt;format&gt;</code></dt>
 <dd> Specify the format of the archive to be created. Supported formats are: <code>7zip</code>, <code>gnutar</code>, <code>pax</code>, <code>paxr</code> (restricted pax, default), and <code>zip</code>.</dd>
-<dt><code>&#8211;mtime=&lt;date&gt;</code></dt>
+<dt><code>--mtime=&lt;date&gt;</code></dt>
 <dd> Specify modification time recorded in tarball entries.</dd>
 <dt><code>&#8212;</code></dt>
-<dd> Stop interpreting options and treat all remaining arguments as file names, even if they start with <code>&#8211;</code>.</dd>
+<dd> Stop interpreting options and treat all remaining arguments as file names, even if they start with <code>--</code>.</dd>
 <dt><code>time &lt;command&gt; [&lt;args&gt;&#8230;]</code></dt>
 <dd> Run command and display elapsed time.</dd>
 <dt><code>touch &lt;file&gt;&#8230;</code></dt>
@@ -474,64 +474,64 @@ cmake --help[-&lt;topic&gt;]
 </pre>
 <p> with one of the following options:</p>
 <dl>
-<dt><code>&#8211;help,-help,-usage,-h,-H,/?</code></dt>
+<dt><code>--help,-help,-usage,-h,-H,/?</code></dt>
 <dd> Print usage information and exit. </dd>
 <p> Usage describes the basic command line interface and its options.</p>
-<dt><code>&#8211;version,-version,/V [&lt;f&gt;]</code></dt>
+<dt><code>--version,-version,/V [&lt;f&gt;]</code></dt>
 <dd> Show program name/version banner and exit. </dd>
 <p> If a file is specified, the version is written into it. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-full [&lt;f&gt;]</code></dt>
+<dt><code>--help-full [&lt;f&gt;]</code></dt>
 <dd> Print all help manuals and exit. </dd>
 <p> All manuals are printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-manual &lt;man&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-manual &lt;man&gt; [&lt;f&gt;]</code></dt>
 <dd> Print one help manual and exit. </dd>
 <p> The specified manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-manual-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-manual-list [&lt;f&gt;]</code></dt>
 <dd> List help manuals available and exit. </dd>
-<p> The list contains all manuals for which help may be obtained by using the <code>&#8211;help-manual</code> option followed by a manual name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-command &lt;cmd&gt; [&lt;f&gt;]</code></dt>
+<p> The list contains all manuals for which help may be obtained by using the <code>--help-manual</code> option followed by a manual name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-command &lt;cmd&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one command and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-commands/">cmake-commands</a>(7)</code> manual entry for <code>&lt;cmd&gt;</code> is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-command-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-command-list [&lt;f&gt;]</code></dt>
 <dd> List commands with help available and exit. </dd>
-<p> The list contains all commands for which help may be obtained by using the <code>&#8211;help-command</code> option followed by a command name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-commands [&lt;f&gt;]</code></dt>
+<p> The list contains all commands for which help may be obtained by using the <code>--help-command</code> option followed by a command name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-commands [&lt;f&gt;]</code></dt>
 <dd> Print cmake-commands manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-commands/">cmake-commands</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-module &lt;mod&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-module &lt;mod&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one module and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-modules/">cmake-modules</a>(7)</code> manual entry for <code>&lt;mod&gt;</code> is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-module-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-module-list [&lt;f&gt;]</code></dt>
 <dd> List modules with help available and exit. </dd>
-<p> The list contains all modules for which help may be obtained by using the <code>&#8211;help-module</code> option followed by a module name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-modules [&lt;f&gt;]</code></dt>
+<p> The list contains all modules for which help may be obtained by using the <code>--help-module</code> option followed by a module name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-modules [&lt;f&gt;]</code></dt>
 <dd> Print cmake-modules manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-modules/">cmake-modules</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-policy &lt;cmp&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-policy &lt;cmp&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one policy and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-policies/">cmake-policies</a>(7)</code> manual entry for <code>&lt;cmp&gt;</code> is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-policy-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-policy-list [&lt;f&gt;]</code></dt>
 <dd> List policies with help available and exit. </dd>
-<p> The list contains all policies for which help may be obtained by using the <code>&#8211;help-policy</code> option followed by a policy name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-policies [&lt;f&gt;]</code></dt>
+<p> The list contains all policies for which help may be obtained by using the <code>--help-policy</code> option followed by a policy name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-policies [&lt;f&gt;]</code></dt>
 <dd> Print cmake-policies manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-policies/">cmake-policies</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-property &lt;prop&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-property &lt;prop&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one property and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-properties/">cmake-properties</a>(7)</code> manual entries for <code>&lt;prop&gt;</code> are printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-property-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-property-list [&lt;f&gt;]</code></dt>
 <dd> List properties with help available and exit. </dd>
-<p> The list contains all properties for which help may be obtained by using the <code>&#8211;help-property</code> option followed by a property name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-properties [&lt;f&gt;]</code></dt>
+<p> The list contains all properties for which help may be obtained by using the <code>--help-property</code> option followed by a property name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-properties [&lt;f&gt;]</code></dt>
 <dd> Print cmake-properties manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-properties/">cmake-properties</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-variable &lt;var&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-variable &lt;var&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one variable and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-variables/">cmake-variables</a>(7)</code> manual entry for <code>&lt;var&gt;</code> is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-variable-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-variable-list [&lt;f&gt;]</code></dt>
 <dd> List variables with help available and exit. </dd>
-<p> The list contains all variables for which help may be obtained by using the <code>&#8211;help-variable</code> option followed by a variable name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-variables [&lt;f&gt;]</code></dt>
+<p> The list contains all variables for which help may be obtained by using the <code>--help-variable</code> option followed by a variable name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-variables [&lt;f&gt;]</code></dt>
 <dd> Print cmake-variables manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-variables/">cmake-variables</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given. </p>
 <p> To view the presets available for a project, use </p>

@@ -4,6 +4,7 @@ name: "zulusafe"
 section: "1"
 letter: "z"
 url: "/docs/linux/man/1-zulusafe/"
+description: "zuluSafe - command line tool that manages encrypted and unencrypted volumes"
 ---
 
 zuluSafe - command line tool that manages encrypted and unencrypted volumes

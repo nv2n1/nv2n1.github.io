@@ -4,6 +4,7 @@ name: "free_dma"
 section: "9"
 letter: "f"
 url: "/docs/linux/man/9-free_dma/"
+description: "free_dma - free a reserved system DMA channel"
 ---
 
 free_dma - free a reserved system DMA channel
@@ -15,7 +16,7 @@ free_dma - free a reserved system DMA channel
 <h2>Arguments</h2>
 
 <i>dmanr</i>
-<dl><dd></dd><dd>DMA channel number</dd></dl>
+<dl><dd>DMA channel number</dd></dl>
 
 <h2>Copyright</h2>
 

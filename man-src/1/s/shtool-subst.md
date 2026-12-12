@@ -11,31 +11,31 @@ description: "shtool subst – GNU shtool"
 <p> shtool subst &#8211; GNU shtool </p>
 <p><a href="/docs/linux/man/1-sed/">sed</a>(1) substitution operations</p>
 <h2>SYNOPSIS</h2>
-<p> <code>shtool subst</code> [<code>-v</code>|<code>&#8211;verbose</code>] [<code>-t</code>|<code>&#8211;trace</code>] [<code>-n</code>|<code>&#8211;nop</code>] [<code>-w</code>|<code>&#8211;warning</code>] [<code>-q</code>|<code>&#8211;quiet</code>] [<code>-s</code>|<code>&#8211;stealth</code>] [<code>-i</code>|<code>&#8211;interactive</code>] [<code>-b</code>|<code>&#8211;backup</code> <i>ext</i>] [<code>-e</code>|<code>&#8211;exec</code> <i>cmd</i>] [<code>-f</code>|<code>&#8211;file</code> <i>cmd-file</i>] [<i>file</i>] [<i>file</i> &#8230;]</p>
+<p> <code>shtool subst</code> [<code>-v</code>|<code>--verbose</code>] [<code>-t</code>|<code>--trace</code>] [<code>-n</code>|<code>--nop</code>] [<code>-w</code>|<code>--warning</code>] [<code>-q</code>|<code>--quiet</code>] [<code>-s</code>|<code>--stealth</code>] [<code>-i</code>|<code>--interactive</code>] [<code>-b</code>|<code>--backup</code> <i>ext</i>] [<code>-e</code>|<code>--exec</code> <i>cmd</i>] [<code>-f</code>|<code>--file</code> <i>cmd-file</i>] [<i>file</i>] [<i>file</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> This command applies one or more <i><a href="/docs/linux/man/1-sed/">sed</a></i>(1) substitution operations to <i>stdin</i> or any number of files.</p>
 <h2>OPTIONS</h2>
 <p> The following command line options are available.</p>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Display some processing information.</dd>
-<dt><code>-t</code>, <code>&#8211;trace</code></dt>
+<dt><code>-t</code>, <code>--trace</code></dt>
 <dd> Enable the output of the essential shell commands which are executed.</dd>
-<dt><code>-n</code>, <code>&#8211;nop</code></dt>
+<dt><code>-n</code>, <code>--nop</code></dt>
 <dd> No operation mode. Actual execution of the essential shell commands which would be executed is suppressed.</dd>
-<dt><code>-w</code>, <code>&#8211;warning</code></dt>
+<dt><code>-w</code>, <code>--warning</code></dt>
 <dd> Show warning on substitution operation resulting in no content change on <i>every</i> file. The default is to show a warning on substitution operations resulted in no content change on <i>all</i> files.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Suppress warning on substitution operation resulting in no content change.</dd>
-<dt><code>-s</code>, <code>&#8211;stealth</code></dt>
+<dt><code>-s</code>, <code>--stealth</code></dt>
 <dd> Stealth operation. Preserve timestamp on <i>file</i>.</dd>
-<dt><code>-i</code>, <code>&#8211;interactive</code></dt>
+<dt><code>-i</code>, <code>--interactive</code></dt>
 <dd> Enter interactive mode where the user has to approve each operation.</dd>
-<dt><code>-b</code>, <code>&#8211;backup</code> <i>ext</i></dt>
+<dt><code>-b</code>, <code>--backup</code> <i>ext</i></dt>
 <dd> Preserve backup of original file using file name extension <i>ext</i>. Default is to overwrite the original file.</dd>
-<dt><code>-e</code>, <code>&#8211;exec</code> <i>cmd</i></dt>
+<dt><code>-e</code>, <code>--exec</code> <i>cmd</i></dt>
 <dd> Specify <i><a href="/docs/linux/man/1-sed/">sed</a></i>(1) command directly.</dd>
-<dt><code>-f</code>, <code>&#8211;file</code> <i>cmd-file</i></dt>
+<dt><code>-f</code>, <code>--file</code> <i>cmd-file</i></dt>
 <dd> Read <i><a href="/docs/linux/man/1-sed/">sed</a></i>(1) command from <i>file</i>.</dd></dl>
 <h2>EXAMPLE</h2>
 <pre><code>

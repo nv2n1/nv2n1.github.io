@@ -9,7 +9,7 @@ description: "kgb-client.conf — KGB client configuration file"
 
 <p>kgb-client.conf &#8212; KGB client configuration file</p>
 <h2>Description</h2>
-<p><i><a href="/docs/linux/man/1-kgb-client/">kgb-client</a></i>(1) can be configured via command line options and/or via a configuration file (via the <code>&#8211;conf</code> option). Most of the settings can use either way, with command line options overriding settings from the configuration file. </p>
+<p><i><a href="/docs/linux/man/1-kgb-client/">kgb-client</a></i>(1) can be configured via command line options and/or via a configuration file (via the <code>--conf</code> option). Most of the settings can use either way, with command line options overriding settings from the configuration file. </p>
 <p> The file format is YAML. Elaborate example configuration is at the end of this document.</p>
 <h2>Server connection configuration</h2>
 <h3>repo-id</h3>
@@ -86,7 +86,7 @@ description: "kgb-client.conf — KGB client configuration file"
 <h2>Author</h2>
 <dl>
 <dt>Damyan Ivanov dmn [at] debian.org</dt>
-<dd></dd></dl>
+</dl>
 <h2>COPYRIGHT &amp; LICENSE</h2>
 <p>Copyright (C) 2012, 2013 Damyan Ivanov </p>
 <p> This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. </p>

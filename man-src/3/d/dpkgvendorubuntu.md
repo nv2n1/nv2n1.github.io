@@ -4,6 +4,7 @@ name: "dpkgvendorubuntu"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgvendorubuntu/"
+description: "Dpkg::Vendor::Ubuntu - Ubuntu vendor object"
 ---
 
 Dpkg::Vendor::Ubuntu - Ubuntu vendor object 

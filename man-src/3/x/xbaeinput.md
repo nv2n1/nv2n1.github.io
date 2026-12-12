@@ -1003,8 +1003,7 @@ description: "XbaeInput – The Input widget class."
 </tr>
 </table>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>reason</i></dt>
 <dd>Set to <code>XmCR_ACTIVATE</code> if the user caused the callback to be invoked by activating the changes in the cell or <code>XmCR_LOSING_FOCUS</code> if the callback was called due to a losing focus event.</dd>
 <dt><i>event</i></dt>
@@ -1083,7 +1082,7 @@ description: "XbaeInput – The Input widget class."
 <dd>&quot;Surname, Firstname&quot; combination, automatically forcing correct case and allowing between 1 and 6 characters per name.</dd>
 <dt><code>UU-dd[d][d]</code></dt>
 <dd>A flight number consisting of two uppercase letters and 2 to 4 numbers</dd>
-<dt><code>(ddd)&nbsp;<wbr>ddd-dddd</code></dt>
+<dt><code>(ddd)&nbsp;ddd-dddd</code></dt>
 <dd>An American style phone number</dd>
 <dt><code>UdU[-]dUd</code></dt>
 <dd>A Canadian postcode with optional dash.</dd></dl>

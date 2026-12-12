@@ -4,6 +4,7 @@ name: "pci_enable_msi_range"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_enable_msi_range/"
+description: "pci_enable_msi_range - configure device's MSI capability structure"
 ---
 
 pci_enable_msi_range - configure device's MSI capability structure
@@ -15,7 +16,7 @@ pci_enable_msi_range - configure device's MSI capability structure
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device to configure</dd></dl>
+<dl><dd>device to configure</dd></dl>
  
 
  <i>minvec</i>

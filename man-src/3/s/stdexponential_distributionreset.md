@@ -4,6 +4,7 @@ name: "stdexponential_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexponential_distributionreset/"
+description: "std::exponential_distribution<RealType>::reset - std::exponential_distribution<RealType>::reset"
 ---
 
 std::exponential_distribution&lt;RealType&gt;::reset - std::exponential_distribution&lt;RealType&gt;::reset

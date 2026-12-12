@@ -13,8 +13,7 @@ description: "ata_host_activate – start host, request IRQ and register it"
 <h2>Arguments</h2>
 <p><i>host</i></p>
 <dl>
-<dd>
-</dd><dd>target ATA host</dd></dl>
+<dd>target ATA host</dd></dl>
 <p> <i>irq</i></p>
 <dl>
 <dd>IRQ to request</dd></dl>

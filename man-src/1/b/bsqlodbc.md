@@ -32,7 +32,7 @@ description: "bsqlodbc – batch SQL script processor using ODBC"
 <dt><code>-e </code><i>error_file</i></dt>
 <dd> Name of file for errors.</dd>
 <dt><code>-t </code><i>field_term</i></dt>
-<dd> Specifies the field terminator. Default is two spaces ( `&nbsp;<wbr>&#8216; <code>).</code> Recognized escape sequences are tab ( `	&#8217; <code>), </code> carriage return ( `
+<dd> Specifies the field terminator. Default is two spaces ( `&nbsp;&#8216; <code>).</code> Recognized escape sequences are tab ( `	&#8217; <code>), </code> carriage return ( `
 &#8217; <code>), </code> newline ( `
 &#8217; <code>),</code> and backslash ( `\&#8217; <code>).</code></dd>
 <dt><code>-h</code></dt>

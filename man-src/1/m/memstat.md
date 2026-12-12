@@ -17,17 +17,16 @@ description: "memstat – libmemcached Documentation"
 <h2>OPTIONS</h2>
 <p> You can specify servers via the option:</p>
 <dl>
-<dt><code>&#8211;servers</code></dt>
+<dt><code>--servers</code></dt>
 <dd>
 <p> or via the environment variable:</p>
-</dd><dt><code>&#8216;MEMCACHED_SERVERS, &#8211;args&#8217;</code></dt>
+</dd><dt><code>&#8216;MEMCACHED_SERVERS, --args&#8217;</code></dt>
 <dd>
 <p> which can be used to specify the &quot;argument&quot; sent to the stats command (ie slab, size, items, etc..). </p>
 <p> For a full list of operations run the tool with:</p>
-</dd><dt><code>&#8211;help</code></dt>
-<dd>
-</dd><dt><code>&#8211;analyze</code></dt>
-<dd></dd></dl>
+</dd><dt><code>--help</code></dt>
+<dt><code>--analyze</code></dt>
+</dl>
 <h2>HOME</h2>
 <p> To find out more information please check: <i><a rel="nofollow" href="http://libmemcached.org/">http://libmemcached.org/</a></i></p>
 <h2>SEE ALSO</h2>

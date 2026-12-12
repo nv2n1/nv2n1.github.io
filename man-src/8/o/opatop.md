@@ -4,6 +4,7 @@ name: "opatop"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-opatop/"
+description: "opatop Starts the opatop Text User Interface (TUI) menu to display performance, congestion, and error information about a fabric. Refer to Intel(R)..."
 ---
 
 opatop 
@@ -28,7 +29,7 @@ opatop [-v] [-q] [-h <i>hfi</i>] [-p <i>port</i>] [-i <i>seconds</i>]
 </dt><dd>Produces full help text. 
 </dd><dt>-v/--verbose level
 </dt><dd>Verbose output level. Value is additive and includes:
-</dd><dl><dd></dd><dl><dd>1 Screen</dd></dl></dl><dl><dd></dd><dl><dd>4 STDERR opatop</dd></dl></dl><dl><dd></dd><dl><dd>16 STDERR PaClient</dd></dl></dl><dt>-q/--quiet
+</dd><dl><dl><dd>1 Screen</dd></dl></dl><dl><dl><dd>4 STDERR opatop</dd></dl></dl><dl><dl><dd>16 STDERR PaClient</dd></dl></dl><dt>-q/--quiet
 </dt><dd>Disables progress reports.
 </dd><dt>-h/--hfi <i>hfi</i>
 </dt><dd>HFI, numbered 1..n. Using 0 specifies that the -p <i>port</i> is a system-wide port number. Default is 0. 
@@ -37,10 +38,10 @@ opatop [-v] [-q] [-h <i>hfi</i>] [-p <i>port</i>] [-i <i>seconds</i>]
 </dt><dd>List of local HFI ports used to access fabrics for counter clear. Default is first active port. The first HFI in the system is 1. The first port on an HFI is 1. 
 
 </dd><dd>Uses the format hfi:port, for example:
-</dd><dl><dd></dd><dl><dd>0:0 First active port in system. 
-</dd></dl></dl><dl><dd></dd><dl><dd>0:y Port <i>y</i> within system. 
-</dd></dl></dl><dl><dd></dd><dl><dd>x:0 First active port on HFI <i>x</i>. 
-</dd></dl></dl><dl><dd></dd><dl><dd>x:y HFI <i>x</i>, port <i>y</i>. 
+</dd><dl><dl><dd>0:0 First active port in system. 
+</dd></dl></dl><dl><dl><dd>0:y Port <i>y</i> within system. 
+</dd></dl></dl><dl><dl><dd>x:0 First active port on HFI <i>x</i>. 
+</dd></dl></dl><dl><dl><dd>x:y HFI <i>x</i>, port <i>y</i>. 
 </dd></dl></dl><dt>-i/--interval <i>seconds</i>
 </dt><dd>Interval in <i>seconds</i> at which PA queries are performed to refresh to the latest PA image. Default = 10 seconds. 
 

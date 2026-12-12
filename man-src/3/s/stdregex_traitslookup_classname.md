@@ -4,6 +4,7 @@ name: "stdregex_traitslookup_classname"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregex_traitslookup_classname/"
+description: "std::regex_traits<CharT>::lookup_classname - std::regex_traits<CharT>::lookup_classname"
 ---
 
 std::regex_traits&lt;CharT&gt;::lookup_classname - std::regex_traits&lt;CharT&gt;::lookup_classname
@@ -90,12 +91,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;alnums: 風の谷のナウシカ 
-&nbsp;<wbr>&nbsp;katakana: ナウシカ
+&nbsp;&nbsp;alnums: 風の谷のナウシカ 
+&nbsp;&nbsp;katakana: ナウシカ
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;indicates membership in a character class 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;indicates membership in a character class 
 isctype <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;looks up a character classification category in the current C locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;looks up a character classification category in the current C locale 
 wctype <i>(function)</i> 

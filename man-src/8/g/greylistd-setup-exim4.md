@@ -38,9 +38,9 @@ description: "greylistd-setup-exim4 – add/remove support for greylistd in Exim
 <dl>
 <dt><code>greylistd-setup-exim4 add -netmask=24</code></dt>
 <dd>Adds greylistd statements to any <code>acl_check_rcpt</code> and <code>acl_check_data</code> ACLs found in any of the following files: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>/etc/exim4/exim4.conf.template<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>/etc/exim4/conf.d/acl/30_exim4-config_check_rcpt<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>/etc/exim4/conf.d/acl/40_exim4-config_check_data </p>
+<p>&nbsp;&nbsp;&#8211;&nbsp;/etc/exim4/exim4.conf.template<br/>
+&nbsp;&nbsp;&#8211;&nbsp;/etc/exim4/conf.d/acl/30_exim4-config_check_rcpt<br/>
+&nbsp;&nbsp;&#8211;&nbsp;/etc/exim4/conf.d/acl/40_exim4-config_check_data </p>
 <p> In these statements, the data passed to greylistd includes the host address filtered through a 24-bit netmask, rather than the host&#8217;s unique IP address. This allows for pools of several Mail Sending Agents (MSAs) within a given network to be treated as a single host. </p>
 <p> If successful, Exim 4 is told to reload its configuration files. If a statement already exists, nothing happens &#8211; but the program exits unsuccessfully (non-zero return code).</p>
 <dt><code>greylistd-setup-exim4 remove -quiet</code></dt>
@@ -56,6 +56,6 @@ description: "greylistd-setup-exim4 – add/remove support for greylistd in Exim
 <p> This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. </p>
 <p> This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. </p>
 <p> On a Debian GNU/Linux system, the full text of the GPL is available in /usr/share/common-licenses/GPL. It is also available at: </p>
-<p>&nbsp;<wbr><a rel="nofollow" href="http://www.gnu.org/licenses/gpl.html">http://www.gnu.org/licenses/gpl.html</a></p>
+<p>&nbsp;<a rel="nofollow" href="http://www.gnu.org/licenses/gpl.html">http://www.gnu.org/licenses/gpl.html</a></p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-greylist/">greylist</a></code>(1), <code><a href="/docs/linux/man/8-greylistd/">greylistd</a></code>(8), <code>/usr/share/doc/exim4/spec.txt.gz</code> </p>

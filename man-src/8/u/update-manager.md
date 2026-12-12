@@ -16,19 +16,19 @@ description: "update-manager – graphical management of software packages updat
 <p>For a daily use, you may launch update-manager with no options so that your system is just upgraded. </p>
 <p> For migration purposes, update-manager accepts some options: </p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Show a similar help message</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Show version</dd>
-<dt><code>&#8211;data-dir=DATA_DIR</code></dt>
+<dt><code>--data-dir=DATA_DIR</code></dt>
 <dd>Directory that contains the data files</dd>
-<dt><code>-c</code>, <code>&#8211;check-dist-upgrades</code></dt>
+<dt><code>-c</code>, <code>--check-dist-upgrades</code></dt>
 <dd>Check if a new distribution release is available</dd>
-<dt><code>-d</code>, <code>&#8211;devel-release</code></dt>
+<dt><code>-d</code>, <code>--devel-release</code></dt>
 <dd>If using the latest supported release, upgrade to the development release</dd>
-<dt><code>-p</code>, <code>&#8211;proposed</code></dt>
+<dt><code>-p</code>, <code>--proposed</code></dt>
 <dd>Upgrade using the latest proposed version of the release upgrader</dd>
-<dt><code>&#8211;no-focus-on-map</code></dt>
+<dt><code>--no-focus-on-map</code></dt>
 <dd>Do not focus on map when starting </dd>
 </dl>
 <h2>Actions Performed During An Upgrade To A New Version</h2>

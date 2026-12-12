@@ -24,8 +24,7 @@ description: "sge_schedule – format of the xxQS_NAMExx schedule file"
 <dt><code>reason</code></dt>
 <dd>The for listing the utilization. One of the following, depending on the job&#8217;s state:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>RUNNING</code></dt>
 <dd>Running before the interval;</dd>
 <dt><code>SUSPENDED</code></dt>
@@ -44,8 +43,7 @@ description: "sge_schedule – format of the xxQS_NAMExx schedule file"
 <dt><code>level</code></dt>
 <dd>The level at which resources are considered. One of:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Q</code></dt>
 <dd>Queue;</dd>
 <dt><code>H</code></dt>

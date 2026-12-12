@@ -14,8 +14,7 @@ description: "vpRamp – initialize an array with a piecewise-linear ramp"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpRamp(</code><i>array, stride, num_points, ramp_x, ramp_y</i><code>)</code></dt>
-<dd>
-</dd><dd>float *<i>array;</i></dd>
+<dd>float *<i>array;</i></dd>
 <dd>int <i>stride;</i></dd>
 <dd>int <i>num_points;</i></dd>
 <dd>int *<i>ramp_x;</i></dd>

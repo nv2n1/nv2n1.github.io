@@ -4,6 +4,7 @@ name: "usb_get_urb"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_get_urb/"
+description: "usb_get_urb - increments the reference count of the urb"
 ---
 
 usb_get_urb - increments the reference count of the urb
@@ -15,7 +16,7 @@ usb_get_urb - increments the reference count of the urb
 <h2>Arguments</h2>
 
 <i>urb</i>
-<dl><dd></dd><dd>pointer to the urb to modify, may be NULL</dd></dl>
+<dl><dd>pointer to the urb to modify, may be NULL</dd></dl>
 
 <h2>Description</h2>
 

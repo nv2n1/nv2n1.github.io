@@ -28,8 +28,7 @@ description: "XmTextFindStringWcs — A Text function that finds the beginning p
 <dt><i>direction</i></dt>
 <dd>Indicates the search direction. It is relative to the primary direction of the text. The possible values are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmTEXT_FORWARD</code></dt>
 <dd>The search proceeds toward the end of the buffer.</dd>
 <dt><code>XmTEXT_BACKWARD</code></dt>

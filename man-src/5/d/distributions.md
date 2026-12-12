@@ -16,7 +16,7 @@ description: "distributions – Recommended values for the Distribution: header"
  nj Local to New Jersey.
  usa Local to the United States of America.</pre>
 <p>Blank lines and lines beginning with a number sign (<tt>&quot;#&quot;</tt>) are ignored. </p>
-<p> Any client that issues the LIST DISTRIBUTIONS command obtain these recommended values, if available. However, be aware that use of the LIST DISTRIBUTIONS command is not widespread (though documented in RFC&nbsp;<wbr>6048) and most news clients will never ask for this file. </p>
+<p> Any client that issues the LIST DISTRIBUTIONS command obtain these recommended values, if available. However, be aware that use of the LIST DISTRIBUTIONS command is not widespread (though documented in RFC&nbsp;6048) and most news clients will never ask for this file. </p>
 <p> If this file is empty, it is not an error. The server will just send the client an empty response. And if the file is missing, the server will also send the client an appropriate response to indicate that the distributions list is not maintained on the server. </p>
 <p> The Distribution: header can also be automatically set by <code>nnrpd</code> if <i><a href="/docs/linux/man/5-distrib-pats/">distrib.pats</a></i>(5) is correctly configured.</p>
 <h2>History</h2>

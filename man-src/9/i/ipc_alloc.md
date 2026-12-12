@@ -4,6 +4,7 @@ name: "ipc_alloc"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ipc_alloc/"
+description: "ipc_alloc - allocate ipc space"
 ---
 
 ipc_alloc - allocate ipc space
@@ -15,7 +16,7 @@ ipc_alloc - allocate ipc space
 <h2>Arguments</h2>
 
 <i>size</i>
-<dl><dd></dd><dd>size desired</dd></dl>
+<dl><dd>size desired</dd></dl>
 
 <h2>Description</h2>
 

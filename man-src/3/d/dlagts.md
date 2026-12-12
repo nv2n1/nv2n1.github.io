@@ -18,8 +18,7 @@ description: "dlagts.f –"
 <p> <code>DLAGTS</code> solves the system of equations (T-λI)x = y or (T-λI)Tx = y,where T is a general tridiagonal matrix and λ a scalar, using the LU factorization computed by slagtf. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DLAGTS may be used to solve one of the systems of equations
     (T - lambda*I)*x = y   or   (T - lambda*I)**T*x = y,
@@ -31,11 +30,10 @@ description: "dlagts.f –"
  to perturb zero or very small diagonal elements of U, this option
  being intended for use in applications such as inverse iteration.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOB</i> </dd>
+<dd> <i>JOB</i> </dd>
 <pre>
           JOB is INTEGER
           Specifies the job to be performed by DLAGTS as follows:
@@ -117,18 +115,16 @@ description: "dlagts.f –"
                   the elements of the right-hand side vector y are very
                   large.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 162 of file dlagts.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

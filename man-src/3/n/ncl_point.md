@@ -4,6 +4,7 @@ name: "ncl_point"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_point/"
+description: "POINT - draws a point at a specified position in the user coordinate system."
 ---
 
 POINT - draws a point at a specified position in the user coordinate system.

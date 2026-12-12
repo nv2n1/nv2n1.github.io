@@ -72,8 +72,7 @@ description: "javac – Reads Java class and interface definitions and compiles 
 <dt>-g:[<i>keyword list</i>]</dt>
 <dd>Generates only some kinds of debugging information, specified by a comma separated list of keywords. Valid keywords are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>source</dt>
 <dd>Source file debugging information.</dd>
 <dt>lines</dt>
@@ -104,8 +103,7 @@ description: "javac – Reads Java class and interface definitions and compiles 
 <dt>-source <i>release</i></dt>
 <dd>Specifies the version of source code accepted. The following values for <code>release</code> are allowed:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.3</dt>
 <dd>The compiler does not support assertions, generics, or other language features introduced after Java SE 1.3.</dd>
 <dt>1.4</dt>
@@ -145,8 +143,7 @@ description: "javac – Reads Java class and interface definitions and compiles 
 <dd>Generates class files that target a specified release of the virtual machine. Class files will run on the specified target and on later releases, but not on earlier releases of the JVM. Valid targets are 1.1, 1.2, 1.3, 1.4, 1.5 (also 5), 1.6 (also 6), 1.7 (also 7), and 1.8 (also 8). </dd>
 <p> The default for the <code>-target</code> option depends on the value of the <code>-source</code> option:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>If the <code>-source</code> option is not specified, then the value of the <code>-target</code> option is 1.8</dd>
 <dt>&bull;</dt>
@@ -217,8 +214,7 @@ description: "javac – Reads Java class and interface definitions and compiles 
 <dt>-Xpkginfo:[<i>always</i>,<i>legacy</i>,<i>nonempty</i>]</dt>
 <dd>Control whether javac generates <code>package-info.class</code> files from package-info.java files. Possible mode arguments for this option include the following.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>always</dt>
 <dd>Always generate a <code>package-info.class</code> file for every <code>package-info.java</code> file. This option may be useful if you use a build system such as Ant, which checks that each <code>.java</code> file has a corresponding <code>.class</code> file.</dd>
 <dt>legacy</dt>

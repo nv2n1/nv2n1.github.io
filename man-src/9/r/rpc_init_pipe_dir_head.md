@@ -4,6 +4,7 @@ name: "rpc_init_pipe_dir_head"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_init_pipe_dir_head/"
+description: "rpc_init_pipe_dir_head - initialise a struct rpc_pipe_dir_head"
 ---
 
 rpc_init_pipe_dir_head - initialise a struct rpc_pipe_dir_head
@@ -15,7 +16,7 @@ rpc_init_pipe_dir_head - initialise a struct rpc_pipe_dir_head
 <h2>Arguments</h2>
 
 <i>pdh</i>
-<dl><dd></dd><dd>pointer to struct rpc_pipe_dir_head</dd></dl>
+<dl><dd>pointer to struct rpc_pipe_dir_head</dd></dl>
 
 <h2>Copyright</h2>
 

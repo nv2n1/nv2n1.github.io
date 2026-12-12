@@ -13,8 +13,7 @@ description: "usb_alloc_coherent – allocate dma-consistent buffer for URB_NO_x
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device the buffer will be used with</dd></dl>
+<dd>device the buffer will be used with</dd></dl>
 <p> <i>size</i></p>
 <dl>
 <dd>requested buffer size</dd></dl>

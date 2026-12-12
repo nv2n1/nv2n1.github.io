@@ -20,24 +20,24 @@ g++ `llvm - config-- cxxflags` - o HowToUseJIT.o - c HowToUseJIT.cpp g++ `llvm -
     `llvm - config-- libs engine bcreader scalaropts`
 </code></pre>
 <h2>OPTIONS</h2>
-<p> <code>–version</code> Print the version number of LLVM. </p>
+<p> <code>--version</code> Print the version number of LLVM. </p>
 <p> <code>-help</code> Print a summary of <code>llvm-config</code> arguments. </p>
-<p> <code>–prefix</code> Print the installation prefix for LLVM. </p>
-<p> <code>–src-root</code> Print the source root from which LLVM was built. </p>
-<p> <code>–obj-root</code> Print the object root used to build LLVM. </p>
-<p> <code>–bindir</code> Print the installation directory for LLVM binaries. </p>
-<p> <code>–includedir</code> Print the installation directory for LLVM headers. </p>
-<p> <code>–libdir</code> Print the installation directory for LLVM libraries. </p>
-<p> <code>–cxxflags</code> Print the C++ compiler flags needed to use LLVM headers. </p>
-<p> <code>–ldflags</code> Print the flags needed to link against LLVM libraries. </p>
-<p> <code>–libs</code> Print all the libraries needed to link against the specified LLVM <i>components</i>, including any dependencies. </p>
-<p> <code>–libnames</code> Similar to <code>–libs</code>, but prints the bare filenames of the libraries without <code>-l</code> or pathnames. Useful for linking against a not-yet-installed copy of LLVM. </p>
-<p> <code>–libfiles</code> Similar to <code>–libs</code>, but print the full path to each library file. This is useful when creating makefile dependencies, to ensure that a tool is relinked if any library it uses changes. </p>
-<p> <code>–components</code> Print all valid component names. </p>
-<p> <code>–targets-built</code> Print the component names for all targets supported by this copy of LLVM. </p>
-<p> <code>–build-mode</code> Print the build mode used when LLVM was built (e.g. Debug or Release)</p>
+<p> <code>--prefix</code> Print the installation prefix for LLVM. </p>
+<p> <code>--src-root</code> Print the source root from which LLVM was built. </p>
+<p> <code>--obj-root</code> Print the object root used to build LLVM. </p>
+<p> <code>--bindir</code> Print the installation directory for LLVM binaries. </p>
+<p> <code>--includedir</code> Print the installation directory for LLVM headers. </p>
+<p> <code>--libdir</code> Print the installation directory for LLVM libraries. </p>
+<p> <code>--cxxflags</code> Print the C++ compiler flags needed to use LLVM headers. </p>
+<p> <code>--ldflags</code> Print the flags needed to link against LLVM libraries. </p>
+<p> <code>--libs</code> Print all the libraries needed to link against the specified LLVM <i>components</i>, including any dependencies. </p>
+<p> <code>--libnames</code> Similar to <code>--libs</code>, but prints the bare filenames of the libraries without <code>-l</code> or pathnames. Useful for linking against a not-yet-installed copy of LLVM. </p>
+<p> <code>--libfiles</code> Similar to <code>--libs</code>, but print the full path to each library file. This is useful when creating makefile dependencies, to ensure that a tool is relinked if any library it uses changes. </p>
+<p> <code>--components</code> Print all valid component names. </p>
+<p> <code>--targets-built</code> Print the component names for all targets supported by this copy of LLVM. </p>
+<p> <code>--build-mode</code> Print the build mode used when LLVM was built (e.g. Debug or Release)</p>
 <h2>COMPONENTS</h2>
-<p> To print a list of all available components, run <code>llvm-config –components</code>. In most cases, components correspond directly to LLVM libraries. Useful "virtual" components include: </p>
+<p> To print a list of all available components, run <code>llvm-config --components</code>. In most cases, components correspond directly to LLVM libraries. Useful "virtual" components include: </p>
 <p> <code>all</code> Includes all LLVM libraries. The default if no components are specified. </p>
 <p> <code>backend</code> Includes either a native backend or the C backend. </p>
 <p> <code>engine</code> Includes either a native JIT or the bitcode interpreter.</p>

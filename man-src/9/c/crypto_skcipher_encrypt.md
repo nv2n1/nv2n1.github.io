@@ -13,8 +13,7 @@ description: "crypto_skcipher_encrypt – encrypt plaintext"
 <h2>Arguments</h2>
 <p><i>req</i></p>
 <dl>
-<dd>
-</dd><dd>reference to the skcipher_request handle that holds all information needed to perform the cipher operation</dd></dl>
+<dd>reference to the skcipher_request handle that holds all information needed to perform the cipher operation</dd></dl>
 <h2>Description</h2>
 <p>Encrypt plaintext data using the skcipher_request handle. That data structure and how it is filled with data is discussed with the skcipher_request_* functions.</p>
 <h2>Return</h2>

@@ -9,7 +9,7 @@ description: "inncheck – Check INN configuration and database files"
 
 <p>inncheck &#8211; Check INN configuration and database files</p>
 <h2>Synopsis</h2>
-<p><code>inncheck</code> [<code>-afqv</code>] [<code>&#8211;noperm</code> | <code>&#8211;perm</code>] [<code>&#8211;pedantic</code>] [<i>file</i> | <i>file</i><code>=</code><i>path</i> &#8230;]</p>
+<p><code>inncheck</code> [<code>-afqv</code>] [<code>--noperm</code> | <code>--perm</code>] [<code>--pedantic</code>] [<i>file</i> | <i>file</i><code>=</code><i>path</i> &#8230;]</p>
 <h2>Description</h2>
 <p><code>inncheck</code> examines various configuration files and databases and verifies things about them. Things verified depend on the file being checked, but generally are things like permissions, ownership, syntax errors in config files, etc. </p>
 <p> <code>inncheck</code> does not make changes to any files &#8212; it just reports what it thinks may be wrong, and it is up to the operator to fix the problem </p>
@@ -30,20 +30,20 @@ description: "inncheck – Check INN configuration and database files"
  storage.conf</pre>
 <h2>Options</h2>
 <dl>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
-<dd>If any <i>file</i> value or <i>file</i><code>=</code><i>path</i> pairs (see below) are given, then normally only the files they refer to are checked. Use the <code>-a</code> (or <code>&#8211;all</code>) flag to specify that <i>all</i> files should be checked regardless. In this case the form <i>file</i><code>=</code><i>path</i> will be the more useful.</dd>
-<dt><code>-f</code>, <code>&#8211;fix</code></dt>
-<dd>Use the <code>-f</code> flag (or <code>&#8211;fix</code>) to have <code>inncheck</code> print the appropriate <code>chown</code>/<code>chgrp</code>/<code>chmod</code> command necessary to fix a problem that it reports. Any other output lines will be prefixed with a hash sign (<tt>&quot;#&quot;</tt>) to make the output be valid input for a shell. Note that the <code>&#8211;perm</code> flag must be used as well when using this flag.</dd>
-<dt><code>&#8211;noperm</code></dt>
-<dd>To avoid doing any checking of file permissions or ownership, use the <code>&#8211;noperm</code> option.</dd>
-<dt><code>&#8211;pedantic</code></dt>
-<dd>Use the <code>&#8211;pedantic</code> option to get reports on things that are not necessarily wrong, but may indicate a bad configuration, such as <i>inn.conf</i> missing a key.</dd>
-<dt><code>&#8211;perm</code></dt>
-<dd><code>inncheck</code> checks all files for permission problems. If the <code>&#8211;perm</code> flag is used, then <i>only</i> the files specified by the <i>file</i> or <i>file</i><code>=</code><i>path</i> command line arguments will be checked for problems other than permission problems.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
-<dd>Use the <code>-q</code> option (or <code>&#8211;quiet</code>) to get less output.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
-<dd>Use the <code>-v</code> option (or <code>&#8211;verbose</code>) to get more verbose output.</dd></dl>
+<dt><code>-a</code>, <code>--all</code></dt>
+<dd>If any <i>file</i> value or <i>file</i><code>=</code><i>path</i> pairs (see below) are given, then normally only the files they refer to are checked. Use the <code>-a</code> (or <code>--all</code>) flag to specify that <i>all</i> files should be checked regardless. In this case the form <i>file</i><code>=</code><i>path</i> will be the more useful.</dd>
+<dt><code>-f</code>, <code>--fix</code></dt>
+<dd>Use the <code>-f</code> flag (or <code>--fix</code>) to have <code>inncheck</code> print the appropriate <code>chown</code>/<code>chgrp</code>/<code>chmod</code> command necessary to fix a problem that it reports. Any other output lines will be prefixed with a hash sign (<tt>&quot;#&quot;</tt>) to make the output be valid input for a shell. Note that the <code>--perm</code> flag must be used as well when using this flag.</dd>
+<dt><code>--noperm</code></dt>
+<dd>To avoid doing any checking of file permissions or ownership, use the <code>--noperm</code> option.</dd>
+<dt><code>--pedantic</code></dt>
+<dd>Use the <code>--pedantic</code> option to get reports on things that are not necessarily wrong, but may indicate a bad configuration, such as <i>inn.conf</i> missing a key.</dd>
+<dt><code>--perm</code></dt>
+<dd><code>inncheck</code> checks all files for permission problems. If the <code>--perm</code> flag is used, then <i>only</i> the files specified by the <i>file</i> or <i>file</i><code>=</code><i>path</i> command line arguments will be checked for problems other than permission problems.</dd>
+<dt><code>-q</code>, <code>--quiet</code></dt>
+<dd>Use the <code>-q</code> option (or <code>--quiet</code>) to get less output.</dd>
+<dt><code>-v</code>, <code>--verbose</code></dt>
+<dd>Use the <code>-v</code> option (or <code>--verbose</code>) to get more verbose output.</dd></dl>
 <h2>Examples</h2>
 <p>To have <code>inncheck</code> check all files for syntax and permission problems simply run: </p>
 <pre> inncheck</pre>
@@ -59,7 +59,7 @@ description: "inncheck – Check INN configuration and database files"
 <p>To have <code>inncheck</code> check all the files as it normally does, but to specify a different location for the <i>newsfeeds</i> file and omit checking of the <i>innfeed.conf</i> file, do: </p>
 <pre> inncheck -a newsfeeds=/var/tmp/newsfeeds.testing innfeed.conf=</pre>
 <h2>Bugs</h2>
-<p>If the <code>-f</code> and <code>&#8211;perm</code> options are used together, along with <code>-a</code> or some <i>file</i> or <i>file</i><code>=</code><i>path</i> arguments that refer to a file with a syntax problem, then the output will no longer be valid input for a shell. </p>
+<p>If the <code>-f</code> and <code>--perm</code> options are used together, along with <code>-a</code> or some <i>file</i> or <i>file</i><code>=</code><i>path</i> arguments that refer to a file with a syntax problem, then the output will no longer be valid input for a shell. </p>
 <p> In most cases, <code>inncheck</code> currently does not correctly understand option values spanning multiple lines. If you get error messages about runaway quotes, you either have to ignore them and check the correctness of the relevant lines yourself, or merge the value into a single line.</p>
 <h2>History</h2>
 <p>Written by Brendan Kehoe &lt;brendan [at] cygnus.com&gt; and Rich Salz &lt;rsalz [at] uunet.uu.net&gt; for InterNetNews. Converted to POD by Julien Elie. </p>

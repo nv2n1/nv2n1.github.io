@@ -4,6 +4,7 @@ name: "stdaligned_alloc"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdaligned_alloc/"
+description: "std::aligned_alloc - std::aligned_alloc"
 ---
 
 std::aligned_alloc - std::aligned_alloc
@@ -17,8 +18,8 @@ The following functions are required to be thread-safe:
 * The library versions of operator_new and operator_delete 
 * User replacement versions of global operator_new and operator_delete 
 * std::calloc, std::malloc, std::realloc <i>(since C++11)</i> 
-&nbsp;<wbr>&nbsp;, std::aligned_alloc 
-&nbsp;<wbr>&nbsp;<i>(since C++17)</i>, std::free 
+&nbsp;&nbsp;, std::aligned_alloc 
+&nbsp;&nbsp;<i>(since C++17)</i>, std::free 
 Calls to these functions that allocate or deallocate a particular unit of storage occur in a single total order, and each such deallocation call happens-before the next allocation (if any) in this order. 
 
 <h2>Parameters</h2>
@@ -55,11 +56,11 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;default-aligned address: 0x2221c20 
-&nbsp;<wbr>&nbsp;1024-byte aligned address: 0x2222400
+&nbsp;&nbsp;default-aligned address: 0x2221c20 
+&nbsp;&nbsp;1024-byte aligned address: 0x2222400
 
 <h2>See also</h2>
 
 aligned_storage defines the type suitable for use as uninitialized storage for types of given size 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

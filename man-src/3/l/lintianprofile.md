@@ -26,18 +26,14 @@ description: "Lintian::Profile – Profile parser for Lintian"
 <p> If <tt>$profname</tt> is <tt>&quot;undef&quot;</tt>, the default vendor will be loaded based on Dpkg::Vendor::get_current_vendor. </p>
 <p> If <tt>$ipath</tt> is not given, a default one will be used.</p>
 <dt>$prof-&gt;known_tags</dt>
-<dd>
-</dd><dt>$prof-&gt;enabled_tags</dt>
-<dd>
-</dd><dt>$prof-&gt;get_taginfo ($name)</dt>
+<dt>$prof-&gt;enabled_tags</dt>
+<dt>$prof-&gt;get_taginfo ($name)</dt>
 <dd>Returns the Lintian::Tag::Info for <tt>$tag</tt> if known. Otherwise it returns undef.</dd>
 <dt>$prof-&gt;is_overridable ($tag)</dt>
 <dd>Returns a false value if the tag has been marked as &#8220;non-overridable&#8221;. Otherwise it returns a truth value.</dd>
 <dt>$prof-&gt;known_checks</dt>
-<dd>
-</dd><dt>$prof-&gt;enabled_checks</dt>
-<dd>
-</dd><dt>$prof-&gt;get_checkinfo ($name)</dt>
+<dt>$prof-&gt;enabled_checks</dt>
+<dt>$prof-&gt;get_checkinfo ($name)</dt>
 <dd>Returns the Lintian::Check::Info for <tt>$name</tt>. Otherwise it returns undef.</dd>
 <dt>$prof-&gt;enable_tag ($name)</dt>
 <dd>Enables a tag.</dd>
@@ -48,10 +44,8 @@ description: "Lintian::Profile – Profile parser for Lintian"
 <p> If <tt>$path</tt> is given, the array will contain the paths to the path in these roots denoted by <tt>$path</tt>. </p>
 <p> Paths returned are not guaranteed to exists.</p>
 <dt>display_level_for_tag</dt>
-<dd>
-</dd><dt>tag_is_enabled(TAG)</dt>
-<dd>
-</dd><dt>display(OPERATION, RELATION, SEVERITY)</dt>
+<dt>tag_is_enabled(TAG)</dt>
+<dt>display(OPERATION, RELATION, SEVERITY)</dt>
 <dd>Configure which tags are displayed by severity. OPERATION is <tt>&quot;+&quot;</tt> to display the indicated tags, <tt>&quot;-&quot;</tt> to not display the indicated tags, or <tt>&quot;=&quot;</tt> to not display any tags except the indicated ones. RELATION is one of <tt>&quot;&lt;&quot;</tt>, <tt>&quot;&lt;=&quot;</tt>, <tt>&quot;=&quot;</tt>, <tt>&quot;&gt;=&quot;</tt>, or <tt>&quot;&gt;&quot;</tt>. The OPERATION will be applied to all values of severity that match the given RELATION on the SEVERITY argument. If either of those arguments are undefined, the action applies to any value for that variable. For example: </dd>
 <pre> $tags-&gt;display('=', '&gt;=', 'error');</pre>
 <p>turns off display of all tags and then enables display of any tag of severity error or higher. </p>

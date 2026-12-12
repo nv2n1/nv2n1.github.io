@@ -4,6 +4,7 @@ name: "stdistrstreamstr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdistrstreamstr/"
+description: "std::istrstream::str - std::istrstream::str"
 ---
 
 std::istrstream::str - std::istrstream::str

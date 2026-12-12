@@ -13,8 +13,7 @@ description: "rio_match_bus – Tell if a RIO device structure has a matching RI
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the standard device structure to match against</dd></dl>
+<dd>the standard device structure to match against</dd></dl>
 <p> <i>drv</i></p>
 <dl>
 <dd>the standard driver structure containing the ids to match against</dd></dl>

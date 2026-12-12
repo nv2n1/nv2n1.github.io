@@ -16,8 +16,7 @@ description: "grconvert"
 <h2>OPTIONS</h2>
 <dl>
 <dt>None.</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-grace/">grace</a>(1), <a href="/docs/linux/man/1-gracebat/">gracebat</a>(1), <a href="/docs/linux/man/1-xmgrace/">xmgrace</a>(1) </p>
 <h2>HOME PAGE</h2>

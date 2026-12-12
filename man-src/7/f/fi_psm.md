@@ -4,6 +4,7 @@ name: "fi_psm"
 section: "7"
 letter: "f"
 url: "/docs/linux/man/7-fi_psm/"
+description: "fi_psm - The PSM Fabric Provider"
 ---
 
 fi_psm - The PSM Fabric Provider

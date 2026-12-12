@@ -20,21 +20,21 @@ description: "gsftopk – render a ghostscript font in TeX pk form"
 <h2>DESCRIPTION</h2>
 <p> <code>gsftopk</code> is a program which calls up the ghostscript program <code><a href="/docs/linux/man/1-gs/">gs</a></code>(1) to render a given font at a given resolution. It packs the resulting characters into the <code>pk</code> file format and writes them to a file whose name is formed from the font name and the resolution (rounded to the nearest integer). The font may be in any format acceptable to Ghostscript, including .<i>pfa</i>, .<i>pfb</i>, .<i>gsf</i>, and .<i>ttf</i> files. </p>
 <p> This program should normally be called by a script, such as <code>mktexpk</code>, to create fonts on demand. </p>
-<p> <code>gsftopk</code> obtains the character widths from the .<i>tfm</i> file, which must exist in the standard search path. It also must be able to find the font in a map file (such as <code>psfonts.map</code>), formatted as in <code><a href="/docs/linux/man/1-dvips/">dvips</a></code>(1)), unless the <code>&#8211;mapline</code> option is used. The set of map files is given by the <code>&#8211;mapfile</code> option, or in the files <code>config.ps</code>, <code>$HOME/.dvipsrc</code>, and <code>config.gsftopk</code> (as would be used by <code>dvips -Pgsftopk</code>). </p>
+<p> <code>gsftopk</code> obtains the character widths from the .<i>tfm</i> file, which must exist in the standard search path. It also must be able to find the font in a map file (such as <code>psfonts.map</code>), formatted as in <code><a href="/docs/linux/man/1-dvips/">dvips</a></code>(1)), unless the <code>--mapline</code> option is used. The set of map files is given by the <code>--mapfile</code> option, or in the files <code>config.ps</code>, <code>$HOME/.dvipsrc</code>, and <code>config.gsftopk</code> (as would be used by <code>dvips -Pgsftopk</code>). </p>
 <p> The following <code>pk</code> &quot;specials&quot; are added at the end of the output file, to provide an internal check on the contents of the file: &quot;<code>jobname=</code><i>font</i>&quot;, &quot;<code>mag=1</code>&quot;, &quot;<code>mode=modeless</code>&quot;, and &quot;<code>pixels_per_inch=</code><i>dpi</i>&quot;. This is in accordance with the TeX Directory Standard (TDS).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;debug=</code><i>n</i></dt>
+<dt><code>--debug=</code><i>n</i></dt>
 <dd> Set the <code>Kpathsea</code> debug flags according to the integer <i>n</i>.</dd>
-<dt><code>&#8211;dosnames</code></dt>
+<dt><code>--dosnames</code></dt>
 <dd> Use a name of the form <i>font</i><code>.pk</code> instead of <i>font</i><code>.</code><i>dpi</i><code>pk</code>.</dd>
 <dt><code>-h</code>, &#8211;help</dt>
 <dd> Print a brief help synopsis and exit.</dd>
 <dt><code>-i </code><i>path</i>, &#8211;interpreter=<i>path</i></dt>
 <dd> Use <i>path</i> as the Ghostscript interpreter.</dd>
-<dt><code>&#8211;mapfile=</code><i>file</i></dt>
+<dt><code>--mapfile=</code><i>file</i></dt>
 <dd> Use <i>file</i> to look for the map information for <i>font</i>. This should be the full name of the file (in other words, no path searching algorithms are applied).</dd>
-<dt><code>&#8211;mapline=</code><i>line</i></dt>
+<dt><code>--mapline=</code><i>line</i></dt>
 <dd> Use <i>line</i> instead of looking for an entry in a map file. The first word of <i>line</i> must match <i>font</i>.</dd>
 <dt><code>-q</code>, &#8211;quiet</dt>
 <dd> Operate quietly; i.e., without writing any messages to the standard output.</dd>
@@ -75,16 +75,13 @@ description: "gsftopk – render a ghostscript font in TeX pk form"
 <h2>BUGS</h2>
 <p> <code>gsftopk</code> sometimes has trouble with fonts with very complicated characters (such as the Seal of the University of California). This is because <code>gsftopk</code> uses the <code>charpath</code> operator to determine the bounding box of each character. If the character is too complicated, then old versions of Ghostscript fail, causing <code>gsftopk</code> to terminate with an error message</p>
 <dl>
-<dt>
-</dt><dd> <code>Call to gs stopped by signal 10</code></dd></dl>
+<dd> <code>Call to gs stopped by signal 10</code></dd></dl>
 <p> (The number may vary from system to system; it corresponds to a bus error or a segmentation fault.) The best way to fix this bug is to install a current version of ghostscript. As an alternative, <code>gsftopk</code> can be instructed to use the bounding box provided with the font (if one exists) instead of finding a bounding box for each character. To do this, include the string</p>
 <dl>
-<dt>
-</dt><dd> <code>/usefontbbox true def</code></dd></dl>
+<dd> <code>/usefontbbox true def</code></dd></dl>
 <p> in the font map file; <i>e.g.</i>,</p>
 <dl>
-<dt>
-</dt><dd> <code>ucseal /usefontbbox true def</code></dd></dl>
+<dd> <code>ucseal /usefontbbox true def</code></dd></dl>
 <p> This will not affect use of the font by <code>dvips</code>.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-gs/">gs</a></code>(1), <code><a href="/docs/linux/man/1-gftopk/">gftopk</a></code>(1), <code><a href="/docs/linux/man/1-tex/">tex</a></code>(1), <code><a href="/docs/linux/man/1-xdvi/">xdvi</a></code>(1), <code><a href="/docs/linux/man/1-dvips/">dvips</a></code>(1)</p>

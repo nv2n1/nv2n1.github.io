@@ -45,7 +45,7 @@ description: "qbarray.h –"
 * }
 * // use my_ptr, now even if there is a grow, this pointer will be valid.
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Typedef Documentation</h2>
 <h3>typedef void(* qb_array_new_bin_cb_fn)(<code>qb_array_t</code> *a, uint32_t bin)</h3>
 <h3>typedef struct qb_array <code>qb_array_t</code></h3>

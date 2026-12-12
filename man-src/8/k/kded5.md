@@ -19,7 +19,7 @@ description: "kded5 – KDE daemon – triggers Sycoca database updates when nee
 <p> Those tasks are also run when <code>kded5</code> is started to ensure that the user configuration is up to date. </p>
 <p> You do not normally need to run <code>kded5</code> directly; Plasma desktop sessions run it automatically, and it is started on demand when an application attempts to use a D-Bus interface provided by it or one of its modules.</p>
 <h2>Options</h2>
-<p><code>&#8211;check</code></p>
+<p><code>--check</code></p>
 <dl>
 <dd>Check the sycoca database, updating it if necessary, and exit.</dd></dl>
 <h2>Configuration</h2>

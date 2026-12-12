@@ -18,13 +18,13 @@ description: "rtcwake – enter a system sleep state until specified wakeup time
 <p> Note that alarm functionality depends on hardware; not every RTC is able to setup an alarm up to 24 hours in the future. </p>
 <p> The suspend setup may be interrupted by active hardware; for example wireless USB input devices that continue to send events for some fraction of a second after the return key is pressed. <code>rtcwake</code> tries to avoid this problem and it waits to terminal to settle down before entering a system sleep.</p>
 <h2>Options</h2>
-<p><code>-A</code>, <code>&#8211;adjfile</code> <i>file</i></p>
+<p><code>-A</code>, <code>--adjfile</code> <i>file</i></p>
 <dl>
 <dd>Specify an alternative path to the adjust file.</dd></dl>
-<p> <code>-a</code>, <code>&#8211;auto</code></p>
+<p> <code>-a</code>, <code>--auto</code></p>
 <dl>
 <dd>Read the clock mode (whether the hardware clock is set to UTC or local time) from the <i>adjtime</i> file, where <code><a href="/docs/linux/man/8-hwclock/">hwclock</a></code>(8) stores that information. This is the default.</dd></dl>
-<p> <code>&#8211;date</code> <i>timestamp</i></p>
+<p> <code>--date</code> <i>timestamp</i></p>
 <dl>
 <dd>Set the wakeup time to the value of the timestamp. Format of the timestamp can be any of the following:</dd></dl>
 <table BORDER>
@@ -82,16 +82,16 @@ description: "rtcwake – enter a system sleep state until specified wakeup time
 </td>
 </tr>
 </table>
-<p> <code>-d</code>, <code>&#8211;device</code> <i>device</i></p>
+<p> <code>-d</code>, <code>--device</code> <i>device</i></p>
 <dl>
 <dd>Use the specified <i>device</i> instead of <code>rtc0</code> as realtime clock. This option is only relevant if your system has more than one RTC. You may specify <code>rtc1</code>, <code>rtc2</code>, &#8230; here.</dd></dl>
-<p> <code>-l</code>, <code>&#8211;local</code></p>
+<p> <code>-l</code>, <code>--local</code></p>
 <dl>
 <dd>Assume that the hardware clock is set to local time, regardless of the contents of the <i>adjtime</i> file.</dd></dl>
-<p> <code>&#8211;list-modes</code></p>
+<p> <code>--list-modes</code></p>
 <dl>
-<dd>List available <code>&#8211;mode</code> option arguments.</dd></dl>
-<p> <code>-m</code>, <code>&#8211;mode</code> <i>mode</i></p>
+<dd>List available <code>--mode</code> option arguments.</dd></dl>
+<p> <code>-m</code>, <code>--mode</code> <i>mode</i></p>
 <dl>
 <dd>Go into the given standby state. Valid values for <i>mode</i> are: </dd>
 <p> <code>standby</code></p>
@@ -122,25 +122,25 @@ description: "rtcwake – enter a system sleep state until specified wakeup time
 <dl>
 <dd>Print alarm information in format: &quot;alarm: off|on &lt;time&gt;&quot;. The time is in ctime() output format, e.g., &quot;alarm: on Tue Nov 16 04:48:45 2010&quot;.</dd></dl>
 </dl>
-<p> <code>-n</code>, <code>&#8211;dry-run</code></p>
+<p> <code>-n</code>, <code>--dry-run</code></p>
 <dl>
 <dd>This option does everything apart from actually setting up the alarm, suspending the system, or waiting for the alarm.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;seconds</code> <i>seconds</i></p>
+<p> <code>-s</code>, <code>--seconds</code> <i>seconds</i></p>
 <dl>
 <dd>Set the wakeup time to <i>seconds</i> in the future from now.</dd></dl>
-<p> <code>-t</code>, <code>&#8211;time</code> <i>time_t</i></p>
+<p> <code>-t</code>, <code>--time</code> <i>time_t</i></p>
 <dl>
 <dd>Set the wakeup time to the absolute time <i>time_t</i>. <i>time_t</i> is the time in seconds since 1970-01-01, 00:00 UTC. Use the <code><a href="/docs/linux/man/1-date/">date</a></code>(1) tool to convert between human-readable time and <i>time_t</i>.</dd></dl>
-<p> <code>-u</code>, <code>&#8211;utc</code></p>
+<p> <code>-u</code>, <code>--utc</code></p>
 <dl>
 <dd>Assume that the hardware clock is set to UTC (Universal Time Coordinated), regardless of the contents of the <i>adjtime</i> file.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;verbose</code></p>
+<p> <code>-v</code>, <code>--verbose</code></p>
 <dl>
 <dd>Be verbose.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
 <dd>Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help text and exit.</dd></dl>
 <h2>Notes</h2>

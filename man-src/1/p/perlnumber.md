@@ -5,6 +5,7 @@ name: "perlnumber"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlnumber/"
+description: "perlnumber - semantics of numbers and numeric operations in Perl"
 ---
 
 perlnumber - semantics of numbers and numeric operations in Perl 

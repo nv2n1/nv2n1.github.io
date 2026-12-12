@@ -65,112 +65,112 @@ description: "cpfind – Feature matching for panoramic stitching"
 <p> For speed reasons cpfind is using images, which are scaled to their half width and height, to find keypoints. With the switch &#8211;fullscale cpfind is working on the full scale images. This takes longer but can provide &#8220;better&#8221; and/or more control points. </p>
 <p> The feature description step can be fine-tuned by the parameters:</p>
 <dl>
-<dt><code>&#8211;sieve1width</code> &lt;int&gt;</dt>
+<dt><code>--sieve1width</code> &lt;int&gt;</dt>
 <dd> Sieve 1: Number of buckets on width (default: 10)</dd>
-<dt><code>&#8211;sieve1height</code> &lt;int&gt;</dt>
+<dt><code>--sieve1height</code> &lt;int&gt;</dt>
 <dd> Sieve 1: Number of buckets on height (default: 10)</dd>
-<dt><code>&#8211;sieve1size</code> &lt;int&gt;</dt>
+<dt><code>--sieve1size</code> &lt;int&gt;</dt>
 <dd> Sieve 1: Max points per bucket (default: 100)</dd>
-<dt><code>&#8211;kdtreesteps</code> &lt;int&gt;</dt>
+<dt><code>--kdtreesteps</code> &lt;int&gt;</dt>
 <dd> KDTree: search steps (default: 200)</dd>
-<dt><code>&#8211;kdtreeseconddist</code> &lt;double&gt;</dt>
-<dd></dd></dl>
+<dt><code>--kdtreeseconddist</code> &lt;double&gt;</dt>
+</dl>
 <p> KDTree: distance of 2nd match (default: 0.25) </p>
 <p> Cpfind stores maximal sieve1width * sieve1height * sieve1size keypoints per image. If you have only a small overlap, e.g. for 360 degree panorama shoot with fisheye images, you can get better results if you increase sieve1size. You can also try to increase sieve1width and/or sieve1height.</p>
 <h3>Feature matching</h3>
 <p> Fine-tuning of the matching step by the following parameters:</p>
 <dl>
-<dt><code>&#8211;ransaciter</code> &lt;int&gt;</dt>
+<dt><code>--ransaciter</code> &lt;int&gt;</dt>
 <dd> Ransac: iterations (default: 1000)</dd>
-<dt><code>&#8211;ransacdist</code> &lt;int&gt;</dt>
+<dt><code>--ransacdist</code> &lt;int&gt;</dt>
 <dd> Ransac: homography estimation distance threshold (pixels) (default: 25)</dd>
-<dt><code>&#8211;ransacmode</code> (auto, hom, rpy, rpyv, rpyb)</dt>
+<dt><code>--ransacmode</code> (auto, hom, rpy, rpyv, rpyb)</dt>
 <dd> Select the model used in the ransac step. </dd>
 <p> hom: Assume a homography. Only applicable for non-wide angle<br/>
-&nbsp;<wbr>&nbsp;<wbr>views. Uses the original panomatic code. It is also more flexible<br/>
-&nbsp;<wbr>&nbsp;<wbr>than required and can generate false matches, particularly if most<br/>
-&nbsp;<wbr>&nbsp;<wbr>of the matches are located on a single line. </p>
+&nbsp;&nbsp;views. Uses the original panomatic code. It is also more flexible<br/>
+&nbsp;&nbsp;than required and can generate false matches, particularly if most<br/>
+&nbsp;&nbsp;of the matches are located on a single line. </p>
 <p> rpy: Align images using roll, pitch and yaw. This requires a good<br/>
-&nbsp;<wbr>&nbsp;<wbr>estimate for the horizontal field of view&nbsp;<wbr>(and distortion, for<br/>
-&nbsp;<wbr>&nbsp;<wbr>heavily distorted images). It is the preferred mode if a<br/>
-&nbsp;<wbr>&nbsp;<wbr>calibrated lens is used, or the&nbsp;<wbr>HFOV&nbsp;<wbr>could be read successfully<br/>
-&nbsp;<wbr>&nbsp;<wbr>from the&nbsp;<wbr>EXIF&nbsp;<wbr>data. </p>
+&nbsp;&nbsp;estimate for the horizontal field of view&nbsp;(and distortion, for<br/>
+&nbsp;&nbsp;heavily distorted images). It is the preferred mode if a<br/>
+&nbsp;&nbsp;calibrated lens is used, or the&nbsp;HFOV&nbsp;could be read successfully<br/>
+&nbsp;&nbsp;from the&nbsp;EXIF&nbsp;data. </p>
 <p> rpyv: Align pair by optimizing roll, pitch, yaw and field of<br/>
 view. Should work without prior knowledge of the field of view,<br/>
 but might fail more often, due to error function used in the<br/>
 panotools optimizer, it tends to shrink the fov to 0. </p>
 <p> rpyvb: Align pair by optimizing roll, pitch, yaw, field of view and<br/>
-&nbsp;<wbr>the&nbsp;<wbr>&#8220;b&#8221;&nbsp;<wbr>distortion parameter.&nbsp;<wbr>&nbsp;<wbr>Probably very fragile, just<br/>
-&nbsp;<wbr>implemented for testing. </p>
+&nbsp;the&nbsp;&#8220;b&#8221;&nbsp;distortion parameter.&nbsp;&nbsp;Probably very fragile, just<br/>
+&nbsp;implemented for testing. </p>
 <p> auto: Use homography for images with hfov &lt; 65 degrees and rpy otherwise.</p>
-<dt><code>&#8211;minmatches</code> &lt;int&gt;</dt>
+<dt><code>--minmatches</code> &lt;int&gt;</dt>
 <dd> Minimum matches (default: 4)</dd>
-<dt><code>&#8211;sieve2width</code> &lt;int&gt;</dt>
+<dt><code>--sieve2width</code> &lt;int&gt;</dt>
 <dd> Sieve 2: Number of buckets on width (default: 5)</dd>
-<dt><code>&#8211;sieve2height</code> &lt;int&gt;</dt>
+<dt><code>--sieve2height</code> &lt;int&gt;</dt>
 <dd> Sieve 2: Number of buckets on height (default: 5)</dd>
-<dt><code>&#8211;sieve2size</code> &lt;int&gt;</dt>
+<dt><code>--sieve2size</code> &lt;int&gt;</dt>
 <dd> Sieve 2: Max points per bucket (default: 2) </dd>
 <p> Cpfind generates between minmatches and sieve2width * sieve2height * sieve2size control points between an image pair. (Default setting is between 4 and 50 (=5*5*2) control points per image pair.) If less then minmatches control points are found for a given image pairs these control points are disregarded and this image pair is considers as not connected. For narrow overlaps you can try to decrease minmatches, but this increases the risk of getting wrong control points.</dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;celesteRadius</code> &lt;int&gt;</dt>
+<dt><code>--celesteRadius</code> &lt;int&gt;</dt>
 <dd> Radius for celeste (default 20)</dd>
-<dt><code>&#8211;celesteThreshold</code> &lt;double&gt;</dt>
+<dt><code>--celesteThreshold</code> &lt;double&gt;</dt>
 <dd> Threshold for celeste (default 0.5)</dd>
-<dt><code>&#8211;celeste</code></dt>
+<dt><code>--celeste</code></dt>
 <dd> Run celeste sky identification after loading images, this ignores all features associated with &#8216;clouds&#8217;.</dd>
-<dt><code>-p &lt;string</code>, <code>&#8211;keypath</code> &lt;string&gt;</dt>
+<dt><code>-p &lt;string</code>, <code>--keypath</code> &lt;string&gt;</dt>
 <dd> Path to cache keyfiles</dd>
-<dt><code>&#8211;clean</code></dt>
+<dt><code>--clean</code></dt>
 <dd> Clean up cached keyfiles</dd>
-<dt><code>-c</code>, <code>&#8211;cache</code></dt>
+<dt><code>-c</code>, <code>--cache</code></dt>
 <dd> Caches keypoints to external file</dd>
-<dt><code>&#8211;kall</code></dt>
+<dt><code>--kall</code></dt>
 <dd> Write keyfiles for all images</dd>
-<dt><code>-k</code> &lt;int&gt;, <code>&#8211;writekeyfile</code> &lt;int&gt;</dt>
+<dt><code>-k</code> &lt;int&gt;, <code>--writekeyfile</code> &lt;int&gt;</dt>
 <dd> Write a keyfile for this image number (accepted multiple times)</dd>
-<dt><code>-o</code> &lt;string&gt;, <code>&#8211;output</code> &lt;string&gt;</dt>
+<dt><code>-o</code> &lt;string&gt;, <code>--output</code> &lt;string&gt;</dt>
 <dd> Output file, required</dd>
-<dt><code>-n</code> &lt;int&gt;, <code>&#8211;ncores</code> &lt;int&gt;</dt>
+<dt><code>-n</code> &lt;int&gt;, <code>--ncores</code> &lt;int&gt;</dt>
 <dd> Number of CPU/Cores (default:autodetect)</dd>
-<dt><code>-t</code>, <code>&#8211;test</code></dt>
+<dt><code>-t</code>, <code>--test</code></dt>
 <dd> Enables test mode</dd>
-<dt><code>&#8211;fullscale</code></dt>
+<dt><code>--fullscale</code></dt>
 <dd> Uses full scale image to detect keypoints (default:false)</dd>
-<dt><code>&#8211;sieve1width</code> &lt;int&gt;</dt>
+<dt><code>--sieve1width</code> &lt;int&gt;</dt>
 <dd> Sieve 1 : Number of buckets on width (default : 10)</dd>
-<dt><code>&#8211;sieve1height</code> &lt;int&gt;</dt>
+<dt><code>--sieve1height</code> &lt;int&gt;</dt>
 <dd> Sieve 1 : Number of buckets on height (default : 10)</dd>
-<dt><code>&#8211;sieve1size</code> &lt;int&gt;</dt>
+<dt><code>--sieve1size</code> &lt;int&gt;</dt>
 <dd> Sieve 1 : Max points per bucket (default : 100)</dd>
-<dt><code>&#8211;kdtreesteps</code> &lt;int&gt;</dt>
+<dt><code>--kdtreesteps</code> &lt;int&gt;</dt>
 <dd> KDTree : search steps (default : 200)</dd>
-<dt><code>&#8211;kdtreeseconddist</code> &lt;double&gt;</dt>
+<dt><code>--kdtreeseconddist</code> &lt;double&gt;</dt>
 <dd> KDTree : distance of 2nd match (default : 0.15)</dd>
-<dt><code>&#8211;multirow</code></dt>
+<dt><code>--multirow</code></dt>
 <dd> Enable heuristic multi row matching (default: off)</dd>
-<dt><code>&#8211;linearmatch</code></dt>
+<dt><code>--linearmatch</code></dt>
 <dd> Enable linear images matching (default : all pairs)</dd>
-<dt><code>&#8211;linearmatchlen</code> &lt;int&gt;</dt>
+<dt><code>--linearmatchlen</code> &lt;int&gt;</dt>
 <dd> Number of images to match in linear matching (default:1)</dd>
-<dt><code>&#8211;minmatches</code> &lt;int&gt;</dt>
+<dt><code>--minmatches</code> &lt;int&gt;</dt>
 <dd> Minimum matches (default : 4)</dd>
-<dt><code>&#8211;ransaciter</code> &lt;int&gt;</dt>
+<dt><code>--ransaciter</code> &lt;int&gt;</dt>
 <dd> Ransac : iterations (default : 1000)</dd>
-<dt><code>&#8211;ransacdist</code> &lt;int&gt;</dt>
+<dt><code>--ransacdist</code> &lt;int&gt;</dt>
 <dd> Ransac : homography estimation distance threshold (pixels) (default : 25)</dd>
-<dt><code>&#8211;sieve2width</code> &lt;int&gt;</dt>
+<dt><code>--sieve2width</code> &lt;int&gt;</dt>
 <dd> Sieve 2 : Number of buckets on width (default : 5)</dd>
-<dt><code>&#8211;sieve2height</code> &lt;int&gt;</dt>
+<dt><code>--sieve2height</code> &lt;int&gt;</dt>
 <dd> Sieve 2 : Number of buckets on height (default : 5)</dd>
-<dt><code>&#8211;sieve2size</code> &lt;int&gt;</dt>
+<dt><code>--sieve2size</code> &lt;int&gt;</dt>
 <dd> Sieve 2 : Max points per bucket (default : 2)</dd>
-<dt><code>&#8212;</code>, <code>&#8211;ignore_rest</code></dt>
+<dt><code>&#8212;</code>, <code>--ignore_rest</code></dt>
 <dd> Ignores the rest of the labeled arguments following this flag.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Displays version information and exits.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Displays usage information and exits.</dd></dl>
 <h2>AUTHORS</h2>
 <p> Anael Orlinski, Pablo d&#8217;Angelo, Antoine Deleforge, Thomas Modes </p>

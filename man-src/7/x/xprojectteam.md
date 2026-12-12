@@ -4,6 +4,7 @@ name: "xprojectteam"
 section: "7"
 letter: "x"
 url: "/docs/linux/man/7-xprojectteam/"
+description: "X.Org, XProjectTeam - X.Org Group information"
 ---
 
 X.Org, XProjectTeam - X.Org Group information

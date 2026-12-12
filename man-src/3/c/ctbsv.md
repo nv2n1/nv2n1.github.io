@@ -17,8 +17,7 @@ description: "ctbsv.f –"
 <h3>subroutine ctbsv (characterUPLO, characterTRANS, characterDIAG, integerN, integerK, complex, dimension(lda,*)A, integerLDA, complex, dimension(*)X, integerINCX)</h3>
 <p> <code>CTBSV</code> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CTBSV  solves one of the systems of equations
     A*x = b,   or   A**T*x = b,   or   A**H*x = b,
@@ -28,11 +27,10 @@ description: "ctbsv.f –"
  No test for singularity or near-singularity is included in this
  routine. Such tests must be performed before calling this routine.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>UPLO</i> </dd>
+<dd> <i>UPLO</i> </dd>
 <pre>
           UPLO is CHARACTER*1
            On entry, UPLO specifies whether the matrix is an upper or
@@ -133,22 +131,19 @@ description: "ctbsv.f –"
            On entry, INCX specifies the increment for the elements of
            X. INCX must not be zero.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   Level 2 Blas routine.
   -- Written on 22-October-1986.
@@ -157,7 +152,7 @@ description: "ctbsv.f –"
      Sven Hammarling, Nag Central Office.
      Richard Hanson, Sandia National Labs.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 190 of file ctbsv.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

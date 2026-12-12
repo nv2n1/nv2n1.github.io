@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemdirectory_entrydirectory_entry"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemdirectory_entrydirectory_entry/"
+description: "std::experimental::filesystem::directory_entry::directory_entry - std::experimental::filesystem::directory_entry::directory_entry"
 ---
 
 std::experimental::filesystem::directory_entry::directory_entry - std::experimental::filesystem::directory_entry::directory_entry

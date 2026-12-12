@@ -35,8 +35,7 @@ va_alist alist;
 <p> The callbacks are functions with indefinite extent: <i>callback</i> is only deallocated when <code>free_callback(</code><i>callback</i><code>)</code> is called. </p>
 <p> <code>is_callback(</code><i>callback</i><code>)</code> checks whether the C function <i>callback</i> was produced by a call to <i>alloc_callback</i>. If this returns true, the arguments given to <i>alloc_callback</i> can be retrieved:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>callback_address(</code><i>callback</i><code>)</code> returns <i>&amp;function</i>, </p>
 <p> <code>callback_data(</code><i>callback</i><code>)</code> returns <i>data</i>.</dd></dl>
 <h2>VACALL MACROS</h2>

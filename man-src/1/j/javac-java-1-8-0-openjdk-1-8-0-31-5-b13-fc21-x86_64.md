@@ -584,7 +584,7 @@ description: "javac – Reads Java class and interface definitions and compiles 
 <pre><code>-sourcepath /java/pubs/ws/1.3/src/share/classes</code></pre>
 </dd></dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> Create a file named classes that contains the following: </p>
 <dl>
 <dd>

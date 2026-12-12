@@ -32,7 +32,7 @@ description: "clalsd.f –"
  which subtract like the Cray XMP, Cray YMP, Cray C 90, or Cray 2.
  It could conceivably fail on hexadecimal or decimal machines
  without guard digits, but we know of none.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -97,7 +97,7 @@ description: "clalsd.f –"
  &gt; 0: The algorithm failed to compute a singular value while
  working on the submatrix lying in rows and columns
  INFO/(N+1) through MOD(INFO,N+1).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -110,8 +110,8 @@ description: "clalsd.f –"
 <p> <code>Contributors: </code></p>
 <dl COMPACT>
 <dd>Ming Gu and Ren-Cang Li, Computer Science Division, University of California at Berkeley, USA </dd>
-<p>&nbsp;<wbr>Osni Marques, LBNL/NERSC, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;Osni Marques, LBNL/NERSC, USA&nbsp; </p>
+<p>&nbsp;</dl>
 <p> Definition at line 186 of file clalsd.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

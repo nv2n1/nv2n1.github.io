@@ -11,8 +11,8 @@ description: "pbs_selstat – obtain status of selected pbs batch jobs"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre>struct batch_status *pbs_selstat(int connect, struct attropl&nbsp;<wbr>*sel_list,
-char&nbsp;<wbr>*extend)
+<pre>struct batch_status *pbs_selstat(int connect, struct attropl&nbsp;*sel_list,
+char&nbsp;*extend)
 void pbs_statfree(struct batch_status *psj)</pre>
 <h2>Description</h2>
 <p>Issue a batch request to examine the status of jobs which meet certain criteria. <code>pbs_selstat</code>() returns a list of batch_status structures for those jobs which met the selection criteria. This function is a combination of <code>pbs_selectjobs</code>() and <code>pbs_statjob</code>(). It is an extension to the POSIX Batch standard. Initially all batch jobs are selected for which the user is authorized to query status. This set may be reduced or filtered by specifying certain attributes of the jobs. A <i>Select Status</i> batch request is generated and sent to the server over the connection specified by <i> which is the return value of </i><code>pbs_connect</code>(). The parameter, <i> is a pointer to an attropl </i> structure which is defined in pbs_ifl.h as: struct attrl {<br/>
@@ -22,8 +22,7 @@ void pbs_statfree(struct batch_status *psj)</pre>
     char *value;<br/>
 }; The <i> </i> list is terminated by the first entry where <code> is a null pointer. The member points to a string which is the name of the attribute. Not all of the job attributes may be used as a selection criteria. The member points to a string which is the name of a resource. This member is only used when is set to ATTR_l, otherwise it should be a pointer to a null string. The member points to a string which is the value of the attribute or resource. The attribute names are defined in pbs_ifl.h: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>#define ATTR_a Execution_Time</dt>
 <dd>Select based upon the job&#8217;s execution time.</dd>
 <dt>#define ATTR_A Account_Name</dt>

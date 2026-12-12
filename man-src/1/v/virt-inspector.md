@@ -29,47 +29,40 @@ virt - inspector[--options] - d domname virt - inspector[--options] - a disk.img
 <p> All of the information available from virt-inspector is also available through the core libguestfs inspection API (see &#8220;INSPECTION&#8221; in <i>guestfs</i>(3)). The same information can also be fetched using guestfish or via libguestfs bindings in many programming languages (see &#8220;GETTING INSPECTION DATA FROM THE LIBGUESTFS API&#8221;).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display brief help.</dd>
 <dt><code>-a</code> file</dt>
-<dd>
-</dd><dt><code>&#8211;add</code> file</dt>
+<dt><code>--add</code> file</dt>
 <dd> Add <i>file</i> which should be a disk image from a virtual machine. If the virtual machine has multiple block devices, you must supply all of them with separate <i>-a</i> options. </dd>
 <p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format=..</i> option.</p>
 <dt><code>-a</code> URI</dt>
-<dd>
-</dd><dt><code>&#8211;add</code> URI</dt>
+<dt><code>--add</code> URI</dt>
 <dd> Add a remote disk. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
 <dt><code>-c </code><code>URI</code></dt>
-<dd>
-</dd><dt><code>&#8211;connect </code><code>URI</code></dt>
+<dt><code>--connect </code><code>URI</code></dt>
 <dd> If using libvirt, connect to the given <i></i><i>URI</i><i></i>. If omitted, then we connect to the default libvirt hypervisor. </dd>
 <p> Libvirt is only used if you specify a <tt>&quot;domname&quot;</tt> on the command line. If you specify guest block devices directly (<i>-a</i>), then libvirt is not used at all.</p>
 <dt><code>-d</code> guest</dt>
-<dd>
-</dd><dt><code>&#8211;domain</code> guest</dt>
+<dt><code>--domain</code> guest</dt>
 <dd> Add all the disks from the named libvirt guest. Domain UUIDs can be used instead of names.</dd>
-<dt><code>&#8211;echo-keys</code></dt>
+<dt><code>--echo-keys</code></dt>
 <dd> When prompting for keys and passphrases, virt-inspector normally turns echoing off so you cannot see what you are typing. If you are not worried about Tempest attacks and there is no one else in the room you can specify this flag to see what you are typing.</dd>
-<dt><code>&#8211;format=raw|qcow2|..</code></dt>
-<dd>
-</dd><dt><code>&#8211;format</code></dt>
+<dt><code>--format=raw|qcow2|..</code></dt>
+<dt><code>--format</code></dt>
 <dd> Specify the format of disk images given on the command line. If this is omitted then the format is autodetected from the content of the disk image. </dd>
 <p> If disk images are requested from libvirt, then this program asks libvirt for this information. In this case, the value of the format parameter is ignored. </p>
 <p> If working with untrusted raw-format guest disk images, you should ensure the format is always specified.</p>
-<dt><code>&#8211;keys-from-stdin</code></dt>
+<dt><code>--keys-from-stdin</code></dt>
 <dd> Read key or passphrase parameters from stdin. The default is to try to read passphrases from the user by opening <i>/dev/tty</i>.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enable verbose messages for debugging.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version number and exit.</dd>
 <dt><code>-x</code></dt>
 <dd> Enable tracing of libguestfs API calls.</dd>
-<dt><code>&#8211;xpath</code> query</dt>
+<dt><code>--xpath</code> query</dt>
 <dd> Perform an XPath query on the XML on stdin, and print the result on stdout. In this mode virt-inspector simply runs an XPath query; all other inspection functions are disabled. See &#8220;XPATH QUERIES&#8221; below for some examples.</dd></dl>
 <h2>OLD-STYLE COMMAND LINE ARGUMENTS</h2>
 <p> Previous versions of virt-inspector allowed you to write either: </p>

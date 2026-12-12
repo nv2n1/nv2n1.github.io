@@ -15,13 +15,13 @@ description: "laptop-detect – attempt to detect a laptop"
 <p> Laptop-detect attempts to determine whether it is being run on a laptop or a desktop and appraises its caller of this.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code> <code>&#8211;help</code></dt>
+<dt><code>-h</code> <code>--help</code></dt>
 <dd> Output help information and exit.</dd>
-<dt><code>-v</code> <code>&#8211;verbose</code></dt>
+<dt><code>-v</code> <code>--verbose</code></dt>
 <dd> be verbose (messages go to STDOUT)</dd>
-<dt><code>-V</code> <code>&#8211;version</code></dt>
+<dt><code>-V</code> <code>--version</code></dt>
 <dd> Output version information and exit.</dd>
-<dt><code>-D</code> <code>&#8211;debug</code></dt>
+<dt><code>-D</code> <code>--debug</code></dt>
 <dd> Debug mode.</dd></dl>
 <h2>EXIT STATUS</h2>
 <pre>

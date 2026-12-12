@@ -13,31 +13,31 @@ description: "bjam – Command-line utility to build Boost-related C++ projects 
 <p> <code>bjam</code> [-a] [-dx] [-fx] [-jx] [-lx] [-n] [-ox] [-px] [-q] [-sx=y] [-tx] [-v] [&#8211;x] </p>
 <p> <i>bjam</i> accepts the following options: </p>
 <p> <code>-a</code> </p>
-<p>&nbsp;<wbr>Build all targets, even if they are current </p>
+<p>&nbsp;Build all targets, even if they are current </p>
 <p> <code>-dx</code> </p>
-<p>&nbsp;<wbr>Set the debug level to x&nbsp;<wbr>(0-9) </p>
+<p>&nbsp;Set the debug level to x&nbsp;(0-9) </p>
 <p> <code>-fx</code> </p>
-<p>&nbsp;<wbr>Read x instead of Jambase </p>
+<p>&nbsp;Read x instead of Jambase </p>
 <p> <code>-jx</code> </p>
-<p>&nbsp;<wbr>Run up to x shell commands concurrently </p>
+<p>&nbsp;Run up to x shell commands concurrently </p>
 <p> <code>-lx</code> </p>
-<p>&nbsp;<wbr>Limit actions to x number of seconds after which they are stopped </p>
+<p>&nbsp;Limit actions to x number of seconds after which they are stopped </p>
 <p> <code>-n</code> </p>
-<p>&nbsp;<wbr>Don&#8217;t actually execute the updating actions </p>
+<p>&nbsp;Don&#8217;t actually execute the updating actions </p>
 <p> <code>-ox</code> </p>
-<p>&nbsp;<wbr>Write the updating actions to file x </p>
+<p>&nbsp;Write the updating actions to file x </p>
 <p> <code>-px</code> </p>
-<p>&nbsp;<wbr>x=0, pipes action stdout and stderr merged into action output </p>
+<p>&nbsp;x=0, pipes action stdout and stderr merged into action output </p>
 <p> <code>-q</code> </p>
-<p>&nbsp;<wbr>Quit quickly as soon as a target fails </p>
+<p>&nbsp;Quit quickly as soon as a target fails </p>
 <p> <code>-sx=y</code> </p>
-<p>&nbsp;<wbr>Set variable x=y, overriding environment </p>
+<p>&nbsp;Set variable x=y, overriding environment </p>
 <p> <code>-tx</code> </p>
-<p>&nbsp;<wbr>Rebuild x, even if it is up-to-date </p>
+<p>&nbsp;Rebuild x, even if it is up-to-date </p>
 <p> <code>-v</code> </p>
-<p>&nbsp;<wbr>Print the version of jam and exit </p>
-<p> <code>&#8211;x</code> </p>
-<p>&nbsp;<wbr>Option is ignored</p>
+<p>&nbsp;Print the version of jam and exit </p>
+<p> <code>--x</code> </p>
+<p>&nbsp;Option is ignored</p>
 <h2>DESCRIPTION</h2>
 <p> This section provides the information necessary to create your own projects using <i>Boost.Build</i> The information provided here is relatively high-level, and Chapter 6, Reference as well as the on-line help system must be used to obtain low-level documentation (see &#8211;help) </p>
 <p> <i>Boost.Build</i> actually consists of two parts &#8211; <i>Boost.Jam</i>, a build engine with its own interpreted language, and <i>Boost.Build</i> itself, implemented in <i>Boost.Jam&#8217;s</i> language. The chain of events when you type bjam on the command line is as follows:</p>
@@ -66,7 +66,7 @@ description: "bjam – Command-line utility to build Boost-related C++ projects 
 <p> <i>Boost.Build</i> has a few unique concepts that are introduced in this section. The best way to explain the concepts is by comparison with more classical build tools </p>
 <p> When using any flavour of make, you directly specify targets and commands that are used to create them from other target. The below example creates a.o from a.c using a hardcoded compiler invocation command </p>
 <p> a.o: a.c </p>
-<p>&nbsp;<wbr>g++&nbsp;<wbr>-o a.o -g a.c </p>
+<p>&nbsp;g++&nbsp;-o a.o -g a.c </p>
 <p> This is rather low-level description mechanism and it is hard to adjust commands, options, and sets of created targets depending on the used compiler and operating system. </p>
 <p> To improve portability, most modern build system provide a set of higher-level functions that can be used in build description files. Consider this example: </p>
 <p> add_program (&#8216;a&#8217;, &#8216;a.c&#8217;) </p>
@@ -87,4 +87,4 @@ description: "bjam – Command-line utility to build Boost-related C++ projects 
 <h2>COPYRIGHT</h2>
 <p> Boost Software License &#8211; Version 1.0 &#8211; August 17th, 2003 </p>
 <p> See the LICENSE_1_0.txt file for more information on that license, or directly on Internet: </p>
-<p>&nbsp;<wbr><a rel="nofollow" href="http://www.boost.org/LICENSE_1_0.txt">http://www.boost.org/LICENSE_1_0.txt</a>&nbsp;<wbr> </p>
+<p>&nbsp;<a rel="nofollow" href="http://www.boost.org/LICENSE_1_0.txt">http://www.boost.org/LICENSE_1_0.txt</a>&nbsp; </p>

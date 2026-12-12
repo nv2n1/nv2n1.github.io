@@ -15,9 +15,9 @@ description: "printcbm – list a Commodore BASIC file"
 <p> <code>printcbm</code> lists all lines of the specified Commodore BASIC program. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version of program. </dd>
 </dl>
 <h2>SEE ALSO</h2>

@@ -10,7 +10,7 @@ description: "mt – control magnetic tape drive operation"
 
 <p> mt &#8211; control magnetic tape drive operation </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mt</code> [<code>-V</code>] [<code>-f</code> <i>device</i>] [<code>&#8211;file=</code><i>device</i>] [<code>&#8211;rsh-command=</code><i>command</i>] [<code>&#8211;version</code>] <i>operation</i> [<i>count</i>]</p>
+<p> <code>mt</code> [<code>-V</code>] [<code>-f</code> <i>device</i>] [<code>--file=</code><i>device</i>] [<code>--rsh-command=</code><i>command</i>] [<code>--version</code>] <i>operation</i> [<i>count</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> This manual page documents the GNU version of <code>mt</code>. <code>mt</code> performs the given <i>operation</i>, which must be one of the tape operations listed below, on a tape drive. </p>
 <p> The default tape device to operate on is taken from the file <code>/usr/include/sys/mtio.h</code> when <code>mt</code> is compiled. It can be overridden by giving a device file name in the environment variable <code>TAPE</code> or by a command line option (see below), which also overrides the environment variable. </p>
@@ -50,11 +50,11 @@ description: "mt – control magnetic tape drive operation"
 <p> <code>mt</code> exits with a status of 0 if the operation succeeded, 1 if the operation or device name given was invalid, or 2 if the operation failed.</p>
 <h3>OPTIONS</h3>
 <dl>
-<dt><code>-f</code>, <code>&#8211;file=</code><i>device</i></dt>
+<dt><code>-f</code>, <code>--file=</code><i>device</i></dt>
 <dd> Use <i>device</i> as the file name of the tape drive to operate on. To use a tape drive on another machine, use a filename that starts with `HOSTNAME:&#8217;. The hostname can be preceded by a username and an `@&#8217; to access the remote tape drive as that user, if you have permission to do so (typically an entry in that user&#8217;s `~/.rhosts&#8217; file).</dd>
-<dt><code>&#8211;rsh-command=</code><i>command</i></dt>
+<dt><code>--rsh-command=</code><i>command</i></dt>
 <dd> Notifies <code>mt</code> that it should use <i>command</i> to communicate with remote devices instead of <code>/usr/bin/ssh</code> or <code>/usr/bin/rsh</code>.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print the version number of <code>mt</code>.</dd></dl>
 <h2>BUG REPORTS</h2>
 <p> Report bugs to &lt;bug-cpio [at] gnu.org&gt;.</p>

@@ -4,6 +4,7 @@ name: "stdbasic_regex"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbasic_regex/"
+description: "std::basic_regex<CharT,Traits>::~basic_regex - std::basic_regex<CharT,Traits>::~basic_regex"
 ---
 
 std::basic_regex&lt;CharT,Traits&gt;::~basic_regex - std::basic_regex&lt;CharT,Traits&gt;::~basic_regex

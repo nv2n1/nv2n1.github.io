@@ -4,6 +4,7 @@ name: "synchronize_irq"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-synchronize_irq/"
+description: "synchronize_irq - wait for pending IRQ handlers (on other CPUs)"
 ---
 
 synchronize_irq - wait for pending IRQ handlers (on other CPUs)
@@ -15,7 +16,7 @@ synchronize_irq - wait for pending IRQ handlers (on other CPUs)
 <h2>Arguments</h2>
 
 <i>irq</i>
-<dl><dd></dd><dd>interrupt number to wait for</dd></dl>
+<dl><dd>interrupt number to wait for</dd></dl>
 
 <h2>Description</h2>
 

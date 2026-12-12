@@ -14,9 +14,9 @@ description: "ninja – small build system closest in spirit to Make"
 <p> if targets are unspecified, builds the &#8216;default&#8217; target (see manual).</p>
 <h3>options:</h3>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> print ninja version (&quot;1.10.1&quot;)</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> show all command lines while building</dd>
 <dt><code>-C</code> DIR</dt>
 <dd> change to DIR before doing anything else</dd>
@@ -34,8 +34,7 @@ description: "ninja – small build system closest in spirit to Make"
 <dd> enable debugging (use &#8216;-d list&#8217; to list modes)</dd>
 <dt><code>-t</code> TOOL</dt>
 <dd> run a subtool (use &#8216;-t list&#8217; to list subtools)</dd>
-<dt>
-</dt><dd> terminates toplevel options; further flags are passed to the tool</dd>
+<dd> terminates toplevel options; further flags are passed to the tool</dd>
 <dt><code>-w</code> FLAG</dt>
 <dd> adjust warnings (use &#8216;-w list&#8217; to list warnings)</dd></dl>
 <h2>AUTHOR</h2>

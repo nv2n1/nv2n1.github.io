@@ -4,6 +4,7 @@ name: "wl_array"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-wl_array/"
+description: "wl_array(3) Linux manual page"
 ---
 
 wl_array -

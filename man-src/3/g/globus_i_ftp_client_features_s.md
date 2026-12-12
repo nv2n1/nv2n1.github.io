@@ -5,6 +5,7 @@ name: "globus_i_ftp_client_features_s"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_i_ftp_client_features_s/"
+description: "globus_i_ftp_client_features_s - FTP server features we are interested in."
 ---
 
 globus_i_ftp_client_features_s - 

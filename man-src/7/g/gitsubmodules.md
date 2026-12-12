@@ -33,11 +33,11 @@ git &lt;command&gt; --recurse-submodules</pre>
 <h2>The Configuration Of Submodules</h2>
 <p>Submodule operations can be configured using the following mechanisms (from highest to lowest precedence): </p>
 <dl>
-<dd>&bull; The command line for those commands that support taking submodules as part of their pathspecs. Most commands have a boolean flag <code>&#8211;recurse-submodules</code> which specify whether to recurse into submodules. Examples are <code>grep</code> and <code>checkout</code>. Some commands take enums, such as <code>fetch</code> and <code>push</code>, where you can specify how submodules are affected.</dd></dl>
+<dd>&bull; The command line for those commands that support taking submodules as part of their pathspecs. Most commands have a boolean flag <code>--recurse-submodules</code> which specify whether to recurse into submodules. Examples are <code>grep</code> and <code>checkout</code>. Some commands take enums, such as <code>fetch</code> and <code>push</code>, where you can specify how submodules are affected.</dd></dl>
 <dl>
 <dd>&bull; The configuration inside the submodule. This includes <code>$GIT_DIR/config</code> in the submodule, but also settings in the tree such as a <code>.gitattributes</code> or <code>.gitignore</code> files that specify behavior of commands inside the submodule. </dd>
-<p> For example an effect from the submodule&#8217;s <code>.gitignore</code> file would be observed when you run <code>git status &#8211;ignore-submodules=none</code> in the superproject. This collects information from the submodule&#8217;s working directory by running <code>status</code> in the submodule while paying attention to the <code>.gitignore</code> file of the submodule. </p>
-<p> The submodule&#8217;s <code>$GIT_DIR/config</code> file would come into play when running <code>git push &#8211;recurse-submodules=check</code> in the superproject, as this would check if the submodule has any changes not published to any remote. The remotes are configured in the submodule as usual in the <code>$GIT_DIR/config</code> file.</dl>
+<p> For example an effect from the submodule&#8217;s <code>.gitignore</code> file would be observed when you run <code>git status --ignore-submodules=none</code> in the superproject. This collects information from the submodule&#8217;s working directory by running <code>status</code> in the submodule while paying attention to the <code>.gitignore</code> file of the submodule. </p>
+<p> The submodule&#8217;s <code>$GIT_DIR/config</code> file would come into play when running <code>git push --recurse-submodules=check</code> in the superproject, as this would check if the submodule has any changes not published to any remote. The remotes are configured in the submodule as usual in the <code>$GIT_DIR/config</code> file.</dl>
 <dl>
 <dd>&bull; The configuration file <code>$GIT_DIR/config</code> in the superproject. Git only recurses into active submodules (see &quot;ACTIVE SUBMODULES&quot; section below). </dd>
 <p> If the submodule is not yet initialized, then the configuration inside the submodule does not exist yet, so where to obtain the submodule from is configured here for example.</dl>
@@ -145,7 +145,7 @@ git ls-files --recurse-submodules</pre>
 </dd></dl>
 <dl>
 <dd> <code>Note</code>  </dd>
-<p> <code>git ls-files</code> also requires its own <code>&#8211;recurse-submodules</code> flag. </p>
+<p> <code>git ls-files</code> also requires its own <code>--recurse-submodules</code> flag. </p>
 </dl>
 <dl>
 <dd>

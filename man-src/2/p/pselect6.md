@@ -45,16 +45,13 @@ int pselect(int nfds, fd_set *readfds, fd_set *writefds,
 <dl>
 <dt><i>readfds</i></dt>
 <dd> The file descriptors in this set are watched to see if they are ready for reading. A file descriptor is ready for reading if a read operation will not block; in particular, a file descriptor is also ready on end-of-file.</dd>
-<dt>
-</dt><dd> After <code>select</code>() has returned, <i>readfds</i> will be cleared of all file descriptors except for those that are ready for reading.</dd>
+<dd> After <code>select</code>() has returned, <i>readfds</i> will be cleared of all file descriptors except for those that are ready for reading.</dd>
 <dt><i>writefds</i></dt>
 <dd> The file descriptors in this set are watched to see if they are ready for writing. A file descriptor is ready for writing if a write operation will not block. However, even if a file descriptor indicates as writable, a large write may still block.</dd>
-<dt>
-</dt><dd> After <code>select</code>() has returned, <i>writefds</i> will be cleared of all file descriptors except for those that are ready for writing.</dd>
+<dd> After <code>select</code>() has returned, <i>writefds</i> will be cleared of all file descriptors except for those that are ready for writing.</dd>
 <dt><i>exceptfds</i></dt>
 <dd> The file descriptors in this set are watched for &quot;exceptional conditions&quot;. For examples of some exceptional conditions, see the discussion of <code>POLLPRI</code> in <code><a href="/docs/linux/man/2-poll/">poll</a></code>(2).</dd>
-<dt>
-</dt><dd> After <code>select</code>() has returned, <i>exceptfds</i> will be cleared of all file descriptors except for those for which an exceptional condition has occurred.</dd>
+<dd> After <code>select</code>() has returned, <i>exceptfds</i> will be cleared of all file descriptors except for those for which an exceptional condition has occurred.</dd>
 <dt><i>nfds</i></dt>
 <dd> This argument should be set to the highest-numbered file descriptor in any of the three sets, plus 1. The indicated file descriptors in each set are checked, up to this limit (but see BUGS).</dd>
 <dt><i>timeout</i></dt>
@@ -68,12 +65,9 @@ int pselect(int nfds, fd_set *readfds, fd_set *writefds,
 <dt>&bull;</dt>
 <dd> the timeout expires.</dd></dl>
 </dl>
-<dt>
-</dt><dd> Note that the <i>timeout</i> interval will be rounded up to the system clock granularity, and kernel scheduling delays mean that the blocking interval may overrun by a small amount.</dd>
-<dt>
-</dt><dd> If both fields of the <i>timeval</i> structure are zero, then <code>select</code>() returns immediately. (This is useful for polling.)</dd>
-<dt>
-</dt><dd> If <i>timeout</i> is specified as NULL, <code>select</code>() blocks indefinitely waiting for a file descriptor to become ready.</dd></dl>
+<dd> Note that the <i>timeout</i> interval will be rounded up to the system clock granularity, and kernel scheduling delays mean that the blocking interval may overrun by a small amount.</dd>
+<dd> If both fields of the <i>timeval</i> structure are zero, then <code>select</code>() returns immediately. (This is useful for polling.)</dd>
+<dd> If <i>timeout</i> is specified as NULL, <code>select</code>() blocks indefinitely waiting for a file descriptor to become ready.</dd></dl>
 <h3>pselect()</h3>
 <p> The <code>pselect</code>() system call allows an application to safely wait until either a file descriptor becomes ready or until a signal is caught. </p>
 <p> The operation of <code>select</code>() and <code>pselect</code>() is identical, other than these three differences:</p>
@@ -87,7 +81,7 @@ int pselect(int nfds, fd_set *readfds, fd_set *writefds,
 <p> <i>sigmask</i> is a pointer to a signal mask (see <code><a href="/docs/linux/man/2-sigprocmask/">sigprocmask</a></code>(2)); if it is not NULL, then <code>pselect</code>() first replaces the current signal mask by the one pointed to by <i>sigmask</i>, then does the &quot;select&quot; function, and then restores the original signal mask. (If <i>sigmask</i> is NULL, the signal mask is not modified during the <code>pselect</code>() call.) </p>
 <p> Other than the difference in the precision of the <i>timeout</i> argument, the following <code>pselect</code>() call: </p>
 <p> ready = pselect(nfds, &amp;readfds, &amp;writefds, &amp;exceptfds,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;timeout,&nbsp;&amp;sigmask); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;timeout,&nbsp;&amp;sigmask); </p>
 <p> is equivalent to <i>atomically</i> executing the following calls: </p>
 <p> sigset_t origmask; </p>
 <p> pthread_sigmask(SIG_SETMASK, &amp;sigmask, &amp;origmask); ready = select(nfds, &amp;readfds, &amp;writefds, &amp;exceptfds, timeout); pthread_sigmask(SIG_SETMASK, &amp;origmask, NULL); </p>
@@ -95,12 +89,12 @@ int pselect(int nfds, fd_set *readfds, fd_set *writefds,
 <h3>The timeout</h3>
 <p> The <i>timeout</i> argument for <code>select</code>() is a structure of the following type: </p>
 <p> struct timeval {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tv_sec;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;seconds&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;suseconds_t tv_usec;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;microseconds&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;time_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_sec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;seconds&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;suseconds_t tv_usec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;microseconds&nbsp;*/ }; </p>
 <p> The corresponding argument for <code>pselect</code>() has the following type: </p>
 <p> struct timespec {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tv_sec;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;seconds&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;long&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tv_nsec;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;nanoseconds&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;time_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_sec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;seconds&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;long&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_nsec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;nanoseconds&nbsp;*/ }; </p>
 <p> On Linux, <code>select</code>() modifies <i>timeout</i> to reflect the amount of time not slept; most other implementations do not do this. (POSIX.1 permits either behavior.) This causes problems both when Linux code which reads <i>timeout</i> is ported to other operating systems, and when code is ported to Linux that reuses a <i>struct timeval</i> for multiple <code>select</code>()s in a loop without reinitializing it. Consider <i>timeout</i> to be undefined after <code>select</code>() returns.</p>
 <h2>RETURN VALUE</h2>
 <p> On success, <code>select</code>() and <code>pselect</code>() return the number of file descriptors contained in the three returned descriptor sets (that is, the total number of bits that are set in <i>readfds</i>, <i>writefds</i>, <i>exceptfds</i>). The return value may be zero if the timeout expired before any file descriptors became ready. </p>
@@ -133,11 +127,11 @@ int pselect(int nfds, fd_set *readfds, fd_set *writefds,
 <h3>Correspondence between select() and poll() notifications</h3>
 <p> Within the Linux kernel source, we find the following definitions which show the correspondence between the readable, writable, and exceptional condition notifications of <code>select</code>() and the event notifications provided by <code><a href="/docs/linux/man/2-poll/">poll</a></code>(2) and <code><a href="/docs/linux/man/7-epoll/">epoll</a></code>(7): </p>
 <p> #define POLLIN_SET (EPOLLRDNORM | EPOLLRDBAND | EPOLLIN |<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;EPOLLHUP | EPOLLERR)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Ready for reading&nbsp;*/ #define POLLOUT_SET (EPOLLWRBAND | EPOLLWRNORM | EPOLLOUT |<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;EPOLLERR)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Ready for writing&nbsp;*/ #define POLLEX_SET (EPOLLPRI)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Exceptional condition&nbsp;*/</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EPOLLHUP | EPOLLERR)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Ready for reading&nbsp;*/ #define POLLOUT_SET (EPOLLWRBAND | EPOLLWRNORM | EPOLLOUT |<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EPOLLERR)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Ready for writing&nbsp;*/ #define POLLEX_SET (EPOLLPRI)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Exceptional condition&nbsp;*/</p>
 <h3>Multithreaded applications</h3>
 <p> If a file descriptor being monitored by <code>select</code>() is closed in another thread, the result is unspecified. On some UNIX systems, <code>select</code>() unblocks and returns, with an indication that the file descriptor is ready (a subsequent I/O operation will likely fail with an error, unless another process reopens file descriptor between the time <code>select</code>() returned and the I/O operation is performed). On Linux (and some other systems), closing the file descriptor in another thread has no effect on <code>select</code>(). In summary, any application that relies on a particular behavior in this scenario must be considered buggy.</p>
 <h3>C library/kernel differences</h3>
@@ -146,9 +140,9 @@ int pselect(int nfds, fd_set *readfds, fd_set *writefds,
 <p> The Linux <code>pselect6</code>() system call modifies its <i>timeout</i> argument. However, the glibc wrapper function hides this behavior by using a local variable for the timeout argument that is passed to the system call. Thus, the glibc <code>pselect</code>() function does not modify its <i>timeout</i> argument; this is the behavior required by POSIX.1-2001. </p>
 <p> The final argument of the <code>pselect6</code>() system call is not a <i>sigset_t&nbsp;*</i> pointer, but is instead a structure of the form: </p>
 <p> struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;const kernel_sigset_t&nbsp;*ss;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Pointer to signal set&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size_t ss_len;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Size&nbsp;(in bytes)&nbsp;of object<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pointed to by&nbsp;&#8216;ss&#8217;&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;const kernel_sigset_t&nbsp;*ss;&nbsp;&nbsp;&nbsp;/*&nbsp;Pointer to signal set&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;size_t ss_len;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Size&nbsp;(in bytes)&nbsp;of object<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pointed to by&nbsp;&#8216;ss&#8217;&nbsp;*/ }; </p>
 <p> This allows the system call to obtain both a pointer to the signal set and its size, while allowing for the fact that most architectures support a maximum of 6 arguments to a system call. See <code><a href="/docs/linux/man/2-sigprocmask/">sigprocmask</a></code>(2) for a discussion of the difference between the kernel and libc notion of the signal set.</p>
 <h3>Historical glibc details</h3>
 <p> Glibc 2.0 provided an incorrect version of <code>pselect</code>() that did not take a <i>sigmask</i> argument. </p>
@@ -162,27 +156,27 @@ int pselect(int nfds, fd_set *readfds, fd_set *writefds,
 <h2>EXAMPLES</h2>
 <p> #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;sys/select.h&gt; </p>
 <p> int main(void) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fd_set rfds;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct timeval tv;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int retval; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Watch stdin&nbsp;(fd 0)&nbsp;to see when it has input.&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FD_ZERO(&amp;rfds);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FD_SET(0,&nbsp;&amp;rfds); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Wait up to five seconds.&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tv.tv_sec&nbsp;=&nbsp;5;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tv.tv_usec&nbsp;=&nbsp;0; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;retval&nbsp;=&nbsp;select(1,&nbsp;&amp;rfds, NULL, NULL,&nbsp;&amp;tv);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Don&#8217;t rely on the value of tv now!&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(retval&nbsp;==&nbsp;-1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;select()&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;else if&nbsp;(retval)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Data is available now.
+&nbsp;&nbsp;&nbsp;&nbsp;fd_set rfds;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct timeval tv;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int retval; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Watch stdin&nbsp;(fd 0)&nbsp;to see when it has input.&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;FD_ZERO(&amp;rfds);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;FD_SET(0,&nbsp;&amp;rfds); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Wait up to five seconds.&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;tv.tv_sec&nbsp;=&nbsp;5;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;tv.tv_usec&nbsp;=&nbsp;0; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;retval&nbsp;=&nbsp;select(1,&nbsp;&amp;rfds, NULL, NULL,&nbsp;&amp;tv);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Don&#8217;t rely on the value of tv now!&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(retval&nbsp;==&nbsp;-1)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;select()&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;else if&nbsp;(retval)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Data is available now.
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;FD_ISSET(0,&nbsp;&amp;rfds)&nbsp;will be true.&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;else<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;No data within five seconds.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;FD_ISSET(0,&nbsp;&amp;rfds)&nbsp;will be true.&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;else<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;No data within five seconds.
 &quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/2-accept/">accept</a></code>(2), <code><a href="/docs/linux/man/2-connect/">connect</a></code>(2), <code><a href="/docs/linux/man/2-poll/">poll</a></code>(2), <code><a href="/docs/linux/man/2-read/">read</a></code>(2), <code><a href="/docs/linux/man/2-recv/">recv</a></code>(2), <code><a href="/docs/linux/man/2-restart_syscall/">restart_syscall</a></code>(2), <code><a href="/docs/linux/man/2-send/">send</a></code>(2), <code><a href="/docs/linux/man/2-sigprocmask/">sigprocmask</a></code>(2), <code><a href="/docs/linux/man/2-write/">write</a></code>(2), <code><a href="/docs/linux/man/7-epoll/">epoll</a></code>(7), <code><a href="/docs/linux/man/7-time/">time</a></code>(7) </p>
 <p> For a tutorial with discussion and examples, see <code><a href="/docs/linux/man/2-select_tut/">select_tut</a></code>(2).</p>

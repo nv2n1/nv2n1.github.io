@@ -5,6 +5,7 @@ name: "check_updates"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-check_updates/"
+description: "\"check_updates\" - a Nagios plugin to check if Red Hat or Fedora system is up-to-date"
 ---
 
 &quot;check_updates&quot; - a Nagios plugin to check if Red Hat or Fedora system is up-to-date 

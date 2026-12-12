@@ -5,6 +5,7 @@ name: "tiffdump"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tiffdump/"
+description: "tiffdump - print verbatim information about TIFF files"
 ---
 
 tiffdump - print verbatim information about TIFF files

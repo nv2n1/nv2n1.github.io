@@ -21,11 +21,11 @@ debconf - copydb sourcedb destdb[--pattern = pattern][--owner - pattern = patter
 <dd> The name of the source database. Typically it will be defined in your debconf.conf (or .debconfrc) file.</dd>
 <dt><i>destdb</i></dt>
 <dd> The name of the destination database. It may be defined in debconf.conf or .debconfrc, or you might define it on the command line (see below).</dd>
-<dt><code>-p</code> <i>pattern</i>, <code>&#8211;pattern</code> <i>pattern</i></dt>
+<dt><code>-p</code> <i>pattern</i>, <code>--pattern</code> <i>pattern</i></dt>
 <dd> If this is specified, only items in <i>sourcedb</i> whose names match the pattern will be copied.</dd>
-<dt><code>&#8211;owner-pattern</code> <i>pattern</i></dt>
+<dt><code>--owner-pattern</code> <i>pattern</i></dt>
 <dd> If this is specified, only items in <i>sourcedb</i> whose owners match the pattern will be copied.</dd>
-<dt><code>-c</code> <i>foo:bar</i>, <code>&#8211;config</code> <i>Foo:bar</i></dt>
+<dt><code>-c</code> <i>foo:bar</i>, <code>--config</code> <i>Foo:bar</i></dt>
 <dd> Set option Foo to bar. This is similar to writing: </dd>
 <pre>
   Foo: bar

@@ -85,9 +85,9 @@ description: "faxrunqd – daemon to send fax jobs queued by"
 <p> The remaining part of the line are appended to the sendfax command line. With those, you can set a different dial-string (&quot;-D ATD&quot;), or a higher debug level (&quot;-x 9&quot;), or whatever else you can imagine. Do NOT set a tty to use here (&quot;-l ttyS1&quot;), because that would confuse the internal tty handling of <i>faxrunqd,</i> leading to weird effects processing the fax queue!! </p>
 <p> Examples: </p>
 <p> # 12345-nnn is sent to &quot;nnn&quot; over a local PABX, modem on tty2 </p>
-<p> ^12345<tt>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>s/12345//<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>tty2</p>
+<p> ^12345<tt>&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>s/12345//<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>tty2</p>
 <p> # fax to 56789 (exact match) is sent with higher debugging </p>
-<p> ^56789$<tt>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&#8211;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&#8211;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-x 8</p>
+<p> ^56789$<tt>&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&#8211;<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&#8211;<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-x 8</p>
 <h2>Files</h2>
 <dl>
 <dt><code>/var/spool/fax/outgoing/stop</code></dt>
@@ -99,8 +99,7 @@ description: "faxrunqd – daemon to send fax jobs queued by"
 <p>To control <i>faxrunqd&#8217;s </i> behaviour, you can send it the following signals: </p>
 <dl>
 <dt><code>SIGINT</code></dt>
-<dd>
-</dd><dt><code>SIGTERM</code></dt>
+<dt><code>SIGTERM</code></dt>
 <dd>remove lock file, remove pid file, terminate immediately. </dd>
 <dt><code>SIGHUP</code></dt>
 <dd>finish all fax jobs that are currently being sent, then terminate (this is used to signal faxrunqd &quot;I want you to terminate&quot; without disturbing the normal flow of operation &#8211; SIGINT/TERM etc. can lead to some faxes being sent twice). </dd>

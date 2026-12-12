@@ -49,7 +49,7 @@ description: "qmon – X-Windows OSF/Motif graphical user interface for xxQS_NAM
 <h3><code>Host Config</code></h3>
 <p> Four types of host related lists can be maintained via the <code>Host Config</code> dialogue: </p>
 <pre>
-<dl><dt></dt><dd>Administration Hosts
+<dl><dd>Administration Hosts
 Submit Hosts
 Host Groups
 Execution Hosts
@@ -65,7 +65,7 @@ Execution Hosts
 <h3><code>User Config</code></h3>
 <p> User permissions are controlled via the <code>User Config</code> dialogue. The tab widget in the left section of the dialogue allows for selecting between </p>
 <pre>
-<dl><dt></dt><dd>Configuration of <code>Manager</code> accounts.
+<dl><dd>Configuration of <code>Manager</code> accounts.
 Configuration of <code>Operator</code> accounts.
 Definition of <code>Usersets</code>.
 Definition of <code>User</code> accounts.
@@ -110,8 +110,7 @@ Definition of <code>User</code> accounts.
 <dt><code>xxQS_NAME_Sxx_CELL</code></dt>
 <dd> If set, specifies the default xxQS_NAMExx cell. To address a xxQS_NAMExx cell <i>qmon</i> uses (in the order of precedence): </dd>
 <dl>
-<dt>
-</dt><dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
+<dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
 <p> The name of the default cell, i.e. <code>default</code>. </p>
 </dl>
 <dt><code>xxQS_NAME_Sxx_DEBUG_LEVEL</code></dt>

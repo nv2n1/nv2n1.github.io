@@ -11,12 +11,11 @@ description: "XkbGetKeyTypes – Obtain the list of available key types in the s
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Status XkbGetKeyTypes</code> <code>(Display *</code><i>dpy</i><code>,</code> <code>unsigned int </code><i>first</i><code>,</code> <code>unsigned int </code><i>num</i><code>,</code> <code>XkbDescPtr </code><i>xkb</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; dpy</i></dt>
-<dd>
-</dd><dd>connection to X server</dd>
+<dd>connection to X server</dd>
 <dt><i>&#8211; first</i></dt>
 <dd>index to first type to get, 0 =&gt; 1st type</dd>
 <dt><i>&#8211; num</i></dt>

@@ -4,6 +4,7 @@ name: "bio_trim"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bio_trim/"
+description: "bio_trim - trim a bio"
 ---
 
 bio_trim - trim a bio
@@ -15,7 +16,7 @@ bio_trim - trim a bio
 <h2>Arguments</h2>
 
 <i>bio</i>
-<dl><dd></dd><dd>bio to trim</dd></dl>
+<dl><dd>bio to trim</dd></dl>
  
 
  <i>offset</i>

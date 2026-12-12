@@ -67,8 +67,7 @@ description: "FvwmWindowMenu – open configurable fvwm menu listing current win
 <dt>*FvwmWindowMenu: <i>ItemFormat</i> formatstring</dt>
 <dd>how to format menu entries; substitutions are made as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%n, <tt>%i</tt>, <tt>%c</tt>, <tt>%r</dt>
 <dd>the window name, icon name, class or resource</dd>
 <dt>%x</tt>, <tt>%y</dt>

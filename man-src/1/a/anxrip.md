@@ -9,26 +9,26 @@ description: "anxrip — Extract annotations and data tracks from annodexed medi
 ---
 
 <p> anxrip &#8212; Extract annotations and data tracks from annodexed media<br/>
-&nbsp;<wbr></p>
+&nbsp;</p>
 <h2>SYNOPSIS</h2>
 <p> <code>anxrip</code> [-c | &#8211;cmml ] [&#8211;head ] [-g | &#8211;granulerate ] [-m | &#8211;media ] [-o <code>filename</code> | &#8211;output <code>filename</code> ] [-h | &#8211;help ] filename</p>
 <h2>Description</h2>
 <p> <code>anxrip</code> extracts annotations and data tracks from annodexed media. The default behavior of <code>anxrip</code> is to extract annotations in the form of a valid CMML file.<br/>
-&nbsp;<wbr></p>
+&nbsp;</p>
 <h2>Options</h2>
 <p> <code>anxrip</code> accepts the following options:<br/>
-&nbsp;<wbr></p>
+&nbsp;</p>
 <h3>CMML generation options</h3>
 <dl>
 <dt>-c, &#8211;cmml</dt>
 <dd> Extract annotations as a valid CMML file (default)<br/>
-&nbsp;<wbr></dd>
+&nbsp;</dd>
 <dt>&#8211;head</dt>
 <dd> Extract only the CMML head element<br/>
-&nbsp;<wbr></dd>
+&nbsp;</dd>
 <dt>-g, &#8211;granulerate</dt>
 <dd> Include information about media granulerates<br/>
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
 <h3>Data track options</h3>
 <dl>
 <dt>-m, &#8211;media</dt>
@@ -37,14 +37,14 @@ description: "anxrip — Extract annotations and data tracks from annodexed medi
 <dl>
 <dt>-o <code>filename</code>, &#8211;output <code>filename</code></dt>
 <dd> Write output to the specified <code>filename</code> instead of printing it to standard output.<br/>
-&nbsp;<wbr></dd>
+&nbsp;</dd>
 <dt>-h, &#8211;help</dt>
 <dd> Display usage information and exit.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Conrad Parker November 15, 2003;</p>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 2003 CSIRO Australia<br/>
-&nbsp;<wbr></p>
+&nbsp;</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-anxgrep/">anxgrep</a></code><code>(1)</code> <code><a href="/docs/linux/man/1-anxinfo/">anxinfo</a></code><code>(1)</code> <code><a href="/docs/linux/man/1-anxenc/">anxenc</a></code><code>(1)</code> </p>
-<p> More information is available at <i>Annodex.net (link to URL <a rel="nofollow" href="http://www.annodex.net/)">http://www.annodex.net/)</a> </i> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> </p>
+<p> More information is available at <i>Annodex.net (link to URL <a rel="nofollow" href="http://www.annodex.net/)">http://www.annodex.net/)</a> </i> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> </p>

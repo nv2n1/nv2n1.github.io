@@ -10,7 +10,7 @@ description: "ypinit – NIS database install and build program"
 <p>ypinit &#8211; NIS database install and build program</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>/usr/lib/yp/ypinit</code> [-m] [-s&nbsp;<wbr><i>master_name</i>]</dt></dl>
+<dt> <code>/usr/lib/yp/ypinit</code> [-m] [-s&nbsp;<i>master_name</i>]</dt></dl>
 <h2>Description</h2>
 <p><code>ypinit</code></p>
 <dd>builds the domain subdirectory of FC/var/ypF[] for the current default domain. After building the domain subdirectory, <code>ypinit</code> builds a complete set of administrative maps for your system and places them in this directory. The first map created by <code>ypinit -m</code> is the ypservers map. You should run it as root on the hosts, which should be the master ypserver.You should have only one master server per NIS domain. </dd>
@@ -26,7 +26,7 @@ description: "ypinit – NIS database install and build program"
 <h2>Files</h2>
 <p>FC/etc/passwdF[], FC/etc/groupF[], FC/etc/hostsF[], FC/etc/networksF[], FC/etc/servicesF[], FC/etc/protocolsF[], FC/etc/netgroupF[], FC/etc/rpcF[]</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-makedbm/">makedbm</a></code>(8), <code><a href="/docs/linux/man/8-revnetgroup/">revnetgroup</a></code>(8), <code><a href="/docs/linux/man/8-yppush/">yppush</a></code>(8), <code><a href="/docs/linux/man/8-ypserv/">ypserv</a></code>(8), <code><a href="/docs/linux/man/8-ypxfr/">ypxfr</a></code>(8)</p>
 <h2>Bugs</h2>

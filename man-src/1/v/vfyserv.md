@@ -33,6 +33,5 @@ description: "vfyserv_ – TBD"
 <dt> 1.</dt>
 <dd> Mozilla NSS bug 836477</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="https://bugzilla.mozilla.org/show_bug.cgi?id=836477">https://bugzilla.mozilla.org/show_bug.cgi?id=836477</a></dd></dl>
+<dd> <a rel="nofollow" href="https://bugzilla.mozilla.org/show_bug.cgi?id=836477">https://bugzilla.mozilla.org/show_bug.cgi?id=836477</a></dd></dl>
 </dl>

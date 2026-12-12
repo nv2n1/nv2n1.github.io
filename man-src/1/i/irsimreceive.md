@@ -15,11 +15,11 @@ description: "irsimreceive- decode IR durations data."
 <p> This is a simple test tool which decodes duration data in &lt;datafile&gt; using an lircd.conf type &lt;configfile&gt;. The outputted data is in the same format as on the lircd output socket. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-U, &#8211;plugindir &lt;dir&gt;</code></dt>
+<dt><code>-U, --plugindir &lt;dir&gt;</code></dt>
 <dd> Load drivers from &lt;dir&gt;. </dd>
-<dt><code>-v , &#8211;version</code></dt>
+<dt><code>-v , --version</code></dt>
 <dd> Print version and exit. </dd>
-<dt><code>-h , &#8211;help</code></dt>
+<dt><code>-h , --help</code></dt>
 <dd> Print help message. </dd>
 </dl>
 <h2>SEE ALSO</h2>

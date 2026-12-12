@@ -11,12 +11,11 @@ description: "XkbLockModifiers – Locks and unlocks any of the eight real keybo
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbLockModifiers</code> <code>(Display *</code><i>display</i><code>,</code> <code>unsigned int </code><i>device_spec</i><code>,</code> <code>unsigned int </code><i>affect</i><code>,</code> <code>unsigned int </code><i>values</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>display</i></dt>
-<dd>
-</dd><dd>connection to the X server</dd>
+<dd>connection to the X server</dd>
 <dt><i>device_spec</i></dt>
 <dd>device ID, or XkbUseCoreKbd</dd>
 <dt><i>affect</i></dt>

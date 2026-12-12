@@ -26,11 +26,11 @@ description: "setmetamode – define the keyboard meta key handling"
 <dd> The Meta key sets the high order bit of the character.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-C</code>, <code>&#8211;console</code>=<i>,DEV/</i></dt>
+<dt><code>-C</code>, <code>--console</code>=<i>DEV</i></dt>
 <dd> the console device to be used;</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> print version number;</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> print this usage message.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-loadkeys/">loadkeys</a></code>(1), <code><a href="/docs/linux/man/1-kbdinfo/">kbdinfo</a></code>(1) </p>

@@ -11,8 +11,7 @@ description: "npm-prefix – Display prefix"
 <p> <code>npm-prefix</code> &#8211; Display prefix </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm prefix [-g]
 </pre>

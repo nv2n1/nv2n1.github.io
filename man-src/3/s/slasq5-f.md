@@ -20,7 +20,7 @@ description: "slasq5.f –"
 <dd>
 <pre> SLASQ5 computes one dqds transform in ping-pong form, one
  version for IEEE machines another for non IEEE machines.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>I0</i> </dd>
@@ -60,7 +60,7 @@ description: "slasq5.f –"
 <p><i>IEEE</i> </p>
 <pre> IEEE is LOGICAL
  Flag for IEEE or non IEEE arithmetic.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

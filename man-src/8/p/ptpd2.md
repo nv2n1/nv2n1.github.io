@@ -16,76 +16,74 @@ description: "ptpd2 – Precision Time Protocol daemon (1588-2008)"
 <p>As of version 2.3.0, configuration file is the preferred mechanism for configuring PTPd, therefore the options available as short (<i>-x</i>) and long options (<i>&#8211;xxxxx</i>) mostly provide basic control over the daemon operation, and only provide the very basic PTP protocol settings. The rest of the settings (see <code><a href="/docs/linux/man/5-ptpd2-conf/">ptpd2.conf</a>(5)</code>) can also be specified as command-line options, but they take the long <i>&#8211;key:section=&quot;value&quot;</i> form.</p>
 <h2>Basic Daemon Options</h2>
 <dl>
-<dt><code>-c &#8211;config-file </code><i>PATH</i></dt>
+<dt><code>-c --config-file </code><i>PATH</i></dt>
 <dd>Path to configuration file (see <code><a href="/docs/linux/man/5-ptpd2-conf/">ptpd2.conf</a>(5)</code>)</dd>
-<dt><code>-k &#8211;check-config</code></dt>
+<dt><code>-k --check-config</code></dt>
 <dd>Check configuration and exit &#8211; return 0 if configuration is correct.</dd>
-<dt><code>-v &#8211;version</code></dt>
+<dt><code>-v --version</code></dt>
 <dd>Print version string and exit</dd>
-<dt><code>-h &#8211;help</code></dt>
+<dt><code>-h --help</code></dt>
 <dd>Show help screen</dd>
-<dt><code>-H &#8211;long-help</code></dt>
+<dt><code>-H --long-help</code></dt>
 <dd>Show detailed help for all settings and behaviours</dd>
-<dt><code>-e &#8211;explain </code><i>SETTING</i></dt>
+<dt><code>-e --explain </code><i>SETTING</i></dt>
 <dd>Show help for a single setting (<i>section:key</i>)</dd>
-<dt><code>-O &#8211;default-config</code></dt>
+<dt><code>-O --default-config</code></dt>
 <dd>Show default configuration and exit (output usable as a configuration file)</dd>
-<dt><code>-L &#8211;ignore-lock</code></dt>
+<dt><code>-L --ignore-lock</code></dt>
 <dd>Skip lock file checks and locking (also <i>global:ignore_lock</i>)</dd>
-<dt><code>-A &#8211;auto-lock</code></dt>
+<dt><code>-A --auto-lock</code></dt>
 <dd>Use preset / port mode specific lock file names &#8211; useful when running multiple instances</dd>
-<dt><code>-l &#8211;lockfile</code></dt>
+<dt><code>-l --lockfile</code></dt>
 <dd>Specify lock file path (also <i>global:lock_file</i>)</dd>
-<dt><code>-p &#8211;print-lockfile</code></dt>
+<dt><code>-p --print-lockfile</code></dt>
 <dd>Print path to lock file and exit (useful for init scripts in combination with auto lock files)</dd>
-<dt><code>-R &#8211;lock-directory </code><i>DIR</i></dt>
+<dt><code>-R --lock-directory </code><i>DIR</i></dt>
 <dd>Directory to store lock files (also <i>global:lock_directory</i>)</dd>
-<dt><code>-f &#8211;log-file </code><i>PATH</i></dt>
+<dt><code>-f --log-file </code><i>PATH</i></dt>
 <dd>Path to log file (also <i>global:logfile</i>)</dd>
-<dt><code>-S &#8211;statistics-file </code><i>PATH</i></dt>
+<dt><code>-S --statistics-file </code><i>PATH</i></dt>
 <dd>Path to statistics file (also <i>global:statistics_file</i>)</dd></dl>
 <h2>Basic Ptp Protocol Options</h2>
 <dl>
-<dt><code>-i &#8211;interface </code><i>DEV</i></dt>
+<dt><code>-i --interface </code><i>DEV</i></dt>
 <dd><i>REQUIRED:</i>Interface to use &#8211; eth0, etc (also <i>ptpengine:interface</i>)</dd>
-<dt><code>-d &#8211;domain </code><i>NUMBER</i></dt>
+<dt><code>-d --domain </code><i>NUMBER</i></dt>
 <dd>PTP domain number to become part of (also <i>ptpengine:domain</i>)</dd>
-<dt><code>-s &#8211;slaveonly</code></dt>
+<dt><code>-s --slaveonly</code></dt>
 <dd>Slave only mode (also <i>ptpengine:preset=slaveonly</i>)</dd>
-<dt><code>-m &#8211;masterslave</code></dt>
+<dt><code>-m --masterslave</code></dt>
 <dd>Full IEEE 1588 implementation: master, slave when not best GM (also <i>ptpengine:preset=masterslave</i>)</dd>
-<dt><code>-M &#8211;masteronly</code></dt>
+<dt><code>-M --masteronly</code></dt>
 <dd>Master only mode: passive when not best GM (also <i>ptpengine:preset=masteronly</i>)</dd>
-<dt><code>-y &#8211;hybrid</code></dt>
+<dt><code>-y --hybrid</code></dt>
 <dd>Hybrid mode &#8211; mixed multicast and unicast operation (multicast for sync and announce, unicast for delay request and response (also <i>ptpengine:ip_mode=hybrid</i>)</dd>
-<dt><code>-U &#8211;unicast</code></dt>
+<dt><code>-U --unicast</code></dt>
 <dd>Unicast operation &#8211; (<i>also ptpengine:ip_mode=unicast</i>). For a GM, unicast destinations must be specified (<i>-u, &#8211;unicast-destinations, ptpengine:unicast_destinations</i>) unless using unicast negotiation (<i>-g, &#8211;unicast-negotiation, ptpengine:unicast_negotiation=y</i>) for delay request and response (also <i>ptpengine:ip_mode=hybrid</i>). For a slave, unicast destinations must be specified if not using unicast negotiation.</dd>
-<dt><code>-g &#8211;unicast-negotiation</code></dt>
+<dt><code>-g --unicast-negotiation</code></dt>
 <dd>Enable unicast message delivery and interval negotiation usin signaling messages, as used by the Telecom profile (also enables <i>ptpengine:ip_mode=unicast</i>)</dd>
-<dt><code>-u &#8211;unicast-destinations </code><i>ip/host, ip/host, &#8230;</i></dt>
-<dd>List of unicast destinations &#8211; see <i>&#8211;unicast</i> (also <i>ptpengine:ip_mode=unicast</i> + <i>ptpengine:unicast_destinations</i>) <code>-E &#8211;e2e</code> End to end delay mechanism (also <i>ptpengine:delay_mechanism=E2E</i>)</dd>
-<dt><code>-E &#8211;p2p</code></dt>
+<dt><code>-u --unicast-destinations </code><i>ip/host, ip/host, &#8230;</i></dt>
+<dd>List of unicast destinations &#8211; see <i>&#8211;unicast</i> (also <i>ptpengine:ip_mode=unicast</i> + <i>ptpengine:unicast_destinations</i>) <code>-E --e2e</code> End to end delay mechanism (also <i>ptpengine:delay_mechanism=E2E</i>)</dd>
+<dt><code>-E --p2p</code></dt>
 <dd>Peer to peer delay mechanism (also <i>ptpengine:delay_mechanism=P2P</i>)</dd>
-<dt><code>-a &#8211;delay-override</code></dt>
+<dt><code>-a --delay-override</code></dt>
 <dd>In slave state, override delay request interval announced by master (also <i>ptpengine:log_delayreq_override</i>) &#8211; the value of <i>ptpengine:log_delayreq_interval</i> is used</dd>
-<dt><code>-r &#8211;delay-interval </code><i>NUMBER</i></dt>
+<dt><code>-r --delay-interval </code><i>NUMBER</i></dt>
 <dd>Specify delay request message interval (log 2) &#8211; (also <i>ptpengine:log_delayreq_interval</i>)</dd>
-<dt><code>-n &#8211;clock:no_adjust</code></dt>
+<dt><code>-n --clock:no_adjust</code></dt>
 <dd>Do not adjust the clock (also <i>clock:no_adjust</i>)</dd>
-<dt><code>-D&lt;DD&#8230;&gt; &#8211;debug</code></dt>
+<dt><code>-D&lt;DD&#8230;&gt; --debug</code></dt>
 <dd>Debug level (also <i>global:debug_level</i>) &#8211; only if compiled with RUNTIME_DEBUG</dd>
-<dt><code>-C &#8211;foreground</code></dt>
+<dt><code>-C --foreground</code></dt>
 <dd>Don&#8217;t run in background (also <i>global:foreground=Y</i>)</dd>
-<dt><code>-V &#8211;verbose</code></dt>
+<dt><code>-V --verbose</code></dt>
 <dd>Run in foreground, log all the messages to standard output (also <i>global:verbose_foreground=Y</i>) </dd>
 </dl>
 <h2>Compatibility Options</h2>
 <dl>
 <dt>PTPd supports the following options compatible with versions before 2.3.0:</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>-b </code><i>DEV</i></dt>
 <dd>Network interface to use</dd>
 <dt><code>-i </code><i>NUMBER</i></dt>
@@ -104,11 +102,10 @@ description: "ptpd2 – Precision Time Protocol daemon (1588-2008)"
 <dd>Do not adjust the clock</dd></dl>
 </dl>
 <dt><code>NOTE:</code> the above options are deprecated and will be removed in subsequent versions. Until then, their use will issue a warning.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Ptpd Port States</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>init</i></dt>
 <dd>INITIALIZING</dd>
 <dt><i>flt</i></dt>
@@ -136,10 +133,8 @@ description: "ptpd2 – Precision Time Protocol daemon (1588-2008)"
 <p>When the statistics log is enabled (<i>ptpengine:log_statistics</i>, verbose foreground mode or log file &#8211; <i>ptpengine:statistics_file</i>), a PTPd slave will log clock sync information upon the receipt of every Sync and Delay Response message. When PTPd starts up or flushes the log, a comment line (starting with #) will be logged, containing the names of all columns. The format of this log is a series of comma-separated values (CSV) and can be easily imported into statistics tools and most spreadsheet software packages for analysis and graphing. This log can get very large when running PTPd for longer periods of time and with high message rates, therefore to reduce the number of messages logged, the <i>global:statistics_log_interval</i> setting can be used, to limit the log output to one message per configured interval only. The size and maximum number of the statistics log can also be controlled &#8211; (see <code><a href="/docs/linux/man/5-ptpd2-conf/">ptpd2.conf</a>(5)</code>).</p>
 <dl>
 <dt>The meaning of the columns is as follows:</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>Timestamp</code></dt>
 <dd>Time when message received. This can take the form of text date / time or Unix timestamp (with fractional seconds), or both (in which case an exra field is added), depending onthe <i>global:statistics_timestamp_format</i> setting (see <code><a href="/docs/linux/man/5-ptpd2-conf/">ptpd2.conf</a>(5)</code>). When importing the log into plotting software, if the software can understand Unix time, it is best to set the timestamp format to unix or both, as some software will not properly deal with the fractional part of the second when converting the date and time from text.</dd>
 <dt><code>State</code></dt>
@@ -180,10 +175,8 @@ description: "ptpd2 – Precision Time Protocol daemon (1588-2008)"
 <h2>Handled Signals</h2>
 <dl>
 <dt><code>PTPd handles the following signals:</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>SIGHUP</i></dt>
 <dd>Reload configuration file (if used) and reopen log files</dd>
 <dt><i>SIGUSR1</i></dt>
@@ -205,7 +198,7 @@ description: "ptpd2 – Precision Time Protocol daemon (1588-2008)"
 <p>As of 2.3.1, PTPd still does not support hardware timestamping. This functionality will appear in the upcoming version 2.4 &#8211; potentially an interim version of 2.3.x may be delivered that will support hardware clocks and timestamping on Linux. This is very much OS-specific and to a large extent, hardware-specific. Linux has a PTP kernel API but not all hardware supports it. Because PTPd supports multiple OS platforms, where hardware timestamping may use different mechanisms on every platform, it has to be re-written in a modular way to allow this without unnecessarily increasing code complexity, which already is a problem.</p>
 <h2>Bugs</h2>
 <p>As of ptpd 2.3.1, the (Open)Solaris (11) OS family is supported, but libpcap functionality is currently broken &#8211; IPv4/pcap and Ethernet transports cannot be used on those systems. PTPd will compile and run,<br/>
-&nbsp;<wbr>but will not receive any data. Please report any bugs using the bug tracker on the SourceForge page: <a rel="nofollow" href="http://sourceforge.net/projects/ptpd/">http://sourceforge.net/projects/ptpd/</a> </p>
+&nbsp;but will not receive any data. Please report any bugs using the bug tracker on the SourceForge page: <a rel="nofollow" href="http://sourceforge.net/projects/ptpd/">http://sourceforge.net/projects/ptpd/</a> </p>
 <h2>See Also</h2>
 <p>ptpd2.conf5 <a href="/docs/linux/man/5-ptpd2-conf/">ptpd2.conf</a>(5)</p>
 <h2>Authors</h2>

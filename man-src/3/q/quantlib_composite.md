@@ -25,6 +25,6 @@ description: "QuantLib::Composite – Composite pattern."
 <pre> class CompositeFoo : public Composite&lt;Foo&gt; {
  ...
  };</pre>
-<p>&nbsp;<wbr>which causes CompositeFoo to inherit from Foo and provides it with methods for adding components. Of course, any abstract Foo interface must still be implemented.&nbsp;<wbr> </p>
+<p>&nbsp;which causes CompositeFoo to inherit from Foo and provides it with methods for adding components. Of course, any abstract Foo interface must still be implemented.&nbsp; </p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for QuantLib from the source code.</p>

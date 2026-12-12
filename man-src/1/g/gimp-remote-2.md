@@ -18,24 +18,24 @@ description: "gimp-remote – tells a running GIMP to open a (local or remote) i
 <h2>OPTIONS</h2>
 <p> <i>gimp-remote</i> accepts the following options:</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display a list of all commandline options.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Output the version info.</dd>
-<dt><code>&#8211;display </code><i>display</i></dt>
+<dt><code>--display </code><i>display</i></dt>
 <dd> Use the designated X display.</dd>
-<dt><code>-e, &#8211;existing</code></dt>
+<dt><code>-e, --existing</code></dt>
 <dd> If no running GIMP instance is found, don&#8217;t start a new one but exit.</dd>
-<dt><code>-q, &#8211;query</code></dt>
+<dt><code>-q, --query</code></dt>
 <dd> Check if GIMP is running and exit. A status code of 0 indicates that a GIMP toolbox window has been found on this display.</dd>
-<dt><code>-p, &#8211;print-xid</code></dt>
+<dt><code>-p, --print-xid</code></dt>
 <dd> Like -q, but print the X Window ID of the toolbox window if GIMP is already running. If no such window exists nothing is printed.</dd>
-<dt><code>-s, &#8211;no-splash</code></dt>
+<dt><code>-s, --no-splash</code></dt>
 <dd> When starting GIMP, do not show the splash screen. </dd>
 </dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt><code>gimp-remote&nbsp;<wbr><a rel="nofollow" href="http://www.gimp.org/images/wilber_the_gimp.png">http://www.gimp.org/images/wilber_the_gimp.png</a></code></dt>
+<dt><code>gimp-remote&nbsp;<a rel="nofollow" href="http://www.gimp.org/images/wilber_the_gimp.png">http://www.gimp.org/images/wilber_the_gimp.png</a></code></dt>
 <dd> Loads the image from the GIMP website into a running GIMP or starts a new one.</dd>
 <dt><code>gimp-remote wilber.xcf wilma.xcf</code></dt>
 <dd> Loads the local files wilber.xcf and wilma.xcf into a running GIMP or starts a new one. </dd>

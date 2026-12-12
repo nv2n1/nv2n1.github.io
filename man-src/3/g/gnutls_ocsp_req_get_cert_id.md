@@ -28,7 +28,7 @@ description: "gnutls_ocsp_req_get_cert_id – API function"
 <dd> output buffer with serial number of certificate to check</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This function will return the certificate information of the<br/>
-&nbsp;<wbr><i>indx</i>&nbsp;<wbr>&#8216;ed request in the OCSP request.&nbsp;<wbr>&nbsp;<wbr>The information returned corresponds to the CertID structure: </p>
+&nbsp;<i>indx</i>&nbsp;&#8216;ed request in the OCSP request.&nbsp;&nbsp;The information returned corresponds to the CertID structure: </p>
 <p> &lt;informalexample&gt;&lt;programlisting&gt; CertID ::= SEQUENCE { hashAlgorithm AlgorithmIdentifier, issuerNameHash OCTET STRING, &#8212; Hash of Issuer&#8217;s DN issuerKeyHash OCTET STRING, &#8212; Hash of Issuers public key serialNumber CertificateSerialNumber } &lt;/programlisting&gt;&lt;/informalexample&gt; </p>
 <p> Each of the pointers to output variables may be NULL to indicate that the caller is not interested in that value.</p>
 <h2>RETURNS</h2>

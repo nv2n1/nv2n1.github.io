@@ -15,10 +15,8 @@ description: "dssi_list_plugins – list available DSSI plugins"
 <p> <code>dssi_list_plugins</code> scans a list of directories specified by the environment variable <code>DSSI_PATH</code>, looking for DSSI (or LADSPA) shared libraries. It reports each library found, and lists the plugins contained within the library. It ignores subdirectories and libtool *.la files; otherwise it will complain if any of the files found are not DSSI or LADSPA shared libraries.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dd> <code>-v</code></dd>
-<dt>
-</dt><dd> <code>&#8211;verbose</code> Causes <code>dssi_list_plugins</code> to be more verbose in its reporting. It will note conditions which are typically ignored by most DSSI hosts, yet may indicate problems, including malformed or unreadable components of <code>DSSI_PATH</code>, directories which contain no plugin libraries, libraries which appear more than once in the <code>DSSI_PATH</code>, and libraries which contain no plugins.</dd></dl>
+<dd> <code>-v</code></dd>
+<dd> <code>--verbose</code> Causes <code>dssi_list_plugins</code> to be more verbose in its reporting. It will note conditions which are typically ignored by most DSSI hosts, yet may indicate problems, including malformed or unreadable components of <code>DSSI_PATH</code>, directories which contain no plugin libraries, libraries which appear more than once in the <code>DSSI_PATH</code>, and libraries which contain no plugins.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>DSSI_PATH</code></dt>

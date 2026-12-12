@@ -87,9 +87,9 @@ LIBRARY VERSION : int memkind_get_version();
 <p> <code>LIBRARY VERSION</code><br/>
  The memkind library version scheme consist major, minor and patch numbers separated by dot. Combining those numbers, we got the following representation:<br/>
  major.minor.patch, where:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-major number is incremented whenever API is changed (loss of backward compatibility),</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-minor number is incremented whenever additional extensions are introduced, or behavior has been changed,</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-patch number is incremented whenever small bug fixes are added.</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-major number is incremented whenever API is changed (loss of backward compatibility),</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-minor number is incremented whenever additional extensions are introduced, or behavior has been changed,</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-patch number is incremented whenever small bug fixes are added.</p>
 <p> memkind library provide numeric representation of the version by exposing the following API:<br/>
  int memkind_get_version() return version number represented by a single integer number, obtained from the formula:<br/>
  major * 1000000 + minor * 1000 + patch </p>

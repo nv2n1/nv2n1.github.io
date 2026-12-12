@@ -10,12 +10,11 @@ description: "virt_to_phys – map virtual addresses to physical"
 <p>virt_to_phys &#8211; map virtual addresses to physical</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>phys_addr_t virt_to_phys(volatile void&nbsp;<wbr>*&nbsp;<wbr></code><i>address</i><code>);</code></dt></dl>
+<dt> <code>phys_addr_t virt_to_phys(volatile void&nbsp;*&nbsp;</code><i>address</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>address</i></p>
 <dl>
-<dd>
-</dd><dd>address to remap</dd></dl>
+<dd>address to remap</dd></dl>
 <h2>Description</h2>
 <p>The returned physical address is the physical (CPU) mapping for the memory address given. It is only valid to use this function on addresses directly mapped or allocated via kmalloc. </p>
 <p> This function does not give bus mappings for DMA transfers. In almost all conceivable cases a device driver should not be using this function</p>

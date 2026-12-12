@@ -4,6 +4,7 @@ name: "skb_split"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_split/"
+description: "skb_split - Split fragmented skb to two parts at length len."
 ---
 
 skb_split - Split fragmented skb to two parts at length len.
@@ -15,7 +16,7 @@ skb_split - Split fragmented skb to two parts at length len.
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>the buffer to split</dd></dl>
+<dl><dd>the buffer to split</dd></dl>
  
 
  <i>skb1</i>

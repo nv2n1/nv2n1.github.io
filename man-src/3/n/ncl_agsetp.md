@@ -4,6 +4,7 @@ name: "ncl_agsetp"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_agsetp/"
+description: "AGSETP - Allows a user program to reset the values of a group of parameters containing one or more elements."
 ---
 
 AGSETP - Allows a user program to reset the values of a group of parameters containing one or more elements. 

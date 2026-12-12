@@ -4,6 +4,7 @@ name: "stdinsert_iteratoroperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdinsert_iteratoroperator/"
+description: "std::insert_iterator<Container>::operator= - std::insert_iterator<Container>::operator="
 ---
 
 std::insert_iterator&lt;Container&gt;::operator= - std::insert_iterator&lt;Container&gt;::operator=
@@ -59,4 +60,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;0 1 2 3 4 5 6 7 8 9
+&nbsp;&nbsp;0 1 2 3 4 5 6 7 8 9

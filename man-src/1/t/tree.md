@@ -10,11 +10,11 @@ description: "tree – list contents of directories in a tree-like format."
 
 <p> tree &#8211; list contents of directories in a tree-like format. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>tree</code> [<code>-acdfghilnpqrstuvxACDFJQNSUX</code>] [<code>-L</code> <i>level</i> [<code>-R</code>]] [<code>-H</code> <i>basehref</i>] [<code>-T</code> <i>title</i>] [<code>-o</code> <i>filename</i>] [<code>-P</code> <i>pattern</i>] [<code>-I</code> <i>pattern</i>] [<code>&#8211;gitignore</code>] [<code>&#8211;matchdirs</code>] [<code>&#8211;metafirst</code>] [<code>&#8211;ignore-case</code>] [<code>&#8211;nolinks</code>] [<code>&#8211;inodes</code>] [<code>&#8211;device</code>] [<code>&#8211;sort</code>[<code>=</code>]<i>name</i>] [<code>&#8211;dirsfirst</code>] [<code>&#8211;filesfirst</code>] [<code>&#8211;filelimit</code> <i>#</i>] [<code>&#8211;si</code>] [<code>&#8211;du</code>] [<code>&#8211;prune</code>] [<code>&#8211;timefmt</code>[<code>=</code>]<i>format</i>] [<code>&#8211;fromfile</code>] [<code>&#8211;info</code>] [<code>&#8211;noreport</code>] [<code>&#8211;version</code>] [<code>&#8211;help</code>] [<code>&#8212;</code>] [<i>directory</i> &#8230;] </p>
+<p> <code>tree</code> [<code>-acdfghilnpqrstuvxACDFJQNSUX</code>] [<code>-L</code> <i>level</i> [<code>-R</code>]] [<code>-H</code> <i>basehref</i>] [<code>-T</code> <i>title</i>] [<code>-o</code> <i>filename</i>] [<code>-P</code> <i>pattern</i>] [<code>-I</code> <i>pattern</i>] [<code>--gitignore</code>] [<code>--matchdirs</code>] [<code>--metafirst</code>] [<code>--ignore-case</code>] [<code>--nolinks</code>] [<code>--inodes</code>] [<code>--device</code>] [<code>--sort</code>[<code>=</code>]<i>name</i>] [<code>--dirsfirst</code>] [<code>--filesfirst</code>] [<code>--filelimit</code> <i>#</i>] [<code>--si</code>] [<code>--du</code>] [<code>--prune</code>] [<code>--timefmt</code>[<code>=</code>]<i>format</i>] [<code>--fromfile</code>] [<code>--info</code>] [<code>--noreport</code>] [<code>--version</code>] [<code>--help</code>] [<code>&#8212;</code>] [<i>directory</i> &#8230;] </p>
 <h2>DESCRIPTION</h2>
 <p> <i>Tree</i> is a recursive directory listing program that produces a depth indented listing of files, which is colorized ala <i>dircolors</i> if the <code>LS_COLORS</code> environment variable is set and output is to tty. With no arguments, <i>tree</i> lists the files in the current directory. When directory arguments are given, <i>tree</i> lists all the files and/or directories found in the given directories each in turn. Upon completion of listing all files/directories found, <i>tree</i> returns the total number of files and/or directories listed. </p>
 <p> By default, when a symbolic link is encountered, the path that the symbolic link refers to is printed after the name of the link in the format: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;name -&gt;&nbsp;real-path </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;name -&gt;&nbsp;real-path </p>
 <p> If the `<code>-l</code>&#8216; option is given and the symbolic link refers to an actual directory, then <i>tree</i> will follow the path of the symbolic link as if it were a real directory. </p>
 <h2>OPTIONS</h2>
 <p> <i>Tree</i> understands the following command line switches: </p>
@@ -47,34 +47,34 @@ description: "tree – list contents of directories in a tree-like format."
 <dt><code>-I </code><i>pattern</i></dt>
 <dd> Do not list those files that match the wild-card <i>pattern</i>. You may have multiple -I options. See <i>-P</i> above for information on wildcard patterns.</dd></dl>
 <dl>
-<dt><code>&#8211;gitignore</code></dt>
+<dt><code>--gitignore</code></dt>
 <dd> Uses git <code>.gitignore</code> files for filtering files and directories. Also uses <code>$GIT_DIR/info/exclude</code> if present.</dd></dl>
 <dl>
-<dt><code>&#8211;ignore-case</code></dt>
+<dt><code>--ignore-case</code></dt>
 <dd> If a match pattern is specified by the <code>-P</code> or <code>-I</code> option, this will cause the pattern to match without regards to the case of each letter.</dd></dl>
 <dl>
-<dt><code>&#8211;matchdirs</code></dt>
-<dd> If a match pattern is specified by the <code>-P</code> option, this will cause the pattern to be applied to directory names (in addition to filenames). In the event of a match on the directory name, matching is disabled for the directory&#8217;s contents. If the <code>&#8211;prune</code> option is used, empty folders that match the pattern will not be pruned.</dd></dl>
+<dt><code>--matchdirs</code></dt>
+<dd> If a match pattern is specified by the <code>-P</code> option, this will cause the pattern to be applied to directory names (in addition to filenames). In the event of a match on the directory name, matching is disabled for the directory&#8217;s contents. If the <code>--prune</code> option is used, empty folders that match the pattern will not be pruned.</dd></dl>
 <dl>
-<dt><code>&#8211;metafirst</code></dt>
+<dt><code>--metafirst</code></dt>
 <dd> Print the meta-data information at the beginning of the line rather than after the indentation lines.</dd></dl>
 <dl>
-<dt><code>&#8211;prune</code></dt>
+<dt><code>--prune</code></dt>
 <dd> Makes tree prune empty directories from the output, useful when used in conjunction with <code>-P</code> or <code>-I</code>. See <code>BUGS AND NOTES</code> below for more information on this option.</dd></dl>
 <dl>
-<dt><code>&#8211;info</code></dt>
+<dt><code>--info</code></dt>
 <dd> Prints file comments found in .info files. See <code>.INFO FILES</code> below for more information on the format of .info files.</dd></dl>
 <dl>
-<dt><code>&#8211;noreport</code></dt>
+<dt><code>--noreport</code></dt>
 <dd> Omits printing of the file and directory report at the end of the tree listing.</dd></dl>
 <dl>
-<dt><code>&#8211;charset </code><i>charset</i></dt>
+<dt><code>--charset </code><i>charset</i></dt>
 <dd> Set the character set to use when outputting HTML and for line drawing.</dd></dl>
 <dl>
-<dt><code>&#8211;filelimit </code><i>#</i></dt>
+<dt><code>--filelimit </code><i>#</i></dt>
 <dd> Do not descend directories that contain more than <i>#</i> entries.</dd></dl>
 <dl>
-<dt><code>&#8211;timefmt </code><i>format</i></dt>
+<dt><code>--timefmt </code><i>format</i></dt>
 <dd> Prints (implies -D) and formats the date according to the format string which uses the <code><a href="/docs/linux/man/3-strftime/">strftime</a></code>(3) syntax.</dd></dl>
 <dl>
 <dt><code>-o </code><i>filename</i></dt>
@@ -105,10 +105,10 @@ description: "tree – list contents of directories in a tree-like format."
 <dt><code>-h</code></dt>
 <dd> Print the size of each file but in a more human readable way, e.g. appending a size letter for kilobytes (K), megabytes (M), gigabytes (G), terabytes (T), petabytes (P) and exabytes (E).</dd></dl>
 <dl>
-<dt><code>&#8211;si</code></dt>
+<dt><code>--si</code></dt>
 <dd> Like <code>-h</code> but use SI units (powers of 1000) instead.</dd></dl>
 <dl>
-<dt><code>&#8211;du</code></dt>
+<dt><code>--du</code></dt>
 <dd> For each directory report its size as the accumulation of sizes of all its files and sub-directories (and their files, and so on). The total amount of used space is also given in the final report (like the &#8216;du -c&#8217; command.) This option requires tree to read the entire directory tree before emitting it, see <code>BUGS AND NOTES</code> below. Implies <code>-s</code>.</dd></dl>
 <dl>
 <dt><code>-D</code></dt>
@@ -117,10 +117,10 @@ description: "tree – list contents of directories in a tree-like format."
 <dt><code>-F</code></dt>
 <dd> Append a `/&#8217; for directories, a `=&#8217; for socket files, a `*&#8217; for executable files, a `&gt;&#8217; for doors (Solaris) and a `|&#8217; for FIFO&#8217;s, as per ls -F</dd></dl>
 <dl>
-<dt><code>&#8211;inodes</code></dt>
+<dt><code>--inodes</code></dt>
 <dd> Prints the inode number of the file or directory</dd></dl>
 <dl>
-<dt><code>&#8211;device</code></dt>
+<dt><code>--device</code></dt>
 <dd> Prints the device number to which the file or directory belongs</dd></dl>
 <h2>SORTING OPTIONS</h2>
 <dl>
@@ -134,18 +134,18 @@ description: "tree – list contents of directories in a tree-like format."
 <dd> Sort the output by last status change instead of alphabetically. Modifies the <code>-D</code> option (if used) to print the last status change instead of modification time.</dd></dl>
 <dl>
 <dt><code>-U</code></dt>
-<dd> Do not sort. Lists files in directory order. Disables <code>&#8211;dirsfirst</code>.</dd></dl>
+<dd> Do not sort. Lists files in directory order. Disables <code>--dirsfirst</code>.</dd></dl>
 <dl>
 <dt><code>-r</code></dt>
 <dd> Sort the output in reverse order. This is a meta-sort that alter the above sorts. This option is disabled when <code>-U</code> is used.</dd></dl>
 <dl>
-<dt><code>&#8211;dirsfirst</code></dt>
+<dt><code>--dirsfirst</code></dt>
 <dd> List directories before files. This is a meta-sort that alters the above sorts. This option is disabled when <code>-U</code> is used.</dd></dl>
 <dl>
-<dt><code>&#8211;filesfirst</code></dt>
+<dt><code>--filesfirst</code></dt>
 <dd> List files before directories. This is a meta-sort that alters the above sorts. This option is disabled when <code>-U</code> is used.</dd></dl>
 <dl>
-<dt><code>&#8211;sort</code>[<code>=</code>]<i>type</i></dt>
+<dt><code>--sort</code>[<code>=</code>]<i>type</i></dt>
 <dd> Sort the output by <i>type</i> instead of name. Possible values are: <code>ctime</code> (<code>-c</code>), <code>mtime</code> (<code>-t), size</code>, or <code>version</code> (<code>-v). </dd>
 </dl>
 <p> </code></p>
@@ -179,16 +179,16 @@ description: "tree – list contents of directories in a tree-like format."
 <dt><code>-T </code><i>title</i></dt>
 <dd> Sets the title and H1 header string in HTML output mode.</dd></dl>
 <dl>
-<dt><code>&#8211;nolinks</code></dt>
+<dt><code>--nolinks</code></dt>
 <dd> Turns off hyperlinks in HTML output.</dd></dl>
 <h2>INPUT OPTIONS</h2>
-<p> <code>&#8211;fromfile</code> Reads a directory listing from a file rather than the file-system. Paths provided on the command line are files to read from rather than directories to search. The dot (.) directory indicates that tree should read paths from standard input. NOTE: this is only suitable for reading the output of a program such as find, not &#8216;tree -fi&#8217; as symlinks cannot (at least as yet) be distinguished from files that simply contain &#8216; -&gt; &#8216; as part of the filename. </p>
+<p> <code>--fromfile</code> Reads a directory listing from a file rather than the file-system. Paths provided on the command line are files to read from rather than directories to search. The dot (.) directory indicates that tree should read paths from standard input. NOTE: this is only suitable for reading the output of a program such as find, not &#8216;tree -fi&#8217; as symlinks cannot (at least as yet) be distinguished from files that simply contain &#8216; -&gt; &#8216; as part of the filename. </p>
 <h2>MISC OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Outputs a verbose usage listing.</dd></dl>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Outputs the version of tree.</dd></dl>
 <dl>
 <dt><code>&#8212;</code></dt>
@@ -196,22 +196,22 @@ description: "tree – list contents of directories in a tree-like format."
 <h2>.INFO FILES</h2>
 <p> <code>.info</code> files are similiar to .gitignore files, if a .info file is found while scanning a directory it is read and added to a stack of .info information. Each file is composed of comments (lines starting with hash marks (#),) or wild-card patterns which may match a file relative to the directory the .info file is found in. If a file should match a pattern, the tab indented comment that follows the pattern is used as the file comment. A comment is terminated by a non-tab indented line. Multiple patterns, each to a line, may share the same comment. </p>
 <h2>FILES</h2>
-<p> <code>/etc/DIR_COLORS</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>System color database.</p>
-<p> <code>~/.dircolors</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Users color database.</p>
-<p> <code>.gitignore</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Git exclusion file</p>
-<p> <code>$GIT_DIR/info/exclude</code><tt>&nbsp;<wbr>&nbsp;</tt>Global git file exclusion list</p>
-<p> <code>.info</code><tt>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>File comment file</p>
-<p> <code>/usr/share/finfo/global_info</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Global file comment file</p>
+<p> <code>/etc/DIR_COLORS</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>System color database.</p>
+<p> <code>~/.dircolors</code><tt>&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Users color database.</p>
+<p> <code>.gitignore</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Git exclusion file</p>
+<p> <code>$GIT_DIR/info/exclude</code><tt>&nbsp;&nbsp;</tt>Global git file exclusion list</p>
+<p> <code>.info</code><tt>&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>File comment file</p>
+<p> <code>/usr/share/finfo/global_info</code><tt>&nbsp;&nbsp;&nbsp;</tt>Global file comment file</p>
 <h2>ENVIRONMENT</h2>
-<p> <code>LS_COLORS</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Color information created by dircolors</p>
-<p> <code>TREE_COLORS</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Uses this for color information over LS_COLORS if it is set.</p>
-<p> <code>TREE_CHARSET</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Character set for tree to use in HTML mode.</p>
-<p> <code>CLICOLOR</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Enables colorization even if TREE_COLORS or LS_COLORS is not set.</p>
+<p> <code>LS_COLORS</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Color information created by dircolors</p>
+<p> <code>TREE_COLORS</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Uses this for color information over LS_COLORS if it is set.</p>
+<p> <code>TREE_CHARSET</code><tt>&nbsp;&nbsp;&nbsp;</tt>Character set for tree to use in HTML mode.</p>
+<p> <code>CLICOLOR</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Enables colorization even if TREE_COLORS or LS_COLORS is not set.</p>
 <p> <code>CLICOLOR_FORCE</code><tt>&nbsp;</tt>Always enables colorization (effectively -C)</p>
-<p> <code>LC_CTYPE</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Locale for filename output.</p>
-<p> <code>LC_TIME</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Locale for timefmt output, see <code><a href="/docs/linux/man/3-strftime/">strftime</a></code>(3).</p>
-<p> <code>TZ</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Timezone for timefmt output, see <code><a href="/docs/linux/man/3-strftime/">strftime</a></code>(3).</p>
-<p> <code>STDDATA_FD</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Enable the stddata feature, optionally set descriptor to use.</p>
+<p> <code>LC_CTYPE</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Locale for filename output.</p>
+<p> <code>LC_TIME</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Locale for timefmt output, see <code><a href="/docs/linux/man/3-strftime/">strftime</a></code>(3).</p>
+<p> <code>TZ</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Timezone for timefmt output, see <code><a href="/docs/linux/man/3-strftime/">strftime</a></code>(3).</p>
+<p> <code>STDDATA_FD</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Enable the stddata feature, optionally set descriptor to use.</p>
 <h2>AUTHOR</h2>
 <p> Steve Baker (ice [at] mama.indstate.edu)<br/>
  HTML output hacked by Francesc Rocher (rocher [at] econ.udg.es)<br/>

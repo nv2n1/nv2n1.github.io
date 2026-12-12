@@ -16,8 +16,7 @@ description: "guilt-export – Export a patch series (to be used by quilt)"
 <h2>OPTIONS</h2>
 <p> &lt;target_dir&gt;</p>
 <dl>
-<dt>
-</dt><dd> Name of the directory to export the patch series to. (defaults to patches).</dd></dl>
+<dd> Name of the directory to export the patch series to. (defaults to patches).</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Pierre Habouzit &lt;m[blue]<code>madcoder [at] debian.org</code>m[][1]&gt;</p>
 <h2>DOCUMENTATION</h2>
@@ -29,6 +28,5 @@ description: "guilt-export – Export a patch series (to be used by quilt)"
 <dt> 1.</dt>
 <dd> madcoder [at] debian.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:madcoder [at] debian.org</dd></dl>
+<dd> mailto:madcoder [at] debian.org</dd></dl>
 </dl>

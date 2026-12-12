@@ -20,10 +20,10 @@ function(F) -&gt; function&lt;/*see below*/&gt;; </p>
 <p>The type deduced by these deduction guides may change in a later standard revision (in particular, this might happen if noexcept support is added to std::function in a later standard). </p>
 <h2>Example</h2>
 <p>// Run this code </p>
-<p>&nbsp;<wbr>&nbsp;#include &lt;functional&gt;<br/>
-&nbsp;<wbr>&nbsp;int func(double) { return 0; }<br/>
-&nbsp;<wbr>&nbsp;int main() {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::function f{func}; // guide #1 deduces function&lt;int(double)&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int i = 5;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::function g = [&amp;](double) { return i; }; // guide #2 deduces function&lt;int(double)&gt;<br/>
-&nbsp;<wbr>&nbsp;}</p>
+<p>&nbsp;&nbsp;#include &lt;functional&gt;<br/>
+&nbsp;&nbsp;int func(double) { return 0; }<br/>
+&nbsp;&nbsp;int main() {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;std::function f{func}; // guide #1 deduces function&lt;int(double)&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int i = 5;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;std::function g = [&amp;](double) { return i; }; // guide #2 deduces function&lt;int(double)&gt;<br/>
+&nbsp;&nbsp;}</p>

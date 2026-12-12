@@ -13,46 +13,46 @@ description: "uuidd – UUID generation daemon"
 <h2>Description</h2>
 <p>The <code>uuidd</code> daemon is used by the UUID library to generate universally unique identifiers (UUIDs), especially time-based UUIDs, in a secure and guaranteed-unique fashion, even in the face of large numbers of threads running on different CPUs trying to grab UUIDs.</p>
 <h2>Options</h2>
-<p><code>-d</code>, <code>&#8211;debug</code></p>
+<p><code>-d</code>, <code>--debug</code></p>
 <dl>
 <dd>Run uuidd in debugging mode. This prevents uuidd from running as a daemon.</dd></dl>
-<p> <code>-F</code>, <code>&#8211;no-fork</code></p>
+<p> <code>-F</code>, <code>--no-fork</code></p>
 <dl>
 <dd>Do not daemonize using a double-fork.</dd></dl>
-<p> <code>-k</code>, <code>&#8211;kill</code></p>
+<p> <code>-k</code>, <code>--kill</code></p>
 <dl>
 <dd>If currently a uuidd daemon is running, kill it.</dd></dl>
-<p> <code>-n</code>, <code>&#8211;uuids</code> <i>number</i></p>
+<p> <code>-n</code>, <code>--uuids</code> <i>number</i></p>
 <dl>
 <dd>When issuing a test request to a running <code>uuidd</code>, request a bulk response of <i>number</i> UUIDs.</dd></dl>
-<p> <code>-P</code>, <code>&#8211;no-pid</code></p>
+<p> <code>-P</code>, <code>--no-pid</code></p>
 <dl>
 <dd>Do not create a pid file.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;pid</code> <i>path</i></p>
+<p> <code>-p</code>, <code>--pid</code> <i>path</i></p>
 <dl>
 <dd>Specify the pathname where the pid file should be written. By default, the pid file is written to <i>{runstatedir}/uuidd/uuidd.pid</i>.</dd></dl>
-<p> <code>-q</code>, <code>&#8211;quiet</code></p>
+<p> <code>-q</code>, <code>--quiet</code></p>
 <dl>
 <dd>Suppress some failure messages.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;random</code></p>
+<p> <code>-r</code>, <code>--random</code></p>
 <dl>
 <dd>Test uuidd by trying to connect to a running uuidd daemon and request it to return a random-based UUID.</dd></dl>
-<p> <code>-S</code>, <code>&#8211;socket-activation</code></p>
+<p> <code>-S</code>, <code>--socket-activation</code></p>
 <dl>
-<dd>Do not create a socket but instead expect it to be provided by the calling process. This implies <code>&#8211;no-fork</code> and <code>&#8211;no-pid</code>. This option is intended to be used only with <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1). It needs to be enabled with a configure option.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;socket</code> <i>path</i></p>
+<dd>Do not create a socket but instead expect it to be provided by the calling process. This implies <code>--no-fork</code> and <code>--no-pid</code>. This option is intended to be used only with <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1). It needs to be enabled with a configure option.</dd></dl>
+<p> <code>-s</code>, <code>--socket</code> <i>path</i></p>
 <dl>
 <dd>Make uuidd use this pathname for the unix-domain socket. By default, the pathname used is <i>{runstatedir}/uuidd/request</i>. This option is primarily for debugging purposes, since the pathname is hard-coded in the <code>libuuid</code> library.</dd></dl>
-<p> <code>-T</code>, <code>&#8211;timeout</code> <i>number</i></p>
+<p> <code>-T</code>, <code>--timeout</code> <i>number</i></p>
 <dl>
 <dd>Make <code>uuidd</code> exit after <i>number</i> seconds of inactivity.</dd></dl>
-<p> <code>-t</code>, <code>&#8211;time</code></p>
+<p> <code>-t</code>, <code>--time</code></p>
 <dl>
 <dd>Test <code>uuidd</code> by trying to connect to a running uuidd daemon and request it to return a time-based UUID.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
 <dd>Output version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help screen and exit.</dd></dl>
 <h2>Example</h2>

@@ -37,5 +37,5 @@ proj &#8211; the projection to apply to elements in the range</p>
 <p>&nbsp;This section is incomplete<br/>
 &nbsp;Reason: no example </p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sorts a range into ascending order<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sorts a range into ascending order<br/>
 sort <i>(function template)</i> </p>

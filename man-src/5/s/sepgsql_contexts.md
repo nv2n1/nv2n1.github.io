@@ -25,8 +25,7 @@ int selabel_lookup_raw(struct selabel_handle *hnd,
 <p> The <code>NOTES</code> section has further information on database support for namespace hierarchies. </p>
 <p> The <i>object_type</i> argument should be set to one of the following values:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>SELABEL_DB_DATABASE</code></dt>
 <dd>The <i>object_name</i> argument specifies the name of a database itself, such as &quot;postgres&quot;.</dd>
 <dt><code>SELABEL_DB_SCHEMA</code></dt>
@@ -58,8 +57,7 @@ int selabel_lookup_raw(struct selabel_handle *hnd,
 <h2>Options</h2>
 <p>In addition to the global options described in <code><a href="/docs/linux/man/3-selabel_open/">selabel_open</a></code>(3), this backend recognizes the following options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>SELABEL_OPT_PATH</code></dt>
 <dd>A non-null value for this option specifies a path to a file that will be opened in lieu of the standard DB contexts file. It tries to open the specfile designed for SE-PostgreSQL as default, so if another RDBMS uses this interface, it needs to give an explicit specfile designed for that RDBMS (see the <code>FILES</code> section for details).</dd></dl>
 </dl>
@@ -175,8 +173,7 @@ int selabel_lookup_raw(struct selabel_handle *hnd,
 <dd>The hierarchy of the namespace for database objects depends on the RDBMS, however the <i>selabel*</i> interfaces do not have any specific support for a namespace hierarchy. </dd>
 <p> SE-PostgreSQL has a namespace hierarchy where a database is the top level object with the schema being the next level. Under the schema object there can be other types of objects such as tables and procedures. This hierarchy is supported as follows:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>If a security context is required for &quot;my_table&quot; table in the &quot;public&quot; schema within the &quot;postgres&quot; database, then the <code><a href="/docs/linux/man/3-selabel_lookup/">selabel_lookup</a></code>(3) parameters for <i>object_type</i> would be <code>SELABEL_DB_TABLE</code> and the <i>object_name</i> would be &quot;postgres.public.my_table&quot;, the security context (if available), would be returned in <i>context</i>.</dd></dl>
 </dl>
 <dt>3.</dt>

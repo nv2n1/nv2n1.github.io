@@ -4,6 +4,7 @@ name: "ncl_gqmk"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqmk/"
+description: "GQMK (Inquire marker type) - retrieves the current value for the marker type."
 ---
 
 GQMK (Inquire marker type) - retrieves the current value for the marker type.
@@ -15,16 +16,16 @@ GQMK (Inquire marker type) - retrieves the current value for the marker type.
 </dt><dd>(Integer, Output) - If the inquired value cannot be returned correctly, a non-zero error indicator is returned in ERRIND, otherwise a zero is returned. Consult &quot;User's Guide for NCAR GKS-0A Graphics&quot; for a description of the meaning of the error indicators.
 </dd><dt>MTYPE
 </dt><dd>(Integer, Output) - Returns the current value for the polymarker type as set by default or by a call to GSMK.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>1
-</dt><dd>&nbsp;<wbr>.&nbsp;<wbr>(dot)
+</dd><dl COMPACT><dl COMPACT><dt>1
+</dt><dd>&nbsp;.&nbsp;(dot)
 </dd><dt>2
-</dt><dd>&nbsp;<wbr>+&nbsp;<wbr>(plus)
+</dt><dd>&nbsp;+&nbsp;(plus)
 </dd><dt>3
-</dt><dd>&nbsp;<wbr>*&nbsp;<wbr>(asterisk)&nbsp;<wbr>This is the default
+</dt><dd>&nbsp;*&nbsp;(asterisk)&nbsp;This is the default
 </dd><dt>4
-</dt><dd>&nbsp;<wbr>o&nbsp;<wbr>(circle)
+</dt><dd>&nbsp;o&nbsp;(circle)
 </dd><dt>5
-</dt><dd>&nbsp;<wbr>X&nbsp;<wbr>(cross)</dd></dl></dl>
+</dt><dd>&nbsp;X&nbsp;(cross)</dd></dl></dl>
 </dl><h2>Access</h2>To use GKS routines, load the NCAR GKS-0A library ncarg_gks.
 <h2>See Also</h2>Online: gpm, gsmk, gsmksc, gscr, gspmci, gqmksc, gqpmci, point, points, ginq_marker_type 
 

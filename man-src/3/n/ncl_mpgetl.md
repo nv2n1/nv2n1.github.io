@@ -4,6 +4,7 @@ name: "ncl_mpgetl"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mpgetl/"
+description: "MAPGTL - Gets the current value of a specified EZMAP parameter of type LOGICAL. MPGETL is an alternate name for the routine MAPGTL."
 ---
 
 MAPGTL - Gets the current value of a specified EZMAP parameter of type LOGICAL. <pre><code>MPGETL is an alternate name for the routine MAPGTL.</code></pre>

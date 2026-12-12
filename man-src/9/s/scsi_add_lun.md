@@ -13,8 +13,7 @@ description: "scsi_add_lun – allocate and fully initialze a scsi_device"
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>holds information to be stored in the new scsi_device</dd></dl>
+<dd>holds information to be stored in the new scsi_device</dd></dl>
 <p> <i>inq_result</i></p>
 <dl>
 <dd>holds the result of a previous INQUIRY to the LUN</dd></dl>

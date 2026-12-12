@@ -13,8 +13,7 @@ description: "sas_rphy_unlink – unlink SAS remote PHY"
 <h2>Arguments</h2>
 <p><i>rphy</i></p>
 <dl>
-<dd>
-</dd><dd>SAS remote phy to unlink from its parent port</dd></dl>
+<dd>SAS remote phy to unlink from its parent port</dd></dl>
 <h2>Description</h2>
 <p>Removes port reference to an rphy</p>
 <h2>Authors</h2>

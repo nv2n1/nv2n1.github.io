@@ -118,14 +118,12 @@ description: "guestfs-faq – libguestfs Frequently Asked Questions (FAQ)"
 </pre>
 <p> For the latest builds, see: <a rel="nofollow" href="http://koji.fedoraproject.org/koji/packageinfo?packageID=8391">http://koji.fedoraproject.org/koji/packageinfo?packageID=8391</a></p>
 <dt>Red Hat Enterprise Linux</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>RHEL 5</dt>
 <dd> The version shipped in official RHEL 5 is very old and should not be used except in conjunction with virt-v2v. Use the up-to-date libguestfs 1.20 package in EPEL 5: <a rel="nofollow" href="https://fedoraproject.org/wiki/EPEL">https://fedoraproject.org/wiki/EPEL</a></dd>
 <dt>RHEL 6</dt>
-<dd>
-</dd><dt>RHEL 7</dt>
+<dt>RHEL 7</dt>
 <dd> It is part of the default install. On RHEL 6 and 7 (only) you have to install <tt>&quot;libguestfs-winsupport&quot;</tt> to get Windows guest support.</dd></dl>
 </dl>
 <dl>
@@ -583,7 +581,7 @@ Shell(guestfish) ln - sf target linkname
 <h2>DEVELOPERS</h2>
 <h3>Where do I send patches?</h3>
 <p> Please send patches to the libguestfs mailing list <a rel="nofollow" href="https://www.redhat.com/mailman/listinfo/libguestfs.">https://www.redhat.com/mailman/listinfo/libguestfs.</a> You don&#8217;t have to be subscribed, but there will be a delay until your posting is manually approved. </p>
-<p> <code>Please don't use github pull requests &#8211; they will be ignored</code>. The reasons are (a) we want to discuss and dissect patches on the mailing list, and (b) github pull requests turn into merge commits but we prefer to have a linear history.</p>
+<p> <code>Please don't use github pull requests -- they will be ignored</code>. The reasons are (a) we want to discuss and dissect patches on the mailing list, and (b) github pull requests turn into merge commits but we prefer to have a linear history.</p>
 <h3>How do I propose a feature?</h3>
 <p> Large new features that you intend to contribute should be discussed on the mailing list first (<a rel="nofollow" href="https://www.redhat.com/mailman/listinfo/libguestfs">https://www.redhat.com/mailman/listinfo/libguestfs</a>). This avoids disappointment and wasted work if we don&#8217;t think the feature would fit into the libguestfs project. </p>
 <p> If you want to suggest a useful feature but don't want to write the code, you can file a bug (see &#8220;GETTING HELP AND REPORTING BUGS&#8221;) with <tt>&quot;RFE: &quot;</tt> at the beginning of the Summary line.</p>

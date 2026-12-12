@@ -9,11 +9,11 @@ description: "nessus-rmuser – removes a user from the nessusd userbase"
 
 <p>nessus-rmuser &#8211; removes a user from the nessusd userbase </p>
 <h2>Synopsis</h2>
-<p><code>nessus-rmuser&nbsp;<wbr>[</code><i>&lt;login&gt;</i><code>]</code> </p>
+<p><code>nessus-rmuser&nbsp;[</code><i>&lt;login&gt;</i><code>]</code> </p>
 <h2>Description</h2>
 <p>The <code>Nessus Security Scanner</code> comes with its own user base which contains the list of who can use the services of <code>nessusd</code>, and what restriction (or <i>rules</i>) each user has. <code>nessus-rmuser</code> is a simple program which will remove user from the proper nessusd configuration files, as well as its data (saved KBs and saved sessions). </p>
 <h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-nessus-adduser/">nessus-adduser</a></code>(8),&nbsp;<wbr><code><a href="/docs/linux/man/8-nessusd/">nessusd</a></code>(8),&nbsp;<wbr><code><a href="/docs/linux/man/1-nessus/">nessus</a></code>(1) </p>
+<p><code><a href="/docs/linux/man/8-nessus-adduser/">nessus-adduser</a></code>(8),&nbsp;<code><a href="/docs/linux/man/8-nessusd/">nessusd</a></code>(8),&nbsp;<code><a href="/docs/linux/man/1-nessus/">nessus</a></code>(1) </p>
 <h2>More Information About The Nessus Project</h2>
 <p>The canonical places where you will find more information about the Nessus project are: </p>
 <dl>

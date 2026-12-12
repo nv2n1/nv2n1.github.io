@@ -4,6 +4,7 @@ name: "stdatomic_refis_always_lock_free"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomic_refis_always_lock_free/"
+description: "std::atomic_ref<T>::is_always_lock_free - std::atomic_ref<T>::is_always_lock_free"
 ---
 
 std::atomic_ref&lt;T&gt;::is_always_lock_free - std::atomic_ref&lt;T&gt;::is_always_lock_free
@@ -16,5 +17,5 @@ The value of this constant is consistent with the result of member function is_l
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if the atomic_ref object is lock-free 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if the atomic_ref object is lock-free 
 is_lock_free <i>(public member function)</i> 

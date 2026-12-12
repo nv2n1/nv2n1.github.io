@@ -4,6 +4,7 @@ name: "snd_soc_add_card_controls"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_add_card_controls/"
+description: "snd_soc_add_card_controls - add an array of controls to a SoC card. Convenience function to add a list of controls."
 ---
 
 snd_soc_add_card_controls - add an array of controls to a SoC card. Convenience function to add a list of controls.
@@ -15,7 +16,7 @@ snd_soc_add_card_controls - add an array of controls to a SoC card. Convenience 
 <h2>Arguments</h2>
 
 <i>soc_card</i>
-<dl><dd></dd><dd>SoC card to add controls to</dd></dl>
+<dl><dd>SoC card to add controls to</dd></dl>
  
 
  <i>controls</i>

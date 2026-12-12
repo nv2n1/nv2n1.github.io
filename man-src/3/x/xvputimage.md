@@ -30,8 +30,7 @@ description: "XvPutImage, XvShmPutImage – display an XvImage"
 <dt><i>port</i></dt>
 <dd>The port id of a port on an XvImage capable adaptor.</dd>
 <dt><i>d</dt>
-<dd>
-</dd><dt>gc</i></dt>
+<dt>gc</i></dt>
 <dd>the graphics context specifying the clip mask to use, if any.</dd>
 <dt><i>image</i></dt>
 <dd>A pointer to the XvImage to be displayed.</dd>

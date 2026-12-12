@@ -14,7 +14,7 @@ description: "stunnel – universal SSL tunnel"
 <dd><code>stunnel</code> [&lt;filename&gt;] | -fd n | -help | -version | -sockets</dd>
 <dt><code>WIN32:</code></dt>
 <dd><code>stunnel</code> [ [-install | -uninstall | -start | -stop] | -exit]<br/>
-&nbsp;<wbr>[-quiet]&nbsp;<wbr>[&lt;filename&gt;]&nbsp;<wbr>]&nbsp;<wbr>| -help | -version | -sockets</dd></dl>
+&nbsp;[-quiet]&nbsp;[&lt;filename&gt;]&nbsp;]&nbsp;| -help | -version | -sockets</dd></dl>
 <h2>Description</h2>
 <p>The <code>stunnel</code> program is designed to work as <i></i><i>SSL</i><i></i> encryption wrapper between remote clients and local (<i>inetd</i>-startable) or remote servers. The concept is that having non-SSL aware daemons running on your system you can easily set them up to communicate with clients over secure SSL channels. </p>
 <p> <code>stunnel</code> can be used to add SSL functionality to commonly used <i>Inetd</i> daemons like POP-2, POP-3, and IMAP servers, to standalone daemons like NNTP, SMTP and HTTP, and in tunneling PPP over network sockets without changes to the source code. </p>
@@ -69,8 +69,7 @@ description: "stunnel – universal SSL tunnel"
 <p> <code>chroot</code> keeps <code>stunnel</code> in chrooted jail. <i>CApath</i>, <i>CRLpath</i>, <i>pid</i> and <i>exec</i> are located inside the jail and the patches have to be relative to the directory specified with <code>chroot</code>. </p>
 <p> Several functions of the operating system also need their files to be located within chroot jail, e.g.:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Delayed resolver typically needs /etc/nsswitch.conf and /etc/resolv.conf.</dd>
 <dt>&bull;</dt>
@@ -79,7 +78,7 @@ description: "stunnel – universal SSL tunnel"
 <dd>Some other functions may need devices, e.g. /dev/zero or /dev/null.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>compression</code> = deflate | zlib | rle</dt>
 <dd>select data compression algorithm </dd>
 <p> default: no compression </p>
@@ -260,8 +259,7 @@ description: "stunnel – universal SSL tunnel"
 <p> This option enables initial, protocol-specific negotiation of the SSL/TLS encryption. <i>protocol</i> option should not be used with SSL encryption on a separate port. </p>
 <p> Currently supported protocols:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>cifs</i></dt>
 <dd>Proprietary (undocummented) extension of CIFS protocol implemented in Samba. Support for this extension was dropped in Samba 3.0.0.</dd>
 <dt><i>connect</i></dt>
@@ -282,7 +280,7 @@ description: "stunnel – universal SSL tunnel"
 <dd>Based on RFC 2487 &#8211; <i></i><i>SMTP</i><i> Service Extension for Secure </i><i>SMTP</i><i> over </i><i>TLS</i><i></i></dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>protocolAuthentication</code> = auth_type</dt>
 <dd>authentication type for protocol negotiations </dd>
 <p> currently supported: basic, NTLM </p>
@@ -338,16 +336,14 @@ description: "stunnel – universal SSL tunnel"
 <dd>enable transparent proxy support on selected platforms </dd>
 <p> Supported values:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>none</i></dt>
 <dd>Disable transparent proxy support. This is the default.</dd>
 <dt><i>source</i></dt>
 <dd>Re-write address to appear as if wrapped daemon is connecting from the SSL client machine instead of the machine running <code>stunnel</code>. </dd>
 <p> This option is currently available in:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Remote mode (<i>connect</i> option) on <i>Linux &gt;=2.6.28</i></dt>
 <dd>This configuration requires <code>stunnel</code> to be executed as root and without <i>setuid</i> option. </dd>
 <p> This configuration requires the following setup for iptables and routing (possibly in /etc/rc.local or equivalent file): </p>
@@ -368,7 +364,7 @@ description: "stunnel – universal SSL tunnel"
 <dd>This configuration works by pre-loading <i>libstunnel.so</i> shared library. _RLD_LIST environment variable is used on Tru64, and LD_PRELOAD variable on other platforms.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>destination</i></dt>
 <dd>Original destination is used instead of <i>connect</i> option. </dd>
 <p> A service section for transparent destination may look like this: </p>
@@ -392,12 +388,11 @@ description: "stunnel – universal SSL tunnel"
 <dd>This options has been renamed to <i>none</i>.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>verify</code> = level</dt>
 <dd>verify peer certificate</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>level 0</dt>
 <dd>Request and ignore peer certificate.</dd>
 <dt>level 1</dt>
@@ -423,8 +418,7 @@ description: "stunnel – universal SSL tunnel"
 <dd>Force a reload of the configuration file. </dd>
 <p> Some global options will not be reloaded:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>chroot</dd>
 <dt>&bull;</dt>

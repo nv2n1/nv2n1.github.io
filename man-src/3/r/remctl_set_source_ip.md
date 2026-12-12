@@ -4,6 +4,7 @@ name: "remctl_set_source_ip"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-remctl_set_source_ip/"
+description: "remctl_set_source_ip - Set source IP for remctl client connections"
 ---
 
 remctl_set_source_ip - Set source IP for remctl client connections

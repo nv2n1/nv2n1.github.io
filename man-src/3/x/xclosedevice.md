@@ -4,6 +4,7 @@ name: "xclosedevice"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xclosedevice/"
+description: "XOpenDevice, XCloseDevice - open or close an extension input device"
 ---
 
 XOpenDevice, XCloseDevice - open or close an extension input device 

@@ -4,6 +4,7 @@ name: "stdis_move_assignable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdis_move_assignable/"
+description: "std::is_move_assignable< _Tp > -"
 ---
 
 std::is_move_assignable&lt; _Tp &gt; -

@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-funflush/"
 description: "FunFlush – flush data to output file"
 ---
 
-<p> <code>FunFlush &#8211; flush data to output file</code></p>
+<p> <code>FunFlush -- flush data to output file</code></p>
 <h2>SYNOPSIS</h2>
 <pre><code>
 #include &lt;funtools.h&gt;

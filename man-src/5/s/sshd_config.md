@@ -64,25 +64,16 @@ rsa-sha2-512,rsa-sha2-256</pre>
 <dt><code>Ciphers</code></dt>
 <dd>Specifies the ciphers allowed. Multiple ciphers must be comma-separated. If the specified list begins with a `+&#8217; character, then the specified ciphers will be appended to the default set instead of replacing them. If the specified list begins with a `-&#8216; character, then the specified ciphers (including wildcards) will be removed from the default set instead of replacing them. If the specified list begins with a `^&#8217; character, then the specified ciphers will be placed at the head of the default set. The supported ciphers are: </dd>
 <dt><code>3des-cbc</code></dt>
-<dd>
-</dd><dt><code>aes128-cbc</code></dt>
-<dd>
-</dd><dt><code>aes192-cbc</code></dt>
-<dd>
-</dd><dt><code>aes256-cbc</code></dt>
-<dd>
-</dd><dt><code>aes128-ctr</code></dt>
-<dd>
-</dd><dt><code>aes192-ctr</code></dt>
-<dd>
-</dd><dt><code>aes256-ctr</code></dt>
-<dd>
-</dd><dt><code>aes128-gcm [at] openssh.com</code></dt>
-<dd>
-</dd><dt><code>aes256-gcm [at] openssh.com</code></dt>
-<dd>
-</dd><dt><code>chacha20-poly1305 [at] openssh.com</code></dt>
-<dd></dd></dl>
+<dt><code>aes128-cbc</code></dt>
+<dt><code>aes192-cbc</code></dt>
+<dt><code>aes256-cbc</code></dt>
+<dt><code>aes128-ctr</code></dt>
+<dt><code>aes192-ctr</code></dt>
+<dt><code>aes256-ctr</code></dt>
+<dt><code>aes128-gcm [at] openssh.com</code></dt>
+<dt><code>aes256-gcm [at] openssh.com</code></dt>
+<dt><code>chacha20-poly1305 [at] openssh.com</code></dt>
+</dl>
 <p> The default is: </p>
 <blockquote>
 <pre>chacha20-poly1305 [at] openssh.com,
@@ -195,31 +186,19 @@ rsa-sha2-512,rsa-sha2-256</pre>
 <dt><code>KexAlgorithms</code></dt>
 <dd>Specifies the available KEX (Key Exchange) algorithms. Multiple algorithms must be comma-separated. Alternately if the specified list begins with a `+&#8217; character, then the specified algorithms will be appended to the default set instead of replacing them. If the specified list begins with a `-&#8216; character, then the specified algorithms (including wildcards) will be removed from the default set instead of replacing them. If the specified list begins with a `^&#8217; character, then the specified algorithms will be placed at the head of the default set. The supported algorithms are: </dd>
 <dt><code>curve25519-sha256</code></dt>
-<dd>
-</dd><dt><code>curve25519-sha256 [at] libssh.org</code></dt>
-<dd>
-</dd><dt><code>diffie-hellman-group1-sha1</code></dt>
-<dd>
-</dd><dt><code>diffie-hellman-group14-sha1</code></dt>
-<dd>
-</dd><dt><code>diffie-hellman-group14-sha256</code></dt>
-<dd>
-</dd><dt><code>diffie-hellman-group16-sha512</code></dt>
-<dd>
-</dd><dt><code>diffie-hellman-group18-sha512</code></dt>
-<dd>
-</dd><dt><code>diffie-hellman-group-exchange-sha1</code></dt>
-<dd>
-</dd><dt><code>diffie-hellman-group-exchange-sha256</code></dt>
-<dd>
-</dd><dt><code>ecdh-sha2-nistp256</code></dt>
-<dd>
-</dd><dt><code>ecdh-sha2-nistp384</code></dt>
-<dd>
-</dd><dt><code>ecdh-sha2-nistp521</code></dt>
-<dd>
-</dd><dt><code>sntrup761x25519-sha512 [at] openssh.com</code></dt>
-<dd></dd></dl>
+<dt><code>curve25519-sha256 [at] libssh.org</code></dt>
+<dt><code>diffie-hellman-group1-sha1</code></dt>
+<dt><code>diffie-hellman-group14-sha1</code></dt>
+<dt><code>diffie-hellman-group14-sha256</code></dt>
+<dt><code>diffie-hellman-group16-sha512</code></dt>
+<dt><code>diffie-hellman-group18-sha512</code></dt>
+<dt><code>diffie-hellman-group-exchange-sha1</code></dt>
+<dt><code>diffie-hellman-group-exchange-sha256</code></dt>
+<dt><code>ecdh-sha2-nistp256</code></dt>
+<dt><code>ecdh-sha2-nistp384</code></dt>
+<dt><code>ecdh-sha2-nistp521</code></dt>
+<dt><code>sntrup761x25519-sha512 [at] openssh.com</code></dt>
+</dl>
 <p> The default is: </p>
 <blockquote>
 <pre>curve25519-sha256,curve25519-sha256 [at] libssh.org,
@@ -254,37 +233,22 @@ diffie-hellman-group14-sha256</pre>
 <dt><code>MACs </code>Specifies the available MAC (message authentication code) algorithms.</dt>
 <dd>The MAC algorithm is used for data integrity protection. Multiple algorithms must be comma-separated. If the specified list begins with a `+&#8217; character, then the specified algorithms will be appended to the default set instead of replacing them. If the specified list begins with a `-&#8216; character, then the specified algorithms (including wildcards) will be removed from the default set instead of replacing them. If the specified list begins with a `^&#8217; character, then the specified algorithms will be placed at the head of the default set. The algorithms that contain Qq -etm calculate the MAC after encryption (encrypt-then-mac). These are considered safer and their use recommended. The supported MACs are: </dd>
 <dt><code>hmac-md5</code></dt>
-<dd>
-</dd><dt><code>hmac-md5-96</code></dt>
-<dd>
-</dd><dt><code>hmac-sha1</code></dt>
-<dd>
-</dd><dt><code>hmac-sha1-96</code></dt>
-<dd>
-</dd><dt><code>hmac-sha2-256</code></dt>
-<dd>
-</dd><dt><code>hmac-sha2-512</code></dt>
-<dd>
-</dd><dt><code>umac-64 [at] openssh.com</code></dt>
-<dd>
-</dd><dt><code>umac-128 [at] openssh.com</code></dt>
-<dd>
-</dd><dt><code>hmac-md5-etm [at] openssh.com</code></dt>
-<dd>
-</dd><dt><code>hmac-md5-96-etm [at] openssh.com</code></dt>
-<dd>
-</dd><dt><code>hmac-sha1-etm [at] openssh.com</code></dt>
-<dd>
-</dd><dt><code>hmac-sha1-96-etm [at] openssh.com</code></dt>
-<dd>
-</dd><dt><code>hmac-sha2-256-etm [at] openssh.com</code></dt>
-<dd>
-</dd><dt><code>hmac-sha2-512-etm [at] openssh.com</code></dt>
-<dd>
-</dd><dt><code>umac-64-etm [at] openssh.com</code></dt>
-<dd>
-</dd><dt><code>umac-128-etm [at] openssh.com</code></dt>
-<dd></dd></dl>
+<dt><code>hmac-md5-96</code></dt>
+<dt><code>hmac-sha1</code></dt>
+<dt><code>hmac-sha1-96</code></dt>
+<dt><code>hmac-sha2-256</code></dt>
+<dt><code>hmac-sha2-512</code></dt>
+<dt><code>umac-64 [at] openssh.com</code></dt>
+<dt><code>umac-128 [at] openssh.com</code></dt>
+<dt><code>hmac-md5-etm [at] openssh.com</code></dt>
+<dt><code>hmac-md5-96-etm [at] openssh.com</code></dt>
+<dt><code>hmac-sha1-etm [at] openssh.com</code></dt>
+<dt><code>hmac-sha1-96-etm [at] openssh.com</code></dt>
+<dt><code>hmac-sha2-256-etm [at] openssh.com</code></dt>
+<dt><code>hmac-sha2-512-etm [at] openssh.com</code></dt>
+<dt><code>umac-64-etm [at] openssh.com</code></dt>
+<dt><code>umac-128-etm [at] openssh.com</code></dt>
+</dl>
 <p> The default is: </p>
 <blockquote>
 <pre>umac-64-etm [at] openssh.com,umac-128-etm [at] openssh.com,

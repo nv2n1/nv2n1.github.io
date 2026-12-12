@@ -10,21 +10,21 @@ description: "fold – wrap each input line to fit in specified width"
 
 <p> fold &#8211; wrap each input line to fit in specified width </p>
 <h2>SYNOPSIS</h2>
-<p> <code>fold</code> [<i>,OPTION/</i>]&#8230; [<i>,FILE/</i>]&#8230;</p>
+<p> <code>fold</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Wrap input lines in each FILE, writing to standard output. </p>
 <p> With no FILE, or when FILE is -, read standard input. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-b</code>, <code>&#8211;bytes</code></dt>
+<dt><code>-b</code>, <code>--bytes</code></dt>
 <dd> count bytes rather than columns</dd>
-<dt><code>-s</code>, <code>&#8211;spaces</code></dt>
+<dt><code>-s</code>, <code>--spaces</code></dt>
 <dd> break at spaces</dd>
-<dt><code>-w</code>, <code>&#8211;width</code>=<i>,WIDTH/</i></dt>
+<dt><code>-w</code>, <code>--width</code>=<i>WIDTH</i></dt>
 <dd> use WIDTH columns instead of 80</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by David MacKenzie.</p>

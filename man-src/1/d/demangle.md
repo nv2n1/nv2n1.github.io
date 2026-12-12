@@ -19,8 +19,7 @@ description: "demangle – Undo C++ name mangling for symbols"
 <h2>EXAMPLE</h2>
 <p> Create a file called names containing the following mangled symbol names: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 _ZNK6Object10metaObjectEv 
 _ZN8QPtrListI5ArrowE5clearEv 
@@ -29,8 +28,7 @@ _ZTC4Kolf0_11KMainWindow
 </dd></dl>
 <p> These names can then be demangled as follows: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 example$ <code>demangle</code><code> &lt; </code><code>names</code>
 Object::metaObject() const 
@@ -43,5 +41,4 @@ construction vtable for KMainWindow-in-Kolf
 <h2>AUTHOR</h2>
 <p> <code>Ben Burton</code> &lt;bab [at] debian.org&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>

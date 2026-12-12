@@ -11,12 +11,11 @@ description: "XkbGetKeyboardByName – Build a new keyboard description from a s
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>XkbDescPtr XkbGetKeyboardByName</code> <code>(Display *</code><i>dpy</i><code>,</code> <code>unsigned int </code><i>device_spec</i><code>,</code> <code>XkbComponentNamesPtr </code><i>names</i><code>,</code> <code>unsigned int </code><i>want</i><code>,</code> <code>unsigned int </code><i>need</i><code>,</code> <code>Bool </code><i>load</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; dpy</i></dt>
-<dd>
-</dd><dd>connection to X server</dd>
+<dd>connection to X server</dd>
 <dt><i>&#8211; device_spec</i></dt>
 <dd>device ID, or XkbUseCoreKbd</dd>
 <dt><i>&#8211; names</i></dt>

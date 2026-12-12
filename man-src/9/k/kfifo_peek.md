@@ -14,8 +14,7 @@ description: "kfifo_peek – get data from the fifo without removing"
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>address of the fifo to be used</dd></dl>
+<dd>address of the fifo to be used</dd></dl>
 <p> <i>val</i></p>
 <dl>
 <dd>address where to store the data</dd></dl>

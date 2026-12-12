@@ -13,8 +13,7 @@ description: "sas_rphy_delete – remove and free SAS remote PHY"
 <h2>Arguments</h2>
 <p><i>rphy</i></p>
 <dl>
-<dd>
-</dd><dd>SAS remote PHY to remove and free</dd></dl>
+<dd>SAS remote PHY to remove and free</dd></dl>
 <h2>Description</h2>
 <p>Removes the specified SAS remote PHY and frees it.</p>
 <h2>Authors</h2>

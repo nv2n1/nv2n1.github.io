@@ -21,16 +21,16 @@ double riemann_zeta( IntegralType arg );      (2) (since C++17)</code></pre>
 <p>arg &#8211; value of a floating-point or integral type</p>
 <h2>Return value</h2>
 <p>If no errors occur, value of the Riemann zeta function of arg, ζ(arg), defined for the entire real axis:<br/>
-&nbsp;<wbr>&nbsp;1<br/>
-&nbsp;<wbr>&nbsp;1-21-arg Σ∞</p>
+&nbsp;&nbsp;1<br/>
+&nbsp;&nbsp;1-21-arg Σ∞</p>
 <p>n=1(-1)n-1</p>
 <p>n-arg</p>
 <p>* For arg&lt;0, 2arg</p>
 <p>πarg-1</p>
 <p>sin(<br/>
-&nbsp;<wbr>&nbsp;πarg<br/>
-&nbsp;<wbr>&nbsp;2<br/>
-&nbsp;<wbr>&nbsp;)Γ(1−arg)ζ(1−arg) </p>
+&nbsp;&nbsp;πarg<br/>
+&nbsp;&nbsp;2<br/>
+&nbsp;&nbsp;)Γ(1−arg)ζ(1−arg) </p>
 <h2>Error handling</h2>
 <p>Errors may be reported as specified in math_errhandling </p>
 <p>* If the argument is NaN, NaN is returned and domain error is not reported</p>
@@ -59,10 +59,10 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;ζ(-1) = -0.0833333<br/>
-&nbsp;<wbr>&nbsp;ζ<code>(0)</code> = -0.5<br/>
-&nbsp;<wbr>&nbsp;ζ<code>(1)</code> = inf<br/>
-&nbsp;<wbr>&nbsp;ζ(0.5) = -1.46035<br/>
-&nbsp;<wbr>&nbsp;ζ<code>(2)</code> = 1.64493 (π²/6 = 1.64493)</p>
+<p>&nbsp;&nbsp;ζ(-1) = -0.0833333<br/>
+&nbsp;&nbsp;ζ<code>(0)</code> = -0.5<br/>
+&nbsp;&nbsp;ζ<code>(1)</code> = inf<br/>
+&nbsp;&nbsp;ζ(0.5) = -1.46035<br/>
+&nbsp;&nbsp;ζ<code>(2)</code> = 1.64493 (π²/6 = 1.64493)</p>
 <h2>External links</h2>
 <p>Weisstein,_Eric_W._&quot;Riemann_Zeta_Function.&quot; From MathWorld&#8211;A Wolfram Web Resource.</p>

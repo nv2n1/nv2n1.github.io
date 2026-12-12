@@ -23,8 +23,7 @@ description: "git-pr – Checks out a pull request locally"
 <h2>EXAMPLES</h2>
 <p> This checks out the pull request <code>226</code> from <code>origin</code>:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git pr 226
 remote: Counting objects: 12, done.
@@ -38,16 +37,14 @@ Switched to branch 'pr/226'
 </dd></dl>
 <p> This pulls from a different remote:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git pr 226 upstream
 </pre>
 </dd></dl>
 <p> You can also checkout a pull request based on a GitHub URL:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git pr <a rel="nofollow" href="https://github.com/tj/git-extras/pull/453">https://github.com/tj/git-extras/pull/453</a>
 From <a rel="nofollow" href="https://github.com/tj/git-extras">https://github.com/tj/git-extras</a>
@@ -57,8 +54,7 @@ Switched to branch 'pr/453'
 </dd></dl>
 <p> To clean up old branches:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git pr clean
 Deleted branch pr/226 (was b96a8c2).

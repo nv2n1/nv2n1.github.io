@@ -13,8 +13,7 @@ description: "jbd2_journal_ack_err – Ack journal err."
 <h2>Arguments</h2>
 <p><i>journal</i></p>
 <dl>
-<dd>
-</dd><dd>journal to act on.</dd></dl>
+<dd>journal to act on.</dd></dl>
 <h2>Description</h2>
 <p>An error must be cleared or acked to take a FS out of readonly mode.</p>
 <h2>Authors</h2>

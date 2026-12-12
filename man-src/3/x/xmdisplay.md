@@ -485,8 +485,7 @@ description: "XmDisplay — The Display widget class"
 <dt><code>XmNdefaultButtonEmphasis</code></dt>
 <dd>Specifies whether to change the look of the PushButton widget and gadget that have the <code>XmNshowAsDefault</code> resource set. When the PushButton is the default, it has an etched out button which is enclosed with another etched in border. The <code>XmNdefaultButtonEmphasis</code> has the follow possible values, which affect the location cursor:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmINTERNAL_HIGHLIGHT</code></dt>
 <dd>Causes the location cursor to appear in between the two etched borders to minimize the space required.</dd>
 <dt><code>XmEXTERNAL_HIGHLIGHT</code></dt>
@@ -507,8 +506,7 @@ description: "XmDisplay — The Display widget class"
 <dt><code>XmNdragInitiatorProtocolStyle</code></dt>
 <dd>Specifies the drag and drop protocol requirements or preference when the client is an initiator. The possible values are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmDRAG_PREREGISTER</code></dt>
 <dd>As an initiator, this client does not use the dynamic protocol and can only arrange visual effects with receivers who provide preregistered information.</dd>
 <dt><code>XmDRAG_DYNAMIC</code></dt>
@@ -527,8 +525,7 @@ description: "XmDisplay — The Display widget class"
 <dt><code>XmNdragReceiverProtocolStyle</code></dt>
 <dd>Specifies the drag and drop protocol requirements or preference when this client is a receiver. The values are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmDRAG_PREREGISTER</code></dt>
 <dd>As a receiver, this client preregisters drop site information and does not use the dynamic protocol. It can only arrange visual effects with initiators who make use of the preregistered information.</dd>
 <dt><code>XmDRAG_DYNAMIC</code></dt>
@@ -731,8 +728,7 @@ description: "XmDisplay — The Display widget class"
 <dt><code>XmNenableBtn1Transfer</code></dt>
 <dd>Specifies if selection and transfer actions are integrated on Btn1 and extend actions are activated on Btn2. This resource can take the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmOFF</code></dt>
 <dd>Disables integration and selection activation on Btn1.</dd>
 <dt><code>XmBUTTON2_TRANSFER</code></dt>
@@ -754,8 +750,7 @@ description: "XmDisplay — The Display widget class"
 <dd>Specifies the visual appearance of the ToggleButton widget and/or gadget. This resource affects the default value of the ToggleButton[Gadget] <code>XmNindicatorType</code> and <code>XmNindicatorOn</code> resources. When the ToggleButton is in a RadioBox, a value of True causes the <code>XmONE_OF_MANY_ROUND</code> (a shadowed circle) to be the default. Otherwise, when this resource is True, the ToggleButton <code>XmNindicatorOn</code> resource causes a default of <code>XmN_OF_MANY</code>, which will be a shadowed square with a check mark (check box).</dd>
 <dd>A value of False causes the following:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmONE_OF_MANY</code></dt>
 <dd>Is a shadowed diamond.</dd>
 <dt><code>XmN_OF_MANY</code></dt>

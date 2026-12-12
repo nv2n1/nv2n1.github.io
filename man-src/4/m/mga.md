@@ -12,7 +12,7 @@ description: "mga – Matrox video driver"
 <pre><code>Section &#34;Device&#34;</code>
 <code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
 <code> Driver &#34;mga&#34;</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>mga</code> is an Xorg driver for Matrox video cards. The driver is fully accelerated, and provides support for the following framebuffer depths: 8, 15, 16, 24, and an 8+24 overlay mode. All visual types are supported for depth 8, and both TrueColor and DirectColor visuals are supported for the other depths except 8+24 mode which supports PseudoColor, GrayScale and TrueColor. Multi-card configurations are supported. XVideo is supported on G200 and newer systems, with either <code>TexturedVideo</code> or video overlay. The second head of dual-head cards is supported for the G450 and G550. Support for the second head on G400 cards requires a binary-only &quot;mga_hal&quot; module that is available from Matrox &lt;<a rel="nofollow" href="http://www.matrox.com">http://www.matrox.com</a>&gt;, and may be on the CD supplied with the card. That module also provides various other enhancements, and may be necessary to use the DVI (digital) output on the G550 (and other cards).</p>
@@ -20,8 +20,7 @@ description: "mga – Matrox video driver"
 <p>The <code>mga</code> driver supports PCI and AGP video cards based on the following Matrox chips. They are listed in approximate chronological order of production (with the most recent chipsets listed last), so consult this list when you are unsure whether your card is meant when references are made to &#8216;G200 and later&#8217; chips, for example.</p>
 <dl>
 <dt><code>MGA2064W</code></dt>
-<dd>
-</dd><dt><code>MGA1064SG</code></dt>
+<dt><code>MGA1064SG</code></dt>
 <dd>Mystique</dd>
 <dt><code>MGA2164W</code></dt>
 <dd>Millennium II</dd>
@@ -59,8 +58,7 @@ description: "mga – Matrox video driver"
 <dt><code>Option &#34;PciRetry&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
 <dd>Enable or disable PCI retries. Default: off.</dd>
 <dt><code>Option &#34;Rotate&#34; &#34;CW&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;Rotate&#34; &#34;CCW&#34;</code></dt>
+<dt><code>Option &#34;Rotate&#34; &#34;CCW&#34;</code></dt>
 <dd>Rotate the display clockwise or counterclockwise. This mode is unaccelerated. Default: no rotation.</dd>
 <dt><code>Option &#34;ShadowFB&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
 <dd>Enable or disable use of the shadow framebuffer layer. Default: off.</dd>

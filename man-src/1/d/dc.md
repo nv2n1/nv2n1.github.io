@@ -11,9 +11,9 @@ description: "dc – an arbitrary precision calculator"
 <p> dc &#8211; an arbitrary precision calculator </p>
 <h2>SYNOPSIS</h2>
 <p> dc [-V] [&#8211;version] [-h] [&#8211;help]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;[-e scriptexpression]&nbsp;[&#8211;expression=scriptexpression]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;[-f scriptfile]&nbsp;[&#8211;file=scriptfile]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;[file &#8230;]</p>
+&nbsp;&nbsp;&nbsp;[-e scriptexpression]&nbsp;[&#8211;expression=scriptexpression]<br/>
+&nbsp;&nbsp;&nbsp;[-f scriptfile]&nbsp;[&#8211;file=scriptfile]<br/>
+&nbsp;&nbsp;&nbsp;[file &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>dc</i> is a reverse-polish desk calculator which supports unlimited precision arithmetic. It also allows you to define and call macros. Normally <i>dc</i> reads from the standard input; if any command arguments are given to it, they are filenames, and <i>dc</i> reads and executes the contents of the files before reading from standard input. All normal output is to standard output; all error output is to standard error. </p>
 <p> A reverse-polish calculator stores numbers on a stack. Entering a number pushes it on the stack. Arithmetic operations pop arguments off the stack and push the results. </p>
@@ -22,22 +22,18 @@ description: "dc – an arbitrary precision calculator"
 <p> <i>dc</i> may be invoked with the following command-line options:</p>
 <dl>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print out the version of <i>dc</i> that is being run and a copyright notice, then exit.</dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print a usage message briefly summarizing these command-line options and the bug-reporting address, then exit.</dd>
 <dt><code>-e </code><i>script</i></dt>
-<dd>
-</dd><dt><code>&#8211;expression=</code><i>script</i></dt>
+<dt><code>--expression=</code><i>script</i></dt>
 <dd> Add the commands in <i>script</i> to the set of commands to be run while processing the input.</dd>
 <dt><code>-f </code><i>script-file</i></dt>
-<dd>
-</dd><dt><code>&#8211;file=</code><i>script-file</i></dt>
+<dt><code>--file=</code><i>script-file</i></dt>
 <dd> Add the commands contained in the file <i>script-file</i> to the set of commands to be run while processing the input.</dd></dl>
-<p> If any command-line parameters remain after processing the above, these parameters are interpreted as the names of input files to be processed. A file name of <code>&#8211;</code> refers to the standard input stream. The standard input will processed if no script files or expressions are specified.</p>
+<p> If any command-line parameters remain after processing the above, these parameters are interpreted as the names of input files to be processed. A file name of <code>--</code> refers to the standard input stream. The standard input will processed if no script files or expressions are specified.</p>
 <h2>Printing Commands</h2>
 <dl>
 <dt><code>p</code></dt>
@@ -52,7 +48,7 @@ description: "dc – an arbitrary precision calculator"
 <dl>
 <dt><code>+</code></dt>
 <dd> Pops two values off the stack, adds them, and pushes the result. The precision of the result is determined only by the values of the arguments, and is enough to be exact.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Pops two values, subtracts the first one popped from the second one popped, and pushes the result.</dd>
 <dt><code>*</code></dt>
 <dd> Pops two values, multiplies them, and pushes the result. The number of fraction digits in the result depends on the current precision value and the number of fraction digits in the two arguments.</dd>

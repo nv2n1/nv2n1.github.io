@@ -15,15 +15,15 @@ description: "ovirt-hosted-engine-setup – Tool for deploying hosted engine VM"
 <h2>Options</h2>
 <p>The following are general options you can use with this command:</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Show the help message and exit.</dd>
-<dt><code>&#8211;config-append=file</code></dt>
+<dt><code>--config-append=file</code></dt>
 <dd>Load extra configuration files. The format of the files is the same used in generated answer files.</dd>
-<dt><code>&#8211;generate-answer=file</code></dt>
+<dt><code>--generate-answer=file</code></dt>
 <dd>Generate answer file to the specified path instead of using the default location: /etc/ovirt-hosted-engine/answers.conf</dd>
-<dt><code>&#8211;upgrade-appliance</code></dt>
+<dt><code>--upgrade-appliance</code></dt>
 <dd>Upgrade the engine appliance.</dd>
-<dt><code>&#8211;rollback-upgrade</code></dt>
+<dt><code>--rollback-upgrade</code></dt>
 <dd>Rollback using a backup saved in a previous upgrade attempt. </dd>
 </dl>
 <h2>Files</h2>

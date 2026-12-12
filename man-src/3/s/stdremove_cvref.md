@@ -4,6 +4,7 @@ name: "stdremove_cvref"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdremove_cvref/"
+description: "std::remove_cvref - std::remove_cvref"
 ---
 
 std::remove_cvref - std::remove_cvref
@@ -28,10 +29,10 @@ using remove_cvref_t = typename remove_cvref&lt;T&gt;::type;
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; 
-&nbsp;<wbr>&nbsp;struct remove_cvref { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typedef std::remove_cv_t&lt;std::remove_reference_t&lt;T&gt;&gt; type; 
-&nbsp;<wbr>&nbsp;};
+&nbsp;&nbsp;template&lt; class T &gt; 
+&nbsp;&nbsp;struct remove_cvref { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef std::remove_cv_t&lt;std::remove_reference_t&lt;T&gt;&gt; type; 
+&nbsp;&nbsp;};
 
 <h2>Example</h2>
 
@@ -52,26 +53,26 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true
 
 <h2>See also</h2>
 
 remove_cv 
 remove_const 
 remove_volatile removes const or/and volatile specifiers from the given type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 remove_reference removes a reference from the given type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 decay applies type transformations as when passing a function argument by value 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

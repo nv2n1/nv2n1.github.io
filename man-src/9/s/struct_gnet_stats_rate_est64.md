@@ -4,6 +4,7 @@ name: "struct_gnet_stats_rate_est64"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_gnet_stats_rate_est64/"
+description: "struct_gnet_stats_rate_est64 - rate estimator"
 ---
 
 struct_gnet_stats_rate_est64 - rate estimator

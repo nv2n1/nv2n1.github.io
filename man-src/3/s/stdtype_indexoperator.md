@@ -4,6 +4,7 @@ name: "stdtype_indexoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtype_indexoperator/"
+description: "std::type_index::operator==,!=,<,<=,>,>= - std::type_index::operator==,!=,<,<=,>,>="
 ---
 
 std::type_index::operator==,!=,&lt;,&lt;=,&gt;,&gt;= - std::type_index::operator==,!=,&lt;,&lt;=,&gt;,&gt;=

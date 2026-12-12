@@ -13,8 +13,7 @@ description: "vbin_printf – Parse a format string and place args' binary value
 <h2>Arguments</h2>
 <p><i>bin_buf</i></p>
 <dl>
-<dd>
-</dd><dd>The buffer to place args&#8217; binary value</dd></dl>
+<dd>The buffer to place args&#8217; binary value</dd></dl>
 <p> <i>size</i></p>
 <dl>
 <dd>The size of the buffer(by words(32bits), not characters)</dd></dl>

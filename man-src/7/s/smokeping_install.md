@@ -40,8 +40,7 @@ description: "smokeping_install – How to install SmokePing"
 <dt>Various Perl modules (Many are optional)</dt>
 <dd>The modules are all available from &lt;<a rel="nofollow" href="http://www.cpan.org">http://www.cpan.org</a>&gt; and you may be able to get them as packages from your distro&#8217;s repository. There is also a script provided in the setup folder to install the missing bits. You will be instructed later on how to use the script.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>FCGI</dt>
 <dd>The module for supporting FastCGI operation.</dd>
 <dt>CGI, CGI::Fast</dt>
@@ -66,7 +65,7 @@ description: "smokeping_install – How to install SmokePing"
 <dd>You need this for the Radius probe.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>Installation</h3>
 <p>Once the tools listed above are in place, you can start setting up SmokePing itself. Unpack the tar archive and run the included configure script: </p>

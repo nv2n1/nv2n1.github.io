@@ -4,6 +4,7 @@ name: "skb_orphan_frags"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_orphan_frags/"
+description: "skb_orphan_frags - orphan the frags contained in a buffer"
 ---
 
 skb_orphan_frags - orphan the frags contained in a buffer
@@ -15,7 +16,7 @@ skb_orphan_frags - orphan the frags contained in a buffer
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to orphan frags from</dd></dl>
+<dl><dd>buffer to orphan frags from</dd></dl>
  
 
  <i>gfp_mask</i>

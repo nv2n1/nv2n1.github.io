@@ -10,7 +10,7 @@ description: "dchroot – enter a chroot environment"
 
 <p> dchroot &#8211; enter a chroot environment</p>
 <h2>SYNOPSIS</h2>
-<p> <code>dchroot</code> [<code>-h</code>|<code>&#8211;help</code> | <code>-V</code>|<code>&#8211;version</code> | <code>-l</code>|<code>&#8211;list</code> | <code>-i</code>|<code>&#8211;info</code> | <code>&#8211;config</code> | <code>&#8211;location</code>] [<code>&#8211;directory=</code><i>directory</i>] [<code>-d</code>|<code>&#8211;preserve-environment</code>] [<code>-q</code>|<code>&#8211;quiet</code> | <code>-v</code>|<code>&#8211;verbose</code>] [<code>-c </code><i>chroot</i>|<code>&#8211;chroot=</code><i>chroot</i> | <code>&#8211;all</code>] [<code>COMMAND</code> [ <code>ARG1</code> [ <code>ARG2</code> [ <code>ARGn</code>]]]]</p>
+<p> <code>dchroot</code> [<code>-h</code>|<code>--help</code> | <code>-V</code>|<code>--version</code> | <code>-l</code>|<code>--list</code> | <code>-i</code>|<code>--info</code> | <code>--config</code> | <code>--location</code>] [<code>--directory=</code><i>directory</i>] [<code>-d</code>|<code>--preserve-environment</code>] [<code>-q</code>|<code>--quiet</code> | <code>-v</code>|<code>--verbose</code>] [<code>-c </code><i>chroot</i>|<code>--chroot=</code><i>chroot</i> | <code>--all</code>] [<code>COMMAND</code> [ <code>ARG1</code> [ <code>ARG2</code> [ <code>ARGn</code>]]]]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dchroot</code> allows the user to run a command or a login shell in a chroot environment. If no command is specified, a login shell will be started in the user&#8217;s home directory inside the chroot. </p>
 <p> The command is one or more arguments which will be run in the user&#8217;s default shell using its <i>-c</i> option. As a result, shell code may be embedded in this argument. If multiple command options are used, they are concatenated together, separated by spaces. Users should be aware of the shell quoting issues this presents, and should use <code>schroot</code> if necessary, which does not have any quoting issues. </p>
@@ -21,31 +21,30 @@ description: "dchroot – enter a chroot environment"
 <p> <code>dchroot</code> accepts the following options:</p>
 <h3>Basic options</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show help summary.</dd>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
+<dt><code>-a</code>, <code>--all</code></dt>
 <dd> Select all chroots.</dd>
-<dt><code>-c</code>, <code>&#8211;chroot=</code><i>chroot</i></dt>
+<dt><code>-c</code>, <code>--chroot=</code><i>chroot</i></dt>
 <dd> Specify a chroot to use. This option may be used multiple times to specify more than one chroot, in which case its effect is similar to <i>&#8211;all</i>.</dd>
-<dt><code>-l</code>, <code>&#8211;list</code></dt>
+<dt><code>-l</code>, <code>--list</code></dt>
 <dd> List all available chroots.</dd>
-<dt><code>-i</code>, <code>&#8211;info</code></dt>
+<dt><code>-i</code>, <code>--info</code></dt>
 <dd> Print detailed information about the specified chroots. Note that earlier versions of dchroot did not include this option.</dd>
-<dt><code>-p</code>, <code>&#8211;path</code></dt>
+<dt><code>-p</code>, <code>--path</code></dt>
 <dd> Print location (path) of the specified chroots.</dd>
-<dt><code>&#8211;config</code></dt>
+<dt><code>--config</code></dt>
 <dd> Print configuration of the specified chroots. This is useful for testing that the configuration in use is the same as the configuration file. Any comments in the original file will be missing. Note that earlier versions of dchroot did not include this option.</dd>
-<dt><code>&#8211;directory=</code><i>directory</i></dt>
+<dt><code>--directory=</code><i>directory</i></dt>
 <dd> Change to <i>directory</i> inside the chroot before running the command or login shell. If <i>directory</i> is not available, dchroot will exit with an error status.</dd>
-<dt>
-</dt><dd> The default behaviour is as follows (all directory paths are inside the chroot). Unless the <i>&#8211;preserve-environment</i> option is used to preserve the environment, the login shell or command will run in the user&#8217;s home directory, or <i>/</i> if the home directory is not available. When the <i>&#8211;preserve-environment</i> option is used, it will attempt to use the current working directory, again falling back to <i>/</i> if it is not accessible. If none of the directories are available, dchroot will exit with an error status.</dd>
-<dt><code>-d</code>, <code>&#8211;preserve-environment</code></dt>
+<dd> The default behaviour is as follows (all directory paths are inside the chroot). Unless the <i>&#8211;preserve-environment</i> option is used to preserve the environment, the login shell or command will run in the user&#8217;s home directory, or <i>/</i> if the home directory is not available. When the <i>&#8211;preserve-environment</i> option is used, it will attempt to use the current working directory, again falling back to <i>/</i> if it is not accessible. If none of the directories are available, dchroot will exit with an error status.</dd>
+<dt><code>-d</code>, <code>--preserve-environment</code></dt>
 <dd> Preserve the user&#8217;s environment inside the chroot environment. The default is to use a clean environment; this option copies the entire user environment and sets it in the session.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Print only essential messages.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Print all messages. Note that earlier versions of dchroot did not include this option.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print version information.</dd></dl>
 <p> Note that earlier versions of dchroot did not provide long options.</p>
 <h2>INCOMPATIBILITIES</h2>
@@ -187,7 +186,7 @@ description: "dchroot – enter a chroot environment"
 <p> $ dchroot -c sid&#x240d; I: [sid chroot] Running login shell: &#8220;/bin/bash&#8221; $ </p>
 <p> Use <i>&#8212;</i> to allow options beginning with &#8216;-&#8216; or &#8216;&#8211;&#8216; in the command to run in the chroot. This prevents them being interpreted as options for dchroot itself. Note that the top line was echoed to standard error, and the remaining lines to standard output. This is intentional, so that program output from commands run in the chroot may be piped and redirected as required; the data will be the same as if the command was run directly on the host system.</p>
 <h2>TROUBLESHOOTING</h2>
-<p> If something is not working, and it&#8217;s not clear from the error messages what is wrong, try using the <code>&#8211;debug=</code><i>level</i> option to turn on debugging messages. This gives a great deal more information. Valid debug levels are &#8216;none&#8217;, and &#8216;notice&#8217;, &#8216;info&#8217;, &#8216;warning&#8217; and &#8216;critical&#8217; in order of increasing severity. The lower the severity level, the more output. </p>
+<p> If something is not working, and it&#8217;s not clear from the error messages what is wrong, try using the <code>--debug=</code><i>level</i> option to turn on debugging messages. This gives a great deal more information. Valid debug levels are &#8216;none&#8217;, and &#8216;notice&#8217;, &#8216;info&#8217;, &#8216;warning&#8217; and &#8216;critical&#8217; in order of increasing severity. The lower the severity level, the more output. </p>
 <p> If you are still having trouble, the developers may be contacted on the mailing list:<br/>
  Debian buildd-tools Developers<br/>
  &lt;buildd-tools-devel [at] lists.alioth.debian.org&gt;</p>
@@ -195,8 +194,7 @@ description: "dchroot – enter a chroot environment"
 <p> On the <code>mips</code> and <code>mipsel</code> architectures, Linux kernels up to and including at least version 2.6.17 have broken <code><a href="/docs/linux/man/2-personality/">personality</a></code>(2) support, which results in a failure to set the personality. This will be seen as an &#8220;Operation not permitted&#8221; (EPERM) error. To work around this problem, set personality to &#8216;undefined&#8217;, or upgrade to a more recent kernel.</p>
 <h2>FILES</h2>
 <dl>
-<dt>
-</dt><dd> The system-wide <code>schroot</code> definition file. This file must be owned by the root user, and not be writable by other.</dd></dl>
+<dd> The system-wide <code>schroot</code> definition file. This file must be owned by the root user, and not be writable by other.</dd></dl>
 <h2>AUTHORS</h2>
 <p> Roger Leigh. </p>
 <p> This implementation of dchroot uses the same command-line options as the original <code>dchroot</code> by David Kimdon &lt;dwhedon [at] debian.org&gt;, but is an independent implementation.</p>

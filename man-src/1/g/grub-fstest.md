@@ -10,12 +10,11 @@ description: "grub-fstest – debug tool for GRUB filesystem drivers"
 
 <p> grub-fstest &#8211; debug tool for GRUB filesystem drivers </p>
 <h2>SYNOPSIS</h2>
-<p> <code>grub-fstest</code> [<i>,OPTION/</i>&#8230;] <i>,IMAGE_PATH COMMANDS/</i></p>
+<p> <code>grub-fstest</code> [<i>OPTION</i>&#8230;] <i>IMAGE_PATH COMMANDS</i></p>
 <h2>DESCRIPTION</h2>
 <p> Debug tool for filesystem driver.</p>
 <dl>
-<dt>
-</dt><dd> Commands:</dd>
+<dd> Commands:</dd>
 <dt>blocklist FILE</dt>
 <dd> Display blocklist of FILE.</dd>
 <dt>cat FILE</dt>
@@ -32,35 +31,34 @@ description: "grub-fstest – debug tool for GRUB filesystem drivers"
 <dd> List files in PATH.</dd>
 <dt>xnu_uuid DEVICE</dt>
 <dd> Compute XNU UUID of the device.</dd>
-<dt><code>-c</code>, <code>&#8211;diskcount</code>=<i>,NUM/</i></dt>
+<dt><code>-c</code>, <code>--diskcount</code>=<i>NUM</i></dt>
 <dd> Specify the number of input files.</dd>
-<dt><code>-C</code>, <code>&#8211;crypto</code></dt>
+<dt><code>-C</code>, <code>--crypto</code></dt>
 <dd> Mount crypto devices.</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code>=<i>,STRING/</i></dt>
+<dt><code>-d</code>, <code>--debug</code>=<i>STRING</i></dt>
 <dd> Set debug environment variable.</dd>
-<dt><code>-K</code>, <code>&#8211;zfs-key</code>=<i>,FILE/</i>|prompt</dt>
+<dt><code>-K</code>, <code>--zfs-key</code>=<i>FILE</i>|prompt</dt>
 <dd> Load zfs crypto key.</dd>
-<dt><code>-n</code>, <code>&#8211;length</code>=<i>,NUM/</i></dt>
+<dt><code>-n</code>, <code>--length</code>=<i>NUM</i></dt>
 <dd> Handle N bytes in output file.</dd>
-<dt><code>-r</code>, <code>&#8211;root</code>=<i>,DEVICE_NAME/</i></dt>
+<dt><code>-r</code>, <code>--root</code>=<i>DEVICE_NAME</i></dt>
 <dd> Set root device.</dd>
-<dt><code>-s</code>, <code>&#8211;skip</code>=<i>,NUM/</i></dt>
+<dt><code>-s</code>, <code>--skip</code>=<i>NUM</i></dt>
 <dd> Skip N bytes from output file.</dd>
-<dt><code>-u</code>, <code>&#8211;uncompress</code></dt>
+<dt><code>-u</code>, <code>--uncompress</code></dt>
 <dd> Uncompress data.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> print verbose messages.</dd>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd> give this help list</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> give a short usage message</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> print program version</dd></dl>
 <p> Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/8-grub-probe/">grub-probe</a></code>(8) </p>
 <p> The full documentation for <code>grub-fstest</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>grub-fstest</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info grub-fstest</code></dd></dl>
+<dd> <code>info grub-fstest</code></dd></dl>
 <p> should give you access to the complete manual. </p>

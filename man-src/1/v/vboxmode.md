@@ -15,11 +15,11 @@ description: "vboxmode – detect format of isdn voice file"
 <p> Vboxmode detects format of isdn voice files and au files (sun audio format).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Don&#8217;t print information about the file, only detect format and return an error code.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Show version of program.</dd></dl>
 <h2>RETURN CODE</h2>
 <p> The format of the file is returned as an error code: </p>

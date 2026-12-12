@@ -4,6 +4,7 @@ name: "ncl_cmfy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cmfy/"
+description: "CMFY - Converts from metacode coordinates to fractional coordinates."
 ---
 
 CMFY - Converts from metacode coordinates to fractional coordinates.

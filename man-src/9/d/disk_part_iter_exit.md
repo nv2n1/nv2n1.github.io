@@ -4,6 +4,7 @@ name: "disk_part_iter_exit"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-disk_part_iter_exit/"
+description: "disk_part_iter_exit - finish up partition iteration"
 ---
 
 disk_part_iter_exit - finish up partition iteration
@@ -15,7 +16,7 @@ disk_part_iter_exit - finish up partition iteration
 <h2>Arguments</h2>
 
 <i>piter</i>
-<dl><dd></dd><dd>iter of interest</dd></dl>
+<dl><dd>iter of interest</dd></dl>
 
 <h2>Description</h2>
 

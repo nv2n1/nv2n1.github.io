@@ -12,14 +12,13 @@ description: "gribtonc – GRIB to netCDF decoder"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt> <code></dt>
-<dd>gribtonc [-l&nbsp;<wbr></code><i>logpath</i>] [-v] [-t&nbsp;<wbr><i>timeout</i>] [-e&nbsp;<wbr><i>errpath</i>] [-g&nbsp;<wbr><i>userparams.tbl</i>] [-q&nbsp;<wbr><i>qspecs</i>] <i>CDL_path</i> <i>netCDF_path</i></dd></dl>
+<dd>gribtonc [-l&nbsp;</code><i>logpath</i>] [-v] [-t&nbsp;<i>timeout</i>] [-e&nbsp;<i>errpath</i>] [-g&nbsp;<i>userparams.tbl</i>] [-q&nbsp;<i>qspecs</i>] <i>CDL_path</i> <i>netCDF_path</i></dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This program decodes GRIB products (embedded in WMO product envelopes) on the NWS High-Resolution Data Service (HRS) feed, writing the decoded products into a single netCDF output file, specified by <i>netCDF_path</i>. In case the output netCDF file does not already exist, the <i>CDL_path</i> must be supplied to specify the structure for the desired netCDF file, which <code>gribtonc</code> creates. The default parameter translation is made according to a definition by UCAR, but the user may supply specific translations in a separate file by the -g tabfile option. The user-supplied translations will override the default ones. GRIB products are converted to the units specified for the appropriate netCDF variable, if this differs from the units used for the GRIB parameter. A set of CDL files for all the model outputs appearing on the HRS data stream is provided with <code>gribtonc</code> for use in decoding HRS GRIB data. </p>
 <h2>FORMAT OF GRIB TO NETCDF TRANSLATION TABLE</h2>
 <p> The format of the translation table is as follows: Each line contains</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 GRIB parameter number
 netCDF parameter name (cannot start with digit, [A-Za-z0-9_] only )
@@ -32,24 +31,21 @@ An optional comment
 <h2>EXAMPLE</h2>
 <p> The command</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 gribtocdl -v -g my.tab sst.grib &gt; sst.cdl
 </pre>
 </dd></dl>
 <p> will decode the products in sst.grib and generate the corresponding CDL code into file sst.cdl. The file my.tab contains a specific conversion table to be used when naming a parameter from GRIB. Later the GRIB file may be converted to netCDF by using gribtonc:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 gribtonc -v -g my.tab sst.cdl sst.nc &lt; sst.grib
 </pre>
 </dd></dl>
 <p> The file my.tab looks like this:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Grib;
 netCDF;
@@ -77,9 +73,9 @@ K;
 <p> To use <code>gribtonc</code> from the LDM <code>pqact</code>(1) program requires adding entries to the <code>pqact</code> configuration file that invoke <code>gribtonc</code> on appropriate HRS products. The PIPE action should be used in pattern-action entries. The form of such an entry is:</p>
 <dl>
 <dt>
-&nbsp;<wbr>&nbsp;<wbr>HRS<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><i>pattern</i><tt>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>PIPE<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><i>gribtonc-executable</i><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><i>gribtonc-options</i><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><i>cdl-file</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><i>netcdf-file</i>
+&nbsp;&nbsp;HRS<tt>&nbsp;&nbsp;&nbsp;</tt><i>pattern</i><tt>&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>PIPE<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>gribtonc-executable</i><br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>gribtonc-options</i><br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>cdl-file</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>netcdf-file</i>
 </dt></dl>
 <dd>where <i>pattern</i> is a regular expression pattern matching product identifiers of products that are to be decoded and written to the output file <i>netcdf-file</i>. </dd>
 <p> Any directories that do not exist in <i>netcdf-file</i> will be created as needed, so date components, for example, may be part of the output file path, specified by using matched parts of the regular expression <i>pattern</i>. In case the output <i>netcdf-file</i> does not already exist, it will be created from the CDL specification in the file specified by <i>cdl-file</i>. </p>
@@ -87,10 +83,10 @@ K;
 <p> An example <code>pqact.conf</code> entry for decoding GRIB products from the ETA model as they appear on the HRS data stream is:</p>
 <dl>
 <dt> # ETA model on Lambert conformal grid to yyyymmddhh_eta.nc</dt>
-<dd>HRS<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>^Y.Q&#8230; KWBC (..)(..).*/mETA<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>PIPE<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/usr/local/ldm/decoders/gribtonc<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>etc/eta.cdl<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>data/GRIB/(1:yyyy)(1:mm)12_eta.nc
+<dd>HRS<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>^Y.Q&#8230; KWBC (..)(..).*/mETA<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>PIPE<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>/usr/local/ldm/decoders/gribtonc<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>etc/eta.cdl<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>data/GRIB/(1:yyyy)(1:mm)12_eta.nc
 </dd></dl>
 <p> Since <code>gribtonc</code> reads GRIB products from its standard input, it may be invoked independently of <code>pqact</code>(1) by using I/O redirection.</p>
 <h2>OPTIONS</h2>
@@ -115,8 +111,7 @@ K;
 <h2>EXAMPLE</h2>
 <p> The command</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 gribtonc -v -l- -q &quot;lin,dlat=2.5,dlon=5.0&quot; avn-x.cdl avn-x.nc &lt; avn-x.wmo
 </pre>

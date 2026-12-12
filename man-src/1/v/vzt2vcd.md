@@ -15,17 +15,17 @@ description: "vzt2vcd – Converts VZT files to VCD"
 <p> Converts VZT files to VCD files. If an output filename is not specified, the VCD is emitted to stdout. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-v,&#8211;vztname</code> &lt;<i>filename</i>&gt;</dt>
+<dt><code>-v,--vztname</code> &lt;<i>filename</i>&gt;</dt>
 <dd> Specify VZT input filename.</dd>
-<dt><code>-o,&#8211;output</code> &lt;<i>filename</i>&gt;</dt>
+<dt><code>-o,--output</code> &lt;<i>filename</i>&gt;</dt>
 <dd> Specify optional VCD output filename.</dd>
-<dt><code>-f,&#8211;flatearth</code></dt>
+<dt><code>-f,--flatearth</code></dt>
 <dd> Emit flattened hierarchies.</dd>
-<dt><code>-c,&#8211;coalesce</code></dt>
+<dt><code>-c,--coalesce</code></dt>
 <dd> Coalesce bitblasted vectors.</dd>
-<dt><code>-n,&#8211;notruncate</code></dt>
+<dt><code>-n,--notruncate</code></dt>
 <dd> Do not shorten bitvectors. This disables binary value compression as described in the IEEE-1364 specification. (i.e., all values except for &#8216;1&#8217; left propagate as a sign bit on vectors which do not fill up their entire declared width)</dd>
-<dt><code>-h,&#8211;help</code></dt>
+<dt><code>-h,--help</code></dt>
 <dd> Display help then exit. </dd>
 </dl>
 <h2>EXAMPLES</h2>

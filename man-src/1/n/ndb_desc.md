@@ -17,8 +17,7 @@ description: "ndb_desc – describe NDB tables"
 <dd>provides a detailed description of one or more NDB tables. </dd>
 <p> <code>Usage</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ndb_desc -c <i>connect_string</i> <i>tbl_name</i> -d <i>db_name</i> [-p]
 </pre>
@@ -26,8 +25,7 @@ ndb_desc -c <i>connect_string</i> <i>tbl_name</i> -d <i>db_name</i> [-p]
 <p> <code>Sample Output</code>: </p>
 <p> MySQL table creation and population statements: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 USE test;
 CREATE TABLE fish(
@@ -44,8 +42,7 @@ INSERT INTO fish VALUES('', 'guppy', 35, 2), ('', 'tuna', 2500, 150000),
 </dd></dl>
 <p> Output from <code>ndb_desc</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 shell &gt;./ ndb_desc &#8211; c localhost fish &#8211; d test &#8211; p&#8211; fish&#8211; Version : 2 Fragment type : 9 K Value : 6 Min load factor : 78 Max load factor : 80 Temporary table : no Number of attributes : 4 Number of primary keys : 1 Length of frm data : 311 Row Checksum : 1 Row GCI : 1 SingleUserMode : 0 ForceVarPart : 1 FragmentCount : 2 TableStatus : Retrieved&#8211; Attributes&#8211; id Int PRIMARY KEY DISTRIBUTION KEY AT = FIXED ST = MEMORY AUTO_INCR<br/>
     name Varchar(20; latin1_swedish_ci) NOT NULL AT = SHORT_VAR ST = MEMORY<br/>
         length_mm Int NOT NULL AT = FIXED ST = MEMORY<br/>
@@ -55,8 +52,7 @@ shell &gt;./ ndb_desc &#8211; c localhost fish &#8211; d test &#8211; p&#8211; f
 <p> The Extent_space and Free extent_space columns were added in MySQL Cluster NDB 6.3.27 and MySQL Cluster NDB 7.0.8. They are applicable only to NDB tables having columns on disk; for tables having only in-memory columns, these columns always contain the value 0. </p>
 <p> To illustrate their use, we modify the previous example. First, we must create the necessary Disk Data objects, as shown here: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 CREATE LOGFILE GROUP lg_1<br/>
     ADD UNDOFILE &#8216;undo_1.log&#8217; INITIAL_SIZE 16M UNDO_BUFFER_SIZE 2M ENGINE NDB;<br/>
 ALTER LOGFILE GROUP lg_1<br/>
@@ -70,8 +66,7 @@ ALTER TABLESPACE ts_1<br/>
 <p> (For more information on the statements just shown and the objects created by them, see Section 17.5.10.1, lqMySQL Cluster Disk Data Objectsrq, as well as Section 12.1.14, lqCREATE LOGFILE GROUP Syntaxrq, and Section 12.1.18, lqCREATE TABLESPACE Syntaxrq.) </p>
 <p> Now we can create and populate a version of the fish table that stores 2 of its columns on disk (deleting the previous version of the table first, if it already exists): </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 CREATE TABLE fish(<br/>
     id INT(11) NOT NULL AUTO_INCREMENT,<br/>
     name VARCHAR(20) NOT NULL,<br/>
@@ -86,8 +81,7 @@ INSERT INTO fish VALUES(&#8221;, &#8216;guppy&#8217;, 35, 2), (&#8221;, &#8216;t
 </dd></dl>
 <p> When run against this version of the table, <code>ndb_desc</code> displays the following output: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 shell &gt;./ ndb_desc - c localhost fish - d test - p-- fish-- Version : 3 Fragment type : 9 K Value : 6 Min load factor : 78 Max load factor : 80 Temporary table : no Number of attributes : 4 Number of primary keys : 1 Length of frm data : 321 Row Checksum : 1 Row GCI : 1 SingleUserMode : 0 ForceVarPart : 1 FragmentCount : 2 TableStatus : Retrieved-- Attributes-- id Int PRIMARY KEY DISTRIBUTION KEY AT = FIXED ST = MEMORY AUTO_INCR
     name Varchar(20; latin1_swedish_ci) NOT NULL AT = SHORT_VAR ST = MEMORY
@@ -98,20 +92,17 @@ shell &gt;./ ndb_desc - c localhost fish - d test - p-- fish-- Version : 3 Fragm
 <p> This means that 1048576 bytes are allocated from the tablespace for this table on each partition, of which 1044440 bytes remain free for additional storage. In other words, 1048576 &#8211; 1044440 = 4136 bytes per partition is currently being used to store the data from this table&#8217;s disk-based columns. The number of bytes shown as Free extent_space is available for storing on-disk column data from the fish table only; for this reason, it is not visible when selecting from the INFORMATION_SCHEMA.FILES table. </p>
 <p> <code>Additional Options</code>: </p>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;extra-partition-info</code>, <code>-p</code> </dd>
+<dd> * <code>--extra-partition-info</code>, <code>-p</code> </dd>
 <p> Print additional information about the table&#8217;s partitions.</dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;blob-info</code>, <code>-b</code> </dd>
+<dd> * <code>--blob-info</code>, <code>-b</code> </dd>
 <p> Include information about subordinate BLOB and TEXT columns. </p>
-<p> Use of this option also requires the use of the <code>&#8211;extra-partition-info</code> (<code>-p</code>) option. </p>
+<p> Use of this option also requires the use of the <code>--extra-partition-info</code> (<code>-p</code>) option. </p>
 <p> This option was added in MySQL Cluster NDB 6.3.32, MySQL Cluster NDB 7.0.13, and MySQL Cluster NDB 7.1.2.</dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;extra-node-info</code>, <code>-n</code> </dd>
+<dd> * <code>--extra-node-info</code>, <code>-n</code> </dd>
 <p> Include information about the mappings between table partitions and the data nodes upon which they reside. This information can be useful for verifying distribution awareness mechanisms and supporting more efficient application access to the data stored in MySQL Cluster. </p>
-<p> Use of this option also requires the use of the <code>&#8211;extra-partition-info</code> (<code>-p</code>) option. </p>
+<p> Use of this option also requires the use of the <code>--extra-partition-info</code> (<code>-p</code>) option. </p>
 <p> This option was added in MySQL Cluster NDB 6.2.19, MySQL Cluster NDB 6.3.33, MySQL Cluster NDB 7.0.14, and MySQL Cluster NDB 7.1.2.</dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 2008, 2010, Oracle and/or its affiliates. All rights reserved. </p>

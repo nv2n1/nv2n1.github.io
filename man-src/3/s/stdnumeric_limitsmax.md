@@ -65,16 +65,16 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;short: 32767 or 0x7fff<br/>
-&nbsp;<wbr>&nbsp;int: 2147483647 or 0x7fffffff<br/>
-&nbsp;<wbr>&nbsp;size_t: 18446744073709551615 or 0xffffffffffffffff<br/>
-&nbsp;<wbr>&nbsp;streamsize: 9223372036854775807 or 0x7fffffffffffffff<br/>
-&nbsp;<wbr>&nbsp;float: 3.40282e+38 or 0x1.fffffep+127<br/>
-&nbsp;<wbr>&nbsp;double: 1.79769e+308 or 0x1.fffffffffffffp+1023</p>
+<p>&nbsp;&nbsp;short: 32767 or 0x7fff<br/>
+&nbsp;&nbsp;int: 2147483647 or 0x7fffffff<br/>
+&nbsp;&nbsp;size_t: 18446744073709551615 or 0xffffffffffffffff<br/>
+&nbsp;&nbsp;streamsize: 9223372036854775807 or 0x7fffffffffffffff<br/>
+&nbsp;&nbsp;float: 3.40282e+38 or 0x1.fffffep+127<br/>
+&nbsp;&nbsp;double: 1.79769e+308 or 0x1.fffffffffffffp+1023</p>
 <h2>See also</h2>
 <p>lowest returns the lowest finite value of the given type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member function)</i><br/>
 <code>[static]</code> <i>(C++11)</i><br/>
 min returns the smallest finite value of the given type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member function)</i><br/>
 <code>[static]</code> </p>

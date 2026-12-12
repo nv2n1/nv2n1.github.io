@@ -4,6 +4,7 @@ name: "ncl_pcsetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_pcsetr/"
+description: "PCSETR - Sets the value of an internal parameter of type REAL or INTEGER."
 ---
 
 PCSETR - Sets the value of an internal parameter of type REAL or INTEGER.

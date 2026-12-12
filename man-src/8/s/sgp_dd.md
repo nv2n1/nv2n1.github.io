@@ -54,9 +54,9 @@ description: "sgp_dd – copy data to and from files and devices, especially SCS
 <dd>when 1, the transfer is timed and throughput calculation is performed, outputting the results (to stderr) at completion. When 0 (default) no timing is performed.</dd>
 <dt><code>verbose</code>=<i>VERB</i></dt>
 <dd>increase verbosity. Same as <i>deb=VERB</i>. Added for compatibility with sg_dd and sgm_dd.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>outputs usage message and exits.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>outputs version number information and exits.</dd></dl>
 <h2>Flags</h2>
 <p>Here is a list of flags and their meanings:</p>
@@ -84,10 +84,8 @@ description: "sgp_dd – copy data to and from files and devices, especially SCS
 <dl>
 <dt>coe=0 | 1</dt>
 <dd>continue on error is 0 (off) by default. When it is 1, it is equivalent to &#8216;iflag=coe oflag=coe&#8217; described in the FLAGS section above. Similar to &#8216;conv=noerror,sync&#8217; in <code><a href="/docs/linux/man/1-dd/">dd</a>(1)</code> utility. Default is 0 which implies stop on error. More advanced coe=1 processing on reads is performed by the sg_dd utility.</dd>
-<dt>
-</dt><dt>fua=0 | 1 | 2 | 3</dt>
-<dd>
-</dd><dd>force unit access bit. When 3, fua is set on both <i>IFILE</i> and <i>OFILE</i>; when 2, fua is set on <i>IFILE</i>;, when 1, fua is set on <i>OFILE</i>; when 0 (default), fua is cleared on both. See the &#8216;fua&#8217; flag.</dd></dl>
+<dt>fua=0 | 1 | 2 | 3</dt>
+<dd>force unit access bit. When 3, fua is set on both <i>IFILE</i> and <i>OFILE</i>; when 2, fua is set on <i>IFILE</i>;, when 1, fua is set on <i>OFILE</i>; when 0 (default), fua is cleared on both. See the &#8216;fua&#8217; flag.</dd></dl>
 <h2>Notes</h2>
 <p>A raw device must be bound to a block device prior to using sgp_dd. See <code><a href="/docs/linux/man/8-raw/">raw</a>(8)</code> for more information about binding raw devices. To be safe, the sg device mapping to SCSI block devices should be checked with &#8216;cat /proc/scsi/scsi&#8217; before use. </p>
 <p> Raw device partition information can often be found with <code><a href="/docs/linux/man/8-fdisk/">fdisk</a>(8)</code> [the &quot;-ul&quot; argument is useful in this respect]. </p>

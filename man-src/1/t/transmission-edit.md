@@ -15,13 +15,13 @@ description: "transmission-edit – command-line utility to modify .torrent file
 <p> command-line utility to modify .torrent files&#8217; announce URLs</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h &#8211;help</code></dt>
+<dt><code>-h --help</code></dt>
 <dd> Show a short help page and exit.</dd>
-<dt><code>-a &#8211;add </code><i>URL</i></dt>
+<dt><code>-a --add </code><i>URL</i></dt>
 <dd> Add an announce URL to the torrent&#8217;s announce-list if it&#8217;s not already in the list</dd>
-<dt><code>-d &#8211;delete </code><i>URL</i></dt>
+<dt><code>-d --delete </code><i>URL</i></dt>
 <dd> Remove an announce URL from the torrent&#8217;s announce-list</dd>
-<dt><code>-r &#8211;replace </code><i>search replace</i></dt>
+<dt><code>-r --replace </code><i>search replace</i></dt>
 <dd> Substring search-and-replace inside a torrent&#8217;s announce URLs. This can be used to change an announce URL when the tracker moves or your passcode changes.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Update a tracker passcode in all your torrents: </p>

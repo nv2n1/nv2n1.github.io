@@ -61,8 +61,7 @@ description: "Globus Callback Spaces –"
 <p> Destroy a space attr. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> attr to destroy, previously initialized with <code>globus_callback_space_attr_init()</code></dd></dl>
+<dd> <i>attr</i> attr to destroy, previously initialized with <code>globus_callback_space_attr_init()</code></dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
 <dl>
@@ -73,14 +72,12 @@ description: "Globus Callback Spaces –"
 </dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_callback_space_attr_init()</code></dd></dl>
+<dd> <code>globus_callback_space_attr_init()</code></dd></dl>
 <h3><code>globus_result_t</code> globus_callback_space_attr_get_behavior (<code>globus_callback_space_attr_t</code>attr, <code>globus_callback_space_behavior_t</code> *behavior)</h3>
 <p> Get the behavior associated with an attr. Note: for a non-threaded build, this will always pass back a behavior == GLOBUS_CALLBACK_SPACE_BEHAVIOR_SINGLE. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> attr on which to query behavior<br/>
+<dd> <i>attr</i> attr on which to query behavior<br/>
  <i>behavior</i> storage for the behavior</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
@@ -94,8 +91,7 @@ description: "Globus Callback Spaces –"
 <p> Initialize a space attr. Currently, the only attr to set is the behavior. The default behavior associated with this attr is GLOBUS_CALLBACK_SPACE_BEHAVIOR_SINGLE </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> storage for the intialized attr. Must be destroyed with <code>globus_callback_space_attr_destroy()</code></dd></dl>
+<dd> <i>attr</i> storage for the intialized attr. Must be destroyed with <code>globus_callback_space_attr_destroy()</code></dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
 <dl>
@@ -110,8 +106,7 @@ description: "Globus Callback Spaces –"
 <p> Set the behavior of a space. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> attr to associate behavior with<br/>
+<dd> <i>attr</i> attr to associate behavior with<br/>
  <i>behavior</i> desired behavior</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
@@ -123,14 +118,12 @@ description: "Globus Callback Spaces –"
 </dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_callback_space_behavior_t</code></dd></dl>
+<dd> <code>globus_callback_space_behavior_t</code></dd></dl>
 <h3><code>globus_result_t</code> globus_callback_space_destroy (<code>globus_callback_space_t</code>space)</h3>
 <p> Destroy a reference to a user space. This will destroy a reference to a previously initialized space. Space will not actually be destroyed until all callbacks registered with this space have been run and unregistered (if the user has a handle to that callback) AND all references (from <code>globus_callback_space_reference()</code>) have been destroyed. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>space</i> space to destroy, previously initialized by <code>globus_callback_space_init()</code> or referenced with <code>globus_callback_space_reference()</code></dd></dl>
+<dd> <i>space</i> space to destroy, previously initialized by <code>globus_callback_space_init()</code> or referenced with <code>globus_callback_space_reference()</code></dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
 <dl>
@@ -141,15 +134,13 @@ description: "Globus Callback Spaces –"
 </dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_callback_space_init()</code> </dd>
+<dd> <code>globus_callback_space_init()</code> </dd>
 <p> <code>globus_callback_space_reference()</code></dl>
 <h3><code>globus_result_t</code> globus_callback_space_get (<code>globus_callback_space_t</code> *space)</h3>
 <p> Retrieve the space of a currently running callback. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>space</i> storage for the handle to the space currently running</dd></dl>
+<dd> <i>space</i> storage for the handle to the space currently running</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
 <dl>
@@ -164,8 +155,7 @@ description: "Globus Callback Spaces –"
 <p> Retrieve the current nesting level of a space. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>space</i> The space to query.</dd></dl>
+<dd> <i>space</i> The space to query.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
 <dl>
@@ -178,8 +168,7 @@ description: "Globus Callback Spaces –"
 <p> Initialize a user space. This creates a user space. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>space</i> storage for the initialized space handle. This must be destroyed with <code>globus_callback_space_destroy()</code><br/>
+<dd> <i>space</i> storage for the initialized space handle. This must be destroyed with <code>globus_callback_space_destroy()</code><br/>
  <i>attr</i> a space attr descibing desired behaviors. If GLOBUS_NULL, the default behavior of GLOBUS_CALLBACK_SPACE_BEHAVIOR_SINGLE is assumed. This attr is copied into the space, so it is acceptable to destroy the attr as soon as it is no longer needed</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
@@ -193,15 +182,13 @@ description: "Globus Callback Spaces –"
 </dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_condattr_setspace()</code> </dd>
+<dd> <code>globus_condattr_setspace()</code> </dd>
 <p> globus_io_attr_set_callback_space()</dl>
 <h3><code>globus_bool_t</code> globus_callback_space_is_single (<code>globus_callback_space_t</code>space)</h3>
 <p> See if the specified space is a single threaded behavior space. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>space</i> the space to query</dd></dl>
+<dd> <i>space</i> the space to query</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
 <dl>
@@ -214,8 +201,7 @@ description: "Globus Callback Spaces –"
 <p> Take a reference to a space. A library which has been &#8216;given&#8217; a space to provide callbacks on would use this to take a reference on the user&#8217;s space. This prevents mayhem should a user destroy a space before the library is done with it. This reference should be destroyed with <code>globus_callback_space_destroy()</code> (think dup()) </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>space</i> space to reference</dd></dl>
+<dd> <i>space</i> space to reference</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
 <dl>

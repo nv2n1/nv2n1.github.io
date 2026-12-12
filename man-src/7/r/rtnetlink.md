@@ -52,11 +52,11 @@ rtnetlink_socket = socket(AF_NETLINK, int socket_type, NETLINK_ROUTE);</code></p
 <dt><code>RTM_NEWLINK</code>, <code>RTM_DELLINK</code>, <code>RTM_GETLINK</code></dt>
 <dd>Create, remove, or get information about a specific network interface. These messages contain an <i>ifinfomsg</i> structure followed by a series of <i>rtattr</i> structures.</dd>
 <dd>struct ifinfomsg {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char&nbsp;<wbr>&nbsp;ifi_family;&nbsp;/*&nbsp;AF_UNSPEC&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short ifi_type;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Device type&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ifi_index;&nbsp;<wbr>&nbsp;/*&nbsp;Interface index&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;<wbr>&nbsp;ifi_flags;&nbsp;<wbr>&nbsp;/*&nbsp;Device flags&nbsp;<wbr>&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;<wbr>&nbsp;ifi_change;&nbsp;/*&nbsp;change mask&nbsp;*/ };</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char&nbsp;&nbsp;ifi_family;&nbsp;/*&nbsp;AF_UNSPEC&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned short ifi_type;&nbsp;&nbsp;&nbsp;/*&nbsp;Device type&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ifi_index;&nbsp;&nbsp;/*&nbsp;Interface index&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;&nbsp;ifi_flags;&nbsp;&nbsp;/*&nbsp;Device flags&nbsp;&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;&nbsp;ifi_change;&nbsp;/*&nbsp;change mask&nbsp;*/ };</dd>
 <dd><i>ifi_flags</i> contains the device flags, see <code><a href="/docs/linux/man/7-netdevice/">netdevice</a></code>(7); <i>ifi_index</i> is the unique interface index (since Linux 3.7, it is possible to feed a nonzero value with the <code>RTM_NEWLINK</code> message, thus creating a link with the given <i>ifindex</i>); <i>ifi_change</i> is reserved for future use and should be always set to 0xFFFFFFFF. </dd>
 <table>
 <tr VALIGN=top>
@@ -127,11 +127,11 @@ rtnetlink_socket = socket(AF_NETLINK, int socket_type, NETLINK_ROUTE);</code></p
 <dt><code>RTM_NEWADDR</code>, <code>RTM_DELADDR</code>, <code>RTM_GETADDR</code></dt>
 <dd>Add, remove, or receive information about an IP address associated with an interface. In Linux 2.2, an interface can carry multiple IP addresses, this replaces the alias device concept in 2.0. In Linux 2.2, these messages support IPv4 and IPv6 addresses. They contain an <i>ifaddrmsg</i> structure, optionally followed by <i>rtattr</i> routing attributes.</dd>
 <dd>struct ifaddrmsg {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char ifa_family;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Address type&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char ifa_prefixlen;&nbsp;/*&nbsp;Prefixlength of address&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char ifa_flags;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Address flags&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char ifa_scope;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Address scope&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;ifa_index;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Interface index&nbsp;*/ };</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char ifa_family;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Address type&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char ifa_prefixlen;&nbsp;/*&nbsp;Prefixlength of address&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char ifa_flags;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Address flags&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char ifa_scope;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Address scope&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;ifa_index;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Interface index&nbsp;*/ };</dd>
 <dd><i>ifa_family</i> is the address family type (currently <code>AF_INET</code> or <code>AF_INET6</code>), <i>ifa_prefixlen</i> is the length of the address mask of the address if defined for the family (like for IPv4), <i>ifa_scope</i> is the address scope, <i>ifa_index</i> is the interface index of the interface the address is associated with. <i>ifa_flags</i> is a flag word of <code>IFA_F_SECONDARY</code> for secondary address (old alias interface), <code>IFA_F_PERMANENT</code> for a permanent address set by the user and other undocumented flags. </dd>
 <table>
 <tr VALIGN=top>
@@ -195,15 +195,15 @@ rtnetlink_socket = socket(AF_NETLINK, int socket_type, NETLINK_ROUTE);</code></p
 <dt><code>RTM_NEWROUTE</code>, <code>RTM_DELROUTE</code>, <code>RTM_GETROUTE</code></dt>
 <dd>Create, remove, or receive information about a network route. These messages contain an <i>rtmsg</i> structure with an optional sequence of <i>rtattr</i> structures following. For <code>RTM_GETROUTE</code>, setting <i>rtm_dst_len</i> and <i>rtm_src_len</i> to 0 means you get all entries for the specified routing table. For the other fields, except <i>rtm_table</i> and <i>rtm_protocol</i>, 0 is the wildcard.</dd>
 <dd>struct rtmsg {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char rtm_family;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Address family of route&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char rtm_dst_len;&nbsp;<wbr>&nbsp;/*&nbsp;Length of destination&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char rtm_src_len;&nbsp;<wbr>&nbsp;/*&nbsp;Length of source&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char rtm_tos;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;TOS filter&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char rtm_table;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Routing table ID;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;see RTA_TABLE below&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char rtm_protocol;&nbsp;/*&nbsp;Routing protocol;&nbsp;see below&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char rtm_scope;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;See below&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char rtm_type;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;See below&nbsp;*/ </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char rtm_family;&nbsp;&nbsp;&nbsp;/*&nbsp;Address family of route&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char rtm_dst_len;&nbsp;&nbsp;/*&nbsp;Length of destination&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char rtm_src_len;&nbsp;&nbsp;/*&nbsp;Length of source&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char rtm_tos;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;TOS filter&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char rtm_table;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Routing table ID;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;see RTA_TABLE below&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char rtm_protocol;&nbsp;/*&nbsp;Routing protocol;&nbsp;see below&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char rtm_scope;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;See below&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char rtm_type;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;See below&nbsp;*/ </dd>
 <pre><code>unsigned int rtm_flags;
 }
 ;
@@ -310,8 +310,8 @@ rtm_typeRoute type
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>rta_type&nbsp;<wbr>&nbsp;</code></td>
-<td>Value type&nbsp;<wbr>&nbsp;</td>
+<td><code>rta_type&nbsp;&nbsp;</code></td>
+<td>Value type&nbsp;&nbsp;</td>
 <td>Description
 </td>
 </tr>
@@ -321,165 +321,165 @@ rtm_typeRoute type
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_UNSPEC&nbsp;<wbr>&nbsp;</code></td>
-<td>&#8211;&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_UNSPEC&nbsp;&nbsp;</code></td>
+<td>&#8211;&nbsp;&nbsp;</td>
 <td>ignored
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_DST&nbsp;<wbr>&nbsp;</code></td>
-<td>protocol address&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_DST&nbsp;&nbsp;</code></td>
+<td>protocol address&nbsp;&nbsp;</td>
 <td>Route destination address
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_SRC&nbsp;<wbr>&nbsp;</code></td>
-<td>protocol address&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_SRC&nbsp;&nbsp;</code></td>
+<td>protocol address&nbsp;&nbsp;</td>
 <td>Route source address
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_IIF&nbsp;<wbr>&nbsp;</code></td>
-<td>int&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_IIF&nbsp;&nbsp;</code></td>
+<td>int&nbsp;&nbsp;</td>
 <td>Input interface index
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_OIF&nbsp;<wbr>&nbsp;</code></td>
-<td>int&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_OIF&nbsp;&nbsp;</code></td>
+<td>int&nbsp;&nbsp;</td>
 <td>Output interface index
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_GATEWAY&nbsp;<wbr>&nbsp;</code></td>
-<td>protocol address&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_GATEWAY&nbsp;&nbsp;</code></td>
+<td>protocol address&nbsp;&nbsp;</td>
 <td>The gateway of the route
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_PRIORITY&nbsp;<wbr>&nbsp;</code></td>
-<td>int&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_PRIORITY&nbsp;&nbsp;</code></td>
+<td>int&nbsp;&nbsp;</td>
 <td>Priority of route
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_PREFSRC&nbsp;<wbr>&nbsp;</code></td>
-<td>protocol address&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_PREFSRC&nbsp;&nbsp;</code></td>
+<td>protocol address&nbsp;&nbsp;</td>
 <td>Preferred source address
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_METRICS&nbsp;<wbr>&nbsp;</code></td>
-<td>int&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_METRICS&nbsp;&nbsp;</code></td>
+<td>int&nbsp;&nbsp;</td>
 <td>Route metric
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_MULTIPATH&nbsp;<wbr>&nbsp;</code></td>
-<td>&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_MULTIPATH&nbsp;&nbsp;</code></td>
+<td>&nbsp;&nbsp;</td>
 <td> Multipath nexthop data br (see below).
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_PROTOINFO&nbsp;<wbr>&nbsp;</code></td>
-<td>&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_PROTOINFO&nbsp;&nbsp;</code></td>
+<td>&nbsp;&nbsp;</td>
 <td>No longer used
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_FLOW&nbsp;<wbr>&nbsp;</code></td>
-<td>int&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_FLOW&nbsp;&nbsp;</code></td>
+<td>int&nbsp;&nbsp;</td>
 <td>Route realm
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_CACHEINFO&nbsp;<wbr>&nbsp;</code></td>
-<td>struct rta_cacheinfo&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_CACHEINFO&nbsp;&nbsp;</code></td>
+<td>struct rta_cacheinfo&nbsp;&nbsp;</td>
 <td>(see linux/rtnetlink.h)
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_SESSION&nbsp;<wbr>&nbsp;</code></td>
-<td>&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_SESSION&nbsp;&nbsp;</code></td>
+<td>&nbsp;&nbsp;</td>
 <td>No longer used
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_MP_ALGO&nbsp;<wbr>&nbsp;</code></td>
-<td>&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_MP_ALGO&nbsp;&nbsp;</code></td>
+<td>&nbsp;&nbsp;</td>
 <td>No longer used
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_TABLE&nbsp;<wbr>&nbsp;</code></td>
-<td>int&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_TABLE&nbsp;&nbsp;</code></td>
+<td>int&nbsp;&nbsp;</td>
 <td> Routing table ID; if set,<br/>
  rtm_table is ignored
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_MARK&nbsp;<wbr>&nbsp;</code></td>
-<td>int&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_MARK&nbsp;&nbsp;</code></td>
+<td>int&nbsp;&nbsp;</td>
 <td>
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_MFC_STATS&nbsp;<wbr>&nbsp;</code></td>
-<td>struct rta_mfc_stats&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_MFC_STATS&nbsp;&nbsp;</code></td>
+<td>struct rta_mfc_stats&nbsp;&nbsp;</td>
 <td>(see linux/rtnetlink.h)
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_VIA&nbsp;<wbr>&nbsp;</code></td>
-<td>struct rtvia&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_VIA&nbsp;&nbsp;</code></td>
+<td>struct rtvia&nbsp;&nbsp;</td>
 <td> Gateway in different AF (see below)
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_NEWDST&nbsp;<wbr>&nbsp;</code></td>
-<td>protocol address&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_NEWDST&nbsp;&nbsp;</code></td>
+<td>protocol address&nbsp;&nbsp;</td>
 <td> Change packet destination address
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_PREF&nbsp;<wbr>&nbsp;</code></td>
-<td>char&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_PREF&nbsp;&nbsp;</code></td>
+<td>char&nbsp;&nbsp;</td>
 <td> RFC4191 IPv6 router preference (see below)
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_ENCAP_TYPE&nbsp;<wbr>&nbsp;</code></td>
-<td>short&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_ENCAP_TYPE&nbsp;&nbsp;</code></td>
+<td>short&nbsp;&nbsp;</td>
 <td> Encapsulation type for<br/>
  lwtunnels (see below)
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_ENCAP&nbsp;<wbr>&nbsp;</code></td>
-<td>&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_ENCAP&nbsp;&nbsp;</code></td>
+<td>&nbsp;&nbsp;</td>
 <td>Defined by RTA_ENCAP_TYPE
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>RTA_EXPIRES&nbsp;<wbr>&nbsp;</code></td>
-<td>int&nbsp;<wbr>&nbsp;</td>
+<td><code>RTA_EXPIRES&nbsp;&nbsp;</code></td>
+<td>int&nbsp;&nbsp;</td>
 <td> Expire time for IPv6 routes (in seconds)
 </td>
 </tr>
 </table>
 <dd><code>RTA_MULTIPATH</code> contains several packed instances of <i>struct rtnexthop</i> together with nested RTAs (<code>RTA_GATEWAY</code>):</dd>
 <dd>struct rtnexthop {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short rtnh_len;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Length of struct&nbsp;+&nbsp;length<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;of RTAs&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char&nbsp;<wbr>&nbsp;rtnh_flags;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Flags&nbsp;(see<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;linux/rtnetlink.h)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char&nbsp;<wbr>&nbsp;rtnh_hops;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Nexthop priority&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rtnh_ifindex;&nbsp;/*&nbsp;Interface index for this<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nexthop&nbsp;*/ }</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned short rtnh_len;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Length of struct&nbsp;+&nbsp;length<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of RTAs&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char&nbsp;&nbsp;rtnh_flags;&nbsp;&nbsp;&nbsp;/*&nbsp;Flags&nbsp;(see<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;linux/rtnetlink.h)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char&nbsp;&nbsp;rtnh_hops;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Nexthop priority&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rtnh_ifindex;&nbsp;/*&nbsp;Interface index for this<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nexthop&nbsp;*/ }</dd>
 <dd>There exist a bunch of <code>RTNH_*</code> macros similar to <code>RTA_*</code> and <code>NLHDR_*</code> macros useful to handle these structures.</dd>
 <dd>struct rtvia {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short rtvia_family;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char&nbsp;<wbr>&nbsp;rtvia_addr[0]; };</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned short rtvia_family;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char&nbsp;&nbsp;rtvia_addr[0]; };</dd>
 <dd><i>rtvia_addr</i> is the address, <i>rtvia_family</i> is its family type.</dd>
 <dd><code>RTA_PREF</code> may contain values <code>ICMPV6_ROUTER_PREF_LOW</code>, <code>ICMPV6_ROUTER_PREF_MEDIUM</code>, and <code>ICMPV6_ROUTER_PREF_HIGH</code> defined incw <i>&lt;linux/icmpv6.h&gt;</i>.</dd>
 <dd><code>RTA_ENCAP_TYPE</code> may contain values <code>LWTUNNEL_ENCAP_MPLS</code>, <code>LWTUNNEL_ENCAP_IP</code>, <code>LWTUNNEL_ENCAP_ILA</code>, or <code>LWTUNNEL_ENCAP_IP6</code> defined in <i>&lt;linux/lwtunnel.h&gt;</i>.</dd>
@@ -487,15 +487,15 @@ rtm_typeRoute type
 <dt><code>RTM_NEWNEIGH</code>, <code>RTM_DELNEIGH</code>, <code>RTM_GETNEIGH</code></dt>
 <dd>Add, remove, or receive information about a neighbor table entry (e.g., an ARP entry). The message contains an <i>ndmsg</i> structure.</dd>
 <dd>struct ndmsg {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char ndm_family;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ndm_ifindex;&nbsp;<wbr>&nbsp;/*&nbsp;Interface index&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u16&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ndm_state;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;State&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ndm_flags;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Flags&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ndm_type; }; struct nda_cacheinfo {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ndm_confirmed;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ndm_used;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ndm_updated;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ndm_refcnt; };</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char ndm_family;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ndm_ifindex;&nbsp;&nbsp;/*&nbsp;Interface index&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u16&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ndm_state;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;State&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ndm_flags;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Flags&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ndm_type; }; struct nda_cacheinfo {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ndm_confirmed;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ndm_used;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ndm_updated;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ndm_refcnt; };</dd>
 <dd><i>ndm_state</i> is a bit mask of the following states: </dd>
 <table>
 <tr VALIGN=top>
@@ -581,19 +581,19 @@ rtm_typeRoute type
 <dt><code>RTM_NEWQDISC</code>, <code>RTM_DELQDISC</code>, <code>RTM_GETQDISC</code></dt>
 <dd>Add, remove, or get a queueing discipline. The message contains a <i>struct tcmsg</i> and may be followed by a series of attributes.</dd>
 <dd>struct tcmsg {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tcm_family;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tcm_ifindex;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;interface index&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tcm_handle;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Qdisc handle&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tcm_parent;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Parent qdisc&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tcm_info; }; </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char&nbsp;&nbsp;&nbsp;&nbsp;tcm_family;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tcm_ifindex;&nbsp;&nbsp;&nbsp;/*&nbsp;interface index&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tcm_handle;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Qdisc handle&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tcm_parent;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Parent qdisc&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tcm_info; }; </dd>
 <table>
 <tr VALIGN=top>
 <td ALIGN=center COLSPAN=3>Attributes
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>rta_type&nbsp;<wbr>&nbsp;</code></td>
-<td>Value type&nbsp;<wbr>&nbsp;</td>
+<td><code>rta_type&nbsp;&nbsp;</code></td>
+<td>Value type&nbsp;&nbsp;</td>
 <td>Description
 </td>
 </tr>
@@ -603,38 +603,38 @@ rtm_typeRoute type
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>TCA_UNSPEC&nbsp;<wbr>&nbsp;</code></td>
-<td>&#8211;&nbsp;<wbr>&nbsp;</td>
+<td><code>TCA_UNSPEC&nbsp;&nbsp;</code></td>
+<td>&#8211;&nbsp;&nbsp;</td>
 <td>unspecified
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>TCA_KIND&nbsp;<wbr>&nbsp;</code></td>
-<td>asciiz string&nbsp;<wbr>&nbsp;</td>
+<td><code>TCA_KIND&nbsp;&nbsp;</code></td>
+<td>asciiz string&nbsp;&nbsp;</td>
 <td>Name of queueing discipline
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>TCA_OPTIONS&nbsp;<wbr>&nbsp;</code></td>
-<td>byte sequence&nbsp;<wbr>&nbsp;</td>
+<td><code>TCA_OPTIONS&nbsp;&nbsp;</code></td>
+<td>byte sequence&nbsp;&nbsp;</td>
 <td>Qdisc-specific options follow
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>TCA_STATS&nbsp;<wbr>&nbsp;</code></td>
-<td>struct tc_stats&nbsp;<wbr>&nbsp;</td>
+<td><code>TCA_STATS&nbsp;&nbsp;</code></td>
+<td>struct tc_stats&nbsp;&nbsp;</td>
 <td>Qdisc statistics
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>TCA_XSTATS&nbsp;<wbr>&nbsp;</code></td>
-<td>qdisc-specific&nbsp;<wbr>&nbsp;</td>
+<td><code>TCA_XSTATS&nbsp;&nbsp;</code></td>
+<td>qdisc-specific&nbsp;&nbsp;</td>
 <td>Module-specific statistics
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>TCA_RATE&nbsp;<wbr>&nbsp;</code></td>
-<td>struct tc_estimator&nbsp;<wbr>&nbsp;</td>
+<td><code>TCA_RATE&nbsp;&nbsp;</code></td>
+<td>struct tc_estimator&nbsp;&nbsp;</td>
 <td>Rate limit
 </td>
 </tr>

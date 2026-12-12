@@ -13,8 +13,7 @@ description: "kmem_cache_alloc_node – Allocate an object on the specified node
 <h2>Arguments</h2>
 <p><i>cachep</i></p>
 <dl>
-<dd>
-</dd><dd>The cache to allocate from.</dd></dl>
+<dd>The cache to allocate from.</dd></dl>
 <p> <i>flags</i></p>
 <dl>
 <dd>See <code>kmalloc</code>.</dd></dl>

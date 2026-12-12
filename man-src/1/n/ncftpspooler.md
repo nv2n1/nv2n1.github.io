@@ -36,22 +36,19 @@ description: "ncftpspooler – Global batch FTP job processor daemon"
 <p> The job type can be <i>g</i> for a get (download from remote host), or <i>p</i> for aput (upload to remote host). </p>
 <p> As an example, if you wanted to schedule an upload to occur at 11:45 PM on December 7, 2001, a job file could be named</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> p-20011207-234500
 </dd></dl>
 <p> In practice, the job files include additional information such as a sequence number or process ID. This makes it easier to create unique job file names. Here is the same example, with a process ID and a sequence number:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> p-20011207-234500-1234-2
 </dd></dl>
 <p> When submitting job files to the queue directory, be sure to use a dash character after the <i>hhmmss</i> field if you choose to append any additional data to the job file name.</p>
 <h2>JOB FILE CONTENTS</h2>
 <p> Job files are ordinary text files, so that they can be created by hand. Each line of the file is a key-pair in the format <i>variable</i>=<i>value</i>, or is a comment line beginning with an octothorpe character (<i>#</i>), or is a blank line. Here is an example job file:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> # This is a NcFTP spool file entry.<br/>
  job-name=g-20011016-100656-008299-1<br/>
  op=get<br/>
@@ -116,36 +113,33 @@ description: "ncftpspooler – Global batch FTP job processor daemon"
 <dt><i>job-name</i></dt>
 <dd> This isn&#8217;t used by the program, but can be used by an entity which is automatically generating job files. As an example, when using the <i>-bbb</i> flag with <i>ncftpput</i>, it creates a job file on stdout with a <i>job-name</i> parameter so you can easily copy the file to the job queue directory with the suggested job name as the job file name.</dd>
 <dt><i>pre-ftp-command</i></dt>
-<dd>
-</dd><dt><i>post-ftp-command</i></dt>
+<dt><i>post-ftp-command</i></dt>
 <dd> These parameters correspond to the <i>-W</i>, and <i>-Y</i> options of <i>ncftpget</i> and <i>ncftpput</i>. It is important to note that these refer to RFC959 File Transfer Protocol commands and <code>not</code> shell commands, nor commands used from within /usr/bin/ftp or ncftp.</dd>
 <dt><i>pre-shell-command</i></dt>
-<dd>
-</dd><dt><i>post-shell-command</i></dt>
+<dt><i>post-shell-command</i></dt>
 <dd> These parameters provide hooks so you can run a custom program when an item is processed by the spooler. Valid values are pathnames to scripts or executable programs. Note that the value must not contain any command-line arguments &#8212; if you want to do that, create a shell script and have it run your program with the command-line arguments it requires.</dd></dl>
 <p> Generally speaking, <i>post-shell-command</i> is much more useful than <i>pre-shell-command</i> since if you need to use these options you&#8217;re more likely to want to do something after the FTP transfer has completed rather than before. For example, you might want to run a shell script which pages an administrator to notify her that her 37 gigabyte file download has completed. </p>
 <p> When your custom program is run, it receives on standard input the contents of the job file (i.e. several lines of <i>variable</i>=<i>value</i> key-pairs), as well as additional data the spooler may provide, such as a <i>result</i> key-pair with a textual description of the job&#8217;s completion status. </p>
 <p> <i>post-shell-command</i> update a log file named /var/log/ncftp_spooler.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> #!/usr/bin/perl -w </p>
 <p> my ($line);<br/>
  my (%params) = (); </p>
 <p> while (defined($line = &lt;STDIN&gt;)) {<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>$params{$1}&nbsp;<wbr>=&nbsp;<wbr>$2</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>if&nbsp;<wbr>($line&nbsp;<wbr>=~&nbsp;<wbr>/^([^=\#\s]+)=(.*)/);</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$params{$1}&nbsp;=&nbsp;$2</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>if&nbsp;($line&nbsp;=~&nbsp;/^([^=\#\s]+)=(.*)/);</p>
 <p> } </p>
 <p> if ((defined($params{&quot;result&quot;})) &amp;&amp; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>($params{&quot;result&quot;}&nbsp;<wbr>=~&nbsp;<wbr>/^Succeeded/))<br/>
+<p>&nbsp;&nbsp;($params{&quot;result&quot;}&nbsp;=~&nbsp;/^Succeeded/))<br/>
  {<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>open(LOG, &quot;&gt;&gt; /var/log/ncftp_spooler.log&quot;)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>or <a href="/docs/linux/man/1-exit/">exit</a>(1);</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>print LOG &quot;DOWNLOAD&quot; if ($params{&quot;op&quot;} eq &quot;get&quot;);</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>print LOG &quot;UPLOAD&quot; if ($params{&quot;op&quot;} eq &quot;put&quot;);</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>print LOG &quot; &quot;, $params{&quot;local-file&quot;}, &quot;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>open(LOG, &quot;&gt;&gt; /var/log/ncftp_spooler.log&quot;)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>or <a href="/docs/linux/man/1-exit/">exit</a>(1);</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>print LOG &quot;DOWNLOAD&quot; if ($params{&quot;op&quot;} eq &quot;get&quot;);</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>print LOG &quot;UPLOAD&quot; if ($params{&quot;op&quot;} eq &quot;put&quot;);</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>print LOG &quot; &quot;, $params{&quot;local-file&quot;}, &quot;
 &quot;;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>close(LOG);</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>close(LOG);</p>
 <p> }
 </dd></dl>
 <h2>DIAGNOSTICS</h2>

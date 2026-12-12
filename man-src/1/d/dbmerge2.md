@@ -14,7 +14,7 @@ description: "dbmerge2 – merge exactly two inputs in sorted order based on the
 dbmerge2-- input A.fsdb-- input B.fsdb[-T TemporaryDirectory][-nNrR] column[column...]
 </code></pre>
 <p> or<br/>
-&nbsp;<wbr>cat A.fsdb | dbmerge2 &#8211;input B.fsdb&nbsp;<wbr>[-T TemporaryDirectory]&nbsp;<wbr>[-nNrR]&nbsp;<wbr>column&nbsp;<wbr>[column&#8230;]</p>
+&nbsp;cat A.fsdb | dbmerge2 &#8211;input B.fsdb&nbsp;[-T TemporaryDirectory]&nbsp;[-nNrR]&nbsp;column&nbsp;[column&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> Merge exactly two sorted input files, producing one sorted result. Inputs can both be specified with <tt>&quot;--input&quot;</tt>, or one can come from standard input and the other from <tt>&quot;--input&quot;</tt>. </p>
 <p> Inputs must have identical schemas (columns, column order, and field separators). </p>
@@ -23,33 +23,33 @@ dbmerge2-- input A.fsdb-- input B.fsdb[-T TemporaryDirectory][-nNrR] column[colu
 <h2>OPTIONS</h2>
 <p> General option:</p>
 <dl>
-<dt><code>&#8211;saveoutput $OUT_REF</code></dt>
+<dt><code>--saveoutput $OUT_REF</code></dt>
 <dd> Save output writer (for integration with other fsdb filters).</dd>
 <dt>&lt;-T TmpDir&gt;</dt>
 <dd> where to put tmp files. Also uses environment variable TMPDIR, if -T is not specified. Default is /tmp.</dd></dl>
 <p> Sort specification options (can be interspersed with column names):</p>
 <dl>
-<dt><code>-r</code> or <code>&#8211;descending</code></dt>
+<dt><code>-r</code> or <code>--descending</code></dt>
 <dd> sort in reverse order (high to low)</dd>
-<dt><code>-R</code> or <code>&#8211;ascending</code></dt>
+<dt><code>-R</code> or <code>--ascending</code></dt>
 <dd> sort in normal order (low to high)</dd>
-<dt><code>-n</code> or <code>&#8211;numeric</code></dt>
+<dt><code>-n</code> or <code>--numeric</code></dt>
 <dd> sort numerically</dd>
-<dt><code>-N</code> or <code>&#8211;lexical</code></dt>
+<dt><code>-N</code> or <code>--lexical</code></dt>
 <dd> sort lexicographically</dd></dl>
 <p> This module also supports the standard fsdb options:</p>
 <dl>
 <dt><code>-d</code></dt>
 <dd> Enable debugging output.</dd>
-<dt><code>-i</code> or <code>&#8211;input</code> InputSource</dt>
+<dt><code>-i</code> or <code>--input</code> InputSource</dt>
 <dd> Read from InputSource, typically a file name, or <tt>&quot;-&quot;</tt> for standard input, or (if in Perl) a IO::Handle, Fsdb::IO or Fsdb::BoundedQueue objects.</dd>
-<dt><code>-o</code> or <code>&#8211;output</code> OutputDestination</dt>
+<dt><code>-o</code> or <code>--output</code> OutputDestination</dt>
 <dd> Write to OutputDestination, typically a file name, or <tt>&quot;-&quot;</tt> for standard output, or (if in Perl) a IO::Handle, Fsdb::IO or Fsdb::BoundedQueue objects.</dd>
-<dt><code>&#8211;autorun</code> or <code>&#8211;noautorun</code></dt>
+<dt><code>--autorun</code> or <code>--noautorun</code></dt>
 <dd> By default, programs process automatically, but Fsdb::Filter objects in Perl do not run until you invoke the <i>run()</i> method. The <tt>&quot;--(no)autorun&quot;</tt> option controls that behavior within Perl.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show help.</dd>
-<dt><code>&#8211;man</code></dt>
+<dt><code>--man</code></dt>
 <dd> Show full manual.</dd></dl>
 <h2>SAMPLE USAGE</h2>
 <h3>Input:</h3>

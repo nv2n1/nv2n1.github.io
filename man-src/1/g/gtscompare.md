@@ -17,21 +17,21 @@ description: "gtscompare – compare two GTS files."
 <h2>OPTIONS</h2>
 <p> This program follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code>-s</code>,&nbsp;<code>&#8211;symmetric</code></dt>
+<dt><code>-s</code>,&nbsp;<code>--symmetric</code></dt>
 <dd> Symmetric statistics.</dd>
-<dt><code>-i</code>,&nbsp;<code>&#8211;image</code></dt>
+<dt><code>-i</code>,&nbsp;<code>--image</code></dt>
 <dd> Output visualisation mesh.</dd>
-<dt><code>-c&nbsp;</code><i>FILE</i>,&nbsp;<code>&#8211;cmap=</code><i>FILE</i></dt>
+<dt><code>-c&nbsp;</code><i>FILE</i>,&nbsp;<code>--cmap=</code><i>FILE</i></dt>
 <dd> Load <i>FILE</i> as colormap.</dd>
-<dt><code>-m&nbsp;</code><i>VAL</i>,&nbsp;<code>&#8211;min=</code><i>VAL</i></dt>
+<dt><code>-m&nbsp;</code><i>VAL</i>,&nbsp;<code>--min=</code><i>VAL</i></dt>
 <dd> Use <i>VAL</i> as minimum scaling value.</dd>
-<dt><code>-M&nbsp;</code><i>VAL</i>,&nbsp;<code>&#8211;max=</code><i>VAL</i></dt>
+<dt><code>-M&nbsp;</code><i>VAL</i>,&nbsp;<code>--max=</code><i>VAL</i></dt>
 <dd> Use <i>VAL</i> as maximum scaling value.</dd>
-<dt><code>-r</code>,&nbsp;<code>&#8211;reverse</code></dt>
+<dt><code>-r</code>,&nbsp;<code>--reverse</code></dt>
 <dd> Reverse colormap.</dd>
-<dt><code>-l</code>,&nbsp;<code>&#8211;log</code></dt>
+<dt><code>-l</code>,&nbsp;<code>--log</code></dt>
 <dd> Use log scale.</dd>
-<dt><code>-h</code>,&nbsp;<code>&#8211;help</code></dt>
+<dt><code>-h</code>,&nbsp;<code>--help</code></dt>
 <dd> Display the help and exit. </dd>
 </dl>
 <h2>AUTHOR</h2>

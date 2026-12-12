@@ -16,9 +16,9 @@ description: "osinfo-install-script – generate a script for automated installa
 <p> By default a script will be generated for a <tt>&quot;JEOS&quot;</tt> style install.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;profile=NAME</code></dt>
+<dt><code>--profile=NAME</code></dt>
 <dd> Choose the installation script profile. Defaults to <tt>&quot;jeos&quot;</tt>, but can also be <tt>&quot;desktop&quot;</tt>, or a site specific profile name</dd>
-<dt><code>&#8211;config=key=value</code></dt>
+<dt><code>--config=key=value</code></dt>
 <dd> Set the configuration parameter <tt>&quot;key&quot;</tt> to <tt>&quot;value&quot;</tt>.</dd></dl>
 <h2>CONFIGURATION KEYS</h2>
 <p> The following configuration keys are available</p>

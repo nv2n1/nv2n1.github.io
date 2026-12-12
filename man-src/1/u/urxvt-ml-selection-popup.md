@@ -5,6 +5,7 @@ name: "urxvt-ml-selection-popup"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt-ml-selection-popup/"
+description: "selection-popup (enabled by default)"
 ---
 
 selection-popup (enabled by default) 

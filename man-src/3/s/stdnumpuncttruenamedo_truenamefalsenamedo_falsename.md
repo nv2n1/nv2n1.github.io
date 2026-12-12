@@ -4,6 +4,7 @@ name: "stdnumpuncttruenamedo_truenamefalsenamedo_falsename"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnumpuncttruenamedo_truenamefalsenamedo_falsename/"
+description: "std::numpunct<CharT>::truename,do_truename,falsename,do_falsename - std::numpunct<CharT>::truename,do_truename,falsename,do_falsename"
 ---
 
 std::numpunct&lt;CharT&gt;::truename,do_truename,falsename,do_falsename - std::numpunct&lt;CharT&gt;::truename,do_truename,falsename,do_falsename
@@ -60,5 +61,5 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;default locale: truetruefalsefalse 
-&nbsp;<wbr>&nbsp;locale with modified numpunct: ttff
+&nbsp;&nbsp;default locale: truetruefalsefalse 
+&nbsp;&nbsp;locale with modified numpunct: ttff

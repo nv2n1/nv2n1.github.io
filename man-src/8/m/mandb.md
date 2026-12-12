@@ -51,29 +51,29 @@ description: "mandb – create or update the manual page index caches"
 <p> Those database types that support asynchronous updates provide enhanced speed at the cost of possible corruption in the event of unusual termination. In an unusual case where this has occurred, it may be necessary to rerun <code>mandb</code> with the <code>-c</code> option to re-create the databases from scratch.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd>Print debugging information.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd>Produce no warnings.</dd>
-<dt><code>-s</code>, <code>&#8211;no-straycats</code></dt>
+<dt><code>-s</code>, <code>--no-straycats</code></dt>
 <dd>Do not spend time looking for or adding information to the databases regarding stray cats.</dd>
-<dt><code>-p</code>, <code>&#8211;no-purge</code></dt>
+<dt><code>-p</code>, <code>--no-purge</code></dt>
 <dd>Do not spend time checking for deleted manual pages and purging them from the databases.</dd>
-<dt><code>-c</code>, <code>&#8211;create</code></dt>
-<dd>By default, <code>mandb</code> will try to update any previously created databases. If a database does not exist, it will create it. This option forces <code>mandb</code> to delete previous databases and re-create them from scratch, and implies <code>&#8211;no-purge.</code> This may be necessary if a database becomes corrupt or if a new database storage scheme is introduced in the future.</dd>
-<dt><code>-u</code>, <code>&#8211;user-db</code></dt>
+<dt><code>-c</code>, <code>--create</code></dt>
+<dd>By default, <code>mandb</code> will try to update any previously created databases. If a database does not exist, it will create it. This option forces <code>mandb</code> to delete previous databases and re-create them from scratch, and implies <code>--no-purge.</code> This may be necessary if a database becomes corrupt or if a new database storage scheme is introduced in the future.</dd>
+<dt><code>-u</code>, <code>--user-db</code></dt>
 <dd>Create user databases only, even with write permissions necessary to create system databases.</dd>
-<dt><code>-t</code>, <code>&#8211;test</code></dt>
+<dt><code>-t</code>, <code>--test</code></dt>
 <dd>Perform correctness checks on manual pages in the hierarchy search path. With this option, <code>mandb</code> will not alter existing databases.</dd>
-<dt><code>-f</code>, <code>&#8211;filename</code></dt>
+<dt><code>-f</code>, <code>--filename</code></dt>
 <dd>Update only the entries for the given filename. This option is not for general use; it is used internally by <code>man</code> when it has been compiled with the <code>MAN_DB_UPDATES</code> option and finds that a page is out of date. It implies <code>-p</code> and disables <code>-c</code> and <code>-s</code>.</dd>
-<dt><code>-C&nbsp;</code><i>file</i>,&nbsp;<code>&#8211;config-file=</code><i>file</i></dt>
+<dt><code>-C&nbsp;</code><i>file</i>,&nbsp;<code>--config-file=</code><i>file</i></dt>
 <dd>Use this user configuration file rather than the default of <i>~/.manpath</i>.</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd>Show the usage message, then exit.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd>Print a short usage message and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Show the version, then exit.</dd></dl>
 <h2>Exit Status</h2>
 <dl>

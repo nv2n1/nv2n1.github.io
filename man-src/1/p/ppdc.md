@@ -10,7 +10,7 @@ description: "ppdc – cups ppd compiler (deprecated)"
 
 <p> ppdc &#8211; cups ppd compiler (deprecated) </p>
 <h2>SYNOPSIS</h2>
-<p> <code>ppdc</code> [ <code>-D </code><i>name</i>[<code>=</code><i>value</i>] ] [ <code>-I</code> <i>include-directory</i> ] [ <code>-c</code> <i>message-catalog</i> ] [ <code>-d</code> <i>output-directory</i> ] [ <code>-l</code> <i>language(s)</i> ] [ <code>-m</code> ] [ <code>-t</code> ] [ <code>-v</code> ] [ <code>-z</code> ] [ <code>&#8211;cr</code> ] [ <code>&#8211;crlf</code> ] [ <code>&#8211;lf</code> ] <i>source-file</i></p>
+<p> <code>ppdc</code> [ <code>-D </code><i>name</i>[<code>=</code><i>value</i>] ] [ <code>-I</code> <i>include-directory</i> ] [ <code>-c</code> <i>message-catalog</i> ] [ <code>-d</code> <i>output-directory</i> ] [ <code>-l</code> <i>language(s)</i> ] [ <code>-m</code> ] [ <code>-t</code> ] [ <code>-v</code> ] [ <code>-z</code> ] [ <code>--cr</code> ] [ <code>--crlf</code> ] [ <code>--lf</code> ] <i>source-file</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>ppdc</code> compiles PPDC source files into one or more PPD files. <code>This program is deprecated and will be removed in a future release of CUPS.</code></p>
 <h2>OPTIONS</h2>
@@ -32,11 +32,9 @@ description: "ppdc – cups ppd compiler (deprecated)"
 <dd> Specifies that PPD files should be tested instead of generated.</dd>
 <dt><code>-v</code></dt>
 <dd> Specifies verbose output, basically a running status of which files are being loaded or written. <code>-z</code> Generates compressed PPD files (filename.ppd.gz). The default is to generate uncompressed PPD files.</dd>
-<dt><code>&#8211;cr</code></dt>
-<dd>
-</dd><dt><code>&#8211;crlf</code></dt>
-<dd>
-</dd><dt><code>&#8211;lf</code></dt>
+<dt><code>--cr</code></dt>
+<dt><code>--crlf</code></dt>
+<dt><code>--lf</code></dt>
 <dd> Specifies the line ending to use &#8211; carriage return, carriage return and line feed, or line feed alone. The default is to use the line feed character alone.</dd></dl>
 <h2>NOTES</h2>
 <p> PPD files are deprecated and will no longer be supported in a future feature release of CUPS. Printers that do not support IPP can be supported using applications such as <code><a href="/docs/linux/man/1-ippeveprinter/">ippeveprinter</a></code>(1).</p>

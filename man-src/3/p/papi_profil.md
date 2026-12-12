@@ -14,7 +14,7 @@ description: "PAPI_profil –"
 <p><code>C Interface:</code></p>
 <dl COMPACT>
 <dd>#include &lt;<code>papi.h</code>&gt; </dd>
-<p>&nbsp;<wbr>int&nbsp;<wbr><code>PAPI_profil</code>(void&nbsp;<wbr>*buf, unsigned bufsiz, unsigned long offset, unsigned scale, int EventSet, int EventCode, int threshold, int flags&nbsp;<wbr>);</dl>
+<p>&nbsp;int&nbsp;<code>PAPI_profil</code>(void&nbsp;*buf, unsigned bufsiz, unsigned long offset, unsigned scale, int EventSet, int EventCode, int threshold, int flags&nbsp;);</dl>
 <p> <code>Fortran Interface</code></p>
 <dl COMPACT>
 <dd>The profiling routines have no Fortran interface.</dd></dl>
@@ -44,16 +44,16 @@ description: "PAPI_profil –"
 <p> Events to be profiled are specified with the EventSet and EventCode parameters. More than one event can be simultaneously profiled by calling <code>PAPI_profil()</code> several times with different EventCode values. Profiling can be turned off for a given event by calling <code>PAPI_profil()</code> with a threshold value of 0. </p>
 <p> <code>Representative values for the scale variable</code></p>
 <dl COMPACT>
-<dd>&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>HEX&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>DECIMAL&nbsp;<wbr>&nbsp;<wbr>DEFININTION&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>0x20000&nbsp;<wbr>&nbsp;<wbr>131072&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Maps precisely one instruction address to a unique bucket in buf.&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>0x10000&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>65536&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Maps precisely two instruction addresses to a unique bucket in buf.&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>0x0FFFF&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>65535&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Maps approximately two instruction addresses to a unique bucket in buf.&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>0x08000&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>32768&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Maps every four instruction addresses to a bucket in buf.&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>0x04000&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>16384&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Maps every eight instruction addresses to a bucket in buf.&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>0x00002&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Maps all instruction addresses to the same bucket in buf.&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>0x00001&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Undefined.&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>0x00000&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Undefined.&nbsp;<wbr>&nbsp;<wbr>
+<dd>&nbsp;<br/>
+&nbsp;&nbsp;HEX&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DECIMAL&nbsp;&nbsp;DEFININTION&nbsp;&nbsp;<br/>
+&nbsp;&nbsp;0x20000&nbsp;&nbsp;131072&nbsp;&nbsp;&nbsp;Maps precisely one instruction address to a unique bucket in buf.&nbsp;&nbsp;<br/>
+&nbsp;&nbsp;0x10000&nbsp;&nbsp;&nbsp;65536&nbsp;&nbsp;&nbsp;Maps precisely two instruction addresses to a unique bucket in buf.&nbsp;&nbsp;<br/>
+&nbsp;&nbsp;0x0FFFF&nbsp;&nbsp;&nbsp;65535&nbsp;&nbsp;&nbsp;Maps approximately two instruction addresses to a unique bucket in buf.&nbsp;&nbsp;<br/>
+&nbsp;&nbsp;0x08000&nbsp;&nbsp;&nbsp;32768&nbsp;&nbsp;&nbsp;Maps every four instruction addresses to a bucket in buf.&nbsp;&nbsp;<br/>
+&nbsp;&nbsp;0x04000&nbsp;&nbsp;&nbsp;16384&nbsp;&nbsp;&nbsp;Maps every eight instruction addresses to a bucket in buf.&nbsp;&nbsp;<br/>
+&nbsp;&nbsp;0x00002&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;Maps all instruction addresses to the same bucket in buf.&nbsp;&nbsp;<br/>
+&nbsp;&nbsp;0x00001&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;Undefined.&nbsp;&nbsp;<br/>
+&nbsp;&nbsp;0x00000&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;Undefined.&nbsp;&nbsp;
 </dd></dl>
 <p> Historically, the scale factor was introduced to allow the allocation of buffers smaller than the code size to be profiled. Data and instruction sizes were assumed to be multiples of 16-bits. These assumptions are no longer necessarily true. <code>PAPI_profil()</code> has preserved the traditional definition of scale where appropriate, but deprecated the definitions for 0 and 1 (disable scaling) and extended the range of scale to include 65536 and 131072 to allow for exactly two addresses and exactly one address per profiling bucket. </p>
 <p> The value of bufsiz is computed as follows: </p>
@@ -67,32 +67,31 @@ description: "PAPI_profil –"
 <dd>bucket_size &#8211; the size of each bucket in bytes; 2, 4, or 8 as defined in flags</dd></dl>
 <p> <code>Defined bits for the flags variable:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>PAPI_PROFIL_POSIX Default type of profiling, similar to profil (3). </dd>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dt>&bull;</dt>
 <dd>PAPI_PROFIL_RANDOM Drop a random 25% of the samples. </dd>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dt>&bull;</dt>
 <dd>PAPI_PROFIL_WEIGHTED Weight the samples by their value. </dd>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dt>&bull;</dt>
 <dd>PAPI_PROFIL_COMPRESS Ignore samples as values in the hash buckets get big. </dd>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dt>&bull;</dt>
 <dd>PAPI_PROFIL_BUCKET_16 Use unsigned short (16 bit) buckets, This is the default bucket. </dd>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dt>&bull;</dt>
 <dd>PAPI_PROFIL_BUCKET_32 Use unsigned int (32 bit) buckets. </dd>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dt>&bull;</dt>
 <dd>PAPI_PROFIL_BUCKET_64 Use unsigned long long (64 bit) buckets. </dd>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dt>&bull;</dt>
 <dd>PAPI_PROFIL_FORCE_SW Force software overflow in profiling. </dd>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 </dl>
 <p> <code>Example</code></p>
 <dl COMPACT>

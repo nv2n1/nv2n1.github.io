@@ -4,6 +4,7 @@ name: "memscan"
 section: "9"
 letter: "m"
 url: "/docs/linux/man/9-memscan/"
+description: "memscan - Find a character in an area of memory."
 ---
 
 memscan - Find a character in an area of memory.
@@ -15,7 +16,7 @@ memscan - Find a character in an area of memory.
 <h2>Arguments</h2>
 
 <i>addr</i>
-<dl><dd></dd><dd>The memory area</dd></dl>
+<dl><dd>The memory area</dd></dl>
  
 
  <i>c</i>

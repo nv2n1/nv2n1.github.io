@@ -42,11 +42,11 @@ description: "capiinit – start or stop CAPI-capable ISDN cards"
 <p> Firmware files are searched in this order in the following directories: <i>/usr/share/isdn/`uname -r`</i>, <i>/usr/share/isdn</i>, <i>/usr/lib/isdn</i>, <i>/lib/isdn</i>. There is a sample config in /etc/isdn/capi.conf. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-c</code> <i>filename</i>, <code>&#8211;config</code> <i>filename</i></dt>
+<dt><code>-c</code> <i>filename</i>, <code>--config</code> <i>filename</i></dt>
 <dd>Use <i>filename</i> as config file (default is /etc/isdn/capi.conf).</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd>Save patch values for debugging purposes.</dd>
-<dt><code>-s</code>, <code>&#8211;silent</code></dt>
+<dt><code>-s</code>, <code>--silent</code></dt>
 <dd>Don&#8217;t show status information.</dd></dl>
 <h2>Author</h2>
 <p>Manpage written from C source by Paul Slootman &lt;paul [at] debian.org&gt;, updated by Matthias Klose &lt;m@klose.in-berlin.de&gt;.</p>

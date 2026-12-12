@@ -4,6 +4,7 @@ name: "stdgetchar"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdgetchar/"
+description: "std::getchar - std::getchar"
 ---
 
 std::getchar - std::getchar
@@ -26,6 +27,6 @@ If the failure has been caused by end of file condition, additionally sets the e
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets a character from a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets a character from a file stream 
 fgetc <i>(function)</i> 
 getc 

@@ -45,8 +45,7 @@ description: "vstpg, vstpp – VisioBraille file transferring"
 <dt><code>nobackup</code></dt>
 <dd> make <code>-f</code> option the default </dd>
 <dt>and equalities:</dt>
-<dd>
-</dd><dt><code>keyname</code> = <i>filename</i></dt>
+<dt><code>keyname</code> = <i>filename</i></dt>
 <dd> use this file instead of default, to find BrlNet&#8217;s authentication key </dd>
 <dt><code>socketport</code> = <i>port</i></dt>
 <dd> use this port number, instead of default, to connect to BrlNet </dd>

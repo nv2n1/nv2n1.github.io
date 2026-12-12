@@ -64,7 +64,7 @@ description: "piconv —"
 <dd> <p> Selects which scheme is to be used for conversion. Available schemes are as follows: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>from_to</dt>
 <dd> <p> Uses Encode::from_to for conversion. This is the default. </p>

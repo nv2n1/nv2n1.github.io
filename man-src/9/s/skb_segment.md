@@ -4,6 +4,7 @@ name: "skb_segment"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_segment/"
+description: "skb_segment - Perform protocol segmentation on skb."
 ---
 
 skb_segment - Perform protocol segmentation on skb.
@@ -15,7 +16,7 @@ skb_segment - Perform protocol segmentation on skb.
 <h2>Arguments</h2>
 
 <i>head_skb</i>
-<dl><dd></dd><dd>buffer to segment</dd></dl>
+<dl><dd>buffer to segment</dd></dl>
  
 
  <i>features</i>

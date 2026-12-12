@@ -29,7 +29,7 @@ description: "dtrsen.f –"
  block upper triangular with 1-by-1 and 2-by-2 diagonal blocks; each
  2-by-2 diagonal block has its diagonal elements equal and its
  off-diagonal elements of opposite sign.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>JOB</i> </dd>
@@ -81,7 +81,7 @@ description: "dtrsen.f –"
  LDQ &gt;= 1; and if COMPQ = 'V', LDQ &gt;= N.</pre>
 <p><i>WR</i> </p>
 <pre> WR is DOUBLE PRECISION array, dimension (N)</pre>
-<p>&nbsp;<wbr><br/>
+<p>&nbsp;<br/>
  <i>WI</i> </p>
 <pre> WI is DOUBLE PRECISION array, dimension (N)
  The real and imaginary parts, respectively, of the reordered
@@ -142,7 +142,7 @@ description: "dtrsen.f –"
  T may have been partially reordered, and WR and WI
  contain the eigenvalues in the same order as in T; S and
  SEP (if requested) are set to zero.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -203,7 +203,7 @@ description: "dtrsen.f –"
  the invariant subspace. An approximate bound on the maximum angular
  error in the computed right invariant subspace is
  EPS * norm(T) / SEP</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 313 of file dtrsen.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

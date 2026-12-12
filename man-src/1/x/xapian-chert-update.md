@@ -17,8 +17,8 @@ description: "chert-update – Update a chert database to the new format keys"
 <dl>
 <dt><code>-b</code></dt>
 <dd> Set the blocksize in bytes (e.g. 4096) or K (e.g. 4K) (must be between 2K and 64K and a power of 2, default 8K)</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit </dd>
 </dl>

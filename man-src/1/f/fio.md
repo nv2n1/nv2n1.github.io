@@ -15,59 +15,59 @@ description: "fio – flexible I/O tester"
 <p> <code>fio</code> is a tool that will spawn a number of threads or processes doing a particular type of I/O action as specified by the user. The typical use of fio is to write a job file matching the I/O load one wants to simulate.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;debug</code><i></i>=type</dt>
+<dt><code>--debug</code><i></i>=type</dt>
 <dd> Enable verbose tracing of various fio actions. May be `all&#8217; for all types or individual types separated by a comma (eg &#8211;debug=io,file). `help&#8217; will list all available tracing options.</dd>
-<dt><code>&#8211;output</code><i></i>=filename</dt>
+<dt><code>--output</code><i></i>=filename</dt>
 <dd> Write output to <i>filename</i>.</dd>
-<dt><code>&#8211;output-format</code><i></i>=format</dt>
+<dt><code>--output-format</code><i></i>=format</dt>
 <dd> Set the reporting format to <i>normal</i>, <i>terse</i>, or <i>json</i>.</dd>
-<dt><code>&#8211;runtime</code><i></i>=runtime</dt>
+<dt><code>--runtime</code><i></i>=runtime</dt>
 <dd> Limit run time to <i>runtime</i> seconds.</dd>
-<dt><code>&#8211;bandwidth-log</code></dt>
+<dt><code>--bandwidth-log</code></dt>
 <dd> Generate per-job bandwidth logs.</dd>
-<dt><code>&#8211;minimal</code></dt>
+<dt><code>--minimal</code></dt>
 <dd> Print statistics in a terse, semicolon-delimited format.</dd>
-<dt><code>&#8211;append-terse</code></dt>
+<dt><code>--append-terse</code></dt>
 <dd> Print statistics in selected mode AND terse, semicolon-delimited format.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version information and exit.</dd>
-<dt><code>&#8211;terse-version</code><i></i>=version</dt>
+<dt><code>--terse-version</code><i></i>=version</dt>
 <dd> Set terse version output format (Current version 3, or older version 2).</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display usage information and exit.</dd>
-<dt><code>&#8211;cpuclock-test</code></dt>
+<dt><code>--cpuclock-test</code></dt>
 <dd> Perform test and validation of internal CPU clock</dd>
-<dt><code>&#8211;crctest[</code>=test]</dt>
+<dt><code>--crctest[</code>=test]</dt>
 <dd> Test the speed of the builtin checksumming functions. If no argument is given, all of them are tested. Or a comma separated list can be passed, in which case the given ones are tested.</dd>
-<dt><code>&#8211;cmdhelp</code><i></i>=command</dt>
+<dt><code>--cmdhelp</code><i></i>=command</dt>
 <dd> Print help information for <i>command</i>. May be `all&#8217; for all commands.</dd>
-<dt><code>&#8211;enghelp</code><i></i>=ioengine[,command]</dt>
+<dt><code>--enghelp</code><i></i>=ioengine[,command]</dt>
 <dd> List all commands defined by <i>ioengine</i>, or print help for <i>command</i> defined by <i>ioengine</i>.</dd>
-<dt><code>&#8211;showcmd</code><i></i>=jobfile</dt>
+<dt><code>--showcmd</code><i></i>=jobfile</dt>
 <dd> Convert <i>jobfile</i> to a set of command-line options.</dd>
-<dt><code>&#8211;eta</code><i></i>=when</dt>
+<dt><code>--eta</code><i></i>=when</dt>
 <dd> Specifies when real-time ETA estimate should be printed. <i>when</i> may be one of `always&#8217;, `never&#8217; or `auto&#8217;.</dd>
-<dt><code>&#8211;eta-newline</code><i></i>=time</dt>
+<dt><code>--eta-newline</code><i></i>=time</dt>
 <dd> Force an ETA newline for every `time` period passed.</dd>
-<dt><code>&#8211;status-interval</code><i></i>=time</dt>
+<dt><code>--status-interval</code><i></i>=time</dt>
 <dd> Report full output status every `time` period passed.</dd>
-<dt><code>&#8211;readonly</code></dt>
+<dt><code>--readonly</code></dt>
 <dd> Turn on safety read-only checks, preventing any attempted write.</dd>
-<dt><code>&#8211;section</code><i></i>=sec</dt>
+<dt><code>--section</code><i></i>=sec</dt>
 <dd> Only run section <i>sec</i> from job file. This option can be used multiple times to add more sections to run.</dd>
-<dt><code>&#8211;alloc-size</code><i></i>=kb</dt>
+<dt><code>--alloc-size</code><i></i>=kb</dt>
 <dd> Set the internal smalloc pool size to <i>kb</i> kilobytes.</dd>
-<dt><code>&#8211;warnings-fatal</code></dt>
+<dt><code>--warnings-fatal</code></dt>
 <dd> All fio parser warnings are fatal, causing fio to exit with an error.</dd>
-<dt><code>&#8211;max-jobs</code><i></i>=nr</dt>
+<dt><code>--max-jobs</code><i></i>=nr</dt>
 <dd> Set the maximum allowed number of jobs (threads/processes) to support.</dd>
-<dt><code>&#8211;server</code><i></i>=args</dt>
+<dt><code>--server</code><i></i>=args</dt>
 <dd> Start a backend server, with <i>args</i> specifying what to listen to. See client/server section.</dd>
-<dt><code>&#8211;daemonize</code><i></i>=pidfile</dt>
+<dt><code>--daemonize</code><i></i>=pidfile</dt>
 <dd> Background a fio server, writing the pid to the given pid file.</dd>
-<dt><code>&#8211;client</code><i></i>=host</dt>
+<dt><code>--client</code><i></i>=host</dt>
 <dd> Instead of running the jobs locally, send and run them on the given host or set of hosts. See client/server section.</dd>
-<dt><code>&#8211;idle-prof</code><i></i>=option</dt>
+<dt><code>--idle-prof</code><i></i>=option</dt>
 <dd> Report cpu idleness on a system or percpu basis (<i>option</i>=system,percpu) or run unit work calibration only (<i>option</i>=calibrate).</dd></dl>
 <h2>JOB FILE FORMAT</h2>
 <p> Job files are in `ini&#8217; format. They consist of one or more job definitions, which begin with a job name in square brackets and extend to the next job name. The job name can be any ASCII string except `global&#8217;, which has a special meaning. Following the job name is a sequence of zero or more parameters, one per line, that define the behavior of the job. Any line starting with a `;&#8217; or `#&#8217; character is considered a comment and ignored. </p>
@@ -81,17 +81,12 @@ description: "fio – flexible I/O tester"
 <dl>
 <dl>
 <dt><code>addition (+)</code></dt>
-<dd>
-</dd><dt><code>subtraction (-)</code></dt>
-<dd>
-</dd><dt><code>multiplication (*)</code></dt>
-<dd>
-</dd><dt><code>division (/)</code></dt>
-<dd>
-</dd><dt><code>modulus (%)</code></dt>
-<dd>
-</dd><dt><code>exponentiation (^)</code></dt>
-<dd></dd></dl>
+<dt><code>subtraction (-)</code></dt>
+<dt><code>multiplication (*)</code></dt>
+<dt><code>division (/)</code></dt>
+<dt><code>modulus (%)</code></dt>
+<dt><code>exponentiation (^)</code></dt>
+</dl>
 </dl>
 </dl>
 <p> For time values in expressions, units are microseconds by default. This is different than for time values not in expressions (not enclosed in parentheses). The types used are:</p>
@@ -252,20 +247,16 @@ description: "fio – flexible I/O tester"
 <dd> If set, fio will fill the IO buffers with this pattern. If not set, the contents of IO buffers is defined by the other options related to buffer contents. The setting can be any pattern of bytes, and can be prefixed with 0x for hex values. It may also be a string, where the string must then be wrapped with &quot;&quot;, e.g.:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>buffer_pattern</code>=&quot;abcd&quot;</dd>
+<dd> <code>buffer_pattern</code>=&quot;abcd&quot;</dd>
 <dl>
-<dt>
-</dt><dd> or</dd></dl>
+<dd> or</dd></dl>
 <p> <code>buffer_pattern</code>=-12</p>
 <dl>
-<dt>
-</dt><dd> or</dd></dl>
+<dd> or</dd></dl>
 <p> <code>buffer_pattern</code>=0xdeadface</dl>
 <p> Also you can combine everything together in any order: </p>
 <dl>
-<dt>
-</dt><dd> <code>buffer_pattern</code>=0xdeadface&quot;abcd&quot;-12</dd></dl>
+<dd> <code>buffer_pattern</code>=0xdeadface&quot;abcd&quot;-12</dd></dl>
 </dl>
 <dt><code>dedupe_percentage</code><i></i>=int</dt>
 <dd> If set, fio will generate this percentage of identical buffers when writing. These buffers will be naturally dedupable. The contents of the buffers depend on what other buffer compression settings have been set. It&#8217;s possible to have the individual buffers either fully compressible, or not at all. This option only controls the distribution of unique buffers.</dd>
@@ -333,9 +324,9 @@ description: "fio – flexible I/O tester"
 <dt><code>falloc</code></dt>
 <dd>
 IO engine that does regular linux native fallocate call to simulate data transfer as fio ioengine </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>DDIR_READ&nbsp;<wbr>&nbsp;<wbr>does fallocate(,mode&nbsp;<wbr>=&nbsp;<wbr>FALLOC_FL_KEEP_SIZE,) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>DIR_WRITE does fallocate(,mode&nbsp;<wbr>=&nbsp;<wbr>0) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>DDIR_TRIM does fallocate(,mode&nbsp;<wbr>=&nbsp;<wbr>FALLOC_FL_KEEP_SIZE|FALLOC_FL_PUNCH_HOLE)</p>
+<p>&nbsp;&nbsp;DDIR_READ&nbsp;&nbsp;does fallocate(,mode&nbsp;=&nbsp;FALLOC_FL_KEEP_SIZE,) </p>
+<p>&nbsp;&nbsp;DIR_WRITE does fallocate(,mode&nbsp;=&nbsp;0) </p>
+<p>&nbsp;&nbsp;DDIR_TRIM does fallocate(,mode&nbsp;=&nbsp;FALLOC_FL_KEEP_SIZE|FALLOC_FL_PUNCH_HOLE)</p>
 <dt><code>e4defrag</code></dt>
 <dd> IO engine that does regular EXT4_IOC_MOVE_EXT ioctls to simulate defragment activity request to DDIR_WRITE event</dd>
 <dt><code>rbd</code></dt>
@@ -356,7 +347,7 @@ IO engine that does regular linux native fallocate call to simulate data transfe
 <dd> Number of I/Os to submit at once. Default: <code>iodepth</code>.</dd>
 <dt><code>iodepth_batch_complete</code><i></i>=int</dt>
 <dd> This defines how many pieces of IO to retrieve at once. It defaults to 1 which<br/>
-&nbsp;<wbr>means that we&#8217;ll ask for a minimum of 1 IO in the retrieval process from the kernel. The IO retrieval will go on until we hit the limit set by <code>iodepth_low</code>. If this variable is set to 0, then fio will always check for completed events before queuing more IO. This helps reduce IO latency, at the cost of more retrieval system calls.</dd>
+&nbsp;means that we&#8217;ll ask for a minimum of 1 IO in the retrieval process from the kernel. The IO retrieval will go on until we hit the limit set by <code>iodepth_low</code>. If this variable is set to 0, then fio will always check for completed events before queuing more IO. This helps reduce IO latency, at the cost of more retrieval system calls.</dd>
 <dt><code>iodepth_low</code><i></i>=int</dt>
 <dd> Low watermark indicating when to start filling the queue again. Default: <code>iodepth</code>.</dd>
 <dt><code>io_submit_mode</code><i></i>=str</dt>
@@ -389,9 +380,9 @@ IO engine that does regular linux native fallocate call to simulate data transfe
 <dd> SYNC_FILE_RANGE_WRITE</dd>
 <dt><code>wait_after</code></dt>
 <dd> SYNC_FILE_RANGE_WRITE</dd>
-<dt></dt></dl>
 </dl>
-<dd></dd></dl>
+</dl>
+</dl>
 <p> So if you do sync_file_range=wait_before,write:8, fio would use <code>SYNC_FILE_RANGE_WAIT_BEFORE | SYNC_FILE_RANGE_WRITE</code> for every 8 writes. Also see the <code><a href="/docs/linux/man/2-sync_file_range/">sync_file_range</a></code>(2) man page. This option is Linux specific.</p>
 <dl>
 <dt><code>overwrite</code><i></i>=bool</dt>
@@ -414,9 +405,9 @@ IO engine that does regular linux native fallocate call to simulate data transfe
 <dd> Zipf distribution</dd>
 <dt><code>pareto</code></dt>
 <dd> Pareto distribution</dd>
-<dt></dt></dl>
 </dl>
-<dd></dd></dl>
+</dl>
+</dl>
 <p> When using a zipf or pareto distribution, an input value is also needed to define the access pattern. For zipf, this is the zipf theta. For pareto, it&#8217;s the pareto power. Fio includes a test program, genzipf, that can be used visualize what the given input values will yield in terms of hit rates. If you wanted to use zipf with a theta of 1.2, you would use random_distribution=zipf:1.2 as the option. If a non-uniform model is used, fio will disable use of the random map.</p>
 <dl>
 <dt><code>percentage_random</code><i></i>=int</dt>
@@ -435,9 +426,9 @@ IO engine that does regular linux native fallocate call to simulate data transfe
 <dd> Linear feedback shift register generator</dd>
 <dt><code>tausworthe64</code></dt>
 <dd> Strong 64-bit 2^258 cycle random number generator</dd>
-<dt></dt></dl>
 </dl>
-<dd></dd></dl>
+</dl>
+</dl>
 <p> Tausworthe is a strong random number generator, but it requires tracking on the side if we want to ensure that blocks are only read or written once. LFSR guarantees that we never generate the same offset twice, and it&#8217;s also less computationally expensive. It&#8217;s not a true random generator, however, though for IO purposes it&#8217;s typically good enough. LFSR only works with single block sizes, not with workloads that use multiple block sizes. If used with such a workload, fio may read or write some blocks multiple times.</p>
 <dl>
 <dt><code>nice</code><i></i>=int</dt>
@@ -494,12 +485,10 @@ IO engine that does regular linux native fallocate call to simulate data transfe
 <dl>
 <dl>
 <dt><code>&lt;mode&gt;[:&lt;nodelist&gt;]</code></dt>
-<dd>
-</dd><dt><code>mode</code></dt>
+<dt><code>mode</code></dt>
 <dd> is one of the following memory policy:</dd>
 <dt><code>default, prefer, bind, interleave, local</code></dt>
-<dd>
-</dd><dt></dt></dl>
+</dl>
 </dl>
 <dd> For <code>default</code> and <code>local</code> memory policy, no <code>nodelist</code> is needed to be specified. For <code>prefer</code>, only one node is allowed. For <code>bind</code> and <code>interleave</code>, <code>nodelist</code> allows comma delimited list of numbers, A-B ranges, or &#8216;all&#8217;.</dd>
 <dt><code>startdelay</code><i></i>=irange</dt>
@@ -590,12 +579,10 @@ IO engine that does regular linux native fallocate call to simulate data transfe
 <dd> If set, fio will fill the io buffers with this pattern. Fio defaults to filling with totally random bytes, but sometimes it&#8217;s interesting to fill with a known pattern for io verification purposes. Depending on the width of the pattern, fio will fill 1/2/3/4 bytes of the buffer at the time(it can be either a decimal or a hex number). The verify_pattern if larger than a 32-bit quantity has to be a hex number that starts with either &quot;0x&quot; or &quot;0X&quot;. Use with <code>verify</code>=str. Also, verify_pattern supports %o format, which means that for each block offset will be written and then verifyied back, e.g.:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>verify_pattern</code>=%o</dd></dl>
+<dd> <code>verify_pattern</code>=%o</dd></dl>
 <p> Or use combination of everything: </p>
 <dl>
-<dt>
-</dt><dd> <code>verify_pattern</code>=0xff%o&quot;abcd&quot;-21</dd></dl>
+<dd> <code>verify_pattern</code>=0xff%o&quot;abcd&quot;-21</dd></dl>
 </dl>
 <dt><code>verify_fatal</code><i></i>=bool</dt>
 <dd> If true, exit the job on the first observed verification failure. Default: false.</dd>
@@ -666,7 +653,7 @@ IO engine that does regular linux native fallocate call to simulate data transfe
 <dt><code>log_compression</code><i></i>=int</dt>
 <dd> If this is set, fio will compress the IO logs as it goes, to keep the memory footprint lower. When a log reaches the specified size, that chunk is removed and compressed in the background. Given that IO logs are fairly highly compressible, this yields a nice memory savings for longer runs. The downside is that the compression will consume some background CPU cycles, so it may impact the run. This, however, is also true if the logging ends up consuming most of the system memory. So pick your poison. The IO logs are saved normally at the end of a run, by decompressing the chunks and storing them in the specified log file. This feature depends on the availability of zlib.</dd>
 <dt><code>log_store_compressed</code><i></i>=bool</dt>
-<dd> If set, and <code>log</code>_compression is also set, fio will store the log files in a compressed format. They can be decompressed with fio, using the <code>&#8211;inflate-log</code> command line parameter. The files will be stored with a <code>.fz</code> suffix.</dd>
+<dd> If set, and <code>log</code>_compression is also set, fio will store the log files in a compressed format. They can be decompressed with fio, using the <code>--inflate-log</code> command line parameter. The files will be stored with a <code>.fz</code> suffix.</dd>
 <dt><code>block_error_percentiles</code><i></i>=bool</dt>
 <dd> If set, record errors in trim block-sized units from writes and trims and output a histogram of how many trims it took to get to errors, and what kind of error was encountered.</dd>
 <dt><code>disable_lat</code><i></i>=bool</dt>
@@ -682,13 +669,11 @@ IO engine that does regular linux native fallocate call to simulate data transfe
 <dt><code>exec_prerun</code><i></i>=str</dt>
 <dd> Before running the job, execute the specified command with <code><a href="/docs/linux/man/3-system/">system</a></code>(3).</dd>
 <dl>
-<dt>
-</dt><dd> Output is redirected in a file called <code>jobname.prerun.txt</code></dd></dl>
+<dd> Output is redirected in a file called <code>jobname.prerun.txt</code></dd></dl>
 <dt><code>exec_postrun</code><i></i>=str</dt>
 <dd> Same as <code>exec_prerun</code>, but the command is executed after the job completes.</dd>
 <dl>
-<dt>
-</dt><dd> Output is redirected in a file called <code>jobname.postrun.txt</code></dd></dl>
+<dd> Output is redirected in a file called <code>jobname.postrun.txt</code></dd></dl>
 <dt><code>ioscheduler</code><i></i>=str</dt>
 <dd> Attempt to switch the device hosting the file to the specified I/O scheduler.</dd>
 <dt><code>disk_util</code><i></i>=bool</dt>
@@ -703,9 +688,9 @@ IO engine that does regular linux native fallocate call to simulate data transfe
 <dd> <code><a href="/docs/linux/man/2-clock_gettime/">clock_gettime</a></code>(2)</dd>
 <dt><code>cpu</code></dt>
 <dd> Internal CPU clock source</dd>
-<dt></dt></dl>
 </dl>
-<dd></dd></dl>
+</dl>
+</dl>
 <p> <code>cpu</code> is the preferred clocksource if it is reliable, as it is very fast (and fio is heavy on time calls). Fio will automatically use this clocksource if it&#8217;s supported and considered reliable on the system it is running on, unless another clocksource is specifically set. For x86/x86-64 CPUs, this means supporting TSC Invariant.</p>
 <dl>
 <dt><code>gtod_reduce</code><i></i>=bool</dt>
@@ -807,10 +792,9 @@ IO engine that does regular linux native fallocate call to simulate data transfe
 <dt><code>(e4defrag,donorname)</code><i></i>=str</dt>
 <dd> File will be used as a block donor (swap extents between files)</dd>
 <dt><code>(e4defrag,inplace)</code><i></i>=int</dt>
-<dd> Configure donor file block allocation strategy<tt>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></dd>
+<dd> Configure donor file block allocation strategy<tt>&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dl>
-<dt>
-</dt><dd> <code>0(default)</code><i>:</i> Preallocate donor&#8217;s file on init</dd>
+<dd> <code>0(default)</code><i>:</i> Preallocate donor&#8217;s file on init</dd>
 <dl>
 <dt><code>1:</code></dt>
 <dd> allocate space immediately inside defragment event, and free right after event</dd></dl>
@@ -826,8 +810,7 @@ IO engine that does regular linux native fallocate call to simulate data transfe
 <h2>OUTPUT</h2>
 <p> While running, <code>fio</code> will display the status of the created jobs. For example:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Threads: 1: [_r] [24.8% done] [ 13509/ 8334 kb/s] [eta 00h:01m:31s]</dd></dl>
 <p> The characters in the first set of brackets denote the current status of each threads. The possible values are: </p>
 <dl>
@@ -856,7 +839,7 @@ IO engine that does regular linux native fallocate call to simulate data transfe
 <dd> Running, verifying written data.</dd>
 <dt><code>E</code></dt>
 <dd> Exited, not reaped by main thread.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Exited, thread reaped.</dd></dl>
 </dl>
 <p> The second set of brackets shows the estimated completion percentage of the current group. The third set shows the read and write I/O rate, respectively. Finally, the estimated run time of the job is displayed. </p>
@@ -917,96 +900,76 @@ IO engine that does regular linux native fallocate call to simulate data transfe
 </dl>
 <p> It is also possible to get fio to dump the current output while it is running, without terminating the job. To do that, send fio the <code>USR1</code> signal.</p>
 <h2>TERSE OUTPUT</h2>
-<p> If the <code>&#8211;minimal</code> / <code>&#8211;append-terse</code> options are given, the results will be printed/appended in a semicolon-delimited format suitable for scripted use. A job description (if provided) follows on a new line. Note that the first number in the line is the version number. If the output has to be changed for some reason, this number will be incremented by 1 to signify that change. The fields are: </p>
+<p> If the <code>--minimal</code> / <code>--append-terse</code> options are given, the results will be printed/appended in a semicolon-delimited format suitable for scripted use. A job description (if provided) follows on a new line. Note that the first number in the line is the version number. If the output has to be changed for some reason, this number will be incremented by 1 to signify that change. The fields are: </p>
 <dl>
-<dt>
-</dt><dd> <code>terse version, fio version, jobname, groupid, error</code> </dd>
+<dd> <code>terse version, fio version, jobname, groupid, error</code> </dd>
 <p> Read status:</p>
 <dl>
-<dt>
-</dt><dd> <code>Total I/O </code>(KB), bandwidth (KB/s), IOPS, runtime (ms) </dd>
+<dd> <code>Total I/O </code>(KB), bandwidth (KB/s), IOPS, runtime (ms) </dd>
 <p> Submission latency:</p>
 <dl>
-<dt>
-</dt><dd> <code>min, max, mean, standard deviation</code></dd></dl>
+<dd> <code>min, max, mean, standard deviation</code></dd></dl>
 <p> Completion latency:</p>
 <dl>
-<dt>
-</dt><dd> <code>min, max, mean, standard deviation</code></dd></dl>
+<dd> <code>min, max, mean, standard deviation</code></dd></dl>
 <p> Completion latency percentiles (20 fields):</p>
 <dl>
-<dt>
-</dt><dd> <code>Xth percentile=usec</code></dd></dl>
+<dd> <code>Xth percentile=usec</code></dd></dl>
 <p> Total latency:</p>
 <dl>
-<dt>
-</dt><dd> <code>min, max, mean, standard deviation</code></dd></dl>
+<dd> <code>min, max, mean, standard deviation</code></dd></dl>
 <p> Bandwidth:</p>
 <dl>
-<dt>
-</dt><dd> <code>min, max, aggregate percentage of total, mean, standard deviation</code></dd></dl>
+<dd> <code>min, max, aggregate percentage of total, mean, standard deviation</code></dd></dl>
 </dl>
 <p> Write status:</p>
 <dl>
-<dt>
-</dt><dd> <code>Total I/O </code>(KB), bandwidth (KB/s), IOPS, runtime (ms) </dd>
+<dd> <code>Total I/O </code>(KB), bandwidth (KB/s), IOPS, runtime (ms) </dd>
 <p> Submission latency:</p>
 <dl>
-<dt>
-</dt><dd> <code>min, max, mean, standard deviation</code></dd></dl>
+<dd> <code>min, max, mean, standard deviation</code></dd></dl>
 <p> Completion latency:</p>
 <dl>
-<dt>
-</dt><dd> <code>min, max, mean, standard deviation</code></dd></dl>
+<dd> <code>min, max, mean, standard deviation</code></dd></dl>
 <p> Completion latency percentiles (20 fields):</p>
 <dl>
-<dt>
-</dt><dd> <code>Xth percentile=usec</code></dd></dl>
+<dd> <code>Xth percentile=usec</code></dd></dl>
 <p> Total latency:</p>
 <dl>
-<dt>
-</dt><dd> <code>min, max, mean, standard deviation</code></dd></dl>
+<dd> <code>min, max, mean, standard deviation</code></dd></dl>
 <p> Bandwidth:</p>
 <dl>
-<dt>
-</dt><dd> <code>min, max, aggregate percentage of total, mean, standard deviation</code></dd></dl>
+<dd> <code>min, max, aggregate percentage of total, mean, standard deviation</code></dd></dl>
 </dl>
 <p> CPU usage:</p>
 <dl>
-<dt>
-</dt><dd> <code>user, system, context switches, major page faults, minor page faults</code></dd></dl>
+<dd> <code>user, system, context switches, major page faults, minor page faults</code></dd></dl>
 <p> IO depth distribution:</p>
 <dl>
-<dt>
-</dt><dd> <code>&lt;=1, 2, 4, 8, 16, 32, &gt;=64</code></dd></dl>
+<dd> <code>&lt;=1, 2, 4, 8, 16, 32, &gt;=64</code></dd></dl>
 <p> IO latency distribution:</p>
 <dl>
-<dt>
-</dt><dd> Microseconds:</dd>
+<dd> Microseconds:</dd>
 <dl>
-<dt>
-</dt><dd> <code>&lt;=2, 4, 10, 20, 50, 100, 250, 500, 750, 1000</code></dd></dl>
+<dd> <code>&lt;=2, 4, 10, 20, 50, 100, 250, 500, 750, 1000</code></dd></dl>
 <p> Milliseconds:</p>
 <dl>
-<dt>
-</dt><dd> <code>&lt;=2, 4, 10, 20, 50, 100, 250, 500, 750, 1000, 2000, &gt;=2000</code></dd></dl>
+<dd> <code>&lt;=2, 4, 10, 20, 50, 100, 250, 500, 750, 1000, 2000, &gt;=2000</code></dd></dl>
 </dl>
 <p> Disk utilization (1 for each disk used):</p>
 <dl>
-<dt>
-</dt><dd> <code>name, read ios, write ios, read merges, write merges, read ticks, write ticks, read in-queue time, write in-queue time, disk utilization percentage</code></dd></dl>
+<dd> <code>name, read ios, write ios, read merges, write merges, read ticks, write ticks, read in-queue time, write in-queue time, disk utilization percentage</code></dd></dl>
 <p> Error Info (dependent on continue_on_error, default off):</p>
 <dl>
-<dt>
-</dt><dd> <code>total # errors, first error code </code></dd></dl>
-<p> <code>text description (if provided in config &#8211; appears on newline)</code></dl>
+<dd> <code>total # errors, first error code </code></dd></dl>
+<p> <code>text description (if provided in config -- appears on newline)</code></dl>
 <h2>CLIENT / SERVER</h2>
 <p> Normally you would run fio as a stand-alone application on the machine where the IO workload should be generated. However, it is also possible to run the frontend and backend of fio separately. This makes it possible to have a fio server running on the machine(s) where the IO workload should be running, while controlling it from another machine. </p>
 <p> To start the server, you would do: </p>
-<p> <code>fio &#8211;server=args</code> </p>
+<p> <code>fio --server=args</code> </p>
 <p> on that machine, where args defines what fio listens to. The arguments are of the form &#8216;type:hostname or IP:port&#8217;. &#8216;type&#8217; is either &#8216;ip&#8217; (or ip4) for TCP/IP v4, &#8216;ip6&#8217; for TCP/IP v6, or &#8216;sock&#8217; for a local unix domain socket. &#8216;hostname&#8217; is either a hostname or IP address, and &#8216;port&#8217; is the port to listen to (only valid for TCP/IP, not a local socket). Some examples: </p>
 <p> 1) fio &#8211;server </p>
-<p>Start a fio server, listening on all interfaces on the default port&nbsp;<wbr>(8765). </p>
+<p>Start a fio server, listening on all interfaces on the default port&nbsp;(8765). </p>
 <p> 2) fio &#8211;server=ip:hostname,4444 </p>
 <p>Start a fio server, listening on IP belonging to hostname and on port 4444. </p>
 <p> 3) fio &#8211;server=ip6:::1,4444 </p>
@@ -1016,7 +979,7 @@ IO engine that does regular linux native fallocate call to simulate data transfe
 <p> 5) fio &#8211;server=1.2.3.4 </p>
 <p>Start a fio server, listening on IP 1.2.3.4 on the default port. </p>
 <p> 6) fio &#8211;server=sock:/tmp/fio.sock </p>
-<p>Start a fio server, listening on the local socket&nbsp;<wbr>/tmp/fio.sock. </p>
+<p>Start a fio server, listening on the local socket&nbsp;/tmp/fio.sock. </p>
 <p> When a server is running, you can connect to it from a client. The client is run with: </p>
 <p> fio &#8211;local-args &#8211;client=server &#8211;remote-args &lt;job file(s)&gt; </p>
 <p> where &#8211;local-args are arguments that are local to the client where it is running, &#8216;server&#8217; is the connect string, and &#8211;remote-args and &lt;job file(s)&gt; are sent to the server. The &#8216;server&#8217; string follows the same format as it does on the server side, to allow IP/hostname/socket and port strings. You can connect to multiple clients as well, to do that you could run: </p>

@@ -5,6 +5,7 @@ name: "mlx5dv_devx_umem_dereg"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_devx_umem_dereg/"
+description: "mlx5dv_devx_umem_reg - Register a user memory to be used by the devx interface mlx5dv_devx_umem_dereg - Deregister a devx umem object"
 ---
 
 mlx5dv_devx_umem_reg - Register a user memory to be used by the devx interface 
@@ -14,8 +15,7 @@ mlx5dv_devx_umem_reg - Register a user memory to be used by the devx interface
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 struct mlx5dv_devx_umem {
     uint32_t umem_id;
@@ -39,16 +39,12 @@ mlx5dv_devx_umem_reg(struct ibv_context *context, void *addr, size_t size,
 
 <dl>
 <dt>context
-</dt><dd>
-</dd><dt>
 </dt><dd> <pre>
 RDMA device context to create the action on.
 </pre>
 </dd><dt>addr
 </dt><dd> The memory start address to register.
 </dd><dt>size
-</dt><dd>
-</dd><dt>
 </dt><dd> <pre>
 The size of *addr* buffer.
 </pre>

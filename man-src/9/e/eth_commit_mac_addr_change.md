@@ -4,6 +4,7 @@ name: "eth_commit_mac_addr_change"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-eth_commit_mac_addr_change/"
+description: "eth_commit_mac_addr_change - commit mac change"
 ---
 
 eth_commit_mac_addr_change - commit mac change
@@ -15,7 +16,7 @@ eth_commit_mac_addr_change - commit mac change
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
  
 
  <i>p</i>

@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-ipcluster/"
 description: "ipcluster – start a cluster for IPython parallel computing"
 ---
 
-<p> <code>ipcluster &#8211; start a cluster for IPython parallel computing </code></p>
+<p> <code>ipcluster -- start a cluster for IPython parallel computing </code></p>
 <h2>SYNOPSIS</h2>
 <p> <code>ipcluster subcommand</code> [<i>options</i>] </p>
 <h2>DESCRIPTION</h2>

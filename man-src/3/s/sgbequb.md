@@ -5,6 +5,7 @@ name: "sgbequb"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sgbequb/"
+description: "sgbequb(3) Linux manual page"
 ---
 
 sgbequb.f - 
@@ -36,8 +37,7 @@ sgbequb.f -
 
  <b>Purpose: </b>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <pre>
  SGBEQUB computes row and column scalings intended to equilibrate an
  M-by-N matrix A and reduce its condition number.  R returns the row
@@ -55,13 +55,12 @@ sgbequb.f -
  scaled entries' magnitured are no longer approximately 1 but lie
  between sqrt(radix) and 1/sqrt(radix).
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>M</i> 
+<dd> <i>M</i> 
  <pre>
           M is INTEGER
           The number of rows of the matrix A.  M &gt;= 0.
@@ -136,13 +135,12 @@ sgbequb.f -
                 &lt;= M:  the i-th row of A is exactly zero
                 &gt;  M:  the (i-M)-th column of A is exactly zero
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Author:</b>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee 
+<dd> Univ. of Tennessee 
  Univ. of California Berkeley 
  Univ. of Colorado Denver 
  NAG Ltd.</dd></dl>
@@ -150,8 +148,7 @@ sgbequb.f -
 
  <b>Date:</b>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
  
 
  

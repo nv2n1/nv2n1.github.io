@@ -76,7 +76,7 @@ counter-&gt;setNumButtons(2); // Two buttons each side
 counter-&gt;setIncSteps(QwtCounter::Button1, 1); // Button 1 increments 1 step
 counter-&gt;setIncSteps(QwtCounter::Button2, 20); // Button 2 increments 20 steps
 connect(counter, SIGNAL(valueChanged(double)), myClass, SLOT(newValue(double)));</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Member Enumeration Documentation</h2>
 <h3>enum <code>QwtCounter::Button</code></h3>
 <p>Button index. </p>
@@ -147,28 +147,28 @@ connect(counter, SIGNAL(valueChanged(double)), myClass, SLOT(newValue(double)));
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>Ctrl + Qt::Key_Home </dd>
-<p>&nbsp;<wbr>Step to&nbsp;<wbr><code>minimum()</code></p>
+<p>&nbsp;Step to&nbsp;<code>minimum()</code></p>
 <dt>&bull;</dt>
 <dd>Ctrl + Qt::Key_End </dd>
-<p>&nbsp;<wbr>Step to&nbsp;<wbr><code>maximum()</code></p>
+<p>&nbsp;Step to&nbsp;<code>maximum()</code></p>
 <dt>&bull;</dt>
 <dd>Qt::Key_Up </dd>
-<p>&nbsp;<wbr>Increment by incSteps(QwtCounter::Button1)</p>
+<p>&nbsp;Increment by incSteps(QwtCounter::Button1)</p>
 <dt>&bull;</dt>
 <dd>Qt::Key_Down </dd>
-<p>&nbsp;<wbr>Decrement by incSteps(QwtCounter::Button1)</p>
+<p>&nbsp;Decrement by incSteps(QwtCounter::Button1)</p>
 <dt>&bull;</dt>
 <dd>Qt::Key_PageUp </dd>
-<p>&nbsp;<wbr>Increment by incSteps(QwtCounter::Button2)</p>
+<p>&nbsp;Increment by incSteps(QwtCounter::Button2)</p>
 <dt>&bull;</dt>
 <dd>Qt::Key_PageDown </dd>
-<p>&nbsp;<wbr>Decrement by incSteps(QwtCounter::Button2)</p>
+<p>&nbsp;Decrement by incSteps(QwtCounter::Button2)</p>
 <dt>&bull;</dt>
 <dd>Shift + Qt::Key_PageUp </dd>
-<p>&nbsp;<wbr>Increment by incSteps(QwtCounter::Button3)</p>
+<p>&nbsp;Increment by incSteps(QwtCounter::Button3)</p>
 <dt>&bull;</dt>
 <dd>Shift + Qt::Key_PageDown </dd>
-<p>&nbsp;<wbr>Decrement by incSteps(QwtCounter::Button3)</dl>
+<p>&nbsp;Decrement by incSteps(QwtCounter::Button3)</dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>event</i> Key event</dd></dl>

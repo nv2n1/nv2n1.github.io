@@ -36,10 +36,9 @@ description: "arm4.conf – ARM 4 agent configuration file"
 <dd>the home directory for the <i>ARM 4</i> instance databases. The default is <i>/var/lib/arm4/data</i>.</dd>
 <dt><code>db_backup_dir</code></dt>
 <dd>the parent directory for the database archives. When a new archive is created, a time stamped directory is created as a child of this directory. The default is <i>/var/lib/arm4/data/backup</i>.</dd>
-<dt></dt></dl>
+</dl>
 <h2>Berkeley DB Specific Configuration Options</h2>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>db_log_file_size</code></dt>
 <dd>sets the transaction file size for the Berkeley DB. This should be large enough that no single transaction can span multiple files or memory allocation errors will occur. The <code>db_file_size</code> parameter must always be smaller than the <code>db_buffer_size</code>. Refer to the Berkeley DB documentation for more information.</dd>
 <dt><code>db_buffer_size</code></dt>

@@ -9,32 +9,32 @@ description: "pki –pkcs7 – Provides PKCS#7 wrap/unwrap functions"
 
 <p>pki &#8211;pkcs7 &#8211; Provides PKCS#7 wrap/unwrap functions</p>
 <h2>Synopsis</h2>
-<p><code>&#8211;sign</code>|<code>&#8211;verify</code>|<code>&#8211;encrypt</code>|<code>&#8211;decrypt</code>|<code>&#8211;show</code> [ <code>&#8211;in </code><i>file</i> ] [ <code>&#8211;cert </code><i>file</i> ] [ <code>&#8211;key </code><i>file</i> ] [ <code>&#8211;debug </code><i>level</i> ] <code>&#8211;options~</code><i>file</i> <code>-h</code> | <code>&#8211;help</code></p>
+<p><code>--sign</code>|<code>--verify</code>|<code>--encrypt</code>|<code>--decrypt</code>|<code>--show</code> [ <code>--in </code><i>file</i> ] [ <code>--cert </code><i>file</i> ] [ <code>--key </code><i>file</i> ] [ <code>--debug </code><i>level</i> ] <code>--options~</code><i>file</i> <code>-h</code> | <code>--help</code></p>
 <h2>Description</h2>
 <p>This sub-command of <code><a href="/docs/linux/man/1-pki/">pki</a></code>(1) provides functions to wrap/unwrap PKCS#7 containers.</p>
 <h2>Options</h2>
 <dl COMPACT>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Print usage information with a summary of the available options.</dd>
-<dt><code>-v, &#8211;debug </code><i>level</i></dt>
+<dt><code>-v, --debug </code><i>level</i></dt>
 <dd>Set debug level, default: 1.</dd>
-<dt><code>-+, &#8211;options </code><i>file</i></dt>
+<dt><code>-+, --options </code><i>file</i></dt>
 <dd>Read command line options from <i>file</i>.</dd>
-<dt><code>-s, &#8211;sign</code></dt>
+<dt><code>-s, --sign</code></dt>
 <dd>Create PKCS#7 signed-data.</dd>
-<dt><code>-u, &#8211;verify</code></dt>
+<dt><code>-u, --verify</code></dt>
 <dd>Verify PKCS#7 signed-data.</dd>
-<dt><code>-e, &#8211;encrypt</code></dt>
+<dt><code>-e, --encrypt</code></dt>
 <dd>Create PKCS#7 enveloped-data.</dd>
-<dt><code>-e, &#8211;decrypt</code></dt>
+<dt><code>-e, --decrypt</code></dt>
 <dd>Decrypt PKCS#7 enveloped-data.</dd>
-<dt><code>-p, &#8211;show</code></dt>
+<dt><code>-p, --show</code></dt>
 <dd>Show information about PKCS#7 container, list certificates.</dd>
-<dt><code>-i, &#8211;in </code><i>file</i></dt>
+<dt><code>-i, --in </code><i>file</i></dt>
 <dd>PKCS#7 input file. If not given the input is read from <i>STDIN</i>.</dd>
-<dt><code>-k, &#8211;key </code><i>file</i></dt>
-<dd>Private key used for <code>&#8211;sign</code> and <code>&#8211;decrypt.</code></dd>
-<dt><code>-c, &#8211;cert </code><i>file</i></dt>
-<dd>Certificate for <code>&#8211;sign</code>, <code>&#8211;verify</code> and <code>&#8211;encrypt.</code> Can be used multiple times.</dd></dl>
+<dt><code>-k, --key </code><i>file</i></dt>
+<dd>Private key used for <code>--sign</code> and <code>--decrypt.</code></dd>
+<dt><code>-c, --cert </code><i>file</i></dt>
+<dd>Certificate for <code>--sign</code>, <code>--verify</code> and <code>--encrypt.</code> Can be used multiple times.</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-pki/">pki</a></code>(1)</p>

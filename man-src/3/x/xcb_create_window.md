@@ -38,8 +38,7 @@ Request function
 <dt><i>_class</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_WINDOW_CLASS_COPY_FROM_PARENT</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_WINDOW_CLASS_INPUT_OUTPUT</i></dt>
@@ -48,15 +47,14 @@ Request function
 <dd>TODO: NOT YET DOCUMENTED.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>visual</i></dt>
 <dd>Specifies the id for the new window&#8217;s visual. </dd>
 <p> The special value <i>XCB_COPY_FROM_PARENT</i> means the visual is taken from the <i>parent</i> window.</p>
 <dt><i>value_mask</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_CW_BACK_PIXMAP</i></dt>
 <dd>Overrides the default background-pixmap. The background pixmap and window must have the same root and same depth. Any size pixmap can be used, although some sizes may be faster than others. </dd>
 <p> If <i>XCB_BACK_PIXMAP_NONE</i> is specified, the window has no defined background. The server may fill the contents with the previous screen contents or with contents of its own choosing. </p>

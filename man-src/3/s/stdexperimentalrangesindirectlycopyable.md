@@ -4,6 +4,7 @@ name: "stdexperimentalrangesindirectlycopyable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesindirectlycopyable/"
+description: "std::experimental::ranges::IndirectlyCopyable - std::experimental::ranges::IndirectlyCopyable"
 ---
 
 std::experimental::ranges::IndirectlyCopyable - std::experimental::ranges::IndirectlyCopyable

@@ -4,6 +4,7 @@ name: "ncl_ezcntr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ezcntr/"
+description: "EZCNTR - draws a two dimensional contour map from data stored in a rectangular array. A number of contouring defaults are used."
 ---
 
 EZCNTR - draws a two dimensional contour map from data stored in a rectangular array. A number of contouring defaults are used. 

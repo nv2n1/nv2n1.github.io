@@ -15,17 +15,17 @@ description: "autokey-run – command-line execution utility for AutoKey"
 <p> This manual page briefly documents the <code>autokey-run</code> command. </p>
 <p> <code>autokey-run</code> A command-line execution utility for AutoKey, autokey-run allows you to initiate execution of phrases, scripts or folders from the command line.<br/>
  For more information refer to the online wiki at:<br/>
-&nbsp;<wbr><a rel="nofollow" href="http://code.google.com/p/autokey/w/list">http://code.google.com/p/autokey/w/list</a></p>
+&nbsp;<a rel="nofollow" href="http://code.google.com/p/autokey/w/list">http://code.google.com/p/autokey/w/list</a></p>
 <h2>OPTIONS</h2>
 <p> This program follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>-l, &#8211;script [name]</code></dt>
+<dt><code>-l, --script [name]</code></dt>
 <dd> Run a script with the specified name.</dd>
-<dt><code>-c, &#8211;phrase [name]</code></dt>
+<dt><code>-c, --phrase [name]</code></dt>
 <dd> Paste a phrase with the specified name.</dd>
-<dt><code>-c, &#8211;folder [name]</code></dt>
+<dt><code>-c, --folder [name]</code></dt>
 <dd> Display a popup menu for the specified folder.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Chris Dekter. </p>

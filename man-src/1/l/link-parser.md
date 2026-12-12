@@ -17,20 +17,13 @@ description: "link-parser – parses natural language sentences"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-pp pp_knowledge_file</code></dt>
-<dd>
-</dd><dt><code>-c constituent_knowledge_file</code></dt>
-<dd>
-</dd><dt><code>-a affix_file</code></dt>
-<dd>
-</dd><dt><code>-ppoff</code></dt>
-<dd>
-</dd><dt><code>-coff</code></dt>
-<dd>
-</dd><dt><code>-aoff</code></dt>
-<dd>
-</dd><dt><code>-batch</code></dt>
-<dd>
-</dd><dt><code>-&lt;special ! command&gt;</dt></dl>
+<dt><code>-c constituent_knowledge_file</code></dt>
+<dt><code>-a affix_file</code></dt>
+<dt><code>-ppoff</code></dt>
+<dt><code>-coff</code></dt>
+<dt><code>-aoff</code></dt>
+<dt><code>-batch</code></dt>
+<dt><code>-&lt;special ! command&gt;</dt></dl>
 <p> </code></p>
 <h2>USE</h2>
 <dd>
@@ -38,28 +31,25 @@ description: "link-parser – parses natural language sentences"
 <p> link-parser depends on a link-grammar dictionary which contains lists of words and associated metadata about their grammatical properties in order to analyze sentences. A link-grammar dictionary provided by the authors of link-grammar is usually included with the link-grammar package, and can often be found somewhere in the /usr/share/link-grammar/ hierarchy. When this is the case, only the two-letter language code needs to be specified on the command-line. Alternatively, a user can provide their own dictionary as an argument, in which case the dictionary&#8217;s directory should be specified. Hence, either of the commands</p>
 </dd><dl>
 <dt><code>link-parser en</code></dt>
-<dd>
-</dd><dt><code>link-parser /usr/share/link-grammar/en</code></dt>
+<dt><code>link-parser /usr/share/link-grammar/en</code></dt>
 <dd> will run link-parser using the english dictionary included with the parser.</dd></dl>
 <p> While in a link-parser session, some example output could be: </p>
 <dl>
-<dt>
-</dt><dd> <code>linkparser&gt; Reading a man page is informative.</code> </dd>
+<dd> <code>linkparser&gt; Reading a man page is informative.</code> </dd>
 <p> ++++Time 0.00 seconds (0.01 total) </p>
 <p> Found 1 linkage (1 had no P.P. violations)<br/>
-&nbsp;<wbr>&nbsp;<wbr>Unique linkage, cost vector&nbsp;<wbr>=&nbsp;<wbr>(UNUSED=0 DIS=0 AND=0 LEN=12) </p>
-<p>&nbsp;<wbr>+&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;Xp&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;+<br/>
-&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+&#8212;&#8212;&#8212;Ss*g&#8212;&#8212;&#8212;+&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|<br/>
-&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+&#8212;&#8212;-Os&#8212;&#8212;-+&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|<br/>
-&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+&#8212;-Ds&#8212;-+&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|<br/>
-&nbsp;<wbr>+&#8212;-Wd&#8212;+&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+&#8211;AN&#8211;+&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>+&#8212;Pa&#8212;+&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|<br/>
-&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| </p>
+&nbsp;&nbsp;Unique linkage, cost vector&nbsp;=&nbsp;(UNUSED=0 DIS=0 AND=0 LEN=12) </p>
+<p>&nbsp;+&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;Xp&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;+<br/>
+&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+&#8212;&#8212;&#8212;Ss*g&#8212;&#8212;&#8212;+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br/>
+&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+&#8212;&#8212;-Os&#8212;&#8212;-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br/>
+&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+&#8212;-Ds&#8212;-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br/>
+&nbsp;+&#8212;-Wd&#8212;+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;+&#8211;AN&#8211;+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+&#8212;Pa&#8212;+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br/>
+&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| </p>
 <p> LEFT-WALL reading.g a man.n page.n is.v informative.a .</dl>
 <p> A P.P. violation is a post-processing violation; it is a post-linkage step used to reject invalid parses. The link types shown are specific to English; other langauges will have different link types. </p>
 <p> link-parser can also be used non-interactively, either through its API, or via the -batch option. When used with the -batch option, link-parser passively receives input from standard input, and when the stream finishes, it then outputs its analysis. So one could construct an ad-hoc grammar checker by piping text through link-parser with a batch option, and seeing what sentences fail to parse as valid:</p>
 <dl>
-<dt>
-</dt><dd> <code>cat thesis.txt | link-parser /usr/share/link-grammar/en/4.0.dict -batch</code></dd></dl>
+<dd> <code>cat thesis.txt | link-parser /usr/share/link-grammar/en/4.0.dict -batch</code></dd></dl>
 <h2>SEE ALSO</h2>
 <p> Information on the shared-library API and the link types used in the parse is avavailable at the Abiword website at <code><a rel="nofollow" href="http://www.abisource.com/projects/link-grammar/dict/index.html">http://www.abisource.com/projects/link-grammar/dict/index.html</a></code><br/>
  Peer-reviewed papers explaining link-parser can be found at the original CMU site at <code><a rel="nofollow" href="http://www.link.cs.cmu.edu/link/papers/index.html.">http://www.link.cs.cmu.edu/link/papers/index.html.</a></code></p>

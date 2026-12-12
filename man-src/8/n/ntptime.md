@@ -8,15 +8,14 @@ description: "ntptime – read and set kernel time variables"
 ---
 
 <p>ntptime &#8211; read and set kernel time variables</p>
-<h2>&nbsp;<wbr></h2>
+<h2>&nbsp;</h2>
 <h2>Synopsis</h2>
 <p><code>ntptime [ -MNchr ] [ -e </code><i>est_error</i><code> ] [ -f </code><i>frequency</i><code> ] [ -m </code><i>max_error</i><code> ] [ -o </code><i>offset</i><code> ] [ -s </code><i>status</i><code> ] [ -t </code><i>time_constant</i><code>] [ -T </code><i>tai_offset</i><code> ]</code> </p>
 <h2>Description</h2>
 <p>This program is useful only with special kernels described in the A Kernel Model for Precision Timekeeping page. It reads and displays time-related kernel variables using the <code>ntp_gettime()</code> system call. A similar display can be obtained using the <code>ntpdc</code> program and <code>kerninfo</code> command. </p>
 <h2>Options</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-c</code></dt>
 <dd>Display the execution time of <code>ntptime</code> itself.</dd>
 <dt><code>-e </code><i>est_error</i></dt>

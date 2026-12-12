@@ -52,7 +52,7 @@ description: "pmcpp – simple preprocessor for the Performance Co-Pilot"
  Within a <code>#ifdef</code> or <code>#ifndef</code> block, <code>#else</code> may be used to delimit lines to be included if the preceding &#8220;if&#8221; condition is false.</dd></dl>
 <p> Macro substitution is achieved by breaking the input stream into words separated by white space or characters that are not valid in a macro name, i.e. not alphanumeric and not underscore. Each word is checked and if it matches a macro name, the word is replaced by the macro value, otherwise the word is unchanged. </p>
 <p> There is generally one output line for each input line, although the line may be empty if the text has been stripped due to the handling of comments or conditional directives. When there is a change in the input stream, an additional output line is generated of the form: </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> # lineno &quot;filename&quot; </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; # lineno &quot;filename&quot; </p>
 <p> to indicate the <i>following</i> line of output corresponds to line number <i>lineno</i> of the input file <i>filename</i>. </p>
 <p> The <code>-P</code> argument suppresses the generation of these linemarker lines. </p>
 <p> The <code>-s</code> argument changes the expected input style from C-like to shell-like (where # is a comment prefix). This forces the following changes in <code>pmcpp</code> behaviour:</p>
@@ -120,7 +120,7 @@ description: "pmcpp – simple preprocessor for the Performance Co-Pilot"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>foo&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>MYDOMAIN:0:0</td>
+&nbsp;&nbsp;&nbsp;&nbsp;foo&nbsp;&nbsp;&nbsp;MYDOMAIN:0:0</td>
 <td> foo 27:0:0</td>
 </tr>
 <tr VALIGN=top>
@@ -179,7 +179,7 @@ description: "pmcpp – simple preprocessor for the Performance Co-Pilot"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>disk.dev</td>
+&nbsp;&nbsp;&nbsp;&nbsp;disk.dev</td>
 <td> disk.dev</td>
 </tr>
 <tr VALIGN=top>
@@ -208,12 +208,12 @@ description: "pmcpp – simple preprocessor for the Performance Co-Pilot"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>%{cpu_pfx}user</td>
+&nbsp;&nbsp;&nbsp;&nbsp;%{cpu_pfx}user</td>
 <td></td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>%{cpu_pfx}sys</td>
+&nbsp;&nbsp;&nbsp;&nbsp;%{cpu_pfx}sys</td>
 <td></td>
 </tr>
 <tr VALIGN=top>
@@ -271,7 +271,7 @@ description: "pmcpp – simple preprocessor for the Performance Co-Pilot"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>disk.dev</td>
+&nbsp;&nbsp;&nbsp;&nbsp;disk.dev</td>
 <td> disk.dev</td>
 </tr>
 <tr VALIGN=top>
@@ -300,12 +300,12 @@ description: "pmcpp – simple preprocessor for the Performance Co-Pilot"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>%{cpu_pfx}user</td>
+&nbsp;&nbsp;&nbsp;&nbsp;%{cpu_pfx}user</td>
 <td> kernel.all.cpu.user</td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>%{cpu_pfx}sys</td>
+&nbsp;&nbsp;&nbsp;&nbsp;%{cpu_pfx}sys</td>
 <td> kernel.all.cpu.sys</td>
 </tr>
 <tr VALIGN=top>

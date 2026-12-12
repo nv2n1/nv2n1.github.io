@@ -5,6 +5,7 @@ name: "perldtrace"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perldtrace/"
+description: "perldtrace - Perl's support for DTrace"
 ---
 
 perldtrace - Perl's support for DTrace 

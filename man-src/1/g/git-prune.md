@@ -15,8 +15,7 @@ git prune[-n][-v][--progress][--expire&lt;time&gt;][--][&lt;head&gt;...]
 </code></pre>
 <h2>DESCRIPTION</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
   <code>Note</code>  </dd>
 <p> In most cases, users should run <i>git gc</i>, which calls <i>git prune</i>. See the section &quot;NOTES&quot;, below. </p>
 </dl>
@@ -25,33 +24,26 @@ git prune[-n][-v][--progress][--expire&lt;time&gt;][--][&lt;head&gt;...]
 <h2>OPTIONS</h2>
 <p> -n, &#8211;dry-run</p>
 <dl>
-<dt>
-</dt><dd> Do not remove anything; just report what it would remove.</dd></dl>
+<dd> Do not remove anything; just report what it would remove.</dd></dl>
 <p> -v, &#8211;verbose</p>
 <dl>
-<dt>
-</dt><dd> Report all removed objects.</dd></dl>
+<dd> Report all removed objects.</dd></dl>
 <p> &#8211;progress</p>
 <dl>
-<dt>
-</dt><dd> Show progress.</dd></dl>
+<dd> Show progress.</dd></dl>
 <p> &#8211;expire &lt;time&gt;</p>
 <dl>
-<dt>
-</dt><dd> Only expire loose objects older than &lt;time&gt;.</dd></dl>
+<dd> Only expire loose objects older than &lt;time&gt;.</dd></dl>
 <p> &#8212;</p>
 <dl>
-<dt>
-</dt><dd> Do not interpret any more arguments as options.</dd></dl>
+<dd> Do not interpret any more arguments as options.</dd></dl>
 <p> &lt;head&gt;&#8230;</p>
 <dl>
-<dt>
-</dt><dd> In addition to objects reachable from any of our references, keep objects reachable from listed &lt;head&gt;s.</dd></dl>
+<dd> In addition to objects reachable from any of our references, keep objects reachable from listed &lt;head&gt;s.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To prune objects not used by your repository or another that borrows from your repository via its <code>.git/objects/info/alternates</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git prune $(cd ../another &amp;&amp; git rev-parse --all)
 </pre>

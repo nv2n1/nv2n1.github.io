@@ -16,11 +16,11 @@ description: "log_db_daemon – Database logging daemon for Squid"
 <dt><code>DSN</code></dt>
 <dd>Database DSN encoded as a path. This is sent as the access_log file path. </dd>
 <p> Sample configuration:<br/>
-&nbsp;<wbr>&nbsp;<wbr>access_log daemon:/host/database/table/username/password squid </p>
+&nbsp;&nbsp;access_log daemon:/host/database/table/username/password squid </p>
 <pre> to leave a parameter unspecified use a double slash:
  access_log <a href="daemon://database/table/username/password">daemon://database/table/username/password</a> squid</pre>
 <p>Default &#8220;DBI:mysql:database=squid&#8221;</p>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd>Write debug messages to Squid stderr or cache.log</dd></dl>
 <h2>Description</h2>
 <p>This module exploits the new logfile daemon support available in squid 2.7 and 3.2 to store access log entries in a MySQL database.</p>
@@ -83,13 +83,10 @@ description: "log_db_daemon – Database logging daemon for Squid"
 <p> The script has been developed and tested in the following environment:</p>
 <dl>
 <dt>squid-2.7 Squid-3.2</dt>
-<dd>
-</dd><dt>mysql 5.0.26 and 5.1</dt>
-<dd>
-</dd><dt>perl 5.8.8</dt>
-<dd>
-</dd><dt>OpenSUSE 10.2</dt>
-<dd></dd></dl>
+<dt>mysql 5.0.26 and 5.1</dt>
+<dt>perl 5.8.8</dt>
+<dt>OpenSUSE 10.2</dt>
+</dl>
 <h2>Data Extraction</h2>
 <h3>Sample queries.</h3>
 <dl>

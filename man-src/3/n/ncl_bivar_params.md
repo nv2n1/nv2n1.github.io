@@ -4,6 +4,7 @@ name: "ncl_bivar_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_bivar_params/"
+description: "Bivar_params - This document briefly describes all Bivar parameters."
 ---
 
 Bivar_params - This document briefly describes all Bivar parameters. 

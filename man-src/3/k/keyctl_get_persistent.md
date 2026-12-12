@@ -18,8 +18,7 @@ long keyctl_get_persistent(uid_t uid, key_serial_t keyring);
 <p> <code>keyctl_get_persistent</code>() gets the persistent keyring for the specified user ID. Unlike the session and user keyrings, this keyring will persist once all login sessions have been deleted and can thus be used to carry authentication tokens for processes that run without user interaction, such as programs started by cron. </p>
 <p> The persistent keyring will be created by the kernel if it does not yet exist. Each time this function is called, the persistent keyring will have its expiration timeout reset to the value in:</p>
 <dl>
-<dt>
-</dt><dd> /proc/sys/kernel/keys/persistent_keyring_expiry</dd></dl>
+<dd> /proc/sys/kernel/keys/persistent_keyring_expiry</dd></dl>
 <p> (by default three days). Should the timeout be reached, the persistent keyring will be removed and everything it pins can then be garbage collected. </p>
 <p> If <i>uid</i> is <code>-1</code> then the calling process&#8217;s real user ID will be used. If <i>uid</i> is not <code>-1</code> then error <i>EPERM</i> will be given if the user ID requested does not match either the caller&#8217;s real or effective user IDs or if the calling process does not have <code>SetUid</code> capability. </p>
 <p> If successful, a link to the persistent keyring will be added into <i>keyring</i>.</p>

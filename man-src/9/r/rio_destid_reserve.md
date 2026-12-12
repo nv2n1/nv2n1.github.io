@@ -13,8 +13,7 @@ description: "rio_destid_reserve – Reserve the specivied destID"
 <h2>Arguments</h2>
 <p><i>net</i></p>
 <dl>
-<dd>
-</dd><dd>RIO network</dd></dl>
+<dd>RIO network</dd></dl>
 <p> <i>destid</i></p>
 <dl>
 <dd>destID to reserve</dd></dl>

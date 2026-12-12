@@ -12,7 +12,7 @@ description: "arp-fingerprint – Fingerprint a system using ARP"
 <h2>SYNOPSIS</h2>
 <p> <code>arp-fingerprint</code> [<i>options</i>] <i>target</i> </p>
 <p> The target should be specified as a single IP address or hostname. You cannot specify multiple targets, IP networks or ranges. </p>
-<p> If you use an IP address for the target, you can use the <code>-o</code> option to pass the <code>&#8211;numeric</code> option to <code>arp-scan</code>, which will prevent it from attempting DNS lookups. This can speed up the fingerprinting process, especially on systems with a slow or faulty DNS configuration.</p>
+<p> If you use an IP address for the target, you can use the <code>-o</code> option to pass the <code>--numeric</code> option to <code>arp-scan</code>, which will prevent it from attempting DNS lookups. This can speed up the fingerprinting process, especially on systems with a slow or faulty DNS configuration.</p>
 <h2>DESCRIPTION</h2>
 <p> <code>arp-fingerprint</code> fingerprints the specified target host using the ARP protocol. </p>
 <p> It sends various different types of ARP request to the target, and records which types it responds to. From this, it constructs a fingerprint string consisting of &quot;1&quot; where the target responded and &quot;0&quot; where it did not. An example of a fingerprint string is <i>01000100000</i>. This fingerprint string is then used to lookup the likely target operating system. </p>
@@ -48,5 +48,5 @@ $ arp-fingerprint -o &quot;-N -I eth1&quot; 192.168.0.202
 <h2>SEE ALSO</h2>
 <dl>
 <dt><code><a href="/docs/linux/man/1-arp-scan/">arp-scan</a></code>(1)</dt>
-<dd></dd></dl>
+</dl>
 <p> <i><a rel="nofollow" href="http://www.nta-monitor.com/wiki/">http://www.nta-monitor.com/wiki/</a></i> The arp-scan wiki page. </p>

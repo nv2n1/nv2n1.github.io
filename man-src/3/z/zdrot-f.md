@@ -20,7 +20,7 @@ description: "zdrot.f –"
 <pre> Applies a plane rotation, where the cos and sin (c and s) are real
  and the vectors cx and cy are complex.
  jack dongarra, linpack, 3/11/78.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -53,7 +53,7 @@ description: "zdrot.f –"
 <p><i>S</i> </p>
 <pre> S is DOUBLE PRECISION
  On entry, S specifies the sine, sin.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

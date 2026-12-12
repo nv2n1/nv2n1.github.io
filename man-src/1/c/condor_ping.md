@@ -55,58 +55,47 @@ description: "condor_ping Attempt a security negotiation to determine if it succ
 <h2>Options</h2>
 <p> <code>-help</code></p>
 <dl>
-<dt>
-</dt><dd> Display usage information</dd>
+<dd> Display usage information</dd>
 </dl>
 <p> <code>-version</code></p>
 <dl>
-<dt>
-</dt><dd> Display version information</dd>
+<dd> Display version information</dd>
 </dl>
 <p> <code>-debug</code></p>
 <dl>
-<dt>
-</dt><dd> Print extra debugging information as the command executes.</dd>
+<dd> Print extra debugging information as the command executes.</dd>
 </dl>
 <p> <code>-config </code> <i>filename</i></p>
 <dl>
-<dt>
-</dt><dd> Attempt the negotiation based on the contents of the configuration file contents in file <i>filename</i> .</dd>
+<dd> Attempt the negotiation based on the contents of the configuration file contents in file <i>filename</i> .</dd>
 </dl>
 <p> <code>-address </code> <i>&lt;a.b.c.d:port&gt;</i></p>
 <dl>
-<dt>
-</dt><dd> Target the given IP address with the negotiation attempt.</dd>
+<dd> Target the given IP address with the negotiation attempt.</dd>
 </dl>
 <p> <code>-pool </code> <i>hostname</i></p>
 <dl>
-<dt>
-</dt><dd> Target the given <i>host</i> with the negotiation attempt. May be combined with specifications defined by <code>name</code> and <code>type</code> options.</dd>
+<dd> Target the given <i>host</i> with the negotiation attempt. May be combined with specifications defined by <code>name</code> and <code>type</code> options.</dd>
 </dl>
 <p> <code>-name </code> <i>daemonname</i></p>
 <dl>
-<dt>
-</dt><dd> Target the daemon given by <i>daemonname</i> with the negotiation attempt.</dd>
+<dd> Target the daemon given by <i>daemonname</i> with the negotiation attempt.</dd>
 </dl>
 <p> <code>-type </code> <i>subsystem</i></p>
 <dl>
-<dt>
-</dt><dd> Target the daemon identified by <i>subsystem</i> , one of the values of the predefined $(SUBSYSTEM) macro.</dd>
+<dd> Target the daemon identified by <i>subsystem</i> , one of the values of the predefined $(SUBSYSTEM) macro.</dd>
 </dl>
 <p> <code>-quiet</code></p>
 <dl>
-<dt>
-</dt><dd> Set exit status only; no output displayed.</dd>
+<dd> Set exit status only; no output displayed.</dd>
 </dl>
 <p> <code>-table</code></p>
 <dl>
-<dt>
-</dt><dd> Output is displayed with one result per line, in a table format.</dd>
+<dd> Output is displayed with one result per line, in a table format.</dd>
 </dl>
 <p> <code>-verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Display all available output.</dd>
+<dd> Display all available output.</dd>
 </dl>
 <h2>Examples</h2>
 <p> The example Unix command </p>

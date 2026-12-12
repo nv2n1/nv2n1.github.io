@@ -13,8 +13,7 @@ description: "sprintf – Format a string and place it in a buffer"
 <h2>Arguments</h2>
 <p><i>buf</i></p>
 <dl>
-<dd>
-</dd><dd>The buffer to place the result into</dd></dl>
+<dd>The buffer to place the result into</dd></dl>
 <p> <i>fmt</i></p>
 <dl>
 <dd>The format string to use</dd></dl>

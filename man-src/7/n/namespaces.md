@@ -162,8 +162,7 @@ description: "namespaces – overview of Linux namespaces"
 <dt>*</dt>
 <dd>When a namespace is created, the object is also accounted against ancestor namespaces. More precisely:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>+</dt>
 <dd>Each user namespace has a creator UID.</dd>
 <dt>+</dt>

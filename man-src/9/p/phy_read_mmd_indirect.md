@@ -4,6 +4,7 @@ name: "phy_read_mmd_indirect"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_read_mmd_indirect/"
+description: "phy_read_mmd_indirect - reads data from the MMD registers"
 ---
 
 phy_read_mmd_indirect - reads data from the MMD registers
@@ -15,7 +16,7 @@ phy_read_mmd_indirect - reads data from the MMD registers
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>The PHY device bus</dd></dl>
+<dl><dd>The PHY device bus</dd></dl>
  
 
  <i>prtad</i>

@@ -20,28 +20,26 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <dt>* real interface</dt>
 <dd>This is the interface name as shown by ip link show. Generally anything iptables accepts, including the pattern character + (the plus sign), is valid. The plus sign after some text will match all interfaces that start with this text. It is allowed to use more than one interfaces separated by spaces, but all of them should be given within one quoted argument. Example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>interface &#8220;eth0 eth1 ppp0&#8221; myname</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>* name</dt>
 <dd>This is a name for this interface. Generally you should use short names (10 characters max) without spaces or other symbols. You should not use the same name more than once in FireHOL primary commands.</dd>
 <dt>* optional rule parameters</dt>
 <dd>This is a set of rules that allow further restriction of the traffic that gets matched for this interface. See section <code>Optional Rules Parameters</code> for more information. Examples:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>interface eth0 intranet src 10.0.0.0/16 </dd>
 <p> interface eth0 internet src not &#8220;$UNROUTABLE_IPS&#8221; (note: UNROUTABLE_IPS is a variable defined by FireHOL that includes all IPs that should not be routable by the Internet).</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>router &lt;name&gt; [optional rule parameters]</h2>
 <dl>
 <dd>The router command creates a firewall for the traffic passing through the host running the firewall. The only acceptable policy on all router commands is return and therefore the policy subcommand cannot be used on routers. This means that no packets are dropped in a router. Packets not matched by any router command will be dropped at the end of the firewall. </dd>
@@ -60,16 +58,16 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <p> For example: </p>
 <dl>
 <dd>router mylan inface ppp+ outface eth0<br/>
-&nbsp;<wbr>&nbsp;<wbr>server http accept<br/>
-&nbsp;<wbr>&nbsp;<wbr>client smtp accept</dd></dl>
+&nbsp;&nbsp;server http accept<br/>
+&nbsp;&nbsp;client smtp accept</dd></dl>
 </dl>
 <dl>
 <dd>The above says: Define a router that matches all requests that originate from some PPP interface and go out to eth0. There is an HTTP server in eth0 that client from the PPP interfaces are allowed to reach. Clients on eth0 are allowed to get SMTP traffic from the PPP interfaces. </dd>
 <p> While: </p>
 <dl>
 <dd>router mylan<br/>
-&nbsp;<wbr>&nbsp;<wbr>server http accept inface ppp+&nbsp;<wbr>outface eth0<br/>
-&nbsp;<wbr>&nbsp;<wbr>server smtp accept inface eth0 outface ppp+</dd></dl>
+&nbsp;&nbsp;server http accept inface ppp+&nbsp;outface eth0<br/>
+&nbsp;&nbsp;server smtp accept inface eth0 outface ppp+</dd></dl>
 </dl>
 <dl>
 <dd>The above says: Define a router that matches any kind of forwarded traffic. For HTTP traffic the clients are on a PPP interface and the servers on eth0. For SMTP traffic the clients are on a eth0 interface and the servers o a PPP interface. </dd>
@@ -81,7 +79,7 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <p> Any number of router statements can exist. Since the policy is RETURN on all of them, any traffic not matched by a router will continue to be checked against the second.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Subcommands</h2>
 <p>Subcommands must be given within Primary commands.</p>
 <h2>policy &lt;action&gt;</h2>
@@ -100,8 +98,7 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <dt>type</dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>strong, full or all</dt>
 <dd>Turns on all known protections</dd>
 <dt>fragments</dt>
@@ -120,11 +117,11 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <dd>Drops all TCP packets that have illegal combinations of TCP flags set.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>server &lt;service&gt; &lt;action&gt; [optional rule parameters]</h2>
 <dl>
 <dd>The server subcommand defines a server of a service. For FireHOL a server is the destination of a request, and even if this is more complex for multi-socket services, for FireHOL a server always accepts requests. </dd>
@@ -135,30 +132,28 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <dt>service</dt>
 <dd>This is one of the supported service names. The command accepts more than one services in the same argument if they are separated by space and quoted as a single argument. Example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>server smtp accept </dd>
 <p> server &#8220;smtp pop3 imap&#8221; accept</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>action</dt>
 <dd>This tells FireHOL what to do with the traffic matching this rule. </dd>
 <p> FireHOL supports the actions defined in the section <code>Actions</code>.</p>
 <dt>optional rule parameters</dt>
 <dd>This is a set of rules that allow further restriction of the traffic that gets matched by this rule. See section <code>Optional Rules Parameters</code> for more information. Examples:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>server smtp accept src 1.2.3.4 </dd>
 <p> server smtp accept log &#8220;its mail&#8221; src 1.2.3.4</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>client &lt;service&gt; &lt;action&gt; [optional rule parameters]</h2>
 <dl>
 <dd>The client subcommand defines a client of a service. For FireHOL a client is the source of a request. FireHOL follows this simple rule even on multi-socket complex protocols, so that for FireHOL a client always sends requests. The parameters are exactly the same with the server subcommand. </dd>
@@ -195,14 +190,14 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <p> Examples: </p>
 <dl>
 <dd>Before the first interface or router:<br/>
-&nbsp;<wbr>&nbsp;<wbr>masquerade eth0 src 10.0.0.0/8 dst not 10.0.0.0/8 </dd>
+&nbsp;&nbsp;masquerade eth0 src 10.0.0.0/8 dst not 10.0.0.0/8 </dd>
 <p> Within an interface rule to masquerade on the output of this interface:<br/>
-&nbsp;<wbr>&nbsp;<wbr>masquerade </p>
+&nbsp;&nbsp;masquerade </p>
 <p> Within a router rule to masquerade on the output of the router&#8217;s inface:<br/>
-&nbsp;<wbr>&nbsp;<wbr>masquerade reverse</dl>
+&nbsp;&nbsp;masquerade reverse</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>transparent_squid &lt;port&gt; &lt;user&gt; [optional rule parameters]</h2>
 <dl>
 <dd>The transparent_squid helper sets up trasparent caching for HTTP traffic. The squid proxy is assumed to be running on the firewall host at port <i>port</i> (<i>port</i> defaults to squid), with the credentials of the local user <i>user</i> (<i>user</i> defaults to squid). </dd>
@@ -224,7 +219,7 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <p> transparent_squid 8080 &#8220;squid privoxy root bin&#8221; inface not &#8220;ppp+ ipsec+&#8221; dst not &#8220;a.not.proxied.server&#8221;</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>nat &lt;type&gt; &lt;target&gt; [optional rule parameters]</h2>
 <dl>
 <dd>The nat helper sets up a NAT rule for routed traffic. </dd>
@@ -247,7 +242,7 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <dd>Please understand that the optional rule parameters are used only to limit the traffic to be matched. Consider these examples:</dd>
 <dl>
 <dt>Sends to 1.1.1.1 all traffic comming in or passing trhough the firewall host:</dt>
-<dd>nat to-destination 1.1.1.1<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></dd>
+<dd>nat to-destination 1.1.1.1<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt>Redirects to 1.1.1.1 all traffic comming in or passing through, and going to 2.2.2.2:</dt>
 <dd>
 <pre> nat to-destination 1.1.1.1 dst 2.2.2.2</pre>
@@ -267,7 +262,7 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <p> nat redirect-to 8080 inface eth0 src 2.2.2.0/24 proto tcp dport 80</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>snat [to] &lt;target&gt; [optional rule parameters]</h2>
 <dl>
 <dd>The snat helper sets up a Source NAT rule for routed traffic, by calling nat to-source <i>target</i> [optional rule parameters] </dd>
@@ -277,7 +272,7 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <dd>snat to 1.1.1.1 outface eth0 src 2.2.2.2 dst 3.3.3.3</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>dnat [to] &lt;target&gt; [optional rule parameters]</h2>
 <dl>
 <dd>The dnat helper sets up a Destination NAT rule for routed traffic, by calling nat to-destination <i>target</i> [optional rule parameters] </dd>
@@ -287,7 +282,7 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <dd>dnat to 1.1.1.1 inface eth0 src 2.2.2.2 dst 3.3.3.3</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>redirect [to] &lt;target&gt; [optional rule parameters]</h2>
 <dl>
 <dd>The redirect helper catches all incomming traffic matching the optional rule parameters given and redirects it to ports on the local host, by calling nat redirect-to <i>target</i> [optional rule parameters] </dd>
@@ -297,7 +292,7 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <dd>nat redirect-to 8080 inface eth0 src 2.2.2.0/24 proto tcp dport 80</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Actions</h2>
 <p>Actions are the actions to be taken on services and traffic described by other commands and functions. Please note that normally, FireHOL will pass-through to the generated iptables statements all the possible actions iptables accepts, but only the ones defined here can be used with lower case letters and currently it will be impossible to pass arguments to some unknown action. Also, keep in mind that the iptables action LOG is a FireHOL optional rule parameter (see log and loglimit) that can be defined together with one of the following actions and FireHOL will actually produce multiple iptables statements to achieve both the logging and the action.</p>
 <h2>accept</h2>
@@ -308,7 +303,7 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <dd>server smtp accept, to allow SMTP requests and their replies to flow.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>reject [with message]</h2>
 <dl>
 <dd>reject discards the matching traffic but sends a rejecting message back to the sender. </dd>
@@ -320,7 +315,7 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <p> UNMATCHED_INPUT_POLICY=&#8220;reject with host-prohib&#8221;</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>drop</h2>
 <dl>
 <dd>drop silently discards the matching traffic. The fact that the traffic is silently discarded makes the sender timeout in order to conclude that it is not possible to use the wanted service. </dd>
@@ -329,7 +324,7 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <dd>server smtp drop, to silently discard SMTP requests and their replies.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>deny</h2>
 <dl>
 <dd>deny is just an alias for drop, made for those who are used to ipchains terminology. </dd>
@@ -338,7 +333,7 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <dd>server smtp deny, to silently discard SMTP requests and their replies.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>return</h2>
 <dl>
 <dd>return will return the flow of processing to the parent of the current command. Currently, it has meaning to specify the action return only as a policy to some interface. </dd>
@@ -348,7 +343,7 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <dd>Traffic not matched by any rule within an interface continues traveling through the firewall and is possibly matched by other interfaces bellow.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>mirror</h2>
 <dl>
 <dd><i>mirror</i> will return the traffic to the wanted port, back to the sending host. Use this with care, and only if you understand what you doing. Keep also in mind that FireHOL will apply this action to both requests and replies comming in or passing through, and will replace it with REJECT for traffic generated by the local host.</dd></dl>
@@ -365,14 +360,14 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <dl>
 <dt>not</dt>
 <dd>Optional argument that reverses the match. When defined, the rule will match all hosts except the ones defined. Example:<br/>
-&nbsp;<wbr>&nbsp;<wbr>server smtp accept src not 1.2.3.4</dd>
+&nbsp;&nbsp;server smtp accept src not 1.2.3.4</dd>
 <dt><i>host</i></dt>
 <dd>An IP address, a hostname, or a subnet. Multiple hosts/networks can be defined if separated by space and quoted as a single argument. Examples:<br/>
-&nbsp;<wbr>&nbsp;<wbr>server smtp accept src 1.2.3.4<br/>
-&nbsp;<wbr>&nbsp;<wbr>server smtp accept src not&nbsp;<wbr>&#8220;1.2.3.0/24 5.6.7.8 badhost.example.com&#8221;&nbsp;<wbr></dd></dl>
+&nbsp;&nbsp;server smtp accept src 1.2.3.4<br/>
+&nbsp;&nbsp;server smtp accept src not&nbsp;&#8220;1.2.3.0/24 5.6.7.8 badhost.example.com&#8221;&nbsp;</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>dst [not] &lt;host&gt;</h2>
 <dl>
 <dd><i>dst</i> defines the destination of the REQUEST. If dst is defined on a server statement it matches the destination of the request which is the local host, while if it is defined on a client statement it matches again the destination of the request, but this time it is the remote host. Focus on the REQUEST!!! Forget the reply. </dd>
@@ -384,14 +379,14 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <dl>
 <dt>not</dt>
 <dd>An optional argument that reverses the match. When defined, the rule will match all interfaces except the ones defined. Example:<br/>
-&nbsp;<wbr>&nbsp;<wbr>server smtp accept inface not eth0</dd>
+&nbsp;&nbsp;server smtp accept inface not eth0</dd>
 <dt><i>interface</i></dt>
 <dd>if an interface name in the same format the interface command accepts. Multiple interfaces can be defined if separated by space and quoted as a single argument. Examples:<br/>
-&nbsp;<wbr>&nbsp;<wbr>server smtp accept inface not eth0<br/>
-&nbsp;<wbr>&nbsp;<wbr>server smtp accept inface not&nbsp;<wbr>&#8220;eth0 eth1&#8221;</dd></dl>
+&nbsp;&nbsp;server smtp accept inface not eth0<br/>
+&nbsp;&nbsp;server smtp accept inface not&nbsp;&#8220;eth0 eth1&#8221;</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>outface [not] &lt;interface&gt;</h2>
 <dl>
 <dd><i>outface</i> defines the interface the REQUEST is send via. outface cannot be used in interface commands. </dd>
@@ -410,9 +405,8 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <p> FireHOL logs traffic, exactly the same way iptables does. Many users have complained about packet logs appearing at their console. To avoid this you will have to:</p>
 <dl>
 <dt>* setup klogd to log only more important traffic</dt>
-<dd>
-</dd><dt>* change FIREHOL_LOG_LEVEL to log at a not so important log-level</dt>
-<dd></dd></dl>
+<dt>* change FIREHOL_LOG_LEVEL to log at a not so important log-level</dt>
+</dl>
 </dl>
 <dl>
 <dd>Actually klogd&#8217;s -c option and iptables&#8217; &#8211;log-level option are the same thing (iptables accepts also the numeric values klogd accepts). If iptables logs at a higher priority than klogd is configured to use, then your packets will appear in the console too.</dd></dl>

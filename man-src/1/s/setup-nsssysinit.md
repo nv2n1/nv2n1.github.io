@@ -19,29 +19,24 @@ description: "setup-nsssysinit – Query or enable the nss-sysinit module"
 <h2>OPTIONS</h2>
 <p> <code>on</code></p>
 <dl>
-<dt>
-</dt><dd> Turn on nss-sysinit.</dd></dl>
+<dd> Turn on nss-sysinit.</dd></dl>
 <p> <code>off</code></p>
 <dl>
-<dt>
-</dt><dd> Turn on nss-sysinit.</dd></dl>
+<dd> Turn on nss-sysinit.</dd></dl>
 <p> <code>status</code></p>
 <dl>
-<dt>
-</dt><dd> returns whether nss-syinit is enabled or not.</dd></dl>
+<dd> returns whether nss-syinit is enabled or not.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> The following example will query for the status of nss-sysinit: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         /usr/bin/setup-nsssysinit status
 </pre>
 </dd></dl>
 <p> The following example, when run as superuser, will turn on nss-sysinit: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         /usr/bin/setup-nsssysinit on
 </pre>

@@ -5,6 +5,7 @@ name: "urxvt-ml-xim-onthespot"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt-ml-xim-onthespot/"
+description: "xim-onthespot - implement XIM \"on-the-spot\" behaviour"
 ---
 
 xim-onthespot - implement XIM &quot;on-the-spot&quot; behaviour 

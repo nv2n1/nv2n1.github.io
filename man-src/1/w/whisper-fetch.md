@@ -18,15 +18,15 @@ whisper-fetch [options] path
 <p> The options are described below.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;from</code></dt>
+<dt><code>--from</code></dt>
 <dd> Unix epoch time of the beginning of your requested interval (default: 24 hours ago).</dd>
-<dt><code>&#8211;until</code></dt>
+<dt><code>--until</code></dt>
 <dd> Unix epoch time of the end of your requested interval (default: now).</dd>
-<dt><code>&#8211;json</code></dt>
+<dt><code>--json</code></dt>
 <dd> Output results in JSON form.</dd>
-<dt><code>&#8211;pretty</code></dt>
+<dt><code>--pretty</code></dt>
 <dd> Show human-readable timestamps instead of unix times.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show the embedded help.</dd></dl>
 <h2>AUTHOR</h2>
 <p> <code>whisper</code> is a fixed size database, created by Chris Davis. </p>

@@ -18,8 +18,7 @@ description: "clapmr.f –"
 <p> <code>CLAPMR</code> rearranges rows of a matrix as specified by a permutation vector. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CLAPMR rearranges the rows of the M by N matrix X as specified
  by the permutation K(1),K(2),...,K(M) of the integers 1,...,M.
@@ -28,11 +27,10 @@ description: "clapmr.f –"
  If FORWRD = .FALSE., backward permutation:
       X(I,*) is moved to X(K(I),*) for I = 1,2,...,M.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>FORWRD</i> </dd>
+<dd> <i>FORWRD</i> </dd>
 <pre>
           FORWRD is LOGICAL
           = .TRUE., forward permutation
@@ -66,18 +64,16 @@ description: "clapmr.f –"
           internal workspace, but reset to its original value on
           output.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 105 of file clapmr.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

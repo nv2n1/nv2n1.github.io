@@ -16,8 +16,6 @@ description: "xapian-check – Check the consistency of a database or table"
 <p> If a whole database is checked, then additional cross-checks between the tables are performed.</p>
 <h3>The btree(s) is/are always checked &#8211; control the output verbosity with:</h3>
 <dl>
-<dt>
-</dt><dd> t = short tree printing f = full tree printing b = show bitmap v = show stats about B-tree (default) + = same as tbv e.g. xapian-check /var/lib/xapian/data/default</dd>
-<dt>
-</dt><dd> xapian-check /var/lib/xapian/data/default/postlist fbv </dd>
+<dd> t = short tree printing f = full tree printing b = show bitmap v = show stats about B-tree (default) + = same as tbv e.g. xapian-check /var/lib/xapian/data/default</dd>
+<dd> xapian-check /var/lib/xapian/data/default/postlist fbv </dd>
 </dl>

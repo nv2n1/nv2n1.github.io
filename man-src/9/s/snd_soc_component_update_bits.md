@@ -4,6 +4,7 @@ name: "snd_soc_component_update_bits"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_component_update_bits/"
+description: "snd_soc_component_update_bits - Perform read/modify/write cycle"
 ---
 
 snd_soc_component_update_bits - Perform read/modify/write cycle
@@ -15,7 +16,7 @@ snd_soc_component_update_bits - Perform read/modify/write cycle
 <h2>Arguments</h2>
 
 <i>component</i>
-<dl><dd></dd><dd>Component to update</dd></dl>
+<dl><dd>Component to update</dd></dl>
  
 
  <i>reg</i>

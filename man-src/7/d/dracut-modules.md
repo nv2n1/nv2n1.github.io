@@ -22,7 +22,7 @@ description: "dracut.modules – dracut modules"
 <h3>Start Udev</h3>
 <p>Now udev is started and the logging for udev is setup.</p>
 <h3>Hook: pre-trigger</h3>
-<p>In this hook, you can set udev environment variables with <code>udevadm control &#8211;property=KEY=</code><i>value</i> or control the further execution of udev with udevadm.</p>
+<p>In this hook, you can set udev environment variables with <code>udevadm control --property=KEY=</code><i>value</i> or control the further execution of udev with udevadm.</p>
 <h3>Trigger Udev</h3>
 <p>udev is triggered by calling udevadm trigger, which sends add events for all devices and subsystems.</p>
 <h3>Main Loop</h3>
@@ -132,7 +132,7 @@ done</pre>
 <p> instmods installs one or more kernel modules in the initramfs. &lt;kernelmodule&gt; can also be a whole subsystem, if prefixed with a &quot;=&quot;, like &quot;=drivers/net/team&quot;. </p>
 <p> instmods will not install the kernel module, if $hostonly is set and the kernel module is not currently needed by any /sys/<code>&#8230;</code>/uevent MODALIAS. To install a kernel module regardless of the hostonly mode use the form: </p>
 <dl>
-<dd></dd>
+
 <pre>hostonly='' instmods &lt;kernelmodule&gt;</pre>
 </dl>
 </dl>

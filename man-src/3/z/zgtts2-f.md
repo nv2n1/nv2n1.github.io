@@ -22,7 +22,7 @@ description: "zgtts2.f –"
  A * X = B, A**T * X = B, or A**H * X = B,
  with a tridiagonal matrix A using the LU factorization computed
  by ZGTTRF.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>ITRANS</i> </dd>
@@ -65,7 +65,7 @@ description: "zgtts2.f –"
 <p><i>LDB</i> </p>
 <pre> LDB is INTEGER
  The leading dimension of the array B. LDB &gt;= max(1,N).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

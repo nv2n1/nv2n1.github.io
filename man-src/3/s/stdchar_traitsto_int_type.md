@@ -4,6 +4,7 @@ name: "stdchar_traitsto_int_type"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchar_traitsto_int_type/"
+description: "std::char_traits<CharT>::to_int_type - std::char_traits<CharT>::to_int_type"
 ---
 
 std::char_traits&lt;CharT&gt;::to_int_type - std::char_traits&lt;CharT&gt;::to_int_type

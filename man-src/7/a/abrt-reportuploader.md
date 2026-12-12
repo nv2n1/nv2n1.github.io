@@ -4,6 +4,7 @@ name: "abrt-reportuploader"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-abrt-reportuploader/"
+description: "ReportUploader plugin for abrt(8)"
 ---
 
 ReportUploader plugin for abrt(8)

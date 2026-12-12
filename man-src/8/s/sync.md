@@ -9,16 +9,16 @@ description: "sync – synchronize data on disk with memory"
 
 <p>sync &#8211; synchronize data on disk with memory</p>
 <h2>Synopsis</h2>
-<p><code>sync [&#8211;help] [&#8211;version]</code></p>
+<p><code>sync [--help] [--version]</code></p>
 <h2>Description</h2>
 <p><code>sync</code> writes any data buffered in memory out to disk. This can include (but is not limited to) modified superblocks, modified inodes, and delayed reads and writes. This must be implemented by the kernel; The <code>sync</code> program does nothing but exercise the <code><a href="/docs/linux/man/2-sync/">sync</a></code>(2) system call. </p>
 <p> The kernel keeps data in memory to avoid doing (relatively slow) disk reads and writes. This improves performance, but if the computer crashes, data may be lost or the file system corrupted as a result. <code>sync</code> ensures that everything in memory is written to disk. </p>
 <p> <code>sync</code> should be called before the processor is halted in an unusual manner (e.g., before causing a kernel panic when debugging new kernel code). In general, the processor should be halted using the <code><a href="/docs/linux/man/8-shutdown/">shutdown</a></code>(8) or <code><a href="/docs/linux/man/8-reboot/">reboot</a></code>(8) or <code><a href="/docs/linux/man/8-halt/">halt</a></code>(8) commands, which will attempt to put the system in a quiescent state before calling <code><a href="/docs/linux/man/2-sync/">sync</a></code>(2). (Various implementations of these commands exist; consult your documentation; on some systems one should not call <code><a href="/docs/linux/man/8-reboot/">reboot</a></code>(8) and <code><a href="/docs/linux/man/8-halt/">halt</a></code>(8) directly.)</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Print a usage message on standard output and exit successfully.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Print version information on standard output, then exit successfully.</dd>
 <dt><code>&#8212;</code></dt>
 <dd>Terminate option list.</dd></dl>

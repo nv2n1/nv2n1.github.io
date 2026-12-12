@@ -16,8 +16,7 @@ description: "guilt-branch – Branch the entire patch series"
 <h2>OPTIONS</h2>
 <p> &lt;new_name&gt;</p>
 <dl>
-<dt>
-</dt><dd> The name of the new branch to create. If not specified, the current branch name is appended with the current year, month and day.</dd></dl>
+<dd> The name of the new branch to create. If not specified, the current branch name is appended with the current year, month and day.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
 <h2>DOCUMENTATION</h2>
@@ -29,6 +28,5 @@ description: "guilt-branch – Branch the entire patch series"
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 </dl>

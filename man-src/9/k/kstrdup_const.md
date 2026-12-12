@@ -13,8 +13,7 @@ description: "kstrdup_const – conditionally duplicate an existing const string
 <h2>Arguments</h2>
 <p><i>s</i></p>
 <dl>
-<dd>
-</dd><dd>the string to duplicate</dd></dl>
+<dd>the string to duplicate</dd></dl>
 <p> <i>gfp</i></p>
 <dl>
 <dd>the GFP mask used in the <code>kmalloc</code> call when allocating memory</dd></dl>

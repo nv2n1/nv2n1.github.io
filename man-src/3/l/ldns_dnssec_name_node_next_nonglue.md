@@ -15,7 +15,7 @@ description: "ldns_dnssec_zone_sign, ldns_dnssec_zone_sign_nsec3, ldns_dnssec_zo
 <p> #include &lt;ldns/ldns.h&gt; </p>
 <p> ldns_status ldns_dnssec_zone_sign(ldns_dnssec_zone *zone, ldns_rr_list *new_rrs, ldns_key_list *key_list, int (*func)(ldns_rr *, void *), void *arg); </p>
 <p> ldns_status ldns_dnssec_zone_sign_nsec3(ldns_dnssec_zone *zone, ldns_rr_list *new_rrs, ldns_key_list *key_list, int (*func)(ldns_rr *, void *), void *arg, uint8_t algorithm, uint8_t flags, uint16_t iterations, uint8_t salt_length, uint8_t *salt); </p>
-<p>&nbsp;<wbr>ldns_dnssec_zone_mark_glue(); </p>
+<p>&nbsp;ldns_dnssec_zone_mark_glue(); </p>
 <p> ldns_rbnode_t* ldns_dnssec_name_node_next_nonglue(ldns_rbnode_t *node); </p>
 <p> ldns_status ldns_dnssec_zone_create_nsecs(ldns_dnssec_zone *zone, ldns_rr_list *new_rrs); </p>
 <p> ldns_dnssec_rrs* ldns_dnssec_remove_signatures(ldns_dnssec_rrs *signatures, ldns_key_list *key_list, int (*func)(ldns_rr *, void *), void *arg); </p>

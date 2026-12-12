@@ -11,12 +11,11 @@ description: "XkbSARedirectSetVModsMask – Sets the vmods_mask0 and vmods_mask1
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>void XkbSARedirectSetVModsMask</code> <code>(XkbRedirectKeyAction </code><i>act</i><code>,</code> <code>unsigned int </code><i>vm</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; act</i></dt>
-<dd>
-</dd><dd>action in which to set vmods</dd>
+<dd>action in which to set vmods</dd>
 <dt><i>&#8211; vm</i></dt>
 <dd>new value for virtual modifier mask</dd></dl>
 <h2>Description</h2>

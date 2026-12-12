@@ -13,8 +13,7 @@ description: "ata_set_max_sectors – Set max sectors"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>target device</dd></dl>
+<dd>target device</dd></dl>
 <p> <i>new_sectors</i></p>
 <dl>
 <dd>new max sectors value to set for the device</dd></dl>

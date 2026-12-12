@@ -5,6 +5,7 @@ name: "qsgeo"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-qsgeo/"
+description: "qsgeo - an utility to lookup a client's country code."
 ---
 
 qsgeo - an utility to lookup a client's country code. 
@@ -36,17 +37,17 @@ qsgeo - an utility to lookup a client's country code.
  Reading the file access_log and adding the country code to the IP address field: 
 
  
-&nbsp;<wbr>&nbsp;<wbr>cat access_log | qsgeo -d GeoIPCountryWhois.csv 
+&nbsp;&nbsp;cat access_log | qsgeo -d GeoIPCountryWhois.csv 
 
  Reading the file access_log and showing a summary only: 
 
  
-&nbsp;<wbr>&nbsp;<wbr>cat access_log | qsgeo -d GeoIPCountryWhois.csv -s 
+&nbsp;&nbsp;cat access_log | qsgeo -d GeoIPCountryWhois.csv -s 
 
  Resolving a single IP address: 
 
  
-&nbsp;<wbr>&nbsp;<wbr>qsgeo -d GeoIPCountryWhois.csv -ip 192.84.12.23 
+&nbsp;&nbsp;qsgeo -d GeoIPCountryWhois.csv -ip 192.84.12.23 
 
 <h2>SEE ALSO</h2>
 

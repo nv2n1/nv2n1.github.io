@@ -12,23 +12,17 @@ description: "grub-mkstandalone — Generate a standalone image in the selected 
 <h2>SYNOPSIS</h2>
 <p> <code>grub-mkstandalone</code> [-o | &#8211;output=<i>FILE</i>] [-O | &#8211;format=<i>FORMAT</i>]</p>
 <dl>
-<dt>
-</dt><dd> [-C | &#8211;compression=(<i>xz</i>|<i>none</i>|<i>auto</i>)]</dd></dl>
+<dd> [-C | &#8211;compression=(<i>xz</i>|<i>none</i>|<i>auto</i>)]</dd></dl>
 <dl>
-<dt>
-</dt><dd> [&#8211;modules=<i>MODULES</i>] [&#8211;install-modules=<i>MODULES</i>]</dd></dl>
+<dd> [&#8211;modules=<i>MODULES</i>] [&#8211;install-modules=<i>MODULES</i>]</dd></dl>
 <dl>
-<dt>
-</dt><dd> [&#8211;themes=<i>THEMES</i>] [&#8211;fonts=<i>FONTS</i>]</dd></dl>
+<dd> [&#8211;themes=<i>THEMES</i>] [&#8211;fonts=<i>FONTS</i>]</dd></dl>
 <dl>
-<dt>
-</dt><dd> [&#8211;locales=<i>LOCALES</i>] [&#8211;compress[=<i>no</i>,<i>xz</i>,<i>gz</i>,<i>lzo</i>]]</dd></dl>
+<dd> [&#8211;locales=<i>LOCALES</i>] [&#8211;compress[=<i>no</i>,<i>xz</i>,<i>gz</i>,<i>lzo</i>]]</dd></dl>
 <dl>
-<dt>
-</dt><dd> [-d | &#8211;directory=<i>DIR</i>] [&#8211;grub-mkimage=<i>FILE</i>]</dd></dl>
+<dd> [-d | &#8211;directory=<i>DIR</i>] [&#8211;grub-mkimage=<i>FILE</i>]</dd></dl>
 <dl>
-<dt>
-</dt><dd> <i>SOURCE&#8230;</i> </dd>
+<dd> <i>SOURCE&#8230;</i> </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <h2>OPTIONS</h2>
@@ -39,8 +33,7 @@ description: "grub-mkstandalone — Generate a standalone image in the selected 
 <dd> Generate an image in the specified <i>FORMAT</i>. Valid values are:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> i386-coreboot, i386-multiboot, i386-pc, i386-pc-pxe, i386-efi, i386-ieee1275, i386-qemu, x86_64-efi, mipsel-yeeloong-flash, mipsel-fuloong2f-flash, mipself-loongson-elf, powerpc-ieee1275, sparc64-ieee1275-raw, sparc64-ieee1275-cdcore, sparc64-ieee1275-aout, ia64-efi, mips-arc, mipsel-arc, mipsel-qemu_mips-elf, mips-qemu_mips-flash, mipsel-qemu_mips-flash, mips-qemu_mips-elf</dd></dl>
 </dl>
 <dt>&#8211;compression=(<i>xz</i>|<i>none</i>|<i>auto</i>)</dt>

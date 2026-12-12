@@ -4,6 +4,7 @@ name: "kstrtouint"
 section: "9"
 letter: "k"
 url: "/docs/linux/man/9-kstrtouint/"
+description: "kstrtouint - convert a string to an unsigned int"
 ---
 
 kstrtouint - convert a string to an unsigned int
@@ -15,7 +16,7 @@ kstrtouint - convert a string to an unsigned int
 <h2>Arguments</h2>
 
 <i>s</i>
-<dl><dd></dd><dd>The start of the string. The string must be null-terminated, and may also include a single newline before its terminating null. The first character may also be a plus sign, but not a minus sign.</dd></dl>
+<dl><dd>The start of the string. The string must be null-terminated, and may also include a single newline before its terminating null. The first character may also be a plus sign, but not a minus sign.</dd></dl>
  
 
  <i>base</i>

@@ -4,6 +4,7 @@ name: "phy_find_setting"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_find_setting/"
+description: "phy_find_setting - find a PHY settings array entry that matches speed & duplex"
 ---
 
 phy_find_setting - find a PHY settings array entry that matches speed &amp; duplex
@@ -15,7 +16,7 @@ phy_find_setting - find a PHY settings array entry that matches speed &amp; dupl
 <h2>Arguments</h2>
 
 <i>speed</i>
-<dl><dd></dd><dd>speed to match</dd></dl>
+<dl><dd>speed to match</dd></dl>
  
 
  <i>duplex</i>

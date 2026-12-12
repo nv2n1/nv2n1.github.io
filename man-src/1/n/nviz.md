@@ -20,10 +20,10 @@ description: "nviz – nviz – Visualization and animation tool for GRASS data"
 <dt><code>-q</code></dt>
 <dd>
  Quickstart &#8211; Do not load any data</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>
  Verbose module output</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd>
  Quiet module output</dd></dl>
 <h3>Parameters:</h3>

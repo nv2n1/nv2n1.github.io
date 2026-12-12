@@ -25,7 +25,7 @@ All specializations of less_equal are Semiregular.
 <p>Member type Definition<br/>
 is_transparent (member only of less_equal&lt;void&gt; specialization) /* unspecified */</p>
 <h2>Member functions</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if the first argument is less than or equal to the second<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if the first argument is less than or equal to the second<br/>
 operator() <i>(public member function)</i> </p>
 <p>std::experimental::ranges::less_equal::operator() </p>
 <p>constexpr bool operator()(const T&amp; x, const T&amp; y) const; <code>(1)</code> (member only of primary less_equal&lt;T&gt; template)<br/>
@@ -42,5 +42,5 @@ constexpr bool operator()(T&amp;&amp; t, U&amp;&amp; u) const; </p>
 <p>&nbsp;This section is incomplete<br/>
 &nbsp;Reason: no example </p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;function object implementing x &lt;= y<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function object implementing x &lt;= y<br/>
 less_equal <i>(class template)</i> </p>

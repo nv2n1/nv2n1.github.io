@@ -24,20 +24,20 @@ description: "XvListImageFormats – return list of image formats supported by a
 <p><code><a href="/docs/linux/man/3-xvlistimageformats/">XvListImageFormats</a></code>(3) returns the XvImageFormatValues supported by the specified port. This list should be freed with <code><a href="/docs/linux/man/3-xfree/">XFree</a></code>(3).</p>
 <h2>Return Values</h2>
 <p>XvImageFormatValues has the following structure: </p>
-<p>&nbsp;<wbr>typedef struct&nbsp;<wbr>{<br/>
-int id;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/*&nbsp;<wbr>Unique descriptor for the format&nbsp;<wbr>*/<br/>
-int type;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/*&nbsp;<wbr>XvRGB, XvYUV&nbsp;<wbr>*/<br/>
-int byte_order;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/*&nbsp;<wbr>LSBFirst, MSBFirst&nbsp;<wbr>*/<br/>
-char guid[16];&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/*&nbsp;<wbr>Globally Unique IDentifier&nbsp;<wbr>*/<br/>
+<p>&nbsp;typedef struct&nbsp;{<br/>
+int id;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Unique descriptor for the format&nbsp;*/<br/>
+int type;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;XvRGB, XvYUV&nbsp;*/<br/>
+int byte_order;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;LSBFirst, MSBFirst&nbsp;*/<br/>
+char guid[16];&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Globally Unique IDentifier&nbsp;*/<br/>
 int bits_per_pixel;<br/>
-int format;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/*&nbsp;<wbr>XvPacked, XvPlanar&nbsp;<wbr>*/<br/>
+int format;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;XvPacked, XvPlanar&nbsp;*/<br/>
 int num_planes; </p>
-<p>/*&nbsp;<wbr>for RGB formats&nbsp;<wbr>*/<br/>
+<p>/*&nbsp;for RGB formats&nbsp;*/<br/>
 int depth;<br/>
 unsigned int red_mask;<br/>
 unsigned int green_mask;<br/>
 unsigned int blue_mask; </p>
-<p>/*&nbsp;<wbr>for YUV formats&nbsp;<wbr>*/<br/>
+<p>/*&nbsp;for YUV formats&nbsp;*/<br/>
 unsigned int y_sample_bits;<br/>
 unsigned int u_sample_bits;<br/>
 unsigned int v_sample_bits;<br/>
@@ -47,9 +47,9 @@ unsigned int horz_v_period;<br/>
 unsigned int vert_y_period;<br/>
 unsigned int vert_u_period;<br/>
 unsigned int vert_v_period;<br/>
-char component_order[32];&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/*&nbsp;<wbr>eg. UYVY&nbsp;<wbr>*/<br/>
-int scanline_order;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/*&nbsp;<wbr>XvTopToBottom, XvBottomToTop&nbsp;<wbr>*/<br/>
-&nbsp;<wbr>}&nbsp;<wbr>XvImageFormatValues; </p>
+char component_order[32];&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;eg. UYVY&nbsp;*/<br/>
+int scanline_order;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;XvTopToBottom, XvBottomToTop&nbsp;*/<br/>
+&nbsp;}&nbsp;XvImageFormatValues; </p>
 <dl COMPACT>
 <dt><i>id</i></dt>
 <dd>A unique descriptor for the format. This is often the FOURCC for the format, when applicable. This id is used to describe the format during XvImage creation.</dd>

@@ -4,6 +4,7 @@ name: "stdrangesless_equal"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangesless_equal/"
+description: "std::ranges::less_equal - std::ranges::less_equal"
 ---
 
 std::ranges::less_equal - std::ranges::less_equal
@@ -21,7 +22,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if the first argument is less than or equal to the second 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if the first argument is less than or equal to the second 
 operator() <i>(public member function)</i> 
 
  
@@ -52,5 +53,5 @@ Unlike std::less_equal, std::ranges::less_equal requires all six comparison oper
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;function object implementing x &lt;= y 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function object implementing x &lt;= y 
 less_equal <i>(class template)</i> 

@@ -4,6 +4,7 @@ name: "stdrangesless"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangesless/"
+description: "std::ranges::less - std::ranges::less"
 ---
 
 std::ranges::less - std::ranges::less
@@ -21,7 +22,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if the first argument is less than the second 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if the first argument is less than the second 
 operator() <i>(public member function)</i> 
 
  
@@ -73,5 +74,5 @@ Unlike std::less, std::ranges::less requires all six comparison operators &lt;, 
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;function object implementing x &lt; y 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function object implementing x &lt; y 
 less <i>(class template)</i> 

@@ -131,8 +131,7 @@ Protected Attributes</code></pre>
 <dd>Most methods assume that the cash flows are stored sorted by date, the redemption(s) being after any cash flow at the same date. In particular, if there&#8217;s one single redemption, it must be the last cash flow,</dd></dl>
 <p> <code>Tests</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>price/yield calculations are cross-checked for consistency.</dd>
 <dt>*</dt>

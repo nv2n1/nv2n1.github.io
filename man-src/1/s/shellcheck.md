@@ -5,6 +5,7 @@ name: "shellcheck"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-shellcheck/"
+description: "shellcheck - Shell script analysis tool"
 ---
 
 shellcheck - Shell script analysis tool 
@@ -23,8 +24,7 @@ shellcheck - Shell script analysis tool
 
  ShellCheck gives shell specific advice. Consider this line:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 (( area = 3.14*r*r ))
 </pre>
 </dd><dt>&bull;
@@ -76,12 +76,10 @@ shellcheck - Shell script analysis tool
 </dd><dt>gcc
 </dt><dd> GCC compatible output. Useful for editors that support compiling and showing syntax errors.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  For example, in Vim, :set makeprg=shellcheck\ -f\ gcc\ % will allow using :make to check the script, and :cnext to jump to the next error.
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;file&gt;:&lt;line&gt;:&lt;column&gt;: &lt;type&gt;: &lt;message&gt;
 </pre></dd></dl>
 </dl>
@@ -90,8 +88,7 @@ shellcheck - Shell script analysis tool
 </dt><dd> Checkstyle compatible XML output. Supported directly or through plugins by many IDEs and build monitoring systems.
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;?xml version='1.0' encoding='UTF-8'?&gt;
 &lt;checkstyle version='4.3'&gt;
   &lt;file name='file'&gt;
@@ -112,8 +109,7 @@ shellcheck - Shell script analysis tool
 </dt><dd> Auto-fixes in unified diff format. Can be piped to git apply or patch -p1 to automatically apply fixes.
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 --- a/test.sh
 +++ b/test.sh
 @@ -2,6 +2,6 @@
@@ -131,8 +127,7 @@ shellcheck - Shell script analysis tool
 </dt><dd> Json is a popular serialization format that is more suitable for web applications. ShellCheck's json is compact and contains only the bare minimum. Tabs are counted as 1 character.
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 {
 comments:
     [{
@@ -159,8 +154,7 @@ comments:
 
  ShellCheck directives can be specified as comments in the shell script. If they appear before the first command, they are considered file-wide. Otherwise, they apply to the immediately following command or block:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # shellcheck key=value key=value
 command-or-structure
 </pre></dd></dl>
@@ -168,8 +162,7 @@ command-or-structure
 
  For example, to suppress SC2035 about using ./*.jpg:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # shellcheck disable=SC2035
 echo &quot;Files: &quot; *.jpg
 </pre></dd></dl>
@@ -177,8 +170,7 @@ echo &quot;Files: &quot; *.jpg
 
  To tell ShellCheck where to look for an otherwise dynamically determined file:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # shellcheck source=./lib.sh
 source &quot;$(find_install_dir)/lib.sh&quot;
 </pre></dd></dl>
@@ -186,8 +178,7 @@ source &quot;$(find_install_dir)/lib.sh&quot;
 
  Here a shell brace group is used to suppress a warning on multiple lines:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # shellcheck disable=SC2016
 {
   echo 'Modifying $PATH'
@@ -217,8 +208,7 @@ source &quot;$(find_install_dir)/lib.sh&quot;
 
  Here is an example .shellcheckrc:
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #Look for 'source' d files relative to the checked script,
 #and also look for absolute paths in / mnt / chroot
 source - path = SCRIPTDIR
@@ -245,8 +235,7 @@ source - path = SCRIPTDIR
 
  The environment variable SHELLCHECK_OPTS can be set with default flags:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 export SHELLCHECK_OPTS='--shell=bash --exclude=SC2016'
 </pre></dd></dl>
  

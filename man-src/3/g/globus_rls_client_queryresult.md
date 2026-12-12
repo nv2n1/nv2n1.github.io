@@ -52,11 +52,9 @@ while (globus_rls_client_lrc_get_lfn(h, "somepfn", &amp;offset, 5, &amp;str2_lis
 <h3>globus_result_t globus_rls_client_free_list (globus_list_t * list)</h3>
 <p> Free result list returned by one of the query functions. <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>list</i> List returned by one of the query functions.</dd></dl>
+<dd> <i>list</i> List returned by one of the query functions.</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GLOBUS_SUCCESS</i> List and contents successfully freed.</dd></dl>
+<dd> <i>GLOBUS_SUCCESS</i> List and contents successfully freed.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for globus rls client from the source code. </p>

@@ -9,18 +9,18 @@ description: "asn1Coding – ASN.1 DER encoder"
 
 <p>asn1Coding &#8211; ASN.1 DER encoder</p>
 <h2>Synopsis</h2>
-<p><code>asn1Coding</code> [<i>,OPTION/</i>] <i>,DEFINITIONS ASSIGNMENTS/</i></p>
+<p><code>asn1Coding</code> [<i>OPTION</i>] <i>DEFINITIONS ASSIGNMENTS</i></p>
 <h2>Description</h2>
 <p>Generates a DER encoding of ASN.1 DEFINITIONS file and ASSIGNMENTS file with value assignments. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-c</code>, <code>&#8211;check</code></dt>
+<dt><code>-c</code>, <code>--check</code></dt>
 <dd>checks the syntax only</dd>
-<dt><code>-o</code>, <code>&#8211;output</code>=<i>,FILE/</i></dt>
+<dt><code>-o</code>, <code>--output</code>=<i>FILE</i></dt>
 <dd>output file</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>display this help and exit</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd>output version information and exit</dd></dl>
 <h2>Author</h2>
 <p>Written by Fabio Fiorina.</p>

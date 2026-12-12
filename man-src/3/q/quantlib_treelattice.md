@@ -35,12 +35,12 @@ description: "QuantLib::TreeLattice – Tree-based lattice-method base class."
  DiscountFactor discount(Size i, Size index) const;
  Size descendant(Size i, Size index, Size branch) const;
  Real probability(Size i, Size index, Size branch) const;</pre>
-<p>&nbsp;<wbr>and may implement the following:&nbsp;<wbr> </p>
+<p>&nbsp;and may implement the following:&nbsp; </p>
 <pre> public:
  void stepback(Size i,
  const Array&amp; values,
  Array&amp; newValues) const;</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Member Function Documentation</h2>
 <h3>void rollback (<code>DiscretizedAsset</code> &amp;, Time to) const [virtual]</h3>
 <p>Roll back an asset until the given time, performing any needed adjustment. </p>
@@ -52,10 +52,10 @@ description: "QuantLib::TreeLattice – Tree-based lattice-method base class."
 <dl COMPACT>
 <dd>In version 0.3.7 and earlier, this method was called rollAlmostBack method and performed pre-adjustment. This is no longer true; when migrating your code, you&#8217;ll have to replace calls such as:</dd></dl>
 <pre> method-&gt;rollAlmostBack(asset,t);</pre>
-<p>&nbsp;<wbr>with the two statements:&nbsp;<wbr> </p>
+<p>&nbsp;with the two statements:&nbsp; </p>
 <pre> method-&gt;partialRollback(asset,t);
  asset-&gt;preAdjustValues();</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Implements <code>Lattice</code>. </p>
 <p> Reimplemented in <code>TsiveriotisFernandesLattice&lt; T &gt;</code>. </p>
 <h2>Author</h2>

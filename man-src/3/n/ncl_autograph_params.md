@@ -4,6 +4,7 @@ name: "ncl_autograph_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_autograph_params/"
+description: "Autograph_params - This document briefly describes all Autograph internal parameters."
 ---
 
 Autograph_params - This document briefly describes all Autograph internal parameters. 
@@ -29,7 +30,7 @@ Autograph_params - This document briefly describes all Autograph internal parame
 </dd><dt>'FRAME.'
 </dt><dd>Simplest form of name: 'FRA.' 
  An integral real number specifying when a frame advance is to be done by the routines EZY, EZXY, EZMY, and EZMXY and having one of three possible values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The value &quot;1.&quot; specifies a frame advance after drawing a graph.
 </dd><dt>&bull;
 </dt><dd>The value &quot;2.&quot; specifies no frame advance at all.
@@ -45,7 +46,7 @@ Autograph_params - This document briefly describes all Autograph internal parame
  Giving 'SET.' a value (individually, rather than as part of a group) has both an immediate effect and a delayed effect. The immediate effect, which occurs in the routine AGSETP, is to return most of the parameters in the groups 'GRID.', 'X.', and 'Y.' to their default values. (Exceptions are 'X/LOGARITHMIC.' and 'Y/LOGARITHMIC.', which may have values making them immune to such resetting.) The delayed effect, which occurs in the routine AGSTUP, depends on the value given to 'SET.'. 
 
  There are eight acceptable values of 'SET.', four of which are just the negatives of the other four. Using a negated value suppresses the drawing of curves by the routines EZY, EZXY, EZMY, and EZMXY. Acceptable absolute values of 'SET.' are as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The value &quot;1.&quot; means that the arguments of the last SET call are not to be used by AGSTUP.
 </dd><dt>&bull;
 </dt><dd>The value &quot;2.&quot; means that, in AGSTUP, 'X/LOGARITHMIC.' and 'Y/LOGARITHMIC.' are to be given values (&quot;0.&quot; or &quot;-1.&quot;) consistent with the ninth argument of the last SET call and that parameters in the group 'GRID.' are to be given values consistent with the first four arguments of the last SET call.
@@ -59,7 +60,7 @@ Autograph_params - This document briefly describes all Autograph internal parame
 </dt><dd>Simplest form of name: 'ROW.' 
 
  An integral real number specifying the assumed dimensioning of X and Y coordinate data arrays used in calls to the routines EZMY and EZMXY. There are four possibilities:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The value &quot;-2.&quot; means that both X and Y arrays are subscripted by curve number and point number, in that order.
 </dd><dt>&bull;
 </dt><dd>The value &quot;-1.&quot; means that Y arrays are subscripted by curve number and point number, in that order, but that X arrays are subscripted by point number only. (The same X-coordinate data is used for all the curves.)
@@ -83,7 +84,7 @@ Autograph_params - This document briefly describes all Autograph internal parame
 </dt><dd>Simplest form of name: 'BAC.' 
 
  An integral real number specifying the type of background to be drawn by AGBACK. There are four acceptable values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The value &quot;1.&quot; specifies a &quot;perimeter&quot; background.
 </dd><dt>&bull;
 </dt><dd>The value &quot;2.&quot; specifies a &quot;grid&quot; background.
@@ -125,7 +126,7 @@ Autograph_params - This document briefly describes all Autograph internal parame
 </dt><dd>Simplest form of name: 'NUL/1.' 
 
  A real number &quot;null 1&quot;, used in the following ways by Autograph:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Certain parameters have by default, or may be given, the value &quot;null 1&quot;, specifying that the routine AGSTUP is to choose values for them. The value chosen for a given parameter is not back-stored in place of the &quot;null 1&quot;; thus, a unique value will be chosen for each graph drawn.
 </dd><dt>&bull;
 </dt><dd>If a curve point specified by the user has X and/or Y coordinates equal to &quot;null 1&quot;, that curve point is ignored. It is not used in computing minimum and maximum values. Curve segments on either side of it are not drawn.</dd></dl></dl><dd>Default value: &quot;1.E36&quot; (an arbitrary value). 
@@ -206,7 +207,7 @@ Autograph_params - This document briefly describes all Autograph internal parame
 </dt><dd>Simplest form of name: 'GRI/SH.' 
 
  A real number specifying the shape of the grid window. The grid window, whatever its shape, is centered in, and made as large as possible in, the area specified by the first four parameters in the group 'GRID.'. The value of 'GRID/SHAPE.' falls in one of four possible ranges, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>A value less than &quot;0.&quot; specifies the negative of the desired ratio of the grid window's width to its height. For example, the value &quot;-2.&quot; specifies a grid window which is twice as wide as it is high.
 </dd><dt>&bull;
 </dt><dd>The value &quot;0.&quot; specifies a grid window of exactly the same shape as the area specified by the first four parameters in the group 'GRID.'. The grid window therefore fills that area completely.
@@ -251,7 +252,7 @@ Autograph_params - This document briefly describes all Autograph internal parame
 </dt><dd>Simplest form of name: 'X/LO.' 
 
  An integral real number having one of the values &quot;-1.&quot;, &quot;0.&quot;, or &quot;+1.&quot;:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The value &quot;0.&quot; specifies that the mapping of user X coordinates onto the horizontal axis of the grid window is to be linear.
 </dd><dt>&bull;
 </dt><dd>The values &quot;-1.&quot; and &quot;+1.&quot; specify that the mapping is to be logarithmic, in which case all user X-coordinate data must be greater than zero.
@@ -261,7 +262,7 @@ Autograph_params - This document briefly describes all Autograph internal parame
 </dt><dd>Simplest form of name: 'X/OR.' 
 
  An integral real number having one of the values &quot;0.&quot; or &quot;1.&quot;:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The value &quot;0.&quot; specifies that the values of user X coordinates mapped to the horizontal axis of the grid window should increase from left to right.
 </dd><dt>&bull;
 </dt><dd>The value &quot;1.&quot; specifies that user X coordinates should decrease from left to right.</dd></dl></dl><dd>Default value: &quot;0.&quot; (increase from left to right).
@@ -269,7 +270,7 @@ Autograph_params - This document briefly describes all Autograph internal parame
 </dt><dd>Simplest form of name: 'X/NI.' 
 
  An integral real number having one of the values &quot;-1.&quot;, &quot;0.&quot;, or &quot;+1.&quot;:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The value &quot;-1.&quot; specifies that user X-coordinate data are to be mapped onto the horizontal axis of the grid window in such a way as to force major-tick positions at the endpoints of the bottom X axis.
 </dd><dt>&bull;
 </dt><dd>The value &quot;+1.&quot; specifies that user X-coordinate data are to be mapped onto the horizontal axis of the grid window in such a way as to force major-tick positions at the endpoints of the top X axis.
@@ -363,7 +364,7 @@ Autograph_params - This document briefly describes all Autograph internal parame
 </dt><dd>Simplest form of name: 's/CO.' 
 
  An integral real number having one of the values &quot;-1.&quot;, &quot;0.&quot;, &quot;1.&quot;, &quot;2.&quot;, &quot;3.&quot;, or &quot;4.&quot; and controlling certain aspects of the drawing of the axis specified by &quot;s&quot;, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The value &quot;-1.&quot; specifies that only the line portion of the axis may be drawn; tick marks and numeric labels are suppressed.
 </dd><dt>&bull;
 </dt><dd>The value &quot;0.&quot; specifies that no portion of the axis may be drawn.
@@ -381,7 +382,7 @@ Autograph_params - This document briefly describes all Autograph internal parame
 </dt><dd>Simplest form of name: 's/LI.' 
 
  An integral real number having one of the values &quot;0.&quot; or &quot;1.&quot;:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The value &quot;0.&quot; specifies that the line portion of the axis specified by &quot;s&quot; may be drawn.
 </dd><dt>&bull;
 </dt><dd>The value &quot;1.&quot; suppresses the line portion of the axis specified by &quot;s&quot;.</dd></dl></dl><dd>Default value: &quot;0.&quot; for all &quot;s&quot; (line portions of all axes may be drawn).
@@ -438,7 +439,7 @@ Autograph_params - This document briefly describes all Autograph internal parame
 </dt><dd>Simplest form of name: 's/MA/TY.' 
 
  A real number specifying where major tick marks are to be placed along the axis specified by &quot;s&quot; (that is to say, at what values in the label coordinate system along that axis). Let &quot;b&quot; represent the value of the parameter '.../BASE.' (described next) and &quot;k&quot; represent an arbitrary integer. Then, there are six acceptable values of '.../TYPE.':
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The value &quot;0.&quot; specifies that no major tick marks are to be drawn on the axis.
 </dd><dt>&bull;
 </dt><dd>The value &quot;1.&quot; specifies major tick marks at values of the form plus or minus b times k.
@@ -481,7 +482,7 @@ Autograph_params - This document briefly describes all Autograph internal parame
  A real number specifying the length of the outward-pointing portion of each major tick mark on the axis specified by &quot;s&quot;. The value must be of the form &quot;e&quot;, &quot;1.+e&quot;, or &quot;-e&quot;, where &quot;e&quot; is greater than or equal to &quot;0.&quot; and less than &quot;1.&quot; and represents a fraction of the smaller dimension of the grid window. 
 
  Note: &quot;Outward&quot; is defined relative to the normal position of the axis &quot;s&quot;, even when that axis has been moved away from its normal position.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>When a value &quot;e&quot; is used, each major tick mark extends outward &quot;e&quot; units from the axis.
 </dd><dt>&bull;
 </dt><dd>When a value &quot;1.+e&quot; is used, each major tick mark extends outward to the farther edge of the grid window and then &quot;e&quot; units beyond that edge. (If the axis is not moved away from its normal position, &quot;1.+e&quot; has the same effect as &quot;e&quot;.)
@@ -493,7 +494,7 @@ Autograph_params - This document briefly describes all Autograph internal parame
  A real number specifying the length of the inward-pointing portion of each tick mark on the axis specified by &quot;s&quot;. The value must be of the form &quot;e&quot;, &quot;1.+e&quot;, or &quot;-e&quot;, where e is greater than or equal to &quot;0.&quot; and less than &quot;1.&quot; and represents a fraction of the smaller dimension of the grid window. 
 
  Note: &quot;Inward&quot; is defined relative to the normal position of the axis &quot;s&quot;, even when that axis has been moved away from its normal position.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>When a value &quot;e&quot; is used, each major tick mark extends inward &quot;e&quot; units from the axis.
 </dd><dt>&bull;
 </dt><dd>When a value &quot;1.+e&quot; is used, each major tick mark extends inward to the farther edge of the grid window and then &quot;e&quot; units beyond that edge. This feature is used to create grid backgrounds.
@@ -509,7 +510,7 @@ Autograph_params - This document briefly describes all Autograph internal parame
 </dt><dd>Simplest form of name: 's/MI/SP.' 
 
  A real number specifying the desired number of minor tick marks to be distributed between each pair of major tick marks on the axis specified by &quot;s&quot;. Acceptable values are as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>A value less than &quot;1.&quot; suppresses minor tick marks completely.
 </dd><dt>&bull;
 </dt><dd>A value greater than or equal to &quot;1.&quot; which is non-null should be integral; it specifies the number of minor tick marks directly.
@@ -582,43 +583,43 @@ Autograph_params - This document briefly describes all Autograph internal parame
  Setting 's/TYPE.' to &quot;2.&quot;: 
 
  This selects &quot;exponential&quot; notation, the exact nature of which depends on the value of 's/MAJOR/TYPE.', as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If 's/MAJOR/TYPE.' has the value &quot;1.&quot; (all major ticks at values of the form plus or minus b times k), each numeric label is written in the form 
-[-]&nbsp;<wbr>[i]&nbsp;<wbr>[.]&nbsp;<wbr>[f]&nbsp;<wbr>x 10 e 
+[-]&nbsp;[i]&nbsp;[.]&nbsp;[f]&nbsp;x 10 e 
  where brackets enclose portions which may be independently present or absent and &quot;e&quot; is a superscript exponent. 
  The parameter 's/EXPO.' specifies the integral value of the exponent &quot;e&quot;. 
  The parameter 's/FRAC.' specifies the length of &quot;f&quot; (the number of characters). If 's/FRAC.' is less than or equal to zero, f is omitted. If 's/FRAC.' is less than zero, the decimal point is omitted. 
  If the label value is exactly zero, the single character &quot;0&quot; is used.
 </dd><dt>&bull;
 </dt><dd>If 's/MAJOR/TYPE.' has the value &quot;2.&quot; (all major ticks at values of the form plus or minus b times 10 to the power k), each numeric label is written in the form 
-[-]&nbsp;<wbr>[i]&nbsp;<wbr>[.]&nbsp;<wbr>[f]&nbsp;<wbr>x 10 e 
+[-]&nbsp;[i]&nbsp;[.]&nbsp;[f]&nbsp;x 10 e 
  where brackets enclose portions which may be independently present or absent and &quot;e&quot; is a superscript exponent. 
  The parameter 's/EXPO.' specifies the integral value of the exponent &quot;e&quot; when &quot;k&quot; equals &quot;0.&quot; The value of &quot;e&quot; is 's/EXPO.' plus &quot;k&quot;. 
  The parameter 's/FRAC.' specifies the length of &quot;f&quot; (the number of characters). If 's/FRAC.' is less than or equal to zero, &quot;f&quot; is omitted. If 's/FRAC.' is less than zero, the decimal point is omitted. 
  If the label value is exactly zero, the single character &quot;0&quot; is used.
 </dd><dt>&bull;
 </dt><dd>If 's/MAJOR/TYPE.' has the value &quot;3.&quot; (all major ticks at values of the form plus or minus b to the power k), each numeric label is written in the form 
-[-]&nbsp;<wbr>[i]&nbsp;<wbr>[.]&nbsp;<wbr>[f]&nbsp;<wbr>e 
+[-]&nbsp;[i]&nbsp;[.]&nbsp;[f]&nbsp;e 
  where brackets enclose portions which may be independently present or absent and &quot;e&quot; is a superscript exponent. 
  The parameter 's/EXPO.' is ignored. The value of &quot;e&quot; is &quot;k&quot;. 
  The parameter 's/FRAC.' specifies the length of &quot;f&quot; (the number of characters). If 's/FRAC.' is less than or equal to zero, &quot;f&quot; is omitted. If 's/FRAC.' is less than zero, the decimal point is omitted. 
  Note that &quot;[i] [.] [f]&quot; expresses the value of &quot;b&quot;.</dd></dl></dl><dd>Setting 's/TYPE.' to &quot;3.&quot;: 
 
  This selects &quot;no-exponent&quot; notation, the exact nature of which depends on the value of 's/MAJOR/TYPE.', as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If 's/MAJOR/TYPE.' has the value &quot;1.&quot; (all major ticks at values of the form plus or minus b times k), each numeric label is written in the form 
-[-]&nbsp;<wbr>[i]&nbsp;<wbr>[.]&nbsp;<wbr>[f] 
+[-]&nbsp;[i]&nbsp;[.]&nbsp;[f] 
  where brackets enclose portions which may be independently present or absent. 
  The parameter 's/EXPO.' is ignored. 
  The parameter 's/FRAC.' specifies the length of &quot;f&quot; (the number of characters). If 's/FRAC.' is less than or equal to zero, &quot;f&quot; is omitted. If 's/FRAC.' is less than zero, the decimal point is omitted. 
  If the label value is exactly zero, the single character &quot;0&quot; is used.
 </dd><dt>&bull;
 </dt><dd>If 's/MAJOR/TYPE.' has the value &quot;2.&quot; (all major ticks at values of the form plus or minus b times 10 to the power k), each numeric label is written in the form 
-[-]&nbsp;<wbr>[i]&nbsp;<wbr>[.]&nbsp;<wbr>[f] 
+[-]&nbsp;[i]&nbsp;[.]&nbsp;[f] 
  where brackets enclose portions which may be independently present or absent. 
  The parameter 's/EXPO.' is ignored. 
  The length of &quot;f&quot; (the number of characters) is specified by the function 
-MAX('s/FRAC.',0)&nbsp;<wbr>- k 
+MAX('s/FRAC.',0)&nbsp;- k 
  if this quantity is greater than zero, and 
 MIN('s/FRAC.',0) 
  otherwise. This may appear somewhat formidable, but it produces a simple, desirable result. Suppose, for example, that 's/FRAC.' = &quot;1.&quot;, &quot;b&quot; = &quot;3.6&quot;, and &quot;k&quot; ranges from &quot;-3&quot; to &quot;+3&quot;; the labels produced are 
@@ -626,13 +627,13 @@ MIN('s/FRAC.',0)
  The parameter 's/FRAC.' may be viewed as specifying the length of &quot;f&quot; when &quot;k&quot; is zero. If the function value is less than or equal to zero, &quot;f&quot; is omitted; if it is less than zero, the decimal point is omitted.
 </dd><dt>&bull;
 </dt><dd>If 's/MAJOR/TYPE.' has the value &quot;3.&quot; (all major ticks at values of the form plus or minus b to the power k), each numeric label is written in the form 
-[-]&nbsp;<wbr>[i]&nbsp;<wbr>[.]&nbsp;<wbr>[f] 
+[-]&nbsp;[i]&nbsp;[.]&nbsp;[f] 
  if &quot;k&quot; is greater than or equal to zero, and in the form 
-[-]&nbsp;<wbr>1/&nbsp;<wbr>[i]&nbsp;<wbr>[.]&nbsp;<wbr>[f] 
+[-]&nbsp;1/&nbsp;[i]&nbsp;[.]&nbsp;[f] 
  if &quot;k&quot; is less than zero. Brackets enclose portions which may be independently present or absent. 
  The parameter 's/EXPO.' is ignored. 
  The length of &quot;f&quot; (the number of characters) is specified by the function 
-'s/FRAC.'&nbsp;<wbr>*&nbsp;<wbr>ABS(k) 
+'s/FRAC.'&nbsp;*&nbsp;ABS(k) 
  if &quot;k&quot; is non-zero, or 
 MIN('s/FRAC.',0) 
  if &quot;k&quot; is zero. Again, this function produces a simple result. Suppose that 's/FRAC.' = &quot;1.&quot;, &quot;b&quot; = &quot;1.1&quot;, and &quot;k&quot; ranges from &quot;-3&quot; to &quot;+3&quot;; the labels produced are 
@@ -741,9 +742,9 @@ MIN('s/FRAC.',0)
  A group of 26 parameters defining the &quot;user&quot; set of dashed-line patterns. Subgroups and the number of parameters in each are as follows:
 </dd><dl COMPACT><dd>'DASH/PATTERNS/1.' (1) 
  'DASH/PATTERNS/2.' (1) 
-&nbsp;<wbr>. 
-&nbsp;<wbr>. 
-&nbsp;<wbr>. 
+&nbsp;. 
+&nbsp;. 
+&nbsp;. 
  'DASH/PATTERNS/26.' (1)</dd></dl><dt>'DASH/PATTERNS/n.'
 </dt><dd>Simplest form of name: 'DAS/PA/n.' 
 
@@ -767,7 +768,7 @@ MIN('s/FRAC.',0)
 </dt><dd>Simplest form of name: 'LAB/CO.' 
 
  An integral real number having the value &quot;0.&quot;, &quot;1.&quot;, or &quot;2.&quot;. Values greater than &quot;2.&quot; are changed to a &quot;2.&quot; by the next AGSTUP call. Values less than &quot;0.&quot; are changed to a &quot;0.&quot; by the next AGSTUP call; negative values have a special use, however (see below).
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The value &quot;0.&quot; disables the drawing of informational labels. They remain defined, however.
 </dd><dt>&bull;
 </dt><dd>The value &quot;1.&quot; enables the drawing of informational labels and specifies that they may not be shrunk in response to overlap problems.
@@ -792,7 +793,7 @@ MIN('s/FRAC.',0)
 </dt><dd>Simplest form of name: 'LAB/BU/CO.' 
 
  This parameter group may be thought of as an array FLLB, dimensioned 10 x n, containing up to n 10-word label definitions. For a second subscript j,
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>FLLB(1,j) is either a real &quot;0.&quot;, saying that no label is defined by this 10-word block, or it is non-zero, in which case it identifies a character string in Autograph's character-string storage area; the character string serves as a name for the label defined by this 10-word block. When FLLB(1,j) is non-zero:
 </dd><dt>&bull;
 </dt><dd>FLLB(2,j) is either a &quot;0.&quot;, to enable drawing of the label, or a &quot;1.&quot;, to disable drawing of the label,
@@ -963,7 +964,7 @@ MIN('s/FRAC.',0)
 </dt><dd>Simplest form of name: 'LIN/BU/CO.' 
 
  This group may be thought of as an array FLLN, dimensioned 6 x n, containing up to n 6-word line definitions. For a second subscript j,
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>FLLN(1,j) is either a real &quot;null 1&quot;, saying that no label line is defined by this 6-word block, or an integral real &quot;line number&quot;, saying that it does define a label line, in which case:
 </dd><dt>&bull;
 </dt><dd>FLLN(2,j) is either &quot;0.&quot;, to enable drawing of the line, or &quot;1.&quot;, to disable drawing of the line.
@@ -1118,7 +1119,7 @@ MIN('s/FRAC.',0)
 </dt><dd>Simplest form of name: 'SEC/LA/b.' 
 
  where the keyword &quot;b&quot; specifies the label box, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If &quot;b&quot; = &quot;LEFT&quot;, label box 1 is specified. It contains all labels having a basepoint on the left edge of the grid window and a leftward-pointing offset vector. These labels are to be moved leftward as required to avoid overlapping any numeric labels on either Y axis.
 </dd><dt>&bull;
 </dt><dd>If &quot;b&quot; = &quot;RIGHT&quot;, label box 2 is specified. It contains all labels having a basepoint on the right edge of the grid window and a rightward-pointing offset vector. These labels are to be moved rightward as required to avoid overlapping any numeric labels on either Y axis.

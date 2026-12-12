@@ -10,7 +10,7 @@ description: "screen – screen manager with VT100/ANSI terminal emulation"
 
 <p> screen &#8211; screen manager with VT100/ANSI terminal emulation </p>
 <h2>SYNOPSIS</h2>
-<p> <code>screen</code> [ <code>&#8211;</code><i>options</i> ] [ <i>cmd</i> [ <i>args</i> ] ]<br/>
+<p> <code>screen</code> [ <code>--</code><i>options</i> ] [ <i>cmd</i> [ <i>args</i> ] ]<br/>
  <code>screen -r</code> [[<i>pid</i><code>.</code>]<i>tty</i>[<code>.</code><i>host</i>]]<br/>
  <code>screen -r</code> <i>sessionowner</i><code>/</code>[[<i>pid</i><code>.</code>]<i>tty</i>[<code>.</code><i>host</i>]] </p>
 <h2>DESCRIPTION</h2>
@@ -20,8 +20,7 @@ description: "screen – screen manager with VT100/ANSI terminal emulation"
 <p> <i>Screen</i> does not understand the prefix C- to mean control, although this notation is used in this manual for readability. Please use the caret notation (^A instead of C-a) as arguments to e.g. the <i>escape</i> command or the <i>-e</i> option. <i>Screen</i> will also print out control characters in caret notation. </p>
 <p> The standard way to create a new window is to type <code>C-a c</code>. This creates a new window running a shell and switches to that window immediately, regardless of the state of the process running in the current window. Similarly, you can create a new window with a custom command in it by first binding the command to a keystroke (in your .screenrc file or at the <code>C-a :</code> command line) and then using it just like the <code>C-a c</code> command. In addition, new windows can be created by running a command like:</p>
 <dl>
-<dt>
-</dt><dd> screen emacs prog.c</dd></dl>
+<dd> screen emacs prog.c</dd></dl>
 <p> from a shell prompt within a previously created window. This will not run another copy of <i>screen</i>, but will instead supply the command name and its arguments to the window manager (specified in the $STY environment variable) who will use it to create the new window. The above example would start the emacs editor (editing prog.c) and switch to its window. &#8211; Note that you cannot transport environment variables from the invoking shell to the application (emacs in this case), because it is forked from the parent screen process, not from the invoking shell. </p>
 <p> If /run/utmp is writable by <i>screen</i>, an appropriate record will be written to this file for each window, and removed when the window is terminated. This is useful for working with talk, script, shutdown, rsend, sccs and other similar programs that use the utmp file to determine who you are. As long as <i>screen</i> is active on your terminal, the terminal&#8217;s own record is removed from the utmp file. See also C-a L. </p>
 <h2>GETTING STARTED</h2>
@@ -51,8 +50,7 @@ description: "screen – screen manager with VT100/ANSI terminal emulation"
 <dd> Attach here and now. In detail this means: If a session is running, then reattach. If necessary detach and logout remotely first. If it was not running create it and notify the user. This is the author&#8217;s favorite.</dd>
 <dt><code>-D -RR</code></dt>
 <dd> Attach here and now. Whatever that means, just do it.</dd>
-<dt>
-</dt><dd> Note: It is always a good idea to check the status of your sessions by means of screen -list.</dd>
+<dd> Note: It is always a good idea to check the status of your sessions by means of screen -list.</dd>
 <dt><code>-e </code><i>xy</i></dt>
 <dd> specifies the command character to be <i>x</i> and the character generating a literal command character to <i>y</i> (when typed after the command character). The default is C-a and `a&#8217;, which can be specified as -e^Aa. When creating a <i>screen</i> session, this option sets the default command character. In a multiuser session all users added will start off with this command character. But when attaching to an already running session, this option changes only the command character of the attaching user. This option is equivalent to either the commands defescape or escape respectively.</dd>
 <dt><code>-f</code>, <code>-fn</code>, and <code>-fa</code></dt>
@@ -64,8 +62,7 @@ description: "screen – screen manager with VT100/ANSI terminal emulation"
 <dt><code>-l</code> and <code>-ln</code></dt>
 <dd> turns login mode on or off (for /run/utmp updating). This can also be defined through the deflogin .screenrc command.</dd>
 <dt><code>-ls</code> [<i>match</i>]</dt>
-<dd>
-</dd><dt><code>-list</code> [<i>match</i>]</dt>
+<dt><code>-list</code> [<i>match</i>]</dt>
 <dd> does not start <i>screen</i>, but prints a list of <i>pid.tty.host</i> strings and creation timestamps identifying your <i>screen</i> sessions. Sessions marked `detached&#8217; can be resumed with screen -r. Those marked `attached&#8217; are running and have a controlling terminal. If the session runs in multiuser mode, it is marked `multi&#8217;. Sessions marked as `unreachable&#8217; either live on a different host or are `dead&#8217;. An unreachable session is considered dead, when its name matches either the name of the local host, or the specified parameter, if any. See the <code>-r</code> flag for a description how to construct matches. Sessions marked as `dead&#8217; should be thoroughly checked and removed. Ask your system administrator if you are not sure. Remove sessions with the <code>-wipe</code> option.</dd>
 <dt><code>-L</code></dt>
 <dd> tells <i>screen</i> to turn on automatic output logging for the windows.</dd>
@@ -95,8 +92,7 @@ description: "screen – screen manager with VT100/ANSI terminal emulation"
 &nbsp;<code>title</code><br/>
 &nbsp;<code>windows</code></p>
 <dt><code>-r</code> [<i>pid.tty.host</i>]</dt>
-<dd>
-</dd><dt><code>-r</code> <i>sessionowner/[</i><i>pid.tty.host</i>]</dt>
+<dt><code>-r</code> <i>sessionowner/[</i><i>pid.tty.host</i>]</dt>
 <dd> resumes a detached <i>screen</i> session. No other options (except combinations with <code>-d</code>/<code>-D</code>) may be specified, though an optional prefix of [<i>pid.</i>]<i>tty.host</i> may be needed to distinguish between multiple detached <i>screen</i> sessions. The second form is used to connect to another user&#8217;s screen session which runs in multiuser mode. This indicates that screen should look for sessions in another user&#8217;s directory. This requires setuid-root.</dd>
 <dt><code>-R</code></dt>
 <dd> resumes screen only when it&#8217;s unambiguous which one to attach, usually when only one <i>screen</i> is detached. Otherwise lists available sessions. <code>-RR</code> attempts to resume the youngest (in terms of creation time) detached <i>screen</i> session it finds. If successful, all other command-line options are ignored. If no detached session exists, starts a new session using the specified options, just as if <code>-R</code> had not been specified. The option is set by default if <i>screen</i> is run as a login-shell (actually screen uses -xRR in that case). For combinations with the <code>-d</code>/<code>-D</code> option see there. <code>Note:</code> Time-based session selection is a Debian addition.</dd>
@@ -165,7 +161,7 @@ description: "screen – screen manager with VT100/ANSI terminal emulation"
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>C-a &#8211;</code></td>
+<td><code>C-a --</code></td>
 <td>(select -)</td>
 <td> Switch to window number 0 &#8211; 9, or to the blank window.
 </td>
@@ -775,137 +771,97 @@ description: "screen – screen manager with VT100/ANSI terminal emulation"
 <p> The following commands are available:</p>
 <dl>
 <dt><code>acladd</code><i> usernames </i>[<i>crypted-pw</i>]</dt>
+<dt><code>addacl</code><i> usernames</i></dt>
+<dl>
 <dd>
-</dd><dt><code>addacl</code><i> usernames</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Enable users to fully access this screen session. <i>Usernames</i> can be one user or a comma separated list of users. This command enables to attach to the <i>screen</i> session and performs the equivalent of `aclchg <i>usernames</i> +rwx &quot;#?&quot;&#8217;. executed. To add a user with restricted access, use the `aclchg&#8217; command below. If an optional second parameter is supplied, it should be a crypted password for the named user(s). `Addacl&#8217; is a synonym to `acladd&#8217;. Multi user mode only.</dd></dl>
 <dt><code>aclchg</code><i> usernames permbits list</i></dt>
+<dt><code>chacl</code><i> usernames permbits list</i></dt>
+<dl>
 <dd>
-</dd><dt><code>chacl</code><i> usernames permbits list</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change permissions for a comma separated list of users. Permission bits are represented as `r&#8217;, `w&#8217; and `x&#8217;. Prefixing `+&#8217; grants the permission, `-&#8216; removes it. The third parameter is a comma separated list of commands and/or windows (specified either by number or title). The special list `#&#8217; refers to all windows, `?&#8217; to all commands. if <i>usernames</i> consists of a single `*&#8217;, all known users are affected. </p>
 <p> A command can be executed when the user has the `x&#8217; bit for it. The user can type input to a window when he has its `w&#8217; bit set and no other user obtains a writelock for this window. Other bits are currently ignored. To withdraw the writelock from another user in window 2: `aclchg <i>username</i> -w+w 2&#8242;. To allow read-only access to the session: `aclchg <i>username</i> -w &quot;#&quot;&#8217;. As soon as a user&#8217;s name is known to <i>screen </i> he can attach to the session and (per default) has full permissions for all command and windows. Execution permission for the acl commands, `at&#8217; and others should also be removed or the user may be able to regain write permission. Rights of the special username <code>nobody</code> cannot be changed (see the su command). `Chacl&#8217; is a synonym to `aclchg&#8217;. Multi user mode only.</dd></dl>
 <dt><code>acldel</code><i> username</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Remove a user from <i>screen</i>&#8216;s access control list. If currently attached, all the user&#8217;s displays are detached from the session. He cannot attach again. Multi user mode only.</dd></dl>
 <dt><code>aclgrp</code><i> username </i>[<i>groupname</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Creates groups of users that share common access rights. The name of the group is the username of the group leader. Each member of the group inherits the permissions that are granted to the group leader. That means, if a user fails an access check, another check is made for the group leader. A user is removed from all groups the special value none is used for <i>groupname</i>. If the second parameter is omitted all groups the user is in are listed.</dd></dl>
 <dt><code>aclumask</code> [[ <i>users</i> ] <i>+bits</i> | [ <i>users</i> ] <i>-bits&#8230;</i> ]</dt>
+<dt><code>umask</code> [[ <i>users</i> ] <i>+bits</i> | [ <i>users</i> ] <i>-bits&#8230;</i> ]</dt>
+<dl>
 <dd>
-</dd><dt><code>umask</code> [[ <i>users</i> ] <i>+bits</i> | [ <i>users</i> ] <i>-bits&#8230;</i> ]</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> This specifies the access other users have to windows that will be created by the caller of the command. <i>Users</i> may be no, one or a comma separated list of known usernames. If no users are specified, a list of all currently known users is assumed. <i>Bits</i> is any combination of access control bits allowed defined with the aclchg command. The special username ? predefines the access that not yet known users will be granted to any window initially. The special username ?? predefines the access that not yet known users are granted to any command. Rights of the special username <code>nobody</code> cannot be changed (see the su command). `Umask&#8217; is a synonym to `aclumask&#8217;.</dd></dl>
 <dt><code>activity</code><i> message</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> When any activity occurs in a background window that is being monitored, <i>screen</i> displays a notification in the message line. The notification message can be re-defined by means of the activity command. Each occurrence of `%&#8217; in <i>message</i> is replaced by the number of the window in which activity has occurred, and each occurrence of `^G&#8217; is replaced by the definition for bell in your termcap (usually an audible bell). The default message is </p>
 <pre>
             'Activity in window %n'
 </pre>
 <p> Note that monitoring is off for all windows by default, but can be altered by use of the monitor command (C-a M).</dd></dl>
 <dt><code>allpartial [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> If set to on, only the current cursor line is refreshed on window change. This affects all windows and is useful for slow terminal lines. The previous setting of full/partial refresh for each window is restored with allpartial off. This is a global flag that immediately takes effect on all windows overriding the partial settings. It does not change the default redraw behavior of newly created windows.</dd></dl>
 <dt><code>altscreen [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> If set to on, &quot;alternate screen&quot; support is enabled in virtual terminals, just like in xterm. Initial setting is `off&#8217;.</dd></dl>
 <dt><code>at </code>[<i>identifier</i>][<code>#</code>|*|%] command <code>[</code><i>args</i><code> &#8230; ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Execute a command at other displays or windows as if it had been entered there. At changes the context (the `current window&#8217; or `current display&#8217; setting) of the command. If the first parameter describes a non-unique context, the command will be executed multiple times. If the first parameter is of the form `<i>identifier</i>*&#8217; then identifier is matched against user names. The command is executed once for each display of the selected user(s). If the first parameter is of the form `<i>identifier</i>%&#8217; identifier is matched against displays. Displays are named after the ttys they attach. The prefix `/dev/&#8217; or `/dev/tty&#8217; may be omitted from the identifier. If <i>identifier</i> has a `#&#8217; or nothing appended it is matched against window numbers and titles. Omitting an identifier in front of the `#&#8217;, `*&#8217; or `%&#8217;-character selects all users, displays or windows because a prefix-match is performed. Note that on the affected display(s) a short message will describe what happened. Permission is checked for initiator of the at command, not for the owners of the affected display(s). Note that the &#8216;#&#8217; character works as a comment introducer when it is preceded by whitespace. This can be escaped by prefixing a &#8216;\&#8217;. Permission is checked for the initiator of the at command, not for the owners of the affected display(s). </p>
 <p> Caveat: When matching against windows, the command is executed at least once per window. Commands that change the internal arrangement of windows (like other) may be called again. In shared windows the command will be repeated for each attached display. Beware, when issuing toggle commands like login! Some commands (e.g. process) require that a display is associated with the target windows. These commands may not work correctly under at looping over windows.</dd></dl>
 <dt><code>attrcolor </code><i>attrib </i>[<i>attribute/color-modifier</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> This command can be used to highlight attributes by changing the color of the text. If the attribute <i>attrib</i> is in use, the specified attribute/color modifier is also applied. If no modifier is given, the current one is deleted. See the STRING ESCAPES chapter for the syntax of the modifier. Screen understands two pseudo-attributes, i stands for high-intensity foreground color and I for high-intensity background color. </p>
 <p> Examples:</p>
 </dd><dl>
-<dt>
-</dt><dd> attrcolor b &quot;R&quot;</dd></dl>
+<dd> attrcolor b &quot;R&quot;</dd></dl>
 <p> Change the color to bright red if bold text is to be printed.</p>
 <dl>
-<dt>
-</dt><dd> attrcolor u &quot;-u b&quot;</dd></dl>
+<dd> attrcolor u &quot;-u b&quot;</dd></dl>
 <p> Use blue text instead of underline.</p>
 <dl>
-<dt>
-</dt><dd> attrcolor b &quot;.I&quot;</dd></dl>
+<dd> attrcolor b &quot;.I&quot;</dd></dl>
 <p> Use bright colors for bold text. Most terminal emulators do this already.</p>
 <dl>
-<dt>
-</dt><dd> attrcolor i &quot;+b&quot;</dd></dl>
+<dd> attrcolor i &quot;+b&quot;</dd></dl>
 <p> Make bright colored text also bold.</dl>
 <dt><code>autodetach [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Sets whether <i>screen</i> will automatically detach upon hangup, which saves all your running programs until they are resumed with a <code>screen -r</code> command. When turned off, a hangup signal will terminate <i>screen</i> and all the processes it contains. Autodetach is on by default.</dd></dl>
 <dt><code>autonuke [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Sets whether a clear screen sequence should nuke all the output that has not been written to the terminal. See also obuflimit.</dd></dl>
 <dt><code>backtick </code><i>id lifespan autorefresh cmd args&#8230;</i></dt>
+<dt><code>backtick </code><i>id</i></dt>
+<dl>
 <dd>
-</dd><dt><code>backtick </code><i>id</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Program the backtick command with the numerical id <i>id</i>. The output of such a command is used for substitution of the %` string escape. The specified <i>lifespan</i> is the number of seconds the output is considered valid. After this time, the command is run again if a corresponding string escape is encountered. The <i>autorefresh</i> parameter triggers an automatic refresh for caption and hardstatus strings after the specified number of seconds. Only the last line of output is used for substitution. </p>
 <p> If both the <i>lifespan</i> and the <i>autorefresh</i> parameters are zero, the backtick program is expected to stay in the background and generate output once in a while. In this case, the command is executed right away and screen stores the last line of output. If a new line gets printed screen will automatically refresh the hardstatus or the captions. </p>
 <p> The second form of the command deletes the backtick command with the numerical id <i>id</i>.</dd></dl>
 <dt><code>bce [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change background-color-erase setting. If bce is set to on, all characters cleared by an erase/insert/scroll/clear operation will be displayed in the current background color. Otherwise the default background color is used.</dd></dl>
 <dt><code>bell_msg </code>[<i>message</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> When a bell character is sent to a background window, <i>screen</i> displays a notification in the message line. The notification message can be re-defined by this command. Each occurrence of `%&#8217; in <i>message</i> is replaced by the number of the window to which a bell has been sent, and each occurrence of `^G&#8217; is replaced by the definition for bell in your termcap (usually an audible bell). The default message is </p>
 <pre>
             'Bell in window %n'
 </pre>
 <p> An empty message can be supplied to the bell_msg command to suppress output of a message line (bell_msg &quot;&quot;). Without parameter, the current message is shown.</dd></dl>
 <dt><code>bind </code>[<i>class</i>]<i>key</i> [<i>command</i> [<i>args</i>]]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Bind a command to a key. By default, most of the commands provided by <i>screen</i> are bound to one or more keys as indicated in the DEFAULT KEY BINDINGS section, e.g. the command to create a new window is bound to C-c and c. The bind command can be used to redefine the key bindings and to define new bindings. The <i>key</i> argument is either a single character, a two-character sequence of the form ^x (meaning C-x), a backslash followed by an octal number (specifying the ASCII code of the character), or a backslash followed by a second character, such as \^ or \. The argument can also be quoted, if you like. If no further argument is given, any previously established binding for this key is removed. The <i>command</i> argument can be any command listed in this section. </p>
 <p> If a command class is specified via the -c option, the key is bound for the specified class. Use the command command to activate a class. Command classes can be used to create multiple command keys or multi-character bindings. </p>
 <p> Some examples: </p>
@@ -933,10 +889,8 @@ description: "screen – screen manager with VT100/ANSI terminal emulation"
 </pre>
 <p> makes C-a &#8211; 0 select window 10, C-a &#8211; 1 window 11, etc.</dd></dl>
 <dt><code>bindkey </code>[<code>-d</code>] [<code>-m</code>] [<code>-a</code>] [[<code>-k</code>|<code>-t</code>]<i>string</i> [<i>cmd-args</i>]]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> This command manages screen&#8217;s input translation tables. Every entry in one of the tables tells screen how to react if a certain sequence of characters is encountered. There are three tables: one that should contain actions programmed by the user, one for the default actions used for terminal emulation and one for screen&#8217;s copy mode to do cursor movement. See section INPUT TRANSLATION for a list of default key bindings. </p>
 <p> If the <code>-d</code> option is given, bindkey modifies the default table, <code>-m</code> changes the copy mode table and with neither option the user table is selected. The argument <i>string</i> is the sequence of characters to which an action is bound. This can either be a fixed string or a termcap keyboard capability name (selectable with the <code>-k</code> option). </p>
 <p> Some keys on a VT100 terminal can send a different string if application mode is turned on (e.g the cursor keys). Such keys have two entries in the translation table. You can select the application mode entry by specifying the <code>-a</code> option. </p>
@@ -964,35 +918,25 @@ description: "screen – screen manager with VT100/ANSI terminal emulation"
 </pre>
 <p> Make the F11 (not F1!) key an alternative screen escape (besides ^A).</dd></dl>
 <dt><code>break </code>[<i>duration</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Send a break signal for <i>duration</i>*0.25 seconds to this window. For non-Posix systems the time interval may be rounded up to full seconds. Most useful if a character device is attached to the window rather than a shell process (See also chapter WINDOW TYPES). The maximum duration of a break signal is limited to 15 seconds.</dd></dl>
 <dt><code>blanker</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Activate the screen blanker. First the screen is cleared. If no blanker program is defined, the cursor is turned off, otherwise, the program is started and it&#8217;s output is written to the screen. The screen blanker is killed with the first keypress, the read key is discarded. </p>
 <p> This command is normally used together with the idle command.</dd></dl>
 <dt><i></i><code>blankerprg</code> [<i>program-args</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Defines a blanker program. Disables the blanker program if an empty argument is given. Shows the currently set blanker program if no arguments are given.</dd></dl>
 <dt><i></i><code>breaktype</code> [<i>tcsendbreak</i>|<i>TIOCSBRK</i>|<i>TCSBRK</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Choose one of the available methods of generating a break signal for terminal devices. This command should affect the current window only. But it still behaves identical to defbreaktype. This will be changed in the future. Calling breaktype with no parameter displays the break method for the current window.</dd></dl>
 <dt><i></i><code>bufferfile</code> [<i>exchange-file</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change the filename used for reading and writing with the paste buffer. If the optional argument to the bufferfile command is omitted, the default setting (/tmp/screen-exchange) is reactivated. The following example will paste the system&#8217;s password file into the <i>screen</i> window (using the paste buffer, where a copy remains): </p>
 <pre>
             C-a : bufferfile /etc/passwd
@@ -1002,90 +946,63 @@ description: "screen – screen manager with VT100/ANSI terminal emulation"
 <p> <code>bumpleft</code> </p>
 <p> Swaps window with previous one on window list.</dd></dl>
 <dt><code>bumpright</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Swaps window with next one on window list.</dd></dl>
 <dt><code>c1 [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change c1 code processing. <code>C1 on</code> tells screen to treat the input characters between 128 and 159 as control functions. Such an 8-bit code is normally the same as ESC followed by the corresponding 7-bit code. The default setting is to process c1 codes and can be changed with the defc1 command. Users with fonts that have usable characters in the c1 positions may want to turn this off.</dd></dl>
 <dt><code>caption [ top | bottom ] always</code>|<code>splitonly</code>[<code>string</code>]</dt>
+<dt><i></i><code>caption string</code> [<i>string</i>]</dt>
+<dl>
 <dd>
-</dd><dt><i></i><code>caption string</code> [<i>string</i>]</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> This command controls the display of the window captions. Normally a caption is only used if more than one window is shown on the display (split screen mode). But if the type is set to <code>always</code> screen shows a caption even if only one window is displayed. The default is <code>splitonly</code>. </p>
 <p> The second form changes the text used for the caption. You can use all escapes from the STRING ESCAPES chapter. Screen uses a default of `%3n %t&#8217;. </p>
 <p> You can mix both forms by providing a string as an additional argument. </p>
 <p> You can have the caption displayed either at the top or bottom of the window. The default is <code>bottom</code>.</dd></dl>
 <dt><code>charset </code><i>set</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change the current character set slot designation and charset mapping. The first four character of <i>set</i> are treated as charset designators while the fifth and sixth character must be in range &#8216;0&#8217; to &#8216;3&#8217; and set the GL/GR charset mapping. On every position a &#8216;.&#8217; may be used to indicate that the corresponding charset/mapping should not be changed (<i>set</i> is padded to six characters internally by appending &#8216;.&#8217; chars). New windows have &quot;BBBB02&quot; as default charset, unless a encoding command is active.<br/>
  The current setting can be viewed with the info command.</dd></dl>
 <dt><i></i><code>chdir</code> [<i>directory</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change the <i>current directory</i> of <i>screen</i> to the specified directory or, if called without an argument, to your home directory (the value of the environment variable $HOME). All windows that are created by means of the screen command from within .screenrc or by means of C-a : screen &#8230; or C-a c use this as their default directory. Without a chdir command, this would be the directory from which <i>screen</i> was invoked. </p>
 <p> Hardcopy and log files are always written to the <i>window&#8217;s</i> default directory, <i>not</i> the current directory of the process running in the window. You can use this command multiple times in your .screenrc to start various windows in different default directories, but the last chdir value will affect all the windows you create interactively.</dd></dl>
 <dt><code>cjkwidth [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Treat ambiguous width characters as full/half width.</dd></dl>
 <dt><code>clear</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Clears the current window and saves its image to the scrollback buffer.</dd></dl>
 <dt><code>collapse</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Reorders window on window list, removing number gaps between them.</dd></dl>
 <dt><i></i><code>colon </code>[<i>prefix</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Allows you to enter .screenrc command lines. Useful for on-the-fly modification of key bindings, specific window creation and changing settings. Note that the set keyword no longer exists! Usually commands affect the current window rather than default settings for future windows. Change defaults with commands starting with &#8216;def&#8230;&#8217;. </p>
 <p> If you consider this as the `Ex command mode&#8217; of <i>screen</i>, you may regard C-a esc (copy mode) as its `Vi command mode&#8217;.</dd></dl>
 <dt><code>command [ -c </code><i>class</i> ]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> This command has the same effect as typing the screen escape character (^A). It is probably only useful for key bindings. If the -c option is given, select the specified command class. See also bind and bindkey.</dd></dl>
 <dt><code>compacthist [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> This tells screen whether to suppress trailing blank lines when scrolling up text into the history buffer.</dd></dl>
 <dt><code>console [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Grabs or un-grabs the machines console output to a window. <i>Note</i>: Only the owner of /dev/console can grab the console output. This command is only available if the machine supports the ioctl TIOCCONS.</dd></dl>
 <dt><code>copy</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Enter copy/scrollback mode. This allows you to copy text from the current window and its history into the paste buffer. In this mode a vi-like `full screen editor&#8217; is active:<br/>
  The editor&#8217;s movement keys are: </p>
 <table>
@@ -1149,7 +1066,7 @@ description: "screen – screen manager with VT100/ANSI terminal emulation"
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>+</code> and <code>&#8211;</code></td>
+<td><code>+</code> and <code>--</code></td>
 <td>positions one line up and down.
 </td>
 </tr>
@@ -1293,42 +1210,30 @@ description: "screen – screen manager with VT100/ANSI terminal emulation"
 <p> Some keys are defined to do mark and replace operations. </p>
 <p> The copy range is specified by setting two marks. The text between these marks will be highlighted. Press:</p>
 </dd><dl>
-<dt>
-</dt><dd> <code>space</code> or <code>enter</code> to set the first or second mark respectively. If <code>mousetrack</code> is set to `on&#8217;, marks can also be set using left mouse click.</dd></dl>
+<dd> <code>space</code> or <code>enter</code> to set the first or second mark respectively. If <code>mousetrack</code> is set to `on&#8217;, marks can also be set using left mouse click.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>Y</code> and <code>y</code> used to mark one whole line or to mark from start of line.</dd>
-<dt>
-</dt><dd> <code>W</code> marks exactly one word.</dd></dl>
+<dd> <code>Y</code> and <code>y</code> used to mark one whole line or to mark from start of line.</dd>
+<dd> <code>W</code> marks exactly one word.</dd></dl>
 <p> Any of these commands can be prefixed with a repeat count number by pressing digits</p>
 <dl>
-<dt>
-</dt><dd> <code>0</code>..<code>9</code> which is taken as a repeat count.</dd></dl>
+<dd> <code>0</code>..<code>9</code> which is taken as a repeat count.</dd></dl>
 <p> Example: C-a C-[ H 10 j 5 Y will copy lines 11 to 15 into the paste buffer. </p>
 <p> The following search keys are defined:</p>
 <dl>
-<dt>
-</dt><dd> <code>/</code> <i>Vi</i>-like search forward.</dd>
-<dt>
-</dt><dd> <code>?</code> <i>Vi</i>-like search backward.</dd>
-<dt>
-</dt><dd> <code>C-a s</code> <i>Emacs</i> style incremental search forward.</dd>
-<dt>
-</dt><dd> <code>C-r</code> <i>Emacs</i> style reverse i-search.</dd>
-<dt>
-</dt><dd> <code>n</code> Find next search pattern.</dd>
-<dt>
-</dt><dd> <code>N</code> Find previous search pattern. </dd>
+<dd> <code>/</code> <i>Vi</i>-like search forward.</dd>
+<dd> <code>?</code> <i>Vi</i>-like search backward.</dd>
+<dd> <code>C-a s</code> <i>Emacs</i> style incremental search forward.</dd>
+<dd> <code>C-r</code> <i>Emacs</i> style reverse i-search.</dd>
+<dd> <code>n</code> Find next search pattern.</dd>
+<dd> <code>N</code> Find previous search pattern. </dd>
 </dl>
 <p> There are however some keys that act differently than in <i>vi</i>. <i>Vi</i> does not allow one to yank rectangular blocks of text, but <i>screen</i> does. Press: <code>c</code> or <code>C</code> to set the left or right margin respectively. If no repeat count is given, both default to the current cursor position. </p>
 <p> Example: Try this on a rather full text screen: </p>
 <dl>
-<dt>
-</dt><dd> C-a [ M 20 l SPACE c 10 l 5 j C SPACE.</dd></dl>
+<dd> C-a [ M 20 l SPACE c 10 l 5 j C SPACE.</dd></dl>
 <p> This moves one to the middle line of the screen, moves in 20 columns left, marks the beginning of the paste buffer, sets the left column, moves 5 columns down, sets the right column, and then marks the end of the paste buffer. Now try: </p>
 <dl>
-<dt>
-</dt><dd> C-a [ M 20 l SPACE 10 l 5 j SPACE</dd></dl>
+<dd> C-a [ M 20 l SPACE 10 l 5 j SPACE</dd></dl>
 <p> and notice the difference in the amount of text copied. </p>
 <p> <code>J</code> joins lines. It toggles between 4 modes: lines separated by a newline character (012), lines glued seamless, lines separated by a single whitespace and comma separated lines. Note that you can prepend the newline character with a carriage return character, by issuing a crlf on. </p>
 <p> <code>v</code> or <code>V</code> is for all the <i>vi </i> users with :set numbers &#8211; it toggles the left margin between column 9 and 1. Press </p>
@@ -1342,190 +1247,128 @@ description: "screen – screen manager with VT100/ANSI terminal emulation"
 <p> <code>@</code> does nothing. Does not even exit copy mode. </p>
 <p> All keys not described here exit copy mode.</dl>
 <dt><i></i><code>copy_reg </code>[<i>key</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> No longer exists, use readreg instead.</dd></dl>
 <dt><code>crlf [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> This affects the copying of text regions with the `C-a [&#8216; command. If it is set to `on&#8217;, lines will be separated by the two character sequence `CR&#8217; &#8211; `LF&#8217;. Otherwise (default) only `LF&#8217; is used. When no parameter is given, the state is toggled.</dd></dl>
 <dt><code>debug [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Turns runtime debugging on or off. If <i>screen</i> has been compiled with option -DDEBUG debugging available and is turned on per default. Note that this command only affects debugging output from the main SCREEN process correctly. Debug output from attacher processes can only be turned off once and forever.</dd></dl>
 <dt><code>defc1 [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>c1</code> command except that the default setting for new windows is changed. Initial setting is `on&#8217;.</dd></dl>
 <dt><code>defautonuke [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>autonuke</code> command except that the default setting for new displays is changed. Initial setting is `off&#8217;. Note that you can use the special `AN&#8217; terminal capability if you want to have a dependency on the terminal type.</dd></dl>
 <dt><code>defbce [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>bce</code> command except that the default setting for new windows is changed. Initial setting is `off&#8217;.</dd></dl>
 <dt><i></i><code>defbreaktype</code> [<i>tcsendbreak</i>|<i>TIOCSBRK</i>|<i>TCSBRK</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Choose one of the available methods of generating a break signal for terminal devices. The preferred methods are <i>tcsendbreak</i> and <i>TIOCSBRK</i>. The third, <i>TCSBRK</i>, blocks the complete <i>screen</i> session for the duration of the break, but it may be the only way to generate long breaks. <i>Tcsendbreak</i> and <i>TIOCSBRK</i> may or may not produce long breaks with spikes (e.g. 4 per second). This is not only system-dependent, this also differs between serial board drivers. Calling defbreaktype with no parameter displays the current setting.</dd></dl>
 <dt><code>defcharset </code>[<i>set</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Like the <code>charset</code> command except that the default setting for new windows is changed. Shows current default if called without argument.</dd></dl>
 <dt><code>defdynamictitle [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Set default behaviour for new windows regarding if screen should change window title when seeing proper escape sequence. See also &quot;TITLES (naming windows)&quot; section.</dd></dl>
 <dt><code>defescape </code><i>xy</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Set the default command characters. This is equivalent to the escape except that it is useful multiuser sessions only. In a multiuser session escape changes the command character of the calling user, where defescape changes the default command characters for users that will be added later.</dd></dl>
 <dt><code>defflow [ on | off | auto [ interrupt ]]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>flow</code> command except that the default setting for new windows is changed. Initial setting is `auto&#8217;. Specifying <code>defflow auto interrupt</code> is the same as the command-line options <code>-fa</code> and <code>-i</code>.</dd></dl>
 <dt><code>defgr [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>gr</code> command except that the default setting for new windows is changed. Initial setting is `off&#8217;.</dd></dl>
 <dt><code>defhstatus </code>[<i>status</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> The hardstatus line that all new windows will get is set to <i>status</i>. This command is useful to make the hardstatus of every window display the window number or title or the like. <i>Status</i> may contain the same directives as in the window messages, but the directive escape character is &#8216;^E&#8217; (octal 005) instead of &#8216;%&#8217;. This was done to make a misinterpretation of program generated hardstatus lines impossible. If the parameter <i>status</i> is omitted, the current default string is displayed. Per default the hardstatus line of new windows is empty.</dd></dl>
 <dt><code>defencoding </code><i>enc</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>encoding</code> command except that the default setting for new windows is changed. Initial setting is the encoding taken from the terminal.</dd></dl>
 <dt><code>deflog [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>log</code> command except that the default setting for new windows is changed. Initial setting is `off&#8217;.</dd></dl>
 <dt><code>deflogin [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>login</code> command except that the default setting for new windows is changed. This is initialized with `on&#8217; as distributed (see config.h.in).</dd></dl>
 <dt><code>defmode </code><i>mode</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> The mode of each newly allocated pseudo-tty is set to <i>mode</i>. <i>Mode</i> is an octal number. When no defmode command is given, mode 0622 is used.</dd></dl>
 <dt><code>defmonitor [ on | off]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>monitor</code> command except that the default setting for new windows is changed. Initial setting is `off&#8217;.</dd></dl>
 <dt><code>defmousetrack [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>mousetrack</code> command except that the default setting for new windows is changed. Initial setting is `off&#8217;.</dd></dl>
 <dt><code>defnonblock [ on | off | </code><i>numsecs</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>nonblock</code> command except that the default setting for displays is changed. Initial setting is `off&#8217;.</dd></dl>
 <dt><code>defobuflimit </code><i>limit</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>obuflimit</code> command except that the default setting for new displays is changed. Initial setting is 256 bytes. Note that you can use the special &#8216;OL&#8217; terminal capability if you want to have a dependency on the terminal type.</dd></dl>
 <dt><code>defscrollback </code><i>num</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>scrollback</code> command except that the default setting for new windows is changed. Initial setting is 100.</dd></dl>
 <dt><code>defshell </code><i>command</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Synonym to the <code>shell</code> .screenrc command. See there.</dd></dl>
 <dt><code>defsilence [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>silence</code> command except that the default setting for new windows is changed. Initial setting is `off&#8217;.</dd></dl>
 <dt><code>defslowpaste </code><i>msec</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>slowpaste</code> command except that the default setting for new windows is changed. Initial setting is 0 milliseconds, meaning `off&#8217;.</dd></dl>
 <dt><code>defutf8 [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>utf8</code> command except that the default setting for new windows is changed. Initial setting is `on&#8217; if screen was started with -U, otherwise `off&#8217;.</dd></dl>
 <dt><code>defwrap [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>wrap</code> command except that the default setting for new windows is changed. Initially line-wrap is on and can be toggled with the wrap command (C-a r) or by means of &quot;C-a : wrap on|off&quot;.</dd></dl>
 <dt><code>defwritelock [ on | off | auto ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Same as the <code>writelock</code> command except that the default setting for new windows is changed. Initially writelocks will off.</dd></dl>
 <dt><code>detach </code>[<code>-h</code>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Detach the <i>screen</i> session (disconnect it from the terminal and put it into the background). This returns you to the shell where you invoked <i>screen</i>. A detached <i>screen</i> can be resumed by invoking <i>screen</i> with the <code>-r</code> option (see also section COMMAND-LINE OPTIONS). The <code>-h</code> option tells screen to immediately close the connection to the terminal (hangup).</dd></dl>
 <dt><code>dinfo</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Show what screen thinks about your terminal. Useful if you want to know why features like color or the alternate charset don&#8217;t work.</dd></dl>
 <dt><code>displays</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Shows a tabular listing of all currently connected user front-ends (displays). This is most useful for multiuser sessions. The following keys can be used in displays list: </p>
 <table>
 <tr VALIGN=top>
@@ -1646,8 +1489,7 @@ description: "screen – screen manager with VT100/ANSI terminal emulation"
 </table>
 <p> The following is an example of what displays could look like:</p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 xterm 80x42 jnweiger@/dev/ttyp4     0(m11)   &amp;rWx
 facit 80x24 mlschroe@/dev/ttyhf nb 11(tcsh)   rwx
@@ -1657,24 +1499,15 @@ xterm 80x42 jnhollma@/dev/ttyp5     0(m11)   &amp;R.x
 </dd></dl>
 <p> The legend is as follows:</p>
 <dl>
-<dt>
-</dt><dd> (A) The terminal type known by screen for this display.</dd>
-<dt>
-</dt><dd> (B) Displays geometry as width x height.</dd>
-<dt>
-</dt><dd> (C) Username who is logged in at the display.</dd>
-<dt>
-</dt><dd> (D) Device name of the display or the attached device</dd>
-<dt>
-</dt><dd> (E) Display is in blocking or nonblocking mode. The available modes are &quot;nb&quot;, &quot;NB&quot;, &quot;Z&lt;&quot;, &quot;Z&gt;&quot;, and &quot;BL&quot;.</dd>
-<dt>
-</dt><dd> (F) Number of the window</dd>
-<dt>
-</dt><dd> (G) Name/title of window</dd>
-<dt>
-</dt><dd> (H) Whether the window is shared</dd>
-<dt>
-</dt><dd> (I) Window permissions. Made up of three characters. </dd>
+<dd> (A) The terminal type known by screen for this display.</dd>
+<dd> (B) Displays geometry as width x height.</dd>
+<dd> (C) Username who is logged in at the display.</dd>
+<dd> (D) Device name of the display or the attached device</dd>
+<dd> (E) Display is in blocking or nonblocking mode. The available modes are &quot;nb&quot;, &quot;NB&quot;, &quot;Z&lt;&quot;, &quot;Z&gt;&quot;, and &quot;BL&quot;.</dd>
+<dd> (F) Number of the window</dd>
+<dd> (G) Name/title of window</dd>
+<dd> (H) Whether the window is shared</dd>
+<dd> (I) Window permissions. Made up of three characters. </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td ALIGN=center COLSPAN=6>Window permissions indicators
@@ -1686,11 +1519,11 @@ xterm 80x42 jnhollma@/dev/ttyp5     0(m11)   &amp;R.x
 <td ALIGN=center>3rd character</td>
 </tr>
 <tr VALIGN=top>
-<td><code>&#8211;</code></td>
+<td><code>--</code></td>
 <td>no read</td>
-<td><code>&#8211;</code></td>
+<td><code>--</code></td>
 <td>no write</td>
-<td><code>&#8211;</code></td>
+<td><code>--</code></td>
 <td>no execute
 </td>
 </tr>
@@ -1728,58 +1561,41 @@ xterm 80x42 jnhollma@/dev/ttyp5     0(m11)   &amp;R.x
 </table>
 </dl>
 <dl>
-<dt>
-</dt><dd> displays needs a region size of at least 10 characters wide and 5 characters high in order to display.</dd></dl>
+<dd> displays needs a region size of at least 10 characters wide and 5 characters high in order to display.</dd></dl>
 <dl>
 <dt><i></i><code>digraph</code> [<i>preset</i>[<i>unicode-value</i>]]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> This command prompts the user for a digraph sequence. The next two characters typed are looked up in a builtin table and the resulting character is inserted in the input stream. For example, if the user enters &#8216;a&quot;&#8217;, an a-umlaut will be inserted. If the first character entered is a 0 (zero), <i>screen</i> will treat the following characters (up to three) as an octal number instead. The optional argument <i>preset</i> is treated as user input, thus one can create an umlaut key. For example the command &quot;bindkey ^K digraph &#8216;&quot;&#8217;&quot; enables the user to generate an a-umlaut by typing CTRL-K a. When a non-zero <i>unicode-value</i> is specified, a new digraph is created with the specified preset. The digraph is unset if a zero value is provided for the <i>unicode-value.</i></dd></dl>
 <dt><code>dumptermcap</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Write the termcap entry for the virtual terminal optimized for the currently active window to the file .termcap in the user&#8217;s $HOME/.screen directory (or wherever <i>screen</i> stores its sockets. See the FILES section below). This termcap entry is identical to the value of the environment variable $TERMCAP that is set up by <i>screen</i> for each window. For terminfo based systems you will need to run a converter like <i>captoinfo</i> and then compile the entry with <i>tic</i>.</dd></dl>
 <dt><code>dynamictitle [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change behaviour for windows regarding if screen should change window title when seeing proper escape sequence. See also &quot;TITLES (naming windows)&quot; section.</dd></dl>
 <dt><code>echo </code>[<code>-n</code>]<i>message</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> The echo command may be used to annoy <i>screen</i> users with a &#8216;message of the day&#8217;. Typically installed in a global /etc/screenrc. The option -n may be used to suppress the line feed. See also sleep. Echo is also useful for online checking of environment variables.</dd></dl>
 <dt><code>encoding </code><i>enc </i>[<i>enc</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Tell <i>screen </i> how to interpret the input/output. The first argument sets the encoding of the current window. Each window can emulate a different encoding. The optional second parameter overwrites the encoding of the connected terminal. It should never be needed as screen uses the locale setting to detect the encoding. There is also a way to select a terminal encoding depending on the terminal type by using the KJ termcap entry. </p>
 <p> Supported encodings are eucJP, SJIS, eucKR, eucCN, Big5, GBK, KOI8-R, KOI8-U, CP1251, UTF-8, ISO8859-2, ISO8859-3, ISO8859-4, ISO8859-5, ISO8859-6, ISO8859-7, ISO8859-8, ISO8859-9, ISO8859-10, ISO8859-15, jis. </p>
 <p> See also defencoding, which changes the default setting of a new window.</dd></dl>
 <dt><code>escape </code><i>xy</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Set the command character to <i>x</i> and the character generating a literal command character (by triggering the meta command) to <i>y</i> (similar to the -e option). Each argument is either a single character, a two-character sequence of the form ^x (meaning C-x), a backslash followed by an octal number (specifying the ASCII code of the character), or a backslash followed by a second character, such as \^ or \. The default is ^Aa.</dd></dl>
 <dt><code>eval</code> <i>command1</i>[<i>command2 &#8230;</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Parses and executes each argument as separate command.</dd></dl>
 <dt><i></i><code>exec</code> [[<i>fdpat</i>]<i>newcommand </i>[<i>args &#8230;</i>]]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Run a unix subprocess (specified by an executable path <i>newcommand</i> and its optional arguments) in the current window. The flow of data between newcommands stdin/stdout/stderr, the process originally started in the window (let us call it &quot;application-process&quot;) and screen itself (window) is controlled by the file descriptor pattern fdpat. This pattern is basically a three character sequence representing stdin, stdout and stderr of newcommand. A dot (.) connects the file descriptor to <i>screen</i>. An exclamation mark (!) causes the file descriptor to be connected to the application-process. A colon (:) combines both. User input will go to newcommand unless newcommand receives the application-process&#8217; output (fdpats first character is `!&#8217; or `:&#8217;) or a pipe symbol (|) is added (as a fourth character) to the end of fdpat. </p>
 <p> Invoking `exec&#8217; without arguments shows name and arguments of the currently running subprocess in this window. Only one subprocess a time can be running in each window. </p>
 <p> When a subprocess is running the `kill&#8217; command will affect it instead of the windows process. </p>
@@ -1789,22 +1605,17 @@ xterm 80x42 jnhollma@/dev/ttyp5     0(m11)   &amp;R.x
 </dd><dl>
 <dl>
 <dt>exec &#8230; /bin/sh</dt>
-<dd>
-</dd><dt>exec /bin/sh</dt>
-<dd>
-</dd><dt>!/bin/sh</dt>
+<dt>exec /bin/sh</dt>
+<dt>!/bin/sh</dt>
 <dd>
 <p> Creates another shell in the same window, while the original shell is still running. Output of both shells is displayed and user input is sent to the new /bin/sh.</p>
 </dd><dt>exec !.. stty 19200</dt>
-<dd>
-</dd><dt>exec ! stty 19200</dt>
-<dd>
-</dd><dt>!!stty 19200</dt>
+<dt>exec ! stty 19200</dt>
+<dt>!!stty 19200</dt>
 <dd>
 <p> Set the speed of the window&#8217;s tty. If your stty command operates on stdout, then add another `!&#8217;.</p>
 </dd><dt>exec !..| less</dt>
-<dd>
-</dd><dt>|less</dt>
+<dt>|less</dt>
 <dd>
 <p> This adds a pager to the window output. The special character `|&#8217; is needed to give the user control over the pager although it gets its input from the window&#8217;s process. This works, because <i>less</i> listens on stderr (a behavior that <i>screen</i> would not expect without the `|&#8217;) when its stdin is not a tty. <i>Less </i> versions newer than 177 fail miserably here; good old <i>pg</i> still works.</p>
 </dd><dt>!:sed -n s/.*Error.*//p</dt>
@@ -1813,22 +1624,16 @@ xterm 80x42 jnhollma@/dev/ttyp5     0(m11)   &amp;R.x
 </dl>
 </dl>
 <dt><code>fit</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change the window size to the size of the current region. This command is needed because screen doesn&#8217;t adapt the window size automatically if the window is displayed more than once.</dd></dl>
 <dt><code>flow [ on | off | auto]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Sets the flow-control mode for this window. Without parameters it cycles the current window&#8217;s flow-control setting from &quot;automatic&quot; to &quot;on&quot; to &quot;off&quot;. See the discussion on FLOW-CONTROL later on in this document for full details and note, that this is subject to change in future releases. Default is set by `defflow&#8217;.</dd></dl>
 <dt><code>focus [ next | prev | up | down | left | right | top | bottom ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Move the input focus to the next region. This is done in a cyclic way so that the top left region is selected after the bottom right one. If no option is given it defaults to `next&#8217;. The next region to be selected is determined by how the regions are layered. Normally, the next region in the same layer would be selected. However, if that next region contains one or more layers, the first region in the highest layer is selected first. If you are at the last region of the current layer, `next&#8217; will move the focus to the next region in the lower layer (if there is a lower layer). `Prev&#8217; cycles in the opposite order. See split for more information about layers. </p>
 <p> The rest of the options (`up&#8217;, `down&#8217;, `left&#8217;, `right&#8217;, `top&#8217;, and `bottom&#8217;) are more indifferent to layers. The option `up&#8217; will move the focus upward to the region that is touching the upper left corner of the current region. `Down&#8217; will move downward to the region that is touching the lower left corner of the current region. The option `left&#8217; will move the focus leftward to the region that is touching the upper left corner of the current region, while `right&#8217; will move rightward to the region that is touching the upper right corner of the current region. Moving left from a left most region or moving right from a right most region will result in no action. </p>
 <p> The option `top&#8217; will move the focus to the very first region in the upper list corner of the screen, and `bottom&#8217; will move to the region in the bottom right corner of the screen. Moving up from a top most region or moving down from a bottom most region will result in no action. </p>
@@ -1843,95 +1648,65 @@ xterm 80x42 jnhollma@/dev/ttyp5     0(m11)   &amp;R.x
 </pre>
 <p> Note that <code>k</code> is traditionally bound to the <i>kill</i> command.</dd></dl>
 <dt><code>focusminsize [ ( </code><i>width</i><code>|max|_ ) ( </code><i>height</i><code>|max|_ ) ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> This forces any currently selected region to be automatically resized at least a certain <i>width</i> and <i>height</i>. All other surrounding regions will be resized in order to accommodate. This constraint follows every time the focus command is used. The resize command can be used to increase either dimension of a region, but never below what is set with focusminsize. The underscore `_&#8217; is a synonym for <code>max</code>. Setting a <i>width</i> and <i>height</i> of `0 0&#8242; (zero zero) will undo any constraints and allow for manual resizing. Without any parameters, the minimum width and height is shown.</dd></dl>
 <dt><code>gr [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Turn GR charset switching on/off. Whenever screen sees an input character with the 8th bit set, it will use the charset stored in the GR slot and print the character with the 8th bit stripped. The default (see also defgr) is not to process GR switching because otherwise the ISO88591 charset would not work.</dd></dl>
 <dt><i></i><code>group</code> [<i>grouptitle</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change or show the group the current window belongs to. Windows can be moved around between different groups by specifying the name of the destination group. Without specifying a group, the title of the current group is displayed.</dd></dl>
 <dt><i></i><code>hardcopy</code> [<i>-h</i>] [<i>file</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Writes out the currently displayed image to the file <i>file</i>, or, if no filename is specified, to <i>hardcopy.n</i> in the default directory, where <i>n</i> is the number of the current window. This either appends or overwrites the file if it exists. See below. If the option <code>-h</code> is specified, dump also the contents of the scrollback buffer.</dd></dl>
 <dt><code>hardcopy_append [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> If set to &quot;on&quot;, <i>screen</i> will append to the &quot;hardcopy.n&quot; files created by the command C-a h, otherwise these files are overwritten each time. Default is `off&#8217;.</dd></dl>
 <dt><code>hardcopydir directory</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Defines a directory where hardcopy files will be placed. If unset, hardcopys are dumped in <i>screen</i>&#8216;s current working directory.</dd></dl>
 <dt><code>hardstatus [ on | off ]</code></dt>
+<dt><code>hardstatus [ always ] firstline | lastline | message | ignore [ string ]</code></dt>
+<dt><code>hardstatus string [ string ]</code></dt>
+<dl>
 <dd>
-</dd><dt><code>hardstatus [ always ] firstline | lastline | message | ignore [ string ]</code></dt>
-<dd>
-</dd><dt><code>hardstatus string [ string ]</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> This command configures the use and emulation of the terminal&#8217;s hardstatus line. The first form toggles whether <i>screen</i> will use the hardware status line to display messages. If the flag is set to `off&#8217;, these messages are overlaid in reverse video mode at the display line. The default setting is `on&#8217;. </p>
 <p> The second form tells <i>screen </i> what to do if the terminal doesn&#8217;t have a hardstatus line (i.e. the termcap/terminfo capabilities &quot;hs&quot;, &quot;ts&quot;, &quot;fs&quot; and &quot;ds&quot; are not set). When firstline/lastline is used, <i>screen </i> will reserve the first/last line of the display for the hardstatus. message uses <i>screen&#8217;s</i> message mechanism and ignore tells <i>screen </i> never to display the hardstatus. If you prepend the word always to the type (e.g., alwayslastline), <i>screen </i> will use the type even if the terminal supports a hardstatus. </p>
 <p> The third form specifies the contents of the hardstatus line. &#8216;%h&#8217; is used as default string, i.e., the stored hardstatus of the current window (settable via ESC]0;&lt;string&gt;^G or ESC_&lt;string&gt;ESC\) is displayed. You can customize this to any string you like including the escapes from the STRING ESCAPES chapter. If you leave out the argument <i>string</i>, the current string is displayed. </p>
 <p> You can mix the second and third form by providing the string as additional argument.</dd></dl>
 <dt><code>height </code>[<code>-w</code>|<code>-d</code>] [<i>lines</i> [<i>cols</i>]]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Set the display height to a specified number of lines. When no argument is given it toggles between 24 and 42 lines display. You can also specify a width if you want to change both values. The <code>-w</code> option tells screen to leave the display size unchanged and just set the window size, <code>-d</code> vice versa.</dd></dl>
 <dt><code>help</code>[<i>class</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Not really a online help, but displays a help <i>screen </i> showing you all the key bindings. The first pages list all the internal commands followed by their current bindings. Subsequent pages will display the custom commands, one command per key. Press space when you&#8217;re done reading each page, or return to exit early. All other characters are ignored. If the -c option is given, display all bound commands for the specified command class. See also DEFAULT KEY BINDINGS section.</dd></dl>
 <dt><code>history</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Usually users work with a shell that allows easy access to previous commands. For example csh has the command !! to repeat the last command executed. <i>Screen</i> allows you to have a primitive way of re-calling the command that started &#8230;: You just type the first letter of that command, then hit `C-a {&#8216; and <i>screen</i> tries to find a previous line that matches with the `prompt character&#8217; to the left of the cursor. This line is pasted into this window&#8217;s input queue. Thus you have a crude command history (made up by the visible window and its scrollback buffer).</dd></dl>
 <dt><code>hstatus </code><i>status</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change the window&#8217;s hardstatus line to the string <i>status</i>.</dd></dl>
 <dt><i></i><code>idle</code> [<i>timeout</i>[<i>cmd-args</i>]]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Sets a command that is run after the specified number of seconds inactivity is reached. This command will normally be the blanker command to create a screen blanker, but it can be any screen command. If no command is specified, only the timeout is set. A timeout of zero (or the special timeout <code>off</code>) disables the timer. If no arguments are given, the current settings are displayed.</dd></dl>
 <dt><code>ignorecase [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Tell screen to ignore the case of characters in searches. Default is `off&#8217;. Without any options, the state of ignorecase is toggled.</dd></dl>
 <dt><code>info</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Uses the message line to display some information about the current window: the cursor position in the form (column,row) starting with (1,1), the terminal width and height plus the size of the scrollback buffer in lines, like in (80,24)+50, the current state of window XON/XOFF flow control is shown like this (See also section FLOW CONTROL): </p>
 <table BORDER>
 <tr VALIGN=top>
@@ -1971,335 +1746,229 @@ xterm 80x42 jnhollma@/dev/ttyp5     0(m11)   &amp;R.x
 <p> If the state machine of the terminal emulator is in a non-default state, the info line is started with a string identifying the current state. </p>
 <p> For system information use the time command.</dd></dl>
 <dt><code>ins_reg</code> [<i>key</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> No longer exists, use paste instead.</dd></dl>
 <dt><code>kill</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Kill current window. </p>
 <p> If there is an `exec&#8217; command running then it is killed. Otherwise the process (shell) running in the window receives a HANGUP condition, the window structure is removed and <i>screen </i> (your display) switches to another window. When the last window is destroyed, <i>screen</i> exits. After a kill <i>screen </i> switches to the previously displayed window. </p>
 <p> Note: <i>Emacs</i> users should keep this command in mind, when killing a line. It is recommended not to use C-a as the <i>screen</i> escape key or to rebind kill to C-a K.</dd></dl>
 <dt><code>lastmsg</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Redisplay the last contents of the message/status line. Useful if you&#8217;re typing when a message appears, because the message goes away when you press a key (unless your terminal has a hardware status line). Refer to the commands msgwait and msgminwait for fine tuning.</dd></dl>
 <dt><code>layout new </code>[<i>title</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Create a new layout. The screen will change to one whole region and be switched to the blank window. From here, you build the regions and the windows they show as you desire. The new layout will be numbered with the smallest available integer, starting with zero. You can optionally give a title to your new layout. Otherwise, it will have a default title of layout. You can always change the title later by using the command <code>layout title</code>.</dd></dl>
 <dt><code>layout remove </code>[<i>n|title</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Remove, or in other words, delete the specified layout. Either the number or the title can be specified. Without either specification, <i>screen</i> will remove the current layout. </p>
 <p> Removing a layout does not affect your set windows or regions.</dd></dl>
 <dt><code>layout next</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Switch to the next layout available</dd></dl>
 <dt><code>layout prev</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Switch to the previous layout available</dd></dl>
 <dt><code>layout select </code>[<i>n|title</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Select the desired layout. Either the number or the title can be specified. Without either specification, <i>screen</i> will prompt and ask which screen is desired. To see which layouts are available, use the <code>layout show</code> command.</dd></dl>
 <dt><code>layout show</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> List on the message line the number(s) and title(s) of the available layout(s). The current layout is flagged.</dd></dl>
 <dt><code>layout title </code>[<i>title</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change or display the title of the current layout. A string given will be used to name the layout. Without any options, the current title and number is displayed on the message line.</dd></dl>
 <dt><code>layout number </code>[<i>n</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change or display the number of the current layout. An integer given will be used to number the layout. Without any options, the current number and title is displayed on the message line.</dd></dl>
 <dt><code>layout attach </code>[<i>title</i>|<code>:last</code>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change or display which layout to reattach back to. The default is <code>:last</code>, which tells <i>screen</i> to reattach back to the last used layout just before detachment. By supplying a title, You can instruct <i>screen</i> to reattach to a particular layout regardless which one was used at the time of detachment. Without any options, the layout to reattach to will be shown in the message line.</dd></dl>
 <dt><code>layout save </code>[<i>n|title</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Remember the current arrangement of regions. When used, <i>screen</i> will remember the arrangement of vertically and horizontally split regions. This arrangement is restored when a <i>screen</i> session is reattached or switched back from a different layout. If the session ends or the <i>screen</i> process dies, the layout arrangements are lost. The <code>layout dump</code> command should help in this siutation. If a number or title is supplied, <i>screen</i> will remember the arrangement of that particular layout. Without any options, <i>screen</i> will remember the current layout. </p>
 <p> Saving your regions can be done automatically by using the <code>layout autosave</code> command.</dd></dl>
 <dt><code>layout autosave [ on | off]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change or display the status of automatcally saving layouts. The default is <code>on</code>, meaning when <i>screen</i> is detached or changed to a different layout, the arrangement of regions and windows will be remembered at the time of change and restored upon return. If autosave is set to <code>off</code>, that arrangement will only be restored to either to the last manual save, using <code>layout save</code>, or to when the layout was first created, to a single region with a single window. Without either an <code>on</code> or <code>off</code>, the current status is displayed on the message line.</dd></dl>
 <dt><code>layout dump </code>[<i>filename</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Write to a file the order of splits made in the current layout. This is useful to recreate the order of your regions used in your current layout. Only the current layout is recorded. While the order of the regions are recorded, the sizes of those regions and which windows correspond to which regions are not. If no filename is specified, the default is <i>layout-dump</i>, saved in the directory that the <i>screen</i> process was started in. If the file already exists, <code>layout dump</code> will append to that file. As an example: </p>
 <pre>
             C-a : layout dump /home/user/.screenrc
 </pre>
 <p> will save or append the layout to the user&#8217;s <i>.screenrc</i> file.</dd></dl>
 <dt><code>license</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Display the disclaimer page. This is done whenever <i>screen</i> is started without options, which should be often enough. See also the <code>startup_message</code> command.</dd></dl>
 <dt><code>lockscreen</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Lock this display. Call a screenlock program (/local/bin/lck or /usr/bin/lock or a builtin if no other is available). Screen does not accept any command keys until this program terminates. Meanwhile processes in the windows may continue, as the windows are in the `detached&#8217; state. The screenlock program may be changed through the environment variable $LOCKPRG (which must be set in the shell from which <i>screen</i> is started) and is executed with the user&#8217;s uid and gid. </p>
 <p> Warning: When you leave other shells unlocked and you have no password set on <i>screen</i>, the lock is void: One could easily re-attach from an unlocked shell. This feature should rather be called `lockterminal&#8217;.</dd></dl>
 <dt><code>log [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Start/stop writing output of the current window to a file screenlog.<i>n</i> in the window&#8217;s default directory, where <i>n</i> is the number of the current window. This filename can be changed with the `logfile&#8217; command. If no parameter is given, the state of logging is toggled. The session log is appended to the previous contents of the file if it already exists. The current contents and the contents of the scrollback history are not included in the session log. Default is `off&#8217;.</dd></dl>
 <dt><code>logfile </code><i>filename</i></dt>
+<dt><code>logfile flush </code><i>secs</i></dt>
+<dl>
 <dd>
-</dd><dt><code>logfile flush </code><i>secs</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Defines the name the log files will get. The default is screenlog.%n. The second form changes the number of seconds <i>screen</i> will wait before flushing the logfile buffer to the file-system. The default value is 10 seconds.</dd></dl>
 <dt><code>login [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Adds or removes the entry in the utmp database file for the current window. This controls if the window is `logged in&#8217;. When no parameter is given, the login state of the window is toggled. Additionally to that toggle, it is convenient having a `log in&#8217; and a `log out&#8217; key. E.g. `bind I login on&#8217; and `bind O login off&#8217; will map these keys to be C-a I and C-a O. The default setting (in config.h.in) should be on for a <i>screen</i> that runs under suid-root. Use the deflogin command to change the default login state for new windows. Both commands are only present when <i>screen</i> has been compiled with utmp support.</dd></dl>
 <dt><code>logtstamp </code>[<code>on</code>|<code>off</code>]</dt>
-<dd>
-</dd><dt><i></i><code>logtstamp after</code> [<i>secs</i>]</dt>
-<dd>
-</dd><dt><code>logtstamp string</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> [<i>string</i>] </dd>
+<dt><i></i><code>logtstamp after</code> [<i>secs</i>]</dt>
+<dt><code>logtstamp string</code></dt>
+<dl>
+<dd> [<i>string</i>] </dd>
 <p> This command controls logfile time-stamp mechanism of <i>screen.</i> If time-stamps are turned on, <i>screen </i> adds a string containing the current time to the logfile after two minutes of inactivity. When output continues and more than another two minutes have passed, a second time-stamp is added to document the restart of the output. You can change this timeout with the second form of the command. The third form is used for customizing the time-stamp string (`&#8211; %n:%t &#8212; time-stamp &#8212; %M/%d/%y %c:%s &#8211;
 &#8217; by default).</dl>
 <dt><code>mapdefault</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Tell <i>screen </i> that the next input character should only be looked up in the default bindkey table. See also bindkey.</dd></dl>
 <dt><code>mapnotnext</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Like mapdefault, but don&#8217;t even look in the default bindkey table.</dd></dl>
 <dt><i>maptimeout</i> [<i>timeout</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Set the inter-character timer for input sequence detection to a timeout of <i>timeout</i> ms. The default timeout is 300ms. Maptimeout with no arguments shows the current setting. See also bindkey.</dd></dl>
 <dt><code>markkeys </code><i>string</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> This is a method of changing the keymap used for copy/history mode. The string is made up of <i>oldchar</i>=<i>newchar</i> pairs which are separated by `:&#8217;. Example: The string B=^B:F=^F will change the keys `C-b&#8217; and `C-f&#8217; to the vi style binding (scroll up/down fill page). This happens to be the default binding for `B&#8217; and `F&#8217;. The command markkeys h=^B:l=^F:$=^E would set the mode for an emacs-style binding. If your terminal sends characters, that cause you to abort copy mode, then this command may help by binding these characters to do nothing. The no-op character is `@&#8217; and is used like this: markkeys @=L=H if you do not want to use the `H&#8217; or `L&#8217; commands any longer. As shown in this example, multiple keys can be assigned to one function in a single statement.</dd></dl>
 <dt><code>maxwin </code><i>num</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Set the maximum window number screen will create. Doesn&#8217;t affect already existing windows. The number can be increased only when there are no existing windows.</dd></dl>
 <dt><code>meta</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Insert the command character (C-a) in the current window&#8217;s input stream.</dd></dl>
 <dt><code>monitor [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Toggles activity monitoring of windows. When monitoring is turned on and an affected window is switched into the background, you will receive the activity notification message in the status line at the first sign of output and the window will also be marked with an `@&#8217; in the window-status display. Monitoring is initially off for all windows.</dd></dl>
 <dt><code>mousetrack [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> This command determines whether <i>screen</i> will watch for mouse clicks. When this command is enabled, regions that have been split in various ways can be selected by pointing to them with a mouse and left-clicking them. Without specifying <code>on</code> or <code>off</code>, the current state is displayed. The default state is determined by the <code>defmousetrack</code> command.</dd></dl>
 <dt><code>msgminwait </code><i>sec</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Defines the time <i>screen </i> delays a new message when one message is currently displayed. The default is 1 second.</dd></dl>
 <dt><code>msgwait </code><i>sec</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Defines the time a message is displayed if <i>screen</i> is not disturbed by other activity. The default is 5 seconds.</dd></dl>
 <dt><code>multiuser [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Switch between singleuser and multiuser mode. Standard <i>screen</i> operation is singleuser. In multiuser mode the commands `acladd&#8217;, `aclchg&#8217;, `aclgrp&#8217; and `acldel&#8217; can be used to enable (and disable) other users accessing this <i>screen</i> session.</dd></dl>
 <dt><code>nethack [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Changes the kind of error messages used by <i>screen</i>. When you are familiar with the game nethack, you may enjoy the nethack-style messages which will often blur the facts a little, but are much funnier to read. Anyway, standard messages often tend to be unclear as well.<br/>
  This option is only available if <i>screen</i> was compiled with the NETHACK flag defined. The default setting is then determined by the presence of the environment variable $NETHACKOPTIONS and the file ~/.nethackrc &#8211; if either one is present, the default is <code>on</code>.</dd></dl>
 <dt><code>next</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Switch to the next window. This command can be used repeatedly to cycle through the list of windows.</dd></dl>
 </dl>
 <p> <code>nonblock [ on | off | numsecs ]</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Tell screen how to deal with user interfaces (displays) that cease to accept output. This can happen if a user presses ^S or a TCP/modem connection gets cut but no hangup is received. If nonblock is <code>off</code> (this is the default) screen waits until the display restarts to accept the output. If nonblock is <code>on</code>, screen waits until the timeout is reached (<code>on</code> is treated as 1s). If the display still doesn&#8217;t receive characters, screen will consider it blocked and stop sending characters to it. If at some time it restarts to accept characters, screen will unblock the display and redisplay the updated window contents.</dd></dl>
 <dl>
 <dt><code>number </code>[[+|-]<i>n</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change the current window&#8217;s number. If the given number <i>n</i> is already used by another window, both windows exchange their numbers. If no argument is specified, the current window number (and title) is shown. Using `+&#8217; or `-&#8216; will change the window&#8217;s number by the relative amount specified.</dd></dl>
 <dt><code>obuflimit </code>[<i>limit</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> If the output buffer contains more bytes than the specified limit, no more data will be read from the windows. The default value is 256. If you have a fast display (like xterm), you can set it to some higher value. If no argument is specified, the current setting is displayed.</dd></dl>
 <dt><code>only</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Kill all regions but the current one.</dd></dl>
 <dt><code>other</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Switch to the window displayed previously. If this window does no longer exist, <i>other</i> has the same effect as <i>next</i>.</dd></dl>
 <dt><code>partial [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Defines whether the display should be refreshed (as with <i>redisplay</i>) after switching to the current window. This command only affects the current window. To immediately affect all windows use the <i>allpartial</i> command. Default is `off&#8217;, of course. This default is fixed, as there is currently no <i>defpartial</i> command.</dd></dl>
 <dt><code>password </code>[<i>crypted_pw</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Present a crypted password in your .screenrc file and <i>screen</i> will ask for it, whenever someone attempts to resume a detached. This is useful if you have privileged programs running under <i>screen</i> and you want to protect your session from reattach attempts by another user masquerading as your uid (i.e. any superuser.) If no crypted password is specified, <i>screen</i> prompts twice for typing a password and places its encryption in the paste buffer. Default is `none&#8217;, this disables password checking.</dd></dl>
 <dt><i></i><code>paste</code> [<i>registers</i> [<i>dest_reg</i>]]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Write the (concatenated) contents of the specified registers to the stdin queue of the current window. The register &#8216;.&#8217; is treated as the paste buffer. If no parameter is given the user is prompted for a single register to paste. The paste buffer can be filled with the <code>copy</code>, <code>history</code> and <code>readbuf</code> commands. Other registers can be filled with the <code>register</code>, <code>readreg</code> and <code>paste</code> commands. If <code>paste</code> is called with a second argument, the contents of the specified registers is pasted into the named destination register rather than the window. If &#8216;.&#8217; is used as the second argument, the displays paste buffer is the destination. Note, that <code>paste</code> uses a wide variety of resources: Whenever a second argument is specified no current window is needed. When the source specification only contains registers (not the paste buffer) then there need not be a current display (terminal attached), as the registers are a global resource. The paste buffer exists once for every user.</dd></dl>
 <dt><code>pastefont [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Tell <i>screen </i> to include font information in the paste buffer. The default is not to do so. This command is especially useful for multi character fonts like kanji.</dd></dl>
 <dt><code>pow_break</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Reopen the window&#8217;s terminal line and send a break condition. See `break&#8217;.</dd></dl>
 <dt><code>pow_detach</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Power detach. Mainly the same as <i>detach</i>, but also sends a HANGUP signal to the parent process of <i>screen</i>. CAUTION: This will result in a logout, when <i>screen</i> was started from your login-shell.</dd></dl>
 <dt><i></i><code>pow_detach_msg</code> [<i>message</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> The <i>message</i> specified here is output whenever a `Power detach&#8217; was performed. It may be used as a replacement for a logout message or to reset baud rate, etc. Without parameter, the current message is shown.</dd></dl>
 <dt><code>prev</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Switch to the window with the next lower number. This command can be used repeatedly to cycle through the list of windows.</dd></dl>
 <dt><i></i><code>printcmd</code> [<i>cmd</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> If <i>cmd</i> is not an empty string, <i>screen </i> will not use the terminal capabilities po/pf if it detects an ansi print sequence <code>ESC [ 5 i</code>, but pipe the output into <i>cmd</i>. This should normally be a command like lpr or &#8216;cat &gt; /tmp/scrprint&#8217;. <code>printcmd</code> without a command displays the current setting. The ansi sequence <code>ESC \</code> ends printing and closes the pipe. </p>
 <p> Warning: Be careful with this command! If other user have write access to your terminal, they will be able to fire off print commands.</dd></dl>
 <dt><code>process</code> [<i>key</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Stuff the contents of the specified register into <i>screen</i>&#8216;s input queue. If no argument is given you are prompted for a register name. The text is parsed as if it had been typed in from the user&#8217;s keyboard. This command can be used to bind multiple actions to a single key.</dd></dl>
 <dt><code>quit</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Kill all windows and terminate <i>screen</i>. Note that on VT100-style terminals the keys C-4 and C-\ are identical. This makes the default bindings dangerous: Be careful not to type C-a C-4 when selecting window no. 4. Use the empty bind command (as in bind &#8216;^\&#8217;) to remove a key binding.</dd></dl>
 <dt><i></i><code>readbuf</code> [<i>encoding</i>] [<i>filename</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Reads the contents of the specified file into the paste buffer. You can tell screen the encoding of the file via the <code>-e</code> option. If no file is specified, the screen-exchange filename is used. See also <code>bufferfile</code> command.</dd></dl>
 <dt><i></i><code>readreg</code> [<i>encoding</i>] [<i>register</i> [<i>filename</i>]]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Does one of two things, dependent on number of arguments: with zero or one arguments it duplicates the paste buffer contents into the register specified or entered at the prompt. With two arguments it reads the contents of the named file into the register, just as <i>readbuf</i> reads the screen-exchange file into the paste buffer. You can tell screen the encoding of the file via the <code>-e</code> option. The following example will paste the system&#8217;s password file into the <i>screen </i> window (using register p, where a copy remains): </p>
 <pre>
             C-a : readreg p /etc/passwd
@@ -2307,46 +1976,33 @@ xterm 80x42 jnhollma@/dev/ttyp5     0(m11)   &amp;R.x
 </pre>
 </dd></dl>
 <dt><code>redisplay</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Redisplay the current window. Needed to get a full redisplay when in partial redraw mode.</dd></dl>
 <dt><code>register</code> <i></i>[<code>-e</code><i>encoding</i>]<i>key-string</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Save the specified <i>string</i> to the register <i>key</i>. The encoding of the string can be specified via the <code>-e</code> option. See also the paste command.</dd></dl>
 <dt><code>remove</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Kill the current region. This is a no-op if there is only one region.</dd></dl>
 <dt><code>removebuf</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Unlinks the screen-exchange file used by the commands <code>writebuf</code> and <code>readbuf</code>.</dd></dl>
 <dt><code>rendition [ bell | monitor | silence | so ] attr [ color ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change the way <i>screen</i> renders the titles of windows that have monitor or bell flags set in caption or hardstatus or windowlist. See the STRING ESCAPES chapter for the syntax of the modifiers. The default for monitor is currently =b (bold, active colors), for bell =ub (underline, bold and active colors), and =u for silence.</dd></dl>
 <dt><code>reset</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Reset the virtual terminal to its power-on values. Useful when strange settings (like scroll regions or graphics character set) are left over from an application.</dd></dl>
 <dt><code>resize</code></dt>
-<dd> [<code>-h</code>|<code>-v</code>|<code>-b</code>|<code>-l</code>|<code>-p</code>] [[<code>+</code>|<code>&#8211;</code>] <i>n</i>[%] |<code>=</code>|<code>max</code>|<code>min</code>|<code>_</code>|<code>0</code>]</dd>
+<dd> [<code>-h</code>|<code>-v</code>|<code>-b</code>|<code>-l</code>|<code>-p</code>] [[<code>+</code>|<code>--</code>] <i>n</i>[%] |<code>=</code>|<code>max</code>|<code>min</code>|<code>_</code>|<code>0</code>]</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Resize the current region. The space will be removed from or added to the surrounding regions depending on the order of the splits. The available options for resizing are `-h'(horizontal), `-v'(vertical), `-b'(both), `-l'(local to layer), and `-p'(perpendicular). Horizontal resizes will add or remove width to a region, vertical will add or remove height, and both will add or remove size from both dimensions. Local and perpendicular are similar to horizontal and vertical, but they take in account of how a region was split. If a region&#8217;s last split was horizontal, a local resize will work like a vertical resize. If a region&#8217;s last split was vertical, a local resize will work like a horizontal resize. Perpendicular resizes work in opposite of local resizes. If no option is specified, local is the default. </p>
 <p> The amount of lines to add or remove can be expressed a couple of different ways. By specifying a number <i>n</i> by itself will resize the region by that absolute amount. You can specify a relative amount by prefixing a plus `+&#8217; or minus `-&#8216; to the amount, such as adding +<i>n</i> lines or removing &#8211;<i>n</i> lines. Resizing can also be expressed as an absolute or relative percentage by postfixing a percent sign `%&#8217;. Using zero `0&#8242; is a synonym for `min&#8217; and using an underscore `_&#8217; is a synonym for `max&#8217;. </p>
 <p> Some examples are:</p>
@@ -2372,10 +2028,8 @@ xterm 80x42 jnhollma@/dev/ttyp5     0(m11)   &amp;R.x
 </dl>
 </dl>
 <dt><code>screen </code>[<i>-opts</i>] [<i>n</i>] [<i>cmd</i> [<i>args</i>]|<code>//group</code>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Establish a new window. The flow-control options (<code>-f</code>, <code>-fn</code> and <code>-fa</code>), title (a.k.a.) option (<code>-t</code>), login options (<code>-l</code> and <code>-ln</code>) , terminal type option (<code>-T</code> &lt;term&gt;), the all-capability-flag (<code>-a</code>) and scrollback option (<code>-h</code> &lt;num&gt;) may be specified with each command. The option (<code>-M</code>) turns monitoring on for this window. The option (<code>-L</code>) turns output logging on for this window. If an optional number <i>n</i> in the range 0..MAXWIN-1 is given, the window number <i>n</i> is assigned to the newly created window (or, if this number is already in-use, the next available number). If a command is specified after screen, this command (with the given arguments) is started in the window; otherwise, a shell is created. If <code>//group</code> is supplied, a container-type window is created in which other windows may be created inside it. </p>
 <p> Thus, if your .screenrc contains the lines </p>
 <pre>
@@ -2386,144 +2040,100 @@ xterm 80x42 jnhollma@/dev/ttyp5     0(m11)   &amp;R.x
 <p> <i>screen</i> creates a shell window (in window #1) and a window with a TELNET connection to the machine foobar (with no flow-control using the title foobar in window #2) and will write a logfile (screenlog.2) of the telnet session. Note, that unlike previous versions of <i>screen</i> no additional default window is created when screen commands are included in your .screenrc file. When the initialization is completed, <i>screen</i> switches to the last window specified in your .screenrc file or, if none, opens a default window #0. </p>
 <p> Screen has built in some functionality of cu and telnet. See also chapter WINDOW TYPES.</dd></dl>
 <dt><code>scrollback </code><i>num</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Set the size of the scrollback buffer for the current windows to <i>num</i> lines. The default scrollback is 100 lines. See also the defscrollback command and use info to view the current setting. To access and use the contents in the scrollback buffer, use the copy command.</dd></dl>
 <dt><code>select </code>[<i>WindowID</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Switch to the window identified by <i>WindowID</i>. This can be a prefix of a window title (alphanumeric window name) or a window number. The parameter is optional and if omitted, you get prompted for an identifier. When a new window is established, the first available number is assigned to this window. Thus, the first window can be activated by select 0. The number of windows is limited at compile-time by the MAXWIN configuration parameter (which defaults to 40). There are two special WindowIDs, &#8211; selects the internal blank window and . selects the current window. The latter is useful if used with screen&#8217;s -X option.</dd></dl>
 <dt><code>sessionname </code>[<i>name</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Rename the current session. Note, that for screen -list the name shows up with the process-id prepended. If the argument name is omitted, the name of this session is displayed. Caution: The $STY environment variables will still reflect the old name in pre-existing shells. This may result in confusion. Use of this command is generally discouraged. Use the -S command-line option if you want to name a new session. The default is constructed from the tty and host names.</dd></dl>
 <dt><i></i><code>setenv</code> [<i>var</i> [<i>string</i>]]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Set the environment variable <i>var</i> to value <i>string</i>. If only <i>var</i> is specified, the user will be prompted to enter a value. If no parameters are specified, the user will be prompted for both variable and value. The environment is inherited by all subsequently forked shells.</dd></dl>
 <dt><code>setsid [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Normally screen uses different sessions and process groups for the windows. If setsid is turned <i>off</i>, this is not done anymore and all windows will be in the same process group as the screen backend process. This also breaks job-control, so be careful. The default is <i>on</i>, of course. This command is probably useful only in rare circumstances.</dd></dl>
 <dt><code>shell </code><i>command</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Set the command to be used to create a new shell. This overrides the value of the environment variable $SHELL. This is useful if you&#8217;d like to run a tty-enhancer which is expecting to execute the program specified in $SHELL. If the command begins with a &#8216;-&#8216; character, the shell will be started as a login-shell. Typical shells do only minimal initialization when not started as a login-shell. E.g. Bash will not read your ~/.bashrc unless it is a login-shell.</dd></dl>
 <dt><code>shelltitle </code><i>title</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Set the title for all shells created during startup or by the C-A C-c command. For details about what a title is, see the discussion entitled TITLES (naming windows).</dd></dl>
 <dt><code>silence [ on | off | sec ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Toggles silence monitoring of windows. When silence is turned on and an affected window is switched into the background, you will receive the silence notification message in the status line after a specified period of inactivity (silence). The default timeout can be changed with the `silencewait&#8217; command or by specifying a number of seconds instead of `on&#8217; or `off&#8217;. Silence is initially off for all windows.</dd></dl>
 <dt><code>silencewait </code><i>sec</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Define the time that all windows monitored for silence should wait before displaying a message. Default 30 seconds. </p>
 <p> <code>sleep </code><i>num</i></p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This command will pause the execution of a .screenrc file for <i>num</i> seconds. Keyboard activity will end the sleep. It may be used to give users a chance to read the messages output by echo.</dd></dl>
 <dl>
 <dt><code>slowpaste </code><i>msec</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Define the speed at which text is inserted into the current window by the paste (&quot;C-a ]&quot;) command. If the slowpaste value is nonzero text is written character by character. <i>screen</i> will make a pause of <i>msec</i> milliseconds after each single character write to allow the application to process its input. Only use slowpaste if your underlying system exposes flow control problems while pasting large amounts of text.</dd></dl>
 <dt><code>sort</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Sort the windows in alphabetical order of the window tiles.</dd></dl>
 <dt><code>source </code><i>file</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Read and execute commands from file <i>file</i>. Source commands may be nested to a maximum recursion level of ten. If file is not an absolute path and screen is already processing a source command, the parent directory of the running source command file is used to search for the new command file before screen&#8217;s current directory. </p>
 <p> Note that termcap/terminfo/termcapinfo commands only work at startup and reattach time, so they must be reached via the default screenrc files to have an effect.</dd></dl>
 <dt><i></i><code>sorendition</code> [<i>attr</i>[<i>color</i>]]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> This command is deprecated. See &quot;rendition so&quot; instead.</dd></dl>
 <dt><code>split</code>[<code>-v</code>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Split the current region into two new ones. All regions on the display are resized to make room for the new region. The blank window is displayed in the new region. The default is to create a horizontal split, putting the new regions on the top and bottom of each other. Using `-v&#8217; will create a vertical split, causing the new regions to appear side by side of each other. Use the remove or the only command to delete regions. Use focus to toggle between regions. </p>
 <p> When a region is split opposite of how it was previously split (that is, vertical then horizontal or horizontal then vertical), a new layer is created. The layer is used to group together the regions that are split the same. Normally, as a user, you should not see nor have to worry about layers, but they will affect how some commands (focus and resize) behave. </p>
 <p> With this current implementation of screen, scrolling data will appear much slower in a vertically split region than one that is not. This should be taken into consideration if you need to use system commands such as <code>cat</code> or <code>tail -f</code>.</dd></dl>
 <dt><code>startup_message [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Select whether you want to see the copyright notice during startup. Default is `on&#8217;, as you probably noticed.</dd></dl>
 </dl>
 <p> <code>status [ top | up | down | bottom ] [ left | right ]</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The status window by default is in bottom-left corner. This command can move status messages to any corner of the screen. <code>top</code> is the same as <code>up</code>, <code>down</code> is the same as <code>bottom</code>.</dd></dl>
 <dl>
 <dt><code>stuff </code>[<i>string</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Stuff the string <i>string</i> in the input buffer of the current window. This is like the paste command but with much less overhead. Without a parameter, screen will prompt for a string to stuff. You cannot paste large buffers with the stuff command. It is most useful for key bindings. See also bindkey.</dd></dl>
 <dt><i></i><code>su </code>[<i>username</i> [<i>password</i> [<i>password2</i>]]]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Substitute the user of a display. The command prompts for all parameters that are omitted. If passwords are specified as parameters, they have to be specified un-crypted. The first password is matched against the systems passwd database, the second password is matched against the <i>screen</i> password as set with the commands acladd or password. Su may be useful for the <i>screen</i> administrator to test multiuser setups. When the identification fails, the user has access to the commands available for user <code>nobody</code>. These are detach, license, version, help and displays.</dd></dl>
 <dt><code>suspend</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Suspend <i>screen</i>. The windows are in the `detached&#8217; state, while <i>screen</i> is suspended. This feature relies on the shell being able to do job control.</dd></dl>
 <dt><code>term </code><i>term</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> In each window&#8217;s environment <i>screen</i> opens, the $TERM variable is set to screen by default. But when no description for screen is installed in the local termcap or terminfo data base, you set $TERM to &#8211; say &#8211; vt100. This won&#8217;t do much harm, as <i>screen</i> is VT100/ANSI compatible. The use of the term command is discouraged for non-default purpose. That is, one may want to specify special $TERM settings (e.g. vt100) for the next screen rlogin othermachine command. Use the command screen -T vt100 rlogin othermachine rather than setting and resetting the default.</dd></dl>
 <dt><code>termcap</code><i> term terminal-tweaks</i>[<i>window-tweaks</i><i>]</i></dt>
+<dt><code>terminfo</code><i> term terminal-tweaks</i>[<i>window-tweaks</i><i>]</i></dt>
+<dt><code>termcapinfo</code><i> term terminal-tweaks</i>[<i>window-tweaks</i><i>]</i></dt>
+<dl>
 <dd>
-</dd><dt><code>terminfo</code><i> term terminal-tweaks</i>[<i>window-tweaks</i><i>]</i></dt>
-<dd>
-</dd><dt><code>termcapinfo</code><i> term terminal-tweaks</i>[<i>window-tweaks</i><i>]</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Use this command to modify your terminal&#8217;s termcap entry without going through all the hassles involved in creating a custom termcap entry. Plus, you can optionally customize the termcap generated for the windows. You have to place these commands in one of the screenrc startup files, as they are meaningless once the terminal emulator is booted. </p>
 <p> If your system uses the terminfo database rather than termcap, <i>screen </i> will understand the `terminfo&#8217; command, which has the same effects as the `termcap&#8217; command. Two separate commands are provided, as there are subtle syntactic differences, e.g. when parameter interpolation (using `%&#8217;) is required. Note that termcap names of the capabilities have to be used with the `terminfo&#8217; command. </p>
 <p> In many cases, where the arguments are valid in both terminfo and termcap syntax, you can use the command `termcapinfo&#8217;, which is just a shorthand for a pair of `termcap&#8217; and `terminfo&#8217; commands with identical arguments. </p>
@@ -2531,12 +2141,10 @@ xterm 80x42 jnhollma@/dev/ttyp5     0(m11)   &amp;R.x
 <p> Each <i>tweak</i> argument contains one or more termcap defines (separated by `:&#8217;s) to be inserted at the start of the appropriate termcap entry, enhancing it or overriding existing values. The first tweak modifies your terminal&#8217;s termcap, and contains definitions that your terminal uses to perform certain functions. Specify a null string to leave this unchanged (e.g. &#8221;). The second (optional) tweak modifies all the window termcaps, and should contain definitions that <i>screen</i> understands (see the VIRTUAL TERMINAL section). </p>
 <p> Some examples:</p>
 </dd><dl>
-<dt>
-</dt><dd> termcap xterm* LP:hs@</dd></dl>
+<dd> termcap xterm* LP:hs@</dd></dl>
 <p> Informs <i>screen</i> that all terminals that begin with `xterm&#8217; have firm auto-margins that allow the last position on the screen to be updated (LP), but they don&#8217;t really have a status line (no &#8216;hs&#8217; &#8211; append `@&#8217; to turn entries off). Note that we assume `LP&#8217; for all terminal names that start with vt, but only if you don&#8217;t specify a termcap command for that terminal.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 termcap vt*  LP
 </pre>
@@ -2544,97 +2152,68 @@ termcap vt*  LP
 <p> termcap vt102|vt220 Z0=\E[?3h:Z1=\E[?3l </p>
 <p> Specifies the firm-margined `LP&#8217; capability for all terminals that begin with `vt&#8217;, and the second line will also add the escape-sequences to switch into (Z0) and back out of (Z1) 132-character-per-line mode if this is a VT102 or VT220. (You must specify Z0 and Z1 in your termcap to use the width-changing commands.)</p>
 <dl>
-<dt>
-</dt><dd> termcap vt100 &quot;&quot; l0=PF1:l1=PF2:l2=PF3:l3=PF4</dd></dl>
+<dd> termcap vt100 &quot;&quot; l0=PF1:l1=PF2:l2=PF3:l3=PF4</dd></dl>
 <p> This leaves your vt100 termcap alone and adds the function key labels to each window&#8217;s termcap entry.</p>
 <dl>
-<dt>
-</dt><dd> termcap h19|z19 am@:im=\E@:ei=\EO dc=\E[P</dd></dl>
+<dd> termcap h19|z19 am@:im=\E@:ei=\EO dc=\E[P</dd></dl>
 <p> Takes a h19 or z19 termcap and turns off auto-margins (am@) and enables the insert mode (im) and end-insert (ei) capabilities (the `@&#8217; in the `im&#8217; string is after the `=&#8217;, so it is part of the string). Having the `im&#8217; and `ei&#8217; definitions put into your terminal&#8217;s termcap will cause <i>screen</i> to automatically advertise the character-insert capability in each window&#8217;s termcap. Each window will also get the delete-character capability (dc) added to its termcap, which <i>screen</i> will translate into a line-update for the terminal (we&#8217;re pretending it doesn&#8217;t support character deletion). </p>
 <p> If you would like to fully specify each window&#8217;s termcap entry, you should instead set the $SCREENCAP variable prior to running <i>screen</i>. See the discussion on the VIRTUAL TERMINAL in this manual, and the <a href="/docs/linux/man/5-termcap/">termcap</a>(5) man page for more information on termcap definitions.</dl>
 <dt><code>time</code></dt>
 <dd> [<i>string</i>]</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Uses the message line to display the time of day, the host name, and the load averages over 1, 5, and 15 minutes (if this is available on your system). For window specific information, use info. </p>
 <p> If a string is specified, it changes the format of the time report like it is described in the STRING ESCAPES chapter. Screen uses a default of &quot;%c:%s %M %d %H%? %l%?&quot;.</dd></dl>
 <dt><code>title </code>[<i>windowtitle</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Set the name of the current window to <i>windowtitle</i>. If no name is specified, <i>screen</i> prompts for one. This command was known as `aka&#8217; in previous releases.</dd></dl>
 <dt><code>unbindall </code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Unbind all the bindings. This can be useful when screen is used solely for its detaching abilities, such as when letting a console application run as a daemon. If, for some reason, it is necessary to bind commands after this, use &#8216;screen -X&#8217;.</dd></dl>
 <dt><code>unsetenv </code><i>var</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Unset an environment variable.</dd></dl>
 <dt><code>utf8 [ on | off [ on | off ]]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Change the encoding used in the current window. If utf8 is enabled, the strings sent to the window will be UTF-8 encoded and vice versa. Omitting the parameter toggles the setting. If a second parameter is given, the display&#8217;s encoding is also changed (this should rather be done with screen&#8217;s -U option). See also defutf8, which changes the default setting of a new window.</dd></dl>
 <dt><code>vbell [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Sets the visual bell setting for this window. Omitting the parameter toggles the setting. If vbell is switched on, but your terminal does not support a visual bell, a `vbell-message&#8217; is displayed in the status line when the bell character (^G) is received. Visual bell support of a terminal is defined by the termcap variable `vb&#8217; (terminfo: &#8216;flash&#8217;). </p>
 <p> Per default, vbell is off, thus the audible bell is used. See also `bell_msg&#8217;.</dd></dl>
 <dt><i></i><code>vbell_msg</code> [<i>message</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Sets the visual bell message. <i>message</i> is printed to the status line if the window receives a bell character (^G), vbell is set to on, but the terminal does not support a visual bell. The default message is Wuff, Wuff!!. Without a parameter, the current message is shown.</dd></dl>
 <dt><code>vbellwait </code><i>sec</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Define a delay in seconds after each display of <i>screen</i>&#8216;s visual bell message. The default is 1 second.</dd></dl>
 <dt><code>verbose [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> If verbose is switched on, the command name is echoed, whenever a window is created (or resurrected from zombie state). Default is off. Without a parameter, the current setting is shown.</dd></dl>
 <dt><code>version</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Print the current version and the compile date in the status line.</dd></dl>
 <dt><code>wall </code><i>message</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Write a message to all displays. The message will appear in the terminal&#8217;s status line.</dd></dl>
 <dt><code>width </code>[<code>-w</code>|<code>-d</code>] [<i>cols</i> [<i>lines</i>]]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Toggle the window width between 80 and 132 columns or set it to <i>cols</i> columns if an argument is specified. This requires a capable terminal and the termcap entries Z0 and Z1. See the termcap command for more information. You can also specify a new height if you want to change both values. The <code>-w</code> option tells screen to leave the display size unchanged and just set the window size, <code>-d</code> vice versa.</dd></dl>
 <dt><code>windowlist [ -b ] [ -m ] [ -g ]</code></dt>
+<dt><i></i><code>windowlist string</code> [<i>string</i>]</dt>
+<dt><i></i><code>windowlist title</code> [<i>title</i>]</dt>
+<dl>
 <dd>
-</dd><dt><i></i><code>windowlist string</code> [<i>string</i>]</dt>
-<dd>
-</dd><dt><i></i><code>windowlist title</code> [<i>title</i>]</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Display all windows in a table for visual window selection. If screen was in a window group, screen will back out of the group and then display the windows in that group. If the <code>-b</code> option is given, screen will switch to the blank window before presenting the list, so that the current window is also selectable. The <code>-m</code> option changes the order of the windows, instead of sorting by window numbers screen uses its internal most-recently-used list. The <code>-g</code> option will show the windows inside any groups in that level and downwards. </p>
 <p> The following keys are used to navigate in windowlist: </p>
 <table>
@@ -2847,62 +2426,43 @@ termcap vt*  LP
 <p> The table format can be changed with the <code>string</code> and <code>title</code> option, the title is displayed as table heading, while the lines are made by using the string setting. The default setting is Num Name%=Flags for the title and %3n %t%=%f for the lines. See the STRING ESCAPES chapter for more codes (e.g. color settings). </p>
 <p> Windowlist needs a region size of at least 10 characters wide and 6 characters high in order to display.</dd></dl>
 <dt><code>windows [ string ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Uses the message line to display a list of all the windows. Each window is listed by number with the name of process that has been started in the window (or its title); the current window is marked with a `*&#8217;; the previous window is marked with a `-&#8216;; all the windows that are logged in are marked with a `$&#8217;; a background window that has received a bell is marked with a `!&#8217;; a background window that is being monitored and has had activity occur is marked with an `@&#8217;; a window which has output logging turned on is marked with `(L)&#8217;; windows occupied by other users are marked with `&amp;&#8217;; windows in the zombie state are marked with `Z&#8217;. If this list is too long to fit on the terminal&#8217;s status line only the portion around the current window is displayed. The optional string parameter follows the STRING ESCAPES format. If string parameter is passed, the output size is unlimited. The default command without any parameter is limited to a size of 1024 bytes.</dd></dl>
 <dt><code>wrap [ on | off ]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Sets the line-wrap setting for the current window. When line-wrap is on, the second consecutive printable character output at the last column of a line will wrap to the start of the following line. As an added feature, backspace (^H) will also wrap through the left margin to the previous line. Default is `on&#8217;. Without any options, the state of wrap is toggled.</dd></dl>
 <dt><code>writebuf </code>[<code>-e</code> <i>encoding</i>] [<i>filename</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Writes the contents of the paste buffer to the specified file, or the public accessible screen-exchange file if no filename is given. This is thought of as a primitive means of communication between <i>screen</i> users on the same host. If an encoding is specified the paste buffer is recoded on the fly to match the encoding. The filename can be set with the <i>bufferfile</i> command and defaults to /tmp/screen-exchange.</dd></dl>
 <dt><code>writelock [ on | off | auto]</code></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> In addition to access control lists, not all users may be able to write to the same window at once. Per default, writelock is in `auto&#8217; mode and grants exclusive input permission to the user who is the first to switch to the particular window. When he leaves the window, other users may obtain the writelock (automatically). The writelock of the current window is disabled by the command writelock off. If the user issues the command writelock on he keeps the exclusive write permission while switching to other windows.</dd></dl>
 <dt><code>xoff</code></dt>
+<dt><code>xon</code></dt>
+<dl>
 <dd>
-</dd><dt><code>xon</code></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Insert a CTRL-s / CTRL-q character to the stdin queue of the current window.</dd></dl>
 <dt><code>zmodem [ off | auto | catch | pass ]</code></dt>
+<dt><i></i><code>zmodem sendcmd</code> [<i>string</i>]</dt>
+<dt><i></i><code>zmodem recvcmd</code> [<i>string</i>]</dt>
+<dl>
 <dd>
-</dd><dt><i></i><code>zmodem sendcmd</code> [<i>string</i>]</dt>
-<dd>
-</dd><dt><i></i><code>zmodem recvcmd</code> [<i>string</i>]</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Define zmodem support for screen. Screen understands two different modes when it detects a zmodem request: pass and catch. If the mode is set to pass, screen will relay all data to the attacher until the end of the transmission is reached. In catch mode screen acts as a zmodem endpoint and starts the corresponding rz/sz commands. If the mode is set to auto, screen will use catch if the window is a tty (e.g. a serial line), otherwise it will use pass. </p>
 <p> You can define the templates screen uses in catch mode via the second and the third form. </p>
 <p> Note also that this is an experimental feature.</dd></dl>
 <dt><code>zombie </code>[<i>keys</i><code>[</code>onerror<code>]</code>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Per default <i>screen </i> windows are removed from the window list as soon as the windows process (e.g. shell) exits. When a string of two keys is specified to the zombie command, `dead&#8217; windows will remain in the list. The <code>kill</code> command may be used to remove such a window. Pressing the first key in the dead window has the same effect. When pressing the second key, <i>screen </i> will attempt to resurrect the window. The process that was initially running in the window will be launched again. Calling <code>zombie</code> without parameters will clear the zombie setting, thus making windows disappear when their process exits. </p>
 <p> As the zombie-setting is manipulated globally for all windows, this command should probably be called <code>defzombie</code>, but it isn&#8217;t. </p>
 <p> Optionally you can put the word onerror after the keys. This will cause screen to monitor exit status of the process running in the window. If it exits normally (&#8216;0&#8217;), the window disappears. Any other exit value causes the window to become a zombie.</dd></dl>
 <dt><code>zombie_timeout</code>[<i>seconds</i>]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Per default <i>screen</i> windows are removed from the window list as soon as the windows process (e.g. shell) exits. If <code>zombie</code> keys are defined (compare with above <code>zombie</code> command), it is possible to also set a timeout when screen tries to automatically reconnect a dead screen window.</dd></dl>
 </dl>
 </dl>
@@ -2911,8 +2471,7 @@ termcap vt*  LP
 <p> <i>Screen</i> displays informational messages and other diagnostics in a <i>message line</i>. While this line is distributed to appear at the bottom of the screen, it can be defined to appear at the top of the screen during compilation. If your terminal has a status line defined in its termcap, <i>screen</i> will use this for displaying its messages, otherwise a line of the current screen will be temporarily overwritten and output will be momentarily interrupted. The message line is automatically removed after a few seconds delay, but it can also be removed early (on terminals without a status line) by beginning to type. </p>
 <p> The message line facility can be used by an application running in the current window by means of the ANSI <i>Privacy message</i> control sequence. For instance, from within the shell, try something like:</p>
 <dl>
-<dt>
-</dt><dd> echo &#8216;&lt;esc&gt;^Hello world from window &#8216;$WINDOW'&lt;esc&gt;\&#8217;</dd></dl>
+<dd> echo &#8216;&lt;esc&gt;^Hello world from window &#8216;$WINDOW'&lt;esc&gt;\&#8217;</dd></dl>
 <p> where &#8216;&lt;esc&gt;&#8217; is an <i>escape</i>, &#8216;^&#8217; is a literal up-arrow, and &#8216;\&#8217; turns into a single backslash. </p>
 <h2>WINDOW TYPES</h2>
 <p> Screen provides three different window types. New windows are created with <i>screen</i>&#8216;s <code>screen</code> command (see also the entry in chapter CUSTOMIZATION). The first parameter to the <code>screen</code> command defines which type of window is created. The different window types are all special cases of the normal type. They have been added in order to allow <i>screen </i> to be used efficiently as a console multiplexer with 100 or more windows. </p>
@@ -3145,13 +2704,13 @@ set prompt = '^[[0000m^[k^[\% '
 <dd> Horizontal Tab Set</dd>
 <dt><code>ESC Z</code></dt>
 <dd> Send VT100 Identification String</dd>
-<dt><code>ESC 7</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(V)</dt>
+<dt><code>ESC 7</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(V)</dt>
 <dd> Save Cursor and Attributes</dd>
-<dt><code>ESC 8</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(V)</dt>
+<dt><code>ESC 8</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(V)</dt>
 <dd> Restore Cursor and Attributes</dd>
-<dt><code>ESC [s</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC [s</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Save Cursor and Attributes</dd>
-<dt><code>ESC [u</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC [u</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Restore Cursor and Attributes</dd>
 <dt><code>ESC c</code></dt>
 <dd> Reset to Initial State</dd>
@@ -3166,49 +2725,49 @@ set prompt = '^[[0000m^[k^[\% '
 <dt>Pn = <code>7</code></dt>
 <dd> Visible</dd></dl>
 </dl>
-<dt><code>ESC =</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(V)</dt>
+<dt><code>ESC =</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(V)</dt>
 <dd> Application Keypad Mode</dd>
-<dt><code>ESC &gt;</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(V)</dt>
+<dt><code>ESC &gt;</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(V)</dt>
 <dd> Numeric Keypad Mode</dd>
-<dt><code>ESC # 8</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(V)</dt>
+<dt><code>ESC # 8</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(V)</dt>
 <dd> Fill Screen with E&#8217;s</dd>
-<dt><code>ESC \</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC \</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> String Terminator</dd>
-<dt><code>ESC ^</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC ^</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Privacy Message String (Message Line)</dd>
 <dt><code>ESC !</code></dt>
 <dd> Global Message String (Message Line)</dd>
 <dt><code>ESC k</code></dt>
 <dd> A.k.a. Definition String</dd>
-<dt><code>ESC P</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC P</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Device Control String.<br/>
  Outputs a string directly to the host terminal without interpretation.</dd>
-<dt><code>ESC _</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC _</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Application Program Command (Hardstatus)</dd>
 <dt><code>ESC ] 0 ; string ^G</code>(A)</dt>
 <dd> Operating System Command (Hardstatus, xterm title hack)</dd>
-<dt><code>ESC ] 83 ; cmd ^G</code><tt>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC ] 83 ; cmd ^G</code><tt>&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Execute screen command. This only works if multi-user support is<br/>
  compiled into screen. The pseudo-user :window: is used to check the access control list. Use addacl :window: -rwx #? to create a user with no rights and allow only the needed commands.</dd>
-<dt><code>Control-N</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>Control-N</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Lock Shift G1 (SO)</dd>
-<dt><code>Control-O</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>Control-O</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Lock Shift G0 (SI)</dd>
-<dt><code>ESC n</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC n</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Lock Shift G2</dd>
-<dt><code>ESC o</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC o</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Lock Shift G3</dd>
-<dt><code>ESC N</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC N</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Single Shift G2</dd>
-<dt><code>ESC O</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC O</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Single Shift G3</dd>
-<dt><code>ESC ( </code>Pcs<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC ( </code>Pcs<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Designate character set as G0</dd>
-<dt><code>ESC ) </code>Pcs<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC ) </code>Pcs<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Designate character set as G1</dd>
-<dt><code>ESC * </code>Pcs<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC * </code>Pcs<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Designate character set as G2</dd>
-<dt><code>ESC + </code>Pcs<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC + </code>Pcs<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Designate character set as G3</dd>
 <dt><code>ESC [ </code>Pn<code> ; </code>Pn<code> H</code></dt>
 <dd> Direct Cursor Addressing</dd>
@@ -3264,9 +2823,9 @@ set prompt = '^[[0000m^[k^[\% '
 <dd> Default Rendition</dd>
 <dt>Ps = <code>1</code></dt>
 <dd> Bold</dd>
-<dt>Ps = <code>2</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>2</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Faint</dd>
-<dt>Ps = <code>3</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>3</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> <i>Standout</i> Mode (ANSI: Italicized)</dd>
 <dt>Ps = <code>4</code></dt>
 <dd> Underlined</dd>
@@ -3274,39 +2833,38 @@ set prompt = '^[[0000m^[k^[\% '
 <dd> Blinking</dd>
 <dt>Ps = <code>7</code></dt>
 <dd> Negative Image</dd>
-<dt>Ps = <code>22</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>22</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Normal Intensity</dd>
-<dt>Ps = <code>23</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>23</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> <i>Standout</i> Mode off (ANSI: Italicized off)</dd>
-<dt>Ps = <code>24</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>24</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Not Underlined</dd>
-<dt>Ps = <code>25</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>25</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Not Blinking</dd>
-<dt>Ps = <code>27</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>27</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Positive Image</dd>
-<dt>Ps = <code>30</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>30</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Foreground Black</dd>
-<dt>Ps = <code>31</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>31</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Foreground Red</dd>
-<dt>Ps = <code>32</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>32</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Foreground Green</dd>
-<dt>Ps = <code>33</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>33</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Foreground Yellow</dd>
-<dt>Ps = <code>34</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>34</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Foreground Blue</dd>
-<dt>Ps = <code>35</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>35</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Foreground Magenta</dd>
-<dt>Ps = <code>36</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>36</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Foreground Cyan</dd>
-<dt>Ps = <code>37</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>37</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Foreground White</dd>
-<dt>Ps = <code>39</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>39</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Foreground Default</dd>
-<dt>Ps = <code>40</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>40</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Background Black</dd>
 <dt>Ps = <code>&#8230;</code></dt>
-<dd>
-</dd><dt>Ps = <code>49</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>49</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Background Default
 </dd></dl>
 </dl>
@@ -3319,19 +2877,19 @@ set prompt = '^[[0000m^[k^[\% '
 <dt>Pn = <code>3</code></dt>
 <dd> Clear All Tabs</dd></dl>
 </dl>
-<dt><code>ESC [ </code>Pn<code> ; </code>Pn<code> r</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(V)</dt>
+<dt><code>ESC [ </code>Pn<code> ; </code>Pn<code> r</code><tt>&nbsp;&nbsp;&nbsp;</tt>(V)</dt>
 <dd> Set Scrolling Region</dd>
-<dt><code>ESC [ </code>Pn<code> I</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC [ </code>Pn<code> I</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Horizontal Tab</dd>
-<dt><code>ESC [ </code>Pn<code> Z</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC [ </code>Pn<code> Z</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Backward Tab</dd>
-<dt><code>ESC [ </code>Pn<code> L</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC [ </code>Pn<code> L</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Insert Line</dd>
-<dt><code>ESC [ </code>Pn<code> M</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC [ </code>Pn<code> M</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Delete Line</dd>
-<dt><code>ESC [ </code>Pn<code> @</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC [ </code>Pn<code> @</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Insert Character</dd>
-<dt><code>ESC [ </code>Pn<code> P</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC [ </code>Pn<code> P</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Delete Character</dd>
 <dt><code>ESC [ </code>Pn<code> S</code></dt>
 <dd> Scroll Scrolling Region Up</dd>
@@ -3345,38 +2903,38 @@ set prompt = '^[[0000m^[k^[\% '
 <dd> Reset Mode</dd>
 <dl>
 <dl>
-<dt>Ps = <code>4</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>4</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Insert Mode</dd>
-<dt>Ps = <code>20</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt>Ps = <code>20</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> <i>Automatic Linefeed</i> Mode</dd>
 <dt>Ps = <code>34</code></dt>
 <dd> Normal Cursor Visibility</dd>
-<dt>Ps = <code>?1</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(V)</dt>
+<dt>Ps = <code>?1</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(V)</dt>
 <dd> Application Cursor Keys</dd>
-<dt>Ps = <code>?3</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(V)</dt>
+<dt>Ps = <code>?3</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(V)</dt>
 <dd> Change Terminal Width to 132 columns</dd>
-<dt>Ps = <code>?5</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(V)</dt>
+<dt>Ps = <code>?5</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(V)</dt>
 <dd> Reverse Video</dd>
-<dt>Ps = <code>?6</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(V)</dt>
+<dt>Ps = <code>?6</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(V)</dt>
 <dd> <i>Origin</i> Mode</dd>
-<dt>Ps = <code>?7</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(V)</dt>
+<dt>Ps = <code>?7</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(V)</dt>
 <dd> <i>Wrap</i> Mode</dd>
 <dt>Ps = <code>?9</code></dt>
 <dd> X10 mouse tracking</dd>
-<dt>Ps = <code>?25</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(V)</dt>
+<dt>Ps = <code>?25</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(V)</dt>
 <dd> Visible Cursor</dd>
 <dt>Ps = <code>?47</code></dt>
 <dd> Alternate Screen (old xterm code)</dd>
-<dt>Ps = <code>?1000</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(V)</dt>
+<dt>Ps = <code>?1000</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(V)</dt>
 <dd> VT200 mouse tracking</dd>
 <dt>Ps = <code>?1047</code></dt>
 <dd> Alternate Screen (new xterm code)</dd>
 <dt>Ps = <code>?1049</code></dt>
 <dd> Alternate Screen (new xterm code)</dd></dl>
 </dl>
-<dt><code>ESC [ 5 i</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC [ 5 i</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Start relay to printer (ANSI Media Copy)</dd>
-<dt><code>ESC [ 4 i</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>(A)</dt>
+<dt><code>ESC [ 4 i</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(A)</dt>
 <dd> Stop relay to printer (ANSI Media Copy)</dd>
 <dt><code>ESC [ 8 ; </code>Ph<code> ; </code>Pw<code> t</code></dt>
 <dd> Resize the window to `Ph&#8217; lines and `Pw&#8217; columns (SunView special)</dd>
@@ -3692,56 +3250,56 @@ set prompt = '^[[0000m^[k^[\% '
 <h2>SPECIAL TERMINAL CAPABILITIES</h2>
 <p> The following table describes all terminal capabilities that are recognized by <i>screen</i> and are not in the <a href="/docs/linux/man/5-termcap/">termcap</a>(5) manual. You can place these capabilities in your termcap entries (in `/etc/termcap&#8217;) or use them with the commands `termcap&#8217;, `terminfo&#8217; and `termcapinfo&#8217; in your screenrc files. It is often not possible to place these capabilities in the terminfo database. </p>
 <dl>
-<dt><code>LP</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(bool)</i></dt>
+<dt><code>LP</code><i><tt>&nbsp;&nbsp;</tt>(bool)</i></dt>
 <dd> Terminal has VT100 style margins (`magic margins&#8217;). Note that<br/>
  this capability is obsolete because <i>screen</i> uses the standard &#8216;xn&#8217; instead.</dd>
-<dt><code>Z0</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(str)</i></dt>
+<dt><code>Z0</code><i><tt>&nbsp;&nbsp;</tt>(str)</i></dt>
 <dd> Change width to 132 columns.</dd>
-<dt><code>Z1</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(str)</i></dt>
+<dt><code>Z1</code><i><tt>&nbsp;&nbsp;</tt>(str)</i></dt>
 <dd> Change width to 80 columns.</dd>
-<dt><code>WS</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(str)</i></dt>
+<dt><code>WS</code><i><tt>&nbsp;&nbsp;</tt>(str)</i></dt>
 <dd> Resize display. This capability has the desired width and height as<br/>
  arguments. <i>SunView(tm)</i> example: &#8216;\E[8;%d;%dt&#8217;.</dd>
-<dt><code>NF</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(bool)</i></dt>
+<dt><code>NF</code><i><tt>&nbsp;&nbsp;</tt>(bool)</i></dt>
 <dd> Terminal doesn&#8217;t need flow control. Send ^S and ^Q direct to<br/>
  the application. Same as &#8216;flow off&#8217;. The opposite of this capability is &#8216;nx&#8217;.</dd>
-<dt><code>G0</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(bool)</i></dt>
+<dt><code>G0</code><i><tt>&nbsp;&nbsp;</tt>(bool)</i></dt>
 <dd> Terminal can deal with ISO 2022 font selection sequences.</dd>
-<dt><code>S0</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(str)</i></dt>
+<dt><code>S0</code><i><tt>&nbsp;&nbsp;</tt>(str)</i></dt>
 <dd> Switch charset &#8216;G0&#8217; to the specified charset. Default<br/>
  is &#8216;\E(%.&#8217;.</dd>
-<dt><code>E0</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(str)</i></dt>
+<dt><code>E0</code><i><tt>&nbsp;&nbsp;</tt>(str)</i></dt>
 <dd> Switch charset &#8216;G0&#8217; back to standard charset. Default<br/>
  is &#8216;\E(B&#8217;.</dd>
-<dt><code>C0</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(str)</i></dt>
+<dt><code>C0</code><i><tt>&nbsp;&nbsp;</tt>(str)</i></dt>
 <dd> Use the string as a conversion table for font &#8216;0&#8217;. See<br/>
  the &#8216;ac&#8217; capability for more details.</dd>
-<dt><code>CS</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(str)</i></dt>
+<dt><code>CS</code><i><tt>&nbsp;&nbsp;</tt>(str)</i></dt>
 <dd> Switch cursor-keys to application mode.</dd>
-<dt><code>CE</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(str)</i></dt>
+<dt><code>CE</code><i><tt>&nbsp;&nbsp;</tt>(str)</i></dt>
 <dd> Switch cursor-keys back to normal mode.</dd>
-<dt><code>AN</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(bool)</i></dt>
+<dt><code>AN</code><i><tt>&nbsp;&nbsp;</tt>(bool)</i></dt>
 <dd> Turn on autonuke. See the &#8216;autonuke&#8217; command for more details.</dd>
-<dt><code>OL</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(num)</i></dt>
+<dt><code>OL</code><i><tt>&nbsp;&nbsp;</tt>(num)</i></dt>
 <dd> Set the output buffer limit. See the &#8216;obuflimit&#8217; command for more details.</dd>
-<dt><code>KJ</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(str)</i></dt>
+<dt><code>KJ</code><i><tt>&nbsp;&nbsp;</tt>(str)</i></dt>
 <dd> Set the encoding of the terminal. See the &#8216;encoding&#8217; command for<br/>
  valid encodings.</dd>
-<dt><code>AF</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(str)</i></dt>
+<dt><code>AF</code><i><tt>&nbsp;&nbsp;</tt>(str)</i></dt>
 <dd> Change character foreground color in an ANSI conform way. This<br/>
  capability will almost always be set to &#8216;\E[3%dm&#8217; (&#8216;\E[3%p1%dm&#8217; on terminfo machines).</dd>
-<dt><code>AB</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(str)</i></dt>
+<dt><code>AB</code><i><tt>&nbsp;&nbsp;</tt>(str)</i></dt>
 <dd> Same as &#8216;AF&#8217;, but change background color.</dd>
-<dt><code>AX</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(bool)</i></dt>
+<dt><code>AX</code><i><tt>&nbsp;&nbsp;</tt>(bool)</i></dt>
 <dd> Does understand ANSI set default fg/bg color (\E[39m / \E[49m).</dd>
-<dt><code>XC</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(str)</i></dt>
+<dt><code>XC</code><i><tt>&nbsp;&nbsp;</tt>(str)</i></dt>
 <dd> Describe a translation of characters to strings depending on the<br/>
  current font. More details follow in the next section.</dd>
-<dt><code>XT</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(bool)</i></dt>
+<dt><code>XT</code><i><tt>&nbsp;&nbsp;</tt>(bool)</i></dt>
 <dd> Terminal understands special xterm sequences (OSC, mouse tracking).</dd>
-<dt><code>C8</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(bool)</i></dt>
+<dt><code>C8</code><i><tt>&nbsp;&nbsp;</tt>(bool)</i></dt>
 <dd> Terminal needs bold to display high-intensity colors (e.g. Eterm).</dd>
-<dt><code>TF</code><i><tt>&nbsp;<wbr>&nbsp;</tt>(bool)</i></dt>
+<dt><code>TF</code><i><tt>&nbsp;&nbsp;</tt>(bool)</i></dt>
 <dd> Add missing capabilities to the termcap/info entry. (Set by default).</dd>
 </dl>
 <h2>CHARACTER TRANSLATION</h2>
@@ -3751,11 +3309,11 @@ XC = &lt;charset &#8211; mapping&gt;{, , &lt;charset &#8211; mapping&gt;}&lt;cha
 <p> The things in braces may be repeated any number of times. </p>
 <p> A <i>&lt;charset-mapping&gt;</i> tells <i>screen</i> how to map characters in font <i>&lt;designator&gt;</i> (&#8216;B&#8217;: Ascii, &#8216;A&#8217;: UK, &#8216;K&#8217;: German, etc.) to strings. Every <i>&lt;mapping&gt;</i> describes to what string a single character will be translated. A template mechanism is used, as most of the time the codes have a lot in common (for example strings to switch to and from another charset). Each occurrence of &#8216;%&#8217; in <i>&lt;template&gt;</i> gets substituted with the <i>&lt;template-arg&gt;</i> specified together with the character. If your strings are not similar at all, then use &#8216;%&#8217; as a template and place the full string in <i>&lt;template-arg&gt;</i>. A quoting mechanism was added to make it possible to use a real &#8216;%&#8217;. The &#8216;\&#8217; character quotes the special characters &#8216;\&#8217;, &#8216;%&#8217;, and &#8216;,&#8217;. </p>
 <p> Here is an example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;termcap hp700&nbsp;&#8216;XC=B\E(K%\E(B,\304[,\326\\,\334]&#8217; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;termcap hp700&nbsp;&#8216;XC=B\E(K%\E(B,\304[,\326\\,\334]&#8217; </p>
 <p> This tells <i>screen</i> how to translate ISOlatin1 (charset &#8216;B&#8217;) upper case umlaut characters on a hp700 terminal that has a German charset. &#8216;\304&#8217; gets translated to &#8216;\E(K[\E(B&#8217; and so on. Note that this line gets parsed *three* times before the internal lookup table is built, therefore a lot of quoting is needed to create a single &#8216;\&#8217;. </p>
 <p> Another extension was added to allow more emulation: If a mapping translates the unquoted &#8216;%&#8217; char, it will be sent to the terminal whenever <i>screen</i> switches to the corresponding <i>&lt;designator&gt;</i>. In this special case the template is assumed to be just &#8216;%&#8217; because the charset switch sequence and the character mappings normally haven&#8217;t much in common. </p>
 <p> This example shows one use of the extension: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;termcap xterm&nbsp;&#8216;XC=K%,%\E(B,[\304,\\\326,]\334&#8217; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;termcap xterm&nbsp;&#8216;XC=K%,%\E(B,[\304,\\\326,]\334&#8217; </p>
 <p> Here, a part of the German (&#8216;K&#8217;) charset is emulated on an xterm. If <i>screen</i> has to change to the &#8216;K&#8217; charset, &#8216;\E(B&#8217; will be sent to the terminal, i.e. the ASCII charset is used instead. The template is just &#8216;%&#8217;, so the mapping is straightforward: &#8216;[&#8216; to &#8216;\304&#8217;, &#8216;\&#8217; to &#8216;\326&#8217;, and &#8216;]&#8217; to &#8216;\334&#8217;. </p>
 <h2>ENVIRONMENT</h2>
 <dl>
@@ -3793,20 +3351,16 @@ XC = &lt;charset &#8211; mapping&gt;{, , &lt;charset &#8211; mapping&gt;}&lt;cha
 <h2>FILES</h2>
 <dl>
 <dt>&#8230;/screen-4.?.??/etc/screenrc</dt>
-<dd>
-</dd><dt>&#8230;/screen-4.?.??/etc/etcscreenrc</dt>
+<dt>&#8230;/screen-4.?.??/etc/etcscreenrc</dt>
 <dd> Examples in the <i>screen</i> distribution package for private and global initialization files.</dd>
 <dt>$SYSSCREENRC</dt>
-<dd>
-</dd><dt>/etc/screenrc</dt>
+<dt>/etc/screenrc</dt>
 <dd> <i>screen</i> initialization commands</dd>
 <dt>$SCREENRC</dt>
-<dd>
-</dd><dt>$HOME/.screenrc</dt>
+<dt>$HOME/.screenrc</dt>
 <dd> Read in after /etc/screenrc</dd>
 <dt>$SCREENDIR/S-&lt;login&gt;</dt>
-<dd>
-</dd><dt>/run/screen/S-&lt;login&gt;</dt>
+<dt>/run/screen/S-&lt;login&gt;</dt>
 <dd> Socket directories (default)</dd>
 <dt>/usr/tmp/screens/S-&lt;login&gt;</dt>
 <dd> Alternate socket directories.</dd>

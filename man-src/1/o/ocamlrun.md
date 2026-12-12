@@ -20,7 +20,7 @@ description: "ocamlrun – The OCaml bytecode interpreter"
 <dl>
 <dt><code>-b</code></dt>
 <dd> When the program aborts due to an uncaught exception, print a detailed &quot;back trace&quot; of the execution, showing where the exception was raised and which function calls were outstanding at this point. The back trace is printed only if the bytecode executable contains debugging information, i.e. was compiled and linked with the <code>-g</code> option to <code><a href="/docs/linux/man/1-ocamlc/">ocamlc</a></code>(1) set. This option is equivalent to setting the <code>b</code> flag in the OCAMLRUNPARAM environment variable (see below).</dd>
-<dt><code>-I</code><i>&nbsp;<wbr>dir</i></dt>
+<dt><code>-I</code><i>&nbsp;dir</i></dt>
 <dd> Search the directory <i>dir</i> for dynamically-loaded libraries, in addition to the standard search path.</dd>
 <dt><code>-p</code></dt>
 <dd> Print the names of the primitives known to this version of <code><a href="/docs/linux/man/1-ocamlrun/">ocamlrun</a></code>(1) and exit.</dd>
@@ -48,19 +48,19 @@ description: "ocamlrun – The OCaml bytecode interpreter"
 <dd> Turn on randomization of all hash tables by default (see the <code>Hashtbl</code> module of the standard library). This option takes no argument.</dd>
 <dt><code>h</code></dt>
 <dd> The initial size of the major heap (in words).</dd>
-<dt><code>a</code>&nbsp;<wbr>(allocation_policy)</dt>
+<dt><code>a</code>&nbsp;(allocation_policy)</dt>
 <dd> The policy used for allocating in the OCaml heap. Possible values are 0 for the next-fit policy, and 1 for the first-fit policy. Next-fit is usually faster, but first-fit is better for avoiding fragmentation and the associated heap compactions.</dd>
-<dt><code>s</code>&nbsp;<wbr>(minor_heap_size)</dt>
+<dt><code>s</code>&nbsp;(minor_heap_size)</dt>
 <dd> The size of the minor heap (in words).</dd>
-<dt><code>i</code>&nbsp;<wbr>(major_heap_increment)</dt>
+<dt><code>i</code>&nbsp;(major_heap_increment)</dt>
 <dd> The default size increment for the major heap (in words).</dd>
-<dt><code>o</code>&nbsp;<wbr>(space_overhead)</dt>
+<dt><code>o</code>&nbsp;(space_overhead)</dt>
 <dd> The major GC speed setting.</dd>
-<dt><code>O</code>&nbsp;<wbr>(max_overhead)</dt>
+<dt><code>O</code>&nbsp;(max_overhead)</dt>
 <dd> The heap compaction trigger setting.</dd>
-<dt><code>l</code>&nbsp;<wbr>(stack_limit)</dt>
+<dt><code>l</code>&nbsp;(stack_limit)</dt>
 <dd> The limit (in words) of the stack size.</dd>
-<dt><code>v</code>&nbsp;<wbr>(verbose)</dt>
+<dt><code>v</code>&nbsp;(verbose)</dt>
 <dd> What GC messages to print to stderr. This is a sum of values selected from the following: </dd>
 <p> <code>0x001</code> Start of major GC cycle. </p>
 <p> <code>0x002</code> Minor collection and major GC slice. </p>

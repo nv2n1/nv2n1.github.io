@@ -5,6 +5,7 @@ name: "ec2meta"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-ec2meta/"
+description: "ec2meta - get the metadata for this particular ec2 instance"
 ---
 
 ec2meta - get the metadata for this particular ec2 instance 

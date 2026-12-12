@@ -69,25 +69,22 @@ description: "virt-p2v-make-disk – Build the virt-p2v disk using virt-builder"
 <p> For more information, see &#8220;SSH IDENTITIES&#8221; in <i><a href="/docs/linux/man/1-virt-p2v/">virt-p2v</a></i>(1).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help.</dd>
-<dt><code>&#8211;inject-ssh-identity</code> id_rsa</dt>
+<dt><code>--inject-ssh-identity</code> id_rsa</dt>
 <dd> Add an SSH identity (private key) file into the image. See &#8220;ADDING AN SSH IDENTITY&#8221; above.</dd>
-<dt><code>&#8211;install</code> pkg,pkg,&#8230;</dt>
+<dt><code>--install</code> pkg,pkg,&#8230;</dt>
 <dd> Add extra packages to the image. See &#8220;ADDING EXTRA PACKAGES&#8221; above.</dd>
-<dt><code>&#8211;no-warn-if-partition</code></dt>
+<dt><code>--no-warn-if-partition</code></dt>
 <dd> Normally you should not write to a partition on a USB drive (ie. don&#8217;t use <tt>&quot;-o /dev/sdX1&quot;</tt>, use <tt>&quot;-o /dev/sdX&quot;</tt> to make a bootable USB drive). If you do this, virt-builder prints a warning. This option suppresses that warning.</dd>
 <dt><code>-o</code> OUTPUT</dt>
-<dd>
-</dd><dt><code>&#8211;output</code> OUTPUT</dt>
+<dt><code>--output</code> OUTPUT</dt>
 <dd> Write output to <tt>&quot;OUTPUT&quot;</tt>, which can be a local file or block device. <code>The existing contents of the device will be erased</code>.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enable verbose output. Use this if you need to debug problems with the script or if you are filing a bug.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version number and exit.</dd></dl>
 <h2>FILES</h2>
 <dl>
@@ -95,10 +92,8 @@ description: "virt-p2v-make-disk – Build the virt-p2v disk using virt-builder"
 <dd> The <i><a href="/docs/linux/man/1-virt-p2v/">virt-p2v</a></i>(1) binary which is copied into the bootable disk image. </dd>
 <p> The location of the binary can be changed by setting the <tt>&quot;VIRT_P2V_DATA_DIR&quot;</tt> environment variable.</p>
 <dt><i>$datadir/virt-p2v/issue</i></dt>
-<dd>
-</dd><dt><i>$datadir/virt-p2v/launch-virt-p2v.in</i></dt>
-<dd>
-</dd><dt><i>$datadir/virt-p2v/p2v.service</i></dt>
+<dt><i>$datadir/virt-p2v/launch-virt-p2v.in</i></dt>
+<dt><i>$datadir/virt-p2v/p2v.service</i></dt>
 <dd> Various data files that are copied into the bootable disk image. </dd>
 <p> The location of these files can be changed by setting the <tt>&quot;VIRT_P2V_DATA_DIR&quot;</tt> environment variable.</dl>
 <h2>ENVIRONMENT VARIABLES</h2>

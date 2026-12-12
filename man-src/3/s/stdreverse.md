@@ -36,13 +36,13 @@ BidirIt must meet the requirements of ValueSwappable and LegacyBidirectionalIter
 * If the algorithm fails to allocate memory, std::bad_alloc is thrown.</p>
 <h2>Possible implementation</h2>
 <p>See also the implementations in libstdc++ and libc++. </p>
-<p>&nbsp;<wbr>&nbsp;template&lt;class BidirIt&gt;<br/>
-&nbsp;<wbr>&nbsp;void reverse(BidirIt first, BidirIt last)<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;while ((first != last) &amp;&amp; (first != &#8211;last)) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::iter_swap(first++, last);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;}</p>
+<p>&nbsp;&nbsp;template&lt;class BidirIt&gt;<br/>
+&nbsp;&nbsp;void reverse(BidirIt first, BidirIt last)<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while ((first != last) &amp;&amp; (first != &#8211;last)) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::iter_swap(first++, last);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;}</p>
 <h2>Complexity</h2>
 <p>Exactly (last &#8211; first)/2 swaps.</p>
 <h2>Example</h2>
@@ -66,8 +66,8 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;321<br/>
-&nbsp;<wbr>&nbsp;7654</p>
+<p>&nbsp;&nbsp;321<br/>
+&nbsp;&nbsp;7654</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a copy of a range that is reversed<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a copy of a range that is reversed<br/>
 reverse_copy <i>(function template)</i> </p>

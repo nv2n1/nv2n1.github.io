@@ -13,8 +13,7 @@ description: "scsi_check_sense – Examine scsi cmd sense"
 <h2>Arguments</h2>
 <p><i>scmd</i></p>
 <dl>
-<dd>
-</dd><dd>Cmd to have sense checked.</dd></dl>
+<dd>Cmd to have sense checked.</dd></dl>
 <h2>Description</h2>
 <p>Return value: SUCCESS or FAILED or NEEDS_RETRY or ADD_TO_MLQUEUE</p>
 <h2>Notes</h2>

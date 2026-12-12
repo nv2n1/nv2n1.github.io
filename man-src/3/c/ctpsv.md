@@ -17,8 +17,7 @@ description: "ctpsv.f –"
 <h3>subroutine ctpsv (characterUPLO, characterTRANS, characterDIAG, integerN, complex, dimension(*)AP, complex, dimension(*)X, integerINCX)</h3>
 <p> <code>CTPSV</code> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CTPSV  solves one of the systems of equations
     A*x = b,   or   A**T*x = b,   or   A**H*x = b,
@@ -27,11 +26,10 @@ description: "ctpsv.f –"
  No test for singularity or near-singularity is included in this
  routine. Such tests must be performed before calling this routine.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>UPLO</i> </dd>
+<dd> <i>UPLO</i> </dd>
 <pre>
           UPLO is CHARACTER*1
            On entry, UPLO specifies whether the matrix is an upper or
@@ -94,22 +92,19 @@ description: "ctpsv.f –"
            On entry, INCX specifies the increment for the elements of
            X. INCX must not be zero.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   Level 2 Blas routine.
   -- Written on 22-October-1986.
@@ -118,7 +113,7 @@ description: "ctpsv.f –"
      Sven Hammarling, Nag Central Office.
      Richard Hanson, Sandia National Labs.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 145 of file ctpsv.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

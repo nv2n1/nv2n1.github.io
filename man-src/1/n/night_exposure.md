@@ -10,7 +10,7 @@ description: "night_exposure – make a single exposure on a camera"
 
 <p> night_exposure &#8211; make a single exposure on a camera</p>
 <h2>SYNOPSIS</h2>
-<p>&nbsp;<wbr>night_exposure&nbsp;<wbr>[-t time]&nbsp;<wbr>[-s shutter on|off]&nbsp;<wbr>[-b 1|2|3]&nbsp;<wbr>[-o output]</p>
+<p>&nbsp;night_exposure&nbsp;[-t time]&nbsp;[-s shutter on|off]&nbsp;[-b 1|2|3]&nbsp;[-o output]</p>
 <h2>DESCRIPTION</h2>
 <p> The options are as follows: </p>
 <p> options:</p>
@@ -23,16 +23,16 @@ exposure time in seconds</dd>
 shutter state, on &#8211; open, off &#8211; close for dark frame</dd>
 <dt><code>-r</code></dt>
 <dd>
-select region by format:&nbsp;<wbr>(x1,y1,x2,y2), default: full area</dd>
+select region by format:&nbsp;(x1,y1,x2,y2), default: full area</dd>
 <dt><code>-b</code></dt>
 <dd>
-binning, 1 &#8211; 1&#215;1, 2 &#8211; 2&#215;2, 3 &#8211; 3&#215;3, default: 3&nbsp;<wbr></dd>
+binning, 1 &#8211; 1&#215;1, 2 &#8211; 2&#215;2, 3 &#8211; 3&#215;3, default: 3&nbsp;</dd>
 <dt><code>-c</code></dt>
 <dd>
-select chip, I &#8211; imaging&nbsp;<wbr>(default), T &#8211; tracking</dd>
+select chip, I &#8211; imaging&nbsp;(default), T &#8211; tracking</dd>
 <dt><code>-m</code></dt>
 <dd>
-readout mode&nbsp;<wbr>(see output of&nbsp;<wbr>&#8216;night_power info&#8217;)</dd>
+readout mode&nbsp;(see output of&nbsp;&#8216;night_power info&#8217;)</dd>
 <dt><code>-o</code></dt>
 <dd>
 name of an output file, default to nightview.fits</dd>
@@ -45,7 +45,7 @@ name of an output file, default to nightview.fits</dd>
 show progress indicator</dd>
 <dt><code>-pn</code></dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>show progress indicator&nbsp;<wbr>(on new line)</dd>
+&nbsp;&nbsp;show progress indicator&nbsp;(on new line)</dd>
 <dt><code>-host</code></dt>
 <dd> address:port internet address server, default: local connect</dd></dl>
 <p> Use Ctrl-C to interrupt the exposure or download in progress.</p>

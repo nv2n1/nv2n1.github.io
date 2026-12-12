@@ -10,23 +10,23 @@ description: "pure-pw – Manage virtual users files for Pure-FTPd"
 <p>pure-pw &#8211; Manage virtual users files for Pure-FTPd</p>
 <h2>Syntax</h2>
 <p>pure-pw useradd login [-f passwd_file] [-F puredb_file] -u uid [-g gid]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-D/-d home_directory&nbsp;<wbr>[-c gecos]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-t download_bandwidth]&nbsp;<wbr>[-T upload_bandwidth]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-n max number_of_files]&nbsp;<wbr>[-N max_Mbytes]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-q upload_ratio]&nbsp;<wbr>[-Q download_ratio]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-r&nbsp;<wbr>&lt;allow client host&gt;/&lt;mask&gt;[,&lt;ip&gt;/&lt;mask&gt;]&#8230;]&nbsp;<wbr>[-R&nbsp;<wbr>&lt;deny client host&gt;/&lt;mask&gt;[,&lt;ip&gt;/&lt;mask&gt;]&#8230;]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-i&nbsp;<wbr>&lt;allow local host&gt;/&lt;mask&gt;[,&lt;ip&gt;/&lt;mask&gt;]&#8230;]&nbsp;<wbr>[-I&nbsp;<wbr>&lt;deny local host&gt;/&lt;mask&gt;[,&lt;ip&gt;/&lt;mask&gt;]&#8230;]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-y&nbsp;<wbr>&lt;max number of concurrent sessions&gt;]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-z&nbsp;<wbr>&lt;hhmm&gt;-&lt;hhmm&gt;]&nbsp;<wbr>[-m]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-D/-d home_directory&nbsp;[-c gecos]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-t download_bandwidth]&nbsp;[-T upload_bandwidth]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-n max number_of_files]&nbsp;[-N max_Mbytes]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-q upload_ratio]&nbsp;[-Q download_ratio]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-r&nbsp;&lt;allow client host&gt;/&lt;mask&gt;[,&lt;ip&gt;/&lt;mask&gt;]&#8230;]&nbsp;[-R&nbsp;&lt;deny client host&gt;/&lt;mask&gt;[,&lt;ip&gt;/&lt;mask&gt;]&#8230;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-i&nbsp;&lt;allow local host&gt;/&lt;mask&gt;[,&lt;ip&gt;/&lt;mask&gt;]&#8230;]&nbsp;[-I&nbsp;&lt;deny local host&gt;/&lt;mask&gt;[,&lt;ip&gt;/&lt;mask&gt;]&#8230;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-y&nbsp;&lt;max number of concurrent sessions&gt;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-z&nbsp;&lt;hhmm&gt;-&lt;hhmm&gt;]&nbsp;[-m]<br/>
  pure-pw usermod login [-f passwd_file] [-F puredb_file] [-u uid] [-g gid]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-D/-d home_directory -[c gecos]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-t download_bandwidth]&nbsp;<wbr>[-T upload_bandwidth]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-n max_number_of_files]&nbsp;<wbr>[-N max_Mbytes]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-q upload_ratio]&nbsp;<wbr>[-Q download_ratio]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-r&nbsp;<wbr>&lt;allow client host&gt;/&lt;mask&gt;[,&lt;ip&gt;/&lt;mask&gt;]&#8230;]&nbsp;<wbr>[-R&nbsp;<wbr>&lt;deny client host&gt;/&lt;mask&gt;[,&lt;ip&gt;/&lt;mask&gt;]&#8230;]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-i&nbsp;<wbr>&lt;allow local host&gt;/&lt;mask&gt;[,&lt;ip&gt;/&lt;mask&gt;]&#8230;]&nbsp;<wbr>[-I&nbsp;<wbr>&lt;deny local host&gt;/&lt;mask&gt;[,&lt;ip&gt;/&lt;mask&gt;]&#8230;]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-y&nbsp;<wbr>&lt;max number of concurrent sessions&gt;]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[-z&nbsp;<wbr>&lt;hhmm&gt;-&lt;hhmm&gt;]&nbsp;<wbr>[-m]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-D/-d home_directory -[c gecos]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-t download_bandwidth]&nbsp;[-T upload_bandwidth]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-n max_number_of_files]&nbsp;[-N max_Mbytes]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-q upload_ratio]&nbsp;[-Q download_ratio]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-r&nbsp;&lt;allow client host&gt;/&lt;mask&gt;[,&lt;ip&gt;/&lt;mask&gt;]&#8230;]&nbsp;[-R&nbsp;&lt;deny client host&gt;/&lt;mask&gt;[,&lt;ip&gt;/&lt;mask&gt;]&#8230;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-i&nbsp;&lt;allow local host&gt;/&lt;mask&gt;[,&lt;ip&gt;/&lt;mask&gt;]&#8230;]&nbsp;[-I&nbsp;&lt;deny local host&gt;/&lt;mask&gt;[,&lt;ip&gt;/&lt;mask&gt;]&#8230;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-y&nbsp;&lt;max number of concurrent sessions&gt;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-z&nbsp;&lt;hhmm&gt;-&lt;hhmm&gt;]&nbsp;[-m]<br/>
  pure-pw userdel login [-f passwd_file] [-F puredb_file] [-m]<br/>
  pure-pw passwd login [-f passwd_file] [-F puredb_file] [-m]<br/>
  pure-pw show login [-f passwd_file] [-m]<br/>

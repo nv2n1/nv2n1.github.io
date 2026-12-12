@@ -49,7 +49,7 @@ description: "dlaebz.f –"
  University, July 21, 1966
  Note: the arguments are, in general, *not* checked for unreasonable
  values.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>IJOB</i> </dd>
@@ -177,7 +177,7 @@ description: "dlaebz.f –"
  = 0: All intervals converged.
  = 1--MMAX: The last INFO intervals did not converge.
  = MMAX+1: More than MMAX intervals were generated.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -218,7 +218,7 @@ description: "dlaebz.f –"
  &gt;= 0, then the interval will have N(AB(j,1))=NAB(j,1)=f-k and
  N(AB(j,2))=NAB(j,2)=f+r. The cases w(l) &lt; w(l+1) and
  w(l-r)=...=w(l+k) are handled similarly.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 318 of file dlaebz.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

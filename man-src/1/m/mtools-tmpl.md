@@ -69,13 +69,13 @@ hot+cold HOT_CO~1 illegal character
 <p>&nbsp; </p>
 <p>&nbsp;As you see, the following transformations happen to derive a short name:</p>
 <dl COMPACT>
-<dt>* &nbsp;<wbr>&nbsp;</dt>
+<dt>* &nbsp;&nbsp;</dt>
 <dd>Illegal characters are replaced by underscores. The illegal characters are <tt>;+=[]',\&quot;*\&lt;&gt;/?:|</tt>.</dd>
-<dt>* &nbsp;<wbr>&nbsp;</dt>
+<dt>* &nbsp;&nbsp;</dt>
 <dd>Extra dots, which cannot be interpreted as a main name/extension separator are removed</dd>
-<dt>* &nbsp;<wbr>&nbsp;</dt>
+<dt>* &nbsp;&nbsp;</dt>
 <dd>A <tt>~</tt><i>n</i> number is generated,</dd>
-<dt>* &nbsp;<wbr>&nbsp;</dt>
+<dt>* &nbsp;&nbsp;</dt>
 <dd>The name is shortened so as to fit in the 8+3 limitation</dd></dl>
 <p>&nbsp;The initial Unix-style file name&nbsp;(whether long or short)&nbsp;is also called the <i>primary</i> name, and the derived short name is also called the <i>secondary</i> name. </p>
 <p>&nbsp;Example:<br/>
@@ -98,9 +98,9 @@ ab:c ab_c-1 illegal character
 <p>&nbsp; </p>
 <p>&nbsp;As you see, the following transformations happen if a long name is illegal:</p>
 <dl COMPACT>
-<dt>* &nbsp;<wbr>&nbsp;</dt>
+<dt>* &nbsp;&nbsp;</dt>
 <dd>Illegal characters are replaces by underscores,</dd>
-<dt>* &nbsp;<wbr>&nbsp;</dt>
+<dt>* &nbsp;&nbsp;</dt>
 <dd>A <tt>-</tt><i>n</i> number is generated,</dd></dl>
 <h3>Name clashes</h3>
 <p>When writing a file to disk, its long name or short name may collide with an already existing file or directory. This may happen for all commands which create new directory entries, such as <tt>mcopy</tt>, <tt>mmd</tt>, <tt>mren</tt>, <tt>mmove</tt>. When a name clash happens, mtools asks you what it should do. It offers several choices:</p>
@@ -152,18 +152,18 @@ ab:c ab_c-1 illegal character
 </tt></pre>
 <p>&nbsp; </p>
 <p> See the manual pages included in that package for further detail: Use <tt>superformat</tt> to format all formats except XDF, and use <tt>xdfcopy</tt> to format XDF. </p>
-<h3>&nbsp;<wbr>&nbsp;More sectors</h3>
+<h3>&nbsp;&nbsp;More sectors</h3>
 <p>The oldest method of fitting more data on a disk is to use more sectors and more cylinders. Although the standard format uses 80 cylinders and 18 sectors (on a 3 1/2 high density disk), it is possible to use up to 83 cylinders (on most drives) and up to 21 sectors. This method allows to store up to 1743K on a 3 1/2 HD disk. However, 21 sector disks are twice as slow as the standard 18 sector disks because the sectors are packed so close together that we need to interleave them. This problem doesn&#8217;t exist for 20 sector formats. </p>
 <p> These formats are supported by numerous DOS shareware utilities such as <tt>fdformat</tt> and <tt>vgacopy</tt>. In his infinite hubris, Bill Gate$ believed that he invented this, and called it <tt>&infin;DMF disksIntegral</tt>, or <tt>&infin;Windows formatted disksIntegral</tt>. But in reality, it has already existed years before! Mtools supports these formats on Linux, on SunOS and on the DELL Unix PC. </p>
-<h3>&nbsp;<wbr>&nbsp;Bigger sectors</h3>
+<h3>&nbsp;&nbsp;Bigger sectors</h3>
 <p>By using bigger sectors it is possible to go beyond the capacity which can be obtained by the standard 512-byte sectors. This is because of the sector header. The sector header has the same size, regardless of how many data bytes are in the sector. Thus, we save some space by using <i>fewer</i>, but bigger sectors. For example, 1 sector of 4K only takes up header space once, whereas 8 sectors of 512 bytes have also 8 headers, for the same amount of useful data. </p>
 <p> This method permits storage of up to 1992K on a 3 1/2 HD disk. </p>
 <p> Mtools supports these formats only on Linux. </p>
-<h3>&nbsp;<wbr>&nbsp;2m</h3>
+<h3>&nbsp;&nbsp;2m</h3>
 <p>The 2m format was originally invented by Ciriaco Garcia de Celis. It also uses bigger sectors than usual in order to fit more data on the disk. However, it uses the standard format (18 sectors of 512 bytes each) on the first cylinder, in order to make these disks easier to handle by DOS. Indeed this method allows you to have a standard sized boot sector, which contains a description of how the rest of the disk should be read. </p>
 <p> However, the drawback of this is that the first cylinder can hold less data than the others. Unfortunately, DOS can only handle disks where each track contains the same amount of data. Thus 2m hides the fact that the first track contains less data by using a <i>shadow FAT</i>. (Usually, DOS stores the FAT in two identical copies, for additional safety. XDF stores only one copy, but tells DOS that it stores two. Thus the space that would be taken up by the second FAT copy is saved.) This also means that you should <code>never use a 2m disk to store anything else than a DOS file system</code>. </p>
 <p> Mtools supports these formats only on Linux. </p>
-<h3>&nbsp;<wbr>&nbsp;XDF</h3>
+<h3>&nbsp;&nbsp;XDF</h3>
 <p>XDF is a high capacity format used by OS/2. It can hold 1840 K per disk. That&#8217;s lower than the best 2m formats, but its main advantage is that it is fast: 600 milliseconds per track. That&#8217;s faster than the 21 sector format, and almost as fast as the standard 18 sector format. In order to access these disks, make sure mtools has been compiled with XDF support, and set the <tt>use_xdf</tt> variable for the drive in the configuration file. See section Compiling mtools, and &infin;miscellaneous variablesIntegral, for details on how to do this. Fast XDF access is only available for Linux kernels which are more recent than 1.1.34. </p>
 <p> Mtools supports this format only on Linux. </p>
 <p> <code>Caution / Attention distributors</code>: If mtools is compiled on a Linux kernel more recent than 1.3.34, it won&#8217;t run on an older kernel. However, if it has been compiled on an older kernel, it still runs on a newer kernel, except that XDF access is slower. It is recommended that distribution authors only include mtools binaries compiled on kernels older than 1.3.34 until 2.0 comes out. When 2.0 will be out, mtools binaries compiled on newer kernels may (and should) be distributed. Mtools binaries compiled on kernels older than 1.3.34 won&#8217;t run on any 2.1 kernel or later. </p>

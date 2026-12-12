@@ -53,7 +53,7 @@ Protected Attributes</code></pre>
  max_grad = 1.0e-6
  graddisp = 1.0e-6
  )</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Constructor &amp; Destructor Documentation</h2>
 <h3>sc::Convergence::Convergence (const <code>Ref</code>&lt; <code>KeyVal</code> &gt; &amp;)</h3>
 <p>The <code>KeyVal</code> constructor reads the following keywords:. .IP &quot;max_disp&quot; 1c The value of the maximum displacement must be less then the value of this keyword for the calculation to be converged. The default is to not check this parameter. However, if no other keyword are given, default convergence parameters are chosen as described above. </p>

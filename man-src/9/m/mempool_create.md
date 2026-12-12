@@ -10,12 +10,11 @@ description: "mempool_create – create a memory pool"
 <p>mempool_create &#8211; create a memory pool</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>mempool_t * mempool_create(int&nbsp;<wbr></code><i>min_nr</i><code>, mempool_alloc_t&nbsp;<wbr>*&nbsp;<wbr></code><i>alloc_fn</i><code>, mempool_free_t&nbsp;<wbr>*&nbsp;<wbr></code><i>free_fn</i><code>, void&nbsp;<wbr>*&nbsp;<wbr></code><i>pool_data</i><code>);</code></dt></dl>
+<dt> <code>mempool_t * mempool_create(int&nbsp;</code><i>min_nr</i><code>, mempool_alloc_t&nbsp;*&nbsp;</code><i>alloc_fn</i><code>, mempool_free_t&nbsp;*&nbsp;</code><i>free_fn</i><code>, void&nbsp;*&nbsp;</code><i>pool_data</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>min_nr</i></p>
 <dl>
-<dd>
-</dd><dd>the minimum number of elements guaranteed to be allocated for this pool.</dd></dl>
+<dd>the minimum number of elements guaranteed to be allocated for this pool.</dd></dl>
 <p> <i>alloc_fn</i></p>
 <dl>
 <dd>user-defined element-allocation function.</dd></dl>

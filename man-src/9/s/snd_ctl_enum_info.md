@@ -4,6 +4,7 @@ name: "snd_ctl_enum_info"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ctl_enum_info/"
+description: "snd_ctl_enum_info - fills the info structure for an enumerated control"
 ---
 
 snd_ctl_enum_info - fills the info structure for an enumerated control
@@ -15,7 +16,7 @@ snd_ctl_enum_info - fills the info structure for an enumerated control
 <h2>Arguments</h2>
 
 <i>info</i>
-<dl><dd></dd><dd>the structure to be filled</dd></dl>
+<dl><dd>the structure to be filled</dd></dl>
  
 
  <i>channels</i>

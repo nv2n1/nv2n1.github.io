@@ -24,8 +24,7 @@ description: "postconf – Postfix configuration parameters"
 <dt>&bull;</dt>
 <dd>A parameter value may refer to other parameters.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>The expressions &quot;$name&quot; and &quot;${name}&quot; are recursively replaced with the value of the named parameter. The parameter name must contain only characters from the set [a-zA-Z0-9_]. An undefined parameter value is replaced with the empty value.</dd>
 <dt>&bull;</dt>
@@ -532,8 +531,7 @@ default_delivery_slot_cost = 2</pre>
 <p> Specify one of the following forms:</p>
 <dl>
 <dt><i>number</i></dt>
-<dd>
-</dd><dt><i>number</i> / <i>number</i></dt>
+<dt><i>number</i> / <i>number</i></dt>
 <dd>Constant feedback. The value must be in the range 0..1 inclusive. The default setting of &quot;1&quot; is compatible with Postfix versions before 2.5, where a destination&#8217;s delivery concurrency is throttled down to zero (and further delivery suspended) after a single failed pseudo-cohort. </dd>
 <dt><i>number</i> / concurrency</dt>
 <dd>Variable feedback of &quot;<i>number</i> / (delivery concurrency)&quot;. The <i>number</i> must be in the range 0..1 inclusive. With <i>number</i> equal to &quot;1&quot;, a destination&#8217;s delivery concurrency is decremented by 1 after each failed pseudo-cohort. </dd>
@@ -546,8 +544,7 @@ default_delivery_slot_cost = 2</pre>
 <p> Specify one of the following forms:</p>
 <dl>
 <dt><i>number</i></dt>
-<dd>
-</dd><dt><i>number</i> / <i>number</i></dt>
+<dt><i>number</i> / <i>number</i></dt>
 <dd>Constant feedback. The value must be in the range 0..1 inclusive. The default setting of &quot;1&quot; is compatible with Postfix versions before 2.5, where a destination&#8217;s delivery concurrency doubles after each successful pseudo-cohort. </dd>
 <dt><i>number</i> / concurrency</dt>
 <dd>Variable feedback of &quot;<i>number</i> / (delivery concurrency)&quot;. The <i>number</i> must be in the range 0..1 inclusive. With <i>number</i> equal to &quot;1&quot;, a destination&#8217;s delivery concurrency is incremented by 1 after each successful pseudo-cohort. </dd>
@@ -1416,8 +1413,7 @@ local_command_shell = /bin/bash -c</pre>
 <dt><code>permit_tls_all_clientcerts </code></dt>
 <dd>Append the domain name in $myorigin or $mydomain when the remote SMTP client TLS certificate is successfully verified, regardless of whether it is listed on the server, and regardless of the certifying authority. </dd>
 <dt><code>check_address_map </code><i>type:table</i></dt>
-<dd>
-</dd><dt><i>type:table</i></dt>
+<dt><i>type:table</i></dt>
 <dd>Append the domain name in $myorigin or $mydomain when the client IP address matches the specified lookup table. The lookup result is ignored, and no subnet lookup is done. This is suitable for, e.g., pop-before-smtp lookup tables. </dd>
 </dl>
 <p> Examples: </p>

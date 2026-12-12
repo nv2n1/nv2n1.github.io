@@ -59,31 +59,19 @@ description: "xxqs_name_sxx_pe – xxQS_NAMExx parallel environment configuratio
 <dt><i>$stdout_path</i></dt>
 <dd>The standard output path.</dd>
 <dt><i>$merge_stderr</i></dt>
-<dd>
-</dd><dt><i>$fs_stdin_host</i></dt>
-<dd>
-</dd><dt><i>$fs_stdin_path</i></dt>
-<dd>
-</dd><dt><i>$fs_stdin_tmp_path</i></dt>
-<dd>
-</dd><dt><i>$fs_stdin_file_staging</i></dt>
-<dd>
-</dd><dt><i>$fs_stdout_host</i></dt>
-<dd>
-</dd><dt><i>$fs_stdout_path</i></dt>
-<dd>
-</dd><dt><i>$fs_stdout_tmp_path</i></dt>
-<dd>
-</dd><dt><i>$fs_stdout_file_staging</i></dt>
-<dd>
-</dd><dt><i>$fs_stderr_host</i></dt>
-<dd>
-</dd><dt><i>$fs_stderr_path</i></dt>
-<dd>
-</dd><dt><i>$fs_stderr_tmp_path</i></dt>
-<dd>
-</dd><dt><i>$fs_stderr_file_staging</i></dt>
-<dd></dd></dl>
+<dt><i>$fs_stdin_host</i></dt>
+<dt><i>$fs_stdin_path</i></dt>
+<dt><i>$fs_stdin_tmp_path</i></dt>
+<dt><i>$fs_stdin_file_staging</i></dt>
+<dt><i>$fs_stdout_host</i></dt>
+<dt><i>$fs_stdout_path</i></dt>
+<dt><i>$fs_stdout_tmp_path</i></dt>
+<dt><i>$fs_stdout_file_staging</i></dt>
+<dt><i>$fs_stderr_host</i></dt>
+<dt><i>$fs_stderr_path</i></dt>
+<dt><i>$fs_stderr_tmp_path</i></dt>
+<dt><i>$fs_stderr_file_staging</i></dt>
+</dl>
 <p> The start and stop commands are run with the same environment setting as that of the job to be started afterwards (see</p>
 <h3><code>allocation_rule</code></h3>
 <p>The allocation rule is interpreted by the scheduler thread and helps the scheduler to decide how to distribute parallel processes among the available machines. If, for instance, a parallel environment is built for shared memory applications only, all parallel processes have to be assigned to a single machine, no matter how many suitable machines are available. If, however, the parallel environment follows the distributed memory paradigm, an even distribution of processes among machines may be favorable, as may packing processes onto the minimum number of machines. </p>

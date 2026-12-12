@@ -5,6 +5,7 @@ name: "mlx5dv_create_qp"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_create_qp/"
+description: "mlx5dv_create_qp - creates a queue pair (QP)"
 ---
 
 mlx5dv_create_qp - creates a queue pair (QP) 
@@ -12,8 +13,7 @@ mlx5dv_create_qp - creates a queue pair (QP)
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 struct ibv_qp *mlx5dv_create_qp(struct ibv_context *context,
                                 struct ibv_qp_init_attr_ex *qp_attr,
@@ -35,8 +35,7 @@ struct ibv_qp *mlx5dv_create_qp(struct ibv_context *context,
 <h3>mlx5_qp_attr</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 struct mlx5dv_qp_init_attr {
     uint64_t comp_mask;
     uint32_t create_flags;
@@ -48,8 +47,7 @@ struct mlx5dv_qp_init_attr {
 </dd><dt>create_flags
 </dt><dd> A bitwise OR of the various values described below.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  MLX5DV_QP_CREATE_TUNNEL_OFFLOADS: Enable offloading such as checksum and LRO for incoming tunneling traffic. 
  MLX5DV_QP_CREATE_TIR_ALLOW_SELF_LOOPBACK_UC: Allow receiving loopback unicast traffic. 
  MLX5DV_QP_CREATE_TIR_ALLOW_SELF_LOOPBACK_MC: Allow receiving loopback multicast traffic. 
@@ -64,8 +62,7 @@ struct mlx5dv_qp_init_attr {
 <h3>dc_init_attr</h3>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 struct mlx5dv_dc_init_attr {
     enum mlx5dv_dc_type dc_type;
     uint64_t dct_access_key;
@@ -78,8 +75,7 @@ struct mlx5dv_dc_init_attr {
 </dd><dt>send_ops_flags
 </dt><dd> A bitwise OR of the various values described below.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  MLX5DV_QP_EX_WITH_MR_INTERLEAVED: Enables the mlx5dv_wr_mr_interleaved() work requset on this QP. 
  MLX5DV_QP_EX_WITH_MR_LIST: Enables the mlx5dv_wr_mr_list() work requset on this QP.</dd></dl>
 </dl>

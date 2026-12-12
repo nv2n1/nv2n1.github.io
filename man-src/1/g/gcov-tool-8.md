@@ -10,23 +10,23 @@ description: "gcov-tool – offline gcda profile processing tool"
 
 <p> gcov-tool &#8211; offline gcda profile processing tool </p>
 <h2>SYNOPSIS</h2>
-<p> gcov-tool [<code>-v</code>|<code>&#8211;version</code>] [<code>-h</code>|<code>&#8211;help</code>] </p>
+<p> gcov-tool [<code>-v</code>|<code>--version</code>] [<code>-h</code>|<code>--help</code>] </p>
 <p> gcov-tool merge [merge-options] <i>directory1</i> <i>directory2</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-o</code>|<code>&#8211;output</code>&nbsp;<i>directory</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-v</code>|<code>&#8211;verbose</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-w</code>|<code>&#8211;weight</code>&nbsp;<i>w1,w2</i>] </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-o</code>|<code>--output</code>&nbsp;<i>directory</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-v</code>|<code>--verbose</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-w</code>|<code>--weight</code>&nbsp;<i>w1,w2</i>] </p>
 <p> gcov-tool rewrite [rewrite-options] <i>directory</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-n</code>|<code>&#8211;normalize</code>&nbsp;<i>long_long_value</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-o</code>|<code>&#8211;output</code>&nbsp;<i>directory</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-s</code>|<code>&#8211;scale</code>&nbsp;<i>float_or_simple-frac_value</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-v</code>|<code>&#8211;verbose</code>] </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-n</code>|<code>--normalize</code>&nbsp;<i>long_long_value</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-o</code>|<code>--output</code>&nbsp;<i>directory</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-s</code>|<code>--scale</code>&nbsp;<i>float_or_simple-frac_value</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-v</code>|<code>--verbose</code>] </p>
 <p> gcov-tool overlap [overlap-options] <i>directory1</i> <i>directory2</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-f</code>|<code>&#8211;function</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-F</code>|<code>&#8211;fullname</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-h</code>|<code>&#8211;hotonly</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-o</code>|<code>&#8211;object</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-t</code>|<code>&#8211;hot_threshold</code>]&nbsp;<i>float</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-v</code>|<code>&#8211;verbose</code>]</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-f</code>|<code>--function</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-F</code>|<code>--fullname</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-h</code>|<code>--hotonly</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-o</code>|<code>--object</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-t</code>|<code>--hot_threshold</code>]&nbsp;<i>float</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-v</code>|<code>--verbose</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>gcov-tool</code> is an offline tool to process gcc&#8217;s gcda profile files. </p>
 <p> Current gcov-tool supports the following functionalities:</p>
@@ -54,28 +54,23 @@ description: "gcov-tool – offline gcda profile processing tool"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help about using <code>gcov-tool</code> (on the standard output), and exit without doing any further processing.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display the <code>gcov-tool</code> version number (on the standard output), and exit without doing any further processing.</dd>
 <dt><code>merge</code></dt>
 <dd> Merge two profile directories.</dd>
 <dl>
 <dl>
 <dt><code>-o</code> <i>directory</i></dt>
-<dd>
-</dd><dt><code>&#8211;output</code> <i>directory</i></dt>
+<dt><code>--output</code> <i>directory</i></dt>
 <dd> Set the output profile directory. Default output directory name is <i>merged_profile</i>.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Set the verbose mode.</dd>
 <dt><code>-w</code> <i>w1</i><code>,</code><i>w2</i></dt>
-<dd>
-</dd><dt><code>&#8211;weight</code> <i>w1</i><code>,</code><i>w2</i></dt>
+<dt><code>--weight</code> <i>w1</i><code>,</code><i>w2</i></dt>
 <dd> Set the merge weights of the <i>directory1</i> and <i>directory2</i>, respectively. The default weights are 1 for both.</dd></dl>
 </dl>
 <dl>
@@ -85,20 +80,16 @@ description: "gcov-tool – offline gcda profile processing tool"
 <dl>
 <dl>
 <dt><code>-n</code> <i>long_long_value</i></dt>
-<dd>
-</dd><dt><code>&#8211;normalize &lt;long_long_value&gt;</code></dt>
+<dt><code>--normalize &lt;long_long_value&gt;</code></dt>
 <dd> Normalize the profile. The specified value is the max counter value in the new profile.</dd>
 <dt><code>-o</code> <i>directory</i></dt>
-<dd>
-</dd><dt><code>&#8211;output</code> <i>directory</i></dt>
+<dt><code>--output</code> <i>directory</i></dt>
 <dd> Set the output profile directory. Default output name is <i>rewrite_profile</i>.</dd>
 <dt><code>-s</code> <i>float_or_simple-frac_value</i></dt>
-<dd>
-</dd><dt><code>&#8211;scale</code> <i>float_or_simple-frac_value</i></dt>
+<dt><code>--scale</code> <i>float_or_simple-frac_value</i></dt>
 <dd> Scale the profile counters. The specified value can be in floating point value, or simple fraction value form, such 1, 2, 2/3, and 5/3.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Set the verbose mode.</dd></dl>
 </dl>
 <dl>
@@ -108,28 +99,22 @@ description: "gcov-tool – offline gcda profile processing tool"
 <dl>
 <dl>
 <dt><code>-f</code></dt>
-<dd>
-</dd><dt><code>&#8211;function</code></dt>
+<dt><code>--function</code></dt>
 <dd> Print function level overlap score.</dd>
 <dt><code>-F</code></dt>
-<dd>
-</dd><dt><code>&#8211;fullname</code></dt>
+<dt><code>--fullname</code></dt>
 <dd> Print full gcda filename.</dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;hotonly</code></dt>
+<dt><code>--hotonly</code></dt>
 <dd> Only print info for hot objects/functions.</dd>
 <dt><code>-o</code></dt>
-<dd>
-</dd><dt><code>&#8211;object</code></dt>
+<dt><code>--object</code></dt>
 <dd> Print object level overlap score.</dd>
 <dt><code>-t</code> <i>float</i></dt>
-<dd>
-</dd><dt><code>&#8211;hot_threshold &lt;float&gt;</code></dt>
+<dt><code>--hot_threshold &lt;float&gt;</code></dt>
 <dd> Set the threshold for hot counter value.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Set the verbose mode.</dd></dl>
 </dl>
 <dl>

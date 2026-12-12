@@ -4,6 +4,7 @@ name: "stdendstdinitializer_list"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdendstdinitializer_list/"
+description: "std::end(std::initializer_list) - std::end(std::initializer_list)"
 ---
 
 std::end(std::initializer_list) - std::end(std::initializer_list)
@@ -39,12 +40,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;3 
-&nbsp;<wbr>&nbsp;1 
-&nbsp;<wbr>&nbsp;4 
-&nbsp;<wbr>&nbsp;1
+&nbsp;&nbsp;3 
+&nbsp;&nbsp;1 
+&nbsp;&nbsp;4 
+&nbsp;&nbsp;1
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns a pointer to one past the last element 
+&nbsp;&nbsp;&nbsp;&nbsp;returns a pointer to one past the last element 
 end <i>(public member function)</i> 

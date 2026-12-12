@@ -5,6 +5,7 @@ name: "tipc-pipe"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tipc-pipe/"
+description: "tipc-PIPE - simple client/server"
 ---
 
 tipc-PIPE - simple client/server
@@ -29,10 +30,8 @@ tipc-PIPE - simple client/server
 </dd><dt>-s
 </dt><dd> run in single connection server mode, exit on connection close default mode is client mode 
 </dd><dt>--sock_type *SOCK_STREAM | SOCK_DGRAM | SOCK_RDM | SOCK_SEQPACKET
-</dt><dd> 
-</dd><dt>--server_type *1000|&lt;n&gt;
-</dt><dd> 
-</dd><dt>--addr_type TIPC_ADDR_NAMESEQ | TIPC_ADDR_MCAST | *TIPC_ADDR_NAME
+</dt><dt>--server_type *1000|&lt;n&gt;
+</dt><dt>--addr_type TIPC_ADDR_NAMESEQ | TIPC_ADDR_MCAST | *TIPC_ADDR_NAME
 </dt><dd> For TIPC_ADDR_NAME only address 1 is used. For TIPC_ADDR_NAMESEQ or TIPC_ADDR_MCAST address 1 and address 2 are used. 
 </dd><dt>--delay *0|&lt;ms&gt;
 </dt><dd> Defines data reading and writing delay in ms. 
@@ -78,15 +77,15 @@ tipc-PIPE - simple client/server
  
 
  SOCK_STREAM single connection server with address zero and client: 
-&nbsp;<wbr>tipc-pipe -s | tee input 
-&nbsp;<wbr>date | tipc-pipe 
+&nbsp;tipc-pipe -s | tee input 
+&nbsp;date | tipc-pipe 
 
  SOCK_RDM server with address 123 and client: 
-&nbsp;<wbr>tipc-pipe --rdm --replay -l 123 
-&nbsp;<wbr>tipc-pipe --rdm 123 
+&nbsp;tipc-pipe --rdm --replay -l 123 
+&nbsp;tipc-pipe --rdm 123 
 
  Start topology client for all addresses of specified optional server type 
-&nbsp;<wbr>tipc-pipe --server_type=1000 --top -- 0 -1 
+&nbsp;tipc-pipe --server_type=1000 --top -- 0 -1 
 
  
 

@@ -13,8 +13,7 @@ description: "jbd2_journal_recover – recovers a on-disk journal"
 <h2>Arguments</h2>
 <p><i>journal</i></p>
 <dl>
-<dd>
-</dd><dd>the journal to recover</dd></dl>
+<dd>the journal to recover</dd></dl>
 <h2>Description</h2>
 <p>The primary function for recovering the log contents when mounting a journaled device. </p>
 <p> Recovery is done in three passes. In the first pass, we look for the end of the log. In the second, we assemble the list of revoke blocks. In the third and final pass, we replay any un-revoked blocks in the log.</p>

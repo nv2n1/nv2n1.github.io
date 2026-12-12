@@ -4,6 +4,7 @@ name: "svc_print_addr"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-svc_print_addr/"
+description: "svc_print_addr - Format rq_addr field for printing"
 ---
 
 svc_print_addr - Format rq_addr field for printing
@@ -15,7 +16,7 @@ svc_print_addr - Format rq_addr field for printing
 <h2>Arguments</h2>
 
 <i>rqstp</i>
-<dl><dd></dd><dd>svc_rqst struct containing address to print</dd></dl>
+<dl><dd>svc_rqst struct containing address to print</dd></dl>
  
 
  <i>buf</i>

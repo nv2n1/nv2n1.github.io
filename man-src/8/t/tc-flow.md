@@ -11,12 +11,10 @@ description: "flow – flow based traffic control filter"
 <h2>Synopsis</h2>
 <dl>
 <dt>Mapping mode:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>tc</code> <code>filter</code> &#8230; <code>flow map key </code> <i>KEY</i> [ <i>OPS</i> ] [ <i>OPTIONS</i> ]</dd></dl>
 <dt>Hashing mode:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>tc</code> <code>filter</code> &#8230; <code>flow hash keys </code> <i>KEY_LIST</i> [ <code>perturb</code> <i>secs</i> ] [ <i>OPTIONS</i> ]</dd></dl>
 <pre><code>OPS := [ OPS ] OP
 OPTIONS := [
@@ -53,8 +51,7 @@ KEY := {
 <dt><code>map key </code><i>KEY</i></dt>
 <dd>Packet data identified by <i>KEY</i> is translated into class IDs to push the packet into. The value may be mangled by <i>OPS</i> before using it for the mapping. They are applied in the order listed here:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>and</code><i> NUM</i></dt>
 <dd>Perform bitwise <code>AND</code> operation with numeric value <i>NUM</i>.</dd>
 <dt><code>or</code><i> NUM</i></dt>
@@ -105,16 +102,16 @@ KEY := {
 <h2>Examples</h2>
 <dl>
 <dt>Classic SFQ hash:</dt>
-<dd>tc filter add &#8230; flow hash \ <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>keys src,dst,proto,proto-src,proto-dst divisor 1024</dd>
+<dd>tc filter add &#8230; flow hash \ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>keys src,dst,proto,proto-src,proto-dst divisor 1024</dd>
 <dt>Classic SFQ hash, but using information from conntrack to work properly in combination with NAT:</dt>
-<dd>tc filter add &#8230; flow hash \ <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>keys nfct-src,nfct-dst,proto,nfct-proto-src,nfct-proto-dst \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>divisor 1024</dd>
+<dd>tc filter add &#8230; flow hash \ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>keys nfct-src,nfct-dst,proto,nfct-proto-src,nfct-proto-dst \<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>divisor 1024</dd>
 <dt>Map destination IPs of 192.168.0.0/24 to classids 1-256:</dt>
-<dd>tc filter add &#8230; flow map \ <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>key dst addend -192.168.0.0 divisor 256</dd>
+<dd>tc filter add &#8230; flow map \ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>key dst addend -192.168.0.0 divisor 256</dd>
 <dt>Alternative to the above:</dt>
-<dd>tc filter add &#8230; flow map \ <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>key dst and 0xff</dd>
+<dd>tc filter add &#8230; flow map \ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>key dst and 0xff</dd>
 <dt>The same, but in reverse order:</dt>
-<dd>tc filter add &#8230; flow map \ <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>key dst and 0xff xor 0xff
+<dd>tc filter add &#8230; flow map \ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>key dst and 0xff xor 0xff
 </dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-tc/">tc</a></code>(8), <code><a href="/docs/linux/man/8-tc-ematch/">tc-ematch</a></code>(8), <code><a href="/docs/linux/man/8-tc-sfq/">tc-sfq</a></code>(8) </p>

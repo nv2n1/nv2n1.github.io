@@ -4,6 +4,7 @@ name: "pci_store_saved_state"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_store_saved_state/"
+description: "pci_store_saved_state - Allocate and return an opaque struct containing the device saved state."
 ---
 
 pci_store_saved_state - Allocate and return an opaque struct containing the device saved state.
@@ -15,7 +16,7 @@ pci_store_saved_state - Allocate and return an opaque struct containing the devi
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>PCI device that we're dealing with</dd></dl>
+<dl><dd>PCI device that we're dealing with</dd></dl>
 
 <h2>Description</h2>
 

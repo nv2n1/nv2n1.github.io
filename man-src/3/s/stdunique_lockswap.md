@@ -4,6 +4,7 @@ name: "stdunique_lockswap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdunique_lockswap/"
+description: "std::unique_lock<Mutex>::swap - std::unique_lock<Mutex>::swap"
 ---
 
 std::unique_lock&lt;Mutex&gt;::swap - std::unique_lock&lt;Mutex&gt;::swap
@@ -30,5 +31,5 @@ other - the lock to swap the state with
 <h2>See also</h2>
 
 std::swap(std::unique_lock) specialization of std::swap for unique_lock 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

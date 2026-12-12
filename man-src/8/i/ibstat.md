@@ -16,11 +16,11 @@ description: "IBSTAT –"
 <p> It is similar to the ibstatus utility but implemented as a binary rather than a script. It has options to list CAs and/or ports and displays more information than ibstatus.</p>
 <h3>Options</h3>
 <dl>
-<dt><code>-l, &#8211;list_of_cas</code></dt>
+<dt><code>-l, --list_of_cas</code></dt>
 <dd>list all IB devices</dd>
-<dt><code>-s, &#8211;short</code></dt>
+<dt><code>-s, --short</code></dt>
 <dd>short output</dd>
-<dt><code>-p, &#8211;port_list</code></dt>
+<dt><code>-p, --port_list</code></dt>
 <dd>show port list</dd>
 <dt><code>ca_name</code></dt>
 <dd>InfiniBand device name</dd>
@@ -30,12 +30,12 @@ description: "IBSTAT –"
 <dl>
 <dt><code>-d</code></dt>
 <dd>raise the IB debugging level. May be used several times (-ddd or -d -d -d). </dd>
-<p> <code>-h, &#8211;help</code> show the usage message</p>
-<dt><code>-v, &#8211;verbose</code></dt>
+<p> <code>-h, --help</code> show the usage message</p>
+<dt><code>-v, --verbose</code></dt>
 <dd>increase the application verbosity level. May be used several times (-vv or -v -v -v) </dd>
-<p> <code>-V, &#8211;version</code> show the version info.</dl>
+<p> <code>-V, --version</code> show the version info.</dl>
 <h3>Configuration flags</h3>
-<p><code>&#8211;config, -z &lt;config_file&gt;</code> Specify alternate config file. Default: /etc/infiniband-diags/ibdiag.conf</p>
+<p><code>--config, -z &lt;config_file&gt;</code> Specify alternate config file. Default: /etc/infiniband-diags/ibdiag.conf</p>
 <h3>Examples</h3>
 <dl>
 <dt><code>::</code></dt>

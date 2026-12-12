@@ -17,21 +17,17 @@ description: "plymouth-set-default-theme – Set the plymouth theme"
 <p> If <code>plymouth-set-default-theme</code> is invoked with no options or parameters, it shows the currently selected theme by default. This output is used by the helper scripts plymouth-generate-initrd and plymouth-update-initrd to set the proper theme in the initial ramdisk.</p>
 <h2>OPTIONS</h2>
 <p> The following options are understood: </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show summary of options.</dd></dl>
-<p> <code>-l</code>, <code>&#8211;list</code></p>
+<dd> Show summary of options.</dd></dl>
+<p> <code>-l</code>, <code>--list</code></p>
 <dl>
-<dt>
-</dt><dd> List available themes.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;reset</code></p>
+<dd> List available themes.</dd></dl>
+<p> <code>-r</code>, <code>--reset</code></p>
 <dl>
-<dt>
-</dt><dd> Reset to default theme.</dd></dl>
-<p> <code>-R</code>, <code>&#8211;rebuild-initrd</code></p>
+<dd> Reset to default theme.</dd></dl>
+<p> <code>-R</code>, <code>--rebuild-initrd</code></p>
 <dl>
-<dt>
-</dt><dd> Rebuild initrd (necessary after changing theme).</dd></dl>
+<dd> Rebuild initrd (necessary after changing theme).</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/8-grub/">grub</a></code>(8), <code><a href="/docs/linux/man/8-plymouth/">plymouth</a></code>(8), <code><a href="/docs/linux/man/8-plymouthd/">plymouthd</a></code>(8), <code><a href="/docs/linux/man/1-plymouth/">plymouth</a></code>(1), m[blue]<code><a rel="nofollow" href="http://www.freedesktop.org/wiki/Software/Plymouth">http://www.freedesktop.org/wiki/Software/Plymouth</a></code>m[] </p>

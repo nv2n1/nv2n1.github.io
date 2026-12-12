@@ -11,14 +11,14 @@ description: "wine – run Windows programs on Unix"
 <p> wine &#8211; run Windows programs on Unix </p>
 <h2>SYNOPSIS</h2>
 <p> <code>wine</code> <i>program </i>[<i>arguments</i>]<br/>
- <code>wine &#8211;help</code><br/>
- <code>wine &#8211;version</code> </p>
+ <code>wine --help</code><br/>
+ <code>wine --version</code> </p>
 <p> For instructions on passing arguments to Windows programs, please see the <code>PROGRAM/ARGUMENTS</code> section of the man page.</p>
 <h2>DESCRIPTION</h2>
 <p> <code>wine</code> loads and runs the given program, which can be a DOS, Windows 3.x, Win32 or Win64 executable (on 64-bit systems). </p>
 <p> For debugging wine, use <code>winedbg</code> instead. </p>
 <p> For running CUI executables (Windows console programs), use <code>wineconsole</code> instead of <code>wine</code>. This will display the output in a separate window. Not using <code>wineconsole</code> for CUI programs will only provide very limited console support, and your program might not function properly. </p>
-<p> When invoked with <code>&#8211;help</code> or <code>&#8211;version</code> as the only argument, <code>wine</code> will simply print a small help message or its version respectively and exit.</p>
+<p> When invoked with <code>--help</code> or <code>--version</code> as the only argument, <code>wine</code> will simply print a small help message or its version respectively and exit.</p>
 <h2>PROGRAM/ARGUMENTS</h2>
 <p> The program name may be specified in DOS format (<i>C:\WINDOWS\SOL.EXE</i>) or in Unix format (<i>/msdos/windows/sol.exe</i>). You may pass arguments to the program being executed by adding them to the end of the command line invoking <code>wine</code> (such as: <i>wine notepad C:\TEMP\README.TXT</i>). Note that you need to &#8216;\&#8217; escape special characters (and spaces) when invoking Wine via a shell, e.g. </p>
 <p> wine C:\Program\ Files\MyPrg\test.exe </p>
@@ -33,11 +33,10 @@ description: "wine – run Windows programs on Unix"
 <dt><code>WINELOADER</code></dt>
 <dd> Specifies the path and name of the <code>wine</code> binary to use to launch new Windows processes. If not set, Wine will try to load <i>/usr/lib/wine/wine</i>, and if this doesn&#8217;t exist it will then look for a file named &quot;wine&quot; in the path and in a few other likely locations.</dd>
 <dt><code>WINEDEBUG</code></dt>
-<dd> Turns debugging messages on or off. The syntax of the variable is of the form [<i>class</i>][<code>+</code>|<code>&#8211;</code>]<i>channel</i>[,[<i>class2</i>][<code>+</code>|<code>&#8211;</code>]<i>channel2</i>]</dd>
+<dd> Turns debugging messages on or off. The syntax of the variable is of the form [<i>class</i>][<code>+</code>|<code>--</code>]<i>channel</i>[,[<i>class2</i>][<code>+</code>|<code>--</code>]<i>channel2</i>]</dd>
 <dl>
-<dt>
-</dt><dd>
-<p> <i>class</i> is optional and can be one of the following: <code>err</code>, <code>warn</code>, <code>fixme</code>, or <code>trace</code>. If <i>class</i> is not specified, all debugging messages for the specified channel are turned on. Each channel will print messages about a particular component of Wine. The following character can be either <code>+</code> or <code>&#8211;</code> to switch the specified channel on or off respectively. If there is no <i>class</i> part before it, a leading <code>+</code> can be omitted. Note that spaces are not allowed anywhere in the string. </p>
+<dd>
+<p> <i>class</i> is optional and can be one of the following: <code>err</code>, <code>warn</code>, <code>fixme</code>, or <code>trace</code>. If <i>class</i> is not specified, all debugging messages for the specified channel are turned on. Each channel will print messages about a particular component of Wine. The following character can be either <code>+</code> or <code>--</code> to switch the specified channel on or off respectively. If there is no <i>class</i> part before it, a leading <code>+</code> can be omitted. Note that spaces are not allowed anywhere in the string. </p>
 <p> Examples:</p>
 </dd><dl>
 <dt>WINEDEBUG=warn+all</dt>
@@ -54,8 +53,7 @@ description: "wine – run Windows programs on Unix"
 <dt><code>WINEDLLOVERRIDES</code></dt>
 <dd> Defines the override type and load order of dlls used in the loading process for any dll. There are currently two types of libraries that can be loaded into a process address space: native windows dlls (<i>native</i>) and Wine internal dlls (<i>builtin</i>). The type may be abbreviated with the first letter of the type (<i>n</i> or <i>b</i>). The library may also be disabled (&#8221;). Each sequence of orders must be separated by commas.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Each dll may have its own specific load order. The load order determines which version of the dll is attempted to be loaded into the address space. If the first fails, then the next is tried and so on. Multiple libraries with the same load order can be separated with commas. It is also possible to use specify different loadorders for different libraries by separating the entries by &quot;;&quot;. </p>
 <p> The load order for a 16-bit dll is always defined by the load order of the 32-bit dll that contains it (which can be identified by looking at the symbolic link of the 16-bit .dll.so file). For instance if <i>ole32.dll</i> is configured as builtin, <i>storage.dll</i> will be loaded as builtin too, since the 32-bit <i>ole32.dll</i> contains the 16-bit <i>storage.dll</i>. </p>
 <p> Examples:</p>
@@ -73,8 +71,7 @@ description: "wine – run Windows programs on Unix"
 <dt><code>WINEPATH</code></dt>
 <dd> Specifies additional path(s) to be prepended to the default Windows <code>PATH</code> environment variable. This is a list of Windows-style directories separated by &quot;;&quot;.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For a permanent alternative, edit (create if needed) the <code>PATH</code> value under the <code>HKEY_CURRENT_USER\Environment</code> registry key.</dd></dl>
 <dt><code>WINEARCH</code></dt>
 <dd> Specifies the Windows architecture to support. It can be set either to <code>win32</code> (support only 32-bit applications), or to <code>win64</code> (support both 64-bit applications and 32-bit ones in WoW64 mode).<br/>
@@ -82,8 +79,7 @@ description: "wine – run Windows programs on Unix"
 <dt><code>DISPLAY</code></dt>
 <dd> Specifies the X11 display to use.</dd>
 <dt>OSS sound driver configuration variables:</dt>
-<dd>
-</dd><dt><code>AUDIODEV</code></dt>
+<dt><code>AUDIODEV</code></dt>
 <dd> Set the device for audio input / output. Default <i>/dev/dsp</i>.</dd>
 <dt><code>MIXERDEV</code></dt>
 <dd> Set the device for mixer controls. Default <i>/dev/mixer</i>.</dd>

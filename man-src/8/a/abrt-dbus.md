@@ -4,6 +4,7 @@ name: "abrt-dbus"
 section: "8"
 letter: "a"
 url: "/docs/linux/man/8-abrt-dbus/"
+description: "abrt-dbus - dbus server for querying problem data"
 ---
 
 abrt-dbus - dbus server for querying problem data

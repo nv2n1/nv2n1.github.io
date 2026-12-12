@@ -4,6 +4,7 @@ name: "stdchronotime_zoneget_info"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronotime_zoneget_info/"
+description: "std::chrono::time_zone::get_info - std::chrono::time_zone::get_info"
 ---
 
 std::chrono::time_zone::get_info - std::chrono::time_zone::get_info

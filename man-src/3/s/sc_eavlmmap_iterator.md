@@ -4,6 +4,7 @@ name: "sc_eavlmmap_iterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_eavlmmap_iterator/"
+description: "sc::EAVLMMap::iterator -"
 ---
 
 sc::EAVLMMap::iterator -

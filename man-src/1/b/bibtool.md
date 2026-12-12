@@ -20,17 +20,17 @@ description: "BibTool – BibTeX file manipulation tool"
 <dl>
 <dt><code>-R</code></dt>
 <dd> Immediately evaluate the instructions from the default resource file.</dd>
-<dt><code>-r&nbsp;<wbr></code><i>rsc_file</i></dt>
+<dt><code>-r&nbsp;</code><i>rsc_file</i></dt>
 <dd> Immediately evaluate the instructions from the resource file <i>rsc_file</i>.</dd>
-<dt><code>&#8212;&nbsp;<wbr></code><i>rsc_cmd</i></dt>
+<dt><code>&#8212;&nbsp;</code><i>rsc_cmd</i></dt>
 <dd> Evaluate the resource instruction <i>rsc_cmd</i>.</dd></dl>
 <h3>Input file</h3>
 <dl>
-<dt><code>-i&nbsp;<wbr></code><i>bib_file</i></dt>
+<dt><code>-i&nbsp;</code><i>bib_file</i></dt>
 <dd> Add the BibTeX database file <i>bib_file</i> to the list of input files. If <code>-i</code> omitted the file name may not start with a -. If absent stdin is taken to read from. Input files should follow the <code><a href="/docs/linux/man/1-bibtex/">bibtex</a></code>(1) conventions.</dd></dl>
 <h3>Output file</h3>
 <dl>
-<dt><code>-o&nbsp;<wbr></code><i>output_file</i></dt>
+<dt><code>-o&nbsp;</code><i>output_file</i></dt>
 <dd> Direct output to the file <i>output_file</i>. If absent the output is directed to stdout.</dd></dl>
 <h3>Status reporting</h3>
 <dl>
@@ -44,19 +44,19 @@ description: "BibTool – BibTeX file manipulation tool"
 <dd> Enable sorting of entries.</dd>
 <dt><code>-S</code></dt>
 <dd> Enable sorting of entries in reverse order.</dd>
-<dt><code>-A&nbsp;<wbr></code><i>type</i></dt>
+<dt><code>-A&nbsp;</code><i>type</i></dt>
 <dd> Determine key disambuguation; <i>type</i> in 0, a, A.</dd></dl>
 <h3>Selecting items</h3>
 <dl>
-<dt><code>-x&nbsp;<wbr></code><i>aux_file</i></dt>
+<dt><code>-x&nbsp;</code><i>aux_file</i></dt>
 <dd> Extract the entries from the auxiliary (<i>.aux</i>) LaTeX <i>aux_file</i> file.</dd>
-<dt><code>-X&nbsp;<wbr></code><i>regex</i></dt>
+<dt><code>-X&nbsp;</code><i>regex</i></dt>
 <dd> Select certain entries according to the regular expression <i>regex</i>.</dd>
 <dt><code>-c</code></dt>
 <dd> Turn on the additional selection of crossreferenced entries.</dd></dl>
 <h3>Key generation</h3>
 <dl>
-<dt><code>-f&nbsp;<wbr></code><i>key_format</i></dt>
+<dt><code>-f&nbsp;</code><i>key_format</i></dt>
 <dd> Set the specification for key generation to <i>key_format</i>.</dd>
 <dt><code>-F</code></dt>
 <dd> Turn on key generation.</dd>
@@ -70,9 +70,9 @@ description: "BibTool – BibTeX file manipulation tool"
 <dd> Find and mark (or delete) entries with identical sort keys.</dd></dl>
 <h3>Strings/Macros</h3>
 <dl>
-<dt><code>-m&nbsp;<wbr></code><i>mac_file</i></dt>
+<dt><code>-m&nbsp;</code><i>mac_file</i></dt>
 <dd> Write the macro definitions to the file <i>mac_file</i> (- is stdout).</dd>
-<dt><code>-M&nbsp;<wbr></code><i>mac_file</i></dt>
+<dt><code>-M&nbsp;</code><i>mac_file</i></dt>
 <dd> Write the used macro definitions to the file <i>mac_file</i> (- is stdout).</dd></dl>
 <h3>Getting help</h3>
 <dl>

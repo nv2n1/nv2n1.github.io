@@ -23,10 +23,8 @@ description: "Dislocker file – Read BitLocker encrypted volumes under Linux, O
 <p> These are examples you can run directly. </p>
 <p> Dislock the BitLocker encrypted volume:</p>
 <dl>
-<dt>
-</dt><dd> <code>% dislocker -V /dev/sda2 -p563200-557084-108284-218900-019151-415437-694144-239976 &#8212; decrypted.ntfs</code></dd>
-<dt>
-</dt><dd> This will decrypt <code>/dev/sda2</code> into <code>decrypted.ntfs</code> using the recovery password method.</dd>
+<dd> <code>% dislocker -V /dev/sda2 -p563200-557084-108284-218900-019151-415437-694144-239976 &#8212; decrypted.ntfs</code></dd>
+<dd> This will decrypt <code>/dev/sda2</code> into <code>decrypted.ntfs</code> using the recovery password method.</dd>
 <dt>To mount the partition once decrypted, use this sort of line:</dt>
 <dd> <code>% mount -o loop decrypted.ntfs /mnt/clear</code></dd></dl>
 <p> &#8212;</p>

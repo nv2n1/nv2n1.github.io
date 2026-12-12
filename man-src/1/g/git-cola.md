@@ -17,74 +17,58 @@ description: "git-cola – A highly caffeinated Git GUI"
 <h2>OPTIONS</h2>
 <p> &#8211;repo=&lt;path&gt;</p>
 <dl>
-<dt>
-</dt><dd> Run <i>git-cola</i> on the git repository in &lt;path&gt;.</dd></dl>
+<dd> Run <i>git-cola</i> on the git repository in &lt;path&gt;.</dd></dl>
 <p> &#8211;style=&lt;style&gt;</p>
 <dl>
-<dt>
-</dt><dd> Launch <i>git-cola</i> with a different stylesheet.</dd></dl>
+<dd> Launch <i>git-cola</i> with a different stylesheet.</dd></dl>
 <p> &#8211;classic</p>
 <dl>
-<dt>
-</dt><dd> Launch the standalone <i>cola classic</i> tool.</dd></dl>
+<dd> Launch the standalone <i>cola classic</i> tool.</dd></dl>
 <h2>GUI STYLES</h2>
 <p> <i>git-cola</i> ships with an alternate &quot;dark&quot; stylesheet. Specify &#8211;style=dark or provide an external stylesheet with &#8211;style=PATH.</p>
 <h2>CONFIG VARIABLES</h2>
 <p> cola.savewindowsettings</p>
 <dl>
-<dt>
-</dt><dd> Whether <i>git-cola</i> should remember its window settings.</dd></dl>
+<dd> Whether <i>git-cola</i> should remember its window settings.</dd></dl>
 <p> cola.fontdiff</p>
 <dl>
-<dt>
-</dt><dd> Specifies the font to use for <i>git-cola</i>&#8216;s diff display.</dd></dl>
+<dd> Specifies the font to use for <i>git-cola</i>&#8216;s diff display.</dd></dl>
 <p> gui.diffcontext</p>
 <dl>
-<dt>
-</dt><dd> The number of diff context lines used and displayed by <i>git-cola</i></dd></dl>
+<dd> The number of diff context lines used and displayed by <i>git-cola</i></dd></dl>
 <p> gui.editor</p>
 <dl>
-<dt>
-</dt><dd> The default text editor is controlled by gui.editor. The config variable overrides the EDITOR environment variable.</dd></dl>
+<dd> The default text editor is controlled by gui.editor. The config variable overrides the EDITOR environment variable.</dd></dl>
 <p> gui.historybrowser</p>
 <dl>
-<dt>
-</dt><dd> Specifies the history browser to use when visualizing history.</dd></dl>
+<dd> Specifies the history browser to use when visualizing history.</dd></dl>
 <p> diff.tool</p>
 <dl>
-<dt>
-</dt><dd> The default diff tool to use. The config variable overrides the GIT_DIFF_TOOL environment variable.</dd></dl>
+<dd> The default diff tool to use. The config variable overrides the GIT_DIFF_TOOL environment variable.</dd></dl>
 <p> merge.tool</p>
 <dl>
-<dt>
-</dt><dd> The default merge tool to use. The config variable overrides the GIT_MERGE_TOOL environment variable.</dd></dl>
+<dd> The default merge tool to use. The config variable overrides the GIT_MERGE_TOOL environment variable.</dd></dl>
 <p> user.email</p>
 <dl>
-<dt>
-</dt><dd> Your email address to be recorded in any newly created commits. Can be overridden by the <i>GIT_AUTHOR_EMAIL</i>, <i>GIT_COMMITTER_EMAIL</i>, and <i>EMAIL</i> environment variables. See linkgit:git-commit-tree[1].</dd></dl>
+<dd> Your email address to be recorded in any newly created commits. Can be overridden by the <i>GIT_AUTHOR_EMAIL</i>, <i>GIT_COMMITTER_EMAIL</i>, and <i>EMAIL</i> environment variables. See linkgit:git-commit-tree[1].</dd></dl>
 <p> user.name</p>
 <dl>
-<dt>
-</dt><dd> Your full name to be recorded in any newly created commits. Can be overridden by the <i>GIT_AUTHOR_NAME</i> and <i>GIT_COMMITTER_NAME</i> environment variables. See linkgit:git-commit-tree[1].</dd></dl>
+<dd> Your full name to be recorded in any newly created commits. Can be overridden by the <i>GIT_AUTHOR_NAME</i> and <i>GIT_COMMITTER_NAME</i> environment variables. See linkgit:git-commit-tree[1].</dd></dl>
 <p> See linkgit:git-config[1] for more details.</p>
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> EDITOR</p>
 <dl>
-<dt>
-</dt><dd> Specifies the default editor to use. This is ignored when the git config variable gui.editor is defined.</dd></dl>
+<dd> Specifies the default editor to use. This is ignored when the git config variable gui.editor is defined.</dd></dl>
 <p> GIT_DIFF_TOOL</p>
 <dl>
-<dt>
-</dt><dd> Specifies the default diff tool to use. This is ignored when the git config variable diff.tool is defined.</dd></dl>
+<dd> Specifies the default diff tool to use. This is ignored when the git config variable diff.tool is defined.</dd></dl>
 <p> GIT_MERGE_TOOL</p>
 <dl>
-<dt>
-</dt><dd> Specifies the default merge tool to use. This is ignored when the git config variable merge.tool is defined.</dd></dl>
+<dd> Specifies the default merge tool to use. This is ignored when the git config variable merge.tool is defined.</dd></dl>
 <h2>SOURCE</h2>
 <p> A <i>git-cola</i> development repository can be obtained via git: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 git clone <a href="git://github.com/davvid/git-cola.git">git://github.com/davvid/git-cola.git</a>
 </pre>
@@ -96,21 +80,17 @@ git clone <a href="git://github.com/davvid/git-cola.git">git://github.com/davvid
 <h2>LINKS</h2>
 <p> <i>git-cola</i> homepage</p>
 <dl>
-<dt>
-</dt><dd> m[blue]<code><a rel="nofollow" href="http://cola.tuxfamily.org/">http://cola.tuxfamily.org/</a></code>m[]</dd></dl>
+<dd> m[blue]<code><a rel="nofollow" href="http://cola.tuxfamily.org/">http://cola.tuxfamily.org/</a></code>m[]</dd></dl>
 <p> <i>git-cola</i> sources on github</p>
 <dl>
-<dt>
-</dt><dd> m[blue]<code><a rel="nofollow" href="http://github.com/davvid/git-cola/tree/master">http://github.com/davvid/git-cola/tree/master</a></code>m[]</dd></dl>
+<dd> m[blue]<code><a rel="nofollow" href="http://github.com/davvid/git-cola/tree/master">http://github.com/davvid/git-cola/tree/master</a></code>m[]</dd></dl>
 <h2>SEE ALSO</h2>
 <p> linkgit:git-difftool[1]</p>
 <dl>
-<dt>
-</dt><dd> Compare changes using common merge tools. (New in git-1.6.3).</dd></dl>
+<dd> Compare changes using common merge tools. (New in git-1.6.3).</dd></dl>
 <p> linkgit:gitk[1]</p>
 <dl>
-<dt>
-</dt><dd> The git repository browser. Shows branches, commit history and file differences. gitk is the utility started by <i>git-cola</i>&#8216;s Repository Visualize actions.</dd></dl>
+<dd> The git repository browser. Shows branches, commit history and file differences. gitk is the utility started by <i>git-cola</i>&#8216;s Repository Visualize actions.</dd></dl>
 <h2>GIT</h2>
 <p> <i>git-cola</i> is independently developed from the linkgit:git[7] suite, but you can use it just like any other git command, e.g. git cola.</p>
 <h2>AUTHOR</h2>
@@ -120,6 +100,5 @@ git clone <a href="git://github.com/davvid/git-cola.git">git://github.com/davvid
 <dt> 1.</dt>
 <dd> davvid [at] gmail.com</dd>
 <dl>
-<dt>
-</dt><dd> mailto:davvid [at] gmail.com</dd></dl>
+<dd> mailto:davvid [at] gmail.com</dd></dl>
 </dl>

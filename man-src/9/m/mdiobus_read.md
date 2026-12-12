@@ -4,6 +4,7 @@ name: "mdiobus_read"
 section: "9"
 letter: "m"
 url: "/docs/linux/man/9-mdiobus_read/"
+description: "mdiobus_read - Convenience function for reading a given MII mgmt register"
 ---
 
 mdiobus_read - Convenience function for reading a given MII mgmt register
@@ -15,7 +16,7 @@ mdiobus_read - Convenience function for reading a given MII mgmt register
 <h2>Arguments</h2>
 
 <i>bus</i>
-<dl><dd></dd><dd>the mii_bus struct</dd></dl>
+<dl><dd>the mii_bus struct</dd></dl>
  
 
  <i>addr</i>

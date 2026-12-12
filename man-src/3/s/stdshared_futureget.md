@@ -4,6 +4,7 @@ name: "stdshared_futureget"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_futureget/"
+description: "std::shared_future<T>::get - std::shared_future<T>::get"
 ---
 
 std::shared_future&lt;T&gt;::get - std::shared_future&lt;T&gt;::get
@@ -45,5 +46,5 @@ The implementations are encouraged to detect the case when valid() is false befo
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if the future has a shared state 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if the future has a shared state 
 valid <i>(public member function)</i> 

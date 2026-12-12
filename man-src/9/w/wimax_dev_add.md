@@ -13,8 +13,7 @@ description: "wimax_dev_add – Register a new WiMAX device"
 <h2>Arguments</h2>
 <p><i>wimax_dev</i></p>
 <dl>
-<dd>
-</dd><dd>WiMAX device descriptor (as embedded in your <i>net_dev</i>&#8216;s priv data). You must have called <code>wimax_dev_init</code> on it before.</dd></dl>
+<dd>WiMAX device descriptor (as embedded in your <i>net_dev</i>&#8216;s priv data). You must have called <code>wimax_dev_init</code> on it before.</dd></dl>
 <p> <i>net_dev</i></p>
 <dl>
 <dd>net device the <i>wimax_dev</i> is associated with. The function expects <code>SET_NETDEV_DEV</code> and <code>register_netdev</code> were already called on it.</dd></dl>
